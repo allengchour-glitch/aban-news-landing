@@ -31,6 +31,7 @@ def schnittliste(pfad):
     if zeilen[:2] != [f"TITLE: {MASTER}", "FCM: NON-DROP FRAME"]:
         raise ValueError("Master-ID oder Timecode-Format der EDL stimmt nicht")
     bedarf = {}
+    quellbereiche = {take: [] for take in TAKES}
     start = bildnummer("01:00:00:00")
     zuletzt = start
     for nummer, zeile in enumerate(zeilen[2:], 1):
@@ -41,8 +42,11 @@ def schnittliste(pfad):
         von, bis, ein, aus = map(bildnummer, felder[4:])
         if ein != zuletzt or bis <= von or bis - von != aus - ein:
             raise ValueError(f"Fehler im Quell- oder Schnittzeitraum bei Einstellung {nummer}")
-        # Quellende exklusiv. Die Regiefassung verlangt eine Sekunde Nachlauf.
         take = felder[1]
+        if any(von < ende and anfang < bis for anfang, ende in quellbereiche[take]):
+            raise ValueError(f"Überlappende Quellbilder bei {take} in Einstellung {nummer}")
+        quellbereiche[take].append((von, bis))
+        # Quellende exklusiv. Die Regiefassung verlangt eine Sekunde Nachlauf.
         bedarf[take] = max(bedarf.get(take, 0), bis + FPS)
         zuletzt = aus
     if len(zeilen) != 6 or set(bedarf) != set(TAKES) or zuletzt - start != 18 * FPS:
