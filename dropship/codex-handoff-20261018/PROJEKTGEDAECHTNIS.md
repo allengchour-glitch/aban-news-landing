@@ -1,3 +1,13 @@
+# R339 · Französischer Notizbuchtext und Editorwechsel · 29.11.2026
+
+Die zwei französischen Textabschnitte für die Notizbuchbeschreibung sind ausgearbeitet. In der privaten Mobilprobe mit 390 Pixeln liefen sie mit genau einem Editor 6.4.0 und dem richtigen Kaufformular für CHF 28.90. Shopify führte weiterhin keine registrierte französische Fassung von body_html. Die Editorbedienung ist weiter auf Deutsch. Die Planungsfunktion bestand 14 Offline-Prüfungen, davon sechs positive und acht erwartete Abbrüche. Beim bestehenden deutschsprachigen Rollout kann eine separat registrierte französische Fassung bei einer älteren Editorversion bleiben.
+
+Den Rollout um den gezielten Abgleich der vorhandenen französischen Beschreibung erweitern. Beim Versionswechsel den bestätigten Editorblock ersetzen, die französischen Textteile erhalten, mit aktuellem Quelldigest registrieren und beide Sprachfassungen samt Kaufformular öffentlich prüfen. Bei Teilfehlern den gespeicherten Zustand vor einem weiteren Schreibversuch lesen. [Textentwurf, Mobilprobe und Offline-Fälle](https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel)
+
+[LUXESTYLE_R339_20261129_NOTIZBUCH_FR]
+
+---
+
 # R338 · Format und Bildtexte des gestaltbaren Notizbuchs · 29.11.2026
 
 Für das gestaltbare Notizbuch sind das standortabhängige Format, die Suchbeschreibungen, die Alternativtexte der drei Galeriebilder und die Kaufhilfe in DE/FR öffentlich überprüft. Auf der französischen Produktseite erscheinen die längere Beschreibung und Teile der Editorbedienung weiter auf Deutsch. Printful bestätigt für Modell 474 mit Variante 12141 die 140 punktierten Seiten. Das EU-Format beträgt rund 14,5 × 21 cm, die US-Ausführung ist schmaler. Welcher Standort eine Bestellung aus der Schweiz fertigt, bleibt offen.

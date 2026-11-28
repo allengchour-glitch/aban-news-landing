@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 338,
-  "updatedAt": "2026-11-28T23:27:14Z",
+  "revision": 339,
+  "updatedAt": "2026-11-28T23:33:50Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51256,6 +51256,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch"
       ]
+    },
+    {
+      "revision": 339,
+      "at": "2026-11-28T23:33:50Z",
+      "summary": "Die französische Notizbuchbeschreibung wurde als Entwurf im privaten mobilen Kaufweg geprüft. Die Planungsfunktion bestand 14 Offline-Prüfungen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel"
+      ]
     }
   ],
   "salesGoal": {
@@ -84620,6 +84628,41 @@
     "nextStep": "Die verbleibenden deutschen Texte im französischen Notizbuch-Kaufweg an ihrer jeweiligen Quelle prüfen. Für eine massgetreue Produktansicht der EU-Ausführung fehlen in den geprüften Quellen passende Front- und Rückaufnahmen mit belegten Nutzungsrechten und kalibrierter Druckfläche.",
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch"
+    ]
+  },
+  "addendum339": {
+    "appliesTo": "R338",
+    "localDate": "2026-11-29",
+    "notebookProductId": "15451569324417",
+    "variantId": "55893188411777",
+    "priceCHF": "28.90",
+    "frenchBody": {
+      "fragments": 2,
+      "shopifyRegistered": false,
+      "verifiedFrenchLinks": 3,
+      "refundAnchorMatches": true,
+      "deliveryPolicyChecked": true
+    },
+    "privateMobile": {
+      "width": 390,
+      "activeEditorCount": 1,
+      "editorVersion": "6.4.0",
+      "formVariantId": "55893188411777",
+      "editorControlsLocale": "de"
+    },
+    "offlineChecks": {
+      "all": 14,
+      "positive": 6,
+      "expectedRejections": 8,
+      "fixtures": [
+        "Archivierter 6.3.0-Notizbuchblock",
+        "Rekonstruierter Notizbuchblock mit authentischer 6.3.1-Scriptzeile der Tasse"
+      ]
+    },
+    "publicIntegration": "offen",
+    "nextStep": "Den Rollout um den gezielten Abgleich der vorhandenen französischen Beschreibung erweitern. Beim Versionswechsel den bestätigten Editorblock ersetzen, die französischen Textteile erhalten, mit aktuellem Quelldigest registrieren und beide Sprachfassungen samt Kaufformular öffentlich prüfen. Bei Teilfehlern den gespeicherten Zustand vor einem weiteren Schreibversuch lesen.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel"
     ]
   }
 }

@@ -4171,3 +4171,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg und Originalquellen](https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch)
 
 [LUXESTYLE_R338_20261129_NOTIZBUCH_FORMAT]
+
+### Französischer Notizbuchtext und Editorwechsel · R339
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Französische Beschreibung | Texte vor und nach dem verwalteten Editorblock vorbereitet. Drei französische Linkziele, den Rückgabeanker und die angegebene Lieferfrist an den öffentlichen Shopbedingungen geprüft. | Alle drei Links lieferten HTTP 200. Der Rückgabeanker führt zum Abschnitt für personalisierte Artikel. Die lange französische Beschreibung ist ein Entwurf. In Shopify war dafür keine Übersetzung registriert. |
+| Private Mobilprobe | Beide Textabschnitte in einer 390 Pixel breiten privaten Browserprobe mit der französischen Produktseite und dem echten Editor kombiniert. | Genau ein Editor 6.4.0 geladen. Editor und Formular zeigen Variante 55893188411777 zu CHF 28.90. Französischer Fliesstext sichtbar, Editorbedienung weiter auf Deutsch. |
+| Technischer Versionswechsel | Die bestehende Planungsfunktion gegen den archivierten Notizbuchblock 6.3.0 und eine Rekonstruktion mit der originalen 6.3.1-Scriptzeile der Tasse geprüft. | 14 von 14 Offline-Prüfungen mit dem erwarteten Ergebnis. Sechs gültige Fälle gelangen, acht fehlerhafte wurden abgewiesen. Die Integration in den Rollout, eine dauerhafte Registrierung der französischen Beschreibung und die öffentliche Gegenprobe stehen aus. |
+
+[Textfragmente und technische Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel)
+
+[LUXESTYLE_R339_20261129_NOTIZBUCH_FR]
