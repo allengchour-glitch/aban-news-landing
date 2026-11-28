@@ -4183,3 +4183,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Textfragmente und technische Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel)
 
 [LUXESTYLE_R339_20261129_NOTIZBUCH_FR]
+
+### Rollout-Entwurf für das französische Notizbuch · R340
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Technischer Entwurf | Den Editor-Rollout gegen den Hauptzweig-Stand 8373f79 um die gezielte Behandlung einer vorhandenen globalen französischen Langbeschreibung des Notizbuchs ergänzt. Den Patch auf dem Arbeitszweig gespeichert und seinen Inhalt zurückgelesen. | Der Entwurf protokolliert Änderungen an beiden Sprachfassungen getrennt. Französische Prosa, Links und Bilder ausserhalb des Editorblocks bleiben erhalten. |
+| Funktionsprüfung | Den echten Runner in 17 V8-Läufen mit simuliertem Shopify und neun gezielten Fällen geprüft. | Im vollständigen Test 16 deutsche Aktualisierungen und eine FR-Registrierung. Die Rücknahme stellte alle 19 deutschen Originalwerte wieder her und registrierte eine französische Rücknahme. Eine erneute Rücknahme führte zu keinem weiteren Schreibzugriff. Historische Protokolle lösten keine französischen Lese- oder Schreibzugriffe aus. |
+| Öffentlicher Stand | Variante und registrierte Übersetzungsfelder in Shopify kontrolliert. | Variante 55893188411777 zu CHF 28.90. Französischer Titel und Suchtexte vorhanden, Langbeschreibung weiterhin offen. Die unterbrochene Shell-Verbindung verhinderte die native Node-Prüfung. Produktive Übernahme und öffentlicher DE-/FR-Abgleich stehen aus. |
+
+[Prüfbericht und Patchbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel)
+
+[LUXESTYLE_R340_20261129_NOTIZBUCH_ROLLOUT]

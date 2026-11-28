@@ -1,3 +1,13 @@
+# R340 · Technischer Entwurf für den französischen Notizbuch-Rollout · 29.11.2026
+
+Für den Editorwechsel des Notizbuchs liegt ein gegen fünf Dateien des Hauptzweigs geprüfter Patch auf dem Arbeitszweig. Er aktualisiert den verwalteten Editorblock einer vorhandenen globalen französischen Beschreibung und erhält Texte, Bilder und Links ausserhalb des Blocks. Fehlende oder marktspezifische französische Beschreibungen bleiben unberührt. Der echte Runner bestand 17 V8-Läufe mit simuliertem Shopify sowie neun gezielte Zusatzprüfungen. Der Patch ist als Entwurf gespeichert. Der produktive Rollout und die französische Langbeschreibung stehen aus.
+
+Vor der Übernahme auf dem vorgesehenen Versionsstand den nativen Node-Test und die Mutationsproben im Projekt ausführen. Anschliessend die vorbereitete französische Langbeschreibung mit frischem Quelldigest registrieren und beide öffentlichen Sprachfassungen samt Editor, Variante und Preis nachlesen. [Prüfbericht](https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel) · [Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/db849cfa6eb3448f01808e27ce5cfe6c31583882/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch)
+
+[LUXESTYLE_R340_20261129_NOTIZBUCH_ROLLOUT]
+
+---
+
 # R339 · Französischer Notizbuchtext und Editorwechsel · 29.11.2026
 
 Die zwei französischen Textabschnitte für die Notizbuchbeschreibung sind ausgearbeitet. In der privaten Mobilprobe mit 390 Pixeln liefen sie mit genau einem Editor 6.4.0 und dem richtigen Kaufformular für CHF 28.90. Shopify führte weiterhin keine registrierte französische Fassung von body_html. Die Editorbedienung ist weiter auf Deutsch. Die Planungsfunktion bestand 14 Offline-Prüfungen, davon sechs positive und acht erwartete Abbrüche. Beim bestehenden deutschsprachigen Rollout kann eine separat registrierte französische Fassung bei einer älteren Editorversion bleiben.

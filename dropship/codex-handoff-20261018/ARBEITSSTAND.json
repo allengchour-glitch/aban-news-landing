@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 339,
-  "updatedAt": "2026-11-28T23:33:50Z",
+  "revision": 340,
+  "updatedAt": "2026-11-28T23:47:15Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51264,6 +51264,15 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel"
       ]
+    },
+    {
+      "revision": 340,
+      "at": "2026-11-28T23:47:15Z",
+      "summary": "Als Arbeitsbranch-Entwurf gespeicherter Rollout-Patch für die globale französische Langbeschreibung des Notizbuchs. 17 V8-Läufe und neun isolierte Prüfungen erfolgreich. Native Node-Prüfung und produktiver Einsatz offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/db849cfa6eb3448f01808e27ce5cfe6c31583882/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
+      ]
     }
   ],
   "salesGoal": {
@@ -84663,6 +84672,51 @@
     "nextStep": "Den Rollout um den gezielten Abgleich der vorhandenen französischen Beschreibung erweitern. Beim Versionswechsel den bestätigten Editorblock ersetzen, die französischen Textteile erhalten, mit aktuellem Quelldigest registrieren und beide Sprachfassungen samt Kaufformular öffentlich prüfen. Bei Teilfehlern den gespeicherten Zustand vor einem weiteren Schreibversuch lesen.",
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/b85d999da8469751761a42af4c6ab2f00f596ca5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-notizbuchtext-und-editorwechsel"
+    ]
+  },
+  "addendum340": {
+    "appliesTo": "R339",
+    "localDate": "2026-11-29",
+    "productId": "15451569324417",
+    "variantId": "55893188411777",
+    "patch": {
+      "path": "dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch",
+      "commit": "db849cfa6eb3448f01808e27ce5cfe6c31583882",
+      "blob": "5e71e149b69c7a354bcba5f8907d57212d4a4319",
+      "digest": "297650d22c0ee728f02b45169aa776631838b95faf8dec60a33598e399750d72",
+      "isolatedChecks": 9,
+      "baseCommit": "8373f7911041650704b1f3ea35faeac5ca70acd0",
+      "changedFilesInPatch": 5,
+      "state": "Entwurf auf dem Arbeitszweig"
+    },
+    "checks": {
+      "runner": "V8 mit simuliertem Shopify",
+      "runnerRuns": 17,
+      "isolatedCases": 9,
+      "fullRun": {
+        "germanUpdates": 16,
+        "frenchRegistrations": 1
+      },
+      "rollback": {
+        "germanOriginalValuesRestored": 19,
+        "frenchRegistrations": 1,
+        "repeatedWrites": 0
+      },
+      "olderLedgers": {
+        "frenchReads": 0,
+        "frenchWrites": 0
+      },
+      "foreignFrenchChangePreserved": true,
+      "nativeNodeProjectRun": "ausstehend, Shell-Verbindung unterbrochen"
+    },
+    "production": {
+      "deployed": false,
+      "frBodyRegistered": false
+    },
+    "nextStep": "Vor der Übernahme auf dem vorgesehenen Versionsstand den nativen Node-Test und die Mutationsproben im Projekt ausführen. Anschliessend die vorbereitete französische Langbeschreibung mit frischem Quelldigest registrieren und beide öffentlichen Sprachfassungen samt Editor, Variante und Preis nachlesen.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/db849cfa6eb3448f01808e27ce5cfe6c31583882/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
     ]
   }
 }
