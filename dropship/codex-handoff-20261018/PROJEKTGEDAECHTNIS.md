@@ -1,3 +1,11 @@
+# R330 · Cascade-Modell 1 · Schnitt und Texteinblendungen · 28.11.2026
+
+Der 18-Sekunden-Schnittplan für Cascade Modell 1 sieht zum Einstieg vier Sekunden durchgehende Makroaufnahme vor. Die editierbaren Texteinblendungen und vier Folien des privaten Drehbuchs folgen diesem Ablauf. Die französische Modellauswahl und die zwei Produktseiten im Shop-Kanal wurden öffentlich geprüft. Für den Masterexport fehlen die drei Originalaufnahmen sowie ihre Schnitt- und Werberechte. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1)
+
+[LUXESTYLE_R330_20261128_CASCADE_VIDEO]
+
+---
+
 # R329 · Inhaber hat das Gründerprofil beim Schweizer-Marktplatz eingereicht · 28.11.2026
 
 Der Inhaber hat das LuxeStyle-Gründerprofil beim Schweizer-Marktplatz eingereicht. Die im Chat gezeigte Bestätigung lautet «Eintrag eingereicht». Der Betreiber prüft die Angaben und kündigt eine E-Mail bei Veröffentlichung oder Rückfragen an. Die öffentliche Suche nach Shopname und Domain lieferte um 21.29 Uhr Zürich keinen Treffer. Der Eingang der angekündigten Bestätigungsmail an info@luxestyle.ch und die Freischaltung sind offen. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt)

@@ -4046,3 +4046,16 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt)
 
 [LUXESTYLE_R329_20261128_SCHWEIZER_MARKTPLATZ]
+
+### R330 · Cascade-Modell 1 · Schnitt und Texteinblendungen
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Cascade-Schnitt | Für Modell 1 den Schnittplan und den Prüfer für doppelte Quellbilder überarbeitet. Das vorhandene private Drehbuch auf vier Folien an den Schnitt angepasst, 27 Textfelder sowie den Verweis auf den Schnittplan aktualisiert und die Dokumentversion zurückgelesen. | Die ersten vier Sekunden sind für den Verbindungsring (B) vorgesehen. Danach folgen A von 4 bis 10, C von 10 bis 15 und A von 15 bis 18 Sekunden. Der PDF-Export enthält vier Seiten. Die visuelle Abnahme der Folien, die vollständige Python-/ffprobe-Prüfung und der Filmexport stehen aus. |
+| Texteinblendungen | Eine editierbare ASS-Textspur auf den Schnitt abgestimmt und Zeitpunkte, drei Bildfelder sowie Textbreiten mit der vorgesehenen Schrift geprüft. | Sekunde 10 bis 15 bleibt ohne Text, der Schluss nennt «Creolen Cascade». Der rechnerische Kontrast beträgt 10:1. Die Sichtkontrolle am gerenderten Film steht aus. |
+| Modellwahl und Shop-Kanal | Die französische Cascade-Auswahl «Modèle», «Modèle 1» und «Modèle 2» öffentlich bestätigt. Im nativen Shop-Kanal die Produktseiten für Cascade Modell 1 und alle sechs Kästchenmotive geprüft. | Die Shop-Links führten zu öffentlichen Produktseiten mit CHF-Preis und «In den Warenkorb». Cascade Modell 1 kostete CHF 26.90, das Kästchen CHF 16.90 je Motiv. Der Profilaufruf lieferte HTTP 429. Die globale Auffindbarkeit in der App blieb offen. |
+| Reise-Schmuckkästchen | Den deutschen Titel «Reise-Schmuckkästchen mit gesticktem Tiermotiv» und den französischen Titel «Boîte à bijoux de voyage à motif animalier brodé» an der Kolibri-Variante öffentlich zurückgelesen. | Die neue kanonische Shop-Adresse mit dem deutschen Titel antwortete mit HTTP 200. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1)
+
+[LUXESTYLE_R330_20261128_CASCADE_VIDEO]

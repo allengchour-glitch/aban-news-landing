@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 329,
-  "updatedAt": "2026-11-28T20:29:23Z",
+  "revision": 330,
+  "updatedAt": "2026-11-28T21:31:29Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51149,6 +51149,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt"
       ]
+    },
+    {
+      "revision": 330,
+      "at": "2026-11-28T21:31:29Z",
+      "summary": "Der 18-Sekunden-Schnittplan für Cascade Modell 1 sieht zum Einstieg vier Sekunden durchgehende Makroaufnahme vor. Die editierbaren Texteinblendungen und vier Folien des privaten Drehbuchs folgen diesem Ablauf. Die französische Modellauswahl und die zwei Produktseiten im Shop-Kanal wurden öffentlich geprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1"
+      ]
     }
   ],
   "salesGoal": {
@@ -83973,5 +83981,106 @@
     },
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt",
     "nextStep": "Die öffentliche Suche nach Shopname und Domain lieferte um 21.29 Uhr Zürich keinen Treffer. Der Eingang der angekündigten Bestätigungsmail an info@luxestyle.ch und die Freischaltung sind offen."
+  },
+  "run330": {
+    "masterId": "luxe_cascade_creolen_20261122",
+    "productId": "15431606829441",
+    "variantId": "67870931517831",
+    "variant": "Modell 1",
+    "editList": {
+      "status": "Schnittvorlage",
+      "seconds": 18,
+      "shots": [
+        [
+          "B",
+          0,
+          4
+        ],
+        [
+          "A",
+          4,
+          10
+        ],
+        [
+          "C",
+          10,
+          15
+        ],
+        [
+          "A",
+          15,
+          18
+        ]
+      ],
+      "sourceCommit": "861e456665b32d8f162a7ff5e52bcc24a3dccc95",
+      "intervalCases": 7,
+      "fullPythonFfprobeCheck": "offen",
+      "openingSubject": "Verbindungsring"
+    },
+    "textLayer": {
+      "format": "ASS",
+      "sourceBlob": "3a39a8d85f8b8762d130c51e06a7e3b64658b0a4",
+      "sourceCommit": "63ac0894a75f54b9c2630e31a125d7744211d5a1",
+      "checked": [
+        "Zeitpunkte",
+        "drei Bildfelder",
+        "Textbreiten mit der vorgesehenen Schrift"
+      ],
+      "projectedContrastRatio": "10:1",
+      "rendered": false,
+      "noOverlayFromToSeconds": [
+        10,
+        15
+      ],
+      "endSearchTerm": "Creolen Cascade"
+    },
+    "shopChannel": {
+      "shopifyShopId": "94368563585",
+      "channelPublicationId": "301971014017",
+      "profileId": "58drqct2j3",
+      "publicProfileResponse": 429,
+      "globalAppSearchResult": "offen, Suchlink ohne Ergebnisliste und Katalogzugang oauth_client_changed",
+      "items": [
+        {
+          "productId": "15431606829441",
+          "priceCHF": "26.90",
+          "variant": "Modell 1"
+        },
+        {
+          "productId": "16654353695111",
+          "priceCHF": "16.90",
+          "variants": 6,
+          "publicTitleDe": "Reise-Schmuckkästchen mit gesticktem Tiermotiv",
+          "publicTitleFr": "Boîte à bijoux de voyage à motif animalier brodé",
+          "canonical": "https://shop.com/products/16654353695111/reise-schmuckkaestchen-mit-gesticktem-tiermotiv",
+          "httpStatus": 200
+        }
+      ],
+      "publicChecks": [
+        "Weiterleitung von shop.app zu shop.com",
+        "CHF-Preis",
+        "In den Warenkorb"
+      ]
+    },
+    "shopifyFr": [
+      "Modèle",
+      "Modèle 1",
+      "Modèle 2"
+    ],
+    "privateStoryboard": {
+      "existing": true,
+      "slidesChanged": 4,
+      "textFieldsChanged": 27,
+      "referencesUpdated": [
+        "Schnittplan"
+      ],
+      "versionReadBack": true,
+      "pdfPages": 4,
+      "pixelReview": "offen"
+    },
+    "masterExport": "ausstehend",
+    "missingInputs": "Drei Originalaufnahmen sowie deren Schnitt- und Werberechte",
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1",
+    "nextStep": "Für den Masterexport fehlen die drei Originalaufnahmen sowie ihre Schnitt- und Werberechte."
   }
 }
