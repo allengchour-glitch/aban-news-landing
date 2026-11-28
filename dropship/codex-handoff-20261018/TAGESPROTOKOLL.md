@@ -4108,3 +4108,17 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf)
 
 [LUXESTYLE_R334_20261128_MERCHANT_FR]
+
+### Hundewesten bei Google und Lightning-Auswahl · R335
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Hundeweste | Sechs Originalgrössen und Materialangabe im DE-/FR-Kaufweg ergänzt. Beide rosa Angebote in Google nachgelesen. | S und L je CHF 22.90, beide für kostenlose Schweizer Einträge zugelassen. Die frühere Ablehnung wegen lebender Tiere ist für diese beiden Angebote erledigt. |
+| Ladekabel | Anschluss «Lightning (iPhone)» auf Deutsch und Französisch ergänzt und die Kaufwege bis zum richtigen Formular geprüft. | Neun Ausführungen präzisiert. Alle 35 Varianten mit Preis und Bildbezug gegengeprüft. Drei Varianten zeigen nach wie vor eine abweichende Steckerbeschriftung. |
+| Lieferantenfotos | Zwei zusätzliche Quellen für den Lippenstift geprüft und eine kostenlose Anfrage zu acht SKUs aus drei Produktgruppen vorbereitet. | Keine belegten neuen Farbfotos. Der vorhandene Gmail-Entwurf ist unversendet. |
+| Übersetzungshelfer | Eigenständigen Ein-Datei-PR für den Hauptzweig vorbereitet und seine Prüfungen kontrolliert. | 19 isolierte Prüfungen und die reguläre Testsuite bestanden. PR #3280 ist offen. |
+| Social | Die sechs Kanäle und die Planung bis Ende 05.12. sowie den Materialeingang für Cascade kontrolliert. | Sechs künftige Kanaltermine am 29./30.11. Vom 01. bis 05.12. fehlen aktive Termine. Keine neuen Cascade-Originale im Eingang. |
+
+[Varianten und Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen)
+
+[LUXESTYLE_R335_20261128_MERCHANT_FREIGABEN]

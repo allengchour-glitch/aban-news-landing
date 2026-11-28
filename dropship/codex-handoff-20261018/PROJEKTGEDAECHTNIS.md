@@ -1,3 +1,13 @@
+# R335 · Hundewesten bei Google und Lightning-Auswahl · 28.11.2026
+
+Die französischen Angebote der rosa Hundeweste in S und L sind nach der DE-/FR-Produktkorrektur für kostenlose Schweizer Google-Einträge zugelassen. Beim Magnetkabel ist die Lightning-Auswahl für neun Ausführungen präzisiert. Die Bildanfrage für acht SKUs ist als Gmail-Entwurf gespeichert. Der geprüfte Übersetzungsfix liegt isoliert in PR #3280.
+
+Die zwei Hundewesten-Freigaben sind abgeschlossen. Für acht SKU-Originalfotos den vorhandenen CJ-Entwurf nur nach Versandfreigabe senden. Die separate Öl-Sprühflaschen-Anfrage besteht bereits. Für PR #3280 den autorisierten Merge abwarten, anschliessend die nächste legitime Anwendung getrennt prüfen. Ablaufkontrollen vom 29.11. wie in R334 dokumentiert. Für Dezember fehlen freigegebene Medien und für Cascade die Originalaufnahmen mit Rechten. [Prüfprotokoll und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen)
+
+[LUXESTYLE_R335_20261128_MERCHANT_FREIGABEN]
+
+---
+
 # R334 · Grundpreise bei Google und Doppelnapf auf Französisch · 28.11.2026
 
 Google hat Grundpreismenge und SEO-Titel für alle sechs deutschen Lippenstiftangebote übernommen. Auf der französischen Doppelnapf-Seite sind Titel, Produktbeschreibung, Suchvorschau und die sieben Farben live. Der Übersetzungshelfer wurde auf dem Arbeitsbranch für unvollständige Antworten korrigiert. Die 19 isolierten Prüfungen des Helfers liefen erfolgreich. Eine produktive Ausführung ist offen.

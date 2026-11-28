@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 334,
-  "updatedAt": "2026-11-28T22:36:07Z",
+  "revision": 335,
+  "updatedAt": "2026-11-28T22:55:05Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51194,6 +51194,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
       ]
+    },
+    {
+      "revision": 335,
+      "at": "2026-11-28T22:55:05Z",
+      "summary": "Die französischen Angebote der rosa Hundeweste in S und L sind nach der DE-/FR-Produktkorrektur für kostenlose Schweizer Google-Einträge zugelassen. Beim Magnetkabel ist die Lightning-Auswahl für neun Ausführungen präzisiert. Die Bildanfrage für acht SKUs ist als Gmail-Entwurf gespeichert. Der geprüfte Übersetzungsfix liegt isoliert in PR #3280.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen"
+      ]
     }
   ],
   "salesGoal": {
@@ -84284,5 +84292,46 @@
     },
     "nextStep": "Beim Lippenstift die noch fehlende Übernahme der Farbnamen getrennt von den Fotoablehnungen für 02 und 03 prüfen. Am 29.11. im bestehenden Morgenlauf zwei deutsche 404-Angebote und im 19-Uhr-Lauf die beiden französischen Schmuckangebote nach dem erwarteten Ablauf von 18.47 Uhr Zürich nachlesen. Für dunkelblaue Näpfe, die genannten Ladekabel und die Öl-Sprühflasche nur passende belegte Fotos verwenden.",
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
+  },
+  "run335": {
+    "merchantAccount": "5797470070",
+    "shop": "luxestyle.ch",
+    "dogVest": {
+      "productId": "15458640757121",
+      "freeListingsApprovedCH": [
+        "67948234768775",
+        "67948234834311"
+      ],
+      "source": "10762220830",
+      "locale": "fr",
+      "googleCheckedAt": "2026-11-28T22:52:03Z",
+      "remainingFreeListingIssueForThese": []
+    },
+    "cable": {
+      "productId": "15452603187585",
+      "clarifiedLightningVariants": 9,
+      "verifiedVariantCount": 35
+    },
+    "cj": {
+      "draftId": "r8260194784980590449",
+      "messageId": "1a2245b726b63355",
+      "count": 8,
+      "state": "draft, Versandfreigabe angefragt"
+    },
+    "translator": {
+      "pullRequest": 3280,
+      "head": "9b8b84c80abdceb0e6e9fcc86388a802f7a24622",
+      "state": "Entwurf, nicht gemergt",
+      "offlineChecks": 19
+    },
+    "futureQueue": {
+      "objects": 5,
+      "channelDates": 6,
+      "lastScheduled": "2026-11-30",
+      "uncovered": "01.–05.12.2026"
+    },
+    "nextStep": "Die zwei Hundewesten-Freigaben sind abgeschlossen. Für acht SKU-Originalfotos den vorhandenen CJ-Entwurf nur nach Versandfreigabe senden. Die separate Öl-Sprühflaschen-Anfrage besteht bereits. Für PR #3280 den autorisierten Merge abwarten, anschliessend die nächste legitime Anwendung getrennt prüfen. Ablaufkontrollen vom 29.11. wie in R334 dokumentiert. Für Dezember fehlen freigegebene Medien und für Cascade die Originalaufnahmen mit Rechten.",
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen",
+    "merchantSampleCursorNext": "CGM="
   }
 }
