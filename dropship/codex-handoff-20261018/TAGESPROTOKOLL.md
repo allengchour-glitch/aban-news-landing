@@ -4059,3 +4059,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1)
 
 [LUXESTYLE_R330_20261128_CASCADE_VIDEO]
+
+### Shop-Beschreibung und Ringdetail im Drehbuch · R331
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Reise-Schmuckkästchen | Die unbelegte Taschenpassform durch sechs wählbare Stickmotive ersetzt und die französische Beschreibung abgeglichen. | Deutsch und Französisch im Onlineshop sowie Deutsch auf Shop bestätigt. Kolibri und fünf weitere Motive kosten je CHF 16.90. |
+| Cascade | Vier Drehbuchseiten angesehen und den unteren Ring im Makro-Foto markiert. | Pfeil und Text im PDF geprüft. Die drei Originalaufnahmen und ihre Werberechte fehlen. Die technische Prüfung mit neutralen Clips blieb nach Verbindungsabbruch offen. |
+| Metricool | Kanalidentitäten, künftige Termine und Auslieferungen bestehender Beiträge gelesen. | 18 bestätigte Kanalauslieferungen am 28.11. Am 30.11. sind ausschliesslich zwei Pinterest-Beiträge terminiert. Vom 01. bis 05.12. fehlen aktive Termine auf allen sechs Kanälen. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch)
+
+[LUXESTYLE_R331_20261128_SHOP_CASCADE]

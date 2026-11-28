@@ -1,3 +1,11 @@
+# R331 · Shop-Beschreibung und Ringdetail im Drehbuch · 28.11.2026
+
+Die Shop-Beschreibung des Reise-Schmuckkästchens nennt die sechs wählbaren Stickmotive. Der neue Text ist in beiden Sprachen bei LuxeStyle und auf der deutschen Shop-Seite bestätigt. Im Drehbuch für Cascade Modell 1 markiert jetzt ein Pfeil den unteren Verbindungsring, der gefilmt werden soll. Für den fertigen Film fehlen weiterhin die drei Originalaufnahmen und ihre Nutzungsrechte. Vom 1. bis 5. Dezember fehlen bestätigte Termine auf allen sechs Kanälen. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch)
+
+[LUXESTYLE_R331_20261128_SHOP_CASCADE]
+
+---
+
 # R330 · Cascade-Modell 1 · Schnitt und Texteinblendungen · 28.11.2026
 
 Der 18-Sekunden-Schnittplan für Cascade Modell 1 sieht zum Einstieg vier Sekunden durchgehende Makroaufnahme vor. Die editierbaren Texteinblendungen und vier Folien des privaten Drehbuchs folgen diesem Ablauf. Die französische Modellauswahl und die zwei Produktseiten im Shop-Kanal wurden öffentlich geprüft. Für den Masterexport fehlen die drei Originalaufnahmen sowie ihre Schnitt- und Werberechte. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1)

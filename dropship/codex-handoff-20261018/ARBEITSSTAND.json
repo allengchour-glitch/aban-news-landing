@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 330,
-  "updatedAt": "2026-11-28T21:31:29Z",
+  "revision": 331,
+  "updatedAt": "2026-11-28T21:48:35Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51157,6 +51157,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1"
       ]
+    },
+    {
+      "revision": 331,
+      "at": "2026-11-28T21:48:35Z",
+      "summary": "Die Shop-Beschreibung des Reise-Schmuckkästchens nennt die sechs wählbaren Stickmotive. Der neue Text ist in beiden Sprachen bei LuxeStyle und auf der deutschen Shop-Seite bestätigt. Im Drehbuch für Cascade Modell 1 markiert jetzt ein Pfeil den unteren Verbindungsring, der gefilmt werden soll.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch"
+      ]
     }
   ],
   "salesGoal": {
@@ -84082,5 +84090,49 @@
     "missingInputs": "Drei Originalaufnahmen sowie deren Schnitt- und Werberechte",
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/f78cfe11388e3fc87ca7b7f200e2da4f056f584a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#shop-app-von-shopify-und-schnitt-für-cascade-modell-1",
     "nextStep": "Für den Masterexport fehlen die drei Originalaufnahmen sowie ihre Schnitt- und Werberechte."
+  },
+  "run331": {
+    "masterId": "luxe_cascade_creolen_20261122",
+    "productId": "15431606829441",
+    "variantId": "67870931517831",
+    "originalsAndRights": "Drei Originalaufnahmen und ihre Schnitt- und Werberechte fehlen.",
+    "storyboard": {
+      "revision": "EALQMjgt6GU2UQ",
+      "before": "Vier gerenderte Seiten angesehen",
+      "after": "Unteren Verbindungsring auf Seite 2 gekennzeichnet und im exportierten Bildausschnitt geprüft. Die Zeichenanweisungen der drei übrigen Seiten blieben identisch."
+    },
+    "technicalCheck": "Python, ffprobe und libass verfügbar. Ausführung mit Prüfclips durch Verbindungsabbruch ohne bestätigtes Ergebnis.",
+    "shop": {
+      "productId": "16654353695111",
+      "referenceVariant": "67843310649735",
+      "priceCHF": "16.90",
+      "variants": 6,
+      "confirmed": [
+        "öffentliche deutsche Beschreibung",
+        "öffentliche französische Beschreibung",
+        "öffentliche Shop-Beschreibung auf Deutsch"
+      ]
+    },
+    "metricool": {
+      "brandId": "6227837",
+      "readAtLocal": "2026-11-28T22:34:00+01:00",
+      "publishedObserved": {
+        "instagram": 9,
+        "facebook": 4,
+        "tiktok": 1,
+        "pinterest": 2,
+        "threads": 2
+      },
+      "datesWithNoConfirmedSlotAllChannels": [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "ownPublication": false
+    },
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch",
+    "nextStep": "Wenn neue Medien eingehen, die drei Einstellungen der Variante zuordnen und die Rechte prüfen. Für freie Dezember-Termine einen inhaltlich und rechtlich freigegebenen neuen Beitrag suchen."
   }
 }
