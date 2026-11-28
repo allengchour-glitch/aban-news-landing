@@ -1,3 +1,11 @@
+# R329 · Inhaber hat das Gründerprofil beim Schweizer-Marktplatz eingereicht · 28.11.2026
+
+Der Inhaber hat das LuxeStyle-Gründerprofil beim Schweizer-Marktplatz eingereicht. Die im Chat gezeigte Bestätigung lautet «Eintrag eingereicht». Der Betreiber prüft die Angaben und kündigt eine E-Mail bei Veröffentlichung oder Rückfragen an. Die öffentliche Suche nach Shopname und Domain lieferte um 21.29 Uhr Zürich keinen Treffer. Der Eingang der angekündigten Bestätigungsmail an info@luxestyle.ch und die Freischaltung sind offen. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt)
+
+[LUXESTYLE_R329_20261128_SCHWEIZER_MARKTPLATZ]
+
+---
+
 # R328 · Organische Suche für Jacken und Schmuck · 28.11.2026
 
 Die deutschen und französischen Einstiege für Jacken, Schmuckaufbewahrung und Gothic-Schmuck führen zu geprüften Produkten. Der Wechsel zwischen den Jackenausführungen und den Stickmotiven des Reise-Schmuckkästchens wurde im mobilen Shop nachvollzogen. Die beiden äussersten Ringgrössen wurden in beiden Sprachen bis zur Varianten-ID im Formular geprüft. Alle sechs Kategorieseiten stehen in der Sitemap. Für die drei betroffenen Altangebote den Ursprung im Feed CHF_99383214465 und eine gezielte Bereinigung prüfen. Für die Einreichung des vorbereiteten Schweizer-Marktplatz-Profils stehen die Zustimmung zu den AGB und zur Übermittlung aus. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse)

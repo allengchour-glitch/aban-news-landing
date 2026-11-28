@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 328,
-  "updatedAt": "2026-11-28T20:24:06Z",
+  "revision": 329,
+  "updatedAt": "2026-11-28T20:29:23Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51141,6 +51141,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse"
       ]
+    },
+    {
+      "revision": 329,
+      "at": "2026-11-28T20:29:23Z",
+      "summary": "Der Inhaber hat das LuxeStyle-Gründerprofil beim Schweizer-Marktplatz eingereicht. Die im Chat gezeigte Bestätigung lautet «Eintrag eingereicht». Der Betreiber prüft die Angaben und kündigt eine E-Mail bei Veröffentlichung oder Rückfragen an.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt"
+      ]
     }
   ],
   "salesGoal": {
@@ -83940,5 +83948,30 @@
     },
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse",
     "nextStep": "Für die drei betroffenen Altangebote den Ursprung im Feed CHF_99383214465 und eine gezielte Bereinigung prüfen. Für die Einreichung des vorbereiteten Schweizer-Marktplatz-Profils stehen die Zustimmung zu den AGB und zur Übermittlung aus."
+  },
+  "run329": {
+    "taskId": "seo-landing-visibility-20261101",
+    "directory": "Schweizer-Marktplatz",
+    "submittedBy": "Inhaber",
+    "submissionEvidence": "Vom Inhaber im Chat gezeigte Bestätigungsseite «Eintrag eingereicht».",
+    "submissionStatus": "eingereicht",
+    "providerReview": "Prüfung der Angaben ausstehend",
+    "notification": "Der Betreiber meldet sich bei Veröffentlichung oder Rückfragen per E-Mail.",
+    "confirmationMail": {
+      "recipient": "info@luxestyle.ch",
+      "dispatch": "vom Anbieter als unterwegs angekündigt",
+      "received": "unbestätigt"
+    },
+    "publishedProfile": "unbestätigt",
+    "publicSearch": {
+      "checkedAt": "2026-11-28T21:29:00+01:00",
+      "queries": [
+        "LuxeStyle",
+        "luxestyle.ch"
+      ],
+      "responsePerQuery": "Keine Einträge gefunden"
+    },
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt",
+    "nextStep": "Die öffentliche Suche nach Shopname und Domain lieferte um 21.29 Uhr Zürich keinen Treffer. Der Eingang der angekündigten Bestätigungsmail an info@luxestyle.ch und die Freischaltung sind offen."
   }
 }

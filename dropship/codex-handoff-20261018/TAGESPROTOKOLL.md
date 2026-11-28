@@ -4036,3 +4036,13 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse)
 
 [LUXESTYLE_R328_20261128_KUNDENGEWINNUNG]
+
+### R329 · Inhaber hat das Gründerprofil beim Schweizer-Marktplatz eingereicht
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Schweizer-Marktplatz | Die vom Inhaber gezeigte Bestätigung «Eintrag eingereicht» mit der öffentlichen Suche nach «LuxeStyle» und «luxestyle.ch» abgeglichen. | Der Inhaber hat den Eintrag übermittelt. Der Betreiber prüft die Angaben. Um 21.29 Uhr Zürich meldeten beide Suchen «Keine Einträge gefunden». Die Bestätigung an info@luxestyle.ch ist angekündigt. Maileingang und Freischaltung sind offen. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/941e9180d63db438210274c2f1da62a910a81aa5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#schweizer-marktplatz--einreichung-bestätigt)
+
+[LUXESTYLE_R329_20261128_SCHWEIZER_MARKTPLATZ]
