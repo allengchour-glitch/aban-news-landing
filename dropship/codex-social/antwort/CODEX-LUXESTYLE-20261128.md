@@ -713,3 +713,9 @@ Zur Wiederaufnahme der Druckvorschau ist im Entwurf die Layout-Prüfsumme `ed303
 **Profiltext für den Schweizer-Marktplatz.** «LuxeStyle CH ist ein Onlineshop aus Belp für Schmuck und Geschenkideen. Im Sortiment finden sich Creolen, Armbänder und Reise-Schmuckkästchen für Ringe, Ketten und Ohrringe.» Als Ziel ist [luxestyle.ch](https://luxestyle.ch/) vorgesehen.
 
 **Google Merchant und Material.** Der HYPD-Merchant-Zugang zeigte LuxeStyle CH `5797470070`. Eine gezielte Zehner-Stichprobe lieferte für die drei bekannten deutschsprachigen Altangebote im Feed `CHF_99383214465` weiterhin `landing_page_error` für kostenlose Einträge in CH und LI (Handschuhe `15447921066369/56052967211393`, Ohrringe `15449118179713/55879464386945`, Ring `15449477677441/55882200711553`). Der frühere CJ-Mailverlauf und der private Cascade-Materialeingang enthielten keinen neuen verwendbaren Fotobeleg oder Originaltake. [Merchant-Diagnose](https://merchants.google.com/mc/products/diagnostics?a=5797470070)
+
+### Schweizer-Marktplatz · Einreichung bestätigt
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Verzeichniseintrag | Die vom Inhaber gezeigte Anbieterbestätigung «Eintrag eingereicht» mit der öffentlichen Verzeichnissuche abgeglichen. | Der Inhaber hat den Eintrag eingereicht. Der Anbieter prüft die Angaben und kündigt eine E-Mail an info@luxestyle.ch an. Um 21.29 Uhr Zürich fand die öffentliche Suche unter «LuxeStyle» und «luxestyle.ch» noch kein Profil. Die Einreichung ist abgeschlossen, die Freischaltung steht aus. [Suche nach Shopname](https://schweizer-marktplatz.ch/de/suche/?q=LuxeStyle) · [Suche nach Domain](https://schweizer-marktplatz.ch/de/suche/?q=luxestyle.ch) |
