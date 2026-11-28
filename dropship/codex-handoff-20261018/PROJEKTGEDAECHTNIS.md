@@ -1,3 +1,13 @@
+# R337 · Ergänzung zur Notizbuch-Vorschau und zum Kaufabgleich · 29.11.2026
+
+Für das gestaltbare Spiralnotizbuch fehlt im mobilen Editor 6.4.0 die Konfiguration für eine Produktansicht. Die beiden geprüften Printful-Vorlagen liefern Layoutgrafiken. Eine isolierte Probe der Vorderseite mit 800 × 800 Pixeln zeigte die Spiralzeichnung mit gestricheltem Druckbereich. Die Ursachensuche ist abgeschlossen. Für Vorder- und Rückseite der tatsächlichen Notizbuchvariante je eine fotografische Vorlage mit kommerziellen Nutzungsrechten zuordnen. Position, Ausrichtung und Grenzen des Druckbereichs je Seite am realen Produkt prüfen. [Technischer Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch)
+
+Der neue Kaufauftrag ist in der bestehenden Automation gespeichert. Der nächste vorgesehene Lauf ist am 29.11. um 08.00 Uhr Zürich. Die Folgeprüfung erfasst auch spätere Zahlungen auf Bestellungen, deren Erstellzeit nach dem 28.11. um 23.56.54 Uhr Zürich liegt. Der letzte bestätigte Prüfstand endet am 29.11. um 00.05.50 Uhr Zürich. [Gespeicherter Auftrag](https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch)
+
+[LUXESTYLE_R337_20261129_ERGAENZUNG]
+
+---
+
 # R336 · Kaufwege und neuer Kaufauftrag · 28./29.11.2026
 
 Zwei schwarze 19-cm-Lederarmbänder sind direkt aus der deutschen und französischen Kollektion auswählbar. Die Kaufwege für den Adventskalender, den Weihnachtspyjama, die Uhrenbox und das gestaltbare Notizbuch wurden korrigiert und gezielt öffentlich geprüft.

@@ -4150,3 +4150,12 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg 29.11.](https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md)
 
 [LUXESTYLE_R336_20261129_KAUFWEGE]
+
+### Ergänzung zu R336 · Notizbuch-Vorschau und Kaufabgleich
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Notizbuch-Vorschau | Die fehlende Produktansicht im öffentlichen Editor 6.4.0 mit der konfigurierten Tassen-Vorschau verglichen. Die Printful-Vorlagen für beide Seiten und die Zuordnung der Frontvorlage im bestehenden Helfer geprüft. | Beim Notizbuch fehlt der Verweis auf eine Produktansicht. Beide vorhandenen Vorlagen sind technische Layoutgrafiken. Die private Frontprobe mit 800 × 800 Pixeln zeigt die Spirale und den gestrichelten Druckrahmen. Eine lokale Ausnahme zur Bildklassifizierung bestand fünf Vergleichsfälle. Die Ursache ist geklärt. Für die öffentliche Vorschau fehlen passende, kommerziell nutzbare Fotos beider Seiten und der Geometrieabgleich. [Technischer Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch) |
+| Kaufabgleich | Den gespeicherten neuen Auftrag in der bestehenden Automation samt Zeitplan, Zeitzone, Umgebung und nächster Ausführung zurückgelesen. | 08/14/19 Uhr Zürich, nächster vorgesehener Termin am 29.11. um 08.00 Uhr. Der Abgleich umfasst später bezahlte, seit der exklusiven Baseline erstellte Aufträge. Der letzte Bestellabgleich endete am 29.11. um 00.05.50 Uhr Zürich. [Gespeicherter Auftrag](https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch) |
+
+[LUXESTYLE_R337_20261129_ERGAENZUNG]

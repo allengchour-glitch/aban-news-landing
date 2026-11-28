@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 336,
-  "updatedAt": "2026-11-28T23:14:23Z",
+  "revision": 337,
+  "updatedAt": "2026-11-28T23:18:06Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -46389,13 +46389,23 @@
       "createdAfterExclusive": "2026-11-28T22:56:54Z",
       "checkedThroughInclusive": "2026-11-28T23:05:50Z",
       "lastEvidence": "Im vollständig abgefragten ersten Zeitfenster gab es keine Bestellung.",
-      "nextAllowedStep": "Im nächsten bestehenden Lauf ab dem letzten bestätigten Zeitende gezielt neue Shopify-Bestellungen prüfen. Nur einen belegten bezahlten Kauf als Treffer dokumentieren.",
+      "nextAllowedStep": "Im nächsten bestehenden Lauf neu erstellte sowie seit dem letzten Prüfstand aktualisierte Shopify-Aufträge gezielt auf erfolgreiche Zahlung prüfen. Die Erstellzeit muss nach der exklusiven Baseline liegen. Nach dem ersten belegten Treffer den gesonderten Kaufabgleich beenden.",
       "acceptance": "Neuer positiver, bezahlter, nicht stornierter und nicht vollständig erstatteter Nicht-Test-Auftrag mit erfolgreicher positiver Nicht-Test-SALE/CAPTURE eines Zahlungsanbieters.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
       ],
       "requiresFreshVerification": true,
-      "assignedRole": "Codex"
+      "assignedRole": "Codex",
+      "automationReadback": {
+        "scheduleLocal": [
+          "08:00",
+          "14:00",
+          "19:00"
+        ],
+        "timezone": "Europe/Zurich",
+        "nextAtReadback": "2026-11-29T08:00:00+01:00",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
+      }
     }
   ],
   "history": [
@@ -51228,6 +51238,15 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+      ]
+    },
+    {
+      "revision": 337,
+      "at": "2026-11-28T23:18:06Z",
+      "summary": "Ergänzung zu R336. Die Ursache der fehlenden Produktansicht des Notizbuchs wurde belegt. Die gespeicherte bestehende Automation berücksichtigt nachträglich bezahlte Aufträge innerhalb des neuen Kaufziels.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
       ]
     }
   ],
@@ -84498,6 +84517,43 @@
     "reports": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+    ]
+  },
+  "addendum337": {
+    "appliesTo": "R336",
+    "localDate": "2026-11-29",
+    "notebookPreview": {
+      "productVariantId": "55893188411777",
+      "publicEditorVersion": "6.4.0",
+      "cause": "Kein Verweis auf eine Produktansicht konfiguriert",
+      "sourceFront": {
+        "width": 728,
+        "height": 728,
+        "sha256": "a105886befaed35c7c92abd421872020626dfbc9f9958dc3a87fc7682b940e0f"
+      },
+      "testedFront": {
+        "width": 800,
+        "height": 800,
+        "result": "Layoutzeichnung mit Spirale und gestricheltem Druckbereich"
+      },
+      "backSource": "Layoutgrafik",
+      "classifier": {
+        "helper": "pod/v6/werkzeug/vorschau_daten_bauen.mjs",
+        "outcome": "Die vorhandene Frontvorlage wurde anhand des URL-Pfads als Foto eingeordnet. Die private Ausnahme bestand fünf Vergleichsfälle.",
+        "liveWrite": false
+      },
+      "nextStep": "Für Vorder- und Rückseite der tatsächlichen Notizbuchvariante je eine fotografische Vorlage mit kommerziellen Nutzungsrechten zuordnen. Position, Ausrichtung und Grenzen des Druckbereichs je Seite am realen Produkt prüfen."
+    },
+    "existingPurchaseTask": {
+      "id": "paid-order-followup-20261128",
+      "ordersCreatedAfterExclusive": "2026-11-28T22:56:54Z",
+      "lastVerifiedThroughInclusive": "2026-11-28T23:05:50Z",
+      "followUp": "Seit der letzten Prüfung aktualisierte sowie neu erstellte Aufträge nach Erstellzeit-Baseline prüfen",
+      "newOrderQueryInAddendum": false
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
     ]
   }
 }
