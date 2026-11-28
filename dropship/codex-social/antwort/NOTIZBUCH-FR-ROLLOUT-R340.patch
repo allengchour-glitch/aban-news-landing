@@ -283,6 +283,31 @@ diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rol
 diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
 --- a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
 +++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
+@@ -147,12 +147,12 @@
+   { id: 'L03', was: 'Apply: Produkt-/Varianten-Gate unmittelbar vor dem Write weg', edits: [z('skript', "if (x.kind === 'editor') produktPruefen(p, { id: x.id, handle: x.handle, variantIds: x.expectedVariantIds });", null), z('skript', 'else blockerProduktPruefen(p, BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);', null)] },
+   { id: 'L04', was: 'Apply: Storefront-/Canonical-Gate unmittelbar vor dem Write weg', edits: [s('skript', 'BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);\n  await storefrontPruefen(p);', 'BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);')] },
+   { id: 'L05', was: 'Rollback prüft die Produkt-Identität nicht', edits: [z('skript', 'produktIdentitaetPruefen(p, x.id, x.handle);', null)] },
+-  { id: 'L06', was: 'Rollback überschreibt eine fremd veränderte Beschreibung (Hash-Schutz weg)', edits: [z('skript', 'if (frischSha !== x.nachherSha256) throw Object.assign', null)] },
++  { id: 'L06', was: 'Rollback überschreibt eine fremd veränderte Beschreibung (Hash-Schutz weg)', edits: [z('skript', 'if (frischSha !== x.vorherSha256 && frischSha !== x.nachherSha256) throw Object.assign', null)] },
+   { id: 'L07', was: 'Rollback erkennt «schon zurückgestellt» nicht', edits: [s('skript', "if (frischSha === x.vorherSha256) {\n    buche(zeile, { state: 'already-rolled-back'", "if (false) {\n    buche(zeile, { state: 'already-rolled-back'")] },
+-  { id: 'L08', was: 'Rollback fasst auch Zeilen an, bei denen der Apply nichts geschrieben hat (Sperren, schon auf Ziel)', edits: [z('skript', 'if (!ROLLBACK_SCHREIBBAR.includes(x.applyState)) {', zeileErsetzt('!ROLLBACK_SCHREIBBAR.includes(x.applyState)', 'false'))] },
++  { id: 'L08', was: 'Rollback fasst auch Zeilen an, bei denen der Apply nichts geschrieben hat (Sperren, schon auf Ziel)', edits: [z('skript', 'if (!ROLLBACK_SCHREIBBAR.includes(x.applyState) && !ROLLBACK_SCHREIBBAR.includes(x.applyFrState)) {', zeileErsetzt('!ROLLBACK_SCHREIBBAR.includes(x.applyState)', 'false'))] },
+   { id: 'L09', was: 'Rollback bricht beim ersten fehlgeschlagenen Produkt ab', edits: [z('skript', 'offen.push(e.message);', zeileErsetzt('offen.push(e.message);', 'offen.push(e.message); throw e;'))] },
+   { id: 'L10', was: 'Rollback endet auch mit offenen Produkten grün', edits: [z('skript', 'if (offen.length) throw new Error(`Rollback unvollständig', zeileErsetzt('if (offen.length)', 'if (false)'))] },
+-  { id: 'L11', was: 'Rollback eines Apply ohne Write endet «grün» (Abbruch entfernt)', edits: [z('skript', 'rollbackLedgerAuswerten(ledger.products);', null)] },
++  { id: 'L11', was: 'Rollback eines Apply ohne Write endet «grün» (Abbruch entfernt)', edits: [z('skript', 'rollbackLedgerAuswerten(ledger.products.map(', null)] },
+   { id: 'L12', was: 'Ledger-Zustand wird beim Rollback nicht auf die erlaubte Liste geprüft', edits: [z('skript', 'if (!planById.has(x.id) || ids.has(x.id) || !APPLY_LEDGER_ZUSTAENDE.includes(x.state))', zeileErsetzt(' || !APPLY_LEDGER_ZUSTAENDE.includes(x.state)', ''))] },
+   { id: 'L13', was: 'Rollback-Ausgabe «changed» zählt alle Ledger-Zeilen statt der Writes', edits: [z('skript', "changed: zaehle(ledger, 'rolled-back')", zeileErsetzt("changed: zaehle(ledger, 'rolled-back')", 'changed: ledger.products.length'))] },
+   { id: 'L14', was: 'Apply-Ausgabe «changed» zählt alle Ledger-Zeilen statt der Writes', edits: [z('skript', "changed: zaehle(ledger, 'applied')", zeileErsetzt("changed: zaehle(ledger, 'applied')", 'changed: ledger.products.length'))] },
+@@ -166,7 +166,7 @@
+   { id: 'L22', was: 'Rollback verlangt wieder Status/Kaufbarkeit/Varianten (ENTWURF blockiert)', edits: [z('skript', 'produktIdentitaetPruefen(p, x.id, x.handle);', '  produktPruefen(p, { id: x.id, handle: x.handle, variantIds: x.expectedVariantIds });')] },
+   { id: 'L23', was: 'Rollback vermerkt einen ENTWURF nicht im Ledger', edits: [z('skript', "if (frisch.status !== 'ACTIVE') hinweise.push", null)] },
+   { id: 'L24', was: 'Apply trägt den Zustand «rolled-back» statt «applied» ins Ledger', edits: [z('skript', "buche(zeile, { state: okZustand, sha256: sha256(soll), readAt: new Date().toISOString() });", "  buche(zeile, { state: 'rolled-back', sha256: sha256(soll), readAt: new Date().toISOString() });")] },
+-  { id: 'L32', was: 'Rollback vergleicht den Live-Hash mit dem Vorher- statt dem Nachher-Hash', edits: [z('skript', 'if (frischSha !== x.nachherSha256) throw Object.assign', zeileErsetzt('x.nachherSha256', 'x.vorherSha256'))] },
++  { id: 'L32', was: 'Rollback vergleicht den Live-Hash mit dem Vorher- statt dem Nachher-Hash', edits: [z('skript', 'if (frischSha !== x.vorherSha256 && frischSha !== x.nachherSha256) throw Object.assign', zeileErsetzt('x.nachherSha256', 'x.vorherSha256'))] },
+   { id: 'L31', was: 'Rollback vermerkt einen Storefront-Befund nach dem Write nicht im Ledger', edits: [z('skript', "if (frisch.onlineStoreUrl) { try { await storefrontPruefen(frisch); }", null)] },
+   // ---- Workflow: der Rollback braucht keine Vorab-Tests ----------------------------------------------------------------------
+   { id: 'W15', was: 'Workflow: Lokaltests laufen auch im Rollback (Notweg hängt am Wortlaut-/SRI-Test)', edits: [s('w64', "- name: Lokaltests vor Plan und Apply\n        if: ${{ inputs.operation != 'rollback' }}\n", '- name: Lokaltests vor Plan und Apply\n')] },
 @@ -200,7 +200,7 @@
    const dir = mkdtempSync(join(tmpdir(), 'v64-mutation-'));
    const ordner = join(dir, REL);
