@@ -4083,3 +4083,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge)
 
 [LUXESTYLE_R332_20261128_MERCHANT]
+
+### Merchant-Freigaben und Kaufwege · R333
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google-Bilder | Schwarze Tischlampe und drei Lockenstabfarben je Angebot geprüft. | Die vier korrekten Fotos sind übernommen, die kostenlosen Einträge in CH und LI zugelassen. Die Bildnachkontrolle ist abgeschlossen. |
+| Lippenstift | Grundpreise für fünf weitere Farben ergänzt. Auf Deutsch und Französisch Produkttext, sichtbare Farbauswahl und Suchvorschau korrigiert. Alle sechs Varianten öffentlich geprüft. | Je Farbe CHF 23.90 für 3.5 g, CHF 682.86 pro 100 g. Bei Google waren die Mengen für 01 und 03 bereits übernommen. 02 und 03 bleiben wegen ihrer Fotos abgelehnt. |
+| Öl-Sprühflasche | Französische Produktseite und 20 Variantenbezeichnungen erfasst. Das schwarze Einzelangebot mit Google verglichen. | Google liefert französischen Titel und SEO-Text. Der kostenlose Schweizer Eintrag zu CHF 15.90 bleibt wegen des Bildes abgelehnt. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche)
+
+[LUXESTYLE_R333_20261128_MERCHANT_VARIANTEN]

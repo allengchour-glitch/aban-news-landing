@@ -1,3 +1,13 @@
+# R333 · Vier Google-Bildfreigaben und korrigierte Kaufwege · 28.11.2026
+
+Google hat das Bild der schwarzen Tischlampe und die drei korrigierten Lockenstabfotos übernommen. Alle vier Angebote sind für kostenlose Einträge in CH und LI zugelassen. Alle sechs Lippenstiftfarben zeigen im Shop ihren Grundpreis und eine benannte Farbauswahl auf Deutsch und Französisch. Die französischen Titel- und Variantenangaben der schwarzen Öl-Sprühflasche sind bei Google bestätigt.
+
+Vier offene Google-Grundpreismengen der Lippenstifte 02, 04, 05 und 06 und die neuen Angebotstitel gezielt gegenlesen. Bei 02/03 sind das richtige unbeschriftete Bild oder Rechte zum Zuschneiden offen. Für die Öl-Sprühflasche die bestehende Lieferantenanfrage weiterverwenden. Am 29.11. nach dem gemeldeten Ablauf die beiden dokumentierten 404-Angebote prüfen. [Varianten und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche)
+
+[LUXESTYLE_R333_20261128_MERCHANT_VARIANTEN]
+
+---
+
 # R332 · Google Merchant · 28.11.2026
 
 Schwarze Tischlampe und Grundpreis des Lippenstifts #03 Nude im öffentlichen Shop korrigiert. Google bestätigt drei frühere Bildkorrekturen für kostenlose Einträge in CH und LI. Für die Lampe meldet Google noch eine Bildablehnung. Für den Lippenstift steht der öffentliche Grundpreis von CHF 682.86/100 g fest. Bei Google fehlen die Mengen noch und das beschriftete Bild blockiert kostenlose Einträge.

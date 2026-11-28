@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 332,
-  "updatedAt": "2026-11-28T22:02:11Z",
+  "revision": 333,
+  "updatedAt": "2026-11-28T22:19:58Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51173,6 +51173,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge"
       ]
+    },
+    {
+      "revision": 333,
+      "at": "2026-11-28T22:19:58Z",
+      "summary": "Google hat das Bild der schwarzen Tischlampe und die drei korrigierten Lockenstabfotos übernommen. Alle vier Angebote sind für kostenlose Einträge in CH und LI zugelassen. Alle sechs Lippenstiftfarben zeigen im Shop ihren Grundpreis und eine benannte Farbauswahl auf Deutsch und Französisch. Die französischen Titel- und Variantenangaben der schwarzen Öl-Sprühflasche sind bei Google bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche"
+      ]
     }
   ],
   "salesGoal": {
@@ -84173,5 +84181,52 @@
     "staleGiftVariantId": "68338113610119",
     "nextStep": "Beim nächsten bestehenden Lauf das Bild der schwarzen Lampe und die Grundpreismengen für #03 in Google gegenprüfen. Am 29.11. nach 07.53 Uhr Zürich die deutschen 404-Angebote für Handschuhe und Ohrringe nach ihrem erwarteten Ablauf einzeln lesen. Für #03 Nude und den dunkelblauen Doppelnapf fehlt ein unbeschriftetes, variantengenaues Originalfoto.",
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge"
+  },
+  "run333": {
+    "shop": "luxestyle.ch",
+    "merchantAccount": "5797470070",
+    "languageScope": "DE für Lampe, Lockenstab und sechs Lippenstifte; FR-CH für die schwarze 470-ml-Ölsprühflasche",
+    "confirmedGoogleImagesForCHLI": [
+      "68300925141383",
+      "67879979811207",
+      "67879979843975",
+      "67879979876743"
+    ],
+    "lipstick": {
+      "productId": "15525458248065",
+      "variantIds": [
+        "67948435407239",
+        "67948435440007",
+        "67948435472775",
+        "67948435505543",
+        "67948435538311",
+        "67948435571079"
+      ],
+      "shop": "DE/FR-Titel, Beschreibung, SEO und sechs Farbauswahlen öffentlich bestätigt; je CHF 23.90, 3.5 g netto, CHF 682.86/100 g",
+      "googleQuantitySeen": [
+        "01",
+        "03"
+      ],
+      "googleFreeListingApprovedCHLI": [
+        "01",
+        "04",
+        "05",
+        "06"
+      ],
+      "blockedImage": [
+        "02",
+        "03"
+      ]
+    },
+    "oil": {
+      "productId": "15450848723329",
+      "verifiedVariant": "55889898373505",
+      "frVariantsPublished": 20,
+      "googleFrenchNameConfirmed": true,
+      "freeListingsCH": "bildbedingt abgelehnt",
+      "sampleCursorAfter": "CEQ="
+    },
+    "nextStep": "Vier offene Google-Grundpreismengen der Lippenstifte 02, 04, 05 und 06 und die neuen Angebotstitel gezielt gegenlesen. Bei 02/03 sind das richtige unbeschriftete Bild oder Rechte zum Zuschneiden offen. Für die Öl-Sprühflasche die bestehende Lieferantenanfrage weiterverwenden. Am 29.11. nach dem gemeldeten Ablauf die beiden dokumentierten 404-Angebote prüfen.",
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche"
   }
 }
