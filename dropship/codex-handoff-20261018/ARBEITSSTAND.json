@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 337,
-  "updatedAt": "2026-11-28T23:18:06Z",
+  "revision": 338,
+  "updatedAt": "2026-11-28T23:27:14Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51248,6 +51248,14 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
       ]
+    },
+    {
+      "revision": 338,
+      "at": "2026-11-28T23:27:14Z",
+      "summary": "Für das gestaltbare Notizbuch sind das standortabhängige Format, die Suchbeschreibungen, die Alternativtexte der drei Galeriebilder und die Kaufhilfe in DE/FR öffentlich überprüft. Auf der französischen Produktseite erscheinen die längere Beschreibung und Teile der Editorbedienung weiter auf Deutsch.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch"
+      ]
     }
   ],
   "salesGoal": {
@@ -84554,6 +84562,64 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
+    ]
+  },
+  "addendum338": {
+    "appliesTo": "R336/R337",
+    "localDate": "2026-11-29",
+    "notebook": {
+      "productId": "15451569324417",
+      "variantId": "55893188411777",
+      "priceCHF": "28.90",
+      "collectionId": "689870963073",
+      "provider": "Printful",
+      "catalogueModel": "474",
+      "catalogueVariant": "12141",
+      "dottedPages": 140,
+      "EUSizeCm": [
+        14.5,
+        21
+      ],
+      "usComparedWithEU": "schmaler",
+      "previousFixedDimensionsCm": [
+        14,
+        21.6
+      ],
+      "shopFields": {
+        "localizedSEODetails": [
+          "de",
+          "fr"
+        ],
+        "galleryAltImages": [
+          "Vorderseite",
+          "Rückseite",
+          "technische Zeichnung"
+        ],
+        "collectionBuyingGuide": [
+          "de",
+          "fr"
+        ],
+        "verifiedMobilePages": 4,
+        "httpStatus": 200
+      },
+      "sourceReview": {
+        "shopOverlays": {
+          "width": 1000,
+          "height": 1000,
+          "centralAlphaFront": 7,
+          "centralAlphaBack": 6,
+          "maximumAlpha": 255,
+          "correspondence": "US-Layout"
+        },
+        "officialLifestyleImages": 2,
+        "status": "Geometrische Zuordnung für die Vorschau der CH-/EU-Ausführung in den geprüften Quellen offen."
+      }
+    },
+    "sourceScope": "Shopify- und Printful-Galerie, gezielte Projekt-/Drive-Suche; Branchvergleich unvollständig.",
+    "languageGap": "Längere Produktbeschreibung und Teile der Editorbedienung im FR-Kaufweg weiterhin auf Deutsch.",
+    "nextStep": "Die verbleibenden deutschen Texte im französischen Notizbuch-Kaufweg an ihrer jeweiligen Quelle prüfen. Für eine massgetreue Produktansicht der EU-Ausführung fehlen in den geprüften Quellen passende Front- und Rückaufnahmen mit belegten Nutzungsrechten und kalibrierter Druckfläche.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch"
     ]
   }
 }

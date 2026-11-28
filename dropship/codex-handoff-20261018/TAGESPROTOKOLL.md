@@ -4159,3 +4159,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Kaufabgleich | Den gespeicherten neuen Auftrag in der bestehenden Automation samt Zeitplan, Zeitzone, Umgebung und nächster Ausführung zurückgelesen. | 08/14/19 Uhr Zürich, nächster vorgesehener Termin am 29.11. um 08.00 Uhr. Der Abgleich umfasst später bezahlte, seit der exklusiven Baseline erstellte Aufträge. Der letzte Bestellabgleich endete am 29.11. um 00.05.50 Uhr Zürich. [Gespeicherter Auftrag](https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch) |
 
 [LUXESTYLE_R337_20261129_ERGAENZUNG]
+
+### Notizbuchformat, Bildtexte und Kaufberatung · R338
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Format und Galerie | Die Shopify-Variante 55893188411777 mit Printful-Modell 474 und Variante 12141 verglichen. Die feste Formatangabe auf der Produktseite durch standortabhängige Masse ersetzt und die deutschen und französischen Suchbeschreibungen korrigiert. Drei Galeriebilder in beiden Sprachen beschrieben. | 140 punktierte Seiten. EU-Produktion rund 14,5 × 21 cm, US-Produktion schmaler. Der Produktionsort für eine Schweizer Bestellung bleibt offen. Alle sechs Alternativtexte sind im öffentlichen Shop bestätigt. |
+| Mobile Kaufhilfe | Die FAQ zum Prüfen von Vorder- und Rückseite in der deutschen und französischen Kollektion 689870963073 überarbeitet. Beide Kollektionen sowie die Produktziele auf 390 Pixel Bildschirmbreite geprüft. | Alle vier Seiten HTTP 200. Der Editor und beide Bestellformulare führen zur Variante 55893188411777 für CHF 28.90. Längere Beschreibung und Teile der Editorbedienung erscheinen im französischen Kaufweg weiter auf Deutsch. |
+| Fotografische Vorschau | Zwei 1000 × 1000 Pixel grosse Shopify-Modellansichten und zwei offizielle Galeriefotos mit den Herstellerangaben abgeglichen. Projekt und Drive gezielt auf zusätzliche Belege geprüft. | Die beiden Modellansichten verwenden das US-Format und haben im Zentrum 7/255 bzw. 6/255 Deckkraft. Für eine massgetreue EU-Vorschau fehlen in den geprüften Quellen passende Aufnahmen beider Seiten mit geklärter Nutzung und kalibrierter Druckfläche. Der Branchvergleich war unvollständig. |
+
+[Arbeitsbeleg und Originalquellen](https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch)
+
+[LUXESTYLE_R338_20261129_NOTIZBUCH_FORMAT]

@@ -1,3 +1,13 @@
+# R338 · Format und Bildtexte des gestaltbaren Notizbuchs · 29.11.2026
+
+Für das gestaltbare Notizbuch sind das standortabhängige Format, die Suchbeschreibungen, die Alternativtexte der drei Galeriebilder und die Kaufhilfe in DE/FR öffentlich überprüft. Auf der französischen Produktseite erscheinen die längere Beschreibung und Teile der Editorbedienung weiter auf Deutsch. Printful bestätigt für Modell 474 mit Variante 12141 die 140 punktierten Seiten. Das EU-Format beträgt rund 14,5 × 21 cm, die US-Ausführung ist schmaler. Welcher Standort eine Bestellung aus der Schweiz fertigt, bleibt offen.
+
+Die verbleibenden deutschen Texte im französischen Notizbuch-Kaufweg an ihrer jeweiligen Quelle prüfen. Für eine massgetreue Produktansicht der EU-Ausführung fehlen in den geprüften Quellen passende Front- und Rückaufnahmen mit belegten Nutzungsrechten und kalibrierter Druckfläche. [Format und Bildbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/9b16eef5aeebc22593bf1d79ffa6fac543c88ab4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#format-und-bildbeschreibungen-am-notizbuch)
+
+[LUXESTYLE_R338_20261129_NOTIZBUCH_FORMAT]
+
+---
+
 # R337 · Ergänzung zur Notizbuch-Vorschau und zum Kaufabgleich · 29.11.2026
 
 Für das gestaltbare Spiralnotizbuch fehlt im mobilen Editor 6.4.0 die Konfiguration für eine Produktansicht. Die beiden geprüften Printful-Vorlagen liefern Layoutgrafiken. Eine isolierte Probe der Vorderseite mit 800 × 800 Pixeln zeigte die Spiralzeichnung mit gestricheltem Druckbereich. Die Ursachensuche ist abgeschlossen. Für Vorder- und Rückseite der tatsächlichen Notizbuchvariante je eine fotografische Vorlage mit kommerziellen Nutzungsrechten zuordnen. Position, Ausrichtung und Grenzen des Druckbereichs je Seite am realen Produkt prüfen. [Technischer Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e8fdcecb989aa58703a99be420d2206546d992f3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#produktvorschau-im-gestaltbaren-notizbuch)
