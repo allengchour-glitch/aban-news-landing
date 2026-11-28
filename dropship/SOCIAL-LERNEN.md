@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-11-28 14:17 UTC
+# Social-Lernen — Stand 2026-11-28 20:22 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pinterest 431 · Facebook-Reels 101 · YouTube 86 → **664 Inhalte**; 7 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 257 · TikTok 150 · Pinterest 433 · Facebook-Reels 101 · YouTube 86 → **669 Inhalte**; 5 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -13,13 +13,13 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | beauty | 27 | 1.42 | 1.39 | ja |
 | gadget | 46 | 1.27 | 1.03 | ja |
 | kinder | 27 | 1.25 | 1.00 | ja |
-| mode | 113 | 1.23 | 1.01 | ja |
+| mode | 114 | 1.23 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
-| fitness | 19 | 1.14 | 1.10 | ja |
-| allgemein | 151 | 1.03 | 1.00 | ja |
-| schmuck | 31 | 0.98 | 0.98 | ja |
-| home | 147 | 0.97 | 0.98 | ja |
-| kueche | 48 | 0.96 | 0.96 | ja |
+| fitness | 19 | 1.14 | 1.08 | ja |
+| allgemein | 152 | 1.04 | 1.00 | ja |
+| schmuck | 31 | 0.99 | 1.00 | ja |
+| home | 150 | 0.97 | 0.99 | ja |
+| kueche | 48 | 0.96 | 0.97 | ja |
 
 ### Hooks
 
@@ -53,30 +53,30 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | tiktok 21–24 | 16 | 1.36 | 1.01 | ja |
 | youtube 18–21 | 10 | 1.33 | 1.16 | ja |
 | facebook 18–21 | 34 | 1.31 | 1.30 | ja |
-| pinterest 18–21 | 48 | 1.27 | 1.00 | ja |
 | pinterest 09–12 | 7 | 1.27 | 1.33 | ja |
-| instagram 12–15 | 34 | 1.26 | 1.17 | ja |
+| instagram 12–15 | 34 | 1.27 | 1.18 | ja |
+| pinterest 18–21 | 50 | 1.26 | 1.00 | ja |
 | pinterest 15–18 | 14 | 1.25 | 0.89 | ja |
 | youtube 09–12 | 14 | 1.15 | 0.99 | ja |
 | instagram 18–21 | 51 | 1.09 | 1.04 | ja |
+| instagram 00–03 | 17 | 1.05 | 1.19 | ja |
 | pinterest 06–09 | 190 | 1.05 | 0.89 | ja |
 | tiktok 06–09 | 20 | 1.05 | 1.01 | ja |
-| instagram 00–03 | 17 | 1.04 | 1.19 | ja |
 | instagram 21–24 | 36 | 1.04 | 1.06 | ja |
 | youtube 21–24 | 9 | 1.03 | 0.86 | ja |
-| instagram 15–18 | 33 | 1.02 | 1.00 | ja |
-| instagram 09–12 | 42 | 1.01 | 0.97 | ja |
+| instagram 09–12 | 42 | 1.02 | 0.97 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
+| instagram 15–18 | 35 | 1.01 | 1.00 | ja |
 | pinterest 12–15 | 15 | 1.00 | 0.89 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | youtube 15–18 | 32 | 0.98 | 1.14 | ja |
-| instagram 06–09 | 25 | 0.95 | 0.87 | ja |
+| instagram 06–09 | 25 | 0.94 | 0.87 | ja |
 | pinterest 00–03 | 13 | 0.94 | 0.78 | ja |
 | youtube 03–06 | 3 | 0.93 | 1.18 | ja |
+| instagram 03–06 | 17 | 0.92 | 0.92 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
 | tiktok 09–12 | 31 | 0.91 | 1.00 | ja |
-| tiktok 18–21 | 55 | 0.90 | 0.99 | ja |
-| instagram 03–06 | 17 | 0.90 | 0.86 | ja |
+| tiktok 18–21 | 56 | 0.91 | 0.99 | ja |
 | facebook 06–09 | 7 | 0.84 | 0.78 | ja |
 | youtube 06–09 | 11 | 0.80 | 0.60 | ja |
 | facebook 15–18 | 9 | 0.79 | 0.57 | ja |
@@ -87,37 +87,37 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| #techschweiz | 30 | 1.74 | 1.24 | ja |
-| #abendkleid | 4 | 1.54 | 2.27 | ja |
+| #techschweiz | 30 | 1.75 | 1.24 | ja |
+| #abendkleid | 4 | 1.54 | 2.26 | ja |
 | #technik | 31 | 1.54 | 1.13 | ja |
 | #haarspange | 3 | 1.50 | 1.38 | ja |
 | #keks | 3 | 1.50 | 1.38 | ja |
 | #hundeliebe | 9 | 1.49 | 1.16 | ja |
-| #gadgets | 39 | 1.39 | 1.09 | ja |
-| #kochenmitliebe | 4 | 1.38 | 1.32 | ja |
+| #gadgets | 39 | 1.39 | 1.10 | ja |
+| #kochenmitliebe | 4 | 1.37 | 1.31 | ja |
 | #luftbefeuchter | 8 | 1.34 | 1.92 | ja |
-| #haustiere | 31 | 1.33 | 1.00 | ja |
+| #haustiere | 31 | 1.34 | 1.00 | ja |
 | #küchengadget | 5 | 1.32 | 1.07 | ja |
 | #knoblauch | 5 | 1.32 | 1.07 | ja |
 | #wichtelgeschenk | 7 | 1.32 | 1.20 | ja |
 | #duftbefeuchter | 9 | 1.31 | 1.82 | ja |
+| #tierliebe | 35 | 1.28 | 1.00 | ja |
 | #pflege | 16 | 1.28 | 1.06 | ja |
-| #outdoor | 4 | 1.27 | 1.11 | ja |
-| #tierliebe | 35 | 1.27 | 1.00 | ja |
 | #wohnideen | 27 | 1.27 | 1.13 | ja |
+| #outdoor | 4 | 1.27 | 1.11 | ja |
+| #ootd | 19 | 1.26 | 1.11 | ja |
 | #nachtlicht | 9 | 1.26 | 1.05 | ja |
-| #ootd | 19 | 1.25 | 1.11 | ja |
 | #swissstyle | 120 | 1.25 | 1.00 | ja |
 | #wohnaccessoires | 4 | 1.24 | 1.24 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
 | #traktor | 3 | 1.21 | 1.09 | ja |
-| #accessoires | 10 | 1.20 | 1.10 | ja |
+| #stimmungslicht | 11 | 1.20 | 1.01 | ja |
+| #accessoires | 10 | 1.19 | 1.10 | ja |
 | #wasserwellenlampe | 4 | 1.19 | 1.06 | ja |
-| #stimmungslicht | 11 | 1.19 | 1.01 | ja |
-| #fundstück | 94 | 1.19 | 1.00 | ja |
 | #fashionschweiz | 51 | 1.19 | 1.00 | ja |
-| #onlineshopping | 108 | 1.17 | 1.00 | ja |
+| #fundstück | 94 | 1.19 | 1.00 | ja |
+| #onlineshopping | 108 | 1.18 | 1.00 | ja |
 | #homedecor | 44 | 1.17 | 1.00 | ja |
 | #sneaker | 4 | 1.16 | 1.38 | ja |
 | #lautsprecher | 10 | 1.16 | 1.30 | ja |
@@ -128,12 +128,12 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | #gemuesehobel | 5 | 1.15 | 1.08 | ja |
 | #kuechenhelfer | 5 | 1.15 | 1.08 | ja |
 | #shoppingschweiz | 93 | 1.14 | 0.98 | ja |
-| #zirkonia | 4 | 1.13 | 1.14 | ja |
-| #haustier | 54 | 1.12 | 1.00 | ja |
-| #christbaumdecke | 3 | 1.11 | 1.40 | ja |
-| #viral | 15 | 1.11 | 1.01 | ja |
+| #zirkonia | 4 | 1.13 | 1.16 | ja |
+| #haustier | 54 | 1.13 | 1.00 | ja |
+| #christbaumdecke | 3 | 1.12 | 1.40 | ja |
 | #zürich | 175 | 1.11 | 1.00 | ja |
-| #vampir | 4 | 1.11 | 1.17 | ja |
+| #viral | 15 | 1.11 | 1.01 | ja |
+| #vampir | 4 | 1.10 | 1.16 | ja |
 | #alltag | 108 | 1.10 | 1.00 | ja |
 | #wohnen | 52 | 1.10 | 1.00 | ja |
 | #weihnachtsgeschenk | 15 | 1.09 | 1.00 | ja |
@@ -167,13 +167,13 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | beauty | 27 | 1.42 | 1.39 | ja |
 | gadget | 46 | 1.27 | 1.03 | ja |
 | kinder | 27 | 1.25 | 1.00 | ja |
-| mode | 113 | 1.23 | 1.01 | ja |
+| mode | 114 | 1.23 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
-| fitness | 19 | 1.14 | 1.10 | ja |
-| allgemein | 151 | 1.03 | 1.00 | ja |
-| schmuck | 31 | 0.98 | 0.98 | ja |
-| home | 147 | 0.97 | 0.98 | ja |
-| kueche | 48 | 0.96 | 0.96 | ja |
+| fitness | 19 | 1.14 | 1.08 | ja |
+| allgemein | 152 | 1.04 | 1.00 | ja |
+| schmuck | 31 | 0.99 | 1.00 | ja |
+| home | 150 | 0.97 | 0.99 | ja |
+| kueche | 48 | 0.96 | 0.97 | ja |
 
 ### Zeitfenster (Schweizer Zeit, je Kanal)
 
@@ -186,31 +186,31 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | tiktok 21–24 | 16 | 1.36 | 1.01 | ja |
 | youtube 18–21 | 10 | 1.33 | 1.16 | ja |
 | facebook 18–21 | 34 | 1.31 | 1.30 | ja |
-| pinterest 18–21 | 48 | 1.27 | 1.00 | ja |
 | pinterest 09–12 | 7 | 1.27 | 1.33 | ja |
-| instagram 12–15 | 34 | 1.26 | 1.17 | ja |
+| instagram 12–15 | 34 | 1.27 | 1.18 | ja |
+| pinterest 18–21 | 50 | 1.26 | 1.00 | ja |
 | pinterest 15–18 | 14 | 1.25 | 0.89 | ja |
 | youtube 09–12 | 14 | 1.15 | 0.99 | ja |
 | instagram 18–21 | 51 | 1.09 | 1.04 | ja |
+| instagram 00–03 | 17 | 1.05 | 1.19 | ja |
 | pinterest 06–09 | 190 | 1.05 | 0.89 | ja |
 | tiktok 06–09 | 20 | 1.05 | 1.01 | ja |
-| instagram 00–03 | 17 | 1.04 | 1.19 | ja |
 | instagram 21–24 | 36 | 1.04 | 1.06 | ja |
 | youtube 21–24 | 9 | 1.03 | 0.86 | ja |
-| instagram 15–18 | 33 | 1.02 | 1.00 | ja |
-| instagram 09–12 | 42 | 1.01 | 0.97 | ja |
+| instagram 09–12 | 42 | 1.02 | 0.97 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
+| instagram 15–18 | 35 | 1.01 | 1.00 | ja |
 | tiktok 00–03 | 1 | 1.00 | 1.01 | vorläufig |
 | pinterest 12–15 | 15 | 1.00 | 0.89 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | youtube 15–18 | 32 | 0.98 | 1.14 | ja |
-| instagram 06–09 | 25 | 0.95 | 0.87 | ja |
+| instagram 06–09 | 25 | 0.94 | 0.87 | ja |
 | pinterest 00–03 | 13 | 0.94 | 0.78 | ja |
 | youtube 03–06 | 3 | 0.93 | 1.18 | ja |
+| instagram 03–06 | 17 | 0.92 | 0.92 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
 | tiktok 09–12 | 31 | 0.91 | 1.00 | ja |
-| tiktok 18–21 | 55 | 0.90 | 0.99 | ja |
-| instagram 03–06 | 17 | 0.90 | 0.86 | ja |
+| tiktok 18–21 | 56 | 0.91 | 0.99 | ja |
 | facebook 06–09 | 7 | 0.84 | 0.78 | ja |
 | youtube 06–09 | 11 | 0.80 | 0.60 | ja |
 | facebook 15–18 | 9 | 0.79 | 0.57 | ja |
@@ -247,14 +247,14 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 | luxe-epic-elegant.wav | 8 | 1.07 | 1.06 | ja |
 | luxe-orchestra.wav | 16 | 1.05 | 1.01 | ja |
 | luxe-hype-pro.mp3 | 1 | 1.00 | 1.01 | vorläufig |
-| luxe-epic-hybrid.wav | 2 | 1.00 | 1.00 | vorläufig |
+| luxe-epic-hybrid.wav | 2 | 1.00 | 1.01 | vorläufig |
 | luxe-epic-herbst.wav | 1 | 1.00 | 0.99 | vorläufig |
 | luxe-epic-fantasy.wav | 9 | 0.99 | 0.99 | ja |
 | luxe-epic-winter.wav | 4 | 0.99 | 0.97 | ja |
 | luxe-epic-glamour.wav | 1 | 0.98 | 0.92 | vorläufig |
-| luxe-epic-sport.wav | 1 | 0.97 | 0.90 | vorläufig |
+| luxe-epic-sport.wav | 1 | 0.98 | 0.90 | vorläufig |
 | luxe-epic-tech.wav | 1 | 0.97 | 0.89 | vorläufig |
-| luxe-epic-spielerisch.wav | 1 | 0.97 | 0.87 | vorläufig |
+| luxe-epic-spielerisch.wav | 1 | 0.97 | 0.88 | vorläufig |
 | luxe-adventure-uplift.wav | 16 | 0.97 | 1.00 | ja |
 | luxe-house2.wav | 1 | 0.95 | 0.81 | vorläufig |
 | luxe-epic-anime.wav | 16 | 0.89 | 0.99 | ja |
@@ -276,11 +276,11 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 
 | Kanal Quelle (Posts ≥ 48 h) | n | Median-Score | Median-Views |
 |---|---:|---:|---:|
-| facebook bild | 10 | 89 | 89 |
+| facebook bild | 11 | 90 | 90 |
 | facebook video | 67 | 10 | 9 |
 | instagram bild | 10 | 19.2 | 21 |
 | instagram video | 64 | 38 | 35 |
-| tiktok bild | 12 | 262.5 | 258.5 |
+| tiktok bild | 14 | 251.5 | 247.5 |
 | tiktok video | 85 | 278 | 277 |
 | youtube bild | 6 | 47 | 45.5 |
 | youtube video | 57 | 138 | 127 |
@@ -289,13 +289,13 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 255 · TikTok 149 · Pi
 
 | Kanal Format | n | Median-Score |
 |---|---:|---:|
-| instagram bild | 107 | 15.2 |
-| instagram karussell | 55 | 13.4 |
+| instagram karussell | 56 | 13.3 |
+| instagram bild | 108 | 15.2 |
 | instagram reel | 93 | 36.4 |
-| tiktok reel | 149 | 271 |
+| tiktok reel | 150 | 271 |
 | facebook reel | 101 | 10 |
 | youtube reel | 86 | 97 |
-| pinterest pin | 339 | 3 |
+| pinterest pin | 341 | 3 |
 | pinterest pin-video | 92 | 2 |
 
 ## Stärkste 5 (gegen den eigenen Kanal-Median)
