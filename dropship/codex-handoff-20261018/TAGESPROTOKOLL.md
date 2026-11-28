@@ -4095,3 +4095,16 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche)
 
 [LUXESTYLE_R333_20261128_MERCHANT_VARIANTEN]
+
+### Grundpreise, französischer Doppelnapf und Übersetzungshelfer · R334
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Google Merchant | Die sechs deutschen Lippenstiftangebote geprüft. Eine Folgeseite mit 15 französischen Angeboten ausgewertet und die zwei neuen 404-Fälle einzeln verifiziert. | Alle sechs Grundpreise und SEO-Titel übernommen. Die Farbnamen sind bei der Gegenprüfung noch als Stilnummern sichtbar. Zwei französische Schmuckangebote sind für den 29.11. nach 18.47 Uhr zur Ablaufprüfung belegt. |
+| Kaufweg | Die französischen Produktangaben und Farben des faltbaren Doppelnapfs in Shopify ergänzt und öffentlich geprüft. | 13 französische Felder gespeichert. Alle sieben Farben zu CHF 23.90 und dem richtigen Bild im öffentlichen Produktdatensatz bestätigt. Für die dunkelblaue Ausführung bleibt die Bildablehnung bei Google bestehen. |
+| Übersetzungshelfer | Teilantwort reproduziert, Markierung korrigiert und die Arbeitsbranch-Fassung erneut isoliert geprüft. | 19 Prüfungen bestanden. Die Bestätigung fehlender Felder bleibt offen, bis Shopify sie zurückmeldet. Produktivlauf offen. |
+| Originalfotos | Bestehenden CJ-Verlauf und privaten Cascade-Eingang kontrolliert. | Keine neuen verifizierten Originalaufnahmen oder Rechtebelege für die offenen Fälle. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf)
+
+[LUXESTYLE_R334_20261128_MERCHANT_FR]

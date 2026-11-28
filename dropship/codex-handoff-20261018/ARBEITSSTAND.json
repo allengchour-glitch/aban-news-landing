@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 333,
-  "updatedAt": "2026-11-28T22:19:58Z",
+  "revision": 334,
+  "updatedAt": "2026-11-28T22:36:07Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -39447,6 +39447,11 @@
         "status": "TWO_COPY_CHANGES_VERIFIED_LIVE_TECH_THEME_REFUSED",
         "report": "dropship/codex-handoff-20261018/R284-SEO-PUSH-20261121.md",
         "proof": "dropship/codex-handoff-20261018/runs/20261121-r284/SEO-PRUEFBELEG.json"
+      },
+      "run334": {
+        "at": "2026-11-28T22:36:07Z",
+        "scope": "FR-Kaufweg für faltbaren Doppelnapf; Titel, SEO, Beschreibung und Farben",
+        "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
       }
     },
     {
@@ -51180,6 +51185,14 @@
       "summary": "Google hat das Bild der schwarzen Tischlampe und die drei korrigierten Lockenstabfotos übernommen. Alle vier Angebote sind für kostenlose Einträge in CH und LI zugelassen. Alle sechs Lippenstiftfarben zeigen im Shop ihren Grundpreis und eine benannte Farbauswahl auf Deutsch und Französisch. Die französischen Titel- und Variantenangaben der schwarzen Öl-Sprühflasche sind bei Google bestätigt.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche"
+      ]
+    },
+    {
+      "revision": 334,
+      "at": "2026-11-28T22:36:07Z",
+      "summary": "Google hat Grundpreismenge und SEO-Titel für alle sechs deutschen Lippenstiftangebote übernommen. Auf der französischen Doppelnapf-Seite sind Titel, Produktbeschreibung, Suchvorschau und die sieben Farben live. Der Übersetzungshelfer wurde auf dem Arbeitsbranch für unvollständige Antworten korrigiert.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
       ]
     }
   ],
@@ -84228,5 +84241,48 @@
     },
     "nextStep": "Vier offene Google-Grundpreismengen der Lippenstifte 02, 04, 05 und 06 und die neuen Angebotstitel gezielt gegenlesen. Bei 02/03 sind das richtige unbeschriftete Bild oder Rechte zum Zuschneiden offen. Für die Öl-Sprühflasche die bestehende Lieferantenanfrage weiterverwenden. Am 29.11. nach dem gemeldeten Ablauf die beiden dokumentierten 404-Angebote prüfen.",
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/6789e54d4176c8e9f4329d3dc1ef0a41a72747fe/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#google-freigaben-lippenstift-und-französische-öl-sprühflasche"
+  },
+  "run334": {
+    "merchantAccount": "5797470070",
+    "lipstick": {
+      "netGramsConfirmed": "01–06",
+      "referenceGrams": 100,
+      "seoTitleConfirmed": "01–06",
+      "colourLabelsAtReadback": "Stil01–Stil06",
+      "freeListingsCHLIApproved": [
+        "01",
+        "04",
+        "05",
+        "06"
+      ],
+      "imageBlocked": [
+        "02",
+        "03"
+      ]
+    },
+    "bowl": {
+      "productId": "16604909240711",
+      "variantId": "67744616186247",
+      "frFields": 13,
+      "confirmedVariants": 7,
+      "priceCHF": "23.90",
+      "deFreeListingsCHLI": "image_unwanted_overlays"
+    },
+    "orphanedFrenchOffers": {
+      "dataSource": "10762220830",
+      "offerIds": [
+        "shopify_ZZ_15453674209665_55903842140545",
+        "shopify_ZZ_15454036164993_55907032105345"
+      ],
+      "expectedExpiryZurich": "2026-11-29 18:47",
+      "nextCursor": "CFM="
+    },
+    "translator": {
+      "branchCommit": "00bf7873586db5524308d60f1eda775b19d624ed",
+      "offlineChecks": 19,
+      "liveRun": "nicht ausgeführt"
+    },
+    "nextStep": "Beim Lippenstift die noch fehlende Übernahme der Farbnamen getrennt von den Fotoablehnungen für 02 und 03 prüfen. Am 29.11. im bestehenden Morgenlauf zwei deutsche 404-Angebote und im 19-Uhr-Lauf die beiden französischen Schmuckangebote nach dem erwarteten Ablauf von 18.47 Uhr Zürich nachlesen. Für dunkelblaue Näpfe, die genannten Ladekabel und die Öl-Sprühflasche nur passende belegte Fotos verwenden.",
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
   }
 }

@@ -1,3 +1,13 @@
+# R334 · Grundpreise bei Google und Doppelnapf auf Französisch · 28.11.2026
+
+Google hat Grundpreismenge und SEO-Titel für alle sechs deutschen Lippenstiftangebote übernommen. Auf der französischen Doppelnapf-Seite sind Titel, Produktbeschreibung, Suchvorschau und die sieben Farben live. Der Übersetzungshelfer wurde auf dem Arbeitsbranch für unvollständige Antworten korrigiert. Die 19 isolierten Prüfungen des Helfers liefen erfolgreich. Eine produktive Ausführung ist offen.
+
+Beim Lippenstift die noch fehlende Übernahme der Farbnamen getrennt von den Fotoablehnungen für 02 und 03 prüfen. Am 29.11. im bestehenden Morgenlauf zwei deutsche 404-Angebote und im 19-Uhr-Lauf die beiden französischen Schmuckangebote nach dem erwarteten Ablauf von 18.47 Uhr Zürich nachlesen. Für dunkelblaue Näpfe, die genannten Ladekabel und die Öl-Sprühflasche nur passende belegte Fotos verwenden. [Varianten und Belege](https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf)
+
+[LUXESTYLE_R334_20261128_MERCHANT_FR]
+
+---
+
 # R333 · Vier Google-Bildfreigaben und korrigierte Kaufwege · 28.11.2026
 
 Google hat das Bild der schwarzen Tischlampe und die drei korrigierten Lockenstabfotos übernommen. Alle vier Angebote sind für kostenlose Einträge in CH und LI zugelassen. Alle sechs Lippenstiftfarben zeigen im Shop ihren Grundpreis und eine benannte Farbauswahl auf Deutsch und Französisch. Die französischen Titel- und Variantenangaben der schwarzen Öl-Sprühflasche sind bei Google bestätigt.
