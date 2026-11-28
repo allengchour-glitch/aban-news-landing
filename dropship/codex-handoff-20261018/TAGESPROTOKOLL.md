@@ -4020,3 +4020,19 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md)
 
 [LUXESTYLE_R327_20261128_GESTALTER_KAUFWEG]
+
+### R328 · Organische Suche für Jacken und Schmuck
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+| --- | --- | --- |
+| Jacken | Den deutschen Rückfall auf der französischen Jacken-Kategorieseite mit Kaufberatung, Suchtexten und Produktlink korrigiert. Bei der kurzen Kapuzenjacke die FR-Produkttexte, die Suchdarstellung und die Optionen angepasst. | Insgesamt 13 französische Übersetzungen. Sechs öffentliche Abrufe und das mobile Formular geprüft. Blau/M kostet CHF 34.90, die Ausführung mit Samtfutter/M CHF 37.90. |
+| Reise-Schmuckkästchen | Die sechs Variantenfotos verglichen und den Kaufweg aus der Schmuckaufbewahrung auf Deutsch und Französisch korrigiert. Die Auswahl heisst auf Deutsch «Stickmotiv». «Moltres» wurde zu «Flamingo», «Rotspatz» zu «Roter Vogel». | Sieben französische Optionsübersetzungen. Beim mobilen Wechsel von Kolibri zu Flamingo stimmten Varianten-ID, Formular und URL überein. Beide Motive kosteten je CHF 16.90. |
+| Gothic-Schmuck | Die französische Kategorieseite und ihre beiden SEO-Felder überarbeitet. Von beiden Sprachfassungen direkt zum Totenkopfring verlinkt. Im deutschen Produkttext die Grössen Nr. 6 bis 12 benannt und widersprüchliche Gewichtsangaben sowie unpassende Angaben zu Pendlern und Farbauswahl entfernt. | Sechs öffentliche Abrufe. Die Formulare für Nr. 6 und Nr. 12 enthielten in DE und FR die jeweilige Varianten-ID und zeigten je CHF 16.90. Alle sieben Grössen waren in Shopify kaufbar. Die französische Option «Taille» und die bisherigen Übersetzungen wurden gegen die aktuelle Quellversion geprüft. |
+| Google-, Bing- und ChatGPT-Suche | Für die drei Kategorien die Sitemap und robots.txt in beiden Sprachfassungen kontrolliert sowie die beiden Search-Console-Zugänge in HYPD geprüft. | Alle sechs Seiten in der Sitemap. Die Crawler Googlebot, Bingbot und OAI-SearchBot dürfen sie abrufen. Bei HYPD war keine Property ausgewählt. Rankings und gewonnene Kunden bleiben offen. |
+| Schweizer Shopverzeichnisse | Zwei Rubriken von Shopping Total auf ein veröffentlichtes Profil geprüft. Für den separaten Schweizer-Marktplatz einen bestehenden Treffer gesucht und das Gründerprofil mit Shoplink vorbereitet. | In den beiden Shopping-Total-Rubriken kein Profil gefunden. Der bestehende Antrag wurde nicht wiederholt. Beim Schweizer-Marktplatz war kein passender Treffer sichtbar. Laut aktueller AGB kostet das Profil CHF 0. Einreichung und Zustimmung zu den AGB stehen aus. |
+| Google Merchant Center | Im sichtbaren LuxeStyle-Konto eine Stichprobe von zehn Angeboten mit drei bekannten Altangeboten abgeglichen. | Alle drei bekannten Altangebote melden für kostenlose Einträge in der Schweiz und Liechtenstein weiterhin «landing_page_error». Die betroffenen Entwürfe wurden nicht geändert. |
+| Cascade Modell 1 | Den Stand der CJ-Rechteantwort und der Originaldateien geprüft. | Keine neue Rechteantwort und kein neues Original. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse)
+
+[LUXESTYLE_R328_20261128_KUNDENGEWINNUNG]

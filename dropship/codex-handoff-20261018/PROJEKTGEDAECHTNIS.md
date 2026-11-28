@@ -1,3 +1,11 @@
+# R328 · Organische Suche für Jacken und Schmuck · 28.11.2026
+
+Die deutschen und französischen Einstiege für Jacken, Schmuckaufbewahrung und Gothic-Schmuck führen zu geprüften Produkten. Der Wechsel zwischen den Jackenausführungen und den Stickmotiven des Reise-Schmuckkästchens wurde im mobilen Shop nachvollzogen. Die beiden äussersten Ringgrössen wurden in beiden Sprachen bis zur Varianten-ID im Formular geprüft. Alle sechs Kategorieseiten stehen in der Sitemap. Für die drei betroffenen Altangebote den Ursprung im Feed CHF_99383214465 und eine gezielte Bereinigung prüfen. Für die Einreichung des vorbereiteten Schweizer-Marktplatz-Profils stehen die Zustimmung zu den AGB und zur Übermittlung aus. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse)
+
+[LUXESTYLE_R328_20261128_KUNDENGEWINNUNG]
+
+---
+
 # R327 · Modellwahl, französische Bilder und Druckvorschau · 28.11.2026
 
 Beim Gestalter für Pullover funktioniert die Modellwahl jetzt auf den deutschen und französischen Produktseiten. Für Tasse und T-Shirt sind acht französische Alternativtexte öffentlich bestätigt. In der privaten mobilen Theme-Vorschau zeigt das T-Shirt nach dem Wechsel auf 2XL den Preis CHF 26.90 und bezeichnet die Druckzone auf Französisch als «Recto», auf Deutsch als «Vorderseite». Die Übernahme des geprüften Editors ins Haupttheme und die redaktionelle Angleichung der französischen Versandrichtlinie sind offen. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md)

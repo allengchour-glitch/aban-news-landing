@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 327,
-  "updatedAt": "2026-11-28T20:08:58Z",
+  "revision": 328,
+  "updatedAt": "2026-11-28T20:24:06Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51133,6 +51133,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
       ]
+    },
+    {
+      "revision": 328,
+      "at": "2026-11-28T20:24:06Z",
+      "summary": "Die deutschen und französischen Einstiege für Jacken, Schmuckaufbewahrung und Gothic-Schmuck führen zu geprüften Produkten. Der Wechsel zwischen den Jackenausführungen und den Stickmotiven des Reise-Schmuckkästchens wurde im mobilen Shop nachvollzogen. Die beiden äussersten Ringgrössen wurden in beiden Sprachen bis zur Varianten-ID im Formular geprüft. Alle sechs Kategorieseiten stehen in der Sitemap.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse"
+      ]
     }
   ],
   "salesGoal": {
@@ -83817,5 +83825,120 @@
     },
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md",
     "nextStep": "Die Übernahme des geprüften Editors ins Haupttheme und die redaktionelle Angleichung der französischen Versandrichtlinie sind offen."
+  },
+  "run328": {
+    "taskId": "seo-landing-visibility-20261101",
+    "scope": "Organische Kundengewinnung ohne Werbebudget",
+    "jackets": {
+      "collectionId": "755403751815",
+      "collectionSlug": "damen-jacken-kunstfell",
+      "productId": "16652034769287",
+      "localisedFrFields": 13,
+      "publicResponsesChecked": 6,
+      "mobileViewportPx": [
+        390,
+        844
+      ],
+      "verifiedSelection": [
+        {
+          "model": "Blau/M",
+          "variantId": "67737574343047",
+          "priceCHF": "34.90"
+        },
+        {
+          "model": "mit Samtfutter/M",
+          "variantId": "67737574539655",
+          "priceCHF": "37.90"
+        }
+      ]
+    },
+    "jewelleryCase": {
+      "verifiedVariantPhotos": 6,
+      "deOption": "Stickmotiv",
+      "renamedDe": [
+        [
+          "Moltres",
+          "Flamingo"
+        ],
+        [
+          "Rotspatz",
+          "Roter Vogel"
+        ]
+      ],
+      "frOptionTranslations": 7,
+      "mobileSelections": [
+        {
+          "label": "Kolibri",
+          "variantId": "67843310649735",
+          "priceCHF": "16.90"
+        },
+        {
+          "label": "Flamingo",
+          "variantId": "67843310616967",
+          "priceCHF": "16.90"
+        }
+      ]
+    },
+    "gothic": {
+      "collectionId": "755668648327",
+      "slug": "punk-gothic-schmuck",
+      "ringProductId": "16654379024775",
+      "publicUrlsChecked": 6,
+      "publicRingVariants": [
+        {
+          "size": 6,
+          "id": "67790731837831",
+          "priceCHF": "16.90"
+        },
+        {
+          "size": 12,
+          "id": "67790732034439",
+          "priceCHF": "16.90"
+        }
+      ],
+      "buyableRingVariants": 7,
+      "frOption": "Taille"
+    },
+    "discovery": {
+      "sitemap": [
+        6,
+        6
+      ],
+      "robotsAllowed": [
+        "Googlebot",
+        "Bingbot",
+        "OAI-SearchBot"
+      ],
+      "gsc": "Beide HYPD-Zugänge meldeten keine ausgewählte Property. Positionen und Neukundenzuwachs unbekannt."
+    },
+    "directories": {
+      "shoppingTotal": "Kein Profil in zwei öffentlichen Rubriken gefunden. Kein weiterer Antrag.",
+      "schweizerMarktplatz": "Gründerprofil mit Shoplink vorbereitet. Aktuelle AGB nennen CHF 0. Kein passender bestehender Treffer. Freigabe für AGB und Übermittlung offen."
+    },
+    "merchant": {
+      "accountId": "5797470070",
+      "sampleSize": 10,
+      "knownOffersWithSameIssue": 3,
+      "issue": "landing_page_error",
+      "countries": [
+        "CH",
+        "LI"
+      ],
+      "destination": "FREE_LISTINGS",
+      "draftsTouched": false,
+      "feed": "CHF_99383214465",
+      "offerReferences": [
+        "15447921066369/56052967211393",
+        "15449118179713/55879464386945",
+        "15449477677441/55882200711553"
+      ]
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "newSource": false,
+      "newRightsReply": false
+    },
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/578b57af0dd310e150f8ef49527ddfb90a6e331f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#kostenlose-kundengewinnung-über-jacken-schmuck-und-suchverzeichnisse",
+    "nextStep": "Für die drei betroffenen Altangebote den Ursprung im Feed CHF_99383214465 und eine gezielte Bereinigung prüfen. Für die Einreichung des vorbereiteten Schweizer-Marktplatz-Profils stehen die Zustimmung zu den AGB und zur Übermittlung aus."
   }
 }
