@@ -1,3 +1,13 @@
+# R332 · Google Merchant · 28.11.2026
+
+Schwarze Tischlampe und Grundpreis des Lippenstifts #03 Nude im öffentlichen Shop korrigiert. Google bestätigt drei frühere Bildkorrekturen für kostenlose Einträge in CH und LI. Für die Lampe meldet Google noch eine Bildablehnung. Für den Lippenstift steht der öffentliche Grundpreis von CHF 682.86/100 g fest. Bei Google fehlen die Mengen noch und das beschriftete Bild blockiert kostenlose Einträge.
+
+Beim nächsten bestehenden Lauf das Bild der schwarzen Lampe und die Grundpreismengen für #03 in Google gegenprüfen. Am 29.11. nach 07.53 Uhr Zürich die deutschen 404-Angebote für Handschuhe und Ohrringe nach ihrem erwarteten Ablauf einzeln lesen. Für #03 Nude und den dunkelblauen Doppelnapf fehlt ein unbeschriftetes, variantengenaues Originalfoto. [Varianten und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge)
+
+[LUXESTYLE_R332_20261128_MERCHANT]
+
+---
+
 # R331 · Shop-Beschreibung und Ringdetail im Drehbuch · 28.11.2026
 
 Die Shop-Beschreibung des Reise-Schmuckkästchens nennt die sechs wählbaren Stickmotive. Der neue Text ist in beiden Sprachen bei LuxeStyle und auf der deutschen Shop-Seite bestätigt. Im Drehbuch für Cascade Modell 1 markiert jetzt ein Pfeil den unteren Verbindungsring, der gefilmt werden soll. Für den fertigen Film fehlen weiterhin die drei Originalaufnahmen und ihre Nutzungsrechte. Vom 1. bis 5. Dezember fehlen bestätigte Termine auf allen sechs Kanälen. [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch)

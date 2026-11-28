@@ -4071,3 +4071,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch)
 
 [LUXESTYLE_R331_20261128_SHOP_CASCADE]
+
+### Google Merchant · R332
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktbilder | Hauptbild der schwarzen Tischlampe ersetzt und die frühere Bildkorrektur für einen Rucksack sowie zwei Uhrenvarianten direkt bei Google geprüft. | Die Lampe zu CHF 31.90 zeigt im Shop das saubere Bild. Google führte noch die Montage. Für Rucksack und beide Uhren bestätigt Google kostenlose Einträge in CH und LI. |
+| Grundpreis | Für eine Tube Lippenstift #03 Nude die Originaldeklaration auf zwei Produktgrafiken geprüft und 3.5 g mit Bezugsmenge 100 g erfasst. | Im öffentlichen Shop CHF 23.90 und CHF 682.86 pro 100 g. Bei Google stehen die Mengen aus. Für die Bildfreigabe fehlt ein unbeschriftetes Einzelbild der Farbe #03. |
+| Merchant-Diagnose | Die Anzeigenkapazität an einem Angebot geprüft und vier alte Varianten mit den öffentlichen Zielseiten abgeglichen. | Beim geprüften Nachtlicht sind kostenlose Einträge in CH und LI zugelassen. Drei alte Links liefern 404, der alte CHF-200-Gutschein öffnet einen Gutschein ab CHF 25. Für die ersten zwei 404-Angebote ist am 29.11. nach 07.53 Uhr die Ablaufgegenprobe fällig. |
+
+[Arbeitsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge)
+
+[LUXESTYLE_R332_20261128_MERCHANT]

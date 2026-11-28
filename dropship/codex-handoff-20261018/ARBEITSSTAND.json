@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 331,
-  "updatedAt": "2026-11-28T21:48:35Z",
+  "revision": 332,
+  "updatedAt": "2026-11-28T22:02:11Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51165,6 +51165,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch"
       ]
+    },
+    {
+      "revision": 332,
+      "at": "2026-11-28T22:02:11Z",
+      "summary": "Schwarze Tischlampe und Grundpreis des Lippenstifts #03 Nude im öffentlichen Shop korrigiert. Google bestätigt drei frühere Bildkorrekturen für kostenlose Einträge in CH und LI.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge"
+      ]
     }
   ],
   "salesGoal": {
@@ -84134,5 +84142,36 @@
     },
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/f5e14ebbd933aafb52f296bb27a05aabf0f8a9e5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#reise-schmuckkästchen-in-shop-und-ringdetail-im-drehbuch",
     "nextStep": "Wenn neue Medien eingehen, die drei Einstellungen der Variante zuordnen und die Rechte prüfen. Für freie Dezember-Termine einen inhaltlich und rechtlich freigegebenen neuen Beitrag suchen."
+  },
+  "run332": {
+    "merchantAccount": "5797470070",
+    "shop": "luxestyle.ch",
+    "scope": "Einzelangebote aus der deutschen Quelle; Stand der Rückleseprüfung vom 28.11.2026",
+    "lamp": {
+      "variantId": "68300925141383",
+      "correctedShopImage": "78170541588871",
+      "googleAtReadback": "image_unwanted_overlays, FREE_LISTINGS CH und LI weiterhin abgelehnt"
+    },
+    "lipstick": {
+      "variantId": "67948435472775",
+      "netGrams": 3.5,
+      "referenceGrams": 100,
+      "priceCHF": "23.90",
+      "unitPriceCHF": "682.86",
+      "googleAtReadback": "Grundpreismengen noch offen, Bildablehnung für CH und LI"
+    },
+    "approvedFreeListingsCHLI": [
+      "67875126706567",
+      "67814730137991",
+      "67814730236295"
+    ],
+    "old404VariantIds": [
+      "56052967211393",
+      "55879464386945",
+      "55882200711553"
+    ],
+    "staleGiftVariantId": "68338113610119",
+    "nextStep": "Beim nächsten bestehenden Lauf das Bild der schwarzen Lampe und die Grundpreismengen für #03 in Google gegenprüfen. Am 29.11. nach 07.53 Uhr Zürich die deutschen 404-Angebote für Handschuhe und Ohrringe nach ihrem erwarteten Ablauf einzeln lesen. Für #03 Nude und den dunkelblauen Doppelnapf fehlt ein unbeschriftetes, variantengenaues Originalfoto.",
+    "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/4babd2fab2d138f810c6c52999d7e06394779cae/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#merchant-bilder-grundpreis-und-kostenlose-einträge"
   }
 }
