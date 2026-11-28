@@ -1,3 +1,15 @@
+# R336 · Kaufwege und neuer Kaufauftrag · 28./29.11.2026
+
+Zwei schwarze 19-cm-Lederarmbänder sind direkt aus der deutschen und französischen Kollektion auswählbar. Die Kaufwege für den Adventskalender, den Weihnachtspyjama, die Uhrenbox und das gestaltbare Notizbuch wurden korrigiert und gezielt öffentlich geprüft.
+
+Der neue Kaufauftrag beginnt nach dem 28.11. um 23.56.54 Uhr Zürich. Bis 29.11. um 00.05.50 Uhr gab es im vollständig gelesenen Shopify-Fenster keine Bestellung. Der Kaufauftrag vom Oktober ist abgeschlossen. Vier künftige Kartenetui-Auslieferungen sind trotz des Produkttags `rueckhol-0907` noch auf `PENDING`. Der Hinweis für die zuständige Freigabe steht im Arbeitsprotokoll. Die Kenntnisnahme und das Anhalten sind unbestätigt.
+
+Vor dem ersten Kartenetui-Termin am 29.11. um 17 Uhr die Entscheidung der zuständigen Freigabe und die vier Kanalzustände zu den drei bekannten UUIDs nachlesen. Für das gesonderte Kaufziel den nächsten bestehenden Lauf ab 2026-11-28T23:05:50Z anschliessen. Die fehlende Produktansicht im Notizbuch-Editor lokalisieren. Die bisherigen Merchant-Ablaufkontrollen und Bildrechteaufträge weiterführen. [Beleg 28.11.](https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen) · [Beleg 29.11.](https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md)
+
+[LUXESTYLE_R336_20261129_KAUFWEGE]
+
+---
+
 # R335 · Hundewesten bei Google und Lightning-Auswahl · 28.11.2026
 
 Die französischen Angebote der rosa Hundeweste in S und L sind nach der DE-/FR-Produktkorrektur für kostenlose Schweizer Google-Einträge zugelassen. Beim Magnetkabel ist die Lightning-Auswahl für neun Ausführungen präzisiert. Die Bildanfrage für acht SKUs ist als Gmail-Entwurf gespeichert. Der geprüfte Übersetzungsfix liegt isoliert in PR #3280.

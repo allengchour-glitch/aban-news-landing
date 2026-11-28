@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 335,
-  "updatedAt": "2026-11-28T22:55:05Z",
+  "revision": 336,
+  "updatedAt": "2026-11-28T23:14:23Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -46378,6 +46378,24 @@
       ],
       "requiresFreshVerification": true,
       "assignedRole": "claude"
+    },
+    {
+      "id": "paid-order-followup-20261128",
+      "priorityKind": "Inhaberauftrag",
+      "state": "offen",
+      "title": "Ersten neuen bezahlten Kauf nach dem 28.11. um 23.56.54 Uhr Zürich belegen",
+      "lastEvidenceDate": "2026-11-29",
+      "belegArt": "Shopify-Bestelleingang, enges UTC-Zeitfenster",
+      "createdAfterExclusive": "2026-11-28T22:56:54Z",
+      "checkedThroughInclusive": "2026-11-28T23:05:50Z",
+      "lastEvidence": "Im vollständig abgefragten ersten Zeitfenster gab es keine Bestellung.",
+      "nextAllowedStep": "Im nächsten bestehenden Lauf ab dem letzten bestätigten Zeitende gezielt neue Shopify-Bestellungen prüfen. Nur einen belegten bezahlten Kauf als Treffer dokumentieren.",
+      "acceptance": "Neuer positiver, bezahlter, nicht stornierter und nicht vollständig erstatteter Nicht-Test-Auftrag mit erfolgreicher positiver Nicht-Test-SALE/CAPTURE eines Zahlungsanbieters.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+      ],
+      "requiresFreshVerification": true,
+      "assignedRole": "Codex"
     }
   ],
   "history": [
@@ -51201,6 +51219,15 @@
       "summary": "Die französischen Angebote der rosa Hundeweste in S und L sind nach der DE-/FR-Produktkorrektur für kostenlose Schweizer Google-Einträge zugelassen. Beim Magnetkabel ist die Lightning-Auswahl für neun Ausführungen präzisiert. Die Bildanfrage für acht SKUs ist als Gmail-Entwurf gespeichert. Der geprüfte Übersetzungsfix liegt isoliert in PR #3280.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen"
+      ]
+    },
+    {
+      "revision": 336,
+      "at": "2026-11-28T23:14:23Z",
+      "summary": "Zwei schwarze 19-cm-Lederarmbänder sind direkt aus der deutschen und französischen Kollektion auswählbar. Die Kaufwege für den Adventskalender, den Weihnachtspyjama, die Uhrenbox und das gestaltbare Notizbuch wurden korrigiert und gezielt öffentlich geprüft. Neuer Kaufauftrag offen. Vier Kartenetui-Auslieferungen zur Prüfung gemeldet.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
       ]
     }
   ],
@@ -84333,5 +84360,144 @@
     "nextStep": "Die zwei Hundewesten-Freigaben sind abgeschlossen. Für acht SKU-Originalfotos den vorhandenen CJ-Entwurf nur nach Versandfreigabe senden. Die separate Öl-Sprühflaschen-Anfrage besteht bereits. Für PR #3280 den autorisierten Merge abwarten, anschliessend die nächste legitime Anwendung getrennt prüfen. Ablaufkontrollen vom 29.11. wie in R334 dokumentiert. Für Dezember fehlen freigegebene Medien und für Cascade die Originalaufnahmen mit Rechten.",
     "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen",
     "merchantSampleCursorNext": "CGM="
+  },
+  "run336": {
+    "localDates": [
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "shop": "luxestyle.ch",
+    "bracelets": {
+      "collectionId": "755667370375",
+      "verifiedVariants": 33,
+      "targets": [
+        {
+          "variant": "67789622083975",
+          "lengthCm": 19,
+          "priceCHF": "21.90",
+          "url": "https://luxestyle.ch/products/geflochtenes-edelstahl-lederarmband-632300?variant=67789622083975"
+        },
+        {
+          "variant": "67790212268423",
+          "lengthCm": 19,
+          "priceCHF": "15.90",
+          "url": "https://luxestyle.ch/products/leichter-lederarmband-619300?variant=67790212268423"
+        }
+      ],
+      "publicReadbackLocalDate": "2026-11-29"
+    },
+    "christmasCalendar": {
+      "productId": "16674980659591",
+      "variant": "67819865670023",
+      "priceCHF": "29.90",
+      "germanMerchantLookup": "HTTP 404/ITEM_NOT_FOUND",
+      "freeListingsCH": "unbekannt"
+    },
+    "pyjama": {
+      "productId": "15447974740353",
+      "frFields": 25,
+      "menM": {
+        "variantId": "55873756135809",
+        "priceCHF": "20.90"
+      },
+      "baby3": {
+        "variantId": "55873756692865",
+        "priceCHF": "14.90"
+      },
+      "verifiedVariantCount": 25,
+      "originalSizeTables": 3,
+      "confirmedSizeChartLinks": 6
+    },
+    "watchBox": {
+      "productId": "16603859157383",
+      "slots": [
+        6,
+        12
+      ],
+      "priceCHF": [
+        "21.90",
+        "24.90"
+      ],
+      "variantCount": 11,
+      "verifiedForms": 4,
+      "variantIdsForPrices": [
+        "68122580418951",
+        "68122580484487"
+      ]
+    },
+    "customDesign": {
+      "collectionId": "689870963073",
+      "frFields": 3,
+      "faqs": 5,
+      "notebookVariant": "55893188411777",
+      "priceCHF": "28.90",
+      "privatePrintImages": 2,
+      "width": 1725,
+      "height": 2625,
+      "productPreview": "im Dialog beidseitig fehlend"
+    },
+    "directories": {
+      "schweizerMarktplatz": "Eingang bestätigt, öffentliche Suche ohne Treffer",
+      "shoppingTotal": "in zwei geprüften Kategorien ohne Treffer"
+    },
+    "queue": {
+      "brand": "6227837",
+      "rangeLocal": [
+        "2026-11-29",
+        "2026-12-06"
+      ],
+      "blockedProduct": "15473085514113",
+      "tag": "rueckhol-0907",
+      "pending": [
+        {
+          "id": "442297277",
+          "uuid": "-269455241548050534",
+          "whenLocal": "2026-11-29T17:00:00+01:00",
+          "channels": [
+            "Instagram",
+            "Facebook"
+          ]
+        },
+        {
+          "id": "442297184",
+          "uuid": "-9215954918513619180",
+          "whenLocal": "2026-11-29T18:00:00+01:00",
+          "channels": [
+            "TikTok"
+          ]
+        },
+        {
+          "id": "442297377",
+          "uuid": "-3377774544048468147",
+          "whenLocal": "2026-11-30T20:00:00+01:00",
+          "channels": [
+            "Pinterest"
+          ]
+        }
+      ],
+      "state": "PENDING, Freigabe informiert, Anhalten unbestätigt",
+      "plannedCollectionPins": [
+        "2026-11-29T19:10:00+01:00",
+        "2026-11-30T19:10:00+01:00"
+      ],
+      "gaps": "01.–06.12. alle sechs Kanäle"
+    },
+    "cascade": {
+      "originalsAndRights": "offen",
+      "shopifyMedia": 5,
+      "lastMediaChange": "2026-11-02"
+    },
+    "newPurchaseWatch": {
+      "taskId": "paid-order-followup-20261128",
+      "createdAfterExclusive": "2026-11-28T22:56:54Z",
+      "checkedThroughInclusive": "2026-11-28T23:05:50Z",
+      "qualifiedOrderSeen": false,
+      "status": "offen"
+    },
+    "nextStep": "Vor dem ersten Kartenetui-Termin am 29.11. um 17 Uhr die Entscheidung der zuständigen Freigabe und die vier Kanalzustände zu den drei bekannten UUIDs nachlesen. Für das gesonderte Kaufziel den nächsten bestehenden Lauf ab 2026-11-28T23:05:50Z anschliessen. Die fehlende Produktansicht im Notizbuch-Editor lokalisieren. Die bisherigen Merchant-Ablaufkontrollen und Bildrechteaufträge weiterführen.",
+    "reports": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+    ]
   }
 }

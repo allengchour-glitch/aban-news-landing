@@ -4122,3 +4122,31 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Varianten und Nachweise](https://github.com/allengchour-glitch/aban-news-landing/blob/42cdf914a0f7b35065c6fd40f25ca30044549d62/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-rosa-hundewesten-für-kostenlose-google-einträge-zugelassen)
 
 [LUXESTYLE_R335_20261128_MERCHANT_FREIGABEN]
+
+### Zwei schwarze Lederarmbänder · R336
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Lederarmbänder | Zwei Produktseiten in DE und FR präzisiert. 33 Varianten geprüft und in der Kollektion 755667370375 beide schwarzen Armbänder mit 19 cm direkt verlinkt. | Unendlichkeitszeichen, Variante 67789622083975 zu CHF 21.90. Goldfarbene Platte, Variante 67790212268423 zu CHF 15.90. Die öffentliche Kollektionsprüfung erfolgte am 29.11. [Unendlichkeitszeichen](https://luxestyle.ch/products/geflochtenes-edelstahl-lederarmband-632300?variant=67789622083975) · [Platte](https://luxestyle.ch/products/leichter-lederarmband-619300?variant=67790212268423) |
+| Weihnachtsauswahl | Um 23.59 Uhr den deutschen Kalendertext und die deutsche Kollektion am Ziel des bestehenden Pinterest-Termins korrigiert. | Der Link führt zur goldfarbenen Ausführung für CHF 29.90. Die frühere Bestellfrist für eine Lieferung vor dem 1. Dezember ist als verstrichen erkennbar. |
+| Verzeichnisse | Die vorhandene Einreichungsbestätigung des Schweizer-Marktplatzes und die öffentliche Suche sowie zwei Kategorien bei Shopping Total abgeglichen. | Der Eingang ist für den Schweizer-Marktplatz belegt. In den geprüften Ansichten fehlte ein öffentlicher Treffer. Es wurde keine weitere Einreichung ausgelöst. |
+
+[Arbeitsbeleg 28.11.](https://github.com/allengchour-glitch/aban-news-landing/blob/90247c476af71d4bd39a7aea00b7129993232f8f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#zwei-schwarze-lederarmbänder-mit-19-cm-direkt-auswählen) · [Verzeichnisprüfung und öffentliche Gegenprobe](https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch)
+
+[LUXESTYLE_R336_20261128_LEDERARMBAENDER]
+
+## 29.11.2026
+
+### Kaufwege, Social-Planung und neuer Kaufauftrag · R336
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Lederarmbänder und Adventskalender | Beide Lederarmband-Kollektionsseiten nach Mitternacht öffentlich gelesen. Französische Weihnachtskollektion und Kalenderfelder veröffentlicht. Die zwei Kalenderformulare und den deutschen Angebotsschlüssel in Google geprüft. | Beide Armbandlinks und Suchtexte sind in DE/FR sichtbar. Kalender Gold, Variante 67819865670023, CHF 29.90 in beiden Formularen. Der deutsche Google-Schlüssel ergab HTTP 404. Die Zulassung für kostenlose Einträge bleibt unbekannt. |
+| Weihnachtspyjama und Uhrenbox | Texte, Suchvorschauen und Variantenangaben in DE/FR korrigiert. 25 Pyjamavarianten, sechs Links zu drei Original-Grössentabellen und elf bildgeprüfte Uhrenboxvarianten kontrolliert. Beide Angebote im öffentlichen Shop-Kanal geöffnet. | Herren M zu CHF 20.90 und Baby 3 zu CHF 14.90 führen zur richtigen Variante. Die Uhrenbox mit 6 Fächern kostet CHF 21.90, mit 12 Fächern CHF 24.90. Vier DE-/FR-Formulare bestätigt. Beide Shop-Angebote öffentlich erreichbar. |
+| Selbst gestalten | Drei französische Kollektionsfelder mit fünf FAQ und direktem Notizbuch-Link veröffentlicht. Notizbuchvariante und zwei private Druckdateien auf dem mobilen Kaufweg geprüft. | Variante 55893188411777 zu CHF 28.90. Vorder- und Rückseite ergeben je 1725 × 2625 Pixel. Die Produktansicht im Vorschau-Dialog fehlt für beide Seiten. |
+| Metricool und Cascade | Acht lokale Planungstage vollständig geprüft. Die drei Kartenetui-UUIDs mit Sperrtag und vier geplanten Kanalauslieferungen der zuständigen Freigabe im Protokoll gemeldet. Materialeingang und Medienversionen kontrolliert. | Kartenetui für Facebook/Instagram am 29.11. um 17 Uhr, TikTok um 18 Uhr und Pinterest am 30.11. um 20 Uhr weiterhin PENDING. Zwei weitere Pinterest-Termine am 29./30.11. um 19.10 Uhr. Vom 01.–06.12. fehlt täglich auf allen sechs Kanälen ein aktiver Termin. Die drei Originalaufnahmen und Rechte für Cascade bleiben offen. [Terminbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1b0511869abd4c33a52be7d55e93be2e99d16dc9/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vier-geplante-auslieferungen-für-das-gesperrte-kartenetui) |
+| Neuer Kaufauftrag | Ab dem neuen Startpunkt nach 28.11., 23.56.54 Uhr Zürich, bis 29.11., 00.05.50 Uhr Zürich den Shopify-Bestelleingang vollständig und ohne Kundendaten gelesen. | Keine Bestellung im geprüften Fenster. Ziel offen. Nächster Anschluss nach `2026-11-28T23:05:50Z` im bestehenden Rhythmus 08/14/19 Uhr Zürich. Der erreichte Oktoberauftrag bleibt abgeschlossen. |
+
+[Arbeitsbeleg 29.11.](https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md)
+
+[LUXESTYLE_R336_20261129_KAUFWEGE]
