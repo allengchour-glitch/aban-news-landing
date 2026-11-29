@@ -265,3 +265,9 @@ Für den separaten Notizbuch-Test ist das Quellverzeichnis am aktuellen Hauptzwe
 | Grössenquelle | Alle neun Galeriebilder auf eine modellspezifische Masstabelle geprüft und den bekannten CJ-SKU-Stamm gezielt gesucht. | Die Fotos enthalten keine Kleidungsmasse. Die öffentliche CJ-Suche verlangte eine Anmeldung bzw. Roboterprüfung. Verlässliche Modellmasse und Material des Besatzes bleiben offen. |
 
 Beim separaten Notizbuch-Test war der Loslöseprozess 77834 beendet. Ein neues Prüfverzeichnis existierte zu diesem Zeitpunkt noch nicht. Der anschliessend direkt gestartete Prüflauf meldete nach den Quell- und Patchprüfsummen PID 77925 und Node v24.22.1. Vor dem nächsten Eingriff die Einzelergebnisse im vorhandenen Verzeichnis `/dev/shm/luxe-r340-node-fb382d9a/recovery-1` lesen. Der Verbindungsabbruch erlaubt keine Aussage über weitere Stufen oder ihren Ausgang.
+
+## Einreichungen bei Schweizer-Marktplatz und Shopping Total
+
+Schweizer-Marktplatz hat den Eingang der LuxeStyle-Anmeldung am 28.11. um 21.27 Uhr (Europe/Zurich) per E-Mail bestätigt. Die öffentliche Suche nach «LuxeStyle» lieferte bei der Prüfung am 29.11. keine Einträge. Die Redaktion kündigt eine separate Nachricht zur Freischaltung oder bei Rückfragen an. [Öffentliche Suche bei Schweizer-Marktplatz](https://schweizer-marktplatz.ch/de/suche/?q=LuxeStyle)
+
+Bei Shopping Total lieferte die Namenssuche 55 unscharfe Treffer auf drei Seiten. Unter den ausgelesenen Kartentiteln und Profilpfaden war kein eindeutiger LuxeStyle-Eintrag. Auch die Gegenprobe mit «luxestyle.ch» ergab auf der ersten Seite keinen sichtbaren passenden Treffer. Der Inhaber-Screenshot belegt die Übermittlung des Formulars. Eine öffentliche Freischaltung ist bei beiden Verzeichnissen offen. [Öffentliche Suche bei Shopping Total](https://shoppingtotal.ch/suche/?what=LuxeStyle)
