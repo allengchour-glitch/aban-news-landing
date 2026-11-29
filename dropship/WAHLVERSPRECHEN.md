@@ -177,8 +177,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei Ausführungen…»
 - `15518514676097` · Leder-Leinen- und Halsband-Set für Hunde
   - «…in verschiedenen Grössen…»
-- `15520396214657` · Frischhaltedose für Mikrowelle, Silikon
-  - «…Erhältlich in verschiedenen Grössen (700ml und 1300ml) und Farben…»
 - `15520398639489` · Gusseisen Tortenpresse Rund
   - «…Erhältlich in verschiedenen Grössen…»
 - `15520406503809` · Multifunktionale Wangenauflage-Tasche
@@ -207,3 +205,9 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…in zwei Grössen…»
 - `16735045091719` · Standkollar-Fleece-Workjacke für Männer
   - «…Farben: Angola Rot, Aprikose Grau, Taro Lila, Dunkel Grau, Tsinghua Li…»
+- `16740931862919` · Handgemachtes Press-on Nägel Set
+  - «…Grössen: XS (sehr kleine Hände), S (Standard), M (grössere Hände) und …»
+- `16741014700423` · Nordisches Kissenbezug-Set mit geometrischem Muster
+  - «…Grössen: 45x45 cm und …»
+- `16741862670727` · Mikrostrom-Gesichtspflegegerät
+  - «…Verfügbare Farben:…»

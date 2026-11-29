@@ -1,8 +1,8 @@
 # Judge.me-Wache — unechte Bewertungen (nur lesen)
 
-Stand: 2026-11-27 06:12 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 137 s
+Stand: 2026-11-29 16:15 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 95 s
 
-**JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17010 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 117 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 3 neu seit der letzten Messung ⚠️ SCHREIBT WEITER**
+**JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17012 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 2 neu seit der letzten Messung ⚠️ SCHREIBT WEITER**
 
 Hausregel: NIE Fake-Reviews (UWG). Die Wache LIEST nur — jeder Befund ist ein Entscheid fuer einen Menschen:
 ausblenden = `PUT https://judge.me/api/v1/reviews/<id>` mit `{"curated":"spam"}` (privater Token + shop_domain),
@@ -37,9 +37,9 @@ Judge.me schreibt sie zeitverzoegert; der Waechter unten liest sie bei jedem Lau
 
 | Feld | Wert | updatedAt |
 |---|---|---|
-| all_reviews_count | 12576 | 2026-11-26T22:01:54Z |
+| all_reviews_count | 12577 | 2026-11-28T08:36:03Z |
 | all_reviews_rating | 4.83 | 2026-10-20T08:06:30Z |
-| reviews_grid.metafield_updated_at | 2026-11-26T22:01:44Z | 2026-11-26T22:01:46Z |
+| reviews_grid.metafield_updated_at | 2026-11-28T08:33:14Z | 2026-11-28T08:33:18Z |
 | shop_reviews_count | 1 | 2026-10-23T17:49:16Z |
 | shop_reviews_rating | 1.00 | 2026-10-23T17:49:16Z |
 
@@ -49,7 +49,7 @@ Judge.me schreibt sie zeitverzoegert; der Waechter unten liest sie bei jedem Lau
 |---|---|---|---|---|---|---|---|---|
 | 1393194701 | 2026-10-23T17:44 | 1 | 0 | Paola  | po…@gmail.com | «Aber gerne doch! So kommt vielleicht endlich eine Reaktion. » | veröffentlicht | ohne Produkt (Shop-Bewertung); Name unmaskiert «Paola» |
 
-## Nach dem Stopp entstanden (Importer-Muster, ID > 1374773944) — veroeffentlicht (117) / ausgeblendet (1191)
+## Nach dem Stopp entstanden (Importer-Muster, ID > 1374773944) — veroeffentlicht (119) / ausgeblendet (1191)
 
 Grundlage: `dropship/_bewertungen_stopp.txt` (Betreiber-Entscheid A, 20.10.2026: der Import bleibt aus). Eine Bewertung mit `cj-import…@luxestyle.ch`
 und einer ID ÜBER der Grenze kann nur ein Schreiber erzeugt haben, der die Stopp-Datei nicht kennt (Beleg 20.10.: eine zweite Sitzung auf `main`).
@@ -75,6 +75,8 @@ Echte Käufer (andere Adresse) zählen nie. Ausblenden = `PUT …/reviews/<id>` 
 | 1405986384 | 2026-11-03T19:37 | 4 | 15447904616833 | N***j | cj…@luxestyle.ch | «Ziemlich klein, bestell am besten die größte und bohr ein Lo» | veröffentlicht | Importer-Muster nach Stopp |
 | 1405985316 | 2026-11-03T19:36 | 4 | 15447898915201 | L***w | cj…@luxestyle.ch | «Ich musste es von Hand reparieren, damit es gut passt.» | veröffentlicht | Importer-Muster nach Stopp |
 | 1405929915 | 2026-11-03T18:40 | 4 | 15447891214721 | K***u | cj…@luxestyle.ch | «Sieht hübsch aus~ Ich dachte, es könnte etwas altmodisch wir» | veröffentlicht | Importer-Muster nach Stopp |
+| 1438759709 | 2026-11-28T08:30 | 5 | 16656658039175 | X***a | cj…@luxestyle.ch | «Dein Sohn wird es lieben, ein hochwertiges und spaßiges Spie» | veröffentlicht | Importer-Muster nach Stopp |
+| 1438759697 | 2026-11-28T08:30 | 5 | 16656658039175 | R***q | cj…@luxestyle.ch | «Du bekommst ein tolles Spiel, das Kinder spielerisch Zahlen,» | veröffentlicht | Importer-Muster nach Stopp |
 | 1437215701 | 2026-11-26T21:58 | 5 | 16656658399623 | O***v | cj…@luxestyle.ch | «Bin total zufrieden – Produkt und schnelle Lieferung passen.» | veröffentlicht | Importer-Muster nach Stopp |
 | 1436317709 | 2026-11-26T08:56 | 5 | 16656658596231 | D***a | cj…@luxestyle.ch | «Du denkst, sie wäre größer, aber beim Öffnen merkst du, dass» | veröffentlicht | Importer-Muster nach Stopp |
 | 1425597922 | 2026-11-18T07:58 | 5 | 16656672424327 | X***x | cj…@luxestyle.ch | «Gute Größe und Qualität! Du kannst darin komplett umziehen, » | veröffentlicht | Importer-Muster nach Stopp |
@@ -95,9 +97,7 @@ Echte Käufer (andere Adresse) zählen nie. Ausblenden = `PUT …/reviews/<id>` 
 | 1411504765 | 2026-11-08T22:47 | 5 | 15447970152833 | G***e | cj…@luxestyle.ch | «Die Lieferung hat zu lange gedauert. Quelle: CJ-Produktbewer» | veröffentlicht | Importer-Muster nach Stopp |
 | 1411504755 | 2026-11-08T22:47 | 5 | 15447970152833 | G***e | cj…@luxestyle.ch | «Die Lieferung hat zu lange gedauert. Quelle: CJ-Produktbewer» | veröffentlicht | Importer-Muster nach Stopp |
 | 1411503090 | 2026-11-08T22:42 | 5 | 15447869751681 | Q***y | cj…@luxestyle.ch | «Guter Service, guter Preis. Quelle: CJ-Produktbewertung. Kei» | veröffentlicht | Importer-Muster nach Stopp |
-| 1411503077 | 2026-11-08T22:42 | 5 | 15447869751681 | G***w | cj…@luxestyle.ch | «Der Servicepoint hat das Paket abgelehnt, ich musste extra z» | veröffentlicht | Importer-Muster nach Stopp |
-| 1411502950 | 2026-11-08T22:42 | 5 | 15447866311041 | Q***t | cj…@luxestyle.ch | «Das Ladegerät lädt super schnell und hat sowohl USB- als auc» | veröffentlicht | Importer-Muster nach Stopp |
-… und 77 weitere (Deckel 40)
+… und 79 weitere (Deckel 40)
 
 ## Namen unmaskiert — veroeffentlicht (1)
 

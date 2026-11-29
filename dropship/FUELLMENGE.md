@@ -1,4 +1,4 @@
-# Füllmenge fehlt — Stand 2026-11-27 17:21 UTC
+# Füllmenge fehlt — Stand 2026-11-29 16:16 UTC
 
 Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 136 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 

@@ -1,6 +1,6 @@
-# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-11-27 06:12 UTC
+# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-11-29 16:15 UTC
 
-Aktiv mit Tag: 310 · verdient (Weihnachtswort im Titel): 307 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 3
+Aktiv mit Tag: 311 · verdient (Weihnachtswort im Titel): 307 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 4
 
 Regel: `data/weihnachten_tag_regel.json`.
 
@@ -11,3 +11,4 @@ Regel: `data/weihnachten_tag_regel.json`.
 - Dirndl rot — Kostüme & Verkleidung (`dirndl-rot-fgsshb2100`)
 - Damen-Rundhalspullover mit Tiermotiv, locker geschnitten — Damenmode (`kapuzenpullover-mit-weihnachtsmuster-fur-damen-612600`)
 - Geschenkbox mit 16 Anhängern, 6 PVC-Figuren und 2 Plüschpuppen — Spielzeug & Spiele (`geschenkbox-mit-16-anhangern-6-pvc-figuren-und-630500`)
+- Digitale LuxeStyle Geschenkkarte per E-Mail — Geschenkkarte (`luxestyle-gutschein`)

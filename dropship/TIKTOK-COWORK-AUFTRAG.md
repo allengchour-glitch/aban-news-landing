@@ -5,7 +5,7 @@
 > Im Bio steht die Adresse als **Text** (`luxestyle.ch`), aber **kein klickbarer
 > Link**. Der Abschluss-Slide sagt «Link in Bio»: ungenau, aber niemand läuft
 > mehr ins Leere — die Zuschauerin findet den Shop im Bio.
-> Gemessen: 570 Follower · 210 Videos · 424 Likes.
+> Gemessen: 570 Follower · 217 Videos · 426 Likes.
 >
 > **Was den klickbaren Link bringt** (lohnt sich, ist aber kein Blocker):
 > Das Website-Feld gibt es im Privatkonto nicht — live geprüft, «Profil
@@ -20,7 +20,7 @@
 **Automatisch fortgeschrieben.** Alle Dateien liegen öffentlich auf dem Shopify-CDN;
 Cowork kann sie direkt herunterladen, es braucht keinen Repo-Zugriff.
 
-**Profil am 2026-11-25 gemessen:** 570 Follower · 210 Videos · 424 Likes · Bio-Link: **keiner**
+**Profil am 2026-11-29 gemessen:** 570 Follower · 217 Videos · 426 Likes · Bio-Link: **keiner**
 
 ## So vorgehen (gilt für jeden Beitrag)
 1. **Zuerst das Profil ansehen:** tiktok.com/@luxestyle.ch — steht das Produkt dort schon,
@@ -638,7 +638,35 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/meisterwerk-1018-clean.mp
 
 ---
 
-## 25. `mini-waffeleisen-fur-zuhause-445824`
+## 25. `meisterwerk-1129`
+
+**Caption:**
+
+```
+Die Highlights der Woche 🇨🇭
+Jetzt im Shop 🇨🇭 luxestyle.ch
+Code WELCOME10 für −10%
+
+#fyp #schweiz #luxestyle #haul #musthaves
+```
+
+**Video (stumm, für Trend-Sound):**
+https://cdn.shopify.com/s/files/1/0943/6856/3585/files/meisterwerk-1129-clean.mp4?v=1795968909
+
+**Slides in dieser Reihenfolge:**
+
+1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_68480dbc-52bb-420a-9457-2cef844a3e89.jpg?v=1795968856
+2. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02_5e6ba811-a5da-46a1-8076-d27bfbd81e45.jpg?v=1795968859
+3. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03_e2e4f93d-e470-43d2-9c5f-ef6d65e5922a.jpg?v=1795968867
+4. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04_150d1c4b-30b9-4e63-8c04-b5218dde8887.jpg?v=1795968873
+5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_312ca19b-8d3e-4583-990b-9183e10250c3.jpg?v=1795968881
+6. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/06_3075c51f-99ff-4c55-8af1-3893f975c1e5.jpg?v=1795968887
+7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_ae2ce922-ae42-4211-bc82-aab3feb94fcb.jpg?v=1795968894
+8. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/08_063d5fe5-1080-4083-ba53-985adf92cc4f.jpg?v=1795968901
+
+---
+
+## 26. `mini-waffeleisen-fur-zuhause-445824`
 
 **Caption:**
 
@@ -662,7 +690,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 26. `outdoor-wireless-powerbank-mit-kabel-618100`  ⛔ GESPERRT
+## 27. `outdoor-wireless-powerbank-mit-kabel-618100`  ⛔ GESPERRT
 
 ⛔ **Nicht posten.** Das Produkt ist nicht mehr ACTIVE oder nicht im Onlineshop — der Beitrag würde auf eine tote Seite führen.
 
@@ -688,7 +716,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 27. `samt-kurbis-kissen-95e02d`
+## 28. `samt-kurbis-kissen-95e02d`
 
 **Caption:**
 
@@ -710,7 +738,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 28. `schmuck-organizer-mit-faltwand-958528`
+## 29. `schmuck-organizer-mit-faltwand-958528`
 
 **Caption:**
 
@@ -736,7 +764,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/schmuck-organizer-mit-fal
 
 ---
 
-## 29. `selfie-stick-stativ-mit-led-ringlicht-699712`
+## 30. `selfie-stick-stativ-mit-led-ringlicht-699712`
 
 **Caption:**
 
@@ -760,7 +788,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 30. `sonnenuntergang-projektor-sunset-stimmungslich-610600`
+## 31. `sonnenuntergang-projektor-sunset-stimmungslich-610600`
 
 **Caption:**
 
@@ -784,7 +812,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 31. `strickpullover-rundhals-loose-fit-634500`
+## 32. `strickpullover-rundhals-loose-fit-634500`
 
 **Caption:**
 
@@ -811,7 +839,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/strickpullover-rundhals-l
 
 ---
 
-## 32. `t20-mini-beamer-hd-heimkino-fur-unterwegs-682880`
+## 33. `t20-mini-beamer-hd-heimkino-fur-unterwegs-682880`
 
 **Caption:**
 
@@ -837,7 +865,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/t20-mini-beamer-hd-heimki
 
 ---
 
-## 33. `top-3-unter-90-0917`
+## 34. `top-3-unter-90-0917`
 
 **Caption:**
 
@@ -865,7 +893,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 34. `top-5-unter-100-0910`
+## 35. `top-5-unter-100-0910`
 
 **Caption:**
 
@@ -897,7 +925,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 35. `top-5-unter-110-0918`
+## 36. `top-5-unter-110-0918`
 
 **Caption:**
 
@@ -929,7 +957,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 36. `top-5-unter-120-1013`
+## 37. `top-5-unter-120-1013`
 
 **Caption:**
 
@@ -964,7 +992,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-120-1013-clea
 
 ---
 
-## 37. `top-5-unter-140-0914`
+## 38. `top-5-unter-140-0914`
 
 **Caption:**
 
@@ -996,7 +1024,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 38. `top-5-unter-30-0907`
+## 39. `top-5-unter-30-0907`
 
 **Caption:**
 
@@ -1028,7 +1056,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 39. `top-5-unter-30-0915`
+## 40. `top-5-unter-30-0915`
 
 **Caption:**
 
@@ -1060,7 +1088,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 40. `top-5-unter-40-0829`
+## 41. `top-5-unter-40-0829`
 
 **Caption:**
 
@@ -1094,7 +1122,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-40-0829-clean
 
 ---
 
-## 41. `top-5-unter-40-1009`
+## 42. `top-5-unter-40-1009`
 
 **Caption:**
 
@@ -1129,7 +1157,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-40-1009-clean
 
 ---
 
-## 42. `top-5-unter-40-1015`
+## 43. `top-5-unter-40-1015`
 
 **Caption:**
 
@@ -1164,7 +1192,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-40-1015-clean
 
 ---
 
-## 43. `top-5-unter-40-1023`
+## 44. `top-5-unter-40-1023`
 
 **Caption:**
 
@@ -1196,7 +1224,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 44. `top-5-unter-50-0828`
+## 45. `top-5-unter-50-0828`
 
 **Caption:**
 
@@ -1230,7 +1258,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-50-0828-clean
 
 ---
 
-## 45. `top-5-unter-50-0908`
+## 46. `top-5-unter-50-0908`
 
 **Caption:**
 
@@ -1262,7 +1290,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 46. `top-5-unter-50-1019`
+## 47. `top-5-unter-50-1019`
 
 **Caption:**
 
@@ -1297,7 +1325,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-50-1019-clean
 
 ---
 
-## 47. `top-5-unter-50-1020`
+## 48. `top-5-unter-50-1020`
 
 **Caption:**
 
@@ -1332,7 +1360,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-50-1020-clean
 
 ---
 
-## 48. `top-5-unter-50-1124`
+## 49. `top-5-unter-50-1124`
 
 **Caption:**
 
@@ -1364,7 +1392,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 49. `top-5-unter-60-0905`
+## 50. `top-5-unter-60-0905`
 
 **Caption:**
 
@@ -1395,7 +1423,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 50. `top-5-unter-60-1022`
+## 51. `top-5-unter-60-1022`
 
 **Caption:**
 
@@ -1427,7 +1455,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 51. `top-5-unter-60-1125`
+## 52. `top-5-unter-60-1125`
 
 **Caption:**
 
@@ -1459,7 +1487,37 @@ Alles auf luxestyle.ch
 
 ---
 
-## 52. `top-5-unter-70-0902`
+## 53. `top-5-unter-60-1127`
+
+**Caption:**
+
+```
+5 Trend-Teile unter CHF 60 🇨🇭
+
+1. Atmungsaktiver Taillengürtel mit Fischgrät-Shapewear · CHF 23.90
+2. LED UV-Desinfektionstasche · CHF 58.90
+3. USB-C MagSafe Lader · CHF 35.90
+4. Figurformende Stretchy Jeans mit weitem Bein · CHF 21.90
+5. Tragbares USB-Haarentfernungsgerät · CHF 22.90
+
+Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferzeit steht auf jeder Produktseite · 30 Tage Rückgabe · TWINT oder Rechnung.
+Fragen? Schreib sie in die Kommentare 👇
+Alles auf luxestyle.ch
+
+#luxestyle #shoppingschweiz #swissstyle #ootd #accessoires
+```
+
+**Slides in dieser Reihenfolge:**
+
+1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_e3cc6a55-53d6-449e-b3df-94bcda0e37b6.jpg?v=1795968915
+3. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03_642b6b41-84df-4b09-90d6-119e6f04068a.jpg?v=1795968923
+4. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04_a61eafda-073d-4000-8557-39199c3bd917.jpg?v=1795968930
+5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_c3bb87e5-7b5d-49d5-979c-29307fb18f80.jpg?v=1795968937
+7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_a552db33-7c08-4e0e-80e1-5c0eea2d0e9f.jpg?v=1795968945
+
+---
+
+## 54. `top-5-unter-70-0902`
 
 **Caption:**
 
@@ -1490,7 +1548,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 53. `top-5-unter-70-1008`
+## 55. `top-5-unter-70-1008`
 
 **Caption:**
 
@@ -1525,7 +1583,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-70-1008-clean
 
 ---
 
-## 54. `top-5-unter-80-0901`
+## 56. `top-5-unter-80-0901`
 
 **Caption:**
 
@@ -1556,7 +1614,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 55. `top-5-unter-80-0903`
+## 57. `top-5-unter-80-0903`
 
 **Caption:**
 
@@ -1587,7 +1645,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 56. `top-5-unter-80-0913`
+## 58. `top-5-unter-80-0913`
 
 **Caption:**
 
@@ -1619,7 +1677,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 57. `vakuumierer-kabellos-lebensmittel`  ⛔ GESPERRT
+## 59. `vakuumierer-kabellos-lebensmittel`  ⛔ GESPERRT
 
 ⛔ **Nicht posten.** Das Produkt ist nicht mehr ACTIVE oder nicht im Onlineshop — der Beitrag würde auf eine tote Seite führen.
 
@@ -1646,7 +1704,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/vakuumierer-kabellos-lebe
 
 ---
 
-## 58. `verstellbare-teleskop-faszienrolle-aus-schaums-877824`
+## 60. `verstellbare-teleskop-faszienrolle-aus-schaums-877824`
 
 **Caption:**
 
@@ -1669,7 +1727,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 59. `verzierte-blockabsatz-damenstiefel-oberschenke-628000`
+## 61. `verzierte-blockabsatz-damenstiefel-oberschenke-628000`
 
 **Caption:**
 
@@ -1693,7 +1751,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 60. `warme-lederhandschuhe-mit-fleecefutter-626600`
+## 62. `warme-lederhandschuhe-mit-fleecefutter-626600`
 
 **Caption:**
 
@@ -1717,7 +1775,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 61. `yoga-massagerolle-390720`
+## 63. `yoga-massagerolle-390720`
 
 **Caption:**
 

@@ -19189,3 +19189,10 @@ gid://shopify/Product/16745192554887	102->2	USB-Heizhut mit Wärme- und Schalsat
 gid://shopify/Product/16745240854919	16->0	Baby-Strampler mit langen Ärmeln – 3 Stück
 gid://shopify/Product/16745251078535	41->0	Aufhelllicht für Computer & Handy – 2000 mAh
 gid://shopify/Product/16745253929351	186->0	Baumwoll-Sommeranzug mit Herzdruck
+gid://shopify/Product/16745256747399	19->0	Babys-Weihnachtsgeschenk-Set aus Baumwolle
+gid://shopify/Product/16745258287495	34->0	Kinderanzug mit gestreiftem Oberteil und Jeansshorts
+gid://shopify/Product/16745286107527	11->0	Kindermäntel Camouflage Sommer-Set
+gid://shopify/Product/16745287942535	22->0	Schal als Kopfstütze
+gid://shopify/Product/16745291678087	153->3	Kashmir-Schal mit Druck
+gid://shopify/Product/16745327165831	67->3	Aromatherapie-Lampe mit Duftkerze und Räucherstäbchen
+gid://shopify/Product/16745328738695	8->1	Motorcycle 3D Lichtleiste
