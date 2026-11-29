@@ -13,3 +13,10 @@ gesetzt in templates/index.json (Live-Theme) `sections.luxe_home.settings.hero_s
 `https://cdn.shopify.com/videos/c/vp/bd45f8cab78849a5970b0fc8f9073cd8/bd45f8cab78849a5970b0fc8f9073cd8.HD-1080p-3.3Mbps-102249754.mp4` setzen.
 
 **Regel:** Ein Titelvideo vor dem Einsetzen auf eingefrorene Bilder messen (Bilddifferenz je Frame < 0,15 = Duplikat) und die Schleifennaht prüfen.
+
+## Gegenprobe (3 unabhängige Prüfer, 29.11. ~17:05 UTC) + Nachbesserung
+- Bestätigt: neu 0 von 1009 Bildern eingefroren (alt 436, längster Stillstand 1,15 s), kein harter Sprung, gleicher Wiedergabetakt (Ruckeln lag im Inhalt, nicht im Decoder), weniger Stocken bei langsamer Leitung. Genau 1 Datei in Shopify Files, keine Reste.
+- Rest: an der Naht läuft das Karussell ein Bild lang halb so schnell (Umdrehung = 359,48 Bilder) und Chrome hält beim Schleifensprung ~1 Bild (headless 33–167 ms), jetzt alle 12 s statt 32 s. Bewusst so gelassen (kein ganzzahliger Endframe besser; längere Fassung = grössere Datei).
+- **Nachbesserung 17:12 UTC:** Desktop-Standbild `hero_campaign_image` = Bild 0 des Videos (`luxe-hero-pc-erstbild-2911.jpg`, MediaImage 78248418247047, 1920×1080, MAD zu Bild 0 = 0,36 statt 45,8) → beim Laden springt keine fremde Szene (Torbogen) mehr ein. Fokus unverändert 50 % 50 %. Rückweg: `index.vor-pc-standbild-2911.json` bzw. Einstellung zurück auf `shopify://shop_images/luxe-wohnen-standbild-20261121.jpg`.
+- Nicht angefasst: Handy-Video `luxe-hero-handy-klein-1122.mp4` hat ab 12 s dieselbe Standbild-Montage und eine harte Naht (nur auf Zuruf ändern; die Produkt-Diashow mit Namenskarten ist jetzt nur noch am Handy zu sehen).
+- Hinweis: `dropship/codex-rest-2911/workflow-ergebnis.json` nennt das Desktop-Video «Wohnen-Film» — falsch, bd45f8 war die Karussell-Montage.
