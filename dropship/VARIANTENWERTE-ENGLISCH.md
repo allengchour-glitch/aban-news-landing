@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-28 14:20 UTC, Stand 2026-11-28 21:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-28 14:20 UTC, Stand 2026-11-28 23:28 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **17'405**
-- Optionen mit englischen Werten (Kandidaten): 691
+- Produkte gesehen: **21'008**
+- Optionen mit englischen Werten (Kandidaten): 857
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'003
+- Werte mit unbekanntem Wort (unverändert): 2'686
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 24
+- übersprungen «kollision-nach-uebersetzung»: 25
 - übersprungen «kleidungsstueck-im-wert»: 15
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -53,6 +53,7 @@
 - `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
 - `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 - `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -82,5 +83,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 100, `powder` 80, `⟨satzbau:mass-ohne-einheit⟩` 45, `diamond` 38, `chain` 38, `cherry` 33, `tc` 31, `high` 27, `end` 26, `plush` 24, `eyelashes` 23, `opp` 22, `one` 20, `four` 20, `deer` 20, `of` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `blossom` 19, `lamp` 19, `holder` 19, `line` 18, `tea` 17, `size` 17, `⟨satzbau:praeposition⟩` 17, `degrees` 17, `lotus` 17, `carbon` 17, `elegant` 16, `rain` 16, `light` 15, `pin` 15, `color` 15, `strawberry` 15, `shell` 14, `to` 14, `the` 14, `rabbit` 13, `cup` 13, `bag` 12, `dragon` 12, `waist` 12, `titanium` 12, `sunflower` 12, `snake` 12, `elastic` 12, `mouth` 12, `three` 11, `⟨satzbau:adjektivfolge⟩` 11, `deep` 11, `avocado` 11, `festive` 11, `hat` 10, `root` 10, `no` 10, `ice` 10, `fiber` 10
+`⟨satzbau:adjektiv-vor-nomen⟩` 114, `powder` 88, `french` 84, `high` 51, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 44, `diamond` 40, `chain` 39, `cherry` 37, `elegant` 35, `space` 33, `tc` 31, `end` 29, `intergold` 28, `four` 27, `opp` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `you` 24, `eyelashes` 23, `of` 21, `carbon` 21, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `rabbit` 17, `size` 17, `⟨satzbau:praeposition⟩` 17, `two` 17, `degrees` 17, `no` 17, `light` 16, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `pin` 15, `ice` 15, `basic` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `three` 14
 
