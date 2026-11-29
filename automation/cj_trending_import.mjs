@@ -315,7 +315,7 @@ for(const p of cand){
  // ⛔ 08.09.2026 KORREKTUR: Das Tor hing an `!fash` — `buildFashion` liefert aber auch bei
  // EINER CJ-Variante ein Objekt. Gefragt wird jetzt die VARIANTENZAHL selbst.
  if(variants.length===1) g=wahlSicher(g);
- const html=`${g.html}\n${produktdetails(d, title)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS'); // Faktenblock: cj_specs.mjs (02.09.2026)
+ const html=`${g.html}\n${produktdetails(d, title, variants)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS'); // Faktenblock: cj_specs.mjs (02.09.2026)
  // 🔪 16.09.2026, Bestellung #1017: CJ schickte die Sendung aus Shanghai als VERBOTENEN
  // ARTIKEL zurueck — es gibt keine Linie CN→CH fuer Klingen. Bis heute stand hier nur die
  // WERBE-Regel (Klingen raus aus dem Google-Kanal); verkaufen durfte der Shop sie weiter.

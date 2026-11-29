@@ -889,7 +889,7 @@ for(const [cat,label] of grp.cats){
    // ein Stellvertretermerkmal beantwortet die Frage nicht, die man stellen wollte.
    if(variants.length===1) g=wahlSicher(g);
    // 📋 Faktenblock (02.09.2026): Material/Gewicht/Masse aus CJ → Tabelle «Spezifikationen» im Theme. Quelle: cj_specs.mjs
-   const html=`${g.html}\n${produktdetails(d, title)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS');
+   const html=`${g.html}\n${produktdetails(d, title, variants)}\n${TRUST}`.replace(/ß/g,'ss').replace(/ẞ/g,'SS');
    const katTag=kleidRockTag((LABELTAG.find(([re,,verbot])=>re.test(label||'')&&!(verbot&&verbot.test(label||'')))||[])[1], title);
    // 03.09.2026: Der Tag «neuheit» speist die Startseiten-Reihe «Neuheiten 2026»
    // (Smart-Regel TAG=neuheit, CREATED_DESC). KEIN Importer setzte ihn — der juengste

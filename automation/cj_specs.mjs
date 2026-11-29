@@ -83,10 +83,14 @@ export function extractSpecs(desc){
 
 function fmtG(w){ return w>=1000 ? `${(w/1000).toFixed(1).replace('.0','')} kg` : `${Math.round(w)} g`; }
 // CJ liefert bei Mehr-Varianten-Produkten SPANNEN («350.00-512.00», Lehre 27.08.) — beide Enden zeigen.
-export function gewichtText(g){
+export function gewichtText(g, spanneErlaubt = true){
   const s=String(g??'').trim(); if(!s) return null;
   const m=s.match(/^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)$/);
-  if(m){ const a=Number(m[1]), b=Number(m[2]); if(a<=0||b>50000||b<=a) return null; return `ca. ${fmtG(a)} – ${fmtG(b)} (je nach Variante)`; }
+  if(m){
+    const a=Number(m[1]), b=Number(m[2]);
+    if(!spanneErlaubt || a<=0 || b>50000 || b<=a) return null;
+    return `ca. ${fmtG(a)} – ${fmtG(b)} (je nach Variante)`;
+  }
   const w=Number(s)||0; if(w<=0||w>50000) return null;
   return `ca. ${fmtG(w)}`;
 }
@@ -156,7 +160,20 @@ export function materialWiderspruch(titel, mats){
   const have=new Set(mats.map(m=>m.toLowerCase()));
   return im.some(w=>{ const ok=[w,...(MAT_ALIAS[w]||[])]; return !ok.some(x=>have.has(x)); });
 }
-export function specZeilen(d, titel){
+// productWeight umfasst das ganze CJ-Angebot. Eine Spanne passt nur, wenn
+// jede Lieferanten-SKU genau einmal in der übernommenen Auswahl vorkommt.
+function alleCjVarianten(cjVarianten, shopVarianten) {
+  if (!Array.isArray(shopVarianten) || shopVarianten.length < 2 ||
+      !Array.isArray(cjVarianten) || cjVarianten.length !== shopVarianten.length) return false;
+
+  const shopSkus = new Set(shopVarianten.map(v => v?.inventoryItem?.sku));
+  return cjVarianten.every(v =>
+    typeof v?.variantSku === 'string' && v.variantSku.trim() !== '' &&
+    shopSkus.delete('CJ-' + v.variantSku)
+  );
+}
+
+export function specZeilen(d, titel, shopVarianten){
   const rows=[];
   let mats=[...new Set(liste(d?.materialNameEn).map(deMat).filter(Boolean))];
   // «Leather» bei CJ ist fast immer PU: steht «PU» im Namen oder Text, heisst die Zeile PU-Leder (keine Echtleder-Behauptung).
@@ -164,7 +181,7 @@ export function specZeilen(d, titel){
   if(mats.includes('Leder') && /\bPU\b|\bfaux\b|synthetic leather|vegan leather/i.test(txt)) mats=[...new Set(mats.map(m=>m==='Leder'?'PU-Leder':m))];
   if(mats.length && !materialWiderspruch(titel, mats)) rows.push(['Material', mats.join(', ')]);
   const specs=extractSpecs(d?.description);
-  const gw=gewichtText(d?.productWeight);
+  const gw=gewichtText(d?.productWeight, alleCjVarianten(d?.variants, shopVarianten));
   if(gw && !specs.some(([k])=>k==='Gewicht')) rows.push(['Gewicht', gw]);
   for(const r of specs) rows.push(r);
   for(const r of textMerkmale(d?.description)) if(!rows.some(([k])=>k===r[0])) rows.push(r);
@@ -178,8 +195,8 @@ export function specZeilen(d, titel){
 }
 
 // HTML-Block fuer den Beschreibungstext — leer, wenn es nichts Belegtes gibt.
-export function produktdetails(d, titel){
-  const rows=specZeilen(d, titel);
+export function produktdetails(d, titel, shopVarianten){
+  const rows=specZeilen(d, titel, shopVarianten);
   if(!rows.length) return '';
   const li=rows.map(([k,v])=>`<li><strong>${k}:</strong> ${String(v).replace(/</g,'&lt;')}</li>`).join('');
   // <!--ls-feed-details-->: hält den PC-Enricher (prüft nur includes('ls-feed-details')) davon ab, einen zweiten Block anzuhängen (02.10.)
