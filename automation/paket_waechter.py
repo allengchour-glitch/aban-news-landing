@@ -40,7 +40,7 @@ STILL_TAGE = int(os.environ.get("PAKET_STILL_TAGE", "6"))
 FRIST_WT = int(os.environ.get("PAKET_FRIST_WT", "21"))
 MAX_ABFRAGEN = int(os.environ.get("PAKET_MAX", "12"))
 PRUEF_H = int(os.environ.get("PAKET_PRUEF_H", "12"))
-ZEIT_SCHLUESSEL = ("time", "date", "dateTime", "datetime", "createTime", "occurTime", "trackTime", "operateTime", "updateTime",
+ZEIT_SCHLUESSEL = ("acceptTime", "time", "date", "dateTime", "datetime", "createTime", "occurTime", "trackTime", "operateTime", "updateTime",
                    "scanTime", "eventTime", "timestamp", "pickupTime")
 RE_ZEIT = re.compile(r"(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})")
 
@@ -73,6 +73,11 @@ def zeit_aus(wert):
 
 
 def route_zeit(r):
+    z = _route_zeit(r)
+    return min(z, jetzt()) if z else z      # acceptTime ist Ortszeit (30.11.: ein Ereignis stand 4 h in der Zukunft)
+
+
+def _route_zeit(r):
     for k in ZEIT_SCHLUESSEL:
         z = zeit_aus(r.get(k))
         if z:
@@ -87,7 +92,7 @@ def route_zeit(r):
 def auswerten(info):
     """CJ-trackInfo-Daten → (status, anzahl_stationen, letzte_zeit|None, letzter_text)."""
     routen = [r for r in (info.get("routes") or []) if isinstance(r, dict)]
-    zeiten = [(route_zeit(r), (r.get("remark") or r.get("desc") or r.get("status") or "")[:80]) for r in routen]
+    zeiten = [(route_zeit(r), (r.get("remark") or r.get("desc") or r.get("status") or "")[:80]) for r in routen]   # CJ: acceptTime/acceptAddress/remark (gemessen 30.11.)
     zeiten = [(z, t) for z, t in zeiten if z]
     letzte = max(zeiten, key=lambda x: x[0]) if zeiten else (None, "")
     return (info.get("trackingStatus") or "?"), len(routen), letzte[0], letzte[1]
@@ -98,6 +103,8 @@ def befunde(eintrag, heute):
     if eintrag.get("zugestellt"):
         return []
     out = []
+    if not (eintrag.get("geprueft") or eintrag.get("quelle")):
+        return out                      # nie gemessen → «unklar», kein Befund (30.11.: 11 Altsendungen waren sonst Fehlalarm «FRIST»)
     best = zeit_aus(eintrag.get("bestellt"))
     if best and werktage(best.date(), heute.date()) > FRIST_WT:
         out.append("FRIST")
@@ -145,6 +152,7 @@ def messen():
     from versand_stillstand import cj, cj_token
     tok = None
     n_abfr = 0
+    lst.sort(key=lambda s: (bool(stand.get(s["nr"], {}).get("geprueft")), stand.get(s["nr"], {}).get("geprueft") or ""))
     for s in lst:
         e = stand.setdefault(s["nr"], {})
         e.update({k: s[k] for k in ("bestellung", "bestellt", "versandt", "firma")})
@@ -275,10 +283,12 @@ def selbsttest():
     gl("route_zeit unbekannter Schlüssel", route_zeit({"foo": "2026-11-21T08:00:00Z"}).day, 21)
     h = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
     gl("zugestellt → nichts", befunde({"zugestellt": True, "letzte_zeit": "2026-10-01T00:00Z", "bestellt": "2026-09-01T00:00:00Z"}, h), [])
-    gl("Stillstand 8 T", befunde({"letzte_zeit": "2026-11-22T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
-    gl("frisch → nichts", befunde({"letzte_zeit": "2026-11-28T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
-    gl("Frist > 21 WT", befunde({"letzte_zeit": "2026-11-29T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST"])
-    gl("beides", befunde({"letzte_zeit": "2026-11-10T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST", "STILLSTAND"])
+    gl("Stillstand 8 T", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("frisch → nichts", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-28T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
+    gl("Frist > 21 WT", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-29T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST"])
+    gl("beides", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-10T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST", "STILLSTAND"])
+    gl("ungeprüfte Altsendung → kein Befund", befunde({"bestellt": "2026-09-01T00:00:00Z", "versandt": "2026-09-05T00:00:00Z"}, h), [])
+    gl("Zukunft gekappt", route_zeit({"acceptTime": "2099-01-01 00:00:00"}) <= jetzt(), True)
     gl("ohne Daten → kein Befund", befunde({"bestellt": "2026-11-20T00:00:00Z"}, h), [])
     st, n, z, t = auswerten({"trackingStatus": "In transit", "routes": [{"remark": "Departed", "time": "2026-11-20 10:00:00"},
                                                                        {"remark": "Arrived", "time": "2026-11-22 09:00:00"}]})
@@ -286,7 +296,7 @@ def selbsttest():
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK (14 Prüfungen)")
+    print("SELBSTTEST OK (16 Prüfungen)")
     return 0
 
 

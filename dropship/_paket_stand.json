@@ -1,0 +1,261 @@
+{
+ "06086397533485": {
+  "bestellt": "2026-09-29T22:16:36Z",
+  "bestellung": "#1020",
+  "firma": "Other",
+  "versandt": "2026-09-30T04:48:09Z"
+ },
+ "EQKPT8612701376YQ": {
+  "bestellt": "2026-09-07T14:50:10Z",
+  "bestellung": "#1017",
+  "firma": "Other",
+  "versandt": "2026-09-07T14:56:13Z"
+ },
+ "EQKPT8612702883YQ": {
+  "bestellt": "2026-09-07T17:11:51Z",
+  "bestellung": "#1018",
+  "firma": "Other",
+  "versandt": "2026-09-07T17:45:18Z"
+ },
+ "EQKPT8612951662YQ": {
+  "bestellt": "2026-09-30T21:49:42Z",
+  "bestellung": "#1021",
+  "firma": "CJPacket",
+  "versandt": "2026-10-07T01:35:23Z"
+ },
+ "EQKPT8612975206YQ": {
+  "bestellt": "2026-10-03T17:37:44Z",
+  "bestellung": "#1022",
+  "firma": "CJPacket",
+  "versandt": "2026-10-07T06:18:01Z"
+ },
+ "EQKPT8613048701YQ": {
+  "bestellt": "2026-10-11T09:12:36Z",
+  "bestellung": "#1023",
+  "firma": "CJPacket",
+  "versandt": "2026-10-14T13:53:31Z"
+ },
+ "EQKPT8613073835YQ": {
+  "bestellt": "2026-10-12T19:53:46Z",
+  "bestellung": "#1026",
+  "firma": "CJPacket",
+  "versandt": "2026-10-17T00:57:52Z"
+ },
+ "EQKPT8613073836YQ": {
+  "bestellt": "2026-10-12T15:57:10Z",
+  "bestellung": "#1025",
+  "firma": "CJPacket",
+  "versandt": "2026-10-15T08:58:33Z"
+ },
+ "EQKPT8613176643YQ": {
+  "bestellt": "2026-10-24T07:58:16Z",
+  "bestellung": "#1028",
+  "firma": "CJPacket",
+  "versandt": "2026-10-26T11:15:59Z"
+ },
+ "EQKPT8613206759YQ": {
+  "bestellt": "2026-10-27T15:01:29Z",
+  "bestellung": "#1029",
+  "firma": "CJPacket",
+  "versandt": "2026-11-03T18:02:32Z"
+ },
+ "EQKPT8613208136YQ": {
+  "bestellt": "2026-10-27T21:14:04Z",
+  "bestellung": "#1030",
+  "firma": "CJPacket",
+  "versandt": "2026-10-31T08:11:57Z"
+ },
+ "EQKPT8613280438YQ": {
+  "bestellt": "2026-11-04T16:01:02Z",
+  "bestellung": "#1034",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-19T14:05Z",
+  "letzter_text": "Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-11-11T22:16:55Z",
+  "zugestellt": true
+ },
+ "EQKPT8613288739YQ": {
+  "bestellt": "2026-11-05T11:38:41Z",
+  "bestellung": "#1035",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-20T13:01Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-11-09T08:06:54Z",
+  "zugestellt": true
+ },
+ "EQKPT8613290784YQ": {
+  "bestellt": "2026-11-05T17:42:47Z",
+  "bestellung": "#1036",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-13T16:03Z",
+  "letzter_text": "Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 17,
+  "status": "Delivered",
+  "versandt": "2026-11-09T08:15:12Z",
+  "zugestellt": true
+ },
+ "EQKPT8613308243YQ": {
+  "bestellt": "2026-11-07T12:37:34Z",
+  "bestellung": "#1037",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-23T10:52Z",
+  "letzter_text": "Event of delivery (inland): Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-11-10T17:52:08Z",
+  "zugestellt": true
+ },
+ "EQKPT8613316360YQ": {
+  "bestellt": "2026-11-08T19:48:12Z",
+  "bestellung": "#1039",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-26T08:57Z",
+  "letzter_text": "Event of delivery (inland): Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-11-20T22:40:34Z",
+  "zugestellt": true
+ },
+ "EQKPT8613348575YQ": {
+  "bestellt": "2026-11-11T10:20:22Z",
+  "bestellung": "#1040",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-20T17:37Z",
+  "letzter_text": "Item has left OE for domestic channels (OE)",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 16,
+  "status": "Arrived Courier Facility",
+  "versandt": "2026-11-13T21:59:10Z"
+ },
+ "EQKPT8613349505YQ": {
+  "bestellt": "2026-11-11T12:10:55Z",
+  "bestellung": "#1041",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-23T12:43Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-11-15T21:02:22Z",
+  "zugestellt": true
+ },
+ "EQKPT8613438384YQ": {
+  "bestellt": "2026-11-19T07:38:30Z",
+  "bestellung": "#1043",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-28T20:05Z",
+  "letzter_text": "In clearance process",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 12,
+  "status": "Arrived Courier Facility",
+  "versandt": "2026-11-22T21:45:25Z"
+ },
+ "EQKPT8613442800YQ": {
+  "bestellt": "2026-11-19T14:37:56Z",
+  "bestellung": "#1044",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-28T09:33Z",
+  "letzter_text": "Arrived at original airport",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 8,
+  "status": "En Route",
+  "versandt": "2026-11-24T06:41:58Z"
+ },
+ "EQKPT8613502003YQ": {
+  "bestellt": "2026-11-17T22:12:45Z",
+  "bestellung": "#1042",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-30T04:11Z",
+  "letzter_text": "Arrived at original airport",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 8,
+  "status": "En Route",
+  "versandt": "2026-11-25T11:10:09Z"
+ },
+ "EQKPT8613534482YQ": {
+  "bestellt": "2026-11-26T21:13:51Z",
+  "bestellung": "#1048",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-27T05:21Z",
+  "letzter_text": "Shipping Label Created",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 2,
+  "status": "Dispatched",
+  "versandt": "2026-11-29T08:17:42Z"
+ },
+ "JD014600012856577708": {
+  "bestellt": "2026-11-08T10:41:42Z",
+  "bestellung": "#1038",
+  "firma": "DHL",
+  "versandt": "2026-11-17T00:13:50Z",
+  "zugestellt": true
+ },
+ "LX055331815NL": {
+  "bestellt": "2026-10-30T21:00:11Z",
+  "bestellung": "#1032",
+  "firma": "PostNL",
+  "versandt": "2026-11-02T22:05:02Z"
+ },
+ "LY076164335LV": {
+  "bestellt": "2026-10-31T05:59:05Z",
+  "bestellung": "#1033",
+  "firma": "Latvian Postal Services",
+  "versandt": "2026-11-03T13:47:38Z"
+ },
+ "YT2632800708577403": {
+  "bestellt": "2026-11-24T05:40:58Z",
+  "bestellung": "#1045",
+  "fehler": "",
+  "firma": "YunExpress",
+  "geprueft": "2026-11-29T23:39Z",
+  "letzte_zeit": "2026-11-29T08:59Z",
+  "letzter_text": "Arrived at the origin international airport",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 5,
+  "status": "En Route",
+  "versandt": "2026-11-28T05:44:11Z"
+ }
+}

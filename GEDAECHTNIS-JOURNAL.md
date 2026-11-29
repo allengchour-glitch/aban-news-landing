@@ -62,6 +62,10 @@
 
 
 
+## 🇪🇺 EU-Lager-Korrektur und Paket-Wächter-Nachträge (2026-11-30)
+- **EU-Lager:** siehe `dropship/eu-lager-3011/LIESMICH.md` (Befund, Änderungen, Rücknahme). Theme-Dateien nur über Admin-API `themeFilesUpsert` mit Rücklesen; Sammlungen `eu-lager-schnell`/`express-lieferung` jetzt ohne aktive Ware (Betreiber-Entscheid: aus dem Shop nehmen?). Schritt 2 (CJ DE-Bestand, Fracht DE→CH) per Erinnerung 00:11 UTC; Schritt 3 (Bestell-Engine ab DE) nur für Artikel, die beides belegen, sonst bleibt Direktversand.
+- **Paket-Wächter, Nachträge:** CJ-Stationen heissen `acceptTime` («2026-11-28 09:33:33», Ortszeit, kann in der Zukunft liegen → gekappt), `acceptAddress`, `remark`; Statuswerte «En Route», «Arrived Courier Facility», «Dispatched», «Delivered». Ursache der hängenden ersten Messung: `cj_takt._vorrang_warten` hielt Skripte ausserhalb `IMMER_FREI` bis 90 min hinter dem Kosten-Nachtrag → `paket_waechter` ist jetzt in `IMMER_FREI`. FRIST/STILLSTAND nur nach echter Messung (11 Fehlalarme für nie abgefragte Altsendungen #1017–#1030). Erste echte Befunde: #1040 STILLSTAND (letzte CJ-Station 20.11. «Item has left OE…», CJ-Status «Arrived Courier Facility»; Schweizer-Post-Scans stehen NICHT in CJs Routen → bei Verdacht Post-Nr. 980617276803405392 direkt prüfen, Wiedervorlage 04.12.). Keine Handy-Meldung, weil kein ntfy-Thema eingerichtet ist (`betreiber_push.py --kanal`).
+
 ## 🧰 PC-Sitzung-Auftrag «ja fix alles»: Saison-Wache, Paket-Wächter, cj-reviews-Stopp (2026-11-29)
 Quelle: Nachricht der PC-Sitzung (session_011Kk9cdC1B2LvkQFm2qZjZM) mit Betreiber-Zitat «alles, nutze allesmögliche mit keyword auch»; ich habe erst beim Betreiber nachgefragt, seine Antwort «ja fix alles» gilt.
 1. **Weihnachts-Lieferwächter:** schon live (`anlass_lieferzeit_wache.py` im Aufseher, SCHARF): 14 Kollektionen «schon richtig», Hinweis «nicht garantiert» ab Kipptag 09.12., Link auf Ware ab CH-Lager bis 15.12., Rückbau nach 24.12. im Code. Offen: Handle `black-week` nach Umwidmung in `data/anlass_kollektionen.json` eintragen (im Routine-Text «Black Week aufräumen» ergänzt).
@@ -21731,3 +21735,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 29.11.2026, nachts: eine Einzeile vom 25.11. 🖼️)
 
 - 2026-11-25 · 🖼️ **Google «Bild < 500×500» ab 31.01.2027 (5'773 Angebote): 7'016 CJ-Variantenbilder (300–499 px) per `variantenbild_500.py` an Ort und Stelle auf 600 px (fileUpdate, Media-ID bleibt), Aufseher alle 30 Min. bis 0, dann täglich. `variant.image` = ProductImage-ID, fileUpdate braucht MediaImage → `variant.media`.**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 25.11. 💸)
+
+- 2026-11-25 · 💸 **Betreiber «2 ja 4 ja»: Mindest-Stückgewinn Einkauf + CHF 8 (`mindest_stueckgewinn.py`, nur anheben, .90, ohne Streichpreis, POD/Editor gesperrt) startet automatisch nach der Black Week (Aufseher ab 30.11. 23 UTC, ~35'000 Produkte, Ø +CHF 3; Rückweg `--zurueck`, Messung 15.12.). Abbruch-Mail 2 mit 10-%-Code nur noch an E-Mail-Abonnenten (Klaviyo XEGbTB/SPNjDp). WELCOME10 ab CHF 40 (Punkt 3) NICHT freigegeben.**

@@ -1,0 +1,101 @@
+{
+ "trackingStatus": "Delivered",
+ "logisticName": "CJPacket Ordinary VIP",
+ "routes": [
+  {
+   "acceptAddress": "SWITZERLAND",
+   "acceptTime": "2026-11-19 14:05:01",
+   "remark": "Delivered"
+  },
+  {
+   "acceptAddress": "SWITZERLAND",
+   "acceptTime": "2026-11-19 11:05:01",
+   "remark": "Out for delivery"
+  },
+  {
+   "acceptAddress": "SWITZERLAND",
+   "acceptTime": "2026-11-19 08:24:20",
+   "remark": "Out of delivery"
+  },
+  {
+   "acceptAddress": "SWITZERLAND",
+   "acceptTime": "2026-11-19 04:01:00",
+   "remark": "At delivery centre"
+  },
+  {
+   "acceptAddress": "CH",
+   "acceptTime": "2026-11-18 14:54:34",
+   "remark": "In transit"
+  },
+  {
+   "acceptAddress": "SWITZERLAND",
+   "acceptTime": "2026-11-18 14:54:34",
+   "remark": "Parcel handed to DPD"
+  },
+  {
+   "acceptAddress": "ZRH",
+   "acceptTime": "2026-11-16 08:00:59",
+   "remark": "Released from customs"
+  },
+  {
+   "acceptAddress": "ZRH",
+   "acceptTime": "2026-11-15 19:05:40",
+   "remark": "In clearance process"
+  },
+  {
+   "acceptAddress": "ZRH",
+   "acceptTime": "2026-11-15 18:50:40",
+   "remark": "Arrived at International airport"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-15 10:19:09",
+   "remark": "Released by Outbound Customs"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-15 01:55:39",
+   "remark": "Departed from original airport"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-14 13:16:51",
+   "remark": "Arrived at original airport"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-12 18:30:22",
+   "remark": "Departed from Equick operation center"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-12 18:20:22",
+   "remark": "Arrived at Equick operation center"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-12 18:10:22",
+   "remark": "Departed from Original Depot"
+  },
+  {
+   "acceptAddress": "SHANGHAI",
+   "acceptTime": "2026-11-12 17:50:22",
+   "remark": "Arrived at SHA Depot"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-12 16:50:22",
+   "remark": "Picked up from shipper"
+  },
+  {
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-05 00:13:04",
+   "remark": "Shipping Label Created"
+  },
+  {
+   "acceptAddress": "",
+   "acceptTime": "2026-11-04 16:13:04",
+   "remark": "Label created. Warehouse is processing this order. Please wait in patience."
+  }
+ ]
+}
