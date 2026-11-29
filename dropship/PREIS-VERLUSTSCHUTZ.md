@@ -1,27 +1,32 @@
-# Preis-Verlustschutz — scharf 2026-11-29 15:45 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 15:50 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **18** · Varianten gehoben: **78** · gesperrt (Faktor > 2.0): 2
-- Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 18 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **22** · Varianten gehoben: **221** · gesperrt (Faktor > 2.0): 5
+- Median-Faktor der Hebungen: 1.08× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 22 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Mommy Bag Rucksack | 37.90 | 30.80 | **38.90** | 1.03× |
-| Taktische Multifunktions-Umhängetasche | 37.90 | 30.70 | **38.90** | 1.03× |
-| KAUKKO Rucksack mit grossem Fassungsvermögen | 37.90 | 31.92 | **39.90** | 1.05× |
-| 3D Holzpuzzle Fantasy-Raumschiff | 37.90 | 34.20 | **42.90** | 1.13× |
-| Multifunktionaler Rucksack für Herren | 37.90 | 30.58 | **38.90** | 1.03× |
-| Baumwollkissen mit Daunen-Samtfüllung | 35.90 | 28.95 | **36.90** | 1.03× |
-| Intelligenter Futterautomat mit Keramiknapf | 28.90 | 23.94 | **29.90** | 1.03× |
-| Business Casual Multifunktionsrucksack | 37.90 | 32.05 | **39.90** | 1.05× |
-| Wasserdichter 20L Velo-Rucksack | 37.90 | 30.69 | **38.90** | 1.03× |
-| Taktische Kletterweste | 37.90 | 30.83 | **38.90** | 1.03× |
-| Retro Kapuzen-Hemdjacke für Herren | 37.90 | 30.71 | **38.90** | 1.03× |
-| Herren Hemd mit Stickerei und Karomuster | 37.90 | 30.57 | **38.90** | 1.03× |
-| Smarter Saugroboter für dein Zuhause | 37.90 | 31.09 | **38.90** | 1.03× |
-| Sakyamuni Buddha Statue Dekoration | 37.90 | 31.66 | **39.90** | 1.05× |
-| Business Rucksack mit USB-Ladeanschluss (15 Zoll | 37.90 | 30.82 | **38.90** | 1.03× |
-| Multifunktionales 7-teiliges Fitness-Set | 37.90 | 30.80 | **38.90** | 1.03× |
-| Bequeme Pumps mit Blüten-Design und Rundspitze | 37.90 | 34.30 | **42.90** | 1.13× |
+| Abnehmbares Brust-Expander Widerstandsband | 37.90 | 31.23 | **38.90** | 1.03× |
+| Herren Halbschuhe im britischen Stil | 37.90 | 34.46 | **42.90** | 1.13× |
+| Kinderzimmer-Verdunkelungsvorhang | 26.90 | 34.04 | **42.90** | 1.59× |
+| Hundegeschirr mit Leine und Taschen | 32.90 | 27.31 | **34.90** | 1.06× |
+| Kabelloses Tastatur- und Maus-Set | 37.90 | 30.62 | **38.90** | 1.03× |
+| Herren Baumwoll-Leinen Hemd mit Kubakragen | 37.90 | 30.97 | **38.90** | 1.03× |
+| Weisser Polyester-Mantel mit Standkragen | 37.90 | 30.77 | **38.90** | 1.03× |
+| Wok aus 316 Edelstahl mit Wabenstruktur | 27.90 | 22.50 | **28.90** | 1.04× |
+| Trekking-Rucksack 20–35L aus Nylon | 37.90 | 30.55 | **38.90** | 1.03× |
+| Baumwollmantel mit Daunenfüllung | 37.90 | 30.53 | **38.90** | 1.03× |
+| Dicke Winter-Pufferjacke mit Kapuze | 35.90 | 29.15 | **36.90** | 1.03× |
+| Japanischer V-Ausschnitt Quilted-Jackett | 37.90 | 30.51 | **38.90** | 1.03× |
+| Rechteckiges Tablett mit Goldrand, 41 x 25 cm | 34.90 | 28.11 | **35.90** | 1.03× |
+| Rücksitz-Schutzmatte gegen Tritte mit Taschen | 37.90 | 30.78 | **38.90** | 1.03× |
+| Milchtopf aus Titan ohne Beschichtung | 28.90 | 42.58 | **52.90** | 1.83× |
+| Tennis-Schläger-Tasche aus Composite-Nylon | 36.90 | 29.78 | **37.90** | 1.03× |
+| Netzwerkkabel-Crimpzange mit Tester – 1988B Set | 35.90 | 29.58 | **36.90** | 1.03× |
+| Kopfkissen mit Nackenschutz | 37.90 | 31.30 | **38.90** | 1.03× |
+| Multifunktionaler Gemüseschneider mit Kurbel | 37.90 | 31.09 | **38.90** | 1.03× |
+| Grosser Wickelrucksack | 37.90 | 30.58 | **38.90** | 1.03× |
+| Retro Colorblock Steppjacke für Damen | 33.90 | 40.37 | **50.90** | 1.50× |
+| Outdoor Sneaker für Herren, flache Sohle | 37.90 | 43.87 | **54.90** | 1.45× |
