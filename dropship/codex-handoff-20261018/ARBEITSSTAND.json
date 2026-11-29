@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 381,
-  "updatedAt": "2026-11-29T07:37:22Z",
+  "revision": 382,
+  "updatedAt": "2026-11-29T07:45:51Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51631,6 +51631,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau"
       ]
+    },
+    {
+      "revision": 382,
+      "at": "2026-11-29T07:45:51Z",
+      "summary": "Den bestehenden französischen Editor für die iPhone-Hüllen im unveröffentlichten Testtheme zugänglich gemacht. An zwei konkreten Ausführungen stimmt die Datei aus dem französischen Druckdialog bytegenau mit der bisherigen Druckdatei überein.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme"
+      ]
     }
   ],
   "salesGoal": {
@@ -86536,6 +86544,45 @@
     "next": "Bei einer belegten Originalaufnahme für die klare Hülle den Variantenbezug prüfen. Für eine französische Bedienoberfläche den gemeinsamen Editor an seiner Quelle bearbeiten. Neuer Kaufabgleich im nächsten regulären Lauf.",
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau"
+    ]
+  },
+  "addendum382": {
+    "product": "15422939988353",
+    "theme": "213482963335",
+    "role": "UNPUBLISHED",
+    "layout": "layout/luxe-pod-fr-test-2811.liquid",
+    "md5Before": "741a436dc6bf81fb6538648acee86934",
+    "md5After": "be04687f6b856c577ba9f4b136540b81",
+    "mainTheme": "214565814663",
+    "publicFrenchEditorDialog": "de",
+    "previewFrenchEditorDialog": "fr",
+    "proof": [
+      {
+        "variant": "55778337358209",
+        "model": 798,
+        "printfulVariant": 20688,
+        "width": 1392,
+        "height": 2220,
+        "bytes": 72326,
+        "sha256": "cae6c253725a388fc6155a11b9a49fa0a5819bf2eec5336d0656988b6d07dbd6"
+      },
+      {
+        "variant": "67814161088903",
+        "model": 181,
+        "printfulVariant": 33996,
+        "width": 879,
+        "height": 1830,
+        "bytes": 41125,
+        "sha256": "4fb577f58fc6eb2805182d0a88128b144980ec0bd8f1e797182e6c0a64ac129e"
+      }
+    ],
+    "testedDesign": "Lune",
+    "printIdenticalPerVariant": true,
+    "checkoutSubmitted": false,
+    "orderWatchQueriedThisStep": false,
+    "next": "iPhone-Vorschau im Rahmen eines separaten geprüften Editor-Rollouts abnehmen. Für das bestehende Kaufziel den nächsten regulären Prüfzeitpunkt abwarten.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme"
     ]
   }
 }

@@ -1,3 +1,9 @@
+# R382 · Französischer iPhone-Druckdialog im Testtheme · 29.11.2026
+
+Den bestehenden französischen Editor für die iPhone-Hüllen im unveröffentlichten Testtheme zugänglich gemacht. An zwei konkreten Ausführungen stimmt die Datei aus dem französischen Druckdialog bytegenau mit der bisherigen Druckdatei überein. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme)
+
+[LUXESTYLE_R382_20261129_IPHONE_DRUCKDIALOG_VORSCHAU]
+
 # R381 · iPhone-Hülle, Hilfe beim Gestalten · 29.11.2026
 
 Die iPhone-Auswahlhilfe auf DE und FR veröffentlicht und den Link aus einem privaten französischen Druckentwurf geprüft. Bei der Rückkehr waren Kaufvariante und Druckdatei identisch. Der Bildhinweis erklärt das allgemeine Hauptfoto beim transparenten iPhone 17 Pro Max. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau)
