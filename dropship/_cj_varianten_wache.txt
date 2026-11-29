@@ -12319,3 +12319,4 @@ gid://shopify/Product/15428429513089	1795875472	ok	2 Shop / 2 CJ / 0 fehlend / 0
 gid://shopify/Product/15428429578625	1795875472	ok	8 Shop / 8 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15428497015169	1795875472	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15428497047937	1795875472	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15429975343489	1795940110	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
