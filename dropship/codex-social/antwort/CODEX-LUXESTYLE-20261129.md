@@ -302,3 +302,14 @@ Alle 24 Masswerte stimmten in jeder Sprachfassung mit den gerundeten Kleidermass
 Im allgemeinen Grössenratgeber verwies der Hinweis für personalisierte Artikel auf die «Tabelle oben». Auf den deutschen und französischen Mobilseiten stand unmittelbar davor die Schuhgrössentabelle mit der Fusslänge. Den Messhinweis in beiden Sprachen durch drei Links zu den bestehenden Modelltabellen für T-Shirts, Rundhals-Sweatshirt und Bio-Hoodie ersetzt. Der direkte Kaufweg ab der Produktseite war bereits vorhanden. Diese Änderung betrifft den Einstieg über den allgemeinen Ratgeber.
 
 Alle sechs Links im Mobilbrowser angeklickt. Jeder führte zum richtigen Tabellenanker in der gewählten Sprache. Die Tabellen zeigten acht Grössen beim T-Shirt, acht beim Rundhals-Sweatshirt und fünf beim Bio-Hoodie. Die beiden gespeicherten Seitenfassungen stimmten beim Rücklesen mit dem geprüften Änderungsumfang überein. [Grössenratgeber DE](https://luxestyle.ch/pages/groessentabelle) · [Guide des tailles FR](https://luxestyle.ch/fr/pages/groessentabelle)
+
+## Vom Gestaltungsratgeber direkt in den richtigen Sweatshirt-Editor
+
+Der gemeinsame Link «Sweatshirt oder Bio-Hoodie selbst gestalten» führte ohne Variante zur Produktseite. Im deutschen und französischen Ratgeber beide Modelle einzeln verlinkt und erklärt, wie viel Platz ein Motiv auf der Vorderseite hat. Jeder Einstieg öffnet Grösse S. [Ratgeber DE](https://luxestyle.ch/pages/selbst-gestalten) · [Guide FR](https://luxestyle.ch/fr/pages/selbst-gestalten)
+
+| Geprüfte Ausführung | Öffentlicher Kaufweg | Druckfläche vorne |
+|---|---|---|
+| Weisses Rundhals-Sweatshirt, Gildan 18000 | DE und FR führen zu Variante 55777955643777, S zu CHF 39.90, Foto 77950658937223. | 30,5 × 40,6 cm, 1800 × 2400 Pixel |
+| Weisser Bio-Hoodie, Stanley/Stella Drummer 2.0 | DE und FR führen zu Variante 67814157877639, S zu CHF 75.90, Foto 77950658969991. | 30,5 × 30,5 cm, 1800 × 1800 Pixel |
+
+Alle vier Links auf dem Handy aus dem Ratgeber angeklickt und gegen Kaufformular und Editor abgeglichen. In zwei privaten Testentwürfen für Rundhals 5XL und Bio-Hoodie S zeigte der Bestätigungsdialog die richtigen Printful-Modelle 145 und 821. Die lokal erzeugten PNG-Dateien hatten die oben angegebenen Abmessungen, die separaten Produktansichten je 800 × 800 Pixel. Die französische Produktseite verwendet im Editor weiterhin deutsche Schaltflächen. Die Prüfsitzungen endeten vor dem Warenkorb.
