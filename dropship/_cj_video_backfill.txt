@@ -2035,3 +2035,4 @@ gid://shopify/Product/15448014881153	kein-video-beim-lieferanten
 gid://shopify/Product/15448015012225	kein-video-beim-lieferanten
 gid://shopify/Product/15448015176065	kein-video-beim-lieferanten
 gid://shopify/Product/15448015274369	kein-video-beim-lieferanten
+gid://shopify/Product/16744969863559	ok-lokal
