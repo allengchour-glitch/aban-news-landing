@@ -365837,3 +365837,10 @@
 67948052349319	heben	41.90	42.90	34.36	2026-11-29	uberwurf-fur-den-boden-622000
 67948052382087	heben	41.90	42.90	34.36	2026-11-29	uberwurf-fur-den-boden-622000
 67948052414855	heben	41.90	42.90	34.36	2026-11-29	uberwurf-fur-den-boden-622000
+68193793999239	heben	41.90	43.90	34.92	2026-11-29	uv-entsauberer-94005b
+67870888001927	heben	41.90	42.90	34.31	2026-11-29	grosses-casual-sport-rucksack-fur-herren-309632
+67870888067463	heben	41.90	42.90	34.31	2026-11-29	grosses-casual-sport-rucksack-fur-herren-309632
+67948394709383	heben	41.90	42.90	33.96	2026-11-29	2-in-1-diamant-mikrodermabrasionsgerat-623900
+67948409356679	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700
+67948409389447	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700
+67948409422215	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700

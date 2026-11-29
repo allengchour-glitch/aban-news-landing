@@ -66,7 +66,9 @@ def luecke_kollektionen(g, os_id, hl_id):
 
 
 def luecke_produkte(g, os_id, hl_id, grenze):
-    q = f"status:active AND publication_ids:{pid_num(os_id)} AND NOT publication_ids:{pid_num(hl_id)}"
+    # 29.11.2026: gesperrte «Selbst gestalten»-Produkte (Tag editor-gesperrt-nicht-live, Betreiber-Entscheid 11.11.) nie spiegeln —
+    # der Spiegel holte den Dad-Cap am 24.11. in den Headless-Kanal zurück, der Kaufweg-Wächter schlug am 28.11. Alarm.
+    q = f"status:active AND publication_ids:{pid_num(os_id)} AND NOT publication_ids:{pid_num(hl_id)} AND NOT tag:editor-gesperrt-nicht-live"
     out, after = [], None
     while len(out) < grenze:
         d = g("query($a:String,$q:String){products(first:250,after:$a,query:$q){nodes{id handle} pageInfo{hasNextPage endCursor}}}", {"a": after, "q": q})["products"]

@@ -9628,3 +9628,14 @@ gid://shopify/Product/16743787331975	zugeordnet	98	Sommer-Shirt Männer Kurzarm 
 gid://shopify/Product/16743993639303	zugeordnet	65	Geometrisches Kurzarmshirt für Herren
 gid://shopify/Product/16744056324487	bild-urls-tot
 gid://shopify/Product/15486082384257	zugeordnet	18	Puffärmelige Bluse
+gid://shopify/Product/15496433402241	zugeordnet	6	Kurzarmhemd mit doppelter Knopfleiste
+gid://shopify/Product/15496433533313	zugeordnet	24	Herren Leinenhemd mit Revers, locker geschnitten
+gid://shopify/Product/15496433697153	zugeordnet	39	Sport-Shirt Kurzarm – schnelltrocknend & elastisch
+gid://shopify/Product/15496434614657	zugeordnet	18	Herren Cordhemd mit Brusttasche
+gid://shopify/Product/15496435728769	zugeordnet	30	Freizeit-Hemd mit langen Ärmeln und Tasche
+gid://shopify/Product/15496510570881	zugeordnet	10	Damen A-Linien-Kleid mit ausgestellten Ärmeln
+gid://shopify/Product/15496510865793	zugeordnet	60	Leichte Slip-on Sneaker mit dicker Sohle
+gid://shopify/Product/15496511029633	zugeordnet	21	Vielseitige Sport- und Freizeitschuhe für Herren
+gid://shopify/Product/15496511062401	zugeordnet	35	Leinen-Baumwoll Hemdblusenkleid mit Taschen
+gid://shopify/Product/15496511127937	zugeordnet	14	Business-Freizeit Lederschuhe für Herren
+gid://shopify/Product/15496511193473	zugeordnet	25	Leinenhemd mit Reverskragen und langen Ärmeln

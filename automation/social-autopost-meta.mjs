@@ -66,6 +66,7 @@ const VIA_MC = !!MC_TOKEN && (process.env.WEG === 'metricool' || (!IG_TOK && !FB
 async function mcPlan(imageUrl, text, netz){
   const q = `userId=${MC_USER}&blogId=${MC_BLOG}`;
   imageUrl = jpgFest(imageUrl);
+  await cdnVorwaermen(imageUrl);
   const n = await fetch(`https://app.metricool.com/api/actions/normalize/image/url?url=${encodeURIComponent(imageUrl)}&${q}`, { headers:{ 'X-Mc-Auth':MC_TOKEN } });
   const nt = await n.text();
   let norm = ''; try { const j = JSON.parse(nt); norm = j.data?.url || j.url || (typeof j.data==='string' ? j.data : '') || (typeof j==='string' ? j : ''); } catch { norm = nt.trim().replace(/^"|"$/g,''); }
@@ -102,7 +103,11 @@ function isJpg(u){ return /\.jpe?g($|\?)/i.test(u) || /^https:\/\/cdn\.shopify\.
 // 23.11.2026: Das Shopify-CDN wählt das Bildformat nach dem Accept-Header (Vary: Accept). Dieselbe .jpg-Adresse kommt als WebP, wenn der
 // Abrufer WebP akzeptiert (gemessen). IG/Threads verlangen JPEG («The media could not be fetched», Metricool 22./23.11.). format=pjpg erzwingt
 // JPEG unabhängig vom Accept-Header; format=jpg tut das NICHT (gemessen: Accept image/webp + format=jpg → image/webp).
-function jpgFest(u){ if(!/^https:\/\/cdn\.shopify\.com\//i.test(u||'')) return u; try { const x = new URL(u); x.searchParams.set('format','pjpg'); return x.toString(); } catch { return u; } }
+// 29.11.2026: IG holte zwei grosse Bilder nicht (1124 px und 1920 px, «The media could not be fetched», Metricool 27./29.11.);
+// alle erfolgreichen waren 800 px und schon im CDN-Zwischenspeicher (Header age). Darum: höchstens 1080 px (IG-Maximum) und die
+// Adresse vor der Übergabe einmal abrufen, damit Shopify das Bild fertig umgerechnet im Zwischenspeicher hat.
+function jpgFest(u){ if(!/^https:\/\/cdn\.shopify\.com\//i.test(u||'')) return u; try { const x = new URL(u); x.searchParams.set('format','pjpg'); if(!x.searchParams.has('width')) x.searchParams.set('width','1080'); return x.toString(); } catch { return u; } }
+async function cdnVorwaermen(u){ if(!/^https:\/\/cdn\.shopify\.com\//i.test(u||'')) return; for(let i=0;i<3;i++){ try { const r = await fetch(u,{ headers:{ Accept:'image/jpeg' } }); await r.arrayBuffer(); if(r.ok) return; } catch {} await new Promise(z=>setTimeout(z,2000)); } }
 function jpgVomCdn(u){ return jpgFest(u); }
 
 // 23.09.2026 (Audit-Befund 18): Facebook hat keine Bio — «Link in Bio» zeigte dort ins Leere, waehrend ein Link im
