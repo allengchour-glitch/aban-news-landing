@@ -296,3 +296,9 @@ Im bestehenden Ratgeber eine deutsche und eine französische Tabelle für S bis 
 | [5XL auf Französisch](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=55777955873153) | CHF 56.90, ID 55777955873153 im Kaufformular. Der Link öffnete die [französische Tabelle](https://luxestyle.ch/fr/pages/selbst-gestalten#rundhals-masse-mesures). |
 
 Alle 24 Masswerte stimmten in jeder Sprachfassung mit den gerundeten Kleidermassen des Herstellers überein. Auf beiden Produktseiten waren das Bild des Rundhalsmodells und der Editor vorhanden. Die Editor-Prüffunktion des Arbeitszweigs erkannte V6 und meldete mit den zwei frisch geladenen Druckdaten-Dateien für den geprüften Produkttext keine Befunde. Beim Notizbuch liegt nach dem Verbindungsabbruch weiterhin kein neuer nativer Testausgang vor.
+
+## Vom Grössenratgeber zur passenden Kleidertabelle
+
+Im allgemeinen Grössenratgeber verwies der Hinweis für personalisierte Artikel auf die «Tabelle oben». Auf den deutschen und französischen Mobilseiten stand unmittelbar davor die Schuhgrössentabelle mit der Fusslänge. Den Messhinweis in beiden Sprachen durch drei Links zu den bestehenden Modelltabellen für T-Shirts, Rundhals-Sweatshirt und Bio-Hoodie ersetzt. Der direkte Kaufweg ab der Produktseite war bereits vorhanden. Diese Änderung betrifft den Einstieg über den allgemeinen Ratgeber.
+
+Alle sechs Links im Mobilbrowser angeklickt. Jeder führte zum richtigen Tabellenanker in der gewählten Sprache. Die Tabellen zeigten acht Grössen beim T-Shirt, acht beim Rundhals-Sweatshirt und fünf beim Bio-Hoodie. Die beiden gespeicherten Seitenfassungen stimmten beim Rücklesen mit dem geprüften Änderungsumfang überein. [Grössenratgeber DE](https://luxestyle.ch/pages/groessentabelle) · [Guide des tailles FR](https://luxestyle.ch/fr/pages/groessentabelle)
