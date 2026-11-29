@@ -215,3 +215,6 @@ gid://shopify/Product/16742660833671	2026-11-28	Wohnen & Dekoration
 gid://shopify/Product/16654359626119	2026-11-28	Küche & Kochen
 gid://shopify/Product/16741637357959	2026-11-28	Elektronik & Technik
 gid://shopify/Product/16638445453703	2026-11-28	Sport, Fitness & Outdoor
+gid://shopify/Product/16744852652423	2026-11-29	Herren-Mode
+gid://shopify/Product/16744848523655	2026-11-29	Wohnen & Dekoration
+gid://shopify/Product/16745061056903	2026-11-29	Spielzeug & Plüsch

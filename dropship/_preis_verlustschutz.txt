@@ -365025,3 +365025,15 @@
 68122731217287	sperren	43.90	101.90	82.18	2026-11-29	drehbarer-organizer-roto-caddy-2390fc
 68122359857543	heben	43.90	44.90	35.55	2026-11-29	multifunktionaler-skateboard-rucksack-622100
 68122359890311	heben	43.90	44.90	35.55	2026-11-29	multifunktionaler-skateboard-rucksack-622100
+67871061377415	heben	43.90	44.90	35.69	2026-11-29	kleiner-haartrockner-fur-unterwegs-615800
+67871061410183	heben	43.90	44.90	35.69	2026-11-29	kleiner-haartrockner-fur-unterwegs-615800
+67789724189063	heben	43.90	45.90	36.19	2026-11-29	doppel-futternapf-aus-edelstahl-hohenverstellb-607424
+67879888814471	heben	42.90	45.90	36.95	2026-11-29	maifan-stein-antihaft-bratpfanne-26-cm-130944
+67879888847239	heben	43.90	48.90	39.18	2026-11-29	maifan-stein-antihaft-bratpfanne-26-cm-130944
+67948191089031	heben	42.90	52.90	42.00	2026-11-29	sternanis-wok-antihaft-bratpfanne-859968
+67948191121799	heben	42.90	74.90	60.21	2026-11-29	sternanis-wok-antihaft-bratpfanne-859968
+67948191154567	heben	42.90	43.90	34.61	2026-11-29	sternanis-wok-antihaft-bratpfanne-859968
+67948191023495	sperren	42.90	85.90	68.87	2026-11-29	sternanis-wok-antihaft-bratpfanne-859968
+67948191056263	sperren	43.90	87.90	71.10	2026-11-29	sternanis-wok-antihaft-bratpfanne-859968
+67870847107463	heben	42.90	43.90	35.18	2026-11-29	laptop-tasche-fur-damen-344256
+67870847238535	heben	42.90	43.90	35.18	2026-11-29	laptop-tasche-fur-damen-344256
