@@ -21727,3 +21727,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 - 2026-11-25 · 🐾 **Haustierwelt: erste 24 = Winter/Weihnacht, neuer Text (Tore 5/5, Saison im Januar zurück). CJ-Suchimport-Relevanz: nennt die Suche ein Tier/Kinder, ist das Wort im CJ-Namen Pflicht (vorher «dog winter coat» → Damenmäntel als Haustierbedarf).**
 - 2026-11-25 · 📣 **«locke leute an»: Social bringt nur 12 Besuche/Woche; 15 fremd angelegte Metricool-Entwürfe (draft/autoPublish aus) hingen trotz Wache-Meldung → geprüft (ACTIVE, Preise) und freigegeben, Black-Week-Zeile ergänzt. Regel: Zeile «METRICOOL-PLANER … Entwurf ≤ 72 h» heisst handeln, nicht nur melden.**
 - 2026-11-25 · 📈 **«10 Verkäufe/Tag»: Gewinn Ø CHF 16 je Bestellung, Preise auf Verlustschutz-Boden; ChatGPT-iPhone-Kasse 3/13 (Verdacht In-App-Browser). Kaufleiste am Handy sofort sichtbar (Auswahl-Sprung statt stiller 1. Variante), 12 Kollektionen mit «Häufige Fragen» für ChatGPT. Offene Betreiber-Entscheide in `dropship/verkauf-2511/ANALYSE.md` §Massnahmen.**
+
+### 📚 Index-Archiv (verschoben 29.11.2026, nachts: eine Einzeile vom 25.11. 🖼️)
+
+- 2026-11-25 · 🖼️ **Google «Bild < 500×500» ab 31.01.2027 (5'773 Angebote): 7'016 CJ-Variantenbilder (300–499 px) per `variantenbild_500.py` an Ort und Stelle auf 600 px (fileUpdate, Media-ID bleibt), Aufseher alle 30 Min. bis 0, dann täglich. `variant.image` = ProductImage-ID, fileUpdate braucht MediaImage → `variant.media`.**
