@@ -9653,3 +9653,5 @@ gid://shopify/Product/15496513585537	zugeordnet	36	Baby Canvas-Schuhe mit weiche
 gid://shopify/Product/15496513749377	zugeordnet	52	Kinder Soft-Sohlen Funktionsschuhe
 gid://shopify/Product/15496514634113	zugeordnet	36	Atmungsaktive Sneakers für Kinder
 gid://shopify/Product/15496514830721	zugeordnet	30	Gefütterte Baumwollstiefel für Kleinkinder
+gid://shopify/Product/15496515289473	zugeordnet	40	Bequeme Lauflernschuhe mit weicher Sohle
+gid://shopify/Product/15496515715457	zugeordnet	76	Warme Kinder Winterstiefel mit weicher Sohle
