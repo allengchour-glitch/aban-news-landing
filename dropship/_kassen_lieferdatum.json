@@ -1,8 +1,12 @@
 {
- "stand": "2026-11-28T21:43Z",
+ "stand": "2026-11-29T17:49Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
+  [
+   "#1048",
+   2
+  ],
   [
    "#1045",
    4
@@ -46,14 +50,10 @@
   [
    "#1035",
    2
-  ],
-  [
-   "#1034",
-   5
   ]
  ],
- "median": 3.0,
- "p80": 5.800000000000001,
+ "median": 2.5,
+ "p80": 5.600000000000001,
  "empfohlen": 6,
  "zu_frueh": false,
  "ch_lager_profil": {
@@ -61,13 +61,13 @@
    "profile": [
     "CH-Lager"
    ],
-   "anzahl": 1589
+   "anzahl": 1587
   },
   "cj": {
    "profile": [
     "General profile"
    ],
-   "anzahl": 54528
+   "anzahl": 54761
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -75,7 +75,7 @@
   "befunde": [],
   "md5": {
    "templates/cart.json": "2b691ad7737898fe0612a42d51f30406",
-   "templates/product.json": "4ced5fff4a304331236c058452d45ca4"
+   "templates/product.json": "acbcf799377910b35dec070a3058a5b0"
   }
  },
  "zusage_ch_lager": {
@@ -84,7 +84,7 @@
   "je_quelle": {},
   "liste": [],
   "produkte": {
-   "gelesen": 1588,
+   "gelesen": 1587,
    "offen_vorher": 0,
    "geschrieben": 0,
    "unloesbar": 0,
