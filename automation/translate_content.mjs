@@ -26,6 +26,7 @@ const REDAKTIONELLE_FR_PRODUKTE = new Set([
   'gid://shopify/Product/15451569324417', // Spiralnotizbuch
   'gid://shopify/Product/15422819991937', // Baumwollbeutel
   'gid://shopify/Product/15451569160577', // Mauspad
+  'gid://shopify/Product/15427283157377', // Dreifarben-Shirt (Bella + Canvas 3001)
 ]);
 const REDAKTIONELLE_FR_FELDER = new Set(['title', 'body_html', 'meta_title', 'meta_description']);
 let SHOP=SHOPraw.replace(/^https?:\/\//,'').replace(/\/.*$/,'').trim(); if(!/myshopify\.com$/.test(SHOP)) SHOP='au3j0y-hq.myshopify.com';
