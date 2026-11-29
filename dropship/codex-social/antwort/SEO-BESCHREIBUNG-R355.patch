@@ -1,0 +1,36 @@
+diff --git a/automation/lib/seo_titel.mjs b/automation/lib/seo_titel.mjs
+--- a/automation/lib/seo_titel.mjs
++++ b/automation/lib/seo_titel.mjs
+@@ -75,9 +75,11 @@
+   const title = (basis.length + MARKE.length <= MAX_TITEL)
+     ? basis + MARKE
+     : kuerzen(basis, MAX_TITEL);
+-  const description = kuerzen(
+-    `${basis} bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand ab CHF 50, 30 Tage Rückgabe. `
+-    + `Jetzt –10% mit Code WELCOME10.`, MAX_BESCHREIBUNG);
++  const shop = `${basis} bei LuxeStyle – Schweizer Online-Shop.`;
++  const versand = `${shop} Gratis-Versand ab CHF 50, 30 Tage Rückgabe.`;
++  const mitRabatt = `${versand} Jetzt –10% mit Code WELCOME10.`;
++  const description = [mitRabatt, versand, shop].find(text => text.length <= MAX_BESCHREIBUNG)
++    ?? kuerzen(basis, MAX_BESCHREIBUNG);
+   return { title, description };
+ }
+ 
+diff --git a/automation/lib/seo_titel_test.mjs b/automation/lib/seo_titel_test.mjs
+--- a/automation/lib/seo_titel_test.mjs
++++ b/automation/lib/seo_titel_test.mjs
+@@ -43,6 +43,14 @@
+   pruef('nennt 30 Tage Rückgabe', d.includes('30 Tage Rückgabe'), d);
+   pruef('nennt WELCOME10', d.includes('WELCOME10'), d);
+   pruef('höchstens 155 Zeichen', d.length <= MAX_BESCHREIBUNG, String(d.length));
++  const set = seoTitel('15er Set Reise-Schmuckkästchen aus PU-Leder').description;
++  pruef('Beim Reise-Schmuckkästchen endet der Text mit einem vollständigen Satz',
++    set.endsWith('30 Tage Rückgabe.') && !set.includes('–10%'), set);
++  for (const laenge of [1, 20, 35, 45, 70, 110, 154, 155, 156, 220]) {
++    const text = seoTitel('A'.repeat(laenge)).description;
++    pruef('Rabatt nur vollständig bei Titellänge ' + laenge,
++      text.length <= MAX_BESCHREIBUNG && (!text.includes('Jetzt') || text.endsWith('Jetzt –10% mit Code WELCOME10.')), text);
++  }
+ }
+ 
+ // ── 5. Randfälle ──
