@@ -19167,3 +19167,5 @@ gid://shopify/Product/16744994439559	30->0	Interaktives Plüschspielzeug für gr
 gid://shopify/Product/16744994505095	18->1	Kurzärmeliges Kariertes Polohemd aus Baumwollmischung
 gid://shopify/Product/16745043329415	8->0	Elektrisches Plüschspielzeug Katze
 gid://shopify/Product/16745044705671	12->3	Grosse Reisetasche aus Oxford-Stoff, Schwarz
+gid://shopify/Product/16745049784711	126->0	Kurzarm-Top mit 3D-Kokosnussbaum-Print
+gid://shopify/Product/16745058500999	27->3	Einseitige Schultertasche für Herren – Oxford-Stoff
