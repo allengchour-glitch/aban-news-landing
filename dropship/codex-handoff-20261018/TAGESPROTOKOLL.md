@@ -4299,7 +4299,8 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 |---|---|---|
 | Galerie | 19 Fotos geprüft, französische Bildbeschreibungen ergänzt und öffentlich gegengelesen. | Alle 19 bestätigt. Auf der deutschen Produktseite und im französischen Leitfaden steht jetzt, dass die hellblauen und roten Shirts Druckbeispiele zeigen. |
 | Druckvorschau | Variantenwechsel mit privater Textebene geprüft. | Nach dem Wechsel war das versteckte Druckfeld noch auf Schwarz / S. Nach weiterer Texteingabe waren Kennungen und Druckdialog für Marineblau / 2XL korrekt. Druckbild 1800 × 2400, Produktansicht 800 × 800 Pixel. |
+| Zusätzliche Vorschauprüfung | Die Druckvorschau unmittelbar nach dem Variantenwechsel geöffnet. | Auch ohne weitere Texteingabe aktualisierte das Öffnen der Druckvorschau beim Wechsel von Schwarz / S auf Marineblau / 2XL beide Variantenkennungen und zeigte die richtige Ausführung. |
 
-[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
 
 [LUXESTYLE_R349_20261129_TSHIRT_GALERIE]

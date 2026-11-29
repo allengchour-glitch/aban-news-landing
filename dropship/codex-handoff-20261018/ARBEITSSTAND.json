@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 349,
-  "updatedAt": "2026-11-29T01:25:12.172Z",
+  "revision": 350,
+  "updatedAt": "2026-11-29T01:28:04.790Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51347,6 +51347,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
       ]
+    },
+    {
+      "revision": 350,
+      "at": "2026-11-29T01:28:04.790Z",
+      "summary": "Auch ohne weitere Texteingabe aktualisierte das Öffnen der Druckvorschau beim Wechsel von Schwarz / S auf Marineblau / 2XL beide Variantenkennungen und zeigte die richtige Ausführung.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
+      ]
     }
   ],
   "salesGoal": {
@@ -85139,6 +85147,19 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
+    ]
+  },
+  "addendum350": {
+    "appliesTo": "R349",
+    "localDate": "2026-11-29",
+    "check": "open_review_immediately_after_variant_change",
+    "editedDesignAfterChange": false,
+    "shopifyVariant": "55794951553409",
+    "printfulVariant": 4115,
+    "registeredWhenReviewOpened": true,
+    "uploadOrCart": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
     ]
   }
 }
