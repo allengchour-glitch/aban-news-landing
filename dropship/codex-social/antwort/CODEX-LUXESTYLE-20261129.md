@@ -324,3 +324,14 @@ Im unveröffentlichten Shopify-Theme 213482963335 die bestehende französische E
 | Bio-Hoodie, weiss, S, CHF 75.90, Variante 67814157877639 | «Sweat à capuche bio / S», Modell 821, «Recto», Druckbild 1800 × 1800 px. [Vorschau Bio-Hoodie](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=67814157877639&view=luxe-pod-fr-test-2811&preview_theme_id=213482963335&pb=0#lspod-start) |
 
 Beide Shop-Vorschauen mit Motiv «LS» bis zum französischen Bestätigungsdialog bedient. Das Kontrollkästchen war zunächst leer und die Warenkorb-Schaltfläche gesperrt. In einem separaten, isolierten Test blieb das Motiv beim Modellwechsel erhalten. Für jedes Modell waren Druckdatei (PNG) und Produktvorschau (JPEG, 800 × 800 px) bei deutscher und französischer Bedienung bytegleich. Auf der regulären französischen Produktseite zeigte eine Sitzung ohne Vorschau-Cookie weiterhin «Bearbeiten» und «Druckversion». Die Prüfung endete vor dem Warenkorb. Der französische Editor ist als Vorschau abnehmbar. Für eine Live-Übernahme ist der Editor-Rollout separat zu prüfen.
+
+## Variantenfotos für Rundhals-Sweatshirt und Bio-Hoodie auf Deutsch und Französisch
+
+In der französischen Produktgalerie fanden sich dieselben deutschen Bildtexte «Ansicht 16» und «Ansicht 17» wie im deutschen Shop. Die zwei Originalfotos angesehen und mit den Shopify-Varianten verglichen. Das Rundhalsmodell ist weiss, unbedruckt und von vorne getragen abgebildet. Beim weissen Hoodie sind der Kordelzug und die Kängurutasche sichtbar. Die deutschen Alternativtexte an den beiden Bildern konkretisiert und die französischen Fassungen registriert.
+
+| Variante | Foto | Öffentliche Kontrolle DE und FR |
+|---|---|---|
+| Rundhals 5XL, CHF 56.90 | 77950658937223 | «Weisses Rundhals-Sweatshirt ohne Aufdruck, von vorne getragen» und «Sweat blanc à col rond sans motif, porté de face». [DE](https://luxestyle.ch/products/unisex-hoodie-selbst-gestalten?variant=55777955873153) · [FR](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=55777955873153) |
+| Bio-Hoodie S, CHF 75.90 | 77950658969991 | «Weisser Hoodie mit Kordelzug und Kängurutasche, von vorne getragen» und «Sweat blanc à capuche avec cordon et poche kangourou, porté de face». [DE](https://luxestyle.ch/products/unisex-hoodie-selbst-gestalten?variant=67814157877639) · [FR](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=67814157877639) |
+
+Vier mobile Seitenaufrufe lieferten HTTP 200 und die erwartete Varianten-ID im Kaufformular. Alle 16 geprüften Bildvorkommen in den Galerien enthielten den neuen Text in der Seitensprache. Die Modellschaltflächen hatten ihre eigenen zutreffenden Modellbezeichnungen. Shopify bestätigte beide Übersetzungen als aktuell. Die Suchtexte dieses Produkts stimmten bereits mit den acht Rundhalsgrössen S bis 5XL und den fünf Hoodiegrössen S bis 2XL überein.
