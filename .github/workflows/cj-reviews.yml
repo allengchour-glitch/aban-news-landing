@@ -61,6 +61,7 @@ jobs:
           sparse-checkout: |
             automation/cj_reviews_import.mjs
             automation/lib
+            dropship/_bewertungen_stopp.txt
             dropship/cj_reviews_done.txt
             dropship/cj_reviews_leer.txt
             dropship/cj_review_scan.json

@@ -49,6 +49,15 @@ import { bewerteAntwort } from './lib/judgeme_antwort.mjs';
 import { shopifyGql } from './lib/shopify_gql.mjs';
 import { reviewKey, loadReviewStates, recordReviewState, reviewBody } from './lib/cj_review_ledger.mjs';
 import { normalizeShopifyHost } from './lib/shopify_host.mjs';
+import { fileURLToPath } from 'node:url';
+
+// STOPP-Schalter (Betreiber-Entscheid 20.10.2026, «A»): Bewertungen kommen nur von echten Käufern des Shops. Solange diese Datei existiert,
+// schreibt dieses Skript NICHTS nach Judge.me (Exit 0 = kein Fehllauf). Aufheben = Betreiber-Entscheid (Datei löschen).
+const STOPP = fileURLToPath(new URL('../dropship/_bewertungen_stopp.txt', import.meta.url));
+if (fs.existsSync(STOPP)) {
+  console.log('STOPP: dropship/_bewertungen_stopp.txt vorhanden — kein Judge.me-Schreiben (Betreiber-Entscheid 20.10.2026)');
+  process.exit(0);
+}
 
 const CJ_EMAIL = (process.env.CJ_EMAIL || '').trim();
 const CJ_API_KEY = (process.env.CJ_API_KEY || '').trim();
