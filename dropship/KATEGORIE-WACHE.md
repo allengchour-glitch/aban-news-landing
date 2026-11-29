@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-29T19:34Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-29T20:31Z
 
-Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
+Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinderanzug-set-fur-kleinkinder-1-3-jahre-774400 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- weihnachtsbaum-elch-hundepullover-179136 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- baumwoll-romperset-fur-babys-68ad53 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- hundepullover-aus-wolle-schwarz-xs-xxl-029594 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- bunter-streifen-pullover-fur-haustiere-382400 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- stripeschneckensweater-fur-h-590976 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- bowling-shirt-mit-3d-digitaldruck-618700 · Herrenmode → Apparel & Accessories > Clothing
+- oster-overall-fur-babys-176384 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- dreiteiliges-baby-madchen-set-mit-ruschenkleid-840576 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- kuschelige-karomuster-weste-fur-haustiere-941760 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
 
