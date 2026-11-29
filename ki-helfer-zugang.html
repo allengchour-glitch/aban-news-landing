@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zugang wiederherstellen | KI-Helfer</title>
+  <meta name="description" content="Neuen Zugangsschlüssel für den KI-Helfer mit E-Mail und Rechnungsnummer holen.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://abannews.com/ki-helfer-zugang.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ki-helfer.css">
+</head>
+<body class="kh" data-seite="zugang">
+  <header class="kh-top"><div class="kh-wrap">
+    <a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a>
+    <nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-weg" href="/ki-helfer.html#faq">Hilfe</a><a class="kh-btn klein sek" href="/ki-helfer-app.html">Arbeitsplatz</a></nav>
+  </div></header>
+  <main class="kh-wrap" style="padding-block:48px 64px;max-width:640px">
+    <h1 style="font:700 32px/1.15 var(--kh-display);margin:0 0 12px">Zugang wiederherstellen</h1>
+    <p class="kh-lead">Gib die E-Mail-Adresse und die Rechnungsnummer aus deiner Stripe-Quittung ein. Du erhältst sofort einen neuen Schlüssel, der alte gilt danach nicht mehr.</p>
+    <form id="zugang-form" class="kh-karte" style="display:grid;gap:14px">
+      <label for="z-email">E-Mail-Adresse aus der Bestellung<input id="z-email" type="email" autocomplete="email" required></label>
+      <label for="z-rechnung">Rechnungsnummer (zum Beispiel ABCD1234-0001)<input id="z-rechnung" autocomplete="off" required pattern="[A-Za-z0-9][A-Za-z0-9\-]{3,39}"></label>
+      <button class="kh-btn" type="submit">Neuen Schlüssel holen</button>
+      <p id="meld" class="kh-meld" role="status"></p>
+      <a id="z-weiter" class="kh-btn sek" href="/ki-helfer-app.html" hidden>Zum Arbeitsplatz</a>
+    </form>
+    <p class="kh-hinweis" style="margin-top:14px">Die Rechnungsnummer steht in der Quittung, die Stripe nach jeder Zahlung per Mail schickt. In der Testphase gibt es unter Umständen noch keine Quittung: bewahre deinen Schlüssel deshalb gut auf. Höchstens 5 Versuche pro Stunde.</p>
+  </main>
+  <footer class="kh-fuss"><div class="kh-wrap"><span>KI-Helfer für Kleinfirmen · abannews.com</span><span><a href="/ki-helfer.html#faq">Häufige Fragen</a> · <a href="/ki-helfer-zugang.html">Zugang wiederherstellen</a> · <a href="/ki-helfer-datenschutz.html">Datenschutz</a></span></div></footer>
+  <script src="/js/ki-helfer.js" defer></script>
+</body>
+</html>

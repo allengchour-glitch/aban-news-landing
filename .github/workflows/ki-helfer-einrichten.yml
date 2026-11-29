@@ -1,0 +1,121 @@
+name: KI-Helfer einrichten
+
+# Richtet das Abo «KI-Helfer für Kleinfirmen» ein (nur Handstart).
+#   plan        nichts ändern, nur zeigen, was fehlt
+#   stripe      Stripe-Produkte, Preise, Bezahllinks, Kundenportal anlegen (automation/stripe_abo_sync.py),
+#               data/ki-helfer-stripe.json committen, Deploy starten
+#   cloudflare  KV-Namespace HELFER_KV anlegen und an das Pages-Projekt binden (bestehende Bindungen bleiben),
+#               STRIPE_API_KEY und Telegram-Secrets ins Pages-Projekt schreiben (Werte nie ausgegeben)
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: plan, stripe oder cloudflare
+        required: true
+        default: plan
+        type: choice
+        options: [plan, stripe, cloudflare]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ki-helfer-einrichten
+  cancel-in-progress: false
+
+jobs:
+  einrichten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJECT: abannews
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Plan
+        if: ${{ inputs.modus == 'plan' }}
+        run: python3 automation/stripe_abo_sync.py
+
+      - name: Stripe anlegen
+        if: ${{ inputs.modus == 'stripe' }}
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+          LIVE: '1'
+        run: python3 automation/stripe_abo_sync.py
+
+      - name: Stripe-Stand committen und Deploy starten
+        if: ${{ inputs.modus == 'stripe' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain data/ki-helfer-stripe.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/ki-helfer-stripe.json
+            git commit -m "KI-Helfer: Stripe-Abo eingerichtet (Bezahllinks, Kundenportal)"
+            for _i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
+            gh workflow run cf-deploy-mainsite.yml --ref main && echo "Deploy gestartet." || echo "::warning::Deploy nicht gestartet"
+          else
+            echo "Keine Änderung."
+          fi
+
+      - name: Cloudflare KV anlegen und binden
+        if: ${{ inputs.modus == 'cloudflare' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          T, A, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["PROJECT"]
+          def api(m, path, body=None):
+              req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{A}{path}", method=m,
+                    data=json.dumps(body).encode() if body is not None else None,
+                    headers={"Authorization": f"Bearer {T}", "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r: return json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  print(f"::error::Cloudflare {m} {path} HTTP {e.code}: {e.read().decode()[:300]}"); raise SystemExit(1)
+          ns = [n for n in api("GET", "/storage/kv/namespaces?per_page=100")["result"] if n["title"] == "HELFER_KV"]
+          nid = ns[0]["id"] if ns else api("POST", "/storage/kv/namespaces", {"title": "HELFER_KV"})["result"]["id"]
+          print("KV HELFER_KV:", "vorhanden" if ns else "angelegt")
+          proj = api("GET", f"/pages/projects/{P}")["result"]
+          patch = {"deployment_configs": {}}
+          for umg in ("production", "preview"):
+              kv = dict((proj.get("deployment_configs", {}).get(umg, {}) or {}).get("kv_namespaces") or {})
+              print(umg, "bestehende KV-Bindungen:", sorted(kv))
+              kv["HELFER_KV"] = {"namespace_id": nid}
+              patch["deployment_configs"][umg] = {"kv_namespaces": kv}
+          api("PATCH", f"/pages/projects/{P}", patch)
+          neu = api("GET", f"/pages/projects/{P}")["result"]
+          for umg in ("production", "preview"):
+              kv = (neu["deployment_configs"][umg] or {}).get("kv_namespaces") or {}
+              assert kv.get("HELFER_KV", {}).get("namespace_id") == nid, f"{umg}: Bindung fehlt"
+              print(umg, "nachher:", sorted(kv))
+          print("HELFER_KV gebunden (wirkt ab dem nächsten Deploy).")
+          PY
+
+      - name: Secrets ins Pages-Projekt schreiben
+        if: ${{ inputs.modus == 'cloudflare' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for n in STRIPE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            v="${!n}"
+            if [ -n "$v" ]; then printf '%s' "$v" | npx --yes wrangler@3 pages secret put "$n" --project-name="$PROJECT" >/dev/null && echo "$n gesetzt (Wert nie ausgegeben)"; else echo "$n: kein GitHub-Secret, übersprungen"; fi
+          done
+
+      - name: Deploy starten (Bindung aktivieren)
+        if: ${{ inputs.modus == 'cloudflare' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cf-deploy-mainsite.yml --ref main && echo "Deploy gestartet." || echo "::warning::Deploy nicht gestartet"

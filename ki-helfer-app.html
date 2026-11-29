@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Arbeitsplatz | KI-Helfer</title>
+  <meta name="description" content="Dein Arbeitsplatz im KI-Helfer: Firmenprofil, Offerten, E-Mail-Antworten, Bewertungen, Social Media, Abo und Daten.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://abannews.com/ki-helfer-app.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/ki-helfer.css">
+</head>
+<body class="kh" data-seite="app">
+  <header class="kh-top"><div class="kh-wrap">
+    <a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a>
+    <nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-weg" href="/ki-helfer.html#faq">Hilfe</a></nav>
+  </div></header>
+  <main class="kh-wrap">
+    <p id="app-meld" class="kh-meld" role="status"></p>
+
+    <section id="anmelden" hidden style="max-width:560px;padding-block:40px 64px">
+      <h1 style="font:700 30px/1.15 var(--kh-display);margin:0 0 10px">Anmelden</h1>
+      <p class="kh-lead">Füge deinen Zugangsschlüssel ein (beginnt mit kh_). Du hast ihn nach der Bestellung erhalten.</p>
+      <form id="anm-form" class="kh-karte" style="display:grid;gap:14px">
+        <label for="anm-key">Zugangsschlüssel<input id="anm-key" autocomplete="off" spellcheck="false" required></label>
+        <button class="kh-btn" type="submit">Anmelden</button>
+        <p id="anm-meld" class="kh-meld" role="status"></p>
+      </form>
+      <p class="kh-hinweis" style="margin-top:14px">Schlüssel verloren? <a href="/ki-helfer-zugang.html">Zugang wiederherstellen</a>. Noch kein Abo? <a href="/ki-helfer.html#preise">14 Tage gratis testen</a>.</p>
+    </section>
+
+    <div id="arbeitsplatz" class="kh-app" hidden>
+      <nav class="kh-menue" aria-label="Bereiche">
+        <button type="button" data-ziel="start">Übersicht</button>
+        <button type="button" data-ziel="profil">Firmenprofil</button>
+        <button type="button" data-ziel="offerte">Anfrage → Offerte</button>
+        <button type="button" data-ziel="mail">E-Mail-Antwort</button>
+        <button type="button" data-ziel="bewertung">Bewertungen</button>
+        <button type="button" data-ziel="social">Social Media</button>
+        <button type="button" data-ziel="verlauf">Verlauf</button>
+        <button type="button" data-ziel="konto">Konto</button>
+      </nav>
+      <div>
+        <section data-bereich="start" class="kh-karte">
+          <h1 style="font:700 26px var(--kh-display);margin:0 0 6px">Übersicht</h1>
+          <p class="kh-hinweis">Paket <strong id="paket"></strong> · Abo <strong id="abo-status"></strong></p>
+          <p style="margin:14px 0 0">Entwürfe diesen Monat: <strong id="genutzt"></strong></p>
+          <div class="kh-balken"><i id="balken" style="width:0"></i></div>
+          <p id="profil-fehlt" class="kh-meld fehler" hidden>Fülle zuerst dein Firmenprofil aus, damit die Entwürfe zu deiner Firma passen.</p>
+          <div class="kh-raster" style="margin-top:16px">
+            <div class="kh-karte"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></div>
+            <div class="kh-karte"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></div>
+            <div class="kh-karte"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></div>
+            <div class="kh-karte"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></div>
+          </div>
+        </section>
+
+        <section data-bereich="profil" class="kh-karte" hidden>
+          <h2 style="font:700 24px var(--kh-display);margin:0 0 6px">Firmenprofil</h2>
+          <p class="kh-hinweis">Je genauer, desto besser die Entwürfe. Preise bitte mit Einheit und Hinweis zur MWST.</p>
+          <form id="profil-form" class="kh-form" style="margin-top:14px">
+            <label for="p-firma">Firmenname *<input id="p-firma" name="firma" maxlength="80" required></label>
+            <label for="p-branche">Branche<input id="p-branche" name="branche" maxlength="60" placeholder="z. B. Malerbetrieb"></label>
+            <label for="p-ort">Ort<input id="p-ort" name="ort" maxlength="60"></label>
+            <label for="p-ton">Ton<select id="p-ton" name="ton"><option value="freundlich und professionell, per Sie">Freundlich, per Sie</option><option value="locker und herzlich, per Du">Locker, per Du</option><option value="kurz und sachlich, per Sie">Kurz und sachlich</option><option value="herzlich und persönlich, per Sie">Herzlich, per Sie</option></select></label>
+            <label class="voll" for="p-leist">Leistungen und Preise<textarea id="p-leist" name="leistungen" maxlength="3000" placeholder="z. B. Innenanstrich CHF 18 pro m²; Anfahrt in der Stadt gratis; Preise exkl. 8,1 % MWST"></textarea></label>
+            <label for="p-zeiten">Öffnungszeiten<input id="p-zeiten" name="oeffnungszeiten" maxlength="300" placeholder="Mo bis Fr 8 bis 17 Uhr"></label>
+            <label for="p-sprache">Sprache der Entwürfe<select id="p-sprache" name="sprache"><option value="de">Deutsch (Schweiz)</option><option value="fr">Französisch</option><option value="it">Italienisch</option><option value="en">Englisch</option></select></label>
+            <label class="voll" for="p-regeln">Regeln (Gültigkeit Offerten, Termine, Zahlung)<textarea id="p-regeln" name="regeln" maxlength="1500" placeholder="z. B. Offerten gelten 30 Tage; Zahlung 30 Tage netto; Besichtigung gratis"></textarea></label>
+            <label class="voll" for="p-gruss">Grussformel<input id="p-gruss" name="gruss" maxlength="200" placeholder="Freundliche Grüsse, Ihr Team der …"></label>
+            <div class="voll"><button class="kh-btn" type="submit">Profil speichern</button><p id="profil-meld" class="kh-meld" role="status"></p></div>
+          </form>
+        </section>
+
+        <section data-bereich="werkzeug" id="werkzeug" class="kh-karte" hidden>
+          <div class="kh-tabs" role="tablist" aria-label="Werkzeug wählen">
+            <button type="button" class="kh-tab" role="tab" data-aufgabe="offerte">Anfrage → Offerte</button>
+            <button type="button" class="kh-tab" role="tab" data-aufgabe="mail">E-Mail-Antwort</button>
+            <button type="button" class="kh-tab" role="tab" data-aufgabe="bewertung">Bewertung</button>
+            <button type="button" class="kh-tab" role="tab" data-aufgabe="social">Social Media</button>
+          </div>
+          <label for="w-text"><span class="kh-feldname">Kundenanfrage einfügen</span></label>
+          <textarea id="w-text" maxlength="4000" placeholder="Text hier einfügen"></textarea>
+          <div class="kh-beispiele"></div>
+          <div class="kh-zeile"><button type="button" class="kh-btn kh-los">Entwurf schreiben</button><button type="button" class="kh-btn sek klein kh-kopieren" hidden>Kopieren</button></div>
+          <p class="kh-meld" role="status"></p>
+          <div class="kh-ausgabe leer" aria-live="polite">Hier erscheint dein Entwurf. Bitte vor dem Versand prüfen.</div>
+        </section>
+
+        <section data-bereich="verlauf" class="kh-karte" hidden>
+          <h2 style="font:700 24px var(--kh-display);margin:0 0 6px">Verlauf</h2>
+          <p class="kh-hinweis">Die letzten 30 Entwürfe, nur in diesem Browser gespeichert.</p>
+          <div id="verlauf" class="kh-verlauf" style="margin-top:12px"></div>
+          <p style="margin-top:12px"><button id="verlauf-leeren" type="button" class="kh-btn sek klein">Verlauf leeren</button></p>
+        </section>
+
+        <section data-bereich="konto" class="kh-karte" hidden>
+          <h2 style="font:700 24px var(--kh-display);margin:0 0 6px">Konto</h2>
+          <div class="kh-raster" style="margin-top:12px">
+            <div class="kh-karte"><h3>Abo verwalten</h3><p>Kündigen, Paket wechseln, Zahlungsmittel, Rechnungen herunterladen.</p><p style="margin-top:12px"><button id="portal" type="button" class="kh-btn">Kundenportal öffnen</button></p></div>
+            <div class="kh-karte"><h3>Zugangsschlüssel</h3><p>Für die Anmeldung auf einem anderen Gerät.</p><p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="zeige-key" type="button" class="kh-btn sek klein">Anzeigen</button><button id="key-kopieren" type="button" class="kh-btn sek klein">Kopieren</button><button id="abmelden" type="button" class="kh-btn sek klein">Abmelden</button></p><p id="key-anzeige" class="kh-schluessel" hidden></p></div>
+            <div class="kh-karte"><h3>Daten löschen</h3><p>Löscht Profil, Konto und Zugang sofort. Das Abo kündigst du zuerst im Kundenportal.</p><p style="margin-top:12px"><button id="loeschen" type="button" class="kh-btn sek">Alle Daten löschen</button></p></div>
+          </div>
+          <p id="konto-meld" class="kh-meld" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="kh-fuss"><div class="kh-wrap"><span>KI-Helfer für Kleinfirmen · abannews.com</span><span><a href="/ki-helfer.html#faq">Häufige Fragen</a> · <a href="/ki-helfer-datenschutz.html">Datenschutz</a></span></div></footer>
+  <script src="/js/ki-helfer.js" defer></script>
+</body>
+</html>
