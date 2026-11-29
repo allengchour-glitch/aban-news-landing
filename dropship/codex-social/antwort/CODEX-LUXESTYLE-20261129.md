@@ -359,3 +359,14 @@ Die deutsche und französische Anleitung beschreiben jetzt die Reihenfolge der A
 Auf dem Handy den Hilfe-Link von zwei echten Varianten geöffnet. Vom matten S26 (67813422596487, CHF 30.90) öffnete sich der deutsche Abschnitt, von der Slim-Hülle für das S20 FE (67813424136583, CHF 28.90) der französische. Der gewählte Artikel und der Editor blieben im ursprünglichen Tab erreichbar. Das Hauptfoto wurde visuell geprüft. Shopify verknüpfte mit diesen zwei Varianten kein eigenes Foto. [Galaxy S26 DE](https://luxestyle.ch/products/samsung-huelle-selbst-gestalten?variant=67813422596487) · [Galaxy S20 FE FR](https://luxestyle.ch/fr/products/samsung-huelle-selbst-gestalten?variant=67813424136583)
  
 Der unabhängige Notizbuch-Test blieb nach dem Verbindungsabbruch offen. Die nächste lokale Gegenprobe liest zuerst `recovery-1/standalone-attrappe.json` und `recovery-1/patch-core.json` sowie das zugehörige Log. Die bereits bestätigten fünf Syntaxprüfungen bleiben der letzte belegte native Stand.
+
+## Druckentwurf beim Öffnen der Galaxy-Hilfe
+
+Auf zwei öffentlichen Produktvarianten auf dem Handy ein Testmotiv mit dem Text «LUXE» angelegt. Vor dem Öffnen des Ratgebers die Druckdatei aus dem echten Bestätigungsdialog gelesen. Im geöffneten Ratgeber die Modellhilfe geprüft, den Hilfetab geschlossen und die Druckvorschau nochmals geöffnet. Im ursprünglichen Tab blieben Text und Varianten-ID erhalten. Die Druckdatei war je Variante vor und nach dem Aufruf bytegleich.
+
+| Testvariante | Druckdatei im Bestätigungsdialog | SHA-256 vor und nach der Hilfe |
+|---|---|---|
+| Galaxy S26, Hartschale matt, DE, 67813422596487 | Printful 686, 1396 × 2304 px | `d7688127a23f44ce145b201b16cbabae0807a6e6079c00f924e1d14a8ff9c0dd` |
+| Galaxy S20 FE, Slim-Hülle, FR, 67813424136583 | Printful 684, 1348 × 2269 px | `df672695d777f8e22a7ba90bfb866b3aa58f59f89683932d93ca86a9efaaa545` |
+
+Beide Dialoge zeigten «Produktansicht nicht verfügbar» und daneben die verbindliche PNG-Druckdatei. Die Warenkorb-Bestätigung war beim Öffnen jeweils gesperrt, das Kästchen leer. Im deutschen und französischen Ratgeber erklärt nun ein Absatz, wo man im tatsächlich ausgelieferten Dialog das gewählte Gerät und den Druck kontrolliert. Beide neuen Texte nativ und öffentlich zurückgelesen. Die Testentwürfe endeten vor dem Warenkorb. [Anleitung DE](https://luxestyle.ch/pages/selbst-gestalten#samsung-galaxy-huellen-coques) · [Aide FR](https://luxestyle.ch/fr/pages/selbst-gestalten#samsung-galaxy-huellen-coques)
