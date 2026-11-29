@@ -1,32 +1,33 @@
-# Preis-Verlustschutz — scharf 2026-11-29 15:50 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 15:56 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **22** · Varianten gehoben: **221** · gesperrt (Faktor > 2.0): 5
+- Produkte mit Anpassung: **23** · Varianten gehoben: **128** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.08× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 22 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 23 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Abnehmbares Brust-Expander Widerstandsband | 37.90 | 31.23 | **38.90** | 1.03× |
-| Herren Halbschuhe im britischen Stil | 37.90 | 34.46 | **42.90** | 1.13× |
-| Kinderzimmer-Verdunkelungsvorhang | 26.90 | 34.04 | **42.90** | 1.59× |
-| Hundegeschirr mit Leine und Taschen | 32.90 | 27.31 | **34.90** | 1.06× |
-| Kabelloses Tastatur- und Maus-Set | 37.90 | 30.62 | **38.90** | 1.03× |
-| Herren Baumwoll-Leinen Hemd mit Kubakragen | 37.90 | 30.97 | **38.90** | 1.03× |
-| Weisser Polyester-Mantel mit Standkragen | 37.90 | 30.77 | **38.90** | 1.03× |
-| Wok aus 316 Edelstahl mit Wabenstruktur | 27.90 | 22.50 | **28.90** | 1.04× |
-| Trekking-Rucksack 20–35L aus Nylon | 37.90 | 30.55 | **38.90** | 1.03× |
-| Baumwollmantel mit Daunenfüllung | 37.90 | 30.53 | **38.90** | 1.03× |
-| Dicke Winter-Pufferjacke mit Kapuze | 35.90 | 29.15 | **36.90** | 1.03× |
-| Japanischer V-Ausschnitt Quilted-Jackett | 37.90 | 30.51 | **38.90** | 1.03× |
-| Rechteckiges Tablett mit Goldrand, 41 x 25 cm | 34.90 | 28.11 | **35.90** | 1.03× |
-| Rücksitz-Schutzmatte gegen Tritte mit Taschen | 37.90 | 30.78 | **38.90** | 1.03× |
-| Milchtopf aus Titan ohne Beschichtung | 28.90 | 42.58 | **52.90** | 1.83× |
-| Tennis-Schläger-Tasche aus Composite-Nylon | 36.90 | 29.78 | **37.90** | 1.03× |
-| Netzwerkkabel-Crimpzange mit Tester – 1988B Set | 35.90 | 29.58 | **36.90** | 1.03× |
-| Kopfkissen mit Nackenschutz | 37.90 | 31.30 | **38.90** | 1.03× |
-| Multifunktionaler Gemüseschneider mit Kurbel | 37.90 | 31.09 | **38.90** | 1.03× |
-| Grosser Wickelrucksack | 37.90 | 30.58 | **38.90** | 1.03× |
-| Retro Colorblock Steppjacke für Damen | 33.90 | 40.37 | **50.90** | 1.50× |
-| Outdoor Sneaker für Herren, flache Sohle | 37.90 | 43.87 | **54.90** | 1.45× |
+| U-förmiger Weindispenser aus Kristallglas | 29.90 | 24.34 | **30.90** | 1.03× |
+| Wasserdichter 40L Wanderrucksack | 36.90 | 29.78 | **37.90** | 1.03× |
+| Threebox Rucksack im Britisch-Koreanischen Stil | 36.90 | 29.77 | **37.90** | 1.03× |
+| Kabelloser Lockenstab für unterwegs | 36.90 | 34.50 | **42.90** | 1.16× |
+| Holz-Organizer für Dokumente und Schreibtisch | 36.90 | 30.49 | **37.90** | 1.03× |
+| Gusseisen-Pfannkuchenform, 7 Mulden | 36.90 | 29.99 | **37.90** | 1.03× |
+| Robuste Arbeitsstiefel mit hohem Schaft | 36.90 | 37.91 | **47.90** | 1.30× |
+| Edelstahl Anti-Kipp Napf mit Wiegefunktion | 36.90 | 30.00 | **37.90** | 1.03× |
+| Skateboard-Rucksack mit Doppelträger | 36.90 | 29.79 | **37.90** | 1.03× |
+| Freizeitrucksack mit Laptopfach | 36.90 | 33.96 | **42.90** | 1.16× |
+| Besteckset aus Edelstahl & Bambus | 36.90 | 44.35 | **55.90** | 1.51× |
+| Marmor-Schneidebrett-Set, 3-teilig | 36.90 | 30.01 | **37.90** | 1.03× |
+| Multifunktionaler Rucksack im koreanischen Stil | 36.90 | 30.17 | **37.90** | 1.03× |
+| Taktischer Angelrucksack, 85 cm | 36.90 | 29.89 | **37.90** | 1.03× |
+| Beiges Wellenmuster Kissen Nordic Modern | 36.90 | 32.34 | **40.90** | 1.11× |
+| Sneaker mit unsichtbarer Fersenerhöhung | 36.90 | 30.43 | **37.90** | 1.03× |
+| Rucksack Man | 36.90 | 51.46 | **63.90** | 1.73× |
+| Ausziehregal für Eckschrank | 36.90 | 31.11 | **38.90** | 1.05× |
+| Canvas Schulter-Rucksack | 36.90 | 30.06 | **37.90** | 1.03× |
+| Canvas Rucksack für Laptop 15 Zoll | 36.90 | 30.18 | **37.90** | 1.03× |
+| Computer-Rucksack für Reisen | 36.90 | 29.99 | **37.90** | 1.03× |
+| Reise-Rucksack aus Blachenstoff | 36.90 | 29.95 | **37.90** | 1.03× |
+| PU Schultertasche für Reisen – 14 Zoll | 36.90 | 30.04 | **37.90** | 1.03× |
