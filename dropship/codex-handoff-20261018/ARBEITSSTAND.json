@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 362,
-  "updatedAt": "2026-11-29T03:52:45Z",
+  "revision": 363,
+  "updatedAt": "2026-11-29T04:16:10Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51453,6 +51453,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/01d0b6b4c12ed39343850463b439a3d05eaf4730/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-grössenratgeber-zur-passenden-kleidertabelle"
       ]
+    },
+    {
+      "revision": 363,
+      "at": "2026-11-29T04:16:10Z",
+      "summary": "Im Gestaltungsratgeber die zwei weissen Modelle auf Deutsch und Französisch direkt mit ihrer Variante S verlinkt. Am Handy stimmten Modell, Foto, Preis und vordere Druckfläche. Zwei private Druckentwürfe bestätigten die unterschiedlichen PNG-Formate.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor"
+      ]
     }
   ],
   "salesGoal": {
@@ -85781,6 +85789,40 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/01d0b6b4c12ed39343850463b439a3d05eaf4730/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-grössenratgeber-zur-passenden-kleidertabelle"
+    ]
+  },
+  "addendum363": {
+    "localDate": "2026-11-29",
+    "appliesTo": "Kostenloser Produktlink und DE-/FR-Gestaltungsratgeber",
+    "guidePage": "698444710273",
+    "product": "15422815699329",
+    "testedMobileLinks": 4,
+    "directVariants": [
+      "55777955643777",
+      "67814157877639"
+    ],
+    "privatePreview": [
+      {
+        "variant": "55777955873153",
+        "model": 145,
+        "png": [
+          1800,
+          2400
+        ]
+      },
+      {
+        "variant": "67814157877639",
+        "model": 821,
+        "png": [
+          1800,
+          1800
+        ]
+      }
+    ],
+    "frenchEditorControls": "deutsch",
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor"
     ]
   }
 }
