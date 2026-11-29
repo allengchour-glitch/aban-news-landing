@@ -372790,3 +372790,16 @@
 67821547389319	heben	32.90	33.90	26.50	2026-11-29	pluschiger-teppich-fur-schlaf-und-wohnzimmer-250048
 67821475398023	heben	32.90	34.90	28.01	2026-11-29	fx801-rc-segelflugzeug-modell-d5b8ee
 67871780602247	heben	32.90	33.90	26.97	2026-11-29	10-teiliges-make-up-pinselset-blau-505344
+67870972674439	heben	32.90	35.90	28.68	2026-11-29	kabelloser-smarter-lockenstab-b50312
+67870972707207	heben	32.90	35.90	28.68	2026-11-29	kabelloser-smarter-lockenstab-b50312
+67870972739975	heben	32.90	35.90	28.68	2026-11-29	kabelloser-smarter-lockenstab-b50312
+67948105040263	heben	32.90	34.90	27.80	2026-11-29	aufblasbares-sofa-mit-transparenten-pailletten-f7d8bf
+67948105073031	heben	32.90	34.90	27.80	2026-11-29	aufblasbares-sofa-mit-transparenten-pailletten-f7d8bf
+67948105105799	heben	32.90	34.90	27.80	2026-11-29	aufblasbares-sofa-mit-transparenten-pailletten-f7d8bf
+67814788858247	heben	32.90	33.90	26.44	2026-11-29	yoga-trainingsband-180kg-606400
+67814788891015	heben	32.90	33.90	26.44	2026-11-29	yoga-trainingsband-180kg-606400
+67814936674695	heben	32.90	33.90	26.46	2026-11-29	leichtes-jagd-stuhl-630400
+67814936707463	heben	32.90	33.90	26.46	2026-11-29	leichtes-jagd-stuhl-630400
+67801660227975	heben	32.90	33.90	26.53	2026-11-29	baby-milchwarmer-707072
+67801660260743	heben	32.90	33.90	26.53	2026-11-29	baby-milchwarmer-707072
+67801660293511	heben	32.90	33.90	26.53	2026-11-29	baby-milchwarmer-707072
