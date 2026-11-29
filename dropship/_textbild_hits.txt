@@ -19187,3 +19187,5 @@ gid://shopify/Product/16745149464967	91->0	Wollschal mit Strickmuster
 gid://shopify/Product/16745168535943	27->0	U-förmiges Babykissen mit Füllung
 gid://shopify/Product/16745192554887	102->2	USB-Heizhut mit Wärme- und Schalsatz
 gid://shopify/Product/16745240854919	16->0	Baby-Strampler mit langen Ärmeln – 3 Stück
+gid://shopify/Product/16745251078535	41->0	Aufhelllicht für Computer & Handy – 2000 mAh
+gid://shopify/Product/16745253929351	186->0	Baumwoll-Sommeranzug mit Herzdruck
