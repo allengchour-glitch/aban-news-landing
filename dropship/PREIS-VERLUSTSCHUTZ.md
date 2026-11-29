@@ -1,23 +1,26 @@
-# Preis-Verlustschutz — scharf 2026-11-29 17:53 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 17:59 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **14** · Varianten gehoben: **210** · gesperrt (Faktor > 2.0): 1
+- Produkte mit Anpassung: **16** · Varianten gehoben: **278** · gesperrt (Faktor > 2.0): 3
 - Median-Faktor der Hebungen: 1.14× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 14 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 16 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Besteck-Set aus Edelstahl, 30-teilig | 34.90 | 30.36 | **37.90** | 1.09× |
-| Atmungsaktive High-Top Sneaker für Teens und Her | 34.90 | 29.98 | **37.90** | 1.09× |
-| Overknee-Stiefel mit Chunky-Absatz | 33.90 | 29.04 | **36.90** | 1.09× |
-| Edelstahl-Bratpfanne mit Schrägrand | 32.90 | 29.43 | **36.90** | 1.12× |
-| Winter-Arbeitsschuh mit Wolle und Kunststoffkapp | 34.90 | 32.93 | **40.90** | 1.17× |
-| Herren Slip-on Freizeitschuh | 34.90 | 29.48 | **36.90** | 1.06× |
-| Kabelloser UV-Milbenentferner mit hoher Saugkraf | 34.90 | 39.40 | **48.90** | 1.40× |
-| Römer Sandalen mit Leuchtnieten-Reissverschluss | 34.90 | 30.44 | **37.90** | 1.09× |
-| Schräge Keramik Futterschale für Haustiere | 34.90 | 54.41 | **67.90** | 1.95× |
-| US Special Forces Bausteine "Operation Red Sea" | 32.90 | 29.17 | **36.90** | 1.12× |
-| Staubdichte Kosmetik-Aufbewahrungsbox mit Deckel | 34.90 | 43.09 | **53.90** | 1.54× |
-| Hundeleine aus Latexseide für kleine bis grosse  | 27.90 | 27.81 | **34.90** | 1.25× |
-| Retro Chelsea Boots für Herren | 34.90 | 33.56 | **41.90** | 1.20× |
+| Warme Kinder-Schneestiefel für Jungen und Mädche | 34.90 | 28.12 | **35.90** | 1.03× |
+| Spitze Workwear Worker-Boots | 34.90 | 34.43 | **42.90** | 1.23× |
+| Herren Casual Low Top Boots | 34.90 | 28.63 | **35.90** | 1.03× |
+| Low Cut Boots mit runder Kappe | 33.90 | 27.35 | **34.90** | 1.03× |
+| Champagnersilberne Sandalen mit dickem Absatz | 34.90 | 28.13 | **35.90** | 1.03× |
+| Antischlauch Schuhe mit atmungsaktiver Isolierun | 34.90 | 39.12 | **48.90** | 1.40× |
+| Kleine Keramiksojasauce-Flasche 200 ml Retro | 24.90 | 20.83 | **26.90** | 1.08× |
+| 3er-Set Handtücher für Zuhause | 34.90 | 28.07 | **35.90** | 1.03× |
+| Antibakterielles Kissen mit weicher Füllung | 30.90 | 24.94 | **31.90** | 1.03× |
+| Futterautomat mit Zeit- und Mengenkontrolle | 28.90 | 45.48 | **56.90** | 1.97× |
+| Transparente, faltbare Schuhbox | 25.90 | 20.75 | **26.90** | 1.04× |
+| Memory-Foam-Kissen mit Nackenstütze | 31.90 | 27.05 | **33.90** | 1.06× |
+| Robuste Winter-Arbeitsschuhe für Herren | 31.90 | 30.88 | **38.90** | 1.22× |
+| Silikon-Kochspatel mit Holzgriff | 34.90 | 29.64 | **36.90** | 1.06× |
+| Seidenkissenbezug mit Stickerei | 34.90 | 30.75 | **38.90** | 1.11× |
+| Damen Sandalette mit hohem Blockabsatz | 34.90 | 29.03 | **36.90** | 1.06× |
