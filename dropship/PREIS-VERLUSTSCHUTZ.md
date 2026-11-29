@@ -1,25 +1,28 @@
-# Preis-Verlustschutz — scharf 2026-11-29 16:51 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 17:00 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **15** · Varianten gehoben: **94** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.03× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 15 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **18** · Varianten gehoben: **286** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.11× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 18 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Schuhregal | 36.90 | 29.82 | **37.90** | 1.03× |
-| Ferngesteuertes Auto im Massstab 1:12 | 35.90 | 29.03 | **36.90** | 1.03× |
-| Multifunktionale Regenbogen-Hundeleine | 34.90 | 30.32 | **37.90** | 1.09× |
-| Ion-Kurzsträhner und Lockenstab | 35.90 | 31.93 | **39.90** | 1.11× |
-| Wasser-Hebel | 20.90 | 17.29 | **21.90** | 1.05× |
-| Tarnfarbener Outdoor-Rucksack (36-55L) | 35.90 | 28.97 | **36.90** | 1.03× |
-| Yunge Porzellan Suppenteller – rund, 7 Zoll | 35.90 | 29.13 | **36.90** | 1.03× |
-| Japanisches Keramik-Tellerchen mit Blumenmuster, | 35.90 | 29.83 | **37.90** | 1.06× |
-| Liegestützgriffe für Indoor-Sport | 35.90 | 29.03 | **36.90** | 1.03× |
-| Kosmetiktasche mit Spiegel – Gross & Tragbar | 35.90 | 29.15 | **36.90** | 1.03× |
-| Trommel-Gemüseschneider, dunkelgrün | 34.90 | 31.84 | **39.90** | 1.14× |
-| Kaffeemaschinen-Modell aus Bausteinen | 35.90 | 29.17 | **36.90** | 1.03× |
-| Grosser Laptop-Rucksack mit Regenhülle | 35.90 | 29.43 | **36.90** | 1.03× |
-| Wasserdichter PVC-Rucksack | 35.90 | 29.16 | **36.90** | 1.03× |
-| Retro Worker-Boots für Herren | 35.90 | 41.86 | **51.90** | 1.45× |
+| Wasserdichter Outdoor-Rucksack (60L) | 35.90 | 28.95 | **36.90** | 1.03× |
+| Grosser wasserabweisender Reise-Rucksack | 35.90 | 29.13 | **36.90** | 1.03× |
+| Sportwagen Bausteine für Kinder | 35.90 | 29.17 | **36.90** | 1.03× |
+| Samt-Kopfteilbezug – Staubdicht & Stilvoll | 26.90 | 22.68 | **28.90** | 1.07× |
+| Schneidebrett-Set aus Bambus & PP | 35.90 | 29.20 | **36.90** | 1.03× |
+| Fussballschuhe «Training Special» | 35.90 | 29.31 | **36.90** | 1.03× |
+| Samt-Pailletten-Kissen mit Schleife | 35.90 | 30.39 | **37.90** | 1.06× |
+| Vulkanisierte Low-Top Sneaker für Sie & Ihn | 35.90 | 31.02 | **38.90** | 1.08× |
+| Herren Sneaker mit Luftkissen-Sohle | 35.90 | 30.93 | **38.90** | 1.08× |
+| Lässiges Flanellhemd für Herren im Karomuster | 35.90 | 28.90 | **36.90** | 1.03× |
+| Futtertisch höhenverstellbar mit Keramiknäpfen | 26.90 | 21.75 | **27.90** | 1.04× |
+| Business Casual Loafers für Herren | 33.90 | 28.71 | **35.90** | 1.06× |
+| Keramik-Futternapf mit verstellbarem Winkel | 31.90 | 26.51 | **33.90** | 1.06× |
+| Leichte Arbeitsschuhe für Herren | 33.90 | 38.16 | **47.90** | 1.41× |
+| Wasserdichter Mountaineering Schulrucksack 56-75 | 34.90 | 28.33 | **35.90** | 1.03× |
+| Elegante Herz-Rhinestone-Sandalen | 35.90 | 29.35 | **36.90** | 1.03× |
+| Herren High-top Sneaker für Herbst und Freizeit | 35.90 | 28.96 | **36.90** | 1.03× |
+| Retro A-Linien Midikleid mit Schlitz | 31.90 | 26.49 | **33.90** | 1.06× |
