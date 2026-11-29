@@ -1,3 +1,9 @@
+# R379 · Zuordnung der CJ-Gewichtsspannen · 29.11.2026
+
+Die Textausgabe für CJ-Gewichtsspannen auf dem Arbeitsbranch korrigiert. Der Kategorie- und der Trendimport geben die vollständige Lieferantenspanne nur bei einer eindeutigen Zuordnung aller Varianten-SKUs aus. Alle 35 Textprüfungen bestanden in isolierter V8-Ausführung. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/df7bf7373f9fd72e74e24c153fc3f63fd5e39ceb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#gewichtsspannen-beim-cj-import)
+
+[LUXESTYLE_R379_20261129_VARIANTEN_GEWICHTSSPANNE]
+
 # R378 · Leinwandbild und Gewichtsquelle · 29.11.2026
 
 Beim einzelnen Leinwandbild die nicht variantengerecht belegte Gewichtsspanne entfernt und das Hauptfoto auf Deutsch und Französisch beschrieben. Den Ursprung der Ölflaschen-Gewichtszeile und die Wirkung des Backfills überprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/37c4389aff54544149640bf2550d83cc0e4277f6/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#leinwandbild--gewicht-und-hauptfoto)
