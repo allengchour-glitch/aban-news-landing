@@ -1,3 +1,9 @@
+# R373 · Vom Shop-Angebot in den Notizbuch-Editor · 29.11.2026
+
+Einen deutschen Einstieg in den Notizbuch-Editor im öffentlichen Shop-Angebot ergänzt. Vom gekürzten Text über den Händlerlink bis zu zwei verschiedenen PNG-Druckdateien für dieselbe Variante geprüft. Beim erneut untersuchten schnellen Galeriewechsel blieben nach dem Scrollen alle acht Abläufe synchron. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau)
+
+[LUXESTYLE_R373_20261129_NOTIZBUCH_SHOP_KAUFWEG]
+
 # R372 · Notizbuchgalerie auf Deutsch und Französisch · 29.11.2026
 
 Zwölf nummerierte Bildtexte des gestaltbaren Spiralnotizbuchs durch Beschreibungen der sichtbaren Motive ersetzt und auf Französisch ergänzt. Alle 15 Galeriebilder pro Sprache mit Dateinamen und zugänglichem Bildnamen auf den mobilen Kaufseiten für CHF 28.90 geprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs)

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 372,
-  "updatedAt": "2026-11-29T05:26:25Z",
+  "revision": 373,
+  "updatedAt": "2026-11-29T05:36:46Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51533,6 +51533,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs"
       ]
+    },
+    {
+      "revision": 373,
+      "at": "2026-11-29T05:36:46Z",
+      "summary": "Einen deutschen Einstieg in den Notizbuch-Editor im öffentlichen Shop-Angebot ergänzt. Vom gekürzten Text über den Händlerlink bis zu zwei verschiedenen PNG-Druckdateien für dieselbe Variante geprüft. Beim erneut untersuchten schnellen Galeriewechsel blieben nach dem Scrollen alle acht Abläufe synchron.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau"
+      ]
     }
   ],
   "salesGoal": {
@@ -86175,6 +86183,46 @@
     "nextStep": "Beim nächsten gezielten Galerietest die schnelle Bildfolge getrennt und reproduzierbar prüfen. Für die lange französische Produktbeschreibung gilt der Übernahmestand R371.",
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs"
+    ]
+  },
+  "addendum373": {
+    "product": "15451569324417",
+    "variant": "55893188411777",
+    "changed": [
+      "de.body_html.openingParagraph"
+    ],
+    "shopPriceChf": "28.90",
+    "shopCollapsedTextConfirmed": true,
+    "merchantLinkFollowed": true,
+    "editorBlockIdentical": true,
+    "editorQALibrary": "3f8afc0b4d68affbe5dd86198030f867d7bba5db",
+    "qa": {
+      "erkannt": true,
+      "v6": true,
+      "befunde": []
+    },
+    "printFiles": [
+      {
+        "name": "Verbindliche Druckdatei – Vorderseite",
+        "w": 1725,
+        "h": 2625,
+        "sha": "6f2731ab8a8634882f445efd622290293969d8cb9ef647ac2bed67a321ca5392",
+        "bytes": 112846
+      },
+      {
+        "name": "Verbindliche Druckdatei – Rückseite",
+        "w": 1725,
+        "h": 2625,
+        "sha": "1ed83240495fe144f7739edba51ba46fa0b3af00f5aad07f196836fea2f9d5f2",
+        "bytes": 110744
+      }
+    ],
+    "carouselChecksAfterScroll": 8,
+    "publicFrenchBody": false,
+    "orderQueryThisStep": false,
+    "nextStep": "Bei der späteren Registrierung des französischen Langtexts den Hinweis aus dem Tagesbeleg und einen frisch gelesenen Digest übernehmen. Die schnelle Galeriefolge ist als überprüft abgeschlossen.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau"
     ]
   }
 }
