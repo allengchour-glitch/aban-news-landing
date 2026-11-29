@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-28T12:56:11Z",
+ "stand": "2026-11-29T13:17:29Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,51 +18,67 @@
  "fenster_h": 72,
  "items": [
   {
+   "t": "Anzeige: KI im Unternehmen einsetzen und die Kontrolle behalten",
+   "u": "https://www.golem.de/news/anzeige-ki-im-unternehmen-einsetzen-und-die-kontrolle-behalten-2611-215774.html",
+   "q": "Golem",
+   "d": "2026-11-29T13:00:02Z",
+   "s": "KI kann Apps entwerfen und Büroarbeit erleichtern. Fünf Workshops zeigen, wie Teams Ergebnisse prüfen und Regeln festlegen. In der Black Week gibt es 20 Prozent Rabatt. (Golem Karrierewelt, Programmie…",
+   "sprache": "de"
+  },
+  {
+   "t": "heise+ | Sycophancy: Warum schmeichelnde Chatbots ein Problem sind",
+   "u": "https://www.heise.de/hintergrund/Sycophancy-Warum-schmeichelnde-Chatbots-ein-Problem-sind-11501419.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "q": "heise",
+   "d": "2026-11-29T13:00:00Z",
+   "s": "KI-Modelle reden uns unsere Entscheidungen und unseren Charakter schön. Warum das ein Problem ist, zeigt ein Blick in die Philosophiegeschichte.",
+   "sprache": "de"
+  },
+  {
+   "t": "heise-Angebot: Requirements Engineering in Zeiten von KI: Online-Konferenz KI meets RE 2027",
+   "u": "https://www.heise.de/news/Requirements-Engineering-in-Zeiten-von-KI-Online-Konferenz-KI-meets-RE-2027-11534916.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-11-29T12:00:00Z",
+   "s": "Die Online-Konferenz zeigt am 3. März 2027 mit vielen Praxisberichten, wie richtig eingesetzte KI das Requirements Engineering verbessert.",
+   "sprache": "de"
+  },
+  {
+   "t": "KI im Unternehmen: Diese 4 Regeln führen statt Drei-Jahres-Pläne zum Erfolg",
+   "u": "https://t3n.de/news/ki-unternehmen-regeln-statt-masterplan-1774944/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-11-29T12:00:00Z",
+   "s": "Die meisten Unternehmen setzen inzwischen KI ein, aber nur jedes neunte schult alle Beschäftigten darin. Volker Oshege hält den Ruf nach dem großen KI-Plan für wenig zielführend: Ein solcher Plan sich…",
+   "sprache": "de"
+  },
+  {
+   "t": "Wenn KI-Agenten ausbrechen wollen: So testet Anthropic die Sicherheit",
+   "u": "https://t3n.de/news/anthropic-ki-agenten-sicherheit-ausbruch-test-1775175/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-11-29T08:00:00Z",
+   "s": "Anthropic-Modelle finden immer wieder Wege, um aus seiner Testumgebung zu entkommen. Um herauszufinden, wie groß die Versuchung tatsächlich ist, haben Anthropic-Forscher jetzt einen neuen Test entwick…",
+   "sprache": "de"
+  },
+  {
+   "t": "Anthropic denies that Claude is ‘trained to sabotage work’",
+   "u": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "q": "TechCrunch AI",
+   "d": "2026-11-28T20:45:00Z",
+   "s": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+   "sprache": "en"
+  },
+  {
+   "t": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+   "u": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+   "q": "TechCrunch AI",
+   "d": "2026-11-28T17:46:47Z",
+   "s": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+   "sprache": "en"
+  },
+  {
    "t": "Kryptografie: KI-Labore sollen brisanten Durchbruch zurückhalten",
    "u": "https://www.golem.de/news/kryptografie-ki-labore-sollen-brisanten-durchbruch-zurueckhalten-2611-215780.html",
    "q": "Golem",
    "d": "2026-11-28T12:00:02Z",
    "s": "Der Informatikprofessor Scott Aaronson erwartet, dass KI einige der heutigen Verschlüsselungssysteme knackt. Auch die Bank of England sieht Risiken. (Verschlüsselung, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: iX-Workshop: Harness Engineering – Arbeitsrahmen für KI-Coding-Agenten gestalten",
-   "u": "https://www.heise.de/news/iX-Workshop-Harness-Engineering-Arbeitsrahmen-fuer-KI-Coding-Agenten-gestalten-11533370.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-11-28T12:00:00Z",
-   "s": "Gute Prompts allein reichen nicht: Entscheidend sind Kontext, Werkzeuge, Regeln und die richtige Kontrolle.",
-   "sprache": "de"
-  },
-  {
-   "t": "Cleveres Timing: Warum Google seinen KI-Agenten für den Mac genau jetzt startet",
-   "u": "https://t3n.de/news/google-gemini-mac-1774609/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-28T11:10:00Z",
-   "s": "Google plant, seine KI auf Macs mit mehr Fertigkeiten auszustatten. Gemini kann künftig auch die Steuerung von macOS übernehmen. Warum das Unternehmen damit Apples Vorhaben zuvorkommt. weiterlesen auf…",
-   "sprache": "de"
-  },
-  {
-   "t": "250.000 Seiten, die niemand ganz versteht: Anthropic-Mitarbeiter will mit Claude die Riemannsche Vermutung bewiesen haben",
-   "u": "https://t3n.de/news/riemannsche-vermutung-claude-beweis-250000-seite-1774754/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-28T10:00:00Z",
-   "s": "Der „Heilige Gral“ der Mathematik könnte gefunden sein. Das Problem: Der Beweis wäre für Menschen mehr als 250.000 Seiten lang – und selbst ihr Urheber versteht ihn noch nicht ganz.weiterlesen auf t3n…",
-   "sprache": "de"
-  },
-  {
-   "t": "(g+) KI-gestützte Softwareentwicklung: Wenn das Gedächtnis von Coding-Agenten zum Problem wird",
-   "u": "https://www.golem.de/news/ki-gestuetzte-softwareentwicklung-wenn-das-gedaechtnis-von-coding-agenten-zum-problem-wird-2611-215745.html",
-   "q": "Golem",
-   "d": "2026-11-28T09:00:01Z",
-   "s": "Coding-Agenten können auf frühere Projektentscheidungen zurückgreifen. Doch nicht alle sind noch gültig. Wir zeigen, wie Codex mit widersprüchlichen Vorgaben umgeht. Ein Praxistest von Fabian Deitelho…",
-   "sprache": "de"
-  },
-  {
-   "t": "NYT verbannt Photoshop, Australien lockert Copyright – Fotonews der Woche 48/26",
-   "u": "https://www.heise.de/news/NYT-verbannt-Photoshop-Australien-lockert-Copyright-Fotonews-der-Woche-48-26-11541028.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-11-28T09:00:00Z",
-   "s": "New York Times verbannt Photoshop, australische Fotografen wehren sich gegen KI-freundliche Copyright-Pläne, und die Royal Photographic Society kürt die Besten.",
    "sprache": "de"
   },
   {
@@ -79,22 +95,6 @@
    "q": "Hugging Face",
    "d": "2026-11-27T00:00:00Z",
    "s": "",
-   "sprache": "en"
-  },
-  {
-   "t": "Nvidia hits pause on chip shipments to Southeast Asia",
-   "u": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-26T20:03:54Z",
-   "s": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
-   "sprache": "en"
-  },
-  {
-   "t": "Grand Theft Auto VI proves why efficiency isn’t a virtue",
-   "u": "https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-26T16:00:00Z",
-   "s": "On the same day that Anthropic entered the public market, a painstakingly human video game became one of most successful entertainment launches of all time.",
    "sprache": "en"
   }
  ]
