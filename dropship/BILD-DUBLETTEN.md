@@ -36,6 +36,9 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 4 gemeinsame Bilder (4 bzw. 4 insgesamt, 100%)
   - 15449469485441 · 2026-07-06 · CHF 49.90 · CJ-1388690499426193408 · Game Joystick mit Rocker
   - 15496385331585 · 2026-08-13 · CHF 49.90 · CJ-1388685376935301120 · 7-in-1 Arcade Stick für diverse Konsolen
+- **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 5 insgesamt, 100%)
+  - 15463671005569 · 2026-07-20 · CHF 20.90 · CJ-CJMB108818901AZ · Ultraschall-Hautschaufel Reinigungsgerät
+  - 15523907633537 · 2026-09-03 · CHF 30.90 · CJMB108818901AZ · Ultraschall-Hautschaufel für die Gesichtsreinigung
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (2 bzw. 2 insgesamt, 100%)
   - 15470022099329 · 2026-07-23 · CHF 25.90 · fortura-33034 · Fahne Schweiz
   - 15470036091265 · 2026-07-23 · CHF 19.90 · fortura-21137 · Flagge Schweiz 90x90 cm
@@ -94,7 +97,7 @@ drei taeuschen bei CJ-Doppellistings alle drei.
   - 15509354709377 · 2026-08-22 · CHF 31.90 · CJJJCWGX00783-White colored lamp · Automatisches Roll-Hundeleine für kleine und mittlere Hunde
   - 15520402047361 · 2026-08-30 · CHF 38.90 · CJGX102680201AZ · Hunde-Rollleine mit Nachtlicht
 - **DUBLETTE** · 7 gemeinsame Bilder (7 bzw. 8 insgesamt, 100%)
-  - 15509403173249 · 2026-08-22 · CHF 53.90 · CJBHNSNS08926-Gold · Geprägter 3D-Rucksack "Big Face"
+  - 15509403173249 · 2026-08-22 · CHF 54.90 · CJBHNSNS08926-Gold · Geprägter 3D-Rucksack "Big Face"
   - 15525497143681 · 2026-09-05 · CHF 52.90 · CJNS131571001AZ · Rucksack mit Totenkopfmotiv
 - **DUBLETTE** · 5 gemeinsame Bilder (5 bzw. 6 insgesamt, 100%)
   - 15510929179009 · 2026-08-24 · CHF 20.90 · CJSD102942901AZ · Mikro-Schaufelgriff für Goldschmiedearbeiten
@@ -114,6 +117,9 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 9 gemeinsame Bilder (9 bzw. 13 insgesamt, 100%)
   - 16644217667975 · 2026-10-16 · CHF 16.90 · CJYD239036601AZ · Wasserdichte Oxford-Stoff Crossbody-Tasche
   - 16651933876615 · 2026-10-19 · CHF 16.90 · CJYD230049501AZ · Spritzwassergeschützte Umhängetasche
+- **DUBLETTE** · 8 gemeinsame Bilder (8 bzw. 8 insgesamt, 100%)
+  - 16744503902599 · 2026-11-28 · CHF 16.90 · CJSN100021401AZ · 3D LED Herzballon Nachtlicht mit USB
+  - 16744848556423 · 2026-11-29 · CHF 16.90 · CJ-1353639975387795456 · 3D LED Herzballon Nachtlicht
 - **DUBLETTE** · 14 gemeinsame Bilder (15 bzw. 15 insgesamt, 93%)
   - 15422823465345 · 2026-06-08 · CHF 22.90 · 9365183_1320 · Keramik-Tasse – Selbst gestalten
   - 15427282633089 · 2026-06-11 · CHF 22.90 · 9000001_1320 · Tasse bedrucken & selbst gestalten · dein Foto
@@ -141,11 +147,11 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 5 gemeinsame Bilder (6 bzw. 7 insgesamt, 83%)
   - 15523906126209 · 2026-09-03 · CHF 23.90 · CJ-2512300703291626000 · Armband mit Namen und Strass
   - 15524966728065 · 2026-09-04 · CHF 23.90 · CJSL266385201AZ · DIY Diamantenkette Mehrnamensarmband
-- **DUBLETTE** · 9 gemeinsame Bilder (11 bzw. 14 insgesamt, 82%)
+- **DUBLETTE** · 9 gemeinsame Bilder (11 bzw. 15 insgesamt, 82%)
   - 15416026235265 · 2026-06-03 · CHF 34.90 · CJLY291898301AZ · Floral-Sommerkleid «Marguerite» – Rüschen-Träger, figurbeton
   - 15516664529281 · 2026-08-26 · CHF 24.90 · CJ-CJLY291898301AZ · Sommerliches Blumenkleid im französischen Stil
 - **DUBLETTE** · 8 gemeinsame Bilder (10 bzw. 13 insgesamt, 80%)
-  - 15449070109057 · 2026-07-05 · CHF 40.90 · CJYD275526901AZ · Handgewobene Schultertasche im lässigen Design
+  - 15449070109057 · 2026-07-05 · CHF 41.90 · CJYD275526901AZ · Handgewobene Schultertasche im lässigen Design
   - 15453775724929 · 2026-07-11 · CHF 41.90 · CJ-CJYD275526901AZ · Elegante Umhängetasche
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15497709519233 · 2026-08-14 · CHF 15.90 · CJ-1396774748372996096 · Digitales Malset: Sternzeichen-Landschaft
@@ -174,9 +180,6 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15454058152321 · 2026-07-12 · CHF 15.90 · CJ-1397507123809751040 · Weisser Weihnachten mit Engel - Malen nach Zahlen
   - 15454058250625 · 2026-07-12 · CHF 15.90 · CJ-1397505371513425920 · Water Lambo DIY-Zahlen-Mal-Set
-- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
-  - 15463671005569 · 2026-07-20 · CHF 20.90 · CJ-CJMB108818901AZ · Ultraschall-Hautschaufel Reinigungsgerät
-  - 15523907633537 · 2026-09-03 · CHF 30.90 · CJMB108818901AZ · Ultraschall-Hautschaufel für die Gesichtsreinigung
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 15490725347713 · 2026-08-07 · CHF 18.90 · CJSZ124111401AZ · Malen nach Zahlen – drei Kreuze
   - 15493908693377 · 2026-08-11 · CHF 18.90 · CJSZ124110801AZ · Digitales Leinwandbild, personalisierbar
@@ -375,6 +378,9 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
   - 16614814908807 · 2026-10-11 · CHF 69.90 · CJBHNSNS33649-Black · Leichte Laptop-Rucksack für 11-14 Zoll
   - 16649283240327 · 2026-10-17 · CHF 44.90 · CJNS115921401AZ · College-Reisetasche 20-35 L
+- **DUBLETTE** · 4 gemeinsame Bilder (5 bzw. 5 insgesamt, 80%)
+  - 16649283731847 · 2026-10-17 · CHF 23.90 · CJNS112467601AZ · Rucksack Männer Alltagskunststoff
+  - 16649283961223 · 2026-10-17 · CHF 41.90 · CJNS112466701AZ · Grosser Rucksack für Studenten
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (4 bzw. 8 insgesamt, 75%)
   - 15453776052609 · 2026-07-11 · CHF 30.90 · CJ-CJYD275024501AZ · Fitness-Tasche für unterwegs
   - 16604211380615 · 2026-10-02 · CHF 30.90 · CJYD321649801AZ · Tragebeutel mit Nass/Trocken-Trennung, wasserdicht
@@ -462,22 +468,19 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
   - 15449468699009 · 2026-07-06 · CHF 69.90 · CJ-2052592808441843714 · Doppel-Schüssel für Hund und Katze
   - 15449468731777 · 2026-07-06 · CHF 69.90 · CJ-2052592390034853890 · Doppel-Schüssel für Katze & Hund
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 3 insgesamt, 67%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
+  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 3 insgesamt, 67%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
+  - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
+  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
+  - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
 - **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 4 insgesamt, 67%)
-  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
-  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
-  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
-  - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
-  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
-  - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 3 insgesamt, 67%)
-  - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
-  - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 3 insgesamt, 67%)
   - 15495119765889 · 2026-08-12 · CHF 25.90 · CJZS127544701AZ · Diamond Painting: Kreuzstich-Set
   - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
-- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 3 insgesamt, 67%)
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (3 bzw. 4 insgesamt, 67%)
   - 15495119995265 · 2026-08-12 · CHF 26.90 · CJZS127511601AZ · DIY 5D Diamond Painting Schlafzimmer Deko
   - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
 - **Bildfamilie — von Hand ansehen** · 4 gemeinsame Bilder (6 bzw. 6 insgesamt, 67%)
@@ -561,6 +564,9 @@ drei taeuschen bei CJ-Doppellistings alle drei.
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (6 bzw. 7 insgesamt, 50%)
   - 15454107566465 · 2026-07-12 · CHF 39.90 · CJYDQCZX00627-Green · Einfacher Feldfahrer-Helm
   - 15495026049409 · 2026-08-11 · CHF 18.90 · CJYDQCZX00499-Sand color · Leichter taktischer Helm
+- **Bildfamilie — von Hand ansehen** · 2 gemeinsame Bilder (4 bzw. 4 insgesamt, 50%)
+  - 15490724725121 · 2026-08-07 · CHF 26.90 · CJSZ127502701AZ · 5D Diamond Painting
+  - 15495120257409 · 2026-08-12 · CHF 26.90 · CJZS127511001AZ · DIY Diamond Painting Set «Schlafzimmer-Deko»
 - **Bildfamilie — von Hand ansehen** · 3 gemeinsame Bilder (6 bzw. 12 insgesamt, 50%)
   - 15495112688001 · 2026-08-12 · CHF 36.90 · CJNS227463201AZ · Man Pair Kalender Quarz-Uhr mit Strasssteinen
   - 15497494167937 · 2026-08-14 · CHF 36.90 · CJNS195926201AZ · Outside The Watch Business Quarzuhr
