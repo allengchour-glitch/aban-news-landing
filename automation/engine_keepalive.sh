@@ -695,6 +695,14 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 # 19.10.2026: Briefkasten ChatGPT → Claude (dropship/CHATGPT-AUFTRAEGE.md): fehlen Einträge, kommt der Termin, ist etwas ohne Prüfung live? Rein lesend.
 # 19.10.2026: Dauerauftrag Hype-Produkte — Reihe/Aufnahme/Recherche-Alter als eine Zeile (⚠️ → Recherche, VORSCHLAG=1, Bogen ansehen, scharf). Rein lesend.
 [ -f "$REPO_AUTO/hype_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/hype_wache.py" 2>/dev/null || echo "HYPE: unklar (Wache abgebrochen)"; }
+[ -f "$REPO_AUTO/saison_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/saison_wache.py" 2>/dev/null || echo "SAISON: unklar (Wache abgebrochen)"; }   # 29.11.: Saison-Autopilot, schweigt wenn nichts fällig
+# 29.11.: Paket-Wächter NACH dem Versand — Messung (CJ-Takt, langsam) im Hintergrund, höchstens alle 12 h; die Ampel-Zeile kommt aus dem Stand
+[ -f "$REPO_AUTO/paket_waechter.py" ] && {
+  if ! find "$REPO/dropship/_paket_stand.json" -mmin -720 2>/dev/null | grep -q .; then
+    ( cd "$REPO" && setsid bash -c 'exec 9>/tmp/lock_paket_waechter.lock; flock -n 9 || exit 0; echo "START $(date -u +%FT%TZ)"; timeout 1500 python3 -u automation/paket_waechter.py --messen' >> /tmp/paket_waechter.log 2>&1 9>&- & )
+  fi
+  timeout 30 python3 "$REPO_AUTO/paket_waechter.py" 2>/dev/null || echo "PAKET: unklar (Wache abgebrochen)"
+}
 [ -f "$REPO_AUTO/chatgpt_briefkasten_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/chatgpt_briefkasten_wache.py" 2>/dev/null || echo "CHATGPT-BRIEFKASTEN: unklar (Wache abgebrochen)"; }
 # 19.10.2026 (Betreiber «openai github haben jetzt mit chat gpt arbeiten leider ohne api»): ChatGPT/Codex liefert über Entwurfs-PRs (Branches codex/*) unter dem Konto des
 # Betreibers. git ls-remote (kein Token, keine API) gegen das Ledger dropship/_codex_gesehen.tsv; ⚠️ = neuer/geänderter Stand, den die Sitzung als DATEN lesen und beurteilen muss.
