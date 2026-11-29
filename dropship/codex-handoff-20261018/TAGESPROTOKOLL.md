@@ -4364,3 +4364,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Notizbuch · Teststand | Den Git-Unterbaum am geprüften Basis-Commit mit dem aktuellen Hauptzweig verglichen. Den lokalen Wiederanlauf nach Prüfung des vorhandenen Verzeichnisses gestartet. | Identischer Git-Tree. Der Prozessstart wurde bestätigt. Die Test-Exitcodes sind nach Verbindungsabbruch offen. Vor erneutem Start die vorhandenen Protokolle lesen. |
 
 [LUXESTYLE_R357_20261129_HOODIE_GROESSEN]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Wintermantel · französischer Kaufweg | Zwei Optionsnamen und zwei Farbwerte übersetzt. Am Handy von Grau/M auf Schwarz/6XL gewechselt. | Passende Fotos, Varianten-ID im Formular und CHF 30.90 öffentlich bestätigt. Die neun Galeriebilder enthalten keine modellspezifische Masstabelle. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel) |
+| Notizbuch · native Prüfung | Vorherigen Loslöseprozess und bestehende Prüfdaten kontrolliert. Den Testsatz nach Quell- und Patchprüfung direkt gestartet. | Der Prüflauf hat PID 77925 und Node v24.22.1 gemeldet. Die weiteren Stufenergebnisse sind nach Verbindungsabbruch offen. |
+
+[LUXESTYLE_R358_20261129_WINTERMANTEL_FR]

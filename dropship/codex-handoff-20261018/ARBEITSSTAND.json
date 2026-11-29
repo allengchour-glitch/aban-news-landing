@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 357,
-  "updatedAt": "2026-11-29T02:46:33Z",
+  "revision": 358,
+  "updatedAt": "2026-11-29T02:54:18Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51413,6 +51413,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie"
       ]
+    },
+    {
+      "revision": 358,
+      "at": "2026-11-29T02:54:18Z",
+      "summary": "Für den gefütterten Wintermantel vier fehlende französische Variantenbeschriftungen veröffentlicht. Beim tatsächlichen mobilen Wechsel von Gris / M zu Noir / 6XL wechselten Bild, URL und Kaufformular zur passenden Variante zu CHF 30.90.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel"
+      ]
     }
   ],
   "salesGoal": {
@@ -85576,6 +85584,50 @@
       "https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie",
       "https://api.printful.com/products/821/sizes?unit=cm",
       "https://api.printful.com/products/variant/20805"
+    ]
+  },
+  "addendum358": {
+    "appliesTo": "Organischer DE-/FR-Kaufweg, Freigabe 28.11.; Notizbuch R340 separat",
+    "localDate": "2026-11-29",
+    "productId": "16652033491335",
+    "shopId": "94368563585",
+    "publishedTranslations": [
+      [
+        "Farbe",
+        "Couleur"
+      ],
+      [
+        "Grösse",
+        "Taille"
+      ],
+      [
+        "Grau",
+        "Gris"
+      ],
+      [
+        "Schwarz",
+        "Noir"
+      ]
+    ],
+    "mobileFR": {
+      "startVariant": "67737571819911",
+      "endVariant": "67737572311431",
+      "startImage": "77777940676999",
+      "endImage": "77777940709767",
+      "priceCHF": "30.90",
+      "cartIdMatched": true
+    },
+    "supplierMeasurements": "unknown",
+    "notebookTest": {
+      "pid": 77925,
+      "node": "v24.22.1",
+      "checksums": "bestätigt",
+      "stageExitCodes": "unknown",
+      "checkpoint": "/dev/shm/luxe-r340-node-fb382d9a/recovery-1"
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel"
     ]
   }
 }
