@@ -1,0 +1,1117 @@
+{
+  "format": "aban-strategie-pruefstand",
+  "version": 1,
+  "createdAt": 1794676648485,
+  "paperOnly": true,
+  "policy": {
+    "version": 1,
+    "initialTrainingFraction": 0.5,
+    "folds": 3,
+    "minMinutes": 43200,
+    "minTestTrades": 100,
+    "extraSlippagePerSide": 0.0005
+  },
+  "assumptions": {
+    "amount": 100,
+    "stop": 1,
+    "target": 2,
+    "maxMinutes": 15,
+    "halfSpread": 0.0001,
+    "slippage": 0.0001,
+    "fee": 0.0005,
+    "stressSlippage": 0.0006000000000000001
+  },
+  "from": 1791849600000,
+  "to": 1794614399999,
+  "minutesPerMarket": 46080,
+  "testMinutesPerMarket": 23040,
+  "baseline": {
+    "strategy": "cash",
+    "net": 0,
+    "fees": 0
+  },
+  "independentForwardConfirmed": false,
+  "limitations": [
+    "Zeitlich getrennte Nachspielung; keine unabhängige neue Vorwärtsbestätigung.",
+    "Jedes Testfenster beginnt ohne Position mit 10.000 Papier-USDT; Risikozähler werden zurückgesetzt.",
+    "22 Vorgängerkerzen wärmen das Testfenster auf; Signale führen frühestens an der nächsten Eröffnung aus.",
+    "Kostenstress wird vollständig neu simuliert; Trade-Anzahl und Ausstiege können sich ändern.",
+    "Drawdown ist das größte Kerzenschluss-Ergebnis eines einzelnen Testfensters.",
+    "Spotdaten mit synthetischen Shorts; Funding, Leihkosten, Teilfüllungen und heutige Nachrichten sind nicht eingerechnet.",
+    "Mindestdauer und Trade-Zahl sind Forschungsannahmen, kein statistischer Beweis. Keine automatische Auswahl für reale Aufträge."
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "symbol": "BTCUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1793231999999,
+      "testFrom": 1793232000000,
+      "testTo": 1793692799999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 682,
+          "net": -94.92476404333502,
+          "fees": 68.1978934312617,
+          "profitFactor": 0.11977846025486004,
+          "drawdownAtCloses": 0.009508346504182391,
+          "grossWins": 12.917136838661964,
+          "grossLosses": 107.84190088249066
+        },
+        {
+          "strategy": "breakout",
+          "count": 831,
+          "net": -123.98569455766119,
+          "fees": 83.10055341726986,
+          "profitFactor": 0.11028166313370708,
+          "drawdownAtCloses": 0.012401341242398849,
+          "grossWins": 15.368176684805174,
+          "grossLosses": 139.35387124306038
+        },
+        {
+          "strategy": "pullback",
+          "count": 564,
+          "net": -81.79878924133482,
+          "fees": 56.39734047240069,
+          "profitFactor": 0.10572063516800102,
+          "drawdownAtCloses": 0.008195128209773419,
+          "grossWins": 9.670154869596656,
+          "grossLosses": 91.46894411133437
+        },
+        {
+          "strategy": "reversion",
+          "count": 698,
+          "net": -98.60643592735687,
+          "fees": 69.79927904896817,
+          "profitFactor": 0.102458999287585,
+          "drawdownAtCloses": 0.009895268964464554,
+          "grossWins": 11.256440363688636,
+          "grossLosses": 109.86287629155659
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 229,
+            "net": -37.36979087359032,
+            "fees": 22.897449209518744,
+            "profitFactor": 0.08033030619545933,
+            "drawdownAtCloses": 0.003750705100709638,
+            "grossWins": 3.26413576914793,
+            "grossLosses": 40.633926642899254
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 228,
+            "net": -59.829423983219385,
+            "fees": 22.79603095736454,
+            "profitFactor": 0.023031196932805805,
+            "drawdownAtCloses": 0.005990971757420993,
+            "grossWins": 1.4104270697402859,
+            "grossLosses": 61.23985105312799
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 265,
+            "net": -38.92290217193113,
+            "fees": 26.499371614438537,
+            "profitFactor": 0.1267889753384704,
+            "drawdownAtCloses": 0.003986774704395871,
+            "grossWins": 5.651548988991601,
+            "grossLosses": 44.5744511611082
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 264,
+            "net": -63.79800683974827,
+            "fees": 26.400356471015183,
+            "profitFactor": 0.04401536743030517,
+            "drawdownAtCloses": 0.006424487316748933,
+            "grossWins": 2.937382690800315,
+            "grossLosses": 66.73538953074575
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 193,
+            "net": -30.08200534610478,
+            "fees": 19.299935435976618,
+            "profitFactor": 0.09921633604561808,
+            "drawdownAtCloses": 0.003010559398430182,
+            "grossWins": 3.3133664283575723,
+            "grossLosses": 33.39537177460514
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 192,
+            "net": -49.12485230749189,
+            "fees": 19.200793094369722,
+            "profitFactor": 0.0318890040738971,
+            "drawdownAtCloses": 0.004912486529549096,
+            "grossWins": 1.618143603326038,
+            "grossLosses": 50.74299591095029
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 235,
+            "net": -31.282139338336492,
+            "fees": 23.498666487334408,
+            "profitFactor": 0.14438763501511048,
+            "drawdownAtCloses": 0.003134713312583517,
+            "grossWins": 5.278972467142905,
+            "grossLosses": 36.56111180566431
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 228,
+            "net": -52.917620966889444,
+            "fees": 22.79802591438014,
+            "profitFactor": 0.04282516783220814,
+            "drawdownAtCloses": 0.005298267978069817,
+            "grossWins": 2.3675988158429084,
+            "grossLosses": 55.28521978289305
+          }
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "symbol": "ETHUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1793231999999,
+      "testFrom": 1793232000000,
+      "testTo": 1793692799999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 706,
+          "net": -95.57416391447987,
+          "fees": 70.60028830914273,
+          "profitFactor": 0.21533882098459822,
+          "drawdownAtCloses": 0.009560844330277178,
+          "grossWins": 26.228935908200626,
+          "grossLosses": 121.80309982321585
+        },
+        {
+          "strategy": "breakout",
+          "count": 815,
+          "net": -124.19300088862656,
+          "fees": 81.49885602331041,
+          "profitFactor": 0.21105261817908708,
+          "drawdownAtCloses": 0.012422015890699368,
+          "grossWins": 33.223074949173785,
+          "grossLosses": 157.41607583840823
+        },
+        {
+          "strategy": "pullback",
+          "count": 589,
+          "net": -93.00099160589161,
+          "fees": 58.90010719371207,
+          "profitFactor": 0.17514867170324752,
+          "drawdownAtCloses": 0.009322661073965729,
+          "grossWins": 19.747801316595012,
+          "grossLosses": 112.74879292292606
+        },
+        {
+          "strategy": "reversion",
+          "count": 721,
+          "net": -99.21752102910978,
+          "fees": 72.09836019700876,
+          "profitFactor": 0.20939951613512672,
+          "drawdownAtCloses": 0.010048212902847182,
+          "grossWins": 26.278887149389192,
+          "grossLosses": 125.49640817904887
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 234,
+            "net": -35.480946277386465,
+            "fees": 23.400409682950325,
+            "profitFactor": 0.18194898211045848,
+            "drawdownAtCloses": 0.003564848945425365,
+            "grossWins": 7.891588566412223,
+            "grossLosses": 43.37253484397818
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 228,
+            "net": -57.68869308781177,
+            "fees": 22.799666818554698,
+            "profitFactor": 0.07340686473642101,
+            "drawdownAtCloses": 0.00577575202653079,
+            "grossWins": 4.570232531590696,
+            "grossLosses": 62.25892561957033
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 280,
+            "net": -42.924633245178484,
+            "fees": 27.999404715834217,
+            "profitFactor": 0.20236209274567413,
+            "drawdownAtCloses": 0.004441117314468395,
+            "grossWins": 10.89005240958934,
+            "grossLosses": 53.81468565496506
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 271,
+            "net": -66.39608983399921,
+            "fees": 27.09976168116524,
+            "profitFactor": 0.10321950198698614,
+            "drawdownAtCloses": 0.006721284608164974,
+            "grossWins": 7.642194875731468,
+            "grossLosses": 74.03828470994746
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 188,
+            "net": -33.14571165719826,
+            "fees": 18.79969709701131,
+            "profitFactor": 0.1655765532471566,
+            "drawdownAtCloses": 0.003360489417879424,
+            "grossWins": 6.577179383563823,
+            "grossLosses": 39.72289104089543
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 186,
+            "net": -50.0295556455967,
+            "fees": 18.599802699044073,
+            "profitFactor": 0.07735749923323011,
+            "drawdownAtCloses": 0.005003176651558715,
+            "grossWins": 4.194648858347724,
+            "grossLosses": 54.2242045040909
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 235,
+            "net": -33.026339250011006,
+            "fees": 23.499702257811737,
+            "profitFactor": 0.21239007974551416,
+            "drawdownAtCloses": 0.0033026339250011006,
+            "grossWins": 8.906016349795864,
+            "grossLosses": 41.932355599974606
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 231,
+            "net": -53.624739985833,
+            "fees": 23.099635080337364,
+            "profitFactor": 0.09604002526265912,
+            "drawdownAtCloses": 0.005362473998583301,
+            "grossWins": 5.697289179706546,
+            "grossLosses": 59.32202916570538
+          }
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "symbol": "BTCUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1793692799999,
+      "testFrom": 1793692800000,
+      "testTo": 1794153599999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 911,
+          "net": -132.29455491692534,
+          "fees": 91.09534264078043,
+          "profitFactor": 0.10898253862261076,
+          "drawdownAtCloses": 0.013251481737151651,
+          "grossWins": 16.181272607809895,
+          "grossLosses": 148.47582752538986
+        },
+        {
+          "strategy": "breakout",
+          "count": 1096,
+          "net": -162.8482142659359,
+          "fees": 109.5998948555647,
+          "profitFactor": 0.11427046141000803,
+          "drawdownAtCloses": 0.016324552487894106,
+          "grossWins": 21.009506596875138,
+          "grossLosses": 183.85772086359216
+        },
+        {
+          "strategy": "pullback",
+          "count": 757,
+          "net": -111.8807945874396,
+          "fees": 75.69727590837728,
+          "profitFactor": 0.10398103898486385,
+          "drawdownAtCloses": 0.011195392125783564,
+          "grossWins": 12.983521297954228,
+          "grossLosses": 124.86431588593948
+        },
+        {
+          "strategy": "reversion",
+          "count": 932,
+          "net": -130.01597260746348,
+          "fees": 93.19809161753795,
+          "profitFactor": 0.11283013655108375,
+          "drawdownAtCloses": 0.013017004721069352,
+          "grossWins": 16.535412830831543,
+          "grossLosses": 146.55138543898818
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 228,
+            "net": -28.467362291574318,
+            "fees": 22.80132390420276,
+            "profitFactor": 0.16615024076308266,
+            "drawdownAtCloses": 0.0028514356162506888,
+            "grossWins": 5.672315721470134,
+            "grossLosses": 34.13967801321706
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 226,
+            "net": -50.416589413822294,
+            "fees": 22.601513866271148,
+            "profitFactor": 0.050301011361282406,
+            "drawdownAtCloses": 0.005042495318829787,
+            "grossWins": 2.6703255107652226,
+            "grossLosses": 53.08691492474881
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 275,
+            "net": -35.79493154449301,
+            "fees": 27.503241023777655,
+            "profitFactor": 0.20449433563443203,
+            "drawdownAtCloses": 0.003585098994851756,
+            "grossWins": 9.201519326891491,
+            "grossLosses": 44.99645087158185
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 271,
+            "net": -62.61285991395198,
+            "fees": 27.1036051209696,
+            "profitFactor": 0.0804522277431515,
+            "drawdownAtCloses": 0.006266550986705261,
+            "grossWins": 5.47806673828321,
+            "grossLosses": 68.0909266524261
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 193,
+            "net": -25.89548907501012,
+            "fees": 19.30305120901733,
+            "profitFactor": 0.21194244534911827,
+            "drawdownAtCloses": 0.002596965449732211,
+            "grossWins": 6.96440665495502,
+            "grossLosses": 32.85989573010272
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 190,
+            "net": -44.01191345262123,
+            "fees": 19.0029591985047,
+            "profitFactor": 0.09127684231078885,
+            "drawdownAtCloses": 0.004402368166459928,
+            "grossWins": 4.420783656751495,
+            "grossLosses": 48.43269710951605
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 233,
+            "net": -34.30540693054718,
+            "fees": 23.301363377227307,
+            "profitFactor": 0.10108768115111359,
+            "drawdownAtCloses": 0.003434987739225289,
+            "grossWins": 3.8578334781446535,
+            "grossLosses": 38.16324040886514
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 232,
+            "net": -58.93014981202214,
+            "fees": 23.200466495968655,
+            "profitFactor": 0.025022119735156906,
+            "drawdownAtCloses": 0.005897457582548304,
+            "grossWins": 1.5124007369387098,
+            "grossLosses": 60.4425505491342
+          }
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "symbol": "ETHUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1793692799999,
+      "testFrom": 1793692800000,
+      "testTo": 1794153599999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 940,
+          "net": -131.05511019186633,
+          "fees": 94.00069799209312,
+          "profitFactor": 0.20657117221532692,
+          "drawdownAtCloses": 0.013122265336873351,
+          "grossWins": 34.12052447461285,
+          "grossLosses": 165.17563466719398
+        },
+        {
+          "strategy": "breakout",
+          "count": 1094,
+          "net": -166.8498891614563,
+          "fees": 109.39835442487482,
+          "profitFactor": 0.20910360539126394,
+          "drawdownAtCloses": 0.016747307535713664,
+          "grossWins": 44.11312735876308,
+          "grossLosses": 210.96301652102488
+        },
+        {
+          "strategy": "pullback",
+          "count": 777,
+          "net": -126.3451481542852,
+          "fees": 77.69990346358254,
+          "profitFactor": 0.1715240308671409,
+          "drawdownAtCloses": 0.012657222094942631,
+          "grossWins": 26.157945310966745,
+          "grossLosses": 152.5030934658256
+        },
+        {
+          "strategy": "reversion",
+          "count": 955,
+          "net": -131.21283998116814,
+          "fees": 95.49834110361427,
+          "profitFactor": 0.21145060481657285,
+          "drawdownAtCloses": 0.01318164244387045,
+          "grossWins": 35.18490349918507,
+          "grossLosses": 166.3977434810694
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 236,
+            "net": -31.45460713121247,
+            "fees": 23.598589053009015,
+            "profitFactor": 0.23188429419571976,
+            "drawdownAtCloses": 0.0031667072461725528,
+            "grossWins": 9.495743048534145,
+            "grossLosses": 40.95035017990202
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 233,
+            "net": -51.940438966474176,
+            "fees": 23.29902061303062,
+            "profitFactor": 0.09284530600074006,
+            "drawdownAtCloses": 0.0051940438966474175,
+            "grossWins": 5.315990736277389,
+            "grossLosses": 57.25642970291912
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 274,
+            "net": -42.37865585063446,
+            "fees": 27.401379850472754,
+            "profitFactor": 0.22410902623878984,
+            "drawdownAtCloses": 0.004243126354051855,
+            "grossWins": 12.240687953874367,
+            "grossLosses": 54.61934380470612
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 270,
+            "net": -67.52328836656852,
+            "fees": 27.00272550571675,
+            "profitFactor": 0.11299428498880931,
+            "drawdownAtCloses": 0.006759054349102735,
+            "grossWins": 8.601687181913649,
+            "grossLosses": 76.12497554867964
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 189,
+            "net": -30.964810839122947,
+            "fees": 18.901083580127704,
+            "profitFactor": 0.16612907473751895,
+            "drawdownAtCloses": 0.003105792095230381,
+            "grossWins": 6.16900675908614,
+            "grossLosses": 37.13381759835275
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 184,
+            "net": -49.70170665169462,
+            "fees": 18.40047754607456,
+            "profitFactor": 0.05574413432288138,
+            "drawdownAtCloses": 0.004976093324427529,
+            "grossWins": 2.934139688599013,
+            "grossLosses": 52.63584634042172
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 248,
+            "net": -32.786763860875,
+            "fees": 24.801419445442434,
+            "profitFactor": 0.2544766017340292,
+            "drawdownAtCloses": 0.0032959852111648547,
+            "grossWins": 11.191418362762882,
+            "grossLosses": 43.97818222384074
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 239,
+            "net": -54.16037171351854,
+            "fees": 23.899920394152733,
+            "profitFactor": 0.11472979161485611,
+            "drawdownAtCloses": 0.005424683220348198,
+            "grossWins": 7.019109082898361,
+            "grossLosses": 61.179480796594355
+          }
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "symbol": "BTCUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1794153599999,
+      "testFrom": 1794153600000,
+      "testTo": 1794614399999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 1139,
+          "net": -160.36471563241867,
+          "fees": 113.89671471036837,
+          "profitFactor": 0.12017480993192856,
+          "drawdownAtCloses": 0.016045583833690962,
+          "grossWins": 21.904123044626623,
+          "grossLosses": 182.26883867787205
+        },
+        {
+          "strategy": "breakout",
+          "count": 1371,
+          "net": -198.6431458104289,
+          "fees": 137.1031358793423,
+          "profitFactor": 0.1320099419412214,
+          "drawdownAtCloses": 0.01986927654688643,
+          "grossWins": 30.211025923766627,
+          "grossLosses": 228.854171735174
+        },
+        {
+          "strategy": "pullback",
+          "count": 950,
+          "net": -137.7762836624497,
+          "fees": 95.00032711739473,
+          "profitFactor": 0.12647346750713034,
+          "drawdownAtCloses": 0.013786098575728033,
+          "grossWins": 19.94792795290924,
+          "grossLosses": 157.72421161604203
+        },
+        {
+          "strategy": "reversion",
+          "count": 1166,
+          "net": -164.12351087756724,
+          "fees": 116.59951473109038,
+          "profitFactor": 0.11104565060522405,
+          "drawdownAtCloses": 0.01642567545031293,
+          "grossWins": 20.501842482144784,
+          "grossLosses": 184.62535336057812
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 241,
+            "net": -34.98079674063956,
+            "fees": 24.097774085380816,
+            "profitFactor": 0.18017927724517652,
+            "drawdownAtCloses": 0.0035007235168670377,
+            "grossWins": 7.688040201083865,
+            "grossLosses": 42.668836941900196
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 240,
+            "net": -59.368806169841264,
+            "fees": 23.995191707998828,
+            "profitFactor": 0.0670271705998649,
+            "drawdownAtCloses": 0.005939527104953049,
+            "grossWins": 4.26520791824926,
+            "grossLosses": 63.63401408827865
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 276,
+            "net": -47.60721216074671,
+            "fees": 27.59761421118206,
+            "profitFactor": 0.19962690069106018,
+            "drawdownAtCloses": 0.004785527530288912,
+            "grossWins": 11.874062512144844,
+            "grossLosses": 59.48127467310119
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 264,
+            "net": -70.62073977849832,
+            "fees": 26.39868720838675,
+            "profitFactor": 0.1013423425400583,
+            "drawdownAtCloses": 0.007071432003700102,
+            "grossWins": 7.963957288600491,
+            "grossLosses": 78.58469706729466
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 192,
+            "net": -21.589228574079243,
+            "fees": 19.19967412429365,
+            "profitFactor": 0.3069342820237091,
+            "drawdownAtCloses": 0.002185888331715614,
+            "grossWins": 9.561105390153013,
+            "grossLosses": 31.150333964371132
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 195,
+            "net": -40.60984767350055,
+            "fees": 19.500066427887138,
+            "profitFactor": 0.12917291089063243,
+            "drawdownAtCloses": 0.004087923289655555,
+            "grossWins": 6.023804611080034,
+            "grossLosses": 46.633652284728974
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 234,
+            "net": -28.844552729598945,
+            "fees": 23.398432710593493,
+            "profitFactor": 0.2617729215528481,
+            "drawdownAtCloses": 0.0028988314984084353,
+            "grossWins": 10.228184605259623,
+            "grossLosses": 39.072737335036784
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 231,
+            "net": -50.353914083774725,
+            "fees": 23.097243476831867,
+            "profitFactor": 0.10461443087864733,
+            "drawdownAtCloses": 0.005038033786050619,
+            "grossWins": 5.883215282969923,
+            "grossLosses": 56.23712936692691
+          }
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "symbol": "ETHUSDT",
+      "trainFrom": 1791849600000,
+      "trainTo": 1794153599999,
+      "testFrom": 1794153600000,
+      "testTo": 1794614399999,
+      "training": [
+        {
+          "strategy": "cross",
+          "count": 1175,
+          "net": -162.60922085678249,
+          "fees": 117.49938674701806,
+          "profitFactor": 0.2111173126557791,
+          "drawdownAtCloses": 0.01626092208567825,
+          "grossWins": 43.516763989444776,
+          "grossLosses": 206.1259848470961
+        },
+        {
+          "strategy": "breakout",
+          "count": 1368,
+          "net": -209.22854501209076,
+          "fees": 136.7997342753475,
+          "profitFactor": 0.21218960191302152,
+          "drawdownAtCloses": 0.020928115270197487,
+          "grossWins": 56.35381531263747,
+          "grossLosses": 265.58236032573086
+        },
+        {
+          "strategy": "pullback",
+          "count": 966,
+          "net": -157.3108442261946,
+          "fees": 96.60098660087255,
+          "profitFactor": 0.17046681991299997,
+          "drawdownAtCloses": 0.015759428328460466,
+          "grossWins": 32.32695207005289,
+          "grossLosses": 189.6377962969649
+        },
+        {
+          "strategy": "reversion",
+          "count": 1204,
+          "net": -163.98225312196155,
+          "fees": 120.3997019030196,
+          "profitFactor": 0.22046318703809553,
+          "drawdownAtCloses": 0.016467037507128288,
+          "grossWins": 46.37632186194795,
+          "grossLosses": 210.3585749848306
+        }
+      ],
+      "selected": "cash",
+      "trainingNet": 0,
+      "testNet": 0,
+      "stressNet": 0,
+      "testCount": 0,
+      "checks": [
+        {
+          "strategy": "cross",
+          "base": {
+            "strategy": "cross",
+            "count": 244,
+            "net": -44.503343292179125,
+            "fees": 24.397653117644484,
+            "profitFactor": 0.2254621897260434,
+            "drawdownAtCloses": 0.004450958584857653,
+            "grossWins": 12.954591881413863,
+            "grossLosses": 57.45793517376392
+          },
+          "stress": {
+            "strategy": "cross",
+            "count": 242,
+            "net": -64.88266328330428,
+            "fees": 24.19651262455685,
+            "profitFactor": 0.11419466552379659,
+            "drawdownAtCloses": 0.006488891208538371,
+            "grossWins": 8.364426972356751,
+            "grossLosses": 73.24709025583792
+          }
+        },
+        {
+          "strategy": "breakout",
+          "base": {
+            "strategy": "breakout",
+            "count": 262,
+            "net": -40.28053805078889,
+            "fees": 26.19388950086851,
+            "profitFactor": 0.3614475214148929,
+            "drawdownAtCloses": 0.004357883116081516,
+            "grossWins": 22.80047627729881,
+            "grossLosses": 63.08101432829289
+          },
+          "stress": {
+            "strategy": "breakout",
+            "count": 261,
+            "net": -63.5745895505479,
+            "fees": 26.09412658666127,
+            "profitFactor": 0.21779159597017722,
+            "drawdownAtCloses": 0.006537505685120378,
+            "grossWins": 17.701179442806087,
+            "grossLosses": 81.27576899353801
+          }
+        },
+        {
+          "strategy": "pullback",
+          "base": {
+            "strategy": "pullback",
+            "count": 198,
+            "net": -26.050694010482403,
+            "fees": 19.80184422147305,
+            "profitFactor": 0.32982027789874346,
+            "drawdownAtCloses": 0.0026461474758270923,
+            "grossWins": 12.820511953279432,
+            "grossLosses": 38.87120596392013
+          },
+          "stress": {
+            "strategy": "pullback",
+            "count": 201,
+            "net": -44.593971041855184,
+            "fees": 20.10195359878766,
+            "profitFactor": 0.1897302244101825,
+            "drawdownAtCloses": 0.004490434120013378,
+            "grossWins": 10.44198412434379,
+            "grossLosses": 55.03595516636825
+          }
+        },
+        {
+          "strategy": "reversion",
+          "base": {
+            "strategy": "reversion",
+            "count": 246,
+            "net": -31.534404804557198,
+            "fees": 24.59668763103727,
+            "profitFactor": 0.3182069656143706,
+            "drawdownAtCloses": 0.003154063237480659,
+            "grossWins": 14.717761489614931,
+            "grossLosses": 46.25216629434544
+          },
+          "stress": {
+            "strategy": "reversion",
+            "count": 242,
+            "net": -55.963003789514914,
+            "fees": 24.194680445247982,
+            "profitFactor": 0.13858428175711887,
+            "drawdownAtCloses": 0.005596923759045058,
+            "grossWins": 9.003309924488688,
+            "grossLosses": 64.96631371419004
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "strategy": "cross",
+      "name": "Durchschnitts-Kreuzung 9/21",
+      "count": 698,
+      "net": -100.8179499058042,
+      "fees": 69.79654719910232,
+      "stressNet": -169.61481956688294,
+      "stressCount": 694,
+      "meanNet": -0.14443832364728396,
+      "profitFactor": 0.14155437732301623,
+      "drawdownAtCloses": 0.003750705100709638,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "strategy": "breakout",
+      "name": "Ausbruch aus 20-Minuten-Spanne",
+      "count": 816,
+      "net": -122.32504587717085,
+      "fees": 81.60022684939825,
+      "stressNet": -197.03160653219857,
+      "stressCount": 799,
+      "meanNet": -0.14990814445731723,
+      "profitFactor": 0.17931392495383458,
+      "drawdownAtCloses": 0.004785527530288912,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "strategy": "pullback",
+      "name": "Rücksetzer im 20-Minuten-Trend",
+      "count": 578,
+      "net": -77.56672299519414,
+      "fees": 57.8026607692876,
+      "stressNet": -133.74661343361367,
+      "stressCount": 577,
+      "meanNet": -0.1341984826906473,
+      "profitFactor": 0.20367287069998102,
+      "drawdownAtCloses": 0.003010559398430182,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "strategy": "reversion",
+      "name": "Rückkehr ins Bollinger-Band 20/2",
+      "count": 702,
+      "net": -94.43209899848262,
+      "fees": 70.1984625751552,
+      "stressNet": -162.2016848626863,
+      "stressCount": 691,
+      "meanNet": -0.13451865954199801,
+      "profitFactor": 0.1701712286948467,
+      "drawdownAtCloses": 0.003434987739225289,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "strategy": "cross",
+      "name": "Durchschnitts-Kreuzung 9/21",
+      "count": 714,
+      "net": -111.43889670077806,
+      "fees": 71.39665185360383,
+      "stressNet": -174.51179533759023,
+      "stressCount": 703,
+      "meanNet": -0.1560768861355435,
+      "profitFactor": 0.21400583981714336,
+      "drawdownAtCloses": 0.004450958584857653,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "strategy": "breakout",
+      "name": "Ausbruch aus 20-Minuten-Spanne",
+      "count": 816,
+      "net": -125.58382714660183,
+      "fees": 81.59467406717548,
+      "stressNet": -197.49396775111563,
+      "stressCount": 802,
+      "meanNet": -0.15390174895416892,
+      "profitFactor": 0.2677970143397165,
+      "drawdownAtCloses": 0.004441117314468395,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "strategy": "pullback",
+      "name": "Rücksetzer im 20-Minuten-Trend",
+      "count": 575,
+      "net": -90.16121650680361,
+      "fees": 57.50262489861207,
+      "stressNet": -144.3252333391465,
+      "stressCount": 571,
+      "meanNet": -0.1568021156640063,
+      "profitFactor": 0.220920753507032,
+      "drawdownAtCloses": 0.003360489417879424,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "strategy": "reversion",
+      "name": "Rückkehr ins Bollinger-Band 20/2",
+      "count": 729,
+      "net": -97.3475079154432,
+      "fees": 72.89780933429144,
+      "stressNet": -163.74811548886646,
+      "stressCount": 712,
+      "meanNet": -0.13353567615287135,
+      "profitFactor": 0.26342678469295666,
+      "drawdownAtCloses": 0.0033026339250011006,
+      "checks": {
+        "positiveNet": false,
+        "positiveStress": false,
+        "allTestWindowsPositive": false,
+        "enoughTrades": true,
+        "enoughMinutes": true
+      },
+      "status": "voraussetzungen-fehlen"
+    }
+  ],
+  "inputSha256": "396b9feb547424ae7a6446cd6d913b5b9eeccbc928ad5c802c55c79d2a0d5bf3",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "fetchedAt": "2026-11-14T17:17:02.237248+00:00",
+  "codeSha256": {
+    "daytrading_kern.js": "e878f7e824d454876288df375987cba72c5d243951a09095721fbba0b2c0823b",
+    "daytrading_vergleich.js": "f55f3f835fb6fbe1cd7804694c5386e9e6f87cb4885f53641af0cb25386e5a24",
+    "daytrading_quality.js": "d55eca30824e6aac07deee60dac17f5e069aa8e00abd55729ad164b1745a8982"
+  }
+}
