@@ -394,3 +394,18 @@ Der aktuell gelesene Hauptzweig `b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d` enth�
 | Google Merchant Center | Händler 5797470070 und die im Inhaber-Screenshot sichtbare Angebots-ID `shopify_ZZ_15448960434561_55878375735681` abgeglichen. Die begrenzte native HYPD-Liste mit zehn Einträgen enthielt das Angebot nicht. Windsor sperrt die gefilterte Abfrage bei neun verbundenen Konten im Ein-Konto-Gratisplan. Für die ergänzende URL-Prüfung in HYPD ist keine Search-Console-Property ausgewählt. | Googles verwendetes Bild, der Ausspielstatus für kostenlose Einträge in CH und der letzte Google-Crawl sind offen. Die bekannte Kapazitätsmeldung betrifft Shopping-Anzeigen. Der Shop liefert als strukturiertes Hauptbild die Massgrafik; das einzige Foto aller 15 Kästchen ist mit «15PCS» beschriftet. Für ein neues Google-Hauptbild fehlt ein unbeschriftetes Original mit geklärten Nutzungsrechten. [Shop-Hauptbild](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bc727070-a7bd-4c44-9cd1-9cf6e52f7825.png?v=1783197934) · [Setfoto](https://luxestyle.ch/cdn/shop/files/6656cba0-522f-4ebf-bb5d-596199b0c6c8.png?v=1783197934) · [Google-Bildvorgaben](https://support.google.com/merchants/answer/6324350?hl=de) |
 
 Der aktive Social-Sperrtag `rueckhol-0907` wurde respektiert. Für diesen Schritt gab es keine Feedänderung, bezahlte Aktion oder zusätzliche Bestellabfrage.
+
+## Übernahme des französischen Notizbuchtexts prüfen
+
+Der auf dem Arbeitszweig getestete R340-Patch ist jetzt als einzelner Git-Commit gegen den aktuellen Hauptzweig prüfbar. Alle Patch-Kontexte wurden mit den Quelldateien abgeglichen. Der GitHub-Vergleich bestätigt einen Commit, fünf Dateien, 228 hinzugefügte und 18 entfernte Zeilen. Die fünf Dateien wurden aus dem neuen Commit zurückgelesen und stimmten jeweils vollständig mit der aus dem getesteten Patch erzeugten Fassung überein. [Änderungen einzeln ansehen](https://github.com/allengchour-glitch/aban-news-landing/compare/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d...24a6060a8e7df132306ecd34f626e306f61dd31e)
+
+| Git-Stand | Geprüfter Wert |
+|---|---|
+| Basis im Hauptzweig | `b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d` |
+| Isolierter Commit zur fachlichen Prüfung | [`24a6060a8e7df132306ecd34f626e306f61dd31e`](https://github.com/allengchour-glitch/aban-news-landing/commit/24a6060a8e7df132306ecd34f626e306f61dd31e) |
+| Vollständiger Zielbaum | `4fa2a1adadbc90ffe1625757679af77be978ce3f` |
+| Dauerhafte Quelle auf dem Arbeitszweig | [Getesteter Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch) |
+
+Der Einzelcommit hat keinen eigenen Branch. Falls seine Direktadresse später entfällt, lässt sich sein Dateistand aus der angegebenen Basis und dem dauerhaft versionierten Patch erneut bilden. Der dabei erzeugte Git-Baum muss mit dem Zielbaum in der Tabelle übereinstimmen.
+
+Der bestehende Sammel-PR weist einen Mergekonflikt auf. Bei einem zusätzlichen PR gegen `main` kann der Cloudflare-Workflow mit aktivierter Repository-Variable und vorhandenem Token eine Vorschau der Hauptsite veröffentlichen. Der aktuelle Wert der Variable war über den verbundenen Lesezugang nicht sichtbar. Es wurde kein PR eröffnet und kein Rollout ausgelöst. Der Hauptzweig wurde anschliessend auf der ursprünglichen SHA bestätigt. Die Übernahme in den operativen Runner und die französische Langbeschreibung für Variante 55893188411777 zu CHF 28.90 stehen aus. [Sammel-PR](https://github.com/allengchour-glitch/aban-news-landing/pull/1608) · [Cloudflare-Workflow](https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/.github/workflows/cloudflare-pages.yml#L53)
