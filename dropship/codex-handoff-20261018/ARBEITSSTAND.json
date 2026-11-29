@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 342,
-  "updatedAt": "2026-11-29T00:15:25Z",
+  "revision": 343,
+  "updatedAt": "2026-11-29T00:34:36Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51291,6 +51291,14 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/ebf1d670d00dc829d22a088f9234b1370fc352cb/automation/translate_content.mjs"
       ]
+    },
+    {
+      "revision": 343,
+      "at": "2026-11-29T00:34:36Z",
+      "summary": "Französische Kaufhilfe zum Baumwollbeutel veröffentlicht, beide Farbvarianten und den Weg aus Shop bis zum Editor geprüft. Shopify-Kategorisierungsfehler belegt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch"
+      ]
     }
   ],
   "salesGoal": {
@@ -84813,6 +84821,76 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/ebf1d670d00dc829d22a088f9234b1370fc352cb/automation/translate_content.mjs"
+    ]
+  },
+  "addendum343": {
+    "localDate": "2026-11-29",
+    "appliesTo": "R342",
+    "collectionId": "689870963073",
+    "productId": "15422819991937",
+    "locale": "fr",
+    "sourceLanguageDigestUnchanged": true,
+    "forms": [
+      {
+        "id": "55777965539713",
+        "url": "https://luxestyle.ch/fr/products/bio-jutebeutel-selbst-gestalten?variant=55777965539713#lspod-start",
+        "currency": "CHF",
+        "price": "32.90",
+        "viewport": 390,
+        "editor": "6.4.0"
+      },
+      {
+        "id": "67668293124487",
+        "url": "https://luxestyle.ch/fr/products/bio-jutebeutel-selbst-gestalten?variant=67668293124487#lspod-start",
+        "currency": "CHF",
+        "price": "32.90",
+        "viewport": 390,
+        "editor": "6.4.0"
+      }
+    ],
+    "printVerification": [
+      {
+        "id": "55777965539713",
+        "model": "367",
+        "printSha256": "773933442b26b7fc26d5de5e1711fd97a20eb7a5bab8320caf11d1074eb275d2",
+        "productPreviewSha256": "a753397ba2f808756628d4b846a1d130f734efcc7c3372d65cda208a362dc229"
+      },
+      {
+        "id": "67668293124487",
+        "model": "367",
+        "printSha256": "773933442b26b7fc26d5de5e1711fd97a20eb7a5bab8320caf11d1074eb275d2",
+        "productPreviewSha256": "4a1144dd90256f29fd68fd807fbfba647ded0e625fd7c077c58cf006b3c4f188"
+      }
+    ],
+    "classification": {
+      "productType": "T-SHIRT",
+      "shopifyCategory": "aa-1",
+      "frProductGroupCategory": "Vêtements",
+      "googleMetafield": "Luggage & Bags > Shopping Totes",
+      "relevantConditionsInSevenAssignedCollections": false,
+      "proposedNativeCategory": "lb-11",
+      "state": "Freigabe offen"
+    },
+    "nativeNotebookTest": {
+      "pid": 76359,
+      "started": true,
+      "exitCode": null
+    },
+    "shopChannel": {
+      "publicationId": "301971014017",
+      "published": true,
+      "via": "Read more > More details at LuxeStyle",
+      "landingStatus": 200,
+      "landingEditor": "6.4.0",
+      "variant": "55777965539713"
+    },
+    "merchant": {
+      "account": "5797470070",
+      "freeListingsCH": null,
+      "reason": "Vollständiger belegter Angebotsschlüssel fehlt"
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch"
     ]
   }
 }

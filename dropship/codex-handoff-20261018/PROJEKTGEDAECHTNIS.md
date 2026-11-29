@@ -1,3 +1,11 @@
+# R343 · Französische Druckvorschau beim Baumwollbeutel · 29.11.2026
+
+Die öffentliche Kaufhilfe zum gestaltbaren Beutel erklärt die deutsche Schaltfläche für die Druckvorschau auf Französisch. Beide direkten Farblinks öffneten auf dem Handyformat den richtigen Editor und die gewählte Variante für CHF 32.90. Ein privates Motiv ergab auf beiden Farben die gleiche Druckdatei und zwei farblich passende Produktvorschauen.
+
+Shopify führt den Beutel als «T-SHIRT» unter «Bekleidung». Das separate Google-Kategoriefeld passt bereits zum Beutel. Die native Kategorie und der freie Typ sind dem Inhaber für genau dieses Produkt zur Korrektur vorgeschlagen. Bei Freigabe die Felder, die beiden öffentlichen Sprachansichten und die bestehende Zuordnung der Kollektionen erneut prüfen. Der native Notizbuch-Test wurde gestartet, sein Abschluss bleibt offen. Der Weg aus der öffentlichen Shop-Produktseite führt über «Read more» und «More details at LuxeStyle» zum deutschen Editor. Die Zulassung für Schweizer Gratis-Einträge bleibt unbekannt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch)
+
+[LUXESTYLE_R343_20261129_DRUCKVORSCHAU_BEUTEL]
+
 # R342 · Gestaltbarer Baumwollbeutel auf Französisch · 29.11.2026
 
 Der Produkttitel, beide Suchtexte und die Farbauswahl sind für Produkt 15422819991937 auf Französisch veröffentlicht. In der mobilen Ansicht änderten sich URL und Bestellformular beim Wechsel von Beige zu Schwarz und zurück passend zur Auswahl. Beide Farben kosten CHF 32.90.

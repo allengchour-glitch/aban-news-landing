@@ -4219,3 +4219,17 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel)
 
 [LUXESTYLE_R342_20261129_BAUMWOLLBEUTEL_FR]
+
+### Ergänzung R343 · Druckvorschau für den Baumwollbeutel
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Kaufhilfe | Die französische Erklärung zur Druckvorschau mit zwei Farbvarianten im Gestaltungskatalog veröffentlicht. Beide Links auf dem Handyformat geöffnet. | Beide öffneten den Editor und die richtige Bestellvariante für CHF 32.90. |
+| Editorprüfung | Ein privates Motiv auf Beige und Schwarz in der Vorschau kontrolliert. | Die Druckdatei blieb bytegleich, das Produktbild wechselte passend zur Farbe. |
+| Kategorisierung | Shopify, strukturierte Daten, getrenntes Google-Kategoriefeld und Regeln aller sieben bestehenden Kollektionen verglichen. | Der Beutel erscheint als «T-SHIRT» und auf Französisch für Suchmaschinen als «Vêtements». Die Änderung von Produkttyp und Shopify-Kategorie liegt für genau diesen Beutel zur Freigabe vor. |
+| Notizbuch | Den Start des nativen Tests nach erfolgreichem Rücklesen der Prüfdateien erfasst. | Start belegt, Ergebnis nach Verbindungsabbruch offen. |
+| Shop und Merchant | Auf der Shop-Produktseite «Read more» geöffnet, den Händlerlink verfolgt und das Merchant-Konto geprüft. | Das Ziel lud den Editor für Beige. Die Schweizer Gratis-Einträge des Beutels sind mangels belegtem Angebotsschlüssel offen. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch)
+
+[LUXESTYLE_R343_20261129_DRUCKVORSCHAU_BEUTEL]
