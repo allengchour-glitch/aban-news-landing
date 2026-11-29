@@ -10,3 +10,7 @@ Mini-Projektor YG300 · Thermo-Strumpfhose · Dreifach-LED-Makeup-Spiegel · Sma
 - Gemessen: Startseite zeigt 18 Karten, die ersten 6 = Hero-Produkte (3 von 3 Abrufen), Handy-Screenshot geprüft.
 - Wechseln: Handles in `home_hero_products` ändern (Theme-Editor oder per API). Rückweg: Einstellung leeren oder die Sicherungen zurückspielen.
 - Ehrlich dabei: alle 6 sind Direktversand aus Asien (10–20 Werktage); die Produktseiten zeigen «Lieferung vor Weihnachten nicht garantiert».
+
+## Ausbau auf 9 Hero-Produkte (29.11. ~21:30 UTC)
+Betreiber: «hm die sind gut aber das sind nur 1 bestellung» → Beleg gewechselt auf Bewertungen (Shop hat nur 26 Bestellungen in 90 T; mehr als 1 nur Rizinusöl-Wickel 5 und LED Wasserwellen 2, beide vom Betreiber gestrichen). Bulk-Export aller aktiven Produkte mit `reviews.rating_count` (2'099 mit Bewertungen). Vorschlag 1 NIBOSI Herrenuhr (8 Bew., 4,88), 2 Winter-Hausschuhe (8, 5,0), 3 Wireless Gamepad (8, 5,0), 4 Liebespaar-Statue (12, 5,0) → Betreiber «3 nein» → 1, 2, 4 dabei.
+Reihenfolge (home_hero_products, Limit im Schema 6 → 10): Mini-Projektor · Thermo-Strumpfhose · NIBOSI Herrenuhr · Dreifach-LED-Makeup-Spiegel · Winter-Hausschuhe · Smartwatch Damen · Magnetisches Handy-Ladegerät · Kurze Kapuzenjacke · Liebespaar-Statue. Startseite: 21 Karten (9 Hero + 12 wechselnde). Sicherungen `*.vor-hero9-2911`. Reserve: Winter-Fleece-Ski-Handschuhe (608600), Augenbrauen-Epilierer (5121f6), Bondi-Blue-Katzenpullover, wasserdichte Digitaluhr.
