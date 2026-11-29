@@ -1,3 +1,9 @@
+# R375 · Französisches Katalogmenü in der Vorschau · 29.11.2026
+
+Im unveröffentlichten Theme den Kataloglink mit «Catalogue à personnaliser» vom Gestaltungsleitfaden unterschieden und am Handy bis zum französischen Katalog getestet. Auf der öffentlichen Geschenkeauswahl die richtige helle Tassenvariante bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/011b296a0b2e806c720116ee483eab5d64cbc8e8/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#katalog-und-ratgeber-im-französischen-mobilmenü)
+
+[LUXESTYLE_R375_20261129_KATALOG_MOBILMENUE_FR]
+
 # R374 · Französische Hilfe zur Notizbuch-Vorschau · 29.11.2026
 
 Die französische Notizbuchhilfe im Gestaltungsratgeber nennt jetzt die sichtbaren Editor-Schaltflächen. Die Rückseitenvorschau funktionierte vom öffentlichen Ratgeber aus. Den separaten französischen Produkttext mit dem Originaleditor und zwei verschiedenen Druckdateien privat geprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1260f373dbf117b968486fd43f2dfee481d998bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-hilfe-zur-druckvorschau-des-notizbuchs)

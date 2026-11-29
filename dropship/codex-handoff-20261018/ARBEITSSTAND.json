@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 374,
-  "updatedAt": "2026-11-29T05:47:57Z",
+  "revision": 375,
+  "updatedAt": "2026-11-29T05:53:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51549,6 +51549,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/1260f373dbf117b968486fd43f2dfee481d998bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-hilfe-zur-druckvorschau-des-notizbuchs"
       ]
+    },
+    {
+      "revision": 375,
+      "at": "2026-11-29T05:53:37Z",
+      "summary": "Im unveröffentlichten Theme den Kataloglink mit «Catalogue à personnaliser» vom Gestaltungsleitfaden unterschieden und am Handy bis zum französischen Katalog getestet. Auf der öffentlichen Geschenkeauswahl die richtige helle Tassenvariante bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/011b296a0b2e806c720116ee483eab5d64cbc8e8/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#katalog-und-ratgeber-im-französischen-mobilmenü"
+      ]
     }
   ],
   "salesGoal": {
@@ -86242,5 +86250,17 @@
     "privateDraftRevision": "1260f373dbf117b968486fd43f2dfee481d998bd",
     "editorStatus": "Eigene französische Langbeschreibung ausstehend. Privater Mobiltest mit originalem Editor und einer Druckdatei je gestalteter Seite erfolgreich.",
     "next": "Bei einem dauerhaften Editor-Rollout die beiden französischen Textfragmente gegen die dann aktuelle deutsche Quelle und Richtlinien prüfen."
+  },
+  "addendum375": {
+    "previewTheme": "213482963335",
+    "mainTheme": "214565814663",
+    "preview": {
+      "key": "luxe_studio.navigation_title",
+      "value": "Catalogue à personnaliser",
+      "outdated": false
+    },
+    "public": "Französischer Kataloglink zeigt «Selbst gestalten». Ziel geprüft. Der Leitfaden hat einen eigenen Link.",
+    "tested": "https://luxestyle.ch/fr/collections/selbst-gestalten-1?view=luxe-gestalten",
+    "next": "Nach Freigabe für den globalen Menütext nur diesen französischen Schlüssel im aktiven Theme übernehmen und im geöffneten Menü prüfen."
   }
 }
