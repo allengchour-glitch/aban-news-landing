@@ -339,3 +339,4 @@ gid://shopify/Product/15413245870465	draft-getarnte-sku	2026-08-20	14:193;5:3613
 gid://shopify/Product/15413245903233	draft-getarnte-sku	2026-08-20	14:350850#6;5:4183|14:1254#4;5:4183	Herren T-Shirt Retro-Washed · Denim-Look, Baumwolle (Trend 2026)
 gid://shopify/Product/15413245936001	draft-getarnte-sku	2026-08-20	14:691;5:100014065|14:691;5:4182	Herren Jogging-Set 2-tlg · sportlich-lässig, urbaner Streetwear-Look
 gid://shopify/Product/15413245968769	draft-getarnte-sku	2026-08-20	14:691#Light Grey;5:200000899|14:691#Light Grey;5:200000900	Herren Business-Anzughose · elegant, Stretch-Komfort (Frühling–Winter)
+gid://shopify/Product/16742376538503	draft-ohne-quelle	Digitale LuxeStyle Geschenkkarte per E-Mail

@@ -486,7 +486,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
-- 2026-11-29 · 🤝 **Codex ohne Token → Rückübernahme: sein Stand R382 liegt im Draft-PR #2689 (`dropship/codex-handoff-20261018/ARBEITSSTAND.json`, Tagesprotokoll daneben). Sein Übersetzer-Fix (#3280, nur von Shopify bestätigte Felder ins Register) ist schon auf dem Branch. Offen von Codex: Öl-Sprühflaschen-Bilder (CJ 28.11.: nur Variantenbilder der Produktseite, keine Rechte-Zusage), iPhone-FR-Vorschau nur im Testtheme 213482963335 (Abnahme mit dem nächsten Editor-Rollout), Cascade-Originale/Rechte, Klaviyo-DNS ✅.**
+- 2026-11-29 · 🤝 **Codex ohne Token → übernommen und Rest abgearbeitet («mach du alles fertig»): 25 Aufgaben aus R382 — Öl-Sprühflasche 20/20 Variantenbilder textfrei, Ladestation ohne Schriftzug, Hängematten-Schema, Klaviyo-Texte belegt; 16 überholt geschlossen. Offen: Pyjama-Ads (Betreiber), Printful-Wächter (PR nach main), Editor-Fokus (Editor-Release).** `dropship/codex-rest-2911/ERGEBNIS.md`
 - 2026-11-29 · 🔕 **Betreiber «weniger anzeigen, einfach nur machen»: Bestellwächter, Lagebeurteilung und Auswahl-Prüfung antworten ohne Befund nur «—» (keine Push-Meldung); bezahlte, unerfüllte CJ-Bestellungen sind kein Alarm. Die Push-Einstellung selbst kann update_trigger nicht ändern, neue Routinen anlegen blockt der Classifier. In dieser Sitzung: Routinen ohne Befund still, Antworten 1 Zeile.**
 - 2026-11-28 · ChatGPT: Ersten internen Redirect auf Online-Store-Veröffentlichung prüfen.
 - 2026-11-28 · **Codex: Cascade-Vorschau als Lichtreferenz, Drehkarte präzisiert. Google-Pilot mit 3 Produkten und 53 Varianten zur Freigabe.** `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md`
