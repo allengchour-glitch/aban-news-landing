@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 364,
-  "updatedAt": "2026-11-29T04:26:32Z",
+  "revision": 365,
+  "updatedAt": "2026-11-29T04:30:54Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51469,6 +51469,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie"
       ]
+    },
+    {
+      "revision": 365,
+      "at": "2026-11-29T04:30:54Z",
+      "summary": "Für die beiden getragenen Variantenfotos die nummerierten deutschen Bildbeschreibungen ersetzt und französische Alternativtexte registriert. Auf beiden Produktvarianten in DE und FR alle 16 geprüften Bildvorkommen bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch"
+      ]
     }
   ],
   "salesGoal": {
@@ -85880,6 +85888,29 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie"
+    ]
+  },
+  "addendum365": {
+    "localDate": "2026-11-29",
+    "product": "15422815699329",
+    "variants": [
+      "55777955873153",
+      "67814157877639"
+    ],
+    "photos": [
+      "77950658937223",
+      "77950658969991"
+    ],
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "newOrReplacedAlts": 4,
+    "publicPages": 4,
+    "publicGalleryOccurrences": 16,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch"
     ]
   }
 }

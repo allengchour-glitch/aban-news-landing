@@ -4409,3 +4409,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Französischer Gestaltungseditor | Im unveröffentlichten Theme beide Sweatshirtmodelle für die französische Vorschau freigeschaltet und mobil bis zum Druckdialog geprüft. | Rundhals 5XL und Bio-Hoodie S zeigen die richtige Ausführung, Druckfläche und französische Bestätigung. In der regulären französischen Shopansicht ist der Editor weiterhin deutsch. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie) |
 
 [LUXESTYLE_R364_20261129_FR_DRUCKVORSCHAU]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktfotos · organischer Kaufweg | Rundhals-Sweatshirt und Bio-Hoodie auf den Originalfotos mit den Varianten abgeglichen. Vier Bildtexte in DE und FR gespeichert. | Auf vier öffentlichen Produktseiten alle 16 geprüften Bildvorkommen und die korrekte Modellwahl bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch) |
+
+[LUXESTYLE_R365_20261129_VARIANTENFOTOS]

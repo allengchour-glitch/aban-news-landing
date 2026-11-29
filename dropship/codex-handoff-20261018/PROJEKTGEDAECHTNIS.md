@@ -1,3 +1,9 @@
+# R365 · Variantenfotos für Rundhals-Sweatshirt und Bio-Hoodie · 29.11.2026
+
+Für die beiden getragenen Variantenfotos die nummerierten deutschen Bildbeschreibungen ersetzt und französische Alternativtexte registriert. Auf beiden Produktvarianten in DE und FR alle 16 geprüften Bildvorkommen bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch)
+
+[LUXESTYLE_R365_20261129_VARIANTENFOTOS]
+
 # R364 · Französische Druckvorschau für zwei Sweatshirtmodelle · 29.11.2026
 
 Im unveröffentlichten Theme die vorhandene französische Editorvorschau auf das Rundhals-Sweatshirt und den Bio-Hoodie erweitert. Beide Modelle mobil bis zur Druckbestätigung geprüft. Im isolierten Vergleich waren PNG und JPEG für jedes Modell in DE und FR bytegleich. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie)
