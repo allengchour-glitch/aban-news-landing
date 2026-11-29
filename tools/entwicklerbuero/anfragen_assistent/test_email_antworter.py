@@ -115,6 +115,92 @@ class EmailTest(unittest.TestCase):
                 self.assertEqual((report['entwuerfe'], report['versendet']), (0, 0))
                 self.assertEqual(report['ergebnisse'][0]['grund'], 'Absender unklar; manuell prüfen')
 
+    def auto_submitted_faq_lauf(self, root, werte, text='Wie nehme ich Kontakt auf?', headers=None):
+        m = EmailMessage(policy=policy.SMTP)
+        for key, value in {'From': 'Kunde <kunde@example.invalid>', 'To': 'buero@example.invalid',
+                           'Reply-To': 'Antwort <antwort@example.invalid>', 'Subject': 'Anfrage',
+                           'Message-ID': '<original@example.invalid>', 'References': '<vorher@example.invalid>',
+                           'Cc': 'kopie@example.invalid', 'Bcc': 'blind@example.invalid', **(headers or {})}.items():
+            m[key] = value
+        m.set_content(text)
+        kopf, _, body = m.as_bytes().partition(b'\r\n\r\n')
+        felder = b''.join(b'\r\n' + (b'aUtO-sUbMiTtEd' if n % 2 == 0 else b'Auto-Submitted')
+                          + b': ' + value.encode('utf-8') for n, value in enumerate(werte))
+        quelle, wissen, out = root / 'eingang.eml', root / 'wissen.json', root / 'out'
+        quelle.write_bytes(kopf + felder + b'\r\n\r\n' + body)
+        wissen.write_text(json.dumps({'faq': [
+            {'stichwoerter': ['Kontakt'], 'antwort': 'Bitte im Demobüro anrufen.'},
+            {'stichwoerter': ['Zeiten'], 'antwort': 'Montags 09–12 Uhr.'}]}, ensure_ascii=False), encoding='utf-8')
+        vorher, wissen_vorher = quelle.read_bytes(), wissen.read_bytes()
+        bericht = verarbeiten(quelle, out, 'Erfundener Demobetrieb', 'buero@example.invalid', wissen)
+        self.assertEqual(quelle.read_bytes(), vorher)
+        self.assertEqual(wissen.read_bytes(), wissen_vorher)
+        self.assertEqual(bericht['versendet'], 0)
+        self.assertEqual(bericht['ergebnisse'][0]['quelldatei'], quelle.name)
+        return bericht, out
+
+    def test_manuelles_auto_submitted_mit_cfws_parametern_und_faltung(self):
+        faelle = [[], ['no'], ['NO'], ['no; x-demo=manuell'], ['(vorher) no (danach)'],
+                  [r'no (aussen (innen) \) weiter); x-demo="halb; (Text) \"Zitat\""; x-zwei=token'],
+                  ['no;\r\n\tx-demo="halb; halb"\r\n\t(manuell)'], ['\r\n\tno']]
+        for werte in faelle:
+            with self.subTest(werte=werte), tempfile.TemporaryDirectory() as tmp:
+                bericht, out = self.auto_submitted_faq_lauf(Path(tmp), werte)
+                self.assertEqual((bericht['gelesen'], bericht['entwuerfe'], bericht['manuell_pruefen']), (1, 1, 0))
+                self.assertEqual(bericht['ergebnisse'][0]['status'], 'Entwurf prüfen')
+                reply = BytesParser(policy=policy.default).parsebytes((out / 'antwort-0001.eml').read_bytes())
+                self.assertEqual(reply['To'].addresses[0].addr_spec, 'antwort@example.invalid')
+                self.assertEqual(reply['X-Unsent'], '1')
+                self.assertEqual(reply['In-Reply-To'], '<original@example.invalid>')
+                self.assertIn('<vorher@example.invalid>', reply['References'])
+                self.assertIn('<original@example.invalid>', reply['References'])
+                self.assertIsNone(reply['Cc'])
+                self.assertIsNone(reply['Bcc'])
+                self.assertEqual(list(reply.iter_attachments()), [])
+                self.assertIn('Bitte im Demobüro anrufen.', reply.get_content())
+                self.assertIn('Wie nehme ich Kontakt auf?', (out / 'index.html').read_text())
+
+    def test_automatische_und_unklare_auto_submitted_werte_bleiben_ausgesondert(self):
+        for value in ['auto-generated', 'auto-replied; x-demo="halb; halb"', 'auto-notified',
+                      '', 'no-no', 'no;', 'n(manuell)o', '=?utf-8?Q?no?=', '"no"',
+                      'no; x=', 'no; x="offen', 'no (offen', 'no; x=zw ei', 'no\x00', 'no\x7f', 'no\u00a0']:
+            with self.subTest(wert=value), tempfile.TemporaryDirectory() as tmp:
+                bericht, out = self.auto_submitted_faq_lauf(Path(tmp), [value])
+                self.assertEqual((bericht['entwuerfe'], bericht['manuell_pruefen']), (0, 0))
+                self.assertEqual(bericht['ergebnisse'][0]['status'], 'Übersprungen')
+                self.assertIn('Automatische', bericht['ergebnisse'][0]['grund'])
+                self.assertFalse(list(out.glob('*.eml')))
+
+    def test_doppelte_auto_submitted_felder_werden_nicht_geraten(self):
+        for werte in [('no', 'auto-generated'), ('auto-generated', 'no'), ('no', 'no')]:
+            with self.subTest(werte=werte), tempfile.TemporaryDirectory() as tmp:
+                bericht, out = self.auto_submitted_faq_lauf(Path(tmp), werte)
+                self.assertEqual((bericht['entwuerfe'], bericht['manuell_pruefen']), (0, 0))
+                self.assertEqual(bericht['ergebnisse'][0]['status'], 'Übersprungen')
+                self.assertIn('unklare Auto-Submitted-Angabe', bericht['ergebnisse'][0]['grund'])
+                self.assertFalse(list(out.glob('*.eml')))
+
+    def test_manuelles_auto_submitted_umgeht_keine_anderen_pruefregeln(self):
+        for headers, text, status, grund in [
+            ({'List-Id': 'Demo <liste.example.invalid>'}, 'Kontakt?', 'Übersprungen', 'Rundmail oder Newsletter'),
+            ({'Precedence': 'bulk'}, 'Kontakt?', 'Übersprungen', 'Rundmail oder Newsletter'),
+            ({'From': 'no-reply@example.invalid'}, 'Kontakt?', 'Übersprungen', 'Keine Antwortadresse'),
+            ({'From': 'buero@example.invalid'}, 'Kontakt?', 'Übersprungen', 'Eigene Absenderadresse'),
+            ({'Return-Path': '<>'}, 'Kontakt?', 'Übersprungen', 'Zustellbericht'),
+            ({}, 'Unbekannte Frage?', 'Manuell prüfen', 'Keine eindeutige Firmenantwort'),
+            ({}, 'Kontakt und Zeiten?', 'Manuell prüfen', 'Keine eindeutige Firmenantwort'),
+            ({}, 'Kontakt wegen defekt', 'Manuell prüfen', 'Beschwerde, Zahlung oder dringendes Anliegen'),
+            ({}, 'Kontakt wegen Rechnung', 'Manuell prüfen', 'Beschwerde, Zahlung oder dringendes Anliegen'),
+            ({}, 'Kontakt sofort', 'Manuell prüfen', 'Beschwerde, Zahlung oder dringendes Anliegen'),
+        ]:
+            with self.subTest(headers=headers, text=text), tempfile.TemporaryDirectory() as tmp:
+                bericht, out = self.auto_submitted_faq_lauf(Path(tmp), ['no; x-demo=manuell'], text, headers)
+                self.assertEqual(bericht['entwuerfe'], 0)
+                self.assertEqual(bericht['manuell_pruefen'], int(status == 'Manuell prüfen'))
+                self.assertEqual(bericht['ergebnisse'][0]['status'], status)
+                self.assertIn(grund, bericht['ergebnisse'][0]['grund'])
+                self.assertFalse(list(out.glob('*.eml')))
+
     def test_html_alternative_bei_leerem_textteil(self):
         for leer in ('', ' \n\t'):
             with self.subTest(leer=repr(leer)), tempfile.TemporaryDirectory() as tmp:

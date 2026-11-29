@@ -56,6 +56,44 @@ def adresse(wert):
     return a
 
 
+def _auto_submitted_manuell(wert):
+    """Eindeutiges ASCII-no mit CFWS und optionalen MIME-Parametern erkennen."""
+    if any((ord(c) < 32 and c not in "\t\r\n") or ord(c) > 126 for c in wert):
+        return False
+    wert = re.sub(r"\r?\n(?=[ \t])", "", wert)
+    if "\r" in wert or "\n" in wert:
+        return False
+    teile, tiefe, zitat, escape = [], 0, False, False
+    for c in wert:
+        if escape:
+            if not tiefe:
+                teile.append(c)
+            escape = False
+        elif c == "\\" and (tiefe or zitat):
+            if not tiefe:
+                teile.append(c)
+            escape = True
+        elif tiefe:
+            if c == "(":
+                tiefe += 1
+            elif c == ")":
+                tiefe -= 1
+        elif c == "(" and not zitat:
+            tiefe = 1
+            teile.append(" ")  # n(Kommentar)o darf nicht zu no werden.
+        else:
+            teile.append(c)
+            if c == '"':
+                zitat = not zitat
+    if tiefe or zitat or escape:
+        return False
+    # RFC 3834 §5.1: ein Schlüsselwort und optionale RFC-2045-Parameter.
+    token = r"[!#$%&'*+\-.0-9A-Z^_`a-z{|}~]+"
+    quoted = r'"(?:[\t\x20-\x21\x23-\x5b\x5d-\x7e]|\\[\t\x20-\x7e])*"'
+    muster = r"[ \t]*no(?:[ \t]*;[ \t]*" + token + r"[ \t]*=[ \t]*(?:" + token + "|" + quoted + r"))*[ \t]*"
+    return re.fullmatch(muster, "".join(teile), re.I | re.ASCII) is not None
+
+
 def mail_lesen(datei, absender):
     if datei.stat().st_size > MAX_BYTES:
         raise ValueError("Eine E-Mail überschreitet das Limit von 2 MiB.")
@@ -68,8 +106,10 @@ def mail_lesen(datei, absender):
         ziel = adresse(msg["Reply-To"] if "Reply-To" in msg else msg["From"])
     except (ValueError, IndexError):
         return None, "Antwortadresse unklar; manuell prüfen"
-    if msg.get("Auto-Submitted", "no").strip().lower() != "no":
-        return None, "Automatische Nachricht"
+    # Rohwerte statt RFC-2047-Decodierung; höchstens ein solches Feld ist eindeutig.
+    auto = [wert for name, wert in msg.raw_items() if name.casefold() == "auto-submitted"]
+    if len(auto) > 1 or (auto and not _auto_submitted_manuell(auto[0])):
+        return None, "Automatische Nachricht oder unklare Auto-Submitted-Angabe"
     if "List-Id" in msg or msg.get("Precedence", "").strip().lower() in ("bulk", "list", "junk"):
         return None, "Rundmail oder Newsletter"
     if msg.get("Return-Path", "").strip() == "<>" or msg.get_content_type() == "multipart/report":
