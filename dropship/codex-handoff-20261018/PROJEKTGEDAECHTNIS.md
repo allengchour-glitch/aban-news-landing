@@ -1,3 +1,9 @@
+# R369 · Native Tests für den Notizbuch-Rollout abgeschlossen · 29.11.2026
+
+Den nativen Testauftrag zu R340 mit den 45 verifizierten öffentlichen Quellen und dem aktuellen Patch abgeschlossen. Referenz 167 Tests, Patch 180 Tests, vier gezielte Rücknahmefehler erkannt, jeweils auf Node 22 und 26. Die produktive Übernahme steht aus. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen)
+
+[LUXESTYLE_R369_20261129_NOTIZBUCH_NATIVE_ABGESCHLOSSEN]
+
 # R368 · Galaxy-Druckentwurf beim Öffnen der Hilfe · 29.11.2026
 
 Für zwei Galaxy-Hüllen private Textmotive erstellt. Modellhilfe aus dem Entwurf geöffnet und die tatsächlich erzeugten Druckdateien vor und nach dem Aufruf verglichen. Beide Sprachfassungen des Ratgebers erklären jetzt die Angaben im Druckdialog. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe)

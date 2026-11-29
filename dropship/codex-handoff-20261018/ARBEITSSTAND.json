@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 368,
-  "updatedAt": "2026-11-29T04:47:51Z",
+  "revision": 369,
+  "updatedAt": "2026-11-29T05:01:31Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51501,6 +51501,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe"
       ]
+    },
+    {
+      "revision": 369,
+      "at": "2026-11-29T05:01:31Z",
+      "summary": "Den nativen Testauftrag zu R340 mit den 45 verifizierten öffentlichen Quellen und dem aktuellen Patch abgeschlossen. Referenz 167 Tests, Patch 180 Tests, vier gezielte Rücknahmefehler erkannt, jeweils auf Node 22 und 26. Die produktive Übernahme steht aus.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen"
+      ]
     }
   ],
   "salesGoal": {
@@ -86021,6 +86029,46 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe"
+    ]
+  },
+  "addendum369": {
+    "localDate": "2026-11-29",
+    "appliesTo": "R340 native Tests",
+    "product": "15451569324417",
+    "variant": "55893188411777",
+    "nativeTestStatus": "abgeschlossen",
+    "originalLocalSession33195": "unbekannt, keine weitere Rücklese erforderlich",
+    "base": "8373f7911041650704b1f3ea35faeac5ca70acd0",
+    "patchGit": "fb382d9a8362e9ad669c365506670f228c2a105c",
+    "patchSha256": "7082c20b9d85e93e8b60d1ec374563ba6f9f0c2b165ea74709b5ad1e44f9da4f",
+    "sourceBlobsVerified": 45,
+    "patchedBlobsVerified": 5,
+    "runtimes": [
+      "22.23.5",
+      "26.12.1"
+    ],
+    "passedPerRuntime": {
+      "baseline": 167,
+      "patch": 180,
+      "detected": [
+        "L06",
+        "L08",
+        "L11",
+        "L32"
+      ]
+    },
+    "mockSuiteIncluded": {
+      "runtime": "26.12.1",
+      "checks": 122,
+      "errors": 0
+    },
+    "productionReadyForReview": true,
+    "productionExecutionConfirmed": false,
+    "liveFrenchProductBody": false,
+    "nextStep": "Den geprüften Patch in den tatsächlich für künftige Editorwechsel verwendeten Rollout übernehmen. Anschliessend die lange FR-Fassung mit aktuellem Digest und mit Mobilprobe registrieren.",
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen"
     ]
   }
 }

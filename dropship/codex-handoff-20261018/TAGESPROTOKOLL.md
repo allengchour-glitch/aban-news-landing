@@ -4434,3 +4434,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Samsung-Hüllen · Druckvorschau | Zwei private Motive erstellt, Modellhilfe geöffnet und beide Druckdateien erneut erzeugt. Ratgeber in DE und FR um die Erklärung zur fehlenden Produktansicht ergänzt. | Motiv, Variante und PNG blieben jeweils erhalten. Beide Sprachen öffentlich bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe) |
 
 [LUXESTYLE_R368_20261129_GALAXY_DRUCKDATEI]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Notizbuch · Synchronisierung DE/FR | Referenz, überarbeiteten Rollout und vier Fehlersimulationen nativ mit beiden Node-Versionen geprüft. Quellbaum und aktuelles Shopify-Produkt gegengeprüft. | 180 Tests je Node-Version bestanden, alle vier Fehler erkannt. Der eingesetzte Rollout enthält die Korrektur noch nicht. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen) |
+
+[LUXESTYLE_R369_20261129_NOTIZBUCH_NATIVE_ABGESCHLOSSEN]
