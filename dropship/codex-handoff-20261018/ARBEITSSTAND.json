@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 363,
-  "updatedAt": "2026-11-29T04:16:10Z",
+  "revision": 364,
+  "updatedAt": "2026-11-29T04:26:32Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51461,6 +51461,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor"
       ]
+    },
+    {
+      "revision": 364,
+      "at": "2026-11-29T04:26:32Z",
+      "summary": "Im unveröffentlichten Theme die vorhandene französische Editorvorschau auf das Rundhals-Sweatshirt und den Bio-Hoodie erweitert. Beide Modelle mobil bis zur Druckbestätigung geprüft. Im isolierten Vergleich waren PNG und JPEG für jedes Modell in DE und FR bytegleich.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie"
+      ]
     }
   ],
   "salesGoal": {
@@ -85823,6 +85831,55 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor"
+    ]
+  },
+  "addendum364": {
+    "localDate": "2026-11-29",
+    "product": "15422815699329",
+    "theme": {
+      "shop": "luxestyle.ch",
+      "theme": "gid://shopify/OnlineStoreTheme/213482963335",
+      "role": "UNPUBLISHED",
+      "path": "layout/luxe-pod-fr-test-2811.liquid",
+      "md5": "741a436dc6bf81fb6538648acee86934"
+    },
+    "liveFrenchStorefrontEditorLanguage": "de",
+    "previewLanguage": "fr",
+    "tested": [
+      {
+        "variant": "55777955873153",
+        "model": 145,
+        "printPixels": [
+          1800,
+          2400
+        ],
+        "printSha256": "0eb853be28aac442da2de767528e91eef1246c8abf3de38f9f7c7f73325d7099",
+        "productPreviewPixels": [
+          800,
+          800
+        ],
+        "previewSha256": "f297ad77e732e895267906fefb2f9140646dae9e1369021a5b5a8b773196183a"
+      },
+      {
+        "variant": "67814157877639",
+        "model": 821,
+        "printPixels": [
+          1800,
+          1800
+        ],
+        "printSha256": "fbc7fdbbfc1ce7d14155fd1a7d4e840da2788e013683a51d8fb499813d7fe32e",
+        "productPreviewPixels": [
+          800,
+          800
+        ],
+        "previewSha256": "fa278a330539c787d18f6a86dacdbfb4d6d7e24c2ecf5aa7bc1908498882e606"
+      }
+    ],
+    "localeParity": "Druck-PNG und Produktvorschau-JPEG beim Wechsel 5XL → Hoodie S in isoliertem DE/FR-Vergleich bytegleich.",
+    "livePreviewRouteTests": 2,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie"
     ]
   }
 }

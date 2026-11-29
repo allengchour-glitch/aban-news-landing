@@ -1,3 +1,9 @@
+# R364 · Französische Druckvorschau für zwei Sweatshirtmodelle · 29.11.2026
+
+Im unveröffentlichten Theme die vorhandene französische Editorvorschau auf das Rundhals-Sweatshirt und den Bio-Hoodie erweitert. Beide Modelle mobil bis zur Druckbestätigung geprüft. Im isolierten Vergleich waren PNG und JPEG für jedes Modell in DE und FR bytegleich. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie)
+
+[LUXESTYLE_R364_20261129_FR_DRUCKVORSCHAU]
+
 # R363 · Direkte Modelleinstiege für gestaltbare Sweatshirts · 29.11.2026
 
 Im Gestaltungsratgeber die zwei weissen Modelle auf Deutsch und Französisch direkt mit ihrer Variante S verlinkt. Am Handy stimmten Modell, Foto, Preis und vordere Druckfläche. Zwei private Druckentwürfe bestätigten die unterschiedlichen PNG-Formate. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor)

@@ -4403,3 +4403,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Selbst gestalten · Modellwahl | Den gemeinsamen Produktlink in DE und FR durch direkte Einstiege zum weissen Rundhals-Sweatshirt und zum Bio-Hoodie ersetzt. Druckflächen ergänzt, alle vier Wege mobil geprüft. | Rundhals S CHF 39.90, Bio-Hoodie S CHF 75.90. In zwei privaten Entwürfen 1800 × 2400 bzw. 1800 × 1800 Pixel bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1518c934d085640e00f552ee2f3561d23bb66e7d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-gestaltungsratgeber-direkt-in-den-richtigen-sweatshirt-editor) |
 
 [LUXESTYLE_R363_20261129_MODELL_EDITOR]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Französischer Gestaltungseditor | Im unveröffentlichten Theme beide Sweatshirtmodelle für die französische Vorschau freigeschaltet und mobil bis zum Druckdialog geprüft. | Rundhals 5XL und Bio-Hoodie S zeigen die richtige Ausführung, Druckfläche und französische Bestätigung. In der regulären französischen Shopansicht ist der Editor weiterhin deutsch. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1a610ef25f0d14eb1a86664152350bf13111c6bc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-druckvorschau-für-sweatshirt-und-bio-hoodie) |
+
+[LUXESTYLE_R364_20261129_FR_DRUCKVORSCHAU]
