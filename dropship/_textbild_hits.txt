@@ -19196,3 +19196,4 @@ gid://shopify/Product/16745287942535	22->0	Schal als Kopfstütze
 gid://shopify/Product/16745291678087	153->3	Kashmir-Schal mit Druck
 gid://shopify/Product/16745327165831	67->3	Aromatherapie-Lampe mit Duftkerze und Räucherstäbchen
 gid://shopify/Product/16745328738695	8->1	Motorcycle 3D Lichtleiste
+gid://shopify/Product/16745331491207	28->0	Ladbares LED-Barlicht aus Aluminium
