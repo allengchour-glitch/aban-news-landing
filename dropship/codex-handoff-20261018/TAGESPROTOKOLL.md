@@ -4245,3 +4245,16 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor)
 
 [LUXESTYLE_R344_20261129_SHOP_BEUTEL_EDITOR]
+
+### Ergänzung R345 · Mauspad auf Französisch
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Geschenkberatung | Drei FR-Produkt- und Suchfelder korrigiert, einen direkten Variantenlink und eine Druckhilfe in den Leitfaden eingefügt. | Vom französischen Leitfaden bis zum Editor der Variante 55893188149633 für CHF 25.90 geprüft. |
+| Galerie | Zehn echte Ansichten geprüft und auf Französisch beschrieben. | Alle zehn Bildtexte im öffentlichen Produkt-JSON und in 40 zugehörigen Bildvorkommen der FR-Seite bestätigt. |
+| Druckprüfung | Privaten Textentwurf bis zur Druckvorschau geprüft. | Druckbild 2700 × 2250 Pixel vorhanden, simulierte Ansicht auf dem Produkt fehlt. |
+| Übersetzungsprogramm | Im Arbeitszweig den Schutz für vier FR-Felder auf dieses Mauspad erweitert und die Routine isoliert geprüft. | Acht simulierte Fälle bestanden. Produktiver Einsatz offen. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg)
+
+[LUXESTYLE_R345_20261129_MAUSPAD_FR]

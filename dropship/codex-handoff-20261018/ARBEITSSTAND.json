@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 344,
-  "updatedAt": "2026-11-29T00:42:00Z",
+  "revision": 345,
+  "updatedAt": "2026-11-29T00:52:48Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51307,6 +51307,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor"
       ]
+    },
+    {
+      "revision": 345,
+      "at": "2026-11-29T00:52:48Z",
+      "summary": "Französische Titel und Suchtexte für das gestaltbare Mauspad veröffentlicht, die zehn Bildtexte ergänzt und im Leitfaden direkt zur geprüften Variante verlinkt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg"
+      ]
     }
   ],
   "salesGoal": {
@@ -84936,6 +84944,39 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor"
+    ]
+  },
+  "addendum345": {
+    "localDate": "2026-11-29",
+    "appliesTo": "R344",
+    "productId": "15451569160577",
+    "variantId": "55893188149633",
+    "priceCHF": "25.90",
+    "locale": "fr",
+    "productFields": [
+      "title",
+      "meta_title",
+      "meta_description"
+    ],
+    "mediaAltVerified": 10,
+    "publicImageInstancesVerified": 40,
+    "guidePageId": "698444710273",
+    "variantLinkPubliclyVerified": true,
+    "preview": {
+      "model": 518,
+      "editor": "6.4.0",
+      "width": 2700,
+      "height": 2250,
+      "productPreviewAvailable": false,
+      "consent": false
+    },
+    "translationGuard": {
+      "commit": "e64aa4d648c98a08e747a9d3818753eddc415c74",
+      "simulatedCases": 8,
+      "deployed": false
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg"
     ]
   }
 }

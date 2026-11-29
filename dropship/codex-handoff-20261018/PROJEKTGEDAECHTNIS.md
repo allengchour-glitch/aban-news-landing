@@ -1,3 +1,9 @@
+# R345 · Gestaltbares Mauspad auf Französisch · 29.11.2026
+
+Französische Titel und Suchtexte für das gestaltbare Mauspad veröffentlicht, die zehn Bildtexte ergänzt und im Leitfaden direkt zur geprüften Variante verlinkt. Alle zehn Bildbeschreibungen sind öffentlich bestätigt. Die Druckvorschau erzeugte ein PNG mit 2700 × 2250 Pixeln. Die Produktansicht fehlt für das geprüfte Modell 518. Der französische Leitfaden erklärt diese Meldung. Der Schutz der redaktionellen Angaben ist im Arbeitszweig geprüft und gespeichert. Die Veröffentlichung dieses Codes und die Typfreigabe des Beutels bleiben offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg)
+
+[LUXESTYLE_R345_20261129_MAUSPAD_FR]
+
 # R344 · Beutel-Editor in Shop finden · 29.11.2026
 
 Deutschen Gestaltungshinweis für den Baumwollbeutel veröffentlicht. In Shop ist der Hinweis vor «Read more» auf 390 Pixeln Breite sichtbar. Der Händlerlink führt bis zum Editor. Die zwei Farbvarianten funktionieren auf luxestyle.ch weiterhin mit CHF 32.90. Bei späteren Versandtextänderungen die Position des Hinweises in Shop gegenprüfen. Die Typ- und Kategoriekorrektur aus R343 ist weiter offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor)
