@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 340,
-  "updatedAt": "2026-11-28T23:47:15Z",
+  "revision": 341,
+  "updatedAt": "2026-11-29T00:00:40Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51273,6 +51273,15 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/db849cfa6eb3448f01808e27ce5cfe6c31583882/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
       ]
+    },
+    {
+      "revision": 341,
+      "at": "2026-11-29T00:00:40Z",
+      "summary": "Sieben Produktfotos der Motivtasse auf Deutsch und Französisch beschrieben und öffentlich bestätigt. Vier Rücknahmeprüfungen im Notizbuch-Rolloutentwurf aktualisiert.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
+      ]
     }
   ],
   "salesGoal": {
@@ -84717,6 +84726,45 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/db849cfa6eb3448f01808e27ce5cfe6c31583882/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
+    ]
+  },
+  "addendum341": {
+    "appliesTo": "R340",
+    "localDate": "2026-11-29",
+    "productId": "16617685287303",
+    "variantIds": [
+      "67675894579591",
+      "67681398522247"
+    ],
+    "storefront": {
+      "languages": [
+        "de",
+        "fr"
+      ],
+      "currency": "CHF",
+      "pricePerVariant": "19.90",
+      "originalPhotos": 7,
+      "confirmedImageDescriptions": 14,
+      "variantViewsChecked": 4
+    },
+    "rollout": {
+      "commit": "585c112b83207eda9e96ddf74cf163311718aaae",
+      "sha256": "7082c20b9d85e93e8b60d1ec374563ba6f9f0c2b165ea74709b5ad1e44f9da4f",
+      "simulatedIntegrationChecksPassed": 122,
+      "mutationDefinitionsApplicable": 129,
+      "adaptedMutationsDetected": 4,
+      "nativeTestStatus": "Projektumgebung vor Ausführung getrennt",
+      "deployed": false
+    },
+    "headerProposal": {
+      "key": "luxe_studio.navigation_title",
+      "themeId": "214565814663",
+      "fr": "Personnaliser",
+      "status": "Vorschlag zur Freigabe"
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
     ]
   }
 }

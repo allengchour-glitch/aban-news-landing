@@ -1,3 +1,13 @@
+# R341 · Bildbeschreibungen der Motivtasse · 29.11.2026
+
+Alle sieben Originalfotos des Produkts 16617685287303 sind auf Deutsch und Französisch einzeln beschrieben. Das Schwalbenmotiv war auf mehreren Fotos als Schmetterlingsmuster bezeichnet. Die vier öffentlichen Aufrufe bestätigten alle 14 Bildtexte, die zum jeweiligen Link gehörende Auswahl und den sichtbaren Preis von CHF 19.90 pro Variante.
+
+Für den Notizbuch-Rollout liegt der korrigierte Patch auf dem Arbeitszweig. Die Simulation bestand 122 Prüfungen. Alle 129 Testveränderungen sind anwendbar, die vier gezielt geprüften Änderungen wurden erkannt. Vor der Übernahme stehen die native Prüfung und danach der öffentliche DE-/FR-Abgleich aus. Der Vorschlag für den französischen Kopfmenütext «Personnaliser» bleibt zur Freigabe. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive) · [Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch)
+
+[LUXESTYLE_R341_20261129_TASSENMOTIVE]
+
+---
+
 # R340 · Technischer Entwurf für den französischen Notizbuch-Rollout · 29.11.2026
 
 Für den Editorwechsel des Notizbuchs liegt ein gegen fünf Dateien des Hauptzweigs geprüfter Patch auf dem Arbeitszweig. Er aktualisiert den verwalteten Editorblock einer vorhandenen globalen französischen Beschreibung und erhält Texte, Bilder und Links ausserhalb des Blocks. Fehlende oder marktspezifische französische Beschreibungen bleiben unberührt. Der echte Runner bestand 17 V8-Läufe mit simuliertem Shopify sowie neun gezielte Zusatzprüfungen. Der Patch ist als Entwurf gespeichert. Der produktive Rollout und die französische Langbeschreibung stehen aus.

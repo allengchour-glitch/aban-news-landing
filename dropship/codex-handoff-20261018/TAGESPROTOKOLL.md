@@ -4195,3 +4195,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Prüfbericht und Patchbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/eedec51355f56a656a96b5d8bd8f49f5ecaf7f2b/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-auf-deutsch-und-französisch-bei-einem-editorwechsel)
 
 [LUXESTYLE_R340_20261129_NOTIZBUCH_ROLLOUT]
+
+### Ergänzung R341 · Tassengalerie und Notizbuch
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Wichtelgeschenke | Die sieben Originalfotos der Henkeltasse mit den Motiven abgeglichen. Falsche und nummerierte Bildtexte korrigiert und die französischen Fassungen registriert. | Alle sieben deutschen und sieben französischen Beschreibungen öffentlich zurückgelesen. Die vier geprüften Variantenaufrufe zeigen die richtige Auswahl und CHF 19.90. |
+| Notizbuch | Die vier veralteten Prüfstellen für die Rücknahme aktualisiert. | 122 simulierte Prüfungen bestanden. 129 Testveränderungen anwendbar, vier angepasste Fälle erkannt. Der native Prüflauf und die produktive Übernahme sind offen. |
+| Französisches Kopfmenü | Den deutschen Text auf der französischen Geschenkeseite bis zum französischen Ziel verfolgt. | «Personnaliser» als Übersetzung für den globalen Link zur Freigabe dokumentiert. |
+
+[Tagesbeleg und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive)
+
+[LUXESTYLE_R341_20261129_TASSENMOTIVE]
