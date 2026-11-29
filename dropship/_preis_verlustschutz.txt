@@ -373114,3 +373114,14 @@
 56156496396673	heben	32.90	36.90	29.57	2026-11-29	herren-fussballschuhe-high-top-ubergrossen-611200
 56156496429441	heben	32.90	37.90	29.89	2026-11-29	herren-fussballschuhe-high-top-ubergrossen-611200
 56156496462209	heben	32.90	37.90	30.22	2026-11-29	herren-fussballschuhe-high-top-ubergrossen-611200
+67948129747335	heben	32.90	34.90	27.68	2026-11-29	keramik-butterdose-mit-deckel-606600
+67948129780103	heben	32.90	33.90	26.70	2026-11-29	keramik-butterdose-mit-deckel-606600
+67948198297991	heben	29.90	32.90	26.04	2026-11-29	maifan-stein-spiegeleipfanne-1174e1
+67948198330759	heben	32.90	35.90	28.43	2026-11-29	maifan-stein-spiegeleipfanne-1174e1
+67948077973895	heben	32.90	34.90	27.60	2026-11-29	ganzkopfkissen-fur-nackenstutze-und-schlafhilf-272640
+67948078006663	heben	32.90	33.90	26.86	2026-11-29	ganzkopfkissen-fur-nackenstutze-und-schlafhilf-272640
+67948078039431	heben	32.90	34.90	27.60	2026-11-29	ganzkopfkissen-fur-nackenstutze-und-schlafhilf-272640
+67948078072199	heben	32.90	34.90	27.60	2026-11-29	ganzkopfkissen-fur-nackenstutze-und-schlafhilf-272640
+68122342785415	heben	32.90	34.90	27.49	2026-11-29	doppel-rucksack-im-koreanischen-business-stil-26d546
+68122342818183	heben	32.90	33.90	27.15	2026-11-29	doppel-rucksack-im-koreanischen-business-stil-26d546
+67875001303431	heben	32.90	34.90	27.77	2026-11-29	oxford-stoff-outdoor-rucksack-02ed1e
