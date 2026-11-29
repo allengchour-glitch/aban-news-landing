@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 348,
-  "updatedAt": "2026-11-29T01:17:38.487Z",
+  "revision": 349,
+  "updatedAt": "2026-11-29T01:25:12.172Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51339,6 +51339,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop"
       ]
+    },
+    {
+      "revision": 349,
+      "at": "2026-11-29T01:25:12.172Z",
+      "summary": "19 französische Bildbeschreibungen für das dreifarbige T-Shirt veröffentlicht. Auf der deutschen Produktseite und im französischen Gestaltungsleitfaden erklären Hinweise, dass die hellblaue und die rote Ausführung nur Druckbeispiele zeigen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
+      ]
     }
   ],
   "salesGoal": {
@@ -85092,6 +85100,45 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop"
+    ]
+  },
+  "addendum349": {
+    "appliesTo": "R348",
+    "localDate": "2026-11-29",
+    "productId": "15427283157377",
+    "galleryImagesReviewed": 19,
+    "frenchAltTextsWritten": 19,
+    "frenchAltTextsPubliclyConfirmed": 19,
+    "exampleOnlyColours": [
+      "hellblau",
+      "rot"
+    ],
+    "availableColours": [
+      "Weiss",
+      "Schwarz",
+      "Marineblau"
+    ],
+    "germanProductNotePublic": true,
+    "frenchGuideNotePublic": true,
+    "privateEditorTest": {
+      "variantId": "55794951553409",
+      "printfulVariant": 4115,
+      "model": 71,
+      "printImage": [
+        1800,
+        2400
+      ],
+      "productView": [
+        800,
+        800
+      ],
+      "hiddenMapChangedImmediatelyOnRadio": false,
+      "hiddenMapUpdatedOnNextTextEdit": true,
+      "checkout": false
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
     ]
   }
 }

@@ -4292,3 +4292,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop)
 
 [LUXESTYLE_R348_20261129_TSHIRT_FR]
+
+### Ergänzung R349 · Fotos und Druckvorschau beim dreifarbigen T-Shirt
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Galerie | 19 Fotos geprüft, französische Bildbeschreibungen ergänzt und öffentlich gegengelesen. | Alle 19 bestätigt. Auf der deutschen Produktseite und im französischen Leitfaden steht jetzt, dass die hellblauen und roten Shirts Druckbeispiele zeigen. |
+| Druckvorschau | Variantenwechsel mit privater Textebene geprüft. | Nach dem Wechsel war das versteckte Druckfeld noch auf Schwarz / S. Nach weiterer Texteingabe waren Kennungen und Druckdialog für Marineblau / 2XL korrekt. Druckbild 1800 × 2400, Produktansicht 800 × 800 Pixel. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
+
+[LUXESTYLE_R349_20261129_TSHIRT_GALERIE]

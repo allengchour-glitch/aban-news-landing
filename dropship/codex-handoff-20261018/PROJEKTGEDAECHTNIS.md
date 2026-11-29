@@ -1,3 +1,9 @@
+# R349 · Galeriefarben und Druckvorschau beim T-Shirt · 29.11.2026
+
+19 französische Bildbeschreibungen für das dreifarbige T-Shirt veröffentlicht. Auf der deutschen Produktseite und im französischen Gestaltungsleitfaden erklären Hinweise, dass die hellblaue und die rote Ausführung nur Druckbeispiele zeigen. Der private Druckdialog zeigte nach einem Farb- und Grössenwechsel und weiterer Texteingabe die geprüfte marineblaue Variante in 2XL. Das versteckte Druckfeld hatte unmittelbar nach dem Variantenwechsel noch den früheren Wert. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a419882c97bdac8e294d79c645455da29cf84647/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
+
+[LUXESTYLE_R349_20261129_TSHIRT_GALERIE]
+
 # R348 · Zwei personalisierbare T-Shirts im französischen Shop · 29.11.2026
 
 Auf der französischen Produktseite des personalisierbaren T-Shirts in drei Farben acht Texte übersetzt. Zwei Variantenlinks im Gestaltungsleitfaden führen nach öffentlichem Klick zum passenden Editor. Beim Wechsel von Schwarz / S auf Marineblau / 2XL stimmten Formular, Variante und Preis. Der Schutz vor automatischem Überschreiben der redaktionellen Produktfelder liegt geprüft im Arbeitszweig. Der Langtext und der eingebettete Editor enthalten weiterhin deutsche Passagen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop)
