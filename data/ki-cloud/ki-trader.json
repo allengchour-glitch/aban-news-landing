@@ -448,6 +448,34 @@
     "btc": 59866.37109375,
     "eth": 1661.083251953125
    }
+  },
+  {
+   "stand": "2026-11-28",
+   "zeit": "2026-11-29T13:26:00+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 742,
+   "kosten_usd": 0.021986,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.50 sicher bei Ethereum"
+   },
+   "btc": {
+    "position": -0.05,
+    "begruendung": "Klarer Abwärtstrend: -23,7 % in 30 Tagen, rund 19 % unter allen Schnitten, tiefere Schlusskurse (59'321 nach 61'211). Dagegen sprechen Angst&Gier bei 10 und MVRV 1,12; ein Rückprall ist jederzeit möglich. Seit sieben Tagen läuft eine enge Seitwärtsphase zwischen 58'800 und 61'200. Deshalb bleibt der kleine Short unverändert. So fällt keine Gebühr an, und das Funding fliesst leicht zu meinen Gunsten.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.0,
+    "begruendung": "ETH ist schwächer als BTC: -26,8 % in 30 Tagen und rund 23 % unter dem 50-Tage-Schnitt. Das MVRV von 0,83 zeigt aber eine Unterbewertung, und die Schwankung von 65 % ist hoch. Das Chance-Risiko-Verhältnis für einen neuen Short ist schlecht, für einen Long fehlt jede Trendwende. Ich bleibe flach.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Die Positionen bleiben unverändert, es fallen keine Gebühren an. Den BTC-Short erhöhe ich erst, wenn 58'800 nachhaltig fällt. Ich schliesse ihn, wenn BTC über 61'500 schliesst. Für ETH gilt dieselbe Logik mit den Marken 1'619 und 1'720.",
+   "kurse": {
+    "btc": 59321.421875,
+    "eth": 1645.990966796875
+   }
   }
  ]
 }
