@@ -1,3 +1,9 @@
+# R357 · Grössenwahl beim Bio-Hoodie · 29.11.2026
+
+Beim weissen Bio-Hoodie den pauschalen Rat, kleiner zu bestellen, nach dem Vergleich widersprüchlicher Printful-Angaben entfernt. Für S bis 2XL Breite, Länge und Ärmellänge auf DE und FR veröffentlicht. Beide mobilen Wege vom gewählten Hoodie zur Grössentabelle bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie)
+
+[LUXESTYLE_R357_20261129_HOODIE_GROESSEN]
+
 # R356 · Bildbeschreibungen und Shop-Angebot · 29.11.2026
 
 Die acht Fotos des Reise-Schmuckkästchens haben beschreibende deutsche und französische Bildtexte. In 16 mobilen Galerieansichten den für Hilfstechnologien verfügbaren Namen bestätigt. Im Shop-Kanal sind Titel, Beschreibung und CHF 68.90 in beiden Sprachen öffentlich sichtbar. Shop.com liefert den Beschreibungstext für Linkvorschauen auf Französisch weiterhin auf Deutsch. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens)

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 356,
-  "updatedAt": "2026-11-29T02:35:08Z",
+  "revision": 357,
+  "updatedAt": "2026-11-29T02:46:33Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51405,6 +51405,14 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens",
         "https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder"
       ]
+    },
+    {
+      "revision": 357,
+      "at": "2026-11-29T02:46:33Z",
+      "summary": "Beim weissen Bio-Hoodie den pauschalen Rat, kleiner zu bestellen, nach dem Vergleich widersprüchlicher Printful-Angaben entfernt. Für S bis 2XL Breite, Länge und Ärmellänge auf DE und FR veröffentlicht. Beide mobilen Wege vom gewählten Hoodie zur Grössentabelle bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie"
+      ]
     }
   ],
   "salesGoal": {
@@ -85524,6 +85532,50 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens",
       "https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder"
+    ]
+  },
+  "addendum357": {
+    "appliesTo": "Kaufweg Selbst gestalten; Notizbuch separat R340",
+    "localDate": "2026-11-29",
+    "shopId": "94368563585",
+    "productId": "15422815699329",
+    "printfulModel": 821,
+    "pageId": "698444710273",
+    "hoodieSizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "customerGuidance": "Kleidungsmasse des eigenen Hoodies vergleichen",
+    "mobilePaths": [
+      {
+        "locale": "de",
+        "variantId": "67814157877639",
+        "priceCHF": "75.90"
+      },
+      {
+        "locale": "fr",
+        "variantId": "67814158008711",
+        "priceCHF": "79.90"
+      }
+    ],
+    "editorQA": {
+      "v6": true,
+      "findings": 0
+    },
+    "notebookValidation": {
+      "sourceTree": "d11a7d144cd2312cc9fb65b0e4a54f8cba7c593e",
+      "launcherPid": 77834,
+      "exitCodes": "unknown",
+      "checkpoint": "/dev/shm/luxe-r340-node-fb382d9a/recovery-1"
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie",
+      "https://api.printful.com/products/821/sizes?unit=cm",
+      "https://api.printful.com/products/variant/20805"
     ]
   }
 }

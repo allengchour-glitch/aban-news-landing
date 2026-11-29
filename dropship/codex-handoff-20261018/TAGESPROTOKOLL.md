@@ -4357,3 +4357,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Shop von Shopify | Shop-Kanal 301971014017 und öffentliches Angebot in Deutsch und Französisch kontrolliert. Jeweils die Produktbeschreibung geöffnet. | Titel, Beschreibung und CHF 68.90 waren in beiden Sprachfassungen richtig. Der Text für Linkvorschauen von shop.com blieb auch in der französischen Ansicht deutsch. [Shop-Angebot](https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder) |
 
 [LUXESTYLE_R356_20261129_REISE_SCHMUCKKAESTCHEN_BILDTEXTE]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Hoodie · Grössenberatung | Die gegenläufigen Ratschläge desselben Lieferanten verglichen und den deutschen Produkttext korrigiert. Fünf Modellgrössen mit Breite, Länge und Ärmel im DE-/FR-Gestaltungsleitfaden ergänzt. | Auf dem Handy waren beide Tabellen direkt erreichbar. Im Produkteditor blieben S zu CHF 75.90 bzw. 2XL zu CHF 79.90 ausgewählt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/bf3c633a14991fb7e92dc7495b4aec5eaccabcf3/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#grössenwahl-für-den-gestaltbaren-bio-hoodie) |
+| Notizbuch · Teststand | Den Git-Unterbaum am geprüften Basis-Commit mit dem aktuellen Hauptzweig verglichen. Den lokalen Wiederanlauf nach Prüfung des vorhandenen Verzeichnisses gestartet. | Identischer Git-Tree. Der Prozessstart wurde bestätigt. Die Test-Exitcodes sind nach Verbindungsabbruch offen. Vor erneutem Start die vorhandenen Protokolle lesen. |
+
+[LUXESTYLE_R357_20261129_HOODIE_GROESSEN]
