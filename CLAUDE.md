@@ -486,6 +486,7 @@ Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der 
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)
 
+- 2026-11-29 · 🔕 **Betreiber «weniger anzeigen, einfach nur machen»: Bestellwächter, Lagebeurteilung und Auswahl-Prüfung antworten ohne Befund nur «—» (keine Push-Meldung); bezahlte, unerfüllte CJ-Bestellungen sind kein Alarm. Die Push-Einstellung selbst kann update_trigger nicht ändern, neue Routinen anlegen blockt der Classifier. In dieser Sitzung: Routinen ohne Befund still, Antworten 1 Zeile.**
 - 2026-11-28 · ChatGPT: Ersten internen Redirect auf Online-Store-Veröffentlichung prüfen.
 - 2026-11-28 · **Codex: Cascade-Vorschau als Lichtreferenz, Drehkarte präzisiert. Google-Pilot mit 3 Produkten und 53 Varianten zur Freigabe.** `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md`
 - 2026-11-27 · 🤝 **Übergabe an Codex (Betreiber «speichere memory für chatgpt codex er macht weiter»): Einstieg `docs/UEBERGABE-CODEX-2711.md`, `AGENTS.md` auf dem Branch zeigt dorthin. Shop-Kampagne: CAC 12, ROAS 4x, Budget 100/Monat; Klaviyo-Domain aktiv; Postfach aufgeräumt.**
