@@ -1,3 +1,9 @@
+# R371 · Isolierter Commit für den Notizbuch-Rollout · 29.11.2026
+
+Den getesteten Patch als einzelnen Git-Commit gegen den aktuellen Hauptzweig bereitgestellt. Fünf Dateien im GitHub-Vergleich und vollständig gegen die erwartete Fassung geprüft. Das Notizbuch wartet auf Übernahme in den eingesetzten Runner. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen)
+
+[LUXESTYLE_R371_20261129_NOTIZBUCH_UEBERNAHME]
+
 # R370 · Reise-Schmuckkästchen im 15er-Set · 29.11.2026
 
 Die bisherige Materialangabe beim 15er-Set konnte nicht bestätigt werden. Die deutschen Produkt- und Suchüberschriften sowie der französische Produkttitel verwenden jetzt belegte Merkmale. Beide öffentlichen Produktseiten und strukturierten Angebote zeigen die richtige Variante zu CHF 68.90. Der Google-Status für kostenlose Einträge in CH bleibt offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche)

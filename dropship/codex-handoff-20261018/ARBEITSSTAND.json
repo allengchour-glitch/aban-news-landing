@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 370,
-  "updatedAt": "2026-11-29T05:12:52Z",
+  "revision": 371,
+  "updatedAt": "2026-11-29T05:19:01Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51517,6 +51517,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche"
       ]
+    },
+    {
+      "revision": 371,
+      "at": "2026-11-29T05:19:01Z",
+      "summary": "Den getesteten Patch als einzelnen Git-Commit gegen den aktuellen Hauptzweig bereitgestellt. Fünf Dateien im GitHub-Vergleich und vollständig gegen die erwartete Fassung geprüft. Das Notizbuch wartet auf Übernahme in den eingesetzten Runner.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen"
+      ]
     }
   ],
   "salesGoal": {
@@ -86107,6 +86115,25 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche"
+    ]
+  },
+  "addendum371": {
+    "localDate": "2026-11-29",
+    "product": "15451569324417",
+    "variant": "55893188411777",
+    "integrationCandidate": "24a6060a8e7df132306ecd34f626e306f61dd31e",
+    "parent": "b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d",
+    "tree": "4fa2a1adadbc90ffe1625757679af77be978ce3f",
+    "changedFiles": 5,
+    "additions": 228,
+    "deletions": 18,
+    "filesReadBack": 5,
+    "productionExecuted": false,
+    "shopChanged": false,
+    "orderQueryThisStep": false,
+    "nextStep": "Nach Prüfung des regulären Übernahmewegs den Einzelcommit gezielt integrieren. Erst danach den übersetzten Produkttext mit aktuellem Digest und mobiler Gegenprobe registrieren.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen"
     ]
   }
 }

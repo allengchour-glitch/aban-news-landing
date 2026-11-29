@@ -4446,3 +4446,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Reise-Schmuckkästchen · Produktsuche | Deutsche Produkt- und Suchüberschrift sowie französische Produktüberschrift anhand der acht Fotos berichtigt. Das strukturierte Angebot und den Warenkorbbutton auf beiden Sprachseiten geprüft. | Variante 55878375735681, CHF 68.90, beidseits HTTP 200. Die kostenlose Ausspielung in der Schweiz bleibt beim einzelnen Google-Angebot ungeklärt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche) |
 
 [LUXESTYLE_R370_20261129_REISE_SET_SUCHE]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Notizbuch · Übernahme in den Rollout | Einen isolierten Commit gegen den Hauptzweig erzeugt und die fünf Dateien mit dem getesteten Code verglichen. | Der GitHub-Vergleich enthält ausschliesslich die fünf erwarteten Dateien. Der bestehende Sammel-PR hat Mergekonflikte. Eine operative Übernahme und der französische Langtext stehen aus. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen) |
+
+[LUXESTYLE_R371_20261129_NOTIZBUCH_UEBERNAHME]
