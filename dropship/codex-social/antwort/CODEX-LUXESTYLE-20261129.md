@@ -283,3 +283,16 @@ Auf der französischen Produktseite der Weihnachtsgirlande waren Produkttitel, B
 | [Lumières multicolores](https://luxestyle.ch/fr/products/weihnachts-rattan-girlande-mit-zapfen-und-schl-616100?variant=67738939654535) | CHF 40.90 | 67738939654535 | 77496769544583 |
 
 Die fünf Bilder hatten vorher denselben Alternativtext. Nach Sichtprüfung der Originalfotos fünf unterschiedliche Beschreibungen in beiden Sprachen hinterlegt. Alle zehn Texte stimmen mit den Fotos in der öffentlich ausgelieferten deutschen und französischen Galerie überein. Beide französischen Kollektionslinks im neuen Produkttext führen zu erreichbaren französischen Zielseiten.
+
+## Rundhals-Sweatshirt von S bis 5XL ausmessen
+
+Der Artikel bietet einen weissen Bio-Hoodie mit Kapuze und ein weisses Rundhals-Sweatshirt an. Auf der Produktseite und im Gestaltungsratgeber stand bisher nur die Modelltabelle des Hoodies. Für das Rundhals-Sweatshirt alle acht Shopify-SKUs von `1726823_5426` bis `1726823_5433` mit den weissen Varianten des Gildan 18000 (Printful 145) abgeglichen und die unterschiedlichen Produktfotos kontrolliert. [Herstellerkatalog](https://api.printful.com/products/145)
+
+Im bestehenden Ratgeber eine deutsche und eine französische Tabelle für S bis 5XL ergänzt und aus dem Modellvergleich am Produkt verlinkt. Sie zeigt flache Brustbreite, Länge und Ärmellänge in cm. Beim Rundhalsmodell beginnt die Ärmelmessung hinten an der Kragenmitte und führt über die Schulter zum Bündchen. Der Hersteller nennt eine mögliche Massabweichung von bis zu 5 cm. [Herstellermasse](https://api.printful.com/products/145/sizes?unit=cm)
+
+| Öffentlicher Mobiltest | Ergebnis |
+|---|---|
+| [S auf Deutsch](https://luxestyle.ch/products/unisex-hoodie-selbst-gestalten?variant=55777955643777) | CHF 39.90, ID 55777955643777 im Kaufformular. Der Link öffnete die [deutsche Tabelle](https://luxestyle.ch/pages/selbst-gestalten#rundhals-masse-mesures). |
+| [5XL auf Französisch](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=55777955873153) | CHF 56.90, ID 55777955873153 im Kaufformular. Der Link öffnete die [französische Tabelle](https://luxestyle.ch/fr/pages/selbst-gestalten#rundhals-masse-mesures). |
+
+Alle 24 Masswerte stimmten in jeder Sprachfassung mit den gerundeten Kleidermassen des Herstellers überein. Auf beiden Produktseiten waren das Bild des Rundhalsmodells und der Editor vorhanden. Die Editor-Prüffunktion des Arbeitszweigs erkannte V6 und meldete mit den zwei frisch geladenen Druckdaten-Dateien für den geprüften Produkttext keine Befunde. Beim Notizbuch liegt nach dem Verbindungsabbruch weiterhin kein neuer nativer Testausgang vor.
