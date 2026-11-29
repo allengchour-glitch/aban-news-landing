@@ -271,3 +271,15 @@ Beim separaten Notizbuch-Test war der Loslöseprozess 77834 beendet. Ein neues P
 Schweizer-Marktplatz hat den Eingang der LuxeStyle-Anmeldung am 28.11. um 21.27 Uhr (Europe/Zurich) per E-Mail bestätigt. Die öffentliche Suche nach «LuxeStyle» lieferte bei der Prüfung am 29.11. keine Einträge. Die Redaktion kündigt eine separate Nachricht zur Freischaltung oder bei Rückfragen an. [Öffentliche Suche bei Schweizer-Marktplatz](https://schweizer-marktplatz.ch/de/suche/?q=LuxeStyle)
 
 Bei Shopping Total lieferte die Namenssuche 55 unscharfe Treffer auf drei Seiten. Unter den ausgelesenen Kartentiteln und Profilpfaden war kein eindeutiger LuxeStyle-Eintrag. Auch die Gegenprobe mit «luxestyle.ch» ergab auf der ersten Seite keinen sichtbaren passenden Treffer. Der Inhaber-Screenshot belegt die Übermittlung des Formulars. Eine öffentliche Freischaltung ist bei beiden Verzeichnissen offen. [Öffentliche Suche bei Shopping Total](https://shoppingtotal.ch/suche/?what=LuxeStyle)
+
+## Weihnachtsgirlande auf Französisch auswählen
+
+Auf der französischen Produktseite der Weihnachtsgirlande waren Produkttitel, Beschreibung und Auswahl auf Deutsch. Für Produkt `16615812956551` den französischen Produkt- und Suchtext, die Optionsbezeichnung und die drei Lichtausführungen veröffentlicht. Die reale Mobilprüfung auf Französisch ergab HTTP 200, «Ajouter au panier» und die passende ID im Kaufformular für alle drei Ausführungen. Die Bildschaltflächen liessen sich von der unbeleuchteten zur warmweissen, zur bunten und zurück zur unbeleuchteten Girlande wechseln.
+
+| Auswahl auf Französisch | Preis | Variante | Passendes Foto |
+|---|---:|---|---|
+| [Sans éclairage](https://luxestyle.ch/fr/products/weihnachts-rattan-girlande-mit-zapfen-und-schl-616100?variant=67668285718919) | CHF 31.90 | 67668285718919 | 77496769446279 |
+| [Lumière chaude](https://luxestyle.ch/fr/products/weihnachts-rattan-girlande-mit-zapfen-und-schl-616100?variant=67738939621767) | CHF 40.90 | 67738939621767 | 77496769347975 |
+| [Lumières multicolores](https://luxestyle.ch/fr/products/weihnachts-rattan-girlande-mit-zapfen-und-schl-616100?variant=67738939654535) | CHF 40.90 | 67738939654535 | 77496769544583 |
+
+Die fünf Bilder hatten vorher denselben Alternativtext. Nach Sichtprüfung der Originalfotos fünf unterschiedliche Beschreibungen in beiden Sprachen hinterlegt. Alle zehn Texte stimmen mit den Fotos in der öffentlich ausgelieferten deutschen und französischen Galerie überein. Beide französischen Kollektionslinks im neuen Produkttext führen zu erreichbaren französischen Zielseiten.
