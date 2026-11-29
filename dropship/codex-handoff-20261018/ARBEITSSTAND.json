@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 345,
-  "updatedAt": "2026-11-29T00:52:48Z",
+  "revision": 346,
+  "updatedAt": "2026-11-29T00:58:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51315,6 +51315,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg"
       ]
+    },
+    {
+      "revision": 346,
+      "at": "2026-11-29T00:58:26Z",
+      "summary": "Endformat und Druckformat des personalisierbaren Mauspads auf Deutsch und Französisch erklärt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage"
+      ]
     }
   ],
   "salesGoal": {
@@ -84977,6 +84985,40 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg"
+    ]
+  },
+  "addendum346": {
+    "appliesTo": "R345",
+    "localDate": "2026-11-29",
+    "productId": "15451569160577",
+    "variantId": "55893188149633",
+    "printfulModel": 518,
+    "printfulVariant": 13097,
+    "finishedSizeMm": [
+      220,
+      180,
+      3
+    ],
+    "printImagePixels": [
+      2700,
+      2250
+    ],
+    "printDpi": 300,
+    "templateId": 76624,
+    "templateSha256": "9751c51f22f71ca76ec5a1ab9da1cef9f2682f6f276aa81ef3157130a8c9eda9",
+    "technicalTemplateVerified": true,
+    "photographicPreviewVerified": false,
+    "publishedFields": [
+      "product.descriptionHtml/de",
+      "page.698444710273.body_html/fr"
+    ],
+    "publicChecks": {
+      "sameTemplateBothLanguages": true,
+      "editorVersion": "6.4.0",
+      "priceCHF": "25.90"
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage"
     ]
   }
 }

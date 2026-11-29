@@ -1,3 +1,9 @@
+# R346 · Endformat und Druckdatei des Mauspads · 29.11.2026
+
+Endformat und Druckformat des personalisierbaren Mauspads auf Deutsch und Französisch erklärt. Die Herstellerangabe für den fertigen Artikel beträgt 22 × 18 cm bei 3 mm Dicke. Im Editor bezeichnen 22,9 × 19,1 cm das Format der Druckdatei. Beide Kaufhilfen verlinken die Originalschablone mit dem sicheren Bereich. Die fotorealistische Ansicht bleibt ohne kalibrierte Bildvorlage offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage)
+
+[LUXESTYLE_R346_20261129_MAUSPAD_DRUCKFORMAT]
+
 # R345 · Gestaltbares Mauspad auf Französisch · 29.11.2026
 
 Französische Titel und Suchtexte für das gestaltbare Mauspad veröffentlicht, die zehn Bildtexte ergänzt und im Leitfaden direkt zur geprüften Variante verlinkt. Alle zehn Bildbeschreibungen sind öffentlich bestätigt. Die Druckvorschau erzeugte ein PNG mit 2700 × 2250 Pixeln. Die Produktansicht fehlt für das geprüfte Modell 518. Der französische Leitfaden erklärt diese Meldung. Der Schutz der redaktionellen Angaben ist im Arbeitszweig geprüft und gespeichert. Die Veröffentlichung dieses Codes und die Typfreigabe des Beutels bleiben offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg)

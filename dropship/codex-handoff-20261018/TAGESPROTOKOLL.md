@@ -4258,3 +4258,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad72463bbae1f5abee2f6bdad4af1f6d6e909ac4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#tapis-de-souris--französischer-kaufweg)
 
 [LUXESTYLE_R345_20261129_MAUSPAD_FR]
+
+### Ergänzung R346 · Mauspadformat und Druckvorlage
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Herstellervergleich | Modell 518 und Variante 13097 mit der aktiven Shopify-Variante und der tatsächlich geladenen Druckkarte verglichen. Die Druckschablone visuell geprüft. | Fertiges Mauspad 22 × 18 cm, Dicke 3 mm. Druckdatei 2700 × 2250 Pixel bei 300 dpi. Die technische Schablone kennzeichnet den sicheren Bereich mit einer gestrichelten Linie. |
+| DE-/FR-Kaufhilfe | Die zwei Masse erklärt und die geprüfte Schablone in den deutschen Produkttext und den französischen Leitfaden verlinkt. | Beide Seiten öffentlich gelesen. Beide Vorlagenlinks lieferten dieselbe PNG-Datei. Der Variantenlink im Leitfaden öffnete den Editor für CHF 25.90. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage)
+
+[LUXESTYLE_R346_20261129_MAUSPAD_DRUCKFORMAT]
