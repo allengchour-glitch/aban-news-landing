@@ -17,3 +17,25 @@
 15485061104001	google-gesperrt-cbd	Packung Mitesser-Reinigungsbehandlung CBD InnovaGoods | Luxe
 gid://shopify/Product/15508397228417	2026-10-20T15:22Z	google-gesperrt-fehlalarm (Tabak/lebende Tiere laut Google-Diagnose 20.10., Onlineshop bleibt)
 gid://shopify/Product/15446271721857	2026-10-20T15:22Z	google-gesperrt-fehlalarm (Tabak/lebende Tiere laut Google-Diagnose 20.10., Onlineshop bleibt)
+15447935058305	google-gesperrt-adult	3er-Pack Ultra-Soft Sheer Tights | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15447935222145	google-gesperrt-adult	3er-Pack Sheer Tights 40D mit T-Crotch | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15448079368577	google-gesperrt-adult	Strand-Kimono mit V-Ausschnitt & Seitenschlitz | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15448757272961	google-gesperrt-adult	Nachthemd aus Polyester | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15494642008449	google-gesperrt-adult	Durchsichtige Nachtrobe | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15517432873345	google-gesperrt-adult	Kuschel-Kissen Cola-Becher | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15517527343489	google-gesperrt-adult	Kleines Top mit breiten Trägern | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15525461328257	google-gesperrt-adult	Malen nach Zahlen Mini-Set 15 × 15 cm | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15525502058881	google-gesperrt-adult	Elektrischer Faszienball zur Muskelentspannung | Google-Diagnose 29.11. (Restricted adult content); Onlineshop bleibt
+15493075403137	google-gesperrt-fehlalarm	Magnetische Handyhalterung mit Ladefunktion | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15497420407169	google-gesperrt-fehlalarm	Mini Lockenstab mit USB-Ladefunktion | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15497433219457	google-gesperrt-fehlalarm	Kabelloser Automatischer Lockenstab mit USB-Ladefunktion | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15497433514369	google-gesperrt-fehlalarm	Handyhalterung mit kabelloser Ladefunktion | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15501882524033	google-gesperrt-fehlalarm	Automatischer Lockenstab, USB-Ladefunktion | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15523117105537	google-gesperrt-fehlalarm	Cigarren-Etui aus PU-Leder (8er) · 8 Stück | Google-Diagnose 29.11. (Tobacco products & related equipment); Onlineshop bleibt
+15496014233985	google-gesperrt-fehlalarm	Musikalischer Hüpfball für Hunde | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
+15497456255361	google-gesperrt-fehlalarm	Halsbandglöckchen für Haustiere (2er-Set) | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
+15524860756353	google-gesperrt-fehlalarm	Geflochtene Hundeleine | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
+15524891722113	google-gesperrt-fehlalarm	Schnüffelteppich für Hunde | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
+16604860711303	google-gesperrt-fehlalarm	Katzenpullover für Herbst und Winter | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
+15524868424065	google-gesperrt-fehlalarm	Brustgeschirr mit Leine für Haustiere | Google-Diagnose 29.11. (Adult-oriented content); Onlineshop bleibt
+16604050719111	google-gesperrt-fehlalarm	TPR-Aktivspielzeug für Hunde | Google-Diagnose 29.11. (Adult-oriented content); Onlineshop bleibt
