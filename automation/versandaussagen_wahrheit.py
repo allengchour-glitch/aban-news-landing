@@ -154,7 +154,7 @@ def gql(query, variables=None, versuche=5):
 
 # ---------------------------------------------------------------- Textregeln
 # Jede Regel ist ein vollstaendig ausformulierter Baustein. Kein blosses Landeswort.
-BLOCK_RE = re.compile(r'<p class="ls-liefer"[^>]*>.*?</p>\s*', re.S)
+BLOCK_RE = re.compile(r'<p class="ls-liefer"[^>]*>.*?</p>', re.S)
 STIL = ('style="background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;'
         'padding:10px 14px;font-size:13px;margin:0 0 14px;"')
 
@@ -286,10 +286,10 @@ def absatz_tauschen(h, w):
 def umschreiben(h, w):
     """Gibt (neuer_text, anzahl_treffer) zurueck."""
     n = 0
-    hat_block = bool(BLOCK_RE.search(h))
-    if hat_block:
-        h = BLOCK_RE.sub("", h)
-        h = kopfblock(w) + h
+    block = BLOCK_RE.search(h)
+    if block:
+        rest = BLOCK_RE.sub("", h[block.end():])
+        h = h[:block.start()] + kopfblock(w).rstrip("\n") + rest
         n += 1
     # ERST die punktgenauen Textregeln — sie ersetzen nur die Lieferaussage und lassen
     # richtige Nachbarinformation («Gratis-Versand ab CHF 50 · 30 Tage Rückgabe») stehen.

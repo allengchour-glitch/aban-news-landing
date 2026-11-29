@@ -42,7 +42,15 @@ function tier(tags){ const t=tags.map(x=>String(x).toLowerCase());
 function blockHtml(z){
   return `<p class="ls-liefer" data-tier="${z.key}" style="background:#f4f6fb;border:1px solid #dde3ef;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 14px;">📦 <strong>Lieferzeit</strong> Schweiz: <strong>${z.ch} Werktage</strong> <span style="opacity:.7;">· ${z.weg} · Versand nur in die Schweiz und nach Liechtenstein</span></p>`;
 }
-function stripBlock(html){ return (html||'').replace(/<p class="ls-liefer"[\s\S]*?<\/p>\s*/g,''); }
+function updateDeliveryBlock(description, block) {
+  let found = false;
+  const updated = description.replace(/<p class="ls-liefer"[\s\S]*?<\/p>/g, () => {
+    if (found) return '';
+    found = true;
+    return block;
+  });
+  return found ? updated : block + '\n' + description;
+}
 
 const Q=`query($n:Int!,$after:String){ products(first:$n, after:$after, query:"status:active"){ pageInfo{ hasNextPage endCursor } edges{ node{ id title tags descriptionHtml } } } }`;
 const M=`mutation($p:ProductUpdateInput!){ productUpdate(product:$p){ product{ id } userErrors{ field message } } }`;
@@ -58,11 +66,10 @@ while(true){
     if(seen>=LIMIT) break outer; seen++;
     const z=tier(p.tags||[]); const desc=p.descriptionHtml||'';
     const want=blockHtml(z);
-    const cleaned=stripBlock(desc);
-    const newDesc=want+'\n'+cleaned;
+    const newDesc=updateDeliveryBlock(desc,want);
     // Metafeld ohne us/EU-Feld — sonst lebt die Auslandszusage im Theme-Snippet weiter.
     const mfVal=JSON.stringify({ch:z.ch, tier:z.key, weg:z.weg});
-    if(desc.includes(want)){ same++; continue; } // schon exakt so
+    if(desc===newDesc){ same++; continue; } // schon exakt so
     if(DRY){ console.log(`DRY ${p.title} [${z.key}]: CH ${z.ch} Werktage`); changed++; continue; }
     const ur=await gql(tok,M,{p:{id:p.id,descriptionHtml:newDesc}}); const ue=ur?.data?.productUpdate?.userErrors||[];
     if(ue.length){ fails.push(`${p.title}: ${JSON.stringify(ue).slice(0,120)}`); continue; }
