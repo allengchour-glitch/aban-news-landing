@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-29T22:26Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-29T23:26Z
 
-Aktive gescannt: 8 · ohne Kategorie: 8 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
+Aktive gescannt: 6 · ohne Kategorie: 6 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- osterhase-set-3-teilig-kurzarmlig-baumwolle-610240 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- strickpullover-fur-hund-weiss-oder-marineblau-137280 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- baby-bekleidung-set-fruhling-herbst-90-baumwol-528000 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- kaktus-pullover-fur-haustiere-lila-gelb-7261b3 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- cordhemd-herren-slim-fit-100-fadiges-hanfgeweb-623000 · Herrenmode → Apparel & Accessories > Clothing
+- kurzarm-set-mit-shorts-aus-leinen-fur-den-somm-625984 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- weihnachtspullover-mit-knochenstreifen-fur-hun-325760 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- lassiges-3d-print-shirt-fur-herren-605400 · Herrenmode → Apparel & Accessories > Clothing
+- roter-wollpullover-fur-hund-und-katze-213952 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- leinenhemd-mit-asymmetrischem-schnitt-629400 · Herrenmode → Apparel & Accessories > Clothing
 
