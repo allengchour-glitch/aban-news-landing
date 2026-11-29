@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 376,
-  "updatedAt": "2026-11-29T06:04:09Z",
+  "revision": 377,
+  "updatedAt": "2026-11-29T06:12:03Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51565,6 +51565,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/afdca3b3f77d1b9571fc368a7b64d70fcc2f9148/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einstieg-aus-shop-bei-der-aktualisierung-des-versandhinweises"
       ]
+    },
+    {
+      "revision": 377,
+      "at": "2026-11-29T06:12:03Z",
+      "summary": "Bei der 470-ml-Ölflasche den unbelegten Verweis auf den Set-Inhalt der Bilder und die deutsche Gewichtsangabe korrigiert. Der geprüfte direkte Variantenlink führt auf Deutsch und Französisch zur beigen Einzelflasche.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/78afdf5642a844836ee3b33c35a94fae2d91b6fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#ölflasche--einzelflasche-wählen-und-set-inhalt-einordnen"
+      ]
     }
   ],
   "salesGoal": {
@@ -86307,5 +86315,32 @@
     },
     "shopRun": false,
     "next": "Für diese Korrektur ist kein erneuter Versandlauf nötig. Im bestehenden 08-Uhr-Lauf den neuen Kaufbeleg entsprechend dem laufenden Ziel prüfen."
+  },
+  "addendum377": {
+    "productId": "15450848723329",
+    "fields": [
+      "de:descriptionHtml",
+      "fr:body_html"
+    ],
+    "activeVerified": true,
+    "variantsCompared": 20,
+    "galleryImagesViewed": 21,
+    "verifiedMobilePath": {
+      "fromVariant": "55889898832257",
+      "toVariant": "55889898275201",
+      "fromCHF": "25.90",
+      "toCHF": "15.90",
+      "locales": [
+        "de",
+        "fr"
+      ]
+    },
+    "frCurrentDigest": "39ad7e3c9565fca1785030be761003c64f28b3083c611b696c7c9cf1d8097c30",
+    "CJ": {
+      "threadId": "1a2221c15e739b08",
+      "lastReply": "1a2224dda4f98f83",
+      "newImagesOrRights": false
+    },
+    "next": "Sobald CJ eine neue Stückliste oder eindeutig nummerierte und freigegebene Originalbilder liefert, nur die belegten Set-Ausführungen vervollständigen."
   }
 }

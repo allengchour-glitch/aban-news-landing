@@ -1,3 +1,9 @@
+# R377 · Ölflasche und nummerierte Sets · 29.11.2026
+
+Bei der 470-ml-Ölflasche den unbelegten Verweis auf den Set-Inhalt der Bilder und die deutsche Gewichtsangabe korrigiert. Der geprüfte direkte Variantenlink führt auf Deutsch und Französisch zur beigen Einzelflasche. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/78afdf5642a844836ee3b33c35a94fae2d91b6fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#ölflasche--einzelflasche-wählen-und-set-inhalt-einordnen)
+
+[LUXESTYLE_R377_20261129_OELFLASCHE_SET_AUSWAHL]
+
 # R376 · Einstieg aus Shop bei Versandtextupdates · 29.11.2026
 
 Zwei Versandhelfer auf dem Arbeitsbranch korrigiert. Bei der Aktualisierung eines bestehenden Versandabsatzes bleiben die vorgelagerten Gestaltungshinweise erhalten. Mit den öffentlichen Produkttexten von Stoffbeutel und Spiralnotizbuch und den vorherigen Helferversionen gegengeprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/afdca3b3f77d1b9571fc368a7b64d70fcc2f9148/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einstieg-aus-shop-bei-der-aktualisierung-des-versandhinweises)
