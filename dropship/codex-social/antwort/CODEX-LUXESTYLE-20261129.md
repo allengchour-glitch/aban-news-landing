@@ -172,3 +172,13 @@ Auf der französischen Produktseite des T-Shirts in drei Farben erschienen Titel
 | Übersetzungsprogramm | Den Schutz redaktioneller französischer Felder im Arbeitszweig um die ID des dreifarbigen T-Shirts erweitert. | 14 isolierte Prüfungen bestanden, Commit zurückgelesen. Die produktive Ausführung ist offen. [Codeänderung](https://github.com/allengchour-glitch/aban-news-landing/commit/0f271f90935a7d0531b9f906d91763b8189e4f78) |
 
 Der deutsche Langtext und die Bedienelemente des eingebetteten Editors zählen nicht zu den acht Übersetzungen. Die Wirkung auf Bestellungen und Suchplatzierung ist unbekannt. Der nächste geplante Kaufabgleich ist um 08.00 Uhr Zürich.
+
+## Beispielfarben und Druckvorschau des dreifarbigen T-Shirts
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bildergalerie | Alle 19 Bilder des aktiven Shopify-Produkts 15427283157377 angesehen und mit der Farbauswahl verglichen. Für jedes Bild eine französische Beschreibung gespeichert. | 19 von 19 Texten nativ und auf den öffentlichen französischen Variantenseiten bestätigt. Das hellblaue und das rote Shirt dienen als Druckbeispiele. Bestellbar sind Weiss, Schwarz und Marineblau. |
+| Sichtbarer Farbhinweis | Den Unterschied im deutschen Produkttext und im französischen Gestaltungsleitfaden erklärt. Die erste Platzierung in den deutschen Detaildaten erschien beim Lesen der Seite nicht. Den Hinweis daraufhin in den einleitenden Absatz verschoben. | Die öffentliche Produktseite zeigt den Satz «Die hellblauen und roten Shirts in der Galerie zeigen Druckbeispiele.» Der französische Leitfaden erklärt die beiden Beispielfarben ebenfalls. [Produktseite DE](https://luxestyle.ch/products/shirt-zum-selbstgestalten?variant=55794951258497) · [Leitfaden FR](https://luxestyle.ch/fr/pages/selbst-gestalten) |
+| Druckvorschau | Auf der französischen Seite mit einem lokalen Textentwurf von Noir / S zu Bleu marine / 2XL gewechselt. | Das vorhandene versteckte Druckfeld enthielt unmittelbar nach der Farbauswahl noch die alten Kennungen. Nach der nächsten Texteingabe enthielt es Shopify-Variante 55794951553409 und Printful-Variante 4115. Der private Druckdialog zeigte Bleu marine / 2XL, Modell 71, ein Druckbild mit 1800 × 2400 und eine Produktansicht mit 800 × 800 Pixeln. Die Zustimmung blieb leer. Es erfolgte weder ein Upload noch eine Warenkorb- oder Bestellaktion. [Editorquelle](https://github.com/allengchour-glitch/aban-news-landing/blob/main/pod/v6/lspod-designer-v6-6.4.0.js#L1922) |
+
+Die Bildprüfung betrifft dieses eine Produkt. Der Kaufabgleich bleibt dem bestehenden Termin vorbehalten.
