@@ -372285,3 +372285,7 @@
 67948371968391	heben	25.90	26.90	21.27	2026-11-29	fressnapf-aus-keramik-mit-holzrahmen-632c2a
 67948372001159	heben	30.90	39.90	31.70	2026-11-29	fressnapf-aus-keramik-mit-holzrahmen-632c2a
 67948372033927	heben	33.90	48.90	39.22	2026-11-29	fressnapf-aus-keramik-mit-holzrahmen-632c2a
+68122405142919	heben	33.90	36.90	29.41	2026-11-29	rucksack-55-l-unisex-in-schwarz-575360
+68122405175687	heben	33.90	36.90	29.41	2026-11-29	rucksack-55-l-unisex-in-schwarz-575360
+68122405208455	heben	33.90	36.90	29.41	2026-11-29	rucksack-55-l-unisex-in-schwarz-575360
+68122405241223	heben	33.90	36.90	29.41	2026-11-29	rucksack-55-l-unisex-in-schwarz-575360
