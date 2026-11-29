@@ -1,3 +1,9 @@
+# R367 · Kompatibilität der Samsung-Hüllen · 29.11.2026
+
+84 kaufbare Hüllenvarianten für 23 Galaxy-Modelle abgeglichen. Die Auswahlhilfe auf Deutsch und Französisch erklärt jetzt die Ausnahmen für S26, S26 Plus, S26 Ultra, S20 FE und S21 FE. Beide Links vom Produkt zur passenden Sprachfassung mobil bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy)
+
+[LUXESTYLE_R367_20261129_GALAXY_HUELLEN]
+
 # R366 · Deutscher Mauspad-Einstieg und Notizbuch-Prüfstand · 29.11.2026
 
 Im deutschen Gestaltungsratgeber den direkten Einstieg zur Mauspad-Variante und einen Hinweis zum Druckrand ergänzt. Beide Sprachwege mobil bestätigt. Beim separaten Notizbuch-Test liegen neu fünf bestandene native Syntaxprüfungen vor. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen)

@@ -4422,3 +4422,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Notizbuch · native Tests | Vorhandene Ergebnisdateien und Prozessstatus geprüft. | Fünf Syntaxprüfungen bestanden. Weitere Testergebnisse nach dem Verbindungsabbruch offen. |
 
 [LUXESTYLE_R366_20261129_MAUSPAD_RATGEBER]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Samsung-Hüllen · Modellwahl | Alle 84 Varianten abgeglichen und Hüllenarten je Modell in DE und FR veröffentlicht. Die Kaufhilfe vom Produkt aus verlinkt. | Beim S26 matt (CHF 30.90) und beim S20 FE Slim (CHF 28.90) führten die Links mobil zum passenden Abschnitt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy) |
+
+[LUXESTYLE_R367_20261129_GALAXY_HUELLEN]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 366,
-  "updatedAt": "2026-11-29T04:36:13Z",
+  "revision": 367,
+  "updatedAt": "2026-11-29T04:42:24Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51485,6 +51485,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen"
       ]
+    },
+    {
+      "revision": 367,
+      "at": "2026-11-29T04:42:24Z",
+      "summary": "84 kaufbare Hüllenvarianten für 23 Galaxy-Modelle abgeglichen. Die Auswahlhilfe auf Deutsch und Französisch erklärt jetzt die Ausnahmen für S26, S26 Plus, S26 Ultra, S20 FE und S21 FE. Beide Links vom Produkt zur passenden Sprachfassung mobil bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy"
+      ]
     }
   ],
   "salesGoal": {
@@ -85943,6 +85951,36 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen"
+    ]
+  },
+  "addendum367": {
+    "localDate": "2026-11-29",
+    "product": "16672778289543",
+    "guidePage": "698444710273",
+    "anchor": "samsung-galaxy-huellen-coques",
+    "devices": 23,
+    "matchingVariants": 84,
+    "twoFinishes": [
+      "S26",
+      "S26 Plus",
+      "S26 Ultra"
+    ],
+    "threeFinishes": [
+      "S20 FE",
+      "S21 FE"
+    ],
+    "devicesWithAllFour": 18,
+    "mobileVariants": [
+      "67813422596487",
+      "67813424136583"
+    ],
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy"
     ]
   }
 }
