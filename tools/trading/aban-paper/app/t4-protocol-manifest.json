@@ -1,0 +1,68 @@
+{
+  "format": "aban-t4-protocol",
+  "version": 1,
+  "repository": "https://github.com/CTS-Futures/t4-api-tools",
+  "commit": "90ea21b577473a17cce0d037ea4cbd4fba0f9f07",
+  "documentation": "https://docs.t4login.com/doku.php?id=developers:apiv2:reference",
+  "compiler": "grpcio-tools==1.85.1",
+  "source": {
+    "t4/v2/account/account.proto": {
+      "sha256": "77a1a19d3e3f2a6bee902914c22ae053c506af7249f07980f3863a9b1f8fbe3c",
+      "bytes": 8493
+    },
+    "t4/v2/auth/auth.proto": {
+      "sha256": "f797a9b87e17bd94625386425218f5241f339db8e10dbb3eda2323575b0d0374",
+      "bytes": 3178
+    },
+    "t4/v2/common/enums.proto": {
+      "sha256": "a079a26087937b936ed4348be6dd103c008b453da65f20a51161748e82e57f7c",
+      "bytes": 21128
+    },
+    "t4/v2/common/price.proto": {
+      "sha256": "8a43aa94c9ca0e9504a686a28b5a568f1a21ec7506a7a92244f6c4d169b2fb4c",
+      "bytes": 502
+    },
+    "t4/v2/market/market.proto": {
+      "sha256": "c3a8e165a85ca57351f733e067b125fc807c5b7ee43f84e6f2a76d7dd2479c46",
+      "bytes": 9301
+    },
+    "t4/v2/orderrouting/orderrouting.proto": {
+      "sha256": "833ef3fd658397eaaec4db082128611e42cdb97fa176b80ddbb3e850b58e1512",
+      "bytes": 15625
+    },
+    "t4/v2/service.proto": {
+      "sha256": "124bb3394ef0b23a07ed820b33c0be6a872acf1579a15536c0d7b444b294329a",
+      "bytes": 3648
+    }
+  },
+  "generated": {
+    "t4/v2/account/account_pb2.py": {
+      "sha256": "c1e4761760783e2a20b349f5dc266cffa08f4ada1f9489b753edae51d464e632",
+      "bytes": 13038
+    },
+    "t4/v2/auth/auth_pb2.py": {
+      "sha256": "c1804134edb9fb540a36d26bc9857b1e07ed415861e05b89f75e87cb0230463d",
+      "bytes": 4923
+    },
+    "t4/v2/common/enums_pb2.py": {
+      "sha256": "57d4c8e78abe2294884e621fb71d4077da90be8bd5cd81a6aee2b22d4106bf05",
+      "bytes": 30837
+    },
+    "t4/v2/common/price_pb2.py": {
+      "sha256": "9f7eff6be4dac31a0e621c3e691459b9806591eb893fa74b1843a0287fa7e80f",
+      "bytes": 1448
+    },
+    "t4/v2/market/market_pb2.py": {
+      "sha256": "315bd7f1e2d959723600a4b7d800c36fba727215cec29bbdb8dc7a8c267cae91",
+      "bytes": 13563
+    },
+    "t4/v2/orderrouting/orderrouting_pb2.py": {
+      "sha256": "1088d110d640516262ea77e1c3a6cf6712cd491235d218eacf04386578617dd2",
+      "bytes": 19831
+    },
+    "t4/v2/service_pb2.py": {
+      "sha256": "7300e84738bf84fc8e6170aa59c72f788a9f0f9c72e6958a248987bfa05c8e3d",
+      "bytes": 5618
+    }
+  }
+}

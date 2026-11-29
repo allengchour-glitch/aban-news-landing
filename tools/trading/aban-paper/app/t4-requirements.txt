@@ -1,0 +1,7 @@
+# Isolierte Transport-, Protobuf- und Compilerpakete; keine Live-Freischaltung.
+websockets==16.1.1
+protobuf==7.36.2
+grpcio-tools==1.85.1
+grpcio==1.85.1
+setuptools==84.2.1
+typing_extensions==4.16.0
