@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-27T09:54Z",
+ "stand": "2026-11-29T15:25Z",
  "ziele": 1563,
  "waisen": 552,
  "liste": [
@@ -19,14 +19,14 @@
    "aktiv": 338
   },
   {
-   "handle": "toepfe-pfannen-backen",
-   "titel": "Töpfe, Pfannen & Backen",
-   "aktiv": 323
-  },
-  {
    "handle": "damen-blusen-bluse",
    "titel": "Blusen",
    "aktiv": 323
+  },
+  {
+   "handle": "toepfe-pfannen-backen",
+   "titel": "Töpfe, Pfannen & Backen",
+   "aktiv": 322
   },
   {
    "handle": "sanitaer-schrauben-beschlaege",
@@ -506,7 +506,7 @@
   {
    "handle": "schneiden-gemuesehobel",
    "titel": "Gemüseschneider & Hobel",
-   "aktiv": 63
+   "aktiv": 62
   },
   {
    "handle": "damen-pullover-rundhals",
@@ -859,11 +859,6 @@
    "aktiv": 44
   },
   {
-   "handle": "tier-kratz-baeume",
-   "titel": "Kratzbäume",
-   "aktiv": 44
-  },
-  {
    "handle": "damen-jeans-slim",
    "titel": "Slimjeans & Stretch-Jeans",
    "aktiv": 43
@@ -914,8 +909,18 @@
    "aktiv": 42
   },
   {
+   "handle": "tier-kratz-baeume",
+   "titel": "Kratzbäume",
+   "aktiv": 42
+  },
+  {
    "handle": "kochutensilien-silikon",
    "titel": "Silikon-Sets",
+   "aktiv": 42
+  },
+  {
+   "handle": "aus-tiktok-und-instagram",
+   "titel": "Aus TikTok und Instagram",
    "aktiv": 42
   },
   {
@@ -941,11 +946,6 @@
   {
    "handle": "kopfkissen-seitenschlaefer",
    "titel": "Seiten- & Beinkissen",
-   "aktiv": 41
-  },
-  {
-   "handle": "aus-tiktok-und-instagram",
-   "titel": "Aus TikTok und Instagram",
    "aktiv": 41
   },
   {
@@ -1924,11 +1924,6 @@
    "aktiv": 22
   },
   {
-   "handle": "liegestuetz-klimmzug-geraete",
-   "titel": "Liegestütz & Klimmzug",
-   "aktiv": 22
-  },
-  {
    "handle": "siebe-muehlen-pfeffermuehlen",
    "titel": "Salz- & Pfeffermühlen",
    "aktiv": 22
@@ -1996,6 +1991,11 @@
   {
    "handle": "kameras-wasserdicht-4k",
    "titel": "Wasserdicht & 4K",
+   "aktiv": 21
+  },
+  {
+   "handle": "liegestuetz-klimmzug-geraete",
+   "titel": "Liegestütz & Klimmzug",
    "aktiv": 21
   },
   {

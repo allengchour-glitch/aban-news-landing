@@ -1,61 +1,62 @@
-# Hype-Recherche (automatisch, 2026-11-27 06:12 UTC)
+# Hype-Recherche (automatisch, 2026-11-29 15:26 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.3 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
-Gegenprobe: «Ladestation» findet 124 aktive (Verfahren sieht Treffer).
+Gegenprobe: «Ladestation» findet 126 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Shapewear-Bodysuits | Shapewear 18 · Bodysuit 15 | 33 | ja |  |
-| Dish-drying-racks (Mehrstufig) | Geschirr 106 · Trockner 13 | 119 | ja |  |
-| Fleece-ge-littete Tights | Fleece 274 · Tights 6 | 280 | ja |  |
-| Meat-shredder (Twist-Spalter) | Fleisch 21 · Spalter 0 | 21 |  |  |
-| Food-storage-Container-Sets | Speicher 15 · Container 6 | 21 |  |  |
-| Reinigung-Caddy-Bag | Reinigungs 88 · Caddy 1 | 89 | ja |  |
-| Küchen-Utensilien-Set (Silikon, 44-Teile) | Küchen 163 · Utensilien 5 | 168 | ja |  |
-| Fidget-Toy (Rechargeable-Sound) | Fidget 2 · Spielzeug 195 | 197 | ja | ⚠️ |
-| Haustier-Feeder & Wasser-Dispenser | Haustier 554 · Feeder 5 | 559 | ja |  |
-| Faja-Bodysuit (Tummy-Control) | Faja 3 | 3 |  |  |
-| Silikon-Küchen-Utensilien-Set (19‑Teile) | Silikon 460 | 460 | ja |  |
-| Wearable-Cleaning-Caddy-Tote (Schulter‑Tragetasche) | Tote 95 | 95 |  |  |
-| Comfrt Textiles and soft furnishings | Textilien 5 · Dekor 119 | 124 |  |  |
+| Shapewear | Shapewear 18 · Body 167 · Unterwäsche 13 | 198 | ja |  |
+| Dish-Drying-Rack | Abtropfbrett 0 · Spülmaschinenrack 0 · Abtropfständer 0 | 0 |  |  |
+| Fleece-ge-legte Tights | Fleeceleggings 0 · Winterleggings 0 · Tights 6 | 6 |  |  |
+| Fleisch-Shredder | Fleischzermalder 0 · Fleischzerkleinerer 0 · Zerkleinerer 18 | 18 |  |  |
+| Lebensmittel-Aufbewahrungs-Container | Vorratsbehälter 3 · Airtight-Box 0 · Lebensmitteltasche 0 | 3 | ja |  |
+| Reinigung-Caddy-Bag | Reinigungswagen 0 · Caddy 1 · Putzbeutel 0 | 1 | ja |  |
+| Küchen-Utensilien-Set | Küchenutensilien 9 · Set 2233 · Silikonwerkzeug 0 | 2242 | ja |  |
+| Fidget-Toy | Stressspielzeug 0 · Spin-Toy 0 · Fidget 2 | 2 |  | ⚠️ |
+| Haustier-Futter-/Wasser-Spender | Futterspender 40 · Wasserautomat 2 · Haustierspender 0 | 42 | ja |  |
+| Faja | Faja 3 · Bauchcontrol 0 | 3 |  |  |
+| Heiz-Throw | Heizdecke 1 · Throw 1 | 2 | ja |  |
+| Jackery-Explorer 1000 v2 Power-Station | Powerstation 0 · Jackery 0 | 0 |  |  |
+| Comfrt Dreamer Blanket | Kuscheldecke 14 · Dreamer 1 · Blanket 0 | 15 | ja |  |
+| Shark Navigator Staubsauger | Robotstaubsauger 0 · Staubsauger 26 · Shark 7 | 33 | ja |  |
+| KODAK Dock Plus Photo-Printer | Foto-Drucker 1 · Dock-Printer 0 · KODAK 0 | 1 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Meat-shredder (Twist-Spalter) (21), Food-storage-Container-Sets (21), Faja-Bodysuit (Tummy-Control) (3), Wearable-Cleaning-Caddy-Tote (Schulter‑Tragetasche) (95), Comfrt Textiles and soft furnishings (124)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Fleece-ge-legte Tights (6), Fleisch-Shredder (18), Faja (3), KODAK Dock Plus Photo-Printer (1)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok-Shop / „TikTok made me buy it“ – virale Dropshipping-Produktarten (November 2026)**  
+**Viral / Dropshipping-Trend-Produkte auf TikTok (November 2026)**  
 
-| Rang (nach verkauften Einheiten) | Produktart (unbranded) | Warum viral (Kurz-Info) | Quelle & Datum |
-|---|---|---|---|
-| 1 | Shapewear-Bodysuits | Hohe Nachfrage, > 200 k Verkäufe, Preis ≈  $75 | https://www.nolyn.ai/case-studies/trending-dropshipping-products (01 Nov 2026) |
-| 2 | Dish-drying-racks (Mehrstufig) | Praktische Küchen-Organisation, > 64 k Verkäufe | idem |
-| 3 | Fleece-ge-littete Tights | Saisonale Kalt-Wetter-Mode, > 38 k Verkäufe | idem |
-| 4 | Meat-shredder (Twist-Spalter) | Koch-Gadget-Trend, > 29 k Verkäufe | idem |
-| 5 | Food-storage-Container-Sets | Haus-organisation, > 1 k Verkäufe | idem |
-| 6 | Reinigung-Caddy-Bag | Mobil-Cleaning-Accessoire, > 900 Verkäufe | idem |
-| 7 | Küchen-Utensilien-Set (Silikon, 44-Teile) | All-in-One-Gadget, > 800 Verkäufe | idem |
-| 8 | Fidget-Toy (Rechargeable-Sound) | Stress-Relief-Trend, > 500 Verkäufe | idem |
-| 9 | Haustier-Feeder & Wasser-Dispenser | Tier-pflege-Boom, > 500 Verkäufe | idem |
-|10| Faja-Bodysuit (Tummy-Control) | Fitness-/Body-Shaping, > 500 Verkäufe | idem |
-|11| Silikon-Küchen-Utensilien-Set (19 Teile) | Preis-/Preis-Leistungs-Trend, > 300 Verkäufe | idem |
-|12| Wearable-Cleaning-Caddy-Tote (Schulter-Tragetasche) | Portables Reinigungs-Kit, > 200 Verkäufe | idem |
+| # | Produktart (allgemein, keine Marke, kein Lebensmittel) | Quelle & Datum |
+|---|--------------------------------------------------------|----------------|
+| 1 | Shapewear-Bodysuit (Körperformende Unterwäsche) | Nolyn “Trending dropshipping products, November 2026”, Daten vom 1. Nov 2026  |
+| 2 | Dish-Drying-Rack (Mehrstöckiger Abtropf- bzw. Spülmaschinen-Rack) | ibid.  |
+| 3 | Fleece-ge-legte Tights (Winter-Leggings) | ibid.  |
+| 4 | Fleisch-Shredder (Hand- oder Elektrotürke-Zerkleinerer) | ibid.  |
+| 5 | Lebensmittel-Aufbewahrungs-Container (Airtight-Boxen) | ibid.  |
+| 6 | Reinigung-Caddy-Bag (Transportierbarer Aufbewahrung-Eimer für Putzutensilien) | ibid.  |
+| 7 | Küchen-Utensilien-Set (Mehrteil-Set aus Silikon/Metall) | ibid.  |
+| 8 | Fidget-Toy (Stress-Spielzeug, z. B. Spin-Toy) | ibid.  |
+| 9 | Haustier-Futter-/Wasser-Spender (Automatischer Futter- und Wasserspender) | ibid.  |
+|10| Faja (Tummy-Control-Shapewear, spanisch-sprachige Variante) | ibid.  |
+|11| Heiz-Throw (Elektrisch beheizte Decke) – Home-Comfort-Trend | Cruva “Viral TikTok Shop products”, Stand 25. Nov 2026  |
+|12| Jackery-Explorer 1000 v2 Power-Station (tragbare Power-Bank) | ibid.  |
+|13| Comfrt Dreamer Blanket (große Kuscheldecke) | ibid.  |
+|14| Shark Navigator-Staubsauger (Robot- oder Hand-Staubsauger) | ibid.  |
+|15| KODAK Dock Plus Photo-Printer (Mobiler Fotodrucker) | ibid.  |
 
-**Zusätzliche Hinweis aus einem Trend-Report (TikTok-Shop-Umsatz-Top-Seller)**  
-Der TikTok-Trend-Report vom 26. November 2026 listet als umsatzstärkstes Produkt „Comfrt Textiles and soft furnishings“ (≈ $4,1 M 30-Tage-Umsatz) – ein Heim-Dekor-Gegenstand, der ebenfalls als Dropshipping-Artikel geeignet ist (Datum 26.11.2026).
-
-*Alle Angaben stammen aus den genannten Quellen; keine Marken- oder Lebensmittel-Produkte wurden genannt.*
+**Hinweis:** Alle Angaben stammen aus den jeweils verlinkten Quellen, die im November 2026 veröffentlicht bzw. aktualisiert wurden (innerhalb der letzten 14 Tage zum Suchzeitpunkt). Es wurden keine Marken- oder Lebensmittel-Bezeichnungen verwendet.
 
 ## Quellen
 
 - https://www.nolyn.ai/case-studies/trending-dropshipping-products
-- https://tokconnect.com/trends/november-2026/
+- https://cruva.com/blog/viral-tiktok-shop-products
 - https://shopinbos.com
-- https://dodropshipping.com
-- https://deviantly.ai
 - https://sourcingground.com
-- https://cruva.com
-- https://transclipper.ai
-- https://nichehunter.com
+- https://www.sellthetrend.com
+- https://tokconnect.com
+- https://ugc.live
+- https://www.fastmoss.com
