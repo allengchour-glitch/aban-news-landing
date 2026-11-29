@@ -9627,3 +9627,4 @@ gid://shopify/Product/16743540392327	zugeordnet	10	Herrenhemd mit Streifen und S
 gid://shopify/Product/16743787331975	zugeordnet	98	Sommer-Shirt Männer Kurzarm Leinen-Polyester
 gid://shopify/Product/16743993639303	zugeordnet	65	Geometrisches Kurzarmshirt für Herren
 gid://shopify/Product/16744056324487	bild-urls-tot
+gid://shopify/Product/15486082384257	zugeordnet	18	Puffärmelige Bluse
