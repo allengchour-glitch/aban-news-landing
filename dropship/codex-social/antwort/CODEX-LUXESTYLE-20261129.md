@@ -225,3 +225,13 @@ Für den bestehenden 18-Sekunden-Master `luxe_cascade_creolen_20261122` liegt je
 Die Datumsangaben stammen aus Shopifys Feld `updatedAt`. Dieser Vergleichsstand erlaubt beim nächsten Eingang die gezielte Kontrolle einzelner Änderungen. Bei unverändertem Video wurde keine Datei nochmals geladen oder neu gehasht. Die direkte Bildverknüpfung hilft beim Abgleich der Ausführung. Schnitt- und Werberechte sowie die drei Originalaufnahmen A bis C sind weiterhin offen. Die vollständige direkte Liste des privaten Materialordners enthielt keine Dateien.
 
 Beim bestehenden CJ-Vorgang zur 470-ml-Ölsprühflasche führte die Postfach-Gegenprobe ausschliesslich zur bereits ausgewerteten Antwort vom 28.11. CJ verweist auf die Variantenbilder der Produktseite. Ein neuer Bild- oder Rechtebeleg lag nicht vor. Es wurde keine Nachricht versandt. Der native Notizbuch-Test blieb beim erneuten Verbindungsabbruch ohne bestätigten Abschluss.
+
+## Reise-Schmuckkästchen auf Deutsch und Französisch
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Set und Variante | Die acht Shopify-Fotos des Produkts 15448960434561 geprüft. Das Gruppenfoto trägt «15PCS» und zeigt rosa, grüne und weisse Kästchen. Das Massbild nennt 9,5 × 9,5 × 5 cm. | Eine kaufbare Variante 55878375735681 zu CHF 68.90. Die Texte beschreiben die abgebildeten Farben und die ungefähren Masse eines einzelnen Kästchens. [Set-Foto](https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6656cba0-522f-4ebf-bb5d-596199b0c6c8.png?v=1783197934) |
+| Deutsch | Produktbeschreibung und Suchbeschreibung veröffentlicht. Die Produktmerkmale stammen aus den Bildern. Der abgeschnittene Rabattteaser «Jetzt –10% mit Code…» ist aus der Suchbeschreibung entfernt. | Auf der deutschen Produktseite stehen die geprüften Texte, CHF 68.90 und «In den Warenkorb legen» für die richtige Variante. [DE](https://luxestyle.ch/products/15er-set-reise-schmuckkastchen-aus-pu-leder-461889?variant=55878375735681) |
+| Französisch | Erstmals französischen Produkttitel, Produktbeschreibung, SEO-Titel und Suchbeschreibung gespeichert. Die zwei Links im Produkttext führen zu den französischen Kollektionen. | Shopify meldete vier aktuelle Übersetzungen. Die Schweizer FR-Seite lieferte HTTP 200 mit französischem Titel und Suchtext, CHF 68.90, dem richtigen Variantenformular und aktivem «Ajouter au panier». Auch beide deutschen und beide französischen Kollektionsziele lieferten HTTP 200. [FR](https://luxestyle.ch/fr/products/15er-set-reise-schmuckkastchen-aus-pu-leder-461889?variant=55878375735681) |
+
+Der Sperrtag `rueckhol-0907` gilt weiterhin. Die Korrektur betraf nur den organischen Kaufweg. Eine Änderung der Darstellung in Suchmaschinen, im Merchant Center oder der Bestellzahl ist daraus nicht belegt.
