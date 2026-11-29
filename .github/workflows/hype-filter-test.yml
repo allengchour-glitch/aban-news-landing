@@ -62,6 +62,9 @@ jobs:
       - name: KI-Studio Werkzeuganfragen und manuelle Wiederaufnahme
         run: node functions/_studio_client.test.mjs
 
+      - name: KI-Helfer Abo (Start, Profil, Entwürfe, Portal, Zugang, Demo, Löschen)
+        run: node functions/_helfer.test.mjs
+
       # API-Tests nur ausführen, wenn die Datei bereits existiert
       - name: API-Tests (_api.test.mjs, optional)
         run: |

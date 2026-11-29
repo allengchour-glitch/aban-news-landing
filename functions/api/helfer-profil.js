@@ -1,0 +1,26 @@
+// GET/POST /api/helfer-profil — Firmenprofil und Kontostand (Authorization: Bearer kh_...).
+import { json, bereit, kontoAusSchluessel, kontoSchreiben, profilBereinigen, aboPruefen, aktiv, PLAENE, monat } from "../_helfer.mjs";
+
+async function laden(request, env) {
+  if (!bereit(env)) return { fehler: json({ ok: false, fehler: "Der Dienst ist gerade nicht verfügbar." }, 503) };
+  const k = await kontoAusSchluessel(env, request);
+  if (!k) return { fehler: json({ ok: false, fehler: "Zugang ungültig. Bitte «Zugang wiederherstellen» benutzen.", anmelden: true }, 401) };
+  return { k };
+}
+function stand(k) {
+  const n = k.nutzung && k.nutzung.monat === monat() ? k.nutzung.n : 0; const p = PLAENE[k.plan] || PLAENE.starter;
+  return { plan: k.plan, planName: p.name, aufgaben: p.aufgaben, limit: p.limit, genutzt: n, status: k.status, aktiv: aktiv(k), profil: k.profil || {} };
+}
+export async function onRequestGet({ request, env }) {
+  const { k, fehler } = await laden(request, env); if (fehler) return fehler;
+  await aboPruefen(env, k);
+  return json({ ok: true, ...stand(k) });
+}
+export async function onRequestPost({ request, env }) {
+  const { k, fehler } = await laden(request, env); if (fehler) return fehler;
+  let b; try { b = await request.json(); } catch { return json({ ok: false, fehler: "Ungültige Anfrage." }, 400); }
+  const p = profilBereinigen(b && b.profil);
+  if (p.firma.length < 2) return json({ ok: false, fehler: "Bitte den Firmennamen angeben." }, 400);
+  k.profil = p; await kontoSchreiben(env, k);
+  return json({ ok: true, ...stand(k) });
+}
