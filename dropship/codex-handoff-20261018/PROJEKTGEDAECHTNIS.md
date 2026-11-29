@@ -1,3 +1,13 @@
+# R342 · Gestaltbarer Baumwollbeutel auf Französisch · 29.11.2026
+
+Der Produkttitel, beide Suchtexte und die Farbauswahl sind für Produkt 15422819991937 auf Französisch veröffentlicht. In der mobilen Ansicht änderten sich URL und Bestellformular beim Wechsel von Beige zu Schwarz und zurück passend zur Auswahl. Beide Farben kosten CHF 32.90.
+
+Auf dem Arbeitszweig überspringt der allgemeine Übersetzer die redaktionellen französischen Produkttexte des Notizbuchs und des Beutels. Zwölf simulierte Fälle sind geprüft. Die laufenden Shopseiten enthalten weiterhin deutsche Langtexte und Editorbedienelemente. Der separate native Test des Notizbuch-Rollouts bleibt offen. Den Kaufnachweis im bestehenden Zeitplan fortführen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel) · [Arbeitszweig](https://github.com/allengchour-glitch/aban-news-landing/blob/ebf1d670d00dc829d22a088f9234b1370fc352cb/automation/translate_content.mjs)
+
+[LUXESTYLE_R342_20261129_BAUMWOLLBEUTEL_FR]
+
+---
+
 # R341 · Bildbeschreibungen der Motivtasse · 29.11.2026
 
 Alle sieben Originalfotos des Produkts 16617685287303 sind auf Deutsch und Französisch einzeln beschrieben. Das Schwalbenmotiv war auf mehreren Fotos als Schmetterlingsmuster bezeichnet. Die vier öffentlichen Aufrufe bestätigten alle 14 Bildtexte, die zum jeweiligen Link gehörende Auswahl und den sichtbaren Preis von CHF 19.90 pro Variante.

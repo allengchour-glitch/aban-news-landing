@@ -4207,3 +4207,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg und Quellen](https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive)
 
 [LUXESTYLE_R341_20261129_TASSENMOTIVE]
+
+### Ergänzung R342 · Französischer Kaufweg für den Baumwollbeutel
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktseite | Zwei Fotos, beide Varianten und den Bio-Baumwollstoff anhand der Herstellerdaten geprüft. Titel, SEO und Farbauswahl auf Französisch registriert. | Sechs FR-Felder live. Je zwei DE-/FR-Seiten bestätigten Variante und CHF 32.90. |
+| Mobilansicht | Auf 390 Pixeln «Noir» und anschliessend «Beige (Oyster)» gewählt. | URL und Kaufformular wechselten jeweils gemeinsam auf die korrekte Variante. |
+| Übersetzungsprogramm | Das Überschreiben redaktioneller französischer Felder simuliert und für den Beutel und das Notizbuch im Arbeitszweig verhindert. | Zwölf simulierte Fälle bestanden. Die produktive Übernahme und der native Editor-Prüflauf bleiben offen. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel)
+
+[LUXESTYLE_R342_20261129_BAUMWOLLBEUTEL_FR]

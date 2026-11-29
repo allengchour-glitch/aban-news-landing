@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 341,
-  "updatedAt": "2026-11-29T00:00:40Z",
+  "revision": 342,
+  "updatedAt": "2026-11-29T00:15:25Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51282,6 +51282,15 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
       ]
+    },
+    {
+      "revision": 342,
+      "at": "2026-11-29T00:15:25Z",
+      "summary": "FR-Kaufweg des gestaltbaren Baumwollbeutels live korrigiert und mobil in beiden Farben geprüft. Schutz für redaktionelle FR-Produkttexte im Arbeitszweig gespeichert.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ebf1d670d00dc829d22a088f9234b1370fc352cb/automation/translate_content.mjs"
+      ]
     }
   ],
   "salesGoal": {
@@ -84765,6 +84774,45 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/fef6325d720a2116285d069a5fda55d3a38a9122/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-für-die-beiden-tassenmotive",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch"
+    ]
+  },
+  "addendum342": {
+    "localDate": "2026-11-29",
+    "appliesTo": "R341",
+    "productId": "15422819991937",
+    "verifiedVariants": [
+      "55777965539713",
+      "67668293124487"
+    ],
+    "price": "32.90",
+    "currency": "CHF",
+    "storefront": {
+      "frFields": 6,
+      "verifiedProductPages": 4,
+      "mobileWidth": 390,
+      "mobileSwitches": 2
+    },
+    "translationGuard": {
+      "branch": "claude/luxestyle-status-tztnn1",
+      "commit": "ebf1d670d00dc829d22a088f9234b1370fc352cb",
+      "productIds": [
+        "15451569324417",
+        "15422819991937"
+      ],
+      "locale": "fr",
+      "keys": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "simulatedChecks": 12,
+      "productionRunConfirmed": false
+    },
+    "editorNativeTest": "Projektverbindung während Dateiübertragung abgebrochen, nativer Teststart unbestätigt",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/9d88a446132bb02175d43feff500bbe88586a056/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-kaufweg-für-den-gestaltbaren-baumwollbeutel",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ebf1d670d00dc829d22a088f9234b1370fc352cb/automation/translate_content.mjs"
     ]
   }
 }
