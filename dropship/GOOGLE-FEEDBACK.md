@@ -1,8 +1,8 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-11-28T21:48Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-11-29T17:53Z
 
-Gescannt: 56637 aktive Produkte in 227 Seiten (vollständig), 1648 s. Meldungen nur für Shopping Ads (ignoriert): 3963.
+Gescannt: 56860 aktive Produkte in 228 Seiten (vollständig), 255 s. Meldungen nur für Shopping Ads (ignoriert): 3979.
 
-Rückmeldungs-Abdeckung (21.10.2026): 50929 von 56637 aktiven Produkten (89.9 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 781 / 2310, jüngste Rückmeldung 2026-11-28T20:59:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 51236 von 56860 aktiven Produkten (90.1 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 926 / 2244, jüngste Rückmeldung 2026-11-29T17:53:19Z.
 
 ## Free-Listings-Blocker: 33
 
@@ -10,16 +10,17 @@ Rückmeldungs-Abdeckung (21.10.2026): 50929 von 56637 aktiven Produkten (89.9 %)
 |---|---:|---:|---:|
 | Restricted adult content | 9 | 0 | 9 |
 | Promotional overlay on image | 7 | 0 | – |
-| Sale of live animals | 6 | 0 | – |
 | Tobacco products & related equipment | 6 | 0 | – |
+| Sale of live animals | 5 | 0 | – |
 | Item pending processing | 2 | 0 | – |
 | Adult-oriented content | 2 | 0 | 2 |
 | Image not processed | 1 | 0 | – |
+| Unable to show image | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 329
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 252
 
-- Title under review: 283
-- Image under review: 46
+- Title under review: 209
+- Image under review: 43
 
 Verweildauer (dropship/_google_pruefung_seit.json): 1 länger als 14 Tage, ältestes seit 2026-10-19.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -30,27 +31,27 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Missing shipping info in some countries [LI]: 2021
+- Missing shipping info in some countries [LI]: 1842
 - Alcoholic beverages [LI]: 3
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 262
+- Inappropriate image: 260
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 59
+- Personalized advertising: personal hardships: 60
 - Personalized advertising: Sexual interests: 9
 - Personalized advertising: legal restrictions: 5
 - Personalized advertising: Identity and belief: 3
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 21
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 4
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
@@ -69,21 +70,12 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 ### Promotional overlay on image (7)
 
 - wiederaufladbare-led-gesichtsmaske-309696
-- 2-in-1-ol-spruhflasche-fur-kuche-bbq-376320
 - reflektierende-halsband-identifikationsplakett-31c087
 - 3-teiliges-fraser-set-fur-holzbearbeitung-3-st-956800
 - business-travel-rucksack-mit-laptopfach-025280
 - focallure-plumpmax-lip-glow-high-shine-591616
 - handradiger-nuss-und-kasebrecher-619100
-
-### Sale of live animals (6)
-
-- hundeweste-in-jeansoptik-626560
-- musikalischer-hupfball-fur-hunde-0ae969
-- halsbandglockchen-fur-haustiere-2er-set-468800
-- geflochtene-hundeleine-196288
-- schnuffelteppich-fur-hunde-689a4e
-- katzenpullover-fur-herbst-und-winter-616000
+- faltbare-doppel-futternapfe-fur-unterwegs-411328
 
 ### Image not processed (1)
 
@@ -103,12 +95,24 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - automatischer-lockenstab-usb-ladefunktion-412608
 - cigarren-etui-aus-pu-leder-8er-8-stuck-473344
 
+### Sale of live animals (5)
+
+- musikalischer-hupfball-fur-hunde-0ae969
+- halsbandglockchen-fur-haustiere-2er-set-468800
+- geflochtene-hundeleine-196288
+- schnuffelteppich-fur-hunde-689a4e
+- katzenpullover-fur-herbst-und-winter-616000
+
 ### Adult-oriented content (2)
 
 - brustgeschirr-mit-leine-fur-haustiere-513856
 - tpr-aktivspielzeug-fur-hunde-625000
 
-### wartet: Image under review (46) — die ältesten zuerst
+### Unable to show image (1)
+
+- outdoor-sportrucksack-fur-klettern-25-l-5c336a
+
+### wartet: Image under review (43) — die ältesten zuerst
 
 - 10-teiliges-silikon-kuchenhelfer-set-986048 (seit 2026-11-23)
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
@@ -120,11 +124,7 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - matter-langanhaltender-flussiglippenstift-606500 (seit 2026-11-23)
 - minimalistischer-pendler-rucksack-fur-15-zoll-605600 (seit 2026-11-23)
 - multifunktionale-reise-und-businesstasche-602600 (seit 2026-11-23)
-- multifunktionaler-xxl-rucksack-fur-damen-620200 (seit 2026-11-23)
-- sitzkissen-mit-integrierter-ruckenlehne-616400 (seit 2026-11-23)
 - 6-teiliges-reise-organizer-set-fur-kleidung-359040 (seit 2026-11-24)
-- holzbearbeitungs-bohrlehre-fur-gerade-locher-623500 (seit 2026-11-24)
-- holzkorb-fur-fruchte-und-gemuse-609800 (seit 2026-11-24)
 - smartwatch-mit-sprachassistent-offline-zahlung-602800 (seit 2026-11-24)
 - v-face-gerat-634100 (seit 2026-11-24)
 - wimpern-augenbrauen-serum-620200 (seit 2026-11-24)
@@ -137,7 +137,6 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - dtx-smartwatch-1-78-hd-sport-alarm-356160 (seit 2026-11-26)
 - eismaschine-fur-zuhause-6b807f (seit 2026-11-26)
 - eleganter-freizeit-rucksack-fur-damen-925120 (seit 2026-11-26)
-- gps-armband-fur-senioren-mit-notruffunktion-610944 (seit 2026-11-26)
 - intelligente-fernbedienung-mit-air-mouse-643f1b (seit 2026-11-26)
 - kabinett-sichtschutzvorhang-611000 (seit 2026-11-26)
 - katzenwasserschussel-aus-keramik-607936 (seit 2026-11-26)
@@ -150,16 +149,20 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5 (seit 2026-11-26)
 - thermobeker-edelstahl-600ml-636200 (seit 2026-11-26)
 - wandteppich-naturbaum-mit-sternenhimmel-456fc5 (seit 2026-11-26)
+- werkzeuggurteltasche-aus-robustem-oxford-b811f2 (seit 2026-11-26)
+- bruder-bworld-fahrradshop-fga063120 (seit 2026-11-27)
+- kellner-portemonnaie-fga45733 (seit 2026-11-27)
+- plusch-schildkrote-30-cm-fga17844 (seit 2026-11-27)
+- catnip-ball-beissfestes-katzenspielzeug-202880 (seit 2026-11-28)
 - …
 
-### wartet: Title under review (283) — die ältesten zuerst
+### wartet: Title under review (209) — die ältesten zuerst
 
 - hundegurt-zur-fluchtsicherung-medium-large-625500 (seit 2026-10-19)
 - 170-in-1-crv-stahl-schraubendreher-set-615600 (seit 2026-11-23)
 - 3-in-1-matt-high-gloss-konturpalette-780160 (seit 2026-11-23)
 - 3-in-1-winkel-und-lochlehre-fur-holz-615300 (seit 2026-11-23)
 - 3d-augenbrauen-gel-set-451712 (seit 2026-11-23)
-- 3d-silikon-gesichtsreinigungsburste-48c08c (seit 2026-11-23)
 - 45-farben-lidschatten-fur-den-fruhling-622000 (seit 2026-11-23)
 - 8-farben-eye-shadow-platte-706880 (seit 2026-11-23)
 - 8-teiliges-korkbohrer-set-fur-holz-307392 (seit 2026-11-23)
@@ -172,27 +175,28 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - antikollisionsring-fur-blinde-hunde-555200 (seit 2026-11-23)
 - atmungsaktiver-schulterschutz-fur-fitness-169024 (seit 2026-11-23)
 - aufbewahrungsbox-fur-obst-und-sussigkeiten-353408 (seit 2026-11-23)
-- aufblasbarer-hocker-mit-cartoon-fruchtmotiv-0bc2ca (seit 2026-11-23)
 - augenbrauen-styling-set-193728 (seit 2026-11-23)
-- ausziehbares-spulbecken-regal-627000 (seit 2026-11-23)
-- ausziehregal-fur-eckschrank-622400 (seit 2026-11-23)
 - backform-fur-pizza-und-brot-rechteckig-antihaf-341888 (seit 2026-11-23)
-- bambus-aroma-diffuser-39ab15 (seit 2026-11-23)
 - bambus-stil-keramikschale-in-regenhut-form-603800 (seit 2026-11-23)
 - bambusfaser-bettwasche-607300 (seit 2026-11-23)
 - benshang-glaswischer-fur-hohe-fenster-184128 (seit 2026-11-23)
 - besticktes-kissen-mit-quasten-45x45cm-130176 (seit 2026-11-23)
-- blau-gepunktetes-sofakissen-024384 (seit 2026-11-23)
 - blaues-hunde-gstaltli-42796b (seit 2026-11-23)
 - bohemian-strick-kissenbezug-mit-fransen-f7740b (seit 2026-11-23)
-- boho-geometrisches-kissenbezug-603800 (seit 2026-11-23)
 - boho-hundehalsband-037c67 (seit 2026-11-23)
 - boho-kissenbezug-mit-quasten-052992 (seit 2026-11-23)
-- boston-shaker-set-aus-edelstahl-und-acryl-606592 (seit 2026-11-23)
-- bronzing-bedrucktes-ripsband-fur-kleideraccess-928576 (seit 2026-11-23)
 - brosche-mit-mikro-pave-glanz-vogel-602100 (seit 2026-11-23)
 - brustgeschirr-kleiner-dinosaurier-mit-leine-d9be0c (seit 2026-11-23)
 - buntes-fisch-diamond-painting-rund-oder-eckig-380928 (seit 2026-11-23)
 - business-rucksack-mit-laptopfach-und-usb-ladea-969536 (seit 2026-11-23)
+- dekokissen-im-ethno-stil-mit-quasten-730240 (seit 2026-11-23)
+- dekokissen-im-nordischen-stil-987328 (seit 2026-11-23)
+- denim-hundeleine-verschiedene-grossen-114897 (seit 2026-11-23)
+- diy-rubik-s-cube-diamond-aufbewahrungsbox-043072 (seit 2026-11-23)
+- diy-sticknadel-set-mit-holzgriff-704320 (seit 2026-11-23)
+- doppel-kissenbezug-aus-baumwolle-mit-cartoon-p-632700 (seit 2026-11-23)
+- doppellagige-dicke-zugleine-33569f (seit 2026-11-23)
+- doppellagiger-vorhang-mit-sternenmuster-635712 (seit 2026-11-23)
+- drahtlose-ladekarte-mit-anti-verlust-tracker-607600 (seit 2026-11-23)
 - …
 
