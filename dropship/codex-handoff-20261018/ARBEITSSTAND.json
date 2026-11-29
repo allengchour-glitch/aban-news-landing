@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 377,
-  "updatedAt": "2026-11-29T06:12:03Z",
+  "revision": 378,
+  "updatedAt": "2026-11-29T06:20:37Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51573,6 +51573,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/78afdf5642a844836ee3b33c35a94fae2d91b6fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#ölflasche--einzelflasche-wählen-und-set-inhalt-einordnen"
       ]
+    },
+    {
+      "revision": 378,
+      "at": "2026-11-29T06:20:37Z",
+      "summary": "Beim einzelnen Leinwandbild die nicht variantengerecht belegte Gewichtsspanne entfernt und das Hauptfoto auf Deutsch und Französisch beschrieben. Den Ursprung der Ölflaschen-Gewichtszeile und die Wirkung des Backfills überprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/37c4389aff54544149640bf2550d83cc0e4277f6/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#leinwandbild--gewicht-und-hauptfoto"
+      ]
     }
   ],
   "salesGoal": {
@@ -86342,5 +86350,23 @@
       "newImagesOrRights": false
     },
     "next": "Sobald CJ eine neue Stückliste oder eindeutig nummerierte und freigegebene Originalbilder liefert, nur die belegten Set-Ausführungen vervollständigen."
+  },
+  "addendum378": {
+    "productId": "16615662354823",
+    "variantId": "67667365200263",
+    "priceCHF": "92.90",
+    "photoId": "77495686529415",
+    "edits": [
+      "de:Gewichtszeile entfernt",
+      "de:alt",
+      "fr:alt"
+    ],
+    "deFrPublicReadback": true,
+    "shopVariants": 1,
+    "inventoryTracking": false,
+    "inventoryPolicy": "CONTINUE",
+    "fulfilmentMapping": "auswahl-offen",
+    "oilBackfillReceipt": "dropship/_cj_specs_done.txt#L3926",
+    "next": "Für produktspezifische Gewichte bzw. die Erfüllungszuordnung die passende CJ-Variantennummer und eine Nettogewichtsquelle abwarten. Die zwei vorhandenen Produktdetailblöcke überspringt der geprüfte Backfill."
   }
 }

@@ -1,3 +1,9 @@
+# R378 · Leinwandbild und Gewichtsquelle · 29.11.2026
+
+Beim einzelnen Leinwandbild die nicht variantengerecht belegte Gewichtsspanne entfernt und das Hauptfoto auf Deutsch und Französisch beschrieben. Den Ursprung der Ölflaschen-Gewichtszeile und die Wirkung des Backfills überprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/37c4389aff54544149640bf2550d83cc0e4277f6/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#leinwandbild--gewicht-und-hauptfoto)
+
+[LUXESTYLE_R378_20261129_LEINWANDBILD_GEWICHT]
+
 # R377 · Ölflasche und nummerierte Sets · 29.11.2026
 
 Bei der 470-ml-Ölflasche den unbelegten Verweis auf den Set-Inhalt der Bilder und die deutsche Gewichtsangabe korrigiert. Der geprüfte direkte Variantenlink führt auf Deutsch und Französisch zur beigen Einzelflasche. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/78afdf5642a844836ee3b33c35a94fae2d91b6fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#ölflasche--einzelflasche-wählen-und-set-inhalt-einordnen)
