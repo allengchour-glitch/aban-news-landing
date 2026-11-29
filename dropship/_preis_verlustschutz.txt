@@ -363475,3 +363475,13 @@
 67870921294215	heben	49.90	53.90	42.99	2026-11-29	laptop-rucksack-polyester-614500
 67870921326983	heben	49.90	50.90	40.54	2026-11-29	laptop-rucksack-polyester-614500
 67870921359751	heben	49.90	53.90	42.99	2026-11-29	laptop-rucksack-polyester-614500
+68122427588999	heben	49.90	50.90	40.34	2026-11-29	retro-canvas-reisetasche-614400
+68122427621767	heben	49.90	50.90	40.34	2026-11-29	retro-canvas-reisetasche-614400
+68122427654535	heben	49.90	50.90	40.34	2026-11-29	retro-canvas-reisetasche-614400
+68122427687303	heben	49.90	50.90	40.34	2026-11-29	retro-canvas-reisetasche-614400
+68122427720071	heben	49.90	50.90	40.34	2026-11-29	retro-canvas-reisetasche-614400
+67870881874311	heben	49.90	50.90	40.65	2026-11-29	lassiger-herren-rucksack-mit-grossem-fassungsv-104960
+67870881907079	heben	49.90	50.90	40.65	2026-11-29	lassiger-herren-rucksack-mit-grossem-fassungsv-104960
+67866609779079	heben	49.90	50.90	40.34	2026-11-29	business-rucksack-wasserdicht-multifunktional-023616
+67866609811847	heben	49.90	50.90	40.34	2026-11-29	business-rucksack-wasserdicht-multifunktional-023616
+67866609844615	heben	49.90	50.90	40.34	2026-11-29	business-rucksack-wasserdicht-multifunktional-023616
