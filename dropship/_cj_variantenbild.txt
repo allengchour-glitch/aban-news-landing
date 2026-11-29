@@ -9711,3 +9711,10 @@ gid://shopify/Product/15496849326465	zugeordnet	18	Plateau-Sandalen mit Riemchen
 gid://shopify/Product/15496850276737	zugeordnet	30	Plateau-Clogs mit Schnalle
 gid://shopify/Product/15496851063169	zugeordnet	20	Spitze Ballerinas für Damen
 gid://shopify/Product/15496851882369	zugeordnet	24	Chunky-Sandalen mit Klettverschluss
+gid://shopify/Product/15496853029249	zugeordnet	55	Chunky-Heel Schuhe mit Metallschnallen
+gid://shopify/Product/15496891924865	zugeordnet	40	Keile-Sandalen mit Schnallenriemen
+gid://shopify/Product/15496981250433	zugeordnet	40	Wedgesandalen
+gid://shopify/Product/15496981512577	zugeordnet	21	Strand-Sandalen
+gid://shopify/Product/15496981741953	zugeordnet	37	Atmungsaktive Mesh Slip-on Schuhe
+gid://shopify/Product/15496981873025	zugeordnet	27	Bequeme Outdoor-Sandalen mit T-Riemen
+gid://shopify/Product/15496982135169	zugeordnet	40	Elegante High-Heel Sandalen im Sommer-Stil
