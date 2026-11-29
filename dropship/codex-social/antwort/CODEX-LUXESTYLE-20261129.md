@@ -343,3 +343,19 @@ Im deutschen Produktvergleich fehlte der Einstieg zum Mauspad mit einem Hinweis 
 Beide Ratgeber auf dem Handy geöffnet und den redaktionellen Link angeklickt. In beiden Sprachen stimmten Zielvariante, Kaufformular, CHF-Preis und Editoranker. Die bereits vorhandene französische Fassung nach der deutschen Änderung mit ihrem bisherigen Wortlaut wieder als aktuell bestätigt und öffentlich zurückgelesen. [Guide en français](https://luxestyle.ch/fr/pages/selbst-gestalten)
 
 Beim separaten Notizbuch-Test im bestehenden Verzeichnis `/dev/shm/luxe-r340-node-fb382d9a/recovery-1` erstmals `syntax.json` zurückgelesen. Fünf Dateien bestanden die native Syntaxprüfung (Exitcode 0, Node v24.22.1). PID 77925 war bereits beendet (Zustand Z). Ein Abschlussbeleg der weiteren Tests war bei der gezielten Abfrage nicht sichtbar. Anschliessend wurde die Verbindung zur Projektumgebung getrennt. Die nativen Funktionstests bleiben offen.
+
+## Welche Hülle passt zum Samsung Galaxy?
+
+Beim Gestalten führte die Empfehlung in beiden Ratgebern zuerst zum Galaxy-Modell. Die Produktauswahl fragt zuerst nach der Hüllenart. Der bisherige Produkttext «je nach Ausführung» erklärte die fehlenden Kombinationen nur allgemein und erschien auch auf der französischen Produktseite auf Deutsch. Für Produkt 16672778289543 alle 84 Varianten unter den 23 Galaxy-Modellen abgeglichen. Die Variantenliste war vollständig, alle 84 meldeten zum Prüfzeitpunkt `availableForSale=true`.
+
+| Geräte | Hüllenarten im überprüften Sortiment |
+|---|---|
+| Galaxy S26, S26 Plus und S26 Ultra | Hartschale matt oder glänzend |
+| Galaxy S20 FE und S21 FE | Hartschale matt, Hartschale glänzend oder Slim-Hülle |
+| Übrige 18 im Produkt aufgeführte Geräte | Matt, glänzend, klar und Slim |
+
+Die deutsche und französische Anleitung beschreiben jetzt die Reihenfolge der Auswahl und diese Modellunterschiede. Im Produkttext führen ein deutscher und ein französischer Link zur jeweiligen Kompatibilitätshilfe. Im Shopify-Rücklesen stimmte der eingebettete Editor mit dem zuvor geprüften Stand überein. [Ratgeber DE](https://luxestyle.ch/pages/selbst-gestalten#samsung-galaxy-huellen-coques) · [Guide FR](https://luxestyle.ch/fr/pages/selbst-gestalten#samsung-galaxy-huellen-coques)
+
+Auf dem Handy den Hilfe-Link von zwei echten Varianten geöffnet. Vom matten S26 (67813422596487, CHF 30.90) öffnete sich der deutsche Abschnitt, von der Slim-Hülle für das S20 FE (67813424136583, CHF 28.90) der französische. Der gewählte Artikel und der Editor blieben im ursprünglichen Tab erreichbar. Das Hauptfoto wurde visuell geprüft. Shopify verknüpfte mit diesen zwei Varianten kein eigenes Foto. [Galaxy S26 DE](https://luxestyle.ch/products/samsung-huelle-selbst-gestalten?variant=67813422596487) · [Galaxy S20 FE FR](https://luxestyle.ch/fr/products/samsung-huelle-selbst-gestalten?variant=67813424136583)
+ 
+Der unabhängige Notizbuch-Test blieb nach dem Verbindungsabbruch offen. Die nächste lokale Gegenprobe liest zuerst `recovery-1/standalone-attrappe.json` und `recovery-1/patch-core.json` sowie das zugehörige Log. Die bereits bestätigten fünf Syntaxprüfungen bleiben der letzte belegte native Stand.
