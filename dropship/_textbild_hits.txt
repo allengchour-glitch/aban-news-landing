@@ -19129,3 +19129,8 @@ gid://shopify/Product/16743985414535	25->0	Lichtwecker mit Farbwechsel und Schla
 gid://shopify/Product/16743993803143	64->0	LED-Baumdeko-Lichter 1800 mm
 gid://shopify/Product/16744055734663	49->3	Rucksack mit externer USB-Ladung für Business
 gid://shopify/Product/16744056422791	79->0	Tarnrucksack Outdoor 20-35 L
+gid://shopify/Product/16744126054791	46->0	LED-Rucksack mit 240 × 240 mm Display
+gid://shopify/Product/16744240185735	20->0	Canvas-Messenger-Tasche
+gid://shopify/Product/16744240480647	41->0	USB Neonlicht mit transparentem Rückpanel
+gid://shopify/Product/16744285536647	86->0	Transparente Acryl-Tischlampe mit Touch-Steuerung
+gid://shopify/Product/16744285766023	9->1	Wandlampe mit Schmetterlingsdesign – Nachtlicht
