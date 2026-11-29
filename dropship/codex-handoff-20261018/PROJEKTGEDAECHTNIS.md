@@ -1,3 +1,9 @@
+# R348 · Zwei personalisierbare T-Shirts im französischen Shop · 29.11.2026
+
+Auf der französischen Produktseite des personalisierbaren T-Shirts in drei Farben acht Texte übersetzt. Zwei Variantenlinks im Gestaltungsleitfaden führen nach öffentlichem Klick zum passenden Editor. Beim Wechsel von Schwarz / S auf Marineblau / 2XL stimmten Formular, Variante und Preis. Der Schutz vor automatischem Überschreiben der redaktionellen Produktfelder liegt geprüft im Arbeitszweig. Der Langtext und der eingebettete Editor enthalten weiterhin deutsche Passagen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop)
+
+[LUXESTYLE_R348_20261129_TSHIRT_FR]
+
 # R347 · Notizbuch-Teststand und Kaufabgleich · 29.11.2026
 
 Der native Notizbuch-Test hat die Eingabedateien geprüft und den Vergleich auf dem unveränderten Hauptzweig begonnen. Der Starter ist beendet. Ein Abschlussergebnis fehlt. Beim nächsten verfügbaren Projektzugang vorhandene Ergebnisdateien und einen allfälligen weiterhin laufenden Testprozess prüfen. Die Aufgabe für den Kaufabgleich ist aktiv und ihr nächster registrierter Termin war der 29.11. um 08.00 Uhr Zürich. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich)

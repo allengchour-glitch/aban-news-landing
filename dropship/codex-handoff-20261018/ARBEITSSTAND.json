@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 347,
-  "updatedAt": "2026-11-29T01:03:30Z",
+  "revision": 348,
+  "updatedAt": "2026-11-29T01:17:38.487Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51331,6 +51331,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich"
       ]
+    },
+    {
+      "revision": 348,
+      "at": "2026-11-29T01:17:38.487Z",
+      "summary": "Auf der französischen Produktseite des personalisierbaren T-Shirts in drei Farben acht Texte übersetzt. Zwei Variantenlinks im Gestaltungsleitfaden führen nach öffentlichem Klick zum passenden Editor.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop"
+      ]
     }
   ],
   "salesGoal": {
@@ -85051,6 +85059,39 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich"
+    ]
+  },
+  "addendum348": {
+    "appliesTo": "R347",
+    "localDate": "2026-11-29",
+    "productId": "15427283157377",
+    "locale": "fr",
+    "newTranslationFields": 8,
+    "guideId": "698444710273",
+    "guideVerified": [
+      {
+        "variantId": "55778083996033",
+        "priceCHF": "24.90",
+        "openedEditor": true
+      },
+      {
+        "variantId": "55794951258497",
+        "priceCHF": "27.90",
+        "openedEditor": true
+      }
+    ],
+    "selection": {
+      "variantId": "55794951553409",
+      "size": "2XL",
+      "colour": "Bleu marine",
+      "priceCHF": "29.90"
+    },
+    "guardCommit": "0f271f90935a7d0531b9f906d91763b8189e4f78",
+    "isolatedChecks": 14,
+    "productionExecutionConfirmed": false,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop"
     ]
   }
 }

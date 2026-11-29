@@ -4280,3 +4280,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich)
 
 [LUXESTYLE_R347_20261129_NOTIZBUCH_PRUEFSTAND]
+
+### Ergänzung R348 · T-Shirts im französischen Shop
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktsuche | Beim dreifarbigen T-Shirt drei Produkt- und SEO-Texte, zwei Auswahlbezeichnungen und drei Farbnamen auf Französisch ergänzt. | Acht Felder öffentlich bestätigt. Der Wechsel von Schwarz / S für CHF 27.90 auf Marineblau / 2XL für CHF 29.90 wählte die richtige Variante. |
+| Gestaltungsleitfaden | Die beiden Modelle anhand der Fotos und Druckkarten verglichen und getrennt verlinkt. | Beide Links im französischen Shop angeklickt. Die Einstiege führen zum weissen Modell in S für CHF 24.90 und zur schwarzen Ausführung des dreifarbigen Modells in S für CHF 27.90. |
+| Übersetzungsprogramm | Das dreifarbige T-Shirt im Arbeitszweig in die bestehende Ausnahmeliste aufgenommen. | 14 isolierte Prüfungen bestanden. Produktiver Einsatz offen. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b9563c4535a1ac4d8d8c6ec89b530b2be587218c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#zwei-personalisierbare-t-shirts-im-französischen-shop)
+
+[LUXESTYLE_R348_20261129_TSHIRT_FR]
