@@ -1,3 +1,9 @@
+# R344 · Beutel-Editor in Shop finden · 29.11.2026
+
+Deutschen Gestaltungshinweis für den Baumwollbeutel veröffentlicht. In Shop ist der Hinweis vor «Read more» auf 390 Pixeln Breite sichtbar. Der Händlerlink führt bis zum Editor. Die zwei Farbvarianten funktionieren auf luxestyle.ch weiterhin mit CHF 32.90. Bei späteren Versandtextänderungen die Position des Hinweises in Shop gegenprüfen. Die Typ- und Kategoriekorrektur aus R343 ist weiter offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor)
+
+[LUXESTYLE_R344_20261129_SHOP_BEUTEL_EDITOR]
+
 # R343 · Französische Druckvorschau beim Baumwollbeutel · 29.11.2026
 
 Die öffentliche Kaufhilfe zum gestaltbaren Beutel erklärt die deutsche Schaltfläche für die Druckvorschau auf Französisch. Beide direkten Farblinks öffneten auf dem Handyformat den richtigen Editor und die gewählte Variante für CHF 32.90. Ein privates Motiv ergab auf beiden Farben die gleiche Druckdatei und zwei farblich passende Produktvorschauen.

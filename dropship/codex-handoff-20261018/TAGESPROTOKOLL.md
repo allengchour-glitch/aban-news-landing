@@ -4233,3 +4233,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch)
 
 [LUXESTYLE_R343_20261129_DRUCKVORSCHAU_BEUTEL]
+
+### Ergänzung R344 · Beutel in Shop gestalten
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produkttext | Einen kurzen Gestaltungshinweis vor die bestehende deutsche Beutelbeschreibung gesetzt. | Bereits vor «Read more» auf der öffentlichen Shop-Produktseite sichtbar. |
+| Kaufweg | Den Händlerlink im Handyformat bis zum Editor verfolgt und beide Farbvarianten im deutschen Shop geladen. | HTTP 200 zum Editor 6.4.0. Beide Varianten zeigten CHF 32.90 und die jeweils richtige ID im Bestellformular. |
+| Wartung und Druck | Einen künftigen Editorwechsel mit dem gespeicherten Produkttext simuliert sowie das feste Druckdateifeld und den Weg bei fehlendem Motiv geprüft. | Der Absatz blieb beim simulierten Editorwechsel erhalten. Das feste Druckdateifeld war leer. Der Bestellhelfer stoppte in zwei isolierten Fällen ohne Druckdatei. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor)
+
+[LUXESTYLE_R344_20261129_SHOP_BEUTEL_EDITOR]

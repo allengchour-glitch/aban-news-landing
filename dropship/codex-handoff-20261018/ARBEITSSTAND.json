@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 343,
-  "updatedAt": "2026-11-29T00:34:36Z",
+  "revision": 344,
+  "updatedAt": "2026-11-29T00:42:00Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51299,6 +51299,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch"
       ]
+    },
+    {
+      "revision": 344,
+      "at": "2026-11-29T00:42:00Z",
+      "summary": "Deutschen Gestaltungshinweis für den Baumwollbeutel veröffentlicht. In Shop ist der Hinweis vor «Read more» auf 390 Pixeln Breite sichtbar. Der Händlerlink führt bis zum Editor.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor"
+      ]
     }
   ],
   "salesGoal": {
@@ -84891,6 +84899,43 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/6d849fcb80674fbcb4734e8aa942dcab0d1bd541/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckvorschau-für-den-baumwollbeutel-auf-französisch"
+    ]
+  },
+  "addendum344": {
+    "localDate": "2026-11-29",
+    "appliesTo": "R343",
+    "productId": "15422819991937",
+    "field": "descriptionHtml",
+    "language": "de",
+    "variantIds": [
+      "55777965539713",
+      "67668293124487"
+    ],
+    "priceCHF": "32.90",
+    "shopPage": {
+      "newCopyVisibleBeforeReadMore": true,
+      "viewportWidth": 390,
+      "referralStatus": 200,
+      "editorVersion": "6.4.0",
+      "defaultVariant": "55777965539713"
+    },
+    "nativeStore": {
+      "productHtmlCompared": true,
+      "existingEditorAndPhotosVerified": true,
+      "variantsChecked": 2
+    },
+    "maintenance": {
+      "simulatedDescriptionReplacement": true,
+      "idempotenceConfirmed": true,
+      "deliveryTextMayMoveAboveHelp": true
+    },
+    "printFile": {
+      "staticProductMetafieldPresent": false,
+      "simulationsWithoutDesign": 2,
+      "realOrderTest": false
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/4c19bc207a95e79711a66e880bdeb3c7bc9bc259/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zum-beutel-editor"
     ]
   }
 }
