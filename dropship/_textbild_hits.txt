@@ -19146,3 +19146,4 @@ gid://shopify/Product/16744500199815	54->1	Panda LED Nachtlicht mit Touch & Fern
 gid://shopify/Product/16744500330887	24->0	Business-Tasche mit Schultergriff – hellbraun
 gid://shopify/Product/16744503804295	62->0	Silikon-Nachtlampe mit wiederaufladbarem Akku
 gid://shopify/Product/16744503902599	8->0	3D LED Herzballon Nachtlicht mit USB
+gid://shopify/Product/16744848556423	8->0	3D LED Herzballon Nachtlicht
