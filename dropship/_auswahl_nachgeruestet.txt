@@ -4008,3 +4008,6 @@
 16742230000007	Farbe:8:8	2026-11-27	einfarbiges-leinenkissen-fur-das-wohnzimmer-915392
 16742810157447	Typ:5:5	2026-11-27	led-tierform-nachtlicht-mit-bewegungssensor-02bd38
 16742802653575	Farbe:2:2	2026-11-27	induktions-nachtlicht-mit-pir-sensor-bb768d
+15499303944577	Modell:2:2	2026-11-29	mildes-haarentfernungsspray-636000
+15524870881665	Grösse:4:4	2026-11-29	kunstliche-nagel-katzenpfote-627400
+15500928876929	Leistung:4:4	2026-11-29	solarpanel-mit-dual-usb-anschluss-327808

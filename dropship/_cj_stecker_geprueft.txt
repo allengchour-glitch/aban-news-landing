@@ -1200,3 +1200,12 @@
 16741631492487	unklar-eu-vorhanden:EU/UK/US	2026-11-27	Multifunktionaler Infrarot-Haarlockenstab
 16741635752327	unklar-eu-vorhanden:EU/UK/US	2026-11-27	Keramik-Glätteisen mit 4 Temperaturstufen und drehbarem Grif
 16741636833671	unklar-eu-vorhanden:EU/UK/US	2026-11-27	Heissluft-Stylingkamm mit Negativionen
+16741664981383	mehrere-varianten	2026-11-29	Kinderzimmer Deckenleuchte mit LED-Rücklicht
+16741665767815	eu-variante-belegt	2026-11-29	Portabler Haarglätter & Lockenstab 50 W
+16741837701511	mehrere-varianten	2026-11-29	LED-Schreibtischlampe mit kabellosem Ladegerät
+16741854970247	mehrere-varianten	2026-11-29	IPL-Haarentfernungsgerät für Damen
+16742262571399	mehrere-varianten	2026-11-29	Nachtlicht mit Bluetooth-Lautsprecher und 10 W Wireless-Lade
+16743017054599	kein-stecker-merkmal	2026-11-29	UFO Nachtlicht mit Ladestation für Schreibtisch
+16744385315207	eu-variante-belegt	2026-11-29	RGB Stoffrunder Stehlampe mit App-Steuerung
+16745102737799	kein-stecker-merkmal	2026-11-29	Kapsel-Kaffeemaschine, schwarz, 0.5 L
+16745117188487	unklar-eu-vorhanden:EU/US	2026-11-29	RGB-Stehlampe mit Fernbedienung und Musikmodus

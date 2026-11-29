@@ -13934,3 +13934,4 @@ schmetterling-ohrhanger-papillon-kristall-grun	-	-	-	unklar keine CJ-SKU	landese
 ohrhanger-fleur-herz-mit-trockenblumen-gold	-	-	-	unklar keine CJ-SKU	landeseite
 statement-ohrstecker-etincelle-blute-kristall	-	-	-	unklar keine CJ-SKU	landeseite
 halskette-rosee-kristall-tropfen-silber	2606160129121627800	16	4.57	ok	landeseite
+messer-und-besteckhalter-aus-edelstahl-be6a55	2DBFD52D-1518-4E01-8B27-3688278FDFB6	16	17.32	ok	klinge
