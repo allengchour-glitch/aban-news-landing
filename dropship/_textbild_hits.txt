@@ -19147,3 +19147,6 @@ gid://shopify/Product/16744500330887	24->0	Business-Tasche mit Schultergriff –
 gid://shopify/Product/16744503804295	62->0	Silikon-Nachtlampe mit wiederaufladbarem Akku
 gid://shopify/Product/16744503902599	8->0	3D LED Herzballon Nachtlicht mit USB
 gid://shopify/Product/16744848556423	8->0	3D LED Herzballon Nachtlicht
+gid://shopify/Product/16744849113479	59->2	Reise-Tasche Schulterpolster aus Polyester
+gid://shopify/Product/16744849146247	14->0	Mushroom Tischlampe – kleine Nachtlicht
+gid://shopify/Product/16744849179015	73->0	Astronauten-Nachtlicht mit Projektion

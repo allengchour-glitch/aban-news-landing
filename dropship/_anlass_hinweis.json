@@ -1,6 +1,6 @@
 {
- "stand": "2026-11-29T16:06Z",
- "scharf": false,
+ "stand": "2026-11-29T16:09Z",
+ "scharf": true,
  "hinweise": [
   {
    "tag": "weihnachten",
@@ -135,12 +135,10 @@
    "link": "/collections/spielzeug-ch-lager"
   }
  ],
- "metafeld_aktuell": false,
- "metafeld_updated": "2026-11-29T15:40:40Z",
+ "metafeld_aktuell": true,
+ "metafeld_updated": "2026-11-29T16:09:23Z",
  "block_im_theme": true,
- "befunde": [
-  "Metafeld luxe.anlass_hinweis nicht aktuell — SCHARF=1 schreibt es"
- ],
+ "befunde": [],
  "zubehoer": null,
  "fanartikel_front": null
 }
