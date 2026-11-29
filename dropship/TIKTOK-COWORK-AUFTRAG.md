@@ -1510,9 +1510,11 @@ Alles auf luxestyle.ch
 **Slides in dieser Reihenfolge:**
 
 1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_e3cc6a55-53d6-449e-b3df-94bcda0e37b6.jpg?v=1795968915
+2. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02_7e0904fc-4901-4981-b4e8-5de82a8c21f7.jpg?v=1795969155
 3. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03_642b6b41-84df-4b09-90d6-119e6f04068a.jpg?v=1795968923
 4. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04_a61eafda-073d-4000-8557-39199c3bd917.jpg?v=1795968930
 5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_c3bb87e5-7b5d-49d5-979c-29307fb18f80.jpg?v=1795968937
+6. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/06_f0746bee-60eb-41fd-94ab-2cd8d9e86af7.jpg?v=1795969162
 7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_a552db33-7c08-4e0e-80e1-5c0eea2d0e9f.jpg?v=1795968945
 
 ---
@@ -1583,7 +1585,42 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-70-1008-clean
 
 ---
 
-## 56. `top-5-unter-80-0901`
+## 56. `top-5-unter-70-1129`
+
+**Caption:**
+
+```
+5 Trend-Teile unter CHF 70 🇨🇭
+
+1. Kabellose Ionen-Glättbürste mit LCD-Anzeige · CHF 55.90
+2. Blumen-Ohrstecker mit Strass & Perlen · CHF 29.90
+3. USB Weltraum Kapsel Sternenprojektor · CHF 28.90
+4. Multifunktionaler Sandwich- und Waffelautomat · CHF 67.90
+5. Blumenkleid mit Schnürung · CHF 24.90
+
+Kleiner Schweizer Shop aus Belp, kein Konzern. Lieferzeit steht auf jeder Produktseite · 30 Tage Rückgabe · TWINT oder Rechnung.
+Fragen? Schreib sie in die Kommentare 👇
+Alles auf luxestyle.ch
+
+#luxestyle #shoppingschweiz #techschweiz #technik #gadgets
+```
+
+**Video (stumm, für Trend-Sound):**
+https://cdn.shopify.com/s/files/1/0943/6856/3585/files/top-5-unter-70-1129-clean.mp4?v=1795969210
+
+**Slides in dieser Reihenfolge:**
+
+1. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01_62dbfc83-7248-4f67-bab2-beb53ea417a5.jpg?v=1795969165
+2. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/02_4e567144-4844-45a7-8d56-630afdf9f3e3.jpg?v=1795969172
+3. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/03_2b89dd61-4de9-4edc-882a-9cb31c38f574.jpg?v=1795969179
+4. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/04_32a39b07-9017-4133-9830-7a39eff09238.jpg?v=1795969183
+5. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/05_eb915108-e9ae-4198-87ee-35ae63badfaa.jpg?v=1795969189
+6. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/06_324d5f12-9931-4286-a2a2-e7e767f31273.jpg?v=1795969196
+7. https://cdn.shopify.com/s/files/1/0943/6856/3585/files/07_7a8ddbd9-0ea7-47a9-b1d1-e4becbee2cda.jpg?v=1795969203
+
+---
+
+## 57. `top-5-unter-80-0901`
 
 **Caption:**
 
@@ -1614,7 +1651,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 57. `top-5-unter-80-0903`
+## 58. `top-5-unter-80-0903`
 
 **Caption:**
 
@@ -1645,7 +1682,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 58. `top-5-unter-80-0913`
+## 59. `top-5-unter-80-0913`
 
 **Caption:**
 
@@ -1677,7 +1714,7 @@ Alles auf luxestyle.ch
 
 ---
 
-## 59. `vakuumierer-kabellos-lebensmittel`  ⛔ GESPERRT
+## 60. `vakuumierer-kabellos-lebensmittel`  ⛔ GESPERRT
 
 ⛔ **Nicht posten.** Das Produkt ist nicht mehr ACTIVE oder nicht im Onlineshop — der Beitrag würde auf eine tote Seite führen.
 
@@ -1704,7 +1741,7 @@ https://cdn.shopify.com/s/files/1/0943/6856/3585/files/vakuumierer-kabellos-lebe
 
 ---
 
-## 60. `verstellbare-teleskop-faszienrolle-aus-schaums-877824`
+## 61. `verstellbare-teleskop-faszienrolle-aus-schaums-877824`
 
 **Caption:**
 
@@ -1727,7 +1764,7 @@ Code WELCOME10 für −10%
 
 ---
 
-## 61. `verzierte-blockabsatz-damenstiefel-oberschenke-628000`
+## 62. `verzierte-blockabsatz-damenstiefel-oberschenke-628000`
 
 **Caption:**
 
@@ -1751,7 +1788,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 62. `warme-lederhandschuhe-mit-fleecefutter-626600`
+## 63. `warme-lederhandschuhe-mit-fleecefutter-626600`
 
 **Caption:**
 
@@ -1775,7 +1812,7 @@ Jetzt im Shop 🇨🇭 luxestyle.ch
 
 ---
 
-## 63. `yoga-massagerolle-390720`
+## 64. `yoga-massagerolle-390720`
 
 **Caption:**
 
