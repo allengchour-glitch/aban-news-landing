@@ -4344,3 +4344,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Reise-Schmuckkästchen · Französisch | Produkttitel, Beschreibung und beide SEO-Felder übersetzt. Die zwei verlinkten französischen Kollektionen geöffnet. | FR öffentlich bestätigt. Auf DE und FR zeigt das Bestellformular Variante 55878375735681 zu CHF 68.90 mit aktivem Warenkorbbutton. [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch) |
 
 [LUXESTYLE_R354_20261129_REISE_SCHMUCKKAESTCHEN]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| SEO-Helfer | Mit dem Produktnamen des 15er-Sets den öffentlichen Fehler aus R354 in der Funktion `seoTitel` nachgestellt. Einen Patch für vollständige Textbausteine am bestehenden Helfer und seinen Tests vorbereitet. | Die ursprünglichen 63 V8-Prüfungen bestanden. Zwei der elf neuen Fälle erkannten den Fehler. Mit der Korrektur bestanden alle 74 Prüfungen. Beide Patchteile ergaben auf dem geprüften Hauptzweig exakt die getesteten Dateien. Eine produktive Übernahme ist offen. [Korrektur](https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch) |
+
+[LUXESTYLE_R355_20261129_SEO_BESCHREIBUNG]

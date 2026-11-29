@@ -1,3 +1,9 @@
+# R355 · Vollständige Suchbeschreibungen · 29.11.2026
+
+Der SEO-Helfer auf main erzeugt beim realen Produktnamen die zuvor öffentlich sichtbare, abgebrochene Rabattzeile bytegenau. Einen gezielten Korrekturpatch mit Regressionstest im Arbeitszweig hinterlegt. In V8 bestanden alle 74 Prüfungen. Die Übernahme in den laufenden Helfer ist offen. [Quellstand](https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78) · [Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch)
+
+[LUXESTYLE_R355_20261129_SEO_BESCHREIBUNG]
+
 # R354 · Reise-Schmuckkästchen im DE/FR-Kaufweg · 29.11.2026
 
 Beim 15er-Set Reise-Schmuckkästchen die deutsche Beschreibung und Suchbeschreibung sowie vier französische Produkt- und SEO-Felder veröffentlicht. Öffentlich zeigen beide Kaufwege die richtige Variante für CHF 68.90. Der Sperrtag `rueckhol-0907` bleibt im Produkt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch)

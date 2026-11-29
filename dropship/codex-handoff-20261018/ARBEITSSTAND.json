@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 354,
-  "updatedAt": "2026-11-29T02:03:26Z",
+  "revision": 355,
+  "updatedAt": "2026-11-29T02:06:05Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51387,6 +51387,15 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch"
       ]
+    },
+    {
+      "revision": 355,
+      "at": "2026-11-29T02:06:05Z",
+      "summary": "Der SEO-Helfer auf main erzeugt beim realen Produktnamen die zuvor öffentlich sichtbare, abgebrochene Rabattzeile bytegenau. Einen gezielten Korrekturpatch mit Regressionstest im Arbeitszweig hinterlegt. In V8 bestanden alle 74 Prüfungen. Die Übernahme in den laufenden Helfer ist offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78"
+      ]
     }
   ],
   "salesGoal": {
@@ -85441,6 +85450,26 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch"
+    ]
+  },
+  "addendum355": {
+    "appliesTo": "R354",
+    "localDate": "2026-11-29",
+    "mainCommit": "b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d",
+    "generator": "automation/lib/seo_titel.mjs",
+    "branchPatch": "dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch",
+    "sourceReproducedPreviousPublicMeta": true,
+    "tests": {
+      "runtime": "V8, ohne Shop- oder Netzwerkzugriff",
+      "before": 63,
+      "regressionsExposed": 2,
+      "after": 74
+    },
+    "deployed": false,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch",
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78"
     ]
   }
 }
