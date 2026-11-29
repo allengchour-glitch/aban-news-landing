@@ -167,16 +167,20 @@ def main():
     if REVIVE:
         return wiederbeleben()
     cur, treffer, geprueft, pod = None, [], 0, 0
+    gk = 0        # 29.11.2026: Geschenkkarten haben nie eine Lieferanten-SKU (Shopify liefert den Code) -> verschont
     schein = []   # SKU sieht aus wie eine Referenz, ist aber keine
     while True:
         d = gql('query($c:String){products(first:100,after:$c,query:"status:ACTIVE"){'
-                'pageInfo{hasNextPage endCursor} nodes{id title tags '
+                'pageInfo{hasNextPage endCursor} nodes{id title tags isGiftCard '
                 'variants(first:60){nodes{sku}}}}}', {"c": cur})
         pg = (d.get("data") or {}).get("products")
         if not pg:
             break
         for p in pg["nodes"]:
             geprueft += 1
+            if p.get("isGiftCard"):
+                gk += 1                        # 29.11.2026: luxestyle-gutschein wurde 11:36 UTC gedraftet (Seite 404)
+                continue
             if any((v["sku"] or "").strip() for v in p["variants"]["nodes"]):
                 # SKU vorhanden — aber trägt sie die FORM einer echten Referenz?
                 # Diese Klasse wird NUR GEMELDET, nicht gedraftet: ein zu strenges
@@ -200,7 +204,7 @@ def main():
         cur = pg["pageInfo"]["endCursor"]
 
     print(f"{geprueft} aktive Produkte | ohne jede Lieferanten-SKU: {len(treffer)} "
-          f"| POD ausgenommen: {pod}", flush=True)
+          f"| POD ausgenommen: {pod} | Geschenkkarten verschont: {gk}", flush=True)
     if schein:
         print(f"⚠️ {len(schein)} Produkte tragen eine SKU OHNE gültige Referenzform "
               f"(getarnte Slugs wie 'CJ-ANTIGRAV-HUMID' / 'cool-turtle') — nur gemeldet:",
