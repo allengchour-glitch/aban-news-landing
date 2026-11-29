@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 358,
-  "updatedAt": "2026-11-29T02:54:18Z",
+  "revision": 359,
+  "updatedAt": "2026-11-29T03:00:58Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51421,6 +51421,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel"
       ]
+    },
+    {
+      "revision": 359,
+      "at": "2026-11-29T03:00:58Z",
+      "summary": "Die Eingangsbestätigung des Schweizer-Marktplatzes ist eingetroffen. Die öffentliche Namenssuche beim Schweizer-Marktplatz und drei Seiten bei Shopping Total ergaben keinen eindeutig passenden Profileintrag. Beide Freischaltungen sind offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/65c400111bde3c5af57d05d3ff1db25c12d2e901/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einreichungen-bei-schweizer-marktplatz-und-shopping-total"
+      ]
     }
   ],
   "salesGoal": {
@@ -85628,6 +85636,31 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel"
+    ]
+  },
+  "addendum359": {
+    "localDate": "2026-11-29",
+    "appliesTo": "Organische Verzeichniseinträge für luxestyle.ch",
+    "schweizerMarktplatz": {
+      "receivedAt": "2026-11-28T20:27:32Z",
+      "evidence": "Eingangsbestätigung per E-Mail",
+      "publicQuery": "LuxeStyle",
+      "publicSearchResult": "Keine Einträge gefunden",
+      "publication": "unbestätigt"
+    },
+    "shoppingTotal": {
+      "submissionEvidence": "Inhaber-Screenshot",
+      "query": "LuxeStyle",
+      "results": 55,
+      "pagesRead": 3,
+      "domainCountercheckPages": 1,
+      "publicProfile": "unbestätigt"
+    },
+    "next": "Im bestehenden Lauf eine Freischaltung anhand der öffentlichen Profilseite und ihres Ziels luxestyle.ch bestätigen, sobald ein konkreter neuer Hinweis vorliegt.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/65c400111bde3c5af57d05d3ff1db25c12d2e901/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einreichungen-bei-schweizer-marktplatz-und-shopping-total",
+      "https://schweizer-marktplatz.ch/de/suche/?q=LuxeStyle",
+      "https://shoppingtotal.ch/suche/?what=LuxeStyle"
     ]
   }
 }

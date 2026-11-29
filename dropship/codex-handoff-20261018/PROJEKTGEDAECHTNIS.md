@@ -1,3 +1,9 @@
+# R359 · Zwei Schweizer Verzeichniseinträge · 29.11.2026
+
+Die Eingangsbestätigung des Schweizer-Marktplatzes ist eingetroffen. Die öffentliche Namenssuche beim Schweizer-Marktplatz und drei Seiten bei Shopping Total ergaben keinen eindeutig passenden Profileintrag. Beide Freischaltungen sind offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/65c400111bde3c5af57d05d3ff1db25c12d2e901/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einreichungen-bei-schweizer-marktplatz-und-shopping-total)
+
+[LUXESTYLE_R359_20261129_VERZEICHNISSE]
+
 # R358 · Französische Variantenwahl beim Wintermantel · 29.11.2026
 
 Für den gefütterten Wintermantel vier fehlende französische Variantenbeschriftungen veröffentlicht. Beim tatsächlichen mobilen Wechsel von Gris / M zu Noir / 6XL wechselten Bild, URL und Kaufformular zur passenden Variante zu CHF 30.90. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/bff89266f63bab2b2bc7b6f0f28c90a757c7d26a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-farb--und-grössenwahl-beim-wintermantel)

@@ -4371,3 +4371,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Notizbuch · native Prüfung | Vorherigen Loslöseprozess und bestehende Prüfdaten kontrolliert. Den Testsatz nach Quell- und Patchprüfung direkt gestartet. | Der Prüflauf hat PID 77925 und Node v24.22.1 gemeldet. Die weiteren Stufenergebnisse sind nach Verbindungsabbruch offen. |
 
 [LUXESTYLE_R358_20261129_WINTERMANTEL_FR]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Schweizer-Marktplatz | Die Eingangsbestätigung und die öffentliche Suche nach LuxeStyle geprüft. | Eingang am 28.11. um 21.27 Uhr bestätigt. Die Redaktion prüft die Anmeldung. |
+| Shopping Total | Alle drei Seiten der Namenssuche geprüft und mit der Domain gegengeprüft. | Unter 55 unscharfen Treffern kein eindeutiges öffentliches Profil identifiziert. Die Übermittlung ist durch den Inhaber-Screenshot belegt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/65c400111bde3c5af57d05d3ff1db25c12d2e901/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einreichungen-bei-schweizer-marktplatz-und-shopping-total) |
+
+[LUXESTYLE_R359_20261129_VERZEICHNISSE]
