@@ -4462,5 +4462,8 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Bereich | Was Codex gemacht hat | Ergebnis / Status |
 |---|---|---|
 | Notizbuch · Shop-Angebot und Editor | Beschreibung um einen Hinweis zum Händlerlink ergänzt. Den öffentlichen Kaufweg bis zur privaten Druckvorschau geprüft. Acht schnelle und einzelne Bildwechsel als Gegenprobe zu R372 abgeschlossen. | Zwei verschiedene Druckdateien für die Variante zu CHF 28.90, je 1725 × 2625 Pixel. Repo-Editorprüfung ohne Befund. Nach Abschluss des Bildwechsels stimmten Auswahl und zugänglicher Name in allen acht Abläufen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau) |
+| Notizbuch · französische Anleitung | Die französische Antwort im öffentlichen Gestaltungsratgeber präzisiert und am Handyformat bis zur Druckdatei geprüft. Französischen Produkttext mit Originaleditor privat getestet und als Entwurf gesichert. | Öffentlicher Rückseitentest und zwei private Vorschauen mit je 1725 × 2625 Pixeln. Variante 55893188411777, CHF 28.90. Die französische Langbeschreibung wartet auf die dauerhafte Einbindung des Editors. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1260f373dbf117b968486fd43f2dfee481d998bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-hilfe-zur-druckvorschau-des-notizbuchs) |
 
 [LUXESTYLE_R373_20261129_NOTIZBUCH_SHOP_KAUFWEG]
+
+[LUXESTYLE_R374_20261129_NOTIZBUCH_FR_ANLEITUNG]

@@ -1,3 +1,9 @@
+# R374 · Französische Hilfe zur Notizbuch-Vorschau · 29.11.2026
+
+Die französische Notizbuchhilfe im Gestaltungsratgeber nennt jetzt die sichtbaren Editor-Schaltflächen. Die Rückseitenvorschau funktionierte vom öffentlichen Ratgeber aus. Den separaten französischen Produkttext mit dem Originaleditor und zwei verschiedenen Druckdateien privat geprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1260f373dbf117b968486fd43f2dfee481d998bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-hilfe-zur-druckvorschau-des-notizbuchs)
+
+[LUXESTYLE_R374_20261129_NOTIZBUCH_FR_ANLEITUNG]
+
 # R373 · Vom Shop-Angebot in den Notizbuch-Editor · 29.11.2026
 
 Einen deutschen Einstieg in den Notizbuch-Editor im öffentlichen Shop-Angebot ergänzt. Vom gekürzten Text über den Händlerlink bis zu zwei verschiedenen PNG-Druckdateien für dieselbe Variante geprüft. Beim erneut untersuchten schnellen Galeriewechsel blieben nach dem Scrollen alle acht Abläufe synchron. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau)

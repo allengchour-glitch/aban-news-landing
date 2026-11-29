@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 373,
-  "updatedAt": "2026-11-29T05:36:46Z",
+  "revision": 374,
+  "updatedAt": "2026-11-29T05:47:57Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51541,6 +51541,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau"
       ]
+    },
+    {
+      "revision": 374,
+      "at": "2026-11-29T05:47:57Z",
+      "summary": "Die französische Notizbuchhilfe im Gestaltungsratgeber nennt jetzt die sichtbaren Editor-Schaltflächen. Die Rückseitenvorschau funktionierte vom öffentlichen Ratgeber aus. Den separaten französischen Produkttext mit dem Originaleditor und zwei verschiedenen Druckdateien privat geprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/1260f373dbf117b968486fd43f2dfee481d998bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französische-hilfe-zur-druckvorschau-des-notizbuchs"
+      ]
     }
   ],
   "salesGoal": {
@@ -86224,5 +86232,15 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/b37e9fee927110bd72a3ea017b63d05617faae66/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-shop-angebot-zur-beidseitigen-notizbuchvorschau"
     ]
+  },
+  "addendum374": {
+    "productId": "15451569324417",
+    "variantId": "55893188411777",
+    "collectionId": "689870963073",
+    "publicChange": "Französische FAQ, body_html. Rückseiten-Druckvorschau über den Produktlink öffentlich kontrolliert.",
+    "privateDraft": "dropship/codex-social/antwort/NOTIZBUCH-FR-TEXT.json",
+    "privateDraftRevision": "1260f373dbf117b968486fd43f2dfee481d998bd",
+    "editorStatus": "Eigene französische Langbeschreibung ausstehend. Privater Mobiltest mit originalem Editor und einer Druckdatei je gestalteter Seite erfolgreich.",
+    "next": "Bei einem dauerhaften Editor-Rollout die beiden französischen Textfragmente gegen die dann aktuelle deutsche Quelle und Richtlinien prüfen."
   }
 }
