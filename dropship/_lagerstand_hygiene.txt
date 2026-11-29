@@ -1192,3 +1192,5 @@ gid://shopify/Product/15469917700481	draft-ausverkauft	Engelflügel weiss mit LE
 gid://shopify/Product/15469989396865	draft-ausverkauft	Perücke Wuschelkopf
 gid://shopify/Product/15469941817729	reaktiviert	Kostüm Gothic Queen
 gid://shopify/Product/15470010663297	reaktiviert	Fliegerbrille
+gid://shopify/Product/15469973700993	draft-ausverkauft	Trachtenhemd Weinrot kariert
+gid://shopify/Product/15470026588545	draft-ausverkauft	Cat Minibagger
