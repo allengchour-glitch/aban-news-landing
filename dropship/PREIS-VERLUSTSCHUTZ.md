@@ -1,25 +1,21 @@
-# Preis-Verlustschutz — scharf 2026-11-29 20:10 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 20:17 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **16** · Varianten gehoben: **134** · gesperrt (Faktor > 2.0): 3
-- Median-Faktor der Hebungen: 1.09× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 16 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **11** · Varianten gehoben: **60** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.21× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 11 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Grünes Plissee-Kissen für Sofa | 33.90 | 27.92 | **34.90** | 1.03× |
-| Smarter Saugroboter für den Haushalt | 33.90 | 28.63 | **35.90** | 1.06× |
-| Doppelstöckiger Aufbewahrungskorb für Snacks & F | 33.90 | 28.84 | **35.90** | 1.06× |
-| Afrikanischer Baumwoll-Wax-Stoff mit Geometrie-P | 33.90 | 34.85 | **43.90** | 1.29× |
-| Multifunktionales Plank- und Sit-up-Trainingsger | 33.90 | 27.48 | **34.90** | 1.03× |
-| Kreatives Schwangerschaftskissen | 25.90 | 29.63 | **36.90** | 1.42× |
-| Instant Noodle Cup mit Deckel | 33.90 | 27.66 | **34.90** | 1.03× |
-| Regenbogen Salat- & Backschüssel-Set (9-teilig) | 33.90 | 27.49 | **34.90** | 1.03× |
-| Winter Outdoor Schneestiefel für Herren | 33.90 | 33.61 | **41.90** | 1.24× |
-| Knieschützer für Motorrad-Rennstrecke | 33.90 | 27.49 | **34.90** | 1.03× |
-| Chunky Heel French Style Damenschuhe | 33.90 | 27.41 | **34.90** | 1.03× |
-| Mini-Holzküche für Kinder | 33.90 | 27.28 | **34.90** | 1.03× |
-| Kingsoft Business-Freizeit-Rucksack | 32.90 | 32.45 | **40.90** | 1.24× |
-| Stossfester Computer-Rucksack | 33.90 | 27.33 | **34.90** | 1.03× |
-| Warme, wasserdichte Kinder-Schneestiefel | 33.90 | 27.25 | **34.90** | 1.03× |
+| Business Rucksack mit viel Stauraum | 33.90 | 27.27 | **34.90** | 1.03× |
+| Grosse Kleidersack-Reisetasche | 33.90 | 27.59 | **34.90** | 1.03× |
+| Reise-Computer-Rucksack mit grossem Fassungsverm | 33.90 | 27.41 | **34.90** | 1.03× |
+| Herren Hemd Slim Fit mit Manschettenknöpfen | 32.90 | 26.52 | **33.90** | 1.03× |
+| Wandregal für Küche und Haushalt | 32.90 | 32.18 | **40.90** | 1.24× |
+| Camouflage Rucksack für Herren | 33.90 | 27.65 | **34.90** | 1.03× |
+| Multifunktionales 3-Lagen Küchenregal | 33.90 | 27.77 | **34.90** | 1.03× |
+| Elegante High Heels mit Stiletto-Absatz | 33.90 | 32.37 | **40.90** | 1.21× |
+| Ba Bao Retro Canvas Rucksack | 33.90 | 27.33 | **34.90** | 1.03× |
+| Fairy Style Roman Sandalen mit Schnürung | 33.90 | 27.40 | **34.90** | 1.03× |
+| Bubble-Baumwollstoff mit Pflanzenmuster | 33.90 | 28.87 | **35.90** | 1.06× |
