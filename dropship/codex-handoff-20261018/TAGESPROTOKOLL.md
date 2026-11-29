@@ -4452,3 +4452,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Notizbuch · Übernahme in den Rollout | Einen isolierten Commit gegen den Hauptzweig erzeugt und die fünf Dateien mit dem getesteten Code verglichen. | Der GitHub-Vergleich enthält ausschliesslich die fünf erwarteten Dateien. Der bestehende Sammel-PR hat Mergekonflikte. Eine operative Übernahme und der französische Langtext stehen aus. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen) |
 
 [LUXESTYLE_R371_20261129_NOTIZBUCH_UEBERNAHME]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Notizbuch · Galerie | Zwölf Fotos visuell abgeglichen, zwölf DE-Bildtexte berichtigt und zwölf FR-Bildtexte veröffentlicht. Alle 15 Ansichten je Sprache mobil aufgerufen. | Mit einzelnem Wechsel stimmten alle 30 Bildnamen, Dateien und Auswahlzustände. Beim ersten schnellen Wechsel war der dritte Bildname vorübergehend leer. Beide Variantenformulare zeigten 55893188411777 zu CHF 28.90. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs) |
+
+[LUXESTYLE_R372_20261129_NOTIZBUCH_GALERIE]

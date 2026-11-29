@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 371,
-  "updatedAt": "2026-11-29T05:19:01Z",
+  "revision": 372,
+  "updatedAt": "2026-11-29T05:26:25Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51525,6 +51525,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen"
       ]
+    },
+    {
+      "revision": 372,
+      "at": "2026-11-29T05:26:25Z",
+      "summary": "Zwölf nummerierte Bildtexte des gestaltbaren Spiralnotizbuchs durch Beschreibungen der sichtbaren Motive ersetzt und auf Französisch ergänzt. Alle 15 Galeriebilder pro Sprache mit Dateinamen und zugänglichem Bildnamen auf den mobilen Kaufseiten für CHF 28.90 geprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs"
+      ]
     }
   ],
   "salesGoal": {
@@ -86134,6 +86142,39 @@
     "nextStep": "Nach Prüfung des regulären Übernahmewegs den Einzelcommit gezielt integrieren. Erst danach den übersetzten Produkttext mit aktuellem Digest und mobiler Gegenprobe registrieren.",
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen"
+    ]
+  },
+  "addendum372": {
+    "product": "15451569324417",
+    "variant": "55893188411777",
+    "imagesChanged": [
+      "69893796331905",
+      "77921664205191",
+      "77921664237959",
+      "77921664270727",
+      "77921664303495",
+      "77921664336263",
+      "77922156839303",
+      "77922156872071",
+      "77922156904839",
+      "77922156937607",
+      "77922156970375",
+      "77922157003143"
+    ],
+    "germanAltUpdated": 12,
+    "frenchAltAdded": 12,
+    "alreadyTranslated": 3,
+    "verifiedMobileViews": {
+      "de": 15,
+      "fr": 15
+    },
+    "screenReaderProbe": "Chromium AX, 390 Pixel, Einzelklicks. Beim ersten schnellen Wechsel blieb Bild 3 trotz sichtbarer Auswahl vorübergehend ohne AX-Namen.",
+    "editorAndFormVerified": true,
+    "priceChf": "28.90",
+    "orderQueryThisStep": false,
+    "nextStep": "Beim nächsten gezielten Galerietest die schnelle Bildfolge getrennt und reproduzierbar prüfen. Für die lange französische Produktbeschreibung gilt der Übernahmestand R371.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs"
     ]
   }
 }

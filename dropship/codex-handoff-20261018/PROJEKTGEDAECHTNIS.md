@@ -1,3 +1,9 @@
+# R372 · Notizbuchgalerie auf Deutsch und Französisch · 29.11.2026
+
+Zwölf nummerierte Bildtexte des gestaltbaren Spiralnotizbuchs durch Beschreibungen der sichtbaren Motive ersetzt und auf Französisch ergänzt. Alle 15 Galeriebilder pro Sprache mit Dateinamen und zugänglichem Bildnamen auf den mobilen Kaufseiten für CHF 28.90 geprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a02e9b100a5cf1919c92fd390d7dc60328c2cb1f/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#alle-galeriefotos-des-gestaltbaren-spiralnotizbuchs)
+
+[LUXESTYLE_R372_20261129_NOTIZBUCH_GALERIE]
+
 # R371 · Isolierter Commit für den Notizbuch-Rollout · 29.11.2026
 
 Den getesteten Patch als einzelnen Git-Commit gegen den aktuellen Hauptzweig bereitgestellt. Fünf Dateien im GitHub-Vergleich und vollständig gegen die erwartete Fassung geprüft. Das Notizbuch wartet auf Übernahme in den eingesetzten Runner. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/3301b9f36fc47b6821c81994e388839d51f36ab5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#übernahme-des-französischen-notizbuchtexts-prüfen)
