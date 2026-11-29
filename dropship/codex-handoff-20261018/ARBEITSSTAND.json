@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 353,
-  "updatedAt": "2026-11-29T01:54:16.241Z",
+  "revision": 354,
+  "updatedAt": "2026-11-29T02:03:26Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51379,6 +51379,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug"
       ]
+    },
+    {
+      "revision": 354,
+      "at": "2026-11-29T02:03:26Z",
+      "summary": "Beim 15er-Set Reise-Schmuckkästchen die deutsche Beschreibung und Suchbeschreibung sowie vier französische Produkt- und SEO-Felder veröffentlicht. Öffentlich zeigen beide Kaufwege die richtige Variante für CHF 68.90.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch"
+      ]
     }
   ],
   "salesGoal": {
@@ -85394,6 +85402,45 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug"
+    ]
+  },
+  "addendum354": {
+    "appliesTo": "Organischer DE-/FR-Kaufweg, Freigabe 28.11.2026",
+    "localDate": "2026-11-29",
+    "shopId": "94368563585",
+    "productId": "15448960434561",
+    "variantId": "55878375735681",
+    "sku": "CJ-2066705895255461889",
+    "price": "68.90",
+    "currency": "CHF",
+    "variantTracked": false,
+    "inventoryPolicy": "CONTINUE",
+    "setPhotoId": "69862689505665",
+    "dimensionsPhotoId": "69862689341825",
+    "sourceMediaCount": 8,
+    "fieldsWritten": {
+      "de": [
+        "body_html",
+        "meta_description"
+      ],
+      "fr": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ]
+    },
+    "publicReadback": {
+      "de": 200,
+      "fr": 200,
+      "sameVariant": true,
+      "cartButtonEnabled": true,
+      "collectionDestinations": 4
+    },
+    "socialBlockTag": "rueckhol-0907",
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch"
     ]
   }
 }

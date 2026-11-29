@@ -1,3 +1,9 @@
+# R354 · Reise-Schmuckkästchen im DE/FR-Kaufweg · 29.11.2026
+
+Beim 15er-Set Reise-Schmuckkästchen die deutsche Beschreibung und Suchbeschreibung sowie vier französische Produkt- und SEO-Felder veröffentlicht. Öffentlich zeigen beide Kaufwege die richtige Variante für CHF 68.90. Der Sperrtag `rueckhol-0907` bleibt im Produkt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch)
+
+[LUXESTYLE_R354_20261129_REISE_SCHMUCKKAESTCHEN]
+
 # R353 · Cascade Modell 1 – Quellenstand · 29.11.2026
 
 Für Cascade Modell 1 die fünf Shopify-Medien mit IDs und Änderungszeit erfasst. Die Variante ist direkt mit Bild 77410490384775 verknüpft. Es fehlen weiterhin Originalaufnahmen und Rechtebelege. Beim nächsten Eingang die Medienversionen zuerst vergleichen und die Werbe- und Schnittrechte separat prüfen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug)

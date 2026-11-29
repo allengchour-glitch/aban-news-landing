@@ -4337,3 +4337,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug)
 
 [LUXESTYLE_R353_20261129_CASCADE_MEDIENSTAND]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Reise-Schmuckkästchen · Deutsch | Alle acht Originalbilder, die einzige Variante und den abgeschnittenen Rabattteaser geprüft. Produkt- und Suchbeschreibung korrigiert. | DE öffentlich bestätigt. Das Set umfasst 15 Kästchen. Das Massbild zeigt ca. 9,5 × 9,5 × 5 cm pro Kästchen. |
+| Reise-Schmuckkästchen · Französisch | Produkttitel, Beschreibung und beide SEO-Felder übersetzt. Die zwei verlinkten französischen Kollektionen geöffnet. | FR öffentlich bestätigt. Auf DE und FR zeigt das Bestellformular Variante 55878375735681 zu CHF 68.90 mit aktivem Warenkorbbutton. [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/02201f0b9593ff027c5cd4f4f5094e6e949d9372/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-auf-deutsch-und-französisch) |
+
+[LUXESTYLE_R354_20261129_REISE_SCHMUCKKAESTCHEN]
