@@ -21739,3 +21739,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 25.11. 💸)
 
 - 2026-11-25 · 💸 **Betreiber «2 ja 4 ja»: Mindest-Stückgewinn Einkauf + CHF 8 (`mindest_stueckgewinn.py`, nur anheben, .90, ohne Streichpreis, POD/Editor gesperrt) startet automatisch nach der Black Week (Aufseher ab 30.11. 23 UTC, ~35'000 Produkte, Ø +CHF 3; Rückweg `--zurueck`, Messung 15.12.). Abbruch-Mail 2 mit 10-%-Code nur noch an E-Mail-Abonnenten (Klaviyo XEGbTB/SPNjDp). WELCOME10 ab CHF 40 (Punkt 3) NICHT freigegeben.**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. ⛏️)
+
+- 2026-11-26 · ⛏️ **Grind: Groq-429 bei 4 Runnern verwarf ~880 Produkte («skip(gemini)», CJ-Punkte verloren) → `groq_text.mjs` nutzt 5 Schlüssel + wartet `retry-after`; `cj_category_fill` holt beliebte Ware zuerst (`orderBy=listedNum`, Zeiger `_beliebt`).**
