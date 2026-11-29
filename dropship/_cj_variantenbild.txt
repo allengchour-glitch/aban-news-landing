@@ -9639,3 +9639,6 @@ gid://shopify/Product/15496511029633	zugeordnet	21	Vielseitige Sport- und Freize
 gid://shopify/Product/15496511062401	zugeordnet	35	Leinen-Baumwoll Hemdblusenkleid mit Taschen
 gid://shopify/Product/15496511127937	zugeordnet	14	Business-Freizeit Lederschuhe für Herren
 gid://shopify/Product/15496511193473	zugeordnet	25	Leinenhemd mit Reverskragen und langen Ärmeln
+gid://shopify/Product/15496511259009	zugeordnet	20	Frühlings Wildleder Freizeitschuhe
+gid://shopify/Product/15496511324545	zugeordnet	64	T-Shirt mit V-Ausschnitt und 3D-Effekt
+gid://shopify/Product/15496511390081	zugeordnet	14	Gefütterte, wasserdichte Herren-Winterschuhe

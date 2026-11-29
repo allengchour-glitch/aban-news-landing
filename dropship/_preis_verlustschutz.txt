@@ -365844,3 +365844,6 @@
 67948409356679	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700
 67948409389447	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700
 67948409422215	heben	41.90	44.90	35.71	2026-11-29	tragbares-nagelpoliergerat-langlebig-leistungs-625700
+68122669482375	heben	41.90	52.90	42.13	2026-11-29	gestrickter-kissenbezug-mit-fullung-538112
+67870924079495	heben	41.90	44.90	35.47	2026-11-29	leichter-multifunktionaler-rucksack-16-zoll-d7a770
+67870924112263	heben	41.90	44.90	35.47	2026-11-29	leichter-multifunktionaler-rucksack-16-zoll-d7a770
