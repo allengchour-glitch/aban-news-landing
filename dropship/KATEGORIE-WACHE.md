@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-29T14:15Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-29T16:01Z
 
-Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 11 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
+Aktive gescannt: 38 · ohne Kategorie: 38 · heute gesetzt: 37 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- hexenhut-mit-grossem-bogen-191680 · Accessoires → Apparel & Accessories > Clothing Accessories
-- u-formiges-babykissen-mit-fullung-563456 · Baby & Kinder → Baby & Toddler
-- schaltop-aus-kunstpelz-einseitig-493952 · Accessoires → Apparel & Accessories > Clothing Accessories
-- babyboy-jumpsuit-in-dunkelblau-59-cm-115712 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- usb-heizhut-mit-warme-und-schalsatz-035584 · Accessoires → Apparel & Accessories > Clothing Accessories
+- all-in-one-hut-schal-mit-halsband-613400 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- baby-overall-mit-blauem-karomuster-und-uberroc-617400 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- strickcape-mit-fellkragen-220416 · Accessoires → Apparel & Accessories > Clothing Accessories
+- aufhelllicht-fur-computer-handy-2000-mah-417088 · Elektronik → Electronics
+- baumwoll-babykleidungs-set-22-teilig-82cb4e · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
