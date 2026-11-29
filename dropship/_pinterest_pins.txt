@@ -67,3 +67,4 @@
 2026-11-23T11:19:43.777Z	herren-cargo-hose-trail-multi-pocket-outdoor	Herrenmode Schweiz	metricool:438629289	hype-jetzt	bild=roh
 2026-11-25T12:45:42.500Z	multifunktionaler-sandwich-und-waffelautomat-698432	Küche & Genuss	metricool:441686248	hype-jetzt	bild=roh
 2026-11-27T12:50:25.218Z	kubanische-gliederkette-mit-strass-45-cm-629400	Schmuck & Accessoires	metricool:444336063	neu-eingetroffen	bild=roh
+2026-11-29T13:22:12.268Z	farbenfrohe-aromatherapie-lampe-fur-schreibtis-334848	Schlaf & Aromatherapie	metricool:446397734	hype-jetzt	bild=roh

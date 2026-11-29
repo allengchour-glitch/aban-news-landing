@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-11-29 06:44 UTC
+# Social-Lernen — Stand 2026-11-29 13:20 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pinterest 436 · Facebook-Reels 101 · YouTube 88 → **672 Inhalte**; 8 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 259 · TikTok 150 · Pinterest 436 · Facebook-Reels 101 · YouTube 88 → **673 Inhalte**; 8 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -16,7 +16,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | mode | 114 | 1.23 | 1.01 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
 | fitness | 19 | 1.14 | 1.08 | ja |
-| allgemein | 153 | 1.02 | 1.00 | ja |
+| allgemein | 154 | 1.02 | 1.00 | ja |
 | schmuck | 31 | 0.99 | 1.00 | ja |
 | home | 151 | 0.98 | 1.00 | ja |
 | kueche | 48 | 0.96 | 0.98 | ja |
@@ -64,13 +64,13 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | instagram 21–24 | 36 | 1.04 | 1.06 | ja |
 | instagram 00–03 | 18 | 1.04 | 1.14 | ja |
 | instagram 09–12 | 42 | 1.02 | 0.97 | ja |
-| instagram 15–18 | 35 | 1.01 | 1.00 | ja |
+| instagram 15–18 | 35 | 1.02 | 1.00 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
 | youtube 15–18 | 33 | 1.00 | 1.18 | ja |
 | youtube 21–24 | 9 | 1.00 | 0.86 | ja |
 | pinterest 12–15 | 15 | 0.99 | 0.89 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
-| instagram 06–09 | 25 | 0.94 | 0.87 | ja |
+| instagram 06–09 | 26 | 0.93 | 0.87 | ja |
 | pinterest 00–03 | 13 | 0.93 | 0.78 | ja |
 | instagram 03–06 | 17 | 0.92 | 0.92 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
@@ -95,7 +95,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | #hundeliebe | 9 | 1.49 | 1.16 | ja |
 | #gadgets | 39 | 1.40 | 1.10 | ja |
 | #kochenmitliebe | 4 | 1.39 | 1.36 | ja |
-| #luftbefeuchter | 8 | 1.36 | 1.92 | ja |
+| #luftbefeuchter | 8 | 1.36 | 1.91 | ja |
 | #haustiere | 31 | 1.34 | 1.02 | ja |
 | #duftbefeuchter | 9 | 1.32 | 1.82 | ja |
 | #wichtelgeschenk | 7 | 1.32 | 1.20 | ja |
@@ -107,26 +107,26 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | #outdoor | 4 | 1.27 | 1.11 | ja |
 | #wohnideen | 27 | 1.27 | 1.13 | ja |
 | #nachtlicht | 9 | 1.26 | 1.05 | ja |
-| #swissstyle | 121 | 1.25 | 1.01 | ja |
+| #swissstyle | 121 | 1.26 | 1.01 | ja |
 | #wohnaccessoires | 4 | 1.24 | 1.24 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
 | #traktor | 3 | 1.21 | 1.09 | ja |
+| #stimmungslicht | 11 | 1.20 | 1.00 | ja |
 | #accessoires | 10 | 1.20 | 1.10 | ja |
 | #fundstück | 96 | 1.20 | 1.00 | ja |
-| #stimmungslicht | 11 | 1.20 | 1.00 | ja |
 | #wasserwellenlampe | 4 | 1.19 | 1.06 | ja |
 | #fashionschweiz | 51 | 1.19 | 1.00 | ja |
-| #lautsprecher | 10 | 1.18 | 1.30 | ja |
-| #ledlicht | 10 | 1.18 | 1.30 | ja |
+| #lautsprecher | 10 | 1.17 | 1.30 | ja |
+| #ledlicht | 10 | 1.17 | 1.30 | ja |
 | #onlineshopping | 109 | 1.17 | 1.00 | ja |
 | #sneaker | 4 | 1.16 | 1.38 | ja |
 | #smartwatch | 4 | 1.16 | 1.20 | ja |
 | #homedecor | 44 | 1.16 | 1.00 | ja |
 | #zuhause | 51 | 1.15 | 1.00 | ja |
 | #katze | 10 | 1.15 | 1.06 | ja |
+| #zirkonia | 4 | 1.15 | 1.21 | ja |
 | #christbaumdecke | 3 | 1.14 | 1.40 | ja |
-| #zirkonia | 4 | 1.13 | 1.16 | ja |
 | #shoppingschweiz | 96 | 1.13 | 0.98 | ja |
 | #haustier | 54 | 1.13 | 1.00 | ja |
 | #gemuesehobel | 5 | 1.12 | 1.08 | ja |
@@ -135,8 +135,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | #viral | 15 | 1.11 | 1.01 | ja |
 | #alltag | 109 | 1.11 | 1.00 | ja |
 | #vampir | 4 | 1.10 | 1.16 | ja |
-| #wohnen | 52 | 1.09 | 1.00 | ja |
 | #weihnachtsgeschenk | 15 | 1.09 | 1.00 | ja |
+| #wohnen | 52 | 1.09 | 1.00 | ja |
 
 ### Musik
 
@@ -170,7 +170,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | mode | 114 | 1.23 | 1.01 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
 | fitness | 19 | 1.14 | 1.08 | ja |
-| allgemein | 153 | 1.02 | 1.00 | ja |
+| allgemein | 154 | 1.02 | 1.00 | ja |
 | schmuck | 31 | 0.99 | 1.00 | ja |
 | home | 151 | 0.98 | 1.00 | ja |
 | kueche | 48 | 0.96 | 0.98 | ja |
@@ -197,14 +197,14 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | instagram 21–24 | 36 | 1.04 | 1.06 | ja |
 | instagram 00–03 | 18 | 1.04 | 1.14 | ja |
 | instagram 09–12 | 42 | 1.02 | 0.97 | ja |
-| instagram 15–18 | 35 | 1.01 | 1.00 | ja |
+| instagram 15–18 | 35 | 1.02 | 1.00 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
 | tiktok 00–03 | 1 | 1.00 | 1.01 | vorläufig |
 | youtube 15–18 | 33 | 1.00 | 1.18 | ja |
 | youtube 21–24 | 9 | 1.00 | 0.86 | ja |
 | pinterest 12–15 | 15 | 0.99 | 0.89 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
-| instagram 06–09 | 25 | 0.94 | 0.87 | ja |
+| instagram 06–09 | 26 | 0.93 | 0.87 | ja |
 | pinterest 00–03 | 13 | 0.93 | 0.78 | ja |
 | instagram 03–06 | 17 | 0.92 | 0.92 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
@@ -226,11 +226,11 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | Endlich Ruhe beim Gassi? | 8 | 1.49 | 2.51 | ja |
-| Dreifach-Ladegerät | 1 | 1.40 | 3.79 | vorläufig |
+| Dreifach-Ladegerät | 1 | 1.39 | 3.78 | vorläufig |
 | Das Gadget, das alle wollen | 1 | 1.35 | 3.35 | vorläufig |
 | Kennst du das schon? | 4 | 1.33 | 1.42 | ja |
 | Für die Katze, die alles darf | 3 | 1.31 | 1.58 | ja |
-| Lenkrad-Tisch | 1 | 1.28 | 2.65 | vorläufig |
+| Lenkrad-Tisch | 1 | 1.28 | 2.64 | vorläufig |
 | Charger Nachtlicht | 1 | 1.24 | 2.36 | vorläufig |
 | Neu bei LuxeStyle | 11 | 1.21 | 1.09 | ja |
 | LED-Velo-Blinklicht | 1 | 1.21 | 2.13 | vorläufig |
@@ -280,7 +280,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 | facebook video | 67 | 10 | 9 |
 | instagram bild | 10 | 19.2 | 21 |
 | instagram video | 64 | 38 | 35 |
-| tiktok bild | 14 | 251.5 | 247.5 |
+| tiktok bild | 15 | 244 | 241 |
 | tiktok video | 85 | 278 | 277 |
 | youtube bild | 6 | 47 | 45.5 |
 | youtube video | 59 | 138 | 127 |
@@ -289,7 +289,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 258 · TikTok 150 · Pi
 
 | Kanal Format | n | Median-Score |
 |---|---:|---:|
-| instagram bild | 109 | 15.2 |
+| instagram bild | 110 | 15.1 |
 | instagram karussell | 56 | 13.3 |
 | instagram reel | 93 | 36.4 |
 | tiktok reel | 150 | 271 |
