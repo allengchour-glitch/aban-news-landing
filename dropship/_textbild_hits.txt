@@ -19174,3 +19174,16 @@ gid://shopify/Product/16745064923527	36->2	3D LED Nachtlicht I LOVE YOU
 gid://shopify/Product/16745066692999	20->0	Klappbare LED-Tischlampe mit Akku
 gid://shopify/Product/16745073672583	46->2	Katzen-Geschirr mit Leinenvest, 1,2 m
 gid://shopify/Product/16745081340295	53->0	Aufstellbares Kinderspieltent
+gid://shopify/Product/16745087074695	43->0	LED-Neon-Wandlicht mit USB-Anschluss
+gid://shopify/Product/16745099559303	61->1	Winddichter Rollkragen-Polyester-Mantel für Hunde
+gid://shopify/Product/16745105817991	42->0	Hunderegenschirm aus wasserdichtem Taslan
+gid://shopify/Product/16745108341127	30->0	Messer- und Besteckhalter aus Edelstahl
+gid://shopify/Product/16745115287943	17->0	Schleifstein-Set für Küchenmesser
+gid://shopify/Product/16745115386247	17->1	Wandleuchte mit LED-Beleuchtung
+gid://shopify/Product/16745122824583	12->0	Tragbarer Smoothie-Mixer mit 650 ml
+gid://shopify/Product/16745145074055	8->0	Cashmere-ähnlicher Schal 195 × 40 cm
+gid://shopify/Product/16745145794951	31->0	Mini-Drohne mit Fernbedienung und USB-Ladung
+gid://shopify/Product/16745149464967	91->0	Wollschal mit Strickmuster
+gid://shopify/Product/16745168535943	27->0	U-förmiges Babykissen mit Füllung
+gid://shopify/Product/16745192554887	102->2	USB-Heizhut mit Wärme- und Schalsatz
+gid://shopify/Product/16745240854919	16->0	Baby-Strampler mit langen Ärmeln – 3 Stück
