@@ -159,3 +159,16 @@ Der letzte vollständige Kaufabgleich reichte bis 29.11., 00.05.50 Uhr Zürich. 
 |---|---|---|
 | Nativer Notizbuch-Test | Das bestehende Prüfverzeichnis und den Prozess während einer kurzen Verbindung zur Projektumgebung gelesen. | Der Starter protokollierte 45 geprüfte Quelldateien, den geprüften Patch und den Beginn des Vergleichslaufs auf dem unveränderten Hauptzweig. Danach endete das Protokoll. Der Starter war beendet (PID 76359, Zustand `Zs`), das Vergleichsprotokoll war leer und `done.json` fehlte. Ein nativer Testabschluss und die Exitcodes sind offen. |
 | Kaufabgleich | Die gespeicherte Aufgabe 6ad336cc3a388191bc05642ef858af99 und ihr nächstes Ausführungsdatum gelesen. | Die Aufgabe ist aktiv. Sie enthält den neuen Startzeitpunkt für den Kaufnachweis und ist täglich um 08.00, 14.00 und 19.00 Uhr Zürich vorgesehen. Als nächster Termin war der 29.11.2026 um 08.00 Uhr Zürich eingetragen. |
+
+## Zwei personalisierbare T-Shirts im französischen Shop
+
+Auf der französischen Produktseite des T-Shirts in drei Farben erschienen Titel, Suchtext und Auswahl auf Deutsch. Der redaktionelle T-Shirt-Link im französischen Leitfaden führte ausschliesslich zum weissen Modell. Shopify bestätigte luxestyle.ch, Konto 94368563585, CHF. Die sechs Kanalidentitäten der Metricool-Marke 6227837 und Europe/Zurich entsprachen dem Auftrag.
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Produktvergleich | Die aktiven Shopify-Produkte, Variantenfotos, Druckkarten und Printful-Modelle abgeglichen. | Das weisse Gildan 5000, Modell 438, bietet acht Grössen von S bis 5XL. Das Bella + Canvas 3001, Modell 71, bietet je fünf Grössen von S bis 2XL. Drei echte Variantenfotos zeigen Weiss, Schwarz und Marineblau. |
+| Französisch und SEO | Bei Produkt 15427283157377 Produkttitel, SEO-Titel, Suchbeschreibung, zwei Auswahlbezeichnungen und drei Farbnamen ergänzt. | Acht Übersetzungen nativ und öffentlich bestätigt. Im französischen Shop wechselte die Auswahl von Noir / S, Variante 55794951258497 für CHF 27.90, auf Bleu marine / 2XL, Variante 55794951553409 für CHF 29.90. |
+| Leitfaden | Den allgemeinen T-Shirt-Link durch zwei beschreibende Einstiege ersetzt und beide öffentlich angeklickt. | Der erste öffnete das weisse Modell in S für CHF 24.90, Variante 55778083996033. Der zweite öffnete das dreifarbige Modell in Noir / S für CHF 27.90. Beide führten in den passenden Editor. [Gestaltungsleitfaden](https://luxestyle.ch/fr/pages/selbst-gestalten) |
+| Übersetzungsprogramm | Den Schutz redaktioneller französischer Felder im Arbeitszweig um die ID des dreifarbigen T-Shirts erweitert. | 14 isolierte Prüfungen bestanden, Commit zurückgelesen. Die produktive Ausführung ist offen. [Codeänderung](https://github.com/allengchour-glitch/aban-news-landing/commit/0f271f90935a7d0531b9f906d91763b8189e4f78) |
+
+Der deutsche Langtext und die Bedienelemente des eingebetteten Editors zählen nicht zu den acht Übersetzungen. Die Wirkung auf Bestellungen und Suchplatzierung ist unbekannt. Der nächste geplante Kaufabgleich ist um 08.00 Uhr Zürich.
