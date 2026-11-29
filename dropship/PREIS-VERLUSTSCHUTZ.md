@@ -1,30 +1,27 @@
-# Preis-Verlustschutz — scharf 2026-11-29 23:06 UTC
+# Preis-Verlustschutz — scharf 2026-11-29 23:13 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **20** · Varianten gehoben: **213** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.06× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 20 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **17** · Varianten gehoben: **125** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.21× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 17 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Attack Shield Anti-Stich Arbeitsschuhe | 32.90 | 26.47 | **33.90** | 1.03× |
-| Anti-Falten Business Casual Stripes Shirt | 32.90 | 26.60 | **33.90** | 1.03× |
-| Damen Sandalen mit Schleife und hohem Absatz | 32.90 | 26.61 | **33.90** | 1.03× |
-| Faltbarer Wein-Tisch für Picknicks | 27.90 | 24.64 | **30.90** | 1.11× |
-| PU-Sandalen mit Schnürung und Blockabsatz | 32.90 | 26.76 | **33.90** | 1.03× |
-| Wadenstrecker klappbar | 32.90 | 26.92 | **33.90** | 1.03× |
-| Messerhalter aus Karbonstahl | 31.90 | 34.02 | **42.90** | 1.34× |
-| Rhinestone Pantoletten mit hohem Absatz | 30.90 | 24.82 | **31.90** | 1.03× |
-| Sandalen mit Schnallen und Blockabsatz | 32.90 | 26.76 | **33.90** | 1.03× |
-| Arbeitsschuhe mit Stahlkappe | 32.90 | 27.94 | **34.90** | 1.06× |
-| Herren-Slipper zum Reinschlüpfen | 32.90 | 26.62 | **33.90** | 1.03× |
-| Akkordeon-Tasche mit doppelten Schultergurten | 30.90 | 26.31 | **32.90** | 1.06× |
-| Weite Pufferjacke mit Kapuze | 32.90 | 27.70 | **34.90** | 1.06× |
-| Schwarzer Wollgefütterter Parka mit goldener Kre | 32.90 | 28.83 | **35.90** | 1.09× |
-| Mittellange Daunenjacke mit Baumwollfutter | 32.90 | 28.02 | **34.90** | 1.06× |
-| Cord-Steppjacke mit Baumwollfüllung | 32.90 | 29.47 | **36.90** | 1.12× |
-| Langärmliger, mit Kapuze, gefütterter Baumwollma | 32.90 | 32.59 | **40.90** | 1.24× |
-| Schwarzer Mantel mit Kapuze, 100 cm Länge | 32.90 | 31.35 | **39.90** | 1.21× |
-| Bunte High-Heel-Sandalen mit Schnürverschluss | 32.90 | 26.44 | **33.90** | 1.03× |
-| Kuchen-Etagere im nordischen Stil | 32.90 | 30.27 | **37.90** | 1.15× |
+| Wasserdichte Herren-Jacke mit Reissverschluss | 32.90 | 26.85 | **33.90** | 1.03× |
+| Sandalen mit Keilabsatz und Plateau | 32.90 | 30.19 | **37.90** | 1.15× |
+| Schnellaufbau-Zelt für Camping und Strand | 32.90 | 29.22 | **36.90** | 1.12× |
+| Feuerfeste Silikon-Matte 45 × 30 cm | 32.90 | 30.45 | **37.90** | 1.15× |
+| 8-Zoll Multitool für Drahtabisolierung | 32.90 | 32.35 | **40.90** | 1.24× |
+| Edelstahl Besteckset für Kinder mit Schneidebret | 32.90 | 26.60 | **33.90** | 1.03× |
+| Herren-Freizeitschuh | 32.90 | 38.80 | **48.90** | 1.49× |
+| Schwarze Over-the-Knee Stiefel mit Rundzehen | 31.90 | 39.67 | **49.90** | 1.56× |
+| Universaler Rücksitz-Organizer aus Nylon | 31.90 | 25.76 | **32.90** | 1.03× |
+| Lapel-Shirt Top in Beige – Tencel | 32.90 | 30.55 | **38.90** | 1.18× |
+| Wasserdichter Militär-Rucksack | 32.90 | 27.02 | **33.90** | 1.03× |
+| Multifunktionaler Militär-Rucksack 27 L | 32.90 | 27.75 | **34.90** | 1.06× |
+| Pumps mit spitzer Zehenpartie und Metallabsatz | 32.90 | 36.28 | **45.90** | 1.40× |
+| Herren Jeanshemd im American Style | 32.90 | 32.76 | **40.90** | 1.24× |
+| Retro-Schachbrett-Checkered Denim Jackett | 32.90 | 32.76 | **40.90** | 1.24× |
+| Polo-Shirt mit Streifen | 20.90 | 19.39 | **24.90** | 1.19× |
+| Baustein-Spielzeugauto mit kleinen Partikeln | 32.90 | 26.94 | **33.90** | 1.03× |
