@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 346,
-  "updatedAt": "2026-11-29T00:58:26Z",
+  "revision": 347,
+  "updatedAt": "2026-11-29T01:03:30Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51323,6 +51323,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage"
       ]
+    },
+    {
+      "revision": 347,
+      "at": "2026-11-29T01:03:30Z",
+      "summary": "Der native Notizbuch-Test hat die Eingabedateien geprüft und den Vergleich auf dem unveränderten Hauptzweig begonnen. Der Starter ist beendet. Ein Abschlussergebnis fehlt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich"
+      ]
     }
   ],
   "salesGoal": {
@@ -85019,6 +85027,30 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage"
+    ]
+  },
+  "addendum347": {
+    "appliesTo": "R346",
+    "localDate": "2026-11-29",
+    "nativeNotebookTest": {
+      "launcherPid": 76359,
+      "observedLauncherState": "Zs",
+      "verifiedSources": 45,
+      "fixturePatchBlob": "fb382d9a8362e9ad669c365506670f228c2a105c",
+      "baseCommit": "8373f7911041650704b1f3ea35faeac5ca70acd0",
+      "lastRecordedPhase": "start main",
+      "mainLogSizeBytes": 0,
+      "completionFileFound": false,
+      "exitCodes": null
+    },
+    "existingPurchaseCheck": {
+      "id": "6ad336cc3a388191bc05642ef858af99",
+      "enabled": true,
+      "timezone": "Europe/Zurich",
+      "observedNext": "2026-11-29T08:00:00+01:00"
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich"
     ]
   }
 }

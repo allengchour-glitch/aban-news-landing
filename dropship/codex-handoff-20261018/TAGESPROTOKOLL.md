@@ -4269,3 +4269,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage)
 
 [LUXESTYLE_R346_20261129_MAUSPAD_DRUCKFORMAT]
+
+### Ergänzung R347 · Nativer Notizbuch-Test
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Teststand | Bestehendes Prüfprotokoll und Prozesszustand zurückgelesen. | Quellen und Patch verifiziert, Vergleich auf dem unveränderten Hauptzweig begonnen. Starter beendet, Abschlussdatei fehlt. |
+| Kaufabgleich | Den gespeicherten Zeitplan und den nächsten Termin überprüft. | Aufgabe aktiv, nächster registrierter Termin um 08.00 Uhr Zürich. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich)
+
+[LUXESTYLE_R347_20261129_NOTIZBUCH_PRUEFSTAND]

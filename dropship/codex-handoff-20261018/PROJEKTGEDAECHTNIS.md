@@ -1,3 +1,9 @@
+# R347 · Notizbuch-Teststand und Kaufabgleich · 29.11.2026
+
+Der native Notizbuch-Test hat die Eingabedateien geprüft und den Vergleich auf dem unveränderten Hauptzweig begonnen. Der Starter ist beendet. Ein Abschlussergebnis fehlt. Beim nächsten verfügbaren Projektzugang vorhandene Ergebnisdateien und einen allfälligen weiterhin laufenden Testprozess prüfen. Die Aufgabe für den Kaufabgleich ist aktiv und ihr nächster registrierter Termin war der 29.11. um 08.00 Uhr Zürich. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8be95dc2681c1c3bfe87b751f2a7f1af7687a3ad/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#notizbuch-teststand-und-nächster-kaufabgleich)
+
+[LUXESTYLE_R347_20261129_NOTIZBUCH_PRUEFSTAND]
+
 # R346 · Endformat und Druckdatei des Mauspads · 29.11.2026
 
 Endformat und Druckformat des personalisierbaren Mauspads auf Deutsch und Französisch erklärt. Die Herstellerangabe für den fertigen Artikel beträgt 22 × 18 cm bei 3 mm Dicke. Im Editor bezeichnen 22,9 × 19,1 cm das Format der Druckdatei. Beide Kaufhilfen verlinken die Originalschablone mit dem sicheren Bereich. Die fotorealistische Ansicht bleibt ohne kalibrierte Bildvorlage offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/049e0762de91b03a4d21610dba40e2d85b38dd63/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad--endformat-und-druckvorlage)
