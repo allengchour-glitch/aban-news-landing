@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 367,
-  "updatedAt": "2026-11-29T04:42:24Z",
+  "revision": 368,
+  "updatedAt": "2026-11-29T04:47:51Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51493,6 +51493,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy"
       ]
+    },
+    {
+      "revision": 368,
+      "at": "2026-11-29T04:47:51Z",
+      "summary": "Für zwei Galaxy-Hüllen private Textmotive erstellt. Modellhilfe aus dem Entwurf geöffnet und die tatsächlich erzeugten Druckdateien vor und nach dem Aufruf verglichen. Beide Sprachfassungen des Ratgebers erklären jetzt die Angaben im Druckdialog.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe"
+      ]
     }
   ],
   "salesGoal": {
@@ -85981,6 +85989,38 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy"
+    ]
+  },
+  "addendum368": {
+    "localDate": "2026-11-29",
+    "product": "16672778289543",
+    "guidePage": "698444710273",
+    "proofs": [
+      {
+        "locale": "de",
+        "variant": "67813422596487",
+        "pixels": [
+          1396,
+          2304
+        ],
+        "sha256": "d7688127a23f44ce145b201b16cbabae0807a6e6079c00f924e1d14a8ff9c0dd",
+        "unchanged": true
+      },
+      {
+        "locale": "fr",
+        "variant": "67813424136583",
+        "pixels": [
+          1348,
+          2269
+        ],
+        "sha256": "df672695d777f8e22a7ba90bfb866b3aa58f59f89683932d93ca86a9efaaa545",
+        "unchanged": true
+      }
+    ],
+    "checkoutReached": false,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe"
     ]
   }
 }

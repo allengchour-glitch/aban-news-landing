@@ -1,3 +1,9 @@
+# R368 · Galaxy-Druckentwurf beim Öffnen der Hilfe · 29.11.2026
+
+Für zwei Galaxy-Hüllen private Textmotive erstellt. Modellhilfe aus dem Entwurf geöffnet und die tatsächlich erzeugten Druckdateien vor und nach dem Aufruf verglichen. Beide Sprachfassungen des Ratgebers erklären jetzt die Angaben im Druckdialog. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe)
+
+[LUXESTYLE_R368_20261129_GALAXY_DRUCKDATEI]
+
 # R367 · Kompatibilität der Samsung-Hüllen · 29.11.2026
 
 84 kaufbare Hüllenvarianten für 23 Galaxy-Modelle abgeglichen. Die Auswahlhilfe auf Deutsch und Französisch erklärt jetzt die Ausnahmen für S26, S26 Plus, S26 Ultra, S20 FE und S21 FE. Beide Links vom Produkt zur passenden Sprachfassung mobil bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy)

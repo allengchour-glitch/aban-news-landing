@@ -4428,3 +4428,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Samsung-Hüllen · Modellwahl | Alle 84 Varianten abgeglichen und Hüllenarten je Modell in DE und FR veröffentlicht. Die Kaufhilfe vom Produkt aus verlinkt. | Beim S26 matt (CHF 30.90) und beim S20 FE Slim (CHF 28.90) führten die Links mobil zum passenden Abschnitt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/53bf48b8086ffeeb80aebd2cb275be320c9f507c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#welche-hülle-passt-zum-samsung-galaxy) |
 
 [LUXESTYLE_R367_20261129_GALAXY_HUELLEN]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Samsung-Hüllen · Druckvorschau | Zwei private Motive erstellt, Modellhilfe geöffnet und beide Druckdateien erneut erzeugt. Ratgeber in DE und FR um die Erklärung zur fehlenden Produktansicht ergänzt. | Motiv, Variante und PNG blieben jeweils erhalten. Beide Sprachen öffentlich bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5975dc76d846194bd18e1ebf4a9d0e84b2eb26a5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#druckentwurf-beim-öffnen-der-galaxy-hilfe) |
+
+[LUXESTYLE_R368_20261129_GALAXY_DRUCKDATEI]
