@@ -4,7 +4,7 @@
 # Rueckgaengig: bash BTC-TREND-PAPIER-STEUERUNG.sh weg   (stoppt den Dienst und loescht die Token-Datei; Ledger bleiben)
 set -euo pipefail
 SHA3="fed3ce8bfed7b275dec25dcc20c8f2353302b20339dcaecf4d3cc2e8ef9fdc64"
-SHAS="1fe8c63f4ff020fc6cfc2dfae59d4a00553733cc8d21593c9d9c7b6c315dcfef"
+SHAS="0c6659bce9aa83494ff863fa392850a0a7cc21132896609f5f29fe701cfbc27d"
 SHAT="98c315fff1f9ea859421f75d37718a0d301fafc83ead04c0512431091f79f1e6"
 DIR=/opt/aban-btc-trend; ENVF=/etc/aban-steuerung.env
 [ "$(id -u)" = 0 ] || { echo "Als root ausfuehren"; exit 1; }

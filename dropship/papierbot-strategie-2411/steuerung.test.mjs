@@ -35,4 +35,9 @@ let off = await verarbeite([
   { update_id: 8, message: { chat: { id: 111 }, from: { id: 111 } } }], 111, d, send);
 assert.equal(off, 9); assert.equal(sent.length, 1); assert.deepEqual(st(d).pausiert, ['korb']);
 assert.equal(await verarbeite([], 111, d, send), null);
+// Vorsilbe b
+d = mk(); led(d, 'korb', 1100);
+assert.match(antwort('/bstatus', d), /Papier-Bots/); antwort('/bpause korb', d); assert.deepEqual(st(d).pausiert, ['korb']); antwort('/bweiter korb', d); assert.deepEqual(st(d).pausiert, []);
+antwort('/breset korb', d, t0); assert.match(antwort('/bja', d, t0 + 1000), /zurueckgesetzt/); assert.ok(!fs.existsSync(d + '/ledger-korb.json'));
+assert.match(antwort('/bot', d), /Befehle/, '/bot ist kein Befehl'); assert.match(antwort('/bhilfe', d), /Vorsilbe b/); assert.match(antwort('/bstatus@mein_bot', d), /Papier-Bots/);
 console.log('ok Pruefungen Steuerung');

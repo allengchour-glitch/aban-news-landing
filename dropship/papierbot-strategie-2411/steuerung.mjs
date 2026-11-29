@@ -19,7 +19,9 @@ function zeile(k, dir, pausiert) {
 }
 export function antwort(text, dir, jetzt = Date.now()) {
   const sf = `${dir}/steuerung.json`, st = lade(sf, { pausiert: [] });
-  const [cmd0, arg] = String(text || '').trim().split(/\s+/); const cmd = (cmd0 || '').toLowerCase().replace(/@.*$/, '');
+  const [cmd0, arg] = String(text || '').trim().split(/\s+/); let cmd = (cmd0 || '').toLowerCase().replace(/@.*$/, '');
+  // Vorsilbe b (Bot): /bstatus, /bpause, /bweiter, /breset, /bja, /bnein, damit sich die Befehle nicht mit anderen Bots am selben Telegram-Konto (z. B. /weiter im Cockpit) mischen
+  const m = cmd.match(/^\/b(status|pause|weiter|reset|ja|nein|hilfe)$/); if (m) cmd = '/' + m[1];
   if (cmd === '/status' || cmd === '/start') {
     const z = BOTS.map(k => zeile(k, dir, st.pausiert.includes(k)));
     const tot = BOTS.reduce((a, k) => { const l = lade(`${dir}/ledger-${k}.json`, null); return a + (l ? wert(l) : 0); }, 0);
@@ -46,5 +48,5 @@ export function antwort(text, dir, jetzt = Date.now()) {
     return `${NAMEN[r.bot]} zurueckgesetzt. Altes Ledger gesichert (Endung .alt-...). Neues Ledger mit 1000 entsteht beim naechsten Tageslauf.`;
   }
   if (cmd === '/nein') { if (st.reset) schreibe(sf, { ...st, reset: undefined }); return 'Abgebrochen.'; }
-  return 'Befehle:\n/status  Stand aller Bots\n/pause <bot|alle>  kein Handel mehr\n/weiter <bot|alle>  wieder handeln\n/reset <bot>  neu mit 1000 (mit /ja bestaetigen)\n/nein  Rueckfrage abbrechen\nBots: ' + BOTS.join(', ') + '\nNur Papiergeld, keine echten Orders.';
+  return 'Befehle (auch mit Vorsilbe b, z. B. /bstatus):\n/status  Stand aller Bots\n/pause <bot|alle>  kein Handel mehr\n/weiter <bot|alle>  wieder handeln\n/reset <bot>  neu mit 1000 (mit /ja bestaetigen)\n/nein  Rueckfrage abbrechen\nBots: ' + BOTS.join(', ') + '\nNur Papiergeld, keine echten Orders.';
 }
