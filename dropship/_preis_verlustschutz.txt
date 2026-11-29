@@ -365795,3 +365795,5 @@
 68301213204871	heben	42.90	60.90	48.58	2026-11-29	kurzarmelloses-paillettenkleid-hoch-tailliert-600800
 68301213237639	heben	42.90	60.90	48.90	2026-11-29	kurzarmelloses-paillettenkleid-hoch-tailliert-600800
 68301213270407	heben	42.90	61.90	49.23	2026-11-29	kurzarmelloses-paillettenkleid-hoch-tailliert-600800
+67948149801351	heben	42.90	43.90	35.14	2026-11-29	studenten-thermosbecher-mit-strohhalm-638300
+67948149834119	heben	42.90	43.90	35.14	2026-11-29	studenten-thermosbecher-mit-strohhalm-638300
