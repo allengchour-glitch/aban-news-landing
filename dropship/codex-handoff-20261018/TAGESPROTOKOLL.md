@@ -4391,3 +4391,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Rundhals-Sweatshirt · Grössenwahl | Acht Shopify-Varianten mit Printful 145 abgeglichen. Tabellen S bis 5XL im Gestaltungsratgeber DE und FR veröffentlicht und am Produkt verlinkt. | 24 Herstellerwerte je Sprache öffentlich bestätigt. Vom Handy führten S zu CHF 39.90 und 5XL zu CHF 56.90 zur jeweiligen Sprachfassung. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen) |
 
 [LUXESTYLE_R361_20261129_RUNDHALS_MASSE]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Grössenratgeber · personalisierte Kleidung | Auf Deutsch und Französisch den Verweis «Tabelle oben» bei der Schuhgrössentabelle durch Links für T-Shirts, Rundhals-Sweatshirt und Bio-Hoodie ersetzt. | Alle sechs Wege mobil angeklickt. Modell und Sprache stimmten in jedem Fall. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/01d0b6b4c12ed39343850463b439a3d05eaf4730/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-grössenratgeber-zur-passenden-kleidertabelle) |
+
+[LUXESTYLE_R362_20261129_GROESSENRATGEBER]

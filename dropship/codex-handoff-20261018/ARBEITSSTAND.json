@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 361,
-  "updatedAt": "2026-11-29T03:47:24Z",
+  "revision": 362,
+  "updatedAt": "2026-11-29T03:52:45Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51445,6 +51445,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen"
       ]
+    },
+    {
+      "revision": 362,
+      "at": "2026-11-29T03:52:45Z",
+      "summary": "Den irreführenden Verweis auf die darüberstehende Schuhgrössentabelle im Messhinweis für personalisierte Kleidung ersetzt. Drei Links je Sprache führen nun direkt zu den Modellmassen. Alle sechs Wege mobil bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/01d0b6b4c12ed39343850463b439a3d05eaf4730/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-grössenratgeber-zur-passenden-kleidertabelle"
+      ]
     }
   ],
   "salesGoal": {
@@ -85752,6 +85760,27 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen",
       "https://api.printful.com/products/145/sizes?unit=cm"
+    ]
+  },
+  "addendum362": {
+    "localDate": "2026-11-29",
+    "appliesTo": "Kostenlose organische Produktlinks",
+    "page": "697899975041",
+    "destinationPage": "698444710273",
+    "sourceProblem": "Messhinweis für personalisierte Kleidung verwies auf die darüberstehende Schuhgrössentabelle.",
+    "models": [
+      "t-shirt-masse-mesures",
+      "rundhals-masse-mesures",
+      "bio-hoodie-masse-mesures"
+    ],
+    "mobileLocales": [
+      "de",
+      "fr"
+    ],
+    "verifiedMobileLinks": 6,
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/01d0b6b4c12ed39343850463b439a3d05eaf4730/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#vom-grössenratgeber-zur-passenden-kleidertabelle"
     ]
   }
 }
