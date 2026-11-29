@@ -4304,3 +4304,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
 
 [LUXESTYLE_R349_20261129_TSHIRT_GALERIE]
+
+### Ergänzung R351 · Modellspezifische T-Shirt-Grössen
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Grössenberatung | Zwei Tabellen von Printful mit den angebotenen Varianten verglichen. Messanleitung und Masse für S bis 5XL im deutschen und französischen Leitfaden veröffentlicht. | 2XL ist laut beiden Lieferantentabellen rund 81,3 cm lang. In der allgemeinen Theme-Tabelle stehen 76 cm. Die neue Hilfe ordnet die Grössen den beiden Modellen zu. |
+| Kaufweg | Beide Produktseiten mit den Grössenhilfen verlinkt. Vier Klickwege mobil geprüft und die Editor-Prüffunktion auf beide Produkte angewendet. | Viermal richtige Sprachfassung und acht Grössenzeilen. Der Produkttab behielt Variante und Preis. Beide V6-Editoren ohne Befund in der gezielten Prüfung. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts)
+
+[LUXESTYLE_R351_20261129_TSHIRT_MODELLMASSE]

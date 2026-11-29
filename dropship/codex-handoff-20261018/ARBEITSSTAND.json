@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 350,
-  "updatedAt": "2026-11-29T01:28:04.790Z",
+  "revision": 351,
+  "updatedAt": "2026-11-29T01:39:56.737Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51355,6 +51355,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
       ]
+    },
+    {
+      "revision": 351,
+      "at": "2026-11-29T01:39:56.737Z",
+      "summary": "Deutsche und französische Grössenhilfe für die zwei personalisierbaren T-Shirts direkt von beiden Produktseiten aus erreichbar gemacht. Vier mobile Klickproben bestätigten Sprache, Grössenzeilen, Variante, Preis und den geöffneten Editor.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts"
+      ]
     }
   ],
   "salesGoal": {
@@ -85160,6 +85168,114 @@
     "uploadOrCart": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts"
+    ]
+  },
+  "addendum351": {
+    "appliesTo": "R350",
+    "localDate": "2026-11-29",
+    "taskId": "personalizer-fullscreen-20261029",
+    "shop": "luxestyle.ch",
+    "shopId": "94368563585",
+    "metricoolBrandId": 6227837,
+    "products": [
+      "15427283157377",
+      "15422857642369"
+    ],
+    "printfulModels": [
+      71,
+      438
+    ],
+    "units": "cm",
+    "measurementType": "product_measure",
+    "roundedValues": {
+      "S": [
+        "45,7",
+        "71,1"
+      ],
+      "M": [
+        "50,8",
+        "73,7"
+      ],
+      "L": [
+        "55,9",
+        "76,2"
+      ],
+      "XL": [
+        "61,0",
+        "78,7"
+      ],
+      "2XL": [
+        "66,0",
+        "81,3"
+      ],
+      "3XL": [
+        "71,1",
+        "83,8"
+      ],
+      "4XL": [
+        "76,2",
+        "86,4"
+      ],
+      "5XL": [
+        "81,3",
+        "88,9"
+      ]
+    },
+    "supplierToleranceCm": 5,
+    "guideId": "698444710273",
+    "guideLocales": [
+      "de",
+      "fr"
+    ],
+    "guideAnchor": "t-shirt-masse-mesures",
+    "mobileChecks": [
+      {
+        "locale": "de",
+        "variant": "55794951258497",
+        "price": "CHF 27.90",
+        "tableRows": 8
+      },
+      {
+        "locale": "fr",
+        "variant": "55794951553409",
+        "price": "CHF 29.90",
+        "tableRows": 8
+      },
+      {
+        "locale": "de",
+        "variant": "55778083996033",
+        "price": "CHF 24.90",
+        "tableRows": 8
+      },
+      {
+        "locale": "fr",
+        "variant": "55778084225409",
+        "price": "CHF 38.90",
+        "tableRows": 8
+      }
+    ],
+    "editorDataQa": [
+      {
+        "erkannt": true,
+        "v6": true,
+        "befunde": []
+      },
+      {
+        "erkannt": true,
+        "v6": true,
+        "befunde": []
+      }
+    ],
+    "sharedThemeGuideModified": false,
+    "notebookRecovery": {
+      "stage": "shell request returned session; start and exit not yet read",
+      "result": null
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts",
+      "https://api.printful.com/products/71/sizes?unit=cm",
+      "https://api.printful.com/products/438/sizes?unit=cm"
     ]
   }
 }

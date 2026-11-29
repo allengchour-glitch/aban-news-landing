@@ -1,3 +1,9 @@
+# R351 · Modellspezifische T-Shirt-Grössen · 29.11.2026
+
+Deutsche und französische Grössenhilfe für die zwei personalisierbaren T-Shirts direkt von beiden Produktseiten aus erreichbar gemacht. Vier mobile Klickproben bestätigten Sprache, Grössenzeilen, Variante, Preis und den geöffneten Editor. Die allgemeine Grössenübersicht im Theme ist weiterhin erreichbar. Beim separaten Notizbuch-Test fehlt nach dem Verbindungsabbruch der Ergebnisbeleg. Den vorhandenen Prüfstand beim nächsten Zugriff zuerst lesen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts)
+
+[LUXESTYLE_R351_20261129_TSHIRT_MODELLMASSE]
+
 # R349 · Galeriefarben und Druckvorschau beim T-Shirt · 29.11.2026
 
 19 französische Bildbeschreibungen für das dreifarbige T-Shirt veröffentlicht. Auf der deutschen Produktseite und im französischen Gestaltungsleitfaden erklären Hinweise, dass die hellblaue und die rote Ausführung nur Druckbeispiele zeigen. Der private Druckdialog zeigte nach einem Farb- und Grössenwechsel und weiterer Texteingabe die geprüfte marineblaue Variante in 2XL. Das versteckte Druckfeld hatte unmittelbar nach dem Variantenwechsel noch den früheren Wert. Auch ohne weitere Texteingabe aktualisierte das Öffnen der Druckvorschau beim Wechsel von Schwarz / S auf Marineblau / 2XL beide Variantenkennungen und zeigte die richtige Ausführung. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5c1dfb875c3001818f2aff98e97dd27ed11dfd1d/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#beispielfarben-und-druckvorschau-des-dreifarbigen-t-shirts)
