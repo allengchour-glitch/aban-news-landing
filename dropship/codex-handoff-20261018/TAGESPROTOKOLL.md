@@ -4385,3 +4385,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Weihnachtsgirlande · Galerie | Fünf Originalfotos gesichtet und ihre gleichlautenden Beschriftungen durch motivbezogene Texte auf Deutsch und Französisch ersetzt. | Alle zehn Bildbeschreibungen an den öffentlichen Produktbildern bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ae82fe11c3375ffe8f75d0ddb0fe6cbacc9e5792/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#weihnachtsgirlande-auf-französisch-auswählen) |
 
 [LUXESTYLE_R360_20261129_GIRLANDE_FR]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Rundhals-Sweatshirt · Grössenwahl | Acht Shopify-Varianten mit Printful 145 abgeglichen. Tabellen S bis 5XL im Gestaltungsratgeber DE und FR veröffentlicht und am Produkt verlinkt. | 24 Herstellerwerte je Sprache öffentlich bestätigt. Vom Handy führten S zu CHF 39.90 und 5XL zu CHF 56.90 zur jeweiligen Sprachfassung. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen) |
+
+[LUXESTYLE_R361_20261129_RUNDHALS_MASSE]

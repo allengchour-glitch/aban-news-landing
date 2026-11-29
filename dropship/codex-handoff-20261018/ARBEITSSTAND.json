@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 360,
-  "updatedAt": "2026-11-29T03:25:01Z",
+  "revision": 361,
+  "updatedAt": "2026-11-29T03:47:24Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51437,6 +51437,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/ae82fe11c3375ffe8f75d0ddb0fe6cbacc9e5792/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#weihnachtsgirlande-auf-französisch-auswählen"
       ]
+    },
+    {
+      "revision": 361,
+      "at": "2026-11-29T03:47:24Z",
+      "summary": "Für das gestaltbare Rundhals-Sweatshirt Gildan 18000 die Hersteller-Kleidermasse für alle acht verkäuflichen Grössen auf Deutsch und Französisch veröffentlicht und am Produkt verlinkt. Auf dem Handy führten S und 5XL zu den richtigen Tabellen. Alle 24 Werte pro Sprache sind öffentlich bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen"
+      ]
     }
   ],
   "salesGoal": {
@@ -85705,6 +85713,45 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/ae82fe11c3375ffe8f75d0ddb0fe6cbacc9e5792/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#weihnachtsgirlande-auf-französisch-auswählen"
+    ]
+  },
+  "addendum361": {
+    "localDate": "2026-11-29",
+    "appliesTo": "Kostenloser Kaufweg, Selbst gestalten",
+    "product": "15422815699329",
+    "guidePage": "698444710273",
+    "model": "Gildan 18000",
+    "supplierProduct": 145,
+    "supplierVariants": [
+      "5426",
+      "5427",
+      "5428",
+      "5429",
+      "5430",
+      "5431",
+      "5432",
+      "5433"
+    ],
+    "publicSizeRowsPerLocale": 8,
+    "publicMeasurementsPerLocale": 24,
+    "scope": "weisses Rundhals-Sweatshirt",
+    "mobile": [
+      {
+        "locale": "de",
+        "variant": "55777955643777",
+        "priceCHF": "39.90"
+      },
+      {
+        "locale": "fr",
+        "variant": "55777955873153",
+        "priceCHF": "56.90"
+      }
+    ],
+    "anchor": "rundhals-masse-mesures",
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen",
+      "https://api.printful.com/products/145/sizes?unit=cm"
     ]
   }
 }

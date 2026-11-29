@@ -1,3 +1,9 @@
+# R361 · Kleidermasse für das Rundhals-Sweatshirt · 29.11.2026
+
+Für das gestaltbare Rundhals-Sweatshirt Gildan 18000 die Hersteller-Kleidermasse für alle acht verkäuflichen Grössen auf Deutsch und Französisch veröffentlicht und am Produkt verlinkt. Auf dem Handy führten S und 5XL zu den richtigen Tabellen. Alle 24 Werte pro Sprache sind öffentlich bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/4e97527ef5ca9b814b1053f7d2a8f72f18df8537/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#rundhals-sweatshirt-von-s-bis-5xl-ausmessen)
+
+[LUXESTYLE_R361_20261129_RUNDHALS_MASSE]
+
 # R360 · Weihnachtsgirlande auf Französisch · 29.11.2026
 
 Die Weihnachtsgirlande hat jetzt französische Produkt- und Suchtexte sowie verständliche Namen für die drei Lichtausführungen. Beim mobilen Wechsel stimmten Bild, URL, Preis und Kaufformular für alle drei. Alle fünf Galeriefotos haben individuelle deutsche und französische Alternativtexte. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ae82fe11c3375ffe8f75d0ddb0fe6cbacc9e5792/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#weihnachtsgirlande-auf-französisch-auswählen)
