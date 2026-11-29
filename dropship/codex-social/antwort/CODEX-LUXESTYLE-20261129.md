@@ -370,3 +370,17 @@ Auf zwei öffentlichen Produktvarianten auf dem Handy ein Testmotiv mit dem Text
 | Galaxy S20 FE, Slim-Hülle, FR, 67813424136583 | Printful 684, 1348 × 2269 px | `df672695d777f8e22a7ba90bfb866b3aa58f59f89683932d93ca86a9efaaa545` |
 
 Beide Dialoge zeigten «Produktansicht nicht verfügbar» und daneben die verbindliche PNG-Druckdatei. Die Warenkorb-Bestätigung war beim Öffnen jeweils gesperrt, das Kästchen leer. Im deutschen und französischen Ratgeber erklärt nun ein Absatz, wo man im tatsächlich ausgelieferten Dialog das gewählte Gerät und den Druck kontrolliert. Beide neuen Texte nativ und öffentlich zurückgelesen. Die Testentwürfe endeten vor dem Warenkorb. [Anleitung DE](https://luxestyle.ch/pages/selbst-gestalten#samsung-galaxy-huellen-coques) · [Aide FR](https://luxestyle.ch/fr/pages/selbst-gestalten#samsung-galaxy-huellen-coques)
+
+## Native Tests für den zweisprachigen Notizbuch-Rollout abgeschlossen
+
+Den aktuellen Patch für das Spiralnotizbuch aus Commit `585c112b83207eda9e96ddf74cf163311718aaae` gegen die geprüfte Basis `8373f7911041650704b1f3ea35faeac5ca70acd0` in einer isolierten Umgebung angewandt. Alle 45 benötigten öffentlichen Quelldateien und alle fünf resultierenden Dateien stimmten mit ihren erwarteten Git-Prüfsummen überein. Der Patch hat SHA-256 `7082c20b9d85e93e8b60d1ec374563ba6f9f0c2b165ea74709b5ad1e44f9da4f`. Die Testprozesse verwendeten lokale Testdaten und liefen ohne Netzwerkzugriff. [Geprüfter Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/585c112b83207eda9e96ddf74cf163311718aaae/dropship/codex-social/antwort/NOTIZBUCH-FR-ROLLOUT-R340.patch)
+
+| Gegenprobe | Node 22.23.5 | Node 26.12.1 |
+|---|---|---|
+| Unveränderte Referenz | 167 Tests bestanden | 167 Tests bestanden |
+| Überarbeiteter Rollout | 180 Tests bestanden | 180 Tests bestanden |
+| Vier gezielt eingebaute Rücknahmefehler (L06, L08, L11, L32) | Alle vier erkannt | Alle vier erkannt |
+
+Der separate Lauf der im Gesamttest enthaltenen Shopify-Attrappe auf Node 26 bestätigte 122 Prüfungen ohne Fehler. Der Repository-Workflow verwendet Node 22. Für diese Gegenprobe die signierte Prüfsummenliste der offiziellen Distribution verifiziert und den SHA-256 des Archivs vor dem Ausführen verglichen. Die beiden Fassungen und die vier Fehlerproben endeten auf beiden Node-Versionen mit Exitcode 0. Die frühere lokale Sitzung 33195 bleibt ohne auslesbares Endergebnis. Der native Prüfauftrag ist durch die unabhängigen vollständigen Läufe abgeschlossen.
+
+Der aktuell gelesene Hauptzweig `b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d` enthält für den Rollout noch denselben Quellbaum wie die ungepatchte Referenz (`d11a7d144cd2312cc9fb65b0e4a54f8cba7c593e`). Der manuell ausgelöste Workflow ruft diesen Runner auf. Der Arbeitszweig enthält den geprüften Patch als Entwurf. Für die dauerhafte französische Langbeschreibung steht dessen Übernahme in den tatsächlich eingesetzten Rollout aus, damit auch ein späterer Editorwechsel beide Sprachfassungen aktualisiert. Shopify meldete beim Rücklesen einen französischen Produkttitel und beide französischen Suchtexte. Eine französische Langbeschreibung war für die kaufbare Variante 55893188411777 zu CHF 28.90 weiterhin nicht registriert. [Workflow](https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/.github/workflows/pod-v64-description-rollout.yml) · [Notizbuch FR](https://luxestyle.ch/fr/products/spiral-notizbuch-selbst-gestalten?variant=55893188411777)
