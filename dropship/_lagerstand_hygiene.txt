@@ -1194,3 +1194,5 @@ gid://shopify/Product/15469941817729	reaktiviert	Kostüm Gothic Queen
 gid://shopify/Product/15470010663297	reaktiviert	Fliegerbrille
 gid://shopify/Product/15469973700993	draft-ausverkauft	Trachtenhemd Weinrot kariert
 gid://shopify/Product/15470026588545	draft-ausverkauft	Cat Minibagger
+gid://shopify/Product/15427217195393	pod-kaufbar:3	Magnet zum Selbstgestalten
+gid://shopify/Product/15448495391105	draft-ausverkauft	Sport-Yoga-Set mit Shorts und Bra

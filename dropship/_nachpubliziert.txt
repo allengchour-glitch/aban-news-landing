@@ -476,3 +476,5 @@ gid://shopify/Product/16745172926855	schaltop-aus-kunstpelz-einseitig-493952	Sch
 gid://shopify/Product/16745193243015	schal-aus-imitationskaschmir-herbst-winter-390016	Schal aus Imitationskaschmir – Herbst & Winter
 gid://shopify/Product/16745250881927	strickcape-mit-fellkragen-220416	Strickcape mit Fellkragen
 gid://shopify/Product/16745251078535	aufhelllicht-fur-computer-handy-2000-mah-417088	Aufhelllicht für Computer & Handy – 2000 mAh
+gid://shopify/Product/16745258353031	gestrickte-bikini-bluse-aus-polyester-7a8b38	Gestrickte Bikini-Bluse aus Polyester
+gid://shopify/Product/16745265398151	gazschal-mit-leopardenmuster-013952	Gazschal mit Leopardenmuster
