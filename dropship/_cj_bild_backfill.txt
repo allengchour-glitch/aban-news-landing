@@ -3177,3 +3177,5 @@ gid://shopify/Product/16740937892231	keine-weiteren/w2	CJ-CJYD374984501AZ	2026-1
 gid://shopify/Product/16740957094279	keine-weiteren/w2	CJ-CJYH374580701AZ	2026-11-28T17:43:44.467Z
 gid://shopify/Product/16741011849607	keine-cj-ref/w2	CJJJJFZT00284-Light Grey	2026-11-28T17:43:52.524Z
 gid://shopify/Product/16741617598855	keine-cj-ref/w2	CJXFLPJY00026-Gold	2026-11-28T17:43:58.990Z
+gid://shopify/Product/16743994163591	schon-mehr-bilder/w2	CJNS134565001AZ	2026-11-29T09:41:55.276Z
+gid://shopify/Product/15448821498241	nichts-brauchbar/w2	CJ-1427479091665309696	2026-11-29T09:42:59.644Z
