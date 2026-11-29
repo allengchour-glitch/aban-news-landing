@@ -4315,3 +4315,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts)
 
 [LUXESTYLE_R351_20261129_TSHIRT_MODELLMASSE]
+
+### Ergänzung R352 · Allgemeine Grössentabelle und Modellmasse
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Grössenratgeber | Vor der allgemeinen T-Shirt-Tabelle einen modellbezogenen Verweis auf Deutsch und Französisch ergänzt. | Beide Sprachfassungen sind öffentlich bestätigt. Die allgemeinen Tabellenwerte und übrigen Rubriken blieben erhalten. |
+| Kaufweg | Verweise in beiden Ratgeber-Sprachfassungen und in den aufgeklappten Tabellen beider deutscher Produktseiten angeklickt. | Vier Klickwege zur richtigen Grössentabelle. Beide geprüften Produktvarianten blieben ausgewählt. Beide Editoren in einer separaten Gegenprobe geladen. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen)
+
+[LUXESTYLE_R352_20261129_GROESSENRATGEBER]

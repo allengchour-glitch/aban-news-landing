@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 351,
-  "updatedAt": "2026-11-29T01:39:56.737Z",
+  "revision": 352,
+  "updatedAt": "2026-11-29T01:48:57.579Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51363,6 +51363,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts"
       ]
+    },
+    {
+      "revision": 352,
+      "at": "2026-11-29T01:48:57.579Z",
+      "summary": "Im allgemeinen Grössenratgeber vor der T-Shirt-Tabelle die modellgenauen Masse für Gildan 5000 und Bella + Canvas 3001 auf Deutsch und Französisch verlinkt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen"
+      ]
     }
   ],
   "salesGoal": {
@@ -85276,6 +85284,46 @@
       "https://github.com/allengchour-glitch/aban-news-landing/blob/8ce78b416627473d9bf9a0c296d79242477df1e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#modellmasse-für-die-zwei-personalisierbaren-t-shirts",
       "https://api.printful.com/products/71/sizes?unit=cm",
       "https://api.printful.com/products/438/sizes?unit=cm"
+    ]
+  },
+  "addendum352": {
+    "appliesTo": "R351",
+    "localDate": "2026-11-29",
+    "taskId": "personalizer-fullscreen-20261029",
+    "pageId": "697899975041",
+    "pageHandle": "groessentabelle",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "currentShopId": "94368563585",
+    "metricoolBrand": "6227837",
+    "guidePagesVerified": [
+      "de",
+      "fr"
+    ],
+    "embeddedGermanProductVariants": [
+      "55794951258497",
+      "55778083996033"
+    ],
+    "measures2XLcm": [
+      66,
+      81.3
+    ],
+    "affectedProductWrites": 0,
+    "editorVersionsConfirmed": [
+      "6.4.0",
+      "6.4.0"
+    ],
+    "notebookCheckpoint": {
+      "originalPresent": true,
+      "recoveryDirectoryAtRead": false,
+      "completionFileAtRead": false,
+      "outcome": null
+    },
+    "newOrderQuery": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen"
     ]
   }
 }
