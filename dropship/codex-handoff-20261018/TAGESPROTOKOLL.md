@@ -4378,3 +4378,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Shopping Total | Alle drei Seiten der Namenssuche geprüft und mit der Domain gegengeprüft. | Unter 55 unscharfen Treffern kein eindeutiges öffentliches Profil identifiziert. Die Übermittlung ist durch den Inhaber-Screenshot belegt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/65c400111bde3c5af57d05d3ff1db25c12d2e901/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einreichungen-bei-schweizer-marktplatz-und-shopping-total) |
 
 [LUXESTYLE_R359_20261129_VERZEICHNISSE]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Weihnachtsgirlande · französischer Kaufweg | Produkttitel, Beschreibung, SEO und Variantenwahl veröffentlicht. Alle drei Bildschaltflächen am Handy betätigt. | Ohne Licht CHF 31.90, Warmlicht und Farblicht je CHF 40.90. Bild, URL und Kaufformular passten jeweils zur Auswahl. |
+| Weihnachtsgirlande · Galerie | Fünf Originalfotos gesichtet und ihre gleichlautenden Beschriftungen durch motivbezogene Texte auf Deutsch und Französisch ersetzt. | Alle zehn Bildbeschreibungen an den öffentlichen Produktbildern bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ae82fe11c3375ffe8f75d0ddb0fe6cbacc9e5792/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#weihnachtsgirlande-auf-französisch-auswählen) |
+
+[LUXESTYLE_R360_20261129_GIRLANDE_FR]
