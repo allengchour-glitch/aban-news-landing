@@ -4011,3 +4011,4 @@
 15499303944577	Modell:2:2	2026-11-29	mildes-haarentfernungsspray-636000
 15524870881665	Grösse:4:4	2026-11-29	kunstliche-nagel-katzenpfote-627400
 15500928876929	Leistung:4:4	2026-11-29	solarpanel-mit-dual-usb-anschluss-327808
+15524700455297	Gewicht:3:3	2026-11-29	digitaler-zeitschalter-mit-display-8ac45d
