@@ -20,6 +20,10 @@ const MAX=Math.max(1,parseInt(process.env.MAX||'1000',10)||1000);
 const DRY=process.env.DRY_RUN==='1'; const API='2026-01';
 const LANGNAME={fr:'French',it:'Italian',en:'English',de:'German'};
 const LEDGER='dropship/_translated.txt';
+
+// Diese französischen Texte werden redaktionell gepflegt. Der Editor in body_html folgt dem Notizbuch-Rollout.
+const NOTIZBUCH_ID = 'gid://shopify/Product/15451569324417';
+const NOTIZBUCH_FR_FELDER = new Set(['title', 'body_html', 'meta_title', 'meta_description']);
 let SHOP=SHOPraw.replace(/^https?:\/\//,'').replace(/\/.*$/,'').trim(); if(!/myshopify\.com$/.test(SHOP)) SHOP='au3j0y-hq.myshopify.com';
 if(!ADMIN_TOKEN && !(CID&&CSEC)){ console.log('Keine Shopify-Creds → No-op.'); process.exit(0); }
 if(!GEMINI){ console.log('Kein GEMINI_API_KEY → No-op (Übersetzung braucht den Key).'); process.exit(0); }
@@ -61,8 +65,8 @@ async function translateResource(res){
   if(!fields.length) return {skipped:true};
   let regs=0;
   for(const loc of TARGETS){
-    // alle Felder dieses Resource für diese Sprache, die noch nicht im Ledger sind
-    const todo=fields.filter(c=>!isDone(id,loc,c.digest));
+    const notizbuchFr = id === NOTIZBUCH_ID && loc === 'fr';
+    const todo = fields.filter(c => !(notizbuchFr && NOTIZBUCH_FR_FELDER.has(c.key)) && !isDone(id, loc, c.digest));
     if(!todo.length) continue;
     const map={}; for(const c of todo) map[c.key]=c.value;
     if(DRY){ console.log(`   DRY ${loc}: ${Object.keys(map).length} Feld(er) [${Object.keys(map).join(',')}]`); for(const c of todo) mark(id,loc,c.digest); regs++; continue; }
