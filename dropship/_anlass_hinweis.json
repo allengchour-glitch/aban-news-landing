@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:41Z",
+ "stand": "2026-11-29T16:06Z",
  "scharf": false,
  "hinweise": [
   {
@@ -9,8 +9,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -20,8 +20,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -31,8 +31,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -42,8 +42,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -53,8 +53,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -64,8 +64,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -75,8 +75,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -86,8 +86,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -97,8 +97,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -108,8 +108,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -119,8 +119,8 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   },
   {
@@ -130,15 +130,17 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261216",
-   "schnell_bis_text": "Mi, 16. Dez.",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
    "link": "/collections/spielzeug-ch-lager"
   }
  ],
- "metafeld_aktuell": true,
+ "metafeld_aktuell": false,
  "metafeld_updated": "2026-11-29T15:40:40Z",
  "block_im_theme": true,
- "befunde": [],
+ "befunde": [
+  "Metafeld luxe.anlass_hinweis nicht aktuell — SCHARF=1 schreibt es"
+ ],
  "zubehoer": null,
  "fanartikel_front": null
 }
