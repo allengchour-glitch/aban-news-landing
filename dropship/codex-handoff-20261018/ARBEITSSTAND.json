@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 355,
-  "updatedAt": "2026-11-29T02:06:05Z",
+  "revision": 356,
+  "updatedAt": "2026-11-29T02:35:08Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51396,6 +51396,15 @@
         "https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch",
         "https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78"
       ]
+    },
+    {
+      "revision": 356,
+      "at": "2026-11-29T02:35:08Z",
+      "summary": "Die acht Fotos des Reise-Schmuckkästchens haben beschreibende deutsche und französische Bildtexte. In 16 mobilen Galerieansichten den für Hilfstechnologien verfügbaren Namen bestätigt. Im Shop-Kanal sind Titel, Beschreibung und CHF 68.90 in beiden Sprachen öffentlich sichtbar. Shop.com liefert den Beschreibungstext für Linkvorschauen auf Französisch weiterhin auf Deutsch.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens",
+        "https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder"
+      ]
     }
   ],
   "salesGoal": {
@@ -85470,6 +85479,51 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch",
       "https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78"
+    ]
+  },
+  "addendum356": {
+    "appliesTo": "R354",
+    "localDate": "2026-11-29",
+    "productId": "15448960434561",
+    "variantId": "55878375735681",
+    "mediaIds": [
+      "69862689341825",
+      "69862689276289",
+      "69862689374593",
+      "69862689407361",
+      "69862689440129",
+      "69862689472897",
+      "69862689505665",
+      "69862689538433"
+    ],
+    "writes": {
+      "deImageAlt": 8,
+      "frImageAlt": 8
+    },
+    "price": "68.90",
+    "currency": "CHF",
+    "storefrontReadback": {
+      "de": 8,
+      "fr": 8,
+      "mobileAccessibilityImageNames": {
+        "de": 8,
+        "fr": 8
+      }
+    },
+    "shopChannel": {
+      "id": "301971014017",
+      "publishedOnPublication": true,
+      "publicDescription": {
+        "de": "bestätigt",
+        "fr": "bestätigt"
+      },
+      "frenchPageMetaDescriptionLanguage": "de",
+      "frenchPageOgDescriptionLanguage": "de"
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens",
+      "https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder"
     ]
   }
 }

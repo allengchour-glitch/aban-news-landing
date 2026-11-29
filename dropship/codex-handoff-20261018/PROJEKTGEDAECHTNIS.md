@@ -1,3 +1,9 @@
+# R356 · Bildbeschreibungen und Shop-Angebot · 29.11.2026
+
+Die acht Fotos des Reise-Schmuckkästchens haben beschreibende deutsche und französische Bildtexte. In 16 mobilen Galerieansichten den für Hilfstechnologien verfügbaren Namen bestätigt. Im Shop-Kanal sind Titel, Beschreibung und CHF 68.90 in beiden Sprachen öffentlich sichtbar. Shop.com liefert den Beschreibungstext für Linkvorschauen auf Französisch weiterhin auf Deutsch. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens)
+
+[LUXESTYLE_R356_20261129_REISE_SCHMUCKKAESTCHEN_BILDTEXTE]
+
 # R355 · Vollständige Suchbeschreibungen · 29.11.2026
 
 Der SEO-Helfer auf main erzeugt beim realen Produktnamen die zuvor öffentlich sichtbare, abgebrochene Rabattzeile bytegenau. Einen gezielten Korrekturpatch mit Regressionstest im Arbeitszweig hinterlegt. In V8 bestanden alle 74 Prüfungen. Die Übernahme in den laufenden Helfer ist offen. [Quellstand](https://github.com/allengchour-glitch/aban-news-landing/blob/b8dbbd83fa7daf38aa0402cfa7cf424a80d9943d/automation/lib/seo_titel.mjs#L78) · [Patch](https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch)

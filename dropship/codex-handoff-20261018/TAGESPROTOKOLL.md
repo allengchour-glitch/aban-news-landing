@@ -4350,3 +4350,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | SEO-Helfer | Mit dem Produktnamen des 15er-Sets den öffentlichen Fehler aus R354 in der Funktion `seoTitel` nachgestellt. Einen Patch für vollständige Textbausteine am bestehenden Helfer und seinen Tests vorbereitet. | Die ursprünglichen 63 V8-Prüfungen bestanden. Zwei der elf neuen Fälle erkannten den Fehler. Mit der Korrektur bestanden alle 74 Prüfungen. Beide Patchteile ergaben auf dem geprüften Hauptzweig exakt die getesteten Dateien. Eine produktive Übernahme ist offen. [Korrektur](https://github.com/allengchour-glitch/aban-news-landing/blob/7b3ba21fbf2e8bb623e0d640f052341e5c4d533b/dropship/codex-social/antwort/SEO-BESCHREIBUNG-R355.patch) |
 
 [LUXESTYLE_R355_20261129_SEO_BESCHREIBUNG]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Reise-Schmuckkästchen · Bildtexte | Acht deutsche Alternativtexte und acht französische Übersetzungen nach Bildabgleich gespeichert. Im mobilen DE- und FR-Kaufweg jedes Bild einzeln geöffnet. | Alle 16 ausgewählten Ansichten lieferten den erwarteten Bildnamen im Barrierefreiheitsbaum des Browsers. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e836e404b1c665d6ace191d5575359285accf821/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#bildbeschreibungen-des-reise-schmuckkästchens) |
+| Shop von Shopify | Shop-Kanal 301971014017 und öffentliches Angebot in Deutsch und Französisch kontrolliert. Jeweils die Produktbeschreibung geöffnet. | Titel, Beschreibung und CHF 68.90 waren in beiden Sprachfassungen richtig. Der Text für Linkvorschauen von shop.com blieb auch in der französischen Ansicht deutsch. [Shop-Angebot](https://shop.com/products/15448960434561/15er-set-reise-schmuckkaestchen-aus-pu-leder) |
+
+[LUXESTYLE_R356_20261129_REISE_SCHMUCKKAESTCHEN_BILDTEXTE]
