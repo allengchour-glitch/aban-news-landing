@@ -9689,3 +9689,4 @@ gid://shopify/Product/15496581022081	zugeordnet	5	Locker geschnittenes Langarmhe
 gid://shopify/Product/15496581316993	zugeordnet	72	Color-Block Langarmhemd für Herren
 gid://shopify/Product/15496595407233	zugeordnet	25	Kurzarm-Strickpullover mit Reissverschluss
 gid://shopify/Product/15496596783489	zugeordnet	26	Polo-Shirt Kurzarm Kontrastfarbener Revers Herren
+gid://shopify/Product/15496597864833	zugeordnet	20	Color-Block Strickhemd für Business und Freizeit
