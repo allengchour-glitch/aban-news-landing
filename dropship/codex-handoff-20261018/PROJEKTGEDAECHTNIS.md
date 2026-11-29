@@ -1,3 +1,9 @@
+# R381 · iPhone-Hülle, Hilfe beim Gestalten · 29.11.2026
+
+Die iPhone-Auswahlhilfe auf DE und FR veröffentlicht und den Link aus einem privaten französischen Druckentwurf geprüft. Bei der Rückkehr waren Kaufvariante und Druckdatei identisch. Der Bildhinweis erklärt das allgemeine Hauptfoto beim transparenten iPhone 17 Pro Max. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau)
+
+[LUXESTYLE_R381_20261129_IPHONE_MODELLHILFE]
+
 # R380 · Morgenlauf, französische iPhone-Auswahl und Kaufabgleich · 29.11.2026
 
 Acht französische Felder der gestaltbaren iPhone-Hülle live korrigiert. Kaufabgleich bis 08.00.07 Uhr Zürich vollständig ohne Treffer. Drei bestehende Kartenetui-Objekte trotz Sperrtag aktiv. Vier genehmigte DNS-Einträge öffentlich bestätigt. [Morgenbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege)

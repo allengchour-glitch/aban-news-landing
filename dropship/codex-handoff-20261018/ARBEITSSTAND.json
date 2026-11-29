@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 380,
-  "updatedAt": "2026-11-29T07:23:41Z",
+  "revision": 381,
+  "updatedAt": "2026-11-29T07:37:22Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51623,6 +51623,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
       ]
+    },
+    {
+      "revision": 381,
+      "at": "2026-11-29T07:37:22Z",
+      "summary": "Die iPhone-Auswahlhilfe auf DE und FR veröffentlicht und den Link aus einem privaten französischen Druckentwurf geprüft. Bei der Rückkehr waren Kaufvariante und Druckdatei identisch. Der Bildhinweis erklärt das allgemeine Hauptfoto beim transparenten iPhone 17 Pro Max.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau"
+      ]
     }
   ],
   "salesGoal": {
@@ -86489,6 +86497,45 @@
     },
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
+    ]
+  },
+  "addendum381": {
+    "productId": "15422939988353",
+    "guidePage": "698444710273",
+    "languages": [
+      "de",
+      "fr"
+    ],
+    "variants": [
+      "55778337358209",
+      "67814161088903"
+    ],
+    "originalVariantCount": 48,
+    "editorBlockUnchanged": true,
+    "frBodyTranslationExists": false,
+    "frDesignReadback": {
+      "variant": "55778337358209",
+      "expectedPriceCHF": "33.90",
+      "sizePx": [
+        1392,
+        2220
+      ],
+      "bytes": 72326,
+      "sha256": "cae6c253725a388fc6155a11b9a49fa0a5819bf2eec5336d0656988b6d07dbd6",
+      "identicalOnReturn": true,
+      "cartSubmitted": false
+    },
+    "clearVariantPhoto": null,
+    "shownProductPhoto": "69644413534593",
+    "translationProtection": {
+      "branch": "claude/luxestyle-status-tztnn1",
+      "commit": "121ceea75d5e2742a324661512b9b96aa60a1f23",
+      "isolatedCasesPassed": 10,
+      "productionExecution": "nicht belegt"
+    },
+    "next": "Bei einer belegten Originalaufnahme für die klare Hülle den Variantenbezug prüfen. Für eine französische Bedienoberfläche den gemeinsamen Editor an seiner Quelle bearbeiten. Neuer Kaufabgleich im nächsten regulären Lauf.",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/121ceea75d5e2742a324661512b9b96aa60a1f23/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#iphone-hülle--modellwahl-und-druckvorschau"
     ]
   }
 }
