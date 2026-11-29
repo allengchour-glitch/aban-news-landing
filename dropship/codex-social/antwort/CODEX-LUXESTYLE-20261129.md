@@ -197,3 +197,15 @@ Die ausklappbare allgemeine T-Shirt-Tabelle auf den beiden Produktseiten nannte 
 | Editorprüfung | Die Prüffunktion aus `automation/lib/pod_editor_daten.mjs` auf die beiden zurückgelesenen Produktbeschreibungen angewendet. Für beide Produkte Druckkarte und Vorschaudaten über die produktiv hinterlegte URL gelesen. | Vier HTTP-200-Antworten, zweimal V6 erkannt, keine Befunde der gezielten Prüfung. Die verwalteten Editorblöcke und Varianten sind unverändert. |
 
 Der separate native Notizbuch-Test hat weiterhin keinen belegten Abschluss. Nach Rückkehr der Shell wurde die einmalig gesicherte Fortsetzung aufgerufen. Die Verbindung brach vor einem zurückgelesenen Start- oder Abschlussprotokoll ab. Vor einem weiteren Start den vorhandenen Prüfstand lesen. Keine neue Bestellabfrage ausserhalb des Kaufabgleichs.
+
+## Von der allgemeinen Grössentabelle zu den Modellmassen
+
+Die frühere Prüfung R351 betraf die direkten Links aus den Produktbeschreibungen. Im zusätzlich geöffneten allgemeinen Grössenratgeber stand in der T-Shirt-Sektion bei 2XL weiterhin 76 cm Länge. Vor dieser Tabelle fehlte ein Hinweis auf die Modellmasse der zwei personalisierbaren T-Shirts.
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Grössenratgeber | Den bestehenden Seiteninhalt geprüft und auf Shopify-Seite 697899975041 direkt vor der allgemeinen T-Shirt-Tabelle je einen deutschen und französischen Absatz ergänzt. | Beide Sprachfassungen verweisen jetzt für Gildan 5000 und Bella + Canvas 3001 auf die zugehörige Modelltabelle. Die allgemeinen Tabellen und übrigen Rubriken sind im Vergleich erhalten. [Grössenratgeber DE](https://luxestyle.ch/pages/groessentabelle) · [Guide FR](https://luxestyle.ch/fr/pages/groessentabelle) |
+| Öffentliche Kontrolle | Den neuen Link im deutschen und französischen Grössenratgeber und in den aufgeklappten allgemeinen Tabellen beider deutscher Produktseiten mobil angeklickt. | Vier Wege führten zur Tabelle in der passenden Sprache. Für 2XL zeigte sie gerundet 66,0 cm flache Breite und 81,3 cm Länge. Auf den Produktseiten blieben Schwarz/S bzw. Weiss/S ausgewählt. Die französische Produktseite des weissen Shirts bot bei der Vorprüfung die direkten Grössenlinks aus R351. |
+| Editor | Nach zwei Zeitüberschreitungen beim Warten auf die Sichtbarkeit die Editoren einzeln aufgerufen und zum Editor gescrollt. | Beide V6.4.0-Editoren wurden geladen. Beim dreifarbigen Shirt lieferten Script, Druckkarte und Vorschau jeweils HTTP 200. Die Produktbeschreibungen wurden in diesem Schritt nur gelesen. |
+
+Beim separaten Notizbuch-Test war während einer kurzen Shell-Verbindung der ursprüngliche Prüfstand lesbar. Ein Verzeichnis `recovery-1` und eine Abschlussdatei wurden bei dieser Gegenprobe nicht gefunden. Danach brach die Verbindung ab. Der Testausgang bleibt offen.
