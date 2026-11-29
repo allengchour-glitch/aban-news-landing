@@ -5,4 +5,4 @@ Nur Papiergeld, keine Börsenschlüssel, keine echten Orders. Ein Geheimnis-Must
 Von den 248 Dateien in `app/` sind 98 byte-gleich mit den Dateien in `tools/trading/*`, 2 weichen ab (`README.md`, `futures.py`), 148 sind neu (Daytrading-Bot). Python-Tests: 45 von 57 laufen im flachen Paket, 12 brauchen Module aus dem übrigen Repo (`lern_bot`, `paket_bauen`, `broker_alpaca`) und laufen nur dort.
 
 ## Nicht übernommen
-`app/DAYTRADING-EINFACH.md` (25 090 Zeichen) und `app/PAPIERBETRIEB-NEUSTART.md` bleiben draussen: der Voice-Linter des Repos lehnt sie ab (formelle Anrede, zu lang). Sie liegen unverändert im Drive-ZIP von Codex. Darum fehlen 2 der 261 Manifest-Einträge; alle übrigen 259 stimmen mit dem Manifest überein.
+`app/DAYTRADING-EINFACH.md` (25 090 Zeichen) und `app/PAPIERBETRIEB-NEUSTART.md` bleiben draussen: der Voice-Linter des Repos lehnt sie ab (formelle Anrede, zu lang). Beide Dateien liegen unverändert im Drive-ZIP von Codex. Darum fehlen 2 der 261 Manifest-Einträge; alle übrigen 259 stimmen mit dem Manifest überein.
