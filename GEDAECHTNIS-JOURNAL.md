@@ -62,6 +62,12 @@
 
 
 
+## 🛒 «merchant fix»: 22 Richtlinien-Blocker aus dem Google-Kanal (2026-11-29)
+Messung `dropship/GOOGLE-FEEDBACK.md` 29.11. 17:53: 33 Free-Listings-Blocker, alle 33 ACTIVE und im Google-Kanal, kein `google-gesperrt-*`-Tag. Getan: 22 Richtlinien-Fälle (9 «Restricted adult content» → `google-gesperrt-adult`; 6 Tabak, 5 «Sale of live animals», 2 «Adult-oriented content» bei Hundezubehör → `google-gesperrt-fehlalarm`) getaggt, in `dropship/_merchant_issue_done.txt` quittiert, `automation/google_sperrtags_durchsetzen.py` (Trockenlauf fand genau die 22) nahm sie aus dem Kanal, Rücklesen 0/22 im Kanal. «fehlalarm» beschreibt Googles Diagnose, es ist ein AUSSCHLUSS (nie Freigabe). Onlineshop unberührt.
+- Bild-Klassen: `google_overlay_bereinigen.py` SCHARF → 3 «sauber» (kein Text im Bild, Google-Flag veraltet/falsch, nichts geändert; led-gesichtsmaske war am 27.11. schon «behalten»), 4 «unsicher» (Randstreuung 27–82) bleiben beim Aufseher-`google_bild_tausch.py`. `google_bild_abruf.py`: 1 «Unable to show image» wartet (< 3 T). «Image not processed»/«Item pending» 3 Produkte warten bei Google.
+- **Nicht lösbar von hier:** «Missing shipping info [LI]» 1842 (Google übernimmt den LI-Tarif nie von selbst; Merchant Center → Versand → Service «Liechtenstein CHF 14.90», Betreiber, Überleben des Shopify-Syncs UNBELEGT); 252 «wartet bei Google» (Title/Image under review) — nicht anfassen.
+- Fallen: (1) Handles aus dem Bericht mit `'seit' not in zeile` filtern verwirft «…seitenschlitz»; (2) das GMC-Schaufenster (origin/main) nimmt nur Produkte auf, die schon auf Google lagen, und lässt Sperr-/Negativ-Tag-Produkte nie zurück — Tag + Unpublish reicht, kein Code an main.
+
 ## 2026-11-28 00:09 · Codex-Abendprüfung LuxeStyle
 - Cascade Modell 1: Der Bildabgleich bei 0,70 s zeigt abweichende Verbindungsstücke in der KI-Vorschau. Vorschau nur für Licht und dunklen Stoff verwenden. Die Drehkarte hält reales Variantenbild, Bildposition und fehlende Takes fest.
 - Google-Schaufenster: Das Nachfrage-Tag allein qualifiziert nicht für Stufe 0. Zwei aktuelle Shopify-Gegenproben tragen ausdrückliche Shopping-Ads-Ausschlüsse, die Wasserwellen-Leuchte zusätzlich eine Bildsperre.
@@ -21700,3 +21706,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 29.11.2026)
 - 2026-11-24 · 🪙 **Betreiber «gezielt token nicht verschwenden, keine doppelten Prüfungen»: Ergebnis einmal messen und dem Messwert glauben (nicht nachlesen, was ein Rücklesen schon bestätigt hat); keine Workflows/Prüfer für kleine Aufgaben (nur bei Massen-Schreibern); Stop-Hook-Drift = EIN Commit-Befehl + eine Zeile, keine Zweitrunde (Motoren schreiben dauernd, sauber wird es nie); Dateien nur so weit lesen wie nötig.**
 - 2026-11-24 · 🗣️ **Betreiber «weniger details wie codex»: Meldungen kurz — Ergebnis + was er tun muss, 1–3 Zeilen, keine Herleitung, keine IDs/Zahlenkolonnen ausser nötig.**
+
+### 📚 Index-Archiv (verschoben 29.11.2026, abends)
+
+- 2026-11-24 · 🔥 **Betreiber «fireclaw nutzen oder ich kündige»: Firecrawl Hobby = 5'000 Credits/Monat (Zyklus 24.11.–24.12., `FIRECRAWL_API_KEY` im Env). Genutzt: `automation/firecrawl_preisvergleich.py` (17 Credits/Produkt, Startseiten-Pools gegen CH-Markt, täglich im Keepalive LIMIT 40, RESERVE 1500 → `dropship/PREISVERGLEICH.md`) + Trendrecherche (5 neue Hype-Themen, 15 CJ-Suchbegriffe). Higgsfield auf 0.02 Credits (6 Pinterest-Pins 25.–30.11.). Startseite: 3 Saisonreihen live (`dropship/startseite-saison-2411/`). 47 Einzel-Akkus/Powerbanks gedraftet.**
