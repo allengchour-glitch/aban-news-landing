@@ -1,0 +1,410 @@
+diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout.mjs
+--- a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout.mjs
++++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout.mjs
+@@ -11,6 +11,8 @@
+   releasePruefen, rolloutKonfig, rollbackLedgerAuswerten, sha256, vorgaengerAusRelease,
+ } from './direct_rollout_lib.mjs';
+ 
++import { NOTIZBUCH, frAbgleichen, frLesen, frPlan, frPlanPruefen } from './notizbuch_fr.mjs';
++
+ const HIER = dirname(fileURLToPath(import.meta.url));
+ const ROOT = resolve(HIER, '../../..');
+ 
+@@ -143,6 +145,8 @@
+ }
+ 
+ const auswahl = (alle) => auswahlPlanen(alle, KONF);
++const mitNotizbuch = id => id === NOTIZBUCH && SCOPE === 'full';
++const frApi = tok => (query, variablen, optionen) => shopifyGql(SHOP, API, tok, query, variablen, optionen);
+ 
+ async function planen(tok, release, vorgaenger) {
+   releasePruefen(release, { editorPfad: KONF.editorUrlPfad });
+@@ -159,7 +163,8 @@
+     await assetPruefen(rp.cardUrl, rp.cardSha256, 'karte');
+     if (rp.previewUrl) await assetPruefen(rp.previewUrl, rp.previewSha256, 'vorschau');
+     const diff = editorReleasePlanen(p.descriptionHtml, baustein({ product: p, releaseProduct: rp, editor: release.editor }), release.editor, { vorgaenger });
+-    plaene.push({ kind: 'editor', id: p.id, numericId: numericId(p.id), handle: p.handle, title: p.title, updatedAt: p.updatedAt, onlineStoreUrl: p.onlineStoreUrl, expectedVariantIds: rp.variantIds.map(String), ...diff });
++    const fr = mitNotizbuch(p.id) ? frPlan(await frLesen(frApi(tok), diff.vorherSha256), diff.nachher, release.editor, vorgaenger) : undefined;
++    plaene.push({ ...(fr ? { fr } : {}), kind: 'editor', id: p.id, numericId: numericId(p.id), handle: p.handle, title: p.title, updatedAt: p.updatedAt, onlineStoreUrl: p.onlineStoreUrl, expectedVariantIds: rp.variantIds.map(String), ...diff });
+   }
+   for (const b of BLOCKLIST) {
+     const p = await produkt(tok, b.id);
+@@ -183,7 +188,7 @@
+   }
+   const releaseText = JSON.stringify(release, null, 2) + '\n';
+   writeFileSync(join(OUT, 'release.json'), releaseText);
+-  const meta = { schema: 2, createdAt: new Date().toISOString(), shop: EXPECTED_SHOP, primaryDomain: 'luxestyle.ch', currency: 'CHF', releaseSha256: sha256(releaseText), scope: SCOPE, canary: KONF.canary ? KONF.canary.handle : null, ...(ALT_PFAD ? {} : { editorVersion: EDITOR_VERSION }), products: plaene.map(({ vorher, nachher, ...x }) => x) };
++  const meta = { schema: SCOPE === 'full' ? 3 : 2, createdAt: new Date().toISOString(), shop: EXPECTED_SHOP, primaryDomain: 'luxestyle.ch', currency: 'CHF', releaseSha256: sha256(releaseText), scope: SCOPE, canary: KONF.canary ? KONF.canary.handle : null, ...(ALT_PFAD ? {} : { editorVersion: EDITOR_VERSION }), products: plaene.map(({ vorher, nachher, ...x }) => x) };
+   const planText = JSON.stringify(meta, null, 2) + '\n';
+   writeFileSync(join(OUT, 'plan.json'), planText);
+   if (readFileSync(join(OUT, 'plan.json'), 'utf8') !== planText || readFileSync(join(OUT, 'release.json'), 'utf8') !== releaseText) throw new Error('Plan-/Release-Readback weicht ab');
+@@ -192,7 +197,7 @@
+ }
+ 
+ function planMetaPruefen(meta, quelle) {
+-  if (!meta || meta.schema !== 2 || meta.shop !== EXPECTED_SHOP || meta.primaryDomain !== 'luxestyle.ch' || meta.currency !== 'CHF' || !Array.isArray(meta.products)) throw new Error('Planidentität/Schema weicht ab');
++  if (!meta || ![2, 3].includes(meta.schema) || (meta.schema === 3 && SCOPE !== 'full') || meta.shop !== EXPECTED_SHOP || meta.primaryDomain !== 'luxestyle.ch' || meta.currency !== 'CHF' || !Array.isArray(meta.products)) throw new Error('Planidentität/Schema weicht ab');
+   // Ein Artefakt gehört zu genau einem Pfad: 6.4.0-Pläne tragen editorVersion, alte 6.3.1-Pläne tragen keine.
+   if ((ALT_PFAD ? meta.editorVersion !== undefined : meta.editorVersion !== EDITOR_VERSION) || meta.canary !== (KONF.canary ? KONF.canary.handle : null) || meta.scope !== SCOPE) throw new Error('Plan gehört zu einem anderen Editor-Release oder Scope');
+   const soll = new Map([...ALLOWLIST.map((x) => [x.id, { ...x, kind: 'editor' }]), ...BLOCKLIST.map((x) => [x.id, { ...x, kind: 'blocked' }])]);
+@@ -204,9 +209,12 @@
+     gesehen.add(x.id);
+     if (!/^[a-f0-9]{64}$/.test(x.vorherSha256 || '') || !/^[a-f0-9]{64}$/.test(x.nachherSha256 || '')) throw new Error(`${x.handle}: Beschreibungshash fehlt`);
+     if (!Array.isArray(x.expectedVariantIds) || !x.expectedVariantIds.length || x.expectedVariantIds.some((id) => !/^\d+$/.test(String(id))) || new Set(x.expectedVariantIds.map(String)).size !== x.expectedVariantIds.length) throw new Error(`${x.handle}: Variantenscope im Plan unbrauchbar`);
++    if (x.fr !== undefined && (!mitNotizbuch(x.id) || meta.schema !== 3)) throw new Error('FR-Plan ausserhalb des Notizbuch-Scopes');
++    if (meta.schema === 3 && mitNotizbuch(x.id) && !x.fr) throw new Error('FR-Sicherung des Notizbuchs fehlt');
+     const vorher = join(quelle, `${x.numericId}.before.html`);
+     const nachher = join(quelle, `${x.numericId}.after.html`);
+     if (!existsSync(vorher) || !existsSync(nachher) || sha256(readFileSync(vorher)) !== x.vorherSha256 || sha256(readFileSync(nachher)) !== x.nachherSha256) throw new Error(`${x.handle}: Sicherungsdatei fehlt oder Hash weicht ab`);
++    if (x.fr) frPlanPruefen(x.fr, readFileSync(nachher, 'utf8'));
+   }
+   const releasePfad = join(quelle, 'release.json');
+   if (!existsSync(releasePfad) || sha256(readFileSync(releasePfad)) !== meta.releaseSha256) throw new Error('Release-Sicherung fehlt oder Hash weicht ab');
+@@ -226,11 +234,12 @@
+   for (const x of ledger.products) {
+     if (!planById.has(x.id) || ids.has(x.id) || !APPLY_LEDGER_ZUSTAENDE.includes(x.state)) throw new Error(`Apply-Ledger unzulässig: ${x.id || '?'} / ${x.state || '?'}`);
+     ids.add(x.id);
+-    zustand.set(x.id, x.state);
++    if (x.frState !== undefined && (!planById.get(x.id).fr || !['applied','unchanged'].includes(x.state) || !APPLY_LEDGER_ZUSTAENDE.includes(x.frState))) throw new Error('Ungültiger FR-Schreibbeleg');
++    zustand.set(x.id, x);
+   }
+   canaryLedgerPruefen(KONF, ids);
+-  rollbackLedgerAuswerten(ledger.products);   // ohne einen einzigen geschriebenen Eintrag gibt es nichts zurückzunehmen: Abbruch
+-  return { ...tokMeta, products: tokMeta.products.filter((p) => ids.has(p.id)).map((p) => ({ ...p, applyState: zustand.get(p.id) })) };
++  rollbackLedgerAuswerten(ledger.products.map(x => ({ ...x, state: ROLLBACK_SCHREIBBAR.includes(x.frState) ? x.frState : x.state })));   // ohne einen einzigen geschriebenen Eintrag gibt es nichts zurückzunehmen: Abbruch
++  return { ...tokMeta, products: tokMeta.products.filter((p) => ids.has(p.id)).map((p) => ({ ...p, applyState: zustand.get(p.id).state, applyFrState: zustand.get(p.id).frState })) };
+ }
+ 
+ /** Schreibt `soll` als Beschreibung. Ein Versuch, nie wiederholt; jeder unklare Ausgang bekommt seinen Ledger-Zustand und wirft.
+@@ -275,11 +284,16 @@
+   await storefrontPruefen(p);
+   const soll = readFileSync(join(quelle, `${x.numericId}.after.html`), 'utf8');
+   if (sha256(p.descriptionHtml || '') !== x.vorherSha256) throw new Error(`${x.handle}: Beschreibung seit dem Plan verändert; nichts überschrieben`);
++  if (x.fr) {
++    const aktuell = await frLesen(frApi(tok), x.vorherSha256);
++    if (aktuell.wert !== x.fr.vorher || aktuell.outdated !== x.fr.outdated) throw new Error('FR-Notizbuch: Übersetzung seit dem Plan verändert');
++  }
+   if (sha256(soll) === x.vorherSha256) {
+     buche(zeile, { state: 'unchanged', sha256: x.vorherSha256, readAt: new Date().toISOString() });
+-    return;
++  } else {
++    await beschreibungSchreiben(tok, x, soll, zeile, buche, 'applied');
+   }
+-  await beschreibungSchreiben(tok, x, soll, zeile, buche, 'applied');
++  if (x.fr) await frAbgleichen(frApi(tok), x.nachherSha256, x.fr.vorher, x.fr.nachher, frState => buche(zeile, { frState }));
+ }
+ 
+ /** Ein Produkt des Rollbacks. Nur Zeilen, bei denen der Apply geschrieben hat, werden angefasst. Die Live-Beschreibung muss exakt
+@@ -289,12 +303,38 @@
+   const p = await produkt(tok, x.id);
+   produktIdentitaetPruefen(p, x.id, x.handle);
+   const frischSha = sha256(p.descriptionHtml || '');
++  if (frischSha !== x.vorherSha256 && frischSha !== x.nachherSha256) throw Object.assign(new Error(`${x.handle}: Beschreibung seit dem Plan verändert; nichts überschrieben`), { zustand:'failed-changed' });
++  if (x.fr) {
++    const aktuell = await frLesen(frApi(tok), frischSha);
++    const frMoeglich = ROLLBACK_SCHREIBBAR.includes(x.applyFrState);
++    if (aktuell.wert !== x.fr.vorher && !(frMoeglich && aktuell.wert === x.fr.nachher)) throw Object.assign(new Error('FR-Notizbuch: Übersetzung seit dem Plan verändert'), { zustand:'failed-changed' });
++  }
++  const frZurueck = async () => {
++    if (!x.fr) return;
++    try {
++      if (ROLLBACK_SCHREIBBAR.includes(x.applyFrState)) {
++        await frAbgleichen(frApi(tok), x.vorherSha256, x.fr.nachher, x.fr.vorher, frState => buche(zeile, { frState }), true);
++      } else {
++        const aktuell = await frLesen(frApi(tok), x.vorherSha256);
++        if (aktuell.wert !== x.fr.vorher) throw new Error('FR-Notizbuch: Originalwert beim Rückweg nicht bestätigt');
++        if (aktuell.outdated) {
++          buche(zeile, { frState:'outdated-not-written' });
++          throw new Error('FR-Notizbuch: Originalwert veraltet; kein FR-Schreibbeleg im Apply');
++        }
++        buche(zeile, { frState:'skipped-not-written' });
++      }
++    } catch (fehler) {
++      buche(zeile, { nativeState: zeile.state });
++      throw Object.assign(fehler, { zustand:'failed-fr' });
++    }
++  };
+   if (frischSha === x.vorherSha256) {
+     buche(zeile, { state: 'already-rolled-back', sha256: frischSha, readAt: new Date().toISOString() });
++    await frZurueck();
+     return;
+   }
+-  if (frischSha !== x.nachherSha256) throw Object.assign(new Error(`${x.handle}: Beschreibung seit dem Plan verändert; nichts überschrieben`), { zustand: 'failed-changed' });
+   const frisch = await beschreibungSchreiben(tok, x, readFileSync(join(quelle, `${x.numericId}.before.html`), 'utf8'), zeile, buche, 'rolled-back');
++  await frZurueck();
+   const hinweise = [];
+   if (frisch.status !== 'ACTIVE') hinweise.push(`Produktstatus ${frisch.status}`);
+   if (frisch.onlineStoreUrl) { try { await storefrontPruefen(frisch); } catch (e) { hinweise.push(`Storefront: ${e.message}`); } }
+@@ -313,7 +353,7 @@
+     const zeile = { id: x.id, handle: x.handle };
+     if (MODE !== 'rollback') { await produktAnwenden(tok, x, quelle, zeile, buche); continue; }   // Apply: beim ersten Fehler Abbruch
+     // Rollback: jedes Produkt für sich. Ein Fehler stoppt die übrigen nicht; Exit != 0 und Ledger nennen, was offen blieb.
+-    if (!ROLLBACK_SCHREIBBAR.includes(x.applyState)) { buche(zeile, { state: 'skipped-not-written', applyState: x.applyState }); continue; }
++    if (!ROLLBACK_SCHREIBBAR.includes(x.applyState) && !ROLLBACK_SCHREIBBAR.includes(x.applyFrState)) { buche(zeile, { state: 'skipped-not-written', applyState: x.applyState }); continue; }
+     try { await produktZurueckstellen(tok, x, quelle, zeile, buche); }
+     catch (e) {
+       buche(zeile, { state: e.zustand || (zeile.state && zeile.state !== 'writing' ? zeile.state : 'failed'), fehler: e.message });
+@@ -341,7 +381,7 @@
+ if (MODE === 'rollback') {
+   const { ledger, offen } = await anwenden(tok, lokal, ROLLBACK_PLAN);
+   // changed = echte Writes dieses Rollbacks; notWritten = Zeilen, bei denen der Apply nichts geschrieben hatte (Sperren, schon auf Ziel); failed = nicht zurückgestellt
+-  console.log(JSON.stringify({ mode: MODE, scope: SCOPE, editorVersion: EDITOR_VERSION, changed: zaehle(ledger, 'rolled-back'), alreadyRolledBack: zaehle(ledger, 'already-rolled-back'), notWritten: zaehle(ledger, 'skipped-not-written'), failed: offen.length }, null, 2));
++  console.log(JSON.stringify({ mode: MODE, scope: SCOPE, editorVersion: EDITOR_VERSION, changed: zaehle(ledger, 'rolled-back'), frWrites: ledger.products.filter(x => x.frState === 'applied').length, alreadyRolledBack: zaehle(ledger, 'already-rolled-back'), notWritten: zaehle(ledger, 'skipped-not-written'), failed: offen.length }, null, 2));
+   if (offen.length) throw new Error(`Rollback unvollständig: ${offen.length} von ${ledger.products.length} Produkten nicht zurückgestellt, die übrigen sind erledigt (Ledger im Artefakt). ${offen.join(' | ')}`);
+ } else {
+   const { release, vorgaenger } = lokal;
+@@ -351,6 +391,6 @@
+   else {
+     const { ledger } = await anwenden(tok, meta, OUT);
+     // changed = echte Writes; unchanged = Zeilen ohne Write (Ziel schon da, Sperren)
+-    console.log(JSON.stringify({ mode: MODE, scope: SCOPE, editorVersion: EDITOR_VERSION, changed: zaehle(ledger, 'applied'), unchanged: zaehle(ledger, 'unchanged'), output: OUT }, null, 2));
++    console.log(JSON.stringify({ mode: MODE, scope: SCOPE, editorVersion: EDITOR_VERSION, changed: zaehle(ledger, 'applied'), frWrites: ledger.products.filter(x => x.frState === 'applied').length, unchanged: zaehle(ledger, 'unchanged'), output: OUT }, null, 2));
+   }
+ }
+diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe.mjs
+--- a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe.mjs
++++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe.mjs
+@@ -24,7 +24,7 @@
+ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+ import { dirname, join, resolve } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { ALLOWLIST, BLOCKLIST, blockerBaustein } from './direct_rollout_lib.mjs';
++import { ALLOWLIST, BLOCKLIST, blockerBaustein, sha256 } from './direct_rollout_lib.mjs';
+ 
+ const HIER = dirname(fileURLToPath(import.meta.url));
+ const ROOT = resolve(HIER, '../../..');
+@@ -75,12 +75,33 @@
+       const { query: q, variables: v } = JSON.parse(opt.body);
+       const s = lade();
+       if (q.includes('myshopifyDomain')) return json({ data: { shop: { myshopifyDomain: 'au3j0y-hq.myshopify.com', currencyCode: 'CHF', primaryDomain: { host: 'luxestyle.ch', url: 'https://luxestyle.ch' } } } });
++      if (q.includes('translatableResource(') || q.includes('translationsRegister(')) {
++        const p = s.products[v.id];
++        if (v.id !== 'gid://shopify/Product/15451569324417' || !p) throw new Error('FR-Zugriff auf fremdes Produkt');
++        const digest = sha256(p.descriptionHtml);
++        if (q.includes('translatableResource(')) {
++          log({t:'FR-READ'});
++          p.frReads = (p.frReads || 0) + 1;
++          if (env('FR_DRIFT') && p.frReads === 3 && p.fr) p.fr.value += '<!-- modification concurrente -->';
++          speichere(s);
++          const basis = p.fr ? [{key:'body_html',locale:'fr',market:null,...p.fr}] : [];
++          return json({data:{translatableResource:{resourceId:v.id,quelle:[{key:'body_html',value:p.descriptionHtml,digest}],fr:[...basis,{key:'body_html',locale:'fr',market:{id:'gid://shopify/Market/1'},value:'FR marché',outdated:false}]}}});
++        }
++        const tr = v.tr?.[0];
++        if (v.tr.length !== 1 || tr.key !== 'body_html' || tr.locale !== 'fr' || tr.marketId !== undefined || tr.translatableContentDigest !== digest || !p.fr) throw new Error('FR-Registrierung ausserhalb des Scopes');
++        log({t:'FR-WRITE'});
++        if (env('FR_REJECT')) return json({data:{translationsRegister:{translations:[],userErrors:[{field:['translations'],message:'abgelehnt'}]}}});
++        p.fr = {value:tr.value,outdated:false}; speichere(s);
++        if (env('FR_THROW_AFTER_WRITE')) throw new Error('FR-Antwort ausgefallen');
++        return json({data:{translationsRegister:{translations:[{key:'body_html',locale:'fr',value:tr.value,market:null}],userErrors:[]}}});
++      }
+       if (q.includes('productUpdate')) {
+         const p = s.products[v.p.id];
+         log({ t: 'WRITE', id: v.p.id, handle: p?.handle, bytes: v.p.descriptionHtml.length });
+         if (env('FAIL_UPDATE') && p.handle === env('FAIL_UPDATE')) return json({ data: { productUpdate: { product: null, userErrors: [{ field: ['descriptionHtml'], message: 'abgelehnt' }] } } });
+         if (env('THROW_UPDATE') && p.handle === env('THROW_UPDATE')) throw new Error('Netz weg');
+         p.descriptionHtml = v.p.descriptionHtml + (env('READBACK_WRONG') && p.handle === env('READBACK_WRONG') ? '\n' : '');
++        if (p.fr) p.fr.outdated = true;
+         p.updatedAt = new Date().toISOString(); s.writes = (s.writes || 0) + 1; speichere(s);
+         if (env('EXIT_AFTER_WRITE') && p.handle === env('EXIT_AFTER_WRITE')) process.exit(9);   // geschrieben, aber der Lauf kommt nie zum Ledger
+         return json({ data: { productUpdate: { product: { id: p.id, handle: p.handle, updatedAt: p.updatedAt, descriptionHtml: p.descriptionHtml }, userErrors: [] } } });
+diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe_test.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe_test.mjs
+--- a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe_test.mjs
++++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_attrappe_test.mjs
+@@ -269,6 +269,69 @@
+     check('C2 alter Pfad: Full schreibt 16 Editorprodukte auf 6.3.1, die Sperren nie', r.code === 0 && writes(l).length === 16 && !writes(l).some((h) => SPERREN.includes(h)) && version(s, JUTE) === '6.3.1', r.err.slice(0, 300));
+     const rb = run(s, l, o('c2r'), { EDITOR_VERSION: '', MODE: 'rollback', LIVE: '1', SCOPE: 'full', ACK: 'V63_ROLLBACK_19_SAFE', ROLLBACK_PLAN: o('c2o') });
+     check('C2 alter Pfad: Full-Rollback stellt alle 19 zurück', rb.code === 0 && gleichZu(s, SHOP_ALT), rb.err.slice(0, 300)); }
++  // Nur das Notizbuch besitzt eine allgemeine französische Beschreibung, mit demselben Editorblock und eigenem HTML.
++  const NOTE = 'spiral-notizbuch-selbst-gestalten';
++  const frBlock = html => html.match(/<!-- lx-v63-editor:start\b[\s\S]*?<!-- lx-v63-editor:end -->/)[0];
++  const frText = html => '<p>Créer &amp; dessiner</p>\r\n' + frBlock(html) + '\n \n<a href="/fr/pages/idees"><img src="/cdn/photo.png?v=1" alt="Carnet"></a>';
++  const frWrites = l => zeilen(l).filter(z => z.t === 'FR-WRITE').length;
++  {
++    const [s,l] = kopie('fr', SHOP0); const original = frText(stand(s, NOTE));
++    aendern(s, NOTE, p => { p.fr = {value:original,outdated:false}; });
++    const probe = plan(s,l,o('fr-canary'));
++    check('FR: unbeteiligter Canary verlangt keinen Übersetzungszugang', probe.code === 0 && !zeilen(l).some(z=>z.t==='FR-READ'));
++    const ziel = o('fr-full'), r = apply(s,l,ziel,'full'), p = produkt(s,NOTE);
++    check('FR: ein Register mit neuem DE-Digest; französische Aussenbytes erhalten', r.code === 0 && frWrites(l) === 1 && p.fr.value === frText(p.descriptionHtml) && !p.fr.outdated,r.err);
++    const rz = rollback(s,l,o('fr-back'),'full',ziel);
++    check('FR: Originale beider Sprachen zurück und im Ledger', rz.code === 0 && frWrites(l) === 2 && produkt(s,NOTE).fr.value === original && !produkt(s,NOTE).fr.outdated,rz.err);
++    const rz2 = rollback(s,l,o('fr-back2'),'full',ziel);
++    check('FR: wiederholter Rollback ohne Registrierung', rz2.code === 0 && frWrites(l) === 2,rz2.err);
++  }
++  {
++    const [s,l] = kopie('fr-only', SHOP_ZIEL);
++    const original = frText(stand(SHOP0,NOTE));
++    aendern(s,NOTE,p => { p.fr={value:original,outdated:false}; });
++    const ziel=o('fr-only-run'), r=apply(s,l,ziel,'full',{ATTRAPPE_FR_THROW_AFTER_WRITE:'1'});
++    check('FR: unbekannte Antwort stoppt ohne Retry, DE unverändert',r.code!==0 && frWrites(l)===1 && !writes(l).length && ledgerRows(ziel).find(x=>x.handle===NOTE)?.frState==='unknown-write-response',r.err);
++    const rb=rollback(s,l,o('fr-only-back'),'full',ziel);
++    check('FR: FR-only-Rückweg liest anhand des Ledgers und setzt nur FR zurück',rb.code===0 && frWrites(l)===2 && !writes(l).length && produkt(s,NOTE).fr.value===original,rb.err);
++  }
++  {
++    const [s,l]=kopie('fr-ohne',SHOP0), r=apply(s,l,o('fr-ohne-run'),'full');
++    check('FR: Marktübersetzung wird ignoriert, keine allgemeine FR-Fassung erstellt',r.code===0 && !frWrites(l) && !produkt(s,NOTE).fr,r.err);
++  }
++  {
++    const [s,l]=kopie('fr-drift',SHOP0);
++    aendern(s,NOTE,p=>{p.fr={value:frText(p.descriptionHtml),outdated:false};});
++    const r=apply(s,l,o('fr-drift-run'),'full',{ATTRAPPE_FR_DRIFT:'1'});
++    check('FR: Änderung nach DE-Write bleibt erhalten, kein FR-Write',r.code!==0 && !frWrites(l) && produkt(s,NOTE).fr.value.endsWith('<!-- modification concurrente -->'),r.err);
++  }
++  for (const [name,env,attempts] of [
++    ['abbruch-vor-fr',{ATTRAPPE_EXIT_AFTER_WRITE:NOTE},0],
++    ['fr-abgelehnt',{ATTRAPPE_FR_REJECT:'1'},1],
++  ]) {
++    const [s,l]=kopie(name,SHOP0), ziel=o(name+'-run');
++    const original=frText(stand(s,NOTE));
++    aendern(s,NOTE,p=>{p.fr={value:original,outdated:false};});
++    const r=apply(s,l,ziel,'full',env);
++    const rb=rollback(s,l,o(name+'-back'),'full',ziel);
++    const zeile=ledgerRows(o(name+'-back')).find(x=>x.handle===NOTE);
++    check('FR: '+name+' meldet offenen Sprachstatus ohne neuen FR-Write',r.code!==0 && rb.code!==0 && frWrites(l)===attempts && zeile?.frState==='outdated-not-written' && zeile?.state==='failed-fr' && produkt(s,NOTE).fr.value===original,rb.err);
++  }
++  {
++    const [s,l]=kopie('fr-stale',SHOP0);
++    aendern(s,NOTE,p=>{p.fr={value:frText(p.descriptionHtml),outdated:true};});
++    const r=apply(s,l,o('fr-stale-run'),'full');
++    check('FR: vorbestehende veraltete Übersetzung stoppt vor jedem Write',r.code!==0 && !writes(l).length && !frWrites(l),r.err);
++  }
++  for (const [name,extra] of [
++    ['script','<script src="/pod/lspod-designer-v6-6.3.0.js"></script>'],
++    ['div',"<div class='hinweis lspod-designer-v6'></div>"],
++  ]) {
++    const [s,l]=kopie('fr-doppelt-'+name,SHOP0);
++    aendern(s,NOTE,p=>{p.fr={value:frText(p.descriptionHtml)+extra,outdated:false};});
++    const r=plan(s,l,o('fr-doppelt-'+name+'-lauf'),'full');
++    check('FR: zusätzlicher echter Editor-'+name+' ausserhalb des Blocks stoppt',r.code!==0 && /zusätzlicher Editor/.test(r.err),r.err);
++  }
+ } finally {
+   rmSync(W, { recursive: true, force: true });
+ }
+diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
+--- a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
++++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/direct_rollout_mutationsprobe.mjs
+@@ -147,12 +147,12 @@
+   { id: 'L03', was: 'Apply: Produkt-/Varianten-Gate unmittelbar vor dem Write weg', edits: [z('skript', "if (x.kind === 'editor') produktPruefen(p, { id: x.id, handle: x.handle, variantIds: x.expectedVariantIds });", null), z('skript', 'else blockerProduktPruefen(p, BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);', null)] },
+   { id: 'L04', was: 'Apply: Storefront-/Canonical-Gate unmittelbar vor dem Write weg', edits: [s('skript', 'BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);\n  await storefrontPruefen(p);', 'BLOCKLIST.find((b) => b.id === x.id), x.expectedVariantIds);')] },
+   { id: 'L05', was: 'Rollback prüft die Produkt-Identität nicht', edits: [z('skript', 'produktIdentitaetPruefen(p, x.id, x.handle);', null)] },
+-  { id: 'L06', was: 'Rollback überschreibt eine fremd veränderte Beschreibung (Hash-Schutz weg)', edits: [z('skript', 'if (frischSha !== x.nachherSha256) throw Object.assign', null)] },
++  { id: 'L06', was: 'Rollback überschreibt eine fremd veränderte Beschreibung (Hash-Schutz weg)', edits: [z('skript', 'if (frischSha !== x.vorherSha256 && frischSha !== x.nachherSha256) throw Object.assign', null)] },
+   { id: 'L07', was: 'Rollback erkennt «schon zurückgestellt» nicht', edits: [s('skript', "if (frischSha === x.vorherSha256) {\n    buche(zeile, { state: 'already-rolled-back'", "if (false) {\n    buche(zeile, { state: 'already-rolled-back'")] },
+-  { id: 'L08', was: 'Rollback fasst auch Zeilen an, bei denen der Apply nichts geschrieben hat (Sperren, schon auf Ziel)', edits: [z('skript', 'if (!ROLLBACK_SCHREIBBAR.includes(x.applyState)) {', zeileErsetzt('!ROLLBACK_SCHREIBBAR.includes(x.applyState)', 'false'))] },
++  { id: 'L08', was: 'Rollback fasst auch Zeilen an, bei denen der Apply nichts geschrieben hat (Sperren, schon auf Ziel)', edits: [z('skript', 'if (!ROLLBACK_SCHREIBBAR.includes(x.applyState) && !ROLLBACK_SCHREIBBAR.includes(x.applyFrState)) {', zeileErsetzt('!ROLLBACK_SCHREIBBAR.includes(x.applyState)', 'false'))] },
+   { id: 'L09', was: 'Rollback bricht beim ersten fehlgeschlagenen Produkt ab', edits: [z('skript', 'offen.push(e.message);', zeileErsetzt('offen.push(e.message);', 'offen.push(e.message); throw e;'))] },
+   { id: 'L10', was: 'Rollback endet auch mit offenen Produkten grün', edits: [z('skript', 'if (offen.length) throw new Error(`Rollback unvollständig', zeileErsetzt('if (offen.length)', 'if (false)'))] },
+-  { id: 'L11', was: 'Rollback eines Apply ohne Write endet «grün» (Abbruch entfernt)', edits: [z('skript', 'rollbackLedgerAuswerten(ledger.products);', null)] },
++  { id: 'L11', was: 'Rollback eines Apply ohne Write endet «grün» (Abbruch entfernt)', edits: [z('skript', 'rollbackLedgerAuswerten(ledger.products.map(', null)] },
+   { id: 'L12', was: 'Ledger-Zustand wird beim Rollback nicht auf die erlaubte Liste geprüft', edits: [z('skript', 'if (!planById.has(x.id) || ids.has(x.id) || !APPLY_LEDGER_ZUSTAENDE.includes(x.state))', zeileErsetzt(' || !APPLY_LEDGER_ZUSTAENDE.includes(x.state)', ''))] },
+   { id: 'L13', was: 'Rollback-Ausgabe «changed» zählt alle Ledger-Zeilen statt der Writes', edits: [z('skript', "changed: zaehle(ledger, 'rolled-back')", zeileErsetzt("changed: zaehle(ledger, 'rolled-back')", 'changed: ledger.products.length'))] },
+   { id: 'L14', was: 'Apply-Ausgabe «changed» zählt alle Ledger-Zeilen statt der Writes', edits: [z('skript', "changed: zaehle(ledger, 'applied')", zeileErsetzt("changed: zaehle(ledger, 'applied')", 'changed: ledger.products.length'))] },
+@@ -166,7 +166,7 @@
+   { id: 'L22', was: 'Rollback verlangt wieder Status/Kaufbarkeit/Varianten (ENTWURF blockiert)', edits: [z('skript', 'produktIdentitaetPruefen(p, x.id, x.handle);', '  produktPruefen(p, { id: x.id, handle: x.handle, variantIds: x.expectedVariantIds });')] },
+   { id: 'L23', was: 'Rollback vermerkt einen ENTWURF nicht im Ledger', edits: [z('skript', "if (frisch.status !== 'ACTIVE') hinweise.push", null)] },
+   { id: 'L24', was: 'Apply trägt den Zustand «rolled-back» statt «applied» ins Ledger', edits: [z('skript', "buche(zeile, { state: okZustand, sha256: sha256(soll), readAt: new Date().toISOString() });", "  buche(zeile, { state: 'rolled-back', sha256: sha256(soll), readAt: new Date().toISOString() });")] },
+-  { id: 'L32', was: 'Rollback vergleicht den Live-Hash mit dem Vorher- statt dem Nachher-Hash', edits: [z('skript', 'if (frischSha !== x.nachherSha256) throw Object.assign', zeileErsetzt('x.nachherSha256', 'x.vorherSha256'))] },
++  { id: 'L32', was: 'Rollback vergleicht den Live-Hash mit dem Vorher- statt dem Nachher-Hash', edits: [z('skript', 'if (frischSha !== x.vorherSha256 && frischSha !== x.nachherSha256) throw Object.assign', zeileErsetzt('x.nachherSha256', 'x.vorherSha256'))] },
+   { id: 'L31', was: 'Rollback vermerkt einen Storefront-Befund nach dem Write nicht im Ledger', edits: [z('skript', "if (frisch.onlineStoreUrl) { try { await storefrontPruefen(frisch); }", null)] },
+   // ---- Workflow: der Rollback braucht keine Vorab-Tests ----------------------------------------------------------------------
+   { id: 'W15', was: 'Workflow: Lokaltests laufen auch im Rollback (Notweg hängt am Wortlaut-/SRI-Test)', edits: [s('w64', "- name: Lokaltests vor Plan und Apply\n        if: ${{ inputs.operation != 'rollback' }}\n", '- name: Lokaltests vor Plan und Apply\n')] },
+@@ -200,7 +200,7 @@
+   const dir = mkdtempSync(join(tmpdir(), 'v64-mutation-'));
+   const ordner = join(dir, REL);
+   mkdirSync(ordner, { recursive: true });
+-  for (const name of ['direct_rollout_lib.mjs', 'direct_rollout.mjs', 'editor_release_bauen.mjs', 'direct_rollout_test.mjs', 'direct_rollout_attrappe.mjs', 'direct_rollout_attrappe_test.mjs', 'editor-release.json', 'README.md']) cpSync(join(WURZEL, REL, name), join(ordner, name));
++  for (const name of ['direct_rollout_lib.mjs', 'direct_rollout.mjs', 'notizbuch_fr.mjs', 'editor_release_bauen.mjs', 'direct_rollout_test.mjs', 'direct_rollout_attrappe.mjs', 'direct_rollout_attrappe_test.mjs', 'editor-release.json', 'README.md']) cpSync(join(WURZEL, REL, name), join(ordner, name));
+   cpSync(join(WURZEL, REL, 'fixtures'), join(ordner, 'fixtures'), { recursive: true });
+   mkdirSync(join(dir, '.github/workflows'), { recursive: true });
+   for (const w of ['pod-v63-description-rollout.yml', 'pod-v64-description-rollout.yml']) cpSync(join(WURZEL, '.github/workflows', w), join(dir, '.github/workflows', w));
+diff --git a/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/notizbuch_fr.mjs b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/notizbuch_fr.mjs
+new file mode 100644
+--- /dev/null
++++ b/dropship/selbst-gestalten-fertig-0511/rollout-v63-direct/notizbuch_fr.mjs
+@@ -0,0 +1,86 @@
++import { editorReleasePlanen, sha256 } from './direct_rollout_lib.mjs';
++
++export const NOTIZBUCH = 'gid://shopify/Product/15451569324417';
++const VARIANTE = '55893188411777';
++const LESEN = 'query($id:ID!){translatableResource(resourceId:$id){resourceId quelle:translatableContent{key value digest} fr:translations(locale:"fr"){key locale value outdated market{id}}}}';
++const SCHREIBEN = 'mutation($id:ID!,$tr:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$tr){translations{key locale value market{id}} userErrors{field message}}}';
++
++function enthaeltEditor(html) {
++  for (const tag of html.matchAll(/<(script|div)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
++    const attrs = [...tag[0].matchAll(/\s+([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/g)];
++    for (const [, key, dbl, single, plain] of attrs) {
++      const value = dbl ?? single ?? plain;
++      if (tag[1].toLowerCase() === 'div' && key.toLowerCase() === 'class' && value.split(/\s+/).some(c => /^lspod-designer(?:-v\d+)?$/i.test(c))) return true;
++      if (tag[1].toLowerCase() === 'script' && key.toLowerCase() === 'src' && /(?:^|\/)lspod-designer(?:-[\w.-]+)?\.js(?:[?#]|$)/i.test(value)) return true;
++    }
++  }
++  return false;
++}
++
++function teilung(html) {
++  const marken = [...html.matchAll(/<!--\s*lx-v63-editor\b[^>]*-->/gi)];
++  if (marken.length !== 2 || !/^<!-- lx-v63-editor:start product=gid:\/\/shopify\/Product\/15451569324417 card=[0-9a-f]{64} -->$/.test(marken[0][0]) || marken[1][0] !== '<!-- lx-v63-editor:end -->') throw new Error('FR-Notizbuch: Editor-Markierung unklar');
++  const a = marken[0].index, b = marken[1].index + marken[1][0].length;
++  const block = html.slice(a, b);
++  if (!block.includes('data-variant="' + VARIANTE + '"') || !block.includes('/maps/lspod-15451569324417.karte.json?v=')) throw new Error('FR-Notizbuch: Karten- oder Variantenidentität weicht ab');
++  const vor = html.slice(0, a), nach = html.slice(b);
++  if (enthaeltEditor(vor) || enthaeltEditor(nach)) throw new Error('FR-Notizbuch: zusätzlicher Editor ausserhalb der Markierung');
++  return { vor, block, nach };
++}
++
++export async function frLesen(gql, deSha) {
++  const resource = (await gql(LESEN, { id: NOTIZBUCH })).translatableResource;
++  if (resource?.resourceId !== NOTIZBUCH || !Array.isArray(resource.quelle) || !Array.isArray(resource.fr)) throw new Error('FR-Notizbuch: Ressource unvollständig');
++  const quellen = resource.quelle.filter(v => v.key === 'body_html');
++  if (quellen.length !== 1 || typeof quellen[0].value !== 'string' || !quellen[0].digest || sha256(quellen[0].value) !== deSha) throw new Error('FR-Notizbuch: Deutscher Quelltext oder Digest weicht ab');
++  const werte = resource.fr.filter(v => v.key === 'body_html');
++  if (werte.some(v => v.locale !== 'fr' || !Object.hasOwn(v, 'market'))) throw new Error('FR-Notizbuch: Sprach-/Marktzuordnung fehlt');
++  const basis = werte.filter(v => v.market === null);
++  if (basis.length > 1 || basis.some(v => typeof v.value !== 'string' || typeof v.outdated !== 'boolean')) throw new Error('FR-Notizbuch: Allgemeiner FR-Wert mehrdeutig');
++  const v = basis[0];
++  return { wert: v?.value ?? null, outdated:v?.outdated ?? null, digest:quellen[0].digest };
++}
++
++export function frPlan(fr, deZiel, editor, vorgaenger) {
++  if (fr.wert === null) return { vorher: null, nachher: null, outdated: null, vorherSha256:null, nachherSha256:null };
++  if (fr.outdated !== false) throw new Error('FR-Notizbuch: Übersetzung war bereits vor dem Editorwechsel veraltet');
++  const ist = teilung(fr.wert);
++  const ziel = teilung(deZiel).block + '\n';
++  editorReleasePlanen(ist.block + '\n', ziel, editor, { vorgaenger });
++  const nachher = ist.vor + ziel.slice(0, -1) + ist.nach;
++  return { vorher:fr.wert, nachher, outdated:fr.outdated, vorherSha256:sha256(fr.wert), nachherSha256:sha256(nachher) };
++}
++
++export function frPlanPruefen(f, deZiel) {
++  if (!f || (f.vorher === null ? f.nachher !== null || f.outdated !== null : typeof f.vorher !== 'string' || typeof f.nachher !== 'string' || typeof f.outdated !== 'boolean')) throw new Error('FR-Notizbuch: Übersetzungsplan ungültig');
++  if (f.vorherSha256 !== (f.vorher === null ? null : sha256(f.vorher)) || f.nachherSha256 !== (f.nachher === null ? null : sha256(f.nachher))) throw new Error('FR-Notizbuch: Sicherungshash weicht ab');
++  if (f.vorher === null) return;
++  const vor = teilung(f.vorher), nach = teilung(f.nachher), ziel = teilung(deZiel);
++  if (vor.vor !== nach.vor || vor.nach !== nach.nach || nach.block !== ziel.block) throw new Error('FR-Notizbuch: Fremde Änderung im Übersetzungsplan');
++}
++
++export async function frAbgleichen(gql, deSha, von, ziel, buchen, rueckweg = false) {
++  const aktuell = await frLesen(gql, deSha);
++  if (aktuell.wert !== von && !(rueckweg && aktuell.wert === ziel)) throw new Error('FR-Notizbuch: Übersetzung seit dem Plan verändert');
++  if (aktuell.wert === null || (aktuell.wert === ziel && !aktuell.outdated)) {
++    buchen('unchanged');
++    return false;
++  }
++  if (ziel === null || aktuell.wert === null) throw new Error('FR-Notizbuch: Übersetzung fehlt oder wurde nach dem Plan angelegt');
++  const eintrag = { key:'body_html', locale:'fr', value:ziel, translatableContentDigest:aktuell.digest };
++  buchen('writing');
++  let result;
++  try { result = (await gql(SCHREIBEN, { id:NOTIZBUCH, tr:[eintrag] }, { versuche:1 })).translationsRegister; }
++  catch { buchen('unknown-write-response'); throw new Error('FR-Notizbuch: Schreibantwort unbekannt'); }
++  if (result?.userErrors?.length) { buchen('rejected'); throw new Error('FR-Notizbuch: Registrierung abgelehnt'); }
++  const retour = result?.translations;
++  if (!Array.isArray(result?.userErrors) || !Array.isArray(retour) || retour.length !== 1 || retour[0].key !== 'body_html' || retour[0].locale !== 'fr' || retour[0].market !== null || retour[0].value !== ziel) {
++    buchen('unknown'); throw new Error('FR-Notizbuch: Schreibantwort unvollständig');
++  }
++  let frisch;
++  try { frisch = await frLesen(gql, deSha); }
++  catch { buchen('unknown-readback-unavailable'); throw new Error('FR-Notizbuch: Rücklesung nicht bestätigt'); }
++  if (frisch.wert !== ziel || frisch.outdated) { buchen('unknown-readback'); throw new Error('FR-Notizbuch: Rücklesung weicht ab'); }
++  buchen('applied');
++  return true;
++}

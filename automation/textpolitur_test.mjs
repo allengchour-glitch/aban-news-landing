@@ -1,6 +1,6 @@
 // textpolitur_test.mjs — Testfaelle in BEIDE Richtungen fuer textPolieren(), nurMass() und snippet() (14.09.2026).
 import { textPolieren, beginntMitDies } from './cj_copy_prompt.mjs';
-import { nurMass, extractSpecs } from './cj_specs.mjs';
+import { nurMass, extractSpecs, produktdetails, specZeilen } from './cj_specs.mjs';
 import { snippet } from './cj_snippet.mjs';
 let fehler = 0; const ok = (c, m) => { if (!c) { fehler++; console.log('  ✗', m); } else console.log('  ✓', m); };
 console.log('textPolieren:');
@@ -25,6 +25,24 @@ console.log('nurMass:');
 for (const [v, e] of [['180 × 70cm', true], ['ca. 350 g – 512 g (je nach Variante)', true], ['5 W', true], ['45 × 25/height 6cm', false], ['Regular style (50cm < length ≤ 65cm)', false], ['US Size 5, US Size 6', false], ['218g(including sleeve)', false], ['One Size (80–140 jin)', false], ['12 Zoll', true], ['2000 mAh', true]]) ok(nurMass(v) === e, `${v} → ${e}`);
 const sp = extractSpecs('Size: 20*30cm<br>Length: Regular style (50cm<length≤65cm)<br>Weight: 218g(including sleeve)');
 ok(sp.length === 1 && sp[0][0] === 'Masse', 'extractSpecs behaelt nur die reine Massangabe: ' + JSON.stringify(sp));
+console.log('Gewicht nach tatsächlich angebotenen Varianten');
+const cj = { productWeight: '220-3000', variants: [{variantSku:'A'}, {variantSku:'B'}] };
+const auswahl = (...skus) => skus.map(sku => ({inventoryItem:{sku}}));
+ok(produktdetails(cj, '', auswahl('CJ-B', 'CJ-A')).includes('ca. 220 g – 3 kg (je nach Variante)'), 'vollständige Auswahl in anderer Reihenfolge');
+for (const [grund, ziel] of [
+  ['unbekannte Auswahl', undefined],
+  ['Einzelvariante', auswahl('CJ-A')],
+  ['fremde SKU', auswahl('CJ-A', 'CJ-C')],
+  ['doppelte Shop-SKU', auswahl('CJ-A', 'CJ-A')],
+]) ok(produktdetails(cj, '', ziel) === '', grund);
+const lang = 'X'.repeat(68);
+for (const sku of ['A', '', lang]) {
+  const quelle = {...cj, variants:[{variantSku:'A'}, {variantSku:sku}]};
+  ok(produktdetails(quelle, '', auswahl('CJ-A', ('CJ-' + sku).slice(0,70))) === '', 'doppelte, leere oder gekürzte Lieferanten-SKU: ' + sku);
+}
+ok(produktdetails({productWeight:125}).includes('ca. 125 g'), 'belegtes Einzelgewicht');
+const explizit = {...cj, description:'<p>Net weight: 120 g</p>'};
+ok(JSON.stringify(specZeilen(explizit, '', auswahl('CJ-A','CJ-B'))) === JSON.stringify([['Gewicht','120 g']]), 'deklarierte Angabe hat Vorrang');
 console.log('snippet:');
 const s1 = snippet('<p>Wolle mit Karomuster hält dich an kühlen Tagen warm und ist nicht zu schwer. Es zeigt ein farbenfrohes Karomuster.</p><h3>Das zeichnet es aus</h3><ul><li>Aus Wolle gefertigt</li></ul><div class="ls-produktdetails"><h4>Produktdetails</h4><ul><li><strong>Gewicht:</strong> ca. 237 g</li></ul></div>', 'Dreieckstuch');
 ok(!/Gewicht/.test(s1) && /Aus Wolle gefertigt\.$/.test(s1), 'Snippet nimmt Materialpunkt statt Gewicht: ' + s1);
