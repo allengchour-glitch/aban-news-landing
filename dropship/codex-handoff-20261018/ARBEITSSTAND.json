@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 379,
-  "updatedAt": "2026-11-29T06:33:06Z",
+  "revision": 380,
+  "updatedAt": "2026-11-29T07:23:41Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -23619,16 +23619,13 @@
       "id": "dns-four-approved-20261018",
       "priority": 80,
       "priorityKind": "SETZUNG",
-      "state": "r253_exact_four_approved_public_records_missing_no_authenticated_writer",
+      "state": "genehmigte_vier_dns_sollwerte_oeffentlich_bestaetigt",
       "title": "Vier bereits genehmigte Klaviyo-DNS-Ergänzungen",
-      "lastEvidenceDate": "2026-11-16",
-      "belegArt": "R253_FRESH_READS_THREE_CONFIRMED_METRICOOL_HOLDS_LOCAL_PREPARATION",
-      "lastEvidence": "16Nov07:03UTCgenau4GoogleDoHReads:3genehmigteCNAMEsHTTP200/RCODE3NXDOMAIN;RootTXTHTTP200/NOERROR,Verifikationswertfehlt. SonstigeTXTnichtgespeichert.4Recordsweitergenehmigt,keinauthDNSWriter/steuerbarerverbundenerInhaberbrowserverfügbar;0Writes.",
-      "nextAllowedStep": "Mit legitimemDNSWriterfrischeZone/Einzelrecordsdiffprüfen,exakt4genehmigteErgänzungenadditivsetzenundProvider/autoritative/Resolverrücklesen. KeineerneuteFreigabefürdieselbenRecords,keinZonenreplace/Domainaktivierung.",
-      "blockers": [
-        "KeinauthentifizierterDNS-Schreibzugang verfügbar.",
-        "ViergenehmigteEinträgeöffentlichnichtvorhanden;bestehende/ungeseheneRecordserhalten."
-      ],
+      "lastEvidenceDate": "2026-11-29",
+      "belegArt": "Vier einzelne öffentliche Resolver-Antworten und exakter Sollwertvergleich",
+      "lastEvidence": "Drei CNAME-Ziele und der freigegebene TXT-Verifizierungswert wurden für luxestyle.ch öffentlich mit Status 0 und korrektem Inhalt bestätigt. Kein eigener DNS-Write. Eine Aktivierung in Klaviyo ist nicht belegt.",
+      "nextAllowedStep": "Die vier Werte sind öffentlich vorhanden. Der Einmalauftrag benötigt keine weiteren DNS-Schreibversuche.",
+      "blockers": [],
       "acceptance": [
         "Nur exakt vier genehmigte Ergänzungen, vorhandene Records erhalten",
         "Frischer Rücklesebeleg je Record; keine Domain-/Flowaktivierung"
@@ -23683,6 +23680,10 @@
           "gitBlobSha": "37b639c74d8d9824d3860af470e8c8652575717b",
           "sha256": "ce01717a68c7f62c24b4333a0c8127bedf39d4446cc8644e11dbabbde0f33122",
           "readAt": "2026-11-16T07:37:08Z"
+        },
+        {
+          "url": "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege",
+          "readAt": "2026-11-29T07:23:41Z"
         }
       ],
       "requiresFreshVerification": true,
@@ -23809,6 +23810,20 @@
                 "gitBlobSha": "d1dca2c2267f7e1fced7c975817360857db786b7",
                 "readAt": "2026-11-14T01:06:47.675525+00:00"
               }
+            ]
+          }
+        },
+        {
+          "revision": 380,
+          "at": "2026-11-29T07:23:41Z",
+          "previous": {
+            "state": "r253_exact_four_approved_public_records_missing_no_authenticated_writer",
+            "lastEvidence": "16Nov07:03UTCgenau4GoogleDoHReads:3genehmigteCNAMEsHTTP200/RCODE3NXDOMAIN;RootTXTHTTP200/NOERROR,Verifikationswertfehlt. SonstigeTXTnichtgespeichert.4Recordsweitergenehmigt,keinauthDNSWriter/steuerbarerverbundenerInhaberbrowserverfügbar;0Writes.",
+            "lastEvidenceDate": "2026-11-16",
+            "nextAllowedStep": "Mit legitimemDNSWriterfrischeZone/Einzelrecordsdiffprüfen,exakt4genehmigteErgänzungenadditivsetzenundProvider/autoritative/Resolverrücklesen. KeineerneuteFreigabefürdieselbenRecords,keinZonenreplace/Domainaktivierung.",
+            "blockers": [
+              "KeinauthentifizierterDNS-Schreibzugang verfügbar.",
+              "ViergenehmigteEinträgeöffentlichnichtvorhanden;bestehende/ungeseheneRecordserhalten."
             ]
           }
         }
@@ -46387,12 +46402,13 @@
       "lastEvidenceDate": "2026-11-29",
       "belegArt": "Shopify-Bestelleingang, enges UTC-Zeitfenster",
       "createdAfterExclusive": "2026-11-28T22:56:54Z",
-      "checkedThroughInclusive": "2026-11-28T23:05:50Z",
-      "lastEvidence": "Im vollständig abgefragten ersten Zeitfenster gab es keine Bestellung.",
-      "nextAllowedStep": "Im nächsten bestehenden Lauf neu erstellte sowie seit dem letzten Prüfstand aktualisierte Shopify-Aufträge gezielt auf erfolgreiche Zahlung prüfen. Die Erstellzeit muss nach der exklusiven Baseline liegen. Nach dem ersten belegten Treffer den gesonderten Kaufabgleich beenden.",
+      "checkedThroughInclusive": "2026-11-29T07:00:07Z",
+      "lastEvidence": "Im regulären Morgenlauf waren beide Zeitfenster für neue und später aktualisierte Bestellungen vollständig und leer. Bestätigt bis 2026-11-29T07:00:07Z.",
+      "nextAllowedStep": "Im bestehenden 14-Uhr-Lauf ab dem vollständigen Prüfstand neu erstellte oder nachträglich aktualisierte Bestellungen nach der exklusiven Baseline prüfen.",
       "acceptance": "Neuer positiver, bezahlter, nicht stornierter und nicht vollständig erstatteter Nicht-Test-Auftrag mit erfolgreicher positiver Nicht-Test-SALE/CAPTURE eines Zahlungsanbieters.",
       "sources": [
-        "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
       ],
       "requiresFreshVerification": true,
       "assignedRole": "Codex",
@@ -46405,7 +46421,17 @@
         "timezone": "Europe/Zurich",
         "nextAtReadback": "2026-11-29T08:00:00+01:00",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
-      }
+      },
+      "evidenceHistory": [
+        {
+          "at": "2026-11-29T07:23:41Z",
+          "checkedThroughInclusive": "2026-11-28T23:05:50Z",
+          "lastEvidence": "Im vollständig abgefragten ersten Zeitfenster gab es keine Bestellung.",
+          "sources": [
+            "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
+          ]
+        }
+      ]
     }
   ],
   "history": [
@@ -51588,6 +51614,14 @@
       "summary": "Die Textausgabe für CJ-Gewichtsspannen auf dem Arbeitsbranch korrigiert. Der Kategorie- und der Trendimport geben die vollständige Lieferantenspanne nur bei einer eindeutigen Zuordnung aller Varianten-SKUs aus. Alle 35 Textprüfungen bestanden in isolierter V8-Ausführung.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/df7bf7373f9fd72e74e24c153fc3f63fd5e39ceb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#gewichtsspannen-beim-cj-import"
+      ]
+    },
+    {
+      "revision": 380,
+      "at": "2026-11-29T07:23:41Z",
+      "summary": "Acht französische Felder der gestaltbaren iPhone-Hülle live korrigiert. Kaufabgleich bis 08.00.07 Uhr Zürich vollständig ohne Treffer. Drei bestehende Kartenetui-Objekte trotz Sperrtag aktiv. Vier genehmigte DNS-Einträge öffentlich bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
       ]
     }
   ],
@@ -86389,5 +86423,72 @@
     "catalogWrites": 0,
     "productionRun": "unbekannt",
     "next": "Beim nächsten regulären Lauf den neuen Kaufzeitraum nach dem bestätigten Prüfstand prüfen. Bei einem später freigegebenen produktiven Import von Varianten die effektiv entstandenen Produktdetails kontrollieren."
+  },
+  "addendum380": {
+    "weeklyDates": [
+      "2026-11-22",
+      "2026-11-28"
+    ],
+    "metricsRead": true,
+    "klaviyoReport": "UNAUTHORIZED",
+    "queueWindowZurich": [
+      "2026-11-29",
+      "2026-12-06"
+    ],
+    "queue": {
+      "metricoolObjects": 9,
+      "providerStates": {
+        "PUBLISHED": 4,
+        "PENDING": 6
+      },
+      "publishedByCodex": 0,
+      "scheduledByCodex": 0,
+      "noActiveSlotsAllSix": [
+        "2026-12-01",
+        "2026-12-06"
+      ],
+      "blockedCardPostIds": [
+        442297277,
+        442297184,
+        442297377
+      ]
+    },
+    "newPurchaseWatch": {
+      "id": "paid-order-followup-20261128",
+      "createdAfterExclusive": "2026-11-28T22:56:54Z",
+      "checkedFromExclusive": "2026-11-28T23:05:50Z",
+      "checkedThroughInclusive": "2026-11-29T07:00:07Z",
+      "newOrders": 0,
+      "updatedPriorOrders": 0,
+      "complete": true,
+      "status": "offen"
+    },
+    "iphone": {
+      "productId": "15422939988353",
+      "frFields": 8,
+      "variantsCheckedInPublic": [
+        "55778337358209",
+        "67814161088903"
+      ]
+    },
+    "cascade": {
+      "originalsAndRights": "offen",
+      "shopMediaChange": false
+    },
+    "dns": {
+      "fourApprovedTargetsMatched": 4,
+      "ownWrites": 0
+    },
+    "merchant": {
+      "account": "5797470070",
+      "source": "10667445201",
+      "observedStaleOffers": 3
+    },
+    "uid": {
+      "responseSeen": false
+    },
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
+    ]
   }
 }

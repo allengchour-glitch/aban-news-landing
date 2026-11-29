@@ -1,3 +1,9 @@
+# R380 · Morgenlauf, französische iPhone-Auswahl und Kaufabgleich · 29.11.2026
+
+Acht französische Felder der gestaltbaren iPhone-Hülle live korrigiert. Kaufabgleich bis 08.00.07 Uhr Zürich vollständig ohne Treffer. Drei bestehende Kartenetui-Objekte trotz Sperrtag aktiv. Vier genehmigte DNS-Einträge öffentlich bestätigt. [Morgenbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege)
+
+[LUXESTYLE_R380_20261129_MORGENLAUF]
+
 # R379 · Zuordnung der CJ-Gewichtsspannen · 29.11.2026
 
 Die Textausgabe für CJ-Gewichtsspannen auf dem Arbeitsbranch korrigiert. Der Kategorie- und der Trendimport geben die vollständige Lieferantenspanne nur bei einer eindeutigen Zuordnung aller Varianten-SKUs aus. Alle 35 Textprüfungen bestanden in isolierter V8-Ausführung. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/df7bf7373f9fd72e74e24c153fc3f63fd5e39ceb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#gewichtsspannen-beim-cj-import)
