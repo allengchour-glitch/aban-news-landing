@@ -1,3 +1,9 @@
+# R376 · Einstieg aus Shop bei Versandtextupdates · 29.11.2026
+
+Zwei Versandhelfer auf dem Arbeitsbranch korrigiert. Bei der Aktualisierung eines bestehenden Versandabsatzes bleiben die vorgelagerten Gestaltungshinweise erhalten. Mit den öffentlichen Produkttexten von Stoffbeutel und Spiralnotizbuch und den vorherigen Helferversionen gegengeprüft. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/afdca3b3f77d1b9571fc368a7b64d70fcc2f9148/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einstieg-aus-shop-bei-der-aktualisierung-des-versandhinweises)
+
+[LUXESTYLE_R376_20261129_SHOP_EINSTIEG_VERSANDABSATZ]
+
 # R375 · Französisches Katalogmenü in der Vorschau · 29.11.2026
 
 Im unveröffentlichten Theme den Kataloglink mit «Catalogue à personnaliser» vom Gestaltungsleitfaden unterschieden und am Handy bis zum französischen Katalog getestet. Auf der öffentlichen Geschenkeauswahl die richtige helle Tassenvariante bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/011b296a0b2e806c720116ee483eab5d64cbc8e8/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#katalog-und-ratgeber-im-französischen-mobilmenü)

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 375,
-  "updatedAt": "2026-11-29T05:53:37Z",
+  "revision": 376,
+  "updatedAt": "2026-11-29T06:04:09Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51557,6 +51557,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/011b296a0b2e806c720116ee483eab5d64cbc8e8/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#katalog-und-ratgeber-im-französischen-mobilmenü"
       ]
+    },
+    {
+      "revision": 376,
+      "at": "2026-11-29T06:04:09Z",
+      "summary": "Zwei Versandhelfer auf dem Arbeitsbranch korrigiert. Bei der Aktualisierung eines bestehenden Versandabsatzes bleiben die vorgelagerten Gestaltungshinweise erhalten. Mit den öffentlichen Produkttexten von Stoffbeutel und Spiralnotizbuch und den vorherigen Helferversionen gegengeprüft.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/afdca3b3f77d1b9571fc368a7b64d70fcc2f9148/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#einstieg-aus-shop-bei-der-aktualisierung-des-versandhinweises"
+      ]
     }
   ],
   "salesGoal": {
@@ -86262,5 +86270,42 @@
     "public": "Französischer Kataloglink zeigt «Selbst gestalten». Ziel geprüft. Der Leitfaden hat einen eigenen Link.",
     "tested": "https://luxestyle.ch/fr/collections/selbst-gestalten-1?view=luxe-gestalten",
     "next": "Nach Freigabe für den globalen Menütext nur diesen französischen Schlüssel im aktiven Theme übernehmen und im geöffneten Menü prüfen."
+  },
+  "addendum376": {
+    "productIds": [
+      "15422819991937",
+      "15451569324417"
+    ],
+    "publicDescriptionSha256": [
+      {
+        "productId": "15422819991937",
+        "sha256": "2677404e35465f31df8a3dfcdfd166c307f2537346c5b69d3a6866c1ea0890fb"
+      },
+      {
+        "productId": "15451569324417",
+        "sha256": "f73ff9b1c73435417eaf5ed997ce8022e10335facfc166d5b5de5db5a91a28bd"
+      }
+    ],
+    "repositoryCommit": "afdca3b3f77d1b9571fc368a7b64d70fcc2f9148",
+    "files": [
+      {
+        "path": "automation/delivery_block.mjs",
+        "sha": "a7fd618f49ffa18611824222ccc16e889b1923b6"
+      },
+      {
+        "path": "automation/versandaussagen_wahrheit.py",
+        "sha": "eac0de739f2188a0e985b26cb9fccaca2a94df7f"
+      }
+    ],
+    "tests": {
+      "node": "26.12.1",
+      "python": "3.11.2",
+      "casesPerHelper": 11,
+      "secondRun": true,
+      "baselineReproduced": true,
+      "legacyPythonRuleCases": 4
+    },
+    "shopRun": false,
+    "next": "Für diese Korrektur ist kein erneuter Versandlauf nötig. Im bestehenden 08-Uhr-Lauf den neuen Kaufbeleg entsprechend dem laufenden Ziel prüfen."
   }
 }
