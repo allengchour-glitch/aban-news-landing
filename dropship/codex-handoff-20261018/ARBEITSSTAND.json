@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 365,
-  "updatedAt": "2026-11-29T04:30:54Z",
+  "revision": 366,
+  "updatedAt": "2026-11-29T04:36:13Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51477,6 +51477,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch"
       ]
+    },
+    {
+      "revision": 366,
+      "at": "2026-11-29T04:36:13Z",
+      "summary": "Im deutschen Gestaltungsratgeber den direkten Einstieg zur Mauspad-Variante und einen Hinweis zum Druckrand ergänzt. Beide Sprachwege mobil bestätigt. Beim separaten Notizbuch-Test liegen neu fünf bestandene native Syntaxprüfungen vor.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen"
+      ]
     }
   ],
   "salesGoal": {
@@ -85911,6 +85919,30 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch"
+    ]
+  },
+  "addendum366": {
+    "localDate": "2026-11-29",
+    "product": "15451569160577",
+    "variant": "55893188149633",
+    "guidePage": "698444710273",
+    "priceCHF": "25.90",
+    "publicLanguages": [
+      "de",
+      "fr"
+    ],
+    "editorAnchor": "lspod-start",
+    "notebookSyntax": {
+      "node": "v24.22.1",
+      "count": 5,
+      "exitCode": 0,
+      "pid": 77925,
+      "processState": "Z",
+      "nativeFunctionalTests": "unbekannt"
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen"
     ]
   }
 }

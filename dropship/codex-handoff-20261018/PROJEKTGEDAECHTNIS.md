@@ -1,3 +1,9 @@
+# R366 · Deutscher Mauspad-Einstieg und Notizbuch-Prüfstand · 29.11.2026
+
+Im deutschen Gestaltungsratgeber den direkten Einstieg zur Mauspad-Variante und einen Hinweis zum Druckrand ergänzt. Beide Sprachwege mobil bestätigt. Beim separaten Notizbuch-Test liegen neu fünf bestandene native Syntaxprüfungen vor. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen)
+
+[LUXESTYLE_R366_20261129_MAUSPAD_RATGEBER]
+
 # R365 · Variantenfotos für Rundhals-Sweatshirt und Bio-Hoodie · 29.11.2026
 
 Für die beiden getragenen Variantenfotos die nummerierten deutschen Bildbeschreibungen ersetzt und französische Alternativtexte registriert. Auf beiden Produktvarianten in DE und FR alle 16 geprüften Bildvorkommen bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch)

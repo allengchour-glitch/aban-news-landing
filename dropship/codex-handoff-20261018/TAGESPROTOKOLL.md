@@ -4415,3 +4415,10 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Produktfotos · organischer Kaufweg | Rundhals-Sweatshirt und Bio-Hoodie auf den Originalfotos mit den Varianten abgeglichen. Vier Bildtexte in DE und FR gespeichert. | Auf vier öffentlichen Produktseiten alle 16 geprüften Bildvorkommen und die korrekte Modellwahl bestätigt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/a63810cacd9760bf0a91f1c0487ca76de4c516d5/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#variantenfotos-für-rundhals-sweatshirt-und-bio-hoodie-auf-deutsch-und-französisch) |
 
 [LUXESTYLE_R365_20261129_VARIANTENFOTOS]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Gestaltungsratgeber · Mauspad | Deutschen Direktlink und Hinweis zum Druckrand ergänzt. Deutschen und französischen Link mobil bis zum Editor geprüft. | Beide öffnen Variante 55893188149633 für CHF 25.90. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ad868127812e7443abc86d528716adc1fbcb25bd/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#mauspad-direkt-aus-dem-deutschen-gestaltungsratgeber-öffnen) |
+| Notizbuch · native Tests | Vorhandene Ergebnisdateien und Prozessstatus geprüft. | Fünf Syntaxprüfungen bestanden. Weitere Testergebnisse nach dem Verbindungsabbruch offen. |
+
+[LUXESTYLE_R366_20261129_MAUSPAD_RATGEBER]
