@@ -139,3 +139,8 @@ Google liess am 22.11. nur 3 Anträge durch (ab Nr. 4 «Kontingent überschritte
 - **Geliefert (10):** die 9 von gestern + `herren-kartenetuis` (URL ist Google nicht bekannt). Alle HTTP 200, kein `noindex`, 1,16 bis 1,82 MB.
 - Keine weitere Lieferung geplant (seit 26.11. keine Rückmeldung); auf Zuruf geht es weiter.
 - **Zweite Lieferung 28.11. ~14:35 UTC (Besitzer «gib mir 10 indexdierungsseiten»):** die Lieferung vom Morgen zeigt noch keinen Crawl; trotzdem neue Seiten, um Doppelanträge zu vermeiden: `damen-kartenetuis`, `kinder-wickelrucksaecke`, `foto-drohnen-rucksaecke`, `rucksaecke-motorrad`, `herren-clutches`, `herren-jacken-jeans`, `herren-jacken-hemdjacke`, `herren-jacken-baseball-bomber`, `smartwatches`, `auto-ladegeraete`. Alle HTTP 200, kein `noindex`, 1,50 bis 1,60 MB. `sub-baby-kids` ausgelassen: 2,11 MB (über 2 MiB), gecrawlt 26.11., nicht indexiert.
+
+### 29.11. (gemessen ~16:40 UTC, Besitzer «10 index seiten»)
+- **Lieferung 28.11b:** `damen-kartenetuis` und `auto-ladegeraete` «Gesendet und indexiert» (gecrawlt 28.11. 14:57 / 15:07 UTC) → Anträge gingen durch. `parfum-duefte` ist von selbst indexiert (gecrawlt 25.11.) und fällt aus der Reihe.
+- **Geliefert (10):** `netzwerk-router`, `geschirr-besteck-tisch`, `kaffee-tee-trinken`, `kuechengeraete-alle`, `kochen-grillen-backen`, `sub-ringe` (gecrawlt 24.11., nicht indexiert), dazu aus den zurückgestellten vom 26.11.: `smartwatches-wearables`, `herren-anzuege-sakkos`, `damen-nachtwaesche`, `damen-wanderschuhe`. Alle HTTP 200, kein `noindex`, 1,50 bis 1,78 MB.
+- Noch zurückgestellt: `trainings-fitnessschuhe`, `damen-kleider-plissee`, `damen-kleider-jeans`, `outdoor-garten`, `malen-nach-zahlen`, `luftreiniger-klimageraete`; `sub-baby-kids` (2,11 MB).

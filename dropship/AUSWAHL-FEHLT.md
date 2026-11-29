@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-11-27 19:54 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-11-29 16:33 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 184 · **123 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 95, teilweise: 26, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 183 · **122 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 94, teilweise: 26, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -53,6 +53,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |
 | Mehrfarbiger Falttürvorhang (`mehrfarbiger-faltturvorhang-619600`) | 19 | 16 | 2.94–13.27 | 47.90 | White-180x180cm, White-180x200cm, Pink-180x180cm, Pink-180x200cm |
 | Armband Drache Pi Xiu Leopard-Muster (`armband-drache-pi-xiu-leopard-muster-615200`) | 18 | 18 | 2.07–2.6 | 14.90 | M937 Gold-19cm, M937 Gold-21cm, M937 Gold-23cm, M937 Steel Color-19cm |
+| Dicke Baumwolljacke für Hunde (`dicke-baumwolljacke-fur-hunde-623300`) | 18 | 18 | 3.68–3.68 | 16.90 | Orange Red-XS, Orange Red-S, Orange Red-M, Orange Red-L |
 | Kinder-Buchweizenkissen aus Baumwolle (`kinder-buchweizenkissen-aus-baumwolle-605000`) | 16 | 12 | 2.09–2.82 | 21.90 | Red Squinting Bear-Pillowcase, Red Squinting Bear-Pillowcase Buckwheat Hull, Green Squinting Bear-Pillowcase, Green Squinting Bear-Pillowcase Buckwheat Hull |
 | Handgemachtes Press-on Nägel Set (`handgemachtes-press-on-nagel-set-610100`) | 16 | 16 | 2.57–2.57 | 16.90 | Short Square-XS, Short Square-S, Short Square-M, Short Square-L |
 | Faltbares Anti-Mückennetz für Babys & Kleinkinder (`faltbares-anti-muckennetz-fur-babys-kleinkinde-616200`) | 14 | 14 | 5.27–6.08 | 35.90 | Pink Space Rabbit-98x55x60cm, Pink Space Rabbit-120X60x65cm, Pink Space Rabbit-128x65x70cm, Gray Space Rabbit Purple-98x55x60cm |
@@ -71,9 +72,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Full HD Smart Home Beamer Tragbar (`full-hd-smart-home-beamer-tragbar-614900`) | 10 | 10 | 45.69–54.35 | 84.90 | Medium Gauge-Android 4K Full HD Version, Medium Gauge-Same Screen Version, American Standard-Android 4K Full HD Version, American Standard-Same Screen Version |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Hundehalsband mit Gravur und Zugfunktion (`hundehalsband-mit-gravur-und-zugfunktion-063168`) | 10 | 10 | 2.38–5.82 | 16.90 | Pink graffiti-L, Pink graffiti-M, Pink graffiti-S, Pink graffiti-XL |
-| Frischhaltedose für Mikrowelle, Silikon (`frischhaltedose-fur-mikrowelle-silikon-622500`) | 10 | 10 | 2.02–2.46 | 21.90 | Mintcream 700ml, Pink 700ml, Gray 700ml, Gray Blue 700ml |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
-| Gebetsmatte mit geometrischem Druck, 80x120 cm (`gebetsmatte-mit-geometrischem-druck-80x120-cm-637900`) | 10 | 10 | 2.94–2.94 | 28.90 | Dark Green-80x120cm, Silver Gray-80x120cm, Navy Blue-80x120cm, Wine Red-80x120cm |
 | Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`) | 9 | 9 | 3.46–3.46 | 15.90 | Hummingbird Style A-17x30cm, Hummingbird Style B-17x30cm, Gold Wing Finch-17x30cm, Robin-17x30cm |
 | Nagel-Set "Thigh Coarse Hair Bow" (`nagel-set-thigh-coarse-hair-bow-258880`) | 9 | 9 | 2.42–2.42 | 15.90 | Prolate Ellipse-XS, Prolate Ellipse-S, Prolate Ellipse-M, Long T-XS |
 | Magnetisches L-förmiges Ladekabel für diverse Geräte (`magnetisches-l-formiges-ladekabel-fur-diverse-947712`) | 9 | 9 | 3.87–3.87 | 16.90 | Red-8PIN, Red-Micro USB, Red-Typc, Black-8PIN |

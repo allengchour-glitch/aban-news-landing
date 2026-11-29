@@ -85,7 +85,9 @@
   "damen-kleider-jeans": "2026-11-26",
   "outdoor-garten": "2026-11-26",
   "malen-nach-zahlen": "2026-11-26",
-  "luftreiniger-klimageraete": "2026-11-26"
+  "luftreiniger-klimageraete": "2026-11-26",
+  "damen-kartenetuis": "2026-11-28",
+  "auto-ladegeraete": "2026-11-28"
  },
  "indexiert": {
   "sub-stiefel-boots": "2026-11-23",
@@ -111,7 +113,10 @@
   "damen-schuhe": "2026-11-25",
   "herren-schuhe": "2026-11-25",
   "herren-freizeitschuhe": "2026-11-25",
-  "wc-zubehoer-taschentuchboxen": "2026-11-27"
+  "wc-zubehoer-taschentuchboxen": "2026-11-27",
+  "damen-kartenetuis": "2026-11-28",
+  "auto-ladegeraete": "2026-11-28",
+  "parfum-duefte": "2026-11-25"
  },
  "geliefert": {
   "2026-11-23": [
@@ -161,6 +166,18 @@
    "herren-jacken-baseball-bomber",
    "smartwatches",
    "auto-ladegeraete"
+  ],
+  "2026-11-29": [
+   "netzwerk-router",
+   "geschirr-besteck-tisch",
+   "kaffee-tee-trinken",
+   "kuechengeraete-alle",
+   "kochen-grillen-backen",
+   "sub-ringe",
+   "smartwatches-wearables",
+   "herren-anzuege-sakkos",
+   "damen-nachtwaesche",
+   "damen-wanderschuhe"
   ]
  }
 }
