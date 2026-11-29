@@ -19169,3 +19169,6 @@ gid://shopify/Product/16745043329415	8->0	Elektrisches Plüschspielzeug Katze
 gid://shopify/Product/16745044705671	12->3	Grosse Reisetasche aus Oxford-Stoff, Schwarz
 gid://shopify/Product/16745049784711	126->0	Kurzarm-Top mit 3D-Kokosnussbaum-Print
 gid://shopify/Product/16745058500999	27->3	Einseitige Schultertasche für Herren – Oxford-Stoff
+gid://shopify/Product/16745062662535	106->0	Kurzarm-Shirt mit 3D-Print
+gid://shopify/Product/16745064923527	36->2	3D LED Nachtlicht I LOVE YOU
+gid://shopify/Product/16745066692999	20->0	Klappbare LED-Tischlampe mit Akku
