@@ -4326,3 +4326,14 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen)
 
 [LUXESTYLE_R352_20261129_GROESSENRATGEBER]
+
+### Ergänzung R353 · Cascade und Lieferantenmaterial
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Cascade Modell 1 | Produkt- und Variantenmedien getrennt gelesen und die fünf IDs samt Zeitstempel für künftige Vergleiche festgehalten. | Vier Bilder und ein Video. Alle fünf wurden laut Shopify zuletzt am 02.11. geändert. Bild 77410490384775 ist direkt an Modell 1 hinterlegt. Der private Materialeingang enthielt keine Dateien. |
+| Lieferantenantwort | Bestehenden CJ-Verlauf zur Ölsprühflasche sowie separate Eingänge zur SKU geprüft. | Einzige gefundene Antwort aus dem bekannten Verlauf stammt vom 28.11. Keine neuen Bilder oder Nutzungsrechte belegt. |
+
+[Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug)
+
+[LUXESTYLE_R353_20261129_CASCADE_MEDIENSTAND]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 352,
-  "updatedAt": "2026-11-29T01:48:57.579Z",
+  "revision": 353,
+  "updatedAt": "2026-11-29T01:54:16.241Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51371,6 +51371,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen"
       ]
+    },
+    {
+      "revision": 353,
+      "at": "2026-11-29T01:54:16.241Z",
+      "summary": "Für Cascade Modell 1 die fünf Shopify-Medien mit IDs und Änderungszeit erfasst. Die Variante ist direkt mit Bild 77410490384775 verknüpft. Es fehlen weiterhin Originalaufnahmen und Rechtebelege.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug"
+      ]
     }
   ],
   "salesGoal": {
@@ -85324,6 +85332,68 @@
     "newOrderQuery": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen"
+    ]
+  },
+  "addendum353": {
+    "appliesTo": "R352",
+    "localDate": "2026-11-29",
+    "masterId": "luxe_cascade_creolen_20261122",
+    "shopId": "gid://shopify/Shop/94368563585",
+    "productId": "gid://shopify/Product/15431606829441",
+    "variantId": "gid://shopify/ProductVariant/67870931517831",
+    "sku": "CJLX293479401AZ",
+    "media": [
+      {
+        "id": "gid://shopify/MediaImage/69696931332481",
+        "type": "IMAGE",
+        "updatedAt": "2026-11-02T01:47:03Z",
+        "status": "READY"
+      },
+      {
+        "id": "gid://shopify/Video/69697518698881",
+        "type": "VIDEO",
+        "updatedAt": "2026-11-02T01:47:03Z",
+        "status": "READY"
+      },
+      {
+        "id": "gid://shopify/MediaImage/77410490319239",
+        "type": "IMAGE",
+        "updatedAt": "2026-11-02T01:47:04Z",
+        "status": "READY"
+      },
+      {
+        "id": "gid://shopify/MediaImage/77410490352007",
+        "type": "IMAGE",
+        "updatedAt": "2026-11-02T01:47:04Z",
+        "status": "READY"
+      },
+      {
+        "id": "gid://shopify/MediaImage/77410490384775",
+        "type": "IMAGE",
+        "updatedAt": "2026-11-02T01:47:04Z",
+        "status": "READY"
+      }
+    ],
+    "variantMedia": [
+      "gid://shopify/MediaImage/77410490384775"
+    ],
+    "productMediaListComplete": true,
+    "variantMediaListComplete": true,
+    "driveIntake": {
+      "folderId": "167WUXHi_ssPCjPhc1mImngI0bJXuinzs",
+      "listedFiles": 0,
+      "nextPageToken": null
+    },
+    "commercialEditingRightsConfirmed": false,
+    "newFilm": false,
+    "oilSprayerSupplier": {
+      "threadId": "1a2221c15e739b08",
+      "lastReply": "1a2224dda4f98f83",
+      "newOriginalsOrRights": false
+    },
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug"
     ]
   }
 }

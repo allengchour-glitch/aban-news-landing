@@ -1,3 +1,9 @@
+# R353 · Cascade Modell 1 – Quellenstand · 29.11.2026
+
+Für Cascade Modell 1 die fünf Shopify-Medien mit IDs und Änderungszeit erfasst. Die Variante ist direkt mit Bild 77410490384775 verknüpft. Es fehlen weiterhin Originalaufnahmen und Rechtebelege. Beim nächsten Eingang die Medienversionen zuerst vergleichen und die Werbe- und Schnittrechte separat prüfen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e16433e43fcd48d3b98606cc948336c60519a06a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#cascade-modell-1--medien-und-variantenbezug)
+
+[LUXESTYLE_R353_20261129_CASCADE_MEDIENSTAND]
+
 # R352 · Modellhinweis im allgemeinen Grössenratgeber · 29.11.2026
 
 Im allgemeinen Grössenratgeber vor der T-Shirt-Tabelle die modellgenauen Masse für Gildan 5000 und Bella + Canvas 3001 auf Deutsch und Französisch verlinkt. Die Links wurden öffentlich auf den beiden Ratgeberseiten und in der aufgeklappten Grössenhilfe beider deutscher Produktseiten bestätigt. Die native Notizbuchprüfung ist weiterhin offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/52d0a1c5cbf075987cdf1a9f712fd3b43db3c228/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#von-der-allgemeinen-grössentabelle-zu-den-modellmassen)
