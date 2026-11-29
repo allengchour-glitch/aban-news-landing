@@ -1,13 +1,13 @@
 {
- "stand": "2026-11-27T05:44Z",
+ "stand": "2026-11-29T15:15Z",
  "zeilen": [
   {
    "datei": "templates/cart.json",
    "tier": "Asien",
    "zeichen": "mit",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -15,9 +15,9 @@
    "datei": "templates/cart.json",
    "tier": "Asien",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -25,9 +25,9 @@
    "datei": "templates/cart.json",
    "tier": "CH-Lager",
    "zeichen": "mit",
-   "seite": "01.12.–02.12.",
+   "seite": "02.12.–03.12.",
    "rechnung": "Werktage 1–2 + Bearbeitung 1",
-   "kasse": "01.12.–02.12.",
+   "kasse": "02.12.–03.12.",
    "profil": "CH-Lager",
    "gleich": true
   },
@@ -35,9 +35,9 @@
    "datei": "templates/cart.json",
    "tier": "CH-Lager",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -45,9 +45,9 @@
    "datei": "templates/cart.json",
    "tier": "Druck",
    "zeichen": "mit",
-   "seite": "08.12.–17.12.",
+   "seite": "09.12.–18.12.",
    "rechnung": "Werktage 6–13 + Bearbeitung 1",
-   "kasse": "08.12.–17.12.",
+   "kasse": "09.12.–18.12.",
    "profil": "Druck auf Bestellung",
    "gleich": true
   },
@@ -55,9 +55,9 @@
    "datei": "templates/cart.json",
    "tier": "Druck",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -65,9 +65,9 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "mit",
-   "seite": "30.11.–07.12.",
+   "seite": "02.12.–09.12.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": false
   },
@@ -75,9 +75,9 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "ohne",
-   "seite": "30.11.–07.12.",
+   "seite": "02.12.–09.12.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": false
   },
@@ -85,9 +85,9 @@
    "datei": "templates/product.json",
    "tier": "Asien",
    "zeichen": "mit",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -95,9 +95,9 @@
    "datei": "templates/product.json",
    "tier": "Asien",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -105,9 +105,9 @@
    "datei": "templates/product.json",
    "tier": "CH-Lager",
    "zeichen": "mit",
-   "seite": "01.12.–02.12.",
+   "seite": "02.12.–03.12.",
    "rechnung": "Werktage 1–2 + Bearbeitung 1",
-   "kasse": "01.12.–02.12.",
+   "kasse": "02.12.–03.12.",
    "profil": "CH-Lager",
    "gleich": true
   },
@@ -115,9 +115,9 @@
    "datei": "templates/product.json",
    "tier": "CH-Lager",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -125,9 +125,9 @@
    "datei": "templates/product.json",
    "tier": "Druck",
    "zeichen": "mit",
-   "seite": "08.12.–17.12.",
+   "seite": "09.12.–18.12.",
    "rechnung": "Werktage 6–13 + Bearbeitung 1",
-   "kasse": "08.12.–17.12.",
+   "kasse": "09.12.–18.12.",
    "profil": "Druck auf Bestellung",
    "gleich": true
   },
@@ -135,9 +135,9 @@
    "datei": "templates/product.json",
    "tier": "Druck",
    "zeichen": "ohne",
-   "seite": "11.12.–25.12.",
+   "seite": "14.12.–28.12.",
    "rechnung": "Werktage 9–19 + Bearbeitung 1",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
   },
@@ -145,9 +145,9 @@
    "datei": "templates/product.json",
    "tier": "EU-Lager",
    "zeichen": "mit",
-   "seite": "30.11.–07.12.",
+   "seite": "02.12.–09.12.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": false
   },
@@ -155,17 +155,17 @@
    "datei": "templates/product.json",
    "tier": "EU-Lager",
    "zeichen": "ohne",
-   "seite": "30.11.–07.12.",
+   "seite": "02.12.–09.12.",
    "rechnung": "Kalendertage 3–10",
-   "kasse": "11.12.–25.12.",
+   "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": false
   }
  ],
  "befunde": [
-  "EU-Lager mit Zeichen: Korb 30.11.–07.12. · Kasse 11.12.–25.12.",
-  "EU-Lager ohne Zeichen: Korb 30.11.–07.12. · Kasse 11.12.–25.12.",
-  "EU-Lager mit Zeichen: Seite 30.11.–07.12. · Kasse 11.12.–25.12.",
-  "EU-Lager ohne Zeichen: Seite 30.11.–07.12. · Kasse 11.12.–25.12."
+  "EU-Lager mit Zeichen: Korb 02.12.–09.12. · Kasse 14.12.–28.12.",
+  "EU-Lager ohne Zeichen: Korb 02.12.–09.12. · Kasse 14.12.–28.12.",
+  "EU-Lager mit Zeichen: Seite 02.12.–09.12. · Kasse 14.12.–28.12.",
+  "EU-Lager ohne Zeichen: Seite 02.12.–09.12. · Kasse 14.12.–28.12."
  ]
 }
