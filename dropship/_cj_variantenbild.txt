@@ -9680,3 +9680,12 @@ gid://shopify/Product/15496530461057	zugeordnet	24	Atmungsaktive Laufschuhe mit 
 gid://shopify/Product/15496543469953	zugeordnet	8	Midikleid mit Blumenmuster
 gid://shopify/Product/15496578564481	zugeordnet	4	Tailliertes Badminton-Kleid
 gid://shopify/Product/15496578859393	zugeordnet	6	Elegantes Neckholder-Kleid im Color-Block-Design
+gid://shopify/Product/15496579056001	zugeordnet	3	V-Ausschnitt Strandkleid aus merzerisierter Baumwolle
+gid://shopify/Product/15496579875201	zugeordnet	9	Geblümtes Mini-Kleid mit V-Ausschnitt
+gid://shopify/Product/15496580465025	zugeordnet	16	Herren Hemd mit digitalem Blumen-Print
+gid://shopify/Product/15496580596097	zugeordnet	36	Herren Cardigan mit Stehkragen und langen Ärmeln
+gid://shopify/Product/15496580825473	zugeordnet	10	Herren Hemd mit Revers, einfarbig
+gid://shopify/Product/15496581022081	zugeordnet	5	Locker geschnittenes Langarmhemd für Herren
+gid://shopify/Product/15496581316993	zugeordnet	72	Color-Block Langarmhemd für Herren
+gid://shopify/Product/15496595407233	zugeordnet	25	Kurzarm-Strickpullover mit Reissverschluss
+gid://shopify/Product/15496596783489	zugeordnet	26	Polo-Shirt Kurzarm Kontrastfarbener Revers Herren
