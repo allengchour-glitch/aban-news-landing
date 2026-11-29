@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T16:09Z",
+ "stand": "2026-11-29T20:04Z",
  "scharf": true,
  "hinweise": [
   {
@@ -11,7 +11,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/spielzeug-ch-lager",
+   "link_text": "Spielzeug ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-sie",
@@ -22,7 +24,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-ihn",
@@ -33,7 +37,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "",
+   "link_text": "",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-kinder",
@@ -44,7 +50,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/spielzeug-ch-lager",
+   "link_text": "Spielzeug ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-unter30",
@@ -55,7 +63,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-wichtel",
@@ -66,7 +76,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-alle",
@@ -77,7 +89,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-unter50",
@@ -88,7 +102,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-unter100",
@@ -99,7 +115,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-preishits",
@@ -110,7 +128,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "/collections/blitzversand-highlights",
+   "link_text": "Taschen & Halsketten ab Schweizer Lager",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-hochzeit",
@@ -121,7 +141,9 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "",
+   "link_text": "",
+   "mit_datum": false
   },
   {
    "tag": "geschenkwelt-sets",
@@ -132,11 +154,13 @@
    "kipptag": "20261209",
    "schnell_bis": "20261215",
    "schnell_bis_text": "Di, 15. Dez.",
-   "link": "/collections/spielzeug-ch-lager"
+   "link": "",
+   "link_text": "",
+   "mit_datum": false
   }
  ],
  "metafeld_aktuell": true,
- "metafeld_updated": "2026-11-29T16:09:23Z",
+ "metafeld_updated": "2026-11-29T20:04:56Z",
  "block_im_theme": true,
  "befunde": [],
  "zubehoer": null,

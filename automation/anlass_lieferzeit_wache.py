@@ -9,7 +9,7 @@ Schweizer Lager (1–2 Werktage, DPD) lagen darunter, obwohl der Kollektionstext
 verspricht. ChatGPT schickte 14 Besucher auf genau diese Seite (90 T, 0 Warenkörbe).
 
 REGEL (Tabelle data/anlass_kollektionen.json):
-  rechtzeitig(Quelle) = heute + Lieferwerktage(Quelle) ≤ Anlass-Datum   (schnell = Schweizer Lager 4 WT, langsam = 12 WT)
+  rechtzeitig(Quelle) = heute + Lieferwerktage(Quelle) ≤ Anlass-Datum   (schnell = Schweizer Lager 7 WT — vorsichtige Annahme, Kasse sagt höchstens 4 WT zu; langsam = 12 WT)
   Ist die LANGSAME Ware nicht mehr rechtzeitig, die schnelle aber schon:
     → Kollektion auf MANUAL, Reihenfolge = schnelle aktive Ware (in bisheriger Ordnung) · langsame aktive · Rest.
     → täglich neu (Neuimporte landen bei MANUAL hinten; neue Lager-Ware rückt so nach oben).
@@ -106,12 +106,15 @@ def hinweis_fenster(datum, wt):
             "schnell_bis": erster_tag_zu_spaet(datum, wt["schnell"]) - dt.timedelta(days=1)}
 
 
-def hinweis_eintrag(a, datum, f, link):
-    """Ein Eintrag im Metafeld (Liquid vergleicht Zahlen JJJJMMTT, Texte sind fertig formatiert)."""
+def hinweis_eintrag(a, datum, f, link, link_texte=None, mit=False):
+    """Ein Eintrag im Metafeld (Liquid vergleicht Zahlen JJJJMMTT, Texte sind fertig formatiert).
+    29.11.2026 (Gegenprobe): mit_datum = Tor (erste Fortura-Zustellung belegt) — ohne Tor zeigt die Box weder «Rechtzeitig» noch
+    ein Datum, nur «Am schnellsten … Lieferdatum zeigt die Kasse»; link_text = Anzeigename des Ziels aus tab["link_texte"]."""
     z = lambda d: d.strftime("%Y%m%d")  # noqa: E731
     return {"tag": a["hinweis_tag"], "anlass": a["anlass"], "datum": z(datum), "datum_text": datum_text(datum),
             "ab": z(f["ab"]), "kipptag": z(f["kipptag"]), "schnell_bis": z(f["schnell_bis"]),
-            "schnell_bis_text": datum_text(f["schnell_bis"]), "link": f"/collections/{link}" if link else ""}
+            "schnell_bis_text": datum_text(f["schnell_bis"]), "link": f"/collections/{link}" if link else "",
+            "link_text": (link_texte or {}).get(link, "") if link else "", "mit_datum": bool(mit)}
 
 
 def top_schnell(prods, n=12):
@@ -674,7 +677,7 @@ def main(nur_hinweis=False):
                     if ok:
                         link = k
                         break
-            hinweise[tag] = hinweis_eintrag(a, datum, fen, link)
+            hinweise[tag] = hinweis_eintrag(a, datum, fen, link, tab.get("link_texte"), mit_datum())
             if not nur_hinweis:
                 try:
                     ok_b, info_b = band_abgleich(gql, a, fen, hinweise[tag], heute)
