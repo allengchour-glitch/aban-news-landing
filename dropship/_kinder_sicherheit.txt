@@ -1789,3 +1789,18 @@ gid://shopify/Product/16740937499015	a	kids
 gid://shopify/Product/16741637292423	a	toddler
 gid://shopify/Product/16741841699207	a	toddler
 gid://shopify/Product/16741855527303	a	toddler
+gid://shopify/Product/16744966783367	w	Kleinteile	Holzbausteine mit 16 Löchern – Pinie, wasserbasierte Farbe
+gid://shopify/Product/16744967537031	w	Kleinteile	Bauklötze-Set 400-800 Teile aus ABS-Kunststoff
+gid://shopify/Product/16744971272583	w	Kleinteile	Bauklötze – Blumen-Set mit Schmutzschutz
+gid://shopify/Product/16745049686407	w	Kleinteile	Bauklötzchen-Set 400-800 Stück für Kinder 7-14
+gid://shopify/Product/16745056502151	w	Kleinteile	Bausteine Lernspielzeug – 100 Stück aus Buche und Ahorn
+gid://shopify/Product/16745061056903	w	Kleinteile	Magnetisches Konstruktions-Set 50-100 Teile
+gid://shopify/Product/16745066135943	w	Kleinteile	Geometrisches Lernspiel aus Buchenholz
+gid://shopify/Product/16745068298631	w	Kleinteile	Bauklötze Hochgeschwindigkeits-Rennauto-Set
+gid://shopify/Product/16745076261255	w	Kleinteile	Bauklötze für Kinder – grosse Plastikbausteine
+gid://shopify/Product/16745079439751	w	Kleinteile	Bauklötze Set aus robustem ABS-Kunststoff
+gid://shopify/Product/16742223872391	a	kids
+gid://shopify/Product/16742225019271	a	kids
+gid://shopify/Product/16745143894407	a	toddler
+gid://shopify/Product/16745145860487	a	toddler
+gid://shopify/Product/16745150022023	a	toddler
