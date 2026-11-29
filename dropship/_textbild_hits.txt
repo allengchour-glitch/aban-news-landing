@@ -19165,3 +19165,5 @@ gid://shopify/Product/16744990310791	10->0	Wasserfester Freizeitrucksack
 gid://shopify/Product/16744994144647	63->0	Deer Silikon Nachtlicht mit Fernbedienung
 gid://shopify/Product/16744994439559	30->0	Interaktives Plüschspielzeug für grosse Hunde
 gid://shopify/Product/16744994505095	18->1	Kurzärmeliges Kariertes Polohemd aus Baumwollmischung
+gid://shopify/Product/16745043329415	8->0	Elektrisches Plüschspielzeug Katze
+gid://shopify/Product/16745044705671	12->3	Grosse Reisetasche aus Oxford-Stoff, Schwarz
