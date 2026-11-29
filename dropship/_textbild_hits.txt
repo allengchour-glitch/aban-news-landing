@@ -19173,3 +19173,4 @@ gid://shopify/Product/16745062662535	106->0	Kurzarm-Shirt mit 3D-Print
 gid://shopify/Product/16745064923527	36->2	3D LED Nachtlicht I LOVE YOU
 gid://shopify/Product/16745066692999	20->0	Klappbare LED-Tischlampe mit Akku
 gid://shopify/Product/16745073672583	46->2	Katzen-Geschirr mit Leinenvest, 1,2 m
+gid://shopify/Product/16745081340295	53->0	Aufstellbares Kinderspieltent
