@@ -1,3 +1,9 @@
+# R370 · Reise-Schmuckkästchen im 15er-Set · 29.11.2026
+
+Die bisherige Materialangabe beim 15er-Set konnte nicht bestätigt werden. Die deutschen Produkt- und Suchüberschriften sowie der französische Produkttitel verwenden jetzt belegte Merkmale. Beide öffentlichen Produktseiten und strukturierten Angebote zeigen die richtige Variante zu CHF 68.90. Der Google-Status für kostenlose Einträge in CH bleibt offen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche)
+
+[LUXESTYLE_R370_20261129_REISE_SET_SUCHE]
+
 # R369 · Native Tests für den Notizbuch-Rollout abgeschlossen · 29.11.2026
 
 Den nativen Testauftrag zu R340 mit den 45 verifizierten öffentlichen Quellen und dem aktuellen Patch abgeschlossen. Referenz 167 Tests, Patch 180 Tests, vier gezielte Rücknahmefehler erkannt, jeweils auf Node 22 und 26. Die produktive Übernahme steht aus. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen)

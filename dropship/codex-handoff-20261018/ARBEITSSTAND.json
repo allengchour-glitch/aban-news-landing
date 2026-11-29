@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 369,
-  "updatedAt": "2026-11-29T05:01:31Z",
+  "revision": 370,
+  "updatedAt": "2026-11-29T05:12:52Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51509,6 +51509,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen"
       ]
+    },
+    {
+      "revision": 370,
+      "at": "2026-11-29T05:12:52Z",
+      "summary": "Die bisherige Materialangabe beim 15er-Set konnte nicht bestätigt werden. Die deutschen Produkt- und Suchüberschriften sowie der französische Produkttitel verwenden jetzt belegte Merkmale. Beide öffentlichen Produktseiten und strukturierten Angebote zeigen die richtige Variante zu CHF 68.90. Der Google-Status für kostenlose Einträge in CH bleibt offen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche"
+      ]
     }
   ],
   "salesGoal": {
@@ -86069,6 +86077,36 @@
     "orderQueryThisStep": false,
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen"
+    ]
+  },
+  "addendum370": {
+    "localDate": "2026-11-29",
+    "product": "15448960434561",
+    "variant": "55878375735681",
+    "offerId": "shopify_ZZ_15448960434561_55878375735681",
+    "merchantId": "5797470070",
+    "fieldsChanged": [
+      "de.title",
+      "de.meta_title",
+      "fr.title"
+    ],
+    "frenchSeoTitleRevalidated": true,
+    "publicPrice": {
+      "value": "68.90",
+      "currency": "CHF"
+    },
+    "languagesPubliclyVerified": [
+      "de",
+      "fr"
+    ],
+    "activeFormsMatchVariant": true,
+    "freeListingsCH": "unbekannt",
+    "googleImage": "unbekannt",
+    "merchantReadLimit": "HYPD-Stichprobe 10, Windsor-Einzelabfrage tarifbedingt gesperrt",
+    "nextStep": "Vollständige Google-Angebotsressource aus Artikelansicht oder Export für DE/FR abgleichen und je Quelle FREE_LISTINGS/CH prüfen. Für einen Bildwechsel ein unbeschriftetes, rechtlich belegtes Original des ganzen Sets verwenden.",
+    "orderQueryThisStep": false,
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche"
     ]
   }
 }

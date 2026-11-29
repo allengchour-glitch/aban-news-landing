@@ -4440,3 +4440,9 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 | Notizbuch · Synchronisierung DE/FR | Referenz, überarbeiteten Rollout und vier Fehlersimulationen nativ mit beiden Node-Versionen geprüft. Quellbaum und aktuelles Shopify-Produkt gegengeprüft. | 180 Tests je Node-Version bestanden, alle vier Fehler erkannt. Der eingesetzte Rollout enthält die Korrektur noch nicht. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/1f4c76c63b763f2e1cfa390accd50748fe92c05c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#native-tests-für-den-zweisprachigen-notizbuch-rollout-abgeschlossen) |
 
 [LUXESTYLE_R369_20261129_NOTIZBUCH_NATIVE_ABGESCHLOSSEN]
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Reise-Schmuckkästchen · Produktsuche | Deutsche Produkt- und Suchüberschrift sowie französische Produktüberschrift anhand der acht Fotos berichtigt. Das strukturierte Angebot und den Warenkorbbutton auf beiden Sprachseiten geprüft. | Variante 55878375735681, CHF 68.90, beidseits HTTP 200. Die kostenlose Ausspielung in der Schweiz bleibt beim einzelnen Google-Angebot ungeklärt. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/ce78cc513a1ada5f128bc9949c39c03593d2e5f4/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#reise-schmuckkästchen-im-15er-set-in-der-organischen-suche) |
+
+[LUXESTYLE_R370_20261129_REISE_SET_SUCHE]
