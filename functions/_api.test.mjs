@@ -402,7 +402,7 @@ async function run() {
 
   console.log("\nTest 18 — Cockpit-Update erreicht den Offline-Cache:");
   {
-    const handlers={},alt='aban-cockpit-v3',fremd='andere-app',cache=new Map([[alt,new Map([['/cockpit-app.html','Altstand']])],[fremd,new Map()]]);
+    const handlers={},alt='aban-cockpit-v4',fremd='andere-app',cache=new Map([[alt,new Map([['/cockpit-app.html','Altstand']])],[fremd,new Map()]]);
     let skipped=false,claimed=false,network=0;
     const sw={location:{origin:'https://demo.invalid'},addEventListener:(name,fn)=>{handlers[name]=fn;},skipWaiting:async()=>{skipped=true;},clients:{claim:async()=>{claimed=true;}}};
     const context={URL,Promise,self:sw,

@@ -56,6 +56,9 @@ jobs:
       - name: Audit-Workbook Kaufziel bei Katalogantwort
         run: node functions/_audit_checkout.test.mjs
 
+      - name: Cockpit-Lizenz entfernen und manuell neu prüfen
+        run: node functions/_cockpit_client.test.mjs
+
       - name: KI-Studio Werkzeuganfragen und manuelle Wiederaufnahme
         run: node functions/_studio_client.test.mjs
 
