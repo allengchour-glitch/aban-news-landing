@@ -20,3 +20,8 @@ gesetzt in templates/index.json (Live-Theme) `sections.luxe_home.settings.hero_s
 - **Nachbesserung 17:12 UTC:** Desktop-Standbild `hero_campaign_image` = Bild 0 des Videos (`luxe-hero-pc-erstbild-2911.jpg`, MediaImage 78248418247047, 1920×1080, MAD zu Bild 0 = 0,36 statt 45,8) → beim Laden springt keine fremde Szene (Torbogen) mehr ein. Fokus unverändert 50 % 50 %. Rückweg: `index.vor-pc-standbild-2911.json` bzw. Einstellung zurück auf `shopify://shop_images/luxe-wohnen-standbild-20261121.jpg`.
 - Nicht angefasst: Handy-Video `luxe-hero-handy-klein-1122.mp4` hat ab 12 s dieselbe Standbild-Montage und eine harte Naht (nur auf Zuruf ändern; die Produkt-Diashow mit Namenskarten ist jetzt nur noch am Handy zu sehen).
 - Hinweis: `dropship/codex-rest-2911/workflow-ergebnis.json` nennt das Desktop-Video «Wohnen-Film» — falsch, bd45f8 war die Karussell-Montage.
+
+## Handy-Video nachgezogen (29.11. ~20:30 UTC, Betreiber «push alles meisterwerk haft»)
+Gemessen: das Handy-Video (`luxe-hero-handy-klein-1122.mp4`, 360×640, 32 s) hatte dieselbe Standbild-Montage ab 12 s (46–58 von 60 Bildern je 2 s eingefroren, 5 harte Schnitte, Naht 87,8 gegen Schritt 7).
+Neu: erste 12 s (Frames 0–359, Naht 5,8 < Schritt 7,2) → `luxe-hero-handy-karussell-2911.mp4` (360×640, CRF 24, GOP 60, faststart, 446 KB, SSIM 0,9947), `hero_scroll_mobile_url` im Live-Theme. Handy-Standbild `hero_campaign_mobile_image` ist weiterhin Bild 0 (gleiche Szene). Geprüft im Handy-Browser (390 px, Touch): Datei lädt als einzige MP4, Dauer 12 s, läuft, `data-has-frame` gesetzt.
+Rückweg: `index.vor-handy-video-2911.json` oder Einstellung zurück auf `https://cdn.shopify.com/s/files/1/0943/6856/3585/files/luxe-hero-handy-klein-1122.mp4?v=1795382554`.
