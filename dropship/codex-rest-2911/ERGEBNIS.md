@@ -13,7 +13,7 @@ Quelle: Codex-Stand R382 (`origin/codex/luxestyle-claude-handoff-20261018:dropsh
 Milchshaker «lokale Anforderung» (Variante gibt es nicht mehr), Erreichbarkeit Langarmshirt (HTTP 200), fehlende Preise (0 Meldungen), Lagerstatus-Text (schon live), CJ-Mehrvariantenpreis (folgt CJ-Basis), Margen-Audit (Mindest-Stückgewinn ab 30.11.), Attribute (Auswahl-Lauf), SEO-Landeseiten + Technik-Kategorien (live), Startseite App-Stil + Hauptfilm (live seit Theme 21.11.), Übergabe an Claude (erfolgt), 18-s-Master (bräuchte eigene Videos — vom Betreiber 06.10. abgelehnt), Lampen-Vergleich + Fotoreels (überholt, kein Konflikt im Metricool-Plan).
 
 ## Offen
-- **Betreiber:** Pyjama-Google-Ads — starten oder nicht (Budget-Entscheid, Konto 7198263241).
+- **Pyjama-Google-Ads:** Betreiber 29.11. «ads ja bis kein geld mehr» → Start im Google-Ads-Konto 7198263241 (Kampagne 24403263741 abgelaufen: Enddatum entfernen, Gesamtbudget setzen, aktivieren) — von hier kein Zugriff.
 - Printful-Varianten-Wächter (R227, getestet): passt nur auf `main` → PR nach main nötig (Betreiber merged).
 - Editor-Fokus-Fix (PR #3145): nur mit neuem versioniertem Editor-Release (Editor heilig).
 - Neuer bezahlter Kauf seit 28.11. 22:56 UTC: noch keiner; Bestellwächter beobachtet.
