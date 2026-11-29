@@ -209,3 +209,19 @@ Die frühere Prüfung R351 betraf die direkten Links aus den Produktbeschreibung
 | Editor | Nach zwei Zeitüberschreitungen beim Warten auf die Sichtbarkeit die Editoren einzeln aufgerufen und zum Editor gescrollt. | Beide V6.4.0-Editoren wurden geladen. Beim dreifarbigen Shirt lieferten Script, Druckkarte und Vorschau jeweils HTTP 200. Die Produktbeschreibungen wurden in diesem Schritt nur gelesen. |
 
 Beim separaten Notizbuch-Test war während einer kurzen Shell-Verbindung der ursprüngliche Prüfstand lesbar. Ein Verzeichnis `recovery-1` und eine Abschlussdatei wurden bei dieser Gegenprobe nicht gefunden. Danach brach die Verbindung ab. Der Testausgang bleibt offen.
+
+## Cascade Modell 1 – Medien und Variantenbezug
+
+Für den bestehenden 18-Sekunden-Master `luxe_cascade_creolen_20261122` liegt jetzt ein vollständiger Vergleichsstand der Shopify-Medien-IDs und ihrer Änderungszeiten vor. Shopify bestätigt Produkt 15431606829441 und Variante 67870931517831, «Modell 1», SKU `CJLX293479401AZ`. Die gezielten Listen von Produkt und Variante sind vollständig. Von den vier Bildern und einem Video ist auf Variantenebene genau ein Bild hinterlegt.
+
+| Medium | Shopify-ID | Letzte Änderung (UTC) | Direkt an Modell 1 hinterlegt |
+|---|---|---|---|
+| Bild | `69696931332481` | 2026-11-02 01:47:03 | Nur an der Produktgalerie festgestellt |
+| Video | `69697518698881` | 2026-11-02 01:47:03 | Nur an der Produktgalerie festgestellt |
+| Bild | `77410490319239` | 2026-11-02 01:47:04 | Nur an der Produktgalerie festgestellt |
+| Bild | `77410490352007` | 2026-11-02 01:47:04 | Nur an der Produktgalerie festgestellt |
+| Bild | `77410490384775` | 2026-11-02 01:47:04 | Ja |
+
+Die Datumsangaben stammen aus Shopifys Feld `updatedAt`. Dieser Vergleichsstand erlaubt beim nächsten Eingang die gezielte Kontrolle einzelner Änderungen. Bei unverändertem Video wurde keine Datei nochmals geladen oder neu gehasht. Die direkte Bildverknüpfung hilft beim Abgleich der Ausführung. Schnitt- und Werberechte sowie die drei Originalaufnahmen A bis C sind weiterhin offen. Die vollständige direkte Liste des privaten Materialordners enthielt keine Dateien.
+
+Beim bestehenden CJ-Vorgang zur 470-ml-Ölsprühflasche führte die Postfach-Gegenprobe ausschliesslich zur bereits ausgewerteten Antwort vom 28.11. CJ verweist auf die Variantenbilder der Produktseite. Ein neuer Bild- oder Rechtebeleg lag nicht vor. Es wurde keine Nachricht versandt. Der native Notizbuch-Test blieb beim erneuten Verbindungsabbruch ohne bestätigten Abschluss.
