@@ -365243,3 +365243,16 @@
 68300088017287	heben	43.90	70.90	57.22	2026-11-29	slimming-wollmantel-mit-princess-armeln-603000
 68300088050055	heben	43.90	71.90	57.54	2026-11-29	slimming-wollmantel-mit-princess-armeln-603000
 68300088082823	heben	43.90	71.90	57.87	2026-11-29	slimming-wollmantel-mit-princess-armeln-603000
+67948120113543	heben	43.90	45.90	36.23	2026-11-29	316l-edelstahl-lunchbox-mit-dammung-619700
+67948120146311	heben	43.90	45.90	36.23	2026-11-29	316l-edelstahl-lunchbox-mit-dammung-619700
+67948120179079	heben	43.90	45.90	36.23	2026-11-29	316l-edelstahl-lunchbox-mit-dammung-619700
+67948120211847	heben	43.90	45.90	36.23	2026-11-29	316l-edelstahl-lunchbox-mit-dammung-619700
+67870930960775	heben	43.90	44.90	35.93	2026-11-29	edles-futtertablett-fur-haustiere-622300
+67870930993543	heben	43.90	44.90	35.93	2026-11-29	edles-futtertablett-fur-haustiere-622300
+67790200504711	heben	42.90	43.90	34.96	2026-11-29	kabelloses-over-ear-gaming-headset-608000
+67790200537479	heben	43.90	44.90	35.55	2026-11-29	kabelloses-over-ear-gaming-headset-608000
+67790200570247	heben	43.90	44.90	35.55	2026-11-29	kabelloses-over-ear-gaming-headset-608000
+67871926157703	heben	43.90	44.90	35.38	2026-11-29	auto-sitzkissen-aus-memoryschaum-50b40c
+67871926190471	heben	43.90	44.90	35.38	2026-11-29	auto-sitzkissen-aus-memoryschaum-50b40c
+67871926223239	heben	43.90	44.90	35.38	2026-11-29	auto-sitzkissen-aus-memoryschaum-50b40c
+67871926256007	heben	43.90	44.90	35.38	2026-11-29	auto-sitzkissen-aus-memoryschaum-50b40c
