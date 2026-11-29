@@ -313,3 +313,14 @@ Der gemeinsame Link «Sweatshirt oder Bio-Hoodie selbst gestalten» führte ohne
 | Weisser Bio-Hoodie, Stanley/Stella Drummer 2.0 | DE und FR führen zu Variante 67814157877639, S zu CHF 75.90, Foto 77950658969991. | 30,5 × 30,5 cm, 1800 × 1800 Pixel |
 
 Alle vier Links auf dem Handy aus dem Ratgeber angeklickt und gegen Kaufformular und Editor abgeglichen. In zwei privaten Testentwürfen für Rundhals 5XL und Bio-Hoodie S zeigte der Bestätigungsdialog die richtigen Printful-Modelle 145 und 821. Die lokal erzeugten PNG-Dateien hatten die oben angegebenen Abmessungen, die separaten Produktansichten je 800 × 800 Pixel. Die französische Produktseite verwendet im Editor weiterhin deutsche Schaltflächen. Die Prüfsitzungen endeten vor dem Warenkorb.
+
+## Französische Druckvorschau für Sweatshirt und Bio-Hoodie
+
+Im unveröffentlichten Shopify-Theme 213482963335 die bestehende französische Editorvorschau für das Produkt 15422815699329 zugänglich gemacht. Der geprüfte Layout-Diff ergänzt genau diese Produkt-ID im bestehenden Testlayout. Nach dem Speichern die vollständige Datei erneut gelesen. Shopify meldete die Rolle UNPUBLISHED und die neue MD5-Prüfsumme `741a436dc6bf81fb6538648acee86934`. Verwendet wurde der vorhandene französische Editor 6.4.0 mit SHA-256 `9c8204625f0ae703eb2d835e33d26a09b2e680a71856ff836207946d0e3d7227`.
+
+| Modell in der mobilen französischen Vorschau | Bestätigter Druckdialog |
+|---|---|
+| Rundhals-Sweatshirt, weiss, 5XL, CHF 56.90, Variante 55777955873153 | «Sweat à col rond / 5XL», Modell 145, «Recto», Druckbild 1800 × 2400 px. [Vorschau Rundhals](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=55777955873153&view=luxe-pod-fr-test-2811&preview_theme_id=213482963335&pb=0#lspod-start) |
+| Bio-Hoodie, weiss, S, CHF 75.90, Variante 67814157877639 | «Sweat à capuche bio / S», Modell 821, «Recto», Druckbild 1800 × 1800 px. [Vorschau Bio-Hoodie](https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten?variant=67814157877639&view=luxe-pod-fr-test-2811&preview_theme_id=213482963335&pb=0#lspod-start) |
+
+Beide Shop-Vorschauen mit Motiv «LS» bis zum französischen Bestätigungsdialog bedient. Das Kontrollkästchen war zunächst leer und die Warenkorb-Schaltfläche gesperrt. In einem separaten, isolierten Test blieb das Motiv beim Modellwechsel erhalten. Für jedes Modell waren Druckdatei (PNG) und Produktvorschau (JPEG, 800 × 800 px) bei deutscher und französischer Bedienung bytegleich. Auf der regulären französischen Produktseite zeigte eine Sitzung ohne Vorschau-Cookie weiterhin «Bearbeiten» und «Druckversion». Die Prüfung endete vor dem Warenkorb. Der französische Editor ist als Vorschau abnehmbar. Für eine Live-Übernahme ist der Editor-Rollout separat zu prüfen.
