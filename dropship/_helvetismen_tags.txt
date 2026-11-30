@@ -385,3 +385,4 @@
 2026-11-26	gid://shopify/Product/16737984610695	finken	Flauschige Häschen-Hausschuhe für Kinder
 2026-11-27	gid://shopify/Product/16741638340999	natel	VR-Brille mit Smartphone-Anschluss
 2026-11-29	gid://shopify/Product/16745251078535	natel	Aufhelllicht für Computer & Handy – 2000 mAh
+2026-11-30	gid://shopify/Product/16747153752455	natel	Gürtel mit elastischem Handybeutel für Outdoor

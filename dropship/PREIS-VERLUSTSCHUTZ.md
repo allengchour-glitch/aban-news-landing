@@ -1,20 +1,21 @@
-# Preis-Verlustschutz — scharf 2026-11-30 06:50 UTC
+# Preis-Verlustschutz — scharf 2026-11-30 06:55 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **10** · Varianten gehoben: **141** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.13× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 10 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **11** · Varianten gehoben: **87** · gesperrt (Faktor > 2.0): 3
+- Median-Faktor der Hebungen: 1.19× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 11 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Meiliang Aquarellfarben-Set | 30.90 | 35.79 | **44.90** | 1.45× |
-| Automatischer Trinkbrunnen mit Futternapf | 30.90 | 26.28 | **32.90** | 1.06× |
-| Damen Sandalen mit weicher Sohle | 30.90 | 26.68 | **33.90** | 1.10× |
-| Gefütterte, wasserdichte High-Top Boots | 30.90 | 24.98 | **31.90** | 1.03× |
-| Warme, rutschfeste Wanderschuhe für Herren | 30.90 | 27.01 | **33.90** | 1.10× |
-| Damen-Stiefel mit Reissverschluss und Blockabsat | 30.90 | 26.52 | **33.90** | 1.10× |
-| Hundehalsband, Leine und Geschirr "Butterfly" | 24.90 | 20.01 | **25.90** | 1.04× |
-| Dreieckige Keramikschale mit Steintextur | 30.90 | 25.20 | **31.90** | 1.03× |
-| Wanderrucksack für Outdoor und Kurztrips | 30.90 | 25.12 | **31.90** | 1.03× |
-| Plateau High Heels mit Riemchenschnalle | 30.90 | 25.67 | **32.90** | 1.06× |
+| Multifunktionale Reisetasche mit grossem Fassung | 30.90 | 25.01 | **31.90** | 1.03× |
+| Sportrucksack Unisex | 30.90 | 24.97 | **31.90** | 1.03× |
+| Figurbetontes langes Blumenkleid mit weiten Ärme | 30.90 | 24.98 | **31.90** | 1.03× |
+| Leichter Multifunktions-Reiserucksack | 30.90 | 30.22 | **37.90** | 1.23× |
+| Taktische Outdoor-Hundeweste – diverse Farben | 30.90 | 24.95 | **31.90** | 1.03× |
+| Sportliche Casual Klett-Schuhe für Herren | 30.90 | 27.99 | **34.90** | 1.13× |
+| Fissman Schneidebretter-Set mit Marmorbeschichtu | 29.90 | 25.71 | **32.90** | 1.10× |
+| Old Beijing Stoffschuhe für Herren, Übergrössen | 30.90 | 24.90 | **31.90** | 1.03× |
+| Wärmehaube für Speisen, 3-5 Etagen | 24.90 | 34.30 | **42.90** | 1.72× |
+| Muschel Kissen Plüschtier | 30.90 | 43.32 | **53.90** | 1.74× |
+| Freizeitschuhe mit weicher Sohle | 30.90 | 29.62 | **36.90** | 1.19× |
