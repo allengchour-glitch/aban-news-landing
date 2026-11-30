@@ -19245,3 +19245,4 @@ gid://shopify/Product/16748071780743	53->0	Magnetische Globusdekoration 8 Zoll
 gid://shopify/Product/16748276908423	48->3	Baby Sommeranzug 1–3 Jahre
 gid://shopify/Product/16748278874503	38->0	Atmungsaktive Herren-Sneaker für Alltag
 gid://shopify/Product/16748279169415	9->0	Gaming-Maus mit 6 Tasten, USB-Anschluss
+gid://shopify/Product/16748356796807	105->1	Buntes Kinder-Set mit Buchstaben-Print
