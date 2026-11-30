@@ -375327,3 +375327,16 @@
 67948319900039	heben	30.90	31.90	25.46	2026-11-30	ball-fur-das-rennen-068992
 67821292061063	heben	29.90	31.90	25.36	2026-11-30	weihnachtliche-baukasten-box-611400
 67821292192135	heben	30.90	37.90	30.39	2026-11-30	weihnachtliche-baukasten-box-611400
+68122660110727	heben	30.90	31.90	24.81	2026-11-30	lendenstutze-475392
+68122660143495	heben	30.90	31.90	24.81	2026-11-30	lendenstutze-475392
+68122660176263	heben	30.90	31.90	24.81	2026-11-30	lendenstutze-475392
+67879919616391	heben	30.90	49.90	39.86	2026-11-30	faltbarer-haustier-rucksack-aus-oxford-stoff-725952
+67879919649159	heben	30.90	49.90	39.86	2026-11-30	faltbarer-haustier-rucksack-aus-oxford-stoff-725952
+67879919681927	heben	30.90	49.90	39.86	2026-11-30	faltbarer-haustier-rucksack-aus-oxford-stoff-725952
+67879919714695	heben	30.90	49.90	39.86	2026-11-30	faltbarer-haustier-rucksack-aus-oxford-stoff-725952
+67871052267911	heben	30.90	31.90	25.10	2026-11-30	wasserfestes-reisegepack-816960
+67871052300679	heben	30.90	31.90	25.10	2026-11-30	wasserfestes-reisegepack-816960
+67871869174151	heben	27.90	29.90	23.64	2026-11-30	wasserdichter-laptop-rucksack-fur-alltag-reise-608384
+67871869206919	heben	27.90	29.90	23.64	2026-11-30	wasserdichter-laptop-rucksack-fur-alltag-reise-608384
+67871869239687	heben	30.90	31.90	25.15	2026-11-30	wasserdichter-laptop-rucksack-fur-alltag-reise-608384
+67871869272455	heben	30.90	31.90	25.15	2026-11-30	wasserdichter-laptop-rucksack-fur-alltag-reise-608384
