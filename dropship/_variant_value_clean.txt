@@ -4463,3 +4463,4 @@ gid://shopify/Product/16744966193543	Menge	3
 gid://shopify/Product/16744990245255	Modell	1
 gid://shopify/Product/16744990310791	Grösse	1
 gid://shopify/Product/16745070494087	Farbe	1
+gid://shopify/Product/16745143894407	Farbe	2
