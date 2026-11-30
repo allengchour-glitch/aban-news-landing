@@ -62,6 +62,10 @@
 
 
 
+## 🛠️ «fix alles» — Zahlungswache-Blindfleck UNPAID (2026-11-30)
+**Fehler von mir:** Die 3-h-Routine «CJ-Zahlungswache» meldete um 12:43 und 14:57 «NICHTS OFFEN», obwohl LX1051 (USD 20.86) seit 12:05 bei CJ `UNPAID` lag — das Wegwerf-Skript im Scratchpad (`zahlung_offen.mjs`) kannte nur CREATED/IN_CART. Die Keepalive-Ampel (BESTELLUNGEN) hatte es richtig («UNBEZAHLT»). Gleiche Klasse wie #1025 am 12.10. (der Repo-Wächter `automation/cj_zahlung_offen.py` kennt UNPAID längst). **Behoben:** Scratchpad-Skript + Routine-Schritt 1 auf den versionierten Wächter umgestellt; `automation/cj_order_status_3011.py <SD…>` liest den CJ-Status eines Auftrags (Gegenprobe). **Regel: Eine Wächter-Aussage «nichts offen» zählt nur vom versionierten Repo-Wächter, nie von einem Wegwerf-Skript; Ampel und Routine müssen dieselbe Quelle haben.**
+Weiter erledigt: GSC-Schnappschuss (3225 Seiten, 4 Dateien — letzte Datei muss rowCount < rowLimit haben, sonst bleibt hasMore=true; Trick: letzte Anfrage mit startRow 2300 statt 3000); `cj_reset_wache.py` warnt nur noch bei Mehrheit (8/50 = 16 % war kein Reset, Fenster bleibt 00:00 UTC). Offen beim Betreiber: «BOT STILL» seit 27 T auf dem Server (luxe-agent.timer, Platte/Dienst prüfen), LX1051 bezahlen.
+
 ## 📬 «bearbeite alle mails» (2026-11-30, 7 Tage Posteingang)
 Keine unbeantworteten Kundenmails. **UID (BFS, Ticket#982485, Antwort 30.11. 12:39):** eine UID gibt es nicht per Antrag, nur nach Meldung einer anderen Stelle — Betreiber (Einzelunternehmen) meldet sich bei der **AHV-Ausgleichskasse**; die leitet die Daten ans BFS, die UID kommt per Brief; Anmeldebestätigung per Mail an uid@bfs.admin.ch beschleunigt (Betreiber-Schritt, Rechtstexte bis dahin «keine UID»). Metricool: 2 IG-Posts 30.11. nicht veröffentlicht («media could not be fetched», CDN-URL liefert 200 image/jpeg — Instagram-Abruf, kein Dateifehler; pjpg-Fix vom 23.11. gilt). Adspirer: Betreiber hat 29.11. 22:20–22:24 UTC Code/Google-Zugriff erteilt → Werkzeuge erst in NEUER Sitzung. Surfer meldete am 24.11. unbefugten Datenzugriff (Passwort ändern, falls wiederverwendet). StakeJoker-Mail = Spam markiert. Rest Rauschen (Pinterest, Semrush-Audit trotz Kündigung, Windsor, LinkedIn, TikTok-Dev-Drama, Shopify-Bestell-/Auszahlungsmails).
 
@@ -21788,3 +21792,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 🎨)
 
 - 2026-11-26 · 🎨 **Theme-Wechsel 21.11. (MAIN = 214565814663) machte 13 Skripte mit fester ID 187533001089 blind; die Startseiten-Rotation schrieb ins falsche Theme. Regel: Live-Theme IMMER über `automation/main_theme.py` (`gid()`, fail-closed). 7 umgestellt, Rotation/Mobil-Tempo/Schlank-Patch stillgelegt (neue Startseite = `luxe-edit-home` + Pools), Warenkorb-Schreiber erst nach Umbau (Tor T5, `dropship/theme-id-2611/URTEILE.md`).**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 🛒 Warenkorb-Schreiber)
+
+- 2026-11-26 · 🛒 **Warenkorb-Schreiber aufs Live-Theme umgebaut (Soll 50/5556/«nach Rabatt», abendaktion --start gesperrt, --zurueck nur mit Prüfsumme, Attrappen-Tests `theme_attrappe.py`). Lehre: GraphQL-Abfrage > ~500 Punkte bleibt unter Last dauerhaft gedrosselt → Kosten messen (`Shopify-GraphQL-Cost-Debug: 1`), gezielt abfragen (`deliveryProfile(id:)` statt `deliveryProfiles(first:10)`: 618 → wenige Punkte).**

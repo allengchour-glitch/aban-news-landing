@@ -85,6 +85,9 @@ def zeile(stunden, leer, s):
     letzt = f" · Topf zuletzt leer ab {leer[-1] // 60:02d}:{leer[-1] % 60:02d}" if leer else ""
     if ok:
         return f"CJ-RESET: gemessen {top:02d} UTC ({n}/{gesamt} Wechsel) = Fenster ab {s:02d}:00 ok{letzt}"
+    if n * 2 < gesamt:   # 30.11.2026: «Mehrheit» steht im Kopf, der Code warnte aber schon bei 8/50 (16 %) — kein klarer Reset, kein Fensterwechsel
+        return (f"CJ-RESET: kein klarer Reset ({top:02d} UTC nur {n}/{gesamt} Wechsel, Mehrheit fehlt) · "
+                f"Fenster bleibt {s:02d}:00 UTC{letzt}")
     return (f"⚠️ CJ-RESET: gemessen {top:02d} UTC ({n}/{gesamt} Wechsel), Fenster steht auf {s:02d}:00 → "
             f"dropship/_CJ_PUNKTE_RESET_UTC anpassen{letzt}")
 
