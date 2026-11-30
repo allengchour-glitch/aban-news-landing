@@ -21843,3 +21843,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🛒 Google-Kanal)
 
 - 2026-11-27 · 🛒 **Google-Kanal gehört dem GMC-Schaufenster (origin/main): Rückholer ans Manifest gebunden (fail-closed, Deckel 300), Aufseher nur Trockenlauf — vorher Ping-Pong (+49'000 Varianten am 23.11.). Lehre: vor «Leck»-Alarm den Gegenspieler suchen (origin/main, product.events-App).**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🛒 push für mehr Einkäufe)
+
+- 2026-11-27 · 🛒 **«push für mehr einkäufe»: Trichter nur mit `session_country='Switzerland'` messen (China-Bots), Shop-App-Käufe fehlen im Sitzungs-Trichter. Umgesetzt: BW-Seite/Warenkorb-Hinweis, Vertrauen unter Kaufknopf, Leiste TWINT/Klarna, «Inkl. MwSt.» raus, Abbruch-Mail mit Produktbildern. Betreiber: Klaviyo-DNS (5/10 Bounces), «Stufe 3 ja», Geschenkkarte.** `dropship/verkauf-2711/PUSH.md`

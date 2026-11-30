@@ -19239,3 +19239,5 @@ gid://shopify/Product/16747652415879	44->0	Baby-Bekleidung Set ohne Ärmel, 2 St
 gid://shopify/Product/16747656118663	83->0	Baby-Set mit Kapuze und langen Ärmeln
 gid://shopify/Product/16747658510727	52->0	Outdoor-Hiking-Schuh für Herren
 gid://shopify/Product/16747663720839	15->0	Baby-Set mit T-Shirt und Shorts für den Sommer
+gid://shopify/Product/16747797152135	72->0	Laufschuh für Herren, dunkelblau/grau
+gid://shopify/Product/16747861377415	65->3	Baby-Kleidungsset aus Baumwolle – 5 Teile
