@@ -1,17 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-30 07:44 UTC, Stand 2026-11-30 07:45 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-30 07:44 UTC, Stand 2026-11-30 07:48 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **1'205**
-- Optionen mit englischen Werten (Kandidaten): 14
+- Produkte gesehen: **2'444**
+- Optionen mit englischen Werten (Kandidaten): 102
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 129
+- Werte mit unbekanntem Wort (unverändert): 337
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
+- übersprungen «kollision-nach-uebersetzung»: 11
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,8 +25,17 @@ _keine_
 
 > Die Übersetzung ergäbe zwei gleichlautende Werte (meist «Blue» neben «Blau»). Zusammenlegen ist Sache von `farbwert_dubletten.py` bzw. eines Menschen.
 
-_keine_
-
+- `15447596302721` [Farbe] glanzendes-mini-kleid-mit-raffung-634500: Marineblaublau → Marineblau
+- `15447598268801` [Farbe] damen-kleid-mit-puffarmeln-und-taillengurtel-613900: Marineblaublau → Marineblau
+- `15447603413377` [Farbe] leinenhemd-kurzarm-loose-fit-fur-herren-613900: Marineblaublau → Marineblau
+- `15447603806593` [Farbe] casual-loose-fit-t-shirt-mit-zwei-taschen-628400: Marineblaublau → Marineblau
+- `15447603937665` [Farbe] herren-jacquard-polo-shirt-mit-reissverschluss-614101: Marineblaublau → Marineblau
+- `15447604658561` [Farbe] polo-shirt-kurzarm-slim-fit-pique-baumwolle-615000: Marineblaublau → Marineblau
+- `15447605510529` [Farbe] leinenhemd-langarmlig-fur-herren-624700: Marineblaublau → Marineblau
+- `15447606198657` [Farbe] jacquard-polo-shirt-mit-reverskragen-602400: Marineblaublau → Marineblau
+- `15447606428033` [Farbe] herren-langarmhemd-mit-revers-619700: Marineblaublau → Marineblau
+- `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
+- `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: White Color → Weiss
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -54,5 +64,5 @@ _keine_
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`diamond` 36, `⟨satzbau:adjektiv-vor-nomen⟩` 29, `opp` 20, `⟨satzbau:praeposition⟩` 12, `size` 6, `powder` 5, `plugin` 4, `models` 4, `drill` 4, `bright` 4, `hut` 3, `elegant` 2, `three` 2, `touch` 2, `modelle` 2, `light` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `stk` 1, `drei` 1, `diamant` 1, `one` 1, `1er` 1, `2er` 1, `star` 1, `schwimmmatte` 1, `zhu` 1, `kaki` 1, `⟨satzbau:nomen-nomen⟩` 1, `tea` 1
+`diamond` 36, `⟨satzbau:adjektiv-vor-nomen⟩` 35, `opp` 20, `degrees` 17, `powder` 12, `⟨satzbau:praeposition⟩` 12, `tea` 11, `hat` 9, `insert` 9, `rope` 8, `bag` 7, `one` 6, `size` 6, `electric` 6, `waist` 6, `three` 5, `cherry` 5, `storage` 5, `color` 5, `blossom` 5, `plugin` 4, `models` 4, `drill` 4, `bright` 4, `gun` 4, `gallium` 4, `nitride` 4, `machine` 4, `4x` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `elegant` 3, `hut` 3, `milk` 3, `handle` 3, `lichtbecher` 3, `weisslicht` 3, `lampenschirm` 3, `dual` 3, `brushed` 3, `×` 3, `⟨satzbau:adjektivfolge⟩` 3, `roman` 3, `rod` 3, `c6color` 3, `touch` 2, `modelle` 2, `light` 2, `kaki` 2, `stk.` 2, `⟨satzbau:nomen-vor-farbe⟩` 2, `makeup` 2, `pinseltasche` 2, `hot` 2, `full` 2, `face` 2, `mask` 2
 
