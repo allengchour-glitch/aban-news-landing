@@ -1,4 +1,9 @@
-# CJ-Ticket T202611280705577051 (LX1046, Mini-Projektor «Schwarz») — Stand 30.11.2026 ~01:20 UTC
+# CJ-Ticket T202611280705577051 (LX1046, Mini-Projektor «Schwarz») — Stand 30.11.2026
+
+> **ERLEDIGT 30.11. 03:32 UTC — kein Dispute nötig:** CJ hat den Auftrag SD2611240711180655600 selbst geschlossen (Status CLOSED; CJ-Dispute SH2611300332224514400 «Purchase out of stock», Erstattung USD 35.54, Status 600 abgeschlossen). Ein eigener Dispute ist nicht mehr möglich (API 9060 «Order cannot be disputed»). CJ-Wallet zeigt 0.00 → die Erstattung ging vermutlich auf die ursprüngliche Zahlart zurück (wie bei LX1042, USD 9.67 am 24.11.): im Karten-/PayPal-Auszug prüfen. Skripte: `cj_order_dispute_1046.py` (lesen), `cj_order_lesen_1046.py`.
+> Offen aus der Dispute-Liste: **LX1021** «Incorrect Product» seit 30.10. auf Status 100 (offen, keine Entscheidung) — im Portal nachfassen.
+
+(Der Text unten ist damit überholt und bleibt nur als Beleg.)
 
 **CJ hat am 30.11. 01:11 UTC geantwortet** (Mail an info@luxestyle.ch):
 1. Stornierung + Erstattung aufs CJ-Wallet gehen **nur über einen Dispute im CJ-Portal** («apply for cancellation and refund»), Anleitung: https://cjdropshipping.com/article-details/172 — das kann nur der Betreiber (Login).
