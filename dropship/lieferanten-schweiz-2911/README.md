@@ -4,7 +4,7 @@ Auftrag des Besitzers: «dropshipping lieferant schweiz», Bereiche Elektronik, 
 
 ## Stand beim Besitzer
 - **UID:** Anfrage an uid@bfs.admin.ch am 28.11. (Gmail). Laut Besitzer kam ein Brief. Nummer noch nicht im Repo.
-- **Shopcom AG:** Anmeldung am 04.07. und 05.08.2026 (Formular unterschrieben gesendet, CSV-Feed angefragt), seither keine Antwort. Nachfass-Mail liegt als Gmail-Entwurf bereit (nicht gesendet, UID einsetzen).
+- **Shopcom AG:** Anmeldung am 04.07. und 05.08.2026 (Formular unterschrieben gesendet, CSV-Feed angefragt), seither keine Antwort. Nachfass-Mail am 29.11. 23:09 UTC an info@shopcom.ch gesendet (ohne UID, der Besitzer hat keine). Antwort bis 30.11. früh: keine.
 
 ## Vergleich
 Gemessen = offizielle Seite am 29.11. selbst gelesen. Unbestätigt = nur aus Suchergebnissen oder Drittseiten.
@@ -32,6 +32,11 @@ Ehrliche Lücke: Keiner nennt öffentlich Einkaufspreise. Alle Schweizer Grossis
 - **Mode/Schmuck:** 1. Shopcom (nach Mode-Anteil fragen), 2. Printify EU mit eigenen Designs (keine Fremdmarken).
 - **Reihenfolge:** Shopcom nachfassen (Anmeldung liegt schon dort), dann Connectrade und Dameco anfragen.
 - **Fragen an jeden:** Gebühren, Mindestbestellung, Händlerpreise gegen Verkaufspreis, UID-Pflicht, neutraler Versand, Retouren, Lieferzeit, Datenfeed, Recht zum Verkauf der Marken online.
+
+## Anfragen (30.11.2026)
+- **Dameco AG** (info@dameco.ch, laut dameco.ch/en, gelesen 30.11.): Gmail-Entwurf `r4610357495604286980`, nicht gesendet.
+- **Connectrade AG** (info@connectrade.ch, laut connectrade.ch Kontaktseite, gelesen 30.11.): Gmail-Entwurf `r-6118267741388457112`, nicht gesendet. Ob Connectrade Dropshipping anbietet, ist offen; die Anfrage fragt es zuerst.
+- Beide Entwürfe enthalten die acht Fragen oben, keine UID, keinen erfundenen Firmennamen. Senden: der Besitzer (Absender info@luxestyle.ch wählen).
 
 ## Nächste Schritte
 1. UID aus dem Brief eintragen und prüfen.
