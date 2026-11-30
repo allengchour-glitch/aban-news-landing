@@ -1,0 +1,29 @@
+{
+ "id": "gid://shopify/ProductVariant/67671104749959",
+ "sku": "CJXFJTTY00142-BLACK-EU",
+ "title": "Schwarz",
+ "inventoryPolicy": "DENY",
+ "product": {
+  "id": "gid://shopify/Product/16613765185927",
+  "handle": "mini-projektor-1080p-yg300-kompakt-leicht-e96804"
+ },
+ "inventoryItem": {
+  "id": "gid://shopify/InventoryItem/69655752540551",
+  "tracked": true,
+  "inventoryLevels": {
+   "nodes": [
+    {
+     "location": {
+      "name": "Shop location"
+     },
+     "quantities": [
+      {
+       "name": "available",
+       "quantity": -1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
