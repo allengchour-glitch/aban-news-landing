@@ -678,3 +678,4 @@ name:retro
 slug:bodycon-set-mit-ruschenarmeln-midi-rock
 slug:kurze-kapuzenjacke-mit-fellkragen-626300
 name:kurzekapuzenjackemitfellkragen
+slug:eleganter-off-shoulder-maxi-mit-offenem-rucken
