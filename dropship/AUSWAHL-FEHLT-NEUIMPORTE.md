@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-11-30 05:32 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-11-30 07:59 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-27` · gemessen 185 · **73 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 61, teilweise: 11, keine: 1; Preisspanne > 2×: 17) · 1 CJ-Variante: 112 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-11-27` · gemessen 192 · **79 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 63, teilweise: 13, keine: 3; Preisspanne > 2×: 17) · 1 CJ-Variante: 113 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -14,6 +14,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 3D-Rotierendes Nachtlicht in Herzform (`3d-rotierendes-nachtlicht-in-herzform-921472`) | 44 | 44 | 9.64–15.02 | 30.90 | 16 Mobile Phone-Christmas Tree-USB, 16 Mobile Phone-Diamond-USB, 16 Mobile Phone-Five Pointed Star-USB, 16 Mobile Phone-Flower-USB |
 | Mondlicht Lampe aus Kupferdraht (`mondlicht-lampe-aus-kupferdraht-593600`) | 32 | 32 | 4.69–5.08 | 18.90 | Blue-Apple-USB models, Blue-Apple-rechargeable, Blue-Fivepointed star-USB models, Blue-Fivepointed star-rechargeable |
 | Acrylkristall-Lampe mit Bluetooth-Speaker (`acrylkristall-lampe-mit-bluetooth-speaker-364224`) | 30 | 18 | 9.98–13.99 | 41.90 | White-Crystal-Tower, Black-Crystal-Tower, Black-Acrylic-Rose, Black-Crystal-Rose |
+| Gürtel mit elastischem Handybeutel für Outdoor (`gurtel-mit-elastischem-handybeutel-fur-outdoor-083cc6`) | 28 | 24 | 3.0–3.0 | 16.90 | Dark green-L, Blue-M, Dark green-XL, Camouflage-M |
 | Satin-Kissenbezug 40 × 80 cm, dunkelblau (`satin-kissenbezug-40-80-cm-dunkelblau-677376`) | 26 | 26 | 2.19–9.09 | 25.90 | Pink-51x91cm, Light grey-51x91cm, Sky Blue-51x91cm, Light green-51x91cm |
 | Kleine Kristallkugel Nachtlampe 6 cm (`kleine-kristallkugel-nachtlampe-6-cm-623100`) | 24 | 18 | 4.91–6.56 | 28.90 | Rose 6CM, Clover 6CM, Umbrella Girl 6CM, One Deer With 6CM |
 | 3D LED Nachtlicht mit Halloween-Totenkopf (`3d-led-nachtlicht-mit-halloween-totenkopf-06b4c3`) | 20 | 20 | 4.31–8.34 | 23.90 | 1-Remote control, 5-Remote control, 9-Remote control, 8-Touch 1 |
@@ -44,6 +45,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Rucksack mit 20-35 L Kapazität (`rucksack-mit-20-35-l-kapazitat-1ba34e`) | 8 | 8 | 4.14–5.75 | 26.90 | Geometric-QSingle, Green-QSingle, Blue-QOne set, Red-QSingle |
 | Wandlampe mit Acrylschirm, smart, 220 V (`wandlampe-mit-acrylschirm-smart-220-v-685376`) | 8 | 8 | 11.65–26.88 | 56.90 | Black-White light, Black-Warm light, Black-Tricolor Dimming, Gold-White light |
 | Kleine Weihnachtszug-Nachtlampe (`kleine-weihnachtszug-nachtlampe-607900`) | 7 | 7 | 3.69–4.86 | 16.90 | Painted Train Old Man Tree, Little Train Snowman Tree, Painted Train Boy Tree, Little Train Old Man Tree |
+| Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`) | 7 | 7 | 4.53–5.06 | 22.90 | Dark Blue, Blue, T9 Upgraded Black and White, T9wetdryseparationblackandwhit |
 | LED-Hologramm-Projektor mit Fernbedienung (`led-hologramm-projektor-mit-fernbedienung-449728`) | 6 | 6 | 3.35–47.49 | 67.90 | Black-US, Black-UK, Black-EU, Black-AU |
 | LED-Blumen-Nachtlicht im Blumentopf (`led-blumen-nachtlicht-im-blumentopf-585792`) | 6 | 6 | 8.33–12.22 | 27.90 | Light pink 6heads-Battery, White 6heads-Battery, Yellow 2heads-Battery, White 2heads-Battery |
 | Kosmetikaufbewahrungsbeutel – grosse Kapazität (`kosmetikaufbewahrungsbeutel-grosse-kapazitat-625600`) | 6 | 6 | 4.83–5.25 | 28.90 | Beige-No Compartments, Beige-Double layered, Caramel -No Compartments, Caramel -Double layered |
@@ -51,7 +53,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`) | 6 | 6 | 22.89–61.39 | 95.90 | Dark green-35Add5L, Red-35Add5L, Orange-35Add5L, Black-35Add5L |
 | Sonnenuntergangs-Projektion Lampenlicht für Kinderzimmer (`sonnenuntergangs-projektion-lampenlicht-fur-ki-138752`) | 5 | 5 | 9.46–16.14 | 47.90 | 4Color Only Lamp-USB, 6Color 17CM Stand-USB, 6Color Minitripod-USB, RGB 40.5CM Stand-USB |
 | 3D-Druck Lampe Mond Erde (`3d-druck-lampe-mond-erde-e91043`) | 5 | 5 | 5.47–8.33 | 22.90 | 16colors Touch style, 16colors Touch style 12CM, 16colors Touch style 10CM, 3 colors |
-| Verstellbare Schaumstoffrolle für Muskelentspannung (`verstellbare-schaumstoffrolle-fur-muskelentspa-979712`) | 5 | 5 | 14.34–14.34 | 42.90 | Red, Black, Pink, Blue |
+| Wasserdichte Sporttasche 34 x 55 x 20 cm (`wasserdichte-sporttasche-34-x-55-x-20-cm-6b9953`) | 5 | 1 | 5.99–5.99 | 32.90 | Rose Red-34X55X20cm, Purple-34X55X20cm, Blue-34X55X20cm, Green-34X55X20cm |
+| Outdoor-Wasserdichte Rucksack 36-55L (`outdoor-wasserdichte-rucksack-36-55l-15fc7c`) | 5 | 0 | 7.66–7.66 | 27.90 | Green, Blue, Dark blue, Red |
 | Silikon-Nachtlicht mit Schaf-Design (`silikon-nachtlicht-mit-schaf-design-683648`) | 4 | 4 | 5.03–6.3 | 17.90 | Black-USB, Pink-USB, Rabbit-USB, Panda-USB |
 | Nachtlicht mit Lava-Lampe (`nachtlicht-mit-lava-lampe-178688`) | 4 | 4 | 6.55–6.55 | 30.90 | Clear water blue wax-US, Clear water green wax-US, Clear water red wax-US, Water orange wax-US |
 | Gaming-Maus mit Kabel, USB, 135×78×32 mm (`gaming-maus-mit-kabel-usb-135-78-32-mm-208704`) | 4 | 4 | 2.93–3.24 | 16.90 | Silent version, Mute version plus KT cat mouse, Audio version, Audio version plus KT cat mous |
@@ -61,6 +64,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Halloween-LED-Eiszapfen-Licht mit Fernbedienung (`halloween-led-eiszapfen-licht-mit-fernbedienun-9592bc`) | 4 | 2 | 6.52–7.46 | 26.90 | Color-Remote control USB, Color-Always on USB, White-Remote control USB, White-Always on USB |
 | Mini-Drohne mit Fernbedienung und USB-Ladung (`mini-drohne-mit-fernbedienung-und-usb-ladung-623300`) | 4 | 4 | 8.85–8.85 | 43.90 | Black, Gold, Blue, Purple |
 | Motorcycle 3D Lichtleiste (`motorcycle-3d-lichtleiste-3a2547`) | 4 | 4 | 3.79–5.0 | 16.90 | 7style-Remote control16 1, 7style-Dual touch 7 1, 7style-Remote control16 2, 7style-Dual touch 7 2 |
+| Hundeleine mit LED-Beleuchtung · 4 m (`hundeleine-mit-led-beleuchtung-4-m-3c24eb`) | 4 | 4 | 5.56–5.73 | 19.90 | Red, Dark blue, Black, Ginger |
 | Stufenlichtschalter für Treppenaufgang – LED Wandlampe (`stufenlichtschalter-fur-treppenaufgang-led-wan-bd687c`) | 3 | 3 | 5.47–5.47 | 27.90 | Neutral light, White light, Warm Light |
 | DIY-Resin-Nachtlicht mit Bluetooth-Lautsprecher (`diy-resin-nachtlicht-mit-bluetooth-lautspreche-978688`) | 3 | 3 | 3.99–13.3 | 32.90 | White-Crystal-Blank, Black-Crystal-Blank, A and B super glue-Crystal-Blank |
 | Mixer mit 22001 U/min (`mixer-mit-22001-u-min-5116a6`) | 3 | 3 | 27.08–27.08 | 55.90 | Black-US, Green-US, Pink-US |
@@ -68,7 +72,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Atmungsaktives Hundebett – Waschbare Hängematte (`atmungsaktives-hundebett-waschbare-hangematte-618800`) | 3 | 3 | 17.45–23.81 | 144.90 | XS, M, L |
 | Weihnachtsbaum-Spielzeug mit Spiegel und LED-Licht (`weihnachtsbaum-spielzeug-mit-spiegel-und-led-l-166848`) | 3 | 3 | 5.8–7.63 | 25.90 | GQ3011 With Light, GQ3007 Yuntai Story, GQ3009 Santa Claus |
 | Lichtstreifen mit Sprachsteuerung (`lichtstreifen-mit-sprachsteuerung-074944`) | 3 | 3 | 3.28–6.48 | 16.90 | 3D battery black-USB, 3D plugin black-USB, Material black battery-USB |
-| Yoga Schulterkorrektur-Stick (`yoga-schulterkorrektur-stick-033664`) | 3 | 3 | 4.17–5.24 | 24.90 | Pink, Blue, Green |
+| Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`) | 3 | 3 | 23.88–23.88 | 42.90 | Red, Light Grey, Water Blue |
 | Kürzliche Kürbis-Nachtlampe aus Silikon (`kurzliche-kurbis-nachtlampe-aus-silikon-990080`) | 2 | 2 | 3.49–5.47 | 16.90 | Chinese And English Manual-Pumpkin Small Night Lamp, All English Manual-Pumpkin Small Night Lamp |
 | Eisen-Kristall Nachttischlampe – Gold (`eisen-kristall-nachttischlampe-gold-24485f`) | 2 | 0 | 32.73–32.73 | 71.90 | Section a-US, Section b-US |
 | Geister-Silikon Nachttischlampe mit Touch-Bedienung (`geister-silikon-nachttischlampe-mit-touch-bedi-603800`) | 2 | 2 | 4.46–11.12 | 28.90 | 0.5W-Light Yellow, 0.5W-Set 1 |
@@ -78,4 +82,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Katzenbaum mit integrierter Kratzstange und Schlafplatz (`katzenbaum-mit-integrierter-kratzstange-und-sc-635600`) | 2 | 2 | 64.65–64.65 | 405.90 | LZ0826 Gray, LZ0826 Brown |
 | Digitaler Messlöffel mit Waage (`digitaler-messloffel-mit-waage-7ec4c2`) | 2 | 2 | 4.2–4.2 | 16.90 | 300g English, 500g English |
 | Acryl-Berglicht 40 cm × 14,2 cm (`acryl-berglicht-40-cm-14-2-cm-483712`) | 2 | 2 | 23.86–28.35 | 41.90 | LED modeling light-40cmX14.2cm-220V US, LED modeling light-50cmX17.76cm-220V US |
-| Brusttasche für Lauftraining, 1000D Nylon, schwarz/weiss (`brusttasche-fur-lauftraining-1000d-nylon-schwa-c42449`) | 2 | 2 | 3.35–6.08 | 16.90 | Black, White |
+| Blauzahn-Tastatur, rollbar, 196 g (`blauzahn-tastatur-rollbar-196-g-bef012`) | 2 | 2 | 18.86–18.86 | 32.90 | Black, Red |
+| Wasserdichte Ski-Tasche aus Oxford (`wasserdichte-ski-tasche-aus-oxford-0ecc16`) | 2 | 0 | 14.07–14.49 | 45.90 | 175CM, 165CM |
+| Stroh-Tasche mit Schultergurt in Khaki (`stroh-tasche-mit-schultergurt-in-khaki-054592`) | 2 | 2 | 3.79–3.79 | 17.90 | Khaki-28X18X6cm, Brown-28X18X6cm |
