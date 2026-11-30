@@ -1,18 +1,16 @@
-# Preis-Verlustschutz — scharf 2026-11-30 09:45 UTC
+# Preis-Verlustschutz — scharf 2026-11-30 10:18 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **9** · Varianten gehoben: **29** · gesperrt (Faktor > 2.0): 2
-- Median-Faktor der Hebungen: 1.07× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 9 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **6** · Varianten gehoben: **29** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.37× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 6 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Nagellackentferner mit Dampf | 30.90 | 25.11 | **31.90** | 1.03× |
-| Kabelloses 2-in-1 Glätteisen & Volumen-Clip | 30.90 | 25.24 | **31.90** | 1.03× |
-| Bluetooth Controller für Mobile & Tablet | 27.90 | 26.33 | **32.90** | 1.18× |
-| Kabelloser Automatischer Lockenstab | 29.90 | 25.97 | **32.90** | 1.10× |
-| Forest Bird Kissenbezug-Set | 26.90 | 24.84 | **31.90** | 1.19× |
-| Faltbarer Aufbewahrungsbox | 29.90 | 24.32 | **30.90** | 1.03× |
-| Tea-Zubehör-Set | 29.90 | 25.23 | **31.90** | 1.07× |
-| Lange Beine Brikett Plüschfigur | 27.90 | 28.10 | **35.90** | 1.29× |
+| Multifunktionaler Anti-Diebstahl Rucksack | 29.90 | 24.13 | **30.90** | 1.03× |
+| Freizeitrucksack PU Grosser Kapazität | 29.90 | 24.29 | **30.90** | 1.03× |
+| Minimalistisches & langanhaltendes Nagellack-Set | 29.90 | 26.14 | **32.90** | 1.10× |
+| Verstellbarer Keramik Futternapf für Katzen & Hu | 24.90 | 21.50 | **26.90** | 1.08× |
+| Anion Gesichts-Dampfer | 29.90 | 28.48 | **35.90** | 1.20× |
+| Justierhilfe für Boden- und Wandfliesen | 26.90 | 30.78 | **38.90** | 1.45× |
