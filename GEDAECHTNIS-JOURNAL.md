@@ -62,6 +62,9 @@
 
 
 
+## 📨 CJ-Tickets und Disputes per API (2026-11-30)
+Siehe `dropship/cj-ticket-3011/STAND-3011.md` (Fälle LX1046/LX1047/LX1021/#1040, API-Pfade, Fallen). Wichtig: Der Betreiber hat die CJ-Dispute-Eröffnung ausdrücklich an mich delegiert («fix du und mache du», «mach du alles»); CJ-Zahl-Aufrufe bleiben tabu (Sicherheitssystem), Dispute/Lesen sind erlaubt. Kundenerstattung bei Shop-Cash-Anteil: `suggestedRefund` liefert beide Transaktionen (shop_cash sofort, shopify_payments «pending»), `totalRefunded` zeigt bis zur Abwicklung nur den Shop-Cash-Anteil.
+
 ## 🇪🇺 EU-Lager-Korrektur und Paket-Wächter-Nachträge (2026-11-30)
 - **Schritt 2 gelesen (00:20 UTC):** 0 von 25 ab DE rentabel; 12 bei CJ ausgelistet (1602002) und im Shop noch ACTIVE → DRAFT + `cj-entfernt` (die tägliche Prüfung `cj_ausgelistet_sichtbar.py` deckt nur beworbene Kollektionen ab; `NACHPRÜFUNG Stufe A offen 891 von 913` in der Ampel). Lehre: `stock/queryByVid` liefert leere Liste (nicht 0) — Bestand nur über `product/query … features=enable_inventory`. Details `dropship/eu-lager-3011/LIESMICH.md`.
 - **EU-Lager:** siehe `dropship/eu-lager-3011/LIESMICH.md` (Befund, Änderungen, Rücknahme). Theme-Dateien nur über Admin-API `themeFilesUpsert` mit Rücklesen; Sammlungen `eu-lager-schnell`/`express-lieferung` jetzt ohne aktive Ware (Betreiber-Entscheid: aus dem Shop nehmen?). Schritt 2 (CJ DE-Bestand, Fracht DE→CH) per Erinnerung 00:11 UTC; Schritt 3 (Bestell-Engine ab DE) nur für Artikel, die beides belegen, sonst bleibt Direktversand.
@@ -21744,3 +21747,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. ⛏️)
 
 - 2026-11-26 · ⛏️ **Grind: Groq-429 bei 4 Runnern verwarf ~880 Produkte («skip(gemini)», CJ-Punkte verloren) → `groq_text.mjs` nutzt 5 Schlüssel + wartet `retry-after`; `cj_category_fill` holt beliebte Ware zuerst (`orderBy=listedNum`, Zeiger `_beliebt`).**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 25.11. 🤖)
+
+- 2026-11-25 · 🤖 **ChatGPT ist der stärkste Verkaufskanal: ~120–176 Sitzungen/Woche seit 26.10., 9 der letzten 25 Bestellungen mit erstem Besuch über chatgpt.com (Google 7). Messen über `customerJourneySummary.firstVisit` + ShopifyQL `utm_source`. ChatGPT verlinkt auch Kollektionsseiten → Taxonomie-Texte wirken. Umgesetzt: tote Landeseiten umgeleitet + Wächter `chatgpt_landeseiten_wache.py`, IndexNow-Vorrang, JSON-LD ohne &amp;, Kollektionstexte. Gratisversand-Wächter drehte 50→45 gegen Entscheid 22.10. (mit Black Week sogar 42.50) → `NACH_RABATT`, General ≥ 50.**
