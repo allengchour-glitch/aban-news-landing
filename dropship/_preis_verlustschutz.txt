@@ -376622,3 +376622,14 @@
 68300871041415	heben	30.90	56.90	45.40	2026-11-30	schutzstiefel-high-top-winterarbeit-633500
 68300871074183	heben	30.90	56.90	45.73	2026-11-30	schutzstiefel-high-top-winterarbeit-633500
 68300871106951	heben	30.90	57.90	46.05	2026-11-30	schutzstiefel-high-top-winterarbeit-633500
+67822061584775	heben	30.90	31.90	25.11	2026-11-30	nagellackentferner-mit-dampf-656100
+67822061617543	heben	30.90	31.90	25.11	2026-11-30	nagellackentferner-mit-dampf-656100
+67822061650311	heben	30.90	31.90	25.11	2026-11-30	nagellackentferner-mit-dampf-656100
+67822061683079	heben	30.90	31.90	25.11	2026-11-30	nagellackentferner-mit-dampf-656100
+67871042077063	heben	30.90	31.90	25.24	2026-11-30	kabelloses-2-in-1-glatteisen-volumen-clip-54c3cb
+67871042109831	heben	30.90	31.90	25.24	2026-11-30	kabelloses-2-in-1-glatteisen-volumen-clip-54c3cb
+67871042142599	heben	30.90	31.90	25.24	2026-11-30	kabelloses-2-in-1-glatteisen-volumen-clip-54c3cb
+67871042175367	heben	30.90	31.90	25.24	2026-11-30	kabelloses-2-in-1-glatteisen-volumen-clip-54c3cb
+67870824006023	heben	27.90	32.90	26.33	2026-11-30	bluetooth-controller-fur-mobile-tablet-d96c17
+67870824038791	heben	27.90	30.90	24.50	2026-11-30	bluetooth-controller-fur-mobile-tablet-d96c17
+67870824071559	heben	29.90	34.90	27.56	2026-11-30	bluetooth-controller-fur-mobile-tablet-d96c17
