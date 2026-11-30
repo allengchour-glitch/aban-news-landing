@@ -1,0 +1,413 @@
+[
+ {
+  "handle": "elegantes-polyester-kleid-fur-damen-237314",
+  "sku": "CJ-CJLY226097301AZ",
+  "vk_chf": 14.9,
+  "cj_code": 200,
+  "varianten": 12,
+  "de_bestand": 10,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 30.57,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 34.65,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -13.13,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 11814,
+   "US": 8,
+   "DE": 10
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "strukturiertes-kleid-mit-reissverschluss-tasch-921088",
+  "sku": "CJ-CJLY223092501AZ",
+  "vk_chf": 14.9,
+  "cj_code": 200,
+  "varianten": 18,
+  "de_bestand": 44,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 30.57,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 34.65,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -13.4,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 11866,
+   "GB": 17,
+   "DE": 44
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "supnier-maxi-sommerkleid-mit-v-ausschnitt-081472",
+  "sku": "CJ-CJLY222453701AZ",
+  "vk_chf": 15.9,
+  "cj_code": 200,
+  "varianten": 18,
+  "de_bestand": 16,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 30.57,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 34.65,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -12.67,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "GB": 10,
+   "CN": 12364,
+   "US": 16,
+   "DE": 16
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "minikleid-pure-desire-457088",
+  "sku": "CJ-CJLY218461901AZ",
+  "vk_chf": 15.9,
+  "cj_code": 200,
+  "varianten": 21,
+  "de_bestand": 27,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 28.44,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 32.52,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -10.25,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 12955,
+   "US": 12,
+   "DE": 27
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "elegante-armellose-v-neck-bluse-852608",
+  "sku": "CJ-CJCS223957401AZ",
+  "vk_chf": 14.9,
+  "cj_code": 200,
+  "varianten": 24,
+  "de_bestand": 8,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 30.57,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 34.65,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -13.34,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 11429,
+   "DE": 8
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "swiss-dot-v-neck-shirt-225600",
+  "sku": "CJ-CJCS223958101AZ",
+  "vk_chf": 15.9,
+  "cj_code": 200,
+  "varianten": 18,
+  "de_bestand": 10,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 30.57,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 34.65,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -12.53,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 13199,
+   "US": 12,
+   "DE": 10
+  },
+  "fracht_code": 200
+ },
+ {
+  "handle": "fussballtor-fur-kinder-mit-zielmatte-und-ball-668546",
+  "sku": "CJ-1990701790562668546",
+  "vk_chf": 93.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "fussballtor-122-x-81-cm-stahl-weiss-927746",
+  "sku": "CJ-1990701587872927746",
+  "vk_chf": 73.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "tischfussball-balle-10-stk-32-mm-abs-801666",
+  "sku": "CJ-1990724339266801666",
+  "vk_chf": 42.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "fruhlingshafte-fensterbilder-selbstklebend-746241",
+  "sku": "CJ-1942785158612746241",
+  "vk_chf": 15.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "besteck-organizer-aus-edelstahl-044226",
+  "sku": "CJ-2045027597861044226",
+  "vk_chf": 36.9,
+  "cj_code": 200,
+  "varianten": 1,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: US=30)",
+  "lager_laender": {
+   "US": 30
+  }
+ },
+ {
+  "handle": "aromadichtes-vorratsglas-aus-borosilikat-032385",
+  "sku": "CJ-2001553924054032385",
+  "vk_chf": 35.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "textil-teppichreiniger-250-ml-636226",
+  "sku": "CJ-1990691880659636226",
+  "vk_chf": 42.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "grillpfanne-gusseisen-mit-holzgriff-20x20-cm-048449",
+  "sku": "CJ-1990708255667048449",
+  "vk_chf": 56.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "vorratsglaser-mit-bambusdeckel-6-stuck-600-ml-961090",
+  "sku": "CJ-1990436617695961090",
+  "vk_chf": 58.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "usb-led-taschenlampe-extrem-hell-995841",
+  "sku": "CJ-2045028448120995841",
+  "vk_chf": 39.9,
+  "cj_code": 200,
+  "varianten": 1,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: US=40)",
+  "lager_laender": {
+   "US": 40
+  }
+ },
+ {
+  "handle": "reinigungs-tucher-5er-set-mit-grunem-streifen-786946",
+  "sku": "CJ-1990490578104786946",
+  "vk_chf": 31.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "sammelbehalter-fur-leergut-100l-beige-704130",
+  "sku": "CJ-1943503115542704130",
+  "vk_chf": 52.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "wandtattoo-set-waldtiere-507905",
+  "sku": "CJ-1942783538944507905",
+  "vk_chf": 51.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "rosegold-glattburste-fur-geschmeidiges-haar-222786",
+  "sku": "CJ-2074707457775222786",
+  "vk_chf": 46.9,
+  "cj_code": 1602002,
+  "varianten": 0,
+  "de_bestand": null,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "bei CJ nicht lesbar (1602002 Product has been removed from shelves, p)"
+ },
+ {
+  "handle": "passendbettlaken-90-200-cm-sommerbettlaken-621500",
+  "sku": "CJ-2507170304551621500",
+  "vk_chf": 53.9,
+  "cj_code": 200,
+  "varianten": 78,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: CN=5978)",
+  "lager_laender": {
+   "CN": 5978
+  }
+ },
+ {
+  "handle": "seidene-schlafmaske-doppelseitig-dbeeb0",
+  "sku": "CJBJPFMB01218-Peacock blue",
+  "vk_chf": 16.9,
+  "cj_code": 200,
+  "varianten": 21,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: CN=37883)",
+  "lager_laender": {
+   "CN": 37883
+  }
+ },
+ {
+  "handle": "kuhle-sommerdecke-mit-eiskrem-muster-615000",
+  "sku": "CJ-2408021130211615000",
+  "vk_chf": 52.9,
+  "cj_code": 200,
+  "varianten": 65,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: CN=11807)",
+  "lager_laender": {
+   "CN": 11807
+  }
+ },
+ {
+  "handle": "sommer-bettlaken-set-viskose-866432",
+  "sku": "CJ-1771139847214866432",
+  "vk_chf": 61.9,
+  "cj_code": 200,
+  "varianten": 64,
+  "de_bestand": 0,
+  "optionen": [],
+  "marge_chf": null,
+  "urteil": "kein Bestand in DE (Lager: CN=11452)",
+  "lager_laender": {
+   "CN": 11452
+  }
+ },
+ {
+  "handle": "6-in-1-reinigungsset-fur-bluetooth-headsets-632832",
+  "sku": "CJ-1557320159520632832",
+  "vk_chf": 16.9,
+  "cj_code": 200,
+  "varianten": 1,
+  "de_bestand": 78,
+  "optionen": [
+   {
+    "name": "DE-DHL Paket",
+    "usd": 28.44,
+    "tage": "1-5"
+   },
+   {
+    "name": "DE-DHL",
+    "usd": 32.52,
+    "tage": "1-3"
+   }
+  ],
+  "marge_chf": -9.53,
+  "urteil": "ab DE lieferbar (Marge NEGATIV)",
+  "lager_laender": {
+   "CN": 43652,
+   "DE": 78
+  },
+  "fracht_code": 200
+ }
+]
