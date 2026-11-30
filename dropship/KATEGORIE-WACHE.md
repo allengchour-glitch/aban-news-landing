@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-30T12:10Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-30T15:37Z
 
-Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 47 · ohne Kategorie: 47 · heute gesetzt: 41 (SCHARF, CAP 3000) · danach offen: 6 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 2
+- Büro & Home Office: 5
 - Baby & Kinder: 1
 
 ## Beispiele (heute gesetzt)
 
-- baby-bambus-faser-kleidung-fruhling-238144 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
-- magnetische-globusdekoration-8-zoll-08ea62 · Büro & Home Office → Home & Garden > Decor
-- kinder-strampler-aus-baumwolle-langarmlig-066240 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- zeichentablett-wp5540-usb-22-6-22-1-cm-8f3ab1 · Büro & Home Office → Electronics
-- babyunterwasche-set-baumwolle-fur-neugeborene-287104 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Underwear
+- leichte-schutzschuhe-fur-manner-c92b1b · Herrenschuhe → Apparel & Accessories > Shoes
+- gaming-maus-kabelgebunden-12000-dpi-0cee82 · Büro & Home Office → Electronics > Electronics Accessories > Computer Components > Input Devices > Mice & Trackballs
+- baby-set-tops-strampler-und-krone-hose-301b26 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- buntes-kinder-set-mit-buchstaben-print-508672 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- baby-strampler-fur-neugeborene-0-1-jahre-254016 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
 
