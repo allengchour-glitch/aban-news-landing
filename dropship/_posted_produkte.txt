@@ -676,3 +676,5 @@ slug:bruder-man-tgs-muell-lkw-fga03760
 name:brudermantgsmuelllkw
 name:retro
 slug:bodycon-set-mit-ruschenarmeln-midi-rock
+slug:kurze-kapuzenjacke-mit-fellkragen-626300
+name:kurzekapuzenjackemitfellkragen

@@ -19212,3 +19212,8 @@ gid://shopify/Product/16746300539271	29->0	Baby-Bekleidung Set Frühling Herbst 
 gid://shopify/Product/16746301456775	40->0	Cordhemd Herren Slim Fit, 100-Fadiges Hanfgewebe
 gid://shopify/Product/16746302144903	154->3	Karoplatzierter Zweiteiler mit Leinenanteil
 gid://shopify/Product/16746583884167	64->0	Halloween-Overall für Babys
+gid://shopify/Product/16746585489799	31->0	Herbst-Strick-Overall für Baby
+gid://shopify/Product/16746588307847	167->3	Kinderbekleidungs-Set aus Baumwolle, 4-teilig
+gid://shopify/Product/16746592993671	8->0	Baby Strampler einfarbig aus Baumwolle
+gid://shopify/Product/16746593616263	14->0	Baer Cotton Two-Piece Set
+gid://shopify/Product/16747016290695	82->0	Jungen langärmliger Gentleman-Romper
