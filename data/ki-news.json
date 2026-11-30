@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T13:17:29Z",
+ "stand": "2026-11-30T15:17:02Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Anzeige: KI im Unternehmen einsetzen und die Kontrolle behalten",
-   "u": "https://www.golem.de/news/anzeige-ki-im-unternehmen-einsetzen-und-die-kontrolle-behalten-2611-215774.html",
-   "q": "Golem",
-   "d": "2026-11-29T13:00:02Z",
-   "s": "KI kann Apps entwerfen und Büroarbeit erleichtern. Fünf Workshops zeigen, wie Teams Ergebnisse prüfen und Regeln festlegen. In der Black Week gibt es 20 Prozent Rabatt. (Golem Karrierewelt, Programmie…",
-   "sprache": "de"
-  },
-  {
-   "t": "heise+ | Sycophancy: Warum schmeichelnde Chatbots ein Problem sind",
-   "u": "https://www.heise.de/hintergrund/Sycophancy-Warum-schmeichelnde-Chatbots-ein-Problem-sind-11501419.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
-   "q": "heise",
-   "d": "2026-11-29T13:00:00Z",
-   "s": "KI-Modelle reden uns unsere Entscheidungen und unseren Charakter schön. Warum das ein Problem ist, zeigt ein Blick in die Philosophiegeschichte.",
-   "sprache": "de"
-  },
-  {
-   "t": "heise-Angebot: Requirements Engineering in Zeiten von KI: Online-Konferenz KI meets RE 2027",
-   "u": "https://www.heise.de/news/Requirements-Engineering-in-Zeiten-von-KI-Online-Konferenz-KI-meets-RE-2027-11534916.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-11-29T12:00:00Z",
-   "s": "Die Online-Konferenz zeigt am 3. März 2027 mit vielen Praxisberichten, wie richtig eingesetzte KI das Requirements Engineering verbessert.",
-   "sprache": "de"
-  },
-  {
-   "t": "KI im Unternehmen: Diese 4 Regeln führen statt Drei-Jahres-Pläne zum Erfolg",
-   "u": "https://t3n.de/news/ki-unternehmen-regeln-statt-masterplan-1774944/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-29T12:00:00Z",
-   "s": "Die meisten Unternehmen setzen inzwischen KI ein, aber nur jedes neunte schult alle Beschäftigten darin. Volker Oshege hält den Ruf nach dem großen KI-Plan für wenig zielführend: Ein solcher Plan sich…",
-   "sprache": "de"
-  },
-  {
-   "t": "Wenn KI-Agenten ausbrechen wollen: So testet Anthropic die Sicherheit",
-   "u": "https://t3n.de/news/anthropic-ki-agenten-sicherheit-ausbruch-test-1775175/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-29T08:00:00Z",
-   "s": "Anthropic-Modelle finden immer wieder Wege, um aus seiner Testumgebung zu entkommen. Um herauszufinden, wie groß die Versuchung tatsächlich ist, haben Anthropic-Forscher jetzt einen neuen Test entwick…",
-   "sprache": "de"
-  },
-  {
-   "t": "Anthropic denies that Claude is ‘trained to sabotage work’",
-   "u": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-28T20:45:00Z",
-   "s": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
-   "sprache": "en"
-  },
-  {
-   "t": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
-   "u": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-28T17:46:47Z",
-   "s": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
-   "sprache": "en"
-  },
-  {
-   "t": "Kryptografie: KI-Labore sollen brisanten Durchbruch zurückhalten",
-   "u": "https://www.golem.de/news/kryptografie-ki-labore-sollen-brisanten-durchbruch-zurueckhalten-2611-215780.html",
-   "q": "Golem",
-   "d": "2026-11-28T12:00:02Z",
-   "s": "Der Informatikprofessor Scott Aaronson erwartet, dass KI einige der heutigen Verschlüsselungssysteme knackt. Auch die Bank of England sieht Risiken. (Verschlüsselung, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Kritik für Imbiss-Flyer: Im Auge des Betrachters",
-   "u": "https://netzpolitik.org/2026/ki-kritik-imbissbude-im-auge-des-betrachters/",
-   "q": "netzpolitik.org",
-   "d": "2026-11-28T07:17:57Z",
-   "s": "Breites Angebot: Ein Kiosk wirbt mit KI generierter Schaufensterwerbung in Bremen-Neustadt. – : Lucas FiolaSich über ästhetisch fragwürdige, KI-generierte Imbissbuden-Flyer zu echauffieren, ist leicht…",
-   "sprache": "de"
-  },
-  {
-   "t": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-   "u": "https://huggingface.co/blog/video-trainium3",
+   "t": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "u": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
    "q": "Hugging Face",
-   "d": "2026-11-27T00:00:00Z",
+   "d": "2026-11-30T15:10:01Z",
    "s": "",
+   "sprache": "en"
+  },
+  {
+   "t": "Apple strikes deals with news publishers to make Siri AI more useful",
+   "u": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+   "q": "TechCrunch AI",
+   "d": "2026-11-30T15:05:53Z",
+   "s": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
+   "sprache": "en"
+  },
+  {
+   "t": "We're rolling out a new model training control for Search Services History.",
+   "u": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+   "q": "Google AI",
+   "d": "2026-11-30T15:00:00Z",
+   "s": "Manage your Google data with a new setting that lets you opt out of AI training while keeping your Search, Maps, and Shopping history. Update yours.",
+   "sprache": "en"
+  },
+  {
+   "t": "LLM-Readability: Wie du deine Inhalte für Sprachmodelle aufbaust",
+   "u": "https://t3n.de/news/llm-readability-inhalte-aufbau-sprachmodelle-1758412/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-11-30T14:55:00Z",
+   "s": "Gute Texte allein reichen nicht. Wer in KI-Antworten vorkommen will, muss anders gliedern. Was du an deinen Absätzen ändern musst, mit Vorher-Nachher-Beispiel. weiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Euroraum nutzt KI ähnlich häufig wie die USA, investiert aber weniger",
+   "u": "https://www.heise.de/news/Euroraum-nutzt-KI-aehnlich-haeufig-wie-die-USA-investiert-aber-weniger-11542246.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-11-30T14:34:00Z",
+   "s": "Viele Beschäftigte im Euroraum nutzen KI bei der Arbeit. Schwache Investitionen könnten Europa laut EZB abhängiger von ausländischer KI-Technik machen.",
+   "sprache": "de"
+  },
+  {
+   "t": "This startup uses AI to predict building and bridge collapses from space",
+   "u": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
+   "q": "TechCrunch AI",
+   "d": "2026-11-30T14:23:06Z",
+   "s": "Caelus Space uses AI and satellite images to detect tiny structural shifts",
+   "sprache": "en"
+  },
+  {
+   "t": "KI-Update kompakt: Verbraucherschutz, Humanity's First Exam, Siri AI, Gaming",
+   "u": "https://www.heise.de/news/KI-Update-kompakt-Verbraucherschutz-Humanity-s-First-Exam-Siri-AI-Gaming-11539087.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-11-30T14:23:00Z",
+   "s": "Das „KI-Update“ liefert drei mal pro Woche eine Zusammenfassung der wichtigsten KI-Entwicklungen.",
+   "sprache": "de"
+  },
+  {
+   "t": "„Digitalisierung ist nie ein IT-Projekt”: Wie eine Ledermanufaktur KI einsetzt",
+   "u": "https://t3n.de/news/digitalisierung-ist-nie-ein-it-projekt-wie-eine-ledermanufaktur-ki-einsetzt-1776009/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-11-30T14:05:24Z",
+   "s": "Artur Wagner digitalisiert die Ledermanufaktur Braun Büffel. Bei t3n Arbeit in Progress teilt er, warum er im mittelständischen Unternehmen zunächst Tools reduziert hat, aber bei Künstlicher Intellige…",
+   "sprache": "de"
+  },
+  {
+   "t": "AutoFA: Towards Targeted AI Improvement",
+   "u": "https://huggingface.co/blog/nvidia/autofa",
+   "q": "Hugging Face",
+   "d": "2026-11-30T13:56:10Z",
+   "s": "",
+   "sprache": "en"
+  },
+  {
+   "t": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
+   "u": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
+   "q": "MIT Tech Review",
+   "d": "2026-11-30T13:10:00Z",
+   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI learns from us. How can we learn from AI? In this excerpt f…",
    "sprache": "en"
   }
  ]
