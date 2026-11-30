@@ -376668,3 +376668,12 @@
 67879981121927	heben	29.90	34.90	28.01	2026-11-30	kurzlocken-styling-set-611392
 67948112019847	heben	29.90	30.90	24.00	2026-11-30	intelligenter-mullbehalter-601100
 67948112052615	heben	29.90	30.90	24.00	2026-11-30	intelligenter-mullbehalter-601100
+67870922047879	heben	29.90	30.90	24.07	2026-11-30	laptop-rucksack-korean-style-642304
+67870922080647	heben	29.90	30.90	24.07	2026-11-30	laptop-rucksack-korean-style-642304
+67870922113415	heben	29.90	30.90	24.07	2026-11-30	laptop-rucksack-korean-style-642304
+67870858150279	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
+67870858183047	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
+67870858215815	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
+67870858248583	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
+67870858281351	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
+67870858314119	heben	29.90	30.90	24.11	2026-11-30	wasserdichter-outdoor-business-rucksack-684416
