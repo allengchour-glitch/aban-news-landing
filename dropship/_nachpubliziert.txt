@@ -484,3 +484,8 @@ gid://shopify/Product/16747670241671	leder-casual-schuhe-fur-herren-393600	Leder
 gid://shopify/Product/16747673256327	cocoon-schlafsack-aus-reiner-baumwolle-2ea491	Cocoon Schlafsack aus reiner Baumwolle
 gid://shopify/Product/16747802296711	baumwoll-pullover-ohne-armel-fur-kinder-ff128d	Baumwoll-Pullover ohne Ärmel für Kinder
 gid://shopify/Product/16748301615495	gaming-maus-kabelgebunden-12000-dpi-0cee82	Gaming-Maus, kabelgebunden, 12000 DPI
+gid://shopify/Product/16748936200583	casual-running-sneaker-fur-herren-171904	Casual Running Sneaker für Herren
+gid://shopify/Product/16748936888711	zeichentablett-a30-mit-10-6-zoll-zeichenflache-98c532	Zeichentablett A30 mit 10×6 Zoll Zeichenfläche
+gid://shopify/Product/16748941836679	baby-strampler-mit-schwester-bruder-aufdruck-k-145664	Baby-Strampler mit Schwester-Bruder Aufdruck, Kurzarm
+gid://shopify/Product/16749007274375	selbstverteidigungs-stift-mit-fenstersprecher-617500	Selbstverteidigungs-Stift mit Fenstersprecher
+gid://shopify/Product/16749016449415	sicherheitsstiefel-mit-verbundschutzkappe-8a78f0	Sicherheitsstiefel mit Verbundschutzkappe
