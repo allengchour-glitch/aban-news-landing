@@ -1,100 +1,90 @@
 {
  "trackingStatus": "Delivered",
- "logisticName": "CJPacket Ordinary VIP",
+ "logisticName": "CJPacket Fast Ordinary",
  "routes": [
   {
-   "acceptAddress": "SWITZERLAND",
-   "acceptTime": "2026-11-19 14:05:01",
+   "acceptAddress": "CH",
+   "acceptTime": "2026-10-09 09:48:48",
    "remark": "Delivered"
   },
   {
-   "acceptAddress": "SWITZERLAND",
-   "acceptTime": "2026-11-19 11:05:01",
-   "remark": "Out for delivery"
-  },
-  {
-   "acceptAddress": "SWITZERLAND",
-   "acceptTime": "2026-11-19 08:24:20",
+   "acceptAddress": "CH",
+   "acceptTime": "2026-10-09 07:40:22",
    "remark": "Out of delivery"
   },
   {
-   "acceptAddress": "SWITZERLAND",
-   "acceptTime": "2026-11-19 04:01:00",
+   "acceptAddress": "CH",
+   "acceptTime": "2026-10-09 04:01:00",
    "remark": "At delivery centre"
   },
   {
    "acceptAddress": "CH",
-   "acceptTime": "2026-11-18 14:54:34",
+   "acceptTime": "2026-10-08 21:53:14",
    "remark": "In transit"
   },
   {
-   "acceptAddress": "SWITZERLAND",
-   "acceptTime": "2026-11-18 14:54:34",
+   "acceptAddress": "CH",
+   "acceptTime": "2026-10-08 21:53:14",
    "remark": "Parcel handed to DPD"
   },
   {
    "acceptAddress": "ZRH",
-   "acceptTime": "2026-11-16 08:00:59",
+   "acceptTime": "2026-10-08 09:00:52",
    "remark": "Released from customs"
   },
   {
    "acceptAddress": "ZRH",
-   "acceptTime": "2026-11-15 19:05:40",
+   "acceptTime": "2026-10-08 08:10:43",
    "remark": "In clearance process"
   },
   {
    "acceptAddress": "ZRH",
-   "acceptTime": "2026-11-15 18:50:40",
+   "acceptTime": "2026-10-08 07:55:54",
    "remark": "Arrived at International airport"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-15 10:19:09",
-   "remark": "Released by Outbound Customs"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-15 01:55:39",
+   "acceptTime": "2026-10-08 01:58:23",
    "remark": "Departed from original airport"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-14 13:16:51",
+   "acceptTime": "2026-10-07 13:25:55",
    "remark": "Arrived at original airport"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-12 18:30:22",
+   "acceptTime": "2026-10-04 18:34:13",
    "remark": "Departed from Equick operation center"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-12 18:20:22",
+   "acceptTime": "2026-10-04 18:24:13",
    "remark": "Arrived at Equick operation center"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-12 18:10:22",
+   "acceptTime": "2026-10-04 18:14:13",
    "remark": "Departed from Original Depot"
   },
   {
    "acceptAddress": "SHANGHAI",
-   "acceptTime": "2026-11-12 17:50:22",
+   "acceptTime": "2026-10-04 17:54:13",
    "remark": "Arrived at SHA Depot"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-12 16:50:22",
+   "acceptTime": "2026-10-04 16:54:13",
    "remark": "Picked up from shipper"
   },
   {
    "acceptAddress": "CHINA",
-   "acceptTime": "2026-11-05 00:13:04",
+   "acceptTime": "2026-09-30 12:48:07",
    "remark": "Shipping Label Created"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-11-04 16:13:04",
+   "acceptTime": "2026-09-30 04:48:07",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]

@@ -2,8 +2,17 @@
  "06086397533485": {
   "bestellt": "2026-09-29T22:16:36Z",
   "bestellung": "#1020",
+  "fehler": "",
   "firma": "Other",
-  "versandt": "2026-09-30T04:48:09Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-09T09:48Z",
+  "letzter_text": "Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 17,
+  "status": "Delivered",
+  "versandt": "2026-09-30T04:48:09Z",
+  "zugestellt": true
  },
  "EQKPT8612701376YQ": {
   "bestellt": "2026-09-07T14:50:10Z",
@@ -20,50 +29,122 @@
  "EQKPT8612951662YQ": {
   "bestellt": "2026-09-30T21:49:42Z",
   "bestellung": "#1021",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-07T01:35:23Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-16T13:46Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-10-07T01:35:23Z",
+  "zugestellt": true
  },
  "EQKPT8612975206YQ": {
   "bestellt": "2026-10-03T17:37:44Z",
   "bestellung": "#1022",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-07T06:18:01Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-15T10:04Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-10-07T06:18:01Z",
+  "zugestellt": true
  },
  "EQKPT8613048701YQ": {
   "bestellt": "2026-10-11T09:12:36Z",
   "bestellung": "#1023",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-14T13:53:31Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-26T08:29Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 21,
+  "status": "Delivered",
+  "versandt": "2026-10-14T13:53:31Z",
+  "zugestellt": true
  },
  "EQKPT8613073835YQ": {
   "bestellt": "2026-10-12T19:53:46Z",
   "bestellung": "#1026",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-17T00:57:52Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-27T11:16Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-10-17T00:57:52Z",
+  "zugestellt": true
  },
  "EQKPT8613073836YQ": {
   "bestellt": "2026-10-12T15:57:10Z",
   "bestellung": "#1025",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-15T08:58:33Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-10-27T12:10Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-10-15T08:58:33Z",
+  "zugestellt": true
  },
  "EQKPT8613176643YQ": {
   "bestellt": "2026-10-24T07:58:16Z",
   "bestellung": "#1028",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-26T11:15:59Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-11-04T12:45Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-10-26T11:15:59Z",
+  "zugestellt": true
  },
  "EQKPT8613206759YQ": {
   "bestellt": "2026-10-27T15:01:29Z",
   "bestellung": "#1029",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-11-03T18:02:32Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-11-18T08:11Z",
+  "letzter_text": "Event of delivery (inland): Delivered",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-11-03T18:02:32Z",
+  "zugestellt": true
  },
  "EQKPT8613208136YQ": {
   "bestellt": "2026-10-27T21:14:04Z",
   "bestellung": "#1030",
+  "fehler": "",
   "firma": "CJPacket",
-  "versandt": "2026-10-31T08:11:57Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-11-07T12:26Z",
+  "letzter_text": "Event of delivery (inland): Delivered to stacking tay",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 18,
+  "status": "Delivered",
+  "versandt": "2026-10-31T08:11:57Z",
+  "zugestellt": true
  },
  "EQKPT8613280438YQ": {
   "bestellt": "2026-11-04T16:01:02Z",
@@ -225,6 +306,20 @@
   "status": "Dispatched",
   "versandt": "2026-11-29T08:17:42Z"
  },
+ "EQKPT8613539527YQ": {
+  "bestellt": "2026-11-27T05:10:19Z",
+  "bestellung": "#1049",
+  "fehler": "",
+  "firma": "CJPacket",
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-11-27T14:17Z",
+  "letzter_text": "Shipping Label Created",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 2,
+  "status": "Dispatched",
+  "versandt": "2026-11-30T05:11:37Z"
+ },
  "JD014600012856577708": {
   "bestellt": "2026-11-08T10:41:42Z",
   "bestellung": "#1038",
@@ -235,13 +330,29 @@
  "LX055331815NL": {
   "bestellt": "2026-10-30T21:00:11Z",
   "bestellung": "#1032",
+  "fehler": "",
   "firma": "PostNL",
-  "versandt": "2026-11-02T22:05:02Z"
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": "2026-11-19T08:09Z",
+  "letzter_text": "The item has been delivered successfully",
+  "quelle": "cj",
+  "roh_gesichert": true,
+  "stationen": 19,
+  "status": "Delivered",
+  "versandt": "2026-11-02T22:05:02Z",
+  "zugestellt": true
  },
  "LY076164335LV": {
   "bestellt": "2026-10-31T05:59:05Z",
   "bestellung": "#1033",
+  "fehler": "",
   "firma": "Latvian Postal Services",
+  "geprueft": "2026-11-30T15:04Z",
+  "letzte_zeit": null,
+  "letzter_text": "",
+  "quelle": "cj",
+  "stationen": 0,
+  "status": "?",
   "versandt": "2026-11-03T13:47:38Z"
  },
  "YT2632800708577403": {
