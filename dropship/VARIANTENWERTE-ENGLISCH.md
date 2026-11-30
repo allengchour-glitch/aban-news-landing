@@ -1,16 +1,16 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-30 07:44 UTC, Stand 2026-11-30 09:47 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-11-30 07:44 UTC, Stand 2026-11-30 09:49 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **12'055**
-- Optionen mit englischen Werten (Kandidaten): 532
+- Produkte gesehen: **12'649**
+- Optionen mit englischen Werten (Kandidaten): 549
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'417
+- Werte mit unbekanntem Wort (unverändert): 1'465
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 19
 - übersprungen «kleidungsstueck-im-wert»: 12
@@ -76,5 +76,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 75, `powder` 43, `diamond` 37, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `one` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `tea` 17, `cherry` 17, `four` 17, `degrees` 17, `tc` 15, `blossom` 14, `to` 14, `carbon` 14, `elegant` 13, `sunflower` 12, `bag` 11, `shell` 11, `titanium` 11, `hat` 10, `color` 10, `⟨satzbau:adjektivfolge⟩` 10, `of` 10, `fiber` 10, `ding` 10, `three` 9, `hot` 9, `insert` 9, `deep` 9, `cocoa` 9, `the` 9, `promax` 9, `ball` 9, `data` 9, `milk` 8, `full` 8, `gun` 8, `electric` 8, `glittering` 8, `waist` 8, `rope` 8, `ice` 8, `soft` 8, `stone` 8, `sport` 8, `button` 8, `machine` 7
+`⟨satzbau:adjektiv-vor-nomen⟩` 75, `powder` 44, `diamond` 37, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `one` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `tea` 17, `cherry` 17, `four` 17, `degrees` 17, `carbon` 17, `tc` 15, `blossom` 14, `to` 14, `rain` 14, `elegant` 13, `pin` 13, `cup` 13, `titanium` 12, `sunflower` 12, `bag` 11, `shell` 11, `hat` 10, `color` 10, `⟨satzbau:adjektivfolge⟩` 10, `of` 10, `the` 10, `fiber` 10, `ding` 10, `three` 9, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `cocoa` 9, `promax` 9, `ball` 9, `data` 9, `full` 8, `gun` 8, `electric` 8, `glittering` 8, `waist` 8, `rope` 8, `ice` 8, `soft` 8, `stone` 8
 
