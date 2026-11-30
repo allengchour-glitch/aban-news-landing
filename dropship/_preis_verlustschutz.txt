@@ -375466,3 +375466,10 @@
 56150728671617	heben	30.90	32.90	26.03	2026-11-30	herren-sneaker-mit-atmungsaktivem-mesh-610700
 56150728704385	heben	30.90	32.90	26.35	2026-11-30	herren-sneaker-mit-atmungsaktivem-mesh-610700
 56150728737153	heben	30.90	33.90	26.68	2026-11-30	herren-sneaker-mit-atmungsaktivem-mesh-610700
+68122480869767	heben	30.90	31.90	25.10	2026-11-30	sporttasche-fur-fitness-und-wandern-603500
+68122480902535	heben	30.90	31.90	25.10	2026-11-30	sporttasche-fur-fitness-und-wandern-603500
+68122480935303	heben	30.90	31.90	25.10	2026-11-30	sporttasche-fur-fitness-und-wandern-603500
+68122480968071	heben	30.90	31.90	25.10	2026-11-30	sporttasche-fur-fitness-und-wandern-603500
+68122481000839	heben	30.90	31.90	25.10	2026-11-30	sporttasche-fur-fitness-und-wandern-603500
+67948085215623	heben	30.90	31.90	25.59	2026-11-30	mondformiges-baumwollkissen-fur-kinder-3-6-jah-627900
+67948085248391	heben	30.90	31.90	25.59	2026-11-30	mondformiges-baumwollkissen-fur-kinder-3-6-jah-627900
