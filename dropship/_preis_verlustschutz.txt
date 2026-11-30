@@ -376819,3 +376819,5 @@
 67790537556359	heben	29.90	38.90	30.69	2026-11-30	koreanische-retro-umhangetasche-aus-canvas-464a8a
 67790537621895	heben	29.90	38.90	30.69	2026-11-30	koreanische-retro-umhangetasche-aus-canvas-464a8a
 67790537687431	heben	29.90	37.90	30.37	2026-11-30	koreanische-retro-umhangetasche-aus-canvas-464a8a
+67871047221639	heben	29.90	31.90	25.55	2026-11-30	2-in-1-warmluftburste-lockenstab-544833
+67871047254407	heben	29.90	31.90	25.55	2026-11-30	2-in-1-warmluftburste-lockenstab-544833
