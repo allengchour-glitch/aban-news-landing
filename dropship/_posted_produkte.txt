@@ -681,3 +681,4 @@ name:kurzekapuzenjackemitfellkragen
 slug:eleganter-off-shoulder-maxi-mit-offenem-rucken
 slug:husky-nap-pillow-kuscheldecke-840512
 name:huskynappillowkuscheldecke
+slug:kabellose-ionen-glattburste-mit-lcd-anzeige
