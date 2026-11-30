@@ -1,62 +1,59 @@
-# Hype-Recherche (automatisch, 2026-11-29 15:26 UTC)
+# Hype-Recherche (automatisch, 2026-11-30 06:52 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.5 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 126 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Shapewear | Shapewear 18 · Body 167 · Unterwäsche 13 | 198 | ja |  |
-| Dish-Drying-Rack | Abtropfbrett 0 · Spülmaschinenrack 0 · Abtropfständer 0 | 0 |  |  |
-| Fleece-ge-legte Tights | Fleeceleggings 0 · Winterleggings 0 · Tights 6 | 6 |  |  |
-| Fleisch-Shredder | Fleischzermalder 0 · Fleischzerkleinerer 0 · Zerkleinerer 18 | 18 |  |  |
-| Lebensmittel-Aufbewahrungs-Container | Vorratsbehälter 3 · Airtight-Box 0 · Lebensmitteltasche 0 | 3 | ja |  |
-| Reinigung-Caddy-Bag | Reinigungswagen 0 · Caddy 1 · Putzbeutel 0 | 1 | ja |  |
-| Küchen-Utensilien-Set | Küchenutensilien 9 · Set 2233 · Silikonwerkzeug 0 | 2242 | ja |  |
-| Fidget-Toy | Stressspielzeug 0 · Spin-Toy 0 · Fidget 2 | 2 |  | ⚠️ |
-| Haustier-Futter-/Wasser-Spender | Futterspender 40 · Wasserautomat 2 · Haustierspender 0 | 42 | ja |  |
-| Faja | Faja 3 · Bauchcontrol 0 | 3 |  |  |
-| Heiz-Throw | Heizdecke 1 · Throw 1 | 2 | ja |  |
-| Jackery-Explorer 1000 v2 Power-Station | Powerstation 0 · Jackery 0 | 0 |  |  |
-| Comfrt Dreamer Blanket | Kuscheldecke 14 · Dreamer 1 · Blanket 0 | 15 | ja |  |
-| Shark Navigator Staubsauger | Robotstaubsauger 0 · Staubsauger 26 · Shark 7 | 33 | ja |  |
-| KODAK Dock Plus Photo-Printer | Foto-Drucker 1 · Dock-Printer 0 · KODAK 0 | 1 |  |  |
+| 3-D-gedrucktes Fidget-Spielzeug | Fidget 2 · Spielzeug 198 | 200 | ja | ⚠️ |
+| Smart-Neon-LED-Streifen | LED-Streifen 8 · Neon 57 · Smart 1214 | 1279 | ja |  |
+| Magnetischer Handy-Lüfter (tragbar) | Handy-Lüfter 1 · magnetisch 340 · tragbar 268 | 609 | ja |  |
+| Mini-Elektroschrauber (tragbar) | Elektroschrauber 3 · Mini 1162 | 1165 |  |  |
+| 3-D-gedruckter Unter-Schreibtisch-Becherhalter | Becherhalter 4 · Schreibtisch 91 | 95 |  |  |
+| Jackery-Power-Station (tragbare Batterie) | Power-Station 0 · Batterie 37 · Jackery 0 | 37 |  |  |
+| Comfrt-Dreamer-Decke | Decke 172 · Comfrt 0 · Kuscheldecke 14 | 186 | ja |  |
+| Shark-Navigator-Staubsauger (Roboter) | Staubsauger 26 · Roboter 59 · Shark 7 | 92 | ja |  |
+| RABAE Heated Throw | Wärmedecke 0 · Heated 0 · RABAE 0 | 0 |  |  |
+| YAGUD Walking-Treadmill (klappbar) | Walking-Treadmill 0 · klappbar 22 · YAGUD 0 | 22 |  |  |
+| KODAK Dock Plus Fotodrucker | Fotodrucker 2 · KODAK 0 | 2 |  |  |
+| Bare Anatomy Rosmarin-Haarspray | Haarspray 1 · Rosmarin 4 | 5 |  |  |
+| Nex Playground Gaming-Konsole (Mini-Handheld) | Gaming-Konsole 3 | 3 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Fleece-ge-legte Tights (6), Fleisch-Shredder (18), Faja (3), KODAK Dock Plus Photo-Printer (1)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Mini-Elektroschrauber (tragbar) (1165), 3-D-gedruckter Unter-Schreibtisch-Becherhalter (95), Jackery-Power-Station (tragbare Batterie) (37), YAGUD Walking-Treadmill (klappbar) (22), KODAK Dock Plus Fotodrucker (2), Bare Anatomy Rosmarin-Haarspray (5), Nex Playground Gaming-Konsole (Mini-Handheld) (3)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**Viral / Dropshipping-Trend-Produkte auf TikTok (November 2026)**  
+**TikTok-Shop- und „TikTok made me buy it“-Trends (November 2026, letzte 14 Tage)**  
 
-| # | Produktart (allgemein, keine Marke, kein Lebensmittel) | Quelle & Datum |
-|---|--------------------------------------------------------|----------------|
-| 1 | Shapewear-Bodysuit (Körperformende Unterwäsche) | Nolyn “Trending dropshipping products, November 2026”, Daten vom 1. Nov 2026  |
-| 2 | Dish-Drying-Rack (Mehrstöckiger Abtropf- bzw. Spülmaschinen-Rack) | ibid.  |
-| 3 | Fleece-ge-legte Tights (Winter-Leggings) | ibid.  |
-| 4 | Fleisch-Shredder (Hand- oder Elektrotürke-Zerkleinerer) | ibid.  |
-| 5 | Lebensmittel-Aufbewahrungs-Container (Airtight-Boxen) | ibid.  |
-| 6 | Reinigung-Caddy-Bag (Transportierbarer Aufbewahrung-Eimer für Putzutensilien) | ibid.  |
-| 7 | Küchen-Utensilien-Set (Mehrteil-Set aus Silikon/Metall) | ibid.  |
-| 8 | Fidget-Toy (Stress-Spielzeug, z. B. Spin-Toy) | ibid.  |
-| 9 | Haustier-Futter-/Wasser-Spender (Automatischer Futter- und Wasserspender) | ibid.  |
-|10| Faja (Tummy-Control-Shapewear, spanisch-sprachige Variante) | ibid.  |
-|11| Heiz-Throw (Elektrisch beheizte Decke) – Home-Comfort-Trend | Cruva “Viral TikTok Shop products”, Stand 25. Nov 2026  |
-|12| Jackery-Explorer 1000 v2 Power-Station (tragbare Power-Bank) | ibid.  |
-|13| Comfrt Dreamer Blanket (große Kuscheldecke) | ibid.  |
-|14| Shark Navigator-Staubsauger (Robot- oder Hand-Staubsauger) | ibid.  |
-|15| KODAK Dock Plus Photo-Printer (Mobiler Fotodrucker) | ibid.  |
+| Produktart (unbranded) | Warum viral / Trend-Hinweis | Quelle & Datum |
+|---|---|---|
+| 3-D-gedrucktes Fidget-Spielzeug | Hohe organische Views dank zufriedenstellender Demo-Videos | SourcingGround, 23. Nov 2026  |
+| Smart-Neon-LED-Streifen | DIY-Raumdeko-Videos mit Farbwechsel-Effekten | SourcingGround, 23. Nov 2026  |
+| Magnetischer Handy-Lüfter (tragbar) | Kurz-Video-Hooks als Sommer-Hacks, impulsiver Kauf | SourcingGround, 23. Nov 2026  |
+| Mini-Elektroschrauber (tragbar) | „Tool-Hack“-Unboxings zeigen kompakte Power | SourcingGround, 23. Nov 2026  |
+| 3-D-gedruckter Unter-Schreibtisch-Becherhalter | Produkt-Organisation in „Produktivitäts-TikToks“ | SourcingGround, 23. Nov 2026  |
+| Jackery-Power-Station (tragbare Batterie) | Hohe Ticket-Preis, starkes Verkauf-Volumen in 30-Tage-Ranking | Cruva, 25. Nov 2026  |
+| Comfrt-Dreamer-Decke (großes Kuscheldecken-Produkt) | Saisonaler Komfort-Trend für Herbst/Winter | Cruva, 25. Nov 2026  |
+| Shark-Navigator-Staubsauger (Roboter) | Home-Comfort-Kategorie, hohe Reichweite in Video-Posts | Cruva, 25. Nov 2026  |
+| RABAE Heated Throw (elektrische Wärmedecke) – UK-Liste | Wärme-Hook in kurzen Clips, Top-Platz im UK-Ranking | Cruva, 25. Nov 2026  |
+| YAGUD Walking-Treadmill (klappbar) – UK-Liste | Fitness-„Life-Hack“-Videos, wenig Creator-Count, hoher Umsatz | Cruva, 25. Nov 2026  |
+| KODAK Dock Plus Fotodrucker | Demonstrations-Produkt: Foto-zu-Print in Sekunden, viele Creator-Videos | Cruva, 25. Nov 2026  |
+| Bare Anatomy Rosmarin-Haarspray | Low-Price-Beauty-Produkt, Tausende von Creator-Posts | Cruva, 25. Nov 2026  |
+| Nex Playground Gaming-Konsole (Mini-Handheld) – UK | Gaming-Gadget, hohe Einnahmen trotz wenig Creator-Posts | Cruva, 25. Nov 2026  |
+| Portable magnetic phone fan (elektrisch) – mehrfach genannt | Wiederholung aus SourcingGround, bestätigt als Trend-Produkt | SourcingGround, 23. Nov 2026  |
 
-**Hinweis:** Alle Angaben stammen aus den jeweils verlinkten Quellen, die im November 2026 veröffentlicht bzw. aktualisiert wurden (innerhalb der letzten 14 Tage zum Suchzeitpunkt). Es wurden keine Marken- oder Lebensmittel-Bezeichnungen verwendet.
+**Hinweis:** Die Angaben beziehen sich ausschließlich auf unbranded Produktkategorien (keine Marken- oder Lebensmittelnamen) und stammen aus Quellen, die zwischen 11 November 2026 und 25 November 2026 veröffentlicht wurden (innerhalb der letzten 14 Tage). Wenn eine Quelle keine weitere Information lieferte, wurde sie nicht ergänzt.
 
 ## Quellen
 
-- https://www.nolyn.ai/case-studies/trending-dropshipping-products
+- https://sourcingground.com/trending/2026-w48
 - https://cruva.com/blog/viral-tiktok-shop-products
+- https://www.nolyn.ai
 - https://shopinbos.com
-- https://sourcingground.com
-- https://www.sellthetrend.com
+- https://dodropshipping.com
 - https://tokconnect.com
+- https://www.sellthetrend.com
 - https://ugc.live
-- https://www.fastmoss.com
