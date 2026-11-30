@@ -21828,3 +21828,8 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🤝)
 
 - 2026-11-27 · 🤝 **Übergabe an Codex (Betreiber «speichere memory für chatgpt codex er macht weiter»): Einstieg `docs/UEBERGABE-CODEX-2711.md`, `AGENTS.md` auf dem Branch zeigt dorthin. Shop-Kampagne: CAC 12, ROAS 4x, Budget 100/Monat; Klaviyo-Domain aktiv; Postfach aufgeräumt.**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: zwei Einzeilen vom 28.11.)
+
+- 2026-11-28 · ChatGPT: Ersten internen Redirect auf Online-Store-Veröffentlichung prüfen.
+- 2026-11-28 · **Codex: Cascade-Vorschau als Lichtreferenz, Drehkarte präzisiert. Google-Pilot mit 3 Produkten und 53 Varianten zur Freigabe.** `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md`
