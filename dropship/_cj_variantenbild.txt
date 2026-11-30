@@ -9820,3 +9820,26 @@ gid://shopify/Product/15497429844353	zugeordnet	18	Nahtloser Yoga- und Fitnessan
 gid://shopify/Product/15497429877121	zugeordnet	18	Atmungsaktive Ice Silk Canvas Herrenschuhe
 gid://shopify/Product/15497429942657	zugeordnet	32	Outdoor- & Aqua-Schuhe für Damen und Herren
 gid://shopify/Product/15497430040961	zugeordnet	36	Plateau-Sneakers mit Keilabsatz
+gid://shopify/Product/15486082449793	zugeordnet	30	Blazer mit Embroidery
+gid://shopify/Product/15486082482561	zugeordnet	8	Kapuzen-Waffel-Pullover
+gid://shopify/Product/15486082580865	zugeordnet	40	Casual Sweater · Damen
+gid://shopify/Product/15486082711937	zugeordnet	20	V-Ausschnitt Pullover mit Fellbesatz
+gid://shopify/Product/15486252745089	zugeordnet	39	Leuchtende Kinder-Sneaker
+gid://shopify/Product/15486297538945	zugeordnet	48	Damen-Schuhe aus Leder
+gid://shopify/Product/15486565187969	zugeordnet	15	Bohemian-Kleid mit V-Ausschnitt
+gid://shopify/Product/15486565646721	zugeordnet	10	Chiffon Maxi-Abendkleid mit One-Shoulder-Design
+gid://shopify/Product/15486565941633	zugeordnet	30	Cardigan-Shirt · Damen
+gid://shopify/Product/15486566269313	zugeordnet	33	Corduroy Freizeitbluse für Damen
+gid://shopify/Product/15486568366465	zugeordnet	28	Loose-Fit Daunen-Kapuzenweste für Herren
+gid://shopify/Product/15486568726913	zugeordnet	14	Herren Hoodie mit Stehkragen und Reissverschluss
+gid://shopify/Product/15486569382273	zugeordnet	15	Luftiges Kurzarm-Stricktop für Herren
+gid://shopify/Product/15487888425345	zugeordnet	24	Geschlossene Sandalen
+gid://shopify/Product/15487889604993	zugeordnet	40	Dicksohlige Sandalen
+gid://shopify/Product/15487892423041	zugeordnet	63	Keilabsatz-Sandalen mit Riemchen
+gid://shopify/Product/15487893373313	bild-urls-tot
+gid://shopify/Product/15487894716801	zugeordnet	27	Elegante Pumps mit Schleife und flachem Absatz
+gid://shopify/Product/15487896846721	zugeordnet	72	Damen Outdoor Sandalen mit Schleife
+gid://shopify/Product/15488389742977	zugeordnet	12	Figurformendes Kleid
+gid://shopify/Product/15488391381377	zugeordnet	6	Elegantes Unterkleid
+gid://shopify/Product/15488619741569	zugeordnet	7	Leder-Slipper · Herren
+gid://shopify/Product/15488620364161	zugeordnet	44	Leichte Slip-on Loafers für Herren
