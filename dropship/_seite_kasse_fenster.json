@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-29T15:15Z",
+ "stand": "2026-11-30T05:13Z",
  "zeilen": [
   {
    "datei": "templates/cart.json",
@@ -65,7 +65,7 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "mit",
-   "seite": "02.12.–09.12.",
+   "seite": "03.12.–10.12.",
    "rechnung": "Kalendertage 3–10",
    "kasse": "14.12.–28.12.",
    "profil": "General profile",
@@ -75,7 +75,7 @@
    "datei": "templates/cart.json",
    "tier": "EU-Lager",
    "zeichen": "ohne",
-   "seite": "02.12.–09.12.",
+   "seite": "03.12.–10.12.",
    "rechnung": "Kalendertage 3–10",
    "kasse": "14.12.–28.12.",
    "profil": "General profile",
@@ -140,32 +140,11 @@
    "kasse": "14.12.–28.12.",
    "profil": "General profile",
    "gleich": true
-  },
-  {
-   "datei": "templates/product.json",
-   "tier": "EU-Lager",
-   "zeichen": "mit",
-   "seite": "02.12.–09.12.",
-   "rechnung": "Kalendertage 3–10",
-   "kasse": "14.12.–28.12.",
-   "profil": "General profile",
-   "gleich": false
-  },
-  {
-   "datei": "templates/product.json",
-   "tier": "EU-Lager",
-   "zeichen": "ohne",
-   "seite": "02.12.–09.12.",
-   "rechnung": "Kalendertage 3–10",
-   "kasse": "14.12.–28.12.",
-   "profil": "General profile",
-   "gleich": false
   }
  ],
  "befunde": [
-  "EU-Lager mit Zeichen: Korb 02.12.–09.12. · Kasse 14.12.–28.12.",
-  "EU-Lager ohne Zeichen: Korb 02.12.–09.12. · Kasse 14.12.–28.12.",
-  "EU-Lager mit Zeichen: Seite 02.12.–09.12. · Kasse 14.12.–28.12.",
-  "EU-Lager ohne Zeichen: Seite 02.12.–09.12. · Kasse 14.12.–28.12."
+  "templates/product.json/EU-Lager: Zweig nicht gefunden",
+  "EU-Lager mit Zeichen: Korb 03.12.–10.12. · Kasse 14.12.–28.12.",
+  "EU-Lager ohne Zeichen: Korb 03.12.–10.12. · Kasse 14.12.–28.12."
  ]
 }
