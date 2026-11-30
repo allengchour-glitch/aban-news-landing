@@ -1,0 +1,37 @@
+{
+ "SH2609221642351280900": {
+  "fertig": true,
+  "grund": "Product Returned",
+  "nr": "1017",
+  "refund": 25.54,
+  "status": "600"
+ },
+ "SH2610301526061308500": {
+  "fertig": false,
+  "grund": "Incorrect Product",
+  "nr": "LX1021",
+  "refund": null,
+  "status": "100"
+ },
+ "SH2611241026044482600": {
+  "fertig": true,
+  "grund": "Purchase out of stock",
+  "nr": "LX1042",
+  "refund": 9.67,
+  "status": "600"
+ },
+ "SH2611300332224514400": {
+  "fertig": true,
+  "grund": "Purchase out of stock",
+  "nr": "LX1046",
+  "refund": 35.54,
+  "status": "600"
+ },
+ "SH2611300542121286200": {
+  "fertig": false,
+  "grund": "Unfulfilled Order Cancellation",
+  "nr": "LX1047",
+  "refund": null,
+  "status": "100"
+ }
+}

@@ -72,8 +72,9 @@ VORRANG_SKRIPTE = ("cj_kosten_backfill", "cj_video_backfill", "auswahl_fehlt_mes
 # 30.11.2026: eu_lager_de_messen (einmalige Lesemessung CJ-Bestand DE + Fracht DE→CH für 25 Artikel, ~75 Aufrufe; Kundenschutz wegen Lieferversprechen).
 # 30.11.2026: paket_waechter (Sendungen NACH dem Versand: Stillstand/Frist, höchstens 12 Abfragen je 12 h, nur lesen) ist Kundenschutz wie
 # versand_stillstand — gemessen: hinter dem Kosten-Nachtrag (Vorrang) und der Global-Bremse kam er nie an die Reihe (Lauf hing 10 min im Warten).
+# 30.11.2026: cj_dispute_wache (liest die Dispute-Liste, ein Aufruf je Lauf, nur lesen) ist Kundenschutz — sonst hängt sie hinter dem Vorrang.
 IMMER_FREI = ("cj_fulfill", "cj_order", "cj_zahlung", "versand_stillstand", "paket_waechter", "eu_lager_de", "bestell", "cj_takt", "cj_ausgelistet", "cj_ersatz",
-              "besuchte_seiten", "mobilfunk_netz")
+              "besuchte_seiten", "mobilfunk_netz", "cj_dispute")
 VORRANG_MAX_S = float(os.environ.get("VORRANG_MAX_S", "5400"))
 
 

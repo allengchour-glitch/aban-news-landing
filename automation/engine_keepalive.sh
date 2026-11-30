@@ -703,6 +703,8 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
   fi
   timeout 30 python3 "$REPO_AUTO/paket_waechter.py" 2>/dev/null || echo "PAKET: unklar (Wache abgebrochen)"
 }
+# 30.11.: CJ-Disputes nachverfolgen (Betreiber «ja mach du automation») — liest getDisputeList, 1 CJ-Aufruf je Lauf, schweigt ohne Befund; schreibt nur dropship/_cj_dispute_stand.json
+[ -f "$REPO_AUTO/cj_dispute_wache.py" ] && { timeout 120 python3 "$REPO_AUTO/cj_dispute_wache.py" 2>/dev/null || echo "CJ-DISPUTE: unklar (Wache abgebrochen)"; }
 [ -f "$REPO_AUTO/chatgpt_briefkasten_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/chatgpt_briefkasten_wache.py" 2>/dev/null || echo "CHATGPT-BRIEFKASTEN: unklar (Wache abgebrochen)"; }
 # 19.10.2026 (Betreiber «openai github haben jetzt mit chat gpt arbeiten leider ohne api»): ChatGPT/Codex liefert über Entwurfs-PRs (Branches codex/*) unter dem Konto des
 # Betreibers. git ls-remote (kein Token, keine API) gegen das Ledger dropship/_codex_gesehen.tsv; ⚠️ = neuer/geänderter Stand, den die Sitzung als DATEN lesen und beurteilen muss.
