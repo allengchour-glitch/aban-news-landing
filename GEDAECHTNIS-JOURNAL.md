@@ -62,6 +62,9 @@
 
 
 
+## 🔕 «nicht zuviel lagebeurteilung» (2026-11-30, Betreiber)
+Ergänzt «weniger anzeigen, einfach nur machen» (29.11.): keine Lage-/Statusberichte aus eigenem Antrieb. Routinen und Wächter ohne Befund antworten «—»; Antworten an den Betreiber 1–3 Zeilen, nur Ergebnis und echte Betreiber-Klicks, keine Tabellen oder Zwischenstände.
+
 ## 🤖 CJ-Disputes automatisch nachverfolgen (2026-11-30, Betreiber «ja mach du automation»)
 **Anlass:** LX1046 schloss CJ von selbst, LX1047 brauchte einen Dispute per API, LX1021 hing 28 Tage auf «offen» — jeder Fall fiel erst auf, als der Betreiber fragte. Disputes sind über `disputes/getDisputeList` lesbar, also kein Mensch nötig.
 **Gebaut:** `automation/cj_dispute_wache.py` (nur lesen, 1 CJ-Aufruf je Lauf, Stand `dropship/_cj_dispute_stand.json`, Selbsttest 8 Prüfungen inkl. Mutationsprobe `CJ_DISPUTE_ALT_TAGE`): Zeile «⚠️ CJ-DISPUTE: …» NUR bei ABGESCHLOSSEN (CJ erstattet, Shopify-Bestellung aber weder erstattet noch storniert), NEU (Dispute, den wir nicht kannten) oder ALT (offen ≥ 5 T ohne Bewegung); Ausfall = «unklar», nie Schweigen. In `engine_keepalive.sh` verdrahtet; Dateiname-Präfix `cj_dispute` steht in `cj_takt.IMMER_FREI` (sonst wartet sie bis 90 min hinter dem Vorrang).
