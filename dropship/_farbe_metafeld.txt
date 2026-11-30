@@ -553,3 +553,4 @@ gid://shopify/Product/15500543164801	Schwarz
 gid://shopify/Product/16744385249671	Schwarz
 gid://shopify/Product/16745044705671	Schwarz
 gid://shopify/Product/16747026514311	Transparent
+gid://shopify/Product/16749004947847	Schwarz

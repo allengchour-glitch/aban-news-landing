@@ -23,7 +23,8 @@ while true; do
   fi
 
   echo "=== $(date -u +%H:%M) Bestellungen anlegen"
-  timeout 900 python3 automation/cj_order_engine.py 2>&1 | tail -20
+  # 30.11.2026: Der Hetzner-Server legt seit 24.10. nichts mehr an → die Cloud wartet nur noch 10 statt 45 Minuten (Betreiber «bei bestellung sofort»); der zweite Blick vor createOrderV2 bleibt.
+  CLOUD_WARTE_MIN="${CLOUD_WARTE_MIN:-10}" timeout 900 python3 automation/cj_order_engine.py 2>&1 | tail -20
   echo "=== $(date -u +%H:%M) bezahlen/fulfillen"
   timeout 900 python3 automation/cj_fulfill_engine.py 2>&1 | tail -20
 
