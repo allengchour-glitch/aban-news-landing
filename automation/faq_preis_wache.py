@@ -49,7 +49,8 @@ from datetime import datetime, timezone
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 QUELLEN = [os.path.join(REPO, "dropship", "chatgpt-antworten-2511", "vorher.json"),
-           os.path.join(REPO, "dropship", "chatgpt-antworten-2511", "vorher-runde2.json")]
+           os.path.join(REPO, "dropship", "chatgpt-antworten-2511", "vorher-runde2.json"),
+           os.path.join(REPO, "dropship", "chatgpt-antworten-3011", "vorher.json")]
 STAND = os.path.join(REPO, "dropship", "_faq_preis_stand.json")
 ONLINESHOP = "gid://shopify/Publication/301970915713"
 TOLERANZ_PROZENT = 10
