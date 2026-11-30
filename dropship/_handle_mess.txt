@@ -271,3 +271,4 @@ gid://shopify/Product/16732648309127	schuhpolitur-set-mit-burste-und-lederpflege
 gid://shopify/Product/15453895786881	winddichte-slim-fit-lederhose-herren-618400	winddichte-slim-fit-kunstlederhose-herren-618400	301
 gid://shopify/Product/16739508879751	genuine-leder-portemonnaie-weinrot-622300	genuine-kunstleder-portemonnaie-weinrot-622300	301
 gid://shopify/Product/15448960434561	15er-set-reise-schmuckkastchen-aus-pu-leder-461889	reise-schmuckkastchen-mit-reissverschluss-im-15er-set-461889	301
+gid://shopify/Product/16745074327943	leder-crossbody-umhangetasche-fur-herren-926784	kunstleder-crossbody-umhangetasche-fur-herren-926784	301
