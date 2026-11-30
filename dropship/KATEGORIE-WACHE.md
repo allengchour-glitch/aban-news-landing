@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-30T06:12Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-30T07:20Z
 
-Aktive gescannt: 38 · ohne Kategorie: 38 · heute gesetzt: 36 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
+Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- sommer-sandalen-mit-plattform-1f7b21 · Damenschuhe → Apparel & Accessories > Shoes
-- baby-jackett-fruhling-herbst-ffb40b · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
-- brusttasche-fur-lauftraining-1000d-nylon-schwa-c42449 · Sport & Outdoor → Sporting Goods
-- herbst-strickpullover-fur-baby-23191e · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
-- transparente-pvc-sandaletten-mit-strass-quadra-622500 · Damenschuhe → Apparel & Accessories > Shoes
+- baby-strampler-cartoon-dinosaur-mit-kurzarmeln-904960 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- sporttasche-fur-fitness-und-basketball-13907b · Sport & Outdoor → Sporting Goods
+- sommer-sandalen-mit-mittelhohem-absatz-062336 · Damenschuhe → Apparel & Accessories > Shoes
+- baby-jungen-shirt-shorts-set-sommer-276160 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- gurtel-mit-elastischem-handybeutel-fur-outdoor-083cc6 · Sport & Outdoor → Sporting Goods
 
