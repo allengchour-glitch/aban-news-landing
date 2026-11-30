@@ -1,6 +1,6 @@
 # SEO-Autopilot — Wirkung
 
-Stand 2026-11-30 12:48 UTC · Quelle ShopifyQL (human, 90 T)
+Stand 2026-11-30 15:02 UTC · Quelle ShopifyQL (human, 90 T)
 
 | Datum | Artikel | Phrase | Sitzungen | Warenkörbe | Urteil |
 |---|---|---|---|---|---|
@@ -28,3 +28,4 @@ Stand 2026-11-30 12:48 UTC · Quelle ShopifyQL (human, 90 T)
 | 2026-11-24 | [luftreiniger-test-worauf-du-beim-kauf-achten-solltest](https://luxestyle.ch/blogs/ratgeber/luftreiniger-test-worauf-du-beim-kauf-achten-solltest) | luftreiniger test | 0 | 0 | zu jung (7 T) |
 | 2026-11-25 | [jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps](https://luxestyle.ch/blogs/ratgeber/jumpsuits-fuer-hochzeitsgaeste-elegante-auswahl-tipps) | jumpsuits für hochzeitsgäste | 0 | 0 | zu jung (6 T) |
 | 2026-11-26 | [weihnachtsmann-bart-kaufen-ratgeber](https://luxestyle.ch/blogs/ratgeber/weihnachtsmann-bart-kaufen-ratgeber) | weihnachtsmann bart kaufen | 0 | 0 | zu jung (5 T) |
+| 2026-11-30 | [klemmbausteine-weihnachten-ratgeber](https://luxestyle.ch/blogs/ratgeber/klemmbausteine-weihnachten-ratgeber) | klemmbausteine weihnachten | 0 | 0 | zu jung (1 T) |
