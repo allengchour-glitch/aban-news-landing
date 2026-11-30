@@ -62,6 +62,16 @@
 
 
 
+## 📈 «hole mehr kunden» — Messung 30.11.2026 (Workflow abgelehnt, selbst gemessen)
+**Workflow `kunden-hebel-3011` (5 Blickwinkel + Skeptiker, nur lesend) lehnte der Berechtigungsfilter ab; nicht umgangen** (Sparmodus 22.10. gilt, nur der Betreiber hebt ihn auf). Stattdessen direkt gemessen (Skripte im Scratchpad, ShopifyQL `session_country='Switzerland'`, `human`):
+- **Trichter CH 30 T:** 1'122 Sitzungen, 70 Warenkörbe (6,2 %), 35 Kasse, 11 Käufe (0,98 %); 7 T: 299/19/10/2. Quellen: direct 904 (8 Käufe), search 198 (3), social 17 (0). Sitzungen/Tag 21–64, Mittel ~33.
+- **Bestellungen 31.10.–30.11.:** 19; Wochen 5·2·3·5, heute schon 2. 6 über die Shop-App (Quelle 3890849). Alle Kunden `numberOfOrders` = 1.
+- **Versandkosten:** 13 von 18 bezahlten Bestellungen zahlten CHF 7 Versand bei Warenwert CHF 15.90–28.90 (Aufschlag 25–44 %); 46 verlassene Kassen mit E-Mail in 6 Wochen (viele Warenwert < 30, drei Mal Socken-Adventskalender CHF 54.90). Versandpolitik bleibt Betreiber-Entscheid; Flow «Abandoned Checkout · 1 Std» (XEGbTB) ist live, Abbruch-Mail ohne Wegwerf-Adressen geplant 01.12.
+- **GSC 28 T** (`dropship/_gsc_seiten.json`): 100 Klicks, 19'184 Einblendungen, 3'225 Seiten, fast nur Produktseiten; **39 Klicks = Rizinusöl-Wickel (Position 8,4)**; Kollektionen erscheinen gar nicht. Kein Eintrag mit Position 4–15, ≥ 60 Einblendungen und Klickrate < 3 % → keine schnellen SEO-Gewinne, nur Langschwanz.
+- **Klaviyo live:** Post-Purchase, Warenkorb-Erinnerung 4 h, Welcome, Abandoned Checkout 1 h; Win-Back und Birthday sind Entwürfe (Win-Back-Änderungen nicht freigegeben).
+- **Werbung:** Adspirer «connect_incomplete» (Betreiber muss in claude.ai → Connectors fertig verbinden), TikTok-Konto `Luxestyle_adv` CONTRACT_PENDING, Guthaben 0.
+- **Fazit:** Organisch ist bei ~33 Besuchern/Tag ausgereizt; der beste Kanal ist die Shop-App (CHF ~6 je Bestellung), sein Hebel liegt in Betreiber-Klicks (Store-Kategorien, Logo/Hintergrund, «Ineligible products», Ziel-ROAS 3×). Alles steht in der Erinnerung 01.12. 07:30 (`trig_012cn2pEyE9gqTPGnNibQc6b`). Offen, nicht entschieden: ~10 Adventskalender (CJ-Direktversand, 10–20 WT) noch ACTIVE — der Weihnachts-Lieferhinweis steht, ein Entzug wäre Betreiber-Entscheid.
+
 ## ⚡ «mache alles autonom wo du kannst» — Bestell-Latenz und Zahl-Push (2026-11-30)
 **Gemessen:** Bestellungen anlegen läuft schon unbeaufsichtigt (`cj_fulfill_runner.sh`, Schleife alle 5 Min, gestartet von `fixer_keepalive.sh`); die Cloud wartete aber `CLOUD_WARTE_MIN` = 45 Min auf den Hetzner-Server, der seit 24.10. nichts mehr anlegt. **Geändert:** Vorgabe im Runner 10 Min (per Umgebung überschreibbar; der zweite Blick auf die CJ-Liste vor `createOrderV2` bleibt, `cj_order_engine.py --selbsttest` OK, `bash -n` OK). Der laufende Runner behält die alte Zeile bis zum nächsten Neustart (sed ersetzt die Datei, nicht den Inode).
 **Bleibt Handarbeit (Absicht):** Die CJ-Zahlung ist ein Betreiber-Klick (CJ → Bestellungen → LX… → Pay), nie per API. **Lücke:** `betreiber_push.py` sendet über ntfy.sh, aber es gibt kein Thema (`NTFY_TOPIC` leer, kein `/tmp/ntfy_topic`) → kein Handy-Push, nur Log/Ampel. Betreiber-Schritt (2 Min): ntfy-App, geheimes Thema abonnieren, Thema der Sitzung nennen; das Thema gehört NICHT ins Repo. Erinnerung 01.12. 07:30 Zürich (`trig_012cn2pEyE9gqTPGnNibQc6b`) listet es mit UID, Server-Bot, Werbegeld. Stündliche Keepalive-Routine bleibt ausgeschaltet (Betreiber 26.10.), Server-Bot «luxe-agent» steht seit 27 Tagen (nur der Betreiber am Server).
@@ -21804,3 +21814,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 📨)
 
 - 2026-11-26 · 📨 **Neue Kunden-Wege: Newsletter-Fenster zählt die Sitzung (ab 2. Seite, nie Produktseite), Klaviyo-Flow T9aiM7 Warenkorb-Erinnerung (nur Abonnenten, ohne Rabatt). Betreiber-Klicks in `dropship/KUNDEN-WEGE-2611.md`. Rücklesen nach themeFilesUpsert kann kurz alt sein → wiederholen. iPhone-Kasse in ChatGPT geht. Microsoft/Trustpilot/Klarna NICHT selbst machbar (Login/AGB/Captcha); Microsoft nur EIN Review pro Store; Klarna = Bezahlung pro Klick → abgeraten. CJ-Zahl-API-Aufrufe sperrt das Sicherheitssystem (auch mit Betreiber-Ja, nicht umgehen); CJ-Guthaben per Payoneer ab jedem Betrag (USD 2000 nur bei Überweisung).**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 🛍️)
+
+- 2026-11-26 · 🛍️ **Shop-App = Kanal 2 (Kampagne ROAS 5.5, Reichweite hängt an 96-h-Versand, nicht Budget). Gesperrt: Ledermesser-Set, Medizin, Rohrreiniger, Augencreme mit Paula's-Choice-Foto (#1047 Betreiber A/B). cj_takt: Grind 1 Aufruf/6 s trotz Vorrang. Neue Node-Bibliothek ⇒ laufende Prozesse neu starten. Groq-Limit = 200k Tokens/Tag je Modell UND Organisation (Schlüssel 1/2/4/5 = eine Org) → qwen3.8-27b als 3. Modell; DeepSeek/Gemini ohne Guthaben.** `dropship/SHOP-APP-KAMPAGNE-2611.md`
