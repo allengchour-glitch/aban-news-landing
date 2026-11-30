@@ -4471,3 +4471,15 @@ gid://shopify/Product/16743627686279	taschen	Kameratasche für Digitalkamera
 gid://shopify/Product/16743988887943	taschen	Sporttasche mit Schuhfach
 gid://shopify/Product/16743990690183	taschen	Horizontale Oxford Schultertasche für Herren
 gid://shopify/Product/16744054325639	taschen	Schultertasche PU-Leder, 13" (29x8x22 cm)
+gid://shopify/Product/16744385249671	taschen	Sporttasche mit Laptopfach, schwarz
+gid://shopify/Product/16744969863559	taschen	Canvas-Umhängetasche mit mehreren Taschen
+gid://shopify/Product/16744973599111	taschen	Multifunktionale Crossbody- und Beintasche
+gid://shopify/Product/16745044705671	taschen	Grosse Reisetasche aus Oxford-Stoff, Schwarz
+gid://shopify/Product/16745049031047	taschen	Grosses Business-Umhängetasche aus PU-Leder
+gid://shopify/Product/16745058500999	taschen	Einseitige Schultertasche für Herren – Oxford-Stoff
+gid://shopify/Product/16745061450119	taschen	Reisestofftasche aus Pferdeleder
+gid://shopify/Product/16745067413895	taschen	Vintage Rindsleder-Schultertasche für Herren
+gid://shopify/Product/16745072460167	taschen	Echtleder Reise- und Sporttasche für Herren
+gid://shopify/Product/16745074327943	taschen	Kunstleder Crossbody Umhängetasche für Herren
+gid://shopify/Product/16745080324487	taschen	Oxford Stoff Schultertasche
+gid://shopify/Product/16745083109767	taschen	Grosses Sport- und Reisetasche aus Nylon 20-35 L
