@@ -4464,3 +4464,4 @@ gid://shopify/Product/16744990245255	Modell	1
 gid://shopify/Product/16744990310791	Grösse	1
 gid://shopify/Product/16745070494087	Farbe	1
 gid://shopify/Product/16745143894407	Farbe	2
+gid://shopify/Product/16745168011655	Farbe	5

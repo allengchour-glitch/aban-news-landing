@@ -23327,3 +23327,8 @@ gid://shopify/Product/16744990310791	Grösse	gid://shopify/ProductOptionValue/59
 gid://shopify/Product/16745070494087	Farbe	gid://shopify/ProductOptionValue/59989785608583	Apricot / Weiss	Aprikose / Weiss	2026-11-30T15:34Z
 gid://shopify/Product/16745143894407	Farbe	gid://shopify/ProductOptionValue/59976452047239	Leopard-18 to 24	Leopard-18/24	2026-11-30T15:34Z
 gid://shopify/Product/16745143894407	Farbe	gid://shopify/ProductOptionValue/59976452440455	Leopard-13 to 18	Leopard-13/18	2026-11-30T15:34Z
+gid://shopify/Product/16745168011655	Farbe	gid://shopify/ProductOptionValue/59976656388487	White-3M	Weiss-3M	2026-11-30T15:34Z
+gid://shopify/Product/16745168011655	Farbe	gid://shopify/ProductOptionValue/59976656421255	White-6M	Weiss-6M	2026-11-30T15:34Z
+gid://shopify/Product/16745168011655	Farbe	gid://shopify/ProductOptionValue/59976656486791	Pink-12m	Pink-12 m	2026-11-30T15:34Z
+gid://shopify/Product/16745168011655	Farbe	gid://shopify/ProductOptionValue/59976656585095	White-9M	Weiss-9M	2026-11-30T15:34Z
+gid://shopify/Product/16745168011655	Farbe	gid://shopify/ProductOptionValue/59976656617863	White-12m	Weiss-12 m	2026-11-30T15:34Z
