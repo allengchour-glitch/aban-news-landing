@@ -19228,3 +19228,5 @@ gid://shopify/Product/16747025432967	134->0	Transparente PVC-Sandaletten mit Str
 gid://shopify/Product/16747025465735	62->0	Verstellbare Schaumstoffrolle für Muskelentspannung
 gid://shopify/Product/16747028971911	142->0	Klett Sandalen für Damen
 gid://shopify/Product/16747041128839	36->0	Winter-Set für Kinder, 3-Teilig, warm
+gid://shopify/Product/16747044897159	27->0	Sommer-Sandalen mit Plattform und runden Zehen
+gid://shopify/Product/16747046633863	21->0	Hohe Sandalen mit Fischzunge und Reissverschluss

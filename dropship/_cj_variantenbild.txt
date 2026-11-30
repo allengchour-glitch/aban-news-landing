@@ -9843,3 +9843,4 @@ gid://shopify/Product/15488389742977	zugeordnet	12	Figurformendes Kleid
 gid://shopify/Product/15488391381377	zugeordnet	6	Elegantes Unterkleid
 gid://shopify/Product/15488619741569	zugeordnet	7	Leder-Slipper · Herren
 gid://shopify/Product/15488620364161	zugeordnet	44	Leichte Slip-on Loafers für Herren
+gid://shopify/Product/15488622297473	zugeordnet	21	Business-Casual Slipper aus Vollnarbenleder
