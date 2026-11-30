@@ -218,3 +218,10 @@ gid://shopify/Product/16638445453703	2026-11-28	Sport, Fitness & Outdoor
 gid://shopify/Product/16744852652423	2026-11-29	Herren-Mode
 gid://shopify/Product/16744848523655	2026-11-29	Wohnen & Dekoration
 gid://shopify/Product/16745061056903	2026-11-29	Spielzeug & Plüsch
+gid://shopify/Product/16747046633863	2026-11-30	Damen-Mode
+gid://shopify/Product/16745447850375	2026-11-30	Herren-Mode
+gid://shopify/Product/16747064787335	2026-11-30	Schuhe
+gid://shopify/Product/16741854740871	2026-11-30	Beauty & Pflege
+gid://shopify/Product/16744852816263	2026-11-30	Wohnen & Dekoration
+gid://shopify/Product/16745068200327	2026-11-30	Haustierwelt
+gid://shopify/Product/16745240854919	2026-11-30	Kinder & Baby

@@ -1,12 +1,4 @@
 {
- "LX1023": {
-  "status": "CLOSED",
-  "tracking": "EQKPT8613048701YQ"
- },
- "LX1025": {
-  "status": "CLOSED",
-  "tracking": "EQKPT8613073836YQ"
- },
  "LX1026": {
   "status": "CLOSED",
   "tracking": "EQKPT8613073835YQ"
@@ -90,6 +82,14 @@
  "LX1049": {
   "status": "SHIPPED",
   "tracking": "EQKPT8613539527YQ"
+ },
+ "LX1050": {
+  "status": "UNSHIPPED",
+  "tracking": ""
+ },
+ "LX1051": {
+  "status": "UNPAID",
+  "tracking": ""
  },
  "#1024": {
   "status": "MANUELL_MISTER_DTF_BESTELLT",
