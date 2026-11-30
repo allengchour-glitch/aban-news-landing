@@ -62,6 +62,9 @@
 
 
 
+## 🎄 PC-Auftrag «1 2 ja» (2026-11-30): PR #3289 gemergt + Weihnachtshinweis für alle Direktversand-Ware
+Die PC-Sitzung zitierte «1 2 ja» des Betreibers — nicht prüfbar, darum hier per AskUserQuestion bestätigt lassen («1 PR #3289 mergen, 2 Weihnachtshinweis jetzt»). **1:** PR #3289 (Draft → bereit → Squash-Merge, `expectedHeadSha` gesetzt, 3 Dateien) nach main; geprüft: `_bewertungen_stopp.txt` + Stopp in `cj_reviews_import.mjs` + sparse-checkout in `cj-reviews.yml` stehen auf origin/main (5cc6c48). **2:** Der Hinweis «Lieferung vor Weihnachten (Do, 24. Dez.) nicht garantiert» war seit 26.11. (`ab`) schon live, aber an Tags `weihnachten`/`geschenkwelt-*` gebunden (Kipptag 09.12. ändert nur den Wortlaut zu «Kommt erst nach … an»); ein normales CJ-Kleid mit Lieferfenster 14.–28.12. zeigte nichts. Neu (`dropship/anlass-weihnachten-3011/patch_theme.py`, Marke `LX-WEIHNACHT-3011`, Live-Theme, 3 Produktvorlagen, Rücklesen ok): ohne Tag-Treffer zeigt Ware OHNE fortura/ch-lager/blitzversand den Metafeld-Eintrag «geschenkwelt-alle» im selben Zeitfenster; profil-ch-lager/EU/Druck/Geschenkkarte bleiben ausgeschlossen (äussere Klammer). Gemessen live (Firecrawl, `maxAge 0`): Kleid zeigt den Hinweis, Schweizer-Lager-Kostüm («2.–3. Dez.») nicht. Nach dem 24.12. verschwindet er von selbst (Zeitfenster), Rückbau Metafeld bleibt bei `anlass_lieferzeit_wache.py`; Rücknahme `zurueck.py` (SCHARF=1, nur bei unveränderter Live-Datei). **Nicht freigegeben und nicht angefasst:** Win-Back-Mail/BACK15, OpenSEO-Guthaben.
+
 ## 🔎 «kunden suchen» — Messung 30.11.2026
 CH ~46 Sitzungen/Tag (1377/30 T), Trichter 72 Warenkorb → 38 Kasse → 11 Käufe (0,8 %). Käufe seit 15.10. (23): ChatGPT 8, Google 6, Rest direkt/App; **Rizinusöl-Wickel = 5 Bestellungen, einziges Produkt mit Google-Rang (Pos. 2–10, SEO-Titel/Meta/Kollektion/Blog schon da)**. GSC: ausser Rizinus Pos. 40–100, Social 11 Sitzungen/14 T. Organisch ist ausgereizt → mehr Kunden = Traffic = Werbegeld (Betreiber-Klick: Adspirer/Google-Ads-Konto 7198263241 verbinden ODER TikTok-Konto «Luxestyle_adv» bezahlen; ein Adspirer-Werkzeug ist in der Sitzung nicht vorhanden).
 
@@ -21771,3 +21774,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 24.11. 💶)
 
 - 2026-11-24 · 💶 **Betreiber zum Preisvergleich: «ja ist halt so wen teuer ist, aber versand muss ja einberechnen» → teurer als der CH-Markt ist OK (Versand/Gratisversand steckt im Preis); KEINE Preissenkung und kein Entfernen von der Startseite aus `PREISVERGLEICH.md` ableiten — Bericht bleibt Info.**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 🐱)
+
+- 2026-11-26 · 🐱 **ChatGPT-Antwortseiten Runde 2: FAQ für kratzbaeume + licht-nachtlicht-projektor, Weihnachtsfrist «Mitte November» raus, Futterautomat-Text (Stecker/App offen benannt), Wächter `faq_preis_wache.py` wöchentlich (14 Blöcke, 0 Abweichungen). Shop Campaigns: ROAS 4x, CHF 8 CAC, Budget CHF 100 — nachmessen 10.12.**
