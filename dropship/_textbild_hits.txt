@@ -19217,3 +19217,4 @@ gid://shopify/Product/16746588307847	167->3	Kinderbekleidungs-Set aus Baumwolle,
 gid://shopify/Product/16746592993671	8->0	Baby Strampler einfarbig aus Baumwolle
 gid://shopify/Product/16746593616263	14->0	Baer Cotton Two-Piece Set
 gid://shopify/Product/16747016290695	82->0	Jungen langärmliger Gentleman-Romper
+gid://shopify/Product/16747018912135	25->0	Lässige Sommer-Sandalen mit Fischm

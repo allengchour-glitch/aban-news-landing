@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-29T23:26Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-30T05:12Z
 
-Aktive gescannt: 6 · ohne Kategorie: 6 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 1 · Fehler: 0
+Aktive gescannt: 30 · ohne Kategorie: 30 · heute gesetzt: 28 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -8,12 +8,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
 - Büro & Home Office: 1
+- Baby & Kinder: 1
 
 ## Beispiele (heute gesetzt)
 
-- kurzarm-set-mit-shorts-aus-leinen-fur-den-somm-625984 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- weihnachtspullover-mit-knochenstreifen-fur-hun-325760 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- lassiges-3d-print-shirt-fur-herren-605400 · Herrenmode → Apparel & Accessories > Clothing
-- roter-wollpullover-fur-hund-und-katze-213952 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- leinenhemd-mit-asymmetrischem-schnitt-629400 · Herrenmode → Apparel & Accessories > Clothing
+- baby-schlafsack-0-6-monate-9c00fc · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Sleepwear
+- kleiner-cartoon-hoodie-fur-babys-1-3-jahre-24951e · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
+- baby-strampler-herbst-winter-mit-samt-bar-hose-787712 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- kinder-set-bluse-rock-lila-90-130-cm-942976 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- halloween-overall-fur-babys-618872 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
 
