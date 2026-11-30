@@ -62,6 +62,12 @@
 
 
 
+## 🤖 CJ-Disputes automatisch nachverfolgen (2026-11-30, Betreiber «ja mach du automation»)
+**Anlass:** LX1046 schloss CJ von selbst, LX1047 brauchte einen Dispute per API, LX1021 hing 28 Tage auf «offen» — jeder Fall fiel erst auf, als der Betreiber fragte. Disputes sind über `disputes/getDisputeList` lesbar, also kein Mensch nötig.
+**Gebaut:** `automation/cj_dispute_wache.py` (nur lesen, 1 CJ-Aufruf je Lauf, Stand `dropship/_cj_dispute_stand.json`, Selbsttest 8 Prüfungen inkl. Mutationsprobe `CJ_DISPUTE_ALT_TAGE`): Zeile «⚠️ CJ-DISPUTE: …» NUR bei ABGESCHLOSSEN (CJ erstattet, Shopify-Bestellung aber weder erstattet noch storniert), NEU (Dispute, den wir nicht kannten) oder ALT (offen ≥ 5 T ohne Bewegung); Ausfall = «unklar», nie Schweigen. In `engine_keepalive.sh` verdrahtet; Dateiname-Präfix `cj_dispute` steht in `cj_takt.IMMER_FREI` (sonst wartet sie bis 90 min hinter dem Vorrang).
+**Routine:** Die 3-h-Routine «CJ-Zahlungswache» (`trig_018pcfjd…`) hat jetzt Schritt 4: Wache laufen lassen, bei Befund handeln (Erstattung nur im von CJ erstatteten Rahmen, Kundenmail, CJ-Nachfrage höchstens alle 5 T), Gmail `from:cjdropshipping.com newer_than:1d` lesen und Rückfragen selbst beantworten; ohne Befund «—». Grundlauf 30.11.: LX1021 ALT (28 T, Kundin schon erstattet, CJ-Erstattung steht aus), LX1047 offen, LX1042/LX1046 von CJ erstattet.
+**Fallen:** (a) Inline-`python -`-Aufrufe tragen Basename «-» und warten hinter dem Vorrang → CJ-Skripte immer als Datei mit Präfix aus `IMMER_FREI`. (b) Shopify-Zahlstatus `PARTIALLY_REFUNDED` bei Shopify Payments ist normal, bis die Rückerstattung abgewickelt ist.
+
 ## 📨 CJ-Tickets und Disputes per API (2026-11-30)
 Siehe `dropship/cj-ticket-3011/STAND-3011.md` (Fälle LX1046/LX1047/LX1021/#1040, API-Pfade, Fallen). Wichtig: Der Betreiber hat die CJ-Dispute-Eröffnung ausdrücklich an mich delegiert («fix du und mache du», «mach du alles»); CJ-Zahl-Aufrufe bleiben tabu (Sicherheitssystem), Dispute/Lesen sind erlaubt. Kundenerstattung bei Shop-Cash-Anteil: `suggestedRefund` liefert beide Transaktionen (shop_cash sofort, shopify_payments «pending»), `totalRefunded` zeigt bis zur Abwicklung nur den Shop-Cash-Anteil.
 
@@ -21751,3 +21757,11 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 25.11. 🤖)
 
 - 2026-11-25 · 🤖 **ChatGPT ist der stärkste Verkaufskanal: ~120–176 Sitzungen/Woche seit 26.10., 9 der letzten 25 Bestellungen mit erstem Besuch über chatgpt.com (Google 7). Messen über `customerJourneySummary.firstVisit` + ShopifyQL `utm_source`. ChatGPT verlinkt auch Kollektionsseiten → Taxonomie-Texte wirken. Umgesetzt: tote Landeseiten umgeleitet + Wächter `chatgpt_landeseiten_wache.py`, IndexNow-Vorrang, JSON-LD ohne &amp;, Kollektionstexte. Gratisversand-Wächter drehte 50→45 gegen Entscheid 22.10. (mit Black Week sogar 42.50) → `NACH_RABATT`, General ≥ 50.**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 25.11. ✅)
+
+- 2026-11-25 · ✅ **«Fertig beweisen» (aus Skill unlazy): vor mehrteiliger Arbeit Tore in `dropship/tore/<aufgabe>.md`, vor jeder Meldung `python3 tools/tore.py …` → «n erfüllt · n offen · n aufgegeben»; Skill `fertig-beweisen`. Fand sofort 3 Lücken (Neustart-Start, falsches Fehler-Tor, `currentBulkOperation` = fremder Export → eigene Bulk-ID abfragen).**
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 24.11. 💶)
+
+- 2026-11-24 · 💶 **Betreiber zum Preisvergleich: «ja ist halt so wen teuer ist, aber versand muss ja einberechnen» → teurer als der CH-Markt ist OK (Versand/Gratisversand steckt im Preis); KEINE Preissenkung und kein Entfernen von der Startseite aus `PREISVERGLEICH.md` ableiten — Bericht bleibt Info.**
