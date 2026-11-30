@@ -1,5 +1,5 @@
 {
- "zeit": "2026-11-25T23:37:41Z",
+ "zeit": "2026-11-30T07:47:33Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -53,39 +53,13 @@
     "ab": "CHF 14.90",
     "bis": "CHF 140.90",
     "bis_einstieg": "CHF 140.90",
-    "median": "CHF 31.40"
+    "median": "CHF 34.40"
    },
    "befunde": []
   },
   "weihnachtspyjama-familie": {
-   "block": true,
-   "soll": {
-    "preisfrage": true,
-    "ab": "CHF 14.90",
-    "bis": null,
-    "median": null,
-    "teilpreise_ungeprueft": [],
-    "anteil": [
-     {
-      "n": 29,
-      "m": 30,
-      "grenze": 2990
-     }
-    ],
-    "unter": [],
-    "erreichen": [],
-    "ueber": []
-   },
-   "ist": {
-    "produkte": 30,
-    "aktiv": 30,
-    "aktiv_onlineshop": 30,
-    "ab": "CHF 14.90",
-    "bis": "CHF 155.90",
-    "bis_einstieg": "CHF 23.90",
-    "median": "CHF 14.90"
-   },
-   "befunde": []
+   "block": false,
+   "grund": "kein «Häufige Fragen»"
   },
   "weihnachten-2026": {
    "block": true,
@@ -109,15 +83,17 @@
     ]
    },
    "ist": {
-    "produkte": 387,
-    "aktiv": 310,
-    "aktiv_onlineshop": 310,
+    "produkte": 388,
+    "aktiv": 311,
+    "aktiv_onlineshop": 311,
     "ab": "CHF 14.90",
-    "bis": "CHF 75.90",
+    "bis": "CHF 100.00",
     "bis_einstieg": "CHF 66.90",
-    "median": "CHF 19.40"
+    "median": "CHF 19.90"
    },
-   "befunde": []
+   "befunde": [
+    "weihnachten-2026: bis-Preis (CHF 75.90 → CHF 100.00)"
+   ]
   },
   "tier-pullover": {
    "block": true,
@@ -180,57 +156,12 @@
    "befunde": []
   },
   "trinkbrunnen-katzen": {
-   "block": true,
-   "soll": {
-    "preisfrage": true,
-    "ab": "CHF 19.90",
-    "bis": "CHF 118.90",
-    "median": "CHF 39.40",
-    "teilpreise_ungeprueft": [],
-    "anteil": [],
-    "unter": [],
-    "erreichen": [],
-    "ueber": []
-   },
-   "ist": {
-    "produkte": 24,
-    "aktiv": 24,
-    "aktiv_onlineshop": 24,
-    "ab": "CHF 19.90",
-    "bis": "CHF 118.90",
-    "bis_einstieg": "CHF 114.90",
-    "median": "CHF 39.40"
-   },
-   "befunde": []
+   "block": false,
+   "grund": "kein «Häufige Fragen»"
   },
   "futterautomaten": {
-   "block": true,
-   "soll": {
-    "preisfrage": true,
-    "ab": "CHF 28.90",
-    "bis": "CHF 139.90",
-    "median": "CHF 74.40",
-    "teilpreise_ungeprueft": [],
-    "anteil": [],
-    "unter": [],
-    "erreichen": [
-     {
-      "wer": "die meisten",
-      "grenze": 5000
-     }
-    ],
-    "ueber": []
-   },
-   "ist": {
-    "produkte": 46,
-    "aktiv": 46,
-    "aktiv_onlineshop": 46,
-    "ab": "CHF 28.90",
-    "bis": "CHF 139.90",
-    "bis_einstieg": "CHF 129.90",
-    "median": "CHF 74.40"
-   },
-   "befunde": []
+   "block": false,
+   "grund": "kein «Häufige Fragen»"
   },
   "gliederarmbaender": {
    "block": true,
@@ -256,11 +187,13 @@
     "aktiv": 33,
     "aktiv_onlineshop": 33,
     "ab": "CHF 15.90",
-    "bis": "CHF 125.90",
+    "bis": "CHF 141.90",
     "bis_einstieg": "CHF 97.90",
     "median": "CHF 22.90"
    },
-   "befunde": []
+   "befunde": [
+    "gliederarmbaender: bis-Preis (CHF 125.90 → CHF 141.90)"
+   ]
   },
   "personalisierte-ringe": {
    "block": true,
@@ -310,7 +243,7 @@
     "aktiv": 84,
     "aktiv_onlineshop": 84,
     "ab": "CHF 14.90",
-    "bis": "CHF 69.90",
+    "bis": "CHF 70.90",
     "bis_einstieg": "CHF 69.90",
     "median": "CHF 25.40"
    },
@@ -363,8 +296,8 @@
    },
    "ist": {
     "produkte": 90,
-    "aktiv": 35,
-    "aktiv_onlineshop": 35,
+    "aktiv": 33,
+    "aktiv_onlineshop": 33,
     "ab": "CHF 15.90",
     "bis": "CHF 152.90",
     "bis_einstieg": "CHF 152.90",
@@ -388,9 +321,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 164,
-    "aktiv": 162,
-    "aktiv_onlineshop": 162,
+    "produkte": 303,
+    "aktiv": 300,
+    "aktiv_onlineshop": 300,
     "ab": "CHF 14.90",
     "bis": "CHF 150.90",
     "bis_einstieg": "CHF 150.90",
@@ -405,14 +338,197 @@
   "futterautomat-fur-katze-527488": {
    "block": false,
    "grund": "Kollektion nicht gefunden"
+  },
+  "pc-gaming": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 112.90",
+    "median": "CHF 20.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 330,
+    "aktiv": 142,
+    "aktiv_onlineshop": 142,
+    "ab": "CHF 14.90",
+    "bis": "CHF 112.90",
+    "bis_einstieg": "CHF 112.90",
+    "median": "CHF 20.90"
+   },
+   "befunde": []
+  },
+  "kochutensilien-sets": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 72.90",
+    "median": "CHF 30.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Sets starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 87,
+    "aktiv": 87,
+    "aktiv_onlineshop": 87,
+    "ab": "CHF 15.90",
+    "bis": "CHF 72.90",
+    "bis_einstieg": "CHF 72.90",
+    "median": "CHF 30.90"
+   },
+   "befunde": []
+  },
+  "glaetteisen-locken-foehn": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 134.90",
+    "median": "CHF 26.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Geräte starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 530,
+    "aktiv": 528,
+    "aktiv_onlineshop": 528,
+    "ab": "CHF 14.90",
+    "bis": "CHF 134.90",
+    "bis_einstieg": "CHF 134.90",
+    "median": "CHF 26.90"
+   },
+   "befunde": []
+  },
+  "lockenstaebe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 67.90",
+    "median": "CHF 26.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 226,
+    "aktiv": 225,
+    "aktiv_onlineshop": 225,
+    "ab": "CHF 14.90",
+    "bis": "CHF 67.90",
+    "bis_einstieg": "CHF 67.90",
+    "median": "CHF 26.90"
+   },
+   "befunde": []
+  },
+  "wasserfester-schmuck": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 69.90",
+    "median": "CHF 16.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 108,
+    "aktiv": 98,
+    "aktiv_onlineshop": 98,
+    "ab": "CHF 14.90",
+    "bis": "CHF 69.90",
+    "bis_einstieg": "CHF 40.90",
+    "median": "CHF 16.90"
+   },
+   "befunde": []
+  },
+  "edelstahl-titanarmbaender-vergoldet": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 22.90",
+    "median": "CHF 17.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 2500,
+      "satz": "alle Armbänder starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 19,
+    "aktiv": 19,
+    "aktiv_onlineshop": 19,
+    "ab": "CHF 14.90",
+    "bis": "CHF 22.90",
+    "bis_einstieg": "CHF 22.90",
+    "median": "CHF 17.90"
+   },
+   "befunde": []
   }
  },
  "ohne_block": [
+  "weihnachtspyjama-familie",
+  "trinkbrunnen-katzen",
+  "futterautomaten",
   "weihnachtspullover",
   "futterautomat-fur-katze-527488"
  ],
- "bloecke": 14,
- "abweichungen": 0,
- "geprueft": 16,
- "dauer_s": 7.0
+ "bloecke": 17,
+ "abweichungen": 2,
+ "geprueft": 22,
+ "dauer_s": 259.1
 }
