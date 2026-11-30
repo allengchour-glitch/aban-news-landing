@@ -62,6 +62,9 @@
 
 
 
+## 🔎 «kunden suchen» — Messung 30.11.2026
+CH ~46 Sitzungen/Tag (1377/30 T), Trichter 72 Warenkorb → 38 Kasse → 11 Käufe (0,8 %). Käufe seit 15.10. (23): ChatGPT 8, Google 6, Rest direkt/App; **Rizinusöl-Wickel = 5 Bestellungen, einziges Produkt mit Google-Rang (Pos. 2–10, SEO-Titel/Meta/Kollektion/Blog schon da)**. GSC: ausser Rizinus Pos. 40–100, Social 11 Sitzungen/14 T. Organisch ist ausgereizt → mehr Kunden = Traffic = Werbegeld (Betreiber-Klick: Adspirer/Google-Ads-Konto 7198263241 verbinden ODER TikTok-Konto «Luxestyle_adv» bezahlen; ein Adspirer-Werkzeug ist in der Sitzung nicht vorhanden).
+
 ## 🔕 «nicht zuviel lagebeurteilung» (2026-11-30, Betreiber)
 Ergänzt «weniger anzeigen, einfach nur machen» (29.11.): keine Lage-/Statusberichte aus eigenem Antrieb. Routinen und Wächter ohne Befund antworten «—»; Antworten an den Betreiber 1–3 Zeilen, nur Ergebnis und echte Betreiber-Klicks, keine Tabellen oder Zwischenstände.
 
