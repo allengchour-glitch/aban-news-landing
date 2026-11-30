@@ -9845,3 +9845,12 @@ gid://shopify/Product/15488619741569	zugeordnet	7	Leder-Slipper · Herren
 gid://shopify/Product/15488620364161	zugeordnet	44	Leichte Slip-on Loafers für Herren
 gid://shopify/Product/15488622297473	zugeordnet	21	Business-Casual Slipper aus Vollnarbenleder
 gid://shopify/Product/15497431941505	zugeordnet	25	Etuikleid mit One-Shoulder und Plisseärmeln
+gid://shopify/Product/16744057471367	zugeordnet	66	Gestreiftes Polohemd mit Brusttasche
+gid://shopify/Product/16744092139911	zugeordnet	96	Langes Freizeithemd für Herren
+gid://shopify/Product/16744129528199	bild-urls-tot
+gid://shopify/Product/16744241103239	zugeordnet	12	Langarmshirt für Herren, nicht bügelnd
+gid://shopify/Product/16744292876679	zugeordnet	10	Vintage Denim Hemd mit Streifen
+gid://shopify/Product/16747673256327	zugeordnet	2	Cocoon Schlafsack aus reiner Baumwolle
+gid://shopify/Product/16748936200583	zugeordnet	32	Casual Running Sneaker für Herren
+gid://shopify/Product/16748941836679	zugeordnet	9	Baby-Strampler mit Schwester-Bruder Aufdruck, Kurzarm
+gid://shopify/Product/16749016449415	zugeordnet	76	Sicherheitsstiefel mit Verbundschutzkappe
