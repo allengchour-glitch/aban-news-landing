@@ -12330,3 +12330,4 @@ gid://shopify/Product/15430233588097	1796016015	ok	3 Shop / 3 CJ / 0 fehlend / 0
 gid://shopify/Product/15430237061505	1796016015	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15430292078977	1796016015	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15430344311169	1796016015	ok	6 Shop / 6 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15430344409473	1796034637	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
