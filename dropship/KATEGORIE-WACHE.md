@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-11-30T07:20Z
+# Produktkategorie (Taxonomie) — Stand 2026-11-30T09:48Z
 
-Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
+Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 1
+- Büro & Home Office: 2
 - Baby & Kinder: 1
 
 ## Beispiele (heute gesetzt)
 
-- baby-strampler-cartoon-dinosaur-mit-kurzarmeln-904960 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- sporttasche-fur-fitness-und-basketball-13907b · Sport & Outdoor → Sporting Goods
-- sommer-sandalen-mit-mittelhohem-absatz-062336 · Damenschuhe → Apparel & Accessories > Shoes
-- baby-jungen-shirt-shorts-set-sommer-276160 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- gurtel-mit-elastischem-handybeutel-fur-outdoor-083cc6 · Sport & Outdoor → Sporting Goods
+- stilettosandale-mit-spitzspitze-8-cm-absatz-gr-722112 · Damenschuhe → Apparel & Accessories > Shoes
+- bademantel-fur-baby-einfarbig-warm-256448 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Swimwear
+- rhinestone-high-heel-stockelschuh-fa5b0b · Damenschuhe → Apparel & Accessories > Shoes
+- flache-sandalen-mit-strass-und-blumen-735680 · Damenschuhe → Apparel & Accessories > Shoes
+- baby-one-piece-winter-rompers-mit-flanell-142208 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
 
