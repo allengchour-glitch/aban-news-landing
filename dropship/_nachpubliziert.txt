@@ -478,3 +478,9 @@ gid://shopify/Product/16745250881927	strickcape-mit-fellkragen-220416	Strickcape
 gid://shopify/Product/16745251078535	aufhelllicht-fur-computer-handy-2000-mah-417088	Aufhelllicht für Computer & Handy – 2000 mAh
 gid://shopify/Product/16745258353031	gestrickte-bikini-bluse-aus-polyester-7a8b38	Gestrickte Bikini-Bluse aus Polyester
 gid://shopify/Product/16745265398151	gazschal-mit-leopardenmuster-013952	Gazschal mit Leopardenmuster
+gid://shopify/Product/16747153719687	baby-jungen-shirt-shorts-set-sommer-276160	Baby Jungen Shirt-Shorts Set Sommer
+gid://shopify/Product/16747153752455	gurtel-mit-elastischem-handybeutel-fur-outdoor-083cc6	Gürtel mit elastischem Handybeutel für Outdoor
+gid://shopify/Product/16747670241671	leder-casual-schuhe-fur-herren-393600	Leder-Casual-Schuhe für Herren
+gid://shopify/Product/16747673256327	cocoon-schlafsack-aus-reiner-baumwolle-2ea491	Cocoon Schlafsack aus reiner Baumwolle
+gid://shopify/Product/16747802296711	baumwoll-pullover-ohne-armel-fur-kinder-ff128d	Baumwoll-Pullover ohne Ärmel für Kinder
+gid://shopify/Product/16748301615495	gaming-maus-kabelgebunden-12000-dpi-0cee82	Gaming-Maus, kabelgebunden, 12000 DPI
