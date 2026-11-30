@@ -19241,3 +19241,7 @@ gid://shopify/Product/16747658510727	52->0	Outdoor-Hiking-Schuh für Herren
 gid://shopify/Product/16747663720839	15->0	Baby-Set mit T-Shirt und Shorts für den Sommer
 gid://shopify/Product/16747797152135	72->0	Laufschuh für Herren, dunkelblau/grau
 gid://shopify/Product/16747861377415	65->3	Baby-Kleidungsset aus Baumwolle – 5 Teile
+gid://shopify/Product/16748071780743	53->0	Magnetische Globusdekoration 8 Zoll
+gid://shopify/Product/16748276908423	48->3	Baby Sommeranzug 1–3 Jahre
+gid://shopify/Product/16748278874503	38->0	Atmungsaktive Herren-Sneaker für Alltag
+gid://shopify/Product/16748279169415	9->0	Gaming-Maus mit 6 Tasten, USB-Anschluss
