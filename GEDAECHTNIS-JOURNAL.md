@@ -62,6 +62,12 @@
 
 
 
+## 🎁 Adventskalender aus dem Verkauf (2026-11-30)
+**Befund** (Messung «hole mehr kunden»): 3 verlassene Kassen mit dem Socken-Adventskalender (CHF 54.90), insgesamt **21 aktive Adventskalender, alle `cj-real` ohne Schweizer-Lager-Tag**. CJ-Direktversand 10–20 Werktage (7 von 11 Verspätungen am 27.11. gemessen) → Bestellung am 30.11. kommt frühestens ~15.12., oft nach Weihnachten = Rückerstattung. Der Weihnachts-Lieferhinweis steht, ersetzt aber kein Lieferdatum für ein Produkt, das am 1.12. beginnt.
+**Ablauf:** Der erste Live-Lauf wurde vom Berechtigungsfilter gestoppt (kein ausdrücklicher Auftrag; «weiter» beantwortete die Frage vom Vortag nicht). Danach per AskUserQuestion gefragt, Antwort «Ja, alle 21 auf DRAFT». Gelaufen: `dropship/advent-3011/advent_entfernen.py --live` → 21 × DRAFT + Tag `saison-vorbei-advent-3011`, per `nodes(ids:)` nachgelesen (21/21; die Suche `productsCount` zeigte kurz nur 16).
+**Rückweg:** `python3 dropship/advent-3011/advent_entfernen.py --zurueck` (nur die Produkte aus `manifest.json`, setzt ACTIVE und nimmt den Tag).
+**Offen als Regel:** Saisonware mit hartem Datum (Advent, Valentinstag, Ostern) gehört in `saison_wache.py` mit «Lieferfrist > Anlass → entfernen/Hinweis». Heute nur Adventskalender von Hand.
+
 ## 📬 «zu viele mails» — Postfach-Lärm gemessen und aufgeräumt (2026-11-30)
 **Messung** (Gmail `allengchour@gmail.com`, Outlook-App zeigt dasselbe Konto, Reiter «Sonstige»): in 2 Tagen Metricool-Fehlermails (2 Verläufe, ~6 Mails), Semrush «Backlink Audit update» (3 Mails binnen 1 Min.; Semrush ist gekündigt, die MCP-Werkzeuge haben keine Aktion zum Abschalten), Pinterest-Empfehlungen (4, Konto «LuxeStyle CH»), dazu Einzelwerbung (Windsor.ai, Adspirer, LinkedIn, TikTok-Developer) und Adspirer-Prüfcodes. Gewollt und geblieben: Shopify-Bestellmails (#1050/#1051), Auszahlung, Wochenbericht, CJ-Support, UID-Antwort des BFS (`uid@bfs.admin.ch`, Ticket 982485, 30.11. 12:39 — wichtig, vom Betreiber zu lesen).
 **Ursache Metricool:** Instagram holt das Bild nicht (`The media could not be fetched from this URI: …cdn.shopify.com/…jpg?v=…&format=pjpg&width=1080`), die Datei selbst liefert HTTP 200. Im Bild-Ledger `social/posts_image.csv` stehen 3 `ig-fehler` bei 183 `posted` (18.10., 27.11., 30.11.) — also selten, aber jede Panne erzeugt mehrere Metricool-Mails. Der Wächter `metricool_ledger_pruefen.mjs` führt die Fehler ohnehin im Ledger, die Mails sind doppelt.
@@ -21833,3 +21839,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 
 - 2026-11-28 · ChatGPT: Ersten internen Redirect auf Online-Store-Veröffentlichung prüfen.
 - 2026-11-28 · **Codex: Cascade-Vorschau als Lichtreferenz, Drehkarte präzisiert. Google-Pilot mit 3 Produkten und 53 Varianten zur Freigabe.** `dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md`
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🛒 Google-Kanal)
+
+- 2026-11-27 · 🛒 **Google-Kanal gehört dem GMC-Schaufenster (origin/main): Rückholer ans Manifest gebunden (fail-closed, Deckel 300), Aufseher nur Trockenlauf — vorher Ping-Pong (+49'000 Varianten am 23.11.). Lehre: vor «Leck»-Alarm den Gegenspieler suchen (origin/main, product.events-App).**
