@@ -62,6 +62,9 @@
 
 
 
+## 🛡️ Wächter «Saisonware mit hartem Datum» (2026-11-30, «wwiter»)
+Nach dem Entfernen der 21 Adventskalender: Der CJ-Grind legt laufend neue Ware an, auch Adventskalender → ohne Wächter kehrt die Klasse zurück (Dauer-Anweisung 05.10.). Neu `automation/saison_ware_wache.py`: Regel `advent` (Titelmuster `advents?[-\s]?kalender|advent[-\s]calendar`, NICHT «Adventure-Rucksack»), Sperrfenster 03.11.–30.09. (früher bestellt kommt Direktversand noch vor dem 1.12.), nur `cj-real` ohne Schweizer-Lager-Tag; `--live` setzt DRAFT + Tag `saison-vorbei-advent-<Jahr>`, schreibt `dropship/saison-ware/manifest.jsonl`, Obergrenze 40 je Lauf; `--zurueck advent` nur für Manifest-Einträge. Eingehängt in `fixer_keepalive.sh` (täglich, Log `/tmp/saison_ware_wache.log`, Schloss `/tmp/lock_saison_ware.lock`). Selbsttest 15/15, Trockenlauf heute ohne Treffer (die 21 sind schon DRAFT). **Grenze:** nur die vom Betreiber bestätigte Klasse; neue Anlässe erst nach seinem Ja.
+
 ## 🎁 Adventskalender aus dem Verkauf (2026-11-30)
 **Befund** (Messung «hole mehr kunden»): 3 verlassene Kassen mit dem Socken-Adventskalender (CHF 54.90), insgesamt **21 aktive Adventskalender, alle `cj-real` ohne Schweizer-Lager-Tag**. CJ-Direktversand 10–20 Werktage (7 von 11 Verspätungen am 27.11. gemessen) → Bestellung am 30.11. kommt frühestens ~15.12., oft nach Weihnachten = Rückerstattung. Der Weihnachts-Lieferhinweis steht, ersetzt aber kein Lieferdatum für ein Produkt, das am 1.12. beginnt.
 **Ablauf:** Der erste Live-Lauf wurde vom Berechtigungsfilter gestoppt (kein ausdrücklicher Auftrag; «weiter» beantwortete die Frage vom Vortag nicht). Danach per AskUserQuestion gefragt, Antwort «Ja, alle 21 auf DRAFT». Gelaufen: `dropship/advent-3011/advent_entfernen.py --live` → 21 × DRAFT + Tag `saison-vorbei-advent-3011`, per `nodes(ids:)` nachgelesen (21/21; die Suche `productsCount` zeigte kurz nur 16).
@@ -21847,3 +21850,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🛒 push für mehr Einkäufe)
 
 - 2026-11-27 · 🛒 **«push für mehr einkäufe»: Trichter nur mit `session_country='Switzerland'` messen (China-Bots), Shop-App-Käufe fehlen im Sitzungs-Trichter. Umgesetzt: BW-Seite/Warenkorb-Hinweis, Vertrauen unter Kaufknopf, Leiste TWINT/Klarna, «Inkl. MwSt.» raus, Abbruch-Mail mit Produktbildern. Betreiber: Klaviyo-DNS (5/10 Bounces), «Stufe 3 ja», Geschenkkarte.** `dropship/verkauf-2711/PUSH.md`
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 29.11. 🧰)
+
+- 2026-11-29 · 🧰 **Auftrag der PC-Sitzung («ja fix alles»): Weihnachts-Lieferwächter war schon live (`anlass_lieferzeit_wache.py`, Hinweis ab Kipptag 09.12.); NEU `saison_wache.py` (Kalender CH-Anlässe, Aufbau 21 T vorher, Zeile «SAISON:» nur wenn fällig; Stand `dropship/_saison_stand.json`) und `paket_waechter.py` (Stillstand ≥ 6 T / Frist > 21 WT nach Versand, Entwürfe `dropship/paket-waechter/`, nie senden/erstatten); `cj-reviews`-Fehlläufe = Gemini 402 + Groq 429, aber der Import ist seit 20.10. Betreiber-gestoppt → PR #3289 bringt den Stopp nach main statt «Reparatur»; OpenSEO-Credits leer (1), GSC gratis. Win-Back UF8vfr: Text ok, Fusszeile «Gratis-Versand ab CHF 50» ohne «nach Rabatt», Code BACK15 ohne «einmal pro Kunde».** `GEDAECHTNIS-JOURNAL.md` 29.11. 🧰

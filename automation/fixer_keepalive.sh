@@ -2710,6 +2710,20 @@ fi
       fi
     fi
   fi
+  # 30.11.2026: Saisonware mit hartem Datum (Adventskalender, CJ-Direktversand 10–20 WT) täglich aus dem Verkauf, solange die Lieferfrist den Anlass verfehlt.
+  # Betreiber bestätigte die Klasse («Ja, alle 21 auf DRAFT»); Obergrenze 40/Lauf, Manifest dropship/saison-ware/manifest.jsonl, Rückweg --zurueck advent.
+  SWW=/tmp/saison_ware_wache.log
+  if [ -f "$REPO/automation/saison_ware_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$SWW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$SWW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_saison_ware.lock; flock -n 9 || exit 0; exec >> \"$SWW\" 2>&1; \
+           exec python3 automation/saison_ware_wache.py --live" 9>&- & )
+    fi
+    [ -s "$SWW" ] && tail -n 5 "$SWW" | grep -q "unklar" && echo "$(date -u +%H:%M) ⚠️ Saison-Ware-Wache: letzter Lauf unklar ($SWW)"
+    [ -s "$SWW" ] && grep "SAISON-WARE:" "$SWW" | tail -n 1 | grep -v "unklar"
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
