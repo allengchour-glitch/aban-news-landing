@@ -4015,3 +4015,6 @@
 16745089532295	Farbe:3+Grösse:6:18	2026-11-29	dicke-baumwolljacke-fur-hunde-623300
 15522280374657	Farbe:2:2	2026-11-30	automatisches-anti-mucken-zelt-fur-3-4-persone-610600
 15479633936769	Modell:3:3	2026-11-30	hochleistungs-lithium-akku-wiederaufladbar-626600
+15516217770369	Ausführung:2+Grösse:3:6	2026-11-30	4mm-zirkonia-armband-fur-herren-602700
+16747028021639	Farbe:3:3	2026-11-30	yoga-schulterkorrektur-stick-033664
+16747025465735	Farbe:5:5	2026-11-30	verstellbare-schaumstoffrolle-fur-muskelentspa-979712

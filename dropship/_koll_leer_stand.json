@@ -1,13 +1,18 @@
 {
- "stand": "2026-11-29T17:25:57Z",
+ "stand": "2026-11-30T05:36:24Z",
  "scharf": true,
- "leer_gefunden": 0,
+ "leer_gefunden": 1,
  "duenn": 6,
  "abgemeldet": 0,
- "leer_nach_lauf": 0,
+ "leer_nach_lauf": 1,
  "wiederholt": [],
  "ohne_tabelle": [],
- "uebersprungen": [],
+ "uebersprungen": [
+  [
+   "eu-lager-schnell",
+   "im Menü oder Menü unlesbar"
+  ]
+ ],
  "fehler": [],
  "veroeffentlicht_48h": {
   "apps": {},
