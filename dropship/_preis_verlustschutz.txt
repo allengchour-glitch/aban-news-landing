@@ -377865,3 +377865,6 @@
 67948190859655	heben	28.90	29.90	23.50	2026-11-30	spulmaschinenspender-mit-schwammregal-631200
 67948190892423	heben	28.90	29.90	23.50	2026-11-30	spulmaschinenspender-mit-schwammregal-631200
 67948190925191	heben	28.90	29.90	23.50	2026-11-30	spulmaschinenspender-mit-schwammregal-631200
+68252088861063	heben	28.90	38.90	30.77	2026-11-30	beinwell-lippenbalsam-set-625300
+68252088893831	heben	28.90	36.90	29.61	2026-11-30	beinwell-lippenbalsam-set-625300
+68252088926599	heben	28.90	31.90	25.33	2026-11-30	beinwell-lippenbalsam-set-625300
