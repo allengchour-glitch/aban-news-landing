@@ -6,11 +6,11 @@
 
 ## Zahlen
 
-- Produkte gesehen: **36'610**
-- Optionen mit englischen Werten (Kandidaten): 1'175
+- Produkte gesehen: **37'202**
+- Optionen mit englischen Werten (Kandidaten): 1'181
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'524
+- Werte mit unbekanntem Wort (unverändert): 3'531
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 28
 - übersprungen «kleidungsstueck-im-wert»: 22
@@ -89,5 +89,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 123, `powder` 101, `french` 84, `size` 69, `elegant` 58, `high` 55, `one` 53, `cherry` 53, `core` 52, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 40, `inner` 38, `four` 37, `(insole` 36, `space` 33, `tc` 31, `li` 31, `end` 30, `blossom` 28, `carbon` 28, `intergold` 28, `opp` 27, `of` 27, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `avocado` 24, `you` 24, `×` 23, `eyelashes` 23, `two` 21, `lotus` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `basic` 20, `oxford` 20, `light` 19, `gun` 19, `line` 19, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `weiß` 19, `lamp` 19, `holder` 19, `three` 18, `full` 18, `color` 18, `waist` 18, `to` 18, `the` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `degrees` 17
+`⟨satzbau:adjektiv-vor-nomen⟩` 124, `powder` 101, `french` 84, `size` 69, `elegant` 58, `high` 55, `one` 54, `cherry` 53, `core` 52, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 40, `inner` 38, `four` 37, `(insole` 36, `space` 33, `tc` 31, `li` 31, `end` 30, `blossom` 28, `carbon` 28, `intergold` 28, `opp` 27, `of` 27, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `avocado` 24, `you` 24, `×` 23, `eyelashes` 23, `two` 21, `lotus` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `basic` 20, `oxford` 20, `light` 19, `gun` 19, `line` 19, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `weiß` 19, `lamp` 19, `holder` 19, `three` 18, `full` 18, `color` 18, `waist` 18, `to` 18, `the` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `degrees` 17
 
