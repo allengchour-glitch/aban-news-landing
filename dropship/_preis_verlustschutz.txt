@@ -377815,3 +377815,5 @@
 67814917210503	heben	29.90	30.90	24.30	2026-11-30	kinderhelm-fur-rollschuh-und-velo-3bea17
 67814917243271	heben	29.90	30.90	24.30	2026-11-30	kinderhelm-fur-rollschuh-und-velo-3bea17
 67814917276039	heben	29.90	30.90	24.30	2026-11-30	kinderhelm-fur-rollschuh-und-velo-3bea17
+67870826660231	heben	29.90	30.90	24.04	2026-11-30	cytec-wireless-bluetooth-game-telescopic-handl-998848
+67870826692999	heben	29.90	30.90	24.04	2026-11-30	cytec-wireless-bluetooth-game-telescopic-handl-998848

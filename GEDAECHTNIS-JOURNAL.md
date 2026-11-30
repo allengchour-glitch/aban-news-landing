@@ -62,6 +62,12 @@
 
 
 
+## 📬 «zu viele mails» — Postfach-Lärm gemessen und aufgeräumt (2026-11-30)
+**Messung** (Gmail `allengchour@gmail.com`, Outlook-App zeigt dasselbe Konto, Reiter «Sonstige»): in 2 Tagen Metricool-Fehlermails (2 Verläufe, ~6 Mails), Semrush «Backlink Audit update» (3 Mails binnen 1 Min.; Semrush ist gekündigt, die MCP-Werkzeuge haben keine Aktion zum Abschalten), Pinterest-Empfehlungen (4, Konto «LuxeStyle CH»), dazu Einzelwerbung (Windsor.ai, Adspirer, LinkedIn, TikTok-Developer) und Adspirer-Prüfcodes. Gewollt und geblieben: Shopify-Bestellmails (#1050/#1051), Auszahlung, Wochenbericht, CJ-Support, UID-Antwort des BFS (`uid@bfs.admin.ch`, Ticket 982485, 30.11. 12:39 — wichtig, vom Betreiber zu lesen).
+**Ursache Metricool:** Instagram holt das Bild nicht (`The media could not be fetched from this URI: …cdn.shopify.com/…jpg?v=…&format=pjpg&width=1080`), die Datei selbst liefert HTTP 200. Im Bild-Ledger `social/posts_image.csv` stehen 3 `ig-fehler` bei 183 `posted` (18.10., 27.11., 30.11.) — also selten, aber jede Panne erzeugt mehrere Metricool-Mails. Der Wächter `metricool_ledger_pruefen.mjs` führt die Fehler ohnehin im Ledger, die Mails sind doppelt.
+**Getan:** Semrush-Thread + 3 Pinterest-Empfehlungs-Threads als Spam markiert (Gmail lernt, Rückweg `unmark_thread_spam`), 10 Threads archiviert und gelesen (Metricool ×2, Pinterest-pinbot, Windsor, LinkedIn, TikTok-Dev, Adspirer ×3, Gmail-Filter gibt es im Connector nicht).
+**Betreiber-Klicks gegen Wiederkehr:** Metricool → `app.metricool.com/user-settings/notifications?blogId=6227837&userId=4801419` → E-Mail «Fehler beim Veröffentlichen» aus; Pinterest → Einstellungen → Benachrichtigungen → E-Mail-Empfehlungen aus; Semrush → Backlink Audit luxestyle.ch → Projekt löschen oder Benachrichtigung aus.
+
 ## 📈 «hole mehr kunden» — Messung 30.11.2026 (Workflow abgelehnt, selbst gemessen)
 **Workflow `kunden-hebel-3011` (5 Blickwinkel + Skeptiker, nur lesend) lehnte der Berechtigungsfilter ab; nicht umgangen** (Sparmodus 22.10. gilt, nur der Betreiber hebt ihn auf). Stattdessen direkt gemessen (Skripte im Scratchpad, ShopifyQL `session_country='Switzerland'`, `human`):
 - **Trichter CH 30 T:** 1'122 Sitzungen, 70 Warenkörbe (6,2 %), 35 Kasse, 11 Käufe (0,98 %); 7 T: 299/19/10/2. Quellen: direct 904 (8 Käufe), search 198 (3), social 17 (0). Sitzungen/Tag 21–64, Mittel ~33.
@@ -21818,3 +21824,7 @@ Dateiende — CLAUDE.md muss unter ~70 KB bleiben); alle älteren Abschnitte (ru
 ### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 26.11. 🛍️)
 
 - 2026-11-26 · 🛍️ **Shop-App = Kanal 2 (Kampagne ROAS 5.5, Reichweite hängt an 96-h-Versand, nicht Budget). Gesperrt: Ledermesser-Set, Medizin, Rohrreiniger, Augencreme mit Paula's-Choice-Foto (#1047 Betreiber A/B). cj_takt: Grind 1 Aufruf/6 s trotz Vorrang. Neue Node-Bibliothek ⇒ laufende Prozesse neu starten. Groq-Limit = 200k Tokens/Tag je Modell UND Organisation (Schlüssel 1/2/4/5 = eine Org) → qwen3.8-27b als 3. Modell; DeepSeek/Gemini ohne Guthaben.** `dropship/SHOP-APP-KAMPAGNE-2611.md`
+
+### 📚 Index-Archiv (verschoben 30.11.2026: eine Einzeile vom 27.11. 🤝)
+
+- 2026-11-27 · 🤝 **Übergabe an Codex (Betreiber «speichere memory für chatgpt codex er macht weiter»): Einstieg `docs/UEBERGABE-CODEX-2711.md`, `AGENTS.md` auf dem Branch zeigt dorthin. Shop-Kampagne: CAC 12, ROAS 4x, Budget 100/Monat; Klaviyo-Domain aktiv; Postfach aufgeräumt.**
