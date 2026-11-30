@@ -6,14 +6,14 @@
 
 ## Zahlen
 
-- Produkte gesehen: **23'445**
-- Optionen mit englischen Werten (Kandidaten): 903
+- Produkte gesehen: **24'038**
+- Optionen mit englischen Werten (Kandidaten): 923
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'775
+- Werte mit unbekanntem Wort (unverändert): 2'810
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 26
-- übersprungen «kleidungsstueck-im-wert»: 17
+- übersprungen «kleidungsstueck-im-wert»: 18
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -84,5 +84,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 117, `powder` 90, `french` 84, `high` 51, `shell` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 44, `diamond` 40, `chain` 39, `elegant` 37, `cherry` 37, `space` 33, `tc` 31, `end` 29, `four` 28, `intergold` 28, `opp` 26, `plush` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `tea` 24, `you` 24, `eyelashes` 23, `carbon` 22, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `basic` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `two` 17, `degrees` 17, `no` 17, `rabbit` 17, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `three` 15, `ice` 15, `sunflower` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15
+`⟨satzbau:adjektiv-vor-nomen⟩` 118, `powder` 91, `french` 84, `high` 51, `shell` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 44, `diamond` 40, `chain` 39, `elegant` 38, `cherry` 37, `space` 33, `four` 31, `tc` 31, `end` 29, `intergold` 28, `opp` 26, `plush` 26, `gel` 26, `stickers` 26, `of` 25, `happy` 25, `tea` 24, `you` 24, `eyelashes` 23, `carbon` 22, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `basic` 20, `oxford` 20, `line` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `two` 18, `lotus` 18, `to` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `degrees` 17, `no` 17, `rabbit` 17, `three` 16, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `ice` 15, `sunflower` 15, `strawberry` 15, `speed` 15, `hard` 15
 
