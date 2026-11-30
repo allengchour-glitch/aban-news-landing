@@ -476,6 +476,34 @@
     "btc": 59321.421875,
     "eth": 1645.990966796875
    }
+  },
+  {
+   "stand": "2026-11-29",
+   "zeit": "2026-11-30T15:27:27+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 746,
+   "kosten_usd": 0.022062,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.55 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": -0.05,
+    "begruendung": "Klarer Abwärtstrend: 30 T. -22 %, rund 18 % unter allen gleitenden Schnitten. Seit etwa 10 Tagen pendelt der Kurs aber zwischen 58,8k und 61,2k. Angst&Gier steht bei 11, das Funding ist tief und der MVRV liegt bei 1,13. Das erhöht das Risiko einer Gegenbewegung. Deshalb kein Ausbau des Shorts. Die kleine Position bleibt unverändert, so fällt keine Gebühr an.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.0,
+    "begruendung": "ETH ist relativ schwächer als BTC: 30 T. -26 %, 7 T. -3,9 %, rund 22 % unter dem 50-Tage-Schnitt. Dagegen sprechen der MVRV von 0,83 (unter Realisierungswert), extreme Angst und eine Volatilität von 65 %. Trend und Bewertung widersprechen sich. Also flach bleiben, ohne Gebühren.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Der Trend bleibt bärisch. Extreme Angst und die Seitwärtsphase um 60k bei BTC bzw. 1,65k bei ETH sprechen aber gegen neue Shorts auf diesem Niveau. Ich ändere nichts, um Gebühren zu sparen. Ein Schluss unter 58,8k bzw. 1,62k wäre ein Grund, den Short auszubauen. Über 61,5k bzw. 1,72k würde ich den BTC-Short schließen.",
+   "kurse": {
+    "btc": 59959.484375,
+    "eth": 1654.6524658203125
+   }
   }
  ]
 }
