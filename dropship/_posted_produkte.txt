@@ -683,3 +683,5 @@ slug:husky-nap-pillow-kuscheldecke-840512
 name:huskynappillowkuscheldecke
 slug:kabellose-ionen-glattburste-mit-lcd-anzeige
 slug:minimalistische-tischlampe-mit-stoffabdeckung
+slug:sportwagen-aus-klemmbausteinen-fga21070
+name:sportwagenausklemmbausteinen
