@@ -49,6 +49,17 @@ def speichere(stand):
         json.dump(stand, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
+ERLEDIGT = os.path.join(REPO, "dropship", "_cj_dispute_erledigt.txt")
+
+
+def erledigt_ids():
+    """Vom Betreiber abgeschlossene Disputes (eine ID je Zeile, # = Kommentar): kein ALT-/NEU-Alarm mehr."""
+    try:
+        return {z.split("#")[0].strip() for z in open(ERLEDIGT, encoding="utf-8") if z.split("#")[0].strip()}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
 def cj_liste():
     from cj_takt import takt
     tok = json.load(open("/tmp/cj_token.json"))["accessToken"]
@@ -122,6 +133,8 @@ def main():
         print(f"CJ-DISPUTE: unklar ({type(e).__name__}: {str(e)[:70]})")
         return 0
     stand = lade()
+    ign = erledigt_ids()
+    liste = [x for x in liste if str(x.get("disputeId")) not in ign]
     fertige = [str(x.get("orderNumber") or "") for x in liste if str(x.get("status")) in FERTIG or x.get("finallyDeal") == 1]
     meld, neu = auswerten(liste, stand, heute, shop_status([n for n in fertige if n]))
     speichere(neu)
