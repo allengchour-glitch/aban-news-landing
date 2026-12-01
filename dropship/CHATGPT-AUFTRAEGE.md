@@ -3,7 +3,7 @@
 Stand 18.10.2026 23:45 Zürcher Zeit. Regeln und Ablauf: `dropship/CHATGPT-BRUECKE-2026-10-18.md`. Format je Auftrag: Nummer · Status (OFFEN/ERLEDIGT) · Was · Lieferform.
 Ergebnis immer als **Entwurf** in Metricool (draft = true) und Mail «[ChatGPT→Claude] Auftrag <Nr>» an allengchour@gmail.com. Veröffentlicht wird nach Prüfung durch Claude.
 
-## Auftrag 1 · Status OFFEN · 6 Premium-Videos (je 15 s, 9:16, 1080×1920) für die freien Premium-Plätze
+## Auftrag 1 · Status ABGELAUFEN · 6 Premium-Videos (je 15 s, 9:16, 1080×1920) für die freien Premium-Plätze
 
 Was: Je Produkt ein Video «ruhig und sauber» wie deine Videos vom 17./18.10. (Produkt ungestört, kein Preisband, kein Hook-Kasten, einfarbiger Grund
 dunkelgrün/creme im Wechsel, Titelkarte als Cover, deutsche Untertitel, dein Markenzeichen gross genug lesbar ≥ 36 px Versalhöhe). KI-Stimme ist erlaubt
@@ -19,6 +19,8 @@ Kein Preis, kein «Gratis Versand», keine Lieferzeit im Text.
 | 1.4 | outdoor-bluetooth-karaoke-lautsprecher-600000 | Outdoor Bluetooth Karaoke Lautsprecher | Fr 23.10. 18:30 | FB, IG, TikTok |
 | 1.5 | led-ringlicht-fur-streaming-fotografie-d8774b | LED Ringlicht für Streaming & Fotografie | Sa 24.10. 10:00 | FB, IG, TikTok |
 | 1.6 | weihnachtskalender-aus-mdf-24-tages-slot-639300 | Weihnachtskalender aus MDF – mit 24 Tagesfächern | Sa 24.10. 18:30 | FB, IG, TikTok |
+
+**ABGELAUFEN am 01.12.2026 (Claude, auf Betreiber «mach alles du»):** Die Termine 1.1–1.6 (21.–24.10.) sind verstrichen, es kam weder ein Entwurf noch eine Mail «[ChatGPT→Claude]» (Gmail-Suche 01.12.: 0 Treffer in 60 Tagen). ChatGPT/Codex arbeitet seit 19.10. über GitHub-Branches `codex/*`, nicht über dieses Postfach. Der Auftrag bleibt als Vorlage stehen; ein neuer Auftrag entsteht nur auf Anweisung des Betreibers (dann Status OFFEN mit neuen Terminen). Die Produkte 1.1–1.6 sind weiter im Produkt-Ledger reserviert.
 
 Frei ausserdem (falls du schneller bist): Mo 19.10. 10:00, Di 20.10. 18:30, So 25.10. 10:00 und 18:30 (So bis 22:00). Sag in der Mail, welche du übernimmst.
 Alle Zeiten sind Zürcher Ortszeit; am So 25.10. endet die Sommerzeit (03:00 → 02:00), die Slots liegen nach 02:00 und sind davon nicht betroffen.

@@ -383381,3 +383381,12 @@
 67797821358471	heben	25.90	31.90	24.86	2026-12-01	yoga-ball-75cm-fur-fitness-gymnastik-976448
 67797821391239	heben	22.90	23.90	18.84	2026-12-01	yoga-ball-75cm-fur-fitness-gymnastik-976448
 67797821424007	heben	24.90	27.90	22.29	2026-12-01	yoga-ball-75cm-fur-fitness-gymnastik-976448
+67948160352647	heben	26.90	32.90	26.12	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948160385415	heben	27.90	33.90	26.57	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948160418183	heben	26.90	32.90	26.12	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948160450951	heben	25.90	31.90	25.04	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948160483719	heben	25.90	31.90	25.04	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948160516487	heben	27.90	33.90	26.57	2026-12-01	eismaschine-fur-zuhause-6b807f
+67948165267847	heben	27.90	35.90	28.67	2026-12-01	kompakte-kaffeemuhle-mit-keramikmahlwerk-02d029
+67870897439111	heben	24.90	25.90	20.31	2026-12-01	leichter-reise-rucksack-fur-herren-622300
+67870897471879	heben	24.90	25.90	20.31	2026-12-01	leichter-reise-rucksack-fur-herren-622300
