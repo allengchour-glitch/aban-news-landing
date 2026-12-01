@@ -135,8 +135,8 @@ def gql(q, v=None):
         r = subprocess.run(["curl", "-s", "--max-time", "60",
                             f"https://{SHOP}/admin/api/2026-01/graphql.json",
                             "-H", "X-Shopify-Access-Token: " + TOK,
-                            "-H", "Content-Type: application/json", "-d", p],
-                           capture_output=True, text=True)
+                            "-H", "Content-Type: application/json", "--data-binary", "@-"],
+                           input=p, capture_output=True, text=True)  # 01.12.2026: Nutzlast per stdin («Argument list too long»)
         try:
             d = json.loads(r.stdout)
             nachlauf(d)

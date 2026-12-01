@@ -17,6 +17,7 @@ import json, os, sys, urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
+# Eimer-Boden: kaufwille_zeile.gql ruft nach JEDER Antwort eimer_etikette.nachlauf (Einmal-Anlage, kein Massenschreiber).
 from kaufwille_zeile import gql  # noqa: E402
 
 BILD = "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/luxestyle-geschenkkarte.jpg?v=1795782551"

@@ -34,9 +34,15 @@ def plan_laden():
 def fake_repo(name, plan_mut=None, ledger_extra=None, ohne_plan=False):
     d = os.path.join(TMP, name)
     os.makedirs(d + "/automation"); os.makedirs(d + "/dropship")
-    for rel in ("automation/reels_seed.csv", "automation/social_autopilot.sh", "dropship/_pinterest_pins.txt"):
+    for rel in ("automation/social_autopilot.sh", "dropship/_pinterest_pins.txt"):
         if os.path.exists(os.path.join(REAL, rel)):
             shutil.copy(os.path.join(REAL, rel), os.path.join(d, rel))
+    # 01.12.2026: das echte Ledger NICHT mitkopieren — der laufende Autopilot postet seit dem Planende, ein frisches Ledger
+    # macht jedes «still»-Szenario (B, C, F, H) zum Fehlschlag (Test hing am Livezustand, gefallen seit 23.11.). Nur die Kopfzeile.
+    seed = os.path.join(REAL, "automation/reels_seed.csv")
+    if os.path.exists(seed):
+        with open(seed, encoding="utf-8") as src, open(d + "/automation/reels_seed.csv", "w", encoding="utf-8") as dst:
+            dst.write(src.readline())
     if not ohne_plan:
         p = plan_laden()
         if plan_mut:
@@ -92,7 +98,7 @@ r = lauf(REAL, mitte)
 pruefe("A: Ist-Plan, mitten im Plan → kein still", not still(r), r)
 
 print("B) Kanarienvogel: lange nach Planende, Autopilot postet nicht → MUSS «still» melden")
-r = lauf(REAL, nach_ende)
+r = lauf(fake_repo("B"), nach_ende)
 pruefe("B: nach Planende → still YouTube", still(r, "YouTube"), r)
 
 print("C) Kanarienvogel: alle YouTube-Slots nach der Mitte zurückgezogen (status offen, keine mc_ids) → «still»")
