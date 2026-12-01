@@ -1,5 +1,5 @@
 // POST /api/helfer-demo {aufgabe, text} — Gratis-Test ohne Konto mit einem Beispielprofil. 3 pro Tag und IP, 300 pro Tag gesamt.
-import { json, AUFGABEN, aufgabeAusfuehren, llmAvailable, zaehlen } from "../_helfer.mjs";
+import { json, AUFGABEN, aufgabeAusfuehren, llmAvailable, zaehlen, grund } from "../_helfer.mjs";
 
 export const DEMO_PROFIL = {
   firma: "Malerei Muster GmbH", branche: "Malerbetrieb", ort: "Winterthur", ton: "freundlich, direkt, per Sie",
@@ -17,5 +17,5 @@ export async function onRequestPost({ request, env }) {
   if (!(await zaehlen(env, `demo:${ip}:${tag}`, 3, 90000))) return json({ ok: false, fehler: "Heute sind deine 3 Gratis-Tests aufgebraucht. Mit dem 14-Tage-Test kannst du unbegrenzt ausprobieren." }, 429);
   if (!(await zaehlen(env, `demo:alle:${tag}`, 300, 90000))) return json({ ok: false, fehler: "Die Demo ist für heute ausgelastet. Bitte morgen erneut versuchen." }, 429);
   try { const t = await aufgabeAusfuehren(env, aufgabe, text, DEMO_PROFIL); if (!t) throw 0; return json({ ok: true, text: t }); }
-  catch { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte gleich erneut versuchen." }, 502); }
+  catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte gleich erneut versuchen.", grund: grund(e) }, 503); }
 }
