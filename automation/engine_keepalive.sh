@@ -712,6 +712,9 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 [ -f "$REPO_AUTO/chatgpt_briefkasten_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/chatgpt_briefkasten_wache.py" 2>/dev/null || echo "CHATGPT-BRIEFKASTEN: unklar (Wache abgebrochen)"; }
 # 19.10.2026 (Betreiber «openai github haben jetzt mit chat gpt arbeiten leider ohne api»): ChatGPT/Codex liefert über Entwurfs-PRs (Branches codex/*) unter dem Konto des
 # Betreibers. git ls-remote (kein Token, keine API) gegen das Ledger dropship/_codex_gesehen.tsv; ⚠️ = neuer/geänderter Stand, den die Sitzung als DATEN lesen und beurteilen muss.
+# 01.12.2026: gemergte PRs (Basis main, Kopf identisch) trägt codex_pr_zuordnen.py selbst als GEMERGT-BEKANNT ein (höchstens alle 6 h, ~8 API-Aufrufe über `gh`; ohne gh/Netz still,
+# nichts geschrieben) — von 192 Branches waren 151 gemergt, ohne das blieb die Zeile ewig ⚠️ und damit Rauschen. Übrig bleiben offene PRs und Branches ohne PR: die liest die Sitzung.
+[ -f "$REPO_AUTO/codex_pr_zuordnen.py" ] && command -v gh >/dev/null 2>&1 && timeout 200 python3 "$REPO_AUTO/codex_pr_zuordnen.py" --schreiben --max-alter-h 6 >/dev/null 2>&1
 [ -f "$REPO_AUTO/codex_github_wache.py" ] && { timeout 100 python3 "$REPO_AUTO/codex_github_wache.py" 2>/dev/null || echo "CODEX-GITHUB: unklar (Wache abgebrochen)"; }
 # 19.10.2026: die vier genehmigten Klaviyo-DNS-Einträge (send/mtd1/mtd2 + TXT) — nur der Betreiber kann sie bei Namecheap setzen; die Zeile sagt, wann sie öffentlich sichtbar sind (DoH, kein Schlüssel). ⚠️ ab 24.10.
 [ -f "$REPO_AUTO/klaviyo_dns_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/klaviyo_dns_wache.py" 2>/dev/null || echo "KLAVIYO-DNS: unklar (Wache abgebrochen)"; }

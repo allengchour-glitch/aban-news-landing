@@ -60,6 +60,7 @@ AUSNAHMEN = {
     "automation/betreiber_ampel.py": "liest nur",
     "automation/reel_gesicht.py": "liest nur (eigene TSV)",
     "automation/reel_kadenz_wache.py": "liest nur",
+    "automation/jury_sitzung.py": "liest reels_seed.csv nur (Status/Quelle der ready-Reels); schreibt ausschliesslich den Jury-Cache dropship/_gemini_jury.tsv (eine Zeile anhängen), nie die Queue (01.12.2026)",
     "automation/social_vorlauf.py": "liest story_queue.csv nur (Zähler); schreibt Plan/Log/Drossel atomar, die Queues schreiben die Poster über lib/queue_csv",
     "automation/tiktok_reel_post.mjs": "liest nur, nicht gestartet",
     "automation/threads_zwillinge.py": "liest posts_image.csv nur (Bildunterschrift → Produkt); schreibt Plan + /tmp-JSON, nie die Queue",

@@ -53,7 +53,7 @@ def auftrag_lesen(pfad=AUFTRAEGE):
     stand = datetime(int(m[3]), int(m[2]), int(m[1]), int(m[4]), int(m[5]), tzinfo=TZ).astimezone(UTC) if m else None
     zeilen, auftrag, status = [], None, None
     for z in txt.splitlines():
-        h = re.match(r"##\s+Auftrag\s+(\d+)\s+·\s+Status\s+(OFFEN|ERLEDIGT)", z)
+        h = re.match(r"##\s+Auftrag\s+(\d+)\s+·\s+Status\s+(OFFEN|ERLEDIGT|ABGELAUFEN)", z)   # 01.12.2026: ABGELAUFEN = Termine verstrichen, nie geliefert, vom Briefkasten geschlossen (zählt nicht als OFFEN)
         if h:
             auftrag, status = int(h[1]), h[2]
             continue
@@ -296,6 +296,14 @@ def selbsttest():
     os.unlink(f.name)   # 19.10.: Tempdatei nicht liegen lassen (/tmp-Leichen-Klasse)
     if not (st and len(zz) == 1 and zz[0]["netze"] == {"facebook", "instagram", "tiktok"} and zz[0]["termin"].hour == 18):
         fehler.append(f"Auftragstabelle nicht gelesen: {zz}")
+    # 01.12.2026: ABGELAUFEN schliesst einen Auftrag (kein OFFEN → «kein OFFENER Auftrag») statt ewig «offen seit … h» + «Termin ohne Eintrag verstrichen» zu melden
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+        f.write("Stand 18.10.2026 23:45 Zuercher Zeit\n## Auftrag 1 · Status ABGELAUFEN · x\n| 1.1 | katze-1 | Katze | Mi 21.10. 18:30 | Facebook-Reel, Instagram-Reel, TikTok |\n")
+    st2, zz2 = auftrag_lesen(f.name)
+    os.unlink(f.name)
+    e2 = pruefen(jetzt, [], jetzt - timedelta(hours=9), zz2, eigene=set())
+    if not (zz2 and zz2[0]["status"] == "ABGELAUFEN" and e2["zeilen"] == [] and "kein OFFENER Auftrag" in zeile(e2, st2, jetzt)):
+        fehler.append(f"ABGELAUFEN schliesst den Auftrag nicht: {zz2[:1]} {e2['zeilen']}")
     # Pause: Datum in der Zukunft pausiert, Vergangenheit/kaputt/fehlend nie
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write("2026-10-27 Nutzungsgrenze bis Montag\n")

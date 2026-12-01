@@ -172,7 +172,7 @@ def befunde(rows, jetzt, alle=False, termine=None, plan=None):
     return zeilen
 
 
-def nachschub_diagnose(rows, log="/tmp/reel_engine_runner.log"):
+def nachschub_diagnose(rows, log="/tmp/reel_engine_runner.log", librosa_da=None):
     """01.12.2026: die ANGEBOTSSEITE der Lücke. Fünf Tage lang meldete die Wache «IG/FB 119 h, TikTok 110 h, YouTube 122 h» und riet «Poster-Log prüfen» —
     die Ursache stand im Reel-Motor-Log: jeder Schnitt scheiterte mit «ModuleNotFoundError: No module named 'librosa'» (Paket nach dem Container-Wechsel weg),
     also entstand kein einziges Reel und der Vorrat war leer. Zeigt jetzt: wie viele Reels bereitliegen und woran der Reel-Motor zuletzt scheiterte."""
@@ -182,6 +182,17 @@ def nachschub_diagnose(rows, log="/tmp/reel_engine_runner.log"):
         zeilen = open(log, encoding="utf-8", errors="replace").read().splitlines()[-400:]
     except OSError:
         zeilen = []
+    # 01.12.2026 (abends): nur der LAUFENDE Abschnitt zählt. Der Motor schreibt bei jedem (Neu-)Start «=== … Start durch …»; Fehler VOR dem letzten Start gehören
+    # zu einem früheren Container (die 38× «librosa» standen noch 6 Stunden nach der Reparatur in der Zeile und logen einen heutigen Defekt vor).
+    # Dazu die Gegenwart direkt gemessen: fehlt librosa JETZT, steht es in der Zeile — unabhängig davon, was das Log erzählt.
+    start = max((i for i, z in enumerate(zeilen) if z.startswith("=== ") and "Start durch" in z), default=-1)
+    if start >= 0:
+        zeilen = zeilen[start + 1:]
+    if librosa_da is None:
+        import importlib.util
+        librosa_da = importlib.util.find_spec("librosa") is not None
+    if not librosa_da:
+        teile.append("librosa FEHLT in diesem Container (Beat-Raster des Reel-Schnitts; engine_keepalive installiert es)")
     fehler = [z for z in zeilen if "schnitt Exit 1" in z]             # Exit 1 = technischer Fehler (Paket fehlt, Absturz)
     abgelehnt = [z for z in zeilen if "schnitt Exit 3" in z]          # Exit 3 = fachliche Ablehnung (UNGEEIGNET: zu wenig sauberes Material) — normal
     if fehler:
@@ -274,8 +285,18 @@ def test():
     with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf:
         tf.write("→ x [allgemein] A\n   ⛔ schnitt Exit 1: FEHLER: ModuleNotFoundError: No module named 'librosa' → nicht in die Queue\n" * 3)
         logp = tf.name
-    d15 = nachschub_diagnose([{"status": "posted"}], logp)
+    d15 = nachschub_diagnose([{"status": "posted"}], logp, librosa_da=True)
     ok &= d15.startswith("ready 0") and "3× Schnitt-FEHLER" in d15 and "No module named 'librosa'" in d15           # Fall 15: genau der Befund vom 01.12.
+    # Fall 19/20 (abends): alte Fehler VOR dem letzten Start zählen nicht mehr; fehlt das Paket JETZT, steht es in der Zeile
+    with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf3:
+        tf3.write("   ⛔ schnitt Exit 1: FEHLER: ModuleNotFoundError: No module named 'librosa' → nicht in die Queue\n" * 4
+                  + "=== 2026-12-01 21:22:02 Start durch engine_keepalive ===\nKandidaten: 0\n")
+        logr = tf3.name
+    d19 = nachschub_diagnose([{"status": "ready"}], logr, librosa_da=True)
+    ok &= d19 == "ready 1"                                                                                              # Fall 19: Fehler vor dem Start sind Geschichte
+    d20 = nachschub_diagnose([{"status": "ready"}], logr, librosa_da=False)
+    ok &= d20.startswith("ready 1") and "librosa FEHLT" in d20 and "Schnitt-FEHLER" not in d20                           # Fall 20: Gegenwart gemessen, nicht Log-Archäologie
+    os.unlink(logr)
     ok &= nachschub_diagnose([{"status": "ready"}, {"status": "ready"}], "/nicht/da.log") == "ready 2"                # Fall 16: kein Log → nur der Vorrat
     ok &= nachschub_diagnose([], logp.replace(".log", ".gibtsnicht")) == "ready 0"                                      # Fall 17: leerer Vorrat, nichts gescheitert
     with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf2:
