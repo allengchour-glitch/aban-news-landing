@@ -4024,3 +4024,4 @@
 15523938500993	Modell:14+Grösse:3:42	2026-12-01	duschvorhang-mit-digitaldruck-187264
 15503947137409	stecker-eu	2026-12-01	elektrische-nudelmaschine-mit-13-formen-010880
 16748283167111	Farbe:4:4	2026-12-01	kabelloses-tastatur-maus-set-fur-buro-507264
+16748078694791	Farbe:2:2	2026-12-01	zeichentablett-wp5540-usb-22-6-22-1-cm-8f3ab1

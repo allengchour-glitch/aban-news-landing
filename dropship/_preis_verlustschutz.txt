@@ -381196,3 +381196,9 @@
 56217715507585	heben	26.90	29.90	23.55	2026-12-01	sportliche-freizeitschuhe-fur-fruhling-und-her-619600
 56217715540353	heben	26.90	29.90	23.87	2026-12-01	sportliche-freizeitschuhe-fur-fruhling-und-her-619600
 56217715573121	heben	26.90	30.90	24.20	2026-12-01	sportliche-freizeitschuhe-fur-fruhling-und-her-619600
+68122653131143	heben	26.90	27.90	21.77	2026-12-01	kissenhulle-mit-blumenstickerei-628400
+68122653262215	heben	26.90	27.90	21.77	2026-12-01	kissenhulle-mit-blumenstickerei-628400
+68122653393287	heben	26.90	27.90	21.77	2026-12-01	kissenhulle-mit-blumenstickerei-628400
+67844410704263	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
+67844411031943	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
+67844411359623	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
