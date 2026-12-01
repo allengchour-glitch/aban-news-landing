@@ -1,12 +1,11 @@
-# Preis-Verlustschutz — scharf 2026-12-01 21:39 UTC
+# Preis-Verlustschutz — scharf 2026-12-01 21:46 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **2** · Varianten gehoben: **9** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.35× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 2 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **1** · Varianten gehoben: **4** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.33× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 1 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| UFO Anti-Kipp Futterstation | 25.90 | 28.03 | **34.90** | 1.35× |
-| Lidschatten-Palette & Solid Nail Polish | 27.90 | 23.38 | **29.90** | 1.07× |
+| Orthopädisches Schaumstoff-Kissen für Babys | 26.90 | 28.24 | **35.90** | 1.33× |
