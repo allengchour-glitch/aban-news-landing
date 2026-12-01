@@ -1715,6 +1715,19 @@ while true; do
     fi
     tail -1 "$FPW" 2>/dev/null | grep -q -E "⚠️|unklar" && echo "$(tail -1 "$FPW" | cut -c1-220)"
   fi
+  # FAQ-PREISE NACHZIEHEN (01.12.2026, «weiter verb. alles mögliche»): der Preislauf (mindest_stueckgewinn.py) hebt täglich Preise — die Preis-Sätze der
+  # Blöcke «Häufige Fragen» (ChatGPT zitiert sie wörtlich; 25 Landeseiten) wurden falsch (edelstahl-titanarmbaender: «alle unter CHF 25» → nicht mehr wahr), der
+  # Wächter meldet nur wöchentlich. Täglich den Standard-Satz an den Bestand angleichen: nur dieser eine Satz, Sperre, Rücklesen, Ledger
+  # dropship/_faq_preise_nachgezogen.tsv. START-Marke zuerst, FERTIG/Error zuletzt (Aufseher-Konvention: absturz_nachholen/still_gestorben).
+  FPN=/tmp/faq_preise_nachziehen.log
+  if [ -f "$REPO/automation/faq_preise_nachziehen.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$FPN" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$FPN" || still_gestorben "$FPN"; then
+      touch "$FPN"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_faq_preise_nachziehen.lock; flock -n 9 || exit 0; echo \"START \$(date -u +%FT%TZ) faq-preise-nachziehen\"; timeout 600 python3 automation/faq_preise_nachziehen.py --live; rc=\$?; if [ \$rc = 0 ]; then echo \"FERTIG faq-preise-nachziehen\"; else echo \"Error: faq_preise_nachziehen Exit \$rc\"; fi" >> "$FPN" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) faq-preise-nachziehen gestartet"
+    fi
+  fi
   # TOP-30-PRODUKTSEITEN (04.10.2026, 12-Tage-Plan Tag 5): meistbesuchte Landeseiten (30 T, Menschen) täglich auf
   # kaufbar/301, ≥ 5 Bilder (POD ≥ 2), Grössen-Option bei Kleidung (sonst keine Grössentabelle), 4 Empfehlungen.
   # Schreibt nichts im Shop; Mängel stehen im Log und in der Aufseher-Zeile.

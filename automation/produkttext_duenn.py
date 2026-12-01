@@ -937,7 +937,11 @@ def nachpruefen():
                     alt_html[t[1]] = json.loads(t[5])
                 except ValueError:
                     pass
-    treffer, gelesen, duenn = 0, 0, 0
+    treffer, gelesen, duenn, unpruefbar = 0, 0, 0, 0
+    # 01.12.2026: Quellen-Tore (Material/Zahl/Einheit/Set/Stückzahl) brauchen das CJ-Datenblatt. Der Cache liegt in /tmp und war nach dem Container-Wechsel leer (1 Eintrag):
+    # alle 24 «Treffer» vom 01.12. waren Material-/Zahl-/Set-Meldungen für Produkte OHNE Datenblatt im Cache — unprüfbar, nicht falsch. Solche Meldungen zählen
+    # NICHT als Tor-Treffer (sonst bleibt die Schreib-Pipeline nach jedem /tmp-Verlust ewig angehalten), stehen aber als «?»-Zeile und in der Schlusszeile.
+    quellen_klasse = re.compile(r"^(Material «|Zahl \d|Einheit erfunden|Set-Wort|Stückzahl «)")
     for h in hs:
         p = gql(Q, {"h": h})["productByIdentifier"]
         if not p:
@@ -966,12 +970,15 @@ def nachpruefen():
         seo_t = ((p.get("seo") or {}).get("title") or p["title"])      # Shopify speichert seo.title == Titel als null
         if p["status"] == "ACTIVE" and not seo_t.lower().startswith(p["title"].lower()[:40]):
             fehler.append(f"SEO-Titel alt: «{seo_t[:60]}» ≠ «{p['title'][:60]}»")
-        if fehler:
+        if fehler and not cjd.get("data") and all(quellen_klasse.match(x) for x in fehler):
+            unpruefbar += 1
+            print(f"? {h} [{p['status']}]: unprüfbar — kein CJ-Datenblatt im Cache: " + " | ".join(fehler)[:300], flush=True)
+        elif fehler:
             treffer += 1
             print(f"✗ {h} [{p['status']}]: " + " | ".join(fehler)[:400], flush=True)
         else:
             print(f"✓ {h} [{p['status']}]", flush=True)
-    print(f"NACHPRUEFEN: {gelesen} gelesen · {treffer} mit Tor-Treffern · {duenn} noch dünn (Tageslauf)", flush=True)
+    print(f"NACHPRUEFEN: {gelesen} gelesen · {treffer} mit Tor-Treffern · {duenn} noch dünn (Tageslauf) · {unpruefbar} unprüfbar (kein CJ im Cache)", flush=True)
     return treffer
 
 
