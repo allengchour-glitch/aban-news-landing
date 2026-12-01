@@ -149,10 +149,10 @@ AGB = [
     "Les dispositions légales du Code suisse des obligations (CO art. 197 ss) s'appliquent. En cas de défaut, veuillez nous en informer dans un délai "
     "de 30 jours à compter de la réception de la marchandise à l'adresse info@luxestyle.ch. Pour les articles personnalisés, nous vous prions de "
     "nous le signaler dans un délai de 30 jours à compter de la réception (pour un colis qui n'arrive pas : jusqu'à 30 jours après la date de livraison "
-    "prévue). Nous vous prions de signaler immédiatement après sa découverte un défaut que vous ne constatez que plus tard. Vos droits légaux en cas "
+    "prévue). Si vous ne découvrez un défaut que plus tard, nous vous prions de nous le signaler immédiatement après sa découverte. Vos droits légaux en cas "
     "de défaut demeurent réservés.",                                                                               # 33
     "9. RESPONSABILITÉ",                                                                                           # 34
-    "Nous répondons sans limitation de l'intention et de la négligence grave, ainsi que des dommages résultant d'une atteinte à la vie, à "
+    "Nous répondons sans limitation en cas d'intention et de négligence grave, ainsi que des dommages résultant d'une atteinte à la vie, à "
     "l'intégrité corporelle ou à la santé.",                                                                       # 35
     "Pour le surplus, notre responsabilité est limitée – dans la mesure permise par la loi – au dommage prévisible et typique du contrat. Toute "
     "responsabilité pour les dommages indirects, le manque à gagner ou les dommages consécutifs est exclue.",     # 36
