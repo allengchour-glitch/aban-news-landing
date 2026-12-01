@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-30T15:17:02Z",
+ "stand": "2026-12-01T22:32:26Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-   "u": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "t": "SpaceX is planning to launch $19 billion of chips into space every year",
+   "u": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-01T21:31:12Z",
+   "s": "SpaceX and Nvidia revealed the chip configuration for Elon Musk's future Starmind constellation.",
+   "sprache": "en"
+  },
+  {
+   "t": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+   "u": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-01T21:21:29Z",
+   "s": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+   "sprache": "en"
+  },
+  {
+   "t": "Ergo: Amazon präsentiert erstes eigenes Open-Weights-Modell und KI-Chip Trainium3SR",
+   "u": "https://t3n.de/news/amazon-open-weights-modell-ergo-1776417/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-01T20:16:42Z",
+   "s": "Amazon hat auf seiner Hausmesse Re-Invent mit Ergo 1.0 sein erstes eigenes Open-Weights-Modell sowie einen neuen Trainium-KI-Chip vorgestellt. Das offene KI-Modell soll eine US-Alternative zu chinesis…",
+   "sprache": "de"
+  },
+  {
+   "t": "Anzeige: Vibe Coding: Eigene Apps mit KI statt Programmiercode",
+   "u": "https://www.golem.de/news/anzeige-vibe-coding-eigene-apps-mit-ki-statt-programmiercode-2612-215877.html",
+   "q": "Golem",
+   "d": "2026-12-01T17:45:02Z",
+   "s": "Mit Vibe Coding lassen sich Anwendungen ohne Programmierkenntnisse entwickeln. Ein Online-Workshop vermittelt den praktischen Einsatz von ChatGPT zur Softwareentwicklung. (Golem Karrierewelt, Programm…",
+   "sprache": "de"
+  },
+  {
+   "t": "HPE Discover Barcelona: HPE erweitert Private Cloud AI mit Nvidia-B300-GPUs",
+   "u": "https://www.golem.de/news/hpe-discover-barcelona-hpe-erweitert-private-cloud-ai-mit-nvidia-b300-gpus-2612-215876.html",
+   "q": "Golem",
+   "d": "2026-12-01T17:02:01Z",
+   "s": "Zum Start der HPE Discover baut Hewlett Packard Enterprise seine On-Premises-KI-Infrastruktur mit Nvidia weiter aus. Wir berichten, was bisher bekannt ist. (HPE, Prozessor)",
+   "sprache": "de"
+  },
+  {
+   "t": "KI-Sicherheit: Anthropic verzögert nächstes Pre-Training",
+   "u": "https://www.heise.de/news/KI-Sicherheit-Anthropic-verzoegert-naechstes-Pre-Training-11544939.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-01T16:51:00Z",
+   "s": "Anthropic verschiebt das Training neuer Modelle um sechs Wochen. Zudem fordert CEO Dario Amodei temporäre Pausen für die rekursive Selbstverbesserung von KIs.",
+   "sprache": "de"
+  },
+  {
+   "t": "Darauf haben Webseitenbetreiber gewartet: Google ergänzt KI-Reports in der Search Console um Klickzahlen",
+   "u": "https://t3n.de/news/darauf-haben-webseitenbetreiber-gewartet-google-ergaenzt-ki-reports-in-der-search-console-um-klickzahlen-1776362/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-01T16:30:16Z",
+   "s": "In den nächsten Wochen, vielleicht sogar schon Anfang Dezember, sollen Googles Leistungsberichte für generative KI in der Search Console Klickdaten erhalten. Das würde die Sichtbarkeitsanalyse im KI-Z…",
+   "sprache": "de"
+  },
+  {
+   "t": "OpenAI and AWS expand partnership at re:Invent",
+   "u": "https://openai.com/index/openai-aws-reinvent-2026",
+   "q": "OpenAI",
+   "d": "2026-12-01T16:30:00Z",
+   "s": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+   "sprache": "en"
+  },
+  {
+   "t": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "u": "https://huggingface.co/blog/allenai/dr-tulu2",
    "q": "Hugging Face",
-   "d": "2026-11-30T15:10:01Z",
+   "d": "2026-12-01T15:56:55Z",
    "s": "",
    "sprache": "en"
   },
   {
-   "t": "Apple strikes deals with news publishers to make Siri AI more useful",
-   "u": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-30T15:05:53Z",
-   "s": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
-   "sprache": "en"
-  },
-  {
-   "t": "We're rolling out a new model training control for Search Services History.",
-   "u": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
-   "q": "Google AI",
-   "d": "2026-11-30T15:00:00Z",
-   "s": "Manage your Google data with a new setting that lets you opt out of AI training while keeping your Search, Maps, and Shopping history. Update yours.",
-   "sprache": "en"
-  },
-  {
-   "t": "LLM-Readability: Wie du deine Inhalte für Sprachmodelle aufbaust",
-   "u": "https://t3n.de/news/llm-readability-inhalte-aufbau-sprachmodelle-1758412/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-30T14:55:00Z",
-   "s": "Gute Texte allein reichen nicht. Wer in KI-Antworten vorkommen will, muss anders gliedern. Was du an deinen Absätzen ändern musst, mit Vorher-Nachher-Beispiel. weiterlesen auf t3n.de",
-   "sprache": "de"
-  },
-  {
-   "t": "Euroraum nutzt KI ähnlich häufig wie die USA, investiert aber weniger",
-   "u": "https://www.heise.de/news/Euroraum-nutzt-KI-aehnlich-haeufig-wie-die-USA-investiert-aber-weniger-11542246.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-11-30T14:34:00Z",
-   "s": "Viele Beschäftigte im Euroraum nutzen KI bei der Arbeit. Schwache Investitionen könnten Europa laut EZB abhängiger von ausländischer KI-Technik machen.",
-   "sprache": "de"
-  },
-  {
-   "t": "This startup uses AI to predict building and bridge collapses from space",
-   "u": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
-   "q": "TechCrunch AI",
-   "d": "2026-11-30T14:23:06Z",
-   "s": "Caelus Space uses AI and satellite images to detect tiny structural shifts",
-   "sprache": "en"
-  },
-  {
-   "t": "KI-Update kompakt: Verbraucherschutz, Humanity's First Exam, Siri AI, Gaming",
-   "u": "https://www.heise.de/news/KI-Update-kompakt-Verbraucherschutz-Humanity-s-First-Exam-Siri-AI-Gaming-11539087.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-11-30T14:23:00Z",
-   "s": "Das „KI-Update“ liefert drei mal pro Woche eine Zusammenfassung der wichtigsten KI-Entwicklungen.",
-   "sprache": "de"
-  },
-  {
-   "t": "„Digitalisierung ist nie ein IT-Projekt”: Wie eine Ledermanufaktur KI einsetzt",
-   "u": "https://t3n.de/news/digitalisierung-ist-nie-ein-it-projekt-wie-eine-ledermanufaktur-ki-einsetzt-1776009/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-11-30T14:05:24Z",
-   "s": "Artur Wagner digitalisiert die Ledermanufaktur Braun Büffel. Bei t3n Arbeit in Progress teilt er, warum er im mittelständischen Unternehmen zunächst Tools reduziert hat, aber bei Künstlicher Intellige…",
-   "sprache": "de"
-  },
-  {
-   "t": "AutoFA: Towards Targeted AI Improvement",
-   "u": "https://huggingface.co/blog/nvidia/autofa",
+   "t": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "u": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
    "q": "Hugging Face",
-   "d": "2026-11-30T13:56:10Z",
+   "d": "2026-12-01T15:50:26Z",
    "s": "",
-   "sprache": "en"
-  },
-  {
-   "t": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
-   "u": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
-   "q": "MIT Tech Review",
-   "d": "2026-11-30T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. AI learns from us. How can we learn from AI? In this excerpt f…",
    "sprache": "en"
   }
  ]
