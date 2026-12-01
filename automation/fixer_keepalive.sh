@@ -1843,8 +1843,12 @@ fi
   # ---- FR-Stand (05.10.2026, Plan Punkt 10; Nachbesserung: Emoji-Handles dekodiert, None = Lücke): Ampel-Zeile, nur lesen, 1×/Tag ----
   FRS=/tmp/fr_stand.log
   if [ -f "$REPO/automation/fr_stand.py" ]; then
-    if [ ! -f "$FRS" ] || [ "$(( $(date +%s) - $(stat -c %Y "$FRS") ))" -gt 86400 ]; then
-      ( cd "$REPO" && timeout 900 python3 automation/fr_stand.py > "$FRS" 2>&1 )
+    # 01.12.2026: ein Lauf, den ein Container-Neustart oder ein leerer Eimer abwuergt, liess eine LEERE Datei zurueck — dann kam «FR: unklar»
+    # einen ganzen Tag lang. Leer/ohne «FR:»-Zeile + aelter als 30 Min → neu messen (Datei erst NACH dem Lauf schreiben, nie vorher leeren).
+    FRALTER=$(( $(date +%s) - $(stat -c %Y "$FRS" 2>/dev/null || echo 0) ))
+    if [ ! -f "$FRS" ] || [ "$FRALTER" -gt 86400 ] || { ! grep -q 'FR:' "$FRS" 2>/dev/null && [ "$FRALTER" -gt 1800 ]; }; then
+      touch "$FRS"
+      ( cd "$REPO" && timeout 900 python3 automation/fr_stand.py > "$FRS.neu" 2>&1 && grep -q 'FR:' "$FRS.neu" && mv "$FRS.neu" "$FRS" )
     fi
     tail -1 "$FRS" 2>/dev/null | grep -q 'FR:' && echo "$(tail -1 "$FRS")" || echo "FR: unklar (kein Ergebnis in $FRS)"
   fi

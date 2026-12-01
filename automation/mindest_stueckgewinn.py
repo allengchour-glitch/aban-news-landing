@@ -33,8 +33,12 @@ sys.path.insert(0, HIER)
 # Eimer-Etikette (01.12.2026): Der Lauf braucht je Produkt nur ~25–50 Punkte (gemessen: Lesen 25 angefordert/3 tatsächlich), wartete aber bei
 # jedem Stand unter 600 bis zu 20 s, weil ~15 Aufseher-Jobs den gemeinsamen Eimer unten halten → ~2 Produkte/Min. Boden 250/Ziel 500
 # lässt ihn bei ~25 % der Wiederauffüllrate (100/s) arbeiten und dem Eimer weiter einen Boden. Gesetzt VOR dem Import von eimer_etikette.
-os.environ.setdefault("EIMER_BODEN", "250")
-os.environ.setdefault("EIMER_ZIEL", "500")
+# Nur NACHTS (00–06 UTC, Grind ruht 00:00–01:30, weniger Wächter): tagsüber hielt der tiefe Boden den Eimer so niedrig, dass jeder andere
+# Aufseher-Job bei JEDER Antwort wartete (blog_linkziele_wache: 9 Min Laufzeit, 2 s CPU, kein Ergebnis; fr_stand «unklar»). Tags gilt der
+# gemeinsame Vertrag (Boden 600/Ziel 1000, eimer_etikette) — bei ~5 Bestellungen/Woche kostet ein Tag Verzug fast nichts, ein blinder Wächter viel.
+if dt.datetime.utcnow().hour < 6:
+    os.environ.setdefault("EIMER_BODEN", "250")
+    os.environ.setdefault("EIMER_ZIEL", "500")
 MIN = float(os.environ.get("MIN", "8"))
 MAX_FAKTOR = float(os.environ.get("MAX_FAKTOR", "1.6"))
 EXPORT = os.environ.get("EXPORT", "/tmp/kost28.jsonl")

@@ -4021,3 +4021,5 @@
 16747233018247	Farbe:2:2	2026-11-30	stroh-tasche-mit-schultergurt-in-khaki-054592
 16747153752455	Farbe:7+Grösse:4:28	2026-11-30	gurtel-mit-elastischem-handybeutel-fur-outdoor-083cc6
 16747066818951	Grösse:2:2	2026-11-30	wasserdichte-ski-tasche-aus-oxford-0ecc16
+15523938500993	Modell:14+Grösse:3:42	2026-12-01	duschvorhang-mit-digitaldruck-187264
+15503947137409	stecker-eu	2026-12-01	elektrische-nudelmaschine-mit-13-formen-010880
