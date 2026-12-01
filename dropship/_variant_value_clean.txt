@@ -4512,3 +4512,12 @@ gid://shopify/Product/16747062067591	Farbe	4
 gid://shopify/Product/16749703954823	Farbe	1
 gid://shopify/Product/16749711262087	Farbe	1
 gid://shopify/Product/16749896565127	Farbe	1
+gid://shopify/Product/16749898727815	Farbe	11
+gid://shopify/Product/16749904888199	Farbe	1
+gid://shopify/Product/16749906297223	Farbe	6
+gid://shopify/Product/16750067515783	Farbe	20
+gid://shopify/Product/16750068334983	Farbe	5
+gid://shopify/Product/16750194033031	Farbe	10
+gid://shopify/Product/16750382252423	Farbe	1
+gid://shopify/Product/16750382383495	Farbe	2
+gid://shopify/Product/16750387691911	Farbe	8
