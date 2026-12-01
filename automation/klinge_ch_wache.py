@@ -151,8 +151,23 @@ def aus_china(produkt):
     return sku.upper().startswith("CJ")
 
 
+EXPORT_CACHE = "/tmp/klinge_voll_export.jsonl"
+EXPORT_CACHE_MIN = 120   # 01.12.2026: Container startet alle ~10 Min neu; der Export (Bulk + Download) dauert laenger als ein Lauf
+
+
 def voll_export():
-    """Alle aktiven UND gedrafteten Produkte — ueber bulkOperationRunQuery, nicht ueber Suche."""
+    """Alle aktiven UND gedrafteten Produkte — ueber bulkOperationRunQuery, nicht ueber Suche.
+    01.12.2026: Der fertig gelesene Export bleibt 2 h in /tmp liegen; ein Neustart-Lauf nutzt ihn (die Vollstaendigkeitspruefung
+    gegen productsCount bleibt). Vorher kam die Wache seit dem 29.11. nie bis FERTIG — jeder Lauf starb im Export."""
+    try:
+        if os.path.exists(EXPORT_CACHE) and time.time() - os.path.getmtime(EXPORT_CACHE) < EXPORT_CACHE_MIN * 60:
+            alle = export_lesen(open(EXPORT_CACHE, encoding="utf-8").read().splitlines())
+            soll = gql('{a:productsCount(query:"status:active",limit:null){count} d:productsCount(query:"status:draft",limit:null){count}}')["data"]
+            if len(alle) >= 0.97 * (soll["a"]["count"] + soll["d"]["count"]):
+                print(f"  (Export aus dem Zwischenspeicher, {int((time.time() - os.path.getmtime(EXPORT_CACHE)) / 60)} Min alt)")
+                return alle
+    except Exception:  # noqa: BLE001 — Zwischenspeicher kaputt: normal exportieren
+        pass
     d = gql("""mutation($q:String!){bulkOperationRunQuery(query:$q){
                  bulkOperation{id status} userErrors{field message}}}""", {"q": BULK})
     ue = d["data"]["bulkOperationRunQuery"]["userErrors"]
@@ -175,6 +190,11 @@ def voll_export():
         raise RuntimeError("Bulk lief in die Zeitgrenze")
     roh = urllib.request.urlopen(url, timeout=300).read().decode("utf-8")
     alle = export_lesen(roh.splitlines())
+    try:
+        open(EXPORT_CACHE + ".tmp", "w", encoding="utf-8").write(roh)
+        os.replace(EXPORT_CACHE + ".tmp", EXPORT_CACHE)
+    except OSError:
+        pass
     # Vollständigkeit gegen die Zählung: ein zu kurzer Export ist «unklar», nie «0 Befunde».
     soll = gql('{a:productsCount(query:"status:active",limit:null){count} d:productsCount(query:"status:draft",limit:null){count}}')["data"]
     soll = soll["a"]["count"] + soll["d"]["count"]
