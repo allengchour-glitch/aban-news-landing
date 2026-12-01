@@ -47,6 +47,10 @@ PLAN = {
     "schmuck-uhren": ("entfernen", ("TYPE", "Uhren")),
     "wohnen-dekoration": ("und", [("TAG", "EQUALS", "wohnen"), ("TAG", "NOT_EQUALS", "Aufbewahrung")]),
 }
+# 01.12.2026 (Gesamtputz, von Hand mit denselben Hilfsfunktionen — `sichern`/`schreiben`/`gleich`): «schuhe» stand mit 4'901 aktiven Produkten über der Warnschwelle
+# (4'795 am 23.10., +10/Tag). Regelsatz UND[Tag schuhe, Typ ≠ Kinderschuhe] bekam die dritte Regel «Typ ≠ Sportschuhe» → 4'266 aktiv. Die 635 Sportschuhe-Produkte
+# bleiben im Kind «sneaker-sportschuhe» (Regel Tag sneaker ODER sportschuhe, 635 aktiv, 0 Waisen gegengeprüft) und in den Damen-/Herren-Sport-Kindern. Rückweg:
+# Regelsatz «schuhe@2026-12-01…» aus dropship/_filtergrenze_regeln_alt.json zurückschreiben (`--zurueck` kennt «schuhe» nicht, es ist nicht im PLAN).
 MIN_NACH = 500
 # Kind-Kollektion → Regel, die als ODER ergänzt wird, damit der geschnittene Typ im Teilbaum erreichbar bleibt (Eltern-Handle nur zur Doku)
 KIND_ERWEITERN = {"uhren": ("TYPE", "EQUALS", "Uhren")}

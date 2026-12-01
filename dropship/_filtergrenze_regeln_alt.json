@@ -158,5 +158,20 @@
     "condition": "uhren"
    }
   ]
+ },
+ "schuhe@2026-12-01T23:12": {
+  "appliedDisjunctively": false,
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "schuhe"
+   },
+   {
+    "column": "TYPE",
+    "relation": "NOT_EQUALS",
+    "condition": "Kinderschuhe"
+   }
+  ]
  }
 }
