@@ -23655,3 +23655,5 @@ gid://shopify/Product/16747062067591	Farbe	gid://shopify/ProductOptionValue/6000
 gid://shopify/Product/16747062067591	Farbe	gid://shopify/ProductOptionValue/60008018444679	Green	Grün	2026-12-01T13:50Z
 gid://shopify/Product/16747062067591	Farbe	gid://shopify/ProductOptionValue/60008018477447	Grey	Grau	2026-12-01T13:50Z
 gid://shopify/Product/16749703954823	Farbe	gid://shopify/ProductOptionValue/60002184462727	White B	Weiss B	2026-12-01T13:50Z
+gid://shopify/Product/16749711262087	Farbe	gid://shopify/ProductOptionValue/60008019263879	White	Weiss	2026-12-01T13:50Z
+gid://shopify/Product/16749896565127	Farbe	gid://shopify/ProductOptionValue/60003042853255	Floral Blue	Blau geblümt	2026-12-01T13:50Z

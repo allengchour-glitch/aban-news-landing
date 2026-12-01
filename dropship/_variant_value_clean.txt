@@ -4510,3 +4510,5 @@ gid://shopify/Product/16748998492551	Farbe	1
 gid://shopify/Product/16745255993735	Farbe	3
 gid://shopify/Product/16747062067591	Farbe	4
 gid://shopify/Product/16749703954823	Farbe	1
+gid://shopify/Product/16749711262087	Farbe	1
+gid://shopify/Product/16749896565127	Farbe	1
