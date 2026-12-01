@@ -381057,3 +381057,6 @@
 56169452962177	heben	26.90	29.90	23.72	2026-12-01	trendige-outdoor-freizeitschuhe-602100
 56169452994945	heben	26.90	29.90	23.88	2026-12-01	trendige-outdoor-freizeitschuhe-602100
 56169453027713	heben	26.90	30.90	24.05	2026-12-01	trendige-outdoor-freizeitschuhe-602100
+67948179816839	heben	26.90	30.90	24.42	2026-12-01	10-teiliges-silikon-kuchenhelfer-set-10-stuck-3739d2
+67948179849607	heben	26.90	27.90	21.88	2026-12-01	10-teiliges-silikon-kuchenhelfer-set-10-stuck-3739d2
+67948179882375	heben	26.90	30.90	24.32	2026-12-01	10-teiliges-silikon-kuchenhelfer-set-10-stuck-3739d2
