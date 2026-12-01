@@ -1,8 +1,8 @@
 # Judge.me-Wache — unechte Bewertungen (nur lesen)
 
-Stand: 2026-11-29 16:15 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 95 s
+Stand: 2026-12-01 07:29 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 213 s
 
-**JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17012 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 2 neu seit der letzten Messung ⚠️ SCHREIBT WEITER**
+**JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17012 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
 
 Hausregel: NIE Fake-Reviews (UWG). Die Wache LIEST nur — jeder Befund ist ein Entscheid fuer einen Menschen:
 ausblenden = `PUT https://judge.me/api/v1/reviews/<id>` mit `{"curated":"spam"}` (privater Token + shop_domain),
