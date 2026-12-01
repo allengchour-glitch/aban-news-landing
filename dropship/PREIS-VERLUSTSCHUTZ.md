@@ -1,16 +1,17 @@
-# Preis-Verlustschutz — scharf 2026-12-01 15:47 UTC
+# Preis-Verlustschutz — scharf 2026-12-01 16:26 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **6** · Varianten gehoben: **62** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.12× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 6 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **7** · Varianten gehoben: **44** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.08× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 7 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Atmungsaktive Canvas-Sneaker für Herren | 24.90 | 22.35 | **27.90** | 1.12× |
-| Herren Rucksack mit Sprachsteuerung | 25.90 | 21.93 | **27.90** | 1.08× |
-| Freizeitschuhe High-Top Stoff | 25.90 | 21.38 | **26.90** | 1.04× |
-| Lazy Semi Slipper Canvas-Schuhe | 25.90 | 20.96 | **26.90** | 1.04× |
-| Manueller Gemüseschneider für den Haushalt | 25.90 | 21.40 | **26.90** | 1.04× |
-| Fitness-Expander mit Zugseil für Zuhause | 32.90 | 30.06 | **37.90** | 1.15× |
+| Gesteppter Wäschekorb aus Baumwolle | 25.90 | 22.91 | **28.90** | 1.12× |
+| Kork-Babyschuhe für Mädchen mit Schnalle | 25.90 | 20.75 | **26.90** | 1.04× |
+| Tisch-Organizer zum Einhängen | 25.90 | 21.44 | **26.90** | 1.04× |
+| Multifunktionaler Laptop-Rucksack mit USB-Anschl | 25.90 | 21.12 | **26.90** | 1.04× |
+| Wasserdichter Laptop-Rucksack für Herren | 25.90 | 21.95 | **27.90** | 1.08× |
+| Retro-Rucksack für Laptop und Reise | 25.90 | 21.66 | **27.90** | 1.08× |
+| Bohemian Plateau-Sandalen mit Schmetterlingsperl | 25.90 | 25.84 | **32.90** | 1.27× |

@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-01 10:11 UTC
+# Social-Lernen — Stand 2026-12-01 16:26 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pinterest 449 · Facebook-Reels 99 · YouTube 90 → **687 Inhalte**; 3 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 269 · TikTok 152 · Pinterest 449 · Facebook-Reels 99 · YouTube 90 → **688 Inhalte**; 3 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -11,7 +11,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.41 | 1.34 | ja |
-| gadget | 46 | 1.25 | 1.01 | ja |
+| gadget | 47 | 1.23 | 1.00 | ja |
 | mode | 115 | 1.23 | 1.00 | ja |
 | kinder | 30 | 1.22 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
@@ -19,7 +19,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | allgemein | 158 | 1.03 | 1.00 | ja |
 | schmuck | 32 | 0.99 | 1.00 | ja |
 | home | 156 | 0.98 | 0.99 | ja |
-| kueche | 48 | 0.96 | 0.98 | ja |
+| kueche | 48 | 0.96 | 0.99 | ja |
 
 ### Hooks
 
@@ -66,7 +66,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | instagram 09–12 | 42 | 1.02 | 0.97 | ja |
 | youtube 15–18 | 33 | 1.02 | 1.18 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
-| instagram 15–18 | 40 | 1.00 | 0.95 | ja |
+| instagram 15–18 | 41 | 0.99 | 0.95 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | pinterest 12–15 | 16 | 0.99 | 0.89 | ja |
 | instagram 06–09 | 28 | 0.94 | 0.87 | ja |
@@ -87,13 +87,13 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| #techschweiz | 30 | 1.75 | 1.24 | ja |
-| #technik | 31 | 1.54 | 1.13 | ja |
+| #techschweiz | 31 | 1.69 | 1.20 | ja |
 | #abendkleid | 4 | 1.52 | 2.26 | ja |
+| #technik | 32 | 1.50 | 1.11 | ja |
 | #haarspange | 3 | 1.50 | 1.38 | ja |
 | #keks | 3 | 1.50 | 1.38 | ja |
 | #hundeliebe | 9 | 1.49 | 1.16 | ja |
-| #gadgets | 39 | 1.40 | 1.10 | ja |
+| #gadgets | 40 | 1.37 | 1.10 | ja |
 | #luftbefeuchter | 8 | 1.37 | 1.91 | ja |
 | #rucksack | 4 | 1.34 | 1.09 | ja |
 | #haustiere | 31 | 1.34 | 1.01 | ja |
@@ -109,8 +109,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | #pflege | 18 | 1.25 | 1.03 | ja |
 | #stimmungslicht | 11 | 1.24 | 1.05 | ja |
 | #wohnaccessoires | 4 | 1.24 | 1.24 | ja |
+| #wohnideen | 28 | 1.22 | 1.12 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
-| #wohnideen | 28 | 1.21 | 1.12 | ja |
 | #accessoires | 10 | 1.21 | 1.10 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
 | #traktor | 3 | 1.21 | 1.09 | ja |
@@ -120,18 +120,18 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | #wasserwellenlampe | 4 | 1.20 | 1.06 | ja |
 | #fashionschweiz | 52 | 1.20 | 1.00 | ja |
 | #smartwatch | 4 | 1.19 | 1.20 | ja |
+| #christbaumdecke | 3 | 1.18 | 1.40 | ja |
 | #onlineshopping | 109 | 1.18 | 1.00 | ja |
 | #homedecor | 44 | 1.17 | 1.00 | ja |
-| #christbaumdecke | 3 | 1.16 | 1.40 | ja |
 | #sneaker | 4 | 1.16 | 1.38 | ja |
 | #zuhause | 51 | 1.16 | 1.00 | ja |
 | #katze | 10 | 1.15 | 1.06 | ja |
+| #weihnachtsbaum | 4 | 1.14 | 1.17 | ja |
 | #gemuesehobel | 5 | 1.14 | 1.08 | ja |
 | #kuechenhelfer | 5 | 1.14 | 1.08 | ja |
-| #shoppingschweiz | 100 | 1.14 | 0.99 | ja |
+| #shoppingschweiz | 101 | 1.13 | 0.98 | ja |
 | #zirkonia | 4 | 1.13 | 1.15 | ja |
 | #haustier | 54 | 1.13 | 1.00 | ja |
-| #weihnachtsbaum | 4 | 1.13 | 1.17 | ja |
 | #weihnachtsgeschenk | 18 | 1.12 | 1.07 | ja |
 | #duftbefeuchter | 10 | 1.12 | 1.42 | ja |
 | #alltag | 109 | 1.11 | 1.00 | ja |
@@ -165,7 +165,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.41 | 1.34 | ja |
-| gadget | 46 | 1.25 | 1.01 | ja |
+| gadget | 47 | 1.23 | 1.00 | ja |
 | mode | 115 | 1.23 | 1.00 | ja |
 | kinder | 30 | 1.22 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
@@ -173,7 +173,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | allgemein | 158 | 1.03 | 1.00 | ja |
 | schmuck | 32 | 0.99 | 1.00 | ja |
 | home | 156 | 0.98 | 0.99 | ja |
-| kueche | 48 | 0.96 | 0.98 | ja |
+| kueche | 48 | 0.96 | 0.99 | ja |
 
 ### Zeitfenster (Schweizer Zeit, je Kanal)
 
@@ -200,7 +200,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 | youtube 15–18 | 33 | 1.02 | 1.18 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
 | tiktok 00–03 | 1 | 1.00 | 1.01 | vorläufig |
-| instagram 15–18 | 40 | 1.00 | 0.95 | ja |
+| instagram 15–18 | 41 | 0.99 | 0.95 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | pinterest 12–15 | 16 | 0.99 | 0.89 | ja |
 | instagram 06–09 | 28 | 0.94 | 0.87 | ja |
@@ -289,8 +289,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 268 · TikTok 152 · Pi
 
 | Kanal Format | n | Median-Score |
 |---|---:|---:|
+| instagram karussell | 60 | 12.5 |
 | instagram bild | 116 | 15 |
-| instagram karussell | 59 | 13 |
 | instagram reel | 93 | 37 |
 | tiktok reel | 152 | 271 |
 | facebook reel | 99 | 11 |

@@ -692,3 +692,6 @@ slug:fell-schnuffelmatte-fur-hunde
 pid:15508446314881
 slug:rhinestone-kalenderuhr-fur-herren
 slug:eleganter-kerzenhalter-gold-marmor
+slug:transparente-acryl-tischlampe-mit-touch-steuer
+slug:deko-set-glitzer-kronleuchter-papier-folie-fga49667
+name:dekosetglitzerkronleuchter
