@@ -15,6 +15,8 @@ WAS ES TUT (je Produkt): title, body_html, product_type, meta_title, meta_descri
   · POD/Editor-Produkte (Tags printful|pod|selbst-gestalten|gelato) und Kostüm-Produkte werden nie angefasst.
 
   python3 automation/fr_uebersetzen.py [--live] [--max N] [handle ...]     # ohne --live: Trockenlauf (übersetzt+prüft, schreibt nichts)
+  Kollektionen: Handle mit Präfix «c:» (z. B. c:beauty-pflege); Ledger-Handle ebenfalls «c:…». Welche Seiten dran sind: `python3 automation/fr_stand.py`
+  (Zeile «/fr-Landeseiten … mit Lücke», nach echten französischen Besuchen sortiert).
   python3 automation/fr_uebersetzen.py --selbsttest
   python3 automation/fr_uebersetzen.py --zurueck
 """
@@ -168,6 +170,16 @@ def _gql():
 
 def lesen(h):
     gql = _gql()
+    if h.startswith("c:"):
+        # Kollektion (01.12.2026): Handle mit Präfix «c:»; Felder title/body_html/meta_title/meta_description (FELDER ∩ translatableContent)
+        c = gql('query($h:String!){p:collectionByIdentifier(identifier:{handle:$h}){id handle title translations(locale:"fr"){key value outdated}}}',
+                {"h": h[2:]})["p"]
+        if not c:
+            return None
+        c.update({"status": "ACTIVE", "tags": [], "productType": "", "options": [], "handle": h})
+        tc = gql('query($i:ID!){t:translatableResource(resourceId:$i){translatableContent{key value digest}}}', {"i": c["id"]})["t"]["translatableContent"]
+        c["_tc"] = {x["key"]: x for x in tc}
+        return c
     p = gql('query($h:String!){p:productByIdentifier(identifier:{handle:$h}){id handle status tags title productType descriptionHtml '
             'seo{title description} options{id name} translations(locale:"fr"){key value outdated}}}', {"h": h})["p"]
     if not p:
@@ -262,6 +274,11 @@ def selbsttest():
     return 0
 
 
+def _trockenpfad(h):
+    """Ablage der geprüften Trockenlauf-Übersetzung (Kollektions-Handle «c:x» → Datei «c_x.json»)."""
+    return "/tmp/fr_trocken/" + h.replace(":", "_").replace("/", "_") + ".json"
+
+
 def main():
     a = sys.argv[1:]
     if "--selbsttest" in a:
@@ -288,7 +305,21 @@ def main():
             continue
         qu = quelle(p)
         fr, befund = {}, []
+        pf = _trockenpfad(h)
+        if "--aus-trocken" in a and os.path.exists(pf):
+            # Ergebnis des Trockenlaufs übernehmen (spart das zweite Groq-Kontingent), aber nur, wenn der deutsche Text seither gleich blieb
+            # UND jedes Feld die Prüfung noch besteht
+            try:
+                j = json.load(open(pf, encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                j = {}
+            if j.get("de") == qu and j.get("fr"):
+                fr = {k: v for k, v in j["fr"].items() if k in qu and not pruefe(k, qu[k], v)}
+                if len(fr) == len(qu):
+                    print(f"  aus Trockenlauf übernommen: {h[:48]}", flush=True)
         for k, de in qu.items():
+            if k in fr:
+                continue
             try:
                 v, b = uebersetze(k, de)
             except Exception as e:  # noqa: BLE001
@@ -304,7 +335,7 @@ def main():
             n_skip += 1
             continue      # nur komplette Produkte schreiben (Titel ohne Text wäre ein Mischmasch)
         os.makedirs("/tmp/fr_trocken", exist_ok=True)
-        json.dump({"handle": h, "de": qu, "fr": fr}, open(f"/tmp/fr_trocken/{h}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({"handle": h, "de": qu, "fr": fr}, open(pf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         try:
             n = registrieren(p, fr, live)
         except Exception as e:  # noqa: BLE001
