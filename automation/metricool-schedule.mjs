@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import { runLimitOderEnde } from './lib/run_limit.mjs';
+import { formatAus } from './lib/social_formate.mjs';   // 01.12.2026: Betreiber «keine Bild-Beiträge mehr, nur Videos» (dropship/_social_formate_aus.txt)
 
 // 19.10.2026: MAX_PER_RUN=0 = PAUSE (Exit 0), ungültiger Wert = Exit 1 — beides VOR Token, Queue und Netz (lib/run_limit.mjs).
 // Früher fiel «0» (wie «abc» und «0x10») auf den Standard und plante bis zu 50 Posts.
@@ -85,7 +86,13 @@ const header = rows[0];
 const idx = Object.fromEntries(COLS.map(c=>[c, header.indexOf(c)]));
 const data = rows.slice(1);
 const get = (r,k)=> (r[idx[k]]||'').trim();
-const ready = data.filter(r => get(r,'status')==='ready' && get(r,'media_url') && get(r,'publish_date'));
+// 01.12.2026 (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos»): jede Zeile hier ist EIN Medium. Ist «bild» aus, plant dieser Poster
+// nur noch Videos; Bilder bleiben auf «ready» liegen (Karussells laufen über ig_karussell_post.mjs, nicht über diese Queue).
+const BILD_AUS = formatAus('bild');
+const istVideo = u => /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(u || '');
+const ready = data.filter(r => get(r,'status')==='ready' && get(r,'media_url') && get(r,'publish_date')
+                          && !(BILD_AUS && !istVideo(get(r,'media_url'))));
+if (BILD_AUS && data.some(r => get(r,'status')==='ready' && get(r,'media_url') && !istVideo(get(r,'media_url')))) console.log('ℹ️ Format «bild» ist AUS (Betreiber 01.12.2026) — Einzelbilder dieser Queue werden nicht geplant.');
 if(ready.length===0){ console.log('Nichts mit status=ready.'); process.exit(0); }
 
 console.log(`Metricool: ${ready.length} Posts · userId=${USER} blogId=${BLOG} · TZ=${TZ}${DRY?' · DRY':''}`);

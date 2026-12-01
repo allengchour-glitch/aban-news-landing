@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import { publishAt } from './lib/publish_at.mjs';
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
 import { runLimitOderEnde } from './lib/run_limit.mjs';
+import { formatAus } from './lib/social_formate.mjs';   // 01.12.2026: Betreiber «keine Bild-Storys mehr, nur Videos» (dropship/_social_formate_aus.txt)
 // 19.10.2026: MAX_PER_RUN=0 = PAUSE (Exit 0), ungültiger Wert = Exit 1 — erste Anweisung des Posters, vor Pause-Datei,
 // Token, Queue, Lock und Netz (lib/run_limit.mjs). Früher: «0» → 1 Story, «abc» → Standard.
 const MAX = runLimitOderEnde({ standard: 1 });
@@ -187,7 +188,12 @@ const queueWrite = () => { queueSchreiben(CSV, _queueBasis, rows); _queueBasis =
 const header = rows[0];
 const idx = Object.fromEntries(COLS.map(c=>[c, header.indexOf(c)]));
 const data = rows.slice(1);
+// 01.12.2026 (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos»): ist «story_bild» aus, fallen alle Bild-Karten (type=image / leer) heraus —
+// Video-Stories (type=video) blieben erlaubt. Der Poster prüft das SELBST (Autopilot, Planer, Routinen, Einzelaufrufe starten dieselbe Datei).
+const bildStoryAus = formatAus('story_bild');
+if (bildStoryAus) console.log('ℹ️ Format «story_bild» ist AUS (Betreiber 01.12.2026) — Bild-Storys werden nicht gepostet, Video-Stories schon.');
 const due = data.filter(r => (r[idx.status]||'').trim()==='ready' && (r[idx.media_url]||'').trim()
+  && !(bildStoryAus && (r[idx.type]||'image').trim().toLowerCase() !== 'video')   // 01.12.2026: Bild-Storys aus
   && !socialPause({ id: r[idx.id] }, _socialPause)   // 13.10. Anlass-Sperre (story-<handle[:74]> per Präfix)
   && ((r[idx.scheduled_date]||'').trim()==='' || (r[idx.scheduled_date]||'').trim() <= today));
 if(due.length===0){ console.log('Keine Story fällig.'); process.exit(0); }

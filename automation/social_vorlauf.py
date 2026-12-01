@@ -34,6 +34,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 import metricool_planer_wache as W  # noqa: E402  (holen, termin, netze, handle, token — nur lesend)
+import social_formate as SF  # noqa: E402  (01.12.2026: Formate, die der Betreiber abgeschaltet hat — dropship/_social_formate_aus.txt)
 
 TZ = ZoneInfo("Europe/Zurich")
 UTC = timezone.utc
@@ -326,6 +327,8 @@ def slots_erzeugen(regeln, jetzt_utc, planer, plan, nur=None):
         for fmt, zeiten in regeln["raster"].items():
             if nur and fmt not in nur:
                 continue
+            if SF.planer_format_aus(fmt):
+                continue   # 01.12.2026 (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos»): für abgeschaltete Formate entstehen keine neuen Slots
             for hhmm in zeiten:
                 h, m = map(int, hhmm.split(":"))
                 lokal = datetime(tag.year, tag.month, tag.day, h, m, tzinfo=TZ)
@@ -393,6 +396,8 @@ def tt_trend_modus():
 
 def poster_aufruf(slot_name, slot, regeln):
     fmt = slot["format"]
+    if SF.planer_format_aus(fmt):
+        return 0, "format aus (Betreiber 01.12.2026: keine Bild-Beiträge/Bild-Storys) — stopp gesetzt, Poster nicht gestartet"   # Gürtel zum Hosenträger: die Schleife erreicht das nie
     cmd, extra = POSTER[fmt]
     env = {**os.environ, **extra, "PUBLISH_AT": slot["termin_utc"], "NODE": NODE}
     if fmt == "tiktok" and tt_trend_modus() == "an":
@@ -599,7 +604,8 @@ def plan_lauf(max_min=35, nur=None, max_slots=10**9):
     format_leer = set()
     offene = offene_sortieren([(von_iso(s["termin_utc"]), n) for n, s in plan["slots"].items()
                                if s["status"] in ("offen", "fehler", "leer") and von_iso(s["termin_utc"]) > jetzt() + timedelta(minutes=regeln["mindest_vorlauf_min"])
-                               and (not nur or s["format"] in nur)], plan)
+                               and (not nur or s["format"] in nur)
+                               and not SF.planer_format_aus(s["format"])], plan)   # 01.12.2026: schon offene Slots abgeschalteter Formate werden nicht mehr bedient
     tag_zaehler = {}
     for p in planer:
         te = eintrag_utc(p)

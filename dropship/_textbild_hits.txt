@@ -19267,3 +19267,7 @@ gid://shopify/Product/16749701726599	42->0	Baby-Winter-Strampler mit Reissversch
 gid://shopify/Product/16749703954823	104->3	Baby-Body-Sets Frühling Herbst (Grün, Rot)
 gid://shopify/Product/16749744652679	11->0	RGB-Atmungslicht Gaming-Maus mit 7 Tasten
 gid://shopify/Product/16749898727815	47->0	Boys Autumn Clothing Set – 3-teiliger Anzug
+gid://shopify/Product/16749900464519	11->0	Vertikale Pen-Maus – 4-Tasten, 1600 DPI, 2,4 GHz
+gid://shopify/Product/16749903806855	87->0	Kurzärmliger Strampler mit grauen Shorts und Fliege
+gid://shopify/Product/16749905510791	145->0	Baumwoll-3-Teiliges Strampler-Set
+gid://shopify/Product/16750066565511	16->1	USB-Flugsteuerungs-Joystick

@@ -25,9 +25,13 @@ import { mitFolgen, fbText as fbTextLib } from './lib/fb_text.mjs';   // 07.10.:
 import fs from 'node:fs';
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
 import { runLimitOderEnde } from './lib/run_limit.mjs';
+import { formatAusOderEnde } from './lib/social_formate.mjs';   // 01.12.2026: Betreiber «keine Bild-Beiträge mehr, nur Videos» (dropship/_social_formate_aus.txt)
 // 19.10.2026: MAX_PER_RUN=0 = PAUSE (Exit 0), ungültiger Wert = Exit 1 — erste Anweisung des Posters, vor Pause-/Format-Dateien,
 // Token, Queue, Lock und Netz (lib/run_limit.mjs). Früher: «0» → 1 Post, «abc» → Standard.
 const MAX = runLimitOderEnde({ standard: 1 });
+// 01.12.2026 (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos … sonst legt sie morgen wieder Bild-Beiträge an»):
+// Der Poster prüft das Format SELBST — Autopilot, Vorlauf-Planer, Routinen, Workflows und Einzelaufrufe starten dieselbe Datei. Exit 0, nichts gepostet.
+formatAusOderEnde('bild');
 const _socialPause = pauseSchluessel();
 const FORMATE = (()=>{ try { return JSON.parse(fs.readFileSync(new URL('./data/kanal_formate.json', import.meta.url),'utf8')); } catch { return {}; } })();
 import { execFileSync as _exf } from 'node:child_process';

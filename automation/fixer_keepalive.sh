@@ -2758,6 +2758,21 @@ KLT=/tmp/test_klingen_tor.log
     fi
   fi
 
+  # 01.12.2026 SOCIAL-FORMAT-WACHE (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos … sonst legt sie morgen wieder Bild-Beiträge an»;
+  # auch gute Karussells / Karussell mit verschiedenen Produkten sind erlaubt). Regel: dropship/_social_formate_aus.txt, Wächter in den Postern, im Autopiloten
+  # und im Vorlauf-Planer. DIESE Wache liest den Metricool-Planer (nur lesen, ~2 s, alle 2 h) und meldet jeden Einzelbild-Beitrag / jede Bild-Story, die NACH dem
+  # Regel-Zeitpunkt gesendet wird — gleich von wem (Autopilot, Planer, fremde Sitzung, Codex, von Hand). Zeile nur bei ⚠️/unklar; sonst bleibt der Tick still.
+  SFW=/tmp/social_format_wache.log
+  if [ -f "$REPO/automation/social_format_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$SFW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 7200 ] || absturz_nachholen "$SFW"; then
+      ( cd "$REPO" && timeout 120 python3 automation/social_format_wache.py >> "$SFW" 2>&1 || echo "SOCIAL-FORMAT: unklar (Exit $?)" >> "$SFW" )
+    fi
+    if [ -s "$SFW" ] && tail -n 1 "$SFW" | grep -qE "⚠️|unklar"; then
+      echo "$(date -u +%H:%M) $(tail -n 1 "$SFW")"
+    fi
+  fi
+
   # 20.10.2026: METRICOOL-AMPEL-KANARIENVOGEL — «still: TikTok/YouTube» las die PLANUNGSZEIT (Ledger posted_at) statt der
   # Sendezeit der Vorlauf-Slots (Fehlalarm bei laufendem Posten). Taeglich rein lesend (~10 s); faellt er, kippt die Ampel
   # wieder in Dauer- oder Nie-Alarm. Der Test ueberspringt sich selbst, wenn der Plan keine Slots mehr traegt.

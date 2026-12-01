@@ -66,6 +66,12 @@ faellig() {                              # $1 = Markendatei, $2 = Mindestabstand
   [ $(( $(date +%s) - $(stat -c %Y "$1") )) -ge "$2" ]
 }
 
+# 01.12.2026 (Betreiber «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos … sonst legt sie morgen wieder Bild-Beiträge an»):
+# dropship/_social_formate_aus.txt (eine Zeile je Format: «bild», «story_bild»). Gilt AUCH in den Postern selbst (lib/social_formate.mjs) und im
+# Vorlauf-Planer — hier wird nur das Anstossen gespart (kein Bau von Story-Karten, keine Jury-Aufrufe, kein Log-Rauschen alle 15 Minuten).
+# Karussells (ig_karussell_post.mjs), Reels/Videos und Pinterest-Pins bleiben an.
+format_aus() { grep -qixE "[[:space:]]*$1[[:space:]]*" "${SOCIAL_FORMATE_DATEI:-dropship/_social_formate_aus.txt}" 2>/dev/null; }
+
 while true; do
   # 23.09.2026: Ein kaputter Meta-Token stoppt NUR Instagram/Facebook. Vorher beendete er mit `continue` den ganzen
   # Durchlauf — TikTok, YouTube und Pinterest (Metricool, eigener Zugang) waeren mit dem Meta-Datenzugang (05.10.) still mitgestorben.
@@ -143,7 +149,7 @@ while true; do
     export FB_PAGE_ACCESS_TOKEN="$TOKEN"
     export SKIP_THREADS=1                  # Threads bleibt aus, bis dort Publikum da ist.
 
-    if faellig "$MARKE_BILD" "$BILD_ABSTAND"; then
+    if ! format_aus bild && faellig "$MARKE_BILD" "$BILD_ABSTAND"; then
       echo "$(date -u +%H:%M) Bildpost fällig"
       MAX_PER_RUN=1 $NODE automation/social-autopost-meta.mjs; rc=$?
       if [ $rc -eq 0 ]; then touch "$MARKE_BILD"
@@ -154,7 +160,7 @@ while true; do
     # STORY (30.09.2026): Karte 1080×1920 aus einem nie geposteten Produkt (story_bauen.py: Jury Pflicht, Produkt-Ledger,
     # git_sichern), dann story-autopost-meta.mjs (IG-Story + FB-Foto-Story, post_guard-Ledger). Stories haben per API
     # weder Link noch Caption — Marke, Preis und luxestyle.ch stehen im Bild.
-    if faellig "$MARKE_STORY" "$STORY_ABSTAND"; then
+    if ! format_aus story_bild && faellig "$MARKE_STORY" "$STORY_ABSTAND"; then
       echo "$(date -u +%H:%M) Story fällig"
       SREADY=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('social/story_queue.csv',encoding='utf-8')) if r.get('status')=='ready'))" 2>/dev/null || echo 0)
       [ "$SREADY" -lt 1 ] && { SCHARF=1 N=1 timeout 900 python3 automation/story_bauen.py | grep -E '✅|⛔|FERTIG|Kandidaten' || true; }
@@ -198,14 +204,14 @@ while true; do
     fi
     # 27.09.2026: Bildpost + Karussell ebenfalls ueber Metricool (gleiche Poster, gleiche Wachen, Weg per WEG=metricool).
     if { [ -n "${METRICOOL_USER_TOKEN:-}" ] || [ -s /tmp/metricool.env ]; }; then
-      if faellig "$MARKE_BILD" "$BILD_ABSTAND"; then
+      if ! format_aus bild && faellig "$MARKE_BILD" "$BILD_ABSTAND"; then
         echo "$(date -u +%H:%M) Bildpost faellig (Metricool, Instagram + Facebook)"
         if WEG=metricool MAX_PER_RUN=1 $NODE automation/social-autopost-meta.mjs; then touch "$MARKE_BILD"
         else echo "$(date -u +%H:%M) Bildpost (Metricool) fehlgeschlagen (Marke bleibt alt)"; fi
       fi
       # 30.09.2026: Stories auch ohne Meta (Datenzugang endet 05.10.) — story-autopost-meta.mjs WEG=metricool plant
       # instagramData/facebookData type STORY (Entwurf-Test 30.09.: beide als STORY angelegt, gelöscht).
-      if faellig "$MARKE_STORY" "$STORY_ABSTAND"; then
+      if ! format_aus story_bild && faellig "$MARKE_STORY" "$STORY_ABSTAND"; then
         echo "$(date -u +%H:%M) Story faellig (Metricool, Instagram + Facebook)"
         SREADY=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('social/story_queue.csv',encoding='utf-8')) if r.get('status')=='ready'))" 2>/dev/null || echo 0)
         [ "$SREADY" -lt 1 ] && { SCHARF=1 N=1 timeout 900 python3 automation/story_bauen.py | grep -E '✅|⛔|FERTIG|Kandidaten' || true; }
