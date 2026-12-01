@@ -31,6 +31,20 @@ EINTRAEGE = [
     ("TXT", DOMAIN, "klaviyo-site-verification=XWqMAD"),
 ]
 WARNT_AB = dt.date(2026, 10, 24)      # pending seit 17.10. + 7 Tage
+# 01.12.2026: Klaviyo selbst meldet die Sendedomain als verifiziert (get_sending_domains, Konnektor, nur in einer Sitzung lesbar) — das hält diese Datei fest, damit die
+# Zeile nicht bei jedem Stundenlauf eine längst erledigte Sitzungsaufgabe («lesen, bei verified=false anstossen») ausgibt. Format: eine Zeile «JJJJ-MM-TT aktiv <Text>».
+# Steht dort nicht «aktiv» oder fehlt die Datei, bleibt die Aufgabe wie bisher; ist ein DNS-Eintrag weg (n < 4), gilt die Marke NICHT (⚠️ wie zuvor).
+import os as _os
+VERIFIZIERT = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "dropship", "_klaviyo_dns_verifiziert.txt")
+
+
+def verifiziert_marke(pfad=None):
+    """→ Text der Marke («2026-12-01 aktiv …») oder None."""
+    try:
+        z = open(pfad or VERIFIZIERT, encoding="utf-8").readline().strip()
+    except OSError:
+        return None
+    return z if " aktiv" in z[:20] else None
 
 
 def doh(name, typ):
@@ -72,13 +86,15 @@ def messen(abfrage=doh):
     return sichtbar, fehler
 
 
-def zeile(sichtbar, fehler, heute=None):
+def zeile(sichtbar, fehler, heute=None, marke=None):
     heute = heute or dt.date.today()
     if fehler:
         return f"KLAVIYO-DNS: unklar ({'; '.join(fehler)[:120]})"
     n = sum(1 for s in sichtbar if s)
     fehlt = [f"{typ} {name.replace('.' + DOMAIN, '') if name != DOMAIN else '@'}" for (typ, name, _), s in zip(EINTRAEGE, sichtbar) if not s]
     if n == len(EINTRAEGE):
+        if marke:
+            return f"KLAVIYO-DNS: 4/4 sichtbar · Sendedomain verifiziert ({marke[:60]})"
         return "KLAVIYO-DNS: 4/4 sichtbar → Sitzung: Klaviyo get_sending_domain 3438728 lesen, bei verified=false create_sending_domain_verification_job (nach Betreiber-OK)"
     kopf = "⚠️ KLAVIYO-DNS" if heute >= WARNT_AB else "KLAVIYO-DNS"
     return f"{kopf}: {n}/4 sichtbar (fehlt: {', '.join(fehlt)}) — Betreiber-Klick bei Namecheap, dropship/KONNEKTOREN-STAND-2026-10-19.md KL-2"
@@ -116,6 +132,25 @@ def selbsttest():
     z = zeile(s, e, dt.date(2026, 10, 25))
     if s != [True, False, False, False] or "1/4" not in z or "fehlt: CNAME mtd1._domainkey, CNAME mtd2._domainkey, TXT @" not in z:
         f.append(f"teilweise: {s} | {z}")
+    # 01.12.2026: Marke «aktiv» schweigt die Sitzungsaufgabe, aber nur bei 4/4 (fehlt ein Eintrag, bleibt die Warnung); ohne «aktiv» bleibt die Aufgabe
+    s4, e4 = messen(alle_da)
+    z_mit = zeile(s4, e4, marke="2026-12-01 aktiv")
+    z_ohne = zeile(s4, e4, marke=None)
+    s1, e1 = messen(teils)
+    z_teil = zeile(s1, e1, dt.date(2026, 10, 25), marke="2026-12-01 aktiv")
+    if "Sitzung:" in z_mit or "verifiziert" not in z_mit or "Sitzung:" not in z_ohne or not z_teil.startswith("⚠️") or "verifiziert" in z_teil:
+        f.append(f"Marke: {z_mit} | {z_ohne} | {z_teil}")
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as d:
+        m = _os.path.join(d, "marke.txt")
+        if verifiziert_marke(m) is not None:
+            f.append("Marke ohne Datei muss None sein")
+        open(m, "w", encoding="utf-8").write("2026-12-01 pending\n")
+        if verifiziert_marke(m) is not None:
+            f.append("Marke 'pending' darf nicht gelten")
+        open(m, "w", encoding="utf-8").write("2026-12-01 aktiv send.luxestyle.ch\n")
+        if not verifiziert_marke(m):
+            f.append("Marke 'aktiv' muss gelten")
     print("SELBSTTEST klaviyo_dns_wache:", "OK" if not f else "FEHLER " + " | ".join(f))
     return 0 if not f else 1
 
@@ -124,7 +159,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
         s, e = messen()
-        print(zeile(s, e))
+        print(zeile(s, e, marke=verifiziert_marke()))
         sys.exit(0)
     if a == ["--selbsttest"]:
         sys.exit(selbsttest())

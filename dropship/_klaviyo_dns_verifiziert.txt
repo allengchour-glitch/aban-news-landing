@@ -1,0 +1,1 @@
+2026-12-01 aktiv send.luxestyle.ch (Klaviyo-Sendedomain 3438728, 5/5 DNS-Einträge verified, gemessen per get_sending_domains)

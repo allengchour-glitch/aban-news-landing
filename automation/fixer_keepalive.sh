@@ -3414,6 +3414,9 @@ KLT=/tmp/test_klingen_tor.log
     ALTER=$(( $(date +%s) - $(stat -c %Y "$GS" 2>/dev/null || echo 0) ))
     if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$GS"; then
       touch "$GS"   # 21.09.2026: Anspruch VOR dem Start — die Tor-Frage ist das Log-Alter, und ein Lauf, der erst nach Minuten schreibt (oder am Shopify-Platz wartet), wurde nach 120 s ein zweites Mal gestartet (Bewertungs-Import 2x gemessen)
+      # 01.12.2026: Kanarienvögel der Rauchzubehör-Regel VOR dem scharfen Lauf (Kfz-«Zigarettenanzünder» ist Zubehör, die Ware «Zigarettenanzünder» nicht; 3 Mutationen rot).
+      ( cd "$REPO" && timeout 60 python3 automation/google_kanal_saeubern_test.py >/dev/null 2>&1 ) \
+        || echo "$(date -u +%H:%M) ⚠️ SÄUBERER-KANARIEN rot (automation/google_kanal_saeubern_test.py) — Rauchzubehör-Regel prüfen"
       ( cd "$REPO" && SEIT=7 setsid bash -c "exec 9>/tmp/lock_google_kanal_saeubern.lock; flock -n 9 || exit 0; exec python3 automation/google_kanal_saeubern.py" >> "$GS" 2>&1 9>&- & )
       echo "$(date -u +%H:%M) google-kanal-saeuberer (live, 7 Tage) gestartet"
     fi
