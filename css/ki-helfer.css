@@ -90,3 +90,5 @@
 .kh-prose{max-width:760px}.kh-prose h2{margin-top:32px}.kh-prose p,.kh-prose li{color:var(--kh-mute)}
 @media (prefers-reduced-motion:reduce){.kh *{transition:none!important}}
 .kh section[id]{scroll-margin-top:72px}
+.kh-branchen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.kh-branchen-liste{display:flex;flex-wrap:wrap;gap:8px}

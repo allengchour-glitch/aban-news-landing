@@ -24,6 +24,42 @@
     bewertung: ["⭐⭐⭐⭐⭐ Sehr sauber gearbeitet, pünktlich und freundlich. Gerne wieder!", "⭐⭐ Arbeit ok, aber zwei Tage später als abgemacht und niemand hat Bescheid gegeben."],
     social: ["Wir haben ab Montag eine neue Lehrtochter im Team", "Herbstaktion: Fensterläden auffrischen vor dem Winter"],
   };
+  // Demo: Beispielfirmen je Branche (die Malerei nutzt BEISPIELE oben)
+  var BRANCHEN = {
+    maler: { name: "Malerei Muster GmbH", label: "Maler" },
+    coiffeur: { name: "Coiffeur Muster", label: "Coiffeur", bsp: {
+      offerte: ["Hoi, ich heirate im Juni und brauche Hochsteckfrisur und Make-up für mich und zwei Brautjungfern. Was würde das kosten?", "Was kostet bei euch Färben und Schneiden für schulterlange Haare?"],
+      mail: ["Habt ihr am Samstagmorgen noch einen Termin frei? Kann ich mit TWINT zahlen?", "Ich muss meinen Termin morgen um 10 Uhr leider absagen, bin krank. Ist das ein Problem?"],
+      bewertung: ["⭐⭐⭐⭐⭐ Super Schnitt, endlich jemand, der zuhört!", "⭐⭐ Musste trotz Termin 25 Minuten warten, und die Farbe ist dunkler als besprochen."],
+      social: ["Neue Mitarbeiterin Lea ab Dezember im Team", "Weihnachtsgutscheine jetzt im Salon erhältlich"] } },
+    elektriker: { name: "Elektro Muster AG", label: "Elektriker", bsp: {
+      offerte: ["Guten Tag, wir möchten in unserer Garage eine Wallbox für unser Elektroauto installieren lassen. Was kostet das ungefähr?", "Bitte Offerte für 4 neue Steckdosen im Wohnzimmer, Altbau Luzern."],
+      mail: ["Bei uns ist seit heute Morgen in der Küche der Strom weg, die Sicherung springt immer wieder raus. Können Sie kommen?", "Wie lange dauert es ungefähr, bis Sie einen Termin für eine Lampenmontage haben?"],
+      bewertung: ["⭐⭐⭐⭐⭐ Schnell, sauber und hat alles erklärt.", "⭐⭐ Rechnung war deutlich höher als am Telefon gesagt."],
+      social: ["Wir installieren jetzt auch Wallboxen", "Tipp: FI-Schalter einmal im Jahr testen"] } },
+    restaurant: { name: "Restaurant Muster", label: "Restaurant", bsp: {
+      offerte: ["Guten Tag, wir sind eine Firma mit 25 Personen und suchen für den 12. Dezember einen Raum mit Weihnachtsessen. Haben Sie Platz und was kostet ein Menü?", "Können wir bei Ihnen für 14 Personen einen Geburtstag feiern? Mit Apéro."],
+      mail: ["Habt ihr auch vegane Gerichte? Und darf mein Hund mit?", "Ich habe gestern meinen Schal bei euch liegen lassen, grau, Wolle. Habt ihr ihn gefunden?"],
+      bewertung: ["⭐⭐⭐⭐⭐ Beste Rösti der Stadt und super freundlicher Service!", "⭐⭐ Essen gut, aber wir haben 50 Minuten auf die Hauptspeise gewartet."],
+      social: ["Neu: Wildkarte ab Oktober", "Mittagsmenü der Woche"] } },
+    garage: { name: "Garage Muster GmbH", label: "Garage", bsp: {
+      offerte: ["Guten Tag, mein VW Golf (2017, 95 000 km) muss in die MFK. Was kostet die Vorbereitung ungefähr?", "Bitte Offerte für Winterreifen wechseln und einlagern, 4 Räder auf Felgen."],
+      mail: ["Beim Bremsen quietscht es seit einer Woche. Ist das gefährlich und wann haben Sie Zeit?", "Kann ich während der Reparatur einen Ersatzwagen haben?"],
+      bewertung: ["⭐⭐⭐⭐⭐ Ehrlich beraten, nicht mehr gemacht als nötig.", "⭐⭐ Auto war einen Tag später fertig als versprochen, niemand hat angerufen."],
+      social: ["Jetzt Termin für den Reifenwechsel buchen", "Wir haben eine neue Diagnose-Station"] } },
+    treuhand: { name: "Treuhand Muster AG", label: "Treuhand", bsp: {
+      offerte: ["Guten Tag, ich habe eine Einzelfirma (Grafikdesign) und suche jemanden für Buchhaltung und Steuererklärung. Was kostet das pro Jahr?", "Wir gründen eine GmbH und brauchen Hilfe bei Buchhaltung und MWST. Bitte um Offerte."],
+      mail: ["Bis wann muss ich meine Unterlagen für die Steuererklärung 2026 abgeben?", "Ich habe einen Brief vom Steueramt bekommen, den ich nicht verstehe. Können Sie das anschauen?"],
+      bewertung: ["⭐⭐⭐⭐⭐ Kompetent und schnell, endlich Ordnung in der Buchhaltung.", "⭐⭐ Musste dreimal nachfragen, bis ich eine Antwort bekam."],
+      social: ["Erinnerung: Steuerunterlagen bis Ende März", "Neu im Team: unsere Lernende Sara"] } },
+  };
+  var BRANCHE_WORT = [[/coiffeur|friseur|barbershop|kosmetik|nagel|wimpern|haar/, "coiffeur"], [/elektr|solar|smart-home|waermepump|ladestation/, "elektriker"],
+    [/restaurant|gastro|cafe|pizzeria|imbiss|baecker|konditor|catering|foodtruck|eisdiele/, "restaurant"], [/kfz|garage|auto|reifen|motorrad|wohnmobil/, "garage"],
+    [/steuer|treuhand|buchhaltung|wirtschaftspruef|finanzberat/, "treuhand"]];
+  function brancheAusUrl() {
+    try { var c = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase(); for (var i = 0; i < BRANCHE_WORT.length; i++) if (BRANCHE_WORT[i][0].test(c)) return BRANCHE_WORT[i][1]; } catch (e) {}
+    return "maler";
+  }
   var TITEL = { offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
   var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
 
@@ -34,7 +70,7 @@
     function setze(a) {
       aufgabe = a; tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.aufgabe === a)); });
       if (lab) lab.textContent = EINGABE[a];
-      bsp.innerHTML = ""; (BEISPIELE[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
+      var quelle = opt.beispiele ? opt.beispiele() : BEISPIELE; bsp.innerHTML = ""; (quelle[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
       var gesperrt = opt.erlaubt && opt.erlaubt.indexOf(a) < 0;
       los.disabled = !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : "");
     }
@@ -42,7 +78,7 @@
     los.addEventListener("click", function () {
       var text = feld.value.trim(); if (text.length < 10) { meld(m, "Bitte mindestens 10 Zeichen eingeben.", "fehler"); return; }
       los.disabled = true; var alt = los.textContent; los.textContent = "Entwurf wird geschrieben …"; meld(m, ""); aus.classList.add("leer"); aus.textContent = "Einen Moment …";
-      api(opt.pfad, { aufgabe: aufgabe, text: text }, opt.schluessel && opt.schluessel()).then(function (j) {
+      api(opt.pfad, Object.assign({ aufgabe: aufgabe, text: text }, opt.extra ? opt.extra() : {}), opt.schluessel && opt.schluessel()).then(function (j) {
         los.disabled = false; los.textContent = alt;
         if (j.ok) { aus.classList.remove("leer"); aus.textContent = j.text; kop.hidden = false; if (opt.fertig) opt.fertig(j, aufgabe, text); }
         else { aus.textContent = ""; aus.classList.add("leer"); meld(m, j.fehler || "Fehler.", "fehler"); if (opt.fehler) opt.fehler(j); }
@@ -55,7 +91,22 @@
 
   // Seite: Angebot
   function angebot() {
-    var d = $("#demo"); if (d) werkzeug(d, { pfad: "helfer-demo" });
+    var d = $("#demo");
+    if (d) {
+      var br = brancheAusUrl();
+      var w = werkzeug(d, { pfad: "helfer-demo", extra: function () { return { branche: br }; }, beispiele: function () { return BRANCHEN[br].bsp || BEISPIELE; } });
+      var leiste = $(".kh-branchen", d), liste = $(".kh-branchen-liste", d), unter = $("#demo-firma");
+      var waehle = function (k) {
+        br = k; if (unter) unter.textContent = "Mit unserer Beispielfirma «" + BRANCHEN[k].name + "». Dreimal pro Tag gratis, ohne Konto.";
+        $$(".kh-chip", liste).forEach(function (c) { var an = c.dataset.branche === k; c.setAttribute("aria-pressed", String(an)); c.style.borderStyle = an ? "solid" : ""; c.style.color = an ? "var(--kh-fg)" : ""; });
+        var aktiv = $(".kh-tab[aria-selected=\"true\"]", d); w.setze(aktiv ? aktiv.dataset.aufgabe : "offerte");
+      };
+      if (leiste && liste) {
+        Object.keys(BRANCHEN).forEach(function (k) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.dataset.branche = k; c.textContent = BRANCHEN[k].label; c.onclick = function () { waehle(k); }; liste.appendChild(c); });
+        leiste.hidden = false;
+      }
+      waehle(br);
+    }
     fetch("/data/ki-helfer-stripe.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (s) {
       $$("[data-plan]").forEach(function (a) {
         var p = s && s[a.dataset.plan];

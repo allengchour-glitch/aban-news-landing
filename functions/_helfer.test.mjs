@@ -114,6 +114,10 @@ await call(demo.onRequestPost, { aufgabe: 'offerte', text: 'Wohnzimmer 25 m2 str
 await call(demo.onRequestPost, { aufgabe: 'offerte', text: 'Wohnzimmer 25 m2 streichen bitte' }, { ip: '5.5.5.5' });
 r = await call(demo.onRequestPost, { aufgabe: 'offerte', text: 'Wohnzimmer 25 m2 streichen bitte' }, { ip: '5.5.5.5' }); ok(r.s === 429, 'Demo 3 pro Tag');
 r = await call(demo.onRequestPost, { aufgabe: 'offerte', text: 'x'.repeat(1600) }, { ip: '5.5.5.6' }); ok(r.s === 400, 'Demo Länge');
+llmCalls.length = 0; r = await call(demo.onRequestPost, { aufgabe: 'mail', text: 'Habt ihr am Samstag noch einen Termin frei?', branche: 'coiffeur' }, { ip: '5.5.5.7' });
+ok(r.s === 200 && llmCalls.at(-1).system.includes('Coiffeur Muster') && !llmCalls.at(-1).system.includes('Malerei'), 'Demo Branche Coiffeur');
+r = await call(demo.onRequestPost, { aufgabe: 'mail', text: 'Habt ihr am Samstag noch einen Termin frei?', branche: 'constructor' }, { ip: '5.5.5.7' });
+ok(r.s === 200 && llmCalls.at(-1).system.includes('Malerei Muster'), 'Demo unbekannte Branche = Malerei');
 
 // --- Löschen
 r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht');
