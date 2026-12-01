@@ -1,27 +1,24 @@
 {
- "stand": "2026-11-30T15:37Z",
- "gescannt": 57073,
- "seiten": 229,
+ "stand": "2026-12-01T13:06Z",
+ "gescannt": 57297,
+ "seiten": 230,
  "vollstaendig": true,
- "blocker": 16,
+ "blocker": 12,
  "klassen": {
   "Promotional overlay on image": 9,
   "Item pending processing": 2,
-  "Image processing or experiencing delays": 2,
-  "Unable to show image": 1,
-  "Image not processed": 1,
-  "Image too small": 1
+  "Restricted adult content": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4737,
+ "anzeigen_meldungen": 4521,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
    "tragbares-water-flosser-set-639900",
    "hupfball-fur-kinder-und-erwachsene-616200",
+   "kabelloses-15w-schnellladepad-25e6c7",
    "business-travel-rucksack-mit-laptopfach-025280",
    "focallure-plumpmax-lip-glow-high-shine-591616",
-   "handradiger-nuss-und-kasebrecher-619100",
    "6-farben-wasserfester-nude-matt-lippenstift-798464",
    "faltbare-doppel-futternapfe-fur-unterwegs-411328",
    "luna-lampe-3d-magnetische-mondleuchte-130944"
@@ -30,33 +27,26 @@
    "manikure-set-family-portrait-gem-box-205504",
    "handbemalte-3d-blumen-nagel-milch-tee-212864"
   ],
-  "Unable to show image": [
-   "outdoor-sportrucksack-fur-klettern-25-l-5c336a"
-  ],
-  "Image not processed": [
-   "hundestrickpullover-fur-kleine-hunde-380096"
-  ],
-  "Image too small": [
-   "baby-fotokleid-aus-wolle-und-baumwolle-73dc13"
-  ],
-  "Image processing or experiencing delays": [
-   "manner-sneaker-aus-wildleder-all-season-46d8cb",
-   "casual-sneaker-fur-herren-atmungsaktiv-761792"
+  "Restricted adult content": [
+   "kabelloser-huft-sticker-fur-zuhause-677184"
   ]
  },
  "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 14
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 4
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 1772,
+  "Missing shipping info in some countries [LI]": 1674,
   "Alcoholic beverages [LI]": 3
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 63,
+  "Personalized advertising: personal hardships": 65,
   "Personalized advertising: legal restrictions": 6,
-  "Personalized advertising: Identity and belief": 3
+  "Personalized advertising: Identity and belief": 3,
+  "Personalized advertising: Sexual interests": 1
  },
- "ziel_leer": {},
+ "ziel_leer": {
+  "Restricted adult content": 1
+ },
  "lieferlaender": [
   "CH",
   "LI"
@@ -110,12 +100,14 @@
    "krauter-feuchtigkeitspflege-fur-gelenke-605300",
    "schwangerschafts-stutzkissen-fur-seitenlage-601984",
    "schwangerschafts-stutzkissen-fur-die-seite-3fe34c",
+   "kuhlende-warmende-augenmasken-mutze-611000",
    "tattoo-pen-set-mit-motor-und-zubehor-564352",
    "bettkissen-fur-schwangerschaft-und-lendenwirbe-624400",
    "schwangerschaftskissen-fur-seitenlage-613100",
    "smart-armband-zur-sportuberwachung-414528",
    "nackenkissen-mit-massagefunktion-627200",
    "tattoo-und-augenbrauen-maschine-433280",
+   "danhui-hand-tattoo-stift-set-001088",
    "mutterkissen-mit-rucken-und-bauchstutze-633200",
    "halbliegendes-kissen-fur-magen-und-speiserohre-609600",
    "umstands-kleid-mit-ruschensaum-634400",
@@ -139,11 +131,14 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
+  ],
+  "Personalized advertising: Sexual interests": [
+   "kabelloser-huft-sticker-fur-zuhause-677184"
   ]
  },
  "wartet": {
-  "Title under review": 179,
-  "Image under review": 45
+  "Title under review": 146,
+  "Image under review": 44
  },
  "handles_wartet": {
   "Image under review": [
@@ -161,21 +156,20 @@
    "bruder-bworld-fahrradshop-fga063120",
    "smartwatch-mit-sprachassistent-offline-zahlung-602800",
    "dtx-smartwatch-1-78-hd-sport-alarm-356160",
+   "wasserflasche-611200",
    "nagelbohrmaschine-621600",
-   "multifunktionale-reise-und-businesstasche-602600",
    "externes-usb-3-0-dvd-laufwerk-929152",
    "6-teiliges-reise-organizer-set-fur-kleidung-359040",
    "holzkorb-fur-fruchte-und-gemuse-609800",
    "catnip-ball-beissfestes-katzenspielzeug-202880",
-   "eleganter-freizeit-rucksack-fur-damen-925120",
    "bluetooth-wireless-game-controller-823936",
-   "mini-roboter-staubsauger-fur-tastatur-tisch-092288",
    "motorrad-bauchtasche-xiaoman-121792",
    "10-teiliges-silikon-kuchenhelfer-set-986048",
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "elektrischer-rasierer-264576",
    "v-face-gerat-634100",
    "huftstutze-663744",
+   "baseball-wurfmaschine-fur-kinder-394560",
    "multifunktionaler-universal-steckschlussel-132992",
    "peach-blossom-frosted-handgemalte-nagel-316928",
    "eismaschine-fur-zuhause-6b807f",
@@ -184,19 +178,17 @@
    "kopfkissen-fur-nackenstutze-hotellerie-qualita-7a4319",
    "doppelnapf-aus-edelstahl-fur-haustiere-40bc3c",
    "automatischer-wasserspender-3-8l-0969ba",
+   "doppelseiten-schreibtischlampe-fur-bett-621500",
    "korkenzieher-aus-zinklegierung-rose-gold-98ecdf",
    "katzenwasserschussel-aus-keramik-607936",
    "ergonomisches-lendenkissen-mit-hohenverstellun-252f36",
    "business-rucksack-mit-usb-grosser-stauraum-010960",
    "kabinett-sichtschutzvorhang-611000",
    "wandteppich-naturbaum-mit-sternenhimmel-456fc5",
-   "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
-   "wandlampe-mit-warmem-led-licht-30w-700928"
+   "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5"
   ],
   "Title under review": [
-   "zirkon-blumenohrringe-fur-frauen-050562",
    "retro-ohrstecker-fur-damen-860225",
-   "bambusfaser-bettwasche-607300",
    "titan-schneidebrett-mit-griff-611800",
    "hundegurt-zur-fluchtsicherung-medium-large-625500",
    "tpu-schutzhulle-fur-nintendo-switch-470656",
@@ -207,20 +199,14 @@
    "gepolstertes-stuhlkissen-fur-liegestuhle-067264",
    "geweebter-kissenbezug-mit-tufting-muster-271488",
    "vier-jahreszeiten-holland-fleece-sitzkissen-241088",
-   "rundes-cartoon-sofa-kissen-fur-kinder-154816",
    "keramik-schalchen-mit-deckel-639300",
-   "kabellose-kaffeemuhle-mit-usb-ladefunktion-968000",
-   "glatteisen-lockenstab-2-in-1-keramik-844096",
    "handgenahte-sisal-bodenmatte-im-tatami-stil-986240",
    "katzenklettergerust-862080",
-   "lordosenstutze-memory-foam-birnenform-445440",
    "modernes-geometrisches-kissen-hug-299392",
    "kissenbezug-satin-uni-923264",
-   "kissen-mit-roter-oder-dunkelgruner-schleife-623000",
    "elegante-samt-schmuckbox-631500",
    "organizer-tasche-fur-hakelzubehor-615800",
    "nordic-kissenbezug-mit-geometrischem-muster-45-698688",
-   "seiden-nackenkissen-in-u-form-499648",
    "hundehalsband-mit-leine-gentleman-grau-503104",
    "fliegendes-feder-spielzeug-494912",
    "mehrlagiges-asymmetrisches-maxikleid-mit-rusch-619000",
@@ -229,7 +215,6 @@
    "bohemian-strick-kissenbezug-mit-fransen-f7740b",
    "kissenhulle-cloud-chenille-bestickt-706112",
    "hundehalsband-und-leinen-set-red-cowboy-b10f27",
-   "sttwunake-mini-sprachrekorder-8gb-980bf3",
    "supermooi-nudelholz-aus-massivem-nussbaumholz-684992",
    "blumen-perlen-nagel-set-zum-aufkleben-623200",
    "samtiges-hundehalsband-set-mit-leine-schleife-439424",
@@ -247,13 +232,9 @@
    "malen-nach-zahlen-millenniumseule-d71adf",
    "lidschatten-palette-schmetterling-501568",
    "malen-nach-zahlen-rote-blumen-2a0bcc",
-   "kabelloser-glattungskamm-mit-ionen-technologie-286208",
-   "reinigungsburste-fur-das-gesicht-1c1d3f",
    "niedliches-nickerchen-kissen-mit-memory-schaum-918464",
-   "antikollisionsring-fur-blinde-hunde-555200",
    "weicher-hunde-schutzkragen-922112",
    "sicherheits-hundehalsband-fur-outdoor-spazierg-565760",
-   "transparente-fisch-abtropfbox-mit-deckel-767232",
    "8-teiliges-korkbohrer-set-fur-holz-307392",
    "dunkelgrunes-halsband-fur-mittelgrosse-hunde-8b67f4",
    "hundeleine-fur-das-training-1905b8",
@@ -262,7 +243,6 @@
    "besticktes-kissen-mit-quasten-45x45cm-130176",
    "dekokissen-im-nordischen-stil-987328",
    "samt-kissen-mit-bommeln-848704",
-   "hundehalsband-und-leinen-set-mit-tropischen-bl-58e86d",
    "fixierseil-fur-hunde-pflegetisch-e1b5d4",
    "mikrokristallines-mitesser-entfernungsgerat-025f6e",
    "korkenzieher-aus-holz-d30e48",
@@ -274,8 +254,6 @@
    "innovativer-pearlescent-matte-quad-lidschatten-423872",
    "samt-kissenhulle-mit-blatter-stickerei-664704",
    "hyaluron-feuchtigkeitsgel-fur-beauty-gerate-602200",
-   "kissenhulle-mit-blumen-und-vogelstickerei-084928",
-   "dekokissen-im-ethno-stil-mit-quasten-730240",
    "boho-kissenbezug-mit-quasten-052992",
    "teddy-halsband-und-leine-set-5d9b9d",
    "hundeleine-ring-0d28b7",
@@ -302,32 +280,20 @@
    "boho-hundehalsband-037c67",
    "farbverlauf-kochloffel-set-aus-holz-631300",
    "hot-dog-halsband-mit-leine-fur-haustiere-721984",
-   "halsband-set-deep-denim-mit-rosegold-schnalle-003712",
-   "leopardenmuster-rosegold-halsband-mit-leine-sc-373888",
-   "kaffeekapsel-filter-aus-edelstahl-621400",
    "hotel-kissen-feder-samt-optik-waschbar-27846d",
    "diy-rubik-s-cube-diamond-aufbewahrungsbox-043072",
    "3d-augenbrauen-gel-set-451712",
-   "ruckenstutzkissen-fur-burostuhl-169216",
    "striae-lidschatten-nude-169472",
    "hundehalskette-green-checker-34fadd",
    "hundeleine-grau-8819f9",
    "reissfestes-hunde-zugseil-aus-polyester-a3478a",
-   "elegantes-langarm-shirt-fur-damen-633700",
-   "keramikteller-fur-erwachsene-622900",
    "geh-weste-fur-kleine-hunde-5dc179",
    "grosser-usb-luftbefeuchter-fur-auto-zuhause-219008",
    "brustgeschirr-kleiner-dinosaurier-mit-leine-d9be0c",
-   "kamelien-nagelsticker-zum-aufkleben-576512",
    "press-on-nagel-mit-beerenmuster-10-stuck-840128",
    "bambus-stil-keramikschale-in-regenhut-form-603800",
-   "anti-schling-napf-aus-silikon-fur-haustiere-423104",
-   "usb-aroma-diffusor-mit-befeuchter-465152",
-   "hangender-napf-fur-haustiere-313408",
    "kristall-nagelverlangerung-3d-manikure-set-524608",
    "pferde-wandbilder-5er-set-5-stuck-604200",
-   "haltungsgurt-fur-kinder-248512",
-   "doppellagiger-vorhang-mit-sternenmuster-635712",
    "duschvorhang-mit-totenkopfmuster-638144",
    "popfeel-6-farben-glitzer-lidschatten-a7c203",
    "mint-cat-eye-uv-nagel-patch-690304",
@@ -337,25 +303,19 @@
    "halsband-mit-metallschnalle-18c40a",
    "stahl-nagelschneider-set-in-rosegold-nickel-818496",
    "korrekturcreme-fur-augenhelligkeit-611500",
-   "45-farben-lidschatten-fur-den-fruhling-622000",
-   "handgemachter-lippenstift-mit-rosensamen-333440",
    "qixi-valentine-s-day-lippenstift-set-860416",
    "8-farben-eye-shadow-platte-706880",
    "brosche-mit-mikro-pave-glanz-vogel-602100",
-   "katzenpullover-aus-baumwolle-mit-karomuster-619400",
    "hundejacke-aus-lammwolle-fur-herbst-und-winter-603100",
    "haustiermantel-aus-wolle-620100",
    "nackenkissen-mit-memory-schaum-622200",
    "aufbewahrungsbox-fur-obst-und-sussigkeiten-353408",
    "porzellanplatte-7-japanischer-stil-260864",
-   "backform-fur-pizza-und-brot-rechteckig-antihaf-341888",
    "herbst-und-winterweihnachtspullover-fur-hunde-629300",
    "haustierpullover-weihnachten-kirsche-600400",
-   "drahtlose-ladekarte-mit-anti-verlust-tracker-607600",
    "halsband-fur-hunde-mit-jasmin-print-639100",
    "glucksmunze-reise-opossum-600800",
    "flamingo-nylon-halsband-fur-hunde-614900",
-   "gartenstecker-mit-fleischfressender-pflanze-629200",
    "olbestandiger-keramikfliesen-aufkleber-271680",
    "halsband-und-leine-fur-hunde-mit-blumenmuster-638200",
    "wandbehang-mit-landschaftsmuster-619300",
@@ -372,11 +332,12 @@
    "fehlerdiagnosegerat-fur-auto-und-lkw-motoren-9517d2",
    "duschvorhang-agyptisches-madchen-cbb40a",
    "schulter-messenger-tasche-fur-manner-614500",
-   "trendy-rucksack-herren-canvas-820800"
+   "trendy-rucksack-herren-canvas-820800",
+   "professioneller-aufzeichnungsstift-q22-da9294"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 276
+  "Inappropriate image": 274
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -391,6 +352,7 @@
    "tasse-chuchichaeschtli",
    "kissen-chuchichaeschtli",
    "retro-flammen-tischlampe-led",
+   "edelstahl-coffee-to-go-becher",
    "herren-cargo-hose-trail-multi-pocket-outdoor",
    "gaming-headset-637900",
    "augenpflege-schlafmaske-mit-warme-massage-602100",
@@ -402,6 +364,7 @@
    "ice-silk-gesichtsmaske-mit-uv-schutz-622000",
    "uv-schutz-gesichtsmaske-mit-ohrenschlaufen-606900",
    "unisex-wind-und-staubschutz-gesichtsmaske-401536",
+   "vintage-sonnenbrille-mit-quadratischem-rahmen-634100",
    "spitzen-neckholder-top-mit-integrierten-pads-632800",
    "strick-top-mit-eckigem-ausschnitt-und-volantsa-603500",
    "satin-camisole-mit-neckholder-622900",
@@ -424,6 +387,7 @@
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
    "ultraschall-luftbefeuchter-mit-aromatherapie-327744",
    "antigravitations-nebel-feuchter-580ml-354048",
+   "verstellbare-hundeleine-604600",
    "stahlflasche-sport-damen-500-ml-631500",
    "herren-armbanduhr-einfarbig-608700",
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
@@ -491,12 +455,13 @@
    "elektrischer-wein-dekanter-mit-sensor-172800",
    "rucken-spannungsgurt-zur-dekompression-637600",
    "bluetooth-gaming-pistole-fur-shooter-cfa637",
-   "canvas-rucksack-mit-totenkopf-print-068416",
    "led-teelichter-flackernd-batteriebetrieben-594688",
    "4-in-1-bauchtrainer-mit-rebound-funktion-620600",
    "schienbein-und-waden-trainer-602700",
    "straffendes-korperol-set-mit-massagegerat-608300",
    "taktische-2l-trinkrucksack-weste-917440",
+   "nacht-luftbefeuchter-20c14d",
+   "wellenroller-32mm-619700",
    "stilvolle-frauen-tasche-248512",
    "micro-strahl-lifting-apparat-618900",
    "aromatherapie-box-e59a5e",
@@ -523,7 +488,9 @@
    "aroma-diffuser-mit-licht-und-schatteneffekt-a72385",
    "smart-aromatherapie-diffusor-mit-app-steuerung-bc39eb",
    "mond-luftbefeuchter-mit-nachtlicht-2baae1",
+   "baseball-wurfmaschine-fur-kinder-394560",
    "retro-aroma-diffuser-fur-zuhause-10ce6d",
+   "cartoon-space-capsule-kabelloser-luftbefeuchte-4a6e13",
    "doppeltes-lederhalsband-mit-unterlage-636864",
    "gepragter-3d-rucksack-big-face-c41ed3",
    "jedi-survival-chicken-tarn-bergrucksack-4a4cb8",
@@ -594,6 +561,7 @@
    "kompakte-taschenkettensage-mit-parachutennetz-131200",
    "silicone-finger-u-disk-usb-speicherstick-d99b87",
    "kantenpressen-zur-reparatur-von-karosseriefalt-695232",
+   "werkzeuggurteltasche-aus-robustem-oxford-b811f2",
    "shark-design-taschentuchhalter-501907",
    "schleuderkraft-wasserpistole-626c9a",
    "sandstrahlpistole-anti-rost-7d06a2",
@@ -646,28 +614,19 @@
    "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
    "ems-gesichtsslimming-und-v-line-formgerat-616300",
-   "halloween-lava-stein-schadel-lampe-612400",
-   "nachtlicht-mit-push-button-18-12-cm-829952",
-   "led-lichterkette-icicle-3-5-m-96-lampen-559040",
-   "3d-gedruckte-raketen-nachtlampe-cdacd1",
-   "plasma-lichtkugel-elektrisches-nachtlicht-5b59c6",
-   "interaktives-pluschspielzeug-fur-grosse-hunde-635000",
-   "rotierendes-wasserwellen-projektionsnachtlicht-413440",
-   "led-wandlampe-2-w-4-w-6-w-warm-kaltweiss-58bcf3",
-   "tragbarer-smoothie-mixer-mit-650-ml-1a41bc",
-   "babykleidchen-mit-kurbis-aufdruck-langarmlig-937024"
+   "halloween-lava-stein-schadel-lampe-612400"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 57073,
-  "leer": 50732,
-  "leer_prozent": 88.9,
-  "frisch_24h": 1701,
-  "frisch_72h": 2675,
-  "juengste": "2026-11-30T15:36:19Z"
+  "gescannt": 57297,
+  "leer": 51235,
+  "leer_prozent": 89.4,
+  "frisch_24h": 506,
+  "frisch_72h": 2280,
+  "juengste": "2026-12-01T13:05:24Z"
  },
- "dauer_s": 1904,
- "wartet_summe": 224,
+ "dauer_s": 1090,
+ "wartet_summe": 190,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 1,
  "wartet_aeltestes": "2026-10-19"
