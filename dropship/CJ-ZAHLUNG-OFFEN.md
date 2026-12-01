@@ -1,4 +1,4 @@
-# CJ — bezahlbereite Auftraege (Stand 2026-12-01 03:53 UTC)
+# CJ — bezahlbereite Auftraege (Stand 2026-12-01 04:23 UTC)
 
 CJ-Guthaben: **$9.08**. ⚠️ **CJ nimmt Guthaben erst ab USD 2000 an** — der Bestell-Automat kann deshalb NICHT selbst bezahlen. Jeder Auftrag hier braucht einen Klick in der CJ-Konsole.
 
