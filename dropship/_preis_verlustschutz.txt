@@ -380569,3 +380569,9 @@
 67789171327367	heben	27.90	28.90	22.39	2026-12-01	nackenkissen-lordosenstutze-memory-foam-9158f4
 67789171360135	heben	27.90	28.90	22.39	2026-12-01	nackenkissen-lordosenstutze-memory-foam-9158f4
 67789171392903	heben	27.90	28.90	22.39	2026-12-01	nackenkissen-lordosenstutze-memory-foam-9158f4
+67841677984135	heben	27.90	37.90	29.83	2026-12-01	intelligenter-roboterhund-mit-touch-funktion-450048
+67841678016903	heben	27.90	37.90	29.83	2026-12-01	intelligenter-roboterhund-mit-touch-funktion-450048
+67841467842951	heben	24.90	25.90	20.36	2026-12-01	handgepack-reisetasche-615400
+68122732167559	heben	27.90	28.90	22.54	2026-12-01	wein-und-sektglaser-organizer-8l-632500
+68122732233095	heben	27.90	28.90	22.54	2026-12-01	wein-und-sektglaser-organizer-8l-632500
+68122732298631	heben	27.90	28.90	22.54	2026-12-01	wein-und-sektglaser-organizer-8l-632500
