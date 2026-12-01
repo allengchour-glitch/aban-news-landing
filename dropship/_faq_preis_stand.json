@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-01T17:53:51Z",
+ "zeit": "2026-12-01T18:04:47Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -547,7 +547,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 67.90",
     "bis_einstieg": "CHF 67.90",
-    "median": "CHF 26.90"
+    "median": "CHF 27.90"
    },
    "befunde": []
   },
@@ -604,10 +604,130 @@
     "produkte": 19,
     "aktiv": 19,
     "aktiv_onlineshop": 19,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 22.90",
     "bis_einstieg": "CHF 22.90",
     "median": "CHF 17.90"
+   },
+   "befunde": []
+  },
+  "stern-mond-schmuck": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 33.90",
+    "median": "CHF 15.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 54,
+    "aktiv": 42,
+    "aktiv_onlineshop": 42,
+    "ab": "CHF 14.90",
+    "bis": "CHF 33.90",
+    "bis_einstieg": "CHF 33.90",
+    "median": "CHF 15.90"
+   },
+   "befunde": []
+  },
+  "herren-jeans-bootcut": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 48.90",
+    "median": "CHF 25.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 5000,
+      "satz": "alle Jeans starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 16,
+    "aktiv": 16,
+    "aktiv_onlineshop": 16,
+    "ab": "CHF 17.90",
+    "bis": "CHF 48.90",
+    "bis_einstieg": "CHF 47.90",
+    "median": "CHF 25.90"
+   },
+   "befunde": []
+  },
+  "herren-jeans-destroyed": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 56.90",
+    "median": "CHF 24.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Jeans starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 39,
+    "aktiv": 39,
+    "aktiv_onlineshop": 39,
+    "ab": "CHF 17.90",
+    "bis": "CHF 56.90",
+    "bis_einstieg": "CHF 56.90",
+    "median": "CHF 24.90"
+   },
+   "befunde": []
+  },
+  "personalisierte-armbaender": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 77.90",
+    "median": "CHF 17.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 66,
+    "aktiv": 62,
+    "aktiv_onlineshop": 62,
+    "ab": "CHF 14.90",
+    "bis": "CHF 77.90",
+    "bis_einstieg": "CHF 30.90",
+    "median": "CHF 17.40"
    },
    "befunde": []
   }
@@ -615,8 +735,8 @@
  "ohne_block": [
   "futterautomat-fur-katze-527488"
  ],
- "bloecke": 21,
+ "bloecke": 25,
  "abweichungen": 0,
- "geprueft": 22,
- "dauer_s": 12.0
+ "geprueft": 26,
+ "dauer_s": 17.8
 }
