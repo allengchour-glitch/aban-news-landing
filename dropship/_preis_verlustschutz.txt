@@ -383323,3 +383323,16 @@
 67871889260935	heben	26.90	35.90	28.24	2026-12-01	orthopadisches-schaumstoff-kissen-fur-babys-785472
 67871889326471	heben	26.90	35.90	28.24	2026-12-01	orthopadisches-schaumstoff-kissen-fur-babys-785472
 67871889392007	heben	26.90	35.90	28.24	2026-12-01	orthopadisches-schaumstoff-kissen-fur-babys-785472
+67814914818439	heben	24.90	25.90	20.34	2026-12-01	faltbare-volcano-aufbewahrungstasche-602700
+67814914851207	heben	24.90	25.90	20.34	2026-12-01	faltbare-volcano-aufbewahrungstasche-602700
+67814914883975	heben	24.90	25.90	20.34	2026-12-01	faltbare-volcano-aufbewahrungstasche-602700
+67814914916743	heben	24.90	25.90	20.34	2026-12-01	faltbare-volcano-aufbewahrungstasche-602700
+67797548532103	heben	27.90	29.90	23.52	2026-12-01	minimalistische-crossbody-bag-aus-baumwoll-can-621700
+67797548564871	heben	27.90	29.90	23.52	2026-12-01	minimalistische-crossbody-bag-aus-baumwoll-can-621700
+67797548597639	heben	27.90	29.90	23.52	2026-12-01	minimalistische-crossbody-bag-aus-baumwoll-can-621700
+67797548630407	heben	27.90	29.90	23.52	2026-12-01	minimalistische-crossbody-bag-aus-baumwoll-can-621700
+67871825789319	heben	24.90	25.90	20.50	2026-12-01	silikon-gesichtsreinigungsburste-mit-vibration-624300
+67871862653319	sperren	27.90	77.90	62.80	2026-12-01	kompressionsrucksack-mit-usb-ladeanschluss-627700
+67871862686087	sperren	27.90	77.90	62.80	2026-12-01	kompressionsrucksack-mit-usb-ladeanschluss-627700
+67871862718855	sperren	27.90	77.90	62.80	2026-12-01	kompressionsrucksack-mit-usb-ladeanschluss-627700
+67871862751623	sperren	27.90	77.90	62.80	2026-12-01	kompressionsrucksack-mit-usb-ladeanschluss-627700

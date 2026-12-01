@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-01T20:52Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-01T21:49Z
 
-Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
+Aktive gescannt: 30 · ohne Kategorie: 30 · heute gesetzt: 18 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weisses-latzteil-mit-kurzen-armeln-set-fur-mad-544640 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360 · Uhren → Apparel & Accessories > Jewelry > Watches
-- sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81 · Uhren → Apparel & Accessories > Jewelry > Watches
-- holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808 · Uhren → Apparel & Accessories > Jewelry > Watches
-- babykleidung-set-3-teiliger-strampler-521344 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- baby-schlafsack-fur-kinderwagen-4245a5 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Sleepwear
+- kinder-bodysuit-mit-shorts-2-teiliger-set-018240 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- gelbes-gestreiftes-kapuzen-top-und-hose-set-2-5f3b69 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- unisex-baby-set-mit-tier-print-sommertop-short-881920 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- kapuzen-kinderkleidungsset-shirt-hose-baumwoll-602432 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
