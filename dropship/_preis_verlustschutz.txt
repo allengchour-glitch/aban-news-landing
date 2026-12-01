@@ -383420,3 +383420,6 @@
 67879918240135	heben	27.90	29.90	23.84	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
 67879918272903	heben	27.90	29.90	23.84	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
 67879918305671	heben	26.90	27.90	21.78	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67790195294599	heben	26.90	32.90	26.11	2026-12-01	schrage-futterschale-mit-bambusstander-8f5fc0
+67790195327367	heben	26.90	32.90	26.11	2026-12-01	schrage-futterschale-mit-bambusstander-8f5fc0
+67790195360135	heben	26.90	32.90	26.11	2026-12-01	schrage-futterschale-mit-bambusstander-8f5fc0

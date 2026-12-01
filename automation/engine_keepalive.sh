@@ -101,7 +101,9 @@ fi
 # ⚠️ 30.08.: Ein /tmp-Wipe nahm auch die PIP-PAKETE mit — imageio_ffmpeg UND Pillow waren weg,
 # der Symlink zeigte ins Leere und die TikTok-Werkzeuge standen still. Beide werden deshalb
 # bei Bedarf NEU INSTALLIERT, nicht nur verlinkt.
-python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q pillow >/dev/null 2>&1
+# 01.12.2026: «import PIL» reicht nicht — google_bild_ruecklese starb um 05:57 mit «cannot import name '_imaging' from 'PIL'» (das System-Paket unter
+# /usr/lib/python3/dist-packages besitzt das Modul PIL, aber ohne die C-Erweiterung); erst `from PIL import Image` beweist, dass Pillow wirklich läuft.
+python3 -c "from PIL import Image" 2>/dev/null || python3 -m pip install -q pillow >/dev/null 2>&1
 # 27.09.2026: numpy fehlte im frischen Container — schnitt.py (Reel-Schnitt) und meisterwerk_tor.py (Qualitaetstor vor jedem Post) brauchen es.
 python3 -c "import numpy" 2>/dev/null || python3 -m pip install -q numpy >/dev/null 2>&1
 # ⚠️ 17.09.: Derselbe Fall eine Etage tiefer. `hauptbild_ohne_text.py` liest Text AUS Bildern

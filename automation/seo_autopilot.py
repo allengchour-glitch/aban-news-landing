@@ -63,7 +63,8 @@ GUT = re.compile(r"waschbar|orthopäd|test|vergleich|welche|wie|kaufen|für |gr�
 
 
 # ---------------------------------------------------------------- Werkzeuge
-def gql(q, v=None, versuche=8):
+def gql(q, v=None, versuche=12):   # 01.12.2026: 8 → 12 (≈ 90 s → ≈ 210 s Geduld): Such-Boosts, Kategorien u. a. starben morgens (07–11 UTC) an «Throttled»,
+    # weil Preislauf, Importer und Wächter den Eimer gemeinsam leeren; eine abgewiesene Anfrage kostet keine Punkte, Warten schadet also nichts.
     tok = (os.environ.get("SHOPIFY_ADMIN_TOKEN") or open("/tmp/cj_shop_token.txt").read()).strip()
     letzter = ""
     for a in range(versuche):

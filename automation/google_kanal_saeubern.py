@@ -82,6 +82,16 @@ RAUCH_TITEL = re.compile(
 # Bastelbedarf. Ein Gegenmuster statt einer Ausnahmeliste je Wort (Substring-Familie).
 KEIN_RAUCH = re.compile(r'Mixer|Entsafter|Seifen|Kaffeem[üu]hle|Gewürzm[üu]hle|Leinwand|'
                         r'Ölgemälde|Malen nach Zahlen|Diamond Painting|Kostüm|Fasnacht|Spielzeug', re.I)
+# 01.12.2026 (Gesamtputz, gefunden beim ersten Lauf nach vier Throttled-Abstürzen): «Zigarettenanzünder» ist auch die STECKDOSE im Auto. Der Stamm
+# Zigarett\w* nahm «Digitales Auto-Ladegerät für Zigarettenanzünder» und «Auto-Zigarettenanzünder mit USB-Lader und Bluetooth» als Rauchzubehör aus dem
+# Google-Kanal (Kfz-Zubehör verkauft sich dort). Diese Fahrzeug-Wendungen werden vor der Titelprüfung neutralisiert — NUR sie: «Zigarettenanzünder»
+# als Ware («Elektronischer Zigarettenanzünder USB aufladbar»), Aschenbecher, Etuis usw. bleiben Rauchzubehör, und trägt ein Titel daneben ein echtes
+# Rauchwort («Ladegerät für Zigarettenanzünder und Aschenbecher»), greift die Regel weiter. «mit Zigarettenanzünder» wird bewusst NICHT neutralisiert
+# («Taschenlampe mit Zigarettenanzünder» ist eine Rauch-Ware).
+AUTO_STECKDOSE = re.compile(
+    r'f[üu]r\s+(?:den\s+|das\s+|die\s+|dein\w*\s+)?(?:Auto-?\s*|KFZ-?\s*|PKW-?\s*)?Zigarettenanz[üu]nder\w*|'
+    r'(?:Auto|KFZ|PKW)[- ]?Zigarettenanz[üu]nder\w*|'
+    r'Zigarettenanz[üu]nder-?(?:Buchse|Steckdose|Adapter|Splitter|Verteiler|Stecker)\w*', re.I)
 # ⚠️ 28.08.2026 — WARUM DIE STÄMME statt der Wortliste: Am 21.–26.08. legte der Grind NEUN
 # Rauchzubehör-Artikel an, alle ACTIVE im Google-Kanal, sieben davon mit productType
 # «Werkzeug & Heimwerken» (Tags heimwerken/neu/werkzeug) — die Warengruppen-Prüfung oben
@@ -167,7 +177,10 @@ def gql(q, v=None):
                 _f = max(float(_k.get("requestedQueryCost") or 0), 600.0) - float(_t.get("currentlyAvailable") or 0)
                 _r = float(_t.get("restoreRate") or 0)
                 time.sleep(min(30.0, _f / _r + 0.5) if (_f > 0 and _r > 0) else 12.0)
-                if drossel < 12:
+                # 01.12.2026: 12 → 40 Drossel-Versuche. Die Abfrage kostet nur ~146 Punkte (gemessen), aber am Vormittag hielten Preislauf, Importer und
+                # Wächter den Eimer minutenlang darunter: vier Läufe starben dort an «alle Versuche erschöpft» (12 × 3–6 s ≈ 1 min Geduld). Abgewiesene
+                # Anfragen kosten keine Punkte, Warten schadet nicht.
+                if drossel < 40:
                     continue
         except Exception:
             pass
@@ -195,7 +208,7 @@ def pruefen(p):
         if VERBOTEN.search(t):
             return "waffe-verboten", "draft"
         return ("cuttermesser-hausregel", "") if CUTTER.search(t) else ("waffe", "")
-    if typ.lower().startswith("raucher") or {"raucher"} & tags or (RAUCH_TITEL.search(t) and not KEIN_RAUCH.search(t)):
+    if typ.lower().startswith("raucher") or {"raucher"} & tags or (RAUCH_TITEL.search(AUTO_STECKDOSE.sub(' ', t)) and not KEIN_RAUCH.search(t)):
         return "rauchzubehoer", ""
     if EROTIK_TAG & tags or EROTIK_TITEL.search(t):
         return "erotik", "kinder-typ" if typ.strip().lower() in ("kinder", "baby") else ""
