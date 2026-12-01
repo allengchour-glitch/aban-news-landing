@@ -102,6 +102,10 @@ def main():
         items = fr.menue_items(gql)
         for h, (art, arg) in fr.PLAN.items():
             if art == "entfernen":
+                if items and not fr.teilbaum(items, h):
+                    # 01.12.2026: steht nicht (mehr) im Hauptmenü → es gibt keinen Teilbaum, in dem etwas verwaisen könnte. `schmuck-uhren` steht seit der Trennung
+                    # in «Schmuck» und «Uhren» nicht mehr im Menü; vorher meldete die Ampel dafür dauerhaft «Erreichbarkeit nicht prüfbar» (None = unlesbar).
+                    continue
                 w = fr.verwaist(gql, h, arg, items)
                 waisen[h] = None if w is None else w[0]
     except Exception as e:  # Messung darf die Wache nie umwerfen
