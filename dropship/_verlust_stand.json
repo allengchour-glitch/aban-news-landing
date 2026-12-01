@@ -1,7 +1,7 @@
 {
  "wartet_auf_export": false,
  "export": "/tmp/kost28.jsonl",
- "export_alter_h": 15.7,
+ "export_alter_h": 37.6,
  "produkte_im_export": 56853,
  "varianten_mit_ek": 605805,
  "heben": 0,
@@ -14,7 +14,7 @@
  "unklar": 0,
  "erledigt_gesamt": 1967,
  "rest_raus": 0,
- "stand": "2026-11-30",
- "zeit": "2026-11-30T07:58Z",
+ "stand": "2026-12-01",
+ "zeit": "2026-12-01T05:47Z",
  "modus": "scharf"
 }
