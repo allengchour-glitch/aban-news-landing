@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-01 11:38 UTC, Stand 2026-12-01 13:50 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-01 11:38 UTC, Stand 2026-12-01 13:53 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **57'000**
-- Optionen mit englischen Werten (Kandidaten): 1'597
-- Optionen übersetzt: **2** · Werte übersetzt: **7**
-- Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'768
+- Produkte gesehen: **57'325**
+- Optionen mit englischen Werten (Kandidaten): 1'651
+- Optionen übersetzt: **29** · Werte übersetzt: **193**
+- Optionen nur codebereinigt: 2
+- Werte mit unbekanntem Wort (unverändert): 5'001
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 39
+- übersprungen «kleidungsstueck-im-wert»: 41
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -35,6 +35,8 @@
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
 - `16745284796807` [Farbe] **Sommer-Set für Jungen: T-Shirt und Shorts aus Baumwolle** — hose, oberteil · Titel nennt Set: Green shirt | Green stars | Yellow pants | Blue crocodile | Grey pants | Blue shirt | Red crocodile | Blue stars
 - `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | White short sleeve | Pink short sleeve | White shorts | Pink shorts
+- `16750273069447` [Farbe] **Kinderpullover mit Blumenmuster** — weste: Beige Vest | Blue Denim | 038 Blue | 3913 Beige Suit
+- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — hose, jacke: Apricot-Pants | Apricot-Jacket
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -98,5 +100,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 165, `powder` 112, `inner` 92, `french` 84, `core` 81, `elegant` 74, `opp` 72, `size` 70, `high` 70, `one` 67, `cherry` 57, `diamond` 52, `shell` 51, `of` 50, `four` 49, `to` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 41, `chain` 40, `color` 38, `(insole` 36, `star` 35, `weiß` 35, `avocado` 34, `carbon` 34, `×` 33, `end` 33, `space` 33, `light` 32, `tc` 31, `basic` 31, `li` 31, `blossom` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `intergold` 28, `tea` 27, `plush` 27, `two` 26, `gel` 26, `stickers` 26, `deer` 25, `old` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `gun` 24, `rabbit` 24, `you` 24, `three` 23, `eyelashes` 23, `⟨satzbau:menge-vor-nomen⟩` 22, `crown` 22, `love` 21, `inside` 21, `2er` 20, `milk` 20, `no` 20, `titanium` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20
+`⟨satzbau:adjektiv-vor-nomen⟩` 166, `powder` 115, `inner` 92, `french` 84, `core` 81, `elegant` 74, `opp` 72, `size` 70, `high` 70, `one` 67, `cherry` 57, `diamond` 52, `shell` 51, `of` 50, `four` 49, `to` 48, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 41, `chain` 40, `color` 38, `(insole` 36, `star` 35, `weiß` 35, `avocado` 34, `carbon` 34, `×` 33, `end` 33, `space` 33, `light` 32, `tc` 31, `basic` 31, `li` 31, `blossom` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `little` 28, `rabbit` 28, `intergold` 28, `tea` 27, `plush` 27, `two` 26, `old` 26, `gel` 26, `stickers` 26, `deer` 25, `happy` 25, `⟨satzbau:praeposition⟩` 24, `gun` 24, `⟨satzbau:menge-vor-nomen⟩` 24, `bear` 24, `you` 24, `three` 23, `full` 23, `eyelashes` 23, `crown` 22, `love` 21, `inside` 21, `2er` 20, `milk` 20, `no` 20
 

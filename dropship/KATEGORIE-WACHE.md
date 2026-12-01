@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-01T13:36Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-01T13:53Z
 
-Aktive gescannt: 21 · ohne Kategorie: 21 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
+Aktive gescannt: 28 · ohne Kategorie: 28 · heute gesetzt: 17 (SCHARF, CAP 3000) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinder-fleece-jacke-mit-barenmuster-641024 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
-- baby-herbstkleidungsset-doppelschicht-pullover-609900 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- retro-leder-messenger-tasche-ca4357 · Taschen → Luggage & Bags
-- denim-3-teiliges-kinder-set-mit-reissverschlus-327936 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-leggings-herbsthose-aus-100-baumwolle-595264 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Bottoms
+- schmuckschatulle-bow-knot-krone-628900 · Aufbewahrung & Organizer → Apparel & Accessories > Jewelry
+- baby-jumpsuit-winter-mit-dickerem-stoff-629600 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- babyschurzen-set-mit-cartoon-print-828032 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- business-tasche-fur-herren-a9065a · Taschen → Luggage & Bags
+- schachbrett-crossbody-leder-tasche-fur-herren-587776 · Taschen → Luggage & Bags
 
