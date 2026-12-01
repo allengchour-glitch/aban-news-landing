@@ -1,13 +1,12 @@
-# Preis-Verlustschutz — scharf 2026-12-01 21:31 UTC
+# Preis-Verlustschutz — scharf 2026-12-01 21:39 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **3** · Varianten gehoben: **17** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.04× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 3 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **2** · Varianten gehoben: **9** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.35× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 2 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Herren High-Top Sneaker im Korea-Stil | 27.90 | 22.53 | **28.90** | 1.04× |
-| Rutschfeste Freizeit-Sneaker mit Plateau | 27.90 | 22.52 | **28.90** | 1.04× |
-| Atmungsaktive, rutschfeste Herrenschuhe | 27.90 | 22.53 | **28.90** | 1.04× |
+| UFO Anti-Kipp Futterstation | 25.90 | 28.03 | **34.90** | 1.35× |
+| Lidschatten-Palette & Solid Nail Polish | 27.90 | 23.38 | **29.90** | 1.07× |
