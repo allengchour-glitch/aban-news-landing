@@ -380604,3 +380604,10 @@
 67821520224647	heben	26.90	27.90	21.72	2026-12-01	teddy-samt-kissen-mit-stickerei-und-quasten-9211a9
 67821520257415	heben	26.90	27.90	21.72	2026-12-01	teddy-samt-kissen-mit-stickerei-und-quasten-9211a9
 67821520290183	heben	26.90	27.90	21.72	2026-12-01	teddy-samt-kissen-mit-stickerei-und-quasten-9211a9
+67821525369223	heben	26.90	27.90	21.56	2026-12-01	jjrc-jx01-rc-helikopter-mit-hohenhaltung-838656
+67821525401991	heben	26.90	27.90	21.56	2026-12-01	jjrc-jx01-rc-helikopter-mit-hohenhaltung-838656
+67948269109639	heben	26.90	27.90	21.67	2026-12-01	tragbarer-haustier-rucksack-541760
+67948269142407	heben	26.90	29.90	23.30	2026-12-01	tragbarer-haustier-rucksack-541760
+67948269175175	heben	26.90	27.90	21.67	2026-12-01	tragbarer-haustier-rucksack-541760
+67948269207943	heben	26.90	29.90	23.30	2026-12-01	tragbarer-haustier-rucksack-541760
+67948269240711	heben	26.90	27.90	21.67	2026-12-01	tragbarer-haustier-rucksack-541760
