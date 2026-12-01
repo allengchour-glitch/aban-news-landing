@@ -381955,3 +381955,9 @@
 56149470937473	heben	25.90	32.90	26.32	2026-12-01	high-heels-im-romischen-stil-614300
 56149470970241	heben	25.90	33.90	26.65	2026-12-01	high-heels-im-romischen-stil-614300
 56149471003009	heben	25.90	33.90	26.97	2026-12-01	high-heels-im-romischen-stil-614300
+67797653029255	heben	25.90	26.90	20.76	2026-12-01	casual-umhangetasche-fur-sport-freizeit-050560
+67797653062023	heben	25.90	26.90	20.76	2026-12-01	casual-umhangetasche-fur-sport-freizeit-050560
+67879885963655	heben	23.90	26.90	21.12	2026-12-01	antihaft-omelettpfanne-mit-vier-mulden-874560
+67879885996423	heben	25.90	34.90	27.35	2026-12-01	antihaft-omelettpfanne-mit-vier-mulden-874560
+67879886029191	heben	24.90	28.90	22.69	2026-12-01	antihaft-omelettpfanne-mit-vier-mulden-874560
+67879886127495	heben	25.90	34.90	27.83	2026-12-01	antihaft-omelettpfanne-mit-vier-mulden-874560
