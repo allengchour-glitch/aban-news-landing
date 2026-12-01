@@ -64,6 +64,21 @@ jobs:
             echo "Keine Änderung."
           fi
 
+      - name: Cloudflare-Token prüfen (keine Werte)
+        if: ${{ inputs.modus == 'cloudflare' }}
+        env:
+          KV_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN }}
+          OLD_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          echo "CLOUDFLARE_KV_TOKEN gesetzt: $([ -n "$KV_TOKEN" ] && echo ja || echo nein) (Länge ${#KV_TOKEN})"
+          echo "CLOUDFLARE_ACCOUNT_ID gesetzt: $([ -n "$CLOUDFLARE_ACCOUNT_ID" ] && echo ja || echo nein) (Länge ${#CLOUDFLARE_ACCOUNT_ID})"
+          T="${KV_TOKEN:-$OLD_TOKEN}"
+          for u in "https://api.cloudflare.com/client/v4/user/tokens/verify" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify"; do
+            c=$(curl -s -o /tmp/v.json -w '%{http_code}' -H "Authorization: Bearer $T" "$u")
+            echo "verify $(echo "$u" | sed -E 's#accounts/[^/]+#accounts/<id>#') -> HTTP $c $(python3 -c "import json;d=json.load(open('/tmp/v.json'));print((d.get('result') or {}).get('status'), [e.get('message') for e in d.get('errors',[])])" 2>/dev/null)"
+          done
+
       - name: Cloudflare KV anlegen und binden
         if: ${{ inputs.modus == 'cloudflare' }}
         env:
