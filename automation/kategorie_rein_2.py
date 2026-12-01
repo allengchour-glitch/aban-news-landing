@@ -117,6 +117,12 @@ CFG = {
                    r"katzen-?spielzeug|kauspielzeug|katzenangel|schnüffel|quietsch|katzenhängematte|hunde-?plüschtier|hunde-?nächte|katzen-?plüschkissen"),
         kern={"Kinderschuhe", "Spielzeug & Spiele", "Baby & Kinder", "Kinder", "Spielzeug"},
         kern_tag=("spielzeug", {"Spass-Elektronik", "Gadget", "Elektronik", "Basteln & DIY"}),   # Bausteine, RC, Roboter: Tag + Typ = Spielzeug
+        # 01.12.2026 (Filtergrenze, Gesamtputz): gemessen 4'448 aktive (+~30/Tag; ab 4'800 hört dieser Lauf auf zu taggen, ab 5'000 blendet Shopify ALLE Filter aus).
+        # 1'446 davon sind Kinderschuhe (Tag `kinderschuhe`, eigener Menüpunkt «Kinderschuhe» unter «Kinder & Baby» = Kollektion `kinderschuhe`, 1'455).
+        # Sie behalten ihren Tag `kat-kinder-baby`, stehen aber nicht mehr in der Wurzel → ~3'000, gut 50 Tage Luft. Erreichbar bleiben sie über das Kind
+        # (Teilbaum der Wurzel). WICHTIG: den Schnitt NUR hier machen — dieser Tageslauf setzt die Regel jeder Kollektion in CFG auf `koll_regeln()` zurück;
+        # ein Schnitt von Hand (filtergrenze_reparieren.py) würde binnen 24 h überschrieben.
+        ohne_tags=("kinderschuhe",),
         fremd={"Haustierbedarf", "Raucherzubehör", "Erotik"}),
     "sub-haustier": dict(
         tag="kat-haustier",
@@ -319,6 +325,37 @@ def selbsttest():
                 fehler += 1
                 print(f"❌ {h}: «{titel}» ({typ}) → {ist}, soll {soll}")
     n = sum(len(v) for v in KANARIEN.values())
+    # 01.12.2026: Regelsatz-Helfer (`ohne_tags`) — jede Zeile ist eine Gegenprobe, die genau EINE Schutzbedingung der Helfer prüft
+    baby, haus = CFG["sub-baby-kids"], CFG["sub-haustier"]
+    ziel_baby, ziel_haus = koll_regeln(baby), koll_regeln(haus)
+    ein = {"appliedDisjunctively": False, "rules": [{"column": "TAG", "relation": "EQUALS", "condition": "kat-kinder-baby"}]}
+    kand = {"a": {"tags": ["kat-kinder-baby"]}, "b": {"tags": ["kat-kinder-baby", "kinderschuhe"]}, "c": {"tags": ["kinderschuhe"]}}
+    gross = {f"p{i}": {"tags": ["kat-kinder-baby", "kinderschuhe"] if i < 2 else ["kat-kinder-baby"]} for i in range(4801)}   # literal 4'801, NICHT FILTER_WARN+1 — sonst verschiebt eine verstellte Schwelle den Test mit
+    proben = [
+        ("Kinder & Baby: zwei Regeln (Tag UND NICHT kinderschuhe)", ziel_baby == [
+            {"column": "TAG", "relation": "EQUALS", "condition": "kat-kinder-baby"},
+            {"column": "TAG", "relation": "NOT_EQUALS", "condition": "kinderschuhe"}]),
+        ("Haustier ohne ohne_tags: genau EINE Regel wie bisher", ziel_haus == [{"column": "TAG", "relation": "EQUALS", "condition": haus["tag"]}]),
+        ("alte Regel (nur Tag) ist NICHT gleich der neuen → wird umgestellt", not regel_gleich(ein, ziel_baby)),
+        ("neue Regel ist gleich sich selbst (Reihenfolge egal) → kein Dauer-Schreiben", regel_gleich({"appliedDisjunctively": False, "rules": list(reversed(ziel_baby))}, ziel_baby)),
+        ("Relation zählt: «Tag ist NICHT x» ≠ «Tag ist x»", not regel_gleich({"appliedDisjunctively": False, "rules": [
+            {"column": "TAG", "relation": "EQUALS", "condition": "kat-kinder-baby"}, {"column": "TAG", "relation": "EQUALS", "condition": "kinderschuhe"}]}, ziel_baby)),
+        ("ODER-Satz ist nie gleich", not regel_gleich({"appliedDisjunctively": True, "rules": ziel_baby}, ziel_baby)),
+        ("fehlender Regelsatz ist nie gleich", not regel_gleich(None, ziel_baby)),
+        ("Haustier: Tag-Regel allein ist gleich → nichts zu schreiben", regel_gleich({"appliedDisjunctively": False, "rules": ziel_haus}, ziel_haus)),
+        ("Mitglieder: Träger von kinderschuhe fallen aus der Kollektion", mitglieder(baby, kand, {"a", "b"}) == {"a"}),
+        ("Mitglieder: ohne ohne_tags zählen alle", mitglieder(haus, kand, {"a", "b", "c"}) == {"a", "b", "c"}),
+        ("Suche der Mitglieder schliesst den Tag aus", abfrage_mitglieder(baby) == "tag:kat-kinder-baby status:active -tag:kinderschuhe"),
+        ("Suche ohne ohne_tags unverändert", abfrage_mitglieder(haus) == f"tag:{haus['tag']} status:active"),
+        ("Schranke zählt die Mitglieder: 4'801 Träger, 2 davon kinderschuhe → 4'799 → nicht zu gross",
+         not zu_gross(baby, gross, set(gross))),
+        ("Schranke ohne ohne_tags: dieselben 4'801 sind zu gross", zu_gross(haus, gross, set(gross))),
+    ]
+    for name, ok in proben:
+        n += 1
+        if not ok:
+            fehler += 1
+            print(f"❌ Regelsatz: {name}")
     print(f"Selbsttest: {n - fehler}/{n} Kanarien richtig")
     return fehler == 0
 
@@ -412,6 +449,42 @@ def gehoert(c, p):
     return bool(c["echt"].search(hauptteil(t) if c.get("haupt") else t))
 
 
+def koll_regeln(c):
+    """Rein: die Regeln der Smart-Kollektion — Tag der Kategorie, dazu je `ohne_tags` «Tag ist nicht …» (UND-Satz).
+    01.12.2026 (Filtergrenze): «Kinder & Baby» nimmt die Kinderschuhe aus der Wurzel (sie bleiben getaggt und über ihr Kind erreichbar)."""
+    return ([{"column": "TAG", "relation": "EQUALS", "condition": c["tag"]}]
+            + [{"column": "TAG", "relation": "NOT_EQUALS", "condition": t} for t in c.get("ohne_tags", ())])
+
+
+def regel_gleich(ist, ziel):
+    """Rein: stimmt der Regelsatz der Kollektion (`ist` = ruleSet-Dict mit appliedDisjunctively + rules, oder None) mit den Zielregeln überein?
+    Gilt nur als UND-Satz; verglichen werden Spalte, Relation UND Bedingung (die alte Prüfung sah die Relation nicht: «Tag ist NICHT x» galt als «Tag ist x»)."""
+    if not ist or ist.get("appliedDisjunctively"):
+        return False
+    drei = lambda regeln: sorted((r["column"], r["relation"], r["condition"]) for r in regeln)
+    return drei(ist.get("rules") or []) == drei(ziel)
+
+
+def mitglieder(c, kand, ids):
+    """Rein: welche der Produkte (`ids` ⊆ kand) stehen nach der Regel in der Kollektion? Ausgenommen sind Träger eines `ohne_tags`-Tags.
+    Nur diese zählen für die Filtergrenze und für «neu»; die Tags (kat-…) setzt der Lauf weiterhin für ALLE, die zur Kategorie gehören."""
+    ausser = set(c.get("ohne_tags", ()))
+    return {i for i in ids if not (ausser & set(kand[i]["tags"]))}
+
+
+def abfrage_mitglieder(c):
+    """Rein: Shopify-Suche, die genau die Mitglieder der Kollektion zählt (nachmessen)."""
+    return f"tag:{c['tag']} status:active" + "".join(f" -tag:{t}" for t in c.get("ohne_tags", ()))
+
+
+FILTER_WARN = 4800   # ab hier kein Umstellen mehr (Shopify blendet ab 5'000 aktiven Produkten ALLE Filter der Kollektion aus)
+
+
+def zu_gross(c, kand, rein):
+    """Rein: überschreitet die Kollektion nach der Regel (ohne `ohne_tags`) die Warnschwelle? Gezählt werden die Mitglieder, nicht alle Träger des Tags."""
+    return len(mitglieder(c, kand, rein)) > FILTER_WARN
+
+
 def stichprobe(kand, ids, zeichen):
     ids = list(ids)
     random.shuffle(ids)
@@ -476,16 +549,17 @@ def lauf(handle, c):
         kand.update(produkte(query=q))
     kand.update(produkte(query=f"tag:{c['tag']} status:active"))
     rein = {i for i, p in kand.items() if gehoert(c, p)}
+    koll = mitglieder(c, kand, rein)   # 01.12.: nach der Regel (ohne `ohne_tags`) — nur diese zählen für «neu» und die Filtergrenze
     raus = {i for i in set(jetzt) - rein if not pod(kand[i])}   # 13.10.: POD bleibt (heilig) — nicht jeden Tag als «raus» melden
-    neu = rein - set(jetzt)
-    print(f"== {handle}: jetzt {len(jetzt)} · gehört {len(rein)} · raus {len(raus)} · neu {len(neu)}")
+    neu = koll - set(jetzt)
+    print(f"== {handle}: jetzt {len(jetzt)} · gehört {len(rein)}{f' (in der Kollektion {len(koll)})' if len(koll) != len(rein) else ''} · raus {len(raus)} · neu {len(neu)}")
     stichprobe(kand, raus, "−")
     stichprobe(kand, neu, "+")
     if len(rein) < 0.6 * len(jetzt):
         print(f"   ⛔ würde um {100 - 100 * len(rein) // max(1, len(jetzt))} % schrumpfen — nicht umgestellt, Regeln prüfen")
         return
-    if len(rein) > 4800:
-        print(f"   ⛔ {len(rein)} aktive > Filtergrenze (4'800 WARN / 5'000) — nicht umgestellt")
+    if zu_gross(c, kand, rein):
+        print(f"   ⛔ {len(koll)} aktive > Filtergrenze ({FILTER_WARN} WARN / 5'000) — nicht umgestellt")
         return
     if not SCHARF:
         return
@@ -526,14 +600,14 @@ def lauf(handle, c):
     print(f"   Tags fertig in {int(time.time() - t0)} s", flush=True)
     col = gql('query($h:String!){collectionByIdentifier(identifier:{handle:$h}){id ruleSet{appliedDisjunctively '
               'rules{column relation condition}}}}', {"h": handle})["collectionByIdentifier"]
-    ziel = [{"column": "TAG", "relation": "EQUALS", "condition": c["tag"]}]
-    if [(r["column"], r["condition"]) for r in col["ruleSet"]["rules"]] != [("TAG", c["tag"])]:
+    ziel = koll_regeln(c)
+    if not regel_gleich(col["ruleSet"], ziel):
         alt = json.load(open(ALT)) if os.path.exists(ALT) else {}
         alt.setdefault(handle, col["ruleSet"])
         json.dump(alt, open(ALT, "w"), ensure_ascii=False, indent=1)
         r = gql('mutation($i:CollectionInput!){collectionUpdate(input:$i){userErrors{message}}}',
                 {"i": {"id": col["id"], "ruleSet": {"appliedDisjunctively": False, "rules": ziel}}})
-        print("   Regel → TAG", c["tag"], r["collectionUpdate"]["userErrors"] or "✅")
+        print("   Regel → TAG", c["tag"], "".join(f" UND NICHT {t}" for t in c.get("ohne_tags", ())), r["collectionUpdate"]["userErrors"] or "✅")
     with open(LEDGER, "a", encoding="utf-8") as f:
         f.write(f"{time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}\t{handle}\tjetzt {len(jetzt)}\tgehört {len(rein)}\t"
                 f"raus {len(raus)}\tneu {len(neu)}\n")
@@ -544,14 +618,14 @@ def nachmessen(handles):
     for h in handles:
         c = CFG[h]
         for _ in range(20):
-            col = gql('query($h:String!){collectionByIdentifier(identifier:{handle:$h}){id ruleSet{rules{column condition}}}}',
+            col = gql('query($h:String!){collectionByIdentifier(identifier:{handle:$h}){id ruleSet{appliedDisjunctively rules{column relation condition}}}}',
                       {"h": h})["collectionByIdentifier"]
-            regel = [(r["column"], r["condition"]) for r in col["ruleSet"]["rules"]]
+            regel = [(r["column"], r["relation"], r["condition"]) for r in col["ruleSet"]["rules"]]
             n = gql('query($q:String!){productsCount(query:$q,limit:null){count}}',
                     {"q": f"collection_id:{col['id'].split('/')[-1]} status:active"})["productsCount"]["count"]
             soll = gql('query($q:String!){productsCount(query:$q,limit:null){count}}',
-                       {"q": f"tag:{c['tag']} status:active"})["productsCount"]["count"]
-            if regel == [("TAG", c["tag"])] and n == soll:
+                       {"q": abfrage_mitglieder(c)})["productsCount"]["count"]
+            if regel_gleich(col["ruleSet"], koll_regeln(c)) and n == soll:
                 break
             time.sleep(30)
         print(f"{h}: Regel {regel} · aktiv {n} · mit Tag {soll} {'✅' if n == soll else '⏳ Shopify füllt noch'}")

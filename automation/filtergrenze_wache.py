@@ -37,7 +37,8 @@ def bewerte(stand, jetzt=None):
     ueber = {h: n for h, n in (stand.get("werte") or {}).items() if n > 5000}
     if ueber:
         return ("⚠️ FILTERGRENZE: " + " · ".join(f"{h} {n}" for h, n in sorted(ueber.items())) + " aktive Produkte > 5'000 — Shopify blendet dort ALLE Filter aus; "
-                "Abhilfe automation/filtergrenze_reparieren.py (PLAN anpassen: Regel einer Unterkategorie mit eigenem Menüpunkt streichen)")
+                "Abhilfe automation/filtergrenze_reparieren.py (PLAN anpassen: Regel einer Unterkategorie mit eigenem Menüpunkt streichen); "
+                "steht die Kollektion in kategorie_rein_2.py CFG (Kinder & Baby, Haustier, Handy, Büro …), dort `ohne_tags` setzen — sonst schreibt der Tageslauf die Regel zurück")
     waisen = {h: n for h, n in (stand.get("waisen") or {}).items() if n is not None and n > 0}
     if waisen:
         return ("⚠️ FILTERGRENZE-WAISEN: " + " · ".join(f"{h} {n}" for h, n in sorted(waisen.items())) + " aktive Produkte der beim Filtergrenzen-Schnitt entfernten Regel stehen in KEINER "

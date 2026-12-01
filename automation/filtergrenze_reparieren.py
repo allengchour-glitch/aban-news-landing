@@ -51,6 +51,10 @@ PLAN = {
 # (4'795 am 23.10., +10/Tag). Regelsatz UND[Tag schuhe, Typ ≠ Kinderschuhe] bekam die dritte Regel «Typ ≠ Sportschuhe» → 4'266 aktiv. Die 635 Sportschuhe-Produkte
 # bleiben im Kind «sneaker-sportschuhe» (Regel Tag sneaker ODER sportschuhe, 635 aktiv, 0 Waisen gegengeprüft) und in den Damen-/Herren-Sport-Kindern. Rückweg:
 # Regelsatz «schuhe@2026-12-01…» aus dropship/_filtergrenze_regeln_alt.json zurückschreiben (`--zurueck` kennt «schuhe» nicht, es ist nicht im PLAN).
+# 01.12.2026 (zweite Lehre desselben Abends): «sub-baby-kids» (Kinder & Baby, 4'448, +~30/Tag) steht BEWUSST nicht im PLAN. Seine Regel schreibt der Tageslauf
+# `kategorie_rein_2.py` (CFG, im Aufseher scharf, alle 24 h) bei jedem Lauf auf `koll_regeln(c)` zurück — ein Schnitt von Hand würde binnen eines Tages überschrieben
+# (und `kategorie_rein_2` hört selbst ab 4'800 Mitgliedern auf zu taggen). Der Schnitt steht dort: CFG["sub-baby-kids"]["ohne_tags"] = ("kinderschuhe",) → UND-Regel
+# «Tag kat-kinder-baby, Tag nicht kinderschuhe» (~3'000). VOR jedem Schnitt an einer Kollektion zuerst `grep -n "<handle>" automation/kategorie_rein*.py`: wer schreibt die Regel?
 MIN_NACH = 500
 # Kind-Kollektion → Regel, die als ODER ergänzt wird, damit der geschnittene Typ im Teilbaum erreichbar bleibt (Eltern-Handle nur zur Doku)
 KIND_ERWEITERN = {"uhren": ("TYPE", "EQUALS", "Uhren")}

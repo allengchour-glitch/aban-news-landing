@@ -173,5 +173,15 @@
     "condition": "Kinderschuhe"
    }
   ]
+ },
+ "sub-baby-kids@2026-12-01T23:30": {
+  "appliedDisjunctively": false,
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "kat-kinder-baby"
+   }
+  ]
  }
 }
