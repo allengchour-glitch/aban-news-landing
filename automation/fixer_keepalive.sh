@@ -1358,9 +1358,11 @@ while true; do
       echo "$(date -u +%H:%M) ⚠️ UNTERKATEGORIEN-SELBSTTEST fehlgeschlagen (automation/unterkat_abdeckung.py / menue_unterkat_ordnen.py --selbsttest)"
     fi
     ALTER=$(( $(date +%s) - $(stat -c %Y "$UKM" 2>/dev/null || echo 0) ))
-    if [ "$ALTER" -gt 518400 ]; then
+    # 01.12.2026: + Nachholen (absturz_nachholen/still_gestorben) und START/FERTIG-Marken über unterkat_lauf.sh — die Wochenmessung starb seit dem 22.10. an
+    # «dauerhaft gedrosselt»/Container-Neustart und wurde erst nach weiteren 6 Tagen wieder versucht (Ampel «seit 40 Tagen nicht erneuert»).
+    if [ "$ALTER" -gt 518400 ] || absturz_nachholen "$UKM" || still_gestorben "$UKM"; then
       touch "$UKM"
-      ( cd "$REPO" && nohup timeout 2400 python3 automation/unterkat_abdeckung.py >> "$UKM" 2>&1 & )
+      ( cd "$REPO" && nohup bash -c "exec 9>/tmp/lock_unterkat.lock; flock -n 9 || exit 0; exec >> \"$UKM\" 2>&1; bash automation/unterkat_lauf.sh" 9>&- & )
       echo "$(date -u +%H:%M) unterkat_abdeckung: Wochenmessung im Hintergrund gestartet (Log $UKM)"
     fi
   fi
