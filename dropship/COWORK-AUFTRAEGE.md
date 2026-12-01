@@ -1,4 +1,11 @@
-## 🆕 NEU 19.10. 18:40 — Zwei Klicks nur du (zusammen ca. 25 Minuten, am Handy im Browser möglich)
+## ✅ ERLEDIGT 01.12.2026 (gemessen) — «Zwei Klicks nur du» vom 19.10.: Klaviyo-DNS ist fertig, die Indexierungs-Anträge laufen als rollierende Liste
+
+**Klick 2 (Namecheap → Klaviyo-DNS) ✅ erledigt.** Gemessen 01.12.2026 23:20 UTC über den Klaviyo-Konnektor (`get_sending_domains`): Sendedomain `send.luxestyle.ch` Status **active** (angelegt 17.10.),
+alle fünf DNS-Einträge `verified` (CNAME `send`, `mtd1._domainkey`, `mtd2._domainkey`, TXT `klaviyo-site-verification`, TXT `_dmarc` `v=DMARC1; p=none`). Die Tabelle unten wird nicht mehr gebraucht.
+**Klick 1 (Search Console «Indexierung beantragen»)** ist kein fester Auftrag mehr, sondern die rollierende Klickliste: `python3 tools/index_probe.py --antraege` (welche nicht indexierte Adresse wurde nie beantragt;
+Kontingent ~10/Tag), Stand `dropship/INDEX-ANTRAEGE-2026-11-24.md`, Direktlinks vom 01.12. im Journal («🔎 10 Seiten indexieren»). Die Ampel zeigt sie in der Zeile «INDEX».
+
+Ursprünglicher Auftrag (19.10., zur Nachvollziehbarkeit):
 
 **1. Search Console: «Indexierung beantragen» für 10 Adressen** — Liste mit Reihenfolge und Grund: `dropship/INDEX-ANTRAEGE-2026-10-19.md`
 (Link: https://search.google.com/search-console?resource_id=https%3A%2F%2Fluxestyle.ch%2F). Kontingent ~10/Tag, die 11. (kleiderstaender) morgen.
