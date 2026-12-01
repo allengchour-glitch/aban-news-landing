@@ -103,30 +103,45 @@ def _keys():
     return [v for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
 
 
-_ki = {"i": 0}
+MODELLE = [m for m in os.environ.get("FR_MODELLE", "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b").split(",") if m]
+_leer = set()   # (Modell, Schlüssel-Index), deren Tageskontingent (TPD) erschöpft ist — gilt für diesen Lauf
 
 
 def groq(text, rueckmeldung=""):
+    """Übersetzt per Groq. Fällt bei erschöpftem Tageskontingent (429 «per day») auf das nächste (Modell, Schlüssel) zurück,
+    bei Minutenlimit (429 «per minute») wartet es. Gemessen 01.12.: gpt-oss-120b bei 3 von 5 Schlüsseln leer, 20b/qwen frei."""
     keys = _keys()
     if not keys:
         raise RuntimeError("kein GROQ_API_KEY")
     user = text if not rueckmeldung else f"{text}\n\n[Korrektur zur letzten Antwort: {rueckmeldung}]"
-    for versuch in range(8):
-        k = keys[_ki["i"] % len(keys)]
-        req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps({
-            "model": MODELL, "temperature": 0.1, "reasoning_effort": "low", "max_completion_tokens": 9000,
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode(),
-            headers={"Authorization": "Bearer " + k, "Content-Type": "application/json", "User-Agent": "luxestyle-fr/1.0"})
+    for versuch in range(40):
+        kombis = [(m, i) for m in MODELLE for i in range(len(keys)) if (m, i) not in _leer]
+        if not kombis:
+            raise RuntimeError("Groq-Tageskontingent aller Modelle/Schlüssel erschöpft")
+        m, i = kombis[versuch % min(len(kombis), len(keys))] if False else kombis[0]
+        body = {"model": m, "temperature": 0.1, "max_completion_tokens": 9000,
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
+        if "gpt-oss" in m:
+            body["reasoning_effort"] = "low"
+        req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Authorization": "Bearer " + keys[i], "Content-Type": "application/json", "User-Agent": "luxestyle-fr/1.0"})
         try:
             d = json.load(urllib.request.urlopen(req, timeout=180))
             out = (d["choices"][0]["message"].get("content") or "").strip()
             out = re.sub(r"^```(?:html)?\s*|\s*```$", "", out).strip()
+            out = re.sub(r"<think>.*?</think>", "", out, flags=re.S).strip()
             if out:
                 return out
         except urllib.error.HTTPError as e:
-            if e.code in (429, 413, 503):
-                _ki["i"] += 1
-                time.sleep(4 + 3 * versuch)
+            t = e.read()[:400].decode("utf-8", "replace")
+            if e.code == 429 and "per day" in t:
+                _leer.add((m, i))
+                continue
+            if e.code in (429, 503):
+                time.sleep(15)
+                continue
+            if e.code == 413:      # Anfrage zu gross für dieses Modell/Tier → nächste Kombination
+                _leer.add((m, i))
                 continue
             raise
         except Exception:  # noqa: BLE001
