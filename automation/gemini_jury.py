@@ -38,7 +38,7 @@ def _aufraeumen():
 atexit.register(_aufraeumen)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.path.join(REPO, "dropship", "_gemini_jury.tsv")
+CACHE = os.environ.get("JURY_CACHE") or os.path.join(REPO, "dropship", "_gemini_jury.tsv")   # JURY_CACHE: nur für Selbsttests (jury_sitzung.py)
 MODELL = os.environ.get("JURY_MODELL", "gemini-2.5-flash")
 MIN = float(os.environ.get("JURY_MIN", "7.0"))
 # 29.09.2026 Streuung GEMESSEN: 8 Grenzfälle (Schnitt 6–8) je 3× beurteilt → 2 kippten zwischen bestanden/durchgefallen,
@@ -68,7 +68,9 @@ def _basename(q):
 
 def cache_gueltig(v):
     """Dieselbe Regel wie beim Cache-Treffer: ein Einzelurteil im Grenzband (vor 29.09.) zählt nicht mehr."""
-    return not (RUNDEN > 1 and grenzfall(v) and "runden" not in v)
+    # 01.12.2026: ein Urteil der Sitzung (automation/jury_sitzung.py, `modell: sitzung`) gilt auch im Grenzband — es ist ein ausdrücklich begründetes
+    # Urteil nach Ansehen derselben Standbilder, kein Einzelurteil eines Kleinmodells; API-Urteile im Grenzband bleiben ungültig.
+    return v.get("modell") == "sitzung" or not (RUNDEN > 1 and grenzfall(v) and "runden" not in v)
 
 
 def kontingent_leer():
@@ -305,8 +307,8 @@ def main():
             t = l.rstrip("\n").split("\t")
             if t[0] == sig and len(t) >= 3:
                 v = json.loads(t[2])
-                if RUNDEN > 1 and grenzfall(v) and "runden" not in v:
-                    continue          # Einzelurteil im Grenzband (vor 29.09.) zählt nicht mehr → neu mit Mehrheit
+                if RUNDEN > 1 and grenzfall(v) and "runden" not in v and v.get("modell") != "sitzung":
+                    continue          # Einzelurteil im Grenzband (vor 29.09.) zählt nicht mehr → neu mit Mehrheit (Sitzungs-Urteile ausgenommen, s. cache_gueltig)
                 v["cache"] = True
                 print(json.dumps(v, ensure_ascii=False)); sys.exit(0 if v["ok"] else 4)
     if a.nur_cache:

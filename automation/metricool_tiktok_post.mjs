@@ -27,7 +27,7 @@ import { verlaufLesen, musikSortieren } from './lib/musik_sortiert.mjs';   // 18
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
-import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, modelSperre } from './post_guard.mjs';
+import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, modelSperre } from './post_guard.mjs';
 // 22.09.: Adresse vor dem Post pruefen — 14 von 22 «ready»-Reels waren 404 (CDN-Dateien weg). 4xx → archived-deadurl.
 import { execFileSync as _exf, spawnSync } from 'node:child_process';
 const erreichbar = u => { try { const c = _exf('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', '-r', '0-1000', u], { encoding: 'utf8' }).trim(); return /^20[06]$/.test(c) ? true : c; } catch { return 'curl'; } };
@@ -180,7 +180,10 @@ const _reihe = montageErst(nachVorrang([..._alle.filter(r => /raw\.githubusercon
   if (_ms.bewegt) console.log('   ' + _ms.info);
 }
 // DRY schreibt nichts (23.09.: vorher setzte schon der DRY-Lauf tote Adressen auf archived-deadurl).
-const cand = ersterErreichbare(_reihe, r => get(r, 'video_url'), (r, st) => { if (DRY) return; r[idx.status] = st; writeLedger(); });
+// 01.12.2026: wie meta_reel_post.mjs (seit 05.10.) — sind ALLE Bild-Jurys leer, gehen Kandidaten mit gültigem ok-Urteil im Cache (API oder Sitzung,
+// automation/jury_sitzung.py) nach vorn. Ohne das blockierte ein Reel OHNE Urteil an der Spitze TikTok/YouTube stundenlang (GEMESSEN 01.12. 15:00–21:50 UTC:
+// «Kandidat übersprungen» jeden Durchlauf, obwohl ein Reel mit Note 8.83 im Cache wartete). Ist das Kontingent frei, bleibt die Reihenfolge unverändert.
+const cand = ersterErreichbare(juryVorrang(_reihe, r => get(r, 'video_url') || ''), r => get(r, 'video_url'), (r, st) => { if (DRY) return; r[idx.status] = st; writeLedger(); });
 // 05.10.2026: Exit 3 statt 0 — «kein Kandidat» ist KEIN Post. Mit 0 setzte social_autopilot.sh die Kanal-Marke (TikTok 8 h,
 // YouTube 12 h), als waere gepostet worden: 04.10. 20:13 YouTube «Nichts faellig» → naechster Versuch erst 08:13, obwohl um
 // 20:17 neun Reels wieder ready waren (Ampel: YouTube 23,8 h ohne Post). Mit 3 bleibt die Marke alt, der 15-Minuten-Takt
