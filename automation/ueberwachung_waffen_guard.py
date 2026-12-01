@@ -102,9 +102,11 @@ tactical fishing gear backpack»). Darum drei Wege in diesem Teil:
      Halterung …» → dropship/_waffen_bild_pruefen.json (Format von bild_kontaktbogen_liste.py) zur Bildprüfung; kein Tag.
     python3 automation/ueberwachung_waffen_guard.py --selbsttest     Kanarien + Handlisten + Cache-Leser, ohne Netz
 """
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -116,11 +118,22 @@ try:
 except Exception:  # pragma: no cover — ohne Sperrdatei-Leser lieber nichts schreiben als blind
     def werbetest_gesperrt(_pid):
         return True
+# 01.12.2026 (Befund «WAFFEN-VOLLLAUF überfällig», seit 23.11.): GEMESSEN 19:46 UTC — mit Boden 600 / Ziel 1000 wartete JEDE Seite 7–9 s
+# (der Preislauf hält den Eimer bei 100–250 Punkten, die Etikette schlief bis 1000): 600 Seiten ≈ 90 min, länger als ein Container lebt.
+# Die CPU-Arbeit je Seite ist 0,15 s. Der Voll-Lauf ist ein LESER (38 Punkte je Seite, ≈ 23 000 je Durchgang) und braucht keinen Boden
+# von 600: er wartet erst unter 200 Punkten und nur bis 300 (≤ 2 s). Der Tageslauf (3 Tage) behält die Vorgabe; EIMER_* von aussen gewinnt.
+if os.environ.get("SEIT", "2026-08-11") <= "2021-01-01":
+    os.environ.setdefault("EIMER_BODEN", "200")
+    os.environ.setdefault("EIMER_ZIEL", "300")
+    os.environ.setdefault("EIMER_DECKEL", "10")
 try:
-    from eimer_etikette import nachlauf  # noqa: E402
+    from eimer_etikette import nachlauf, bilanz  # noqa: E402
 except Exception:  # pragma: no cover
     def nachlauf(_d):
         return 0
+
+    def bilanz():
+        return ""
 from schusswaffen_en_namen import en_namen  # noqa: E402  (14.10.2026: CJ-Namen der Bestandsware, nur Cache lesen)
 
 SHOP = "https://au3j0y-hq.myshopify.com/admin/api/2026-01/graphql.json"
@@ -197,6 +210,68 @@ def heikel(titel, text):
     return None
 
 
+# ── Zwischenstand des Wochen-Voll-Laufs (01.12.2026) ───────────────────────────────────────────────────
+# BEFUND 01.12.: «WAFFEN-VOLLLAUF überfällig» (letzter Stempel 23.11.). Der Voll-Lauf liest den GANZEN Katalog (≈600 Seiten à 100
+# Produkte, mit Beschreibung; die Eimer-Etikette wartet, wenn der Preislauf den Eimer leert) und beginnt bei jedem Start bei Seite 1.
+# Der Container startet etwa stündlich neu: 4 Starts am 01.12. (07:30, 07:39, 08:18, 08:36), keiner kam zu Ende, danach waren die
+# Nachhol-Versuche (3×/Tag) verbraucht. Jetzt schreibt jede Seite einen Zwischenstand (letzte Produkt-ID + bisherige Treffer); der
+# nächste Start macht bei «id:>letzte_id» weiter. Gilt NUR für den Voll-Lauf (SEIT ≤ 2021); der Tageslauf (3 Tage) bleibt wie er war.
+# Der Zwischenstand gilt nur, wenn die Regeln dieselben sind wie beim ersten Teil (Prüfsumme) und er jünger als 48 h ist.
+CKPT = os.environ.get("UW_CKPT", "/tmp/waffen_voll_ckpt.json")
+CKPT_MAX_ALTER = 48 * 3600
+
+
+def ist_voll(seit):
+    return seit <= "2021-01-01"
+
+
+def regel_stempel():
+    """Prüfsumme der Regeln, nach denen gescannt wird: ändern sie sich mitten im Wochenlauf, wäre die erste Hälfte nach alten Regeln geprüft."""
+    h = hashlib.sha1()
+    d = os.path.dirname(os.path.abspath(__file__))
+    for f in (MUSTER, os.path.join(d, "data", "schusswaffen_zubehoer_regel.json"),
+              os.path.join(d, "google_sperrliste.py"), os.path.abspath(__file__)):
+        try:
+            h.update(open(f, "rb").read())
+        except OSError:
+            h.update(b"-")
+    return h.hexdigest()[:16]
+
+
+def ckpt_laden(seit, pfad=None, stempel=None, jetzt=None):
+    """→ (letzte_id, seiten, gefunden, zubehoer, pruefen, fertig) oder None (kein/zu alter/fremder Zwischenstand)."""
+    pfad = pfad or CKPT
+    try:
+        if (jetzt or time.time()) - os.path.getmtime(pfad) > CKPT_MAX_ALTER:
+            return None
+        c = json.load(open(pfad, encoding="utf-8"))
+        if c.get("v") != 1 or c.get("seit") != seit or c.get("regeln") != (stempel or regel_stempel()):
+            return None
+
+        def tup(d):
+            return {str(k): tuple(v) for k, v in (d or {}).items()}
+        return (int(c["letzte_id"]), int(c["seiten"]), tup(c.get("gefunden")), tup(c.get("zubehoer")),
+                tup(c.get("pruefen")), bool(c.get("fertig")))
+    except Exception:
+        return None
+
+
+def ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=False, pfad=None, stempel=None):
+    pfad = pfad or CKPT
+    tmp = pfad + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"v": 1, "seit": seit, "regeln": stempel or regel_stempel(), "letzte_id": letzte_id, "seiten": seiten,
+                   "fertig": fertig, "gefunden": gefunden, "zubehoer": zubehoer, "pruefen": pruefen}, f, ensure_ascii=False)
+    os.replace(tmp, pfad)
+
+
+def ckpt_loeschen(pfad=None):
+    try:
+        os.remove(pfad or CKPT)
+    except OSError:
+        pass
+
+
 def kandidaten():
     """Export als Vorauswahl, danach ALLES live nachgeprüft (der Export ist ein Schnappschuss).
 
@@ -227,12 +302,26 @@ def kandidaten():
                 gefunden[pid] = (p["title"], r)
             zub(pid, p["title"], p.get("productType"), p.get("tags"), p.get("descriptionHtml"))
     # Alles, was seit dem Export dazugekommen ist — der Importer legt täglich Neues an.
-    q = ('query($c:String){products(first:100,after:$c,query:"status:active created_at:>%s"){'
+    seit = os.environ.get("SEIT", "2026-08-11")
+    voll = ist_voll(seit)
+    letzte_id, seiten, fertig = 0, 0, False
+    stempel = regel_stempel() if voll else None   # EINMAL je Start: die Regeln im Speicher sind die, die diesen Zwischenstand prägen
+    if voll:   # 01.12.2026: Zwischenstand des Wochen-Voll-Laufs (siehe oben)
+        z = ckpt_laden(seit, stempel=stempel)
+        if z:
+            letzte_id, seiten, g0, z0, p0, fertig = z
+            gefunden.update(g0)
+            zubehoer.update(z0)
+            pruefen.update(p0)
+            print(f"↻ Zwischenstand gefunden: {seiten} Seiten bis Produkt-ID {letzte_id}, "
+                  f"{len(g0)}+{len(z0)}+{len(p0)} Treffer — "
+                  f"{'Scan war fertig, weiter mit den Treffern' if fertig else 'Scan wird fortgesetzt'}", flush=True)
+    q = ('query($c:String){products(first:100,after:$c,sortKey:ID,query:"status:active created_at:>%s%s"){'
          'pageInfo{hasNextPage endCursor} nodes{id title productType tags descriptionHtml createdAt '
          'featuredMedia{preview{image{url}}}}}}'
-         % os.environ.get("SEIT", "2026-08-11"))
-    cur, seiten = None, 0
-    while True:
+         % (seit, f" id:>{letzte_id}" if letzte_id else ""))
+    cur, t_start = None, time.time()
+    while not fertig:
         d = gql(q, {"c": cur})
         if d is None:
             print("⚠️ Live-Nachzug abgebrochen (keine Antwort) — Ergebnis unvollständig, "
@@ -247,7 +336,15 @@ def kandidaten():
             bild = (((n.get("featuredMedia") or {}).get("preview") or {}).get("image") or {}).get("url") or ""
             zub(pid, n["title"], n.get("productType"), n.get("tags"), n.get("descriptionHtml"), n.get("createdAt") or "", bild)
         seiten += 1
-        if not pr["pageInfo"]["hasNextPage"]:
+        if pr["nodes"]:
+            letzte_id = int(pr["nodes"][-1]["id"].split("/")[-1])
+        ende = not pr["pageInfo"]["hasNextPage"]
+        if voll:
+            ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=ende, stempel=stempel)
+            if seiten % 50 == 0 or ende:
+                print(f"  … Seite {seiten} · bis Produkt-ID {letzte_id} · {int(time.time() - t_start)} s in diesem Start · {bilanz()}",
+                      flush=True)
+        if ende:
             break
         cur = pr["pageInfo"]["endCursor"]
     print(f"Live-Nachzug: {seiten} Seiten neuer Ware geprüft · CJ-Namen im Cache: {len(EN)}", flush=True)
@@ -343,6 +440,35 @@ ZUB_LIVE = ("query($ids:[ID!]!){nodes(ids:$ids){... on Product{id title status t
             % (GOOGLE, WERBUNG["T"], WERBUNG["F"], WERBUNG["P"]))
 
 
+def ckpt_selbsttest():
+    """Zwischenstand: Hin-und-zurück (Tupel bleiben Tupel), fremde Prüfsumme / anderes SEIT / zu alt → None, fertig-Flag, Löschen."""
+    import tempfile
+    d = tempfile.mkdtemp(prefix="uwg_ckpt_")
+    pfad = os.path.join(d, "ck.json")
+    try:
+        g = {"1": ("Titel A", {"gruppe": "waffe", "grund": "x", "muster": "m"})}
+        z = {"2": ("Titel B", "grund [CJ-Name]")}
+        p = {"3": ("Titel C", "https://x/y.jpg", "taktisch+rucksack")}
+        ckpt_schreiben("2020-01-01", 15427242197377, 7, g, z, p, False, pfad, "abc")
+        r = ckpt_laden("2020-01-01", pfad, "abc")
+        ok = bool(r) and r[0] == 15427242197377 and r[1] == 7 and r[2] == g and r[3] == z and r[4] == p and r[5] is False
+        ok = ok and isinstance(r[3]["2"], tuple) and isinstance(r[2]["1"], tuple)
+        ok = ok and ckpt_laden("2020-01-01", pfad, "anders") is None                                   # Regeln geändert
+        ok = ok and ckpt_laden("2026-11-28", pfad, "abc") is None                                      # anderes Fenster
+        ok = ok and ckpt_laden("2020-01-01", pfad, "abc", jetzt=time.time() + CKPT_MAX_ALTER + 60) is None  # zu alt
+        ckpt_schreiben("2020-01-01", 99, 8, g, z, p, True, pfad, "abc")
+        ok = ok and ckpt_laden("2020-01-01", pfad, "abc")[5] is True
+        ok = ok and ckpt_laden("2020-01-01", pfad + ".nein", "abc") is None                            # fehlt
+        with open(pfad, "w") as f:
+            f.write("{kaputt")
+        ok = ok and ckpt_laden("2020-01-01", pfad, "abc") is None                                      # unlesbar → von vorn
+        ckpt_loeschen(pfad)
+        ok = ok and not os.path.exists(pfad) and ist_voll("2020-01-01") and not ist_voll("2026-11-28")
+        return ok
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def selbsttest():
     """Ohne Netz: Kanarien der Regel + Bildprüf-Kanarien + Handlisten (0 Fehler Pflicht), zwei Stichproben gegen heikel(),
     CJ-Namen-Cache lesbar und der Bildprüf-Stichtag gesetzt."""
@@ -351,10 +477,11 @@ def selbsttest():
         print(f"  ✗ «{titel}» soll {soll}, Regel sagt «{ist}»", flush=True)
     ok_heikel = heikel("Laser-Boresight für Gewehr und Flinte", "") is not None and heikel("Kinder-Rucksack", "") is None
     ok_rest = gs.SWZ_BILD_PRUEFEN_AB.startswith("20") and all(k.isdigit() for k in EN)
+    ok_ckpt = ckpt_selbsttest()
     print(f"Schusswaffen-Zubehör-Kanarien: {n - len(f)}/{n} · heikel()-Stichprobe {'ok' if ok_heikel else 'FALSCH'} · "
           f"Handliste {len(gs.SWZ_BILD)} bildgeprüft / {len(gs.SWZ_BILD_OK)} keine Waffe · CJ-Namen im Cache {len(EN)} · "
-          f"Bildprüfung ab {gs.SWZ_BILD_PRUEFEN_AB} {'ok' if ok_rest else 'FALSCH'}", flush=True)
-    return not f and ok_heikel and ok_rest
+          f"Bildprüfung ab {gs.SWZ_BILD_PRUEFEN_AB} {'ok' if ok_rest else 'FALSCH'} · Zwischenstand {'ok' if ok_ckpt else 'FALSCH'}", flush=True)
+    return not f and ok_heikel and ok_rest and ok_ckpt
 
 
 def bild_pruefen_vormerken(pruefen):
@@ -483,6 +610,8 @@ def main():
     gefunden, zubehoer, pruefen = kandidaten()
     heikel_lauf(gefunden)
     zubehoer_lauf(zubehoer, gefunden, pruefen)
+    if ist_voll(os.environ.get("SEIT", "2026-08-11")):
+        ckpt_loeschen()   # 01.12.2026: erst NACH dem Verarbeiten — stirbt der Lauf dort, überspringt der nächste den Scan
 
 
 if __name__ == "__main__":

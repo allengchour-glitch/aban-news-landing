@@ -159,6 +159,26 @@ still_gestorben() {
   return 0
 }
 
+# uw_fortsetzen LOG — 01.12.2026: Der Wochen-Voll-Lauf des Waffen-Wächters (ganzer Katalog, ≈600 Seiten) schreibt nach jeder Seite einen
+# Zwischenstand (/tmp/waffen_voll_ckpt.json; wird erst nach dem Verarbeiten der Treffer gelöscht). Existiert er (< 48 h) und der Lauf starb im
+# Container-Neustart (Log VOR dem Container-Start beschrieben, nach der letzten START-Marke weder FERTIG noch PAUSE), darf JEDER Neustart
+# fortsetzen — bis 12×/Tag statt der 3× von still_gestorben (4 Starts am 01.12. ohne Fortschritt, dann waren die Versuche verbraucht, der
+# Stempel stand seit 23.11.). Ohne Zwischenstand tut die Funktion nichts: das Tor bleibt für alle anderen Fälle wie es war.
+uw_fortsetzen() {
+  local log="$1" ck="${UW_CKPT:-/tmp/waffen_voll_ckpt.json}" boot z n
+  { [ -f "$log" ] && [ -s "$ck" ]; } || return 1
+  [ -n "$(find "$ck" -mmin -2880 2>/dev/null)" ] || return 1
+  boot=$(( $(date +%s) - $(cut -d. -f1 /proc/uptime) ))
+  [ "$(stat -c %Y "$log")" -lt "$boot" ] || return 1
+  letzter_lauf "$log" | grep -qE "^([0-9:]{8} |[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]{8,12}Z )?(FERTIG|PAUSE)" && return 1
+  z="/tmp/_fortgesetzt_$(basename "$log" .log)_$(date -u +%Y%m%d)"
+  n=$(cat "$z" 2>/dev/null); case "$n" in (''|*[!0-9]*) n=0 ;; esac
+  [ "$n" -lt 12 ] || return 1
+  echo $(( n + 1 )) > "$z"
+  echo "$(date -u +%H:%M) Zwischenstand vorhanden → $(basename "$log") setzt fort (Versuch $(( n + 1 ))/12)"
+  return 0
+}
+
 dreht_sich_im_kreis() {
   local n="$1" start="/tmp/_start_$1" zaehler="/tmp/_schnellende_$1" gemeckert="/tmp/_kreis_gemeldet_$1"
   if [ -f "$start" ]; then
@@ -3839,7 +3859,7 @@ JSON
   UW=/tmp/ueberwachung_waffen_guard.log
   if [ -f "$REPO/automation/ueberwachung_waffen_guard.py" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$UW" 2>/dev/null || echo 0) ))
-    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$UW" || still_gestorben "$UW"; then
+    if [ "$ALTER" -gt 86400 ] || uw_fortsetzen "$UW" || absturz_nachholen "$UW" || still_gestorben "$UW"; then
       touch "$UW"   # 21.09.2026: Anspruch VOR dem Start — die Tor-Frage ist das Log-Alter, und ein Lauf, der erst nach Minuten schreibt (oder am Shopify-Platz wartet), wurde nach 120 s ein zweites Mal gestartet (Bewertungs-Import 2x gemessen)
       # 25.09.2026: Nur-Neuimporte (3 Tage) prüften seit der Grind-Pause 1 Seite je Lauf — Altware mit neuer Regel
       # (Feuerzeug in Pistolenform, Titel ohne Waffenwort) lief nie durch; der geteilte /tmp/export.jsonl trägt KEINEN
