@@ -381202,3 +381202,8 @@
 67844410704263	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
 67844411031943	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
 67844411359623	heben	26.90	34.90	27.68	2026-12-01	dackel-kissenbezug-fur-dein-zuhause-621200
+67801531482503	heben	26.90	27.90	21.97	2026-12-01	yoga-kissen-mit-griff-aus-atmungsaktivem-stoff-622200
+67801531515271	heben	26.90	27.90	21.97	2026-12-01	yoga-kissen-mit-griff-aus-atmungsaktivem-stoff-622200
+67801531548039	heben	26.90	27.90	21.97	2026-12-01	yoga-kissen-mit-griff-aus-atmungsaktivem-stoff-622200
+67801531580807	heben	26.90	27.90	21.97	2026-12-01	yoga-kissen-mit-griff-aus-atmungsaktivem-stoff-622200
+67801531613575	heben	26.90	27.90	21.97	2026-12-01	yoga-kissen-mit-griff-aus-atmungsaktivem-stoff-622200
