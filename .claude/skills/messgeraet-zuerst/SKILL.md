@@ -106,6 +106,15 @@ kein Kunde sieht. `tools/shop_conversion.mjs` misst darum die echte Seite.
 Eine leere oder winzige Antwort ist **kein Messergebnis** — Grösse prüfen, sonst meldet man
 „0 Treffer" aus einer Fehlerseite.
 
+## Mutationsprobe je Schutzbedingung, Korpus-Probe vor dem Scharfschalten (01.12.2026)
+
+Eine Regel mit mehreren Schutzbedingungen (Lookahead, Wortgrenze, Sperrliste, Kopf-Teil) ist erst getestet, wenn **jede einzelne** Bedingung
+ausgebaut einen Kanarienvogel rot macht — nicht nur die Regel als Ganzes. Gemessen an der Kategorie-Wache: 29 Fälle, aber 5 von 5 Bedingungen
+blieben bei der Mutationsprobe grün, weil ein anderes Wort im Titel dieselbe Wirkung hatte. Darum je Bedingung einen Fall bauen, in dem **nur sie**
+entscheidet («Binokular für Teleskop» für die Wortgrenze vor `okular`, «Mülleimer-Beutel» für die Beutel-Sperre). Und: eine neue Titelregel vor dem
+Scharfschalten gegen den ganzen Titel-Korpus laufen lassen und die **neuen** Treffer lesen (Vergleich mit der heutigen Kategorie) — 57'435 Titel
+zeigten vier Fehlgriffe, die kein Einzelbeispiel gezeigt hätte.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).
