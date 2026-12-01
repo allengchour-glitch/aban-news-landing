@@ -1,75 +1,237 @@
-# Auswahl nachrüsten — scharf 2026-11-29 16:56 UTC
+# Auswahl nachrüsten — scharf 2026-12-01 17:37 UTC
 
-umgebaut: 5 · MANUELL: 69 · Fehler: 0
+umgebaut: 43 · MANUELL: 231 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Smarte WiFi-Türklingel mit Kamera (`smart-wifi-turklingel-763c29`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Fischschuppen-Entferner (`fischschuppen-scraper-c60881`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Titanstahl-Ring mit Emaille und grossem Edelstein (`titanstahl-ring-mit-emaille-und-grossem-edelst-621500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- MN78 RC Rock Crawler 1:12 (`mn78-rc-rock-crawler-1-12-640960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Graphen-Drohnen-Lithium-Akku 14.8V 1000mAh (`graphen-drohnen-lithium-akku-14-8v-1000mah-466432`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Geometrische Metall-Disc Layered Halskette (`geometrische-metall-disc-layered-halskette-602400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kleine ABS-Teile für Bau- und Experimentierspiel (`kleine-abs-teile-fur-bau-und-experimentierspie-987520`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Nordische Deckenlampe für Flur (`nordische-deckenlampe-fur-flur-609200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Aktive Zylinderabschaltung Deaktivierer (`aktive-zylinderabschaltung-deaktivierer-612300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Leder-Wickelarmband mit Edelstahl-Verschluss, braun (`schmuckband-mit-kristallanhanger-aus-edelstahl-143040`): Ausführung-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Dekoratives Leinwandbild ohne Rahmen (`dekoratives-leinwandbild-ohne-rahmen-615200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Minimalistischer Ring aus Silber mit geometrischer Form (`minimalistischer-ring-aus-silber-mit-geometris-601500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schwebendes Saturn-Nachtlicht (`schwebendes-saturn-nachtlicht-883072`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Titanstahl-Ring mit Emaille und grossem Edelstein (`titanstahl-ring-mit-emaille-und-grossem-edelst-621500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Smarte WiFi-Türklingel mit Kamera (`smart-wifi-turklingel-763c29`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- DIY Stickset Vibrato Decompress (`diy-stickset-vibrato-decompress-411904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mini-Reisekoffer mit Rollen für Reisen (`mini-reisekoffer-mit-rollen-fur-reisen-601000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Zehnfarben-Lidschattenpalette Matt und Glitzer (`zehnfarben-lidschattenpalette-matt-und-glitzer-669696`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Panzerglas Schutzfolie für iPhone · 4er-Pack (`temperglast-schutzfolie-562240`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- MN78 RC Rock Crawler 1:12 (`mn78-rc-rock-crawler-1-12-640960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Nordische Deckenlampe für Flur (`nordische-deckenlampe-fur-flur-609200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Graphen-Drohnen-Lithium-Akku 14.8V 1000mAh (`graphen-drohnen-lithium-akku-14-8v-1000mah-466432`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fischschuppen-Entferner (`fischschuppen-scraper-c60881`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Webteppich mit Leoparden-Motiv (`sofabett-mit-modernem-muster-617500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Portabler Baby-Organizer mit mehreren Fächern (`portabler-baby-organizer-mit-mehreren-fachern-627000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Crossbody Schultertasche mit Schleife (`crossbody-schultertasche-mit-schleife-084562`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Leder Geldbörse mit Doppel-ID-Fenster und RFID-Block (`leder-geldborse-mit-doppel-id-fenster-und-rfid-253376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Multifunktionale Messenger-Geldbörse mit Verschluss (`multifunktionale-messenger-geldborse-mit-versc-0990ac`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sporttasche aus Nylon – Hand-/Schulter-/Cross-Body-Trage (`sporttasche-aus-nylon-hand-schulter-cross-body-a6bc0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Messenger Tasche für Damen (`messenger-tasche-fur-damen-4f0a1f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kleine quadratische Crossbody-Umhängetasche (`kleine-quadratische-crossbody-umhangetasche-c43566`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sketch Marker Set mit 80 Farben – feine Pinselspitze (`sketch-marker-set-mit-80-farben-feine-pinselsp-109568`): Titel verspricht «Set mit 80», CJ führt 5 Einzelvarianten → Titel prüfen (Mensch)
+- Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Grosses Gaming-Mauspad mit rutschfestem Boden (`grosses-gaming-mauspad-mit-rutschfestem-boden-868672`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Wasserlösliche Buntstifte – 2B, B, 5B, 3B, H, 4B (`wasserlosliche-buntstifte-2b-b-5b-3b-h-4b-07636a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Schutzhülle iPad Pro 10.5/10.9 mit Stiftfach (`schutzhulle-ipad-pro-10-5-10-9-mit-stiftfach-7a84ad`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Business-Füllfederhalter (`business-fullfederhalter-b2623f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kabellose Tischlampe mit Qi-Ladefunktion (`kabellose-tischlampe-mit-qi-ladefunktion-edeb79`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Luftbefeuchter mit Aromatherapie 500 ml (`luftbefeuchter-mit-aromatherapie-500-ml-630a17`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gaming-Maus mit Metallgehäuse, 1600 DPI (`gaming-maus-mit-metallgehause-1600-dpi-918080`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aquarellstifte 24-farbig mit Geschenken (`aquarellstifte-24-farbig-mit-geschenken-644096`): Preisspreizung > 4× (2.31–40.54)
+- Taktile PU Hardcover-Notizbuch A5 (`taktile-pu-hardcover-notizbuch-a5-56b20e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED Zeichenbrett für A4 (`led-zeichenbrett-fur-a4-f16b87`): CJ-variantSku passt nicht zum Bestell-Automaten: 'CJJSBGBG00004-A4copy Board+USB+Dimming 1'
+- Handgefertigtes Skizzenbuch aus Rindsleder (`handgefertigtes-skizzenbuch-aus-rindsleder-633408`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mechanische Gaming-Tastatur aus ABS (`mechanische-gaming-tastatur-aus-abs-784896`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kompakter Dokumentenscanner mit 900 DPI (`kompakter-dokumentenscanner-mit-900-dpi-8d25da`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Notizbuch Planner mit Fruchtprint (`notizbuch-planner-mit-fruchtprint-5ff9d1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Digitaler Sprachrekorder Schlüsselanhänger (`digitaler-sprachrekorder-schlusselanhanger-a5a62e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kabelgebundenes Computer-Mikrofon (`kabelgebundenes-computer-mikrofon-ab1dba`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Optische Maus, kabelgebunden, 1000 dpi (`optische-maus-kabelgebunden-1000-dpi-645440`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Elektrischer Bleistiftspitzer 50 Stück 2B (`elektrischer-bleistiftspitzer-50-stuck-2b-797504`): Titel verspricht «50 Stück», CJ führt 8 Einzelvarianten → Titel prüfen (Mensch)
+- 12-Zoll gebogener Handy-Bildschirmverstärker (`12-zoll-gebogener-handy-bildschirmverstarker-cc336c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kartonage-Tisch mit Papiertaschenfach (`kartonage-tisch-mit-papiertaschenfach-608500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Spar-Challenge-Notizbuch A5 mit Vorlagen (`spar-challenge-notizbuch-a5-mit-vorlagen-615900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- A5 Notizblock mit Ringbindung (`a5-notizblock-mit-ringbindung-628500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Vintage Notizbuch aus Rinderleder (`vintage-notizbuch-aus-rinderleder-299008`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 3-in-1 USB-Digitalmikroskop (`3-in-1-usb-digitalmikroskop-b1ad67`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kordelstoff-Federstift-Box (`kordelstoff-federstift-box-074880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Zeichentablett A30 mit 10×6 Zoll Zeichenfläche (`zeichentablett-a30-mit-10-6-zoll-zeichenflache-98c532`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Magnetische Globusdekoration 8 Zoll (`magnetische-globusdekoration-8-zoll-08ea62`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Digitales Zeichen-Tablet mit 10-Zoll-Panel (`digitales-zeichen-tablet-mit-10-zoll-panel-148160`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Faltbarer Taschenrechner mit Schreibfeld (`faltbarer-taschenrechner-mit-schreibfeld-187264`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Ergonomische kabelgebundene Maus mit RGB (`ergonomische-kabelgebundene-maus-mit-rgb-298646`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Malerroboter für Kinder – Lernhilfe beim Zeichnen (`malerroboter-fur-kinder-lernhilfe-beim-zeichne-a476ac`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gymtasche Mini – Urban Simplicity (`gymtasche-mini-urban-simplicity-198144`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sporttasche für Fitness mit Reissverschluss (`sporttasche-fur-fitness-mit-reissverschluss-957b16`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Yoga- und Sporttasche (`yoga-und-sporttasche-cb873a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtspullover mit Knochenstreifen für Hunde (`weihnachtspullover-mit-knochenstreifen-fur-hun-325760`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Pet Sweater mit Retro-Pleats in Kontrastfarben (`pet-sweater-mit-retro-pleats-in-kontrastfarben-726336`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtsbaum-Elch Hundepullover (`weihnachtsbaum-elch-hundepullover-179136`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Motorcycle 3D Lichtleiste (`motorcycle-3d-lichtleiste-3a2547`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mini-Drohne mit Fernbedienung und USB-Ladung (`mini-drohne-mit-fernbedienung-und-usb-ladung-623300`): hat inzwischen mehrere Varianten
+- Eisen-Mond-Pendelleuchte (`eisen-mond-pendelleuchte-023040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wandlampe mit Acrylschirm, smart, 220 V (`wandlampe-mit-acrylschirm-smart-220-v-685376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED-Neon-Wandlicht mit USB-Anschluss (`led-neon-wandlicht-mit-usb-anschluss-cec70f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Katzen-Geschirr mit Leinenvest, 1,2 m (`katzen-geschirr-mit-leinenvest-1-2-m-350016`): hat inzwischen mehrere Varianten
+- Echtleder Reise- und Sporttasche für Herren (`echtleder-reise-und-sporttasche-fur-herren-230784`): hat inzwischen mehrere Varianten
+- Vintage Wandlampe aus Eisen (`vintage-wandlampe-aus-eisen-703881`): hat inzwischen mehrere Varianten
+- Hundegeschirr aus Polyester (`hundegeschirr-aus-polyester-122432`): hat inzwischen mehrere Varianten
+- Rucksack für hohe Kapazität Reisen (`rucksack-fur-hohe-kapazitat-reisen-288064`): hat inzwischen mehrere Varianten
+- Halloween-LED-Eiszapfen-Licht mit Fernbedienung (`halloween-led-eiszapfen-licht-mit-fernbedienun-9592bc`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bauklötze Hochgeschwindigkeits-Rennauto-Set (`bauklotze-hochgeschwindigkeits-rennauto-set-cef790`): hat inzwischen mehrere Varianten
+- Brustgeschirr mit Leinenaufbewahrung für grosse Hunde (`brustgeschirr-mit-leinenaufbewahrung-fur-gross-220992`): hat inzwischen mehrere Varianten
+- Vintage Rindsleder-Schultertasche für Herren (`vintage-rindsleder-schultertasche-fur-herren-141824`): hat inzwischen mehrere Varianten
+- Klappbare LED-Tischlampe mit Akku (`klappbare-led-tischlampe-mit-akku-8206f2`): hat inzwischen mehrere Varianten
+- Koreanischer Leder-Rucksack für Herren (`koreanischer-leder-rucksack-fur-herren-22ce68`): hat inzwischen mehrere Varianten
+- 3D LED Nachtlicht I LOVE YOU (`3d-led-nachtlicht-i-love-you-523e32`): hat inzwischen mehrere Varianten
+- Brustgeschirr mit Zugseil für Katzen (`brustgeschirr-mit-zugseil-fur-katzen-849984`): hat inzwischen mehrere Varianten
+- Reisestofftasche aus Pferdeleder (`reisestofftasche-aus-pferdeleder-08e859`): hat inzwischen mehrere Varianten
+- Magnetisches Konstruktions-Set 50-100 Teile (`magnetisches-konstruktions-set-50-100-teile-159040`): hat inzwischen mehrere Varianten
+- 3D-Druck Mondlampe mit Touch-Schalter und Farbwechsel (`3d-druck-mondlampe-mit-touch-schalter-und-farb-1b68d4`): hat inzwischen mehrere Varianten
+- Einseitige Schultertasche für Herren – Oxford-Stoff (`einseitige-schultertasche-fur-herren-oxford-st-448896`): hat inzwischen mehrere Varianten
+- Plüschtier Husky 22 cm (`pluschtier-husky-22-cm-607100`): hat inzwischen mehrere Varianten
+- Grosse Reisetasche aus Oxford-Stoff, Schwarz (`grosse-reisetasche-aus-oxford-stoff-schwarz-2c2c3b`): hat inzwischen mehrere Varianten
+- 10-Zoll Sanduhr-Nachtlampe (`10-zoll-sanduhr-nachtlampe-712256`): hat inzwischen mehrere Varianten
+- Elektrisches Plüschspielzeug Katze (`elektrisches-pluschspielzeug-katze-620300`): hat inzwischen mehrere Varianten
+- Polyester-Wasserdichter Laptop-Rucksack (M) (`polyester-wasserdichter-laptop-rucksack-m-ecdd3f`): hat inzwischen mehrere Varianten
+- USB Tischlampe RGB Atmosphäre (`usb-tischlampe-rgb-atmosphare-853568`): hat inzwischen mehrere Varianten
+- Magnetisch schwebender O-Globus (`magnetisch-schwebender-o-globus-bbb032`): hat inzwischen mehrere Varianten
+- Kinderauto mit Musik, 15 cm, 362 g (`kinderauto-mit-musik-15-cm-362-g-46d143`): hat inzwischen mehrere Varianten
+- USB-Sand-Nachtlicht mit Farbwechsel (`usb-sand-nachtlicht-mit-farbwechsel-384000`): hat inzwischen mehrere Varianten
+- Interaktives Plüschspielzeug für grosse Hunde (`interaktives-pluschspielzeug-fur-grosse-hunde-635000`): hat inzwischen mehrere Varianten
+- Grosses Business-Rucksack mit Luftkissensystem (`grosses-business-rucksack-mit-luftkissensystem-623600`): hat inzwischen mehrere Varianten
+- Deer Silikon Nachtlicht mit Fernbedienung (`deer-silikon-nachtlicht-mit-fernbedienung-755776`): hat inzwischen mehrere Varianten
+- Knochenförmiges Plüschtierkissen (`knochenformiges-pluschtierkissen-603700`): hat inzwischen mehrere Varianten
+- Grosses Laptop-Rucksack mit viel Stauraum (`grosses-laptop-rucksack-mit-viel-stauraum-aec450`): hat inzwischen mehrere Varianten
+- Herzförmige Nachtlichtlampe 3D Herz & Buchstaben (`herzformige-nachtlichtlampe-3d-herz-buchstaben-d66ee0`): hat inzwischen mehrere Varianten
+- Wasserfester Freizeitrucksack (`wasserfester-freizeitrucksack-695ec9`): hat inzwischen mehrere Varianten
+- Retro LED-Lampe mit USB-Ladefunktion (`retro-led-lampe-mit-usb-ladefunktion-004416`): hat inzwischen mehrere Varianten
+- Multifunktionale Crossbody- und Beintasche (`multifunktionale-crossbody-und-beintasche-5a84f4`): hat inzwischen mehrere Varianten
+- Bauklötze – Blumen-Set mit Schmutzschutz (`bauklotze-blumen-set-mit-schmutzschutz-513408`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Katzenpfoten Nachtlicht mit Musik und USB-Ladung (`katzenpfoten-nachtlicht-mit-musik-und-usb-ladu-7e631a`): hat inzwischen mehrere Varianten
+- Canvas-Umhängetasche mit mehreren Taschen (`canvas-umhangetasche-mit-mehreren-taschen-881088`): hat inzwischen mehrere Varianten
+- Bauklötze-Set 400-800 Teile aus ABS-Kunststoff (`bauklotze-set-400-800-teile-aus-abs-kunststoff-d62de9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Personalisierbares buntes Nachtlicht für Baby (`personalisierbares-buntes-nachtlicht-fur-baby-024896`): hat inzwischen mehrere Varianten
+- Grosses Reisehandgepäck (`grosses-reisehandgepack-222592`): hat inzwischen mehrere Varianten
+- 3-D Dinosaurier Nachtlicht mit Touch-Steuerung (`3-d-dinosaurier-nachtlicht-mit-touch-steuerung-dfa7de`): hat inzwischen mehrere Varianten
+- Student-Duffel Tasche für Männer (`student-duffel-tasche-fur-manner-dee906`): hat inzwischen mehrere Varianten
+- Tintenfisch-Lampe USB Farbwechsel Nachtlicht (`tintenfisch-lampe-usb-farbwechsel-nachtlicht-162112`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Solar-Licht für Garten und Innenhof (`solar-licht-fur-garten-und-innenhof-681664`): hat inzwischen mehrere Varianten
+- Bunte LED-Tischlampe als Nachtlicht (`bunte-led-tischlampe-als-nachtlicht-f60b4a`): hat inzwischen mehrere Varianten
+- Holzpendel mit LED-Licht – 15 W Soft Light (`holzpendel-mit-led-licht-15-w-soft-light-253312`): hat inzwischen mehrere Varianten
+- Nachtlicht mit Huhn-Design aus Silikon (`nachtlicht-mit-huhn-design-aus-silikon-611200`): hat inzwischen mehrere Varianten
+- Grosse Canvas-Tasche mit 3 Riemen (`grosse-canvas-tasche-mit-3-riemen-61e01b`): hat inzwischen mehrere Varianten
+- Leselampe mit Augen­schutz und Farb­wechsel (`leselampe-mit-augen-schutz-und-farb-wechsel-5d8171`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Duftlampe mit dimmbarer Kerzenlicht-Base (`duftlampe-mit-dimmbarer-kerzenlicht-base-827584`): hat inzwischen mehrere Varianten
+- Solarlicht-Sensorleuchte für Aussenbereich (`solarlicht-sensorleuchte-fur-aussenbereich-503872`): hat inzwischen mehrere Varianten
+- LED-Lampe Ring im neuen chinesischen Stil (`led-lampe-ring-im-neuen-chinesischen-stil-613500`): hat inzwischen mehrere Varianten
+- USB-Licht mit Dampf- und Duftfunktion (`usb-licht-mit-dampf-und-duftfunktion-672896`): hat inzwischen mehrere Varianten
+- LED-Schreibtischlampe mit Kalender, USB und Stifthalter (`led-schreibtischlampe-mit-kalender-usb-und-sti-386944`): hat inzwischen mehrere Varianten
+- Wandlampe für Flur und Treppe (`wandlampe-fur-flur-und-treppe-b2cf5c`): hat inzwischen mehrere Varianten
+- Smart Holz LED Nachtlicht (`smart-holz-led-nachtlicht-772672`): hat inzwischen mehrere Varianten
+- Wandlampe mit Drehschlüssel (`wandlampe-mit-drehschlussel-613248`): hat inzwischen mehrere Varianten
+- Canvas Crossbody Tasche für Herren (`canvas-crossbody-tasche-fur-herren-031552`): hat inzwischen mehrere Varianten
+- LED-Wandlampe Nordisch Minimalistisch (`led-wandlampe-nordisch-minimalistisch-f615ef`): hat inzwischen mehrere Varianten
+- Sport- und Fitnessrucksack mit Schuhfach (`sport-und-fitnessrucksack-mit-schuhfach-142400`): hat inzwischen mehrere Varianten
+- PU Leder Messenger Tasche (`pu-leder-messenger-tasche-606000`): hat inzwischen mehrere Varianten
+- Magnetisches Aufhängungs-Nachtlicht aus Holz (`magnetisches-aufhangungs-nachtlicht-aus-holz-841792`): hat inzwischen mehrere Varianten
+- Lichtstreifen mit Sprachsteuerung (`lichtstreifen-mit-sprachsteuerung-074944`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mushroom Tischlampe – kleine Nachtlicht (`mushroom-tischlampe-kleine-nachtlicht-520256`): hat inzwischen mehrere Varianten
+- Reise-Tasche Schulterpolster aus Polyester (`reise-tasche-schulterpolster-aus-polyester-76b02f`): hat inzwischen mehrere Varianten
+- Rucksack mit 20-35 L Kapazität (`rucksack-mit-20-35-l-kapazitat-1ba34e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Programmierbares Vorhanglicht 1x1 m – App-steuerbar (`programmierbares-vorhanglicht-1x1-m-app-steuer-665216`): hat inzwischen mehrere Varianten
+- RGB-Farbwechsel Remote-Steuerung Bettlampe (`rgb-farbwechsel-remote-steuerung-bettlampe-510592`): hat inzwischen mehrere Varianten
+- 3D LED Herzballon Nachtlicht (`3d-led-herzballon-nachtlicht-795456`): nicht mehr aktiv
+- Wandlampe mit warmem LED-Licht 30W (`wandlampe-mit-warmem-led-licht-30w-700928`): kein EU-Stecker bei CJ
+- Barstuhllampe mit Weinflaschenlicht – USB-Ladefunktion (`barstuhllampe-mit-weinflaschenlicht-usb-ladefu-998272`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wanderausflugsrucksack aus wasserdichtem Nylon (`wanderausflugsrucksack-aus-wasserdichtem-nylon-b8f88b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtsbaum-Spielzeug mit Spiegel und LED-Licht (`weihnachtsbaum-spielzeug-mit-spiegel-und-led-l-166848`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 3-D Lernpuzzle aus Holz für Zahlen, Buchstaben und Farben (`3-d-lernpuzzle-aus-holz-fur-zahlen-buchstaben-3fb1e7`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mondlicht Lampe aus Kupferdraht (`mondlicht-lampe-aus-kupferdraht-593600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Erhöhtes, wasserabweisendes Hundebett M (`erhohtes-wasserabweisendes-hundebett-m-635900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED Lichterkette Icicle 3,5 m, 96 Lampen (`led-lichterkette-icicle-3-5-m-96-lampen-559040`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Hundepflegebett aus Edelstahl (`hundepflegebett-aus-edelstahl-629600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Joystick-Aufsatz für PS5-Controller (`joystick-aufsatz-fur-ps5-controller-624300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Katzenbaum mit integrierter Kratzstange und Schlafplatz (`katzenbaum-mit-integrierter-kratzstange-und-sc-635600`): nicht mehr aktiv
+- 3D-Druck Lampe Mond Erde (`3d-druck-lampe-mond-erde-e91043`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Moderne Minimalistische Nachttischlampe (`moderne-minimalistische-nachttischlampe-011840`): kein EU-Stecker bei CJ
+- Sonnenuntergangs-Projektion Lampenlicht für Kinderzimmer (`sonnenuntergangs-projektion-lampenlicht-fur-ki-138752`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Oxford Rucksack, wasserdicht, 45L (`oxford-rucksack-wasserdicht-45l-842240`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aktive Zylinderabschaltung Deaktivierer (`aktive-zylinderabschaltung-deaktivierer-612300`): hat inzwischen mehrere Varianten
+- Geometrische Metall-Disc Layered Halskette (`geometrische-metall-disc-layered-halskette-602400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schwebendes Saturn-Nachtlicht (`schwebendes-saturn-nachtlicht-883072`): hat inzwischen mehrere Varianten
 - Kleine Weihnachtszug-Nachtlampe (`kleine-weihnachtszug-nachtlampe-607900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 3D LED Nachtlicht mit Halloween-Totenkopf (`3d-led-nachtlicht-mit-halloween-totenkopf-06b4c3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Interaktiver Fussball für Hunde (`interaktiver-fussball-fur-hunde-673536`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Personalisierte Buchstabenlampe aus Holz (`personalisierte-buchstabenlampe-aus-holz-097984`): hat inzwischen mehrere Varianten
 - Kleine Kristallkugel Nachtlampe 6 cm (`kleine-kristallkugel-nachtlampe-6-cm-623100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Nordische Tischlampe mit Dimmfunktion und Bluetooth-Lautsprecher (`nordische-tischlampe-mit-dimmfunktion-und-blue-657216`): hat inzwischen mehrere Varianten
-- Silikon-Häschen-Nachtlicht mit Farbwechsel (`silikon-haschen-nachtlicht-mit-farbwechsel-779136`): hat inzwischen mehrere Varianten
-- Induktionsnachtlicht LED, Plexiglas, Druckknopf (`induktionsnachtlicht-led-plexiglas-druckknopf-edbd08`): hat inzwischen mehrere Varianten
-- Häsli-Nachtlicht mit LED-Beleuchtung (`hasli-nachtlicht-mit-led-beleuchtung-2c6a5d`): hat inzwischen mehrere Varianten
-- Umhängetasche (`umhangetasche-3d5230`): hat inzwischen mehrere Varianten
-- Mondförmige Nachttischlampe mit warmem Licht (`mondformige-nachttischlampe-mit-warmem-licht-953984`): hat inzwischen mehrere Varianten
 - Kosmetikaufbewahrungsbeutel – grosse Kapazität (`kosmetikaufbewahrungsbeutel-grosse-kapazitat-625600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Anti-Diebstahl-Rucksack mit USB-Aufladung (`anti-diebstahl-rucksack-mit-usb-aufladung-a6dc12`): nicht mehr aktiv
-- Nachtlicht mit Bewegungssensor und Magnetmontage (`nachtlicht-mit-bewegungssensor-und-magnetmonta-409600`): hat inzwischen mehrere Varianten
-- Kabelloser 10W Ladeblock mit Tischlampe (`kabelloser-10w-ladeblock-mit-tischlampe-27d109`): hat inzwischen mehrere Varianten
-- Flugzeug-Nachtlicht mit Touch (`flugzeug-nachtlicht-mit-touch-2dd6c2`): hat inzwischen mehrere Varianten
-- Unterspülen-Organizer aus Eisen – Ausziehbarer Aufbewahrungskorb (`unterspulen-organizer-aus-eisen-ausziehbarer-a-612400`): hat inzwischen mehrere Varianten
-- Mond-Nachtlicht mit LED und Metallschirm (`mond-nachtlicht-mit-led-und-metallschirm-26ac5c`): hat inzwischen mehrere Varianten
-- Nachttisch-Nachtlicht, Silikon, 0,45 W (`nachttisch-nachtlicht-silikon-0-45-w-ec76ad`): hat inzwischen mehrere Varianten
-- Modernes Nachtlicht mit Knopf- und Fernbedienung (`modernes-nachtlicht-mit-knopf-und-fernbedienun-504448`): hat inzwischen mehrere Varianten
-- Nachtlicht mit Bluetooth-Lautsprecher und 10 W Wireless-Ladestation (`nachtlicht-mit-bluetooth-lautsprecher-und-10-w-229120`): hat inzwischen mehrere Varianten
-- LED Spinnenweben-Licht für Halloween (`led-spinnenweben-licht-fur-halloween-900480`): hat inzwischen mehrere Varianten
-- Schwangerschaftskissen mit Lendenstütze (`schwangerschaftskissen-mit-lendenstutze-626700`): hat inzwischen mehrere Varianten
-- 3D-Illusions-LED-Lampe Knot 2 (`3d-illusions-led-lampe-knot-2-bb91f1`): hat inzwischen mehrere Varianten
-- Luftdichter Aufbewahrungsbehälter 1-2 L, Kunststoff (`luftdichter-aufbewahrungsbehalter-1-2-l-kunsts-623400`): hat inzwischen mehrere Varianten
-- Holz-Kommoden-Kosmetikschrank mit zwei Schubladen (`holz-kommoden-kosmetikschrank-mit-zwei-schubla-603800`): hat inzwischen mehrere Varianten
-- Atmosphärische Nachtlampe mit USB-Stromversorgung (`atmospharische-nachtlampe-mit-usb-stromversorg-112128`): hat inzwischen mehrere Varianten
-- Himmelspunkte Nachtlicht für Kinder (`himmelspunkte-nachtlicht-fur-kinder-a5558e`): hat inzwischen mehrere Varianten
 - 3D-Rotierendes Nachtlicht in Herzform (`3d-rotierendes-nachtlicht-in-herzform-921472`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- LED-Wasserkandelausleuchtung mit Glitzerwechsel (`led-wasserkandelausleuchtung-mit-glitzerwechse-788032`): hat inzwischen mehrere Varianten
-- 5-in-1 Gemüseschneider aus Edelstahl (`5-in-1-gemuseschneider-aus-edelstahl-72230f`): hat inzwischen mehrere Varianten
-- Kissen 45×45 cm, weiss (`kissen-45-45-cm-weiss-205632`): hat inzwischen mehrere Varianten
-- Kissenbezug 45 × 45 cm (`kissenbezug-45-45-cm-b83062`): nicht mehr aktiv
-- Gel-Kissen mit Memory-Schaum und Gel 50 × 30 × 10 cm (`gel-kissen-mit-memory-schaum-und-gel-50-30-10-aa6879`): hat inzwischen mehrere Varianten
 - Rückenstützkissen für Bett und Sofa (`ruckenstutzkissen-fur-bett-und-sofa-810624`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Memory Kissen mit Wellenform (`memory-kissen-mit-wellenform-4066a6`): hat inzwischen mehrere Varianten
-- Mond-Nachtlicht mit LED und Fernbedienung (`mond-nachtlicht-mit-led-und-fernbedienung-7dee75`): hat inzwischen mehrere Varianten
 - Satin-Kissenbezug 40 × 80 cm, dunkelblau (`satin-kissenbezug-40-80-cm-dunkelblau-677376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Minimalistisches quadratisches Wohnkissen (`minimalistisches-quadratisches-wohnkissen-619776`): hat inzwischen mehrere Varianten
-- Rattan-Fünf-Sterne-LED-Licht (`rattan-funf-sterne-led-licht-599b76`): hat inzwischen mehrere Varianten
-- Faltbare Aufbewahrungssitzbank für Sofa und Schuhe (`faltbare-aufbewahrungssitzbank-fur-sofa-und-sc-624300`): hat inzwischen mehrere Varianten
-- Feuerwerk-Glühbirnen (`feuerwerk-gluhbirnen-a7bdfc`): hat inzwischen mehrere Varianten
-- Holz-Handlampe für den Nachttisch (`holz-handlampe-fur-den-nachttisch-519232`): hat inzwischen mehrere Varianten
-- Schultertasche Anti-Diebstahl wasserdicht mit USB (`schultertasche-anti-diebstahl-wasserdicht-mit-6afed3`): hat inzwischen mehrere Varianten
-- Wandaufbewahrungsbox für Gewürze – japanischer Stil (`wandaufbewahrungsbox-fur-gewurze-japanischer-s-622800`): hat inzwischen mehrere Varianten
-- Neon-Nachtlicht mit Touch-Steuerung (`neon-nachtlicht-mit-touch-steuerung-278912`): hat inzwischen mehrere Varianten
-- Wandlampe aus Harz mit LED-Sockel (`wandlampe-aus-harz-mit-led-sockel-34ffc2`): hat inzwischen mehrere Varianten
-- Umhängetasche aus Canvas klein 20×7×23 cm (`umhangetasche-aus-canvas-klein-20-7-23-cm-433fa8`): hat inzwischen mehrere Varianten
-- Nachttischlampe modern 30×12×7 cm (`nachttischlampe-modern-30-12-7-cm-22c355`): hat inzwischen mehrere Varianten
 - EMS-Gesichtsmassager mit Rot- und Blaulicht (`ems-gesichtsmassager-mit-rot-und-blaulicht-603500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Mikrostrom-Gesichtspflegegerät (`mikrostrom-gesichtspflegegerat-278016`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Sonic-Gesichtsbürste aus Silikon (`sonic-gesichtsburste-aus-silikon-558272`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mikrostrom-Gesichtspflegegerät (`mikrostrom-gesichtspflegegerat-278016`): hat inzwischen mehrere Varianten
+- Sonic-Gesichtsbürste aus Silikon (`sonic-gesichtsburste-aus-silikon-558272`): hat inzwischen mehrere Varianten
 - Akupunkturmatte mit Nackenkissen und Transportbeutel (`akupunkturmatte-mit-nackenkissen-und-transport-c539e4`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Gesichtsmaschinen-Herstellgerät für DIY-Masken (`gesichtsmaschinen-herstellgerat-fur-diy-masken-092e0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wandlampe mit Uhr, 300 x 350 mm (`wandlampe-mit-uhr-300-x-350-mm-523968`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- IPL-Haarentfernungsgerät für Damen (`ipl-haarentfernungsgerat-fur-damen-395840`): hat inzwischen mehrere Varianten
+- Ananas-Nachtlicht mit Fernbedienung (`ananas-nachtlicht-mit-fernbedienung-9f8e68`): hat inzwischen mehrere Varianten
+- EMS-RF-Gesichtspflegegerät (`ems-rf-gesichtspflegegerat-3060a7`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aufblasbares Nackenkissen mit Kapuze (`aufblasbares-nackenkissen-mit-kapuze-021888`): hat inzwischen mehrere Varianten
+- 3D-LED-Kürbis-Nachtlicht mit Fernbedienung (`3d-led-kurbis-nachtlicht-mit-fernbedienung-c27370`): hat inzwischen mehrere Varianten
+- U-Form Schwangerschaftskissen (`u-form-schwangerschaftskissen-c51a22`): nicht mehr aktiv
+- USB-Nachtlicht r, warmweiss (`usb-nachtlicht-r-warmweiss-430272`): hat inzwischen mehrere Varianten
+- Faltbarer Mini-Ventilator mit Octopus-Design (`faltbarer-mini-ventilator-mit-octopus-design-847936`): hat inzwischen mehrere Varianten
+- EMS Gesichtsslimming- und V-Line-Formgerät (`ems-gesichtsslimming-und-v-line-formgerat-616300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mechanische Gaming-Tastatur 87-Tasten mit Hintergrundbeleuchtung (`mechanische-gaming-tastatur-87-tasten-mit-hint-802496`): hat inzwischen mehrere Varianten
+- LED-Rotlicht-Gesichtsmasken-Gerät für zu Hause (`led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600`): hat inzwischen mehrere Varianten
+- Geister-Silikon Nachttischlampe mit Touch-Bedienung (`geister-silikon-nachttischlampe-mit-touch-bedi-603800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED Modellierlicht Stern Mond Apfel Weihnachtsdeko (`led-modellierlicht-stern-mond-apfel-weihnachts-281216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kürzliche Kürbis-Nachtlampe aus Silikon (`kurzliche-kurbis-nachtlampe-aus-silikon-990080`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Magnetisches Nachttischlicht mit dimmbarer LED (`magnetisches-nachttischlicht-mit-dimmbarer-led-f1e3ef`): hat inzwischen mehrere Varianten
+- DIY-Resin-Nachtlicht mit Bluetooth-Lautsprecher (`diy-resin-nachtlicht-mit-bluetooth-lautspreche-978688`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kristallkugel Luminous Galaxy 3D Laser Gravur (`kristallkugel-luminous-galaxy-3d-laser-gravur-892736`): hat inzwischen mehrere Varianten
+- LED-Glas Tischlampe mit RGB-Licht (`led-glas-tischlampe-mit-rgb-licht-332032`): hat inzwischen mehrere Varianten
+- Dimmbare Bambus-Tischleuchte (`dimmbare-bambus-tischleuchte-795328`): hat inzwischen mehrere Varianten
+- LED-Nachtlicht Buchlampe mit USB-Ladefunktion (`led-nachtlicht-buchlampe-mit-usb-ladefunktion-03840f`): hat inzwischen mehrere Varianten
+- Kinderzimmer Deckenleuchte mit LED-Rücklicht (`kinderzimmer-deckenleuchte-mit-led-rucklicht-619776`): hat inzwischen mehrere Varianten
+- VR-Brille mit Smartphone-Anschluss (`vr-brille-mit-smartphone-anschluss-060608`): hat inzwischen mehrere Varianten
+- 3D digitale Wanduhr – einfarbig, USB-Betrieb (`3d-digitale-wanduhr-einfarbig-usb-betrieb-491648`): hat inzwischen mehrere Varianten
+- Wasserwellen-Projektor Nachtlicht (`wasserwellen-projektor-nachtlicht-671552`): hat inzwischen mehrere Varianten
+- Elektronische Türklingel mit Fernbedienung (`elektronische-turklingel-mit-fernbedienung-189760`): hat inzwischen mehrere Varianten
+- Gaming-Maus mit Kabel, USB, 135×78×32 mm (`gaming-maus-mit-kabel-usb-135-78-32-mm-208704`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Balance LED Nachtlampe mit schwebender Kugel (`balance-led-nachtlampe-mit-schwebender-kugel-e28208`): hat inzwischen mehrere Varianten
+- Multifunktionale Schreibtischlampe mit Thermometer und Fan (`multifunktionale-schreibtischlampe-mit-thermom-213696`): hat inzwischen mehrere Varianten
+- Kabellose Türklingel – Ultra-Reichweite, wasserdicht (`kabellose-turklingel-ultra-reichweite-wasserdi-622300`): hat inzwischen mehrere Varianten
+- Elektronisches Schrankschloss aus ABS/Metall (`elektronisches-schrankschloss-aus-abs-metall-432640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- LED-Blumen-Nachtlicht im Blumentopf (`led-blumen-nachtlicht-im-blumentopf-585792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Astronauten-Wolken-Nachtlicht mit Regenbogeneffekt (`astronauten-wolken-nachtlicht-mit-regenbogenef-11886f`): hat inzwischen mehrere Varianten
+- Galaxy Projektorlampe – 2-in-1 Nachtlicht (`galaxy-projektorlampe-2-in-1-nachtlicht-9d69c7`): hat inzwischen mehrere Varianten
+- Ionen-Haartrockner mit Glätteisen und Lockenstab (`ionen-haartrockner-mit-glatteisen-und-lockenst-607300`): hat inzwischen mehrere Varianten
+- Kristall-Tischlampe mit Tropfenform und Touch-Steuerung (`kristall-tischlampe-mit-tropfenform-und-touch-808576`): hat inzwischen mehrere Varianten
+- U-Form Schwangerschaftsschlafkissen (`u-form-schwangerschaftsschlafkissen-e880a0`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aroma-Diffusor für Zuhause (`aroma-diffusor-fur-zuhause-0c5516`): hat inzwischen mehrere Varianten
+- Bonsai-Nachtlicht mit Touch-Schalter (`bonsai-nachtlicht-mit-touch-schalter-aae8c8`): hat inzwischen mehrere Varianten
+- Panda LED Nachtlicht aus Silikon (`panda-led-nachtlicht-aus-silikon-156032`): hat inzwischen mehrere Varianten
+- Magnetische LED Tischlampe 360° Rotation (`magnetische-led-tischlampe-360-rotation-285952`): hat inzwischen mehrere Varianten
+- Stufenlichtschalter für Treppenaufgang – LED Wandlampe (`stufenlichtschalter-fur-treppenaufgang-led-wan-bd687c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Acrylkristall-Lampe mit Bluetooth-Speaker (`acrylkristall-lampe-mit-bluetooth-speaker-364224`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Puppy Nachtlicht (`puppy-nachtlicht-fa515c`): nicht mehr aktiv
+- Dunkelblaue Enten-Nachtlampe aus ABS (`dunkelblaue-enten-nachtlampe-aus-abs-5cb236`): hat inzwischen mehrere Varianten
+- 3D-Mondlicht-Galaxie-Nachtlicht (`3d-mondlicht-galaxie-nachtlicht-668288`): hat inzwischen mehrere Varianten
+- Silikon-Nachtlicht mit Schaf-Design (`silikon-nachtlicht-mit-schaf-design-683648`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 10 Stück LED Weihnachtsvorhanglampe mit Schneemann-Glühkugeln (`10-stuck-led-weihnachtsvorhanglampe-mit-schnee-437504`): hat inzwischen mehrere Varianten
+- Luna-Lampe – 3D Magnetische Mondleuchte (`luna-lampe-3d-magnetische-mondleuchte-130944`): hat inzwischen mehrere Varianten
+- Aquatisches LED-Nachtlicht – Jellyfish (`aquatisches-led-nachtlicht-jellyfish-9e333d`): hat inzwischen mehrere Varianten
+- Lunarlicht-Nachtlicht mit Farbwechsel (`lunarlicht-nachtlicht-mit-farbwechsel-0d9367`): hat inzwischen mehrere Varianten
+- LED Sternlichter mit USB-Stromversorgung (`led-sternlichter-mit-usb-stromversorgung-687bf1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
