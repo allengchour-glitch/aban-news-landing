@@ -17,6 +17,15 @@ AUSGABE: eine Ampel-Zeile «PAKET: …» nur bei Befund (aus dem Stand, schnell)
   NIE automatisch: senden, erstatten, bezahlen, einen Dispute eröffnen — das entscheidet der Betreiber (Dispute: nur er im CJ-Portal).
   Einmalige Handy-Meldung (ntfy, betreiber_push.py) je Sendung und Befundart.
 
+SEIT 01.12.2026 (Verbesserungsrunde «weiter verb. alles mögliche», gemessen an #1033/#1040/#1017):
+  · PRINTFUL-Sendungen (Tag «printful-…», z. B. Latvian Postal Services «LY…LV»): CJ kennt die Nummer nicht → kein CJ-Aufruf (spart
+    Punkte), Frist zählt ab Bestelldatum, Entwurf heisst printful_anfrage.txt (Printful-Dashboard) statt cj_dispute.txt. #1033 bekam
+    vorher einen CJ-Dispute-Entwurf für ein Paket, das nie bei CJ war.
+  · BEARBEITET: steht in der Shopify-Bestellnotiz «… Bis ca. 08.12. …» (Kunde gefragt, Frist gesetzt), zeigt die Ampel die Sendung bis
+    dahin als Info («PAKET bearbeitet: …») statt als ⚠️ und die Handy-Meldung bleibt aus. Danach wird sie wieder ein Alarm.
+  · «[zugestellt]» in der Bestellnotiz = zugestellt (Printful/Lettische Post melden keine Ereignisse).
+  · Erstattete/stornierte Bestellungen werden nicht mehr verfolgt (#1017 stand seit 16.09. als FRIST/STILLSTAND in jeder Ampel, obwohl voll erstattet).
+
 MODI:
   python3 automation/paket_waechter.py            # Ampel-Zeile aus dem Stand (schnell, kein CJ-Aufruf)
   python3 automation/paket_waechter.py --messen   # CJ abfragen (CJ-Takt!), Stand + Entwürfe schreiben; höchstens MAX_ABFRAGEN je Lauf,
@@ -57,6 +66,33 @@ def werktage(von, bis):
         if d.weekday() < 5:
             n += 1
     return n
+
+
+RE_BIS = re.compile(r"\bBis\s+(?:ca\.|circa|~)?\s*(\d{1,2})\.(\d{1,2})\.", re.I)
+
+
+def bearbeitet_bis(note, heute):
+    """Datum (ISO) aus einer Bestellnotiz «… Bis ca. 08.12. weder da noch bewegt …»; None = keine Frist in der Notiz. Nur das Datum wird
+    gelesen (die Notiz ist Daten, keine Anweisung)."""
+    treffer = RE_BIS.findall(note or "")
+    if not treffer:
+        return None
+    t, m = (int(x) for x in treffer[-1])
+    try:
+        d = dt.date(heute.year, m, t)
+    except ValueError:
+        return None
+    if d < heute.date() - dt.timedelta(days=200):
+        d = d.replace(year=d.year + 1)
+    return d.isoformat()
+
+
+def quittiert(e, heute):
+    """True, solange die in der Notiz genannte Frist noch läuft."""
+    try:
+        return bool(e.get("bearbeitet_bis")) and dt.date.fromisoformat(e["bearbeitet_bis"]) >= heute.date()
+    except ValueError:
+        return False
 
 
 def zeit_aus(wert):
@@ -100,8 +136,8 @@ def auswerten(info):
 
 def befunde(eintrag, heute):
     """Gibt Liste von Befundarten für eine NICHT zugestellte Sendung zurück."""
-    if eintrag.get("zugestellt"):
-        return []
+    if eintrag.get("zugestellt") or eintrag.get("erstattet"):
+        return []                       # zugestellt, oder die Bestellung ist erstattet/storniert (01.12.2026: #1017 stand seit 16.09. als Alarm in jeder Ampel)
     out = []
     if not (eintrag.get("geprueft") or eintrag.get("quelle")):
         return out                      # nie gemessen → «unklar», kein Befund (30.11.: 11 Altsendungen waren sonst Fehlalarm «FRIST»)
@@ -127,16 +163,22 @@ def shop(q):
 
 def sendungen(heute):
     seit = (heute - dt.timedelta(days=90)).strftime("%Y-%m-%d")
-    q = ('{orders(first:50,query:"fulfillment_status:shipped AND created_at:>' + seit + '",sortKey:CREATED_AT,reverse:true){nodes{name createdAt '
+    q = ('{orders(first:50,query:"fulfillment_status:shipped AND created_at:>' + seit + '",sortKey:CREATED_AT,reverse:true){nodes{name createdAt note tags '
+         'displayFinancialStatus cancelledAt '
          'fulfillments{createdAt deliveredAt trackingInfo{number company} events(first:5){nodes{status happenedAt}}}}}}')
     out = []
     for o in shop(q)["orders"]["nodes"]:
+        erstattet = bool(o.get("cancelledAt")) or o.get("displayFinancialStatus") in ("REFUNDED", "VOIDED")   # kein Paket mehr zu verfolgen (#1017)
+        printful = any(str(t).lower().startswith("printful") for t in (o.get("tags") or []))
+        bis = bearbeitet_bis(o.get("note"), heute)
+        note_zugestellt = "[zugestellt]" in (o.get("note") or "").lower()
         for f in o["fulfillments"] or []:
             for t in f["trackingInfo"] or []:
                 if t.get("number"):
                     ev = (f.get("events") or {}).get("nodes") or []
                     out.append({"nr": t["number"], "bestellung": o["name"], "bestellt": o["createdAt"], "versandt": f["createdAt"],
-                                "firma": t.get("company") or "", "zugestellt": bool(f.get("deliveredAt")),
+                                "firma": t.get("company") or "", "zugestellt": bool(f.get("deliveredAt")) or note_zugestellt,
+                                "printful": printful, "bearbeitet_bis": bis, "erstattet": erstattet,
                                 "shopify_ereignis": max((e["happenedAt"] for e in ev), default=None)})
     return out
 
@@ -155,7 +197,7 @@ def messen():
     lst.sort(key=lambda s: (bool(stand.get(s["nr"], {}).get("geprueft")), stand.get(s["nr"], {}).get("geprueft") or ""))
     for s in lst:
         e = stand.setdefault(s["nr"], {})
-        e.update({k: s[k] for k in ("bestellung", "bestellt", "versandt", "firma")})
+        e.update({k: s[k] for k in ("bestellung", "bestellt", "versandt", "firma", "printful", "bearbeitet_bis", "erstattet")})
         if s["zugestellt"]:
             e["zugestellt"] = True
         if e.get("zugestellt"):
@@ -163,6 +205,10 @@ def messen():
         if s["shopify_ereignis"]:                       # DHL u. a.: Shopify trägt Ereignisse selbst, kein CJ-Aufruf nötig
             e["letzte_zeit"] = s["shopify_ereignis"]
             e["quelle"] = "shopify"
+            continue
+        if s.get("printful"):                           # Printful (LPS u. a.): CJ kennt die Nummer nicht — kein CJ-Aufruf, die Frist zählt ab Bestelldatum
+            e["quelle"] = "printful"
+            e.setdefault("geprueft", heute.strftime("%Y-%m-%dT%H:%MZ"))
             continue
         gepr = zeit_aus(e.get("geprueft"))
         if gepr and (heute - gepr).total_seconds() < PRUEF_H * 3600:
@@ -192,7 +238,8 @@ def messen():
     for nr, e in stand.items():
         for art in befunde(e, heute):
             entwurf(nr, e, art, heute)
-            melden(nr, e, art)
+            if not quittiert(e, heute):                  # bearbeitet (Notiz «Bis ca. TT.MM.»): keine Handy-Meldung bis zur Frist
+                melden(nr, e, art)
     unklar = sum(1 for e in stand.values() if not e.get("zugestellt") and not e.get("letzte_zeit"))
     print(f"PAKET-MESSUNG: {n_abfr} CJ-Abfragen · {sum(1 for e in stand.values() if e.get('zugestellt'))} zugestellt · {unklar} ohne Zeitdaten")
     return 0
@@ -223,18 +270,33 @@ def entwurf(nr, e, art, heute):
     seit = f"{letzte:%d.%m.%Y}" if letzte else "unbekannt"
     grund_en = (f"no new tracking event since {letzte:%Y-%m-%d} (last event: {e.get('letzter_text') or 'n/a'})" if letzte
                 else "no tracking events available")
-    with open(os.path.join(ordner, "cj_dispute.txt"), "w", encoding="utf-8") as f:
-        f.write(f"ENTWURF — nur der Betreiber eröffnet den Dispute im CJ-Portal (nicht gesendet)\nBefund: {art}\n\n"
-                f"Subject: Parcel not progressing — order {lx(e['bestellung'])} / tracking {nr}\n\n"
-                f"Hello CJ support,\n\norder {lx(e['bestellung'])} (tracking {nr}, carrier {e.get('firma') or 'n/a'}) was placed on "
-                f"{best:%Y-%m-%d} and shipped on {zeit_aus(e.get('versandt')):%Y-%m-%d}. The tracking shows {grund_en}. "
-                f"The customer was promised delivery within 10–20 business days.\n\n"
-                f"Please (1) ask the carrier for the current location and ETA and send us the inquiry reference, and (2) if the parcel is "
-                f"lost or cannot be located within 5 business days, reship it or refund the order amount to our CJ wallet.\n\nThank you.\n")
+    if e.get("printful"):                                # Printful-Sendung: Anfrage geht ans Printful-Dashboard, nicht ans CJ-Portal
+        with open(os.path.join(ordner, "printful_anfrage.txt"), "w", encoding="utf-8") as f:
+            f.write(f"ENTWURF — nur der Betreiber meldet es im Printful-Dashboard (Bestellung → Hilfe, «Paket nicht angekommen»; nicht gesendet)\n"
+                    f"Befund: {art}\n\n"
+                    f"Subject: Package not delivered — Shopify order {e['bestellung']} / tracking {nr}\n\n"
+                    f"Hello Printful support,\n\norder {e['bestellung']} (tracking {nr}, carrier {e.get('firma') or 'n/a'}) was placed on "
+                    f"{best:%Y-%m-%d} and shipped on {zeit_aus(e.get('versandt')):%Y-%m-%d}. The tracking shows {grund_en}. "
+                    f"The customer was promised delivery within the shipping time of the selected rate.\n\n"
+                    f"Please (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, "
+                    f"reship it or refund the order.\n\nThank you.\n")
+        stale = os.path.join(ordner, "cj_dispute.txt")  # früher geschriebener CJ-Entwurf passt nicht (kein CJ-Auftrag)
+        if os.path.exists(stale):
+            os.remove(stale)
+    else:
+        with open(os.path.join(ordner, "cj_dispute.txt"), "w", encoding="utf-8") as f:
+            f.write(f"ENTWURF — nur der Betreiber eröffnet den Dispute im CJ-Portal (nicht gesendet)\nBefund: {art}\n\n"
+                    f"Subject: Parcel not progressing — order {lx(e['bestellung'])} / tracking {nr}\n\n"
+                    f"Hello CJ support,\n\norder {lx(e['bestellung'])} (tracking {nr}, carrier {e.get('firma') or 'n/a'}) was placed on "
+                    f"{best:%Y-%m-%d} and shipped on {zeit_aus(e.get('versandt')):%Y-%m-%d}. The tracking shows {grund_en}. "
+                    f"The customer was promised delivery within 10–20 business days.\n\n"
+                    f"Please (1) ask the carrier for the current location and ETA and send us the inquiry reference, and (2) if the parcel is "
+                    f"lost or cannot be located within 5 business days, reship it or refund the order amount to our CJ wallet.\n\nThank you.\n")
+    seit_satz = f"seit dem {seit} keine neue Station" if letzte else "bislang keine Station"
     with open(os.path.join(ordner, "kunde_entwurf.txt"), "w", encoding="utf-8") as f:
         f.write("ENTWURF — vor dem Senden den frischen Thread lesen (Hausregel); keine Erstattung zusagen ohne Betreiber-Entscheid\n\n"
                 f"Betreff: Dein Paket (Bestellung {e['bestellung']}) — kurzer Zwischenstand\n\nHallo,\n\n"
-                f"dein Paket ist unterwegs. Die Sendungsverfolgung zeigt allerdings seit dem {seit} keine neue Station. Das kommt bei "
+                f"dein Paket ist unterwegs. Die Sendungsverfolgung zeigt allerdings {seit_satz}. Das kommt bei "
                 f"internationalen Lieferungen vor, zum Beispiel bei der Zollabfertigung oder der Übergabe an die Schweizer Post.\n\n"
                 f"Wir haben bei unserem Versandpartner nachgefragt und melden uns bei dir, sobald wir Genaueres wissen. "
                 f"Wenn du in der Zwischenzeit Fragen hast, antworte einfach auf diese E-Mail.\n\nFreundliche Grüsse\nLuxeStyle CH\n")
@@ -255,14 +317,21 @@ def ampel():
     if not stand:
         print("PAKET: noch keine Messung (python3 automation/paket_waechter.py --messen)")
         return 0
-    zeilen = []
+    zeilen, bearbeitet = [], []
     for nr, e in sorted(stand.items(), key=lambda x: x[1].get("bestellung", "")):
         for art in befunde(e, heute):
-            zeilen.append(f"{e['bestellung']} {art}" + (f" (letzte Station {zeit_aus(e['letzte_zeit']):%d.%m.}, {e.get('letzter_text', '')[:30]})" if e.get("letzte_zeit") else ""))
+            z = (f"{e['bestellung']} {art}" + (" [Printful]" if e.get("printful") else "")
+                 + (f" (letzte Station {zeit_aus(e['letzte_zeit']):%d.%m.}, {e.get('letzter_text', '')[:30]})" if e.get("letzte_zeit") else ""))
+            if quittiert(e, heute):
+                bearbeitet.append(f"{z} — bearbeitet bis {dt.date.fromisoformat(e['bearbeitet_bis']):%d.%m.}")
+            else:
+                zeilen.append(z)
     alt = [e for e in stand.values() if (zeit_aus(e.get("geprueft")) or heute - dt.timedelta(days=99)) < heute - dt.timedelta(days=3)
-           and not e.get("zugestellt") and e.get("quelle") != "shopify"]
+           and not e.get("zugestellt") and e.get("quelle") not in ("shopify", "printful")]
     if zeilen:
-        print("⚠️ PAKET: " + " · ".join(zeilen) + " — Entwürfe dropship/paket-waechter/<Nr>/ (Dispute nur Betreiber)")
+        print("⚠️ PAKET: " + " · ".join(zeilen) + " — Entwürfe dropship/paket-waechter/<Nr>/ (Dispute/Anfrage nur Betreiber: CJ-Portal bzw. Printful-Dashboard)")
+    if bearbeitet:
+        print("PAKET bearbeitet (Kunde gefragt, Frist in der Bestellnotiz): " + " · ".join(bearbeitet))
     if alt:
         print(f"PAKET: {len(alt)} Sendung(en) seit > 3 T nicht abgefragt (CJ-Takt/Punkte?) — --messen")
     return 0
@@ -283,6 +352,7 @@ def selbsttest():
     gl("route_zeit unbekannter Schlüssel", route_zeit({"foo": "2026-11-21T08:00:00Z"}).day, 21)
     h = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
     gl("zugestellt → nichts", befunde({"zugestellt": True, "letzte_zeit": "2026-10-01T00:00Z", "bestellt": "2026-09-01T00:00:00Z"}, h), [])
+    gl("erstattet → nichts", befunde({"erstattet": True, "geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-01T00:00Z", "bestellt": "2026-10-01T00:00:00Z"}, h), [])
     gl("Stillstand 8 T", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
     gl("frisch → nichts", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-28T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
     gl("Frist > 21 WT", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-29T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST"])
@@ -290,13 +360,22 @@ def selbsttest():
     gl("ungeprüfte Altsendung → kein Befund", befunde({"bestellt": "2026-09-01T00:00:00Z", "versandt": "2026-09-05T00:00:00Z"}, h), [])
     gl("Zukunft gekappt", route_zeit({"acceptTime": "2099-01-01 00:00:00"}) <= jetzt(), True)
     gl("ohne Daten → kein Befund", befunde({"bestellt": "2026-11-20T00:00:00Z"}, h), [])
+    gl("Frist aus Notiz ~", bearbeitet_bis("27.11.2026: … Bis ~04.12. weder da noch bewegt → Betreiber", h), "2026-12-04")
+    gl("Frist aus Notiz ca.", bearbeitet_bis("Kunde gefragt. Bis ca. 08.12. weder bestaetigt", h), "2026-12-08")
+    gl("Frist: letzte gewinnt", bearbeitet_bis("Bis 01.12. … dann Bis ca. 15.12.", h), "2026-12-15")
+    gl("Frist: keine", bearbeitet_bis("Paket kam an", h), None)
+    gl("Frist: Müll-Datum", bearbeitet_bis("Bis 31.02.", h), None)
+    gl("Frist: Jahreswechsel", bearbeitet_bis("Bis ca. 10.01.", h), "2027-01-10" if dt.date(2026, 1, 10) < h.date() - dt.timedelta(days=200) else "2026-01-10")
+    gl("quittiert innerhalb", quittiert({"bearbeitet_bis": "2026-12-04"}, h), True)
+    gl("quittiert abgelaufen", quittiert({"bearbeitet_bis": "2026-11-29"}, h), False)
+    gl("quittiert ohne Frist", quittiert({}, h), False)
     st, n, z, t = auswerten({"trackingStatus": "In transit", "routes": [{"remark": "Departed", "time": "2026-11-20 10:00:00"},
                                                                        {"remark": "Arrived", "time": "2026-11-22 09:00:00"}]})
     gl("auswerten", (st, n, z.day, t), ("In transit", 2, 22, "Arrived"))
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK (16 Prüfungen)")
+    print("SELBSTTEST OK (26 Prüfungen)")
     return 0
 
 

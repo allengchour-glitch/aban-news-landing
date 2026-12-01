@@ -1,0 +1,12 @@
+ENTWURF — nur der Betreiber meldet es im Printful-Dashboard (Bestellung → Hilfe, «Paket nicht angekommen»; nicht gesendet)
+Befund: FRIST
+
+Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV
+
+Hello Printful support,
+
+order #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.
+
+Please (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.
+
+Thank you.
