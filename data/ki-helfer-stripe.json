@@ -1,0 +1,18 @@
+{
+  "starter": {
+    "product": "prod_VjNceMdj6g0NKR",
+    "price": "price_1UhurTRXvVMyfaIrTKRdMY0J",
+    "link": "https://buy.stripe.com/7sY9AVdCC1AM2c7ceV5wI18",
+    "link_id": "plink_1UhurTRXvVMyfaIrKObL6ZfW",
+    "cents": 2900
+  },
+  "pro": {
+    "product": "prod_VjNci5Qn9mc9u9",
+    "price": "price_1UhurURXvVMyfaIrM0xkEPPA",
+    "link": "https://buy.stripe.com/8x2cN7566frC2c7diZ5wI19",
+    "link_id": "plink_1UhurURXvVMyfaIr5qWJdDm2",
+    "cents": 7900
+  },
+  "portal_config": "bpc_1UhurURXvVMyfaIr8LfRxXbu",
+  "trial_tage": 14
+}
