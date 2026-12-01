@@ -379836,3 +379836,16 @@
 67870921458055	heben	27.90	28.90	22.59	2026-12-01	leichter-business-rucksack-trendy-cool-606100
 67870921490823	heben	27.90	28.90	22.59	2026-12-01	leichter-business-rucksack-trendy-cool-606100
 67870921523591	heben	27.90	28.90	22.59	2026-12-01	leichter-business-rucksack-trendy-cool-606100
+67948150948231	heben	27.90	29.90	23.50	2026-12-01	keramik-teller-western-plate-ce150f
+67948138365319	heben	27.90	36.90	28.90	2026-12-01	keramik-teller-im-western-stil-605900
+67948138398087	heben	27.90	36.90	28.90	2026-12-01	keramik-teller-im-western-stil-605900
+67948138430855	heben	27.90	36.90	28.90	2026-12-01	keramik-teller-im-western-stil-605900
+67948138463623	heben	27.90	36.90	28.90	2026-12-01	keramik-teller-im-western-stil-605900
+56193140720001	heben	27.90	28.90	22.54	2026-12-01	leinen-langarm-hemd-herren-fruhlings-weiss-629000
+56193140752769	heben	27.90	28.90	22.86	2026-12-01	leinen-langarm-hemd-herren-fruhlings-weiss-629000
+56193141309825	heben	27.90	28.90	22.54	2026-12-01	leinen-langarm-hemd-herren-fruhlings-weiss-629000
+56193141342593	heben	27.90	28.90	22.86	2026-12-01	leinen-langarm-hemd-herren-fruhlings-weiss-629000
+67797552136583	heben	27.90	28.90	22.51	2026-12-01	multifunktionale-umhangetasche-mit-grosser-kap-506624
+67797552169351	heben	27.90	28.90	22.51	2026-12-01	multifunktionale-umhangetasche-mit-grosser-kap-506624
+67797552202119	heben	27.90	28.90	22.51	2026-12-01	multifunktionale-umhangetasche-mit-grosser-kap-506624
+67797552234887	heben	27.90	28.90	22.51	2026-12-01	multifunktionale-umhangetasche-mit-grosser-kap-506624
