@@ -1,17 +1,17 @@
 {
- "stand": "2026-11-29T15:25Z",
- "ziele": 1563,
- "waisen": 552,
+ "stand": "2026-12-01T22:58Z",
+ "ziele": 1560,
+ "waisen": 551,
  "liste": [
   {
    "handle": "mengenrabatt-ab-2-stueck",
    "titel": "Mengenrabatt: ab 2 Stück 5 %, ab 3 Stück 10 %",
-   "aktiv": 4628
+   "aktiv": 4803
   },
   {
    "handle": "mengenrabatt-ab-3-stueck",
    "titel": "Mengenrabatt: ab 3 Stück 5 %",
-   "aktiv": 1705
+   "aktiv": 1865
   },
   {
    "handle": "damen-sandalen-absatz",
@@ -26,7 +26,7 @@
   {
    "handle": "toepfe-pfannen-backen",
    "titel": "Töpfe, Pfannen & Backen",
-   "aktiv": 322
+   "aktiv": 320
   },
   {
    "handle": "sanitaer-schrauben-beschlaege",
@@ -51,7 +51,7 @@
   {
    "handle": "glaetteisen-glaettkaemme",
    "titel": "Glätteisen & Glättkämme",
-   "aktiv": 259
+   "aktiv": 258
   },
   {
    "handle": "damen-schals-tuecher-schal",
@@ -539,11 +539,6 @@
    "aktiv": 60
   },
   {
-   "handle": "black-week",
-   "titel": "Black Week: 15 % ab CHF 80",
-   "aktiv": 60
-  },
-  {
    "handle": "damen-ballerinas-loafer-mokassins",
    "titel": "Loafer & Mokassins",
    "aktiv": 59
@@ -734,11 +729,6 @@
    "aktiv": 49
   },
   {
-   "handle": "schneidebretter-holz-bambus",
-   "titel": "Holz & Bambus",
-   "aktiv": 49
-  },
-  {
    "handle": "damen-sets-hose",
    "titel": "Sets mit Hose",
    "aktiv": 48
@@ -756,6 +746,11 @@
   {
    "handle": "schaedlingsabwehr-insektenschutz",
    "titel": "Schädlingsabwehr & Insektenfallen",
+   "aktiv": 48
+  },
+  {
+   "handle": "schneidebretter-holz-bambus",
+   "titel": "Holz & Bambus",
    "aktiv": 48
   },
   {
@@ -909,11 +904,6 @@
    "aktiv": 42
   },
   {
-   "handle": "tier-kratz-baeume",
-   "titel": "Kratzbäume",
-   "aktiv": 42
-  },
-  {
    "handle": "kochutensilien-silikon",
    "titel": "Silikon-Sets",
    "aktiv": 42
@@ -966,6 +956,11 @@
   {
    "handle": "tracker-bluetooth-anruf",
    "titel": "Mit Bluetooth & Anruf",
+   "aktiv": 40
+  },
+  {
+   "handle": "tier-kratz-baeume",
+   "titel": "Kratzbäume",
    "aktiv": 40
   },
   {
@@ -1054,11 +1049,6 @@
    "aktiv": 38
   },
   {
-   "handle": "startseite-pool-trends",
-   "titel": "Startseite Pool Trends",
-   "aktiv": 38
-  },
-  {
    "handle": "damen-tops-tank",
    "titel": "Tanktops",
    "aktiv": 37
@@ -1114,6 +1104,11 @@
    "aktiv": 36
   },
   {
+   "handle": "startseite-pool-trends",
+   "titel": "Startseite Pool Trends",
+   "aktiv": 36
+  },
+  {
    "handle": "damen-pullover-rollkragen",
    "titel": "Rollkragenpullover",
    "aktiv": 35
@@ -1146,11 +1141,6 @@
   {
    "handle": "tier-leinen-leder",
    "titel": "Lederleinen",
-   "aktiv": 35
-  },
-  {
-   "handle": "toepfe-kochgeschirr-suppentoepfe",
-   "titel": "Koch- & Suppentöpfe",
    "aktiv": 35
   },
   {
@@ -1191,6 +1181,11 @@
   {
    "handle": "instrumenten-zubehoer",
    "titel": "Instrumenten-Zubehör",
+   "aktiv": 34
+  },
+  {
+   "handle": "toepfe-kochgeschirr-suppentoepfe",
+   "titel": "Koch- & Suppentöpfe",
    "aktiv": 34
   },
   {
@@ -1319,11 +1314,6 @@
    "aktiv": 32
   },
   {
-   "handle": "reinigung-reiniger-sprays",
-   "titel": "Reiniger & Sprays",
-   "aktiv": 32
-  },
-  {
    "handle": "bettwaesche-satin-baumwolle",
    "titel": "Satin, Seide & Baumwolle",
    "aktiv": 32
@@ -1391,6 +1381,11 @@
   {
    "handle": "wasserkocher-kaffee-zubehoer",
    "titel": "Kaffee-Zubehör & Filter",
+   "aktiv": 30
+  },
+  {
+   "handle": "reinigung-reiniger-sprays",
+   "titel": "Reiniger & Sprays",
    "aktiv": 30
   },
   {
@@ -1749,16 +1744,6 @@
    "aktiv": 24
   },
   {
-   "handle": "saison-adventskalender",
-   "titel": "Adventskalender & Countdown",
-   "aktiv": 24
-  },
-  {
-   "handle": "aroma-diffuser-flamme-licht",
-   "titel": "Mit Flammenlicht oder LED-Licht",
-   "aktiv": 24
-  },
-  {
    "handle": "damen-nachtwaesche-nachthemd",
    "titel": "Nachthemden & Morgenmäntel",
    "aktiv": 23
@@ -1859,11 +1844,6 @@
    "aktiv": 23
   },
   {
-   "handle": "reinigung-mopps-tuecher",
-   "titel": "Mopps, Besen & Tücher",
-   "aktiv": 23
-  },
-  {
    "handle": "staubsauger-handstaubsauger",
    "titel": "Handstaubsauger & Zubehör",
    "aktiv": 23
@@ -1871,6 +1851,11 @@
   {
    "handle": "wandbilder-uf-poster",
    "titel": "Poster & Kunstdrucke",
+   "aktiv": 23
+  },
+  {
+   "handle": "aroma-diffuser-flamme-licht",
+   "titel": "Mit Flammenlicht oder LED-Licht",
    "aktiv": 23
   },
   {
@@ -1934,6 +1919,11 @@
    "aktiv": 22
   },
   {
+   "handle": "reinigung-mopps-tuecher",
+   "titel": "Mopps, Besen & Tücher",
+   "aktiv": 22
+  },
+  {
    "handle": "regale-wandregale-wand",
    "titel": "Wandregale",
    "aktiv": 22
@@ -1947,11 +1937,6 @@
    "handle": "aroma-diffuser-holz",
    "titel": "Holzoptik",
    "aktiv": 22
-  },
-  {
-   "handle": "damen-sport-shorts",
-   "titel": "Sport-Shorts",
-   "aktiv": 21
   },
   {
    "handle": "herren-hosen-stoff-chino",
@@ -1994,11 +1979,6 @@
    "aktiv": 21
   },
   {
-   "handle": "liegestuetz-klimmzug-geraete",
-   "titel": "Liegestütz & Klimmzug",
-   "aktiv": 21
-  },
-  {
    "handle": "schneidebretter-edelstahl-titan",
    "titel": "Edelstahl & Titan",
    "aktiv": 21
@@ -2032,6 +2012,11 @@
    "handle": "handtuecher-baumwolle",
    "titel": "Baumwolle",
    "aktiv": 21
+  },
+  {
+   "handle": "damen-sport-shorts",
+   "titel": "Sport-Shorts",
+   "aktiv": 20
   },
   {
    "handle": "damen-jumpsuits-overall",
@@ -2124,6 +2109,11 @@
    "aktiv": 20
   },
   {
+   "handle": "liegestuetz-klimmzug-geraete",
+   "titel": "Liegestütz & Klimmzug",
+   "aktiv": 20
+  },
+  {
    "handle": "nagelpflege-stifte-oele",
    "titel": "Nagelpflege-Stifte & Öle",
    "aktiv": 20
@@ -2146,11 +2136,6 @@
   {
    "handle": "ventilatoren-tisch-usb",
    "titel": "Tischventilatoren & USB-Ventilatoren",
-   "aktiv": 20
-  },
-  {
-   "handle": "startseite-pool-weihnachten",
-   "titel": "Startseite Pool Weihnachten",
    "aktiv": 20
   },
   {
@@ -2246,11 +2231,6 @@
   {
    "handle": "kochutensilien-zangen-kellen",
    "titel": "Zangen, Wender & Kellen",
-   "aktiv": 19
-  },
-  {
-   "handle": "startseite-pool-geschenke",
-   "titel": "Startseite Pool Geschenke",
    "aktiv": 19
   },
   {
@@ -2354,6 +2334,11 @@
    "aktiv": 18
   },
   {
+   "handle": "startseite-pool-weihnachten",
+   "titel": "Startseite Pool Weihnachten",
+   "aktiv": 18
+  },
+  {
    "handle": "startseite-pool-taschen",
    "titel": "Startseite Pool Taschen",
    "aktiv": 18
@@ -2362,16 +2347,6 @@
    "handle": "startseite-pool-sport",
    "titel": "Startseite Pool Sport",
    "aktiv": 18
-  },
-  {
-   "handle": "damen-sport-sets",
-   "titel": "Sets, Anzüge & Jumpsuits",
-   "aktiv": 17
-  },
-  {
-   "handle": "damen-sport-tops",
-   "titel": "Sport-Tops & BHs",
-   "aktiv": 17
   },
   {
    "handle": "damen-jumpsuits-sport",
@@ -2504,9 +2479,24 @@
    "aktiv": 17
   },
   {
+   "handle": "startseite-pool-geschenke",
+   "titel": "Startseite Pool Geschenke",
+   "aktiv": 17
+  },
+  {
    "handle": "startseite-pool-kueche",
    "titel": "Startseite Pool Küche",
    "aktiv": 17
+  },
+  {
+   "handle": "damen-sport-sets",
+   "titel": "Sets, Anzüge & Jumpsuits",
+   "aktiv": 16
+  },
+  {
+   "handle": "damen-sport-tops",
+   "titel": "Sport-Tops & BHs",
+   "aktiv": 16
   },
   {
    "handle": "damen-jumpsuits-playsuit",
@@ -2591,11 +2581,6 @@
   {
    "handle": "mikrofone-karaoke",
    "titel": "Karaoke- & Gesangsmikrofone",
-   "aktiv": 16
-  },
-  {
-   "handle": "grills-geraete",
-   "titel": "Grills & Feuerstellen",
    "aktiv": 16
   },
   {
@@ -2709,6 +2694,11 @@
    "aktiv": 15
   },
   {
+   "handle": "grills-geraete",
+   "titel": "Grills & Feuerstellen",
+   "aktiv": 15
+  },
+  {
    "handle": "tier-pullover-hoodies",
    "titel": "Pullover & Hoodies für Haustiere",
    "aktiv": 15
@@ -2757,6 +2747,11 @@
    "handle": "startseite-pool-schmuck",
    "titel": "Startseite Pool Schmuck",
    "aktiv": 9
+  },
+  {
+   "handle": "saison-adventskalender",
+   "titel": "Adventskalender & Countdown",
+   "aktiv": 7
   },
   {
    "handle": "ohrstecker-silber",

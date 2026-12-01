@@ -486,7 +486,11 @@ def kontaktbogen(gql, regel):
 
 
 def main():
-    from seo_autopilot import gql
+    from seo_autopilot import gql as _gql
+    # 01.12.2026: der Tageslauf starb am 27.11., 29.11. und 01.12. am ersten Lesen («Throttled» nach den 8 Versuchen = ~90 s) — der Eimer ist
+    # morgens von Preislauf/Importern/Wächtern gemeinsam leer; eine abgewiesene Anfrage kostet keine Punkte, also länger warten (12 Versuche ≈ 3,5 min).
+    def gql(q, v=None):
+        return _gql(q, v, versuche=12)
     regel = json.load(open(REGEL))
     if "--messen" in sys.argv:
         return messen(gql, regel)

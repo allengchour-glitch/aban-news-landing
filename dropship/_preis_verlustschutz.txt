@@ -383412,3 +383412,11 @@
 67790126219655	heben	24.90	26.90	21.15	2026-12-01	tischdecke-mit-quasten-im-landhausstil-1c7710
 67844556030343	heben	26.90	32.90	26.04	2026-12-01	doppelter-futternapf-aus-edelstahl-mit-bambusr-0f4d3f
 67844556128647	heben	27.90	34.90	27.48	2026-12-01	doppelter-futternapf-aus-edelstahl-mit-bambusr-0f4d3f
+68122747502983	heben	27.90	29.90	23.37	2026-12-01	drehbares-gewurzregal-fur-die-arbeitsplatte-265728
+67871889785223	heben	25.90	39.90	31.45	2026-12-01	baby-positionskissen-dreieck-383985
+67879918141831	heben	27.90	29.90	23.84	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67879918174599	heben	26.90	27.90	21.78	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67879918207367	heben	26.90	27.90	21.78	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67879918240135	heben	27.90	29.90	23.84	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67879918272903	heben	27.90	29.90	23.84	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740
+67879918305671	heben	26.90	27.90	21.78	2026-12-01	keramik-futternapf-mit-holzrahmen-bf0740

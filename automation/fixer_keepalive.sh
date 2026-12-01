@@ -2971,11 +2971,23 @@ KLT=/tmp/test_klingen_tor.log
     ALTER=$(( $(date +%s) - $(stat -c %Y "$SBW" 2>/dev/null || echo 0) ))
     if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$SBW" || still_gestorben "$SBW"; then
       touch "$SBW"
+      # 01.12.2026: Lauf in such_boost_lauf.sh — FERTIG nur bei Erfolg, sonst «ABBRUCH … Error» (absturz_nachholen holt nach). Vorher stand «echo FERTIG»
+      # hinter dem Semikolon: der Throttled-Abbruch vom 27.11./29.11./01.12. sah wie ein sauberes Ende aus, und die Messung hing an «sleep 3600»,
+      # das der stündliche Container-Neustart nie bis zum Ende liess (SUCH-BOOSTS.md Stand 22.10. = «seit 40 T nicht gemessen»).
       ( cd "$REPO" && setsid bash -c \
-          "exec 9>/tmp/lock_such_boost.lock; flock -n 9 || exit 0; exec >> \"$SBW\" 2>&1; \
-           echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; python3 -u automation/such_boost.py --selbsttest > /dev/null \
-           && SCHARF=1 timeout 1500 python3 -u automation/such_boost.py && sleep 3600 && timeout 900 python3 -u automation/such_boost.py --messen; \
-           echo \"FERTIG \$(date -u +%FT%TZ)\"" 9>&- & )
+          "exec 9>/tmp/lock_such_boost.lock; flock -n 9 || exit 0; exec >> \"$SBW\" 2>&1; bash automation/such_boost_lauf.sh" 9>&- & )
+    fi
+    # Messschritt EIGENSTÄNDIG: ≥ 70 min nach einem SAUBEREN Tageslauf (FERTIG, kein Traceback/ABBRUCH im letzten Abschnitt; der Such-Index zieht
+    # Boosts erst nach > 30 min nach) und nur, wenn die letzte Messung älter ist als dieser Lauf. Nachholen wie bei den anderen Tagesläufen (≤ 3×/Tag).
+    SBM=/tmp/such_boost_messen.log
+    if [ -f "$REPO/automation/such_boost_messen_lauf.sh" ] && [ -s "$SBW" ] \
+       && letzter_lauf "$SBW" | awk '/Traceback|Error|ABBRUCH/{f=1} /^FERTIG/{g=1} END{exit (g && !f)?0:1}'; then
+      ALTER_SB=$(( $(date +%s) - $(stat -c %Y "$SBW") ))
+      if [ "$ALTER_SB" -gt 4200 ] && { [ ! -e "$SBM" ] || [ "$SBM" -ot "$SBW" ] || absturz_nachholen "$SBM" || still_gestorben "$SBM"; }; then
+        touch "$SBM"
+        ( cd "$REPO" && setsid bash -c \
+            "exec 9>/tmp/lock_such_boost_messen.lock; flock -n 9 || exit 0; exec >> \"$SBM\" 2>&1; bash automation/such_boost_messen_lauf.sh" 9>&- & )
+      fi
     fi
   fi
   # 19.10.2026 (Spähtrupp suche SUCHE-1/2): 5 von 14 am 19.10. 00:22 neu gesetzten Boosts kamen nie im Such-Index an (Ampel «SUCHSEITE: 3 Begriffe unter 6/8»),
