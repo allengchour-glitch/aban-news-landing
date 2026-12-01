@@ -217,7 +217,10 @@ let zaehler = 0;
 // Poster/Skript starten: /usr/bin/env -i (nur PATH + die genannten Variablen), cwd = Repo, Spur davor, Zeitgrenze.
 function laufe(datei, umgebung, { timeoutMs = 30000, quelle = ['--import', SPUR, datei] } = {}) {
   const spurDatei = path.join(TMP, `spur-${++zaehler}.txt`);
-  const args = ['-i', `PATH=${path.dirname(process.execPath)}:/usr/bin:/bin`, `RUN_LIMIT_SPUR=${spurDatei}`,
+  // 01.12.2026: seit dem Format-Tor («keine Bild-Beiträge», lib/social_formate.mjs) meldete social-autopost-meta zuerst «Format bild ist AUS» und erreichte nie mehr die
+  // hier geprüften Meldungen (3 Tests rot). Dieser Test prüft das MAX_PER_RUN-Tor, nicht die Formate → eine nicht vorhandene Regeldatei (= alle Formate an) wie vor dem Tor;
+  // `umgebung` steht dahinter und kann es überschreiben. Das Format-Tor selbst prüft `node automation/lib/social_formate.mjs --selbsttest`.
+  const args = ['-i', `PATH=${path.dirname(process.execPath)}:/usr/bin:/bin`, `RUN_LIMIT_SPUR=${spurDatei}`, `SOCIAL_FORMATE_DATEI=${path.join(TMP, 'formate-nicht-da.txt')}`,
     ...Object.entries(umgebung).map(([k, v]) => `${k}=${v}`), process.execPath, ...quelle];
   const r = spawnSync('/usr/bin/env', args, { cwd: REPO, encoding: 'utf8', timeout: timeoutMs });
   let spur = [];

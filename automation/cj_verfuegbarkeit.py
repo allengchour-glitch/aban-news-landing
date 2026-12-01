@@ -18,6 +18,10 @@ DRY=1 meldet nur.
 """
 import json, subprocess, time, os, re, fcntl, sys
 
+# FESTER Pfad (siehe _nur_einmal). Nur der Test darf ihn per Umgebung umlenken (01.12.2026: test_cj_verfuegbarkeit_sperre.py schlug fehl, solange der ECHTE Wächter lief und
+# dieselbe Sperre hielt — ein Test, der vom Betrieb abhängt, ist keiner). In Produktion ist CJ_VERFUEGBARKEIT_LOCK nie gesetzt.
+SPERRE_PFAD = os.environ.get("CJ_VERFUEGBARKEIT_LOCK") or "/tmp/cj_verfuegbarkeit.lock"
+
 
 def _nur_einmal():
     """Verhindert, dass zwei Laeufe gleichzeitig dasselbe Ledger fuellen.
@@ -37,11 +41,11 @@ def _nur_einmal():
     waere nach jedem harten Tod eine Ruine.
     """
     global _sperre
-    _sperre = open("/tmp/cj_verfuegbarkeit.lock", "w")
+    _sperre = open(SPERRE_PFAD, "w")
     try:
         fcntl.flock(_sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        print("Ein anderer Lauf haelt die Sperre (/tmp/cj_verfuegbarkeit.lock) — "
+        print(f"Ein anderer Lauf haelt die Sperre ({SPERRE_PFAD}) — "
               "dieser Aufruf macht nichts. Das ist kein Fehler.", flush=True)
         raise SystemExit(0)
 

@@ -288,6 +288,34 @@ def seite_kasse(texte, jetzt, bearb, transit):
     return zeilen, bef
 
 
+# 01.12.2026: Tiers, die nur über ein Produkt-Tag bestimmt sind, melden KEINE Abweichung, solange es dazu keine aktive Ware gibt. GEMESSEN 01.12. 22:35 UTC: Tag eu-lager =
+# 300 Produkte, davon 0 aktiv (Sammlung «EU-Lager» leer, Menüeintrag am 01.12. entfernt) — die Zeile «EU-Lager: Korb 04.12.–11.12. · Kasse 16.12.–30.12.» betraf keine Kundin und
+# stand trotzdem als Dauer-⚠️ (dazu «Zweig nicht gefunden»: der EU-Zweig fehlt auf der neuen Produktseite). Kommt aktive EU-Ware zurück, meldet die Wache sofort wieder.
+SK_TIER_AKTIV = {"EU-Lager": "tag:eu-lager AND status:active"}
+
+
+def ruhende_ausnehmen(zeilen, bef, ruhende):
+    """Rein: Zeilen der ruhenden Tiers bekommen ruht=True, ihre Befunde («<Tier> …» und «<datei>/<Tier>: …») entfallen. → (zeilen, befunde)."""
+    if not ruhende:
+        return zeilen, bef
+    zeilen = [dict(z, ruht=True) if z["tier"] in ruhende else z for z in zeilen]
+    bef = [b for b in bef if not any(b.startswith(t + " ") or f"/{t}:" in b for t in ruhende)]
+    return zeilen, bef
+
+
+def ruhende_tiers(zaehle=None):
+    """Tiers aus SK_TIER_AKTIV ohne aktive Ware. Im Zweifel (Abfrage scheitert) gilt der Tier als aktiv — lieber warnen als schweigen."""
+    zaehle = zaehle or (lambda q: gql("query($q:String!){productsCount(query:$q){count}}", {"q": q}, ver="2026-01")["productsCount"]["count"])
+    aus = set()
+    for tier, q in SK_TIER_AKTIV.items():
+        try:
+            if int(zaehle(q)) == 0:
+                aus.add(tier)
+        except Exception:  # noqa: BLE001
+            pass
+    return aus
+
+
 def seite_kasse_live(bearb, transit):
     import datetime as _dt
     from zoneinfo import ZoneInfo
@@ -295,6 +323,7 @@ def seite_kasse_live(bearb, transit):
             'body{... on OnlineStoreThemeFileBodyText{content}}}}}}}', {"f": list(SK_THEME_DATEIEN)}, ver="2026-01")
     texte = {n["filename"]: n["body"]["content"] for n in r["themes"]["nodes"][0]["files"]["nodes"]}
     zeilen, bef = seite_kasse(texte, _dt.datetime.now(ZoneInfo("Europe/Zurich")), bearb, transit)
+    zeilen, bef = ruhende_ausnehmen(zeilen, bef, ruhende_tiers())
     try:
         json.dump({"stand": _dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "zeilen": zeilen, "befunde": bef},
                   open(os.path.join(REPO, "dropship", "_seite_kasse_fenster.json"), "w", encoding="utf-8"),
@@ -470,18 +499,52 @@ def main():
         if gesetzt:
             profile = [gql(Q, {"id": x["id"]})["node"] for x in liste if not x["name"].startswith(aus)]
         zeilen, sk = seite_kasse_live(bearb, standard_transit(profile))
+        ruht = sorted({z["tier"] for z in zeilen if z.get("ruht")})
+        zaehl = [z for z in zeilen if not z.get("ruht")]
         if sk:
-            print(f"⚠️ SEITE≠KASSE: {len(sk)} von {len(zeilen)} Fenstern weichen ab: " + " | ".join(sk[:6]))
+            print(f"⚠️ SEITE≠KASSE: {len(sk)} von {len(zaehl)} Fenstern weichen ab: " + " | ".join(sk[:6]))
             rc = 1
         else:
-            print(f"SEITE=KASSE: {len(zeilen)} Lieferfenster (Seite/Korb je Tier, mit/ohne Zeichen) gleich wie die Kasse")
+            print(f"SEITE=KASSE: {len(zaehl)} Lieferfenster (Seite/Korb je Tier, mit/ohne Zeichen) gleich wie die Kasse"
+                  + (f" · {', '.join(ruht)} ruht (keine aktive Ware)" if ruht else ""))
     except Exception as e:  # noqa: BLE001
         print(f"⚠️ SEITE≠KASSE: unklar ({type(e).__name__}: {str(e)[:100]})")
         rc = 1
     return rc
 
 
+def selbsttest_ruhend():
+    """Offline (01.12.2026): ruhende Tiers melden nichts, aktive/unklare schon."""
+    fehler = []
+    zeilen = [{"tier": "EU-Lager", "zeichen": "mit", "gleich": False}, {"tier": "EU-Lager", "zeichen": "ohne", "gleich": False},
+              {"tier": "CH-Lager", "zeichen": "mit", "gleich": True}, {"tier": "Druck", "zeichen": "ohne", "gleich": False}]
+    bef = ["EU-Lager mit Zeichen: Korb 04.12.–11.12. · Kasse 16.12.–30.12.", "templates/product.json/EU-Lager: Zweig nicht gefunden",
+           "Druck ohne Zeichen: Korb 11.12.–22.12. · Kasse 16.12.–30.12.", "templates/cart.json/Druck: Zweig nicht gefunden"]
+    z, b = ruhende_ausnehmen(zeilen, bef, {"EU-Lager"})
+    if [x["tier"] for x in z if x.get("ruht")] != ["EU-Lager", "EU-Lager"]:
+        fehler.append(f"ruht-Markierung: {[x for x in z if x.get('ruht')]}")
+    if b != ["Druck ohne Zeichen: Korb 11.12.–22.12. · Kasse 16.12.–30.12.", "templates/cart.json/Druck: Zweig nicht gefunden"]:
+        fehler.append(f"Befunde nach dem Ausnehmen: {b}")
+    z0, b0 = ruhende_ausnehmen(zeilen, bef, set())
+    if z0 != zeilen or b0 != bef:
+        fehler.append("ohne ruhende Tiers muss alles unverändert bleiben")
+    if ruhende_tiers(lambda q: 0) != {"EU-Lager"}:
+        fehler.append("0 aktive Produkte → Tier muss ruhen")
+    if ruhende_tiers(lambda q: 7) != set():
+        fehler.append("aktive Ware → Tier darf nicht ruhen")
+    def kaputt(q):
+        raise RuntimeError("Shopify wackelt")
+    if ruhende_tiers(kaputt) != set():
+        fehler.append("Abfragefehler → im Zweifel melden (Tier gilt als aktiv)")
+    if ruhende_tiers(lambda q: "x") != set():
+        fehler.append("unlesbare Zahl → im Zweifel melden")
+    print("SELBSTTEST ruhende Tiers:", "OK" if not fehler else "FEHLER " + " | ".join(fehler))
+    return not fehler
+
+
 if __name__ == "__main__":
+    if "--selbsttest-ruhend" in sys.argv:         # offline, kein Shopify-Zugriff
+        sys.exit(0 if selbsttest_ruhend() else 1)
     if "--selbsttest-stufen" in sys.argv:         # offline, kein Shopify-Zugriff
         sys.exit(0 if selbsttest_stufen() else 1)
     if "--selbsttest-seite" in sys.argv:          # Pfade: Live-Kopien product.json, cart.json

@@ -1255,9 +1255,14 @@ def startseiten_gewicht():
     except Exception as e:
         teile.append(f"STARTSEITE-GEWICHT: unklar ({type(e).__name__})")
     try:
-        letzte = [l for l in open("/tmp/startseite_schlank_patch.log", encoding="utf-8") if l.startswith("SCHLANK:")]
-        if letzte and "⚠️" in letzte[-1]:
-            teile.append(letzte[-1].strip()[:200])
+        # 01.12.2026: der Aufseher führt startseite_schlank_patch seit 26.11. nicht mehr aus (Prüfanker hero_jVaWmY gibt es auf der neuen Startseite nicht, fixer_keepalive.sh:814);
+        # das Log blieb auf dem Stand vom 25.11. und die Zeile «Theme 187533001089 ist nicht MAIN» stand sechs Tage lang als Dauer-⚠️ in der Ampel — ein toter Alarm, der echte
+        # verdeckt. Nur ein Log, das noch beschrieben wird (< 72 h), darf melden.
+        _p = "/tmp/startseite_schlank_patch.log"
+        if datetime.datetime.now().timestamp() - os.path.getmtime(_p) < 72 * 3600:
+            letzte = [l for l in open(_p, encoding="utf-8") if l.startswith("SCHLANK:")]
+            if letzte and "⚠️" in letzte[-1]:
+                teile.append(letzte[-1].strip()[:200])
     except OSError:
         pass
     return " · ".join(teile)

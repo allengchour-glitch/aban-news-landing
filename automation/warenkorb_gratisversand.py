@@ -403,6 +403,11 @@ def selbsttest():
             continue
         a, e = pos
         neu, st = block_ersetzen(t)
+        if st == "schon Soll":
+            # 01.12.2026: die jüngste Sicherung (vor-bw-hinweis-2711, 27.11.) trägt den Hinweis-Block schon in der heutigen Fassung — dort gibt es nichts zu ersetzen, und genau das
+            # muss das Werkzeug sagen (keinen Text liefern). Vorher stand der Test auf «immer ersetzen» und schlug seit der Sicherung vom 27.11. fehl.
+            pruefe(neu is None, f"block_ersetzen an {os.path.basename(p)}: «schon Soll», liefert aber Text")
+            continue
         ok = neu is not None and neu[:a] == t[:a] and neu[a + len(BLOCK):] == t[e:] and kern(neu[a:a + len(BLOCK)]) == kern(BLOCK)
         pruefe(ok and block_ersetzen(neu)[1] == "schon Soll", f"block_ersetzen an {os.path.basename(p)}: {st}")
     pruefe(block_ersetzen("ohne Marke")[0] is None, "block_ersetzen ohne Marke schreibt")

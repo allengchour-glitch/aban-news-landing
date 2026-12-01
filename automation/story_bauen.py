@@ -220,7 +220,7 @@ def karte_v2(p, ziel, kaesten=None):
     # Titel (höchstens 2 Zeilen, automatisch kleiner)
     kt = kurztitel(p["title"])
     f_t, tz = passend(kt, F_REG, d, 940, 50, 38, 2)
-    ty = 1338
+    ty = 1352   # 01.12.2026: war 1338 — bei grossem Hook (84 px, Formate «quadrat»/«gross») überlappte der Titel den Hook um 3 px (Selbsttest verlangt ≥ 8 px Abstand); +14 px, Preis bleibt vor y 1620
     for z in tz:
         d.text((W / 2, ty), z, font=f_t, fill=(235, 235, 235), anchor="mm", stroke_width=2, stroke_fill=DUNKEL)
         merke("titel", d.textbbox((W / 2, ty), z, font=f_t, anchor="mm", stroke_width=2))

@@ -246,9 +246,18 @@ def selbsttest():
     umbauen(t_e, datetime.date(2026, 10, 27))
     hk_n = next((k for k in WECHSEL if k in t_e["sections"] and t_e["sections"][k]["settings"].get("collection") == "halloween"), None)
     pruefe(hk_n is None or t_e["order"].index(hk_n) == t_e["order"].index("pl_herbst") + 1, "ab 27.10.: Halloween wieder unter pl_herbst")
-    pruefe(saison_vorn("halloween", datetime.date(2026, 10, 26)) and not saison_vorn("halloween", datetime.date(2026, 10, 27))
-           and not saison_vorn("halloween", datetime.date(2026, 9, 23)) and not saison_vorn("weihnachten-2026", datetime.date(2026, 12, 1)),
-           "saison_vorn: 26.10. ja, 27.10./23.09. nein, Weihnachten (ohne kostuem_zuerst) nein")
+    # 01.12.2026: Fenstergrenzen aus der Tabelle RECHNEN statt «26.10.» fest einzutragen. Die Annahme «schnell» wurde am 29.11. von 4 auf
+    # 7 Werktage gesetzt, damit rueckte schnell_bis von 26.10. auf 21.10.; der Test stellte noch das alte Datum und schlug fehl, obwohl die
+    # Regel stimmte (Tabellendaten duerfen einen Test nicht kippen — die Grenzen kommen aus derselben Funktion wie im Betrieb).
+    import anlass_lieferzeit_wache as _alw
+    _tab = json.load(open(_alw.TABELLE, encoding="utf-8"))
+    _a = next((x for x in _tab["anlaesse"] if x["handle"] == "halloween" and x.get("kostuem_zuerst")), None)
+    _fen = _alw.hinweis_fenster(datetime.date.fromisoformat(_a["datum"]), _tab["lieferung_werktage"]) if _a else None
+    _tag1 = datetime.timedelta(days=1)
+    pruefe(_fen is not None and saison_vorn("halloween", _fen["ab"]) and saison_vorn("halloween", _fen["schnell_bis"])
+           and not saison_vorn("halloween", _fen["ab"] - _tag1) and not saison_vorn("halloween", _fen["schnell_bis"] + _tag1)
+           and not saison_vorn("weihnachten-2026", datetime.date(2026, 12, 1)),
+           "saison_vorn: Fenster [ab, schnell_bis] aus der Tabelle beide Raender ja, je einen Tag davor/danach nein, Weihnachten (ohne kostuem_zuerst) nein")
     ge2, n2 = umbauen(t, tag)
     pruefe(not ge2 and not n2, "Gegenprobe: zweiter Lauf am selben Tag aendert nichts (idempotent)")
     ge3, n3 = umbauen(t, tag + datetime.timedelta(days=1))
