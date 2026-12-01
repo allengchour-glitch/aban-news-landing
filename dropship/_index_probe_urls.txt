@@ -78,3 +78,11 @@ suchbegriff https://luxestyle.ch/collections/lockenstaebe
 suchbegriff https://luxestyle.ch/collections/glaetteisen
 suchbegriff https://luxestyle.ch/collections/uhrenarmbaender
 suchbegriff https://luxestyle.ch/collections/handtuchhalter
+
+# automatisch aus automation/data/suchbegriff_kollektionen.json ergänzt 2026-12-01
+suchbegriff https://luxestyle.ch/collections/smartwatches-wearables
+suchbegriff https://luxestyle.ch/collections/drohnen-kameras
+suchbegriff https://luxestyle.ch/collections/herren-jeans
+suchbegriff https://luxestyle.ch/collections/herren-jacken
+suchbegriff https://luxestyle.ch/collections/herren-pullover
+suchbegriff https://luxestyle.ch/collections/herren-shirts
