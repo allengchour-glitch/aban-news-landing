@@ -381432,3 +381432,11 @@
 67617586741639	heben	26.90	28.90	22.40	2026-12-01	atmungsaktiver-sneaker-mit-drehverschluss-600400
 67617586774407	heben	26.90	28.90	22.56	2026-12-01	atmungsaktiver-sneaker-mit-drehverschluss-600400
 67617586807175	heben	26.90	28.90	22.72	2026-12-01	atmungsaktiver-sneaker-mit-drehverschluss-600400
+67874125349255	heben	26.90	29.90	23.52	2026-12-01	hahnchenstander-aus-stahl-fur-grill-030720
+67790425260423	heben	25.90	33.90	26.88	2026-12-01	kniepolster-fur-wander-und-kletterausrustung-955776
+67790425293191	heben	26.90	31.90	25.10	2026-12-01	kniepolster-fur-wander-und-kletterausrustung-955776
+67874952380807	heben	26.90	29.90	23.46	2026-12-01	outdoor-trekking-rucksack-60-l-627300
+67874952446343	heben	26.90	29.90	23.46	2026-12-01	outdoor-trekking-rucksack-60-l-627300
+67874952511879	heben	26.90	29.90	23.46	2026-12-01	outdoor-trekking-rucksack-60-l-627300
+67874952577415	heben	26.90	29.90	23.46	2026-12-01	outdoor-trekking-rucksack-60-l-627300
+67874952642951	heben	26.90	29.90	23.46	2026-12-01	outdoor-trekking-rucksack-60-l-627300
