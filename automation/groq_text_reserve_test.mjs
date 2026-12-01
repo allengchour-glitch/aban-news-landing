@@ -1,0 +1,69 @@
+// groq_text_reserve_test.mjs — Selbsttest der VORRANG-RESERVE in groq_text.mjs (01.12.2026).
+//   node automation/groq_text_reserve_test.mjs          (Exit 0 = ok, 1 = Fehler)
+// Warum: Die Importer-Kette fiel bei leeren gpt-oss-Kontingenten auf qwen/qwen3.8-27b zurück — über ALLE Schlüssel — und leerte damit auch das
+// Kontingent des Reserve-Schlüssels (Nr. 3, eigene Organisation), das der Social-Jury gehört (zweitmodell.reserviert). Gemessen 01.12. 20:20–21:02 UTC:
+// Jury «Groq-Tageskontingent leer (Schlüssel [1, 2, 3])», YouTube/IG/TikTok stundenlang ohne Post.
+// Das Modul liest die Schlüssel beim Laden aus der Umgebung → jeder Fall läuft in einem eigenen Prozess mit sauberer Umgebung.
+// Die Verdrahtungs-Fälle ersetzen `fetch` durch eine Attrappe (200 ohne JSON → alle Versuche laufen, kein 429, KEINE Marke in /tmp).
+// GROQ_TEXT_MOD=<Pfad> prüft eine andere Fassung des Moduls (Mutationsprobe).
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const MOD = pathToFileURL(process.env.GROQ_TEXT_MOD || path.join(HIER, 'groq_text.mjs')).href;
+const QWEN = 'qwen/qwen3.8-27b';
+const K5 = { GROQ_API_KEY: 'k1', GROQ_API_KEY2: 'k2', GROQ_API_KEY3: 'k3', GROQ_API_KEY4: 'k4', GROQ_API_KEY5: 'k5' };
+let n = 0, fehler = 0;
+
+function pruefe(name, ist, soll) {
+  n++;
+  if (JSON.stringify(ist) !== JSON.stringify(soll)) { fehler++; console.log(`FEHLER ${name}: ${JSON.stringify(ist)} ≠ ${JSON.stringify(soll)}`); }
+}
+
+function lauf(env, code) {
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...env };
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\n${code}`],
+    { env: e, encoding: 'utf8', timeout: 60000 });
+  if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 300)); return null; }
+  try { return JSON.parse(r.stdout.trim().split('\n').pop()); } catch { n++; fehler++; console.log('FEHLER Ausgabe:', r.stdout.slice(0, 200)); return null; }
+}
+
+const liste = (modell) => `console.log(JSON.stringify(m.schluesselFuer(${JSON.stringify(modell)})))`;
+// Attrappe: jeder Versuch «gelingt» ohne brauchbaren Inhalt → die Kette probiert alle (Modell, Schlüssel) durch und gibt null zurück.
+const verdrahtung = `const calls = [];
+globalThis.fetch = async (url, opt) => { calls.push([JSON.parse(opt.body).model, String(opt.headers.Authorization).replace('Bearer ', '')]);
+  return { status: 200, headers: { get: () => null }, text: async () => '', json: async () => ({ choices: [{ message: { content: 'kein json' } }] }) }; };
+const r = await m.groqText('x'); console.log(JSON.stringify({ r, calls }));`;
+
+// 1) Hilfsfunktionen
+pruefe('qwen ohne Reserve-Schlüssel', lauf(K5, liste(QWEN)), ['k1', 'k2', 'k4', 'k5']);
+pruefe('gpt-oss behält alle fünf', lauf(K5, liste('openai/gpt-oss-20b')), ['k1', 'k2', 'k3', 'k4', 'k5']);
+pruefe('gpt-oss-120b behält alle fünf', lauf(K5, liste('openai/gpt-oss-120b')), ['k1', 'k2', 'k3', 'k4', 'k5']);
+pruefe('reserviert(qwen, k3)', lauf(K5, `console.log(JSON.stringify(m.reserviert(${JSON.stringify(QWEN)}, 'k3')))`), true);
+pruefe('reserviert(qwen, k1)', lauf(K5, `console.log(JSON.stringify(m.reserviert(${JSON.stringify(QWEN)}, 'k1')))`), false);
+pruefe('reserviert(gpt-oss, k3)', lauf(K5, `console.log(JSON.stringify(m.reserviert('openai/gpt-oss-20b', 'k3')))`), false);
+// 2) Vorrang-Lauf hebt die Reserve auf
+pruefe('GROQ_VORRANG=1', lauf({ ...K5, GROQ_VORRANG: '1' }, liste(QWEN)), ['k1', 'k2', 'k3', 'k4', 'k5']);
+// 3) Alternative Schreibweise des Schlüssel-3-Namens
+const { GROQ_API_KEY3: _, ...ohne3 } = K5;
+pruefe('GROQ_API_KEY_3', lauf({ ...ohne3, GROQ_API_KEY_3: 'k3' }, liste(QWEN)), ['k1', 'k2', 'k4', 'k5']);
+// 4) Anderer Reserve-Schlüssel per Umgebung (wie zweitmodell: GROQ_RESERVE_SCHLUESSEL)
+pruefe('GROQ_RESERVE_SCHLUESSEL=5', lauf({ ...K5, GROQ_RESERVE_SCHLUESSEL: '5' }, liste(QWEN)), ['k1', 'k2', 'k3', 'k4']);
+pruefe('GROQ_RESERVE_SCHLUESSEL=unsinn → keine Reserve', lauf({ ...K5, GROQ_RESERVE_SCHLUESSEL: 'x' }, liste(QWEN)), ['k1', 'k2', 'k3', 'k4', 'k5']);
+// 5) Randfälle: keine Schlüssel / Reserve-Schlüssel fehlt
+pruefe('ohne Schlüssel', lauf({}, liste(QWEN)), []);
+pruefe('nur Schlüssel 1+2 (Reserve fehlt) → nichts gesperrt', lauf({ GROQ_API_KEY: 'k1', GROQ_API_KEY2: 'k2' }, liste(QWEN)), ['k1', 'k2']);
+pruefe('gleicher Schlüsseltext auf 3 und 4 → beide tabu (eine Organisation, ein Kontingent)', lauf({ ...K5, GROQ_API_KEY4: 'k3' }, liste(QWEN)), ['k1', 'k2', 'k5']);
+// 6) Verdrahtung: groqText() selbst darf qwen NIE mit dem Reserve-Schlüssel anfragen, gpt-oss schon
+const v = lauf(K5, verdrahtung);
+pruefe('groqText gibt null zurück', v && v.r, null);
+const calls = (v && v.calls) || [];
+pruefe('Verdrahtung: kein Versuch qwen + k3', calls.filter(([mo, k]) => mo === QWEN && k === 'k3').length, 0);
+pruefe('Verdrahtung: qwen läuft auf k1,k2,k4,k5', calls.filter(([mo]) => mo === QWEN).map(([, k]) => k), ['k1', 'k2', 'k4', 'k5']);
+pruefe('Verdrahtung: gpt-oss-20b probiert auch k3', calls.filter(([mo, k]) => mo === 'openai/gpt-oss-20b' && k === 'k3').length >= 1, true);
+const v2 = lauf({ ...K5, GROQ_VORRANG: '1' }, verdrahtung);
+pruefe('Verdrahtung mit GROQ_VORRANG=1: qwen darf k3', ((v2 && v2.calls) || []).filter(([mo, k]) => mo === QWEN && k === 'k3').length >= 1, true);
+
+if (fehler) { console.log(`SELBSTTEST FEHLER: ${fehler} von ${n}`); process.exit(1); }
+console.log(`SELBSTTEST OK (groq_text Vorrang-Reserve, ${n} Prüfungen)`);

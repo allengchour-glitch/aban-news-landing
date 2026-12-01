@@ -18,6 +18,21 @@ import { floskelZaehler, VERBOTEN, beginntMitDies } from './cj_copy_prompt.mjs';
 const KEYS = [...new Set([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
   process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5].map(s => (s || '').trim()).filter(Boolean))];
 
+// 01.12.2026 VORRANG-RESERVE (Gegenstück zu zweitmodell.reserviert, 05.10.): qwen/qwen3.8-27b ist das BILDMODELL der Social-Jury und des
+// Bestell-Bildvergleichs (Python). Sein Tageskontingent (200'000 Tokens je Organisation) auf dem Reserve-Schlüssel (Standard Nr. 3 = eigene
+// Organisation) gehört nur diesen Vorrang-Aufrufern. Diese Kette fiel bei leeren gpt-oss-Kontingenten als dritte Stufe auf qwen zurück —
+// über ALLE Schlüssel — und leerte es auch dort: Jury «Groq-Tageskontingent leer (Schlüssel [1, 2, 3])», YouTube/IG/TikTok ohne Post
+// (GEMESSEN 01.12. 20:20–21:02 UTC; Schlüssel 1+2+4+5 sind eine Organisation, 3 die zweite).
+export const RESERVE_MODELL = (process.env.GROQ_MODELL_BILD || 'qwen/qwen3.8-27b').trim();
+const RESERVE_NR = Number(process.env.GROQ_RESERVE_SCHLUESSEL || 3);
+const RESERVE_KEY = ([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
+  process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5][RESERVE_NR - 1] || '').trim();
+// true = dieses Modell auf diesem Schlüssel ist für Vorrang-Aufrufer reserviert und hier tabu (GROQ_VORRANG=1 hebt es für Vorrang-Läufe auf).
+export function reserviert(model, key) {
+  return !!RESERVE_KEY && key === RESERVE_KEY && model === RESERVE_MODELL && process.env.GROQ_VORRANG !== '1';
+}
+export function schluesselFuer(model, keys = KEYS) { return keys.filter(k => !reserviert(model, k)); }
+
 export const GROQ_MODELLE = [
   { model: 'openai/gpt-oss-20b', body: { reasoning_effort: 'low', max_tokens: 1500 } },
   // 04.10.2026 22:50: gpt-oss-20b hatte das Tageskontingent (200'000 Tokens JE Modell und Organisation) auf BEIDEN
@@ -60,7 +75,7 @@ export function kontingentFrei() {
 export async function groqText(prompt, { temperature = 0.5, nachbesserung = false, runde = 0 } = {}) {
   let warte = 0;   // 26.11.2026: höchste retry-after-Angabe aller 429 dieser Runde (Sekunden)
   let versuche = 0, tpd = 0;
-  for (const { model, body } of GROQ_MODELLE) for (const key of KEYS) {
+  for (const { model, body } of GROQ_MODELLE) for (const key of schluesselFuer(model)) {
     try {
       versuche++;
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST',

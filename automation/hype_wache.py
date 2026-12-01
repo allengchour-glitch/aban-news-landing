@@ -49,8 +49,13 @@ def lies_ledger(pfad=LEDGER):
 
 
 def quelle_datum(pfad=SKRIPT):
+    """Datum der LETZTEN Recherche = erstes Datum im String der Konstanten QUELLE (die älteren QUELLE_1910/QUELLE_ALT stehen dahinter).
+    01.12.2026: die frühere Suche nach «Web-Recherche TT.MM.JJJJ» traf QUELLE_1910 (19.10.), weil die Recherche vom 24.11. «Firecrawl-Recherche» heisst →
+    «QUELLE vor 43 T» statt 7 T, ein Fehlalarm, der eine unnötige Neu-Recherche ausgelöst hätte. Rückfall: erstes «…Recherche TT.MM.JJJJ» der Datei."""
     try:
-        m = re.search(r"Web-Recherche (\d\d)\.(\d\d)\.(\d{4})", open(pfad, encoding="utf-8").read())
+        txt = open(pfad, encoding="utf-8").read()
+        m = (re.search(r"^QUELLE\s*=\s*[\"'][^\"'\n]*?(\d{1,2})\.(\d{1,2})\.(\d{4})", txt, re.M)
+             or re.search(r"Recherche (\d{1,2})\.(\d{1,2})\.(\d{4})", txt))
         return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
     except (OSError, ValueError):
         return None
@@ -91,7 +96,22 @@ def selbsttest():
     d = quelle_datum()
     if d is None or d > dt.date.today():
         fehler.append(f"QUELLE-Datum im Skript nicht lesbar/zukünftig: {d}")
-    print(f"hype_wache Selbsttest: {10 - len(fehler)}/10")
+    # 01.12.2026: die NEUESTE Recherche gilt, auch wenn sie nicht «Web-Recherche» heisst und ältere Konstanten dahinter stehen
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as t:
+        t.write('QUELLE = "Firecrawl-Recherche 24.11.2026 (Betreiber «x»; 3 Rechercheure)"\n'
+                'QUELLE_1910 = "Web-Recherche 19.10.2026 (Betreiber «y»)"\nQUELLE_ALT = "Web-Recherche 13.10.2026 (z)"\n')
+        probe = t.name
+    try:
+        if quelle_datum(probe) != dt.date(2026, 11, 24):
+            fehler.append(f"QUELLE: neueste Recherche (Firecrawl-Recherche 24.11.) nicht gelesen: {quelle_datum(probe)}")
+        with open(probe, "w", encoding="utf-8") as t:
+            t.write('QUELLE = "Web-Recherche 05.09.2026 (alt)"\n')
+        if quelle_datum(probe) != dt.date(2026, 9, 5):
+            fehler.append(f"QUELLE: Altformat «Web-Recherche» nicht gelesen: {quelle_datum(probe)}")
+    finally:
+        os.unlink(probe)
+    print(f"hype_wache Selbsttest: {12 - len(fehler)}/12")
     for f in fehler:
         print("  FAIL", f)
     return not fehler

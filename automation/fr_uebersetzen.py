@@ -106,6 +106,20 @@ def _keys():
     return [v for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
 
 
+def _reserviert(modell, i):
+    """01.12.2026 VORRANG-RESERVE (zweitmodell.reserviert): das Bildmodell (qwen) auf dem Reserve-Schlüssel (Standard Nr. 3 = eigene
+    Organisation) gehört der Social-Jury und dem Bestell-Bildvergleich. Dieser Lauf fiel nach leeren gpt-oss-Kontingenten auf qwen zurück —
+    über alle Schlüssel — und hätte es dort mitgeleert (GEMESSEN 01.12.: Jury «Groq-Tageskontingent leer», Posts stundenlang aus).
+    Ob Schlüssel i der Reserve-Schlüssel ist, entscheidet sein Env-Name (nicht die Position), damit fehlende Schlüssel nichts verschieben."""
+    try:
+        import zweitmodell as z
+        namen = [n for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
+        reserve = "GROQ_API_KEY" + ("" if z.RESERVE_SCHLUESSEL == 1 else str(z.RESERVE_SCHLUESSEL))
+        return modell == z.GROQ_BILD and 0 <= i < len(namen) and namen[i] == reserve and not z.vorrang()
+    except Exception:  # noqa: BLE001 — ohne zweitmodell keine Reserve-Aussage: lieber übersetzen als blockieren
+        return False
+
+
 MODELLE = [m for m in os.environ.get("FR_MODELLE", "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b").split(",") if m]
 _leer = set()   # (Modell, Schlüssel-Index), deren Tageskontingent (TPD) erschöpft ist — gilt für diesen Lauf
 
@@ -118,7 +132,7 @@ def groq(text, rueckmeldung=""):
         raise RuntimeError("kein GROQ_API_KEY")
     user = text if not rueckmeldung else f"{text}\n\n[Korrektur zur letzten Antwort: {rueckmeldung}]"
     for versuch in range(40):
-        kombis = [(m, i) for m in MODELLE for i in range(len(keys)) if (m, i) not in _leer]
+        kombis = [(m, i) for m in MODELLE for i in range(len(keys)) if (m, i) not in _leer and not _reserviert(m, i)]
         if not kombis:
             raise RuntimeError("Groq-Tageskontingent aller Modelle/Schlüssel erschöpft")
         m, i = kombis[versuch % min(len(kombis), len(keys))] if False else kombis[0]
@@ -267,10 +281,30 @@ def selbsttest():
     gl("mailto bleibt", pruefe("body_html", '<a href="mailto:a@b.ch">x</a>', '<a href="mailto:a@b.ch">y</a>'), [])
     gl("Host-Link", hrefs_ok('<a href="https://luxestyle.ch/collections/a">', '<a href="https://luxestyle.ch/fr/collections/a">'), True)
     gl("Sperr-Tag", bool(SPERR.search("printful-x")), True)
+    # Vorrang-Reserve (01.12.2026): qwen auf dem Reserve-Schlüssel (Nr. 3) ist für diesen Lauf tabu; gpt-oss dort und qwen auf den übrigen Schlüsseln nicht
+    alt = {k: v for k, v in os.environ.items() if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"}
+    for k in alt:
+        os.environ.pop(k, None)
+    q = "qwen/qwen3.8-27b"
+    try:
+        for k, v in (("GROQ_API_KEY", "gsk_a"), ("GROQ_API_KEY2", "gsk_b"), ("GROQ_API_KEY3", "gsk_c"), ("GROQ_API_KEY4", "gsk_d"), ("GROQ_API_KEY5", "gsk_e")):
+            os.environ[k] = v
+        gl("Reserve: qwen auf Schlüssel 3 tabu", _reserviert(q, 2), True)
+        gl("Reserve: gpt-oss auf Schlüssel 3 frei", _reserviert("openai/gpt-oss-120b", 2), False)
+        gl("Reserve: qwen auf Schlüssel 1/2/4/5 frei", [_reserviert(q, i) for i in (0, 1, 3, 4)], [False] * 4)
+        os.environ["GROQ_VORRANG"] = "1"
+        gl("Reserve: GROQ_VORRANG hebt sie auf", _reserviert(q, 2), False)
+        os.environ.pop("GROQ_VORRANG")
+        del os.environ["GROQ_API_KEY2"]      # fehlender Schlüssel verschiebt die Positionen: Schlüssel 3 steht dann an Index 1
+        gl("Reserve folgt dem Namen, nicht der Position", [_reserviert(q, i) for i in range(4)], [False, True, False, False])
+    finally:
+        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"]:
+            os.environ.pop(k, None)
+        os.environ.update(alt)
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK: 12/12")
+    print("SELBSTTEST OK: 17/17")
     return 0
 
 
