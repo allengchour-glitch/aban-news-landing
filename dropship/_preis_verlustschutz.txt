@@ -380829,3 +380829,22 @@
 68122477166983	heben	25.90	26.90	21.00	2026-12-01	staubdichte-retro-glas-aufbewahrungsbox-36ef61
 68122477199751	heben	26.90	27.90	22.16	2026-12-01	staubdichte-retro-glas-aufbewahrungsbox-36ef61
 68122477232519	heben	26.90	27.90	22.16	2026-12-01	staubdichte-retro-glas-aufbewahrungsbox-36ef61
+67880053440903	heben	26.90	27.90	21.96	2026-12-01	aufbewahrungskorb-mit-deckel-im-rattan-stil-630100
+67880053506439	heben	26.90	27.90	21.96	2026-12-01	aufbewahrungskorb-mit-deckel-im-rattan-stil-630100
+67880053571975	heben	26.90	27.90	21.96	2026-12-01	aufbewahrungskorb-mit-deckel-im-rattan-stil-630100
+67879860732295	heben	26.90	27.90	22.23	2026-12-01	mini-kehrroboter-fur-den-haushalt-70eaf1
+67879860765063	heben	26.90	27.90	22.23	2026-12-01	mini-kehrroboter-fur-den-haushalt-70eaf1
+67874572501383	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+67874572534151	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+67874572566919	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+67874572599687	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+67874572632455	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+67874572665223	heben	26.90	27.90	21.89	2026-12-01	wasserdichter-freizeitrucksack-18-zoll-c94d0d
+68193799930247	heben	24.90	26.90	20.80	2026-12-01	japanische-maifan-stein-antihaft-bratpfanne-267363
+68193799995783	heben	26.90	31.90	25.10	2026-12-01	japanische-maifan-stein-antihaft-bratpfanne-267363
+68193800028551	heben	25.90	35.90	28.07	2026-12-01	japanische-maifan-stein-antihaft-bratpfanne-267363
+68193800061319	heben	26.90	40.90	32.79	2026-12-01	japanische-maifan-stein-antihaft-bratpfanne-267363
+67870800085383	sperren	26.90	156.90	126.54	2026-12-01	faltbarer-outdoor-camping-grill-e8bec3
+67870800118151	sperren	26.90	129.90	105.05	2026-12-01	faltbarer-outdoor-camping-grill-e8bec3
+67870800150919	sperren	26.90	89.90	71.97	2026-12-01	faltbarer-outdoor-camping-grill-e8bec3
+15509903442305	draft				2026-12-01	faltbarer-outdoor-camping-grill-e8bec3
