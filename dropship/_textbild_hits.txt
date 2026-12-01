@@ -19282,3 +19282,5 @@ gid://shopify/Product/16750273069447	30->1	Kinderpullover mit Blumenmuster
 gid://shopify/Product/16750383202695	12->3	Bunter Stiftekasten mit DIY-Stickern
 gid://shopify/Product/16750387003783	8->0	Baby-Overall mit Lätzchen, 2-teiliger Baumwoll-Set
 gid://shopify/Product/16750387331463	49->0	Baby 3er-Set mit Wolkenprint aus Baumwolle
+gid://shopify/Product/16750708523399	46->1	Business-Füllfederhalter
+gid://shopify/Product/16750737457543	10->0	Lammwoll-Babypullo mit Reissverschluss
