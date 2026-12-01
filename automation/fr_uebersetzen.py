@@ -56,7 +56,8 @@ def tags(s):
 
 
 def zahlen(s):
-    return sorted(re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"<[^>]+>", " ", s)))
+    """Zahlen im sichtbaren Text; Dezimalkomma = Dezimalpunkt (FR «1,3 kg» = DE «1.3 kg»)."""
+    return sorted(z.replace(",", ".") for z in re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"<[^>]+>", " ", s)))
 
 
 def hrefs_ok(de, fr):
@@ -250,13 +251,14 @@ def selbsttest():
     gl("Deutsch-Reste", any(x.startswith("Deutsch-Reste") for x in pruefe("title", "Kleid mit Hose und Gürtel für dich", "Kleid mit Hose und Gürtel für dich")), True)
     gl("leer", pruefe("title", "a", " "), ["leer"])
     gl("Länge", any(x.startswith("Länge") for x in pruefe("title", "Abendkleid Sirène mit langer Schleppe", "x")), True)
+    gl("Dezimalkomma", pruefe("title", "Gewicht ca. 1.3 kg", "Poids env. 1,3 kg"), [])
     gl("mailto bleibt", pruefe("body_html", '<a href="mailto:a@b.ch">x</a>', '<a href="mailto:a@b.ch">y</a>'), [])
     gl("Host-Link", hrefs_ok('<a href="https://luxestyle.ch/collections/a">', '<a href="https://luxestyle.ch/fr/collections/a">'), True)
     gl("Sperr-Tag", bool(SPERR.search("printful-x")), True)
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK: 11/11")
+    print("SELBSTTEST OK: 12/12")
     return 0
 
 
