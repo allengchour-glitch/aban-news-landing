@@ -290,7 +290,7 @@ def main():
             try:
                 v, b = uebersetze(k, de)
             except Exception as e:  # noqa: BLE001
-                befund.append(f"{k}: {type(e).__name__}")
+                befund.append(f"{k}: {type(e).__name__} {str(e)[:70]}")
                 continue
             if b:
                 befund.append(f"{k}: {'; '.join(b)}")
@@ -301,6 +301,8 @@ def main():
         if len(fr) < len(qu):
             n_skip += 1
             continue      # nur komplette Produkte schreiben (Titel ohne Text wäre ein Mischmasch)
+        os.makedirs("/tmp/fr_trocken", exist_ok=True)
+        json.dump({"handle": h, "de": qu, "fr": fr}, open(f"/tmp/fr_trocken/{h}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         try:
             n = registrieren(p, fr, live)
         except Exception as e:  # noqa: BLE001
