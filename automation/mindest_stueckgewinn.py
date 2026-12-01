@@ -34,6 +34,10 @@ MIN = float(os.environ.get("MIN", "8"))
 MAX_FAKTOR = float(os.environ.get("MAX_FAKTOR", "1.6"))
 EXPORT = os.environ.get("EXPORT", "/tmp/kost28.jsonl")
 LEDGER = os.path.join(REPO, "dropship", "_mindest_stueckgewinn.tsv")
+# Geprüfte Produkte (01.12.2026): Der Container startet ~halbstündlich neu; ohne Merkdatei las jeder Lauf zuerst alle schon
+# erledigten/ausgeschlossenen Produkte einzeln bei Shopify nach (mit Eimer-Wartezeit) und kam nie zu neuer Arbeit.
+GEPRUEFT = os.path.join(REPO, "dropship", "_mindest_stueckgewinn_geprueft.tsv")
+GEPRUEFT_TAGE = 2
 BW_ENDE = dt.datetime(2026, 11, 30, 23, 0, tzinfo=dt.timezone.utc)
 SPERR_TAGS = ("printful", "pod", "selbst-gestalten", "editor")
 SCHARF = os.environ.get("SCHARF") == "1"
@@ -119,6 +123,27 @@ def schreiben(pid, updates):
     return r["productVariantsBulkUpdate"]
 
 
+def geprueft_laden(heute=None):
+    """Produkt-IDs, die in den letzten GEPRUEFT_TAGE Tagen sauber abgearbeitet oder ausgeschlossen wurden."""
+    heute = heute or dt.date.today()
+    out = set()
+    if os.path.exists(GEPRUEFT):
+        for z in open(GEPRUEFT, encoding="utf-8"):
+            t = z.rstrip("\n").split("\t")
+            if len(t) == 2:
+                try:
+                    if (heute - dt.date.fromisoformat(t[1])).days <= GEPRUEFT_TAGE:
+                        out.add(t[0])
+                except ValueError:
+                    pass
+    return out
+
+
+def geprueft_merken(pid):
+    with open(GEPRUEFT, "a", encoding="utf-8") as f:
+        f.write(f"{pid}\t{dt.date.today()}\n")
+
+
 def main():
     from werbetest_sperre import gesperrt as wt_gesperrt  # noqa: E402 — Helfer der Werbetest-Sperre
     prod, plan, zahl = kandidaten()
@@ -136,15 +161,23 @@ def main():
     erledigt = set()
     if os.path.exists(LEDGER):
         erledigt = {z.split("\t")[3] for z in open(LEDGER, encoding="utf-8") if z.count("\t") >= 6}
-    n_prod = n_ok = n_fehler = n_sprung = 0
+    geprueft = geprueft_laden()
+    n_prod = n_ok = n_fehler = n_sprung = n_skip = 0
     for pid, vs in plan.items():
         if LIMIT and n_prod >= LIMIT:
             break
+        if pid in geprueft:
+            n_skip += 1
+            continue
+        if all(v[0] in erledigt for v in vs if v[4] == "anheben") and any(v[4] == "anheben" for v in vs):
+            geprueft_merken(pid); n_skip += 1
+            continue
         try:
             p = live(pid)
         except Exception as e:
             n_fehler += 1; print(f"FEHLER lesen {pid}: {str(e)[:100]}"); continue
         if not p or p["status"] != "ACTIVE" or gesperrt(p["tags"]) or ist_pod(p) or wt_gesperrt(p["handle"]):
+            geprueft_merken(pid)
             continue
         updates = []
         for v in p["variants"]["nodes"]:
@@ -157,6 +190,7 @@ def main():
             elif a == "sprung":
                 n_sprung += 1
         if not updates:
+            geprueft_merken(pid)
             continue
         n_prod += 1
         r = schreiben(pid, [(i, n) for i, n, _, _ in updates])
@@ -169,8 +203,9 @@ def main():
                     f.write(f"{dt.date.today()}\t{pid}\t{p['handle']}\t{i}\t{alt:.2f}\t{n:.2f}\t{k:.2f}\n"); n_ok += 1
                 else:
                     n_fehler += 1
+        geprueft_merken(pid)
         time.sleep(0.3)
-    print(f"FERTIG: {n_prod} Produkte · {n_ok} Varianten angehoben und zurückgelesen · {n_sprung} Sprünge > ×{MAX_FAKTOR} nur gemeldet · {n_fehler} Fehler")
+    print(f"FERTIG: {n_skip} übersprungen (geprüft) · {n_prod} Produkte · {n_ok} Varianten angehoben und zurückgelesen · {n_sprung} Sprünge > ×{MAX_FAKTOR} nur gemeldet · {n_fehler} Fehler")
 
 
 def zurueck():
@@ -213,7 +248,19 @@ def selbsttest():
     soll(ist_pod({"handle": "poster-x", "tags": ["bild-ok"], "productType": "Poster & Prints", "variants": {"nodes": [{"sku": uu}]}}), True, "Poster ohne Tag (UUID-SKU)")
     soll(ist_pod({"handle": "lampe", "tags": ["cj-real"], "productType": "Poster", "variants": {"nodes": [{"sku": uu}]}}), False, "CJ mit UUID-SKU bleibt frei")
     soll(ist_pod({"handle": "laterne", "tags": ["cj-real"], "variants": {"nodes": [{"sku": "CJJT291381201AZ"}]}}), False, "CJ normal frei")
-    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {17 - f}/17")
+    import tempfile
+    global GEPRUEFT
+    alt_pfad = GEPRUEFT
+    GEPRUEFT = os.path.join(tempfile.mkdtemp(), "g.tsv")
+    try:
+        geprueft_merken("gid://shopify/Product/1")
+        with open(GEPRUEFT, "a", encoding="utf-8") as fh:
+            fh.write("gid://shopify/Product/2\t2020-01-01\n")
+        g = geprueft_laden()
+        soll(("gid://shopify/Product/1" in g, "gid://shopify/Product/2" in g), (True, False), "geprüft: heute ja, alt (2020) nein")
+    finally:
+        GEPRUEFT = alt_pfad
+    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {18 - f}/18")
     return 1 if f else 0
 
 
