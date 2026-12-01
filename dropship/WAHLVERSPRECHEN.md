@@ -209,5 +209,3 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Grössen: XS (sehr kleine Hände), S (Standard), M (grössere Hände) und …»
 - `16741014700423` · Nordisches Kissenbezug-Set mit geometrischem Muster
   - «…Grössen: 45x45 cm und …»
-- `16741862670727` · Mikrostrom-Gesichtspflegegerät
-  - «…Verfügbare Farben:…»
