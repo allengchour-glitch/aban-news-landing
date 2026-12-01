@@ -1,19 +1,19 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-01T05:35Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-01T06:33Z
 
-Aktive gescannt: 51 · ohne Kategorie: 51 · heute gesetzt: 44 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 59 · ohne Kategorie: 59 · heute gesetzt: 48 (SCHARF, CAP 1500) · danach offen: 11 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Büro & Home Office: 7
+- Büro & Home Office: 11
 
 ## Beispiele (heute gesetzt)
 
-- bunter-stiftekasten-mit-diy-stickern-585408 · Büro & Home Office → Home & Garden > Household Supplies > Storage & Organization
-- usb-mikrofon-mit-bluetooth-dynamisch-6a9a47 · Büro & Home Office → Electronics
-- baby-strampler-set-aus-polypropylen-braun-793408 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- led-zeichenbrett-fur-a4-f16b87 · Büro & Home Office → Home & Garden > Lighting
-- baby-overall-mit-latzchen-2-teiliger-baumwoll-08a610 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- dekorationsornament-aus-synthetischem-harz-976d40 · Büro & Home Office → Home & Garden > Decor
+- multifunktionaler-perpetual-calendar-uhr-mit-w-c2ea65 · Büro & Home Office → Apparel & Accessories > Jewelry > Watches
+- babybekleidungsgeschenkbox-fur-neugeborene-088384 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
+- schwarzer-wissenschaftlicher-taschenrechner-820224 · Büro & Home Office → Office Supplies > Office Equipment > Calculators
+- kinder-sommerkleidungsset-in-hellblau-514560 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
