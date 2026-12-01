@@ -73,7 +73,7 @@ r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag
 // KI-Fehler zählt nicht
 const vorher = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')).nutzung.n; const altF = globalThis.fetch;
 globalThis.fetch = async (u, o) => String(u).includes('anthropic') ? new Response('{}', { status: 500 }) : altF(u, o);
-r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 502 && JSON.parse(env.HELFER_KV.m.get('acc:cus_1')).nutzung.n === vorher, 'Fehler zählt nicht');
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 503 && JSON.parse(env.HELFER_KV.m.get('acc:cus_1')).nutzung.n === vorher, 'Fehler zählt nicht');
 globalThis.fetch = altF;
 // Upgrade auf Pro durch Stripe (nach Ablauf des Zwischenspeichers)
 stripe['/subscriptions/sub_1'] = [200, abo('active', 'ki_helfer_pro_monat')];

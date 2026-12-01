@@ -150,6 +150,8 @@ export async function aufgabeAusfuehren(env, aufgabe, text, profil, { llm = llmC
   return (r && r.text || "").trim();
 }
 export { llmAvailable };
+// Kurzer Fehlergrund für die Antwort (nie Schlüssel oder Texte): Code und HTTP-Status des Anbieters.
+export function grund(e) { return [e && e.code, e && e.status, e && e.name === "AbortError" ? "timeout" : ""].filter(Boolean).join(" ") || "unbekannt"; }
 
 // Einfache Zähler im KV (Demo, Versuche). Nicht atomar; reicht als Bremse.
 export async function zaehlen(env, key, max, ttl) {
