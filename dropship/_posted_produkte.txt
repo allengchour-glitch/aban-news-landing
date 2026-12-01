@@ -695,3 +695,6 @@ slug:eleganter-kerzenhalter-gold-marmor
 slug:transparente-acryl-tischlampe-mit-touch-steuer
 slug:deko-set-glitzer-kronleuchter-papier-folie-fga49667
 name:dekosetglitzerkronleuchter
+name:elektrischedumplingmaschine
+pid:16751195455879
+slug:elektrische-dumpling-maschine
