@@ -973,7 +973,8 @@ def nachpruefen():
         seo_t = ((p.get("seo") or {}).get("title") or p["title"])      # Shopify speichert seo.title == Titel als null
         if p["status"] == "ACTIVE" and not seo_t.lower().startswith(p["title"].lower()[:40]):
             fehler.append(f"SEO-Titel alt: «{seo_t[:60]}» ≠ «{p['title'][:60]}»")
-        if fehler and not cjd.get("data") and all(quellen_klasse.match(x) for x in fehler):
+        echt = [x for x in fehler if not re.match(r"nur \d+ Wörter", x)]      # eine Längenmeldung ist ein Stilmass, kein Fakt (Keepalive zählt sie ebenso nicht)
+        if echt and not cjd.get("data") and all(quellen_klasse.match(x) for x in echt):
             unpruefbar += 1
             print(f"? {h} [{p['status']}]: unprüfbar — kein CJ-Datenblatt im Cache: " + " | ".join(fehler)[:300], flush=True)
         elif fehler:
