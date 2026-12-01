@@ -9854,3 +9854,4 @@ gid://shopify/Product/16747673256327	zugeordnet	2	Cocoon Schlafsack aus reiner B
 gid://shopify/Product/16748936200583	zugeordnet	32	Casual Running Sneaker für Herren
 gid://shopify/Product/16748941836679	zugeordnet	9	Baby-Strampler mit Schwester-Bruder Aufdruck, Kurzarm
 gid://shopify/Product/16749016449415	zugeordnet	76	Sicherheitsstiefel mit Verbundschutzkappe
+gid://shopify/Product/15523829023105	zugeordnet	10	Blaues Stickerei-Button Shirt mit Ausschnitt
