@@ -381989,3 +381989,15 @@
 67948053037447	heben	25.90	50.90	40.73	2026-12-01	abwaschbare-kuchenmatte-rutschfest-wasserdicht-088448
 67948053102983	heben	25.90	50.90	40.73	2026-12-01	abwaschbare-kuchenmatte-rutschfest-wasserdicht-088448
 67948053168519	heben	25.90	50.90	40.73	2026-12-01	abwaschbare-kuchenmatte-rutschfest-wasserdicht-088448
+56150636396929	sperren	25.90	66.90	53.77	2026-12-01	ersatz-springseil-mit-stahlseil-und-griffen-756352
+15508421902721	draft				2026-12-01	ersatz-springseil-mit-stahlseil-und-griffen-756352
+68122721911175	heben	22.90	30.90	24.64	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122721943943	heben	22.90	27.90	21.70	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122721976711	heben	22.90	23.90	19.10	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722009479	heben	22.90	25.90	20.37	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722107783	heben	22.90	30.90	24.64	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722140551	heben	22.90	27.90	21.70	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722173319	heben	22.90	28.90	22.96	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722206087	heben	22.90	25.90	20.37	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722304391	heben	25.90	50.90	40.66	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
+68122722337159	heben	24.90	37.90	30.28	2026-12-01	transparente-kuhlschrank-aufbewahrungsbox-506048
