@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-01 11:26 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-01 13:37 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 246 · **37 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 25, teilweise: 8, keine: 4; Preisspanne > 2×: 9) · 1 CJ-Variante: 207 · ohne Antwort: 2
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 244 · **35 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 24, teilweise: 7, keine: 4; Preisspanne > 2×: 9) · 1 CJ-Variante: 207 · ohne Antwort: 2
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -15,7 +15,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Stoff-Wanduhr mit kreativem Design (`stoff-wanduhr-mit-kreativem-design-627700`) | 52 | 52 | 3.13–3.13 | 15.90 | Denim Color-Black Pointer, Denim Color-White Pointer, Denim Color-Knife And Fork Pointer, Denim Color-Pencil Pointer |
 | Dekoratives Leinwandbild ohne Rahmen (`dekoratives-leinwandbild-ohne-rahmen-615200`) | 51 | 51 | 2.11–23.35 | 92.90 | 10 Colors HD Painting Core-80×160CM Pine Wood Inner Gimba, 10 Colors HD Painting Core-40x70cm core only, 10 Colors HD Painting Core-20x40cm core only, 10 Colors HD Painting Core-30x60cm core only |
 | 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`) | 48 | 20 | 2.14–5.22 | 19.90 | PGP001, PGP002, PGP003, PGP004 |
-| Duschvorhang mit Digitaldruck (`duschvorhang-mit-digitaldruck-187264`) | 42 | 15 | 3.46–4.2 | 22.90 | YLLHFK01-150x180CM, YLLHFK01-180x180CM, YLLHFK01-200x180CM, YLLHFK02-150x180CM |
 | 21-Gitter Nagelschmuck-Box mit Glassteinen (`21-gitter-nagelschmuck-box-mit-glassteinen-018880`) | 23 | 4 | 9.6–12.48 | 29.90 | Round Drill, Dark Green, Light Red, Mineral Gold |
 | Smarte WiFi-Türklingel mit Kamera (`smart-wifi-turklingel-763c29`) | 23 | 11 | 3.13–23.96 | 41.90 | 16GB, 1UK with 3 battery inset, 1EU with3 battery inset, White Ding Dong US |
 | Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`) | 18 | 18 | 12.99–21.54 | 37.90 | Black-Dual Battery-General Control, Black-Dual Battery-Screen control, Black-Single Battery-General Control, Black-Single Battery-Screen control |
@@ -41,5 +40,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Glättbürste mit Dampf-Sprühfunktion (`glattburste-mit-dampf-spruhfunktion-e765b5`) | 3 | 3 | 15.49–15.49 | 29.90 | UK plug, US plug, EU plug |
 | Ozon-Reiniger für Obst und Gemüse (`ozon-reiniger-fur-obst-und-gemuse-604100`) | 3 | 3 | 29.02–29.94 | 55.90 | White-110v American Head, White-220V European Regular Head, White-UK |
 | Elektrischer Gemüseschneider Multifunktional – Schneiden, Reiben & Hobeln (`elektrischer-gemuseschneider-multifunktional-schneiden-reiben-hobeln`) | 2 | 0 | 11.87–12.44 | 74.90 | White with adapter-220V US, Green-USB |
-| Elektrische Nudelmaschine mit 13 Formen (`elektrische-nudelmaschine-mit-13-formen-010880`) | 2 | 2 | 58.38–58.38 | 170.90 | Electronic screen matte-EU 220V, Electronic screen matte-US 110V |
 | Graphen-Drohnen-Lithium-Akku 14.8V 1000mAh (`graphen-drohnen-lithium-akku-14-8v-1000mah-466432`) | 2 | 2 | 7.58–8.11 | 18.90 | XF1000mAh, T head |
