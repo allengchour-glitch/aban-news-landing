@@ -898,7 +898,10 @@ def main():
 def live_prosa(html_):
     """Fliesstext-Absätze der Live-Beschreibung: <p> ohne Klasse, ohne 📦-Zeile, vor/neben dem Faktenblock."""
     out = []
-    for m in re.finditer(r"<p(?![^>]*class=)[^>]*>(?!📦)((?:(?!</p>).)*)</p>", html_ or "", flags=re.S):
+    # 01.12.2026: auch NICHT der Querverweis-Kasten von cross_sell.mjs («<p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a>…</a> · <a>Bestseller</a></p>») — er ist
+    # ein <p> ohne Klasse und zählte als Fliesstext: NACHPRUEFEN meldete ihn als «Absatz endet nicht mit einem vollständigen Satz» (Mehrzahl der 54 «Tor-Treffer»),
+    # die Pipeline stand mit dropship/_duenne_texte_angehalten seit 23.11. (8 Tage) still.
+    for m in re.finditer(r"<p(?![^>]*class=)[^>]*>(?!📦|\s*<strong>🛍️)((?:(?!</p>).)*)</p>", html_ or "", flags=re.S):
         a = strip(m.group(1))
         if a and len(a.split()) >= 4:
             out.append(a)
@@ -974,6 +977,12 @@ def nachpruefen():
 
 def selbsttest():
     """Kanarienvögel der Tore vom 05.10. — ohne Shopify/CJ/Groq."""
+    ok_cross = live_prosa('<p>Das Armband sitzt locker am Handgelenk und passt zu vielen Outfits.</p>'
+                          '<p><strong>🛍️ Das könnte dir auch gefallen:</strong> <a href="/collections/schmuck-uhren">Schmuck &amp; Uhren</a> · '
+                          '<a href="/collections/bestseller-premium-heroes">Bestseller</a></p>'
+                          '<p>📦 Lieferung ab Lager.</p>') == ["Das Armband sitzt locker am Handgelenk und passt zu vielen Outfits."]
+    if not ok_cross:
+        print("  ✗ live_prosa: Querverweis-Kasten (🛍️) zählt als Fliesstext", flush=True)
     faelle = [
         ("Diamant-Satz", ["Das Herz ist mit mehreren Reihen kleiner Diamanten besetzt."], ["Titel: Herz-Kette", "CJ-Produktname (englisch): Diamond-Inlaid Cuban Link"], True, set(), [], "Herz-Kette", "Edelstein"),
         ("Diamant im Titel", ["Die Ohrringe sind goldfarben und tragen bunte Glassteine."], ["Titel: Diamant-Tropfen"], True, set(), [], "Diamant-Tropfen", "Edelstein"),
@@ -1012,7 +1021,7 @@ def selbsttest():
     print(f"Selbsttest: {ok}/{len(faelle)} richtig")
     print("muellname:", muellname("12"), muellname("A1"), not muellname("Beer Cold Cup"))
     print("konflikt:", bool(material_konflikt("Top Layer Cowhide Bag", ["Kunststoff"])), not material_konflikt("Canvas Shoe", ["Canvas", "Kunststoff"]))
-    return ok == len(faelle)
+    return ok == len(faelle) and ok_cross
 
 
 if __name__ == "__main__":

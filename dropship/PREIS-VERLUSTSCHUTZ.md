@@ -1,19 +1,19 @@
-# Preis-Verlustschutz — scharf 2026-12-01 20:16 UTC
+# Preis-Verlustschutz — scharf 2026-12-01 20:25 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **9** · Varianten gehoben: **57** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.23× · Varianten ohne EK (nicht geprüft): 0
+- Produkte mit Anpassung: **9** · Varianten gehoben: **28** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.04× · Varianten ohne EK (nicht geprüft): 0
 - geschrieben: 9 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| 8er-Set Verschachtelte Mahlzeiten-Schüsseln | 25.90 | 20.76 | **26.90** | 1.04× |
-| Decke mit Ärmeln und grossen Taschen | 25.90 | 25.41 | **31.90** | 1.23× |
-| Taktische wasserdichte Beintasche für Herren | 25.90 | 20.99 | **26.90** | 1.04× |
-| Wasserdichte Motorrad- und Velo-Tasche für Herre | 25.90 | 20.81 | **26.90** | 1.04× |
-| Faltbarer Kinder-Toilettensitz, spritzwassergesc | 25.90 | 24.07 | **30.90** | 1.19× |
-| Gepolstertes Stuhlkissen für Liegestühle | 22.90 | 24.63 | **30.90** | 1.35× |
-| K319 Wasserdichte Crossbody-Tasche | 24.90 | 20.58 | **25.90** | 1.04× |
-| Selbstklebende 3D Wandfliesen | 25.90 | 20.99 | **26.90** | 1.04× |
-| Gestricktes Kleid für den Alltag | 25.90 | 30.84 | **38.90** | 1.50× |
+| Isolier-Trinkflasche Edelstahl · mit Trage-Hülle | 26.90 | 23.08 | **28.90** | 1.07× |
+| Outdoor Rucksack 20-35L | 25.90 | 20.86 | **26.90** | 1.04× |
+| Crystal Quick-Dry Verlängerungsgel Set 15ml | 25.90 | 28.68 | **35.90** | 1.39× |
+| Automatischer Make-up Pinselreiniger mit USB | 25.90 | 20.78 | **26.90** | 1.04× |
+| Kreuzstich-Set: Idyllische Landschaft | 19.90 | 16.19 | **20.90** | 1.05× |
+| Weihnachtskissenbezug | 24.90 | 24.87 | **31.90** | 1.28× |
+| ENFITNIX Xlite100 Velo-Rücklicht | 24.90 | 20.52 | **25.90** | 1.04× |
+| RC Kampfjet Zhiyang Mig 530 Gleiter | 27.90 | 23.09 | **28.90** | 1.04× |
+| Dicke Kinderdecke | 27.90 | 22.91 | **28.90** | 1.04× |
