@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""fr_uebersetzen.py — Produkte DE → FR übersetzen (kostenlos über Groq), prüfen, registrieren, zurücklesen (01.12.2026).
+
+ANLASS: `fr_stand.py` meldete «Top-58: 54 ohne fr». Gemessen 01.12.: 28 der 53 Lücken haben GAR KEINE französische Übersetzung,
+25 haben eine, aber veraltet (Deutsch wurde danach geändert: Faktenblock, Masstabelle, Meta). Zwei der letzten zwölf Bestellungen
+(#1046, #1052) kamen über /fr/-Produktseiten. Betreiber 01.12. «ja» auf die Frage «58 meistbesuchte Produkte ins Französische?».
+
+WAS ES TUT (je Produkt): title, body_html, product_type, meta_title, meta_description; Optionsnamen nur über das feste Wörterbuch.
+  · Übersetzer: Groq `openai/gpt-oss-120b` (gratis, Schlüssel GROQ_API_KEY*), Sie-Form → «vous», Stil der Übersetzung vom 05.10.
+  · PRÜFUNG vor dem Schreiben (sonst Produkt überspringen + Grund ins Log): HTML-Tag-Folge identisch, Zahlen identisch, keine
+    deutschen Wörter, Längenverhältnis 0,6–1,8, href-Werte nur um das Präfix /fr/ verändert.
+  · Schreiben: translationsRegister (digest-basiert), Ledger `dropship/_fr_uebersetzung_2026-12-01.jsonl` (resourceId,key,alt,neu,digest)
+    → Rückweg `--zurueck` (stellt alt wieder her / entfernt neue). Zurücklesen: fr-Wert == neu, outdated == false.
+  · POD/Editor-Produkte (Tags printful|pod|selbst-gestalten|gelato) und Kostüm-Produkte werden nie angefasst.
+
+  python3 automation/fr_uebersetzen.py [--live] [--max N] [handle ...]     # ohne --live: Trockenlauf (übersetzt+prüft, schreibt nichts)
+  python3 automation/fr_uebersetzen.py --selbsttest
+  python3 automation/fr_uebersetzen.py --zurueck
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+
+LEDGER = os.path.join(REPO, "dropship", "_fr_uebersetzung_2026-12-01.jsonl")
+MODELL = os.environ.get("FR_MODELL", "openai/gpt-oss-120b")
+SPERR = re.compile(r"printful|pod|selbst-gestalten|gelato|editor", re.I)
+FELDER = ("title", "body_html", "product_type", "meta_title", "meta_description")
+OPTIONSNAMEN = {"Farbe": "Couleur", "Grösse": "Taille", "Ausführung": "Version", "Variante": "Variante", "Material": "Matière",
+                "Stil": "Style", "Modell": "Modèle", "Muster": "Motif", "Edition": "Édition", "Grösse (EU)": "Taille (EU)"}
+DEUTSCH = re.compile(r"\b(und|der|die|das|mit|für|nicht|auch|oder|wird|sind|eine?|einen?|dein|deine|Grösse|Lieferzeit|Werktage|Rückgabe|"
+                     r"Versand|Farbe|Hose|Kleid|Gratis)\b")
+SYSTEM = (
+    "Du bist Übersetzer für einen Schweizer Online-Shop (LuxeStyle CH, Lieferung in die Schweiz und nach Liechtenstein). "
+    "Übersetze den folgenden Text vom Deutschen ins Französische (Schweizer Französisch, Sie-Form → «vous», nie «tu»). "
+    "Regeln: (1) Alle HTML-Tags, Attribute, Kommentare (<!-- -->), Entities (&amp;) und Emojis EXAKT unverändert lassen, nur die sichtbaren Texte übersetzen. "
+    "(2) Zahlen, CHF-Beträge, Masse, Codes wie WELCOME10 und E-Mail-Adressen unverändert. "
+    "(3) «Werktage» = «jours ouvrés», «Lieferzeit» = «Délai de livraison», «Rückgabe» = «retour», «Gratis-Versand» = «livraison gratuite». "
+    "(4) In href-Werten: interne Links, die mit «/» oder «https://luxestyle.ch/» beginnen, bekommen das Präfix «/fr» direkt nach dem Host "
+    "(«/collections/x» → «/fr/collections/x», «https://luxestyle.ch/collections/x» → «https://luxestyle.ch/fr/collections/x»); mailto: und externe Links unverändert. "
+    "(5) Nichts hinzufügen, nichts weglassen, keine neuen Versprechen, keine Heilversprechen. "
+    "(6) Antworte NUR mit der Übersetzung, ohne Erklärung und ohne Markdown-Zäune."
+)
+
+
+# ---------- Prüfung (rein) ----------
+def tags(s):
+    return [re.sub(r'href="[^"]*"', 'href=""', t) for t in re.findall(r"<[^>]+>", s)]
+
+
+def zahlen(s):
+    return sorted(re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"<[^>]+>", " ", s)))
+
+
+def hrefs_ok(de, fr):
+    """Jeder FR-href entspricht dem DE-href oder dem DE-href mit /fr-Präfix."""
+    a = re.findall(r'href="([^"]*)"', de)
+    b = re.findall(r'href="([^"]*)"', fr)
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x == y:
+            continue
+        erwartet = re.sub(r"^(https://luxestyle\.ch)?/", lambda m: (m.group(1) or "") + "/fr/", x, count=1) if re.match(r"^(https://luxestyle\.ch)?/", x) else x
+        if y != erwartet:
+            return False
+    return True
+
+
+def pruefe(feld, de, fr):
+    """→ Liste der Befunde (leer = ok)."""
+    f = []
+    if not fr or not fr.strip():
+        return ["leer"]
+    if "ß" in fr:
+        f.append("ß")
+    if feld == "body_html":
+        if tags(de) != tags(fr):
+            f.append("Tag-Folge weicht ab")
+        if not hrefs_ok(de, fr):
+            f.append("href weicht ab")
+    if zahlen(de) != zahlen(fr):
+        f.append("Zahlen weichen ab")
+    sichtbar = re.sub(r"<[^>]+>", " ", fr)
+    treffer = DEUTSCH.findall(sichtbar)
+    if len(treffer) >= 3:
+        f.append(f"Deutsch-Reste {sorted(set(treffer))[:4]}")
+    v = len(fr) / max(1, len(de))
+    if not (0.6 <= v <= 1.8):
+        f.append(f"Länge ×{v:.2f}")
+    return f
+
+
+# ---------- Groq ----------
+def _keys():
+    return [v for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
+
+
+_ki = {"i": 0}
+
+
+def groq(text, rueckmeldung=""):
+    keys = _keys()
+    if not keys:
+        raise RuntimeError("kein GROQ_API_KEY")
+    user = text if not rueckmeldung else f"{text}\n\n[Korrektur zur letzten Antwort: {rueckmeldung}]"
+    for versuch in range(8):
+        k = keys[_ki["i"] % len(keys)]
+        req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps({
+            "model": MODELL, "temperature": 0.1, "reasoning_effort": "low", "max_completion_tokens": 9000,
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}).encode(),
+            headers={"Authorization": "Bearer " + k, "Content-Type": "application/json", "User-Agent": "luxestyle-fr/1.0"})
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=180))
+            out = (d["choices"][0]["message"].get("content") or "").strip()
+            out = re.sub(r"^```(?:html)?\s*|\s*```$", "", out).strip()
+            if out:
+                return out
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 413, 503):
+                _ki["i"] += 1
+                time.sleep(4 + 3 * versuch)
+                continue
+            raise
+        except Exception:  # noqa: BLE001
+            time.sleep(3)
+    raise RuntimeError("Groq erschöpft")
+
+
+def uebersetze(feld, de):
+    """Übersetzt ein Feld und prüft; ein Korrekturversuch. → (fr, befunde)"""
+    fr = groq(de)
+    b = pruefe(feld, de, fr)
+    if b:
+        fr = groq(de, "Befunde: " + "; ".join(b) + ". Halte dich EXAKT an die Regeln (Tags/Zahlen/href unverändert, alles Deutsche übersetzen).")
+        b = pruefe(feld, de, fr)
+    return fr, b
+
+
+# ---------- Shopify ----------
+def _gql():
+    from seo_autopilot import gql
+    return gql
+
+
+def lesen(h):
+    gql = _gql()
+    p = gql('query($h:String!){p:productByIdentifier(identifier:{handle:$h}){id handle status tags title productType descriptionHtml '
+            'seo{title description} options{id name} translations(locale:"fr"){key value outdated}}}', {"h": h})["p"]
+    if not p:
+        return None
+    tc = gql('query($i:ID!){t:translatableResource(resourceId:$i){translatableContent{key value digest}}}', {"i": p["id"]})["t"]["translatableContent"]
+    p["_tc"] = {x["key"]: x for x in tc}
+    return p
+
+
+def quelle(p):
+    t = p["_tc"]
+    return {k: (t[k]["value"] or "") for k in FELDER if k in t and (t[k]["value"] or "").strip()}
+
+
+def registrieren(p, fr, live):
+    """Schreibt die geprüften Felder; Ledger-Zeile je Feld; Rücklesen. → Anzahl geschrieben"""
+    gql = _gql()
+    alt = {x["key"]: x["value"] for x in p["translations"]}
+    eintraege = [{"key": k, "value": v, "locale": "fr", "translatableContentDigest": p["_tc"][k]["digest"]} for k, v in fr.items()]
+    if not live or not eintraege:
+        return 0
+    r = gql('mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{field message} translations{key}}}',
+            {"id": p["id"], "t": eintraege})["translationsRegister"]
+    if r["userErrors"]:
+        raise RuntimeError(str(r["userErrors"])[:200])
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        for e in eintraege:
+            f.write(json.dumps({"resourceId": p["id"], "handle": p["handle"], "key": e["key"], "alt": alt.get(e["key"]), "neu": e["value"],
+                                "digest": e["translatableContentDigest"]}, ensure_ascii=False) + "\n")
+    # Optionsnamen (Wörterbuch)
+    for o in p["options"]:
+        fr_name = OPTIONSNAMEN.get(o["name"])
+        if not fr_name:
+            continue
+        tc = gql('query($i:ID!){t:translatableResource(resourceId:$i){translatableContent{key value digest} translations(locale:"fr"){key value}}}', {"i": o["id"]})["t"]
+        if tc["translations"]:
+            continue
+        d = next((x for x in tc["translatableContent"] if x["key"] == "name"), None)
+        if d:
+            gql('mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{message}}}',
+                {"id": o["id"], "t": [{"key": "name", "value": fr_name, "locale": "fr", "translatableContentDigest": d["digest"]}]})
+    rl = gql('query($i:ID!){t:translatableResource(resourceId:$i){translations(locale:"fr"){key value outdated}}}', {"i": p["id"]})["t"]["translations"]
+    m = {x["key"]: x for x in rl}
+    fehler = [k for k, v in fr.items() if k not in m or m[k]["value"] != v or m[k]["outdated"]]
+    if fehler:
+        raise RuntimeError(f"Rücklesen weicht ab: {fehler}")
+    return len(eintraege)
+
+
+def zurueck():
+    gql = _gql()
+    n = 0
+    zeilen = [json.loads(z) for z in open(LEDGER, encoding="utf-8")] if os.path.exists(LEDGER) else []
+    for z in reversed(zeilen):
+        if z.get("alt"):
+            d = gql('query($i:ID!){t:translatableResource(resourceId:$i){translatableContent{key digest}}}', {"i": z["resourceId"]})["t"]["translatableContent"]
+            dg = next((x["digest"] for x in d if x["key"] == z["key"]), None)
+            if dg:
+                gql('mutation($id:ID!,$t:[TranslationInput!]!){translationsRegister(resourceId:$id,translations:$t){userErrors{message}}}',
+                    {"id": z["resourceId"], "t": [{"key": z["key"], "value": z["alt"], "locale": "fr", "translatableContentDigest": dg}]})
+        else:
+            gql('mutation($id:ID!,$k:[String!]!){translationsRemove(resourceId:$id,translationKeys:$k,locales:["fr"]){userErrors{message}}}',
+                {"id": z["resourceId"], "k": [z["key"]]})
+        n += 1
+    print(f"zurück: {n} Felder")
+
+
+def selbsttest():
+    f = []
+
+    def gl(n, ist, soll):
+        if ist != soll:
+            f.append(f"{n}: {ist!r} ≠ {soll!r}")
+    de = '<p class="a">Gratis ab CHF 50 · <a href="/collections/kleider">Kleider</a> mit 10–20 Werktage</p><!-- x -->'
+    ok = '<p class="a">Livraison gratuite dès CHF 50 · <a href="/fr/collections/kleider">Robes</a> avec 10–20 jours ouvrés</p><!-- x -->'
+    gl("gutes FR ok", pruefe("body_html", de, ok), [])
+    gl("Tag fehlt", "Tag-Folge weicht ab" in pruefe("body_html", de, ok.replace("<!-- x -->", "")), True)
+    gl("Zahl fehlt", "Zahlen weichen ab" in pruefe("body_html", de, ok.replace("CHF 50", "CHF 45")), True)
+    gl("href unverändert erlaubt (wie in den Übersetzungen vom 05.10.)", "href weicht ab" in pruefe("body_html", de, ok.replace("/fr/collections", "/collections")), False)
+    gl("href falsch", "href weicht ab" in pruefe("body_html", de, ok.replace("/fr/collections/kleider", "/fr/collections/x")), True)
+    gl("Deutsch-Reste", any(x.startswith("Deutsch-Reste") for x in pruefe("title", "Kleid mit Hose und Gürtel für dich", "Kleid mit Hose und Gürtel für dich")), True)
+    gl("leer", pruefe("title", "a", " "), ["leer"])
+    gl("Länge", any(x.startswith("Länge") for x in pruefe("title", "Abendkleid Sirène mit langer Schleppe", "x")), True)
+    gl("mailto bleibt", pruefe("body_html", '<a href="mailto:a@b.ch">x</a>', '<a href="mailto:a@b.ch">y</a>'), [])
+    gl("Host-Link", hrefs_ok('<a href="https://luxestyle.ch/collections/a">', '<a href="https://luxestyle.ch/fr/collections/a">'), True)
+    gl("Sperr-Tag", bool(SPERR.search("printful-x")), True)
+    if f:
+        print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
+        return 1
+    print("SELBSTTEST OK: 11/11")
+    return 0
+
+
+def main():
+    a = sys.argv[1:]
+    if "--selbsttest" in a:
+        return selbsttest()
+    if "--zurueck" in a:
+        zurueck()
+        return 0
+    live = "--live" in a
+    mx = int(a[a.index("--max") + 1]) if "--max" in a else 10**6
+    handles = [x for x in a if not x.startswith("--") and not x.isdigit()]
+    erledigt = set()
+    if os.path.exists(LEDGER):
+        erledigt = {json.loads(z)["handle"] for z in open(LEDGER, encoding="utf-8")}
+    n_ok = n_skip = 0
+    for h in handles:
+        if n_ok >= mx:
+            break
+        if h in erledigt:
+            continue
+        p = lesen(h)
+        if not p or p["status"] != "ACTIVE" or any(SPERR.search(t) for t in p["tags"]) or "Kostüme" in (p["productType"] or ""):
+            print(f"  übersprungen {h[:48]}: nicht aktiv / gesperrt")
+            n_skip += 1
+            continue
+        qu = quelle(p)
+        fr, befund = {}, []
+        for k, de in qu.items():
+            try:
+                v, b = uebersetze(k, de)
+            except Exception as e:  # noqa: BLE001
+                befund.append(f"{k}: {type(e).__name__}")
+                continue
+            if b:
+                befund.append(f"{k}: {'; '.join(b)}")
+            else:
+                fr[k] = v
+        if befund:
+            print(f"  ⚠️ {h[:48]}: {' | '.join(befund)[:200]}")
+        if len(fr) < len(qu):
+            n_skip += 1
+            continue      # nur komplette Produkte schreiben (Titel ohne Text wäre ein Mischmasch)
+        try:
+            n = registrieren(p, fr, live)
+        except Exception as e:  # noqa: BLE001
+            print(f"  FEHLER {h[:48]}: {str(e)[:150]}")
+            n_skip += 1
+            continue
+        n_ok += 1
+        print(f"  {'geschrieben' if live else 'geprüft (trocken)'} {h[:48]}: {len(fr)} Felder" + (f", {n} registriert" if live else ""), flush=True)
+    print(f"FERTIG: {n_ok} Produkte {'geschrieben' if live else 'geprüft'} · {n_skip} übersprungen")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
