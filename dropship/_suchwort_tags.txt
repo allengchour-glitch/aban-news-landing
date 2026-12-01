@@ -16879,3 +16879,13 @@ gid://shopify/Product/16745442607495	jacke	Stehkragenjacke Herren
 gid://shopify/Product/16745447850375	shirt	Einfarbiges lockeres Langarmshirt für Herren
 gid://shopify/Product/16745456533895	pullover	Langarmpullover Ultra-thin, leicht
 gid://shopify/Product/16745488613767	shirt	Langärmliges Strickshirt für Herren
+gid://shopify/Product/16745743843719	anzug	Kinderanzug-Set für Kleinkinder (1-3 Jahre)
+gid://shopify/Product/16745744105863	pullover	Weihnachtsbaum-Elch Hundepullover
+gid://shopify/Product/16745746071943	pullover	Hundepullover aus Wolle, schwarz, XS–XXL
+gid://shopify/Product/16745749348743	pullover	Hundepullover mit hohem Kragen, einfarbig
+gid://shopify/Product/16745749447047	schlafsack	Babyschlafsack für Kinderwagen, 100 × 48 cm
+gid://shopify/Product/16745750626695	pullover	Lila Strickpullover für Hunde
+gid://shopify/Product/16745751445895	pullover	Hundepullover aus Baumwolle, gelb
+gid://shopify/Product/16745752723847	pullover	Hundepullover mit Pompons
+gid://shopify/Product/16745949200775	anzug	Kinder-Strandanzug in frischem Grün
+gid://shopify/Product/16745954705799	hemd	Kurzärmeliges gestreiftes Sommerhemd für Herren
