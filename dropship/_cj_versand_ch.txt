@@ -1720,3 +1720,4 @@ gid://shopify/Product/16612779917703	ok	Zeichenprojektor mit verstellbarem Stand
 gid://shopify/Product/16638858461575	nicht-versendbar	Wasserdichte tragbare Batteriebox aus Kunststoff
 gid://shopify/Product/15443502104961	ok	Smartwatch «SmartOne» · Fitness & Anrufe
 gid://shopify/Product/16743498547591	nicht-versendbar	Katzenbaum mit integrierter Kratzstange und Schlafplatz
+gid://shopify/Product/16744056455559	ok	Keramische Wasserbrunnen-Nachtlampe

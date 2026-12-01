@@ -24,7 +24,7 @@ LEDGER: dropship/_mindest_stueckgewinn.tsv (datum, produkt-gid, handle, variante
   python3 automation/mindest_stueckgewinn.py --selbsttest
   SCHARF=1 python3 automation/mindest_stueckgewinn.py --zurueck
 """
-import datetime as dt, json, math, os, sys, time
+import datetime as dt, json, math, os, re, sys, time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
@@ -68,6 +68,23 @@ def gesperrt(tags):
     return any(x.startswith(SPERR_TAGS) or x in SPERR_TAGS for x in t)
 
 
+# Print-on-Demand ohne Ausschluss-Tag (gemessen 01.12.2026: 12 Gelato-Poster und Printful-Sticker wurden angehoben, obwohl sie
+# weder «printful» noch «pod» als Tag tragen): Gelato = UUID-SKU + Tag «gelato», Printful = SKU «9000001_10163», Handle «pod-…».
+# UUID-SKUs tragen auch CJ-Produkte (pid) — dort steht aber immer «cj-real», darum gilt die SKU-Regel nur ohne dieses Tag.
+POD_SKU = re.compile(r"^(\d+_\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$", re.I)
+POD_TYPEN = ("sticker", "poster", "poster & prints")
+
+
+def ist_pod(p):
+    tags = [x.lower() for x in p.get("tags") or []]
+    if "gelato" in tags or (p.get("handle") or "").startswith("pod-"):
+        return True
+    if "cj-real" in tags:
+        return False
+    skus = [(v.get("sku") or "") for v in (p.get("variants") or {}).get("nodes", [])]
+    return any(POD_SKU.match(x) for x in skus) or (p.get("productType") or "").lower() in POD_TYPEN
+
+
 def kandidaten():
     if not os.path.exists(EXPORT) or time.time() - os.path.getmtime(EXPORT) > 3 * 86400:
         print(f"PAUSE: Export {EXPORT} fehlt oder älter als 3 Tage"); sys.exit(2)
@@ -91,7 +108,7 @@ def kandidaten():
 
 def live(pid):
     from seo_autopilot import gql
-    return gql('query($i:ID!){p:product(id:$i){handle status tags variants(first:250){nodes{id price compareAtPrice '
+    return gql('query($i:ID!){p:product(id:$i){handle status tags productType variants(first:250){nodes{id sku price compareAtPrice '
                'inventoryItem{unitCost{amount}}}}}}', {"i": pid})["p"]
 
 
@@ -127,7 +144,7 @@ def main():
             p = live(pid)
         except Exception as e:
             n_fehler += 1; print(f"FEHLER lesen {pid}: {str(e)[:100]}"); continue
-        if not p or p["status"] != "ACTIVE" or gesperrt(p["tags"]) or wt_gesperrt(p["handle"]):
+        if not p or p["status"] != "ACTIVE" or gesperrt(p["tags"]) or ist_pod(p) or wt_gesperrt(p["handle"]):
             continue
         updates = []
         for v in p["variants"]["nodes"]:
@@ -190,7 +207,13 @@ def selbsttest():
     soll(gesperrt(["printful_personalized_product"]), True, "POD gesperrt")
     soll(gesperrt(["Selbst-Gestalten"]), True, "Editor gesperrt (gross)")
     soll(gesperrt(["hund", "winter"]), False, "normale Tags frei")
-    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {12 - f}/12")
+    uu = "aee8d787-63c4-41a9-a942-622ef948bd44"
+    soll(ist_pod({"handle": "pod-sticker-x", "tags": [], "variants": {"nodes": [{"sku": "9000001_10163"}]}}), True, "Printful-Sticker")
+    soll(ist_pod({"handle": "schweiz-poster", "tags": ["gelato"], "variants": {"nodes": [{"sku": uu}]}}), True, "Gelato-Poster (Tag)")
+    soll(ist_pod({"handle": "poster-x", "tags": ["bild-ok"], "productType": "Poster & Prints", "variants": {"nodes": [{"sku": uu}]}}), True, "Poster ohne Tag (UUID-SKU)")
+    soll(ist_pod({"handle": "lampe", "tags": ["cj-real"], "productType": "Poster", "variants": {"nodes": [{"sku": uu}]}}), False, "CJ mit UUID-SKU bleibt frei")
+    soll(ist_pod({"handle": "laterne", "tags": ["cj-real"], "variants": {"nodes": [{"sku": "CJJT291381201AZ"}]}}), False, "CJ normal frei")
+    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {17 - f}/17")
     return 1 if f else 0
 
 
