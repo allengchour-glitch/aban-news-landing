@@ -4037,3 +4037,4 @@
 16747066655111	Farbe:4:4	2026-12-01	hundeleine-mit-led-beleuchtung-4-m-3c24eb
 16747063902599	Farbe:5:5	2026-12-01	outdoor-wasserdichte-rucksack-36-55l-15fc7c
 16747057480071	Farbe:2:2	2026-12-01	blauzahn-tastatur-rollbar-196-g-bef012
+16750871740807	Farbe:4:4	2026-12-01	schulrucksack-aus-canvas-mit-20-35-l-volumen-f69fab
