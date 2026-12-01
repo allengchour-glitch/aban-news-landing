@@ -381565,3 +381565,12 @@
 67668175651207	heben	26.90	38.90	31.22	2026-12-01	cardigan-mit-leopardenmuster-604200
 67668175683975	heben	26.90	39.90	31.55	2026-12-01	cardigan-mit-leopardenmuster-604200
 67668175716743	heben	26.90	39.90	31.87	2026-12-01	cardigan-mit-leopardenmuster-604200
+67870871912839	heben	26.90	27.90	21.63	2026-12-01	trendiger-canvas-laptop-rucksack-600000
+67870871945607	heben	26.90	27.90	21.63	2026-12-01	trendiger-canvas-laptop-rucksack-600000
+67870871978375	heben	26.90	27.90	21.63	2026-12-01	trendiger-canvas-laptop-rucksack-600000
+67870872011143	heben	26.90	27.90	21.63	2026-12-01	trendiger-canvas-laptop-rucksack-600000
+67870872043911	heben	26.90	27.90	21.63	2026-12-01	trendiger-canvas-laptop-rucksack-600000
+67866398884231	heben	25.90	26.90	21.13	2026-12-01	aromatherapie-gerat-mit-kunststoff-bambus-webe-983616
+67866398916999	heben	25.90	26.90	21.13	2026-12-01	aromatherapie-gerat-mit-kunststoff-bambus-webe-983616
+67797599224199	heben	26.90	27.90	21.79	2026-12-01	fashion-sneaker-mit-flyknit-816320
+67797599519111	heben	26.90	27.90	21.79	2026-12-01	fashion-sneaker-mit-flyknit-816320
