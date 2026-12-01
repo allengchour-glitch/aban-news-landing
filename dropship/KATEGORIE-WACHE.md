@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-01T15:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-01T17:32Z
 
-Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
+Aktive gescannt: 46 · ohne Kategorie: 46 · heute gesetzt: 34 (SCHARF, CAP 1500) · danach offen: 12 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- baby-bodysuit-aus-baumwolle-fur-neugeborene-887168 · Baby & Kinder → Baby & Toddler
-- baby-strampler-mit-langen-armeln-strichmuster-419392 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baby-body-mit-schlafrock-aus-baumwolle-8d0101 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- halterneck-kleid-mit-ruckenfreistellung-939072 · Damenmode → Apparel & Accessories > Clothing
-- baby-madchen-baumwoll-mesh-smocking-langarm-of-267712 · Baby & Kinder → Baby & Toddler
+- slim-fit-backless-sommerkleid-ohne-armel-382336 · Damenmode → Apparel & Accessories > Clothing
+- fotografierock-fur-neugeborene-mit-haarband-330496 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Bottoms
+- babykleid-set-dreiteilig-aus-reiner-baumwolle-362176 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- boho-sommerkleid-mit-blumenprint-066176 · Damenmode → Apparel & Accessories > Clothing
+- anti-startle-quilt-fur-neugeborene-137152 · Baby & Kinder → Baby & Toddler
 
