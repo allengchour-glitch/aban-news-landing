@@ -6,14 +6,14 @@
 
 ## Zahlen
 
-- Produkte gesehen: **21'600**
-- Optionen mit englischen Werten (Kandidaten): 868
+- Produkte gesehen: **22'249**
+- Optionen mit englischen Werten (Kandidaten): 879
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 2'709
+- Werte mit unbekanntem Wort (unverändert): 2'723
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 26
-- übersprungen «kleidungsstueck-im-wert»: 16
+- übersprungen «kleidungsstueck-im-wert»: 17
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,6 +24,7 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15489629618561` [Ausführung] **Herren Kapuzen-Mantel, dick wattiert** — weste: Conventional | Hooded | Vest
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -83,5 +84,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 115, `powder` 90, `french` 84, `high` 51, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 43, `diamond` 40, `chain` 39, `cherry` 37, `elegant` 35, `space` 33, `tc` 31, `end` 29, `four` 28, `intergold` 28, `opp` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `you` 24, `eyelashes` 23, `of` 21, `carbon` 21, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `two` 17, `degrees` 17, `no` 17, `rabbit` 17, `light` 16, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `ice` 15, `basic` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `three` 14, `milk` 13
+`⟨satzbau:adjektiv-vor-nomen⟩` 116, `powder` 90, `french` 84, `high` 51, `shell` 47, `⟨satzbau:mass-ohne-einheit⟩` 45, `one` 43, `diamond` 40, `chain` 39, `cherry` 37, `elegant` 35, `space` 33, `tc` 31, `end` 29, `four` 28, `intergold` 28, `opp` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `you` 24, `eyelashes` 23, `of` 21, `carbon` 21, `blossom` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `lotus` 18, `to` 18, `titanium` 18, `basic` 18, `⟨satzbau:praeposition⟩` 17, `size` 17, `two` 17, `degrees` 17, `no` 17, `rabbit` 17, `color` 16, `waist` 16, `love` 16, `the` 16, `rain` 16, `ice` 15, `strawberry` 15, `speed` 15, `hard` 15, `disk` 15, `three` 14, `ink` 14
 
