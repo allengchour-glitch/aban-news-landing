@@ -165,15 +165,18 @@ BILDGEPRUEFT = {
 
 
 def gql(query, variables=None):
-    """Gibt die Antwort zurück oder None. None heisst «keine Antwort», nicht «keine Daten»."""
-    with open("/tmp/_uwg.json", "w") as f:
-        f.write(json.dumps({"query": query, "variables": variables or {}}))
+    """Gibt die Antwort zurück oder None. None heisst «keine Antwort», nicht «keine Daten».
+
+    01.12.2026: Der Body geht über stdin an curl (--data-binary @-), NICHT über eine feste Datei /tmp/_uwg.json. Zwei gleichzeitige Instanzen
+    (Voll-Lauf + ein Probelauf) überschrieben sich gegenseitig den Body: der Voll-Lauf bekam die Antwort auf die Anfrage des anderen, folgte
+    dessen Cursor und beendete seinen Scan nach 33 von ≈ 574 Seiten — der Stempel «fertig» wurde trotzdem gesetzt (GEMESSEN 01.12. 19:53 UTC)."""
+    body = json.dumps({"query": query, "variables": variables or {}})
     for versuch in range(6):
         r = subprocess.run(["curl", "-s", "--max-time", "60", SHOP,
                             "-H", "X-Shopify-Access-Token: " + TOK,
                             "-H", "Content-Type: application/json",
-                            "--data-binary", "@/tmp/_uwg.json"],
-                           capture_output=True, text=True)
+                            "--data-binary", "@-"],
+                           input=body, capture_output=True, text=True, encoding="utf-8")
         try:
             d = json.loads(r.stdout)
             if d.get("data") is not None:
@@ -236,6 +239,19 @@ def regel_stempel():
         except OSError:
             h.update(b"-")
     return h.hexdigest()[:16]
+
+
+def voll_sperre(pfad=None):
+    """Nur EIN Voll-Lauf zugleich: Zwischenstand und Stempel gehören einem Lauf. Gibt das Sperr-Objekt zurück (offen halten, der Kernel gibt es beim
+    Prozessende frei, auch bei SIGKILL) oder beendet mit Exit 75 — ausdrücklich NICHT 0, sonst setzte der Aufseher-Block den Stempel."""
+    import fcntl
+    f = open(pfad or os.environ.get("UW_LOCK", "/tmp/waffen_voll.lock"), "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("⚠️ Ein anderer Voll-Lauf des Waffen-Wächters läuft schon — dieser Start macht nichts (Exit 75).", flush=True)
+        sys.exit(75)
+    return f
 
 
 def ckpt_laden(seit, pfad=None, stempel=None, jetzt=None):
@@ -464,6 +480,14 @@ def ckpt_selbsttest():
         ok = ok and ckpt_laden("2020-01-01", pfad, "abc") is None                                      # unlesbar → von vorn
         ckpt_loeschen(pfad)
         ok = ok and not os.path.exists(pfad) and ist_voll("2020-01-01") and not ist_voll("2026-11-28")
+        lock = os.path.join(d, "voll.lock")
+        erste = voll_sperre(lock)                       # nimmt die Sperre …
+        try:
+            voll_sperre(lock)                           # … die zweite Instanz muss mit Exit 75 abgewiesen werden
+            ok = False
+        except SystemExit as e:
+            ok = ok and e.code == 75
+        erste.close()
         return ok
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -607,6 +631,7 @@ def main():
         sys.exit(0 if selbsttest() else 1)
     if not TOK:
         sys.exit("ABBRUCH: /tmp/cj_shop_token.txt fehlt")
+    sperre = voll_sperre() if ist_voll(os.environ.get("SEIT", "2026-08-11")) else None  # noqa: F841 — offen halten bis zum Ende
     gefunden, zubehoer, pruefen = kandidaten()
     heikel_lauf(gefunden)
     zubehoer_lauf(zubehoer, gefunden, pruefen)
