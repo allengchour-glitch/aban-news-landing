@@ -504,6 +504,34 @@
     "btc": 59959.484375,
     "eth": 1654.6524658203125
    }
+  },
+  {
+   "stand": "2026-11-30",
+   "zeit": "2026-12-01T22:42:47+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 762,
+   "kosten_usd": 0.022287,
+   "stufe": "opus",
+   "eskaliert": {
+    "von": "claude-haiku-5-5",
+    "grund": "Haiku nur 0.55 sicher bei Bitcoin"
+   },
+   "btc": {
+    "position": -0.05,
+    "begruendung": "Klarer Abwärtstrend: -23 % in 30 Tagen, 18 % unter dem 50- und 150-Tage-Schnitt, 17 % unter dem 200-Tage-Schnitt. Seit rund 10 Tagen seitwärts zwischen 58'800 und 61'200, ohne Erholungsimpuls. Angst&Gier bei 19 und MVRV bei 1,13 sprechen gegen einen größeren Short, weil eine Gegenbewegung möglich ist. Ich halte den kleinen Short, so fällt keine Gebühr an. Das Funding ist positiv (ca. 0,014 %/Tag) und fließt dem Short zu.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.0,
+    "begruendung": "Schwächer als BTC: -26 % in 30 Tagen, 24 % unter dem 150-Tage-Schnitt, 50 % unter dem Jahreshoch. Ein MVRV von 0,84 zeigt eine tiefe Unterbewertung und erhöht das Risiko einer scharfen Short-Eindeckung. Die Volatilität ist mit 65 % hoch. Die Konsolidierung bei 1'650–1'720 liefert kein klares Signal, also bleibe ich flach. Das spart Gebühren.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Der Trend zeigt nach unten, aber Stimmung und Bewertung sind im Extrembereich, und der Kurs konsolidiert. Ich ändere nichts: BTC bleibt minimal short, ETH flach. Ich steige erst ein, wenn der Kurs die Range verlässt: BTC unter 58'800 bzw. ETH unter 1'619 für einen größeren Short, ein deutlicher Anstieg über 62'000 bzw. 1'750 für Flat oder Long.",
+   "kurse": {
+    "btc": 59535.66015625,
+    "eth": 1663.0745849609375
+   }
   }
  ]
 }
