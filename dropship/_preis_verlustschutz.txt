@@ -383475,3 +383475,6 @@
 67844313055623	heben	26.90	33.90	27.12	2026-12-01	3d-puzzle-bausteine-fur-kinder-603904
 67844313088391	heben	26.90	34.90	27.61	2026-12-01	3d-puzzle-bausteine-fur-kinder-603904
 67844313121159	heben	26.90	35.90	28.16	2026-12-01	3d-puzzle-bausteine-fur-kinder-603904
+67948080824711	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
+67948080923015	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
+67948081021319	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800

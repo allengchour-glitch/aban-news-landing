@@ -1,12 +1,10 @@
 {
- "stand": "2026-12-01T22:53Z",
- "gescannt": 11,
- "ohne_kategorie_vorher": 11,
- "gesetzt": 10,
- "ohne_kategorie_nachher": 1,
+ "stand": "2026-12-01T23:42Z",
+ "gescannt": 0,
+ "ohne_kategorie_vorher": 0,
+ "gesetzt": 0,
+ "ohne_kategorie_nachher": 0,
  "fehler": 0,
- "unbekannte_typen": {
-  "Büro & Home Office": 1
- },
+ "unbekannte_typen": {},
  "scharf": true
 }
