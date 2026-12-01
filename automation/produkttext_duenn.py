@@ -670,7 +670,10 @@ def pruefen(absaetze, quellen, rauch, einzeln=False, optionen=None, rows=None, m
     for q in quellen:                                   # Negativquelle: Wörter des alten, falschen Titels
         if q.startswith("NICHT verwenden"):
             w = q.split(":", 1)[1].strip()
-            if re.search(r"\b" + re.escape(w[:-1] if len(w) > 5 else w), t, re.I):   # ganzes Wort minus Endung («Schut» traf «Schutzhülle», 05.10.)
+            # 01.12.2026: kurze Wörter (≤ 5 Zeichen) brauchen auch RECHTS die Wortgrenze (mit deutscher Endung), sonst traf «Mini» das Wort «minimalistisch»
+            # (Kleid «Langes Off-Shoulder-Kleid», alter Titel «Mini Chiffon …») und hielt die Schreib-Pipeline mit an.
+            muster = (r"\b" + re.escape(w) + r"(?:s|e|en|er|em|es)?\b") if len(w) <= 5 else (r"\b" + re.escape(w[:-1]))
+            if re.search(muster, t, re.I):   # ganzes Wort minus Endung («Schut» traf «Schutzhülle», 05.10.)
                 fehler.append(f"Wort des alten (falschen) Titels im Text: {w}")
     # 05.10. MATERIAL-Widerspruch Fliesstext ↔ Faktenblock
     blk = [v for k, v in (rows or []) if k == "Material"]
@@ -1004,6 +1007,8 @@ def selbsttest():
         ("Zielgruppe", ["Das Modell richtet sich an Erwachsene von 18 bis 59 Jahren."], ["Titel: Schuh"], True, set(), [], "Schuh", "Zielgruppe"),
         ("Man kann", ["Man kann das Set zu Kleidern tragen."], ["Titel: Set"], True, set(), [], "Set", "unpersönliche"),
         ("Negativquelle", ["Eine Spange zeigt eine Tierfigur im Frosch-Design."], ["Titel: Haarspangen-Set mit Schleife", "NICHT verwenden (alter Titel war falsch): Frosch"], True, set(), [], "Haarspangen-Set mit Schleife", "alten (falschen) Titels"),
+        ("Negativquelle kurz: «minimalistisch» ist nicht «Mini»", ["Der Stil ist französisch, minimalistisch und von Vintage inspiriert."], ["Titel: Langes Off-Shoulder-Kleid", "NICHT verwenden (alter Titel war falsch): Mini"], True, set(), [], "Langes Off-Shoulder-Kleid", None),
+        ("Negativquelle kurz: «Mini» selbst bleibt verboten", ["Das Mini sitzt eng am Körper."], ["Titel: Langes Off-Shoulder-Kleid", "NICHT verwenden (alter Titel war falsch): Mini"], True, set(), [], "Langes Off-Shoulder-Kleid", "alten (falschen) Titels"),
         ("Titanlegierung ok", ["Das Inlay ist aus Titanlegierung."], ["Titel: Spange", "CJ-Beschreibung: Inlay material: Titanium alloy"], True, set(), [], "Spange", None),
         # 05.10. Prüferbefunde Stückzahl/Set
         ("Set bei Accessories*1", ["Das Set enthält vier goldfarbene Haarspangen."], ["Titel: Haarspangen-Set goldfarben", "CJ-Produktname (englisch): Starfish And Shell Hair Clip", "Lieferumfang (CJ): Accessories*1", "Anzahl Teile im Bild: 4"], True, set(), [], "Haarspangen-Set goldfarben", "ohne Beleg"),
