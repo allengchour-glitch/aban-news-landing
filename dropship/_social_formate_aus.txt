@@ -1,0 +1,9 @@
+# SOCIAL-FORMATE, DIE AUS SIND (Betreiber 01.12.2026: «keine Bild-Beiträge und keine Bild-Storys mehr, nur Videos … auch gute Karussells sind in
+# Ordnung, oder Karussell mit verschiedenen Produkten»). Ein Format pro Zeile; gilt für ALLE Poster (Autopilot, Vorlauf-Planer, Einzelaufrufe, Workflows).
+# seit 2026-12-01T16:35:00Z
+#   bild       = Einzelbild-Beitrag (automation/social-autopost-meta.mjs: Instagram, Facebook, Threads-Zwilling)
+#   story_bild = Bild-Story (automation/story-autopost-meta.mjs: Instagram + Facebook). Video-Stories wären erlaubt.
+# BLEIBEN AN: Reels/Videos (TikTok, YouTube Shorts, IG/FB-Reels), Karussells (ig_karussell_post.mjs, TikTok-Karussell, FB-Album), Pinterest-Pins.
+# Wieder anschalten NUR auf Anweisung des Betreibers (Zeile streichen). Wächter: automation/social_format_wache.py (Aufseher-Zeile «SOCIAL-FORMAT:»).
+bild
+story_bild
