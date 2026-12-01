@@ -75,8 +75,9 @@ export async function llmComplete(env, opts) {
       });
       if (!resp.ok) { const e = new Error("upstream"); e.status = resp.status; throw e; }
       const data = await resp.json();
-      const text = (data && data.content && data.content[0] && data.content[0].text || "").trim();
-      return { text, model };
+      // Neuere Modelle können vor dem Text andere Blöcke liefern (z. B. Denken): alle Textblöcke zusammensetzen.
+      const text = ((data && Array.isArray(data.content) ? data.content : []).filter((b) => b && b.type === "text").map((b) => b.text || "").join("")).trim();
+      return { text, model, provider, stop: data && data.stop_reason };
     }
 
     // OpenAI-kompatibler Anbieter.
@@ -94,6 +95,6 @@ export async function llmComplete(env, opts) {
     if (!resp.ok) { const e = new Error("upstream"); e.status = resp.status; throw e; }
     const data = await resp.json();
     const text = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
-    return { text, model };
+    return { text, model, provider, stop: data && data.choices && data.choices[0] && data.choices[0].finish_reason };
   } finally { clearTimeout(t); }
 }

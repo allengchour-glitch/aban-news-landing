@@ -147,7 +147,9 @@ export async function aufgabeAusfuehren(env, aufgabe, text, profil, { llm = llmC
   const a = AUFGABEN[aufgabe]; if (!a) throw Object.assign(new Error("aufgabe"), { code: "aufgabe" });
   const prompt = `${a.anweisung}\n\n<<<KUNDENTEXT\n${String(text).slice(0, 4000)}\nKUNDENTEXT>>>`;
   const r = await llm(env, { system: systemPrompt(profil), prompt, maxTokens: 1200, timeoutMs: 25000, anthropicModel: env.HELFER_MODEL || "claude-sonnet-5-5" });
-  return (r && r.text || "").trim();
+  const t = (r && r.text || "").trim();
+  if (!t) throw Object.assign(new Error("leer"), { code: `leer ${r && r.provider || ""} ${r && r.model || ""}`.trim(), status: r && r.stop });
+  return t;
 }
 export { llmAvailable };
 // Kurzer Fehlergrund für die Antwort (nie Schlüssel oder Texte): Code und HTTP-Status des Anbieters.
