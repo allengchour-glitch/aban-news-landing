@@ -287,7 +287,7 @@
   "zugestellt": true
  },
  "EQKPT8613348575YQ": {
-  "bearbeitet_bis": "2026-12-04",
+  "bearbeitet_bis": null,
   "bestellt": "2026-11-11T10:20:22Z",
   "bestellung": "#1040",
   "erstattet": false,
@@ -301,7 +301,8 @@
   "roh_gesichert": true,
   "stationen": 16,
   "status": "Arrived Courier Facility",
-  "versandt": "2026-11-13T21:59:10Z"
+  "versandt": "2026-11-13T21:59:10Z",
+  "zugestellt": true
  },
  "EQKPT8613349505YQ": {
   "bearbeitet_bis": null,

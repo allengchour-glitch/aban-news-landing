@@ -383288,3 +383288,6 @@
 67866170491271	heben	24.90	33.90	27.22	2026-12-01	anti-rutsch-keramiknapf-fur-hunde-katzen-221312
 67866171703687	heben	27.90	33.90	26.75	2026-12-01	geometrisches-jacquard-flanell-sofakissen-693312
 67866171736455	heben	25.90	36.90	28.98	2026-12-01	geometrisches-jacquard-flanell-sofakissen-693312
+68122723189127	heben	26.90	33.90	27.10	2026-12-01	wandmontiertes-abtropfgestell-aus-edelstahl-851456
+68122723320199	heben	26.90	28.90	22.63	2026-12-01	wandmontiertes-abtropfgestell-aus-edelstahl-851456
+68122723352967	heben	27.90	33.90	27.17	2026-12-01	wandmontiertes-abtropfgestell-aus-edelstahl-851456
