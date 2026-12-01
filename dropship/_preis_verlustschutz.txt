@@ -383410,3 +383410,5 @@
 67790126121351	heben	25.90	26.90	21.48	2026-12-01	tischdecke-mit-quasten-im-landhausstil-1c7710
 67790126154119	heben	27.90	41.90	33.55	2026-12-01	tischdecke-mit-quasten-im-landhausstil-1c7710
 67790126219655	heben	24.90	26.90	21.15	2026-12-01	tischdecke-mit-quasten-im-landhausstil-1c7710
+67844556030343	heben	26.90	32.90	26.04	2026-12-01	doppelter-futternapf-aus-edelstahl-mit-bambusr-0f4d3f
+67844556128647	heben	27.90	34.90	27.48	2026-12-01	doppelter-futternapf-aus-edelstahl-mit-bambusr-0f4d3f

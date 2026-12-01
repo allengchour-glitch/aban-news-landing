@@ -137,6 +137,14 @@ TITELREGELN = [   # Reihenfolge = Vorrang; Wortfallen (Lehre 9b): Handschuh ≠ 
     (r"plüsch|kuscheltier|stofftier", "tg-5-8-11"),
     (r"aufbewahrung|organizer|(?<!blind )(?<!blind-)(?<!blind)\bboxen?\b|(?<!blind )(?<!blind-)(?<!blind)box\b|kästchen|(?<!bau)(?<!werkzeug)kasten\b|bügel\b|\bkorb|körbe|schublade|behälter|kiste|\bdosen?\b|staufach|\btray\b|beutel", "hg-10-16"),
     (r"(?<![a-zäöü])(?:armband|damen|herren|quarz|smart|taschen|kinder)?uhr\b|armbanduhr", "aa-6-11"),
+    # 01.12.2026: Wecker (hg-3-17-1 Alarm Clocks, per taxonomy.categories(search:) gemessen) — «Naturklang-Wecker mit Farbwechsel» stand ohne
+    # Kategorie, weil `BUERO_VORRANG` Uhren/Wecker bewusst den allgemeinen Regeln überlässt und die keine Wecker-Regel hatten. Steht NACH der
+    # Uhr-Regel: «Armbanduhr mit Wecker-Funktion» bleibt eine Uhr. Nur das Hauptwort (kein «Weckerhalter», «Weckfunktion»).
+    # Probe am Korpus (57'435 Titel): «Ladestation/Nachtlicht/Lautsprecher MIT Wecker» sind Zusatzfunktion, nicht Wecker → Wecker nur als Hauptwort (_KOPF)
+    # und ohne Gerätewörter, die schon das Hauptgerät nennen; «Herren-/Damen-…-Wecker» sind Armbanduhren.
+    (r"^(?!.*(?:\w*uhr\b|\w*uhren\b|armband|smart-?watch|\bwatch\b|tracker|fitness|schl[üu]ssel|anh[äa]nger|aufkleber|sticker|"
+     r"ladestation|ladeger[äa]t|lautsprecher|speaker|nachtlicht|leuchte|lampe|luftbefeuchter|diffuser|projektor|herren|damen|m[äa]nner|frauen))"
+     r"(?:(?!(?<!-)\b(?:mit|und|inkl\w*|samt|plus|im|in)\b(?!-)|\s[&+]).)*?\w*wecker\b", "hg-3-17-1"),   # Kopf-Teil = _KOPF (dort erst später definiert)
     (r"perücke", "aa-2-14-12"),
     (r"kostüm|verkleidung", "aa-3-3"),
     (r"(?<!hand)(schuh|sandale|stiefel|sneaker|slipper|pantoffel)", "aa-8"),
@@ -306,7 +314,9 @@ KINDERREGELN = [
     (r"swaddle|pucktuch|\w*decke\b", "bt-12"),
     # 04.10.: Pflege-/Geschenk-/Spielset ist kein Outfit («Tragbares Baby Beauty- und Pflegeset» wäre aa-1-25-5 geworden).
     (r"(?<!pflege)(?<!geschenk)(?<!spiel)(?<!bastel)(?<!bau)\bset\b|\w+(?<!pflege)(?<!geschenk)(?<!spiel)(?<!bastel)(?<!bau)-?set\b|outfit\w*|zweiteiler|dreiteiler|\w*teilig|\bsets\b", "aa-1-25-5"),
-    (r"strampler|strampel\w*|romper|\w*body\b|onesie|overall|jumpsuit|latzhose", "aa-1-25-10"),
+    # 01.12.2026: «Bodysuit» (endet auf «suit», nicht «body») und «Kinderbodycon» (CJ-Übersetzung für den Einteiler, nicht das enge Kleid)
+    # blieben ohne Treffer — 2 von 19 Baby-Neuimporten standen offen. «Bodycon-Kleid» bleibt ein Kleid (Lookahead auf «kleid»).
+    (r"strampler|strampel\w*|romper|\w*body\b|bodysuits?\b|\w*bodycon\b(?!.*kleid)|onesie|overall|jumpsuit|latzhose", "aa-1-25-10"),
     (r"(top|shirt|oberteil|pullover|sweatshirt|polo|weste)\b.*\b(und|mit|&)\b.*(rock|hose\w*|shorts)\b", "aa-1-25-5"),
     (r"kleid\w*", "aa-1-25-3"),
     # 12.10.2026: «Poncho» ist Oberbekleidung wie Jacke/Mantel (aa-1-25-4). Ohne die Regel blieb «Cartoon Poncho für Kinder» ohne Ziel.
@@ -651,6 +661,31 @@ BUEROREGELN = [
      + _KOPF + r"\bgummib[äa]nd(?:er)?\b", "os-4-10"),
     (r"^(?!.*(?:k[üu]chen|k[öo]rper|body|schmuck|baby|fett))(?=.*(?:elektronisch|digital))" + _KOPF + r"(?:h[äa]nge|kran|gep[äa]ck)-?waage\w*", "ha-15-36-18-1"),
     (r"^(?!.*(?:k[üu]chen|k[öo]rper|body|schmuck|baby|fett))" + _KOPF + r"(?:h[äa]nge|kran|gep[äa]ck)-?waage\w*", "ha-15-36-18"),
+    # 01.12.2026 («mach alles sauber», Sitzung als KI-Ersatz, Gemini/Groq leer): 10 der 11 offenen «Büro & Home Office»-Neuimporte vom Abend,
+    # IDs am 01.12. per taxonomy.categories(search:) gemessen und beim Start per nodes(ids:) verifiziert. Jede Regel nur als Hauptwort und mit
+    # Wortfallen (Lehre 9b): Zeichenbrett ist ohne «elektronisch/digital» ein Malbrett, Teleskop-Stange keine Optik, Mülleimer-Beutel kein Eimer.
+    # Grafiktablett (LCD-Schreibtafeln für Kinder bleiben Spielzeug und stehen NICHT hier).
+    (r"^(?!.*(?:lcd|kinder|magnet|baby|spielzeug|malbrett|tafel))(?=.*(?:elektronisch|digital|usb|huion|wacom|druckstufen|\blpi\b))" + _KOPF +
+     r"(?:zeichen-?(?:brett|platte|tablett)|grafik-?(?:tablett|platte)|digitalisier\w*-?tablett)\w*", "el-7-9-12-7"),
+    (r"^(?!.*(?:ständer|stativ|st[äa]nder|halterung))" + _KOPF + r"(?:projektions|beamer|projektor|heimkino|leinwand)-?(?:bildschirm|leinwand|tuch|wand)\w*", "el-17-5-3-3"),
+    # Agenda = Terminplaner (Planer-Regel kennt das Wort nicht); nur als Hauptwort, kein Bastel-/Mode-/Taschenwort
+    (_KEIN_MODE + _KEIN_BASTEL + _KEINE_PAPIERTASCHE + r"^" + _KOPF + r"agenda\b", "os-3-5-3"),
+    # Dokumentenscanner (Stift-/3D-/Strichcode-/Diagnose-Scanner sind andere Ware; Übersetzer-/Scan-Stifte fängt die Regel weiter oben)
+    (r"^(?!.*(?:3d|stift|barcode|strichcode|qr-?code|obd|diagnos|kfz|\bauto\b|metall|fingerabdruck|rfid|nfc|[üu]bersetz|handy|app\b))" + _KOPF +
+     r"(?:dokumenten|foto|buch|einzug|flachbett)-?scanner\w*", "el-13-6"),
+    # Astronomie: Okular/Objektiv/Linse/Adapter fürs Teleskop = Zubehör (nur als Hauptwort: «Teleskop mit Telefonadapter» ist ein Teleskop; Wortfalle
+    # `okular` steckt in «Monokular»/«Binokular»), das Fernrohr selbst = Telescopes (Puzzle/Bausatz/Modell sind Spielzeug, Stangen/Stative keine Optik)
+    (r"^(?!.*(?:stange|st[äa]nder|selfie|angel|handy|smartphone|mobilteil|kamera|puzzle|bausatz|modell))" + _KOPF +
+     r"(?:(?:teleskop|fernrohr)-?(?:objektiv|okular|linse|adapter|filter|zubeh[öo]r)\w*|(?<![a-zäöü])(?:okular|objektiv|linse|adapter|filter)\w* f[üu]r (?:das |ein |den |dein |deine )?(?:astronomische\w* )?(?:teleskop|fernrohr)\w*)", "co-1-5-5"),
+    (r"^(?!.*(?:stange|st[äa]nder|selfie|angel|handy|smartphone|mobilteil|kamera|puzzle|bausatz|modell|holz|3d|spielzeug|bastel|diy))"
+     r"(?=.*(?:astronom|fernrohr|stern|mond|refraktor|reflektor))" + _KOPF + r"(?:teleskop|fernrohr)\w*", "co-3-4-2"),
+    # Kartenmisch-/Austeilgerät = Kartenspiel-Zubehör (tg-2-6); «Kartenhülle»/«Kartenetui» fängt die Geldbörsen-/Sleeve-Regel
+    (r"kartendealing\w*|karten-?(?:dealer|mischer|misch(?:ger[äa]t|maschine)|austeil\w*|ausgabe-?ger[äa]t)|(?:automatische[rsn]?|elektrische[rsn]?)\s+kartenmisch\w*|card[- ]?(?:dealer|shuffler)", "tg-2-6"),
+    # Mülleimer/Papierkorb nur als Eimer (nicht Beutel/Sack/Einsatz/Deckel/Windeleimer/Aufkleber)
+    (r"^(?!.*(?:beutel|s[äa]ck|einsatz|deckel\b.*ersatz|windel|aufkleber|sticker|halter|klammer|clip|auto\b|fahrzeug|kfz|pkw|hund|katze|haustier|\bkot\b))" + _KOPF +
+     r"(?:\w*m[üu]lleimer|\w*abfalleimer|papierkorb|abfallbeh[äa]lter|\w*m[üu]llbeh[äa]lter)\b", "hg-10-18-4-1"),
+    # Räuchergefäss/-halter (Backflow); die Räucherware selbst (Stäbchen, Kegel, Weihrauch) hat ein anderes Blatt und bleibt hier still
+    (r"^(?!.*(?:stäbchen-?set|duftöl|[äa]therisch))(?:.*(?:r[äa]ucher|weihrauch|incense|backflow)\w*-?(?:gef[äa]ss|ofen|halter|schale|teller|brenner|burner|holder)\w*|.*back-?flow)", "hg-3-39-4"),
 ]
 _BR = [(_re.compile(m, _re.I), z) for m, z in BUEROREGELN]
 
@@ -929,6 +964,43 @@ KANARIEN = [
     ("Trend-Gadget", "Kreatives Sturmfeuerzeug mit Doppelflamme", "hg-19"),
     ("Trend-Gadget", "Press Lock Schnürsenkel", "aa-8"),
     ("Baby & Kinder", "Pyjama-Set für Mädchen", "aa-1-25-6"),
+    # 01.12.2026: die zwei offenen Baby-Neuimporte + Wortfalle (Lehre 9b): «Bodycon-Kleid» ist ein Kleid, «Bodysuit-Set» ein Outfit
+    ("Baby & Kinder", "Baumwoll-Bodysuit mit Bindebändern", "aa-1-25-10"),
+    ("Baby & Kinder", "Elefant-Druck-Kinderbodycon", "aa-1-25-10"),
+    ("Baby & Kinder", "Bodycon-Kleid für Mädchen", "aa-1-25-3"),
+    ("Baby & Kinder", "Bodysuit-Set aus Baumwolle", "aa-1-25-5"),
+    # 01.12.2026 Büro-Ergänzungen (10 Neuimporte vom Abend) + Wortfallen (Lehre 9b) als Gegenproben in BEIDE Richtungen
+    ("Büro & Home Office", "Elektronisches Zeichenbrett S640", "el-7-9-12-7"),
+    ("Büro & Home Office", "Elektronische Zeichenplatte HUION 420", "el-7-9-12-7"),
+    ("Büro & Home Office", "Zeichenbrett aus Holz für Kinder", None),             # ohne «elektronisch/digital» ein Malbrett, kein Grafiktablett
+    ("Büro & Home Office", "Klappbares Projektionsbildschirm 16:9 HD", "el-17-5-3-3"),
+    ("Büro & Home Office", "Projektions-Ständer", None),                           # Ständer ist kein Bildschirm
+    ("Büro & Home Office", "Agenda Buch mit englischem Inhalt", "os-3-5-3"),
+    ("Büro & Home Office", "Kompakter Dokumentenscanner mit 900 DPI", "el-13-6"),
+    ("Büro & Home Office", "Barcode Scanner USB", "el"),                           # kein Dokumentenscanner
+    ("Büro & Home Office", "Astronomisches Teleskop-Objektiv 58°", "co-1-5-5"),
+    ("Büro & Home Office", "Astronomisches Teleskop mit Telefonadapter", "co-3-4-2"),   # Teleskop MIT Adapter bleibt das Teleskop
+    ("Büro & Home Office", "Portables Monokular 1000x20", None),                   # Wortfalle: `okular` steckt in «Monokular»
+    ("Büro & Home Office", "Teleskop-Selfie-Stange", "el"),
+    ("Büro & Home Office", "Holz-Puzzle Teleskop Astronomie", "tg-4"),
+    ("Büro & Home Office", "Automatisches Kartendealingsystem – 3. Generation", "tg-2-6"),
+    ("Büro & Home Office", "Sensor-Mülleimer mit automatischem Deckel", "hg-10-18-4-1"),
+    ("Büro & Home Office", "Mülleimerbeutel 100 Stück", "hg-10-16"),               # Beutel ist kein Eimer
+    ("Büro & Home Office", "Auto Mülleimer Organizer", "hg-10-16"),
+    ("Büro & Home Office", "Keramischer Räuchergefäss mit Flow-Design", "hg-3-39-4"),
+    ("Büro & Home Office", "Räucherstäbchen Sandelholz 100 Stück", None),          # die Räucherware ist kein Halter
+    ("Büro & Home Office", "Naturklang-Wecker mit Farbwechsel", "hg-3-17-1"),
+    ("Trend-Gadget", "Kabellose Ladestation mit Wecker", "el"),                    # Wecker nur als Hauptwort (Probe am Korpus: Zusatzfunktion ≠ Wecker)
+    ("Trend-Gadget", "Armbanduhr mit Wecker-Funktion", "aa-6-11"),
+    ("Trend-Gadget", "Digitaler Reisewecker", "hg-3-17-1"),
+    # Nachgezogen nach der Mutationsprobe (vier Schutzbedingungen blieben grün): je ein Fall, in dem GENAU diese Bedingung entscheidet
+    ("Trend-Gadget", "Bluetooth-Kopfhörer mit Wecker", "el"),                      # nur der Kopf-Teil (_KOPF) hält «mit Wecker» draussen
+    ("Trend-Gadget", "Mini-Kamera mit Wecker", "el"),
+    ("Trend-Gadget", "Intelligentes Wecker-Armband mit Vibrationsalarm", "aa-6"),   # nur die Armband-Sperre: «Wecker-» steht im Kopf-Teil
+    ("Büro & Home Office", "Mülleimer-Beutel 100 Stück", "hg-10-16"),              # nur die Beutel-Sperre; «Mülleimer» + Bindestrich endet auf \b
+    ("Büro & Home Office", "Zeichenbrett A4 aus Holz", None),                      # nur der Lookahead «elektronisch/digital/usb…» (kein Kinder-/Holz-Wort in der Sperre)
+    ("Büro & Home Office", "Binokular für Teleskop", None),                        # nur die Wortgrenze vor «okular» (steckt in Mon-/Binokular)
+    ("Büro & Home Office", "Okular für Teleskop 25mm", "co-1-5-5"),
     # 14.10.2026 Büro-Regeln (BUEROREGELN): die 18 offenen Fälle vom 13./14.10. + Wortfallen (Lehre 9b) als Nicht-Treffer.
     ("Büro & Home Office", "Tastatur & Maus Set mit Stummschaltung", "el-7-9-12-15"),
     ("Büro & Home Office", "98-Tasten-Bluetooth-Tastatur (Wireless)", "el-7-9-12-8"),
