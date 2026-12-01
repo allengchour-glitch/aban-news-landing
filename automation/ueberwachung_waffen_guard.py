@@ -241,6 +241,23 @@ def regel_stempel():
     return h.hexdigest()[:16]
 
 
+def scan_plausibel(gesehen, erwartet, schwelle=0.95):
+    """Hat der Scan wirklich den Bestand gelesen? erwartet = aktive Produkte laut productsCount (EXACT); None = nicht prüfbar → gilt als ok
+    (die Warnung steht im Log). GEMESSEN 01.12.2026: ein überlagerter Request-Body beendete den Voll-Lauf nach 3'300 von 57'397 Produkten —
+    «FERTIG» und Stempel kamen trotzdem. Ein Scan, der weniger als `schwelle` des Bestands sah, ist KEIN Lauf."""
+    return erwartet is None or erwartet <= 0 or gesehen >= schwelle * erwartet
+
+
+def aktiv_anzahl(seit):
+    """Erwartete Menge: aktive Produkte seit SEIT (productsCount, EXACT bis 200'000) oder None."""
+    d = gql('{productsCount(query:"status:active created_at:>%s", limit:200000){count precision}}' % seit)
+    try:
+        c = d["data"]["productsCount"]
+        return int(c["count"]) if c.get("precision") == "EXACT" else None
+    except Exception:
+        return None
+
+
 def voll_sperre(pfad=None):
     """Nur EIN Voll-Lauf zugleich: Zwischenstand und Stempel gehören einem Lauf. Gibt das Sperr-Objekt zurück (offen halten, der Kernel gibt es beim
     Prozessende frei, auch bei SIGKILL) oder beendet mit Exit 75 — ausdrücklich NICHT 0, sonst setzte der Aufseher-Block den Stempel."""
@@ -255,7 +272,7 @@ def voll_sperre(pfad=None):
 
 
 def ckpt_laden(seit, pfad=None, stempel=None, jetzt=None):
-    """→ (letzte_id, seiten, gefunden, zubehoer, pruefen, fertig) oder None (kein/zu alter/fremder Zwischenstand)."""
+    """→ (letzte_id, seiten, gefunden, zubehoer, pruefen, fertig, gesehen) oder None (kein/zu alter/fremder Zwischenstand)."""
     pfad = pfad or CKPT
     try:
         if (jetzt or time.time()) - os.path.getmtime(pfad) > CKPT_MAX_ALTER:
@@ -267,17 +284,18 @@ def ckpt_laden(seit, pfad=None, stempel=None, jetzt=None):
         def tup(d):
             return {str(k): tuple(v) for k, v in (d or {}).items()}
         return (int(c["letzte_id"]), int(c["seiten"]), tup(c.get("gefunden")), tup(c.get("zubehoer")),
-                tup(c.get("pruefen")), bool(c.get("fertig")))
+                tup(c.get("pruefen")), bool(c.get("fertig")), int(c.get("gesehen", 0)))
     except Exception:
         return None
 
 
-def ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=False, pfad=None, stempel=None):
+def ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=False, pfad=None, stempel=None, gesehen=0):
     pfad = pfad or CKPT
     tmp = pfad + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"v": 1, "seit": seit, "regeln": stempel or regel_stempel(), "letzte_id": letzte_id, "seiten": seiten,
-                   "fertig": fertig, "gefunden": gefunden, "zubehoer": zubehoer, "pruefen": pruefen}, f, ensure_ascii=False)
+                   "gesehen": gesehen, "fertig": fertig, "gefunden": gefunden, "zubehoer": zubehoer, "pruefen": pruefen},
+                  f, ensure_ascii=False)
     os.replace(tmp, pfad)
 
 
@@ -320,12 +338,12 @@ def kandidaten():
     # Alles, was seit dem Export dazugekommen ist — der Importer legt täglich Neues an.
     seit = os.environ.get("SEIT", "2026-08-11")
     voll = ist_voll(seit)
-    letzte_id, seiten, fertig = 0, 0, False
+    letzte_id, seiten, fertig, gesehen = 0, 0, False, 0
     stempel = regel_stempel() if voll else None   # EINMAL je Start: die Regeln im Speicher sind die, die diesen Zwischenstand prägen
     if voll:   # 01.12.2026: Zwischenstand des Wochen-Voll-Laufs (siehe oben)
         z = ckpt_laden(seit, stempel=stempel)
         if z:
-            letzte_id, seiten, g0, z0, p0, fertig = z
+            letzte_id, seiten, g0, z0, p0, fertig, gesehen = z
             gefunden.update(g0)
             zubehoer.update(z0)
             pruefen.update(p0)
@@ -352,11 +370,21 @@ def kandidaten():
             bild = (((n.get("featuredMedia") or {}).get("preview") or {}).get("image") or {}).get("url") or ""
             zub(pid, n["title"], n.get("productType"), n.get("tags"), n.get("descriptionHtml"), n.get("createdAt") or "", bild)
         seiten += 1
+        gesehen += len(pr["nodes"])
         if pr["nodes"]:
             letzte_id = int(pr["nodes"][-1]["id"].split("/")[-1])
         ende = not pr["pageInfo"]["hasNextPage"]
+        if ende:   # 01.12.2026: Plausibilität VOR «fertig» — ein zu früh beendeter Scan (Überlagerung, API-Aussetzer) darf keinen Stempel erzeugen
+            erwartet = aktiv_anzahl(seit)
+            if not scan_plausibel(gesehen, erwartet):
+                print(f"⚠️ Scan unvollständig: {gesehen} Produkte gesehen, erwartet {erwartet} (aktiv seit {seit}) — Zwischenstand verworfen, "
+                      f"kein Stempel (Exit 3).", flush=True)
+                if voll:
+                    ckpt_loeschen()
+                sys.exit(3)
+            print(f"Scan vollständig: {gesehen} Produkte gesehen, erwartet {erwartet if erwartet is not None else 'nicht prüfbar'}.", flush=True)
         if voll:
-            ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=ende, stempel=stempel)
+            ckpt_schreiben(seit, letzte_id, seiten, gefunden, zubehoer, pruefen, fertig=ende, stempel=stempel, gesehen=gesehen)
             if seiten % 50 == 0 or ende:
                 print(f"  … Seite {seiten} · bis Produkt-ID {letzte_id} · {int(time.time() - t_start)} s in diesem Start · {bilanz()}",
                       flush=True)
@@ -465,9 +493,11 @@ def ckpt_selbsttest():
         g = {"1": ("Titel A", {"gruppe": "waffe", "grund": "x", "muster": "m"})}
         z = {"2": ("Titel B", "grund [CJ-Name]")}
         p = {"3": ("Titel C", "https://x/y.jpg", "taktisch+rucksack")}
-        ckpt_schreiben("2020-01-01", 15427242197377, 7, g, z, p, False, pfad, "abc")
+        ckpt_schreiben("2020-01-01", 15427242197377, 7, g, z, p, False, pfad, "abc", gesehen=700)
         r = ckpt_laden("2020-01-01", pfad, "abc")
-        ok = bool(r) and r[0] == 15427242197377 and r[1] == 7 and r[2] == g and r[3] == z and r[4] == p and r[5] is False
+        ok = bool(r) and r[0] == 15427242197377 and r[1] == 7 and r[2] == g and r[3] == z and r[4] == p and r[5] is False and r[6] == 700
+        ok = ok and not scan_plausibel(3300, 57397) and scan_plausibel(55000, 57397) and scan_plausibel(5, None) and not scan_plausibel(0, 100) \
+            and scan_plausibel(95, 100) and not scan_plausibel(94, 100)    # der Fall vom 01.12.: 3'300 von 57'397 darf nie «fertig» heissen
         ok = ok and isinstance(r[3]["2"], tuple) and isinstance(r[2]["1"], tuple)
         ok = ok and ckpt_laden("2020-01-01", pfad, "anders") is None                                   # Regeln geändert
         ok = ok and ckpt_laden("2026-11-28", pfad, "abc") is None                                      # anderes Fenster
