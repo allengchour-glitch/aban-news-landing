@@ -17,7 +17,7 @@ const jetzt = Math.floor(Date.now() / 1000);
 let stripe = {}; let llmCalls = []; let stripeCalls = [];
 globalThis.fetch = async (url, o = {}) => {
   url = String(url);
-  if (url.startsWith('https://api.anthropic.com/')) { const b = JSON.parse(o.body); llmCalls.push(b); return new Response(JSON.stringify({ content: [{ text: 'ENTWURF: ' + b.messages[0].content.slice(0, 20) }] }), { status: 200 }); }
+  if (url.startsWith('https://api.anthropic.com/')) { const b = JSON.parse(o.body); llmCalls.push(b); return new Response(JSON.stringify({ content: [{ type: 'thinking', thinking: 'x' }, { type: 'text', text: 'ENTWURF: ' + b.messages[0].content.slice(0, 20) }], stop_reason: 'end_turn' }), { status: 200 }); }
   if (url.startsWith('https://api.telegram.org/')) return new Response('{}');
   assert.ok(url.startsWith('https://api.stripe.com/v1/'), url); assert.equal(o.headers.Authorization, 'Bearer sk_demo');
   const p = url.slice('https://api.stripe.com/v1'.length); stripeCalls.push((o.method || 'GET') + ' ' + p);
