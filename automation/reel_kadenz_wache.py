@@ -172,6 +172,27 @@ def befunde(rows, jetzt, alle=False, termine=None, plan=None):
     return zeilen
 
 
+def nachschub_diagnose(rows, log="/tmp/reel_engine_runner.log"):
+    """01.12.2026: die ANGEBOTSSEITE der Lücke. Fünf Tage lang meldete die Wache «IG/FB 119 h, TikTok 110 h, YouTube 122 h» und riet «Poster-Log prüfen» —
+    die Ursache stand im Reel-Motor-Log: jeder Schnitt scheiterte mit «ModuleNotFoundError: No module named 'librosa'» (Paket nach dem Container-Wechsel weg),
+    also entstand kein einziges Reel und der Vorrat war leer. Zeigt jetzt: wie viele Reels bereitliegen und woran der Reel-Motor zuletzt scheiterte."""
+    ready = sum(1 for r in rows if (r.get("status") or "").strip() == "ready")
+    teile = [f"ready {ready}"]
+    try:
+        zeilen = open(log, encoding="utf-8", errors="replace").read().splitlines()[-400:]
+    except OSError:
+        zeilen = []
+    fehler = [z for z in zeilen if "schnitt Exit 1" in z]             # Exit 1 = technischer Fehler (Paket fehlt, Absturz)
+    abgelehnt = [z for z in zeilen if "schnitt Exit 3" in z]          # Exit 3 = fachliche Ablehnung (UNGEEIGNET: zu wenig sauberes Material) — normal
+    if fehler:
+        m = re.search(r"FEHLER:\s*(.+?)(?:\s*→|$)", fehler[-1])
+        ursache = (m.group(1) if m else fehler[-1]).strip()[:90]
+        teile.append(f"Reel-Motor: {len(fehler)}× Schnitt-FEHLER, zuletzt «{ursache}»")
+    if abgelehnt:
+        teile.append(f"{len(abgelehnt)}× Material ungeeignet (normal)")
+    return " · ".join(teile)
+
+
 def test():
     j = datetime.datetime(2026, 9, 28, 12, 34, tzinfo=datetime.timezone.utc)
     rows = [{"status": "posted-ig-fb", "posted_at": "2026-09-28T04:09:45Z"}, {"status": "posted-tiktok", "posted_at": "2026-09-28T05:10:20Z"},
@@ -248,6 +269,22 @@ def test():
     # Fall 14: nur ein Vorlauf-Slot als LETZTER Post bekommt die Toleranz — fehlt der nächste Slot (Plan aus), gilt die alte Schwelle 12 h
     plan14 = ({"IG/FB": [slot("2026-10-20T18:15:00Z")], "TikTok": [], "YouTube": []}, set())
     ok &= any(x.startswith("IG/FB 12.8 h") for x in befunde([], j12, False, {}, plan14))
+    # --- 01.12.2026: Angebotsseite (Fall 15–17): leerer Vorrat + gescheiterte Schnitte müssen in der Zeile STEHEN ---------------------------------------
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf:
+        tf.write("→ x [allgemein] A\n   ⛔ schnitt Exit 1: FEHLER: ModuleNotFoundError: No module named 'librosa' → nicht in die Queue\n" * 3)
+        logp = tf.name
+    d15 = nachschub_diagnose([{"status": "posted"}], logp)
+    ok &= d15.startswith("ready 0") and "3× Schnitt-FEHLER" in d15 and "No module named 'librosa'" in d15           # Fall 15: genau der Befund vom 01.12.
+    ok &= nachschub_diagnose([{"status": "ready"}, {"status": "ready"}], "/nicht/da.log") == "ready 2"                # Fall 16: kein Log → nur der Vorrat
+    ok &= nachschub_diagnose([], logp.replace(".log", ".gibtsnicht")) == "ready 0"                                      # Fall 17: leerer Vorrat, nichts gescheitert
+    with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf2:
+        tf2.write("   ⛔ schnitt Exit 3: UNGEEIGNET: nur 4.2 s sauberes Material (< 6 s)\n" * 2)
+        logq = tf2.name
+    d18 = nachschub_diagnose([], logq)
+    ok &= "FEHLER" not in d18 and "2× Material ungeeignet (normal)" in d18                                             # Fall 18: Ablehnung ist kein Fehler
+    os.unlink(logq)
+    os.unlink(logp)
     print("TEST", "BESTANDEN" if ok else "GESCHEITERT", b2, b3, b4, b5, "| plan:", b6, b6b, b7, b8, b9)
     return 0 if ok else 1
 
@@ -259,4 +296,4 @@ if __name__ == "__main__":
     ids = {m.group(1) for r in rows for m in [OHNE_URL_RE.match((r.get("post_url") or "").strip())] if m}
     b = befunde(rows, datetime.datetime.now(datetime.timezone.utc), "--alle" in sys.argv, metricool_termine(ids), plan_lesen())
     if b:
-        print("REEL-KADENZ: " + " · ".join(b) + ("" if "--alle" in sys.argv else " → Poster-Log /tmp/social_autopilot.log prüfen"))
+        print("REEL-KADENZ: " + " · ".join(b) + ("" if "--alle" in sys.argv else " → Nachschub: " + nachschub_diagnose(rows) + " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autopilot.log (Poster)"))

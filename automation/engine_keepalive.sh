@@ -123,6 +123,10 @@ if [ -x /usr/bin/ffprobe ] && [ "$(readlink /usr/local/bin/ffprobe 2>/dev/null)"
 fi
 python3 -c "import scipy" 2>/dev/null || python3 -m pip install -q scipy >/dev/null 2>&1
 python3 -c "import av" 2>/dev/null || python3 -m pip install -q av >/dev/null 2>&1
+# 01.12.2026: librosa (Beat-Raster des Reel-Schnitts, automation/reel/schnitt.py) fehlte nach dem Container-Wechsel um den 26./27.11. — seitdem entstand KEIN
+# Reel mehr («schnitt Exit 1: ModuleNotFoundError: No module named 'librosa' → nicht in die Queue», 5 Tage Stille auf TikTok/YouTube/IG-Reels, REEL-KADENZ meldete
+# es nur als «Poster-Log prüfen»). Nachinstallieren wie scipy, aber im Hintergrund und unter flock (Download ~100 MB; ein zweiter Keepalive startet kein zweites pip).
+python3 -c "import librosa" 2>/dev/null || ( flock -n /tmp/pip_librosa.lock python3 -m pip install -q librosa >/tmp/pip_librosa.log 2>&1 & ) 9>&-
 FFMPEG_BEIGABE=$(python3 -c "import imageio_ffmpeg,sys;print(imageio_ffmpeg.get_ffmpeg_exe())" 2>/dev/null)
 if [ -z "$FFMPEG_BEIGABE" ] && ! /usr/local/bin/ffmpeg -version >/dev/null 2>&1; then   # 27.11.: nicht jede Stunde pip, wenn System-ffmpeg läuft
   python3 -m pip install -q imageio-ffmpeg >/dev/null 2>&1
