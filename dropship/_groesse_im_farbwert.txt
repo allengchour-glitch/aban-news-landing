@@ -375,3 +375,7 @@
 16610812559751	repariert:70	Schulterpartie mit hoher Taille – Abendkleid
 16617719660935	repariert:4	Kapuzenjacke mit vielen Taschen
 16651515986311	repariert:22	Weisses V-Ausschnitt Split-Bell-Sleeve Kleid
+16732295922055	repariert:33	Kurzärmelloses Paillettenkleid, hoch tailliert
+16732296085895	repariert:66	Kurzes puffy Satin-Abendkleid
+16740937892231	repariert:10	Lace-Kleid mit Hohlmuster in Blau
+16740938318215	repariert:16	Langes Damenkleid aus Polyester
