@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T22:33Z",
+ "stand": "2026-12-01T22:37Z",
  "zeilen": [
   {
    "datei": "templates/cart.json",
@@ -69,7 +69,8 @@
    "rechnung": "Kalendertage 3–10",
    "kasse": "16.12.–30.12.",
    "profil": "General profile",
-   "gleich": false
+   "gleich": false,
+   "ruht": true
   },
   {
    "datei": "templates/cart.json",
@@ -79,7 +80,8 @@
    "rechnung": "Kalendertage 3–10",
    "kasse": "16.12.–30.12.",
    "profil": "General profile",
-   "gleich": false
+   "gleich": false,
+   "ruht": true
   },
   {
    "datei": "templates/product.json",
@@ -142,9 +144,5 @@
    "gleich": true
   }
  ],
- "befunde": [
-  "templates/product.json/EU-Lager: Zweig nicht gefunden",
-  "EU-Lager mit Zeichen: Korb 04.12.–11.12. · Kasse 16.12.–30.12.",
-  "EU-Lager ohne Zeichen: Korb 04.12.–11.12. · Kasse 16.12.–30.12."
- ]
+ "befunde": []
 }
