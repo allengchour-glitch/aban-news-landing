@@ -1,4 +1,4 @@
-# Titelprobe-Fein — Stand 2026-11-27 18:34 UTC
+# Titelprobe-Fein — Stand 2026-12-01 11:38 UTC
 
 Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
@@ -7,7 +7,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 
 - Velours-Kolbenrock mit V-Ausschnitt
 
-## Ohne Treffer — bleibt grob (47)
+## Ohne Treffer — bleibt grob (51)
 
 - Ear-Cuffs «Papillon» – blauer Schmetterling  [G: Earrings]
 - Damen- und Kind-Freizeitanzug mit Print  [G: Activewear]
@@ -43,6 +43,10 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Langrocke in Einfarbigem Stoff – Midi  [G: Skirts]
 - Retro-Stil Umhang Maillard  [G: Coats & Jackets]
 - Eleganter Off-Shoulder-Maxi mit offenem Rücken  [G: Dresses]
+- Wandleuchte mit LED-Beleuchtung  [G: Necklaces]
+- Personalisiertes Fotolicht mit Musik  [G: Necklaces]
+- RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
+- Eisen-Mond-Pendelleuchte  [G: Necklaces]
 - Einseitiger Rüschensprunganzug  [G: Jumpsuits & Rompers]
 - Einteiliger Rückenfreier Sommeranzug  [G: Jumpsuits & Rompers]
 - Knöchelgerissene Kurzbeine für Damen  [G: Pants]

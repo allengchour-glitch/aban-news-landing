@@ -4030,3 +4030,5 @@
 16747854528903	Farbe:2:2	2026-12-01	faltbarer-laptopstander-fur-11-17-zoll-db6346
 16747798724999	Farbe:2:2	2026-12-01	aquarellstift-set-168-teile-666368
 16747793154439	Speicher:3:3	2026-12-01	professioneller-aufzeichnungsstift-q22-da9294
+16747669586311	Typ:3:3	2026-12-01	bambus-desktop-organizer-7da8c8
+16747655168391	Farbe:3:3	2026-12-01	lcd-tablet-mit-druckempfindlichkeit-009bd2
