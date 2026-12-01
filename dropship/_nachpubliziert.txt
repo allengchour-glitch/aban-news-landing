@@ -492,3 +492,7 @@ gid://shopify/Product/16749016449415	sicherheitsstiefel-mit-verbundschutzkappe-8
 gid://shopify/Product/16750278214023	samtiger-wintermantel-fur-baby-lang-mit-reissv-357312	Samtiger Wintermantel für Baby, lang, mit Reissverschluss
 gid://shopify/Product/16750737817991	usb-tastatur-und-maus-set-082688	USB Tastatur und Maus Set
 gid://shopify/Product/16750819344775	barenkopf-print-baby-strampler-701824	Bärenkopf-Print Baby-Strampler
+gid://shopify/Product/16750828192135	obst-und-gemuseschneider-aus-kunststoff-5e7c5c	Obst- und Gemüseschneider aus Kunststoff
+gid://shopify/Product/16750866858375	kapuzen-babykombi-aus-baumwolle-3ee294	Kapuzen-Babykombi aus Baumwolle
+gid://shopify/Product/16751072412039	plusch-baby-strampler-mit-langen-armeln-cc652b	Plüsch Baby Strampler mit langen Ärmeln
+gid://shopify/Product/16751422538119	gestrickter-hasen-schlafsack-95b200	Gestrickter Hasen-Schlafsack

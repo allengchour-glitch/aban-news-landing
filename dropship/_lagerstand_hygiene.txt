@@ -1197,3 +1197,22 @@ gid://shopify/Product/15470026588545	draft-ausverkauft	Cat Minibagger
 gid://shopify/Product/15427217195393	pod-kaufbar:3	Magnet zum Selbstgestalten
 gid://shopify/Product/15448495391105	draft-ausverkauft	Sport-Yoga-Set mit Shorts und Bra
 gid://shopify/Product/15508732019073	draft-ausverkauft	Handgewobene Anti-Rutsch-Matte für Kinderzimmer
+gid://shopify/Product/15469955711361	draft-ausverkauft	Schottenrock
+gid://shopify/Product/15469957808513	draft-ausverkauft	Kostüm Tukan aus Plüsch
+gid://shopify/Product/15469974258049	draft-ausverkauft	Kostüm Pharao
+gid://shopify/Product/15470031962497	draft-ausverkauft	Plüsch Elefant 25 cm
+gid://shopify/Product/15470072889729	draft-ausverkauft	Plüsch Esel grau · Kuscheltier
+gid://shopify/Product/15469942964609	reaktiviert	Kinderkostüm Sensemann · Umhang, Maske & Gürtel (Widmann)
+gid://shopify/Product/15469946896769	reaktiviert	Kostüm Screaming Souls · Kindergrösse
+gid://shopify/Product/15469947552129	reaktiviert	Kostüm Sensemann · Kindergrösse
+gid://shopify/Product/15469948666241	reaktiviert	Kostüm Skelett · Widmann Nr. 91224
+gid://shopify/Product/15469953974657	reaktiviert	Bananenkostüm
+gid://shopify/Product/15469954498945	reaktiviert	Umhang schwarz für Kinder
+gid://shopify/Product/15469982974337	reaktiviert	Perücke Mr. President
+gid://shopify/Product/15469988970881	reaktiviert	Perücke Zauberer
+gid://shopify/Product/15469990248833	reaktiviert	Plüsch Maske Werwolf
+gid://shopify/Product/15470000439681	reaktiviert	Sträflingsfesseln für Kopf und Arme
+gid://shopify/Product/15470001062273	reaktiviert	Draculazähne mit Make-Up
+gid://shopify/Product/15470013383041	reaktiviert	Engelsflügel Glam schwarz
+gid://shopify/Product/15470074593665	reaktiviert	Deko-Set Glitzer-Kronleuchter · 17-teilig
+gid://shopify/Product/15470078689665	reaktiviert	Spinnennetz weiss

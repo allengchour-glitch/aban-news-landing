@@ -388,3 +388,4 @@
 2026-11-30	gid://shopify/Product/16747153752455	natel	Gürtel mit elastischem Handybeutel für Outdoor
 2026-11-30	gid://shopify/Product/16747865047431	natel	4-in-1-USB-Stick für iPhone und Android
 2026-11-30	gid://shopify/Product/16749038862727	natel	12-Zoll gebogener Handy-Bildschirmverstärker
+2026-12-01	gid://shopify/Product/16750986789255	natel	Reisehandtasche mit ID- und Handyfach
