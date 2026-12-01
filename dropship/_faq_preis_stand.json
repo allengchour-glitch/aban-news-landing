@@ -1,5 +1,5 @@
 {
- "zeit": "2026-11-30T07:47:33Z",
+ "zeit": "2026-12-01T17:47:09Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -50,12 +50,15 @@
     "produkte": 35,
     "aktiv": 34,
     "aktiv_onlineshop": 34,
-    "ab": "CHF 14.90",
+    "ab": "CHF 16.90",
     "bis": "CHF 140.90",
     "bis_einstieg": "CHF 140.90",
-    "median": "CHF 34.40"
+    "median": "CHF 35.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-jacken-kunstfell: ab-Preis (CHF 14.90 → CHF 16.90)",
+    "damen-jacken-kunstfell: Median (CHF 31.40 → CHF 35.90)"
+   ]
   },
   "weihnachtspyjama-familie": {
    "block": false,
@@ -66,7 +69,7 @@
    "soll": {
     "preisfrage": true,
     "ab": "CHF 14.90",
-    "bis": "CHF 75.90",
+    "bis": "CHF 100.00",
     "median": "CHF 19.40",
     "teilpreise_ungeprueft": [],
     "anteil": [],
@@ -84,15 +87,15 @@
    },
    "ist": {
     "produkte": 388,
-    "aktiv": 311,
-    "aktiv_onlineshop": 311,
+    "aktiv": 298,
+    "aktiv_onlineshop": 298,
     "ab": "CHF 14.90",
     "bis": "CHF 100.00",
     "bis_einstieg": "CHF 66.90",
     "median": "CHF 19.90"
    },
    "befunde": [
-    "weihnachten-2026: bis-Preis (CHF 75.90 → CHF 100.00)"
+    "weihnachten-2026: «über 300 Artikel» (> 300 → 298)"
    ]
   },
   "tier-pullover": {
@@ -168,7 +171,7 @@
    "soll": {
     "preisfrage": true,
     "ab": "CHF 15.90",
-    "bis": "CHF 125.90",
+    "bis": "CHF 141.90",
     "median": "CHF 22.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
@@ -191,9 +194,7 @@
     "bis_einstieg": "CHF 97.90",
     "median": "CHF 22.90"
    },
-   "befunde": [
-    "gliederarmbaender: bis-Preis (CHF 125.90 → CHF 141.90)"
-   ]
+   "befunde": []
   },
   "personalisierte-ringe": {
    "block": true,
@@ -245,7 +246,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 70.90",
     "bis_einstieg": "CHF 69.90",
-    "median": "CHF 25.40"
+    "median": "CHF 25.90"
    },
    "befunde": []
   },
@@ -296,12 +297,12 @@
    },
    "ist": {
     "produkte": 90,
-    "aktiv": 33,
-    "aktiv_onlineshop": 33,
+    "aktiv": 32,
+    "aktiv_onlineshop": 32,
     "ab": "CHF 15.90",
     "bis": "CHF 152.90",
     "bis_einstieg": "CHF 152.90",
-    "median": "CHF 41.90"
+    "median": "CHF 42.40"
    },
    "befunde": []
   },
@@ -359,9 +360,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 330,
-    "aktiv": 142,
-    "aktiv_onlineshop": 142,
+    "produkte": 344,
+    "aktiv": 155,
+    "aktiv_onlineshop": 155,
     "ab": "CHF 14.90",
     "bis": "CHF 112.90",
     "bis_einstieg": "CHF 112.90",
@@ -395,7 +396,7 @@
     "ab": "CHF 15.90",
     "bis": "CHF 72.90",
     "bis_einstieg": "CHF 72.90",
-    "median": "CHF 30.90"
+    "median": "CHF 31.90"
    },
    "befunde": []
   },
@@ -425,7 +426,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 134.90",
     "bis_einstieg": "CHF 134.90",
-    "median": "CHF 26.90"
+    "median": "CHF 27.90"
    },
    "befunde": []
   },
@@ -528,7 +529,7 @@
   "futterautomat-fur-katze-527488"
  ],
  "bloecke": 17,
- "abweichungen": 2,
+ "abweichungen": 3,
  "geprueft": 22,
- "dauer_s": 259.1
+ "dauer_s": 16.3
 }
