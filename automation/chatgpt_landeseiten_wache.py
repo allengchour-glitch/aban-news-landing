@@ -57,7 +57,21 @@ def normalisiere(pfad):
     return p, sprache
 
 
+# 01.12.2026: «/collections/<koll>/products/<produkt>» ist eine PRODUKTseite im Kollektionspfad (ChatGPT verlinkt sie so). Die Wache hielt sie für eine
+# Kollektion und suchte das Produkt-Handle unter den Kollektionen → jedes dieser Ziele galt als TOT (Fehlalarm; poncho-mit-faux-pelzkragen, …).
+# Richtig: Produkt prüfen UND ob es in der Kollektion liegt — sonst liefert Shopify für den verschachtelten Pfad 404.
+NESTED = re.compile(r"^/collections/([^/]+)/products/([^/]+)$")
+
+
+def nested_teile(p):
+    """'/collections/k/products/x' → ('k', 'x'), sonst None."""
+    m = NESTED.match(p or "")
+    return (m.group(1), m.group(2)) if m else None
+
+
 def typ_von(p):
+    if nested_teile(p):
+        return "products"
     for t in ("products", "collections", "pages", "blogs"):
         if p.startswith(f"/{t}/") and len(p) > len(t) + 2:
             return t
@@ -135,11 +149,16 @@ def online_store_id():
 
 def shop_zustand(pfad, pub):
     t = typ_von(pfad)
-    h = pfad.split("/")[-1]
+    nest = nested_teile(pfad)
+    h = nest[1] if nest else pfad.split("/")[-1]
     s = {"typ": t}
     if t == "products":
-        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){status publishedOnPublication(publicationId:$p)}}', {"h": h, "p": pub})["productByHandle"]
+        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){id status publishedOnPublication(publicationId:$p)}}', {"h": h, "p": pub})["productByHandle"]
         s["aktiv"] = bool(p and p["status"] == "ACTIVE"); s["im_shop"] = bool(p and p["publishedOnPublication"])
+        if nest and s["aktiv"] and s["im_shop"]:    # verschachtelter Pfad lebt nur, solange das Produkt in der Kollektion liegt
+            k = gql('query($h:String!,$id:ID!){collectionByHandle(handle:$h){hasProduct(id:$id)}}', {"h": nest[0], "id": p["id"]})["collectionByHandle"]
+            if not (k and k["hasProduct"]):
+                s["aktiv"] = False; s["nested_weg"] = True
     elif t == "collections":
         c = gql('query($h:String!,$p:ID!){collectionByHandle(handle:$h){productsCount{count} publishedOnPublication(publicationId:$p)}}', {"h": h, "p": pub})["collectionByHandle"]
         s["aktiv"] = bool(c and c["publishedOnPublication"]); s["anzahl"] = ((c or {}).get("productsCount") or {}).get("count")
@@ -200,6 +219,10 @@ def selbsttest():
     def pr(name, ok):
         nonlocal fehler
         print(("OK   " if ok else "FEHL ") + name); fehler += 0 if ok else 1
+    pr("verschachtelter Pfad ist eine Produktseite (nicht Kollektion)", typ_von("/collections/damen-jacken-kunstfell/products/poncho-657200") == "products"
+       and nested_teile("/collections/k/products/x") == ("k", "x"))
+    pr("Gegenprobe: Kollektion und Produkt bleiben, was sie sind", typ_von("/collections/pc-gaming") == "collections" and typ_von("/products/x") == "products"
+       and nested_teile("/collections/pc-gaming") is None and nested_teile("/products/x") is None)
     pr("normalisiere fr + Query", normalisiere("/fr/products/x?a=1") == ("/products/x", "fr"))
     pr("normalisiere Startseite /fr → /", normalisiere("/fr") == ("/", "fr"))
     pr("Gegenprobe: /fragen bleibt (kein Locale-Präfix)", normalisiere("/fragen") == ("/fragen", ""))

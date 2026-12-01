@@ -313,6 +313,16 @@ def zeile(handle, befund):
     return f"{handle}: {was} ({s} → {i})"
 
 
+# 01.12.2026: «ohne Block» war nur eine Infozeile — so blieb unbemerkt, dass der tägliche Abgleich in suchbegriff_kollektionen.py fünf Blöcke
+# (weihnachtspyjama-familie, weihnachtspullover, trinkbrunnen-katzen, futterautomaten seit 25.11., lockenstaebe nach 22 h) wieder gelöscht hatte.
+# Ein Block, der einmal geschrieben wurde (Schlüssel in vorher*.json) und nun fehlt, ist ein Befund. Ausnahme: Produktseite, kein Kollektionsblock.
+BLOCK_WEG_AUSNAHMEN = {"futterautomat-fur-katze-527488"}
+
+
+def block_weg_zeilen(ohne_block, ausnahmen=BLOCK_WEG_AUSNAHMEN):
+    return [f"{h}: Block «Häufige Fragen» fehlt (war geschrieben — Schreiber-Konflikt?)" for h in ohne_block if h not in ausnahmen]
+
+
 def schlusszeile(n_bloecke, befunde_zeilen):
     z = f"FAQ-PREISE: {n_bloecke} Blöcke · {len(befunde_zeilen)} Abweichungen"
     if befunde_zeilen:
@@ -441,6 +451,7 @@ def lauf(handles, liste=False):
         print(f"FAQ-PREISE: unklar ({type(e).__name__}: {str(e)[:120]}; {geprueft} von {len(handles)} gelesen)")
         return 2
     signal.alarm(0)
+    alle_zeilen += block_weg_zeilen(stand["ohne_block"])
     stand.update({"bloecke": n_bloecke, "abweichungen": len(alle_zeilen), "geprueft": geprueft,
                   "dauer_s": round(time.time() - start, 1)})
     _schreibe(stand)
@@ -621,6 +632,11 @@ def selbsttest():
          schlusszeile(2, ["a: x (1 → 2)", "b: y (1 → 2)", "c: z (1 → 2)", "d: w (1 → 2)"])
          == "FAQ-PREISE: 2 Blöcke · 4 Abweichungen ⚠️ a: x (1 → 2) · b: y (1 → 2) · c: z (1 → 2)")
     fall("Befundzeile", zeile("tier-pullover", ("Median", "CHF 16.90", "CHF 19.90")) == "tier-pullover: Median (CHF 16.90 → CHF 19.90)")
+    # Block weg (01.12.2026): fehlender Block einer geschriebenen Kollektion = Befund, bekannte Produktseite = keiner
+    fall("Block weg meldet lockenstaebe", block_weg_zeilen(["lockenstaebe"]) == ["lockenstaebe: Block «Häufige Fragen» fehlt (war geschrieben — Schreiber-Konflikt?)"])
+    fall("Block weg: Ausnahme Produktseite bleibt still", block_weg_zeilen(["futterautomat-fur-katze-527488"]) == [])
+    fall("Block weg: nichts fehlt → keine Zeile", block_weg_zeilen([]) == [])
+    fall("Block weg zählt in der Schlusszeile", schlusszeile(17, block_weg_zeilen(["lockenstaebe"])).startswith("FAQ-PREISE: 17 Blöcke · 1 Abweichungen ⚠️ lockenstaebe:"))
 
     fehler = [n for n, ok in faelle if not ok]
     for n in fehler:

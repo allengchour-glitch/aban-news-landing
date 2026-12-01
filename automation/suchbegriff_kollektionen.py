@@ -61,8 +61,32 @@ def soll_tags(titel, tags=(), typ=""):
             and not (k["_nein_typ"] and k["_nein_typ"].search(typ or ""))}
 
 
+# 01.12.2026: Am ENDE der Kollektionsbeschreibung hängen Blöcke anderer Schreiber: «Häufige Fragen» (dropship/chatgpt-antworten-*, für ChatGPT-
+# Landeseiten) und <!-- ls-verwandt --> (interne_links.py). Dieser Lauf verglich den GANZEN Text mit dem festen Text aus KOLL und «glich» jeden Tag
+# neu an — lockenstaebe verlor den Block der Runde 3 nach 22 Stunden (weihnachtspullover den seinen schon am 25.11.). Die Blöcke gehören nicht zum
+# Sollwert: beim Vergleich abgeschnitten, beim Angleichen wieder angehängt.
+ANGEHAENGT = re.compile(r"(?:<h2[^>]*>\s*Häufige Fragen\s*</h2>|<!--\s*ls-verwandt\s*-->).*\Z", re.S)
+
+
+def ohne_angehaengt(html):
+    """→ (Text ohne die angehängten Blöcke, die Blöcke selbst oder '')."""
+    html = html or ""
+    m = ANGEHAENGT.search(html)
+    return (html[:m.start()], html[m.start():]) if m else (html, "")
+
+
 def kanarien():
     f = n = 0
+    for roh, basis_soll, tail_soll in (
+        ("<p>Text</p><h2>Häufige Fragen</h2><h3>F</h3><p>A</p>", "<p>Text</p>", "<h2>Häufige Fragen</h2><h3>F</h3><p>A</p>"),
+        ("<p>Text</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\">x</p><!-- /ls-verwandt -->", "<p>Text</p>\n", "<!-- ls-verwandt --><p class=\"ls-verwandt\">x</p><!-- /ls-verwandt -->"),
+        ("<p>Text</p><h2>Häufige Fragen</h2><p>A</p>\n<!-- ls-verwandt -->y<!-- /ls-verwandt -->", "<p>Text</p>", "<h2>Häufige Fragen</h2><p>A</p>\n<!-- ls-verwandt -->y<!-- /ls-verwandt -->"),
+        ("<p>Text ohne Block</p>", "<p>Text ohne Block</p>", ""),
+        (None, "", ""),
+    ):
+        n += 1
+        if ohne_angehaengt(roh) != (basis_soll, tail_soll):
+            f += 1; print(f"  ✗ ohne_angehaengt({str(roh)[:40]!r}) trennt falsch: {ohne_angehaengt(roh)!r}")
     for k in KOLL:
         kt = k.get("kanarien_tags") or []      # 22.10.2026: Tags, mit denen die Kanarienvögel geprüft werden (für Einträge mit ja_tags)
         for t in k["kanarien"]["ja"]:
@@ -221,15 +245,16 @@ def kollektionen(gql, scharf):
         else:
             cid = c["id"]
             pubs = {n["publication"]["id"] for n in c["resourcePublications"]["nodes"]}
+            basis, angehaengt = ohne_angehaengt(c["descriptionHtml"])   # 01.12.2026: FAQ-/ls-verwandt-Block bleibt stehen
             # Shopify setzt Zeilenumbrüche zwischen <ul>/<li> — verglichen wird ohne Leerraum, sonst gleicht jeder Lauf neu an
             abweichend = (c["title"] != k["titel"] or (c["seo"] or {}).get("title") != k["seo_title"]
-                          or (c["seo"] or {}).get("description") != k["seo_desc"] or re.sub(r"\s+", "", c["descriptionHtml"] or "") != re.sub(r"\s+", "", k["html"])
+                          or (c["seo"] or {}).get("description") != k["seo_desc"] or re.sub(r"\s+", "", basis) != re.sub(r"\s+", "", k["html"])
                           or (c["ruleSet"] or {}).get("rules") != regel)
             if abweichend:
-                print(f"  ANGLEICHEN {k['handle']}")
+                print(f"  ANGLEICHEN {k['handle']}" + (" (angehängter Block bleibt)" if angehaengt else ""))
                 if scharf:
                     r = gql('mutation($c:CollectionInput!){collectionUpdate(input:$c){userErrors{field message}}}',
-                            {"c": {**felder, "id": cid, "ruleSet": {"appliedDisjunctively": False, "rules": regel}}})["collectionUpdate"]
+                            {"c": {**felder, "descriptionHtml": k["html"] + angehaengt, "id": cid, "ruleSet": {"appliedDisjunctively": False, "rules": regel}}})["collectionUpdate"]
                     if r["userErrors"]:
                         print("   ⚠️", r["userErrors"])
         fehlt = [p for p in KANAELE if p not in pubs]
