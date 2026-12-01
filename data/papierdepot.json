@@ -6,14 +6,14 @@
   "^GSPC": {
    "name": "S&P 500",
    "konto": 9506.65423098567,
-   "halten": 9502.532380506365,
+   "halten": 9598.711919548088,
    "wechsel": 2,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 7330.009765625,
+    "basis_datum": "2026-12-01",
+    "kurs": 7404.2001953125,
     "position": 0,
     "regel": "Momentum 60 Tage",
-    "zeit": "2026-11-30T15:19:29Z"
+    "zeit": "2026-12-01T22:35:39Z"
    },
    "prognosen": [
     {
@@ -344,6 +344,13 @@
      "position": 0,
      "rendite": 0.004456,
      "richtig": false
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": 0.010121,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -628,28 +635,34 @@
      "konto": 9506.65,
      "halten": 9502.53,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 9506.65,
+     "halten": 9598.71,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 47,
-    "treffer": 0.5106382978723404,
+    "tage": 48,
+    "treffer": 0.5,
     "rendite": -0.04933457690143295,
-    "halten_rendite": -0.04974676194936345,
+    "halten_rendite": -0.040128808045191144,
     "max_einbruch": -0.06212387878883552,
     "wechsel": 2
    }
   },
   "^SSMI": {
    "name": "SMI",
-   "konto": 10675.26376030709,
-   "halten": 10675.26376030709,
+   "konto": 10746.656336865712,
+   "halten": 10746.656336865712,
    "wechsel": 1,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 14876.6796875,
+    "basis_datum": "2026-12-01",
+    "kurs": 14976.169921875,
     "position": 1,
     "regel": "Gleitende Durchschnitte 50/150",
-    "zeit": "2026-11-30T15:19:29Z"
+    "zeit": "2026-12-01T22:35:39Z"
    },
    "prognosen": [
     {
@@ -987,6 +1000,13 @@
      "position": 1,
      "rendite": 0.002109,
      "richtig": true
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 1,
+     "rendite": 0.006688,
+     "richtig": true
     }
    ],
    "verlauf": [
@@ -1277,28 +1297,34 @@
      "konto": 10675.26,
      "halten": 10675.26,
      "position": 1
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 10746.66,
+     "halten": 10746.66,
+     "position": 1
     }
    ],
    "statistik": {
-    "tage": 48,
-    "treffer": 0.6666666666666666,
-    "rendite": 0.06752637603070899,
-    "halten_rendite": 0.06752637603070899,
+    "tage": 49,
+    "treffer": 0.673469387755102,
+    "rendite": 0.0746656336865712,
+    "halten_rendite": 0.0746656336865712,
     "max_einbruch": -0.04032167998608549,
     "wechsel": 1
    }
   },
   "NESN.SW": {
    "name": "Nestlé",
-   "konto": 10228.044530787587,
-   "halten": 11281.83286856037,
+   "konto": 10163.43610394522,
+   "halten": 11210.567880287967,
    "wechsel": 5,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 87.06999969482422,
+    "basis_datum": "2026-12-01",
+    "kurs": 86.5199966430664,
     "position": 1,
     "regel": "Momentum 250 Tage",
-    "zeit": "2026-11-30T15:19:30Z"
+    "zeit": "2026-12-01T22:35:39Z"
    },
    "prognosen": [
     {
@@ -1636,6 +1662,13 @@
      "position": 1,
      "rendite": 0.00092,
      "richtig": true
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 1,
+     "rendite": -0.006317,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -1926,13 +1959,19 @@
      "konto": 10228.04,
      "halten": 11281.83,
      "position": 1
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 10163.44,
+     "halten": 11210.57,
+     "position": 1
     }
    ],
    "statistik": {
-    "tage": 48,
-    "treffer": 0.375,
-    "rendite": 0.02280445307875878,
-    "halten_rendite": 0.12818328685603708,
+    "tage": 49,
+    "treffer": 0.3673469387755102,
+    "rendite": 0.016343610394522035,
+    "halten_rendite": 0.12105678802879671,
     "max_einbruch": -0.04118511764830879,
     "wechsel": 5
    }
@@ -1940,14 +1979,14 @@
   "BTC-USD": {
    "name": "Bitcoin",
    "konto": 8420.859182838882,
-   "halten": 6981.593669652183,
+   "halten": 7126.474316387189,
    "wechsel": 2,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 58957.23046875,
+    "basis_datum": "2026-12-01",
+    "kurs": 60180.69921875,
     "position": 0,
     "regel": "Momentum 20 Tage",
-    "zeit": "2026-11-30T15:19:30Z"
+    "zeit": "2026-12-01T22:35:39Z"
    },
    "prognosen": [
     {
@@ -2425,6 +2464,13 @@
      "position": 0,
      "rendite": 0.000843,
      "richtig": false
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": 0.020752,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -2835,13 +2881,19 @@
      "konto": 8420.86,
      "halten": 6981.59,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 8420.86,
+     "halten": 7126.47,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 68,
-    "treffer": 0.5,
+    "tage": 69,
+    "treffer": 0.4927536231884058,
     "rendite": -0.15791408171611188,
-    "halten_rendite": -0.3018406330347817,
+    "halten_rendite": -0.2873525683612811,
     "max_einbruch": -0.1579139999999999,
     "wechsel": 2
    }
@@ -2849,14 +2901,14 @@
   "EURCHF=X": {
    "name": "EUR/CHF",
    "konto": 9688.18187971112,
-   "halten": 9751.397814318454,
+   "halten": 9785.361993977025,
    "wechsel": 4,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 0.9158700108528137,
+    "basis_datum": "2026-12-01",
+    "kurs": 0.9190599918365479,
     "position": 0,
     "regel": "Gleitende Durchschnitte 20/150",
-    "zeit": "2026-11-30T15:19:30Z"
+    "zeit": "2026-12-01T22:35:39Z"
    },
    "prognosen": [
     {
@@ -3201,6 +3253,13 @@
      "position": 0,
      "rendite": 0.001115,
      "richtig": false
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": 0.003483,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -3503,13 +3562,19 @@
      "konto": 9688.18,
      "halten": 9751.4,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 9688.18,
+     "halten": 9785.36,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 49,
-    "treffer": 0.5306122448979592,
+    "tage": 50,
+    "treffer": 0.52,
     "rendite": -0.031181812028888034,
-    "halten_rendite": -0.02486021856815457,
+    "halten_rendite": -0.021463800602297467,
     "max_einbruch": -0.03911125393254866,
     "wechsel": 4
    }
@@ -3517,14 +3582,14 @@
   "GC=F": {
    "name": "Gold",
    "konto": 9166.166061629017,
-   "halten": 8482.03573126968,
+   "halten": 8393.753524555263,
    "wechsel": 4,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 3670.199951171875,
+    "basis_datum": "2026-12-01",
+    "kurs": 3632.0,
     "position": 0,
     "regel": "Gleitende Durchschnitte 20/150",
-    "zeit": "2026-11-30T15:19:30Z"
+    "zeit": "2026-12-01T22:35:40Z"
    },
    "prognosen": [
     {
@@ -3862,6 +3927,13 @@
      "position": 0,
      "rendite": -0.000681,
      "richtig": true
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": -0.010408,
+     "richtig": true
     }
    ],
    "verlauf": [
@@ -4152,13 +4224,19 @@
      "konto": 9166.17,
      "halten": 8482.04,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 9166.17,
+     "halten": 8393.75,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 48,
-    "treffer": 0.5,
+    "tage": 49,
+    "treffer": 0.5102040816326531,
     "rendite": -0.08338339383709825,
-    "halten_rendite": -0.15179642687303208,
+    "halten_rendite": -0.1606246475444737,
     "max_einbruch": -0.08338299999999998,
     "wechsel": 4
    }
@@ -4166,14 +4244,14 @@
   "SI=F": {
    "name": "Silber",
    "konto": 10000.0,
-   "halten": 6669.744073941563,
+   "halten": 6674.360213054343,
    "wechsel": 0,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 43.349998474121094,
+    "basis_datum": "2026-12-01",
+    "kurs": 43.380001068115234,
     "position": 0,
     "regel": "Gleitende Durchschnitte 50/150",
-    "zeit": "2026-11-30T15:19:30Z"
+    "zeit": "2026-12-01T22:35:40Z"
    },
    "prognosen": [
     {
@@ -4511,6 +4589,13 @@
      "position": 0,
      "rendite": -0.017341,
      "richtig": true
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": 0.000692,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -4801,13 +4886,19 @@
      "konto": 10000.0,
      "halten": 6669.74,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 10000.0,
+     "halten": 6674.36,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 48,
-    "treffer": 0.625,
+    "tage": 49,
+    "treffer": 0.6122448979591837,
     "rendite": 0.0,
-    "halten_rendite": -0.33302559260584363,
+    "halten_rendite": -0.33256397869456567,
     "max_einbruch": 0.0,
     "wechsel": 0
    }
@@ -4815,14 +4906,14 @@
   "CL=F": {
    "name": "Öl (WTI)",
    "konto": 8787.28605163666,
-   "halten": 9043.908006996566,
+   "halten": 9302.521052841648,
    "wechsel": 4,
    "entscheid": {
-    "basis_datum": "2026-11-30",
-    "kurs": 83.93000030517578,
+    "basis_datum": "2026-12-01",
+    "kurs": 86.33000183105469,
     "position": 0,
     "regel": "Momentum 20 Tage",
-    "zeit": "2026-11-30T15:19:31Z"
+    "zeit": "2026-12-01T22:35:40Z"
    },
    "prognosen": [
     {
@@ -5160,6 +5251,13 @@
      "position": 0,
      "rendite": -0.008857,
      "richtig": true
+    },
+    {
+     "basis": "2026-11-30",
+     "tag": "2026-12-01",
+     "position": 0,
+     "rendite": 0.028595,
+     "richtig": false
     }
    ],
    "verlauf": [
@@ -5450,60 +5548,46 @@
      "konto": 8787.29,
      "halten": 9043.91,
      "position": 0
+    },
+    {
+     "datum": "2026-12-01",
+     "konto": 8787.29,
+     "halten": 9302.52,
+     "position": 0
     }
    ],
    "statistik": {
-    "tage": 48,
-    "treffer": 0.4583333333333333,
+    "tage": 49,
+    "treffer": 0.4489795918367347,
     "rendite": -0.12127139483633398,
-    "halten_rendite": -0.0956091993003434,
+    "halten_rendite": -0.0697478947158352,
     "max_einbruch": -0.1530069814134205,
     "wechsel": 4
    }
   }
  },
  "gesamt": {
-  "tage": 404,
-  "treffer": 0.5198019801980198,
-  "depot_chf": 76472.46,
-  "halten_chf": 72388.31
+  "tage": 412,
+  "treffer": 0.5145631067961165,
+  "depot_chf": 76479.24,
+  "halten_chf": 72838.41
  },
- "stand": "2026-11-30T15:19:34Z",
+ "stand": "2026-12-01T22:35:43Z",
  "daytrading": {
   "hinweis": "Regel wird morgens eingefroren und gilt erst ab der nächsten Sitzung. Kosten 0.05 % pro Trade.",
   "maerkte": {
    "GC=F": {
     "name": "Gold",
-    "konto": 11638.787169949388,
+    "konto": 11635.076836351354,
     "regel": "Ausbruch aus 3-Std.-Spanne",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Ausbruch aus 3-Std.-Spanne"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Ausbruch aus 3-Std.-Spanne"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Ausbruch aus 3-Std.-Spanne"
      }
     ],
@@ -5777,47 +5861,39 @@
       "regel": "Ausbruch aus 3-Std.-Spanne",
       "rendite": -0.027759,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Ausbruch aus 3-Std.-Spanne",
+      "rendite": 0.009714,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Ausbruch aus 3-Std.-Spanne",
+      "rendite": -0.009937,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 45,
-     "treffer": 0.6222222222222222,
-     "rendite": 0.16387871699493872
+     "trades": 47,
+     "treffer": 0.6170212765957447,
+     "rendite": 0.16350768363513546
     }
    },
    "SI=F": {
     "name": "Silber",
-    "konto": 9164.052526776813,
+    "konto": 8758.365482316009,
     "regel": "Erste 3 Std. folgen",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 3 Std. folgen"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 3 Std. folgen"
      }
     ],
@@ -6091,47 +6167,39 @@
       "regel": "Erste 1 Std. folgen",
       "rendite": -0.023202,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 1 Std. folgen",
+      "rendite": -0.031578,
+      "richtig": false
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 3 Std. folgen",
+      "rendite": -0.013105,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 45,
-     "treffer": 0.4666666666666667,
-     "rendite": -0.08359474732231864
+     "trades": 47,
+     "treffer": 0.44680851063829785,
+     "rendite": -0.12416345176839916
     }
    },
    "CL=F": {
     "name": "Öl (WTI)",
-    "konto": 7801.161042457201,
+    "konto": 8198.455323258248,
     "regel": "Erste 2 Std. folgen",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 2 Std. folgen"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 2 Std. folgen"
      }
     ],
@@ -6399,47 +6467,39 @@
       "regel": "Ausbruch aus 2-Std.-Spanne",
       "rendite": -0.035046,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 2 Std. folgen",
+      "rendite": 0.006002,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 2 Std. folgen",
+      "rendite": 0.044657,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 44,
-     "treffer": 0.4090909090909091,
-     "rendite": -0.2198838957542799
+     "trades": 46,
+     "treffer": 0.43478260869565216,
+     "rendite": -0.1801544676741752
     }
    },
    "ES=F": {
     "name": "S&P 500 (Future)",
-    "konto": 10509.871848845773,
+    "konto": 10560.306263947754,
     "regel": "Ausbruch aus 1-Std.-Spanne",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Ausbruch aus 1-Std.-Spanne"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Ausbruch aus 1-Std.-Spanne"
      }
     ],
@@ -6713,31 +6773,39 @@
       "regel": "Ausbruch aus 1-Std.-Spanne",
       "rendite": 0.000612,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Ausbruch aus 1-Std.-Spanne",
+      "rendite": 0.000657,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Ausbruch aus 1-Std.-Spanne",
+      "rendite": 0.00414,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 45,
-     "treffer": 0.4888888888888889,
-     "rendite": 0.05098718488457732
+     "trades": 47,
+     "treffer": 0.5106382978723404,
+     "rendite": 0.05603062639477541
     }
    },
    "BTC-USD": {
     "name": "Bitcoin",
-    "konto": 6408.388286688725,
+    "konto": 6434.052627866247,
     "regel": "Erste 3 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-29",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 3 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 3 Std. umkehren"
      }
     ],
@@ -7143,47 +7211,39 @@
       "regel": "Erste 3 Std. umkehren",
       "rendite": 0.003619,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": 0.019434,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": -0.015135,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-29",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 67,
-     "treffer": 0.417910447761194,
-     "rendite": -0.35916117133112746
+     "trades": 69,
+     "treffer": 0.42028985507246375,
+     "rendite": -0.3565947372133753
     }
    },
    "AAPL": {
     "name": "Apple",
-    "konto": 9475.759834594568,
+    "konto": 9433.152158688865,
     "regel": "Erste 2 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 2 Std. umkehren"
      }
     ],
@@ -7445,47 +7505,39 @@
       "regel": "Erste 2 Std. umkehren",
       "rendite": 0.021047,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": -0.002918,
+      "richtig": false
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren",
+      "rendite": -0.001583,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 43,
-     "treffer": 0.37209302325581395,
-     "rendite": -0.052424016540543183
+     "trades": 45,
+     "treffer": 0.35555555555555557,
+     "rendite": -0.05668478413111355
     }
    },
    "NVDA": {
     "name": "Nvidia",
-    "konto": 9516.599109297278,
+    "konto": 9674.851269808201,
     "regel": "Ausbruch aus 2-Std.-Spanne",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 2 Std. folgen"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Ausbruch aus 2-Std.-Spanne"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Ausbruch aus 2-Std.-Spanne"
      }
     ],
@@ -7747,47 +7799,39 @@
       "regel": "Erste 2 Std. folgen",
       "rendite": -0.051095,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 2 Std. folgen",
+      "rendite": 0.017268,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Ausbruch aus 2-Std.-Spanne",
+      "rendite": -0.000628,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 43,
-     "treffer": 0.5116279069767442,
-     "rendite": -0.04834008907027221
+     "trades": 45,
+     "treffer": 0.5111111111111111,
+     "rendite": -0.03251487301917988
     }
    },
    "TSLA": {
     "name": "Tesla",
-    "konto": 9182.712444916548,
+    "konto": 9261.851684026173,
     "regel": "Erste 2 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 2 Std. umkehren"
      }
     ],
@@ -8043,47 +8087,39 @@
       "regel": "Erste 1 Std. folgen",
       "rendite": -0.047718,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": 0.009182,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren",
+      "rendite": -0.000559,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 42,
-     "treffer": 0.5238095238095238,
-     "rendite": -0.08172875550834524
+     "trades": 44,
+     "treffer": 0.5227272727272727,
+     "rendite": -0.07381483159738278
     }
    },
    "MSFT": {
     "name": "Microsoft",
-    "konto": 9771.489746661973,
+    "konto": 9702.989684568403,
     "regel": "Erste 3 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 3 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 3 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 3 Std. umkehren"
      }
     ],
@@ -8345,47 +8381,39 @@
       "regel": "Erste 3 Std. umkehren",
       "rendite": 0.009457,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": -0.010026,
+      "richtig": false
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 3 Std. umkehren",
+      "rendite": 0.003046,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 43,
-     "treffer": 0.3953488372093023,
-     "rendite": -0.022851025333802677
+     "trades": 45,
+     "treffer": 0.4,
+     "rendite": -0.029701031543159617
     }
    },
    "AMZN": {
     "name": "Amazon",
-    "konto": 9200.527446827857,
+    "konto": 9466.356923584406,
     "regel": "Erste 1 Std. folgen",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-25",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-26",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-27",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 1 Std. folgen"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 1 Std. folgen"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 1 Std. folgen"
      }
     ],
@@ -8647,39 +8675,39 @@
       "regel": "Erste 1 Std. folgen",
       "rendite": -0.029228,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 1 Std. folgen",
+      "rendite": 0.002412,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 1 Std. folgen",
+      "rendite": 0.026417,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-25",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 43,
-     "treffer": 0.46511627906976744,
-     "rendite": -0.07994725531721436
+     "trades": 45,
+     "treffer": 0.4888888888888889,
+     "rendite": -0.053364307641559416
     }
    },
    "NESN.SW": {
     "name": "Nestlé",
-    "konto": 9483.67467534831,
+    "konto": 9493.892188179572,
     "regel": "Erste 1 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-27",
-      "regel": "Erste 1 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 1 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 1 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 1 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 1 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 1 Std. umkehren"
      }
     ],
@@ -8941,39 +8969,39 @@
       "regel": "Erste 1 Std. umkehren",
       "rendite": 0.007696,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 1 Std. umkehren",
+      "rendite": 0.000304,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 1 Std. umkehren",
+      "rendite": 0.000773,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-27",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 43,
-     "treffer": 0.46511627906976744,
-     "rendite": -0.05163253246516908
+     "trades": 45,
+     "treffer": 0.4888888888888889,
+     "rendite": -0.05061078118204276
     }
    },
    "NOVN.SW": {
     "name": "Novartis",
-    "konto": 9677.230319797563,
+    "konto": 9492.613666644445,
     "regel": "Ausbruch aus 1-Std.-Spanne",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-27",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Ausbruch aus 1-Std.-Spanne"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Ausbruch aus 1-Std.-Spanne"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Ausbruch aus 1-Std.-Spanne"
      }
     ],
@@ -9229,40 +9257,40 @@
       "regel": "Ausbruch aus 1-Std.-Spanne",
       "rendite": 0.00184,
       "richtig": true
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Ausbruch aus 1-Std.-Spanne",
+      "rendite": -0.006254,
+      "richtig": false
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Ausbruch aus 1-Std.-Spanne",
+      "rendite": -0.012905,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-27",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 42,
-     "treffer": 0.4523809523809524,
-     "rendite": -0.03227696802024371
+     "trades": 44,
+     "treffer": 0.4318181818181818,
+     "rendite": -0.050738633335555505
     }
    },
    "RO.SW": {
     "name": "Roche",
-    "konto": 9499.466939280812,
-    "regel": "Ausbruch aus 2-Std.-Spanne",
-    "gilt_ab": "2026-12-01",
+    "konto": 9286.357418985353,
+    "regel": "Ausbruch aus 3-Std.-Spanne",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
-     {
-      "ab": "2026-11-27",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Ausbruch aus 2-Std.-Spanne"
-     },
      {
       "ab": "2026-12-01",
       "regel": "Ausbruch aus 2-Std.-Spanne"
+     },
+     {
+      "ab": "2026-12-03",
+      "regel": "Ausbruch aus 3-Std.-Spanne"
      }
     ],
     "trades": [
@@ -9499,39 +9527,39 @@
       "regel": "Ausbruch aus 2-Std.-Spanne",
       "rendite": -0.014888,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Ausbruch aus 2-Std.-Spanne",
+      "rendite": -0.005799,
+      "richtig": false
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Ausbruch aus 2-Std.-Spanne",
+      "rendite": -0.016732,
+      "richtig": false
      }
     ],
-    "gebucht_bis": "2026-11-27",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 39,
-     "treffer": 0.46153846153846156,
-     "rendite": -0.050053306071918824
+     "trades": 41,
+     "treffer": 0.43902439024390244,
+     "rendite": -0.07136425810146463
     }
    },
    "UBSG.SW": {
     "name": "UBS",
-    "konto": 9020.960426483574,
+    "konto": 9134.533599600261,
     "regel": "Erste 2 Std. umkehren",
-    "gilt_ab": "2026-12-01",
+    "gilt_ab": "2026-12-03",
     "einfrierungen": [
      {
-      "ab": "2026-11-27",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-28",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-29",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
-      "ab": "2026-11-30",
-      "regel": "Erste 2 Std. umkehren"
-     },
-     {
       "ab": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren"
+     },
+     {
+      "ab": "2026-12-03",
       "regel": "Erste 2 Std. umkehren"
      }
     ],
@@ -9805,20 +9833,32 @@
       "regel": "Erste 2 Std. umkehren",
       "rendite": -0.001025,
       "richtig": false
+     },
+     {
+      "tag": "2026-11-30",
+      "regel": "Erste 2 Std. umkehren",
+      "rendite": 0.006841,
+      "richtig": true
+     },
+     {
+      "tag": "2026-12-01",
+      "regel": "Erste 2 Std. umkehren",
+      "rendite": 0.00571,
+      "richtig": true
      }
     ],
-    "gebucht_bis": "2026-11-27",
+    "gebucht_bis": "2026-12-01",
     "statistik": {
-     "trades": 45,
-     "treffer": 0.4,
-     "rendite": -0.09790395735164259
+     "trades": 47,
+     "treffer": 0.425531914893617,
+     "rendite": -0.08654664003997381
     }
    }
   },
   "gesamt": {
-   "trades": 629,
-   "treffer": 0.4594594594594595,
-   "depot_chf": 130350.68
+   "trades": 657,
+   "treffer": 0.4627092846270928,
+   "depot_chf": 130532.86
   }
  },
  "stil_vorwaerts": {
@@ -9839,89 +9879,89 @@
   "maerkte": {
    "^GSPC": {
     "halten": {
-     "konto": 9463.72450836031,
-     "basis": "2026-11-30",
-     "kurs": 7330.009765625
+     "konto": 9559.511254922647,
+     "basis": "2026-12-01",
+     "kurs": 7404.2001953125
     },
     "stile": {
      "Trendfolge": {
-      "konto": 9463.72450836031,
+      "konto": 9559.511254922647,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
+      "richtig": 22,
       "wechsel": 1
      },
      "Momentum": {
-      "konto": 9463.72450836031,
+      "konto": 9559.511254922647,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
+      "richtig": 22,
       "wechsel": 1
      },
      "Ausbruch (Turtle)": {
       "konto": 9730.79470983976,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
       "richtig": 23,
       "wechsel": 2
      },
      "Mean Reversion": {
       "konto": 10028.521569085375,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
       "richtig": 27,
       "wechsel": 6
      },
      "Buy the Dip": {
-      "konto": 10204.644864964175,
+      "konto": 10307.930810214955,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
-      "richtig": 24,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
+      "richtig": 25,
       "wechsel": 1
      },
      "Swing": {
       "konto": 9756.946910852654,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
       "richtig": 23,
       "wechsel": 6
      },
      "Saison: Sell in May": {
-      "konto": 9709.974077337552,
+      "konto": 9808.253230038072,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
+      "richtig": 22,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 10296.88401469528,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
+      "konto": 10286.587130680586,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
       "richtig": 28,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
       "konto": 9484.855162870852,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 7330.009765625,
-      "tage": 45,
+      "basis": "2026-12-01",
+      "kurs": 7404.2001953125,
+      "tage": 46,
       "richtig": 25,
       "wechsel": 2
      }
@@ -9929,89 +9969,89 @@
    },
    "^SSMI": {
     "halten": {
-     "konto": 10656.89954074838,
-     "basis": "2026-11-30",
-     "kurs": 14876.6796875
+     "konto": 10728.16930357797,
+     "basis": "2026-12-01",
+     "kurs": 14976.169921875
     },
     "stile": {
      "Trendfolge": {
-      "konto": 10656.89954074838,
+      "konto": 10728.16930357797,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
-      "richtig": 32,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
+      "richtig": 33,
       "wechsel": 1
      },
      "Momentum": {
-      "konto": 10656.89954074838,
+      "konto": 10728.16930357797,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
-      "richtig": 32,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
+      "richtig": 33,
       "wechsel": 1
      },
      "Ausbruch (Turtle)": {
-      "konto": 10222.904512605113,
+      "konto": 10291.271862532458,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
+      "richtig": 22,
       "wechsel": 1
      },
      "Mean Reversion": {
       "konto": 10084.496775138847,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
       "richtig": 19,
       "wechsel": 4
      },
      "Buy the Dip": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
       "richtig": 14,
       "wechsel": 0
      },
      "Swing": {
       "konto": 9889.282294988892,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
       "richtig": 14,
       "wechsel": 2
      },
      "Saison: Sell in May": {
-      "konto": 10081.6905377633,
+      "konto": 10149.113496082493,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
-      "richtig": 20,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
+      "richtig": 21,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 10130.935795474996,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
+      "konto": 10120.804859679522,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
       "richtig": 17,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
       "konto": 9907.099176702268,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 14876.6796875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 14976.169921875,
+      "tage": 47,
       "richtig": 19,
       "wechsel": 10
      }
@@ -10019,89 +10059,89 @@
    },
    "NESN.SW": {
     "halten": {
-     "konto": 11271.599294935964,
-     "basis": "2026-11-30",
-     "kurs": 87.06999969482422
+     "konto": 11200.398950016537,
+     "basis": "2026-12-01",
+     "kurs": 86.5199966430664
     },
     "stile": {
      "Trendfolge": {
-      "konto": 9762.629871430257,
+      "konto": 9700.961372047137,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
       "richtig": 14,
       "wechsel": 3
      },
      "Momentum": {
-      "konto": 11037.32282568406,
+      "konto": 10967.602356422094,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
       "richtig": 27,
       "wechsel": 3
      },
      "Ausbruch (Turtle)": {
-      "konto": 10607.674353064554,
+      "konto": 10540.667883710157,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
       "richtig": 22,
       "wechsel": 1
      },
      "Mean Reversion": {
       "konto": 10300.577303788377,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
-      "richtig": 19,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
+      "richtig": 20,
       "wechsel": 2
      },
      "Buy the Dip": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
-      "richtig": 17,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
+      "richtig": 18,
       "wechsel": 0
      },
      "Swing": {
-      "konto": 9978.577565357527,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
-      "richtig": 17,
-      "wechsel": 4
+      "konto": 9968.59898779217,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
+      "richtig": 18,
+      "wechsel": 5
      },
      "Saison: Sell in May": {
-      "konto": 10267.106756588815,
+      "konto": 10202.251581802559,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
       "richtig": 17,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 9969.768512573875,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
-      "richtig": 18,
-      "wechsel": 4
+      "konto": 9959.798744061301,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
+      "richtig": 19,
+      "wechsel": 5
      },
      "Ruhige Phasen": {
-      "konto": 11133.409594714209,
+      "konto": 11063.082165346748,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 87.06999969482422,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.5199966430664,
+      "tage": 47,
       "richtig": 28,
       "wechsel": 3
      }
@@ -10109,89 +10149,89 @@
    },
    "BTC-USD": {
     "halten": {
-     "konto": 7036.54437459422,
-     "basis": "2026-11-30",
-     "kurs": 58957.23046875
+     "konto": 7182.565347456361,
+     "basis": "2026-12-01",
+     "kurs": 60180.69921875
     },
     "stile": {
      "Trendfolge": {
-      "konto": 7036.54437459422,
+      "konto": 7182.565347456361,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
-      "richtig": 29,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
+      "richtig": 30,
       "wechsel": 1
      },
      "Momentum": {
       "konto": 8103.496555871252,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 28,
       "wechsel": 2
      },
      "Ausbruch (Turtle)": {
       "konto": 9693.414958062489,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 43,
       "wechsel": 2
      },
      "Mean Reversion": {
       "konto": 10396.509717835504,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 44,
       "wechsel": 8
      },
      "Buy the Dip": {
-      "konto": 7652.221910892735,
+      "konto": 7811.019301842179,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
-      "richtig": 26,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
+      "richtig": 27,
       "wechsel": 1
      },
      "Swing": {
       "konto": 9412.94639843112,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 40,
       "wechsel": 14
      },
      "Saison: Sell in May": {
-      "konto": 7563.943012016863,
+      "konto": 7720.908456770729,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
-      "richtig": 26,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
+      "richtig": 27,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 9642.811848494082,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "konto": 9633.169036645588,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 36,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
       "konto": 9068.750774921791,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 58957.23046875,
-      "tage": 66,
+      "basis": "2026-12-01",
+      "kurs": 60180.69921875,
+      "tage": 67,
       "richtig": 41,
       "wechsel": 2
      }
@@ -10199,89 +10239,89 @@
    },
    "EURCHF=X": {
     "halten": {
-     "konto": 9689.539290006152,
-     "basis": "2026-11-30",
-     "kurs": 0.9158700108528137
+     "konto": 9723.288016037135,
+     "basis": "2026-12-01",
+     "kurs": 0.9190599918365479
     },
     "stile": {
      "Trendfolge": {
-      "konto": 9689.539290006152,
+      "konto": 9723.288016037135,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
-      "richtig": 25,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
+      "richtig": 26,
       "wechsel": 1
      },
      "Momentum": {
       "konto": 9736.57222726751,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 25,
       "wechsel": 6
      },
      "Ausbruch (Turtle)": {
       "konto": 9835.002650536013,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 24,
       "wechsel": 2
      },
      "Mean Reversion": {
       "konto": 9945.370488754981,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 27,
       "wechsel": 4
      },
      "Buy the Dip": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 22,
       "wechsel": 0
      },
      "Swing": {
       "konto": 10080.714057027633,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 28,
       "wechsel": 10
      },
      "Saison: Sell in May": {
-      "konto": 9938.67199413665,
+      "konto": 9973.288450936394,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
-      "richtig": 19,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
+      "richtig": 20,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 9989.353481820717,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "konto": 9979.364128338897,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 23,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
       "konto": 9835.002650536013,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 0.9158700108528137,
-      "tage": 47,
+      "basis": "2026-12-01",
+      "kurs": 0.9190599918365479,
+      "tage": 48,
       "richtig": 24,
       "wechsel": 2
      }
@@ -10289,270 +10329,270 @@
    },
    "GC=F": {
     "halten": {
-     "konto": 8486.551787096534,
-     "basis": "2026-11-30",
-     "kurs": 3670.199951171875
+     "konto": 8398.222576645434,
+     "basis": "2026-12-01",
+     "kurs": 3632.0
     },
     "stile": {
      "Trendfolge": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 34,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 35,
       "wechsel": 0
      },
      "Momentum": {
       "konto": 9481.940528552135,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 25,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 26,
       "wechsel": 6
      },
      "Ausbruch (Turtle)": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 34,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 35,
       "wechsel": 0
      },
      "Mean Reversion": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 34,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 35,
       "wechsel": 0
      },
      "Buy the Dip": {
-      "konto": 9405.217122584976,
+      "konto": 9307.326315647084,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
       "richtig": 29,
       "wechsel": 1
      },
      "Swing": {
       "konto": 9829.084495084608,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 33,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 34,
       "wechsel": 10
      },
      "Saison: Sell in May": {
-      "konto": 9364.14187516461,
+      "konto": 9266.678585110458,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
       "richtig": 26,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 10290.979763704023,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 33,
-      "wechsel": 4
+      "konto": 10280.688783940319,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 34,
+      "wechsel": 5
      },
      "Ruhige Phasen": {
       "konto": 8248.222855565537,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 3670.199951171875,
-      "tage": 46,
-      "richtig": 12,
+      "basis": "2026-12-01",
+      "kurs": 3632.0,
+      "tage": 47,
+      "richtig": 13,
       "wechsel": 2
      }
     }
    },
    "SI=F": {
     "halten": {
-     "konto": 6692.936751430905,
-     "basis": "2026-11-30",
-     "kurs": 43.349998474121094
+     "konto": 6697.568942227902,
+     "basis": "2026-12-01",
+     "kurs": 43.380001068115234
     },
     "stile": {
      "Trendfolge": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 29,
       "wechsel": 0
      },
      "Momentum": {
       "konto": 7708.846010604985,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 20,
       "wechsel": 2
      },
      "Ausbruch (Turtle)": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 29,
       "wechsel": 0
      },
      "Mean Reversion": {
       "konto": 10000.0,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 29,
       "wechsel": 0
      },
      "Buy the Dip": {
-      "konto": 6692.936751430905,
+      "konto": 6697.568942227902,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
-      "richtig": 17,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
+      "richtig": 18,
       "wechsel": 1
      },
      "Swing": {
       "konto": 9901.05455501427,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 30,
       "wechsel": 10
      },
      "Saison: Sell in May": {
-      "konto": 8611.383513074421,
+      "konto": 8617.343463532663,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
-      "richtig": 25,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
+      "richtig": 26,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 10491.857406592637,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
+      "konto": 10481.365549186045,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
       "richtig": 30,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
-      "konto": 6797.432614121686,
+      "konto": 6802.137126650004,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 43.349998474121094,
-      "tage": 46,
-      "richtig": 18,
+      "basis": "2026-12-01",
+      "kurs": 43.380001068115234,
+      "tage": 47,
+      "richtig": 19,
       "wechsel": 3
      }
     }
    },
    "CL=F": {
     "halten": {
-     "konto": 9087.035152847944,
-     "basis": "2026-11-30",
-     "kurs": 83.93000030517578
+     "konto": 9346.88143133301,
+     "basis": "2026-12-01",
+     "kurs": 86.33000183105469
     },
     "stile": {
      "Trendfolge": {
-      "konto": 9087.035152847944,
+      "konto": 9346.88143133301,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
+      "richtig": 22,
       "wechsel": 1
      },
      "Momentum": {
-      "konto": 9087.035152847944,
+      "konto": 9346.88143133301,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
+      "richtig": 22,
       "wechsel": 1
      },
      "Ausbruch (Turtle)": {
       "konto": 9758.60561699776,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
       "richtig": 25,
       "wechsel": 4
      },
      "Mean Reversion": {
       "konto": 9575.249058009531,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
       "richtig": 24,
       "wechsel": 6
      },
      "Buy the Dip": {
-      "konto": 8482.326764646874,
+      "konto": 8724.881239854003,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
-      "richtig": 18,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
+      "richtig": 19,
       "wechsel": 3
      },
      "Swing": {
       "konto": 9584.207889975272,
       "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
       "richtig": 24,
       "wechsel": 6
      },
      "Saison: Sell in May": {
-      "konto": 8393.840306055657,
+      "konto": 8633.864486554501,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
-      "richtig": 17,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
+      "richtig": 18,
       "wechsel": 1
      },
      "Monatswechsel": {
-      "konto": 9573.677098734577,
-      "pos": 0,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
+      "konto": 9564.103421635842,
+      "pos": 1,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
       "richtig": 24,
-      "wechsel": 4
+      "wechsel": 5
      },
      "Ruhige Phasen": {
-      "konto": 9087.035152847944,
+      "konto": 9346.88143133301,
       "pos": 1,
-      "basis": "2026-11-30",
-      "kurs": 83.93000030517578,
-      "tage": 46,
-      "richtig": 21,
+      "basis": "2026-12-01",
+      "kurs": 86.33000183105469,
+      "tage": 47,
+      "richtig": 22,
       "wechsel": 1
      }
     }
@@ -10560,52 +10600,52 @@
   },
   "gesamt": {
    "Trendfolge": {
-    "konto": 75696.37,
-    "tage": 388,
-    "richtig": 205
+    "konto": 76241.38,
+    "tage": 396,
+    "richtig": 211
    },
    "Momentum": {
-    "konto": 75275.84,
-    "tage": 388,
-    "richtig": 199
+    "konto": 75633.02,
+    "tage": 396,
+    "richtig": 203
    },
    "Ausbruch (Turtle)": {
-    "konto": 79848.4,
-    "tage": 388,
-    "richtig": 221
+    "konto": 79849.76,
+    "tage": 396,
+    "richtig": 223
    },
    "Mean Reversion": {
     "konto": 80330.72,
-    "tage": 388,
-    "richtig": 223
+    "tage": 396,
+    "richtig": 225
    },
    "Buy the Dip": {
-    "konto": 72437.35,
-    "tage": 388,
-    "richtig": 167
+    "konto": 72848.73,
+    "tage": 396,
+    "richtig": 172
    },
    "Swing": {
-    "konto": 78432.81,
-    "tage": 388,
-    "richtig": 209
+    "konto": 78422.84,
+    "tage": 396,
+    "richtig": 211
    },
    "Saison: Sell in May": {
-    "konto": 73930.75,
-    "tage": 388,
-    "richtig": 171
+    "konto": 74371.7,
+    "tage": 396,
+    "richtig": 177
    },
    "Monatswechsel": {
-    "konto": 80386.27,
-    "tage": 388,
-    "richtig": 209
+    "konto": 80305.88,
+    "tage": 396,
+    "richtig": 211
    },
    "Ruhige Phasen": {
-    "konto": 73561.81,
-    "tage": 388,
-    "richtig": 188
+    "konto": 73756.03,
+    "tage": 396,
+    "richtig": 191
    }
   },
-  "halten_chf": 72384.83
+  "halten_chf": 72836.61
  },
  "verlauf": [
   {
@@ -10997,6 +11037,12 @@
    "bot": 76472.46,
    "halten": 72388.31,
    "daytrading": 130350.68
+  },
+  {
+   "datum": "2026-12-01",
+   "bot": 76479.24,
+   "halten": 72838.41,
+   "daytrading": 130532.86
   }
  ]
 }
