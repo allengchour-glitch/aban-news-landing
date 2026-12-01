@@ -40,7 +40,7 @@ def block(teile): return "<h2>Häufige Fragen</h2>" + "".join(teile)
 
 def bauen(h, n, ab, bis, med, mins):
     P = lambda nomen, g=50: f"Ab {chf(ab)} bis {chf(bis)}, der mittlere Einstiegspreis liegt bei {chf(med)}, und {anteil(mins, g, nomen)}."
-    WEIHNACHT = " Eine Lieferung vor Weihnachten ist im Direktversand nicht garantiert; das voraussichtliche Lieferfenster steht auf der Produktseite."
+    WEIHNACHT = " Eine Lieferung vor Weihnachten ist im Direktversand nicht garantiert."
     if h == "weihnachtspyjama-familie":
         return block([
             q("Welche Weihnachtspyjamas gibt es?", "Familien-Sets und Partnerlook-Pyjamas, dazu einzelne Pyjama-Sets und Hausanzüge. Die Motive reichen von Rentier und Elch über Weihnachtsbaum und Weihnachtsmann bis zu Karo- und Streifenmustern."),

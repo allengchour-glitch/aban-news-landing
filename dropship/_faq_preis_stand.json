@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-01T17:47:09Z",
+ "zeit": "2026-12-01T17:53:51Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -37,9 +37,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 16.90",
     "bis": "CHF 140.90",
-    "median": "CHF 31.40",
+    "median": "CHF 35.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [],
@@ -55,14 +55,37 @@
     "bis_einstieg": "CHF 140.90",
     "median": "CHF 35.90"
    },
-   "befunde": [
-    "damen-jacken-kunstfell: ab-Preis (CHF 14.90 → CHF 16.90)",
-    "damen-jacken-kunstfell: Median (CHF 31.40 → CHF 35.90)"
-   ]
+   "befunde": []
   },
   "weihnachtspyjama-familie": {
-   "block": false,
-   "grund": "kein «Häufige Fragen»"
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 155.90",
+    "median": "CHF 17.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 32,
+    "aktiv": 32,
+    "aktiv_onlineshop": 32,
+    "ab": "CHF 14.90",
+    "bis": "CHF 155.90",
+    "bis_einstieg": "CHF 26.90",
+    "median": "CHF 17.40"
+   },
+   "befunde": []
   },
   "weihnachten-2026": {
    "block": true,
@@ -81,9 +104,7 @@
      }
     ],
     "erreichen": [],
-    "ueber": [
-     300
-    ]
+    "ueber": []
    },
    "ist": {
     "produkte": 388,
@@ -94,9 +115,7 @@
     "bis_einstieg": "CHF 66.90",
     "median": "CHF 19.90"
    },
-   "befunde": [
-    "weihnachten-2026: «über 300 Artikel» (> 300 → 298)"
-   ]
+   "befunde": []
   },
   "tier-pullover": {
    "block": true,
@@ -159,12 +178,58 @@
    "befunde": []
   },
   "trinkbrunnen-katzen": {
-   "block": false,
-   "grund": "kein «Häufige Fragen»"
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 19.90",
+    "bis": "CHF 295.90",
+    "median": "CHF 40.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "die meisten",
+      "grenze": 5000,
+      "satz": "die meisten Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 25,
+    "aktiv": 25,
+    "aktiv_onlineshop": 25,
+    "ab": "CHF 19.90",
+    "bis": "CHF 295.90",
+    "bis_einstieg": "CHF 232.90",
+    "median": "CHF 40.90"
+   },
+   "befunde": []
   },
   "futterautomaten": {
-   "block": false,
-   "grund": "kein «Häufige Fragen»"
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 28.90",
+    "bis": "CHF 139.90",
+    "median": "CHF 74.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 46,
+    "aktiv": 46,
+    "aktiv_onlineshop": 46,
+    "ab": "CHF 28.90",
+    "bis": "CHF 139.90",
+    "bis_einstieg": "CHF 129.90",
+    "median": "CHF 74.40"
+   },
+   "befunde": []
   },
   "gliederarmbaender": {
    "block": true,
@@ -333,8 +398,34 @@
    "befunde": []
   },
   "weihnachtspullover": {
-   "block": false,
-   "grund": "kein «Häufige Fragen»"
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 32.90",
+    "median": "CHF 16.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 43,
+    "aktiv": 43,
+    "aktiv_onlineshop": 43,
+    "ab": "CHF 14.90",
+    "bis": "CHF 32.90",
+    "bis_einstieg": "CHF 28.90",
+    "median": "CHF 16.90"
+   },
+   "befunde": []
   },
   "futterautomat-fur-katze-527488": {
    "block": false,
@@ -522,14 +613,10 @@
   }
  },
  "ohne_block": [
-  "weihnachtspyjama-familie",
-  "trinkbrunnen-katzen",
-  "futterautomaten",
-  "weihnachtspullover",
   "futterautomat-fur-katze-527488"
  ],
- "bloecke": 17,
- "abweichungen": 3,
+ "bloecke": 21,
+ "abweichungen": 0,
  "geprueft": 22,
- "dauer_s": 16.3
+ "dauer_s": 12.0
 }
