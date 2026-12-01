@@ -490,3 +490,5 @@ gid://shopify/Product/16748941836679	baby-strampler-mit-schwester-bruder-aufdruc
 gid://shopify/Product/16749007274375	selbstverteidigungs-stift-mit-fenstersprecher-617500	Selbstverteidigungs-Stift mit Fenstersprecher
 gid://shopify/Product/16749016449415	sicherheitsstiefel-mit-verbundschutzkappe-8a78f0	Sicherheitsstiefel mit Verbundschutzkappe
 gid://shopify/Product/16750278214023	samtiger-wintermantel-fur-baby-lang-mit-reissv-357312	Samtiger Wintermantel für Baby, lang, mit Reissverschluss
+gid://shopify/Product/16750737817991	usb-tastatur-und-maus-set-082688	USB Tastatur und Maus Set
+gid://shopify/Product/16750819344775	barenkopf-print-baby-strampler-701824	Bärenkopf-Print Baby-Strampler

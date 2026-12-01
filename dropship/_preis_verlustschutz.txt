@@ -379999,3 +379999,5 @@
 56216386503041	heben	25.90	28.90	22.44	2026-12-01	mesh-casual-low-cut-sneaker-616800
 56216386535809	heben	25.90	28.90	22.77	2026-12-01	mesh-casual-low-cut-sneaker-616800
 56216386568577	heben	25.90	28.90	23.09	2026-12-01	mesh-casual-low-cut-sneaker-616800
+67871032607111	heben	27.90	34.90	27.79	2026-12-01	herren-rucksack-mit-grosser-kapazitat-337408
+67871032639879	heben	27.90	34.90	27.79	2026-12-01	herren-rucksack-mit-grosser-kapazitat-337408
