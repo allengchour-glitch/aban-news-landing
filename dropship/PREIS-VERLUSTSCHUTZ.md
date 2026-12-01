@@ -1,27 +1,19 @@
-# Preis-Verlustschutz — scharf 2026-12-01 20:00 UTC
+# Preis-Verlustschutz — scharf 2026-12-01 20:16 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **17** · Varianten gehoben: **205** · gesperrt (Faktor > 2.0): 9
-- Median-Faktor der Hebungen: 1.15× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 17 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **9** · Varianten gehoben: **57** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.23× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 9 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Damen Weihnachts-Hoodie | 15.90 | 17.37 | **21.90** | 1.38× |
-| Aufblasbare Outdoor-Matte | 25.90 | 22.62 | **28.90** | 1.12× |
-| Einseitig Schulter Gepflastertes Gerafftes Damen | 24.90 | 21.57 | **27.90** | 1.12× |
-| Multifunktionaler Fahrradhelm | 25.90 | 21.32 | **26.90** | 1.04× |
-| Keramik-Vase im Retro-Look | 25.90 | 21.61 | **27.90** | 1.08× |
-| Rose Gold Make-up-Bürsten-Set mit 14 Stück | 25.90 | 21.14 | **26.90** | 1.04× |
-| Automatischer Haarkräusler | 23.90 | 20.35 | **25.90** | 1.08× |
-| Drei-Pack reine Baumwollhandtücher | 25.90 | 20.93 | **26.90** | 1.04× |
-| Isolierter Sportbecher | 25.90 | 20.87 | **26.90** | 1.04× |
-| Kurzer Mantel aus Kunstfell mit Peter-Pan-Kragen | 25.90 | 40.98 | **50.90** | 1.97× |
-| Elegantes, tailliertes Slip-Kleid ohne Träger | 25.90 | 24.62 | **30.90** | 1.19× |
-| Anzuchtset für Setzlinge, 4-teilig | 25.90 | 20.76 | **26.90** | 1.04× |
-| Handgeknüpftes Hohl-Tassel-Halter-Kleid | 25.90 | 23.97 | **29.90** | 1.15× |
-| Weiche Fellstiefel mit dickem Auftritt | 25.90 | 36.60 | **45.90** | 1.77× |
-| Männliche V-Ausschnitt Blockstrickweste | 25.90 | 22.40 | **28.90** | 1.12× |
-| Stilvoller Mantel mit grossem Pelzkragen | 25.90 | 28.87 | **35.90** | 1.39× |
-| Mehrfarbiger Rüffelärmel-Blazer | 25.90 | 23.72 | **29.90** | 1.15× |
+| 8er-Set Verschachtelte Mahlzeiten-Schüsseln | 25.90 | 20.76 | **26.90** | 1.04× |
+| Decke mit Ärmeln und grossen Taschen | 25.90 | 25.41 | **31.90** | 1.23× |
+| Taktische wasserdichte Beintasche für Herren | 25.90 | 20.99 | **26.90** | 1.04× |
+| Wasserdichte Motorrad- und Velo-Tasche für Herre | 25.90 | 20.81 | **26.90** | 1.04× |
+| Faltbarer Kinder-Toilettensitz, spritzwassergesc | 25.90 | 24.07 | **30.90** | 1.19× |
+| Gepolstertes Stuhlkissen für Liegestühle | 22.90 | 24.63 | **30.90** | 1.35× |
+| K319 Wasserdichte Crossbody-Tasche | 24.90 | 20.58 | **25.90** | 1.04× |
+| Selbstklebende 3D Wandfliesen | 25.90 | 20.99 | **26.90** | 1.04× |
+| Gestricktes Kleid für den Alltag | 25.90 | 30.84 | **38.90** | 1.50× |

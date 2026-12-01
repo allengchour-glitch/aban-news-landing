@@ -60,6 +60,8 @@ ZIEL = {
     "marke-startech": "elektronik-technik", "tech-marken": "elektronik-technik", "refurbished": "elektronik-technik",
     "maker-elektronik": "elektronik-kleinteile", "beamer-projektoren": "beamer-heimkino", "elektriker-werkzeug": "werkzeug-maschinen",
     "indoor-grow": "outdoor-garten", "haustier-kuehlung": "sub-haustier", "arbeitskleidung": "fur-ihn", "reise-outdoor": "sub-reise",
+    # 01.12.2026: Menü-Einträge auf leere Seiten entfernt (menue_leere_entfernen.py) — «EU-Lager» (300 Produkte, alle DRAFT) → schnelle CH-Lager-Ware, Herbst → Jacken
+    "eu-lager-schnell": "blitzversand-schweiz", "herbst-favoriten": "jacken-outdoor",
     # Fan-Artikel (WM 2026 vorbei bzw. ohne Ware)
     "fan-zone-schweiz": "fussball-fanshop", "vereins-fanartikel": "fussball-fanshop", "wm-fussball-2026": "fussball-fanshop",
 }
