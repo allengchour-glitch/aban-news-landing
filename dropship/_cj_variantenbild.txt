@@ -9863,3 +9863,4 @@ gid://shopify/Product/15494984204673	zugeordnet	20	Kurzarmhemd mit Riemendetail
 gid://shopify/Product/15495082869121	zugeordnet	14	Rhinestone-besetzte Sandaletten mit offener Spitze
 gid://shopify/Product/15495083000193	zugeordnet	28	Retro-Sandalen mit Stiletto-Absatz
 gid://shopify/Product/15495083262337	zugeordnet	40	Minimalistische Blumen-Pantoletten mit dicker Sohle
+gid://shopify/Product/15522116796801	zugeordnet	24	Damen Pantoletten mit Kette und U-Knopf
