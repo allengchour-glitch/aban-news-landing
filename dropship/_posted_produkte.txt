@@ -698,3 +698,6 @@ name:dekosetglitzerkronleuchter
 name:elektrischedumplingmaschine
 pid:16751195455879
 slug:elektrische-dumpling-maschine
+name:knoblauchpresseausabsundedelstahl
+pid:16751009399175
+slug:knoblauchpresse-aus-abs-und-edelstahl
