@@ -1,12 +1,13 @@
 {
- "stand": "2026-12-01T13:53Z",
- "gescannt": 28,
- "ohne_kategorie_vorher": 28,
- "gesetzt": 17,
- "ohne_kategorie_nachher": 11,
+ "stand": "2026-12-01T14:35Z",
+ "gescannt": 22,
+ "ohne_kategorie_vorher": 22,
+ "gesetzt": 10,
+ "ohne_kategorie_nachher": 12,
  "fehler": 0,
  "unbekannte_typen": {
-  "Büro & Home Office": 11
+  "Büro & Home Office": 11,
+  "Baby & Kinder": 1
  },
  "scharf": true
 }
