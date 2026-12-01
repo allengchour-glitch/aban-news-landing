@@ -9855,3 +9855,11 @@ gid://shopify/Product/16748936200583	zugeordnet	32	Casual Running Sneaker für H
 gid://shopify/Product/16748941836679	zugeordnet	9	Baby-Strampler mit Schwester-Bruder Aufdruck, Kurzarm
 gid://shopify/Product/16749016449415	zugeordnet	76	Sicherheitsstiefel mit Verbundschutzkappe
 gid://shopify/Product/15523829023105	zugeordnet	10	Blaues Stickerei-Button Shirt mit Ausschnitt
+gid://shopify/Product/15494983516545	zugeordnet	48	Retro Color-Block Patchwork Plaid Hemd
+gid://shopify/Product/15494983745921	zugeordnet	48	Leinenhemd Kurzarm Slim Fit
+gid://shopify/Product/15494983975297	zugeordnet	15	Herrenhemd mit Stehkragen und Blumenmuster
+gid://shopify/Product/15494984139137	zugeordnet	96	Herren Hawaiihemd gestreift
+gid://shopify/Product/15494984204673	zugeordnet	20	Kurzarmhemd mit Riemendetail
+gid://shopify/Product/15495082869121	zugeordnet	14	Rhinestone-besetzte Sandaletten mit offener Spitze
+gid://shopify/Product/15495083000193	zugeordnet	28	Retro-Sandalen mit Stiletto-Absatz
+gid://shopify/Product/15495083262337	zugeordnet	40	Minimalistische Blumen-Pantoletten mit dicker Sohle
