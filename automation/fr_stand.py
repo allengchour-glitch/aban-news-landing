@@ -3,8 +3,8 @@
 
 Nur lesen. Druckt EINE Ampel-Zeile «FR: …» für den Aufseher:
   - Menü/Links/Policies: fehlende oder veraltete (outdated) fr-Felder
-  - Top-Produktseiten (Landeseiten 90 T, ACTIVE, ohne POD): Produkte mit < 3 fr-Keys
-  - Menü-Kollektionen: Kollektionen mit fehlenden fr-Feldern
+  - ECHTE /fr/-Landeseiten (ShopifyQL, 90 T, Menschen): Produkt/Kollektion/Artikel/Seite ohne, mit unvollständiger oder veralteter fr-Übersetzung
+    (seit 01.12.2026; vorher «Top-58 Produkte» nach deutschen Besuchen + Durchsicht aller 740 Menü-Kollektionen — beides nur noch mit FR_ALT=1)
   - WebPresence luxestyle.ch: ob fr als alternateLocale veröffentlicht ist
 Veraltet («outdated») heisst: der deutsche Text wurde geändert, die Übersetzung hinkt hinterher.
 Aufruf: python3 automation/fr_stand.py   (Shopify-Token wie kaufwille_zeile)."""
@@ -54,6 +54,65 @@ def top_produkte(n_soll=58):
             if gezaehlt >= n_soll:
                 return gezaehlt, luecken
     return gezaehlt, luecken
+
+
+def fr_landungen(tage=90):
+    """01.12.2026: das EHRLICHE Mass — welche /fr/-Seiten besuchen Französisch-Leser wirklich (ShopifyQL, Menschen), und tragen sie eine vollständige,
+    aktuelle fr-Übersetzung? (Das alte «Top-58 Produkte» zählte die meistbesuchten Seiten der DEUTSCHEN Besucher; gemessen 01.12.: von 78 französischen
+    Sitzungen in 90 T lagen 28 auf dem Rizinus-Ratgeber + -Produkt, die alte Zahl «54 ohne fr» sagte darüber nichts.)
+    → (sitzungen, seiten, luecken[(sitzungen, art, handle, grund)])"""
+    q = ("FROM sessions SHOW sessions GROUP BY landing_page_path WHERE human_or_bot_session = 'human' "
+         f"SINCE -{tage}d UNTIL today ORDER BY sessions DESC LIMIT 400")
+    rows = gql('query($q:String!){shopifyqlQuery(query:$q){tableData{rows}}}', {"q": q})['shopifyqlQuery']['tableData']['rows']
+    seiten, summe = [], 0
+    for r in rows:
+        p = (r.get('landing_page_path') or '').split('?')[0]
+        if not (p == '/fr' or p.startswith('/fr/')):
+            continue
+        s = int(float(r['sessions'])); summe += s
+        for art, rx in (('produkt', r'^/fr/products/([^/]+)'), ('kollektion', r'^/fr/collections/([^/]+)'),
+                        ('artikel', r'^/fr/blogs/[^/]+/([^/]+)'), ('seite', r'^/fr/pages/([^/]+)')):
+            m = re.match(rx, p)
+            if m:
+                seiten.append((s, art, unquote(m.group(1)))); break
+    ids = {}
+    for s, art, h in seiten:
+        if art == 'produkt':
+            d = gql('query($h:String!){x:productByIdentifier(identifier:{handle:$h}){id status}}', {"h": h})['x']
+            if d and d['status'] == 'ACTIVE':
+                ids[d['id']] = (s, art, h)
+        elif art == 'kollektion':
+            d = gql('query($h:String!){x:collectionByIdentifier(identifier:{handle:$h}){id}}', {"h": h})['x']
+            if d:
+                ids[d['id']] = (s, art, h)
+        elif art == 'artikel':
+            d = gql('query($q:String!){x:articles(first:1,query:$q){nodes{id}}}', {"q": f"handle:{h}"})['x']['nodes']
+            if d:
+                ids[d[0]['id']] = (s, art, h)
+        else:
+            d = gql('query($q:String!){x:pages(first:1,query:$q){nodes{id}}}', {"q": f"handle:{h}"})['x']['nodes']
+            if d:
+                ids[d[0]['id']] = (s, art, h)
+    luecken = []
+    lst = list(ids)
+    for i in range(0, len(lst), 10):
+        t = gql('query($ids:[ID!]!){ translatableResourcesByIds(first:10,resourceIds:$ids){ nodes{ resourceId translatableContent{ key value } translations(locale:"fr"){ key outdated } } } }',
+                {"ids": lst[i:i + 10]})['translatableResourcesByIds']['nodes']
+        for n in t:
+            soll = {c['key'] for c in n['translatableContent'] if (c['value'] or '').strip()} - {'handle'}
+            have = {x['key'] for x in n['translations']}
+            if not have:
+                grund = 'ohne fr'
+            elif not soll <= have:
+                grund = 'unvollständig'
+            elif any(x['outdated'] for x in n['translations']):
+                grund = 'veraltet'
+            else:
+                continue
+            s, art, h = ids[n['resourceId']]
+            luecken.append((s, art, h, grund))
+    luecken.sort(reverse=True)
+    return summe, len(seiten), luecken
 
 
 def menu_kollektionen():
@@ -108,18 +167,25 @@ def main():
         f, o = stand(typ)
         if f or o:
             warn = True; teile.append(f'{name} fehlt {f}/veraltet {o}')
-    n, luecken = top_produkte()
+    # 01.12.2026: ehrliches Mass = echte /fr/-Landeseiten (90 T). Das frühere «Top-58 Produkte ohne fr» (nach DEUTSCHEN Besuchen) und die Durchsicht aller
+    # 740 Menü-Kollektionen (≈150 Abfragen, brach im Aufseher regelmässig nach 200 s ab → «FR: unklar») sind nur noch auf Wunsch da (FR_ALT=1).
+    sitz, nseiten, luecken = fr_landungen()
     if luecken:
-        warn = True; teile.append(f'Top-{n} Produkte {len(luecken)} ohne fr ({", ".join(luecken[:3])})')
-    nk, fehl = menu_kollektionen()
-    if fehl:
-        warn = True; teile.append(f'Menü-Kollektionen {len(fehl)}/{nk} ohne fr')
+        warn = True
+        gs = sum(x[0] for x in luecken)
+        teile.append(f'/fr-Landeseiten {len(luecken)} von {nseiten} mit Lücke ({gs} von {sitz} Sitzungen/90 T): '
+                     + ', '.join(f'{h[:34]}×{s} {g}' for s, a, h, g in luecken[:4]))
+    n = nk = 0
+    if os.environ.get('FR_ALT') == '1':
+        n, alt_luecken = top_produkte()
+        nk, fehl = menu_kollektionen()
+        teile.append(f'(Info) Top-{n} DE-Produkte {len(alt_luecken)} ohne fr; Menü-Kollektionen {len(fehl)}/{nk} ohne fr')
     wp = [w for w in gql('{ webPresences(first:10){ nodes{ alternateLocales{locale} domain{ host } } } }')['webPresences']['nodes'] if w['domain'] and w['domain']['host'] == 'luxestyle.ch']
     alt = [l['locale'] for l in wp[0]['alternateLocales']] if wp else []
     live = 'fr' in alt
     if not live:
         teile.append(f'/fr NICHT veröffentlicht (WebPresence {alt}) — Betreiber-Klick oder webPresenceUpdate')
-    print(('⚠️ ' if warn else '') + 'FR: ' + ('; '.join(teile) if teile else f'vollständig (Menü, Policies, Top-{n}, {nk} Menü-Kollektionen), /fr live'))
+    print(('⚠️ ' if warn else '') + 'FR: ' + ('; '.join(teile) if teile else f'vollständig (Menü, Links, Policies; alle {nseiten} /fr-Landeseiten der letzten 90 T = {sitz} Sitzungen), /fr live'))
 
 
 if __name__ == '__main__':
