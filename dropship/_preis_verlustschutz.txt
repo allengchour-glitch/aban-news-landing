@@ -382252,3 +382252,5 @@
 67866061242759	heben	25.90	30.90	24.11	2026-12-01	maus-handkissen-plusch-97361c
 67866061341063	heben	25.90	30.90	24.11	2026-12-01	maus-handkissen-plusch-97361c
 67866061570439	heben	25.90	30.90	24.11	2026-12-01	maus-handkissen-plusch-97361c
+67870884921735	heben	25.90	26.90	20.99	2026-12-01	trendiger-rucksack-mit-grossem-fassungsvermoge-684032
+67870884954503	heben	25.90	26.90	20.99	2026-12-01	trendiger-rucksack-mit-grossem-fassungsvermoge-684032
