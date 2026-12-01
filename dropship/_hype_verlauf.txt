@@ -290,3 +290,25 @@
 2026-11-24	Sternenhimmel-Projektor	gid://shopify/Product/15481680593281	USB Weltraum Kapsel Sternenprojektor
 2026-11-24	Kuscheldecke	gid://shopify/Product/15511944626561	Husky Nap Pillow Kuscheldecke
 2026-11-24	Waffeleisen	gid://shopify/Product/16617711239559	Multifunktionaler Sandwich- und Waffelautomat
+2026-12-01	Wide-Leg-Jeans	gid://shopify/Product/15448636227969	Loose-Fit Wide-Leg Jeans für Damen
+2026-12-01	Gestreifter Pullover	gid://shopify/Product/15449499697537	Rosa Pullover mit Streifen
+2026-12-01	Beauty-Gerät	gid://shopify/Product/15510323528065	Silikon-Gesichtsreinigungsbürste
+2026-12-01	Schleckmatte Haustier	gid://shopify/Product/15510928261505	Leckmatte für Hunde & Katzen
+2026-12-01	Schlaf-Stützkissen	gid://shopify/Product/15504157016449	Rückenstützkissen für Sofa und Bett
+2026-12-01	Mini-Beamer	gid://shopify/Product/15481692193153	HD Smart Mini-Projektor für Home Office
+2026-12-01	Hygiene-Gadget	gid://shopify/Product/15483793244545	Automatischer Seifenspender
+2026-12-01	Shapewear	gid://shopify/Product/15499304370561	Atmungsaktiver Bauch- und Taillenformer nach der Geburt
+2026-12-01	Ladestation 3-in-1	gid://shopify/Product/15479516299649	Ultradünne MagSafe Powerbank 10'000 mAh
+2026-12-01	Haarglätter & Styler	gid://shopify/Product/15520388252033	2-in-1 Glätteisen & Lockenstab mit Display
+2026-12-01	Kerzenwärmer & Duft	gid://shopify/Product/15450853245313	Flammen Aroma Diffusor für Zuhause
+2026-12-01	Faszienrolle	gid://shopify/Product/15512275845505	Schaumstoff-Faszienrolle für Yoga & Massage
+2026-12-01	Wärme & Kuschel	gid://shopify/Product/15454161994113	Büro-Heizdecke mit Bauchstütze
+2026-12-01	Ringlicht	gid://shopify/Product/15480830755201	Selfie Stick Stativ mit LED-Ringlicht
+2026-12-01	Futterautomat	gid://shopify/Product/15503286075777	Automatischer Futter- und Wassernapf
+2026-12-01	Haustier-Spielzeug smart	gid://shopify/Product/15502658929025	Futterball-Wurfmaschine für Hunde
+2026-12-01	Sternenhimmel-Projektor	gid://shopify/Product/16732409069959	Projektions-Nachtlicht USB Sternenhimmellampe
+2026-12-01	Hunde-Trinkflasche	gid://shopify/Product/16745120989575	Zusammenklappbare Trinkflasche für Hunde 350 ml
+2026-12-01	Mini-Staubsauger	gid://shopify/Product/16613782323591	Kabelloser Mini-Staubsauger fürs Auto
+2026-12-01	Nackenmassagegerät	gid://shopify/Product/15450832372097	Intelligentes Nacken- und Schultermassagegerät
+2026-12-01	Kuscheldecke	gid://shopify/Product/15478168846721	Alpaka-Print Flanell-Decke für Zuhause
+2026-12-01	Heizjacke	gid://shopify/Product/15449424789889	Heizjacke mit USB-Anschluss
