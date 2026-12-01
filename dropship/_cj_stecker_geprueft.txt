@@ -1209,3 +1209,6 @@
 16744385315207	eu-variante-belegt	2026-11-29	RGB Stoffrunder Stehlampe mit App-Steuerung
 16745102737799	kein-stecker-merkmal	2026-11-29	Kapsel-Kaffeemaschine, schwarz, 0.5 L
 16745117188487	unklar-eu-vorhanden:EU/US	2026-11-29	RGB-Stehlampe mit Fernbedienung und Musikmodus
+16749005111687	mehrere-varianten	2026-12-01	Baby-Geschenkset mit Heissluftballon-Motiv
+16750776385927	kein-stecker-merkmal	2026-12-01	Multifunktionaler Business-Ordner mit kabellosem Ladegerät
+16750866694535	kein-stecker-merkmal	2026-12-01	Aufbewahrungsbeutel für Haartrockner und Accessoires

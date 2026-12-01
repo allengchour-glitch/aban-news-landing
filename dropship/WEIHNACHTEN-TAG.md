@@ -1,6 +1,6 @@
-# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-11-29 16:15 UTC
+# Tag «weihnachten» ohne Weihnachtsbezug — Stand 2026-12-01 07:29 UTC
 
-Aktiv mit Tag: 311 · verdient (Weihnachtswort im Titel): 307 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 4
+Aktiv mit Tag: 298 · verdient (Weihnachtswort im Titel): 294 · unverdient Partydeko: 0 → entfernt 0, Fehler 0 · unverdient andere Quelle (nur gemeldet): 4
 
 Regel: `data/weihnachten_tag_regel.json`.
 

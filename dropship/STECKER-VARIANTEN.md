@@ -1,9 +1,9 @@
-# Netzstecker je Variante — Stand 2026-11-29
+# Netzstecker je Variante — Stand 2026-12-01
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
-- Produkte in der Klasse: **77** · Urteile: {'ok-gesperrt': 72, 'sperren': 4, 'reiseadapter-ausgenommen': 1}
-- in diesem Lauf gesperrt: **46** Varianten · gedraftet: **0** · Fehler: 0
+- Produkte in der Klasse: **78** · Urteile: {'ok-gesperrt': 76, 'sperren-ohne-eu': 1, 'reiseadapter-ausgenommen': 1}
+- in diesem Lauf gesperrt: **1** Varianten · gedraftet: **0** · Fehler: 0
 - Varianten OHNE Steckerkennung werden nie angefasst (welche Version CJ schickt, ist nicht belegt).
 - Rueckweg je Produkt: `python3 automation/cj_stecker_pruefen.py --rueckweg <pid>` (Ledger `dropship/_cj_stecker_varianten.tsv`).
 
@@ -49,6 +49,10 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `16733173973383` Aromatherapie-Lampe mit Duftkerzenmelter | ok-gesperrt | 12 | CN:12 | 0 |
 | `16733847880071` Kabelloses Nachtschein mit Körpererkennung | ok-gesperrt | 1 | CN:1 | 1 |
 | `16734483153287` Dimmbares höhenverstellbares Nachtlicht mit Timer | ok-gesperrt | 8 | CN:8 | 0 |
+| `16742660833671` Ecklampe mit Farbwechsel | ok-gesperrt | 5 | AU:4,UK:4,US:5 | 13 |
+| `16743862534535` Aromatherapie-Wachs-Lampe mit Dimmer | ok-gesperrt | 8 | AU:8,UK:8,US:8 | 0 |
+| `16743862632839` Plasma-Lichtkugel 4″, 5″, 6″ | ok-gesperrt | 1 | AU:2,UK:2,US:1 | 15 |
+| `16744291762567` Pixel-LED Nachtlicht mit Bluetooth | ok-gesperrt | 2 | UK:2,US:2 | 0 |
 | `15449425379713` Ultraschall-Luftbefeuchter mit Aromatherapie | ok-gesperrt | 6 | CN:1 | 1 |
 | `15449431048577` Mini-Dampfbügel für unterwegs | ok-gesperrt | 7 | CN:5 | 0 |
 | `15450830668161` NEX 2-in-1 Fellpfleger: Föhn & Bürste für Haustier | ok-gesperrt | 3 | CN:2 | 1 |
@@ -82,7 +86,4 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15495214072193` Dual-Port USB-C Schnellladeadapter 20W | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
 | `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
 | `15495321584001` Smart Travel Charger mit Schnellladefunktion | reiseadapter-ausgenommen | 2 | AU:2,UK:2,US:2 | 2 |
-| `16742660833671` Ecklampe mit Farbwechsel | sperren | 5 | AU:4,UK:4,US:5 | 13 |
-| `16743862534535` Aromatherapie-Wachs-Lampe mit Dimmer | sperren | 8 | AU:8,UK:8,US:8 | 0 |
-| `16743862632839` Plasma-Lichtkugel 4″, 5″, 6″ | sperren | 1 | AU:2,UK:2,US:1 | 15 |
-| `16744291762567` Pixel-LED Nachtlicht mit Bluetooth | sperren | 2 | UK:2,US:2 | 0 |
+| `16741606130055` Aquatisches LED-Nachtlicht – Jellyfish | sperren-ohne-eu | 0 | US:1 | 3 |
