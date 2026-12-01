@@ -691,3 +691,4 @@ name:jeanskleidmitreverskragenundkurzen
 slug:fell-schnuffelmatte-fur-hunde
 pid:15508446314881
 slug:rhinestone-kalenderuhr-fur-herren
+slug:eleganter-kerzenhalter-gold-marmor
