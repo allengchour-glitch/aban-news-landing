@@ -197,7 +197,11 @@ def groq_leer(n, modelle):
     p = _groq_leer_marke(n)
     # 05.10.: das Groq-Tageskontingent ist ein GLEITENDES 24-h-Fenster («try again in 16m»), keine Mitternachts-Uhr —
     # für Vorrang-Aufrufer auf dem Reserve-Schlüssel gilt die Marke nur 20 min, sonst stand die Jury 6 h still.
-    gueltig = 1200 if (n == RESERVE_SCHLUESSEL and vorrang()) else LEER_GUELTIG_S
+    # 01.12.2026 (GEMESSEN 20:20 UTC): die Marken auf Schlüssel 1+2 (15:28 UTC gesetzt, 6 h gültig) hielten die Jury still, obwohl beide Schlüssel um 20:20
+    # wieder antworteten (Probe «Welche Farbe?» → 200, 1'303 Tokens) — YouTube/IG/TikTok bekamen 5 h lang keinen neuen Post, Gemini (402) und OpenAI (kein Guthaben)
+    # waren ebenfalls leer. Das 24-h-Fenster gleitet für ALLE Schlüssel; darum gilt die 20-Minuten-Marke für Vorrang-Aufrufer auf jedem Schlüssel, nicht nur
+    # auf dem Reserve-Schlüssel. Massenläufe (kein Vorrang) behalten die 6 h und hämmern nicht.
+    gueltig = 1200 if vorrang() else LEER_GUELTIG_S
     try:
         if time.time() - os.path.getmtime(p) >= gueltig:
             return False
