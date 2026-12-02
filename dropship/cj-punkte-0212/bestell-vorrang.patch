@@ -1,0 +1,268 @@
+--- a/automation/cj_takt.py
++++ b/automation/cj_takt.py
+@@ -77,6 +77,29 @@
+               "besuchte_seiten", "mobilfunk_netz", "cj_dispute")
+ VORRANG_MAX_S = float(os.environ.get("VORRANG_MAX_S", "5400"))
+ 
++# 02.12.2026 BESTELL-VORRANG (Spähtrupp cj-punkte): Der Bestell-Motor braucht je neue Bestellung ~3-4 Abfragen à 10 Punkte
++# (product/query, variant/query, freightCalculate ≈ 40 Punkte). Im Trockenbetrieb (Topf leer ab ~03:40 UTC, GEMESSEN 69 von 69
++# Messungen remaining 0-76) kann eine davon an 16900500 scheitern. Bekommt er sie nicht, setzt cj_order_engine die Flagge
++# /tmp/cj_bestell_vorrang (touch, alle 20 s erneuert); solange sie < 120 s alt ist, warten ALLE anderen (auch die
++# IMMER_FREI-Wächter und die Vorrang-Skripte) höchstens BESTELL_MAX_S. Kosten im Normalfall: 0 Punkte, 0 Wartezeit.
++BESTELL_KLASSE = ("cj_fulfill", "cj_order", "cj_zahlung", "bestell", "versand_stillstand", "paket_waechter", "cj_dispute", "cj_takt")
++BESTELL_FLAGGE = os.environ.get("CJ_BESTELL_FLAGGE", "/tmp/cj_bestell_vorrang")
++BESTELL_MAX_S = float(os.environ.get("BESTELL_MAX_S", "600"))
++BESTELL_FRISCH_S = 120
++
++
++def _bestell_vorrang_warten(name):
++    if any(name.startswith(v) for v in BESTELL_KLASSE):
++        return
++    ende = time.time() + BESTELL_MAX_S
++    while time.time() < ende:
++        try:
++            if time.time() - os.stat(BESTELL_FLAGGE).st_mtime > BESTELL_FRISCH_S:
++                return
++        except FileNotFoundError:
++            return
++        time.sleep(5)
++
+ 
+ # 24.09.2026 GLOBALER VORRANG: Server (luxe-waechter) und Cloud-Container teilen EIN CJ-Konto, aber jede Maschine hat
+ # ihre eigene Taktuhr und /tmp/cj_vorrang — der Server-Video-Indexer leerte den Eimer weiter, während hier der
+@@ -133,6 +156,7 @@
+ 
+ def _vorrang_warten():
+     name = _skript()
++    _bestell_vorrang_warten(name)   # 02.12.2026: Bestell-Klasse zuerst (siehe BESTELL_KLASSE)
+     if any(name.startswith(v) for v in VORRANG_SKRIPTE):
+         try:
+             with open(VORRANG_DATEI, "w") as f:
+--- a/automation/cj_takt.mjs
++++ b/automation/cj_takt.mjs
+@@ -16,10 +16,23 @@
+ const VORRANG_DATEI = '/tmp/cj_vorrang', VORRANG_SKRIPTE = ['cj_kosten_backfill', 'cj_video_backfill', 'auswahl_fehlt_messen', 'auswahl_nachruesten', 'masstabelle_probe'];   // 07.10.: Video-Nachtrag (siehe cj_takt.py)
+ const IMMER_FREI = ['cj_fulfill', 'cj_order', 'cj_zahlung', 'versand_stillstand', 'bestell', 'cj_takt', 'cj_ausgelistet', 'cj_ersatz', 'besuchte_seiten', 'mobilfunk_netz'];  // 10.10.: = cj_takt.py
+ const VORRANG_MAX_S = parseFloat(process.env.VORRANG_MAX_S || '5400');
++// 02.12.2026 BESTELL-VORRANG (= cj_takt.py): Flagge /tmp/cj_bestell_vorrang < 120 s alt → alle ausser der Bestell-Klasse warten (max 10 min).
++const BESTELL_KLASSE = ['cj_fulfill', 'cj_order', 'cj_zahlung', 'bestell', 'versand_stillstand', 'paket_waechter', 'cj_dispute', 'cj_takt'];
++const BESTELL_FLAGGE = process.env.CJ_BESTELL_FLAGGE || '/tmp/cj_bestell_vorrang';
++async function bestellVorrangWarten(name) {
++  if (BESTELL_KLASSE.some(v => name.startsWith(v))) return;
++  const ende = Date.now() + parseFloat(process.env.BESTELL_MAX_S || '600') * 1000;
++  while (Date.now() < ende) {
++    let alter; try { alter = Date.now() - fs.statSync(BESTELL_FLAGGE).mtimeMs; } catch { return; }
++    if (alter > 120000) return;
++    await sleep(5000);
++  }
++}
+ const ANTEIL = ['cj_video_reel_engine'];   // 28.09.: fester kleiner Anteil trotz Vorrang (siehe vorrangWarten)
+ const GRIND = ['cj_category_fill', 'cj_sku_import', 'cj_perpetual'];   // 26.11.: Grind-Anteil trotz Vorrang (siehe vorrangWarten)
+ async function vorrangWarten() {
+   const name = (process.argv[1] || '?').split('/').pop();
++  await bestellVorrangWarten(name);   // 02.12.2026: Bestell-Klasse zuerst
+   if (VORRANG_SKRIPTE.some(v => name.startsWith(v))) { try { fs.writeFileSync(VORRANG_DATEI, name); } catch {} return; }
+   if (IMMER_FREI.some(v => name.startsWith(v))) return;
+   // Globaler Vorrang (siehe cj_takt.py): Repo-Datei dropship/_cj_vorrang_global mit ISO-Enddatum → gemeinsamer Abstand je
+--- a/automation/cj_order_engine.py
++++ b/automation/cj_order_engine.py
+@@ -136,6 +136,43 @@
+ 
+ 
+ UNKLAR = "unklar"
++# 02.12.2026 (Spähtrupp cj-punkte): 16900500 «Insufficient API points» ist KEIN Fachfehler. vid_fuer() las ihn als «Variante nicht
++# gefunden» (Fehlalarm + 5 min Verzug je Versuch). Jetzt: bis zu PUNKTE_WARTEN_MAX × 20 s auf den Nachfluss (~65 Punkte/min) warten,
++# dabei die Flagge /tmp/cj_bestell_vorrang erneuern (cj_takt lässt alle anderen warten), danach «nächster Lauf» ohne Push.
++PUNKTE = "CJ-Punkte knapp (16900500)"
++BESTELL_FLAGGE = os.environ.get("CJ_BESTELL_FLAGGE", "/tmp/cj_bestell_vorrang")
++PUNKTE_WARTEN_MAX = int(os.environ.get("PUNKTE_WARTEN_MAX", "6"))
++
++
++def punkte_leer(d):
++    return str((d or {}).get("code")) == "16900500" or "Insufficient API points" in str((d or {}).get("message") or "")
++
++
++_FLAGGE_VON_MIR = False
++
++
++def bestell_vorrang():
++    """Flagge setzen/erneuern (ohne time-Modul: der Selbsttest ersetzt es)."""
++    global _FLAGGE_VON_MIR
++    try:
++        with open(BESTELL_FLAGGE, "a"):
++            pass
++        os.utime(BESTELL_FLAGGE, None)
++        _FLAGGE_VON_MIR = True
++    except Exception:
++        pass
++
++
++def bestell_vorrang_ende():
++    """Nur die selbst gesetzte Flagge löschen (cj_fulfill_engine/cj_variante_bild importieren dieses Modul)."""
++    global _FLAGGE_VON_MIR
++    if not _FLAGGE_VON_MIR:
++        return
++    _FLAGGE_VON_MIR = False
++    try:
++        os.remove(BESTELL_FLAGGE)
++    except Exception:
++        pass
+ 
+ 
+ def cj(path, body=None, einmal=False):
+@@ -148,7 +185,8 @@
+         a += ["-X", "POST", "-H", "Content-Type: application/json", "-d", json.dumps(body)]
+     a.append("https://developers.cjdropshipping.com" + path)
+     letzte = {}
+-    for att in range(4):
++    att, leer = 0, 0
++    while att < 4:
+         takt()
+         out = subprocess.run(a, capture_output=True, text=True).stdout
+         try:
+@@ -158,18 +196,23 @@
+         except Exception:
+             if einmal:
+                 return {"code": UNKLAR, "message": "Antwort leer/unlesbar — Anlage unklar, nächster Lauf prüft die CJ-Liste"}
+-            time.sleep(4); continue
++            att += 1; time.sleep(4); continue
++        # 02.12.2026: Punkte-Eimer leer → Bestell-Vorrang anmelden und auf den Nachfluss warten (verbraucht keinen der 4 Versuche)
++        if punkte_leer(d) and leer < PUNKTE_WARTEN_MAX:
++            leer += 1
++            bestell_vorrang()
++            time.sleep(20); continue
+         # CJ drosselt getAccessToken/Suchen; bei Drossel kurz warten statt aufgeben
+         if str(d.get("code")) in ("1600200", "1600201"):
+             letzte = d
+-            time.sleep(8 * (att + 1)); continue
++            att += 1; time.sleep(8 * att); continue
+         return d
+     return letzte if einmal else {}
+ 
+ 
+ def gql(q, v=None):
+     p = json.dumps({"query": q, "variables": v or {}})
+-    for versuch in range(4):
++    for versuch in range(10):   # 02.12.2026: 4 → 10 (3 von 753 Zyklen starben an «Throttled», Journal 02.12. 22071: die anderen Helfer 8 → 12)
+         r = subprocess.run(["curl", "-s", "--max-time", "50",
+                             f"https://{SHOP}/admin/api/2026-01/graphql.json",
+                             "-H", "X-Shopify-Access-Token: " + STOK,
+@@ -274,9 +317,13 @@
+     if zv and not s.upper().startswith("CJ"):
+         # Nicht-CJ-SKU mit freigegebenem Ersatz (Kristall-Set #1020): Variante direkt per vid, Auslistung prüfen.
+         d = cj(f"/api2.0/v1/product/variant/queryByVid?vid={urllib.parse.quote(zv)}")
++        if punkte_leer(d):
++            return None, PUNKTE
+         v = d.get("data") if isinstance(d.get("data"), dict) else None
+         if v and (v.get("vid") or "").upper() == zv.upper():
+             chk = cj(f"/api2.0/v1/product/query?pid={v.get('pid')}")
++            if punkte_leer(chk):
++                return None, PUNKTE
+             if str(chk.get("code")) == "1602002":
+                 return None, AUSGELISTET
+             return v, None
+@@ -293,6 +340,8 @@
+         if not SKU_FORM_B.fullmatch(vsku):
+             return None, f"SKU «{s}» passt zu keinem CJ-Schema"
+         d = cj(f"/api2.0/v1/product/query?variantSku={urllib.parse.quote(vsku)}")
++        if punkte_leer(d):
++            return None, PUNKTE
+         if str(d.get("code")) == "1602002":
+             return None, AUSGELISTET
+         data = d.get("data")
+@@ -308,9 +357,13 @@
+     # 27.09.2026 (#1019): variant/query liefert auch für AUSGELISTETE Produkte noch Varianten — LX1019 wurde angelegt,
+     # CJ lehnte erst beim Übergeben ab («Produkt entfernt»). Deshalb zuerst product/query: 1602002 = ausgelistet.
+     chk = cj(f"/api2.0/v1/product/query?pid={m.group(1)}")
++    if punkte_leer(chk):
++        return None, PUNKTE
+     if str(chk.get("code")) == "1602002":
+         return None, AUSGELISTET
+     d = cj(f"/api2.0/v1/product/variant/query?pid={m.group(1)}")
++    if punkte_leer(d):
++        return None, PUNKTE
+     vs = d.get("data") or []
+     if not vs:
+         return None, "keine-variante-bei-cj"
+@@ -610,6 +663,9 @@
+             produkte.append({"vid": v["vid"], "quantity": li["quantity"]})
+             ware_usd += float(v.get("variantSellPrice") or 0) * li["quantity"]
+             time.sleep(0.5)
++        if fehler and fehler.endswith(PUNKTE):
++            print(f"  {o['name']}: {PUNKTE} — nächster Lauf (kein Alarm)", flush=True)
++            continue
+         if fehler:
+             print(f"  {o['name']}: ⚠️ {fehler}", flush=True)
+             melde(f"{o['name']}-variante", f"⚠️ Bestellung {o['name']}: Variante nicht gefunden", f"{fehler[:180]}")
+@@ -709,6 +765,9 @@
+         ("Drossel 1600200, dann OK → 2 POSTs",     ['{"code":1600200}', '{"code":200,"data":{}}'],     True,  2, 200),
+         ("Drossel 4× → abgewiesen, kein unklar",   ['{"code":1600201}'] * 4,                           True,  4, 1600201),
+         ("Lesen ohne einmal: leer → 4 Versuche",   ["", "", "", ""],                                   False, 4, None),
++        ("Punkte leer 2×, dann OK → 3 Aufrufe",    ['{"code":16900500}'] * 2 + ['{"code":200,"data":{}}'], False, 3, 200),
++        ("Punkte dauerhaft leer → 1+6 Aufrufe",    ['{"code":16900500,"message":"Insufficient API points"}'] * 8, False, 1 + PUNKTE_WARTEN_MAX, 16900500),
++        ("Punkte leer, dann Drossel, dann OK",     ['{"code":16900500}', '{"code":1600200}', '{"code":200,"data":{}}'], False, 3, 200),
+     ]
+     fehler = 0
+     try:
+@@ -729,6 +788,44 @@
+     return fehler
+ 
+ 
++def selbsttest_punkte():
++    """02.12.2026: vid_fuer() darf 16900500 nie als «nicht gefunden» lesen; die Bestell-Flagge wird gesetzt und wieder gelöscht."""
++    g = globals()
++    alt_cj = g["cj"]
++    fehler = 0
++    leer = {"code": 16900500, "message": "Insufficient API points. Used today: 1, Remaining: 0"}
++    faelle = [
++        ("Form (b) variantSku",        "CJ-CJYD243817501AZ", None),
++        ("Form (a) numerische pid",    "CJ-2501090747091600500", None),
++        ("Ersatz-Zuordnung per vid",   "Z-TEST-ERSATZ", None),
++    ]
++    try:
++        g["zuordnung_vid"] = (lambda s, _alt=g["zuordnung_vid"]: "ABCDEF0123456789" if s == "Z-TEST-ERSATZ" else _alt(s))
++        g["cj"] = lambda pfad, body=None, einmal=False: leer
++        for name, sku, _ in faelle:
++            v, err = vid_fuer(sku, None)
++            ok = v is None and err == PUNKTE
++            fehler += not ok
++            print(f"  {'OK  ' if ok else 'FEHL'} vid_fuer(): {name} bei 16900500 → {err!r}")
++        # Punkte erst beim zweiten Aufruf leer (chk ok, variant/query leer) → trotzdem PUNKTE, nicht «keine-variante-bei-cj»
++        folge = [{"code": 200, "data": {"pid": "1"}}, leer]
++        g["cj"] = lambda pfad, body=None, einmal=False: folge.pop(0) if folge else leer
++        v, err = vid_fuer("CJ-2501090747091600500", None)
++        ok = v is None and err == PUNKTE
++        fehler += not ok
++        print(f"  {'OK  ' if ok else 'FEHL'} vid_fuer(): chk ok, variant/query 16900500 → {err!r}")
++        # Flagge: bestell_vorrang() legt sie an, bestell_vorrang_ende() löscht sie
++        bestell_vorrang()
++        da = os.path.exists(BESTELL_FLAGGE)
++        bestell_vorrang_ende()
++        weg = not os.path.exists(BESTELL_FLAGGE)
++        fehler += not (da and weg)
++        print(f"  {'OK  ' if da and weg else 'FEHL'} Flagge {BESTELL_FLAGGE}: gesetzt={da}, gelöscht={weg}")
++    finally:
++        g["cj"] = alt_cj
++    return fehler
++
++
+ def selbsttest():
+     """13.10.2026 (Hetzner-Plan Schritt 3): main() mit gefälschtem CJ/Shopify/Push — KEIN echter Aufruf, kein Push.
+     Je Fall: Rechner, Alter der Shopify-Bestellung, was die CJ-Liste beim 1./2./3. Lesen zeigt (3. = nach der Anlage),
+@@ -773,6 +870,7 @@
+          "fortura-1234"),
+     ]
+     fehler = selbsttest_cj_einmal()
++    fehler += selbsttest_punkte()
+     # 20.10.2026: Zeichensatz/Länge der variantSku (Form b)
+     for sku, soll in (("CJYDQXHB00011-BROWN-39", True), ("CJBJPFMZ00313-S0482A813 STYLE-Q10PCS", True), ("CJJZGJSD00802-7.5X7.5CM-Q4PCS", True),
+                       ("CJ" + "X" * 70, True), ("CJ" + "X" * 90, False), ("CJ;DROP", False), ("CJ/../x", False), ("ab", False)):
+@@ -847,4 +945,7 @@
+ if __name__ == "__main__":
+     if SELBSTTEST:
+         sys.exit(selbsttest())
+-    main()
++    try:
++        main()
++    finally:
++        bestell_vorrang_ende()   # 02.12.2026: eigene Flagge sofort freigeben (sonst läuft sie nach 120 s von selbst ab)

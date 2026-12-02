@@ -676,6 +676,9 @@ TAGE=14 timeout 60 python3 "$REPO_AUTO/kaufwille_zeile.py" 2>/dev/null || echo "
 # Jede Maschine legt stündlich dropship/_cj_takt_<host>.json ab (Aufrufe je Skript, letzte 60 min); hier werden
 # alle Berichte gezeigt — so ist sichtbar, wer den Eimer leert, bevor ein Nachtrag Tage hinterherhinkt.
 ( cd "$K_REPO" && python3 automation/cj_takt_bericht.py 2>/dev/null )
+# 02.12.2026 (Spähtrupp cj-punkte): der Takt-Bericht zählt AUFRUFE — cj_perpetual stand bei 5,9 %, verbrannte aber 39 % der Tagespunkte bei 0 Produkten.
+# Diese Zeile rechnet PUNKTE je Skript und warnt, wenn ≥ 10 % an Verbraucher ohne Ergebnis gehen (cj_perpetual/cj_trending_import).
+( cd "$K_REPO" && python3 automation/cj_punkte_anteil.py 2>/dev/null )
 for f in "$K_REPO"/dropship/_cj_takt_*.json; do
   [ -f "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('CJ-TAKT', d['host'], d['stunde'][5:16], '·', d['summe'], 'Aufrufe/h ·', ', '.join(f'{k} {v}' for k,v in list(d['skripte'].items())[:4]))" "$f" 2>/dev/null
 done

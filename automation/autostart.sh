@@ -42,7 +42,8 @@ if [ -f "$PB_A" ] && [ "$(tr -dc 0-9 < "$PB_A")" -gt "$(date -u +%s)" ] 2>/dev/n
 [ "$GRIND_AUS" = "1" ] && log "Grind pausiert (dropship/_GRIND_PAUSE_BIS / _GRIND_RUNNER_ZAHL) → kein CJ-Perpetual, kein Queue-Runner."
 
 # ── 1. CJ-Perpetual (Dauer-Import, PRIORITY aus Env oder Default) ──
-if [ "$GRIND_AUS" = "0" ] && [ -s /tmp/cj_token.json ] && ! running 'cj_perpetual.mjs'; then
+# 02.12.2026: Not-Aus nur für den Perpetual-Treiber (Spähtrupp cj-punkte: 0 Produkte in 10 Tagen, 39,5 % der Tagespunkte) — Datei anlegen = aus, löschen = wieder an.
+if [ "$GRIND_AUS" = "0" ] && [ ! -f dropship/_CJ_PERPETUAL_AUS ] && [ -s /tmp/cj_token.json ] && ! running 'cj_perpetual.mjs'; then
   CJT=$(python3 -c "import json;print(json.load(open('/tmp/cj_token.json'))['accessToken'])")
   CJ_TOKEN="$CJT" WAREHOUSE="${WAREHOUSE:-DE}" \
     PRIORITY="${PRIORITY:-cjelektronik,cjgadgets,gaming,cjdamen,cjherren,kueche,cjhome}" \

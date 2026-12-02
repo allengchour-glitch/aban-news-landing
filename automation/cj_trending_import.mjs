@@ -251,7 +251,8 @@ for(let page=PSTART;page<PSTART+PAGES;page++){
  const j=await cj(`/product/list?pageSize=50&pageNum=${page}&orderBy=listedNum`); await sleep(1100);
  const list=(j.data&&j.data.list)||[];
  if(!list.length){
-  if(j.code===200||j.code===0){fs.writeFileSync(CURF,'1');console.log(`Katalog-Ende bei Seite ${page} — Cursor auf 1 zurückgesetzt.`);break;}
+  // 02.12.2026: 1600300 «the max offset is 6000» = Katalog-Ende (wie cj_category_fill.mjs seit 07.09.) — vorher «überspringe» × PAGES, Cursor seit 03.08. auf 122
+  if(j.code===200||j.code===0||Number(j.code)===1600300){fs.writeFileSync(CURF,'1');console.log(`Katalog-Ende bei Seite ${page} — Cursor auf 1 zurückgesetzt.`);break;}
   console.log(`Seite ${page}: API-Fehler code=${j.code} — überspringe (Cursor bleibt).`);continue;
  }
  lastPage=page;

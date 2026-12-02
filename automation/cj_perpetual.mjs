@@ -14,6 +14,11 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { takt as cjTakt } from './cj_takt.mjs';  // 21.09.: reservierte Startzeiten gegen CJs 1/s-Drossel
 
+// 02.12.2026 (Spähtrupp cj-punkte): Not-Aus-Datei. GEMESSEN 02.12. (00:21-19:21 UTC): 563 Probe-Aufrufe (product/list = 50 Punkte) + 770
+// Sweep-Aufrufe (cj_trending_import, Cursor seit 03.08. auf Seite 122 > API-Decke offset 6000 → jede Seite 1600300) ≈ 66'700 von 168'800
+// Punkten (39,5 %), 0 neue Produkte (cj_perp.log: 0 «✅» seit 23.11.). Die Gruppen deckt die Runner-Rotation (cj_runner*, Queue) schon ab.
+if (fs.existsSync('dropship/_CJ_PERPETUAL_AUS')) { console.log('cj_perpetual AUS (dropship/_CJ_PERPETUAL_AUS)'); process.exit(0); }
+const SWEEPS = process.env.PERPETUAL_SWEEPS === '1';   // Stufe 3/4 (cj_trending_import) nur noch ausdrücklich
 let CJT = (process.env.CJ_TOKEN || '').trim();
 if (!CJT && fs.existsSync('/tmp/cj_token.json')) {
   try { const j = JSON.parse(fs.readFileSync('/tmp/cj_token.json', 'utf8')); CJT = (j.accessToken || j.data?.accessToken || '').trim(); } catch {}
@@ -41,7 +46,8 @@ const PROBE_CAT = 'D2432903-0D4E-4787-886F-D3D9DA7890D9'; // Lady Dresses (Kleid
 async function points() {
   try {
     await cjTakt();
-    const r = await fetch(`https://developers.cjdropshipping.com/api2.0/v1/product/list?pageSize=1&pageNum=1&categoryId=${PROBE_CAT}`, { headers: { 'CJ-Access-Token': CJT } });
+    // 02.12.2026: Messsonde kostenlos (product/productComments = 0 Punkte, pointsInfo steht in jeder Antwort; dieselbe Sonde wie besuchte_seiten_lieferbar.py). Vorher product/list = 50 Punkte je Messung.
+    const r = await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/productComments?pid=2064920992690323457&pageNum=1&pageSize=1', { headers: { 'CJ-Access-Token': CJT } });
     const j = await r.json();
     return { code: j.code, remaining: j.pointsInfo?.remaining ?? null, used: j.pointsInfo?.usedToday ?? null };
   } catch (e) { return { code: -1, remaining: null, used: null }; }
@@ -98,7 +104,7 @@ do {
     await run(g, REST_CAP, { MAXPAGE: '12', PERCAT: '20', GSLEEP: '3500', CJSLEEP: '900' });
   }
   // 3) Video-Kategorie kopieren: nur Produkte MIT CJ-Video (User 2026-07-06)
-  if (!exhausted(await points())) {
+  if (SWEEPS && !exhausted(await points())) {
     console.log(`[${now()}] Stufe 3: VIDEO-Sweep (nur Produkte mit CJ-Video).`);
     await new Promise(res => {
       const env = { ...process.env, CJ_TOKEN: CJT, VIDEO_ONLY: '1', CAP: '120', PAGES: '40', GSLEEP: '3500', CJSLEEP: '1400' };
@@ -107,7 +113,7 @@ do {
     });
   }
   // 4) "CJ ALLES": globaler Sweep durch den ganzen Katalog (Cursor merkt sich die Seite)
-  if (!exhausted(await points())) {
+  if (SWEEPS && !exhausted(await points())) {
     console.log(`[${now()}] Stufe 4: CJ-ALLES-Sweep (globaler Katalog, Cursor-Fortsetzung).`);
     await runAllSweep();
   }
