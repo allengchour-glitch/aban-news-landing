@@ -617,6 +617,11 @@ def main():
     # 13.10.2026 (A7): rechnet das Theme noch mit derselben Bearbeitung + Transit wie die Kasse?
     try:
         tb, md5 = theme_live(einstellung)
+        try:   # 02.12.2026: Feiertage zählen in der Kasse nicht als Werktag — tragen alle vier Vorlagen die Regel noch? (lieferdatum_feiertage_0312.py)
+            from lieferdatum_feiertage_0312 import befunde as _feiertage_befunde
+            tb = list(tb) + _feiertage_befunde(gql)
+        except Exception as _e:  # noqa: BLE001
+            tb = list(tb) + [f"Feiertags-Prüfung unklar ({type(_e).__name__})"]
         stand["theme_kassendatum"] = {"befunde": tb, "md5": md5}
     except Exception as e:  # noqa: BLE001
         tb = [f"unklar ({type(e).__name__}: {str(e)[:100]})"]
