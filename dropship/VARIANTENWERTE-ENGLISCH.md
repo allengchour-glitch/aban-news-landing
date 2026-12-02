@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-02 12:00 UTC, Stand 2026-12-02 12:11 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-02 12:00 UTC, Stand 2026-12-02 12:18 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **5'426**
-- Optionen mit englischen Werten (Kandidaten): 224
+- Produkte gesehen: **14'444**
+- Optionen mit englischen Werten (Kandidaten): 632
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 551
+- Werte mit unbekanntem Wort (unverändert): 1'765
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 12
-- übersprungen «kleidungsstueck-im-wert»: 9
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -23,6 +23,7 @@
 - `15447962091905` [Farbe] **Partnerlook Herbst Sweatshirts für Eltern & Kinder** — overall, pullover: Sweater Autumn-90cm | Sweater Autumn-100cm | Sweater Autumn-110cm | Sweater Autumn-120cm | Sweater Autumn-130cm | Sweater Autumn-140cm | Sweater Autumn-150cm | Sweater Autumn-Adult S
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
+- `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -40,6 +41,17 @@
 - `15447606657409` [Farbe] leinenhemd-kurzarm-fur-herren-605000: Marineblaublau → Marineblau
 - `15447889740161` [Farbe] sonnen-cape-im-retro-stil-617300: White Color → Weiss
 - `15448539922817` [Farbe] eleganter-casual-jumpsuit-mit-weitem-bein-613100: Lemon Green → Zitronengrün
+- `15449432555905` [Farbe] ems-bauch-und-muskel-trainer-b08b29: A Set1 → A Set 1; A Set2 → A Set 2; Set2 → Set 2; Set1 → Set 1; Yellow 3pcs → Gelb · 3 Stück
+- `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
+- `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
+- `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -65,5 +77,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 37, `diamond` 36, `powder` 30, `opp` 20, `deer` 19, `degrees` 17, `chain` 16, `tea` 14, `one` 13, `hat` 10, `insert` 9, `blossom` 8, `rope` 8, `to` 8, `cherry` 7, `bag` 7, `hot` 7, `glittering` 7, `soft` 7, `washed` 7, `elegant` 6, `size` 6, `snake` 6, `handle` 6, `gun` 6, `electric` 6, `color` 6, `machine` 6, `waist` 6, `ice` 6, `stone` 6, `three` 5, `bright` 5, `milk` 5, `storage` 5, `papa` 5, `mama` 5, `hunde` 5, `halstuch` 5, `meter` 5, `plugin` 4, `models` 4, `touch` 4, `drill` 4, `gallium` 4, `nitride` 4, `4x` 4, `⟨satzbau:material-vor-farbe⟩` 4, `⟨satzbau:adjektivfolge⟩` 4, `fog` 4, `c1color` 4, `c2color` 4, `c3color` 4, `c4color` 4, `c5color` 4, `ski` 4, `gloves` 4, `charming` 4, `crotch` 4, `otg` 4
+`⟨satzbau:adjektiv-vor-nomen⟩` 98, `powder` 70, `diamond` 37, `high` 27, `end` 26, `plush` 24, `cherry` 23, `eyelashes` 23, `opp` 22, `four` 21, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 19, `lamp` 19, `holder` 19, `line` 18, `of` 18, `size` 17, `tea` 17, `degrees` 17, `carbon` 17, `⟨satzbau:praeposition⟩` 17, `elegant` 15, `pin` 15, `blossom` 15, `tc` 15, `strawberry` 15, `shell` 14, `lotus` 14, `to` 14, `the` 14, `rain` 14, `cup` 13, `bag` 12, `dragon` 12, `waist` 12, `titanium` 12, `sunflower` 12, `three` 11, `⟨satzbau:adjektivfolge⟩` 11, `deep` 11, `festive` 11, `hat` 10, `color` 10, `fiber` 10, `ding` 10, `milk` 9, `hot` 9, `zircon` 9, `insert` 9, `root` 9, `ice` 9, `cocoa` 9, `stone` 9, `promax` 9, `ball` 9
 
