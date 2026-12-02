@@ -134,6 +134,14 @@ def selbsttest():
     pr("Dubletten normalisiert", l == ["halloween"])
     pr("Vielfalt: Sternenhexe → hexe", vielfalt_schluessel("Kostüm Sternenhexe", ["vampir", "hexe"]) == "hexe")
     pr("Vielfalt: kein Stamm", vielfalt_schluessel("Kostüm Pilot", ["hexe"]) is None)
+    # 02.12.2026: «Aromatherapie-Lampe mit Duftkerzenmelter» stand in der Familie kerze, ist aber keine Kerze, und die Präfix-Suche
+    # findet «kerze» mitten im Kompositum nie → die Messung meldete täglich «kerze 5/6 unter 6/8». Gegen die ECHTE Regeldatei geprüft
+    # (nicht gegen eine Kopie), damit ein Rückbau von `melter` in der JSON diesen Test rot macht.
+    kerze = next((f for f in json.load(open(REGEL))["familien"] if f["name"] == "kerze"), {})
+    pr("kerze: Kerzenmelter-Lampe ist keine Kerze", not passt(kerze, "Aromatherapie-Lampe mit Duftkerzenmelter", [], 3))
+    pr("kerze: echte Kerzen bleiben (Gegenprobe)", all(passt(kerze, t, [], 3) for t in (
+        "Goldbeschichtete Kerze mit Geburtstagsnachricht", "Aromatherapie-Lampe mit Duftkerze und Räucherstäbchen",
+        "LED Teelichter flackernd batteriebetrieben", "Kugelförmige Aromakerze für festliche Dekoration")))
     print(f"SELBSTTEST {ok}/{n}")
     return 0 if ok == n else 1
 
