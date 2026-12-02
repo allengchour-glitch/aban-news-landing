@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 14:10 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 16:29 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 184 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 190 · **104 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 87, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 85 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -52,6 +52,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`) | 8 | 8 | 2.35–3.56 | 17.90 | Red bronze-A5, Green bronze-A6, Silver-A6, Deep red-A5 |
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
+| 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`) | 7 | 7 | 4.53–5.06 | 22.90 | Dark Blue, Blue, T9 Upgraded Black and White, T9wetdryseparationblackandwhit |
 | Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`) | 6 | 6 | 22.89–61.39 | 95.90 | Dark green-35Add5L, Red-35Add5L, Orange-35Add5L, Black-35Add5L |
 | LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`) | 6 | 6 | 8.29–30.73 | 50.90 | 2pcs Coffee, 3pcs Coffee, 2pcs White, 3pcs White |
@@ -96,6 +97,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Ingwer-Massagecreme 50 g (`ingwer-massagecreme-50-g-023616`) | 3 | 3 | 0.67–1.65 | 16.90 | Photo Color-20G, Photo Color-30G, Photo Color-50G |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
+| Handbuch Geschenkbox Set 33 × 24,5 cm (`handbuch-geschenkbox-set-33-24-5-cm-648576`) | 3 | 3 | 4.01–4.01 | 19.90 | 1, 2, 3 |
 | Acryl-Berglicht 40 cm × 14,2 cm (`acryl-berglicht-40-cm-14-2-cm-483712`) | 2 | 2 | 23.86–28.35 | 41.90 | LED modeling light-40cmX14.2cm-220V US, LED modeling light-50cmX17.76cm-220V US |
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |
@@ -106,3 +108,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`) | 2 | 2 | 6.47–19.53 | 61.90 | Seven piece set, Nine piece set |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
+| Ergonomische Handstütze für Arm – Schwarz (`ergonomische-handstutze-fur-arm-schwarz-857984`) | 2 | 2 | 5.76–5.76 | 41.90 | Black, White |
+| Interaktiver Hundespielball 15 cm, leuchtgelb/weiss (`interaktiver-hundespielball-15-cm-leuchtgelb-w-630600`) | 2 | 2 | 7.12–7.12 | 18.90 | Fluorescent Yellow-15cm, White-15cm |
