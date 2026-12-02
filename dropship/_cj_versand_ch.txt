@@ -1722,3 +1722,5 @@ gid://shopify/Product/15443502104961	ok	Smartwatch «SmartOne» · Fitness & Anr
 gid://shopify/Product/16743498547591	nicht-versendbar	Katzenbaum mit integrierter Kratzstange und Schlafplatz
 gid://shopify/Product/16744056455559	ok	Keramische Wasserbrunnen-Nachtlampe
 gid://shopify/Product/16750992458119	ok	Vertikaler Uhrenbeweger aus Holz
+gid://shopify/Product/16745115353479	ok	2 kW Standheizung für Auto, LKW und Wohnmobil
+gid://shopify/Product/16752585867655	ok	Stein-Aufbewahrungsschale Pandora 40×30×4 cm
