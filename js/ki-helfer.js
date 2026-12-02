@@ -22,6 +22,8 @@
     offerte: ["Guten Tag, wir möchten unser Wohnzimmer (ca. 25 m², Decke und Wände) neu streichen lassen. Wann hätten Sie Zeit und was kostet das ungefähr?", "Hallo, bitte Offerte für 6 Fensterrahmen streichen, Altbau in Winterthur. Danke, M. Keller"],
     mail: ["Haben Sie am Samstag geöffnet? Und kann man bei Ihnen auch mit TWINT bezahlen?", "Ich habe vor zwei Wochen eine Anfrage geschickt und noch nichts gehört. Ist das noch aktuell?"],
     bewertung: ["⭐⭐⭐⭐⭐ Sehr sauber gearbeitet, pünktlich und freundlich. Gerne wieder!", "⭐⭐ Arbeit ok, aber zwei Tage später als abgemacht und niemand hat Bescheid gegeben."],
+    nachfassen: ["Offerte vom 10. November an Familie Keller, Wohnzimmer streichen, CHF 1'240. Noch keine Antwort.", "Offerte für 6 Fensterrahmen an Herrn Meier geschickt, vor 2 Wochen."],
+    einwand: ["Ihr seid 400 Franken teurer als die andere Offerte, die wir bekommen haben.", "Das ist uns zu teuer. Geht es nicht günstiger?"],
     social: ["Wir haben ab Montag eine neue Lehrtochter im Team", "Herbstaktion: Fensterläden auffrischen vor dem Winter"],
   };
   // Demo: Beispielfirmen je Branche (die Malerei nutzt BEISPIELE oben)
@@ -31,26 +33,36 @@
       offerte: ["Hoi, ich heirate im Juni und brauche Hochsteckfrisur und Make-up für mich und zwei Brautjungfern. Was würde das kosten?", "Was kostet bei euch Färben und Schneiden für schulterlange Haare?"],
       mail: ["Habt ihr am Samstagmorgen noch einen Termin frei? Kann ich mit TWINT zahlen?", "Ich muss meinen Termin morgen um 10 Uhr leider absagen, bin krank. Ist das ein Problem?"],
       bewertung: ["⭐⭐⭐⭐⭐ Super Schnitt, endlich jemand, der zuhört!", "⭐⭐ Musste trotz Termin 25 Minuten warten, und die Farbe ist dunkler als besprochen."],
+      nachfassen: ["Brautfrisur-Anfrage von Frau Bianchi vom 3. November, Preis noch nicht bestätigt.", "Angebot Färben und Schnitt an Lara geschickt, keine Antwort."],
+      einwand: ["CHF 95 fürs Färben ist mir zu viel, im Salon um die Ecke kostet es 70.", "Warum ist Damenschnitt teurer als Herrenschnitt?"],
       social: ["Neue Mitarbeiterin Lea ab Dezember im Team", "Weihnachtsgutscheine jetzt im Salon erhältlich"] } },
     elektriker: { name: "Elektro Muster AG", label: "Elektriker", bsp: {
       offerte: ["Guten Tag, wir möchten in unserer Garage eine Wallbox für unser Elektroauto installieren lassen. Was kostet das ungefähr?", "Bitte Offerte für 4 neue Steckdosen im Wohnzimmer, Altbau Luzern."],
       mail: ["Bei uns ist seit heute Morgen in der Küche der Strom weg, die Sicherung springt immer wieder raus. Können Sie kommen?", "Wie lange dauert es ungefähr, bis Sie einen Termin für eine Lampenmontage haben?"],
       bewertung: ["⭐⭐⭐⭐⭐ Schnell, sauber und hat alles erklärt.", "⭐⭐ Rechnung war deutlich höher als am Telefon gesagt."],
+      nachfassen: ["Offerte Wallbox an Familie Huber vom 20. Oktober, CHF 1'450, keine Rückmeldung.", "Offerte 4 Steckdosen an Frau Roth, vor 10 Tagen geschickt."],
+      einwand: ["Ein anderer Elektriker macht die Wallbox für 1'100.", "Die Anfahrt von 45 Franken finde ich übertrieben."],
       social: ["Wir installieren jetzt auch Wallboxen", "Tipp: FI-Schalter einmal im Jahr testen"] } },
     restaurant: { name: "Restaurant Muster", label: "Restaurant", bsp: {
       offerte: ["Guten Tag, wir sind eine Firma mit 25 Personen und suchen für den 12. Dezember einen Raum mit Weihnachtsessen. Haben Sie Platz und was kostet ein Menü?", "Können wir bei Ihnen für 14 Personen einen Geburtstag feiern? Mit Apéro."],
       mail: ["Habt ihr auch vegane Gerichte? Und darf mein Hund mit?", "Ich habe gestern meinen Schal bei euch liegen lassen, grau, Wolle. Habt ihr ihn gefunden?"],
       bewertung: ["⭐⭐⭐⭐⭐ Beste Rösti der Stadt und super freundlicher Service!", "⭐⭐ Essen gut, aber wir haben 50 Minuten auf die Hauptspeise gewartet."],
+      nachfassen: ["Angebot Weihnachtsessen für Firma Muster AG, 25 Personen, 12. Dezember, noch nicht bestätigt.", "Anfrage Geburtstag 14 Personen, Menüvorschlag vor einer Woche geschickt."],
+      einwand: ["52 Franken pro Person für das Gruppenmenü ist uns zu viel.", "Können wir das Menü auch ohne Dessert günstiger haben?"],
       social: ["Neu: Wildkarte ab Oktober", "Mittagsmenü der Woche"] } },
     garage: { name: "Garage Muster GmbH", label: "Garage", bsp: {
       offerte: ["Guten Tag, mein VW Golf (2017, 95 000 km) muss in die MFK. Was kostet die Vorbereitung ungefähr?", "Bitte Offerte für Winterreifen wechseln und einlagern, 4 Räder auf Felgen."],
       mail: ["Beim Bremsen quietscht es seit einer Woche. Ist das gefährlich und wann haben Sie Zeit?", "Kann ich während der Reparatur einen Ersatzwagen haben?"],
       bewertung: ["⭐⭐⭐⭐⭐ Ehrlich beraten, nicht mehr gemacht als nötig.", "⭐⭐ Auto war einen Tag später fertig als versprochen, niemand hat angerufen."],
+      nachfassen: ["Kostenvoranschlag Bremsen an Herrn Frei, CHF 640, seit 8 Tagen keine Antwort.", "Offerte MFK-Vorbereitung Golf an Frau Kunz geschickt."],
+      einwand: ["Die Garage im Nachbardorf macht den Service für 220 Franken.", "145 Franken Stundenansatz ist sehr hoch."],
       social: ["Jetzt Termin für den Reifenwechsel buchen", "Wir haben eine neue Diagnose-Station"] } },
     treuhand: { name: "Treuhand Muster AG", label: "Treuhand", bsp: {
       offerte: ["Guten Tag, ich habe eine Einzelfirma (Grafikdesign) und suche jemanden für Buchhaltung und Steuererklärung. Was kostet das pro Jahr?", "Wir gründen eine GmbH und brauchen Hilfe bei Buchhaltung und MWST. Bitte um Offerte."],
       mail: ["Bis wann muss ich meine Unterlagen für die Steuererklärung 2026 abgeben?", "Ich habe einen Brief vom Steueramt bekommen, den ich nicht verstehe. Können Sie das anschauen?"],
       bewertung: ["⭐⭐⭐⭐⭐ Kompetent und schnell, endlich Ordnung in der Buchhaltung.", "⭐⭐ Musste dreimal nachfragen, bis ich eine Antwort bekam."],
+      nachfassen: ["Offerte Buchhaltung Einzelfirma an Herrn Weber, CHF 120 pro Monat, vor 2 Wochen.", "Angebot Jahresabschluss GmbH an Muster Design GmbH, noch offen."],
+      einwand: ["Ein Online-Anbieter macht die Steuererklärung für 99 Franken.", "Warum kostet die Buchhaltung jeden Monat etwas, auch wenn wenig läuft?"],
       social: ["Erinnerung: Steuerunterlagen bis Ende März", "Neu im Team: unsere Lernende Sara"] } },
   };
   var BRANCHE_WORT = [[/coiffeur|friseur|barbershop|kosmetik|nagel|wimpern|haar/, "coiffeur"], [/elektr|solar|smart-home|waermepump|ladestation/, "elektriker"],
@@ -60,8 +72,8 @@
     try { var c = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase(); for (var i = 0; i < BRANCHE_WORT.length; i++) if (BRANCHE_WORT[i][0].test(c)) return BRANCHE_WORT[i][1]; } catch (e) {}
     return "maler";
   }
-  var TITEL = { offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
-  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
+  var TITEL = { offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
+  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
   function werkzeug(root, opt) {
@@ -149,7 +161,7 @@
     var h = location.hash.match(/k=([A-Za-z0-9_-]+)/); if (h) { speicher(KEY, decodeURIComponent(h[1])); history.replaceState(null, "", location.pathname); }
     var key = function () { return speicher(KEY) || ""; }, stand = null, wz;
     var bereiche = $$("[data-bereich]"), knoepfe = $$(".kh-menue button[data-ziel]");
-    function zeige(b) { bereiche.forEach(function (x) { x.hidden = x.dataset.bereich !== b; }); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); if (["offerte", "mail", "bewertung", "social"].indexOf(b) >= 0) { zeige("werkzeug"); wz.setze(b); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); } }
+    function zeige(b) { bereiche.forEach(function (x) { x.hidden = x.dataset.bereich !== b; }); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(b) >= 0) { zeige("werkzeug"); wz.setze(b); knoepfe.forEach(function (k) { k.setAttribute("aria-current", String(k.dataset.ziel === b)); }); } }
     knoepfe.forEach(function (k) { k.addEventListener("click", function () { zeige(k.dataset.ziel); }); });
     function anmelden(text) { $("#anmelden").hidden = false; $("#arbeitsplatz").hidden = true; if (text) meld($("#anm-meld"), text, "fehler"); }
     $("#anm-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#anm-key").value.trim(); if (!/^kh_[A-Za-z0-9_-]{20,80}$/.test(v)) { meld($("#anm-meld"), "Das sieht nicht wie ein Zugangsschlüssel aus (beginnt mit kh_).", "fehler"); return; } speicher(KEY, v); laden(); });
@@ -163,7 +175,7 @@
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
       $("#balken").style.width = Math.min(100, Math.round(100 * stand.genutzt / stand.limit)) + "%";
       $("#abo-status").textContent = { trialing: "Testphase", active: "aktiv", past_due: "Zahlung offen", canceled: "gekündigt", unbekannt: "wird geprüft" }[stand.status] || stand.status;
-      knoepfe.forEach(function (k) { if (["offerte", "mail", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
+      knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;
