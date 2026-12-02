@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-01T20:26:56Z",
+ "zeit": "2026-12-02T23:39:35Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -50,12 +50,14 @@
     "produkte": 35,
     "aktiv": 34,
     "aktiv_onlineshop": 34,
-    "ab": "CHF 16.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 140.90",
     "bis_einstieg": "CHF 140.90",
-    "median": "CHF 35.90"
+    "median": "CHF 37.90"
    },
-   "befunde": []
+   "befunde": [
+    "damen-jacken-kunstfell: ab-Preis (CHF 16.90 → CHF 18.90)"
+   ]
   },
   "weihnachtspyjama-familie": {
    "block": true,
@@ -82,7 +84,7 @@
     "aktiv_onlineshop": 32,
     "ab": "CHF 14.90",
     "bis": "CHF 155.90",
-    "bis_einstieg": "CHF 26.90",
+    "bis_einstieg": "CHF 28.90",
     "median": "CHF 17.40"
    },
    "befunde": []
@@ -93,7 +95,7 @@
     "preisfrage": true,
     "ab": "CHF 14.90",
     "bis": "CHF 100.00",
-    "median": "CHF 19.40",
+    "median": "CHF 22.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -113,7 +115,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 100.00",
     "bis_einstieg": "CHF 66.90",
-    "median": "CHF 20.90"
+    "median": "CHF 22.90"
    },
    "befunde": []
   },
@@ -138,22 +140,24 @@
    },
    "ist": {
     "produkte": 169,
-    "aktiv": 168,
-    "aktiv_onlineshop": 168,
+    "aktiv": 166,
+    "aktiv_onlineshop": 166,
     "ab": "CHF 14.90",
     "bis": "CHF 61.90",
-    "bis_einstieg": "CHF 29.90",
-    "median": "CHF 16.90"
+    "bis_einstieg": "CHF 31.90",
+    "median": "CHF 20.90"
    },
-   "befunde": []
+   "befunde": [
+    "tier-pullover: Median (CHF 16.90 → CHF 20.90)"
+   ]
   },
   "punk-gothic-schmuck": {
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 66.90",
-    "median": "CHF 16.90",
+    "median": "CHF 17.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -170,10 +174,10 @@
     "produkte": 48,
     "aktiv": 47,
     "aktiv_onlineshop": 47,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 66.90",
     "bis_einstieg": "CHF 60.90",
-    "median": "CHF 16.90"
+    "median": "CHF 17.90"
    },
    "befunde": []
   },
@@ -257,7 +261,7 @@
     "ab": "CHF 15.90",
     "bis": "CHF 141.90",
     "bis_einstieg": "CHF 97.90",
-    "median": "CHF 22.90"
+    "median": "CHF 24.90"
    },
    "befunde": []
   },
@@ -267,7 +271,7 @@
     "preisfrage": true,
     "ab": "CHF 14.90",
     "bis": "CHF 44.90",
-    "median": "CHF 16.90",
+    "median": "CHF 18.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [],
@@ -281,7 +285,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 44.90",
     "bis_einstieg": "CHF 42.90",
-    "median": "CHF 17.90"
+    "median": "CHF 18.90"
    },
    "befunde": []
   },
@@ -289,9 +293,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
-    "bis": "CHF 69.90",
-    "median": "CHF 25.40",
+    "ab": "CHF 15.90",
+    "bis": "CHF 70.90",
+    "median": "CHF 27.40",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -308,10 +312,10 @@
     "produkte": 84,
     "aktiv": 84,
     "aktiv_onlineshop": 84,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 70.90",
     "bis_einstieg": "CHF 69.90",
-    "median": "CHF 25.90"
+    "median": "CHF 27.40"
    },
    "befunde": []
   },
@@ -321,7 +325,7 @@
     "preisfrage": true,
     "ab": "CHF 14.90",
     "bis": "CHF 78.90",
-    "median": "CHF 15.90",
+    "median": "CHF 16.90",
     "teilpreise_ungeprueft": [
      2290
     ],
@@ -343,7 +347,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 78.90",
     "bis_einstieg": "CHF 78.90",
-    "median": "CHF 15.90"
+    "median": "CHF 16.90"
    },
    "befunde": []
   },
@@ -351,9 +355,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 15.90",
+    "ab": "CHF 16.90",
     "bis": "CHF 152.90",
-    "median": "CHF 41.90",
+    "median": "CHF 42.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [],
@@ -362,12 +366,12 @@
    },
    "ist": {
     "produkte": 90,
-    "aktiv": 32,
-    "aktiv_onlineshop": 32,
-    "ab": "CHF 15.90",
+    "aktiv": 31,
+    "aktiv_onlineshop": 31,
+    "ab": "CHF 16.90",
     "bis": "CHF 152.90",
     "bis_einstieg": "CHF 152.90",
-    "median": "CHF 42.40"
+    "median": "CHF 42.90"
    },
    "befunde": []
   },
@@ -375,9 +379,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 150.90",
-    "median": "CHF 22.90",
+    "median": "CHF 24.90",
     "teilpreise_ungeprueft": [
      1590
     ],
@@ -388,12 +392,12 @@
    },
    "ist": {
     "produkte": 303,
-    "aktiv": 300,
-    "aktiv_onlineshop": 300,
-    "ab": "CHF 14.90",
+    "aktiv": 298,
+    "aktiv_onlineshop": 298,
+    "ab": "CHF 15.90",
     "bis": "CHF 150.90",
     "bis_einstieg": "CHF 150.90",
-    "median": "CHF 22.90"
+    "median": "CHF 24.90"
    },
    "befunde": []
   },
@@ -401,9 +405,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 17.90",
     "bis": "CHF 32.90",
-    "median": "CHF 16.90",
+    "median": "CHF 19.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -417,13 +421,13 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 43,
-    "aktiv": 43,
-    "aktiv_onlineshop": 43,
-    "ab": "CHF 14.90",
+    "produkte": 44,
+    "aktiv": 44,
+    "aktiv_onlineshop": 44,
+    "ab": "CHF 17.90",
     "bis": "CHF 32.90",
-    "bis_einstieg": "CHF 28.90",
-    "median": "CHF 16.90"
+    "bis_einstieg": "CHF 29.90",
+    "median": "CHF 19.90"
    },
    "befunde": []
   },
@@ -435,9 +439,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 112.90",
-    "median": "CHF 20.90",
+    "median": "CHF 23.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -454,10 +458,10 @@
     "produkte": 344,
     "aktiv": 155,
     "aktiv_onlineshop": 155,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 112.90",
     "bis_einstieg": "CHF 112.90",
-    "median": "CHF 20.90"
+    "median": "CHF 23.90"
    },
    "befunde": []
   },
@@ -467,7 +471,7 @@
     "preisfrage": true,
     "ab": "CHF 15.90",
     "bis": "CHF 72.90",
-    "median": "CHF 30.90",
+    "median": "CHF 32.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -487,7 +491,7 @@
     "ab": "CHF 15.90",
     "bis": "CHF 72.90",
     "bis_einstieg": "CHF 72.90",
-    "median": "CHF 31.90"
+    "median": "CHF 32.90"
    },
    "befunde": []
   },
@@ -495,9 +499,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 134.90",
-    "median": "CHF 26.90",
+    "median": "CHF 29.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -514,10 +518,10 @@
     "produkte": 530,
     "aktiv": 528,
     "aktiv_onlineshop": 528,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 134.90",
     "bis_einstieg": "CHF 134.90",
-    "median": "CHF 27.90"
+    "median": "CHF 29.90"
    },
    "befunde": []
   },
@@ -525,9 +529,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 67.90",
-    "median": "CHF 26.90",
+    "median": "CHF 28.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -544,10 +548,10 @@
     "produkte": 226,
     "aktiv": 225,
     "aktiv_onlineshop": 225,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 67.90",
     "bis_einstieg": "CHF 67.90",
-    "median": "CHF 27.90"
+    "median": "CHF 28.90"
    },
    "befunde": []
   },
@@ -555,7 +559,7 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 69.90",
     "median": "CHF 16.90",
     "teilpreise_ungeprueft": [],
@@ -563,8 +567,8 @@
     "unter": [
      {
       "wer": "fast alle",
-      "grenze": 2500,
-      "satz": "fast alle Artikel starten unter CHF 25"
+      "grenze": 3000,
+      "satz": "fast alle Artikel starten unter CHF 30"
      }
     ],
     "erreichen": [],
@@ -574,7 +578,7 @@
     "produkte": 108,
     "aktiv": 98,
     "aktiv_onlineshop": 98,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 69.90",
     "bis_einstieg": "CHF 40.90",
     "median": "CHF 16.90"
@@ -585,16 +589,16 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
-    "bis": "CHF 22.90",
-    "median": "CHF 17.90",
+    "ab": "CHF 15.90",
+    "bis": "CHF 25.90",
+    "median": "CHF 18.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
      {
       "wer": "alle",
-      "grenze": 2500,
-      "satz": "alle Armbänder starten unter CHF 25"
+      "grenze": 3000,
+      "satz": "alle Armbänder starten unter CHF 30"
      }
     ],
     "erreichen": [],
@@ -607,20 +611,17 @@
     "ab": "CHF 15.90",
     "bis": "CHF 25.90",
     "bis_einstieg": "CHF 25.90",
-    "median": "CHF 17.90"
+    "median": "CHF 18.90"
    },
-   "befunde": [
-    "edelstahl-titanarmbaender-vergoldet: bis-Preis (CHF 22.90 → CHF 25.90)",
-    "edelstahl-titanarmbaender-vergoldet: «alle … unter CHF 25.00» (100 % → 95 %)"
-   ]
+   "befunde": []
   },
   "stern-mond-schmuck": {
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 33.90",
-    "median": "CHF 15.90",
+    "median": "CHF 16.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -637,10 +638,10 @@
     "produkte": 54,
     "aktiv": 42,
     "aktiv_onlineshop": 42,
-    "ab": "CHF 14.90",
+    "ab": "CHF 15.90",
     "bis": "CHF 33.90",
     "bis_einstieg": "CHF 33.90",
-    "median": "CHF 15.90"
+    "median": "CHF 16.90"
    },
    "befunde": []
   },
@@ -648,7 +649,7 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 17.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 48.90",
     "median": "CHF 25.90",
     "teilpreise_ungeprueft": [],
@@ -667,7 +668,7 @@
     "produkte": 16,
     "aktiv": 16,
     "aktiv_onlineshop": 16,
-    "ab": "CHF 17.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 48.90",
     "bis_einstieg": "CHF 47.90",
     "median": "CHF 25.90"
@@ -678,9 +679,9 @@
    "block": true,
    "soll": {
     "preisfrage": true,
-    "ab": "CHF 17.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 56.90",
-    "median": "CHF 24.90",
+    "median": "CHF 25.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -697,10 +698,10 @@
     "produkte": 39,
     "aktiv": 39,
     "aktiv_onlineshop": 39,
-    "ab": "CHF 17.90",
+    "ab": "CHF 18.90",
     "bis": "CHF 56.90",
     "bis_einstieg": "CHF 56.90",
-    "median": "CHF 24.90"
+    "median": "CHF 25.90"
    },
    "befunde": []
   },
@@ -710,14 +711,14 @@
     "preisfrage": true,
     "ab": "CHF 14.90",
     "bis": "CHF 77.90",
-    "median": "CHF 17.40",
+    "median": "CHF 18.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
      {
       "wer": "fast alle",
-      "grenze": 2500,
-      "satz": "fast alle Artikel starten unter CHF 25"
+      "grenze": 3000,
+      "satz": "fast alle Artikel starten unter CHF 30"
      }
     ],
     "erreichen": [],
@@ -730,7 +731,7 @@
     "ab": "CHF 14.90",
     "bis": "CHF 77.90",
     "bis_einstieg": "CHF 30.90",
-    "median": "CHF 17.40"
+    "median": "CHF 18.90"
    },
    "befunde": []
   }
@@ -741,5 +742,5 @@
  "bloecke": 25,
  "abweichungen": 2,
  "geprueft": 26,
- "dauer_s": 16.0
+ "dauer_s": 16.4
 }
