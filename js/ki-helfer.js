@@ -179,6 +179,24 @@
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;
+      startliste();
+    }
+    function platzhalter() { var n = 0; $$("#profil-form [name]").forEach(function (el) { n += (String(el.value).match(/\[[^\]\n]{1,60}\]/g) || []).length; }); return n; }
+    function startliste() {
+      var p = (stand && stand.profil) || {}, fertigP = !!p.firma && !/\[[^\]\n]{1,60}\]/.test(Object.keys(p).map(function (k) { return p[k]; }).join(" "));
+      var s1 = $("[data-schritt=profil]"), s2 = $("[data-schritt=entwurf]");
+      if (s1) s1.textContent = fertigP ? "✓" : "○";
+      if (s2) s2.textContent = verlauf().length || (stand && stand.genutzt) ? "✓" : "○";
+    }
+    $$("[data-gehe]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); zeige(a.dataset.gehe); }); });
+    var vSel = $("#vorlage"), V = window.KH_VORLAGEN || {};
+    if (vSel) {
+      Object.keys(V).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = V[k].label; vSel.appendChild(o); });
+      $("#vorlage-laden").addEventListener("click", function () {
+        var v = V[vSel.value]; if (!v) { meld($("#profil-meld"), "Bitte zuerst eine Vorlage wählen.", "fehler"); return; }
+        var n = 0; $$("#profil-form [name]").forEach(function (el) { if (v[el.name] && !String(el.value).trim()) { el.value = v[el.name]; n++; } });
+        meld($("#profil-meld"), n ? n + " Felder ausgefüllt. Ersetze jetzt die Werte in [eckigen Klammern] und speichere." : "Alle passenden Felder sind schon ausgefüllt, nichts überschrieben.", n ? "gut" : "");
+      });
     }
     function laden() {
       if (!key()) { anmelden(); return; }
@@ -189,12 +207,13 @@
       });
     }
     wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: function (j, a, i) {
-      stand.genutzt = j.genutzt; standZeigen(); var v = verlauf(); v.unshift({ t: Date.now(), a: a, i: i, o: j.text }); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); verlaufZeigen();
+      stand.genutzt = j.genutzt; var v = verlauf(); v.unshift({ t: Date.now(), a: a, i: i, o: j.text }); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); standZeigen(); verlaufZeigen();
     }, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
     $("#profil-form").addEventListener("submit", function (e) {
       e.preventDefault(); var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; });
       meld($("#profil-meld"), "Wird gespeichert …");
-      api("helfer-profil", { profil: p }, key()).then(function (j) { if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; } stand = j; standZeigen(); meld($("#profil-meld"), "Gespeichert ✓", "gut"); });
+      var offen = platzhalter();
+      api("helfer-profil", { profil: p }, key()).then(function (j) { if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; } stand = j; standZeigen(); meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut"); });
     });
     $("#portal").addEventListener("click", function () { var b = this; b.disabled = true; api("helfer-portal", {}, key()).then(function (j) { b.disabled = false; if (j.ok) location.href = j.url; else meld($("#konto-meld"), j.fehler, "fehler"); }); });
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });

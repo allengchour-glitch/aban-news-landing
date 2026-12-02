@@ -51,9 +51,19 @@
           <p style="margin:14px 0 0">Entwürfe diesen Monat: <strong id="genutzt"></strong></p>
           <div class="kh-balken"><i id="balken" style="width:0"></i></div>
           <p id="profil-fehlt" class="kh-meld fehler" hidden>Fülle zuerst dein Firmenprofil aus, damit die Entwürfe zu deiner Firma passen.</p>
+          <div class="kh-karte" id="startliste" style="margin-top:16px;box-shadow:none">
+            <h3 style="margin-top:0">In 5 Minuten startklar</h3>
+            <ol style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+              <li><span data-schritt="profil">○</span> <a href="#" data-gehe="profil">Firmenprofil ausfüllen</a> (Vorlage für deine Branche laden, Preise anpassen)</li>
+              <li><span data-schritt="entwurf">○</span> <a href="#" data-gehe="offerte">Ersten Entwurf schreiben</a> (eine echte Kundenanfrage einfügen)</li>
+              <li><span>☆</span> Diese Seite als Lesezeichen oder auf dem Startbildschirm speichern</li>
+            </ol>
+          </div>
           <div class="kh-raster" style="margin-top:16px">
             <div class="kh-karte"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></div>
             <div class="kh-karte"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></div>
+            <div class="kh-karte"><span class="kh-ico">🔁</span><h3>Nachfassen</h3><p>Offene Offerte einfügen, freundliche Nachfrage erhalten.</p></div>
+            <div class="kh-karte"><span class="kh-ico">💬</span><h3>Preis-Einwand</h3><p>Kundenaussage einfügen, sachliche Antwort erhalten (Pro).</p></div>
             <div class="kh-karte"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></div>
             <div class="kh-karte"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></div>
           </div>
@@ -62,6 +72,11 @@
         <section data-bereich="profil" class="kh-karte" hidden>
           <h2 style="font:700 24px var(--kh-display);margin:0 0 6px">Firmenprofil</h2>
           <p class="kh-hinweis">Je genauer, desto besser die Entwürfe. Preise bitte mit Einheit und Hinweis zur MWST.</p>
+          <div class="kh-vorlage" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px">
+            <label for="vorlage" style="flex:1 1 220px">Schneller Start: Vorlage für deine Branche<select id="vorlage"><option value="">Vorlage wählen …</option></select></label>
+            <button type="button" class="kh-btn sek klein" id="vorlage-laden">Vorlage laden</button>
+          </div>
+          <p class="kh-hinweis" style="margin-top:6px">Die Vorlage füllt nur leere Felder. Ersetze danach alle Werte in [eckigen Klammern] durch deine eigenen.</p>
           <form id="profil-form" class="kh-form" style="margin-top:14px">
             <label for="p-firma">Firmenname *<input id="p-firma" name="firma" maxlength="80" required></label>
             <label for="p-branche">Branche<input id="p-branche" name="branche" maxlength="60" placeholder="z. B. Malerbetrieb"></label>
@@ -113,6 +128,7 @@
     </div>
   </main>
   <footer class="kh-fuss"><div class="kh-wrap"><span>KI-Helfer für Kleinfirmen · abannews.com</span><span><a href="/ki-helfer.html#faq">Häufige Fragen</a> · <a href="/ki-helfer-datenschutz.html">Datenschutz</a> · <a href="/ki-helfer-agb.html">AGB</a> · <a href="/impressum.html">Impressum</a></span></div></footer>
+  <script src="/js/ki-helfer-vorlagen.js" defer></script>
   <script src="/js/ki-helfer.js" defer></script>
 </body>
 </html>
