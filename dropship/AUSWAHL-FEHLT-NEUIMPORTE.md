@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 00:55 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 04:35 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 172 · **93 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 75, teilweise: 13, keine: 5; Preisspanne > 2×: 25) · 1 CJ-Variante: 78 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 186 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 14, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -9,9 +9,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Grosses Gaming-Mauspad mit rutschfestem Boden (`grosses-gaming-mauspad-mit-rutschfestem-boden-868672`) | 99 | 99 | 25.41–25.41 | 52.90 | A1-200x250mm, A1-300x600mm, A1-300x700mm, A1-300x800mm |
 | Weihnachtspullover mit Knochenstreifen für Hunde (`weihnachtspullover-mit-knochenstreifen-fur-hun-325760`) | 74 | 74 | 3.07–3.34 | 16.90 | MYD75 grey-S, MYD75 grey-M, MYD75 grey-L, MYD75 grey-XL |
 | Schutzhülle iPad Pro 10.5/10.9 mit Stiftfach (`schutzhulle-ipad-pro-10-5-10-9-mit-stiftfach-7a84ad`) | 64 | 8 | 3.14–4.49 | 16.90 | Black-Ipad5 air1 air2, Black-Mini4 5, Lavender-Ipad 10.2 inch, Dark blue-Pro10.5 |
+| Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`) | 60 | 60 | 3.91–10.51 | 29.90 | Orange-S, Orange-M, Orange-L, Orange-XL |
 | Aquarellstifte 24-farbig mit Geschenken (`aquarellstifte-24-farbig-mit-geschenken-644096`) | 36 | 20 | 2.31–40.54 | 79.90 | 1style, 2style, 3style, 4style |
 | Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`) | 36 | 36 | 37.33–210.94 | 411.90 | US-Black  brown-0200E, US-Black  brown-0400E, US-Black  brown-0600E, US-Black-0200E |
-| Multifunktionale Messenger-Geldbörse mit Verschluss (`multifunktionale-messenger-geldborse-mit-versc-0990ac`) | 24 | 15 | 4.66–7.34 | 21.90 | Sky blue, Pink, Grey A, Light blue A |
 | Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`) | 23 | 19 | 6.94–6.94 | 16.90 | A2156 Tundra Green, A2938 Dark Gray, A2940 Brown, A2969 Orange |
 | Mini-Projektor T300 HD 1080p für Home Office (`mini-projektor-t300-hd-1080p-fur-home-office-0635bb`) | 21 | 21 | 10.77–10.77 | 28.90 | Yellow-EU, Blue-AU, Blue-EU, Blue-UK |
 | Wandlampe mit warmem LED-Licht 30W (`wandlampe-mit-warmem-led-licht-30w-700928`) | 20 | 19 | 18.86–60.41 | 95.90 | A-220V US, B-220V US, C-220V US, D-220V US |
@@ -52,7 +52,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`) | 8 | 8 | 2.35–3.56 | 17.90 | Red bronze-A5, Green bronze-A6, Silver-A6, Deep red-A5 |
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
 | Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`) | 7 | 7 | 4.53–5.06 | 22.90 | Dark Blue, Blue, T9 Upgraded Black and White, T9wetdryseparationblackandwhit |
-| Crossbody Schultertasche mit Schleife (`crossbody-schultertasche-mit-schleife-084562`) | 7 | 7 | 4.54–4.54 | 22.90 | Rose red, Royal blue, Black, Pink |
 | Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`) | 6 | 6 | 22.89–61.39 | 95.90 | Dark green-35Add5L, Red-35Add5L, Orange-35Add5L, Black-35Add5L |
 | LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`) | 6 | 6 | 8.29–30.73 | 50.90 | 2pcs Coffee, 3pcs Coffee, 2pcs White, 3pcs White |
 | Vintage Notizbuch aus Rinderleder (`vintage-notizbuch-aus-rinderleder-299008`) | 6 | 6 | 11.38–16.16 | 38.90 | Crazy Horse brown-A5, Crazy Horse brown-A6, Crazy Horse brown-A7, Carved brown color-A5 |
@@ -71,6 +70,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sportuhr mit Luminanz, Kalender, 30 m Wasserfest (`sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360`) | 5 | 5 | 7.92–12.0 | 30.90 | Black surface black, White surface silver steel, Black surface silver steel, Blue surface silver steel |
 | Sportuhr für Männer – 40,5 mm Quarz mit 30 m Wassertest (`sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81`) | 5 | 5 | 22.89–24.54 | 35.90 | Brown, Rose gold black, Black shell black, Silver |
 | Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`) | 5 | 5 | 21.43–30.0 | 41.90 | A, GT040 3A, GT040 2A, GT040 1B |
+| Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
+| Taktische Outdoor-Weste aus 800D Oxford (`taktische-outdoor-weste-aus-800d-oxford-8410bb`) | 5 | 5 | 9.88–9.88 | 36.90 | Khaki, Forest Green, Green, ACU |
 | Halloween-LED-Eiszapfen-Licht mit Fernbedienung (`halloween-led-eiszapfen-licht-mit-fernbedienun-9592bc`) | 4 | 2 | 6.52–7.46 | 26.90 | Color-Remote control USB, Color-Always on USB, White-Remote control USB, White-Always on USB |
 | Motorcycle 3D Lichtleiste (`motorcycle-3d-lichtleiste-3a2547`) | 4 | 4 | 3.79–5.0 | 16.90 | 7style-Remote control16 1, 7style-Dual touch 7 1, 7style-Remote control16 2, 7style-Dual touch 7 2 |
 | Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`) | 4 | 4 | 2.1–6.3 | 30.90 | PrayerJournal-1PCS, Pink-1PCS, Pink-2PCS, Pink-3PCS |
@@ -80,6 +81,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Leder Geldbörse mit Doppel-ID-Fenster und RFID-Block (`leder-geldborse-mit-doppel-id-fenster-und-rfid-253376`) | 4 | 4 | 5.02–5.02 | 16.90 | Black, Yellow Brown, Carbon Fiber Black, Deep Coffee |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
+| Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Lichtstreifen mit Sprachsteuerung (`lichtstreifen-mit-sprachsteuerung-074944`) | 3 | 3 | 3.28–6.48 | 16.90 | 3D battery black-USB, 3D plugin black-USB, Material black battery-USB |
 | Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`) | 3 | 3 | 23.88–23.88 | 42.90 | Red, Light Grey, Water Blue |
 | Malerroboter für Kinder – Lernhilfe beim Zeichnen (`malerroboter-fur-kinder-lernhilfe-beim-zeichne-a476ac`) | 3 | 3 | 49.42–49.42 | 89.90 | English version-USB, Standard version-USB, Ultimate version-USB |
@@ -91,6 +93,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`) | 3 | 3 | 2.5–4.1 | 16.90 | 72 holes, 48 holes, 36 holes |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Ingwer-Massagecreme 50 g (`ingwer-massagecreme-50-g-023616`) | 3 | 3 | 0.67–1.65 | 16.90 | Photo Color-20G, Photo Color-30G, Photo Color-50G |
+| Gemüseschneider Handtrommel (`gemuseschneider-handtrommel-454720`) | 3 | 3 | 3.94–4.71 | 27.90 | White, Red, Green |
+| Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
+| Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Acryl-Berglicht 40 cm × 14,2 cm (`acryl-berglicht-40-cm-14-2-cm-483712`) | 2 | 2 | 23.86–28.35 | 41.90 | LED modeling light-40cmX14.2cm-220V US, LED modeling light-50cmX17.76cm-220V US |
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |
@@ -99,3 +104,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elektrischer Trauben-Schäler, wiederaufladbar (`elektrischer-trauben-schaler-wiederaufladbar-603700`) | 2 | 2 | 3.6–9.62 | 37.90 | Blue, White |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`) | 2 | 2 | 6.47–19.53 | 61.90 | Seven piece set, Nine piece set |
+| Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
+| Vintage Ledertasche für Herren – Schultertasche (`vintage-ledertasche-fur-herren-schultertasche-09ff45`) | 2 | 2 | 32.34–32.34 | 68.90 | Brown, Dark brown |
+| Crossbody Rucksack für Studenten (`crossbody-rucksack-fur-studenten-bfdc30`) | 2 | 1 | 7.49–7.49 | 28.90 | Brown, Black |
+| Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
