@@ -32,7 +32,7 @@
 .kh-sek h2{font:700 clamp(26px,4vw,36px)/1.15 var(--kh-display);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
 .kh-sek .kh-unter{color:var(--kh-mute);margin:0 0 28px;max-width:640px}
 .kh-karte{background:var(--kh-card);border:1px solid var(--kh-line);border-radius:var(--kh-r);padding:22px;box-shadow:var(--kh-shadow);min-width:0}
-.kh-raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.kh-raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .kh-karte h3{font:600 18px var(--kh-display);margin:6px 0 6px}
 .kh-karte p{margin:0;color:var(--kh-mute);font-size:15px}
 .kh-ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--kh-soft);font-size:20px}
@@ -92,3 +92,17 @@
 .kh section[id]{scroll-margin-top:72px}
 .kh-branchen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .kh-branchen-liste{display:flex;flex-wrap:wrap;gap:8px}
+.kh-hero-raster{display:grid;gap:36px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+@media (max-width:900px){.kh-hero-raster{grid-template-columns:minmax(0,1fr)}}
+.kh-beispiel{margin:0;background:var(--kh-card);border:1px solid var(--kh-line);border-radius:var(--kh-r);padding:18px;box-shadow:var(--kh-shadow);font-size:14px;line-height:1.5}
+.kh-bsp-ein,.kh-bsp-aus{border-radius:12px;padding:12px 14px}
+.kh-bsp-ein{background:var(--kh-bg);color:var(--kh-mute)}
+.kh-bsp-aus{background:var(--kh-soft);color:var(--kh-fg)}
+.kh-bsp-tag{display:block;font:600 11px var(--kh-font);letter-spacing:.06em;text-transform:uppercase;color:var(--kh-mute);margin-bottom:6px}
+.kh-bsp-tag.gut{color:var(--kh-acc)}
+.kh-bsp-pfeil{text-align:center;color:var(--kh-acc);font-size:20px;margin:6px 0}
+.kh-bsp-platz{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 5px}
+.kh-beispiel figcaption{margin-top:10px}
+#preise .kh-preise{margin-inline:auto}
+#preise h2,#preise .kh-unter{text-align:center;margin-inline:auto}
+#preise .kh-hinweis{text-align:center}
