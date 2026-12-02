@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 09:45 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 13:07 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 182 · **99 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 82 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 184 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -51,6 +51,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Luftbefeuchter mit Aromatherapie 500 ml (`luftbefeuchter-mit-aromatherapie-500-ml-630a17`) | 8 | 4 | 8.86–8.86 | 27.90 | Light wood-AU plug, Light wood-EU plug, Light wood-US plug, Dark wood-US plug |
 | Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`) | 8 | 8 | 2.35–3.56 | 17.90 | Red bronze-A5, Green bronze-A6, Silver-A6, Deep red-A5 |
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
+| Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`) | 7 | 7 | 4.53–5.06 | 22.90 | Dark Blue, Blue, T9 Upgraded Black and White, T9wetdryseparationblackandwhit |
 | Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`) | 6 | 6 | 22.89–61.39 | 95.90 | Dark green-35Add5L, Red-35Add5L, Orange-35Add5L, Black-35Add5L |
 | LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`) | 6 | 6 | 8.29–30.73 | 50.90 | 2pcs Coffee, 3pcs Coffee, 2pcs White, 3pcs White |

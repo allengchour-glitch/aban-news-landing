@@ -23911,3 +23911,211 @@ gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/6002
 gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022593028487	Brown-24m	Braun-24 m	2026-12-02T13:04Z
 gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022593061255	White-24m	Weiss-24 m	2026-12-02T13:04Z
 gid://shopify/Product/16751505637767	Farbe	gid://shopify/ProductOptionValue/60032166592903	Apricot	Aprikose	2026-12-02T13:04Z
+gid://shopify/Product/16751721578887	Farbe	gid://shopify/ProductOptionValue/60024208490887	Blue 2	Blau 2	2026-12-02T13:04Z
+gid://shopify/Product/16751742714247	Farbe	gid://shopify/ProductOptionValue/60024285888903	Red-100	Rot-100	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423711111	Emerald-0 3M	Smaragdgrün-0 3M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423743879	Emerald-3 6M	Smaragdgrün-3 6M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423776647	Emerald-6 9M	Smaragdgrün-6 9M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423809415	Emerald-9 12M	Smaragdgrün-9 12M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423842183	Emerald-12 18M	Smaragdgrün-12 18M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423874951	Black-0 3M	Schwarz-0 3M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423907719	Black-3 6M	Schwarz-3 6M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423940487	Black-6 9M	Schwarz-6 9M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024423973255	Black-9 12M	Schwarz-9 12M	2026-12-02T13:04Z
+gid://shopify/Product/16751751299463	Farbe	gid://shopify/ProductOptionValue/60024424006023	Black-12 18M	Schwarz-12 18M	2026-12-02T13:04Z
+gid://shopify/Product/16751879225735	Farbe	gid://shopify/ProductOptionValue/60025697272199	Leopard print	Leopardenmuster	2026-12-02T13:04Z
+gid://shopify/Product/16751882862983	Farbe	gid://shopify/ProductOptionValue/60025757565319	Pink Print	Pink bedruckt	2026-12-02T13:04Z
+gid://shopify/Product/16751888433543	Farbe	gid://shopify/ProductOptionValue/60025921765767	A style	Muster A	2026-12-02T13:04Z
+gid://shopify/Product/16751888433543	Farbe	gid://shopify/ProductOptionValue/60025921798535	B style	Muster B	2026-12-02T13:04Z
+gid://shopify/Product/16751888433543	Farbe	gid://shopify/ProductOptionValue/60025921831303	C style	Muster C	2026-12-02T13:04Z
+gid://shopify/Product/16751938797959	Farbe	gid://shopify/ProductOptionValue/60026734412167	Picture 1	Wie abgebildet 1	2026-12-02T13:04Z
+gid://shopify/Product/16751938797959	Farbe	gid://shopify/ProductOptionValue/60026734444935	Picture 1-100	Wie abgebildet 1-100	2026-12-02T13:04Z
+gid://shopify/Product/16751938797959	Farbe	gid://shopify/ProductOptionValue/60026734477703	Picture 2	Wie abgebildet 2	2026-12-02T13:04Z
+gid://shopify/Product/16751938797959	Farbe	gid://shopify/ProductOptionValue/60026734510471	Picture 2-100	Wie abgebildet 2-100	2026-12-02T13:04Z
+gid://shopify/Product/16752053059975	Farbe	gid://shopify/ProductOptionValue/60028150219143	Creamy white	Cremeweiss	2026-12-02T13:04Z
+gid://shopify/Product/16752053059975	Farbe	gid://shopify/ProductOptionValue/60028150251911	Creamy white-100	Cremeweiss-100	2026-12-02T13:04Z
+gid://shopify/Product/16752053059975	Farbe	gid://shopify/ProductOptionValue/60028150317447	Yellow-100	Gelb-100	2026-12-02T13:04Z
+gid://shopify/Product/16752053584263	Farbe	gid://shopify/ProductOptionValue/60028178465159	as shown-80cm	Wie abgebildet-80 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752053584263	Farbe	gid://shopify/ProductOptionValue/60028178497927	as shown-90cm	Wie abgebildet-90 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752053584263	Farbe	gid://shopify/ProductOptionValue/60028178530695	as shown-100cm	Wie abgebildet-100 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752053584263	Farbe	gid://shopify/ProductOptionValue/60028178563463	as shown-110cm	Wie abgebildet-110 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752207200647	Farbe	gid://shopify/ProductOptionValue/60030205428103	Beige-70x35cm	Beige-70x35 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752207200647	Farbe	gid://shopify/ProductOptionValue/60030205460871	Light Grey-70x35cm	Hellgrau-70x35 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752207200647	Farbe	gid://shopify/ProductOptionValue/60030205493639	White-70x35cm	Weiss-70x35 cm	2026-12-02T13:04Z
+gid://shopify/Product/16752218472839	Farbe	gid://shopify/ProductOptionValue/60030436999559	Gray-100	Grau-100	2026-12-02T13:04Z
+gid://shopify/Product/16752218472839	Farbe	gid://shopify/ProductOptionValue/60030437065095	Green-100	Grün-100	2026-12-02T13:04Z
+gid://shopify/Product/16752218472839	Farbe	gid://shopify/ProductOptionValue/60030437130631	Light Blue-100	Hellblau-100	2026-12-02T13:04Z
+gid://shopify/Product/16752218472839	Farbe	gid://shopify/ProductOptionValue/60030437196167	Light Green-100	Hellgrün-100	2026-12-02T13:04Z
+gid://shopify/Product/16752218472839	Farbe	gid://shopify/ProductOptionValue/60030437261703	Chocolate-100	Schokobraun-100	2026-12-02T13:04Z
+gid://shopify/Product/16752244064647	Farbe	gid://shopify/ProductOptionValue/60030868586887	White set	Weiss Set	2026-12-02T13:05Z
+gid://shopify/Product/16752244064647	Farbe	gid://shopify/ProductOptionValue/60030868619655	Beige set	Beige Set	2026-12-02T13:05Z
+gid://shopify/Product/16752244064647	Farbe	gid://shopify/ProductOptionValue/60030868652423	Brown set	Braun Set	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030897881479	Purple-100	Lila-100	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030897914247	Purple-110	Lila-110	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030897947015	Purple-120	Lila-120	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898012551	Red-100	Rot-100	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898045319	Red-110	Rot-110	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898078087	Red-120	Rot-120	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898143623	Yellow-100	Gelb-100	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898176391	Yellow-110	Gelb-110	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898209159	Yellow-120	Gelb-120	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898405767	Blue-100	Blau-100	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898438535	Blue-110	Blau-110	2026-12-02T13:05Z
+gid://shopify/Product/16752246587783	Farbe	gid://shopify/ProductOptionValue/60030898471303	Blue-120	Blau-120	2026-12-02T13:05Z
+gid://shopify/Product/16752292659591	Farbe	gid://shopify/ProductOptionValue/60031682773383	Yellow-6m	Gelb-6 m	2026-12-02T13:05Z
+gid://shopify/Product/16752292659591	Farbe	gid://shopify/ProductOptionValue/60031682806151	Yellow-24m	Gelb-24 m	2026-12-02T13:05Z
+gid://shopify/Product/16752292659591	Farbe	gid://shopify/ProductOptionValue/60031682871687	Yellow-18m	Gelb-18 m	2026-12-02T13:05Z
+gid://shopify/Product/16752292659591	Farbe	gid://shopify/ProductOptionValue/60031682904455	Yellow-12m	Gelb-12 m	2026-12-02T13:05Z
+gid://shopify/Product/16752303079815	Farbe	gid://shopify/ProductOptionValue/60031711609223	Grey stripes	Grau gestreift	2026-12-02T13:05Z
+gid://shopify/Product/16752304226695	Farbe	gid://shopify/ProductOptionValue/60031714951559	White-75X75cm	Weiss-75x75 cm	2026-12-02T13:05Z
+gid://shopify/Product/16752304226695	Farbe	gid://shopify/ProductOptionValue/60031714984327	Blue-75X75cm	Blau-75x75 cm	2026-12-02T13:05Z
+gid://shopify/Product/16752304226695	Farbe	gid://shopify/ProductOptionValue/60031715017095	Pink-75X75cm	Pink-75x75 cm	2026-12-02T13:05Z
+gid://shopify/Product/16752382378375	Farbe	gid://shopify/ProductOptionValue/60032173998471	Black and white-M 66	Schwarz-Weiss-M 66	2026-12-02T13:05Z
+gid://shopify/Product/16752382378375	Farbe	gid://shopify/ProductOptionValue/60032174031239	Black and white-L 73	Schwarz-Weiss-L 73	2026-12-02T13:05Z
+gid://shopify/Product/16752382378375	Farbe	gid://shopify/ProductOptionValue/60032174064007	Black and white-XL 80	Schwarz-Weiss-XL 80	2026-12-02T13:05Z
+gid://shopify/Product/16752382378375	Farbe	gid://shopify/ProductOptionValue/60032174096775	Black and white-S 59	Schwarz-Weiss-S 59	2026-12-02T13:05Z
+gid://shopify/Product/16752383361415	Farbe	gid://shopify/ProductOptionValue/60032177504647	Wathet	Hellblau	2026-12-02T13:05Z
+gid://shopify/Product/16752416391559	Farbe	gid://shopify/ProductOptionValue/60032321225095	Light camel	Hellcamel	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507216263	Yellow-100	Gelb-100	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507249031	Yellow-110	Gelb-110	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507281799	Yellow-120	Gelb-120	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507347335	Red-100	Rot-100	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507380103	Red-110	Rot-110	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507412871	Red-120	Rot-120	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507478407	Purple-100	Lila-100	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507511175	Purple-110	Lila-110	2026-12-02T13:05Z
+gid://shopify/Product/16752459514247	Farbe	gid://shopify/ProductOptionValue/60032507543943	Purple-120	Lila-120	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709755271	as shown-A	Wie abgebildet-A	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709788039	as shown-B	Wie abgebildet-B	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709820807	as shown-C	Wie abgebildet-C	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709853575	as shown-D	Wie abgebildet-D	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709886343	as shown-E	Wie abgebildet-E	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709919111	as shown-F	Wie abgebildet-F	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709951879	as shown-G	Wie abgebildet-G	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032709984647	as shown-I	Wie abgebildet-I	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710017415	as shown-J	Wie abgebildet-J	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710050183	as shown-K	Wie abgebildet-K	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710082951	as shown	Wie abgebildet	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710115719	as shown-N	Wie abgebildet-N	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710148487	as shown-O	Wie abgebildet-O	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710181255	as shown-P	Wie abgebildet-P	2026-12-02T13:05Z
+gid://shopify/Product/16752514761095	Farbe	gid://shopify/ProductOptionValue/60032710214023	as shown-Q	Wie abgebildet-Q	2026-12-02T13:05Z
+gid://shopify/Product/16752585802119	Farbe	gid://shopify/ProductOptionValue/60033178665351	Yellow-6M	Gelb-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752585802119	Farbe	gid://shopify/ProductOptionValue/60033178698119	Yellow-12M	Gelb-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752585802119	Farbe	gid://shopify/ProductOptionValue/60033178730887	Yellow-24M	Gelb-24M	2026-12-02T13:05Z
+gid://shopify/Product/16752585802119	Farbe	gid://shopify/ProductOptionValue/60033178763655	Yellow-3T	Gelb-3T	2026-12-02T13:05Z
+gid://shopify/Product/16752592519559	Farbe	gid://shopify/ProductOptionValue/60033293943175	Brown Stripes	Braun gestreift	2026-12-02T13:05Z
+gid://shopify/Product/16752637346183	Farbe	gid://shopify/ProductOptionValue/60033952711047	Striped black	Schwarz gestreift	2026-12-02T13:05Z
+gid://shopify/Product/16752637346183	Farbe	gid://shopify/ProductOptionValue/60033952743815	Striped brown	Braun gestreift	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033953857927	White-3M	Weiss-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033953890695	White-6M	Weiss-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033953923463	White-9m	Weiss-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033953956231	White-12M	Weiss-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033953988999	White-18M	Weiss-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954021767	Black-3M	Schwarz-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954054535	Black-6M	Schwarz-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954087303	Black-9m	Schwarz-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954120071	Black-12M	Schwarz-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954152839	Black-18M	Schwarz-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954185607	Army Green-3M	Armeegrün-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954218375	Army Green-6M	Armeegrün-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954251143	Army Green-9m	Armeegrün-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954283911	Army Green-12M	Armeegrün-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954316679	Army Green-18M	Armeegrün-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954414983	Pink-9m	Pink-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954513287	Milky White-3M	Milchweiss-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954546055	Milky White-6M	Milchweiss-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954578823	Milky White-9m	Milchweiss-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954611591	Milky White-12M	Milchweiss-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954644359	Milky White-18M	Milchweiss-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954677127	Deep Beige-3M	Dunkelbeige-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954709895	Deep Beige-6M	Dunkelbeige-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954742663	Deep Beige-9m	Dunkelbeige-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954775431	Deep Beige-12M	Dunkelbeige-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033954808199	Deep Beige-18M	Dunkelbeige-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955004807	Light Khaki-3M	Hellkhaki-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955037575	Light Khaki-6M	Hellkhaki-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955070343	Light Khaki-9m	Hellkhaki-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955103111	Light Khaki-12M	Hellkhaki-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955135879	Light Khaki-18M	Hellkhaki-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955168647	Yellow Maroon-3M	Gelb-Kastanienbraun-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955201415	Yellow Maroon-6M	Gelb-Kastanienbraun-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955234183	Yellow Maroon-9m	Gelb-Kastanienbraun-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955266951	Yellow Maroon-12M	Gelb-Kastanienbraun-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955299719	Yellow Maroon-18M	Gelb-Kastanienbraun-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955332487	Gray And Blue-3M	Grau-Blau-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955365255	Gray And Blue-6M	Grau-Blau-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955398023	Gray And Blue-9m	Grau-Blau-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955430791	Gray And Blue-12M	Grau-Blau-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955463559	Gray And Blue-18M	Grau-Blau-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033955987847	Light Pink Purple-3M	Rosa-Lila-3M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033956020615	Light Pink Purple-6M	Rosa-Lila-6M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033956053383	Light Pink Purple-9m	Rosa-Lila-9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033956086151	Light Pink Purple-12M	Rosa-Lila-12M	2026-12-02T13:05Z
+gid://shopify/Product/16752637608327	Farbe	gid://shopify/ProductOptionValue/60033956118919	Light Pink Purple-18M	Rosa-Lila-18M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960771975	Chocolate-0/3M	Schokobraun-0/3M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960804743	Chocolate-3/6M	Schokobraun-3/6M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960837511	Chocolate-6/9M	Schokobraun-6/9M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960870279	Chocolate-9/12M	Schokobraun-9/12M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960903047	Chocolate-12/18M	Schokobraun-12/18M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960935815	Green-0/3M	Grün-0/3M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033960968583	Green-3/6M	Grün-3/6M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961001351	Green-6/9M	Grün-6/9M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961034119	Green-9/12M	Grün-9/12M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961066887	Green-12/18M	Grün-12/18M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961263495	Purple-0/3M	Lila-0/3M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961296263	Purple-3/6M	Lila-3/6M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961329031	Purple-6/9M	Lila-6/9M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961361799	Purple-9/12M	Lila-9/12M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961394567	Purple-12/18M	Lila-12/18M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961427335	Red-0/3M	Rot-0/3M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961460103	Red-3/6M	Rot-3/6M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961492871	Red-6/9M	Rot-6/9M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961525639	Red-9/12M	Rot-9/12M	2026-12-02T13:05Z
+gid://shopify/Product/16752641081735	Farbe	gid://shopify/ProductOptionValue/60033961558407	Red-12/18M	Rot-12/18M	2026-12-02T13:05Z
+gid://shopify/Product/16752641212807	Farbe	gid://shopify/ProductOptionValue/60033987969415	Yellow blue	Gelb-Blau	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033989869959	Beige-0 3m	Beige-0 3 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033989902727	Beige-3 6m	Beige-3 6 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033989935495	Beige-6 9m	Beige-6 9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990001031	Beige-12 18m	Beige-12 18 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990033799	Red-0 3m	Rot-0 3 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990066567	Red-3 6m	Rot-3 6 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990099335	Red-6 9m	Rot-6 9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990132103	Red-9 12M	Rot-9 12M	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990164871	Red-12 18m	Rot-12 18 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990197639	Pink-0 3m	Pink-0 3 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990230407	Pink-3 6m	Pink-3 6 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990263175	Pink-6 9m	Pink-6 9 m	2026-12-02T13:05Z
+gid://shopify/Product/16752641409415	Farbe	gid://shopify/ProductOptionValue/60033990328711	Pink-12 18m	Pink-12 18 m	2026-12-02T13:05Z
+gid://shopify/Product/16752657138055	Farbe	gid://shopify/ProductOptionValue/60034115993991	A White	A Weiss	2026-12-02T13:05Z
+gid://shopify/Product/16752657138055	Farbe	gid://shopify/ProductOptionValue/60034116026759	B White	B Weiss	2026-12-02T13:05Z
+gid://shopify/Product/16752657138055	Farbe	gid://shopify/ProductOptionValue/60034116059527	C White	C Weiss	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176516487	As shown-2T	Wie abgebildet-2T	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176549255	As shown-3T	Wie abgebildet-3T	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176582023	As shown-4T	Wie abgebildet-4T	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176614791	As shown-5T	Wie abgebildet-5T	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176647559	As shown-6T	Wie abgebildet-6T	2026-12-02T13:05Z
+gid://shopify/Product/16752672014727	Farbe	gid://shopify/ProductOptionValue/60034176680327	As shown-7T	Wie abgebildet-7T	2026-12-02T13:05Z
+gid://shopify/Product/16752727851399	Farbe	gid://shopify/ProductOptionValue/60034640183687	Black-2Y	Schwarz-2Y	2026-12-02T13:05Z
+gid://shopify/Product/16752727851399	Farbe	gid://shopify/ProductOptionValue/60034640216455	Black-3Y	Schwarz-3Y	2026-12-02T13:05Z
+gid://shopify/Product/16752727851399	Farbe	gid://shopify/ProductOptionValue/60034640249223	Black-3 4Y	Schwarz-3 4Y	2026-12-02T13:05Z
+gid://shopify/Product/16752727851399	Farbe	gid://shopify/ProductOptionValue/60034640281991	Black-4 5Y	Schwarz-4 5Y	2026-12-02T13:05Z
+gid://shopify/Product/16752727851399	Farbe	gid://shopify/ProductOptionValue/60034640314759	Black-5 6Y	Schwarz-5 6Y	2026-12-02T13:05Z
+gid://shopify/Product/16753697292679	Farbe	gid://shopify/ProductOptionValue/60037035590023	Black white-100	Schwarz-Weiss-100	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037061968263	Red-100	Rot-100	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062001031	Red-110	Rot-110	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062033799	Red-120	Rot-120	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062066567	Red-130	Rot-130	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062132103	Green-100	Grün-100	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062164871	Green-110	Grün-110	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062197639	Green-120	Grün-120	2026-12-02T13:05Z
+gid://shopify/Product/16753697620359	Farbe	gid://shopify/ProductOptionValue/60037062230407	Green-130	Grün-130	2026-12-02T13:05Z
+gid://shopify/Product/16753698701703	Farbe	gid://shopify/ProductOptionValue/60037065441671	White-XXXXL	Weiss-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753698701703	Farbe	gid://shopify/ProductOptionValue/60037065507207	Blue-XXXXL	Blau-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753698701703	Farbe	gid://shopify/ProductOptionValue/60037065638279	Light Gray-XXXXL	Hellgrau-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753698701703	Farbe	gid://shopify/ProductOptionValue/60037065769351	Green-XXXXL	Grün-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753698701703	Farbe	gid://shopify/ProductOptionValue/60037065834887	Dark Gray-XXXXL	Dunkelgrau-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753700143495	Farbe	gid://shopify/ProductOptionValue/60037075763591	Gray-XXXXL	Grau-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753700143495	Farbe	gid://shopify/ProductOptionValue/60037075829127	Black-XXXXL	Schwarz-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753700143495	Farbe	gid://shopify/ProductOptionValue/60037075894663	Green-XXXXL	Grün-XXXXL	2026-12-02T13:05Z
+gid://shopify/Product/16753700143495	Farbe	gid://shopify/ProductOptionValue/60037075960199	Blue-XXXXL	Blau-XXXXL	2026-12-02T13:05Z
