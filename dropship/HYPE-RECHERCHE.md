@@ -1,62 +1,55 @@
-# Hype-Recherche (automatisch, 2026-12-01 06:47 UTC)
+# Hype-Recherche (automatisch, 2026-12-02 06:14 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 9.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.4 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 126 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Windschutz-Scheiben-Schutz-Folien | Windschutzscheibe 2 · Schutzfolie 6 · Scheibenfolie 0 | 8 |  |  |
-| Flammenlose Weihnachts-Kerzen-Dekorationen | Kerze 44 · Dekoration 67 · Weihnachtskerze 0 | 111 |  |  |
-| Smart-LED-Auto-Fenster-Display | Auto-Fenster 3 · Display 153 · LED 2516 | 2672 |  |  |
-| Windschutz-Scheiben-Wischer-Erweiterungen | Wischer 0 · Scheibe 11 · Erweiterung 11 | 22 |  |  |
-| Solar-Batterie-Lichter-Ketten | Lichterkette 10 · Solar 154 · Batterie 37 | 201 | ja |  |
-| Kreative Cookie-Press-Werkzeuge | Cookie 4 · Presswerkzeug 0 · Werkzeug 53 | 57 |  |  |
-| Mikro-Mop- und Reinigungs-Tools | Mop 5 · Reinigungstool 0 · Tool 20 | 25 | ja |  |
-| 3-in-1-Wein-Glas-Set | Weinglas 7 · Set 2302 | 2309 |  |  |
-| Mini-LED-Beleuchtungs-Kunst-Leuchten | Leuchte 137 · Kunst 366 | 503 | ja |  |
-| Auto-Wisch- und Reinigungstücher | Tücher 0 · Auto-Wisch 0 · Reinigung 94 | 94 | ja |  |
-| Plastik-freie Aufbewahrungs-Beutel | Beutel 29 · Aufbewahrung 303 · Plastikfrei 0 | 332 | ja |  |
-| Tragbare LED-Projektoren | Projektor 77 · Tragbar 268 | 345 | ja |  |
-| Selbst-wärmende Tier-Betten | Tierbett 0 · Wärme 85 · Selbstwärme 1 | 86 |  |  |
-| DIY-Bastel-Sets | Bastelset 5 · DIY 242 · Kunstwerk 1 | 248 |  |  |
-| Luft-und Wasser-Pump-Werkzeug | Pumpe 3 · Luftwasser 0 | 3 |  |  |
+| Strick-Beanie | Strickbeanie 0 · Beanie 5 · Mütze 31 | 36 |  |  |
+| Elektrische Heizdecke | Heizdecke 1 · Wärmedecke 0 | 1 | ja |  |
+| Smart-Speaker (Audio-Studio) | Audio-Speaker 0 | 0 |  |  |
+| Faux-Fur-Coat | Faux-Fur 5 · Synthetik-Coat 0 | 5 |  |  |
+| Smart-Diffuser für Raumduft | Raumdüftank 0 · Duftdiffuser 1 | 1 | ja |  |
+| Isolierte Trinkflasche (22 oz) | Thermoskanne 1 · Trinkflasche 62 | 63 | ja |  |
+| Migräne-Entlastung-Kappe (TheraIce) | Migräne-Kappe 0 · Kopfkissen 28 | 28 |  |  |
+| Mini-Schreibtisch-Gans (magnetischer Schnabel) | Schreibtisch-Gans 0 · Magnetgans 0 · Dekor-Gans 0 | 0 |  |  |
+| Puzzle-Buch („Murdoku“) | Murdoku 0 | 0 |  |  |
+| Projektor-Lampe (5-Bulb-Licht) | Ambilight 1 · Lichtlampe 3 | 4 |  |  |
+| Handtuch-Warmer | Tuchwarmer 0 · Wärmepflege 0 | 0 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Windschutz-Scheiben-Schutz-Folien (8), Flammenlose Weihnachts-Kerzen-Dekorationen (111), Smart-LED-Auto-Fenster-Display (2672), Windschutz-Scheiben-Wischer-Erweiterungen (22), Kreative Cookie-Press-Werkzeuge (57), 3-in-1-Wein-Glas-Set (2309), Selbst-wärmende Tier-Betten (86), DIY-Bastel-Sets (248), Luft-und Wasser-Pump-Werkzeug (3)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Strick-Beanie (36), Faux-Fur-Coat (5), Migräne-Entlastung-Kappe (TheraIce) (28), Projektor-Lampe (5-Bulb-Licht) (4)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok-„Made-me-buy-it“ & Dropshipping-Trend-Liste (Dezember 2026 – Quelle < https://www.sellthetrend.com/blog/winning-products >, Stand 25 Nov 2026)**  
+**TikTok-„Made-me-buy-it“ und Dropshipping-Trendlisten (Dezember 2026)**  
 
-| # | Produktart (ohne Marke) | Warum viral / „TikTok-Made-Me-Buy-It“ – kurzer Hinweis | Quelle & Datum |
-|---|--------------------------|-----------------------------------------------------|----------------|
-| 1 | **Windschutz-Scheiben-Schutz-Folien** (z. B. FrostGuard) | Vorher-/Nachher-Videos zeigen, wie Eisablaufen entfällt – hoher Praxis-Mehrwert und leicht zu demonstrieren | Sell The Trend — 25 Nov 2026 |
-| 2 | **Flammenlose Weihnachts-Kerzen-Dekorationen** | Leuchtende, sichere Deko lässt sich in kurzen TikTok-Clips an Fenstern oder Tischen zeigen | Sell The Trend — 25 Nov 2026 |
-| 3 | **Smart-LED-Auto-Fenster-Display** (PixelMerry) | Bunte Licht- und Animations-Effekte im Auto – perfekt für „Car-Tok“-Videos | Sell The Trend — 25 Nov 2026 |
-| 4 | **Windschutz-Scheiben-Wischer-Erweiterungen** (z. B. FrostGuard-Wischschutz) | Schnelle Demonstration, wie das Produkt das Schneeschieben eliminiert – hoher Wiederkaufs-Potential | Sell The Trend — 25 Nov 2026 |
-| 5 | **Solar-Batterie-Lichter-Ketten** (JingleGlow) | Außen-Dekoration bei Dunkelheit, solarbetrieben – visuell stark, leicht zu filmen | Sell The Trend — 25 Nov 2026 |
-| 6 | **Kreative Cookie-Press-Werkzeuge** (CookieJoy) | Back-Videos mit schnellem Teig-Ausstechen – hohes Engagement bei Familien-TikToks | Sell The Trend — 25 Nov 2026 |
-| 7 | **Mikro-Mop- und Reinigungs-Tools** (SwiftClean Mop) | Vorher-/Nachher-Reinigungsvideos („CleanTok“) erzeugen sofortige Aufmerksamkeit | Sell The Trend — 25 Nov 2026 |
-| 8 | **3-in-1-Wein-Glas-Set** (MerrySip) | Auffällige 3-D-Designs für Party-Videos – hoher „Wow-Factor“ | Sell The Trend — 25 Nov 2026 |
-| 9 | **Mini-LED-Beleuchtungs-Kunst-Leuchten** (GlowChest) | Leuchtende 3-D-Kunstobjekte, perfekt für Room-Tour-Clips | Sell The Trend — 25 Nov 2026 |
-|10 | **Auto-Wisch- und Reinigungstücher** (DryStep Shoe Dryer) | Schnell-Demo, wie Schuhe in Sekunden trocken werden – ideal für Sport- und Travel-Tok | Sell The Trend — 25 Nov 2026 |
-|11 | **Plastik-freie Aufbewahrungs-Beutel** (GreenLock Food Bags) | Nachhaltigkeits-Trend, Aufbewahrungsvideos mit „Zero-Waste-Tok“ | Sell The Trend — 25 Nov 2026 |
-|12 | **Tragbare LED-Projektoren** (CinePocket Mini Projector) | Mini-Projektor für Filme-Abende – lässt sich in kurzen Story-Clips zeigen | Sell The Trend — 25 Nov 2026 |
-|13 | **Selbst-wärmende Tier-Betten** (SnuggleHeat Self-Warming Pet Bed) | Haustier-„Cozy-Tok“ mit warmem Bett, hohe Emotionen | Sell The Trend — 25 Nov 2026 |
-|14 | **DIY-Bastel-Sets (z. B. CrystalTree Craft Kit)** | Hand-zu-Herz-Videos, kreative Prozesse – großer Trend bei Hobby-TikTokern | Sell The Trend — 25 Nov 2026 |
-|15 | **Luft-und Wasser-Pump-Werkzeug** (TravelZap Power Strip) | Travel-Hacks-Videos zeigen, wie Geräte unterwegs geladen werden | Sell The Trend — 25 Nov 2026 |
+| Produkt-Art (ohne Marken) | Warum viral (Kurz) | Quelle & Datum |
+|---|---|---|
+| Strick-Beanie (wärmende Mütze) | 90 % Umsatz-Spike in 3 Tagen durch 47 Creator-Videos | Trenz – „Today’s 5 Breakout Trends” (01.12.2026)  |
+| Elektrische Heizdecke | 30 % Umsatz-Spike, 341 Videos, 259 Creator → hohe Nachfrage nach Winter-Warm-Komfort | Trenz – „Today’s 5 Breakout Trends” (01.12.2026)  |
+| Smart-Speaker (Audio-Studio) | High-Ticket-Tech, 57 % GMV von einem einzelnen Tech-Creator | Trenz – „Today’s 5 Breakout Trends” (01.12.2026)  |
+| Faux-Fur-Coat | Größtes 30-Tage-GMV, saisonale Winter-Apparel | Trenz – „Today’s 5 Breakout Trends” (01.12.2026)  |
+| Premium-Body-Glaze (Glanz-Body-Lotion) | 32 % Umsatz-Spike, dezentrale virale Videos | Trenz – „Today’s 5 Breakout Trends” (01.12.2026)  |
+| Smart-Diffuser für Raumduft | Oft in TikTok-Geschenklisten gezeigt, steuerbar per App | BuzzFeed – „27 Giftable Products All Over TikTok” (01.12.2026)  |
+| Isolierte Trinkflasche (22 oz) | 12-Stunden-Warm-/24-Stunden-Kalt-Haltung, beliebtes Lifestyle-Accessoire | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
+| Migräne-Entlastung-Kappe (TheraIce) | Kombinierbarer Mikrowellen-/Gefrier-Modus, starkes “White-Elephant-Gift” | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
+| Mini-Schreibtisch-Gans (magnetischer Schnabel) | Niedrige Eintritts-Preis-Barriere, Sammel-/Dekor-Trend | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
+| Puzzle-Buch („Murdoku“) | Kombination aus Sudoku + Krimi, viraler Buch-Trend | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
+| Projektor-Lampe (5-Bulb-Licht) | Ambient-Beleuchtung für “TikTok-Room-Vibes”, leicht anpassbar | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
+| Handtuch-Warmer | Luxus-Home-Gadget, 110 % Zustimmungs-Rate in Kommentaren | BuzzFeed – „27 Giftable Products…” (01.12.2026)  |
 
-*Alle genannten Produktarten stammen aus einer aktualisierten Trend-Liste (Stand 25 Nov 2026), die speziell TikTok-Engagement-Daten, Verkaufszahlen und virale Potenziale berücksichtigt. Die Auswahl umfasst ausschließlich nicht-markenspezifische Produktkategorien (keine Lebensmittel).*
+*Alle genannten Quellen wurden innerhalb der letzten 14 Tage (01.12.2026) veröffentlicht.*
 
 ## Quellen
 
-- https://www.sellthetrend.com/blog/winning-products
+- https://www.trenz.ai/radar/2026-12-01
+- https://www.buzzfeed.com/bykitstone/skip-the-scrolling-and-check-out-these-giftable-tiktok-items
+- https://www.nolyn.ai
 - https://transclipper.ai
 - https://productlair.com
-- https://www.buzzfeed.com
-- https://www.nolyn.ai
 - https://astools.app
-- https://hookia.io
+- https://www.sellthetrend.com
 - https://trendhog.io

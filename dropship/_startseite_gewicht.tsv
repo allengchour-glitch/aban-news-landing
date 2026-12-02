@@ -1,4 +1,4 @@
-zeit	bytes	links	ueberschriften	h1	h1_versteckt	variant	karten	img	burst	zoom_out	proc_ms	cache	fuss
+zeit	bytes	links	ueberschriften	h1	h1_versteckt	variant	karten	img	burst	zoom_out	proc_ms	cache	fuss	kopf_bytes	kopf_links	inhalt_links	inhalt_ue
 2026-10-14T09:57Z	2942812	833	151	1	1	360	124	419	120	120	955	0
 2026-10-14T09:59Z	2942810	833	150	1	0	360	124	419	120	120	1377	0
 2026-10-14T10:00Z	2947534	833	150	1	0	360	124	419	120	120	1419	0
@@ -26,3 +26,4 @@ zeit	bytes	links	ueberschriften	h1	h1_versteckt	variant	karten	img	burst	zoom_ou
 2026-12-01T06:32Z	1281439	1684	126	1	0	0	4	125	0	0	1858	0	1126539
 2026-12-02T03:13Z	1282596	1680	126	1	0	0	4	125	0	0	2038	0	1127903
 2026-12-02T06:06Z	1281306	1680	126	1	0	0	4	125	0	0	1298	0	1126613
+2026-12-02T06:14Z	1282203	1680	126	1	0	0	4	125	0	0	1408	0	1127510	556904	1477	153	116
