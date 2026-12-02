@@ -395191,3 +395191,16 @@
 67797506457991	heben	22.90	24.90	19.88	2026-12-02	prinzessin-lauflernschuhe-mit-strass-609300
 67843379003783	heben	22.90	23.90	18.46	2026-12-02	mittelalterliche-gurteltasche-620800
 67843379036551	heben	22.90	23.90	18.46	2026-12-02	mittelalterliche-gurteltasche-620800
+67843052175751	heben	18.90	19.90	15.56	2026-12-02	retro-kissenbezuge-aus-baumwolle-und-leinen-627900
+67843052208519	heben	18.90	19.90	15.56	2026-12-02	retro-kissenbezuge-aus-baumwolle-und-leinen-627900
+67842644279687	heben	18.90	19.90	15.85	2026-12-02	hundezugband-fur-lauftraining-617700
+67842644312455	heben	18.90	19.90	15.85	2026-12-02	hundezugband-fur-lauftraining-617700
+67842644345223	heben	18.90	19.90	15.85	2026-12-02	hundezugband-fur-lauftraining-617700
+67842644377991	heben	18.90	19.90	15.85	2026-12-02	hundezugband-fur-lauftraining-617700
+67842644410759	heben	18.90	19.90	15.85	2026-12-02	hundezugband-fur-lauftraining-617700
+67842480177543	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
+67842480275847	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
+67842480374151	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
+67842480472455	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
+67842480570759	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
+67842121564551	heben	21.90	22.90	17.73	2026-12-02	gaming-headset-mit-usb-anschluss-605900
