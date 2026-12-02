@@ -5,6 +5,7 @@ import base64
 import binascii
 import json
 from pathlib import Path
+from email_antworter import _ausgabe_schreiben
 
 MAX_BYTES = 2 * 1024 * 1024
 MAX_EXPORT = 8 * 1024 * 1024
@@ -40,17 +41,17 @@ def importieren(eingabe, ausgabe):
         if not content or len(content) > MAX_BYTES:
             raise ValueError('Gmail-Rohinhalt leer oder grösser als 2 MiB.')
         gelesen.append((mid, content))
-    out.mkdir(parents=True)
-    ergebnisse = []
+    ergebnisse, ausgabedateien = [], {}
     for n, (mid, content) in enumerate(gelesen, 1):
         # Fremde Kennungen werden niemals als Dateiname oder Pfad verwendet.
         name = f'gmail-{n:04d}.eml'
-        (out / name).write_bytes(content)
+        ausgabedateien[name] = content
         ergebnisse.append({'gmail_id': mid, 'quelldatei': name})
     report = {'version': 1, 'quelle': 'Gespeicherte Gmail-Raw-Antworten',
               'importiert': len(ergebnisse), 'postfach_abgerufen': False,
               'versendet': 0, 'ergebnisse': ergebnisse}
-    (out / 'import.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    ausgabedateien['import.json'] = json.dumps(report, ensure_ascii=False, indent=2).encode('utf-8')
+    _ausgabe_schreiben(out, ausgabedateien)
     return report
 
 
