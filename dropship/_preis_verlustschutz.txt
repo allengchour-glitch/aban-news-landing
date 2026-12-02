@@ -395205,3 +395205,11 @@
 67842480570759	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
 67842121564551	heben	21.90	22.90	17.73	2026-12-02	gaming-headset-mit-usb-anschluss-605900
 67841652556167	heben	18.90	24.90	19.50	2026-12-02	desktop-arbeitsspeicher-4gb-ddr3-1600-4e64fd
+67879879836039	heben	22.90	23.90	18.92	2026-12-02	tragbarer-multifunktions-smoothie-maker-600000
+67879879868807	heben	22.90	23.90	18.92	2026-12-02	tragbarer-multifunktions-smoothie-maker-600000
+67822164476295	heben	20.90	30.90	24.44	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
+67822164541831	heben	20.90	30.90	24.44	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
+67822164607367	heben	20.90	30.90	24.44	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
+67822164509063	sperren	22.90	52.90	42.03	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
+67822164574599	sperren	22.90	52.90	42.03	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
+67822164640135	sperren	22.90	52.90	42.03	2026-12-02	kuscheliges-cartoon-tier-kissen-922560
