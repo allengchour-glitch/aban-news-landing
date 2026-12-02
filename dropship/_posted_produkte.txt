@@ -707,3 +707,6 @@ slug:wassergetriebene-rotationsreinigungsburste-3c3f9f
 name:metallholzplattengriffmitschnellclip
 pid:16752078979463
 slug:metall-holzplatten-griff-mit-schnellclip-b72717
+name:faltbaresgemüsebrettmitsieb
+pid:16752416620935
+slug:faltbares-gemusebrett-mit-sieb-f6e204
