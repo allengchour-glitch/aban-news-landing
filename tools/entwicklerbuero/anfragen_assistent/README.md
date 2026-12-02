@@ -43,12 +43,14 @@ Stichworttreffer verstehen weder Verneinungen noch vollständige Mailverläufe. 
 
 `gmail_import.py` schliesst die lokale Formatlücke zwischen einem vorhandenen lesenden Gmail-Zugang und dem EML-Beantworter. Das Werkzeug ruft selbst kein Konto auf und braucht keine Zugangsdaten. Ein freigegebener lesender Zugang muss die gewählten Nachrichten zuerst im Gmail-Format `raw` liefern. Speichere die eigentliche Antwort als JSON mit `id` und `raw`, oder als Liste solcher Objekte, im privaten Betriebsspeicher. `raw` ist der Base64url-kodierte vollständige Nachrichtentext der Gmail-API; eine Nachrichtensuche oder ein Textauszug reicht nicht.
 
+Lass die Dateien des entpackten Lieferpakets zusammen: Import und EML-Beantworter verwenden denselben lokalen Schreibhelfer.
+
 ```bash
 python3 gmail_import.py /privat/gmail-raw.json /privat/email-import
 python3 email_antworter.py /privat/email-import /privat/email-pruefen --firma "Pilotbetrieb" --absender buero@example.invalid --wissen /privat/freigegebene-faq.json
 ```
 
-Beide Ausgabeordner müssen neu sein. Der Import nimmt höchstens 100 Nachrichten, 2 MiB je dekodierter Nachricht und 8 MiB je Exportdatei an. Vor der Ausgabe wird der gesamte Stapel geprüft; ungültige Rohdaten oder doppelte Gmail-Kennungen werden abgewiesen. Bei Schreibfehlern kann ein unvollständiger Ausgabeordner zurückbleiben; Fehlermeldung prüfen, statt ihn als fertige Lieferung zu verwenden. Es gibt keine automatische Wiederholung.
+Beide Ausgabeordner müssen neu sein. Der Import nimmt höchstens 100 Nachrichten, 2 MiB je dekodierter Nachricht und 8 MiB je Exportdatei an. Vor der Ausgabe wird der gesamte Stapel geprüft und die Zuordnung vorbereitet; ungültige Rohdaten oder doppelte Gmail-Kennungen werden abgewiesen. Bei einem Schreibfehler versucht der gemeinsame Schreibhelfer, seine neu erzeugten, noch als eigene erkennbaren Dateien und den leeren Ausgabeordner zu entfernen. Der Fehler bleibt sichtbar. Ist der Ordner danach entfernt und die Ursache behoben, kannst du denselben Importaufruf manuell wiederholen. Vorhandene oder inzwischen ersetzte Dateien werden nicht überschrieben oder zur Bereinigung übernommen. Bleibt ein Ordner stehen, den Teilstand manuell prüfen und nicht als fertige Lieferung verwenden. Es gibt keine automatische Wiederholung und keine atomare Transaktion bei Prozessabbruch oder gleichzeitigem Austausch von Dateien.
 
 Die EML-Dateien bleiben bytegleich zur gelesenen Quelle. Dateinamen sind neutral nummeriert; `import.json` verbindet sie mit der Gmail-Kennung. Die Prüfseite des Beantworters nennt anschliessend diese Quelldateien. Ganze EML-Dateien können Anhänge und vertrauliche Header enthalten; sie werden nur lokal gespeichert, Anhänge vom Beantworter weiterhin nicht ausgewertet oder in Antworten übernommen. Importdateien, Kennungen und Ausgaben niemals ins Repository oder in öffentliche Anzeigen schreiben.
 
