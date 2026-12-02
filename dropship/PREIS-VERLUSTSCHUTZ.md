@@ -1,29 +1,30 @@
-# Preis-Verlustschutz — scharf 2026-12-02 14:09 UTC
+# Preis-Verlustschutz — scharf 2026-12-02 14:16 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **19** · Varianten gehoben: **350** · gesperrt (Faktor > 2.0): 16
-- Median-Faktor der Hebungen: 1.48× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 19 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **21** · Varianten gehoben: **343** · gesperrt (Faktor > 2.0): 10
+- Median-Faktor der Hebungen: 1.32× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 21 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Floral-Print Rüschen-Maxi-Kleid | 24.90 | 21.65 | **27.90** | 1.12× |
-| Arbeitsschuhe mit Dämpfung | 24.90 | 33.47 | **41.90** | 1.68× |
-| Atmungsaktive Latex-Einlegesohlen für Herren | 24.90 | 27.58 | **34.90** | 1.40× |
-| Kurz geschnittene Jacke mit umschlagbarem Kragen | 24.90 | 25.80 | **32.90** | 1.32× |
-| Klassisches Damenkleid mit Flügelärmeln | 24.90 | 22.80 | **28.90** | 1.16× |
-| Maxi-Mesh-Set mit Highneck-Bluse | 24.90 | 23.28 | **29.90** | 1.20× |
-| Polkadot-Crewneck-Kleid mit langen Ärmeln | 24.90 | 20.66 | **25.90** | 1.04× |
-| Denimkleid im Loose Fit mit langen Ärmeln | 24.90 | 23.54 | **29.90** | 1.20× |
-| Slipper für Herren | 24.90 | 24.34 | **30.90** | 1.24× |
-| Sportschuh für Kleinkinder – atmungsaktiv, rutsc | 24.90 | 20.19 | **25.90** | 1.04× |
-| Gefütterter Baumwollmantel mit Pelzkragen | 24.90 | 31.38 | **39.90** | 1.60× |
-| Arbeitsschuh mit EVA-Schaum und Flyknit-Oberfläc | 24.90 | 31.83 | **39.90** | 1.60× |
-| Atmungsaktive Sandalen für Kleinkinder | 24.90 | 21.03 | **26.90** | 1.08× |
-| Sneaker für Herren – Flache Sohle | 24.90 | 26.94 | **33.90** | 1.36× |
-| Arbeitsstiefel mit Stahlkappe – Low-Top | 24.90 | 32.39 | **40.90** | 1.64× |
-| Atmungsaktive Sneaker mit rutschfester Sohle | 24.90 | 22.01 | **27.90** | 1.12× |
-| Atmungsaktive Herrenschuhe | 24.90 | 32.13 | **40.90** | 1.64× |
-| Damen-Daunenjacke mit geometrischem Muster | 24.90 | 32.70 | **40.90** | 1.64× |
-| Harringtonjacke mit Standkragen aus Samt | 24.90 | 28.98 | **36.90** | 1.48× |
+| Keramik-Isolierbecher gross | 25.90 | 21.30 | **26.90** | 1.04× |
+| Trinkflasche für Kinder | 23.90 | 19.17 | **24.90** | 1.04× |
+| Diamond Painting – dekoratives Wandbild | 21.90 | 19.20 | **24.90** | 1.14× |
+| Lenkradbezug | 24.90 | 20.53 | **25.90** | 1.04× |
+| Isolierter Griffbecher | 25.90 | 21.74 | **27.90** | 1.08× |
+| Drift-Rennwagen 2.4G | 24.90 | 21.27 | **26.90** | 1.08× |
+| Cheongsam-Kleid Damen | 21.90 | 18.39 | **23.90** | 1.09× |
+| Kapuzen-Sports Arbeitsjacke | 24.90 | 24.28 | **30.90** | 1.24× |
+| Herren-Kapuzenjacke aus Polyester | 24.90 | 26.54 | **33.90** | 1.36× |
+| Retro-Lange Ärmel-Karo-Hemd | 24.90 | 22.31 | **27.90** | 1.12× |
+| Suede-Sandale mit hohem Absatz | 24.90 | 25.46 | **31.90** | 1.28× |
+| Canvas Sneaker für Alltag – atmungsaktiv | 24.90 | 25.15 | **31.90** | 1.28× |
+| Schwarze flache Sandalen mit verstecktem Absatz | 24.90 | 24.33 | **30.90** | 1.24× |
+| Roter Boho-Look Mantel mit Fellkragen | 24.90 | 28.03 | **34.90** | 1.40× |
+| Plus-Size Sportschuh für Herren | 24.90 | 27.59 | **34.90** | 1.40× |
+| Brogue Arbeitsschuhe Herren Herbst Braun | 24.90 | 24.08 | **30.90** | 1.24× |
+| Wollmantel mit Krawatte, Reissverschluss, locker | 24.90 | 24.59 | **30.90** | 1.24× |
+| Kurzmantel aus Kunstpelz, weiss | 24.90 | 27.36 | **34.90** | 1.40× |
+| Kinderschuhe Sportstil Unisex 4-6 Jahre | 24.90 | 20.47 | **25.90** | 1.04× |
+| Fleecejacke mit Stehkragen und Farbkanten | 24.90 | 23.87 | **29.90** | 1.20× |
