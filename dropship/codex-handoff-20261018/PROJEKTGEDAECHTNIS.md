@@ -1,3 +1,9 @@
+# R385 · Schmuckständer und Druckhilfe der Fototasse · 02.12.2026
+
+Schmuckständer in DE und FR mit zwei verifizierten Farbvarianten korrigiert. Am Fototassen-Editor die zweisprachige Druckhilfe ergänzt. Der Abendabgleich bestätigt die fünf heutigen Auslieferungen aus bestehenden Abläufen. [Abendbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/253da0e2740d64186d11f7348996e1a3e342e0cc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#abendlauf-am-2-dezember)
+
+[LUXESTYLE_R385_20261202_ABENDLAUF]
+
 # R384 · Modellbau und Fototasse auf Französisch · 02.12.2026
 
 Französische Modellbau-Seite und sieben Felder der gestaltbaren Fototasse live korrigiert. Alle drei für 10.05 Uhr terminierten Beiträge als ausgeliefert bestätigt. [Nachmittagsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/608e9250f24b4c3451e3ce79f6a1d9f3c816e8bb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#nachmittagslauf-um-14-uhr)

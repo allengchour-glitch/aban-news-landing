@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 384,
-  "updatedAt": "2026-12-02T13:13:45Z",
+  "revision": 385,
+  "updatedAt": "2026-12-02T18:05:21Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51706,6 +51706,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/608e9250f24b4c3451e3ce79f6a1d9f3c816e8bb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#nachmittagslauf-um-14-uhr"
       ]
+    },
+    {
+      "revision": 385,
+      "at": "2026-12-02T18:05:21Z",
+      "summary": "Schmuckständer in DE und FR mit zwei verifizierten Farbvarianten korrigiert. Am Fototassen-Editor die zweisprachige Druckhilfe ergänzt. Der Abendabgleich bestätigt die fünf heutigen Auslieferungen aus bestehenden Abläufen.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/253da0e2740d64186d11f7348996e1a3e342e0cc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#abendlauf-am-2-dezember"
+      ]
     }
   ],
   "salesGoal": {
@@ -86858,5 +86866,95 @@
     "dailyMetricsAndFlows": "R383 wiederverwendet",
     "next": "Originaltakes und Rechte beim nächsten regulären Lauf auf neue Versionen prüfen. Bei unverändertem Material am nächsten belegten DE-/FR-Kaufweg arbeiten.",
     "timezone": "Europe/Zurich"
+  },
+  "addendum385": {
+    "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/253da0e2740d64186d11f7348996e1a3e342e0cc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#abendlauf-am-2-dezember",
+    "marker": "[LUXESTYLE_R385_20261202_ABENDLAUF]",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "timezone": "Europe/Zurich",
+    "buyPath": {
+      "product": "15493933465985",
+      "skuBase": "CJJJJTFZ00394",
+      "variants": [
+        {
+          "id": "67790223114631",
+          "media": "77830129615239",
+          "de": "Schwarz",
+          "fr": "Noir",
+          "priceCHF": "14.90"
+        },
+        {
+          "id": "67790223147399",
+          "media": "77830129648007",
+          "de": "Kupfer",
+          "fr": "Cuivré",
+          "priceCHF": "14.90"
+        }
+      ],
+      "frFields": 9,
+      "deFields": [
+        "title",
+        "descriptionHtml",
+        "seo.title",
+        "seo.description"
+      ],
+      "unverifiedClaimsRemoved": [
+        "Höhe 31 cm",
+        "Breite 20 cm",
+        "23 Haken"
+      ],
+      "checkoutFormsVerified": 4,
+      "publicJsonLocales": [
+        "de",
+        "fr"
+      ],
+      "socialBlocked": "rueckhol-0907"
+    },
+    "mug": {
+      "id": "15427282633089",
+      "fragment": "tasse-aide-impression",
+      "sizesVerified": [
+        325,
+        444
+      ],
+      "largePrintSHA256": "46504187f7c29911df4ada577e44288cb02df49b111034f629628a49b2bdb959",
+      "bodyDigest": "9f60c91c1c60f089a9662d1fd7e6d458cae1186c7b327e478e854fc7c1b9e97f",
+      "orderSubmitted": false
+    },
+    "social": {
+      "date": "2026-12-02",
+      "readAtLocal": "18:57",
+      "windowEndDateInclusive": "2026-12-09",
+      "publishedByOtherWorkflows": {
+        "instagram": 1,
+        "facebook": 1,
+        "tiktok": 1,
+        "youtube": 2
+      },
+      "newDeliveriesSince14": 0,
+      "missingToday": [
+        "pinterest",
+        "threads"
+      ],
+      "futureDatesWithoutSlots": "2026-12-03/2026-12-09",
+      "ownWrites": 0
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "newOriginals": false,
+      "newRights": false,
+      "variantsVerified": [
+        "67870931517831"
+      ],
+      "shopSearchVerified": "Creolen Cascade",
+      "endCardDraft": "Creolen Cascade suchen / Modell 1 wählen"
+    },
+    "dailyReportsReusedFrom": 383,
+    "mail": {
+      "newBfsReplySince14": false,
+      "newCjReplySince14": false
+    },
+    "next": "Auf neue Cascade-Originale oder Rechte prüfen, sonst auf dem nächsten belegten Kaufweg weiterarbeiten. Öffentlicher französischer Fototassen-Druckdialog ist ein Freigabevorschlag."
   }
 }
