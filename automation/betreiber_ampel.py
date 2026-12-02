@@ -1247,6 +1247,8 @@ def startseiten_gewicht():
                  "h1_versteckt": int(z[5]), "variant_links": int(z[6])}
             if len(z) >= 14 and z[13].isdigit():
                 w["fuss"] = int(z[13])            # Byte-Offset der Fussleiste (Googlebot liest nur 2 MiB, 21.10.2026)
+            if len(z) >= 18 and all(x.isdigit() for x in z[14:18]):    # 02.12.2026: Menü (Kopf) und Inhalt getrennt; alte Zeilen haben 14 Spalten
+                w.update(kopf_bytes=int(z[14]), kopf_links=int(z[15]), inhalt_links=int(z[16]), inhalt_ue=int(z[17]))
             b = sg.befunde(w, False)
             if alter > 48 * 3600:
                 b.append(f"letzte echte Messung vor {alter / 3600:.0f} h (Wächter steht?)")
