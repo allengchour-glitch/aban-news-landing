@@ -29,7 +29,7 @@ from kaufwille_zeile import gql  # noqa: E402
 
 TAGE = int(os.environ.get("TAGE", "7"))
 DETAIL = os.environ.get("DETAIL") == "1"
-GRATIS_RAPPEN = 4500  # Tarif «Kostenloser Versand» ab CHF 45 nach Rabatt (gemessen deliveryProfiles 05.10.2026)
+GRATIS_RAPPEN = 5000  # Tarif «Kostenloser Versand» ab CHF 50 nach Rabatt (Betreiber «Alle auf CHF 50» 22.10.2026; 02.12.: stand noch auf 4500 = CHF 45, gemessen deliveryProfiles aktiv ≥ 50.0)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEST_DOMAIN = re.compile(r"(^|\.)(example\.(com|org|net)|test|invalid|localhost)$")
 TEST_LOKAL = re.compile(r"^(test|qa)([._+-]|$)")

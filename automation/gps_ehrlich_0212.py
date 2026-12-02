@@ -142,6 +142,23 @@ M_TAGS_DEL = '''mutation($id:ID!,$t:[String!]!){tagsRemove(id:$id,tags:$t){userE
 M_TR_DEL = '''mutation($id:ID!,$k:[String!]!,$l:[String!]!){translationsRemove(resourceId:$id,translationKeys:$k,locales:$l){userErrors{field message}}}'''
 
 
+Q_MEDIA = 'query($id:ID!){product(id:$id){media(first:60){nodes{id mediaContentType ... on MediaImage{alt}}}}}'
+M_ALT = 'mutation($p:ID!,$m:[UpdateMediaInput!]!){productUpdateMedia(productId:$p,media:$m){mediaUserErrors{field message}}}'
+
+
+def alt_nachziehen(pid, von, nach):
+    """Bild-Alt-Texte «<Titel> – Bild n | LuxeStyle» vom alten auf den neuen Titel (nur Bilder, deren Alt mit dem alten Titel beginnt)."""
+    n = 0
+    upd = []
+    for i, m in enumerate(((gql(Q_MEDIA, {"id": pid}) or {}).get("product") or {}).get("media", {}).get("nodes", [])):
+        if m.get("mediaContentType") == "IMAGE" and (m.get("alt") or "").startswith(von):
+            upd.append({"id": m["id"], "alt": f"{nach} – Bild {i + 1} | LuxeStyle"})
+    if upd:
+        gql(M_ALT, {"p": pid, "m": upd})
+        n = len(upd)
+    return n
+
+
 def neuer_text(alt_html, kopf_html):
     """Marker-Kommentare am Anfang bleiben, der Kopf wird ersetzt, der Fuss (ab Sorglos-Kasten) bleibt."""
     m = re.match(r"^((?:\s*<!--.*?-->)*)", alt_html or "", re.S)
@@ -191,8 +208,11 @@ def main():
         for h, p in alt.items():
             i = {"id": p["id"], "title": p["title"], "descriptionHtml": p["descriptionHtml"], "status": p["status"],
                  "seo": {"title": p["seo"]["title"], "description": p["seo"]["description"]}}
+            neu_titel = ((gql('query($id:ID!){product(id:$id){title}}', {"id": p["id"]}) or {}).get("product") or {}).get("title") or ""
             r = gql(M_UPDATE, {"i": i})
             print("ZURÜCK", h, fehler(r, "productUpdate") or "ok")
+            if neu_titel and neu_titel != p["title"]:
+                alt_nachziehen(p["id"], neu_titel, p["title"])
             gql(M_TAGS_DEL, {"id": p["id"], "t": [MARKE, "compliance-elektroreiz-ch", "gps-unklar-0212"]})
             fehlend = [t for t in p["tags"] if t.startswith("such-gps")]
             if fehlend:
@@ -237,12 +257,13 @@ def main():
                  "seo": {"title": d["seo_t"], "description": d["seo_d"]}}
             r = gql(M_UPDATE, {"i": i}); e = fehler(r, "productUpdate")
             gql(M_TAGS_ADD, {"id": p["id"], "t": [MARKE]})
+            alts = alt_nachziehen(p["id"], p["title"], d["titel"])
             if d.get("tags_weg"):
                 gql(M_TAGS_DEL, {"id": p["id"], "t": d["tags_weg"]})
             keys = sorted({t["key"] for t in p["translations"] if t["key"] in ("title", "body_html", "meta_title", "meta_description")})
             if keys:
                 gql(M_TR_DEL, {"id": p["id"], "k": keys, "l": ["fr"]})
-            print("GESCHRIEBEN", h, e or "ok", "· FR entfernt:", keys)
+            print("GESCHRIEBEN", h, e or "ok", "· FR entfernt:", keys, "· Alt-Texte:", alts)
         else:
             tag = d[0]
             r = gql(M_UPDATE, {"i": {"id": p["id"], "status": "DRAFT"}}); e = fehler(r, "productUpdate")
