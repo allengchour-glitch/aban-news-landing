@@ -1,0 +1,366 @@
+{
+ "gestrichen": [
+  {
+   "id": "verzeichnisse/A1-ricardo-manuell",
+   "grund": "Ricardo-AGB (gültig ab 01.10.2026, selbst gelesen): 5.1 «Der Verkäufer darf lediglich Produkte anbieten, hinsichtlich derer er verfügungsberechtigt ist … Besitz und Eigentum … zu übertragen fähig» plus Hilfeseite «Ricardo kann Nachweise über den Besitz eines Artikels einfordern … Blockierung des Benutzerkontos»; Streckenware von Fortura ist ein Risiko. 5.7 «Ricardo rechnet deshalb die Mehrwertsteuer ab und belastet sie dem Verkäufer weiter» (Basis Preis inkl. Versand): bei Fortura-Marge 21 % (VK 49.90 / EK 39.46) − 12 % Provision (5.99) − 8,1 % MWST (ca. 4.04) bleiben rund CHF 0.40, also nicht «mindestens CHF 5». 0 Besuche im Shop, Käufer gehören Ricardo. Gratis bis zum Verkauf stimmt (help.ricardo.ch/…/115002854885 «Das Einstellen eines Angebots auf Ricardo ist kostenlos», 8–12 %, max. CHF 290), aber der Nutzen ist null oder negativ. Betreiber-Entscheid siehe unten."
+  },
+  {
+   "id": "verzeichnisse/A2-localch-gratis",
+   "grund": "Telefonnummer ist Pflichtfeld (localsearch.ch «geben Ihre Telefonnummer ins vorgesehene Feld ein»); Betreiber-Entscheid und Impressum: bewusst kein Telefon. Wirkung 0 bis 3 Besuche im Monat, Risiko Werbeanrufe. Nur als Entscheid unten, Empfehlung nein."
+  },
+  {
+   "id": "verzeichnisse/A3-backlinks-export",
+   "grund": "Bringt keine Kundin: Folgehebel (Linkkauf, Outreach, Creator-Anfragen, Forenpost) ist durch die harten Grenzen verboten; Messen allein ist kein Kundenhebel."
+  },
+  {
+   "id": "ki-sichtbarkeit/KI-03 (Teil «10 Prompts × 5 Dienste»)",
+   "grund": "50 manuelle Abfragen, Antworten schwanken von Mal zu Mal, 0 Kundinnen; AI Performance deckt ChatGPT gar nicht ab (nur Copilot, Bing-KI, Partner). Nur der Bing-Teil bleibt (Schritt 3 im Browser-Auftrag)."
+  },
+  {
+   "id": "ki-sichtbarkeit/KI-02 (Seiten 7 bis 10 und der Rest)",
+   "grund": "Auto-Zubehör: 3 Kollektionen mit je 3 ChatGPT-Sitzungen und 0 Warenkörben (30 T), Passformrisiko. Mini-Beamer: Der laufende Überzeugungs-Lauf ändert 18 Projektor-Titel (plan.json V4, «1080p» nur mit Beleg) — erst danach. Malen nach Zahlen: 2 Sitzungen, 0 Warenkörbe. Rollschuhe nur optional (Marke «Heelys» auslassen). Valentinstag und Winter wandern in eigene Pakete (Doppelung mit anlass-pinterest/A4)."
+  },
+  {
+   "id": "ki-sichtbarkeit/KI-04 (als eigener Punkt)",
+   "grund": "Auf einen einzigen Fakt geschrumpft und ins GK-PAKET verschoben: Der Ledger-Stand 07.10. ist überholt (live nennt target_audience seit 16.11. Liechtenstein, delivery_countries ist dynamisch); falsch ist nur gift_services_info_gift_cards_available = false."
+  },
+  {
+   "id": "anlass-pinterest/A1",
+   "grund": "Doppelung mit ki-sichtbarkeit/KI-01 (gleiche Seiten, gleicher IndexNow-Lauf); beide Entwürfe sind im GK-PAKET verschmolzen, mit einem Handle (geschenkkarte-schweiz) statt zwei. Der Titel «Geschenkgutschein» allein ist unbelegt: Die Trends-Werte der Spähtrupps sind nicht vergleichbar."
+  },
+  {
+   "id": "anlass-pinterest/A2",
+   "grund": "Pinterest brachte 12 Schweizer Sitzungen in 90 Tagen, 0 Käufe; Poster-Umbau (Abstand, Titel, 2:3-Bilder) hat keine messbare Kundenwirkung; Eingriff in social_autopilot.sh mit Neustartpflicht."
+  },
+  {
+   "id": "anlass-pinterest/A3",
+   "grund": "12 Pins ≈ 0 Besuche (Median 3 Aufrufe je Pin laut social/_lernen.json, 12 CH-Sitzungen in 90 T); P11 bricht die Kostüm-Sperre; mehrere Pins hängen von Seiten ab, die es noch nicht gibt."
+  },
+  {
+   "id": "anlass-pinterest/A4 (Umbau saison_wache.py, Fasnacht, Muttertag, Ostern, Silvester)",
+   "grund": "Der Wächter existiert (Journal 29.11.), die Konstante ZU_SPAET_TAGE = 10 passt nicht zum Kommentar «10–20 Werktage», ist aber kein Kundenhebel. Fasnacht: Kostüm-Sperre für Google und Pins, Bestellschluss Luzern 05.01. Muttertag/Ostern: zu früh. Silvester: Direktversand kommt nach dem 31.12. Bleiben: Winter und Valentinstag als eigene Pakete."
+  },
+  {
+   "id": "anlass-pinterest/A5",
+   "grund": "Boards, Löschen toter Pins und Analytics bringen keine Kundin; ersetzt durch einen Ein-Schritt-Auftrag (Profiltext «CHF 65» prüfen, Schritt 4)."
+  },
+  {
+   "id": "social-nachschub/A2-reels-reparieren",
+   "grund": "Neues Skript für 30 bis 55 Reels, jedes mit Median 37 (Instagram) bis 271 (TikTok) Aufrufen und ohne Bio-Link 0 Besuchen; ein ähnliches Werkzeug (jury_nachbessern.py) und die Bild-Jury der Sitzung bestehen schon (Aufgabe #38)."
+  },
+  {
+   "id": "social-nachschub/A3-tiktok-foto-karussell",
+   "grund": "Foto-Post über Metricool auf einem privaten TikTok-Konto ungetestet (Konnektor-Text, BEHAUPTUNG), Preis/Unterstützung unbelegt, ohne Bio-Link 0 Besuche; die Sets gibt es schon für den Handupload."
+  },
+  {
+   "id": "social-nachschub/A5-cj-videoprodukte",
+   "grund": "CJ-Tagespunkte sind der Engpass (Journal: ab 17:25 UTC leer, Import = 22 % der Aufrufe); jeder Videoimport konkurriert mit den Importen, die den Shop füllen. Nicht gratis im Sinn des Auftrags."
+  }
+ ],
+ "nachgerechnet": [
+  {
+   "zahl": "1038 menschliche Sitzungen aus der Schweiz in 28 Tagen",
+   "ergebnis": "bestaetigt",
+   "beleg": "ShopifyQL (human_or_bot_session = 'human', session_country = 'Switzerland') 02.12. gegen 22:30 UTC: 1060 (+2 %, laufendes Fenster); Warenkorb 65 = 6,13 %; Kasse erreicht 29; Käufe (sessions_that_completed_checkout) 10 = 0,94 % je Sitzung."
+  },
+  {
+   "zahl": "etwa 74 % Roboter (5236 Sitzungen insgesamt)",
+   "ergebnis": "bestaetigt",
+   "beleg": "Alle Sitzungen 28 T: 5084. Menschen nach Land: CH 1060, DE 50, US 34, LI 19, AT 9, IT 8 (zusammen etwa 1180 plus Rest) → rund 76 % Roboter."
+  },
+  {
+   "zahl": "ChatGPT 575 Sitzungen = 55 %",
+   "ergebnis": "bestaetigt",
+   "beleg": "utm_source = chatgpt.com: 588 Sitzungen = 55,5 %, 45 Warenkörbe (7,7 %), 5 Kasse-Abschlüsse = 0,85 % je Sitzung. Der Referrer-Name «chatgpt.com» liefert 0; ChatGPT kommt nur über die UTM-Marke (Referrer «chatgpt» in 90 T: 18)."
+  },
+  {
+   "zahl": "Google 171 Sitzungen = 16 %",
+   "ergebnis": "bestaetigt",
+   "beleg": "referrer_name = google: 178 = 16,8 %, 12 Warenkörbe, 3 Abschlüsse. Bing 15, duckduckgo 12, ecosia 6, brave 1."
+  },
+  {
+   "zahl": "ChatGPT auf 192 Seiten, die 5 stärksten = 16 %",
+   "ergebnis": "bestaetigt",
+   "beleg": "Wächterdatei dropship/_chatgpt_landeseiten.json (02.12. 19:46Z): 195 normalisierte Seiten, 474 Sitzungen in 30 T. Rohabfrage 28 T: 364 Pfade, Top 5 = 62 von 588 = 10,5 %. Lange Schleppe stimmt; Top-5-Anteil eher 10 % als 16 %."
+  },
+  {
+   "zahl": "Bestellungen seit 01.10. nach letzter Quelle: ChatGPT 10 (CHF 531), direkt 8, Shop-App 7, Google 6",
+   "ergebnis": "bestaetigt",
+   "beleg": "Admin-API, 28 nicht stornierte Bestellungen: chatgpt.com 9 (CHF 513,39), direkt 7 (347,93), ohne Besuchsangabe 6 (264,32; vermutlich Shop-App, Journal 30.11.: 6 Shop-App-Bestellungen in 30 T), Google 6 (211,93). Abweichung ±1; die Shop-App lässt sich so nicht einzeln belegen."
+  },
+  {
+   "zahl": "Social: 9 von 1038 Besuchen, 0 Käufe in 90 Tagen",
+   "ergebnis": "bestaetigt",
+   "beleg": "28 T: facebook 7, instagram 2 (Referrer) plus utm tiktok 8 (0 Warenkörbe) = 17 = 1,6 %. 90 T: tiktok 143 (Oktober bezahlt), facebook 73, pinterest 12, instagram 11, null Abschlüsse. «TikTok 0 Besuche» stimmt nur nach Referrer, nach UTM sind es 8."
+  },
+  {
+   "zahl": "Pinterest: 12 Schweizer Sitzungen in 90 T, 2 Warenkörbe, 0 Käufe",
+   "ergebnis": "bestaetigt",
+   "beleg": "referrer_name = pinterest, 90 T, human, Switzerland: 12 / 2 / 0."
+  },
+  {
+   "zahl": "TikTok @luxestyle.ch: Bio-Link keiner, Business False, 568 Follower",
+   "ergebnis": "bestaetigt",
+   "beleg": "automation/tiktok_biolink.py 02.12.: 569 Follower, Bio-Link KEINER, Business False. Neu: Weiterleitung /tt existiert (Ziel /collections/aus-tiktok-und-instagram?utm_source=tiktok&utm_medium=bio&utm_campaign=profil&utm_content=tt_kurzlink)."
+  },
+  {
+   "zahl": "Geschenkkarte ACTIVE, CHF 25/50/100, seit 29.11.",
+   "ergebnis": "bestaetigt",
+   "beleg": "productByHandle luxestyle-gutschein: ACTIVE, isGiftCard, publishedAt 29.11., Kanäle Online Store, POS, Shop, Inbox, Headless. Öffentliche Seite (Firecrawl, maxAge 0): «Zustellung per E-Mail – sofort oder am gewählten Datum. Ohne Versandkosten.», Feld «E-Mail-Adresse des Empfängers», «0/200 Zeichen», «Senden am (optional)». 3 Bestellungen seit 28.11., 0 mit Karte."
+  },
+  {
+   "zahl": "Seite geschenkkarten-info ist DRAFT und enthält «60+ Produkte», «Unbegrenzt»",
+   "ergebnis": "bestaetigt",
+   "beleg": "isPublished false, updatedAt 04.10.; die AGB sagt nur «für alle Artikel einlösbar» und «Geschenkkarten verfallen nicht» (AGB-Abschnitt «Geschenkkarten»)."
+  },
+  {
+   "zahl": "last-minute-geschenkideen-2026 nennt die Karte nicht und sagt «2–3 Werktage»",
+   "ergebnis": "bestaetigt",
+   "beleg": "Body gelesen: «Du brauchst SOFORT ein Geschenk?», «Lieferung meist in 2–3 Werktagen», Idee 1 «in wenigen Minuten gemacht» ohne Lieferhinweis, Idee 10 Adventskalender — alle 21 Adventskalender stehen seit 30.11. auf DRAFT (Journal 30.11.). Neuer Fund: die Seite enthält also mehrere unwahre Zusagen."
+  },
+  {
+   "zahl": "Wissensbasis: «liefert ausschliesslich in die Schweiz», Geschenkkarten nein",
+   "ergebnis": "widerlegt",
+   "beleg": "Live (18 Einträge, 0 FAQ): target_audience nennt seit 16.11. «Schweiz und Liechtenstein», delivery_countries ist dynamisch (shopify://shop/shipping-countries). Falsch ist nur gift_services_info_gift_cards_available = false (Stand 16.10.)."
+  },
+  {
+   "zahl": "Ricardo: Einstellen kostenlos, 8–12 %, Marge mindestens CHF 5",
+   "ergebnis": "widerlegt",
+   "beleg": "Kosten stimmen (help.ricardo.ch/hc/de/articles/115002854885 «Das Einstellen eines Angebots auf Ricardo ist kostenlos», «8–12 % vom Verkaufspreis», «CHF 290.–»; GEMESSEN). Marge falsch: AGB 5.7 reicht die MWST dem Verkäufer weiter (Basis Preis inkl. Versand; Ausnahme nur für MWST-pflichtige mit Zustimmung); AGB 5.1 verlangt Verfügungsmacht."
+  },
+  {
+   "zahl": "Bing AI Performance zeigt, was ChatGPT zitiert",
+   "ergebnis": "widerlegt",
+   "beleg": "blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/: Zitate in «Microsoft Copilot, AI-generated summaries in Bing, and select partner integrations»; ChatGPT steht nicht da; kein Preis genannt (Bing Webmaster Tools kostenlos = BEHAUPTUNG); Juni-Update «Intents, Topics, Citation Share, Compare» vorhanden."
+  },
+  {
+   "zahl": "Google Trends: «geschenkkarte» Dezember 70, «geschenkgutschein» 18,5",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Zwei getrennte Abfragen, jede auf ihr eigenes Maximum 100 normiert; vergleichbar nur in einer gemeinsamen Abfrage. Folge: Titel und H1 nennen beide Wörter."
+  },
+  {
+   "zahl": "Microsoft: Schweiz bei den Gratis-Produkteinträgen im Bing-Shopping-Tab",
+   "ergebnis": "bestaetigt",
+   "beleg": "help.ads.microsoft.com/#apex/ads/en/50873: «Product listings are available in the Bing Shopping tab in the following markets: … Switzerland»; help.ads.microsoft.com/apex/index/3/en/60063: «Product listings show in the Bing shopping tab for free.», «you're automatically opted into Product listings» (GEMESSEN 02.12.). Reichweite in der Schweiz klein: Referrer bing 15 Sitzungen in 28 T."
+  },
+  {
+   "zahl": "Kuscheldecken-Kollektion hat mindestens 8 aktive Produkte",
+   "ergebnis": "bestaetigt",
+   "beleg": "14 aktive Titel mit «Kuscheldecke» (title:*Kuscheldecke*), 35 aktive bei Volltext; darunter Sommer-, Oster-, Baby-Decken und «Independent Station Brief-Kuscheldecke» (Lieferanten-Marke im Titel). Darum handverlesen statt per Regel."
+  },
+  {
+   "zahl": "Kollektion tier-maentel-winter ist die Hundemantel-Kollektion",
+   "ergebnis": "widerlegt",
+   "beleg": "Titel «Winterjacken & warme Mäntel» (55 Produkte, die ersten vier sind Hundemäntel); Schwesterkollektion tier-maentel-jacken «Mäntel, Jacken & Westen» (165). Titel passt nicht zum Inhalt; vor jeder Beschreibung klären. Zudem: Produkt winter-windjacke-fur-h-621800 heisst «Winter-Windjacke für H» (abgeschnitten)."
+  },
+  {
+   "zahl": "Brave: kostenloses Meldeformular ohne Konto",
+   "ergebnis": "bestaetigt",
+   "beleg": "https://search.brave.com/submit-url zeigt nur «Insert the URL to be re-fetched» und «Submit»; Preis und Bedingungen werden nicht genannt, «gratis» bleibt BEHAUPTUNG; «Claude sucht über Brave» ist eine Drittbehauptung (mostailabs.com)."
+  },
+  {
+   "zahl": "IndexNow ist gratis und erreicht Bing und ChatGPT",
+   "ergebnis": "bestaetigt",
+   "beleg": "https://www.indexnow.org/: offenes Protokoll unter Creative-Commons-Lizenz, Unterstützer «Microsoft Bing, Naver, Seznam.cz, Yandex, Yep»; Google ist nicht dabei. «ChatGPT nutzt den Bing-Index» bleibt BEHAUPTUNG. Läuft seit Oktober ohne Rechnung (automation/indexnow_melden.py --urls)."
+  },
+  {
+   "zahl": "Bestellschluss und Valentinstag 2027",
+   "ergebnis": "bestaetigt",
+   "beleg": "Gerechnet: Bestellung 03.12.2026 + 10–20 Werktage = 17.–31.12.; 11.01.2027 + 20 WT = 08.02.; 14.01. + 20 WT = 11.02.; Valentinstag 14.02.2027 ist ein Sonntag. Die Kasse zählt Feiertage anders (Journal 02.12.), darum nur als Richtwert ohne Garantie."
+  }
+ ],
+ "konflikte": [
+  "DOPPELUNG: ki-sichtbarkeit/KI-01 und anlass-pinterest/A1 bauen dieselbe Geschenkkarten-Seite unter zwei Handles (geschenkgutschein-schweiz, geschenkkarten-info). Ein Schreiber, ein Handle: geschenkkarte-schweiz; geschenkkarten-info bleibt DRAFT (enthält «60+ Produkte», «Unbegrenzt»).",
+  "DOPPELUNG: KI-02 (Seiten 2 und 4) und anlass-pinterest/A4 bauen Valentinstag und Winter doppelt (valentinstag-geschenke-schweiz gegen valentinstag-geschenke, warm-durch-den-winter gegen kuscheldecken); das ergäbe zwei konkurrierende Seiten. Je Thema EINE Kollektion und EINE Seite (WINTER-PAKET, VALENTINSTAG-PAKET).",
+  "ÜBERZEUGUNGS-LAUF wf_088eb269-f3b (läuft; scratchpad plan.json): schreibt Theme-Dateien (theme.liquid, cart-summary, Kaufleiste, Kollektions-Vorlage, Produktseite) und 18 Projektor-Titel (V4) und den Über-uns-Text (V6). Unsere Pakete schreiben NUR Seiten, Kollektionen und einen Wissensbasis-Fakt, keine Theme-Datei. Den Warenkorb-Patch für reine Geschenkkarten-Körbe (dropship/geschenkkarte-2811) darf nur derselbe Theme-Schreiber einspielen wie kk1: ein Schreiber je Datei. Mini-Beamer-Seite wartet auf V4.",
+  "FREUNDE-CODE-LAUF wf_a204b334-689 (scratchpad plan-freunde.json): ändert AGB (Datum «Stand», Marker lx-geschenkkarte-agb), Fusszeile und Seiten und prüft, dass der Code die Karte nicht rabattiert (Testfall E). Vor dem Schreiben der Kartenseite den AGB-Abschnitt «Geschenkkarten» frisch lesen und nur wörtlich Unverändertes zitieren; auf unseren Seiten das Wort «Geschenk-Code» (so heisst dort der Belohnungs-Rabattcode DANKE-xxxxxx) nicht benutzen, nur «Geschenkkarte» und «Gutscheincode».",
+  "GESCHENKKARTE im Kaufweg: Der Warenkorb-Patch für reine Karten liegt seit 28.11. bereit, sein Live-Stand ist ungeprüft; vor jeder Werbung für die Karte Browser-Schritt 1 (Kassentest ohne Zahlung). Zeigt der Warenkorb ein Paket-Lieferdatum für die Karte, zuerst den Theme-Schreiber informieren, dann bewerben.",
+  "WÄCHTER-SCHREIBER: anlass_lieferzeit_wache.py (SCHARF, Kipptag 09.12.) schreibt Hinweise in 14 Anlass-Kollektionen (data/anlass_kollektionen.json: adventskalender, halloween, kostueme-ch-lager, weihnachten-2026, weihnachtspullover, weihnachtspyjama-familie …). Unsere Kollektionstexte nur mit eigenem Marker (LX-R5-0312, LX-WINTER-0312, LX-VALENTIN-0312) und nie in diesen Kollektionen. website_hygiene_runner (strip_supplier_leaks, alle 2 h) kann Titel überschreiben: Titelkorrekturen danach prüfen.",
+  "VORBEDINGUNG R5: tier-maentel-winter heisst «Winterjacken & warme Mäntel» und enthält Hundemäntel; Titel zuerst klären (Schwesterkollektion tier-maentel-jacken, 165). Ebenso «Winter-Windjacke für H» (abgeschnittener Titel) und «Independent Station Brief-Kuscheldecke» (Lieferanten-Marke): Titel vor der Aufnahme korrigieren oder die Produkte auslassen.",
+  "DATEN: Lieferdaten auf eigenen Seiten nur als Spanne («10 bis 20 Werktage», «Lieferdatum in der Kasse»), nie als eigenes Datum, ausser dem Valentinstag-Bestellschluss mit Puffer und «ohne Garantie»: Seite «17.–31. Dez.» und Kasse «17. Dez.–4. Jan.» weichen schon heute ab (Journal 02.12.). Der Weihnachts-Lieferwächter setzt ab 09.12. den Hinweis «nicht garantiert».",
+  "SOCIAL: SOCIAL-VORRAT ändert bild_reel_auswahl.py und social_autopilot.sh (Bash hält die Schleife im Speicher: genau EIN Neustart nach der Änderung), reels_seed.csv nur über queue_csv.py (atomar). Ohne TikTok-Link (TIKTOK-LINK) ist der Nutzen 0, daher danach.",
+  "REIHENFOLGE und Kontingente: erst veröffentlichen, dann IndexNow, dann Browser-Schritte 5 und 6 (GSC-Kontingent, höchstens 4 URLs; der Betreiber hat heute schon 10 Seiten beantragt, Nachmessung 05.12.). Die 10 früheren Anträge nicht doppelt anmelden."
+ ],
+ "rangliste": [
+  {
+   "rang": 1,
+   "id": "GK-PAKET",
+   "kanal": "Eigene Shopify-Seiten, Bing/ChatGPT über IndexNow (gratis: https://www.indexnow.org/ «IndexNow is offered under the terms of the Attribution-ShareAlike Creative Commons License», Unterstützer Bing, Naver, Seznam.cz, Yandex, Yep; GEMESSEN; Google nicht), Wissensbasis der Shopify-App (Copilot/ChatGPT), Google nur über den Betreiber-Antrag (Browser-Schritt 5)",
+   "titel": "Geschenkkarte wahr und auffindbar machen: Erklärseite, Last-Minute-Seite von unwahren Zusagen befreien, Wissensbasis-Fakt, IndexNow (verschmilzt KI-01, KI-04, anlass-pinterest/A1)",
+   "erwartung": "+3 bis +10 Besuche bis 24.12. (Formel: 2 bis 6 zitierte Fragevarianten × 2,4 Sitzungen je Seite und Monat [474 Sitzungen / 195 Seiten] × 0,7 Monate = 3,4 bis 10,1) × 0,94 % Kaufquote = 0.03 bis 0.1 Käuferinnen der Karte; dazu kommt die Beschenkte als neue Kundin beim Einlösen. Keine «fast voller Betrag»-Marge: eingelöst wird gegen Ware mit normaler Marge, nur die Einnahme kommt früher. Wichtiger als die Zahl: Die veröffentlichte Seite last-minute-geschenkideen-2026 verspricht heute «SOFORT», «Lieferung meist in 2–3 Werktagen» (die Kasse nennt laut Spähtrupp bis 4 Werktage; nicht selbst geprüft) und den seit 30.11. nicht mehr verkäuflichen Adventskalender — das ist eine unwahre Zusage (UWG Art. 3) und muss auch ohne Kundengewinn weg.",
+   "vertrauen": "mittel",
+   "aufwand": "M",
+   "risiko": "niedrig",
+   "wer": "sitzung_cloud",
+   "erster_schritt": "Reihenfolge: (1) Browser-Auftrag Schritt 1 (Kassentest mit reiner Karte, nicht bezahlen) ausführen lassen und das Ergebnis lesen; (2) AGB-Abschnitt «Geschenkkarten» frisch lesen (Freunde-Code-Lauf ändert die AGB); (3) Bodies von last-minute-geschenkideen-2026 und weihnachtsgeschenke-last-minute nach dropship/geschenkkarte-0312/ sichern; (4) Seite anlegen, Ersetzungen schreiben, mit WebFetch prüfen; (5) Wissensbasis-Fakt; (6) IndexNow.",
+   "fertige_eingaben": "A) NEUE SEITE (Shopify-Seite, ein Schreiber): Handle geschenkkarte-schweiz. Titel: «Geschenkkarte & Geschenkgutschein Schweiz – sofort per E-Mail». SEO-Titel (53 Z.): «Geschenkkarte Schweiz – sofort per E-Mail | LuxeStyle». SEO-Beschreibung (143 Z.): «Digitale Geschenkkarte (Geschenkgutschein) über CHF 25, 50 oder 100: sofort oder am Wunschdatum per E-Mail, ohne Versandkosten, verfällt nicht.» Aufbau (Antwortblock + FAQ-Block mit Marker, Muster Runde 4 aus dropship/chatgpt-antworten-4). KÖRPER (HTML): <p><strong>Es eilt?</strong> Die digitale LuxeStyle Geschenkkarte (Geschenkgutschein) kommt per E-Mail – sofort nach dem Kauf oder an einem Datum deiner Wahl. Ohne Paket, ohne Versandkosten.</p><p><a href='/products/luxestyle-gutschein'><strong>Geschenkkarte wählen: CHF 25, CHF 50 oder CHF 100</strong></a></p><h2>So funktioniert die Geschenkkarte</h2><ol><li>Betrag wählen: CHF 25, CHF 50 oder CHF 100.</li><li>E-Mail-Adresse der beschenkten Person eintragen (oder deine eigene). Auf Wunsch mit persönlicher Nachricht (bis 200 Zeichen) und Wunschdatum.</li><li>Bezahlen wie gewohnt (Klarna, TWINT, Karte oder PayPal).</li><li>Der Gutscheincode kommt per E-Mail. Man gibt ihn beim Bezahlen auf luxestyle.ch ein.</li></ol><h2>Gut zu wissen</h2><ul><li>Zustellung per E-Mail, sofort oder am gewählten Datum – kein Paketversand, keine Versandkosten.</li><li>Einlösbar auf luxestyle.ch für alle Artikel, auch in mehreren Einkäufen. Ein Restbetrag bleibt auf der Karte.</li><li>Geschenkkarten verfallen nicht.</li><li>Keine Barauszahlung oder Rückerstattung des Guthabens, ausser das Gesetz schreibt sie vor (<a href='/policies/terms-of-service'>AGB</a>, Abschnitt «Geschenkkarten»).</li><li>Die Artikel, die man mit der Karte kauft, haben ihre eigene Lieferzeit: Direktversand 10 bis 20 Werktage, Ware ab Schweizer Lager meist schneller. Das Lieferdatum steht beim Artikel und in der Kasse.</li></ul><h2>Häufige Fragen zur Geschenkkarte</h2><h3>Kommt die Geschenkkarte noch vor Weihnachten an?</h3><p>Die Karte selbst ja: Sie kommt per E-Mail, sofort nach dem Kauf oder an dem Datum, das du wählst. Bestellte Ware dagegen braucht im Direktversand 10 bis 20 Werktage und kommt für Weihnachten nicht mehr sicher an. Darum ist die Karte die Lösung, wenn es knapp wird.</p><h3>Wie verschenke ich die Geschenkkarte?</h3><p>Trage beim Kauf die E-Mail-Adresse der beschenkten Person ein, ergänze auf Wunsch eine Nachricht und ein Wunschdatum. Die E-Mail mit dem Code geht dann an sie.</p><h3>Wie löse ich den Gutscheincode ein?</h3><p>Gib den Code beim Bezahlen auf luxestyle.ch ein. Das Guthaben gilt für mehrere Einkäufe, ein Restbetrag bleibt auf der Karte.</p><h3>Gibt es die Karte auch aus Papier?</h3><p>Nein. Die Karte ist digital und wird per E-Mail zugestellt, es gibt keinen Paketversand.</p><h3>Was, wenn ich den Code verliere?</h3><p>Melde dich bei info@luxestyle.ch. Wir sperren den Code und stellen bei Nachweis einen neuen aus (AGB).</p><h2>Mehr Ideen</h2><ul><li><a href='/pages/last-minute-geschenkideen-2026'>10 Last-Minute-Geschenkideen 2026</a></li><li><a href='/collections/geschenke-unter-30'>Geschenkideen unter CHF 30</a></li><li><a href='/collections/blitzversand-schweiz'>Ware ab Schweizer Lager</a></li></ul>\nB) last-minute-geschenkideen-2026 (Body vorher nach dropship/geschenkkarte-0312/vorher-last-minute.html sichern; 4 Ersetzungen, je old muss genau einmal vorkommen): (1) old: <p><em>Lesezeit: 4 Min · Du brauchst SOFORT ein Geschenk?</em></p> → new: <p><em>Lesezeit: 4 Min · Du brauchst SOFORT ein Geschenk? Sofort geht nur die <a href='/products/luxestyle-gutschein'>digitale Geschenkkarte</a> (kommt per E-Mail, <a href='/pages/geschenkkarte-schweiz'>so funktioniert’s</a>). Pakete brauchen Zeit: Direktversand 10 bis 20 Werktage, Ware ab Schweizer Lager meist schneller – das Lieferdatum steht beim Artikel und in der Kasse.</em></p> (2) old: <p>Lieferung meist in 2–3 Werktagen – die schnellste Möglichkeit, wenn es eilt. <a href=\"/collections/blitzversand-schweiz\">Zum Schweizer Lager</a></p> → new: <p>Das Lieferdatum steht beim Artikel und in der Kasse – unter den Paketartikeln die schnellste Möglichkeit, aber nicht für jeden Artikel und nicht garantiert vor dem 24. Dezember. <a href=\"/collections/blitzversand-schweiz\">Zum Schweizer Lager</a></p> (3) old: <p>Tasse, Shirt oder Kissen mit eigenem Motiv – <a href=\"/pages/selbst-gestalten\">im Gestalten-Editor</a> in wenigen Minuten gemacht.</p> → new: <p>Tasse, Shirt oder Kissen mit eigenem Motiv – <a href=\"/pages/selbst-gestalten\">im Gestalten-Editor</a> in wenigen Minuten gestaltet. Herstellung und Lieferung brauchen Zeit: Das Lieferdatum steht in der Kasse.</p> (4) old: <h2>10. 🎄 Adventskalender (für Dezember)</h2><p>24 Beauty-Überraschungen.</p> → new: <h2>10. Geschenkkarte – kommt sofort</h2><p>Digitale Geschenkkarte über CHF 25, 50 oder 100, per E-Mail – sofort oder am Wunschdatum, ohne Versandkosten. <a href='/products/luxestyle-gutschein'>Zur Geschenkkarte</a> · <a href='/pages/geschenkkarte-schweiz'>So funktioniert’s</a></p> (5) Pro-Tipp <p>Mit Code <code>WELCOME10</code> sparst du 10% – auch bei Last-Minute-Geschenken!</p> NUR ändern, wenn Kassentest (Schritt 1) zeigt, dass der Code die Karte nicht rabattiert → new: <p>Mit Code <code>WELCOME10</code> sparst du 10% auf Artikel (nicht auf Geschenkkarten) – auch bei Last-Minute-Geschenken!</p>; wird die Karte rabattiert: Betreiber melden (Schlupfloch), Satz unverändert lassen.\nC) weihnachtsgeschenke-last-minute: old: <li>🎁 <a href=\"/products/luxestyle-gutschein\">Geschenkkarte</a> – kommt sofort per E-Mail</li> → new: <li>🎁 <a href=\"/products/luxestyle-gutschein\">Geschenkkarte</a> – kommt sofort per E-Mail (<a href=\"/pages/geschenkkarte-schweiz\">so funktioniert’s</a>)</li> (mehr nicht anfassen).\nD) Wissensbasis: automation/knowledge_base_fakten.py Z. 48 von (\"value_boolean\", False, \"productsCount gift_card:true = 0 …\") auf (\"value_boolean\", True, \"luxestyle-gutschein ACTIVE, isGiftCard, CHF 25/50/100, 02.12.2026\") ändern, dann python3 automation/knowledge_base_fakten.py (schreibt Ledger dropship/_knowledge_base_fakten.tsv) und python3 automation/knowledge_base_fakten.py --wache.\nE) Danach mit WebFetch (nicht curl) die drei Seiten prüfen (200, neuer Text), dann: python3 automation/indexnow_melden.py --urls https://luxestyle.ch/pages/geschenkkarte-schweiz https://luxestyle.ch/pages/last-minute-geschenkideen-2026 https://luxestyle.ch/pages/weihnachtsgeschenke-last-minute https://luxestyle.ch/products/luxestyle-gutschein\nF) Der Sitzung melden: «Seiten live» (löst Browser-Schritte 5 und 6 aus). Termin: bis 05.12. fertig (Spitze der Suche 15.–21.12.).",
+   "messwert_vorher": "0 Sitzungen auf /pages/geschenkkarte-schweiz (Seite fehlt); 0 von 3 Bestellungen seit 28.11. mit Geschenkkarte; last-minute-geschenkideen-2026 enthält «2–3 Werktage» und «Adventskalender»: ja; Wissensbasis gift_cards_available: false.",
+   "messwert_nachher": "Nach 7, 14, 28 T: ShopifyQL (human, Switzerland) landing_page_path = /pages/geschenkkarte-schweiz, /products/luxestyle-gutschein, /pages/last-minute-geschenkideen-2026; Bestellungen mit isGiftCard-Position; OpenSEO inspect_urls nach 5 T (von Bing/Google gesehen?); Bing AI Performance (Zitate dieser URLs); Wächterprüfung: Seite enthält weder «2–3 Werktage» noch «Adventskalender».",
+   "rueckweg": "Seite geschenkkarte-schweiz auf unveröffentlicht setzen; die zwei Bestandsseiten aus der Sicherung zurückschreiben (nur die ersetzten Absätze); Wissensbasis-Fakt per Ledger-Zeile zurück auf false (nur wenn die Karte aus dem Verkauf geht)."
+  },
+  {
+   "rang": 2,
+   "id": "WINTER-PAKET",
+   "kanal": "Eigene Kollektion + Ratgeberseite → Bing/ChatGPT über IndexNow (gratis, siehe GK-PAKET), Google über Browser-Schritt 5; stärkster Themen-Cluster der ChatGPT-Besuche: Winter-Mode/Textil 92 Sitzungen (19 %), 11 Warenkörbe in 30 T (Zuordnung nach Pfad-Schlüsselwörtern, Zahlen aus dropship/_chatgpt_landeseiten.json GEMESSEN); grösste Einzelseite: Thermo-Strumpfhose (14 Sitzungen)",
+   "titel": "Winter-Paket: handverlesene Kollektion «Kuscheldecken & Wolldecken für den Winter» + Ratgeber «Warm durch den Winter» (verschmilzt KI-02 Seite 4 und anlass-pinterest/A4 Winter)",
+   "erwartung": "+4 bis +9 Besuche/Monat bis Februar (Formel: 2 Seiten × 2 Fragevarianten × 40 bis 100 % Zitierchance [Annahme] × 2,4 Sitzungen = 3,8 bis 9,6) × 0,94 % = 0.04 bis 0.09 Käufe. Gewählt, weil der Cluster der grösste und die Saison jetzt ist.",
+   "vertrauen": "niedrig",
+   "aufwand": "M",
+   "risiko": "niedrig",
+   "wer": "sitzung_cloud",
+   "erster_schritt": "Handles der Handliste frisch lesen (ACTIVE, Bilder, Preis, Marke im Titel), Kontaktbogen sichten, erst dann Kollektion und Seite schreiben; eigene Marker.",
+   "fertige_eingaben": "Handliste Decken (alle frisch lesen: ACTIVE, ≥ 3 Bilder, Preis ≥ CHF 14.90, keine Marke im Titel; Kontaktbogen sichten): merino-wolldecke-handgestrickt-mit-extra-dicke-630300 (CHF 30.90, 18 Bilder), kuscheldecke-rot-schwarz-kariert-613800 (34.90, 6), kuscheldecke-klein-fuers-nickerchen-61368a (23.90, 7) plus 5 bis 7 aus: «Kuscheldecke mit Tiermuster», «Kuschelige Coral Fleece Decke», «Alpaka-Print Flanell-Decke für Zuhause», «Wolldecke mit Schottenkaro», «Wolldecke mit Hahnentrittmuster und Quasten», «XXL Hoodie-Decke mit Taschen für Sie & Ihn». AUSLASSEN: «Leichte Sommer-Kuscheldecke», «Kuscheldecke mit Oster-Print zum Ausmalen», Babydecken, «Independent Station Brief-Kuscheldecke» (Lieferanten-Marke im Titel → Titel bereinigen oder weglassen). Handwärmer: Kollektion handwaermer besteht (12 bis 13 aktive); «OUHOE Einweg-Handwärmer» auslassen (Marke).\n1) Manuelle Kollektion, Handle kuscheldecken-winter, Titel «Kuscheldecken & Wolldecken für den Winter», Beschreibung: «Handverlesene Kuscheldecken und Wolldecken für Sofa und Bett. Die Lieferzeit im Direktversand beträgt 10 bis 20 Werktage; das Lieferdatum steht beim Artikel und in der Kasse. Gratis-Versand ab CHF 50 nach Rabatt.» (Marker LX-WINTER-0312).\n2) Seite, Handle warm-durch-den-winter, Titel «Warm durch den Winter: Handwärmer, Kuscheldecken und Thermo-Strumpfhosen», SEO-Titel «Warm durch den Winter: Handwärmer, Decken | LuxeStyle» (53 Z.), SEO-Beschreibung «Handwärmer, Kuscheldecken und Thermo-Strumpfhosen für kalte Tage: was sich eignet, was es kostet, wie lange die Lieferung dauert.» Körper: <p><strong>Kurz gesagt:</strong> Für kalte Hände eignen sich Handwärmer (wiederaufladbar per USB oder zum Wegwerfen), für den Abend auf dem Sofa eine Kuscheldecke, für draussen eine Thermo-Strumpfhose mit Fleece-Futter. Alle Artikel kommen im Direktversand in 10 bis 20 Werktagen; das Lieferdatum steht beim Artikel und in der Kasse.</p><h2>Handwärmer: USB oder Einweg?</h2><ul><li>USB-Handwärmer lassen sich wieder aufladen; einige haben zusätzlich eine Powerbank-Funktion (steht im Artikeltitel). Die Laufzeit nennen wir nur, wenn der Hersteller sie angibt.</li><li>Einweg-Handwärmer brauchen keinen Strom und werden nach dem Gebrauch entsorgt.</li></ul><p><a href='/collections/handwaermer'>Alle Handwärmer ansehen</a></p><h2>Kuscheldecken und Wolldecken</h2><p>[6 Artikel aus der Handliste mit je 1 Satz nur aus Produktdaten: Preis, Motiv, Grösse; Material nur, wenn der Produkttext es nennt] <a href='/collections/kuscheldecken-winter'>Alle Decken ansehen</a></p><h2>Thermo-Strumpfhose mit Fleece-Futter</h2><p>Die Thermo-Strumpfhose mit Fleece-Futter kostet CHF 14.90. <a href='/products/thermo-strumpfhose-mit-fleece-futter-065536'>Zum Artikel</a></p><h2>Gut zu wissen</h2><ul><li>Direktversand: 10 bis 20 Werktage. Das Lieferdatum steht beim Artikel und in der Kasse.</li><li>Gratis-Versand ab CHF 50 nach Rabatt.</li><li>30 Tage Rückgabe (Ausnahmen: selbst gestaltete und personalisierte Artikel, geöffnete Hygieneartikel).</li></ul><h2>Häufige Fragen</h2> mit 4 Fragen im Wortlaut: «Wie lange dauert die Lieferung?» · «Sind die Handwärmer wiederaufladbar?» · «Kann ich eine Decke zurückgeben?» · «Ab wann ist der Versand gratis?» (Antworten nur aus Richtlinien und Produktdaten). Keine Gesundheitsversprechen (kein «hilft gegen Schmerzen»), keine Wärmflaschen-/Rotlicht-Artikel.\n3) Vorher: Sicherung der Zahlen und Handles nach dropship/winter-0312/vorher.json; Schreiben mit eigenen Markern; danach WebFetch-Prüfung und python3 automation/indexnow_melden.py --urls https://luxestyle.ch/pages/warm-durch-den-winter https://luxestyle.ch/collections/kuscheldecken-winter https://luxestyle.ch/collections/handwaermer\n4) Termin: bis 08.12. (Winter ist jetzt, der Cluster ist der grösste der ChatGPT-Besuche).",
+   "messwert_vorher": "0 Sitzungen auf /collections/kuscheldecken-winter und /pages/warm-durch-den-winter (existieren nicht); ChatGPT-Cluster Winter/Textil 92 Sitzungen, 11 Warenkörbe (30 T); Thermo-Strumpfhose 14 Sitzungen.",
+   "messwert_nachher": "Nach 14 und 28 T dieselben Landeseiten per ShopifyQL (human, Switzerland, utm_source) plus Cluster-Summe; OpenSEO inspect_urls nach 5 T.",
+   "rueckweg": "Seite und Kollektion unveröffentlichen (Handles bleiben), Marker-Blöcke entfernen."
+  },
+  {
+   "rang": 3,
+   "id": "GSC-NEUE-SEITEN",
+   "kanal": "Google Search Console, URL-Prüfung → «Indexierung beantragen» (eigenes Konto, Anmeldung des Betreibers; Google bietet für normale Seiten keine Schnittstelle, Journal 02.12. GEMESSEN; Search Console ist kostenlos: BEHAUPTUNG, Preisseite nicht gelesen)",
+   "titel": "Neue Seiten bei Google zur Indexierung anmelden (höchstens 4 URLs, erst nach Veröffentlichung)",
+   "erwartung": "+0 bis +4 Besuche/Monat (Annahme: bei 1 von 4 Seiten wird Google binnen 3 Wochen aktiv; die Nachmessung der 10 früheren Anträge steht am 05.12. aus) × 0,94 % ≤ 0.04 Käufe. Kosten: 5 Minuten.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "wer": "browser_agent_betreiber",
+   "erster_schritt": "Sitzung meldet «Seiten live» (HTTP 200 per WebFetch), dann Browser-Auftrag Schritt 5.",
+   "fertige_eingaben": "Siehe browser_auftrag Schritt 5 (4 URLs wortgenau).",
+   "messwert_vorher": "Status je URL in der URL-Prüfung (nicht bei Google / gefunden, nicht indexiert).",
+   "messwert_nachher": "Nach 7 und 14 T: OpenSEO inspect_urls indexiert ja/nein; Sitzungen referrer google auf diesen Pfaden.",
+   "rueckweg": "Nicht nötig; eine Anfrage kann nichts beschädigen."
+  },
+  {
+   "rang": 4,
+   "id": "R5-KERN",
+   "kanal": "Vorhandene Kollektionen (Antwortblock + FAQ) → Bing/ChatGPT über IndexNow; ChatGPT ist der einzige Kanal mit nennenswerten Käufen (9 von 28 Bestellungen seit 01.10., letzte Quelle)",
+   "titel": "Antwortseiten Runde 5, nur vier statt zehn: personalisierte Ketten, Geschenke bis CHF 30, Nagel-Gel, Hundemäntel (nach Titelklärung)",
+   "erwartung": "+4 bis +10 Besuche/Monat (Formel: 4 Seiten × 1 Frage × 40 bis 100 % Zitierchance [Annahme; die vier Seiten haben heute je 2 bis 4 ChatGPT-Sitzungen] × 2,4 Sitzungen = 3,8 bis 9,6) × 0,94 % = 0.04 bis 0.09 Käufe. Kein Beleg, dass Runden 1 bis 4 die Besuche verursacht haben: nur ein Test, Nachmessung nach 28 T.",
+   "vertrauen": "niedrig",
+   "aufwand": "M",
+   "risiko": "mittel",
+   "wer": "sitzung_cloud",
+   "erster_schritt": "Zuerst tier-maentel-winter klären (Titel «Winterjacken & warme Mäntel» auf Hundemäntel); dann P1, P2, P3; descriptionHtml je Kollektion vorher sichern; nicht in den 14 Wächter-Kollektionen schreiben.",
+   "fertige_eingaben": "Vier Seiten, in dieser Reihenfolge, je als Antwortblock + FAQ mit Marker LX-R5-0312 am Anfang der vorhandenen Kollektionsbeschreibung (Muster Runde 4; vorher descriptionHtml nach dropship/chatgpt-antworten-5/vorher-runde5.json sichern; die Kollektion «%F0%9F%8E%81-geschenke-bis-chf-30» hat ein Emoji am Handle-Anfang, in der Admin-API unkodiert abfragen).\nP1 personalisierte-ketten (31 Produkte; 3 Sitzungen, 2 Warenkörbe in 30 T): Frage «Wo kann ich in der Schweiz eine Kette mit Namen oder Initiale bestellen, wie lange dauert es und kann ich sie zurückgeben?» · Artikel: edelstahl-halskette-mit-gravur-603700, hufeisen-herz-halskette-mit-namen-602100, buchstaben-anhanger-aus-edelstahl-vergoldet-636800, dopamin-halskette-mit-initialen-626200, halskette-mit-initialen-kupfer-kreuzkette-609400, englische-buchstaben-halskette-601700 · Prüfen: Lieferzeit je Artikel; personalisierte Artikel sind von der Rückgabe ausgenommen ausser bei Mängeln (AGB frisch lesen); «vergoldet» nur mit Beleg im Produkttext.\nP2 Geschenkideen bis CHF 30 (4 Sitzungen, 0 Warenkörbe): Frage «Welche Geschenke unter 30 Franken kann ich online in der Schweiz bestellen?» · Artikel: dreifachklinken-tennisarmband-mit-zirkon-613400, taktile-pu-hardcover-notizbuch-a5-56b20e, rotierendes-wasserwellen-projektionsnachtlicht-413440, smart-holz-led-nachtlicht-772672, schal-geometrisches-puzzle-4e9ef6, 3d-nachtlicht-mit-farbwechsel-73b55a · Prüfen: Höchstpreis ≤ 30; «Echtes Leder» nur mit Beleg; Satz «Für Weihnachten reicht der Direktversand nicht mehr, nur die Geschenkkarte kommt sofort» mit Link auf /pages/geschenkkarte-schweiz (erst nach GK-PAKET).\nP3 nagelverlaengerung-gel (41; 2 Sitzungen, 1 Warenkorb): Frage «Was brauche ich für Polygel-Nägel zu Hause als Anfängerin und ist eine UV-Lampe dabei?» · Artikel: polygel-set-mit-3-farben-und-dual-tips-5bb219, milchweisses-nagelverlangerungsgel-zum-modelli-085888, 7-teiliges-nagelverlangerungs-set-7-stuck-159936, soft-gel-tips-zur-nagelverlangerung-702400, nagelverlangerung-gel-kit-15-ml-soak-off-uv-429312, quick-crystal-mini-verlangerungsgel-set-253632 · Prüfen: Lampe im Lieferumfang je Artikel; Acryl-Sets (Pulver und Flüssigkeit) auslassen; keine Aussagen zu Nagelgesundheit.\nP4 Hundemäntel (erst nach Titelklärung, bis 09.12.): Kollektion tier-maentel-winter heisst heute «Winterjacken & warme Mäntel» (55 Hundemäntel); zuerst Titel auf «Hundemäntel für den Winter» setzen (alten Titel in die Sicherung) oder die Beschreibung in tier-maentel-jacken (165) schreiben · Frage «Welcher Hundemantel passt im Winter und wie messe ich die richtige Grösse?» · Artikel: hundemantel-winterwolle-monochrom-602700, gefutterter-kapuzenmantel-fur-haustiere-628400, hundejacke-fur-herbst-und-winter-624200, hundemantel-wasserdicht-und-warm-606200, reflektierender-hundemantel-mit-fleece-613200, hundemantel-aus-baumwolle-fur-kleine-hunde-625700 · Prüfen: Grössen nur aus Produktoptionen; winter-windjacke-fur-h-621800 auslassen und Titel («für H») klären.\nGliederung aller vier: Kurzantwort mit Preisrahmen (2 Sätze) · Lieferzeit offen: «Direktversand 10 bis 20 Werktage, das Lieferdatum steht beim Artikel und in der Kasse» · «Gratis-Versand ab CHF 50 nach Rabatt» · «30 Tage Rückgabe (Ausnahmen: selbst gestaltete und personalisierte Artikel, geöffnete Hygieneartikel)» · 6 Artikel mit je 1 Satz aus Produktdaten · Entscheidungshilfe · FAQ mit 4 Fragen. Danach WebFetch-Prüfung und python3 automation/indexnow_melden.py --urls <4 Kollektions-URLs>. Wächter: python3 automation/chatgpt_landeseiten_wache.py nach 14 Tagen.",
+   "messwert_vorher": "30-T-Sitzungen/Warenkörbe (Wächterdatei 02.12.): personalisierte-ketten 3/2, Geschenke bis CHF 30 4/0, nagelverlaengerung-gel 2/1, tier-maentel-jacken 1/0.",
+   "messwert_nachher": "Dieselben Pfade nach 14 und 28 T (python3 automation/chatgpt_landeseiten_wache.py) und ShopifyQL utm_source = chatgpt.com.",
+   "rueckweg": "descriptionHtml aus dropship/chatgpt-antworten-5/vorher-runde5.json zurückschreiben, Titelkorrektur aus der Sicherung rückgängig machen."
+  },
+  {
+   "rang": 5,
+   "id": "TIKTOK-LINK",
+   "kanal": "TikTok-Profil @luxestyle.ch (Betreiber in der App); Business-Konten dürfen laut Foren ein Website-Feld setzen (Reddit/Quora, BEHAUPTUNG; offizielle TikTok-Hilfe nicht gefunden); Wechsel kostenlos: BEHAUPTUNG",
+   "titel": "TikTok: Business-Konto und klickbarer Link https://luxestyle.ch/tt (Weiterleitung steht schon)",
+   "erwartung": "+1 bis +6 Besuche/Monat (Formel: 8'000 bis 13'000 TikTok-Aufrufe/Monat [Spähtrupp, Median 271 je Video] × 0,1 bis 0,5 Besuche je 1'000 Aufrufe [Annahme; Instagram-Wert 1,5]) × 0,94 % ≤ 0.06 Käufe. Heute 8 Sitzungen in 28 T ohne Link.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "wer": "betreiber_selbst",
+   "erster_schritt": "Betreiber-Entscheid unten; danach 2 Minuten in der TikTok-App.",
+   "fertige_eingaben": "TikTok-App → Profil → Menü → Einstellungen und Datenschutz → Konto → «Zu Business-Konto wechseln» (Kategorie Einzelhandel/Onlineshop; nur bestätigen, wenn kein Preis verlangt wird) → Profil bearbeiten → Feld «Website» (falls vorhanden): https://luxestyle.ch/tt → Speichern. Sitzung prüft danach: python3 automation/tiktok_biolink.py muss «Bio-Link: https://luxestyle.ch/tt» und «Business: True» zeigen. Erscheint kein Website-Feld: nichts ändern, Konto wieder privat stellen.",
+   "messwert_vorher": "tiktok_biolink.py: Bio-Link KEINER, Business False; ShopifyQL utm_source = tiktok 28 T: 8 Sitzungen, 0 Warenkörbe.",
+   "messwert_nachher": "tiktok_biolink.py zeigt den Link; ShopifyQL utm_campaign = profil (28 T).",
+   "rueckweg": "Konto in der App wieder auf privat stellen, Link entfernen."
+  },
+  {
+   "rang": 6,
+   "id": "MMC-PRUEFEN",
+   "kanal": "Microsoft Merchant Center, Gratis-Produkteinträge im Bing-Shopping-Tab (https://help.ads.microsoft.com/apex/index/3/en/60063 «Product listings show in the Bing shopping tab for free.», «you're automatically opted into Product listings»; Schweiz auf der Länderliste 50873; GEMESSEN)",
+   "titel": "Store 50042597 «0 aktive Produkte» klären (6 Zeilen Rückmeldung)",
+   "erwartung": "+0 bis +3 Besuche/Monat (Bing 15 Sitzungen in 28 T, Shopping-Tab Schweiz klein; Annahme) × 0,94 % ≤ 0.03 Käufe. Der Nutzen ist, einen stillen Fehler zu finden: Seit der Genehmigung am 26.11. steht im Journal keine Nachprüfung.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "wer": "browser_agent_betreiber",
+   "erster_schritt": "Browser-Auftrag Schritt 2.",
+   "fertige_eingaben": "Siehe browser_auftrag Schritt 2 (6 Prüfpunkte nach der Prüfliste von help.ads.microsoft.com/apex/index/3/en/60063).",
+   "messwert_vorher": "Store approved, 0 aktive Produkte (Journal 26.11.).",
+   "messwert_nachher": "Aktive Produkte > 0; Product performance Impressionen/Klicks 30 T; Sitzungen referrer bing.",
+   "rueckweg": "Schalter «Show free Product Listings» wieder ausschalten (Zustand vorher im Bericht)."
+  },
+  {
+   "rang": 7,
+   "id": "VALENTINSTAG-PAKET",
+   "kanal": "Eigene Kollektion + Seite → Bing/ChatGPT über IndexNow; Google hat bei Veröffentlichung am 10.12. knapp 60 Tage bis zur Spitze (Trends: Spitzenwoche 02.–08.02., Anlauf ab etwa 18.–26.01.; GEMESSEN durch den Spähtrupp, relative Werte)",
+   "titel": "Valentinstag-Paket: handverlesene Kollektion + Seite mit Bestellschluss 11.01.2027 (verschmilzt KI-02 Seite 2 und anlass-pinterest/A4 Valentinstag)",
+   "erwartung": "+2 bis +9 Besuche/Monat, nur Januar bis Februar (Formel: 2 Seiten × 1 bis 2 Fragen × 40 bis 100 % × 2,4 Sitzungen = 1,9 bis 9,6) × 0,94 % = 0.02 bis 0.09 Käufe. Im Dezember 0.",
+   "vertrauen": "niedrig",
+   "aufwand": "M",
+   "risiko": "niedrig",
+   "wer": "sitzung_cloud",
+   "erster_schritt": "Nach WINTER-PAKET (08.–12.12.): Artikel von Hand wählen, Kontaktbogen sichten.",
+   "fertige_eingaben": "Bau 08.–12.12., veröffentlichen 10.12. (Bing/ChatGPT sofort, Google hat dann knapp 60 Tage bis 14.02.2027). Handverlesen, KEIN Muster-Tag: 44 aktive Herz-Armbänder im Titel, darunter Herzfrequenz- und Herzform-Artikel (Falle 9b).\n1) Manuelle Kollektion, Handle valentinstag-geschenke, Titel «Valentinstag-Geschenke Schweiz», 8 bis 12 Artikel nach Kontaktbogen-Sichtung, Start: edelstahl-armband-amore-herz-geburtsstein-gold (CHF 39.90, 8 Bilder), edelstahl-armband-coeur-herz-gold (CHF 34.90, 8), herz-medaillon-halskette-637500 (CHF 15.90, 11) plus je 2 bis 3 Herz-Halsketten und Paar-Artikel (z. B. cleveres-paar-t-shirt-622500, frisch prüfen). Ausschluss: Titel mit Herzfrequenz, Partybrille, Kostüm, 18+, Dessous. Marker LX-VALENTIN-0312.\n2) Seite, Handle valentinstag-geschenke-schweiz, Titel «Valentinstag-Geschenke Schweiz 2027: Ideen und Bestellschluss», SEO-Titel «Valentinstag-Geschenke Schweiz 2027 | LuxeStyle» (47 Z.). Pflichtkasten oben: «Bestellschluss: Der Direktversand dauert 10 bis 20 Werktage. Für den 14. Februar 2027 bestelle bis Montag, 11. Januar 2027 (20 Werktage gerechnet, ohne Garantie). Danach hilft die Geschenkkarte: Sie kommt per E-Mail, auf Wunsch am 14. Februar.» (Link /pages/geschenkkarte-schweiz). Gliederung: Bestellschluss-Kasten · Für sie · Für ihn · Für Paare · Unter CHF 30 · FAQ (4 Fragen). Lieferzeit offen, kein Gesundheits- oder Echtheitsversprechen (Material nur nach Produkttext).\n3) WebFetch-Prüfung, dann python3 automation/indexnow_melden.py --urls https://luxestyle.ch/pages/valentinstag-geschenke-schweiz https://luxestyle.ch/collections/valentinstag-geschenke ; GSC-Antrag über die nächste Betreiber-Runde (Kontingent).\n4) Ab 12.01.2027 den Bestellschluss-Kasten durch «Der Direktversand für den 14. Februar ist vorbei – die Geschenkkarte kommt sofort» ersetzen (Termin im Kalender, send_later 12.01. 07:00 UTC).",
+   "messwert_vorher": "Kollektion und Seite fehlen (collectionByHandle null); Sitzungen darauf 0.",
+   "messwert_nachher": "ShopifyQL landing_page_path nach 28 T und am 08.02.2027; Bestellungen mit Tag valentinstag.",
+   "rueckweg": "Seite und Kollektion unveröffentlichen."
+  },
+  {
+   "rang": 8,
+   "id": "BING-AI-UND-BRAVE",
+   "kanal": "Bing Webmaster Tools AI Performance (https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/, nur Messung; kostenlos: BEHAUPTUNG); Brave Search «Submit URL» (https://search.brave.com/submit-url «Insert the URL to be re-fetched», kein Preis genannt: GEMESSEN; gratis: BEHAUPTUNG)",
+   "titel": "Messung (welche Seiten Copilot/Bing-KI zitieren) und 6 eigene Seiten bei Brave melden",
+   "erwartung": "+0 bis +2 Besuche/Monat (Brave: 1 Sitzung in 28 T; ob Claude Brave nutzt, ist eine Drittbehauptung). AI Performance bringt keine Kundin, nur Hinweise für die nächste Seitenrunde.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "wer": "browser_agent_betreiber",
+   "erster_schritt": "Browser-Auftrag Schritt 3 (heute) und Schritt 6 (nach «Seiten live»).",
+   "fertige_eingaben": "Siehe browser_auftrag Schritte 3 und 6.",
+   "messwert_vorher": "AI-Performance-Zahlen (Zitate, zitierte URLs, Grounding-Queries) und Brave «site:luxestyle.ch» Trefferzahl.",
+   "messwert_nachher": "Dieselben Zahlen nach 7 und 28 T; Sitzungen referrer brave.",
+   "rueckweg": "Nicht nötig (nur lesen bzw. Meldeformular)."
+  },
+  {
+   "rang": 9,
+   "id": "SOCIAL-VORRAT",
+   "kanal": "TikTok über Metricool (bestehendes Abo); Bild-Reels aus echten Produktfotos, 0 CJ-Punkte (automation/bild_reel_auswahl.py Kopf)",
+   "titel": "Bild-Reels nur an TikTok freigeben (Abbruchregel je Plattform statt Gesamtstopp seit 27.11.) — erst nach TIKTOK-LINK",
+   "erwartung": "+0 bis +3 Besuche/Monat (Formel: 3 Posts/Tag × 30 × 244 Median-Aufrufe = 22'000 Aufrufe × 0,1 bis 0,5 je 1'000 mit Link = 2 bis 11, davon höchstens 3 zusätzlich zu den bestehenden TikTok-Posts) × 0,94 % ≤ 0.03 Käufe. Ohne Link 0. Instagram und YouTube bleiben für Bild-Reels gesperrt (0,50× und 0,34× des Video-Medians).",
+   "vertrauen": "niedrig",
+   "aufwand": "M",
+   "risiko": "mittel",
+   "wer": "sitzung_cloud",
+   "erster_schritt": "Abwarten, bis tiktok_biolink.py den Link zeigt; dann abbruch() lesen, Änderung, Selbsttest.",
+   "fertige_eingaben": "NUR NACH TIKTOK-LINK (sonst 0 Besuche) und nur, wenn die Sitzung vorher abbruch() in automation/bild_reel_auswahl.py (Z. 271–283) selbst gelesen hat (vom Skeptiker NICHT nachgelesen; die Spähtrupp-Zahlen stammen aus social/_lernen.json). Änderung (nach Beschreibung des Spähtrupps): Abbruchregel 2 sperrt nur Plattformen unter 0,7× Video-Median und schreibt die erlaubten nach dropship/_bild_reel_plattformen.txt; erlaubt = {k for k in ('tiktok','youtube','instagram') if b.n>=10 and v.n>=10 and b.median_score >= 0.7*v.median_score} → heute {tiktok} (TikTok Bild 244 gegen Video 278, n 15/85; Instagram 19,2 gegen 38,3; YouTube 47 gegen 138). Prüfen: python3 automation/bild_reel_auswahl.py --selbsttest, dann --stand, dann --scharf --max 1 mit STIMME_ANTEIL=0 (keine Stimme, Hausregel). Poster überspringen «bildreel-*» für gesperrte Plattformen; metricool_tiktok_post.mjs (Z. 157) nimmt sie zuerst. Danach social_autopilot.sh EINMAL neu starten. Doppelpost-Schutz (post_guard.mjs, _posted_media.txt) unverändert.",
+   "messwert_vorher": "Autopilot «Nichts fällig»; reels_seed.csv: 1 Zeile ready; Reels je Tag 3 (02.12.).",
+   "messwert_nachher": "ready-Zeilen je Tag; TikTok-Median-Aufrufe der Bild-Reels (Ziel ≥ 0,7× Video-Median 278); Sitzungen utm_campaign = profil.",
+   "rueckweg": "git revert der Änderung; dropship/_bild_reel_plattformen.txt leeren (dann gilt wieder der Gesamtstopp)."
+  },
+  {
+   "rang": 10,
+   "id": "PINTEREST-PROFILTEXT",
+   "kanal": "Pinterest-Profil (Anmeldung des Betreibers; Geschäftskonto kostenlos: https://business.pinterest.com/de/getting-started «Die Registrierung eines Pinterest-Geschäftskontos ist kostenlos.», GEMESSEN durch den Spähtrupp, von mir nicht neu gelesen)",
+   "titel": "Falsche Versandschwelle im Profiltext prüfen und berichtigen (Wahrheit, keine Reichweite)",
+   "erwartung": "0 Besuche, 0 Käufe. Grund: Am 17.09. stand dort «Gratis-Versand ab CHF 65» (Betreiber-Screenshot, dropship/PINTEREST-STAND-2026-09-17.md); der Tarif ist CHF 50 nach Rabatt. Eine unwahre Angabe auf einem öffentlichen Profil wird berichtigt, auch wenn Pinterest nur 12 Schweizer Sitzungen in 90 Tagen bringt.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "wer": "browser_agent_betreiber",
+   "erster_schritt": "Browser-Auftrag Schritt 4.",
+   "fertige_eingaben": "Siehe browser_auftrag Schritt 4 (Ersatztext wortgenau).",
+   "messwert_vorher": "Wortlaut des Profiltexts (Schritt 4).",
+   "messwert_nachher": "Wortlaut nachher; keine Zahl.",
+   "rueckweg": "Alten Wortlaut aus der Rückmeldung wieder eintragen."
+  }
+ ],
+ "browser_auftrag": "AUFTRAG 0312-GRATIS (Claude in Chrome, angemeldet als Betreiber; 6 Schritte). Regeln: nichts bezahlen, keine Konten anlegen, keine Passwörter oder Codes in den Chat schreiben; bei Zahlungsaufforderung, SMS-Code, Ausweisprüfung oder Zweifel STOPPEN und melden. Reihenfolge einhalten; Schritte 5 und 6 erst, wenn die Sitzung «Seiten live» meldet.\n\n1. KASSENTEST MIT REINER GESCHENKKARTE (nicht bezahlen). URL: https://luxestyle.ch/products/luxestyle-gutschein im Mobil-Fenster (Breite 390 px). Eingaben: Betrag «CHF 25»; Feld «E-Mail-Adresse des Empfängers»: info@luxestyle.ch; «In den Warenkorb legen»; den seitlichen Warenkorb UND https://luxestyle.ch/cart ansehen; «Zur Kasse»; in der Kasse KEINE E-Mail und KEINE Zahlungsdaten eintragen; im Feld für Rabattcodes «WELCOME10» eintragen und anwenden, falls das Feld ohne E-Mail sichtbar ist; danach den Warenkorb leeren. Erfolgskontrolle: je ein Screenshot von Warenkorb und Kasse. Rückmeldung (3 Zeilen): (a) Steht im Warenkorb oder in der Kasse eine Lieferzeit, ein Lieferdatum oder Versandkosten für die reine Karte? Wortlaut. (b) Welche Lieferart zeigt die Kasse? (c) Wurde der Rabatt auf die Karte angewendet (Ja/Nein, Betrag)?\n\n2. MICROSOFT MERCHANT CENTER (nur lesen; keine Kampagne, Autopilot und Performance Max nicht verbinden). URL: https://ads.microsoft.com → Tools → Merchant Center → Store «LuxeStyle CH» (Nr. 50042597). Melden (6 Zeilen): 1) Store-Status (Approved?). 2) Pages → Summary → Reiter «Product issues»: Zahlen genehmigt/abgelehnt/in Prüfung. 3) Pages → Settings → Reiter «Product listings»: Schalter «Show free Product Listings in the shopping tab»; ist er AUS, einschalten (kostenlos, umkehrbar) und Zustand vorher/nachher melden. 4) Pages → Feeds → Feed öffnen: Destinations = «Online product ads»? Target regions enthält «Switzerland»? Input method? Status «Run»? Danach «Update feed». Trägt das Attribut «link» Kampagnen-Parameter? (Microsoft verlangt: keine.) 5) Product performance, 30 Tage: Impressionen und Klicks. 6) https://www.bing.com/shop mit Standort Schweiz die Suche «Thermo-Strumpfhose mit Fleece-Futter», Screenshot.\n\n3. BING WEBMASTER TOOLS, AI PERFORMANCE (nur lesen). URL: https://www.bing.com/webmasters → Website luxestyle.ch → «AI Performance» (Public Preview; fehlt der Eintrag, melden «nicht verfügbar»). Zeitraum: so gross wie möglich. Melden: Total Citations, Average Cited Pages, die 10 meistzitierten URLs, die 10 Grounding-Queries im Wortlaut. Hinweis: Der Bericht deckt Copilot und Bing-KI ab, nicht ChatGPT.\n\n4. PINTEREST-PROFILTEXT. URL: https://www.pinterest.com/ → Konto von LuxeStyle → Profil bearbeiten → «Über dich». Den heutigen Wortlaut GENAU melden. Steht dort «CHF 65» oder eine andere Versandschwelle als 50, ersetzen durch: «Kleiner Schweizer Shop aus Belp: Geschenke, Schmuck, Wohnen und Gadgets. Gratis-Versand ab CHF 50 nach Rabatt. Geschenkkarte sofort per E-Mail.» und speichern. Steht schon ein richtiger Text, nichts ändern. Rückmeldung: Wortlaut vorher und nachher.\n\n5. GOOGLE SEARCH CONSOLE: INDEXIERUNG BEANTRAGEN (erst nach «Seiten live»; höchstens 4 URLs; bei «Kontingent überschritten» stoppen). URL: https://search.google.com/search-console → Property luxestyle.ch → oben «URL prüfen». Nacheinander eingeben: https://luxestyle.ch/pages/geschenkkarte-schweiz ; https://luxestyle.ch/pages/last-minute-geschenkideen-2026 ; https://luxestyle.ch/products/luxestyle-gutschein ; https://luxestyle.ch/pages/warm-durch-den-winter. Je URL das Prüfergebnis lesen, dann «Indexierung beantragen» und das Ende der Live-Prüfung abwarten. Rückmeldung je URL: Status vorher (zum Beispiel «URL ist nicht bei Google»), «Anfrage entgegengenommen» ja/nein.\n\n6. BRAVE SEARCH: SEITEN MELDEN (erst nach «Seiten live»; kein Konto, keine Zahlung; verlangt das Formular eines von beiden, STOPPEN und melden). Vorher auf https://search.brave.com die Suche «site:luxestyle.ch» ausführen und die Trefferzahl notieren. Dann https://search.brave.com/submit-url: nacheinander einfügen und «Submit»: https://luxestyle.ch/pages/geschenkkarte-schweiz ; https://luxestyle.ch/products/luxestyle-gutschein ; https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536 ; https://luxestyle.ch/collections/damen-jacken-kunstfell ; https://luxestyle.ch/collections/pc-gaming ; https://luxestyle.ch/collections/weihnachten-2026. Rückmeldung: Bestätigungstext je URL und die Trefferzahl von vorher.\n\nSchluss: Alle Rückmeldungen als nummerierte Liste (Schritt 1 bis 6) in den Chat der Sitzung; Screenshots nur zu Schritt 1.",
+ "betreiber_entscheide": [
+  {
+   "titel": "TikTok: Business-Konto und Link https://luxestyle.ch/tt im Profil (2 Minuten, in der App)",
+   "empfehlung": "Ja, wenn die App den Wechsel ohne Gebühr anbietet und danach ein Feld «Website» erscheint; sonst lassen und die Zeile streichen.",
+   "begruendung": "Bio-Link fehlt seit 22.09. (heute: keiner, Business False, 569 Follower); die Weiterleitung /tt steht schon (Ziel Kollektion «aus TikTok und Instagram» mit utm_source=tiktok&utm_medium=bio&utm_campaign=profil). Ohne Link bringen 8'000 bis 13'000 Aufrufe im Monat 8 Sitzungen und 0 Warenkörbe. Der Beleg, dass Business-Konten das Feld bekommen, sind nur Foren (BEHAUPTUNG). Mögliche Folge (BEHAUPTUNG): Business-Konten dürfen in der App nur Musik der Commercial Music Library wählen; unsere Videos tragen ihre Musik im Clip. Rückweg: zurück auf privat stellen."
+  },
+  {
+   "titel": "Ricardo: nicht machen (Ihr Wunsch vom 05.10. «kannst du ricardo machen» zurücknehmen)",
+   "empfehlung": "Nein. Wenn Sie trotzdem wollen: erst von Ricardo schriftlich klären lassen, (a) ob Streckenware von Fortura als «verfügungsberechtigt» gilt (AGB 5.1) und (b) ob die MWST-Weitergabe (AGB 5.7) auch bei nicht MWST-pflichtigen Verkäufern gilt.",
+   "begruendung": "Gelesen am 02.12.: Einstellen kostenlos, 8–12 % erst beim Verkauf. Aber die AGB (gültig ab 01.10.2026) verlangen Verfügungsmacht und können Besitznachweise fordern (Kontosperre), und Ricardo belastet die MWST dem Verkäufer weiter: bei Fortura-Marge 21 % bleiben nach 12 % Provision und 8,1 % MWST etwa CHF 0.40 je Bestellung. Dazu kein einziger Besuch im Shop und 361 Artikel, die meist Kostüme sind. Erwartung 0 bis CHF 10 im Monat."
+  },
+  {
+   "titel": "local.ch / search.ch Gratis-Firmeneintrag",
+   "empfehlung": "Nein.",
+   "begruendung": "Die Telefonnummer ist Pflichtfeld und müsste öffentlich stehen; das widerspricht Ihrem Entscheid «kein Telefon» und bringt Werbeanrufe. Erwartung 0 bis 3 Besuche im Monat (BEHAUPTUNG)."
+  }
+ ],
+ "ehrliche_summe": "Formel: Besuche = Summe der Einzelwerte; Käufe = Besuche × 0,94 % (10 Käufe / 1060 menschliche Schweizer Sitzungen, 28 T; ChatGPT-Besuche 0,85 %). Dezember: GK-PAKET 3 bis 10 + WINTER 4 bis 9 + R5-KERN 4 bis 10 + GSC 0 bis 4 + TIKTOK-LINK 1 bis 6 + MMC 0 bis 3 + BING/BRAVE 0 bis 2 + SOCIAL 0 bis 3 = +12 bis +47 Besuche/Monat (Mitte etwa 30) = +1 bis +4 % auf 1060; Januar/Februar mit Valentinstag +14 bis +56. Zusätzliche Bestellungen: +0,11 bis +0,44 pro Monat (Dezember), +0,13 bis +0,53 (Jan./Feb.), also im besten Fall eine zusätzliche Kundin alle 2 Monate, wahrscheinlich eine alle 3 bis 4 Monate. Das liegt im Rauschen (10 Käufe pro 28 Tage schwanken um ±3). Ehrlich gesagt: Gratis und wahr ist weitgehend ausgereizt; für 50 Käufe im Monat bräuchte der Shop etwa 5'000 Besuche, also rund das Fünffache. Was ausserdem wirkt, ist nicht in der Summe: Zeit (Google-Indexierung der neuen Seiten, 60 Tage), die ersten Trustpilot-Bewertungen (um den 24.12.) und die bereits laufenden Bezahlkanäle (Shop-Autopilot, CHF 162 im Monat, Messung 09.12.). Zwei Dinge sind sicher wertvoll und nicht in der Summe: das Entfernen unwahrer Zusagen auf der Last-Minute-Seite und die Beschenkten, die eine Karte einlösen (neue Kundinnen ohne Werbekosten).",
+ "zusammenfassung": "Skeptiker-Urteil, 02.12. (22:30 UTC): Von 19 Aktionen der vier Spähtrupps bleiben 10 Punkte (5 für die Sitzung, 4 für den Browser-Agenten, 1 für den Betreiber); 14 Aktionen oder Teile sind gestrichen oder zusammengelegt. Nachgerechnet halten die Zahlen (1060 statt 1038 Besuche; ChatGPT 588 = 55 %; 10 Käufe; Pinterest 12 in 90 T), drei Aussagen sind falsch: Bing AI Performance zeigt NICHT, was ChatGPT zitiert; der Wissensbasis-Ledger «nur Schweiz» ist überholt (falsch ist nur «Geschenkkarten: nein»); die Trends-Werte für «geschenkkarte» und «geschenkgutschein» sind nicht vergleichbar. Gestrichen: Ricardo (AGB 5.1 und 5.7: Verfügungsmacht und MWST-Weitergabe, Marge etwa CHF 0.40), local.ch (Rufnummer), Backlink-Export, alle Pinterest-Pin-Arbeiten, TikTok-Foto-Karussell, CJ-Videoimport. Neue Funde: Die veröffentlichte Seite last-minute-geschenkideen-2026 verspricht SOFORT, «2–3 Werktage» und einen seit 30.11. nicht mehr verkäuflichen Adventskalender; die Kollektion tier-maentel-winter heisst «Winterjacken & warme Mäntel» und enthält Hundemäntel; «Winter-Windjacke für H» und «Independent Station Brief-Kuscheldecke» sind Titelfehler. Reihenfolge: zuerst das zeitkritische Geschenkkarten-Paket (Suchspitze 15.–21.12., vorher Kassentest ohne Zahlung), dann Winter, GSC-Antrag, vier Antwortseiten, TikTok-Link, Microsoft-Prüfung. Ehrlich: Alles Gratis-Machbare bringt zusammen etwa 12 bis 47 Besuche im Monat, 0,1 bis 0,4 zusätzliche Bestellungen; der Engpass bleibt der Verkehr."
+}

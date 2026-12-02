@@ -39,13 +39,13 @@ FAKTEN = {   # handle → (feld, wert, beleg)
     "brand_info_main_brands": ("value_string_list", ["LuxeStyle"],
         "productVendors: 51'475 von 51'476 aktiven Produkten tragen den Hersteller «LuxeStyle» (07.10.)"),
     "business_dna_brand_values": ("value_string_list",
-        ["Ehrliche Lieferzeit je Artikel", "Faire Preise ohne Boutique-Aufschlag", "30 Tage Rückgabe",
+        ["Ehrliche Lieferzeit je Artikel", "Direkt ab Lieferantenlager, Preise ohne Streichpreise", "30 Tage Rückgabe",
          "Persönlicher Service aus Belp", "Keine erfundenen Bewertungen", "Keine versteckten Kosten"],
-        "/pages/ueber-uns («Mein Versprechen», «Was du bei uns NICHT findest»)"),
+        "/pages/ueber-uns («Mein Versprechen», «Was du bei uns NICHT findest»); 02.12.2026: Boutique-Vergleiche aus der Seite entfernt (unbelegt), Stichprobe 750 Produkte: 0 Vergleichspreise"),
     "business_dna_brand_aesthetic": ("value_string_list", ["Modern", "Minimalistisch", "Schwarz und Gold", "Klar und übersichtlich"],
         "Marken-Schriftzug LUXESTYLE in Gold auf Schwarz (Reels, Startseite)"),
-    "business_info_start_year": ("value_string", "2026", "/pages/ueber-uns «seit 2026»"),
-    "gift_services_info_gift_cards_available": ("value_boolean", False, "productsCount gift_card:true = 0, giftCards = 0 (07.10.)"),
+    "business_info_start_year": ("value_number", "2026.0", "/pages/ueber-uns «seit 2026» (Feld value_number, nicht value_string — 02.12.2026 gemessen: so führt es die App)"),
+    "gift_services_info_gift_cards_available": ("value_boolean", True, "Produkt luxestyle-gutschein ACTIVE, isGiftCard, CHF 25/50/100, digital per E-Mail (02.12.2026), /pages/geschenkkarte-schweiz, AGB «Geschenkkarten»"),
     "gift_services_info_gift_receipts_available": ("value_boolean", False, "kein Geschenkbeleg-Angebot im Shop oder in den Richtlinien"),
     "gift_services_info_gift_wrapping_available": ("value_boolean", False, "0 Produkte «Geschenkverpackung»/«Geschenkservice» (07.10.)"),
     "second_hand_info_is_second_hand": ("value_boolean", False, "0 aktive mit generalüberholt/Refurbished/gebraucht/B-Ware (07.10.)"),
@@ -90,6 +90,11 @@ def wache():
     for n in r["metaobjects"]["nodes"]:
         f = {x["key"]: x["value"] for x in n["fields"]}
         if n["handle"] not in FAKTEN:
+            # 02.12.2026: nur VERÖFFENTLICHTE Fakten mit eigener Aussage sind ein Risiko. Verweise auf Richtlinien/Adresse/Zahlarten (value_reference shopify://…,
+            # Quelle «admin») und unveröffentlichte Vorschläge der App enthalten keine freie Behauptung — kein Befund (sonst warnt der Wächter täglich ins Leere).
+            if f.get("published") != "true" or (f.get("value_reference") or "").startswith("shopify://") and not any(
+                    f.get(k) for k in ("value_string", "value_string_list", "value_boolean", "value_number")):
+                continue
             neu.append(n["handle"]); continue
         feld, wert, _ = FAKTEN[n["handle"]]
         soll = json.dumps(wert, ensure_ascii=False) if isinstance(wert, list) else ("true" if wert is True else "false" if wert is False else wert)
