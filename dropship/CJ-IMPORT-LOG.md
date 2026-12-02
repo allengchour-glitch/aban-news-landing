@@ -4577,3 +4577,6 @@ Prüfung der **800 heute angelegten Produkte**: 0 unpubliziert, 0 mit Video als 
 (die Importer-Reparatur wirkt), 0 mit dem alten Werbeblock, 0 ohne Produkttyp, 0 ohne SKU,
 nur 2 mit weniger als zwei Bildern. Die Korrekturen von heute Morgen greifen also bei der
 laufenden Produktion.
+
+## 2026-12-02 CH-Lager #2: Dameco antwortet — HR-Auszug und MWST-Nummer verlangt
+Anfrage vom 01.12. (info@luxestyle.ch → info@dameco.ch) beantwortet Marcel Weber (Productmanager/Verkauf, `marcel.weber@dameco.ch`, +41 43 422 07 25) am 02.12.: erst Firmenadresse, Ansprechperson, Telefon/E-Mail, Handelsregisterauszug und MWST-Nummer, dann Prüfung. Wir sind nicht im HR eingetragen und nicht MWST-pflichtig (Impressum). Entwurf mit den öffentlichen Angaben und einer Rückfrage liegt im Gmail-Thread `1a22e291893dd757`, NICHT gesendet — Entscheid Betreiber. Website: Dropshipping neutral im Namen des Shops, Lieferung in wenigen Werktagen; Bedingungen nicht öffentlich; B2B-Shop shop.dameco.ch verlangt Händler-Registrierung.
