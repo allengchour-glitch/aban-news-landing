@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 06:40 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 08:04 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 186 · **101 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 13, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 84 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 184 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 13, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -96,7 +96,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Ingwer-Massagecreme 50 g (`ingwer-massagecreme-50-g-023616`) | 3 | 3 | 0.67–1.65 | 16.90 | Photo Color-20G, Photo Color-30G, Photo Color-50G |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
-| Grosse Autoaufbewahrungsbox, faltbar, Oxford (`grosse-autoaufbewahrungsbox-faltbar-oxford-624700`) | 3 | 3 | 4.13–4.13 | 34.90 | Black-54×32×27cm, Gray-54×32×27cm, Gray Green-54×32×27cm |
 | Acryl-Berglicht 40 cm × 14,2 cm (`acryl-berglicht-40-cm-14-2-cm-483712`) | 2 | 2 | 23.86–28.35 | 41.90 | LED modeling light-40cmX14.2cm-220V US, LED modeling light-50cmX17.76cm-220V US |
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |

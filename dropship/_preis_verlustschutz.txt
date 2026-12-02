@@ -385846,3 +385846,5 @@
 68122566132103	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
 68122566164871	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
 68122566197639	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
+67866074546567	heben	26.90	38.90	31.20	2026-12-02	snooze-katze-pluschtier-kissen-13da66
+67866074710407	heben	26.90	38.90	31.20	2026-12-02	snooze-katze-pluschtier-kissen-13da66
