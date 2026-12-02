@@ -4105,3 +4105,4 @@
 16752464265607	Farbe:2:2	2026-12-02	crossbody-rucksack-fur-studenten-bfdc30
 16752464134535	Farbe:2:2	2026-12-02	vintage-ledertasche-fur-herren-schultertasche-09ff45
 16752416358791	Farbe:3:3	2026-12-02	gemuseschneider-handtrommel-454720
+16752586064263	Farbe:3:3	2026-12-02	grosse-autoaufbewahrungsbox-faltbar-oxford-624700

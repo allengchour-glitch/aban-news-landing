@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 04:35 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 06:40 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 186 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 14, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 186 · **101 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 13, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 84 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -59,6 +59,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kleine quadratische Crossbody-Umhängetasche (`kleine-quadratische-crossbody-umhangetasche-c43566`) | 6 | 6 | 5.73–5.73 | 24.90 | Black, Pink, Blue, Red |
 | Sporttasche aus Nylon – Hand-/Schulter-/Cross-Body-Trage (`sporttasche-aus-nylon-hand-schulter-cross-body-a6bc0f`) | 6 | 6 | 6.33–6.92 | 24.90 | Pink, Blue, Purple, Green |
 | Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`) | 6 | 6 | 11.81–11.81 | 69.90 | Yellow Flower Black Basket-39 x 49 x 65cm, White Flower Gray Basket-39 x 49 x 65cm, White And Yellow Basket-39 x 49 x 65cm, White And Gray Laundry Basket-39 x 49 x 65cm |
+| Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Wasserdichte Sporttasche 34 x 55 x 20 cm (`wasserdichte-sporttasche-34-x-55-x-20-cm-6b9953`) | 5 | 1 | 5.99–5.99 | 32.90 | Rose Red-34X55X20cm, Purple-34X55X20cm, Blue-34X55X20cm, Green-34X55X20cm |
 | Faltbarer Taschenrechner mit Schreibfeld (`faltbarer-taschenrechner-mit-schreibfeld-187264`) | 5 | 5 | 13.1–16.58 | 26.90 | Chinese-MS349 Computing Methods, English-MS349 Computing Methods, Chinese-ES417 Calculation Methods, English-ES417 Calculation Methods |
 | Gaming-Maus mit Metallgehäuse, 1600 DPI (`gaming-maus-mit-metallgehause-1600-dpi-918080`) | 5 | 5 | 3.0–3.0 | 16.90 | Black, Silver gray, White, Cracked plate |
@@ -93,9 +94,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`) | 3 | 3 | 2.5–4.1 | 16.90 | 72 holes, 48 holes, 36 holes |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Ingwer-Massagecreme 50 g (`ingwer-massagecreme-50-g-023616`) | 3 | 3 | 0.67–1.65 | 16.90 | Photo Color-20G, Photo Color-30G, Photo Color-50G |
-| Gemüseschneider Handtrommel (`gemuseschneider-handtrommel-454720`) | 3 | 3 | 3.94–4.71 | 27.90 | White, Red, Green |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
+| Grosse Autoaufbewahrungsbox, faltbar, Oxford (`grosse-autoaufbewahrungsbox-faltbar-oxford-624700`) | 3 | 3 | 4.13–4.13 | 34.90 | Black-54×32×27cm, Gray-54×32×27cm, Gray Green-54×32×27cm |
 | Acryl-Berglicht 40 cm × 14,2 cm (`acryl-berglicht-40-cm-14-2-cm-483712`) | 2 | 2 | 23.86–28.35 | 41.90 | LED modeling light-40cmX14.2cm-220V US, LED modeling light-50cmX17.76cm-220V US |
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |
@@ -105,6 +106,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`) | 2 | 2 | 6.47–19.53 | 61.90 | Seven piece set, Nine piece set |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
-| Vintage Ledertasche für Herren – Schultertasche (`vintage-ledertasche-fur-herren-schultertasche-09ff45`) | 2 | 2 | 32.34–32.34 | 68.90 | Brown, Dark brown |
-| Crossbody Rucksack für Studenten (`crossbody-rucksack-fur-studenten-bfdc30`) | 2 | 1 | 7.49–7.49 | 28.90 | Brown, Black |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
