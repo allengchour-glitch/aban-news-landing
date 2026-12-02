@@ -166,6 +166,24 @@
         "kerze\\b|kerzen\\b|duftkerze|teelicht"
       ],
       "titel_nein": "form\\b|formen|ständer|halter|wärmer|docht|giess|silikon|leuchter|zubehör|herstellung|wachs\\b|regal|wandregal|ornament|figur|100 st"
+    },
+    {
+      "name": "pool",
+      "begriffe": [
+        "pool",
+        "pools",
+        "aufstellpool",
+        "swimmingpool",
+        "poolzubehör",
+        "pool zubehör"
+      ],
+      "quelle": {
+        "suche": "title:pool*"
+      },
+      "titel_ja": [
+        "pool"
+      ],
+      "titel_nein": "tisch|billard|queue|überwurf|ueberwurf|nagel|verbindung"
     }
   ],
   "veto": {
