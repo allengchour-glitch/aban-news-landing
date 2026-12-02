@@ -21,10 +21,16 @@ Je Hauptmenü-Punkt (Ziel = Kollektion) werden alle AKTIVEN Produkte samt Kollek
   python3 automation/unterkat_abdeckung.py --zeile             # eine Ampelzeile aus dem letzten Stand
   python3 automation/unterkat_abdeckung.py --selbsttest
 
+ZWISCHENSTAND (02.12.2026): jede fertig gemessene Hauptkategorie wird in /tmp/_unterkat_zwischen.json gesichert (Schlüssel = Handle + Menü-Unterpunkte,
+Kette höchstens 3 h, nur für denselben Code, `--nur` ignoriert ihn). Der Container startet etwa stündlich neu, die Messung braucht je nach Shopify-Eimer
+10–40 Minuten: am 02.12. starb sie um 01:41 und 01:46, der dritte Lauf (03:00) hing > 15 min am Eimer (450–630 von 2000). Ein Neustart misst jetzt nur
+den Rest; die Datei verschwindet erst NACH dem Schreiben des Ergebnisses.
+
 Reihenfolge der Chips: `chip_reihenfolge()` bewertet Unterpunkte nach Grösse und Nähe zur Hauptkategorie (Lifestyle & Trends zuletzt);
 das Werkzeug ändert das Menü NICHT (siehe automation/menue_unterkat_ordnen.py).
 """
 import collections
+import hashlib
 import json
 import os
 import re
@@ -40,6 +46,8 @@ STAND = os.path.join(REPO, "dropship", "_unterkat_abdeckung.json")
 SCHWELLE_ANTEIL = float(os.environ.get("SCHWELLE_ANTEIL", "0.20"))   # ab so viel Anteil ohne Unterkollektion → Befund
 MIN_AKTIV = int(os.environ.get("MIN_AKTIV", "300"))                  # kleine Kategorien brauchen keine Unterteilung
 GROSS_ANTEIL = float(os.environ.get("GROSS_ANTEIL", "0.50"))         # eine Unterkollektion mit > 50 % der Hauptkategorie ist zu grob
+ZWISCHEN = os.environ.get("UNTERKAT_ZWISCHEN", "/tmp/_unterkat_zwischen.json")   # Zwischenstand je Hauptkategorie (Container startet ~stündlich neu)
+ZWISCHEN_MAX_STUNDEN = 3.0                                                       # eine Kette über Neustarts hinweg darf höchstens so alt werden
 STOPP = {"mit", "und", "für", "fuer", "aus", "der", "die", "das", "von", "bei", "set", "stück", "stueck", "für", "zum", "zur", "den", "dem",
          "ein", "eine", "einer", "damen", "herren", "kinder", "neue", "neuer", "neues", "hochwertige", "hochwertiger", "multifunktionale"}
 
@@ -170,10 +178,63 @@ def kandidaten(gql, a, aktiv_eltern, anzahl=40):
     return out
 
 
-def messen(nur=None):
-    from lux_assistent import _gql
-    gql = _gql()
+def quell_md5():
+    """Prüfsumme dieser Datei: ein Zwischenstand gilt nur für genau diesen Code (die Regeln für «zu grob» u. a. ändern sich)."""
+    return hashlib.md5(open(os.path.abspath(__file__), "rb").read()).hexdigest()
+
+
+def schluessel(handle, kinder):
+    """Zwischenstand-Schlüssel: Handle + Menü-Unterpunkte. Ändert sich das Menü zwischen zwei Läufen, wird die Kategorie neu gemessen."""
+    return handle + "#" + hashlib.md5(",".join(sorted(kinder)).encode("utf-8")).hexdigest()[:10]
+
+
+def zwischen_laden(pfad, md5, jetzt=None):
+    """Zwischenstand einer unterbrochenen Messung → ({schluessel: Ergebnis}, Kettenstart).
+    Leer bei fehlender oder kaputter Datei, anderem Code (md5) oder einer Kette, die älter als ZWISCHEN_MAX_STUNDEN ist."""
+    jetzt = time.time() if jetzt is None else jetzt
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+        start, erg = float(d["zeit"]), d["ergebnis"]
+        gleich = d["md5"] == md5 and isinstance(erg, dict)
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}, jetzt
+    if not gleich or jetzt - start > ZWISCHEN_MAX_STUNDEN * 3600:
+        return {}, jetzt
+    return erg, start
+
+
+def zwischen_speichern(pfad, md5, start, ergebnis):
+    """Atomar (tmp + replace). `start` ist der Beginn der GANZEN Kette und bleibt über Neustarts gleich, damit die 3-Stunden-Grenze für die
+    Kette gilt. Best effort: eine volle /tmp-Platte darf die Messung nicht zu Fall bringen."""
+    tmp = pfad + ".tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"zeit": start, "md5": md5, "ergebnis": ergebnis}, fh, ensure_ascii=False)
+        os.replace(tmp, pfad)
+    except OSError:
+        pass
+
+
+def zwischen_loeschen(pfad):
+    try:
+        os.remove(pfad)
+    except OSError:
+        pass
+
+
+def kurz(titel, a):
+    return f"{titel[:28]:28s} aktiv {a['aktiv']:6d} · ohne Unterkollektion {a['ohne']:6d} ({int(100 * a['anteil_ohne'])} %) · zu grob {a['gross']}"
+
+
+def messen(nur=None, gql=None):
+    if gql is None:
+        from lux_assistent import _gql
+        gql = _gql()
     ergebnis = []
+    md5 = quell_md5()
+    # Nur die volle Messung setzt fort und sichert; `--nur` misst bewusst frisch und lässt die Zwischenstand-Datei in Ruhe.
+    zw, start = ({}, time.time()) if nur else zwischen_laden(ZWISCHEN, md5)
+    erledigt = dict(zw)
     for it in menue_punkte(gql):
         h = handle_aus_url(it["url"])
         if not h or (nur and h != nur):
@@ -181,6 +242,11 @@ def messen(nur=None):
         kinder = nachfahren(it["items"])
         if not kinder:
             ergebnis.append({"titel": it["title"], "handle": h, "aktiv": None, "kinder": []})
+            continue
+        if schluessel(h, kinder) in zw:
+            a = zw[schluessel(h, kinder)]
+            ergebnis.append(a)
+            print(kurz(it["title"], a) + " · (Zwischenstand)")
             continue
         t = time.time()
         prod = kollektionen_lesen(gql, h)
@@ -193,8 +259,20 @@ def messen(nur=None):
         a.pop("koll_alle", None)
         a["koll_ohne"] = dict(sorted(a["koll_ohne"].items(), key=lambda x: -x[1])[:40])
         ergebnis.append(a)
-        print(f"{it['title'][:28]:28s} aktiv {a['aktiv']:6d} · ohne Unterkollektion {a['ohne']:6d} ({int(100 * a['anteil_ohne'])} %) · zu grob {a['gross']}")
+        print(kurz(it["title"], a))
+        if not nur:
+            erledigt[schluessel(h, kinder)] = a
+            zwischen_speichern(ZWISCHEN, md5, start, erledigt)
     return ergebnis
+
+
+def lauf(nur=None, gql=None, schreiber=None):
+    """Messen; bei der vollen Messung schreiben und ERST DANACH den Zwischenstand löschen (stirbt das Schreiben, bleibt er)."""
+    erg = messen(nur, gql)
+    if not nur:
+        (schreiber or schreiben)(erg)
+        zwischen_loeschen(ZWISCHEN)
+    return erg
 
 
 # Hauptpunkte, deren Hauptkollektion selbst das Thema ist (Chip mit gleichem Handle = «Jacken & Mäntel» bzw. «Sport & Fitness»): dort ist «Produkt ohne
@@ -298,6 +376,97 @@ def selbsttest():
         if m.zu_grob({"x": 60, "y": 10, "z": 51}, 100, {"x"}) != ["z"] or m.zu_grob({"x": 60}, 100, set()) != ["x"] or m.zu_grob({"x": 50}, 100, set()) != [] \
                 or m.zu_grob({"x": 60}, 0, set()) != []:
             f.append("J zu grob: Blatt >50 % = Befund, Elternteil nicht, genau 50 % nicht, leere Kategorie nie")
+        import contextlib, io, tempfile
+
+        def lies(pfad):
+            with open(pfad, encoding="utf-8") as fh:
+                return json.load(fh)
+        # K Zwischenstand-Datei (rein, mit vorgegebener Uhrzeit)
+        with tempfile.TemporaryDirectory() as td:
+            pf = os.path.join(td, "zw.json")
+            if m.zwischen_laden(pf, "x", 1000.0) != ({}, 1000.0):
+                f.append("K1 fehlende Datei → leer, Kettenstart = jetzt")
+            m.zwischen_speichern(pf, "x", 1000.0, {"a": {"aktiv": 5}})
+            if m.zwischen_laden(pf, "x", 1000.0 + 3600) != ({"a": {"aktiv": 5}}, 1000.0):
+                f.append("K2 frischer Zwischenstand desselben Codes wird geladen, der Kettenstart bleibt")
+            if m.zwischen_laden(pf, "anderer", 1000.0 + 3600)[0]:
+                f.append("K3 anderer Code → verworfen")
+            if m.zwischen_laden(pf, "x", 1000.0 + 4 * 3600)[0]:
+                f.append("K4 Kette älter als 3 h → verworfen")
+            with open(pf, "w", encoding="utf-8") as fh:
+                fh.write("{kaputt")
+            if m.zwischen_laden(pf, "x", 1000.0)[0]:
+                f.append("K5 kaputte Datei → leer")
+            m.zwischen_speichern(pf, "x", 1000.0, {"a": 1})
+            m.zwischen_loeschen(pf)
+            m.zwischen_loeschen(pf)
+            if os.path.exists(pf):
+                f.append("K6 Löschen entfernt die Datei (zweimal ohne Fehler)")
+        # L messen(): Abbruch mitten in der Messung → der Neustart setzt fort; --nur lässt die Datei in Ruhe; Löschen erst nach dem Schreiben
+        with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
+            alt = (m.ZWISCHEN, m.menue_punkte, m.kollektionen_lesen, m.kandidaten)
+            men = [{"title": "A", "url": "/collections/a", "items": [{"url": "/collections/a1", "items": []}]},
+                   {"title": "B", "url": "/collections/b", "items": [{"url": "/collections/b1", "items": []}]},
+                   {"title": "C", "url": "/collections/c", "items": []}]
+            gelesen, bruch = [], [True]
+
+            def lesen(gql, h):
+                gelesen.append(h)
+                if h == "b" and bruch[0]:
+                    raise RuntimeError("Container-Neustart")
+                return [{"titel": "P " + h, "kollektionen": {h, h + "1"}}]
+
+            def kaputt(e):
+                raise OSError("Platte voll")
+            m.ZWISCHEN = os.path.join(td, "zw.json")
+            m.menue_punkte = lambda gql: men
+            m.kollektionen_lesen = lesen
+            m.kandidaten = lambda gql, a, n: []
+            try:
+                try:
+                    m.messen(None, gql=object())
+                    f.append("L1 der Abbruch bei B muss durchschlagen")
+                except RuntimeError:
+                    pass
+                if gelesen != ["a", "b"]:
+                    f.append(f"L2 erster Lauf las {gelesen} (soll a, b)")
+                kette = lies(m.ZWISCHEN)["zeit"] if os.path.exists(m.ZWISCHEN) else None
+                if kette is None:
+                    f.append("L2b nach dem Abbruch fehlt der Zwischenstand")
+                time.sleep(0.02)
+                bruch[0] = False
+                gelesen.clear()
+                erg = m.messen(None, gql=object())
+                if gelesen != ["b"]:
+                    f.append(f"L3 der Neustart las {gelesen} (soll nur b — a kommt aus dem Zwischenstand)")
+                if [e["handle"] for e in erg] != ["a", "b", "c"] or erg[0].get("aktiv") != 1:
+                    f.append(f"L4 Ergebnis nach der Fortsetzung {[e['handle'] for e in erg]}")
+                if lies(m.ZWISCHEN)["zeit"] != kette:
+                    f.append("L4b der Kettenstart bleibt über den Neustart gleich")
+                men[0]["items"].append({"url": "/collections/a2", "items": []})    # Menü geändert → nur A wird neu gemessen
+                gelesen.clear()
+                m.messen(None, gql=object())
+                if gelesen != ["a"]:
+                    f.append(f"L5 Menüänderung: las {gelesen} (soll nur a)")
+                men[0]["items"].pop()
+                vor = open(m.ZWISCHEN, "rb").read()                               # --nur misst frisch und fasst die Datei nicht an
+                gelesen.clear()
+                m.messen("a", gql=object())
+                if gelesen != ["a"] or open(m.ZWISCHEN, "rb").read() != vor:
+                    f.append(f"L6 --nur: las {gelesen}, Datei unverändert={open(m.ZWISCHEN, 'rb').read() == vor}")
+                try:
+                    m.lauf(None, gql=object(), schreiber=kaputt)
+                    f.append("L7 der Schreibfehler muss durchschlagen")
+                except OSError:
+                    pass
+                if not os.path.exists(m.ZWISCHEN):
+                    f.append("L7b Schreibfehler: der Zwischenstand muss bleiben")
+                geschrieben = []
+                m.lauf(None, gql=object(), schreiber=lambda e: geschrieben.append((len(e), os.path.exists(m.ZWISCHEN))))
+                if geschrieben != [(3, True)] or os.path.exists(m.ZWISCHEN):
+                    f.append(f"L8 lauf(): geschrieben {geschrieben} (soll [(3, True)]), Zwischenstand danach weg={not os.path.exists(m.ZWISCHEN)}")
+            finally:
+                m.ZWISCHEN, m.menue_punkte, m.kollektionen_lesen, m.kandidaten = alt
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Hauptkollektion zählt als Kind", "kinder = {k for k in kinder if k and k " + "!= eltern}", "kinder = {k for k in kinder if k}"),
@@ -308,7 +477,17 @@ def selbsttest():
            ("Elternteil zählt als zu grob", "> GROSS_ANTEIL and k not " + "in hat_kinder)", "> GROSS_ANTEIL)"),
            ("jeder Handle gilt als Elternteil", "if h and (s.get(\"items\") " + "or []):", "if h:"),
            ("Lücken-Zähler zählt alle", "            ohne.append(p)\n            for k in p[\"kollektionen\"] - kinder - {eltern}:\n                k_ohne[k] += 1\n",
-            "            ohne.append(p)\n")]
+            "            ohne.append(p)\n"),
+           ("Zwischenstand ohne Code-Prüfung", 'gleich = d["md5"] == ' + "md5 and isinstance(erg, dict)", "gleich = isinstance(erg, dict)"),
+           ("Zwischenstand ohne Altersgrenze", "if not gleich or jetzt - start " + "> ZWISCHEN_MAX_STUNDEN * 3600:", "if not gleich:"),
+           ("Kettenstart wird bei jedem Sichern erneuert", "zwischen_speichern(ZWISCHEN, md5, " + "start, erledigt)", "zwischen_speichern(ZWISCHEN, md5, time.time(), erledigt)"),
+           ("Fortsetzung ignoriert den Zwischenstand", "zw, start = ({}, time.time()) if nur else " + "zwischen_laden(ZWISCHEN, md5)", "zw, start = {}, time.time()"),
+           ("--nur schreibt den Zwischenstand", "        if not nur:\n            erledigt[" + "schluessel(h, kinder)] = a", "        if True:\n            erledigt[schluessel(h, kinder)] = a"),
+           ("fertige Kategorie wird nicht gesichert", "            zwischen_speichern(ZWISCHEN, md5, " + "start, erledigt)\n    return ergebnis", "            pass\n    return ergebnis"),
+           ("Menüänderung ändert den Schlüssel nicht", 'return handle + "#" + ' + 'hashlib.md5(",".join(sorted(kinder)).encode("utf-8")).hexdigest()[:10]', "return handle"),
+           ("lauf löscht nie", "        zwischen_loeschen(" + "ZWISCHEN)\n    return erg", "        pass\n    return erg"),
+           ("lauf löscht vor dem Schreiben", "(schreiber or schreiben)(erg)\n        " + "zwischen_loeschen(ZWISCHEN)", "zwischen_loeschen(ZWISCHEN)\n        (schreiber or schreiben)(erg)"),
+           ("Löschen tut nichts", "        os.remove(" + "pfad)\n", "        pass\n")]
     erkannt = 0
     for name, alt, neu in mut:
         if quelle.count(alt) != 1:
@@ -327,7 +506,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 10 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 12 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
@@ -339,7 +518,6 @@ if __name__ == "__main__":
         print(z or "UNTERKATEGORIEN: ok oder noch nicht gemessen")
         sys.exit(0)
     nur = sys.argv[sys.argv.index("--nur") + 1] if "--nur" in sys.argv else None
-    erg = messen(nur)
+    erg = lauf(nur)
     if not nur:
-        schreiben(erg)
         print(zeile(erg) or "UNTERKATEGORIEN: ok")
