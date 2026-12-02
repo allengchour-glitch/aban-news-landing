@@ -390528,3 +390528,11 @@
 67814590218631	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
 67814590251399	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
 67814590316935	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67870940266887	heben	19.90	33.90	27.14	2026-12-02	12-teiliges-antihaft-silikon-kuchenhelfer-set-601000
+67870940299655	heben	19.90	33.90	27.14	2026-12-02	12-teiliges-antihaft-silikon-kuchenhelfer-set-601000
+67870940332423	heben	20.90	34.90	27.53	2026-12-02	12-teiliges-antihaft-silikon-kuchenhelfer-set-601000
+67870940365191	heben	20.90	34.90	27.53	2026-12-02	12-teiliges-antihaft-silikon-kuchenhelfer-set-601000
+67822114275719	heben	20.90	21.90	16.80	2026-12-02	automatischer-uv-schutz-schirm-mit-totenkopf-636100
+67822114308487	heben	20.90	21.90	16.80	2026-12-02	automatischer-uv-schutz-schirm-mit-totenkopf-636100
+67822114341255	heben	20.90	21.90	16.80	2026-12-02	automatischer-uv-schutz-schirm-mit-totenkopf-636100
+67822114374023	heben	20.90	21.90	16.80	2026-12-02	automatischer-uv-schutz-schirm-mit-totenkopf-636100
