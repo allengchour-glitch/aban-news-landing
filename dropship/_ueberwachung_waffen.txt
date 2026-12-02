@@ -51,3 +51,15 @@
 16651339497863	waffe	waffennachbildung-bausatz	tag:waffe-pruefen	Laser-Handschutz für 1911-Pistole, schwarz
 16655500935559	ueberwachung	kamera-zum-diskreten-platzieren	tag:verdeckte-ueberwachung	Nachtsichtkamera für Wildverfolgung HD Infrared
 16749007274375	waffe	waffe-gegen-menschen	tag:waffe-pruefen	Selbstverteidigungs-Stift mit Fenstersprecher
+15461853397377	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Holzstock mit 3 Abschnitten
+15461853462913	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Drei-Teile-Stock
+15461853495681	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Edelstahl-Organizer
+15461853561217	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Holz-Organizer
+15461854708097	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Edelstahl Organizer
+15462220595585	waffe	bild-geprueft	tag:waffengesetz-verboten,draft	Kettenpistole
+15462220661121	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Holz-Stock mit 3 Abschnitten
+15462759072129	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Rosenholz-Fitness-Stick
+15462825001345	waffe	bild-geprueft	tag:waffengesetz-verboten,draft	Doppel-Stab aus Edelstahl, rutschfest
+15463453819265	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Anti-Rutsch-Doppelstab aus Titan-Gold
+15463495008641	waffe	bild-geprueft	tag:waffengesetz-verboten,draft	Doppelgelenkiger Taekwondo-Stock aus Edelstahl
+15463783137665	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Doppel-Javelin Trainingsstick, achteckig

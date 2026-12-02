@@ -385819,3 +385819,17 @@
 67879877607815	sperren	21.90	114.90	92.79	2026-12-02	smarter-5l-reiskocher-mit-grossem-fassungsverm-682816
 67879877640583	sperren	22.90	114.90	92.93	2026-12-02	smarter-5l-reiskocher-mit-grossem-fassungsverm-682816
 15504173760897	draft				2026-12-02	smarter-5l-reiskocher-mit-grossem-fassungsverm-682816
+67866151944583	heben	24.90	25.90	20.02	2026-12-02	lordosenkissen-fur-wohn-und-burobereich-607872
+67866152141191	heben	24.90	25.90	20.02	2026-12-02	lordosenkissen-fur-wohn-und-burobereich-607872
+67866152337799	heben	24.90	25.90	20.02	2026-12-02	lordosenkissen-fur-wohn-und-burobereich-607872
+67875175563655	heben	25.90	26.90	20.82	2026-12-02	business-rucksack-fur-herren-14-zoll-laptopfac-561664
+67875175596423	heben	25.90	26.90	20.82	2026-12-02	business-rucksack-fur-herren-14-zoll-laptopfac-561664
+67866144244103	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866144375175	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866144506247	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866144637319	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866144768391	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866144899463	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866145030535	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+67866145161607	heben	25.90	26.90	20.81	2026-12-02	samtkissenbezug-oder-kissen-set-038400
+56150520168833	heben	26.90	37.90	30.45	2026-12-02	automatisches-rebound-bauchmuskelrad-505408
