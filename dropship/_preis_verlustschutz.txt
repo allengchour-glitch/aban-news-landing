@@ -384744,3 +384744,5 @@
 56159421530497	heben	26.90	27.90	22.29	2026-12-02	atmungsaktive-freizeit-sneaker-619500
 56159421563265	heben	26.90	28.90	22.62	2026-12-02	atmungsaktive-freizeit-sneaker-619500
 56159421596033	heben	26.90	28.90	22.95	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+68360893366663	heben	46.90	47.90	38.38	2026-12-02	automatisches-anti-mucken-zelt-fur-3-4-persone-610600
+68360893333895	heben	45.90	46.90	37.58	2026-12-02	wasserdichte-ski-tasche-aus-oxford-0ecc16
