@@ -30,6 +30,16 @@ gewollt (Saisonende), einmal von Hand: ERZWINGEN=1 python3 automation/kategorien
 Altwert: dropship/_kategorien_verzeichnis_alt.html (der Seitentext VOR dem letzten Schreiben);
 Rückweg: python3 automation/kategorien_verzeichnis.py --zurueck
 Unverändert → kein Schreibzugriff.
+
+⚠️ STILLER TIMEOUT (gemessen 02.12.2026): Die Seite stand seit 21.11. auf 412 Links, der Lauf hätte 1'560 geschrieben, und die
+Ampel «WAISEN-KOLLEKTIONEN» zählte 551. Der Aufseher gab dem Lauf 600 s; er braucht ~190 s bei ruhigem Shopify-Eimer und über
+600 s, sobald Preislauf/Importer den Eimer leerhalten (eimer_etikette.nachlauf wartet dann nach jeder Antwort). `timeout`
+beendet still, der Aufseher druckte trotzdem FERTIG. Seither: 1800 s, Exit-Code wird gemeldet («VERZEICHNIS: ⚠️ Abbruch rc=…»).
+Ein einfaches Hochsetzen des Zeitlimits hätte aber ungeprüft veröffentlicht, was in 1'560 Kandidaten steckt: 18 interne
+Startseiten-Pools, die Mengenrabatt-Auswahlen, Shopifys «Home page», Rauch-Zubehör 18+ und Magnetarmbänder (Heilversprechen)
+— darum gibt es `ist_intern()` (EINE Regel, auch für die Waisen-Messung in interne_links.py) — und 86 Titel, die 2–4× vorkamen
+(«Sneaker» für Damen, Herren und Allgemein) — darum `eindeutig()`.
+Selbsttest (ohne Shop): python3 automation/kategorien_verzeichnis.py --selbsttest
 """
 import html, json, os, re, subprocess, sys, time, urllib.parse
 
@@ -41,7 +51,10 @@ except Exception:  # pragma: no cover
         return 0
 
 SHOP = "au3j0y-hq.myshopify.com"
-TOK = open("/tmp/cj_shop_token.txt").read().strip()
+try:
+    TOK = open("/tmp/cj_shop_token.txt").read().strip()
+except OSError:
+    TOK = ""          # der Selbsttest läuft ohne Shop; main() bricht ohne Token ab
 QUELLE = os.environ.get("QUELLE", "/tmp/kollektionen.json")
 HANDLE = "alle-kategorien"
 DRY = os.environ.get("DRY") == "1"
@@ -54,8 +67,23 @@ VLINK_RE = re.compile(r'href="/collections/([^"#?]+)"')
 
 # Interne Kuratier-Hilfen, keine Kundenkategorien.
 RAUS = {"home-page", "hero-favoriten", "im-video-vorgestellt", "frauen-favoriten",
-        "bestseller-lieblinge", "highlights-schmuck-mode"}
+        "bestseller-lieblinge", "highlights-schmuck-mode",
+        # 02.12.2026, am Voll-Lauf gemessen (alle in Shopify veröffentlicht, keine Kundenkategorie):
+        "frontpage",                   # Shopifys Standard-Kollektion «Home page» = Startseiten-Auswahl (16 Produkte)
+        "bestseller-premium-heroes",   # handgepflegte Hero-Auswahl (10); die Kundenkategorie «Bestseller» ist bestseller-shop
+        # nicht bewerben (Klasse google_sperrliste.py): Rauch-/Kifferzubehör 18+, Kupfer-/Magnetarmbänder (Heilversprechen-Klasse)
+        "smoke-zubehoer", "raucherzubehoer", "kupfer-magnetarmbaender"}
 RAUS_MUSTER = re.compile(r"getaggt|\(intern\)|^test", re.I)
+# Hilfs-Kollektionen nach Handle: die 18 Pools der Startseiten-Rotation («startseite-pool-<endung>», wechseln alle 4 h) und die
+# Rabatt-Auswahlen der Mengenrabatt-Regel («mengenrabatt-ab-2-stueck», -3-). Ein künftiges «…-ab-5-stueck» ist damit gleich erfasst.
+RAUS_HANDLE_MUSTER = re.compile(r"^(?:startseite-pool|mengenrabatt)-")
+
+
+def ist_intern(handle, titel):
+    """EINE Regel für das Verzeichnis UND die Waisen-Messung (interne_links.py --waisen): kein Kundensortiment → nie verlinken,
+    nie als «fehlender Link» zählen."""
+    return (handle in RAUS or bool(RAUS_MUSTER.search(titel or ""))
+            or bool(RAUS_HANDLE_MUSTER.search(handle or "")))
 
 # Reihenfolge zählt: das ERSTE passende Gebiet gewinnt. Deshalb stehen enge Begriffe oben
 # (Kostüm vor Damen-Mode, sonst landet «Damenkostüme» in der Mode).
@@ -172,12 +200,148 @@ def entdoppeln(koll):
     return [k for k in koll if k[0] not in weg], weg
 
 
+# --- Gleiche Titel unterscheidbar machen (02.12.2026) -----------------------------------------------------------------------
+# GEMESSEN am Voll-Lauf (1'560 Kandidaten): 86 Titel kamen 2–4× vor, 179 Einträge — «Sneaker» für Damen, Herren und «alle»,
+# «Hoodies», «Gürtel», «Holz & Bambus» (viermal, vier verschiedene Küchen-Unterkategorien). Eine Verzeichnisseite mit drei
+# gleich beschrifteten Links ist ein Rätsel. Der Zusatz kommt AUS DEM HANDLE (nie geraten): erst Geschlecht/Alter («(Damen)»,
+# «(Kinder & Baby)»), reicht das nicht, die Handle-Wörter, die den Geschwistern fehlen («Kurzarm (Herren, Poloshirts)»), und wo
+# auch das nichts unterscheidet (der Handle sagt nichts, was der Titel nicht schon sagt: «besteck» / «besteck-essstaebchen»,
+# beide «Besteck & Essstäbchen»), bleibt die grösste Kollektion stehen — die anderen sind dieselbe Seite unter zweiter Adresse.
+GESCHLECHT = {"damen": "Damen", "herren": "Herren", "kinder": "Kinder", "baby": "Baby"}
+# Handle-Wörter ohne Aussage (Präfix «sub-» der Alt-Kollektionen, Füllwörter): sie unterscheiden nichts.
+ZUSATZ_STOP = {"sub", "alle", "tier", "shop", "und", "mit", "fuer", "der", "die", "das", "von"}
+# Handles sind ASCII («kopfhoerer»). Eine Schreibweise mit ae/oe/ue wird NIE geraten — «Poesie» und «Kopfhörer» sehen gleich aus;
+# bekannte Fälle stehen hier, alles andere fällt auf «zusammenlegen» zurück.
+SCHREIBUNG = {"kopfhoerer": "Kopfhörer", "t shirts": "T-Shirts", "t shirt": "T-Shirt"}
+_SCHREIB = sorted(((tuple(k.split()), v) for k, v in SCHREIBUNG.items()), key=lambda x: -len(x[0]))
+
+
+def _fuss(s):
+    """Kleinschreibung ohne Umlaute — Handles sind ASCII, Titel nicht."""
+    s = (s or "").casefold()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        s = s.replace(a, b)
+    return s
+
+
+def _titelschluessel(titel):
+    return re.sub(r"\s+", " ", _fuss(titel)).strip()
+
+
+def _gedeckt(wort, titelwoerter):
+    """Sagt der Titel das Handle-Wort schon? Auch als Teil eines Titelworts («regale» in «wandregale», «hoodie» in «hoodies»,
+    «magnet» in «magnetisch»); Teile unter 4 Buchstaben zählen nur als ganzes Wort."""
+    if wort in titelwoerter:
+        return True
+    return len(wort) >= 4 and any(wort in w or (len(w) >= 4 and w in wort) for w in titelwoerter)
+
+
+def _zusatz_teile(handle, titel):
+    """(kopf, rest): kopf = führende Geschlechts-/Altersteile des Handles («damen», «kinder-baby»), rest = die übrigen
+    Handle-Wörter, die der Titel noch nicht sagt."""
+    teile = [t for t in (handle or "").split("-") if t]
+    kopf = []
+    while teile and teile[0] in GESCHLECHT:
+        kopf.append(GESCHLECHT[teile.pop(0)])
+    woerter = set(re.findall(r"[a-z0-9]+", _fuss(titel)))
+    return kopf, [t for t in teile if t not in ZUSATZ_STOP and not _gedeckt(t, woerter)]
+
+
+def _etikett(woerter):
+    """Anzeigetext aus Handle-Wörtern, oder None, wenn die Schreibweise nicht sicher ist (ae/oe/ue ausserhalb von SCHREIBUNG)."""
+    aus, i = [], 0
+    while i < len(woerter):
+        for k, v in _SCHREIB:
+            if tuple(woerter[i:i + len(k)]) == k:
+                aus.append(v)
+                i += len(k)
+                break
+        else:
+            if re.search(r"ae|oe|ue", woerter[i]):
+                return None
+            aus.append(woerter[i].capitalize())
+            i += 1
+    return " ".join(aus)
+
+
+def eindeutig(koll):
+    """[[handle, titel, anzahl, …], …] → (Liste mit eindeutigen Titeln, zusammengelegte Handles, {handle: (alt, neu)}).
+    Rein, ohne Shop. Die grösste Kollektion (Anzahl, dann kürzerer Handle, dann Alphabet) bleibt, wenn nichts unterscheidet."""
+    koll = [list(k) for k in koll]
+    neu = {k[0]: k[1] for k in koll}
+    weg = set()
+
+    def beste(gruppe):
+        return min(gruppe, key=lambda k: (-k[2], len(k[0]), k[0]))
+
+    nach_titel = {}
+    for k in koll:
+        nach_titel.setdefault(_titelschluessel(k[1]), []).append(k)
+    for gruppe in nach_titel.values():
+        if len(gruppe) < 2:
+            continue
+        teile = {k[0]: _zusatz_teile(k[0], k[1]) for k in gruppe}
+        for k in gruppe:                                    # Stufe 1: Geschlecht/Alter aus dem Handle
+            if teile[k[0]][0]:
+                neu[k[0]] = f"{k[1]} ({' & '.join(teile[k[0]][0])})"
+        eimer = {}
+        for k in gruppe:
+            eimer.setdefault(_titelschluessel(neu[k[0]]), []).append(k)
+        for mitglieder in eimer.values():
+            if len(mitglieder) < 2:
+                continue
+            reste = {k[0]: teile[k[0]][1] for k in mitglieder}   # Stufe 2: Handle-Wörter, die den Geschwistern fehlen
+            gemeinsam = set.intersection(*[set(r) for r in reste.values()])
+            etiketten = {}
+            for k in mitglieder:
+                d = [t for t in reste[k[0]] if t not in gemeinsam]
+                etiketten[k[0]] = _etikett(d) if d else ""
+            if None not in etiketten.values() and len(set(etiketten.values())) == len(etiketten):   # höchstens EIN leeres Etikett
+                for k in mitglieder:
+                    if etiketten[k[0]]:
+                        zus = ", ".join(([" & ".join(teile[k[0]][0])] if teile[k[0]][0] else []) + [etiketten[k[0]]])
+                        neu[k[0]] = f"{k[1]} ({zus})"
+            else:                                           # Stufe 3: nichts unterscheidet → die grösste bleibt
+                b = beste(mitglieder)
+                weg.update(k[0] for k in mitglieder if k is not b)
+    while True:                                             # Stufe 4: auch mit FREMDEN Titeln darf nichts doppelt stehen
+        gesehen = {}
+        for k in koll:
+            if k[0] not in weg:
+                gesehen.setdefault(_titelschluessel(neu[k[0]]), []).append(k)
+        doppelt = [g for g in gesehen.values() if len(g) > 1]
+        if not doppelt:
+            break
+        for g in doppelt:
+            b = beste(g)
+            weg.update(k[0] for k in g if k is not b)
+    ergebnis = [[k[0], neu[k[0]]] + k[2:] for k in koll if k[0] not in weg]
+    return ergebnis, weg, {k[0]: (k[1], neu[k[0]]) for k in koll if k[0] not in weg and neu[k[0]] != k[1]}
+
+
 def gebiet(titel):
     t = titel.lower()
     for name, muster in GEBIETE:
         if re.search(muster, t):
             return name
     return UEBRIG
+
+
+def gruppieren(koll, orig):
+    """[[handle, anzeigetitel, anzahl, …]] → [(Gebiet, [(titel, handle, anzahl), …])]. Eingeordnet wird nach dem URSPRÜNGLICHEN
+    Titel (orig[handle]): «(Herren, T-Shirts)» ist ein Etikett, kein Inhalt — sonst landete der eine Geschwister-Eintrag wegen
+    des Zusatzes in einem anderen Gebiet als der andere. Innerhalb des Gebiets: viele Produkte zuerst, bei Gleichstand nach
+    Handle (derselbe Stand ergibt denselben Seitentext, sonst schriebe der Tageslauf wegen vertauschter Zeilen)."""
+    def sortiert(eintraege):
+        return sorted(eintraege, key=lambda x: (-x[2], x[1]))
+
+    gruppen = {}
+    for k in koll:
+        gruppen.setdefault(gebiet(orig.get(k[0], k[1])), []).append((k[1], k[0], k[2]))
+    reihen = [(name, sortiert(gruppen[name])) for name, _ in GEBIETE if name in gruppen]
+    if UEBRIG in gruppen:
+        reihen.append((UEBRIG, sortiert(gruppen[UEBRIG])))
+    return reihen
 
 
 def quelle_bauen():
@@ -249,27 +413,32 @@ def main():
     # und schrieb dabei den Stand vom 31.08. zurueck (16 neue Kategorien fehlten).
     # Ein Cache ohne Verfallsdatum ist ein Zeugnis ueber die Vergangenheit.
     # Nur ein ausdruecklich per Env gesetzter QUELLE-Pfad wird noch gelesen.
+    if not TOK:
+        raise SystemExit("Kein Shop-Token (/tmp/cj_shop_token.txt) — Lauf abgebrochen, Seite NICHT angefasst")
+    t0 = time.time()
     if os.environ.get("QUELLE"):
         if not os.path.exists(QUELLE):
             quelle_bauen()
     else:
         quelle_bauen()
-    koll = [k for k in json.load(open(QUELLE))
-            if k[0] not in RAUS and not RAUS_MUSTER.search(k[1])]
+    alle = json.load(open(QUELLE))
+    print(f"  Quelle: {len(alle)} veröffentlichte Kollektionen ({time.time() - t0:.0f} s)")
+    koll = [k for k in alle if not ist_intern(k[0], k[1])]
+    intern = len(alle) - len(koll)
     koll, weg = entdoppeln(koll)
-    print(f"{len(koll)} Kategorien · {len(weg)} Doppelgänger zusammengelegt")
+    print(f"{len(koll)} Kategorien · {len(weg)} Doppelgänger zusammengelegt · {intern} interne ausgelassen")
+    t1 = time.time()
     koll, duenn = aktive_filtern(koll)
+    print(f"  Aktive gezählt ({time.time() - t1:.0f} s)")
     if duenn:
         print(f"⚠️ {len(duenn)} ohne kaufbare Ware — NICHT verlinkt: "
               + ", ".join(f"{t} ({n})" for _, t, n in duenn[:12]))
-
-    gruppen = {}
-    for h, t, n, _ in koll:
-        gruppen.setdefault(gebiet(t), []).append((t, h, n))
-    reihen = [(name, sorted(gruppen[name], key=lambda x: -x[2]))
-              for name, _ in GEBIETE if name in gruppen]
-    if UEBRIG in gruppen:
-        reihen.append((UEBRIG, sorted(gruppen[UEBRIG], key=lambda x: -x[2])))
+    orig = {k[0]: k[1] for k in koll}
+    koll, gleichnamig, umbenannt = eindeutig(koll)
+    print(f"{len(koll)} Einträge · {len(umbenannt)} Titel mit Zusatz eindeutig gemacht · "
+          f"{len(gleichnamig)} gleichnamige zusammengelegt"
+          + (f" ({', '.join(sorted(gleichnamig)[:12])}{' …' if len(gleichnamig) > 12 else ''})" if gleichnamig else ""))
+    reihen = gruppieren(koll, orig)
 
     for name, eintraege in ([] if os.environ.get("AUFSEHER") == "1" else reihen):   # Aufseher-Log: nur Ergebniszeilen
         print(f"\n{name}  ({len(eintraege)})")
@@ -347,7 +516,7 @@ def main():
         print("PAUSE (Shopify antwortet nicht)"); return
     fehler = (list((r.get("data") or {}).values()) or [{}])[0].get("userErrors")
     if fehler:
-        print("  ⚠️", json.dumps(fehler)[:200]); return
+        print("VERZEICHNIS: ⚠️ Schreibfehler", json.dumps(fehler, ensure_ascii=False)[:200]); return
     zurueck = seite_lesen()
     ok = isinstance(zurueck, dict) and gleich(zurueck["body"], body)
     stand["geschrieben"] = ok
@@ -406,7 +575,157 @@ def zurueck():
     print("zurückgestellt" if isinstance(z, dict) and gleich(z["body"], alt) else f"FEHLER {json.dumps(r)[:200]}",
           f"· {len(set(verzeichnis_links(alt)))} Links")
 
+def selbsttest():
+    """Ohne Shop. Feste Zahlen, keine Konstante des geprüften Codes als Soll (Lehre 02.12.); danach Mutationsprobe: jede Änderung
+    an einer Stelle des Codes muss mindestens einen Fall kippen."""
+    import types
+    quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
+
+    def faelle(m):
+        f = []
+
+        def titel(liste):
+            return {k[0]: k[1] for k in liste}
+        # A) interne Hilfs-Kollektionen — eine Regel für Verzeichnis und Waisen-Messung
+        for h, t, soll in [("startseite-pool-schmuck", "Startseite Pool Schmuck", True),
+                           ("startseite-pool-neuheiten", "Neuheiten-Pool", True),
+                           ("mengenrabatt-ab-5-stueck", "Mengenrabatt: ab 5 Stück 20 %", True),
+                           ("frontpage", "Home page", True), ("bestseller-premium-heroes", "Bestseller", True),
+                           ("smoke-zubehoer", "Kifferzubehör & Smoke-Zubehör (18+)", True),
+                           ("raucherzubehoer", "Raucherzubehör & Dreh-Zubehör (18+)", True),
+                           ("kupfer-magnetarmbaender", "Kupfer- & Magnetarmbänder", True),
+                           ("home-page", "Home", True), ("x-liste", "Liste (intern)", True), ("abc", "Test ABC", True),
+                           ("pool", "Pool", False), ("pool-sonnenschutz-gartenmoebel", "Pool, Sonnenschutz & Gartenmöbel", False),
+                           ("bestseller-shop", "Bestseller", False), ("meine-startseite-pool-x", "Eigene Liste", False)]:
+            if m.ist_intern(h, t) != soll:
+                f.append(f"A ist_intern({h!r}) ≠ {soll}")
+        # B) gleiche Titel unterscheidbar machen
+        e, weg, umb = m.eindeutig([["damen-sneaker", "Sneaker", 225, "a"], ["herren-sneaker", "Sneaker", 613, "b"],
+                                   ["schuh-sneaker", "Sneaker", 1410, "c"]])
+        if titel(e) != {"damen-sneaker": "Sneaker (Damen)", "herren-sneaker": "Sneaker (Herren)", "schuh-sneaker": "Sneaker"} \
+                or weg or len(umb) != 2 or [k[3] for k in e] != ["a", "b", "c"]:
+            f.append(f"B1 Sneaker-Trio {titel(e)} weg={weg} umbenannt={len(umb)}")
+        e, weg, _ = m.eindeutig([["besteck", "Besteck & Essstäbchen", 77, "a"], ["besteck-essstaebchen", "Besteck & Essstäbchen", 46, "b"]])
+        if weg != {"besteck-essstaebchen"} or titel(e) != {"besteck": "Besteck & Essstäbchen"}:
+            f.append(f"B2 gleiche Seite unter zwei Adressen: weg={weg} {titel(e)}")
+        e, weg, _ = m.eindeutig([["schneidebretter-holz-bambus", "Holz & Bambus", 49, "a"], ["kochutensilien-holz", "Holz & Bambus", 23, "b"],
+                                 ["servierplatten-holz", "Holz & Bambus", 32, "c"], ["regale-holz-bambus", "Holz & Bambus", 21, "d"]])
+        if weg or sorted(titel(e).values()) != ["Holz & Bambus (Kochutensilien)", "Holz & Bambus (Regale)",
+                                                "Holz & Bambus (Schneidebretter)", "Holz & Bambus (Servierplatten)"]:
+            f.append(f"B3 Holz & Bambus {sorted(titel(e).values())} weg={weg}")
+        e, weg, _ = m.eindeutig([["herren-poloshirts-kurzarm", "Kurzarm", 53, "a"], ["herren-t-shirts-kurzarm", "Kurzarm", 130, "b"]])
+        if weg or titel(e) != {"herren-poloshirts-kurzarm": "Kurzarm (Herren, Poloshirts)",
+                               "herren-t-shirts-kurzarm": "Kurzarm (Herren, T-Shirts)"}:
+            f.append(f"B4 Geschlecht + Handle-Wort: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["herren-overalls", "Overalls & Jumpsuits", 30, "a"], ["kinder-baby-overalls", "Overalls & Jumpsuits", 17, "b"]])
+        if weg or titel(e) != {"herren-overalls": "Overalls & Jumpsuits (Herren)",
+                               "kinder-baby-overalls": "Overalls & Jumpsuits (Kinder & Baby)"}:
+            f.append(f"B5 Kinder & Baby: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["xx-schluessel", "Gleich", 10, "a"], ["xx-ring", "Gleich", 20, "b"]])
+        if weg != {"xx-schluessel"} or titel(e) != {"xx-ring": "Gleich"}:
+            f.append(f"B6 unsichere Schreibweise darf nicht erraten werden: weg={weg} {titel(e)}")
+        e, weg, _ = m.eindeutig([["kopfhoerer-kabellos-bluetooth", "Kabellos & Bluetooth", 87, "a"],
+                                 ["controller-bluetooth-kabellos", "Kabellos & Bluetooth", 109, "b"]])
+        if weg or titel(e) != {"kopfhoerer-kabellos-bluetooth": "Kabellos & Bluetooth (Kopfhörer)",
+                               "controller-bluetooth-kabellos": "Kabellos & Bluetooth (Controller)"}:
+            f.append(f"B7 bekannte Schreibweise «Kopfhörer»: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["damen-x", "X", 5, "a"], ["herren-x", "X", 6, "b"], ["y", "X (Damen)", 100, "c"]])
+        if weg != {"damen-x"} or titel(e) != {"herren-x": "X (Herren)", "y": "X (Damen)"}:
+            f.append(f"B8 Zusatz kollidiert mit fremdem Titel: weg={weg} {titel(e)}")
+        e, weg, _ = m.eindeutig([["pullover-strick", "Pullover & Strick", 5, "a"], ["strick", "Pullover & Strick", 5, "b"]])
+        if weg != {"pullover-strick"}:
+            f.append(f"B9 Gleichstand: der kürzere Handle bleibt, weg={weg}")
+        e, weg, _ = m.eindeutig([["bbb", "Aaa Bbb", 5, "a"], ["aaa", "Aaa Bbb", 5, "b"]])
+        if weg != {"bbb"}:
+            f.append(f"B9b Gleichstand und Länge: der alphabetisch erste bleibt, weg={weg}")
+        e, weg, _ = m.eindeutig([["sneaker", "sneaker", 5, "a"], ["sneakers", "Sneaker", 9, "b"]])
+        if weg != {"sneaker"}:
+            f.append(f"B10 Gross-/Kleinschreibung zählt nicht: weg={weg}")
+        eingabe = [["a", "Alpha", 3, "1"], ["b", "Beta", 4, "2"]]
+        e, weg, umb = m.eindeutig(eingabe)
+        if e != eingabe or weg or umb:
+            f.append(f"B11 ohne Doppelte bleibt alles, wie es ist: {e} {weg} {umb}")
+        e, weg, _ = m.eindeutig([["haengematten", "Hängematten", 19, "a"], ["haengematten-camping", "Hängematten", 16, "b"]])
+        if weg or titel(e) != {"haengematten": "Hängematten", "haengematten-camping": "Hängematten (Camping)"}:
+            f.append(f"B12 Umlaute im Titel zählen als gesagt: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["muesli", "Müsli", 10, "a"], ["knusper", "Müsli", 5, "b"]])   # Splitter «m»/«sli» decken «muesli» NICHT
+        if weg or titel(e) != {"muesli": "Müsli", "knusper": "Müsli (Knusper)"}:
+            f.append(f"B12b Umlaut im Titel wird für den Vergleich umgeschrieben: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["wandregale", "Wandregale", 18, "a"], ["regale-wandregale-wand", "Wandregale", 22, "b"]])
+        if weg != {"wandregale"}:
+            f.append(f"B13 Teile eines Titelworts zählen als gesagt: weg={weg} {titel(e)}")
+        e, weg, _ = m.eindeutig([["sport-o", "Sporthose", 5, "a"], ["sport-e", "Sporthose", 9, "b"]])
+        if weg or titel(e) != {"sport-o": "Sporthose (O)", "sport-e": "Sporthose (E)"}:
+            f.append(f"B14 Kurzteile zählen nur als ganzes Wort: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["tier-kratz-baeume", "Kratzbäume", 44, "a"], ["kratzbaeume", "Kratzbäume", 90, "b"]])
+        if weg != {"tier-kratz-baeume"}:
+            f.append(f"B15 Füllwort «tier» unterscheidet nichts: weg={weg} {titel(e)}")
+        e, weg, _ = m.eindeutig([["xx-ring", "Gleich", 20, "a"], ["xx-kette", "Gleich", 10, "b"]])
+        if weg or titel(e) != {"xx-ring": "Gleich (Ring)", "xx-kette": "Gleich (Kette)"}:
+            f.append(f"B16 gemeinsame Handle-Wörter bleiben aus dem Etikett: {titel(e)} weg={weg}")
+        e, weg, _ = m.eindeutig([["sub-sandalen", "Sandalen", 1899, "a"], ["damen-sandalen", "Sandalen", 1044, "b"]])
+        if weg or titel(e) != {"sub-sandalen": "Sandalen", "damen-sandalen": "Sandalen (Damen)"}:
+            f.append(f"B17 Alt-Präfix sub-: {titel(e)} weg={weg}")
+        # C) Gebiete — nach dem URSPRÜNGLICHEN Titel, feste Reihenfolge
+        r = m.gruppieren([["a", "Kurzarm (Herren, T-Shirts)", 1, "1"], ["b", "Kurzarm (Herren, Poloshirts)", 2, "2"]],
+                         {"a": "Kurzarm", "b": "Kurzarm"})
+        if r != [(m.UEBRIG, [("Kurzarm (Herren, Poloshirts)", "b", 2), ("Kurzarm (Herren, T-Shirts)", "a", 1)])]:
+            f.append(f"C1 Einordnung nach dem Ursprungstitel: {r}")
+        r = m.gruppieren([["b", "Zeta", 5, "1"], ["a", "Zeta", 5, "2"], ["c", "Zeta", 9, "3"]], {})
+        if [x[1] for x in r[0][1]] != ["c", "a", "b"]:
+            f.append(f"C2 Reihenfolge: viele Produkte zuerst, dann Handle: {[x[1] for x in r[0][1]]}")
+        return f
+    fehler = faelle(sys.modules[__name__])
+    mut = [("Startseiten-Pools nicht ausgelassen", "(?:startseite-pool|" + "mengenrabatt)-", "(?:mengen" + "rabatt)-"),
+           ("Mengenrabatt nicht ausgelassen", "(?:startseite-pool|" + "mengenrabatt)-", "(?:startseite-" + "pool)-"),
+           ("Handle-Muster ohne Anker", 'r"^(?:startseite-pool|' + 'mengenrabatt)-"', 'r"(?:startseite-' + 'pool|mengenrabatt)-"'),
+           ("Titel-Muster ignoriert", 'bool(RAUS_MUSTER.' + 'search(titel or ""))', "False"),
+           ("Handle-Liste ignoriert", "return (handle in " + "RAUS or", "return (False or"),
+           ("Geschlecht nicht angehängt", "neu[k[0]] = f\"{k[1]} ({' & '." + "join(teile[k[0]][0])})\"", "neu[k[0]] = k[1]"),
+           ("Geschlecht nicht erkannt", "while teile and teile[0] in " + "GESCHLECHT:", "while False:"),
+           ("Kinder & Baby ohne «&»", "({' & '." + "join(teile[k[0]][0])})\"", "({' '." + "join(teile[k[0]][0])})\""),
+           ("gemeinsame Wörter im Etikett", "d = [t for t in reste[k[0]] if t not " + "in gemeinsam]", "d = list(reste[k[0]])"),
+           ("None-Etikett erlaubt", "if None not " + "in etiketten.values() and", "if True and"),
+           ("Etikett ohne Trennzeichen", 'zus = ", ".' + "join((", 'zus = " ".join(('),
+           ("grösste bleibt nicht", "key=lambda k: (-k[2], " + "len(k[0]), k[0]))", "key=lambda k: (k[2], len(k[0]), k[0]))"),
+           ("Länge entscheidet nicht", "key=lambda k: (-k[2], " + "len(k[0]), k[0]))", "key=lambda k: (-k[2], 0, k[0]))"),
+           ("Alphabet entscheidet nicht", "key=lambda k: (-k[2], len(k[0]), " + "k[0]))", "key=lambda k: (-k[2], len(k[0])))"),
+           ("fremde Titel-Kollision unbemerkt", "doppelt = [g for g in " + "gesehen.values() if len(g) > 1]", "doppelt = []"),
+           ("Schreibweise Gross/Klein zählt", 's = (s or "")' + ".casefold()", 's = (s or "")'),
+           ("Umlaute nicht übersetzt", 'for a, b in (("ä", "ae"), ' + '("ö", "oe"), ("ü", "ue"), ("ß", "ss")):', "for a, b in ():"),
+           ("Schreibweise wird geraten", 'if re.search(r"ae|oe|' + 'ue", woerter[i]):', "if False:"),
+           ("Schreibweisen-Liste ignoriert", "if tuple(woerter[i:i + " + "len(k)]) == k:", "if False:"),
+           ("Teil eines Titelworts zählt nicht", "return len(wort) >= 4 and " + "any(wort in w or (len(w) >= 4 and w in wort) for w in titelwoerter)", "return False"),
+           ("Kurzteile zählen als gesagt", "return len(wort) >= " + "4 and any(", "return len(wort) >= 1 and any("),
+           ("Füllwörter unterscheiden", "if t not in ZUSATZ_STOP and not " + "_gedeckt(t, woerter)]", "if not _gedeckt(t, woerter)]"),
+           ("Einordnung nach Anzeigetitel", "gruppen.setdefault(gebiet(orig.get(k[0], " + "k[1])), [])", "gruppen.setdefault(gebiet(k[1]), [])"),
+           ("Reihenfolge nur nach Anzahl", "return sorted(eintraege, key=lambda x: (-x[2], " + "x[1]))", "return sorted(eintraege, key=lambda x: -x[2])")]
+    erkannt = 0
+    for name, alt, neu in mut:
+        if quelle.count(alt) != 1:
+            fehler.append(f"Mutant «{name}»: Stelle {quelle.count(alt)}× (soll 1×)")
+            continue
+        mod = types.ModuleType("mutant")
+        mod.__file__ = os.path.abspath(__file__)
+        try:
+            exec(compile(quelle.replace(alt, neu), "mutant", "exec"), mod.__dict__)
+            gekippt = bool(faelle(mod))
+        except Exception:
+            gekippt = True                 # ein Absturz zählt als erkannt: die Änderung bleibt nicht unbemerkt
+        if gekippt:
+            erkannt += 1
+        else:
+            fehler.append(f"Mutant «{name}» NICHT erkannt")
+    if fehler:
+        print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
+        return 1
+    print(f"SELBSTTEST OK: Fälle A–C · {erkannt}/{len(mut)} Mutanten erkannt")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--selbsttest" in sys.argv:
+        sys.exit(selbsttest())
     if "--zurueck" in sys.argv:
         zurueck()
     else:

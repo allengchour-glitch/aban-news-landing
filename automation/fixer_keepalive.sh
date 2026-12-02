@@ -2012,18 +2012,29 @@ fi
 # Ergebnis des LETZTEN Laufs, nur bei Befund (⚠️) oder Lesefehler. Im selben Lauf: KOLLEKTIONSTEXT-PRODUKTLINKS (tote
 # Produktlinks im ganzen Text veröffentlichter Kollektionen — seit 13.10. verlinkt weihnachten-2026 die Weihnachtskugeln). Stand: dropship/_kategorien_verzeichnis_stand.json,
 # dropship/_waisen_kollektionen.json. Rückweg Seite: python3 automation/kategorien_verzeichnis.py --zurueck
+# 02.12.2026: timeout 600/900 → 1800/1800 und Exit-Code gemeldet. GEMESSEN: unter Eimer-Konkurrenz (Preislauf/Importer) brauchte das
+# Verzeichnis >600 s und wurde von `timeout` still beendet (Log: «Kategorien · Doppelgänger» und danach NICHTS, am Ende trotzdem FERTIG);
+# die Seite stand seit 21.11. auf 412 statt 1'5xx Links, die Waisen-Ampel zählte 551. Das Waisen-Skript lief 823 von 900 s.
 KVL=/tmp/kategorien_verzeichnis.log
 if [ -f "$REPO/automation/kategorien_verzeichnis.py" ] && [ "$(date -u +%H)" -ge 5 ]; then
   if [ ! -f /tmp/kategorien_verzeichnis_$(date -u +%F).stamp ] || absturz_nachholen "$KVL" || still_gestorben "$KVL"; then
+    if ! ( cd "$REPO" && timeout 120 python3 automation/kategorien_verzeichnis.py --selbsttest >/dev/null 2>&1 ); then
+      # 02.12.2026: die Auslass-/Eindeutigkeitsregeln (ist_intern, eindeutig) entscheiden, was auf einer öffentlichen Seite steht UND was
+      # die Waisen-Ampel zählt — rote Regeln veröffentlichen nichts (Stempel bleibt aus, nächster Versuch in 1 h).
+      echo "$(date -u +%H:%M) ⚠️ VERZEICHNIS-SELBSTTEST fehlgeschlagen (automation/kategorien_verzeichnis.py --selbsttest) — Tageslauf ausgesetzt"
+    else
     touch /tmp/kategorien_verzeichnis_$(date -u +%F).stamp
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_kategorien_verzeichnis.lock; flock -n 9 || exit 0; exec >> \"$KVL\" 2>&1; \
         echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; \
-        AUFSEHER=1 timeout 600 python3 automation/kategorien_verzeichnis.py; \
-        timeout 900 python3 automation/interne_links.py --waisen; \
+        AUFSEHER=1 timeout 1800 python3 automation/kategorien_verzeichnis.py; KVRC=\$?; \
+        [ \$KVRC -eq 0 ] || echo \"VERZEICHNIS: ⚠️ Abbruch rc=\$KVRC (124 = Zeitlimit 1800 s) — Seite NICHT aktualisiert\"; \
+        timeout 1800 python3 automation/interne_links.py --waisen; IWRC=\$?; \
+        case \$IWRC in 0|2) : ;; *) echo \"WAISEN-KOLLEKTIONEN: unklar (Abbruch rc=\$IWRC, 124 = Zeitlimit 1800 s)\" ;; esac; \
         echo \"FERTIG \$(date -u +%FT%TZ)\"" 9>&- & )
+    fi
   fi
   if [ -s "$KVL" ]; then
-    KVZ=$(letzter_lauf "$KVL" | grep -E "^VERZEICHNIS: .*(Rückgang|ABWEICHUNG)|^WAISEN-KOLLEKTIONEN: ([1-9]|unklar)|^KOLLEKTIONSTEXT-PRODUKTLINKS: ([1-9]|unklar)|Traceback|Quelle nicht baubar" | tail -n 3 | tr '\n' ' ')
+    KVZ=$(letzter_lauf "$KVL" | grep -E "^VERZEICHNIS: .*(Rückgang|ABWEICHUNG|Abbruch|Schreibfehler)|^WAISEN-KOLLEKTIONEN: ([1-9]|unklar)|^KOLLEKTIONSTEXT-PRODUKTLINKS: ([1-9]|unklar)|Traceback|Quelle nicht baubar" | tail -n 3 | tr '\n' ' ')
     [ -n "$KVZ" ] && echo "$(date -u +%H:%M) ⚠️ ${KVZ}(Log $KVL)"
   fi
 fi

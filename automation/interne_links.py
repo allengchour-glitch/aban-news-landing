@@ -50,7 +50,9 @@ WAISEN-KOLLEKTIONEN (--waisen, 13.10.2026, SEO-Sofort ON-M5)
   die Sitemap — und wertet sie entsprechend.
   ZIELE: jede im Onlineshop veröffentlichte Kollektion mit ≥ 3 AKTIVEN Produkten (productsCount zählt Entwürfe mit → je
   Kollektion `collection_id:… AND status:active`), ohne die Kuratier-Hilfen und Doppelgänger, die das Verzeichnis bewusst
-  auslässt (kategorien_verzeichnis.RAUS/RAUS_MUSTER/entdoppeln — EINE Regel für beide).
+  auslässt (kategorien_verzeichnis.ist_intern/entdoppeln/eindeutig — EINE Regel für beide; 02.12.: ist_intern ersetzt RAUS/RAUS_MUSTER und
+  kennt nun auch die Startseiten-Pools, Mengenrabatt-Auswahlen, «Home page» und 18+/Heilversprechen-Kollektionen, eindeutig() legt
+  gleichnamige Kollektionen zusammen, die das Verzeichnis ebenfalls nicht doppelt verlinkt).
   QUELLEN wie --messen: Hauptmenü, Footer (die einzigen Menüs, die das Theme rendert — gemessen 13.10. header-group/
   footer-group), Startseite, Texte veröffentlichter Kollektionen, veröffentlichte Ratgeber und Seiten — also auch
   /pages/alle-kategorien. Waise = kein einziger eingehender Link.
@@ -807,10 +809,14 @@ def waisen():
     except Exception as e:
         print(f"WAISEN-KOLLEKTIONEN: unklar ({type(e).__name__}: {str(e)[:100]})")
         return 2
-    intern = {c["handle"] for c in online if c["handle"] in kv.RAUS or kv.RAUS_MUSTER.search(c["title"])}
+    intern = {c["handle"] for c in online if kv.ist_intern(c["handle"], c["title"])}      # EINE Regel mit dem Verzeichnis (02.12.)
     _, doppel = kv.entdoppeln([[c["handle"], c["title"], c["n"], c["id"].split("/")[-1]]
                                for c in online if c["handle"] not in intern])
     ziele = [c for c in kand if aktiv.get(c["handle"], 0) >= WAISEN_MIN_AKTIV and c["handle"] not in intern | doppel]
+    # Gleichnamige (02.12.): das Verzeichnis legt sie zusammen («besteck» / «besteck-essstaebchen», beide «Besteck & Essstäbchen»);
+    # wer dort nicht steht, darf hier nicht als «fehlender Link» zählen. Dieselbe Reihenfolge wie dort: erst aktive filtern, dann eindeutig().
+    _, gleichnamig, _ = kv.eindeutig([[c["handle"], c["title"], c["n"], c["id"].split("/")[-1]] for c in ziele])
+    ziele = [c for c in ziele if c["handle"] not in gleichnamig]
     ein = eingangs_index(colls, arts, pages, je_menue, start)
     verz = next((p for p in pages if p["handle"] == VERZEICHNIS), None)
     im_verz = {h for a, h in links_in((verz or {}).get("body"))} if verz and verz["isPublished"] else set()
@@ -820,7 +826,8 @@ def waisen():
     stand = {"stand": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "ziele": len(ziele), "waisen": len(w),
              "liste": [{"handle": h, "titel": t, "aktiv": n} for h, t, n in w],
              "verzeichnis_veroeffentlicht": bool(verz and verz["isPublished"]), "nicht_im_verzeichnis": nicht_im_verz[:60],
-             "ausgelassen_intern": sorted(intern), "ausgelassen_doppel": sorted(doppel)}
+             "ausgelassen_intern": sorted(intern), "ausgelassen_doppel": sorted(doppel),
+             "ausgelassen_gleichnamig": sorted(gleichnamig)}
     try:
         with open(WAISEN_STAND, "w", encoding="utf-8") as f:
             json.dump(stand, f, ensure_ascii=False, indent=1)
