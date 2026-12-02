@@ -386968,3 +386968,7 @@
 67866311328135	heben	24.90	28.90	22.79	2026-12-02	halsband-mit-buchstabenmuster-fur-hunde-a00ef4
 67866311393671	heben	22.90	23.90	18.34	2026-12-02	halsband-mit-buchstabenmuster-fur-hunde-a00ef4
 67866291405191	heben	25.90	26.90	20.92	2026-12-02	sofauberzug-mit-geometrischem-muster-d2e7b2
+67874182201735	heben	21.90	22.90	17.50	2026-12-02	2s-drone-blue-schulter-messenger-bag-117312
+67814723453319	heben	21.90	22.90	18.14	2026-12-02	multifunktionale-huft-schulter-und-umhangetasc-173632
+67814723486087	heben	21.90	22.90	18.14	2026-12-02	multifunktionale-huft-schulter-und-umhangetasc-173632
+67814723518855	heben	21.90	22.90	18.14	2026-12-02	multifunktionale-huft-schulter-und-umhangetasc-173632

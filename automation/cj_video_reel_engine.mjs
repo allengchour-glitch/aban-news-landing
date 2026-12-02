@@ -146,6 +146,8 @@ const num = p => { let h = 0; for (const c of String(p)) h = (h * 31 + c.charCod
 const PID_CACHE = (() => { try { return JSON.parse(fs.readFileSync('dropship/_cj_pid_cache.json', 'utf8')); } catch { return {}; } })();
 const istPidForm = p => /^\d{15,}$/.test(p) || /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i.test(p);
 const kennungAus = sku => (/^CJ-([0-9A-Za-z-]{10,})/.exec(String(sku || '').trim()) || [])[1] || '';
+// nackte CJ-Variantennummer (ohne «CJ-»): «CJ» + Buchstabe/Ziffer + ≥ 8 weitere Zeichen; NUR für die Shopify-Quelle (die pid kommt dort aus dem Dateinamen)
+const kennungNackt = sku => (/^(CJ[0-9A-Za-z][0-9A-Za-z-]{8,})$/.exec(String(sku || '').trim()) || [])[1] || '';
 function cjPidAus(sku) {
   const rest = String(sku || '').trim().replace(/^CJ-/i, '').trim();
   if (PID_CACHE[rest]) return PID_CACHE[rest];
@@ -658,7 +660,10 @@ for (let i = 0; i < BF_MIT.length && shopKand < SHOP_ZIEL; i += 50) {
     const zaehl = g => shopGruende.set(g, (shopGruende.get(g) || 0) + 1);
     const vids = (n.media?.nodes || []).filter(m => m.mediaContentType === 'VIDEO' && m.status !== 'FAILED' && m.originalSource?.url);
     const v = vids.map(m => ({ m, p: (VID_DATEI.exec(m.filename || '') || [])[1] || '' })).find(x => istPidForm(x.p));
-    const vs = n.variants?.nodes || []; const sku = vs[0]?.sku || ''; const kennung = kennungAus(sku); const { price, preisMax } = preisAus(n);
+    // 02.12.2026: 296 von 471 AKTIVEN Nachtrag-Produkten trugen die nackte CJ-Variantennummer (CJYD…AZ, CJMY…AZ, CJGY…AZ, CJBHNSNS04362-Red) ohne «CJ-» →
+    // «sku-ohne-kennung», die Reel-Warteschlange verhungerte (1 ready, Ziel ≥ 5). Die Kennung ist dort die Nummer selbst (wie kennungVon() sie für
+    // «CJ-»+Schlüssel bildet); die echte pid kommt weiter NUR aus dem Dateinamen (v.p) — bleibt der Sperr-/Widerspruchs-Test unverändert.
+    const vs = n.variants?.nodes || []; const sku = vs[0]?.sku || ''; const kennung = kennungAus(sku) || kennungNackt(sku); const { price, preisMax } = preisAus(n);
     const skuPid = vs.map(x => cjPidAus(x.sku)).find(Boolean) || '';
     const grund = !vids.length ? 'kein-video-medium' : !v ? 'dateiname-ohne-pid' : !kennung ? 'sku-ohne-kennung'
       : skuPid && skuPid !== v.p ? 'pid-widerspruch' : n.status !== 'ACTIVE' ? `status-${n.status}` : price < 14.9 ? 'preis-unter-14.90'
