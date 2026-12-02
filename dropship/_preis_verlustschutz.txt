@@ -386991,3 +386991,4 @@
 67948107661703	sperren	25.90	128.90	103.89	2026-12-02	waschekorb-auf-rollen-602100
 67871888212359	heben	24.90	31.90	25.24	2026-12-02	kinder-lollipop-make-up-spielzeug-fa2712
 67871888245127	heben	24.90	31.90	25.24	2026-12-02	kinder-lollipop-make-up-spielzeug-fa2712
+67788362154375	heben	25.90	33.90	26.64	2026-12-02	futterspender-fur-hunde-bc09f6
