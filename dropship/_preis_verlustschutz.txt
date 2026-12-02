@@ -385840,3 +385840,9 @@
 67948114641287	heben	25.90	30.90	24.07	2026-12-02	360-drehbarer-make-up-organizer-aus-acryl-9a531a
 67948114674055	heben	25.90	30.90	24.07	2026-12-02	360-drehbarer-make-up-organizer-aus-acryl-9a531a
 56156560523649	heben	26.90	36.90	29.20	2026-12-02	kabelloser-mini-food-processor-a67010
+68122566033799	heben	25.90	30.90	24.56	2026-12-02	tassen-organizer-aus-massivholz-633500
+68122566066567	heben	25.90	30.90	24.56	2026-12-02	tassen-organizer-aus-massivholz-633500
+68122566099335	heben	25.90	30.90	24.56	2026-12-02	tassen-organizer-aus-massivholz-633500
+68122566132103	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
+68122566164871	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
+68122566197639	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
