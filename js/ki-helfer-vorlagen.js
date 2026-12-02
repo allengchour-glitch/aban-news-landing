@@ -1,0 +1,21 @@
+/* KI-Helfer: Profilvorlagen je Branche. Werte in [eckigen Klammern] ersetzt der Kunde selbst. */
+window.KH_VORLAGEN = {
+  maler: { label: "Maler / Gipser", branche: "Malerbetrieb", ton: "freundlich und professionell, per Sie",
+    leistungen: "Innenanstrich Wand und Decke: CHF [Preis] pro m²\nFensterrahmen streichen: CHF [Preis] pro Fenster\nAbdecken und Reinigung: pauschal CHF [Preis]\nAnfahrt: [z. B. im Ort gratis, sonst CHF … pro km]\nPreise [inkl./exkl.] MWST",
+    oeffnungszeiten: "Mo bis Fr [7 bis 17] Uhr", regeln: "Offerten gelten [30] Tage. Besichtigung vor Ort [gratis]. Termine frühestens in [2] Wochen.", gruss: "Freundliche Grüsse\n[Name / Team]" },
+  coiffeur: { label: "Coiffeur / Kosmetik", branche: "Coiffeursalon", ton: "locker und herzlich, per Du",
+    leistungen: "Damenhaarschnitt mit Waschen und Föhnen: CHF [Preis]\nHerrenhaarschnitt: CHF [Preis]\nFärben ab CHF [Preis]\nSträhnen ab CHF [Preis]",
+    oeffnungszeiten: "Di bis Fr [8.30 bis 18.30] Uhr, Sa [8 bis 15] Uhr", regeln: "Termine online oder per Telefon. Absage bis [24] Stunden vorher kostenlos. Bezahlung [bar, Karte, TWINT].", gruss: "Liebe Grüsse\n[Dein Team]" },
+  elektriker: { label: "Elektro / Haustechnik", branche: "Elektroinstallation", ton: "kurz und sachlich, per Sie",
+    leistungen: "Stundenansatz: CHF [Preis]\nSteckdose ersetzen inkl. Material: CHF [Preis]\nLampe montieren ab CHF [Preis]\nAnfahrt: CHF [Preis] pauschal\nPreise [inkl./exkl.] MWST",
+    oeffnungszeiten: "Mo bis Fr [7 bis 12 und 13 bis 17] Uhr", regeln: "Notfalldienst [ja/nein, Zuschlag …]. Offerten gelten [30] Tage.", gruss: "Freundliche Grüsse\n[Firma]" },
+  restaurant: { label: "Restaurant / Café", branche: "Restaurant", ton: "herzlich und persönlich, per Sie",
+    leistungen: "Mittagsmenü: CHF [Preis]\nGruppenmenü ab [12] Personen: CHF [Preis] pro Person\nSaal für bis zu [40] Personen\n[Vegetarisch/vegan: ja/nein]",
+    oeffnungszeiten: "Mo bis Sa [11 bis 23] Uhr, [So geschlossen]", regeln: "Reservation ab [6] Personen empfohlen. Gruppenmenü [5] Tage im Voraus bestellen.", gruss: "Herzliche Grüsse\n[Ihr Team vom …]" },
+  garage: { label: "Garage / Werkstatt", branche: "Autogarage", ton: "freundlich und professionell, per Sie",
+    leistungen: "Stundenansatz Werkstatt: CHF [Preis]\nReifenwechsel inkl. Auswuchten: CHF [Preis]\nReifeneinlagerung pro Saison: CHF [Preis]\nService klein ab CHF [Preis]\nPreise [inkl./exkl.] MWST",
+    oeffnungszeiten: "Mo bis Fr [7.30 bis 18] Uhr, Sa [8 bis 12] Uhr", regeln: "Ersatzwagen [auf Anfrage]. Kostenvoranschlag vor Reparaturen über CHF [500].", gruss: "Freundliche Grüsse\n[Garage …]" },
+  treuhand: { label: "Treuhand / Büro", branche: "Treuhand und Buchhaltung", ton: "kurz und sachlich, per Sie",
+    leistungen: "Steuererklärung Privatperson ab CHF [Preis]\nBuchhaltung Einzelfirma ab CHF [Preis] pro Monat\nJahresabschluss GmbH ab CHF [Preis]\nPreise [inkl./exkl.] MWST",
+    oeffnungszeiten: "Mo bis Fr [8 bis 12 und 13.30 bis 17] Uhr", regeln: "Erstgespräch [30 Minuten gratis]. Unterlagen bis [Ende März].", gruss: "Freundliche Grüsse\n[Firma]" },
+};
