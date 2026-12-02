@@ -41,3 +41,8 @@ start_utc	produkt	ergebnis	ordner
 2026-12-02T21:01:59.475Z	mini-projektor-1080p-yg300-kompakt-leicht-e96804	ok	/tmp/kaufweg_0312
 2026-12-02T21:12:59.182Z	kurze-kapuzenjacke-mit-fellkragen-6263	fehler	/tmp/kaufweg_0312_kurze-kapuzenjacke-mit-fellkragen-6263
 2026-12-02T21:13:50.767Z	led-wasserwellen-projektionsleuchte-677504	ok	/tmp/kaufweg_0312_led-wasserwellen-projektionsleuchte-677504
+2026-12-02T21:14:32.882Z	rizinusol-wickel-wiederverwendbar-bauch-nacken	ok	/tmp/kaufweg_0312_rizinusol-wickel-wiederverwendbar-bauch-nacken
+2026-12-02T21:15:16.239Z	shirt-zum-selbstgestalten	fehler	/tmp/kaufweg_0312_shirt-zum-selbstgestalten
+2026-12-02T21:16:09.184Z	thermo-strumpfhose-mit-fleece-futter-065536	ok	/tmp/kaufweg_0312_thermo-strumpfhose-mit-fleece-futter-065536
+2026-12-02T21:16:53.627Z	trainingsjacke-retro-mann-gr-xl-ftbo88518	ok	/tmp/kaufweg_0312_trainingsjacke-retro-mann-gr-xl-ftbo88518
+2026-12-02T21:17:44.536Z	kurze-kapuzenjacke-mit-fellkragen-626300	ok	/tmp/kaufweg_0312_kurze-kapuzenjacke-mit-fellkragen-626300
