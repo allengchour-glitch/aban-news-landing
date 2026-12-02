@@ -1,13 +1,15 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T09:44Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T12:03Z
 
-Aktive gescannt: 3 · ohne Kategorie: 3 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 0 · Fehler: 0
+Aktive gescannt: 19 · ohne Kategorie: 19 · heute gesetzt: 19 (SCHARF, CAP 1500) · danach offen: 0 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Beispiele (heute gesetzt)
 
-- baby-ohnearmel-latz-top-brot-hosen-stirnband-s-827904 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-strampler-mit-kapuze-59-80-cm-7f048f · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- langarm-pullover-mit-polokragen-fur-herren-626900 · Herrenmode → Apparel & Accessories > Clothing
+- casual-sneaker-herren-mesh-obermaterial-160128 · Herrenschuhe → Apparel & Accessories > Shoes
+- kinder-strampler-mit-reissverschluss-langarmli-475904 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- golf-und-wanderschuh-fur-herren-465664 · Herrenschuhe → Apparel & Accessories > Shoes
+- rundhalsausschnitt-waffel-pullover-fur-herren-622500 · Herrenmode → Apparel & Accessories > Clothing
+- kurzarmliges-baby-set-mit-sonnenblumen-shorts-123264 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
