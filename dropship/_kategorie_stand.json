@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-02T05:42Z",
- "gescannt": 24,
- "ohne_kategorie_vorher": 24,
- "gesetzt": 24,
- "ohne_kategorie_nachher": 0,
+ "stand": "2026-12-02T06:00Z",
+ "gescannt": 8,
+ "ohne_kategorie_vorher": 8,
+ "gesetzt": 0,
+ "ohne_kategorie_nachher": 8,
  "fehler": 0,
  "unbekannte_typen": {},
- "scharf": true
+ "scharf": false
 }
