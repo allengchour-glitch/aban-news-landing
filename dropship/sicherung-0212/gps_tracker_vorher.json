@@ -1,0 +1,56 @@
+{
+ "id": "gid://shopify/Product/15506289688961",
+ "title": "GPS-Haustier-Tracker für Katzen und Hunde",
+ "handle": "gps-haustier-tracker-fur-katzen-und-hunde-180928",
+ "descriptionHtml": "<!-- ls-var-v1 --><p>Nie mehr Sorgen um entlaufene Vierbeiner: Dieser leichte GPS-Tracker hilft dir, deine geliebten Haustiere jederzeit zu orten. Mit einem Gewicht von nur 10g und kompakten Massen von 45 x 33mm lässt er sich einfach am Halsband befestigen, ohne dein Tier zu stören. Er ist für alle gängigen Plattformen geeignet und in den Farben Schwarz und Weiss erhältlich.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Leichtes Design (10g)</li>\n<li>Kompakte Grösse (45 x 33mm)</li>\n<li>Einfache Befestigung am Halsband</li>\n<li>Kompatibel mit gängigen Plattformen</li>\n<li>Erhältlich in Schwarz und Weiss</li>\n</ul>\n<div style=\"background:#f7faf7;border:1px solid #d9e7d9;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.5;\">\n<strong>🛡️ Sorglos shoppen:</strong> ✅ Geprüfte Angaben · 🚚 Lieferung 10–20 Werktage · 🔄 30 Tage Rückgabe · 🇨🇭 Schweizer Shop · 💳 TWINT, Karte &amp; Klarna.</div>",
+ "seo": {
+  "title": "GPS-Haustier-Tracker für Katzen und Hunde | LuxeStyle CH",
+  "description": "GPS-Haustier-Tracker für Katzen und Hunde – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+ },
+ "tags": [
+  "bild-ok",
+  "bildmass-ok-0906",
+  "cj-real",
+  "dropship",
+  "haustier",
+  "hund",
+  "kat-haustier",
+  "kat-hunde",
+  "kat-katzen",
+  "katze",
+  "pet",
+  "sort-haustier",
+  "sort-tier-tracker",
+  "such-gps-tracker",
+  "varianten-nachgezogen-1025"
+ ],
+ "metafields": {
+  "nodes": [
+   {
+    "key": "gender",
+    "value": "unisex"
+   },
+   {
+    "key": "age_group",
+    "value": "adult"
+   },
+   {
+    "key": "condition",
+    "value": "new"
+   },
+   {
+    "key": "custom_product",
+    "value": "true"
+   },
+   {
+    "key": "google_product_category",
+    "value": "Electronics > GPS Tracking Devices"
+   },
+   {
+    "key": "material",
+    "value": "ABS-Kunststoff"
+   }
+  ]
+ },
+ "translations": []
+}
