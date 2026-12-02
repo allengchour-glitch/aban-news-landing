@@ -19362,3 +19362,9 @@ gid://shopify/Product/16752079405447	11->0	Bauchmuskel-Trainingsgerät 1,6 kg �
 gid://shopify/Product/16752128196999	16->0	Weisses Latzteil mit kurzen Ärmeln – Set für Mädchen
 gid://shopify/Product/16752142745991	56->0	Sportuhr mit Luminanz, Kalender, 30 m Wasserfest
 gid://shopify/Product/16752143204743	85->3	Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt
+gid://shopify/Product/16740956111239	24->0	Boden-Ambientlicht mit Bluetooth
+gid://shopify/Product/16742864945543	49->0	Kordjacke mit Knopfverschluss
+gid://shopify/Product/16744500363655	9->0	Nachtlicht mit Fernbedienung – Cartoon LED
+gid://shopify/Product/16745193013639	42->0	Kinder-Bademantel mit Tierkopf, 1-3 Jahre
+gid://shopify/Product/16749906526599	11->0	Gebets- und Dankbarkeits-Notizbuch
+gid://shopify/Product/16750278214023	9->0	Samtiger Wintermantel für Baby, lang, mit Reissverschluss
