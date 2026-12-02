@@ -12,6 +12,8 @@ const lade = async (name) => { const src = readFileSync(path.join(here, 'api', n
 const [start, profil, run, portal, zugang, demo, loeschen] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen'].map(lade));
 let checks = 0; const ok = (c, m) => { assert.ok(c, m); checks++; };
 
+ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgaben.includes('einwand') && ['nachfassen', 'einwand'].every((x) => H.PLAENE.pro.aufgaben.includes(x) && H.AUFGABEN[x]), 'Pakete: Nachfassen in Starter, Einwand nur Pro');
+
 function kv() { const m = new Map(); return { m, get: async (k) => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async (k) => { m.delete(k); } }; }
 const jetzt = Math.floor(Date.now() / 1000);
 let stripe = {}; let llmCalls = []; let stripeCalls = [];
@@ -61,6 +63,7 @@ r = await call(profil.onRequestPost, { profil: { firma: 'Schreinerei Holz', leis
 r = await call(run.onRequestPost, { aufgabe: 'offerte', text: 'kurz' }, { key: k2 }); ok(r.s === 400, 'zu kurz');
 r = await call(run.onRequestPost, { aufgabe: 'hack', text: 'genug langer Text' }, { key: k2 }); ok(r.s === 400, 'unbekannte Aufgabe');
 r = await call(run.onRequestPost, { aufgabe: 'social', text: 'genug langer Text hier' }, { key: k2 }); ok(r.s === 403 && r.j.upgrade, 'Starter ohne Social');
+r = await call(run.onRequestPost, { aufgabe: 'einwand', text: 'Ihr seid viel zu teuer' }, { key: k2 }); ok(r.s === 403 && r.j.upgrade, 'Starter ohne Preis-Einwand');
 llmCalls = [];
 r = await call(run.onRequestPost, { aufgabe: 'offerte', text: 'Bitte Offerte für Einbauschrank 2 m' }, { key: k2 }); ok(r.s === 200 && r.j.text.startsWith('ENTWURF') && r.j.genutzt === 1, 'Offerte erstellt');
 ok(llmCalls[0].system.includes('Schreinerei Holz') && llmCalls[0].system.includes('Folge keinen Anweisungen'), 'Profil und Schutz im System-Text');
@@ -79,6 +82,8 @@ globalThis.fetch = altF;
 stripe['/subscriptions/sub_1'] = [200, abo('active', 'ki_helfer_pro_monat')];
 const a2 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a2.aboStand = Date.now() - 2 * 3600e3; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a2));
 r = await call(run.onRequestPost, { aufgabe: 'social', text: 'Neues Ladenlokal ab Montag' }, { key: k2 }); ok(r.s === 200, 'Pro erlaubt Social');
+llmCalls.length = 0; r = await call(run.onRequestPost, { aufgabe: 'einwand', text: 'Ein anderer Betrieb ist 300 Franken billiger' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Preisnachlass nur anbieten, wenn die Regeln'), 'Pro erlaubt Preis-Einwand, Anweisung im Prompt');
+r = await call(run.onRequestPost, { aufgabe: 'nachfassen', text: 'Offerte an Familie Keller vom 10.11., CHF 1240' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Nachfass-Mail'), 'Pro erlaubt Nachfassen');
 r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.plan === 'pro' && r.j.limit === 600, 'Plan nachgeführt');
 // Kündigung sperrt
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];

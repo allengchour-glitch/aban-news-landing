@@ -6,8 +6,8 @@
 import { llmComplete, llmAvailable } from "./_llm.mjs";
 
 export const PLAENE = {
-  starter: { name: "Starter", aufgaben: ["offerte", "mail"], limit: 100 },
-  pro: { name: "Pro", aufgaben: ["offerte", "mail", "bewertung", "social"], limit: 600 },
+  starter: { name: "Starter", aufgaben: ["offerte", "mail", "nachfassen"], limit: 100 },
+  pro: { name: "Pro", aufgaben: ["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"], limit: 600 },
 };
 export const LOOKUP = { ki_helfer_starter_monat: "starter", ki_helfer_pro_monat: "pro" };
 export const AKTIV = ["trialing", "active", "past_due"];
@@ -123,6 +123,14 @@ export const AUFGABEN = {
   bewertung: {
     titel: "Antwort auf Bewertung",
     anweisung: "Schreibe eine öffentliche Antwort auf die folgende Online-Bewertung. Bedanke dich, gehe konkret auf den Inhalt ein, bei Kritik sachlich und lösungsorientiert, ohne Ausreden und ohne Kundendaten zu nennen. Höchstens 80 Wörter.",
+  },
+  nachfassen: {
+    titel: "Offerte nachfassen",
+    anweisung: "Schreibe eine kurze, freundliche Nachfass-Mail zu der folgenden Offerte oder Notiz. Ziel: nachfragen, ob die Offerte angekommen ist, ob Fragen offen sind, und einen einfachen nächsten Schritt anbieten (z. B. kurzer Anruf oder Termin). Kein Druck, keine künstliche Verknappung, keine erfundenen Rabatte oder Fristen. Nenne nur Angaben (Name, Datum, Betrag, Leistung), die in der Eingabe oder im Firmenprofil stehen; fehlt etwas Wichtiges, setze einen Platzhalter in eckigen Klammern. Höchstens 120 Wörter, mit Betreff.",
+  },
+  einwand: {
+    titel: "Antwort auf Preis-Einwand",
+    anweisung: "Ein Kunde äussert einen Einwand zum Preis oder vergleicht mit einem günstigeren Angebot (Text unten). Schreibe eine sachliche, wertschätzende Antwort: Verständnis zeigen, erklären, was in der Leistung laut Firmenprofil enthalten ist, und wenn das Profil es hergibt, eine passende Alternative (z. B. kleinerer Umfang) vorschlagen. Einen Preisnachlass nur anbieten, wenn die Regeln im Firmenprofil ihn ausdrücklich erlauben. Keine erfundenen Preise, Rabatte oder Qualitätsversprechen, die Konkurrenz nicht schlechtmachen. Höchstens 150 Wörter.",
   },
   social: {
     titel: "Social-Media-Beiträge",
