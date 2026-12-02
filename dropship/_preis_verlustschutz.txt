@@ -385868,3 +385868,6 @@
 68122532249991	heben	26.90	46.90	37.34	2026-12-02	fressnapf-aus-bambusholz-mit-bogen-design-533b17
 68122532315527	heben	24.90	31.90	25.22	2026-12-02	fressnapf-aus-bambusholz-mit-bogen-design-533b17
 67844303421831	heben	25.90	26.90	21.04	2026-12-02	zero-pressure-cloud-kissen-608600
+68122488045959	heben	26.90	28.90	22.68	2026-12-02	buro-schubladen-organizer-602000
+68122488209799	heben	26.90	28.90	22.68	2026-12-02	buro-schubladen-organizer-602000
+68122488242567	heben	26.90	28.90	22.68	2026-12-02	buro-schubladen-organizer-602000
