@@ -397489,3 +397489,5 @@
 67842489876871	heben	19.90	21.90	16.82	2026-12-02	cremefarbener-sofakissenbezug-mit-3d-stickerei-625200
 67842489909639	heben	16.90	17.90	13.54	2026-12-02	cremefarbener-sofakissenbezug-mit-3d-stickerei-625200
 67842489942407	heben	21.90	23.90	18.77	2026-12-02	cremefarbener-sofakissenbezug-mit-3d-stickerei-625200
+67841646788999	heben	16.90	21.90	17.09	2026-12-02	interieur-flicken-fur-auto-1c5cef
+67841646821767	heben	18.90	21.90	17.41	2026-12-02	interieur-flicken-fur-auto-1c5cef
