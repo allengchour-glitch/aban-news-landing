@@ -386986,3 +386986,8 @@
 67948086460807	heben	25.90	37.90	29.92	2026-12-02	naturlatex-nackenkissen-f55581
 67948086329735	heben	25.90	28.90	22.74	2026-12-02	kopfkissen-fur-nackenstutze-hotellerie-qualita-7a4319
 67948086231431	sperren	25.90	61.90	49.31	2026-12-02	kopfkissen-fur-nackenstutze-hotellerie-qualita-7a4319
+67948107694471	heben	21.90	22.90	17.72	2026-12-02	waschekorb-auf-rollen-602100
+67948107727239	heben	21.90	22.90	17.72	2026-12-02	waschekorb-auf-rollen-602100
+67948107661703	sperren	25.90	128.90	103.89	2026-12-02	waschekorb-auf-rollen-602100
+67871888212359	heben	24.90	31.90	25.24	2026-12-02	kinder-lollipop-make-up-spielzeug-fa2712
+67871888245127	heben	24.90	31.90	25.24	2026-12-02	kinder-lollipop-make-up-spielzeug-fa2712

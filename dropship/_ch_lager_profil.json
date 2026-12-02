@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T14:18Z",
+ "stand": "2026-12-02T13:31Z",
  "profil": "gid://shopify/DeliveryProfile/152621121927",
  "stufe": 3,
  "stufe_seit": "2026-11-27",
@@ -16,7 +16,7 @@
  "zugeordnet": 0,
  "geloest": 0,
  "marke": {
-  "gesetzt": 1,
+  "gesetzt": 0,
   "entfernt": 0,
   "offen": 0
  }
