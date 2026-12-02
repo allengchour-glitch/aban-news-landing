@@ -966,3 +966,4 @@
 2026-12-02T16:17:52Z	gid://shopify/Product/15483793244545	google-gesperrt-fehlalarm	Google & YouTube	automatischer-seifenspender-1adb26
 2026-12-02T16:17:53Z	gid://shopify/Product/15525512544641	google-gesperrt-fehlalarm	Google & YouTube	plusch-hundegeschirr-mit-leine-744320
 2026-12-02T16:17:54Z	gid://shopify/Product/16754000265607	kostuem	Google & YouTube	fotografie-kostum-fur-kinder-aus-baumwolle-f94117
+2026-12-02T16:39:17Z	gid://shopify/Product/15519830147457	google-gesperrt-fehlalarm	Google & YouTube	business-travel-rucksack-mit-laptopfach-025280
