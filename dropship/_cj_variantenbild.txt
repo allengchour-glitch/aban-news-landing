@@ -9881,3 +9881,10 @@ gid://shopify/Product/15495086735745	zugeordnet	12	Retro-Kleid mit Stickerei und
 gid://shopify/Product/15495086801281	zugeordnet	36	Gestreiftes, elegantes Maxikleid
 gid://shopify/Product/15495086899585	zugeordnet	18	Stiletto High Heels mit eckiger Zehenpartie
 gid://shopify/Product/15495086965121	zugeordnet	24	Sportliche Casual-Sandalen für Damen
+gid://shopify/Product/15495087030657	zugeordnet	12	Minikleid mit Taillenbetonung
+gid://shopify/Product/15495087096193	zugeordnet	12	Keilabsatz-Sandalen mit offener Spitze
+gid://shopify/Product/15495087292801	zugeordnet	20	Vielseitiges Damen-Top mit Patchwork
+gid://shopify/Product/15495087358337	zugeordnet	16	Crystal-Heeled Ultra-High Heel Sandalen
+gid://shopify/Product/15495087489409	zugeordnet	32	Bedruckte Sandalen mit Schnürung
+gid://shopify/Product/15495087587713	zugeordnet	12	Gefütterte Snow Boots aus weichem Kunstleder
+gid://shopify/Product/15495087653249	bild-urls-tot
