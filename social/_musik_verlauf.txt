@@ -611,3 +611,4 @@
 2026-12-02T03:01:16.304Z	luxe-epic-anime.wav	18.73	mode	cjreel-CJWL294903801AZ	stimme:nein	fehler
 2026-12-02T03:05:03.753Z	luxe-epic-herbst.wav	35.36	allgemein	cjreel-B4A69B3D-937D-4929-8895-730D4EF6E204	stimme:nein	anteil
 2026-12-02T04:32:15.262Z	luxe-epic-fantasy.wav	13.79	haustier	cjreel-1539929588468559872	stimme:nein	fehler
+2026-12-02T04:33:34.787Z	luxe-epic-hybrid.wav	32	allgemein	cjreel-74424803-4A8B-45BE-BEF3-3CA55EA4762D	stimme:nein	fehler
