@@ -9873,3 +9873,6 @@ gid://shopify/Product/15495084212609	zugeordnet	40	Leichte Outdoor-Sandalen für
 gid://shopify/Product/15495086375297	zugeordnet	2	Lässiges Mesh-Kleid in Übergrösse
 gid://shopify/Product/15495086440833	zugeordnet	5	Gemustertes langes Kleid mit V-Ausschnitt
 gid://shopify/Product/15495086506369	zugeordnet	40	Leichte Outdoor-Sandalen für Damen
+gid://shopify/Product/15495086539137	zugeordnet	20	Hemdblusenkleid mit Taillengürtel
+gid://shopify/Product/15495086604673	zugeordnet	12	Französische Resort-Slipper für den Sommer
+gid://shopify/Product/15495086637441	zugeordnet	20	Elegantes Hemdblusenkleid mit Taillengürtel
