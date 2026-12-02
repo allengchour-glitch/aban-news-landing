@@ -385857,3 +385857,11 @@
 67814921863559	heben	25.90	28.90	22.54	2026-12-02	sweat-sculpting-taillen-und-beinschlankheitsgu-737728
 67814921896327	heben	25.90	28.90	22.38	2026-12-02	sweat-sculpting-taillen-und-beinschlankheitsgu-737728
 67814921929095	heben	25.90	28.90	22.54	2026-12-02	sweat-sculpting-taillen-und-beinschlankheitsgu-737728
+67948236734855	heben	25.90	32.90	26.25	2026-12-02	futter-und-trinkautomat-fur-haustiere-d8b673
+67948236833159	heben	25.90	32.90	26.25	2026-12-02	futter-und-trinkautomat-fur-haustiere-d8b673
+67948236964231	heben	25.90	32.90	26.25	2026-12-02	futter-und-trinkautomat-fur-haustiere-d8b673
+67948237062535	heben	25.90	32.90	26.25	2026-12-02	futter-und-trinkautomat-fur-haustiere-d8b673
+68122363625863	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
+68122363691399	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
+68122363756935	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
+68122363822471	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700

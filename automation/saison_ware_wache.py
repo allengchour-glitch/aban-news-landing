@@ -5,14 +5,21 @@
 ANLASS: Am 30.11. standen 21 Adventskalender mit CJ-Direktversand (10–20 Werktage) im Verkauf; bestellt am letzten Tag vor Advent kommen
 sie frühestens um den 15.12. Der Betreiber hat die 21 auf Frage bestätigt («Ja, alle 21 auf DRAFT»). Dauer-Anweisung 05.10.: jede behobene
 Klasse bekommt Regel + Wächter, der auch NEUE Importe erfasst — der CJ-Grind legt laufend neue Ware an, auch Adventskalender.
+Am 02.12. standen 93 aktive Halloween-Produkte im Shop (91 CJ-Direktversand), der Grind legte weiter ~20 am Tag an → zweite Regel.
 
 WAS DIESER WÄCHTER TUT (täglich aus dem Aufseher):
-  Liegt heute im Sperrfenster einer Regel (Advent: 03.11. bis 30.09. des Folgejahres — früher bestellt kommt Direktversand noch bis zum 1.12.),
+  Liegt heute im Sperrfenster einer Regel (Advent: 03.11. bis 30.09. des Folgejahres — früher bestellt kommt Direktversand noch bis zum 1.12.;
+  Halloween: 04.10. bis 31.08. — früher bestellt kommt er noch bis zum 31.10.),
   sucht er aktive Produkte mit dem Titelmuster, die CJ-Direktversand sind (Tag `cj-real`, kein Schweizer-Lager-Tag), und
     --live    setzt sie auf DRAFT + Tag `saison-vorbei-<regel>-<JJJJ>`, schreibt sie in `dropship/saison-ware/manifest.jsonl`
-    (ohne --live: nur Meldung). Obergrenze 40 je Lauf. Rückweg: --zurueck [regel] (nur Manifest-Einträge, nie fremde Produkte).
+    (ohne --live: nur Meldung). Obergrenze 40 je Lauf und Regel. Rückweg: --zurueck [regel] (nur Manifest-Einträge, nie fremde Produkte).
   Meldung: eine Zeile «SAISON-WARE: …» nur bei Befund, bei Ausfall «unklar».
-Nur die Klasse Adventskalender ist vom Betreiber freigegeben; weitere Regeln (Valentinstag, Ostern …) erst nach seinem Ja in REGELN eintragen.
+Freigegeben: «advent» (Betreiber 30.11.) und «halloween» (02.12.2026, Betreiber «weiter fix du» = selbst entscheiden; umkehrbar über das Manifest).
+Weitere Regeln (Valentinstag, Ostern …) erst nach seinem Ja in REGELN eintragen.
+
+AUSNAHME (Regel-Schlüssel `ausnahme`): Nennt der Titel zugleich einen Anlass, der noch offen ist, verfehlt die Lieferfrist ihn nicht — das Produkt
+bleibt im Verkauf. Halloween: Kostüme, Masken, Umhänge, Perücken (Fasnacht 11.11. bis Februar; 15 von 91 am 02.12.) und Titel mit Weihnachten/Winter
+(«Weihnachts-Halloween-Strampler», «… Herbst/Winter Damenbekleidung»). Eine Ausnahme ist KEIN Fehler im Muster, sondern Absicht — Test unten.
 
   python3 automation/saison_ware_wache.py [--live]
   python3 automation/saison_ware_wache.py --zurueck advent
@@ -23,7 +30,15 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
+
+try:  # Eimer-Etikette (Regel «helfer-ohne-eimer»): nach jeder Antwort den throttleStatus lesen
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from eimer_etikette import nachlauf
+except Exception:  # pragma: no cover
+    def nachlauf(d):
+        return 0
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(REPO, "dropship", "saison-ware", "manifest.jsonl")
@@ -39,6 +54,17 @@ REGELN = {
         "von": (11, 3),    # ab hier kommt Direktversand (bis zu 28 Tage) nicht mehr vor dem 1.12. an
         "bis": (9, 30),    # ab 1.10. wieder verkäuflich (Saisonstart im Herbst)
     },
+    "halloween": {
+        # Teilwort statt Wortgrenze, damit «Halloweenkostüm»/«Halloweendeko» (Zusammensetzung ohne Bindestrich) mitzählen;
+        # «halloween» steckt in keinem anderen Wort.
+        "titel": re.compile(r"halloween", re.I),
+        "suche": "title:*halloween*",
+        "von": (10, 4),    # letzter Bestelltag 03.10. (+ bis zu 28 Tage = 31.10.); ab 04.10. kommt Direktversand nach dem Anlass
+        "bis": (8, 31),    # ab 1.9. wieder verkäuflich (Saisonstart)
+        # bleibt im Verkauf: noch offener Anlass im Titel — Fasnacht (Kostüm, Maske, Umhang, Perücke, Cape) · Weihnachten · Winter
+        "ausnahme": re.compile(r"kost[üu]e?m|verkleid|karneval|fasnacht|cosplay|maske|per[üu]cke|umhang|\bcape\b"
+                               r"|weihnacht|christmas|xmas|winter", re.I),
+    },
 }
 
 
@@ -53,15 +79,24 @@ def ist_direktversand(tags):
 
 
 def passende(regel, produkte):
-    return [p for p in produkte if regel["titel"].search(p["title"] or "") and ist_direktversand(p["tags"])]
+    ausnahme = regel.get("ausnahme")
+    return [p for p in produkte
+            if regel["titel"].search(p["title"] or "") and ist_direktversand(p["tags"])
+            and not (ausnahme and ausnahme.search(p["title"] or ""))]
 
 
 def gql(q, v=None):
     tok = open("/tmp/cj_shop_token.txt").read().strip()
-    req = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json",
-                                 data=json.dumps({"query": q, "variables": v or {}}).encode(),
-                                 headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
-    d = json.load(urllib.request.urlopen(req, timeout=60))
+    for versuch in range(4):
+        req = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json",
+                                     data=json.dumps({"query": q, "variables": v or {}}).encode(),
+                                     headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
+        d = json.load(urllib.request.urlopen(req, timeout=60))
+        nachlauf(d)
+        if d.get("errors") and "hrottled" in str(d["errors"]) and versuch < 3:
+            time.sleep(5 * (versuch + 1))   # Eimer leer: warten statt als Fehler zählen
+            continue
+        break
     if d.get("errors"):
         raise RuntimeError(str(d["errors"])[:200])
     return d["data"]
@@ -76,6 +111,28 @@ def aktive(regel):
         if not d["pageInfo"]["hasNextPage"]:
             return out
         cur = d["pageInfo"]["endCursor"]
+
+
+def manifest_schluessel():
+    """Alle (regel, tag, id) aus dem Manifest — damit ein Produkt nur einmal pro Saison darin steht."""
+    out = set()
+    if os.path.exists(MANIFEST):
+        for z in open(MANIFEST, encoding="utf-8"):
+            try:
+                e = json.loads(z)
+            except ValueError:
+                continue
+            out.add((e.get("regel"), e.get("tag"), e.get("id")))
+    return out
+
+
+def aufteilen(name, tag, ok, bekannt):
+    """(neu, wieder): neu = noch nicht im Manifest; wieder = schon verzeichnet und trotzdem erneut aktiv gewesen.
+    Die Durchsetzung bleibt für beide Gruppen dieselbe (DRAFT); nur das Manifest bekommt keine Doppelzeile, und «wieder» wird gemeldet:
+    wer ein gedraftetes Produkt reaktiviert, ist ein Rückfallweg (wie rueckhol-0907 bei den Waffen) — oder das Suchindex-Echo eines
+    Laufs von vor Minuten (gemessen 02.12.: zweiter Lauf direkt nach dem ersten sah 4 der 40 noch als aktiv)."""
+    neu = [p for p in ok if (name, tag, p["id"]) not in bekannt]
+    return neu, [p for p in ok if (name, tag, p["id"]) in bekannt]
 
 
 def lauf(live, heute):
@@ -102,11 +159,13 @@ def lauf(live, heute):
             except Exception:  # noqa: BLE001
                 fehler += 1
         if ok:
+            neu, wieder = aufteilen(name, tag, ok, manifest_schluessel())
             os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
             with open(MANIFEST, "a", encoding="utf-8") as f:
-                for p in ok:
+                for p in neu:
                     f.write(json.dumps({"regel": name, "tag": tag, "id": p["id"], "handle": p["handle"], "stand": heute.isoformat()}, ensure_ascii=False) + "\n")
-            meld.append(f"{name}: {len(ok)} neue Direktversand-Produkte auf DRAFT (Lieferfrist > Anlass, Tag {tag}; Rückweg --zurueck {name})"
+            meld.append(f"{name}: {len(neu)} neue Direktversand-Produkte auf DRAFT (Lieferfrist > Anlass, Tag {tag}; Rückweg --zurueck {name})"
+                        + (f", {len(wieder)} erneut gedraftet (schon im Manifest, waren wieder aktiv)" if wieder else "")
                         + (f", {len(treffer) - len(ok)} über der Obergrenze" if len(treffer) > len(ok) else ""))
     if fehler:
         meld.append(f"{fehler} Fehler beim Schreiben")
@@ -129,11 +188,16 @@ def zurueck(name):
 
 
 def selbsttest():
-    f = []
+    f, n = [], [0]
 
-    def gl(n, ist, soll):
+    def gl(name, ist, soll):
+        n[0] += 1
         if ist != soll:
-            f.append(f"{n}: {ist!r} ≠ {soll!r}")
+            f.append(f"{name}: {ist!r} ≠ {soll!r}")
+
+    def trifft(regel, titel, tags=("cj-real",)):
+        return bool(passende(regel, [{"title": titel, "tags": list(tags), "handle": "x"}]))
+
     r = REGELN["advent"]
     for t, soll in (("Adventskalender mit 24 Türchen", True), ("Advents-Kalender Set", True), ("Advent Calendar Beauty", True),
                     ("Adventure-Rucksack für Outdoor", False), ("Weihnachtsdeko Kranz", False), ("Socken-Adventskalender 24 Paar", True)):
@@ -148,10 +212,52 @@ def selbsttest():
        [p["handle"] for p in passende(r, [{"title": "Adventskalender A", "tags": ["cj-real"], "handle": "a"},
                                           {"title": "Adventskalender B", "tags": ["cj-real", "ch-lager"], "handle": "b"},
                                           {"title": "Adventure Rucksack", "tags": ["cj-real"], "handle": "c"}])], ["a"])
+
+    # --- Halloween (02.12.2026) ---
+    h = REGELN["halloween"]
+    # Fenster: letzter Bestelltag 03.10. (+28 T = 31.10.), Sperre ab 04.10. bis 31.08., ab 1.9. wieder verkäuflich
+    for d, soll in ((dt.date(2026, 10, 3), False), (dt.date(2026, 10, 4), True), (dt.date(2026, 12, 2), True), (dt.date(2027, 1, 1), True),
+                    (dt.date(2027, 7, 15), True), (dt.date(2027, 8, 31), True), (dt.date(2027, 9, 1), False), (dt.date(2027, 9, 30), False)):
+        gl(f"Halloween-Fenster {d}", im_fenster(h, d), soll)
+    # Sperrt: Halloween-Ware ohne offenen Anlass (echte Titel vom 02.12.)
+    for t in ("Halloween Kürbis-LED-Lampe · Orange", "Halloween-Glasbecher", "Halloween Gartenstecker mit Kunstblumen",
+              "Halloweendeko Girlande", "HALLOWEEN Hexenhut Nachtlicht", "Halsband mit Halloween-Print für Hunde",
+              "Baby-Overall für Herbst & Halloween", "Diamond Painting «Schädelmädchen» Halloween"):
+        gl(f"Halloween sperrt {t}", trifft(h, t), True)
+    # Bleibt: Fasnacht-Ware (Kostüm, Maske, Umhang, Perücke) und Titel mit Weihnachten/Winter
+    for t in ("Halloween-Kostüm T-Rex", "Hundekostüm für Halloween und Weihnachten", "Latex-Horrormaske «Verrottete Fratze» · Halloween",
+              "Horror Maske für Halloween und Fasnacht", "Halloween-Umhang «Kleiner Teufel» aus Flanell", "Samtumhang für Kostüm – Halloween",
+              "Halloween Perücke Hexe", "Halloween-Kostüm für Cosplay", "Weihnachts-Halloween-Strampler",
+              "Weihnachts- und Halloween-Glasbecher", "Halloween Langarm-Pulli Herbst/Winter Damenbekleidung",
+              "Projektor mit 30 Szenen – Weihnachten, Halloween, Galaxie"):
+        gl(f"Halloween-Ausnahme {t}", trifft(h, t), False)
+    # Ohne Halloween im Titel nie, auch nicht «Herbst»/«Kürbis»
+    for t in ("Herbstdeko Kürbis Laterne", "Kürbis-LED-Lampe", "Gruselige Spinnen Dekoration"):
+        gl(f"ohne Halloween im Titel {t}", trifft(h, t), False)
+    # Schweizer Lager und Nicht-CJ bleiben unberührt
+    gl("Halloween ch-lager bleibt", trifft(h, "Halloween Kürbis-LED-Lampe", ("cj-real", "ch-lager")), False)
+    gl("Halloween fortura bleibt", trifft(h, "Halloween-Rucksackbeutel", ("fortura", "ch-lager", "profil-ch-lager")), False)
+    gl("Halloween ohne cj-real bleibt", trifft(h, "Halloween Lampe", ()), False)
+    # Die Ausnahme gehört nur zu Halloween: «Adventskalender Kostüm» bleibt für die Advent-Regel gesperrt
+    gl("Advent kennt keine Ausnahme", trifft(r, "Adventskalender Winter Kostüm Set"), True)
+    # Manifest ohne Doppelzeilen: schon verzeichnet = «wieder», anderes Jahr/andere Regel = «neu»
+    bek = {("halloween", "saison-vorbei-halloween-2026", "1")}
+    neu, wie = aufteilen("halloween", "saison-vorbei-halloween-2026", [{"id": "1"}, {"id": "2"}], bek)
+    gl("aufteilen neu", [p["id"] for p in neu], ["2"])
+    gl("aufteilen wieder", [p["id"] for p in wie], ["1"])
+    neu, wie = aufteilen("halloween", "saison-vorbei-halloween-2027", [{"id": "1"}], bek)
+    gl("anderes Jahr = neu", (len(neu), len(wie)), (1, 0))
+    neu, wie = aufteilen("advent", "saison-vorbei-halloween-2026", [{"id": "1"}], bek)
+    gl("andere Regel = neu", (len(neu), len(wie)), (1, 0))
+    # Regeln vollständig
+    for name, regel in REGELN.items():
+        for k in ("titel", "suche", "von", "bis"):
+            gl(f"Regel {name} hat {k}", k in regel, True)
+        gl(f"Regel {name}: Suche beginnt mit title:", regel["suche"].startswith("title:"), True)
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK (15 Prüfungen)")
+    print(f"SELBSTTEST OK ({n[0]} Prüfungen)")
     return 0
 
 
