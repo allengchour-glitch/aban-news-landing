@@ -2806,6 +2806,22 @@ fi
       esac
     fi
   fi
+  # 02.12.2026: BESTELL-MARGE — was bleibt WIRKLICH von jeder Bestellung (Betreiber «checke wieder kosten preis und lieferung nicht das ich minus mache»):
+  # echte Shopify-Einnahme und -Gebühren gegen die CJ-Rechnung (Ware + Fracht) der letzten 40 Bestellungen; ⚠️ bei Minus einer regulären Bestellung der
+  # letzten 14 Tage ODER wenn der Shop-Einkaufspreis (unitCost, Grundlage aller Preis-Wächter) unter 95 % der CJ-Rechnung liegt. Täglich; gemeldet wird die
+  # Zeile des VORIGEN Laufs (vor dem Start gelesen). Name «bestell…» = frei am CJ-Takt (cj_takt.IMMER_FREI), höchstens 4 CJ-Aufrufe je Lauf.
+  BMW=/tmp/bestell_marge.log
+  if [ -f "$REPO/automation/bestell_marge_wahrheit.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$BMW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$BMW" || still_gestorben "$BMW"; then
+      BMW_VORIG=$(letzter_lauf "$BMW" | grep -a "BESTELL-MARGE:" | tail -n 1)
+      touch "$BMW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_bestell_marge.lock; flock -n 9 || exit 0; exec >> \"$BMW\" 2>&1; \
+           exec timeout 300 python3 automation/bestell_marge_wahrheit.py --zeile" 9>&- & )
+      [ -n "$BMW_VORIG" ] && echo "$(date -u +%H:%M) $BMW_VORIG"
+    fi
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
