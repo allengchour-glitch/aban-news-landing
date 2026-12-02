@@ -472,7 +472,19 @@ def aktive_filtern(koll):
         felder = " ".join(
             f'a{j}: productsCount(query: "collection_id:{k[3]} AND status:active"){{count}}'
             for j, k in enumerate(teil))
-        d = gql("query{" + felder + "}")
+        d = None
+        for runde in range(3):
+            d = gql("query{" + felder + "}")
+            if d is not None:
+                break
+            print(f"  ⚠️ Aktiv-Zählung {i // 20 + 1}: keine Antwort (Runde {runde + 1}/3) — warte {20 * (runde + 1)} s", flush=True)
+            time.sleep(20 * (runde + 1))
+        if d is None:
+            # 02.12.2026: früher AttributeError (None.get) → Traceback + rc=1. gql() liefert nach 8 Versuchen None (Drossel/5xx unter der
+            # Eimer-Konkurrenz von Preislauf/Importern). Eine halb gezählte Liste brächte Sackgassen-Kacheln auf die öffentliche Seite →
+            # lieber gar nicht schreiben und klar melden; der Nachholer des Aufsehers versucht es in der nächsten Stunde erneut.
+            print("VERZEICHNIS: ⚠️ Lesefehler — Aktiv-Zählung nicht lesbar (Drossel?), Seite NICHT aktualisiert", flush=True)
+            sys.exit(3)
         dat = d.get("data") or {}
         if not dat:
             return koll, []          # stumme Antwort ist kein Befund → nichts wegwerfen
@@ -804,6 +816,40 @@ def selbsttest():
         r = m.gruppieren([["herren-zeta", "Zeta (Herren)", 3, "1"]], {"herren-zeta": "Zeta"})
         if r != [(G["Herrenmode"], [("Zeta (Herren)", "herren-zeta", 3)])]:
             f.append(f"C3 gruppieren reicht den Handle an gebiet() weiter: {r}")
+        # F) Aktiv-Zählung (02.12.2026): eine stumme Antwort (gql → None, Drossel/5xx) gibt keinen Traceback, sondern Wiederholung, dann
+        #    klaren Abbruch (Exit 3, Seite bleibt). Ohne Netz: gql und time.sleep werden im geprüften Modul ersetzt.
+        import contextlib
+        import io
+        alt_gql, alt_time = m.gql, m.time
+        try:
+            m.time = types.SimpleNamespace(sleep=lambda s: None)
+            aufrufe = []
+
+            def stumm(q, v=None):
+                aufrufe.append(q)
+                return None
+            m.gql = stumm
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    m.aktive_filtern([["a", "A", 5, "1"]])
+                f.append("F1 stumme Zählung: kein Abbruch")
+            except SystemExit as e:
+                if e.code != 3 or len(aufrufe) != 3:
+                    f.append(f"F1 stumme Zählung: Exit {e.code}, {len(aufrufe)} Versuche (soll 3 / 3)")
+            except Exception as e:
+                f.append(f"F1 stumme Zählung: {type(e).__name__} statt klarem Abbruch")
+            antworten = [None, {"data": {"a0": {"count": 0}, "a1": {"count": 50}}}]
+            m.gql = lambda q, v=None: antworten.pop(0)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    ok, duenn = m.aktive_filtern([["leer", "Leer", 9, "1"], ["voll", "Voll", 9, "2"]])
+            except SystemExit as e:
+                f.append(f"F2 nach einem Fehlversuch: Abbruch Exit {e.code} statt Wiederholung")
+                ok, duenn = [], []
+            if [k[0] for k in ok] != ["voll"] or duenn != [("leer", "Leer", 0)]:
+                f.append(f"F2 nach einem Fehlversuch zählen: {ok} {duenn}")
+        finally:
+            m.gql, m.time = alt_gql, alt_time
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Startseiten-Pools nicht ausgelassen", "(?:startseite-pool|" + "mengenrabatt)-", "(?:mengen" + "rabatt)-"),
@@ -842,7 +888,11 @@ def selbsttest():
            ("Gebiet ohne id", 'class="lux-kat-h" id="{anker(' + 'name)}"', 'class="lux-kat-h"'),
            ("Sprungleiste fehlt", 'f\'<nav class="lux-kat-nav" aria-label="Gebiete">{' + 'leiste}</nav>\'', "''"),
            ("Anzahl im Lead falsch", "f'{anzahl} " + "Kategorien. Was du", "f'0 Kategorien. Was du"),
-           ("Reihenfolge nur nach Anzahl", "return sorted(eintraege, key=lambda x: (-x[2], " + "x[1]))", "return sorted(eintraege, key=lambda x: -x[2])")]
+           ("Reihenfolge nur nach Anzahl", "return sorted(eintraege, key=lambda x: (-x[2], " + "x[1]))", "return sorted(eintraege, key=lambda x: -x[2])"),
+           ("stumme Zählung bricht nicht ab", "Seite NICHT aktualisiert\", flush=True)\n            sys." + "exit(3)",
+            "Seite NICHT aktualisiert\", flush=True)\n            pass"),
+           ("keine Wiederholung bei stummer Zählung", "for runde in " + "range(3):", "for runde in range(1):"),
+           ("Wiederholung endet nie", "if d is not None:\n                " + "break", "if False:\n                break")]
     erkannt = 0
     for name, alt, neu in mut:
         if quelle.count(alt) != 1:
@@ -862,7 +912,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: Fälle A–E · {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: Fälle A–F · {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
