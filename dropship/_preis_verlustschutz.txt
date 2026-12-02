@@ -390517,3 +390517,14 @@
 68302135558535	heben	23.90	26.90	21.47	2026-12-02	halloween-kostum-fur-cosplay-616400
 68302135591303	heben	23.90	27.90	21.64	2026-12-02	halloween-kostum-fur-cosplay-616400
 68302135624071	heben	23.90	27.90	21.80	2026-12-02	halloween-kostum-fur-cosplay-616400
+67842378891655	heben	20.90	21.90	16.71	2026-12-02	hundehalsband-mit-leine-626100
+67842378989959	heben	20.90	21.90	16.71	2026-12-02	hundehalsband-mit-leine-626100
+67871909642631	heben	20.90	21.90	16.80	2026-12-02	atemaktiver-gurt-fur-schwangerschaft-633728
+67841456341383	heben	20.90	21.90	16.96	2026-12-02	interaktives-katzen-spielzeug-rotierend-613800
+67841456374151	heben	20.90	21.90	16.96	2026-12-02	interaktives-katzen-spielzeug-rotierend-613800
+67814590120327	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67814590153095	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67814590185863	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67814590218631	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67814590251399	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
+67814590316935	heben	20.90	21.90	16.88	2026-12-02	personalisierbare-crossbody-bag-mit-farbband-619000
