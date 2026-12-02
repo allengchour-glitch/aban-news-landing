@@ -2788,6 +2788,24 @@ fi
       fi
     fi
   fi
+  # 02.12.2026: Geschenkkarte in der Ankündigungsleiste — das einzige Produkt, das vor Weihnachten noch rechtzeitig ankommt (CJ-Direktversand 10–20 WT);
+  # gemessen: auf der Startseite stand «Geschenkkarte» 0×. Täglich idempotent: fehlt der Block (ein anderes Skript überschrieb header-group.json),
+  # setzt der Lauf ihn wieder. Aus-Marke dropship/_geschenkkarte_leiste_aus.txt (legt --zurueck an) schaltet das ab. Gemeldet wird das Ergebnis des
+  # VORIGEN Laufs (vor dem Start gelesen), nur bei ⚠️ / «gesetzt» / «unklar».
+  GKL=/tmp/geschenkkarte_leiste.log
+  if [ -f "$REPO/automation/geschenkkarte_leiste_0212.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$GKL" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$GKL" || still_gestorben "$GKL"; then
+      GKL_VORIG=$(letzter_lauf "$GKL" | grep -a "GESCHENKKARTE-LEISTE:" | tail -n 1)
+      touch "$GKL"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_geschenkkarte_leiste.lock; flock -n 9 || exit 0; exec >> \"$GKL\" 2>&1; \
+           SCHARF=1 exec timeout 300 python3 automation/geschenkkarte_leiste_0212.py" 9>&- & )
+      case "$GKL_VORIG" in
+        *"⚠️"*|*gesetzt*|*unklar*) echo "$(date -u +%H:%M) $GKL_VORIG" ;;
+      esac
+    fi
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
