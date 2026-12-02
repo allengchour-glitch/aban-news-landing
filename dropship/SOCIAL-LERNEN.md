@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-02 05:39 UTC
+# Social-Lernen — Stand 2026-12-02 11:59 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pinterest 453 · Facebook-Reels 99 · YouTube 90 → **690 Inhalte**; 6 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pinterest 453 · Facebook-Reels 99 · YouTube 90 → **690 Inhalte**; 7 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -58,18 +58,18 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | pinterest 18–21 | 53 | 1.25 | 1.00 | ja |
 | pinterest 15–18 | 14 | 1.24 | 0.89 | ja |
 | youtube 09–12 | 15 | 1.16 | 1.15 | ja |
-| instagram 18–21 | 53 | 1.09 | 1.04 | ja |
+| instagram 18–21 | 53 | 1.09 | 1.08 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.14 | ja |
 | tiktok 06–09 | 20 | 1.05 | 1.01 | ja |
 | pinterest 06–09 | 190 | 1.05 | 0.89 | ja |
 | instagram 21–24 | 37 | 1.03 | 1.03 | ja |
+| youtube 15–18 | 33 | 1.03 | 1.18 | ja |
 | instagram 09–12 | 42 | 1.02 | 0.97 | ja |
-| youtube 15–18 | 33 | 1.02 | 1.18 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
 | instagram 15–18 | 41 | 1.00 | 0.95 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | pinterest 12–15 | 16 | 0.99 | 0.89 | ja |
-| instagram 03–06 | 18 | 0.95 | 0.92 | ja |
+| instagram 03–06 | 18 | 0.94 | 0.92 | ja |
 | instagram 06–09 | 28 | 0.94 | 0.89 | ja |
 | youtube 03–06 | 3 | 0.93 | 1.18 | ja |
 | pinterest 00–03 | 13 | 0.92 | 0.78 | ja |
@@ -81,7 +81,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | youtube 06–09 | 11 | 0.80 | 0.60 | ja |
 | facebook 15–18 | 9 | 0.79 | 0.56 | ja |
 | facebook 00–03 | 4 | 0.76 | 0.64 | ja |
-| youtube 12–15 | 6 | 0.66 | 0.46 | ja |
+| youtube 12–15 | 6 | 0.67 | 0.46 | ja |
 
 ### Hashtags
 
@@ -105,10 +105,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | #outdoor | 4 | 1.30 | 1.15 | ja |
 | #tierliebe | 35 | 1.29 | 1.01 | ja |
 | #kochenmitliebe | 6 | 1.29 | 1.13 | ja |
+| #pflege | 18 | 1.26 | 1.05 | ja |
 | #swissstyle | 129 | 1.26 | 1.00 | ja |
-| #pflege | 18 | 1.25 | 1.05 | ja |
 | #wohnaccessoires | 4 | 1.24 | 1.24 | ja |
-| #stimmungslicht | 11 | 1.24 | 1.05 | ja |
+| #stimmungslicht | 11 | 1.23 | 1.04 | ja |
 | #accessoires | 10 | 1.22 | 1.10 | ja |
 | #wohnideen | 28 | 1.22 | 1.12 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
@@ -120,7 +120,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | #smartwatch | 4 | 1.20 | 1.20 | ja |
 | #fashionschweiz | 53 | 1.19 | 1.00 | ja |
 | #wasserwellenlampe | 4 | 1.19 | 1.06 | ja |
-| #christbaumdecke | 3 | 1.19 | 1.40 | ja |
+| #christbaumdecke | 3 | 1.18 | 1.40 | ja |
 | #onlineshopping | 111 | 1.17 | 1.00 | ja |
 | #gemuesehobel | 5 | 1.17 | 1.09 | ja |
 | #kuechenhelfer | 5 | 1.17 | 1.09 | ja |
@@ -128,10 +128,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | #zirkonia | 4 | 1.16 | 1.18 | ja |
 | #homedecor | 46 | 1.16 | 1.00 | ja |
 | #zuhause | 53 | 1.16 | 1.00 | ja |
-| #weihnachtsbaum | 4 | 1.15 | 1.17 | ja |
 | #katze | 10 | 1.15 | 1.06 | ja |
+| #weihnachtsbaum | 4 | 1.14 | 1.17 | ja |
+| #shoppingschweiz | 106 | 1.14 | 0.99 | ja |
 | #haustier | 54 | 1.13 | 1.00 | ja |
-| #shoppingschweiz | 106 | 1.13 | 0.99 | ja |
 | #duftbefeuchter | 10 | 1.13 | 1.42 | ja |
 | #weihnachtsgeschenk | 19 | 1.12 | 1.06 | ja |
 | #zürich | 177 | 1.11 | 1.00 | ja |
@@ -191,19 +191,19 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | pinterest 18–21 | 53 | 1.25 | 1.00 | ja |
 | pinterest 15–18 | 14 | 1.24 | 0.89 | ja |
 | youtube 09–12 | 15 | 1.16 | 1.15 | ja |
-| instagram 18–21 | 53 | 1.09 | 1.04 | ja |
+| instagram 18–21 | 53 | 1.09 | 1.08 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.14 | ja |
 | tiktok 06–09 | 20 | 1.05 | 1.01 | ja |
 | pinterest 06–09 | 190 | 1.05 | 0.89 | ja |
 | instagram 21–24 | 37 | 1.03 | 1.03 | ja |
+| youtube 15–18 | 33 | 1.03 | 1.18 | ja |
 | instagram 09–12 | 42 | 1.02 | 0.97 | ja |
-| youtube 15–18 | 33 | 1.02 | 1.18 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.04 | ja |
 | tiktok 00–03 | 1 | 1.00 | 1.01 | vorläufig |
 | instagram 15–18 | 41 | 1.00 | 0.95 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
 | pinterest 12–15 | 16 | 0.99 | 0.89 | ja |
-| instagram 03–06 | 18 | 0.95 | 0.92 | ja |
+| instagram 03–06 | 18 | 0.94 | 0.92 | ja |
 | instagram 06–09 | 28 | 0.94 | 0.89 | ja |
 | youtube 03–06 | 3 | 0.93 | 1.18 | ja |
 | pinterest 00–03 | 13 | 0.92 | 0.78 | ja |
@@ -216,7 +216,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | facebook 15–18 | 9 | 0.79 | 0.56 | ja |
 | facebook 03–06 | 2 | 0.77 | 0.52 | vorläufig |
 | facebook 00–03 | 4 | 0.76 | 0.64 | ja |
-| youtube 12–15 | 6 | 0.66 | 0.46 | ja |
+| youtube 12–15 | 6 | 0.67 | 0.46 | ja |
 | youtube 00–03 | 2 | 0.63 | 0.31 | vorläufig |
 
 ### Hooks
@@ -226,7 +226,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | Endlich Ruhe beim Gassi? | 8 | 1.49 | 2.51 | ja |
-| Dreifach-Ladegerät | 1 | 1.39 | 3.74 | vorläufig |
+| Dreifach-Ladegerät | 1 | 1.39 | 3.75 | vorläufig |
 | Das Gadget, das alle wollen | 1 | 1.35 | 3.35 | vorläufig |
 | Kennst du das schon? | 4 | 1.33 | 1.42 | ja |
 | Für die Katze, die alles darf | 3 | 1.31 | 1.58 | ja |
@@ -240,7 +240,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 271 · TikTok 152 · Pi
 
 ### Musik und Stimme
 
-93 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (614 Verlaufszeilen).
+93 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (615 Verlaufszeilen).
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
