@@ -392537,3 +392537,5 @@
 67842921103751	heben	19.90	22.90	18.11	2026-12-02	anzug-fur-haarlose-katzen-604800
 67842771779975	heben	19.90	20.90	16.16	2026-12-02	schreibtisch-humidifier-mit-1l-kapazitat-050368
 67842771812743	heben	19.90	20.90	15.92	2026-12-02	schreibtisch-humidifier-mit-1l-kapazitat-050368
+67841911357831	heben	23.90	27.90	21.85	2026-12-02	leinen-sitzkissen-fur-alle-jahreszeiten-816640
+67841911390599	heben	21.90	23.90	18.83	2026-12-02	leinen-sitzkissen-fur-alle-jahreszeiten-816640

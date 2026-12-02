@@ -1,15 +1,15 @@
-# SEO-Voll-Audit · 01.12.2026 19:34 UTC
+# SEO-Voll-Audit · 02.12.2026 19:38 UTC
 
-Aktive Produkte im Onlineshop: **57396** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **57525** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
 | titel_doppelt | 40 | 24-teiliges-make-up-pinselset-600200, smart-armband-mit-herzfrequenzmessung-798144, quarz-armbanduhr-mit-grossem-zifferblatt-559680, leichte-atmungsaktive-arbeitsschuhe-618500 |
-| meta_doppelt | 0 |  |
+| meta_doppelt | 4 | pink-aprikosen-strampler-fur-fruhling-herbst-624900, sommer-baby-strampler-aus-baumwolle-787072, baby-strampler-flanell-tiermotiv-135232, baby-strampler-aus-leichter-baumwolle-kurzarm-640960 |
 | h1_im_text | 0 |  |
 | meta_leer | 0 |  |
 | titel_lang | 0 |  |
-| meta_lang | 2 | wiederaufladbare-led-gesichtsmaske-309696, wasserdichter-multifunktionskamera-rucksack-600800 |
+| meta_lang | 0 |  |
 | text_duenn | 45 | eliza-circle-frosch-halskrause-fur-hunde-004288, hopfenfilter-aus-edelstahl-9f9627, manueller-eisraspler-fur-zuhause-621600, kuhlbeutel-fur-rotwein-631000 |
 | alt_leer | 0 |  |
 
@@ -31,3 +31,5 @@ Aktive Produkte im Onlineshop: **57396** · Prüfungen wie Semrush Site Audit, l
 - 2× «sternenprojektor für kinderzimmer | luxestyle ch»
 
 ## Grösste Meta-Gruppen
+- 2× «für kühle frühlings‑ und herbsttage hält der strampler dein baby warm und bequem. pflegeleicht bei 30 °c.»
+- 2× «für warme sommertage hält der leichte strampler dein baby angenehm kühl.»

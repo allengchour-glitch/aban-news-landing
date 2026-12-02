@@ -1,4 +1,4 @@
-# Klimaaussagen — Stand 2026-12-01T19:35Z
+# Klimaaussagen — Stand 2026-12-02T19:39Z
 
 Regel: `automation/data/klima_regel.json` (Art. 3 Abs. 1 lit. x UWG). Produkte bereinigt `klimaaussagen_wache.py` selbst; Seiten unten bitte von Hand (mit Sicherung).
 

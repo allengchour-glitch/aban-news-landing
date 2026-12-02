@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T18:40Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T19:36Z
 
-Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 6 · ohne Kategorie: 6 · heute gesetzt: 3 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinder-anzug-jungen-schwarz-weiss-gestreift-744064 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing
-- gestreiftes-freizeit-set-aus-95-baumwolle-c16731 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- kuschelige-baby-bademantel-set-aus-kaschmir-240320 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Swimwear
-- pink-leoparden-print-babyhose-mit-passendem-ob-301888 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
-- daunenjacke-fur-neugeborene-66-cm-mit-kapuze-571840 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
+- baumwoll-strampler-langarmlig-einteilig-883072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- baby-strampler-mit-streifen-langarm-598976 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- kinder-waffel-shortsleeve-set-in-bunten-farben-289152 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
