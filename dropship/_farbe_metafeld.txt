@@ -558,3 +558,4 @@ gid://shopify/Product/16750777926023	Mehrfarbig
 gid://shopify/Product/16750780252551	Schwarz
 gid://shopify/Product/16751005434247	Schwarz
 gid://shopify/Product/16752460464519	Braun
+gid://shopify/Product/15510920659329	Silber
