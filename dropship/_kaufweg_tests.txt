@@ -38,3 +38,4 @@ start_utc	produkt	ergebnis	ordner
 2026-10-14T07:38:38.904Z	maske-mit-hornvieh-mit-moos-ftck13817	ok	/tmp/kaufweg_maske-mit-hornvieh-mit-moos-ftck13817
 2026-10-14T07:39:33.244Z	hasenskelett-16-cm-fga910991	ok	/tmp/kaufweg_hasenskelett-16-cm-fga910991
 2026-10-14T07:40:22.536Z	2-teiliges-leinen-set-provence-hemd-wide-leg-hose	ok	/tmp/kaufweg_2-teiliges-leinen-set-provence-hemd-wide-leg-hose
+2026-12-02T21:01:59.475Z	mini-projektor-1080p-yg300-kompakt-leicht-e96804	ok	/tmp/kaufweg_0312
