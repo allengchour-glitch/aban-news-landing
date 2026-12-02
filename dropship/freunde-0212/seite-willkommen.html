@@ -1,0 +1,20 @@
+<p><strong>Schön, dass du da bist.</strong> Jemand, der dich kennt, schenkt dir <strong>CHF 5</strong> auf deine erste Bestellung bei LuxeStyle.</p>
+<p>Der Betrag wird an der Kasse abgezogen, sobald dein Warenwert <strong>CHF 35</strong> erreicht. Du musst nichts eingeben: Der Einladungslink hat den Abzug schon für dich vorgemerkt.</p>
+<ul>
+<li>Gültig bis 31. März 2027, nur für die erste Bestellung, einmal pro Person. Keine Barauszahlung.</li>
+<li>Nicht kombinierbar mit anderen Rabatten oder Codes: Wir rechnen automatisch den besseren für dich.</li>
+<li>Gratisversand ab CHF 50 gilt nach Abzug von Rabatten; darunter kostet der Versand in der Schweiz CHF 7 (Liechtenstein CHF 14.90).</li>
+<li>Fehlt der Abzug an der Kasse? Gib den Code aus der Nachricht deiner Einladung im Feld «Rabattcode» ein oder schreib uns an <a href="mailto:info@luxestyle.ch">info@luxestyle.ch</a>.</li>
+</ul>
+<p><a href="/">Jetzt stöbern</a></p>
+<p style="font-size:13px">Die Person, die dich eingeladen hat, bekommt nach deiner Bestellung ebenfalls CHF 5. Dafür verknüpfen wir deine Bestellung mit ihrer Bestellnummer. Sie erfährt weder, wer du bist, noch was du bestellt hast.</p>
+<script>
+(function () {
+  var r = '';
+  try { r = new URLSearchParams(location.search).get('ref') || ''; } catch (e) {}
+  if (!/^[0-9]{3,6}$/.test(r)) return;
+  try {
+    fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ attributes: { 'Empfohlen von': r } }) }).catch(function () {});
+  } catch (e) {}
+})();
+</script>

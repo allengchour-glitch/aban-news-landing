@@ -1,0 +1,62 @@
+<p>Kennst du jemanden, dem LuxeStyle gefallen könnte? Dann schick ihm oder ihr deinen persönlichen Link. Wer damit zum ersten Mal bestellt, spart <strong>CHF 5</strong> (ab CHF 35 Warenwert). Und du bekommst <strong>CHF 5</strong> als Dankeschön-Code, sobald die Bestellung angekommen ist.</p>
+<h2>So geht's</h2>
+<ol>
+<li><strong>Bestellnummer eintragen.</strong> Sie steht in deiner Bestätigungsmail (nur die Ziffern, ohne #).</li>
+<li><strong>Link weitergeben.</strong> Schick ihn per WhatsApp oder kopiere ihn. Wir schreiben nie selbst Personen an, deren Adresse du uns nennst, und fragen auch nicht danach.</li>
+<li><strong>Dankeschön erhalten.</strong> Bestellt die Person zum ersten Mal und ist die Bestellung angekommen, melden wir uns bei dir mit deinem Code.</li>
+</ol>
+<p><label for="lx-bn"><strong>Deine Bestellnummer</strong></label><br><input id="lx-bn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="z. B. 1036" style="padding:10px 12px;border:1px solid #2c2c2c;border-radius:6px;width:100%;max-width:240px;font-size:16px"></p>
+<p id="lx-out" aria-live="polite" style="word-break:break-all;font-size:13px;margin:8px 0"></p>
+<p><button type="button" id="lx-share" style="display:none;background:#2c2c2c;color:#faf7f2;border:0;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer">Link teilen</button> <a id="lx-wa" target="_blank" rel="noopener" style="display:none;border:1px solid #2c2c2c;border-radius:6px;padding:9px 16px;color:#2c2c2c;font-size:15px;text-decoration:none">Per WhatsApp senden</a> <button type="button" id="lx-copy" style="display:none;background:transparent;color:#2c2c2c;border:1px solid #2c2c2c;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer">Link kopieren</button></p>
+<p style="font-size:13px">Geht der Link-Knopf bei dir nicht? Schreib uns mit dem Stichwort «Freunde-Link» an <a href="mailto:info@luxestyle.ch">info@luxestyle.ch</a>.</p>
+<h2>Die Bedingungen in einfachen Worten</h2>
+<ul>
+<li><strong>Für die eingeladene Person:</strong> CHF 5 Abzug ab CHF 35 Warenwert, nur bei der ersten Bestellung und nur einmal pro Person. Gültig bis 31. März 2027.</li>
+<li><strong>Für dich:</strong> ein persönlicher Code über CHF 5 (ab CHF 35 Warenwert, 60 Tage gültig, einmal einlösbar), sobald die vermittelte Bestellung bezahlt und geliefert ist und weder zurückgegeben noch erstattet wurde. Das dauert meist drei bis sechs Wochen. Höchstens drei Codes pro Person.</li>
+<li>Eigene Bestellungen und Bestellungen an dieselbe Adresse zählen nicht.</li>
+<li>Die Codes sind nicht kombinierbar mit anderen Rabatten (es gilt der bessere für dich), nicht übertragbar und werden nicht ausbezahlt. Der Gratisversand ab CHF 50 gilt nach Abzug von Rabatten.</li>
+<li>Du erfährst nicht, wer mit deinem Link bestellt hat und was. Wir verknüpfen die Bestellung nur mit deiner Bestellnummer, um dein Dankeschön auszustellen.</li>
+<li>Wir können die Aktion ändern oder beenden; bereits ausgestellte Codes gelten bis zu ihrem Ablaufdatum. Alle Details stehen in unseren <a href="/policies/terms-of-service">AGB</a>.</li>
+</ul>
+<script>
+(function () {
+  var Z = '/pages/freundin-willkommen';
+  var KURZ = 'Bei LuxeStyle (Schweiz) sparst du mit diesem Link CHF 5 auf deine erste Bestellung ab CHF 35 Warenwert. Fehlt der Abzug an der Kasse, gib den Code FREUND5 ein.';
+  var i = document.getElementById('lx-bn'), o = document.getElementById('lx-out');
+  var s = document.getElementById('lx-share'), w = document.getElementById('lx-wa'), c = document.getElementById('lx-copy');
+  if (!i || !o || !s || !w || !c) return;
+  var P = '';
+  try { P = new URLSearchParams(location.search).get('ref') || ''; } catch (e) {}
+  if (/^[0-9]{3,6}$/.test(P)) i.value = P;
+  function nr() { return (i.value || '').replace(/[^0-9]/g, '').slice(0, 6); }
+  function link() {
+    var n = nr();
+    if (n.length < 3) return '';
+    return location.origin + '/discount/FREUND5?redirect=' + encodeURIComponent(Z + '?utm_source=freunde&utm_medium=empfehlung&utm_campaign=freunde5&ref=' + n);
+  }
+  function zeige() {
+    var l = link(), an = l !== '';
+    o.textContent = l;
+    w.style.display = an ? '' : 'none';
+    c.style.display = an ? '' : 'none';
+    s.style.display = (an && navigator.share) ? '' : 'none';
+    if (an) w.href = 'https://wa.me/?text=' + encodeURIComponent(KURZ + ' ' + l);
+  }
+  i.addEventListener('input', zeige);
+  s.addEventListener('click', function () {
+    var l = link();
+    if (l && navigator.share) navigator.share({ title: 'LuxeStyle CH', text: KURZ, url: l }).catch(function () {});
+  });
+  c.addEventListener('click', function () {
+    var l = link();
+    if (!l) return;
+    function ok() { c.textContent = 'Kopiert'; setTimeout(function () { c.textContent = 'Link kopieren'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(l).then(ok).catch(function () {});
+    } else {
+      try { var t = document.createElement('textarea'); t.value = l; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (e) {}
+    }
+  });
+  zeige();
+})();
+</script>

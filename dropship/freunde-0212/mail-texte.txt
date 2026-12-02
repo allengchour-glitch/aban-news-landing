@@ -1,0 +1,25 @@
+A) DANKE-MAIL an die Weitergebende (Gmail von info@luxestyle.ch, vorher den frischen Thread lesen, kein BCC an Trustpilot, kein Wort zu Bewertungen):
+Betreff: Dein Dankeschön von LuxeStyle: CHF 5
+
+Hallo {Vorname},
+
+danke, dass du LuxeStyle weiterempfohlen hast. Mit deinem Link ist eine erste Bestellung eingegangen, sie ist angekommen und wurde nicht zurückgegeben. Darum bekommst du jetzt dein Dankeschön:
+
+Dein Geschenk-Code: DANKE-XXXXXX
+CHF 5 ab CHF 35 Warenwert, einmal einlösbar, gültig bis TT.MM.JJJJ.
+
+Gib den Code an der Kasse im Feld «Rabattcode» ein. Er lässt sich nicht mit anderen Rabatten kombinieren (es gilt der bessere für dich) und wird nicht ausbezahlt. Der Gratisversand ab CHF 50 gilt nach Abzug von Rabatten. Aus Datenschutzgründen sagen wir dir nicht, wer bestellt hat oder was.
+
+Freundliche Grüsse
+dein LuxeStyle-Team
+info@luxestyle.ch
+
+B) Antwort auf «meine Freundin hat bestellt», solange nichts fällig ist:
+Hallo {Vorname}, danke für deine Nachricht. Wir prüfen, ob mit deinem Link eine erste Bestellung eingegangen ist. Aus Datenschutzgründen sagen wir dir nicht, wer bestellt hat oder was. Dein Dankeschön (CHF 5 ab CHF 35 Warenwert, 60 Tage gültig) schicken wir dir, sobald die Bestellung angekommen ist und nicht zurückgegeben wurde. Das dauert meist drei bis sechs Wochen nach der Bestellung. Wir melden uns dann von selbst. Freundliche Grüsse, dein LuxeStyle-Team
+
+C) Antwort auf «Freunde-Link» (ohne JavaScript): Hallo {Vorname}, hier ist dein Einladungslink: <Link aus link_formate 1 mit den Ziffern ihrer Bestellnummer>. Wer damit zum ersten Mal bestellt, spart CHF 5 ab CHF 35 Warenwert; du bekommst CHF 5, sobald die Bestellung angekommen ist. Alle Bedingungen: https://luxestyle.ch/pages/freunde-einladen
+
+D) Kein Anspruch (zum Beispiel keine neue Kundin, gleiche Adresse): «Mit deinem Link ist bisher keine Bestellung eingegangen, die die Bedingungen erfüllt (erste Bestellung einer anderen Person, bezahlt, geliefert, nicht zurückgegeben). Sobald das der Fall ist, melden wir uns.» Nie Verdacht aussprechen, nie Namen nennen.
+
+E) Block für die Bestellbestätigung (Betreiber-Klick, siehe betreiber_noetig; erst nach Schritt 6), vor </body> einfügen:
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;border-top:1px solid #e5e0d8"><tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#2c2c2c"><strong>Kennst du jemanden, der gern bei uns bestellen würde?</strong><br>Wer mit deinem Link zum ersten Mal bestellt, spart CHF 5 (ab CHF 35 Warenwert). Du bekommst CHF 5, sobald die Bestellung angekommen ist.<br><a href="{{ shop.url }}/pages/freunde-einladen?ref={{ order.order_number }}" style="color:#8b7355">Meinen Einladungslink erstellen</a></td></tr></table>

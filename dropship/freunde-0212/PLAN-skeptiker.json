@@ -1,0 +1,320 @@
+{
+ "entscheid": "(1) «trusted» = Trustpilot sichtbar machen, nichts kaufen. Profil beansprucht, 0 Bewertungen (GEMESSEN). Sterne-Widget erst im bezahlten Plan (Plus ab USD 319/Mt) und Trusted Shops (ab CHF 119/Mt = 63 % der Monatsmarge), Preise BEHAUPTUNG: beides nein vor 30 Bestellungen/28 T. Gebaut wird nur ein Fusszeilen-Link «Schon bestellt? Bewerte uns auf Trustpilot» (kein Fremdcode, keine Einwilligung). (2) Lesart: beide bekommen CHF 5, beide müssen kaufen. Freundin: Code FREUND5, CHF 5 ab CHF 35, 30 Einlösungen, bis 31.03.2027. Weitergebende: persönlicher Code DANKE-xxxxxx (CHF 5 ab 35, 60 Tage) erst nach gelieferter, nicht erstatteter Bestellung der Freundin. Von Hand geprüft: kein Automat, kein Klaviyo-Flow, keine Geschenkkarte, nie an Bewertungen gekoppelt. Zuerst Warenkorb-Test (Gratisversand-Falle: Beleg #1036 widerlegt), dann Seiten, Rechtstexte, zuletzt Links. Nutzen klein.",
+ "trust": {
+  "empfehlung": "Nur ein Link, kein Widget, kein Siegel. Das Konto ist beansprucht (Nov. 2026), zeigt 0 Bewertungen und TrustScore 0.0 (GEMESSEN 02.12., Firecrawl maxAge 0): ein Sterne-Balken wäre leer. Sterne-Widgets gibt es erst im bezahlten Plan (Plus ab USD 319 pro Monat, 12 Monate, BEHAUPTUNG Preisseite) = mehr als die ganze Monatsmarge (10 Käufe × CHF 19 = CHF 190, Auftrag). Trusted Shops START ab CHF 119 pro Monat plus 99 EUR Einrichtung, 12 Monate (BEHAUPTUNG Herstellerseite) = 63 % der Marge (119/190, GEMESSEN gerechnet); Break-even 6.3 Zusatzbestellungen pro Monat, Wirkung unbelegt. Der Fusszeilen-Link kostet 0, lädt nichts von Dritten und braucht keine Einwilligung. Produktsterne bleiben allein bei Judge.me (zwei Systeme mit zwei Zahlen vermeiden). Neu entscheiden ab 30 Bestellungen in 28 Tagen und mindestens 10 Trustpilot-Bewertungen.",
+  "jetzt_montieren": true,
+  "wo": [
+   "sections/footer-group.json, Abschnitt footer_m9NzUG, Block text_lx_kontakt, settings.text: neue Zeile hinter dem Rückgabe-Link (Live-Theme «LuxeStyle – Startseite 21.11.2026», gid://shopify/OnlineStoreTheme/214565814663)",
+   "NICHT auf Produktseite, Warenkorb, Kasse oder Kopfzeile: vor dem Kauf kein leeres Profil zeigen, die Judge.me-Sterne bleiben allein"
+  ],
+  "snippet_final": "TEIL A (jetzt montieren): Fusszeilen-Link. Datei sections/footer-group.json. UNMITTELBAR VOR dem Einspielen frisch holen (parallel laufende Sitzungsaufgaben können Theme-Dateien ändern) und Rohtext ersetzen, nie einen alten Stand hochladen. Sicherung zuerst: dropship/trustpilot-0212/footer-vorher.json.\n\nimport json, re\nalt = '30 Tage Rückgabe (ausser selbst gestaltete Artikel)</a></p>\"'\nneu = r'30 Tage Rückgabe (ausser selbst gestaltete Artikel)</a><br>Schon bestellt? <a href=\\\"https://ch.trustpilot.com/evaluate/luxestyle.ch\\\" target=\\\"_blank\\\" rel=\\\"noopener nofollow\\\">Bewerte uns auf Trustpilot</a></p>\"'\nassert raw.count(alt) == 1                       # steht genau 1x (GEMESSEN)\nneu_raw = raw.replace(alt, neu)\njson.loads(re.sub(r'^\\s*/\\*.*?\\*/', '', neu_raw, count=1, flags=re.S))   # muss gelten, Kommentarkopf /* ... */ bleibt erhalten\n# dann: themeFilesUpsert(themeId: \"gid://shopify/OnlineStoreTheme/214565814663\", files: [{filename: \"sections/footer-group.json\", body: {type: TEXT, value: neu_raw}}])\n\nErgebnis im Footer (als HTML): ...<a href=\"/policies/refund-policy\">30 Tage Rückgabe (ausser selbst gestaltete Artikel)</a><br>Schon bestellt? <a href=\"https://ch.trustpilot.com/evaluate/luxestyle.ch\" target=\"_blank\" rel=\"noopener nofollow\">Bewerte uns auf Trustpilot</a></p>\n\nGeprüft (GEMESSEN 02.12.): Anker 1x vorhanden, JSON nach der Ersetzung gültig, Kommentarkopf identisch, Datei 21'718 -> 21'872 Zeichen; das Ziel https://ch.trustpilot.com/evaluate/luxestyle.ch ist auf dem Trustpilot-Profil selbst als «Bewertung abgeben» verlinkt. Keine Liquid-Syntax im Einbau, daher kein Liquid-Fehler möglich. FR-Besucher sehen den alten FR-Text weiter (kein Schaden).\n\nTEIL B (NICHT montieren, nur Wissen): Ein Sterne-Widget kommt erst mit bezahltem Plan und mindestens 10 echten Bewertungen. Dann als Snippet nach dem Muster des TikTok-Pixel-Laders in layout/theme.liquid (ab Zeile 591): Bootstrap-Skript widget.trustpilot.com erst laden, wenn localStorage lx_cookie_consent_v1 den Wert choice \"all\" trägt oder das Ereignis lx-consent-granted feuert; Container mit fester Höhe; nur Fusszeile und Warenkorb, nie product-details; Template-ID erst über «Get code» im Trustpilot-Business-Konto holen (die im Spähtrupp genannten IDs sind ungeprüft).",
+  "ladeweise_einwilligung": "Teil A lädt nichts von Dritten: ein gewöhnlicher Link, der erst nach dem Klick Trustpilot in neuem Tab öffnet. Keine Einwilligung nötig, Cookie-Banner und Cookie-Richtlinie bleiben unverändert, kein Layoutsprung (eine Textzeile im Fuss), keine Doppelung mit Judge.me (im Footer 0 Treffer für judge/trustpilot/trusted, GEMESSEN). Künftiges Widget (Teil B): Fremdcode nur nach «Alle akzeptieren» (lx_cookie_consent_v1 = choice all) oder beim Ereignis lx-consent-granted, so wie der TikTok-Pixel in layout/theme.liquid Z. 591; Banner hat nur zwei Knöpfe, die Cookie-Richtlinie verspricht aber «individuell auswählen» (vorher in der Richtlinie bereinigen).",
+  "datenschutz_text": "Für Teil A kein neuer Text: «Websites und Links von Drittanbietern» und «Bewertungseinladungen über Trustpilot» (26.11.) stehen schon in der Datenschutzerklärung (GEMESSEN). Nur für ein späteres Widget (Teil B), erst beim Einschalten: <h3>Bewertungs-Widget von Trustpilot</h3><p>Wenn du «Alle akzeptieren» wählst, zeigen wir auf einzelnen Seiten ein Bewertungs-Widget von Trustpilot A/S in Kopenhagen, Dänemark. Dazu stellt dein Browser eine Verbindung zu widget.trustpilot.com her; Trustpilot erhält dabei technisch bedingt deine IP-Adresse und Angaben zu deinem Gerät. Wählst du «Nur notwendige», wird nichts von Trustpilot geladen. Rechtsgrundlage ist deine Einwilligung; du kannst sie jederzeit über die Cookie-Einstellungen im Seitenfuss widerrufen.</p> (Aussage «setzt keine Cookies» ist Herstellerangabe, BEHAUPTUNG, vor dem Einschalten prüfen.)",
+  "betreiber_noetig": "Keine Pflicht für Teil A. Empfohlen (1 Minute, Business-Login): im Trustpilot-Profil das Land von «Vereinigte Staaten» auf «Schweiz» stellen, die öffentliche Profilseite zeigt es unter «Kontaktinformationen» (GEMESSEN heute). Entscheid, nicht Klick: Trustpilot Plus oder Trusted Shops buchen = Empfehlung nein bis 30 Bestellungen in 28 Tagen.",
+  "rueckweg": "sections/footer-group.json aus dropship/trustpilot-0212/footer-vorher.json per themeFilesUpsert zurückspielen (oder die Zeile per Gegen-Ersetzung entfernen). Keine weiteren Spuren: kein Skript, kein Cookie, kein Metafeld."
+ },
+ "freunde": {
+  "lesart": "Eine Mechanik für drei Lesarten: (a) die Weitergebende bekommt CHF 5 nur, wenn die Freundin kauft; (b) die Freundin bekommt CHF 5 nur beim Kauf; (d) beide Codes lösen nur gegen Kauf ein (Mindestwarenwert CHF 35). Nicht gebaut: (c) CHF 5 im «Weiter»-Link der Abbruch-Mail: 0 Klicks und 0 Käufe aus 11 zugestellten Mails in 90 Tagen (BEHAUPTUNG, Spähtrupp Klaviyo, nicht neu gemessen). «Weiter link geben» heisst: Link weitergeben.",
+  "mechanik": "1) Der Fusszeilen-Link «Freunde einladen: CHF 5 für beide» (optional zusätzlich die Bestellbestätigung) führt auf /pages/freunde-einladen[?ref=<Bestellnummer>]. 2) Die Weitergebende trägt ihre Bestellnummer ein; die Seite baut im Browser den Link /discount/FREUND5?redirect=/pages/freundin-willkommen?…&ref=<Nr> samt WhatsApp-, Kopier- und Teilen-Knopf (kein Server, kein Automat); der WhatsApp-Text nennt FREUND5 als Rückfall. 3) Die Freundin landet auf /pages/freundin-willkommen; die Seite schreibt das Warenkorb-Attribut «Empfohlen von» = Nr; Shopify merkt FREUND5 vor (Abzug CHF 5 an der Kasse ab CHF 35). 4) Der Bestell-Tick liest discount_code:FREUND5 samt Attribut und landingPage; Prüfliste (missbrauch_kontrollen); frühestens 7 Tage nach Zustellung stellt die Sitzung DANKE-xxxxxx aus und mailt ihn über Gmail (mail_text). 5) Ledger = Order-Tag freunde-belohnt auf der Bestellung der Freundin (Shopify, neustartfest); Codes nie ins Repo. Werberegeln: den Betrag nur für die ganze Bestellung nennen, nie an ein Einzelprodukt koppeln (PBV Art. 17), kein «gratis», kein Countdown (das Enddatum ist echt), nie in derselben Mail oder Seite wie eine Bewertungsbitte (Trustpilot verbietet Anreize für Bewertungen), keine Adressabfrage für Dritte (UWG Art. 3 Abs. 1 lit. o).",
+  "empfaenger_code": "Code FREUND5. Wert CHF 5.00 (Betrag, kein Prozent). Mindestwarenwert CHF 35.00 = 14.3 % (Regel Codes höchstens 15 %; bei 30 wären es 16.7 %). Einmal je Kundin (appliesOncePerCustomer). Länder: Markt CH und LI, keine Einschränkung nötig (API 2025-10 kennt keine Markt-Beschränkung; LI zahlt weiter CHF 14.90 Versand). Beginn jetzt, Ablauf 31.03.2027 21:59:59 UTC (= 23:59:59 MESZ). Deckel 30 Einlösungen = höchstens CHF 150 Abzug. Nicht kombinierbar mit Bestell- und Produktrabatten (WELCOME*, Mengenrabatt: Shopify rechnet den besseren, nie beide), Versandrabatte erlaubt. Begründung: 35 ist der erste Wert unter der 15-%-Grenze; ab 55 würde die Gratisversand-Schwelle nie berührt (Rückfall, falls Test Fall B durchfällt).",
+  "mutation_payload": "# 1) Code anlegen (Admin-API 2025-10; Mutation, Argument, Eingabefelder, Enums und Auswahlfelder gegen das Schema geprüft, GEMESSEN 02.12.)\nmutation FreundCode($d: DiscountCodeBasicInput!) {\n  discountCodeBasicCreate(basicCodeDiscount: $d) {\n    codeDiscountNode { id codeDiscount { ... on DiscountCodeBasic { title status startsAt endsAt usageLimit appliesOncePerCustomer discountClasses combinesWith { orderDiscounts productDiscounts shippingDiscounts } minimumRequirement { ... on DiscountMinimumSubtotal { greaterThanOrEqualToSubtotal { amount } } } } } }\n    userErrors { field code message }\n  }\n}\nVARIABLES (startsAt = jetzt in UTC):\n{\"d\":{\"title\":\"Freunde-Aktion FREUND5 (CHF 5 ab CHF 35)\",\"code\":\"FREUND5\",\"startsAt\":\"2026-12-03T08:00:00Z\",\"endsAt\":\"2027-03-31T21:59:59Z\",\"usageLimit\":30,\"appliesOncePerCustomer\":true,\"context\":{\"all\":\"ALL\"},\"combinesWith\":{\"orderDiscounts\":false,\"productDiscounts\":false,\"shippingDiscounts\":true},\"minimumRequirement\":{\"subtotal\":{\"greaterThanOrEqualToSubtotal\":\"35.00\"}},\"customerGets\":{\"value\":{\"discountAmount\":{\"amount\":\"5.00\",\"appliesOnEachItem\":false}},\"items\":{\"all\":true},\"appliesOnOneTimePurchase\":true,\"appliesOnSubscription\":false}}}\n\n# 2) Rücklesen\nquery { codeDiscountNodeByCode(code: \"FREUND5\") { id codeDiscount { ... on DiscountCodeBasic { status asyncUsageCount usageLimit endsAt summary } } } }\n\n# 3) Rückfall, wenn Test Fall B durchfällt: mutation($id:ID!,$d:DiscountCodeBasicInput!){ discountCodeBasicUpdate(id:$id, basicCodeDiscount:$d){ codeDiscountNode{ id } userErrors{ field code message } } }\n#    mit der kompletten Eingabe von oben, nur \"greaterThanOrEqualToSubtotal\":\"55.00\"\n\n# 4) Abschalten: mutation($id:ID!){ discountCodeDeactivate(id:$id){ codeDiscountNode{ id } userErrors{ field code message } } }\n\n# 5) Dankes-Code (nur nach bestandener Prüfliste): gleiche Mutation wie 1), Variablen:\n{\"d\":{\"title\":\"Freunde-Dank an #<Nr Weitergebende> fuer #<Nr Freundin>\",\"code\":\"DANKE-K7M2QX\",\"startsAt\":\"<jetzt>\",\"endsAt\":\"<jetzt + 60 Tage>\",\"usageLimit\":1,\"appliesOncePerCustomer\":true,\"context\":{\"all\":\"ALL\"},\"combinesWith\":{\"orderDiscounts\":false,\"productDiscounts\":false,\"shippingDiscounts\":true},\"minimumRequirement\":{\"subtotal\":{\"greaterThanOrEqualToSubtotal\":\"35.00\"}},\"customerGets\":{\"value\":{\"discountAmount\":{\"amount\":\"5.00\",\"appliesOnEachItem\":false}},\"items\":{\"all\":true},\"appliesOnOneTimePurchase\":true,\"appliesOnSubscription\":false}}}\n#    Code = «DANKE-» + 6 Zeichen aus ABCDEFGHJKMNPQRSTUVWXYZ23456789 (secrets.choice); danach tagsAdd(id: <Order-GID der Freundin>, tags: \"freunde-belohnt\").",
+  "belohnung_empfehlerin": "Art: persönlicher Rabatt-Code DANKE-xxxxxx, in Mail und Seite «Geschenk-Code» genannt, mit allen Bedingungen daneben. Keine Shopify-Geschenkkarte: die AGB sagt «Geschenkkarten verfallen nicht», sie hat keinen Mindestwert, die Mailvorlage der Karte wurde nie benutzt (0 Karten bisher, BEHAUPTUNG Spähtrupp). Betrag CHF 5 ab CHF 35 Warenwert, einmal einlösbar, 60 Tage, nicht kombinierbar. Auslöser: Die Bestellung der Freundin trägt FREUND5 oder das Attribut «Empfohlen von», hat Warenwert vor Rabatt ab CHF 35, die Freundin ist neue Kundin (numberOfOrders 1), die Bestellung ist bezahlt, nicht storniert, nicht erstattet und zugestellt; die Bestellung der Weitergebenden ist bezahlt und nicht voll erstattet. Wartezeit: 7 Tage nach Zustellung (ohne Zustellmeldung 28 Tage nach Versand ohne Reklamation), meist 3 bis 6 Wochen nach der Bestellung der Freundin (Liechtenstein länger). Prozess: Bestell-Tick meldet fällige Fälle, Prüfliste, discountCodeBasicCreate (Punkt 5), Gmail-Mail nach Lesen des frischen Threads, Order-Tag freunde-belohnt. Deckel: 3 Codes je Person, 10 je Kalendermonat (CHF 50), darüber den Betreiber melden.",
+  "link_formate": [
+   "Einladungslink (die Weitergebende teilt ihn, die Seite baut ihn): https://luxestyle.ch/discount/FREUND5?redirect=%2Fpages%2Ffreundin-willkommen%3Futm_source%3Dfreunde%26utm_medium%3Dempfehlung%26utm_campaign%3Dfreunde5%26ref%3D<Bestellnummer, 3 bis 6 Ziffern>  (alle Parameter müssen im redirect stehen: äussere gehen verloren, BEHAUPTUNG: Spähtrupp-Messung 02.12. mit unbekanntem Code)",
+   "Link-Generator: https://luxestyle.ch/pages/freunde-einladen (Fusszeile) und mit Vorbelegung https://luxestyle.ch/pages/freunde-einladen?ref=<Bestellnummer> (Bestellbestätigung, Betreiber-Klick)",
+   "Notlink ohne Nummer (Antwort auf «Freunde-Link»): https://luxestyle.ch/discount/FREUND5?redirect=%2Fpages%2Ffreundin-willkommen%3Futm_source%3Dfreunde%26utm_medium%3Dempfehlung%26utm_campaign%3Dfreunde5  (ohne ref nur Abzug, keine Belohnung)",
+   "Rückfall ohne Link: Code FREUND5 im Feld «Rabattcode» an der Kasse (steht im WhatsApp-Text)",
+   "Zuordnung lesen, in dieser Reihenfolge: Order.customAttributes «Empfohlen von», dann customerJourneySummary.firstVisit/lastVisit.landingPage mit Regex [?&]ref(?:=|%3D)(\\d{3,6}), dann Mail-Rückmeldung der Weitergebenden; utm_campaign=freunde5 zählt den Kanal"
+  ],
+  "seite_text": "SEITE 1: Handle freunde-einladen, Titel «Freunde einladen: CHF 5 für beide», isPublished false, Metafeld seo.hidden=1 (noindex, nicht in der Sitemap). Body:\n<p>Kennst du jemanden, dem LuxeStyle gefallen könnte? Dann schick ihm oder ihr deinen persönlichen Link. Wer damit zum ersten Mal bestellt, spart <strong>CHF 5</strong> (ab CHF 35 Warenwert). Und du bekommst <strong>CHF 5</strong> als Dankeschön-Code, sobald die Bestellung angekommen ist.</p>\n<h2>So geht's</h2>\n<ol>\n<li><strong>Bestellnummer eintragen.</strong> Sie steht in deiner Bestätigungsmail (nur die Ziffern, ohne #).</li>\n<li><strong>Link weitergeben.</strong> Schick ihn per WhatsApp oder kopiere ihn. Wir schreiben nie selbst Personen an, deren Adresse du uns nennst, und fragen auch nicht danach.</li>\n<li><strong>Dankeschön erhalten.</strong> Bestellt die Person zum ersten Mal und ist die Bestellung angekommen, melden wir uns bei dir mit deinem Code.</li>\n</ol>\n<p><label for=\"lx-bn\"><strong>Deine Bestellnummer</strong></label><br><input id=\"lx-bn\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" maxlength=\"6\" autocomplete=\"off\" placeholder=\"z. B. 1036\" style=\"padding:10px 12px;border:1px solid #2c2c2c;border-radius:6px;width:100%;max-width:240px;font-size:16px\"></p>\n<p id=\"lx-out\" aria-live=\"polite\" style=\"word-break:break-all;font-size:13px;margin:8px 0\"></p>\n<p><button type=\"button\" id=\"lx-share\" style=\"display:none;background:#2c2c2c;color:#faf7f2;border:0;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer\">Link teilen</button> <a id=\"lx-wa\" target=\"_blank\" rel=\"noopener\" style=\"display:none;border:1px solid #2c2c2c;border-radius:6px;padding:9px 16px;color:#2c2c2c;font-size:15px;text-decoration:none\">Per WhatsApp senden</a> <button type=\"button\" id=\"lx-copy\" style=\"display:none;background:transparent;color:#2c2c2c;border:1px solid #2c2c2c;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer\">Link kopieren</button></p>\n<p style=\"font-size:13px\">Geht der Link-Knopf bei dir nicht? Schreib uns mit dem Stichwort «Freunde-Link» an <a href=\"mailto:info@luxestyle.ch\">info@luxestyle.ch</a>.</p>\n<h2>Die Bedingungen in einfachen Worten</h2>\n<ul>\n<li><strong>Für die eingeladene Person:</strong> CHF 5 Abzug ab CHF 35 Warenwert, nur bei der ersten Bestellung und nur einmal pro Person. Gültig bis 31. März 2027.</li>\n<li><strong>Für dich:</strong> ein persönlicher Code über CHF 5 (ab CHF 35 Warenwert, 60 Tage gültig, einmal einlösbar), sobald die vermittelte Bestellung bezahlt und geliefert ist und weder zurückgegeben noch erstattet wurde. Das dauert meist drei bis sechs Wochen. Höchstens drei Codes pro Person.</li>\n<li>Eigene Bestellungen und Bestellungen an dieselbe Adresse zählen nicht.</li>\n<li>Die Codes sind nicht kombinierbar mit anderen Rabatten (es gilt der bessere für dich), nicht übertragbar und werden nicht ausbezahlt. Der Gratisversand ab CHF 50 gilt nach Abzug von Rabatten.</li>\n<li>Du erfährst nicht, wer mit deinem Link bestellt hat und was. Wir verknüpfen die Bestellung nur mit deiner Bestellnummer, um dein Dankeschön auszustellen.</li>\n<li>Wir können die Aktion ändern oder beenden; bereits ausgestellte Codes gelten bis zu ihrem Ablaufdatum. Alle Details stehen in unseren <a href=\"/policies/terms-of-service\">AGB</a>.</li>\n</ul>\n<script>\n(function () {\n  var Z = '/pages/freundin-willkommen';\n  var KURZ = 'Bei LuxeStyle (Schweiz) sparst du mit diesem Link CHF 5 auf deine erste Bestellung ab CHF 35 Warenwert. Fehlt der Abzug an der Kasse, gib den Code FREUND5 ein.';\n  var i = document.getElementById('lx-bn'), o = document.getElementById('lx-out');\n  var s = document.getElementById('lx-share'), w = document.getElementById('lx-wa'), c = document.getElementById('lx-copy');\n  if (!i || !o || !s || !w || !c) return;\n  var P = '';\n  try { P = new URLSearchParams(location.search).get('ref') || ''; } catch (e) {}\n  if (/^[0-9]{3,6}$/.test(P)) i.value = P;\n  function nr() { return (i.value || '').replace(/[^0-9]/g, '').slice(0, 6); }\n  function link() {\n    var n = nr();\n    if (n.length < 3) return '';\n    return location.origin + '/discount/FREUND5?redirect=' + encodeURIComponent(Z + '?utm_source=freunde&utm_medium=empfehlung&utm_campaign=freunde5&ref=' + n);\n  }\n  function zeige() {\n    var l = link(), an = l !== '';\n    o.textContent = l;\n    w.style.display = an ? '' : 'none';\n    c.style.display = an ? '' : 'none';\n    s.style.display = (an && navigator.share) ? '' : 'none';\n    if (an) w.href = 'https://wa.me/?text=' + encodeURIComponent(KURZ + ' ' + l);\n  }\n  i.addEventListener('input', zeige);\n  s.addEventListener('click', function () {\n    var l = link();\n    if (l && navigator.share) navigator.share({ title: 'LuxeStyle CH', text: KURZ, url: l }).catch(function () {});\n  });\n  c.addEventListener('click', function () {\n    var l = link();\n    if (!l) return;\n    function ok() { c.textContent = 'Kopiert'; setTimeout(function () { c.textContent = 'Link kopieren'; }, 2000); }\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(l).then(ok).catch(function () {});\n    } else {\n      try { var t = document.createElement('textarea'); t.value = l; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (e) {}\n    }\n  });\n  zeige();\n})();\n</script>\n\nSEITE 2: Handle freundin-willkommen, Titel «CHF 5 für deine erste Bestellung», isPublished false, Metafeld seo.hidden=1. Body:\n<p><strong>Schön, dass du da bist.</strong> Jemand, der dich kennt, schenkt dir <strong>CHF 5</strong> auf deine erste Bestellung bei LuxeStyle.</p>\n<p>Der Betrag wird an der Kasse abgezogen, sobald dein Warenwert <strong>CHF 35</strong> erreicht. Du musst nichts eingeben: Der Einladungslink hat den Abzug schon für dich vorgemerkt.</p>\n<ul>\n<li>Gültig bis 31. März 2027, nur für die erste Bestellung, einmal pro Person. Keine Barauszahlung.</li>\n<li>Nicht kombinierbar mit anderen Rabatten oder Codes: Wir rechnen automatisch den besseren für dich.</li>\n<li>Gratisversand ab CHF 50 gilt nach Abzug von Rabatten; darunter kostet der Versand in der Schweiz CHF 7 (Liechtenstein CHF 14.90).</li>\n<li>Fehlt der Abzug an der Kasse? Gib den Code aus der Nachricht deiner Einladung im Feld «Rabattcode» ein oder schreib uns an <a href=\"mailto:info@luxestyle.ch\">info@luxestyle.ch</a>.</li>\n</ul>\n<p><a href=\"/\">Jetzt stöbern</a></p>\n<p style=\"font-size:13px\">Die Person, die dich eingeladen hat, bekommt nach deiner Bestellung ebenfalls CHF 5. Dafür verknüpfen wir deine Bestellung mit ihrer Bestellnummer. Sie erfährt weder, wer du bist, noch was du bestellt hast.</p>\n<script>\n(function () {\n  var r = '';\n  try { r = new URLSearchParams(location.search).get('ref') || ''; } catch (e) {}\n  if (!/^[0-9]{3,6}$/.test(r)) return;\n  try {\n    fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ attributes: { 'Empfohlen von': r } }) }).catch(function () {});\n  } catch (e) {}\n})();\n</script>\n\nGeprüft (GEMESSEN 02.12.): beide Skripte mit node (vm, Stubs): Syntax gültig und 23 Prüfungen bestanden (Link exakt in der Messform mit vier Parametern im redirect; Eingaben «ab», «12», «1036x», «12345678», «#1036»; ref mit Nicht-Ziffern verworfen; Seite 2 ruft /cart/update.js nur bei 3 bis 6 Ziffern auf). Der Code FREUND5 steht nur im Skript und in erzeugten Links, nie im sichtbaren Seitentext; ohne ?ref bleibt die Linkzeile leer. Falls Test Fall B durchfällt: in beiden Bodys «CHF 35» durch «CHF 55» ersetzen (Seite 1: vier Stellen inklusive Skripttext KURZ, Seite 2: eine Stelle, GEMESSEN).",
+  "mail_text": "A) DANKE-MAIL an die Weitergebende (Gmail von info@luxestyle.ch, vorher den frischen Thread lesen, kein BCC an Trustpilot, kein Wort zu Bewertungen):\nBetreff: Dein Dankeschön von LuxeStyle: CHF 5\n\nHallo {Vorname},\n\ndanke, dass du LuxeStyle weiterempfohlen hast. Mit deinem Link ist eine erste Bestellung eingegangen, sie ist angekommen und wurde nicht zurückgegeben. Darum bekommst du jetzt dein Dankeschön:\n\nDein Geschenk-Code: DANKE-XXXXXX\nCHF 5 ab CHF 35 Warenwert, einmal einlösbar, gültig bis TT.MM.JJJJ.\n\nGib den Code an der Kasse im Feld «Rabattcode» ein. Er lässt sich nicht mit anderen Rabatten kombinieren (es gilt der bessere für dich) und wird nicht ausbezahlt. Der Gratisversand ab CHF 50 gilt nach Abzug von Rabatten. Aus Datenschutzgründen sagen wir dir nicht, wer bestellt hat oder was.\n\nFreundliche Grüsse\ndein LuxeStyle-Team\ninfo@luxestyle.ch\n\nB) Antwort auf «meine Freundin hat bestellt», solange nichts fällig ist:\nHallo {Vorname}, danke für deine Nachricht. Wir prüfen, ob mit deinem Link eine erste Bestellung eingegangen ist. Aus Datenschutzgründen sagen wir dir nicht, wer bestellt hat oder was. Dein Dankeschön (CHF 5 ab CHF 35 Warenwert, 60 Tage gültig) schicken wir dir, sobald die Bestellung angekommen ist und nicht zurückgegeben wurde. Das dauert meist drei bis sechs Wochen nach der Bestellung. Wir melden uns dann von selbst. Freundliche Grüsse, dein LuxeStyle-Team\n\nC) Antwort auf «Freunde-Link» (ohne JavaScript): Hallo {Vorname}, hier ist dein Einladungslink: <Link aus link_formate 1 mit den Ziffern ihrer Bestellnummer>. Wer damit zum ersten Mal bestellt, spart CHF 5 ab CHF 35 Warenwert; du bekommst CHF 5, sobald die Bestellung angekommen ist. Alle Bedingungen: https://luxestyle.ch/pages/freunde-einladen\n\nD) Kein Anspruch (zum Beispiel keine neue Kundin, gleiche Adresse): «Mit deinem Link ist bisher keine Bestellung eingegangen, die die Bedingungen erfüllt (erste Bestellung einer anderen Person, bezahlt, geliefert, nicht zurückgegeben). Sobald das der Fall ist, melden wir uns.» Nie Verdacht aussprechen, nie Namen nennen.\n\nE) Block für die Bestellbestätigung (Betreiber-Klick, siehe betreiber_noetig; erst nach Schritt 6), vor </body> einfügen:\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:24px 0;border-top:1px solid #e5e0d8\"><tr><td style=\"padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#2c2c2c\"><strong>Kennst du jemanden, der gern bei uns bestellen würde?</strong><br>Wer mit deinem Link zum ersten Mal bestellt, spart CHF 5 (ab CHF 35 Warenwert). Du bekommst CHF 5, sobald die Bestellung angekommen ist.<br><a href=\"{{ shop.url }}/pages/freunde-einladen?ref={{ order.order_number }}\" style=\"color:#8b7355\">Meinen Einladungslink erstellen</a></td></tr></table>",
+  "bedingungen_text": "AGB (TERMS_OF_SERVICE, Stand heute 5. Oktober 2026, endet mit dem Marker <!-- lx-geschenkkarte-agb -->, GEMESSEN):\n1) «<p><strong>Stand: 5. Oktober 2026</strong></p>» (steht 1x) ersetzen durch das Datum des Einspielens, z. B. «<p><strong>Stand: 3. Dezember 2026</strong></p>».\n2) Am Ende nach dem letzten Marker anhängen:\n<!-- lx-freunde-agb --><h3>Rabatt-Codes und Freunde-Aktion</h3><p>Rabatt-Codes sind befristete Werbeangebote, kein Zahlungsmittel und keine Geschenkkarte. Es gelten die Bedingungen, die beim Code stehen, zum Beispiel Mindestwarenwert, Ablaufdatum und Kombinierbarkeit. Codes werden nicht ausbezahlt. Der Gratisversand ab CHF 50 gilt nach Abzug von Rabatten. Bei einer Rückgabe erstatten wir den Betrag, den du tatsächlich bezahlt hast; ein eingelöster Code wird dadurch nicht wieder gültig.</p><p>Freunde-Aktion (bis 31. März 2027): Wer über den Einladungslink einer Kundin oder eines Kunden zum ersten Mal bestellt, spart CHF 5 ab einem Warenwert von CHF 35. Die einladende Person erhält einen persönlichen Code über CHF 5 (Mindestwarenwert CHF 35, 60 Tage gültig, einmal einlösbar), sobald die vermittelte Bestellung bezahlt und geliefert ist und weder zurückgegeben noch erstattet wurde. Pro Person gibt es höchstens drei solche Codes. Die Codes der Freunde-Aktion gelten nur auf luxestyle.ch, sind einmal pro Person einlösbar, nicht übertragbar und nicht mit anderen Rabatten kombinierbar; es gilt der für dich bessere. Eigene Bestellungen, Bestellungen an dieselbe Adresse und missbräuchliche Nutzung zählen nicht. Wird die vermittelte Bestellung später zurückgegeben oder erstattet, können wir einen noch nicht eingelösten Code sperren. Die einladende Person erfährt nicht, wer bestellt hat oder was bestellt wurde. Wir können die Aktion jederzeit ändern oder beenden; bereits ausgestellte Codes gelten bis zu ihrem Ablaufdatum.</p><!-- lx-freunde-agb -->\n(Der Code-Name steht bewusst nicht in den AGB.)\n\nDATENSCHUTZERKLÄRUNG (PRIVACY_POLICY): vor «<h3>Aufsichtsbehörde</h3>» (steht 1x) einfügen, und «Letzte Fassung: 26. November 2026» (steht 1x) auf das Einspieldatum setzen:\n<h3>Freunde-Aktion</h3>\n<p>Wenn du einen Einladungslink nutzt oder weitergibst, speichern wir bei der Bestellung der eingeladenen Person die Bestellnummer der einladenden Person, und wir vermerken ausgestellte Dankeschön-Codes bei der Bestellung. Wir brauchen das, um Abzug und Dankeschön richtig zuzuordnen und Missbrauch zu verhindern (berechtigtes Interesse). Die einladende Person erfährt weder, wer bestellt hat, noch was bestellt wurde; wir geben keine Namen, Adressen oder Bestelldaten weiter. Wir schreiben keine Personen an, deren Adresse uns jemand nennt. Die Angaben werden wie die übrigen Bestelldaten aufbewahrt.</p>\n\nRÜCKGABE-SEITE: nicht ändern (der Satz steht in den AGB, ein Ort genügt).",
+  "missbrauch_kontrollen": [
+   "Neue Kundin: Bestellung der Freundin hat eine andere customer.id als die Weitergebende und customer.numberOfOrders = 1 zum Bestellzeitpunkt; sonst kein Dankes-Code.",
+   "Nicht dieselbe Person: E-Mail (ohne +Zusatz, ohne Gmail-Punkte), Telefon, Lieferadresse (Strasse und PLZ normalisiert) und Zahlkarte verschieden; bei Zweifel nicht ausstellen, neutral antworten (Vorlage D), nie Verdacht aussprechen.",
+   "Zustand der Bestellung der Freundin: PAID, nicht storniert, totalRefunded 0, Warenwert vor Rabatt mindestens CHF 35, Zustellung bestätigt (Fulfillment.deliveredAt oder CJ-Tracking DELIVERED, getTrackInfo kostet 0 Punkte) plus 7 Tage; ohne Zustellmeldung 28 Tage nach Versand ohne Reklamation. Bestellung der Weitergebenden: PAID, nicht voll erstattet.",
+   "Deckel: höchstens 3 Dankes-Codes je Weitergebende (Titel «Freunde-Dank an #<Nr> …» per discountNodes(query:\"title:Freunde-Dank*\") zählen), höchstens 10 je Kalendermonat (CHF 50); darüber stoppen und den Betreiber melden.",
+   "Leck-Regel (wöchentlich und bei jedem Tick mit neuer Einlösung): asyncUsageCount von FREUND5 gegen die Zahl der Einlösungen mit ref-Attribut vergleichen; ab 6 Einlösungen und mehr als der Hälfte ohne ref steht der Code auf Gutscheinseiten: discountCodeDeactivate, neuen Code anlegen, Link-Generator anpassen. Mehr als 3 Einlösungen in 24 Stunden: Code vorläufig deaktivieren und prüfen.",
+   "Ohne ref und ohne Attribut bekommt die Freundin nur den Abzug; keine Belohnung. Bestellung mit ref, aber Warenwert unter CHF 35: keine Belohnung (verhindert Farmen mit Kleinbestellungen).",
+   "Erstattung nach Ausstellung: noch nicht eingelösten DANKE-Code mit discountCodeDeactivate sperren; war er eingelöst, ist der Verlust höchstens CHF 5. Ledger: Order-Tag freunde-belohnt, nie Codes ins Repo.",
+   "Der Weitergebenden nie sagen, wer, was oder wann bestellt hat; nie Namen, Adressen oder Bestelldaten weitergeben."
+  ],
+  "wirtschaft": "Kosten je vermittelter Bestellung höchstens CHF 5 (Abzug) + CHF 5 (Dankes-Code, nur wenn eingelöst) = CHF 10. Ø Nettomarge CHF 19 je Bestellung bei Ø Korb CHF 44 (BEHAUPTUNG, Auftrag) → etwa CHF 9 bleiben; bei Korb 35 rechnerisch etwa CHF 15 Marge (linear, BEHAUPTUNG) → etwa CHF 5. Verlust nur, wenn die Marge einer vermittelten Bestellung unter CHF 10 liegt. CAC höchstens CHF 10 gegen Ziel CHF 12 (BEHAUPTUNG, Autopilot-Regel 02.12.). Deckel: 30 Einlösungen = höchstens CHF 150 Abzug plus höchstens CHF 150 Dankes-Codes = CHF 300 bis 31.03.2027; ohne Verkauf 0. Reichweite: 17 von 37 Bestellungen der letzten 95 Tage hatten Warenwert vor Rabatt ab CHF 35 (46 %, GEMESSEN), Median CHF 28.90; WELCOME10 (8 von 37 = 22 %, GEMESSEN) schlägt FREUND5 ab Korb 50, WELCOME15 und GIFT2026 (je 15 %, ohne Mindestwert, aktiv, GEMESSEN) sind grosszügiger: FREUND5 wird nie neben anderen Codes beworben. Erwartung: unter 1 vermittelte Bestellung pro Monat (BEHAUPTUNG: 11 Käufer/Monat × 20 % teilen × 1.5 Freundinnen × 10 % Kauf ≈ 0.3). Aufwand etwa 2 Stunden Bau, danach Minuten je Fall. Ehrlich: kleiner Hebel, der nur bei Verkauf Geld kostet; der grössere Effekt ist ein Grund für eine zweite Bestellung der Weitergebenden (0 Wiederkäufer in 90 Tagen, GEMESSEN).",
+  "rueckweg": "Stufenweise: Fusszeilen-Link «Freunde einladen» entfernen (Stand nach Schritt 1 oder footer-vorher.json), beide Seiten unveröffentlichen (pageUpdate isPublished false) oder löschen, FREUND5 und offene DANKE-Codes mit discountCodeDeactivate abschalten, AGB und Datenschutz aus den Sicherungen per shopPolicyUpdate zurückschreiben. Order-Tags bleiben (harmlos). Bereits eingelöste Beträge sind verloren (höchstens CHF 5 je Einlösung)."
+ },
+ "schritte": [
+  {
+   "nr": 0,
+   "was": "Sicherungen und Messbasis (nur Lesen und Dateien)",
+   "wie": "Ordner dropship/freunde-0212/ und dropship/trustpilot-0212/ anlegen. Live holen und ablegen: sections/footer-group.json (footer-vorher.json), TERMS_OF_SERVICE (agb-vorher.html), PRIVACY_POLICY (datenschutz-vorher.html) über shop{shopPolicies{type body}}. Basis messen: codeDiscountNodeByCode(\"FREUND5\") = null und pages(query:\"handle:freunde*\") = [] (heute beides so, GEMESSEN).",
+   "pruefung": "Dateien nicht leer; footer-vorher.json enthält text_lx_kontakt; agb-vorher.html endet mit <!-- lx-geschenkkarte-agb -->; Datenschutz enthält «Bewertungseinladungen über Trustpilot».",
+   "rueckweg": "Keiner nötig."
+  },
+  {
+   "nr": 1,
+   "was": "Trustpilot-Link in die Fusszeile: der einzige «trusted»-Einbau, sofort und unabhängig von der Freunde-Aktion",
+   "wie": "trust.snippet_final Teil A: Datei frisch holen, Rohtext ersetzen, JSON prüfen, themeFilesUpsert(themeId gid://shopify/OnlineStoreTheme/214565814663, sections/footer-group.json, TEXT). Judge.me und Produktseiten-Vertrauen nicht anfassen (andere Sitzungsaufgabe).",
+   "pruefung": "Admin-Rücklesen enthält «Bewerte uns auf Trustpilot»; danach WebFetch (nicht curl, kein Screenshot von unserer IP: dort kommt eine Altkopie) auf https://luxestyle.ch/: Zeile «Schon bestellt? Bewerte uns auf Trustpilot» sichtbar, Ziel https://ch.trustpilot.com/evaluate/luxestyle.ch; auf Handybreite bricht die Zeile sauber um.",
+   "rueckweg": "footer-vorher.json per themeFilesUpsert zurückspielen."
+  },
+  {
+   "nr": 2,
+   "was": "FREUND5 anlegen: aktiv, aber nirgends verlinkt",
+   "wie": "freunde.mutation_payload Punkt 1 mit startsAt = jetzt (UTC). Kein anderer Code mit FREUND im Namen.",
+   "pruefung": "userErrors leer; Rücklesen (Punkt 2): ACTIVE, usageLimit 30, endsAt 2027-03-31T21:59:59Z, Mindestwert 35.00, combinesWith orderDiscounts false, productDiscounts false, shippingDiscounts true, appliesOncePerCustomer true, asyncUsageCount 0.",
+   "rueckweg": "discountCodeDeactivate(id) (Punkt 4)."
+  },
+  {
+   "nr": 3,
+   "was": "Abnahmetest ohne Zahlung: entscheidet Mindestwert 35 oder 55 (die Gratisversand-Falle ist bisher UNGEMESSEN)",
+   "wie": "tools/versand_testkorb.py patchen (Storefront-cartCreate legt nur einen Warenkorb an, keine Bestellung, keine Zahlung): (1) import os; CODES = [c for c in os.environ.get(\"CODES\", \"\").split(\",\") if c]; (2) CART: mutation($lines:[CartLineInput!]!,$adr:MailingAddressInput!,$codes:[String!]){ cartCreate(input:{lines:$lines, discountCodes:$codes, buyerIdentity:{…wie bisher…}}){ cart{ … discountCodes{ code applicable } … } … } }; (3) sf(CART, {\"lines\": lines, \"adr\": ADRESSE, \"codes\": CODES}) und die discountCodes mit ausgeben. Aufruf: CODES=FREUND5 python3 tools/versand_testkorb.py <Variante> (Token /tmp/sf_token.txt).\nFälle (je ein Artikel aus dem General profile, ohne Mengenrabatt): A gid://shopify/ProductVariant/55732479099265 (CHF 39.90): erwartet Rabatt 5.00, Versand 7.00, Total 41.90 statt 46.90. B gid://shopify/ProductVariant/55748880073089 (CHF 54.90) = ENTSCHEIDUNGSFALL: Versand 0.00 → Mindestwert bleibt 35; Versand 7.00 (Total 56.90 statt 54.90) → Rückfall: discountCodeBasicUpdate auf 55.00 und überall «CHF 35» durch «CHF 55» ersetzen (Seiten, AGB, Mails, Bestellbestätigung und der Dankes-Code). C gid://shopify/ProductVariant/55743294800257 (CHF 69.90): Rabatt 5.00, Versand 0.00. D drei Artikel aus einer Mengenrabatt-Kollektion: der bessere Rabatt gewinnt, nie beide. E Geschenkkarten-Produkt «luxestyle-gutschein» CHF 50 allein: Code darf nichts abziehen (sonst Schlupfloch → ausschliessen). F Fall A mit CODES=WELCOME10,FREUND5: nie beide.",
+   "pruefung": "Ergebnistabelle (Fall, Zwischensumme, Rabatt, Versand, Total, Total ohne Code) nach dropship/freunde-0212/TEST.md. Bestanden, wenn in keinem Fall das Total mit Code über dem Total ohne Code liegt; Fall B entschieden und alle Texte auf den gültigen Mindestwert gebracht.",
+   "rueckweg": "Testkörbe verfallen von selbst; Code per Update anpassen oder deaktivieren."
+  },
+  {
+   "nr": 4,
+   "was": "Beide Seiten unveröffentlicht und noindex anlegen",
+   "wie": "pageCreate ×2 (Mutation pageCreate(page: PageCreateInput!) { page { id handle isPublished } userErrors { field code message } }): handle freunde-einladen und freundin-willkommen, Titel und Body aus freunde.seite_text, isPublished false, metafields [{namespace:\"seo\", key:\"hidden\", type:\"number_integer\", value:\"1\"}] (PageCreateInput kennt metafields, GEMESSEN; shopify.dev: seo.hidden=1 setzt noindex, nofollow und nimmt die Seite aus der Sitemap). Das Theme setzt für Seiten kein eigenes noindex (layout/theme.liquid Z. 308–318 nur für Produkte, Kollektionen, Artikel, Blog in Nebensprachen, GEMESSEN). Rücklesen pages(query:\"handle:freunde-einladen\"){ nodes { id isPublished body } }. Fällt «<script» aus dem Body: templates/page.freunde.json (Kopie von templates/page.json plus Section sections/custom-liquid mit dem Skript) per themeFilesUpsert und templateSuffix «freunde» setzen.",
+   "pruefung": "Rücklesen: Body enthält «<script» und «lx-bn», seo.hidden = 1; beide Skripte aus dem Body auslesen und mit node --check prüfen.",
+   "rueckweg": "pageDelete(id): nie veröffentlicht, nirgends verlinkt."
+  },
+  {
+   "nr": 5,
+   "was": "Rechtstexte live, bevor der erste Link existiert",
+   "wie": "freunde.bedingungen_text: AGB (Stand-Zeile ersetzen, Block anhängen) und Datenschutz (Absatz vor «<h3>Aufsichtsbehörde</h3>», Datum bei «Letzte Fassung»), je shopPolicyUpdate(shopPolicy: {type, body}) mit dem vollen Text aus der Sicherung plus Änderung.",
+   "pruefung": "Rücklesen und Diff gegen die Sicherung zeigt nur die beschriebenen Änderungen; firecrawl_scrape (maxAge 0) auf /policies/terms-of-service und /policies/privacy-policy enthält «Freunde-Aktion».",
+   "rueckweg": "Sicherungen per shopPolicyUpdate zurückschreiben."
+  },
+  {
+   "nr": 6,
+   "was": "Veröffentlichen und End-zu-End prüfen",
+   "wie": "pageUpdate(id, page: {isPublished: true}) für beide Seiten.",
+   "pruefung": "firecrawl_scrape (maxAge 0) oder WebFetch: (a) https://luxestyle.ch/discount/FREUND5?redirect=%2Fpages%2Ffreundin-willkommen%3Futm_source%3Dfreunde%26utm_medium%3Dempfehlung%26utm_campaign%3Dfreunde5%26ref%3D9999 endet auf /pages/freundin-willkommen mit allen vier Parametern, HTTP 200; (b) beide Seiten tragen ein robots-Meta mit noindex und fehlen in sitemap.xml; (c) /pages/freunde-einladen?ref=1036 liefert die Seite. (d) Handy-Probe (Betreiber oder Chrome-Agent): Link öffnen, Artikel ab CHF 35 in den Korb, Kasse zeigt den Abzug von CHF 5, https://luxestyle.ch/cart.js zeigt attributes «Empfohlen von» mit der Nummer: das ist die einzige ungemessene Annahme, weil sich das Skript ohne Browser nicht ausführen lässt. Fällt (d) durch, gilt der Rückfall landingPage-Regex plus Mail-Rückmeldung.",
+   "rueckweg": "pageUpdate isPublished false für beide."
+  },
+  {
+   "nr": 7,
+   "was": "Fusszeilen-Link «Freunde einladen» (erst jetzt, als letzter Verlinkungsschritt)",
+   "wie": "Zweite Rohtext-Ersetzung in sections/footer-group.json (Datei frisch holen): alt = r'Bewerte uns auf Trustpilot</a></p>\"'  neu = r'Bewerte uns auf Trustpilot</a><br><a href=\\\"/pages/freunde-einladen\\\">Freunde einladen: CHF 5 für beide</a></p>\"'. Anker steht nach Schritt 1 genau 1x; JSON-Probe wie in Schritt 1 (beide Ersetzungen nacheinander GEMESSEN gültig). Kein menuUpdate: menus(query:\"handle:footer\") lieferte das Hauptmenü zurück (21 Einträge, 239 verschachtelt, GEMESSEN); wer es doch tut, wählt das Menü nach handle aus der Liste, nie nodes[0].",
+   "pruefung": "Wie Schritt 1 (Admin-Rücklesen, dann WebFetch); der Klick führt auf die veröffentlichte Seite.",
+   "rueckweg": "Datei aus dem Stand nach Schritt 1 (oder footer-vorher.json) zurückspielen."
+  },
+  {
+   "nr": 8,
+   "was": "Betreiber-Klicks (optional, je etwa 2 Minuten)",
+   "wie": "betreiber_noetig Punkt 1 (Bestellbestätigung, Block aus freunde.mail_text E, erst nach Schritt 6) und Punkt 2 (Trustpilot-Land).",
+   "pruefung": "Testmail zeigt den Link /pages/freunde-einladen?ref=<Nummer> und er öffnet die Seite mit gefülltem Feld; Trustpilot-Profil nennt die Schweiz.",
+   "rueckweg": "Vorlage «Auf Standard zurücksetzen»; Land im Profil zurückstellen."
+  },
+  {
+   "nr": 9,
+   "was": "Dauerbetrieb, Regeln und Nachmessung",
+   "wie": "(a) Zählzeile «FREUNDE: n/30 Einlösungen · m fällig» im Bestell-Tick (automation/bestell_ampel.py, nur lesend) mit der Abfrage: query($q:String!){ orders(first:50, query:$q, sortKey:CREATED_AT, reverse:true){ nodes{ name createdAt displayFinancialStatus displayFulfillmentStatus discountCodes tags customAttributes{ key value } customer{ id numberOfOrders } totalRefundedSet{ shopMoney{ amount } } subtotalPriceSet{ shopMoney{ amount } } totalDiscountsSet{ shopMoney{ amount } } customerJourneySummary{ firstVisit{ landingPage referralCode } lastVisit{ landingPage referralCode } } fulfillments(first:3){ displayStatus deliveredAt } } } } mit q = \"discount_code:FREUND5\" und einer zweiten Abfrage q = \"created_at:>=2026-12-03\", lokal nach Attribut «Empfohlen von» gefiltert. (b) Ledger = Order-Tag freunde-belohnt (tagsAdd), Codes nie ins Repo. (c) CLAUDE.md-Einzeile und Journal: Regel «Kein Code, Gutschein oder Geschenk an eine Bewertung koppeln; Freunde-Aktion und Bewertungsbitte nie in derselben Mail oder Seite (Trustpilot verbietet Anreize); die Review-Mail V4KY2g bleibt frei von Rabatten (am 02.12. gelesen: sauber)». (d) send_later am 09.12. 09:07 UTC (Leck-Regel, erste Einlösungen) und am 02.01.2027 (30-Tage-Bilanz: Einlösungen, vermittelte Bestellungen, Kosten; Entscheid weiter, ändern oder beenden).",
+   "pruefung": "Nächster Tick zeigt «FREUNDE: 0/30 …»; die Abfrage läuft fehlerfrei (GEMESSEN heute: discount_code:FREUND5 liefert 0 Treffer, alle Felder lösen auf).",
+   "rueckweg": "Zählzeile entfernen; Aktion durch Deaktivieren von FREUND5 beenden."
+  }
+ ],
+ "gestrichen": [
+  {
+   "id": "trust-2-transparenz",
+   "grund": "Absatz «Wie unsere Bewertungen entstehen» auf «Über uns»: die Seite spricht in der Ich-Form («Hallo, ich bin Alleng.»), der Text in der Wir-Form; Nutzen klein, bindet uns an Aussagen; frühestens ab 5 echten Bewertungen."
+  },
+  {
+   "id": "trust-4-trustbox-geruest-aus",
+   "grund": "Kein Entwurfscode im Theme: nichts anzuzeigen (0 Bewertungen, Sterne erst im bezahlten Plan), Template-IDs und data-min-review-count ungeprüft; das Lade-Muster steht in snippet_final Teil B."
+  },
+  {
+   "id": "trust-5-trusted-shops",
+   "grund": "Nicht jetzt: CHF 119 pro Monat plus 99 EUR, 12 Monate = 63 % der Monatsmarge (BEHAUPTUNG Preisseite, gerechnet); Entscheid beim Betreiber ab 30 Bestellungen in 28 Tagen."
+  },
+  {
+   "id": "trust-3-code-trennung",
+   "grund": "Keine eigene Aktion, sondern Regel in Schritt 9; Review-Mail V4KY2g gelesen: frei von Code und Rabatt (GEMESSEN)."
+  },
+  {
+   "id": "1-mechanik (persönlicher Code je Empfehlerin)",
+   "grund": "Erst Mail, dann Antwort, dann Link: die Reibung tötet den kleinen Trichter; öffentlicher Code plus ref genügt, die Leck-Regel fängt Missbrauch."
+  },
+  {
+   "id": "F5 / Geschenkkarte (giftCardCreate)",
+   "grund": "Dankes-Code statt Karte: AGB sagt «Geschenkkarten verfallen nicht» (ein Ablauf widerspräche), kein Mindestwert, Mailvorlage der Karte nie benutzt (0 Karten, BEHAUPTUNG Spähtrupp), Verbindlichkeit in den Finanzberichten."
+  },
+  {
+   "id": "4-mail / F6 Klaviyo-Flow «Freunde-Link»",
+   "grund": "17 Newsletter-Profile, Welcome Series verlor 2 von 12 durch Abmeldung (BEHAUPTUNG Spähtrupp); Reichweite 3 bis 4 Mails im Monat; die Bestellbestätigung erreicht alle ohne neuen Flow. Nie in die Review-Mail (Trustpilot-BCC)."
+  },
+  {
+   "id": "5-pruefung (Wächter freunde_wache.py)",
+   "grund": "Kein eigenes Skript: bei 0 bis 5 Fällen genügt eine Zählzeile im Bestell-Tick plus Prüfliste von Hand."
+  },
+  {
+   "id": "6-abbruch-nein / Lesart (c)",
+   "grund": "Bestätigt nein: 0 Klicks und 0 Käufe aus 11 zugestellten Abbruch-Mails in 90 Tagen, Mail 1 mit 7 Bounces (BEHAUPTUNG Spähtrupp Klaviyo)."
+  },
+  {
+   "id": "2-recht: Rückgabe-Satz",
+   "grund": "Nicht nötig: die AGB sagt es, ein Ort statt zwei."
+  },
+  {
+   "id": "3-seite: Ankündigungszeile / Leiste",
+   "grund": "Ein öffentliches Angebot ohne öffentlichen Code lockt Gutscheinsucher; nur Fusszeile und Seiten."
+  },
+  {
+   "id": "F3: Willkommensseite mit Hinweis auf WELCOME10",
+   "grund": "Fremden Rabatt zu bewerben widerspricht der Linie «keine Rabatte» und lenkt von FREUND5 ab."
+  },
+  {
+   "id": "trust-3: Satz «Der Code hat nichts mit Bewertungen zu tun»",
+   "grund": "Wer es erwähnt, verknüpft die Themen; die Trennung ist eine Regel, kein Seitentext."
+  },
+  {
+   "id": "Mindestwert 55 als Standard",
+   "grund": "Schliesst 78 % der Körbe aus (nur 8 von 37 Bestellungen hatten einen Warenwert vor Rabatt ab CHF 55, GEMESSEN); bleibt Rückfall, falls Test Fall B durchfällt."
+  },
+  {
+   "id": "F6: menuUpdate für den Fusslink",
+   "grund": "menus(query:\"handle:footer\") liefert das Hauptmenü (21 Einträge, 239 verschachtelt, GEMESSEN); die Textzeile im Kontaktblock ist deterministisch und getestet."
+  },
+  {
+   "id": "Sterne-TrustBox im Gratisplan, Review Collector im Warenkorb, AggregateRating aus Trustpilot",
+   "grund": "Gibt es im Gratisplan nicht (Hilfe heute gelesen) / lenkt vor dem Kauf ab und führt auf ein leeres Profil / Google wertet selbstbezogene Bewertungen nicht (BEHAUPTUNG Spähtrupp)."
+  },
+  {
+   "id": "Persönliche Codes, Gratisversand-Code, Segment number_of_orders=0, UpPromote, Adress-Formular, Testbestellung",
+   "grund": "Gründe der Spähtrupps bleiben gültig: Reibung, Fixkosten ab USD 29.99, Segment wirkt im Warenkorb nicht, UWG Art. 3 Abs. 1 lit. o, Checkout verlangt Zahlung."
+  },
+  {
+   "id": "Seite «kundenbewertungen» wiederverwenden",
+   "grund": "Veraltet (alter Code, Geschenkbox, Lieferzeit); bleibt unveröffentlicht."
+  }
+ ],
+ "nachgerechnet": [
+  {
+   "zahl": "CHF 5 / CHF 35 = 14.3 % (Regel Codes höchstens 15 %)",
+   "ergebnis": "bestaetigt",
+   "beleg": "Rechnung 5/35 = 0.1429; bei Mindestwert 30 wären es 16.7 % (Verstoss), bei 55 sind es 9.1 %."
+  },
+  {
+   "zahl": "Kein Code FREUND*/EMPFEHL*/DANKE* aktiv",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN 02.12.: discountNodes(status:active) 57 Knoten; codeDiscountNodeByCode für FREUND5, FREUNDE5, DANKE5, WEITER5 = null. Einziger Namenstreffer: GIFT2026 (15 %, ohne Mindestwert und Limit, endet 31.12.2026)."
+  },
+  {
+   "zahl": "57 aktive Rabatte, davon 51 Standardcodes",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: 51 DiscountCodeBasic, 1 CodeFreeShipping, 3 AutomaticBasic (Mengenrabatt ab 2: 5 %; ab 3: 10 % mit 4 Nutzungen; ab 3: 5 %), 1 AutomaticFreeShipping ab 50 (0 Nutzungen), 1 AutomaticApp."
+  },
+  {
+   "zahl": "WELCOME10: 10 %, einmal je Kundin, 10 Einlösungen, nicht kombinierbar mit anderen Bestellrabatten",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN, mit Korrektur: 10 ist der Zählerstand (usageLimit leer); combinesWith productDiscounts true, also stapelt WELCOME10 mit dem Mengenrabatt; endet 31.12.2027. WELCOME15: 15 %, Limit 5000, 0 Einlösungen, ohne Mindestwert."
+  },
+  {
+   "zahl": "33 Käufer in 90 Tagen",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: 33 eindeutige Kunden-IDs (nicht storniert) bei 37 Bestellungen; ohne die 7 voll erstatteten sind es 30."
+  },
+  {
+   "zahl": "37 Bestellungen in 95 T, Median CHF 28.90, Ø CHF 40.08, Warenwert vor Rabatt ab 35: 17 (46 %)",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN, eigene Abfrage, deckt sich mit dem Spähtrupp; ab 50: 10, ab 55.56: 8; WELCOME10 in 8 Bestellungen (22 %)."
+  },
+  {
+   "zahl": "Gratisversand ab CHF 50 nach Rabatt",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: General profile, Zone Domestic: Tarif «Kostenloser Versand» TOTAL_PRICE >= 50.0 aktiv, zwei Duplikate ab 45.0 INAKTIV, Standard 7.00; «Standard Liechtenstein» 14.90 ohne Gratistarif; Automatik «Gratis-Versand ab CHF 50» (Kombi Bestell- und Produktrabatt ja) mit 0 Nutzungen."
+  },
+  {
+   "zahl": "#1036 (52.90 → 47.61 mit WELCOME10, Versand 0.00) belegt, dass ein Bestell-Code den Gratisversand nicht kippt",
+   "ergebnis": "widerlegt",
+   "beleg": "GEMESSEN: #1044 (19.11., General profile, kein Rabatt, Warenwert 47.80) bekam ebenfalls «Kostenloser Versand» 0.00; damals galt also eine Schwelle von höchstens 47.80 (die heute inaktiven 45.0-Tarife). #1036 (05.11.) sagt nichts über die heutige Schwelle 50. Community-Beiträge (BEHAUPTUNG): Shopify prüft preisbasierte Tarife nach Rabatten."
+  },
+  {
+   "zahl": "Beispielkorb CHF 52 (und CHF 54.90): was zahlt die Freundin mit FREUND5?",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Ohne cartCreate nicht messbar. Rechnung CHF 52: ohne Code 52.00 + 0.00 Versand = 52.00; mit Code 47.00 + 0.00 = 47.00 (minus 5.00), falls der Versand vor dem Code geprüft wird; sonst 47.00 + 7.00 = 54.00 (plus 2.00, TEURER). Gleiches Muster heute mit WELCOME10: 46.80 + 7.00 = 53.80. CHF 54.90: 49.90 + 7.00 = 56.90 statt 54.90. Betroffenes Band Warenwert 50.00 bis 54.99: 2 von 37 Bestellungen (#1036 CH, #1038 LI) = 5 %, GEMESSEN. Test Fall B entscheidet."
+  },
+  {
+   "zahl": "Rückfall Mindestwert 55 macht den Code nie teurer",
+   "ergebnis": "bestaetigt",
+   "beleg": "Rechnung: ab 55.00 bleibt der Warenwert nach CHF 5 Abzug bei 50.00 oder mehr (Schwelle >= 50.0); darunter greift der Code nicht. 5/55 = 9.1 %."
+  },
+  {
+   "zahl": "Review-Mail enthält keinen Code und keinen Rabatt",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: Klaviyo Tr6DXE, Vorlage V4KY2g gelesen: Betreff «Wie gefällt dir deine Bestellung?», BCC an die Trustpilot-Einladungsadresse, Smart Sending aus, Button «Jetzt bewerten» führt zur Judge.me-Produktbewertung; kein CHF-, Code- oder Rabatt-Wort."
+  },
+  {
+   "zahl": "Trustpilot-Profil: beansprucht Nov. 2026, 0 Bewertungen, TrustScore 0.0, Business-Unit 6b089d37e5a3fa106c061d8c",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: Firecrawl maxAge 0, HTTP 200; «Bewertung abgeben» verlinkt https://ch.trustpilot.com/evaluate/luxestyle.ch. Zusatz: Kontaktinformationen nennen «Vereinigte Staaten»; die Profilseite trägt noindex."
+  },
+  {
+   "zahl": "Gratisplan enthält nur den Review Collector; Micro Review Count ab Starter; Sterne-Layouts ab Plus",
+   "ergebnis": "bestaetigt",
+   "beleg": "Hilfeartikel TrustBox-widget-overview, heute gelesen (Herstellerangabe). Plus-Preis USD 319 pro Monat: BEHAUPTUNG des Spähtrupps (Preisseite)."
+  },
+  {
+   "zahl": "Trusted Shops START CHF 119 = 63 % der Monatsmarge; Break-even 6.3 Bestellungen",
+   "ergebnis": "bestaetigt",
+   "beleg": "Rechnung 119/190 = 0.626 und 119/19 = 6.26 mit Marge CHF 19 × 10 Käufe (Auftrag). Preise: BEHAUPTUNG Spähtrupp (Herstellerseite)."
+  },
+  {
+   "zahl": "Fusszeilen-Anker genau 1x; JSON nach beiden Ersetzungen gültig; Kommentarkopf erhalten",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN am Live-Stand: 21'718 → 21'872 (Patch 1) → 21'949 Zeichen (Patch 2); json.loads nach Patch 1 und Patch 2 ok, Kommentarkopf identisch."
+  },
+  {
+   "zahl": "Mutationen, Eingaben und Auswahlfelder passen zum Schema 2025-10",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN per Introspektion: discountCodeBasicCreate/-Update, discountCodeDeactivate, pageCreate/-Update (PageCreateInput kennt metafields), shopPolicyUpdate, themeFilesUpsert, tagsAdd mit Argumenten und Payload-Feldern; beide Code-Payloads Feld für Feld und Enum für Enum geprüft; die Lese-Abfrage discount_code:FREUND5 lief fehlerfrei (0 Treffer)."
+  },
+  {
+   "zahl": "Seiten-Skripte: Syntax und Verhalten",
+   "ergebnis": "bestaetigt",
+   "beleg": "GEMESSEN: node vm mit Stubs, 23 von 23 Prüfungen bestanden (Messform des Links, Eingaben, verworfene ref, Seite 2 nur bei 3 bis 6 Ziffern). Echtlauf im Browser ungemessen (Schritt 6d)."
+  },
+  {
+   "zahl": "Das Warenkorb-Attribut «Empfohlen von» erreicht die Bestellung",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Erst nach der Handy-Probe (Schritt 6d) oder der ersten echten Einlösung messbar; Rückfall landingPage-Regex und Mail."
+  },
+  {
+   "zahl": "seo.hidden=1 setzt noindex und nimmt die Seite aus der Sitemap",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "shopify.dev (heute gelesen) beschreibt es allgemein für Ressourcen; Wirkung auf Seiten erst nach dem Anlegen prüfbar (Schritt 6b). Das Theme setzt für Seiten selbst kein noindex (GEMESSEN)."
+  },
+  {
+   "zahl": "menus(query:\"handle:footer\") liefert das Fussmenü",
+   "ergebnis": "widerlegt",
+   "beleg": "GEMESSEN: die Abfrage gab main-menu zurück (21 Einträge, 239 verschachtelt); das Fussmenü hat 15 Einträge. Darum kein menuUpdate."
+  },
+  {
+   "zahl": "Erwartung unter 1 vermittelte Bestellung pro Monat",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Schätzung: 11 Käufer/Monat (33/3, GEMESSEN) × 20 % × 1.5 × 10 % ≈ 0.3; die Anteile sind BEHAUPTUNG."
+  }
+ ],
+ "betreiber_noetig": [
+  {
+   "titel": "Bestellbestätigung: Einladungs-Block einfügen (optional, 2 Minuten)",
+   "empfehlung": "Ja, aber erst nach Schritt 6. Shopify-Admin, Einstellungen, Benachrichtigungen, Kunden, Bestellbestätigung, Code bearbeiten: den Block aus freunde.mail_text E vor </body> einfügen, speichern, Testmail an sich selbst senden; der Link muss auf /pages/freunde-einladen?ref=<Nummer> zeigen.",
+   "begruendung": "Einziger Weg, der jede Käuferin erreicht (33 in 90 Tagen, GEMESSEN); Benachrichtigungsvorlagen sind per API nicht beschreibbar. Nicht in die Klaviyo-Review-Mail (Trustpilot-BCC)."
+  },
+  {
+   "titel": "Trustpilot-Profil: Land auf «Schweiz» stellen",
+   "empfehlung": "Ja (1 Minute, Business-Login).",
+   "begruendung": "Die öffentliche Profilseite nennt unter «Kontaktinformationen» «Vereinigte Staaten» (GEMESSEN heute); wer dem neuen Fusszeilen-Link folgt, sieht das."
+  },
+  {
+   "titel": "Trustpilot Plus oder Trusted Shops buchen",
+   "empfehlung": "Nein, vor 30 Bestellungen in 28 Tagen und 10 echten Bewertungen.",
+   "begruendung": "Plus ab USD 319 pro Monat und Trusted Shops ab CHF 119 pro Monat (je 12 Monate, BEHAUPTUNG Herstellerseiten) kosten 63 % oder mehr der Monatsmarge von CHF 190; die Wirkung auf den Umsatz ist nicht belegt."
+  }
+ ],
+ "fragen_an_betreiber": [
+  "Mit «trusted»: Trustpilot (läuft, der Link kommt jetzt in die Fusszeile) oder Trusted Shops (CHF 119 pro Monat, 12 Monate Vertrag, Siegel und Käuferschutz)? Ohne Antwort bleibt es bei Trustpilot und es wird nichts gekauft.",
+  "CHF 5 für beide (Standard-Annahme: die Freundin spart CHF 5 ab CHF 35, die Weitergebende bekommt nach der Lieferung CHF 5) oder nur für die Weitergebende? Ohne Antwort gilt «beide»; «nur sie» heisst FREUND5 deaktivieren, ein Befehl."
+ ],
+ "zusammenfassung": "Baureihenfolge: 0 Sicherungen, 1 Trustpilot-Fusslink (unabhängig, sofort), 2 FREUND5 anlegen (aktiv, unverlinkt), 3 Warenkorb-Test mit Fall «Korb CHF 54.90» (entscheidet Mindestwert 35 oder 55), 4 zwei Seiten unveröffentlicht und noindex, 5 AGB und Datenschutz, 6 veröffentlichen und End-zu-End prüfen, 7 Fusslink «Freunde einladen», 8 Betreiber-Klicks, 9 Zählzeile, Regel, Nachmessung. Korrekturen an den Spähtrupps: (a) #1036 beweist NICHT, dass ein Bestell-Code den Gratisversand schont: #1044 bekam am 19.11. bei CHF 47.80 ohne Rabatt ebenfalls Gratisversand, damals galt eine Schwelle von höchstens 47.80; (b) menus(query:\"handle:footer\") liefert das Hauptmenü zurück (21 Einträge, 239 verschachtelt), darum kein menuUpdate; (c) Dankes-Code statt Geschenkkarte (AGB: «Geschenkkarten verfallen nicht»); (d) der Code steht nie im statischen Seitentext, beide Seiten bekommen seo.hidden=1; (e) das Trustpilot-Profil nennt als Land «Vereinigte Staaten» (Betreiber-Klick); (f) die Review-Mail ist frei von Rabatten (gelesen). Ehrlich: erwartet unter 1 vermittelte Bestellung pro Monat (BEHAUPTUNG), Bau etwa 2 Stunden, Kosten nur bei Verkauf."
+}
