@@ -2015,6 +2015,9 @@ fi
 # 02.12.2026: timeout 600/900 → 1800/1800 und Exit-Code gemeldet. GEMESSEN: unter Eimer-Konkurrenz (Preislauf/Importer) brauchte das
 # Verzeichnis >600 s und wurde von `timeout` still beendet (Log: «Kategorien · Doppelgänger» und danach NICHTS, am Ende trotzdem FERTIG);
 # die Seite stand seit 21.11. auf 412 statt 1'5xx Links, die Waisen-Ampel zählte 551. Das Waisen-Skript lief 823 von 900 s.
+# 02.12.2026 (Task «Vormittags-Drosselung»): GEMESSEN 08:00 UTC — Eimer 150–210 von 2'000 bei 17 gleichzeitigen Shopify-Prozessen (Preislauf Boden 250, 12 Tages-Wächter ohne Etikette);
+# der Verzeichnis-Lauf (nur ~1'600 Punkte insgesamt, 20 je Anfrage) wartete mit Boden 600 nach JEDER Antwort bis zu 20 s (78 Anfragen ≈ 26 min). Als leichter, begrenzter Leser darf er mit
+# EIMER_BODEN=100 / EIMER_ZIEL=300 laufen (wartet nur noch, wenn der Eimer fast leer ist). Der Waisen-Schritt nutzt die Etikette nicht (14 min = eigene Arbeit).
 KVL=/tmp/kategorien_verzeichnis.log
 if [ -f "$REPO/automation/kategorien_verzeichnis.py" ] && [ "$(date -u +%H)" -ge 5 ]; then
   if [ ! -f /tmp/kategorien_verzeichnis_$(date -u +%F).stamp ] || absturz_nachholen "$KVL" || still_gestorben "$KVL"; then
@@ -2026,7 +2029,7 @@ if [ -f "$REPO/automation/kategorien_verzeichnis.py" ] && [ "$(date -u +%H)" -ge
     touch /tmp/kategorien_verzeichnis_$(date -u +%F).stamp
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_kategorien_verzeichnis.lock; flock -n 9 || exit 0; exec >> \"$KVL\" 2>&1; \
         echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; \
-        AUFSEHER=1 timeout 1800 python3 automation/kategorien_verzeichnis.py; KVRC=\$?; \
+        AUFSEHER=1 EIMER_BODEN=100 EIMER_ZIEL=300 timeout 1800 python3 automation/kategorien_verzeichnis.py; KVRC=\$?; \
         [ \$KVRC -eq 0 ] || echo \"VERZEICHNIS: ⚠️ Abbruch rc=\$KVRC (124 = Zeitlimit 1800 s) — Seite NICHT aktualisiert\"; \
         timeout 1800 python3 automation/interne_links.py --waisen; IWRC=\$?; \
         case \$IWRC in 0|2) : ;; *) echo \"WAISEN-KOLLEKTIONEN: unklar (Abbruch rc=\$IWRC, 124 = Zeitlimit 1800 s)\" ;; esac; \
