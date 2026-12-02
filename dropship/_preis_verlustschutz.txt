@@ -384732,3 +384732,5 @@
 67866112524679	heben	25.90	27.90	21.58	2026-12-02	geknotetes-pluschkissen-ac6a7d
 67880045511047	heben	23.90	25.90	19.97	2026-12-02	keramikdose-mit-deckel-e72e8b
 67880045478279	sperren	26.90	55.90	44.88	2026-12-02	keramikdose-mit-deckel-e72e8b
+67879760986503	heben	26.90	27.90	21.84	2026-12-02	baby-hand-und-fussabdruck-fotorahmen-682112
+67879761019271	heben	26.90	27.90	21.84	2026-12-02	baby-hand-und-fussabdruck-fotorahmen-682112

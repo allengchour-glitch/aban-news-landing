@@ -1,15 +1,15 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T01:47Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T03:02Z
 
-Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 0 · Fehler: 0
+Aktive gescannt: 6 · ohne Kategorie: 6 · heute gesetzt: 6 (SCHARF, CAP 1500) · danach offen: 0 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Beispiele (heute gesetzt)
 
-- babybody-mit-langen-armeln-dickes-baumwollmate-481216 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- dreischichtiger-baby-strampler-940800 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- western-style-kleinkind-sommer-set-ohne-armel-900608 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-set-mit-blumen-schlapparmel-490560 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-boy-gentleman-strampler-kurzarm-889152 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-jumpsuit-mit-kapuze-100-baumwolle-467776 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- babybody-aprikose-59-90-cm-baumwolle-360832 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- weihnachtskindermode-striped-kinderanzug-65c6c4 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing
+- baby-jungen-western-style-herbst-winter-sweats-917760 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- babysweater-set-mit-ausgestelltem-rock-533312 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
