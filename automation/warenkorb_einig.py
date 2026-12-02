@@ -106,6 +106,23 @@ KANARIEN = [  # (Name, Warenwert vor Rabatt, nach Rabatt, erwartet «noch») —
 ]
 
 
+# LX-MR-0312 (02.12.2026): seit 27.10.2026 06:36 UTC gibt es Mengenrabatt NUR noch auf Ware mit Tag mengenrabatt-a (ab 2 Stück 5 %, ab 3 Stück 10 %)
+# und mengenrabatt-b (ab 3 Stück 5 %); der alte Rabatt «2+ Artikel -10 %» ist abgelaufen (Admin-API discountNodes, EXPIRED). Ohne solche Ware zählt der
+# Warenwert 1:1: «noch X» = Tarif − Betrag nach Rabatt (Schublade 02.12.: 1× 41.90 zeigte «noch 13.66» statt 8.10, der Balken stand bei 84 %).
+def noch_ohne_mr(sub, tot):
+    """Rappen, die an Ware noch fehlen, in einem Korb OHNE mengenrabatt-a/-b-Ware (0 = gratis)."""
+    return 0 if tot >= TARIF else max(0, TARIF - tot)
+
+
+KANARIEN_OHNE_MR = [  # (Name, Warenwert vor Rabatt, nach Rabatt, erwartet «noch»)
+    ("1× Mini-Projektor 41.90 (live war «noch 13.66»)", 4190, 4190, 810),
+    ("1× 39.90", 3990, 3990, 1010),
+    ("1× 49.90", 4990, 4990, 10),
+    ("Code zusätzlich: 52.00 → 47.00", 5200, 4700, 300),
+    ("1× 50.00 (Tarif gratis)", 5000, 5000, 0),
+]
+
+
 def kanarien(still=False):
     f = 0
     for name, sub, tot, soll in KANARIEN:
@@ -116,8 +133,15 @@ def kanarien(still=False):
         f += not ok
         if not ok or not still:
             print(f"  {'✓' if ok else '✗'} {name}: noch {ist/100:.2f} (soll {soll/100:.2f}) · nach Dazulegen {nach/100:.2f}")
+    for name, sub, tot, soll in KANARIEN_OHNE_MR:   # LX-MR-0312: Körbe ohne Mengenrabatt-Ware, 1:1
+        ist = noch_ohne_mr(sub, tot)
+        ok = ist == soll and tot + ist >= TARIF
+        f += not ok
+        if not ok or not still:
+            print(f"  {'✓' if ok else '✗'} [ohne Mengenrabatt] {name}: noch {ist/100:.2f} (soll {soll/100:.2f}) · nach Dazulegen {(tot + ist)/100:.2f}")
     if not still:
-        print(f"WARENKORB-KANARIEN {len(KANARIEN) - f}/{len(KANARIEN)}")
+        gesamt = len(KANARIEN) + len(KANARIEN_OHNE_MR)
+        print(f"WARENKORB-KANARIEN {gesamt - f}/{gesamt}")
     return f == 0
 
 
@@ -137,7 +161,8 @@ JS_NEU = JS_ANFANG + """    // LUX-WARENKORB-EINIG (09.10.2026, automation/waren
     var chlDom=document.querySelector('.lux-gratisversand[data-lux-alle-chlager="1"]');
     var sub=cart.items_subtotal_price, tot=(cart.total_price!=null?cart.total_price:sub),
         chl=(cart.alle_chlager===true)||(cart.alle_chlager===undefined&&!!chlDom);
-    var gratis=chl||tot>=@TARIF@, rest=gratis?0:Math.max(@VERSPRECHEN@-sub, Math.floor(((@TARIF@-tot)*10+8)/9));
+    var keinMr=(cart.kein_mr===true)||(cart.kein_mr===undefined&&!!document.querySelector('.lux-gratisversand[data-lux-kein-mr="1"]')); /* LX-MR-0312: seit 27.10.2026 gibt es Mengenrabatt nur noch auf Ware mit Tag mengenrabatt-a/-b; ohne solche Ware zaehlt der Warenwert 1:1 */
+    var gratis=chl||tot>=@TARIF@, rest=gratis?0:(keinMr?Math.max(0,@TARIF@-tot):Math.max(@VERSPRECHEN@-sub, Math.floor(((@TARIF@-tot)*10+8)/9)));
     var end=((tot+(gratis?0:VERSAND))/100).toFixed(2);
     if(chl){el.innerHTML='🎉 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager · Du zahlst <strong>CHF '+end+'</strong>';}
     else if(gratis){el.innerHTML='🎉 <strong>Gratis-Versand gesichert</strong> · Du zahlst <strong>CHF '+end+'</strong>';}
@@ -172,6 +197,8 @@ def js_soll_befunde(js):
         b.append(f"Gratis-Schwelle ≠ {TARIF} nach Rabatt")
     if f"Math.max({VERSPRECHEN}-sub," not in js:
         b.append(f"«noch X» nicht mit {VERSPRECHEN} vor Rabatt")
+    if "cart.kein_mr" not in js or 'data-lux-kein-mr="1"' not in js or f"keinMr?Math.max(0,{TARIF}-tot)" not in js:
+        b.append("Zweig ohne Mengenrabatt (LX-MR-0312: «noch X» = Tarif − Betrag) fehlt")
     if f"bis zum Gratis-Versand ({TEXT_SCHWELLE})'" not in js or "nach Rabatt" not in TEXT_SCHWELLE:
         b.append(f"Text nicht «({TEXT_SCHWELLE})»")
     if f"Math.round(sub/{BREITE}*100)" not in js:
@@ -372,7 +399,7 @@ def pruefen():
     if befunde:
         print("⚠️ WARENKORB-EINIG: " + " · ".join(befunde)); return 1
     print(f"WARENKORB-EINIG ✓: 3 Stellen ein Rechenweg (Theme {theme.rsplit('/', 1)[1]}; Balken = Soll «{TEXT_SCHWELLE}», "
-          f"noch X ab {VERSPRECHEN / 100:.2f}, Breite /{BREITE}) · Tarif {std:.2f}/gratis ab {gratis:.0f} · Kanarien {len(KANARIEN)}/{len(KANARIEN)}" + live)
+          f"noch X ab {VERSPRECHEN / 100:.2f}, Breite /{BREITE}) · Tarif {std:.2f}/gratis ab {gratis:.0f} · Kanarien {len(KANARIEN) + len(KANARIEN_OHNE_MR)}/{len(KANARIEN) + len(KANARIEN_OHNE_MR)}" + live)
     return 0
 
 
@@ -419,7 +446,8 @@ def selbsttest():
     pruefe("Warenwert)" not in JS_NEU, "JS_NEU trägt den alten Text «(ab CHF 50 Warenwert)»")
     for name, mutant in (("Text «Warenwert»", JS_NEU.replace("(ab CHF 50 nach Rabatt)", "(ab CHF 50 Warenwert)")),
                          ("Schwelle 4500", JS_NEU.replace("tot>=5000,", "tot>=4500,")),
-                         ("Breite 5556", JS_NEU.replace("sub/5000*100", "sub/5556*100"))):
+                         ("Breite 5556", JS_NEU.replace("sub/5000*100", "sub/5556*100")),
+                         ("ohne Mengenrabatt-Zweig", JS_NEU.replace("keinMr?Math.max(0,5000-tot):", ""))):
         pruefe(bool(js_soll_befunde(mutant)), f"Mutant «{name}» nicht erkannt")
     # Reparaturpfad (rein): Theme-Update ohne Marken → nur Soll; cart.json nie; Rest der Dateien bleibt
     alt_balken = JS_ANFANG + "    var gratis=tot>=4500; el.innerHTML='(ab CHF 50 Warenwert)'+Math.round(sub/5556*100);\n" + JS_ENDE

@@ -73,9 +73,10 @@ _VORLAGE = """    {%- comment -%} LUX-GRATISVERSAND-HINWEIS (06.10.2026, automat
         rechnet die Kasse in der Schweiz 0.00 → «Gratis-Versand in der Schweiz · Ware ab Schweizer Lager». Notschalter = das
         Produkt-Zeichen (ch_lager_profil.py setzt es nach dem Zuordnen, entfernt es vor dem Lösen). LI: kein Versprechen. {%- endcomment -%}
     {%- unless cart == empty -%}
+      {%- assign lux_kein_mr = true -%}{%- for lux_mi in cart.items -%}{%- if lux_mi.product.tags contains 'mengenrabatt-a' or lux_mi.product.tags contains 'mengenrabatt-b' -%}{%- assign lux_kein_mr = false -%}{%- break -%}{%- endif -%}{%- endfor -%}
       {%- assign lux_alle_chlager = true -%}
       {%- for lux_ci in cart.items -%}{%- unless lux_ci.product.tags contains 'profil-ch-lager' -%}{%- assign lux_alle_chlager = false -%}{%- break -%}{%- endunless -%}{%- endfor -%}
-      <div class="cart-totals__item lux-gratisversand cart-primary-typography" role="status"{% if lux_alle_chlager %} data-lux-alle-chlager="1"{% endif %} style="font-size:0.92em;justify-content:center;text-align:center;">
+      <div class="cart-totals__item lux-gratisversand cart-primary-typography" role="status"{% if lux_alle_chlager %} data-lux-alle-chlager="1"{% endif %}{% if lux_kein_mr %} data-lux-kein-mr="1"{% endif %} style="font-size:0.92em;justify-content:center;text-align:center;">
         {%- if lux_alle_chlager -%}
           <span>🚚 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager</span>
         {%- elsif cart.total_price >= @TARIF@ -%}
@@ -83,9 +84,10 @@ _VORLAGE = """    {%- comment -%} LUX-GRATISVERSAND-HINWEIS (06.10.2026, automat
         {%- else -%}
           {%- comment -%} LUX-WARENKORB-EINIG (09.10.2026, Zahlen seit 22.10.2026): @VERSPRECHEN_CHF@ − Warenwert VOR Rabatt (jeder Zusatzartikel = −10 %),
               mindestens ⌈(@TARIF_CHF@ − Betrag nach Rabatt) · 10/9⌉ — derselbe Rechenweg wie der Versandbalken. {%- endcomment -%}
+          {%- if lux_kein_mr -%}{%- assign lux_gv_rest = @TARIF@ | minus: cart.total_price -%}{%- else -%}
           {%- assign lux_gv_rest = @VERSPRECHEN@ | minus: cart.items_subtotal_price -%}
           {%- assign lux_gv_rest2 = @TARIF@ | minus: cart.total_price | times: 10 | plus: 8 | divided_by: 9 -%}
-          {%- if lux_gv_rest2 > lux_gv_rest -%}{%- assign lux_gv_rest = lux_gv_rest2 -%}{%- endif -%}
+          {%- if lux_gv_rest2 > lux_gv_rest -%}{%- assign lux_gv_rest = lux_gv_rest2 -%}{%- endif -%}{%- endif -%}
           <span>🚚 Versand in der Schweiz CHF @VERSAND_CHF@ · noch <strong>{{ lux_gv_rest | money }}</strong> bis zum Gratisversand (@TEXT@)</span>
         {%- endif -%}
       </div>
@@ -130,6 +132,9 @@ def soll_befunde(block):
         b.append(f"«noch X» rechnet nicht mit {VERSPRECHEN_RP} vor Rabatt")
     if f"lux_gv_rest2 = {TARIF_RP} | minus: cart.total_price" not in block:
         b.append(f"Zweitterm nicht ⌈({TARIF_RP} − Betrag) · 10/9⌉")
+    if ("lux_kein_mr" not in block or 'data-lux-kein-mr="1"' not in block or "contains 'mengenrabatt-a'" not in block or "contains 'mengenrabatt-b'" not in block
+            or f"{{%- if lux_kein_mr -%}}{{%- assign lux_gv_rest = {TARIF_RP} | minus: cart.total_price -%}}{{%- else -%}}" not in block):
+        b.append("Zweig ohne Mengenrabatt (LX-MR-0312: «noch X» = Tarif − Betrag, wenn keine Ware mit Tag mengenrabatt-a/-b im Korb) fehlt")
     if f"bis zum Gratisversand ({TEXT_SCHWELLE})</span>" not in block or "nach Rabatt" not in TEXT_SCHWELLE:
         b.append(f"Text nicht «({TEXT_SCHWELLE})» mit «nach Rabatt»")
     if not block.endswith(BLOCK_ENDE) or block_finden(block) != (0, len(block)):
@@ -383,7 +388,8 @@ def selbsttest():
     # 3) Mutanten: alte Fassungen müssen auffallen
     for name, mutant in (("Schwelle 4500", BLOCK.replace("cart.total_price >= 5000", "cart.total_price >= 4500")),
                          ("ohne «nach Rabatt»", BLOCK.replace("(ab CHF 50 nach Rabatt)", "(ab CHF 50)")),
-                         ("noch X mit 5000", BLOCK.replace("lux_gv_rest = 5556", "lux_gv_rest = 5000"))):
+                         ("noch X mit 5000", BLOCK.replace("lux_gv_rest = 5556", "lux_gv_rest = 5000")),
+                         ("ohne Mengenrabatt-Zweig", BLOCK.replace("{%- if lux_kein_mr -%}", "{%- if false -%}"))):
         pruefe(bool(soll_befunde(mutant)), f"Mutant «{name}» nicht erkannt")
     # 4) Einfügen (rein)
     probe = "<x>\n" + ANKER + "</x>\n"
