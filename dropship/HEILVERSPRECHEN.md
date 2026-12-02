@@ -1,15 +1,11 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-02T01:34:54Z
+# Heilversprechen in Produkttexten — Stand 2026-12-02T21:42:42Z
 
-Geprüft: 20943 (Filter: `status:active updated_at:>2026-12-01T05:33:24Z`) · entschärft: 1 · offen: 8 · Schreibfehler: 0
+Geprüft: 22976 (Filter: `status:active updated_at:>2026-12-02T01:34:54Z`) · entschärft: 0 · offen: 6 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
-- **Elektrischer Kopfhaut-Massagekamm mit Rotlicht** (`elektrischer-kopfhaut-massagekamm-mit-rotlicht-601400`)
-  - …cht ist eine Zusatzfunktion. Versprechen zu Haarpflege oder Haarwachstum machen wir bewusst nicht. Wenn du zum ersten Mal ein Gerät…
 - **Silikon-Kochschaufel mit Holzgriff** (`silikon-kochschaufel-mit-holzgriff-9e2ada`)
   - …ren und Farbgebungen aufweisen kann. Es können auch leichte Narben vorhanden sein, die zur natürlichen Beschaffenheit des Holz…
-- **Notizbuch für Gewichtsverfolgung** (`notizbuch-fur-gewichtsverfolgung-639400`)
-  - …Für das tägliche Festhalten von Fortschritten beim Abnehmen. Das Notizbuch hat einen Kupferplatten‑Buchdeckel und enthä…
 - **Antihaft-Vierloch-Omelettpfanne** (`antihaft-vierloch-omelettpfanne-622500`)
   - …von 19 cm und ist mit einer Antihaftbeschichtung aus Weizen-Heilsteinen versehen. Sie ist in den Farben Blaugrau, Milchweiss und Sc…
 - **Erhöhte Keramikschüssel mit Katzenohr-Design** (`erhohte-keramikschussel-mit-katzenohr-design-600000`)
