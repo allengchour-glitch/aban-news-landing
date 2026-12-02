@@ -392664,3 +392664,12 @@
 67866270237063	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
 67866270269831	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
 67866270302599	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
+67866232258951	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232291719	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232324487	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232357255	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232390023	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232422791	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232455559	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232488327	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
+67866232521095	heben	20.90	26.90	20.85	2026-12-02	wander-und-bergsteiger-rucksack-15l-002816
