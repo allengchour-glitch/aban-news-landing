@@ -1,8 +1,8 @@
 # Such-Boosts — Messung der Enter-Suche
 
-Stand: 2026-12-02 02:58 UTC
+Stand: 2026-12-02 03:16 UTC
 
-**SUCHSEITE: 10 Familien · 77 Produkte · 2 Begriffe unter 6/8 (kerze, kerzen)**
+**SUCHSEITE: 10 Familien · 76 Produkte · 0 Begriffe unter 6/8**
 
 Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts.json`. Soll-Ware = die geboosteten Produkte der Familie. Unter 6/8: Index noch nicht nachgezogen, Boost greift für diesen Wortlaut nicht, oder die Suchseite liefert Fremdes vor dem Boost.
 
@@ -10,8 +10,8 @@ Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts
 |---|---|---|---|
 | kostueme | kostüm | 8/8 | kostum-arabischer-scheich-fgss8904, kostum-sonic-movie-fur-kinder-fgsspc2484b, kostum-romischer-soldat-fgssor7969 |
 | kostueme | kostüme | 8/8 | kostum-arabischer-scheich-fgss8904, kostume-katze-fgsspc1858, kostum-romischer-soldat-fgssor7969 |
-| geschenk-frau | geschenk für frau | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, quadratische-damenuhr-mit-strasssteinen-333440 |
-| geschenk-frau | geschenk für sie | 8/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, kuscheldecke-hasenfell-imitat-tie-dye-697984 |
+| geschenk-frau | geschenk für frau | 7/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, quadratische-damenuhr-mit-strasssteinen-333440 |
+| geschenk-frau | geschenk für sie | 7/8 | quarzuhr-fur-damen-mit-farbverlauf-a9cdbd, kubanische-gliederkette-mit-strass-45-cm-629400, kuscheldecke-hasenfell-imitat-tie-dye-697984 |
 | geschenk-mann | geschenk für mann | 7/8 | herren-quarz-armbanduhr-mit-kalender-058624, elegante-manschettenknopfe-fur-herren-179968, nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 |
 | geschenk-mann | geschenk für ihn | 7/8 | herren-quarz-armbanduhr-mit-kalender-058624, elegante-manschettenknopfe-fur-herren-179968, nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 |
 | wichteln | wichteln | 8/8 | led-tintenfisch-nachtlicht-1d969a, beruhigendes-kuscheltier-608200, schokoladen-ohrring-haarstecker-609700 |
@@ -24,7 +24,7 @@ Werkzeug `automation/such_boost.py --messen`, Regel `automation/data/such_boosts
 | tshirt-herren | t-shirt männer | 8/8 | herren-freizeit-shirt-mit-digital-streifenmust-635400, sommerliches-herren-shortshirt-mit-blumenmuste-612300, atmungsaktives-sportshirt-fur-herren-617600 |
 | handwaermer | handwärmer | 8/8 | niedliches-plusch-lendenkissen-mit-handwarmer-12e549, usb-handwarmer-powerbank-5b76d0, elektrischer-handwarmer-powerbank-2d860b |
 | handwaermer | handwaermer | 8/8 | niedliches-plusch-lendenkissen-mit-handwarmer-12e549, usb-handwarmer-powerbank-5b76d0, winter-handwarmer-kissen-mit-cartoon-motiv-c420ff |
-| kerze | kerze | 5/6 | led-teelichter-flackernd-batteriebetrieben-594688, led-kerzen-weihnachtsdeko-618300, aromatherapie-lampe-mit-duftkerze-und-rauchers-170176 |
-| kerze | kerzen | 5/6 | led-kerzen-weihnachtsdeko-618300, led-teelichter-flackernd-batteriebetrieben-594688, aromatherapie-lampe-mit-duftkerze-und-rauchers-170176 |
+| kerze | kerze | 5/5 | led-teelichter-flackernd-batteriebetrieben-594688, led-kerzen-weihnachtsdeko-618300, aromatherapie-lampe-mit-duftkerze-und-rauchers-170176 |
+| kerze | kerzen | 5/5 | led-kerzen-weihnachtsdeko-618300, led-teelichter-flackernd-batteriebetrieben-594688, aromatherapie-lampe-mit-duftkerze-und-rauchers-170176 |
 | pool | pool | 7/7 | aufblasbare-wasserliege-fur-pool-und-see-629800, rechteckiger-pool-fur-outdoor-wildnis-608700, drahtloses-pool-und-spa-thermometer-330624 |
 | pool | pools | 7/7 | aufblasbare-wasserliege-fur-pool-und-see-629800, rechteckiger-pool-fur-outdoor-wildnis-608700, reinigungs-und-entwasserungsgerat-fur-pools-932992 |

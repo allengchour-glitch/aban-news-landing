@@ -463,16 +463,6 @@
   ],
   "handle": "elegante-manschettenknopfe-fur-herren-179968"
  },
- "gid://shopify/Product/15502192443777": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "quadratische-damenuhr-mit-strasssteinen-333440"
- },
  "gid://shopify/Product/15503258812801": {
   "begriffe": [
    "handwärmer",
@@ -503,6 +493,16 @@
    "pool zubehör"
   ],
   "handle": "reinigungs-und-entwasserungsgerat-fur-pools-932992"
+ },
+ "gid://shopify/Product/15506141053313": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "clutch-mit-blumenmuster-665088"
  },
  "gid://shopify/Product/15506302304641": {
   "begriffe": [
@@ -593,6 +593,16 @@
    "taschenwärmer"
   ],
   "handle": "niedliches-plusch-lendenkissen-mit-handwarmer-12e549"
+ },
+ "gid://shopify/Product/15523222651265": {
+  "begriffe": [
+   "geschenk für mann",
+   "geschenk für ihn",
+   "geschenke für männer",
+   "geschenk für freund",
+   "geschenk für papa"
+  ],
+  "handle": "flip-x10-headset-smartwatch-2-in-1-769472"
  },
  "gid://shopify/Product/15524159357313": {
   "begriffe": [
@@ -712,15 +722,6 @@
   ],
   "handle": "grosser-rindsleder-rucksack-fur-herren-909760"
  },
- "gid://shopify/Product/16733173973383": {
-  "begriffe": [
-   "kerze",
-   "kerzen",
-   "duftkerze",
-   "duftkerzen"
-  ],
-  "handle": "aromatherapie-lampe-mit-duftkerzenmelter-610700"
- },
  "gid://shopify/Product/16737959641479": {
   "begriffe": [
    "staubsauger",
@@ -759,15 +760,5 @@
    "kleines geschenk"
   ],
   "handle": "notizbuch-planner-mit-fruchtprint-5ff9d1"
- },
- "gid://shopify/Product/16750780449159": {
-  "begriffe": [
-   "geschenk für mann",
-   "geschenk für ihn",
-   "geschenke für männer",
-   "geschenk für freund",
-   "geschenk für papa"
-  ],
-  "handle": "multifunktionale-messenger-geldborse-mit-versc-0990ac"
  }
 }
