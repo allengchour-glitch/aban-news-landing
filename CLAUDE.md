@@ -72,8 +72,7 @@ auch in startseite ganz gross irgendwo paar coolen produkten, aber wen hype vorb
 die Themenliste in `automation/hype_kuratieren.py` (`THEMEN` + `QUELLE` mit Datum) aktualisieren und
 das Skript laufen lassen. Aufbau:
 - Kollektion **`hype-jetzt` «🔥 Gerade im Trend»** (Smart-Regel Tag `hype-jetzt`, in 6 Kanälen publiziert).
-- Startseite Sektion `pl_trends` — **seit 10.10. Platz 2** (direkt unter «Damenmode – unsere Favoriten» `mode_row`/`damenmode-favoriten`, Sidekick-Empfehlung «eine Hauptkategorie hervorheben», `dropship/KAUFWEG-HANDY-2026-10-10.md`); vorher Position 1 direkt unter dem Hero. **Seit 14.09. (Betreiber «mach 8 produkte»):**
-  8 Karten im Karussell wie alle Reihen — `homepage_katalog_rotation.py` hält das täglich (`mobile_columns` ist ein String!).
+- Startseite (**Stand 02.12.: Live-Theme «Startseite 21.11.2026», Section `luxe-edit-home`; `pl_trends`/`mode_row` gibt es nicht mehr**): Reihe «Trends entdecken» = 9 Hero-Pins `home_hero_products` (Betreiber 29.11., `dropship/hero-produkte-2911/LIESMICH.md`) + 12 wechselnde Karten aus dem Pool `startseite-pool-trends` (Bauer `automation/startseite_pools.mjs` auf main; Quelle u. a. Tag `hype-jetzt`); «Alle Trends ansehen» → Kollektion `hype-jetzt` (67 Produkte, `NUR_RAEUMEN=1` ordnet «jüngste zuerst»).
 - **Selbstabräumend:** jedes Produkt trägt `hype-seit-JJJJ-MM-TT`; nach `HYPE_TAGE` (21) nimmt der
   nächste Lauf `hype-jetzt` wieder weg. Ware bleibt im Shop. `fixer_keepalive.sh` startet den Lauf
   einmal täglich — das hält die Reihe frisch, aber **aktuell** hält sie nur die Recherche.
