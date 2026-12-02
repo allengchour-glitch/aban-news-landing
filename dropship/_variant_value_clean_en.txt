@@ -23840,3 +23840,74 @@ gid://shopify/Product/16751417098631	Farbe	gid://shopify/ProductOptionValue/6002
 gid://shopify/Product/16751462875527	Farbe	gid://shopify/ProductOptionValue/60022114779527	Picture Color-100	Wie abgebildet-100	2026-12-01T13:52Z
 gid://shopify/Product/16751492366727	Farbe	gid://shopify/ProductOptionValue/60022442426759	Khaki green	Khaki-Grün	2026-12-01T13:52Z
 gid://shopify/Product/16751492858247	Farbe	gid://shopify/ProductOptionValue/60022449209735	Photo Color	Wie abgebildet	2026-12-01T13:53Z
+gid://shopify/Product/16750766227847	Farbe	gid://shopify/ProductOptionValue/60032164659591	Yellow	Gelb	2026-12-02T13:04Z
+gid://shopify/Product/16750909981063	Farbe	gid://shopify/ProductOptionValue/60032165380487	Black	Schwarz	2026-12-02T13:04Z
+gid://shopify/Product/16751499116935	Farbe	gid://shopify/ProductOptionValue/60022528901511	Short sleeve	Kurzarm	2026-12-02T13:04Z
+gid://shopify/Product/16751499116935	Farbe	gid://shopify/ProductOptionValue/60022528934279	Long sleeves	Langarm	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022590931335	Grey-24m	Grau-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022590964103	Orange-18m	Orange-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022590996871	Rose Red-9m	Rosarot-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591029639	Orange-3m	Orange-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591062407	Rose Red-6m	Rosarot-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591095175	Yellow-24m	Gelb-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591127943	Grey-12m	Grau-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591160711	Orange-24m	Orange-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591193479	Navy Blue-24m	Marineblau-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591226247	Navy Blue-6m	Marineblau-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591259015	Navy Blue-9m	Marineblau-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591291783	Black-3m	Schwarz-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591324551	Yellow-3m	Gelb-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591357319	Black-18m	Schwarz-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591390087	Grey-18m	Grau-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591422855	Orange-12m	Orange-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591455623	Pink-12m	Pink-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591488391	Rose Red-3m	Rosarot-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591521159	Brown-12m	Braun-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591553927	Grey-9m	Grau-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591586695	Brown-6m	Braun-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591619463	White-9m	Weiss-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591652231	White-18m	Weiss-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591684999	Orange-6m	Orange-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591717767	Navy Blue-18m	Marineblau-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591750535	Blue-12m	Blau-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591783303	Brown-18m	Braun-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591816071	Blue-18m	Blau-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591848839	Yellow-9m	Gelb-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591881607	Pink-3m	Pink-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591914375	Grey-6m	Grau-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591947143	Red-12m	Rot-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022591979911	Yellow-18m	Gelb-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592012679	Red-9m	Rot-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592045447	Yellow-12m	Gelb-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592078215	Rose Red-24m	Rosarot-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592110983	Red-18m	Rot-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592143751	Brown-3m	Braun-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592176519	Black-12m	Schwarz-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592209287	Brown-9m	Braun-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592242055	Blue-3m	Blau-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592274823	Black-6m	Schwarz-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592307591	Pink-9m	Pink-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592340359	Pink-18m	Pink-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592373127	White-3m	Weiss-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592405895	Black-24m	Schwarz-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592438663	Orange-9m	Orange-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592471431	Blue-9m	Blau-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592504199	Navy Blue-3m	Marineblau-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592536967	Black-9m	Schwarz-9 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592569735	Blue-24m	Blau-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592602503	White-6m	Weiss-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592635271	Red-6m	Rot-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592668039	Navy Blue-12m	Marineblau-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592700807	Grey-3m	Grau-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592733575	Yellow-6m	Gelb-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592766343	Rose Red-12m	Rosarot-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592799111	Red-24m	Rot-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592831879	Red-3m	Rot-3 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592864647	Pink-6m	Pink-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592897415	Pink-24m	Pink-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592930183	Blue-6m	Blau-6 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592962951	Rose Red-18m	Rosarot-18 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022592995719	White-12m	Weiss-12 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022593028487	Brown-24m	Braun-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505342855	Farbe	gid://shopify/ProductOptionValue/60022593061255	White-24m	Weiss-24 m	2026-12-02T13:04Z
+gid://shopify/Product/16751505637767	Farbe	gid://shopify/ProductOptionValue/60032166592903	Apricot	Aprikose	2026-12-02T13:04Z
