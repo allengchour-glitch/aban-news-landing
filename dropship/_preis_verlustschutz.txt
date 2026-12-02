@@ -383478,3 +383478,4 @@
 67948080824711	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
 67948080923015	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
 67948081021319	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
+68122722369927	heben	27.90	30.90	24.10	2026-12-02	aufbewahrungsbox-fur-obst-und-sussigkeiten-353408

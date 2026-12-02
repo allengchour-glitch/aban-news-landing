@@ -16970,3 +16970,10 @@ gid://shopify/Product/16751737078151	kleid	Kurzes Wickelkleid mit Rüschen, Visk
 gid://shopify/Product/16751751299463	kleid	Kurzärmliges Blusenkleid-Set für Mädchen
 gid://shopify/Product/16751872967047	kleid	Einarmiges Strickkleid mit langen Ärmeln
 gid://shopify/Product/16751938765191	decke	Babydecke Baumwollgauze 120x120 cm
+gid://shopify/Product/16751938929031	kleid	Langarmkleid einfarbig hoher Kragen
+gid://shopify/Product/16751939682695	kleid	Sommerliches Maxikleid mit Punktmuster
+gid://shopify/Product/16751940305287	kleid	Babykleid aus 100 % Baumwolle
+gid://shopify/Product/16751944434055	kleid	Sommerkleid V-Ausschnitt ohne Ärmel, Taillierung
+gid://shopify/Product/16752053223815	buerste	Wassergetriebene Rotationsreinigungsbürste
+gid://shopify/Product/16752053584263	hose	Kinderhose mit Gürtelsystem aus Baumwolle
+gid://shopify/Product/16752054436231	jacke	Baby Baumwolljacke T-Shirt beige, schwarz, braun
