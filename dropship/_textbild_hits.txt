@@ -19422,3 +19422,11 @@ gid://shopify/Product/16753937023367	29->0	A-Linien Mini-Kleid mit Riemchen und 
 gid://shopify/Product/16753981817223	36->0	Kinder-Set: Truthy Truthy Tierfell aus Baumwolle
 gid://shopify/Product/16753985225095	8->0	Baby-Strampler Langarm 100 % Baumwolle
 gid://shopify/Product/16754017239431	22->0	Langärmliger Baby-Overall mit Kapuze
+gid://shopify/Product/16754099028359	59->1	Baby-Set mit T-Shirt und Shorts – einfarbig
+gid://shopify/Product/16754105090439	87->0	Pink Leoparden-Print Babyhose mit passendem Oberteil
+gid://shopify/Product/16754111086983	24->0	Einteiler aus 100 % Baumwolle
+gid://shopify/Product/16754132648327	194->1	Langarm-Babyshirt mit Streifenhose Set
+gid://shopify/Product/16754150179207	10->0	Strick-Overall mit Reh-Motiv
+gid://shopify/Product/16754431852935	60->0	Baby Skateboard-Bär Sweatshirt
+gid://shopify/Product/16754432082311	113->0	Kleiner Kordelanzug Jungen Sommer
+gid://shopify/Product/16754546573703	58->0	Springseil für Fitness
