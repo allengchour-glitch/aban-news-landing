@@ -1,0 +1,22 @@
+{
+ "id": "gid://shopify/Product/15423895830913",
+ "status": "ACTIVE",
+ "updatedAt": "2026-11-29T15:03:55Z",
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/55784678654337",
+    "title": "Gross (A3, ~30×21 cm)",
+    "sku": "TRANSFER-A3",
+    "price": "35.90",
+    "availableForSale": false,
+    "inventoryPolicy": "DENY",
+    "inventoryQuantity": -1,
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/55133354131841",
+     "tracked": true
+    }
+   }
+  ]
+ }
+}
