@@ -4526,3 +4526,10 @@ gid://shopify/Product/16751939682695	kleider	Sommerliches Maxikleid mit Punktmus
 gid://shopify/Product/16751940305287	kleider	Babykleid aus 100 % Baumwolle
 gid://shopify/Product/16751944434055	kleider	Sommerkleid V-Ausschnitt ohne Ärmel, Taillierung
 gid://shopify/Product/16752053584263	hosen	Kinderhose mit Gürtelsystem aus Baumwolle
+gid://shopify/Product/16752416522631	hosen	Baby-Pyjama-Set mit Unterhose
+gid://shopify/Product/16752416653703	hosen	Kinder-Kordhose mit passendem Oberteil – schwarz
+gid://shopify/Product/16752460464519	taschen	Rindsleder-Umhängetasche Retro – Braun
+gid://shopify/Product/16752460562823	taschen	Leder Business Reisetasche mit Schuhfach
+gid://shopify/Product/16752464134535	taschen	Vintage Ledertasche für Herren – Schultertasche
+gid://shopify/Product/16752592650631	kleider	Prinzessinnenkleid für Mädchen
+gid://shopify/Product/16752596386183	hosen	Sporthose für Jungen, 3-8 Jahre
