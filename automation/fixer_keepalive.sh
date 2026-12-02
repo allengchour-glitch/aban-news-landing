@@ -2153,6 +2153,17 @@ if [ -f "$REPO/automation/warenkorb_einig.py" ] && [ ! -f /tmp/warenkorb_einig_$
   esac
   echo "$(date -u +%FT%H:%M) $WE" >> /tmp/warenkorb_einig.log
 fi
+# PROJEKTOR-TITEL (02.12.2026, Skeptiker-Plan wf_088eb269-f3b V4, Betreiber «hyptnotisiere bis zum kauf» = ehrlich): ein Projektor-/Beamer-Titel nennt nur eine Auflösung
+#     (Full HD, 1080p, 4K, HD, 720p …), die der Text als NATIVE Auflösung belegt («YG220 Projektor 1080P» hatte 480 × 272). Täglich: unbelegte Wörter (auch neue Importe)
+#     im Titel und SEO-Titel streichen, höchstens 25 je Lauf, alter Stand in dropship/projektor-titel-0312/vorher.json (Rückweg `--zurueck`).
+if [ -f "$REPO/automation/projektor_titel_0312.py" ] && [ ! -f /tmp/projektor_titel_$(date -u +%F).stamp ]; then
+  touch /tmp/projektor_titel_$(date -u +%F).stamp
+  PT=$(cd "$REPO" && timeout 240 python3 automation/projektor_titel_0312.py --pruefen 2>&1 | tail -1)
+  case "$PT" in
+    *"⚠️"*) ( cd "$REPO" && SCHARF=1 lauf_mit_stempel /tmp/projektor_titel_$(date -u +%F).stamp 280 bash automation/shopify_schranke.sh python3 automation/projektor_titel_0312.py 2>&1 | tail -1 ) | sed "s/^/$(date -u +%H:%M) projektor-titel neu: /" ;;
+  esac
+  echo "$(date -u +%FT%H:%M) $PT" >> /tmp/projektor_titel.log
+fi
 # META-ESCAPE (09.10.2026, Betreiber «nur 18 google suche ist wenig warum»): <meta name="description"> — der Text unter
 #     dem Google-Link — war doppelt escaped («Hemd &amp;amp; Wide-Leg-Hose»), weil page_description schon escaped kommt.
 #     Täglich: Formel live? Fehlt sie (Theme-Update) → einmal neu schreiben.
