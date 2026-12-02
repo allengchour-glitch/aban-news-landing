@@ -384769,3 +384769,13 @@
 56193868628353	heben	27.90	31.90	24.97	2026-12-02	rutschfeste-sport-freizeitschuhe-612500
 56193868661121	heben	27.90	31.90	25.30	2026-12-02	rutschfeste-sport-freizeitschuhe-612500
 67814913966471	heben	26.90	38.90	31.25	2026-12-02	hangetrainer-set-fur-ganzkorpertraining-522816
+67789999341959	heben	27.90	35.90	28.08	2026-12-02	grosser-automatischer-trink-und-futternapf-4c89c5
+68122536083847	heben	26.90	39.90	31.60	2026-12-02	hangender-napf-fur-haustiere-313408
+68122536149383	heben	26.90	39.90	31.60	2026-12-02	hangender-napf-fur-haustiere-313408
+68122536214919	heben	26.90	39.90	31.60	2026-12-02	hangender-napf-fur-haustiere-313408
+68122536280455	heben	26.90	39.90	31.60	2026-12-02	hangender-napf-fur-haustiere-313408
+67879894974855	heben	24.90	26.90	21.03	2026-12-02	futterball-fur-haustiere-498560
+67879895007623	heben	24.90	26.90	21.03	2026-12-02	futterball-fur-haustiere-498560
+67948178243975	heben	24.90	27.90	21.91	2026-12-02	gestreifte-kaffeekanne-mit-filter-612100
+67948178276743	heben	25.90	27.90	22.22	2026-12-02	gestreifte-kaffeekanne-mit-filter-612100
+67948178342279	heben	26.90	29.90	23.46	2026-12-02	gestreifte-kaffeekanne-mit-filter-612100
