@@ -385848,3 +385848,6 @@
 68122566197639	heben	24.90	29.90	23.50	2026-12-02	tassen-organizer-aus-massivholz-633500
 67866074546567	heben	26.90	38.90	31.20	2026-12-02	snooze-katze-pluschtier-kissen-13da66
 67866074710407	heben	26.90	38.90	31.20	2026-12-02	snooze-katze-pluschtier-kissen-13da66
+67866032374151	heben	26.90	44.90	35.74	2026-12-02	drachenboot-klemmbausteine-bausatz-457344
+67866032537991	heben	23.90	26.90	21.50	2026-12-02	drachenboot-klemmbausteine-bausatz-457344
+67866032570759	heben	23.90	26.90	21.50	2026-12-02	drachenboot-klemmbausteine-bausatz-457344
