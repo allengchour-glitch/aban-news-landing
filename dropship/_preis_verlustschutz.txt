@@ -395268,3 +395268,14 @@
 67948064899463	heben	22.90	24.90	19.54	2026-12-02	farbenfrohe-hakeldecke-fur-sofa-oder-klimaanla-559680
 67821551583623	heben	18.90	20.90	15.96	2026-12-02	freizeit-laptop-rucksack-aus-oxford-stoff-274560
 67821551616391	heben	18.90	20.90	15.96	2026-12-02	freizeit-laptop-rucksack-aus-oxford-stoff-274560
+67821482148231	heben	17.90	20.90	16.11	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482180999	heben	17.90	20.90	16.11	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482213767	heben	18.90	20.90	16.56	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482246535	heben	18.90	20.90	16.56	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482312071	heben	18.90	20.90	16.56	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482344839	heben	18.90	20.90	16.56	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821482377607	heben	18.90	20.90	16.56	2026-12-02	kabelloses-bluetooth-gamepad-mit-vibration-979328
+67821404062087	heben	18.90	19.90	15.56	2026-12-02	32-teiliges-make-up-pinselset-mit-tasche-213952
+67821404094855	heben	18.90	19.90	15.56	2026-12-02	32-teiliges-make-up-pinselset-mit-tasche-213952
+67821404127623	heben	18.90	19.90	15.56	2026-12-02	32-teiliges-make-up-pinselset-mit-tasche-213952
+67821404160391	heben	18.90	19.90	15.56	2026-12-02	32-teiliges-make-up-pinselset-mit-tasche-213952
