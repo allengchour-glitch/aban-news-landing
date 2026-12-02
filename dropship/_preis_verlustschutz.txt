@@ -392655,3 +392655,7 @@
 67814943228295	heben	18.90	19.90	15.33	2026-12-02	wollkissen-mit-kreuzstich-053376
 67814943261063	heben	18.90	19.90	15.33	2026-12-02	wollkissen-mit-kreuzstich-053376
 67814943293831	heben	18.90	19.90	15.33	2026-12-02	wollkissen-mit-kreuzstich-053376
+67866337214855	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
+67866337247623	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
+67866337280391	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
+67866337313159	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
