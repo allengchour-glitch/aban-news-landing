@@ -28,7 +28,8 @@ LEDGER = os.path.join(REPO, "dropship", "_suche_wache.tsv")
 BEGRIFFE = ["geschenkideen", "nintendo switch", "adventskalender", "halloween", "staubsauger", "uhren", "webcam",
             "elektronik", "3d drucker", "bikini", "gaming pc", "kaffeemaschine", "parfum", "schuhe", "t-shirt",
             "teppich", "bettwäsche", "kopfhörer", "pool", "powerbank", "smartwatch", "sneaker", "ventilator",
-            "vorhänge", "dirndl", "aquarium"]
+            "vorhänge", "dirndl", "aquarium",
+            "spiegel"]   # 02.12.2026: zweites Dropdown-Opfer der Anfrage-Umschreibung (4× Spielkonsole), Ergebnisseite richtig
 # Begriffe, bei denen das Sortiment nur Zubehör führt — Titel tragen den Begriff nicht, die Treffer sind trotzdem richtig.
 NUR_ZUBEHOER = {"3d drucker": "", "gaming pc": "gaming", "nintendo switch": "switch", "elektronik": "",
                 # Oberbegriff: Titel tragen «Geschenkideen» nie; die Relevanz sichern die Such-Boost-Familien geschenk-frau/-mann/wichteln.
@@ -139,6 +140,10 @@ def selbsttest():
          ["Poly Extension Nail Gel Set – 12 Farben", "MSHARE Poly Gel für Nagelverlängerung", "Polygel-Set mit 3 Farben"], True),
         ("pool: echte Pool-Ware", "pool",
          ["Aufblasbare Wasserliege für Pool und See", "Rechteckiger Pool für Outdoor", "Schwimmring mit Sonnenschutz"], False),
+        ("spiegel zeigt Spielkonsolen (02.12.: «spiegel» wird zu «spiel…» umgeschrieben)", "spiegel",
+         ["GD20 Spielkonsole mit HDMI-Anschluss", "SFC HD 821 TV-Spielkonsole in Grau", "X10 PRO TV-Spielkonsole mit HDMI"], True),
+        ("spiegel: echte Spiegel (Kompositum «Handspiegel» zählt)", "spiegel",
+         ["Drehbares Make-up-Spiegel-Set", "Faltbarer Handspiegel für Make-up", "Taschenspiegel mit Relief-Design"], False),
         ("uhren: Titel sagen «Uhr» (Fehlalarm 01.12.)", "uhren",
          ["Damen Roségold Quarz-Uhr mit Strassstein", "Damen-Uhr mit Strasssteinen", "Damen-Armbanduhr mit Stahlband"], False),
         ("uhren: Fremdware bleibt fremd", "uhren",
