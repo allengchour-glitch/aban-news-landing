@@ -1,0 +1,330 @@
+diff --git a/tools/trading/krypto_bot/daytrading.css b/tools/trading/krypto_bot/daytrading.css
+index 3f02d57fb3ce37f8f15704845d61b9eb4285de1e..97221b2408fc3b7b2c2e3183c9206ae309e92ed7 100644
+--- a/tools/trading/krypto_bot/daytrading.css
++++ b/tools/trading/krypto_bot/daytrading.css
+@@ -461,10 +461,21 @@ nav a{border-radius:9px;margin:3px 0}nav a[aria-current=location]{background:#59
+ .paper-maximum-control p{font-size:9px;line-height:1.7;color:#94aabd;margin:8px 0 0}.paper-maximum-control button:disabled{opacity:.45}
+ 
+ .trade-overview{margin-top:24px;padding-top:21px;border-top:1px solid #ffffff12}.trade-overview h3{font-size:19px;letter-spacing:-.4px}.trade-overview>.row p{font-size:11px;color:var(--mut)}
++.trade-profit{min-width:0;margin:17px 0 22px;padding:17px;border:1px solid #a7c8b52b;border-radius:11px;background:#101c28}
++.trade-profit-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px}
++.trade-profit-heading h3{margin:0;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
++#trade-profit-history{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:7px 0;color:#b5e7d1;font-size:12px;line-height:1.5;overflow-wrap:anywhere;text-underline-offset:3px}
++.trade-profit-status{margin:3px 0 0;color:var(--mut);font-size:11px;line-height:1.65;overflow-wrap:anywhere}
++.trade-profit .trade-overview-stats{margin-top:12px}
++.trade-profit .trade-overview-stats>.card{min-width:0;min-height:114px}
++.trade-profit .trade-overview-stats small{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
++.trade-profit .trade-overview-stats span{font-size:10px;line-height:1.6;overflow-wrap:anywhere}
++.trade-profit .trade-view-note{margin:0;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+ .trade-broker-link{font-size:11px;color:#9dcab9;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.trade-overview-stats{margin:17px 0 12px;gap:10px}.trade-overview-stats>.card{margin:0;background:#0b1421;border-color:#ffffff0c;padding:16px;border-radius:9px;min-width:0}.trade-overview-stats small{font-size:10px;color:#a3b4c7}.trade-overview-stats strong{font-size:27px;font-variant-numeric:tabular-nums}.trade-overview-stats span{display:block;font-size:9px;color:var(--mut);line-height:1.7}.trade-view-note{font-size:10px;line-height:1.8;color:var(--mut)}
+ .trade-view-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.trade-view-tabs button{font-size:11px;min-height:44px;border-radius:7px;background:#0e1826}.trade-view-tabs button[aria-pressed=true]{background:#254d43;border-color:#72c4a950;color:#d6f6e6}
+ .trade-history{margin-top:20px;border-top:1px solid #ffffff0c;padding-top:15px}.trade-history h3{font-size:15px}.trade-history p{font-size:10px;line-height:1.8}.trade-history table{font-size:10px;white-space:nowrap}.trade-history td{font-variant-numeric:tabular-nums}.trade-auto{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--mut);margin:10px 0}.trade-auto input{width:16px;min-height:16px;margin:0}.trade-pagination{gap:10px;margin-top:12px}.trade-pagination button,#trades-reload{font-size:11px;min-height:44px}
+ @media(max-width:600px){.trade-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-overview-stats>.card{padding:13px}.trade-overview-stats strong{font-size:23px}.trade-view-tabs{gap:6px}.trade-view-tabs button{padding:9px;font-size:10px}.trade-auto{line-height:1.7}}
++@media(max-width:600px){.trade-profit{padding:13px 10px;margin-top:13px}.trade-profit-heading h3{font-size:17px}.trade-profit .trade-overview-stats{gap:8px}.trade-profit .trade-overview-stats>.card{padding:11px 9px}.trade-profit .trade-overview-stats>.card:last-child{grid-column:1/-1}.trade-profit .trade-overview-stats strong{font-size:clamp(19px,5.5vw,23px)}.trade-profit .trade-view-note{font-size:10px}}
+ 
+ .trade-history .scroll{max-height:460px;overflow:auto;border:1px solid #ffffff0c;border-radius:8px}.trade-history thead{position:sticky;top:0;background:#101b29;z-index:1}
+ 
+diff --git a/tools/trading/krypto_bot/daytrading.html b/tools/trading/krypto_bot/daytrading.html
+index 46c0707cd7467cfc46fa607a3071b1b036f78836..caf2cee4555770131da346182e99130de9a85533 100644
+--- a/tools/trading/krypto_bot/daytrading.html
++++ b/tools/trading/krypto_bot/daytrading.html
+@@ -215,7 +215,18 @@
+     <p>Der Prüfkandidat ist eine Einladung zur weiteren Recherche. Die Geschäftsqualität und die eingegebenen Zahlen bestätigst du selbst. <a href="https://www.berkshirehathaway.com/letters/1992.html" target="_blank" rel="noopener noreferrer">Berkshire-Aktionärsbrief zu Bewertung und Sicherheitsmarge</a></p>
+   </details>
+ </section>
+-<section id="trade-overview" class="trade-overview" aria-labelledby="trade-overview-title"><div class="row"><div><p class="eyebrow">PAPIER-TRADES · EIN ÜBERBLICK</p><h3 id="trade-overview-title">Trades &amp; Ergebnis</h3><p class="mut">Alle aktiven Papierkonten · offene Positionen und gespeicherte Abschlüsse an einem Ort.</p></div><a href="#binance-live" class="trade-broker-link">Echtes Binance-Konto ansehen →</a></div><section class="money-dashboard" aria-labelledby="money-title">
++<section id="trade-overview" class="trade-overview" aria-labelledby="trade-overview-title"><div class="row"><div><p class="eyebrow">PAPIER-TRADES · EIN ÜBERBLICK</p><h3 id="trade-overview-title">Trades &amp; Ergebnis</h3><p class="mut">Alle aktiven Papierkonten · offene Positionen und gespeicherte Abschlüsse an einem Ort.</p></div><a href="#binance-live" class="trade-broker-link">Echtes Binance-Konto ansehen →</a></div>
++<section id="trade-profit" class="trade-profit" aria-labelledby="trade-profit-title">
++  <div class="trade-profit-heading"><h3 id="trade-profit-title">Ergebnis der Papierstrategien</h3><a id="trade-profit-history" href="#money-history">Zeitraum-Statistik</a></div>
++  <p id="trade-profit-status" class="trade-profit-status" role="status">Ergebnisstand wird geprüft …</p>
++  <div class="stats trade-overview-stats"><div class="card"><small>Abgeschlossen · netto</small><strong id="trades-closed-net">—</strong><span>Papier-USDT</span></div><div class="card"><small>Offene Trades · netto</small><strong id="trades-open-net">—</strong><span>Papier-USDT · laufendes Modell</span></div><div class="card"><small>Gesamt · netto</small><strong id="trades-total-net">—</strong><span>Papier-USDT · geschlossen + offen</span></div><div class="card"><small>Abgeschlossene Trades</small><strong id="trades-total-count">—</strong><span>Gespeicherte Kontozähler</span></div>
++    <div class="card"><small>Gebuchte Gebühren</small><strong id="trades-fees">—</strong><span>Papier-USDT · bereits im Netto enthalten</span></div>
++    <div class="card"><small>Trefferquote · netto</small><strong id="trades-winrate">—</strong><span>Gewinne / Abschlüsse · gespeicherte Kontozähler</span></div>
++    <div class="card"><small>Ø Netto je Abschluss</small><strong id="trades-mean-net">—</strong><span>Papier-USDT je Abschluss · nach Kosten</span></div>
++  </div>
++  <p class="trade-view-note">Netto enthält die modellierten Gebühren bereits. Geschlossenes Ergebnis aus den Kontoständen; der Abschlussbericht prüft zusätzlich das vollständige Journal. Offenes Ergebnis wird bei alten Kursen nicht als aktueller Wert angezeigt. Keine echten Kontogewinne.</p>
++</section>
++<section id="trade-money" class="money-dashboard" aria-labelledby="money-title">
+   <div class="money-heading"><div><h3 id="money-title">Ergebnis der Strategiebücher</h3></div><span class="money-mode">Simulation · Papier-USDT</span></div>
+   <div class="money-capital-grid">
+     <article class="money-capital-card"><span>Startsumme der Strategiebücher</span><strong id="money-initial">—</strong><small id="money-accounts">Getrennte Strategie-Konten</small></article>
+@@ -259,7 +270,7 @@
+   <p class="money-note">Die Summe umfasst unabhängige Spielgeldkonten, kein gemeinsames Echtgeldkonto. Offenes Netto enthält geschätzte Ausstiegsgebühren. Alte Kurse ergeben keinen bestätigten aktuellen Kontowert; „—“ steht für einen fehlenden oder nicht aktuell bestätigten Wert, nicht für null.</p>
+ </section>
+ 
+-<div class="stats trade-overview-stats"><div class="card"><small>Abgeschlossen · netto</small><strong id="trades-closed-net">—</strong><span>Papier-USDT</span></div><div class="card"><small>Offene Trades · netto</small><strong id="trades-open-net">—</strong><span>Papier-USDT · laufendes Modell</span></div><div class="card"><small>Gesamt · netto</small><strong id="trades-total-net">—</strong><span>Papier-USDT · geschlossen + offen</span></div><div class="card"><small>Abgeschlossene Trades</small><strong id="trades-total-count">—</strong><span>Gespeicherte Kontozähler</span></div></div><p class="trade-view-note">Netto enthält die modellierten Gebühren bereits. Geschlossenes Ergebnis aus den Kontoständen; der Abschlussbericht prüft zusätzlich das vollständige Journal. Offenes Ergebnis wird bei alten Kursen nicht als aktueller Wert angezeigt. Keine echten Kontogewinne.</p><div class="trade-view-tabs" role="group" aria-label="Trade-Ansicht"><button data-trade-view="all" aria-pressed="true">Alles</button><button data-trade-view="open" aria-pressed="false">Offene Trades</button><button data-trade-view="closed" aria-pressed="false">Abgeschlossene Trades</button></div><section class="positions-panel" id="trade-open-panel" aria-labelledby="positions-heading"><div class="row"><div><p class="eyebrow">POSITIONSMONITOR</p><h3 id="positions-heading">Offene Papierpositionen</h3></div><div class="position-filters"><label>Markt<select id="position-market"><option value="all">Alle Märkte</option><option value="BTCUSDT">Bitcoin</option><option value="ETHUSDT">Ethereum</option><option value="SOLUSDT">Solana</option><option value="BNBUSDT">BNB</option><option value="XRPUSDT">XRP</option><option value="DOGEUSDT">Dogecoin</option><option value="ADAUSDT">ADA</option><option value="AVAXUSDT">AVAX</option><option value="LINKUSDT">LINK</option><option value="DOTUSDT">DOT</option><option value="LTCUSDT">LTC</option><option value="BCHUSDT">BCH</option><option value="TRXUSDT">TRX</option><option value="XLMUSDT">XLM</option><option value="NEARUSDT">NEAR</option><option value="UNIUSDT">UNI</option><option value="ATOMUSDT">ATOM</option><option value="AAVEUSDT">AAVE</option><option value="SHIBUSDT">SHIB</option><option value="SUIUSDT">SUI</option><option value="ZECUSDT">ZEC</option><option value="MEMEUSDT">MEME</option><option value="HYPEUSDT">HYPE</option><option value="PEPEUSDT">PEPE</option><option value="ENAUSDT">ENA</option><option value="MONUSDT">MON</option><option value="TAOUSDT">TAO</option></select></label><label>Richtung<select id="position-side"><option value="all">Long &amp; Short</option><option value="long">Long</option><option value="short">Short</option></select></label></div></div><p id="positions-status" class="mut" role="status">Positionen werden geprüft …</p><div id="position-cards" class="position-cards"></div><p class="position-footnote">Position netto umfasst den offenen Trade einschließlich Ein- und geschätzter Ausstiegsgebühr. Konto netto in der Tabelle enthält zusätzlich frühere Abschlüsse. Kursmarkierung und Zeitangaben lösen keine Aufträge aus.</p></section><section id="trade-history-panel" class="trade-history"><div class="row"><h3>Alle gespeicherten Abschlüsse</h3><button id="trades-reload" disabled>Neueste laden</button></div><label class="trade-auto"><input id="trades-auto" type="checkbox" checked> Neue Abschlüsse auf der neuesten Seite automatisch anzeigen</label><p id="trades-new" class="mut" role="status"></p><p id="trades-status" class="mut" role="status">Abschlüsse werden geprüft …</p><div class="scroll"><table><thead><tr><th>Einstieg</th><th>Abschluss</th><th>Markt</th><th>Strategie</th><th>Richtung</th><th>Einsatz</th><th>Einstiegskurs</th><th>Ausstiegskurs</th><th>Gebühren</th><th>Netto</th><th>Grund</th></tr></thead><tbody id="trades-rows"></tbody></table></div><div class="row trade-pagination"><p id="trades-page" class="mut">Noch kein bestätigter Abschlussstand.</p><div class="row"><button id="trades-newer" disabled>← Neuer</button><button id="trades-older" disabled>Älter →</button></div></div><p class="mut">Je Seite bis zu 50 Abschlüsse aus dem dauerhaften Journal, auch jenseits des 100-Trade-Kontofensters. Preise/Einsatz/Ergebnis in Papier-USDT. Ältere Seiten behalten ihren Journalstand, während der Bot weiterarbeiten kann.</p></section></section>
++<div class="trade-view-tabs" role="group" aria-label="Trade-Ansicht"><button data-trade-view="all" aria-pressed="true">Alles</button><button data-trade-view="open" aria-pressed="false">Offene Trades</button><button data-trade-view="closed" aria-pressed="false">Abgeschlossene Trades</button></div><section class="positions-panel" id="trade-open-panel" aria-labelledby="positions-heading"><div class="row"><div><p class="eyebrow">POSITIONSMONITOR</p><h3 id="positions-heading">Offene Papierpositionen</h3></div><div class="position-filters"><label>Markt<select id="position-market"><option value="all">Alle Märkte</option><option value="BTCUSDT">Bitcoin</option><option value="ETHUSDT">Ethereum</option><option value="SOLUSDT">Solana</option><option value="BNBUSDT">BNB</option><option value="XRPUSDT">XRP</option><option value="DOGEUSDT">Dogecoin</option><option value="ADAUSDT">ADA</option><option value="AVAXUSDT">AVAX</option><option value="LINKUSDT">LINK</option><option value="DOTUSDT">DOT</option><option value="LTCUSDT">LTC</option><option value="BCHUSDT">BCH</option><option value="TRXUSDT">TRX</option><option value="XLMUSDT">XLM</option><option value="NEARUSDT">NEAR</option><option value="UNIUSDT">UNI</option><option value="ATOMUSDT">ATOM</option><option value="AAVEUSDT">AAVE</option><option value="SHIBUSDT">SHIB</option><option value="SUIUSDT">SUI</option><option value="ZECUSDT">ZEC</option><option value="MEMEUSDT">MEME</option><option value="HYPEUSDT">HYPE</option><option value="PEPEUSDT">PEPE</option><option value="ENAUSDT">ENA</option><option value="MONUSDT">MON</option><option value="TAOUSDT">TAO</option></select></label><label>Richtung<select id="position-side"><option value="all">Long &amp; Short</option><option value="long">Long</option><option value="short">Short</option></select></label></div></div><p id="positions-status" class="mut" role="status">Positionen werden geprüft …</p><div id="position-cards" class="position-cards"></div><p class="position-footnote">Position netto umfasst den offenen Trade einschließlich Ein- und geschätzter Ausstiegsgebühr. Konto netto in der Tabelle enthält zusätzlich frühere Abschlüsse. Kursmarkierung und Zeitangaben lösen keine Aufträge aus.</p></section><section id="trade-history-panel" class="trade-history"><div class="row"><h3>Alle gespeicherten Abschlüsse</h3><button id="trades-reload" disabled>Neueste laden</button></div><label class="trade-auto"><input id="trades-auto" type="checkbox" checked> Neue Abschlüsse auf der neuesten Seite automatisch anzeigen</label><p id="trades-new" class="mut" role="status"></p><p id="trades-status" class="mut" role="status">Abschlüsse werden geprüft …</p><div class="scroll"><table><thead><tr><th>Einstieg</th><th>Abschluss</th><th>Markt</th><th>Strategie</th><th>Richtung</th><th>Einsatz</th><th>Einstiegskurs</th><th>Ausstiegskurs</th><th>Gebühren</th><th>Netto</th><th>Grund</th></tr></thead><tbody id="trades-rows"></tbody></table></div><div class="row trade-pagination"><p id="trades-page" class="mut">Noch kein bestätigter Abschlussstand.</p><div class="row"><button id="trades-newer" disabled>← Neuer</button><button id="trades-older" disabled>Älter →</button></div></div><p class="mut">Je Seite bis zu 50 Abschlüsse aus dem dauerhaften Journal, auch jenseits des 100-Trade-Kontofensters. Preise/Einsatz/Ergebnis in Papier-USDT. Ältere Seiten behalten ihren Journalstand, während der Bot weiterarbeiten kann.</p></section></section>
+ <section class="decisions-panel" aria-labelledby="decisions-heading"><p class="eyebrow">AUTOMATIK · ENTSCHEIDUNGSMONITOR</p><div class="row decision-heading"><div><h3 id="decisions-heading">Strategien im Überblick</h3><p id="decision-summary" class="mut" role="status" aria-live="polite">Status wird geprüft …</p></div><div class="decision-filters"><label>Markt<select id="decision-market"><option value="all">Alle Märkte</option><option value="BTCUSDT">Bitcoin</option><option value="ETHUSDT">Ethereum</option><option value="SOLUSDT">Solana</option><option value="BNBUSDT">BNB</option><option value="XRPUSDT">XRP</option><option value="DOGEUSDT">Dogecoin</option><option value="ADAUSDT">ADA</option><option value="AVAXUSDT">AVAX</option><option value="LINKUSDT">LINK</option><option value="DOTUSDT">DOT</option><option value="LTCUSDT">LTC</option><option value="BCHUSDT">BCH</option><option value="TRXUSDT">TRX</option><option value="XLMUSDT">XLM</option><option value="NEARUSDT">NEAR</option><option value="UNIUSDT">UNI</option><option value="ATOMUSDT">ATOM</option><option value="AAVEUSDT">AAVE</option><option value="SHIBUSDT">SHIB</option><option value="SUIUSDT">SUI</option><option value="ZECUSDT">ZEC</option><option value="MEMEUSDT">MEME</option><option value="HYPEUSDT">HYPE</option><option value="PEPEUSDT">PEPE</option><option value="ENAUSDT">ENA</option><option value="MONUSDT">MON</option><option value="TAOUSDT">TAO</option></select></label><label>Zustand<select id="decision-state"><option value="all">Alle Zustände</option><option value="open">Position offen</option><option value="blocked">Gesperrt / gefiltert</option><option value="waiting">Wartet auf Signal</option><option value="observed">Signal beobachtet</option><option value="unknown">Unbestätigt</option><option value="paused">Pausiert</option></select></label></div></div><p class="mut">Aktueller Zustand und letzter gespeicherter Entscheid sind getrennt. Ein beobachtetes Signal ist keine Ausführungszusage.</p><p id="decision-empty" class="mut" hidden>Keine Strategie entspricht dieser Auswahl.</p><div id="decision-cards" class="decision-cards"></div></section>
+ 
+ <details id="service-performance" class="performance-panel"><summary>Abschlussbericht &amp; Kennzahlen <span>Vollständiges Journal prüfen</span></summary><div class="row"><div><p class="eyebrow">ABSCHLÜSSE NACH KOSTEN</p><h3>Ergebnis abgeschlossener Papiertrades</h3></div><div class="row"><button id="performance-load">Abschlussbericht prüfen</button><button id="performance-export" disabled>Bericht sichern</button></div></div><p id="performance-status" class="mut" role="status">Noch keine Auswertung geladen. Der Bericht prüft das vollständige gespeicherte Abschlussjournal.</p><div id="performance-summary" class="stats" hidden></div><div class="scroll"><table id="performance-table" hidden><thead><tr><th>Markt / Regel</th><th>Abschlüsse</th><th>Netto · USDT</th><th>Gebühren · USDT</th><th>Trefferquote</th><th>Profitfaktor</th><th>Ø Netto</th><th>Verlustserie</th></tr></thead><tbody id="performance-books"></tbody></table></div><p class="performance-note">Nur geschlossene Trades. Netto enthält die modellierten Gebühren bereits. Offene Gewinne/Verluste und ihr vollständiger Verlauf fehlen hier; kein Kontowert-Drawdown und kein Gewinnnachweis. Profitfaktor basiert auf Nettoergebnissen und lässt sich ohne Verlustabschlüsse nicht berechnen.</p></details>
+diff --git a/tools/trading/krypto_bot/daytrading_autobot.py b/tools/trading/krypto_bot/daytrading_autobot.py
+index e2fb6acb3d09ba1cf1fb2faa484b442ab3a2b64b..b92017346cef7b9020166d2cecd3f25fefc3f50a 100644
+--- a/tools/trading/krypto_bot/daytrading_autobot.py
++++ b/tools/trading/krypto_bot/daytrading_autobot.py
+@@ -582,7 +582,7 @@ class PaperService:
+             now = self.clock()
+             # Keine neue Node-Instanz pro Browser-Poll; unverarbeitete Kurse nie als gültig behaupten.
+             books = []
+-            net, fees, trades, unknown = 0, 0, 0, 0
++            net, fees, trades, wins, unknown = 0, 0, 0, 0, 0
+             for b in self.arena['books']:
+                 a, p = b['account'], b['account']['position']
+                 value = a['cash'] - 10000
+@@ -604,6 +604,7 @@ class PaperService:
+                     net += value
+                 fees += b['totals']['fees'] + (p['amount'] * 0.0005 if p else 0)
+                 trades += b['totals']['count']
++                wins += b['totals']['wins']
+                 books.append({'symbol': b['symbol'], 'strategy': b['strategy'], 'net': value,
+                               'position': p, 'pendingClose': b['pendingClose'], 'openNet': open_net, 'closedNet': closed_net,
+                               'quote': dict(q) if fresh else None, 'seen': b['seen'], 'trades': b['totals']['count'], 'decision': b['lastDecision']})
+@@ -634,7 +635,7 @@ class PaperService:
+                     'incident':dict(self.incident) if self.incident else None,
+                     'running': self.arena['running'], 'pendingClosures': sum(b['pendingClose'] for b in self.arena['books']), 'lastTick': self.last_tick, 'error': self.error,
+                     'retryUntil': self.market_data.retry_until, 'net': None if unknown else net,
+-                    'fees': fees, 'closedTrades': trades, 'books': books, 'journalCount': count,
++                    'fees': fees, 'closedTrades': trades, 'winningTrades': wins, 'books': books, 'journalCount': count,
+                     'journalLastId': last_id,
+                     'events': [{'id': r[0], 'time': r[1], 'type': r[2], 'data': json.loads(r[3])} for r in events]}
+ 
+diff --git a/tools/trading/krypto_bot/daytrading_trade_overview.js b/tools/trading/krypto_bot/daytrading_trade_overview.js
+index c886121c59a0e53c14957cd66c482cc80ae7ef40..63abe15f9e0ba53b6c2d127ce49daa971bec8f4c 100644
+--- a/tools/trading/krypto_bot/daytrading_trade_overview.js
++++ b/tools/trading/krypto_bot/daytrading_trade_overview.js
+@@ -29,7 +29,7 @@ const near=(a,b)=>finite(a)&&finite(b)&&Math.abs(a-b)<=Math.max(1,Math.abs(a),Ma
+ // Kontostart kommt aus der bestätigten Ausführungskonfiguration, nicht aus einer UI-Konstante.
+ export function moneyTotals(data,now=Date.now()){
+   const result={valid:false,fresh:false,initial:null,equity:null,returnPct:null,closed:null,open:null,total:null,
+-    fees:null,positionAmount:null,budgetRemaining:null,positions:null,accountCount:null,count:null};
++    fees:null,positionAmount:null,budgetRemaining:null,positions:null,accountCount:null,count:null,wins:null,winRate:null,meanNet:null};
+   const totals=tradeTotals(data,now),settings=data?.settings;
+   if(data?.paperOnly!==true||totals.positions===null||settings?.format!=='aban-paper-settings'||settings.paperOnly!==true||
+     settings.profile!==data.profile||!Array.isArray(settings.markets)||new Set(settings.markets).size!==settings.markets.length||
+@@ -55,9 +55,12 @@ export function moneyTotals(data,now=Date.now()){
+   const limit=data.parallel?.maxAmount;
+   const budgetRemaining=amount!==null&&finite(limit)&&limit>=amount&&near(data.parallel?.amount,amount)?limit-amount:null;
+   const booksCount=data.books.every(book=>count(book.trades))?data.books.reduce((sum,book)=>sum+book.trades,0):null;
++  const closedCount=count(booksCount)&&booksCount===totals.count?booksCount:null;
++  const wins=closedCount!==null&&count(data.winningTrades)&&data.winningTrades<=closedCount?data.winningTrades:null;
+   return {...result,valid:true,fresh,initial,equity,returnPct,closed:totals.closed,open:totals.open,total:totals.total,
+     fees:finite(data.fees)&&data.fees>=0?data.fees:null,positionAmount:amount,budgetRemaining,positions:totals.positions,
+-    accountCount:data.books.length,count:booksCount!==null&&count(booksCount)&&booksCount===totals.count?booksCount:null};
++    accountCount:data.books.length,count:closedCount,wins,winRate:wins!==null&&closedCount>0?wins/closedCount:null,
++    meanNet:closedCount>0&&finite(totals.closed)?totals.closed/closedCount:null};
+ }
+ 
+ // Kennzahlen erst bei vollständigem Journal und passendem aktuellen Kontostand verwenden.
+diff --git a/tools/trading/krypto_bot/daytrading_trades_ui.js b/tools/trading/krypto_bot/daytrading_trades_ui.js
+index d122aa8cff28c8a930bfd1b80ae959cb975f454c..7eae525a533e582f1ac2aaab6c4e8e0ea1d518e5 100644
+--- a/tools/trading/krypto_bot/daytrading_trades_ui.js
++++ b/tools/trading/krypto_bot/daytrading_trades_ui.js
+@@ -1,4 +1,4 @@
+-import {tradeTotals,moneyTotals,moneyPerformance,moneyHistory} from './daytrading_trade_overview.js';
++import {moneyTotals,moneyPerformance,moneyHistory} from './daytrading_trade_overview.js';
+ import {STRATEGIES} from './daytrading_kern.js';
+ import {highlightChange} from './daytrading_charts.js';
+ const el=id=>document.getElementById(id),number=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+@@ -6,16 +6,16 @@ const date=t=>Number.isFinite(t)?new Date(t).toLocaleString('de-DE',{timeZone:'E
+ let latest=null,page=null,loading=false,attempted=false,generation=0,profile=null,stack=[null],index=0,view='all',requestedCount=null,snapshotCount=null;
+ let moneyReport=null,moneyReportState='idle',moneyBasis=null;
+ let historyKey=null,historySelect=null,historyCurrent=null,historyWidth=null;
+-const movingMoney=['money-equity','money-return','money-fees','money-position-amount','money-positions','trades-closed-net','trades-open-net','trades-total-net','trades-total-count'];
+-function setMoney(id,value,{percent=false,sign=false,animate=false}={}){
++const movingMoney=['money-equity','money-return','money-fees','money-position-amount','money-positions','trades-closed-net','trades-open-net','trades-total-net','trades-total-count','trades-fees','trades-winrate','trades-mean-net'];
++function setMoney(id,value,{percent=false,sign=false,animate=false,digits=2}={}){
+   const node=el(id);if(!node)return;
+-  node.textContent=Number.isFinite(value)?(sign&&value>0?'+':'')+number(value)+(percent?' %':''):'—';
++  const next=Number.isFinite(value)?(sign&&value>0?'+':'')+number(value,digits)+(percent?' %':''):'—';
++  if(node.textContent!==next)node.textContent=next;
+   node.classList.toggle('gain',sign&&Number.isFinite(value)&&value>0);node.classList.toggle('loss',sign&&Number.isFinite(value)&&value<0);
+   highlightChange(node,node.textContent,{enabled:animate&&Number.isFinite(value),tone:sign?(value>0?'up':value<0?'down':'neutral'):'neutral'});
+ }
+-function updateMoney(data,now){
++function updateMoney(data,now,values=moneyTotals(data,now)){
+   if(!el('money-initial'))return;
+-  const values=moneyTotals(data,now);
+   const basis=values.valid?JSON.stringify([data.profile,data.settings.markets,values.initial]):null;
+   if(basis!==moneyBasis){for(const id of movingMoney)highlightChange(el(id),null,{enabled:false});moneyBasis=basis;}
+   const animate=values.valid&&values.fresh;
+@@ -43,13 +43,14 @@ function updateMoney(data,now){
+   el('money-wins').textContent=stats?stats.wins+' Gewinne · '+stats.losses+' Verluste · '+stats.flat+' unverändert':'Noch kein passender geprüfter Bericht';
+   el('money-extremes').textContent=stats?.count?(stats.bestTrade>0?'+':'')+number(stats.bestTrade)+' / '+(stats.worstTrade>0?'+':'')+number(stats.worstTrade):'—';
+   updateHistory(data,now);
++  return stats;
+ }
+ window.addEventListener('aban-performance',event=>{
+   moneyReport=event.detail?.report??null;moneyReportState=event.detail?.state??'error';
+   updateMoney(latest,Date.now());
+ });
+ el('money-report-load')?.addEventListener('click',()=>el('performance-load')?.click());
+-el('desk-statistics')?.addEventListener('click',()=>{
++for(const id of ['desk-statistics','trade-profit-history'])el(id)?.addEventListener('click',()=>{
+   if(moneyReportState==='idle'&&latest?.available===true&&latest.paperOnly===true)el('money-report-load')?.click();
+ });
+ const dayLabel=value=>new Date(value+'T00:00:00Z').toLocaleDateString('de-DE',{timeZone:'UTC'});
+@@ -184,12 +185,22 @@ export function updateTradeOverview(data,now=Date.now()){
+   const nextProfile=data?.profile??'standard';
+   if(nextProfile!==profile||data?.available!==true&&latest?.available===true)clear();
+   profile=nextProfile;latest=data;
+-  updateMoney(data,now);
+-  const totals=tradeTotals(data,now),money=moneyTotals(data,now);
+-  for(const [field,id] of [['closed','trades-closed-net'],['open','trades-open-net'],['total','trades-total-net'],['count','trades-total-count']]){
+-    const node=el(id),value=totals[field];node.textContent=field==='count'?(value??'—'):number(value);
+-    node.classList.toggle('gain',field!=='count'&&Number.isFinite(value)&&value>0);node.classList.toggle('loss',field!=='count'&&Number.isFinite(value)&&value<0);
+-    highlightChange(node,node.textContent,{enabled:money.valid&&money.fresh&&Number.isFinite(value),tone:field==='count'?'neutral':value>0?'up':value<0?'down':'neutral'});
++  const money=moneyTotals(data,now),verified=updateMoney(data,now,money),animate=money.valid&&money.fresh;
++  setMoney('trades-closed-net',money.closed,{sign:true,animate});
++  setMoney('trades-open-net',money.fresh?money.open:null,{sign:true,animate});
++  setMoney('trades-total-net',money.fresh?money.total:null,{sign:true,animate});
++  setMoney('trades-total-count',money.count,{digits:0,animate});
++  setMoney('trades-fees',money.fees,{animate});
++  const winRate=money.winRate??verified?.winRate;
++  setMoney('trades-winrate',Number.isFinite(winRate)?winRate*100:null,{percent:true,digits:1,animate});
++  setMoney('trades-mean-net',money.meanNet,{sign:true,digits:4,animate});
++  const status=el('trade-profit-status');
++  if(status){
++    const line=data?.available!==true?'Papierdienst aktuell nicht erreichbar.':
++      !money.valid?'Papier-Ergebnis unbestätigt.':
++      !money.fresh?'Gespeicherter Stand · aktuelle Bewertung offener Positionen fehlt.':
++      'Stand '+date(data.lastTick)+' · Zürich'+(money.open===null?' · offene Bewertung unbestätigt.':'.');
++    if(status.textContent!==line)status.textContent=line;
+   }
+   const changed=page&&data?.closedTrades!==snapshotCount;
+   el('trades-new').textContent=changed?'Der Abschlusszähler hat sich verändert. „Neueste laden“ zeigt den neuen Stand.':'';
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index a7df6869353646a7749cb611c10142e5b80ff661..485a0f48be3c559be879e3a3f9bc22d0dd0a4d4a 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -646,6 +646,22 @@ class ServiceTests(ServiceFixture):
+         report=self.service.performance()
+         self.assertFalse(report['complete']);self.assertIsNone(report['summary']['closedNet'])
+ 
++    def test_status_win_count_matches_durable_closed_trades(self):
++        self.trade()
++        self.f.price = 110
++        self.f.now += 5_000
++        self.service.command('pause')
++        self.service.cycle()
++        report = self.service.performance()
++        self.assertTrue(report['complete'])
++        self.assertGreater(report['summary']['wins'], 0)
++        before_restart = self.service.status()
++        self.service.close()
++        self.service = A.PaperService(self.path, fetch=self.f.fetch, clock=lambda: self.f.now)
++        for status in (before_restart, self.service.status()):
++            self.assertEqual(status['winningTrades'], report['summary']['wins'])
++            self.assertEqual(status['closedTrades'], report['summary']['count'])
++
+     def test_performance_flags_cash_that_disagrees_with_journal(self):
+         self.trade();self.service.command('stop');self.service.cycle()
+         row=self.service.db.execute('SELECT payload FROM state').fetchone()[0]
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js b/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
+index cbb6f4861bd32a24e877429c3ecf7d57d6cc513b..297a63af50c5ca81fab30cbcb45c7d819ed49c0b 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
+@@ -107,7 +107,7 @@ let browser;
+   assert.equal(await page.locator('#trades-rows tr').count(),0);
+   tradeFail=false;await page.click('#trades-reload');await page.waitForFunction(()=>document.querySelectorAll('#trades-rows tr').length===50);
+   console.log('ok Abschlussübersicht: 121 Testdatensätze, Seiten, Ansichten, sichere Texte und Fehlerstand');
+-  await page.waitForFunction(()=>document.querySelectorAll('#catalog-items .catalog-item').length===31);
++  await page.waitForFunction(()=>document.querySelectorAll('#catalog-items .catalog-item').length===38);
+   await page.selectOption('#catalog-category','rohstoffe');
+   assert.equal(await page.locator('#catalog-items .catalog-item').count(),2);
+   assert.match(await page.locator('#catalog-items').textContent(),/Handelsanbindung fehlt/);
+@@ -116,7 +116,7 @@ let browser;
+   await page.selectOption('#catalog-category','aktien');
+   assert.equal(await page.locator('#catalog-items .catalog-item').count(),7);
+   await page.selectOption('#catalog-category','all');
+-  console.log('ok Anlageklassen: 31 Instrumente, Aktien/Gold/Öl/Indizes ohne behauptete Kursverbindung');
++  console.log('ok Anlageklassen: 38 Instrumente, Aktien/Gold/Öl/Indizes ohne behauptete Kursverbindung');
+   assert.equal(await page.locator('#service-books tr').count(), 8);
+   assert.equal(await page.locator('#service-net').textContent(), '0,00', 'Bestätigtes Netto null bleibt von fehlenden Werten getrennt');
+   assert.equal(await page.locator('#service-open').textContent(), '0', 'Bestätigte null offene Positionen werden als Zahl angezeigt');
+@@ -422,7 +422,7 @@ let browser;
+     const {updateDecisions}=await import('./daytrading_decisions_ui.js');
+     const {updateTradeOverview}=await import('./daytrading_trades_ui.js');
+     const now=Date.now(),books=arenaSummary(createArena(now,PAPER_SYMBOLS)).books;
+-    const data={available:true,lastTick:now,settings,books,closedTrades:0};
++    const data={available:true,paperOnly:true,profile:settings.profile,lastTick:now,health:{state:'recent',lastCheck:now},settings,books,closedTrades:0,winningTrades:0};
+     updateDecisions(data,now);updateTradeOverview(data,now);
+     const count=document.querySelectorAll('#decision-cards .decision-card').length;
+     const total=document.getElementById('trades-total-net').textContent;
+diff --git a/tools/trading/krypto_bot/test_daytrading_money.js b/tools/trading/krypto_bot/test_daytrading_money.js
+index 7e1353040bb3b9acf85463da5ce48ca9e25a785f..babb944924ef24b3c135e8c244da8ec6f0385d06 100644
+--- a/tools/trading/krypto_bot/test_daytrading_money.js
++++ b/tools/trading/krypto_bot/test_daytrading_money.js
+@@ -21,6 +21,21 @@ test('Startkapital folgt Konfiguration; Netto und Gebühren werden nicht doppelt
+  assert.equal(v.fees,.7);assert.equal(v.closed,8);assert.equal(v.open,0);assert.equal(v.count,8);
+  assert.equal(v.budgetRemaining,800);assert.equal(v.accountCount,8);
+ });
++test('Kompaktes Ergebnis nutzt passende Abschluss- und Gewinnzähler',async()=>{
++ const {moneyTotals}=await modules,d=fixture();d.winningTrades=5;
++ const v=moneyTotals(d,NOW);
++ assert.equal(v.wins,5);assert.equal(v.winRate,.625);assert.equal(v.meanNet,1);
++ d.winningTrades=9;
++ assert.equal(moneyTotals(d,NOW).winRate,null);
++ d.winningTrades=0;
++ assert.equal(moneyTotals(d,NOW).winRate,0);
++ d.closedTrades=7;
++ assert.equal(moneyTotals(d,NOW).meanNet,null);
++ assert.equal(moneyTotals(d,NOW).winRate,null);
++ d.books.forEach(b=>{b.trades=0;b.closedNet=0;});d.closedTrades=0;
++ assert.equal(moneyTotals(d,NOW).winRate,null);
++ assert.equal(moneyTotals(d,NOW).meanNet,null);
++});
+ test('Long und Short übernehmen modelliertes offenes Netto; Einsatz ist kein Abzug vom Kontowert',async()=>{
+  const {moneyTotals}=await modules,d=fixture();
+  d.books[0]={...d.books[0],position:position('long'),openNet:.7,quote:{time:NOW,bookRequestedAt:NOW}};
+diff --git a/tools/trading/krypto_bot/test_daytrading_money_browser.js b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+index 8ed337c734ced70ccbdf70afea0a3db5ac24baf0..463de65aa56395fa767783b61523f0a88bf02acc 100644
+--- a/tools/trading/krypto_bot/test_daytrading_money_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+@@ -22,7 +22,7 @@ let browser;
+   return {available:true,paperOnly:true,profile:'standard',settings,settingsHash,controlToken:'test',desiredRunning:true,running:true,continuousAnalysis:true,
+    lastTick:now,health:{state:'recent',lastCheck:now,markets:{},filteredSignals:0},analysisFresh:false,analysisCycles:1,analysis:null,
+    parallel:{maxPositions:8,openPositions:1,freeSlots:7,amount:100,stopRisk:1,maxAmount:800,maxStopRisk:12},
+-   error:'',retryUntil:0,books,closedTrades:closedCount,net:10,fees:.7,journalCount:16,journalLastId:16,events:[]};
++   error:'',retryUntil:0,books,closedTrades:closedCount,winningTrades:5,net:10,fees:.7,journalCount:16,journalLastId:16,events:[]};
+  };
+  await context.route(base+'/api/autobot',route=>offline?route.fulfill({status:503,json:{}}):route.fulfill({json:makeState()}));
+  await context.route(base+'/api/autobot/control',route=>{posts++;return route.fulfill({status:403,json:{}});});
+@@ -40,14 +40,25 @@ let browser;
+  assert.equal(await page.locator('#money-return-amount').textContent(),'+10,00 Papier-USDT nach modellierten Kosten');
+  assert.equal(await page.locator('#money-fees').textContent(),'0,70');assert.equal(await page.locator('#money-position-amount').textContent(),'100,00');
+  assert.equal(await page.locator('#money-positions').textContent(),'1');assert.match(await page.locator('#money-accounts').textContent(),/8 getrennte Konten/);
++ assert.equal(await page.locator('#trades-closed-net').textContent(),'+8,00');
++ assert.equal(await page.locator('#trades-open-net').textContent(),'+2,00');
++ assert.equal(await page.locator('#trades-total-net').textContent(),'+10,00');
++ assert.equal(await page.locator('#trades-total-count').textContent(),'8');
++ assert.equal(await page.locator('#trades-fees').textContent(),'0,70');
++ assert.equal(await page.locator('#trades-winrate').textContent(),'62,5 %');
++ assert.equal(await page.locator('#trades-mean-net').textContent(),'+1,0000');
++ assert.ok(await page.locator('#trade-profit').evaluate(node=>node.nextElementSibling?.id==='trade-money'));
+  assert.equal(reportReads,0,'kein zusätzlicher Hintergrund-Report');assert.equal(posts,0);
+- await page.locator('.money-journal-stats summary').click();await page.locator('#money-report-load').click();
++ await page.locator('#trade-profit-history').click();
+  await page.waitForFunction(()=>document.getElementById('money-winrate').textContent==='62,50 %');
+  assert.equal(reportReads,1);assert.equal(await page.locator('#money-mean').textContent(),'+1,00');assert.equal(await page.locator('#money-extremes').textContent(),'+5,00 / -2,00');
+  await page.locator('.money-dashboard').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/daytrading-money-desktop.png'});
+  stale=true;await page.waitForFunction(()=>document.getElementById('money-equity').textContent==='—');
+  assert.equal(await page.locator('#money-initial').textContent(),'80.000,00');assert.equal(await page.locator('#money-return').textContent(),'—');
+- assert.equal(await page.locator('#trades-closed-net').textContent(),'8,00');
++ assert.equal(await page.locator('#trades-closed-net').textContent(),'+8,00');
++ assert.equal(await page.locator('#trades-open-net').textContent(),'—');
++ assert.equal(await page.locator('#trades-total-net').textContent(),'—');
++ assert.equal(await page.locator('#trades-winrate').textContent(),'62,5 %');
+  stale=false;closedCount=9;await page.waitForFunction(()=>document.getElementById('money-report-status').textContent.includes('passt nicht'));
+  assert.equal(await page.locator('#money-winrate').textContent(),'—');
+  closedCount=8;reportFail=true;await page.locator('#money-report-load').click();await page.waitForFunction(()=>document.getElementById('money-report-status').textContent.includes('nicht bestätigt'));
+@@ -55,9 +66,11 @@ let browser;
+  reportFail=false;await page.locator('#money-report-load').click();await page.waitForFunction(()=>document.getElementById('money-winrate').textContent==='62,50 %');
+  await page.setViewportSize({width:320,height:900});await page.locator('.money-dashboard').scrollIntoViewIfNeeded();
+  assert.ok(await page.locator('.money-dashboard').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Geldübersicht passt auf320px');
++ assert.ok(await page.locator('#trade-profit').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Ergebnis passt auf 320px');
+  await page.screenshot({path:'/tmp/daytrading-money-mobile.png'});
+  offline=true;await page.waitForFunction(()=>document.getElementById('money-initial').textContent==='—');
+  assert.equal(await page.locator('#money-equity').textContent(),'—');assert.equal(await page.locator('#money-winrate').textContent(),'—');
++ assert.equal(await page.locator('#trades-winrate').textContent(),'—');assert.equal(await page.locator('#trades-fees').textContent(),'—');
+  assert.equal(posts,0);assert.deepEqual(errors,[]);
+  console.log('ok Geldübersicht: Kapital, Netto ohne doppelte Gebühren, Journalstatistik, alte Kurse, neuer Abschluss, Ausfall,320px und keine Steuerbefehle');
+ })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();});
