@@ -1,10 +1,10 @@
 {
- "stand": "2026-11-29T23:09Z",
+ "stand": "2026-12-02T00:58Z",
  "tage": 120,
- "mit_nachfrage": 207,
- "weg": 108,
- "ersatz": 6,
- "ohne_ersatz": 102,
+ "mit_nachfrage": 213,
+ "weg": 109,
+ "ersatz": 4,
+ "ohne_ersatz": 105,
  "ohne_ersatz_korb": 4,
  "behebbar": 5,
  "zeilen": [
@@ -13,7 +13,7 @@
    "titel": "Rizinusöl-Wickel-Set mit Bio-Öl",
    "status": "DRAFT",
    "google_kanal": false,
-   "sitz": 40,
+   "sitz": 33,
    "korb": 2,
    "kauf": 0,
    "quelle": [
@@ -105,6 +105,22 @@
    "ersatz_art": ""
   },
   {
+   "handle": "wasserdichte-warm-gefutterte-sneaker-611900",
+   "titel": "Wasserdichte, warm gefütterte Sneaker",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 3,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "kuscheldecke-mit-halloween-print-611200",
    "titel": "Kuscheldecke mit Oster-Print zum Ausmalen",
    "status": "ACTIVE",
@@ -137,8 +153,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "herren-lumberjack-hosen-605700",
-   "titel": "Herren-Lumberjack-Hosen",
+   "handle": "pinguin-aromadiffusor-mit-duftolen-828288",
+   "titel": "Pinguin-Aromadiffusor mit Duftölen",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 2,
@@ -169,40 +185,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "winter-sneaker-fur-herren-warm-gefuttert-602700",
-   "titel": "Winter-Sneaker für Herren, warm gefüttert",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 2,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "pinguin-aromadiffusor-mit-duftolen-828288",
-   "titel": "Pinguin-Aromadiffusor mit Duftölen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 2,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "wasserfester-bartstift-fur-prazise-konturen-c94505",
-   "titel": "Wasserfester Bartstift für präzise Konturen",
+   "handle": "lenkrad-aufsatz-fur-ps5-controller-610500",
+   "titel": "Lenkrad-Aufsatz für PS5-Controller",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 2,
@@ -233,24 +217,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "morgenstern-71-cm-fgabo73235",
-   "titel": "Morgenstern 71 cm",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 2,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "dekorative-bucherregal-laternenlampe-607700",
-   "titel": "Dekorative Bücherregal-Laternenlampe",
+   "handle": "wasserfester-bartstift-fur-prazise-konturen-c94505",
+   "titel": "Wasserfester Bartstift für präzise Konturen",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 2,
@@ -281,8 +249,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "wasserdichte-warm-gefutterte-sneaker-611900",
-   "titel": "Wasserdichte, warm gefütterte Sneaker",
+   "handle": "winter-sneaker-fur-herren-warm-gefuttert-602700",
+   "titel": "Winter-Sneaker für Herren, warm gefüttert",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 2,
@@ -292,6 +260,54 @@
     "Google-Suche"
    ],
    "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "dekorative-bucherregal-laternenlampe-607700",
+   "titel": "Dekorative Bücherregal-Laternenlampe",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 2,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "herren-lumberjack-hosen-605700",
+   "titel": "Herren-Lumberjack-Hosen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 2,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "morgenstern-71-cm-fgabo73235",
+   "titel": "Morgenstern 71 cm",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 2,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -345,38 +361,6 @@
    "ersatz_art": ""
   },
   {
-   "handle": "ice-out-bling-diamond-luxusuhr-fur-herren-791936",
-   "titel": "ICE-Out Bling Diamond Luxusuhr für Herren",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Gratis-Eintrag"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "marathon-carbon-racing-laufschuhe-609500",
-   "titel": "Marathon Carbon Racing Laufschuhe",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Gratis-Eintrag"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
    "handle": "thermischer-strickschal-mit-totenkopf-design-600300",
    "titel": "Thermischer Strickschal mit Totenkopf-Design",
    "status": "ACTIVE",
@@ -393,8 +377,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "robuste-outdoor-sportuhr-fur-herren-620800",
-   "titel": "Robuste Outdoor Sportuhr für Herren",
+   "handle": "ice-out-bling-diamond-luxusuhr-fur-herren-791936",
+   "titel": "ICE-Out Bling Diamond Luxusuhr für Herren",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -405,12 +389,12 @@
    ],
    "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
-   "ersatz": "robuste-outdoor-sportuhr-mit-grossem-digitaldi-638700",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.6)"
+   "ersatz": null,
+   "ersatz_art": ""
   },
   {
-   "handle": "herren-leinenhose-lino-locker-atmungsaktiv",
-   "titel": "Herren-Leinenhose «Lino» – locker & atmungsaktiv",
+   "handle": "kinder-basketballschuhe-mit-drehverschluss-602600",
+   "titel": "Kinder Basketballschuhe mit Drehverschluss",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -419,7 +403,7 @@
    "quelle": [
     "Gratis-Eintrag"
    ],
-   "grund": "Saison (Sommerware)",
+   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -453,12 +437,12 @@
    ],
    "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
-   "ersatz": "herrenuhr-mit-mondphase-434880",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.5)"
+   "ersatz": null,
+   "ersatz_art": ""
   },
   {
-   "handle": "kinder-basketballschuhe-mit-drehverschluss-602600",
-   "titel": "Kinder Basketballschuhe mit Drehverschluss",
+   "handle": "marathon-carbon-racing-laufschuhe-609500",
+   "titel": "Marathon Carbon Racing Laufschuhe",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -473,8 +457,40 @@
    "ersatz_art": ""
   },
   {
+   "handle": "herren-leinenhose-lino-locker-atmungsaktiv",
+   "titel": "Herren-Leinenhose «Lino» – locker & atmungsaktiv",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Saison (Sommerware)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "sport-smartwatch-mit-temperatur-und-pulsmessun-353536",
    "titel": "Sport-Smartwatch mit Temperatur- und Pulsmessung",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "gaming-controller-mit-rgb-beleuchtung-604800",
+   "titel": "Gaming-Controller mit RGB-Beleuchtung",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -505,6 +521,102 @@
    "ersatz_art": ""
   },
   {
+   "handle": "dr-japanische-sakura-creme-178242",
+   "titel": "DR Japanische Sakura Creme",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "leoparden-volantkleid-fur-den-sommer-462400",
+   "titel": "Leoparden-Volantkleid für den Sommer",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "vintage-spitzen-tischdecke-wei-schwarz-140-cm-624800",
+   "titel": "Vintage Spitzen Tischdecke – Weiss/Schwarz, 140 cm",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "retro-kordelanzug-607600",
+   "titel": "Retro-Kordelanzug",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kostum-hosenanzug-fgss3865",
+   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "lederjacke-im-korean-style-fur-herren-636600",
+   "titel": "Lederjacke im Korean Style für Herren",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "geflochtene-haremshose-herren-trendig-615700",
    "titel": "Geflochtene Haremshose Herren – Trendig",
    "status": "ACTIVE",
@@ -521,8 +633,24 @@
    "ersatz_art": ""
   },
   {
-   "handle": "kariertes-familien-pyjama-set-mit-hirschgeweih-616100",
-   "titel": "Kariertes Familien-Pyjama-Set mit Hirschgeweih",
+   "handle": "2-teilige-mesh-bluse-resille-langarm-mit-hollow-out",
+   "titel": "2-teilige Mesh-Bluse «Résille» – Langarm mit Hollow-out",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Saison (Sommerware)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kupferarmreif-mit-bunten-zirkonia-einlagen-614900",
+   "titel": "Kupferarmreif mit bunten Zirkonia-Einlagen",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -537,8 +665,24 @@
    "ersatz_art": ""
   },
   {
-   "handle": "waschmaschinen-untergestell-mit-rollen-2-stk-306370",
-   "titel": "Waschmaschinen-Untergestell mit Rollen (2 Stk.)",
+   "handle": "englische-madchenlederschuhe-mit-weichsohle-605700",
+   "titel": "Englische Mädchenlederschuhe mit Weichsohle",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "rotes-schaumstoff-flugzeug-mit-elektromotor-860418",
+   "titel": "Rotes Schaumstoff-Flugzeug mit Elektromotor",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -549,12 +693,12 @@
    ],
    "grund": "Grund unbekannt (kein Grund-Tag)",
    "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
+   "ersatz": "blaues-schaumstoff-flugzeug-mit-elektromotor-239681",
+   "ersatz_art": "Zwilling (Ähnlichkeit 0.6)"
   },
   {
-   "handle": "schaumstoff-drohne-mit-schwerkraft-illusion-601000",
-   "titel": "Schaumstoff-Drohne mit Schwerkraft-Illusion",
+   "handle": "3d-muster-hoodie-fur-herren-624800",
+   "titel": "3D Muster Hoodie für Herren",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -569,8 +713,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "mesh-haartrockenhaube-fur-locken-627900",
-   "titel": "Mesh-Haartrockenhaube für Locken",
+   "handle": "retro-overknee-stiefel-fur-damen-623500",
+   "titel": "Retro Overknee-Stiefel für Damen",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -585,8 +729,40 @@
    "ersatz_art": ""
   },
   {
-   "handle": "vintage-patchwork-hosen-628900",
-   "titel": "Vintage-Patchwork-Hosen",
+   "handle": "blutstillendes-pulver-fur-hunde-und-katzenkral-613600",
+   "titel": "Blutstillendes Pulver für Hunde- und Katzenkrallen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "herren-weste-mit-drachen-skala-muster-609600",
+   "titel": "Herren Weste mit Drachen-Skala Muster",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "handy-schutzfolie-mit-anime-stickern-968512",
+   "titel": "Konsolen- & Controller-Skin für PS5 · Aufkleber-Set",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -617,8 +793,424 @@
    "ersatz_art": ""
   },
   {
-   "handle": "leoparden-volantkleid-fur-den-sommer-462400",
-   "titel": "Leoparden-Volantkleid für den Sommer",
+   "handle": "retro-tang-hemd-im-chinesischen-stil-616000",
+   "titel": "Retro-Tang-Hemd im chinesischen Stil",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "auto-schiebedach-ablaufreiniger-614500",
+   "titel": "Auto Schiebedach-Ablaufreiniger",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "zirkon-ring-mit-silikon-einlage-im-tropfen-des-610900",
+   "titel": "Zirkon-Ring mit Silikon-Einlage im Tropfen-Design",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "rc-stunt-truck-mit-schaumstoffreifen-724288",
+   "titel": "RC Stunt Truck mit Schaumstoffreifen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kupfer-lowe-dekoration-623200",
+   "titel": "Kupfer-Löwe Dekoration",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "retro-brusttasche-fur-herren-606500",
+   "titel": "Retro-Brusttasche für Herren",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": "retro-brusttasche-aus-rindsleder-626600",
+   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
+  },
+  {
+   "handle": "schaumstoff-drohne-mit-schwerkraft-illusion-601000",
+   "titel": "Schaumstoff-Drohne mit Schwerkraft-Illusion",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "bugelfreies-langarm-polohemd-fur-herren-604700",
+   "titel": "Bügelfreies Langarm-Polohemd für Herren",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "sommerkleid-sole-casual-midi-raglan-armel",
+   "titel": "Sommerkleid «Sole» · Casual Midi, Raglan-Ärmel",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Saison (Sommerware)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "zweiteiler-ruschen-top-langer-rock-622800",
+   "titel": "Zweiteiler: Rüschen-Top & langer Rock",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "fressnapf-katze-schrag-erhoht-keramik-616800",
+   "titel": "Fressnapf Katze schräg & erhöht Keramik",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "halsband-mit-glocke-und-blumen-design-050368",
+   "titel": "Halsband mit Glocke und Blumen-Design",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "leinenhemd-fur-herren-im-chinesischen-stil-624000",
+   "titel": "Leinenhemd für Herren im chinesischen Stil",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "pilzsammel-taschen-set-421313",
+   "titel": "Pilzsammel-Taschen-Set",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "damenuhr-bellevue-b39-35-mm-295895",
+   "titel": "Damenuhr Bellevue B39 (Ø 35 mm)",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Lieferant beendet (BigBuy)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "gymnastikschuhe-fur-damen-601200",
+   "titel": "Gymnastikschuhe für Damen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "koreanische-campus-laufschuhe-e17e6f",
+   "titel": "Koreanische Campus Laufschuhe",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "silikon-hangetasche-fur-lockenstab-622400",
+   "titel": "Silikon-Hängetasche für Lockenstab",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "warme-wasserdichte-high-top-winterschuhe-fur-d-825024",
+   "titel": "Warme, wasserdichte High-Top Winterschuhe für Damen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "warmeschutz-weste-fur-hunde-608500",
+   "titel": "Wärmeschutz Weste für Hunde",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "retro-super-console-x-cube-058112",
+   "titel": "Retro-Konsole X Cube mit HDMI und mehreren Anschlüssen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "strand-sandalen-doree-metallic-riemchen-flach",
+   "titel": "Strand-Sandalen «Dorée» · Metallic-Riemchen, Flach",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Saison (Sommerware)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kariertes-familien-pyjama-set-mit-hirschgeweih-616100",
+   "titel": "Kariertes Familien-Pyjama-Set mit Hirschgeweih",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "weihnachts-pyjama-sets-fur-die-ganze-familie-613100",
+   "titel": "Weihnachts Pyjama-Sets für die ganze Familie",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "leuchtendes-diamond-painting-fur-erwachsene-557376",
+   "titel": "Leuchtendes Diamond Painting für Erwachsene",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "thermohose-mit-knieschutz-618600",
+   "titel": "Thermohose mit Knieschutz",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "personalisierbare-kopfhorer-a8ab40",
+   "titel": "Personalisierbare Kopfhörer",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -681,152 +1273,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "rc-schaumstoff-flugzeug-fur-stunts-619700",
-   "titel": "RC Schaumstoff-Flugzeug für Stunts",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "rc-stunt-truck-mit-schaumstoffreifen-724288",
-   "titel": "RC Stunt Truck mit Schaumstoffreifen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "herren-weste-mit-drachen-skala-muster-609600",
-   "titel": "Herren Weste mit Drachen-Skala Muster",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "handy-schutzfolie-mit-anime-stickern-968512",
-   "titel": "Konsolen- & Controller-Skin für PS5 · Aufkleber-Set",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "leuchtendes-diamond-painting-fur-erwachsene-557376",
-   "titel": "Leuchtendes Diamond Painting für Erwachsene",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "lederjacke-im-korean-style-fur-herren-636600",
-   "titel": "Lederjacke im Korean Style für Herren",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "lauflern-socken-mit-grip-288576",
-   "titel": "Lauflern-Socken mit Grip",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "turkis-ohrringe-fur-frauen-614800",
-   "titel": "Türkis-Ohrringe für Frauen",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "englische-madchenlederschuhe-mit-weichsohle-605700",
-   "titel": "Englische Mädchenlederschuhe mit Weichsohle",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "rotes-schaumstoff-flugzeug-mit-elektromotor-860418",
-   "titel": "Rotes Schaumstoff-Flugzeug mit Elektromotor",
+   "handle": "pgm-golfschlager-holz-fur-damen-und-herren-604000",
+   "titel": "PGM Golfschläger (Holz) für Damen und Herren",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -837,28 +1285,12 @@
    ],
    "grund": "Grund unbekannt (kein Grund-Tag)",
    "behebbar": true,
-   "ersatz": "blaues-schaumstoff-flugzeug-mit-elektromotor-239681",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.6)"
-  },
-  {
-   "handle": "q36-clip-on-bluetooth-kopfhorer-mit-gerauschun-634400",
-   "titel": "Q36 Clip-on Bluetooth Kopfhörer mit Geräuschunterdrückung",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "blutstillendes-pulver-fur-hunde-und-katzenkral-613600",
-   "titel": "Blutstillendes Pulver für Hunde- und Katzenkrallen",
+   "handle": "rc-schaumstoff-flugzeug-fur-stunts-619700",
+   "titel": "RC Schaumstoff-Flugzeug für Stunts",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -889,8 +1321,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "bugelfreies-langarm-polohemd-fur-herren-604700",
-   "titel": "Bügelfreies Langarm-Polohemd für Herren",
+   "handle": "vintage-patchwork-hosen-628900",
+   "titel": "Vintage-Patchwork-Hosen",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -905,8 +1337,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "sommerkleid-sole-casual-midi-raglan-armel",
-   "titel": "Sommerkleid «Sole» · Casual Midi, Raglan-Ärmel",
+   "handle": "kostum-konig-fgss4231k",
+   "titel": "Kostüm König · Kindergrösse",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -915,174 +1347,14 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Saison (Sommerware)",
+   "grund": "bewusst nicht bei Google (Kostüm)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "zweiteiler-ruschen-top-langer-rock-622800",
-   "titel": "Zweiteiler: Rüschen-Top & langer Rock",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "dr-japanische-sakura-creme-178242",
-   "titel": "DR Japanische Sakura Creme",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "2-teilige-mesh-bluse-resille-langarm-mit-hollow-out",
-   "titel": "2-teilige Mesh-Bluse «Résille» – Langarm mit Hollow-out",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Saison (Sommerware)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "auto-schiebedach-ablaufreiniger-614500",
-   "titel": "Auto Schiebedach-Ablaufreiniger",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "3d-muster-hoodie-fur-herren-624800",
-   "titel": "3D Muster Hoodie für Herren",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "retro-overknee-stiefel-fur-damen-623500",
-   "titel": "Retro Overknee-Stiefel für Damen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "leinen-set-lino-weste-weite-hose",
-   "titel": "Set «Lino» · Weste + Hose mit geradem Bein",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Saison (Sommerware)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "gymnastikschuhe-fur-damen-601200",
-   "titel": "Gymnastikschuhe für Damen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "koreanische-campus-laufschuhe-e17e6f",
-   "titel": "Koreanische Campus Laufschuhe",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "silikon-hangetasche-fur-lockenstab-622400",
-   "titel": "Silikon-Hängetasche für Lockenstab",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "retro-tang-hemd-im-chinesischen-stil-616000",
-   "titel": "Retro-Tang-Hemd im chinesischen Stil",
+   "handle": "winter-leggings-mit-pfirsichpo-effekt-622400",
+   "titel": "Winter Leggings mit Pfirsichpo-Effekt",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -1113,136 +1385,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "strand-sandalen-doree-metallic-riemchen-flach",
-   "titel": "Strand-Sandalen «Dorée» · Metallic-Riemchen, Flach",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Saison (Sommerware)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "intelligenter-futterautomat-mit-keramiknapf-200640",
-   "titel": "Intelligenter Futterautomat mit Keramiknapf",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "buro-nickerchen-kissen-fur-den-schreibtisch-635600",
-   "titel": "Büro-Nickerchen Kissen für den Schreibtisch",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "fajas-colombianas-postpartum-shapewear-889346",
-   "titel": "Fajas Colombianas Postpartum Shapewear",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "herren-sneaker-korean-style-atmungsaktiv-961984",
-   "titel": "Herren Sneaker Korean Style Atmungsaktiv",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "rotlicht-therapie-gurt-fur-katzen-hunde-612900",
-   "titel": "Rotlicht-Therapie-Gurt für Katzen & Hunde",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "rechtlich ausgeschlossen (Heilaussage)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "thermohose-mit-knieschutz-618600",
-   "titel": "Thermohose mit Knieschutz",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kupferarmreif-mit-bunten-zirkonia-einlagen-614900",
-   "titel": "Kupferarmreif mit bunten Zirkonia-Einlagen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "vintage-spitzen-tischdecke-wei-schwarz-140-cm-624800",
-   "titel": "Vintage Spitzen Tischdecke – Weiss/Schwarz, 140 cm",
+   "handle": "mattes-portugiesisches-besteck-set-24-teilig-059968",
+   "titel": "Mattes portugiesisches Besteck-Set (24-teilig)",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -1289,6 +1433,150 @@
    "ersatz_art": ""
   },
   {
+   "handle": "fledermaus-lampe-631400",
+   "titel": "Fledermaus-Lampe",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "waschmaschinen-untergestell-mit-rollen-2-stk-306370",
+   "titel": "Waschmaschinen-Untergestell mit Rollen (2 Stk.)",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "buro-nickerchen-kissen-fur-den-schreibtisch-635600",
+   "titel": "Büro-Nickerchen Kissen für den Schreibtisch",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "leinen-set-lino-weste-weite-hose",
+   "titel": "Set «Lino» · Weste + Hose mit geradem Bein",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Saison (Sommerware)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "mesh-haartrockenhaube-fur-locken-627900",
+   "titel": "Mesh-Haartrockenhaube für Locken",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "herren-sneaker-korean-style-atmungsaktiv-961984",
+   "titel": "Herren Sneaker Korean Style Atmungsaktiv",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "nagelverlangerungs-gel-set-198336",
+   "titel": "Nagelverlängerungs-Gel-Set",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": "nagelverlangerungs-set-mit-gel-63b69c",
+   "ersatz_art": "Zwilling (Ähnlichkeit 1.0)"
+  },
+  {
+   "handle": "lauflern-socken-mit-grip-288576",
+   "titel": "Lauflern-Socken mit Grip",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "turkis-ohrringe-fur-frauen-614800",
+   "titel": "Türkis-Ohrringe für Frauen",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "kabelloser-spliss-trimmer-fur-langes-haar-353346",
    "titel": "Kabelloser Spliss-Trimmer für langes Haar",
    "status": "DRAFT",
@@ -1305,8 +1593,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "retro-kordelanzug-607600",
-   "titel": "Retro-Kordelanzug",
+   "handle": "intelligenter-futterautomat-mit-keramiknapf-200640",
+   "titel": "Intelligenter Futterautomat mit Keramiknapf",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -1316,22 +1604,6 @@
     "Google-Suche"
    ],
    "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kostum-hosenanzug-fgss3865",
-   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -1355,6 +1627,22 @@
   {
    "handle": "baby-lauflernschuhe-mit-streifen-35f5fd",
    "titel": "Baby Lauflernschuhe mit Streifen",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "q36-clip-on-bluetooth-kopfhorer-mit-gerauschun-634400",
+   "titel": "Q36 Clip-on Bluetooth Kopfhörer mit Geräuschunterdrückung",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -1401,8 +1689,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "pilzsammel-taschen-set-421313",
-   "titel": "Pilzsammel-Taschen-Set",
+   "handle": "fajas-colombianas-postpartum-shapewear-889346",
+   "titel": "Fajas Colombianas Postpartum Shapewear",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -1411,126 +1699,14 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "nagelverlangerungs-gel-set-198336",
-   "titel": "Nagelverlängerungs-Gel-Set",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": "nagelverlangerungs-set-mit-gel-63b69c",
-   "ersatz_art": "Zwilling (Ähnlichkeit 1.0)"
-  },
-  {
-   "handle": "kostum-konig-fgss4231k",
-   "titel": "Kostüm König · Kindergrösse",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "fressnapf-katze-schrag-erhoht-keramik-616800",
-   "titel": "Fressnapf Katze schräg & erhöht Keramik",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
    "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "warmeschutz-weste-fur-hunde-608500",
-   "titel": "Wärmeschutz Weste für Hunde",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "pgm-golfschlager-holz-fur-damen-und-herren-604000",
-   "titel": "PGM Golfschläger (Holz) für Damen und Herren",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "halsband-mit-glocke-und-blumen-design-050368",
-   "titel": "Halsband mit Glocke und Blumen-Design",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "weihnachts-pyjama-sets-fur-die-ganze-familie-613100",
-   "titel": "Weihnachts Pyjama-Sets für die ganze Familie",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "leinenhemd-fur-herren-im-chinesischen-stil-624000",
-   "titel": "Leinenhemd für Herren im chinesischen Stil",
+   "handle": "manner-geldborse-mit-tri-fold-design-607600",
+   "titel": "Männer-Geldbörse mit Tri-Fold-Design",
    "status": "ACTIVE",
    "google_kanal": false,
    "sitz": 1,
@@ -1561,168 +1737,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "personalisierbare-kopfhorer-a8ab40",
-   "titel": "Personalisierbare Kopfhörer",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "winter-leggings-mit-pfirsichpo-effekt-622400",
-   "titel": "Winter Leggings mit Pfirsichpo-Effekt",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "mattes-portugiesisches-besteck-set-24-teilig-059968",
-   "titel": "Mattes portugiesisches Besteck-Set (24-teilig)",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "retro-super-console-x-cube-058112",
-   "titel": "Retro-Konsole X Cube mit HDMI und mehreren Anschlüssen",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "fledermaus-lampe-631400",
-   "titel": "Fledermaus-Lampe",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "zirkon-ring-mit-silikon-einlage-im-tropfen-des-610900",
-   "titel": "Zirkon-Ring mit Silikon-Einlage im Tropfen-Design",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kupfer-lowe-dekoration-623200",
-   "titel": "Kupfer-Löwe Dekoration",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "retro-brusttasche-fur-herren-606500",
-   "titel": "Retro-Brusttasche für Herren",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": "retro-brusttasche-aus-rindsleder-626600",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
-  },
-  {
-   "handle": "lenkrad-aufsatz-fur-ps5-controller-610500",
-   "titel": "Lenkrad-Aufsatz für PS5-Controller",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "manner-geldborse-mit-tri-fold-design-607600",
-   "titel": "Männer-Geldbörse mit Tri-Fold-Design",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "damenuhr-bellevue-b39-35-mm-295895",
-   "titel": "Damenuhr Bellevue B39 (Ø 35 mm)",
+   "handle": "rotlicht-therapie-gurt-fur-katzen-hunde-612900",
+   "titel": "Rotlicht-Therapie-Gurt für Katzen & Hunde",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -1731,7 +1747,7 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Lieferant beendet (BigBuy)",
+   "grund": "rechtlich ausgeschlossen (Heilaussage)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
