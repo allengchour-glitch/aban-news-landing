@@ -386984,3 +386984,5 @@
 67948086362503	heben	25.90	37.90	29.92	2026-12-02	naturlatex-nackenkissen-f55581
 67948086428039	heben	25.90	41.90	33.71	2026-12-02	naturlatex-nackenkissen-f55581
 67948086460807	heben	25.90	37.90	29.92	2026-12-02	naturlatex-nackenkissen-f55581
+67948086329735	heben	25.90	28.90	22.74	2026-12-02	kopfkissen-fur-nackenstutze-hotellerie-qualita-7a4319
+67948086231431	sperren	25.90	61.90	49.31	2026-12-02	kopfkissen-fur-nackenstutze-hotellerie-qualita-7a4319
