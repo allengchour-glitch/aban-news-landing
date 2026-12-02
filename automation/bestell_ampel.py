@@ -134,7 +134,7 @@ def selbsttest():
     return 0 if ok else 1
 
 
-def main():
+def _bestellungen():
     try:
         tok = open("/tmp/cj_shop_token.txt").read().strip()
     except Exception as e:
@@ -240,6 +240,23 @@ def main():
             st += f_zusatz
         teile.append(f"#{nr} {alt} CHF {float(o['totalPriceSet']['shopMoney']['amount']):.2f} → {st}{warn}")
     print(f"BESTELLUNGEN: {len(nodes)} offen · " + " | ".join(teile))
+
+
+def _freunde():
+    """02.12.2026 (Betreiber «5 fr geschenk code …»): eine Zeile «FREUNDE: …» (nur lesen; ⚠️, wenn ein Dankeschön fällig ist). Fehler hier dürfen die Bestell-Ampel nie stören."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import freunde_trustpilot_0312 as F
+        gql, th = F.netz()
+        print(F.zeile(gql, th))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print(f"FREUNDE: unklar ({type(e).__name__})")
+
+
+def main():
+    _bestellungen()
+    _freunde()
+
 
 if __name__ == "__main__":
     sys.exit(selbsttest()) if "--selbsttest" in sys.argv else main()
