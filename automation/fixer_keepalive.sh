@@ -2746,6 +2746,7 @@ fi
   if [ -f "$REPO/automation/klinge_ch_wache.py" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$KLW" 2>/dev/null || echo 0) ))
     if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$KLW" || still_gestorben "$KLW"; then   # 14.10.: START/FERTIG im Skript
+      KLW_VORIG=$(letzter_lauf "$KLW")   # 02.12.: Block des VORIGEN Laufs lesen, BEVOR der neue seine START-Marke schreibt
       touch "$KLW"   # 21.09.2026: Anspruch VOR dem Start — die Tor-Frage ist das Log-Alter, und ein Lauf, der erst nach Minuten schreibt (oder am Shopify-Platz wartet), wurde nach 120 s ein zweites Mal gestartet (Bewertungs-Import 2x gemessen)
       # Umleitung hinter dem Schloss und mit `>>` — siehe wahlversprechen oben.
       ( cd "$REPO" && setsid bash -c \
@@ -2754,7 +2755,7 @@ fi
       # Ergebnis des VORIGEN Laufs melden, nicht den Start (Lehre 15.09.). Die Wache
       # meldet «unklar» statt Ruhe, wenn sie ihre Quelle nicht lesen kann — das ist
       # der Zustand, der hier sichtbar werden MUSS.
-      if [ -s "$KLW" ] && tail -n 25 "$KLW" | grep -q "Traceback\|Error:\|unklar"; then
+      if [ -s "$KLW" ] && printf '%s\n' "$KLW_VORIG" | grep -q "Traceback\|Error:\|unklar"; then   # 02.12.: nur der VORIGE Lauf (vor dem Start gelesen) — «tail -n 25» zog eine 5 Tage alte unklar-Zeile (Fehlalarm 08:00)
         echo "$(date -u +%H:%M) ⚠️ Klingen-Wache: letzter Lauf unklar ($KLW)"
       elif [ -s "$KLW" ]; then
         echo "$(date -u +%H:%M) $(grep 'KLINGEN-WACHE' "$KLW" | tail -n 1)"

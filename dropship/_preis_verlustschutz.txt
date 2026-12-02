@@ -385865,3 +385865,6 @@
 68122363691399	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
 68122363756935	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
 68122363822471	heben	25.90	27.90	21.78	2026-12-02	mini-malset-15x20-gerahmt-6-teilig-6-stuck-639700
+68122532249991	heben	26.90	46.90	37.34	2026-12-02	fressnapf-aus-bambusholz-mit-bogen-design-533b17
+68122532315527	heben	24.90	31.90	25.22	2026-12-02	fressnapf-aus-bambusholz-mit-bogen-design-533b17
+67844303421831	heben	25.90	26.90	21.04	2026-12-02	zero-pressure-cloud-kissen-608600
