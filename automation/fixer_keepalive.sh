@@ -2775,8 +2775,18 @@ fi
           "exec 9>/tmp/lock_saison_ware.lock; flock -n 9 || exit 0; exec >> \"$SWW\" 2>&1; \
            exec python3 automation/saison_ware_wache.py --live" 9>&- & )
     fi
-    [ -s "$SWW" ] && tail -n 5 "$SWW" | grep -q "unklar" && echo "$(date -u +%H:%M) ⚠️ Saison-Ware-Wache: letzter Lauf unklar ($SWW)"
-    [ -s "$SWW" ] && grep "SAISON-WARE:" "$SWW" | tail -n 1 | grep -v "unklar"
+    # 02.12.: Lauf-Block (START/FERTIG) statt tail-Fenster; Ergebniszeile nur EINMAL je Lauf — bisher wiederholte jeder Tick die letzte Zeile (22× gemessen)
+    SWB=$(letzter_lauf "$SWW")
+    if printf '%s\n' "$SWB" | grep -q "unklar"; then
+      echo "$(date -u +%H:%M) ⚠️ Saison-Ware-Wache: letzter Lauf unklar ($SWW)"
+    else
+      SWM=$(printf '%s\n' "$SWB" | grep -a "SAISON-WARE:" | tail -n 1)
+      SWK="$(grep -ac '^START ' "$SWW" 2>/dev/null) $(grep -ac 'SAISON-WARE:' "$SWW" 2>/dev/null)"
+      if [ -n "$SWM" ] && [ "$SWK" != "$(cat /tmp/_saison_ware_gemeldet 2>/dev/null)" ]; then
+        echo "$SWK" > /tmp/_saison_ware_gemeldet
+        echo "$(date -u +%H:%M) $SWM"
+      fi
+    fi
   fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an

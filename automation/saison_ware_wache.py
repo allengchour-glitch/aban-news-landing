@@ -267,13 +267,23 @@ def main():
     if "--zurueck" in sys.argv:
         zurueck(sys.argv[sys.argv.index("--zurueck") + 1] if len(sys.argv) > sys.argv.index("--zurueck") + 1 else "advent")
         return 0
+    live = "--live" in sys.argv
+
+    def jetzt():
+        return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if live:  # Aufseher-Marken (letzter_lauf): «START » NUR als erste Zeile des Laufs, «FERTIG rc=» als letzte
+        print(f"START {jetzt()} saison_ware_wache", flush=True)
     try:
-        meld = lauf("--live" in sys.argv, dt.date.today())
+        meld = lauf(live, dt.date.today())
     except Exception as e:  # noqa: BLE001
         print(f"SAISON-WARE: unklar ({type(e).__name__}: {str(e)[:70]})")
+        if live:
+            print(f"FERTIG rc=0 {jetzt()}")
         return 0
     if meld:
         print("SAISON-WARE: " + " · ".join(meld))
+    if live:
+        print(f"FERTIG rc=0 {jetzt()}")
     return 0
 
 
