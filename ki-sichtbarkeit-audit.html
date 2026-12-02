@@ -157,8 +157,8 @@ var URL_=(window.ABAN_CHECKOUT&&window.ABAN_CHECKOUT.AUDIT_BUY_URL)||"";
 (function(){var b=document.getElementById("buybtn");
 function kaufziel(u){
   if(typeof u!=="string")return "";
-  u=u.trim();if(!u||/[\u0000-\u0020\u007f]/.test(u))return "";
-  try{var ziel=new URL(u);return ziel.protocol==="https:"&&!ziel.username&&!ziel.password?u:"";}catch(e){return "";}
+  u=u.trim();if(!/^https:\/\//i.test(u)||/[\u0000-\u0020\u007f]/.test(u))return "";
+  try{var ziel=new URL(u);return ziel.protocol==="https:"&&!ziel.username&&!ziel.password?ziel.href:"";}catch(e){return "";}
 }
 function scharf(u,preis){
   u=kaufziel(u);if(!u)return;
