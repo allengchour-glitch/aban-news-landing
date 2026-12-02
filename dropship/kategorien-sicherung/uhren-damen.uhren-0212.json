@@ -1,0 +1,25 @@
+{
+ "id": "gid://shopify/Collection/690801869185",
+ "title": "Damenuhren",
+ "ruleSet": {
+  "appliedDisjunctively": true,
+  "rules": [
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Damenuhr"
+   },
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Damen-Uhr"
+   },
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Damen Uhr"
+   }
+  ]
+ },
+ "productsCount": 431
+}

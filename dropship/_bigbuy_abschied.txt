@@ -304,3 +304,5 @@ gid://shopify/Product/16745117286791	Abtropf-Schneidebrett mit Silikon-Einsatz
 gid://shopify/Product/16747865047431	4-in-1-USB-Stick für iPhone und Android
 gid://shopify/Product/16748301615495	Gaming-Maus, kabelgebunden, 12000 DPI
 gid://shopify/Product/16750382645639	120 farbige Buntstifte aus Rosewood
+gid://shopify/Product/16750780449159	Multifunktionale Messenger-Geldbörse mit Verschluss
+gid://shopify/Product/16750780711303	Crossbody Schultertasche mit Schleife

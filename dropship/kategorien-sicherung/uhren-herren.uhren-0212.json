@@ -1,0 +1,25 @@
+{
+ "id": "gid://shopify/Collection/690801836417",
+ "title": "Herrenuhren",
+ "ruleSet": {
+  "appliedDisjunctively": true,
+  "rules": [
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Herrenuhr"
+   },
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Herren-Uhr"
+   },
+   {
+    "column": "TITLE",
+    "relation": "CONTAINS",
+    "condition": "Herren Uhr"
+   }
+  ]
+ },
+ "productsCount": 743
+}
