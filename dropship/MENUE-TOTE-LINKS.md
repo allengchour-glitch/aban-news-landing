@@ -645,4 +645,3 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/party-deko-ch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/hochzeitsgeschenke` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/retro-vintage` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
-- `/collections/eu-lager-schnell` — veroeffentlicht, aber KEIN kaufbares Produkt (productsCount meldet 300 — zaehlt Entwuerfe mit)
