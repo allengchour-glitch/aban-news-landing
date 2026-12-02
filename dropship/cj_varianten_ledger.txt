@@ -63313,3 +63313,135 @@ verstellbarer-hundenapf-mit-hebefunktion-609100 · 2026-11-30T05:59:52.328Z · U
 netzwerk-extender-300-meter-signalverstarker-276800 · 2026-11-30T05:59:55.956Z · UEBERSPRUNGEN · vorläufig: SKU-Deckel erreicht (5 in 20 Stunden)
 bogenwinkel-hole-positioner-aus-legierung-e9778b · 2026-11-30T06:00:04.061Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
 firecow-schnelllade-dockingstation-60c48e · 2026-11-30T06:00:09.441Z · UEBERSPRUNGEN · vorläufig: SKU-Deckel erreicht (5 in 20 Stunden)
+nordeuropaisches-teppichmuster-30-60-cm-150-30-618600 · 2026-12-02T17:05:20.064Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (96 > 40) — später, wenn das Tageskontingent reicht
+tierfussabdruck-pad-fur-katzen-100-70-cm-7bc9f7 · 2026-12-02T17:05:20.385Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Size» gleich
+winter-cashmere-haustierjacke-600400 · 2026-12-02T17:05:20.516Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (80 > 40) — später, wenn das Tageskontingent reicht
+titanstahl-adlerring-mit-edelstein-639800 · 2026-12-02T17:05:22.209Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+taktischer-becher-mit-magazin-design-634600 · 2026-12-02T17:05:22.210Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+fischschuppen-scraper-c60881 · 2026-12-02T17:05:22.217Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+sportliche-quarzuhr-mit-stahlband-260544 · 2026-12-02T17:35:26.149Z · UEBERSPRUNGEN · zurückgestellt: Auswahl nicht baubar: Übersetzung macht Werte von «Color» gleich
+kunstleder-crossbody-umhangetasche-fur-herren-926784 · 2026-12-02T17:35:28.933Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+madchen-leder-schuhe-britischer-stil-610800 · 2026-12-02T17:35:28.942Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (48 > 40) — später, wenn das Tageskontingent reicht
+leuchtende-kinderschlappen-604500 · 2026-12-02T17:35:28.949Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (50 > 40) — später, wenn das Tageskontingent reicht
+stretch-tuch-fur-kopf-und-haar-638600 · 2026-12-02T17:35:30.573Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (44 > 40) — später, wenn das Tageskontingent reicht
+holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808 · 2026-12-02T18:05:41.861Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"A"},{"option":"Modell","wert":"GT040 
+leder-geldborse-mit-doppel-id-fenster-und-rfid-253376 · 2026-12-02T18:05:42.410Z · GESCHRIEBEN · 4 Varianten
+schwarz-braune-business-schultertasche-aus-pu-985344 · 2026-12-02T18:05:42.887Z · GESCHRIEBEN · 2 Varianten
+herren-fussball-schuhe-897728 · 2026-12-02T18:05:43.775Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (60 > 40) — später, wenn das Tageskontingent reicht
+rindsleder-umhangetasche-retro-braun-905216 · 2026-12-02T18:05:44.317Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+taktische-outdoor-weste-aus-800d-oxford-8410bb · 2026-12-02T18:05:46.567Z · GESCHRIEBEN · 5 Varianten
+sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360 · 2026-12-02T18:05:48.188Z · GESCHRIEBEN · 5 Varianten
+anti-diebstahl-crossbody-tasche-fur-herren-608200 · 2026-12-02T18:05:58.196Z · GESCHRIEBEN · 12 Varianten
+standkollar-fleece-workjacke-fur-manner-628900 · 2026-12-02T18:35:47.765Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (90 > 40) — später, wenn das Tageskontingent reicht
+wasserdichte-lenkertasche-7-l-08d8ed · 2026-12-02T18:35:48.279Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+retro-kunstleder-gurtel-mit-stierkopf-schnalle-125-cm-600000 · 2026-12-02T18:35:49.332Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (78 > 40) — später, wenn das Tageskontingent reicht
+leichter-schal-aus-kaschmirimitat-616200 · 2026-12-02T18:35:49.989Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (42 > 40) — später, wenn das Tageskontingent reicht
+kinder-badeschuhe-603300 · 2026-12-02T18:35:50.793Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (72 > 40) — später, wenn das Tageskontingent reicht
+leoparden-print-wolltrenchcoat-locker-geschnit-625600 · 2026-12-02T18:35:50.950Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+multifunktionale-elektronische-uhr-mit-feuerze-427136 · 2026-12-02T18:35:54.709Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"90":{"linien":0,"urteil":"nicht_lieferbar"}})
+kleine-quadratische-crossbody-umhangetasche-c43566 · 2026-12-02T18:35:56.737Z · GESCHRIEBEN · 6 Varianten
+heizhandschuhe-fur-outdoor-und-radfahren-618800 · 2026-12-02T18:35:58.281Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"1 Soft Style"},{"option":"Modell","we
+leichte-canvas-umhangetasche-fur-herren-377152 · 2026-12-02T18:35:58.758Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (68 > 40) — später, wenn das Tageskontingent reicht
+langer-trenchcoat-im-robe-stil-fur-plus-size-609500 · 2026-12-02T18:36:00.476Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81 · 2026-12-02T18:36:01.213Z · GESCHRIEBEN · 5 Varianten
+leichte-umhangetasche-fur-herren-33-21-10-cm-601700 · 2026-12-02T18:36:02.587Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+taillengurtel-shapewear-mit-reissverschluss-604300 · 2026-12-02T18:36:04.555Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (49 > 40) — später, wenn das Tageskontingent reicht
+herren-wanderschuhe-weiche-sohle-314880 · 2026-12-02T18:36:06.196Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (74 > 40) — später, wenn das Tageskontingent reicht
+gymtasche-mini-urban-simplicity-198144 · 2026-12-02T18:36:10.596Z · GESCHRIEBEN · 12 Varianten
+smartwatch-mit-herzfrequenz-blutsauerstoff-tel-606900 · 2026-12-02T18:36:14.329Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Gold And Steel Color"},{"option":"Farb
+portabler-baby-organizer-mit-mehreren-fachern-627000 · 2026-12-02T18:36:20.687Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Animal World"},{"option":"Farbe","wert
+smartwatch-fur-sport-outdoor-623400 · 2026-12-02T18:36:21.062Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"G5 Black Silicone"},{"option":"Farbe",
+tassel-schal-aus-kaschmir-optik-rot-634200 · 2026-12-02T18:36:22.553Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (56 > 40) — später, wenn das Tageskontingent reicht
+trainings-fitness-schuhe-622200 · 2026-12-02T18:36:22.826Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (76 > 40) — später, wenn das Tageskontingent reicht
+leoparden-print-mantel-mit-langer-passform-602700 · 2026-12-02T18:36:24.170Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+weisser-woll-und-kaschmir-schal-mit-pompons-600800 · 2026-12-02T18:36:27.536Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"Milky White"},{"option":"Farbe","wert"
+quadratisches-seiden-halstuch-638000 · 2026-12-02T18:36:29.398Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (50 > 40) — später, wenn das Tageskontingent reicht
+leder-tanzschuhe-fur-square-und-latin-dance-638000 · 2026-12-02T18:36:30.971Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (66 > 40) — später, wenn das Tageskontingent reicht
+kopftuch-aus-modal-baumwolle-mit-marmor-print-609900 · 2026-12-02T18:36:32.533Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (63 > 40) — später, wenn das Tageskontingent reicht
+wollschal-dreieck-winter-611000 · 2026-12-02T18:36:41.161Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"01 Black"},{"option":"Farbe","wert":"0
+vier-panel-seidenschal-aus-echter-seide-628800 · 2026-12-02T18:36:42.925Z · UEBERSPRUNGEN · zurückgestellt: viele CJ-Varianten (41 > 40) — später, wenn das Tageskontingent reicht
+leder-bauchtasche-vintage-hellbraun-638300 · 2026-12-02T18:36:45.475Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+interaktives-katzenspielzeug-mit-rotierender-s-627400 · 2026-12-02T18:36:45.675Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kuchengewurzbehalter-aus-holz-und-glas-677952 · 2026-12-02T18:36:46.985Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+manikure-3d-spray-paint-gel-12-farben-set-627712 · 2026-12-02T18:36:47.227Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+aufbewahrungsbehalter-fur-waschmittel-pods-mit-619400 · 2026-12-02T18:36:48.067Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+parfum-mit-grunem-duft-im-eulen-design-624000 · 2026-12-02T18:36:48.826Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ultradunne-magsafe-powerbank-10-000-mah-627600 · 2026-12-02T18:36:50.270Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"148":{"linien":0,"urteil":"nicht_lieferbar"}})
+kabelloser-auto-staubsauger-628400 · 2026-12-02T18:36:50.353Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+automatischer-lockenstab-fur-langes-haar-542209 · 2026-12-02T18:36:51.870Z · UEBERSPRUNGEN · CJ ohne Daten (code 1602002)
+augenmassagegerat-gegen-augenringe-tranensacke-92edb3 · 2026-12-02T18:36:52.192Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mini-usb-stick-4gb-8gb-16gb-44926c · 2026-12-02T18:36:52.589Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+mechanischer-kuchen-timer-aus-edelstahl-278cfe · 2026-12-02T18:36:54.860Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+drohne-mit-optischer-fluss-technologie-626800 · 2026-12-02T18:36:55.370Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"430":{"linien":0,"urteil":"nicht_lieferbar"}})
+k-series-halsband-fur-haustiere-629200 · 2026-12-02T18:36:56.903Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+solar-powerbank-mit-kurbel-613600 · 2026-12-02T18:36:58.461Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"640":{"linien":0,"urteil":"nicht_lieferbar"}})
+dj-pult-dekoration-627600 · 2026-12-02T18:36:58.741Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+manueller-nudel-und-pastamacher-633600 · 2026-12-02T18:37:00.312Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+96-tasten-mechanisches-gaming-keyboard-413120 · 2026-12-02T18:37:01.122Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+brust-und-hufttasche-aus-vollnarbenleder-638400 · 2026-12-02T18:37:01.868Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+sitzkissen-aus-leder-636800 · 2026-12-02T18:37:01.893Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+magnetisches-kuhlschrankregal-mit-stufen-626900 · 2026-12-02T18:37:02.045Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+solar-powerbank-outdoor-609800 · 2026-12-02T18:37:02.841Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"440":{"linien":0,"urteil":"nicht_lieferbar"},"520":{"linien":0,"urte
+rosen-feuchtigkeitsserum-fur-das-gesicht-627700 · 2026-12-02T18:37:03.015Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+handgefertigte-perlenbrosche-vintage-029184 · 2026-12-02T18:37:03.680Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+memory-foam-sitzkissen-fur-hufte-po-608900 · 2026-12-02T18:37:04.181Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+lockige-cosplay-perucke-fur-den-ganzen-kopf-619200 · 2026-12-02T18:37:04.535Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+lassige-reise-bauchtasche-aus-leder-fur-herren-624700 · 2026-12-02T18:37:04.591Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+solar-outdoor-powerbank-mit-handkurbel-607200 · 2026-12-02T18:37:05.027Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"510":{"linien":0,"urteil":"nicht_lieferbar"}})
+kabelloses-ladegerat-mit-led-schreibtischlampe-626100 · 2026-12-02T18:37:05.229Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+universal-armlehnenpolster-fur-mittelkonsole-630900 · 2026-12-02T18:37:05.935Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+keramik-teekanne-rotes-kaiserreich-622500 · 2026-12-02T18:37:06.153Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+reisetasche-mit-gummiband-wasserdicht-36-55l-610700 · 2026-12-02T18:37:06.161Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+aroma-diffuser-mit-flammen-simulation-611000 · 2026-12-02T18:37:06.546Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+adressbuch-notizbuch-a5-636300 · 2026-12-02T18:37:08.103Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+20000-mah-powerbank-mit-digitalanzeige-626400 · 2026-12-02T18:37:08.326Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"455":{"linien":0,"urteil":"nicht_lieferbar"}})
+powerbank-20000-mah-mit-kabel-22-5w-fast-charg-624600 · 2026-12-02T18:37:09.290Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"270":{"linien":0,"urteil":"nicht_lieferbar"}})
+solar-powerbank-10000mah-mit-led-licht-618700 · 2026-12-02T18:37:09.294Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"420":{"linien":0,"urteil":"nicht_lieferbar"}})
+diy-set-fur-paracord-armbander-924416 · 2026-12-02T18:37:09.868Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+leder-organizer-mit-3-fachern-2-l-kapazitat-601000 · 2026-12-02T18:37:12.307Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+smart-aa-ladegerat-mit-8-lithium-akkus-606600 · 2026-12-02T18:37:13.642Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"235":{"linien":0,"urteil":"nicht_lieferbar"},"336":{"linien":0,"urte
+solar-powerbank-20000mah-mit-kabel-606200 · 2026-12-02T18:37:15.905Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"510":{"linien":0,"urteil":"nicht_lieferbar"},"560":{"linien":0,"urte
+faltbares-gemusebrett-mit-sieb-f6e204 · 2026-12-02T18:37:16.999Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+notizbuch-tree-of-life-9b0fe3 · 2026-12-02T18:37:17.453Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+aufbewahrungsrack-fur-modellauto-display-1-64-623100 · 2026-12-02T18:37:17.525Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+powerbank-mit-integriertem-kabel-225w-625900 · 2026-12-02T18:37:18.204Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"290":{"linien":0,"urteil":"nicht_lieferbar"},"500":{"linien":0,"urte
+notizbuch-planner-mit-fruchtprint-5ff9d1 · 2026-12-02T18:37:18.470Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+tasse-mit-heizplatte-wireless-charger-82431a · 2026-12-02T18:37:18.885Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+rhinestone-crystal-flower-teardrop-ohrringe-888898 · 2026-12-02T18:37:19.012Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+hunde-anti-schmutz-matte-furs-auto-862464 · 2026-12-02T18:37:19.050Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ender-3-karbon-kristall-silikon-glasplatte-fcb3f8 · 2026-12-02T18:37:19.781Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+a5-notizbuch-schutzhulle-aus-crazy-horse-leder-601500 · 2026-12-02T18:37:20.232Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+aroma-diffuser-luftbefeuchter-b87f52 · 2026-12-02T18:37:20.418Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wiederaufladbarer-smart-simulator-633400 · 2026-12-02T18:37:21.324Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+runde-glas-pendelleuchte-cream-wind-614100 · 2026-12-02T18:37:22.961Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+solar-powerbank-faltbar-20000-mah-659200 · 2026-12-02T18:37:23.312Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"760":{"linien":0,"urteil":"nicht_lieferbar"}})
+powerbank-mit-led-anzeige-20-000-mah-605600 · 2026-12-02T18:37:23.457Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"260":{"linien":0,"urteil":"nicht_lieferbar"},"435":{"linien":0,"urte
+baby-und-kinderkissen-mit-trennwand-610800 · 2026-12-02T18:37:23.652Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+kompakter-dosenoffner-a4762d · 2026-12-02T18:37:24.508Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+magnetische-kabellose-powerbank-621200 · 2026-12-02T18:37:24.852Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"140":{"linien":0,"urteil":"nicht_lieferbar"},"200":{"linien":0,"urte
+blauer-himmel-tassen-688832 · 2026-12-02T18:37:25.583Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+retro-strickdecke-mit-tigermotiv-613800 · 2026-12-02T18:37:26.084Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kabelloses-rgb-ladegerat-fur-s-auto-619200 · 2026-12-02T18:37:27.071Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+high-capacity-super-fast-lade-akku-609000 · 2026-12-02T18:37:27.721Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"220":{"linien":0,"urteil":"nicht_lieferbar"},"320":{"linien":0,"urte
+handgewobener-baumwoll-wandteppich-609100 · 2026-12-02T18:37:27.735Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+3-in-1-powerbank-mit-ac-stecker-10-000-mah-652800 · 2026-12-02T18:37:28.955Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"220":{"linien":0,"urteil":"nicht_lieferbar"}})
+automatischer-aroma-luftbefeuchter-475200 · 2026-12-02T18:37:29.333Z · UEBERSPRUNGEN · nur Fremdstecker (US/UK/AU/JP) bei CJ — nicht für die Schweiz (1 Varianten)
+smarter-futterspender-3l-fur-haustiere-625000 · 2026-12-02T18:37:29.340Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kuchen-schredder-aus-draht-abs-edelstahl-f6851b · 2026-12-02T18:37:30.276Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+mobelroller-fur-schwere-objekte-600000 · 2026-12-02T18:37:30.936Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+dreiteiliges-edelstahl-kochset-mit-glasdeckel-488000 · 2026-12-02T18:37:31.029Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+manschettenknopfe-holzbox-mit-klavierlack-fini-c42270 · 2026-12-02T18:37:31.417Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gesichtsmaske-mit-photon-technologie-639400 · 2026-12-02T18:37:31.856Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+doppel-port-luftkompressor-602300 · 2026-12-02T18:37:32.559Z · UEBERSPRUNGEN · nur Fremdstecker (US/UK/AU/JP) bei CJ — nicht für die Schweiz (1 Varianten)
+kupferrohrschneider-set-9-teilig-639700 · 2026-12-02T18:37:32.625Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+spieluhr-ballerina-schwan-aus-holz-634000 · 2026-12-02T18:37:34.099Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kuhlender-usb-towerlufter-mit-feuchtigkeitsfun-611700 · 2026-12-02T18:37:34.155Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+e58-faltbare-wifi-drohne-mit-fernsteuerung-685056 · 2026-12-02T18:37:35.027Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"500":{"linien":0,"urteil":"nicht_lieferbar"}})
+resin-vintage-fotoalbum-wohnraum-deko-629000 · 2026-12-02T18:37:36.594Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+drohne-mit-3-kameras-und-optischer-flusssteuer-379520 · 2026-12-02T18:37:37.341Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"460":{"linien":0,"urteil":"nicht_lieferbar"}})
+power-bank-mit-schnellladung-integriertem-kabe-601500 · 2026-12-02T18:37:37.629Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+handgemachte-schmetterlings-kunstnagel-spitz-603400 · 2026-12-02T18:37:38.472Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"70":{"linien":0,"urteil":"nicht_lieferbar"},"75":{"linien":0,"urteil
+spar-challenge-notizbuch-a5-mit-vorlagen-615900 · 2026-12-02T18:37:38.617Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
+nano-ion-dampf-gesichtsreiniger-767168 · 2026-12-02T18:37:38.894Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mini-usb-handwarmer-mit-magnetfunktion-639300 · 2026-12-02T18:37:40.423Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+6er-set-handtuchhalter-aus-zinklegierung-605300 · 2026-12-02T18:37:40.888Z · UEBERSPRUNGEN · vorläufig: KI-Dienst nicht erreichbar
