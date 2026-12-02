@@ -2838,6 +2838,21 @@ fi
       [ -n "$QZL_VORIG" ] && echo "$(date -u +%H:%M) $QZL_VORIG"
     fi
   fi
+  # 02.12.2026: KOLLEKTION-GEWICHT — Luft der grossen Kollektionsseiten bis zur Googlebot-Grenze (2 MiB). Das Menü (≈ 557 KB, 1'477 Links) steht auf JEDER Seite
+  # und wächst mit jedem Kategorie-Bau; gemessen: elektronik-technik Fussleiste ab Byte 1.82 M (Luft 281 KB ≈ 178 weitere Menüeinträge). ⚠️ ab Fussleiste > 1.95 M.
+  # Täglich, nur lesen (4 curl mit 6 s Pause). Gemeldet wird die Zeile des VORIGEN Laufs; Verlauf in dropship/_kollektion_gewicht.tsv.
+  KGW=/tmp/kollektion_gewicht.log
+  if [ -f "$REPO/automation/kollektion_gewicht.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$KGW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$KGW" || still_gestorben "$KGW"; then
+      KGW_VORIG=$(letzter_lauf "$KGW" | grep -a "KOLLEKTION-GEWICHT" | tail -n 1)
+      touch "$KGW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_kollektion_gewicht.lock; flock -n 9 || exit 0; exec >> \"$KGW\" 2>&1; \
+           exec timeout 300 python3 automation/kollektion_gewicht.py" 9>&- & )
+      [ -n "$KGW_VORIG" ] && echo "$(date -u +%H:%M) $KGW_VORIG"
+    fi
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
