@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 17:39 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 18:41 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 187 · **101 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 85 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 179 · **93 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 76, teilweise: 12, keine: 5; Preisspanne > 2×: 27) · 1 CJ-Variante: 85 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -25,8 +25,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsbaum-Elch Hundepullover (`weihnachtsbaum-elch-hundepullover-179136`) | 12 | 12 | 5.27–5.27 | 16.90 | Elk-XS, Elk-S, Elk-M, Elk-L |
 | Pet Sweater mit Retro-Pleats in Kontrastfarben (`pet-sweater-mit-retro-pleats-in-kontrastfarben-726336`) | 12 | 12 | 3.16–4.21 | 16.90 | Color Contrast Check-S, Color Contrast Check-M, Color Contrast Check-L, Color Contrast Check-XL |
 | Yoga- und Sporttasche (`yoga-und-sporttasche-cb873a`) | 12 | 12 | 4.31–4.68 | 20.90 | Green Fitness Bag L, Black Fitness Bag M, Pink Fitness Bag L, Green Fitness Bag M |
-| Gymtasche Mini – Urban Simplicity (`gymtasche-mini-urban-simplicity-198144`) | 12 | 12 | 3.79–4.31 | 20.90 | Dark blue medium, Black large, Purple large, Rose Red medium |
-| Anti-Diebstahl-Crossbody-Tasche für Herren (`anti-diebstahl-crossbody-tasche-fur-herren-608200`) | 12 | 12 | 3.1–7.0 | 29.90 | Blue-Single package, Black-Single package, Light Brown-Single package, Gray-Single package |
 | Herrenmessenger Tasche (`herrenmessenger-tasche-08c757`) | 12 | 12 | 5.74–8.7 | 27.90 | Brown-Vertical-XL, Black-Vertical-XL, Brown-Horizontal-L, Brown-Vertical-L |
 | Flüssige Foundation – Porzellan bis Mocha (`flussige-foundation-porzellan-bis-mocha-4dd6fb`) | 12 | 12 | 4.53–4.53 | 16.90 | 110 Truffle, 102 Nude, 101 Porcelain, 106 Warm Sun |
 | Digitales Zeichen-Tablet mit 10-Zoll-Panel (`digitales-zeichen-tablet-mit-10-zoll-panel-148160`) | 11 | 11 | 7.66–41.74 | 73.90 | Pen, BlueA15PRO, BlackS640, BlueA15 |
@@ -58,7 +56,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`) | 6 | 6 | 8.29–30.73 | 50.90 | 2pcs Coffee, 3pcs Coffee, 2pcs White, 3pcs White |
 | Vintage Notizbuch aus Rinderleder (`vintage-notizbuch-aus-rinderleder-299008`) | 6 | 6 | 11.38–16.16 | 38.90 | Crazy Horse brown-A5, Crazy Horse brown-A6, Crazy Horse brown-A7, Carved brown color-A5 |
 | Kartonage-Tisch mit Papiertaschenfach (`kartonage-tisch-mit-papiertaschenfach-608500`) | 6 | 6 | 2.86–5.83 | 16.90 | Cream White Sitting Small Size, Cream White Station Small Size, Cream White Sitting Large, Cream White Station Large |
-| Kleine quadratische Crossbody-Umhängetasche (`kleine-quadratische-crossbody-umhangetasche-c43566`) | 6 | 6 | 5.73–5.73 | 24.90 | Black, Pink, Blue, Red |
 | Sporttasche aus Nylon – Hand-/Schulter-/Cross-Body-Trage (`sporttasche-aus-nylon-hand-schulter-cross-body-a6bc0f`) | 6 | 6 | 6.33–6.92 | 24.90 | Pink, Blue, Purple, Green |
 | Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`) | 6 | 6 | 11.81–11.81 | 69.90 | Yellow Flower Black Basket-39 x 49 x 65cm, White Flower Gray Basket-39 x 49 x 65cm, White And Yellow Basket-39 x 49 x 65cm, White And Gray Laundry Basket-39 x 49 x 65cm |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
@@ -70,17 +67,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Wasserlösliche Buntstifte – 2B, B, 5B, 3B, H, 4B (`wasserlosliche-buntstifte-2b-b-5b-3b-h-4b-07636a`) | 5 | 0 | 3.46–17.78 | 41.90 | 12colors, 48colors, 36colors, 72colors |
 | Sketch Marker Set mit 80 Farben – feine Pinselspitze (`sketch-marker-set-mit-80-farben-feine-pinselsp-109568`) | 5 | 5 | 2.09–14.43 | 48.90 | A, B, C, D |
 | Multifunktionale elektronische Uhr mit Feuerzeug (`multifunktionale-elektronische-uhr-mit-feuerze-427136`) | 5 | 5 | 2.59–2.59 | 16.90 | Black Brushed, Black Matte, Mahogany Texture, Gold Drawing |
-| Sportuhr mit Luminanz, Kalender, 30 m Wasserfest (`sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360`) | 5 | 5 | 7.92–12.0 | 30.90 | Black surface black, White surface silver steel, Black surface silver steel, Blue surface silver steel |
-| Sportuhr für Männer – 40,5 mm Quarz mit 30 m Wassertest (`sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81`) | 5 | 5 | 22.89–24.54 | 35.90 | Brown, Rose gold black, Black shell black, Silver |
 | Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`) | 5 | 5 | 21.43–30.0 | 41.90 | A, GT040 3A, GT040 2A, GT040 1B |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
-| Taktische Outdoor-Weste aus 800D Oxford (`taktische-outdoor-weste-aus-800d-oxford-8410bb`) | 5 | 5 | 9.88–9.88 | 36.90 | Khaki, Forest Green, Green, ACU |
 | Motorcycle 3D Lichtleiste (`motorcycle-3d-lichtleiste-3a2547`) | 4 | 4 | 3.79–5.0 | 16.90 | 7style-Remote control16 1, 7style-Dual touch 7 1, 7style-Remote control16 2, 7style-Dual touch 7 2 |
 | Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`) | 4 | 4 | 2.1–6.3 | 30.90 | PrayerJournal-1PCS, Pink-1PCS, Pink-2PCS, Pink-3PCS |
 | Digitaler Sprachrekorder Schlüsselanhänger (`digitaler-sprachrekorder-schlusselanhanger-a5a62e`) | 4 | 0 | 16.29–21.33 | 31.90 | Sliver-64GB, Black-32GB, Sliver-32GB, Black-64GB |
 | Kompakter Dokumentenscanner mit 900 DPI (`kompakter-dokumentenscanner-mit-900-dpi-8d25da`) | 4 | 4 | 34.08–111.16 | 141.90 | Battery set, Charging WIFI, Battery, Charging |
 | Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`) | 4 | 4 | 2.33–2.33 | 16.90 | Bule, Yellow, White, Pink |
-| Leder Geldbörse mit Doppel-ID-Fenster und RFID-Block (`leder-geldborse-mit-doppel-id-fenster-und-rfid-253376`) | 4 | 4 | 5.02–5.02 | 16.90 | Black, Yellow Brown, Carbon Fiber Black, Deep Coffee |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
@@ -101,7 +94,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |
 | Handgefertigtes Skizzenbuch aus Rindsleder (`handgefertigtes-skizzenbuch-aus-rindsleder-633408`) | 2 | 2 | 9.3–12.49 | 30.90 | Brown, Set |
-| Schwarz-braune Business Schultertasche aus PU-Leder (`schwarz-braune-business-schultertasche-aus-pu-985344`) | 2 | 2 | 3.97–3.97 | 23.90 | Black With Extra Lining, Brown Extra Thick |
 | Elektrischer Trauben-Schäler, wiederaufladbar (`elektrischer-trauben-schaler-wiederaufladbar-603700`) | 2 | 2 | 3.6–9.62 | 37.90 | Blue, White |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`) | 2 | 2 | 6.47–19.53 | 61.90 | Seven piece set, Nine piece set |

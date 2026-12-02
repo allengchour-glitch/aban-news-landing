@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T17:27Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T18:40Z
 
-Aktive gescannt: 3 · ohne Kategorie: 3 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
+Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -8,8 +8,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
 - Büro & Home Office: 2
+- Baby & Kinder: 1
 
 ## Beispiele (heute gesetzt)
 
-- baby-set-mit-t-shirt-und-shorts-einfarbig-315072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- kinder-anzug-jungen-schwarz-weiss-gestreift-744064 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing
+- gestreiftes-freizeit-set-aus-95-baumwolle-c16731 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- kuschelige-baby-bademantel-set-aus-kaschmir-240320 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Swimwear
+- pink-leoparden-print-babyhose-mit-passendem-ob-301888 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
+- daunenjacke-fur-neugeborene-66-cm-mit-kapuze-571840 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
 
