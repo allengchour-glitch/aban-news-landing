@@ -384734,3 +384734,13 @@
 67880045478279	sperren	26.90	55.90	44.88	2026-12-02	keramikdose-mit-deckel-e72e8b
 67879760986503	heben	26.90	27.90	21.84	2026-12-02	baby-hand-und-fussabdruck-fotorahmen-682112
 67879761019271	heben	26.90	27.90	21.84	2026-12-02	baby-hand-und-fussabdruck-fotorahmen-682112
+67948103532935	heben	26.90	29.90	23.56	2026-12-02	multifunktionales-kuchenregal-618900
+67948103598471	heben	26.90	29.90	23.56	2026-12-02	multifunktionales-kuchenregal-618900
+56159421301121	heben	26.90	27.90	21.64	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421333889	heben	26.90	27.90	22.29	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421366657	heben	26.90	28.90	22.62	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421399425	heben	26.90	28.90	22.95	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421497729	heben	26.90	27.90	21.64	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421530497	heben	26.90	27.90	22.29	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421563265	heben	26.90	28.90	22.62	2026-12-02	atmungsaktive-freizeit-sneaker-619500
+56159421596033	heben	26.90	28.90	22.95	2026-12-02	atmungsaktive-freizeit-sneaker-619500

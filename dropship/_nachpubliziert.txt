@@ -496,3 +496,4 @@ gid://shopify/Product/16750828192135	obst-und-gemuseschneider-aus-kunststoff-5e7
 gid://shopify/Product/16750866858375	kapuzen-babykombi-aus-baumwolle-3ee294	Kapuzen-Babykombi aus Baumwolle
 gid://shopify/Product/16751072412039	plusch-baby-strampler-mit-langen-armeln-cc652b	Plüsch Baby Strampler mit langen Ärmeln
 gid://shopify/Product/16751422538119	gestrickter-hasen-schlafsack-95b200	Gestrickter Hasen-Schlafsack
+gid://shopify/Product/16752058368391	babykleidungs-set-mit-kuh-print-langarm-shorts-849728	Babykleidungs-Set mit Kuh-Print, Langarm & Shorts

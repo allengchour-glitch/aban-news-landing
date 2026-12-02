@@ -9888,3 +9888,5 @@ gid://shopify/Product/15495087358337	zugeordnet	16	Crystal-Heeled Ultra-High Hee
 gid://shopify/Product/15495087489409	zugeordnet	32	Bedruckte Sandalen mit Schnürung
 gid://shopify/Product/15495087587713	zugeordnet	12	Gefütterte Snow Boots aus weichem Kunstleder
 gid://shopify/Product/15495087653249	bild-urls-tot
+gid://shopify/Product/16750278214023	zugeordnet	8	Samtiger Wintermantel für Baby, lang, mit Reissverschluss
+gid://shopify/Product/16751422538119	zugeordnet	4	Gestrickter Hasen-Schlafsack
