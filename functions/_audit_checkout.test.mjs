@@ -112,7 +112,11 @@ const badTargets = [null, undefined, false, true, 123, {}, [], [own.buy],
   '', '   ', '/anderes-produkt', 'anderes-produkt', '?kauf=1', '#kaufen', '//demo.invalid/anderes-produkt',
   'http://demo.invalid/anderes-produkt', 'mailto:anderes@example.invalid', 'javascript:alert(1)',
   'data:text/plain,nur-demo', 'https://', 'https://demo-user:demo-pass@demo.invalid/audit',
-  'https://demo-user@demo.invalid/audit'];
+  'https://demo-user@demo.invalid/audit',
+  // new URL ohne Basis kann diese Kurzformen akzeptieren. Beim anschliessenden
+  // href-Setzen würden sie gegen die aktuelle HTTPS-Seite aufgelöst.
+  'https:relative', 'https:/relative', 'HTTPS:relative', 'HTTPS:/relative',
+  ' https:relative ', ' https:/relative ', ' \tHTTPS:relative\r\n', ' \tHTTPS:/relative\r\n'];
 for (const buy of badTargets) {
   anfrage(await lauf([{ ...own, buy }]), 'Ungültiges Katalogkaufziel ' + JSON.stringify(buy));
   anfrage(await lauf([], { zentral: buy }), 'Ungültiger zentraler Link ' + JSON.stringify(buy));
@@ -123,6 +127,20 @@ for (const price of [undefined, null, '', '   ', 29, true, {}, ['29 €']]) {
 }
 for (const buy of ['https://demo.invalid/audit?plan=workbook#zahlung', 'https://demo.invalid:8443/audit']) {
   checkout(await lauf([{ ...own, buy }]), buy, 'Absolute HTTPS-URLs bleiben zulässig', own.price);
+}
+// Vollständige HTTPS-Ziele dürfen weiterhin in beiden bestehenden Quellen
+// funktionieren, auch wenn der Browser Host, Port oder Unicode normalisiert.
+for (const [name, buy] of [
+  ['Vollständiges HTTPS-Ziel', 'https://demo.invalid/audit?plan=workbook#zahlung'],
+  ['Normalisiertes HTTPS-Ziel', ' HTTPS://DEMO.invalid:443/a/../audit?plan=workbook#zahlung '],
+  ['HTTPS-Ziel mit Unicode', 'https://bücher.example.invalid/prüfen?für=ä#Übersicht'],
+]) {
+  const katalog = await lauf([{ ...own, buy }]);
+  checkout(katalog, buy.trim(), name + ' aus dem Katalog', own.price);
+  pruefe(katalog.calls.length === 1, name + ': einzelner bestehender Katalogabruf');
+  const zentral = await lauf([{ ...own, buy: 'https://demo.invalid/anderer-kataloglink' }], { zentral: buy });
+  checkout(zentral, buy.trim(), name + ' aus der zentralen Config');
+  pruefe(zentral.calls.length === 0, name + ': zentrale Config behält Vorrang');
 }
 for (const status of [401, 403, 404, 429, 500]) anfrage(await lauf([own], { status }), 'HTTP' + status);
 anfrage(await lauf([own], { netzfehler: true }), 'Netzfehler');
