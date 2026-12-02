@@ -1,2 +1,3 @@
 # Vom Betreiber abgeschlossene CJ-Disputes (cj_dispute_wache.py schweigt dazu)
 SH2610301526061308500  # LX1021 Nibosi-Uhr, Betreiber 30.11.2026 «ist schon lange erledigt, schliesse ab»
+SH2610301526061308500  # LX1021: per API disputes/cancel geschlossen 02.12.2026 17:30 UTC (Status 700, finallyDeal 4), Betreiber «mache fertig»
