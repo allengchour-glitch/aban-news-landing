@@ -395338,3 +395338,9 @@
 67866283475335	heben	17.90	20.90	16.24	2026-12-02	lidschatten-palette-12-farben-4be66d
 67866283540871	heben	17.90	20.90	16.24	2026-12-02	lidschatten-palette-12-farben-4be66d
 67866283606407	heben	17.90	20.90	16.24	2026-12-02	lidschatten-palette-12-farben-4be66d
+67866248675719	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
+67866248741255	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
+67866248806791	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
+67866248872327	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
+67866248937863	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
+67866249003399	heben	20.90	21.90	17.14	2026-12-02	samt-kissenbezug-fur-sofa-oder-bett-183552
