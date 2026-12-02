@@ -456,6 +456,8 @@ def messen():
         for p in pages:
             t = html.unescape(re.sub(r'<[^>]+>', ' ', p['body'] or ''))
             m = VERBOT.findall(t)
+            if p['handle'] == 'freunde-einladen':      # 02.12.2026: «WhatsApp» ist dort der Teilen-Knopf der Freunde-Aktion, kein Support-Versprechen
+                m = [x for x in m if x.lower() != 'whatsapp']
             if m: treffer.append(f"{p['handle']}({len(m)})")
         warn = " ⚠️" if (a or b or c or d or treffer) else " ✓"
         print(f"ZUSAGEN{warn}: Produkte aktiv — Keine Fragen {a} · Geld-zurück {b} · Belp {c} · 7 Tage/Woche {d} · Seiten {len(treffer)}/{len(pages)}"
