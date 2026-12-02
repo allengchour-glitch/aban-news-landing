@@ -1,4 +1,4 @@
-# Unterkategorien: Wo fehlen Chips? (gemessen 2026-12-01T23:34:26Z)
+# Unterkategorien: Wo fehlen Chips? (gemessen 2026-12-02T03:29:20Z)
 
 Die Chips oben in der App (und die Menü-Unterpunkte im Web) sind die Unterpunkte der Hauptkategorie im Menü `main-menu`. Ein Produkt, das in keiner Unterkollektion (Kind oder Enkel) steht, erreicht man nur über die lange Gesamtliste.
 
@@ -8,18 +8,18 @@ Ausnahmen (Hauptkollektion ist selbst das Thema, kein Befund): `jacken-outdoor` 
 
 | Hauptkategorie | aktiv | ohne Unterkollektion | Anteil | zu grobe Unterkollektion | Befund |
 |---|---:|---:|---:|---|---|
-| 🎁 Geschenke & Weihnachten | 400 | 8 | 2 % | – | ok |
-| Damen | 10912 | 566 | 5 % | – | ok |
+| 🎁 Geschenke & Weihnachten | 399 | 8 | 2 % | – | ok |
+| Damen | 10914 | 570 | 5 % | – | ok |
 | Herren | 3555 | 206 | 5 % | – | ok |
-| Schuhe | 4266 | 3 | 0 % | damen-schuhe | ⚠️ |
-| Taschen & Rucksäcke | 3910 | 310 | 7 % | rucksaecke | ⚠️ |
+| Schuhe | 4264 | 3 | 0 % | – | ok |
+| Taschen & Rucksäcke | 3910 | 310 | 7 % | – | ok |
 | Schmuck | 2221 | 54 | 2 % | – | ok |
-| Uhren | 2958 | 1732 | 58 % | – | ⚠️ |
+| Uhren | 2957 | 1143 | 38 % | – | ⚠️ |
 | Beauty & Pflege | 4148 | 261 | 6 % | – | ok |
 | Küche | 1441 | 0 | 0 % | sub-kueche | ⚠️ |
-| Geschirr | 839 | 0 | 0 % | geschirr-besteck-tisch | ⚠️ |
-| Wohnen & Garten | 3415 | 586 | 17 % | – | ok |
-| Elektronik | 4684 | 1372 | 29 % | – | ⚠️ |
+| Geschirr | 839 | 0 | 0 % | – | ok |
+| Wohnen & Garten | 3413 | 586 | 17 % | – | ok |
+| Elektronik | 4683 | 1372 | 29 % | – | ⚠️ |
 | Auto & Motorrad | 508 | 134 | 26 % | – | ⚠️ |
 | Gaming & Gadgets | 373 | 122 | 32 % | – | ⚠️ |
 | Kinder & Baby | 3032 | 398 | 13 % | – | ok |
@@ -29,31 +29,18 @@ Ausnahmen (Hauptkollektion ist selbst das Thema, kein Befund): `jacken-outdoor` 
 | Sport & Party | 1466 | 296 | 20 % | – | ok |
 | Retro & Vintage | – | – | – | – | keine Unterpunkte oder zu klein |
 
-## Schuhe — häufigste Titelwörter der Produkte OHNE Unterkollektion
-
-araber (1), schuhüberzug (1), soccer-stiefel- (1), transport-beutel (1), reise-tasche (1), wasserdicht (1), schultergurt (1), schuhfach (1)
-
-Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «mikrofon», «projektor»). Erst prüfen, ob es die Kollektion schon gibt (`automation/menue_unterkat_ordnen.py` hängt vorhandene Fachkollektionen ins Menü), sonst `automation/data/suchbegriff_kollektionen.json` (Feeder oder neue Kollektion).
-
-## Taschen & Rucksäcke — häufigste Titelwörter der Produkte OHNE Unterkollektion
-
-wasserdichte (22), rucksack (17), tasche (16), outdoor (11), taktische (10), grosse (9), wasserdichter (8), fahrradtasche (7), outdoor-tasche (7), grosser (7), crossbody (7), grosses (6), oxford (6), kameratasche (6), handtasche (5), kapazität (5), nylon (5), wasserdicht (5), canvas (5), retro (5)
-
-Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «mikrofon», «projektor»). Erst prüfen, ob es die Kollektion schon gibt (`automation/menue_unterkat_ordnen.py` hängt vorhandene Fachkollektionen ins Menü), sonst `automation/data/suchbegriff_kollektionen.json` (Feeder oder neue Kollektion).
-
 ## Uhren — häufigste Titelwörter der Produkte OHNE Unterkollektion
 
-quarzuhr (340), armbanduhr (148), wasserdichte (144), sportuhr (130), wasserdicht (86), kalender (79), business (67), zifferblatt (58), quarz-uhr (58), lederarmband (58), quarz-armbanduhr (52), mechanische (48), herren-armbanduhr (46), herren-quarzuhr (46), edelstahl (45), armband (33), sportliche (32), grossem (31), holzarmbanduhr (30), stahlband (29)
+quarzuhr (158), armbanduhr (116), sportuhr (97), wasserdichte (95), quarz-uhr (48), lederarmband (42), zifferblatt (42), mechanische (42), kalender (39), quarz-armbanduhr (35), wasserdicht (34), armband (29), business (26), holzarmbanduhr (25), taschenuhr (24), männer (23), watch (23), sportliche (22), edelstahl (22), grossem (21)
 
 Bestehende Kollektionen, die Lücken-Produkte abdecken (noch nicht im Menü unter dieser Kategorie):
 
 | Kollektion | Handle | Lücken-Produkte | Grösse gesamt | davon in der Kategorie |
 |---|---|---:|---:|---:|
-| Holzuhren | `holzuhren` | 92 | 99 | 98 % |
 | Uhrenarmbänder & Smartwatch-Armbänder | `uhrenarmbaender-smartwatch` | 73 | 248 | 97 % |
+| Holzuhren | `holzuhren` | 70 | 99 | 98 % |
 | Smartwatches | `smartwatches` | 46 | 592 | 98 % |
 | Metall- & Edelstahlarmbänder | `armbaender-metall-edelstahl` | 21 | 56 | 98 % |
-| Uhrenarmbänder aus Leder | `armbaender-leder` | 15 | 53 | 98 % |
 
 Hinweis: Eine fehlende Unterkollektion zeigt sich hier als Wortgruppe (z. B. «mikrofon», «projektor»). Erst prüfen, ob es die Kollektion schon gibt (`automation/menue_unterkat_ordnen.py` hängt vorhandene Fachkollektionen ins Menü), sonst `automation/data/suchbegriff_kollektionen.json` (Feeder oder neue Kollektion).
 
