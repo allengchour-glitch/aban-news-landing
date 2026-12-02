@@ -2,9 +2,9 @@
  "stand": "2026-12-02T06:00Z",
  "gescannt": 8,
  "ohne_kategorie_vorher": 8,
- "gesetzt": 0,
- "ohne_kategorie_nachher": 8,
+ "gesetzt": 8,
+ "ohne_kategorie_nachher": 0,
  "fehler": 0,
  "unbekannte_typen": {},
- "scharf": false
+ "scharf": true
 }
