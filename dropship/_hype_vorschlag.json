@@ -1,8 +1,26 @@
 {
- "stand": "2026-12-01T21:32Z",
+ "stand": "2026-12-02T07:07Z",
  "auswahl": [
   {
    "nr": 1,
+   "thema": "Strick-Beanie",
+   "id": "gid://shopify/Product/15447946363265",
+   "handle": "strickmutze-fur-herbst-winter-852481",
+   "titel": "Strickmütze für Herbst & Winter",
+   "preis": 42.9,
+   "bilder": 6
+  },
+  {
+   "nr": 2,
+   "thema": "Kunstfell-Jacke/Mantel",
+   "id": "gid://shopify/Product/16732147089799",
+   "handle": "weisser-kapuzen-shearling-mantel-631600",
+   "titel": "Weisser Kapuzen-Shearling-Mantel",
+   "preis": 81.9,
+   "bilder": 8
+  },
+  {
+   "nr": 3,
    "thema": "Wide-Leg-Jeans",
    "id": "gid://shopify/Product/15448636227969",
    "handle": "loose-fit-wide-leg-jeans-fur-damen-618700",
@@ -11,7 +29,7 @@
    "bilder": 6
   },
   {
-   "nr": 2,
+   "nr": 4,
    "thema": "Perlen-Ohrringe",
    "id": "gid://shopify/Product/15454078108033",
    "handle": "barockperlen-ohrhanger-set-2621f7",
@@ -20,7 +38,7 @@
    "bilder": 7
   },
   {
-   "nr": 3,
+   "nr": 5,
    "thema": "Gestreifter Pullover",
    "id": "gid://shopify/Product/15449499697537",
    "handle": "rosa-pullover-mit-streifen-600600",
@@ -29,7 +47,7 @@
    "bilder": 7
   },
   {
-   "nr": 4,
+   "nr": 6,
    "thema": "Beauty-Gerät",
    "id": "gid://shopify/Product/15510323528065",
    "handle": "silikon-gesichtsreinigungsburste-0787a2",
@@ -38,7 +56,7 @@
    "bilder": 15
   },
   {
-   "nr": 5,
+   "nr": 7,
    "thema": "Schleckmatte Haustier",
    "id": "gid://shopify/Product/15510928261505",
    "handle": "leckmatte-fur-hunde-katzen-596480",
@@ -47,7 +65,7 @@
    "bilder": 6
   },
   {
-   "nr": 6,
+   "nr": 8,
    "thema": "Schlaf-Stützkissen",
    "id": "gid://shopify/Product/15504157016449",
    "handle": "ruckenstutzkissen-fur-sofa-und-bett-214144",
@@ -56,7 +74,7 @@
    "bilder": 20
   },
   {
-   "nr": 7,
+   "nr": 9,
    "thema": "Mini-Beamer",
    "id": "gid://shopify/Product/15481692193153",
    "handle": "hd-smart-mini-projektor-fur-home-office-815424",
@@ -65,7 +83,7 @@
    "bilder": 20
   },
   {
-   "nr": 8,
+   "nr": 10,
    "thema": "Hygiene-Gadget",
    "id": "gid://shopify/Product/15483793244545",
    "handle": "automatischer-seifenspender-1adb26",
@@ -74,7 +92,7 @@
    "bilder": 13
   },
   {
-   "nr": 9,
+   "nr": 11,
    "thema": "Ordnung & Aesthetic",
    "id": "gid://shopify/Product/15508464337281",
    "handle": "schmuck-organizer-mit-faltwand-958528",
@@ -83,7 +101,7 @@
    "bilder": 17
   },
   {
-   "nr": 10,
+   "nr": 12,
    "thema": "Shapewear",
    "id": "gid://shopify/Product/15499304370561",
    "handle": "atmungsaktiver-bauch-und-taillenformer-nach-de-600200",
@@ -92,7 +110,7 @@
    "bilder": 7
   },
   {
-   "nr": 11,
+   "nr": 13,
    "thema": "Ladestation 3-in-1",
    "id": "gid://shopify/Product/15497472475521",
    "handle": "3-in-1-wireless-ladestation-fur-apple-gerate-41bae0",
@@ -101,7 +119,7 @@
    "bilder": 8
   },
   {
-   "nr": 12,
+   "nr": 14,
    "thema": "Haarglätter & Styler",
    "id": "gid://shopify/Product/15520388252033",
    "handle": "2-in-1-glatteisen-lockenstab-mit-display-590400",
@@ -110,7 +128,7 @@
    "bilder": 24
   },
   {
-   "nr": 13,
+   "nr": 15,
    "thema": "Kerzenwärmer & Duft",
    "id": "gid://shopify/Product/15450853245313",
    "handle": "flammen-aroma-diffusor-fur-zuhause-910208",
@@ -119,7 +137,7 @@
    "bilder": 17
   },
   {
-   "nr": 14,
+   "nr": 16,
    "thema": "Smoothie-Mixer",
    "id": "gid://shopify/Product/15493810291073",
    "handle": "soja-milch-smoothie-maker-628100",
@@ -128,7 +146,7 @@
    "bilder": 10
   },
   {
-   "nr": 15,
+   "nr": 17,
    "thema": "Faszienrolle",
    "id": "gid://shopify/Product/15512275845505",
    "handle": "schaumstoff-faszienrolle-fur-yoga-massage-326144",
@@ -137,7 +155,7 @@
    "bilder": 10
   },
   {
-   "nr": 16,
+   "nr": 18,
    "thema": "LED-Strip",
    "id": "gid://shopify/Product/16740951785863",
    "handle": "wandlampe-outdoor-led-streifen-wasserdicht-619200",
@@ -146,7 +164,7 @@
    "bilder": 7
   },
   {
-   "nr": 17,
+   "nr": 19,
    "thema": "Wärme & Kuschel",
    "id": "gid://shopify/Product/15454161994113",
    "handle": "buro-heizdecke-mit-bauchstutze-629500",
@@ -155,7 +173,7 @@
    "bilder": 6
   },
   {
-   "nr": 18,
+   "nr": 20,
    "thema": "Karaoke-Mikrofon",
    "id": "gid://shopify/Product/16604940730759",
    "handle": "outdoor-bluetooth-karaoke-lautsprecher-600000",
@@ -164,7 +182,7 @@
    "bilder": 10
   },
   {
-   "nr": 19,
+   "nr": 21,
    "thema": "Ringlicht",
    "id": "gid://shopify/Product/15480830755201",
    "handle": "selfie-stick-stativ-mit-led-ringlicht-699712",
@@ -173,7 +191,7 @@
    "bilder": 6
   },
   {
-   "nr": 20,
+   "nr": 22,
    "thema": "Futterautomat",
    "id": "gid://shopify/Product/15503286075777",
    "handle": "automatischer-futter-und-wassernapf-534976",
@@ -182,7 +200,7 @@
    "bilder": 16
   },
   {
-   "nr": 21,
+   "nr": 23,
    "thema": "Haustier-Spielzeug smart",
    "id": "gid://shopify/Product/15502658929025",
    "handle": "futterball-wurfmaschine-fur-hunde-8afbdb",
@@ -191,7 +209,7 @@
    "bilder": 11
   },
   {
-   "nr": 22,
+   "nr": 24,
    "thema": "Sternenhimmel-Projektor",
    "id": "gid://shopify/Product/16732409069959",
    "handle": "projektions-nachtlicht-usb-sternenhimmellampe-609300",
@@ -200,7 +218,7 @@
    "bilder": 9
   },
   {
-   "nr": 23,
+   "nr": 25,
    "thema": "Hunde-Trinkflasche",
    "id": "gid://shopify/Product/16745120989575",
    "handle": "zusammenklappbare-trinkflasche-fur-hunde-350-m-769920",
@@ -209,7 +227,7 @@
    "bilder": 10
   },
   {
-   "nr": 24,
+   "nr": 26,
    "thema": "Mini-Staubsauger",
    "id": "gid://shopify/Product/16613782323591",
    "handle": "kabelloser-mini-staubsauger-furs-auto-f2796b",
@@ -218,7 +236,7 @@
    "bilder": 6
   },
   {
-   "nr": 25,
+   "nr": 27,
    "thema": "Nackenmassagegerät",
    "id": "gid://shopify/Product/15450832372097",
    "handle": "intelligentes-nacken-und-schultermassagegerat-c6c310",
@@ -227,7 +245,7 @@
    "bilder": 20
   },
   {
-   "nr": 26,
+   "nr": 28,
    "thema": "Kuscheldecke",
    "id": "gid://shopify/Product/15478168846721",
    "handle": "alpaka-print-flanell-decke-fur-zuhause-608200",
@@ -236,7 +254,7 @@
    "bilder": 9
   },
   {
-   "nr": 27,
+   "nr": 29,
    "thema": "Heizjacke",
    "id": "gid://shopify/Product/15449424789889",
    "handle": "heizjacke-mit-usb-anschluss-907264",
@@ -245,7 +263,7 @@
    "bilder": 21
   },
   {
-   "nr": 28,
+   "nr": 30,
    "thema": "Waffeleisen",
    "id": "gid://shopify/Product/15509662007681",
    "handle": "gusseisen-waffeleisen-fur-eiswaffeln-80475f",
