@@ -105,54 +105,114 @@ def ist_intern(handle, titel):
 #   · Der Umlaut-Plural frisst den Treffer: «Armbänder» passt NICHT auf `armband`,
 #     «Rucksäcke» nicht auf `rucksack`. Beide Formen gehören ins Muster.
 GEBIETE = [
-    ("🎭 Kostüme & Fasnacht",  r"kost[üu]m|fasnacht|halloween|per[üu]cke|verkleid"),
+    ("🎭 Kostüme & Fasnacht",  r"kost[üu]m|fasnacht|halloween|per[üu]cke|verkleid|"
+                               r"trachten|^masken$"),
     ("🎁 Geschenke & Anlässe", r"geschenk|mitbringsel|hochzeit|weihnacht|christmas|advent|"
                                r"muttertag|vatertag|valentin|abschluss|berufseinstieg"),
     ("🐾 Haustiere",           r"haustier|hunde|hund\b|katze|napf|näpfe|pet\b|aquari|nager|"
-                               r"vogel|tierkleidung|tierspielzeug|leinen, geschirre"),
+                               r"vogel|tierkleidung|tierspielzeug|leinen, geschirre|"
+                               r"halsb|(?<!& )\bleinen?\b|lederleine|doppelleine|kratz|futterautomat|"
+                               r"futterspender|kleintier|trinkbrunnen|schutzkragen|halskrause"),
     ("🏋️ Sport & Fitness",     r"sport|fitness|yoga|pilates|home-gym|lauf-|fussball|fanshop|"
-                               r"fanartikel|velo|radsport|\bski\b|snowboard|wandern|trekking"),
+                               r"fanartikel|velo|radsport|\bski\b|snowboard|wandern|trekking|"
+                               r"spring-?seil|hantel|kettlebell|bauchtrainer|bauchroller|liegest[üu]tz|"
+                               r"klimmz|widerstandsb|expander|faszien|massagepistole|balance board|"
+                               r"gymnastik|tischtennis|badminton|golf & billard|taillentrainer|hula|"
+                               r"trainingsger|wanderst[öo]cke|\bhelme?\b|mountainbike|scooter|schwimm|"
+                               r"\bbadi\b|recovery"),
     ("🌿 Garten & Outdoor",    r"garten|balkon|camping|outdoor|grill|bbq|pool|strand|angeln|"
                                r"solar|pflanzgef|blument[öo]pfe|zelte|schlafs[aä]ck|picknick|"
-                               r"wasserspass"),
+                               r"wasserspass|h[äa]ngematte|draussen|regen- & sonnenschirme|fliegengitter|"
+                               r"sch[äa]dlingsabwehr|insektenfallen|vertreiber"),
     ("🚗 Auto & Werkzeug",     r"\bauto\b|auto-|autos|kfz|werkzeug|maschinen|bohren|"
-                               r"s[äa]gen|schrauben|handwerk"),
+                               r"s[äa]gen|schrauben|handwerk|"
+                               r"lenkrad|waschpistole|karosserie|schaltkn|autow|innenreinigung|"
+                               r"hochdruckreiniger|elektro-installation|renovier|sanit[äa]r|abfluss|"
+                               r"rohre, ventile|kleber, klebeb|t[üu]rklingel|safes|armlehnen|diebstahlschutz|"
+                               r"reifen, luftpumpen|r[üu]cksitzorganizer|schleifen & trennen"),
     ("👔 Herrenmode",          r"^herren|grooming|bart"),
     ("👗 Damenmode",           r"^damen|^für sie|kleider|blusen|r[öo]cke|jumpsuit|bademode|"
                                r"abend-look|loungewear|shapewear|strick|dessous"),
     ("👕 Mode & Bekleidung",   r"t-shirt|\btops\b|jeans|denim|westen|gilets|hoodie|"
                                r"pullover|hosen|hemden|jacken|bekleidung|unterw|socken|"
-                               r"nachtw|pyjama"),
+                               r"nachtw|pyjama|"
+                               r"shorts|poloshirt|langarm|kurzarm|\bshirts?\b|sweatshirt|leggings|m[äa]ntel|"
+                               r"trenchcoat|cardigan|anz[üu]ge|sakko|blazer|(?:spitzen|tank|tr[äa]ger)tops?\b|"
+                               r"camisole|oversize|\bcapes?\b|poncho|bikini|badeanzug|tankini|umstandsmode|"
+                               r"henley|half-zip|v-ausschnitt|^(?:straight|slim|loose|bootcut|ripped|destroyed)\b|"
+                               r"zweiteiler|sets mit (?:hose|rock)|familien-looks|partner & paare|partnerlook|"
+                               r"office-look"),
     ("☀️ Saison",              r"sommer|winter|herbst|fr[üu]hling|saison|k[äa]lte|"
-                               r"1\.?\s*august|schweizer edition"),
+                               r"1\.?\s*august|schweizer edition|schweiz edition|summer 2026"),
     ("👟 Schuhe",              r"schuh|sneaker|ballerina|heels|pumps|sandale|loafer|"
-                               r"stiefel|boots|slipper"),
+                               r"stiefel|boots|slipper|"
+                               r"pantoletten|clogs|blockabsatz|\bflats\b|derby & oxford|mary janes|"
+                               r"keilabsatz|flip-flops"),
     ("👜 Taschen & Accessoires", r"tasche|rucks[aä]ck|geldb|portemonnaie|wallet|g[üu]rtel|"
                                  r"caps|h[üu]te|kopfbedeckung|schals|m[üu]tzen|stirnband|"
-                                 r"handschuh|sonnenbrille|brillen|kleinleder|leder & access"),
+                                 r"handschuh|sonnenbrille|brillen|kleinleder|leder & access|"
+                                 r"crossbody|kartenetui|kartenhalter|kulturbeutel|reisegep[äa]ck|kopft[üu]cher"),
     ("💎 Schmuck & Uhren",     r"schmuck|uhren|uhr\b|armb[aä]nd|halskette|ohrring|ringe|"
-                               r"anh[äa]nger|chronograph|piercing|moissanit"),
+                               r"anh[äa]nger|chronograph|piercing|moissanit|"
+                               r"ohrstecker|creolen|ohrclips|ear cuffs?|perlenkette|(?<!lichter)ketten\b|"
+                               r"broschen|armreif|zirkonia|choker|leder mit edelstahl|^edelstahl mit|"
+                               r"^herz aus edelstahl|^vintage aus edelstahl|blumen & schmetterlinge mit perlen"),
     ("💄 Beauty & Pflege",     r"beauty|pflege|haar|nagel|n[äa]gel|manik|make|kosmetik|parfum|"
                                r"duft|d[üu]fte|skincare|ipl|gesichts|rasur|zahn|self.?care|wellness|"
-                               r"\bspa\b|gesundheit"),
+                               r"\bspa\b|gesundheit|"
+                               r"foundation|concealer|rouge|bronzer|highlighter|lippenstift|lipgloss|lip glaze|"
+                               r"eyeliner|mascara|wimpern|lashes|lidschatten|\bpuder\b|fixierspray|cremes|lotionen|"
+                               r"\bseren\b|essenzen|porenreiniger|mitesser|gl[äa]tteisen|locken|curler|f[öo]hne|"
+                               r"augenbrauen|schminkspiegel|selbstbr[äa]uner|rizin|\bems|mikrostrom|augenmassage|"
+                               r"vegan & cruelty|schlafmasken?|haltungsgurte|bandagen|gelenkst[üu]tzen|"
+                               r"komfort im alter|gehhilfen"),
     ("🎮 Gaming",              r"gaming|controller|gamepad|konsole|handheld|xbox|"
                                r"playstation|nintendo"),
     ("📱 Technik & Elektronik", r"elektronik|technik|handy|smartphone|tablet|laptop|computer|"
                                 r"kabel|adapter|ladeger|powerbank|kopfh[öo]rer|audio|"
                                 r"lautsprecher|kamera|drohne|beamer|heimkino|smartwatch|"
                                 r"wearable|gadget|hightech|halterung|magsafe|foto & video|"
-                                r"3d-druck|3d-filament|3d-drucker|homeoffice|vr, ai"),
+                                r"3d-druck|3d-filament|3d-drucker|homeoffice|vr, ai|"
+                                r"tastatur|mikrofon|\busb\b|speicher|festplatte|\bssd\b|\bm\.2|\blader\b|ladestation|"
+                                r"netzteil|ladepads|\bmah\b|\bgps\b|selfie|gimbal|stativ|netzwerk|wlan|fernbedienung|"
+                                r"\bradios?\b|mp3|akkus?\b|batterien|panzerglas|displayschutz|\bdji\b|mavic|smart ring|"
+                                r"smart-home|alarm, sensoren|\bhubs\b|docking|kartenleser|mauspads?|headsets?\b|in-ear|"
+                                r"ger[äa]uschunterdr|\bbluetooth\b|\b4k\b|herzfrequenz|farbdisplay|anruffunktion|"
+                                r"apple watch|funkger[äa]te|\bpc\b|erweiterungskarten"),
+    ("🎨 Hobby & Kreatives",   r"malen nach zahlen|diamond painting|stoffe|meterware|bastelsets|diy-kits|\bstick-|"
+                               r"h[äa]kel|kreuzstich|stickerei|\bgarn\b|n[äa]hsets|handarbeit|zeichenbedarf|"
+                               r"notizb[üu]cher|journaling|kalender & planer|instrument|gitarre|ukulele|trommel|"
+                               r"kalimba|epoxid|\bharz\b|^sticker & aufkleber|b[äa]nder, borten|stifte, pinsel|"
+                               r"\bmnz\b|farben, pinsel"),
+    ("✏️ Selbst gestalten",    r"selbst gestalten|^personalisiert|gravur"),
     ("🏠 Wohnen & Küche",      r"wohn|deko|kissen|textil|k[üu]che|kochen|backen|geschirr|"
                                r"gl[äa]ser|aufbewahrung|ordnung|badezimmer|beleuchtung|lampe|"
                                r"leuchte|led-|\bled\b|kerzen|aroma|diffuser|haushalt|"
                                r"heizdecke|kaffee|cocktail|shaker|m[öo]bel|teppich|vasen|pfannen|"
-                               r"t[öo]pfe|w[äa]rme & komfort"),
+                               r"t[öo]pfe|w[äa]rme & komfort|"
+                               r"vorh[äa]nge|gardinen|kochl[öo]ffel|backform|gem[üu]seschneider|mixer|entsafter|"
+                               r"vorratsdosen|besteck|servierplatten|sch[äa]len & sch|\bteller\b|bettw[äa]sche|"
+                               r"\bdecken\b|plaids|handt[üu]cher|handtuchhalter|duschk|armaturen|wasserh[äa]hne|"
+                               r"m[üu]lleimer|w[äa]schek|putzen|staubsauger|saugroboter|wasserkocher|fritteusen|"
+                               r"reiskocher|\bwoks?\b|eisw[üu]rfel|silikonformen|\bsiebe\b|\bwaagen\b|k[öo]rbe|"
+                               r"schubladenboxen|schrank-organizer|garderobenhalter|etageren|tischdecken|"
+                               r"keramik & porzellan|memory-schaum|ventilatoren|luftreiniger|luftbefeuchter|wecker|"
+                               r"\btassen\b|trinkflaschen|thermos|isolierbecher|lunchbox|bento|bilderrahmen|"
+                               r"wandtattoos|poster|leinwandbilder|wandbilder|regale|schneidebretter|m[üu]hlen|"
+                               r"messbecher|[öo]l- & essigspender|antihaft|giessformen|seifenspender|kunstblumen|"
+                               r"partyzubeh[öo]r|\bwein|barware|\bbar\b|barzubeh|kochutensil|entkerner|zangen, wender|"
+                               r"silikon-sets|\bschneiden\b|messersch[äa]rfer|thermobecher|trinkbecher|\bbecher\b|"
+                               r"reinigung|reiniger|desinfektion|b[üu]geln|figuren & skulpturen|wasserfilter|"
+                               r"nachtlicht|ambiente|mopps|\bbesen\b|\bhaken\b"),
     ("🧸 Kinder & Baby",       r"kinder|baby|kleinkind|spielzeug|pl[üu]sch|kuscheltier|schul|"
-                               r"basteln|kneten|bruder|rc-|ferngesteuert|modellauto|lernspiel"),
+                               r"basteln|kneten|bruder|rc-|ferngesteuert|modellauto|lernspiel|"
+                               r"strampler|puzzle|baustein|klemmbaust|bauklötze|modellbau|puppen|spielfiguren|"
+                               r"miniaturwelten|rollenspiel|gesellschafts-|geschicklichkeit|panzer, milit|"
+                               r"gel[äa]ndewagen|fahrzeuge & rc|fahrzeugbaus|stillen, flaschen|beikost|baden, wickeln"),
     ("💼 Büro & Schreibwaren", r"b[üu]ro|home.?office|schreibwaren|desk|papeterie"),
     ("⚡ Neu, Trends & Angebote", r"^neu|neuheit|trend|hype|bestseller|topseller|angebot|deal|"
                                   r"sale\b|blitz|lager|express|schnell geliefert|premium|"
-                                  r"viral|impulse|unter chf"),
+                                  r"viral|impulse|unter chf|gerade auf instagram|aus allen welten|bestbewertet"),
 ]
 UEBRIG = "🔎 Weitere Kategorien"
 
@@ -319,11 +379,31 @@ def eindeutig(koll):
     return ergebnis, weg, {k[0]: (k[1], neu[k[0]]) for k in koll if k[0] not in weg and neu[k[0]] != k[1]}
 
 
-def gebiet(titel):
+def _erstes_handle_wort(handle):
+    """Das Oberthema steht im Handle vorn («herren-t-shirts-kurzarm», «tier-halsbaender», «mnz-tiere»); Alt-Präfixe («sub-», «sg-»,
+    «ft-») zählen nicht. Umlaute zurückgesetzt, damit «vorhaenge» das Muster «vorh[äa]nge» trifft."""
+    toks = [t for t in (handle or "").split("-") if t]
+    while toks and toks[0] in ("sub", "sg", "ft", "alle"):
+        toks.pop(0)
+    wort = toks[0] if toks else ""
+    for a, b in (("ae", "ä"), ("oe", "ö"), ("ue", "ü")):
+        wort = wort.replace(a, b)
+    return wort
+
+
+def gebiet(titel, handle=None):
+    """Gebiet aus dem Titel. Ohne Treffer (445 von 1'525 Einträgen am 02.12.: «Straight», «Mit GPS», «Edelstahl mit Leder» — Unterkategorien,
+    deren Titel das Oberthema nicht nennt) entscheidet das ERSTE Handle-Wort, nur am Wortanfang: «kochutensilien» enthält «hute»,
+    das Taschen-Muster «h[üu]te» träfe mitten im Wort."""
     t = titel.lower()
     for name, muster in GEBIETE:
         if re.search(muster, t):
             return name
+    wort = _erstes_handle_wort(handle)
+    if wort:
+        for name, muster in GEBIETE:
+            if re.search(r"\b(?:" + muster + ")", wort):
+                return name
     return UEBRIG
 
 
@@ -337,7 +417,7 @@ def gruppieren(koll, orig):
 
     gruppen = {}
     for k in koll:
-        gruppen.setdefault(gebiet(orig.get(k[0], k[1])), []).append((k[1], k[0], k[2]))
+        gruppen.setdefault(gebiet(orig.get(k[0], k[1]), k[0]), []).append((k[1], k[0], k[2]))
     reihen = [(name, sortiert(gruppen[name])) for name, _ in GEBIETE if name in gruppen]
     if UEBRIG in gruppen:
         reihen.append((UEBRIG, sortiert(gruppen[UEBRIG])))
@@ -406,6 +486,43 @@ def aktive_filtern(koll):
     return behalten, duenn
 
 
+def anker(name):
+    """«🏋️ Sport & Fitness» → «g-sport-fitness»: Sprungmarke eines Gebiets (ASCII, ohne Emoji — Shopify-Seitentexte tragen id-Attribute)."""
+    return "g-" + re.sub(r"[^a-z0-9]+", "-", _fuss(name)).strip("-")
+
+
+def seite_bauen(reihen, anzahl):
+    """Seitentext der Verzeichnisseite. Oben eine Sprungleiste zu den Gebieten (die Seite hat über 1'500 Links in gut 20 Gebieten;
+    ohne Leiste scrollt man sich zu Tode). Die Sprungmarken sind «#…»-Links, keine Kollektionslinks: `verzeichnis_links()` zählt sie nicht."""
+    leiste = " ".join(f'<a href="#{anker(n)}">{html.escape(n, quote=False)}</a>' for n, _ in reihen)
+    teile = ['<div class="lux-kat">',
+             '<p class="lux-kat-lead">Der ganze Shop auf einen Blick — '
+             f'{anzahl} Kategorien. Was du suchst, ist meist zwei Klicks entfernt.</p>',
+             f'<nav class="lux-kat-nav" aria-label="Gebiete">{leiste}</nav>']
+    for name, eintraege in reihen:
+        teile.append(f'<h2 class="lux-kat-h" id="{anker(name)}">{html.escape(name, quote=False)}</h2><ul class="lux-kat-l">')
+        for t, h, _ in eintraege:
+            # Emoji-Handles prozent-kodiert (so stand die Live-Seite am 13.10. — ein roher Emoji-Pfad ist kein gültiger URL-Pfad)
+            teile.append(f'<li><a href="/collections/{urllib.parse.quote(h, safe="-_.")}">{html.escape(t, quote=False)}</a></li>')
+        teile.append('</ul>')
+    teile.append('</div>')
+    teile.append(
+        '<style>'
+        '.lux-kat-lead{font-size:1.05rem;opacity:.85;margin:0 0 1.2rem}'
+        '.lux-kat-nav{display:flex;flex-wrap:wrap;gap:.45rem .6rem;margin:0 0 1.6rem}'
+        '.lux-kat-nav a{text-decoration:none;padding:.3rem .8rem;border:1px solid rgba(128,128,128,.35);'
+        'border-radius:999px;font-size:.92rem;line-height:1.3}'
+        '.lux-kat-nav a:hover{text-decoration:underline}'
+        '.lux-kat-h{margin:2.2rem 0 .8rem;font-size:1.25rem;border-bottom:1px solid rgba(128,128,128,.25);'
+        'padding-bottom:.4rem;scroll-margin-top:5rem}'
+        '.lux-kat-l{list-style:none;padding:0;margin:0;display:grid;gap:.35rem .9rem;'
+        'grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}'
+        '.lux-kat-l a{text-decoration:none;display:block;padding:.3rem 0;line-height:1.35}'
+        '.lux-kat-l a:hover{text-decoration:underline}'
+        '</style>')
+    return "\n".join(teile)
+
+
 def main():
     # ⚠️ Die Quelle wird bei JEDEM Lauf live neu gebaut. Bis 03.09. galt
     # «nur bauen, wenn die Datei fehlt» — /tmp ueberlebt aber Container-Neustarts,
@@ -445,27 +562,7 @@ def main():
         print("   " + " · ".join(t for t, _, _ in eintraege[:14])
               + (" …" if len(eintraege) > 14 else ""))
 
-    teile = ['<div class="lux-kat">',
-             '<p class="lux-kat-lead">Der ganze Shop auf einen Blick — '
-             f'{len(koll)} Kategorien. Was du suchst, ist meist zwei Klicks entfernt.</p>']
-    for name, eintraege in reihen:
-        teile.append(f'<h2 class="lux-kat-h">{html.escape(name, quote=False)}</h2><ul class="lux-kat-l">')
-        for t, h, _ in eintraege:
-            # Emoji-Handles prozent-kodiert (so stand die Live-Seite am 13.10. — ein roher Emoji-Pfad ist kein gültiger URL-Pfad)
-            teile.append(f'<li><a href="/collections/{urllib.parse.quote(h, safe="-_.")}">{html.escape(t, quote=False)}</a></li>')
-        teile.append('</ul>')
-    teile.append('</div>')
-    teile.append(
-        '<style>'
-        '.lux-kat-lead{font-size:1.05rem;opacity:.85;margin:0 0 2rem}'
-        '.lux-kat-h{margin:2.2rem 0 .8rem;font-size:1.25rem;border-bottom:1px solid rgba(128,128,128,.25);'
-        'padding-bottom:.4rem}'
-        '.lux-kat-l{list-style:none;padding:0;margin:0;display:grid;gap:.35rem .9rem;'
-        'grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}'
-        '.lux-kat-l a{text-decoration:none;display:block;padding:.3rem 0;line-height:1.35}'
-        '.lux-kat-l a:hover{text-decoration:underline}'
-        '</style>')
-    body = "\n".join(teile)
+    body = seite_bauen(reihen, len(koll))
 
     # ⚠️ `pageByHandle` gibt es in 2024-10 nicht mehr ("Field doesn't exist on QueryRoot").
     # Gesucht wird über die Seitenliste mit Handle-Filter.
@@ -667,13 +764,46 @@ def selbsttest():
         if weg or titel(e) != {"sub-sandalen": "Sandalen", "damen-sandalen": "Sandalen (Damen)"}:
             f.append(f"B17 Alt-Präfix sub-: {titel(e)} weg={weg}")
         # C) Gebiete — nach dem URSPRÜNGLICHEN Titel, feste Reihenfolge
-        r = m.gruppieren([["a", "Kurzarm (Herren, T-Shirts)", 1, "1"], ["b", "Kurzarm (Herren, Poloshirts)", 2, "2"]],
-                         {"a": "Kurzarm", "b": "Kurzarm"})
-        if r != [(m.UEBRIG, [("Kurzarm (Herren, Poloshirts)", "b", 2), ("Kurzarm (Herren, T-Shirts)", "a", 1)])]:
+        r = m.gruppieren([["a", "Zeta (Herren, T-Shirts)", 1, "1"], ["b", "Zeta (Herren, Poloshirts)", 2, "2"]],
+                         {"a": "Zeta", "b": "Zeta"})
+        if r != [(m.UEBRIG, [("Zeta (Herren, Poloshirts)", "b", 2), ("Zeta (Herren, T-Shirts)", "a", 1)])]:
             f.append(f"C1 Einordnung nach dem Ursprungstitel: {r}")
         r = m.gruppieren([["b", "Zeta", 5, "1"], ["a", "Zeta", 5, "2"], ["c", "Zeta", 9, "3"]], {})
         if [x[1] for x in r[0][1]] != ["c", "a", "b"]:
             f.append(f"C2 Reihenfolge: viele Produkte zuerst, dann Handle: {[x[1] for x in r[0][1]]}")
+        # D) Einordnung: Titel zuerst, sonst das ERSTE Handle-Wort am Wortanfang
+        G = {n.split(" ", 1)[1]: n for n, _ in m.GEBIETE}
+        for t, h, soll in [("Zeta", "herren-zeta", G["Herrenmode"]), ("Zeta", "sub-vorhaenge-zeta", G["Wohnen & Küche"]),
+                           ("Zeta", "kochutensilien-zeta", G["Wohnen & Küche"]), ("Zeta", "roecke", G["Damenmode"]),
+                           ("Zeta", "zeta-hanteln", m.UEBRIG), ("Zeta", "sg-hanteln", G["Sport & Fitness"]),
+                           ("Zeta", "mnz-tiere", G["Hobby & Kreatives"]), ("Sneaker", "herren-x", G["Schuhe"]),
+                           ("Samt, Chenille & Leinen", "vorhaenge-samt-leinen", G["Wohnen & Küche"]),
+                           ("Roll- & ausziehbare Leinen", "tier-leinen-roll", G["Haustiere"]),
+                           ("LED-Strips & Lichterketten", "licht-led-strip", G["Wohnen & Küche"]),
+                           ("Perlenketten", "perlenketten", G["Schmuck & Uhren"]),
+                           ("Laptops & Zubehör", "laptops", G["Technik & Elektronik"]),
+                           ("Tassen & Flaschen selbst gestalten", "sg-trinken", G["Selbst gestalten"]),
+                           ("Aufkleber, Folien & Beleuchtung", "auto-aussen-dekor-licht", G["Wohnen & Küche"]),
+                           ("Sticker & Aufkleber", "sticker-aufkleber", G["Hobby & Kreatives"]),
+                           ("Straight", "herren-jeans-straight", G["Mode & Bekleidung"]),
+                           ("Zeta", "", m.UEBRIG), ("Zeta", None, m.UEBRIG)]:
+            if m.gebiet(t, h) != soll:
+                f.append(f"D gebiet({t!r}, {h!r}) = {m.gebiet(t, h)!r} (soll {soll!r})")
+        if m.gebiet("Zeta") != m.UEBRIG:
+            f.append("D0 ohne Handle und ohne Titeltreffer: Weitere Kategorien")
+        # E) Seite: Sprungleiste + id je Gebiet, Sprungmarken zählen nicht als Kollektionslinks
+        if m.anker("🏋️ Sport & Fitness") != "g-sport-fitness" or m.anker("🎭 Kostüme & Fasnacht") != "g-kostueme-fasnacht":
+            f.append(f"E1 Sprungmarke: {m.anker('🏋️ Sport & Fitness')!r} / {m.anker('🎭 Kostüme & Fasnacht')!r}")
+        if len({m.anker(n) for n, _ in m.GEBIETE} | {m.anker(m.UEBRIG)}) != len(m.GEBIETE) + 1:
+            f.append("E2 zwei Gebiete teilen sich eine Sprungmarke")
+        b = m.seite_bauen([("🏋️ Sport & Fitness", [("Hanteln & Gewichte", "hanteln", 5), ("Yoga", "yoga", 3)]),
+                           (m.UEBRIG, [("Rest", "rest", 1)])], 3)
+        if ('href="#g-sport-fitness"' not in b or 'id="g-sport-fitness"' not in b or 'id="g-weitere-kategorien"' not in b
+                or m.verzeichnis_links(b) != ["hanteln", "yoga", "rest"] or "3 Kategorien" not in b):
+            f.append(f"E3 Seitentext: {m.verzeichnis_links(b)} {b[:300]!r}")
+        r = m.gruppieren([["herren-zeta", "Zeta (Herren)", 3, "1"]], {"herren-zeta": "Zeta"})
+        if r != [(G["Herrenmode"], [("Zeta (Herren)", "herren-zeta", 3)])]:
+            f.append(f"C3 gruppieren reicht den Handle an gebiet() weiter: {r}")
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Startseiten-Pools nicht ausgelassen", "(?:startseite-pool|" + "mengenrabatt)-", "(?:mengen" + "rabatt)-"),
@@ -698,7 +828,20 @@ def selbsttest():
            ("Teil eines Titelworts zählt nicht", "return len(wort) >= 4 and " + "any(wort in w or (len(w) >= 4 and w in wort) for w in titelwoerter)", "return False"),
            ("Kurzteile zählen als gesagt", "return len(wort) >= " + "4 and any(", "return len(wort) >= 1 and any("),
            ("Füllwörter unterscheiden", "if t not in ZUSATZ_STOP and not " + "_gedeckt(t, woerter)]", "if not _gedeckt(t, woerter)]"),
-           ("Einordnung nach Anzeigetitel", "gruppen.setdefault(gebiet(orig.get(k[0], " + "k[1])), [])", "gruppen.setdefault(gebiet(k[1]), [])"),
+           ("Einordnung nach Anzeigetitel", "gruppen.setdefault(gebiet(orig.get(k[0], " + "k[1]), k[0]), [])", "gruppen.setdefault(gebiet(k[1], k[0]), [])"),
+           ("gruppieren ohne Handle", "gebiet(orig.get(k[0], k[1]), " + "k[0]), [])", "gebiet(orig.get(k[0], k[1])), [])"),
+           ("Fallback ohne Wortgrenze", 're.search(r"\\b(?:" + ' + 'muster + ")", wort)', 're.search(muster, wort)'),
+           ("Fallback über den ganzen Handle", "wort = _erstes_handle_wort(" + "handle)", 'wort = (handle or "").replace("-", " ")'),
+           ("Alt-Präfix bleibt stehen", 'while toks and toks[0] in ("sub", ' + '"sg", "ft", "alle"):', "while False:"),
+           ("Umlaute im Handle nicht zurückgesetzt", 'for a, b in (("ae", "ä"), ' + '("oe", "ö"), ("ue", "ü")):', "for a, b in ():"),
+           ("Titel entscheidet nicht", "if re.search(muster, t):\n            return name\n    " + "wort =", "if False:\n            return name\n    wort ="),
+           ("Leinen-Lookbehind fehlt", "(?<!& )" + "\\bleinen?\\b", "\\bleinen?\\b"),
+           ("Lichterketten-Lookbehind fehlt", "(?<!lichter)" + "ketten\\b", "ketten\\b"),
+           ("Aufkleber stiehlt dem Auto", "^sticker & " + "aufkleber|", "sticker|aufkleber|"),
+           ("Sprungmarke mit Umlauten", 're.sub(r"[^a-z0-9]+", "-", ' + '_fuss(name)).strip("-")', 're.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")'),
+           ("Gebiet ohne id", 'class="lux-kat-h" id="{anker(' + 'name)}"', 'class="lux-kat-h"'),
+           ("Sprungleiste fehlt", 'f\'<nav class="lux-kat-nav" aria-label="Gebiete">{' + 'leiste}</nav>\'', "''"),
+           ("Anzahl im Lead falsch", "f'{anzahl} " + "Kategorien. Was du", "f'0 Kategorien. Was du"),
            ("Reihenfolge nur nach Anzahl", "return sorted(eintraege, key=lambda x: (-x[2], " + "x[1]))", "return sorted(eintraege, key=lambda x: -x[2])")]
     erkannt = 0
     for name, alt, neu in mut:
@@ -719,7 +862,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: Fälle A–C · {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: Fälle A–E · {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
