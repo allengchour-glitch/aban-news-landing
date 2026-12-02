@@ -143,6 +143,13 @@
    ]
   },
   {
+   "n": "waffe-getarnt-titel",
+   "_": "02.12.2026: Beim Hype-Kontaktbogen standen zwölf Nunchaku/Dreiteilstöcke/ein Seil-Speer ACTIVE im Shop, Typ «Aufbewahrung & Organizer», Titel harmlos («Drei-Teile-Stock», «Holz-Stock mit 3 Abschnitten», «Doppel-Stab aus Edelstahl», «Doppelgelenkiger Taekwondo-Stock», «Kettenpistole»), Beschreibung KI-geglättet ohne Kampfsport-Wort — die Zwei-Anker-Regel «ch-verbotene-waffe-getarnt» findet sie nicht. Hier genügt ein Anker, weil diese Wörter im Titel nichts anderes bedeuten (Gegenproben: Doppelstabmatten-Zaun, Doppelstock-Skistöcke, Trekkingstock, Stabmixer). NICHT erfasst werden kann «Edelstahl Organizer»/«Holz-Organizer» (Tarnname = echtes Organizer-Wort): das leistet nur die Bild-ID-Liste BILDGEPRUEFT in ueberwachung_waffen_guard.py. Folge eines Treffers: Tag waffe-pruefen, Google-/Werbekanal raus; DRAFT nur nach Bildprüfung (BILDGEPRUEFT).",
+   "alle": [
+    "Drei-?Teile-?St(?:ock|ab)|Dreiteil\\w*[- ]?St(?:ock|ab|öcke)|Stock\\s+mit\\s+(?:3|drei)\\s+Abschnitt|Doppel-?Stab\\b|Doppelgelenkig\\w*|Taekwondo-?Stock|Doppel-?Javelin|Kettenpistole|Taktik-?peitsche|Rosenholz-?Fitness-?Stick|Sansetsukon|Seilwurf\\w*|Kettenspeer"
+   ]
+  },
+  {
    "n": "waffennachbildung-alltagsgegenstand",
    "_": "25.09.2026: «Faltbares Sturmfeuerzeug mit Jet-Flamme» — ein Feuerzeug in Pistolenform (Bild: schwarze Handfeuerwaffe mit Flamme), im Titel kein Waffenwort, Google meldete «Inappropriate image». Nachbildungen, die mit echten Feuerwaffen verwechselt werden können, fallen in der Schweiz unter das Waffengesetz (Art. 4 Abs. 1 lit. g WG). Zweiter Anker Pflicht: «Pistolen-Design» allein traf im Probelauf einen Akku-Elektroschrauber (Werkzeug-Griffform).",
    "alle": [

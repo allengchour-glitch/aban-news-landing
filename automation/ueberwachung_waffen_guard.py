@@ -161,6 +161,21 @@ BILDGEPRUEFT = {
     "15477388280193": "Balisong; Listing bietet ausdrücklich «spitze Klinge ohne Öffnung» an",
     "15454473388417": "Elektroschockgerät, Produktbild wirbt mit «Strong electric arc»",
     "16608572670343": "grüner Laser-Einschiesser (Boresight) mit 8 Kaliber-Adaptern, Marke «ohhunt» — Laser für Schusswaffen (06.10.2026)",
+    # 02.12.2026 — beim Hype-Kontaktbogen gefunden: Nunchaku/Dreiteilstöcke unter HARMLOSEN Titeln, Typ «Aufbewahrung & Organizer», ohne
+    # Waffen-Tag. Sie lagen in derselben ID-Familie wie die am 02.08. gedrafteten «…Nunchaku» (offbrand-waffe-auto-draft) und kamen mit
+    # der Massenrückholung 07.09. (Tag rueckhol-0907) als ACTIVE zurück. Alle Bilder einzeln angesehen:
+    "15461853397377": "Nunchaku: Holzgriffe mit Stahlkappen an einer Kette; Titel «Holzstock mit 3 Abschnitten» (02.12.2026)",
+    "15461853462913": "Dreiteilstock (Sansetsukon) aus grünem Acryl, drei Stäbe verkettet; Titel «Drei-Teile-Stock» (02.12.2026)",
+    "15461853495681": "Dreiteilstock aus Edelstahl, 50/60/70 cm, Bildtext «Stainless steel three-section stick»; Titel «Edelstahl-Organizer» (02.12.2026)",
+    "15461853561217": "Dreiteilstock aus Rotholz, Bildtext «Redwood Three-Section Staff»; Titel «Holz-Organizer» (02.12.2026)",
+    "15461854708097": "Nunchaku: zwei Stahlstäbe an einer Kette, alle 12 Bilder; Titel «Edelstahl Organizer» (02.12.2026)",
+    "15462220595585": "Kettenspeer/Seilwurfspeer: zwei Speerspitzen an einer Kette (Massstab im Bild); Titel «Kettenpistole» täuscht — vorsorglich (02.12.2026)",
+    "15462220661121": "Dreiteilstock aus Holz in Stofftasche; Titel «Holz-Stock mit 3 Abschnitten» (02.12.2026)",
+    "15462759072129": "Nunchaku aus geschnitztem Rosenholz mit Kette und Beutel; Titel «Rosenholz-Fitness-Stick» (02.12.2026)",
+    "15462825001345": "Nunchaku aus poliertem Edelstahl mit Kette; Titel «Doppel-Stab aus Edelstahl, rutschfest» (02.12.2026)",
+    "15463453819265": "Nunchaku aus goldfarbenem Metall mit Kette; Titel «Anti-Rutsch-Doppelstab aus Titan-Gold» (02.12.2026)",
+    "15463495008641": "Nunchaku aus Edelstahl mit Kette, ein Bild mit Aufdruck «NUNCHAKUS PERFORMANCE»; Titel «Doppelgelenkiger Taekwondo-Stock» (02.12.2026)",
+    "15463783137665": "Nunchaku, schwarz achteckig, Seilverbindung; Titel «Doppel-Javelin Trainingsstick, achteckig» (02.12.2026)",
 }
 
 
@@ -399,31 +414,9 @@ LIVE = """query($id:ID!){product(id:$id){id title status
  resourcePublications(first:20){nodes{publication{id} isPublished}}}}"""
 
 
-def heikel_lauf(gefunden):
-    """Der bisherige Lauf (heikel_zweck.json): Google-Kanal raus + Tag, DRAFT nur für BILDGEPRUEFT/Umgehung."""
-    print(f"\nTreffer im Katalog: {len(gefunden)}", flush=True)
-
-    zu_tun = []
-    for pid, (titel, r) in sorted(gefunden.items()):
-        d = gql(LIVE, {"id": "gid://shopify/Product/" + pid})
-        if d is None or not (d.get("data") or {}).get("product"):
-            print(f"  ⚠️ {pid} keine Antwort — bleibt offen, nächster Lauf versucht es erneut",
-                  flush=True)
-            continue
-        p = d["data"]["product"]
-        im_kanal = any(n["isPublished"] for n in p["resourcePublications"]["nodes"]
-                       if n["publication"]["id"] == GOOGLE)
-        draft = pid in BILDGEPRUEFT or r["grund"] in UMGEHUNG_REGEL
-        zu_tun.append((pid, p["title"], p["status"], im_kanal, r, draft))
-
-    print(f"\n{'ID':<16}{'Kanal':<7}{'Status':<8}Regel / Titel", flush=True)
-    for pid, titel, status, im_kanal, r, draft in zu_tun:
-        mark = " ⛔DRAFT" if draft else ""
-        print(f"{pid:<16}{'JA' if im_kanal else '–':<7}{status:<8}{r['grund']}{mark}\n"
-              f"{'':<31}{titel[:58]}", flush=True)
-        if draft:
-            print(f"{'':<31}↳ {BILDGEPRUEFT.get(pid) or 'Text: ' + r['muster']}", flush=True)
-
+def anwenden(zu_tun):
+    """Setzt die Sperren um: Google-Kanal raus, Tag, bei DRAFT-Fällen status DRAFT; Ledger Zeile für Zeile. zu_tun: [(pid, titel, status,
+    im_kanal, regel, draft)]. Gemeinsame Strecke von heikel_lauf() (Mustertreffer) und bildgeprueft_durchsetzen() (feste ID-Liste)."""
     offen = [x for x in zu_tun if x[3] or (x[5] and x[2] == "ACTIVE")]
     print(f"\nZu ändern: {len(offen)} von {len(zu_tun)} "
           f"(der Rest wurde bereits am 12.08. aus dem Kanal genommen)", flush=True)
@@ -476,6 +469,54 @@ def heikel_lauf(gefunden):
           f"jederzeit wieder freischaltbar)", flush=True)
 
 
+def bildgeprueft_durchsetzen():
+    """02.12.2026: BILDGEPRUEFT ist eine feste, am BILD entschiedene ID-Liste — und gilt jetzt UNABHÄNGIG vom Mustertreffer. Bis dahin
+    wurde sie nur abgearbeitet, wenn `heikel()` dasselbe Produkt auch im Text fand; bei den zwölf Nunchaku/Dreiteilstöcken mit
+    Titeln wie «Edelstahl Organizer» fand es nichts, sie standen als ACTIVE im Shop (GEMESSEN 02.12.). Jetzt prüft jeder Lauf alle
+    Listen-IDs live: ACTIVE oder im Google-Kanal → raus/Tag/DRAFT (idempotent, Ledger). Revive-Läufe (rueckhol-0907) können sie
+    damit nicht dauerhaft zurückholen."""
+    zu_tun = []
+    for pid in sorted(BILDGEPRUEFT):
+        d = gql(LIVE, {"id": "gid://shopify/Product/" + pid})
+        p = ((d or {}).get("data") or {}).get("product")
+        if not p:
+            print(f"  ⚠️ {pid} keine Antwort/nicht gefunden — bleibt offen, nächster Lauf versucht es erneut", flush=True)
+            continue
+        im_kanal = any(n["isPublished"] for n in p["resourcePublications"]["nodes"] if n["publication"]["id"] == GOOGLE)
+        zu_tun.append((pid, p["title"], p["status"], im_kanal,
+                       {"gruppe": "waffe", "grund": "bild-geprueft", "muster": "BILDGEPRUEFT"}, True))
+    print(f"BILDGEPRUEFT: {len(zu_tun)} von {len(BILDGEPRUEFT)} Listen-IDs live gelesen", flush=True)
+    anwenden(zu_tun)
+
+
+def heikel_lauf(gefunden):
+    """Der bisherige Lauf (heikel_zweck.json): Google-Kanal raus + Tag, DRAFT nur für BILDGEPRUEFT/Umgehung."""
+    print(f"\nTreffer im Katalog: {len(gefunden)}", flush=True)
+
+    zu_tun = []
+    for pid, (titel, r) in sorted(gefunden.items()):
+        d = gql(LIVE, {"id": "gid://shopify/Product/" + pid})
+        if d is None or not (d.get("data") or {}).get("product"):
+            print(f"  ⚠️ {pid} keine Antwort — bleibt offen, nächster Lauf versucht es erneut",
+                  flush=True)
+            continue
+        p = d["data"]["product"]
+        im_kanal = any(n["isPublished"] for n in p["resourcePublications"]["nodes"]
+                       if n["publication"]["id"] == GOOGLE)
+        draft = pid in BILDGEPRUEFT or r["grund"] in UMGEHUNG_REGEL
+        zu_tun.append((pid, p["title"], p["status"], im_kanal, r, draft))
+
+    print(f"\n{'ID':<16}{'Kanal':<7}{'Status':<8}Regel / Titel", flush=True)
+    for pid, titel, status, im_kanal, r, draft in zu_tun:
+        mark = " ⛔DRAFT" if draft else ""
+        print(f"{pid:<16}{'JA' if im_kanal else '–':<7}{status:<8}{r['grund']}{mark}\n"
+              f"{'':<31}{titel[:58]}", flush=True)
+        if draft:
+            print(f"{'':<31}↳ {BILDGEPRUEFT.get(pid) or 'Text: ' + r['muster']}", flush=True)
+
+    anwenden(zu_tun)
+
+
 # ── Schusswaffen-Zubehör (14.10.2026) ──────────────────────────────────────────────────────────────────────────────
 ZUB_TAG = "waffe-pruefen"
 ZUB_LIVE = ("query($ids:[ID!]!){nodes(ids:$ids){... on Product{id title status tags productType descriptionHtml "
@@ -523,6 +564,49 @@ def ckpt_selbsttest():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def durchsetzen_probe():
+    """Ohne Netz (02.12.2026): bildgeprueft_durchsetzen() setzt eine ACTIVE Listen-ID auf DRAFT (Google raus, Tag), tagt eine schon gedraftete
+    nur einmal, und ein zweiter Lauf fasst nichts mehr an — je Fall genau eine Ledger-Zeile."""
+    import contextlib
+    import io
+    import tempfile
+    global gql, LEDGER, BILDGEPRUEFT, DRY
+    alt = (gql, LEDGER, BILDGEPRUEFT, DRY)
+    log, zustand = [], {"111": {"status": "ACTIVE", "google": True}, "222": {"status": "DRAFT", "google": False}}
+
+    def fake(query, variables=None):
+        v = variables or {}
+        if query is LIVE:
+            z = zustand[v["id"].split("/")[-1]]
+            return {"data": {"product": {"id": v["id"], "title": "T", "status": z["status"],
+                                         "resourcePublications": {"nodes": [{"publication": {"id": GOOGLE}, "isPublished": z["google"]}]}}}}
+        if "publishableUnpublish" in query:
+            pid = v["id"].split("/")[-1]
+            log.append(("unpublish", pid))
+            zustand[pid]["google"] = False
+            return {"data": {"publishableUnpublish": {"userErrors": []}}}
+        if "tagsAdd" in query:
+            log.append(("tag", v["id"].split("/")[-1], v["t"][0]))
+            return {"data": {"tagsAdd": {"userErrors": []}}}
+        if "productUpdate" in query:
+            pid = v["i"]["id"].split("/")[-1]
+            log.append(("draft", pid))
+            zustand[pid]["status"] = v["i"]["status"]
+            return {"data": {"productUpdate": {"userErrors": []}}}
+        raise AssertionError(query)
+    try:
+        with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
+            gql, LEDGER, BILDGEPRUEFT, DRY = fake, os.path.join(td, "l.txt"), {"111": "a", "222": "b"}, False
+            bildgeprueft_durchsetzen()
+            erster = list(log)
+            bildgeprueft_durchsetzen()
+            zeilen = len(open(LEDGER).read().splitlines())
+        soll = [("unpublish", "111"), ("tag", "111", "waffengesetz-verboten"), ("draft", "111"), ("tag", "222", "waffengesetz-verboten")]
+        return erster == soll and log == soll and zeilen == 2
+    finally:
+        gql, LEDGER, BILDGEPRUEFT, DRY = alt
+
+
 def selbsttest():
     """Ohne Netz: Kanarien der Regel + Bildprüf-Kanarien + Handlisten (0 Fehler Pflicht), zwei Stichproben gegen heikel(),
     CJ-Namen-Cache lesbar und der Bildprüf-Stichtag gesetzt."""
@@ -532,10 +616,20 @@ def selbsttest():
     ok_heikel = heikel("Laser-Boresight für Gewehr und Flinte", "") is not None and heikel("Kinder-Rucksack", "") is None
     ok_rest = gs.SWZ_BILD_PRUEFEN_AB.startswith("20") and all(k.isdigit() for k in EN)
     ok_ckpt = ckpt_selbsttest()
+    # 02.12.2026: Tarntitel-Kanarien (echte Titel vom 02.12.) samt Gegenproben + die ID-Liste ohne Mustertreffer
+    tarn_ja = ["Drei-Teile-Stock", "Holz-Stock mit 3 Abschnitten", "Doppel-Stab aus Edelstahl, rutschfest", "Anti-Rutsch-Doppelstab aus Titan-Gold",
+               "Doppelgelenkiger Taekwondo-Stock aus Edelstahl", "Doppel-Javelin Trainingsstick, achteckig", "Kettenpistole",
+               "Rosenholz-Fitness-Stick", "Multifunktions-Taktikpeitsche, tragbar"]
+    tarn_nein = ["Doppelstabmatten-Zaun 8/6/8", "Faltbarer Trekkingstock aus Aluminium", "Elektrischer Stabmixer mit Mixbecher",
+                 "Doppelstock-Skistöcke", "Holzstock Spazierstock mit Griff", "Edelstahl Organizer"]
+    ok_tarn = all((heikel(t, "") or {}).get("gruppe") == "waffe" for t in tarn_ja) and not any(heikel(t, "") for t in tarn_nein)
+    ok_durch = durchsetzen_probe() and all(k.isdigit() for k in BILDGEPRUEFT)
+    print(f"Tarntitel-Kanarien {'ok' if ok_tarn else 'FALSCH'} ({len(tarn_ja)} Treffer/{len(tarn_nein)} Gegenproben) · "
+          f"ID-Liste durchsetzen {'ok' if ok_durch else 'FALSCH'} ({len(BILDGEPRUEFT)} IDs)", flush=True)
     print(f"Schusswaffen-Zubehör-Kanarien: {n - len(f)}/{n} · heikel()-Stichprobe {'ok' if ok_heikel else 'FALSCH'} · "
           f"Handliste {len(gs.SWZ_BILD)} bildgeprüft / {len(gs.SWZ_BILD_OK)} keine Waffe · CJ-Namen im Cache {len(EN)} · "
           f"Bildprüfung ab {gs.SWZ_BILD_PRUEFEN_AB} {'ok' if ok_rest else 'FALSCH'} · Zwischenstand {'ok' if ok_ckpt else 'FALSCH'}", flush=True)
-    return not f and ok_heikel and ok_rest and ok_ckpt
+    return not f and ok_heikel and ok_rest and ok_ckpt and ok_tarn and ok_durch
 
 
 def bild_pruefen_vormerken(pruefen):
@@ -661,6 +755,10 @@ def main():
         sys.exit(0 if selbsttest() else 1)
     if not TOK:
         sys.exit("ABBRUCH: /tmp/cj_shop_token.txt fehlt")
+    if "--bildgeprueft" in sys.argv:       # 02.12.2026: nur die feste ID-Liste durchsetzen (Sekunden, kein Katalog-Scan)
+        bildgeprueft_durchsetzen()
+        return
+    bildgeprueft_durchsetzen()
     sperre = voll_sperre() if ist_voll(os.environ.get("SEIT", "2026-08-11")) else None  # noqa: F841 — offen halten bis zum Ende
     gefunden, zubehoer, pruefen = kandidaten()
     heikel_lauf(gefunden)
