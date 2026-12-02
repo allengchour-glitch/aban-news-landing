@@ -2788,6 +2788,24 @@ fi
       fi
     fi
   fi
+  # 02.12.2026: «GPS» im Titel nur mit Beleg + Elektroreizgeräte für Hunde (TSchV Art. 76 Abs. 2) — täglich. Anlass: 7 Bluetooth-/Find-My-Halsbänder als «GPS-Halsband»,
+  # «Elektronische Hundezaun-Anlage» und ein Funkzaun-Empfänger als «GPS-Halsband mit Sender» (alle am 02.12. korrigiert: automation/gps_ehrlich_0212.py).
+  # FIX=1 draftet NUR die harten Elektroreiz-Treffer (höchstens 5 je Lauf, Tag compliance-elektroreiz-ch, reversibel); FALSCH-Treffer werden gemeldet, nicht geschrieben.
+  # Gemeldet wird das Ergebnis des VORIGEN Laufs (vor dem Start gelesen), nur bei ⚠️ / «unklar».
+  GTW=/tmp/gps_titel_wache.log
+  if [ -f "$REPO/automation/gps_titel_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$GTW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$GTW" || still_gestorben "$GTW"; then
+      GTW_VORIG=$(letzter_lauf "$GTW" | grep -a "GPS-TITEL:" | tail -n 1)
+      touch "$GTW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_gps_titel.lock; flock -n 9 || exit 0; exec >> \"$GTW\" 2>&1; \
+           FIX=1 exec python3 automation/gps_titel_wache.py" 9>&- & )
+      if printf '%s\n' "$GTW_VORIG" | grep -q "unklar\|⚠️"; then
+        echo "$(date -u +%H:%M) $GTW_VORIG"
+      fi
+    fi
+  fi
   # 02.12.2026: Geschenkkarte in der Ankündigungsleiste — das einzige Produkt, das vor Weihnachten noch rechtzeitig ankommt (CJ-Direktversand 10–20 WT);
   # gemessen: auf der Startseite stand «Geschenkkarte» 0×. Täglich idempotent: fehlt der Block (ein anderes Skript überschrieb header-group.json),
   # setzt der Lauf ihn wieder. Aus-Marke dropship/_geschenkkarte_leiste_aus.txt (legt --zurueck an) schaltet das ab. Gemeldet wird das Ergebnis des
