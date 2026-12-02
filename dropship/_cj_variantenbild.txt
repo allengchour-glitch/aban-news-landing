@@ -9876,3 +9876,6 @@ gid://shopify/Product/15495086506369	zugeordnet	40	Leichte Outdoor-Sandalen für
 gid://shopify/Product/15495086539137	zugeordnet	20	Hemdblusenkleid mit Taillengürtel
 gid://shopify/Product/15495086604673	zugeordnet	12	Französische Resort-Slipper für den Sommer
 gid://shopify/Product/15495086637441	zugeordnet	20	Elegantes Hemdblusenkleid mit Taillengürtel
+gid://shopify/Product/15495086702977	zugeordnet	66	Sommer Flip-Flops mit weicher Sohle
+gid://shopify/Product/15495086735745	zugeordnet	12	Retro-Kleid mit Stickerei und hohem Schlitz
+gid://shopify/Product/15495086801281	zugeordnet	36	Gestreiftes, elegantes Maxikleid
