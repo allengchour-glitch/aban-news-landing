@@ -710,3 +710,6 @@ slug:metall-holzplatten-griff-mit-schnellclip-b72717
 name:faltbaresgemüsebrettmitsieb
 pid:16752416620935
 slug:faltbares-gemusebrett-mit-sieb-f6e204
+name:kompakterdosenöffner
+pid:16752464167303
+slug:kompakter-dosenoffner-a4762d

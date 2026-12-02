@@ -557,3 +557,4 @@ gid://shopify/Product/16749004947847	Schwarz
 gid://shopify/Product/16750777926023	Mehrfarbig
 gid://shopify/Product/16750780252551	Schwarz
 gid://shopify/Product/16751005434247	Schwarz
+gid://shopify/Product/16752460464519	Braun
