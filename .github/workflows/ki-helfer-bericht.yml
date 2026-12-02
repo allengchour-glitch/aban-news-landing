@@ -1,0 +1,39 @@
+name: KI-Helfer Tagesbericht
+
+# Täglich: Abos (Stripe), neue Abos und Kündigungen, Demo-Nutzung (Cloudflare KV) per Telegram.
+# Nur lesend. Meldet nur, wenn etwas passiert ist; montags immer eine Übersicht.
+on:
+  schedule:
+    - cron: '13 6 * * *'
+  workflow_dispatch:
+    inputs:
+      trocken:
+        description: 'Nur anzeigen, nichts senden'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  bericht:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/ki_helfer_bericht.py
+            automation/ki_helfer_bericht_test.py
+          sparse-checkout-cone-mode: false
+      - name: Tests
+        run: python3 automation/ki_helfer_bericht_test.py
+      - name: Bericht
+        env:
+          STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_KV_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TROCKEN: ${{ (github.event_name == 'workflow_dispatch' && inputs.trocken) && '1' || '0' }}
+        run: python3 automation/ki_helfer_bericht.py
