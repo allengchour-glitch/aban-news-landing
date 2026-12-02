@@ -95,6 +95,11 @@ def pruefe(feld, de, fr):
     treffer = DEUTSCH.findall(sichtbar)
     if len(treffer) >= 3:
         f.append(f"Deutsch-Reste {sorted(set(treffer))[:4]}")
+    # 02.12.2026 (FR-Nachtbatch): «30 Tage Rückgabe» kam als «30 jours ouvrés de retour» zurück (3 von 10 Meta-Beschreibungen) — aus der Frist in Kalendertagen
+    # wurde eine in Werktagen. Die Zahlenprüfung sieht das nicht (30 = 30). «jours ouvrés/ouvrables» darf nur so oft vorkommen, wie das Original «Werktag» sagt.
+    n_fr = len(re.findall(r"jours?\s+ouvr(?:és|ables?)|ouvrés|ouvrables", fr, re.I))
+    if n_fr > len(re.findall(r"Werktag", de, re.I)):
+        f.append("Frist-Zusatz «jours ouvrés» ohne «Werktage» im Original")
     v = len(fr) / max(1, len(de))
     if not (0.6 <= v <= 1.8):
         f.append(f"Länge ×{v:.2f}")
@@ -263,8 +268,10 @@ def zurueck():
 
 def selbsttest():
     f = []
+    zaehler = [0]
 
     def gl(n, ist, soll):
+        zaehler[0] += 1
         if ist != soll:
             f.append(f"{n}: {ist!r} ≠ {soll!r}")
     de = '<p class="a">Gratis ab CHF 50 · <a href="/collections/kleider">Kleider</a> mit 10–20 Werktage</p><!-- x -->'
@@ -281,6 +288,19 @@ def selbsttest():
     gl("mailto bleibt", pruefe("body_html", '<a href="mailto:a@b.ch">x</a>', '<a href="mailto:a@b.ch">y</a>'), [])
     gl("Host-Link", hrefs_ok('<a href="https://luxestyle.ch/collections/a">', '<a href="https://luxestyle.ch/fr/collections/a">'), True)
     gl("Sperr-Tag", bool(SPERR.search("printful-x")), True)
+    # Fristen-Zusatz (02.12.2026): Kalendertage dürfen nicht zu Werktagen werden — und echte Werktage bleiben erlaubt
+    de_meta = "Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+    gl("Frist: «30 jours ouvrés de retour» ohne Werktag im Original → Befund",
+       any(x.startswith("Frist-Zusatz") for x in pruefe("meta_description", de_meta, "Livraison gratuite dès CHF 50, 30 jours ouvrés de retour.")), True)
+    gl("Frist: «30 jours ouvrés retour» (ohne «de») → Befund",
+       any(x.startswith("Frist-Zusatz") for x in pruefe("meta_description", de_meta, "Livraison gratuite dès CHF 50, 30 jours ouvrés retour.")), True)
+    gl("Frist: «jours ouvrables» → Befund",
+       any(x.startswith("Frist-Zusatz") for x in pruefe("meta_description", de_meta, "Livraison gratuite dès CHF 50, retour sous 30 jours ouvrables.")), True)
+    gl("Frist: «30 jours de retour» → ok", pruefe("meta_description", de_meta, "Livraison gratuite dès CHF 50, 30 jours de retour."), [])
+    gl("Frist: DE «10–20 Werktage» → «10–20 jours ouvrés» bleibt ok",
+       any(x.startswith("Frist-Zusatz") for x in pruefe("meta_description", "Lieferung in 10–20 Werktage.", "Livraison en 10–20 jours ouvrés.")), False)
+    gl("Frist: ein Werktag im Original deckt nur EINEN «jours ouvrés»",
+       any(x.startswith("Frist-Zusatz") for x in pruefe("body_html", "<p>10–20 Werktage, 30 Tage Rückgabe</p>", "<p>10–20 jours ouvrés, 30 jours ouvrés de retour</p>")), True)
     # Vorrang-Reserve (01.12.2026): qwen auf dem Reserve-Schlüssel (Nr. 3) ist für diesen Lauf tabu; gpt-oss dort und qwen auf den übrigen Schlüsseln nicht
     alt = {k: v for k, v in os.environ.items() if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"}
     for k in alt:
@@ -304,7 +324,7 @@ def selbsttest():
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK: 17/17")
+    print(f"SELBSTTEST OK: {zaehler[0]}/{zaehler[0]}")
     return 0
 
 

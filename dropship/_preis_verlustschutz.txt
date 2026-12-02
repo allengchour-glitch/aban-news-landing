@@ -383479,3 +383479,14 @@
 67948080923015	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
 67948081021319	heben	26.90	28.90	22.73	2026-12-01	waschbares-nackenkissen-fur-zu-hause-632800
 68122722369927	heben	27.90	30.90	24.10	2026-12-02	aufbewahrungsbox-fur-obst-und-sussigkeiten-353408
+67789731365255	heben	27.90	28.90	22.39	2026-12-02	aluminium-phone-halter-mit-klappmechanismus-e36c87
+67789731398023	heben	27.90	28.90	22.39	2026-12-02	aluminium-phone-halter-mit-klappmechanismus-e36c87
+68122455507335	heben	24.90	25.90	19.96	2026-12-02	reise-organizer-set-mit-rautenmuster-6-teilig-637200
+68122455540103	heben	24.90	25.90	19.96	2026-12-02	reise-organizer-set-mit-rautenmuster-6-teilig-637200
+68122455572871	heben	24.90	25.90	19.96	2026-12-02	reise-organizer-set-mit-rautenmuster-6-teilig-637200
+68122455605639	heben	24.90	25.90	19.96	2026-12-02	reise-organizer-set-mit-rautenmuster-6-teilig-637200
+68122455638407	heben	24.90	25.90	19.96	2026-12-02	reise-organizer-set-mit-rautenmuster-6-teilig-637200
+67648367001991	heben	24.90	30.90	24.60	2026-12-02	sommer-shirt-retro-blumenmuster-manner-610500
+67648367034759	heben	24.90	30.90	24.77	2026-12-02	sommer-shirt-retro-blumenmuster-manner-610500
+67648367067527	heben	24.90	31.90	24.93	2026-12-02	sommer-shirt-retro-blumenmuster-manner-610500
+67648367100295	heben	24.90	31.90	25.09	2026-12-02	sommer-shirt-retro-blumenmuster-manner-610500
