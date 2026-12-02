@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T07:07Z",
+ "stand": "2026-12-02T07:08Z",
  "auswahl": [
   {
    "nr": 1,
@@ -22,92 +22,92 @@
   {
    "nr": 3,
    "thema": "Wide-Leg-Jeans",
-   "id": "gid://shopify/Product/15448636227969",
-   "handle": "loose-fit-wide-leg-jeans-fur-damen-618700",
-   "titel": "Loose-Fit Wide-Leg Jeans für Damen",
-   "preis": 31.9,
+   "id": "gid://shopify/Product/15474791645569",
+   "handle": "retro-tie-dye-jeans-mit-weitem-bein-602900",
+   "titel": "Retro Tie-Dye Jeans mit weitem Bein",
+   "preis": 41.9,
    "bilder": 6
   },
   {
    "nr": 4,
    "thema": "Perlen-Ohrringe",
-   "id": "gid://shopify/Product/15454078108033",
-   "handle": "barockperlen-ohrhanger-set-2621f7",
-   "titel": "Barockperlen-Ohrhänger-Set",
-   "preis": 27.9,
-   "bilder": 7
+   "id": "gid://shopify/Product/15510920659329",
+   "handle": "bohemian-perlenohrringe-leicht-elegant-639900",
+   "titel": "Bohemian Perlenohrringe – Leicht & Elegant",
+   "preis": 25.9,
+   "bilder": 6
   },
   {
    "nr": 5,
    "thema": "Gestreifter Pullover",
-   "id": "gid://shopify/Product/15449499697537",
-   "handle": "rosa-pullover-mit-streifen-600600",
-   "titel": "Rosa Pullover mit Streifen",
-   "preis": 19.9,
+   "id": "gid://shopify/Product/15522484846977",
+   "handle": "lassiger-gestreifter-strickpullover-mit-langen-635400",
+   "titel": "Lässiger, gestreifter Strickpullover mit langen Ärmeln",
+   "preis": 27.9,
    "bilder": 7
   },
   {
    "nr": 6,
    "thema": "Beauty-Gerät",
-   "id": "gid://shopify/Product/15510323528065",
-   "handle": "silikon-gesichtsreinigungsburste-0787a2",
-   "titel": "Silikon-Gesichtsreinigungsbürste",
-   "preis": 32.9,
-   "bilder": 15
+   "id": "gid://shopify/Product/15506240635265",
+   "handle": "elektrischer-kopfhaut-massagekamm-mit-rotlicht-604800",
+   "titel": "Elektrischer Kopfhaut-Massagekamm mit Rotlicht",
+   "preis": 28.9,
+   "bilder": 10
   },
   {
    "nr": 7,
    "thema": "Schleckmatte Haustier",
-   "id": "gid://shopify/Product/15510928261505",
-   "handle": "leckmatte-fur-hunde-katzen-596480",
-   "titel": "Leckmatte für Hunde & Katzen",
-   "preis": 39.9,
+   "id": "gid://shopify/Product/15525498814849",
+   "handle": "luvo-schleckmatte-fur-hunde-94ebc1",
+   "titel": "Luvo Schleckmatte für Hunde",
+   "preis": 26.9,
    "bilder": 6
   },
   {
    "nr": 8,
    "thema": "Schlaf-Stützkissen",
-   "id": "gid://shopify/Product/15504157016449",
-   "handle": "ruckenstutzkissen-fur-sofa-und-bett-214144",
-   "titel": "Rückenstützkissen für Sofa und Bett",
-   "preis": 118.9,
+   "id": "gid://shopify/Product/16603765408135",
+   "handle": "ruckenstutzkissen-aus-memory-schaum-627000",
+   "titel": "Rückenstützkissen aus Memory-Schaum",
+   "preis": 25.9,
    "bilder": 20
   },
   {
    "nr": 9,
    "thema": "Mini-Beamer",
-   "id": "gid://shopify/Product/15481692193153",
-   "handle": "hd-smart-mini-projektor-fur-home-office-815424",
-   "titel": "HD Smart Mini-Projektor für Home Office",
-   "preis": 137.9,
-   "bilder": 20
+   "id": "gid://shopify/Product/16612780114311",
+   "handle": "usb-mini-projektor-nachtlicht-600500",
+   "titel": "USB Mini Projektor Nachtlicht",
+   "preis": 22.9,
+   "bilder": 5
   },
   {
    "nr": 10,
    "thema": "Hygiene-Gadget",
-   "id": "gid://shopify/Product/15483793244545",
-   "handle": "automatischer-seifenspender-1adb26",
-   "titel": "Automatischer Seifenspender",
-   "preis": 52.9,
-   "bilder": 13
+   "id": "gid://shopify/Product/15493873369473",
+   "handle": "automatischer-seifenspender-mit-sensor-619400",
+   "titel": "Automatischer Seifenspender mit Sensor",
+   "preis": 20.9,
+   "bilder": 8
   },
   {
    "nr": 11,
    "thema": "Ordnung & Aesthetic",
-   "id": "gid://shopify/Product/15508464337281",
-   "handle": "schmuck-organizer-mit-faltwand-958528",
-   "titel": "Schmuck-Organizer mit Faltwand",
-   "preis": 22.9,
-   "bilder": 17
+   "id": "gid://shopify/Product/15461854708097",
+   "handle": "edelstahl-organizer-632100",
+   "titel": "Edelstahl Organizer",
+   "preis": 36.9,
+   "bilder": 16
   },
   {
    "nr": 12,
    "thema": "Shapewear",
-   "id": "gid://shopify/Product/15499304370561",
-   "handle": "atmungsaktiver-bauch-und-taillenformer-nach-de-600200",
-   "titel": "Atmungsaktiver Bauch- und Taillenformer nach der Geburt",
-   "preis": 23.9,
-   "bilder": 7
+   "id": "gid://shopify/Product/15448108466561",
+   "handle": "high-waist-shapewear-shorts-977281",
+   "titel": "High-Waist Shapewear Shorts",
+   "preis": 41.9,
+   "bilder": 6
   },
   {
    "nr": 13,
@@ -121,155 +121,128 @@
   {
    "nr": 14,
    "thema": "Haarglätter & Styler",
-   "id": "gid://shopify/Product/15520388252033",
-   "handle": "2-in-1-glatteisen-lockenstab-mit-display-590400",
-   "titel": "2-in-1 Glätteisen & Lockenstab mit Display",
-   "preis": 24.9,
-   "bilder": 24
+   "id": "gid://shopify/Product/15522273853825",
+   "handle": "dual-use-lockenstab-glatteisen-black-gold-276352",
+   "titel": "Dual-Use Lockenstab & Glätteisen – Black Gold",
+   "preis": 33.9,
+   "bilder": 16
   },
   {
    "nr": 15,
    "thema": "Kerzenwärmer & Duft",
-   "id": "gid://shopify/Product/15450853245313",
-   "handle": "flammen-aroma-diffusor-fur-zuhause-910208",
-   "titel": "Flammen Aroma Diffusor für Zuhause",
-   "preis": 21.9,
-   "bilder": 17
+   "id": "gid://shopify/Product/15508399128961",
+   "handle": "usb-aroma-diffuser-mit-7-led-farben-1b3dcc",
+   "titel": "USB Aroma Diffuser mit 7 LED Farben",
+   "preis": 24.9,
+   "bilder": 16
   },
   {
    "nr": 16,
    "thema": "Smoothie-Mixer",
-   "id": "gid://shopify/Product/15493810291073",
-   "handle": "soja-milch-smoothie-maker-628100",
-   "titel": "Soja-Milch & Smoothie Maker",
-   "preis": 83.9,
-   "bilder": 10
+   "id": "gid://shopify/Product/16745122824583",
+   "handle": "tragbarer-smoothie-mixer-mit-650-ml-1a41bc",
+   "titel": "Tragbarer Smoothie-Mixer mit 650 ml",
+   "preis": 30.9,
+   "bilder": 8
   },
   {
    "nr": 17,
    "thema": "Faszienrolle",
-   "id": "gid://shopify/Product/15512275845505",
-   "handle": "schaumstoff-faszienrolle-fur-yoga-massage-326144",
-   "titel": "Schaumstoff-Faszienrolle für Yoga & Massage",
-   "preis": 22.9,
+   "id": "gid://shopify/Product/15502558790017",
+   "handle": "verstellbare-teleskop-faszienrolle-aus-schaums-877824",
+   "titel": "Verstellbare Teleskop-Faszienrolle aus Schaumstoff",
+   "preis": 39.9,
    "bilder": 10
   },
   {
    "nr": 18,
    "thema": "LED-Strip",
-   "id": "gid://shopify/Product/16740951785863",
-   "handle": "wandlampe-outdoor-led-streifen-wasserdicht-619200",
-   "titel": "Wandlampe Outdoor LED Streifen, wasserdicht",
-   "preis": 43.9,
-   "bilder": 7
+   "id": "gid://shopify/Product/16742282428807",
+   "handle": "led-lichtband-rgb-30-stuck-m-15w-12v-808576",
+   "titel": "LED-Lichtband RGB 30 Stück/m 15W 12V",
+   "preis": 48.9,
+   "bilder": 5
   },
   {
    "nr": 19,
    "thema": "Wärme & Kuschel",
-   "id": "gid://shopify/Product/15454161994113",
-   "handle": "buro-heizdecke-mit-bauchstutze-629500",
-   "titel": "Büro-Heizdecke mit Bauchstütze",
-   "preis": 37.9,
+   "id": "gid://shopify/Product/15480831050113",
+   "handle": "fusswarmer-schnell-bequem-153984",
+   "titel": "Fusswärmer – schnell & bequem",
+   "preis": 32.9,
    "bilder": 6
   },
   {
    "nr": 20,
    "thema": "Karaoke-Mikrofon",
-   "id": "gid://shopify/Product/16604940730759",
-   "handle": "outdoor-bluetooth-karaoke-lautsprecher-600000",
-   "titel": "Outdoor Bluetooth Karaoke Lautsprecher",
-   "preis": 26.9,
+   "id": "gid://shopify/Product/15480631001473",
+   "handle": "kabelloses-bluetooth-karaoke-mikrofon-set-603800",
+   "titel": "Kabelloses Bluetooth Karaoke-Mikrofon Set",
+   "preis": 50.9,
    "bilder": 10
   },
   {
    "nr": 21,
    "thema": "Ringlicht",
-   "id": "gid://shopify/Product/15480830755201",
-   "handle": "selfie-stick-stativ-mit-led-ringlicht-699712",
-   "titel": "Selfie Stick Stativ mit LED-Ringlicht",
-   "preis": 49.9,
+   "id": "gid://shopify/Product/15496540782977",
+   "handle": "faltbares-fotostudio-mit-led-ringlicht-905152",
+   "titel": "Faltbares Fotostudio mit LED-Ringlicht",
+   "preis": 43.9,
    "bilder": 6
   },
   {
    "nr": 22,
    "thema": "Futterautomat",
-   "id": "gid://shopify/Product/15503286075777",
-   "handle": "automatischer-futter-und-wassernapf-534976",
-   "titel": "Automatischer Futter- und Wassernapf",
-   "preis": 35.9,
-   "bilder": 16
+   "id": "gid://shopify/Product/16612740989319",
+   "handle": "automatischer-futternapf-fur-hund-und-katze-622600",
+   "titel": "Automatischer Futternapf für Hund und Katze",
+   "preis": 74.9,
+   "bilder": 6
   },
   {
    "nr": 23,
    "thema": "Haustier-Spielzeug smart",
-   "id": "gid://shopify/Product/15502658929025",
-   "handle": "futterball-wurfmaschine-fur-hunde-8afbdb",
-   "titel": "Futterball-Wurfmaschine für Hunde",
-   "preis": 37.9,
-   "bilder": 11
+   "id": "gid://shopify/Product/15495215088001",
+   "handle": "futterball-labyrinth-mit-soundeffekt-876864",
+   "titel": "Futterball Labyrinth mit Soundeffekt",
+   "preis": 36.9,
+   "bilder": 10
   },
   {
    "nr": 24,
    "thema": "Sternenhimmel-Projektor",
-   "id": "gid://shopify/Product/16732409069959",
-   "handle": "projektions-nachtlicht-usb-sternenhimmellampe-609300",
-   "titel": "Projektions-Nachtlicht USB Sternenhimmellampe",
-   "preis": 22.9,
-   "bilder": 9
+   "id": "gid://shopify/Product/16612779983239",
+   "handle": "led-sternenhimmel-projektionslampe-639100",
+   "titel": "LED Sternenhimmel Projektionslampe",
+   "preis": 26.9,
+   "bilder": 8
   },
   {
    "nr": 25,
-   "thema": "Hunde-Trinkflasche",
-   "id": "gid://shopify/Product/16745120989575",
-   "handle": "zusammenklappbare-trinkflasche-fur-hunde-350-m-769920",
-   "titel": "Zusammenklappbare Trinkflasche für Hunde 350 ml",
-   "preis": 27.9,
-   "bilder": 10
-  },
-  {
-   "nr": 26,
    "thema": "Mini-Staubsauger",
-   "id": "gid://shopify/Product/16613782323591",
-   "handle": "kabelloser-mini-staubsauger-furs-auto-f2796b",
-   "titel": "Kabelloser Mini-Staubsauger fürs Auto",
-   "preis": 34.9,
+   "id": "gid://shopify/Product/15496383660417",
+   "handle": "kabelloser-mini-staubsauger-mit-geblase-616100",
+   "titel": "Kabelloser Mini-Staubsauger mit Gebläse",
+   "preis": 44.9,
    "bilder": 6
   },
   {
-   "nr": 27,
+   "nr": 26,
    "thema": "Nackenmassagegerät",
-   "id": "gid://shopify/Product/15450832372097",
-   "handle": "intelligentes-nacken-und-schultermassagegerat-c6c310",
-   "titel": "Intelligentes Nacken- und Schultermassagegerät",
-   "preis": 42.9,
+   "id": "gid://shopify/Product/15450855047553",
+   "handle": "kabelloses-nacken-und-schultermassagegerat-mit-604900",
+   "titel": "Kabelloses Nacken- und Schultermassagegerät mit Wärme",
+   "preis": 36.9,
    "bilder": 20
   },
   {
-   "nr": 28,
+   "nr": 27,
    "thema": "Kuscheldecke",
-   "id": "gid://shopify/Product/15478168846721",
-   "handle": "alpaka-print-flanell-decke-fur-zuhause-608200",
-   "titel": "Alpaka-Print Flanell-Decke für Zuhause",
-   "preis": 34.9,
-   "bilder": 9
-  },
-  {
-   "nr": 29,
-   "thema": "Heizjacke",
-   "id": "gid://shopify/Product/15449424789889",
-   "handle": "heizjacke-mit-usb-anschluss-907264",
-   "titel": "Heizjacke mit USB-Anschluss",
-   "preis": 33.9,
-   "bilder": 21
-  },
-  {
-   "nr": 30,
-   "thema": "Waffeleisen",
-   "id": "gid://shopify/Product/15509662007681",
-   "handle": "gusseisen-waffeleisen-fur-eiswaffeln-80475f",
-   "titel": "Gusseisen-Waffeleisen für Eiswaffeln",
-   "preis": 28.9,
-   "bilder": 5
+   "id": "gid://shopify/Product/15495127073153",
+   "handle": "kuscheldecke-hasenfell-imitat-tie-dye-697984",
+   "titel": "Kuscheldecke Kunstfell Tie-Dye",
+   "preis": 129.9,
+   "bilder": 8
   }
  ]
 }
