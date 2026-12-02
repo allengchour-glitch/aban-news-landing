@@ -53,6 +53,10 @@ def pruefen(stand, jetzt=None):
                     if re.search(v["muster"], text, re.I):
                         fehler.append(f"{f['id']}/{m.get('template_id')}: «{v['muster']}» — {v['grund']}")
             erste = min((int(m.get("nach_minuten") or 0) for m in f.get("mails") or []), default=None)
+            if REGEL.get("erste_mail_braucht_wegwerf_filter") and f.get("mails"):
+                m1 = min(f["mails"], key=lambda m: int(m.get("nach_minuten") or 0))
+                if not m1.get("wegwerf_filter"):
+                    fehler.append(f"{f['id']}/{m1.get('template_id')}: erste Mail ohne Bot-/Wegwerf-Adressen-Filter — Hard-Bounces belasten die Sendedomain (02.12.)")
             teile.append(f"{f['id']} live, erste Mail nach {erste} min, {len(f.get('mails') or [])} Mails")
     try:
         alter = max(0, (jetzt - dt.datetime.fromisoformat(stand["gemessen"].replace("Z", "+00:00"))).days)
@@ -72,11 +76,11 @@ def pruefen(stand, jetzt=None):
 
 def selbsttest():
     jetzt = dt.datetime(2026, 10, 10, 9, 0, tzinfo=dt.timezone.utc)
-    gut_mail = [{"template_id": "A", "nach_minuten": 60, "text": "{% if first_name %}Hey {{ first_name }},{% endif %} gespeichert"},
+    gut_mail = [{"template_id": "A", "nach_minuten": 60, "wegwerf_filter": True, "text": "{% if first_name %}Hey {{ first_name }},{% endif %} gespeichert"},
                 {"template_id": "B", "nach_minuten": 1440, "text": "10 % – ohne Mindestbestellwert"}]
     neu = {"id": "NEU", "status": "live", "trigger_metric": "XhnJPv", "entry": {"type": "time-delay", "minuten": 60}, "mails": gut_mail}
     alt = {"id": "ALT", "status": "live", "trigger_metric": "XhnJPv", "entry": {"type": "send-email"},
-           "mails": [{"template_id": "C", "nach_minuten": 0, "text": "reserviert – aber nicht ewig"}]}
+           "mails": [{"template_id": "C", "nach_minuten": 0, "wegwerf_filter": True, "text": "reserviert – aber nicht ewig"}]}
     faelle = [
         ("neuer Aufbau besteht", {"gemessen": "2026-10-10T08:15:00Z", "flows": [neu, dict(alt, status="draft")]}, 0),
         ("alter Aufbau (Mail zuerst) fällt durch", {"gemessen": "2026-10-10T08:15:00Z", "flows": [alt]}, 2),
@@ -85,9 +89,11 @@ def selbsttest():
         ("Wartezeit 10 min zu kurz", {"gemessen": "2026-10-10T08:15:00Z",
                                       "flows": [dict(neu, entry={"type": "time-delay", "minuten": 10})]}, 1),
         ("falsche Verknappung", {"gemessen": "2026-10-10T08:15:00Z", "flows": [dict(neu, mails=[
-            {"template_id": "D", "nach_minuten": 60, "text": "10 % Rabatt – nur für kurze Zeit"}])]}, 1),
+            {"template_id": "D", "nach_minuten": 60, "wegwerf_filter": True, "text": "10 % Rabatt – nur für kurze Zeit"}])]}, 1),
+        ("erste Mail ohne Wegwerf-Filter", {"gemessen": "2026-10-10T08:15:00Z", "flows": [dict(neu, mails=[
+            {"template_id": "F", "nach_minuten": 60, "text": "gespeichert"}, gut_mail[1]])]}, 1),
         ("ß und «Hey ,»", {"gemessen": "2026-10-10T08:15:00Z", "flows": [dict(neu, mails=[
-            {"template_id": "E", "nach_minuten": 60, "text": "Hey {{ first_name|default:'' }}, Jetzt abschließen"}])]}, 2),
+            {"template_id": "E", "nach_minuten": 60, "wegwerf_filter": True, "text": "Hey {{ first_name|default:'' }}, Jetzt abschließen"}])]}, 2),
     ]
     ok = 0
     for name, stand, soll in faelle:

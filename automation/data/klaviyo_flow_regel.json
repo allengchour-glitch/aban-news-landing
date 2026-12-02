@@ -5,6 +5,8 @@
   },
   "min_wartezeit_minuten": 30,
   "genau_ein_live_flow_je_trigger": true,
+  "erste_mail_braucht_wegwerf_filter": true,
+  "wegwerf_filter_grund": "02.12.2026: 7 von 12 ersten Abbruch-Mails gingen hart zurück (550 5.1.1 Adresse existiert nicht) — Bot-Kassen mit Adressen mailNNNNNNN@protonmail.com, ilovemyemail.net, example.com; Muster in dropship/verkauf-0212/QUELLEN-VERKAUF-0212.md",
   "verbotene_saetze": [
     {"muster": "nur f(ü|ue)r kurze Zeit", "grund": "WELCOME10 läuft bis 31.12.2027 — falsche Verknappung (UWG)"},
     {"muster": "reserviert", "grund": "Dropshipping reserviert nichts — der Warenkorb ist nur gespeichert"},

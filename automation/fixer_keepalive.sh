@@ -2822,6 +2822,22 @@ fi
       [ -n "$BMW_VORIG" ] && echo "$(date -u +%H:%M) $BMW_VORIG"
     fi
   fi
+  # 02.12.2026: QUELLEN — woher kommen die Menschen (Schweiz), wer kauft, bricht eine Quelle ein? (Betreiber «push kundensuche und verkauf»).
+  # Gemessen: ChatGPT = 55 % der echten Schweizer Sitzungen und 10 von 31 Bestellungen; bisher wurde nur auf tote Landeseiten geprüft, nie auf MENGE.
+  # Täglich, nur lesen (3 ShopifyQL + 1 Bestellabfrage); ⚠️ wenn ChatGPT/Google/alle in 7 T unter die Hälfte ihres Wochenschnitts fallen.
+  # Gemeldet wird die Zeile des VORIGEN Laufs (vor dem Start gelesen); Verlauf in dropship/_quellen_verlauf.jsonl.
+  QZL=/tmp/quellen_zeile.log
+  if [ -f "$REPO/automation/quellen_zeile.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$QZL" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$QZL" || still_gestorben "$QZL"; then
+      QZL_VORIG=$(letzter_lauf "$QZL" | grep -a "QUELLEN" | tail -n 1)
+      touch "$QZL"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_quellen_zeile.lock; flock -n 9 || exit 0; exec >> \"$QZL\" 2>&1; \
+           exec timeout 300 python3 automation/quellen_zeile.py --zeile" 9>&- & )
+      [ -n "$QZL_VORIG" ] && echo "$(date -u +%H:%M) $QZL_VORIG"
+    fi
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
