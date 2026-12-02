@@ -8,10 +8,12 @@ nicht — hier entscheidet ein Mensch, ob eine Kategorie das richtige Ziel ist.
 
 | Sitzungen | Titel | Handle |
 |---:|---|---|
-| 5 | Geldbörse Kellner | `geldborse-kellner-fga26666` |
-| 2 | 3D Glas Aroma Diffusor mit Farblicht | `3d-glas-aroma-diffusor-mit-farblicht-677613` |
-| 1 | PGM Golfschläger (Holz) für Damen und Herren | `pgm-golfschlager-holz-fur-damen-und-herren-604000` |
-| 1 | Boardshorts mit Allover-Druck – Selbst gestalten | `boardshorts-mit-allover-druck-selbst-gestalten` |
-| 1 | Firework Ultraschall-Diffusor | `firework-ultraschall-diffusor-710f1d` |
-| 1 | Grüner Horror Dekostoff | `gruner-horror-dekostoff-fga901378` |
+| 1 | Kostüm Pharao | `kostum-pharao-fgsspc6674` |
+| 1 | Perücke Pink sweety | `perucke-pink-sweety-fgabo85083` |
+| 1 | Recycelter Unisex Allover-Pullover – Selbst gestalten | `recycelter-unisex-allover-pullover-selbst-gestalten` |
 | 1 | Steampunk Korsage schwarz | `steampunk-korsage-schwarz-fgssor9537` |
+| 0 | Künstliche Rosen · 120 Stück [GSC 1 Kl./1 Impr./W. — kein st | `kunstliche-rosen-fga60880` |
+| 0 | Shiatsu-Massage-Pad Sofa & Stuhl [GSC 1 Kl./0 Impr./W. — kei | `shiatsu-massage-pad-sofa-stuhl` |
+| 0 | Teleskopisches Küchenregal [GSC 1 Kl./2 Impr./W. — kein stre | `teleskopisches-kuchenregal-bd5499` |
+| 0 | Faltbarer Campingstuhl [GSC 0 Kl./6 Impr./W. — kein strenges | `faltbarer-campingstuhl-601700` |
+| 0 | Hasenskelett 16 cm [GSC 0 Kl./4 Impr./W. — kein strenges Zie | `hasenskelett-16-cm-fga910991` |
