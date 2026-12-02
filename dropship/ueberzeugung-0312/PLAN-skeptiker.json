@@ -1,0 +1,412 @@
+{
+ "gestrichen": [
+  {
+   "id": "A2",
+   "grund": "Doppelung und Reibung: Der Variantenwähler direkt darüber und die Leiste nennen die Wahl schon; A1 löst das eigentliche Problem (Doppelsprung nach eigener Wahl). Effekt nur Retourenschutz (CHF 3-5/Monat, alle Faktoren geschätzt), eine Zeile mehr zwischen Auswahl und Knopf, Skript in drei Produktvorlagen; die Wächter pdp_vertrauen_reihenfolge_2711, anlass_lieferzeit_wache und kassen_lieferdatum_wache prüfen diese Vorlagen."
+  },
+  {
+   "id": "A3",
+   "grund": "Effekt unter der Messgrenze (Gestalter-Seiten: 32-37 von 474 ChatGPT-Sitzungen, 3 von 43 Warenkörben, +0.1 Bestellung/Monat geschätzt). Editor ist heilig (pod_editor_qa.mjs Pflicht), neue feste Leiste mit Cookie-Banner-Selektoren und z-index im Kassenweg: Aufwand und Risiko stehen in keinem Verhältnis."
+  },
+  {
+   "id": "A4",
+   "grund": "Zweite Datumszeile aus derselben Quelle (lux_delivery) direkt über der Lieferbox: Doppelung, ca. 38 px Layoutsprung nach dem Laden, +0.05 Bestellung/Monat (unter der Messgrenze). Datum steht schon in Box, Weihnachtshinweis und Kasse."
+  },
+  {
+   "id": "A5",
+   "grund": "Geschenkbox ist DRAFT (Admin-API 02.12.) und gar nicht live. Beim Mini-Projektor ist Medium 2 ebenfalls ein Infografik-Ausschnitt mit englischer Überschrift («Product Analysis»), kein besseres Titelbild als das Parameterblatt (Medium 3: nur Masse 133 x 84 x 52 mm); betroffene Seiten haben 3-14 Sitzungen/30 T."
+  },
+  {
+   "id": "kk3",
+   "grund": "Prüfregel falsch: «lspod-designer» in der Beschreibung allein erkennt Gestalter-Ware nicht (snippets/lspod-designzwang prüft auch die Tags wunschdesign und selbst-gestalten) - «30 Tage Rückgabe» stünde sonst bei Artikeln, für die sie nicht gilt (UWG Art. 3 Abs. 1 lit. b). Die Ausblendung unter 760 px Fensterhöhe war am 04.11. bewusst (Kasse und Express-Zahlung zu 100 % sichtbar); iPhone-Fensterhöhen sind BEHAUPTUNG, Layout im Kassenweg ungetestet, Effekt höchstens +0.1."
+  },
+  {
+   "id": "kk4",
+   "grund": "Liechtenstein-Zusatz und CSS-Ausblendung der Steuerzeile gestrichen: 2 von 40 Bestellungen, Rauschen in einer dreizeiligen Fusszone, Kasse nennt CHF 14.90 vor der Zahlung. Nur der Wortlaut «Total ohne Versand» bleibt als optionale Zeile in kk1."
+  },
+  {
+   "id": "kk1-Balkenbreite",
+   "grund": "Breite auf 5556 würde den Entscheid vom 22.10. ändern (100 % = «CHF 50» im Text); warenkorb_einig.py prüft «sub/5000*100». Unnötig: mit richtigem «noch X» passt die Breite für Körbe ohne Mengenrabatt schon (41.90 = 84 % = 8.10 offen)."
+  },
+  {
+   "id": "V1-Stufe1-autonom",
+   "grund": "Nicht autonom: Der Wortlaut «desselben Artikels» ist je Bewertung unbelegt, der Hinweis mindert den Abschluss möglicherweise, und er rührt an Betreiber-Entscheid A (20.10.) und an aggregateRating (Befund M8, ausdrücklich Betreiber-Entscheid). Als Betreiber-Entscheid mit korrigiertem Wortlaut geführt."
+  },
+  {
+   "id": "V3",
+   "grund": "Widerspricht dem Befund der Kaufseite (fünfte Vertrauenszeile am Knopf = Wiederholung, Stapel schon 753 px lang). Die 24-Stunden-Zusage ist unbelegt (Seitenaussage, nie gemessen), und der Effekt «+0.9» ist die Annahme, eine Zeile schliesse 10 % der Lücke zwischen 12.7 % und 33.3 % - kein Beleg. Identität steht auf Über uns, Kontakt und Impressum."
+  },
+  {
+   "id": "V6-Leerzustand",
+   "grund": "Widerlegt: «Noch keine Bewertungen» steht auf den Karten nur im DOM, Besucher sehen es nicht (assets/luxe-edit.css Z. 164 und layout/theme.liquid Z. 251 blenden confirmedZero aus). Der Spähtrupp-Patch gegen .jdgm-prev-badge wäre wirkungslos, die Karten nutzen eigene lx-review-badge."
+  },
+  {
+   "id": "tempo-4",
+   "grund": "Clarity später starten: kein A/B-Beleg (CPU-Rauschen ±30 %, Läufe mit gesperrtem Clarity nicht auswertbar), kostet genau die Sitzungen, die man verstehen will (Absprünge in den ersten 8 s ohne Eingabe), Eingriff in config/settings_data.json des Live-Themes; Gewinn nur BEHAUPTUNG."
+  },
+  {
+   "id": "tempo-6",
+   "grund": "Zurückgestellt: kein Kaufeffekt, Aufwand M; Prüfer existieren (tools/browser.mjs, tools/kaufleiste_pruefen.mjs, automation/top_produktseiten_check.py, Ampel KOLLEKTION-GEWICHT). Die Messskripte bleiben im Scratchpad, bis ein Wächter wirklich fehlt."
+  }
+ ],
+ "nachgerechnet": [
+  {
+   "zahl": "Mengenrabatt: «Bundle: 2+ Artikel -10 %» abgelaufen; seit 27.10.2026 nur Ware mit Tag mengenrabatt-a (ab 2 Stück 5 %, ab 3 Stück 10 %) und -b (ab 3 Stück 5 %)",
+   "ergebnis": "bestaetigt",
+   "beleg": "Admin-API discountNodes 02.12.: Bundle EXPIRED bis 2026-10-27, «Mengenrabatt — 10 % ab 3 Artikeln» EXPIRED 2026-10-27, drei neue Mengenrabatte ACTIVE ab 2026-10-27; productByHandle: von 7 Atlas-Produkten trägt nur der Rizinus-Wickel mengenrabatt-a; Gratisversand ab CHF 50 ACTIVE seit 20.06."
+  },
+  {
+   "zahl": "Schublade Mini-Projektor: «noch CHF 13.66» statt 8.10 bei Balken 84 %",
+   "ergebnis": "bestaetigt",
+   "beleg": "Live-Code layout/theme.liquid Z. 629: Math.max(5556-sub, ...) = 5556-4190 = 1366; ehrlich 5000-4190 = 810; Bild schritt-4.png zeigt 13.66 an zwei Stellen und einen zu 84 % gefüllten Balken."
+  },
+  {
+   "zahl": "Zahlarten der 40 echten Bestellungen: TWINT 11, Apple Pay 11, Shop Pay 6, Klarna 6, Karte 4, Google Pay 2, PayPal 0",
+   "ergebnis": "bestaetigt",
+   "beleg": "Admin-API orders seit 01.05. (50 geladen, 40 nicht Test/storniert/Betreiber): Hauptzahlweg exakt diese Zahlen; bei 5 Bestellungen kommt Shop Cash als Ergänzung dazu. Ohne die 7 vollständig erstatteten bleiben 33."
+  },
+  {
+   "zahl": "Versand der 40 Bestellungen: CHF 7.00 bei 23, gratis bei 15, CHF 14.90 bei 2",
+   "ergebnis": "bestaetigt",
+   "beleg": "Ohne die 7 erstatteten (33): 20 / 11 / 2, Land CH 31, LI 2; Trinkgeld 0 von 33; Warenwert 36-49.99: 4 von 33 (Spähtrupp 7 von 40)."
+  },
+  {
+   "zahl": "Kaufleiste: Text unter 750 px unsichtbar, Tipp springt bei Auswahlprodukten, Thermo-Leiste 114 px",
+   "ergebnis": "bestaetigt",
+   "beleg": "Live-Code: product-information.liquid Z. 389-397 (Text 1 px, abgeschnitten), sticky-add-to-cart.js Z. 179 (earlyMobile und hatAuswahl springen); Bild Thermo schritt-2.png: Leiste y 1460-1688 bei 2x = 114 px, Knopf nur Symbol."
+  },
+  {
+   "zahl": "Sterne: Thermo 6, LED-Lampe 11 Bewertungen, aggregateRating bei count > 0",
+   "ergebnis": "bestaetigt",
+   "beleg": "Admin-API metafield reviews.rating_count: Thermo 6 (5.0), LED 11 (5.0), Mini-Projektor, Kapuzenjacke, Shirt, Trainingsjacke, Rizinus ohne; product-information.liquid Z. 37-40 hängt aggregateRating an. Judge.me-Bestand (2 echte von 33 Käufern) nur aus Wächterbericht, nicht neu gelaufen."
+  },
+  {
+   "zahl": "«Noch keine Bewertungen» 69x auf der Startseite",
+   "ergebnis": "widerlegt",
+   "beleg": "Text steht nur im DOM; luxe-edit.css Z. 164 (.lx-home .lx-review-badge[data-review-state=confirmedZero]{display:none!important}) und theme.liquid Z. 251 blenden ihn für Besucher aus; Firecrawl liest auch ausgeblendeten Text."
+  },
+  {
+   "zahl": "Gestalter-Seiten unter den 50 meistbesuchten ChatGPT-Landeseiten: 7 Seiten, 32 von 474 Sitzungen, 3 Warenkörbe",
+   "ergebnis": "bestaetigt",
+   "beleg": "dropship/_chatgpt_landeseiten.json (30 T, 474 Sitzungen, 43 Warenkörbe, 195 Seiten): eigene Zählung über Tags wunschdesign/selbst-gestalten ergibt 9 Seiten, 37 Sitzungen, 3 Warenkörbe in den Top-50-Produktseiten (151 Sitzungen, 12 Warenkörbe). Mittelwert 2.4 Sitzungen je Landeseite: seitenspezifische Eingriffe bringen nichts."
+  },
+  {
+   "zahl": "Geschenkbox: erstes Bild falsch (Handlungspunkt A5)",
+   "ergebnis": "widerlegt",
+   "beleg": "Admin-API: geschenkbox-mit-decke-und-wellness-produkten-605100 hat status DRAFT. Mini-Projektor Gelb zeigt Medium 3 (Parameterblatt) bestätigt, Ersatz Medium 2 ist selbst ein Infografik-Ausschnitt."
+  },
+  {
+   "zahl": "Projektor-/Beamer-Titel mit 4K/8K/1080p: 6",
+   "ergebnis": "widerlegt",
+   "beleg": "Export 02.12. (57525 Zeilen), Regex projektor|beamer|projector x 1080p|4k|8k|2k|full hd: 18 Titel (u. a. «720p Full HD Mini-Beamer», «Mini-Heimprojektor mit Full HD Auflösung»)."
+  },
+  {
+   "zahl": "Effektformel Warenkörbe x relative Steigerung x 0.153 (45 % Kasse x 34 % Kauf)",
+   "ergebnis": "bestaetigt",
+   "beleg": "Arithmetik 0.45 x 0.34 = 0.153; 65 x 0.77 x 0.04 = 2.0 Warenkörbe = 0.31 Bestellungen; Eingaben (relative Steigerungen) sind BEHAUPTUNG. Obergrenze V3 «0.9»: 43 x (0.333-0.127) = 8.9 rechnerisch richtig, der Anteil «10 %» ist frei gewählt."
+  },
+  {
+   "zahl": "Tempo: LCP -2.4 s (Hero-Preload), CLS 0.21 (Kollektion), Clarity 17-21 % der Blockierzeit",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Kein eigener Browserlauf erlaubt; n=1, CPU-Zeiten ±30 %, FCP/LCP ±0.3 s; Struktur am Live-Stand bestätigt (kein rel=preload ausser Schriften/Geschenkkarte, Style-Block Z. 356-528 hinter Markup Z. 252)."
+  },
+  {
+   "zahl": "Streichpreise im Katalog",
+   "ergebnis": "bestaetigt",
+   "beleg": "Neu: Stichprobe 750 aktive Produkte (drei Sortierungen), 0 mit Vergleichspreis; alle sieben Atlas-Produkte ohne compareAt. Die Hausregel «keine Streichpreise» ist im Datenbestand eingehalten."
+  },
+  {
+   "zahl": "Rabattcodes: mindestens 49 aktiv, mehrere mit 15 % ohne Mindestbetrag",
+   "ergebnis": "bestaetigt",
+   "beleg": "Admin-API: 52 aktive Code-Rabatte, 31 mit 15 % oder mehr (u. a. INSTA15, HOCHZEIT15, STUDENT15, DOG15, OUTDOOR15, VEGAN15 ohne Mindestbetrag, Nutzung 0); WELCOME10 in 6 der 33 Bestellungen, seit 27.10. 3x."
+  },
+  {
+   "zahl": "Lieferdatum Produktseite gleich Kasse («17. Dez. - 4. Jan.»)",
+   "ergebnis": "nicht_pruefbar",
+   "beleg": "Nur aus dem Bildatlas (Rechenzentrums-IP, nach CLAUDE.md evtl. alte Kopie) und Spähtrupp-Messung; nicht neu abgerufen. Alle Aussagen dieses Plans stützen sich deshalb auf den Live-Code per Admin-API."
+  }
+ ],
+ "konflikte": [
+  "WÄCHTER-SOLL (kk1): automation/warenkorb_einig.py (--pruefen --live, täglich in fixer_keepalive.sh ab Zeile 2147) vergleicht den Balken-JS mit JS_NEU und meldet jede Abweichung als «Balken-Code ≠ Soll»; automation/warenkorb_gratisversand.py (Zeile 2133) vergleicht den Hinweisblock in cart-summary mit BLOCK. Ein Theme-Patch ohne gleichzeitiges Nachziehen beider Soll-Texte gibt Daueralarm; fehlt eine Marke (LUX-WARENKORB-EINIG, LUX-GRATISVERSAND-HINWEIS), schreibt SCHARF=1 den Soll-Stand zurück und überschreibt die neue Logik.",
+  "DOKUMENTATION: «10 % ab 2 Artikeln» (CLAUDE.md «Mengenrabatt-Falle», Kommentare in theme.liquid und cart-summary, Docstrings der Warenkorb-Skripte) ist seit 27.10.2026 06:36 UTC überholt und gilt nur noch für Ware mit Tag mengenrabatt-a/-b. Beim Einbau von kk1 CLAUDE.md und Journal nachtragen, sonst baut die nächste Sitzung den alten Irrtum wieder ein.",
+  "GLEICHE DATEI layout/theme.liquid: kk1 (Skript bei Z. ca. 629), tempo-2/tempo-3 (nach Z. 39), V1 (CSS) - ein Schreiber, nacheinander, je Datei frisch lesen, sichern, rücklesen; nie zwei themeFilesUpsert parallel auf dieselbe Datei.",
+  "snippets/cart-summary.liquid trägt kk1 (4 Stellen) und trug kk3/kk4 (gestrichen); locales/de.json: kk1-Wortlaut und V6-Singular sind zwei Einzeiler in einer Datei - nacheinander einspielen.",
+  "sections/product-information.liquid: A1 (CSS + Attribut) und das gestrichene A3 (elsif-Zweig + CSS) hätten dieselbe Datei und denselben Anker {% endstylesheet %} verändert; mit A3 gestrichen entfällt der Konflikt. A1 selbst: CSS und JS zuerst, Attribut zuletzt.",
+  "templates/product.json, product.lxszene.json, product.viele-varianten.json: A2, A4 und V3 (alle gestrichen) hätten dieselben drei Vorlagen und block_order verändert; die Wächter pdp_vertrauen_reihenfolge_2711.py, anlass_lieferzeit_wache.py und kassen_lieferdatum_wache.py prüfen diese Vorlagen auf Reihenfolge und Datum.",
+  "ZWEI DATUMSZUSAGEN: A4 hätte neben Lieferbox (lux_delivery), Weihnachtshinweis (lux_anlass_hinweis) und Kasse eine vierte Datumsstelle auf derselben Seite gebracht. Keine weitere anlegen; Box, Hinweis und Kasse nennen dasselbe Fenster.",
+  "Z-INDEX: A1 ändert keine Ebene (Theme: --layer-sticky minus 1, unter Kopf und Menü) und macht die Leiste niedriger; A3 (gestrichen) hätte z-index 4 UND die Cookie-Banner-Selektoren (Banner z-index 99999, bottom 90/80 px, auf eine 74-px-Leiste geeicht) berührt. Eigene sticky-Elemente höchstens z-index 4: weiterhin eingehalten.",
+  "RIZINUS-GRENZE: A1 ist theme-weit und trägt darum data-lx-leiste=\"aus\" für das Rizinus-Handle; kk1 betrifft nur die Warenkorb-Zahl (Rizinus trägt mengenrabatt-a, seine Rechnung bleibt unverändert).",
+  "WIDERSPRUCH ZWISCHEN SPÄHTRUPPS: kaufseite nennt eine fünfte Vertrauenszeile am Knopf eine Sackgasse, vertrauen-sprache schlägt sie vor (V3) - V3 gestrichen. tempo findet Bilder unauffällig (2 % der Bytes), kaufseite will erste Bilder ordnen (A5) - gestrichen (Seiten mit 3-14 Sitzungen, Geschenkbox DRAFT).",
+  "BEWERTUNGEN: V1 (Herkunftshinweis, aggregateRating), V6 (Über-uns-Wortlaut) und Betreiber-Entscheid A (20.10.) betreffen dieselbe Frage. Erst entscheiden lassen, dann ein Schreiber. Die Über-uns-Aussage «desselben Artikels» steht zweimal und ist je Bewertung nicht belegt.",
+  "CJ-PUNKTE: V4 braucht je Projektor einen CJ-Abruf (10 Punkte); der Tagestopf ist laut Journal 02.12. leer (remaining 6-71, Reset 00:00 UTC). Der sofortige Teil (Titel ohne Auflösungswort) braucht keinen Abruf.",
+  "ATLAS-IP: Der Bildatlas (Rechenzentrums-IP über curl-Proxy) kann nach CLAUDE.md eine alte Kopie der Storefront zeigen; Aussagen zur Seite stützen sich hier auf den Live-Code per Admin-API, die Bilder dienen nur der Optik. Für A1 öffentlich nur mit WebFetch bestätigen.",
+  "A1 und vorhandene Prüfer: tools/kaufleiste_pruefen.mjs, automation/handy_kaufknopf_pruefen.mjs und automation/mobile_tapsize_check.mjs prüfen Leiste, Knopf und Tippgrösse; vor und nach A1 laufen lassen (Höhe 52 px bleibt, Breite wächst)."
+ ],
+ "rangliste": [
+  {
+   "rang": 1,
+   "id": "kk1",
+   "hebel": "Klarheit und Erwartungsmanagement: wahre Zahl statt falscher Fehlbetrag",
+   "titel": "Gratisversand: «noch CHF X» wieder mit dem echten Fehlbetrag rechnen (Mengenrabatt gilt seit 27.10. nur für Ware mit Tag mengenrabatt-a/-b)",
+   "erwartung": "+0.1 bis +0.3 Bestellungen/Monat (Mitte +0.2). Formel: 3 Bestellungen/Monat im Warenwertband CHF 36-49.99 [GEMESSEN: 4 von 33, Spähtrupp 7 von 40] x 5-10 % legen wegen der klaren Zahl einen Artikel zu [BEHAUPTUNG] = 0.15-0.3; Marge je Zusatzartikel ca. 0. Hauptwert: Bild und Zahl widersprechen sich heute (Balken 84 %, Text 13.66 statt 8.10) = unwahre Preisaussage zu Ungunsten der Kundschaft entfällt.",
+   "vertrauen": "mittel",
+   "aufwand": "M",
+   "risiko": "mittel",
+   "erster_schritt": "1) Soll-Texte nachziehen: automation/warenkorb_einig.py (JS_NEU: die zwei neuen Zeilen) und automation/warenkorb_gratisversand.py (BLOCK: Änderungen a-d), beide Selbsttests grün (Aufruf im Skriptkopf). 2) Vier Live-Dateien nach theme_backup/*.vor-mr-0312 sichern. 3) themeFilesUpsert je Datei einzeln mit Rücklesen (layout/theme.liquid zuerst nacheinander mit tempo-2, nie parallel). 4) warenkorb_einig.py --pruefen --live und warenkorb_gratisversand.py --pruefen müssen STILL melden. 5) Testkorb: 1x Mini-Projektor (Soll «noch CHF 8.10»), 1x Rizinus-Wickel (unverändert «noch CHF 38.66»), CH-Lager-Jacke (unverändert gratis). 6) CLAUDE.md und Journal: «10 % ab 2 Artikeln» als überholt eintragen.",
+   "patch_final": "REIHENFOLGE: zuerst die Soll-Texte in automation/warenkorb_einig.py (JS_NEU) und automation/warenkorb_gratisversand.py (BLOCK) identisch nachziehen und deren Selbsttest grün machen, dann das Theme. Jeder Anker hat im frisch gelesenen Live-Theme (02.12.2026 22:2x UTC) genau 1 Treffer; node --check (Balken-Skript) und Tag-Balance (if/for/unless/capture) sind geprüft.\n\nDATEI 1 layout/theme.liquid (Gratisversand-Skript):\nALT: var gratis=chl||tot>=5000, rest=gratis?0:Math.max(5556-sub, Math.floor(((5000-tot)*10+8)/9));\nNEU: var keinMr=(cart.kein_mr===true)||(cart.kein_mr===undefined&&!!document.querySelector('.lux-gratisversand[data-lux-kein-mr=\"1\"]')); /* LX-MR-0312: seit 27.10.2026 gibt es Mengenrabatt nur noch auf Ware mit Tag mengenrabatt-a/-b; ohne solche Ware zaehlt der Warenwert 1:1 */\n    var gratis=chl||tot>=5000, rest=gratis?0:(keinMr?Math.max(0,5000-tot):Math.max(5556-sub, Math.floor(((5000-tot)*10+8)/9)));\n(Balkenbreite bleibt sub/5000*100: Entscheid 22.10., der Wächter prüft diese Stelle.)\n\nDATEI 2 templates/cart.lux-chlager.liquid (letzte Zeile ersetzen durch diese zwei Zeilen):\nALT: {\"item_count\":{{ cart.item_count | json }},\"items_subtotal_price\":{{ cart.items_subtotal_price | json }},\"total_price\":{{ cart.total_price | json }},\"alle_chlager\":{{ lux_alle | json }}}\nNEU Zeile 1: {%- assign lux_kein = true -%}{%- for lux_mi in cart.items -%}{%- if lux_mi.product.tags contains 'mengenrabatt-a' or lux_mi.product.tags contains 'mengenrabatt-b' -%}{%- assign lux_kein = false -%}{%- break -%}{%- endif -%}{%- endfor -%}\nNEU Zeile 2: {\"item_count\":{{ cart.item_count | json }},\"items_subtotal_price\":{{ cart.items_subtotal_price | json }},\"total_price\":{{ cart.total_price | json }},\"alle_chlager\":{{ lux_alle | json }},\"kein_mr\":{{ lux_kein | json }}}\n\nDATEI 3 snippets/cart-summary.liquid (Block LUX-GRATISVERSAND-HINWEIS, vier Ersetzungen; Einzug der ersetzten Zeile bleibt, neue Zeilen mit dem angegebenen Einzug):\n(a) ALT: {%- assign lux_alle_chlager = true -%}\n    NEU: {%- assign lux_kein_mr = true -%}{%- for lux_mi in cart.items -%}{%- if lux_mi.product.tags contains 'mengenrabatt-a' or lux_mi.product.tags contains 'mengenrabatt-b' -%}{%- assign lux_kein_mr = false -%}{%- break -%}{%- endif -%}{%- endfor -%}\n      {%- assign lux_alle_chlager = true -%}      (zweite Zeile mit 6 Leerzeichen Einzug)\n(b) ALT: role=\"status\"{% if lux_alle_chlager %} data-lux-alle-chlager=\"1\"{% endif %} style=\"font-size:0.92em;\n    NEU: role=\"status\"{% if lux_alle_chlager %} data-lux-alle-chlager=\"1\"{% endif %}{% if lux_kein_mr %} data-lux-kein-mr=\"1\"{% endif %} style=\"font-size:0.92em;\n(c) ALT: {%- assign lux_gv_rest = 5556 | minus: cart.items_subtotal_price -%}\n    NEU: {%- if lux_kein_mr -%}{%- assign lux_gv_rest = 5000 | minus: cart.total_price -%}{%- else -%}\n          {%- assign lux_gv_rest = 5556 | minus: cart.items_subtotal_price -%}      (zweite Zeile mit 10 Leerzeichen Einzug)\n(d) ALT: {%- if lux_gv_rest2 > lux_gv_rest -%}{%- assign lux_gv_rest = lux_gv_rest2 -%}{%- endif -%}\n    NEU: {%- if lux_gv_rest2 > lux_gv_rest -%}{%- assign lux_gv_rest = lux_gv_rest2 -%}{%- endif -%}{%- endif -%}\n\nDATEI 4 (optional, 1 Zeile) locales/de.json:\nALT: \"cart_estimated_total\": \"Geschätzter Gesamtbetrag\",\nNEU: \"cart_estimated_total\": \"Total ohne Versand\",\n\nGeprüfte Kopien und Diffs: /tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/wf0312/skeptiker/patches/ (nicht blind hochladen: live neu lesen und die Anker erneut zählen).",
+   "messwert_vorher": "GEMESSEN: Warenkorb 1x Mini-Projektor (CHF 41.90): Leiste und Hinweiszeile «noch CHF 13.66», Balken 84 %; echter Fehlbetrag 5000-4190 = CHF 8.10 (Admin-API: Bundle EXPIRED 27.10., Produkt ohne mengenrabatt-Tag).",
+   "messwert_nachher": "Beide Stellen «CHF 8.10»; Rizinus-Körbe unverändert; /cart?view=lux-chlager liefert kein_mr:true für den Projektor-Korb; beide Wächter STILL; nach 28 Tagen Anteil der Bestellungen im Band 36-49.99 (Basis 4-7 von 33-40).",
+   "rueckweg": "Die vier Dateien aus theme_backup/*.vor-mr-0312 zurückschreiben UND die Soll-Texte in den beiden Wächter-Skripten per git revert zurücknehmen; sonst meldet der Wächter Daueralarm."
+  },
+  {
+   "rang": 2,
+   "id": "V4",
+   "hebel": "Vertrauen durch Belege und Erwartungsmanagement (Titel sagt, was das Gerät kann)",
+   "titel": "Projektor-Titel: Auflösung (1080p, 4K, Full HD) nur mit belegtem Wert nennen; 18 Titel betroffen, Mini-Projektor YG300 als erstes",
+   "erwartung": "0 zusätzliche Bestellungen; Risikoabbau. Eine Rückerstattung kostet CHF 41.90 Warenwert (mehr als die Marge von ca. CHF 19), dazu Merchant-Risiko «Misrepresentation» und UWG Art. 3 Abs. 1 lit. b. Das Gerät steht als erste Karte auf der Startseite.",
+   "vertrauen": "mittel",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "erster_schritt": "1) Sofort den Titel- und Beschreibungsteil ändern (kein CJ-Abruf nötig). 2) Nach 00:00 UTC je Projektor das Datenblatt per CJ product/query lesen (10 Punkte, Tagestopf heute leer). 3) Restliche 17 Titel nach Regel. 4) Regel im Wächter versprechen_wache.titel und im Importer ergänzen.",
+   "patch_final": "SOFORT (ohne CJ-Abruf), Produkt mini-projektor-1080p-yg300-kompakt-leicht-e96804 per productUpdate (alten Zustand vorher exportieren):\nTitel ALT: Mini-Projektor 1080p YG300 – kompakt & leicht\nTitel NEU: Mini-Projektor YG300 – kompakt & leicht\ndescriptionHtml ALT: Der 1080p LED-Projektor kann über einen Powerbank betrieben werden\ndescriptionHtml NEU: Der LED-Projektor kann über eine Powerbank betrieben werden\nSEO-Felder (seo.title, seo.description) auf «1080p» prüfen und das Wort ebenso streichen.\n\nNACH CJ-ABRUF (ab 00:00 UTC, heute ist der Tagestopf leer; je Produkt 10 Punkte): Nennt das Datenblatt «unterstützt 1080p-Eingang» und eine kleinere native Auflösung, darf direkt nach dem ersten Absatz stehen:\n<p><strong>Bildauflösung:</strong> [native Auflösung laut Datenblatt] Pixel. Das Gerät nimmt Signale bis 1080p an und rechnet sie auf diese Auflösung herunter; die Bildschärfe entspricht der nativen Auflösung.</p>\n[...] nur aus dem Datenblatt, nie geschätzt. Ist die native Auflösung 1920 x 1080, bleibt «1080p» im Titel.\n\nREGEL FÜR DIE ÜBRIGEN 17 (Export 02.12.: 18 Projektor-/Beamer-Titel mit 1080p, 4K, 8K, 2K oder Full HD, darunter «720p Full HD Mini-Beamer» = widersprüchlich, «Mini-Heimprojektor mit Full HD Auflösung», «Android 4K Smart Full HD 3D Projektor»): Auflösungswort nur im Titel, wenn die Beschreibung die native Auflösung nennt; sonst Wort streichen oder «(Eingang bis …)» schreiben. Dieselbe Regel in automation/versprechen_wache.py (titel) und in den Importer-Titelregeln einbauen, damit neue Importe kein «Full HD/4K/1080p» für Projektoren übernehmen.",
+   "messwert_vorher": "GEMESSEN (Export 02.12., 57525 Produkte): 18 Projektor-/Beamer-Titel mit Auflösungswort; Beschreibung des YG300 (719 Zeichen) nennt keine native Auflösung, Medium 3 zeigt nur Masse 133 x 84 x 52 mm. Die tatsächliche Auflösung des Geräts ist NICHT belegt (BEHAUPTUNG: solche Geräte zeigen meist 320 x 240 bis 480 x 272).",
+   "messwert_nachher": "0 Projektor-Titel mit Auflösungswort ohne nativen Wert im Beschreibungstext (gleiche Export-Regex); YG300-Titel ohne «1080p».",
+   "rueckweg": "productUpdate mit altem Titel und alter Beschreibung aus dem vorher abgelegten Export."
+  },
+  {
+   "rang": 3,
+   "id": "A1",
+   "hebel": "Reibung am Handy (77 % der Sitzungen): ein Tipp statt zwei, Knopf sagt, was er tut",
+   "titel": "Kaufleiste am Handy: Knopf mit Text, Ausführung in einer Zeile, nach eigener Wahl legt der Tipp direkt ein («Auswählen» nur davor); Rizinus-Seite ausgenommen",
+   "erwartung": "0 bis +0.3 Bestellungen/Monat (Mitte +0.15). Formel: 65 Warenkörbe/28 T x 77 % mobil x 0-4 % relativ = 0-2 Warenkörbe x 0.153 (45 % Kasse x 34 % Kauf, arithmetisch bestätigt) = 0-0.3; Eingaben BEHAUPTUNG, nicht messbar (28 Tage = ca. 10 Käufe). Nebengewinn (gerechnet, nicht gesehen): Eine 114-px-Leiste (Thermo-Strumpfhose) reicht über die auf 74 px geeichten Cookie-Banner-Abstände (bottom 80/90 px) hinaus.",
+   "vertrauen": "niedrig",
+   "aufwand": "M",
+   "risiko": "mittel",
+   "erster_schritt": "1) tools/kaufleiste_pruefen.mjs, automation/handy_kaufknopf_pruefen.mjs und automation/mobile_tapsize_check.mjs VOR dem Einbau laufen lassen (Basis). 2) Sicherung product-information.liquid und sticky-add-to-cart.js nach theme_backup/*.vor-kaufleiste-0312. 3) CSS und JS einspielen, rücklesen, dann das Attribut. 4) Öffentlich mit WebFetch prüfen, dass data-lx-leiste=\"an\" im HTML steht (nicht per Atlas-IP, die liefert evtl. eine alte Kopie). 5) Atlas-Lauf nur zur Optik: Thermo, Kapuzenjacke, Mini-Projektor bei 390 und 360 px, ausverkaufte Ausführung.",
+   "patch_final": "REIHENFOLGE (sicher): zuerst CSS und JS einspielen (ohne das Attribut wirkungslos), zuletzt das Attribut setzen. Alle Anker haben genau 1 Treffer, node --check besteht, CSS-Klammern 15/15, Tag-Balance unverändert.\n\nDATEI 1 sections/product-information.liquid: direkt VOR {% endstylesheet %} einfügen:\n  /* LX-KAUFLEISTE-0312 (02.12.2026): Handy-Leiste mit Text statt nur Symbol, Ausführung in einer Zeile (Thermo-Strumpfhose: Leiste 114 statt 74 px, GEMESSEN). Nur bei data-lx-leiste='an' (Rizinus-Seite ausgenommen) und nur bei lieferbarer Ausführung (sonst bleibt der Theme-Text «Ausverkauft»). Rücknahme: Block bis /LX-KAUFLEISTE-0312 löschen. */\n  @media screen and (max-width: 749px) {\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__bar { gap: 10px; padding: 8px 10px; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__image { height: 48px; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__info:not([data-singleton='true']) .sticky-add-to-cart__title { display: none; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__variant { margin: 0; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__price { white-space: nowrap; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__button { width: auto; flex-shrink: 0; padding-inline: 14px; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .add-to-cart-icon { display: none; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .add-to-cart-text__content { position: static; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; white-space: nowrap; font-weight: 600; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content > span { display: none !important; }\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content::before { content: 'Auswählen'; }\n    :lang(fr) sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content::before { content: 'Choisir'; }\n  }\n  @media screen and (max-width: 349px) {\n    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__image { display: none; }\n  }\n  /* /LX-KAUFLEISTE-0312 */\n\nDATEI 2 assets/sticky-add-to-cart.js (vier Ersetzungen):\n(a) ALT (die Feldzeile, Zeilenanfang + 2 Leerzeichen, nicht this.#earlyMobile): #earlyMobile = false;\n    NEU: #earlyMobile = false;\n  /* LX-KAUFLEISTE-0312: hat die Besucherin selbst eine Ausführung gewählt? Dann legt der Tipp direkt ein (statt noch einmal zu springen). */\n  #lxGewaehlt = false;\n(b) ALT: target?.addEventListener(ThemeEvents.variantSelected, this.#handleVariantSelected, { signal });\n    NEU: dieselbe Zeile, danach:\n    // LX-KAUFLEISTE-0312: eigene Wahl merken (nur Eingaben im Variantenwähler, nicht die Menge); Rizinus-Seite: data-lx-leiste='aus'\n    if (this.dataset.lxLeiste === 'an') {\n      target?.addEventListener(\n        'change',\n        (e) => {\n          const ziel = /** @type {HTMLElement | null} */ (e.target);\n          if (ziel && ziel.closest && ziel.closest('variant-picker')) {\n            this.#lxGewaehlt = true;\n            this.#lxLabel();\n          }\n        },\n        { signal }\n      );\n    }\n(c) ALT: if (this.#earlyMobile && this.#hatAuswahl()) {\n    NEU: if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt) {\n(d) ALT: die Methode\n  #showStickyBar() {\n    const { stickyBar } = this.refs;\n    this.#isStuck = true;\n    stickyBar.dataset.stuck = 'true';\n  }\n    NEU:\n  #showStickyBar() {\n    const { stickyBar } = this.refs;\n    this.#isStuck = true;\n    stickyBar.dataset.stuck = 'true';\n    this.#lxLabel();\n  }\n\n  /**\n   * LX-KAUFLEISTE-0312: «Auswählen» (CSS: data-lx-waehlen), solange der Tipp nur zur Auswahl springt; sonst der normale Knopftext.\n   */\n  #lxLabel() {\n    if (this.dataset.lxLeiste !== 'an') return;\n    this.dataset.lxWaehlen = this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt ? 'true' : 'false';\n  }\n\nDATEI 3 sections/product-information.liquid (ZULETZT, schaltet alles ein):\nALT: data-default-variant-title=\"{{ 'products.product.default_title' | t }}\"\n  >\nNEU: data-default-variant-title=\"{{ 'products.product.default_title' | t }}\"\n    data-lx-leiste=\"{% if product.handle == 'rizinusol-wickel-wiederverwendbar-bauch-nacken' %}aus{% else %}an{% endif %}\"\n  >",
+   "messwert_vorher": "GEMESSEN am Live-Code: Knopftext unter 750 px per CSS unsichtbar (product-information.liquid Z. 389-397), Tipp springt bei Auswahlprodukten auch nach eigener Wahl (sticky-add-to-cart.js Z. 179); Bild: Thermo-Leiste 114 px (y 1460-1688 bei 2x), Knopf nur Symbol. Spähtrupp-Lagen (Kapuzenjacke Auswahl y=1092, Knopf y=1845) nicht neu gemessen.",
+   "messwert_nachher": "Leiste höchstens 74 px bei langen Ausführungsnamen; Knopf mit Text; «Auswählen» nur bei Auswahlprodukten vor eigener Wahl, danach «In den Warenkorb» und ein Tipp legt ein; ausverkaufte Ausführung: Leiste weiterhin ausgeblendet; Rizinus-Seite unverändert; kaufleiste_pruefen.mjs nicht schlechter als vorher.",
+   "rueckweg": "Zuerst das Attribut data-lx-leiste entfernen (macht CSS und JS sofort wirkungslos), danach den CSS-Block LX-KAUFLEISTE-0312 und die vier JS-Stellen; Sicherung theme_backup/*.vor-kaufleiste-0312."
+  },
+  {
+   "rang": 4,
+   "id": "V6",
+   "hebel": "Vertrauen durch Belege: keine unbelegten Vergleiche und keine Zusagen ohne Leistung",
+   "titel": "Über-uns-Text bereinigen (unbelegter Preisvergleich mit Boutiquen, «Italiano», Widerspruch bei «Echte Bewertungen») und «1 Bewertungen» korrigieren",
+   "erwartung": "0 Bestellungen; Risikoabbau (UWG Art. 3 Abs. 1 lit. e: «Boutique-Shops schnell CHF 80-150» ist ein Vergleich mit Dritten ohne Beleg) und weniger Stellen, an denen eine misstrauische Leserin einen Widerspruch findet.",
+   "vertrauen": "mittel",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "erster_schritt": "Seite per Admin-API lesen und body sichern, die sechs Ersetzungen mit Trefferzahl 1 anwenden, pageUpdate, danach WebFetch /pages/ueber-uns prüfen; locales/de.json frisch lesen und die Zeile ersetzen. Die Zeichenfolgen 1, 2, 3 und 6 sind am 02.12. einzeln mit je 1 Treffer gemessen, 4 und 5 stehen im gelesenen Kontext exakt so.",
+   "patch_final": "A) Seite «Über uns» (Admin-API pageUpdate; alten body vorher sichern; jede Zeichenfolge vorher im body zählen, Soll 1):\n 1. ALT: Ein Seiden-Kissenbezug kostet in Boutique-Shops schnell CHF 80–150.\n    NEU: Viele Artikel kommen direkt aus dem Lager des Lieferanten zu dir.\n 2. ALT: Vergleichbare Ware direkt aus dem Lieferantenlager? Oft ein Bruchteil davon.\n    NEU: Dafür dauert die Lieferung länger; das Datum steht bei jedem Artikel.\n 3. ALT: <p>Die Differenz geht in Marketing · Boutique-Miete · Brand-Aufschlag. Nicht in dich.</p>\n    NEU: (leer, Absatz streichen)\n 4. ALT: <strong>Fair-Pricing · direkt ab Lieferantenlager, ohne Boutique-Aufschlag</strong>\n    NEU: <strong>Direkt ab Lieferantenlager · Preise ohne Streichpreise</strong>\n 5. ALT: <strong>Echte Bewertungen</strong> · keine 5-Sterne-Marketing-Fakes\n    NEU: <strong>Bewertungen mit ehrlicher Herkunft</strong> · nichts erfunden; woher die Sterne kommen, steht weiter unten\n 6. ALT: Service in Deutsch · English · Français · Italiano\n    NEU: Service in Deutsch · English · Français\nB) locales/de.json (1 Zeile, Singular-Fehler «1 Bewertungen»):\n    ALT: \"reviews_summary\": \"[rating] von [scale] · [count] Bewertungen\",\n    NEU: \"reviews_summary\": \"[rating] von [scale] · Bewertungen: [count]\",\nGrund 1 bis 4: UWG Art. 3 Abs. 1 lit. e (unbelegter Vergleich mit Dritten); 5: Aussage und Seitenerklärung widersprechen sich; 6: Kontakt nennt nur DE/EN/FR. Nicht angefasst (Betreiber/Recht): «desselben Artikels» (steht zweimal, je Bewertung unbelegt), Policy-Titel «Widerrufsrecht».",
+   "messwert_vorher": "GEMESSEN (Admin-API body, 02.12.): «Boutique-Shops schnell CHF 80-150» 1x, «Die Differenz geht in Marketing...» 1x, «Italiano» 1x (Kontakt nennt nur DE/EN/FR), «Echte Bewertungen · keine 5-Sterne-Marketing-Fakes» 1x; locales/de.json reviews_summary mit «[count] Bewertungen» (Singular-Fehler bei count 1).",
+   "messwert_nachher": "Alle sechs Fundstellen 0; reviews_summary liefert «5.0 von 5 · Bewertungen: 1».",
+   "rueckweg": "pageUpdate mit dem gesicherten body; de.json-Zeile zurücksetzen."
+  },
+  {
+   "rang": 5,
+   "id": "tempo-2",
+   "hebel": "Reibung: Titelbild der Startseite kommt früher",
+   "titel": "Startseite: mobiles Titelbild im Kopf vorladen",
+   "erwartung": "+0.0 bis +0.1 Bestellungen/Monat. Im Versuch (Slow 4G, CPU 4x, n=1) LCP 6980 auf 4544 ms [GEMESSEN vom Spähtrupp, nicht nachgemessen, ±0.3 s]; real eher -0.2 bis -0.6 s [BEHAUPTUNG]. Die Startseite ist nur ca. 5 % der ChatGPT-Landungen (26 von 474 Sitzungen).",
+   "vertrauen": "mittel",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "erster_schritt": "v-Zahl und Dateiname am gerenderten Hero-img prüfen, Block nach meta-tags einfügen, danach eine einzige Messung (Netzwerkprotokoll: Bild genau 1x, vor 1 s). Wächterzeile vorsehen: Preload-URL gleich Hero-URL.",
+   "patch_final": "layout/theme.liquid: direkt nach der Zeile (genau 1 Treffer) {%- render 'meta-tags' -%} einfügen:\n    {%- comment -%} 02.12.2026 Tempo: mobiles Titelbild der Startseite schon im Kopf laden (stand sonst erst bei Byte 856000 von 1281000). Bei Wechsel von hero_campaign_mobile_image URL und v-Zahl mitziehen. Rücknahme: Block löschen. {%- endcomment -%}\n    {%- if template.name == 'index' and template.suffix == blank -%}\n      <link rel=\"preload\" as=\"image\" fetchpriority=\"high\" href=\"https://luxestyle.ch/cdn/shop/files/luxe-hero-handy-erstbild-2311.jpg?v=1795435067&width=360\" imagesrcset=\"https://luxestyle.ch/cdn/shop/files/luxe-hero-handy-erstbild-2311.jpg?v=1795435067&width=360 360w\" imagesizes=\"100vw\" media=\"(max-width: 760px) and (prefers-reduced-motion: no-preference), (max-width: 1000px) and (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)\">\n    {%- endif -%}\nVOR DEM EINBAU: die v-Zahl und den Dateinamen am gerenderten Hero-img der Startseite prüfen (WebFetch), nicht aus diesem Text übernehmen (Spähtrupp-Wert v=1795435067 nicht neu gemessen). Tag-Balance geprüft.",
+   "messwert_vorher": "Spähtrupp: Hero-Anfrage bei 4154 ms, LCP 6980 ms (Emulation), kein rel=preload im Theme (am Live-Theme geprüft: nur fonts.liquid und gift_card.liquid).",
+   "messwert_nachher": "Hero-Anfrage unter 700 ms, genau 1x, LCP um 2 s tiefer in derselben Emulation.",
+   "rueckweg": "Block zwischen den Kommentaren löschen."
+  },
+  {
+   "rang": 6,
+   "id": "tempo-1",
+   "hebel": "Reibung: Kollektionsseiten springen nicht mehr",
+   "titel": "Kollektionen: Inline-Style vor das Markup setzen (Layoutsprung)",
+   "erwartung": "0 Bestellungen; Core-Web-Vitals-Gewinn (CLS 0.2104 im Versuch, gut ist unter 0.1) auf allen drei Kollektions-Vorlagen. Zuverlässig, weil reine Verschiebung.",
+   "vertrauen": "mittel",
+   "aufwand": "S",
+   "risiko": "niedrig",
+   "erster_schritt": "Datei frisch lesen, sichern, Skript anwenden, rücklesen; eine Nachmessung von elektronik-technik (CLS) und Sichtprüfung einer Kollektion.",
+   "patch_final": "sections/lx-collection-welten.liquid (frisch holen, sichern). Der Inline-Style-Block (Zeilen 356-528, 173 Zeilen, 0 Liquid-Ausdrücke) wird VOR die Sektion (Zeile 252) verschoben; reine Verschiebung, Dateilänge unverändert (am Live-Stand geprüft):\nL = open(PFAD, encoding='utf-8').read().split('\\n')\na = next(i for i, l in enumerate(L) if l == '  <style>' and i > 300)\nb = next(i for i, l in enumerate(L) if l == '  </style>' and i > a)\nassert L[b + 1] == '</section>' and not any('{{' in x or '{%' in x for x in L[a:b + 1])\ns = next(i for i, l in enumerate(L) if l.startswith('<section class=\"lx-welten '))\nblk = L[a:b + 1]; del L[a:b + 1]; L[s:s] = blk\nopen(PFAD, 'w', encoding='utf-8').write('\\n'.join(L))",
+   "messwert_vorher": "Spähtrupp: CLS 0.2104 (nav.lx-welten__navigation bei 3635 ms, Emulation, n=1). Am Live-Stand geprüft: Style bei Zeile 356, Sektion bei Zeile 252.",
+   "messwert_nachher": "CLS unter 0.05 in derselben Emulation; Dateilänge unverändert.",
+   "rueckweg": "Sicherung der Datei zurückspielen."
+  },
+  {
+   "rang": 7,
+   "id": "tempo-3",
+   "hebel": "Reibung: Produktbild kommt früher (nur als Versuch)",
+   "titel": "Produktseite: Hauptbild im Kopf vorladen (erst nach Validierung)",
+   "erwartung": "+0.0 bis +0.1 Bestellungen/Monat [BEHAUPTUNG]; der einzige Versuch war ungültig. Ohne GEMESSEN-Beleg darum Vertrauen niedrig.",
+   "vertrauen": "niedrig",
+   "aufwand": "S",
+   "risiko": "mittel",
+   "erster_schritt": "Erst die sizes-Frage am gerenderten HTML klären, dann Einbau und eine Messung; bei Doppelanfrage sofort zurück.",
+   "patch_final": "NICHT einbauen, bevor die Validierung bestanden ist. Fassung (Liquid geprüft, Tags balanciert) liegt in /tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/wf0312/skeptiker/wende_an.py (Variable prod): layout/theme.liquid nach {%- render 'meta-tags' -%}, if template.name == 'product', preload der Variantenbild-Medium (image_url width 832, srcset 240-3840). Der Spähtrupp-Versuch war ungültig (Link vor dem viewport-Meta), und die sizes-Zeichenfolge steht nirgends im Theme-Code (Galerie baut sie dynamisch): vor dem Einbau am gerenderten HTML prüfen, dass sizes und Breitenliste des Haupt-img identisch sind, sonst Doppel-Download.",
+   "messwert_vorher": "Spähtrupp: Hauptbild-Anfrage bei 4577 bzw. 4903 ms, LCP 5440 bzw. 6628 ms (Emulation).",
+   "messwert_nachher": "Hauptbild genau 1x angefragt, vor 1.5 s, gleiche Breite wie das img (832 bei 390 px/2x).",
+   "rueckweg": "Block löschen."
+  }
+ ],
+ "betreiber_entscheide": [
+  {
+   "titel": "Sterne und Herkunft der Bewertungen (V1)",
+   "empfehlung": "Stufe 1 ja: Hinweis am Widget. Stufe 2 ja: aggregateRating für Google ausschalten, bis es mindestens 10 echte Käuferbewertungen gibt (product-information.liquid Z. 39: «if luxe_rc > 0 and luxe_r.rating» durch «if false and luxe_rc > 0 and luxe_r.rating»). Stufe 3 nein vorerst (importierte ausblenden). Wortlaut Stufe 1: «Hinweis: Der Shop ist neu. Diese Bewertungen stammen nicht von LuxeStyle-Kundschaft, sondern aus dem Katalog des Lieferanten und sind ins Deutsche übersetzt. Eigene Bewertungen kommen dazu, sobald es sie gibt.»",
+   "begruendung": "Thermo-Strumpfhose zeigt «5.0 · 6 Bewertungen», LED-Lampe «11» (GEMESSEN); echte Bewertungen: 2 von 33 Käufern (Wächterbericht). Die Herkunft steht nur auf Über uns. UWG Art. 3 Abs. 1 lit. b; Googles Review-Richtlinien verlangen Bewertungen direkt von Nutzern (Auslegung, nicht geprüft). Der Nutzen der Sterne in Google ist klein (Treffer meist auf Position 41-100), das Risiko einer Massnahme ist nicht null. Entscheid A (20.10.) deckt nur Importe seit 12.10. ab."
+  },
+  {
+   "titel": "Neuer Bewertungs-Flow nach Zustellung (V2)",
+   "empfehlung": "Ja: Auslöser Zustellung plus 3 Tage statt 28 Tage nach Bestellbestätigung, eine Erinnerung nach 7 Tagen nur ohne Bewertung, Text ohne Anreiz. Die Nachholmail an die 26 fälligen Käufer nur auf dein ausdrückliches Ja. Bedingung: Judge.me muss alle Rückmeldungen unverändert zeigen, sonst den Satz «Gute und schlechte kommen unverändert auf die Seite» streichen.",
+   "begruendung": "Echte Bewertungen sind der einzige Vertrauensbeleg, der mit jeder Bestellung wächst (2 von 33 heute, 26 fällig, 0 angefragt laut Wächter). Erwartung etwa 1 Bewertung/Monat und einmalig 1-2 (BEHAUPTUNG, Quote 6 %); Umsatz in 4 Wochen ca. 0. Kein Gutschein, keine Sternen-Auswahl (Trustpilot verbietet Anreize, UWG Art. 3 Abs. 1 lit. b)."
+  },
+  {
+   "titel": "Kasse aufräumen: Trinkgeld, USDC, E-Mail-Häkchen (kk5, V5)",
+   "empfehlung": "Ja, alle drei (zwei Minuten): Trinkgeld abschalten, «Crypto: USDC» abwählen, E-Mail-Marketing nicht vorauswählen.",
+   "begruendung": "0 von 40 mit Trinkgeld, 0 mit USDC (GEMESSEN); «Bedanke dich beim Team von LuxeStyle» passt nicht zu «1-Mann-Projekt». Ein vorangekreuztes Häkchen ist die schwächste Form der Einwilligung (UWG Art. 3 Abs. 1 lit. o, nDSG); Preis: weniger Adressen auf einer Liste mit 17 Profilen, die nichts verkauft hat. Effekt auf Bestellungen 0 bis +0.1."
+  },
+  {
+   "titel": "PayPal-Probelauf (kk6)",
+   "empfehlung": "Ja: am Handy einmal bis zur PayPal-Seite tippen und dort abbrechen (nichts wird belastet); Einstellungen, Zahlungen, PayPal: Status prüfen.",
+   "begruendung": "0 von 40 PayPal-Zahlungen, obwohl der Knopf dreifach angeboten wird (Schublade, Kasse, Liste). Bei 10 % Anteil wäre das mit 1.5 % Wahrscheinlichkeit Zufall (0.9^40), bei 5 % mit 13 %. Ein defekter Knopf bliebe in jeder Auswertung unsichtbar. Erwartungswert klein, Aufwand zwei Minuten."
+  },
+  {
+   "titel": "TWINT an die erste Stelle der Zahlungsliste (kk2)",
+   "empfehlung": "Ja, aber erst nach den drei Punkten oben und nur, wenn der Plan es ohne Plus erlaubt; mit der kostenlosen Shopify-App «Checkout Blocks», nicht mit der installierten Fremd-App «SMART Checkout Rules» (breite Rechte, 0 Anpassungen).",
+   "begruendung": "TWINT 11 von 40 (27 %), Karte nur 4 (10 %), steht aber an 4. Stelle mit aufgeklapptem Kartenformular (Bildatlas, Rechenzentrums-IP). Erwartung +0.1 bis +0.4 Bestellungen/Monat (BEHAUPTUNG, nicht testbar); Verfügbarkeit auf dem Plan laut Shopify-Hilfe nicht selbst geprüft."
+  },
+  {
+   "titel": "Rabattcodes: 31 aktive Codes mit 15 % oder mehr",
+   "empfehlung": "Alle ausser WELCOME10 deaktivieren, sofern nicht öffentlich beworben (INSTA15, HOCHZEIT15, STUDENT15, DOG15, OUTDOOR15, VEGAN15 ohne Mindestbetrag, Nutzung 0).",
+   "begruendung": "Betreiber-Grenze «keine Rabatte»; ein 15-%-Code ohne Mindestbetrag nimmt bei CHF 40 Warenwert CHF 6 weg, bei einem Mindest-Stückgewinn von CHF 8 bleibt fast nichts übrig. WELCOME10 ist in 6 von 33 Bestellungen im Einsatz (GEMESSEN) und bleibt. Reine Hygiene, kein Wachstumshebel."
+  },
+  {
+   "titel": "Kaufleiste auch auf der Rizinus-Seite (A1)",
+   "empfehlung": "Erst nach 14 Tagen ohne Auffälligkeit auf den übrigen Seiten freigeben (Bedingung im Attribut data-lx-leiste entfernen).",
+   "begruendung": "Grenze «Rizinus-Seite nicht anfassen» gilt bis zu deiner Freigabe; das Gewinnerprodukt ist die zweitmeistbesuchte ChatGPT-Landeseite (12 Sitzungen)."
+  },
+  {
+   "titel": "Clarity später laden (tempo-4) und Gelato/AW-Tag entfernen (tempo-5)",
+   "empfehlung": "Clarity: nein. Gelato und AW-Tag: zurückstellen, höchstens Gelato entfernen, wenn das eine Poster ohnehin ausläuft.",
+   "begruendung": "Clarity-Nutzen für Kaufdaten ist grösser als der unbelegte Tempogewinn (kein A/B-Beleg). Gelato 45 KB und AW-Tag 166 KB sind unter 0.2 s echte Ladezeit (Spähtrupp, BEHAUPTUNG); Entfernen ist nicht umkehrbar ohne Neueinrichtung."
+  },
+  {
+   "titel": "Schweizer Auftritt: Flagge und «Schweizer Shop» in der Leiste",
+   "empfehlung": "Belassen, solange der Shop-Sitz in der Schweiz ist und nirgends die Herkunft der Ware behauptet wird (kein «Swiss made», keine Flagge neben Produkten).",
+   "begruendung": "Die Ware kommt aus dem Lager des Lieferanten (10-20 Werktage, steht in der Lieferbox). Der Schweiz-Bezug gilt dem Shop, nicht der Ware; das ist rechtlich vertretbar (Swissness-Recht, Auslegung, keine Rechtsberatung), aber genau die Stelle, an der «technisch wahr, aber irreführend» entstehen kann."
+  }
+ ],
+ "erlaubt_verboten": [
+  {
+   "mittel": "Countdown ohne echten Anlass (Dauerschleife, Timer, der sich zurücksetzt)",
+   "urteil": "verboten",
+   "grund": "Erfundene Dringlichkeit: UWG Art. 3 Abs. 1 lit. b; Betreiber: keine Aktionen."
+  },
+  {
+   "mittel": "Countdown zu einem belegten, unverrückbaren Termin (z. B. echter Bestellschluss einer Frist, die CJ oder der Carrier wirklich setzt)",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Nur mit schriftlichem Beleg des Termins; bei Direktversand (10-20 Werktage) gibt es heute keinen solchen Schluss, deshalb praktisch nicht einsetzbar."
+  },
+  {
+   "mittel": "«Nur noch N» bei echtem Bestand (Schweizer Lager, Bestand geführt)",
+   "urteil": "nur_wenn_wahr",
+   "grund": "UWG Art. 3 Abs. 1 lit. b nennt die vorrätige Menge ausdrücklich; läuft schon, nur bei Tag profil-ch-lager und echter Menge."
+  },
+  {
+   "mittel": "«Nur noch 3» ohne echten Bestand, CJ-Bestand als eigene Knappheit",
+   "urteil": "verboten",
+   "grund": "Der Bestand liegt beim Lieferanten und schwankt; erfundene oder nicht belegbare Knappheit."
+  },
+  {
+   "mittel": "Streichpreis oder Statt-Preis",
+   "urteil": "verboten",
+   "grund": "Kein belegter früherer Preis (Preisbekanntgabeverordnung, UWG Art. 18); Betreiber: keine Aktionen und Preissenkungen. Stichprobe 750 Produkte: 0 Vergleichspreise."
+  },
+  {
+   "mittel": "Echte Bewertungen von Käufern des Shops",
+   "urteil": "erlaubt",
+   "grund": "Mit Datum und unverändert; gute und schlechte; einzige Bewertungsform, die mit jeder Bestellung wächst."
+  },
+  {
+   "mittel": "Importierte Lieferantenbewertungen mit klarem Herkunftshinweis am Ort der Sterne",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Nur mit Hinweis direkt am Widget und ohne Behauptung zu einzelnen Bewertungen («desselben Artikels» ist unbelegt); Entscheid beim Betreiber (Entscheid A)."
+  },
+  {
+   "mittel": "Importierte oder erfundene Bewertungen als Kundschaft des Shops darstellen",
+   "urteil": "verboten",
+   "grund": "UWG Art. 3 Abs. 1 lit. b; Betreiber-Entscheid und Hausregel: nie erfundene Bewertungen."
+  },
+  {
+   "mittel": "Verkaufszähler («N verkauft», «N Bestellungen»)",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Nur eine echte, aus Bestellungen gezählte Zahl; bei 37 Bestellungen wirkt sie eher klein und hilft nicht."
+  },
+  {
+   "mittel": "«Beliebt»- oder «Bestseller»-Marke",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Nur nach echter Verkaufsrangfolge; redaktionelle «Trend»-Reihen nur mit dokumentierter Recherche (hype_kuratieren.py)."
+  },
+  {
+   "mittel": "Live-Besucher («X Personen sehen das gerade», «Y hat eben gekauft»)",
+   "urteil": "verboten",
+   "grund": "Bei diesem Verkehr erfunden oder irreführend; Datenschutz und UWG Art. 3 Abs. 1 lit. b."
+  },
+  {
+   "mittel": "Gratis-Zugabe",
+   "urteil": "verboten",
+   "grund": "Rechtlich in der Schweiz zulässig, wirtschaftlich aber ein Rabatt; Betreiber-Grenze «keine Rabatte, keine Aktionen»."
+  },
+  {
+   "mittel": "Garantie und Rückgabeversprechen",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Genau wie in der Rückgaberichtlinie: 30 Tage freiwillig, Rücksendekosten Käufer, nicht für selbst gestaltete Artikel; nie «100 % Zufriedenheit garantiert»."
+  },
+  {
+   "mittel": "Rechnungskauf («Klarna (Rechnung)», TWINT)",
+   "urteil": "erlaubt",
+   "grund": "Beides im Checkout bestätigt und genutzt (Klarna 6, TWINT 11 von 40); Klarna entscheidet je Kundin, ein Hinweis «je nach Bonität» schützt vor Missverständnis."
+  },
+  {
+   "mittel": "Lieferdatum («Lieferung voraussichtlich …»)",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Spanne wie in Kasse und Versandseite, mit «vor Weihnachten nicht garantiert»; nie als Zusage und nie ein zweites, abweichendes Datum auf derselben Seite."
+  },
+  {
+   "mittel": "Vorauswahl neutraler Standardwerte (Land CH, Standardversand, erste lieferbare Ausführung)",
+   "urteil": "erlaubt",
+   "grund": "Keine Zusatzkosten, jederzeit änderbar; bei Kleidung bleibt die Auswahl sichtbar (A1: «Auswählen» statt stiller Einlage)."
+  },
+  {
+   "mittel": "Vorangekreuzte Zusatzkäufe, Versicherungen, Newsletter-Einwilligung",
+   "urteil": "verboten",
+   "grund": "Einwilligung muss aktiv erfolgen (UWG Art. 3 Abs. 1 lit. o, nDSG); das bestehende Kassen-Häkchen steht auf der Betreiber-Liste (V5)."
+  },
+  {
+   "mittel": "Beschämende Ablehnungstexte (Confirmshaming) und kaufblockierende Dauerbanner",
+   "urteil": "verboten",
+   "grund": "UWG Art. 3 Abs. 1 lit. h (aggressive Verkaufsmethoden, Auslegung); Cookie-Hinweis ist Pflichtinfo und bleibt klein."
+  },
+  {
+   "mittel": "Vergleich mit Dritten («in Boutiquen CHF 80-150»)",
+   "urteil": "verboten",
+   "grund": "Unbelegter Preisvergleich: UWG Art. 3 Abs. 1 lit. e; Fundstelle Über uns, Ersatz in V6."
+  },
+  {
+   "mittel": "Gütesiegel oder «Geprüfter Shop» ohne Prüfstelle",
+   "urteil": "verboten",
+   "grund": "Erfunden: UWG Art. 3 Abs. 1 lit. b und c."
+  },
+  {
+   "mittel": "Schweizer Auftritt (Flagge, «Schweizer Shop», TWINT)",
+   "urteil": "nur_wenn_wahr",
+   "grund": "Gilt dem Shop mit Sitz in Belp, nie der Herkunft der Ware (kein «Swiss made»); die Lieferbox nennt Direktversand ab Lieferantenlager."
+  },
+  {
+   "mittel": "Fortschrittsbalken zum Gratisversand",
+   "urteil": "erlaubt",
+   "grund": "Dauerhafter Tarif (ab CHF 50 nach Rabatt), kein Countdown; die Zahl muss stimmen (kk1)."
+  }
+ ],
+ "zusammenfassung": "Die Seite ist nicht der Engpass: 195 ChatGPT-Landeseiten bei 474 Sitzungen heissen im Schnitt 2.4 Sitzungen je Seite, also bringen seitenspezifische Eingriffe nichts, und die Summe der sieben Rangpunkte liegt bei +0.1 bis +0.8 Bestellungen/Monat (Mitte +0.45, das sind ca. CHF 9 Marge bei 16.5 Bestellungen); die Monatsschwankung (Wurzel aus 16.5, etwa 4) ist zehnmal grösser, also nicht messbar. Was diese Runde wirklich leistet: (1) Zwei falsche Aussagen verschwinden: der Gratisversand-Balken rechnet mit einem Rabatt, den es seit 27.10. nicht mehr gibt («noch 13.66» statt 8.10, GEMESSEN), und 18 Projektor-Titel nennen Auflösungen ohne Beleg. (2) Eine echte Reibung am Handy (Leistenknopf nur Symbol, Doppelsprung nach eigener Wahl) wird entschärft, Rizinus-Seite ausgenommen. (3) Zwei Tempo-Fixes mit Rückweg. Gestrichen wurden 12 Vorschläge: Doppelungen (A2, A4), Wirkung unter der Messgrenze oder Risiko im Editor (A3), ein Handlungspunkt auf ein Produkt im Entwurf (A5), ein falsch geprüfter Rückgabesatz im Kassenweg (kk3), ein widerlegter Befund («Noch keine Bewertungen 69x» ist für Besucher unsichtbar), eine unbelegte 24-Stunden-Zusage (V3) und ein Eingriff, der das Messinstrument schwächt (Clarity). Wichtigster Konflikt: kk1 funktioniert nur, wenn die Soll-Texte der beiden täglichen Warenkorb-Wächter zuerst nachgezogen werden, sonst Daueralarm oder Zurückschreiben. Ohne Betreiber-Klick startbar: kk1, V4, A1, V6, tempo-2, tempo-1. Betreiber-Punkte (je zwei Minuten bis zehn Minuten) stehen gesondert; die wertvollste Langfrist-Aktion ist der Bewertungs-Flow nach Zustellung (V2). Keine Dringlichkeit, keine Knappheit, keine Zähler wurden empfohlen; die Tabelle zeigt, warum."
+}
