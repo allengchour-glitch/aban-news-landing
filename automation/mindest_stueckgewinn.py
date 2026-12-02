@@ -47,6 +47,13 @@ LEDGER = os.path.join(REPO, "dropship", "_mindest_stueckgewinn.tsv")
 # erledigten/ausgeschlossenen Produkte einzeln bei Shopify nach (mit Eimer-Wartezeit) und kam nie zu neuer Arbeit.
 GEPRUEFT = os.path.join(REPO, "dropship", "_mindest_stueckgewinn_geprueft.tsv")
 GEPRUEFT_TAGE = 2
+# Ledger-Rotation (02.12.2026): GitHub lehnt Dateien über 100 MB ab. GEMESSEN: Klartext-Ledger 53,5 MB (349'673 Zeilen), +2,4 MB/h → ab
+# ~11:30 UTC am 03.12. wäre JEDER Push (Aufseher-Autocommit, Turn-Ende, Container-Neustart-Sicherung) gescheitert; der Volllauf (≈ 612'000
+# Varianten) füllte die Datei am Ende auf ~90 MB. Darum: alles bis auf die jüngsten ROTIER_REST Bytes wandert beim Start als .tsv.gz ins Archiv
+# (≈ 1/10 der Grösse); Lesen (erledigt, --zurueck) liest Archive UND Klartext (ledger_zeilen).
+ARCHIV = os.path.join(REPO, "dropship", "_mindest_stueckgewinn_archiv")
+ROTIER_AB = int(os.environ.get("ROTIER_AB", str(6 * 1024 * 1024)))     # Klartext grösser als dies → rotieren
+ROTIER_REST = int(os.environ.get("ROTIER_REST", str(1024 * 1024)))     # so viele der jüngsten Bytes bleiben im Klartext
 BW_ENDE = dt.datetime(2026, 11, 30, 23, 0, tzinfo=dt.timezone.utc)
 SPERR_TAGS = ("printful", "pod", "selbst-gestalten", "editor")
 SCHARF = os.environ.get("SCHARF") == "1"
@@ -153,6 +160,73 @@ def geprueft_merken(pid):
         f.write(f"{pid}\t{dt.date.today()}\n")
 
 
+def ledger_zeilen(ledger=None, archiv=None):
+    """Alle Ledger-Zeilen in Schreibreihenfolge: erst die gz-Archive (Namen = UTC-Zeitstempel, sortiert), dann die Klartext-Datei."""
+    import glob, gzip
+    ledger = ledger or LEDGER
+    archiv = archiv or ARCHIV
+    for pfad in sorted(glob.glob(os.path.join(archiv, "*.tsv.gz"))):
+        with gzip.open(pfad, "rt", encoding="utf-8") as f:
+            yield from f
+    if os.path.exists(ledger):
+        with open(ledger, encoding="utf-8") as f:
+            yield from f
+
+
+def ledger_rotieren(ledger=None, archiv=None, ab=None, rest=None, jetzt=None):
+    """Hält das Klartext-Ledger klein: ist es grösser als `ab`, kommt alles bis auf die letzten `rest` Bytes (an einer Zeilengrenze) als
+    .tsv.gz ins Archiv. Reihenfolge: Archiv schreiben, zurücklesen und vergleichen, ERST DANN die Klartext-Datei kürzen (Abbruch dazwischen
+    ergibt Doppelzeilen, nie Verlust; zeilen_je_produkt streicht Doppelte). Nur aufrufen, solange kein anderer Schreiber läuft (der Preislauf
+    hält die Sperre). → Zahl der archivierten Zeilen (0 = nichts zu tun)."""
+    import gzip
+    ledger = ledger or LEDGER
+    archiv = archiv or ARCHIV
+    ab = ROTIER_AB if ab is None else ab
+    rest = ROTIER_REST if rest is None else rest
+    if not os.path.exists(ledger) or os.path.getsize(ledger) <= ab:
+        return 0
+    with open(ledger, "rb") as f:
+        daten = f.read()
+    schnitt = daten.rfind(b"\n", 0, max(0, len(daten) - rest))
+    if schnitt < 0:
+        return 0
+    alt, neu = daten[:schnitt + 1], daten[schnitt + 1:]
+    os.makedirs(archiv, exist_ok=True)
+    stempel = (jetzt or dt.datetime.utcnow()).strftime("%Y%m%dT%H%M%S")
+    name = os.path.join(archiv, f"{stempel}.tsv.gz")
+    n = 1
+    while os.path.exists(name):
+        name = os.path.join(archiv, f"{stempel}-{n}.tsv.gz")
+        n += 1
+    tmp, kurz = name + ".tmp", ledger + ".neu"
+    try:
+        with gzip.open(tmp, "wb", compresslevel=9) as g:
+            g.write(alt)
+        with gzip.open(tmp, "rb") as g:
+            if g.read() != alt:
+                raise RuntimeError("Archiv weicht vom Original ab — Ledger bleibt unverändert")
+        os.replace(tmp, name)
+        with open(kurz, "wb") as f:
+            f.write(neu)
+        os.replace(kurz, ledger)
+    finally:
+        for t in (tmp, kurz):
+            if os.path.exists(t):
+                os.remove(t)
+    return alt.count(b"\n")
+
+
+def zeilen_je_produkt(zeilen):
+    """Ledger-Zeilen → {produkt-gid: [(varianten-gid, alt, neu)]}; Doppelzeilen (Abbruch mitten in der Rotation) zählen einmal."""
+    je = {}
+    for z in zeilen:
+        t = z.rstrip("\n").split("\t")
+        if len(t) < 7:
+            continue
+        je.setdefault(t[1], {})[(t[3], float(t[4]), float(t[5]))] = None
+    return {pid: list(d) for pid, d in je.items()}
+
+
 def main():
     from werbetest_sperre import gesperrt as wt_gesperrt  # noqa: E402 — Helfer der Werbetest-Sperre
     prod, plan, zahl = kandidaten()
@@ -167,9 +241,10 @@ def main():
         return
     if dt.datetime.now(dt.timezone.utc) < BW_ENDE:
         print("ABBRUCH: Black Week läuft bis 30.11. 22:59 UTC — Preiserhöhung erst danach (Betreiber-Entscheid)"); sys.exit(3)
-    erledigt = set()
-    if os.path.exists(LEDGER):
-        erledigt = {z.split("\t")[3] for z in open(LEDGER, encoding="utf-8") if z.count("\t") >= 6}
+    n_rot = ledger_rotieren()
+    if n_rot:
+        print(f"LEDGER-ROTATION: {n_rot} Zeilen ins Archiv {os.path.relpath(ARCHIV, REPO)}", flush=True)
+    erledigt = {z.split("\t")[3] for z in ledger_zeilen() if z.count("\t") >= 6}
     geprueft = geprueft_laden()
     n_prod = n_ok = n_fehler = n_sprung = n_skip = 0
     for pid, vs in plan.items():
@@ -219,10 +294,7 @@ def main():
 
 def zurueck():
     from seo_autopilot import gql
-    zeilen = [z.rstrip("\n").split("\t") for z in open(LEDGER, encoding="utf-8") if z.count("\t") >= 6]
-    je = {}
-    for d, pid, h, vid, alt, neu, k in zeilen:
-        je.setdefault(pid, []).append((vid, float(alt), float(neu)))
+    je = zeilen_je_produkt(ledger_zeilen())
     n = 0
     for pid, vs in je.items():
         akt = {v["id"]: float(v["price"]) for v in live(pid)["variants"]["nodes"]}
@@ -235,9 +307,10 @@ def zurueck():
 
 
 def selbsttest():
-    f = 0
+    f = n = 0
     def soll(x, y, t):
-        nonlocal f
+        nonlocal f, n
+        n += 1
         if x != y: f += 1; print(f"FALSCH {t}: {x} ≠ {y}")
     soll(zielpreis(10.0), 18.90, "10 + 8 = 18 → 18.90")
     soll(zielpreis(10.90), 18.90, "10.90 + 8 = 18.90 genau")
@@ -269,7 +342,31 @@ def selbsttest():
         soll(("gid://shopify/Product/1" in g, "gid://shopify/Product/2" in g), (True, False), "geprüft: heute ja, alt (2020) nein")
     finally:
         GEPRUEFT = alt_pfad
-    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {18 - f}/18")
+    # Ledger-Rotation (02.12.2026): nichts geht verloren, nichts wird doppelt gezählt, Reihenfolge bleibt, kein Rest im Ordner
+    with tempfile.TemporaryDirectory() as tmp:
+        led, arc = os.path.join(tmp, "l.tsv"), os.path.join(tmp, "archiv")
+        zl = [f"2026-12-02\tgid://shopify/Product/{i % 3}\th{i}\tgid://shopify/ProductVariant/{i}\t10.00\t18.90\t10.90\n" for i in range(40)]
+        open(led, "w", encoding="utf-8").writelines(zl)
+        gross = os.path.getsize(led)
+        soll(ledger_rotieren(led, arc, ab=gross + 1, rest=300), 0, "Rotation: unter der Schwelle nichts tun")
+        archiviert = ledger_rotieren(led, arc, ab=gross - 1, rest=300, jetzt=dt.datetime(2026, 12, 2, 12, 0, 0))
+        rest_zeilen = open(led, encoding="utf-8").readlines()
+        soll((0 < archiviert < 40, archiviert + len(rest_zeilen)), (True, 40), "Rotation: archivierte + übrige Zeilen = alle")
+        soll(os.path.getsize(led) <= 300 + len(zl[0]), True, "Rotation: Klartext bleibt klein (≤ Rest + 1 Zeile)")
+        soll(list(ledger_zeilen(led, arc)), zl, "Rotation: Archiv + Klartext lesen sich wie das Original (Reihenfolge, nichts doppelt)")
+        soll(sorted(os.listdir(arc)), ["20261202T120000.tsv.gz"], "Rotation: ein Archiv, keine .tmp-Reste")
+        soll(sorted(x for x in os.listdir(tmp) if x != "archiv"), ["l.tsv"], "Rotation: keine .neu-Reste neben dem Ledger")
+        soll(ledger_rotieren(led, arc, ab=gross - 1, rest=300), 0, "Rotation: zweiter Lauf direkt danach (klein) tut nichts")
+        # zweites Archiv in derselben Sekunde bekommt einen eigenen Namen
+        open(led, "a", encoding="utf-8").writelines(zl)
+        ledger_rotieren(led, arc, ab=100, rest=100, jetzt=dt.datetime(2026, 12, 2, 12, 0, 0))
+        soll(len(os.listdir(arc)), 2, "Rotation: gleicher Zeitstempel überschreibt kein Archiv")
+        soll(len(list(ledger_zeilen(led, arc))), 80, "Rotation: nach zwei Rotationen noch alle 80 Zeilen")
+        # Doppelzeilen (Abbruch zwischen Archivieren und Kürzen) zählen im Rückweg einmal
+        je = zeilen_je_produkt(zl + zl[:5])
+        soll(sum(len(v) for v in je.values()), 40, "Rückweg: Doppelzeilen zählen einmal")
+        soll(zeilen_je_produkt(["kurz\tzeile\n"]), {}, "Rückweg: unvollständige Zeilen werden übergangen")
+    print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {n - f}/{n}")
     return 1 if f else 0
 
 
