@@ -313,6 +313,10 @@ def main():
                 else:
                     n_fehler += 1
         geprueft_merken(pid)
+        if n_prod % 100 == 0:       # auch WÄHREND des Laufs (≈ 6 MB/h Zuwachs): sonst läge die Datei bis zum nächsten Neustart ungekürzt
+            n_rot = ledger_rotieren(erlaubt=ERLAUBT)      # der Preislauf ist der einzige Schreiber, zwischen zwei Produkten ist die Datei zu
+            if n_rot:
+                print(f"LEDGER-ROTATION: {n_rot} Zeilen ins Archiv", flush=True)
         time.sleep(0.3)
     print(f"FERTIG: {n_skip} übersprungen (geprüft) · {n_prod} Produkte · {n_ok} Varianten angehoben und zurückgelesen · {n_sprung} Sprünge > ×{MAX_FAKTOR} nur gemeldet · {n_fehler} Fehler")
 
