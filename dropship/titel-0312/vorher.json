@@ -1,0 +1,28 @@
+[
+ {
+  "typ": "product",
+  "id": "gid://shopify/Product/16615816757639",
+  "handle": "winter-windjacke-fur-h-621800",
+  "title": "Winter-Windjacke für H",
+  "seo": {
+   "title": "Winter-Windjacke für H | LuxeStyle CH",
+   "description": "Bei kalten Winterspaziergängen hält die Hundewindjacke deinen Vierbeiner warm. 10 Farbvarianten."
+  }
+ },
+ {
+  "typ": "product",
+  "id": "gid://shopify/Product/15500913279361",
+  "handle": "independent-station-brief-kuscheldecke-552000",
+  "title": "Independent Station Brief-Kuscheldecke",
+  "seo": {
+   "title": "Independent Station Brief-Kuscheldecke | LuxeStyle CH",
+   "description": "Independent Station Brief-Kuscheldecke – bei LuxeStyle Schweiz. Gratis-Versand ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ {
+  "typ": "collection",
+  "handle": "tier-maentel-winter",
+  "id": "gid://shopify/Collection/756161315207",
+  "title": "Winterjacken & warme Mäntel"
+ }
+]

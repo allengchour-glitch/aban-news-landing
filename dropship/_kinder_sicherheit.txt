@@ -1844,3 +1844,5 @@ gid://shopify/Product/16751687762311	a	toddler
 gid://shopify/Product/16751939617159	a	toddler
 gid://shopify/Product/16752460497287	a	toddler
 gid://shopify/Product/16752464200071	a	toddler
+gid://shopify/Product/16753891574151	w	Kleinteile	Baumwoll-Set Frühling-Herbst für Neugeborene – 22-teilig blau
+gid://shopify/Product/16752637280647	a	toddler

@@ -141,6 +141,7 @@ def plan_bauen(produkte):
         st, neu, grund = urteil(p["title"], p["descriptionHtml"])
         nativ = native_zeilen(p["descriptionHtml"])
         seo_alt = (p.get("seo") or {}).get("title") or ""
+        seo_beschr = (p.get("seo") or {}).get("description") or ""     # ⚠️ Shopify ersetzt das ganze seo-Objekt: immer BEIDE Felder senden (Lehre 30.09.; am 02.12. beim ersten Lauf verletzt)
         seo_neu = streichen(seo_alt, nativ) if seo_alt and behauptet(seo_alt) and st != "OK" else seo_alt
         html_alt = p["descriptionHtml"] or ""
         html_neu, fehlt = html_alt, []
@@ -151,7 +152,7 @@ def plan_bauen(produkte):
                 else:
                     fehlt.append(alt[:40])
         plan.append({"id": p["id"], "handle": p["handle"], "alt": p["title"], "neu": neu, "status": st, "grund": grund,
-                     "seo_alt": seo_alt, "seo_neu": seo_neu, "html_alt": html_alt if html_neu != html_alt else "", "html_neu": html_neu if html_neu != html_alt else "",
+                     "seo_alt": seo_alt, "seo_neu": seo_neu, "seo_beschr": seo_beschr, "html_alt": html_alt if html_neu != html_alt else "", "html_neu": html_neu if html_neu != html_alt else "",
                      "text_fehlt": fehlt})
     return plan
 
@@ -207,7 +208,7 @@ def main():
             if scharf:
                 inp = {"id": e["id"], "title": e["alt"]}
                 if e["seo_alt"] != e["seo_neu"]:
-                    inp["seo"] = {"title": e["seo_alt"]}
+                    inp["seo"] = {"title": e["seo_alt"], "description": e.get("seo_beschr") or None}
                 if e.get("html_alt"):
                     inp["descriptionHtml"] = e["html_alt"]
                 r = gql(M_UPD, {"i": inp})["productUpdate"]
@@ -243,7 +244,7 @@ def main():
     for p in zu:
         inp = {"id": p["id"], "title": p["neu"]}
         if p["seo_alt"] != p["seo_neu"]:
-            inp["seo"] = {"title": p["seo_neu"]}
+            inp["seo"] = {"title": p["seo_neu"], "description": p["seo_beschr"]}      # BEIDE Felder — sonst wird die Beschreibung gelöscht
         if p["html_neu"]:
             inp["descriptionHtml"] = p["html_neu"]
         r = gql(M_UPD, {"i": inp})["productUpdate"]
