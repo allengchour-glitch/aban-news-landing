@@ -12,6 +12,7 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Minimalistisch einrichten: Ruhige Wohnaccesso](/blogs/ratgeber/minimalistisch-einrichten-wohnaccessoires) | rauchfreie Sojawachskerze | CHF 16.90 | `Sojawachskerze` |
 | [Pool & Schwimmen 2026: Sommer-Spass im & am W](/blogs/ratgeber/pool-schwimmen-2026-ratgeber) | Pool-Bodensauger 1.2 m | CHF 37.90 | `Bodensauger` |
 | [Geschenke unter CHF 30, die nicht nach Verleg](/blogs/ratgeber/geschenke-unter-30-franken-2026) | Slim Wallet mit RFID-Schutz und Kartenautomat | CHF 25.90 | `Kartenautomatik` |
+| [Adventskalender zum Befüllen: 24 kleine Gesch](/blogs/ratgeber/adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber) | Adventskalender mit Bauernhof-Spielzeugfahrze | CHF 16.90 | `Spielzeugfahrzeugen` |
 
 ## Ratgeber ohne einen einzigen kaufbaren Produktlink
 
@@ -179,10 +180,3 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Edelstahl-Schmuck für Herren 2026: Der Guide für hypoallerge](/blogs/ratgeber/edelstahl-schmuck-fur-herren-2026-der-guide-fur-hypoallergene-ketten-armbander) | 0 |
 | [Beauty-Routine 2026: Die 5 Essentials für strahlende Haut](/blogs/ratgeber/beauty-routine-2026-die-5-essentials-fur-strahlende-haut) | 0 |
 
-## Verlinktes Produkt ist ausverkauft (aktiv, aber Bestand 0 bei DENY)
-
-Die Produktseite sagt «Ausverkauft», der Ratgeber wirbt weiter. Ware nachlegen, Karte tauschen oder den Link auf die Kollektion umbiegen.
-
-| Ratgeber | Produkt |
-|---|---|
-| [Adventskalender zum Befüllen: 24 kleine Gesch](/blogs/ratgeber/adventskalender-zum-befuellen-24-kleine-geschenke-ratgeber) | [Magnet zum Selbstgestalten](/products/magnet-zum-selbstgestalten) |
