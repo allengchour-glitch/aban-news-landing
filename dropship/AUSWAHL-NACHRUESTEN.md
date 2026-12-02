@@ -1,10 +1,9 @@
-# Auswahl nachrüsten — scharf 2026-12-02 08:24 UTC
+# Auswahl nachrüsten — scharf 2026-12-02 13:13 UTC
 
-umgebaut: 0 · MANUELL: 435 · Fehler: 0
+umgebaut: 0 · MANUELL: 432 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Dekoratives Leinwandbild ohne Rahmen (`dekoratives-leinwandbild-ohne-rahmen-615200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Minimalistischer Ring aus Silber mit geometrischer Form (`minimalistischer-ring-aus-silber-mit-geometris-601500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 21-Gitter Nagelschmuck-Box mit Glassteinen (`21-gitter-nagelschmuck-box-mit-glassteinen-018880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Oxford Rucksack, wasserdicht, 45L (`oxford-rucksack-wasserdicht-45l-842240`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -24,6 +23,7 @@ umgebaut: 0 · MANUELL: 435 · Fehler: 0
 - Titanstahl-Ring mit Emaille und grossem Edelstein (`titanstahl-ring-mit-emaille-und-grossem-edelst-621500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - DIY Stickset Vibrato Decompress (`diy-stickset-vibrato-decompress-411904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -103,7 +103,6 @@ umgebaut: 0 · MANUELL: 435 · Fehler: 0
 - Eisen-Mond-Pendelleuchte (`eisen-mond-pendelleuchte-023040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wandlampe mit Acrylschirm, smart, 220 V (`wandlampe-mit-acrylschirm-smart-220-v-685376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED-Neon-Wandlicht mit USB-Anschluss (`led-neon-wandlicht-mit-usb-anschluss-cec70f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Halloween-LED-Eiszapfen-Licht mit Fernbedienung (`halloween-led-eiszapfen-licht-mit-fernbedienun-9592bc`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Bauklötze – Blumen-Set mit Schmutzschutz (`bauklotze-blumen-set-mit-schmutzschutz-513408`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Bauklötze-Set 400-800 Teile aus ABS-Kunststoff (`bauklotze-set-400-800-teile-aus-abs-kunststoff-d62de9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Tintenfisch-Lampe USB Farbwechsel Nachtlicht (`tintenfisch-lampe-usb-farbwechsel-nachtlicht-162112`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -126,7 +125,6 @@ umgebaut: 0 · MANUELL: 435 · Fehler: 0
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Smarte WiFi-Türklingel mit Kamera (`smart-wifi-turklingel-763c29`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kleine Weihnachtszug-Nachtlampe (`kleine-weihnachtszug-nachtlampe-607900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 3D LED Nachtlicht mit Halloween-Totenkopf (`3d-led-nachtlicht-mit-halloween-totenkopf-06b4c3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Interaktiver Fussball für Hunde (`interaktiver-fussball-fur-hunde-673536`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kleine Kristallkugel Nachtlampe 6 cm (`kleine-kristallkugel-nachtlampe-6-cm-623100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kosmetikaufbewahrungsbeutel – grosse Kapazität (`kosmetikaufbewahrungsbeutel-grosse-kapazitat-625600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -436,6 +434,5 @@ umgebaut: 0 · MANUELL: 435 · Fehler: 0
 - Nagel-Set "Thigh Coarse Hair Bow" (`nagel-set-thigh-coarse-hair-bow-258880`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Rosafarbene Diamant-Kunstnägel (`rosafarbene-diamant-kunstnagel-340288`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Silber-Schwarz Super Cool Nagelsticker (`silber-schwarz-super-cool-nagelsticker-610700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Transparente, kühle handgemachte Nägel (`transparente-kuhle-handgemachte-nagel-635400`): hat inzwischen mehrere Varianten
 - Multifunktionales Nagelverlängerungsgel 15ml (`multifunktionales-nagelverlangerungsgel-15ml-617600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nagelart Blumen Motiv (`nagelart-blumen-motiv-609600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

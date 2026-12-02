@@ -386975,3 +386975,5 @@
 67880037843335	heben	21.90	23.90	18.64	2026-12-02	karierte-flanell-kissenbezuge-im-doppelpack-909888
 68122739704199	heben	25.90	32.90	26.29	2026-12-02	gewurz-organizer-fur-den-kuhlschrank-606500
 56150744039809	heben	25.90	38.90	30.76	2026-12-02	plusch-sofakissen-fur-herbst-winter-619300
+67880055243143	heben	24.90	33.90	26.95	2026-12-02	kuschel-kissen-cola-becher-0f350c
+67880055341447	heben	24.90	33.90	26.95	2026-12-02	kuschel-kissen-cola-becher-0f350c

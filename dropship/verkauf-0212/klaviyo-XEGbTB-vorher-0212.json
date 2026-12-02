@@ -1,0 +1,15 @@
+{
+ "gemessen": "2026-12-02T13:10Z",
+ "quelle": "Klaviyo-Konnektor get_flow(definition) Flow XEGbTB «Abandoned Checkout · 1 Std» — Stand VOR dem Wegwerf-Adressen-Filter (keine Personendaten)",
+ "rueckweg": "update_flow_action id 120053545 mit additional_filters = null (so stand es hier)",
+ "actions": {
+  "120053544": {"type": "time-delay", "unit": "hours", "value": 1, "next": "120053545"},
+  "120053545": {"type": "send-email", "name": "Abandoned Checkout - Email 1 (nach 1 Std)", "message_id": "VfffLv", "template_id": "RfQt4V",
+                "subject_line": "Dein Einkauf wartet auf dich", "preview_text": "Dein Warenkorb ist gespeichert — in einem Klick zurück an der Kasse.",
+                "from_email": "info@luxestyle.ch", "from_label": "LuxeStyle CH", "reply_to_email": "info@luxestyle.ch",
+                "smart_sending_enabled": true, "transactional": false, "add_tracking_params": true, "additional_filters": null, "status": "live", "next": "120053546"},
+  "120053546": {"type": "time-delay", "unit": "hours", "value": 23, "next": "120053547"},
+  "120053547": {"type": "send-email", "name": "Abandoned Checkout - Email 2 (nach 24 Std, -10%)", "message_id": "SPNjDp", "template_id": "RNefka",
+                "additional_filters": "profile-marketing-consent email subscribed", "status": "live", "next": null}
+ }
+}

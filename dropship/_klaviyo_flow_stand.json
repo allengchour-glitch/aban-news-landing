@@ -1,6 +1,6 @@
 {
- "gemessen": "2026-12-02T01:06:07Z",
- "quelle": "Klaviyo-Konnektor (Session 02.12.2026): get_flows_triggered_by_metric(XhnJPv), get_flow(definition, XEGbTB), get_email_template(html, RfQt4V + RNefka; Textteile ohne Stil-Markup) — keine Personendaten",
+ "gemessen": "2026-12-02T13:12:46Z",
+ "quelle": "Klaviyo-Konnektor (Session 02.12.2026): get_flow(definition, XEGbTB) nach dem Wegwerf-Filter; Vorlagen-Texte unverändert seit 02.12. 01:06Z — keine Personendaten",
  "flows": [
   {
    "id": "XEGbTB",
@@ -20,7 +20,9 @@
      "template_updated": "2026-11-27T10:44:00Z",
      "nach_minuten": 60,
      "betreff": "Dein Einkauf wartet auf dich",
-     "text": "LUXESTYLE CH <h1>Du hast etwas vergessen 👀</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>dein Warenkorb ist gespeichert. Mit einem Klick bist du wieder an der Kasse – Bezahlen mit TWINT, Karte oder Klarna (Kauf auf Rechnung).</p>{% if event.extra.line_items %} {% for item in event.extra.line_items|slice:\":3\" %} {% if item.product.images.0.src %}<img alt=\"{{ item.title }}\" src=\"{{ item.product.images.0.src }}\"/>{% endif %} {{ item.title }}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}{% if item.variant_title %}<br/> {{ item.variant_title }} {% endif %} {% endfor %} {% endif %} <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt abschliessen</a> <p>Fragen zur Grösse oder Lieferung? Antworte einfach auf diese Mail.<br/><br/>Bis gleich,<br/>dein LuxeStyle-Team 🤍</p> LuxeStyle CH · Belp, Schweiz<br/>{% unsubscribe 'Abmelden' %}"
+     "text": "LUXESTYLE CH <h1>Du hast etwas vergessen 👀</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>dein Warenkorb ist gespeichert. Mit einem Klick bist du wieder an der Kasse – Bezahlen mit TWINT, Karte oder Klarna (Kauf auf Rechnung).</p>{% if event.extra.line_items %} {% for item in event.extra.line_items|slice:\":3\" %} {% if item.product.images.0.src %}<img alt=\"{{ item.title }}\" src=\"{{ item.product.images.0.src }}\"/>{% endif %} {{ item.title }}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}{% if item.variant_title %}<br/> {{ item.variant_title }} {% endif %} {% endfor %} {% endif %} <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt abschliessen</a> <p>Fragen zur Grösse oder Lieferung? Antworte einfach auf diese Mail.<br/><br/>Bis gleich,<br/>dein LuxeStyle-Team 🤍</p> LuxeStyle CH · Belp, Schweiz<br/>{% unsubscribe 'Abmelden' %}",
+     "wegwerf_filter": true,
+     "filter": "email nregex ^mail[0-9]{6,8}@proton(mail)?[.](com|me)$ UND nicht auf @example.com UND nicht auf @ilovemyemail.net (Aktion 120053545, gesetzt 02.12.2026; Rückweg additional_filters=null, Vorher in dropship/verkauf-0212/klaviyo-XEGbTB-vorher-0212.json)"
     },
     {
      "name": "Email 2",
