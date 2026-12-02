@@ -2853,6 +2853,21 @@ fi
       [ -n "$KGW_VORIG" ] && echo "$(date -u +%H:%M) $KGW_VORIG"
     fi
   fi
+  # 02.12.2026: DATEI-GEWICHT — keine Datei in git darf die GitHub-Grenze (100 MiB) erreichen. Anlass: das Preis-Ledger (mindest_stueckgewinn.tsv) war 53,8 MB und wuchs
+  # 2,4 MB/h; aufgefallen nur an der Push-Warnung. Beobachtet: Dateien ≥ 20 MiB; ⚠️ ab 80 MiB oder bei Kurs auf 100 MiB in < 3 Tagen (Verlauf dropship/_datei_gewicht.tsv).
+  # Alle 6 h, nur lesen (git ls-files + stat). Gemeldet wird die Zeile des VORIGEN Laufs.
+  DGW=/tmp/datei_gewicht_wache.log
+  if [ -f "$REPO/automation/datei_gewicht_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$DGW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 21600 ] || absturz_nachholen "$DGW" || still_gestorben "$DGW"; then
+      DGW_VORIG=$(letzter_lauf "$DGW" | grep -a "DATEI-GEWICHT" | tail -n 1)
+      touch "$DGW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_datei_gewicht.lock; flock -n 9 || exit 0; exec >> \"$DGW\" 2>&1; \
+           exec timeout 120 python3 automation/datei_gewicht_wache.py" 9>&- & )
+      [ -n "$DGW_VORIG" ] && echo "$(date -u +%H:%M) $DGW_VORIG"
+    fi
+  fi
   # ⭐ JUDGE.ME-DOPPEL-WACHE (14.10.2026): doppelt importierte Lieferanten-Bewertungen ausblenden (curated=spam).
   # Gemessen: 296 Doppel auf 67 Produkten, auf 59 aktiven 277 von 591 Bewertungen Kopien — die Zahl ging als ratingCount an
   # Google. Regel + Eichung im Skriptkopf; Bremsen 8 % / CAP 400 / Kanarienvogel. START/FERTIG → still_gestorben greift.
