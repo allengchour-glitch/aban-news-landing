@@ -176,6 +176,7 @@ BILDGEPRUEFT = {
     "15463453819265": "Nunchaku aus goldfarbenem Metall mit Kette; Titel «Anti-Rutsch-Doppelstab aus Titan-Gold» (02.12.2026)",
     "15463495008641": "Nunchaku aus Edelstahl mit Kette, ein Bild mit Aufdruck «NUNCHAKUS PERFORMANCE»; Titel «Doppelgelenkiger Taekwondo-Stock» (02.12.2026)",
     "15463783137665": "Nunchaku, schwarz achteckig, Seilverbindung; Titel «Doppel-Javelin Trainingsstick, achteckig» (02.12.2026)",
+    "15509368439169": "Stahlrute/Taktikpeitsche: Griff mit Gürtelclip, Peitschenseil mit Stahldraht-Kern (Beschreibung), ein Bild zeigt das Einschlagen einer Autoscheibe; Titel «Multifunktions-Taktikpeitsche» (02.12.2026, Bild angesehen)",
 }
 
 

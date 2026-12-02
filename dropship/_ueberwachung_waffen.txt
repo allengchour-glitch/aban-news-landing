@@ -63,3 +63,4 @@
 15463453819265	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Anti-Rutsch-Doppelstab aus Titan-Gold
 15463495008641	waffe	bild-geprueft	tag:waffengesetz-verboten,draft	Doppelgelenkiger Taekwondo-Stock aus Edelstahl
 15463783137665	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Doppel-Javelin Trainingsstick, achteckig
+15509368439169	waffe	bild-geprueft	google-kanal-entfernt,tag:waffengesetz-verboten,draft	Multifunktions-Taktikpeitsche, tragbar
