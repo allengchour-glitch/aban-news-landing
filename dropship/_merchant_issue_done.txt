@@ -39,3 +39,5 @@ gid://shopify/Product/15446271721857	2026-10-20T15:22Z	google-gesperrt-fehlalarm
 16604860711303	google-gesperrt-fehlalarm	Katzenpullover für Herbst und Winter | Google-Diagnose 29.11. (Sale of live animals); Onlineshop bleibt
 15524868424065	google-gesperrt-fehlalarm	Brustgeschirr mit Leine für Haustiere | Google-Diagnose 29.11. (Adult-oriented content); Onlineshop bleibt
 16604050719111	google-gesperrt-fehlalarm	TPR-Aktivspielzeug für Hunde | Google-Diagnose 29.11. (Adult-oriented content); Onlineshop bleibt
+15483793244545	google-gesperrt-fehlalarm	Automatischer Seifenspender | Google-Diagnose 02.12. (Tobacco products & related equipment); Onlineshop bleibt
+15525512544641	google-gesperrt-fehlalarm	Plüsch-Hundegeschirr mit Leine | Google-Diagnose 02.12. (Adult-oriented content); Onlineshop bleibt
