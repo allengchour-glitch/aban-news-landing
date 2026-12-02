@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T08:02:29Z",
+ "stand": "2026-12-02T20:11:27Z",
  "schichten": {
   "Standort: cjdropshipping": {
    "proben": 3,
@@ -17,6 +17,11 @@
    "unklar": 0
   },
   "Profil: CH-Lager": {
+   "proben": 3,
+   "ohne_tarif": [],
+   "unklar": 0
+  },
+  "Profil: Druck auf Bestellung": {
    "proben": 3,
    "ohne_tarif": [],
    "unklar": 0
