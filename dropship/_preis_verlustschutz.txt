@@ -392659,3 +392659,8 @@
 67866337247623	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
 67866337280391	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
 67866337313159	heben	18.90	19.90	15.75	2026-12-02	rucksack-mit-uberschlag-kontrastfarbe-gross-798144
+67866303234439	heben	20.90	21.90	17.42	2026-12-02	gaming-headset-mit-mikrofon-fur-ps4-pc-tv-620658
+67866303267207	heben	18.90	20.90	15.98	2026-12-02	gaming-headset-mit-mikrofon-fur-ps4-pc-tv-620658
+67866270237063	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
+67866270269831	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
+67866270302599	heben	22.90	23.90	18.34	2026-12-02	multifunktionaler-rucksack-fur-mutter-631872
