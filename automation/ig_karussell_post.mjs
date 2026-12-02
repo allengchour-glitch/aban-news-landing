@@ -292,6 +292,7 @@ async function igLiveHas(caption) {
 }
 
 let cand = null, bilder = [], quellen = [], caption = '', handles = [], shopUrl = '';
+let nachgefragt = false, wiederholen = false;   // 02.12.2026: wiederholen = ein Set scheiterte nur an der noch nicht abrufbaren Bild-URL → Exit 3, kein 24-h-Stopp
 for (const r of bereit) {
   const slug = get(r, 'slug'), ordner = get(r, 'ordner'), n = parseInt(get(r, 'slides') || '0', 10);
   handles = get(r, 'produkte').split(/\s+/).filter(Boolean);
@@ -335,10 +336,16 @@ for (const r of bereit) {
     const datei = ordner + '/' + String(i + 1).padStart(2, '0') + '.jpg';
     return fs.existsSync(datei) && sha256(fs.readFileSync(datei)) === hash;
   }) && pushen([ordner, CSV], `IG-Karussell-Slides ${slug} [skip ci]`)) {
-    await schlaf(8000);
-    stand = await bildstand(ordner, beleg.slides);
+    // 02.12.2026: eine einzige Wartezeit von 8 s liess am 02.12. 15:35 UTC alle drei bereiten Sets an «HTTP 404» scheitern (raw.githubusercontent
+    // hinkt dem Push nach); darum bis zu dreimal nachfragen (8 s, 30 s, 60 s) — nur beim ersten betroffenen Set je Lauf.
+    for (const wartezeit of (nachgefragt ? [8000] : [8000, 30000, 60000])) {
+      await schlaf(wartezeit);
+      stand = await bildstand(ordner, beleg.slides);
+      if (stand.urls || !stand.nachPushPruefen) break;
+    }
+    nachgefragt = true;
   }
-  if (!stand.urls) { console.log(`   ${slug}: ${stand.fehler} → Bilder übersprungen`); continue; }
+  if (!stand.urls) { console.log(`   ${slug}: ${stand.fehler} → Bilder übersprungen`); if (stand.nachPushPruefen) wiederholen = true; continue; }
   quellen = stand.urls;
   // 30.09.2026 Betreiber «immer sie markieren und auch andere orte»: Model-Material nur mit @tatjanalarsinamoira (post_guard.modelSperre)
   { const ms = modelSperre(bilder, caption); if (ms) { console.log(`   ⛔ ${slug}: ${ms}`); continue; } }
@@ -352,7 +359,7 @@ for (const r of bereit) {
     console.log(`   ✅ Gemini-Jury: ${j.info}`); }
   cand = r; break;
 }
-if (!cand) { console.log('Kein postbares Karussell.'); process.exit(0); }
+if (!cand) { console.log('Kein postbares Karussell.' + (wiederholen ? ' (Bild-URL noch nicht abrufbar → Exit 3, Wiederholung in 2 h statt 24 h)' : '')); process.exit(wiederholen ? 3 : 0); }
 console.log(`Karussell: ${get(cand, 'slug')} (${get(cand, 'modus')}, ${bilder.length} Slides)\n${caption.slice(0, 200)}…`);
 const fbCaption = mitFolgen(fbTextLib(caption, shopUrl, 'karussell'));   // 07.10. «fb zu wenig follower»
 if (DRY) {

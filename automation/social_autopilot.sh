@@ -184,8 +184,13 @@ while true; do
     # Instagram-Karussell (23.09.2026): ein Slide-Set (4:5) aus social/ig_karussell.csv als IG-Karussell + FB-Album.
     if faellig "$MARKE_KARUSSELL" "$KARUSSELL_ABSTAND"; then
       echo "$(date -u +%H:%M) Karussell faellig (Instagram)"
-      if $NODE automation/ig_karussell_post.mjs; then
+      $NODE automation/ig_karussell_post.mjs; RCK=$?
+      if [ "$RCK" = 0 ]; then
         touch "$MARKE_KARUSSELL"
+      elif [ "$RCK" = 3 ]; then
+        # 02.12.2026: kein Karussell gepostet, nur weil die Bild-URL (raw.githubusercontent) noch nicht abrufbar war → NICHT 24 h warten, in 2 h erneut
+        touch -d '22 hours ago' "$MARKE_KARUSSELL"
+        echo "$(date -u +%H:%M) Karussell: Bilder noch nicht abrufbar — Wiederholung in 2 h"
       else
         echo "$(date -u +%H:%M) Karussell-Post fehlgeschlagen (Marke bleibt alt)"
       fi
@@ -222,7 +227,9 @@ while true; do
       fi
       if faellig "$MARKE_KARUSSELL" "$KARUSSELL_ABSTAND"; then
         echo "$(date -u +%H:%M) Karussell faellig (Metricool, Instagram + Facebook)"
-        if WEG=metricool $NODE automation/ig_karussell_post.mjs; then touch "$MARKE_KARUSSELL"
+        WEG=metricool $NODE automation/ig_karussell_post.mjs; RCK=$?
+        if [ "$RCK" = 0 ]; then touch "$MARKE_KARUSSELL"
+        elif [ "$RCK" = 3 ]; then touch -d '22 hours ago' "$MARKE_KARUSSELL"; echo "$(date -u +%H:%M) Karussell (Metricool): Bilder noch nicht abrufbar — Wiederholung in 2 h"
         else echo "$(date -u +%H:%M) Karussell (Metricool) fehlgeschlagen (Marke bleibt alt)"; fi
       fi
     fi
