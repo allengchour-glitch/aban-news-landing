@@ -1,11 +1,12 @@
 {
- "gemessen": "2026-10-10T08:15:51Z",
- "quelle": "Klaviyo-Konnektor: get_flows_triggered_by_metric(XhnJPv), get_flow(definition), get_email_template(html, Textteile ohne Stil-Markup) — keine Personendaten",
+ "gemessen": "2026-12-02T01:06:07Z",
+ "quelle": "Klaviyo-Konnektor (Session 02.12.2026): get_flows_triggered_by_metric(XhnJPv), get_flow(definition, XEGbTB), get_email_template(html, RfQt4V + RNefka; Textteile ohne Stil-Markup) — keine Personendaten",
  "flows": [
   {
    "id": "XEGbTB",
    "name": "Abandoned Checkout · 1 Std",
    "status": "live",
+   "updated": "2026-11-09T11:34:12Z",
    "trigger_metric": "XhnJPv",
    "entry": {
     "type": "time-delay",
@@ -14,17 +15,23 @@
    "mails": [
     {
      "name": "Email 1",
+     "message_id": "VfffLv",
      "template_id": "RfQt4V",
+     "template_updated": "2026-11-27T10:44:00Z",
      "nach_minuten": 60,
      "betreff": "Dein Einkauf wartet auf dich",
-     "text": "<p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>dein Warenkorb ist gespeichert. Mit einem Klick bist du wieder an der Kasse – Bezahlen mit TWINT, Karte oder Klarna (Kauf auf Rechnung).</p> <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt abschliessen</a> <p>Fragen zur Grösse oder Lieferung? Antworte einfach auf diese Mail. Bis gleich, dein LuxeStyle-Team</p> {% unsubscribe 'Abmelden' %}"
+     "text": "LUXESTYLE CH <h1>Du hast etwas vergessen 👀</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>dein Warenkorb ist gespeichert. Mit einem Klick bist du wieder an der Kasse – Bezahlen mit TWINT, Karte oder Klarna (Kauf auf Rechnung).</p>{% if event.extra.line_items %} {% for item in event.extra.line_items|slice:\":3\" %} {% if item.product.images.0.src %}<img alt=\"{{ item.title }}\" src=\"{{ item.product.images.0.src }}\"/>{% endif %} {{ item.title }}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}{% if item.variant_title %}<br/> {{ item.variant_title }} {% endif %} {% endfor %} {% endif %} <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt abschliessen</a> <p>Fragen zur Grösse oder Lieferung? Antworte einfach auf diese Mail.<br/><br/>Bis gleich,<br/>dein LuxeStyle-Team 🤍</p> LuxeStyle CH · Belp, Schweiz<br/>{% unsubscribe 'Abmelden' %}"
     },
     {
      "name": "Email 2",
+     "message_id": "SPNjDp",
      "template_id": "RNefka",
+     "template_updated": "2026-11-10T08:48:57Z",
      "nach_minuten": 1440,
-     "betreff": "Noch unschlüssig? 10% auf deinen Warenkorb",
-     "text": "<h1>-10 % auf deinen Warenkorb</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>noch unschlüssig? Mit diesem Code bekommst du 10 % auf deinen Warenkorb – ohne Mindestbestellwert. Gib ihn einfach an der Kasse ein.</p> WELCOME10 <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Jetzt einlösen</a> <p>30 Tage Rückgabe · Bezahlen mit TWINT, Karte oder Klarna. Bis gleich, dein LuxeStyle-Team</p> {% unsubscribe 'Abmelden' %}"
+     "betreff": "Dein Einkauf ist noch gespeichert",
+     "nur_abonnenten": true,
+     "hinweis": "Der interne Nachrichtenname «… -10%» ist veraltet: Text seit 10.11. ohne Rabattcode (GESPEICHERT-Kasten statt WELCOME10)",
+     "text": "LUXESTYLE CH <h1>Dein Einkauf ist noch gespeichert</h1><p>{% if first_name %}Hey {{ first_name }},{% else %}Hallo,{% endif %}<br/><br/>Dein Einkauf ist noch gespeichert. Kehre zu deinem Warenkorb zurück und prüfe die aktuellen Angaben an der Kasse.</p> GESPEICHERT <a href=\"{{ event.extra.checkout_url|default:'https://luxestyle.ch' }}\">Zum Warenkorb</a> <p>30 Tage Rückgabe (ausser selbst gestaltete Artikel) · Bezahlen mit TWINT, Karte oder Klarna.<br/><br/>Bis gleich,<br/>dein LuxeStyle-Team 🤍</p> LuxeStyle CH · Belp, Schweiz<br/>{% unsubscribe 'Abmelden' %}"
     }
    ]
   },
@@ -50,13 +57,16 @@
      "nach_minuten": 1440,
      "text": "Hey {{ first_name|default:'' }}, noch unschlüssig? Hier sind 10 % Rabatt – nur für kurze Zeit. WELCOME10 Jetzt einlösen"
     }
-   ]
+   ],
+   "updated": "2026-10-10T08:13:07Z",
+   "hinweis": "Definition nicht neu gelesen; updated-Stempel = seit-Datum, also unverändert seit 10.10."
   },
   {
    "id": "UXEjv2",
    "name": "Abandoned Cart · EN/US",
    "status": "draft",
-   "trigger_metric": "XhnJPv"
+   "trigger_metric": "XhnJPv",
+   "updated": "2026-08-29T15:45:32Z"
   }
  ]
 }

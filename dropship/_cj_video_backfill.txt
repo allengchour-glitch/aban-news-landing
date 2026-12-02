@@ -2132,3 +2132,11 @@ gid://shopify/Product/15448032018817	kein-video-beim-lieferanten
 gid://shopify/Product/15448032280961	kein-video-beim-lieferanten
 gid://shopify/Product/15448032510337	kein-video-beim-lieferanten
 gid://shopify/Product/15448032772481	kein-video-beim-lieferanten
+gid://shopify/Product/15448033001857	kein-video-beim-lieferanten
+gid://shopify/Product/15448033296769	kein-video-beim-lieferanten
+gid://shopify/Product/15448033460609	kein-video-beim-lieferanten
+gid://shopify/Product/15448033689985	kein-video-beim-lieferanten
+gid://shopify/Product/15448033886593	kein-video-beim-lieferanten
+gid://shopify/Product/15448034181505	kein-video-beim-lieferanten
+gid://shopify/Product/15448034443649	kein-video-beim-lieferanten
+gid://shopify/Product/15448034673025	kein-video-beim-lieferanten
