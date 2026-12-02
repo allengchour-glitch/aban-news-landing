@@ -1,31 +1,35 @@
-# Preis-Verlustschutz — scharf 2026-12-02 21:03 UTC
+# Preis-Verlustschutz — scharf 2026-12-02 21:09 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **21** · Varianten gehoben: **441** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **28** · Varianten gehoben: **781** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.23× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 21 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 28 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Langer Steppmantel für Damen | 22.90 | 32.40 | **40.90** | 1.79× |
-| Kinder Sneaker mit Stickerei – Soft Bottom | 21.90 | 20.66 | **25.90** | 1.18× |
-| Laufschuh für Kleinkinder – Rot | 22.90 | 19.46 | **24.90** | 1.09× |
-| Kinder-Schneestiefel (4-6 Jahre) | 22.90 | 19.54 | **24.90** | 1.09× |
-| Sportliche Mesh-Sneaker für Mädchen | 20.90 | 18.98 | **23.90** | 1.14× |
-| Herbst-Overall für Mädchen – rosa Blumen-Set | 21.90 | 18.42 | **23.90** | 1.09× |
-| Pink-Aprikosen-Strampler für Frühling & Herbst | 21.90 | 17.74 | **22.90** | 1.05× |
-| Daunenmantel über dem Knie | 21.90 | 28.34 | **35.90** | 1.64× |
-| Gepolsterte Daunenjacke mit Kapuze | 22.90 | 30.94 | **38.90** | 1.70× |
-| Kurze wattierte Jacke mit Gürtel und Kapuze | 22.90 | 26.04 | **32.90** | 1.44× |
-| Kurz geschnittener bunter Pufferjacke mit Kapuze | 21.90 | 20.53 | **25.90** | 1.18× |
-| Babykleid-Set aus Baumwolle, 0-3 Monate | 22.90 | 20.95 | **26.90** | 1.17× |
-| Butterfly High Heel Sandalen mit quadratischem Z | 21.90 | 23.99 | **29.90** | 1.37× |
-| Frauen-Sandalen mit Fischmund und Strass | 22.90 | 24.67 | **30.90** | 1.35× |
-| Holz-Miniflugzeug | 21.90 | 19.42 | **24.90** | 1.14× |
-| Outdoor Fünf-Finger-Schuhe | 21.90 | 19.21 | **24.90** | 1.14× |
-| Baby Strick-Zweiteiler mit langen Ärmeln | 21.90 | 17.96 | **22.90** | 1.05× |
-| Baumwoll-Leinen Langarmshirt | 22.90 | 18.39 | **23.90** | 1.04× |
-| Langarmshirt mit Augen- und Buchstaben-Print | 21.90 | 18.61 | **23.90** | 1.09× |
-| Stiefelett Sandalen mit Fischgrät-Muster | 21.90 | 23.23 | **29.90** | 1.37× |
-| Sportliche Herren-Sneaker aus Mesh | 21.90 | 20.03 | **25.90** | 1.18× |
+| Rucksack mit Ladefunktion – 20-35 l | 18.90 | 19.27 | **24.90** | 1.32× |
+| Zylindrischer Angelrucksack | 22.90 | 21.40 | **26.90** | 1.17× |
+| Herren-Sneaker für Herbst und Winter | 21.90 | 21.49 | **26.90** | 1.23× |
+| Herren-Slipper | 21.90 | 21.99 | **27.90** | 1.27× |
+| Doppelreihiger Trenchcoat für Damen | 21.90 | 18.69 | **23.90** | 1.09× |
+| Langer Damen-Mantel mit Reverskragen | 21.90 | 19.38 | **24.90** | 1.14× |
+| Halbsleeve-Shirt mit Stickerei | 21.90 | 18.03 | **22.90** | 1.05× |
+| Satin Latein Tanzschuhe Schwarz | 21.90 | 19.21 | **24.90** | 1.14× |
+| Herren-Cardigan mit Kapuze – Minimalistisches Wi | 21.90 | 29.60 | **36.90** | 1.68× |
+| Karo-Oxford-Hemd für Herren | 21.90 | 17.54 | **22.90** | 1.05× |
+| Schwarze Stöckelsandalen mit Stiletto-Absatz | 21.90 | 18.41 | **23.90** | 1.09× |
+| Sandale mit Zehensteg und niedrigem Absatz | 21.90 | 19.52 | **24.90** | 1.14× |
+| Tüllrock mit Kordel-Panel und Knöpfen | 21.90 | 20.15 | **25.90** | 1.18× |
+| Strickkleid knielang mit langen Ärmeln | 22.90 | 18.99 | **23.90** | 1.04× |
+| Tassel-Trenchkleid mit elastischer Taille | 21.90 | 20.47 | **25.90** | 1.18× |
+| Pullover-Kleid mit V-Ausschnitt und Puffärmel | 21.90 | 21.28 | **26.90** | 1.23× |
+| Wollanzug Set für Baby | 21.90 | 19.10 | **23.90** | 1.09× |
+| Samtkleid mit Stehkragen und hohem Schlitz | 21.90 | 21.45 | **26.90** | 1.23× |
+| Herren-Fleecejacke für Herbst und Winter | 21.90 | 25.52 | **31.90** | 1.46× |
+| High-Heel-Sandale mit einseitigem Riemen | 22.90 | 20.49 | **25.90** | 1.13× |
+| Schwarze offene Sandalen mit Mittelabsatz | 20.90 | 18.29 | **22.90** | 1.10× |
+| Vintage-Flip-Flop-Stiefel mit breitem Absatz | 21.90 | 22.64 | **28.90** | 1.32× |
+| Sandalen für den Strand – runde Zehen | 22.90 | 21.32 | **26.90** | 1.17× |
+| Langarm-T-Shirt Herren – lockerer Streetwear-Loo | 18.90 | 17.30 | **21.90** | 1.16× |
+| Lockerer Pullover mit Rundhalsausschnitt | 21.90 | 19.56 | **24.90** | 1.14× |
