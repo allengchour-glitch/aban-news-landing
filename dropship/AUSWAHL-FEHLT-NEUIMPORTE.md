@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 08:04 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 09:45 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 184 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 13, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 83 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 182 · **99 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 12, keine: 5; Preisspanne > 2×: 28) · 1 CJ-Variante: 82 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -73,7 +73,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`) | 5 | 5 | 21.43–30.0 | 41.90 | A, GT040 3A, GT040 2A, GT040 1B |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Taktische Outdoor-Weste aus 800D Oxford (`taktische-outdoor-weste-aus-800d-oxford-8410bb`) | 5 | 5 | 9.88–9.88 | 36.90 | Khaki, Forest Green, Green, ACU |
-| Halloween-LED-Eiszapfen-Licht mit Fernbedienung (`halloween-led-eiszapfen-licht-mit-fernbedienun-9592bc`) | 4 | 2 | 6.52–7.46 | 26.90 | Color-Remote control USB, Color-Always on USB, White-Remote control USB, White-Always on USB |
 | Motorcycle 3D Lichtleiste (`motorcycle-3d-lichtleiste-3a2547`) | 4 | 4 | 3.79–5.0 | 16.90 | 7style-Remote control16 1, 7style-Dual touch 7 1, 7style-Remote control16 2, 7style-Dual touch 7 2 |
 | Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`) | 4 | 4 | 2.1–6.3 | 30.90 | PrayerJournal-1PCS, Pink-1PCS, Pink-2PCS, Pink-3PCS |
 | Digitaler Sprachrekorder Schlüsselanhänger (`digitaler-sprachrekorder-schlusselanhanger-a5a62e`) | 4 | 0 | 16.29–21.33 | 31.90 | Sliver-64GB, Black-32GB, Sliver-32GB, Black-64GB |
