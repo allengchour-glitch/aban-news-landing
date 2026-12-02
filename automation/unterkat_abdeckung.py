@@ -11,7 +11,9 @@ Je Hauptmenü-Punkt (Ziel = Kollektion) werden alle AKTIVEN Produkte samt Kollek
   aktiv        Zahl aktiver Produkte der Hauptkollektion
   ohne         davon in KEINER der Menü-Unterkollektionen (die Hauptkollektion selbst und Geschwister ausserhalb zählen nicht)
   anteil_ohne  ohne / aktiv
-  gross        Unterkollektionen mit mehr als GROSS_ANTEIL der Hauptkollektion (zu grob, Chip sagt nichts)
+  gross        Unterkollektionen mit mehr als GROSS_ANTEIL der Hauptkollektion UND ohne eigene Unterpunkte im Menü (zu grob, Chip sagt nichts).
+               02.12.2026: eine grosse Unterkollektion, die selbst weiter unterteilt ist («Damen-Schuhe» mit 13 Kindern unter «Schuhe»,
+               «Rucksäcke» mit 7), ist ein Elternteil und kein Befund — 3 von 5 Meldungen waren dieser Fehlalarm.
   woerter      häufigste Titelwörter der Produkte ohne Unterkollektion (Hinweis, welche Unterkollektion fehlt)
 
   python3 automation/unterkat_abdeckung.py                     # alle Hauptmenü-Punkte, schreibt dropship/_unterkat_abdeckung.json
@@ -125,6 +127,23 @@ def nachfahren(items):
     return out
 
 
+def mit_kindern(items):
+    """Handles der Menüpunkte, die selbst Unterpunkte haben — innerhalb EINES Hauptpunkt-Teilbaums gelesen (derselbe Handle kann in
+    einem anderen Ast ohne Kinder stehen: «damen-schuhe» hat unter «Schuhe» 13, unter «Damen» keins)."""
+    out = set()
+    for s in items or []:
+        h = handle_aus_url(s.get("url"))
+        if h and (s.get("items") or []):
+            out.add(h)
+        out |= mit_kindern(s.get("items"))
+    return out
+
+
+def zu_grob(je_kind, aktiv, hat_kinder):
+    """Rein: Unterkollektionen mit > GROSS_ANTEIL der Hauptkategorie, die selbst keine Unterpunkte haben (Blätter)."""
+    return sorted(k for k, n in je_kind.items() if aktiv and n / aktiv > GROSS_ANTEIL and k not in hat_kinder)
+
+
 def menue_punkte(gql):
     d = gql('{ menus(first:5, query:"handle:main-menu"){ nodes{ items{ title url items{ title url items{ title url items{ title url } } } } } } }')
     return d["menus"]["nodes"][0]["items"]
@@ -169,7 +188,7 @@ def messen(nur=None):
             continue
         a = abdeckung(prod, kinder, h)
         a.update({"titel": it["title"], "handle": h, "kinder": kinder, "sekunden": round(time.time() - t, 1)})
-        a["gross"] = sorted(k for k, n in a["je_kind"].items() if a["aktiv"] and n / a["aktiv"] > GROSS_ANTEIL)
+        a["gross"] = zu_grob(a["je_kind"], a["aktiv"], mit_kindern(it["items"]))
         a["kandidaten"] = kandidaten(gql, a, a["aktiv"]) if a["anteil_ohne"] >= SCHWELLE_ANTEIL and a["aktiv"] >= MIN_AKTIV else []
         a.pop("koll_alle", None)
         a["koll_ohne"] = dict(sorted(a["koll_ohne"].items(), key=lambda x: -x[1])[:40])
@@ -272,6 +291,13 @@ def selbsttest():
         if m.handle_aus_url("https://x.ch/collections/%F0%9F%8E%81-geschenke-bis-chf-30?x=1") != "🎁-geschenke-bis-chf-30" or m.handle_aus_url("/collections/uhren") != "uhren" \
                 or m.handle_aus_url("/pages/kontakt") is not None or m.handle_aus_url(None) is not None:
             f.append("H Handle aus URL (kodierter Emoji-Handle, normaler, Nicht-Kollektion, None)")
+        menue = [{"url": "/collections/a", "items": [{"url": "/collections/a1", "items": []}]}, {"url": "/collections/b", "items": []},
+                 {"url": "/collections/c", "items": [{"url": "/collections/c1", "items": [{"url": "/collections/c11"}]}]}]
+        if m.mit_kindern(menue) != {"a", "c", "c1"}:
+            f.append(f"I Menüpunkte mit Kindern {m.mit_kindern(menue)} (soll a, c, c1)")
+        if m.zu_grob({"x": 60, "y": 10, "z": 51}, 100, {"x"}) != ["z"] or m.zu_grob({"x": 60}, 100, set()) != ["x"] or m.zu_grob({"x": 50}, 100, set()) != [] \
+                or m.zu_grob({"x": 60}, 0, set()) != []:
+            f.append("J zu grob: Blatt >50 % = Befund, Elternteil nicht, genau 50 % nicht, leere Kategorie nie")
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Hauptkollektion zählt als Kind", "kinder = {k for k in kinder if k and k " + "!= eltern}", "kinder = {k for k in kinder if k}"),
@@ -279,6 +305,8 @@ def selbsttest():
            ("Sammelgruppe nicht nach hinten", "return (" + "3, -g)", "return (1, -g)"),
            ("Kleinstgruppen vorn", "return (" + "2, -g)", "return (0, -g)"),
            ("Handle bleibt kodiert", "return urllib.parse." + "unquote(m.group(1)) if m else None", "return m.group(1) if m else None"),
+           ("Elternteil zählt als zu grob", "> GROSS_ANTEIL and k not " + "in hat_kinder)", "> GROSS_ANTEIL)"),
+           ("jeder Handle gilt als Elternteil", "if h and (s.get(\"items\") " + "or []):", "if h:"),
            ("Lücken-Zähler zählt alle", "            ohne.append(p)\n            for k in p[\"kollektionen\"] - kinder - {eltern}:\n                k_ohne[k] += 1\n",
             "            ohne.append(p)\n")]
     erkannt = 0
@@ -299,7 +327,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 8 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 10 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 

@@ -384717,3 +384717,7 @@
 67866127532423	heben	25.90	26.90	20.81	2026-12-02	retro-hasefell-schachbrett-sofakissen-490816
 67874101363079	heben	26.90	27.90	21.93	2026-12-02	auto-organizer-mit-ladefunktion-609800
 67874101395847	heben	26.90	27.90	21.93	2026-12-02	auto-organizer-mit-ladefunktion-609800
+56150745088385	sperren	26.90	78.90	63.40	2026-12-02	bohemian-sofauberwurf-staubdicht-ganzjahrig-603200
+15508451557761	draft				2026-12-02	bohemian-sofauberwurf-staubdicht-ganzjahrig-603200
+56150769402241	sperren	26.90	62.90	50.36	2026-12-02	akupressur-kissen-set-aus-bio-leinen-675264
+15508462010753	draft				2026-12-02	akupressur-kissen-set-aus-bio-leinen-675264

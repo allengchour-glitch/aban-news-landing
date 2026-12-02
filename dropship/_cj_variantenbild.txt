@@ -9864,3 +9864,12 @@ gid://shopify/Product/15495082869121	zugeordnet	14	Rhinestone-besetzte Sandalett
 gid://shopify/Product/15495083000193	zugeordnet	28	Retro-Sandalen mit Stiletto-Absatz
 gid://shopify/Product/15495083262337	zugeordnet	40	Minimalistische Blumen-Pantoletten mit dicker Sohle
 gid://shopify/Product/15522116796801	zugeordnet	24	Damen Pantoletten mit Kette und U-Knopf
+gid://shopify/Product/15495083393409	zugeordnet	40	Vintage Peep-Toe Sandalen mit Schnalle
+gid://shopify/Product/15495083590017	zugeordnet	21	Retro Chunky-Heel Sandalen
+gid://shopify/Product/15495083819393	zugeordnet	56	Bequeme einfarbige Slip-On Sandalen für Damen
+gid://shopify/Product/15495083950465	zugeordnet	36	High-Heel Sandalen mit Schnalle und Blockabsatz
+gid://shopify/Product/15495084179841	zugeordnet	14	Retro-Sandalen mit Chunky-Absatz
+gid://shopify/Product/15495084212609	zugeordnet	40	Leichte Outdoor-Sandalen für den Sommer
+gid://shopify/Product/15495086375297	zugeordnet	2	Lässiges Mesh-Kleid in Übergrösse
+gid://shopify/Product/15495086440833	zugeordnet	5	Gemustertes langes Kleid mit V-Ausschnitt
+gid://shopify/Product/15495086506369	zugeordnet	40	Leichte Outdoor-Sandalen für Damen
