@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T21:30Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T22:25Z
 
-Aktive gescannt: 13 · ohne Kategorie: 13 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 8 · ohne Kategorie: 8 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- stahlarmbanduhr-mit-kalender-und-wasserdichtig-cef343 · Uhren → Apparel & Accessories > Jewelry > Watches
-- modische-armbanduhr-2f9390 · Uhren → Apparel & Accessories > Jewelry > Watches
-- manner-quarz-uhr-mit-edelstahlarmband-f99ecd · Uhren → Apparel & Accessories > Jewelry > Watches
-- chronograph-herrenquarz-uhr-mit-silikonarmband-f3b3dd · Uhren → Apparel & Accessories > Jewelry > Watches
-- holzarmbanduhr-mit-metallgehause-24a011 · Uhren → Apparel & Accessories > Jewelry > Watches
+- madchen-set-aus-baumwoll-leinen-mit-punkten-203072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- babykleid-aus-100-baumwolle-lange-armel-907904 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
+- kinderstrickjacke-herbst-winter-grau-499072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
+- fleece-wickeldecke-fur-zuhause-einheitsgrosse-860224 · Baby & Kinder → Baby & Toddler > Swaddling & Receiving Blankets
+- kinderanzug-fruhling-herbst-2-teilig-035264 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
