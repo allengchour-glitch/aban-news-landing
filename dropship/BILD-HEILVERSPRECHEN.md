@@ -1,6 +1,6 @@
-# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-01 12:29 UTC
+# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-02 08:31 UTC
 
-Geprüft (Ledger): 2670 · getauscht: 4 · ohne sauberes Ersatzbild: 5 · unlesbar: 13
+Geprüft (Ledger): 2679 · getauscht: 4 · ohne sauberes Ersatzbild: 5 · unlesbar: 13
 
 ## Befunde dieses Laufs
 
