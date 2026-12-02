@@ -1,3 +1,9 @@
+# R383 · Kaufziel November erreicht · 02.12.2026
+
+November-Kaufziel mit #1050 bestätigt und seine Einzelabfragen beendet. Gemüsebrett im Bio-Regal sowie die deutschen und französischen Kaufhinweise beim gesperrten Magneten live korrigiert. Zwei veraltete Merchant-Angebote sind abgeschlossen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md)
+
+[LUXESTYLE_R383_20261202_MORGENLAUF]
+
 # R382 · Französischer iPhone-Druckdialog im Testtheme · 29.11.2026
 
 Den bestehenden französischen Editor für die iPhone-Hüllen im unveröffentlichten Testtheme zugänglich gemacht. An zwei konkreten Ausführungen stimmt die Datei aus dem französischen Druckdialog bytegenau mit der bisherigen Druckdatei überein. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme)

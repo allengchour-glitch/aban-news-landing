@@ -4494,3 +4494,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R381_20261129_IPHONE_MODELLHILFE]
 
 [LUXESTYLE_R382_20261129_IPHONE_DRUCKDIALOG_VORSCHAU]
+
+## 02.12.2026
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| November-Kaufziel | Beide Bestellfenster vollständig gelesen und die Zahlungen von #1050 in Shopify einzeln geprüft. | Erster Nachweis am 30.11. um 11.56.49 Uhr Zürich, CHF 28.90, PAID. Nur diese Kaufwache beendet und den Auftrag zurückgelesen. [Beleg](https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md) |
+| Bio-Regal | Fehlendes Gemüsebrett aus dem IG-Reel ergänzt und beide Bio-Ziele öffentlich geöffnet. | Erste Karte auf beiden Kanälen, CHF 73.90. Bisherige 42 Karten in gleicher Reihenfolge. [Bio](https://luxestyle.ch/ig) |
+| Selbst gestalten | Suchtexte und Hinweise am Magneten auf DE/FR korrigiert, französische Auswahl und Ratgeberkarte geprüft. | Die Bestellsperre ist sichtbar. Alte Editor-Einladungen und unbelegte Lieferfrist entfernt. [Magnet](https://luxestyle.ch/fr/products/magnet-zum-selbstgestalten?variant=55791941845377) |
+| Social und Film | Identitäten, Kanalzustände, Tageswerte und Cascade-Material geprüft. Fokus der Makroaufnahme am Variantenfoto festgelegt. | Am Morgen zwei Auslieferungen aus bestehenden Abläufen, drei weitere Termine. 03.–09.12. alle sechs Kanäle ohne Termin. Drei Originaltakes und Rechte offen. [Planung und Film](https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#metricool) |
+| Merchant, Suche, Klaviyo und Korrespondenz | Drei Google-Angebote, Berichtsquellen sowie neue Lieferanten- und Behördenantworten geprüft. | Zwei abgelaufene Angebote erledigt, Ring weiterhin abgelehnt. Klaviyo verlangt Anmeldung. SEO-Messung wartet auf die Domain-Property. BFS-Antwort privat gemeldet, von CJ keine neuen Fotos. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md) |
+
+[LUXESTYLE_R383_20261202_MORGENLAUF]

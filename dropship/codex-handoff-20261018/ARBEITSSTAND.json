@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 382,
-  "updatedAt": "2026-11-29T07:45:51Z",
+  "revision": 383,
+  "updatedAt": "2026-12-02T08:30:30Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -16,20 +16,20 @@
     "checkLogBeforeReading": true,
     "metricsFlowAndBroadSalesMaxPerDay": 1,
     "exception": "new_concrete_finding_with_recorded_reason",
-    "currentDayEvidenceDate": "2026-11-28",
-    "currentDayEvidenceKind": "R320_WIEDERVERWENDUNG_TAGESBERICHT",
-    "currentDayEvidence": "Der Tagesbericht vom Besitzerbranch enthält die bereits erhobenen Kanalwerte 21.–27.11. und den blockierten Klaviyo-Zugriff. Für die Nachmittagsfortsetzung wurden die bestehenden Tagesbelege verwendet.",
+    "currentDayEvidenceDate": "2026-12-02",
+    "currentDayEvidenceKind": "R383_MORGENLAUF",
+    "currentDayEvidence": "Kanalwerte vom 25.11.–01.12. und Klaviyo-Authentifizierungsfehler heute erhoben. Am selben Tag nur mit konkret neuem Anlass wiederholen.",
     "completedReports": {
       "metricool": {
-        "localDate": "2026-11-28",
-        "range": "2026-11-21/2026-11-27",
+        "localDate": "2026-12-02",
+        "range": "2026-11-25/2026-12-01",
         "missingIsUnknown": true,
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
       },
       "klaviyo": {
-        "localDate": "2026-11-28",
+        "localDate": "2026-12-02",
         "status": "AUTH_BLOCKED",
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
       },
       "purchaseWatchEnded": true
     }
@@ -46397,30 +46397,42 @@
     {
       "id": "paid-order-followup-20261128",
       "priorityKind": "Inhaberauftrag",
-      "state": "offen",
+      "state": "ERREICHT",
       "title": "Ersten neuen bezahlten Kauf nach dem 28.11. um 23.56.54 Uhr Zürich belegen",
-      "lastEvidenceDate": "2026-11-29",
+      "lastEvidenceDate": "2026-12-02",
       "belegArt": "Shopify-Bestelleingang, enges UTC-Zeitfenster",
       "createdAfterExclusive": "2026-11-28T22:56:54Z",
-      "checkedThroughInclusive": "2026-11-29T07:00:07Z",
-      "lastEvidence": "Im regulären Morgenlauf waren beide Zeitfenster für neue und später aktualisierte Bestellungen vollständig und leer. Bestätigt bis 2026-11-29T07:00:07Z.",
-      "nextAllowedStep": "Im bestehenden 14-Uhr-Lauf ab dem vollständigen Prüfstand neu erstellte oder nachträglich aktualisierte Bestellungen nach der exklusiven Baseline prüfen.",
+      "checkedThroughInclusive": "2026-12-02T07:33:47Z",
+      "lastEvidence": "Erster qualifizierter Kauf #1050, 30.11. 11.56.49 Uhr Zürich, PAID, CHF 28.90. Echte SALE CHF 24.90 und CAPTURE CHF 4.00, keine Erstattung oder Stornierung. Verursachung unbekannt.",
+      "nextAllowedStep": "November-Kaufabgleich beendet. Keine weiteren Bestellabfragen für dieses Ziel.",
       "acceptance": "Neuer positiver, bezahlter, nicht stornierter und nicht vollständig erstatteter Nicht-Test-Auftrag mit erfolgreicher positiver Nicht-Test-SALE/CAPTURE eines Zahlungsanbieters.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md",
-        "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege",
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
       ],
       "requiresFreshVerification": true,
       "assignedRole": "Codex",
       "automationReadback": {
+        "previous": {
+          "scheduleLocal": [
+            "08:00",
+            "14:00",
+            "19:00"
+          ],
+          "timezone": "Europe/Zurich",
+          "nextAtReadback": "2026-11-29T08:00:00+01:00",
+          "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
+        },
+        "status": "ERREICHT",
         "scheduleLocal": [
           "08:00",
           "14:00",
           "19:00"
         ],
         "timezone": "Europe/Zurich",
-        "nextAtReadback": "2026-11-29T08:00:00+01:00",
-        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/449534b6c75c500eb336eeac19d902019a5d1a6e/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#kostenlose-kaufwege-auf-deutsch-und-französisch"
+        "subsequentOrderQueries": false,
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
       },
       "evidenceHistory": [
         {
@@ -46430,8 +46442,47 @@
           "sources": [
             "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md"
           ]
+        },
+        {
+          "at": "2026-12-02T08:30:30Z",
+          "checkedThroughInclusive": "2026-11-29T07:00:07Z",
+          "lastEvidence": "Im regulären Morgenlauf waren beide Zeitfenster für neue und später aktualisierte Bestellungen vollständig und leer. Bestätigt bis 2026-11-29T07:00:07Z.",
+          "sources": [
+            "https://github.com/allengchour-glitch/aban-news-landing/blob/6eccdea14bde979e23cb2827a0cfab68379abe36/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md",
+            "https://github.com/allengchour-glitch/aban-news-landing/blob/e5df1530dcc1ae9e2f09a14e328a541909a7f688/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#morgenlauf-um-0800-uhr--kaufabgleich-und-organische-kaufwege"
+          ]
         }
-      ]
+      ],
+      "watchEnded": true,
+      "firstQualifyingPurchase": {
+        "orderId": "gid://shopify/Order/19210863804807",
+        "orderName": "#1050",
+        "createdAt": "2026-11-30T10:56:49Z",
+        "status": "PAID",
+        "amount": "28.90",
+        "currency": "CHF",
+        "test": false,
+        "cancelledAt": null,
+        "refunded": "0.00",
+        "transactions": [
+          {
+            "kind": "SALE",
+            "gateway": "shopify_payments",
+            "amount": "24.90",
+            "status": "SUCCESS",
+            "test": false,
+            "manual": false
+          },
+          {
+            "kind": "CAPTURE",
+            "gateway": "shop_cash",
+            "amount": "4.00",
+            "status": "SUCCESS",
+            "test": false,
+            "manual": false
+          }
+        ]
+      }
     }
   ],
   "history": [
@@ -51639,6 +51690,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme"
       ]
+    },
+    {
+      "revision": 383,
+      "at": "2026-12-02T08:30:30Z",
+      "summary": "November-Kaufziel mit #1050 bestätigt und seine Einzelabfragen beendet. Gemüsebrett im Bio-Regal sowie die deutschen und französischen Kaufhinweise beim gesperrten Magneten live korrigiert.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+      ]
     }
   ],
   "salesGoal": {
@@ -53777,6 +53836,33 @@
           "noReportsInR277": true
         },
         "dailyReportContinuation": "dropship/codex-handoff-20261018/R278-PROOF-20261121.json"
+      }
+    },
+    {
+      "dateZurich": "2026-11-28",
+      "archivedByRun": "R383",
+      "record": {
+        "timezone": "Europe/Zurich",
+        "checkLogBeforeReading": true,
+        "metricsFlowAndBroadSalesMaxPerDay": 1,
+        "exception": "new_concrete_finding_with_recorded_reason",
+        "currentDayEvidenceDate": "2026-11-28",
+        "currentDayEvidenceKind": "R320_WIEDERVERWENDUNG_TAGESBERICHT",
+        "currentDayEvidence": "Der Tagesbericht vom Besitzerbranch enthält die bereits erhobenen Kanalwerte 21.–27.11. und den blockierten Klaviyo-Zugriff. Für die Nachmittagsfortsetzung wurden die bestehenden Tagesbelege verwendet.",
+        "completedReports": {
+          "metricool": {
+            "localDate": "2026-11-28",
+            "range": "2026-11-21/2026-11-27",
+            "missingIsUnknown": true,
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
+          },
+          "klaviyo": {
+            "localDate": "2026-11-28",
+            "status": "AUTH_BLOCKED",
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
+          },
+          "purchaseWatchEnded": true
+        }
       }
     }
   ],
@@ -86584,5 +86670,87 @@
     "sources": [
       "https://github.com/allengchour-glitch/aban-news-landing/blob/e4038f9adf46f13d680dbd0208b953bb52e5085c/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261129.md#französischer-druckdialog-für-die-iphone-hüllen-im-vorschautheme"
     ]
+  },
+  "addendum383": {
+    "marker": "LUXESTYLE_R383_20261202_MORGENLAUF",
+    "sources": [
+      "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+    ],
+    "newPurchaseGoal": {
+      "status": "ERREICHT",
+      "taskId": "paid-order-followup-20261128",
+      "through": "2026-12-02T07:33:47Z"
+    },
+    "bio": {
+      "collection": "756379189639",
+      "product": "16752416620935",
+      "variant": "68380501574023",
+      "first": true,
+      "previousCount": 42,
+      "newCount": 43,
+      "publicRoutes": [
+        "/ig",
+        "/tt"
+      ],
+      "readback": true,
+      "job": "31a4c709-9261-4855-b020-101578a86d45"
+    },
+    "magnet": {
+      "product": "15427217195393",
+      "variant": "55791941845377",
+      "testedPriceCHF": "17.90",
+      "editor": "blocked",
+      "publicReadback": [
+        "de",
+        "fr"
+      ],
+      "bodyDigest": "53042a901f1977efe26509ea9ba673e38d25be4fdad0edd9f47f10a1d8a2a9c0"
+    },
+    "media": {
+      "brandId": "6227837",
+      "period": "2026-12-02/2026-12-09",
+      "pending": [
+        450495092,
+        450495097,
+        450510118
+      ],
+      "publishedByExistingWorkflows": [
+        "youtube:ZwEgEgJkz6Y",
+        "tiktok:7714599354279021857"
+      ],
+      "allSixWithoutSlots": "2026-12-03/2026-12-09",
+      "newSocialWrites": 0
+    },
+    "cascade": {
+      "masterId": "luxe_cascade_creolen_20261122",
+      "newOriginals": false,
+      "driveEntries": 0,
+      "newRights": false,
+      "focus": "Unterer Ring der linken Creole frontal",
+      "approvedMaster": false
+    },
+    "merchant": {
+      "account": "5797470070",
+      "source": "10667445201",
+      "closedItemNotFound": [
+        "shopify_ZZ_15447921066369_56052967211393",
+        "shopify_ZZ_15449118179713_55879464386945"
+      ],
+      "remaining": "shopify_ZZ_15449477677441_55882200711553",
+      "next": "2026-12-06T14:00:00+01:00"
+    },
+    "uid": {
+      "newReplyReportedPrivately": true,
+      "replyDate": "2026-11-30",
+      "uidAssignedInReply": false
+    },
+    "cj": {
+      "newReply": false
+    },
+    "seo": {
+      "range": "2026-11-17/2026-11-30",
+      "status": "property_selection_or_plan_blocked"
+    },
+    "klaviyo": "UNAUTHORIZED"
   }
 }
