@@ -4109,3 +4109,4 @@
 16753937121671	Modell:3:3	2026-12-02	handbuch-geschenkbox-set-33-24-5-cm-648576
 16753937056135	Farbe:2:2	2026-12-02	interaktiver-hundespielball-15-cm-leuchtgelb-w-630600
 16753936957831	Farbe:2:2	2026-12-02	ergonomische-handstutze-fur-arm-schwarz-857984
+16754546573703	Farbe:2:2	2026-12-02	springseil-fur-fitness-779264

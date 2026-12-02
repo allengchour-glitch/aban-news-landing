@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 19:46 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-02 20:49 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-29` · gemessen 179 · **93 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 76, teilweise: 12, keine: 5; Preisspanne > 2×: 27) · 1 CJ-Variante: 85 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-29` · gemessen 180 · **94 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 77, teilweise: 12, keine: 5; Preisspanne > 2×: 27) · 1 CJ-Variante: 85 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -99,3 +99,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`) | 2 | 2 | 6.47–19.53 | 61.90 | Seven piece set, Nine piece set |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
+| Springseil für Fitness (`springseil-fur-fitness-779264`) | 2 | 2 | 1.42–1.42 | 16.90 | Pink, Grey |
