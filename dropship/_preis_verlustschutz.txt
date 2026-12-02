@@ -395204,3 +395204,4 @@
 67842480472455	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
 67842480570759	heben	21.90	23.90	18.38	2026-12-02	taktische-brustschlaufe-fur-arbeitshunde-611000
 67842121564551	heben	21.90	22.90	17.73	2026-12-02	gaming-headset-mit-usb-anschluss-605900
+67841652556167	heben	18.90	24.90	19.50	2026-12-02	desktop-arbeitsspeicher-4gb-ddr3-1600-4e64fd
