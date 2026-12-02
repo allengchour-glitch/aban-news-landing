@@ -7,6 +7,15 @@
  * ohne dass der Generator neu laufen muss.
  */
 (function () {
+  function kaufziel(wert) {
+    if (typeof wert !== 'string') return '';
+    wert = wert.trim();
+    if (!/^https:\/\//i.test(wert) || /[\s\u0000-\u001f\u007f]/.test(wert)) return '';
+    try {
+      var ziel = new URL(wert);
+      return ziel.protocol === 'https:' && !ziel.username && !ziel.password ? ziel.href : '';
+    } catch (e) { return ''; }
+  }
   var kaesten = document.querySelectorAll('[data-aban-kit][data-kit-slug]');
   if (!kaesten.length) return;
   fetch('/data/shop-products.json', { cache: 'no-cache' })
@@ -31,7 +40,10 @@
           kasten.setAttribute('aria-label', titel + ' im Shop ansehen');
         } else if (typeof p.buy === 'string' && p.buy.trim()
                    && typeof p.price === 'string' && p.price.trim()) {
-          knopf.href = p.buy;
+          // Unklare Katalogziele dürfen den gebauten Kaufweg nicht ersetzen.
+          var ziel = kaufziel(p.buy);
+          if (!ziel) return;
+          knopf.href = ziel;
           knopf.rel = 'noopener';
           knopf.target = '_blank';
           knopf.textContent = titel + ' — ' + p.price;

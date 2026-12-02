@@ -11,11 +11,22 @@ function pruefe(wert, text) {
 }
 
 function kasten(slug = 'demo', mitKnopf = true) {
+  let href = 'https://example.invalid/alter-checkout';
   const knopf = {
-    href: 'https://example.invalid/alter-checkout', target: '_blank', rel: 'noopener',
+    target: '_blank', rel: 'noopener',
     textContent: 'Alter Titel — CHF 19',
+    getAttribute(name) { return name === 'href' ? href : this[name] ?? null; },
     removeAttribute(name) { delete this[name]; },
   };
+  // href liefert im Browser die gegen die aktuelle Seite aufgelöste URL.
+  // Insbesondere https:relative kann dabei zu einem internen Pfad werden.
+  Object.defineProperty(knopf, 'href', {
+    get() {
+      try { return new URL(href, 'https://example.invalid/ratgeber/seite.html').href; }
+      catch { return href; }
+    },
+    set(wert) { href = String(wert); },
+  });
   const attrs = { 'data-kit-slug': slug, 'aria-label': 'Alter Titel kaufen' };
   return {
     knopf, attrs,
@@ -28,6 +39,7 @@ function kasten(slug = 'demo', mitKnopf = true) {
 async function lauf(liste, { kaesten = [kasten()], ok = true, netzfehler = false, jsonfehler = false } = {}) {
   const aufrufe = [];
   vm.runInNewContext(quelle, {
+    URL,
     document: { querySelectorAll: () => kaesten },
     fetch: async (url, optionen) => {
       aufrufe.push({ url, optionen });
@@ -52,7 +64,7 @@ function unveraendert(k, fall) {
 for (const slug of ['demo', 'demo & mehr/ä']) {
   const ziel = kasten(slug), fremd = kasten('andere-branche');
   const { aufrufe } = await lauf([{ slug, title: 'Neues Kit', price: 'CHF 14', buy: '' }], { kaesten: [ziel, fremd] });
-  pruefe(ziel.knopf.href === '/shop.html#kit-' + encodeURIComponent(slug), 'Leerziel: interner Produktanker');
+  pruefe(ziel.knopf.getAttribute('href') === '/shop.html#kit-' + encodeURIComponent(slug), 'Leerziel: interner Produktanker');
   pruefe(!('target' in ziel.knopf) && !('rel' in ziel.knopf), 'Leerziel: kein neues Checkoutfenster');
   pruefe(ziel.knopf.textContent === 'Neues Kit im Shop ansehen', 'Leerziel: kein alter Kaufpreis');
   pruefe(ziel.attrs['aria-label'] === 'Neues Kit im Shop ansehen', 'Leerziel: passende Beschriftung');
@@ -63,7 +75,7 @@ for (const slug of ['demo', 'demo & mehr/ä']) {
 
 for (const titel of [undefined, null, '']) {
   const { kaesten } = await lauf([{ slug: 'demo', title: titel, buy: '' }]);
-  pruefe(kaesten[0].knopf.href === '/shop.html#kit-demo', 'Leerziel bleibt auch ohne Titel zurückgezogen');
+  pruefe(kaesten[0].knopf.getAttribute('href') === '/shop.html#kit-demo', 'Leerziel bleibt auch ohne Titel zurückgezogen');
   pruefe(kaesten[0].knopf.textContent === 'Dieses Kit im Shop ansehen', 'Neutraler Titel ohne alte Preiszusage');
 }
 
@@ -99,7 +111,92 @@ const ohne = await lauf([bestaetigt], { kaesten: [] });
 pruefe(ohne.aufrufe.length === 0, 'Seite ohne Kaufkasten lädt keinen Katalog');
 const gut = kasten();
 await lauf([null, bestaetigt], { kaesten: [kasten('demo', false), gut] });
-pruefe(gut.knopf.href === '/shop.html#kit-demo', 'Leerer Listeneintrag und Kasten ohne Knopf stören gültige Zuordnung nicht');
+pruefe(gut.knopf.getAttribute('href') === '/shop.html#kit-demo', 'Leerer Listeneintrag und Kasten ohne Knopf stören gültige Zuordnung nicht');
+
+// Die bisherigen 88 Bedingungen bleiben erhalten. Ab hier die getrennte
+// Kaufzielprüfung: eine unklare Antwort darf den gebauten Kaufweg nicht ersetzen.
+function stand(k) {
+  return {
+    attribut: k.knopf.getAttribute('href'), href: k.knopf.href,
+    text: k.knopf.textContent, target: k.knopf.target, rel: k.knopf.rel,
+    beschriftung: k.attrs['aria-label'],
+  };
+}
+
+function erhalten(k, vorher, fall) {
+  const nachher = stand(k);
+  for (const merkmal of Object.keys(vorher)) {
+    pruefe(nachher[merkmal] === vorher[merkmal], fall + ': gebauter Stand erhalten (' + merkmal + ')');
+  }
+}
+
+const kaufbar = { slug: 'demo', title: 'Aktuelles Kit', price: 'CHF 12.95' };
+for (const [name, buy] of [
+  ['Relativer Pfad', '/kein-checkout'],
+  ['Relativer Name', 'anderer-checkout'],
+  ['Protokollrelatives Ziel', '//example.invalid/kaufen'],
+  ['HTTP', 'http://example.invalid/kaufen'],
+  ['Mail', 'mailto:niemand@example.invalid'],
+  ['JavaScript', 'javascript:void(0)'],
+  ['Data', 'data:text/plain,kein-checkout'],
+  ['HTTPS ohne Schrägstriche', 'https:relative'],
+  ['HTTPS mit einem Schrägstrich', 'https:/relative'],
+  ['HTTPS ohne Host', 'https://'],
+  ['HTTPS mit ungültigem Host', 'https://[kein-host]/kaufen'],
+  ['HTTPS mit ungültigem Port', 'https://example.invalid:kein-port/kaufen'],
+  ['HTTPS mit zu grossem Port', 'https://example.invalid:99999/kaufen'],
+  ['Benutzername', 'https://benutzer@example.invalid/kaufen'],
+  ['Zugangsdaten', 'https://benutzer:passwort@example.invalid/kaufen'],
+  ['Codierte Zugangsdaten', 'https://benutzer%40demo:passwort@example.invalid/kaufen'],
+  ['Inneres Leerzeichen', 'https://example.invalid/kein checkout'],
+  ['Innerer Tab', 'https://example.invalid/kein\tcheckout'],
+  ['Innerer Zeilenumbruch', 'https://example.invalid/kein\ncheckout'],
+  ['Innerer Wagenrücklauf', 'https://example.invalid/kein\rcheckout'],
+  ['Inneres geschütztes Leerzeichen', 'https://example.invalid/kein\u00a0checkout'],
+  ['Innerer Unicode-Zeilentrenner', 'https://example.invalid/kein\u2028checkout'],
+  ['Inneres NUL', 'https://example.invalid/kein\u0000checkout'],
+  ['Inneres DEL', 'https://example.invalid/kein\u007fcheckout'],
+  ['Objekt als Ziel', { url: 'https://example.invalid/kaufen' }],
+  ['Liste als Ziel', ['https://example.invalid/kaufen']],
+  ['Zahl als Ziel', 12],
+]) {
+  const k = kasten(), vorher = stand(k);
+  await lauf([{ ...kaufbar, buy }], { kaesten: [k] });
+  erhalten(k, vorher, name);
+}
+
+for (const [name, buy] of [
+  ['HTTPS mit Centpreis', 'https://example.invalid/kaufen'],
+  ['HTTPS mit Randspaces', ' \t https://example.invalid/kaufen?preis=12.95 \r\n'],
+  ['HTTPS mit Query und Fragment', 'https://example.invalid/kaufen?notiz=a%20b&preis=12.95#beleg'],
+  ['HTTPS mit Unicode', 'https://bücher.example.invalid/zahlung/Grüsse?für=ä#Übersicht'],
+  ['Normalisierte HTTPS-Adresse', 'HTTPS://EXAMPLE.invalid:443/a/../kaufen?preis=12.95'],
+]) {
+  const k = kasten(), erwartet = new URL(buy.trim()).href;
+  await lauf([{ ...kaufbar, buy }], { kaesten: [k] });
+  pruefe(k.knopf.getAttribute('href') === erwartet, name + ': normalisiertes absolutes HTTPS-Attribut');
+  pruefe(k.knopf.href === erwartet, name + ': tatsächlich dasselbe Browserziel');
+  pruefe(k.knopf.textContent === 'Aktuelles Kit — CHF 12.95', name + ': Centpreis und Titel übernommen');
+  pruefe(k.knopf.target === '_blank' && k.knopf.rel === 'noopener', name + ': Checkoutattribute übernommen');
+  pruefe(k.attrs['aria-label'] === 'Aktuelles Kit kaufen', name + ': Kaufbeschriftung übernommen');
+}
+
+const unklar = kasten('unklar'), korrekt = kasten('korrekt'), rueckzug = kasten('rueckzug'), unbeteiligt = kasten('unbeteiligt');
+const unklarVorher = stand(unklar), unbeteiligtVorher = stand(unbeteiligt);
+await lauf([
+  { ...kaufbar, slug: 'unklar', buy: 'https:relative' },
+  { ...kaufbar, slug: 'korrekt', buy: 'https://example.invalid/neues-kit?preis=12.95' },
+  { ...kaufbar, slug: 'rueckzug', buy: '' },
+], { kaesten: [unklar, korrekt, rueckzug, unbeteiligt] });
+erhalten(unklar, unklarVorher, 'Gemischte Kästen: unklarer erster Eintrag');
+erhalten(unbeteiligt, unbeteiligtVorher, 'Gemischte Kästen: unbeteiligtes Produkt');
+pruefe(korrekt.knopf.href === 'https://example.invalid/neues-kit?preis=12.95', 'Gemischte Kästen: späteres gültiges Ziel verarbeitet');
+pruefe(korrekt.knopf.textContent === 'Aktuelles Kit — CHF 12.95', 'Gemischte Kästen: gültiger Titel und Centpreis');
+pruefe(korrekt.knopf.target === '_blank' && korrekt.knopf.rel === 'noopener', 'Gemischte Kästen: gültige Checkoutattribute');
+pruefe(korrekt.attrs['aria-label'] === 'Aktuelles Kit kaufen', 'Gemischte Kästen: gültige Kaufbeschriftung');
+pruefe(rueckzug.knopf.getAttribute('href') === '/shop.html#kit-rueckzug', 'Gemischte Kästen: ausdrücklicher Rückzug bleibt wirksam');
+pruefe(!('target' in rueckzug.knopf) && !('rel' in rueckzug.knopf), 'Gemischte Kästen: Rückzug entfernt Checkoutattribute');
+pruefe(rueckzug.knopf.textContent === 'Aktuelles Kit im Shop ansehen' && rueckzug.attrs['aria-label'] === 'Aktuelles Kit im Shop ansehen', 'Gemischte Kästen: Rückzug entfernt Kaufzusage');
 
 console.log(`${anzahl - fehler} ok, ${fehler} Fehler`);
 process.exitCode = fehler ? 1 : 0;
