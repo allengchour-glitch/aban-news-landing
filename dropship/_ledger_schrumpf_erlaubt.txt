@@ -1,0 +1,2 @@
+dropship/_mindest_stueckgewinn.tsv	2026-12-02	Ledger-Rotation ins gz-Archiv (GitHub-Grenze 100 MB; Zeilen liegen verlustfrei im Archiv)
+dropship/_mindest_stueckgewinn.tsv	2026-12-03	Ledger-Rotation ins gz-Archiv (GitHub-Grenze 100 MB; Zeilen liegen verlustfrei im Archiv)

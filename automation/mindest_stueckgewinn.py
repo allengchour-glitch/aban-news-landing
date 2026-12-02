@@ -52,6 +52,7 @@ GEPRUEFT_TAGE = 2
 # Varianten) füllte die Datei am Ende auf ~90 MB. Darum: alles bis auf die jüngsten ROTIER_REST Bytes wandert beim Start als .tsv.gz ins Archiv
 # (≈ 1/10 der Grösse); Lesen (erledigt, --zurueck) liest Archive UND Klartext (ledger_zeilen).
 ARCHIV = os.path.join(REPO, "dropship", "_mindest_stueckgewinn_archiv")
+ERLAUBT = os.path.join(REPO, "dropship", "_ledger_schrumpf_erlaubt.txt")   # Ledger-Schrumpf-Tor (automation/ledger_schrumpf_tor.py)
 ROTIER_AB = int(os.environ.get("ROTIER_AB", str(6 * 1024 * 1024)))     # Klartext grösser als dies → rotieren
 ROTIER_REST = int(os.environ.get("ROTIER_REST", str(1024 * 1024)))     # so viele der jüngsten Bytes bleiben im Klartext
 BW_ENDE = dt.datetime(2026, 11, 30, 23, 0, tzinfo=dt.timezone.utc)
@@ -160,6 +161,28 @@ def geprueft_merken(pid):
         f.write(f"{pid}\t{dt.date.today()}\n")
 
 
+def schrumpf_erlauben(pfad, erlaubt_datei=None, jetzt=None):
+    """Meldet dem Ledger-Schrumpf-Tor (ledger_schrumpf_tor.py, 15.10.) die GEWOLLTE Kürzung: «pfad<TAB>JJJJ-MM-TT<TAB>Grund» für heute und
+    morgen (UTC; das Tor prüft beim Commit den Tag des Commits, eine Rotation kurz vor Mitternacht würde sonst geheilt). Ohne diese Zeile
+    stellt das Tor beim nächsten Autocommit die ganze Datei wieder her (GEMESSEN 02.12. 16:43: 1,05 MB → 53,9 MB binnen 44 s).
+    Idempotent. → Zahl der neu geschriebenen Zeilen."""
+    erlaubt_datei = erlaubt_datei or ERLAUBT
+    jetzt = jetzt or dt.datetime.utcnow()
+    tage = [(jetzt + dt.timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)]
+    vorhanden = set()
+    if os.path.exists(erlaubt_datei):
+        for z in open(erlaubt_datei, encoding="utf-8", errors="replace"):
+            t = z.rstrip("\n").split("\t")
+            if len(t) >= 2:
+                vorhanden.add((t[0].strip(), t[1].strip()))
+    neu = [t for t in tage if (pfad, t) not in vorhanden]
+    if neu:
+        with open(erlaubt_datei, "a", encoding="utf-8") as f:
+            for t in neu:
+                f.write(f"{pfad}\t{t}\tLedger-Rotation ins gz-Archiv (GitHub-Grenze 100 MB; Zeilen liegen verlustfrei im Archiv)\n")
+    return len(neu)
+
+
 def ledger_zeilen(ledger=None, archiv=None):
     """Alle Ledger-Zeilen in Schreibreihenfolge: erst die gz-Archive (Namen = UTC-Zeitstempel, sortiert), dann die Klartext-Datei."""
     import glob, gzip
@@ -173,7 +196,7 @@ def ledger_zeilen(ledger=None, archiv=None):
             yield from f
 
 
-def ledger_rotieren(ledger=None, archiv=None, ab=None, rest=None, jetzt=None):
+def ledger_rotieren(ledger=None, archiv=None, ab=None, rest=None, jetzt=None, erlaubt=None):
     """Hält das Klartext-Ledger klein: ist es grösser als `ab`, kommt alles bis auf die letzten `rest` Bytes (an einer Zeilengrenze) als
     .tsv.gz ins Archiv. Reihenfolge: Archiv schreiben, zurücklesen und vergleichen, ERST DANN die Klartext-Datei kürzen (Abbruch dazwischen
     ergibt Doppelzeilen, nie Verlust; zeilen_je_produkt streicht Doppelte). Nur aufrufen, solange kein anderer Schreiber läuft (der Preislauf
@@ -191,6 +214,8 @@ def ledger_rotieren(ledger=None, archiv=None, ab=None, rest=None, jetzt=None):
     if schnitt < 0:
         return 0
     alt, neu = daten[:schnitt + 1], daten[schnitt + 1:]
+    if erlaubt:                       # VOR dem Kürzen: das Schrumpf-Tor liest die Erlaubnis aus dem Arbeitsbaum
+        schrumpf_erlauben(os.path.relpath(ledger, REPO), erlaubt, jetzt)
     os.makedirs(archiv, exist_ok=True)
     stempel = (jetzt or dt.datetime.utcnow()).strftime("%Y%m%dT%H%M%S")
     name = os.path.join(archiv, f"{stempel}.tsv.gz")
@@ -241,7 +266,7 @@ def main():
         return
     if dt.datetime.now(dt.timezone.utc) < BW_ENDE:
         print("ABBRUCH: Black Week läuft bis 30.11. 22:59 UTC — Preiserhöhung erst danach (Betreiber-Entscheid)"); sys.exit(3)
-    n_rot = ledger_rotieren()
+    n_rot = ledger_rotieren(erlaubt=ERLAUBT)
     if n_rot:
         print(f"LEDGER-ROTATION: {n_rot} Zeilen ins Archiv {os.path.relpath(ARCHIV, REPO)}", flush=True)
     erledigt = {z.split("\t")[3] for z in ledger_zeilen() if z.count("\t") >= 6}
@@ -362,6 +387,19 @@ def selbsttest():
         ledger_rotieren(led, arc, ab=100, rest=100, jetzt=dt.datetime(2026, 12, 2, 12, 0, 0))
         soll(len(os.listdir(arc)), 2, "Rotation: gleicher Zeitstempel überschreibt kein Archiv")
         soll(len(list(ledger_zeilen(led, arc))), 80, "Rotation: nach zwei Rotationen noch alle 80 Zeilen")
+        # Schrumpf-Tor: gewollte Kürzung wird für heute und morgen gemeldet, idempotent, im Format pfad<TAB>Tag<TAB>Grund
+        erl = os.path.join(tmp, "erlaubt.txt")
+        jz = dt.datetime(2026, 12, 2, 23, 59, 0)
+        soll(schrumpf_erlauben("dropship/x.tsv", erl, jz), 2, "Erlaubnis: heute + morgen geschrieben")
+        soll(schrumpf_erlauben("dropship/x.tsv", erl, jz), 0, "Erlaubnis: zweiter Aufruf schreibt nichts")
+        zt = [z.rstrip("\n").split("\t") for z in open(erl, encoding="utf-8")]
+        soll([(t[0], t[1]) for t in zt], [("dropship/x.tsv", "2026-12-02"), ("dropship/x.tsv", "2026-12-03")], "Erlaubnis: Pfad und beide Tage (Mitternachts-Sicherheit)")
+        soll(all(len(t) == 3 and t[2] for t in zt), True, "Erlaubnis: drei Spalten mit Grund")
+        led2, arc2 = os.path.join(tmp, "l2.tsv"), os.path.join(tmp, "archiv2")
+        open(led2, "w", encoding="utf-8").writelines(zl)
+        erl2 = os.path.join(tmp, "erlaubt2.txt")
+        ledger_rotieren(led2, arc2, ab=100, rest=300, jetzt=jz, erlaubt=erl2)
+        soll(os.path.exists(erl2) and os.path.getsize(erl2) > 0, True, "Rotation meldet die Kürzung VOR dem Kürzen an das Schrumpf-Tor")
         # Doppelzeilen (Abbruch zwischen Archivieren und Kürzen) zählen im Rückweg einmal
         je = zeilen_je_produkt(zl + zl[:5])
         soll(sum(len(v) for v in je.values()), 40, "Rückweg: Doppelzeilen zählen einmal")
