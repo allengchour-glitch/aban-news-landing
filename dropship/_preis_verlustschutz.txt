@@ -384721,3 +384721,12 @@
 15508451557761	draft				2026-12-02	bohemian-sofauberwurf-staubdicht-ganzjahrig-603200
 56150769402241	sperren	26.90	62.90	50.36	2026-12-02	akupressur-kissen-set-aus-bio-leinen-675264
 15508462010753	draft				2026-12-02	akupressur-kissen-set-aus-bio-leinen-675264
+67866111672711	heben	22.90	24.90	19.21	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866111738247	heben	22.90	23.90	19.12	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866111902087	heben	25.90	27.90	21.74	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866111967623	heben	25.90	27.90	21.58	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866112164231	heben	25.90	27.90	21.58	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866112262535	heben	22.90	23.90	19.12	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866112328071	heben	22.90	23.90	19.12	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866112426375	heben	25.90	27.90	21.58	2026-12-02	geknotetes-pluschkissen-ac6a7d
+67866112524679	heben	25.90	27.90	21.58	2026-12-02	geknotetes-pluschkissen-ac6a7d
