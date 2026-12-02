@@ -390570,3 +390570,16 @@
 67821917962631	heben	20.90	21.90	16.91	2026-12-02	multifunktionaler-herren-rucksack-822912
 67821917995399	heben	20.90	21.90	16.91	2026-12-02	multifunktionaler-herren-rucksack-822912
 67821918028167	heben	20.90	21.90	16.91	2026-12-02	multifunktionaler-herren-rucksack-822912
+67821889683847	heben	19.90	20.90	16.05	2026-12-02	studenten-rucksack-622464
+67821889716615	heben	19.90	20.90	16.05	2026-12-02	studenten-rucksack-622464
+67879982334343	heben	19.90	24.90	19.53	2026-12-02	ionen-haarformer-fur-mehr-volumen-848832
+67879982367111	heben	19.90	24.90	19.53	2026-12-02	ionen-haarformer-fur-mehr-volumen-848832
+67821542048135	heben	16.90	18.90	14.53	2026-12-02	flow-kissen-mit-quasten-gestreift-764480
+67821542080903	heben	16.90	18.90	14.53	2026-12-02	flow-kissen-mit-quasten-gestreift-764480
+67821542113671	heben	19.90	21.90	17.11	2026-12-02	flow-kissen-mit-quasten-gestreift-764480
+67821542146439	heben	18.90	20.90	16.05	2026-12-02	flow-kissen-mit-quasten-gestreift-764480
+67821542211975	heben	16.90	18.90	14.53	2026-12-02	flow-kissen-mit-quasten-gestreift-764480
+67821604307335	heben	17.90	18.90	14.76	2026-12-02	urne-fur-tierasche-mit-pfotenabdruck-635800
+67821604340103	heben	19.90	22.90	17.83	2026-12-02	urne-fur-tierasche-mit-pfotenabdruck-635800
+67821604372871	heben	17.90	18.90	14.76	2026-12-02	urne-fur-tierasche-mit-pfotenabdruck-635800
+67821604405639	heben	19.90	22.90	17.83	2026-12-02	urne-fur-tierasche-mit-pfotenabdruck-635800
