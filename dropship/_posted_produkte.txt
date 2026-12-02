@@ -704,3 +704,6 @@ slug:knoblauchpresse-aus-abs-und-edelstahl
 slug:cjreel-7b78a943-cc3b-4da9-b9da-a9623a3c3f9f
 pid:16752053223815
 slug:wassergetriebene-rotationsreinigungsburste-3c3f9f
+name:metallholzplattengriffmitschnellclip
+pid:16752078979463
+slug:metall-holzplatten-griff-mit-schnellclip-b72717
