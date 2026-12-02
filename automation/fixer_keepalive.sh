@@ -2806,6 +2806,38 @@ fi
       fi
     fi
   fi
+  # 02.12.2026: SHOP-SIGNALE (Erfüllung ≤ 96 h, Tracking, Zustellung, nicht erstattet, nicht storniert) + Fristzähler der offenen Bestellungen. Shopify zeigt die Zahlen
+  # nur bei «Critical»; der Shop-Autopilot (CHF 162/Monat) bringt mehr Bestellungen. Stündlich gerechnet (der Rest-Zähler läuft), gemeldet einmal je UTC-Tag oder sofort
+  # bei ⚠️ (offene Bestellung mit Rest < 24 h, «nicht storniert» < 90 %). Nur lesen, kein Push. Eichung: shop_signale.py --eichung (26.11. 23:30 = 15/26 24/26 1/26 27/33 32/33).
+  SSG=/tmp/shop_signale.log
+  if [ -f "$REPO/automation/shop_signale.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$SSG" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 3600 ]; then
+      touch "$SSG"
+      SSZ=$(cd "$REPO" && timeout 120 python3 automation/shop_signale.py 2>&1 | grep -a "SHOP-SIGNALE:" | tail -n 1)
+      printf '%s\n' "$(date -u +%FT%TZ) ${SSZ:-SHOP-SIGNALE: unklar — keine Ausgabe}" >> "$SSG"
+      if printf '%s' "${SSZ:-unklar}" | grep -q "⚠️\|unklar" || [ "$(date -u +%F)" != "$(cat /tmp/_shop_signale_tag 2>/dev/null)" ]; then
+        date -u +%F > /tmp/_shop_signale_tag
+        echo "$(date -u +%H:%M) ${SSZ:-SHOP-SIGNALE: unklar — keine Ausgabe}"
+      fi
+    fi
+  fi
+  # 02.12.2026: KASSE-KONFIG — jede unbekannte Änderung an Apps (neue App, geänderte Rechte), am veröffentlichten Checkout-Profil, an Zahlarten-/Versand-Anpassungen,
+  # Funktionen, Script-Tags, Pflicht-Login, Wallets. Anlass: 34 Apps (u. a. «SMART Checkout Rules» mit Zahlarten-/Versand-Rechten, im Gedächtnis unbekannt) und eine
+  # Konfigurationsänderung am 02.11. 23:19 UTC ohne Eintrag. Täglich, nur lesen; gemeldet nur bei ⚠️ / «unklar» / Erststand. Basis dropship/_kasse_konfig_stand.json,
+  # Quittung: python3 automation/kasse_konfig_wache.py --quittieren.
+  KKW=/tmp/kasse_konfig_wache.log
+  if [ -f "$REPO/automation/kasse_konfig_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$KKW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$KKW"
+      KKZ=$(cd "$REPO" && timeout 120 python3 automation/kasse_konfig_wache.py 2>&1 | grep -a "KASSE-KONFIG:" | tail -n 1)
+      printf '%s\n' "$(date -u +%FT%TZ) ${KKZ:-KASSE-KONFIG: unklar — keine Ausgabe}" >> "$KKW"
+      if printf '%s' "${KKZ:-unklar}" | grep -q "⚠️\|unklar\|Erststand"; then
+        echo "$(date -u +%H:%M) ${KKZ:-KASSE-KONFIG: unklar — keine Ausgabe}"
+      fi
+    fi
+  fi
   # 02.12.2026: Geschenkkarte in der Ankündigungsleiste — das einzige Produkt, das vor Weihnachten noch rechtzeitig ankommt (CJ-Direktversand 10–20 WT);
   # gemessen: auf der Startseite stand «Geschenkkarte» 0×. Täglich idempotent: fehlt der Block (ein anderes Skript überschrieb header-group.json),
   # setzt der Lauf ihn wieder. Aus-Marke dropship/_geschenkkarte_leiste_aus.txt (legt --zurueck an) schaltet das ab. Gemeldet wird das Ergebnis des
