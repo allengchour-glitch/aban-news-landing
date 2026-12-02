@@ -386919,3 +386919,22 @@
 67821892239751	heben	22.90	24.90	19.34	2026-12-02	diy-digital-painting-kit-magic-of-night-572800
 67821542572423	heben	21.90	26.90	21.00	2026-12-02	fruhpadagogisches-hunde-ziehspielzeug-79df7b
 67821542605191	heben	21.90	26.90	21.00	2026-12-02	fruhpadagogisches-hunde-ziehspielzeug-79df7b
+68122694779271	heben	21.90	25.90	20.46	2026-12-02	hall-sofakissen-bezug-527168
+68122694812039	heben	21.90	25.90	20.46	2026-12-02	hall-sofakissen-bezug-527168
+68122694844807	heben	21.90	25.90	20.46	2026-12-02	hall-sofakissen-bezug-527168
+68122694877575	heben	21.90	25.90	20.46	2026-12-02	hall-sofakissen-bezug-527168
+68122430013831	heben	22.90	23.90	18.32	2026-12-02	keramik-schalchen-mit-deckel-639300
+68122430046599	heben	22.90	23.90	18.32	2026-12-02	keramik-schalchen-mit-deckel-639300
+68122430079367	heben	22.90	23.90	18.32	2026-12-02	keramik-schalchen-mit-deckel-639300
+68122430112135	heben	22.90	23.90	18.32	2026-12-02	keramik-schalchen-mit-deckel-639300
+67821498401159	heben	24.90	26.90	21.16	2026-12-02	interaktiver-plusch-rollball-fur-haustiere-4901af
+67948211634567	sperren	20.90	43.90	34.73	2026-12-02	katzenklettergerust-862080
+67948211667335	sperren	21.90	47.90	38.45	2026-12-02	katzenklettergerust-862080
+15495784038785	draft				2026-12-02	katzenklettergerust-862080
+67948396052871	heben	21.90	22.90	17.74	2026-12-02	gesichtsroller-zur-straffung-konturierung-635100
+67948396085639	heben	21.90	22.90	17.74	2026-12-02	gesichtsroller-zur-straffung-konturierung-635100
+67948396118407	heben	21.90	22.90	17.74	2026-12-02	gesichtsroller-zur-straffung-konturierung-635100
+67948396151175	heben	21.90	22.90	17.74	2026-12-02	gesichtsroller-zur-straffung-konturierung-635100
+67821453640071	heben	21.90	23.90	18.57	2026-12-02	multifunktionaler-lockenstab-mit-keramikbeschi-f1a472
+67821453672839	heben	21.90	23.90	18.57	2026-12-02	multifunktionaler-lockenstab-mit-keramikbeschi-f1a472
+67821453705607	heben	21.90	23.90	18.57	2026-12-02	multifunktionaler-lockenstab-mit-keramikbeschi-f1a472
