@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-02T16:27Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-02T17:27Z
 
-Aktive gescannt: 9 · ohne Kategorie: 9 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
+Aktive gescannt: 3 · ohne Kategorie: 3 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 2 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -11,9 +11,5 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- spitzenkleid-mit-langen-armeln-und-ruckenaussc-729920 · Damenmode → Apparel & Accessories > Clothing
-- fotografie-kostum-fur-kinder-aus-baumwolle-f94117 · Baby & Kinder → Apparel & Accessories > Costumes & Accessories > Costumes
-- winter-overall-fur-babys-bedruckt-gesteppte-mo-723904 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- langarmliger-baby-overall-mit-kapuze-5d1312 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baumwoll-babystrampler-mit-blumenmuster-383808 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-set-mit-t-shirt-und-shorts-einfarbig-315072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
