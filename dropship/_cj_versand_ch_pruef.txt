@@ -14006,3 +14006,4 @@ katzenweste-aus-baumwolle-609800	2502080546341600000	16	6.01	ok	landeseite
 sensor-kopflampe-mit-starkem-licht-fur-nachtan-323136	1357564975392100352	7	6.12	ok	landeseite
 warmendes-hunde-kleid-aus-baumwolle-613700	2501030842481613900	16	8.89	ok	landeseite
 kuhlventilator-607600	2510060634301607800	16	6.69	ok	landeseite
+vga-zu-hdmi-weiblicher-stecker-mit-usb-audio-610200	2509130247501610400	16	7.43	ok	landeseite
