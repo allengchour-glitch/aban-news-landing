@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-02 18:49 UTC
+# Auswahl nachrüsten — scharf 2026-12-02 19:52 UTC
 
-umgebaut: 0 · MANUELL: 433 · Fehler: 0
+umgebaut: 0 · MANUELL: 425 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -31,12 +31,9 @@ umgebaut: 0 · MANUELL: 433 · Fehler: 0
 - Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Taktische Outdoor-Weste aus 800D Oxford (`taktische-outdoor-weste-aus-800d-oxford-8410bb`): hat inzwischen mehrere Varianten
 - Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Holz-Uhr mit Quarzwerk – 40,5 mm Zifferblatt (`holz-uhr-mit-quarzwerk-40-5-mm-zifferblatt-687808`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Sportuhr für Männer – 40,5 mm Quarz mit 30 m Wassertest (`sportuhr-fur-manner-40-5-mm-quarz-mit-30-m-was-8b1a81`): hat inzwischen mehrere Varianten
-- Sportuhr mit Luminanz, Kalender, 30 m Wasserfest (`sportuhr-mit-luminanz-kalender-30-m-wasserfest-127360`): hat inzwischen mehrere Varianten
 - LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Marine-Aloe-Vera Hautpflege-Set, 7-Teilig (`marine-aloe-vera-hautpflege-set-7-teilig-496512`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Portabler Handreinigungsbürste für Kleidung (`portabler-handreinigungsburste-fur-kleidung-4851e2`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -48,16 +45,12 @@ umgebaut: 0 · MANUELL: 433 · Fehler: 0
 - Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Multifunktionale elektronische Uhr mit Feuerzeug (`multifunktionale-elektronische-uhr-mit-feuerze-427136`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Anti-Diebstahl-Crossbody-Tasche für Herren (`anti-diebstahl-crossbody-tasche-fur-herren-608200`): hat inzwischen mehrere Varianten
-- Schwarz-braune Business Schultertasche aus PU-Leder (`schwarz-braune-business-schultertasche-aus-pu-985344`): hat inzwischen mehrere Varianten
 - Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Portabler Baby-Organizer mit mehreren Fächern (`portabler-baby-organizer-mit-mehreren-fachern-627000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Leder Geldbörse mit Doppel-ID-Fenster und RFID-Block (`leder-geldborse-mit-doppel-id-fenster-und-rfid-253376`): hat inzwischen mehrere Varianten
 - Sporttasche aus Nylon – Hand-/Schulter-/Cross-Body-Trage (`sporttasche-aus-nylon-hand-schulter-cross-body-a6bc0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Messenger Tasche für Damen (`messenger-tasche-fur-damen-4f0a1f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kleine quadratische Crossbody-Umhängetasche (`kleine-quadratische-crossbody-umhangetasche-c43566`): hat inzwischen mehrere Varianten
 - Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -94,7 +87,6 @@ umgebaut: 0 · MANUELL: 433 · Fehler: 0
 - LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gymtasche Mini – Urban Simplicity (`gymtasche-mini-urban-simplicity-198144`): hat inzwischen mehrere Varianten
 - Sporttasche für Fitness mit Reissverschluss (`sporttasche-fur-fitness-mit-reissverschluss-957b16`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Yoga- und Sporttasche (`yoga-und-sporttasche-cb873a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachtspullover mit Knochenstreifen für Hunde (`weihnachtspullover-mit-knochenstreifen-fur-hun-325760`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
