@@ -392539,3 +392539,10 @@
 67842771812743	heben	19.90	20.90	15.92	2026-12-02	schreibtisch-humidifier-mit-1l-kapazitat-050368
 67841911357831	heben	23.90	27.90	21.85	2026-12-02	leinen-sitzkissen-fur-alle-jahreszeiten-816640
 67841911390599	heben	21.90	23.90	18.83	2026-12-02	leinen-sitzkissen-fur-alle-jahreszeiten-816640
+67870850515335	heben	19.90	20.90	15.98	2026-12-02	verstellbarer-smartphone-halter-aus-metall-637000
+67870850548103	heben	19.90	20.90	15.98	2026-12-02	verstellbarer-smartphone-halter-aus-metall-637000
+67822163231111	heben	19.90	38.90	31.09	2026-12-02	plusch-kissen-fur-bett-und-tatami-181568
+67822163263879	heben	19.90	38.90	31.09	2026-12-02	plusch-kissen-fur-bett-und-tatami-181568
+67822163296647	heben	19.90	38.90	31.09	2026-12-02	plusch-kissen-fur-bett-und-tatami-181568
+67789747749255	heben	19.90	20.90	16.04	2026-12-02	rc-stunt-auto-beidseitig-fahrbar-796faa
+67789747782023	heben	19.90	20.90	16.04	2026-12-02	rc-stunt-auto-beidseitig-fahrbar-796faa

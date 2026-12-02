@@ -96,6 +96,10 @@ def urteil(s):
     if s["typ"] not in ("products", "collections"):
         return "nicht_geprueft", None
     if s["typ"] == "products" and s.get("aktiv") and s.get("im_shop"):
+        # 02.12.2026: «ACTIVE» heisst nicht «kaufbar». Der Bügeltransfer (5 ChatGPT-Besucher) stand ACTIVE mit der einzigen
+        # Variante auf DENY/Bestand −1 — jede Besucherin sah «ausverkauft», kein Wächter bemerkte es (er las nur den Status).
+        if s.get("kaufbar") is False:
+            return "unkaufbar", "UNKAUFBAR"
         return "ok", None
     if s["typ"] == "collections" and s.get("aktiv"):
         anzahl = s.get("anzahl")
@@ -153,8 +157,12 @@ def shop_zustand(pfad, pub):
     h = nest[1] if nest else pfad.split("/")[-1]
     s = {"typ": t}
     if t == "products":
-        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){id status publishedOnPublication(publicationId:$p)}}', {"h": h, "p": pub})["productByHandle"]
+        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){id status publishedOnPublication(publicationId:$p) variants(first:100){pageInfo{hasNextPage} nodes{availableForSale}}}}', {"h": h, "p": pub})["productByHandle"]
         s["aktiv"] = bool(p and p["status"] == "ACTIVE"); s["im_shop"] = bool(p and p["publishedOnPublication"])
+        vs = (p or {}).get("variants") or {}
+        # kaufbar nur beurteilen, wenn ALLE Varianten gelesen sind (≤ 100); sonst unbekannt (None) statt Fehlalarm
+        if vs.get("nodes") and not (vs.get("pageInfo") or {}).get("hasNextPage"):
+            s["kaufbar"] = any(v["availableForSale"] for v in vs["nodes"])
         if nest and s["aktiv"] and s["im_shop"]:    # verschachtelter Pfad lebt nur, solange das Produkt in der Kollektion liegt
             k = gql('query($h:String!,$id:ID!){collectionByHandle(handle:$h){hasProduct(id:$id)}}', {"h": nest[0], "id": p["id"]})["collectionByHandle"]
             if not (k and k["hasProduct"]):
@@ -228,6 +236,14 @@ def selbsttest():
     pr("Gegenprobe: /fragen bleibt (kein Locale-Präfix)", normalisiere("/fragen") == ("/fragen", ""))
     pr("aktives Produkt im Shop = ok", urteil({"typ": "products", "aktiv": True, "im_shop": True}) == ("ok", None))
     pr("aktives Produkt NICHT im Onlineshop, ohne Weiterleitung = TOT", urteil({"typ": "products", "aktiv": True, "im_shop": False}) == ("tot", "TOT"))
+    pr("Bügeltransfer-Fall: ACTIVE, im Shop, aber keine Variante kaufbar = UNKAUFBAR",
+       urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": False}) == ("unkaufbar", "UNKAUFBAR"))
+    pr("Gegenprobe: ACTIVE, im Shop, mindestens eine Variante kaufbar = ok",
+       urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": True}) == ("ok", None))
+    pr("Gegenprobe: Kaufbarkeit unbekannt (über 100 Varianten) = ok, kein Fehlalarm",
+       urteil({"typ": "products", "aktiv": True, "im_shop": True}) == ("ok", None))
+    pr("Gegenprobe: Draft bleibt TOT, auch wenn kaufbar False dabei steht",
+       urteil({"typ": "products", "aktiv": False, "kaufbar": False}) == ("tot", "TOT"))
     pr("Draft ohne Weiterleitung = TOT", urteil({"typ": "products", "aktiv": False}) == ("tot", "TOT"))
     pr("#1029-Fall: Draft → Kollektion 1'649 = BREIT", urteil({"typ": "products", "aktiv": False, "weiter_ziel": "/collections/kissen-wohntextilien", "ziel_live": True, "ziel_anzahl": 1649}) == ("weiter", "BREIT"))
     pr("Gegenprobe: Draft → Kollektion 36 = ok-Weiterleitung", urteil({"typ": "products", "aktiv": False, "weiter_ziel": "/collections/kuschel-heizdecken", "ziel_live": True, "ziel_anzahl": 36}) == ("weiter", None))
