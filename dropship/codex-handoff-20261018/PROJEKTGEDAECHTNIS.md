@@ -1,3 +1,9 @@
+# R384 · Modellbau und Fototasse auf Französisch · 02.12.2026
+
+Französische Modellbau-Seite und sieben Felder der gestaltbaren Fototasse live korrigiert. Alle drei für 10.05 Uhr terminierten Beiträge als ausgeliefert bestätigt. [Nachmittagsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/608e9250f24b4c3451e3ce79f6a1d9f3c816e8bb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#nachmittagslauf-um-14-uhr)
+
+[LUXESTYLE_R384_20261202_NACHMITTAG]
+
 # R383 · Kaufziel November erreicht · 02.12.2026
 
 November-Kaufziel mit #1050 bestätigt und seine Einzelabfragen beendet. Gemüsebrett im Bio-Regal sowie die deutschen und französischen Kaufhinweise beim gesperrten Magneten live korrigiert. Zwei veraltete Merchant-Angebote sind abgeschlossen. [Tagesbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md)

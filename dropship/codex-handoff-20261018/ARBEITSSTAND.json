@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 383,
-  "updatedAt": "2026-12-02T08:30:30Z",
+  "revision": 384,
+  "updatedAt": "2026-12-02T13:13:45Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -51698,6 +51698,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
       ]
+    },
+    {
+      "revision": 384,
+      "at": "2026-12-02T13:13:45Z",
+      "summary": "Französische Modellbau-Seite und sieben Felder der gestaltbaren Fototasse live korrigiert. Alle drei für 10.05 Uhr terminierten Beiträge als ausgeliefert bestätigt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/608e9250f24b4c3451e3ce79f6a1d9f3c816e8bb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#nachmittagslauf-um-14-uhr"
+      ]
     }
   ],
   "salesGoal": {
@@ -86752,5 +86760,103 @@
       "status": "property_selection_or_plan_blocked"
     },
     "klaviyo": "UNAUTHORIZED"
+  },
+  "addendum384": {
+    "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/608e9250f24b4c3451e3ce79f6a1d9f3c816e8bb/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#nachmittagslauf-um-14-uhr",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "collection": {
+      "id": "755392676231",
+      "frFields": [
+        "title",
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "shopifyReadback": true,
+      "publicReadback": true,
+      "url": "https://luxestyle.ch/fr/collections/modellbau",
+      "variantSamples": [
+        [
+          "67790432534919",
+          "24.90"
+        ],
+        [
+          "56225344225665",
+          "33.90"
+        ]
+      ]
+    },
+    "mug": {
+      "id": "15427282633089",
+      "frFields": 7,
+      "variants": [
+        [
+          "55792263233921",
+          "22.90"
+        ],
+        [
+          "55792263266689",
+          "25.90"
+        ]
+      ],
+      "largePrint": {
+        "dimensions": [
+          2700,
+          1140
+        ],
+        "bytes": 68173,
+        "sha256": "46504187f7c29911df4ada577e44288cb02df49b111034f629628a49b2bdb959"
+      },
+      "editorControls": "teilweise deutsch"
+    },
+    "social": {
+      "period": "2026-12-02/2026-12-09",
+      "newConfirmedExistingDeliveries": [
+        {
+          "network": "instagram",
+          "id": "450495092",
+          "uuid": "2589950215981386860",
+          "status": "PUBLISHED",
+          "platformId": "DgcM0PEBgTx"
+        },
+        {
+          "network": "facebook",
+          "id": "450495097",
+          "uuid": "2069748511920112759",
+          "status": "PUBLISHED",
+          "platformId": "2285891921987515"
+        },
+        {
+          "network": "youtube",
+          "id": "450510118",
+          "uuid": "1744080287059300256",
+          "status": "PUBLISHED",
+          "platformId": "F5lOGhsaeK4"
+        }
+      ],
+      "futureActiveCountAtRead": 0,
+      "ownMetricoolWrites": 0,
+      "knownGaps": {
+        "today": [
+          "pinterest",
+          "threads"
+        ],
+        "allSix": "2026-12-03/2026-12-09"
+      }
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "driveNewOriginals": false,
+      "shopifyMediaVersionsUnchanged": true,
+      "newRights": false
+    },
+    "mail": {
+      "newBfsReplySinceMorning": false,
+      "newCjReplySinceMorning": false
+    },
+    "dailyMetricsAndFlows": "R383 wiederverwendet",
+    "next": "Originaltakes und Rechte beim nächsten regulären Lauf auf neue Versionen prüfen. Bei unverändertem Material am nächsten belegten DE-/FR-Kaufweg arbeiten.",
+    "timezone": "Europe/Zurich"
   }
 }
