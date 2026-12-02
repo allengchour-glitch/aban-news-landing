@@ -20,6 +20,11 @@ Schlüssel: dropship/_indexnow_key.txt (öffentlich per Protokoll, kein Geheimni
   Stand dropship/_indexnow_stand.json (Ampel «INDEXNOW»). Takt 6 h im Aufseher (fixer_keepalive.sh).
   HTTP 200/202 = angenommen (202 = Schlüssel wird noch geprüft); 403 = Schlüssel ungültig → Abbruch, laut.
   python3 automation/indexnow_melden.py [--trocken] [--probe]   (--probe meldet nur die Startseite)
+  python3 automation/indexnow_melden.py --urls URL_ODER_PFAD [...] [--trocken]
+      meldet GENAU diese Adressen sofort (02.12.2026) — für Seiten, die eine Sitzung gerade geändert hat (Titel, Text, Entwurf→404). Der Lauf
+      oben meldet Geändertes erst nach WIEDER_TAGE (Kollektionen/Artikel 30 T, Produkte 90 T); `updatedAt` taugt nicht als Auslöser, weil
+      der Preislauf und der Bestandsabgleich täglich zehntausende Produkte anfassen. Pfade («/products/x», «products/x», «/collections/y»)
+      werden zu https://luxestyle.ch/… ergänzt; Ledger-Eintrag wie im Normallauf (der nächste Lauf wiederholt sie nicht).
 """
 import datetime as dt, json, os, sys, time, urllib.error, urllib.request
 
@@ -128,6 +133,32 @@ def main():
         s, t = melden([f"https://{HOST}/"])
         protokoll(1, s, t)
         print(f"FERTIG: Probe HTTP {s} {t[:80]}")
+        sys.exit(0 if s in (200, 202) else 1)
+    if "--urls" in sys.argv:
+        i = sys.argv.index("--urls")
+        roh = [x for x in sys.argv[i + 1:] if not x.startswith("--")]
+        urls = []
+        for x in roh:
+            x = x.strip()
+            if not x:
+                continue
+            if not x.startswith("http"):
+                x = f"https://{HOST}/" + x.lstrip("/")
+            if not x.startswith(f"https://{HOST}/"):
+                raise SystemExit(f"Error: {x} gehört nicht zu {HOST}")
+            if x not in urls:
+                urls.append(x)
+        if not urls:
+            raise SystemExit("Error: --urls ohne Adresse")
+        if "--trocken" in sys.argv:
+            print("FERTIG: trocken —", ", ".join(urls)); return
+        s, t = melden(urls)
+        protokoll(len(urls), s, t + " (--urls)")
+        if s in (200, 202):
+            with open(LEDGER, "a", encoding="utf-8") as f:
+                for u in urls:
+                    f.write(f"{u}\t{dt.date.today()}\n")
+        print(f"FERTIG: {len(urls)} Adressen gezielt gemeldet (HTTP {s} {t[:60]})")
         sys.exit(0 if s in (200, 202) else 1)
     led = ledger()
     heute = dt.date.today()
