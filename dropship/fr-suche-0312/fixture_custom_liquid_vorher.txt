@@ -1,0 +1,38 @@
+<style>@media(min-width:750px){#luxsb-wrap{display:none!important}}html:has(dialog[open]) #luxsb-wrap,html:has(.menu-drawer[open]) #luxsb-wrap,body.overflow-hidden #luxsb-wrap{display:none!important}</style>
+<div id="luxsb-wrap" style="position:sticky;top:var(--header-height,56px);z-index:4;background:#faf7f1;border-bottom:1px solid #ece4d6;padding:.5rem 1rem;">
+  <div style="position:relative;max-width:760px;margin:0 auto;">
+    <form action="{{ routes.search_url }}" method="get" role="search" autocomplete="off" style="display:flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid #d8cdb8;border-radius:999px;padding:.5rem .9rem;box-shadow:0 1px 3px rgba(0,0,0,.04);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6d3b" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="luxq" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Wonach suchst du?" aria-label="Suche" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:.95rem;color:#3a3a3a;">
+      <button type="submit" aria-label="Suchen" style="flex-shrink:0;background:#8a6d3b;color:#fff;border:0;border-radius:999px;padding:.45rem 1.1rem;font-size:.88rem;font-weight:600;cursor:pointer;">Suchen</button>
+    </form>
+    <div id="luxsug" style="display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid #e6ddcc;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:50;max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var inp=document.getElementById('luxq'),box=document.getElementById('luxsug'),tmr,last='';
+  if(!inp||!box)return;
+  function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(d){
+    var r=(d.resources&&d.resources.results)||{},h='';
+    var qs=(r.queries||[]).slice(0,4),ps=(r.products||[]).slice(0,6),cs=(r.collections||[]).slice(0,3);
+    qs.forEach(function(x){h+='<a href="/search?q='+encodeURIComponent(x.text)+'" style="display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;text-decoration:none;color:#444;font-size:.9rem;border-bottom:1px solid #f3eee2;"><span style="color:#8a6d3b;">&#128269;</span>'+esc(x.text)+'</a>';});
+    if(cs.length){h+='<div style="padding:.4rem .9rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#aa9;">Kategorien</div>';cs.forEach(function(c){h+='<a href="'+c.url+'" style="display:block;padding:.45rem .9rem;text-decoration:none;color:#5a4a2f;font-size:.9rem;">&#128193; '+esc(c.title)+'</a>';});}
+    if(ps.length){h+='<div style="padding:.4rem .9rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#aa9;border-top:1px solid #f3eee2;">Produkte</div>';ps.forEach(function(p){var img=p.image?'<img src="'+p.image+'" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:8px;flex-shrink:0;">':'';h+='<a href="'+p.url+'" style="display:flex;align-items:center;gap:.7rem;padding:.5rem .9rem;text-decoration:none;color:#333;border-top:1px solid #f8f4ea;">'+img+'<span style="flex:1;font-size:.88rem;line-height:1.25;">'+esc(p.title)+'</span>'+(p.price?'<span style="font-size:.82rem;color:#8a6d3b;font-weight:600;white-space:nowrap;">'+esc(p.price)+'</span>':'')+'</a>';});}
+    h+='<a href="/search?q='+encodeURIComponent(inp.value.trim())+'" style="display:block;text-align:center;padding:.7rem;font-size:.85rem;font-weight:600;color:#8a6d3b;text-decoration:none;border-top:1px solid #f3eee2;">Alle Ergebnisse anzeigen &rarr;</a>';
+    box.innerHTML=h;box.style.display='block';
+  }
+  inp.addEventListener('input',function(){
+    clearTimeout(tmr);var q=inp.value.trim();
+    if(q.length<2){box.style.display='none';return;}
+    tmr=setTimeout(function(){
+      if(q===last)return;last=q;
+      fetch('/search/suggest.json?q='+encodeURIComponent(q)+'&resources[type]=product,collection,query&resources[limit]=6&resources[options][fields]=title,product_type,variants.title')
+        .then(function(r){return r.json();}).then(render).catch(function(){box.style.display='none';});
+    },170);
+  });
+  inp.addEventListener('focus',function(){if(inp.value.trim().length>=2&&box.innerHTML){box.style.display='block';}});
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp){box.style.display='none';}});
+})();
+</script>
