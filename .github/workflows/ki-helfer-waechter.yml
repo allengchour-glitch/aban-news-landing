@@ -1,0 +1,56 @@
+name: KI-Helfer Wächter
+
+# Alle 3 Stunden: Angebotsseite, Cache-Version, Bezahllinks, Demo- und Zugangsfunktion live prüfen.
+# Nur lesend. Telegram nur bei Fehler (erster Fehler, dann jeder 8. Lauf) und bei Erholung.
+# Einmal am Tag (06:47 UTC) zusätzlich eine echte Demo-Anfrage (ein KI-Aufruf).
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      echt:
+        description: 'Auch echte Demo-Anfrage'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ki-helfer-waechter
+  cancel-in-progress: false
+
+jobs:
+  waechter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/ki_helfer_waechter.py
+            automation/ki_helfer_waechter_test.py
+          sparse-checkout-cone-mode: false
+      - name: Tests
+        run: python3 automation/ki_helfer_waechter_test.py
+      - name: Zustand laden
+        uses: actions/cache/restore@v4
+        with:
+          path: .waechter-zustand
+          key: ki-helfer-waechter-${{ github.run_id }}
+          restore-keys: ki-helfer-waechter-
+      - name: Prüfen
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ECHT: ${{ inputs.echt && '1' || '0' }}
+        run: |
+          if [ "$(date -u +%H)" = "06" ]; then export ECHT=1; fi
+          python3 automation/ki_helfer_waechter.py
+      - name: Zustand speichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .waechter-zustand
+          key: ki-helfer-waechter-${{ github.run_id }}
