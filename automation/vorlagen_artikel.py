@@ -122,7 +122,6 @@ def seite(t, d, heute):
     <nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-weg" href="/vorlagen.html">Alle Vorlagen</a><a class="kh-btn klein" href="/ki-helfer.html?utm_source=vorlage&amp;utm_campaign={e(t['slug'])}">Gratis testen</a></nav>
   </div></header>
   <main class="kh-wrap kh-prose kh-seite">
-    <span class="kh-vorzeile">Vorlage · {e(t['branche'])}</span>
     <h1 class="kh-titel">{e(t['titel'])}</h1>
     <p class="kh-lead">{e(d['einleitung'])}</p>
     <h2>Das gehört hinein</h2>
@@ -166,7 +165,6 @@ def uebersicht(themen, vorhanden):
 <body class="kh" data-seite="vorlagen">
   <header class="kh-top"><div class="kh-wrap"><a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a><nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-btn klein" href="/ki-helfer.html?utm_source=vorlagen">Gratis testen</a></nav></div></header>
   <main class="kh-wrap kh-prose kh-seite">
-    <span class="kh-vorzeile">Vorlagen</span>
     <h1 class="kh-titel">Mustertexte für Kleinfirmen</h1>
     <p class="kh-lead">Offerten, Nachfass-Mails, Antworten auf Bewertungen und Preis-Einwände: kostenlos zum Kopieren und Anpassen.</p>
     <ul>{eintraege}</ul>
