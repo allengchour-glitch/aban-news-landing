@@ -10,3 +10,14 @@ git apply /pfad/zum/profit-zahlen.patch
 ```
 
 Die mitgelieferten Tests prüfen gespeicherte Abschlüsse, Rundung, veraltete Kurse, Dienstausfall und die Darstellung bei 320 Pixeln Breite. Der Patch verändert die Anzeige und ergänzt ein Statusfeld der lokalen API. Er führt keine Handelsaufträge aus.
+
+## Wochenvergleich
+
+`wochenvergleich.patch` ergänzt die Zeitraum-Statistik um zwei Blöcke mit je sieben vollen Zürcher Kalendertagen. Er zeigt das Netto nach Kosten, die Zahl der Abschlüsse und die Differenz zur Vorperiode. Der laufende Berichtstag fließt erst in spätere Vergleiche ein. Fehlen Daten für beide Wochen, erscheint ein Hinweis.
+
+Der Wochenvergleich setzt den ersten Patch voraus. Getestete Basis dafür ist `77ce82c60204c942549ccdb12ba38b3545fb91dc` oder der Stand nach Anwendung von `profit-zahlen.patch` oben.
+
+```bash
+git apply --check /pfad/zum/wochenvergleich.patch
+git apply /pfad/zum/wochenvergleich.patch
+```

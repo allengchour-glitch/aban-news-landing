@@ -1,0 +1,242 @@
+diff --git a/tools/trading/krypto_bot/daytrading.html b/tools/trading/krypto_bot/daytrading.html
+index caf2cee4555770131da346182e99130de9a85533..8457e5c2e0d8a36e70c31de47916a05848843b11 100644
+--- a/tools/trading/krypto_bot/daytrading.html
++++ b/tools/trading/krypto_bot/daytrading.html
+@@ -242,6 +242,15 @@
+   <section id="money-history" class="money-history" aria-labelledby="money-history-title">
+     <div class="money-history-heading"><h4 id="money-history-title">Statistik im gewählten Zeitraum</h4><button id="money-report-load" type="button">Bericht laden</button></div>
+     <p id="money-history-status" class="money-history-status" role="status">Der Verlauf erscheint nach Prüfung des vollständigen Abschlussjournals.</p>
++    <section id="money-weeks" class="money-weeks" aria-labelledby="money-weeks-title" hidden>
++      <h5 id="money-weeks-title">Zwei Wochen im Vergleich</h5>
++      <p id="money-weeks-note" class="money-history-note">Abgeschlossenes Netto in Papier-USDT · je 7 volle Zürcher Kalendertage</p>
++      <div id="money-weeks-values" class="money-history-values money-weeks-values" hidden>
++        <div><span>Letzte 7 volle Tage</span><strong id="money-weeks-recent">—</strong><small id="money-weeks-recent-detail"></small></div>
++        <div><span>Vorherige 7 volle Tage</span><strong id="money-weeks-previous">—</strong><small id="money-weeks-previous-detail"></small></div>
++        <div><span>Differenz zur Vorperiode</span><strong id="money-weeks-change">—</strong></div>
++      </div>
++    </section>
+     <div class="money-history-controls"><label>Zeitraum<select id="money-history-range"><option value="7">7 Tage</option><option value="30" selected>30 Tage</option><option value="90">90 Tage</option><option value="366">Bis zu 366 Tage</option></select></label><label>Ergebnisliste<select id="money-history-group"><option value="day">Tage</option><option value="month">Monate</option></select></label></div>
+     <div id="money-history-values" class="money-history-values" hidden>
+       <div><span>Netto im Zeitraum</span><strong id="money-history-net">—</strong></div>
+diff --git a/tools/trading/krypto_bot/daytrading_money.css b/tools/trading/krypto_bot/daytrading_money.css
+index 56a4d902ddcf8e59472444d7fc49a701a42204f9..c78acdb36f97e47c8889c8281e3dae91503a0f0f 100644
+--- a/tools/trading/krypto_bot/daytrading_money.css
++++ b/tools/trading/krypto_bot/daytrading_money.css
+@@ -19,3 +19,8 @@
+ .money-history-outcomes {color:#beced8;font-size:12px;line-height:1.6;margin:8px 0}
+ .money-history-values>div:first-child {border-color:#7fae9e47;background:#17332d7a}
+ @media (min-width:601px) and (max-width:1100px) {.money-history-values{grid-template-columns:repeat(3,minmax(0,1fr))}}
++
++.money-weeks{margin:16px 0 18px}.money-weeks h5{margin:0;font-size:14px}.money-weeks .money-history-note{margin:5px 0 10px}
++.money-weeks-values{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.money-weeks-values[hidden]{display:none}
++.money-weeks-values small{display:block;margin-top:5px;font-size:10px;line-height:1.5;color:var(--mut);overflow-wrap:anywhere}
++@media(max-width:600px){.money-weeks-values{grid-template-columns:repeat(2,minmax(0,1fr))}.money-weeks-values>div:first-child{grid-column:auto}.money-weeks-values>div:last-child{grid-column:1/-1}}
+diff --git a/tools/trading/krypto_bot/daytrading_trade_overview.js b/tools/trading/krypto_bot/daytrading_trade_overview.js
+index 63abe15f9e0ba53b6c2d127ce49daa971bec8f4c..72c0cea15682c25dab1cd127d0510861549ee49e 100644
+--- a/tools/trading/krypto_bot/daytrading_trade_overview.js
++++ b/tools/trading/krypto_bot/daytrading_trade_overview.js
+@@ -125,6 +125,20 @@ function verifiedPeriodOutcomes(history,summary,offset,periodCount){
+     winRate:periodCount?periodWins/periodCount:null};
+ }
+ 
++function closedPeriodTotals(days){
++  return days.reduce((total,day)=>({count:total.count+day.count,net:total.net+day.net,fees:total.fees+day.fees}),{count:0,net:0,fees:0});
++}
++
++function closedWeekComparison(days){
++  // Der letzte Tag endet mit dem Bericht und gehört zu keiner der beiden Wochen.
++  if(days.length<15)return null;
++  const week=rows=>({startDate:rows[0].date,endDate:rows.at(-1).date,...closedPeriodTotals(rows)});
++  const recent=week(days.slice(-8,-1)),previous=week(days.slice(-15,-8));
++  const netChange=recent.net-previous.net;
++  if(![recent.net,previous.net,netChange].every(finite))return null;
++  return {recent,previous,netChange};
++}
++
+ // Nur abgeschlossene Ergebnisse aus demselben geprüften Bericht; keine Kontowertkurve.
+ export function moneyHistory(report,data,now=Date.now(),range=30){
+   if(![7,30,90,366].includes(range))return null;
+@@ -155,10 +169,11 @@ export function moneyHistory(report,data,now=Date.now(),range=30){
+   const openingNet=offset?h.days[offset-1].cumulativeNet:h.openingNet;
+   const openingCount=h.openingCount+h.days.slice(0,offset).reduce((sum,day)=>sum+day.count,0);
+   const openingFees=h.openingFees+h.days.slice(0,offset).reduce((sum,day)=>sum+day.fees,0);
+-  const period=days.reduce((s,day)=>({count:s.count+day.count,net:s.net+day.net,fees:s.fees+day.fees}),{count:0,net:0,fees:0});
++  const period=closedPeriodTotals(days);
+   if(![openingNet,openingFees,period.net,period.fees].every(finite))return null;
+   const outcomes=verifiedPeriodOutcomes(h,stats,offset,period.count);
+   return {days,months:historyMonths(days,h.endDate),startDate:days[0].date,endDate:h.endDate,openingNet,openingCount,openingFees,
+     ...period,...outcomes,meanNet:period.count?period.net/period.count:null,
+-    totalClosedNet:cumulative,createdAt:report.createdAt,throughJournalId:report.throughJournalId,range};
++    totalClosedNet:cumulative,createdAt:report.createdAt,throughJournalId:report.throughJournalId,range,
++    weekComparison:closedWeekComparison(h.days)};
+ }
+diff --git a/tools/trading/krypto_bot/daytrading_trades_ui.js b/tools/trading/krypto_bot/daytrading_trades_ui.js
+index 7eae525a533e582f1ac2aaab6c4e8e0ea1d518e5..06d9d16eee73fa09319cd33515b6af3df1449dd1 100644
+--- a/tools/trading/krypto_bot/daytrading_trades_ui.js
++++ b/tools/trading/krypto_bot/daytrading_trades_ui.js
+@@ -55,6 +55,22 @@ for(const id of ['desk-statistics','trade-profit-history'])el(id)?.addEventListe
+ });
+ const dayLabel=value=>new Date(value+'T00:00:00Z').toLocaleDateString('de-DE',{timeZone:'UTC'});
+ const signed=value=>(value>0?'+':'')+number(value);
++function updateWeekComparison(result){
++  const panel=el('money-weeks');
++  if(!panel)return;
++  panel.hidden=!result;
++  const weeks=result?.weekComparison;
++  el('money-weeks-values').hidden=!weeks;
++  el('money-weeks-note').textContent=weeks?'Abgeschlossenes Netto in Papier-USDT · je 7 volle Zürcher Kalendertage':
++    'Für den Vergleich fehlen 14 volle Tage im geprüften Verlauf.';
++  for(const key of ['recent','previous']){
++    const week=weeks?.[key];
++    setMoney('money-weeks-'+key,week?.net,{sign:true});
++    el('money-weeks-'+key+'-detail').textContent=week?
++      dayLabel(week.startDate)+' – '+dayLabel(week.endDate)+' · '+week.count+(week.count===1?' Abschluss':' Abschlüsse'):'';
++  }
++  setMoney('money-weeks-change',weeks?.netChange,{sign:true});
++}
+ function updateHistory(data,now){
+   if(!el('money-history'))return;
+   const result=moneyReportState==='ready'?moneyHistory(moneyReport,data,now,Number(el('money-history-range').value)):null;
+@@ -64,6 +80,7 @@ function updateHistory(data,now){
+     moneyReport?'Ergebnisverlauf nicht zum aktuellen Dienststand bestätigt. Abschlussbericht erneut prüfen.':
+     moneyReportState==='error'?'Abschlussbericht nicht verfügbar. Erneut prüfen.':'Der Verlauf erscheint nach Prüfung des vollständigen Abschlussjournals.';
+   if(!result){
++    updateWeekComparison(null);
+     if(historyKey!==null||el('money-history-chart').querySelector('svg')){const p=document.createElement('p');p.textContent='Keine bestätigte Ergebnisreihe.';el('money-history-chart').replaceChildren(p);}
+     historyKey=null;historySelect=null;historyCurrent=null;
+     el('money-history-values').hidden=true;el('money-history-table').hidden=true;el('money-history-rows').replaceChildren();
+@@ -75,6 +92,7 @@ function updateHistory(data,now){
+   }
+   const group=el('money-history-group').value==='month'?'month':'day',key=JSON.stringify([result,group]);
+   if(key===historyKey)return;
++  updateWeekComparison(result);
+   const previousDay=el('money-history-selected').dataset.date;
+   historyKey=key;el('money-history-values').hidden=false;el('money-history-table').hidden=false;
+   setMoney('money-history-net',result.net,{sign:true});el('money-history-count').textContent=String(result.count);setMoney('money-history-fees',result.fees);
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index 485a0f48be3c559be879e3a3f9bc22d0dd0a4d4a..d5cf084b898d3b2d35ea5d28ece9a9b54b48ccec 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -15,6 +15,7 @@ from http.server import ThreadingHTTPServer
+ from email.message import Message
+ import daytrading_autobot as A
+ import daytrading_start as S
++from daytrading_catalog import FUTURES, STOCKS, SUPPORTED_SYMBOLS
+ 
+ T = 1800000000000
+ 
+@@ -1024,7 +1025,11 @@ class HttpTests(ServiceFixture):
+     def test_market_catalog_is_local_and_never_enables_real_orders(self):
+         code,data=self.request('GET','/api/markets/catalog')
+         self.assertEqual(code,200);catalog=json.loads(data)
+-        self.assertEqual(len(catalog['items']),31)
++        self.assertCountEqual(
++            [item['symbol'] for item in catalog['items']],
++            [*SUPPORTED_SYMBOLS, *(row[0] for row in STOCKS), *(row[0] for row in FUTURES)],
++        )
++        self.assertIs(catalog['paperOnly'], True)
+         self.assertTrue(all(not i['ordersEnabled'] for i in catalog['items']))
+         self.assertEqual(self.request('GET','/api/markets/catalog',extra={'Origin':'https://other.invalid'})[0],403)
+ 
+diff --git a/tools/trading/krypto_bot/test_daytrading_closed_history.js b/tools/trading/krypto_bot/test_daytrading_closed_history.js
+index 1bc812aaf2e42735925dacd3eb4cb3d5abf4e644..037da29eea0f77b409a866cfb3e3badc86e9d072 100644
+--- a/tools/trading/krypto_bot/test_daytrading_closed_history.js
++++ b/tools/trading/krypto_bot/test_daytrading_closed_history.js
+@@ -3,15 +3,15 @@ import {test} from 'node:test';
+ import assert from 'node:assert/strict';
+ import {moneyHistory} from './daytrading_trade_overview.js';
+ const NOW=Date.parse('2026-03-31T10:00:00Z'),DAY=86400000;
+-function fixture(count=4,opening={net:0,count:0,fees:0}){
++function fixture(count=4,opening={net:0,count:0,fees:0},netValues){
+   const end=Date.parse('2026-03-31T00:00:00Z'),days=[];let cumulative=opening.net;
+   for(let i=0;i<count;i++){
+-    const net=count===4?[2,-1,0,3][i]:1,n=net===0?0:1; cumulative+=net;
++    const net=netValues?.[i]??(count===4?[2,-1,0,3][i]:1),n=net===0?0:1; cumulative+=net;
+     days.push({date:new Date(end-(count-1-i)*DAY).toISOString().slice(0,10),count:n,net,fees:n*.2,cumulativeNet:cumulative});
+   }
+   const months=[];
+   for(const day of days){let month=months.at(-1);if(month?.month!==day.date.slice(0,7)){month={month:day.date.slice(0,7),count:0,net:0,fees:0,cumulativeNet:0,partial:day.date.slice(-2)!=='01'||day.date.slice(0,7)==='2026-03'};months.push(month);}month.count+=day.count;month.net+=day.net;month.fees+=day.fees;month.cumulativeNet=day.cumulativeNet;}
+-  const totalCount=opening.count+days.reduce((s,d)=>s+d.count,0),fees=opening.fees+days.reduce((s,d)=>s+d.fees,0),losses=count===4?1:0;
++  const totalCount=opening.count+days.reduce((s,d)=>s+d.count,0),fees=opening.fees+days.reduce((s,d)=>s+d.fees,0),losses=days.filter(day=>day.net<0).length;
+   const books=['BTCUSDT','ETHUSDT'].flatMap(symbol=>['cross','breakout','pullback','reversion'].map(strategy=>({symbol,strategy,trades:0,closedNet:0,openNet:0,position:null})));
+   books[0].trades=totalCount;books[0].closedNet=cumulative;
+   const data={available:true,paperOnly:true,profile:'standard',books,closedTrades:totalCount,lastTick:NOW,health:{state:'recent',lastCheck:NOW},fees,journalLastId:800,
+@@ -37,6 +37,16 @@ test('Bestätigtes Netto und Gebühren getrennt, Zürich-Kalendertage über die
+   assert.deepEqual([view.wins,view.losses,view.flat,view.winRate,view.meanNet],[null,null,null,null,4/3]);
+   assert.equal(view.months[0].net,4);assert.equal(view.months[0].partial,true);assert.deepEqual({data,report},before);
+ });
++test('Wochenvergleich nutzt zwei vollständige Zürcher Wochen unabhängig vom Filter und schließt heute aus',()=>{
++  const {data,report}=fixture(15,undefined,[4,0,-3,0,0,0,0,-5,0,0,1,0,0,1,100]);
++  const comparison=moneyHistory(report,data,NOW,7).weekComparison;
++  assert.deepEqual(comparison.previous,{startDate:'2026-03-17',endDate:'2026-03-23',count:2,net:1,fees:.4});
++  assert.deepEqual(comparison.recent,{startDate:'2026-03-24',endDate:'2026-03-30',count:3,net:-3,fees:.2+.2+.2});
++  assert.equal(comparison.netChange,-4);
++  assert.deepEqual(moneyHistory(report,data,NOW,366).weekComparison,comparison);
++  const short=fixture(14);
++  assert.equal(moneyHistory(short.report,short.data,NOW).weekComparison,null);
++});
+ test('Trefferquote zählt neutrale Abschlüsse im Nenner',()=>{
+   const {data,report}=fixture();
+   report.history.days.at(-1).count++;
+diff --git a/tools/trading/krypto_bot/test_daytrading_closed_history_browser.js b/tools/trading/krypto_bot/test_daytrading_closed_history_browser.js
+index 96064c05267315a9448e68363c2d4f6aec8b14f7..6aa629e405610cc64048958298785fe66d775926 100644
+--- a/tools/trading/krypto_bot/test_daytrading_closed_history_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_closed_history_browser.js
+@@ -60,6 +60,10 @@ print(json.dumps(report))
+   await page.locator('#desk-statistics').click();
+   await page.waitForSelector('#money-history-chart svg');
+   assert.equal(reportReads,1);
++  assert.equal(await page.locator('#money-weeks-recent').textContent(),'-1,00');
++  assert.equal(await page.locator('#money-weeks-previous').textContent(),'0,00');
++  assert.equal(await page.locator('#money-weeks-change').textContent(),'-1,00');
++  assert.match(await page.locator('#money-weeks-recent-detail').textContent(),/9\.11\.2026 – 15\.11\.2026 · 1 Abschluss/);
+   await page.locator('#desk-statistics').click();
+   assert.equal(reportReads,1,'Ergebnisstatistik verwendet den bereits geladenen Bericht');
+   assert.equal(await page.locator('#money-history-range').inputValue(),'30');
+@@ -104,6 +108,7 @@ print(json.dumps(report))
+   await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:320,height:900});
+   await page.locator('#money-history').scrollIntoViewIfNeeded();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'320px ohne Seitenüberlauf');
++  assert.ok(await page.locator('#money-weeks').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Wochenvergleich passt bei 320px');
+   assert.equal(await page.locator('#money-history').evaluate(node=>node.getAnimations({subtree:true}).length),0);
+   assert.deepEqual(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);return ids.filter((id,index)=>ids.indexOf(id)!==index);}),[]);
+   await page.locator('#money-history').screenshot({path:'/tmp/daytrading-closed-history-mobile.png'});
+@@ -111,6 +116,7 @@ print(json.dumps(report))
+    assert.equal(await page.locator('#money-history-chart svg').count(),0);
+    assert.equal(await page.locator('#money-history-rows tr').count(),0);
+    assert.equal(await page.locator('#money-history-net').textContent(),'—');
++   assert.equal(await page.locator('#money-weeks').isHidden(),true);
+   };
+   await update(current.state,true);await assertUnknown();
+   await update();assert.equal(await page.locator('#money-history-chart svg').count(),1,'passender historischer Bericht bleibt nach frischer Dienstprüfung verwendbar');
+@@ -134,6 +140,8 @@ print(json.dumps(report))
+   assert.match(await page.locator('#money-history-net').textContent(),/^0,00$/);
+   assert.equal(await page.locator('#money-history-win-rate').textContent(),'—');
+   assert.equal(await page.locator('#money-history-outcomes').isHidden(),true);
++  assert.equal(await page.locator('#money-weeks-values').isHidden(),true);
++  assert.match(await page.locator('#money-weeks-note').textContent(),/fehlen 14 volle Tage/);
+   assert.match(await page.locator('#money-history-window').textContent(),/Keine gespeicherten Abschlüsse/);
+   assert.equal(await point.isDisabled(),true,'ein bestätigter Nulltag braucht keine Scheinauswahl');
+   current=fixture('negative');await update();
+diff --git a/tools/trading/krypto_bot/test_daytrading_money_browser.js b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+index 463de65aa56395fa767783b61523f0a88bf02acc..3d09343ecb3fa5bd82ad7be1c5fff95a6a5cf6fb 100644
+--- a/tools/trading/krypto_bot/test_daytrading_money_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+@@ -7,7 +7,16 @@ const port=8792,base=`http://127.0.0.1:${port}`;
+ const server=spawn('python3',[path.join(__dirname,'daytrading_start.py'),'--kein-browser','--ohne-umfeldquellen','--ohne-autobot','--port',String(port)],{stdio:'ignore'});
+ let browser;
+ (async()=>{
+- let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(ready,'lokaler Prüfserver');
++ let ready=false;
++ for(let i=0;i<60;i++){
++  try{
++   const response=await fetch(base);
++   await response.arrayBuffer();
++   if(response.ok){ready=true;break;}
++  }catch{}
++  await new Promise(r=>setTimeout(r,100));
++ }
++ assert.ok(ready,'lokaler Prüfserver');
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+  const context=await browser.newContext({viewport:{width:1280,height:960}});
+  await context.route(/^https:\/\//,route=>route.abort());
