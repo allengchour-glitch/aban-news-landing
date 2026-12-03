@@ -1,20 +1,21 @@
-# Preis-Verlustschutz — scharf 2026-12-03 09:07 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 09:14 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **11** · Varianten gehoben: **22** · gesperrt (Faktor > 2.0): 1
+- Produkte mit Anpassung: **11** · Varianten gehoben: **23** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.02× · Varianten ohne EK (nicht geprüft): 0
 - geschrieben: 11 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Distress-Jeans Slim-fit | 43.90 | 36.22 | **45.90** | 1.05× |
-| Aromatherapie-Diffuser mit grosser Kapazität | 49.90 | 40.36 | **50.90** | 1.02× |
-| Einfache Umhängetasche für Herren | 49.90 | 40.80 | **50.90** | 1.02× |
-| Tief sitzende Weitbein-Jeans, leicht ausgestellt | 35.90 | 29.45 | **36.90** | 1.03× |
-| Mini-Aquarium mit Uhrenfunktion, Temperaturalarm | 49.90 | 40.25 | **50.90** | 1.02× |
-| Wasserdichter Rucksack für Velofahrten | 49.90 | 41.65 | **51.90** | 1.04× |
-| Faltbarer Wasser-Gewichtssack für Fitness | 47.90 | 38.92 | **48.90** | 1.02× |
-| Oversized Outdoor Rucksack aus Oxford-Stoff | 49.90 | 40.42 | **50.90** | 1.02× |
-| Tank Bauklötze Set – 77036 | 49.90 | 40.38 | **50.90** | 1.02× |
-| Outdoor Wanderrucksack 20-35 L wasserdicht | 49.90 | 40.77 | **50.90** | 1.02× |
+| Ultraschall-Luftbefeuchter mit Aromatherapie | 25.90 | 21.55 | **26.90** | 1.04× |
+| Silberne Chunky Dad-Sneaker im Colorblock-Design | 42.90 | 35.67 | **44.90** | 1.05× |
+| Hochtouren-Stiefel | 48.90 | 39.45 | **49.90** | 1.02× |
+| Pinguin-Schwimmring mit Sonnensegel | 48.90 | 39.53 | **49.90** | 1.02× |
+| Kissen Libelle & Bambus im China-Stil | 15.90 | 15.19 | **19.90** | 1.25× |
+| Leisure Computer Rucksack – Schwarz | 48.90 | 39.74 | **49.90** | 1.02× |
+| Multifunktionaler Militär-Rucksack 45 L | 48.90 | 39.49 | **49.90** | 1.02× |
+| Tagesrucksack mit passendem Design | 48.90 | 39.72 | **49.90** | 1.02× |
+| Sofakissen 70×70 cm Chenille rutschfest | 48.90 | 39.58 | **49.90** | 1.02× |
+| Komplettes Make-up-Set inkl. Aufbewahrungstasche | 48.90 | 39.67 | **49.90** | 1.02× |
+| Wasserdichte Business-Reiserucksack 20-35 L | 48.90 | 39.56 | **49.90** | 1.02× |
