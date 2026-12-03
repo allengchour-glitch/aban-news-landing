@@ -171,13 +171,13 @@
       if (!v.length) { l.innerHTML = '<p class="kh-hinweis">Noch keine Entwürfe. Sie werden nur in diesem Browser gespeichert.</p>'; return; }
       v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; var o = $("#werkzeug .kh-ausgabe"); o.textContent = e.o; o.classList.remove("leer"); $("#werkzeug .kh-kopieren").hidden = false; }; l.appendChild(b); });
     }
-    function standZeigen() {
+    function standZeigen(profilFuellen) {
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
       $("#balken").style.width = Math.min(100, Math.round(100 * stand.genutzt / stand.limit)) + "%";
       $("#abo-status").textContent = { trialing: "Testphase", active: "aktiv", past_due: "Zahlung offen", canceled: "gekündigt", unbekannt: "wird geprüft" }[stand.status] || stand.status;
       knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
       wz.erlauben(stand.aufgaben);
-      var p = stand.profil || {}; $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
+      var p = stand.profil || {}; if (profilFuellen) $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;
       startliste();
     }
@@ -202,7 +202,7 @@
       if (!key()) { anmelden(); return; }
       api("helfer-profil", null, key(), "GET").then(function (j) {
         if (!j.ok) { if (j.anmelden) { speicher(KEY, null); anmelden(j.fehler); } else meld($("#app-meld"), j.fehler, "fehler"); return; }
-        $("#anmelden").hidden = true; $("#arbeitsplatz").hidden = false; stand = j; standZeigen(); verlaufZeigen();
+        $("#anmelden").hidden = true; $("#arbeitsplatz").hidden = false; stand = j; standZeigen(true); verlaufZeigen();
         zeige(j.profil && j.profil.firma ? "start" : "profil");
       });
     }
@@ -213,7 +213,7 @@
       e.preventDefault(); var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; });
       meld($("#profil-meld"), "Wird gespeichert …");
       var offen = platzhalter();
-      api("helfer-profil", { profil: p }, key()).then(function (j) { if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; } stand = j; standZeigen(); meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut"); });
+      api("helfer-profil", { profil: p }, key()).then(function (j) { if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; } stand = j; standZeigen(true); meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut"); });
     });
     $("#portal").addEventListener("click", function () { var b = this; b.disabled = true; api("helfer-portal", {}, key()).then(function (j) { b.disabled = false; if (j.ok) location.href = j.url; else meld($("#konto-meld"), j.fehler, "fehler"); }); });
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });

@@ -20,6 +20,12 @@ export async function onRequestPost({ request, env }) {
   let ergebnis;
   try { ergebnis = await aufgabeAusfuehren(env, aufgabe, text, k.profil); } catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.", grund: grund(e) }, 503); }
   if (!ergebnis) return json({ ok: false, fehler: "Kein Entwurf erhalten. Bitte erneut versuchen." }, 502);
-  k.nutzung.n++; await kontoSchreiben(env, k);
-  return json({ ok: true, text: ergebnis, genutzt: k.nutzung.n, limit: p.limit });
+  // Während die KI antwortet, kann das Firmenprofil bereits neu gespeichert sein.
+  // Den alten Kontostand deshalb nicht zurückschreiben; KV bietet hier keine atomare Sperre.
+  const aktuell = await kontoAusSchluessel(env, request);
+  if (!aktuell || aktuell.kunde !== k.kunde || aktuell.tokHash !== k.tokHash) return json({ ok: false, fehler: "Zugang ungültig. Bitte «Zugang wiederherstellen» benutzen.", anmelden: true }, 401);
+  const aktuellerMonat = monat();
+  if (!aktuell.nutzung || aktuell.nutzung.monat !== aktuellerMonat) aktuell.nutzung = { monat: aktuellerMonat, n: 0 };
+  aktuell.nutzung.n++; await kontoSchreiben(env, aktuell);
+  return json({ ok: true, text: ergebnis, genutzt: aktuell.nutzung.n, limit: p.limit });
 }
