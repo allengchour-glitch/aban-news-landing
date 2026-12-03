@@ -2,5 +2,11 @@
  "black-week-2026": {
   "banner": "ja",
   "rueckbau": "ja"
+ },
+ "weihnachten-2026": {
+  "banner": "ja (ls_announce_xmas, 03.12.)",
+  "klaviyo": "uebersprungen (Liste 17 Profile, Mails 27./29.11. gerade erst; Betreiber kann jederzeit)",
+  "kollektion": "ja (weihnachten-2026, 388 Artikel, 03.12. geprüft)",
+  "metricool": "uebersprungen (Takt nur mit Betreiber; Autopilot postet täglich)"
  }
 }
