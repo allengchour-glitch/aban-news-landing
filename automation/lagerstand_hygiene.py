@@ -26,10 +26,7 @@ sys.path.insert(0, os.path.join(os.getcwd(), "automation"))
 from klingenregel import ist_klinge, ist_handklinge  # noqa: E402
 from preis_verlustschutz import boden, netto_schlimmst, MAX_FAKTOR, M as PV_M  # noqa: E402
 
-try:
-    TOK = open("/tmp/cj_shop_token.txt").read().strip()
-except OSError:
-    TOK = ""    # 03.12.2026: Import für den Selbsttest ohne Token-Datei; gql() scheitert dann laut an Shopify, nicht hier
+TOK = open("/tmp/cj_shop_token.txt").read().strip()
 DRY = os.environ.get("DRY") == "1"
 LEDGER = "dropship/_lagerstand_hygiene.txt"
 FORTURA_PAUSE = "dropship/_fortura_hygiene_pause.txt"
@@ -42,28 +39,6 @@ def ist_pod(p):
     """Druck auf Bestellung (Printful-SKU «9000001_…» oder Editor-Tags) — hat kein eigenes Lager."""
     tags = {str(x).lower() for x in (p.get("tags") or [])}
     return bool(tags & POD_TAGS) or any(re.match(r"^\d{6,8}_\d{3,6}$", v.get("sku") or "") for v in p["variants"]["nodes"])
-
-
-# 03.12.2026 — ABSICHTLICH gesperrte «Selbst gestalten»-Produkte: Der Editor-Rollout (Review-Gate) legt in die Beschreibung die Marke
-# «lx-v63-editor:start product=<gid> mode=blocked». Solche Produkte sind serverseitig NICHT kaufbar gestellt (Betreiber 11.11. «Ja,
-# nicht kaufbar stellen», dropship/sperre-verfuegbar-1111/, täglicher Wächter = Job «sperre» im Kaufweg-Wächter). GEMESSEN: dieser
-# Lauf hob die Sperre des Magneten am 29.11. 19:33 UTC auf (Ledger-Zeile «pod-kaufbar:3», alle drei Varianten tracked=false/CONTINUE) —
-# danach stand der Kaufweg-Wächter rot, jeden zweiten Tag grün/rot, je nach Marke. Darum: Produkte mit dieser Marke fasst die Hygiene
-# weder an (kaufbar stellen) noch drafted sie. Entsperrt wird nur mit der Rücknahme des Rollouts (ZURUECK=1 LIVE=1 sperr_verfuegbar.mjs).
-EDITOR_SPERRE = re.compile(r"lx-v63-editor:start product=\S+ mode=blocked")
-
-
-def editor_gesperrt_html(html):
-    return bool(EDITOR_SPERRE.search(html or ""))
-
-
-def editor_gesperrt(pid):
-    """True, wenn die Beschreibung die Sperrmarke trägt. Bei Lesefehler True: im Zweifel nichts anfassen (die sichere Richtung)."""
-    try:
-        d = gql('query($id:ID!){product(id:$id){descriptionHtml}}', {"id": pid})
-        return editor_gesperrt_html((((d or {}).get("data") or {}).get("product") or {}).get("descriptionHtml"))
-    except Exception:
-        return True
 
 
 def printful_lieferbar(vs):
@@ -184,7 +159,7 @@ def main():
         cur = P["pageInfo"]["endCursor"]
     print(f"aktive Produkte mit Bestand 0: {len(nodes)}", flush=True)
     f = open(LEDGER, "a")
-    gedraftet = entkoppelt = gehalten = absichtlich = 0
+    gedraftet = entkoppelt = gehalten = 0
     pause = fortura_pause()
     if pause:
         print(f"⏸ Fortura-Pause aktiv ({FORTURA_PAUSE}): Fortura-Produkte werden bei Bestand 0 NICHT gedraftet", flush=True)
@@ -192,11 +167,6 @@ def main():
         vs = p["variants"]["nodes"]
         blockiert = [v for v in vs if v["inventoryPolicy"] == "DENY"
                      and v["inventoryItem"]["tracked"]]
-        if blockiert and len(blockiert) == len(vs) and editor_gesperrt(p["id"]):
-            # 03.12.2026: absichtlich gesperrt (Editor-Review-Gate) — weder kaufbar stellen noch draften (siehe EDITOR_SPERRE)
-            absichtlich += 1
-            print(f"  🔒 absichtlich gesperrt (Editor-Review-Gate), nicht angefasst: {p['title'][:46]}", flush=True)
-            continue
         if blockiert and len(blockiert) == len(vs) and ist_pod(p) and printful_lieferbar(blockiert):
             # 24.11.2026: Druck auf Bestellung (Printful/Editor «Selbst gestalten») hat KEIN Lager. DENY + tracked + 0 heisst hier
             # nur «falsch eingestellt», nicht «ausverkauft» → kaufbar stellen statt draften. Anlass: «Magnet zum Selbstgestalten»
@@ -248,8 +218,7 @@ def main():
     zurueck = rueckholen()
     print(f"{'(DRY) ' if DRY else ''}FERTIG: {gedraftet} gedraftet, "
           f"{entkoppelt} Varianten entkoppelt, {zurueck} wieder aktiv"
-          + (f", {gehalten} Fortura-Produkte gehalten (Pause)" if gehalten else "")
-          + (f", {absichtlich} absichtlich gesperrt (Editor-Review-Gate, nicht angefasst)" if absichtlich else ""))
+          + (f", {gehalten} Fortura-Produkte gehalten (Pause)" if gehalten else ""))
 
 
 # Tags, die ein ANDERER Waechter gesetzt hat: dann ist «ausverkauft» nicht mehr der einzige

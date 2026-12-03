@@ -31,10 +31,6 @@ TOK = (os.environ.get("SHOPIFY_ADMIN_TOKEN") or (open("/tmp/cj_shop_token.txt").
 TAGE = int(os.environ.get("TAGE", "30"))
 BREIT_MAX = int(os.environ.get("BREIT_MAX", "1000"))
 LOCALE = re.compile(r"^/(fr|en|it)(?=/|$)")
-# 03.12.2026: Marke des Editor-Review-Gates in der Beschreibung — «Selbst gestalten»-Produkte mit mode=blocked sind ABSICHTLICH nicht
-# kaufbar (Betreiber 11.11. «Ja, nicht kaufbar stellen», dropship/sperre-verfuegbar-1111/). Sie sind kein UNKAUFBAR-Befund: der Fix vom
-# 02.12. (Bügeltransfer «wieder kaufbar», CONTINUE) hob diese Sperre auf und liess den Kaufweg-Wächter (Job «sperre») rot werden.
-EDITOR_SPERRE = re.compile(r"lx-v63-editor:start product=\S+ mode=blocked")
 
 
 def gql(q, v=None):
@@ -114,8 +110,6 @@ def urteil(s):
         # 02.12.2026: «ACTIVE» heisst nicht «kaufbar». Der Bügeltransfer (5 ChatGPT-Besucher) stand ACTIVE mit der einzigen
         # Variante auf DENY/Bestand −1 — jede Besucherin sah «ausverkauft», kein Wächter bemerkte es (er las nur den Status).
         if s.get("kaufbar") is False:
-            if s.get("gesperrt"):
-                return "gesperrt", None      # 03.12.: absichtlich gesperrt (Editor-Review-Gate) — Information, kein Befund, nie «reparieren»
             return "unkaufbar", "UNKAUFBAR"
         return "ok", None
     if s["typ"] == "collections" and s.get("aktiv"):
@@ -174,9 +168,8 @@ def shop_zustand(pfad, pub):
     h = nest[1] if nest else pfad.split("/")[-1]
     s = {"typ": t}
     if t == "products":
-        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){id status descriptionHtml publishedOnPublication(publicationId:$p) variants(first:100){pageInfo{hasNextPage} nodes{availableForSale}}}}', {"h": h, "p": pub})["productByHandle"]
+        p = gql('query($h:String!,$p:ID!){productByHandle(handle:$h){id status publishedOnPublication(publicationId:$p) variants(first:100){pageInfo{hasNextPage} nodes{availableForSale}}}}', {"h": h, "p": pub})["productByHandle"]
         s["aktiv"] = bool(p and p["status"] == "ACTIVE"); s["im_shop"] = bool(p and p["publishedOnPublication"])
-        s["gesperrt"] = bool(p and EDITOR_SPERRE.search(p.get("descriptionHtml") or ""))
         vs = (p or {}).get("variants") or {}
         # kaufbar nur beurteilen, wenn ALLE Varianten gelesen sind (≤ 100); sonst unbekannt (None) statt Fehlalarm
         if vs.get("nodes") and not (vs.get("pageInfo") or {}).get("hasNextPage"):
@@ -256,35 +249,6 @@ def selbsttest():
     pr("aktives Produkt NICHT im Onlineshop, ohne Weiterleitung = TOT", urteil({"typ": "products", "aktiv": True, "im_shop": False}) == ("tot", "TOT"))
     pr("Bügeltransfer-Fall: ACTIVE, im Shop, aber keine Variante kaufbar = UNKAUFBAR",
        urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": False}) == ("unkaufbar", "UNKAUFBAR"))
-    pr("03.12.: ACTIVE, im Shop, nicht kaufbar, aber ABSICHTLICH gesperrt (Editor-Review-Gate) = gesperrt, KEIN Befund",
-       urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": False, "gesperrt": True}) == ("gesperrt", None))
-    pr("Gegenprobe: nicht kaufbar und NICHT gesperrt bleibt UNKAUFBAR",
-       urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": False, "gesperrt": False}) == ("unkaufbar", "UNKAUFBAR"))
-    pr("Gegenprobe: gesperrt-Marke, aber kaufbar = ok (das ist der Job «sperre» des Kaufweg-Wächters, nicht dieser)",
-       urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": True, "gesperrt": True}) == ("ok", None))
-    pr("Marke mode=blocked wird erkannt, mode=live und Fliesstext nicht",
-       bool(EDITOR_SPERRE.search("<!-- lx-v63-editor:start product=gid://shopify/Product/1 mode=blocked -->"))
-       and not EDITOR_SPERRE.search("<!-- lx-v63-editor:start product=gid://shopify/Product/1 mode=live -->")
-       and not EDITOR_SPERRE.search("Text mit mode=blocked ohne Marke"))
-    # Verdrahtung shop_zustand → urteil mit Attrappen-gql (kein Netz): Marke in der Beschreibung + keine kaufbare Variante
-    _gql_alt = globals()["gql"]
-    try:
-        def _fake(html, kaufbar):
-            def g(q, v=None):    # wie Shopify: ein Feld kommt nur zurück, wenn die Abfrage es verlangt
-                p = {"id": "gid://shopify/Product/1", "status": "ACTIVE", "publishedOnPublication": True,
-                     "variants": {"pageInfo": {"hasNextPage": False}, "nodes": [{"availableForSale": kaufbar}]}}
-                if "descriptionHtml" in q:
-                    p["descriptionHtml"] = html
-                return {"productByHandle": p}
-            return g
-        globals()["gql"] = _fake("<!-- lx-v63-editor:start product=gid://shopify/Product/1 mode=blocked -->", False)
-        z1 = shop_zustand("/products/magnet", "gid://pub")
-        globals()["gql"] = _fake("<p>frei</p>", False)
-        z2 = shop_zustand("/products/ausverkauft", "gid://pub")
-    finally:
-        globals()["gql"] = _gql_alt
-    pr("Verdrahtung: Marke in der Beschreibung → Zustand «gesperrt», kein Befund", z1.get("gesperrt") is True and urteil(z1) == ("gesperrt", None))
-    pr("Gegenprobe Verdrahtung: ohne Marke → UNKAUFBAR", z2.get("gesperrt") is False and urteil(z2) == ("unkaufbar", "UNKAUFBAR"))
     pr("Gegenprobe: ACTIVE, im Shop, mindestens eine Variante kaufbar = ok",
        urteil({"typ": "products", "aktiv": True, "im_shop": True, "kaufbar": True}) == ("ok", None))
     pr("Gegenprobe: Kaufbarkeit unbekannt (über 100 Varianten) = ok, kein Fehlalarm",

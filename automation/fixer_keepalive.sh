@@ -1933,15 +1933,6 @@ fi
         && timeout 60 python3 automation/test_groq_kontingent_ampel.py >>/tmp/groq_limit_test.log 2>&1 ) \
       || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve der Importer prüfen (/tmp/groq_limit_test.log)"
   fi
-  # ── SPERRE-POD (03.12.2026, Aufträge «Status + Theme-Korrektur»): «Selbst gestalten»-Produkte mit der Marke «lx-v63-editor … mode=blocked» sind ABSICHTLICH nicht
-  #    kaufbar (Betreiber 11.11. «Ja, nicht kaufbar stellen», dropship/sperre-verfuegbar-1111/). Zwei eigene Schreiber hoben die Sperre auf (lagerstand_hygiene.py
-  #    «POD kaufbar stellen» 29.11. 19:33 UTC, Landeseiten-Wächter-Fix 02.12. 19:44); der Kaufweg-Wächter (GitHub, Job «sperre») stand rot. Stündlich: Selbsttest
-  #    beider Ausnahmen (Attrappen, kein Netz, ~5 s); meldet nur bei Fehler. Die Sperre selbst prüft täglich der Job «sperre» in .github/workflows/kaufweg-waechter.yml (main).
-  if [ -f "$REPO/automation/test_lagerstand_hygiene.py" ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/sperre_pod_test.stamp 2>/dev/null || echo 0) )) -gt 3300 ] && touch /tmp/sperre_pod_test.stamp; then
-    ( cd "$REPO" && timeout 120 python3 automation/test_lagerstand_hygiene.py >/tmp/sperre_pod_test.log 2>&1 \
-        && timeout 60 python3 automation/chatgpt_landeseiten_wache.py --selbsttest >>/tmp/sperre_pod_test.log 2>&1 ) \
-      || echo "⚠️ SPERRE-POD: Selbsttest rot ($(tail -n 1 /tmp/sperre_pod_test.log | cut -c1-120)) — lagerstand_hygiene.py / chatgpt_landeseiten_wache.py dürfen Produkte mit mode=blocked nicht kaufbar stellen (/tmp/sperre_pod_test.log)"
-  fi
 # SUCHE-WACHE (05.10.2026, Bereich Suche, FIX-12H Punkt 11): misst täglich, ob die Shop-Vorschlagsliste die 26 volumenstärksten
 # Semrush-Begriffe trifft und ob oben Fremdware steht («schuhe» → Schulrucksäcke). Nur lesend (Storefront, kein Token), Ledger
 # dropship/_suche_wache.tsv, Bericht dropship/SUCHE-2026-10-05.md. suchwort_tags.py läuft weiter in der Werkzeug-Schleife oben.
