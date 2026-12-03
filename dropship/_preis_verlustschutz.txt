@@ -412040,3 +412040,16 @@
 55906588459393	heben	38.90	39.90	31.33	2026-12-03	herren-kletter-und-camp-camouflagehose-615400
 55906588492161	heben	38.90	39.90	31.82	2026-12-03	herren-kletter-und-camp-camouflagehose-615400
 55906588557697	heben	38.90	39.90	31.50	2026-12-03	herren-kletter-und-camp-camouflagehose-615400
+55908754817409	heben	39.90	40.90	32.74	2026-12-03	automatischer-futternapf-658200
+55916567429505	heben	38.90	39.90	31.56	2026-12-03	mini-reisekoffer-mit-rollen-fur-reisen-601000
+55924584350081	heben	38.90	39.90	31.57	2026-12-03	falt-drone-8k-mit-hindernisvermeidung-004928
+56007397736833	heben	38.90	39.90	31.50	2026-12-03	handmikrofon-set-fur-vielseitigen-einsatz-123712
+56038046859649	heben	39.90	40.90	32.23	2026-12-03	wasserdichter-gaming-rucksack-fur-freizeit-610700
+56058584203649	heben	38.90	46.90	37.58	2026-12-03	hd-vr-brille-mit-headset-einstellbar-ef8287
+56074489135489	heben	38.90	40.90	32.25	2026-12-03	atmungsaktiver-sicherheitsschuh-mit-stahlkappe-c9d1a7
+56074489332097	heben	38.90	39.90	31.60	2026-12-03	atmungsaktiver-sicherheitsschuh-mit-stahlkappe-c9d1a7
+56074489397633	heben	38.90	39.90	31.92	2026-12-03	atmungsaktiver-sicherheitsschuh-mit-stahlkappe-c9d1a7
+56094142529921	heben	38.90	39.90	31.41	2026-12-03	kabelloser-smarter-lockenstab-660672
+56094192435585	heben	37.90	40.90	32.55	2026-12-03	infrarot-haarglatter-a0545e
+56095143854465	sperren	37.90	129.90	105.12	2026-12-03	doppelseitiger-seidenkissenbezug-mit-reissvers-073536
+15496498938241	draft				2026-12-03	doppelseitiger-seidenkissenbezug-mit-reissvers-073536
