@@ -1,14 +1,11 @@
-# Auswahl nachrüsten — scharf 2026-12-03 12:06 UTC
+# Auswahl nachrüsten — scharf 2026-12-03 13:08 UTC
 
-umgebaut: 0 · MANUELL: 483 · Fehler: 0
+umgebaut: 0 · MANUELL: 481 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion (`auto-montierbarer-5g-gps-tracker-mit-aufnahmef-634300`): KI-Übersetzung fehlt/abgelehnt: ['Enhanced Version', 'Deluxe Edition', 'Permanent Version', 'Endurance Edition']
-- Minimalistischer Ring aus Silber mit geometrischer Form (`minimalistischer-ring-aus-silber-mit-geometris-601500`): Lesefehler: Zweitprüfer nicht erreichbar: Groq ohne Antwort — HTTPError: HTTP Error 429: Too Many Requests
-- Astronauten-Handyhülle mit 3D-Motiv (`astronaut-phone-case-298816`): KI-Übersetzung fehlt/abgelehnt: ['Light cyan', 'Purple', 'Pink', 'Grey'] | ['Iphone13', 'Iphone13pro', 'Iphone13promax', 'Iphone13mini']
-- 3D Holzpuzzle Blumen-Modellbausatz (`3d-holzpuzzle-blumen-modellbausatz-638500`): KI-Übersetzung fehlt/abgelehnt: ['Dreamy Rose JM001', 'Cloud Steps JM002', 'Blazing Sunflower JM003', 'Pink Daisy JM004']
-- Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
+- Minimalistischer Ring aus Silber mit geometrischer Form (`minimalistischer-ring-aus-silber-mit-geometris-601500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nordische Deckenlampe für Flur (`nordische-deckenlampe-fur-flur-609200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mini-Reisekoffer mit Rollen für Reisen (`mini-reisekoffer-mit-rollen-fur-reisen-601000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geometrische Metall-Disc Layered Halskette (`geometrische-metall-disc-layered-halskette-602400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -25,6 +22,7 @@ umgebaut: 0 · MANUELL: 483 · Fehler: 0
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - DIY Stickset Vibrato Decompress (`diy-stickset-vibrato-decompress-411904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Magnetische Bausteine Set (`magnetische-bausteine-set-666ad9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - PU-Leder Kartenaufbewahrung mit Reissverschluss (`pu-leder-kartenaufbewahrung-mit-reissverschlus-617400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -235,24 +233,24 @@ umgebaut: 0 · MANUELL: 483 · Fehler: 0
 - Business-Leisure Computer-Rucksack, 36-55 L, wasserabweisend (`business-leisure-computer-rucksack-36-55-l-was-602400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Passendbettlaken 90–200 cm – Sommerbettlaken (`passendbettlaken-90-200-cm-sommerbettlaken-621500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mehrzweck-Babypflaster für Muttermilch-Stillkissen (`mehrzweck-babypflaster-fur-muttermilch-stillki-629200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Zusammenklappbarer Carbon-Trekkingstock 110 cm (`zusammenklappbarer-carbon-trekkingstock-110-cm-625500`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: a69a5ca3-87d1-41b
+- Zusammenklappbarer Carbon-Trekkingstock 110 cm (`zusammenklappbarer-carbon-trekkingstock-110-cm-625500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Keramik-Essteller im nordischen Stil (`keramik-essteller-im-nordischen-stil-612800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Keramikdüse für Sandstrahlgerät (`keramikduse-fur-sandstrahlgerat-fff6be`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Doppelseitiger Schal (`doppelseitiger-schal-621300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Seidenschal mit digitalem Print – leichte Luftigkeit (`seidenschal-mit-digitalem-print-leichte-luftig-637900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schal aus Wolle (`schal-aus-wolle-633300`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: d7e5c57d-f309-452
-- Seidenschal quadratisch 53 × 53 cm (`seidenschal-quadratisch-53-53-cm-612900`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: fc43f90d-7de1-495
+- Schal aus Wolle (`schal-aus-wolle-633300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Seidenschal quadratisch 53 × 53 cm (`seidenschal-quadratisch-53-53-cm-612900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Winterthermal-Schal mit langen Pompons (`winterthermal-schal-mit-langen-pompons-622700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Camouflage Multifunktions-Rucksack aus wasserdichtem Oxford-Tuch (`camouflage-multifunktions-rucksack-aus-wasserd-7fd64b`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 15454bb3-7c2e-40b
+- Camouflage Multifunktions-Rucksack aus wasserdichtem Oxford-Tuch (`camouflage-multifunktions-rucksack-aus-wasserd-7fd64b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Taktischer Wanderrucksack mit Wasserbehälter (`taktischer-wanderrucksack-mit-wasserbehalter-0e3564`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Taktischer Outdoor-Rucksack Tarnmuster 20–35 L (`taktischer-outdoor-rucksack-tarnmuster-20-35-l-ed63f3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wasserdichte Outdoor-Tasche 4 L (`wasserdichte-outdoor-tasche-4-l-442722`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Wasserdichte, faltbare Fahrrad-Vordertasche (`wasserdichte-faltbare-fahrrad-vordertasche-285725`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: ff724f63-c939-4ae
-- Armband mit Silikonperlen (`armband-mit-silikonperlen-602300`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: ed3e5c15-9dc9-46b
-- Einziehbares Krankenschwestern-Stift-Set (`einziehbares-krankenschwestern-stift-set-638500`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 099df21f-0d2f-467
-- Baby-Mobile für Wiege und Kinderwagen (`baby-mobile-fur-wiege-und-kinderwagen-630900`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: a32bdbe0-a572-4eb
-- Weihnachtskugel aus Plastik 24 × 6 cm (`weihnachtskugel-aus-plastik-24-6-cm-626300`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: bd2eed27-a8b6-4dd
-- Wandleuchte für Aussenbereiche (`wandleuchte-fur-aussenbereiche-625300`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 4b25f3c2-b0d4-4a9
+- Wasserdichte, faltbare Fahrrad-Vordertasche (`wasserdichte-faltbare-fahrrad-vordertasche-285725`): CJ-Antwort ungültig (code 1602002: Product has been removed from shelves, pid:E877814E-2151-43C)
+- Armband mit Silikonperlen (`armband-mit-silikonperlen-602300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Einziehbares Krankenschwestern-Stift-Set (`einziehbares-krankenschwestern-stift-set-638500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Baby-Mobile für Wiege und Kinderwagen (`baby-mobile-fur-wiege-und-kinderwagen-630900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtskugel aus Plastik 24 × 6 cm (`weihnachtskugel-aus-plastik-24-6-cm-626300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Wandleuchte für Aussenbereiche (`wandleuchte-fur-aussenbereiche-625300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Leichter Schal aus Kaschmirimitat (`leichter-schal-aus-kaschmirimitat-616200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Quadratisches Seiden-Halstuch (`quadratisches-seiden-halstuch-638000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Chiffon-Schal mit Strasssteinen und Perlen (`chiffon-schal-mit-strasssteinen-und-perlen-610300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -261,7 +259,7 @@ umgebaut: 0 · MANUELL: 483 · Fehler: 0
 - Tischtuch mit botanischem Blumenmuster (`tischtuch-mit-botanischem-blumenmuster-619700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wärme-Kompress-Augenmaske mit Dampf (`warme-kompress-augenmaske-mit-dampf-600700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Trinkwasserfilter aus Edelstahl (`trinkwasserfilter-aus-edelstahl-929728`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schlichter Moissanit-Ring mit Rundschliff (`schlichter-moissanit-ring-mit-rundschliff-611900`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: e506e22c-080c-428
+- Schlichter Moissanit-Ring mit Rundschliff (`schlichter-moissanit-ring-mit-rundschliff-611900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Buchstaben-Armband aus Kupfer (`buchstaben-armband-aus-kupfer-638600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Armband mit Schmetterling aus Edelstahl (`armband-mit-schmetterling-aus-edelstahl-628800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Schutzhülle für iPad 9.7 (`schutzhulle-fur-ipad-9-7-752c92`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -271,18 +269,18 @@ umgebaut: 0 · MANUELL: 483 · Fehler: 0
 - Reissfestes Zugband für Haustier – 100 % Nylon (`reissfestes-zugband-fur-haustier-100-nylon-076bd0`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Halsband mit Brusttasche für Hunde (`halsband-mit-brusttasche-fur-hunde-5a3e0c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mehrfarbiger Hundehalsband mit Zugseil (`mehrfarbiger-hundehalsband-mit-zugseil-d29cf0`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kleine ABS-Teile für Bau- und Experimentierspiel (`kleine-abs-teile-fur-bau-und-experimentierspie-987520`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 629939a0-47b1-44e
+- Kleine ABS-Teile für Bau- und Experimentierspiel (`kleine-abs-teile-fur-bau-und-experimentierspie-987520`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Leichte Hundeleine mit Brustgeschirr (`leichte-hundeleine-mit-brustgeschirr-609300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Bambusfaser Baby-Kissen 20 × 50 cm (`bambusfaser-baby-kissen-20-50-cm-601200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Atmungsaktiver Vierjahres-Sitzkissen aus Nappa-Leder (`atmungsaktiver-vierjahres-sitzkissen-aus-nappa-618300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 5-in-1 tragbares Solar-Notfallradio (`5-in-1-tragbares-solarlaufwerk-mit-radio-63ab0e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Schutzfolie für iPhone 11 – Blaulicht- und Fingerabdruckschutz (`schutzfolie-fur-iphone-11-blaulicht-und-finger-245228`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: f6a9e404-8dbd-4f3
+- Schutzfolie für iPhone 11 – Blaulicht- und Fingerabdruckschutz (`schutzfolie-fur-iphone-11-blaulicht-und-finger-245228`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sitzlücken-Organizer (`sitzlucken-organizer-9e8e33`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - USB-C-Hub mit HDMI, VGA, Ethernet und Kartenleser (`usb-c-hub-mit-hdmi-vga-ethernet-und-kartenlese-d8ea0f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Stahlarmband mit TPU-Rahmen für Apple Watch (`stahlarmband-mit-tpu-rahmen-fur-apple-watch-806208`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Solar-Lampe für den Garten (`weihnachts-solar-lampe-fur-den-garten-612100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Diamant-Band für Apple Watch – Edelstahl (`diamant-band-fur-apple-watch-edelstahl-495040`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Edelstahl-Uhrarmband mit Drachendesign (`edelstahl-uhrarmband-mit-drachendesign-408576`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 6663128c-bd76-400
+- Edelstahl-Uhrarmband mit Drachendesign (`edelstahl-uhrarmband-mit-drachendesign-408576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wandlampe im Schlauch-Stil mit minimalistischem LED-Spot (`hose-style-wandlampe-mit-minimalistischem-led-636200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Milan Magnetisches Armband aus Edelstahl (`milan-magnetisches-armbandband-aus-edelstahl-653504`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Smartwatch-Armband aus Harz (`smartwatch-armband-aus-harz-006016`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -293,7 +291,7 @@ umgebaut: 0 · MANUELL: 483 · Fehler: 0
 - Sonnenschutz-Schal für Frauen (`sonnenschutz-schal-fur-frauen-626200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Tischdecke mit Quasten (`tischdecke-mit-quasten-638900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Fussmatte aus Kieselgur, rutschfest (`fussmatte-aus-kieselgur-rutschfest-639100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Oxford-Polyester Rucksack Outdoor Camping (`oxford-polyester-rucksack-outdoor-camping-334720`): Lesefehler: GraphQL-Fehler: [{'message': 'Internal error. Looks like something went wrong on our end.\nRequest ID: 890960f6-0992-4b8
+- Oxford-Polyester Rucksack Outdoor Camping (`oxford-polyester-rucksack-outdoor-camping-334720`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Aluminiumlegierung Klapplichthalter für Fahrrad (`aluminiumlegierung-klapplichthalter-fur-fahrra-609800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sportliche Umhängetasche mit USB-Ladeanschluss (`sportliche-umhangetasche-mit-usb-ladeanschluss-371648`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - USB-Stick aus Holz (`usb-stick-aus-holz-ec97c8`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
