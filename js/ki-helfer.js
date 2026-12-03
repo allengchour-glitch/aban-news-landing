@@ -204,6 +204,29 @@
       if (!v.length) { l.innerHTML = '<p class="kh-hinweis">Noch keine Entwürfe. Sie werden nur in diesem Browser gespeichert.</p>'; return; }
       v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); }; l.appendChild(b); });
     }
+    function bausteine() { return (stand && stand.bausteine) || []; }
+    function bausteineSpeichern(liste, meldung) {
+      var m = $("#baustein-meld"); meld(m, "Wird gespeichert …");
+      return api("helfer-profil", { bausteine: liste }, key()).then(function (j) {
+        if (!j.ok) { meld(m, j.fehler || "Speichern nicht möglich.", "fehler"); return false; }
+        stand.bausteine = j.bausteine; bausteineZeigen(); meld(m, meldung, "gut"); return true;
+      });
+    }
+    function bausteineZeigen() {
+      var l = $("#baustein-liste"), wahl = $("#baustein-wahl"), zeile = $("#baustein-einfuegen"); if (!l || !wahl) return;
+      var b = bausteine(); l.innerHTML = ""; wahl.innerHTML = "";
+      if (!b.length) l.innerHTML = '<p class="kh-hinweis">Noch keine Textbausteine.</p>';
+      b.forEach(function (e, i) {
+        var d = document.createElement("div"); d.className = "kh-baustein";
+        var t = document.createElement("div"), h = document.createElement("strong"), p = document.createElement("p");
+        h.textContent = e.titel; p.textContent = e.text; t.appendChild(h); t.appendChild(p);
+        var x = document.createElement("button"); x.type = "button"; x.className = "kh-btn sek klein"; x.textContent = "Löschen"; x.setAttribute("aria-label", "Baustein «" + e.titel + "» löschen");
+        x.onclick = function () { bausteineSpeichern(bausteine().filter(function (_, j) { return j !== i; }), "Gelöscht ✓"); };
+        d.appendChild(t); d.appendChild(x); l.appendChild(d);
+        var o = document.createElement("option"); o.value = String(i); o.textContent = e.titel; wahl.appendChild(o);
+      });
+      if (zeile) zeile.hidden = !b.length;
+    }
     function standZeigen(profilFuellen) {
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
       $("#balken").style.width = Math.min(100, Math.round(100 * stand.genutzt / stand.limit)) + "%";
@@ -212,6 +235,7 @@
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; if (profilFuellen) $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;
+      bausteineZeigen();
       startliste();
     }
     function platzhalter() { var n = 0; $$("#profil-form [name]").forEach(function (el) { n += (String(el.value).match(/\[[^\]\n]{1,60}\]/g) || []).length; }); return n; }
@@ -278,6 +302,19 @@
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });
     $("#key-kopieren").addEventListener("click", function () { kopieren(key(), $("#key-kopieren")); });
     $("#abmelden").addEventListener("click", function () { speicher(KEY, null); anmelden(); });
+    $("#baustein-form").addEventListener("submit", function (e) {
+      e.preventDefault(); var titel = $("#b-titel").value.trim(), text = $("#b-text").value.trim(); if (!titel || !text) return;
+      var liste = bausteine().concat([{ titel: titel, text: text }]);
+      if (liste.length > 12) { meld($("#baustein-meld"), "Höchstens 12 Textbausteine. Bitte zuerst einen löschen.", "fehler"); return; }
+      bausteineSpeichern(liste, "Gespeichert ✓").then(function (ok) { if (ok) { $("#b-titel").value = ""; $("#b-text").value = ""; } });
+    });
+    $("#baustein-in-text").addEventListener("click", function () {
+      var b = bausteine()[Number($("#baustein-wahl").value)], ta = $("#w-text"); if (!b || !ta) return;
+      var von = ta.selectionStart == null ? ta.value.length : ta.selectionStart, bis = ta.selectionEnd == null ? von : ta.selectionEnd;
+      var neu = ta.value.slice(0, von) + b.text + ta.value.slice(bis);
+      if (neu.length > Number(ta.getAttribute("maxlength") || 4000)) { meld($("#baustein-meld"), "Der Text wäre zu lang (höchstens 4000 Zeichen).", "fehler"); return; }
+      ta.value = neu; ta.focus(); var pos = von + b.text.length; ta.setSelectionRange(pos, pos);
+    });
     $("#verlauf-leeren").addEventListener("click", function () { speicher(VERLAUF, null); verlaufZeigen(); });
     var loesch = $("#loeschen");
     loesch.addEventListener("click", function () {

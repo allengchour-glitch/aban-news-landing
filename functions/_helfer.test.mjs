@@ -144,6 +144,19 @@ ok(r.s === 200 && llmCalls.at(-1).system.includes('Coiffeur Muster') && !llmCall
 r = await call(demo.onRequestPost, { aufgabe: 'mail', text: 'Habt ihr am Samstag noch einen Termin frei?', branche: 'constructor' }, { ip: '5.5.5.7' });
 ok(r.s === 200 && llmCalls.at(-1).system.includes('Malerei Muster'), 'Demo unbekannte Branche = Malerei');
 
+// --- Textbausteine
+r = await call(profil.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 200 && Array.isArray(r.j.bausteine) && r.j.bausteine.length === 0, 'Bausteine: anfangs leer');
+const profilVorher = JSON.stringify(r.j.profil);
+r = await call(profil.onRequestPost, { bausteine: [{ titel: ' Zahlung ', text: 'Zahlbar innert 30 Tagen.' }, { titel: '', text: 'ohne Titel' }, { titel: 'ohne Text', text: ' ' }, null, 'x', { titel: 'Lang', text: 'a'.repeat(900) }] }, { key: k3 });
+ok(r.s === 200 && r.j.bausteine.length === 2 && r.j.bausteine[0].titel === 'Zahlung' && r.j.bausteine[1].text.length === 600, 'Bausteine: bereinigt (leer verworfen, 600 Zeichen)');
+ok(JSON.stringify(r.j.profil) === profilVorher, 'Bausteine speichern lässt das Firmenprofil unberührt');
+r = await call(profil.onRequestPost, { bausteine: Array.from({ length: 20 }, (_, i) => ({ titel: 'B' + i, text: 't' })) }, { key: k3 }); ok(r.j.bausteine.length === 12, 'Bausteine: höchstens 12');
+r = await call(profil.onRequestPost, { profil: { firma: 'Neue Firma' } }, { key: k3 }); ok(r.s === 200 && r.j.profil.firma === 'Neue Firma' && r.j.bausteine.length === 12, 'Profil speichern lässt Bausteine unberührt');
+r = await call(profil.onRequestPost, { profil: { firma: 'Beides GmbH' }, bausteine: [] }, { key: k3 }); ok(r.s === 200 && r.j.profil.firma === 'Beides GmbH' && r.j.bausteine.length === 12, 'Profil und Bausteine zusammen: nur das Profil wird gespeichert');
+r = await call(profil.onRequestPost, { bausteine: [] }, { key: k3 }); ok(r.s === 200 && r.j.bausteine.length === 0, 'Bausteine: alle löschbar');
+r = await call(profil.onRequestPost, { bausteine: [{ titel: 'x', text: 'y' }] }, { key: 'kh_falsch_falsch_falsch_falsch' }); ok(r.s === 401, 'Bausteine ohne gültigen Zugang: 401');
+ok(H.bausteineBereinigen('kein array').length === 0 && H.bausteineBereinigen(undefined).length === 0, 'bausteineBereinigen: Nicht-Liste');
+
 // --- Löschen
 r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht');
 ok(!env.HELFER_KV.m.has('acc:cus_1') && ![...env.HELFER_KV.m.keys()].some(x => x.startsWith('tok:')), 'Konto und Schlüssel weg');

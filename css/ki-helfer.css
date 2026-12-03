@@ -216,6 +216,11 @@ section[id]{scroll-margin-top:76px}
 
 /* Vorlagen-Seiten */
 .kh-seite{padding-block:48px 64px}
+.kh-titel-klein{font:700 24px var(--kh-display);margin:0 0 6px}
+.kh-bausteine-zeile{align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.kh-bausteine-zeile select{flex:1 1 200px;min-width:0}
+.kh-baustein{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px solid var(--kh-line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--kh-card)}
+.kh-baustein p{margin:2px 0 0;color:var(--kh-mute);white-space:pre-wrap;overflow-wrap:anywhere}
 .kh-titel{font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px}
 .kh-abstand{margin-top:32px}
 .kh-abstand-klein{margin-top:14px}
