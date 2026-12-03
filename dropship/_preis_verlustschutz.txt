@@ -407777,3 +407777,7 @@
 67814590546311	heben	20.90	22.90	17.77	2026-12-03	fahrradsattel-kissen-aus-silikon-6344de
 67814590579079	heben	20.90	22.90	17.77	2026-12-03	fahrradsattel-kissen-aus-silikon-6344de
 67841579483527	heben	18.90	19.90	15.75	2026-12-03	mini-mikrofon-fur-live-streams-mit-stander-985152
+67822182400391	heben	21.90	28.90	22.43	2026-12-03	kompakter-tragbarer-luftreiniger-614912
+67822182433159	heben	21.90	28.90	22.43	2026-12-03	kompakter-tragbarer-luftreiniger-614912
+67822182465927	heben	21.90	28.90	22.43	2026-12-03	kompakter-tragbarer-luftreiniger-614912
+67822182498695	heben	21.90	28.90	22.43	2026-12-03	kompakter-tragbarer-luftreiniger-614912
