@@ -174,13 +174,16 @@
 
   // Seite: Zugang wiederherstellen
   function zugang() {
-    var f = $("#zugang-form"), m = $("#meld");
+    var f = $("#zugang-form"), m = $("#meld"), knopf = $("button[type=\"submit\"]", f), weiter = $("#z-weiter"), laeuft = false;
     f.addEventListener("submit", function (e) {
-      e.preventDefault(); meld(m, "Wird geprüft …");
+      e.preventDefault(); if (laeuft) return;
+      laeuft = true; knopf.disabled = true; var alt = knopf.textContent; knopf.textContent = "Zugang wird geprüft …";
+      weiter.hidden = true; weiter.removeAttribute("href"); meld(m, "Wird geprüft …");
       api("helfer-zugang", { email: $("#z-email").value, rechnung: $("#z-rechnung").value }).then(function (j) {
+        laeuft = false; knopf.disabled = false; knopf.textContent = alt;
         if (!j.ok) { meld(m, j.fehler || "Fehler.", "fehler"); return; }
         speicher(KEY, j.schluessel); meld(m, "Zugang wiederhergestellt. Dein alter Zugang gilt nicht mehr.", "gut");
-        $("#z-weiter").hidden = false; $("#z-weiter").href = "/ki-helfer-app.html#k=" + encodeURIComponent(j.schluessel);
+        weiter.hidden = false; weiter.href = "/ki-helfer-app.html#k=" + encodeURIComponent(j.schluessel);
       });
     });
   }
