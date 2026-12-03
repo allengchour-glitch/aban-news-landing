@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 16:14 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 17:15 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 168 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 65 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 169 · **103 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 85, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 65 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -108,3 +108,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Multifunktions-Obstsaftpresse aus Edelstahl (`multifunktions-obstsaftpresse-aus-edelstahl-11a649`) | 2 | 2 | 16.46–19.33 | 53.90 | Rose gold, Space silver |
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
+| Perlenbrosche mit Gold-Zirkon-Akzent (`perlenbrosche-mit-gold-zirkon-akzent-2c70f0`) | 2 | 2 | 24.73–26.52 | 37.90 | White, Gold |

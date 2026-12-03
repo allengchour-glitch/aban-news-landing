@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 16:14 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 17:15 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 181 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 26, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 180 · **119 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 25, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -23,7 +23,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Dekokissen für Sofa und Bett (`dekokissen-fur-sofa-und-bett-618600`) | 69 | 27 | 2.14–5.29 | 17.90 | Baby Bear-40x40cm Pillow With Core, Baby Bear-45 X45cm Pillow With Core, Baby Bear-50x50cm Pillow With Core, Cheering Duck Yellow-40x40cm Pillow With Core |
 | Faltbare Anti-Rutsch Yoga- und Fitnessmatte (`faltbare-anti-rutsch-yoga-und-fitnessmatte-612900`) | 62 | 38 | 6.17–9.7 | 45.90 | Sunset Yellow-183x68x0.15, Sunset Yellow-183x80x0.15, Colorful-183x68x0.15, Colorful-183x80x0.15 |
 | Sofa-Überzug einfarbig (`sofa-uberzug-einfarbig-608000`) | 60 | 60 | 4.74–7.81 | 26.90 |  wine ren-Single Seat 90x140cm,  wine ren-Double Seat 145x180cm,  wine ren-three sea t185x230cm,  wine ren-Four seat 235x300 |
-| Sofaüberzug aus Seersucker-Stoff (`sofauberzug-aus-seersucker-stoff-f01e6a`) | 58 | 56 | 11.38–18.78 | 27.90 | Dark Green-XL, Dark Blue-L, Blue-L, Wine Red-L |
 | Schnüffelball für Hunde und Katzen (`schnuffelball-fur-hunde-und-katzen-181696`) | 57 | 21 | 2.46–3.27 | 19.90 | Rainbow Color-20cm, Rainbow Color-15cm, Rainbow Color-10cm, Blue-20cm |
 | Lenkradbezug aus Leder (`lenkradbezug-aus-leder-602800`) | 56 | 56 | 3.02–3.02 | 20.90 | Black Dusk White-JEEP Compass, Black Dusk White-JEEP Free Light, Black Dusk White-Jeep Renegade, Black Dusk White-JeepWrangler |
 | Titanstahl-Adlerring mit Edelstein (`titanstahl-adlerring-mit-edelstein-639800`) | 56 | 56 | 2.11–2.28 | 14.90 | HR363 Steel Red Diamond-7, HR363 Steel Red Diamond-8, HR363 Steel Red Diamond-9, HR363 Steel Red Diamond-10 |
