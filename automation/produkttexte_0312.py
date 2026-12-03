@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""produkttexte_0312.py — vier kleine, belegte Textfehler auf Produktseiten (03.12.2026, Top-Landeseiten-QA, Bündel B26, Nachprüfung am Live-Stand und an der Admin-API).
+
+  · Gaming-Mauspad XXL «mit Motiv zur Wahl»: der Text beschreibt EIN Pad («misst 40 × 60 cm … Pflanzen- und Blumenmuster»), die Seite bietet 5 Motive × 5 Grössen (40 × 60 bis 50 × 80 cm), vorgewählt «Dunkle Geometrie».
+  · «Plüsch Alligator»: Beschreibung nur «1 Stück», Titel ohne Grösse (Nachbarn «Plüsch Hai 29 cm», «Plüsch Elefant 20 cm»); das Datenblatt der Seite sagt «Masse: 30cm», Marke Unitoys, Farbe grün.
+  · «Boho Resort-Set»: «9 Farben» im Text, Wähler und Auswahl haben 8; im Datenblatt steht «Hellgrau» (nicht wählbar; der Wähler hat «Hellgrün»). DE und FR (FR-Übersetzung aktuell, wird mit neuem Digest nachgezogen).
+  · «Weihnachts-Dekoration Acryl-Kristallzweig»: «ist als Weidenzweig-Schere gestaltet» (Maschinenübersetzung, «Schere» ist Unsinn).
+Nur diese Sätze; Editor-/Preis-/Lieferangaben bleiben. Vorher-Zustand je Produkt im Ledger `dropship/produkttexte-0312.json`; Rückweg `--zurueck` (stellt Titel und Beschreibung wieder her; FR: vorherigen Text neu registrieren).
+
+  python3 automation/produkttexte_0312.py               # Trockenlauf
+  SCHARF=1 python3 automation/produkttexte_0312.py      # schreibt, liest zurück
+  SCHARF=1 python3 automation/produkttexte_0312.py --zurueck
+  python3 automation/produkttexte_0312.py --selbsttest
+"""
+import json
+import os
+import re
+import sys
+import time
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+LEDGER = os.path.join(REPO, "dropship", "produkttexte-0312.json")
+
+S = "[   ]"      # schmales/normales Leerzeichen, wie in den Lieferantentexten
+H = "[‑-]"            # geschützter Bindestrich oder normaler
+
+PLAN = [
+    {"handle": "mauspad-mit-us-dollar-muster-40-60-cm-628900", "id": "gid://shopify/Product/16638858232199", "titel": None,
+     "de": [(re.compile(r"Das rechteckige Pad misst 40" + S + "cm" + S + "×" + S + "60" + S + "cm und ist aus zweiter Generation Diatom" + H + r"Oil gefertigt\. Das Pflanzen" + H + r" und Blumenmuster wird im modernen, simplen Stil gedruckt\."),
+             "Das rechteckige Pad gibt es in fünf Motiven (Dunkle Geometrie, Sternennacht, Blumen, Weltkarte, Höhenlinien) und fünf Grössen von 40 × 60 bis 50 × 80 cm und ist aus zweiter Generation Diatom‑Oil gefertigt. Das gewählte Motiv wird im modernen, schlichten Stil gedruckt.")],
+     "fr": None},
+    {"handle": "plusch-alligator-fga88595", "id": "gid://shopify/Product/15470078394753", "titel": ("Plüsch Alligator", "Plüsch Alligator 30 cm"),
+     "de": [(re.compile(r"^<p>1 Stück</p><h4>Details</h4>"), "<p>Plüsch-Alligator von Unitoys in Grün, ca. 30 cm. Lieferumfang: 1 Stück.</p><h4>Details</h4>")],
+     "fr": None},
+    {"handle": "boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose", "id": "gid://shopify/Product/15413083242881", "titel": None,
+     "de": [(re.compile(r"🎨 9 Farben · Grössen S–5XL"), "🎨 8 Farben · Grössen S–5XL"),
+            (re.compile(r"Weiss, Schwarz, Hellgrau, Pink, Orangerot, Weinrot, Dunkelblau, Hellblau u\. a\."), "Weiss, Schwarz, Pink, Orangerot, Weinrot, Dunkelblau, Hellblau, Hellgrün")],
+     "fr": [(re.compile(r"🎨 9 couleurs · Tailles S–5XL"), "🎨 8 couleurs · Tailles S–5XL"),
+            (re.compile(r"Blanc, Noir, Gris clair, Rose, Orange" + H + r"rouge, Bordeaux, Bleu foncé, Bleu clair, etc\."), "Blanc, Noir, Rose, Orange‑rouge, Bordeaux, Bleu foncé, Bleu clair, Vert clair")]},
+    {"handle": "weihnachts-dekoration-acryl-kristallzweig-612400", "id": "gid://shopify/Product/16603987476871", "titel": None,
+     "de": [(re.compile(r"ist als Weidenzweig-Schere gestaltet\."), "ist als Weidenzweig gestaltet.")],
+     "fr": None},
+]
+
+Q_P = 'query($i:ID!){ product(id:$i){ id handle title descriptionHtml } }'
+M_P = 'mutation($p:ProductUpdateInput!){ productUpdate(product:$p){ product{ id } userErrors{ field message } } }'
+Q_TR = 'query($i:ID!){ translatableResource(resourceId:$i){ translatableContent{ key value digest } translations(locale:"fr"){ key value outdated } } }'
+M_REG = 'mutation($i:ID!,$t:[TranslationInput!]!){ translationsRegister(resourceId:$i, translations:$t){ userErrors{ message field } } }'
+
+
+def anwenden(text, paare):
+    """Jede Regel muss GENAU einmal treffen (oder schon im Zielzustand stehen). Wirft ValueError."""
+    for rx, neu in paare:
+        n = len(rx.findall(text))
+        if n == 1:
+            text = rx.sub(lambda m: neu, text, count=1)
+        elif n == 0 and neu in text:
+            continue
+        else:
+            raise ValueError(f"{n}× statt 1×: {rx.pattern[:70]!r}")
+    return text
+
+
+def selbsttest():
+    f, n = [], [0]
+
+    def gleich(name, ist, soll):
+        n[0] += 1
+        if ist != soll:
+            f.append(f"{name}: {str(ist)[:90]!r} ≠ {str(soll)[:90]!r}")
+
+    def wirft(name, fn):
+        n[0] += 1
+        try:
+            fn()
+        except ValueError:
+            return
+        f.append(f"{name}: hätte ValueError werfen müssen")
+    mp = PLAN[0]["de"]
+    t = "<p>Für den Arbeitsplatz. Das rechteckige Pad misst 40 cm × 60 cm und ist aus zweiter Generation Diatom‑Oil gefertigt. Das Pflanzen‑ und Blumenmuster wird im modernen, simplen Stil gedruckt. Lieferumfang: 1x.</p>"
+    neu = anwenden(t, mp)
+    gleich("Mauspad: neuer Satz", "fünf Motiven" in neu and "Pflanzen" not in neu, True)
+    gleich("Mauspad: zweiter Lauf = unverändert", anwenden(neu, mp), neu)
+    gleich("Mauspad: Rest des Absatzes bleibt", "Lieferumfang: 1x." in neu and neu.startswith("<p>Für den Arbeitsplatz."), True)
+    wirft("Mauspad: Fundstelle fehlt", lambda: anwenden("nichts", mp))
+    al = PLAN[1]["de"]
+    gleich("Alligator: nur der Kopf-Absatz", anwenden("<p>1 Stück</p><h4>Details</h4><li>Lieferumfang: 1 Stück</li>", al).count("1 Stück"), 2)
+    gleich("Alligator: Titel mit Grösse", PLAN[1]["titel"][1], "Plüsch Alligator 30 cm")
+    bo = PLAN[2]["de"]
+    gleich("Boho DE: 8 Farben und Hellgrün statt Hellgrau", ("Hellgrau" in anwenden("🎨 9 Farben · Grössen S–5XL Weiss, Schwarz, Hellgrau, Pink, Orangerot, Weinrot, Dunkelblau, Hellblau u. a.", bo)), False)
+    frb = PLAN[2]["fr"]
+    gleich("Boho FR: 8 couleurs ohne «Gris clair»", "Gris clair" in anwenden("🎨 9 couleurs · Tailles S–5XL Blanc, Noir, Gris clair, Rose, Orange‑rouge, Bordeaux, Bleu foncé, Bleu clair, etc.", frb), False)
+    kz = PLAN[3]["de"]
+    gleich("Kristallzweig: kein «Schere» mehr", "Schere" in anwenden("und ist als Weidenzweig-Schere gestaltet.", kz), False)
+    alle = "".join(neu for p in PLAN for _, neu in p["de"] + (p["fr"] or []))
+    gleich("kein Eszett", "ß" in alle, False)
+    gleich("keine Preis-/Lieferangabe in den Ersätzen", any(w in alle for w in ("CHF", "Werktage", "Lieferzeit")), False)
+    print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
+    return 1 if f else 0
+
+
+def main(argv):
+    if "--selbsttest" in argv:
+        return selbsttest()
+    from kaufwille_zeile import gql
+    scharf = os.environ.get("SCHARF") == "1"
+    rueck = "--zurueck" in argv
+    ledger = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {}
+    rc = 0
+    for p in PLAN:
+        pr = gql(Q_P, {"i": p["id"]})["product"]
+        if not pr or pr["handle"] != p["handle"]:
+            print(f"{p['handle']}: nicht gefunden/Handle abweichend — übersprungen")
+            rc = rc or 3
+            continue
+        if rueck:
+            alt = ledger.get(p["handle"])
+            if not alt:
+                print(f"{p['handle'][:40]}: kein Vorher-Zustand im Ledger")
+                continue
+            neu_t, neu_d, fr_neu = alt["titel"], alt["descriptionHtml"], alt.get("fr_body")
+            print(f"{p['handle'][:40]}: zurück auf den Vorher-Zustand" + ("" if scharf else " (TROCKEN)"))
+        else:
+            try:
+                neu_d = anwenden(pr["descriptionHtml"], p["de"])
+            except ValueError as e:
+                print(f"{p['handle'][:40]}: ABBRUCH DE (fail-closed): {e}")
+                rc = rc or 3
+                continue
+            neu_t = pr["title"]
+            if p["titel"]:
+                if pr["title"] == p["titel"][0]:
+                    neu_t = p["titel"][1]
+                elif pr["title"] != p["titel"][1]:
+                    print(f"{p['handle'][:40]}: Titel weicht ab ({pr['title']!r}) — übersprungen")
+                    rc = rc or 3
+                    continue
+            fr_neu = None
+            fr_t = None
+            if p["fr"]:
+                tr = gql(Q_TR, {"i": p["id"]})["translatableResource"]
+                fr_t = next((t for t in tr["translations"] if t["key"] == "body_html"), None)
+                if fr_t and not fr_t["outdated"]:
+                    try:
+                        fr_neu = anwenden(fr_t["value"], p["fr"])
+                    except ValueError as e:
+                        print(f"{p['handle'][:40]}: ABBRUCH FR (fail-closed): {e}")
+                        rc = rc or 3
+                        continue
+                else:
+                    print(f"{p['handle'][:40]}: FR veraltet/fehlt — nicht angefasst")
+            print(f"{p['handle'][:40]}: Titel {'neu' if neu_t != pr['title'] else 'gleich'} · DE {'Änderung' if neu_d != pr['descriptionHtml'] else 'unverändert'} · FR {'Änderung' if fr_neu and fr_t and fr_neu != fr_t['value'] else '—'}" + ("" if scharf else " (TROCKEN)"))
+        if not scharf:
+            continue
+        if not rueck:
+            ledger[p["handle"]] = {"id": p["id"], "titel": pr["title"], "descriptionHtml": pr["descriptionHtml"], "fr_body": fr_t["value"] if (p["fr"] and fr_t) else None}
+            json.dump(ledger, open(LEDGER, "w"), ensure_ascii=False, indent=1)
+        eingabe = {"id": p["id"], "descriptionHtml": neu_d}
+        if neu_t != pr["title"]:
+            eingabe["title"] = neu_t
+        r = gql(M_P, {"p": eingabe})["productUpdate"]
+        if r["userErrors"]:
+            print("  FEHLER productUpdate", r["userErrors"])
+            rc = rc or 2
+            continue
+        ok = False
+        for _ in range(8):
+            time.sleep(2.5)
+            x = gql(Q_P, {"i": p["id"]})["product"]
+            ok = x["descriptionHtml"] == neu_d and x["title"] == neu_t
+            if ok:
+                break
+        print(("  RÜCKGELESEN ✓ " if ok else "  ⚠️ RÜCKLESEN FEHLT ") + p["handle"][:40])
+        rc = rc or (0 if ok else 2)
+        if fr_neu is not None and p["fr"]:
+            time.sleep(4)
+            tr = gql(Q_TR, {"i": p["id"]})["translatableResource"]
+            body_c = next(c for c in tr["translatableContent"] if c["key"] == "body_html")
+            rr = gql(M_REG, {"i": p["id"], "t": [{"locale": "fr", "key": "body_html", "value": fr_neu, "translatableContentDigest": body_c["digest"]}]})["translationsRegister"]
+            if rr["userErrors"]:
+                print("  FEHLER translationsRegister", rr["userErrors"])
+                rc = rc or 2
+            else:
+                ok2 = False
+                for _ in range(8):
+                    time.sleep(2.5)
+                    t2 = next((t for t in gql(Q_TR, {"i": p["id"]})["translatableResource"]["translations"] if t["key"] == "body_html"), None)
+                    ok2 = bool(t2) and t2["value"] == fr_neu and not t2["outdated"]
+                    if ok2:
+                        break
+                print(("  RÜCKGELESEN ✓ FR " if ok2 else "  ⚠️ RÜCKLESEN FR FEHLT ") + p["handle"][:40])
+                rc = rc or (0 if ok2 else 2)
+    if not scharf:
+        print("TROCKEN — SCHARF=1 schreibt")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
