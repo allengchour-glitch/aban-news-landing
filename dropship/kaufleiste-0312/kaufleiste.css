@@ -1,0 +1,17 @@
+  /* LX-KAUFLEISTE-0312 (02.12.2026): Handy-Leiste immer hoechstens eine Zeile je Angabe (Thermo-Strumpfhose: 114 statt 68 px, GEMESSEN) und ein Knopf, der sagt, was der Tipp tut: «Auswaehlen», solange er nur zur Auswahl springt; danach das Warenkorb-Symbol. Nur bei data-lx-leiste='an' (Rizinus-Seite ausgenommen) und nur bei lieferbarer Ausfuehrung (sonst bleibt der Theme-Text «Ausverkauft»). Ruecknahme: Block bis /LX-KAUFLEISTE-0312 loeschen. */
+  @media screen and (max-width: 749px) {
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__bar { gap: 10px; padding: 8px 10px; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__image { height: 48px; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__variant { margin: 0; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__price { white-space: nowrap; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .sticky-add-to-cart__button { width: auto; flex-shrink: 0; padding-inline: 14px; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-icon { display: none; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content { position: static; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; white-space: nowrap; font-weight: 600; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content > span { display: none !important; }
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content::before { content: 'Auswählen'; }
+    :lang(fr) sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-waehlen='true'] .add-to-cart-text__content::before { content: 'Choisir'; }
+  }
+  @media screen and (max-width: 349px) {
+    sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'] .sticky-add-to-cart__image { display: none; }
+  }
+  /* /LX-KAUFLEISTE-0312 */
