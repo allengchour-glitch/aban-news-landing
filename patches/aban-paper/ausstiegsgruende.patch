@@ -1,0 +1,644 @@
+diff --git a/tools/trading/krypto_bot/daytrading_performance.py b/tools/trading/krypto_bot/daytrading_performance.py
+index 31f1c861711713f14053fc3850b702788252c1bb..47a0d326b83b9f8956977170666c54cfc6e85dab 100644
+--- a/tools/trading/krypto_bot/daytrading_performance.py
++++ b/tools/trading/krypto_bot/daytrading_performance.py
+@@ -10,6 +10,10 @@ SYMBOLS=('BTCUSDT','ETHUSDT')
+ PAPER_SYMBOLS=SYMBOLS+('SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT')
+ STRATEGIES=('cross','breakout','pullback','reversion')
+ HISTORY_DAYS=366
++EXIT_REASON_BUCKETS = ('stop', 'target', 'time', 'manual', 'other')
++EXIT_REASON_BY_LABEL = {'Stop': 'stop', 'Nachgezogener Stop': 'stop', 'Ziel': 'target', 'Zeitlimit': 'time',
++                        'Beobachtung gestoppt': 'manual', 'Einzeln geschlossen': 'manual', 'Manuell': 'manual',
++                        'Stopp-Knopf': 'manual'}
+ try:ZURICH=ZoneInfo('Europe/Zurich')
+ except ZoneInfoNotFoundError:ZURICH=None
+ 
+@@ -44,6 +48,7 @@ class ClosedHistory:
+         self.first=None
+         self.opening=closed_day()
+         self.days={}
++        self.day_reasons = {}
+ 
+     def add(self,trade):
+         if self.zone is None:return
+@@ -54,6 +59,17 @@ class ClosedHistory:
+         target['wins']+=trade['net']>0;target['losses']+=trade['net']<0
+         if not finite(target['net']) or not finite(target['fees']):
+             raise ValueError('Tagesergebnis enthält einen Zahlenüberlauf.')
++        if day >= self.floor and self.day_reasons is not None:
++            label = trade.get('reason')
++            reason = EXIT_REASON_BY_LABEL.get(label, 'other') if isinstance(label, str) else 'other'
++            groups = self.day_reasons.setdefault(day, {})
++            group = groups.setdefault(reason, {'reason': reason, 'count': 0, 'net': 0., 'fees': 0.})
++            group['count'] += 1
++            group['net'] += trade['net']
++            group['fees'] += trade['fees']
++            # Der abgeglichene Verlauf bleibt verfügbar, falls nur eine Teilsumme überläuft.
++            if not finite(group['net']) or not finite(group['fees']):
++                self.day_reasons = None
+ 
+     def finish(self,journal_complete,cash_matched):
+         complete=journal_complete and cash_matched and self.zone is not None
+@@ -72,7 +88,11 @@ class ClosedHistory:
+             value=self.days.get(day,closed_day())
+             cumulative+=value['net']
+             if not finite(cumulative):raise ValueError('Gewinnverlauf enthält einen Zahlenüberlauf.')
+-            days.append({'date':day.isoformat(),**value,'cumulativeNet':cumulative})
++            row={'date':day.isoformat(),**value,'cumulativeNet':cumulative}
++            if self.day_reasons is not None:
++                groups = self.day_reasons.get(day, {})
++                row['exitReasons'] = [groups[reason] for reason in EXIT_REASON_BUCKETS if reason in groups]
++            days.append(row)
+             month=day.strftime('%Y-%m')
+             target=months.setdefault(month,{'month':month,'count':0,'net':0.,'fees':0.,'cumulativeNet':cumulative,
+                                             'partial':day.day!=1 or month==self.end.strftime('%Y-%m')})
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.css b/tools/trading/krypto_bot/daytrading_remote_view.css
+index 2736995b4ba8bb1a82a391a2fd771f12345a511f..068499315eed5864cd28d722dc7c2ea76801c644 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.css
++++ b/tools/trading/krypto_bot/daytrading_remote_view.css
+@@ -683,6 +683,54 @@ h1, h2, p {
+   font-size: 11px;
+ }
+ 
++.history-exits {
++  margin-top: 16px;
++  padding-top: 12px;
++  border-top: 1px solid var(--line);
++}
++
++.history-exits h3 {
++  margin: 0;
++  font-size: 13px;
++  line-height: 1.5;
++}
++
++.history-exit-list {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++.history-exit-row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
++  gap: 10px;
++  padding: 10px 0;
++  border-bottom: 1px solid var(--line);
++  font-size: 12px;
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++}
++
++.history-exit-row:last-child {
++  border-bottom: 0;
++}
++
++.history-exit-row span {
++  display: block;
++  color: var(--muted);
++  font-size: 11px;
++}
++
++.history-exit-money {
++  text-align: right;
++  font-variant-numeric: tabular-nums;
++}
++
++.history-exit-net {
++  font-size: 14px;
++}
++
+ @media (max-width:620px) {
+   .metrics, .wallet-values {
+     grid-template-columns: repeat(2,minmax(0,1fr));
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.html b/tools/trading/krypto_bot/daytrading_remote_view.html
+index a4d1a9257c51aa61ed27cd6e77f8b14ea23f1f62..2c0d0286fb2d784797d011136d357e346f89a9a7 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.html
++++ b/tools/trading/krypto_bot/daytrading_remote_view.html
+@@ -98,6 +98,12 @@
+       <label class="history-day-label" for="remote-history-day">Tag im Verlauf</label>
+       <input id="remote-history-day" type="range" min="0" max="0" value="0" disabled>
+       <p id="remote-history-opening" class="note"></p>
++      <section id="remote-history-exits" class="history-exits" aria-labelledby="remote-history-exits-title" hidden>
++        <h3 id="remote-history-exits-title">Ausstiegsgründe im Zeitraum</h3>
++        <p class="note">Netto in Papier-USDT · Gebühren bereits enthalten. Nur Abschlüsse im gewählten Zeitraum, ohne Übertrag.</p>
++        <ul id="remote-history-exit-reasons" class="history-exit-list"></ul>
++        <p id="remote-history-exits-empty" class="note" hidden>Keine Abschlüsse im gewählten Zeitraum.</p>
++      </section>
+       <details class="history-days"><summary>Tageswerte ansehen</summary><ol id="remote-history-days"></ol></details>
+     </div>
+     <p class="note">Papier-USDT · Die Kurve zeigt abgeschlossene Ergebnisse, keinen Kontowert und keine Rendite. Das gemeinsame Papierkonto hat einen eigenen Startzeitpunkt. Tage ohne Abschluss belegen keinen durchgehenden Botbetrieb.</p>
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.js b/tools/trading/krypto_bot/daytrading_remote_view.js
+index 4da3cb6f4f505fa881aee172f0cf4c8571a12602..babbcc54eb9aab3833fb1bbd484bbe08b0b25678 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.js
++++ b/tools/trading/krypto_bot/daytrading_remote_view.js
+@@ -5,6 +5,7 @@ const prices = new Intl.NumberFormat('de-CH', {maximumFractionDigits:8});
+ const clock = new Intl.DateTimeFormat('de-CH', {timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const stamp = new Intl.DateTimeFormat('de-CH', {timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const names = {cross:'Kreuzung 9/21',breakout:'Ausbruch',pullback:'Trend-Rücksetzer',reversion:'Bollinger-Rückkehr'};
++const exitReasonNames = {stop:'Stop',target:'Kursziel',time:'Zeitlimit',manual:'Stoppbefehl / manuell',other:'Übrige / unbekannt'};
+ const keys = new Map();
+ let data = null, busy = false, failed = false, walletSeen = false;
+ let historyReport = null, historyLoading = false, historyError = false;
+@@ -229,6 +230,22 @@ function near(a, b) {
+   return finite(a) && finite(b) && Math.abs(a-b) <= Math.max(1, Math.abs(a), Math.abs(b)) * 1e-8;
+ }
+ 
++// Optionale Zusatzdaten: Ein Fehler darf den bestätigten Ergebnisverlauf nicht verwerfen.
++function validatedExitReasons(day) {
++  if (!Array.isArray(day.exitReasons) || day.exitReasons.length > 5) return null;
++  const seen = new Set(), rows = [];
++  let trades = 0, net = 0, fees = 0;
++  for (const row of day.exitReasons) {
++    if (!record(row) || typeof row.reason !== 'string' || !Object.hasOwn(exitReasonNames,row.reason) ||
++        seen.has(row.reason) || !count(row.count) || row.count === 0 || !finite(row.net) ||
++        !finite(row.fees) || row.fees < 0) return null;
++    seen.add(row.reason);
++    trades += row.count; net += row.net; fees += row.fees;
++    rows.push({reason:row.reason, count:row.count, net:row.net, fees:row.fees});
++  }
++  return count(trades) && trades === day.count && near(net,day.net) && near(fees,day.fees) ? rows : null;
++}
++
+ function validatedHistory(value, now = Date.now()) {
+   if (!record(value) || value.available !== true || value.paperOnly !== true ||
+       value.timezone !== 'Europe/Zurich' || !Number.isSafeInteger(value.createdAt) ||
+@@ -236,7 +253,7 @@ function validatedHistory(value, now = Date.now()) {
+       !finite(value.closedNet) || !count(value.openingCount) || !finite(value.openingNet) ||
+       value.openingCount === 0 && value.openingNet !== 0 ||
+       !Array.isArray(value.days) || !value.days.length || value.days.length > 366) return null;
+-  let totalCount = value.openingCount, net = value.openingNet, previous = null;
++  let totalCount = value.openingCount, net = value.openingNet, previous = null, exitReasonsComplete = true;
+   const days = [];
+   for (const day of value.days) {
+     if (!record(day)) return null;
+@@ -247,14 +264,16 @@ function validatedHistory(value, now = Date.now()) {
+     totalCount += day.count;
+     net += day.net;
+     if (!count(totalCount) || !finite(net)) return null;
+-    days.push({date:day.date, count:day.count, net:day.net, fees:day.fees});
++    const exitReasons = validatedExitReasons(day);
++    if (exitReasons === null) exitReasonsComplete = false;
++    days.push({date:day.date, count:day.count, net:day.net, fees:day.fees, exitReasons});
+     previous = date;
+   }
+   if (days.at(-1).date !== zurichDate(value.createdAt) ||
+       totalCount !== value.closedTrades || !near(net, value.closedNet)) return null;
+   return {
+     createdAt:value.createdAt, closedTrades:value.closedTrades, closedNet:value.closedNet,
+-    openingCount:value.openingCount, openingNet:value.openingNet, days
++    openingCount:value.openingCount, openingNet:value.openingNet, days, exitReasonsComplete
+   };
+ }
+ 
+@@ -274,7 +293,19 @@ function historyPeriod(report, range) {
+     return {...day, cumulative};
+   });
+   if (![net, fees, openingNet, cumulative].every(finite) || !count(trades)) return null;
+-  return {days, openingNet, openingCount, net, fees, count:trades};
++  let exitReasons = null;
++  if (report.exitReasonsComplete) {
++    const totals = Object.fromEntries(Object.keys(exitReasonNames).map(reason => [reason,{reason,count:0,net:0,fees:0}]));
++    for (const day of days) {
++      for (const row of day.exitReasons) {
++        const total = totals[row.reason];
++        total.count += row.count; total.net += row.net; total.fees += row.fees;
++      }
++    }
++    exitReasons = validatedExitReasons({count:trades,net,fees,
++      exitReasons:Object.values(totals).filter(row => row.count > 0)});
++  }
++  return {days, openingNet, openingCount, net, fees, count:trades, exitReasons};
+ }
+ 
+ function marketBasis(value) {
+@@ -298,6 +329,24 @@ function historyDayRow(day) {
+   return item;
+ }
+ 
++function historyExitRow(row) {
++  const item = node('li',undefined,'history-exit-row');
++  item.dataset.reason = row.reason;
++  const description = node('div'), result = node('div',undefined,'history-exit-money');
++  description.append(node('strong',exitReasonNames[row.reason]),
++    node('span',row.count + (row.count === 1 ? ' Abschluss' : ' Abschlüsse'),'history-exit-count'));
++  result.append(node('strong',signed(row.net),'history-exit-net '+signClass(row.net)),
++    node('span','Gebühren '+money.format(row.fees),'history-exit-fees'));
++  item.append(description,result);
++  return item;
++}
++
++function renderExitReasons(rows) {
++  $('remote-history-exits').hidden = rows === null;
++  $('remote-history-exits-empty').hidden = rows === null || rows.length !== 0;
++  replace('remote-history-exit-reasons',rows || [],historyExitRow);
++}
++
+ function selectHistoryDay(index) {
+   if (!historyView) return;
+   const selected = Math.max(0, Math.min(historyView.days.length-1, index));
+@@ -379,6 +428,7 @@ function renderHistory(current, now) {
+   $('remote-history-status').dataset.state = period ? 'confirmed' : 'unknown';
+   $('remote-history-content').hidden = !period;
+   if (!period) {
++    renderExitReasons(null);
+     if (!historyView) return;
+     historyView = null;
+     for (const id of ['remote-history-net','remote-history-count','remote-history-fees']) text(id,'—');
+@@ -396,6 +446,7 @@ function renderHistory(current, now) {
+     (period.count === 0 ? ' · keine gespeicherten Abschlüsse.' : '.'));
+   text('remote-history-opening','Übertrag vor dem Zeitraum: ' + signed(period.openingNet) +
+     ' Papier-USDT aus ' + period.openingCount + ' früheren Abschlüssen. Die Kurve beginnt bei diesem Übertrag.');
++  renderExitReasons(period.exitReasons);
+   replace('remote-history-days',[...period.days].reverse(),historyDayRow);
+   const slider = $('remote-history-day');
+   slider.max = String(period.days.length-1); slider.disabled = period.days.length < 2;
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.py b/tools/trading/krypto_bot/daytrading_remote_view.py
+index 14df52b22b32fb80064fb71ec42f391cf4d82f24..5cf97dc2be96cc2c492ae4ee3c42ae50287ce7f2 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/daytrading_remote_view.py
+@@ -12,6 +12,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
+ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+ 
+ from daytrading_diagnose import diagnose
++from daytrading_performance import EXIT_REASON_BUCKETS
+ from daytrading_remote_analysis import CHECKS
+ 
+ 
+@@ -371,6 +372,32 @@ def history_sum(values):
+         raise ValueError('Verlaufssumme außerhalb des Zahlenbereichs.') from None
+ 
+ 
++def project_history_exit_reasons(raw, day):
++    """Optionale Ausstiegsgründe nur bei vollständigem Tagesabgleich zeigen."""
++    order = EXIT_REASON_BUCKETS
++    if not isinstance(raw, list) or len(raw) > len(order):
++        return None
++    groups = {}
++    try:
++        for item in raw:
++            item = record(item)
++            reason = item.get('reason')
++            if not isinstance(reason, str) or reason not in order or reason in groups:
++                return None
++            trades = history_count(item.get('count'))
++            net, fees = history_money(item.get('net')), history_money(item.get('fees'))
++            if trades == 0 or fees < 0:
++                return None
++            groups[reason] = {'reason': reason, 'count': trades, 'net': net, 'fees': fees}
++        if sum(group['count'] for group in groups.values()) != day['count']:
++            return None
++        history_equal(history_sum(group['net'] for group in groups.values()), day['net'])
++        history_equal(history_sum(group['fees'] for group in groups.values()), day['fees'])
++    except (ValueError, TypeError, OverflowError):
++        return None
++    return [groups[reason] for reason in order if reason in groups]
++
++
+ def project_history(report, state, now):
+     """Nur den abgeglichenen Verlauf projizieren, ohne Journal-/Kontrollfelder."""
+     dashboard = project_status(state, now)
+@@ -456,6 +483,11 @@ def project_history(report, state, now):
+         raise ValueError('Erster Abschlusstag unbestätigt.')
+     history_equal(history_sum([opening_net, *(item['net'] for item in projected)]), net)
+     history_equal(history_sum([opening_fees, *(item['fees'] for item in projected)]), fees)
++    reasons = [project_history_exit_reasons(item.get('exitReasons'), day) for item, day in zip(days, projected)]
++    # Alte oder teilweise bestätigte Quellen dürfen den vorhandenen Verlauf nicht entwerten.
++    if all(group is not None for group in reasons):
++        for day, group in zip(projected, reasons):
++            day['exitReasons'] = group
+     return {'available': True, 'paperOnly': True, 'createdAt': created, 'timezone': 'Europe/Zurich',
+             'closedTrades': total, 'closedNet': net, 'openingCount': opening_count,
+             'openingNet': opening_net, 'days': projected}
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index f71e0a45cefe30541c9a9ec1761ca3f2580b352b..2a7c195c300e34e74bee95f7d5b36c09c05eee0c 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -1104,6 +1104,10 @@ class HttpTests(ServiceFixture):
+             self.assertEqual(history['closedTrades'], snapshot['closedTrades'])
+             self.assertAlmostEqual(history['closedNet'], snapshot['closedNet'])
+             self.assertEqual(sum(day['count'] for day in history['days']), snapshot['closedTrades'])
++            reasons = [reason for day in history['days'] for reason in day['exitReasons']]
++            self.assertEqual({reason['reason'] for reason in reasons}, {'manual'})
++            self.assertEqual(sum(reason['count'] for reason in reasons), snapshot['closedTrades'])
++            self.assertAlmostEqual(sum(reason['net'] for reason in reasons), history['closedNet'])
+ 
+             with self.service.db:
+                 self.service.db.execute("DELETE FROM journal WHERE id=(SELECT MIN(id) FROM journal WHERE type='exit')")
+diff --git a/tools/trading/krypto_bot/test_daytrading_performance.py b/tools/trading/krypto_bot/test_daytrading_performance.py
+index 9a0ca5687172c28bb772c0a97123df187aa3328c..a67198a787abdfc5d376953d0e125ff99a5ea1f4 100644
+--- a/tools/trading/krypto_bot/test_daytrading_performance.py
++++ b/tools/trading/krypto_bot/test_daytrading_performance.py
+@@ -4,7 +4,7 @@ from datetime import datetime, timezone
+ import json
+ import unittest
+ from unittest.mock import patch
+-from daytrading_performance import performance_report,SYMBOLS,STRATEGIES
++from daytrading_performance import ClosedHistory, performance_report, SYMBOLS, STRATEGIES
+ 
+ T=1800000000000
+ KEYS={(s,r):0 for s in SYMBOLS for r in STRATEGIES}
+@@ -102,6 +102,41 @@ def dated_report(events,created='2026-11-21T18:00:00Z',balances=None,expected=No
+ 
+ 
+ class ClosedHistoryTests(unittest.TestCase):
++    def test_exit_reasons_group_closed_amounts_in_zurich_without_echoing_raw_reasons(self):
++        cases = [('Stop', -1, .125), ('Nachgezogener Stop', 2, .25), ('Ziel', 3, .5), ('Zeitlimit', -.5, .25),
++                 ('Beobachtung gestoppt', -.25, .125), ('Einzeln geschlossen', 0, .125), ('Manuell', 1, .25),
++                 ('Stopp-Knopf', -1, .25), ('private-legacy-label', 2, .125), (None, 0, .125), ([], -.25, .25)]
++        events = []
++        for index, (reason, net, fees) in enumerate(cases, 1):
++            item = dated_event(index, net, '2026-11-20T23:30:00Z', fees=fees)
++            if reason is not None:
++                item[1]['trade']['reason'] = reason
++            events.append(item)
++        report = dated_report(events)
++        row, = report['history']['days']
++        self.assertEqual(row['date'], '2026-11-21')
++        self.assertEqual(row['exitReasons'], [
++            {'reason': 'stop', 'count': 2, 'net': 1., 'fees': .375},
++            {'reason': 'target', 'count': 1, 'net': 3., 'fees': .5},
++            {'reason': 'time', 'count': 1, 'net': -.5, 'fees': .25},
++            {'reason': 'manual', 'count': 4, 'net': -.25, 'fees': .75},
++            {'reason': 'other', 'count': 3, 'net': 1.75, 'fees': .5},
++        ])
++        for key in ('count', 'net', 'fees'):
++            self.assertEqual(sum(group[key] for group in row['exitReasons']), row[key])
++        self.assertNotIn('private-legacy-label', json.dumps(report))
++
++    def test_overflow_in_exit_reason_subtotal_preserves_verified_daily_totals(self):
++        moment = utc_ms('2026-11-21T12:00:00Z')
++        history = ClosedHistory(moment)
++        for net, reason in ((1e308, 'Stop'), (-1e308, 'Ziel'), (1e308, 'Stop')):
++            history.add({'closed': moment, 'net': net, 'fees': 0., 'reason': reason})
++        result = history.finish(journal_complete=True, cash_matched=True)
++        row, = result['days']
++        self.assertTrue(result['complete'])
++        self.assertEqual((row['net'], row['count']), (1e308, 3))
++        self.assertNotIn('exitReasons', row)
++
+     def test_daily_net_includes_fees_once_and_sorting_uses_exit_date(self):
+         events=[dated_event(1,3,'2026-11-20T23:30:00Z',fees=.25),
+                 dated_event(2,-1,'2026-11-19T12:00:00Z',fees=.4),
+@@ -141,9 +176,12 @@ class ClosedHistoryTests(unittest.TestCase):
+                 dated_event(2,-5,'2025-11-20T22:59:59Z',fees=.25),
+                 dated_event(3,-2,'2025-11-20T23:00:00Z',fees=.3),
+                 dated_event(4,3,'2026-11-21T12:00:00Z',fees=.4)]
++        for (_, payload), reason in zip(events, ('Manuell', 'Zeitlimit', 'Stop', 'Ziel')):
++            payload['trade']['reason'] = reason
+         report=dated_report(events);h=report['history']
+         self.assertEqual((h['startDate'],h['endDate']),('2025-11-21','2026-11-21'))
+         self.assertEqual(len(h['days']),366);self.assertEqual(len(h['months']),13)
++        self.assertEqual([group['reason'] for day in h['days'] for group in day['exitReasons']], ['stop', 'target'])
+         self.assertEqual((h['openingCount'],h['openingNet']), (2,15))
+         self.assertEqual((h['openingWins'],h['openingLosses']), (1,1))
+         self.assertAlmostEqual(h['openingFees'],.75)
+@@ -168,7 +206,8 @@ class ClosedHistoryTests(unittest.TestCase):
+         self.assertTrue(h['complete']);self.assertEqual(h['startDate'],h['endDate'])
+         self.assertEqual(h['openingNet'],0);self.assertEqual(h['openingCount'],0)
+         self.assertEqual((h['openingWins'],h['openingLosses']), (0,0))
+-        self.assertEqual(h['days'],[{'date':'2026-11-21','count':0,'net':0.,'fees':0.,'wins':0,'losses':0,'cumulativeNet':0.}])
++        self.assertEqual(h['days'],[{'date':'2026-11-21','count':0,'net':0.,'fees':0.,'wins':0,'losses':0,
++                                    'cumulativeNet':0.,'exitReasons':[]}])
+ 
+     def test_unreconciled_or_missing_journal_produces_no_false_zero_curve(self):
+         events=[dated_event(1,1,'2026-11-21T12:00:00Z')]
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+index 48247951a70b424391478d0e3b1cde591963cb1e..aa825982aa825588f8b68c7ad2530531d6b14e7f 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+@@ -10,13 +10,40 @@ const today = new Intl.DateTimeFormat('en-CA', {
+   timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit'
+ }).format(new Date(createdAt));
+ const money = new Intl.NumberFormat('de-CH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
++const reasonLabels = {stop:'Stop',target:'Kursziel',time:'Zeitlimit',manual:'Stoppbefehl / manuell',other:'Übrige / unbekannt'};
+ const days = Array.from({length: 366}, (_, index) => {
+   const date = new Date(Date.parse(today + 'T00:00:00Z') - (365 - index) * 86400000).toISOString().slice(0, 10);
+-  const count = index % 5 === 0 ? 0 : 1;
+-  return {date, count, net: count * (index % 3 === 0 ? -0.5 : 1.25), fees: count * 0.125};
++  const count = index % 5 === 0 ? 0 : index % 11 === 0 ? 2 : 1;
++  const net = index % 3 === 0 ? -0.5 : 1.25;
++  const exitReasons = Array.from({length:count},(_,offset) => ({
++    reason:Object.keys(reasonLabels)[(index%7+offset)%5],count:1,net,fees:0.125
++  }));
++  return {date, count, net: count * net, fees: count * 0.125, exitReasons};
+ });
+ const closedTrades = 4 + days.reduce((sum, day) => sum + day.count, 0);
+ const closedNet = 12.5 + days.reduce((sum, day) => sum + day.net, 0);
++
++function historyDays(mode) {
++  return days.map((source,index) => {
++    const {exitReasons,...day} = source;
++    if (mode === 'legacy' || mode === 'mixed' && index === 0) return day;
++    if (mode === 'empty') return {...day,count:0,net:0,fees:0,exitReasons:[]};
++    const rows = exitReasons.map(row => ({...row}));
++    if (index === 11) {
++      if (mode === 'count') rows[0].count++;
++      if (mode === 'net') rows[0].net += 0.5;
++      if (mode === 'fees') rows[0].fees += 0.25;
++      if (mode === 'duplicate') rows[1].reason = rows[0].reason;
++      if (mode === 'unknown') rows[0].reason = 'private-fixture-reason';
++      if (mode === 'malformed') rows[0].net = String(rows[0].net);
++      if (mode === 'negative-fees') rows[0].fees = -0.125;
++      if (mode === 'zero-count') rows[0].count = 0;
++      if (mode === 'null') return {...day,exitReasons:null};
++    }
++    return {...day,exitReasons:rows};
++  });
++}
++
+ const assets = new Map([
+   ['/', ['daytrading_remote_view.html', 'text/html']],
+   ['/daytrading_remote_view.css', ['daytrading_remote_view.css', 'text/css']],
+@@ -89,6 +116,7 @@ async function checkHistory() {
+     let reads = 0;
+     let addedTrade = false;
+     let reportAvailable = true;
++    let historyMode = 'confirmed';
+     let holdMode = 'open';
+     let decisionMode = 'absent';
+     let rejectionMode = 'absent';
+@@ -163,7 +191,10 @@ async function checkHistory() {
+           reads++;
+           return reportAvailable ? route.fulfill({json: {
+             available: true, paperOnly: true, createdAt, timezone: 'Europe/Zurich',
+-            closedTrades, closedNet, openingCount: 4, openingNet: 12.5, days
++            closedTrades, closedNet,
++            openingCount:historyMode === 'empty' ? closedTrades : 4,
++            openingNet:historyMode === 'empty' ? closedNet : 12.5,
++            days:historyDays(historyMode)
+           }}) : route.fulfill({status: 503, json: {available: false, paperOnly: true}});
+         }
+         const asset = assets.get(url.pathname);
+@@ -315,8 +346,10 @@ async function checkHistory() {
+     await page.locator('#remote-decision').waitFor({state:'hidden'});
+     assert.equal(await page.locator('#remote-bot-state').textContent(), 'Papierbot läuft');
+     const chart = page.locator('#remote-history-content');
++    const exits = page.locator('#remote-history-exits');
+     assert.equal(reads, 0);
+     assert.equal(await chart.isHidden(), true);
++    assert.equal(await exits.isHidden(), true);
+     await page.locator('#remote-history-load').click();
+     await chart.waitFor();
+     assert.equal(reads, 1);
+@@ -333,25 +366,75 @@ async function checkHistory() {
+       assert.equal(await page.locator('#remote-history-fees').textContent(), money.format(fees));
+       assert.equal(await preset.getAttribute('aria-pressed'), 'true');
+       assert.equal(reads, 1);
++      assert.ok(await exits.isVisible());
++      const totals = {};
++      for (const day of period) {
++        for (const row of day.exitReasons) {
++          const total = totals[row.reason] ||= {count:0,net:0,fees:0};
++          total.count += row.count; total.net += row.net; total.fees += row.fees;
++        }
++      }
++      const rendered = page.locator('#remote-history-exit-reasons > li');
++      assert.equal(await rendered.count(), Object.keys(totals).length);
++      for (const [reason,total] of Object.entries(totals)) {
++        const row = page.locator(`#remote-history-exit-reasons > li[data-reason="${reason}"]`);
++        assert.ok((await row.textContent()).includes(reasonLabels[reason]));
++        assert.equal(await row.locator('.history-exit-count').textContent(),
++          total.count + (total.count === 1 ? ' Abschluss' : ' Abschlüsse'));
++        assert.equal(await row.locator('.history-exit-net').textContent(),
++          (total.net > 0 ? '+' : '') + money.format(total.net));
++        assert.equal(await row.locator('.history-exit-fees').textContent(),'Gebühren '+money.format(total.fees));
++      }
++      assert.equal(Object.values(totals).reduce((sum,row) => sum+row.count,0),count,
++        'Gründe zählen nur ausgewählte Abschlüsse, ohne den Übertrag.');
+     }
+     assert.ok(await page.locator('#remote-history-chart').isVisible());
+     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+     await page.locator('#remote-history').screenshot({path: '/tmp/aban-unterwegs-verlauf-320.png'});
++    await exits.screenshot({path:'/tmp/aban-unterwegs-ausstiegsgruende-320.png'});
++
++    for (const mode of ['legacy','mixed','count','net','fees','duplicate','unknown','malformed','negative-fees','zero-count','null']) {
++      historyMode = mode;
++      await page.locator('#remote-history-load').click();
++      await page.waitForFunction(() => !document.getElementById('remote-history-load').disabled);
++      assert.ok(await chart.isVisible(), 'Bestätigter Verlauf bleibt bei optionalem Fehler: '+mode);
++      assert.equal(await page.locator('#remote-history-status').getAttribute('data-state'),'confirmed');
++      assert.equal(await exits.isHidden(),true,'Optionale Ausstiegsdaten unbestätigt: '+mode);
++      assert.equal(await page.locator('#remote-history-exit-reasons > li').count(),0);
++      assert.equal(await page.locator('#remote-history-count').textContent(),String(closedTrades-4));
++      assert.equal(await page.locator('#remote-history-net').textContent(),'+'+money.format(closedNet-12.5));
++      assert.doesNotMatch(await page.locator('#remote-history').textContent(),/private-fixture-reason/);
++    }
++    historyMode = 'empty';
++    await page.locator('#remote-history-load').click();
++    await page.waitForFunction(() => !document.getElementById('remote-history-load').disabled);
++    assert.ok(await exits.isVisible());
++    assert.ok(await page.locator('#remote-history-exits-empty').isVisible());
++    assert.equal(await page.locator('#remote-history-exit-reasons > li').count(),0);
++    assert.equal(await page.locator('#remote-history-count').textContent(),'0');
++    assert.equal(await page.locator('#remote-history-net').textContent(),'0.00');
++    historyMode = 'confirmed';
++    await page.locator('#remote-history-load').click();
++    await page.waitForFunction(() => !document.getElementById('remote-history-load').disabled);
++    assert.ok(await exits.isVisible());
++    assert.equal(await page.locator('#remote-history-exits-empty').isHidden(),true);
++    const completedReads = reads;
+ 
+     addedTrade = true;
+     await page.locator('#remote-refresh').click();
+     await chart.waitFor({state: 'hidden'});
+     assert.match(await page.locator('#remote-history-status').textContent(), /erneut laden/i);
+-    assert.equal(reads, 1);
++    assert.equal(reads, completedReads);
++    assert.equal(await exits.isHidden(),true,'Neue Abschlüsse verwerfen auch die alte Ausstiegsstatistik.');
+ 
+     reportAvailable = false;
+     await page.locator('#remote-history-load').click();
+     await page.waitForFunction(() => !document.getElementById('remote-history-load').disabled);
+     assert.equal(await chart.isHidden(), true);
+-    assert.equal(reads, 2);
++    assert.equal(reads, completedReads+1);
+     assert.deepEqual(unexpected, []);
+     assert.deepEqual(errors, []);
+-    console.log('ABAN Unterwegs: echter projizierter Journalausschluss mit statischen Gründen, unabhängig von Scan/Pause und verborgen bei altem Dienststand; Einstiegsdiagnose, Hold, Verlauf, 320 Pixel.');
++    console.log('ABAN Unterwegs: Ausstiegsgründe für 7/30/90/366 Tage ohne Übertrag, Legacy/fehlerhafte Zusatzdaten erhalten den Verlauf; Journalausschluss, Einstiegsdiagnose, Hold und 320 Pixel grün.');
+   } finally {
+     await browser.close();
+   }
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_view.py b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+index 8c1ba1173efdcd7b98f07206234b1084a341c96a..ef8d5fd9e8a6ec358941c1db3899abcfd9acc987 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+@@ -315,9 +315,76 @@ class HistoryTests(unittest.TestCase):
+         self.assertEqual(sum(row['count'] for row in result['days']), 2)
+         self.assertAlmostEqual(sum(row['fees'] for row in result['days']), .3)
+         for row in result['days']:
+-            self.assertEqual(set(row), {'date', 'count', 'net', 'fees'})
++            self.assertTrue({'date', 'count', 'net', 'fees'} <= set(row) <= {'date', 'count', 'net', 'fees', 'exitReasons'})
+         self.assertNotRegex(json.dumps(result), 'controlToken|synthetic-sensitive|journal|private|settings|positionKey')
+ 
++    def test_exit_reasons_project_only_reconciled_fields_in_canonical_order(self):
++        report, state = history_fixture([(NOW - 60000, net, .1) for net in (-1, 3, -.5, .25, 0)])
++        day = report['history']['days'][0]
++        groups = [{'reason': reason, 'count': 1, 'net': net, 'fees': .1, 'private': 'not-projected'}
++                  for reason, net in zip(('stop', 'target', 'time', 'manual', 'other'), (-1, 3, -.5, .25, 0))]
++        day['exitReasons'] = list(reversed(groups))
++        original = copy.deepcopy(report)
++        result = view.project_history(report, state, NOW)
++        expected = [{key: group[key] for key in ('reason', 'count', 'net', 'fees')} for group in groups]
++        self.assertEqual(result['days'][0]['exitReasons'], expected)
++        self.assertEqual(result['closedNet'], 1.75)
++        self.assertNotIn('not-projected', json.dumps(result))
++        self.assertEqual(report, original)
++
++    def test_zero_trade_days_have_confirmed_empty_reason_groups(self):
++        report, state = history_fixture([(NOW - 2 * 86400000, 1, .1)])
++        for day in report['history']['days']:
++            day['exitReasons'] = ([{'reason': 'other', 'count': day['count'], 'net': day['net'], 'fees': day['fees']}]
++                                  if day['count'] else [])
++        result = view.project_history(report, state, NOW)
++        self.assertEqual(result['days'][0]['exitReasons'][0]['reason'], 'other')
++        self.assertTrue(all(day['exitReasons'] == [] for day in result['days'][1:]))
++
++    def test_legacy_history_without_exit_reasons_preserves_scalar_result(self):
++        report, state = history_fixture([(NOW - 86400000, 1, .1), (NOW - 60000, -1, .2)])
++        for day in report['history']['days']:
++            day.pop('exitReasons', None)
++        result = view.project_history(report, state, NOW)
++        self.assertTrue(result['available'])
++        self.assertEqual((result['closedTrades'], result['closedNet']), (2, 0))
++        self.assertTrue(all(set(day) == {'date', 'count', 'net', 'fees'} for day in result['days']))
++
++    def test_partial_or_malformed_reasons_hide_all_attributions_only(self):
++        original, state = history_fixture([(NOW - 2 * 86400000, 1, .1), (NOW - 60000, 2, .2)])
++        for day in original['history']['days']:
++            day['exitReasons'] = ([{'reason': 'target', 'count': day['count'], 'net': day['net'], 'fees': day['fees']}]
++                                  if day['count'] else [])
++        baseline = view.project_history(original, state, NOW)
++        for day in baseline['days']:
++            day.pop('exitReasons')
++        mutations = [lambda days: days[-1].pop('exitReasons'),
++                     lambda days: days[1].pop('exitReasons'),
++                     lambda days: days[-1].update(exitReasons=None),
++                     lambda days: days[-1].update(exitReasons=[]),
++                     lambda days: days[-1].update(exitReasons={}),
++                     lambda days: days[-1]['exitReasons'].append(copy.deepcopy(days[-1]['exitReasons'][0])),
++                     lambda days: days[-1]['exitReasons'][0].update(reason='private-unknown-reason'),
++                     lambda days: days[-1]['exitReasons'][0].update(reason=[]),
++                     lambda days: days[-1]['exitReasons'][0].update(count=True),
++                     lambda days: days[-1]['exitReasons'][0].update(count=0),
++                     lambda days: days[-1]['exitReasons'][0].update(count=-1),
++                     lambda days: days[-1]['exitReasons'][0].update(count=1.0),
++                     lambda days: days[-1]['exitReasons'][0].update(count=2**53),
++                     lambda days: days[-1]['exitReasons'][0].update(net=3),
++                     lambda days: days[-1]['exitReasons'][0].update(net=float('nan')),
++                     lambda days: days[-1]['exitReasons'][0].update(net=10**1000),
++                     lambda days: days[-1]['exitReasons'][0].update(fees=-1),
++                     lambda days: days[-1]['exitReasons'][0].update(fees=float('inf')),
++                     lambda days: days[-1]['exitReasons'][0].update(fees=.3),
++                     lambda days: days[-1].update(exitReasons=[None]),
++                     lambda days: days[-1].update(exitReasons=days[-1]['exitReasons'] * 6)]
++        for index, mutate in enumerate(mutations):
++            report = copy.deepcopy(original)
++            mutate(report['history']['days'])
++            with self.subTest(index=index):
++                self.assertEqual(view.project_history(report, state, NOW), baseline)
++
+     def test_history_is_requested_once_before_short_status(self):
+         report, state = history_fixture()
+         with patch.object(view.time, 'time', return_value=NOW / 1000), patch.object(view, 'read_paper_json', side_effect=[report, state]) as read:

@@ -104,3 +104,14 @@ Getestete Basis ist `70cbeb4b2e77857ed4189a8751f962d577ada960` oder der Stand na
 git apply --check /pfad/zum/letzter-einstiegsausschluss.patch
 git apply /pfad/zum/letzter-einstiegsausschluss.patch
 ```
+
+## Ergebnis nach Ausstiegsgrund
+
+`ausstiegsgruende.patch` ergänzt den Handy-Ergebnisverlauf um Netto, Abschlüsse und enthaltene Gebühren je Ausstiegsgrund im gewählten Zeitraum. Der Bericht verwendet die Zürcher Abschlusstage und prüft die Gruppensummen gegen die Tageswerte. Abschlüsse ohne sicher zugeordneten Grund erscheinen in „Übrige / unbekannt“. Ältere Berichte mit reinen Tageswerten öffnen weiterhin den Gewinnverlauf.
+
+Getestete Basis ist `3722e7d73053836737a01a49be879395a1924709` oder der Stand nach Anwendung der neun vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/ausstiegsgruende.patch
+git apply /pfad/zum/ausstiegsgruende.patch
+```
