@@ -209,11 +209,21 @@
     wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: function (j, a, i) {
       stand.genutzt = j.genutzt; var v = verlauf(); v.unshift({ t: Date.now(), a: a, i: i, o: j.text }); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); standZeigen(); verlaufZeigen();
     }, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
+    function profilWerte() { var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; }); return p; }
+    var profilSpeichert = false, profilKnopf = $("#profil-form button[type=\"submit\"]");
     $("#profil-form").addEventListener("submit", function (e) {
-      e.preventDefault(); var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; });
+      e.preventDefault(); if (profilSpeichert) return;
+      var p = profilWerte(), gesendet = JSON.stringify(p);
+      profilSpeichert = true; profilKnopf.disabled = true;
       meld($("#profil-meld"), "Wird gespeichert …");
       var offen = platzhalter();
-      api("helfer-profil", { profil: p }, key()).then(function (j) { if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; } stand = j; standZeigen(true); meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut"); });
+      api("helfer-profil", { profil: p }, key()).then(function (j) {
+        if (!j.ok) { meld($("#profil-meld"), j.fehler, "fehler"); return; }
+        var geaendert = JSON.stringify(profilWerte()) !== gesendet;
+        stand = j; standZeigen(!geaendert);
+        if (geaendert) { meld($("#profil-meld"), "Gesendete Fassung gespeichert. Neuere Eingaben sind noch nicht gespeichert. Bitte erneut «Profil speichern» wählen.", "fehler"); return; }
+        meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut");
+      }).finally(function () { profilSpeichert = false; profilKnopf.disabled = false; });
     });
     $("#portal").addEventListener("click", function () { var b = this; b.disabled = true; api("helfer-portal", {}, key()).then(function (j) { b.disabled = false; if (j.ok) location.href = j.url; else meld($("#konto-meld"), j.fehler, "fehler"); }); });
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });
