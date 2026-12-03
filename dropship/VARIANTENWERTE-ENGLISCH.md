@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-02 12:00 UTC, Stand 2026-12-02 13:05 UTC — **vollständig**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-03 09:06 UTC, Stand 2026-12-03 09:09 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **57'480**
-- Optionen mit englischen Werten (Kandidaten): 1'707
-- Optionen übersetzt: **40** · Werte übersetzt: **279**
+- Produkte gesehen: **13'246**
+- Optionen mit englischen Werten (Kandidaten): 572
+- Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 5'195
+- Werte mit unbekanntem Wort (unverändert): 1'529
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 48
-- übersprungen «kollision-nach-uebersetzung»: 30
+- übersprungen «kollision-nach-uebersetzung»: 21
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,21 +24,6 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
-- `15489629618561` [Ausführung] **Herren Kapuzen-Mantel, dick wattiert** — weste: Conventional | Hooded | Vest
-- `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Sweatpants | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Sweatpants
-- `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
-- `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
-- `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Coat | Brown Cotton Coat Vest Coat
-- `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Hooded | Light Purple Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
-- `16603765899655` [Farbe] **Baby Strick-Set mit Hose und Haarband · 3 Stück** — hose, pullover · Titel nennt Set: Cardigan Sweater | Knitted Pants | Haarband | Three Piece Set
-- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
-- `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
-- `16745284796807` [Farbe] **Sommer-Set für Jungen: T-Shirt und Shorts aus Baumwolle** — hose, oberteil · Titel nennt Set: Green shirt | Green stars | Yellow pants | Blue crocodile | Grey pants | Blue shirt | Red crocodile | Blue stars
-- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | White short sleeve | Pink short sleeve | White shorts | Pink shorts
-- `16750273069447` [Farbe] **Kinderpullover mit Blumenmuster** — weste: Beige Vest | Blue Denim | 038 Blue | 3913 Beige Suit
-- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — hose, jacke: Apricot-Pants | Apricot-Jacket
-- `16751872967047` [Farbe] **Einarmiges Strickkleid mit langen Ärmeln** — rock: Aprikose | Weiss | Schwarz | Blau | Rot | Skirt white | Grün
-- `16752304456071` [Farbe] **Baby-Pyjama aus 95 % Baumwolle für Herbst & Winter** — hose, kleid: Long sleeve-80 86 | Long sleeve-68 74 | Dress-140 146 | Fart clothes-92 98 | Leggings-68 74 | Leggings-128 134 | Long sleeve-128 134 | Dress-116 122
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -65,15 +50,6 @@
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
 - `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
 - `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
-- `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
-- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
-- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
-- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
-- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
-- `15498676502913` [Farbe] kapuzen-shirt-mit-stickerei-und-hakel-details-620500: 3 Apricot → 3 Aprikose; 3 Apricot color → 3 Aprikose
-- `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Black Color → Schwarz
-- `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
-- `15517782933889` [Farbe] a-linien-kleid-mit-spitze-und-ruschen-616000: Emerald Green → Smaragdgrün
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -81,14 +57,16 @@
 - 3 Sitzungen · `15450839122305` kristall-tischlampe-mit-touch-funktion-775808 [Ausführung]: Transparent-Plugin models three colors-USB | Transparent-Charging touch 3colors-USB | Transparent-Plugin models 16colors-USB | Amber-Plugin models three colors-USB | Amber-Charging touch 3colors-USB | Amber-Plugin models 16colors-USB
 - 2 Sitzungen · `15500936937857` uv-led-nagellampe-mit-akku-606800 [Ausführung]: Weiss Light EU | Silber Diamant Light EU
 - 1 Sitzungen · `15472047456641` herzring-aus-titanstahl-mit-zirkonia-617300 [Farbe]: Gold Powder Drill-6 | Gold Powder Drill-7 | Gold Powder Drill-8 | Gold Powder Drill-9 | Golden White Diamond-6 | Golden White Diamond-7
-- 1 Sitzungen · `16613787468167` anti-statischer-arbeitsschuh-mit-flyknit-obert-629300 [Farbe]: Size 41696 Black And Red-41-696 Black And Red | Size 42696 Black And Red-42-696 Black And Red | Size 43696 Black And Red-43-696 Black And Red | Size 44696 Black And Red-44-696 Black And Red | Size 45696 Black And Red-45-696 Black And Red | Size 46696 Black And Red-46-696 Black And Red
-- 1 Sitzungen · `15509389246849` dekorativer-wandfacher-aus-bambus-626500 [Grösse]: 75x150cm Gradient powder
 - 1 Sitzungen · `15459837510017` goldene-kreuzkette-634200 [Farbe]: 18K Shiny Bead Chain | 18K Round Snake Chain | 18K Square Snake Chain | 18K Flat S Chain | 18K Hammered Square Chain | Rose Gold Shiny Bead Chain
-- 1 Sitzungen · `16610395160967` faltbare-babybadewanne-mit-temperaturanzeige-458112 [Farbe]: Star Schwimmmatte
+- 1 Sitzungen · `15509389246849` dekorativer-wandfacher-aus-bambus-626500 [Grösse]: 75x150cm Gradient powder
+- 1 Sitzungen · `15483793768833` haarentferner-106496 [Farbe]: Bright pink-Colorful package | Bright pink-OPP packaging | Shiny gold-Colorful package | Shiny gold-OPP packaging | 2pcs Matt white-OPP packaging | 3pcs Matt white-OPP packaging
+- 1 Sitzungen · `16741762236807` kristallkugel-luminous-galaxy-3d-laser-gravur-892736 [Grösse]: 6cm Crystal Ball Base | 8cm Crystal Ball Base
+- 1 Sitzungen · `16608455655815` butterfly-auto-sitzbezug-aus-baumwolle-566528 [Modell]: Four Paare
+- 1 Sitzungen · `15503901852033` minimalistischer-kosmetik-organizer-aus-metall-607800 [Farbe]: Golden 3 Lagen | Golden Zwei Lagen
+- 1 Sitzungen · `15450854916481` mini-silikon-gesichtsreinigungsburste-415808 [Farbe]: Schwarz 2PC, Elektrisch-DC | Blau 2PC, Elektrisch-DC | Grün 2PC, Elektrisch-DC | Pink 2PC-Electric-DC
+- 1 Sitzungen · `15495106363777` mesh-haartrockenhaube-fur-locken-627900 [Modell]: Rosa Pure White Hut | Schwarz Pure White Hut | Silber Pure White Hut
 - 1 Sitzungen · `15414490399105` oversized-sonnenbrille-street-getont-square-style-3-farben [Farbe]: Transparent-Tea
 - 1 Sitzungen · `16615704756615` stickbild-set-fur-fotorahmen-blumenmuster-629900 [Grösse]: 25x25cm Without Stamp Pin | 25x25cm Including Stamp Pin
-- 1 Sitzungen · `15483793768833` haarentferner-106496 [Farbe]: Bright pink-Colorful package | Bright pink-OPP packaging | Shiny gold-Colorful package | Shiny gold-OPP packaging | 2pcs Matt white-OPP packaging | 3pcs Matt white-OPP packaging
-- 1 Sitzungen · `16608455655815` butterfly-auto-sitzbezug-aus-baumwolle-566528 [Modell]: Four Paare
 
 ## D · Besuchte Seiten mit «Set 1 / Set 2 …» ohne Inhaltsangabe (nur melden)
 
@@ -99,5 +77,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 166, `powder` 117, `inner` 92, `french` 84, `core` 81, `elegant` 74, `opp` 72, `size` 70, `high` 70, `one` 68, `cherry` 57, `diamond` 53, `shell` 51, `of` 50, `four` 49, `color` 48, `to` 48, `code` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 41, `lotus` 41, `bear` 40, `star` 39, `avocado` 36, `(insole` 36, `weiß` 35, `carbon` 34, `×` 33, `little` 33, `end` 33, `space` 33, `light` 32, `tc` 31, `basic` 31, `li` 31, `two` 29, `blossom` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `rabbit` 28, `intergold` 28, `about` 28, `tea` 27, `full` 27, `deer` 27, `old` 27, `plush` 27, `gel` 26, `stickers` 26, `three` 25, `happy` 25, `gun` 24, `⟨satzbau:menge-vor-nomen⟩` 24, `⟨satzbau:praeposition⟩` 24, `you` 24, `eyelashes` 23, `crown` 22, `love` 21, `dinosaur` 21, `inside` 21, `milk` 20
+`⟨satzbau:adjektiv-vor-nomen⟩` 75, `powder` 46, `diamond` 37, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 19, `lamp` 19, `holder` 19, `four` 18, `line` 18, `tea` 17, `cherry` 17, `degrees` 17, `carbon` 17, `⟨satzbau:praeposition⟩` 17, `elegant` 15, `pin` 15, `tc` 15, `blossom` 14, `shell` 14, `to` 14, `rain` 14, `of` 13, `cup` 13, `the` 12, `titanium` 12, `sunflower` 12, `ball` 11, `bag` 11, `size` 11, `hat` 10, `color` 10, `⟨satzbau:adjektivfolge⟩` 10, `fiber` 10, `ding` 10, `three` 9, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `lotus` 9, `cocoa` 9, `promax` 9, `data` 9, `electric` 8, `full` 8, `gun` 8, `glittering` 8, `waist` 8, `rope` 8, `ice` 8
 
