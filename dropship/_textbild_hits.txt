@@ -19430,3 +19430,5 @@ gid://shopify/Product/16754150179207	10->0	Strick-Overall mit Reh-Motiv
 gid://shopify/Product/16754431852935	60->0	Baby Skateboard-Bär Sweatshirt
 gid://shopify/Product/16754432082311	113->0	Kleiner Kordelanzug Jungen Sommer
 gid://shopify/Product/16754546573703	58->0	Springseil für Fitness
+gid://shopify/Product/16754738364807	20->0	Stahlarmbanduhr mit Kalender und Wasserdichtigkeit
+gid://shopify/Product/16754752389511	59->0	Mechanische Armbanduhr 40,5 mm
