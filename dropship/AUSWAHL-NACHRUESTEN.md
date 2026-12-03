@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-03 10:00 UTC
+# Auswahl nachrüsten — scharf 2026-12-03 11:02 UTC
 
-umgebaut: 0 · MANUELL: 477 · Fehler: 0
+umgebaut: 0 · MANUELL: 482 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -25,6 +25,11 @@ umgebaut: 0 · MANUELL: 477 · Fehler: 0
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - DIY Stickset Vibrato Decompress (`diy-stickset-vibrato-decompress-411904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Barock-Perlenarmband mit Pfirsichblüte (`barock-perlenarmband-mit-pfirsichblute-9c6cc6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kristallperlenarmband mit Sieben Chakren (`kristallperlenarmband-mit-sieben-chakren-67f1c6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Verstellbares Armband mit Süsswasserperlen (`verstellbares-armband-mit-susswasserperlen-375488`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Multifunktions-Obstsaftpresse aus Edelstahl (`multifunktions-obstsaftpresse-aus-edelstahl-11a649`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -239,7 +244,7 @@ umgebaut: 0 · MANUELL: 477 · Fehler: 0
 - Camouflage Multifunktions-Rucksack aus wasserdichtem Oxford-Tuch (`camouflage-multifunktions-rucksack-aus-wasserd-7fd64b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Taktischer Wanderrucksack mit Wasserbehälter (`taktischer-wanderrucksack-mit-wasserbehalter-0e3564`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Taktischer Outdoor-Rucksack Tarnmuster 20–35 L (`taktischer-outdoor-rucksack-tarnmuster-20-35-l-ed63f3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Taktischer Camouflage-Rucksack 40L (`taktischer-camouflage-rucksack-40l-15a3c2`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Taktischer Camouflage-Rucksack 40L (`taktischer-camouflage-rucksack-40l-15a3c2`): nicht mehr aktiv
 - Wasserdichte Outdoor-Tasche 4 L (`wasserdichte-outdoor-tasche-4-l-442722`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wasserdichte, faltbare Fahrrad-Vordertasche (`wasserdichte-faltbare-fahrrad-vordertasche-285725`): CJ-Antwort ungültig (code 1602002: Product has been removed from shelves, pid:E877814E-2151-43C)
 - Armband mit Silikonperlen (`armband-mit-silikonperlen-602300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
