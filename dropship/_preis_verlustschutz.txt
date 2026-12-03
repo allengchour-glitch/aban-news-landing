@@ -411022,3 +411022,9 @@
 67716333568391	heben	42.90	52.90	42.41	2026-12-03	sportrucksack-herren-mit-webstruktur-399680
 67718647349639	heben	42.90	52.90	42.58	2026-12-03	business-rucksack-fur-unterwegs-816064
 67760442540423	heben	42.90	43.90	35.05	2026-12-03	bausatz-raumschiff-aus-bausteinen-800-teile-631200
+56000948240769	heben	42.90	44.90	35.43	2026-12-03	hochdruckreiniger-spruhpistole-2200psi-573504
+56003559227777	heben	42.90	43.90	35.12	2026-12-03	ferngesteuertes-krokodilkopf-boot-625000
+56003659366785	heben	42.90	43.90	35.00	2026-12-03	rc-offroad-drift-buggy-mit-allradantrieb-815360
+56007454458241	heben	42.90	43.90	35.25	2026-12-03	ferngesteuerte-infrarot-wurst-223168
+56080535683457	heben	42.90	45.90	36.36	2026-12-03	negativ-ionen-luftreiniger-171584
+56080498655617	heben	42.90	43.90	34.87	2026-12-03	usb-notfall-handkurbelgenerator-ac48b1
