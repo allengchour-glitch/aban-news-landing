@@ -40,6 +40,7 @@ MARKEN = [
     ("snippets/cart-summary.liquid", "LX-DIGITAL2-0312", "Warenkorb-Hinweis: Geschenkkarte zählt nicht zur Gratis-Schwelle — automation/digital_korb_0312.py"),
     ("templates/product.json", "LX-GESPERRT-LIEFER-0312", "gesperrte Personalisierung ohne «Bestelle jetzt»-Lieferbox — automation/gesperrt_liefer_0312.py"),
     ("templates/product.json", "je nach Druckpartner dauert es 7–14 oder 10–20 Werktage", "Aufklapptext Druck-Lieferzeit ohne Widerspruch zum Datum — automation/druck_text_0312.py"),
+    ("sections/footer-group.json", "LX-POP-FR-0312", "Newsletter-Popup öffnet nicht auf /fr/cart und /fr/account (Sprachvorsilbe in der Seitenprüfung) — automation/popup_fr_0312.py"),
     ("sections/lux-assistent.liquid", "LX-LUXAS-NAV-0312", "Hilfe-Knopf über der Handy-Leiste — automation/luxas_nav_0312.py"),
     ("sections/lx-collection-welten.liquid", "LX-INTRO-KUERZEN-0312", "Kollektions-Einleitung an der Satzgrenze — automation/kollektion_intro_0312.py"),
     ("snippets/lx-intro-kuerzen.liquid", "truncatewords", "Baustein der Einleitungs-Kürzung vorhanden — automation/kollektion_intro_0312.py"),

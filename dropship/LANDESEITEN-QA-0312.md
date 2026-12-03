@@ -30,6 +30,7 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | 4 Haltungs-/Rückenstützen als «Hautpflege» typisiert (Beauty-Brotkrume, Kosmetik-Regeln greifen) | Typ → «Sport & Outdoor», Tags beauty/hautpflege/pflege/skincare entfernt (alt: `dropship/landeseiten-qa-0312-haltung-typen.json`); Jugend-Gurt: Bild «Correct the spine …» gelöscht (`…-jugend-vorher.json`) | einmalig | Typ/Tags aus der JSON |
 | Buchstaben-Armband: «Im Lieferumfang ist eine Halskette enthalten» (nicht belegbar) | Satz entfernt (alt/neu `dropship/landeseiten-qa-0312-armband-text.json`) | einmalig | Text aus der JSON |
 | «Ähnliche Produkte» schiebt den Seitenfuss beim Nachladen (CLS 0,14–0,26 bei zügigem Scrollen, 0,002 bei langsamem) | Platzhalter reserviert Höhe (`min-height` nur solange das Skeleton steht, nur Produktseiten): Sprung-Scroll 0,165–0,249 → 0,001 (3 Läufe), Scheich Handy 0,14 → 0,002, Alligator Handy 0,002 / Desktop 0,17 → 0,094 | `rec_platz_css_0312.py` | `--zurueck` |
+| Newsletter-Popup (WELCOME10) legt sich auf den **französischen Warenkorb** (Hinweis Codex R386, selbst gemessen: `/fr/cart` Popup nach 64 s; `/cart` nie) — die Seitenprüfung kannte die Sprachvorsilbe nicht | Prüfung `^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(cart\|checkouts\|account)`; danach `/fr/cart` kein Popup in 95 s, `/fr/pages/faq` weiterhin Popup | `popup_fr_0312.py` | `--zurueck` |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)
