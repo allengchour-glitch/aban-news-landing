@@ -1,26 +1,38 @@
-# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-02 23:23 UTC
+# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-03 19:32 UTC
 
-Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 57535 aktive · Produkte geändert: 19 · Alt-Texte: 141 · Fehler: 0 · offen für den nächsten Lauf: 0
+Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 57629 aktive · Produkte geändert: 43 · Alt-Texte: 418 · Fehler: 0 · offen für den nächsten Lauf: 0
 
-## anderer titel (15 Produkte)
+## anderer titel (30 Produkte)
 
-- «GPS-Haustier-Tracker für Katzen und Hunde – Bild 2 | LuxeStyle» → «Haustier-Tracker-Anhänger für Katzen und Hunde (ohne GPS) – Bild 2 | LuxeStyle»
-- «Bohemian Perlenohrringe – Leicht & Elegant | LuxeStyle» → «Bohemian Ohrringe im Vintage-Stil – Silber, filigran | LuxeStyle»
-- «T20 Mini Beamer – HD Heimkino für unterwegs – Bild 5 | LuxeStyle» → «T20 Mini Beamer – Heimkino für unterwegs – Bild 5 | LuxeStyle»
-- «HD Mini Heimprojektor für Kinder | LuxeStyle» → «Mini Heimprojektor für Kinder | LuxeStyle»
-- «720p Full HD Mini-Beamer mit Autofokus | LuxeStyle» → «720p Mini-Beamer mit Autofokus | LuxeStyle»
-- «Android 4K Smart Full HD 3D Projektor | LuxeStyle» → «Android Smart 3D Projektor | LuxeStyle»
-- «Mini HD Projektor | LuxeStyle» → «Mini Projektor | LuxeStyle»
-- «Mini Full HD LED-Projektor für Zuhause | LuxeStyle» → «Mini LED-Projektor für Zuhause | LuxeStyle»
-- «Mini-Projektor 1080p YG300 – kompakt & leicht – Bild 3 | LuxeStyle» → «Mini-Projektor YG300 – kompakt & leicht – Bild 3 | LuxeStyle»
-- «Mini-Projektor T300 HD 1080p für Home Office | LuxeStyle» → «Mini-Projektor T300 für Home Office | LuxeStyle»
-- «Schachbrett-Crossbody-Leder Tasche für Herren | LuxeStyle» → «Schachbrett-Crossbody-Kunstleder Tasche für Herren | LuxeStyle»
-- «Mini HD LED Heimkino-Projektor – Bild 1 | LuxeStyle» → «Mini LED Heimkino-Projektor – Bild 1 | LuxeStyle»
+- «Runder Edelstahl-Armband – Bild 1 | LuxeStyle» → «Rundes Edelstahl-Armband – Bild 1 | LuxeStyle»
+- «Independent Station Brief-Kuscheldecke – Bild 1 | LuxeStyle» → «Flanelldecke mit Umschlag-Brief-Muster – Bild 1 | LuxeStyle»
+- «Makeup-Pinsel-Set 11‑teilig, Holz‑Handle | LuxeStyle» → «Makeup-Pinsel-Set 11-teilig, Holzgriff | LuxeStyle»
+- «Husky Nap Pillow Kuscheldecke | LuxeStyle» → «Hunde-Kuschelkissen mit integrierter Decke | LuxeStyle»
+- «Ceramik-Ätherkerzenhalter Lotus – Bild 3 | LuxeStyle» → «Keramik-Kerzenhalter Lotus für Kerzen und Räucherstäbe – Bild 3 | LuxeStyle»
+- «Tier-Plüschtier «Warm Companionship» – Bild 2 | LuxeStyle» → «Tier-Plüschtier, ca. 40 cm – Bild 2 | LuxeStyle»
+- «Weitläufiger, mit Kapuze, schwarzer Mantel – 1XL-5XL – Bild 2 | LuxeStyle» → «Schwarzer Mantel mit Kapuze – 1XL-5XL – Bild 2 | LuxeStyle»
+- «Tierkette Victoria's Secret Cute | LuxeStyle» → «Tierkette Cute | LuxeStyle»
+- «Kurz geschnittener bunter Pufferjacke mit Kapuze | LuxeStyle» → «Kurz geschnittene bunte Pufferjacke mit Kapuze | LuxeStyle»
+- «Herren Rollkragenpullover mit Waffelstruktur | LuxeStyle» → «Herren Henley-Langarmshirt mit Waffelstruktur | LuxeStyle»
+- «Knitted Cardigan für Tanzkleidung | LuxeStyle» → «Strick-Bolero für Tanzkleidung (Körpergrösse 110–170 cm) | LuxeStyle»
+- «Männlicher Knopf-Front Cardigan aus Polyester | LuxeStyle» → «Herrenhemd mit Knopfleiste aus Polyester | LuxeStyle»
 
-## titel+zusatz (4 Produkte)
+## titel+zusatz (9 Produkte)
 
-- «YG220 Projektor 1080P | LuxeStyle» → «YG220 Projektor | LuxeStyle»
-- «Tragbarer Smart-Projektor P62, HD-Auflösung – Bild 2 | LuxeStyle» → «Tragbarer Smart-Projektor P62 – Bild 2 | LuxeStyle»
-- «Mini-Beamer YG300 HD | LuxeStyle» → «Mini-Beamer YG300 | LuxeStyle»
-- «Mini-Projektor Home Office T300 1080P | LuxeStyle» → «Mini-Projektor Home Office T300 | LuxeStyle»
+- «USB Spray Luftbefeuchter 'Style Pistol' – Bild 4 | LuxeStyle» → «USB Spray Luftbefeuchter – Bild 4 | LuxeStyle»
+- «Sonnenaufgangs-Wecker mit Bluetooth-Soundund – Bild 3 | LuxeStyle» → «Sonnenaufgangs-Wecker mit Bluetooth-Sound – Bild 3 | LuxeStyle»
+- «Blumenmuster-Kleid mit Rundhals und Bindedetailil | LuxeStyle» → «Blumenmuster-Kleid mit Rundhals und Bindedetail | LuxeStyle»
+- «Metall-Schalhalter, rechteckig & rundund | LuxeStyle» → «Metall-Schalhalter, rechteckig & rund | LuxeStyle»
+- «Retro-Spiegel in Schwarz, rundund – Bild 5 | LuxeStyle» → «Retro-Spiegel in Schwarz, rund – Bild 5 | LuxeStyle»
+- «Patchwork Kleid mit hohem Taillenbundund – Bild 3 | LuxeStyle» → «Patchwork Kleid mit hohem Taillenbund – Bild 3 | LuxeStyle»
+- «Keramische Doppelschüssel für Katze & kleinen Hundund | LuxeStyle» → «Keramische Doppelschüssel für Katze & kleinen Hund | LuxeStyle»
+- «Rosa A-Linien-Partykleid mit hohem Taillenbundund | LuxeStyle» → «Rosa A-Linien-Partykleid mit hohem Taillenbund | LuxeStyle»
+- «Intelligenter ferngesteuerter Roboterhundund | LuxeStyle» → «Intelligenter ferngesteuerter Roboterhund | LuxeStyle»
+
+## titel gekürzt (4 Produkte)
+
+- «Winter-Windjacke für H | LuxeStyle» → «Winter-Windjacke für Hunde | LuxeStyle»
+- «Weihnachtliche Hausschuh – Bild 1 | LuxeStyle» → «Weihnachtliche Hausschuhe – Bild 1 | LuxeStyle»
+- «Gesichtsvisier blau-violet – Bild 1 | LuxeStyle» → «Gesichtsvisier blau-violett – Bild 1 | LuxeStyle»
+- «Plüsch Alligator – Bild 1 | LuxeStyle» → «Plüsch Alligator 30 cm – Bild 1 | LuxeStyle»
 

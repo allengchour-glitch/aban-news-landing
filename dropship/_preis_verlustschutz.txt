@@ -414494,3 +414494,4 @@
 15524021993857	draft				2026-12-03	sofa-kissenbezug-aus-weichem-lambswolle-635700
 56217908576641	sperren	29.90	60.90	48.41	2026-12-03	verdickter-lammwoll-sofabezug-634200
 15524023173505	draft				2026-12-03	verdickter-lammwoll-sofabezug-634200
+56222320361857	heben	29.90	58.90	47.21	2026-12-03	kuhlendes-memory-schaum-kissen-604500
