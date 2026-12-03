@@ -1,0 +1,62 @@
+[
+ {
+  "key": "content.duties_and_taxes_included_shipping_at_checkout_with_policy_html",
+  "alt": "Frais de douane et taxes inclus. Réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.duties_and_taxes_included_shipping_at_checkout_without_policy",
+  "alt": "Frais de douane et taxes inclus. Réductions et frais d’expédition calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.taxes_included_shipping_at_checkout_with_policy_html",
+  "alt": "Taxes incluses. Réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.taxes_included_shipping_at_checkout_without_policy",
+  "alt": "Taxes incluses. Réductions et frais d’expédition calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html",
+  "alt": "Frais de douane inclus. Taxes, réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy",
+  "alt": "Frais de douane inclus. Taxes, réductions et frais d’expédition calculés à l’étape du paiement."
+ },
+ {
+  "key": "content.duties_and_taxes_included",
+  "alt": "Frais de douane et taxes inclus."
+ },
+ {
+  "key": "content.duties_included",
+  "alt": "Frais de douane inclus."
+ },
+ {
+  "key": "content.taxes_included",
+  "alt": "Taxes incluses."
+ },
+ {
+  "key": "content.duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html",
+  "alt": "Droits de douane et taxes inclus. L’expédition est calculée lors du paiement."
+ },
+ {
+  "key": "content.duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts",
+  "alt": "Droits de douane et taxes inclus. L’expédition est calculée lors du paiement."
+ },
+ {
+  "key": "content.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html",
+  "alt": "Droits de douane inclus. L’expédition est calculée lors du paiement."
+ },
+ {
+  "key": "content.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts",
+  "alt": "Droits de douane inclus. L’expédition est calculée lors du paiement."
+ },
+ {
+  "key": "content.taxes_included_shipping_at_checkout_with_policy_without_discounts_html",
+  "alt": "Taxes incluses. L’expédition est calculée lors du paiement."
+ },
+ {
+  "key": "content.taxes_included_shipping_at_checkout_without_policy_without_discounts",
+  "alt": "Taxes incluses. L’expédition est calculée lors du paiement."
+ }
+]

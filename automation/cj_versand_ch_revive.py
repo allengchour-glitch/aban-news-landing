@@ -69,7 +69,10 @@ RISIKO = {"medizinprodukt-pruefen", "waffengesetz-verboten", "duplikat-auto-draf
           # ohne Swissmedic-Zulassung (Nagelpilz-/Psoriasis-«Treatment») — Urteil, kein Lieferproblem.
           "adult-auto-draft", "arzneimittel-ohne-zulassung", "heilversprechen-draft",
           # 23.09. 19:50: Fremdmarke im Produktbild (Aelfric Eden, GG-Monogramm) und Bilder zeigen eine andere Ware.
-          "fremdmarke-bild", "bild-passt-nicht"}
+          "fremdmarke-bild", "bild-passt-nicht",
+          # 03.12. (Landeseiten-QA b6b-11): Text verlangt einen Foto-Upload, das Bestellformular hat kein Upload-/Textfeld —
+          # Urteil, kein Lieferproblem; erst freigeben, wenn ein Weg fuer das Foto steht.
+          "personalisierung-ohne-upload-0312"}
 
 ONLINE = "gid://shopify/Publication/301970915713"
 SHOP = "gid://shopify/Publication/301971014017"

@@ -1,1 +1,2 @@
 2026-12-03 stahlkuchengerate-set-6-8-stuck-827008 gedraftet (Küchenmesser + Obstmesser im Set, Titel ohne Klingenwort; Befund b8b-10 der Landeseiten-QA). Rückweg: status ACTIVE + Tags handklinge-kein-ch-versand, cj-nicht-versendbar-ch entfernen.
+2026-12-03 personalisiertes-boho-foto-wandbild-842093 gedraftet (Text verlangt Foto-Upload, Bestellformular hat kein Upload-/Textfeld; Befund b6b-11). Rückweg: status ACTIVE (Upload-Weg klären) und Tag personalisierung-ohne-upload-0312 entfernen.
