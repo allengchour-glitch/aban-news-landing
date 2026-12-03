@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-03 07:55 UTC
+# Auswahl nachrüsten — scharf 2026-12-03 08:58 UTC
 
-umgebaut: 4 · MANUELL: 479 · Fehler: 0
+umgebaut: 0 · MANUELL: 477 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -28,14 +28,12 @@ umgebaut: 4 · MANUELL: 479 · Fehler: 0
 - Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`): Stecker-Teil nicht in jedem Schlüssel genau einmal
 - Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kariertes Imitationskaschmir-Schal 130 × 150 cm (`kariertes-imitationskaschmir-schal-130-150-cm-602500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Schal aus künstlicher Kaschmir – 70×200 cm (`schal-aus-kunstlicher-kaschmir-70-200-cm-602100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`): Titel nennt nur «500 g» (Gewicht: ['300 g', '500 g']) → Titel prüfen (Mensch)
 - Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mechanische Armbanduhr 40,5 mm (`mechanische-armbanduhr-40-5-mm-70da0c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Stahlarmbanduhr mit Kalender und Wasserdichtigkeit (`stahlarmbanduhr-mit-kalender-und-wasserdichtig-cef343`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

@@ -1,4 +1,4 @@
-# Kollektionen mit gleicher Regel — Stand 2026-12-02T12:55:54Z
+# Kollektionen mit gleicher Regel — Stand 2026-12-03T08:57:13Z
 
 OFFEN: 0 · erledigt heute: 0 · übersprungen (Zahlen ungleich): 9 · Gruppen: 9 · SCHARF
 
