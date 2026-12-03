@@ -21,7 +21,11 @@ WAS ES TUT (Muster LX-FR-0911 / fr_anlass_hinweis_0312.py: die deutschen Zeilen 
 Keine neue Zusage, kein neues Datum, keine Schwelle, kein Preis, kein Rechenweg: nur Wortgruppen. Rizinus-Gewinnerseite: keine Berührung (Warenkorb-Dateien; layout/theme.liquid nur hinter
 `{% if request.locale.iso_code == 'fr' %}`, auf Deutsch kein einziges zusätzliches Zeichen).
 Fail-closed: jede Fundstelle genau einmal je Datei; alle drei Dateien werden gelesen, bevor eine geschrieben wird; md5-Fenster je Datei; Rücklesen; Sicherung je Datei.
-Rückweg: `--zurueck` oder theme_backup/<datei>.vor-fr-warenkorb-0312 per themeFilesUpsert zurückschreiben.
+Rückweg: `--zurueck` (chirurgisch, nimmt nur diesen Umbau weg). ⚠️ Die Sicherungen theme_backup/<datei>.vor-fr-warenkorb-0312 sind GANZE Dateien von 03.12. 14 UTC: wer sie per themeFilesUpsert
+zurückschreibt, nimmt auch jede spätere Änderung dieser drei Dateien mit weg — Umbauten anderer Skripte immer über deren eigenes --zurueck zurücknehmen; nach einem Voll-Restore dieses Skript erneut laufen lassen.
+Verträglichkeit mit den anderen Installern (Gegenlesen 03.12.): warenkorb_gratisversand.kern() blendet die französische Hülle aus (sonst täglicher Fehlalarm); warenkorb_einig.py schreibt bei fehlender
+EINIG-Marke Balken/Hinweis aus seiner Quelle OHNE den FR-Umbau zurück (nur nach einem Theme-Update) — dann meldet theme_marken_wache «LX-FR-WARENKORB-0312 fehlt» und dieses Skript wird erneut gestartet.
+Nicht in der Minute starten, in der der Aufseher die täglichen Warenkorb-Wächter fährt (Stempel /tmp/warenkorb_einig_<datum>.stamp, /tmp/warenkorb_versand_<datum>.stamp).
 
   python3 automation/fr_warenkorb_0312.py                  # Trockenlauf (liest live, schreibt nichts)
   SCHARF=1 python3 automation/fr_warenkorb_0312.py         # sichern, schreiben, zurücklesen
@@ -53,9 +57,9 @@ DEUTSCH = ("Lieferung", "Versand", "Rückgabe", "Rückgaberecht", "Schweizer", "
 MONATE = [("Jan.", "janv."), ("Feb.", "févr."), ("März", "mars"), ("Apr.", "avr."), ("Mai", "mai"), ("Juni", "juin"), ("Juli", "juil."), ("Aug.", "août"), ("Sept.", "sept."),
           ("Okt.", "oct."), ("Nov.", "nov."), ("Dez.", "déc.")]
 _RUECK_DE = '30 Tage Rückgaberecht, ausser bei selbst gestalteten Artikeln: dort Ersatz bei Druckfehlern statt Rückgabe (<a href="/policies/refund-policy#selbst-gestaltete-artikel">Regeln</a>)'
-_RUECK_FR = '30 jours de retour, sauf articles personnalisés : remplacement en cas d’erreur d’impression au lieu du retour (<a href="/fr/policies/refund-policy#selbst-gestaltete-artikel">règles</a>)'
+_RUECK_FR = '30 jours de retour, sauf articles personnalisés : remplacement en cas d’erreur d’impression au lieu d’un retour (<a href="/fr/policies/refund-policy#selbst-gestaltete-artikel">règles</a>)'
 _EDIT_DE = 'Selbst gestaltete Artikel: Ersatz bei Druckfehlern statt Rückgabe (<a href="/policies/refund-policy#selbst-gestaltete-artikel">Regeln</a>)'
-_EDIT_FR = 'Articles personnalisés : remplacement en cas d’erreur d’impression au lieu du retour (<a href="/fr/policies/refund-policy#selbst-gestaltete-artikel">règles</a>)'
+_EDIT_FR = 'Articles personnalisés : remplacement en cas d’erreur d’impression au lieu d’un retour (<a href="/fr/policies/refund-policy#selbst-gestaltete-artikel">règles</a>)'
 
 # A) Vertrauenszeilen im Warenkorb (templates/cart.json, lux_cart_trust) — vom Prüfer mit Ruby-Liquid 5.14 gegen die echten Live-Blöcke getestet (Deutsch byte-gleich)
 KETTE_A = [("Lieferung voraussichtlich <strong>", "Livraison estimée du <strong>", "Lieferung voraussichtlich <strong>")]
@@ -66,7 +70,7 @@ KETTE_A += [
     ("(aus dem EU-Lager", "(depuis l’entrepôt de l’UE", "aus dem EU-Lager"),
     ("(Druck auf Bestellung", "(impression à la commande", "Druck auf Bestellung"),
     ("(Direktversand aus Asien", "(expédition directe depuis l’Asie", "Direktversand aus Asien"),
-    (", langsamster Artikel)", ", article le plus lent)", "langsamster Artikel"),
+    (", langsamster Artikel)", ", selon l’article le plus lent)", "langsamster Artikel"),
     ("Lieferdatum steht auf jeder Produktseite", "La date de livraison figure sur chaque fiche produit", "Lieferdatum steht auf jeder Produktseite"),
     ("TWINT · Klarna · Karten · PayPal · Apple Pay", "TWINT · Klarna · cartes · PayPal · Apple Pay", "TWINT · Klarna · Karten · PayPal · Apple Pay"),
     (_RUECK_DE, _RUECK_FR, "30 Tage Rückgaberecht, ausser bei selbst gestalteten Artikeln"),
@@ -78,29 +82,29 @@ KETTE_A += [
 # B) Zeile unter der Summe (snippets/cart-summary.liquid, .lux-gratisversand) — sechs Varianten
 KETTE_B = [
     ("<strong>Digitale Zustellung per E-Mail</strong> · keine Versandkosten", "<strong>Livraison numérique par e-mail</strong> · sans frais de livraison", None),
-    ("<strong>Gratisversand inklusive</strong> · Geschenkkarte nicht eingerechnet", "<strong>Livraison gratuite incluse</strong> · carte cadeau non incluse", None),
+    ("<strong>Gratisversand inklusive</strong> · Geschenkkarte nicht eingerechnet", "<strong>Livraison gratuite incluse</strong> · carte cadeau non comptée", None),
     ("<strong>Gratisversand inklusive</strong> · Lieferung in der Schweiz", "<strong>Livraison gratuite incluse</strong> · livraison en Suisse", None),
     ("<strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager", "<strong>Livraison gratuite en Suisse</strong> · articles de l’entrepôt suisse", None),
     ("Versand in der Schweiz CHF 7 · noch <strong>", "Livraison en Suisse CHF 7 · encore <strong>", None),
     ("</strong> Ware bis zum Gratisversand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)",
-     "</strong> d’articles pour la livraison gratuite (dès CHF 50 après rabais, cartes cadeaux non incluses)", None),
-    ("</strong> bis zum Gratisversand (ab CHF 50 nach Rabatt)", "</strong> pour la livraison gratuite (dès CHF 50 après rabais)", None),
+     "</strong> d’articles pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais, les cartes cadeaux ne comptent pas)", None),
+    ("</strong> bis zum Gratisversand (ab CHF 50 nach Rabatt)", "</strong> pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais)", None),
 ]
 
 # C) Balken oben (JavaScript, auf innerHTML des .luxe-ship-bar) — sechs Varianten
 KETTE_C = [
     ("Digitale Zustellung per E-Mail", "Livraison numérique par e-mail", None),
     (" · keine Versandkosten · Du zahlst ", " · sans frais de livraison · Vous payez ", None),
-    (" · Geschenkkarte nicht eingerechnet · Du zahlst ", " · carte cadeau non incluse · Vous payez ", None),
+    (" · Geschenkkarte nicht eingerechnet · Du zahlst ", " · carte cadeau non comptée · Vous payez ", None),
     ("Gratis-Versand gesichert", "Livraison gratuite acquise", None),
     ("Gratis-Versand in der Schweiz", "Livraison gratuite en Suisse", None),
     (" · Ware ab Schweizer Lager · Du zahlst ", " · articles de l’entrepôt suisse · Vous payez ", None),
     ("🚚 Noch <strong>", "🚚 Encore <strong>", None),
     ("</strong> Ware bis zum Gratis-Versand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)",
-     "</strong> d’articles pour la livraison gratuite (dès CHF 50 après rabais, cartes cadeaux non incluses)", None),
-    ("</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)", "</strong> pour la livraison gratuite (dès CHF 50 après rabais)", None),
+     "</strong> d’articles pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais, les cartes cadeaux ne comptent pas)", None),
+    ("</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)", "</strong> pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais)", None),
     ("Aktuell CHF ", "Actuellement CHF ", None),
-    (" Versand = ", " de livraison = ", None),
+    (" Versand = ", " de frais de livraison =&nbsp;", None),
     (" · Du zahlst ", " · Vous payez ", None),
 ]
 
@@ -275,6 +279,45 @@ def c_entpatchen(raw):
     return raw.replace(C_ANKER + C_BLOCK, C_ANKER, 1), "Gratis-Versand-Balken wieder nur deutsch"
 
 
+def _deutsche_reste(rest):
+    return [w for w in DEUTSCH if w in rest]
+
+
+def b_quelle_rest(text):
+    """Deutsche Reste der <span>-Texte eines Hinweis-Blocks (warenkorb_gratisversand.BLOCK oder der Live-Bereich) nach der Kette B, {{ … }} gestrichen. Leer = alles übersetzt."""
+    aus = []
+    for sp in re.findall(r"<span>(.*?)</span>", text, flags=re.S):
+        rest = re.sub(r"\{\{.*?\}\}", "", sp)
+        for a, b, _ in KETTE_B:
+            rest = rest.replace(a, b)
+        aus += [f"«{w}» in «{re.sub(r'<[^>]+>', '', sp)[:40]}»" for w in _deutsche_reste(rest)]
+    return aus
+
+
+C_VON = "el.className='luxe-ship-bar';"
+C_BIS = "anchors[0].parentNode.insertBefore(el,anchors[0]);"
+C_STICHWORTE = re.compile(r"Versand|Gratis|Noch|Aktuell|zahlst|Zustellung|Geschenk|Ware")
+
+
+def c_quelle_stuecke(js):
+    """Die Textstücke des Balkens (JavaScript-Zeichenketten mit Stichwort) zwischen Balkenanfang und dem Einsetzen; ValueError, wenn die Grenzen nicht genau einmal vorkommen."""
+    if js.count(C_VON) != 1 or js.count(C_BIS) != 1:
+        raise ValueError(f"C: Balken-Grenzen stehen {js.count(C_VON)}×/{js.count(C_BIS)}× statt 1×/1×")
+    teil = js[js.index(C_VON):js.index(C_BIS)]
+    return [x for x in re.findall(r"'([^'\n]*)'", teil) if C_STICHWORTE.search(x)]
+
+
+def c_quelle_rest(js):
+    """Deutsche Reste der Balken-Textstücke (warenkorb_einig.JS_NEU oder die Live-Datei) nach der Kette C. Leer = alles übersetzt."""
+    aus = []
+    for x in c_quelle_stuecke(js):
+        rest = x
+        for a, b, _ in KETTE_C:
+            rest = rest.replace(a, b)
+        aus += [f"«{w}» in «{x[:40]}»" for w in _deutsche_reste(rest)]
+    return aus
+
+
 PATCHER = {"templates/cart.json": (a_patchen, a_entpatchen), "snippets/cart-summary.liquid": (b_patchen, b_entpatchen), "layout/theme.liquid": (c_patchen, c_entpatchen)}
 
 
@@ -322,36 +365,44 @@ BALKEN_BEISPIELE = [  # (deutsches innerHTML des Balkens, erwartetes französisc
     ('📧 <strong>Digitale Zustellung per E-Mail</strong> · keine Versandkosten · Du zahlst <strong>CHF 12.90</strong>',
      '📧 <strong>Livraison numérique par e-mail</strong> · sans frais de livraison · Vous payez <strong>CHF 12.90</strong>'),
     ('🎉 <strong>Gratis-Versand gesichert</strong> · Geschenkkarte nicht eingerechnet · Du zahlst <strong>CHF 79.00</strong>',
-     '🎉 <strong>Livraison gratuite acquise</strong> · carte cadeau non incluse · Vous payez <strong>CHF 79.00</strong>'),
+     '🎉 <strong>Livraison gratuite acquise</strong> · carte cadeau non comptée · Vous payez <strong>CHF 79.00</strong>'),
     ('🚚 Noch <strong>CHF 12.40</strong> Ware bis zum Gratis-Versand (ab CHF 50 nach Rabatt, Geschenkkarten zählen nicht mit)<div class="track"><div class="fill" style="width:10%"></div></div>'
      '<div style="margin-top:6px;color:#5b5346">Aktuell CHF 60.00 + CHF 7.00 Versand = <strong style="color:#2b2b2b">CHF 67.00</strong></div>',
-     '🚚 Encore <strong>CHF 12.40</strong> d’articles pour la livraison gratuite (dès CHF 50 après rabais, cartes cadeaux non incluses)<div class="track"><div class="fill" style="width:10%"></div></div>'
-     '<div style="margin-top:6px;color:#5b5346">Actuellement CHF 60.00 + CHF 7.00 de livraison = <strong style="color:#2b2b2b">CHF 67.00</strong></div>'),
+     '🚚 Encore <strong>CHF 12.40</strong> d’articles pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais, les cartes cadeaux ne comptent pas)<div class="track"><div class="fill" style="width:10%"></div></div>'
+     '<div style="margin-top:6px;color:#5b5346">Actuellement CHF 60.00 + CHF 7.00 de frais de livraison =&nbsp;<strong style="color:#2b2b2b">CHF 67.00</strong></div>'),
     ('🎉 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager · Du zahlst <strong>CHF 22.90</strong>',
      '🎉 <strong>Livraison gratuite en Suisse</strong> · articles de l’entrepôt suisse · Vous payez <strong>CHF 22.90</strong>'),
     ('🎉 <strong>Gratis-Versand gesichert</strong> · Du zahlst <strong>CHF 59.90</strong>', '🎉 <strong>Livraison gratuite acquise</strong> · Vous payez <strong>CHF 59.90</strong>'),
     ('🚚 Noch <strong>CHF 26.10</strong> bis zum Gratis-Versand (ab CHF 50 nach Rabatt)<div class="track"><div class="fill" style="width:47%"></div></div>'
      '<div style="margin-top:6px;color:#5b5346">Aktuell CHF 23.90 + CHF 7.00 Versand = <strong style="color:#2b2b2b">CHF 30.90</strong></div>',
-     '🚚 Encore <strong>CHF 26.10</strong> pour la livraison gratuite (dès CHF 50 après rabais)<div class="track"><div class="fill" style="width:47%"></div></div>'
-     '<div style="margin-top:6px;color:#5b5346">Actuellement CHF 23.90 + CHF 7.00 de livraison = <strong style="color:#2b2b2b">CHF 30.90</strong></div>'),
+     '🚚 Encore <strong>CHF 26.10</strong> pour la livraison gratuite (dès&nbsp;CHF&nbsp;50 après rabais)<div class="track"><div class="fill" style="width:47%"></div></div>'
+     '<div style="margin-top:6px;color:#5b5346">Actuellement CHF 23.90 + CHF 7.00 de frais de livraison =&nbsp;<strong style="color:#2b2b2b">CHF 30.90</strong></div>'),
 ]
 
 NODE_PROBE = r"""
 const src = process.argv[1]; const faelle = JSON.parse(process.argv[2]);
-let cb = null;
-global.MutationObserver = function (f) { cb = f; this.observe = function () {}; };
-global.document = { documentElement: { nodeType: 1, classList: { contains: () => false }, querySelectorAll: () => [] } };
+let cb = null, ziel = null, opt = null;
+const el0 = (html, marke) => ({ nodeType: 1, _a: marke ? { 'data-lxfr': '1' } : {}, innerHTML: html, classList: { contains: (c) => c === 'luxe-ship-bar' }, getAttribute(k) { return this._a[k] || null; }, setAttribute(k, v) { this._a[k] = v; } });
+const vorhanden = el0(faelle[0][0]);   // schon beim Start im DOM
+global.MutationObserver = function (f) { cb = f; this.observe = function (z, o) { ziel = z; opt = o; }; };
+const wurzel = { nodeType: 1, classList: { contains: () => false }, querySelectorAll: (s) => (s === '.luxe-ship-bar' ? [vorhanden] : []) };
+global.document = { documentElement: wurzel };
 new Function(src)();
 const aus = [];
+aus.push(['start', vorhanden.innerHTML, vorhanden._a['data-lxfr'] || null, ziel === wurzel, JSON.stringify(opt)]);
 for (const [de] of faelle) {
-  const el = { nodeType: 1, _a: {}, innerHTML: de, classList: { contains: (c) => c === 'luxe-ship-bar' }, getAttribute(k) { return this._a[k] || null; }, setAttribute(k, v) { this._a[k] = v; } };
+  const el = el0(de);
   cb([{ addedNodes: [el] }]);
   const erst = el.innerHTML; cb([{ addedNodes: [el] }]);   // zweiter Durchlauf darf nichts mehr ändern
   aus.push([erst, el.innerHTML, el._a['data-lxfr'] || null]);
 }
+const gesetzt = el0('Noch Versand', true); cb([{ addedNodes: [gesetzt] }]);          // Marke schon gesetzt → unberührt
+const kind = el0(faelle[faelle.length - 1][0]);
+const behaelter = { nodeType: 1, classList: { contains: () => false }, querySelectorAll: (s) => (s === '.luxe-ship-bar' ? [kind] : []) };
+cb([{ addedNodes: [behaelter, { nodeType: 3 }, null] }]);                              // Balken im neu eingefügten Behälter, Textknoten/null stören nicht
 const fremd = { nodeType: 1, _a: {}, innerHTML: 'Noch Versand', classList: { contains: () => false }, querySelectorAll: () => [], getAttribute() { return null; }, setAttribute() {} };
 cb([{ addedNodes: [fremd] }]);
-aus.push(['fremd', fremd.innerHTML]);
+aus.push(['rest', gesetzt.innerHTML, kind.innerHTML, fremd.innerHTML]);
 console.log(JSON.stringify(aus));
 """
 
@@ -443,10 +494,42 @@ def selbsttest():
     gleich("«vous», nie «tu/ton» im Balken", any(x in " ".join(b for _, b, _ in KETTE_C) for x in (" tu ", " ton ", " ta ", "Tu ")), False)
     gleich("Links im FR-Text bekommen /fr/", all("/fr/" in b for a, b, _ in KETTE_A if "href=" in b), True)
     gleich("Keine neue Zusage: kein «avant Noël», «garanti», «gratuit» ohne Schwelle in A", any(x in " ".join(b for _, b, _ in KETTE_A) for x in ("avant Noël", "garanti", "gratuite")), False)
-    gleich("Schwelle CHF 50 und CHF 7 unverändert in B und C", all(("CHF 50" in a) == ("CHF 50" in b) and ("CHF 7" in a) == ("CHF 7" in b) for k in (KETTE_B, KETTE_C) for a, b, _ in k), True)
+    gleich("Schwelle CHF 50 und CHF 7 unverändert in B und C", all(("CHF 50" in a) == ("CHF 50" in b.replace("&nbsp;", " ")) and ("CHF 7" in a) == ("CHF 7" in b.replace("&nbsp;", " ")) for k in (KETTE_B, KETTE_C) for a, b, _ in k), True)
     gleich("Monatskürzel: 12 Monate × 2 Formen", len([1 for a, b, q in KETTE_A if q is None]), 24)
     gleich("jede Quelltext-Fundstelle der Kette A steht im Beispielblock", [q for _, _, q in KETTE_A if q and q not in A_BEISPIEL], [])
-    # ---- Das echte JavaScript in Node: alle sechs Varianten, zweiter Durchlauf ändert nichts, fremde Elemente bleiben
+    # ---- Hülle: exakte Form (Gegenlesen 03.12.: Mutanten wie «!= 'fr'», leerer else-Zweig, falscher capture-Name überlebten)
+    for nm, kopf, fuss, var in (("A", A_KOPF, A_FUSS, "lx_fr_cart_trust"), ("B", B_KOPF, B_FUSS, "lx_fr_gv")):
+        gleich(f"{nm}: capture-Name = Ausgabename (je einmal im fr- und im deutschen Zweig)", (re.findall(r"capture (\w+)", kopf), fuss.count("{{ " + var + " | replace"), fuss.count("{%- else -%}{{ " + var + " }}{%- endif -%}")), ([var], 1, 1))
+        gleich(f"{nm}: fr-Bedingung genau einmal und exakt", fuss.count("request.locale.iso_code == 'fr'"), 1)
+        gleich(f"{nm}: Fuss beginnt mit endcapture + fr-Bedingung und endet auf dem deutschen Zweig", (fuss.startswith("{%- endcapture -%}{%- if request.locale.iso_code == 'fr' -%}{{ " + var), fuss.endswith("{%- else -%}{{ " + var + " }}{%- endif -%}")), (True, True))
+    gleich("C: Block beginnt exakt mit der fr-Bedingung und endet mit endif", (C_BEGINN, C_ENDE), ("{% if request.locale.iso_code == 'fr' %}", "{% endif %}"))
+    gleich("C: Beobachter auf documentElement, Anfangsdurchlauf, Marke data-lxfr", ("observe(document.documentElement,{childList:true,subtree:true})" in C_JS, "scan(document.documentElement);" in C_JS, "getAttribute('data-lxfr')" in C_JS), (True, True, True))
+    # Kette A gegen die gerenderte deutsche Ausgabe des Vertrauensblocks (Datumszeilen entstehen erst beim Rendern)
+    a_gerendert = ("<li>📦&nbsp;Lieferung voraussichtlich <strong>18. Dez. – 5. Jan.</strong> (Direktversand aus Asien, langsamster Artikel)</li>"
+                   "<li>📦&nbsp;Lieferung voraussichtlich <strong>3. Feb. – 20. März</strong> (aus dem Schweizer Lager)</li><li>📦&nbsp;Lieferung voraussichtlich <strong>4. Apr. – 7. Mai</strong> (aus dem EU-Lager)</li>"
+                   "<li>📦&nbsp;Lieferung voraussichtlich <strong>1. Juni – 9. Juli</strong> (Druck auf Bestellung)</li><li>📦&nbsp;Lieferung voraussichtlich <strong>2. Aug. – 8. Sept.</strong> (Direktversand aus Asien)</li>"
+                   "<li>📦&nbsp;Lieferung voraussichtlich <strong>5. Okt. – 6. Nov.</strong> (Direktversand aus Asien)</li><li>📦&nbsp;Lieferdatum steht auf jeder Produktseite</li>"
+                   "<li>💳&nbsp;TWINT · Klarna · Karten · PayPal · Apple Pay</li><li>↩️&nbsp;30 Tage Rückgaberecht</li><li>↩️&nbsp;" + _RUECK_DE + "</li><li>✔️&nbsp;" + _EDIT_DE + "</li>"
+                   "<li>🇨🇭&nbsp;Schweizer Shop · Support auf Deutsch: info@luxestyle.ch</li>")
+    rest_a = a_gerendert
+    for a_, b_, _ in KETTE_A:
+        rest_a = rest_a.replace(a_, b_)
+    gleich("Kette A: gerenderte deutsche Ausgabe vollständig übersetzt (kein deutsches Wort, kein deutsches Monatskürzel)", [w2 for w2 in DEUTSCH + ("Dez.", "Jan.", "Feb.", "März", "Apr.", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Direktversand", "Karten", "Lieferdatum", "Produktseite", "Druckfehler", "Selbst gestaltete", "Regeln", "auf Deutsch") if w2 in rest_a], [])
+    gleich("Kette A: Datumszeile korrekt", "<strong>18 déc. au 5 janv.</strong> (expédition directe depuis l’Asie, selon l’article le plus lent)" in rest_a, True)
+    # ---- Kanonische Quellen der deutschen Texte (Gegenlesen 03.12.): ändert dort jemand den Wortlaut, fällt es hier auf — sonst stünde auf /fr wieder Deutsch
+    try:
+        import warenkorb_gratisversand as _wg
+        gleich("Quelle warenkorb_gratisversand.BLOCK: sechs Textvarianten", len(re.findall(r"<span>(.*?)</span>", _wg.BLOCK, flags=re.S)), 6)
+        gleich("Quelle warenkorb_gratisversand.BLOCK vollständig übersetzt", b_quelle_rest(_wg.BLOCK), [])
+    except ImportError:
+        print("Hinweis: warenkorb_gratisversand nicht importierbar — Quellprüfung B übersprungen")
+    try:
+        import warenkorb_einig as _we
+        gleich("Quelle warenkorb_einig.JS_NEU: Textstücke des Balkens gefunden", len(c_quelle_stuecke(_we.JS_NEU)) >= 10, True)
+        gleich("Quelle warenkorb_einig.JS_NEU vollständig übersetzt", c_quelle_rest(_we.JS_NEU), [])
+    except (ImportError, ValueError) as e:
+        print("Hinweis: warenkorb_einig nicht importierbar/auswertbar — Quellprüfung C übersprungen:", e)
+    # ---- Das echte JavaScript in Node: Anfangsdurchlauf, Beobachter-Ziel, alle sechs Varianten, zweiter Durchlauf, Marke, Behälter, fremde Elemente
     node = _node()
     if node:
         js = C_JS[len("<script>"):-len("</script>")]
@@ -454,15 +537,79 @@ def selbsttest():
         gleich("Node läuft", r.returncode, 0)
         if r.returncode == 0:
             aus = json.loads(r.stdout)
+            gleich("Beobachter: Bestand beim Start übersetzt + Marke, Ziel = documentElement, childList+subtree", (aus[0][1], aus[0][2], aus[0][3], aus[0][4]), (BALKEN_BEISPIELE[0][1], "1", True, '{"childList":true,"subtree":true}'))
             for k, (de, fr) in enumerate(BALKEN_BEISPIELE):
-                gleich(f"Balkenvariante {k + 1} französisch", aus[k][0], fr)
-                gleich(f"Balkenvariante {k + 1} zweiter Durchlauf ändert nichts, Marke gesetzt", (aus[k][1], aus[k][2]), (fr, "1"))
-                gleich(f"Balkenvariante {k + 1} ohne deutsche Wörter", [w2 for w2 in DEUTSCH if w2 in aus[k][0]], [])
-            gleich("fremdes Element bleibt unberührt", aus[-1][1], "Noch Versand")
+                gleich(f"Balkenvariante {k + 1} französisch", aus[k + 1][0], fr)
+                gleich(f"Balkenvariante {k + 1} zweiter Durchlauf ändert nichts, Marke gesetzt", (aus[k + 1][1], aus[k + 1][2]), (fr, "1"))
+                gleich(f"Balkenvariante {k + 1} ohne deutsche Wörter", [w2 for w2 in DEUTSCH if w2 in aus[k + 1][0]], [])
+            gleich("Marke schon gesetzt → unberührt", aus[-1][1], "Noch Versand")
+            gleich("Balken in neu eingefügtem Behälter wird übersetzt (Textknoten und null stören nicht)", aus[-1][2], BALKEN_BEISPIELE[-1][1])
+            gleich("fremdes Element bleibt unberührt", aus[-1][3], "Noch Versand")
         else:
             f.append("Node-Fehler: " + r.stderr[:200])
     else:
         print("Hinweis: node nicht gefunden — JavaScript-Probe übersprungen")
+    # ---- main() gegen ein Attrappen-Theme: Sicherungen, md5-Fenster, Alles-oder-nichts, Rückweg
+    import contextlib
+    import hashlib
+    import io
+    import tempfile
+    import types
+
+    def md5(x):
+        return hashlib.md5(x.encode("utf-8")).hexdigest()
+
+    def attrappe(daten, scharf, argv, md5_wechsel_bei=None):
+        store, sw, zaehler = dict(daten), [], [0]
+
+        def _lesen(th, namen):
+            zaehler[0] += 1
+            return {d: (store[d], "geaendert" if md5_wechsel_bei == zaehler[0] else md5(store[d])) for d in namen}
+
+        def _schreiben(th, d, inhalt):
+            store[d] = inhalt
+            sw.append(d)
+        g = globals()
+        alt = (g["lesen"], g["schreiben"], g["REPO"], time.sleep, sys.modules.get("main_theme"), os.environ.get("SCHARF"))
+        tmp = tempfile.mkdtemp()
+        os.makedirs(os.path.join(tmp, "theme_backup"))
+        try:
+            g["lesen"], g["schreiben"], g["REPO"] = _lesen, _schreiben, tmp
+            time.sleep = lambda s: None
+            sys.modules["main_theme"] = types.SimpleNamespace(gid=lambda frisch=False: "gid://shopify/OnlineStoreTheme/1")
+            os.environ["SCHARF"] = "1" if scharf else "0"
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main(argv)
+        finally:
+            g["lesen"], g["schreiben"], g["REPO"] = alt[0], alt[1], alt[2]
+            time.sleep = alt[3]
+            if alt[4] is None:
+                sys.modules.pop("main_theme", None)
+            else:
+                sys.modules["main_theme"] = alt[4]
+            if alt[5] is None:
+                os.environ.pop("SCHARF", None)
+            else:
+                os.environ["SCHARF"] = alt[5]
+        return rc, store, sw, tmp
+    daten = {"templates/cart.json": roh_a, "snippets/cart-summary.liquid": roh_b, "layout/theme.liquid": C_BEISPIEL}
+    rc, st, sw, tmp = attrappe(daten, False, [])
+    gleich("Attrappe trocken: 0, nichts geschrieben", (rc, len(sw), st == daten), (0, 0, True))
+    rc, st, sw, tmp = attrappe(daten, True, [])
+    gleich("Attrappe scharf: 0, alle drei Dateien geschrieben, alle mit Marke", (rc, sorted(sw), all(MARKER in st[d] for d in daten)), (0, sorted(daten), True))
+    gleich("Attrappe scharf: Sicherungen = Originale", [d for d in daten if not os.path.exists(os.path.join(tmp, "theme_backup", d.replace("/", "__") + ".vor-fr-warenkorb-0312")) or
+                                                        open(os.path.join(tmp, "theme_backup", d.replace("/", "__") + ".vor-fr-warenkorb-0312"), encoding="utf-8").read() != daten[d]], [])
+    rc2, st2, sw2, _ = attrappe(st, True, [])
+    gleich("Attrappe zweiter Lauf: nichts zu tun, nichts geschrieben", (rc2, len(sw2), st2 == st), (0, 0, True))
+    rc3, st3, sw3, _ = attrappe(st, True, ["--zurueck"])
+    gleich("Attrappe zurück: Originale Byte für Byte", (rc3, st3 == daten), (0, True))
+    rc4, st4, sw4, _ = attrappe(daten, True, [], md5_wechsel_bei=2)
+    gleich("Attrappe md5-Fenster: Datei zwischen Planen und Schreiben geändert → Abbruch 4, nichts geschrieben", (rc4, len(sw4), st4 == daten), (4, 0, True))
+    kaputt = dict(daten, **{"layout/theme.liquid": "<script></script>"})
+    rc5, st5, sw5, _ = attrappe(kaputt, True, [])
+    gleich("Attrappe Alles-oder-nichts: ein Anker fehlt → Abbruch 3, NICHTS geschrieben", (rc5, len(sw5), st5 == kaputt), (3, 0, True))
+    rc6, st6, sw6, _ = attrappe(daten, True, [], md5_wechsel_bei=3)
+    gleich("Attrappe md5 vor dem Schreiben der ersten Datei geändert → Abbruch 4, nichts geschrieben", (rc6, len(sw6), st6 == daten), (4, 0, True))
     print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -504,7 +651,12 @@ def pruefen():
         if lose:
             print(f"FR-WARENKORB: Kette A veraltet — deutscher Text nicht mehr im Block: {lose[:2]} → fr_warenkorb_0312.py nachziehen")
             return 1
-        print(f"FR-WARENKORB: live in allen {len(DATEIEN)} Dateien (Vertrauenszeilen, Versandzeile, Balken)")
+        rest_b = b_quelle_rest(b_bereich(aus["snippets/cart-summary.liquid"][0])[2])
+        rest_c = c_quelle_rest(aus["layout/theme.liquid"][0])
+        if rest_b or rest_c:
+            print(f"FR-WARENKORB: Kette B/C veraltet — deutscher Rest nach der Übersetzung: {(rest_b + rest_c)[:2]} → fr_warenkorb_0312.py nachziehen")
+            return 1
+        print(f"FR-WARENKORB: live in allen {len(DATEIEN)} Dateien (Vertrauenszeilen, Versandzeile, Balken), Ketten A–C decken den deutschen Wortlaut")
         return 0
     except Exception as e:  # noqa: BLE001
         print(f"FR-WARENKORB: unklar ({type(e).__name__}: {str(e)[:80]})")
@@ -573,6 +725,9 @@ def main(argv):
             print(f"ABBRUCH: {d} hat sich geändert ({md5} → {jetzt[d][1]}) — nichts geschrieben, erneut starten")
             return 4
     for d, (raw, md5, neu) in plan.items():
+        if lesen(th, [d])[d][1] != md5:   # Gegenlesen 03.12.: das Fenster zwischen Planen und Schreiben der dritten Datei kann Sekunden gross sein → unmittelbar vor jedem Schreiben frisch prüfen
+            print(f"ABBRUCH: {d} hat sich unmittelbar vor dem Schreiben geändert — nicht geschrieben, erneut starten")
+            return 4
         schreiben(th, d, neu)
         ok = False
         md5_3 = None

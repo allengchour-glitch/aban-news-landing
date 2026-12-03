@@ -112,9 +112,15 @@ HINWEIS_DIV = 'class="cart-totals__item lux-gratisversand'   # das sichtbare Ele
 _KOMMENTAR = re.compile(r"\{%-?\s*comment\s*-?%\}.*?\{%-?\s*endcomment\s*-?%\}", re.S)
 
 
+# 03.12.2026 (fr_warenkorb_0312.py, Marke LX-FR-WARENKORB-0312): auf /fr steht der Block in einem capture mit französischer Ersetzungskette; auf Deutsch ist die
+# Ausgabe unverändert. Für den Vergleich mit BLOCK zählt nur der deutsche Kern — sonst meldete --pruefen täglich «Hinweis-Text im Live-Snippet ≠ Soll» (Prüfer-Befund 1).
+_FR_HUELLE = re.compile(r"\{%-\s*capture lx_fr_gv\s*-%\}|\{%-\s*endcapture\s*-%\}\{%-\s*if request\.locale\.iso_code == 'fr'\s*-%\}\{\{\s*lx_fr_gv\b.*?\}\}"
+                        r"\{%-\s*else\s*-%\}\{\{\s*lx_fr_gv\s*\}\}\{%-\s*endif\s*-%\}", re.S)
+
+
 def kern(text):
-    """Liquid ohne Kommentare, Zeile für Zeile (rechts gestutzt, Leerzeilen weg) — der Teil, den die Kundschaft sieht."""
-    return [z.rstrip() for z in _KOMMENTAR.sub("", text).splitlines() if z.strip()]
+    """Liquid ohne Kommentare und ohne die französische Hülle, Zeile für Zeile (rechts gestutzt, Leerzeilen weg) — der Teil, den die Kundschaft auf Deutsch sieht."""
+    return [z.rstrip() for z in _FR_HUELLE.sub("", _KOMMENTAR.sub("", text)).splitlines() if z.strip()]
 
 
 def erste_abweichung(ist, soll):
@@ -396,6 +402,16 @@ def selbsttest():
                    "Versand in der Schweiz CHF 7 ·"):
         pruefe(stueck in BLOCK, f"BLOCK ohne «{stueck}»")
     pruefe(not re.search(r"\b(4500|4050)\b", "\n".join(kern(BLOCK))), "BLOCK trägt alte Zahl 4500/4050")
+    # 2b) französische Hülle (fr_warenkorb_0312.py): kern() blendet sie aus, eine echte Abweichung bleibt sichtbar
+    try:
+        import fr_warenkorb_0312 as _fr
+        _t = BLOCK
+        _w = _fr.b_patchen(_t)[0]
+        pruefe(_w != _t and kern(_w) == kern(BLOCK) and erste_abweichung(kern(_w), kern(BLOCK)) is None, "kern() blendet die FR-Hülle nicht aus (täglicher Fehlalarm)")
+        pruefe(erste_abweichung(kern(_w.replace("(ab CHF 50 nach Rabatt)", "(ab CHF 45 nach Rabatt)")), kern(BLOCK)) is not None, "die FR-Hülle verdeckt eine echte Abweichung")
+        pruefe(block_ersetzen(_w)[1] == "schon Soll", f"block_ersetzen auf dem Block mit FR-Hülle: {block_ersetzen(_w)[1]}")
+    except ImportError:
+        pass
     # 3) Mutanten: alte Fassungen müssen auffallen
     for name, mutant in (("Schwelle 4500", BLOCK.replace("cart.total_price >= 5000", "cart.total_price >= 4500")),
                          ("ohne «nach Rabatt»", BLOCK.replace("(ab CHF 50 nach Rabatt)", "(ab CHF 50)")),

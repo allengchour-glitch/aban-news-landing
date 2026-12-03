@@ -739,6 +739,16 @@ if [ -f "$REPO_AUTO/hauptbild_ohne_text.py" ] && [ -s /tmp/cj_shop_token.txt ]; 
   fi
 fi
 [ -f "$REPO_AUTO/hauptbild_neu_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/hauptbild_neu_wache.py" 2>/dev/null || echo "HAUPTBILD-NEU: unklar (Wache abgebrochen)"; }
+# 03.12.2026 (FR-Warenkorb, Landeseiten-QA B11): einmal je ~20 h lesen, ob der französische Umbau von Warenkorb/Schublade (fr_warenkorb_0312.py, Marke LX-FR-WARENKORB-0312) noch in allen
+# drei Theme-Dateien steht und die Ketten den deutschen Wortlaut noch decken — nur MELDEN (die Marken-Wache meldet den Verlust der Marke ohnehin täglich); Rückweg: Block löschen.
+if [ -f "$REPO_AUTO/fr_warenkorb_0312.py" ]; then
+  _FW_ST=/tmp/_fr_warenkorb_stempel
+  if [ ! -f "$_FW_ST" ] || [ $(( $(date +%s) - $(stat -c %Y "$_FW_ST") )) -gt 72000 ]; then
+    touch "$_FW_ST"
+    _FW_OUT=$(cd "$REPO" && timeout 150 python3 automation/fr_warenkorb_0312.py --pruefen 2>&1 | tail -1)
+    case "$_FW_OUT" in *"live in allen"*) : ;; *) echo "⚠️ ${_FW_OUT:-FR-WARENKORB: unklar (keine Ausgabe)}" ;; esac
+  fi
+fi
 [ -f "$REPO_AUTO/publish_guard.mjs" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" timeout 120 /opt/node22/bin/node "$REPO_AUTO/publish_guard.mjs" --zeile 2>/dev/null || echo "PUBLISH-GUARD: unklar (Wächter abgebrochen)"; }   # 19.10.: EINE Zeile, nur lesend (--zeile schreibt nie): fehlen Verkaufskanäle bei aktiven Produkten, die NICHT absichtlich gesperrt sind?
 # 18.10.2026: 7-Tage-Vorlauf (automation/social_vorlauf.py) — eine Zeile aus dem Plan; ⚠️ bei Lücken in den nächsten 12 h oder altem Stand.
 [ -f "$REPO_AUTO/social_vorlauf.py" ] && { timeout 30 python3 "$REPO_AUTO/social_vorlauf.py" --zeile 2>/dev/null || echo "VORLAUF: unklar (Zeile nicht lesbar)"; }
