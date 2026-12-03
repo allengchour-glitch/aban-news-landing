@@ -414794,3 +414794,15 @@
 55976792195457	heben	19.90	20.90	16.10	2026-12-03	langarm-kleid-mit-hohem-schlitz-605400
 55976792392065	heben	19.90	20.90	16.10	2026-12-03	langarm-kleid-mit-hohem-schlitz-605400
 56004438458753	heben	26.90	27.90	21.76	2026-12-03	k38-karaoke-mikrofon-set-996608
+55874198012289	heben	26.90	27.90	22.32	2026-12-03	elegantes-bikini-set-mit-hohem-kragen-589058
+55874198045057	heben	26.90	27.90	22.32	2026-12-03	elegantes-bikini-set-mit-hohem-kragen-589058
+55874198077825	heben	26.90	27.90	22.32	2026-12-03	elegantes-bikini-set-mit-hohem-kragen-589058
+55874198110593	heben	26.90	27.90	22.32	2026-12-03	elegantes-bikini-set-mit-hohem-kragen-589058
+55874198995329	heben	26.90	27.90	21.62	2026-12-03	eleganter-hochgeschlossener-langarm-strand-cov-551298
+55874199028097	heben	26.90	27.90	21.62	2026-12-03	eleganter-hochgeschlossener-langarm-strand-cov-551298
+55874199060865	heben	26.90	27.90	21.62	2026-12-03	eleganter-hochgeschlossener-langarm-strand-cov-551298
+55874199093633	heben	26.90	27.90	21.62	2026-12-03	eleganter-hochgeschlossener-langarm-strand-cov-551298
+55874200633729	heben	26.90	27.90	22.11	2026-12-03	damen-bikini-set-400770
+55874200666497	heben	26.90	27.90	22.11	2026-12-03	damen-bikini-set-400770
+55874200699265	heben	26.90	27.90	22.11	2026-12-03	damen-bikini-set-400770
+55874200732033	heben	26.90	27.90	22.11	2026-12-03	damen-bikini-set-400770
