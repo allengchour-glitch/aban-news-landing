@@ -1,5 +1,5 @@
 // POST /api/helfer-run {aufgabe, text} — erstellt einen Entwurf. Sendet nie selbst etwas.
-import { json, bereit, kontoAusSchluessel, kontoSchreiben, aboPruefen, aktiv, PLAENE, AUFGABEN, UEBERARBEITEN, aufgabeAusfuehren, llmAvailable, monat, grund } from "../_helfer.mjs";
+import { json, bereit, kontoAusSchluessel, kontoSchreiben, aboPruefen, aktiv, PLAENE, AUFGABEN, UEBERARBEITEN, aufgabeAusfuehren, llmAvailable, monat, grund, stilBeispiele, verlaufLesen, statistikZaehlen } from "../_helfer.mjs";
 
 export async function onRequestPost({ request, env }) {
   if (!bereit(env) || !llmAvailable(env)) return json({ ok: false, fehler: "Der Dienst ist gerade nicht verfügbar." }, 503);
@@ -20,7 +20,8 @@ export async function onRequestPost({ request, env }) {
   const m = monat(); if (!k.nutzung || k.nutzung.monat !== m) k.nutzung = { monat: m, n: 0 };
   if (k.nutzung.n >= p.limit) return json({ ok: false, fehler: `Monatskontingent erreicht (${p.limit}). Es setzt sich am Monatsersten zurück.`, limit: true }, 429);
   let ergebnis;
-  try { ergebnis = await aufgabeAusfuehren(env, aufgabe, text, k.profil, { art }); } catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.", grund: grund(e) }, 503); }
+  let beispiele = []; try { if (k.verlaufSync) beispiele = stilBeispiele(await verlaufLesen(env, k.kunde), aufgabe); } catch { beispiele = []; }
+  try { ergebnis = await aufgabeAusfuehren(env, aufgabe, text, k.profil, { art, beispiele }); } catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.", grund: grund(e) }, 503); }
   if (!ergebnis) return json({ ok: false, fehler: "Kein Entwurf erhalten. Bitte erneut versuchen." }, 502);
   // Während die KI antwortet, kann das Firmenprofil bereits neu gespeichert sein.
   // Den alten Kontostand deshalb nicht zurückschreiben; KV bietet hier keine atomare Sperre.
@@ -29,5 +30,6 @@ export async function onRequestPost({ request, env }) {
   const aktuellerMonat = monat();
   if (!aktuell.nutzung || aktuell.nutzung.monat !== aktuellerMonat) aktuell.nutzung = { monat: aktuellerMonat, n: 0 };
   aktuell.nutzung.n++; await kontoSchreiben(env, aktuell);
+  await statistikZaehlen(env, aufgabe);
   return json({ ok: true, text: ergebnis, genutzt: aktuell.nutzung.n, limit: p.limit });
 }

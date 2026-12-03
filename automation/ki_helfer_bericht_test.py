@@ -68,6 +68,28 @@ def get_cf_leer(url, h, timeout=20):
     return 200, json.dumps({"result": []})
 ok(kb.demo_gestern("tok", "acc", "2026-12-01", get=get_cf_leer) is None, "kein Namespace = nicht messbar")
 
+# Nutzungszähler (anonym, montags im Bericht)
+def get_stat(url, h, timeout=20):
+    if url.endswith("per_page=100"):
+        return 200, json.dumps({"result": [{"title": "HELFER_KV", "id": "ns1"}]})
+    ok("/ns1/values/stat%3A2026-12" in url, "richtiger Zählerschlüssel")
+    return 200, json.dumps({"mail": {"n": 5, "g": 2}, "offerte": {"n": 41, "g": 29}, "hack": {"n": 9, "g": 9}, "social": {"n": 0, "g": 0}})
+st = kb.stat_monat("tok", "acc", "2026-12", get=get_stat)
+ok(st["offerte"]["n"] == 41, "Zähler gelesen")
+zeile = kb.stat_zeile(st, "2026-12")
+ok(zeile == "Gebrauch 2026-12: Offerte 41 (29 gelobt), E-Mail 5 (2 gelobt), Social Media 0", "Zählerzeile sortiert nach Gebrauch, unbekannte Werkzeuge ignoriert: " + zeile)
+ok(kb.stat_zeile({}, "2026-12") == "Gebrauch 2026-12: noch keine Entwürfe", "keine Zähler = noch keine Entwürfe")
+ok("nicht messbar" in kb.stat_zeile(None, "2026-12"), "Zähler unbekannt wird nicht geraten")
+ok(kb.stat_monat("tok", "acc", "2026-12", get=get_cf404) == {}, "kein Zählerwert = leer")
+ok(kb.stat_monat("tok", "acc", "2026-12", get=get_cf_leer) is None, "kein Namespace = nicht messbar (Zähler)")
+montag = dt.datetime(2026, 12, 7, 6, 0, tzinfo=dt.timezone.utc)
+text, senden = kb.bericht(ruhig, 0, montag, stat=st)
+ok("Gebrauch 2026-12: Offerte 41" in text, "Montag: Zählerzeile im Bericht")
+text, senden = kb.bericht(ruhig, 0, montag + dt.timedelta(days=2), stat=st)
+ok("Gebrauch" not in text, "Mittwoch: keine Zählerzeile")
+text, senden = kb.bericht(ruhig, 0, montag)
+ok("Gebrauch" not in text, "ohne Zähler-Angabe keine Zeile (alte Aufrufe unverändert)")
+
 posts = []
 def post(url, body):
     posts.append(body); return 202

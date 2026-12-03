@@ -198,12 +198,18 @@
     knoepfe.forEach(function (k) { k.addEventListener("click", function () { zeige(k.dataset.ziel); }); });
     function anmelden(text) { $("#anmelden").hidden = false; $("#arbeitsplatz").hidden = true; if (text) meld($("#anm-meld"), text, "fehler"); }
     $("#anm-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#anm-key").value.trim(); if (!/^kh_[A-Za-z0-9_-]{20,80}$/.test(v)) { meld($("#anm-meld"), "Das sieht nicht wie ein Zugangsschlüssel aus (beginnt mit kh_).", "fehler"); return; } speicher(KEY, v); laden(); });
-    var vs = { sync: false, liste: [] };
+    var vs = { sync: false, liste: [] }, letzte = { t: 0, g: 0 };
     function verlaufLokal() { try { return JSON.parse(speicher(VERLAUF) || "[]"); } catch (e) { return []; } }
     function verlauf() { return vs.sync ? vs.liste : verlaufLokal(); }
     function syncZeigen() {
       var c = $("#verlauf-sync"), h = $("#verlauf-hinweis"); if (c) c.checked = vs.sync;
       if (h) h.textContent = vs.sync ? "Die letzten 30 Entwürfe, auf allen deinen Geräten verfügbar (auf unserem Server gespeichert)." : "Die letzten 30 Entwürfe, nur in diesem Browser gespeichert.";
+    }
+    function gutZeigen(t, g) {
+      var k = $("#gut-merken"), h = $("#gut-hinweis"); if (!k) return;
+      letzte = { t: vs.sync && t ? t : 0, g: g ? 1 : 0 };
+      var an = !!letzte.t; k.hidden = !an; if (h) h.hidden = !an;
+      k.setAttribute("aria-pressed", String(!!letzte.g)); k.textContent = letzte.g ? "★ Gemerkt (zurücknehmen)" : "☆ Gut, merken";
     }
     function verlaufLaden() {
       return api("helfer-verlauf", null, key(), "GET").then(function (j) {
@@ -213,7 +219,7 @@
     function verlaufZeigen() {
       var l = $("#verlauf"); l.innerHTML = ""; var v = verlauf();
       if (!v.length) { l.innerHTML = '<p class="kh-hinweis">Noch keine Entwürfe.</p>'; return; }
-      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); }; l.appendChild(b); });
+      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = (vs.sync && e.g === 1 ? "★ " : "") + new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); gutZeigen(e.t, e.g); }; l.appendChild(b); });
     }
     function bausteine() { return (stand && stand.bausteine) || []; }
     function bausteineSpeichern(liste, meldung) {
@@ -275,7 +281,7 @@
       });
     }
     function gemerkt(j, a, i) { stand.genutzt = j.genutzt; var eintrag = { t: Date.now(), a: a, i: i, o: j.text };
-      if (vs.sync) { vs.liste = [eintrag].concat(vs.liste).slice(0, 30); api("helfer-verlauf", { eintrag: eintrag }, key()); }
+      if (vs.sync) { eintrag.g = 0; vs.liste = [eintrag].concat(vs.liste).slice(0, 30); api("helfer-verlauf", { eintrag: eintrag }, key()); gutZeigen(eintrag.t, 0); }
       else { var v = verlaufLokal(); v.unshift(eintrag); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); }
       standZeigen(); verlaufZeigen(); var nb = $("#nachbearbeiten"); if (nb) nb.hidden = false; }
     wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: gemerkt, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
@@ -333,6 +339,15 @@
       speicher(VERLAUF, null);
       if (vs.sync) { vs.liste = []; verlaufZeigen(); api("helfer-verlauf", { leeren: true }, key()); } else verlaufZeigen();
     });
+    $("#werkzeug .kh-los").addEventListener("click", function () { gutZeigen(0, 0); });
+    $("#gut-merken").addEventListener("click", function () {
+      var k = this, t = letzte.t, neu = !letzte.g; if (!t) return; k.disabled = true;
+      api("helfer-verlauf", { bewerten: { t: t, g: neu } }, key()).then(function (j) {
+        k.disabled = false;
+        if (!j.ok) { meld($("#verlauf-meld"), j.fehler || "Speichern nicht möglich.", "fehler"); return; }
+        vs.liste = j.eintraege || vs.liste; gutZeigen(t, neu ? 1 : 0); verlaufZeigen();
+      });
+    });
     $("#verlauf-sync").addEventListener("change", function () {
       var an = this.checked, c = this, m = $("#verlauf-meld"); c.disabled = true; meld(m, "Wird gespeichert …");
       api("helfer-verlauf", { sync: an }, key()).then(function (j) {
@@ -341,7 +356,7 @@
         var lokal = verlaufLokal(); vs.sync = !!j.sync; vs.liste = j.eintraege || [];
         if (vs.sync && lokal.length && !vs.liste.length) { vs.liste = lokal.slice(0, 30); lokal.slice().reverse().forEach(function (e) { api("helfer-verlauf", { eintrag: e }, key()); }); }
         if (vs.sync) speicher(VERLAUF, null);
-        syncZeigen(); verlaufZeigen(); standZeigen();
+        syncZeigen(); verlaufZeigen(); standZeigen(); if (!vs.sync) gutZeigen(0, 0);
         meld(m, vs.sync ? "Eingeschaltet ✓" : "Ausgeschaltet: der Verlauf auf dem Server ist gelöscht.", "gut");
       });
     });

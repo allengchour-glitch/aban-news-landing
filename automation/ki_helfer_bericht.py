@@ -62,6 +62,39 @@ def demo_gestern(token, account, tag, get=_get):
         raise
 
 
+TITEL = {"offerte": "Offerte", "mail": "E-Mail", "nachfassen": "Nachfassen", "einwand": "Preis-Einwand", "bewertung": "Bewertung", "social": "Social Media", "ueberarbeiten": "Überarbeiten"}
+
+
+def stat_monat(token, account, monat, get=_get):
+    """Anonyme Monatszähler (Entwürfe und gelobte je Werkzeug) aus dem KV. None = nicht messbar, {} = noch nichts."""
+    h = {"Authorization": "Bearer " + token}
+    base = f"https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces"
+    s, t = get(base + "?per_page=100", h)
+    ns = [n for n in json.loads(t).get("result") or [] if n.get("title") == "HELFER_KV"]
+    if not ns:
+        return None
+    try:
+        s, t = get(f"{base}/{ns[0]['id']}/values/" + urllib.parse.quote(f"stat:{monat}", safe=""), h)
+        d = json.loads(t or "{}")
+        return d if isinstance(d, dict) else {}
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return {}
+        raise
+
+
+def stat_zeile(stat, monat):
+    if stat is None:
+        return "Gebrauch: nicht messbar"
+    teile = []
+    for a, z in sorted(stat.items(), key=lambda kv: -int((kv[1] or {}).get("n", 0))):
+        if not isinstance(z, dict) or a not in TITEL:
+            continue
+        n, g = int(z.get("n", 0) or 0), int(z.get("g", 0) or 0)
+        teile.append(f"{TITEL[a]} {n}" + (f" ({g} gelobt)" if g else ""))
+    return f"Gebrauch {monat}: " + (", ".join(teile) if teile else "noch keine Entwürfe")
+
+
 def klaviyo_status(abos, key, post=None):
     """Setzt ki_helfer_status je Kunde in Klaviyo (für die Testphasen-Erinnerung). Gibt Anzahl ok zurück."""
     def _post(url, body):
@@ -86,7 +119,7 @@ def klaviyo_status(abos, key, post=None):
     return ok
 
 
-def bericht(abos, demo, jetzt, wochentag_immer=0):
+def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False):
     tag = 24 * 3600
     t = jetzt.timestamp()
     neu = [a for a in abos if a["created"] >= t - tag]
@@ -104,6 +137,8 @@ def bericht(abos, demo, jetzt, wochentag_immer=0):
     if weg:
         zeilen.append("Gekündigt (24 h): " + ", ".join(a["plan"] for a in weg))
     zeilen.append("Demo gestern: " + ("nicht messbar" if demo is None else f"{demo} Anfragen"))
+    if stat is not False and jetzt.weekday() == wochentag_immer:
+        zeilen.append(stat_zeile(stat, jetzt.strftime("%Y-%m")))
     etwas = bool(neu or weg or (demo or 0) > 0)
     return "\n".join(zeilen), etwas or jetzt.weekday() == wochentag_immer
 
@@ -128,7 +163,13 @@ def main():
     if abos and os.environ.get("KLAVIYO_PRIVATE_KEY") and os.environ.get("TROCKEN") != "1":
         n_ok = klaviyo_status(abos, os.environ["KLAVIYO_PRIVATE_KEY"].strip())
         print(f"Klaviyo-Status nachgeführt: {n_ok}")
-    text, senden = bericht(abos, demo, jetzt)
+    stat = False
+    if os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        try:
+            stat = stat_monat(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), jetzt.strftime("%Y-%m"))
+        except Exception as e:
+            fehler.append(f"Zähler nicht lesbar ({type(e).__name__})")
+    text, senden = bericht(abos, demo, jetzt, stat=stat)
     if fehler:
         text += "\nWarnung: " + "; ".join(fehler)
         senden = True
