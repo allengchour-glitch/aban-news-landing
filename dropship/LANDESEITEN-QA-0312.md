@@ -29,6 +29,7 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | «Neuheiten 2026» versprach «alle Produkte der letzten 7 Tage» (25'787 Treffer, Regel Tag `neuheit` wird nie abgeräumt) | Satz ehrlich umformuliert («Neuheiten … Neue Artikel kommen laufend dazu»), alt/neu in `dropship/landeseiten-qa-0312-neuheiten-text.json` | einmalig (collectionUpdate) | Text aus der JSON zurück |
 | 4 Haltungs-/Rückenstützen als «Hautpflege» typisiert (Beauty-Brotkrume, Kosmetik-Regeln greifen) | Typ → «Sport & Outdoor», Tags beauty/hautpflege/pflege/skincare entfernt (alt: `dropship/landeseiten-qa-0312-haltung-typen.json`); Jugend-Gurt: Bild «Correct the spine …» gelöscht (`…-jugend-vorher.json`) | einmalig | Typ/Tags aus der JSON |
 | Buchstaben-Armband: «Im Lieferumfang ist eine Halskette enthalten» (nicht belegbar) | Satz entfernt (alt/neu `dropship/landeseiten-qa-0312-armband-text.json`) | einmalig | Text aus der JSON |
+| «Ähnliche Produkte» schiebt den Seitenfuss beim Nachladen (CLS 0,14–0,26 bei zügigem Scrollen, 0,002 bei langsamem) | Platzhalter reserviert Höhe (`min-height` nur solange das Skeleton steht, nur Produktseiten): Sprung-Scroll 0,165–0,249 → 0,001 (3 Läufe), Scheich Handy 0,14 → 0,002, Alligator Handy 0,002 / Desktop 0,17 → 0,094 | `rec_platz_css_0312.py` | `--zurueck` |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)
@@ -36,7 +37,6 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 * **FR-Rest:** 89 veraltete Produktübersetzungen gemessen, 2 erledigt; Groq-Tageskontingent leer → Erinnerung `trig_01Ni4EMnFZmGmfQro5bkufBm` 04.12. 00:40 UTC startet `fr_veraltet_0312.py --live` neu (Ledger `dropship/_fr_uebersetzung_2026-12-03.jsonl`).
 * **Betreiber-Entscheide (Standard gilt bis dahin):** Rizinus-Wickel Farbe «Schwarz» führt in «Nicht verfügbar» (Gewinnerseite, NICHT angefasst); Sterne-Hinweis V1 + aggregateRating (importierte Bewertungen, Sekundentakt angelegt: LED-Wasserwellen, USB-Gewitterwolken, Thermo-Strumpfhose Doppeleintrag); gesperrte Selbst-gestalten-Produkte aus Kollektionen nehmen?
 * **Produktdaten (nur mit Lieferantenangabe lösbar):** Pyjama-Set «Hose» nicht auf den Fotos; Thermo-Strumpfhose 79 Werte in einer Option; LED-Projektor 18 Textknöpfe; Mauspad-Text/Bild; Weihnachtsbaumdecke in «Aufbewahrung»; Nackenkissen «Modell 1/2».
-* Nicht geändert, gemessen: «Ähnliche Produkte» schiebt die Fusszeile nur bei Sprung-Scrollen (CLS 0,25), bei Normalscrollen 0,002 (IntersectionObserver `rootMargin 400px`, Horizon-Standard).
 
 ## Lehren
 
