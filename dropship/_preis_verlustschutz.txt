@@ -407857,3 +407857,9 @@
 67821332758919	heben	18.90	27.90	22.15	2026-12-03	wasserdichte-picknickdecke-8fe157
 67821332791687	heben	18.90	27.90	22.15	2026-12-03	wasserdichte-picknickdecke-8fe157
 67814976225671	heben	16.90	27.90	21.93	2026-12-03	diamond-painting-set-mit-runden-kristalldiaman-d7fb3a
+67866349863303	heben	17.90	19.90	15.53	2026-12-03	schutz-headcover-fur-hunde-05a7b1
+67866350125447	heben	17.90	19.90	15.53	2026-12-03	schutz-headcover-fur-hunde-05a7b1
+67866320339335	heben	15.90	16.90	12.76	2026-12-03	federgriff-schlackenhammer-aus-karbonstahl-479232
+67866320372103	heben	16.90	20.90	16.15	2026-12-03	federgriff-schlackenhammer-aus-karbonstahl-479232
+67866303693191	heben	16.90	29.90	23.21	2026-12-03	weisser-holzleim-fur-teppich-tufting-663232
+67866303725959	heben	16.90	29.90	23.21	2026-12-03	weisser-holzleim-fur-teppich-tufting-663232
