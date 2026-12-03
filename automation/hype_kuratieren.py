@@ -589,9 +589,9 @@ def kollektion_sichern():
             {"i": {"title": "🔥 Gerade im Trend", "handle": HANDLE,
                    # 14.10.2026 S3: «von uns geprüft» / «geprüfte Auswahl» unbelegt, Gratis nur in der
                    # Schweiz — gleich wie kollektion_versprechen_s3.py (R3/R6) am Live-Text
-                   "descriptionHtml": "<p>Was gerade gefragt ist — mit "
-                                      "Bildern, echtem Preis und Lieferung in die Schweiz. "
-                                      "Die Auswahl wechselt regelmässig.</p>",
+                   "descriptionHtml": "<p>Was gerade gefragt ist: Produkte, "
+                                      "die im Netz auffallen. "
+                                      "Die Auswahl wechselt regelmässig.</p>",   # 03.12.2026: Füllsatz entfernt (Landeseiten-QA B30, kollektionstexte_0312.py)
                    "seo": {"title": "Trend-Produkte 2026 – aktuell beliebt | LuxeStyle CH",
                            "description": "Aktuell gefragte Produkte im Schweizer Shop: "
                                           "Gratis-Versand in der Schweiz ab CHF 50, "
