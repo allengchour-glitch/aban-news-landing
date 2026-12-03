@@ -14009,3 +14009,4 @@ kuhlventilator-607600	2510060634301607800	16	6.69	ok	landeseite
 vga-zu-hdmi-weiblicher-stecker-mit-usb-audio-610200	2509130247501610400	16	7.43	ok	landeseite
 metal-shock-absorber-k989-fur-rc-car-upgrades-627400	2509120350531627600	16	5.25	ok	landeseite
 aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
