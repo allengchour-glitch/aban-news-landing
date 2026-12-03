@@ -413362,3 +413362,4 @@
 55909946753409	heben	30.90	31.90	25.43	2026-12-03	einseitige-schulter-midi-lange-608100
 55909946786177	heben	30.90	32.90	25.76	2026-12-03	einseitige-schulter-midi-lange-608100
 55917920813441	heben	32.90	36.90	29.11	2026-12-03	hindernisvermeidender-aufklarungshelikopter-969856
+55997429776769	heben	27.90	29.90	23.82	2026-12-03	retro-jeans-mit-flugel-stickerei-strass-615900

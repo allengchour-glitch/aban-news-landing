@@ -30,8 +30,18 @@ Flaschenetikett macht ein Produktfoto nicht schmutzig. Das Ledger trägt seit he
 
 Der Lauf ist lang (ein OCR je Bild) und jederzeit fortsetzbar; der Supervisor hält ihn am Leben.
 DRY=1 meldet nur.
+
+⚠️ 03.12.2026 (Verbesserungsrunde, GEMESSEN): DER EXPORT-WEG SIEHT NEUE PRODUKTE ERST NACH BIS ZU 29 STUNDEN. Die Kandidaten kommen aus /tmp/export.jsonl (Stand 02.12. 07:08 UTC),
+der Lauf selbst startet ein- bis zweimal am Tag (Log: 02.12. 00:46 «26 ungeprüft», 20:47 «116 ungeprüft»). Ledger-Abdeckung der neuesten 300 aktiven Produkte am 03.12. 12:30:
+Alter 0–6 h 0 von 42, 6–12 h 0 von 72, 12–24 h 0 von 86, 24–48 h 52 von 100 — rund 200 Neuimporte am Tag stehen also 1–2 Tage UNGEPRÜFT in allen Kanälen, auch im Google-Kanal, wo
+Hauptbilder mit eingebranntem Werbetext zu «Promotional overlay on image» führen (Messung 03.12.: 10 % der Hauptbilder, Kopf oben). Darum der LIVE-MODUS:
+  NEU_STUNDEN=72 CAP=60 python3 automation/hauptbild_ohne_text.py     # Kandidaten = aktive Produkte der letzten 72 h mit >= 2 Medien, die NOCH NICHT im Ledger stehen (live aus Shopify)
+Gleiche Prüfung, gleiche Tauschregel, gleiches Ledger; nur die Kandidatenliste kommt live statt aus dem Export. engine_keepalive.sh ruft ihn höchstens stündlich im Hintergrund
+(nice, flock, /tmp/hauptbild_neu.log); automation/hauptbild_neu_wache.py zeigt die Abdeckung als Zeile «HAUPTBILD-NEU».
+  python3 automation/hauptbild_ohne_text.py --selbsttest             # Kandidatenwahl ohne Netz
 """
 import json, os, subprocess, sys, time
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bildtext_pruefen import von_url, von_url_hauptbild, WORTGRENZE
@@ -44,6 +54,7 @@ except Exception:
 TOK = open("/tmp/cj_shop_token.txt").read().strip()
 DRY = os.environ.get("DRY") == "1"
 EXPORT = os.environ.get("EXPORT", "/tmp/export.jsonl")
+NEU_STUNDEN = float(os.environ.get("NEU_STUNDEN") or 0)   # > 0: Kandidaten LIVE (neue Produkte der letzten n Stunden) statt aus dem Export
 LEDGER = "dropship/_hauptbild_ohne_text.txt"
 CAP = int(os.environ.get("CAP", "100000"))
 # Wie viele Bilder je Produkt höchstens angesehen werden. Wer nach fünf Ansichten kein
@@ -74,13 +85,65 @@ def gql(q, v=None):
     raise RuntimeError("Shopify antwortet nicht (alle Versuche erschoepft) — Lauf abgebrochen, damit nichts falsch quittiert wird")
 
 
+def waehle_neue(knoten, erledigt, limit):
+    """Reine Auswahl (testbar ohne Netz): aus den Produktknoten {id, mediaCount{count}} die mit >= 2 Medien, die noch NICHT im Ledger stehen, höchstens `limit`,
+    in der Reihenfolge der Eingabe (neueste zuerst)."""
+    ids = []
+    if limit <= 0:
+        return ids
+    for n in knoten:
+        mc = n.get("mediaCount")
+        mc = mc.get("count", 0) if isinstance(mc, dict) else (mc or 0)
+        if mc >= 2 and n["id"] not in erledigt:
+            ids.append(n["id"])
+        if len(ids) >= limit:
+            break
+    return ids
+
+
+def neue_kandidaten(stunden, erledigt, limit):
+    """LIVE: aktive Produkte der letzten `stunden` Stunden (neueste zuerst), höchstens `limit` noch ungeprüfte mit >= 2 Medien. Blättert höchstens 10 Seiten."""
+    ab = (datetime.now(timezone.utc) - timedelta(hours=stunden)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    knoten, cur = [], None
+    for _ in range(10):
+        d = gql('query($q:String!,$c:String){products(first:100, after:$c, sortKey:CREATED_AT, reverse:true, query:$q)'
+                '{pageInfo{hasNextPage endCursor} nodes{id mediaCount{count}}}}', {"q": f"status:active AND created_at:>{ab}", "c": cur})
+        pr = ((d or {}).get("data") or {}).get("products") or {}
+        knoten += pr.get("nodes") or []
+        if len(waehle_neue(knoten, erledigt, limit)) >= limit or not (pr.get("pageInfo") or {}).get("hasNextPage"):
+            break
+        cur = pr["pageInfo"]["endCursor"]
+    return waehle_neue(knoten, erledigt, limit)
+
+
+def selbsttest():
+    f, n = [], [0]
+
+    def gleich(name, ist, soll):
+        n[0] += 1
+        if ist != soll:
+            f.append(f"{name}: {ist!r} ≠ {soll!r}")
+    kn = [{"id": "a", "mediaCount": {"count": 5}}, {"id": "b", "mediaCount": {"count": 1}}, {"id": "c", "mediaCount": {"count": 2}},
+          {"id": "d", "mediaCount": {"count": 3}}, {"id": "e", "mediaCount": 4}, {"id": "f", "mediaCount": None}]
+    gleich("nur >= 2 Medien, nicht im Ledger, Reihenfolge bleibt", waehle_neue(kn, {"c"}, 10), ["a", "d", "e"])
+    gleich("limit schneidet ab", waehle_neue(kn, set(), 2), ["a", "c"])
+    gleich("alles erledigt → leer", waehle_neue(kn, {"a", "c", "d", "e"}, 10), [])
+    gleich("leere Eingabe", waehle_neue([], set(), 5), [])
+    gleich("limit 0", waehle_neue(kn, set(), 0), [])
+    print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
+    return 1 if f else 0
+
+
 def main():
     erledigt = set()
     if os.path.exists(LEDGER):
         erledigt = {l.split("\t")[0] for l in open(LEDGER)}
 
     kandidaten = []
-    for zeile in open(EXPORT):
+    if NEU_STUNDEN > 0:
+        kandidaten = neue_kandidaten(NEU_STUNDEN, erledigt, CAP)
+        print(f"LIVE-Modus: aktive Produkte der letzten {NEU_STUNDEN:g} h mit >= 2 Bildern, noch ungeprüft: {len(kandidaten)}", flush=True)
+    for zeile in (open(EXPORT) if NEU_STUNDEN <= 0 else []):
         p = json.loads(zeile)
         if p.get("status") != "ACTIVE" or not p.get("g"):
             continue
@@ -91,7 +154,8 @@ def main():
         if p["id"] in erledigt:
             continue
         kandidaten.append(p["id"])
-    print(f"Produkte mit mehreren Bildern, noch ungeprüft: {len(kandidaten)}", flush=True)
+    if NEU_STUNDEN <= 0:
+        print(f"Produkte mit mehreren Bildern, noch ungeprüft: {len(kandidaten)}", flush=True)
     if DRY:
         return
 
@@ -241,6 +305,8 @@ def nachpruefen():
 
 
 if __name__ == "__main__":
+    if "--selbsttest" in sys.argv:
+        sys.exit(selbsttest())
     if os.environ.get("NACHPRUEFEN") == "1":
         nachpruefen()
     else:

@@ -729,6 +729,16 @@ python3 "$REPO_AUTO/cj_zahlung_offen.py" 2>/dev/null || echo "CJ-ZAHLUNG: unklar
 [ -f "$REPO_AUTO/variant_links_wache.py" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null | tr -d '\n')" timeout 120 python3 "$REPO_AUTO/variant_links_wache.py" 2>/dev/null || echo "VARIANT-LINKS: unklar (Wache abgebrochen)"; }
 # 03.12.2026 (Landeseiten-QA B24): GALERIE-KOPIEN — legen NEUE CJ-Importe wieder identische Zusatzbilder an (Variantenbild = Kopie `<name>_<uuid>` neben dem Original)? Still, solange nichts auffällt; Quelle behoben in automation/lib/variantenmedien.mjs. Eine Shopify-Leseanfrage.
 [ -f "$REPO_AUTO/galerie_kopien_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/galerie_kopien_wache.py" 2>/dev/null || echo "GALERIE-KOPIEN: unklar (Wache abgebrochen)"; }
+# 03.12.2026 (Verbesserungsrunde): HAUPTBILD-NEU — die Hauptbild-Textprüfung las nur den bis zu 29 h alten Export: von den 200 Neuimporten der letzten 24 h war KEINES geprüft (Ledger 03.12. 12:30). Darum stündlich der LIVE-Modus
+# (NEU_STUNDEN) im Hintergrund — nice, flock (kein zweiter Lauf), eigenes Log — und eine Zeile mit der Abdeckung. Rückweg: Zeilen löschen; die Ledger-Einträge bleiben (Umstellungen tragen Medien-IDs alt → neu).
+if [ -f "$REPO_AUTO/hauptbild_ohne_text.py" ] && [ -s /tmp/cj_shop_token.txt ]; then
+  _HB_ST=/tmp/_hauptbild_neu_stempel
+  if [ ! -f "$_HB_ST" ] || [ $(( $(date +%s) - $(stat -c %Y "$_HB_ST") )) -gt 3000 ]; then
+    touch "$_HB_ST"
+    ( cd "$REPO" && NEU_STUNDEN=72 CAP=80 nice -n 10 flock -n /tmp/lock_hauptbild_neu.lock timeout 1700 python3 automation/hauptbild_ohne_text.py >> /tmp/hauptbild_neu.log 2>&1 9>&- ) >/dev/null 2>&1 &
+  fi
+fi
+[ -f "$REPO_AUTO/hauptbild_neu_wache.py" ] && { timeout 90 python3 "$REPO_AUTO/hauptbild_neu_wache.py" 2>/dev/null || echo "HAUPTBILD-NEU: unklar (Wache abgebrochen)"; }
 [ -f "$REPO_AUTO/publish_guard.mjs" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" timeout 120 /opt/node22/bin/node "$REPO_AUTO/publish_guard.mjs" --zeile 2>/dev/null || echo "PUBLISH-GUARD: unklar (Wächter abgebrochen)"; }   # 19.10.: EINE Zeile, nur lesend (--zeile schreibt nie): fehlen Verkaufskanäle bei aktiven Produkten, die NICHT absichtlich gesperrt sind?
 # 18.10.2026: 7-Tage-Vorlauf (automation/social_vorlauf.py) — eine Zeile aus dem Plan; ⚠️ bei Lücken in den nächsten 12 h oder altem Stand.
 [ -f "$REPO_AUTO/social_vorlauf.py" ] && { timeout 30 python3 "$REPO_AUTO/social_vorlauf.py" --zeile 2>/dev/null || echo "VORLAUF: unklar (Zeile nicht lesbar)"; }
