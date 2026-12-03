@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-02T23:39:35Z",
+ "zeit": "2026-12-03T02:41:42Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -368,12 +368,14 @@
     "produkte": 90,
     "aktiv": 31,
     "aktiv_onlineshop": 31,
-    "ab": "CHF 16.90",
+    "ab": "CHF 20.90",
     "bis": "CHF 152.90",
     "bis_einstieg": "CHF 152.90",
     "median": "CHF 42.90"
    },
-   "befunde": []
+   "befunde": [
+    "kratzbaeume: ab-Preis (CHF 16.90 → CHF 20.90)"
+   ]
   },
   "licht-nachtlicht-projektor": {
    "block": true,
@@ -734,13 +736,1217 @@
     "median": "CHF 18.90"
    },
    "befunde": []
+  },
+  "personalisierte-ketten": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 48.90",
+    "median": "CHF 16.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Ketten starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 31,
+    "aktiv": 30,
+    "aktiv_onlineshop": 30,
+    "ab": "CHF 15.90",
+    "bis": "CHF 48.90",
+    "bis_einstieg": "CHF 30.90",
+    "median": "CHF 16.90"
+   },
+   "befunde": []
+  },
+  "creolen-ohrclips": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 30.90",
+    "median": "CHF 17.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 5000,
+      "satz": "alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 23,
+    "aktiv": 15,
+    "aktiv_onlineshop": 15,
+    "ab": "CHF 15.90",
+    "bis": "CHF 30.90",
+    "bis_einstieg": "CHF 30.90",
+    "median": "CHF 17.90"
+   },
+   "befunde": []
+  },
+  "kombisets-kette-armband-ohrringe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 60.90",
+    "median": "CHF 18.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Sets starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 29,
+    "aktiv": 27,
+    "aktiv_onlineshop": 27,
+    "ab": "CHF 14.90",
+    "bis": "CHF 60.90",
+    "bis_einstieg": "CHF 36.90",
+    "median": "CHF 18.90"
+   },
+   "befunde": []
+  },
+  "perlen-edelsteinarmbaender": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 208.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Armbänder starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 207,
+    "aktiv": 187,
+    "aktiv_onlineshop": 187,
+    "ab": "CHF 14.90",
+    "bis": "CHF 208.90",
+    "bis_einstieg": "CHF 100.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "ringsets-stapelringe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 51.90",
+    "median": "CHF 17.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Sets starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 26,
+    "aktiv": 21,
+    "aktiv_onlineshop": 21,
+    "ab": "CHF 15.90",
+    "bis": "CHF 51.90",
+    "bis_einstieg": "CHF 51.90",
+    "median": "CHF 17.90"
+   },
+   "befunde": []
+  },
+  "zirkonia-strassringe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 71.90",
+    "median": "CHF 17.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Ringe starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 99,
+    "aktiv": 91,
+    "aktiv_onlineshop": 91,
+    "ab": "CHF 14.90",
+    "bis": "CHF 71.90",
+    "bis_einstieg": "CHF 71.90",
+    "median": "CHF 17.90"
+   },
+   "befunde": []
+  },
+  "perlen-ohrringe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 44.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 5000,
+      "satz": "alle Ohrringe starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 26,
+    "aktiv": 21,
+    "aktiv_onlineshop": 21,
+    "ab": "CHF 15.90",
+    "bis": "CHF 44.90",
+    "bis_einstieg": "CHF 32.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "armreifen-bangles": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 52.90",
+    "median": "CHF 25.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Armreife starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 109,
+    "aktiv": 102,
+    "aktiv_onlineshop": 102,
+    "ab": "CHF 14.90",
+    "bis": "CHF 52.90",
+    "bis_einstieg": "CHF 52.90",
+    "median": "CHF 25.90"
+   },
+   "befunde": []
+  },
+  "edelstahl-titanketten": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 78.90",
+    "median": "CHF 16.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Ketten starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 71,
+    "aktiv": 70,
+    "aktiv_onlineshop": 70,
+    "ab": "CHF 14.90",
+    "bis": "CHF 78.90",
+    "bis_einstieg": "CHF 38.90",
+    "median": "CHF 16.90"
+   },
+   "befunde": []
+  },
+  "lederarmbaender": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 40.90",
+    "median": "CHF 15.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Armbänder starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 66,
+    "aktiv": 66,
+    "aktiv_onlineshop": 66,
+    "ab": "CHF 14.90",
+    "bis": "CHF 40.90",
+    "bis_einstieg": "CHF 40.90",
+    "median": "CHF 15.90"
+   },
+   "befunde": []
+  },
+  "schmuck-sets": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 59.90",
+    "median": "CHF 18.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Sets starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 36,
+    "aktiv": 35,
+    "aktiv_onlineshop": 35,
+    "ab": "CHF 14.90",
+    "bis": "CHF 59.90",
+    "bis_einstieg": "CHF 59.90",
+    "median": "CHF 18.90"
+   },
+   "befunde": []
+  },
+  "damen-jacken-kapuze": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 122.90",
+    "median": "CHF 33.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Jacken starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 65,
+    "aktiv": 65,
+    "aktiv_onlineshop": 65,
+    "ab": "CHF 17.90",
+    "bis": "CHF 122.90",
+    "bis_einstieg": "CHF 122.90",
+    "median": "CHF 33.90"
+   },
+   "befunde": []
+  },
+  "damen-jacken-trench": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 22.90",
+    "bis": "CHF 64.90",
+    "median": "CHF 32.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Trenchcoats starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 19,
+    "aktiv": 19,
+    "aktiv_onlineshop": 19,
+    "ab": "CHF 22.90",
+    "bis": "CHF 64.90",
+    "bis_einstieg": "CHF 60.90",
+    "median": "CHF 32.90"
+   },
+   "befunde": []
+  },
+  "damen-kleider-satin": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 125.90",
+    "median": "CHF 25.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Kleider starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 158,
+    "aktiv": 158,
+    "aktiv_onlineshop": 158,
+    "ab": "CHF 17.90",
+    "bis": "CHF 125.90",
+    "bis_einstieg": "CHF 125.90",
+    "median": "CHF 25.90"
+   },
+   "befunde": []
+  },
+  "damen-kleider-leinen": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 112.90",
+    "median": "CHF 23.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Kleider starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 72,
+    "aktiv": 72,
+    "aktiv_onlineshop": 72,
+    "ab": "CHF 17.90",
+    "bis": "CHF 112.90",
+    "bis_einstieg": "CHF 112.90",
+    "median": "CHF 23.90"
+   },
+   "befunde": []
+  },
+  "herren-jeans-loose": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 19.90",
+    "bis": "CHF 121.90",
+    "median": "CHF 26.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Jeans starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 39,
+    "aktiv": 39,
+    "aktiv_onlineshop": 39,
+    "ab": "CHF 19.90",
+    "bis": "CHF 121.90",
+    "bis_einstieg": "CHF 121.90",
+    "median": "CHF 26.90"
+   },
+   "befunde": []
+  },
+  "herren-jacken-winter": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 19.90",
+    "bis": "CHF 119.90",
+    "median": "CHF 38.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Jacken starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 43,
+    "aktiv": 42,
+    "aktiv_onlineshop": 42,
+    "ab": "CHF 19.90",
+    "bis": "CHF 119.90",
+    "bis_einstieg": "CHF 119.90",
+    "median": "CHF 38.40"
+   },
+   "befunde": []
+  },
+  "herren-jacken-kapuze": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 54.90",
+    "median": "CHF 24.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Jacken starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 54,
+    "aktiv": 52,
+    "aktiv_onlineshop": 52,
+    "ab": "CHF 17.90",
+    "bis": "CHF 54.90",
+    "bis_einstieg": "CHF 51.90",
+    "median": "CHF 24.90"
+   },
+   "befunde": []
+  },
+  "tanz-ballettschuhe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 136.90",
+    "median": "CHF 24.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Schuhe starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 34,
+    "aktiv": 34,
+    "aktiv_onlineshop": 34,
+    "ab": "CHF 17.90",
+    "bis": "CHF 136.90",
+    "bis_einstieg": "CHF 136.90",
+    "median": "CHF 24.90"
+   },
+   "befunde": []
+  },
+  "tier-accessoires": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 73.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 48,
+    "aktiv": 47,
+    "aktiv_onlineshop": 47,
+    "ab": "CHF 15.90",
+    "bis": "CHF 73.90",
+    "bis_einstieg": "CHF 73.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "tier-anti-schling": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 16.90",
+    "bis": "CHF 84.90",
+    "median": "CHF 23.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 75,
+    "aktiv": 75,
+    "aktiv_onlineshop": 75,
+    "ab": "CHF 16.90",
+    "bis": "CHF 84.90",
+    "bis_einstieg": "CHF 84.90",
+    "median": "CHF 23.90"
+   },
+   "befunde": []
+  },
+  "tier-kleider-shirts": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 43.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 32,
+    "aktiv": 32,
+    "aktiv_onlineshop": 32,
+    "ab": "CHF 15.90",
+    "bis": "CHF 43.90",
+    "bis_einstieg": "CHF 38.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "wandbilder-wanddeko": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 304.90",
+    "median": "CHF 22.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 117,
+    "aktiv": 117,
+    "aktiv_onlineshop": 117,
+    "ab": "CHF 14.90",
+    "bis": "CHF 304.90",
+    "bis_einstieg": "CHF 283.90",
+    "median": "CHF 22.90"
+   },
+   "befunde": []
+  },
+  "vorhaenge": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 16.90",
+    "bis": "CHF 213.90",
+    "median": "CHF 25.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Vorhänge starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 102,
+    "aktiv": 101,
+    "aktiv_onlineshop": 101,
+    "ab": "CHF 16.90",
+    "bis": "CHF 213.90",
+    "bis_einstieg": "CHF 124.90",
+    "median": "CHF 25.90"
+   },
+   "befunde": []
+  },
+  "figuren-skulpturen": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 157.90",
+    "median": "CHF 28.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 38,
+    "aktiv": 38,
+    "aktiv_onlineshop": 38,
+    "ab": "CHF 15.90",
+    "bis": "CHF 157.90",
+    "bis_einstieg": "CHF 133.90",
+    "median": "CHF 28.40"
+   },
+   "befunde": []
+  },
+  "kunstblumen-kraenze-girlanden": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 48.90",
+    "median": "CHF 24.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 5000,
+      "satz": "alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 27,
+    "aktiv": 27,
+    "aktiv_onlineshop": 27,
+    "ab": "CHF 17.90",
+    "bis": "CHF 48.90",
+    "bis_einstieg": "CHF 35.90",
+    "median": "CHF 24.90"
+   },
+   "befunde": []
+  },
+  "aufbewahrungsbeutel-taschen": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 83.90",
+    "median": "CHF 22.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 32,
+    "aktiv": 32,
+    "aktiv_onlineshop": 32,
+    "ab": "CHF 15.90",
+    "bis": "CHF 83.90",
+    "bis_einstieg": "CHF 83.90",
+    "median": "CHF 22.40"
+   },
+   "befunde": []
+  },
+  "handarbeitssets-sticken-haekeln": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 74.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Sets starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 74,
+    "aktiv": 74,
+    "aktiv_onlineshop": 74,
+    "ab": "CHF 14.90",
+    "bis": "CHF 74.90",
+    "bis_einstieg": "CHF 74.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "beamer-heimkino": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 22.90",
+    "bis": "CHF 239.90",
+    "median": "CHF 84.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 15000,
+      "satz": "fast alle Beamer starten unter CHF 150"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 133,
+    "aktiv": 78,
+    "aktiv_onlineshop": 78,
+    "ab": "CHF 22.90",
+    "bis": "CHF 239.90",
+    "bis_einstieg": "CHF 239.90",
+    "median": "CHF 84.40"
+   },
+   "befunde": []
+  },
+  "gamepads-controller": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 137.90",
+    "median": "CHF 26.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Controller starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 193,
+    "aktiv": 193,
+    "aktiv_onlineshop": 193,
+    "ab": "CHF 15.90",
+    "bis": "CHF 137.90",
+    "bis_einstieg": "CHF 122.90",
+    "median": "CHF 26.90"
+   },
+   "befunde": []
+  },
+  "powerbanks": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 16.90",
+    "bis": "CHF 74.90",
+    "median": "CHF 24.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Powerbanks starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 170,
+    "aktiv": 170,
+    "aktiv_onlineshop": 170,
+    "ab": "CHF 16.90",
+    "bis": "CHF 74.90",
+    "bis_einstieg": "CHF 68.90",
+    "median": "CHF 24.90"
+   },
+   "befunde": []
+  },
+  "haushaltsgeraete": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 218.90",
+    "median": "CHF 34.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 7500,
+      "satz": "fast alle Geräte starten unter CHF 75"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 109,
+    "aktiv": 108,
+    "aktiv_onlineshop": 108,
+    "ab": "CHF 15.90",
+    "bis": "CHF 218.90",
+    "bis_einstieg": "CHF 218.90",
+    "median": "CHF 34.90"
+   },
+   "befunde": []
+  },
+  "wasserkocher-kaffeemaschinen": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 16.90",
+    "bis": "CHF 125.90",
+    "median": "CHF 29.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Geräte starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 77,
+    "aktiv": 76,
+    "aktiv_onlineshop": 76,
+    "ab": "CHF 16.90",
+    "bis": "CHF 125.90",
+    "bis_einstieg": "CHF 125.90",
+    "median": "CHF 29.90"
+   },
+   "befunde": []
+  },
+  "laptop-business-rucksaecke": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 18.90",
+    "bis": "CHF 162.90",
+    "median": "CHF 38.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 7500,
+      "satz": "fast alle Rucksäcke starten unter CHF 75"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 640,
+    "aktiv": 638,
+    "aktiv_onlineshop": 638,
+    "ab": "CHF 18.90",
+    "bis": "CHF 162.90",
+    "bis_einstieg": "CHF 162.90",
+    "median": "CHF 38.90"
+   },
+   "befunde": []
+  },
+  "leder-kunstleder-rucksaecke": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 21.90",
+    "bis": "CHF 188.90",
+    "median": "CHF 70.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 10000,
+      "satz": "fast alle Rucksäcke starten unter CHF 100"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 291,
+    "aktiv": 290,
+    "aktiv_onlineshop": 290,
+    "ab": "CHF 21.90",
+    "bis": "CHF 188.90",
+    "bis_einstieg": "CHF 188.90",
+    "median": "CHF 70.90"
+   },
+   "befunde": []
+  },
+  "freizeit-sportrucksaecke": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 17.90",
+    "bis": "CHF 135.90",
+    "median": "CHF 31.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Rucksäcke starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 219,
+    "aktiv": 218,
+    "aktiv_onlineshop": 218,
+    "ab": "CHF 17.90",
+    "bis": "CHF 135.90",
+    "bis_einstieg": "CHF 99.90",
+    "median": "CHF 31.40"
+   },
+   "befunde": []
+  },
+  "inline-skates-rollschuhe": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 32.90",
+    "bis": "CHF 135.90",
+    "median": "CHF 47.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 10000,
+      "satz": "fast alle Artikel starten unter CHF 100"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 24,
+    "aktiv": 24,
+    "aktiv_onlineshop": 24,
+    "ab": "CHF 32.90",
+    "bis": "CHF 135.90",
+    "bis_einstieg": "CHF 114.90",
+    "median": "CHF 47.40"
+   },
+   "befunde": []
+  },
+  "yogamatten-fitnessmatten": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 19.90",
+    "bis": "CHF 329.90",
+    "median": "CHF 36.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 7500,
+      "satz": "fast alle Matten starten unter CHF 75"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 48,
+    "aktiv": 48,
+    "aktiv_onlineshop": 48,
+    "ab": "CHF 19.90",
+    "bis": "CHF 329.90",
+    "bis_einstieg": "CHF 329.90",
+    "median": "CHF 36.40"
+   },
+   "befunde": []
+  },
+  "geschenke-unter-50-franken": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 19.90",
+    "bis": "CHF 95.90",
+    "median": "CHF 39.90",
+    "teilpreise_ungeprueft": [
+     2500,
+     5000,
+     10000
+    ],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "alle",
+      "grenze": 5000,
+      "satz": "alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 400,
+    "aktiv": 400,
+    "aktiv_onlineshop": 400,
+    "ab": "CHF 19.90",
+    "bis": "CHF 95.90",
+    "bis_einstieg": "CHF 49.90",
+    "median": "CHF 39.90"
+   },
+   "befunde": []
+  },
+  "auto-schluessel-etuis": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 40.90",
+    "median": "CHF 17.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 30,
+    "aktiv": 30,
+    "aktiv_onlineshop": 30,
+    "ab": "CHF 15.90",
+    "bis": "CHF 40.90",
+    "bis_einstieg": "CHF 40.90",
+    "median": "CHF 17.90"
+   },
+   "befunde": []
   }
  },
  "ohne_block": [
   "futterautomat-fur-katze-527488"
  ],
- "bloecke": 25,
- "abweichungen": 2,
- "geprueft": 26,
- "dauer_s": 16.4
+ "bloecke": 65,
+ "abweichungen": 3,
+ "geprueft": 66,
+ "dauer_s": 34.9
 }

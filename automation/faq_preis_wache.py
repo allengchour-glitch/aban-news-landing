@@ -51,7 +51,8 @@ REPO = os.path.dirname(HIER)
 QUELLEN = [os.path.join(REPO, "dropship", "chatgpt-antworten-2511", "vorher.json"),
            os.path.join(REPO, "dropship", "chatgpt-antworten-2511", "vorher-runde2.json"),
            os.path.join(REPO, "dropship", "chatgpt-antworten-3011", "vorher.json"),
-           os.path.join(REPO, "dropship", "chatgpt-antworten-0112", "vorher-runde4.json")]   # Runde 4 (01.12.2026)
+           os.path.join(REPO, "dropship", "chatgpt-antworten-0112", "vorher-runde4.json"),   # Runde 4 (01.12.2026)
+           os.path.join(REPO, "dropship", "chatgpt-antworten-0312", "vorher.json")]   # Runde 5 (03.12.2026)
 STAND = os.path.join(REPO, "dropship", "_faq_preis_stand.json")
 ONLINESHOP = "gid://shopify/Publication/301970915713"
 TOLERANZ_PROZENT = 10
