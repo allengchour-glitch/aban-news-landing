@@ -54,8 +54,15 @@ REGELN = {
         # Bewusst NICHT: Uhren/Timer «mit Countdown» (kein Weihnachts-Wort), Wandkalender, «Eid Mubarak Countdown-Kalender» (Ramadan, anderer Anlass).
         "titel": re.compile(r"\badvents?[-\s]?kalender|\badvent[-\s]calendar"
                             r"|\bweihnachts[-\s]?(?:countdown|kalender)|\bweihnachts\S*[-\s]kalender\b"
-                            r"|\b(?:24|vierundzwanzig)[-\s]?(?:tages)?(?:f[äa]cher|t[üu]rchen|boxen)|\btagesf[äa]cher|\b[üu]berraschungs[-\s]?countdown", re.I),
-        "suche": "(title:*advent* OR title:*countdown* OR title:*kalender* OR title:*tagesf* OR title:*türchen* OR title:*turchen*)",
+                            r"|\b(?:24|vierundzwanzig)[-\s]?(?:tages)?(?:f[äa]cher|t[üu]rchen|boxen)|\btagesf[äa]cher|\b[üu]berraschungs[-\s]?countdown"
+                            # 03.12.2026 nachgeschärft (4 weitere CJ-Direktversand-Kalender in den Advent-Kollektionen): «Weihnachts-Schlittenkalender», «24-Tage Überraschungsbox», «24 Überraschungen …»
+                            r"|\bweihnachts\S*kalender|\b24[-\s]?tage\b|\b24 [üu]berraschung", re.I),
+        # Kandidaten: Titelsuche UND der Tag `adventskalender` (vergibt die Advent-Regel in saison_tags_nachtragen.py; die Titelsuche allein findet
+        # Zusammensetzungen wie «Schlittenkalender» nicht — Shopify sucht nur Wortanfänge). Der Tag allein genügt als Urteil (`tag`).
+        "suche": "(title:*advent* OR title:*countdown* OR title:*kalender* OR title:*tagesf* OR title:*türchen* OR title:*turchen* OR title:weihnachts* OR tag:adventskalender)",
+        "tag": "adventskalender",
+        # bleibt im Verkauf: gewöhnliche Kalender (Wand-, Tisch-, Jahres-, Abreiss-, Foto-, Taschen-, Familienplaner) — auch mit «Weihnachts»-Vorsilbe kein Anlass-Countdown
+        "ausnahme": re.compile(r"wand-?kalender|tisch-?kalender|jahres-?kalender|abrei[sß]+-?kalender|foto-?kalender|taschen-?kalender|familien-?(?:planer|kalender)", re.I),
         "von": (11, 3),    # ab hier kommt Direktversand (bis zu 28 Tage) nicht mehr vor dem 1.12. an
         "bis": (9, 30),    # ab 1.10. wieder verkäuflich (Saisonstart im Herbst)
     },
@@ -85,8 +92,9 @@ def ist_direktversand(tags):
 
 def passende(regel, produkte):
     ausnahme = regel.get("ausnahme")
+    tag = regel.get("tag")
     return [p for p in produkte
-            if regel["titel"].search(p["title"] or "") and ist_direktversand(p["tags"])
+            if (regel["titel"].search(p["title"] or "") or (tag and tag in (p.get("tags") or []))) and ist_direktversand(p["tags"])
             and not (ausnahme and ausnahme.search(p["title"] or ""))]
 
 
@@ -216,8 +224,12 @@ def selbsttest():
                     ("Sportuhr mit Countdown und Dualzeit", False), ("Küchen-Timer mit Countdown-Funktion", False),
                     ("Elektronisches Zeitschloss mit Countdown-Timer", False), ("Eid Mubarak Countdown-Kalender aus Filz", False),
                     ("Weihnachts-Wandkalender 2027", False), ("Fotokalender selbst gestalten", False), ("Touchscreen Digitaluhr mit Kalender", False),
-                    ("Weihnachtskugeln, antik, 8 cm · 12 Stück", False), ("Abreisskalender Tischkalender 2027", False)):
-        gl(f"Titel {t}", bool(r["titel"].search(t)), soll)
+                    ("Weihnachtskugeln, antik, 8 cm · 12 Stück", False), ("Abreisskalender Tischkalender 2027", False),
+                    # 03.12.2026 nachgeschärft: echte Titel der vier weiteren Kalender
+                    ("Weihnachts-Schlittenkalender aus Schima superba", True), ("DIY Weihnachtskalender Geschenkbeutel 50x100 cm", True),
+                    ("24-Tage Überraschungsbox mit Weihnachts-Spielzeug", True), ("24 Überraschungen Bausteine Geschenkset", True),
+                    ("24 Tage Wanderung im Jura", True), ("Weihnachtsmann-Figur mit Daunenjacke", False), ("Weihnachtsbaumschmuck 24 Stück", False)):
+        gl(f"Titel {t}", trifft(r, t), soll)   # Urteil inkl. Ausnahme (gewöhnliche Kalender) und Direktversand
     for d, soll in ((dt.date(2026, 11, 2), False), (dt.date(2026, 11, 3), True), (dt.date(2026, 12, 15), True), (dt.date(2027, 9, 30), True),
                     (dt.date(2027, 10, 1), False), (dt.date(2026, 10, 20), False)):
         gl(f"Fenster {d}", im_fenster(r, d), soll)
