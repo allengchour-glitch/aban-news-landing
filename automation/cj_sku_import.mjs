@@ -365,6 +365,8 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   }
   if (!pid) { console.log('✗ nicht gefunden/alles schon da:', item); continue; }
   if (done.has(String(pid))) { console.log('= schon importiert:', item); continue; }
+  // 03.12.2026: zweite Prüfung direkt vor der Detailabfrage (10 Punkte) — bis hierher liegen bis zu 5 Listenabrufe mit je 1,3 s Pause, in der Zeit kann die Text-KI leer gelaufen sein
+  if (!kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);

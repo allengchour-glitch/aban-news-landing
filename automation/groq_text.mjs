@@ -64,55 +64,87 @@ export function jsonAusText(c) {
 // Runner-Gruppe ein eigener node-Prozess ist. Gilt nicht mehr, sobald DeepSeek/Gemini seit dem Merker geliefert haben.
 //
 // 03.12.2026 GROQ-VORSORGE — Groq stellt den Gratis-Tarif ab 14.12.2026 auf 100 Anfragen/Tag und 10/Minute je Modell und
-// ORGANISATION um (heute 1'000/Tag, 8'000 Tokens/Minute, 200'000 Tokens/Tag). Drei Lücken, die erst mit dem knappen Kontingent wehtun:
+// ORGANISATION um (heute 1'000/Tag, 8'000 Tokens/Minute, 200'000 Tokens/Tag). Lücken, die erst mit dem knappen Kontingent wehtun:
 //  (1) Die Erkennung kannte nur «tokens per day». «requests per day (RPD)» galt als Minutengrenze: 20 s warten, zwei Runden wiederholen,
 //      KEINE Marke → die Importer gaben weiter CJ-Punkte für Produkte aus, die danach als «keine Texte» verworfen wurden.
-//  (2) Ein Tageslimit gilt je Modell und Organisation (Schlüssel 1, 2, 4, 5 = eine Organisation, 3 = die zweite). Nach dem ersten 429
-//      probierte die Kette trotzdem jeden weiteren Schlüssel derselben Organisation (14 statt 5 Anfragen je Produkt, alle umsonst).
-//      Die Organisation steht im 429-Text («in organization `org_…`») — sie wird daraus gelernt, nichts ist fest verdrahtet.
-//  (3) Niemand sah, wie voll der Eimer ist. Die Nachbesserung (zweite Anfrage je Produkt) lief auch bei fast leerem Eimer, und die Importer
-//      verbrauchten das Kontingent bis zum letzten Rest — FR-Übersetzung und Bestell-Bildvergleich (Python, gleiche Schlüssel) standen dann still.
-//      Jetzt: Beobachter (Kopfzeilen x-ratelimit-*-requests → /tmp/groq_kontingent.json, die Ampel liest es), Bulk-Reserve (die Importer
-//      lassen 20 % des Tageseimers stehen, GROQ_BULK_RESERVE_PROZENT; GROQ_VORRANG=1 hebt sie auf) und Nachbesserung nur bei ≥ 50 % Eimer.
-//  Der Eimer füllt sich stetig (gemessen 03.12.: 6 von 1'000 verbraucht → «reset 8m38.4s» = 86,4 s je Anfrage = 86'400 s für den vollen Eimer).
+//  (2) Limits gelten je Modell und ORGANISATION, nicht je Schlüssel (Schlüssel 1, 2, 4, 5 = eine Organisation, 3 = die zweite): nach dem ersten
+//      429 probierte die Kette trotzdem jeden weiteren Schlüssel derselben Organisation. Jetzt: Zuordnung der Schlüssel-Plätze (Vorgabe gemessen,
+//      GROQ_ORG_GRUPPEN), gegengeprüft mit den Organisationen aus den 429-Texten; ein Tageslimit sperrt das Paar (Modell, Organisation) 60–600 s,
+//      eine Minutengrenze (RPM/TPM) bis retry-after (höchstens 20 s).
+//  (3) Niemand sah den Füllstand: Beobachter (Kopfzeilen x-ratelimit-*-requests → /tmp/groq_kontingent.json, je Modell und Organisation, die Ampel
+//      liest es), Bulk-Reserve (die Importer lassen 20 % des Tageseimers stehen, GROQ_BULK_RESERVE_PROZENT; GROQ_VORRANG=1 hebt sie auf) und
+//      Nachbesserung (2. Anfrage je Produkt) nur bei ≥ 50 % Eimer — FR-Übersetzung und Bestell-Bildvergleich (Python, gleiche Schlüssel) sollen nicht verhungern.
+//  (4) kontingentFrei() war rein nachträglich (Merker erst NACH einem gescheiterten Text, also nach den CJ-Punkten): jetzt auch vorausschauend —
+//      ist jedes Paar am Tageslimit der Organisation oder an der Reserve, ist es nicht frei.
+//  Der Eimer füllt sich stetig (gemessen 03.12.: 6 von 1'000 verbraucht → «reset 8m38.4s» = 86,4 s je Anfrage = 86'400 s für den vollen Eimer); die
+//  Schätzung folgt der Kopfzeile x-ratelimit-reset-requests (Zeit bis voll, bei festem Fenster ebenso richtig), ohne sie dem 24-h-Takt.
 //  Selbsttest: node automation/groq_text_limit_test.mjs (Dateien per GROQ_TPD_DATEI / GROQ_KONTINGENT_DATEI umlenkbar).
 const TPD_DATEI = process.env.GROQ_TPD_DATEI || '/tmp/groq_tpd_leer.json';
 const KONTINGENT_DATEI = process.env.GROQ_KONTINGENT_DATEI || '/tmp/groq_kontingent.json';
 const BULK_RESERVE = (() => { const v = Number(process.env.GROQ_BULK_RESERVE_PROZENT ?? 20); return Number.isFinite(v) ? Math.min(90, Math.max(0, v)) / 100 : 0.2; })();
 const NACHBESSERUNG_AB = 0.5;       // zweite Anfrage je Produkt (Floskel-Neufassung) nur, wenn der Eimer noch mindestens halb voll ist
-const SPERRE_SEK = [60, 600];       // so lange meidet dieser Prozess ein Tageslimit-Paar (Modell, Organisation): retry-after, mindestens/höchstens
+const SPERRE_TAG_SEK = [60, 600];   // Tageslimit: so lange meidet dieser Prozess das Paar (Modell, Organisation): retry-after, mindestens/höchstens
+const SPERRE_MINUTE_MAX = 20;       // Minutengrenze (RPM/TPM): retry-after, höchstens so lange, wie die Kette ohnehin schläft
+const MERKER_SEK = [1800, 7200];    // Merker «Text-KI leer»: mindestens/höchstens
+const klemme = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 let ersatzSeit = 0;
 function tpdMerken(sek) {
   const jetzt = Date.now();
-  // 03.12.2026: «erstmals» = seit wann die Text-KI OHNE längere Lücke (2 h) am Limit ist — die Ampel meldet erst dauerhafte Not, nicht jede Tagespause.
+  // «erstmals» = seit wann die Text-KI OHNE längere Lücke (2 h) am Limit ist — die Ampel meldet erst dauerhafte Not, nicht jede Tagespause.
   let erstmals = jetzt;
   try { const alt = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); if (alt && jetzt - alt.bis < 2 * 3600e3) erstmals = alt.erstmals || alt.gesetzt || jetzt; } catch {}
-  try { fs.writeFileSync(TPD_DATEI, JSON.stringify({ bis: jetzt + Math.max(sek || 0, 1800) * 1000, gesetzt: jetzt, erstmals })); } catch {}
-}
-export function kontingentFrei() {
-  let m; try { m = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); } catch { return true; }
-  if (!m || Date.now() >= m.bis) return true;
-  return ersatzSeit > (m.gesetzt || 0);
+  const tmp = TPD_DATEI + '.' + process.pid;       // atomar: eine zerrissene Lesung gälte als «frei»
+  try { fs.writeFileSync(tmp, JSON.stringify({ bis: jetzt + klemme(sek || 0, MERKER_SEK[0], MERKER_SEK[1]) * 1000, gesetzt: jetzt, erstmals })); fs.renameSync(tmp, TPD_DATEI); }
+  catch { try { fs.unlinkSync(tmp); } catch {} }
 }
 // Tageslimit (Tokens ODER Anfragen je Tag) — Warten hilft nicht. Minutengrenzen («per minute», TPM/RPM) bleiben bewusst ausgenommen.
 export function tageslimit(text) { return /(tokens|requests) per day|\b(TPD|RPD)\b/i.test(String(text || '')); }
 export function orgAusText(text) { const m = /organization\s+[`'"]?(org_[A-Za-z0-9]+)/i.exec(String(text || '')); return m ? m[1] : null; }
+// Groq-Dauer («8m38.4s», «3h47m31.2s», «659ms», «1d2h») → Sekunden; null, wenn nicht lesbar
+export function dauerSek(s) {
+  s = String(s ?? '').trim();
+  if (!/^(\d+(\.\d+)?(ms|d|h|m|s))+$/.test(s)) return null;
+  let sum = 0;
+  for (const [, v, u] of s.matchAll(/(\d+(?:\.\d+)?)(ms|d|h|m|s)/g)) sum += parseFloat(v) * ({ ms: 0.001, s: 1, m: 60, h: 3600, d: 86400 })[u];
+  return sum;
+}
+
+// ── Organisationen: ein Limit gilt je Modell und ORGANISATION, nicht je Schlüssel ──────────────────────────────────────────────────────────────────
+// Vorgabe = die fünf Schlüssel-Plätze (GROQ_API_KEY, …2, …3, …4, …5), GEMESSEN 26.11./03.12. an den 429-Texten und Kopfzeilen: 1, 2, 4, 5 = eine Organisation,
+// 3 = die zweite. Per GROQ_ORG_GRUPPEN überschreibbar («1,2,4,5|3»; leer = keine Vorgabe, dann gilt nur, was aus den 429-Texten gelernt wurde — jede neue
+// Prozess-Runde probiert dann einmal jeden Schlüssel). Nach einem Schlüsseltausch die Vorgabe prüfen: widerspricht ein 429-Text ihr (gleiche Gruppe, aber
+// verschiedene Organisation — oder umgekehrt), gilt sie für den Rest des Prozesses nicht mehr.
+const PLAETZE = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
+  process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5].map(s => (s || '').trim());
+const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»)
+(process.env.GROQ_ORG_GRUPPEN ?? '1,2,4,5|3').split('|').forEach((g, i) => g.split(',').map(s => Number(s.trim())).forEach(nr => { if (nr >= 1 && nr <= 5 && PLAETZE[nr - 1]) ORG_VORGABE.set(PLAETZE[nr - 1], 'g' + i); }));
+let vorgabeGilt = true;
+const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`»)
+function orgVon(key) { return (vorgabeGilt && ORG_VORGABE.get(key)) || orgGelernt.get(key) || null; }
+function orgLernen(key, org) {
+  orgGelernt.set(key, org);
+  const g = ORG_VORGABE.get(key); if (!vorgabeGilt || !g) return;
+  for (const [k2, o2] of orgGelernt) {      // Gegenprobe: gleiche Gruppe ⇔ gleiche Organisation
+    const g2 = ORG_VORGABE.get(k2);
+    if (k2 !== key && g2 && (g2 === g) !== (o2 === org)) { vorgabeGilt = false; console.warn('  ⚠️ groq_text: Schlüssel-Gruppen (GROQ_ORG_GRUPPEN) widersprechen den 429-Texten — es gilt nur noch das Gelernte'); return; }
+  }
+}
+const tagBis = new Map(), minBis = new Map();    // `${modell}|${org}` → ms: Tageslimit bzw. Minutengrenze dieser Organisation erreicht
+const sperrKey = (model, key) => { const o = orgVon(key); return o ? model + '|' + o : null; };
+function tagGesperrt(model, key) { const k = sperrKey(model, key); return !!k && (tagBis.get(k) || 0) > Date.now(); }
+function minutenRest(model, key) { const k = sperrKey(model, key); return k ? Math.max(0, ((minBis.get(k) || 0) - Date.now()) / 1000) : 0; }
+function sperren(map, model, key, sek) { const k = sperrKey(model, key); if (k) map.set(k, Math.max(map.get(k) || 0, Date.now() + sek * 1000)); }
+
+// ── Füllstand des Tages-Anfrageeimers (Beobachter) ───────────────────────────────────────────────────────────────────────────────────────────────
 const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);   // Kennung für Beobachter/Ampel — nie der Schlüssel
-const orgVonKey = new Map();        // Schlüssel → Organisation (aus 429-Texten gelernt)
-const gesperrtBis = new Map();      // `${modell}|${org}` → ms: Tageslimit erreicht, die übrigen Schlüssel dieser Organisation sparen
-const beobachtet = new Map();       // `${modell}|${sid}` → { rest, lim, t }: letzter Stand des Tages-Anfrageeimers
-// Eimerstand jetzt (0..1): füllt sich stetig, lim Anfragen je 86'400 s
+const beobachtet = new Map();       // `${modell}|org:${org}` (Schlüssel einer Organisation teilen EINEN Eimer) bzw. `${modell}|${sid}` → { rest, lim, t, reset? }
+const bKey = (model, key) => { const o = orgVon(key); return model + '|' + (o ? 'org:' + o : sid(key)); };
+// Eimerstand jetzt (0..1). Gefüllt wird stetig: bis «reset» (Kopfzeile x-ratelimit-reset-requests = Zeit bis voll) linear, ohne sie lim Anfragen je 86'400 s.
 export function anteilJetzt(b, jetzt = Date.now()) {
   if (!b || !(b.lim > 0)) return 1;
-  return Math.max(0, Math.min(1, (b.rest + Math.max(0, jetzt - b.t) / 1000 * b.lim / 86400) / b.lim));
-}
-function schluesselGesperrt(model, key) {
-  const org = orgVonKey.get(key);
-  return !!org && (gesperrtBis.get(model + '|' + org) || 0) > Date.now();
-}
-function tageslimitMerken(model, key, retry) {
-  const org = orgVonKey.get(key); if (!org) return;
-  gesperrtBis.set(model + '|' + org, Date.now() + Math.min(SPERRE_SEK[1], Math.max(SPERRE_SEK[0], retry || 0)) * 1000);
+  const s = Math.max(0, jetzt - b.t) / 1000, rest = Number(b.rest);
+  const zu = b.reset > 0 ? Math.min(1, s / b.reset) * (b.lim - rest) : s * b.lim / 86400;
+  return Math.max(0, Math.min(1, (rest + zu) / b.lim));
 }
 // Stand der anderen Prozesse (die Runner sind kurzlebig: jeder neue Prozess würde sonst blind bis unter die Reserve verbrauchen)
 let dateiStand = { t: 0, m: new Map() };
@@ -122,9 +154,10 @@ function dateiBeobachtungen() {
   try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(KONTINGENT_DATEI, 'utf8')) || {})) if (v && v.lim > 0) dateiStand.m.set(k, v); } catch {}
   return dateiStand.m;
 }
-function stand(model, key) {      // frischeste Beobachtung: dieser Prozess oder Datei
-  const k = model + '|' + sid(key), a = beobachtet.get(k), b = dateiBeobachtungen().get(k);
-  return !a ? b : !b ? a : (a.t >= b.t ? a : b);
+function stand(model, key) {      // frischeste Beobachtung: dieser Prozess oder Datei, je Organisation oder (älter/unbekannt) je Schlüssel
+  let b = null;
+  for (const k of [bKey(model, key), model + '|' + sid(key)]) for (const q of [beobachtet.get(k), dateiBeobachtungen().get(k)]) if (q && (!b || q.t > b.t)) b = q;
+  return b;
 }
 function reserveVoll(model, key) {
   if (!BULK_RESERVE || process.env.GROQ_VORRANG === '1') return false;
@@ -141,23 +174,44 @@ function kontingentBeobachten(model, key, h) {
     const r0 = h.get('x-ratelimit-remaining-requests'), l0 = h.get('x-ratelimit-limit-requests');
     const rest = Number(r0), lim = Number(l0);
     if (r0 == null || l0 == null || !Number.isFinite(rest) || !(lim > 0)) return;
-    beobachtet.set(model + '|' + sid(key), { rest, lim, t: Date.now() });
-    if (Date.now() - zuletztGeschrieben < 15000) return;      // höchstens alle 15 s schreiben (vier Runner, eine Datei)
+    const e = { rest, lim, t: Date.now() }, reset = dauerSek(h.get('x-ratelimit-reset-requests'));
+    if (reset != null) e.reset = reset;
+    beobachtet.set(bKey(model, key), e);
+    // wird der Eimer knapp (< 50 %), sofort teilen — die anderen Prozesse sollen die Reserve nicht blind unterschreiten; sonst höchstens alle 15 s schreiben
+    if (Date.now() - zuletztGeschrieben < 15000 && anteilJetzt(e) >= 0.5) return;
     zuletztGeschrieben = Date.now();
     let alt = {}; try { alt = JSON.parse(fs.readFileSync(KONTINGENT_DATEI, 'utf8')) || {}; } catch {}
     const neu = {};
     for (const [k, v] of Object.entries(alt)) if (v && Date.now() - v.t < 48 * 3600e3) neu[k] = v;
-    for (const [k, v] of beobachtet) if (!neu[k] || neu[k].t < v.t) neu[k] = v;
+    for (const [k, v] of beobachtet) if (!neu[k] || neu[k].t <= v.t) neu[k] = v;      // gleiche Millisekunde: der eigene, frischere Stand gewinnt
     const tmp = KONTINGENT_DATEI + '.' + process.pid;
     fs.writeFileSync(tmp, JSON.stringify(neu)); fs.renameSync(tmp, KONTINGENT_DATEI);
   } catch {}
 }
+// Jedes Paar (Modell, Schlüssel) am Tageslimit seiner Organisation oder an der Reserve → ein Text wäre vorhersehbar unmöglich
+function alleGesperrt() {
+  let n = 0;
+  for (const { model } of GROQ_MODELLE) for (const key of schluesselFuer(model)) { n++; if (!tagGesperrt(model, key) && !reserveVoll(model, key)) return false; }
+  return n > 0;
+}
+// frei = ein Text ist zu erwarten. Nicht frei: Merker gesetzt (Tageslimit war leer, seither hat kein Ersatzanbieter geliefert) ODER vorausschauend alle Paare gesperrt
+// (die CJ-Abfragen davor kosten Punkte; ohne diese Vorschau zahlte jeder Merker-Ablauf, ~48× am Tag, ein verworfenes Produkt). Hat ein Ersatzanbieter vor Kurzem
+// geliefert, ist die Sperre von Groq kein Hindernis.
+export function kontingentFrei() {
+  let m = null; try { m = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); } catch {}
+  if (m && Date.now() < m.bis && !(ersatzSeit > (m.gesetzt || 0))) return false;
+  if (alleGesperrt() && !(ersatzSeit && Date.now() - ersatzSeit < 1800e3)) return false;
+  return true;
+}
 export async function groqText(prompt, { temperature = 0.5, nachbesserung = false, runde = 0 } = {}) {
-  let warte = 0;   // 26.11.2026: höchste retry-after-Angabe aller 429 dieser Runde (Sekunden)
-  let versuche = 0, tagesgrenze = 0, uebersprungen = 0;
+  let warte = 0;      // 26.11.2026: höchste retry-after-Angabe der MINUTEN-Grenzen dieser Runde (Sekunden); Tageslimits zählen hier nicht (Warten hilft nicht, 03.12.)
+  let warteTag = 0;   // höchste retry-after der Tageslimits → Dauer des Merkers
+  let versuche = 0, tagesgrenze = 0, uebersprungenTag = 0, uebersprungenMinute = 0;
   for (const { model, body } of GROQ_MODELLE) for (const key of schluesselFuer(model)) {
-    // 03.12.2026: Tageslimit dieser Organisation schon bekannt oder Bulk-Reserve erreicht → gar nicht erst fragen
-    if (schluesselGesperrt(model, key) || reserveVoll(model, key)) { uebersprungen++; continue; }
+    // 03.12.2026: Tageslimit der Organisation schon bekannt oder Bulk-Reserve erreicht → gar nicht erst fragen; Minutengrenze der Organisation → bis retry-after meiden
+    if (tagGesperrt(model, key) || reserveVoll(model, key)) { uebersprungenTag++; continue; }
+    const mr = minutenRest(model, key);
+    if (mr > 0) { uebersprungenMinute++; warte = Math.max(warte, Math.ceil(mr)); continue; }
     try {
       versuche++;
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST',
@@ -166,10 +220,10 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
       kontingentBeobachten(model, key, r.headers);
       if (r.status === 429) {
         const retry = Number(r.headers.get('retry-after')) || 5;
-        warte = Math.max(warte, retry);
         let text = ''; try { text = await r.text(); } catch {}
-        const org = orgAusText(text); if (org) orgVonKey.set(key, org);
-        if (tageslimit(text)) { tagesgrenze++; tageslimitMerken(model, key, retry); }
+        const org = orgAusText(text); if (org) orgLernen(key, org);
+        if (tageslimit(text)) { tagesgrenze++; warteTag = Math.max(warteTag, retry); sperren(tagBis, model, key, klemme(retry, SPERRE_TAG_SEK[0], SPERRE_TAG_SEK[1])); }
+        else { warte = Math.max(warte, retry); sperren(minBis, model, key, Math.min(retry, SPERRE_MINUTE_MAX)); }
         continue;
       }
       const j = await r.json(); if (j.error) continue;
@@ -189,11 +243,11 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
       }
     } catch {}
   }
+  // 27.11.: alle Modelle × Schlüssel am Tageslimit — Warten hilft nicht. 03.12.: auch wenn ein Teil gar nicht erst gefragt wurde (Tageslimit der Organisation schon
+  // bekannt / Reserve), solange keine Minutensperre im Spiel ist — und auch ohne einen einzigen echten Versuch.
+  if (versuche + uebersprungenTag > 0 && uebersprungenMinute === 0 && tagesgrenze === versuche) { tpdMerken(warteTag); return null; }
   // 26.11.2026: Waren ALLE Versuche gedrosselt (Minutengrenze), einmal warten und neu versuchen statt das Produkt zu verwerfen —
   // ein verworfenes Produkt hat seine CJ-Punkte schon gekostet und kommt später erneut (doppelte Punkte).
-  // 27.11.: alle Modelle × Schlüssel am Tageslimit — Warten hilft nicht. 03.12.: auch wenn ein Teil gar nicht erst gefragt wurde
-  // (Tageslimit der Organisation schon bekannt / Bulk-Reserve) — ohne einen einzigen echten Versuch gilt dasselbe.
-  if (versuche + uebersprungen > 0 && tagesgrenze === versuche) { tpdMerken(warte); return null; }
   if (warte && runde < 2) { await new Promise(res => setTimeout(res, Math.min(20, warte) * 1000)); return groqText(prompt, { temperature, nachbesserung, runde: runde + 1 }); }
   return null;
 }

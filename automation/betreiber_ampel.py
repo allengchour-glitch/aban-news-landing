@@ -210,17 +210,20 @@ def groq_kontingent():
         return None
     if not erstmals or jetzt - bis > 2 * 3600 or jetzt - erstmals < 8 * 3600:   # abgelaufen (>2 h) oder die Not ist noch nicht dauerhaft
         return None
-    teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h am Tageslimit — die Importer pausieren vor den CJ-Abfragen (keine Punkte verbrannt), neue Produkte stocken"]
+    teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h am Tageslimit — die Importer pausieren vor den CJ-Abfragen, neue Produkte stocken"]
     try:
-        je, lim = {}, 0.0
+        je, lim, neuest = {}, 0.0, -1.0
         for k, v in json.load(open(GROQ_KONTINGENT)).items():
             alter = jetzt - float(v["t"]) / 1000
             if alter > 36 * 3600 or not float(v["lim"]) > 0:
                 continue
-            a = min(1.0, (float(v["rest"]) + max(0.0, alter) * float(v["lim"]) / 86400) / float(v["lim"]))
+            reset = float(v.get("reset") or 0)       # Kopfzeile x-ratelimit-reset-requests = Zeit bis voll (wie anteilJetzt in groq_text.mjs)
+            zu = (min(1.0, max(0.0, alter) / reset) * (float(v["lim"]) - float(v["rest"]))) if reset > 0 else max(0.0, alter) * float(v["lim"]) / 86400
+            a = min(1.0, (float(v["rest"]) + zu) / float(v["lim"]))
             mo = k.split("|")[0].split("/")[-1]
             je[mo] = min(je.get(mo, 1.0), a)
-            lim = max(lim, float(v["lim"]))
+            if float(v["t"]) > neuest:               # das Limit der jüngsten Beobachtung (alte 1'000er-Einträge zählen nach dem 14.12. nicht mehr)
+                neuest, lim = float(v["t"]), float(v["lim"])
         if je:
             teile.append("Anfrage-Eimer " + ", ".join(f"{mo} {a * 100:.0f} %" for mo, a in sorted(je.items())) + f" (Limit {lim:.0f}/Tag)")
     except Exception:

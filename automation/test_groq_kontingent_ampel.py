@@ -9,7 +9,7 @@ b = importlib.import_module("betreiber_ampel")
 H = 3600
 
 
-def mit(merker, kontingent=None, rohmerker=None, rohkont=None):
+def mit(merker, kontingent=None, rohmerker=None, rohkont=None, reset=None):
     d = tempfile.mkdtemp(prefix="groq_ampel_test_")
     b.GROQ_MERKER, b.GROQ_KONTINGENT = d + "/tpd.json", d + "/kont.json"
     jetzt = time.time()
@@ -18,7 +18,7 @@ def mit(merker, kontingent=None, rohmerker=None, rohkont=None):
     if rohmerker is not None:
         open(b.GROQ_MERKER, "w").write(rohmerker)
     if kontingent is not None:
-        json.dump({k: {"rest": r, "lim": l, "t": int((jetzt + dt) * 1000)} for k, (r, l, dt) in kontingent.items()}, open(b.GROQ_KONTINGENT, "w"))
+        json.dump({k: dict({"rest": r, "lim": l, "t": int((jetzt + dt) * 1000)}, **({"reset": reset} if reset else {})) for k, (r, l, dt) in kontingent.items()}, open(b.GROQ_KONTINGENT, "w"))
     if rohkont is not None:
         open(b.GROQ_KONTINGENT, "w").write(rohkont)
     try:
@@ -43,6 +43,12 @@ faelle = [
     ("Eimer: Nachfüll-Schätzung (12 von 100, vor 24 h gemessen) → wieder voll (100 %)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"openai/gpt-oss-20b|aaaaaa": (12, 100, -24 * H)}), "gpt-oss-20b 100 %"),
     ("Eimer: Beobachtung älter als 36 h zählt nicht", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"openai/gpt-oss-20b|aaaaaa": (1, 100, -40 * H)}), "KEIN:Anfrage-Eimer"),
     ("kaputte Kontingent-Datei → meldet trotzdem die Not, ohne Eimer", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, rohkont="[[["), "KEIN:Anfrage-Eimer"),
+    ("Limit: die JÜNGSTE Beobachtung zählt (100 statt des alten 1000 von vor 20 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H},
+        kontingent={"openai/gpt-oss-20b|org:g0": (900, 1000, -20 * H), "openai/gpt-oss-120b|org:g0": (40, 100, -1 * H)}), "Limit 100/Tag"),
+    ("Limit: nicht das Maximum alter Einträge (kein «Limit 1000/Tag», wenn der jüngste 100 meldet)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H},
+        kontingent={"openai/gpt-oss-20b|org:g0": (900, 1000, -20 * H), "openai/gpt-oss-120b|org:g0": (40, 100, -1 * H)}), "KEIN:Limit 1000"),
+    ("Eimer mit reset: vor 1 h bei 10 von 100 und «reset 7200 s» (festes Fenster) → ~54 % (der 24-h-Takt gäbe 10 %)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H},
+        kontingent={"openai/gpt-oss-20b|org:g0": (10, 100, -1 * H)}, reset=7200), "gpt-oss-20b 55 %"),
 ]
 ok = True
 for name, kw, erwartet in faelle:
