@@ -408077,3 +408077,12 @@
 67821389840775	heben	17.90	19.90	15.52	2026-12-03	plusch-sofabezug-a3f08e
 67821389873543	heben	17.90	19.90	15.52	2026-12-03	plusch-sofabezug-a3f08e
 67821389939079	heben	16.90	18.90	14.37	2026-12-03	plusch-sofabezug-a3f08e
+67821240254855	heben	19.90	22.90	17.71	2026-12-03	grosser-laptop-rucksack-fur-reisen-und-alltag-487808
+67821240287623	heben	19.90	22.90	17.71	2026-12-03	grosser-laptop-rucksack-fur-reisen-und-alltag-487808
+67821240320391	heben	19.90	22.90	17.71	2026-12-03	grosser-laptop-rucksack-fur-reisen-und-alltag-487808
+67821240353159	heben	19.90	22.90	17.71	2026-12-03	grosser-laptop-rucksack-fur-reisen-und-alltag-487808
+67814987170183	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
+67814987202951	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
+67814987235719	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
+67814987268487	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
+67814994116999	heben	15.90	19.90	15.06	2026-12-03	entgratungsburste-kleberolle-2er-set-426240
