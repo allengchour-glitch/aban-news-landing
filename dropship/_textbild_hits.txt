@@ -19432,3 +19432,9 @@ gid://shopify/Product/16754432082311	113->0	Kleiner Kordelanzug Jungen Sommer
 gid://shopify/Product/16754546573703	58->0	Springseil für Fitness
 gid://shopify/Product/16754738364807	20->0	Stahlarmbanduhr mit Kalender und Wasserdichtigkeit
 gid://shopify/Product/16754752389511	59->0	Mechanische Armbanduhr 40,5 mm
+gid://shopify/Product/16755111985543	12->2	Strandbaby Set Crop-Top & Dreieck-Shorts
+gid://shopify/Product/16755114410375	82->0	Weihnachtskostüm Jungen-Overall mit kariertem Langarmshirt
+gid://shopify/Product/16755227263367	23->0	Kinderbekleidung Frühling Baby-Set
+gid://shopify/Product/16755230900615	8->0	Baby-Strampler mit Blumenröschchen (0-18 Monate)
+gid://shopify/Product/16755231555975	10->0	Kurzarm-Overall mit Handtuch für Neugeborene
+gid://shopify/Product/16755232309639	69->0	Kurzärmliger Baumwoll-Overall mit Blumenmuster
