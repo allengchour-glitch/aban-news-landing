@@ -12,9 +12,11 @@ on:
       - 'cockpit-app.html'
       - 'cockpit-sw.js'
       - 'js/ki-studio.js'
+      - 'js/ki-helfer.js'
       - 'js/kit-preis.js'
       - 'ki-sichtbarkeit-audit.html'
       - 'ki-studio.html'
+      - 'ki-helfer-app.html'
       - 'en/ki-studio.html'
       - '.github/workflows/hype-filter-test.yml'
   pull_request:
@@ -25,9 +27,11 @@ on:
       - 'cockpit-app.html'
       - 'cockpit-sw.js'
       - 'js/ki-studio.js'
+      - 'js/ki-helfer.js'
       - 'js/kit-preis.js'
       - 'ki-sichtbarkeit-audit.html'
       - 'ki-studio.html'
+      - 'ki-helfer-app.html'
       - 'en/ki-studio.html'
       - '.github/workflows/hype-filter-test.yml'
   workflow_dispatch:
@@ -64,6 +68,12 @@ jobs:
 
       - name: KI-Helfer Abo (Start, Profil, Entwürfe, Portal, Zugang, Demo, Löschen)
         run: node functions/_helfer.test.mjs
+
+      - name: KI-Helfer Firmenprofileingaben bei Entwurfsantwort erhalten
+        run: node functions/_helfer_client.test.mjs
+
+      - name: KI-Helfer Firmenwissen während Entwurf
+        run: node functions/_helfer_profil.test.mjs
 
       # API-Tests nur ausführen, wenn die Datei bereits existiert
       - name: API-Tests (_api.test.mjs, optional)
