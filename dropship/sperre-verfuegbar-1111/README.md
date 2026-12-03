@@ -1,3 +1,11 @@
+> ## ⚠️ ENTSCHEID 03.12.2026 (Besitzer: «Nein, kaufbar lassen»): die Server-Sperre unten ist AUFGEHOBEN, die Sperre gilt nur auf der Seite
+> Magnet ×3 und Bügeltransfer sind seit 29.11. 19:33 UTC (`lagerstand_hygiene.py` «POD kaufbar stellen», Ledger `pod-kaufbar:3`) bzw. 02.12. 19:44 UTC (Landeseiten-Wächter-Fix, Sicherung
+> `dropship/sicherung-0212/buegeltransfer_vorher.json`) wieder kaufbar (CONTINUE, ungetrackt), obwohl die Beschreibung `mode=blocked` trägt (Seite: «Personalisierung derzeit nicht bestellbar»,
+> Knopf per Skript gesperrt). Der Job «sperre» des Kaufweg-Wächters stand deshalb am 30.11. und 03.12. rot. Auf die gezielte Frage am 03.12. ~22:40 UTC antwortete der Besitzer «Nein, kaufbar lassen»
+> (Risiko genannt: Bestellungen ohne Motiv über Warenkorb-Link oder Agenten-Kanäle, die nicht druckbar sind, dann erstatten). Folge: `BEKANNT_STANDARD` in `sperr_verfuegbar.mjs` führt Magnet
+> und Bügeltransfer als bekannte Lücke (wie den Dad-Cap), der Job wird grün. **Wiederherstellen der Server-Sperre:** `LIVE=1 node dropship/sperre-verfuegbar-1111/sperr_verfuegbar.mjs`
+> (der Berechtigungsfilter der Sitzung lehnt den Befehl ohne gezielte Frage an den Besitzer ab) und `BEKANNT_STANDARD` leeren. Der Text darunter ist der Stand vom 11.11.
+
 # Gesperrte «Selbst gestalten»-Produkte: auch serverseitig nicht kaufbar (11.11.2026)
 
 **Stand: LIVE seit 11.11.2026, 09:06 UTC (Magnet, Bügeltransfer) und 09:12 UTC (Dad-Cap), auf zwei ausdrückliche Antworten des Besitzers.** Der erste Live-Versuch wurde von der Berechtigungsprüfung der Sitzung abgelehnt und nicht umgangen; nach der gezielten Frage («Ja, nicht kaufbar stellen») lief derselbe Befehl.
