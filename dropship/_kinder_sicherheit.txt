@@ -1846,3 +1846,8 @@ gid://shopify/Product/16752460497287	a	toddler
 gid://shopify/Product/16752464200071	a	toddler
 gid://shopify/Product/16753891574151	w	Kleinteile	Baumwoll-Set Frühling-Herbst für Neugeborene – 22-teilig blau
 gid://shopify/Product/16752637280647	a	toddler
+gid://shopify/Product/16756013498759	w	Kleinteile	Papier-Kunst-Set mit 8 Farbverläufen
+gid://shopify/Product/16756981662087	w	Magnete	Magnetische Bausteine Set
+gid://shopify/Product/16755424657799	a	toddler
+gid://shopify/Product/16757242659207	a	toddler
+gid://shopify/Product/16758010773895	a	toddler
