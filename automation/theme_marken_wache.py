@@ -27,6 +27,8 @@ MARKEN = [
     ("sections/product-information.liquid", '"@type": "VideoObject"', "VideoObject-Ausgabe selbst (nicht nur der Kommentar)"),
     ("sections/product-information.liquid", "replace_first: '\"@type\":\"Product\",'", "Bewertungs-Logik (aggregateRating) des Product-JSON-LD vom 22.09.2026 — der Video-Einbau darf sie nicht berühren"),
     ("layout/theme.liquid", "LX-WARENKORB-WARTET-0312", "Rückkehr-Hinweis «Dein Warenkorb wartet» (03.12.2026, automation/warenkorb_wartet_0312.py; Rückweg: Block von der Marke bis endunless löschen oder --zurueck)"),
+    ("sections/product-information.liquid", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste «Auswählen»: CSS-Block + Attribut data-lx-leiste (03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
+    ("assets/sticky-add-to-cart.js", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste: eigene Wahl merken (#lxGewaehlt/#lxLabel, 03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
 ]
 
 
