@@ -6,6 +6,7 @@ export async function onRequestPost({ request, env }) {
   const k = await kontoAusSchluessel(env, request);
   if (!k) return json({ ok: false, fehler: "Zugang ungültig.", anmelden: true }, 401);
   if (k.tokHash) await env.HELFER_KV.delete("tok:" + k.tokHash);
+  await env.HELFER_KV.delete("verl:" + k.kunde);
   await env.HELFER_KV.delete("acc:" + k.kunde);
   return json({ ok: true });
 }

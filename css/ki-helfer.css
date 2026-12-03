@@ -216,6 +216,8 @@ section[id]{scroll-margin-top:76px}
 
 /* Vorlagen-Seiten */
 .kh-seite{padding-block:48px 64px}
+.kh label.kh-wahl{flex-direction:row;align-items:center;gap:10px;margin-top:12px;cursor:pointer;font-size:15px;color:var(--kh-fg)}
+.kh-wahl input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--kh-acc)}
 .kh-titel-klein{font:700 24px var(--kh-display);margin:0 0 6px}
 .kh-bausteine-zeile{align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .kh-bausteine-zeile select{flex:1 1 200px;min-width:0}

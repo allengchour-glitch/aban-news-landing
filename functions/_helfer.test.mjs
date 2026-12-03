@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const tmp = mkdtempSync(path.join(tmpdir(), 'helfer-'));
 const H = await import(pathToFileURL(path.join(here, '_helfer.mjs')).href);
 const lade = async (name) => { const src = readFileSync(path.join(here, 'api', name + '.js'), 'utf8').replace('"../_helfer.mjs"', JSON.stringify(pathToFileURL(path.join(here, '_helfer.mjs')).href)); const f = path.join(tmp, name + '.mjs'); writeFileSync(f, src); return import(pathToFileURL(f).href); };
-const [start, profil, run, portal, zugang, demo, loeschen] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen'].map(lade));
+const [start, profil, run, portal, zugang, demo, loeschen, verlauf] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen', 'helfer-verlauf'].map(lade));
 let checks = 0; const ok = (c, m) => { assert.ok(c, m); checks++; };
 
 ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgaben.includes('einwand') && ['nachfassen', 'einwand'].every((x) => H.PLAENE.pro.aufgaben.includes(x) && H.AUFGABEN[x]), 'Pakete: Nachfassen in Starter, Einwand nur Pro');
@@ -157,9 +157,30 @@ r = await call(profil.onRequestPost, { bausteine: [] }, { key: k3 }); ok(r.s ===
 r = await call(profil.onRequestPost, { bausteine: [{ titel: 'x', text: 'y' }] }, { key: 'kh_falsch_falsch_falsch_falsch' }); ok(r.s === 401, 'Bausteine ohne gültigen Zugang: 401');
 ok(H.bausteineBereinigen('kein array').length === 0 && H.bausteineBereinigen(undefined).length === 0, 'bausteineBereinigen: Nicht-Liste');
 
+// --- Verlauf auf allen Geräten
+r = await call(verlauf.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 200 && r.j.sync === false && r.j.eintraege.length === 0, 'Verlauf: anfangs aus und leer');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 1000, a: 'mail', i: 'Frage', o: 'Antwort' } }, { key: k3 }); ok(r.s === 400, 'Verlauf: Eintrag ohne Einwilligung abgelehnt');
+ok(![...env.HELFER_KV.m.keys()].some((x) => x.startsWith('verl:')), 'Verlauf: ohne Einwilligung nichts gespeichert');
+r = await call(verlauf.onRequestPost, { sync: true }, { key: k3 }); ok(r.s === 200 && r.j.sync === true && r.j.eintraege.length === 0, 'Verlauf: einschalten');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 1000, a: 'mail', i: 'Frage 1', o: 'Antwort 1' } }, { key: k3 }); ok(r.s === 200 && r.j.eintraege.length === 1, 'Verlauf: erster Eintrag');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 2000, a: 'offerte', i: 'Frage 2', o: 'Antwort 2' } }, { key: k3 }); ok(r.j.eintraege.length === 2 && r.j.eintraege[0].t === 2000, 'Verlauf: neuester vorn');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 2000, a: 'offerte', i: 'Frage 2', o: 'Antwort 2' } }, { key: k3 }); ok(r.j.eintraege.length === 2, 'Verlauf: gleicher Eintrag nicht doppelt');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 1500, a: 'mail', i: 'zwischen', o: 'Zwischen' } }, { key: k3 }); ok(r.j.eintraege.map((e) => e.t).join() === '2000,1500,1000', 'Verlauf: nach Zeit sortiert, auch bei verspäteter Anfrage');
+for (const schlecht of [{ t: 3, a: 'boese', i: 'x', o: 'y' }, { t: 3, a: 'mail', i: 'x', o: '' }, { t: 'x', a: 'mail', i: 'x', o: 'y' }, 'text', null]) { r = await call(verlauf.onRequestPost, { eintrag: schlecht }, { key: k3 }); ok(r.s === 400, 'Verlauf: ungültiger Eintrag abgelehnt ' + JSON.stringify(schlecht)); }
+r = await call(verlauf.onRequestPost, { eintrag: { t: 5000, a: 'social', i: 'e'.repeat(9000), o: 'o'.repeat(20000) } }, { key: k3 }); ok(r.j.eintraege[0].i.length === 4000 && r.j.eintraege[0].o.length === 8000, 'Verlauf: Längen begrenzt');
+for (let n = 0; n < 40; n++) r = await call(verlauf.onRequestPost, { eintrag: { t: 10000 + n, a: 'mail', i: 'i', o: 'o' + n } }, { key: k3 });
+ok(r.j.eintraege.length === 30 && r.j.eintraege[0].t === 10039, 'Verlauf: höchstens 30, neueste bleiben');
+r = await call(verlauf.onRequestPost, { leeren: true }, { key: k3 }); ok(r.j.eintraege.length === 0 && r.j.sync === true, 'Verlauf: leeren lässt Einwilligung stehen');
+r = await call(verlauf.onRequestPost, { eintrag: { t: 7, a: 'mail', i: 'x', o: 'y' } }, { key: k3 });
+r = await call(verlauf.onRequestPost, { sync: false }, { key: k3 }); ok(r.j.sync === false && r.j.eintraege.length === 0 && ![...env.HELFER_KV.m.keys()].some((x) => x.startsWith('verl:')), 'Verlauf: ausschalten löscht Server-Verlauf');
+r = await call(verlauf.onRequestGet, null, { key: 'kh_falsch_falsch_falsch_falsch', method: 'GET' }); ok(r.s === 401, 'Verlauf ohne Zugang: 401');
+r = await call(verlauf.onRequestPost, {}, { key: k3 }); ok(r.s === 400, 'Verlauf: leere Anfrage 400');
+await call(verlauf.onRequestPost, { sync: true }, { key: k3 }); await call(verlauf.onRequestPost, { eintrag: { t: 9, a: 'mail', i: 'x', o: 'y' } }, { key: k3 });
+
 // --- Löschen
 r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht');
 ok(!env.HELFER_KV.m.has('acc:cus_1') && ![...env.HELFER_KV.m.keys()].some(x => x.startsWith('tok:')), 'Konto und Schlüssel weg');
+ok(![...env.HELFER_KV.m.keys()].some(x => x.startsWith('verl:')), 'Löschen entfernt auch den Server-Verlauf');
 r = await call(profil.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 401, 'nach Löschen kein Zugang');
 
 // --- Reine Helfer
