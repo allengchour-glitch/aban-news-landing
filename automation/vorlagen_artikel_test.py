@@ -40,4 +40,6 @@ ok("<script" in s and "[Name]" in s and "<b>" not in gut["mustertext"] and "&lt;
 ok(va.seite(t, mit(tipp="<script>x</script>"), "2026-12-03").count("<script") == 1, "HTML wird maskiert")
 u = va.uebersicht([t, {"slug": "x", "titel": "X"}], {"vorlage-offerte-maler.html"})
 ok("vorlage-offerte-maler.html" in u and "vorlage-x.html" not in u, "Übersicht nur vorhandene")
+ok("Mustertext mischt du und Sie" in va.pruefen(mit(mustertext=gut["mustertext"] + " Danke für deine Anfrage."), linter=False), "du/Sie-Mix erkannt")
+ok("style=" not in va.seite(t, gut, "2026-12-03") and "style=" not in u, "keine Inline-Stile")
 print(f"ok Prüfungen Vorlagen-Artikel: {n}")
