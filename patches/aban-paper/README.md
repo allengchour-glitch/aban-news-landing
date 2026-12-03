@@ -21,3 +21,16 @@ Der Wochenvergleich setzt den ersten Patch voraus. Getestete Basis dafür ist `7
 git apply --check /pfad/zum/wochenvergleich.patch
 git apply /pfad/zum/wochenvergleich.patch
 ```
+
+## Handy-App
+
+`handy-app.patch` macht das vorhandene Papierdashboard im Browser installierbar. Das Startbildschirm-Symbol öffnet `/#trade-desk`. Die App-Verknüpfungen führen zu Trades und Zeitraum-Statistik. Beim Zurückkehren zur App wird der Dienststand neu abgefragt.
+
+Auf Android den privaten SSH-Tunnel öffnen und die Seite über `http://127.0.0.1:8781/#trade-desk` in Chrome aufrufen. In der Übersicht „App installieren“ wählen. Falls Chrome das Installationsfenster nicht anbietet, führt das Browser-Menü zu „Zum Startbildschirm hinzufügen“. Für Live-Daten braucht die installierte App den offenen Tunnel.
+
+Getestete Patchbasis ist `c5d9247ce57bd1667c57ed988c868e29286ec1fd` oder der Stand nach Anwendung der beiden vorigen Patches. Der Patch enthält die beiden PNG-App-Symbole.
+
+```bash
+git apply --check /pfad/zum/handy-app.patch
+git apply /pfad/zum/handy-app.patch
+```
