@@ -99,6 +99,11 @@ const a2 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a2.aboStand = Date.now(
 r = await call(run.onRequestPost, { aufgabe: 'social', text: 'Neues Ladenlokal ab Montag' }, { key: k2 }); ok(r.s === 200, 'Pro erlaubt Social');
 llmCalls.length = 0; r = await call(run.onRequestPost, { aufgabe: 'einwand', text: 'Ein anderer Betrieb ist 300 Franken billiger' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Preisnachlass nur anbieten, wenn die Regeln'), 'Pro erlaubt Preis-Einwand, Anweisung im Prompt');
 r = await call(run.onRequestPost, { aufgabe: 'nachfassen', text: 'Offerte an Familie Keller vom 10.11., CHF 1240' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Nachfass-Mail'), 'Pro erlaubt Nachfassen');
+r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für Ihre Anfrage zur Offerte.' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Französische') && llmCalls.at(-1).messages[0].content.includes('danke für Ihre Anfrage'), 'Überarbeiten: Übersetzung');
+r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'kuerzer', text: 'Guten Tag, danke für Ihre Anfrage zur Offerte.' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Kürze'), 'Überarbeiten: kürzer');
+r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'constructor', text: 'Guten Tag, danke für Ihre Anfrage.' }, { key: k2 }); ok(r.s === 400, 'Überarbeiten: unbekannte Art abgelehnt');
+r = await call(demo.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für die Anfrage.' }, { ip: '9.9.9.9' }); ok(r.s === 400, 'Demo: Überarbeiten nur für Kunden');
+ok(H.PLAENE.starter.aufgaben.includes('ueberarbeiten') && H.PLAENE.pro.aufgaben.includes('ueberarbeiten'), 'Überarbeiten in beiden Paketen');
 r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.plan === 'pro' && r.j.limit === 600, 'Plan nachgeführt');
 // Kündigung sperrt
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];

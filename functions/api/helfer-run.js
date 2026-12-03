@@ -1,5 +1,5 @@
 // POST /api/helfer-run {aufgabe, text} — erstellt einen Entwurf. Sendet nie selbst etwas.
-import { json, bereit, kontoAusSchluessel, kontoSchreiben, aboPruefen, aktiv, PLAENE, AUFGABEN, aufgabeAusfuehren, llmAvailable, monat, grund } from "../_helfer.mjs";
+import { json, bereit, kontoAusSchluessel, kontoSchreiben, aboPruefen, aktiv, PLAENE, AUFGABEN, UEBERARBEITEN, aufgabeAusfuehren, llmAvailable, monat, grund } from "../_helfer.mjs";
 
 export async function onRequestPost({ request, env }) {
   if (!bereit(env) || !llmAvailable(env)) return json({ ok: false, fehler: "Der Dienst ist gerade nicht verfügbar." }, 503);
@@ -8,6 +8,8 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ ok: false, fehler: "Ungültige Anfrage." }, 400); }
   const aufgabe = String(b && b.aufgabe || ""), text = String(b && b.text || "").trim();
   if (!AUFGABEN[aufgabe]) return json({ ok: false, fehler: "Unbekannte Aufgabe." }, 400);
+  const art = String(b && b.art || "");
+  if (aufgabe === "ueberarbeiten" && !Object.hasOwn(UEBERARBEITEN, art)) return json({ ok: false, fehler: "Unbekannte Überarbeitung." }, 400);
   if (text.length < 10) return json({ ok: false, fehler: "Bitte etwas mehr Text eingeben (mindestens 10 Zeichen)." }, 400);
   if (text.length > 4000) return json({ ok: false, fehler: "Bitte höchstens 4000 Zeichen eingeben." }, 400);
   await aboPruefen(env, k);
@@ -18,7 +20,7 @@ export async function onRequestPost({ request, env }) {
   const m = monat(); if (!k.nutzung || k.nutzung.monat !== m) k.nutzung = { monat: m, n: 0 };
   if (k.nutzung.n >= p.limit) return json({ ok: false, fehler: `Monatskontingent erreicht (${p.limit}). Es setzt sich am Monatsersten zurück.`, limit: true }, 429);
   let ergebnis;
-  try { ergebnis = await aufgabeAusfuehren(env, aufgabe, text, k.profil); } catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.", grund: grund(e) }, 503); }
+  try { ergebnis = await aufgabeAusfuehren(env, aufgabe, text, k.profil, { art }); } catch (e) { return json({ ok: false, fehler: "Die KI ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.", grund: grund(e) }, 503); }
   if (!ergebnis) return json({ ok: false, fehler: "Kein Entwurf erhalten. Bitte erneut versuchen." }, 502);
   // Während die KI antwortet, kann das Firmenprofil bereits neu gespeichert sein.
   // Den alten Kontostand deshalb nicht zurückschreiben; KV bietet hier keine atomare Sperre.

@@ -6,8 +6,8 @@
 import { llmComplete, llmAvailable } from "./_llm.mjs";
 
 export const PLAENE = {
-  starter: { name: "Starter", aufgaben: ["offerte", "mail", "nachfassen"], limit: 100 },
-  pro: { name: "Pro", aufgaben: ["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"], limit: 600 },
+  starter: { name: "Starter", aufgaben: ["offerte", "mail", "nachfassen", "ueberarbeiten"], limit: 100 },
+  pro: { name: "Pro", aufgaben: ["offerte", "mail", "nachfassen", "einwand", "bewertung", "social", "ueberarbeiten"], limit: 600 },
 };
 export const LOOKUP = { ki_helfer_starter_monat: "starter", ki_helfer_pro_monat: "pro" };
 export const AKTIV = ["trialing", "active", "past_due"];
@@ -155,6 +155,17 @@ export const AUFGABEN = {
     anweisung: "Schreibe drei kurze Social-Media-Beiträge zum folgenden Thema oder Anlass, passend zur Firma. Je Beitrag: 1 bis 3 Sätze, eine Aufforderung, höchstens 3 passende Hashtags. Keine erfundenen Angebote, Preise oder Aktionen.",
   },
 };
+// Nachbearbeiten eines fertigen Entwurfs (alle bezahlten Pakete). Text = der bisherige Entwurf.
+export const UEBERARBEITEN = {
+  kuerzer: "Kürze den folgenden Entwurf auf etwa die Hälfte. Inhalt, Zahlen, Platzhalter und Grussformel bleiben, Füllsätze fallen weg.",
+  foermlicher: "Formuliere den folgenden Entwurf förmlicher und höflicher (Sie-Form), ohne Inhalt, Zahlen oder Platzhalter zu ändern.",
+  herzlicher: "Formuliere den folgenden Entwurf herzlicher und persönlicher, ohne Inhalt, Zahlen oder Platzhalter zu ändern und ohne übertrieben zu wirken.",
+  fr: "Übersetze den folgenden Entwurf ins Französische (Schweiz). Platzhalter in eckigen Klammern übersetzt du sinngemäss, Zahlen und Beträge bleiben unverändert.",
+  it: "Übersetze den folgenden Entwurf ins Italienische (Schweiz). Platzhalter in eckigen Klammern übersetzt du sinngemäss, Zahlen und Beträge bleiben unverändert.",
+  en: "Übersetze den folgenden Entwurf ins Englische. Platzhalter in eckigen Klammern übersetzt du sinngemäss, Zahlen und Beträge bleiben unverändert.",
+};
+AUFGABEN.ueberarbeiten = { titel: "Entwurf überarbeiten", anweisung: "" };
+
 export function systemPrompt(profil) {
   const p = profilBereinigen(profil);
   const sprache = { de: "Schweizer Hochdeutsch (ss statt ß)", fr: "Französisch (Schweiz)", en: "Englisch", it: "Italienisch (Schweiz)" }[p.sprache];
@@ -169,9 +180,11 @@ export function systemPrompt(profil) {
     `Grussformel: ${p.gruss || "Freundliche Grüsse"}`,
   ].join("\n");
 }
-export async function aufgabeAusfuehren(env, aufgabe, text, profil, { llm = llmComplete } = {}) {
+export async function aufgabeAusfuehren(env, aufgabe, text, profil, { llm = llmComplete, art = "" } = {}) {
   const a = AUFGABEN[aufgabe]; if (!a) throw Object.assign(new Error("aufgabe"), { code: "aufgabe" });
-  const prompt = `${a.anweisung}\n\n<<<KUNDENTEXT\n${String(text).slice(0, 4000)}\nKUNDENTEXT>>>`;
+  let anweisung = a.anweisung;
+  if (aufgabe === "ueberarbeiten") { if (!Object.hasOwn(UEBERARBEITEN, art)) throw Object.assign(new Error("art"), { code: "art" }); anweisung = UEBERARBEITEN[art] + " Gib nur den überarbeiteten Text aus."; }
+  const prompt = `${anweisung}\n\n<<<KUNDENTEXT\n${String(text).slice(0, 4000)}\nKUNDENTEXT>>>`;
   const r = await llm(env, { system: systemPrompt(profil), prompt, maxTokens: 1200, timeoutMs: 25000, anthropicModel: env.HELFER_MODEL || "claude-sonnet-5-5" });
   const t = (r && r.text || "").trim();
   if (!t) throw Object.assign(new Error("leer"), { code: `leer ${r && r.provider || ""} ${r && r.model || ""}`.trim(), status: r && r.stop });
