@@ -1,0 +1,41 @@
+{
+ "warmes-fleece-pyjama-set-mit-kapuze-632900": {
+  "produkt": "gid://shopify/Product/15470369079681",
+  "option": "gid://shopify/ProductOption/17908646838657",
+  "werte": [
+   {
+    "id": "gid://shopify/ProductOptionValue/12182577480065",
+    "alt": "Heller Leopardenmuster",
+    "neu": "Helles Leopardenmuster"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12182577512833",
+    "alt": "Dunkler Leopardenmuster",
+    "neu": "Dunkles Leopardenmuster"
+   }
+  ],
+  "varianten": 12
+ },
+ "kuchenhelfer-set-aus-edelstahl-633300": {
+  "produkt": "gid://shopify/Product/16604876341639",
+  "option": "gid://shopify/ProductOption/19550834786695",
+  "werte": [
+   {
+    "id": "gid://shopify/ProductOptionValue/58799813984647",
+    "alt": "Schwarz Anzug",
+    "neu": "Schwarz"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/58799814017415",
+    "alt": "Pink Anzug",
+    "neu": "Pink"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/58799814050183",
+    "alt": "Lindgrün Anzug",
+    "neu": "Lindgrün"
+   }
+  ],
+  "varianten": 3
+ }
+}
