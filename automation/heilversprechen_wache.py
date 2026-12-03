@@ -37,6 +37,14 @@ CAP = int(os.environ.get('CAP', '400'))
 
 # Exakte Phrasen (Text wie er im HTML steht) -> Ersatz. Reihenfolge: laengere zuerst.
 ERSATZ = [
+    # 03.12.2026 (Landeseiten-QA, Befund b2b-13 «Memory-Nackenkissen»): Aussagen zur Halswirbelsäule/Schlafqualität bei vier Nackenkissen — wie die älteren Zeilen unten
+    # («stützen die Halswirbelsäule» → «stützen den Nacken bequem») auf Nackenstütze und Liegekomfort zurückgenommen; jede Phrase an den echten HTML-Texten gelesen.
+    ("Seine einzigartige Schmetterlingsform unterstützt eine optimale Ausrichtung der Halswirbelsäule und sorgt für erholsamen Schlaf.", "Die Schmetterlingsform stützt Nacken und Kopf bequem in Rücken- und Seitenlage."),
+    ("und unterstützt eine korrekte Ausrichtung der Halswirbelsäule.", "und stützt den Nacken bequem."),
+    ("um die Halswirbelsäule optimal zu schützen und zu stützen.", "um den Nacken bequem zu stützen."),
+    ("<li>Schützt und stützt die Halswirbelsäule</li>", "<li>Stützt den Nacken bequem</li>"),
+    ("stützt deine Halswirbelsäule beim Schlafen.", "stützt deinen Nacken beim Schlafen."),
+    ("<li>Stützt die Halswirbelsäule</li>", "<li>Stützt den Nacken</li>"),
     ("Das Kissen unterstützt den Heilungsprozess und trägt zu einem allgemeinen Wohlbefinden bei.", "Das Kissen trägt zu einem angenehmen Liegegefühl bei."),
     ("um Nacken- und Schulterschmerzen zu lindern und die Entspannung zu fördern", "um Nacken und Schultern bequem zu stützen und die Entspannung zu fördern"),
     ("um Nacken-, Taillen- und Beinschmerzen zu lindern", "um Nacken, Taille und Beine bequem zu stützen"),
@@ -375,6 +383,8 @@ MUSTER = re.compile(
     r"|Linderung (?:von |der )?\w*(?:schmerz|beschwerd|verspannung|zerrung)\w*|(?:Schmerzen|Beschwerden|Symptome)[^.<]{0,60}zu lindern"
     r"|(?:Rücken|Nacken|Schulter|Muskel)?(?:schmerzen|beschwerden) vorzubeugen|Menstruations(?:schmerz|beschwerd)\w*|Lendenmuskelzerrung\w*|Lungenkapazit\w*|Vitalfunktion\w*"
     r"|\bHeilstift\b|Pseudomyopie"
+    # 03.12.2026 (Landeseiten-QA b2b-13): Aussagen zur Halswirbelsäule («unterstützt eine optimale Ausrichtung der Halswirbelsäule», «schützt und stützt die Halswirbelsäule»); Haustier-Näpfe fängt FEHLALARM
+    r"|(?:unterstützt|unterstützen|stützt|stützen|schützt|schützen)[^.<]{0,50}Halswirbels\w*|Ausrichtung der Halswirbels\w*"
     # 22.10.2026 (Inventur texte T2): «Ultraschall-Fettabbaugerät … Reduktion von hartnäckiger Cellulite und Fettansammlungen» und «Silikon-Springseil … für Fettabbau»
     # liefen durch — «Cellulite (reduz|…)» kennt die Wendung «Reduktion von … Cellulite» nicht. Offline-Test gegen 56'684 aktive (Titel+Text): 3 Treffer, alle gelesen.
     # «Cellulite-Massage» (Roller) bleibt bewusst draussen (beschreibt die Anwendung, verspricht nichts).
