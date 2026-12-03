@@ -1,0 +1,474 @@
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.css b/tools/trading/krypto_bot/daytrading_remote_view.css
+index 51090abeb469e2e5223ad4a19f4031fc2cdfe9ae..eb1e3f119ec6c31053cb71385766f0cdee318c0c 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.css
++++ b/tools/trading/krypto_bot/daytrading_remote_view.css
+@@ -170,6 +170,41 @@ h2 {
+   font-size: 11px;
+ }
+ 
++.entry-diagnostics {
++  margin: 11px 0;
++  padding: 10px 11px;
++  border-left: 3px solid #7593ab;
++  border-radius: 0 6px 6px 0;
++  background: #0e1b29;
++  overflow-wrap: anywhere;
++}
++
++.entry-diagnostics > strong {
++  display: block;
++  font-size: 12px;
++  line-height: 1.5;
++}
++
++.entry-diagnostics > p {
++  margin: 4px 0;
++  color: var(--muted);
++  font-size: 12px;
++  line-height: 1.55;
++}
++
++.entry-diagnostics > time {
++  display: block;
++  color: var(--muted);
++  font-size: 11px;
++  line-height: 1.5;
++  font-variant-numeric: tabular-nums;
++}
++
++.entry-diagnostics[data-state="provider-wait"],
++.entry-diagnostics[data-state="fault"] {
++  border-color: var(--amber);
++}
++
+ .connection::before {
+   content: "";
+   height: 6px;
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.html b/tools/trading/krypto_bot/daytrading_remote_view.html
+index 982f2d0ce09c3029b5c137d75c66f98b4e47ce5f..5999ba6babaf34a4beb99cac5b92c166ac57d0f3 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.html
++++ b/tools/trading/krypto_bot/daytrading_remote_view.html
+@@ -23,6 +23,11 @@
+   <section class="status-panel" aria-labelledby="remote-bot-state">
+     <div class="status-heading"><h2 id="remote-bot-state">Verbindung wird geprüft</h2><span id="remote-connection" class="connection" data-state="unknown" role="status">Warte auf Daten</span></div>
+     <p id="remote-detail">Der aktuelle Papierbot-Stand wird geladen.</p>
++    <div id="remote-decision" class="entry-diagnostics" hidden>
++      <strong id="remote-decision-label" role="status"></strong>
++      <p id="remote-decision-detail"></p>
++      <time id="remote-decision-time" hidden></time>
++    </div>
+     <div class="refresh-row"><time id="remote-asof">Noch kein bestätigter Stand</time><button id="remote-refresh" type="button">Aktualisieren</button></div>
+   </section>
+   <section id="trade-overview" aria-labelledby="remote-result-title">
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.js b/tools/trading/krypto_bot/daytrading_remote_view.js
+index 1e978c8e41bdc209ba4ad51fb2d5dd6775643edf..59f6aca583b43105351b8fdc9e8971dc6ae3684e 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.js
++++ b/tools/trading/krypto_bot/daytrading_remote_view.js
+@@ -67,6 +67,80 @@ function marketCard(market){
+   return item;
+ }
+ 
++function waitDuration(until, now) {
++  const seconds = Math.max(0, Math.ceil((until-now)/1000));
++  const days = Math.floor(seconds/86400), hours = Math.floor(seconds%86400/3600);
++  const minutes = Math.floor(seconds%3600/60), rest = seconds%60;
++  if (days) return days + (days === 1 ? ' Tag ' : ' Tage ') + hours + ' Std.';
++  if (hours) return hours + ' Std. ' + minutes + ' Min.';
++  if (minutes) return minutes + ' Min. ' + rest + ' s';
++  return seconds + ' s';
++}
++
++function entryDiagnostics(current, worker, now) {
++  if (!record(data) || !Object.hasOwn(data,'decision')) return null;
++  const unknown = {state:'unconfirmed', label:'Einstiegsprüfung nicht bestätigt',
++    detail:'Noch kein aktuell bestätigter Diagnosezustand.', time:null};
++  const decision = data.decision;
++  if (!current || !record(decision) || typeof decision.state !== 'string') return unknown;
++  if (decision.state === 'observing') {
++    const fields = [['noSignal','ohne Signal'],['profileBlocked','Profilfilter'],
++      ['riskBlocked','Risikosperre'],['nextCandle','warten auf nächste Kerze'],['candidate','Signalkandidaten']];
++    const counts = decision.counts;
++    const valid = worker && fresh(decision.scanAt,now,10000) && decision.scanAt <= data.asOf &&
++      count(data.marketCount) && data.marketCount > 0 && data.marketCount <= 20 && record(counts) &&
++      fields.every(([key]) => count(counts[key])) &&
++      fields.reduce((sum,[key]) => sum+counts[key],0) <= data.marketCount*4;
++    if (!valid) return {...unknown, label:'Analyse nicht aktuell bestätigt',
++      detail:'Zähler erscheinen nach einer frischen, vollständigen Analyse.'};
++    const values = fields.filter(([key]) => counts[key] > 0).map(([key,label]) => counts[key] + ' ' +
++      (key === 'candidate' && counts[key] === 1 ? 'Signalkandidat' : label));
++    return {state:'observing', label:'Letzte Einstiegsprüfung',
++      detail:values.length ? values.join(' · ') + '. Prüfungen je Strategie × Markt.' :
++        'Dieser Scan weist keine neuen Einstiegsprüfungen aus.',
++      time:decision.scanAt, timeLabel:'Analyse'};
++  }
++  if (decision.state === 'provider-wait') {
++    const until = decision.retryUntil;
++    if (!Number.isSafeInteger(until) || until <= 0 || until > 8640000000000000) return unknown;
++    if (until <= now) return {state:'analysis-wait', label:'Wartefrist beendet',
++      detail:'Eine neue Analyse ist noch nicht bestätigt.', time:null, headline:'Neue Analyse ausstehend'};
++    return {state:'provider-wait', label:'Binance-Wartefrist',
++      detail:'Noch ' + waitDuration(until,now) + ' · neue Marktabfragen warten.',
++      time:until, timeLabel:'Wartefrist bis', headline:'Binance-Wartefrist'};
++  }
++  const states = {
++    unconfirmed:['Einstiegsprüfung nicht bestätigt','Noch kein aktuell bestätigter Diagnosezustand.'],
++    stopped:['Papierdienst angehalten','Keine laufende Einstiegsanalyse bestätigt.','Papierdienst angehalten'],
++    fault:['Dienststörung','Eine bestätigte Einstiegsanalyse liegt nicht vor.','Dienststörung'],
++    closing:['Schließungen ausstehend','Angeforderte Schließungen sind noch nicht bestätigt.','Schließungen ausstehend'],
++    paused:['Einstiege pausiert','Neue Strategie-Einstiege sind nicht angefordert.'],
++    'wallet-wait':['Papierkonto wartet','Bisherige Strategiepositionen müssen erst geschlossen sein.','Papierkonto wartet'],
++    starting:['Start angefordert','Der Start der Einstiegsanalyse ist noch nicht bestätigt.'],
++    'analysis-wait':['Wartet auf Analyse','Noch keine frische Einstiegsanalyse bestätigt.']
++  };
++  if (!Object.hasOwn(states,decision.state)) return unknown;
++  const [label,detail,headline] = states[decision.state];
++  return {state:decision.state,label,detail,headline,time:null};
++}
++
++function renderDecision(decision) {
++  $('remote-decision').hidden = decision === null;
++  $('remote-decision').dataset.state = decision?.state || 'unconfirmed';
++  text('remote-decision-label',decision?.label || '');
++  $('remote-decision-label').hidden = !decision || decision.label === $('remote-bot-state').textContent;
++  text('remote-decision-detail',decision?.detail || '');
++  const time = $('remote-decision-time');
++  time.hidden = !decision?.time;
++  if (decision?.time) {
++    text('remote-decision-time',decision.timeLabel + ' ' + stamp.format(decision.time) + ' · Zürich');
++    time.dateTime = new Date(decision.time).toISOString();
++  } else {
++    text('remote-decision-time','');
++    time.removeAttribute('datetime');
++  }
++}
++
+ function renderHold(current, worker, now) {
+   const hold = current && record(data.hold) ? data.hold : null;
+   const valid = hold && hold.symbol === 'BTCUSDT' &&
+@@ -319,19 +393,21 @@ function render(now=Date.now()){
+   const worker=current&&data.workerFresh===true;
+   const confirmedRunning=current&&typeof data.running==='boolean'&&typeof data.desiredRunning==='boolean';
+   const marketCount=current&&count(data.marketCount)&&data.marketCount<=20?data.marketCount:null;
++  const decision = entryDiagnostics(current,worker,now);
+   text('remote-connection',current?'Stand empfangen':failed?'Nicht verbunden':data?'Stand veraltet':'Warte auf Daten');
+   $('remote-connection').dataset.state=current&&worker?'live':'unknown';
+   const botLabel=!current?'Botstatus nicht bestätigt':
+     !worker?'Analyse nicht frisch bestätigt':
+     !confirmedRunning?'Betriebszustand unbestätigt':
+     !data.desiredRunning?'Einstiege pausiert':data.running?'Papierbot läuft':'Start angefordert';
+-  text('remote-bot-state',botLabel);
++  text('remote-bot-state',decision?.headline || botLabel);
+   const marketLabel=marketCount===null?'Marktauswahl nicht bestätigt':marketCount+' Märkte';
+   const detail=!current?'Die Verbindung ist nicht aktuell bestätigt. Handelsaktivität und Ergebnisse sind unbekannt.':
+     !worker?'Gespeicherte Abschlüsse bleiben sichtbar. Offene Ergebnisse warten auf eine frische Dienstprüfung.':
+     marketLabel+' · '+(!confirmedRunning?'Status noch prüfen.':!data.desiredRunning?'Keine neuen Einstiege angefordert.':
+       data.running?'Einstiege benötigen passende Signale und freie Risikolimits.':'Warte auf bestätigten Dienststart.');
+   text('remote-detail',detail);
++  renderDecision(decision);
+   text('remote-asof',current?'Stand '+stamp.format(data.asOf)+' · Zürich':'Noch kein aktueller Stand');
+   if(current)$('remote-asof').dateTime=new Date(data.asOf).toISOString();else $('remote-asof').removeAttribute('datetime');
+   amount('remote-closed-net',current?data.closedNet:null,true);amount('remote-open-net',worker?data.openNet:null,true);
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.py b/tools/trading/krypto_bot/daytrading_remote_view.py
+index 3758971881a00af95b203288583830893b4298e8..3088d4e3c9cca344f1c8c10d5d0a704e1bf0792d 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/daytrading_remote_view.py
+@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
+ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+ 
++from daytrading_diagnose import diagnose
++
+ 
+ DASHBOARD = 'http://127.0.0.1:8781'
+ ROOT = Path(__file__).resolve().parent
+@@ -211,9 +213,53 @@ def read_paper_json(path, timeout=3):
+     return data
+ 
+ 
++def decision_scan_stamp(state, as_of, now):
++    analysis = record(state.get('analysis'))
++    scan_at = analysis.get('createdAt')
++    if analysis.get('paperOnly') is not True or not fresh(scan_at, as_of, 10000) or not fresh(scan_at, now, 10000):
++        return None
++    standard = state.get('profile') == 'standard'
++    for report in record(analysis.get('reports')).values():
++        candidates = record(report).get('candidates')
++        if not isinstance(candidates, list) or len(candidates) != len(STRATEGIES):
++            return None
++        for candidate in candidates:
++            candidate = record(candidate)
++            candle, side = candidate.get('candle'), candidate.get('side')
++            if not fresh(candle, scan_at, 90000) or candle == scan_at or 'side' not in candidate or side not in (None, 'long', 'short'):
++                return None
++            if not standard:
++                statuses = ('no-signal',) if side is None else ('research-only', 'blocked')
++                if candle != report.get('candleTime') or candidate.get('status') not in statuses:
++                    return None
++    return scan_at
++
++
++def project_decision(state, as_of, now):
++    diagnosis = diagnose(state, now)
++    decision = {'state': diagnosis['state'], 'scanAt': None, 'counts': None, 'retryUntil': None}
++    if decision['state'] == 'provider-wait':
++        decision['retryUntil'] = math.ceil(state['retryUntil'])
++    if decision['state'] in ('observing', 'analysis-wait') and record(state.get('wallet')).get('state') == 'waiting':
++        decision['state'] = 'wallet-wait'
++    if decision['state'] == 'observing':
++        scan_at = decision_scan_stamp(state, as_of, now)
++        if scan_at is None:
++            decision['state'] = 'analysis-wait'
++        else:
++            counts = diagnosis['decisionCounts']
++            decision['scanAt'] = scan_at
++            decision['counts'] = {'noSignal': counts['no-signal'], 'profileBlocked': counts['profile-blocked'],
++                                  'riskBlocked': counts['risk-blocked'], 'nextCandle': counts['next-candle'],
++                                  'candidate': counts['candidate']}
++    return decision
++
++
+ def read_snapshot():
+     state = read_paper_json('/api/autobot')
+-    dashboard = project_status(state, int(time.time() * 1000))
++    now = int(time.time() * 1000)
++    dashboard = project_status(state, now)
++    dashboard['decision'] = project_decision(state, dashboard['asOf'], now)
+     through = count(state.get('journalLastId'))
+     if through is not None and dashboard['closedTrades'] is not None:
+         try:
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index d176bac3d8f28467b13197566354c13ce961a1ad..f71e0a45cefe30541c9a9ec1761ca3f2580b352b 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -236,6 +236,10 @@ class ServiceTests(ServiceFixture):
+         other=A.PaperService(path,fetch=fetch,clock=lambda:self.f.now,profile='scalping-aggressiv-v1')
+         try:
+             other.command('start');other.cycle()
++            status = other.status()
++            standby = V.project_decision(status, status['health']['serverTime'], self.f.now)
++            self.assertEqual(standby['state'], 'observing')
++            self.assertEqual(standby['counts']['noSignal'], 8)
+             for _ in range(3): self.f.now+=15000;other.cycle()
+             self.f.now+=15000;self.f.cross=True;self.f.price=102;other.cycle()
+             positions=[b['position'] for b in other.status()['books'] if b['position']]
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+index 86a63b278508065059e93dac6f977da358421311..9e7d40b293cb8d427987493278849c82bd45e2fb 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+@@ -82,6 +82,7 @@ async function checkHistory() {
+     let addedTrade = false;
+     let reportAvailable = true;
+     let holdMode = 'open';
++    let decisionMode = 'absent';
+     page.on('pageerror', error => errors.push(error.message));
+     await page.route('**/*', route => {
+       const request = route.request();
+@@ -98,6 +99,25 @@ async function checkHistory() {
+             if (holdMode === 'stale') hold.quoteAt = asOf - 11000;
+             if (holdMode === 'invalid') hold.hasPosition = false;
+           }
++          let decision;
++          if (decisionMode !== 'absent') {
++            decision = {state:decisionMode,scanAt:null,counts:null,retryUntil:null};
++            if (['observing','mixed','malformed'].includes(decisionMode)) {
++              decision.state = 'observing';
++              decision.scanAt = asOf - 1000;
++              decision.counts = decisionMode === 'mixed'
++                ? {noSignal:3,profileBlocked:2,riskBlocked:1,nextCandle:1,candidate:1}
++                : {noSignal:8,profileBlocked:0,riskBlocked:0,nextCandle:0,candidate:0};
++              if (decisionMode === 'malformed') decision.counts.noSignal = '8';
++            }
++            if (decisionMode === 'provider-wait' || decisionMode === 'wait-expired') {
++              decision.state = 'provider-wait';
++              decision.retryUntil = decisionMode === 'wait-expired' ? asOf-1 : asOf+90000;
++              // Ein alter Zähler darf die bestätigte Wartefrist nicht überlagern.
++              decision.scanAt = asOf-1000;
++              decision.counts = {noSignal:8,profileBlocked:0,riskBlocked:0,nextCandle:0,candidate:0};
++            }
++          }
+           return route.fulfill({json: {
+             available: true, paperOnly: true, asOf,
+             workerFresh: true, running: true, desiredRunning: true,
+@@ -105,7 +125,8 @@ async function checkHistory() {
+             closedNet: closedNet + Number(addedTrade), openNet: 0, fees: 0,
+             wallet: null, positions: [], hold,
+             markets: ['BTCUSDT', 'ETHUSDT'].map(symbol => ({symbol, bid: null, ask: null, time: null})),
+-            latestTrades: [], tradesAvailable: true
++            latestTrades: [], tradesAvailable: true,
++            ...(decision === undefined ? {} : {decision})
+           }});
+         }
+         if (url.pathname === '/api/remote-paper/history') {
+@@ -127,6 +148,7 @@ async function checkHistory() {
+ 
+     await page.goto(origin);
+     await page.getByText('Papierbot läuft', {exact: true}).waitFor();
++    assert.equal(await page.locator('#remote-decision').isHidden(), true, 'Alter Backendstand behält bestehende Anzeige.');
+     assert.equal(await page.locator('#remote-position-status').textContent(), 'Keine offenen Strategiepositionen.');
+     assert.equal(await page.locator('#remote-hold-state').textContent(), 'LONG offen');
+     assert.ok(await page.locator('#remote-hold-values').isVisible());
+@@ -166,6 +188,58 @@ async function checkHistory() {
+       assert.equal(await page.locator('#remote-hold-state').textContent(), 'Nicht bestätigt');
+       assert.equal(await page.locator('#remote-hold-closed-net').textContent(), '—');
+     }
++
++    decisionMode = 'observing';
++    await page.locator('#remote-refresh').click();
++    await page.waitForFunction(() => document.getElementById('remote-decision').dataset.state === 'observing');
++    assert.equal(await page.locator('#remote-bot-state').textContent(), 'Papierbot läuft');
++    assert.match(await page.locator('#remote-decision-detail').textContent(), /8 ohne Signal/);
++    assert.match(await page.locator('#remote-decision-detail').textContent(), /Strategie × Markt/);
++    assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /Profilfilter|Risikosperre|Signalkandidat/);
++    assert.ok(await page.locator('#remote-decision-time').isVisible());
++    await page.evaluate(() => {
++      window.remoteTestNow = Date.now;
++      Date.now = () => window.remoteTestNow() + 11000;
++    });
++    await page.waitForFunction(() => document.getElementById('remote-decision-label').textContent === 'Analyse nicht aktuell bestätigt');
++    assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /8 ohne Signal/);
++    assert.equal(await page.locator('#remote-decision-time').isHidden(), true);
++    await page.evaluate(() => {Date.now = window.remoteTestNow; delete window.remoteTestNow;});
++
++    decisionMode = 'mixed';
++    await page.locator('#remote-refresh').click();
++    await page.waitForFunction(() => document.getElementById('remote-decision-detail').textContent.includes('1 Signalkandidat'));
++    assert.match(await page.locator('#remote-decision-detail').textContent(), /2 Profilfilter/);
++    assert.match(await page.locator('#remote-decision-detail').textContent(), /Prüfungen je Strategie × Markt\./);
++    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
++    await page.locator('.status-panel').screenshot({path:'/tmp/aban-unterwegs-einstiegspruefung-320.png'});
++
++    decisionMode = 'provider-wait';
++    await page.locator('#remote-refresh').click();
++    await page.getByRole('heading', {name:'Binance-Wartefrist',exact:true}).waitFor();
++    assert.equal(await page.locator('#remote-decision-label').isHidden(), true, 'Gleiche Überschrift wird nicht doppelt angezeigt.');
++    assert.match(await page.locator('#remote-decision-time').textContent(), /Wartefrist bis.*Zürich/);
++    assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /ohne Signal|Signalkandidat/);
++
++    decisionMode = 'wait-expired';
++    await page.locator('#remote-refresh').click();
++    await page.getByRole('heading', {name:'Neue Analyse ausstehend',exact:true}).waitFor();
++    assert.equal(await page.locator('#remote-decision-time').isHidden(), true);
++
++    for (const [state,heading] of [['stopped','Papierdienst angehalten'],['fault','Dienststörung'],
++      ['closing','Schließungen ausstehend'],['wallet-wait','Papierkonto wartet']]) {
++      decisionMode = state;
++      await page.locator('#remote-refresh').click();
++      await page.getByRole('heading', {name:heading,exact:true}).waitFor();
++      assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /ohne Signal|Signalkandidat/);
++    }
++    decisionMode = 'malformed';
++    await page.locator('#remote-refresh').click();
++    await page.waitForFunction(() => document.getElementById('remote-decision-label').textContent === 'Analyse nicht aktuell bestätigt');
++    decisionMode = 'absent';
++    await page.locator('#remote-refresh').click();
++    await page.locator('#remote-decision').waitFor({state:'hidden'});
++    assert.equal(await page.locator('#remote-bot-state').textContent(), 'Papierbot läuft');
+     const chart = page.locator('#remote-history-content');
+     assert.equal(reads, 0);
+     assert.equal(await chart.isHidden(), true);
+@@ -203,7 +277,7 @@ async function checkHistory() {
+     assert.equal(reads, 2);
+     assert.deepEqual(unexpected, []);
+     assert.deepEqual(errors, []);
+-    console.log('ABAN Unterwegs: echte Hold-Projektion separat bei leerer Strategie, off/waiting/closing, alter Holdkurs, fehlende/ungültige Holddaten; Verlauf auf Abruf, Zeitraumwahl, neuer Abschluss, Ausfall, 320 Pixel.');
++    console.log('ABAN Unterwegs: frische/abgelaufene Einstiegszähler, Anbieterwartefrist und Diagnosestatus; echte separate Hold-Projektion; Verlauf auf Abruf, Zeitraumwahl, neuer Abschluss, Ausfall, 320 Pixel.');
+   } finally {
+     await browser.close();
+   }
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_view.py b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+index 2627903a7567f03312c43d86006fff33bed79d5d..8c4e49e091a63574e0e47b8a75b34c4fc4cc9ef6 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+@@ -10,6 +10,7 @@ from unittest.mock import patch
+ 
+ import daytrading_remote_view as view
+ from daytrading_performance import performance_report
++from test_daytrading_remote_analysis import fixture as analysis_fixture
+ 
+ 
+ NOW = 1800000000000
+@@ -41,6 +42,23 @@ def fixture():
+     return data, page
+ 
+ 
++def decision_fixture():
++    state, _ = fixture()
++    sample = analysis_fixture()
++    for key in ('lastTick', 'profile', 'analysisFresh', 'analysis'):
++        state[key] = sample[key]
++    state['analysis']['paperOnly'] = True
++    for report in state['analysis']['reports'].values():
++        report['candleTime'] = NOW - 1000
++        for candidate in report['candidates']:
++            candidate['candle'] = report['candleTime']
++    gates = {(book['symbol'], book['strategy']): book for book in state['analysis']['books']}
++    for book in state['books']:
++        book.update(seen=NOW - 2000, position=None)
++        gates[(book['symbol'], book['strategy'])].update(trades=book['trades'], seen=book['seen'])
++    return state, gates
++
++
+ def hold_fixture():
+     return {'symbol': 'BTCUSDT', 'state': 'open', 'enabled': True, 'hasPosition': True,
+             'amount': 100, 'entryAt': NOW - 5000, 'entryPrice': 101, 'quoteFresh': True,
+@@ -84,10 +102,60 @@ class ProjectionTests(unittest.TestCase):
+         self.assertEqual((result['closedNet'], result['openNet'], result['closedTrades']), (1.25, 0.45, 1))
+         self.assertIs(result['workerFresh'], True)
+         self.assertIs(result['tradesAvailable'], True)
++        self.assertEqual(result['decision'], {'state': 'unconfirmed', 'scanAt': None, 'counts': None, 'retryUntil': None})
+         self.assertEqual(result['markets'][1], {'symbol': 'ETHUSDT', 'bid': None, 'ask': None, 'time': None})
+         self.assertEqual(result['latestTrades'][0]['closed'], NOW - 60000)
+         self.assertNotRegex(json.dumps(result), 'controlToken|synthetic-sensitive|private|settings|positionKey')
+ 
++    def test_current_entry_reasons_are_aggregated_without_raw_gates_or_filters(self):
++        state, gates = decision_fixture()
++        gates[('BTCUSDT', 'cross')]['gate'] = 'PRIVATE_RISK_DETAIL'
++        rows = state['analysis']['reports']['ETHUSDT']['candidates']
++        rows[0].update(side='long', status='blocked',
++                       checks=[{'id': 'cost-atr', 'passed': False, 'label': 'PRIVATE_COST_DETAIL'}])
++        rows[1].update(side='long', status='research-only')
++        key = ('ETHUSDT', rows[1]['strategy'])
++        consumed = next(book for book in state['books'] if (book['symbol'], book['strategy']) == key)
++        consumed['seen'] = gates[key]['seen'] = rows[1]['candle']
++        rows[2].update(side='short', status='research-only')
++        with patch.object(view.time, 'time', return_value=NOW / 1000), patch.object(view, 'read_paper_json', side_effect=[state, {}]):
++            result = view.read_snapshot()
++        self.assertEqual(result['decision'], {'state': 'observing', 'scanAt': NOW,
++                                             'counts': {'noSignal': 4, 'profileBlocked': 1, 'riskBlocked': 1,
++                                                        'nextCandle': 1, 'candidate': 1}, 'retryUntil': None})
++        self.assertNotRegex(json.dumps(result), 'PRIVATE_RISK|PRIVATE_COST|controlToken|cost-atr')
++
++    def test_entry_diagnosis_does_not_certify_stale_incomplete_or_nonpaper_analysis(self):
++        for reason, now in (('stale', NOW + 10001), ('incomplete', NOW), ('nonpaper', NOW),
++                            ('future', NOW + 1000), ('future candle', NOW), ('wrong candidate', NOW)):
++            with self.subTest(reason=reason):
++                state, _ = decision_fixture()
++                if reason == 'incomplete':
++                    state['analysis']['reports']['BTCUSDT']['status'] = 'unknown'
++                if reason == 'nonpaper':
++                    state['analysis']['paperOnly'] = False
++                if reason == 'future':
++                    state['analysis']['createdAt'] = NOW + 500
++                candidate = state['analysis']['reports']['BTCUSDT']['candidates'][0]
++                if reason == 'future candle':
++                    candidate.update(candle=NOW + 1, side='long', status='research-only')
++                if reason == 'wrong candidate':
++                    candidate.update(candle=NOW - 1001, side='long', status='research-only')
++                self.assertEqual(view.project_decision(state, NOW, now),
++                                 {'state': 'analysis-wait', 'scanAt': None, 'counts': None, 'retryUntil': None})
++
++    def test_entry_service_states_take_priority_over_saved_signals(self):
++        for changes, expected in (({'retryUntil': float(NOW + 45000), 'error': 'PRIVATE'}, 'provider-wait'),
++                                  ({'error': 'PRIVATE'}, 'fault'), ({'pendingClosures': 1}, 'closing'),
++                                  ({'desiredRunning': False}, 'paused'), ({'running': False}, 'starting'),
++                                  ({'wallet': {'state': 'waiting'}}, 'wallet-wait'),
++                                  ({'health': {'state': 'stopped'}}, 'stopped')):
++            with self.subTest(expected=expected):
++                state, _ = decision_fixture()
++                decision = view.project_decision({**state, **changes}, NOW, NOW)
++                self.assertEqual(decision, {'state': expected, 'scanAt': None, 'counts': None,
++                                            'retryUntil': changes.get('retryUntil')})
++
+     def test_hold_is_a_separate_allowlisted_projection(self):
+         state, _ = fixture()
+         state['books'][0].update(position=None, openNet=0)

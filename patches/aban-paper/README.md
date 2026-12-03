@@ -82,3 +82,14 @@ Getestete Basis ist `5817379cfb473a314ac0b32d52b64321f250f610` oder der Stand na
 git apply --check /pfad/zum/btc-dauerposition.patch
 git apply /pfad/zum/btc-dauerposition.patch
 ```
+
+## Letzte Einstiegsprüfung
+
+`einstiegspruefung.patch` zeigt in ABAN Unterwegs, wie viele der Strategie-Markt-Kombinationen beim letzten bestätigten Scan auf ein Signal oder eine neue Kerze warten, einen Kandidaten haben oder gesperrt sind. Die Anzeige folgt dem laufenden Papierdienst und blendet abgelaufene Scans aus. Eine bestätigte Anbieter-Wartefrist oder ein ausstehender Start des gemeinsamen Papierkontos erscheinen direkt am Status.
+
+Getestete Basis ist `ccb2969586080f9b360cefe1d6514ae226d0c836` oder der Stand nach Anwendung der sieben vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/einstiegspruefung.patch
+git apply /pfad/zum/einstiegspruefung.patch
+```
