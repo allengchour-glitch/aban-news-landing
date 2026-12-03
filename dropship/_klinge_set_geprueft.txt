@@ -1,0 +1,3 @@
+# Produkte, die der Set-Scan (automation/klinge_set_scan_0312.py) melden würde, die aber geprüft und für in Ordnung befunden wurden.
+# Eine Zeile je Handle: «handle  # Begründung». Danach schweigt der Wächter für dieses Produkt. Gedraftete Sets stehen NICHT hier (sie sind nicht mehr ACTIVE).
+backformen-set-mit-verstellbarem-boden-100-tei-811328  # 03.12.: «gebogenes Messer mit Holzgriff» = Backzubehör (Streichpalette/Tortenmesser, stumpf); Bilder 1–4 zeigen keine Klinge, Set = Backformen + Spritzbeutel

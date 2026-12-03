@@ -397,5 +397,13 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(line_buffering=True)
     print(f"START {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} klinge_ch_wache FIX={os.environ.get('FIX', '0')}")
     rc = main()
+    # 03.12.2026 (Landeseiten-QA B07): die Hausregel liest nur den TITEL. Sets mit Messer im Karton ohne Klingenwort im Titel
+    # («Picknick-Kochset», «Picknicktasche», «Fahrzeugfolien-Set») meldet der Set-Scan über die BESCHREIBUNG neuer Produkte —
+    # nur melden, nie draften (Beschreibungs-Scan war am 14.10. fehleranfällig); Entscheid + Rückweg: klinge_set_0312.py.
+    try:
+        import klinge_set_scan_0312 as _ks
+        _ks.melden(3)
+    except Exception as e:                       # eine Wache, die ihren Fehler verschweigt, meldet Ruhe
+        print(f"KLINGEN-WACHE: Set-Scan unklar — {type(e).__name__}: {e}")
     print(f"FERTIG rc={rc} {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}")
     sys.exit(rc)
