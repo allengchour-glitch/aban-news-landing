@@ -1,0 +1,1851 @@
+diff --git a/tools/trading/krypto_bot/daytrading_remote_setup.py b/tools/trading/krypto_bot/daytrading_remote_setup.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..10bf65bf03cee5a1fe4a8072189fb8c8ac10d99c
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_setup.py
+@@ -0,0 +1,428 @@
++#!/usr/bin/env python3
++"""Private Papier-Leseansicht einrichten; ohne --apply ausschließlich prüfen."""
++import argparse
++from contextlib import ExitStack
++import copy
++import fcntl
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import shlex
++import socket
++import stat
++import subprocess
++import sys
++import tempfile
++import time
++import urllib.error
++import urllib.request
++
++ROOT = Path('/opt/aban-paper')
++DATA = Path('/var/lib/aban-paper')
++UNITS = Path('/etc/systemd/system')
++BOT = 'aban-paper.service'
++SERVICE = 'aban-paper-view.service'
++MARKER = '# Managed by ABAN private paper view setup'
++RECORD = ROOT / 'remote-view.json'
++PORT = '8443'
++UPSTREAM = 'http://127.0.0.1:8782'
++MAX_BYTES = 1024 * 1024
++SAFE_ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'}
++
++
++class SetupError(RuntimeError):
++    """Nur feste Fehlercodes; keine Identitäten oder Rohantworten ausgeben."""
++
++
++def run(*args, check=True):
++    result = subprocess.run(list(args), capture_output=True, text=True,
++                            timeout=45, env=SAFE_ENV, check=False)
++    if len(result.stdout) + len(result.stderr) > MAX_BYTES:
++        raise SetupError('COMMAND_OUTPUT_TOO_LARGE')
++    if check and result.returncode:
++        raise SetupError('LOCAL_COMMAND_FAILED')
++    return result
++
++
++def json_command(*args):
++    value = json.loads(run(*args).stdout)
++    if not isinstance(value, dict):
++        raise SetupError('LOCAL_JSON_INVALID')
++    return value
++
++
++def properties(name):
++    fields = 'LoadState,ActiveState,FragmentPath,DropInPaths,User,Group,WorkingDirectory,ExecStart,DynamicUser'
++    return dict(line.split('=', 1) for line in run('systemctl', 'show', name, '--property=' + fields).stdout.splitlines() if '=' in line)
++
++
++def enabled():
++    result = run('systemctl', 'is-enabled', SERVICE, check=False)
++    if result.stdout.strip() not in ('enabled', 'disabled', 'static', 'not-found', ''):
++        raise SetupError('VIEW_ENABLE_STATE_UNKNOWN')
++    return result.returncode == 0 and result.stdout.strip() == 'enabled'
++
++
++def regular_bytes(path, limit=MAX_BYTES):
++    path = Path(path)
++    if any(item.is_symlink() for item in (path, *path.parents)):
++        raise SetupError('SYMLINK_REFUSED')
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++    with os.fdopen(fd, 'rb') as source:
++        info = os.fstat(source.fileno())
++        if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
++            raise SetupError('FILE_OWNER_OR_MODE_UNKNOWN')
++        raw = source.read(limit + 1)
++    if len(raw) > limit:
++        raise SetupError('FILE_TOO_LARGE')
++    return raw
++
++
++def command_args(value):
++    match = re.search(r'argv\[\]=(.*?) ;', value)
++    if not match:
++        raise SetupError('SERVICE_COMMAND_UNKNOWN')
++    return shlex.split(match.group(1))
++
++
++def validate_installation():
++    values = properties(BOT)
++    expected = {'LoadState': 'loaded', 'ActiveState': 'active', 'User': 'aban-paper',
++                'Group': 'aban-paper', 'WorkingDirectory': str(DATA), 'FragmentPath': str(UNITS / BOT)}
++    if any(values.get(key) != value for key, value in expected.items()):
++        raise SetupError('ACTIVE_MANAGED_PAPER_SERVICE_REQUIRED')
++    args = command_args(values.get('ExecStart', ''))
++    if not args or not re.fullmatch(r'/(?:usr|opt)/[A-Za-z0-9_./-]+', args[0]):
++        raise SetupError('PYTHON_PATH_UNKNOWN')
++    python = args[0]
++    if args != [python, '-B', str(ROOT / 'current/daytrading_start.py'), '--kein-browser',
++                '--autobot-profil', 'scalping-aggressiv-v1', '--autobot-db',
++                str(DATA / 'scalping-aggressiv-v1.sqlite3'), '--port', '8781']:
++        raise SetupError('PAPER_COMMAND_UNKNOWN')
++    if not regular_bytes(UNITS / BOT, 32768).startswith(b'# Managed by ABAN paper installer\n'):
++        raise SetupError('PAPER_UNIT_NOT_MANAGED')
++    current = ROOT / 'current'
++    release = current.resolve(strict=True)
++    if (not current.is_symlink() or release.parent != ROOT / 'releases'
++            or not re.fullmatch('[0-9a-f]{40}', release.name)):
++        raise SetupError('CURRENT_RELEASE_UNKNOWN')
++    for directory in (ROOT, ROOT / 'releases', release):
++        info = directory.stat()
++        if directory.is_symlink() or not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
++            raise SetupError('RELEASE_DIRECTORY_UNKNOWN')
++    regular_bytes(release / 'daytrading_remote_view.py', 256 * 1024)
++    return python
++
++
++def validate_owner(owner):
++    # Keine %, Leerzeichen oder Steuerzeichen in systemd-Argumenten.
++    if (not isinstance(owner, str) or len(owner) > 254
++            or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+\-]*@[A-Za-z0-9][A-Za-z0-9.\-]*', owner)):
++        raise SetupError('OWNER_LOGIN_INVALID')
++    return owner
++
++
++def identity(status, owner=None):
++    if status.get('BackendState') != 'Running':
++        raise SetupError('TAILSCALE_NOT_RUNNING')
++    own = status.get('Self')
++    if not isinstance(own, dict) or own.get('Online') is not True:
++        raise SetupError('TAILSCALE_NODE_NOT_ONLINE')
++    dns = own.get('DNSName', '').rstrip('.').lower()
++    if not re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.){2,}ts\.net', dns) or len(dns) > 253:
++        raise SetupError('TAILSCALE_DNS_UNKNOWN')
++    if owner is None:
++        if own.get('Tags'):
++            raise SetupError('OWNER_REQUIRED_FOR_TAGGED_NODE')
++        users = status.get('User')
++        user = users.get(str(own.get('UserID'))) if isinstance(users, dict) else None
++        owner = user.get('LoginName') if isinstance(user, dict) else None
++    return 'https://' + dns + ':' + PORT, validate_owner(owner)
++
++
++def serve_config():
++    return json_command('tailscale', 'serve', 'status', '--json')
++
++
++def target_keys(config):
++    if not isinstance(config, dict):
++        raise SetupError('SERVE_CONFIG_UNKNOWN')
++    for field in ('TCP', 'Web', 'AllowFunnel', 'Foreground'):
++        if field in config and not isinstance(config[field], dict):
++            raise SetupError('SERVE_CONFIG_UNKNOWN')
++    return [name for name in config.get('Web', {}) if name.endswith(':' + PORT)]
++
++
++def check_serve(config, origin, owned=False):
++    host = origin.removeprefix('https://')
++    keys = target_keys(config)
++    for key, value in config.get('AllowFunnel', {}).items():
++        if key.endswith(':' + PORT) and value is not False:
++            raise SetupError('TARGET_FUNNEL_REFUSED')
++    for foreground in config.get('Foreground', {}).values():
++        if (target_keys(foreground) or PORT in foreground.get('TCP', {})
++                or any(key.endswith(':' + PORT) for key in foreground.get('AllowFunnel', {}))):
++            raise SetupError('FOREGROUND_TARGET_CONFLICT')
++    present = bool(keys or PORT in config.get('TCP', {}))
++    if not present:
++        return False
++    web = config.get('Web', {}).get(host)
++    expected = ({'Handlers': {'/': {'Proxy': UPSTREAM}}},
++                {'Handlers': {'/': {'Proxy': UPSTREAM + '/'}}})
++    if (not owned or keys != [host] or config.get('TCP', {}).get(PORT) != {'HTTPS': True}
++            or web not in expected):
++        raise SetupError('TARGET_SERVE_PORT_ALREADY_USED')
++    return True
++
++
++def unrelated(config, origin):
++    value = copy.deepcopy(config)
++    host = origin.removeprefix('https://')
++    for field, key in (('TCP', PORT), ('Web', host), ('AllowFunnel', host)):
++        if field in value:
++            value[field].pop(key, None)
++            if not value[field]:
++                value.pop(field)
++    return value
++
++
++def service_unit(python, origin, owner):
++    validate_owner(owner)
++    return f'''{MARKER}
++[Unit]
++Description=ABAN private paper view (read only)
++After=aban-paper.service tailscaled.service
++PartOf=aban-paper.service
++StartLimitIntervalSec=300
++StartLimitBurst=5
++
++[Service]
++Type=simple
++DynamicUser=yes
++User=aban-paper-view
++ExecStart={python} -B /opt/aban-paper/current/daytrading_remote_view.py --origin {origin} --owner {owner}
++Environment=PYTHONDONTWRITEBYTECODE=1
++Environment=PYTHONUNBUFFERED=1
++Restart=on-failure
++RestartSec=15
++TimeoutStopSec=15
++UMask=0077
++NoNewPrivileges=yes
++ProtectSystem=strict
++ProtectHome=yes
++PrivateTmp=yes
++PrivateDevices=yes
++ProtectKernelTunables=yes
++ProtectKernelModules=yes
++ProtectControlGroups=yes
++RestrictSUIDSGID=yes
++RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
++IPAddressDeny=any
++IPAddressAllow=localhost
++InaccessiblePaths=/var/lib/aban-paper
++CapabilityBoundingSet=
++
++[Install]
++WantedBy=aban-paper.service
++'''.encode()
++
++
++class NoRedirect(urllib.request.HTTPRedirectHandler):
++    def redirect_request(self, *args, **kwargs):
++        return None
++
++
++def probe(origin, owner, authenticated=True):
++    host = origin.removeprefix('https://')
++    headers = {'Host': host, 'X-Forwarded-Host': host, 'X-Forwarded-Proto': 'https'}
++    if authenticated:
++        headers['Tailscale-User-Login'] = owner
++    request = urllib.request.Request(UPSTREAM + '/api/remote-paper', headers=headers)
++    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
++    try:
++        with opener.open(request, timeout=3) as response:
++            raw = response.read(MAX_BYTES + 1)
++            if len(raw) > MAX_BYTES:
++                raise SetupError('VIEW_RESPONSE_TOO_LARGE')
++            if not authenticated or response.status != 200:
++                raise SetupError('VIEW_AUTH_NOT_CONFIRMED')
++            value = json.loads(raw)
++            if (not isinstance(value, dict) or value.get('available') is not True
++                    or value.get('paperOnly') is not True or 'controlToken' in value
++                    or type(value.get('asOf')) is not int
++                    or not 0 <= time.time() * 1000 - value['asOf'] <= 30000):
++                raise SetupError('VIEW_RESPONSE_UNKNOWN')
++            return value
++    except urllib.error.HTTPError as error:
++        if not authenticated and error.code in (401, 403):
++            return None
++        raise SetupError('VIEW_HTTP_NOT_READY') from None
++
++
++def wait_ready(origin, owner):
++    deadline = time.monotonic() + 25
++    while True:
++        try:
++            probe(origin, owner)
++            probe(origin, owner, False)
++            return
++        except (OSError, ValueError, SetupError):
++            if time.monotonic() >= deadline:
++                raise SetupError('VIEW_OR_OWNER_AUTH_NOT_CONFIRMED') from None
++            time.sleep(0.5)
++
++
++def atomic_write(path, raw, mode=0o644):
++    fd, name = tempfile.mkstemp(prefix='.' + path.name + '-', dir=path.parent)
++    staged = Path(name)
++    try:
++        with os.fdopen(fd, 'wb') as stream:
++            stream.write(raw)
++            stream.flush()
++            os.fchmod(stream.fileno(), mode)
++            os.fsync(stream.fileno())
++        os.replace(staged, path)
++    finally:
++        staged.unlink(missing_ok=True)
++
++
++def previous_setup(origin, owner):
++    path = UNITS / SERVICE
++    old = regular_bytes(path, 32768) if path.exists() or path.is_symlink() else None
++    if old is not None and not old.startswith((MARKER + '\n').encode()):
++        raise SetupError('FOREIGN_VIEW_UNIT_REFUSED')
++    if (UNITS / (SERVICE + '.d')).exists() or (UNITS / (SERVICE + '.d')).is_symlink():
++        raise SetupError('VIEW_DROPINS_REQUIRE_REVIEW')
++    record = None
++    if RECORD.exists() or RECORD.is_symlink():
++        record = json.loads(regular_bytes(RECORD, 4096))
++        if (not isinstance(record, dict) or record.get('format') != 'aban-private-paper-view'
++                or record.get('version') != 1 or record.get('origin') != origin or record.get('owner') != owner
++                or old is None or record.get('unitSha256') != hashlib.sha256(old).hexdigest()):
++            raise SetupError('EXISTING_VIEW_SETUP_CHANGED')
++    state = properties(SERVICE)
++    if state.get('LoadState') not in ('loaded', 'not-found'):
++        raise SetupError('VIEW_UNIT_STATE_UNKNOWN')
++    if state.get('LoadState') == 'loaded' and (old is None or state.get('FragmentPath') != str(path) or state.get('DropInPaths')):
++        raise SetupError('FOREIGN_VIEW_UNIT_REFUSED')
++    if state.get('ActiveState') not in ('active', 'inactive', 'failed'):
++        raise SetupError('VIEW_UNIT_TRANSITION_IN_PROGRESS')
++    return old, record, state.get('ActiveState') == 'active', enabled()
++
++
++def confirm_unit(python, origin, owner):
++    state = properties(SERVICE)
++    expected = [python, '-B', str(ROOT / 'current/daytrading_remote_view.py'), '--origin', origin, '--owner', owner]
++    if (state.get('LoadState') != 'loaded' or state.get('ActiveState') != 'active'
++            or state.get('FragmentPath') != str(UNITS / SERVICE) or state.get('DropInPaths')
++            or state.get('DynamicUser') != 'yes' or state.get('User') != 'aban-paper-view'
++            or command_args(state.get('ExecStart', '')) != expected or not enabled()):
++        raise SetupError('VIEW_UNIT_NOT_CONFIRMED')
++
++
++def configure(apply=False, owner=None):
++    python = validate_installation()
++    origin, owner = identity(json_command('tailscale', 'status', '--json'), owner)
++    raw = service_unit(python, origin, owner)
++    old, record, was_active, was_enabled = previous_setup(origin, owner)
++    before = serve_config()
++    present = check_serve(before, origin, owned=record is not None)
++    if record is not None and not present:
++        raise SetupError('EXISTING_SERVE_ROUTE_CHANGED')
++    if old is None:
++        with socket.socket() as listener:
++            try:
++                listener.bind(('127.0.0.1', 8782))
++            except OSError:
++                raise SetupError('LOCAL_VIEW_PORT_ALREADY_USED') from None
++    result = {'origin': origin, 'readOnly': True, 'paperOnly': True, 'ownerRestricted': True}
++    if not apply:
++        return {**result, 'result': 'CHECKED', 'configured': record is not None, 'viewActive': was_active}
++    if record is not None and old == raw:
++        # Eine später bewusst gestoppte/deaktivierte Ansicht nicht reaktivieren.
++        if was_active:
++            wait_ready(origin, owner)
++        return {**result, 'result': 'ALREADY_CONFIGURED', 'viewActive': was_active, 'enabled': was_enabled}
++    route_attempted = False
++    try:
++        atomic_write(UNITS / SERVICE, raw)
++        run('systemctl', 'daemon-reload')
++        run('systemctl', 'enable', SERVICE)
++        run('systemctl', 'restart' if was_active else 'start', SERVICE)
++        wait_ready(origin, owner)
++        confirm_unit(python, origin, owner)
++        # Vor dem einzigen Serve-Schreibaufruf Konkurrenz erneut ausschließen.
++        fresh = serve_config()
++        if fresh != before:
++            raise SetupError('SERVE_CHANGED_DURING_SETUP')
++        if not present:
++            route_attempted = True
++            try:
++                run('tailscale', 'serve', '--bg', '--https=' + PORT, UPSTREAM)
++            except Exception:
++                raise SetupError('TAILSCALE_HTTPS_SERVE_ENABLE_NOT_CONFIRMED') from None
++        after = serve_config()
++        if not check_serve(after, origin, owned=True) or unrelated(after, origin) != unrelated(before, origin):
++            raise SetupError('SERVE_OR_UNRELATED_ROUTES_NOT_CONFIRMED')
++        payload = {'format': 'aban-private-paper-view', 'version': 1, 'origin': origin, 'owner': owner,
++                   'unitSha256': hashlib.sha256(raw).hexdigest()}
++        atomic_write(RECORD, json.dumps(payload, sort_keys=True).encode(), 0o600)
++        return {**result, 'result': 'CONFIGURED', 'viewActive': True, 'httpsClientCheckPending': True}
++    except Exception as error:
++        try:
++            if route_attempted:
++                latest = serve_config()
++                if check_serve(latest, origin, owned=True):
++                    run('tailscale', 'serve', '--https=' + PORT, 'off')
++                if unrelated(serve_config(), origin) != unrelated(before, origin):
++                    raise SetupError('ROLLBACK_UNRELATED_ROUTES_CHANGED')
++            run('systemctl', 'stop', SERVICE)
++            if not was_enabled:
++                run('systemctl', 'disable', SERVICE)
++            if old is None:
++                (UNITS / SERVICE).unlink(missing_ok=True)
++            else:
++                atomic_write(UNITS / SERVICE, old)
++            run('systemctl', 'daemon-reload')
++            if was_active:
++                run('systemctl', 'start', SERVICE)
++        except Exception:
++            raise SetupError('VIEW_SETUP_FAILED_ROLLBACK_NOT_CONFIRMED') from None
++        if isinstance(error, SetupError):
++            raise error
++        raise SetupError('VIEW_SETUP_FAILED_OWN_UNIT_RESTORED') from None
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    mode = parser.add_mutually_exclusive_group()
++    mode.add_argument('--check', action='store_true')
++    mode.add_argument('--apply', action='store_true')
++    parser.add_argument('--owner', help='Nur bei abweichendem Besitzer oder getaggtem Server: Tailscale-Login.')
++    args = parser.parse_args()
++    if sys.platform != 'linux' or os.geteuid() != 0:
++        raise SetupError('ROOT_ON_UBUNTU_REQUIRED')
++    if not args.apply:
++        return configure(False, args.owner)
++    os.umask(0o077)
++    with ExitStack() as stack:
++        # Dieselbe Sperre wie Paketinstaller: current darf während Einrichtung nicht wechseln.
++        for name in ('/run/aban-paper-install.lock', '/run/aban-paper-view-install.lock'):
++            fd = os.open(name, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
++            lock = stack.enter_context(os.fdopen(fd, 'w'))
++            try:
++                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            except BlockingIOError:
++                raise SetupError('INSTALL_OR_VIEW_SETUP_ALREADY_RUNNING') from None
++        return configure(True, args.owner)
++
++
++if __name__ == '__main__':
++    try:
++        print(json.dumps(main(), ensure_ascii=False), flush=True)
++    except Exception as error:
++        code = str(error) if isinstance(error, SetupError) else 'PRIVATE_VIEW_SETUP_NOT_CONFIRMED'
++        print(json.dumps({'result': 'FAILED', 'code': code}), flush=True)
++        sys.exit(1)
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.css b/tools/trading/krypto_bot/daytrading_remote_view.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..03c0488331731ae69585650b663f87732e4d49aa
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_view.css
+@@ -0,0 +1,490 @@
++:root {
++  color-scheme: dark;
++  font-family: Inter,system-ui,sans-serif;
++  background: #0b1420;
++  color: #edf5fc;
++  --muted: #adbdce;
++  --line: #304459;
++  --green: #8ce7bb;
++  --red: #ffadba;
++  --amber: #ffda96;
++}
++
++* {
++  box-sizing: border-box;
++}
++
++[hidden] {
++  display: none!important;
++}
++
++body {
++  margin: 0;
++  background: radial-gradient(ellipse at 100% 0,#173143,transparent 55%),#0b1420;
++}
++
++main {
++  width: min(100%,850px);
++  margin: auto;
++  padding: 24px max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
++}
++
++a, button, summary {
++  -webkit-tap-highlight-color: transparent;
++}
++
++a {
++  color: #b6f0d3;
++}
++
++button {
++  font: inherit;
++  color: inherit;
++  cursor: pointer;
++}
++
++a:focus-visible, button:focus-visible, summary:focus-visible {
++  outline: 2px solid var(--green);
++  outline-offset: 4px;
++}
++
++.skip {
++  position: absolute;
++  top: -100px;
++  padding: 12px;
++  background: #142637;
++  z-index: 5;
++}
++
++.skip:focus {
++  top: 8px;
++}
++
++.app-header {
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++  gap: 10px;
++  margin-bottom: 18px;
++}
++
++.brand {
++  margin: 0 0 7px;
++  font-size: 13px;
++  font-weight: 800;
++  letter-spacing: .1em;
++}
++
++.brand span {
++  font-size: 10px;
++  color: var(--green);
++  margin-left: 5px;
++}
++
++h1 {
++  margin: 0;
++  font-size: clamp(26px,6vw,35px);
++  letter-spacing: -.04em;
++}
++
++.read-only {
++  padding: 7px 9px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  font-size: 11px;
++  color: var(--muted);
++  white-space: nowrap;
++}
++
++nav {
++  display: grid;
++  grid-template-columns: repeat(3,minmax(0,1fr));
++  gap: 6px;
++  position: sticky;
++  top: 0;
++  padding: 8px 0;
++  background: #0b1420f5;
++  z-index: 2;
++}
++
++nav a {
++  min-height: 44px;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  padding: 8px 4px;
++  text-decoration: none;
++  font-size: 12px;
++  border: 1px solid var(--line);
++  border-radius: 7px;
++  background: #132333;
++}
++
++section {
++  scroll-margin-top: 72px;
++  margin-top: 24px;
++  min-width: 0;
++}
++
++h2 {
++  font-size: 17px;
++  line-height: 1.4;
++  margin: 0;
++  letter-spacing: -.02em;
++}
++
++.section-heading, .status-heading {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: baseline;
++  justify-content: space-between;
++  gap: 5px 10px;
++  margin-bottom: 10px;
++}
++
++.section-heading>span {
++  color: var(--muted);
++  font-size: 11px;
++}
++
++.status-panel {
++  margin-top: 14px;
++  padding: 15px;
++  border: 1px solid var(--line);
++  border-radius: 11px;
++  background: #132333;
++}
++
++.status-panel>p {
++  font-size: 13px;
++  line-height: 1.5;
++  color: var(--muted);
++  margin: 8px 0 10px;
++}
++
++.connection {
++  display: inline-flex;
++  align-items: center;
++  gap: 6px;
++  color: var(--amber);
++  font-size: 11px;
++}
++
++.connection::before {
++  content: "";
++  height: 6px;
++  width: 6px;
++  flex: 0 0 6px;
++  border-radius: 50%;
++  background: currentColor;
++}
++
++.connection[data-state=live] {
++  color: var(--green);
++}
++
++.refresh-row {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 5px 10px;
++}
++
++.refresh-row time {
++  color: var(--muted);
++  font-size: 11px;
++  font-variant-numeric: tabular-nums;
++  line-height: 1.5;
++}
++
++button {
++  min-height: 44px;
++  padding: 8px 12px;
++  border: 1px solid #54718a;
++  border-radius: 7px;
++  background: #1b3043;
++  font-size: 12px;
++}
++
++button:disabled {
++  opacity: .6;
++  cursor: wait;
++}
++
++dl {
++  margin: 0;
++}
++
++dt {
++  color: var(--muted);
++  font-size: 11px;
++  line-height: 1.5;
++}
++
++dd {
++  margin: 5px 0 0;
++  font-variant-numeric: tabular-nums;
++  overflow-wrap: anywhere;
++}
++
++.metrics {
++  display: grid;
++  grid-template-columns: repeat(4,minmax(0,1fr));
++  gap: 8px;
++}
++
++.metric {
++  min-width: 0;
++  padding: 14px 12px;
++  background: #132333;
++  border: 1px solid var(--line);
++  border-radius: 9px;
++}
++
++.metric dt {
++  min-height: 33px;
++}
++
++.metric dd {
++  font-size: clamp(22px,5.7vw,29px);
++  font-weight: 750;
++  letter-spacing: -.04em;
++}
++
++.gain {
++  color: var(--green);
++}
++
++.loss {
++  color: var(--red);
++}
++
++.note {
++  margin: 9px 0;
++  color: var(--muted);
++  font-size: 11px;
++  line-height: 1.6;
++  overflow-wrap: anywhere;
++}
++
++.wallet-panel {
++  padding: 14px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: #101f2e;
++}
++
++.wallet-values {
++  display: grid;
++  grid-template-columns: repeat(4,minmax(0,1fr));
++  gap: 12px;
++}
++
++.wallet-values>div {
++  min-width: 0;
++}
++
++.wallet-values dd {
++  font-size: 17px;
++  font-weight: 650;
++}
++
++.position-list {
++  display: grid;
++  grid-template-columns: repeat(2,minmax(0,1fr));
++  gap: 10px;
++}
++
++.position {
++  min-width: 0;
++  padding: 14px;
++  background: #132333;
++  border: 1px solid var(--line);
++  border-radius: 9px;
++}
++
++.position-heading {
++  display: flex;
++  justify-content: space-between;
++  align-items: baseline;
++  gap: 8px;
++}
++
++.position h3 {
++  margin: 0;
++  font-size: 15px;
++}
++
++.position-side {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.position-rule {
++  margin: 5px 0 10px;
++  color: var(--muted);
++  font-size: 11px;
++}
++
++.position-net {
++  display: flex;
++  align-items: baseline;
++  justify-content: space-between;
++  flex-wrap: wrap;
++  gap: 4px 8px;
++  margin: 0 0 12px;
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.position-net strong {
++  font-size: 22px;
++  font-variant-numeric: tabular-nums;
++  overflow-wrap: anywhere;
++}
++
++.position-values {
++  display: grid;
++  grid-template-columns: repeat(3,minmax(0,1fr));
++  gap: 9px;
++}
++
++.position-values>div {
++  min-width: 0;
++}
++
++.position-values dd {
++  font-size: 12px;
++}
++
++.trade-list, .market-list {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.trade {
++  padding: 12px 0;
++  border-top: 1px solid var(--line);
++}
++
++.trade-head {
++  display: flex;
++  justify-content: space-between;
++  align-items: baseline;
++  gap: 10px;
++}
++
++.trade-head strong {
++  font-size: 13px;
++  overflow-wrap: anywhere;
++}
++
++.trade-net {
++  font-size: 17px!important;
++  font-variant-numeric: tabular-nums;
++  text-align: right;
++}
++
++.trade p {
++  margin: 5px 0 0;
++  font-size: 11px;
++  color: var(--muted);
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++}
++
++.market-list {
++  display: grid;
++  grid-template-columns: repeat(2,minmax(0,1fr));
++  gap: 6px;
++}
++
++.market {
++  display: grid;
++  grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr);
++  gap: 6px;
++  align-items: baseline;
++  padding: 11px 10px;
++  background: #101f2e;
++  border-radius: 7px;
++  min-width: 0;
++}
++
++.market strong {
++  font-size: 12px;
++  overflow-wrap: anywhere;
++}
++
++.market-data {
++  text-align: right;
++  min-width: 0;
++  font-size: 12px;
++  font-variant-numeric: tabular-nums;
++  overflow-wrap: anywhere;
++}
++
++.market-data small {
++  display: block;
++  color: var(--muted);
++  font-size: 10px;
++  margin-top: 4px;
++}
++
++footer {
++  margin-top: 24px;
++  border-top: 1px solid var(--line);
++  padding-top: 12px;
++  color: var(--muted);
++  font-size: 11px;
++  line-height: 1.6;
++}
++
++footer p {
++  margin: 8px 0;
++}
++
++summary {
++  min-height: 44px;
++  padding: 12px 0;
++  cursor: pointer;
++}
++
++html {
++  scroll-padding-top: 72px;
++}
++
++h1, h2, p {
++  overflow-wrap: anywhere;
++}
++
++@media (max-width:620px) {
++  .metrics, .wallet-values {
++    grid-template-columns: repeat(2,minmax(0,1fr));
++  }
++  .position-list, .market-list {
++    grid-template-columns: minmax(0,1fr);
++  }
++}
++
++@media (max-width:360px) {
++  main {
++    padding-inline: 12px;
++  }
++  .status-panel {
++    padding: 12px;
++  }
++  .metric {
++    padding: 12px 10px;
++  }
++  .read-only {
++    font-size: 10px;
++  }
++  .position {
++    padding: 12px;
++  }
++  .position-values {
++    gap: 6px;
++  }
++}
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.html b/tools/trading/krypto_bot/daytrading_remote_view.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..999b7021d5a3f3ef8f4a173b40e77eac330c2f66
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_view.html
+@@ -0,0 +1,62 @@
++<!doctype html>
++<html lang="de">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++  <meta name="theme-color" content="#0b1420">
++  <meta name="apple-mobile-web-app-capable" content="yes">
++  <title>ABAN Papierbot · Übersicht</title>
++  <link rel="manifest" href="/daytrading.webmanifest">
++  <link rel="apple-touch-icon" href="/daytrading_app_192.png">
++  <link rel="icon" type="image/png" href="/daytrading_app_192.png">
++  <link rel="stylesheet" href="/daytrading_remote_view.css">
++  <script type="module" src="/daytrading_remote_view.js"></script>
++</head>
++<body>
++<a class="skip" href="#trade-overview">Zum Ergebnis</a>
++<main id="trade-desk">
++  <header class="app-header">
++    <div><p class="brand">ABAN <span>PAPIERBOT</span></p><h1>Dein Überblick</h1></div>
++    <span class="read-only">Nur Anzeige</span>
++  </header>
++  <nav aria-label="Bereiche"><a href="#trade-overview">Ergebnis</a><a href="#remote-positions">Positionen</a><a href="#money-history">Abschlüsse</a></nav>
++  <section class="status-panel" aria-labelledby="remote-bot-state">
++    <div class="status-heading"><h2 id="remote-bot-state">Verbindung wird geprüft</h2><span id="remote-connection" class="connection" data-state="unknown" role="status">Warte auf Daten</span></div>
++    <p id="remote-detail">Der aktuelle Papierbot-Stand wird geladen.</p>
++    <div class="refresh-row"><time id="remote-asof">Noch kein bestätigter Stand</time><button id="remote-refresh" type="button">Aktualisieren</button></div>
++  </section>
++  <section id="trade-overview" aria-labelledby="remote-result-title">
++    <div class="section-heading"><h2 id="remote-result-title">Ergebnis der Papierstrategien</h2><span>Papier-USDT</span></div>
++    <dl class="metrics">
++      <div class="metric"><dt>Abgeschlossen netto</dt><dd id="remote-closed-net">—</dd></div>
++      <div class="metric"><dt>Offen netto</dt><dd id="remote-open-net">—</dd></div>
++      <div class="metric"><dt>Abgeschlossene Trades</dt><dd id="remote-closed-count">—</dd></div>
++      <div class="metric"><dt>Gebuchte Gebühren</dt><dd id="remote-fees">—</dd></div>
++    </dl>
++    <p class="note">Netto enthält die modellierten Gebühren bereits. Offenes Netto ist eine laufende Papierbewertung. „—“ bedeutet nicht bestätigt.</p>
++  </section>
++  <section id="remote-wallet" class="wallet-panel" aria-labelledby="remote-wallet-title" hidden>
++    <div class="section-heading"><h2 id="remote-wallet-title">Gemeinsames Papierkonto</h2><span>Papier-USDT</span></div>
++    <dl class="wallet-values"><div><dt>Kontostand</dt><dd id="remote-wallet-balance">—</dd></div><div><dt>Verfügbar</dt><dd id="remote-wallet-available">—</dd></div><div><dt>Im Einsatz</dt><dd id="remote-wallet-committed">—</dd></div><div><dt>Netto seit Kontostart</dt><dd id="remote-wallet-net">—</dd></div></dl>
++    <p class="note">Das gemeinsame Konto hat einen eigenen Startzeitpunkt. Sein Ergebnis ist getrennt von der gesamten Strategiehistorie.</p>
++  </section>
++  <section id="remote-positions" aria-labelledby="remote-position-title">
++    <div class="section-heading"><h2 id="remote-position-title">Offene Positionen</h2><span id="remote-position-count">—</span></div>
++    <p id="remote-position-status" class="note">Positionen noch nicht bestätigt.</p>
++    <div id="remote-position-list" class="position-list"></div>
++  </section>
++  <section id="money-history" aria-labelledby="remote-trades-title">
++    <div class="section-heading"><h2 id="remote-trades-title">Letzte Abschlüsse</h2><span>Netto · Papier-USDT</span></div>
++    <p id="remote-trade-status" class="note">Abschlüsse noch nicht bestätigt.</p>
++    <ol id="remote-trade-list" class="trade-list"></ol>
++  </section>
++  <section aria-labelledby="remote-market-title">
++    <div class="section-heading"><h2 id="remote-market-title">Beobachtete Märkte</h2><span id="remote-market-count">—</span></div>
++    <p class="note">Geld / Brief in USDT · Zürcher Zeit</p>
++    <ul id="remote-market-list" class="market-list"></ul>
++    <p id="remote-market-status" class="note">Kurse noch nicht bestätigt.</p>
++  </section>
++  <footer><p>Automatische Prüfung alle 5 Sekunden, solange die App sichtbar ist. Diese Ansicht sendet keine Handelsaufträge.</p><details><summary>Als App öffnen</summary><p>Android: im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“. iPhone: in Safari „Teilen“ → „Zum Home-Bildschirm“.</p></details></footer>
++</main>
++</body>
++</html>
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.js b/tools/trading/krypto_bot/daytrading_remote_view.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..6268443d10691595264c93e6ceed822143f12e05
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_view.js
+@@ -0,0 +1,134 @@
++// Nur den vorhandenen Lesestatus abrufen; keine Handelsaktionen.
++const $ = id => document.getElementById(id);
++const money = new Intl.NumberFormat('de-CH', {minimumFractionDigits:2, maximumFractionDigits:2});
++const prices = new Intl.NumberFormat('de-CH', {maximumFractionDigits:8});
++const clock = new Intl.DateTimeFormat('de-CH', {timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit',second:'2-digit'});
++const stamp = new Intl.DateTimeFormat('de-CH', {timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
++const names = {cross:'Kreuzung 9/21',breakout:'Ausbruch',pullback:'Trend-Rücksetzer',reversion:'Bollinger-Rückkehr'};
++const keys = new Map();
++let data = null, busy = false, failed = false, walletSeen = false;
++const record = value => !!value && typeof value === 'object' && !Array.isArray(value);
++const finite = value => typeof value === 'number' && Number.isFinite(value);
++const count = value => Number.isSafeInteger(value) && value >= 0;
++const fresh = (time, now, age) => Number.isSafeInteger(time) && time > 0 && time <= now && now-time <= age;
++const symbol = value => typeof value === 'string' && /^[A-Z0-9]{2,20}USDT$/.test(value);
++const side = value => value === 'long' || value === 'short';
++const strategy = value => typeof value === 'string' && Object.hasOwn(names,value);
++const text = (id, value) => {const node=$(id);if(node.textContent!==value)node.textContent=value;};
++function amount(id,value,signed=false){
++  const node=$(id),valid=finite(value);
++  text(id,valid?(signed&&value>0?'+':'')+money.format(value):'—');
++  node.classList.toggle('gain',valid&&signed&&value>0);node.classList.toggle('loss',valid&&signed&&value<0);
++}
++function node(tag,value,className){
++  const element=document.createElement(tag);
++  if(value!==undefined) element.textContent=value;
++  if(className) element.className=className;
++  return element;
++}
++function signed(value){return finite(value)?(value>0?'+':'')+money.format(value):'—';}
++function signClass(value){return finite(value)&&value>0?'gain':finite(value)&&value<0?'loss':'';}
++function replace(id,items,create){
++  const key=JSON.stringify(items);
++  if(keys.get(id)===key)return;
++  keys.set(id,key);
++  $(id).replaceChildren(...items.map(create));
++}
++function positionCard(position){
++  const article=node('article',undefined,'position'),head=node('div',undefined,'position-heading');
++  head.append(node('h3',position.symbol),node('span',position.side.toUpperCase(),'position-side'));
++  const result=node('p',undefined,'position-net');
++  result.append(node('span','Offen netto · Papier-USDT'),node('strong',signed(position.openNet),signClass(position.openNet)));
++  const values=node('dl',undefined,'position-values');
++  for(const [label,value] of [['Einstieg',position.entry],['Stop',position.stop],['Ziel',position.target]]){
++    const group=node('div');
++    group.append(node('dt',label),node('dd',finite(value)&&value>0?prices.format(value):'—'));
++    values.append(group);
++  }
++  article.append(head,node('p',names[position.strategy],'position-rule'),result,values);
++  return article;
++}
++function tradeCard(trade){
++  const item=node('li',undefined,'trade'),head=node('div',undefined,'trade-head');
++  head.append(node('strong',trade.symbol+' · '+trade.side.toUpperCase()),node('strong',signed(trade.net),'trade-net '+signClass(trade.net)));
++  const detail=node('p'),time=node('time',stamp.format(trade.closed));
++  time.dateTime=new Date(trade.closed).toISOString();
++  detail.append(time,document.createTextNode(' · '+names[trade.strategy]));
++  const fees=finite(trade.fees)?money.format(trade.fees):'—';
++  item.append(head,detail,node('p','Gebühren '+fees+' Papier-USDT · im Netto enthalten'));
++  return item;
++}
++function marketCard(market){
++  const item=node('li',undefined,'market'),value=node('div',undefined,'market-data');
++  value.append(node('span',market.fresh?prices.format(market.bid)+' / '+prices.format(market.ask):'—'),node('small',market.fresh?clock.format(market.time)+' Uhr':'Kein frischer Kurs'));
++  item.append(node('strong',market.symbol),value);
++  return item;
++}
++function render(now=Date.now()){
++  const current=navigator.onLine!==false&&record(data)&&data.available===true&&data.paperOnly===true&&fresh(data.asOf,now,20000);
++  const worker=current&&data.workerFresh===true;
++  const confirmedRunning=current&&typeof data.running==='boolean'&&typeof data.desiredRunning==='boolean';
++  const marketCount=current&&count(data.marketCount)&&data.marketCount<=20?data.marketCount:null;
++  text('remote-connection',current?'Stand empfangen':failed?'Nicht verbunden':data?'Stand veraltet':'Warte auf Daten');
++  $('remote-connection').dataset.state=current&&worker?'live':'unknown';
++  const botLabel=!current?'Botstatus nicht bestätigt':
++    !worker?'Analyse nicht frisch bestätigt':
++    !confirmedRunning?'Betriebszustand unbestätigt':
++    !data.desiredRunning?'Einstiege pausiert':data.running?'Papierbot läuft':'Start angefordert';
++  text('remote-bot-state',botLabel);
++  const marketLabel=marketCount===null?'Marktauswahl nicht bestätigt':marketCount+' Märkte';
++  const detail=!current?'Die Verbindung ist nicht aktuell bestätigt. Handelsaktivität und Ergebnisse sind unbekannt.':
++    !worker?'Gespeicherte Abschlüsse bleiben sichtbar. Offene Ergebnisse warten auf eine frische Dienstprüfung.':
++    marketLabel+' · '+(!confirmedRunning?'Status noch prüfen.':!data.desiredRunning?'Keine neuen Einstiege angefordert.':
++      data.running?'Einstiege benötigen passende Signale und freie Risikolimits.':'Warte auf bestätigten Dienststart.');
++  text('remote-detail',detail);
++  text('remote-asof',current?'Stand '+stamp.format(data.asOf)+' · Zürich':'Noch kein aktueller Stand');
++  if(current)$('remote-asof').dateTime=new Date(data.asOf).toISOString();else $('remote-asof').removeAttribute('datetime');
++  amount('remote-closed-net',current?data.closedNet:null,true);amount('remote-open-net',worker?data.openNet:null,true);
++  text('remote-closed-count',current&&count(data.closedTrades)?String(data.closedTrades):'—');amount('remote-fees',current&&finite(data.fees)&&data.fees>=0?data.fees:null);
++  const wallet=current&&record(data.wallet)?data.wallet:null;if(wallet)walletSeen=true;
++  $('remote-wallet').hidden=!walletSeen;
++  for(const [id,key,signed] of [['balance','balance',false],['available','available',false],['committed','committed',false],['net','realizedNet',true]])amount('remote-wallet-'+id,wallet?.[key],signed);
++  const positions=current&&Array.isArray(data.positions)&&data.positions.length<=80&&data.positions.every(p=>record(p)&&symbol(p.symbol)&&strategy(p.strategy)&&side(p.side))?data.positions:null;
++  text('remote-position-count',positions?String(positions.length):'—');
++  text('remote-position-status',!positions?'Positionen nicht aktuell bestätigt.':!positions.length?'Keine offenen Papierpositionen.':worker?'Papierbewertungen nach modellierten Kosten.':'Positionsstand gespeichert · aktuelle Bewertung unbestätigt.');
++  replace('remote-position-list',(positions||[]).map(p=>({...p,openNet:worker&&finite(p.openNet)?p.openNet:null})),positionCard);
++  const validTrades=current&&data.tradesAvailable===true&&Array.isArray(data.latestTrades)&&data.latestTrades.length<=50&&
++    data.latestTrades.every(trade=>record(trade)&&symbol(trade.symbol)&&strategy(trade.strategy)&&side(trade.side)&&
++      count(trade.closed)&&trade.closed>0&&trade.closed<=data.asOf&&(trade.net===null||finite(trade.net))&&
++      (trade.fees===null||finite(trade.fees)&&trade.fees>=0));
++  const trades=validTrades?[...data.latestTrades].sort((a,b)=>b.closed-a.closed).slice(0,10):null;
++  text('remote-trade-status',!trades?'Abschlüsse nicht bestätigt.':!trades.length?'Keine Abschlüsse im bestätigten Ausschnitt.':trades.length===1?'Letzter bestätigter Abschluss.':trades.length+' letzte bestätigte Abschlüsse.');
++  replace('remote-trade-list',trades||[],tradeCard);
++  const validMarkets=current&&Array.isArray(data.markets)&&data.markets.length<=20&&
++    data.markets.every(market=>record(market)&&symbol(market.symbol))&&
++    new Set(data.markets.map(market=>market.symbol)).size===data.markets.length;
++  const markets=validMarkets?data.markets:null;
++  const quotes=(markets||[]).map(market=>({...market,
++    fresh:fresh(market.time,now,10000)&&market.time<=data.asOf&&finite(market.bid)&&finite(market.ask)&&
++      market.bid>0&&market.ask>=market.bid
++  }));
++  text('remote-market-count',marketCount===null?'—':String(marketCount));
++  text('remote-market-status',!markets?'Marktstand nicht bestätigt.':quotes.filter(m=>m.fresh).length+' von '+markets.length+' Kursen frisch bestätigt.');
++  replace('remote-market-list',quotes,marketCard);
++}
++async function refresh(){
++  if(busy||document.hidden)return;
++  busy=true;$('remote-refresh').disabled=true;
++  try{
++    const response=await fetch('/api/remote-paper',{cache:'no-store',signal:AbortSignal.timeout(8000)});
++    if(!response.ok)throw Error('unavailable');
++    const next=await response.json();
++    if(!record(next)||next.available!==true||next.paperOnly!==true)throw Error('unavailable');
++    data=next;failed=false;
++  }catch{data=null;failed=true;}
++  finally{busy=false;$('remote-refresh').disabled=false;render();}
++}
++$('remote-refresh').addEventListener('click',refresh);
++document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();void refresh();}});
++window.addEventListener('pageshow',event=>{if(event.persisted){render();void refresh();}});
++window.addEventListener('online',()=>{void refresh();});
++window.addEventListener('offline',()=>{data=null;failed=true;render();});
++setInterval(()=>{if(!document.hidden)render();},1000);
++setInterval(()=>{void refresh();},5000);
++void refresh();
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.py b/tools/trading/krypto_bot/daytrading_remote_view.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7a32960449023a1f501d991dc4d2df4e0b4a6ac9
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_view.py
+@@ -0,0 +1,256 @@
++"""Private Papierübersicht für Tailscale Serve. Eigenes Loopback-HTTP, nur lesend."""
++from argparse import ArgumentParser
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++import json
++import math
++from pathlib import Path
++import re
++import time
++from urllib.parse import urlsplit
++from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
++
++
++DASHBOARD = 'http://127.0.0.1:8781'
++ROOT = Path(__file__).resolve().parent
++MAX_RESPONSE = 2 * 1024 * 1024
++STRATEGIES = {'cross', 'breakout', 'pullback', 'reversion'}
++ASSETS = {
++    '/': ('daytrading_remote_view.html', 'text/html; charset=utf-8'),
++    '/daytrading_remote_view.css': ('daytrading_remote_view.css', 'text/css; charset=utf-8'),
++    '/daytrading_remote_view.js': ('daytrading_remote_view.js', 'text/javascript; charset=utf-8'),
++    '/daytrading.webmanifest': ('daytrading_remote_view.webmanifest', 'application/manifest+json'),
++    '/daytrading_app_192.png': ('daytrading_app_192.png', 'image/png'),
++    '/daytrading_app_512.png': ('daytrading_app_512.png', 'image/png'),
++}
++
++
++def owner_authority(origin):
++    url = urlsplit(origin)
++    if (url.scheme != 'https' or not url.hostname or url.username or url.password or
++        url.path or url.query or url.fragment or not re.fullmatch(r'(?:[a-z0-9-]+\.){2,}ts\.net', url.hostname) or
++        url.port not in (None, 443, 8443) or url.netloc != url.netloc.lower() or origin != 'https://' + url.netloc):
++        raise ValueError('Private HTTPS-Adresse des Tailscale-Geräts erwartet.')
++    return url.netloc
++
++
++def record(value):
++    return value if isinstance(value, dict) else {}
++
++
++def number(value):
++    if type(value) not in (int, float):
++        return None
++    try:
++        return value if math.isfinite(value) else None
++    except OverflowError:
++        return None
++
++
++def count(value):
++    return value if type(value) is int and 0 <= value <= 2**53 - 1 else None
++
++
++def fresh(stamp, as_of, age):
++    return count(stamp) is not None and 0 <= as_of - stamp <= age
++
++
++def sum_numbers(values):
++    values = [number(value) for value in values]
++    return number(sum(values)) if all(value is not None for value in values) else None
++
++
++def valid_quote(quote, as_of):
++    quote = record(quote)
++    stamp = quote.get('time')
++    requested = quote.get('bookRequestedAt')
++    bid, ask = (number(quote.get(key)) for key in ('bid', 'ask'))
++    if (fresh(stamp, as_of, 10000) and fresh(requested, as_of, 10000) and requested <= stamp and
++        bid is not None and ask is not None and 0 < bid <= ask):
++        return {'bid': bid, 'ask': ask, 'time': stamp}
++    return None
++
++
++def project_status(data, now):
++    health = record(data.get('health'))
++    as_of = health.get('serverTime')
++    if data.get('available') is not True or data.get('paperOnly') is not True or not fresh(as_of, now, 15000):
++        raise ValueError('Papierdienststand unbestätigt.')
++
++    symbols = record(data.get('settings')).get('markets')
++    books = data.get('books')
++    if (not isinstance(symbols, list) or not 1 <= len(symbols) <= 20 or
++        any(not isinstance(symbol, str) or not re.fullmatch(r'[A-Z0-9]{2,20}USDT', symbol) for symbol in symbols) or
++        len(set(symbols)) != len(symbols) or not isinstance(books, list) or
++        len(books) != len(symbols) * len(STRATEGIES)):
++        raise ValueError('Papier-Marktliste unbestätigt.')
++
++    worker_fresh = health.get('state') == 'recent' and fresh(health.get('lastCheck'), as_of, 20000)
++    seen, quotes, positions = set(), {}, []
++    for book in books:
++        book = record(book)
++        symbol, strategy = book.get('symbol'), book.get('strategy')
++        if symbol not in symbols or not isinstance(strategy, str) or strategy not in STRATEGIES or (symbol, strategy) in seen:
++            raise ValueError('Papier-Strategien unbestätigt.')
++        seen.add((symbol, strategy))
++        quote = valid_quote(book.get('quote'), as_of) if worker_fresh else None
++        if quote and (symbol not in quotes or quote['time'] > quotes[symbol]['time']):
++            quotes[symbol] = quote
++
++        position = book.get('position')
++        if position is None:
++            continue
++        side = record(position).get('side')
++        opened = record(position).get('time')
++        if side not in ('long', 'short') or count(opened) is None or opened > as_of:
++            raise ValueError('Papierposition unbestätigt.')
++        quote_after_entry = quote and min(book['quote']['bookRequestedAt'], quote['time']) >= opened
++        positions.append({'symbol': symbol, 'strategy': strategy, 'side': side,
++                          **{key: number(position.get(key)) for key in ('entry', 'stop', 'target')},
++                          'openNet': number(book.get('openNet')) if quote_after_entry else None})
++
++    reported_trades = count(data.get('closedTrades'))
++    book_counts = [count(book.get('trades')) for book in books]
++    closed_trades = reported_trades if None not in book_counts and sum(book_counts) == reported_trades else None
++    wallet = record(data.get('wallet'))
++    funds = {key: number(wallet.get(key)) for key in ('balance', 'available', 'committed', 'realizedNet')}
++    if wallet.get('state') != 'active' or None in funds.values():
++        funds = None
++
++    return {'available': True, 'paperOnly': True, 'asOf': as_of, 'workerFresh': worker_fresh,
++            'running': data.get('running') is True, 'desiredRunning': data.get('desiredRunning') is True,
++            'marketCount': len(symbols), 'closedTrades': closed_trades,
++            'closedNet': sum_numbers(book.get('closedNet') for book in books) if closed_trades is not None else None,
++            'openNet': sum_numbers(position['openNet'] for position in positions),
++            'fees': number(data.get('fees')), 'wallet': funds, 'positions': positions,
++            'markets': [{'symbol': symbol, **quotes.get(symbol, {'bid': None, 'ask': None, 'time': None})} for symbol in symbols],
++            'latestTrades': [], 'tradesAvailable': False}
++
++
++def project_trades(page, state, dashboard):
++    items = page.get('items')
++    if (page.get('format') != 'aban-paper-trades' or page.get('paperOnly') is not True or
++        page.get('profile') != state.get('profile') or page.get('throughId') != state.get('journalLastId') or
++        count(page.get('totalRecords')) != dashboard['closedTrades'] or not isinstance(items, list) or
++        len(items) != min(dashboard['closedTrades'], 50)):
++        raise ValueError('Abschlussjournal unbestätigt.')
++
++    latest = []
++    symbols = {market['symbol'] for market in dashboard['markets']}
++    previous = state['journalLastId'] + 1
++    for item in items[:8]:
++        item = record(item)
++        trade = record(item.get('trade'))
++        row_id, closed = count(item.get('id')), count(trade.get('closed'))
++        net, fees = number(trade.get('net')), number(trade.get('fees'))
++        if (item.get('valid') is not True or row_id is None or not 0 < row_id < previous or
++            trade.get('symbol') not in symbols or trade.get('strategy') not in STRATEGIES or
++            trade.get('side') not in ('long', 'short') or closed is None or closed > dashboard['asOf'] or
++            net is None or fees is None or fees < 0):
++            raise ValueError('Abschlussdaten unbestätigt.')
++        previous = row_id
++        latest.append({key: trade[key] for key in ('symbol', 'strategy', 'side', 'closed', 'net', 'fees')})
++    return latest
++
++
++class NoRedirect(HTTPRedirectHandler):
++    def redirect_request(self, *args, **kwargs):
++        return None
++
++
++def read_paper_json(path):
++    opener = build_opener(ProxyHandler({}), NoRedirect())
++    request = Request(DASHBOARD + path, headers={'Accept': 'application/json'})
++    with opener.open(request, timeout=3) as response:
++        if response.headers.get_content_type() != 'application/json':
++            raise ValueError('Papierdienst lieferte keine JSON-Daten.')
++        raw = response.read(MAX_RESPONSE + 1)
++    if len(raw) > MAX_RESPONSE:
++        raise ValueError('Papierstatus ist zu gross.')
++    data = json.loads(raw)
++    if not isinstance(data, dict):
++        raise ValueError('Papierstatus fehlt.')
++    return data
++
++
++def read_snapshot():
++    state = read_paper_json('/api/autobot')
++    dashboard = project_status(state, int(time.time() * 1000))
++    through = count(state.get('journalLastId'))
++    if through is not None and dashboard['closedTrades'] is not None:
++        try:
++            page = read_paper_json('/api/autobot/trades?through=' + str(through))
++            dashboard['latestTrades'] = project_trades(page, state, dashboard)
++            dashboard['tradesAvailable'] = True
++        except (OSError, ValueError, TypeError, UnicodeError):
++            pass
++    return dashboard
++
++
++class Viewer(BaseHTTPRequestHandler):
++    def send_body(self, status, body, mime):
++        self.send_response(status)
++        self.send_header('Content-Type', mime)
++        self.send_header('Content-Length', str(len(body)))
++        self.send_header('Cache-Control', 'no-store')
++        self.send_header('X-Content-Type-Options', 'nosniff')
++        self.send_header('Referrer-Policy', 'no-referrer')
++        self.send_header('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
++        self.end_headers()
++        self.wfile.write(body)
++
++    def authenticated(self):
++        expected = {'Host': self.server.authority, 'X-Forwarded-Host': self.server.authority,
++                    'X-Forwarded-Proto': 'https', 'Tailscale-User-Login': self.server.owner}
++        return (self.client_address[0] == '127.0.0.1' and
++                all(self.headers.get_all(name) == [value] for name, value in expected.items()) and
++                self.headers.get('Tailscale-Funnel-Request') is None)
++
++    def do_GET(self):
++        if not self.authenticated():
++            self.send_body(403, b'Privater Tailscale-Zugriff erforderlich.', 'text/plain; charset=utf-8')
++            return
++        if self.path == '/api/remote-paper':
++            origin = self.headers.get_all('Origin')
++            if (origin is not None and origin != [self.server.origin]) or 'cross-site' in self.headers.get_all('Sec-Fetch-Site', []):
++                self.send_body(403, b'Privater Tailscale-Zugriff erforderlich.', 'text/plain; charset=utf-8')
++                return
++            try:
++                snapshot = read_snapshot()
++                payload = json.dumps(snapshot, ensure_ascii=False, allow_nan=False).encode()
++                status = 200
++            except (OSError, ValueError, TypeError, UnicodeError):
++                payload, status = b'{"available":false,"paperOnly":true}', 503
++            self.send_body(status, payload, 'application/json; charset=utf-8')
++            return
++        asset = ASSETS.get(self.path)
++        if asset is None:
++            self.send_body(404, b'Seite nicht gefunden.', 'text/plain; charset=utf-8')
++            return
++        filename, mime = asset
++        self.send_body(200, (ROOT / filename).read_bytes(), mime)
++
++    def do_POST(self):
++        self.send_body(405, b'Diese Ansicht ist lesend.', 'text/plain; charset=utf-8')
++
++    def log_message(self, *args):
++        pass
++
++
++def main():
++    parser = ArgumentParser(description=__doc__)
++    parser.add_argument('--origin', required=True)
++    parser.add_argument('--owner', required=True)
++    args = parser.parse_args()
++    try:
++        authority = owner_authority(args.origin)
++        if not re.fullmatch(r'[^@\s]+@[^@\s]+', args.owner):
++            raise ValueError('Genauen Tailscale-Benutzerlogin angeben.')
++    except ValueError as error:
++        parser.error(str(error))
++    with ThreadingHTTPServer(('127.0.0.1', 8782), Viewer) as server:
++        server.origin, server.authority, server.owner = args.origin, authority, args.owner
++        server.serve_forever()
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.webmanifest b/tools/trading/krypto_bot/daytrading_remote_view.webmanifest
+new file mode 100644
+index 0000000000000000000000000000000000000000..d3078a03773cb897934956c9fc394bf44856a636
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_remote_view.webmanifest
+@@ -0,0 +1,19 @@
++{
++  "id": "/aban-unterwegs",
++  "name": "ABAN Unterwegs",
++  "short_name": "ABAN Unterwegs",
++  "lang": "de-CH",
++  "start_url": "/",
++  "scope": "/",
++  "display": "standalone",
++  "theme_color": "#0b1420",
++  "background_color": "#0b1420",
++  "icons": [
++    {"src": "/daytrading_app_192.png", "sizes": "192x192", "type": "image/png"},
++    {"src": "/daytrading_app_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
++  ],
++  "shortcuts": [
++    {"name": "Trades und Ergebnis", "url": "/#trade-overview"},
++    {"name": "Letzte Abschlüsse", "url": "/#money-history"}
++  ]
++}
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_setup.py b/tools/trading/krypto_bot/test_daytrading_remote_setup.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6b657c0c51a325066aa7300ad5a5265046b3615
+--- /dev/null
++++ b/tools/trading/krypto_bot/test_daytrading_remote_setup.py
+@@ -0,0 +1,278 @@
++"""Private Einrichtung ohne echte Dienste, Tailscale-Aufrufe oder Handelszugriffe prüfen."""
++from contextlib import ExitStack, contextmanager
++import copy
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import time
++import unittest
++from unittest.mock import Mock, patch
++import urllib.error
++
++import daytrading_remote_setup as S
++
++ORIGIN = 'https://paper.example.ts.net:8443'
++OWNER = 'owner@example.test'
++PYTHON = '/usr/bin/python3'
++STATUS = {'BackendState': 'Running', 'Self': {'Online': True, 'DNSName': 'paper.example.ts.net.', 'UserID': 7},
++          'User': {'7': {'LoginName': OWNER}}}
++
++
++def own_serve():
++    return {'TCP': {'8443': {'HTTPS': True}},
++            'Web': {'paper.example.ts.net:8443': {'Handlers': {'/': {'Proxy': S.UPSTREAM}}}}}
++
++
++class IdentityTests(unittest.TestCase):
++    def test_self_identity_not_an_arbitrary_first_user(self):
++        status = copy.deepcopy(STATUS)
++        status['User']['1'] = {'LoginName': 'other@example.test'}
++        self.assertEqual(S.identity(status), (ORIGIN, OWNER))
++
++    def test_tagged_node_requires_explicit_owner(self):
++        status = copy.deepcopy(STATUS)
++        status['Self']['Tags'] = ['tag:server']
++        with self.assertRaisesRegex(S.SetupError, 'OWNER_REQUIRED'):
++            S.identity(status)
++        self.assertEqual(S.identity(status, OWNER), (ORIGIN, OWNER))
++
++    def test_invalid_or_offline_identity_fails(self):
++        for bad in ('admin', 'user%name@example.test', 'a@b\nExecStart=evil', 'a b@example.test'):
++            with self.subTest(owner=bad), self.assertRaises(S.SetupError):
++                S.identity(STATUS, bad)
++        for field, value in (('BackendState', 'NeedsLogin'), ('Self', {'Online': False})):
++            with self.subTest(field=field), self.assertRaises(S.SetupError):
++                S.identity({**STATUS, field: value})
++
++    def test_dns_must_be_real_tailnet_origin(self):
++        for dns in ('localhost', 'paper.ts.net', 'paper.example.ts.net:8443', 'paper.example.ts.net/evil'):
++            status = copy.deepcopy(STATUS)
++            status['Self']['DNSName'] = dns
++            with self.subTest(dns=dns), self.assertRaises(S.SetupError):
++                S.identity(status)
++
++
++class ServeTests(unittest.TestCase):
++    def test_free_port_preserves_existing_443(self):
++        config = {'TCP': {'443': {'HTTPS': True}}, 'Web': {'paper.example.ts.net:443': {'Handlers': {'/': {'Text': 'existing'}}}}}
++        self.assertFalse(S.check_serve(config, ORIGIN))
++        expected = copy.deepcopy(config)
++        combined = copy.deepcopy(config)
++        combined['TCP'].update(own_serve()['TCP'])
++        combined['Web'].update(own_serve()['Web'])
++        self.assertEqual(S.unrelated(combined, ORIGIN), expected)
++
++    def test_existing_exact_port_requires_owned_receipt(self):
++        with self.assertRaisesRegex(S.SetupError, 'ALREADY_USED'):
++            S.check_serve(own_serve(), ORIGIN)
++        self.assertTrue(S.check_serve(own_serve(), ORIGIN, True))
++
++    def test_any_target_funnel_is_refused(self):
++        config = own_serve()
++        config['AllowFunnel'] = {'paper.example.ts.net:8443': True}
++        with self.assertRaisesRegex(S.SetupError, 'FUNNEL'):
++            S.check_serve(config, ORIGIN, True)
++
++    def test_foreground_target_conflict_is_refused(self):
++        with self.assertRaisesRegex(S.SetupError, 'FOREGROUND'):
++            S.check_serve({'Foreground': {'other-process': own_serve()}}, ORIGIN, True)
++
++    def test_additional_target_path_is_not_owned(self):
++        config = own_serve()
++        config['Web']['paper.example.ts.net:8443']['Handlers']['/other'] = {'Proxy': 'http://127.0.0.1:9999'}
++        with self.assertRaises(S.SetupError):
++            S.check_serve(config, ORIGIN, True)
++
++    def test_canonical_upstream_trailing_slash_is_recognized(self):
++        config = own_serve()
++        config['Web']['paper.example.ts.net:8443']['Handlers']['/']['Proxy'] += '/'
++        self.assertTrue(S.check_serve(config, ORIGIN, True))
++
++
++class UnitTests(unittest.TestCase):
++    def test_reader_has_no_database_access_or_bot_control(self):
++        unit = S.service_unit(PYTHON, ORIGIN, OWNER).decode()
++        for expected in ('DynamicUser=yes', 'User=aban-paper-view', 'ProtectSystem=strict',
++                         'PartOf=aban-paper.service', 'WantedBy=aban-paper.service',
++                         'IPAddressAllow=localhost', 'InaccessiblePaths=/var/lib/aban-paper'):
++            self.assertIn(expected, unit)
++        for forbidden in ('User=aban-paper\n', 'PrivateNetwork=yes', 'ReadWritePaths', 'StateDirectory=',
++                          'daytrading_cloud_init.py', '--papier-maximum', '--autobot-db'):
++            self.assertNotIn(forbidden, unit)
++
++    def test_probe_has_exact_auth_headers_and_no_proxy(self):
++        response = Mock(status=200)
++        response.__enter__ = Mock(return_value=response)
++        response.__exit__ = Mock(return_value=False)
++        response.read.return_value = json.dumps({'available': True, 'paperOnly': True, 'asOf': int(time.time() * 1000)}).encode()
++        opener = Mock()
++        opener.open.return_value = response
++        with patch.object(S.urllib.request, 'build_opener', return_value=opener) as build:
++            S.probe(ORIGIN, OWNER)
++        request = opener.open.call_args.args[0]
++        self.assertEqual(request.full_url, S.UPSTREAM + '/api/remote-paper')
++        self.assertEqual(dict(request.header_items()), {'Host': 'paper.example.ts.net:8443',
++                         'X-forwarded-host': 'paper.example.ts.net:8443',
++                         'X-forwarded-proto': 'https', 'Tailscale-user-login': OWNER})
++        self.assertEqual(build.call_args.args[0].proxies, {})
++        self.assertIsInstance(build.call_args.args[1], S.NoRedirect)
++
++    def test_probe_rejects_stale_or_nonpaper_payload(self):
++        response = Mock(status=200)
++        response.__enter__ = Mock(return_value=response)
++        response.__exit__ = Mock(return_value=False)
++        opener = Mock()
++        opener.open.return_value = response
++        for payload in ({}, {'available': True, 'paperOnly': True, 'asOf': 1},
++                        {'available': True, 'paperOnly': False, 'asOf': int(time.time() * 1000)},
++                        {'available': True, 'paperOnly': True, 'asOf': int(time.time() * 1000), 'controlToken': 'secret'}):
++            response.read.return_value = json.dumps(payload).encode()
++            with self.subTest(payload=payload), patch.object(S.urllib.request, 'build_opener', return_value=opener):
++                with self.assertRaises(S.SetupError):
++                    S.probe(ORIGIN, OWNER)
++
++    def test_unauthenticated_probe_must_be_rejected(self):
++        opener = Mock()
++        opener.open.side_effect = urllib.error.HTTPError(S.UPSTREAM, 403, 'denied', {}, None)
++        with patch.object(S.urllib.request, 'build_opener', return_value=opener):
++            self.assertIsNone(S.probe(ORIGIN, OWNER, False))
++            with self.assertRaises(S.SetupError):
++                S.probe(ORIGIN, OWNER)
++
++
++class SetupTests(unittest.TestCase):
++    @contextmanager
++    def fixture(self):
++        with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
++            base = Path(folder)
++            root, units = base / 'app', base / 'units'
++            root.mkdir(); units.mkdir()
++            for name, value in (('ROOT', root), ('UNITS', units), ('RECORD', root / 'remote-view.json')):
++                stack.enter_context(patch.object(S, name, value))
++            state = {'active': False, 'enabled': False, 'serve': {}, 'calls': []}
++            stack.enter_context(patch.object(S, 'validate_installation', return_value=PYTHON))
++            stack.enter_context(patch.object(S, 'json_command', return_value=copy.deepcopy(STATUS)))
++            stack.enter_context(patch.object(S, 'regular_bytes', side_effect=lambda path, limit=S.MAX_BYTES: Path(path).read_bytes()))
++            stack.enter_context(patch.object(S, 'serve_config', side_effect=lambda: copy.deepcopy(state['serve'])))
++            stack.enter_context(patch.object(S, 'enabled', side_effect=lambda: state['enabled']))
++            probe = stack.enter_context(patch.object(S, 'wait_ready'))
++            listener = stack.enter_context(patch.object(S.socket, 'socket'))
++
++            def properties(name):
++                exists = (units / S.SERVICE).exists()
++                args = [PYTHON, '-B', str(root / 'current/daytrading_remote_view.py'), '--origin', ORIGIN, '--owner', OWNER]
++                return {'LoadState': 'loaded' if exists else 'not-found', 'ActiveState': 'active' if state['active'] else 'inactive',
++                        'FragmentPath': str(units / S.SERVICE) if exists else '', 'DropInPaths': '',
++                        'DynamicUser': 'yes', 'User': 'aban-paper-view', 'ExecStart': '{ argv[]=' + ' '.join(args) + ' ; }'}
++
++            def run(*args, **kwargs):
++                state['calls'].append(args)
++                if args[:2] == ('systemctl', 'enable'): state['enabled'] = True
++                if args[:2] == ('systemctl', 'disable'): state['enabled'] = False
++                if args[:2] in (('systemctl', 'start'), ('systemctl', 'restart')): state['active'] = True
++                if args[:2] == ('systemctl', 'stop'): state['active'] = False
++                if args[:2] == ('tailscale', 'serve'):
++                    if args[-1] == 'off':
++                        state['serve'] = S.unrelated(state['serve'], ORIGIN)
++                    else:
++                        for key, value in own_serve().items(): state['serve'].setdefault(key, {}).update(value)
++                return subprocess.CompletedProcess(args, 0, '', '')
++
++            stack.enter_context(patch.object(S, 'properties', side_effect=properties))
++            stack.enter_context(patch.object(S, 'run', side_effect=run))
++            yield state, root, units, probe, listener
++
++    def test_dry_run_writes_nothing(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            result = S.configure()
++            self.assertEqual(result['result'], 'CHECKED')
++            self.assertFalse(list(root.iterdir()))
++            self.assertFalse(list(units.iterdir()))
++            self.assertFalse(state['calls'])
++            self.assertNotIn(OWNER, json.dumps(result))
++
++    def test_apply_then_repeat_does_not_restart(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            self.assertEqual(S.configure(True)['result'], 'CONFIGURED')
++            self.assertTrue(state['enabled']); self.assertTrue(state['active'])
++            self.assertTrue(S.RECORD.is_file())
++            state['calls'].clear()
++            self.assertEqual(S.configure(True)['result'], 'ALREADY_CONFIGURED')
++            self.assertFalse(state['calls'])
++            self.assertTrue(all(call[-1] != S.BOT for call in state['calls']))
++
++    def test_later_stopped_view_not_reactivated(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, enabled=False)
++            state['calls'].clear(); probe.reset_mock()
++            result = S.configure(True)
++            self.assertFalse(result['viewActive']); self.assertFalse(result['enabled'])
++            self.assertFalse(state['calls']); probe.assert_not_called()
++
++    def test_foreign_unit_fails_before_mutation(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            (units / S.SERVICE).write_text('[Service]\nExecStart=/bin/other\n')
++            with self.assertRaisesRegex(S.SetupError, 'FOREIGN'):
++                S.configure(True)
++            self.assertFalse(state['calls'])
++
++    def test_target_conflict_fails_before_mutation(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            state['serve'] = own_serve()
++            with self.assertRaisesRegex(S.SetupError, 'ALREADY_USED'):
++                S.configure(True)
++            self.assertFalse(state['calls']); self.assertFalse(list(units.iterdir()))
++
++    def test_other_serve_routes_are_preserved(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            original = {'TCP': {'443': {'HTTPS': True}}, 'Web': {'paper.example.ts.net:443': {'Handlers': {'/': {'Text': 'other'}}}},
++                        'AllowFunnel': {'paper.example.ts.net:443': True}}
++            state['serve'] = copy.deepcopy(original)
++            S.configure(True)
++            self.assertEqual(S.unrelated(state['serve'], ORIGIN), original)
++            self.assertNotIn(('tailscale', 'serve', 'reset'), state['calls'])
++            self.assertFalse(any(call[-1] == S.BOT for call in state['calls']))
++
++    def test_health_failure_restores_new_unit_and_no_serve(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            probe.side_effect = S.SetupError('VIEW_OR_OWNER_AUTH_NOT_CONFIRMED')
++            with self.assertRaisesRegex(S.SetupError, 'VIEW_OR_OWNER_AUTH'):
++                S.configure(True)
++            self.assertFalse(list(units.iterdir())); self.assertFalse(list(root.iterdir()))
++            self.assertFalse(state['active']); self.assertFalse(state['enabled'])
++            self.assertFalse(any(call[0] == 'tailscale' for call in state['calls']))
++
++    def test_record_write_failure_removes_only_new_route(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            original = {'TCP': {'443': {'HTTPS': True}}}
++            state['serve'] = copy.deepcopy(original)
++            write = S.atomic_write
++            def fail_record(path, *args, **kwargs):
++                if path == S.RECORD: raise OSError('private raw failure')
++                return write(path, *args, **kwargs)
++            with patch.object(S, 'atomic_write', side_effect=fail_record):
++                with self.assertRaisesRegex(S.SetupError, 'OWN_UNIT_RESTORED'):
++                    S.configure(True)
++            self.assertEqual(state['serve'], original)
++            self.assertIn(('tailscale', 'serve', '--https=8443', 'off'), state['calls'])
++            self.assertFalse(list(units.iterdir()))
++
++    def test_serve_enable_failure_is_distinct_and_restores_own_unit(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            run = S.run
++            def failed_serve(*args, **kwargs):
++                if args[:3] == ('tailscale', 'serve', '--bg'):
++                    raise S.SetupError('LOCAL_COMMAND_FAILED')
++                return run(*args, **kwargs)
++            with patch.object(S, 'run', side_effect=failed_serve):
++                with self.assertRaisesRegex(S.SetupError, 'TAILSCALE_HTTPS_SERVE_ENABLE_NOT_CONFIRMED'):
++                    S.configure(True)
++            self.assertFalse(state['active']); self.assertFalse(state['enabled'])
++            self.assertFalse(list(units.iterdir())); self.assertFalse(S.RECORD.exists())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_view.py b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..889f6b8be86ef70c9835b8b4fd40505517314868
+--- /dev/null
++++ b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+@@ -0,0 +1,136 @@
++"""Synthetischer Status und Loopback-Gateway. Keine Börsen- oder Serverzugriffe."""
++import copy
++from http.client import HTTPConnection
++from http.server import ThreadingHTTPServer
++import json
++import threading
++import unittest
++from unittest.mock import patch
++
++import daytrading_remote_view as view
++
++
++NOW = 1800000000000
++HOST = 'paper.example.ts.net:8443'
++OWNER = 'owner@example.com'
++ORIGIN = 'https://' + HOST
++HEADERS = {'Host': HOST, 'X-Forwarded-Host': HOST, 'X-Forwarded-Proto': 'https',
++           'Tailscale-User-Login': OWNER}
++
++
++def fixture():
++    symbols = ['BTCUSDT', 'ETHUSDT']
++    books = [{'symbol': symbol, 'strategy': strategy, 'position': None, 'closedNet': 0,
++              'openNet': 0, 'trades': 0, 'quote': None}
++             for symbol in symbols for strategy in sorted(view.STRATEGIES)]
++    books[0].update(closedNet=1.25, trades=1, openNet=0.45,
++                    position={'side': 'long', 'time': NOW - 5000, 'entry': 90, 'stop': 80, 'target': 110},
++                    quote={'time': NOW - 1000, 'bookRequestedAt': NOW - 1200, 'bid': 100, 'ask': 101})
++    data = {'available': True, 'paperOnly': True, 'health': {'serverTime': NOW, 'lastCheck': NOW-500, 'state': 'recent'},
++            'settings': {'markets': symbols}, 'books': books, 'closedTrades': 1, 'fees': 0.2,
++            'running': True, 'desiredRunning': True, 'profile': 'paper-test', 'journalLastId': 40,
++            'controlToken': 'synthetic-sensitive-test-value', 'events': [{'positionKey': 'private'}],
++            'wallet': {'state': 'active', 'balance': 1001.25, 'available': 901.25, 'committed': 100,
++                       'realizedNet': 1.25, 'extra': 'private'}}
++    trade = {'symbol': books[0]['symbol'], 'strategy': books[0]['strategy'], 'side': 'short',
++             'closed': NOW - 60000, 'net': 1.25, 'fees': 0.1, 'size': 'private'}
++    page = {'format': 'aban-paper-trades', 'paperOnly': True, 'profile': 'paper-test', 'throughId': 40,
++            'totalRecords': 1, 'expectedClosedAtRead': 2, 'items': [{'id': 39, 'valid': True, 'trade': trade}]}
++    return data, page
++
++
++class ProjectionTests(unittest.TestCase):
++    def test_status_and_pinned_trades_only_expose_written_fields(self):
++        state, page = fixture()
++        with patch.object(view.time, 'time', return_value=NOW / 1000), patch.object(view, 'read_paper_json', side_effect=[state, page]) as read:
++            result = view.read_snapshot()
++        self.assertEqual([call.args[0] for call in read.call_args_list], ['/api/autobot', '/api/autobot/trades?through=40'])
++        self.assertEqual((result['closedNet'], result['openNet'], result['closedTrades']), (1.25, 0.45, 1))
++        self.assertIs(result['workerFresh'], True)
++        self.assertIs(result['tradesAvailable'], True)
++        self.assertEqual(result['markets'][1], {'symbol': 'ETHUSDT', 'bid': None, 'ask': None, 'time': None})
++        self.assertEqual(result['latestTrades'][0]['closed'], NOW - 60000)
++        self.assertNotRegex(json.dumps(result), 'controlToken|synthetic-sensitive|private|settings|positionKey')
++
++    def test_stale_worker_and_invalid_quotes_keep_open_value_unknown(self):
++        state, _ = fixture()
++        for change in (
++            lambda x: x['health'].update(lastCheck=NOW - 20001),
++            lambda x: x['books'][0]['quote'].update(time=NOW + 1),
++            lambda x: x['books'][0]['position'].update(time=NOW-500),
++            lambda x: x['books'][0]['quote'].update(bid=102),
++        ):
++            trial = copy.deepcopy(state)
++            change(trial)
++            snapshot = view.project_status(trial, NOW)
++            self.assertIsNone(snapshot['openNet'])
++            self.assertIsNone(snapshot['positions'][0]['openNet'])
++            self.assertEqual(snapshot['closedNet'], 1.25)
++
++    def test_unreconciled_trade_records_remain_unconfirmed(self):
++        state, page = fixture()
++        page.update(totalRecords=2)
++        with patch.object(view.time, 'time', return_value=NOW / 1000), patch.object(view, 'read_paper_json', side_effect=[state, page]):
++            result = view.read_snapshot()
++        self.assertIs(result['tradesAvailable'], False)
++        self.assertEqual(result['latestTrades'], [])
++        self.assertEqual(result['closedTrades'], 1)
++
++    def test_origin_parser_only_accepts_tailscale_https(self):
++        self.assertEqual(view.owner_authority(ORIGIN), HOST)
++        for bad in ('http://' + HOST, ORIGIN + '/path', ORIGIN + '?x=1', ORIGIN + '#link',
++                    'https://paper.example.com', 'https://u@' + HOST, 'https://paper.example.ts.net:8782'):
++            with self.subTest(bad=bad), self.assertRaises(ValueError):
++                view.owner_authority(bad)
++
++
++class GatewayTests(unittest.TestCase):
++    def setUp(self):
++        self.server = ThreadingHTTPServer(('127.0.0.1', 0), view.Viewer)
++        self.server.origin, self.server.authority, self.server.owner = ORIGIN, HOST, OWNER
++        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
++        self.thread.start()
++        self.addCleanup(self.thread.join)
++        self.addCleanup(self.server.server_close)
++        self.addCleanup(self.server.shutdown)
++
++    def request(self, path, headers=HEADERS, method='GET', duplicate=None):
++        connection = HTTPConnection('127.0.0.1', self.server.server_port, timeout=3)
++        try:
++            connection.putrequest(method, path, skip_host=True)
++            for name, value in headers.items():
++                connection.putheader(name, value)
++            if duplicate:
++                connection.putheader(*duplicate)
++            connection.endheaders()
++            response = connection.getresponse()
++            return response.status, dict(response.getheaders()), response.read()
++        finally:
++            connection.close()
++
++    def test_headers_must_match_https_private_owner_and_host(self):
++        for override in ({'Tailscale-User-Login': 'other@example.com'}, {'Tailscale-Funnel-Request': '?1'},
++                         {'Host': 'other.example.ts.net:8443'}, {'X-Forwarded-Host': 'localhost'},
++                         {'X-Forwarded-Proto': 'http'}, {'Origin': 'https://unrelated.example'},
++                         {'Sec-Fetch-Site': 'cross-site'}):
++            with self.subTest(override=override):
++                self.assertEqual(self.request('/api/remote-paper', {**HEADERS, **override})[0], 403)
++        self.assertEqual(self.request('/api/remote-paper', {})[0], 403)
++        self.assertEqual(self.request('/api/remote-paper', duplicate=('Tailscale-User-Login', OWNER))[0], 403)
++
++    def test_only_additive_reads_no_upstream_forwarding(self):
++        with patch.object(view, 'read_snapshot', return_value={'available': True, 'paperOnly': True}) as read:
++            status, headers, body = self.request('/api/remote-paper')
++            self.assertEqual((status, json.loads(body)['paperOnly']), (200, True))
++            self.assertEqual(headers['Cache-Control'], 'no-store')
++            for path in ('/api/autobot', '/api/autobot/trades', '/api/binance/account', '/api/remote-paper?other=1'):
++                self.assertEqual(self.request(path)[0], 404)
++            self.assertEqual(self.request('/api/remote-paper', method='POST')[0], 405)
++            read.assert_called_once_with()
++        with patch.object(view, 'read_snapshot', side_effect=OSError('sensitive lookup error')):
++            status, _, body = self.request('/api/remote-paper')
++            self.assertEqual((status, json.loads(body)), (503, {'available': False, 'paperOnly': True}))
++
++
++if __name__ == '__main__':
++    unittest.main()

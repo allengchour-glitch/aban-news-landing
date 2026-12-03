@@ -45,3 +45,16 @@ Getestete Basis ist `9987c01c60a24770e8132a6adca7ddbfee4d0054` oder der Stand na
 git apply --check /pfad/zum/app-verbindung.patch
 git apply /pfad/zum/app-verbindung.patch
 ```
+
+## ABAN Unterwegs
+
+`unterwegs.patch` ergänzt eine getrennte, lesende Handy-App für Botstatus, Papierergebnis, offene Positionen, jüngste Abschlüsse und bestätigte Marktpreise. Sie nutzt Tailscale Serve über HTTPS und prüft den Besitzer-Login am eigenen Loopback-Dienst. Das Handy braucht für diesen Zugriff eine Verbindung zum selben Tailnet.
+
+Getestete Patchbasis ist `840277b23e0e104683abc814c83b16458fd9708e` oder der Stand nach Anwendung der vier vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/unterwegs.patch
+git apply /pfad/zum/unterwegs.patch
+```
+
+Auf dem Server mit installiertem Paket zeigt `python3 -B /opt/aban-paper/current/daytrading_remote_setup.py --check` den geplanten privaten HTTPS-Zugang. `--apply` richtet den Lesedienst und den eigenen Serve-Port 8443 ein. Erst danach die ausgegebene Adresse mit verbundenem Tailscale auf dem Handy öffnen und die App zum Startbildschirm hinzufügen. Für einen Server mit Tags steht `--owner` mit dem genauen Tailscale-Login bereit.
