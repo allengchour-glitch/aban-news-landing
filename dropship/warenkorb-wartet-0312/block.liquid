@@ -1,0 +1,40 @@
+<!-- LX-WARENKORB-WARTET-0312: ehrlicher Rückkehr-Hinweis (nur Anzahl und Summe aus dem echten Warenkorb; kein Timer, keine Knappheit, kein Rabatt) -->
+{%- unless template.name == 'cart' or template.name == 'password' or request.design_mode -%}
+<div id='lx-ww' hidden role='status'><a id='lx-ww-a' href='{{ routes.cart_url }}'><span id='lx-ww-t'></span><b>{% if request.locale.iso_code == 'fr' %}Voir le panier{% else %}Zum Warenkorb{% endif %}</b></a><button type='button' id='lx-ww-x' aria-label='{% if request.locale.iso_code == 'fr' %}Fermer{% else %}Schliessen{% endif %}'>&times;</button></div>
+<style>
+#lx-ww{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d9d2c5;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.14);padding:2px 2px 2px 14px;font-size:14px;line-height:1.35;color:#2c2c2c}
+#lx-ww[hidden]{display:none!important}
+#lx-ww a{flex:1;color:inherit;text-decoration:none;padding:9px 0}
+#lx-ww b{margin-left:6px;text-decoration:underline;white-space:nowrap}
+#lx-ww button{min-width:44px;min-height:44px;border:0;background:none;font-size:22px;line-height:1;color:#8b7355;cursor:pointer}
+body:has(main[data-template^='product']) #lx-ww{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+html:has(dialog[open]) #lx-ww,html:has(.menu-drawer[open]) #lx-ww{display:none!important}
+</style>
+<script>
+(function(){try{
+  var jetzt=Date.now(), letzte=+localStorage.getItem('lxWwLetzte')||0;
+  localStorage.setItem('lxWwLetzte',String(jetzt));
+  if(!letzte||jetzt-letzte<1800000) return;
+  if(jetzt-(+localStorage.getItem('lxWwZu')||0)<864e5) return;
+  var p=location.pathname; if(p.indexOf('/fr/')===0) p=p.slice(3);
+  if(p==='/cart'||p.indexOf('/cart/')===0||p.indexOf('/checkout')===0) return;
+  var fr={{ request.locale.iso_code | json }}==='fr';
+  function sichtbar(e){ if(!e) return false; var s=getComputedStyle(e); return s.display!=='none'&&s.visibility!=='hidden'&&e.getBoundingClientRect().height>0; }
+  setTimeout(function(){
+    if(sichtbar(document.getElementById('lx-pop'))||sichtbar(document.getElementById('lx-cookie-banner'))) return;
+    fetch('/cart.js',{credentials:'same-origin',headers:{Accept:'application/json'}}).then(function(r){return r.json();}).then(function(c){
+      if(!c||!c.item_count) return;
+      var n=c.item_count, chf=(c.total_price/100).toFixed(2), w=document.getElementById('lx-ww');
+      document.getElementById('lx-ww-t').textContent=fr
+        ? 'Votre panier vous attend : '+n+(n>1?' articles':' article')+' · CHF '+chf
+        : 'Dein Warenkorb wartet: '+n+' Artikel · CHF '+chf;
+      w.hidden=false;
+      document.getElementById('lx-ww-x').onclick=function(){ w.hidden=true; try{localStorage.setItem('lxWwZu',String(Date.now()));}catch(e){} };
+      document.getElementById('lx-ww-a').addEventListener('click',function(){
+        try{ fetch('/cart/update.js',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({attributes:{lx_hinweis:'warenkorb-wartet'}})}); }catch(e){}
+      });
+    }).catch(function(){});
+  },3000);
+}catch(e){}})();
+</script>
+{%- endunless -%}
