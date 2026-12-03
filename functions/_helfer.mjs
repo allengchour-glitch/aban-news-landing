@@ -98,6 +98,21 @@ export async function aboPruefen(env, k, { fetchFn = fetch, jetzt = Date.now() }
 }
 export const aktiv = (k) => AKTIV.includes(k.status);
 
+// Textbausteine: wiederkehrende Sätze (Zahlungsbedingung, Gruss, Hinweis). Höchstens 12, Titel 40, Text 600 Zeichen.
+export const BAUSTEINE_MAX = 12;
+export function bausteineBereinigen(liste) {
+  const out = [];
+  for (const e of Array.isArray(liste) ? liste : []) {
+    if (!e || typeof e !== "object") continue;
+    const titel = String(e.titel == null ? "" : e.titel).replace(/\s+/g, " ").trim().slice(0, 40);
+    const text = String(e.text == null ? "" : e.text).replace(/\r\n/g, "\n").trim().slice(0, 600);
+    if (!titel || !text) continue;
+    out.push({ titel, text });
+    if (out.length >= BAUSTEINE_MAX) break;
+  }
+  return out;
+}
+
 export function profilBereinigen(p) {
   const out = {};
   for (const [f, n] of Object.entries(PROFIL_FELDER)) out[f] = String(p && p[f] != null ? p[f] : "").trim().slice(0, n);
