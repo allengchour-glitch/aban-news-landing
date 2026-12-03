@@ -213,3 +213,9 @@
 .kh-rein.da{opacity:1;transform:none}
 section[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){.kh *{transition:none!important;animation:none!important}.kh-rein{opacity:1;transform:none}.kh-band-spur{animation:none}}
+
+/* Vorlagen-Seiten */
+.kh-seite{padding-block:48px 64px}
+.kh-titel{font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px}
+.kh-abstand{margin-top:32px}
+.kh-abstand-klein{margin-top:14px}

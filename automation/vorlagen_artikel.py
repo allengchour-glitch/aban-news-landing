@@ -34,10 +34,10 @@ Antworte NUR mit JSON in genau dieser Form:
 {{"beschreibung": "1 Satz, max. 155 Zeichen, für die Suchmaschine",
  "einleitung": "2-3 Sätze: worum es geht und wann man diesen Text braucht",
  "checkliste": ["4-6 kurze Punkte, was in den Text gehört"],
- "mustertext": "der vollständige Mustertext mit Platzhaltern in eckigen Klammern wie [Name], [Datum], [Betrag]; Zeilenumbrüche als \\n",
+ "mustertext": "der vollständige Mustertext an die Endkundin oder den Endkunden, DURCHGEHEND in der Sie-Form (Sie, Ihnen, Ihre), nie du/dein mit Platzhaltern in eckigen Klammern wie [Name], [Datum], [Betrag]; Zeilenumbrüche als \\n",
  "fehler": ["3-4 typische Fehler mit je einem Satz"],
  "tipp": "1-2 Sätze Praxistipp"}}
-Regeln: Keine erfundenen Zahlen, Prozente, Studien oder Statistiken. Keine konkreten Preise, nur [Betrag]. Keine Versprechen über Umsatz.
+Regeln: Einleitung, Checkliste, Fehler und Tipp sprechen den Betrieb mit «du» an; der Mustertext spricht die Kundschaft mit «Sie» an. Keine erfundenen Zahlen, Prozente, Studien oder Statistiken. Keine konkreten Preise, nur [Betrag]. Keine Versprechen über Umsatz.
 Sachlich, freundlich, konkret für die Branche. Der Mustertext soll direkt verwendbar sein."""
 
 
@@ -77,6 +77,8 @@ def pruefen(d, linter=True):
         fehler.append("Beschreibung zu lang")
     if not (4 <= len(d["checkliste"]) <= 8 and 2 <= len(d["fehler"]) <= 6):
         fehler.append("Aufbau (Checkliste/Fehler) passt nicht")
+    if re.search(r"\b(du|dich|dir|dein|deine|deinen|deinem|deiner)\b", d["mustertext"], re.I) and re.search(r"\b(Sie|Ihnen|Ihre?)\b", d["mustertext"]):
+        fehler.append("Mustertext mischt du und Sie")
     if "[" not in d["mustertext"]:
         fehler.append("Mustertext ohne Platzhalter")
     for rx, name in SPERRE:
@@ -119,9 +121,9 @@ def seite(t, d, heute):
     <a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a>
     <nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-weg" href="/vorlagen.html">Alle Vorlagen</a><a class="kh-btn klein" href="/ki-helfer.html?utm_source=vorlage&amp;utm_campaign={e(t['slug'])}">Gratis testen</a></nav>
   </div></header>
-  <main class="kh-wrap kh-prose" style="padding-block:48px 64px">
+  <main class="kh-wrap kh-prose kh-seite">
     <span class="kh-vorzeile">Vorlage · {e(t['branche'])}</span>
-    <h1 style="font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px">{e(t['titel'])}</h1>
+    <h1 class="kh-titel">{e(t['titel'])}</h1>
     <p class="kh-lead">{e(d['einleitung'])}</p>
     <h2>Das gehört hinein</h2>
     <ul>{li(d['checkliste'])}</ul>
@@ -132,12 +134,12 @@ def seite(t, d, heute):
     <ul>{li(d['fehler'])}</ul>
     <h2>Tipp aus der Praxis</h2>
     <p>{e(d['tipp'])}</p>
-    <div class="kh-karte" style="margin-top:36px">
+    <div class="kh-karte kh-abstand">
       <h3>Lieber gleich einen fertigen Entwurf?</h3>
       <p>Der KI-Helfer schreibt diesen Text für deinen Betrieb, mit deinen Preisen und in deinem Ton. Du prüfst und sendest selbst. 14 Tage gratis testen.</p>
-      <p style="margin-top:14px"><a class="kh-btn" href="/ki-helfer.html?utm_source=vorlage&amp;utm_campaign={e(t['slug'])}#demo">KI-Helfer ausprobieren</a></p>
+      <p class="kh-abstand-klein"><a class="kh-btn" href="/ki-helfer.html?utm_source=vorlage&amp;utm_campaign={e(t['slug'])}#demo">KI-Helfer ausprobieren</a></p>
     </div>
-    <p class="kh-hinweis" style="margin-top:28px">Stand: {heute}. Dieser Text ist eine Vorlage und keine Rechtsberatung.</p>
+    <p class="kh-hinweis kh-abstand">Stand: {heute}. Dieser Text ist eine Vorlage und keine Rechtsberatung.</p>
   </main>
   <footer class="kh-fuss"><div class="kh-wrap"><span>Vorlagen für Kleinfirmen · abannews.com</span><span><a href="/vorlagen.html">Alle Vorlagen</a> · <a href="/ki-helfer.html">KI-Helfer</a> · <a href="/impressum.html">Impressum</a></span></div></footer>
 </body>
@@ -163,9 +165,9 @@ def uebersicht(themen, vorhanden):
 </head>
 <body class="kh" data-seite="vorlagen">
   <header class="kh-top"><div class="kh-wrap"><a class="kh-logo" href="/ki-helfer.html"><b>K</b>KI-Helfer</a><nav class="kh-nav" aria-label="Seitennavigation"><a class="kh-btn klein" href="/ki-helfer.html?utm_source=vorlagen">Gratis testen</a></nav></div></header>
-  <main class="kh-wrap kh-prose" style="padding-block:48px 64px">
+  <main class="kh-wrap kh-prose kh-seite">
     <span class="kh-vorzeile">Vorlagen</span>
-    <h1 style="font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px">Mustertexte für Kleinfirmen</h1>
+    <h1 class="kh-titel">Mustertexte für Kleinfirmen</h1>
     <p class="kh-lead">Offerten, Nachfass-Mails, Antworten auf Bewertungen und Preis-Einwände: kostenlos zum Kopieren und Anpassen.</p>
     <ul>{eintraege}</ul>
   </main>
