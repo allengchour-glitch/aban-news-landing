@@ -77,6 +77,7 @@ fi
 # bei Google (gemessen 2026-08-26: 21 Minispiele + 8 Märkte + 6 Seiten fehlten).
 # Tolerant; bricht den Build nicht ab.
 ( command -v python3 >/dev/null 2>&1 && python3 tools/sitemap_luecken.py --fix ) || echo "sitemap_luecken übersprungen"
+( command -v python3 >/dev/null 2>&1 && python3 tools/ki_helfer_version.py ) || echo "ki_helfer_version übersprungen"
 
 # Kaufberater-Pillar-Hub (kaufberater-schweiz.html) aus allen *-kaufen-schweiz.html neu bauen
 # (Pillar-Cluster-SEO: alle Ratgeber ≤2 Klicks von der Startseite). Tolerant.
