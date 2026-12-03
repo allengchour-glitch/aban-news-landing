@@ -1,6 +1,6 @@
-# GPS-Titel-Wache — Stand 02.12.2026 20:13 UTC
+# GPS-Titel-Wache — Stand 03.12.2026 00:32 UTC
 
-GPS-TITEL: 0 falsch · 0 Elektroreiz · 0 prüfen · 22 unbelegt (von 35 GPS-Titeln im Haustier-/Tracker-Umfang; 9 ehrlich, 4 mit Mobilfunk-Beleg)
+GPS-TITEL: 0 falsch · 0 Elektroreiz · 0 prüfen · 22 unbelegt (von 36 GPS-Titeln im Haustier-/Tracker-Umfang; 10 ehrlich, 4 mit Mobilfunk-Beleg)
 
 Regel: Titel mit «GPS» (Tracker/Halsband/Anhänger/Locator/Haustier) braucht Mobilfunk-Beleg (4G/LTE/GSM/SIM) im Text, oder der Titel sagt selbst «ohne GPS».
 Korrigiert am 02.12.2026 mit `automation/gps_ehrlich_0212.py` (Sicherung `dropship/sicherung-0212/gps_ehrlich_vorher.json`, `--zurueck`).
