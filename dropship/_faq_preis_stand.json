@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-03T14:55:38Z",
+ "zeit": "2026-12-03T16:53:37Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -107,9 +107,9 @@
     "ueber": []
    },
    "ist": {
-    "produkte": 387,
-    "aktiv": 289,
-    "aktiv_onlineshop": 289,
+    "produkte": 388,
+    "aktiv": 290,
+    "aktiv_onlineshop": 290,
     "ab": "CHF 14.90",
     "bis": "CHF 100.00",
     "bis_einstieg": "CHF 59.90",
@@ -487,7 +487,7 @@
     "ab": "CHF 15.90",
     "bis": "CHF 72.90",
     "bis_einstieg": "CHF 72.90",
-    "median": "CHF 32.90"
+    "median": "CHF 33.40"
    },
    "befunde": []
   },
@@ -1900,7 +1900,7 @@
     "aktiv_onlineshop": 400,
     "ab": "CHF 19.90",
     "bis": "CHF 95.90",
-    "bis_einstieg": "CHF 54.90",
+    "bis_einstieg": "CHF 49.90",
     "median": "CHF 39.90"
    },
    "befunde": []
@@ -1934,13 +1934,403 @@
     "median": "CHF 17.90"
    },
    "befunde": []
+  },
+  "auto-interieur-zierteile": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 55.90",
+    "median": "CHF 20.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 25,
+    "aktiv": 25,
+    "aktiv_onlineshop": 25,
+    "ab": "CHF 14.90",
+    "bis": "CHF 55.90",
+    "bis_einstieg": "CHF 55.90",
+    "median": "CHF 20.90"
+   },
+   "befunde": []
+  },
+  "auto-duft-luft": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 12.90",
+    "bis": "CHF 72.90",
+    "median": "CHF 21.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 29,
+    "aktiv": 29,
+    "aktiv_onlineshop": 29,
+    "ab": "CHF 12.90",
+    "bis": "CHF 72.90",
+    "bis_einstieg": "CHF 66.90",
+    "median": "CHF 21.90"
+   },
+   "befunde": []
+  },
+  "geschenkverpackung": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 199.90",
+    "median": "CHF 25.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 70,
+    "aktiv": 38,
+    "aktiv_onlineshop": 38,
+    "ab": "CHF 15.90",
+    "bis": "CHF 199.90",
+    "bis_einstieg": "CHF 199.90",
+    "median": "CHF 25.40"
+   },
+   "befunde": []
+  },
+  "tier-halskrausen": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 44.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Halskrausen starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 34,
+    "aktiv": 34,
+    "aktiv_onlineshop": 34,
+    "ab": "CHF 15.90",
+    "bis": "CHF 44.90",
+    "bis_einstieg": "CHF 34.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "glieder-hiphop-ketten": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 78.90",
+    "median": "CHF 18.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Ketten starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 18,
+    "aktiv": 16,
+    "aktiv_onlineshop": 16,
+    "ab": "CHF 15.90",
+    "bis": "CHF 78.90",
+    "bis_einstieg": "CHF 78.90",
+    "median": "CHF 18.40"
+   },
+   "befunde": []
+  },
+  "golf-billard": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 16.90",
+    "bis": "CHF 68.90",
+    "median": "CHF 23.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 21,
+    "aktiv": 21,
+    "aktiv_onlineshop": 21,
+    "ab": "CHF 16.90",
+    "bis": "CHF 68.90",
+    "bis_einstieg": "CHF 68.90",
+    "median": "CHF 23.90"
+   },
+   "befunde": []
+  },
+  "haarstyling-geraete": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 134.90",
+    "median": "CHF 29.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Geräte starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 396,
+    "aktiv": 394,
+    "aktiv_onlineshop": 394,
+    "ab": "CHF 15.90",
+    "bis": "CHF 134.90",
+    "bis_einstieg": "CHF 134.90",
+    "median": "CHF 29.90"
+   },
+   "befunde": []
+  },
+  "teekannen-kaffeeservice": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 18.90",
+    "bis": "CHF 103.90",
+    "median": "CHF 35.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 34,
+    "aktiv": 34,
+    "aktiv_onlineshop": 34,
+    "ab": "CHF 18.90",
+    "bis": "CHF 103.90",
+    "bis_einstieg": "CHF 92.90",
+    "median": "CHF 35.90"
+   },
+   "befunde": []
+  },
+  "wanddeko": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 304.90",
+    "median": "CHF 23.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 5000,
+      "satz": "fast alle Artikel starten unter CHF 50"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 96,
+    "aktiv": 92,
+    "aktiv_onlineshop": 92,
+    "ab": "CHF 15.90",
+    "bis": "CHF 304.90",
+    "bis_einstieg": "CHF 283.90",
+    "median": "CHF 23.90"
+   },
+   "befunde": []
+  },
+  "kreuz-schmuck": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 31.90",
+    "median": "CHF 16.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 40,
+    "aktiv": 34,
+    "aktiv_onlineshop": 34,
+    "ab": "CHF 15.90",
+    "bis": "CHF 31.90",
+    "bis_einstieg": "CHF 31.90",
+    "median": "CHF 16.90"
+   },
+   "befunde": []
+  },
+  "streaming-hdmi-adapter": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 125.90",
+    "median": "CHF 33.40",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 7500,
+      "satz": "fast alle Artikel starten unter CHF 75"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 24,
+    "aktiv": 24,
+    "aktiv_onlineshop": 24,
+    "ab": "CHF 14.90",
+    "bis": "CHF 125.90",
+    "bis_einstieg": "CHF 125.90",
+    "median": "CHF 33.40"
+   },
+   "befunde": []
+  },
+  "nachtwaesche-pyjamas": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 14.90",
+    "bis": "CHF 155.90",
+    "median": "CHF 19.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Artikel starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 69,
+    "aktiv": 43,
+    "aktiv_onlineshop": 43,
+    "ab": "CHF 14.90",
+    "bis": "CHF 155.90",
+    "bis_einstieg": "CHF 50.90",
+    "median": "CHF 19.90"
+   },
+   "befunde": []
+  },
+  "malen-nach-zahlen-sets": {
+   "block": true,
+   "soll": {
+    "preisfrage": true,
+    "ab": "CHF 15.90",
+    "bis": "CHF 70.90",
+    "median": "CHF 20.90",
+    "teilpreise_ungeprueft": [],
+    "anteil": [],
+    "unter": [
+     {
+      "wer": "fast alle",
+      "grenze": 2500,
+      "satz": "fast alle Sets starten unter CHF 25"
+     }
+    ],
+    "erreichen": [],
+    "ueber": []
+   },
+   "ist": {
+    "produkte": 163,
+    "aktiv": 161,
+    "aktiv_onlineshop": 161,
+    "ab": "CHF 15.90",
+    "bis": "CHF 70.90",
+    "bis_einstieg": "CHF 70.90",
+    "median": "CHF 20.90"
+   },
+   "befunde": []
   }
  },
  "ohne_block": [
   "futterautomat-fur-katze-527488"
  ],
- "bloecke": 65,
+ "bloecke": 78,
  "abweichungen": 0,
- "geprueft": 66,
- "dauer_s": 34.6
+ "geprueft": 79,
+ "dauer_s": 47.1
 }
