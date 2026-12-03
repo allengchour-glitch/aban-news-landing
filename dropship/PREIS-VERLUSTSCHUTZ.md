@@ -1,22 +1,23 @@
-# Preis-Verlustschutz — scharf 2026-12-03 07:51 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 07:55 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **12** · Varianten gehoben: **17** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.01× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 12 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **15** · Varianten gehoben: **14** · gesperrt (Faktor > 2.0): 2
+- Median-Faktor der Hebungen: 1.03× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 15 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Grosser 85L Outdoor Rucksack | 70.90 | 57.40 | **71.90** | 1.01× |
-| Kerzenhalter aus Schmiedeeisen im Retro-Stil | 70.90 | 57.62 | **71.90** | 1.01× |
-| Silikon Beauty-Maske mit Photonen-Hautverjüngung | 70.90 | 57.54 | **71.90** | 1.01× |
-| Handgemachtes Kissen aus Wolle im Landhausstil | 69.90 | 56.67 | **70.90** | 1.01× |
-| Pink Sommerkleid | 69.90 | 57.98 | **71.90** | 1.03× |
-| Klimmzugstange für Türrahmen | 69.90 | 56.55 | **70.90** | 1.01× |
-| Wasserdichter Motorrad-Recorder | 69.90 | 60.00 | **74.90** | 1.07× |
-| Keramik-Kaffeebereiter-Set für unterwegs | 69.90 | 57.60 | **71.90** | 1.03× |
-| UV-Ozon-Desinfektionsbox für Unterwäsche | 69.90 | 56.82 | **70.90** | 1.01× |
-| Smart Hula-Hoop-Reifen mit Gewichtsball und Zähl | 69.90 | 59.21 | **73.90** | 1.06× |
-| Leichte Laptop-Rucksack für 11-14 Zoll | 69.90 | 56.65 | **70.90** | 1.01× |
-| Business Rucksack mit Hartschale, 14 Zoll | 69.90 | 56.68 | **70.90** | 1.01× |
+| Schneidebrett Lovewood mit Schachbrettmuster | 67.90 | 56.40 | **69.90** | 1.03× |
+| Männer-Rucksack für den Arbeitsweg | 68.90 | 56.31 | **69.90** | 1.01× |
+| Sammelvitrinen-Lastwagen-Bausatz | 68.90 | 55.88 | **69.90** | 1.01× |
+| Wasserdichter PVC-Doormat Streifen 60x90 cm | 68.90 | 55.97 | **69.90** | 1.01× |
+| Antibakterielles Ebenholz-Schneidebrett XL | 68.90 | 59.03 | **73.90** | 1.07× |
+| Golf-Kleidertasche aus Nylon, doppellagig | 67.90 | 55.00 | **68.90** | 1.01× |
+| Elegantes Abendkleid mit Schlitz | 64.90 | 53.40 | **66.90** | 1.03× |
+| Romantisches Hochzeitsauto Bausteine-Set | 67.90 | 55.29 | **68.90** | 1.01× |
+| Ovaler Tischkamin – Ethanol-Feuerstelle | 67.90 | 55.15 | **68.90** | 1.01× |
+| TV-Schrank Deko-Skulptur | 67.90 | 56.37 | **69.90** | 1.03× |
+| Rundes Haustierbett aus Cord | 67.90 | 85.07 | **105.90** | 1.56× |
+| Keramik Napf für Hund & Katze, gross, 300 ml | 67.90 | 56.17 | **69.90** | 1.03× |
+| Businessrucksack mit Anti-Diebstahl-Funktion | 68.90 | 57.03 | **70.90** | 1.03× |

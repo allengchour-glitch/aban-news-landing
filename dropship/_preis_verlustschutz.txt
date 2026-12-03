@@ -408815,3 +408815,43 @@
 67665420452231	heben	69.90	70.90	56.65	2026-12-03	leichte-laptop-rucksack-fur-11-14-zoll-f2be9e
 67671552393607	heben	69.90	70.90	56.65	2026-12-03	leichte-laptop-rucksack-fur-11-14-zoll-f2be9e
 56177809097089	heben	69.90	70.90	56.68	2026-12-03	business-rucksack-mit-hartschale-14-zoll-625500
+55889726144897	heben	69.90	83.90	67.19	2026-12-03	hundebett-warmer-schlafsack-7087d5
+55889726177665	heben	69.90	123.90	100.12	2026-12-03	hundebett-warmer-schlafsack-7087d5
+56066196308353	heben	19.90	21.90	16.76	2026-12-03	acacia-snackplatte-handpoliert-433600
+56066196341121	heben	17.90	19.90	15.53	2026-12-03	acacia-snackplatte-handpoliert-433600
+55992966218113	heben	69.90	70.90	57.29	2026-12-03	3-stufiger-schmuckorganizer-639700
+56082994233729	heben	69.90	70.90	57.04	2026-12-03	multifunktionaler-camouflage-rucksack-867584
+56086938550657	heben	69.90	70.90	56.91	2026-12-03	katzenbaum-mit-kratzbrett-und-liegeflache-290880
+56110691942785	heben	68.90	69.90	55.83	2026-12-03	sanftes-haarentfernungsgerat-fur-den-ganzen-ko-622900
+65981191651719	heben	68.90	69.90	55.83	2026-12-03	sanftes-haarentfernungsgerat-fur-den-ganzen-ko-622900
+65981191684487	heben	68.90	69.90	55.83	2026-12-03	sanftes-haarentfernungsgerat-fur-den-ganzen-ko-622900
+56086756393345	heben	69.90	70.90	56.69	2026-12-03	automatischer-kartenmischer-720320
+56159420055937	heben	68.90	70.90	56.62	2026-12-03	perlmuttfarbene-glasschale-605000
+56159483756929	heben	68.90	69.90	56.21	2026-12-03	automatischer-futterautomat-mit-wifi-fur-haust-605632
+56182087811457	heben	68.90	69.90	55.99	2026-12-03	wasserdichter-outdoor-fotorucksack-mit-laptopf-623200
+56184364958081	heben	68.90	70.90	57.31	2026-12-03	grosser-business-reise-rucksack-fur-herren-625400
+56120492786049	sperren	68.90	137.90	111.00	2026-12-03	tischmuhle-zum-schleifen-und-polieren-276736
+15502900527489	draft				2026-12-03	tischmuhle-zum-schleifen-und-polieren-276736
+67622320800135	heben	68.90	69.90	56.32	2026-12-03	acacia-holz-schneidebrett-set-626000
+67650360443271	heben	68.90	70.90	57.00	2026-12-03	malen-nach-zahlen-kreatives-entspannungs-set-fb7bb3
+67681614791047	heben	68.90	69.90	55.94	2026-12-03	farbsteuerungs-pad-fur-live-broadcast-15-taste-611900
+67681711587719	heben	68.90	69.90	55.94	2026-12-03	farbsteuerungs-pad-fur-live-broadcast-15-taste-611900
+56204006523265	heben	68.90	69.90	55.92	2026-12-03	pferd-zum-erfolg-ornament-600800
+55865553551745	heben	67.90	69.90	56.40	2026-12-03	schneidebrett-lovewood-mit-schachbrettmuster-606500
+55909413454209	heben	68.90	69.90	56.31	2026-12-03	manner-rucksack-fur-den-arbeitsweg-607600
+56074395550081	heben	68.90	69.90	55.88	2026-12-03	sammelvitrinen-lastwagen-bausatz-618300
+56080862511489	heben	68.90	73.90	59.03	2026-12-03	antibakterielles-ebenholz-schneidebrett-xl-625900
+55905317126529	heben	68.90	69.90	55.97	2026-12-03	wasserdichter-pvc-doormat-streifen-60x90-cm-627400
+56094356537729	heben	67.90	68.90	55.00	2026-12-03	golf-kleidertasche-aus-nylon-doppellagig-524992
+56110826684801	heben	64.90	66.90	53.40	2026-12-03	elegantes-abendkleid-mit-schlitz-603700
+56110826717569	heben	65.90	66.90	53.72	2026-12-03	elegantes-abendkleid-mit-schlitz-603700
+56099939123585	sperren	67.90	145.90	117.50	2026-12-03	kuchenmaschine-und-nudelmaschine-1200w-081280
+15497454780801	draft				2026-12-03	kuchenmaschine-und-nudelmaschine-1200w-081280
+56140776997249	heben	67.90	68.90	55.29	2026-12-03	romantisches-hochzeitsauto-bausteine-set-406976
+56121262473601	sperren	67.90	169.90	137.28	2026-12-03	doppelstockiges-metallbett-089920
+15502969373057	draft				2026-12-03	doppelstockiges-metallbett-089920
+56204857540993	heben	67.90	68.90	55.15	2026-12-03	ovaler-tischkamin-ethanol-feuerstelle-620700
+56204914327937	heben	67.90	69.90	56.37	2026-12-03	tv-schrank-deko-skulptur-414f6c
+67616548159879	heben	67.90	105.90	85.07	2026-12-03	rundes-haustierbett-mit-belegung-637900
+67644115124615	heben	67.90	69.90	56.17	2026-12-03	keramik-napf-fur-hund-katze-gross-300-ml-253120
+67682668118407	heben	68.90	70.90	57.03	2026-12-03	businessrucksack-mit-anti-diebstahl-funktion-59fee4
