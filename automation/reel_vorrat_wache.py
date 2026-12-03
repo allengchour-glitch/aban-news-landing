@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""reel_vorrat_wache.py — reicht der Reel-VORRAT bis zum nächsten Takt? (Verbesserungsrunde 03.12.2026 12:00 UTC)
+
+ANLASS (GEMESSEN 03.12. 12:00 UTC): ready 3 (1 cjreel · 2 bildreel), in 24 h nur 4 Posts (TikTok 2 · Instagram 1 · YouTube 1) statt 9 nach Takt
+(IG/FB 12 h · TikTok 6 h · YouTube 8 h, gelesen aus automation/social_autopilot.sh über autopilot_takt.py), CJ-Video-Quelle 0 Kandidaten,
+Bild-Reel-Tagesdeckel (3) schon um 06:30 UTC erreicht, der Runner baut höchstens 1 Bild-Reel je 6-h-Runde. REEL-KADENZ (reel_kadenz_wache.py) schwieg dabei — sie misst nur das ALTER des letzten Posts (≤ 1,5 × Takt), nicht ob der
+Vorrat bis zum nächsten reicht; eine leere Halde zeigt sich dort erst, wenn der Kanal schon still ist.
+
+WAS: liest NUR (automation/reels_seed.csv, dropship/_bild_reel_netze_aus.json, dropship/_bild_reel_auswahl.tsv) und druckt eine Zeile:
+  REEL-VORRAT: ready 3 (cj 1 · bild 2) · Bedarf 12 h 5 → Lücke 2 · 24 h gepostet 4 von 8 · Bild-Deckel heute 3/5
+Warnung, wenn (a) der POSTBARE Vorrat den Bedarf der nächsten 12 h nicht deckt (Zuordnung: Bild-Reels nur auf Kanälen, die sie bekommen dürfen — gesperrte Netze
+aus dropship/_bild_reel_netze_aus.json, fail-closed wie die Poster —, CJ-Video-Reels überall) oder (b) in 24 h weniger als 60 % des Solls gepostet wurden.
+«Postbar» heisst: Status ready UND das Medium (mediaKey wie post_guard.mjs) steht noch NICHT im Posted-Ledger dropship/_posted_media.txt. Eine ready-Zeile, deren
+Medium schon gepostet ist, nimmt kein Poster je (post_guard.seen) — GEMESSEN 03.12.: cjreel-1795753844194942976 stand seit 58 Tagen «ready»; solche «Zombies»
+stehen in der Zeile und zählen nicht als Vorrat. Die IG/FB-Lücke ist STRUKTURELL, solange Bild-Reels dort gesperrt sind (Instagram-A/B) und die CJ-Video-Quelle leer
+ist: die Zeile sagt es, der Entscheid liegt beim Betreiber («Bild-Reels auch auf Facebook/Instagram?»). Ändert nie etwas. Exit 0 immer.
+
+  python3 automation/reel_vorrat_wache.py          → eine Zeile (Aufseher/Keepalive)
+  python3 automation/reel_vorrat_wache.py --test   → Kanarienvögel (Zuordnung, Zählung, fail-closed)
+
+Grenzen: `posted_at` ist bei Metricool-Zeilen die PLANUNGSZEIT (siehe reel_kadenz_wache.py, 20.10.); die 24-h-Zahl ist darum eine Näherung nach oben/unten
+um höchstens einen Takt — für «halbe Menge» reicht sie. Der Takt kommt aus EINER Quelle (autopilot_takt.py liest die Vorgaben in social_autopilot.sh);
+ändert der Betreiber die Kadenz, ändert sich nur dort etwas.
+"""
+import csv
+import datetime
+import json
+import math
+import os
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+import autopilot_takt
+import bild_reel_auswahl as _bra   # media_key (= post_guard.mediaKey), ledger_lesen/tageszahlen — dieselbe Zählregel wie der Bauer
+SEED = os.path.join(REPO, "automation", "reels_seed.csv")
+NETZE_AUS = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
+LEDGER = os.path.join(REPO, "dropship", "_bild_reel_auswahl.tsv")
+POSTED = os.path.join(REPO, "dropship", "_posted_media.txt")
+
+# Takt je Kanal in Stunden: EINE Quelle, social_autopilot.sh (autopilot_takt.py). «instagram» = Instagram UND Facebook (ein Poster).
+KANAELE = tuple(autopilot_takt.NAMEN)
+VORAUS_H = 12            # Bedarf der nächsten 12 h muss gedeckt sein
+MIN_ANTEIL = 0.6         # < 60 % des 24-h-Solls = Warnung
+MAX_STAND_ALTER_H = 48   # wie automation/lib/bild_reel_netze.mjs (fail-closed)
+
+
+def bedarf(stunden, takt=None):
+    """{kanal: Posts in den nächsten `stunden`} nach Takt (aufgerundet)."""
+    return {k: math.ceil(stunden / h) for k, h in (takt or autopilot_takt.takt_stunden()).items()}
+
+
+def netze_aus(pfad=NETZE_AUS, jetzt=None):
+    """(Menge gesperrter Kanäle, Grund). FAIL-CLOSED wie die Poster: Stand fehlt/alt/ohne Lernstand → Bild-Reels auf KEINEM Kanal (alle gesperrt)."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+        t = datetime.datetime.fromisoformat(str(d.get("zeit", "")).replace("Z", "+00:00"))
+    except Exception:
+        return set(KANAELE), "Netz-Stand fehlt oder unlesbar"
+    if (jetzt - t).total_seconds() > MAX_STAND_ALTER_H * 3600:
+        return set(KANAELE), f"Netz-Stand älter als {MAX_STAND_ALTER_H} h"
+    if not d.get("lernen_gelesen"):
+        return set(KANAELE), "Lernstand nicht gelesen"
+    return {k for k in d.get("aus", []) if k in KANAELE}, ""
+
+
+def zaehlen(zeilen, jetzt, gepostet=frozenset()):
+    """ready-Vorrat nach Art (POSTBAR) und Posts der letzten 24 h je Kanal aus den Zeilen von reels_seed.csv; `gepostet` = Menge der Medien im Posted-Ledger
+    (kleingeschrieben): eine ready-Zeile mit gepostetem Medium ist ein Zombie («tot») und zählt nicht."""
+    z = {"cj": 0, "bild": 0, "sonst": 0, "tot": 0, "gepostet": {k: 0 for k in KANAELE}}
+    for r in zeilen:
+        st = (r.get("status") or "").strip()
+        zid = (r.get("id") or "").strip()
+        if st == "ready":
+            if _bra.media_key(r.get("video_url")) in gepostet:
+                z["tot"] += 1
+                continue
+            z["bild" if zid.startswith("bildreel-") else "cj" if zid.startswith("cjreel-") else "sonst"] += 1
+        elif st.startswith("posted"):
+            try:
+                t = datetime.datetime.fromisoformat((r.get("posted_at") or "").replace("Z", "+00:00"))
+                if t.tzinfo is None:
+                    t = t.replace(tzinfo=datetime.timezone.utc)
+            except ValueError:
+                continue
+            if 0 <= (jetzt - t).total_seconds() <= 24 * 3600:
+                kanal = "tiktok" if "tiktok" in st else "youtube" if "youtube" in st else "instagram" if ("instagram" in st or "ig-fb" in st or st == "posted") else None
+                if kanal:
+                    z["gepostet"][kanal] += 1
+    return z
+
+
+def luecke(cj, bild, aus, stunden=VORAUS_H, takt=None):
+    """Fehlmenge im Zeitraum. Bild-Reels decken nur Kanäle, die nicht in `aus` stehen; CJ-Video-Reels decken jeden Kanal.
+    Optimal und einfach: zuerst Bild auf die erlaubten Kanäle, CJ zuerst auf die gesperrten (die sonst nichts bekommen), Rest-CJ auf den Rest."""
+    b = bedarf(stunden, takt)
+    b_gesperrt = sum(v for k, v in b.items() if k in aus)
+    b_erlaubt = sum(v for k, v in b.items() if k not in aus)
+    bild_genutzt = min(bild, b_erlaubt)
+    rest_erlaubt = b_erlaubt - bild_genutzt
+    cj_gesperrt = min(cj, b_gesperrt)
+    cj_erlaubt = min(cj - cj_gesperrt, rest_erlaubt)
+    return (b_gesperrt - cj_gesperrt) + (rest_erlaubt - cj_erlaubt), sum(b.values())
+
+
+def bild_deckel_heute(pfad=LEDGER, jetzt=None):
+    """(ready heute, Renders heute) nach DERSELBEN Regel wie der Bauer (bild_reel_auswahl.tageszahlen, UTC-Tag), None bei Lesefehler."""
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        return _bra.tageszahlen(_bra.ledger_lesen(pfad), jetzt.strftime("%Y-%m-%d"))
+    except OSError:
+        return None
+
+
+def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None):
+    soll24 = sum(bedarf(24, takt).values())
+    ist24 = sum(z["gepostet"].values())
+    cj = z["cj"] + z["sonst"]
+    fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
+    teile = [f"ready {cj + z['bild']} postbar (cj {cj} · bild {z['bild']})" + (f" + {z['tot']} Zombie(s), Medium schon gepostet" if z["tot"] else ""),
+             f"Bedarf {stunden} h {bed}" + (f" → Lücke {fehl}" if fehl else " ✓"),
+             f"24 h gepostet {ist24} von {soll24} ({' · '.join(f'{k} {v}' for k, v in z['gepostet'].items())})"]
+    if aus:
+        teile.append("Bild-Reels nicht auf " + "/".join(sorted(aus)) + (f" ({grund})" if grund else ""))
+    if "instagram" in aus and cj < bedarf(stunden, takt)["instagram"]:
+        teile.append("IG/FB hängt allein an CJ-Video-Reels (Quelle leer) → Betreiber: Bild-Reels auch auf Facebook/Instagram?")
+    if deckel:
+        teile.append(f"Bild-Deckel heute {deckel[0]} ready/{deckel[1]} Renders")
+    warn = fehl > 0 or ist24 < MIN_ANTEIL * soll24
+    return ("⚠️ " if warn else "") + "REEL-VORRAT: " + " · ".join(teile)
+
+
+def test():
+    f, n = [], [0]
+
+    def gleich(name, ist, soll):
+        n[0] += 1
+        if ist != soll:
+            f.append(f"{name}: {ist!r} ≠ {soll!r}")
+
+    jetzt = datetime.datetime(2026, 12, 3, 12, 0, tzinfo=datetime.timezone.utc)
+    T = {"instagram": 12, "tiktok": 6, "youtube": 8}      # Takt vom 03.12.2026 (social_autopilot.sh) — im Test fest eingespeist
+    # Bedarf nach Takt: 12 h = IG/FB 1 · TikTok 2 · YouTube 2; 24 h = 2 · 4 · 3 = 9
+    gleich("Bedarf 12 h", bedarf(12, T), {"instagram": 1, "tiktok": 2, "youtube": 2})
+    gleich("Bedarf 24 h", bedarf(24, T), {"instagram": 2, "tiktok": 4, "youtube": 3})
+    # Lage 03.12. 12:00: cj 1, bild 2, Instagram gesperrt → IG/FB 1 nur aus cj (1), TikTok/YouTube 4 aus bild (2) → Lücke 2 von 5
+    gleich("Lage 03.12.", luecke(1, 2, {"instagram"}, takt=T), (2, 5))
+    gleich("gut gefüllt", luecke(3, 4, {"instagram"}, takt=T)[0], 0)
+    gleich("Instagram frei: Bild deckt alles", luecke(0, 5, set(), takt=T)[0], 0)
+    gleich("alles gesperrt (fail-closed): nur CJ zählt", luecke(1, 9, set(KANAELE), takt=T), (4, 5))
+    gleich("nichts da", luecke(0, 0, {"instagram"}, takt=T), (5, 5))
+    gleich("CJ deckt zuerst das gesperrte Netz", luecke(1, 4, {"instagram"}, takt=T)[0], 0)
+    # fail-closed des Netz-Stands
+    gleich("Netz-Stand fehlt → alle gesperrt", netze_aus("/nichts/da.json", jetzt)[0], set(KANAELE))
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "n.json")
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": True, "aus": ["instagram"]}, open(p, "w"))
+        gleich("frischer Stand", netze_aus(p, jetzt)[0], {"instagram"})
+        json.dump({"zeit": "2026-12-01T11:00:00Z", "lernen_gelesen": True, "aus": ["instagram"]}, open(p, "w"))
+        gleich("Stand 49 h alt → alle gesperrt", netze_aus(p, jetzt)[0], set(KANAELE))
+        json.dump({"zeit": "2026-12-03T11:00:00Z", "lernen_gelesen": False, "aus": []}, open(p, "w"))
+        gleich("Lernstand nicht gelesen → alle gesperrt", netze_aus(p, jetzt)[0], set(KANAELE))
+    # Zählung: ready nach Art, Posts 24 h je Kanal (Planungszeit-Näherung), alte Posts fallen heraus
+    zl = [{"id": "cjreel-1", "status": "ready"}, {"id": "bildreel-a", "status": "ready"}, {"id": "bildreel-b", "status": "ready"},
+          {"id": "x", "status": "jury-skip"},
+          {"id": "c2", "status": "posted-tiktok", "posted_at": "2026-12-03T08:00:00Z"},
+          {"id": "c3", "status": "posted-tiktok", "posted_at": "2026-12-03T01:00:00Z"},
+          {"id": "c4", "status": "posted-youtube", "posted_at": "2026-12-02T20:00:00Z"},
+          {"id": "c5", "status": "posted-instagram", "posted_at": "2026-12-03T07:00:00Z"},
+          {"id": "c6", "status": "posted-ig-fb", "posted_at": "2026-12-01T07:00:00Z"},
+          {"id": "c7", "status": "posted-tiktok", "posted_at": ""}]
+    z = zaehlen(zl, jetzt)
+    gleich("ready cj/bild", (z["cj"], z["bild"]), (1, 2))
+    zl_tot = [dict(zl[0], video_url="https://cdn.shopify.com/files/reel_1.mp4?v=3")] + zl[1:3]
+    zt = zaehlen(zl_tot, jetzt, {"reel_1.mp4"})
+    gleich("Zombie (Medium im Posted-Ledger) zählt nicht als Vorrat", (zt["cj"], zt["bild"], zt["tot"]), (0, 2, 1))
+    gleich("Zombie ohne Treffer im Ledger bleibt Vorrat", zaehlen(zl_tot, jetzt, {"anderes.mp4"})["cj"], 1)
+    gleich("24 h je Kanal", z["gepostet"], {"instagram": 1, "tiktok": 2, "youtube": 1})
+    s = zeile(z, {"instagram"}, "Bild-Median < 0.7 × Video-Median", (3, 3), takt=T)
+    gleich("Zeile warnt bei Lücke", s.startswith("⚠️ REEL-VORRAT"), True)
+    gleich("Zeile nennt Lücke 2", "Lücke 2" in s, True)
+    gleich("Zeile nennt Soll 9", "von 9" in s, True)
+    gleich("Zeile nennt den strukturellen IG/FB-Entscheid, wenn CJ den IG/FB-Bedarf nicht deckt", "Betreiber: Bild-Reels auch auf Facebook/Instagram" in zeile(dict(z, cj=0), {"instagram"}, "", takt=T), True)
+    gleich("… und schweigt davon, wenn CJ-Video-Reels den IG/FB-Bedarf decken", "Betreiber: Bild-Reels" in s, False)
+    gleich("Zeile nennt den Zombie", "1 Zombie(s)" in zeile(dict(z, tot=1), {"instagram"}, "", takt=T), True)
+    z2 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 2, "tiktok": 4, "youtube": 3}}
+    gleich("Zeile still-ok", zeile(z2, {"instagram"}, "", takt=T).startswith("REEL-VORRAT"), True)
+    z3 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 1, "tiktok": 1, "youtube": 1}}
+    gleich("viel Vorrat, aber 3 von 9 gepostet → Warnung (Verbrauch zu klein)", zeile(z3, {"instagram"}, "", takt=T).startswith("⚠️"), True)
+    z4 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 1, "tiktok": 3, "youtube": 2}}      # 6 von 9 = 67 % ≥ 60 %
+    gleich("6 von 9 gepostet, Vorrat gedeckt → still", zeile(z4, {"instagram"}, "", takt=T).startswith("REEL-VORRAT"), True)
+    print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
+    return 1 if f else 0
+
+
+def main(argv):
+    if "--test" in argv:
+        return test()
+    jetzt = datetime.datetime.now(datetime.timezone.utc)
+    try:
+        zeilen = list(csv.DictReader(open(SEED, encoding="utf-8")))
+    except OSError as e:
+        print(f"REEL-VORRAT: unklar — {type(e).__name__}: {str(e)[:80]}")
+        return 0
+    aus, grund = netze_aus(jetzt=jetzt)
+    try:
+        gepostet = {l.strip().lower() for l in open(POSTED, encoding="utf-8") if l.strip()}
+    except OSError:
+        gepostet = frozenset()
+    print(zeile(zaehlen(zeilen, jetzt, gepostet), aus, grund, bild_deckel_heute(jetzt=jetzt)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

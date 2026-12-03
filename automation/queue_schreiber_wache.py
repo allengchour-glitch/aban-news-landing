@@ -60,6 +60,7 @@ AUSNAHMEN = {
     "automation/betreiber_ampel.py": "liest nur",
     "automation/reel_gesicht.py": "liest nur (eigene TSV)",
     "automation/reel_kadenz_wache.py": "liest nur",
+    "automation/reel_vorrat_wache.py": "liest nur (reels_seed.csv, Netz-Stand, Ledger, Posted-Ledger); der --test schreibt ausschliesslich in ein tempfile-Verzeichnis, nie in eine Queue (03.12.2026)",
     "automation/codex_pr_pruefen.py": "nennt reels_seed.csv/cj_search_queue.txt nur als MUSTER, um PRs zu erkennen, die diese Queues ändern (Erkennung H4); schreibt ausschliesslich das Codex-Ledger dropship/_codex_gesehen.tsv (01.12.2026)",
     "automation/jury_sitzung.py": "liest reels_seed.csv nur (Status/Quelle der ready-Reels); schreibt ausschliesslich den Jury-Cache dropship/_gemini_jury.tsv (eine Zeile anhängen), nie die Queue (01.12.2026)",
     "automation/social_vorlauf.py": "liest story_queue.csv nur (Zähler); schreibt Plan/Log/Drossel atomar, die Queues schreiben die Poster über lib/queue_csv",

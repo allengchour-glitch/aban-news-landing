@@ -28,7 +28,12 @@ AUSWAHL (jede Bedingung muss gelten):
   - nicht schon in dropship/_bild_reel_auswahl.tsv: ready/tor/jury/ungeeignet = nie wieder; kein-urteil/fehler/set-einzelteil = am Folgetag neu
 
 A/B-TEST (Gutachten R2, Schritte 4–6):
-  - Tagesdeckel: höchstens MAX_TAG (3) neue ready-Bild-Reels und RENDER_TAG (6) Renders je UTC-Tag (gezählt im Ledger).
+  - Tagesdeckel: höchstens MAX_TAG neue ready-Bild-Reels und RENDER_TAG Renders je UTC-Tag (gezählt im Ledger). Bis 03.12.2026 fest 3 / 6 (Testphase);
+    SEIT 03.12.2026 NACH BEDARF: MAX_TAG = Posts je Tag der Kanäle, die Bild-Reels bekommen dürfen (24 / Takt aus social_autopilot.sh, gesperrte Netze ohne),
+    begrenzt auf 3..5, RENDER_TAG = 8; ENV gewinnt; ohne gelesenen Lernstand FAIL-CLOSED auf die Untergrenze 3 (wie die Poster). Anlass (GEMESSEN 03.12. 12:00 UTC): ready 3, in 24 h 4 Posts statt 9 nach Takt, CJ-Video-Quelle 0 Kandidaten,
+    Deckel schon um 06:30 UTC erreicht — der im Kopf geplante Schritt «nach dem Test MAX_TAG/RENDER_TAG hochsetzen» war nie getan (Test seit 14.10. vorbei).
+    Vorrats-Tor: liegen ≥ MAX_TAG POSTBARE Bild-Reels in der Queue (ready und Medium nicht im Posted-Ledger), wird nicht weiter gebaut (Poster stehen still → kein Haufen).
+    Jury-Schutz: nach dem ersten «kein-urteil» endet der Lauf (Gemini 402, Groq-Gratiskontingent leer: weitere Renders wären Ausschuss).
   - Dauer 7–10 Tage ab 14.10.2026: je Plattform (TikTok, YouTube, IG) 10 Bild- gegen 10 Video-Reels. Das Merkmal quelle:bild|video
     schreibt social_lernen.mjs als «quelle» und «quelle_je_kanal» (Median-Score je Kanal, nur Posts ab 48 h) in social/_lernen.json.
   - ABBRUCH 1: Jury-Quote der Bild-Reels < 40 % (ab 10 Urteilen in diesem Ledger) → das Skript baut nichts mehr (Exit 5).
@@ -53,22 +58,27 @@ Aufrufe:
   python3 automation/bild_reel_auswahl.py --stand                           # Tageszähler, Jury-Quote, Abbruch-Prüfung
   python3 automation/bild_reel_auswahl.py --selbsttest                      # Kanarien ohne Netz
 Exit: 0 ok (auch «Deckel erreicht» / «nichts zu tun»), 1 Fehler, 5 Abbruchregel greift.
-ENV: MAX_TAG=3 · RENDER_TAG=6 · STIMME_ANTEIL (Runner: 0.5 mit Azure-Schlüssel, sonst 0; ohne ENV gilt dieselbe Regel)
+ENV: MAX_TAG (Vorgabe nach Bedarf, 3..5) · RENDER_TAG (Vorgabe 8) · STIMME_ANTEIL (Runner: 0.5 mit Azure-Schlüssel, sonst 0; ohne ENV gilt dieselbe Regel)
 """
-import argparse, csv, fcntl, json, os, re, socket, subprocess, sys, time
+import argparse, csv, fcntl, json, math, os, re, socket, subprocess, sys, time
 from datetime import datetime, timezone
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 sys.path.insert(0, os.path.join(HIER, "reel"))
+try:
+    import autopilot_takt   # EINE Takt-Quelle: die Vorgaben in social_autopilot.sh
+except Exception:   # fehlt/kaputt (z. B. Snapshot-Rewind) → Rückfalltabelle unten, kein Modulabsturz
+    autopilot_takt = None
 
 LEDGER = os.path.join(REPO, "dropship", "_bild_reel_auswahl.tsv")
 VERLAUF = os.path.join(REPO, "social", "_musik_verlauf.txt")
 LERNEN = os.path.join(REPO, "social", "_lernen.json")
 BILD_REEL = os.path.join(HIER, "reel", "bild_reel.py")
-MAX_TAG = int(os.environ.get("MAX_TAG", "3"))
-RENDER_TAG = int(os.environ.get("RENDER_TAG", "6"))
+# Tagesdeckel: seit 03.12.2026 NACH BEDARF (deckel() weiter unten), vorher fest 3 ready / 6 Renders. Die ENV-Variablen MAX_TAG/RENDER_TAG gewinnen wie bisher.
+DECKEL_MIN, DECKEL_MAX, RENDER_MAX = 3, 5, 8
+TAKT_RUECKFALL = {"instagram": 12, "tiktok": 6, "youtube": 8}   # nur wenn autopilot_takt fehlt (Stand 03.12.2026)
 MIN_PREIS = 14.90
 MIN_BILDER = 3
 # 13.10.2026: strenger als fremdtext.GRENZE (4) — die Hängematte (Jury 4.33) trug «Green and Yellow» (3 Wörter) und eine
@@ -300,6 +310,48 @@ def netze_aus_schreiben(lernen, pfad=None):
         json.dump(daten, f, ensure_ascii=False, indent=1)
     os.replace(tmp, pfad)
     return daten
+
+
+def _takt(takt=None):
+    if takt:
+        return takt
+    try:
+        return autopilot_takt.takt_stunden()
+    except Exception:
+        return TAKT_RUECKFALL
+
+
+def tagesbedarf(aus=(), takt=None):
+    """Posts je Tag auf den Kanälen, die Bild-Reels bekommen dürfen = Summe aufrunden(24 / Takt); gesperrte Kanäle (netze_aus) zählen nicht.
+    Der Takt kommt aus social_autopilot.sh (autopilot_takt.py): TikTok 4 + YouTube 3 (+ IG/FB 2, solange dort erlaubt)."""
+    return sum(math.ceil(24 / h) for k, h in _takt(takt).items() if k not in aus)
+
+
+def _ziffern(v):
+    return re.fullmatch(r"[0-9]+", str(v if v is not None else "")) is not None
+
+
+def deckel(aus=(), env=None, takt=None):
+    """(MAX_TAG, RENDER_TAG). ENV MAX_TAG/RENDER_TAG gewinnt (nur ASCII-Ziffern, 0 = Stopp); sonst nach Bedarf: MAX_TAG = tagesbedarf, begrenzt auf
+    DECKEL_MIN..DECKEL_MAX, RENDER_TAG = RENDER_MAX. `aus=None` heisst «Netz-Stand unbekannt» und ist FAIL-CLOSED wie bei den Postern
+    (lib/bild_reel_netze.mjs): alle Kanäle gesperrt → Untergrenze, nie das Maximum (sonst baut der Bauer Ware, die kein Poster nimmt)."""
+    env = os.environ if env is None else env
+    if aus is None:
+        aus = KANAELE
+    mx = int(env["MAX_TAG"]) if _ziffern(env.get("MAX_TAG")) else max(DECKEL_MIN, min(DECKEL_MAX, tagesbedarf(aus, takt)))
+    rd = int(env["RENDER_TAG"]) if _ziffern(env.get("RENDER_TAG")) else RENDER_MAX
+    return mx, rd
+
+
+MAX_TAG, RENDER_TAG = DECKEL_MIN, RENDER_MAX     # Anfangswert (konservativ); stand() rechnet ihn nach netze_aus() neu und setzt ihn für diesen Lauf
+
+
+def bild_vorrat(csv_pfad="automation/reels_seed.csv", gepostet_pfad="dropship/_posted_media.txt"):
+    """POSTBARE ready-Bild-Reels in der Queue: id «bildreel-…», Status ready UND das Medium (mediaKey wie post_guard.mjs) steht noch nicht im
+    Posted-Ledger — sonst nimmt es kein Poster (post_guard.seen), es bliebe als «ready» liegen und täuschte Vorrat vor."""
+    gesehen = {z.strip().lower() for z in _zeilen(gepostet_pfad) if z.strip()}
+    return sum(1 for r in _csv(csv_pfad) if (r.get("id") or "").startswith("bildreel-") and (r.get("status") or "") == "ready"
+               and media_key(r.get("video_url")) not in gesehen)
 
 
 def abbruch(zeilen, lernen=None):
@@ -820,6 +872,7 @@ def bauen(k, bogen_dir, out_dir):
 
 
 def stand(ausgabe=True):
+    global MAX_TAG, RENDER_TAG
     led = ledger_lesen()
     heute = jetzt().strftime("%Y-%m-%d")
     r, n = tageszahlen(led, heute)
@@ -833,10 +886,13 @@ def stand(ausgabe=True):
     except OSError as e:
         na = {"aus": [], "gruende": {}}
         print(f"WARNUNG: Netz-Stand nicht geschrieben ({e}) — die Poster nehmen Bild-Reels dann auf keinem Netz", file=sys.stderr)
+    # 03.12.2026: Deckel folgt dem Bedarf der erlaubten Kanäle (ENV gewinnt). FAIL-CLOSED: ohne gelesenen Lernstand (oder bei OSError oben) nehmen die Poster
+    # Bild-Reels auf KEINEM Netz — dann gilt die Untergrenze, nicht das Maximum.
+    MAX_TAG, RENDER_TAG = deckel(na["aus"] if na.get("lernen_gelesen") else None)
     ja = sum(1 for z in led if z[2] == "ready")
     nein = sum(1 for z in led if z[2] == "jury")
     if ausgabe:
-        print(f"BILD-REELS heute {heute}: {r}/{MAX_TAG} ready, {n}/{RENDER_TAG} Renders · gesamt ready {ja}, Jury nein {nein}"
+        print(f"BILD-REELS heute {heute}: {r}/{MAX_TAG} ready, {n}/{RENDER_TAG} Renders (Bedarf erlaubter Kanäle {tagesbedarf(na['aus'])}/Tag) · gesamt ready {ja}, Jury nein {nein}"
               f"{f' (Quote {ja / (ja + nein):.0%})' if ja + nein else ''} · {ab or 'keine Abbruchregel greift'}")
         q = lj.get("quelle_je_kanal") or {}
         if q:
@@ -989,6 +1045,47 @@ def selbsttest():
     _g = json.load(open(_t, encoding="utf-8"))
     pr("Stand-Datei: aus=[instagram], lernen_gelesen, Zeit gesetzt, Grund genannt", _g == _d and _g["aus"] == ["instagram"] and _g["lernen_gelesen"] and "19.2" in _g["gruende"]["instagram"] and _g["zeit"].endswith("Z"))
     pr("Stand-Datei ohne Lernstand: lernen_gelesen false (Poster fail-closed)", netze_aus_schreiben({}, _t)["lernen_gelesen"] is False)
+    # 3b. Tagesdeckel nach Bedarf (03.12.2026)
+    T = {"instagram": 12, "tiktok": 6, "youtube": 8}
+    pr("Bedarf alle Kanäle: 2 + 4 + 3 = 9", tagesbedarf((), T) == 9)
+    pr("Bedarf ohne Instagram: 4 + 3 = 7", tagesbedarf(("instagram",), T) == 7)
+    pr("Bedarf nur YouTube: 3", tagesbedarf(("instagram", "tiktok"), T) == 3)
+    pr("Deckel ohne Instagram: 7 begrenzt auf 5 ready / 8 Renders", deckel(("instagram",), {}, T) == (5, 8))
+    pr("Deckel nur YouTube erlaubt: 3 (Untergrenze)", deckel(("instagram", "tiktok"), {}, T) == (3, 8))
+    pr("Deckel ohne erlaubten Kanal: Untergrenze 3", deckel(("instagram", "tiktok", "youtube"), {}, T) == (3, 8))
+    pr("FAIL-CLOSED: Netz-Stand unbekannt (aus=None) → Untergrenze 3, nie das Maximum", deckel(None, {}, T) == (3, 8))
+    pr("ENV gewinnt (MAX_TAG=2, RENDER_TAG=4)", deckel((), {"MAX_TAG": "2", "RENDER_TAG": "4"}, T) == (2, 4))
+    pr("ENV MAX_TAG=0 bleibt 0 (Stopp)", deckel((), {"MAX_TAG": "0"}, T) == (0, 8))
+    pr("ENV Unsinn / leer / «²» wird ignoriert, kein Absturz", deckel(("instagram",), {"MAX_TAG": "x", "RENDER_TAG": ""}, T) == (5, 8)
+       and deckel(("instagram",), {"MAX_TAG": "\u00b2"}, T) == (5, 8))
+    pr("Deckel nie über der Obergrenze 8 Renders (Kopf: «höchstens 8 Renders/Tag»)", deckel((), {}, T)[1] <= 8)
+    _modul = globals()["autopilot_takt"]
+    class _Kaputt:
+        @staticmethod
+        def takt_stunden():
+            raise OSError("weg")
+    globals()["autopilot_takt"] = _Kaputt
+    kaputt_ok = deckel(("instagram",), {}) == (5, 8)
+    globals()["autopilot_takt"] = None
+    fehlt_ok = deckel(("instagram",), {}) == (5, 8)
+    globals()["autopilot_takt"] = _modul
+    pr("Takt-Quelle kaputt oder Modul fehlt → Rückfalltabelle, kein Absturz", kaputt_ok and fehlt_ok)
+    # Postbarer Vorrat: ready UND Medium noch nicht im Posted-Ledger (Zombie-Fall 03.12.: cjreel seit 58 Tagen «ready», Medium längst gepostet)
+    import tempfile
+    _d = tempfile.mkdtemp()
+    _q, _g = os.path.join(_d, "q.csv"), os.path.join(_d, "posted.txt")
+    open(_q, "w", encoding="utf-8").write(
+        "id,scheduled_date,video_url,caption,hashtags,platforms,status,posted_at,post_url\n"
+        "bildreel-a,2026-12-03,https://cdn.shopify.com/files/bildreel_a.mp4?v=1,c,h,instagram,ready,,\n"
+        "bildreel-b,2026-12-03,https://cdn.shopify.com/files/bildreel_b.mp4?v=1,c,h,instagram,ready,,\n"
+        "cjreel-c,2026-10-06,https://cdn.shopify.com/files/reel_c.mp4?v=1,c,h,instagram,ready,,\n"
+        "bildreel-d,2026-12-02,https://cdn.shopify.com/files/bildreel_d.mp4?v=1,c,h,instagram,posted-tiktok,,\n")
+    open(_g, "w", encoding="utf-8").write("bildreel_b.mp4\nreel_c.mp4\n")
+    pr("bild_vorrat: nur bildreel + ready + Medium noch nicht gepostet → 1", bild_vorrat(_q, _g) == 1)
+    pr("bild_vorrat: leeres Posted-Ledger zählt beide ready-Bild-Reels → 2", bild_vorrat(_q, os.path.join(_d, "nichts.txt")) == 2)
+    # UTC-Tageswechsel: die Zeitmarke ist das ENDE des Baus; um 00:00 UTC zählt der neue Tag bei 0 an
+    _l = [["2026-12-02T23:59:59Z", "a", "ready", ""], ["2026-12-03T00:00:00Z", "b", "ready", ""], ["2026-12-03T00:05:00Z", "c", "ungeeignet", ""]]
+    pr("tageszahlen UTC-Wechsel: 03.12. (1,1), 02.12. (1,1)", tageszahlen(_l, "2026-12-03") == (1, 1) and tageszahlen(_l, "2026-12-02") == (1, 1))
     # 4. Länge, Zeilen, Musik
     import bild_reel
     pr("dauer_fuer: 3 → 8, 4 → 8, 5 → 11, 9 → 11", [bild_reel.dauer_fuer(n) for n in (3, 4, 5, 9)] == [8, 8, 11, 11])
@@ -1069,6 +1166,10 @@ def main():
     except OSError:
         print("Bild-Reel-Auswahl läuft bereits.")
         return 0
+    vorrat = bild_vorrat()
+    if MAX_TAG > 0 and vorrat >= MAX_TAG:
+        print(f"Vorrat genug: {vorrat} postbare Bild-Reels warten in der Queue (≥ Tagesdeckel {MAX_TAG}) — kein weiterer Render.")
+        return 0
     frei = min(a.max, MAX_TAG - r, RENDER_TAG - n)
     if frei <= 0:
         print(f"Tagesdeckel erreicht ({r}/{MAX_TAG} ready, {n}/{RENDER_TAG} Renders).")
@@ -1094,6 +1195,10 @@ def main():
         print(f"   {erg} ({time.time() - t0:.0f} s): {detail[:220]}{' · Bogen ' + bogen if bogen else ''}", flush=True)
         if erg == "ready":
             gebaut += 1
+        elif erg == "kein-urteil":
+            # 03.12.2026: die Jury hat kein Urteil gegeben (Gemini 402 / Groq-Kontingent) — jeder weitere Render wäre Ausschuss (27.11.: 3 Renders verbrannt)
+            print("   Jury ohne Urteil — der Lauf endet hier (weitere Renders wären Ausschuss).", flush=True)
+            break
         r2, n2 = tageszahlen(led, jetzt().strftime("%Y-%m-%d"))
         if r2 >= MAX_TAG or n2 >= RENDER_TAG:
             break

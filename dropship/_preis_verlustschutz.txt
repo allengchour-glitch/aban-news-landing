@@ -412972,3 +412972,24 @@
 56100045128065	heben	31.90	54.90	43.51	2026-12-03	antihaft-bratpfanne-fur-steak-und-spiegelei-395456
 56100060692865	sperren	31.90	143.90	116.29	2026-12-03	multifunktionaler-antihaft-shabu-shabu-grill-801664
 15497476374913	draft				2026-12-03	multifunktionaler-antihaft-shabu-shabu-grill-801664
+56105964929409	heben	33.90	34.90	27.46	2026-12-03	luftige-laufschuhe-a94f87
+56105965158785	heben	33.90	34.90	27.46	2026-12-03	luftige-laufschuhe-a94f87
+56105960505729	heben	33.90	38.90	31.13	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960538497	heben	33.90	38.90	31.29	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960571265	heben	33.90	39.90	31.45	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960604033	heben	33.90	39.90	31.62	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960636801	heben	33.90	39.90	31.78	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960669569	heben	33.90	39.90	31.94	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960702337	heben	33.90	39.90	32.10	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960735105	heben	33.90	40.90	32.27	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960767873	heben	33.90	40.90	32.43	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960800641	heben	33.90	40.90	32.59	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960833409	heben	33.90	40.90	32.76	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56105960866177	heben	33.90	40.90	32.92	2026-12-03	schutzschuhe-gegen-sto-und-stich-be50e1
+56107205198209	heben	33.90	38.90	31.02	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56107205263745	heben	33.90	38.90	30.69	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56107205329281	heben	33.90	36.90	29.39	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56107205362049	heben	33.90	40.90	32.32	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56107205394817	heben	33.90	36.90	29.55	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56107205427585	heben	33.90	36.90	29.55	2026-12-03	sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746
+56110681719169	heben	31.90	32.90	25.82	2026-12-03	feuchtigkeitsspendende-augenmaske-gegen-dunkle-602300

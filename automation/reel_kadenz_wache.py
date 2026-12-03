@@ -70,7 +70,8 @@ def metricool_termine(ids):
         return out
     except Exception:
         return {}
-# Kanal → (Status-Muster, Takt in h). Takt wie social_autopilot.sh (Reel 8 h, TikTok 8 h seit 27.09., YouTube 12 h).
+# Kanal → (Status-Muster, Takt in h). ⚠️ Die Takt-Zahlen hier sind nur der Stand der Tests (27.09.: 8/8/12): LIVE (Aufruf ohne --test) ersetzt sie `autopilot_takt.py`
+# aus den Vorgaben von social_autopilot.sh — seit 06.10. TikTok 6 h, seit 13.10. IG/FB 12 h und YouTube 8 h (GEMESSEN 03.12.2026: die Wache schwelte für IG/FB zu früh, für TikTok zu spät).
 KANAELE = {
     "IG/FB": (re.compile(r"^posted(-ig(-fb)?|-instagram|-facebook)?$"), 8),
     "TikTok": (re.compile(r"^posted-tiktok$"), 8),
@@ -351,6 +352,13 @@ def test():
 if __name__ == "__main__":
     if "--test" in sys.argv:
         sys.exit(test())
+    try:   # 03.12.2026: Takt aus EINER Quelle (social_autopilot.sh) statt der Tabelle oben; nicht lesbar → die Tabelle gilt weiter
+        import autopilot_takt
+        _t = autopilot_takt.takt_stunden()
+        for _k, _n in (("IG/FB", "instagram"), ("TikTok", "tiktok"), ("YouTube", "youtube")):
+            KANAELE[_k] = (KANAELE[_k][0], _t[_n])
+    except Exception:
+        pass
     rows = list(csv.DictReader(open(os.path.join(REPO, "automation/reels_seed.csv"))))
     ids = {m.group(1) for r in rows for m in [OHNE_URL_RE.match((r.get("post_url") or "").strip())] if m}
     b = befunde(rows, datetime.datetime.now(datetime.timezone.utc), "--alle" in sys.argv, metricool_termine(ids), plan_lesen())
