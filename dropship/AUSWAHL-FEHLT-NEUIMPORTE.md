@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 20:26 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 21:34 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 169 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 66 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 170 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 67 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
