@@ -714,3 +714,9 @@ name:kompakterdosenöffner
 pid:16752464167303
 slug:kompakter-dosenoffner-a4762d
 name:diamond
+name:nahtloserbodysuitmitbauchkontrolle
+pid:15448108564865
+slug:nahtloser-bodysuit-mit-bauchkontrolle
+name:nahtloserbodymitbauchundpoformung
+pid:15448108401025
+slug:nahtloser-body-mit-bauch-und-po-formung
