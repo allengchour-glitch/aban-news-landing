@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T04:29Z",
+ "stand": "2026-12-03T06:10Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 55470
+   "anzahl": 55505
   }
  },
  "ch_lager_im_asien_profil": false,
