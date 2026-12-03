@@ -115,3 +115,14 @@ Getestete Basis ist `3722e7d73053836737a01a49be879395a1924709` oder der Stand na
 git apply --check /pfad/zum/ausstiegsgruende.patch
 git apply /pfad/zum/ausstiegsgruende.patch
 ```
+
+## Worker-Start und privater Lesedienst
+
+`wiederanlauf.patch` gibt Datenbank und Prozesssperre frei, wenn der Papier-Worker beim Start abgewiesen wird. Bei einer registrierten Handyansicht zeigt `--check` den systemd-Zustand. `--apply` kann eine exakt registrierte, aktivierte Ansicht nach einem Dienstfehler gezielt einmal wiederherstellen. Dazu prüft das Skript die Unit, lokale HTTP-Antworten mit und ohne Berechtigung sowie die bestehende Serve-Konfiguration. Bewusst angehaltene Ansichten bleiben angehalten.
+
+Getestete Basis ist `2c5c75c35b0c5d8eaa607af6dc1edc56a7b3c3d8` oder der Stand nach Anwendung der zehn vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/wiederanlauf.patch
+git apply /pfad/zum/wiederanlauf.patch
+```

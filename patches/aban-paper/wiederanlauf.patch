@@ -1,0 +1,391 @@
+diff --git a/tools/trading/krypto_bot/daytrading_autobot.py b/tools/trading/krypto_bot/daytrading_autobot.py
+index a9d8f54ec48915d35631c5436393eb6186f94338..c8f466f484c92a1de01a7554ca45c562118548f9 100644
+--- a/tools/trading/krypto_bot/daytrading_autobot.py
++++ b/tools/trading/krypto_bot/daytrading_autobot.py
+@@ -731,8 +731,15 @@ class PaperService:
+                         self.quit.set()
+                 self._worker_checkpoint()
+                 self.quit.wait(5)
+-        self.thread = threading.Thread(target=loop, name='papier-autobot', daemon=True)
+-        self.thread.start()
++        worker = threading.Thread(target=loop, name='papier-autobot', daemon=True)
++        # Der Watchdog prüft die Identität des Workers schon beim Start.
++        self.thread = worker
++        try:
++            worker.start()
++        except Exception:
++            if worker.ident is None:
++                self.thread = None
++            raise
+ 
+     def close(self):
+         self.quit.set()
+diff --git a/tools/trading/krypto_bot/daytrading_remote_setup.py b/tools/trading/krypto_bot/daytrading_remote_setup.py
+index 10bf65bf03cee5a1fe4a8072189fb8c8ac10d99c..6ddd3bb6e63abf3371dcbf12a148ada4f1903fac 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_setup.py
++++ b/tools/trading/krypto_bot/daytrading_remote_setup.py
+@@ -309,24 +309,57 @@ def previous_setup(origin, owner):
+         raise SetupError('FOREIGN_VIEW_UNIT_REFUSED')
+     if state.get('ActiveState') not in ('active', 'inactive', 'failed'):
+         raise SetupError('VIEW_UNIT_TRANSITION_IN_PROGRESS')
+-    return old, record, state.get('ActiveState') == 'active', enabled()
++    return old, record, state['ActiveState'], enabled()
+ 
+ 
+-def confirm_unit(python, origin, owner):
++def confirm_unit(python, origin, owner, active_state='active'):
+     state = properties(SERVICE)
+     expected = [python, '-B', str(ROOT / 'current/daytrading_remote_view.py'), '--origin', origin, '--owner', owner]
+-    if (state.get('LoadState') != 'loaded' or state.get('ActiveState') != 'active'
++    if (state.get('LoadState') != 'loaded' or state.get('ActiveState') != active_state
+             or state.get('FragmentPath') != str(UNITS / SERVICE) or state.get('DropInPaths')
+             or state.get('DynamicUser') != 'yes' or state.get('User') != 'aban-paper-view'
+             or command_args(state.get('ExecStart', '')) != expected or not enabled()):
+         raise SetupError('VIEW_UNIT_NOT_CONFIRMED')
+ 
+ 
++def recover_view(python, origin, owner, before):
++    """Nach ausdrücklichem --apply nur den eigenen fehlgeschlagenen Leser einmal starten."""
++    try:
++        confirm_unit(python, origin, owner, active_state='failed')
++        if serve_config() != before:
++            raise SetupError('VIEW_RECOVERY_PRECHECK_CHANGED')
++    except Exception:
++        raise SetupError('VIEW_RECOVERY_PRECHECK_NOT_CONFIRMED') from None
++    attempted_start = False
++    phase = 'RESET'
++    try:
++        run('systemctl', 'reset-failed', SERVICE)
++        phase = 'START'
++        # Auch ein Timeout kann einen bereits angenommenen Startauftrag bedeuten.
++        attempted_start = True
++        run('systemctl', 'start', SERVICE)
++        phase = 'HEALTH'
++        wait_ready(origin, owner)
++        phase = 'UNIT'
++        confirm_unit(python, origin, owner)
++        phase = 'SERVE'
++        if serve_config() != before:
++            raise SetupError('VIEW_RECOVERY_SERVE_CHANGED')
++    except Exception:
++        if attempted_start:
++            try:
++                run('systemctl', 'stop', SERVICE)
++            except Exception:
++                raise SetupError('VIEW_RECOVERY_FAILED_' + phase + '_STOP_NOT_CONFIRMED') from None
++        raise SetupError('VIEW_RECOVERY_FAILED_' + phase) from None
++
++
+ def configure(apply=False, owner=None):
+     python = validate_installation()
+     origin, owner = identity(json_command('tailscale', 'status', '--json'), owner)
+     raw = service_unit(python, origin, owner)
+-    old, record, was_active, was_enabled = previous_setup(origin, owner)
++    old, record, view_state, was_enabled = previous_setup(origin, owner)
++    was_active = view_state == 'active'
+     before = serve_config()
+     present = check_serve(before, origin, owned=record is not None)
+     if record is not None and not present:
+@@ -337,10 +370,17 @@ def configure(apply=False, owner=None):
+                 listener.bind(('127.0.0.1', 8782))
+             except OSError:
+                 raise SetupError('LOCAL_VIEW_PORT_ALREADY_USED') from None
+-    result = {'origin': origin, 'readOnly': True, 'paperOnly': True, 'ownerRestricted': True}
++    result = {'origin': origin, 'readOnly': True, 'paperOnly': True, 'ownerRestricted': True,
++              'viewState': view_state}
+     if not apply:
+         return {**result, 'result': 'CHECKED', 'configured': record is not None, 'viewActive': was_active}
+     if record is not None and old == raw:
++        if view_state == 'failed':
++            if not was_enabled:
++                raise SetupError('VIEW_FAILED_BUT_DISABLED_NO_RECOVERY')
++            recover_view(python, origin, owner, before)
++            return {**result, 'result': 'RECOVERED', 'viewState': 'active', 'viewActive': True,
++                    'enabled': True, 'httpsClientCheckPending': True}
+         # Eine später bewusst gestoppte/deaktivierte Ansicht nicht reaktivieren.
+         if was_active:
+             wait_ready(origin, owner)
+@@ -369,7 +409,8 @@ def configure(apply=False, owner=None):
+         payload = {'format': 'aban-private-paper-view', 'version': 1, 'origin': origin, 'owner': owner,
+                    'unitSha256': hashlib.sha256(raw).hexdigest()}
+         atomic_write(RECORD, json.dumps(payload, sort_keys=True).encode(), 0o600)
+-        return {**result, 'result': 'CONFIGURED', 'viewActive': True, 'httpsClientCheckPending': True}
++        return {**result, 'result': 'CONFIGURED', 'viewState': 'active', 'viewActive': True,
++                'httpsClientCheckPending': True}
+     except Exception as error:
+         try:
+             if route_attempted:
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index 2a7c195c300e34e74bee95f7d5b36c09c05eee0c..9e4d3aa1d3118c132b4db87506ce065cc824332c 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -100,39 +100,39 @@ class ServiceFixture(unittest.TestCase):
+ 
+ class ServiceTests(ServiceFixture):
+     def test_stalled_worker_does_not_feed_watchdog_while_status_is_available(self):
+-        self.service.command('start')
+-        first_fetch_started = threading.Event()
++        fetch_started = threading.Event()
+         release_fetch = threading.Event()
+-        analysis_seen = threading.Event()
++        fetch_completed = threading.Event()
++        finish_cycle = threading.Event()
+         watchdog = MagicMock(spec=A.SystemdWatchdog)
+ 
+         def fetch(symbol, kind):
+-            if not first_fetch_started.is_set():
+-                first_fetch_started.set()
+-                if not release_fetch.wait(3):
+-                    raise RuntimeError('Künstliche Abfrage blockiert.')
++            fetch_started.set()
++            if not release_fetch.wait(10):
++                raise RuntimeError('Künstliche Abfrage blockiert.')
+             return self.f.fetch(symbol, kind)
+ 
+-        def record_progress():
+-            if self.service.analysis_live:
+-                analysis_seen.set()
++        def cycle():
++            self.service._fetch_market('BTCUSDT', 'quote')
++            fetch_completed.set()
++            finish_cycle.wait(10)
+ 
+-        watchdog.checkpoint.side_effect = record_progress
+         self.service.fetch = fetch
+-        with patch.object(A.SystemdWatchdog, 'from_environment', return_value=watchdog):
++        with patch.object(A.SystemdWatchdog, 'from_environment', return_value=watchdog), patch.object(self.service, 'cycle', cycle):
+             self.service.start_thread()
+             try:
+-                self.assertTrue(first_fetch_started.wait(3))
++                self.assertTrue(fetch_started.wait(10))
+                 self.assertTrue(self.service.status()['available'])
+                 self.service._worker_checkpoint()  # Anfragen aus dem HTTP-Thread dürfen nicht melden.
+                 watchdog.checkpoint.assert_called_once_with()
+                 release_fetch.set()
+-                self.assertTrue(analysis_seen.wait(3))
+-                self.assertGreater(watchdog.checkpoint.call_count, 1)
++                self.assertTrue(fetch_completed.wait(10))
++                self.assertEqual(watchdog.checkpoint.call_count, 2)
+             finally:
+-                release_fetch.set()
+                 self.service.quit.set()
+-                self.service.thread.join(5)
++                release_fetch.set()
++                finish_cycle.set()
++                self.service.thread.join(10)
+ 
+     def test_disabled_by_default_and_no_network_while_idle(self):
+         self.service.cycle()
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_setup.py b/tools/trading/krypto_bot/test_daytrading_remote_setup.py
+index e6b657c0c51a325066aa7300ad5a5265046b3615..7224c1d932246d3778bbddd74179ade851bd69f9 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_setup.py
++++ b/tools/trading/krypto_bot/test_daytrading_remote_setup.py
+@@ -163,7 +163,8 @@ class SetupTests(unittest.TestCase):
+             def properties(name):
+                 exists = (units / S.SERVICE).exists()
+                 args = [PYTHON, '-B', str(root / 'current/daytrading_remote_view.py'), '--origin', ORIGIN, '--owner', OWNER]
+-                return {'LoadState': 'loaded' if exists else 'not-found', 'ActiveState': 'active' if state['active'] else 'inactive',
++                return {'LoadState': 'loaded' if exists else 'not-found',
++                        'ActiveState': 'failed' if state.get('failed') else 'active' if state['active'] else 'inactive',
+                         'FragmentPath': str(units / S.SERVICE) if exists else '', 'DropInPaths': '',
+                         'DynamicUser': 'yes', 'User': 'aban-paper-view', 'ExecStart': '{ argv[]=' + ' '.join(args) + ' ; }'}
+ 
+@@ -171,8 +172,10 @@ class SetupTests(unittest.TestCase):
+                 state['calls'].append(args)
+                 if args[:2] == ('systemctl', 'enable'): state['enabled'] = True
+                 if args[:2] == ('systemctl', 'disable'): state['enabled'] = False
+-                if args[:2] in (('systemctl', 'start'), ('systemctl', 'restart')): state['active'] = True
+-                if args[:2] == ('systemctl', 'stop'): state['active'] = False
++                if args[:2] == ('systemctl', 'reset-failed'): state['failed'] = False
++                if args[:2] in (('systemctl', 'start'), ('systemctl', 'restart')):
++                    state.update(active=True, failed=False)
++                if args[:2] == ('systemctl', 'stop'): state.update(active=False, failed=False)
+                 if args[:2] == ('tailscale', 'serve'):
+                     if args[-1] == 'off':
+                         state['serve'] = S.unrelated(state['serve'], ORIGIN)
+@@ -210,8 +213,138 @@ class SetupTests(unittest.TestCase):
+             state['calls'].clear(); probe.reset_mock()
+             result = S.configure(True)
+             self.assertFalse(result['viewActive']); self.assertFalse(result['enabled'])
++            self.assertEqual(result['viewState'], 'inactive')
+             self.assertFalse(state['calls']); probe.assert_not_called()
+ 
++    def test_failed_view_check_preserves_actual_state_without_recovery(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            result = S.configure(False)
++            self.assertEqual(result['result'], 'CHECKED')
++            self.assertEqual(result['viewState'], 'failed')
++            self.assertTrue(result['configured']); self.assertFalse(result['viewActive'])
++            self.assertFalse(state['calls']); probe.assert_not_called()
++            self.assertTrue(state['failed'])
++
++    def test_apply_recovers_only_enabled_registered_failed_view_once(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            original_route = copy.deepcopy(state['serve'])
++            original_unit = (units / S.SERVICE).read_bytes()
++            original_record = S.RECORD.read_bytes()
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            result = S.configure(True)
++            self.assertEqual((result['result'], result['viewState'], result['viewActive']), ('RECOVERED', 'active', True))
++            self.assertEqual(state['calls'], [('systemctl', 'reset-failed', S.SERVICE), ('systemctl', 'start', S.SERVICE)])
++            probe.assert_called_once_with(ORIGIN, OWNER)
++            self.assertEqual(state['serve'], original_route)
++            self.assertEqual((units / S.SERVICE).read_bytes(), original_unit)
++            self.assertEqual(S.RECORD.read_bytes(), original_record)
++            state['calls'].clear()
++            self.assertEqual(S.configure(True)['result'], 'ALREADY_CONFIGURED')
++            self.assertFalse(state['calls'])
++
++    def test_failed_disabled_view_must_not_be_reactivated(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True, enabled=False)
++            state['calls'].clear(); probe.reset_mock()
++            with self.assertRaisesRegex(S.SetupError, '^VIEW_FAILED_BUT_DISABLED_NO_RECOVERY$'):
++                S.configure(True)
++            self.assertFalse(state['calls']); probe.assert_not_called()
++
++    def test_changed_recovery_precheck_does_not_start_or_stop_anything(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            previous = S.properties
++            reads = 0
++            def changed_unit(name):
++                nonlocal reads
++                reads += 1
++                result = previous(name)
++                if reads == 2:
++                    result['User'] = 'unexpected-user'
++                return result
++            with patch.object(S, 'properties', side_effect=changed_unit):
++                with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_PRECHECK_NOT_CONFIRMED$'):
++                    S.configure(True)
++            self.assertFalse(state['calls']); probe.assert_not_called()
++
++    def test_serve_change_before_recovery_is_read_only_failure(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            changed = {**copy.deepcopy(state['serve']), 'unrelated': 'new'}
++            with patch.object(S, 'serve_config', side_effect=[copy.deepcopy(state['serve']), changed]):
++                with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_PRECHECK_NOT_CONFIRMED$'):
++                    S.configure(True)
++            self.assertFalse(state['calls']); probe.assert_not_called()
++
++    def test_recovery_health_failure_stops_only_attempted_view_start(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            original = (copy.deepcopy(state['serve']), (units / S.SERVICE).read_bytes(), S.RECORD.read_bytes())
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            probe.side_effect = S.SetupError('VIEW_OR_OWNER_AUTH_NOT_CONFIRMED')
++            with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_FAILED_HEALTH$'):
++                S.configure(True)
++            self.assertEqual(state['calls'], [('systemctl', 'reset-failed', S.SERVICE),
++                                             ('systemctl', 'start', S.SERVICE), ('systemctl', 'stop', S.SERVICE)])
++            self.assertFalse(state['active']); self.assertTrue(state['enabled'])
++            self.assertEqual((state['serve'], (units / S.SERVICE).read_bytes(), S.RECORD.read_bytes()), original)
++
++    def test_recovery_route_change_is_not_overwritten_and_attempt_is_stopped(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear()
++            def changed_while_starting(*args):
++                state['serve']['Web']['unrelated.example.ts.net:443'] = {'Handlers': {'/': {'Text': 'new'}}}
++            probe.side_effect = changed_while_starting
++            with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_FAILED_SERVE$'):
++                S.configure(True)
++            self.assertIn('unrelated.example.ts.net:443', state['serve']['Web'])
++            self.assertEqual(state['calls'][-1], ('systemctl', 'stop', S.SERVICE))
++            self.assertFalse(any(call[0] == 'tailscale' or call[-1] == S.BOT for call in state['calls']))
++
++    def test_failed_reset_never_reaches_start_or_stop(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear(); probe.reset_mock()
++            run = S.run
++            def fail_reset(*args, **kwargs):
++                if args[:2] == ('systemctl', 'reset-failed'):
++                    raise S.SetupError('LOCAL_COMMAND_FAILED')
++                return run(*args, **kwargs)
++            with patch.object(S, 'run', side_effect=fail_reset):
++                with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_FAILED_RESET$'):
++                    S.configure(True)
++            self.assertFalse(state['calls']); probe.assert_not_called()
++
++    def test_recovery_failed_stop_is_explicit(self):
++        with self.fixture() as (state, root, units, probe, listener):
++            S.configure(True)
++            state.update(active=False, failed=True)
++            state['calls'].clear()
++            probe.side_effect = S.SetupError('VIEW_OR_OWNER_AUTH_NOT_CONFIRMED')
++            run = S.run
++            def fail_stop(*args, **kwargs):
++                if args[:2] == ('systemctl', 'stop'):
++                    raise S.SetupError('LOCAL_COMMAND_FAILED')
++                return run(*args, **kwargs)
++            with patch.object(S, 'run', side_effect=fail_stop):
++                with self.assertRaisesRegex(S.SetupError, '^VIEW_RECOVERY_FAILED_HEALTH_STOP_NOT_CONFIRMED$'):
++                    S.configure(True)
++            self.assertEqual(state['calls'], [('systemctl', 'reset-failed', S.SERVICE), ('systemctl', 'start', S.SERVICE)])
++
+     def test_foreign_unit_fails_before_mutation(self):
+         with self.fixture() as (state, root, units, probe, listener):
+             (units / S.SERVICE).write_text('[Service]\nExecStart=/bin/other\n')
+diff --git a/tools/trading/krypto_bot/test_daytrading_worker_lifecycle.py b/tools/trading/krypto_bot/test_daytrading_worker_lifecycle.py
+index b6721d5409423f67bfe1f3cc280c3d37addec2e6..9dae1e0ac16d85364e3a443b7386ee6d63b37d54 100644
+--- a/tools/trading/krypto_bot/test_daytrading_worker_lifecycle.py
++++ b/tools/trading/krypto_bot/test_daytrading_worker_lifecycle.py
+@@ -1,6 +1,9 @@
+ """Papierworker-Lebenszyklus; künstliche Fehler und Loopback, keine Börsenabfragen."""
+ from contextlib import ExitStack
+ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
++from pathlib import Path
++import sqlite3
++from tempfile import TemporaryDirectory
+ from types import SimpleNamespace
+ import threading
+ import unittest
+@@ -95,6 +98,32 @@ class WorkerCheckTests(unittest.TestCase):
+         finally:
+             service.quit.set();service.thread.join(timeout=2)
+ 
++    def test_failed_thread_start_allows_database_and_owner_cleanup(self):
++        with TemporaryDirectory() as directory:
++            database = Path(directory) / 'paper.sqlite3'
++            lock_path = str(database) + '.lock'
++            # Echte Ressourcen der Testinstanz ohne vorgelagerte Node-Berechnung.
++            service = A.PaperService.__new__(A.PaperService)
++            service.thread = None
++            service.quit = threading.Event()
++            service.db = sqlite3.connect(database)
++            service.owner = A.SingleOwner(lock_path)
++            try:
++                failure = RuntimeError("can't start new thread")
++                with patch.object(threading.Thread, 'start', side_effect=failure):
++                    with self.assertRaises(RuntimeError) as caught:
++                        service.start_thread()
++                self.assertIs(caught.exception, failure)
++                service.close()
++                with self.assertRaises(sqlite3.ProgrammingError):
++                    service.db.execute('SELECT 1')
++                A.SingleOwner(lock_path).close()
++            finally:
++                if not service.owner.file.closed:
++                    # Der injizierte Start hat keinen nativen Thread erzeugt.
++                    service.thread = None
++                    service.close()
++
+     def test_real_http_loop_exits_on_dead_worker_without_shutdown_deadlock(self):
+         class Handler(BaseHTTPRequestHandler):
+             def log_message(self,*args):pass
