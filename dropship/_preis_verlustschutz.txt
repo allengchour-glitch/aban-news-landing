@@ -412382,3 +412382,12 @@
 56105963258241	heben	35.90	42.90	34.22	2026-12-03	casual-sneaker-herren-7a9370
 56105963291009	heben	35.90	42.90	34.22	2026-12-03	casual-sneaker-herren-7a9370
 56105963323777	heben	35.90	42.90	34.22	2026-12-03	casual-sneaker-herren-7a9370
+56111317221761	heben	34.90	37.90	29.80	2026-12-03	wasserdichte-hard-shell-bauchtasche-fur-herren-999040
+56115552518529	heben	35.90	38.90	30.74	2026-12-03	direktzerstaubendes-locken-glatteisen-43748a
+56124382740865	heben	32.90	34.90	28.01	2026-12-03	baby-freizeitschuhe-aus-canvas-fur-madchen-313152
+56124383003009	heben	32.90	34.90	28.01	2026-12-03	baby-freizeitschuhe-aus-canvas-fur-madchen-313152
+56128997425537	heben	33.90	34.90	27.76	2026-12-03	goldfarbene-slipper-mit-spitzer-zehenpartie-627900
+56128997458305	heben	33.90	35.90	28.09	2026-12-03	goldfarbene-slipper-mit-spitzer-zehenpartie-627900
+56128997491073	heben	34.90	35.90	28.42	2026-12-03	goldfarbene-slipper-mit-spitzer-zehenpartie-627900
+56128997556609	heben	35.90	36.90	29.07	2026-12-03	goldfarbene-slipper-mit-spitzer-zehenpartie-627900
+56131188130177	heben	35.90	36.90	29.04	2026-12-03	outdoor-rucksack-fur-herren-620416
