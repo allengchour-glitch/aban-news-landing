@@ -30,15 +30,15 @@
   ],
   "handle": "ouhoe-einweg-handwarmer-842434"
  },
- "gid://shopify/Product/15450835943809": {
+ "gid://shopify/Product/15449127420289": {
   "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
+   "wichteln",
+   "wichtelgeschenk",
+   "wichtelgeschenke",
+   "mitbringsel",
+   "kleines geschenk"
   ],
-  "handle": "winter-hai-slippers-flauschige-hausschuhe-478720"
+  "handle": "kuscheltier-schottisches-hochlandrind-604400"
  },
  "gid://shopify/Product/15450848493953": {
   "begriffe": [
@@ -343,15 +343,15 @@
   ],
   "handle": "3-in-1-powerbank-mit-ac-stecker-10-000-mah-652800"
  },
- "gid://shopify/Product/15483934900609": {
+ "gid://shopify/Product/15483934441857": {
   "begriffe": [
-   "wichteln",
-   "wichtelgeschenk",
-   "wichtelgeschenke",
-   "mitbringsel",
-   "kleines geschenk"
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
   ],
-  "handle": "beruhigendes-kuscheltier-608200"
+  "handle": "winterschlupfer-702976"
  },
  "gid://shopify/Product/15484908929409": {
   "begriffe": [
@@ -565,16 +565,6 @@
   ],
   "handle": "gestreiftes-sommer-sportshirt-fur-herren-631500"
  },
- "gid://shopify/Product/15511944626561": {
-  "begriffe": [
-   "geschenk für frau",
-   "geschenk für sie",
-   "geschenke für frauen",
-   "geschenk für freundin",
-   "geschenk für mama"
-  ],
-  "handle": "husky-nap-pillow-kuscheldecke-840512"
- },
  "gid://shopify/Product/15512281612673": {
   "begriffe": [
    "handwärmer",
@@ -769,5 +759,15 @@
    "duftkerzen"
   ],
   "handle": "aromatherapie-lampe-mit-duftkerze-und-rauchers-170176"
+ },
+ "gid://shopify/Product/16756036403591": {
+  "begriffe": [
+   "geschenk für frau",
+   "geschenk für sie",
+   "geschenke für frauen",
+   "geschenk für freundin",
+   "geschenk für mama"
+  ],
+  "handle": "kariertes-imitationskaschmir-schal-130-150-cm-602500"
  }
 }
