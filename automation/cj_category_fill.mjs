@@ -758,8 +758,9 @@ for(const [cat,label] of grp.cats){
    // Grenze (27.08.: die billigste Variante ist nie die, die CJ schickt).
    if(grp.maxG){ const gwS=String(versandGewicht(p.productWeight, p.packingWeight, p.variantWeight)||''); const gwM=gwS.match(/[\d.]+/g)||[];
      const gw=gwM.length?Math.max(...gwM.map(Number)):0; if(gw>grp.maxG){console.log('  skip(gewicht)',gw+'g',nm.slice(0,40));continue;} }
-   // MOQ-Wache (auch FAST): nur ORDINARY/DIY = einzeln bestellbar (list liefert productType mit)
-   const pt=p.productType||''; if(pt&&pt!=='ORDINARY_PRODUCT'&&pt!=='DIY_PRODUCT')continue;
+   // MOQ-Wache (auch FAST): nur ORDINARY = einzeln bestellbar (list liefert productType mit).
+   // 03.12.2026 (Landeseiten-QA B04): DIY_PRODUCT bewusst NICHT mehr — CJ-Personalisierungsware (Foto/Name/Gravur), der Shop hat keinen Eingabeweg und cj_order_engine gibt keinen Wunsch an CJ weiter.
+   const pt=p.productType||''; if(pt&&pt!=='ORDINARY_PRODUCT')continue;
    const FAST=process.env.FAST==='1';
    if(!FAST && !kontingentFrei()){ kiLeer=true; zeigerBehalten=true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
    let d, imgs;

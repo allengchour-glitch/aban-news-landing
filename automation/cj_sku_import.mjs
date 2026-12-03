@@ -346,7 +346,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
         // MOQ-Wache (2026-07-11, User-Fund VerveBuds MOQ 10): NUR ORDINARY_PRODUCT (CJ-Lager, Einzel-Dropship
         // MOQ 1). SUPPLIER_SHIPPED_PRODUCT/SUPPLIER_PRODUCT = Lieferant-Direkt, oft MOQ>1 → nicht einzeln fulfillbar.
         const pt = cand.productType || '';
-        if (pt && pt !== 'ORDINARY_PRODUCT' && pt !== 'DIY_PRODUCT') { continue; }
+        // 03.12.2026 (Landeseiten-QA B04): DIY_PRODUCT = CJ-Personalisierungsware (customizationVersion, Foto/Name/Gravur der Kundin). Der Shop hat keinen Eingabeweg und
+        // cj_order_engine gibt keinen Kundenwunsch an CJ weiter → gar nicht erst importieren (alle 16 DIY-Einträge im CJ-Cache waren Personalisierungsware; Grind v2 auf main sperrt dieselbe Klasse).
+        if (pt && pt !== 'ORDINARY_PRODUCT') { continue; }
         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
       }
