@@ -413685,3 +413685,4 @@
 55877779718529	heben	28.90	36.90	29.16	2026-12-03	intim-pflegeserum-fur-frauen-788290
 55878307381633	heben	30.90	31.90	25.50	2026-12-03	profi-haarglatter-mit-touchscreen-607800
 56158200791425	heben	31.90	39.90	31.99	2026-12-03	kuschelige-decke-aus-polyester-mit-kissenbezug-628800
+55878318227841	heben	30.90	31.90	25.31	2026-12-03	multifunktionaler-haarschneider-fur-herren-611200
