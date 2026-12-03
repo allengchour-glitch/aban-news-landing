@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-03T14:40:42Z",
+ "zeit": "2026-12-03T14:46:25Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -526,7 +526,7 @@
    "soll": {
     "preisfrage": true,
     "ab": "CHF 15.90",
-    "bis": "CHF 67.90",
+    "bis": "CHF 80.90",
     "median": "CHF 28.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
@@ -549,9 +549,7 @@
     "bis_einstieg": "CHF 80.90",
     "median": "CHF 28.90"
    },
-   "befunde": [
-    "lockenstaebe: bis-Preis (CHF 67.90 → CHF 80.90)"
-   ]
+   "befunde": []
   },
   "wasserfester-schmuck": {
    "block": true,
@@ -1848,8 +1846,8 @@
    "soll": {
     "preisfrage": true,
     "ab": "CHF 19.90",
-    "bis": "CHF 329.90",
-    "median": "CHF 36.40",
+    "bis": "CHF 160.90",
+    "median": "CHF 35.90",
     "teilpreise_ungeprueft": [],
     "anteil": [],
     "unter": [
@@ -1871,9 +1869,7 @@
     "bis_einstieg": "CHF 95.90",
     "median": "CHF 35.90"
    },
-   "befunde": [
-    "yogamatten-fitnessmatten: bis-Preis (CHF 329.90 → CHF 160.90)"
-   ]
+   "befunde": []
   },
   "geschenke-unter-50-franken": {
    "block": true,
@@ -1890,9 +1886,9 @@
     "anteil": [],
     "unter": [
      {
-      "wer": "alle",
+      "wer": "fast alle",
       "grenze": 5000,
-      "satz": "alle Artikel starten unter CHF 50"
+      "satz": "fast alle Artikel starten unter CHF 50"
      }
     ],
     "erreichen": [],
@@ -1907,9 +1903,7 @@
     "bis_einstieg": "CHF 54.90",
     "median": "CHF 39.90"
    },
-   "befunde": [
-    "geschenke-unter-50-franken: «alle … unter CHF 50.00» (100 % → 98 %)"
-   ]
+   "befunde": []
   },
   "auto-schluessel-etuis": {
    "block": true,
@@ -1946,7 +1940,7 @@
   "futterautomat-fur-katze-527488"
  ],
  "bloecke": 65,
- "abweichungen": 3,
+ "abweichungen": 0,
  "geprueft": 66,
- "dauer_s": 85.9
+ "dauer_s": 35.6
 }
