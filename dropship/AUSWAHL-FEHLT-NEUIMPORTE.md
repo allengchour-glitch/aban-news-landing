@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 10:57 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 11:59 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 162 · **97 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 80, teilweise: 11, keine: 6; Preisspanne > 2×: 30) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 164 · **99 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 11, keine: 6; Preisspanne > 2×: 30) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -45,6 +45,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
+| PU-Leder Kartenaufbewahrung mit Reissverschluss (`pu-leder-kartenaufbewahrung-mit-reissverschlus-617400`) | 8 | 8 | 6.77–7.81 | 38.90 | Black 4 Grid, Dark Blue 4 Grids, White 4 Grid, Black 6 Grid |
 | Sporttasche für Fitness und Basketball (`sporttasche-fur-fitness-und-basketball-13907b`) | 7 | 7 | 4.53–5.06 | 22.90 | Dark Blue, Blue, T9 Upgraded Black and White, T9wetdryseparationblackandwhit |
 | Rucksack 35 + 5 L, reissfestes Nylon (`rucksack-35-5-l-reissfestes-nylon-978432`) | 6 | 6 | 22.89–61.39 | 95.90 | Dark green-35Add5L, Red-35Add5L, Orange-35Add5L, Black-35Add5L |
 | LED-Schreibtischlampe mit Sensor (`led-schreibtischlampe-mit-sensor-3aaf0f`) | 6 | 6 | 8.29–30.73 | 50.90 | 2pcs Coffee, 3pcs Coffee, 2pcs White, 3pcs White |
@@ -77,6 +78,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
+| Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`) | 4 | 4 | 2.48–3.25 | 33.90 | White Single Layer, Orange Single Layer, White Double Layer, Orange Double Layer |
 | Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`) | 3 | 3 | 23.88–23.88 | 42.90 | Red, Light Grey, Water Blue |
 | Malerroboter für Kinder – Lernhilfe beim Zeichnen (`malerroboter-fur-kinder-lernhilfe-beim-zeichne-a476ac`) | 3 | 3 | 49.42–49.42 | 89.90 | English version-USB, Standard version-USB, Ultimate version-USB |
 | Ergonomische kabelgebundene Maus mit RGB (`ergonomische-kabelgebundene-maus-mit-rgb-298646`) | 3 | 3 | 12.11–14.81 | 29.90 | Innocence, Symphony, Standard |

@@ -412696,3 +412696,12 @@
 55884468257153	heben	25.90	26.90	21.09	2026-12-03	spitzschuh-slingback-pumps-gr-40-43-fruhjahr-s-603300
 55884505842049	heben	30.90	31.90	24.94	2026-12-03	damen-herbstschuhe-grossen-35-42-605200
 55884506104193	heben	30.90	31.90	24.94	2026-12-03	damen-herbstschuhe-grossen-35-42-605200
+55887230960001	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55887231418753	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55887231877505	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55887232336257	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55887232795009	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55887233253761	heben	27.90	28.90	22.42	2026-12-03	handgenahte-damen-freizeitschuhe-mit-weicher-s-620000
+55923961594241	heben	33.90	34.90	27.60	2026-12-03	titan-milchtopf-630600
+56033000522113	heben	33.90	34.90	27.33	2026-12-03	butyl-dichtungsband-fur-dach-und-aussenbereich-608800
+56073978020225	heben	33.90	34.90	27.55	2026-12-03	digitaler-drehmomentschlussel-17-340-nm-618600
