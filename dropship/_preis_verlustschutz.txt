@@ -414482,3 +414482,15 @@
 55879792886145	heben	26.90	27.90	21.61	2026-12-03	retro-distressed-denim-jacke-mit-schulterpolst-625300
 56169321660801	heben	28.90	31.90	25.36	2026-12-03	kissenbezug-aus-hochwertiger-wolle-gestreift-9b832c
 56197912625537	heben	29.90	31.90	25.02	2026-12-03	tiefe-servierplatte-aus-steinzeug-mit-hanfseil-898304
+56217252987265	heben	29.90	46.90	37.34	2026-12-03	herzformiger-perlenvorhang-aus-acryl-785216
+56217276121473	heben	29.90	43.90	35.17	2026-12-03	silikonkissen-fur-kinder-mit-wirbelsaulenstutz-623500
+56217365184897	heben	29.90	38.90	30.56	2026-12-03	rutschfester-futternapf-fur-haustiere-ec8b79
+56217134694785	sperren	29.90	81.90	66.25	2026-12-03	latex-nackenkissen-mit-konturform-c2df3c
+15523920904577	draft				2026-12-03	latex-nackenkissen-mit-konturform-c2df3c
+56217490227585	heben	29.90	52.90	42.41	2026-12-03	bizeps-trainingsboard-675072
+56217365676417	sperren	29.90	73.90	59.16	2026-12-03	mini-telefon-baustein-spielzeug-544192
+15523953312129	draft				2026-12-03	mini-telefon-baustein-spielzeug-544192
+56217907102081	sperren	28.90	83.90	67.75	2026-12-03	sofa-kissenbezug-aus-weichem-lambswolle-635700
+15524021993857	draft				2026-12-03	sofa-kissenbezug-aus-weichem-lambswolle-635700
+56217908576641	sperren	29.90	60.90	48.41	2026-12-03	verdickter-lammwoll-sofabezug-634200
+15524023173505	draft				2026-12-03	verdickter-lammwoll-sofabezug-634200
