@@ -25,6 +25,8 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | «Haltungskorrektur für den Rücken»: Galeriebilder mit «Medical Grade», «Scoliosis», «drug regulatory bureau filing», Vorher/Nachher | 4 von 9 Bildern gelöscht (Variantenbild «Offene Schulter Schwarz» auf Bild 8 umgehängt); Bilder/Zuordnung vorher in `dropship/landeseiten-qa-0312-haltung-vorher.json` | einmalig | Bilder aus der CJ-Galerie neu laden |
 | FR-Warenkorb: «Droits de douane et taxes inclus» (DE sagt es nicht, der Shop kann es nicht zusichern) | 15 FR-Zeichenketten `content.*` auf «Prix en CHF. …» | `fr_zoll_text_0312.py` (alte Werte `dropship/fr-zoll-text-0312-liste.json`) | `--zurueck` |
 | «Personalisiertes Boho Foto-Wandbild»: Text verlangt Foto-Upload, Formular hat kein Feld (0 Bestellungen) | DRAFT + Tag `personalisierung-ohne-upload-0312` (in `cj_versand_ch_revive.RISIKO`, damit kein Rückholer es aktiviert) | einmalig | Status ACTIVE, sobald ein Upload-Weg steht |
+| FR-Ankündigungsleiste: heutige Weihnachts-Meldung deutsch, 2 Links auf deutsche Pfade, 4 Zeilen veraltet | 7 FR-Übersetzungen (Text + Link `xmas`, Link `gk`, Zeilen 1/3/4/5) | `fr_banner_0312.py` | zusätzlich unter neuem Schlüssel; nach Rückbau 25.12. wirkungslos |
+| «Neuheiten 2026» versprach «alle Produkte der letzten 7 Tage» (25'787 Treffer, Regel Tag `neuheit` wird nie abgeräumt) | Satz ehrlich umformuliert («Neuheiten … Neue Artikel kommen laufend dazu»), alt/neu in `dropship/landeseiten-qa-0312-neuheiten-text.json` | einmalig (collectionUpdate) | Text aus der JSON zurück |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)
