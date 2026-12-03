@@ -1,25 +1,26 @@
-# Preis-Verlustschutz — scharf 2026-12-03 01:40 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 01:47 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **15** · Varianten gehoben: **351** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.17× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 15 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **16** · Varianten gehoben: **343** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.21× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 16 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Retro Langarmshirt mit Stehkragen | 18.90 | 16.74 | **21.90** | 1.16× |
-| Leinen-Langarmshirt mit Stehkragen und Knöpfen | 17.90 | 15.97 | **20.90** | 1.17× |
-| Herren Langarmshirt mit Patchwork | 18.90 | 16.24 | **20.90** | 1.11× |
-| Herren-Hemd aus Leinen-Polyester-Mix mit Stehkra | 18.90 | 15.29 | **19.90** | 1.05× |
-| Freizeit-Oberteil mit Print | 19.90 | 16.00 | **20.90** | 1.05× |
-| Damenkleid – Elegantes, leichtes Sommerkleid | 19.90 | 16.81 | **21.90** | 1.10× |
-| Leoparddruck Stiletto Sandalen für Damen | 17.90 | 15.46 | **19.90** | 1.11× |
-| Boho Vintage Cutout Flache Strand-Sandalen | 19.90 | 16.22 | **20.90** | 1.05× |
-| Hohe Sandalen mit 6-8 cm Absatz | 20.90 | 19.63 | **24.90** | 1.19× |
-| Setzzehen-Flachpantoffeln für Damen | 16.90 | 13.54 | **17.90** | 1.06× |
-| Freizeitschuhe mit Schnürung | 17.90 | 22.02 | **27.90** | 1.56× |
-| Atmungsaktive rutschfeste Kletterschuhe | 20.90 | 18.25 | **22.90** | 1.10× |
-| Sneaker mit Farbmuster | 19.90 | 24.67 | **30.90** | 1.55× |
-| Rutschfeste Prinzessin-Schuhe für Mädchen | 17.90 | 14.43 | **18.90** | 1.06× |
-| Winter-Babystiefel mit weicher Sohle | 19.90 | 16.38 | **20.90** | 1.05× |
+| Langes Kleid mit V-Ausschnitt und Bindegürtel | 17.90 | 14.68 | **18.90** | 1.06× |
+| Gemustertes ärmelloses Kleid mit Taschen | 19.90 | 16.14 | **20.90** | 1.05× |
+| Samtkleid mit Laternenärmeln | 20.90 | 18.56 | **23.90** | 1.14× |
+| Champagnerfarbene Satinbluse mit Schleife | 18.90 | 15.24 | **19.90** | 1.05× |
+| College-Jacke mit Baseballkragen für Herren | 17.90 | 18.10 | **22.90** | 1.28× |
+| Männer Weste ohne Ärmel – Casual | 20.90 | 16.76 | **21.90** | 1.05× |
+| Atmungsaktive Mesh-Sneaker | 20.90 | 21.07 | **26.90** | 1.29× |
+| Schlichte weisse Sneaker mit dickem Boden | 16.90 | 20.91 | **26.90** | 1.59× |
+| Freizeitsnecker Herren, low-top, grau | 16.90 | 18.63 | **23.90** | 1.41× |
+| Männer Polo Shirt Langarm, einfarbig, Slim Fit | 17.90 | 14.39 | **18.90** | 1.06× |
+| Langarmshirt mit Druck aus Polyester | 19.90 | 17.63 | **22.90** | 1.15× |
+| Langarmshirt aus Baumwollmischung | 18.90 | 15.21 | **19.90** | 1.05× |
+| Kapuzen-Zipup Jacke mit 3D-Druck | 18.90 | 17.55 | **22.90** | 1.21× |
+| Graffiti Pullover Hoodie für Herren | 17.90 | 14.67 | **18.90** | 1.06× |
+| Herren-Kapuzenpullover, halbtransparent | 18.90 | 16.51 | **20.90** | 1.11× |
+| Herren-Kapuzenhemd mit Fleece-Futter | 20.90 | 19.20 | **24.90** | 1.19× |
