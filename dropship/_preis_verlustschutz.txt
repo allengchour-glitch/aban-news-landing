@@ -408272,3 +408272,12 @@
 67843253076359	heben	18.90	22.90	18.16	2026-12-03	wasserdichter-hundeoverall-624200
 67843253109127	heben	18.90	23.90	18.49	2026-12-03	wasserdichter-hundeoverall-624200
 67843253141895	heben	18.90	23.90	18.82	2026-12-03	wasserdichter-hundeoverall-624200
+67843080946055	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843080978823	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843081011591	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843081044359	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843081077127	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843081109895	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843081142663	heben	18.90	20.90	16.42	2026-12-03	multifunktionaler-outdoor-bauchbeutel-627500
+67843014164871	heben	19.90	22.90	18.01	2026-12-03	haarverlangerungs-set-mit-temperaturregelung-818432
+67843014197639	heben	19.90	22.90	18.01	2026-12-03	haarverlangerungs-set-mit-temperaturregelung-818432
