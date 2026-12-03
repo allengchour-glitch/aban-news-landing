@@ -1,0 +1,1 @@
+2026-12-03 stahlkuchengerate-set-6-8-stuck-827008 gedraftet (Küchenmesser + Obstmesser im Set, Titel ohne Klingenwort; Befund b8b-10 der Landeseiten-QA). Rückweg: status ACTIVE + Tags handklinge-kein-ch-versand, cj-nicht-versendbar-ch entfernen.
