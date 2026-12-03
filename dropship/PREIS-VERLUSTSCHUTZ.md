@@ -1,21 +1,28 @@
-# Preis-Verlustschutz — scharf 2026-12-03 09:14 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 09:19 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **11** · Varianten gehoben: **23** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **18** · Varianten gehoben: **28** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.02× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 11 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 18 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Ultraschall-Luftbefeuchter mit Aromatherapie | 25.90 | 21.55 | **26.90** | 1.04× |
-| Silberne Chunky Dad-Sneaker im Colorblock-Design | 42.90 | 35.67 | **44.90** | 1.05× |
-| Hochtouren-Stiefel | 48.90 | 39.45 | **49.90** | 1.02× |
-| Pinguin-Schwimmring mit Sonnensegel | 48.90 | 39.53 | **49.90** | 1.02× |
-| Kissen Libelle & Bambus im China-Stil | 15.90 | 15.19 | **19.90** | 1.25× |
-| Leisure Computer Rucksack – Schwarz | 48.90 | 39.74 | **49.90** | 1.02× |
-| Multifunktionaler Militär-Rucksack 45 L | 48.90 | 39.49 | **49.90** | 1.02× |
-| Tagesrucksack mit passendem Design | 48.90 | 39.72 | **49.90** | 1.02× |
-| Sofakissen 70×70 cm Chenille rutschfest | 48.90 | 39.58 | **49.90** | 1.02× |
-| Komplettes Make-up-Set inkl. Aufbewahrungstasche | 48.90 | 39.67 | **49.90** | 1.02× |
-| Wasserdichte Business-Reiserucksack 20-35 L | 48.90 | 39.56 | **49.90** | 1.02× |
+| Herren Umhängetasche für Sport & Freizeit | 47.90 | 38.76 | **48.90** | 1.02× |
+| DIY Miniatur-Villa "Provence Cottage" mit Musik | 47.90 | 38.77 | **48.90** | 1.02× |
+| Blumen Twill Baumwollstoff für Kinder | 47.90 | 38.94 | **48.90** | 1.02× |
+| Hundeleine aus Edelstahl | 47.90 | 41.72 | **51.90** | 1.08× |
+| V30 Banknotenzähler für diverse Währungen | 47.90 | 38.79 | **48.90** | 1.02× |
+| Black Diamond Kartenbox aus Aluminium | 47.90 | 38.99 | **48.90** | 1.02× |
+| Business Laptop Rucksack mit Luftpolster-Trägern | 47.90 | 38.75 | **48.90** | 1.02× |
+| Automatischer Trinkbrunnen für Haustiere, 1.5L | 47.90 | 39.10 | **48.90** | 1.02× |
+| Business Rucksack für Reise und Alltag | 47.90 | 38.88 | **48.90** | 1.02× |
+| Induktionskochfeld Smart Cooking | 47.90 | 39.28 | **48.90** | 1.02× |
+| Bausteine Modell Brandenburger Tor für Kinder | 47.90 | 76.12 | **94.90** | 1.98× |
+| C-Band und Ku-Band Empfänger-Tuner | 47.90 | 39.16 | **48.90** | 1.02× |
+| Taktischer Wanderrucksack mit Wasserbehälter | 47.90 | 38.84 | **48.90** | 1.02× |
+| Rucksack für Alltag und Computer | 47.90 | 38.94 | **48.90** | 1.02× |
+| Robuster Outdoor-Rucksack 36-55L | 47.90 | 38.91 | **48.90** | 1.02× |
+| Luminöser Skelet-Rucksack 20-35 L | 47.90 | 38.86 | **48.90** | 1.02× |
+| Rolltop-Rucksack in Schwarz oder Braun | 47.90 | 38.93 | **48.90** | 1.02× |
+| Krokodil Sheriff Baustein-Modell | 47.90 | 38.97 | **48.90** | 1.02× |
