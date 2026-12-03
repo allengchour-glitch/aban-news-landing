@@ -1,6 +1,6 @@
 # Preisvergleich mit dem Schweizer Markt (Firecrawl)
 
-Stand 02.12.2026 00:24 UTC · 145 Produkte geprüft, 139 mit vergleichbaren Angeboten. Vergleich = Median der Angebote gleicher Art (CHF; EUR × 0.94 geschätzt). Nur Hinweis — Preise ändert dieses Werkzeug nicht; nie unter EK + Verlustschutz.
+Stand 03.12.2026 00:17 UTC · 145 Produkte geprüft, 139 mit vergleichbaren Angeboten. Vergleich = Median der Angebote gleicher Art (CHF; EUR × 0.94 geschätzt). Nur Hinweis — Preise ändert dieses Werkzeug nicht; nie unter EK + Verlustschutz.
 
 ## Deutlich teurer als der Markt (≥ 25 %): 37
 
