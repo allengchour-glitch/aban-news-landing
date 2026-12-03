@@ -1,0 +1,511 @@
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.css b/tools/trading/krypto_bot/daytrading_remote_view.css
+index bc96255e78934b2e71fe6b04e4a1bdcdc602ca1a..51090abeb469e2e5223ad4a19f4031fc2cdfe9ae 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.css
++++ b/tools/trading/krypto_bot/daytrading_remote_view.css
+@@ -459,6 +459,41 @@ h1, h2, p {
+   overflow-wrap: anywhere;
+ }
+ 
++.hold-panel {
++  padding: 14px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: #101f2e;
++}
++
++.hold-results, .hold-position-meta {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 10px;
++  margin-top: 12px;
++}
++
++.hold-results > div, .hold-position-meta > div {
++  min-width: 0;
++}
++
++.hold-results dt {
++  min-height: 33px;
++}
++
++.hold-results dd {
++  font-size: 21px;
++  font-weight: 700;
++}
++
++.hold-position-meta dd {
++  font-size: 13px;
++}
++
++.hold-panel .note:last-child {
++  margin-bottom: 0;
++}
++
+ .history-jump {
+   display: inline-flex;
+   align-items: center;
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.html b/tools/trading/krypto_bot/daytrading_remote_view.html
+index fb05f0277d4b0b66bd3a3a924a7f1c981ac023b3..982f2d0ce09c3029b5c137d75c66f98b4e47ce5f 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.html
++++ b/tools/trading/krypto_bot/daytrading_remote_view.html
+@@ -30,10 +30,10 @@
+     <dl class="metrics">
+       <div class="metric"><dt>Abgeschlossen netto</dt><dd id="remote-closed-net">—</dd></div>
+       <div class="metric"><dt>Offen netto</dt><dd id="remote-open-net">—</dd></div>
+-      <div class="metric"><dt>Abgeschlossene Trades</dt><dd id="remote-closed-count">—</dd></div>
+-      <div class="metric"><dt>Gebuchte Gebühren</dt><dd id="remote-fees">—</dd></div>
++      <div class="metric"><dt>Strategie-Abschlüsse</dt><dd id="remote-closed-count">—</dd></div>
++      <div class="metric"><dt>Strategie-Gebühren</dt><dd id="remote-fees">—</dd></div>
+     </dl>
+-    <p class="note">Netto enthält die modellierten Gebühren bereits. Offenes Netto ist eine laufende Papierbewertung. „—“ bedeutet nicht bestätigt.</p>
++    <p class="note">Nur Strategie-Trades, ohne BTC-Dauerposition. Netto enthält die modellierten Gebühren bereits. Offenes Netto ist eine laufende Papierbewertung. „—“ bedeutet nicht bestätigt.</p>
+     <a class="history-jump" href="#remote-history">Ergebnisverlauf ansehen →</a>
+   </section>
+   <section id="remote-wallet" class="wallet-panel" aria-labelledby="remote-wallet-title" hidden>
+@@ -42,13 +42,30 @@
+     <p class="note">Das gemeinsame Konto hat einen eigenen Startzeitpunkt. Sein Ergebnis ist getrennt von der gesamten Strategiehistorie.</p>
+   </section>
+   <section id="remote-positions" aria-labelledby="remote-position-title">
+-    <div class="section-heading"><h2 id="remote-position-title">Offene Positionen</h2><span id="remote-position-count">—</span></div>
+-    <p id="remote-position-status" class="note">Positionen noch nicht bestätigt.</p>
++    <div class="section-heading"><h2 id="remote-position-title">Offene Strategiepositionen</h2><span id="remote-position-count">—</span></div>
++    <p id="remote-position-status" class="note">Strategiepositionen noch nicht bestätigt.</p>
+     <div id="remote-position-list" class="position-list"></div>
+   </section>
++  <section id="remote-hold" class="hold-panel" aria-labelledby="remote-hold-title">
++    <div class="section-heading"><h2 id="remote-hold-title">BTC-Dauerposition</h2><span id="remote-hold-state">Nicht bestätigt</span></div>
++    <p id="remote-hold-status" class="note">Das separate BTC-Papierkonto wird geprüft.</p>
++    <div id="remote-hold-values" hidden>
++      <dl class="hold-results">
++        <div><dt>Offen netto · Papier-USDT</dt><dd id="remote-hold-open-net">—</dd></div>
++        <div><dt>Abgeschlossen netto · Papier-USDT</dt><dd id="remote-hold-closed-net">—</dd></div>
++      </dl>
++      <dl id="remote-hold-position" class="hold-position-meta" hidden>
++        <div><dt>Einstiegskurs · USDT</dt><dd id="remote-hold-entry">—</dd></div>
++        <div><dt>Einsatz · Papier-USDT</dt><dd id="remote-hold-amount">—</dd></div>
++      </dl>
++      <p id="remote-hold-time" class="note"></p>
++      <p id="remote-hold-count" class="note"></p>
++    </div>
++    <p class="note">Eigenes BTC-Long-Papierkonto, getrennt von Strategie-Trades und gemeinsamem Papierkonto. Netto enthält modellierte Gebühren.</p>
++  </section>
+   <section id="remote-history" class="history-panel" aria-labelledby="remote-history-title">
+     <div class="section-heading">
+-      <div><h2 id="remote-history-title">Dein Ergebnisverlauf</h2><p class="note">Abgeschlossene Papiertrades nach Kosten</p></div>
++      <div><h2 id="remote-history-title">Dein Ergebnisverlauf</h2><p class="note">Abgeschlossene Strategie-Trades nach Kosten</p></div>
+       <button id="remote-history-load" type="button">Bericht laden</button>
+     </div>
+     <p id="remote-history-status" class="note" role="status">Lädt erst auf Knopfdruck. Der Bericht prüft das gespeicherte Abschlussjournal.</p>
+@@ -75,7 +92,7 @@
+     <p class="note">Papier-USDT · Die Kurve zeigt abgeschlossene Ergebnisse, keinen Kontowert und keine Rendite. Das gemeinsame Papierkonto hat einen eigenen Startzeitpunkt. Tage ohne Abschluss belegen keinen durchgehenden Botbetrieb.</p>
+   </section>
+   <section id="money-history" aria-labelledby="remote-trades-title">
+-    <div class="section-heading"><h2 id="remote-trades-title">Letzte Abschlüsse</h2><span>Netto · Papier-USDT</span></div>
++    <div class="section-heading"><h2 id="remote-trades-title">Letzte Strategie-Abschlüsse</h2><span>Netto · Papier-USDT</span></div>
+     <p id="remote-trade-status" class="note">Abschlüsse noch nicht bestätigt.</p>
+     <ol id="remote-trade-list" class="trade-list"></ol>
+   </section>
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.js b/tools/trading/krypto_bot/daytrading_remote_view.js
+index 54034cd075ac6b4ab13106e695119934aaaa147b..1e978c8e41bdc209ba4ad51fb2d5dd6775643edf 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.js
++++ b/tools/trading/krypto_bot/daytrading_remote_view.js
+@@ -67,6 +67,39 @@ function marketCard(market){
+   return item;
+ }
+ 
++function renderHold(current, worker, now) {
++  const hold = current && record(data.hold) ? data.hold : null;
++  const valid = hold && hold.symbol === 'BTCUSDT' &&
++    ['off','waiting','open','closing'].includes(hold.state) &&
++    typeof hold.hasPosition === 'boolean' &&
++    hold.hasPosition === ['open','closing'].includes(hold.state) &&
++    finite(hold.amount) && hold.amount > 0 && finite(hold.closedNet) && count(hold.closedTrades) &&
++    (hold.closedTrades > 0 || hold.closedNet === 0) &&
++    (hold.openNet === null || finite(hold.openNet)) &&
++    (hold.quoteAt === null || Number.isSafeInteger(hold.quoteAt) && hold.quoteAt > 0 && hold.quoteAt <= data.asOf) &&
++    (hold.hasPosition ? Number.isSafeInteger(hold.entryAt) && hold.entryAt > 0 && hold.entryAt <= data.asOf &&
++      finite(hold.entryPrice) && hold.entryPrice > 0 : hold.entryAt === null && hold.entryPrice === null && hold.openNet === null);
++  $('remote-hold-values').hidden = !valid;
++  $('remote-hold-position').hidden = !valid || !hold.hasPosition;
++  const labels = {off:'Ausgeschaltet',waiting:'Wartet auf Einstieg',open:'LONG offen',closing:'Schließung vorgemerkt'};
++  text('remote-hold-state',valid ? labels[hold.state] : 'Nicht bestätigt');
++  const marked = valid && hold.hasPosition && worker && fresh(hold.quoteAt,now,10000) && finite(hold.openNet);
++  const message = !valid ? 'Der Stand des separaten BTC-Papierkontos ist nicht bestätigt.' :
++    hold.state === 'off' ? 'Ausgeschaltet · keine BTC-Dauerposition offen.' :
++    hold.state === 'waiting' ? 'Aktiviert · noch keine offene BTC-Dauerposition.' :
++    hold.state === 'closing' ? 'Die Position ist noch offen. Ihre Schließung ist noch nicht bestätigt.' :
++    marked ? 'Offene BTC-Long-Dauerposition · frischer Buchkurs für die Papierbewertung.' :
++    'Die BTC-Dauerposition ist offen. Ihre aktuelle Bewertung ist nicht bestätigt.';
++  text('remote-hold-status',message);
++  amount('remote-hold-open-net',marked ? hold.openNet : null,true);
++  amount('remote-hold-closed-net',valid ? hold.closedNet : null,true);
++  amount('remote-hold-amount',valid && hold.hasPosition ? hold.amount : null);
++  text('remote-hold-entry',valid && hold.hasPosition ? prices.format(hold.entryPrice) : '—');
++  text('remote-hold-count',valid ? hold.closedTrades + (hold.closedTrades === 1 ? ' Abschluss' : ' Abschlüsse') + ' im separaten BTC-Papierkonto.' : '');
++  text('remote-hold-time',valid && hold.hasPosition ? 'Einstieg ' + stamp.format(hold.entryAt) +
++    ' · Zürich. ' + (marked ? 'Bewertungskurs ' + clock.format(hold.quoteAt) + ' Uhr.' : 'Frische Bewertung ausstehend.') : '');
++}
++
+ // Der Verlauf verwendet ausschließlich geprüfte Tagesabschlüsse, keine Kurs-Schätzungen.
+ function calendarDate(value) {
+   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+@@ -210,9 +243,11 @@ function drawHistory() {
+     context.fillStyle = color; context.fill();
+   }
+   context.fillStyle = '#adbdce'; context.textAlign = 'left';
+-  context.fillText(dayLabel(historyView.days[0].date,true),left,height-8);
++  const firstDate = historyView.days[0].date, lastDate = historyView.days.at(-1).date;
++  const sameYear = firstDate.slice(0,4) === lastDate.slice(0,4);
++  context.fillText(dayLabel(firstDate,sameYear),left,height-8);
+   context.textAlign = 'right';
+-  context.fillText(dayLabel(historyView.days.at(-1).date,true),right,height-8);
++  context.fillText(dayLabel(lastDate,sameYear),right,height-8);
+ }
+ 
+ function renderHistory(current, now) {
+@@ -306,8 +341,9 @@ function render(now=Date.now()){
+   for(const [id,key,signed] of [['balance','balance',false],['available','available',false],['committed','committed',false],['net','realizedNet',true]])amount('remote-wallet-'+id,wallet?.[key],signed);
+   const positions=current&&Array.isArray(data.positions)&&data.positions.length<=80&&data.positions.every(p=>record(p)&&symbol(p.symbol)&&strategy(p.strategy)&&side(p.side))?data.positions:null;
+   text('remote-position-count',positions?String(positions.length):'—');
+-  text('remote-position-status',!positions?'Positionen nicht aktuell bestätigt.':!positions.length?'Keine offenen Papierpositionen.':worker?'Papierbewertungen nach modellierten Kosten.':'Positionsstand gespeichert · aktuelle Bewertung unbestätigt.');
++  text('remote-position-status',!positions?'Strategiepositionen nicht aktuell bestätigt.':!positions.length?'Keine offenen Strategiepositionen.':worker?'Strategiepositionen nach modellierten Kosten.':'Strategiepositionsstand gespeichert · aktuelle Bewertung unbestätigt.');
+   replace('remote-position-list',(positions||[]).map(p=>({...p,openNet:worker&&finite(p.openNet)?p.openNet:null})),positionCard);
++  renderHold(current, worker, now);
+   const validTrades=current&&data.tradesAvailable===true&&Array.isArray(data.latestTrades)&&data.latestTrades.length<=50&&
+     data.latestTrades.every(trade=>record(trade)&&symbol(trade.symbol)&&strategy(trade.strategy)&&side(trade.side)&&
+       count(trade.closed)&&trade.closed>0&&trade.closed<=data.asOf&&(trade.net===null||finite(trade.net))&&
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.py b/tools/trading/krypto_bot/daytrading_remote_view.py
+index 5685775ada37cf01532b1c4b7249223bc70b29e3..3758971881a00af95b203288583830893b4298e8 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/daytrading_remote_view.py
+@@ -72,6 +72,39 @@ def valid_quote(quote, as_of):
+     return None
+ 
+ 
++def project_hold(hold, quote, as_of, now):
++    hold = record(hold)
++    state = hold.get('state')
++    has_position = hold.get('hasPosition')
++    expected_enabled = state in ('waiting', 'open')
++    amount, closed_net = (number(hold.get(key)) for key in ('amount', 'closedNet'))
++    closed_trades = count(hold.get('closedTrades'))
++    if (hold.get('symbol') != 'BTCUSDT' or state not in ('off', 'waiting', 'open', 'closing') or
++        type(has_position) is not bool or has_position != (state in ('open', 'closing')) or
++        hold.get('enabled') is not expected_enabled or amount != 100 or
++        closed_net is None or closed_trades is None or (closed_trades == 0 and closed_net != 0)):
++        return None
++
++    entry_at = hold.get('entryAt')
++    entry_price = number(hold.get('entryPrice'))
++    if has_position:
++        if count(entry_at) is None or entry_at > as_of or entry_price is None or entry_price <= 0:
++            return None
++    elif entry_at is not None or hold.get('entryPrice') is not None:
++        return None
++
++    open_net, quote_at = None, None
++    if (has_position and quote is not None and hold.get('quoteFresh') is True and
++        number(hold.get('markPrice')) == quote['bid'] and fresh(quote['bookRequestedAt'], now, 10000)):
++        open_net = number(hold.get('openNet'))
++        if open_net is not None:
++            # Die Buchanfrage ist älter als oder gleich der bestätigten Empfangszeit.
++            quote_at = quote['bookRequestedAt']
++    return {'symbol': 'BTCUSDT', 'state': state, 'hasPosition': has_position, 'amount': amount,
++            'entryAt': entry_at, 'entryPrice': entry_price, 'openNet': open_net,
++            'closedNet': closed_net, 'closedTrades': closed_trades, 'quoteAt': quote_at}
++
++
+ def project_status(data, now):
+     health = record(data.get('health'))
+     as_of = health.get('serverTime')
+@@ -88,6 +121,7 @@ def project_status(data, now):
+ 
+     worker_fresh = health.get('state') == 'recent' and fresh(health.get('lastCheck'), as_of, 20000)
+     seen, quotes, positions = set(), {}, []
++    btc_quote = None
+     for book in books:
+         book = record(book)
+         symbol, strategy = book.get('symbol'), book.get('strategy')
+@@ -97,6 +131,8 @@ def project_status(data, now):
+         quote = valid_quote(book.get('quote'), as_of) if worker_fresh else None
+         if quote and (symbol not in quotes or quote['time'] > quotes[symbol]['time']):
+             quotes[symbol] = quote
++            if symbol == 'BTCUSDT':
++                btc_quote = book['quote']
+ 
+         position = book.get('position')
+         if position is None:
+@@ -124,6 +160,7 @@ def project_status(data, now):
+             'closedNet': sum_numbers(book.get('closedNet') for book in books) if closed_trades is not None else None,
+             'openNet': sum_numbers(position['openNet'] for position in positions),
+             'fees': number(data.get('fees')), 'wallet': funds, 'positions': positions,
++            'hold': project_hold(data.get('dauerposition'), btc_quote, as_of, now),
+             'markets': [{'symbol': symbol, **quotes.get(symbol, {'bid': None, 'ask': None, 'time': None})} for symbol in symbols],
+             'latestTrades': [], 'tradesAvailable': False}
+ 
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot.py b/tools/trading/krypto_bot/test_daytrading_autobot.py
+index 137416e34fbf394984a1b73d85f69c3c9d9adfa8..d176bac3d8f28467b13197566354c13ce961a1ad 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot.py
++++ b/tools/trading/krypto_bot/test_daytrading_autobot.py
+@@ -14,6 +14,7 @@ from http.client import HTTPConnection
+ from http.server import ThreadingHTTPServer
+ from email.message import Message
+ import daytrading_autobot as A
++import daytrading_remote_view as V
+ import daytrading_start as S
+ from daytrading_catalog import FUTURES, STOCKS, SUPPORTED_SYMBOLS
+ 
+@@ -1085,6 +1086,26 @@ class HttpTests(ServiceFixture):
+         self.assertEqual(self.request('GET','/api/autobot/performance?limit=1')[0],404)
+         self.assertEqual(self.request('GET','/api/autobot/performance',extra={'Origin':'https://other.example'})[0],403)
+ 
++    def test_mobile_history_reconciles_the_real_http_status_with_the_close_journal(self):
++        self.trade()
++        self.service.command('stop')
++        self.service.cycle()
++
++        with patch.object(V, 'DASHBOARD', self.origin), patch.object(V, 'time') as viewer_clock:
++            viewer_clock.time.side_effect = lambda: self.f.now / 1000
++            snapshot = V.read_snapshot()
++            history = V.read_history()
++            self.assertGreater(snapshot['closedTrades'], 0)
++            self.assertTrue(snapshot['tradesAvailable'])
++            self.assertEqual(history['closedTrades'], snapshot['closedTrades'])
++            self.assertAlmostEqual(history['closedNet'], snapshot['closedNet'])
++            self.assertEqual(sum(day['count'] for day in history['days']), snapshot['closedTrades'])
++
++            with self.service.db:
++                self.service.db.execute("DELETE FROM journal WHERE id=(SELECT MIN(id) FROM journal WHERE type='exit')")
++            with self.assertRaisesRegex(ValueError, 'Papierverlauf unbestätigt'):
++                V.read_history()
++
+     @unittest.skipUnless(os.open in os.supports_dir_fd, 'Dateizugriff im Berichtsordner erfordert dir_fd')
+     def test_http_review_serves_existing_private_report_as_text(self):
+         reports = self.service.db_path.parent / 'reports'
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+index be5d15e101dc1f2cf55edbdc2543da42407294d5..86a63b278508065059e93dac6f977da358421311 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+@@ -1,6 +1,7 @@
+ const assert = require('node:assert/strict');
+ const fs = require('node:fs');
+ const path = require('node:path');
++const {spawnSync} = require('node:child_process');
+ const {chromium} = require('playwright');
+ 
+ const origin = 'http://paper.test';
+@@ -25,7 +26,51 @@ const assets = new Map([
+   ['/daytrading_app_512.png', ['daytrading_app_512.png', 'image/png']],
+ ]);
+ 
++// Echter Hold-Zustandsautomat + echte Leseprojektion, ausschließlich Speicher-SQLite und Testkurse.
++function holdSamples() {
++  const source = String.raw`
++import json,sqlite3
++from daytrading_hold import PaperHold
++from daytrading_remote_view import project_status
++from test_daytrading_remote_view import fixture,NOW
++state,_=fixture()
++quote={'symbol':'BTCUSDT','bid':100,'ask':100.02,'time':NOW-1000,'bookRequestedAt':NOW-1200}
++for book in state['books']:
++    book.update(position=None,closedNet=0,openNet=0,trades=0,quote=quote if book['symbol']=='BTCUSDT' else None)
++state.update(closedTrades=0,wallet=None)
++db=sqlite3.connect(':memory:',isolation_level=None)
++hold=PaperHold(db)
++def sample(now):
++    state['health'].update(serverTime=now,lastCheck=now)
++    state['dauerposition']=hold.status(quote,now)
++    result=project_status(state,now)
++    assert result['positions']==[] and result['openNet']==0
++    return {'hold':result['hold'],'asOf':result['asOf']}
++hold.set_enabled(True)
++hold.apply_quote(quote,NOW-900,True)
++result={'open':sample(NOW)}
++hold.set_enabled(False)
++result['closing']=sample(NOW)
++quote.update(time=NOW+1000,bookRequestedAt=NOW+900)
++hold.apply_quote(quote,NOW+1000,False)
++result['off']=sample(NOW+1000)
++hold.set_enabled(True)
++result['waiting']=sample(NOW+1000)
++print(json.dumps(result))
++db.close()
++`;
++  const result = spawnSync('python3', ['-B', '-c', source], {cwd: __dirname, encoding: 'utf8'});
++  assert.equal(result.status, 0, result.stderr);
++  const samples = JSON.parse(result.stdout);
++  assert.equal(samples.open.hold.state, 'open');
++  assert.equal(samples.closing.hold.state, 'closing');
++  assert.equal(samples.off.hold.closedTrades, 1);
++  assert.equal(samples.waiting.hold.state, 'waiting');
++  return samples;
++}
++
+ async function checkHistory() {
++  const samples = holdSamples();
+   const browser = await chromium.launch({
+     headless: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']
+   });
+@@ -36,18 +81,29 @@ async function checkHistory() {
+     let reads = 0;
+     let addedTrade = false;
+     let reportAvailable = true;
++    let holdMode = 'open';
+     page.on('pageerror', error => errors.push(error.message));
+     await page.route('**/*', route => {
+       const request = route.request();
+       const url = new URL(request.url());
+       if (url.origin === origin && request.method() === 'GET') {
+         if (url.pathname === '/api/remote-paper') {
++          const asOf = Date.now() - 100;
++          const sample = samples[holdMode] || samples.open;
++          const hold = holdMode === 'absent' ? null : {...sample.hold};
++          if (hold) {
++            for (const key of ['entryAt','quoteAt']) {
++              if (hold[key] !== null) hold[key] = asOf - (sample.asOf - hold[key]);
++            }
++            if (holdMode === 'stale') hold.quoteAt = asOf - 11000;
++            if (holdMode === 'invalid') hold.hasPosition = false;
++          }
+           return route.fulfill({json: {
+-            available: true, paperOnly: true, asOf: Date.now() - 100,
++            available: true, paperOnly: true, asOf,
+             workerFresh: true, running: true, desiredRunning: true,
+             marketCount: 2, closedTrades: closedTrades + Number(addedTrade),
+             closedNet: closedNet + Number(addedTrade), openNet: 0, fees: 0,
+-            wallet: null, positions: [],
++            wallet: null, positions: [], hold,
+             markets: ['BTCUSDT', 'ETHUSDT'].map(symbol => ({symbol, bid: null, ask: null, time: null})),
+             latestTrades: [], tradesAvailable: true
+           }});
+@@ -71,6 +127,45 @@ async function checkHistory() {
+ 
+     await page.goto(origin);
+     await page.getByText('Papierbot läuft', {exact: true}).waitFor();
++    assert.equal(await page.locator('#remote-position-status').textContent(), 'Keine offenen Strategiepositionen.');
++    assert.equal(await page.locator('#remote-hold-state').textContent(), 'LONG offen');
++    assert.ok(await page.locator('#remote-hold-values').isVisible());
++    assert.equal(await page.locator('#remote-hold-open-net').textContent(), money.format(samples.open.hold.openNet));
++    assert.equal(await page.locator('#remote-open-net').textContent(), '0.00');
++    const strategyNet = await page.locator('#remote-closed-net').textContent();
++    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
++    await page.locator('#remote-hold').screenshot({path: '/tmp/aban-unterwegs-btc-hold-320.png'});
++
++    holdMode = 'stale';
++    await page.locator('#remote-refresh').click();
++    await page.waitForFunction(() => document.getElementById('remote-hold-open-net').textContent === '—');
++    assert.equal(await page.locator('#remote-hold-state').textContent(), 'LONG offen');
++    assert.ok(await page.locator('#remote-hold-position').isVisible());
++    assert.match(await page.locator('#remote-hold-status').textContent(), /Bewertung ist nicht bestätigt/);
++
++    holdMode = 'closing';
++    await page.locator('#remote-refresh').click();
++    await page.getByText('Schließung vorgemerkt', {exact: true}).waitFor();
++    assert.match(await page.locator('#remote-hold-status').textContent(), /noch offen/);
++
++    for (const [mode,label] of [['off','Ausgeschaltet'],['waiting','Wartet auf Einstieg']]) {
++      holdMode = mode;
++      await page.locator('#remote-refresh').click();
++      await page.waitForFunction(expected => document.getElementById('remote-hold-state').textContent === expected,label);
++      assert.equal(await page.locator('#remote-hold-open-net').textContent(), '—');
++      assert.equal(await page.locator('#remote-hold-closed-net').textContent(), money.format(samples[mode].hold.closedNet));
++      assert.equal(await page.locator('#remote-hold-position').isHidden(), true);
++      assert.equal(await page.locator('#remote-hold-count').textContent(), '1 Abschluss im separaten BTC-Papierkonto.');
++      assert.equal(await page.locator('#remote-closed-net').textContent(), strategyNet);
++    }
++
++    for (const mode of ['absent','invalid']) {
++      holdMode = mode;
++      await page.locator('#remote-refresh').click();
++      await page.waitForFunction(() => document.getElementById('remote-hold-values').hidden);
++      assert.equal(await page.locator('#remote-hold-state').textContent(), 'Nicht bestätigt');
++      assert.equal(await page.locator('#remote-hold-closed-net').textContent(), '—');
++    }
+     const chart = page.locator('#remote-history-content');
+     assert.equal(reads, 0);
+     assert.equal(await chart.isHidden(), true);
+@@ -108,7 +203,7 @@ async function checkHistory() {
+     assert.equal(reads, 2);
+     assert.deepEqual(unexpected, []);
+     assert.deepEqual(errors, []);
+-    console.log('ABAN Unterwegs: Verlauf auf Abruf, Zeitraumwahl, neuer Abschluss, Ausfall, 320 Pixel.');
++    console.log('ABAN Unterwegs: echte Hold-Projektion separat bei leerer Strategie, off/waiting/closing, alter Holdkurs, fehlende/ungültige Holddaten; Verlauf auf Abruf, Zeitraumwahl, neuer Abschluss, Ausfall, 320 Pixel.');
+   } finally {
+     await browser.close();
+   }
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_view.py b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+index b85b94a04a6a84dd88029cef8e655274c3c2b74b..2627903a7567f03312c43d86006fff33bed79d5d 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+@@ -41,6 +41,13 @@ def fixture():
+     return data, page
+ 
+ 
++def hold_fixture():
++    return {'symbol': 'BTCUSDT', 'state': 'open', 'enabled': True, 'hasPosition': True,
++            'amount': 100, 'entryAt': NOW - 5000, 'entryPrice': 101, 'quoteFresh': True,
++            'markPrice': 100, 'openNet': -1.09, 'closedNet': 0.25, 'closedTrades': 1,
++            'positionKey': 'private'}
++
++
+ def history_fixture(closed=None, created=NOW):
+     """Echtes Performance-Format aus synthetischen Abschlüssen mit Kontenabgleich."""
+     state, _ = fixture()
+@@ -81,6 +88,57 @@ class ProjectionTests(unittest.TestCase):
+         self.assertEqual(result['latestTrades'][0]['closed'], NOW - 60000)
+         self.assertNotRegex(json.dumps(result), 'controlToken|synthetic-sensitive|private|settings|positionKey')
+ 
++    def test_hold_is_a_separate_allowlisted_projection(self):
++        state, _ = fixture()
++        state['books'][0].update(position=None, openNet=0)
++        before = view.project_status(state, NOW)
++        self.assertIsNone(before['hold'])
++        state['dauerposition'] = hold_fixture()
++        result = view.project_status(state, NOW)
++        self.assertEqual(result.pop('hold'), {
++            'symbol': 'BTCUSDT', 'state': 'open', 'hasPosition': True, 'amount': 100,
++            'entryAt': NOW - 5000, 'entryPrice': 101, 'openNet': -1.09,
++            'closedNet': 0.25, 'closedTrades': 1, 'quoteAt': NOW - 1200,
++        })
++        before.pop('hold')
++        self.assertEqual(result, before)
++        self.assertEqual((result['positions'], result['openNet']), ([], 0))
++
++    def test_hold_mark_requires_matching_fresh_btc_quote(self):
++        for snapshot_time, modify in (
++            (NOW, lambda state: state['health'].update(lastCheck=NOW - 20001)),
++            (NOW, lambda state: state['dauerposition'].update(quoteFresh=False)),
++            (NOW, lambda state: state['dauerposition'].update(markPrice=99)),
++            (NOW, lambda state: state['books'][0].update(quote=None)),
++            (NOW, lambda state: state['books'][0]['quote'].update(bookRequestedAt=NOW - 10001)),
++            (NOW + 9000, lambda state: None),
++        ):
++            with self.subTest(snapshot_time=snapshot_time, modify=modify):
++                state, _ = fixture()
++                state['dauerposition'] = {**hold_fixture(), 'state': 'closing', 'enabled': False}
++                modify(state)
++                hold = view.project_status(state, snapshot_time)['hold']
++                self.assertEqual((hold['state'], hold['closedNet'], hold['closedTrades']), ('closing', 0.25, 1))
++                self.assertIsNone(hold['openNet'])
++                self.assertIsNone(hold['quoteAt'])
++
++    def test_hold_rejects_conflicting_fields_and_shows_no_flat_mark(self):
++        for invalid in ({'symbol': 'ETHUSDT'}, {'state': 'waiting'}, {'enabled': 1},
++                        {'hasPosition': 'yes'}, {'entryAt': NOW + 1}, {'entryPrice': -1},
++                        {'closedNet': False}, {'closedTrades': True}, {'closedTrades': 0}):
++            state, _ = fixture()
++            state['dauerposition'] = {**hold_fixture(), **invalid}
++            with self.subTest(invalid=invalid):
++                self.assertIsNone(view.project_status(state, NOW)['hold'])
++        for mode in ('off', 'waiting'):
++            state, _ = fixture()
++            state['dauerposition'] = {**hold_fixture(), 'state': mode, 'enabled': mode == 'waiting',
++                                      'hasPosition': False, 'entryAt': None, 'entryPrice': None, 'openNet': 0}
++            hold = view.project_status(state, NOW)['hold']
++            self.assertEqual((hold['state'], hold['hasPosition']), (mode, False))
++            for field in ('entryAt', 'entryPrice', 'openNet', 'quoteAt'):
++                self.assertIsNone(hold[field])
++
+     def test_stale_worker_and_invalid_quotes_keep_open_value_unknown(self):
+         state, _ = fixture()
+         for change in (

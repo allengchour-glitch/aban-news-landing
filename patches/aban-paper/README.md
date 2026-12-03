@@ -71,3 +71,14 @@ Getestete Basis ist `14eb3df12433a1ad02eaec96ddc5954290e4a64f` oder der Stand na
 git apply --check /pfad/zum/abend-verlauf-stopp.patch
 git apply /pfad/zum/abend-verlauf-stopp.patch
 ```
+
+## BTC-Dauerposition auf dem Handy
+
+`btc-dauerposition.patch` ergänzt die eigene BTC-Dauerposition mit Status, Einstieg, Einsatz und bestätigtem Nettoergebnis. Das offene Netto erscheint bei frischem Buchkurs. Die Strategie- und Kontozahlen behalten ihren jeweiligen Umfang.
+
+Getestete Basis ist `5817379cfb473a314ac0b32d52b64321f250f610` oder der Stand nach Anwendung der sechs vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/btc-dauerposition.patch
+git apply /pfad/zum/btc-dauerposition.patch
+```
