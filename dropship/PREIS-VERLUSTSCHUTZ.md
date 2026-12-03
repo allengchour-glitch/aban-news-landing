@@ -1,18 +1,17 @@
-# Preis-Verlustschutz — scharf 2026-12-03 14:48 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 14:55 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **8** · Varianten gehoben: **53** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **7** · Varianten gehoben: **39** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.04× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 8 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 7 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Square-Toe Sandalen | 21.90 | 17.94 | **22.90** | 1.05× |
-| Wickel-Minirock mit Schlitz und Kurzarm-Top | 25.90 | 21.67 | **27.90** | 1.08× |
-| Glätteisen mit Warmluft und Lockenfunktion | 30.90 | 24.85 | **31.90** | 1.03× |
-| Sommerliche Sandalen mit Leopardenmuster | 24.90 | 20.48 | **25.90** | 1.04× |
-| Elefanten Weinset aus Metall | 28.90 | 35.65 | **44.90** | 1.55× |
-| Bambus Bluestone Omelettpfanne | 28.90 | 40.15 | **49.90** | 1.73× |
-| Champagner Sandalen | 29.90 | 24.10 | **30.90** | 1.03× |
-| Ion-Kommt für lockige Haare | 30.90 | 27.11 | **33.90** | 1.10× |
+| Samt-Maxikleid mit Spitze und langen Ärmeln | 22.90 | 18.39 | **23.90** | 1.04× |
+| Bluse mit Blumenmuster und Banddetails | 30.90 | 25.88 | **32.90** | 1.06× |
+| Damen Sommer Tube-Top Kleid | 28.90 | 23.67 | **29.90** | 1.03× |
+| Fingerkraftbrett | 30.90 | 27.05 | **33.90** | 1.10× |
+| Herbstliche Patchwork-Kleid | 22.90 | 18.38 | **23.90** | 1.04× |
+| Grüner Sommerrock | 28.90 | 23.23 | **29.90** | 1.03× |
+| Elegantes Satin Bodycon Kleid | 29.90 | 24.05 | **30.90** | 1.03× |

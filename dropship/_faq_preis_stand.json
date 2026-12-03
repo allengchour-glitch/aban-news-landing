@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-03T14:46:25Z",
+ "zeit": "2026-12-03T14:55:38Z",
  "toleranz_prozent": 10,
  "min_aktiv": 10,
  "kollektionen": {
@@ -1942,5 +1942,5 @@
  "bloecke": 65,
  "abweichungen": 0,
  "geprueft": 66,
- "dauer_s": 35.6
+ "dauer_s": 34.6
 }
