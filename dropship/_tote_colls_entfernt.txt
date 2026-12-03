@@ -69,3 +69,4 @@ herz-schmuck-silber	unpublished	Herz-Schmuck aus Silber	leer-auto 2026-11-24T07:
 blumen-schmetterlingsschmuck-silber	unpublished	Silber-Blumen & -Schmetterlinge	leer-auto 2026-11-24T07:36:45Z	301:/collections/bestseller
 eu-lager-schnell	unpublished	EU-Lager	leer-auto 2026-12-01T20:18:01Z	301:/collections/blitzversand-schweiz
 herbst-favoriten	unpublished	🍂 Herbst-Favoriten	leer-auto 2026-12-01T20:18:07Z	301:/collections/jacken-outdoor
+adventskalender	unpublished	Adventskalender	leer-auto 2026-12-03T12:59:26Z	301:/collections/bestseller

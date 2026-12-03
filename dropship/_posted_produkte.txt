@@ -726,3 +726,6 @@ slug:tragbarer-smoothie-mixer-mit-650-ml-1a41bc
 name:mandolinezumschneidenundzerkleinern
 pid:16755864273287
 slug:mandoline-zum-schneiden-und-zerkleinern-c759b0
+name:kristallperlenarmbandmitsiebenchakren
+pid:16756403700103
+slug:kristallperlenarmband-mit-sieben-chakren-67f1c6

@@ -1,20 +1,22 @@
 {
- "stand": "2026-12-03T00:48:13Z",
+ "stand": "2026-12-03T12:59:26Z",
  "scharf": true,
- "leer_gefunden": 0,
- "duenn": 6,
- "abgemeldet": 0,
+ "leer_gefunden": 1,
+ "duenn": 7,
+ "abgemeldet": 1,
  "leer_nach_lauf": 0,
  "wiederholt": [],
- "ohne_tabelle": [],
+ "ohne_tabelle": [
+  "adventskalender"
+ ],
  "uebersprungen": [],
  "fehler": [],
  "veroeffentlicht_48h": {
   "apps": {
-   "autopilot2": 6
+   "autopilot2": 7
   },
   "von": "2026-12-02T23:20:15Z",
-  "bis": "2026-12-02T23:20:15Z",
-  "gesamt": 6
+  "bis": "2026-12-03T07:49:34Z",
+  "gesamt": 7
  }
 }

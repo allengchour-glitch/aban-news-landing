@@ -413363,3 +413363,11 @@
 55909946786177	heben	30.90	32.90	25.76	2026-12-03	einseitige-schulter-midi-lange-608100
 55917920813441	heben	32.90	36.90	29.11	2026-12-03	hindernisvermeidender-aufklarungshelikopter-969856
 55997429776769	heben	27.90	29.90	23.82	2026-12-03	retro-jeans-mit-flugel-stickerei-strass-615900
+56026785218945	heben	32.90	33.90	26.47	2026-12-03	sommer-outfit-362752
+56026785382785	heben	32.90	33.90	26.64	2026-12-03	sommer-outfit-362752
+56026785513857	heben	32.90	33.90	26.80	2026-12-03	sommer-outfit-362752
+56030206493057	heben	30.90	31.90	24.85	2026-12-03	crossbody-freizeittasche-mit-viel-stauraum-610100
+56057180782977	heben	30.90	33.90	26.54	2026-12-03	wasser-ventil-timer-607600
+56080099737985	heben	30.90	31.90	25.21	2026-12-03	vibrations-schuhburste-mit-weichen-borsten-1da541
+56080186671489	heben	30.90	31.90	24.96	2026-12-03	smarter-bluetooth-bewasserungs-timer-017856
+56080791863681	heben	30.90	31.90	25.20	2026-12-03	tragbarer-2-in-1-styling-stab-fur-pony-74d4ba
