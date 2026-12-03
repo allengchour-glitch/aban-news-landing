@@ -34,3 +34,14 @@ Getestete Patchbasis ist `c5d9247ce57bd1667c57ed988c868e29286ec1fd` oder der Sta
 git apply --check /pfad/zum/handy-app.patch
 git apply /pfad/zum/handy-app.patch
 ```
+
+## Verbindung wiederherstellen
+
+`app-verbindung.patch` ergänzt nach dem ersten erfolgreichen App-Aufruf eine Verbindungsseite für den Fall eines getrennten Tunnels. Nach Wiederherstellung des Tunnels öffnet „Neu verbinden“ erneut die Handelsübersicht. Die Seite lädt Handelsdaten beim Dienstabruf und hält dafür keinen Offline-Cache vor.
+
+Getestete Basis ist `9987c01c60a24770e8132a6adca7ddbfee4d0054` oder der Stand nach Anwendung der drei vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/app-verbindung.patch
+git apply /pfad/zum/app-verbindung.patch
+```

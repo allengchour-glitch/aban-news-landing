@@ -1,0 +1,152 @@
+diff --git a/tools/trading/krypto_bot/daytrading_app.js b/tools/trading/krypto_bot/daytrading_app.js
+index 671a8a958b8ea6a850d676a870c68be1749c2913..6d7117fd776744389b0dcf200f26c02649353bf0 100644
+--- a/tools/trading/krypto_bot/daytrading_app.js
++++ b/tools/trading/krypto_bot/daytrading_app.js
+@@ -53,3 +53,7 @@ installButton.addEventListener('click', async () => {
+ 
+ display.addEventListener('change', updateInstallButton);
+ updateInstallButton();
++
++if (window.isSecureContext && 'serviceWorker' in navigator) {
++  navigator.serviceWorker.register('/daytrading_app_connection.js', {updateViaCache: 'none'}).catch(() => {});
++}
+diff --git a/tools/trading/krypto_bot/daytrading_app_connection.js b/tools/trading/krypto_bot/daytrading_app_connection.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f5b0f1d32c2fbd8aa30ceca145fb306c40341d3
+--- /dev/null
++++ b/tools/trading/krypto_bot/daytrading_app_connection.js
+@@ -0,0 +1,50 @@
++const connectionHelp = `<!doctype html>
++<html lang="de">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width,initial-scale=1">
++  <meta name="theme-color" content="#0b1420">
++  <title>ABAN Papierbot · Verbindung getrennt</title>
++  <style>
++    body { margin: 0; background: #0b1420; color: #e5eef5; font: 1rem/1.6 system-ui, sans-serif; }
++    main { max-width: 26rem; margin: 10vh auto 0; padding: 1.5rem; }
++    h1 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 1rem; }
++    p { margin: 0 0 1.25rem; color: #c3d6dd; }
++    button { min-height: 3rem; padding: .6rem 1rem; border: 0; border-radius: .55rem; background: #b2ead7; color: #102821; font: 600 1rem system-ui, sans-serif; }
++    button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
++  </style>
++</head>
++<body>
++  <main>
++    <h1>Verbindung zum Papierbot fehlt</h1>
++    <p>Prüfe den SSH-Tunnel in Termux und tippe danach auf „Neu verbinden“. Den Dienststand auf Hetzner kann die App erst nach der Verbindung prüfen.</p>
++    <form action="/#trade-desk" method="get">
++      <input type="hidden" name="app" value="reconnect">
++      <button type="submit">Neu verbinden</button>
++    </form>
++  </main>
++</body>
++</html>`;
++
++self.addEventListener('activate', event => {
++  event.waitUntil(self.clients.claim());
++});
++
++self.addEventListener('fetch', event => {
++  const request = event.request;
++  if (request.mode !== 'navigate' || request.method !== 'GET') return;
++
++  const url = new URL(request.url);
++  if (url.origin !== self.location.origin || url.pathname !== '/' ||
++      (url.search && url.search !== '?app=reconnect')) return;
++
++  event.respondWith(fetch(request, {cache: 'no-store', signal: AbortSignal.timeout(12000)}).catch(() => new Response(connectionHelp, {
++    status: 503,
++    headers: {
++      'Content-Type': 'text/html; charset=utf-8',
++      'Cache-Control': 'no-store',
++      'X-Content-Type-Options': 'nosniff',
++      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'"
++    }
++  })));
++});
+diff --git a/tools/trading/krypto_bot/daytrading_start.py b/tools/trading/krypto_bot/daytrading_start.py
+index 1fce34a7c722fbc128bd0e78b5a7dbaa0f58f995..71c6bce9ba7817a3f9fad3a91488a09eb38d37c5 100644
+--- a/tools/trading/krypto_bot/daytrading_start.py
++++ b/tools/trading/krypto_bot/daytrading_start.py
+@@ -22,6 +22,7 @@ MAX_REVIEW_BYTES = 1024 * 1024
+ DATEIEN = {"/": ("daytrading.html", "text/html"),
+            "/daytrading.webmanifest": ("daytrading.webmanifest", "application/manifest+json"),
+            "/daytrading_app.js": ("daytrading_app.js", "text/javascript"),
++           "/daytrading_app_connection.js": ("daytrading_app_connection.js", "text/javascript"),
+            "/daytrading_app_192.png": ("daytrading_app_192.png", "image/png"),
+            "/daytrading_app_512.png": ("daytrading_app_512.png", "image/png"),
+            "/daytrading_kern.js": ("daytrading_kern.js", "text/javascript"),
+@@ -256,7 +257,8 @@ class Seite(BaseHTTPRequestHandler):
+             self.end_headers()
+             self.wfile.write(daten)
+             return
+-        datei = DATEIEN.get(self.path)
++        page_path = '/' if self.path == '/?app=reconnect' else self.path
++        datei = DATEIEN.get(page_path)
+         if datei is None:
+             self.send_error(404)
+             return
+diff --git a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js b/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
+index 297a63af50c5ca81fab30cbcb45c7d819ed49c0b..4bd488b712b8952fd0fc6135be44f05d2efe0d06 100644
+--- a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
+@@ -18,7 +18,7 @@ let browser;
+   }
+   assert.ok(ready);
+   browser = await chromium.launch({headless: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
+-  const context = await browser.newContext({viewport: {width: 1280, height: 900}});
++  const context = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block'});
+   await context.route('https://data-api.binance.vision/**', route => route.abort());
+   const {executionSettings}=await import(require('node:url').pathToFileURL(path.join(__dirname,'daytrading_settings.js')).href);
+   const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;
+diff --git a/tools/trading/krypto_bot/test_daytrading_money_browser.js b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+index 4669cf1909ac8e71e267509bb95639aad9d38e4f..a21e25aaa2a3dcdf8cc5db875139f5c46b78a17b 100644
+--- a/tools/trading/krypto_bot/test_daytrading_money_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_money_browser.js
+@@ -18,7 +18,7 @@ let browser;
+  }
+  assert.ok(ready,'lokaler Prüfserver');
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+- const context=await browser.newContext({viewport:{width:1280,height:960}});
++ const context=await browser.newContext({viewport:{width:1280,height:960},serviceWorkers:'block'});
+  await context.addInitScript(()=>window.addEventListener('beforeinstallprompt',event=>{
+   if(event.isTrusted){event.preventDefault();event.stopImmediatePropagation();}
+  },true));
+@@ -63,9 +63,6 @@ let browser;
+   assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
+   assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[size,size]);
+  }
+- assert.equal(await page.evaluate(async()=>{
+-  return (await navigator.serviceWorker.getRegistrations()).length;
+- }),0);
+  const install=page.locator('#paper-app-install'),hint=page.locator('#paper-app-hint');
+  await page.setViewportSize({width:320,height:900});
+  await install.click();
+@@ -127,5 +124,24 @@ let browser;
+  assert.equal(await page.locator('#money-equity').textContent(),'—');assert.equal(await page.locator('#money-winrate').textContent(),'—');
+  assert.equal(await page.locator('#trades-winrate').textContent(),'—');assert.equal(await page.locator('#trades-fees').textContent(),'—');
+  assert.equal(posts,0);assert.deepEqual(errors,[]);
+- console.log('ok Geldübersicht: Kapital, Netto ohne doppelte Gebühren, Journalstatistik, alte Kurse, neuer Abschluss, Ausfall,320px und keine Steuerbefehle');
++
++ const appContext=await browser.newContext({viewport:{width:320,height:900}});
++ await appContext.route(/^https:\/\//,route=>route.abort());
++ const appPage=await appContext.newPage();
++ await appPage.goto(base+'/#trade-desk');
++ await appPage.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('/daytrading_app_connection.js'));
++ assert.deepEqual(await appPage.evaluate(()=>caches.keys()),[]);
++ await appContext.setOffline(true);
++ const appNavigation=await appPage.reload();
++ assert.equal(appNavigation.status(),503);
++ assert.ok(await appPage.getByRole('heading',{name:'Verbindung zum Papierbot fehlt'}).isVisible());
++ assert.equal(await appPage.locator('#money-equity').count(),0,'offline keine gespeicherte Gewinnanzeige');
++ assert.deepEqual(await appPage.evaluate(()=>caches.keys()),[]);
++ await appPage.screenshot({path:'/tmp/aban-paper-app-reconnect-mobile.png'});
++ await appContext.setOffline(false);
++ await appPage.getByRole('button',{name:'Neu verbinden'}).click();
++ await appPage.waitForURL(base+'/?app=reconnect#trade-desk');
++ assert.ok(await appPage.locator('#desk-title').isVisible());
++ assert.deepEqual(await appPage.evaluate(()=>caches.keys()),[]);
++ console.log('ok Geldübersicht und Handy-App: Kapital, Abschlüsse, 320px, Verbindungsausfall, Wiederverbindung ohne gespeicherte Handelsdaten und keine Steuerbefehle');
+ })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();});
