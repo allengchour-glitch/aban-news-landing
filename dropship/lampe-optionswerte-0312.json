@@ -1,0 +1,53 @@
+{
+ "kristall-tischlampe-mit-touch-funktion-775808": {
+  "produkt": "gid://shopify/Product/15450839122305",
+  "option": "gid://shopify/ProductOption/17882842268033",
+  "werte": [
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625243521",
+    "alt": "Transparent-Plugin models three colors-USB",
+    "neu": "Transparent, Plug-in Modelle drei Farben, USB"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625276289",
+    "alt": "Transparent-Charging touch 3colors-USB",
+    "neu": "Transparent, Lade-Touch 3 Farben, USB"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625341825",
+    "alt": "Transparent-Plugin models 16colors-USB",
+    "neu": "Transparent, Plug-in Modelle 16 Farben, USB"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625374593",
+    "alt": "Amber-Plugin models three colors-USB",
+    "neu": "Bernstein, Plug-in Modelle drei Farben, USB"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625407361",
+    "alt": "Amber-Charging touch 3colors-USB",
+    "neu": "Bernstein, Lade-Touch 3 Farben, USB"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12046625472897",
+    "alt": "Amber-Plugin models 16colors-USB",
+    "neu": "Bernstein, Plug-in Modelle 16 Farben, USB"
+   }
+  ],
+  "varianten": 12,
+  "skus": [
+   "CJ-CJJT156668401AZ",
+   "CJ-CJJT156668402BY",
+   "CJ-CJJT156668403CX",
+   "CJ-CJJT156668404DW",
+   "CJ-CJJT156668405EV",
+   "CJ-CJJT156668406FU",
+   "CJ-CJJT156668407GT",
+   "CJ-CJJT156668408HS",
+   "CJ-CJJT156668409IR",
+   "CJ-CJJT156668410JQ",
+   "CJ-CJJT156668411KP",
+   "CJ-CJJT156668412LO"
+  ]
+ }
+}
