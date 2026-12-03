@@ -740,3 +740,6 @@ slug:weisser-kapuzen-shearling-mantel
 name:roterweihnachtsstrumpfmitsantamotiv
 pid:16757507719559
 slug:roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8
+slug:bildreel-duftlampe-mit-dimmbarer-kerzenlicht-base
+pid:16744892563847
+slug:duftlampe-mit-dimmbarer-kerzenlicht-base
