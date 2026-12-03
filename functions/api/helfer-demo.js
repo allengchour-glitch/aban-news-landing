@@ -47,7 +47,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.HELFER_KV || !llmAvailable(env)) return json({ ok: false, fehler: "Die Demo ist gerade nicht verfügbar." }, 503);
   let b; try { b = await request.json(); } catch { return json({ ok: false, fehler: "Ungültige Anfrage." }, 400); }
   const aufgabe = String(b && b.aufgabe || ""), text = String(b && b.text || "").trim();
-  if (!AUFGABEN[aufgabe]) return json({ ok: false, fehler: "Unbekannte Aufgabe." }, 400);
+  if (!AUFGABEN[aufgabe] || aufgabe === "ueberarbeiten") return json({ ok: false, fehler: "Unbekannte Aufgabe." }, 400);
   if (text.length < 10 || text.length > 1500) return json({ ok: false, fehler: "Bitte 10 bis 1500 Zeichen eingeben." }, 400);
   const tag = new Date().toISOString().slice(0, 10), ip = request.headers.get("CF-Connecting-IP") || "unbekannt";
   if (!(await zaehlen(env, `demo:${ip}:${tag}`, 3, 90000))) return json({ ok: false, fehler: "Heute sind deine 3 Gratis-Tests aufgebraucht. Mit dem 14-Tage-Test kannst du unbegrenzt ausprobieren." }, 429);

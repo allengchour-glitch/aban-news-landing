@@ -72,7 +72,7 @@
     try { var c = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase(); for (var i = 0; i < BRANCHE_WORT.length; i++) if (BRANCHE_WORT[i][0].test(c)) return BRANCHE_WORT[i][1]; } catch (e) {}
     return "maler";
   }
-  var TITEL = { offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
+  var TITEL = { ueberarbeiten: "Überarbeitet", offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
   var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
@@ -238,11 +238,27 @@
         zeige(j.profil && j.profil.firma ? "start" : "profil");
       });
     }
-    wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: function (j, a, i) {
-      stand.genutzt = j.genutzt; var v = verlauf(); v.unshift({ t: Date.now(), a: a, i: i, o: j.text }); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); standZeigen(); verlaufZeigen();
-    }, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
+    function gemerkt(j, a, i) { stand.genutzt = j.genutzt; var v = verlauf(); v.unshift({ t: Date.now(), a: a, i: i, o: j.text }); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); standZeigen(); verlaufZeigen(); var nb = $("#nachbearbeiten"); if (nb) nb.hidden = false; }
+    wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: gemerkt, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
     function profilWerte() { var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; }); return p; }
     var profilSpeichert = false, profilKnopf = $("#profil-form button[type=\"submit\"]");
+    $$("#nachbearbeiten [data-art]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var aus = $("#werkzeug .kh-ausgabe"), m = $("#werkzeug .kh-meld"), text = aus.textContent.trim(); if (text.length < 10) return;
+        var knoepfe = $$("#nachbearbeiten button"); knoepfe.forEach(function (x) { x.disabled = true; }); meld(m, "Wird überarbeitet …");
+        api("helfer-run", { aufgabe: "ueberarbeiten", art: b.dataset.art, text: text }, key()).then(function (j) {
+          knoepfe.forEach(function (x) { x.disabled = false; });
+          if (j.ok) { gemerkt(j, "ueberarbeiten", text); aus.textContent = j.text; aus.classList.remove("leer"); meld(m, "Überarbeitet ✓", "gut"); }
+          else meld(m, j.fehler || "Fehler.", "fehler");
+        });
+      });
+    });
+    var dr = $("#drucken");
+    if (dr) dr.addEventListener("click", function () {
+      var p = (stand && stand.profil) || {}, k = $("#druckkopf");
+      k.textContent = [p.firma, p.ort, new Date().toLocaleDateString("de-CH")].filter(Boolean).join(" · ");
+      window.print();
+    });
     $("#profil-form").addEventListener("submit", function (e) {
       e.preventDefault(); if (profilSpeichert) return;
       var p = profilWerte(), gesendet = JSON.stringify(p);

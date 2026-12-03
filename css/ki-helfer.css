@@ -219,3 +219,14 @@ section[id]{scroll-margin-top:76px}
 .kh-titel{font:700 clamp(30px,5vw,46px)/1.1 var(--kh-display);letter-spacing:-.02em;margin:0 0 16px}
 .kh-abstand{margin-top:32px}
 .kh-abstand-klein{margin-top:14px}
+
+/* Nachbearbeiten und Drucken */
+.kh-nachbearbeiten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.kh-druckkopf{display:none}
+@media print{
+  .kh,.kh *{background:#fff!important;color:#000!important;box-shadow:none!important;-webkit-print-color-adjust:exact}
+  .kh::before,.kh-top,.kh-fuss,.kh-menue,.kh-tabs,.kh label,.kh textarea,.kh-beispiele,.kh-zeile,.kh-meld,.kh-nachbearbeiten,.kh-hinweis,.kh-cta-leiste,#arbeitsplatz section:not(#werkzeug){display:none!important}
+  .kh-app{display:block;padding:0}.kh-karte{border:0;padding:0}
+  .kh-druckkopf{display:block;font:600 12pt Arial,sans-serif;border-bottom:1px solid #999;padding-bottom:8pt;margin-bottom:16pt}
+  .kh-ausgabe{border:0;padding:0;font:11pt/1.5 Arial,sans-serif;white-space:pre-wrap}
+}
