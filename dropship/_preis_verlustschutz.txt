@@ -413532,3 +413532,7 @@
 55890007458177	heben	23.90	24.90	19.62	2026-12-03	faltbarer-hunde-poop-scooper-mit-beuteln-280a27
 55890007490945	heben	28.90	30.90	24.26	2026-12-03	faltbarer-hunde-poop-scooper-mit-beuteln-280a27
 55890007622017	heben	21.90	22.90	18.08	2026-12-03	faltbarer-hunde-poop-scooper-mit-beuteln-280a27
+55908148281729	heben	28.90	29.90	23.45	2026-12-03	camo-overalls-fur-herren-618700
+55908789584257	heben	28.90	29.90	23.21	2026-12-03	schlankes-streifen-kleid-623300
+55908789617025	heben	28.90	29.90	23.53	2026-12-03	schlankes-streifen-kleid-623300
+55913280668033	heben	29.90	30.90	24.17	2026-12-03	portable-haarkrausler-612000
