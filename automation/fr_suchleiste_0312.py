@@ -9,7 +9,7 @@ statt `/fr/search?q=…` — wer auf /fr tippt, bekommt deutsche Vorschläge und
 
 WAS ES TUT (nur diese eine Setting-Zeichenkette; JSON-Struktur und der Rest der Datei bleiben, Muster `weihnachten_banner_0312.py`):
   · Vorspann `lx_fr` (request.locale.iso_code == 'fr') + Marke
-  · Platzhalter, aria-label, Knopf: «Que cherches-tu ?» / «Recherche» / «Rechercher» (deutsch unverändert)
+  · Platzhalter, aria-label, Knopf: «Que cherchez-vous ?» / «Recherche» / «Rechercher» (deutsch unverändert)
   · JS: Texte aus `T` («Catégories», «Produits», «Voir tous les résultats»), Vorschlags-Endpunkt `routes.predictive_search_url` statt festem `/search/suggest`, Links über `routes.search_url`
     (deutsch: genau dieselben Adressen wie vorher — `/search/suggest` + `.json?q=`, `/search`)
 
@@ -44,7 +44,7 @@ T_DEF = ("\n  var T={kat:{% if lx_fr %}\"Catégories\"{% else %}\"Kategorien\"{%
 
 # (Name, alt, neu) — jede «alt»-Zeichenkette muss GENAU einmal vorkommen (fail-closed)
 ERSETZUNGEN = [
-    ("Platzhalter", 'placeholder="Wonach suchst du?"', 'placeholder="{% if lx_fr %}Que cherches-tu ?{% else %}Wonach suchst du?{% endif %}"'),
+    ("Platzhalter", 'placeholder="Wonach suchst du?"', 'placeholder="{% if lx_fr %}Que cherchez-vous ?{% else %}Wonach suchst du?{% endif %}"'),
     ("aria Suche", 'aria-label="Suche"', 'aria-label="{% if lx_fr %}Recherche{% else %}Suche{% endif %}"'),
     ("aria Knopf", 'aria-label="Suchen"', 'aria-label="{% if lx_fr %}Rechercher{% else %}Suchen{% endif %}"'),
     ("Knopftext", '>Suchen</button>', '>{% if lx_fr %}Rechercher{% else %}Suchen{% endif %}</button>'),
@@ -152,7 +152,7 @@ def selbsttest():
     de, fr = liquid_nachbilden(neu, False), liquid_nachbilden(neu, True)
     for s in ("Wonach suchst du?", 'aria-label="Suche"', 'aria-label="Suchen"', ">Suchen</button>", 'kat:"Kategorien"', 'prod:"Produkte"', 'alle:"Alle Ergebnisse anzeigen"', 'suche:"/search"', 'sug:"/search/suggest"'):
         gleich(f"DE-Fassung enthält {s}", s in de, True)
-    for s in ("Que cherches-tu ?", 'aria-label="Recherche"', 'aria-label="Rechercher"', ">Rechercher</button>", 'kat:"Catégories"', 'prod:"Produits"', 'alle:"Voir tous les résultats"', 'suche:"/fr/search"', 'sug:"/fr/search/suggest"'):
+    for s in ("Que cherchez-vous ?", 'aria-label="Recherche"', 'aria-label="Rechercher"', ">Rechercher</button>", 'kat:"Catégories"', 'prod:"Produits"', 'alle:"Voir tous les résultats"', 'suche:"/fr/search"', 'sug:"/fr/search/suggest"'):
         gleich(f"FR-Fassung enthält {s}", s in fr, True)
     for s in ("Wonach", "Suchen", "Kategorien", "Produkte", "Alle Ergebnisse"):
         gleich(f"FR-Fassung ohne «{s}»", s in fr, False)

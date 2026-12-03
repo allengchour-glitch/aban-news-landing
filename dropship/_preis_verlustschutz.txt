@@ -408577,3 +408577,15 @@
 68311581655431	heben	82.90	83.90	67.10	2026-12-03	quadratischer-gewurzbehalter-aus-glas-mit-holz-617400
 56160666943873	sperren	82.90	221.90	179.63	2026-12-03	handheld-golf-entfernungsmesser-outdoor-5f99a5
 15510409740673	draft				2026-12-03	handheld-golf-entfernungsmesser-outdoor-5f99a5
+56066199454081	heben	51.90	53.90	42.90	2026-12-03	m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100
+56066199486849	heben	55.90	56.90	45.91	2026-12-03	m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100
+56066199519617	heben	68.90	71.90	57.50	2026-12-03	m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100
+56066199552385	heben	75.90	77.90	62.29	2026-12-03	m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100
+56066199585153	heben	81.90	83.90	67.10	2026-12-03	m22-fernbedienung-mit-45-zoll-bildschirm-und-b-608100
+55904671990145	heben	80.90	81.90	65.88	2026-12-03	grosskapazitats-rucksack-612200
+55910132416897	heben	81.90	150.90	121.96	2026-12-03	tisch-humidifikator-mit-wasserspiel-971200
+55923962577281	heben	80.90	81.90	65.62	2026-12-03	tiefes-induktions-wok-mit-antihaft-effekt-fur-623500
+55924083523969	heben	80.90	81.90	65.63	2026-12-03	anti-haft-pfanne-ohne-beschichtung-604100
+56070192038273	heben	81.90	82.90	66.75	2026-12-03	bugformige-aluminium-schnellwechselhalterung-614900
+56106133782913	heben	80.90	84.90	68.12	2026-12-03	geschaftslaptop-rucksack-585728
+56111181332865	heben	80.90	85.90	69.08	2026-12-03	filmscanner-14-22-mp-hd-626400
