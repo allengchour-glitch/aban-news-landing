@@ -98,3 +98,4 @@ CJLS296672201AZ	2026-12-03	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 CJWC296669101AZ	2026-12-03	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJLS292390601AZ	2026-12-03	schnitt 4: PRUEFUNG: Loop-Naht 8.72 > 1,3 x Referenz 5.73
 8EE58C04-2D0C-484A-8C0C-494F772081C0	2026-12-03	schnitt 4: PRUEFUNG: Loop-Naht 18.34 > 1,3 x Referenz 8.07
+1441959545097293824	2026-12-03	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
