@@ -1,4 +1,4 @@
-<!-- LX-WARENKORB-WARTET-0312: ehrlicher Rückkehr-Hinweis (nur Anzahl und Summe aus dem echten Warenkorb; kein Timer, keine Knappheit, kein Rabatt). Platz: 88 px über dem Rand = über der Bottom-Nav der Startseite (70 px) und dem Hilfe-Knopf #luxas; auf Produktseiten 124 px über der Kaufleiste. -->
+<!-- LX-WARENKORB-WARTET-0312: ehrlicher Rückkehr-Hinweis (nur Anzahl und Summe aus dem echten Warenkorb; kein Timer, keine Knappheit, kein Rabatt). Platz: 88 px über dem Rand = über der Bottom-Nav der Startseite (70 px) und dem Hilfe-Knopf #luxas; auf Produktseiten 124 px über der Kaufleiste und am Handy rechts 72 px frei für den Hilfe-Knopf. -->
 {%- unless template.name == 'cart' or template.name == 'password' or request.design_mode -%}
 <div id='lx-ww' hidden role='status'><a id='lx-ww-a' href='{{ routes.cart_url }}'><span id='lx-ww-t'></span><b>{% if request.locale.iso_code == 'fr' %}Voir le panier{% else %}Zum Warenkorb{% endif %}</b></a><button type='button' id='lx-ww-x' aria-label='{% if request.locale.iso_code == 'fr' %}Fermer{% else %}Schliessen{% endif %}'>&times;</button></div>
 <style>
@@ -8,6 +8,7 @@
 #lx-ww b{margin-left:6px;text-decoration:underline;white-space:nowrap}
 #lx-ww button{min-width:44px;min-height:44px;border:0;background:none;font-size:22px;line-height:1;color:#8b7355;cursor:pointer}
 body:has(main[data-template^='product']) #lx-ww{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+@media (max-width:749px){body:has(main[data-template^='product']) #lx-ww{right:72px}}
 html:has(dialog[open]) #lx-ww,html:has(.menu-drawer[open]) #lx-ww{display:none!important}
 </style>
 <script>
