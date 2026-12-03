@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-03T10:38Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-03T11:35Z
 
 Aktive gescannt: 10 · ohne Kategorie: 10 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- tragerkleid-einfarbig-niedriger-taillenb-957504 · Damenmode → Apparel & Accessories > Clothing
-- midi-kleid-mit-gurtel-armellos-796288 · Damenmode → Apparel & Accessories > Clothing
-- multifunktions-obstsaftpresse-aus-edelstahl-11a649 · Küche & Bar → Home & Garden > Kitchen & Dining
-- verstellbares-armband-mit-susswasserperlen-375488 · Schmuck → Apparel & Accessories > Jewelry
-- kristallperlenarmband-mit-sieben-chakren-67f1c6 · Schmuck → Apparel & Accessories > Jewelry
+- freizeit-sneaker-aus-superfaserleder-187648 · Herrenschuhe → Apparel & Accessories > Shoes
+- freizeit-sneaker-mit-mesh-oberflache-2aee88 · Herrenschuhe → Apparel & Accessories > Shoes
+- casual-lederschuhe-fur-herren-flacher-absatz-5a4020 · Herrenschuhe → Apparel & Accessories > Shoes
+- pu-leder-kartenaufbewahrung-mit-reissverschlus-617400 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
 
