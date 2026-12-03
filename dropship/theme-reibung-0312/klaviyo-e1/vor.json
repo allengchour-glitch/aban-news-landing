@@ -1,0 +1,64 @@
+{
+ "hinweis": "Stand VOR der Änderung (gelesen 04.12.2026 00:05 UTC, Aktion zuletzt geändert 09.11.2026 11:34 UTC). Zurück = diese Definition mit update_flow_action senden.",
+ "definition": {
+  "id": "120053545",
+  "type": "send-email",
+  "data": {
+   "message": {
+    "from_email": "info@luxestyle.ch",
+    "from_label": "LuxeStyle CH",
+    "reply_to_email": "info@luxestyle.ch",
+    "cc_email": null,
+    "bcc_email": null,
+    "subject_line": "Dein Einkauf wartet auf dich",
+    "preview_text": "Dein Warenkorb ist gespeichert — in einem Klick zurück an der Kasse.",
+    "template_id": "RfQt4V",
+    "smart_sending_enabled": true,
+    "transactional": false,
+    "add_tracking_params": true,
+    "custom_tracking_params": null,
+    "additional_filters": {
+     "condition_groups": [
+      {
+       "conditions": [
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "nregex",
+          "value": "^mail[0-9]{6,8}@proton(mail)?[.](com|me)$"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@example.com"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@ilovemyemail.net"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "name": "Abandoned Checkout - Email 1 (nach 1 Std)",
+    "id": "VfffLv"
+   },
+   "status": "live"
+  },
+  "links": {
+   "next": "120053546"
+  }
+ }
+}

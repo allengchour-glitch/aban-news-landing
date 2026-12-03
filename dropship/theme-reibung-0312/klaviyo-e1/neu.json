@@ -1,0 +1,113 @@
+{
+ "hinweis": "VORSCHLAG (nicht gesendet): E1 sendet, wenn Gruppe A ODER Gruppe B stimmt. Gesperrt bleibt nur, was mit «mail» beginnt UND bei Proton liegt, sowie Testadressen. Nebenwirkung: eine echte Adresse wie mail.anna@proton.me würde ebenfalls nicht angeschrieben.",
+ "definition": {
+  "id": "120053545",
+  "type": "send-email",
+  "data": {
+   "message": {
+    "from_email": "info@luxestyle.ch",
+    "from_label": "LuxeStyle CH",
+    "reply_to_email": "info@luxestyle.ch",
+    "cc_email": null,
+    "bcc_email": null,
+    "subject_line": "Dein Einkauf wartet auf dich",
+    "preview_text": "Dein Warenkorb ist gespeichert — in einem Klick zurück an der Kasse.",
+    "template_id": "RfQt4V",
+    "smart_sending_enabled": true,
+    "transactional": false,
+    "add_tracking_params": true,
+    "custom_tracking_params": null,
+    "additional_filters": {
+     "condition_groups": [
+      {
+       "conditions": [
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-starts-with",
+          "value": "mail"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@example.com"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@ilovemyemail.net"
+         }
+        }
+       ]
+      },
+      {
+       "conditions": [
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@protonmail.com"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@proton.me"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@proton.com"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@example.com"
+         }
+        },
+        {
+         "type": "profile-property",
+         "property": "email",
+         "filter": {
+          "type": "string",
+          "operator": "not-ends-with",
+          "value": "@ilovemyemail.net"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "name": "Abandoned Checkout - Email 1 (nach 1 Std)",
+    "id": "VfffLv"
+   },
+   "status": "live"
+  },
+  "links": {
+   "next": "120053546"
+  }
+ }
+}
