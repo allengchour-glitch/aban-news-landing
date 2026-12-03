@@ -7,7 +7,8 @@ hat es niemand gesehen, bis von Hand nachgeschaut wurde. Diese Zeile steht ab je
 stündlichen Keepalive-Meldung: bezahlte, unerfüllte Bestellungen mit Alter und dem Stand des
 CJ-Auftrags (LX<nr>) aus dropship/_cj_order_watch_state.json.
 
-Meldet nur. Liest Shopify (1 Abfrage) und die lokale Watch-Datei. Bei Fehler: eine Zeile
+Meldet nur. Liest Shopify (1 Abfrage) und die lokale Watch-Datei; für eine UNBEZAHLTE CJ-Bestellung zusätzlich den CJ-Bestand der
+Menge (seit 03.12.2026, nur lesen, 1 + n CJ-Abfragen, nichts wird blockiert). Bei Fehler: eine Zeile
 «BESTELLUNGEN: unklar (…)» — ein Ausfall darf nie wie «alles erledigt» aussehen.
 """
 import json, os, sys, time, urllib.request, datetime as dt
@@ -47,6 +48,80 @@ def unversandt_warnung(stati, h):
     if h >= UNVERSANDT_H and any(x == "UNSHIPPED" for x in stati):
         return f" ⚠️ seit {h / 24:.0f} T unversandt → CJ fragen (Ticket/Agentin)"
     return ""
+
+
+# 03.12.2026 (Routine «Bestand-vor-Zahlung», Spähtrupp kasse/signale): Wartet ein CJ-Auftrag auf Zahlung, soll der Betreiber VOR dem Bezahlen sehen,
+# ob CJ die Menge überhaupt hat — sonst zahlt er für Ware, die CJ nicht liefern kann (Lehre #1006/#1009: «aktiv» ≠ lagernd). NUR LESEN:
+# 1 Detail-Abfrage (shopping/order/getOrderDetail → productList[{vid, quantity}]) + 1 Bestands-Abfrage je Position
+# (product/stock/queryByVid → data = LISTE von Lagerzeilen {vid, areaEn, countryCode, storageNum, totalInventoryNum, cjInventoryNum,
+# factoryInventoryNum}, GEMESSEN 03.12. 00:57 UTC an CJYD233603802BY: China Warehouse CN, total 6161 = Fabrik 6161, CJ-Lager 0).
+# Nichts wird blockiert, cj_order_engine bleibt unberührt; ein Fehler hier darf die Ampelzeile nie stören. Dateiname beginnt mit «bestell»
+# → cj_takt.IMMER_FREI (kein Vorrang-Warten); der gemeinsame Takt (1,8 s) gilt trotzdem.
+CJ_BASIS = "https://developers.cjdropshipping.com/api2.0/v1/"
+
+
+def _cj_lesen(pfad):
+    """GET gegen die CJ-API (nur lesen, gemeinsamer Takt) → dict oder None bei jedem Fehler."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from cj_takt import takt
+        takt()
+        tok = open("/tmp/_cjtok").read().strip()
+        r = urllib.request.Request(CJ_BASIS + pfad, headers={"CJ-Access-Token": tok})
+        d = json.load(urllib.request.urlopen(r, timeout=30))
+        return d if isinstance(d, dict) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def bestand_pruefen(zeilen, lagerzeilen):
+    """Reine Rechnung. zeilen = [(vid, menge)]; lagerzeilen(vid) → Liste der Lagerzeilen von product/stock/queryByVid (oder None).
+    → (stand, mangel): stand «ok» | «knapp» | «unklar»; mangel = [(vid, menge, vorhanden)].
+    Vorhanden = die GRÖSSTE totalInventoryNum über alle Lager (konservativ: nur wenn KEIN Lager die Menge hat, wird gewarnt — ein falscher
+    Alarm wegen unbekannter Lager-Zuordnung wäre schlimmer als ein stiller Hinweis). Keine Daten = «unklar», nie «ok»."""
+    mangel, unklar = [], False
+    for vid, menge in zeilen:
+        rows = lagerzeilen(vid)
+        zahlen = []
+        for r in rows if isinstance(rows, list) else []:
+            try:
+                zahlen.append(int(float(r.get("totalInventoryNum"))))
+            except (TypeError, ValueError, AttributeError):
+                pass
+        if not zahlen:
+            unklar = True
+            continue
+        if max(zahlen) < menge:
+            mangel.append((vid, menge, max(zahlen)))
+    if mangel:
+        return "knapp", mangel
+    return ("unklar" if unklar else "ok"), []
+
+
+def bestand_hinweis(nr, lesen=None, ledger=None):
+    """Für eine UNBEZAHLTE CJ-Bestellung: → (Zusatztext für die Ampelzeile, Warnzusatz). Nur lesen, nie blockieren, wirft nie."""
+    try:
+        le = ledger_eintrag(nr, ledger or LEDGER)
+        if not le:
+            return " · CJ-Bestand: nicht prüfbar (keine CJ-Auftragsnummer im Ledger)", ""
+        lesen = lesen or _cj_lesen
+        det = ((lesen("shopping/order/getOrderDetail?orderId=" + le["sd"]) or {}).get("data")) or {}
+        zeilen = [(str(p.get("vid")), int(p.get("quantity") or 1)) for p in (det.get("productList") or []) if p.get("vid")]
+        if not zeilen:
+            return " · CJ-Bestand: unklar (CJ-Auftrag nicht lesbar)", ""
+
+        def lager(vid):
+            d = lesen("product/stock/queryByVid?vid=" + vid) or {}
+            return d.get("data") if d.get("result") is not False else None
+        stand, mangel = bestand_pruefen(zeilen, lager)
+        if stand == "knapp":
+            t = ", ".join(f"vid …{v[-6:]}: {da} < Menge {m}" for v, m, da in mangel)
+            return f" · ⚠️ CJ-Bestand zu klein ({t}) → vor Zahlung bei CJ klären", " ⚠️"
+        if stand == "unklar":
+            return " · CJ-Bestand: unklar (keine Lagerzahl von CJ)", ""
+        return f" · CJ-Bestand ✓ ({len(zeilen)} Pos.)", ""
+    except Exception:  # noqa: BLE001
+        return " · CJ-Bestand: unklar", ""
 
 
 FORTURA_LEDGER = os.path.join(REPO, "dropship/_fortura_bestellungen.tsv")
@@ -127,6 +202,35 @@ def selbsttest():
                (fortura_stand("1042", 30, f.name), ("Fortura: erfuellt", " ⚠️")),   # erfüllt + trotzdem offen = Shopify hinkt → ⚠️
                (fortura_stand("1043", 2, f.name), ("Fortura: NICHT-LAGERND · 77777 Fortura-Lager 0 < 1", " ⚠️"))]   # 20.10.: #1027-Klasse
     os.unlink(f.name)
+    # 03.12.2026: Bestand-vor-Zahlung (nur lesen) — Rechnung und Ampelzusatz mit eingespeister «CJ» und Ledger-Datei
+    def _lager(daten):
+        return lambda vid: daten.get(vid)
+    z1 = [("1", 2)]
+    faelle += [(bestand_pruefen(z1, _lager({"1": [{"totalInventoryNum": 6161}]})), ("ok", [])),
+               (bestand_pruefen(z1, _lager({"1": [{"totalInventoryNum": 1}]})), ("knapp", [("1", 2, 1)])),
+               (bestand_pruefen(z1, _lager({"1": [{"totalInventoryNum": 0, "countryCode": "CN"}, {"totalInventoryNum": 5, "countryCode": "DE"}]})), ("ok", [])),
+               (bestand_pruefen(z1, _lager({})), ("unklar", [])),                                  # keine Antwort ≠ ok
+               (bestand_pruefen(z1, _lager({"1": []})), ("unklar", [])),                           # leere Liste ≠ ok
+               (bestand_pruefen(z1, _lager({"1": [{"totalInventoryNum": "x"}]})), ("unklar", [])),  # unlesbare Zahl ≠ ok
+               (bestand_pruefen([("1", 1), ("2", 3)], _lager({"1": [{"totalInventoryNum": 9}], "2": [{"totalInventoryNum": 2}]})), ("knapp", [("2", 3, 2)]))]
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt") as f:
+        f.write("#1099\tSD999\tLX1099\t$10.00\n#1098\t(bereits-bei-cj)\tLX1098\n")
+        led = f.name
+
+    def _cj(arm):
+        def lesen(pfad):
+            if pfad.startswith("shopping/order/getOrderDetail"):
+                return {"data": {"productList": [{"vid": "2608110542471612700", "quantity": 2}]}}
+            if pfad.startswith("product/stock/queryByVid"):
+                return None if arm is None else {"result": True, "data": [{"totalInventoryNum": arm}]}
+        return lesen
+    faelle += [(bestand_hinweis("1099", _cj(50), led), (" · CJ-Bestand ✓ (1 Pos.)", "")),
+               (bestand_hinweis("1099", _cj(1), led), (" · ⚠️ CJ-Bestand zu klein (vid …612700: 1 < Menge 2) → vor Zahlung bei CJ klären", " ⚠️")),
+               (bestand_hinweis("1099", _cj(None), led), (" · CJ-Bestand: unklar (keine Lagerzahl von CJ)", "")),
+               (bestand_hinweis("1099", lambda p: None, led), (" · CJ-Bestand: unklar (CJ-Auftrag nicht lesbar)", "")),
+               (bestand_hinweis("1098", _cj(50), led), (" · CJ-Bestand: nicht prüfbar (keine CJ-Auftragsnummer im Ledger)", "")),
+               (bestand_hinweis("1097", _cj(50), led), (" · CJ-Bestand: nicht prüfbar (keine CJ-Auftragsnummer im Ledger)", ""))]
+    os.unlink(led)
     ok = all(a == b for a, b in faelle)
     for i, (a, b) in enumerate(faelle):
         print(f"  {'OK  ' if a == b else 'FEHL'} Fall {i + 1}: {a}")
@@ -231,12 +335,18 @@ def _bestellungen():
             # 12.10.2026 (#1025): Der Bestell-Automat legt den CJ-Auftrag sofort an und schreibt ihn ins Ledger; der
             # Abgleich (cj_order_watch, Zustand oben) lief nur alle 2 h. Die Ampel zeigte «KEIN CJ-Auftrag», obwohl
             # LX1025 seit Minuten auf ZAHLUNG wartete — genau die Zeile, die der Betreiber zum Bezahlen braucht.
+            le = None
             if not lx:
                 le = ledger_eintrag(nr)
                 if le:
                     st = (f"{le['lx']} angelegt ({le['sd']}{', ' + le['betrag'] if le['betrag'] else ''}), CJ-Abgleich folgt — "
                           f"falls unbezahlt: 💳 {ZAHLLISTE}")
                     warn = " ⚠️" if h > 6 else ""
+            # 03.12.2026: wartet der CJ-Auftrag auf Zahlung, vorher den CJ-Bestand der Menge ansehen (nur lesen, blockiert nichts)
+            if any(watch[k].get("status") in ("CREATED", "IN_CART", "UNPAID") for k in lx) or le:
+                b_text, b_warn = bestand_hinweis(nr)
+                st += b_text
+                warn = warn or b_warn
             st += f_zusatz
         teile.append(f"#{nr} {alt} CHF {float(o['totalPriceSet']['shopMoney']['amount']):.2f} → {st}{warn}")
     print(f"BESTELLUNGEN: {len(nodes)} offen · " + " | ".join(teile))

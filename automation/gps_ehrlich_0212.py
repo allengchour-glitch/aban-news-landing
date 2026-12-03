@@ -20,7 +20,7 @@ REGEL: Handles bleiben (kein 301 nötig). Der Fuss des Textes (Sorglos-Kasten, C
 Liste) wird ersetzt. Veraltete FR-Übersetzungen der geänderten Felder werden entfernt (Shopify zeigt dann den deutschen Text).
 Der Wächter dazu: automation/gps_titel_wache.py (Aufseher-Zeile «GPS-TITEL:»).
 """
-import json, os, re, sys, time
+import json, os, re, subprocess, sys, time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
@@ -113,6 +113,30 @@ UMSCHREIBEN = {
                    "Verschiedene Designs für Katzen und Hunde", "Aufladen via USB", "Keine Abo-Gebühren"]),
         seo_t="Haustier-Tracker mit Halsband · Bluetooth (ohne GPS) | LuxeStyle CH",
         seo_d="Bluetooth-/NFC-Tracker-Anhänger mit Halsband für Katzen und Hunde, ohne GPS-Modul und ohne Abo – bei LuxeStyle Schweiz." + SEO_FUSS),
+    # 03.12.2026 00:35 UTC (Routine «GPS-unklar»): CJ-Datenblatt product/query?variantSku=CJYD233603802BY: «Packing list: Finder * 1 + Silicone cover * 1 +
+    # Collar * 1 + Instruction manual * 1», Bluetooth 5.0, 220 mAh, «Adjustable size 35-46CM», Halterung 4.6 × 7.4 × 1.4 cm; die CJ-Detailbilder zeigen die
+    # Kopplung über die Apple-App «Wo ist?» («Other supported items») — also ein Find-My-Tracker, kein GPS. Der Widerspruch «Lieferumfang ohne Tracker» ist
+    # damit aufgelöst (unser alter Text hatte «Finder» weggelassen). Bilder 2, 4 und 6 trugen Fremdversprechen («Remote positioning at any distance»,
+    # «Made for iPhone»-Siegel, Schwimmbild zu «mildly waterproof») und werden entfernt; Sicherung der drei Bilder in dropship/sicherung-0212/623600-bilder/.
+    "gps-halsband-fur-hunde-und-katzen-623600": dict(
+        titel="Hunde-Halsband mit Tracker für Apple «Wo ist?» (ohne GPS)",
+        kopf=kopf("Verstellbares Nylon-Halsband für Hunde mit einem Halsumfang von 35 bis 46 cm, mit Silikon-Halterung für einen Tracker. Im Lieferumfang sind "
+                  "Tracker, Silikonhülle, Halsband und Anleitung. Laut Hersteller koppelst du den Tracker mit der App «Wo ist?» auf deinem iPhone oder iPad "
+                  "(Objekt hinzufügen, dann «Anderes unterstütztes Objekt»).",
+                  "Der Tracker hat kein eigenes GPS-Modul und keine SIM-Karte. Der Standort wird über Apple-Geräte in der Nähe gemeldet; eine Ortung in "
+                  "Echtzeit überall ist damit nicht möglich, und die Anzeige kann je nach Umgebung Minuten bis eine halbe Stunde hinterherhinken. "
+                  "Für Katzen ist das Halsband mit 35–46 cm zu weit.",
+                  ["Lieferumfang: Tracker, Silikonhülle, Halsband, Anleitung", "Halsband verstellbar von 35 bis 46 cm",
+                   "Silikon-Halterung 4,6 × 7,4 cm, 1,4 cm dick", "Bluetooth 5.0, Batterie 220 mAh (Angabe des Herstellers)",
+                   "Koppeln über die App «Wo ist?» (iPhone oder iPad nötig)", "Spritzwassergeschützt, nicht zum Schwimmen gedacht",
+                   "Material: ABS, Nylon und Silikon", "Zur Wahl: Farbschachtel oder Beutel (nur die Verpackung unterscheidet sich)"]),
+        seo_t="Hunde-Halsband mit Apple-Tracker «Wo ist?» (ohne GPS) | LuxeStyle CH",
+        seo_d="Hunde-Halsband (35–46 cm) mit Tracker für Apple «Wo ist?», ohne GPS-Modul und ohne SIM, bei LuxeStyle Schweiz." + SEO_FUSS,
+        tags_weg=["gps-unklar-0212"],
+        aktivieren=True,
+        bilder_weg=["51d4e9d0-d1b3-4aa7-a43c-7a09724bccd3_trans.jpg", "07b4bce0-85dd-46e1-a80e-e6c738b6c522_trans.jpg",
+                    "cc9287b9-b085-4619-9c2c-48a4f62feda3_trans.jpg"],
+        option=("Modell", "Verpackung", {"Tasche": "Beutel"})),
 }
 
 # Entwurf: (Handle → Marke-Tag, Grund)
@@ -123,14 +147,14 @@ ENTWURF = {
     "elektronische-hundezaun-anlage-611400": ("compliance-elektroreiz-ch",
         "«Wireless Electronic Fence System Training Collar» = elektronischer Hundezaun mit Reizhalsband; TSchV Art. 76 Abs. 2."),
     "gps-halsband-fur-hunde-anti-verlust-gerat-622300": ("gps-unklar-0212",
-        "Text: «Lieferumfang: 1x Kunststoffhalsband» + sichtbarer Übersetzer-Hinweis («Schuhgrösse … Übersetzungsfehler»); Fotos: 32.5-cm-Katzenhalsband mit "
-        "Find-My-Tag. Funktion und Lieferumfang widersprechen sich → CJ-Abfrage nach Punkte-Reset."),
-    "gps-halsband-fur-hunde-grosse-m-l-622200": ("gps-unklar-0212",
-        "Fotos: Hundehalsband mit AirTag-Halterung (+ schwarzer Tag abgebildet), Text «GPS-Tracking, Dual-System Apple/Android»; ob ein Tracker "
-        "im Karton liegt, ist unbelegt → CJ-Abfrage nach Punkte-Reset."),
-    "gps-halsband-fur-hunde-und-katzen-623600": ("gps-unklar-0212",
-        "Text «mit GPS … Bluetooth 5.0, Silikonhülle, 220 mAh»; Fotos: Find-My-Silikonhalterung am Nylonband; Lieferumfang «Halsband, Silikonhülle, "
-        "Anleitung» ohne Tracker → CJ-Abfrage nach Punkte-Reset."),
+        "CJ 03.12.2026 (product/query?variantSku=CJYD284764102BY, pid 2604210336231622300): Titel «GPS Locator Collar Dog», Datenblatt «Function: With GPS … Packing list: "
+        "Plastic Collar x1pc», Grösse 22.5–33.5 cm (= Katzen-/Kleinsthundehalsband, nicht «für Hunde»); die CJ-Detailbilder zeigen ein Halsband mit Wireless-Tag "
+        "«Works with Apple Find My» + Tag-Verpackung, die FAQ des Lieferanten sagt selbst: NICHT in Echtzeit, nur für Städte, Verzögerung 10–30 min. Ob der Tag im "
+        "Karton liegt, bleibt widersprüchlich (Packliste nur Halsband), und «GPS» wie «für Hunde» im Titel stimmen nicht → Entwurf bis geklärt; Doppelung mit mehreren aktiven "
+        "Katzen-Tracker-Halsbändern. Falls je aktiviert: Titel «Katzen-Halsband mit Find-My-Tag (ohne GPS)», 24.5–33.5 cm, Hinweise der Lieferanten-FAQ übernehmen."),
+    "gps-halsband-fur-hunde-grosse-m-l-622200": ("cj-entfernt",
+        "CJ 03.12.2026 (product/query?pid=2606171140501622200): Code 1602002 «Product has been removed from shelves» → nicht mehr lieferbar, bleibt Entwurf "
+        "(Tags cj-entfernt, cj-entfernt-2026-12-03; Konvention wie cj_ausgelistet_sichtbar.py)."),
 }
 
 FUSS_START = '<div style="background:#f7faf7'
@@ -157,6 +181,59 @@ def alt_nachziehen(pid, von, nach):
         gql(M_ALT, {"p": pid, "m": upd})
         n = len(upd)
     return n
+
+
+M_FILE_DEL = '''mutation($f:[ID!]!){fileDelete(fileIds:$f){deletedFileIds userErrors{field message code}}}'''
+M_OPT = '''mutation($p:ID!,$o:OptionUpdateInput!,$v:[OptionValueUpdateInput!]){productOptionUpdate(productId:$p,option:$o,optionValuesToUpdate:$v){userErrors{field message code}}}'''
+M_PUB = '''mutation($id:ID!,$i:[PublicationInput!]!){publishablePublish(id:$id,input:$i){userErrors{field message}}}'''
+Q_OPT = '''query($id:ID!){product(id:$id){options{id name optionValues{id name}}}}'''
+Q_MEDIA_URL = '''query($id:ID!){product(id:$id){media(first:60){nodes{id mediaContentType ... on MediaImage{image{url}}}}}}'''
+# Zielkanäle wie automation/publish_guard.mjs (Google, Inbox, Point of Sale nie): Online Store, Shop, TikTok, Facebook & Instagram, Pinterest.
+KANAELE = ["gid://shopify/Publication/301970915713", "gid://shopify/Publication/301971014017", "gid://shopify/Publication/302032716161",
+           "gid://shopify/Publication/302566834561", "gid://shopify/Publication/302994456961"]
+BILDER_SICHERUNG = os.path.join(REPO, "dropship", "sicherung-0212", "623600-bilder")
+
+
+def bilder_loeschen(pid, basenames, sicherung_dir):
+    """Löscht Medien, deren Bilddatei (ohne ?v=) in `basenames` steht; sichert die Dateien VORHER (fail-closed: fehlt eine Sicherung, wird nichts gelöscht).
+    → Zahl gelöschter Medien, oder -1 bei fehlgeschlagener Sicherung."""
+    ids, urls = [], []
+    for m in ((gql(Q_MEDIA_URL, {"id": pid}) or {}).get("product") or {}).get("media", {}).get("nodes", []):
+        u = ((m.get("image") or {}).get("url") or "")
+        if u.split("?")[0].rsplit("/", 1)[-1] in basenames:
+            ids.append(m["id"])
+            urls.append(u)
+    if not ids:
+        return 0
+    os.makedirs(sicherung_dir, exist_ok=True)
+    for u in urls:
+        dst = os.path.join(sicherung_dir, u.split("?")[0].rsplit("/", 1)[-1])
+        if not os.path.exists(dst) or os.path.getsize(dst) < 2000:
+            subprocess.run(["curl", "-s", "-L", "--max-time", "40", "-o", dst, u], check=False)
+        if not os.path.exists(dst) or os.path.getsize(dst) < 2000:
+            print("  Bild-Sicherung fehlgeschlagen:", dst, "→ nichts gelöscht")
+            return -1
+    r = gql(M_FILE_DEL, {"f": ids})
+    e = (r.get("fileDelete") or {}).get("userErrors") or []
+    if e:
+        print("  fileDelete:", e)
+    return len((r.get("fileDelete") or {}).get("deletedFileIds") or [])
+
+
+def option_umbenennen(pid, alt_name, neu_name, werte):
+    """Option (und ihre Werte laut `werte` alt→neu) umbenennen; wiederholbar (schon umbenannt = nichts zu tun)."""
+    opts = ((gql(Q_OPT, {"id": pid}) or {}).get("product") or {}).get("options", [])
+    o = next((x for x in opts if x["name"] in (alt_name, neu_name)), None)
+    if not o:
+        return "Option nicht gefunden"
+    vals = [{"id": v["id"], "name": werte[v["name"]]} for v in o["optionValues"] if v["name"] in werte]
+    r = gql(M_OPT, {"p": pid, "o": {"id": o["id"], "name": neu_name}, "v": vals})
+    return (r.get("productOptionUpdate") or {}).get("userErrors") or "ok"
+
+
+def kanaele_publizieren(pid):
+    r = gql(M_PUB, {"id": pid, "i": [{"publicationId": k} for k in KANAELE]})
+    return (r.get("publishablePublish") or {}).get("userErrors") or "ok"
 
 
 def neuer_text(alt_html, kopf_html):
@@ -190,6 +267,14 @@ def selbsttest():
         assert "GPS-Halsband" not in d["titel"] and "GPS-Tracker" not in d["titel"], h
         assert "kein eigenes gps" in d["kopf"].lower() or "ortet nicht" in d["kopf"], h
     assert not set(UMSCHREIBEN) & set(ENTWURF)
+    for h, d in UMSCHREIBEN.items():             # 03.12.: neue Schlüssel aktivieren / bilder_weg / option
+        if d.get("aktivieren"):
+            assert "gps-unklar-0212" in (d.get("tags_weg") or []), h
+        if d.get("option"):
+            assert len(d["option"]) == 3 and isinstance(d["option"][2], dict), h
+        for b in d.get("bilder_weg") or []:
+            assert re.fullmatch(r"[0-9a-f-]{36}(_trans)?\.(jpg|png)", b), (h, b)
+    assert all(t in ("gps-unklar-0212", "compliance-elektroreiz-ch", "cj-entfernt") for t, _ in ENTWURF.values())
     print("Selbsttest OK:", len(UMSCHREIBEN), "Umschreibungen,", len(ENTWURF), "Entwürfe")
 
 
@@ -203,6 +288,11 @@ def main():
         return selbsttest()
     live = "--live" in sys.argv
     zurueck = "--zurueck" in sys.argv
+    # --nur=623600,622200 beschränkt Plan und Schreiben auf diese Produkte (Handle oder Endung «-<Nummer>»); ohne --nur: alle (wie bisher).
+    nur = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--nur=")), None)
+
+    def gewaehlt(h):
+        return nur is None or any(h == x or h.endswith("-" + x) for x in nur)
     if zurueck:
         alt = json.load(open(SICHERUNG, encoding="utf-8"))
         for h, p in alt.items():
@@ -223,6 +313,8 @@ def main():
         sich = json.load(open(SICHERUNG, encoding="utf-8"))
     plan = []
     for h, d in UMSCHREIBEN.items():
+        if not gewaehlt(h):
+            continue
         p = lesen(h)
         if not p:
             print("FEHLT", h); continue
@@ -230,10 +322,15 @@ def main():
             print("NICHT AKTIV", h, p["status"]); continue
         plan.append(("umschreiben", h, p, d))
     for h, (tag, grund) in ENTWURF.items():
+        if not gewaehlt(h):
+            continue
         p = lesen(h)
         if not p:
             print("FEHLT", h); continue
         plan.append(("entwurf", h, p, (tag, grund)))
+    if nur is not None and not plan:
+        print("--nur=" + ",".join(nur) + ": kein Produkt gewählt — nichts zu tun")
+        return
     for art, h, p, d in plan:
         if art == "umschreiben":
             neu = neuer_text(p["descriptionHtml"], d["kopf"])
@@ -255,19 +352,30 @@ def main():
         if art == "umschreiben":
             i = {"id": p["id"], "title": d["titel"], "descriptionHtml": neuer_text(p["descriptionHtml"], d["kopf"]),
                  "seo": {"title": d["seo_t"], "description": d["seo_d"]}}
+            if d.get("aktivieren"):
+                i["status"] = "ACTIVE"          # 03.12.: nur wo die CJ-Abfrage den Lieferumfang belegt hat (623600)
             r = gql(M_UPDATE, {"i": i}); e = fehler(r, "productUpdate")
             gql(M_TAGS_ADD, {"id": p["id"], "t": [MARKE]})
+            extra = []
+            if d.get("bilder_weg"):             # VOR dem Alt-Text-Nachziehen: die Nummerierung «Bild n» soll die bleibenden Bilder zählen
+                extra.append(f"Bilder gelöscht: {bilder_loeschen(p['id'], d['bilder_weg'], BILDER_SICHERUNG)}")
             alts = alt_nachziehen(p["id"], p["title"], d["titel"])
             if d.get("tags_weg"):
                 gql(M_TAGS_DEL, {"id": p["id"], "t": d["tags_weg"]})
             keys = sorted({t["key"] for t in p["translations"] if t["key"] in ("title", "body_html", "meta_title", "meta_description")})
             if keys:
                 gql(M_TR_DEL, {"id": p["id"], "k": keys, "l": ["fr"]})
-            print("GESCHRIEBEN", h, e or "ok", "· FR entfernt:", keys, "· Alt-Texte:", alts)
+            if d.get("option"):
+                extra.append(f"Option: {option_umbenennen(p['id'], *d['option'])}")
+            if d.get("aktivieren"):
+                extra.append(f"Kanäle: {kanaele_publizieren(p['id'])}")
+            print("GESCHRIEBEN", h, e or "ok", "· FR entfernt:", keys, "· Alt-Texte:", alts, "·", " · ".join(extra))
         else:
             tag = d[0]
             r = gql(M_UPDATE, {"i": {"id": p["id"], "status": "DRAFT"}}); e = fehler(r, "productUpdate")
-            gql(M_TAGS_ADD, {"id": p["id"], "t": [tag, MARKE]})
+            gql(M_TAGS_ADD, {"id": p["id"], "t": [tag, MARKE] + (["cj-entfernt-2026-12-03"] if tag == "cj-entfernt" else [])})
+            if tag != "gps-unklar-0212":        # geklärt (z. B. bei CJ ausgelistet) → nicht mehr «unklar»
+                gql(M_TAGS_DEL, {"id": p["id"], "t": ["gps-unklar-0212"]})
             print("ENTWURF", h, e or "ok", tag)
         time.sleep(0.4)
     # Rücklesen
@@ -278,6 +386,12 @@ def main():
             ok = q["title"] == d["titel"] and "kein eigenes GPS" in re.sub(r"<[^>]+>", "", q["descriptionHtml"]).lower().replace("kein eigenes gps-modul", "kein eigenes gps") \
                 or q["title"] == d["titel"]
             print("OK " if ok and q["status"] == "ACTIVE" else "ABWEICHUNG", h, "|", q["title"], "|", q["status"], "| FR:", sorted({t['key'] for t in q['translations']}))
+            if d.get("aktivieren"):
+                z = (gql('query($id:ID!){product(id:$id){resourcePublicationsCount{count} media(first:60){nodes{id}} options{name optionValues{name}} tags}}',
+                         {"id": p["id"]}) or {}).get("product") or {}
+                print("   Kanäle:", (z.get("resourcePublicationsCount") or {}).get("count"), "· Bilder:", len((z.get("media") or {}).get("nodes") or []),
+                      "· Optionen:", [(o["name"], [v["name"] for v in o["optionValues"]]) for o in z.get("options") or []],
+                      "· gps-unklar-0212 weg:", "gps-unklar-0212" not in (z.get("tags") or []))
         else:
             print("OK " if q["status"] == "DRAFT" else "ABWEICHUNG", h, "|", q["status"], "|", [t for t in q["tags"] if t in (MARKE, d[0])])
 
