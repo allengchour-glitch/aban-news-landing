@@ -105,6 +105,11 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-03 abends (🎨 Design-Skills aus dem TikTok @aiagentgeorg übernommen; Besitzer schickte das Video, auf Rückfrage «Alles nacheinander»; PR #3318, Herkunft `.claude/skills/DESIGN-SKILLS-QUELLE.md`):**
+- **Skills:** `emil-design-eng` (MIT), `impeccable` (Apache 2.0), `design-taste-frontend` (MIT) nur als Texte unter `.claude/skills/`; KEINE Skripte, KEIN Taste-Stop-Hook, kein `npx skills add`. Hausregeln dort gehen vor (Impressum mit Adresse bleibt, ss statt ß, keine Fremdbilder).
+- **KI-Helfer poliert:** Inhalte ohne JS sichtbar (vorher blieben «Sechs Werkzeuge» und «Der Unterschied» bis zum Scrollen leer), Kicker-Zeilen weg (auch im Vorlagen-Generator), Akzent einfarbig, Easing, SVG-Icons statt Emoji, Knöpfe erben Inter statt Arial. **abannews Startseite:** 8× ß → ss, `deine@mail.ch`, Knöpfe erben die Schrift. Tests grün, html-validate grün.
+- **LuxeStyle offen (Besitzer):** Knöpfe (Cookie-Banner, Suche, Judge.me) zeigen Arial. Werkzeug `dropship/design-politur-0312/apply.mjs` (eine Zeile im Snippet `lx-ankuendigung-stabil`) konnte nicht laufen: der Shopify-Anschluss sperrt Schreiben ins MAIN-Theme, und der Client-Credentials-Grant antwortet in dieser Sitzung `400 invalid_request`. MAIN-Theme ist jetzt `214565814663` «LuxeStyle – Startseite 21.11.2026».
+- **Vorschlag offen:** abannews-Startseite ist am Handy 25 416 px lang (Desktop 15 472): Kürzen wäre ein Umbau, nur mit Ja.
 **📌 2026-11-23 (🤖 Papierbot: Ziel «rund 100 Papiertrades am Tag», Besitzer «es traidet zu wenig», «100 trades täglich ca», «du bist jetzt chef»; Auftrag `dropship/CODEX-AUFTRAG-100-TRADES-2311.md`):**
 - **Auslegung (meine, nicht bestätigt):** Claude leitet, Codex baut. Nur Papiergeld; echte Orders, Transfers und Börsenschlüssel bleiben gesperrt.
 - **GEMESSEN:** Starter `BINANCE-PAPIERBUDGET.sh` (SHA256 `eba29693…`), Bootstrap (`07492616…`) und Paket (`301e2224…`) gleich Übergabe und gleich den im Starter eingetragenen Werten; Papier-Maximum = 8 Plätze zu je 100 Papier-USDT, Befehl dem Besitzer gegeben, Ausführung auf Hetzner offen.
