@@ -1506,6 +1506,33 @@ def chatgpt_landeseiten():
     return ("🤖 CHATGPT-LANDESEITEN: " + " · ".join(teile)) if teile else None
 
 
+def ki_antworten():
+    """KI-ANTWORTEN (03.12.2026): ChatGPT (48 % der CH-Sitzungen) beantwortet Fragen zum Shop aus der Wissensbasis der Agentic Storefronts
+    (Ask-MCP /api/ucp/mcp). Stand von automation/ask_wache.py (täglich im Aufseher, 10 Fragen): meldet Antworten, die von der Shop-Wahrheit
+    abweichen (Lieferzeit, Gratisversand CHF 50, Rückgabe 30 Tage, Zahlarten, Liefergebiet CH+LI, Bewertungen, Personalisierung). Still,
+    solange alle stimmen. «Unklar» (Bot-Prüfung, Netz) ist kein Befund; nur ein Stand ohne gültigen Lauf seit > 3 Tagen wird genannt."""
+    p = os.path.join(REPO, "dropship", "_ask_stand.json")
+    try:
+        s = json.load(open(p, encoding="utf-8"))
+        stand = datetime.datetime.strptime(s["stand"], "%Y-%m-%dT%H:%MZ")
+    except Exception:
+        return "🤖 KI-ANTWORTEN: unklar (kein Stand — automation/ask_wache.py nie gelaufen?)"
+    teile = []
+    falsch = [e for e in s.get("ergebnisse", []) if e.get("status") == "falsch"]
+    if falsch:
+        teile.append("⚠️ " + ", ".join(f"{e['id']} ({e.get('grund', '')[:40]})" for e in falsch[:3])
+                     + " weicht/weichen von der Shop-Wahrheit ab → Admin → Vertriebskanäle → Agentic → Wissensbasis prüfen (Shopify-«Suggested update» nie ungelesen annehmen), Bericht dropship/KI-ANTWORTEN.md")
+    try:
+        gueltig = datetime.datetime.strptime(s.get("gueltig_stand") or "", "%Y-%m-%dT%H:%MZ")
+        if (datetime.datetime.utcnow() - gueltig).total_seconds() > 72 * 3600:
+            teile.append(f"kein gültiger Lauf seit {(datetime.datetime.utcnow() - gueltig).days} T (Ask-Endpunkt nicht erreichbar?)")
+    except Exception:
+        teile.append("noch kein gültiger Lauf")
+    if (datetime.datetime.utcnow() - stand).total_seconds() > 48 * 3600:
+        teile.append(f"⚠️ Stand {(datetime.datetime.utcnow() - stand).total_seconds() / 86400:.1f} T alt (Wächter läuft nicht)")
+    return ("🤖 KI-ANTWORTEN: " + " · ".join(teile)) if teile else None
+
+
 def index_stand():
     """INDEX (13.10.2026): Index-Messgerät tools/index_probe.py — Search Console inspect_urls für ~36 feste Seiten (Hubs,
     Saison, Suchbegriff-Kollektionen, Top-Produkte, Ratgeber), Mo+Do aus der Verbesserungsrunde (nur dort lesbar, OpenSEO).
@@ -1881,7 +1908,7 @@ def main():
     ohne_token = not os.path.exists(TOKPFAD)
     # Pruefungen, die den Shop-Token brauchen, laufen ohne ihn nicht — alle anderen schon (26.09.).
     MIT_TOKEN = (liechtenstein_gesperrt, klingen_pingpong, grow_zaehler, drafts_ohne_quittung, datei_speicher_voll, video_deckel, alter_lieferblock)
-    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
+    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
     teile = [zugang_weg()]
     for f in pruefungen:
         if ohne_token and f in MIT_TOKEN:
