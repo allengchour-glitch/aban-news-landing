@@ -10182,3 +10182,21 @@ gid://shopify/Product/15496273887617	zugeordnet	24	Color-Block Plisseekleid mit 
 gid://shopify/Product/15496273953153	zugeordnet	24	Elegantes Etui-Kleid mit Bubikragen
 gid://shopify/Product/15496273985921	zugeordnet	25	Sommerliches V-Ausschnitt Blumenkleid
 gid://shopify/Product/15496274051457	zugeordnet	30	Bedrucktes Maxikleid mit Seitenschlitz
+gid://shopify/Product/15496274444673	zugeordnet	42	Edles Leinenhemd für Herren mit UV-Schutz
+gid://shopify/Product/15496274575745	zugeordnet	63	Gestreiftes Langarmhemd mit Revers
+gid://shopify/Product/15496274674049	zugeordnet	10	Patchwork Color-Block Hemd für Herren
+gid://shopify/Product/15496274739585	zugeordnet	15	Oxford Hemd – Lässiges Langarmhemd für Herren
+gid://shopify/Product/15496274772353	zugeordnet	12	Kontrastfarbenes Langarmhemd mit Karopanel
+gid://shopify/Product/15496274903425	zugeordnet	16	Langarmhemd mit Krawatte – verschiedene Farben
+gid://shopify/Product/15496274936193	zugeordnet	6	Trendiges Hemd im koreanischen Stil mit Quasten
+gid://shopify/Product/15496279490945	zugeordnet	78	Jacquard Patchwork Half-Zip Polo-Shirt
+gid://shopify/Product/15496325169537	zugeordnet	28	Color-Blocked Roman Sandalen für Damen
+gid://shopify/Product/15496325300609	zugeordnet	45	Sandalen mit Knöchelriemen und mittlerem Absatz
+gid://shopify/Product/15496325464449	zugeordnet	45	Spitze Stiletto-Sandalen mit Riemchen
+gid://shopify/Product/15496325529985	zugeordnet	45	Keile Sandalen mit Knöchelriemen
+gid://shopify/Product/15496325628289	zugeordnet	18	Elegante Fishmouth Sandalen mit Reissverschluss
+gid://shopify/Product/15496325759361	zugeordnet	18	Sandalen mit Chunky-Heel und Peep-Toe
+gid://shopify/Product/15496325857665	zugeordnet	35	Keile-Sandalen mit Nieten und Riemchenschnalle
+gid://shopify/Product/15496329298305	zugeordnet	18	Retro Thong Sandalen für Damen
+gid://shopify/Product/15496329396609	zugeordnet	21	Mary Jane mit Blumenriemen
+gid://shopify/Product/15496329527681	zugeordnet	14	Baotou Sandalen mit Chunky-Heel
