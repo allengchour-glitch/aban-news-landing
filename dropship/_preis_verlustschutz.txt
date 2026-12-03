@@ -408086,3 +408086,11 @@
 67814987235719	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
 67814987268487	heben	19.90	20.90	16.61	2026-12-03	3-teiliger-rucksack-wasserdicht-20-35l-716992
 67814994116999	heben	15.90	19.90	15.06	2026-12-03	entgratungsburste-kleberolle-2er-set-426240
+67866193166727	heben	14.90	15.90	12.51	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193199495	heben	15.90	23.90	18.43	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193265031	heben	14.90	15.90	12.35	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193363335	heben	14.90	18.90	14.33	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193396103	heben	16.90	24.90	19.14	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193428871	heben	16.90	24.90	19.14	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193068423	sperren	19.90	41.90	33.59	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
+67866193101191	sperren	19.90	43.90	35.28	2026-12-03	keramik-wassernapf-schrag-fur-haustiere-694144
