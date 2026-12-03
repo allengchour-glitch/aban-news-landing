@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-01T22:32:26Z",
+ "stand": "2026-12-03T03:44:50Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,82 +18,82 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "SpaceX is planning to launch $19 billion of chips into space every year",
-   "u": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+   "t": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+   "u": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
    "q": "TechCrunch AI",
-   "d": "2026-12-01T21:31:12Z",
-   "s": "SpaceX and Nvidia revealed the chip configuration for Elon Musk's future Starmind constellation.",
+   "d": "2026-12-03T02:10:36Z",
+   "s": "Despite the long and rocky history of the leaders of these two companies, OpenAI has decided not to ditch Cursor after all.",
    "sprache": "en"
   },
   {
-   "t": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
-   "u": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+   "t": "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’",
+   "u": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
    "q": "TechCrunch AI",
-   "d": "2026-12-01T21:21:29Z",
-   "s": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+   "d": "2026-12-02T20:46:53Z",
+   "s": "The senator's warning comes at a time when AI is front of mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
    "sprache": "en"
   },
   {
-   "t": "Ergo: Amazon präsentiert erstes eigenes Open-Weights-Modell und KI-Chip Trainium3SR",
-   "u": "https://t3n.de/news/amazon-open-weights-modell-ergo-1776417/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Proaktive und persönliche KI-Agenten: OpenAI bringt Dots nach Deutschland",
+   "u": "https://t3n.de/news/ki-agenten-openai-dots-deutschland-1776630/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-01T20:16:42Z",
-   "s": "Amazon hat auf seiner Hausmesse Re-Invent mit Ergo 1.0 sein erstes eigenes Open-Weights-Modell sowie einen neuen Trainium-KI-Chip vorgestellt. Das offene KI-Modell soll eine US-Alternative zu chinesis…",
+   "d": "2026-12-02T20:38:40Z",
+   "s": "Nach dem Start in den USA bringt OpenAI seine Dots genannten KI-Agenten auch nach Deutschland. Zunächst ist ihr Einsatz auf Nutzer:innen ab 18 Jahren beschränkt, die über ein ChatGPT-Plus- oder -Pro-A…",
    "sprache": "de"
   },
   {
-   "t": "Anzeige: Vibe Coding: Eigene Apps mit KI statt Programmiercode",
-   "u": "https://www.golem.de/news/anzeige-vibe-coding-eigene-apps-mit-ki-statt-programmiercode-2612-215877.html",
-   "q": "Golem",
-   "d": "2026-12-01T17:45:02Z",
-   "s": "Mit Vibe Coding lassen sich Anwendungen ohne Programmierkenntnisse entwickeln. Ein Online-Workshop vermittelt den praktischen Einsatz von ChatGPT zur Softwareentwicklung. (Golem Karrierewelt, Programm…",
-   "sprache": "de"
-  },
-  {
-   "t": "HPE Discover Barcelona: HPE erweitert Private Cloud AI mit Nvidia-B300-GPUs",
-   "u": "https://www.golem.de/news/hpe-discover-barcelona-hpe-erweitert-private-cloud-ai-mit-nvidia-b300-gpus-2612-215876.html",
-   "q": "Golem",
-   "d": "2026-12-01T17:02:01Z",
-   "s": "Zum Start der HPE Discover baut Hewlett Packard Enterprise seine On-Premises-KI-Infrastruktur mit Nvidia weiter aus. Wir berichten, was bisher bekannt ist. (HPE, Prozessor)",
-   "sprache": "de"
-  },
-  {
-   "t": "KI-Sicherheit: Anthropic verzögert nächstes Pre-Training",
-   "u": "https://www.heise.de/news/KI-Sicherheit-Anthropic-verzoegert-naechstes-Pre-Training-11544939.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-01T16:51:00Z",
-   "s": "Anthropic verschiebt das Training neuer Modelle um sechs Wochen. Zudem fordert CEO Dario Amodei temporäre Pausen für die rekursive Selbstverbesserung von KIs.",
-   "sprache": "de"
-  },
-  {
-   "t": "Darauf haben Webseitenbetreiber gewartet: Google ergänzt KI-Reports in der Search Console um Klickzahlen",
-   "u": "https://t3n.de/news/darauf-haben-webseitenbetreiber-gewartet-google-ergaenzt-ki-reports-in-der-search-console-um-klickzahlen-1776362/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-01T16:30:16Z",
-   "s": "In den nächsten Wochen, vielleicht sogar schon Anfang Dezember, sollen Googles Leistungsberichte für generative KI in der Search Console Klickdaten erhalten. Das würde die Sichtbarkeitsanalyse im KI-Z…",
-   "sprache": "de"
-  },
-  {
-   "t": "OpenAI and AWS expand partnership at re:Invent",
-   "u": "https://openai.com/index/openai-aws-reinvent-2026",
+   "t": "The demand for frontier intelligence",
+   "u": "https://openai.com/index/the-demand-for-frontier-intelligence",
    "q": "OpenAI",
-   "d": "2026-12-01T16:30:00Z",
-   "s": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+   "d": "2026-12-02T20:00:00Z",
+   "s": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
    "sprache": "en"
   },
   {
-   "t": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-   "u": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "t": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+   "u": "https://openai.com/business/customer-stories/leave-a-nest",
+   "q": "OpenAI",
+   "d": "2026-12-02T20:00:00Z",
+   "s": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+   "sprache": "en"
+  },
+  {
+   "t": "Anzeige: Ein eigenes KI-Labor für IT und Cybersecurity aufbauen",
+   "u": "https://www.golem.de/news/anzeige-ein-eigenes-ki-labor-fuer-it-und-cybersecurity-aufbauen-2612-215883.html",
+   "q": "Golem",
+   "d": "2026-12-02T17:45:02Z",
+   "s": "Ein lokales KI-Labor ermöglicht Experimente mit KI-Modellen auf eigener Hardware. Ein Online-Workshop vermittelt die Einrichtung und Anwendung in der IT-Sicherheit. (Golem Karrierewelt, Server-Applika…",
+   "sprache": "de"
+  },
+  {
+   "t": "ChatGPT Dots: OpenAI weitet proaktive KI-Agenten auf Europa aus",
+   "u": "https://www.golem.de/news/chatgpt-dots-openai-weitet-proaktive-ki-agenten-auf-europa-aus-2612-215937.html",
+   "q": "Golem",
+   "d": "2026-12-02T17:18:02Z",
+   "s": "OpenAI macht seine dauerhaft aktiven KI-Agenten Dots auch für Nutzer in Deutschland verfügbar. (KI, Software)",
+   "sprache": "de"
+  },
+  {
+   "t": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+   "u": "https://huggingface.co/blog/allenai/molmoweb2",
    "q": "Hugging Face",
-   "d": "2026-12-01T15:56:55Z",
+   "d": "2026-12-02T15:59:23Z",
    "s": "",
    "sprache": "en"
   },
   {
-   "t": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-   "u": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "t": "Character AI: Die intimen Chats von 21 Millionen Nutzern stehen zum Verkauf",
+   "u": "https://t3n.de/news/character-ai-insolvenz-nutzerdaten-verkauf-1776567/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-02T15:15:02Z",
+   "s": "Viele Nutzer:innen vertrauen KI-Chatbots im Alltag intime Gedanken, gesundheitliche Sorgen oder persönliche Krisen an. Dabei verlässt sich die Mehrheit auf Datenschutzerklärungen, deren Schutz im Erns…",
+   "sprache": "de"
+  },
+  {
+   "t": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "u": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
    "q": "Hugging Face",
-   "d": "2026-12-01T15:50:26Z",
+   "d": "2026-12-02T15:06:47Z",
    "s": "",
    "sprache": "en"
   }
