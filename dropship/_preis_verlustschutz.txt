@@ -407856,3 +407856,4 @@
 67821332726151	heben	18.90	27.90	22.15	2026-12-03	wasserdichte-picknickdecke-8fe157
 67821332758919	heben	18.90	27.90	22.15	2026-12-03	wasserdichte-picknickdecke-8fe157
 67821332791687	heben	18.90	27.90	22.15	2026-12-03	wasserdichte-picknickdecke-8fe157
+67814976225671	heben	16.90	27.90	21.93	2026-12-03	diamond-painting-set-mit-runden-kristalldiaman-d7fb3a
