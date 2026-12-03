@@ -193,6 +193,24 @@ def ki_textstufe():
 
 GROQ_MERKER = os.environ.get("GROQ_TPD_DATEI", "/tmp/groq_tpd_leer.json")
 GROQ_KONTINGENT = os.environ.get("GROQ_KONTINGENT_DATEI", "/tmp/groq_kontingent.json")
+GEMINI_FREI_DATEI = os.environ.get("GEMINI_FREI_DATEI", "/tmp/gemini_frei_leer.json")
+
+
+def _gemini_frei_stand(jetzt):
+    """Zweiter Gratis-Anbieter der Textkette (groq_text.mjs, Schlüssel GEMINI_API_KEY_TEXT aus einem Google-AI-Studio-Projekt OHNE Abrechnung).
+    None = nicht eingerichtet; (True, None) = offen; (False, bis) = gesperrt bis `bis` (Sekunden). Wie im Modul gilt eine Sperre nur, wenn sie plausibel ist:
+    höchstens 2 h + 2 min voraus und nicht aus der Zukunft gesetzt (Uhrsprung, fremder Schreiber)."""
+    if not (os.environ.get("GEMINI_API_KEY_TEXT") or "").strip():
+        return None
+    try:
+        m = json.load(open(GEMINI_FREI_DATEI))
+        bis = float(m["bis"]) / 1000
+        gesetzt = float(m.get("gesetzt") or 0) / 1000
+        if jetzt < bis <= jetzt + 7320 and not gesetzt > jetzt + 120:
+            return (False, bis)
+    except Exception:
+        pass
+    return (True, None)
 
 
 def groq_kontingent():
@@ -200,17 +218,31 @@ def groq_kontingent():
     14.12.2026 zusätzlich nur noch 100 Anfragen/Tag und Modell statt 1'000). Ist alles am Limit, setzt groq_text.mjs den Merker /tmp/groq_tpd_leer.json,
     und die Importer halten VOR den CJ-Abfragen an (keine verbrannten Punkte) — das passiert täglich und ist keine Meldung wert. Gemeldet wird nur
     DAUERNDE Not: Merker seit ≥ 8 h ohne Lücke von 2 h («erstmals», vom Merker selbst geführt), dazu der Füllstand je Modell (Beobachter
-    /tmp/groq_kontingent.json, mit Nachfüll-Schätzung). Kein Netz. Kein Merker / kaputte Datei = keine Not = still."""
+    /tmp/groq_kontingent.json, mit Nachfüll-Schätzung). Kein Netz. Kein Merker / kaputte Datei = keine Not = still.
+    Zeitstempel aus der Zukunft (Uhrsprung; 03.12. schrieb ein Prüflauf mit vorgestellter Uhr in die echte Datei) zählen nicht: ein «erstmals» in der Zukunft
+    ergibt eine negative Dauer (still), ein Merker mit «bis» über 2 h + 2 min voraus oder «gesetzt» in der Zukunft ist unplausibel (wie merkerAktiv() in groq_text.mjs) → still.
+    Ist der zweite Gratis-Anbieter (Gemini, GEMINI_API_KEY_TEXT) eingerichtet und offen, laufen die Importer weiter → still; gesperrt → die Zeile sagt es."""
     jetzt = time.time()
     try:
         m = json.load(open(GROQ_MERKER))
         bis = float(m["bis"]) / 1000
         erstmals = float(m.get("erstmals") or m.get("gesetzt") or 0) / 1000
+        gesetzt = float(m.get("gesetzt") or 0) / 1000
+        ausfall = m.get("art") == "ausfall"            # kein Tageslimit: Schlüssel widerrufen / Modell weg / Dienst gestört (groq_text.mjs, Ausfall-Merker mit Verdopplung)
     except Exception:
         return None
-    if not erstmals or jetzt - bis > 2 * 3600 or jetzt - erstmals < 8 * 3600:   # abgelaufen (>2 h) oder die Not ist noch nicht dauerhaft
+    if bis > jetzt + 7320 or gesetzt > jetzt + 120:                              # unplausibel (Uhrsprung / fremder Schreiber)
         return None
-    teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h am Tageslimit — die Importer pausieren vor den CJ-Abfragen, neue Produkte stocken"]
+    # abgelaufen (>2 h) oder die Not ist noch nicht dauerhaft: Tagespausen erst ab 8 h, ein AUSFALL (nicht von selbst vorbei) schon ab 2 h
+    if not erstmals or jetzt - bis > 2 * 3600 or jetzt - erstmals < (2 if ausfall else 8) * 3600:
+        return None
+    gf = _gemini_frei_stand(jetzt)
+    if gf is not None and gf[0]:
+        return None                                  # Gemini gratis eingerichtet und offen: die Importer laufen weiter, Groqs Tageslimit braucht niemanden
+    if ausfall:
+        teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h AUSGEFALLEN (kein Tageslimit: Schlüssel widerrufen 401/403, Modell abgeschaltet 404, Groq gestört 5xx oder Netz weg) — die Importer pausieren vor den CJ-Abfragen, neue Produkte stocken"]
+    else:
+        teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h am Tageslimit — die Importer pausieren vor den CJ-Abfragen, neue Produkte stocken"]
     try:
         je, lim, neuest = {}, 0.0, -1.0
         for k, v in json.load(open(GROQ_KONTINGENT)).items():
@@ -228,7 +260,14 @@ def groq_kontingent():
             teile.append("Anfrage-Eimer " + ", ".join(f"{mo} {a * 100:.0f} %" for mo, a in sorted(je.items())) + f" (Limit {lim:.0f}/Tag)")
     except Exception:
         pass
-    teile.append("mehr Durchsatz gibt es nur mit einem zweiten Gratis-KI-Anbieter (Schlüssel vom Betreiber)")
+    if ausfall:
+        teile.append("Schlüssel und Modelle prüfen (Groq-Konsole bzw. GET https://api.groq.com/openai/v1/models mit dem Schlüssel); die Pause verdoppelt sich bis 2 h, solange es scheitert")
+    if gf is None and not ausfall:
+        teile.append("mehr Durchsatz gibt es nur mit einem zweiten Gratis-KI-Anbieter (Schlüssel vom Betreiber: Google AI Studio, NEUES Projekt OHNE Abrechnung, als GEMINI_API_KEY_TEXT in den Umgebungseinstellungen)")
+    elif gf is None:
+        teile.append("zweiter Gratis-KI-Anbieter (Schlüssel GEMINI_API_KEY_TEXT, Google AI Studio, NEUES Projekt OHNE Abrechnung) würde die Importer in der Zwischenzeit tragen")
+    else:
+        teile.append("Gemini gratis ist eingerichtet, aber gesperrt bis " + time.strftime("%H:%M", time.gmtime(gf[1])) + " UTC (Tageslimit — oder bei 2 h: Schlüssel/Modell falsch, GEMINI_TEXT_MODEL prüfen)")
     return "🤖 GROQ-KONTINGENT: " + " · ".join(teile)
 
 

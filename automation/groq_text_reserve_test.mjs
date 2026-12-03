@@ -9,12 +9,18 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
+import os from 'node:os';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const MOD = pathToFileURL(process.env.GROQ_TEXT_MOD || path.join(HIER, 'groq_text.mjs')).href;
 const QWEN = 'qwen/qwen3.8-27b';
 const K5 = { GROQ_API_KEY: 'k1', GROQ_API_KEY2: 'k2', GROQ_API_KEY3: 'k3', GROQ_API_KEY4: 'k4', GROQ_API_KEY5: 'k5' };
 let n = 0, fehler = 0;
+// 03.12.2026: hermetisch — das Modul liest seit der Groq-Vorsorge den Eimerstand (/tmp/groq_kontingent.json) und den Merker (/tmp/groq_tpd_leer.json); ein echter, knapper Stand
+// der laufenden Importer machte «Verdrahtung» zufällig rot (Gegenlesung). Beide Dateien zeigen auf einen Wegwerf-Ordner (leer = kein Merker, kein Stand).
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'groq_reserve_test_'));
+process.on('exit', () => { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch {} });
 
 function pruefe(name, ist, soll) {
   n++;
@@ -22,7 +28,7 @@ function pruefe(name, ist, soll) {
 }
 
 function lauf(env, code) {
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: path.join(TMP, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(TMP, 'kont.json'), ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\n${code}`],
     { env: e, encoding: 'utf8', timeout: 60000 });
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 300)); return null; }

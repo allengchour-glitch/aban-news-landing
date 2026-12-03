@@ -94,6 +94,9 @@ async function main() {
     env: { ...process.env, CJ_TOKEN: CJT, ITEMS: pids.map(p => 'pid:' + p).join(',') },
   });
   console.log((r.stdout || '').slice(-1500));
+  // 03.12.2026: cj_sku_import endet mit Exit 3, wenn die Text-KI leer ist (Wächter VOR der CJ-Abfrage) — ohne diese Prüfung stand hier trotzdem «FERTIG»,
+  // und der Aufseher (liest die Zeile ^FERTIG im Log) startete den Auftrag nie wieder: nichts war importiert.
+  if (r.status !== 0) { console.log(`PAUSE (cj_sku_import Exit ${r.status} — Text-KI leer oder CJ-Fehler, nächster Versuch beim nächsten Durchlauf)`); return; }
   console.log('FERTIG: Schulstart-Import abgeschlossen —', pids.length, 'Kandidaten übergeben.');
 }
 

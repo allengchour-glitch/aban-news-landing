@@ -9,12 +9,18 @@ b = importlib.import_module("betreiber_ampel")
 H = 3600
 
 
-def mit(merker, kontingent=None, rohmerker=None, rohkont=None, reset=None):
+def mit(merker, kontingent=None, rohmerker=None, rohkont=None, reset=None, gemini=None, gemini_merker=None):
+    """gemini = Schlüssel-Text für GEMINI_API_KEY_TEXT (None = nicht gesetzt); gemini_merker = Datei des Gratis-Anbieters, Sekunden relativ zu jetzt."""
     d = tempfile.mkdtemp(prefix="groq_ampel_test_")
-    b.GROQ_MERKER, b.GROQ_KONTINGENT = d + "/tpd.json", d + "/kont.json"
+    b.GROQ_MERKER, b.GROQ_KONTINGENT, b.GEMINI_FREI_DATEI = d + "/tpd.json", d + "/kont.json", d + "/frei.json"
+    alt_env = os.environ.pop("GEMINI_API_KEY_TEXT", None)
+    if gemini is not None:
+        os.environ["GEMINI_API_KEY_TEXT"] = gemini
     jetzt = time.time()
+    if gemini_merker is not None:
+        json.dump({k: int((jetzt + v) * 1000) for k, v in gemini_merker.items()}, open(b.GEMINI_FREI_DATEI, "w"))
     if merker is not None:
-        json.dump({k: int((jetzt + v) * 1000) for k, v in merker.items()}, open(b.GROQ_MERKER, "w"))
+        json.dump({k: (v if isinstance(v, str) or k == "stufe" else int((jetzt + v) * 1000)) for k, v in merker.items()}, open(b.GROQ_MERKER, "w"))
     if rohmerker is not None:
         open(b.GROQ_MERKER, "w").write(rohmerker)
     if kontingent is not None:
@@ -25,6 +31,9 @@ def mit(merker, kontingent=None, rohmerker=None, rohkont=None, reset=None):
         return b.groq_kontingent()
     finally:
         shutil.rmtree(d, ignore_errors=True)
+        os.environ.pop("GEMINI_API_KEY_TEXT", None)
+        if alt_env is not None:
+            os.environ["GEMINI_API_KEY_TEXT"] = alt_env
 
 
 faelle = [
@@ -49,6 +58,28 @@ faelle = [
         kontingent={"openai/gpt-oss-20b|org:g0": (900, 1000, -20 * H), "openai/gpt-oss-120b|org:g0": (40, 100, -1 * H)}), "KEIN:Limit 1000"),
     ("Eimer mit reset: vor 1 h bei 10 von 100 und «reset 7200 s» (festes Fenster) → ~54 % (der 24-h-Takt gäbe 10 %)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H},
         kontingent={"openai/gpt-oss-20b|org:g0": (10, 100, -1 * H)}, reset=7200), "gpt-oss-20b 55 %"),
+    # ── Zeitstempel aus der Zukunft (Uhrsprung / Prüflauf mit vorgestellter Uhr, 03.12.2026) ──
+    ("«erstmals» 3 h in der Zukunft (negative Dauer) → still", dict(merker={"bis": 20 * 60, "gesetzt": -60, "erstmals": 3 * H}), None),
+    ("«bis» 24 h voraus → unplausibel → still", dict(merker={"bis": 24 * H, "gesetzt": 0, "erstmals": -9 * H}), None),
+    ("«bis» 2 h voraus (Obergrenze der Marke) → gilt → MELDET", dict(merker={"bis": 2 * H, "gesetzt": 0, "erstmals": -9 * H}), "seit 9 h"),
+    ("«gesetzt» 1 h in der Zukunft → unplausibel → still", dict(merker={"bis": 20 * 60, "gesetzt": 1 * H, "erstmals": -9 * H}), None),
+    # ── zweiter Gratis-Anbieter (Gemini, GEMINI_API_KEY_TEXT) ──
+    ("Gemini gratis eingerichtet und offen (keine Sperr-Datei) → still, die Importer laufen weiter", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x"), None),
+    ("Gemini gratis eingerichtet, Sperre abgelaufen → still", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x", gemini_merker={"bis": -60, "gesetzt": -1800}), None),
+    ("Gemini gratis eingerichtet, Sperre unplausibel lang (5 h voraus) → gilt als offen → still", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x", gemini_merker={"bis": 5 * H, "gesetzt": 0}), None),
+    ("Gemini gratis eingerichtet, aber gesperrt (15 min) → MELDET und sagt «gesperrt bis»", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x", gemini_merker={"bis": 15 * 60, "gesetzt": 0}), "gesperrt bis"),
+    ("Gemini gratis gesperrt: die Zeile nennt NICHT mehr «zweiten Gratis-KI-Anbieter» (er ist ja da)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x", gemini_merker={"bis": 15 * 60, "gesetzt": 0}), "KEIN:zweiten Gratis-KI-Anbieter"),
+    ("Gemini nicht eingerichtet → MELDET und nennt den Schlüsselnamen GEMINI_API_KEY_TEXT", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}), "GEMINI_API_KEY_TEXT"),
+    ("Gemini-Schlüssel nur Leerraum → gilt als nicht eingerichtet → MELDET", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="   "), "GEMINI_API_KEY_TEXT"),
+    ("Gemini kaputte Sperr-Datei → gilt als offen → still", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, gemini="x"), None),
+    # ── Ausfall-Merker (kein Tageslimit): schon ab 2 h gemeldet, anderer Text ──
+    ("Ausfall seit 2 h 30 → MELDET «AUSGEFALLEN»", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -150 * 60, "art": "ausfall", "stufe": 3}), "AUSGEFALLEN"),
+    ("Ausfall seit 1 h 59 → still (Schwelle 2 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -(2 * H - 60), "art": "ausfall", "stufe": 2}), None),
+    ("Ausfall: die Zeile nennt 401/403 und sagt, was zu prüfen ist", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}), "401/403"),
+    ("Ausfall: nennt NICHT «am Tageslimit»", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}), "KEIN:am Tageslimit"),
+    ("Tageslimit-Merker (art «tag») seit 3 h → still (Schwelle bleibt 8 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "tag"}), None),
+    ("Ausfall + Gemini gratis offen → still (die Importer laufen über Gemini weiter)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}, gemini="x"), None),
+    ("Ausfall ohne Gemini: nennt Gemini als möglichen Träger", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}), "GEMINI_API_KEY_TEXT"),
 ]
 ok = True
 for name, kw, erwartet in faelle:

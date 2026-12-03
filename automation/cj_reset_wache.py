@@ -21,6 +21,7 @@ SOLL_DATEI = os.path.join(REPO, "dropship", "_CJ_PUNKTE_RESET_UTC")
 RUNDE = re.compile(r"^(\d\d):(\d\d):\d\d GRP=")
 LEER = re.compile(r"16900500|Insufficient API points")
 GELESEN = re.compile(r": total \d+|importiert|neu angelegt")
+PAUSE_KI = re.compile(r"PAUSE: Text-KI")      # 03.12.2026: Runde ohne CJ-Abfrage (Wächter), danach druckt der Importer trotzdem «<Kategorie>: total 0» → kein Lesen, kein Reset-Zeichen
 
 
 def runden(zeilen):
@@ -29,17 +30,19 @@ def runden(zeilen):
     for z in zeilen:
         m = RUNDE.match(z)
         if m:
-            if cur is not None and zust:
+            if cur is not None and zust and zust != "pause":
                 out.append((cur, zust))
             cur, zust = int(m.group(1)) * 60 + int(m.group(2)), None
             continue
         if cur is None or zust:
             continue
-        if LEER.search(z):
+        if PAUSE_KI.search(z):
+            zust = "pause"
+        elif LEER.search(z):
             zust = "leer"
         elif GELESEN.search(z):
             zust = "ok"
-    if cur is not None and zust:
+    if cur is not None and zust and zust != "pause":
         out.append((cur, zust))
     return out
 
@@ -112,7 +115,19 @@ Lace: total 0 (Zeiger → Seite 7)
     assert zeile(st, la, 16).startswith("⚠️ CJ-RESET"), zeile(st, la, 16)
     assert "Topf zuletzt leer ab 04:09" in zeile(st, la, 0)
     assert "kein Wechsel" in zeile(collections.Counter(), [], 0)
-    print("Selbsttest 6/6")
+    # Text-KI-Pause: die Runde hat CJ nie gefragt, auch wenn danach «total 0» gedruckt wird → zählt nicht (weder als gelesen noch als leer)
+    log2 = """23:08:23 GRP=a Runde=7
+  ⛔ CJ-Fehler 16900500: Insufficient API points. Used today: 124430, Remaining: 0
+23:40:00 GRP=a Runde=7
+PAUSE: Text-KI leer — keine CJ-Abfrage
+Lace: total 0 (Zeiger unveraendert - CJ-Fehler)
+00:09:46 GRP=a Runde=7
+Diamond Painting: total 1 (Zeiger → Seite 79)""".splitlines()
+    rs2 = runden(log2)
+    assert [z for _, z in rs2] == ["leer", "ok"], rs2
+    assert wechsel(rs2)[0] == [0], wechsel(rs2)      # der Wechsel liegt in der Reset-Stunde 00 UTC, nicht bei der Pause-Runde um 23 UTC
+    assert runden(["10:00:00 GRP=a Runde=1", "PAUSE: Text-KI leer — keine CJ-Abfrage", "Lace: total 0 (Zeiger unveraendert - CJ-Fehler)"]) == []
+    print("Selbsttest 8/8")
 
 
 if __name__ == "__main__":

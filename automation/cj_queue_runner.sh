@@ -22,7 +22,8 @@ set -a; source /tmp/dienste.env 2>/dev/null; set +a
 [ -z "$GROQ_API_KEY" ] && export GROQ_API_KEY=$(cat /tmp/groq_key 2>/dev/null)
 [ -z "$GROQ_API_KEY2" ] && export GROQ_API_KEY2=$(cat /tmp/groq_key2 2>/dev/null)
 [ -z "$GEMINI_API_KEY" ] && export GEMINI_API_KEY=$(cat /tmp/gemini_key 2>/dev/null)
-if [ -z "$GROQ_API_KEY" ]; then echo "GROQ_API_KEY fehlt (/tmp/dienste.env?) — Queue bleibt offen"; exit 3; fi
+# 03.12.2026: nicht nur Platz 1 prüfen — groq_text.mjs zählt die Plätze 1–5 selbst; ein leerer Platz 1 bei gesetzten Plätzen 2–5 liess den Aufseher diesen Runner dauernd neu starten.
+if [ -z "${GROQ_API_KEY}${GROQ_API_KEY2}${GROQ_API_KEY3}${GROQ_API_KEY_3}${GROQ_API_KEY4}${GROQ_API_KEY5}" ]; then echo "GROQ_API_KEY fehlt (/tmp/dienste.env?) — Queue bleibt offen"; exit 3; fi
 # 05.09.2026: Grind-Pause gilt auch fuer den Queue-Runner. engine_keepalive stoppte bei
 # dropship/_GRIND_PAUSE_BIS nur cj_runner2-5 — dieser Runner importierte weiter (20 Produkte
 # um 08:28 bei VOLLEM Datei-Speicher, je ~5 Bilder). Vor jedem Importer-Aufruf pruefen; ein
