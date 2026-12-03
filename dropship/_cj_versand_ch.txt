@@ -1726,3 +1726,4 @@ gid://shopify/Product/16745115353479	ok	2 kW Standheizung für Auto, LKW und Woh
 gid://shopify/Product/16752585867655	ok	Stein-Aufbewahrungsschale Pandora 40×30×4 cm
 gid://shopify/Product/16748936888711	ok	Zeichentablett A30 mit 10×6 Zoll Zeichenfläche
 gid://shopify/Product/16744285569415	nicht-versendbar	Minimalistische Tischlampe mit Stoffabdeckung
+gid://shopify/Product/16742284165511	ok	Unterspülen-Organizer aus Eisen – Ausziehbarer Aufbewahrungskorb

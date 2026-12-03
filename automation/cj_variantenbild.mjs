@@ -38,6 +38,7 @@
  */
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { karte, planen } from './lib/variantenmedien.mjs';   // 03.12.2026 (B24): vorhandene Galerie-Medien verknüpfen statt Kopien anlegen
 
 const SHOP = 'au3j0y-hq.myshopify.com', API = '2026-01';
 const CJT = (process.env.CJ_TOKEN || (fs.existsSync('/tmp/cj_token.json')
@@ -283,15 +284,27 @@ async function main() {
     if (!gut.length) {
       ohne++; fs.appendFileSync(LEDGER, `${k.id}\tbild-urls-tot\n`); await sleep(2000); continue;
     }
-    const cm = await sgql(`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$id,media:$m){media{id} mediaUserErrors{message}}}`,
-      { id: k.id, m: gut.map(u => ({ originalSource: u, mediaContentType: 'IMAGE' })) });
-    const neu = cm.data?.productCreateMedia?.media || [];
-    // ⚠️ Die Zuordnung lebt allein von der Reihenfolge. Kommt eine andere Zahl zurück, ist
-    // nicht mehr sicher, welches Medium zu welcher URL gehört — dann lieber nichts anhängen.
-    if (neu.length !== gut.length) {
-      offen++; fs.appendFileSync(LEDGER, `${k.id}\tmedien-anzahl-weicht-ab\n`); await sleep(1500); continue;
+    // B24 (03.12.2026): Liegt ein Variantenbild schon in der Galerie (dieselbe Datei, Abgleich über den Dateinamen des CDN-Bildes),
+    // wird dieses Medium VERKNÜPFT. Früher legte `productCreateMedia` mit derselben CJ-URL eine Kopie `<name>_<uuid>.jpg` an, die Variante
+    // zeigte auf die Kopie, das Original blieb als identischer Zusatz-Slide stehen. Fehlt die Abfrage, gilt das alte Verhalten (alles neu).
+    let plan = { vorhanden: {}, neu: gut };
+    try {
+      const gq = await sgql(`query($id:ID!){product(id:$id){media(first:100){nodes{id ... on MediaImage{image{url}}}}}}`, { id: k.id });
+      const ml = (gq.data?.product?.media?.nodes || []).filter(m => m?.id && m?.image?.url).map(m => ({ id: m.id, url: m.image.url }));
+      plan = planen(gut, karte({ nachBild: ml }));
+    } catch { plan = { vorhanden: {}, neu: gut }; }
+    const zu = { ...plan.vorhanden };
+    if (plan.neu.length) {
+      const cm = await sgql(`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$id,media:$m){media{id} mediaUserErrors{message}}}`,
+        { id: k.id, m: plan.neu.map(u => ({ originalSource: u, mediaContentType: 'IMAGE' })) });
+      const neu = cm.data?.productCreateMedia?.media || [];
+      // ⚠️ Die Zuordnung lebt allein von der Reihenfolge. Kommt eine andere Zahl zurück, ist
+      // nicht mehr sicher, welches Medium zu welcher URL gehört — dann lieber nichts anhängen.
+      if (neu.length !== plan.neu.length) {
+        offen++; fs.appendFileSync(LEDGER, `${k.id}\tmedien-anzahl-weicht-ab\n`); await sleep(1500); continue;
+      }
+      plan.neu.forEach((u, i) => zu[u] = neu[i].id);
     }
-    const zu = {}; gut.forEach((u, i) => zu[u] = neu[i].id);
     const ein = paare.filter(v => zu[cjv[v.sku]]).map(v => ({ id: v.id, mediaId: zu[cjv[v.sku]] }));
     let n = 0;
     for (let i = 0; i < ein.length; i += 25) {

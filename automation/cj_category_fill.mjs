@@ -17,6 +17,7 @@ const PLUESCH_TYP=_plt.typ_textil, PLUESCH_TAGS=_plt.tags_textil;
 const WEIHNACHT_WORT=new RegExp(JSON.parse(fs.readFileSync(new URL('../data/weihnachten_tag_regel.json',import.meta.url),'utf8')).weihnachtswort,'i');
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { akkuEinzeln } from './lib/akku_einzeln.mjs';
+import { variantenBilderAnhaengen } from './lib/variantenmedien.mjs';   // 03.12.2026 (B24): Variantenbild auf VORHANDENES Galerie-Medium statt Kopie
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
 import { schonBeansprucht } from './cj_claim.mjs';
 import {googleKategorie, werkzeugKorb, WERKZEUG_TYPEN} from './google_kategorie.mjs';
@@ -486,8 +487,11 @@ const publishVerified = (tok, pid, title) => _publishVerified(sgql, tok, pid, pu
 // 20.08. entstanden 47 Sekunden auseinander im selben Lauf — die zweite Prüfung sah die
 // erste noch nicht. Der lokale Merker kennt sie sofort.
 
-const SET=`mutation($i:ProductSetInput!){productSet(synchronous:true,input:$i){product{id}userErrors{message}}}`;
-const MED=`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$id,media:$m){mediaUserErrors{message}}}`;
+// 03.12.2026 (B24): SET liefert zusätzlich die ID des Hauptbild-Mediums, MED die IDs der Zusatzbilder — damit `variantenBilder`
+// ein Variantenbild, das schon in der Galerie liegt, nur VERKNÜPFT (sonst legte Shopify eine Kopie `<name>_<uuid>.jpg` an,
+// die Variante zeigte auf die Kopie und das Original blieb als identischer Zusatz-Slide stehen).
+const SET=`mutation($i:ProductSetInput!){productSet(synchronous:true,input:$i){product{id media(first:1){nodes{id}}}userErrors{message}}}`;
+const MED=`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$id,media:$m){media{id}mediaUserErrors{message}}}`;
 
 // 🎨 Jede Farbvariante bekommt ihr eigenes Bild — aus der Quelle, nicht geraten.
 //
@@ -498,29 +502,12 @@ const MED=`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productI
 // der WIRKLICH wirkt: `productCreateMedia` liefert die Medien-IDs in der Reihenfolge der
 // Eingabe zurück, danach hängt `mediaId` sie an die Variante — das greift schon im Status
 // UPLOADED, es muss nicht auf READY gewartet werden.
-async function variantenBilder(st,pid,bilder){
- if(!bilder||!Object.keys(bilder).length)return 0;
- const q=await sgql(st,`query($id:ID!){product(id:$id){variants(first:100){nodes{id sku}}}}`,{id:pid});
- const vs=(q.data?.product?.variants?.nodes||[]).filter(v=>bilder[v.sku]);
- if(!vs.length)return 0;
- // Dieselbe URL kann zu mehreren Varianten gehören (Farbe × Grösse) — dann EIN Medium,
- // mehrfach angehängt, statt fünf gleicher Bilder in der Galerie.
- const urls=[...new Set(vs.map(v=>bilder[v.sku]))];
- const cm=await sgql(st,`mutation($id:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$id,media:$m){media{id} mediaUserErrors{message}}}`,
-                     {id:pid,m:urls.map(u=>({originalSource:u,mediaContentType:'IMAGE'}))});
- const neu=cm.data?.productCreateMedia?.media||[];
- if(neu.length!==urls.length)return 0;          // Zuordnung nur über die Reihenfolge — bei
- const zu={}; urls.forEach((u,i)=>zu[u]=neu[i].id);   // Lücke lieber gar nichts anhängen
- const ein=vs.map(v=>({id:v.id,mediaId:zu[bilder[v.sku]]}));
- let n=0;
- for(let i=0;i<ein.length;i+=25){
-  const teil=ein.slice(i,i+25);
-  const r=await sgql(st,`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{message}}}`,{p:pid,v:teil});
-  const e=r.data?.productVariantsBulkUpdate?.userErrors||[];
-  if(e.length){console.log('  ⚠️ Variantenbild:',JSON.stringify(e[0]).slice(0,90));break;}
-  n+=teil.length;
- }
- return n;
+// 03.12.2026 (B24): die Mechanik steckt jetzt in lib/variantenmedien.mjs (Test: lib/variantenmedien_test.mjs). `galerie` = {URL → Medien-ID}
+// der beim Anlegen schon hochgeladenen Galerie-Bilder: liegt die Variantenbild-URL darin, wird das vorhandene Medium zugewiesen
+// und KEIN zweites angelegt; nur URLs ohne Treffer gehen wie bisher über productCreateMedia (Zuordnung über die Reihenfolge,
+// bei abweichender Zahl wird nichts Neues angehängt). Ohne `galerie` verhält es sich wie vorher.
+async function variantenBilder(st,pid,bilder,galerie={}){
+ return variantenBilderAnhaengen((q,v)=>sgql(st,q,v),pid,bilder,galerie);
 }
 // CJ-Produktvideo via Staged-Upload anhängen (externe URLs nimmt Shopify nicht an) — 2026-07-06
 // Wartet, bis Shopify mindestens ein Bild fertig verarbeitet hat. Gibt false zurück, wenn
@@ -1194,7 +1181,16 @@ for(const [cat,label] of grp.cats){
    // unten, die nach dem Umsortieren des Hauptbildes prüft, ob wirklich jedes Bild eines hat.
    const media=imgs.slice(1).map((u,i)=>({originalSource:u,mediaContentType:'IMAGE',
      alt:(title+' – Bild '+(i+2)+' | LuxeStyle').slice(0,120)}));
- if(media.length)await sgql(st,MED,{id:pid,m:media});
+   // B24 (03.12.2026): Medien-IDs der Galerie merken (URL → ID), damit `variantenBilder` ein Variantenbild, das schon in der
+   // Galerie liegt, nur VERKNÜPFT und keine Kopie `<name>_<uuid>.jpg` anlegt (sonst: identischer Zusatz-Slide, ~15 von 20 neuesten Produkten).
+   // Fehlt eine ID (Antwort ohne `media`, abweichende Zahl), bleibt `galerie` für diese URL leer → altes Verhalten (neues Medium).
+   const galerie={};
+   try{ const m0=r.data?.productSet?.product?.media?.nodes||[]; if(m0.length===1&&m0[0]?.id&&imgs[0])galerie[imgs[0]]=m0[0].id; }catch{}
+   if(media.length){
+    const mr=await sgql(st,MED,{id:pid,m:media});
+    try{ const ml=mr?.data?.productCreateMedia?.media||[];
+         if(ml.length===media.length)media.forEach((x,i)=>{if(ml[i]?.id)galerie[x.originalSource]=ml[i].id;}); }catch{}
+   }
    // ⚠️ BILD-QUITTUNG VOR DEM VERÖFFENTLICHEN (11.08.2026). Shopify lädt Bilder asynchron
    // nach; scheitern ALLE, bleibt `mediaCount` auf 7 stehen, aber `featuredMedia` ist null.
    // Genau so stand «Outdoor Camping Gerades Messer» live im Shop UND im Google-Kanal — mit
@@ -1215,7 +1211,7 @@ for(const [cat,label] of grp.cats){
    // Erst jetzt stehen die Bildmasse fest (Shopify verarbeitet asynchron) — deshalb hier und
    // nicht vor dem Anlegen: eine Miniatur darf nicht das Hauptbild bleiben.
    await grossbildNachVorn(st,pid);
-   if(fash?.bilder){const nb=await variantenBilder(st,pid,fash.bilder);
+   if(fash?.bilder){const nb=await variantenBilder(st,pid,fash.bilder,galerie);
      if(nb)console.log(`  🎨 ${nb} Varianten mit eigenem Bild`);}
    // Alt-Texte ganz zum Schluss: jetzt steht fest, welches Bild das Hauptbild ist und
    // welche Variantenbilder dazugekommen sind.
