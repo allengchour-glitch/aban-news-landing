@@ -408318,3 +408318,19 @@
 56129190527361	heben	133.90	134.90	108.83	2026-12-03	sommer-fashion-strand-sandale-626200
 56222393270657	sperren	329.90	683.90	555.01	2026-12-03	aufblasbare-gymnastikmatte-895808
 15524866294145	draft				2026-12-03	aufblasbare-gymnastikmatte-895808
+56000963707265	heben	189.90	191.90	154.92	2026-12-03	jianwu-ukw-funkgerat-fur-fahrzeuge-613600
+56001971159425	heben	239.90	240.90	195.10	2026-12-03	ultra-hd-smart-projector-615600
+56008105722241	heben	232.90	233.90	189.00	2026-12-03	ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700
+56030852120961	heben	186.90	187.90	152.28	2026-12-03	44-teiliges-kuhlerdruckprufgerat-637700
+56074386866561	heben	199.90	200.90	162.52	2026-12-03	spezialwerkzeug-set-fur-motor-timing-22-teilig-621800
+56107413438849	heben	203.90	204.90	165.44	2026-12-03	ceramik-teller-set-370368
+56117257306497	heben	202.90	204.90	166.09	2026-12-03	weinregal-aus-massivholz-zur-selbstmontage-620800
+56086937207169	heben	152.90	153.90	124.26	2026-12-03	kratzbaum-mit-tauchturm-327296
+56095479529857	heben	165.90	173.90	140.84	2026-12-03	kuchenmaschine-mit-knet-und-ruhrfunktion-102208
+56157720641921	heben	50.90	52.90	41.88	2026-12-03	messing-schale-fur-stilvolle-aufbewahrung-625600
+56159415140737	heben	82.90	84.90	68.27	2026-12-03	edles-holz-tablett-fur-nusse-und-sussigkeiten-605300
+67681750679943	heben	82.90	84.90	68.27	2026-12-03	edles-holz-tablett-fur-nusse-und-sussigkeiten-605300
+56225671479681	heben	169.90	170.90	138.17	2026-12-03	klappbarer-campingtisch-mit-4-stuhlen-613700
+67680261636487	heben	161.90	168.90	136.61	2026-12-03	steuerungsrad-aus-edelstahl-400-mm-605000
+68386985640327	heben	22.90	23.90	18.82	2026-12-03	manner-quarz-uhr-mit-edelstahlarmband-f99ecd
+68386819867015	heben	26.90	28.90	22.43	2026-12-03	chronograph-herrenquarz-uhr-mit-silikonarmband-f3b3dd
