@@ -123,8 +123,30 @@ KANARIEN_OHNE_MR = [  # (Name, Warenwert vor Rabatt, nach Rabatt, erwartet «noc
 ]
 
 
+# LX-DIGITAL2-0312 (03.12.2026): digitale Ware (Geschenkkarte, requires_shipping = false) zählt NICHT zur Gratis-Schwelle. GEMESSEN mit draftOrderCalculate (Shopify-eigene Ratenrechnung,
+# nichts angelegt): Ware 17.90 → «Standard 7.00»; Ware 17.90 + Karte 50 (67.90) → weiter nur «Standard 7.00»; Ware 17.90 + Karte 100 → «Standard 7.00»; nur Karte → keine Rate; Ware 53.70 → «Kostenloser Versand».
+def versandpflichtig(tot, dig):
+    """Betrag NUR der versandpflichtigen Ware (digital, dig in Rappen, abgezogen) — das, was die Gratis-Schwelle der Kasse sieht."""
+    return tot - dig
+
+
+KANARIEN_DIGITAL = [  # (Name, Betrag gesamt, davon digital, erwartet «noch» an Ware)
+    ("Ware 17.90 + Karte 50 (Kasse: nur Standard 7.00)", 6790, 5000, 3210),
+    ("Ware 17.90 + Karte 100 (Kasse: nur Standard 7.00)", 11790, 10000, 3210),
+    ("Ware 17.90 + Karte 25", 4290, 2500, 3210),
+    ("Ware 53.70 + Karte 25 (Kasse: Kostenloser Versand)", 7870, 2500, 0),
+    ("Ware 49.90 + Karte 25 (knapp unter Tarif)", 7490, 2500, 10),
+]
+
+
 def kanarien(still=False):
     f = 0
+    for name, tot, dig, soll in KANARIEN_DIGITAL:   # LX-DIGITAL2-0312
+        ist = max(0, TARIF - versandpflichtig(tot, dig))
+        ok = ist == soll and versandpflichtig(tot, dig) + ist >= TARIF
+        f += not ok
+        if not ok or not still:
+            print(f"  {'✓' if ok else '✗'} [digital] {name}: noch {ist/100:.2f} (soll {soll/100:.2f})")
     for name, sub, tot, soll in KANARIEN:
         ist = noch(sub, tot)
         # Gegenprobe der Zusage: wer genau «noch» dazulegt (ein Zusatzartikel ⇒ −10 % auf alles), hat Gratisversand.
@@ -140,7 +162,7 @@ def kanarien(still=False):
         if not ok or not still:
             print(f"  {'✓' if ok else '✗'} [ohne Mengenrabatt] {name}: noch {ist/100:.2f} (soll {soll/100:.2f}) · nach Dazulegen {(tot + ist)/100:.2f}")
     if not still:
-        gesamt = len(KANARIEN) + len(KANARIEN_OHNE_MR)
+        gesamt = len(KANARIEN) + len(KANARIEN_OHNE_MR) + len(KANARIEN_DIGITAL)
         print(f"WARENKORB-KANARIEN {gesamt - f}/{gesamt}")
     return f == 0
 
@@ -164,7 +186,14 @@ JS_NEU = JS_ANFANG + """    // LUX-WARENKORB-EINIG (09.10.2026, automation/waren
     var keinMr=(cart.kein_mr===true)||(cart.kein_mr===undefined&&!!document.querySelector('.lux-gratisversand[data-lux-kein-mr="1"]')); /* LX-MR-0312: seit 27.10.2026 gibt es Mengenrabatt nur noch auf Ware mit Tag mengenrabatt-a/-b; ohne solche Ware zaehlt der Warenwert 1:1 */
     var gratis=chl||tot>=@TARIF@, rest=gratis?0:(keinMr?Math.max(0,@TARIF@-tot):Math.max(@VERSPRECHEN@-sub, Math.floor(((@TARIF@-tot)*10+8)/9)));
     var end=((tot+(gratis?0:VERSAND))/100).toFixed(2);
-    if(chl){el.innerHTML='🎉 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager · Du zahlst <strong>CHF '+end+'</strong>';}
+    var dig=0;(cart.items||[]).forEach(function(i){if(i.requires_shipping===false)dig+=(i.final_line_price||0);}); /* LX-DIGITAL2-0312: digitale Ware (Geschenkkarte) zaehlt nicht zur Gratis-Schwelle — gemessen 03.12. (draftOrderCalculate): Ware 17.90 + Karte 50 → Kasse nur «Standard 7.00» */
+    if(cart.requires_shipping===false){el.innerHTML='📧 <strong>Digitale Zustellung per E-Mail</strong> · keine Versandkosten · Du zahlst <strong>CHF '+(tot/100).toFixed(2)+'</strong>';} /* LX-DIGITAL-0312: nur Geschenkkarte(n) im Korb → keine Versandrechnung */
+    else if(dig>0){var totS=tot-dig; /* LX-DIGITAL2-0312: Karte + Ware: nur die Ware zaehlt */
+      if(totS>=@TARIF@){el.innerHTML='🎉 <strong>Gratis-Versand gesichert</strong> · Geschenkkarte nicht eingerechnet · Du zahlst <strong>CHF '+(tot/100).toFixed(2)+'</strong>';}
+      else{el.innerHTML='🚚 Noch <strong>CHF '+((@TARIF@-totS)/100).toFixed(2)+'</strong> Ware bis zum Gratis-Versand (@TEXT@, Geschenkkarten zählen nicht mit)'+
+      '<div class="track"><div class="fill" style="width:'+Math.min(100,Math.round(totS/@BREITE@*100))+'%"></div></div>'+
+      '<div style="margin-top:6px;color:#5b5346">Aktuell CHF '+(tot/100).toFixed(2)+' + CHF '+(VERSAND/100).toFixed(2)+' Versand = <strong style="color:#2b2b2b">CHF '+((tot+VERSAND)/100).toFixed(2)+'</strong></div>';}}
+    else if(chl){el.innerHTML='🎉 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager · Du zahlst <strong>CHF '+end+'</strong>';}
     else if(gratis){el.innerHTML='🎉 <strong>Gratis-Versand gesichert</strong> · Du zahlst <strong>CHF '+end+'</strong>';}
     else{
       el.innerHTML='🚚 Noch <strong>CHF '+(rest/100).toFixed(2)+'</strong> bis zum Gratis-Versand (@TEXT@)'+

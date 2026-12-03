@@ -73,11 +73,22 @@ _VORLAGE = """    {%- comment -%} LUX-GRATISVERSAND-HINWEIS (06.10.2026, automat
         rechnet die Kasse in der Schweiz 0.00 → «Gratis-Versand in der Schweiz · Ware ab Schweizer Lager». Notschalter = das
         Produkt-Zeichen (ch_lager_profil.py setzt es nach dem Zuordnen, entfernt es vor dem Lösen). LI: kein Versprechen. {%- endcomment -%}
     {%- unless cart == empty -%}
+      {%- comment -%} LX-DIGITAL2-0312: digitale Ware (Geschenkkarte) zählt nicht zur Gratis-Schwelle (gemessen 03.12.: Ware 17.90 + Karte 50 → Kasse nur «Standard 7.00»). {%- endcomment -%}
+      {%- assign lux_dig = 0 -%}{%- for lux_di in cart.items -%}{%- unless lux_di.requires_shipping -%}{%- assign lux_dig = lux_dig | plus: lux_di.final_line_price -%}{%- endunless -%}{%- endfor -%}
       {%- assign lux_kein_mr = true -%}{%- for lux_mi in cart.items -%}{%- if lux_mi.product.tags contains 'mengenrabatt-a' or lux_mi.product.tags contains 'mengenrabatt-b' -%}{%- assign lux_kein_mr = false -%}{%- break -%}{%- endif -%}{%- endfor -%}
       {%- assign lux_alle_chlager = true -%}
       {%- for lux_ci in cart.items -%}{%- unless lux_ci.product.tags contains 'profil-ch-lager' -%}{%- assign lux_alle_chlager = false -%}{%- break -%}{%- endunless -%}{%- endfor -%}
       <div class="cart-totals__item lux-gratisversand cart-primary-typography" role="status"{% if lux_alle_chlager %} data-lux-alle-chlager="1"{% endif %}{% if lux_kein_mr %} data-lux-kein-mr="1"{% endif %} style="font-size:0.92em;justify-content:center;text-align:center;">
-        {%- if lux_alle_chlager -%}
+        {%- if cart.requires_shipping == false -%}
+          <span>📧 <strong>Digitale Zustellung per E-Mail</strong> · keine Versandkosten</span>{%- comment -%} LX-DIGITAL-0312: nur Geschenkkarte(n) im Korb {%- endcomment -%}
+        {%- elsif lux_dig > 0 -%}
+          {%- assign lux_dtot = cart.total_price | minus: lux_dig -%}
+          {%- if lux_dtot >= @TARIF@ -%}
+            <span>🚚 <strong>Gratisversand inklusive</strong> · Geschenkkarte nicht eingerechnet</span>
+          {%- else -%}
+            <span>🚚 Versand in der Schweiz CHF @VERSAND_CHF@ · noch <strong>{{ @TARIF@ | minus: lux_dtot | money }}</strong> Ware bis zum Gratisversand (@TEXT@, Geschenkkarten zählen nicht mit)</span>
+          {%- endif -%}
+        {%- elsif lux_alle_chlager -%}
           <span>🚚 <strong>Gratis-Versand in der Schweiz</strong> · Ware ab Schweizer Lager</span>
         {%- elsif cart.total_price >= @TARIF@ -%}
           <span>🚚 <strong>Gratisversand inklusive</strong> · Lieferung in der Schweiz</span>
