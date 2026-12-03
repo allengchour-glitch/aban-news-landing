@@ -1,23 +1,25 @@
-# Preis-Verlustschutz — scharf 2026-12-03 07:55 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 08:01 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **15** · Varianten gehoben: **14** · gesperrt (Faktor > 2.0): 2
-- Median-Faktor der Hebungen: 1.03× · Varianten ohne EK (nicht geprüft): 0
+- Produkte mit Anpassung: **15** · Varianten gehoben: **57** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
 - geschrieben: 15 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Schneidebrett Lovewood mit Schachbrettmuster | 67.90 | 56.40 | **69.90** | 1.03× |
-| Männer-Rucksack für den Arbeitsweg | 68.90 | 56.31 | **69.90** | 1.01× |
-| Sammelvitrinen-Lastwagen-Bausatz | 68.90 | 55.88 | **69.90** | 1.01× |
-| Wasserdichter PVC-Doormat Streifen 60x90 cm | 68.90 | 55.97 | **69.90** | 1.01× |
-| Antibakterielles Ebenholz-Schneidebrett XL | 68.90 | 59.03 | **73.90** | 1.07× |
-| Golf-Kleidertasche aus Nylon, doppellagig | 67.90 | 55.00 | **68.90** | 1.01× |
-| Elegantes Abendkleid mit Schlitz | 64.90 | 53.40 | **66.90** | 1.03× |
-| Romantisches Hochzeitsauto Bausteine-Set | 67.90 | 55.29 | **68.90** | 1.01× |
-| Ovaler Tischkamin – Ethanol-Feuerstelle | 67.90 | 55.15 | **68.90** | 1.01× |
-| TV-Schrank Deko-Skulptur | 67.90 | 56.37 | **69.90** | 1.03× |
-| Rundes Haustierbett aus Cord | 67.90 | 85.07 | **105.90** | 1.56× |
-| Keramik Napf für Hund & Katze, gross, 300 ml | 67.90 | 56.17 | **69.90** | 1.03× |
-| Businessrucksack mit Anti-Diebstahl-Funktion | 68.90 | 57.03 | **70.90** | 1.03× |
+| Verdunkelungsvorhang mit Haken | 65.90 | 56.71 | **70.90** | 1.08× |
+| Kuscheliges Haustierbett für Katzen | 32.90 | 29.28 | **36.90** | 1.12× |
+| Mini-Drehbank für Holzbearbeitung | 65.90 | 53.27 | **66.90** | 1.02× |
+| Zhenzhuan Jiaolong U-Boot Bausatz | 65.90 | 53.36 | **66.90** | 1.02× |
+| Elegantes Samtkleid mit langen Ärmeln | 64.90 | 55.27 | **68.90** | 1.06× |
+| Elegantes Langarm-Kleid im französischen Stil | 64.90 | 54.86 | **67.90** | 1.05× |
+| Reise-Anzugtasche mit Schuhfach | 65.90 | 56.16 | **69.90** | 1.06× |
+| Granit Mörser-Set mit Stössel | 65.90 | 54.02 | **66.90** | 1.02× |
+| Mutterkissen mit Rücken- und Bauchstütze | 65.90 | 53.26 | **66.90** | 1.02× |
+| Automatischer Futterspender WLAN | 65.90 | 90.84 | **112.90** | 1.71× |
+| 21-teiliges Bremsen-Werkzeugset für Autoreparatu | 65.90 | 54.88 | **68.90** | 1.05× |
+| Faltbare Kofferraum-Organizer-Box | 65.90 | 53.36 | **66.90** | 1.02× |
+| 5-in-1 tragbares Solar-Notfallradio | 65.90 | 58.70 | **72.90** | 1.11× |
+| Leichte taktische Brusttasche – Camouflage | 65.90 | 53.37 | **66.90** | 1.02× |
+| Grossvolumiger wasserdichter Kompressionsrucksac | 65.90 | 53.47 | **66.90** | 1.02× |
