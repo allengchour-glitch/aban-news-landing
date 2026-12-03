@@ -1,3 +1,9 @@
+# R387 · Mandoline im Bio-Regal und Druckformat des Posters · 03.12.2026
+
+Mandoline aus TikTok im Bio-Regal an erste Stelle gesetzt und die Produktseite auf Deutsch und Französisch korrigiert. Französischen Poster-Kaufweg sowie Originalmasse berichtigt. Für die matten Grössen 30 × 40 und A2 eine Korrektur der Druckfläche mit aktuellen Printful-Vorlagen privat getestet. Zwei weitere Beiträge aus bestehenden Abläufen wurden ausgeliefert. Beim nächsten regulären Lauf neue Originale und Rechte zu Cascade prüfen. Für die öffentliche Druckflächenänderung am Poster steht die Freigabe aus. [Nachmittagsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember)
+
+[LUXESTYLE_R387_20261203_NACHMITTAG]
+
 # R386 · Bodys im Shop und Druckprobe der Fototasse · 03.12.2026
 
 Zwei Body-Produktseiten auf Deutsch und Französisch korrigiert. Beide Grössen der Fototasse im privaten französischen Druckdialog mit bytegleichen DE-/FR-Druckdateien geprüft. Drei bestehende Body-Posts, ein aus Produktfotos gebauter YouTube-Termin und sieben Tage ohne Folgetermine belegt. Zur Freigabe steht die öffentliche Freischaltung des FR-Druckdialogs nur für diese Fototasse mit angepasstem Hilfetext. Der nächste reguläre Lauf kann den 10.05-Uhr-YouTube-Termin gezielt zurücklesen und neue Cascade-Originale oder Rechte prüfen. Tageszahlen und Klaviyo-Zugriffsstatus sind heute bereits erhoben. [Morgenbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md)

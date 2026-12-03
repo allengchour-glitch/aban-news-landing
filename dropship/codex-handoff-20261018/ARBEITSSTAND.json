@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 386,
-  "updatedAt": "2026-12-03T07:18:44Z",
+  "revision": 387,
+  "updatedAt": "2026-12-03T13:19:00Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -6668,6 +6668,11 @@
         "date": "2026-12-03",
         "details": "addendum386.buyPath",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+      },
+      "run387": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
+        "details": "addendum387.buyPath"
       }
     },
     {
@@ -33140,6 +33145,11 @@
         "date": "2026-12-03",
         "details": "addendum386.mug",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+      },
+      "run387": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
+        "details": "addendum387.pod"
       }
     },
     {
@@ -45982,6 +45992,11 @@
         "date": "2026-12-03",
         "details": "addendum386.social",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+      },
+      "run387": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
+        "details": "addendum387.social"
       }
     },
     {
@@ -51736,6 +51751,14 @@
       "summary": "Zwei Body-Produktseiten auf Deutsch und Französisch korrigiert. Beide Grössen der Fototasse im privaten französischen Druckdialog mit bytegleichen DE-/FR-Druckdateien geprüft. Drei bestehende Body-Posts, ein aus Produktfotos gebauter YouTube-Termin und sieben Tage ohne Folgetermine belegt.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+      ]
+    },
+    {
+      "revision": 387,
+      "at": "2026-12-03T13:19:00Z",
+      "summary": "Mandoline aus TikTok im Bio-Regal an erste Stelle gesetzt und die Produktseite auf Deutsch und Französisch korrigiert. Französischen Poster-Kaufweg sowie Originalmasse berichtigt. Für die matten Grössen 30 × 40 und A2 eine Korrektur der Druckfläche mit aktuellen Printful-Vorlagen privat getestet.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember"
       ]
     }
   ],
@@ -87119,5 +87142,146 @@
       "adsKeywordRead": "Windsor account limit"
     },
     "next": "Öffentliche FR-Fototasse mit neuer Hilfe nur nach Freigabe. Im nächsten regulären Lauf YouTube-UUID kanalweise zurücklesen. Bei neuen Cascade-Originalen §12 anwenden. Abgeschlossene Kaufwache ruhen lassen."
+  },
+  "addendum387": {
+    "date": "2026-12-03",
+    "scope": "Nachmittag",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "timezone": "Europe/Zurich",
+    "buyPath": {
+      "id": "16755864273287",
+      "variant": "68388349313415",
+      "priceCHF": "49.90",
+      "hasProduct": true,
+      "tagsPass": true,
+      "tracked": false,
+      "inventoryPolicy": "CONTINUE",
+      "sourceClipSHA256": "8bbfb322aeb2717ba0a0d0a5b16308aec1ce72cda779769475c3c008a1c7f86c",
+      "de": "descriptionHtml, seo.title, seo.description",
+      "fr": "title, body_html, meta_title, meta_description",
+      "photo": "78316182798727",
+      "shelf": {
+        "id": "756379189639",
+        "before": 43,
+        "after": 44,
+        "first": "16755864273287",
+        "priorOrderPreserved": true,
+        "publicPaths": [
+          "/tt",
+          "/ig",
+          "/fr/collections/aus-tiktok-und-instagram"
+        ],
+        "job": "f07624c8-36dd-4ce7-bb7a-370a048424e9"
+      }
+    },
+    "social": {
+      "from": "2026-12-03",
+      "through": "2026-12-10",
+      "publishedSinceMorning": [
+        {
+          "channel": "youtube",
+          "id": 452013209,
+          "uuid": "-1035891859547535526",
+          "platformId": "s2eM8UzkEgE"
+        },
+        {
+          "channel": "tiktok",
+          "id": 452106136,
+          "uuid": "-8068867521639199647",
+          "platformId": "7715002450859642145"
+        }
+      ],
+      "publishedByExistingRoutines": {
+        "instagram": 1,
+        "facebook": 1,
+        "tiktok": 2,
+        "youtube": 1
+      },
+      "missingToday": [
+        "threads",
+        "pinterest"
+      ],
+      "futureAllSixNoSlots": "2026-12-04/2026-12-10",
+      "newCandidateClips": 5,
+      "ownWrites": 0
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "variant": "67870931517831",
+      "newOriginals": false,
+      "newRights": false,
+      "approvedMaster": false,
+      "endCard": {
+        "frames": [
+          450,
+          539
+        ],
+        "leftX": 120,
+        "baselines": [
+          1296,
+          1370
+        ],
+        "textWidthAt58": "x120–783",
+        "contrast": 11.37
+      }
+    },
+    "pod": {
+      "productId": "15427182330241",
+      "liveV5SamePNGFor": [
+        "55791753298305",
+        "55791753396609"
+      ],
+      "livePNGDimensions": [
+        2400,
+        3394
+      ],
+      "livePNGHash": "6c7134f4c4189578c83619627044b33e1e4eb55331d9c713b466faf30711da54",
+      "manufacturerZipURL": "https://printful.s3-accelerate.amazonaws.com/upload/guideline/Posters_regular_cm.zip",
+      "manufacturerZipSHA256": "e18ae08aaf3d825b8d46c1aae5cb194c26290a487f8c7a8546c75e1a3a31bd3c",
+      "matteTemplates": {
+        "8948": [
+          3543,
+          4724
+        ],
+        "8952": [
+          5906,
+          8268
+        ],
+        "8954": [
+          8268,
+          11811
+        ],
+        "19516": [
+          4961,
+          7016
+        ]
+      },
+      "otherVariantsWithoutVerifiedTemplates": 14,
+      "liveGeometryChanged": false,
+      "orderSubmitted": false,
+      "frFieldsVerified": 12,
+      "liveBodyDigest": "fc1d8f519572c6737b79240f20a695fe526d3cbbeabf9d3e19709ff5cb4329d8",
+      "sizeSelectionRestored": true,
+      "publicVariantsVerified": 18,
+      "privateBrowserPublicWrites": false,
+      "privateProofs": {
+        "55791753298305": "34a574ef0a5c5069187c382f83e767574a8180a47a1c0ba3fad2053fbd8f373a",
+        "55791753396609": "40a981bc157d7929f0b1b1e62b13eb5f7f2094c381b2e802a08abdfe39aee6d8"
+      },
+      "controlOutsidePilot": "67814154305927",
+      "approval": "live geometry awaiting owner",
+      "printedSample": false
+    },
+    "other": {
+      "dailyMetricoolAndKlaviyo": "R386 reused",
+      "bfsNew": false,
+      "cjNew": false,
+      "frCartPopupFixedByOther": true,
+      "frPopupLabelsStillGerman": true
+    },
+    "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
+    "marker": "[LUXESTYLE_R387_20261203_NACHMITTAG]",
+    "next": "Bei Freigabe die matten Poster 30 × 40 und A2 noch im unveröffentlichten Theme auf tatsächlichen Ausschnitt und Druckdatei testen, dann über den bestehenden Freigabeweg ausrollen. Cascade weiter nach §12. Tagesberichte vom Morgen verwenden."
   }
 }
