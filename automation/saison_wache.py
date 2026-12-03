@@ -32,7 +32,9 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAND = os.path.join(REPO, "dropship", "_saison_stand.json")
@@ -40,6 +42,15 @@ VORLAUF_TAGE = 21      # Betreiber-Auftrag: drei Wochen vor dem Anlass
 ZU_SPAET_TAGE = 10     # weniger als 10 Tage vor dem Anlass kommt Direktversand (10–20 Werktage) nicht mehr an: keine «fällig»-Zeile
 RUECKBAU_TAGE = 10     # so lange nach dem Anlass meldet die Wache «Rückbau offen»
 SCHRITTE = ("kollektion", "klaviyo", "metricool", "banner")
+# 03.12.2026 «weiter verb»: Der Rückbau-Live-Scan (alle Theme-Dateien + Seiten + Kollektionen) braucht ~3–4 Minuten, der Keepalive ruft die Wache aber
+# mit `timeout 30` — jede Stunde stand «SAISON: unklar (Wache abgebrochen)» und der Rückbau wurde NIE nachgemessen. Darum: Zwischenspeicher + Messung im Hintergrund.
+RESTE_CACHE = os.path.join(REPO, "dropship", "_saison_reste_cache.json")
+RESTE_FRISCH_H = 6        # so lange gilt eine Rest-Messung als frisch; danach wird im Hintergrund neu gemessen (die alte Messung bleibt sichtbar)
+RESTE_ALT_H = 36          # älter als das: nicht mehr als Ergebnis zeigen, nur «Messung läuft»
+RESTE_SPERRE = "/tmp/saison_reste_messung.lock"
+RESTE_SPERRE_MIN = 30     # so lange gilt eine gestartete Hintergrundmessung als laufend (danach darf eine neue starten)
+# Rückbau-Befehle je Anlass (03.12.2026): die Zeile «SAISON-RÜCKBAU» nennt den Befehl, damit der Rückbau nicht an der Erinnerung hängt.
+RUECKBAU_BEFEHL = {"weihnachten": "Ankündigungsleiste: SCHARF=1 python3 automation/weihnachten_banner_0312.py --zurueck"}
 
 
 def ostern(jahr):
@@ -189,19 +200,83 @@ def zeige_reste(aid, reste):
         print(f"  {b:<10} {n[:60]:<60} | {beleg[:110]}")
 
 
-def rest_zeilen(heute, scan=None):
+def cache_lesen(aid, jetzt, datei=None):
+    """→ (reste|None, alter_h|None). Datei fehlt, kaputt oder ohne diesen Anlass = keine Messung."""
+    try:
+        with open(datei or RESTE_CACHE, encoding="utf-8") as f:
+            e = json.load(f)[aid]
+        zeit = dt.datetime.fromisoformat(e["zeit"])
+        return [tuple(x) for x in e["reste"]], (jetzt - zeit).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def cache_schreiben(aid, reste, jetzt, datei=None):
+    datei = datei or RESTE_CACHE
+    try:
+        with open(datei, encoding="utf-8") as f:
+            alles = json.load(f)
+        if not isinstance(alles, dict):
+            alles = {}
+    except Exception:  # noqa: BLE001
+        alles = {}
+    alles[aid] = {"zeit": jetzt.replace(microsecond=0).isoformat(), "reste": [list(r) for r in reste]}
+    tmp = datei + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(alles, f, ensure_ascii=False, indent=1, sort_keys=True)
+    os.replace(tmp, datei)
+
+
+def _hintergrund(aid):
+    """Startet `saison_wache.py --reste-messen <aid>` losgelöst (eigene Sitzung): überlebt das `timeout 30` des Keepalive."""
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "--reste-messen", aid], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True, close_fds=True)
+
+
+def messung_starten(aid, sperre=None, jetzt_ts=None, start=None):
+    """True = Hintergrundmessung gestartet; False = es läuft schon eine (Sperrdatei jünger als RESTE_SPERRE_MIN)."""
+    sperre = sperre or RESTE_SPERRE
+    ts = time.time() if jetzt_ts is None else jetzt_ts
+    try:
+        if ts - os.path.getmtime(sperre) < RESTE_SPERRE_MIN * 60:
+            return False
+    except OSError:
+        pass
+    try:
+        with open(sperre, "w", encoding="utf-8") as f:
+            f.write(str(int(ts)))
+    except OSError:
+        return False
+    (start or _hintergrund)(aid)
+    return True
+
+
+def rest_zeilen(heute, scan=None, schnell=False, jetzt=None, auffrischen=None, cache_datei=None):
     """Zeilen für Anlässe, deren Rückbau schon als «ja» eingetragen ist, aber live noch Reste stehen — nur im Rückbau-Fenster
     (RUECKBAU_TAGE nach dem Anlass), damit der Live-Scan nicht dauerhaft läuft. Auch eine vor der Abnahme (02.12.2026) eingetragene
-    Erledigung wird so nachgemessen."""
+    Erledigung wird so nachgemessen.
+    schnell=True (Aufruf aus dem Keepalive, `timeout 30`): scannt NIE selbst, liest den Zwischenspeicher und stösst bei Alter > RESTE_FRISCH_H
+    (oder ohne Messung) die Messung im Hintergrund an."""
     scan = scan or live_reste
     stand = lade_stand()
+    jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
     out = []
     for aid, name, d in alle(heute):
         if d < heute <= d + dt.timedelta(days=RUECKBAU_TAGE) and aid in REST_MUSTER and stand.get(schluessel(aid, d), {}).get("rueckbau"):
-            reste = scan(aid)
+            alter = None
+            if schnell:
+                reste, alter = cache_lesen(aid, jetzt, cache_datei)
+                if reste is None or alter > RESTE_FRISCH_H:
+                    (auffrischen or messung_starten)(aid)
+                if reste is None or alter > RESTE_ALT_H:
+                    out.append(f"SAISON-RÜCKBAU: {name} — Rest-Messung läuft im Hintergrund (Ergebnis mit dem nächsten Lauf)")
+                    continue
+            else:
+                reste = scan(aid)
             if reste:
                 out.append(f"SAISON-RÜCKBAU: {name} als erledigt eingetragen, aber live noch {len(reste)} Rest(e): "
-                           + "; ".join(f"{b} {n}" for b, n, _ in reste[:4]) + f" — `python3 automation/saison_wache.py --reste {aid}`")
+                           + "; ".join(f"{b} {n}" for b, n, _ in reste[:4]) + f" — `python3 automation/saison_wache.py --reste {aid}`"
+                           + (f" (gemessen vor {alter:.0f} h)" if alter is not None else ""))
     return out
 
 
@@ -247,7 +322,8 @@ def zeilen(heute):
                            + (f" · Kollektion {KOLLEKTION[aid]}" if aid in KOLLEKTION else " · Kollektion neu"))
         elif d < heute <= d + dt.timedelta(days=RUECKBAU_TAGE):
             if e and not e.get("rueckbau"):
-                out.append(f"SAISON-RÜCKBAU: {name} vorbei seit {(heute - d).days} T — zurück: banner, anlass_kollektionen.json-Eintrag, Sortierung (Muster Black Week)")
+                out.append(f"SAISON-RÜCKBAU: {name} vorbei seit {(heute - d).days} T — zurück: banner, anlass_kollektionen.json-Eintrag, Sortierung (Muster Black Week)"
+                           + (f" · {RUECKBAU_BEFEHL[aid]}" if aid in RUECKBAU_BEFEHL else ""))
     return out
 
 
@@ -327,6 +403,23 @@ def selbsttest():
         gleich("Zeile nennt Kollektion", "silvester-neujahr" in (z[0] if z else ""), True)
     finally:
         STAND = alt
+    # Rückbau-Befehl für Weihnachten (03.12.2026): erscheint nach dem Fest, solange rueckbau fehlt — und nicht, wenn er eingetragen ist
+    import tempfile as _tf
+    _alt, _t = STAND, _tf.mkdtemp()
+    try:
+        STAND = os.path.join(_t, "stand.json")
+        with open(STAND, "w", encoding="utf-8") as _f:
+            json.dump({"weihnachten-2026": {"banner": "ja"}}, _f)
+        _z = [z for z in zeilen(dt.date(2026, 12, 26)) if "Weihnachten" in z]
+        gleich("Weihnachten nach dem Fest: Rückbau-Zeile mit Banner-Befehl", (len(_z), "weihnachten_banner_0312.py --zurueck" in (_z[0] if _z else "")), (1, True))
+        with open(STAND, "w", encoding="utf-8") as _f:
+            json.dump({"weihnachten-2026": {"banner": "ja", "rueckbau": "ja"}}, _f)
+        gleich("Weihnachten: Rückbau eingetragen → still", [z for z in zeilen(dt.date(2026, 12, 26)) if "Weihnachten" in z], [])
+        gleich("Rückbau-Befehl nur für Weihnachten (Black Week bleibt ohne)", "weihnachten_banner" in "".join(z for z in zeilen(dt.date(2026, 12, 1)) if "Black" in z), False)
+    finally:
+        STAND = _alt
+        import shutil as _sh
+        _sh.rmtree(_t, ignore_errors=True)
     # Rückbau-Abnahme (02.12.2026): Fälle aus dem echten Black-Week-Rückbau
     theme = {"snippets/cart-summary.liquid": "<div>...</div> {%- if d.title contains 'Black Week' -%} 🖤 Black-Week-Rabatt 15 % ist aktiv {%- endif -%}",
              "layout/theme.liquid": "<html>kein Anlass</html>", "assets/app.js": "var x='Black Friday';", "locales/de.json": '{"bf":"Black Friday"}'}
@@ -390,6 +483,55 @@ def selbsttest():
             json.dump({"black-week-2026": {"banner": "ja"}}, f)
         gleich("rest_zeilen: Rückbau nicht eingetragen → andere Zeile zuständig, hier still", rest_zeilen(dt.date(2026, 12, 2), scan=mit), [])
         os.remove(STAND)
+        # 03.12.2026: schnelle Rückbau-Zeilen — Zwischenspeicher + Hintergrundmessung; der Keepalive-Aufruf scannt NIE selbst
+        with open(STAND, "w", encoding="utf-8") as f:
+            json.dump({"black-week-2026": {"rueckbau": "ja"}}, f)
+        h_fenster, h_danach = dt.date(2026, 12, 2), dt.date(2026, 12, 20)
+        jetzt = dt.datetime(2026, 12, 2, 12, 0, tzinfo=dt.timezone.utc)
+        cdat, aufrufe = os.path.join(tmp, "reste.json"), []
+
+        def boom(aid):
+            raise AssertionError("schnell darf nie scannen")
+
+        def schnell(heute=h_fenster):
+            try:
+                return rest_zeilen(heute, scan=boom, schnell=True, jetzt=jetzt, auffrischen=aufrufe.append, cache_datei=cdat)
+            except AssertionError:
+                return ["SCAN AUFGERUFEN"]
+        z = schnell()
+        gleich("schnell: ohne Messung → Hinweis + Messung angestossen, kein Scan", (len(z), "Hintergrund" in (z[0] if z else ""), aufrufe), (1, True, ["black-week"]))
+        aufrufe.clear()
+        cache_schreiben("black-week", [("theme", "snippets/cart-summary.liquid", "Black Week")], jetzt - dt.timedelta(hours=1), cdat)
+        z = schnell()
+        gleich("schnell: frische Messung mit Rest → Zeile mit Alter, keine neue Messung",
+               (len(z), "cart-summary" in (z[0] if z else ""), "vor 1 h" in (z[0] if z else ""), aufrufe), (1, True, True, []))
+        cache_schreiben("black-week", [], jetzt - dt.timedelta(hours=2), cdat)
+        gleich("schnell: frisch + sauber → still, keine neue Messung", (schnell(), aufrufe), ([], []))
+        cache_schreiben("black-week", [("theme", "x", "y")], jetzt - dt.timedelta(hours=8), cdat)
+        z = schnell()
+        gleich("schnell: 8 h alt → alte Zeile bleibt UND Messung angestossen", (len(z), "vor 8 h" in (z[0] if z else ""), aufrufe), (1, True, ["black-week"]))
+        aufrufe.clear()
+        cache_schreiben("black-week", [("theme", "x", "y")], jetzt - dt.timedelta(hours=40), cdat)
+        z = schnell()
+        gleich("schnell: älter als 36 h → nur «läuft im Hintergrund» + Messung", (len(z), "Hintergrund" in (z[0] if z else ""), aufrufe), (1, True, ["black-week"]))
+        aufrufe.clear()
+        with open(cdat, "w", encoding="utf-8") as f:
+            f.write("{kaputt")
+        z = schnell()
+        gleich("schnell: kaputter Zwischenspeicher → wie ohne Messung", (len(z), aufrufe), (1, ["black-week"]))
+        aufrufe.clear()
+        gleich("schnell: nach dem Rückbau-Fenster → still, nichts angestossen", (schnell(h_danach), aufrufe), ([], []))
+        cache_schreiben("black-week", [("a", "b", "c")], jetzt, cdat)
+        cache_schreiben("halloween", [], jetzt, cdat)
+        gleich("Zwischenspeicher: zweiter Anlass überschreibt den ersten nicht",
+               (cache_lesen("black-week", jetzt, cdat)[0], cache_lesen("halloween", jetzt, cdat)[0]), ([("a", "b", "c")], []))
+        gleich("Zwischenspeicher: unbekannter Anlass → keine Messung", cache_lesen("ostern", jetzt, cdat), (None, None))
+        sp, starts, t0 = os.path.join(tmp, "sperre.lock"), [], time.time()
+        gleich("Sperre: erste Messung startet", messung_starten("black-week", sperre=sp, jetzt_ts=t0, start=starts.append), True)
+        gleich("Sperre: zweite innerhalb der Frist startet nicht", messung_starten("black-week", sperre=sp, jetzt_ts=t0 + 60, start=starts.append), False)
+        gleich("Sperre: nach Ablauf darf eine neue starten",
+               (messung_starten("black-week", sperre=sp, jetzt_ts=t0 + RESTE_SPERRE_MIN * 60 + 5, start=starts.append), starts), (True, ["black-week", "black-week"]))
+        os.remove(STAND)
     finally:
         STAND, live_reste = alt_stand, alt_live
         import shutil
@@ -420,6 +562,21 @@ def main(argv):
             return 2
         zeige_reste(anlass_aus_key(aid), reste)
         return 1 if reste else 0
+    if "--reste-messen" in argv:   # Hintergrundmessung (von rest_zeilen(schnell=True) gestartet): Live-Scan → Zwischenspeicher, Sperre am Ende frei
+        aid = anlass_aus_key(argv[argv.index("--reste-messen") + 1]) if len(argv) > argv.index("--reste-messen") + 1 else ""
+        try:
+            reste = live_reste(aid)
+            if reste is not None:
+                cache_schreiben(aid, reste, dt.datetime.now(dt.timezone.utc))
+            rc = 0
+        except Exception as e:  # noqa: BLE001
+            print(f"RESTE {aid}: unklar ({type(e).__name__}: {str(e)[:80]})")
+            rc = 1
+        try:
+            os.remove(RESTE_SPERRE)
+        except OSError:
+            pass
+        return rc
     if "--erledigt" in argv:
         i = argv.index("--erledigt")
         rest = [a for a in argv[i + 2:] if a != "--trotzdem"]
@@ -427,7 +584,7 @@ def main(argv):
     try:
         for z in zeilen(heute):
             print(z)
-        for z in rest_zeilen(heute):
+        for z in rest_zeilen(heute, schnell=True):
             print(z)
     except Exception as e:  # noqa: BLE001 — Ausfall meldet «unklar», nie Schweigen
         print(f"SAISON: unklar ({type(e).__name__}: {str(e)[:80]})")

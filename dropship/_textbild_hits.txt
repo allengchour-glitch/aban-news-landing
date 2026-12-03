@@ -19446,3 +19446,5 @@ gid://shopify/Product/16755869417863	163->0	Drei-teiliger Jungenanzug aus Baumwo
 gid://shopify/Product/16755870925191	13->0	Zweiteiliges Baby-Strampler-Set aus Baumwolle
 gid://shopify/Product/16755872792967	20->1	Magnetischer Werkzeughalter aus MDF
 gid://shopify/Product/16756006125959	60->1	Baby-Rompers Dreieck mit Tether-Strap
+gid://shopify/Product/16756011958663	14->2	Flache Flip-Flop-Sandalen mit Blumen-Glitzer
+gid://shopify/Product/16756013564295	39->0	28 cm Edelstahl Bratpfanne – unbeschichtet
