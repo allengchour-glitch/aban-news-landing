@@ -620,3 +620,4 @@
 2026-12-03T04:59:51.661Z	luxe-epic-trailer.wav	17.5	allgemein	cjreel-7C63E726-D616-4974-8D7B-F0DFCBC759B0	stimme:nein	fehler
 2026-12-03T05:02:57.000Z	luxe-epic-winter.wav	18.25	home	bildreel-duftlampe-mit-dimmbarer-kerzenlicht-base-827584	stimme:nein	fehler	quelle:bild
 2026-12-03T05:45:47.000Z	luxe-epic-glamour.wav	48.65	mode	bildreel-weisser-kapuzen-shearling-mantel-631600	stimme:nein	fehler	quelle:bild
+2026-12-03T12:41:12.323Z	luxe-orchestra.wav	21.88	schmuck	cjreel-B2A24E6C-0A0F-424B-8F37-35A65667F1C6	stimme:nein	anteil
