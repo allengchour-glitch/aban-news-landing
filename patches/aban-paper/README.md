@@ -58,3 +58,16 @@ git apply /pfad/zum/unterwegs.patch
 ```
 
 Auf dem Server mit installiertem Paket zeigt `python3 -B /opt/aban-paper/current/daytrading_remote_setup.py --check` den geplanten privaten HTTPS-Zugang. `--apply` richtet den Lesedienst und den eigenen Serve-Port 8443 ein. Erst danach die ausgegebene Adresse mit verbundenem Tailscale auf dem Handy öffnen und die App zum Startbildschirm hinzufügen. Für einen Server mit Tags steht `--owner` mit dem genauen Tailscale-Login bereit.
+
+## Ergebnisverlauf und sicheres Stoppen
+
+`abend-verlauf-stopp.patch` ergänzt „Dein Ergebnisverlauf“ in ABAN Unterwegs. Er lädt geprüfte Zürcher Tageswerte auf Abruf und zeigt das abgeschlossene Netto, Abschlüsse und Gebühren über 7, 30, 90 oder 366 Tage. Die Kurve berücksichtigt den belegten Übertrag älterer Abschlüsse. Ein neuer Abschluss erfordert einen aktualisierten Bericht.
+
+Der Stoppbefehl speichert Strategie und separate BTC-Dauerposition in einer gemeinsamen Transaktion. Der Tagesbericht kennzeichnet einen Zeitraum vor der beobachtbaren Journalhistorie als unvollständig. Beim Paketbau wird `server/paper_daily_report.py` als eigenes Berichtsmodul übernommen.
+
+Getestete Basis ist `14eb3df12433a1ad02eaec96ddc5954290e4a64f` oder der Stand nach Anwendung der fünf vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/abend-verlauf-stopp.patch
+git apply /pfad/zum/abend-verlauf-stopp.patch
+```
