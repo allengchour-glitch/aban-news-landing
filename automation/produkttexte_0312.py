@@ -6,6 +6,8 @@
   · «Plüsch Alligator»: Beschreibung nur «1 Stück», Titel ohne Grösse (Nachbarn «Plüsch Hai 29 cm», «Plüsch Elefant 20 cm»); das Datenblatt der Seite sagt «Masse: 30cm», Marke Unitoys, Farbe grün.
   · «Boho Resort-Set»: «9 Farben» im Text, Wähler und Auswahl haben 8; im Datenblatt steht «Hellgrau» (nicht wählbar; der Wähler hat «Hellgrün»). DE und FR (FR-Übersetzung aktuell, wird mit neuem Digest nachgezogen).
   · «Weihnachts-Dekoration Acryl-Kristallzweig»: «ist als Weidenzweig-Schere gestaltet» (Maschinenübersetzung, «Schere» ist Unsinn).
+  · «Latein-Tanzstiefel» (nachmittags ergänzt, B43/B44): erster Satz «Latinen-Tanzstiefel mit weichem Sohlen …» und Stichpunkt «Speziell für Latinen-Tanz …»; der Titel wurde schon mit `titel_korrektur_0312.py` korrigiert.
+Erneuter Lauf ist sicher: was schon im Zielzustand steht, wird nicht angefasst und der Vorher-Zustand im Ledger NICHT überschrieben (das war bis zur Ergänzung der Tanzstiefel anders).
 Nur diese Sätze; Editor-/Preis-/Lieferangaben bleiben. Vorher-Zustand je Produkt im Ledger `dropship/produkttexte-0312.json`; Rückweg `--zurueck` (stellt Titel und Beschreibung wieder her; FR: vorherigen Text neu registrieren).
 
   python3 automation/produkttexte_0312.py               # Trockenlauf
@@ -42,6 +44,11 @@ PLAN = [
             (re.compile(r"Blanc, Noir, Gris clair, Rose, Orange" + H + r"rouge, Bordeaux, Bleu foncé, Bleu clair, etc\."), "Blanc, Noir, Rose, Orange‑rouge, Bordeaux, Bleu foncé, Bleu clair, Vert clair")]},
     {"handle": "weihnachts-dekoration-acryl-kristallzweig-612400", "id": "gid://shopify/Product/16603987476871", "titel": None,
      "de": [(re.compile(r"ist als Weidenzweig-Schere gestaltet\."), "ist als Weidenzweig gestaltet.")],
+     "fr": None},
+    # 03.12. nachmittags (B43/B44): der Titel wurde mit `titel_korrektur_0312.py` zu «Latein-Tanzstiefel mit weichen Sohlen»; die Beschreibung trug denselben Fehler im ersten Satz und «Latinen-Tanz» in der Stichpunktliste.
+    {"handle": "latinen-tanzstiefel-mit-weichem-sohlen-832000", "id": "gid://shopify/Product/15453894115713", "titel": None,
+     "de": [(re.compile(r"^<p>Latinen-Tanzstiefel mit weichem Sohlen eignen sich ideal"), "<p>Latein-Tanzstiefel mit weichen Sohlen eignen sich ideal"),
+            (re.compile(r"<li>Speziell für Latinen-Tanz und Fitness-Training</li>"), "<li>Speziell für Lateintanz und Fitness-Training</li>")],
      "fr": None},
 ]
 
@@ -95,6 +102,13 @@ def selbsttest():
     gleich("Boho FR: 8 couleurs ohne «Gris clair»", "Gris clair" in anwenden("🎨 9 couleurs · Tailles S–5XL Blanc, Noir, Gris clair, Rose, Orange‑rouge, Bordeaux, Bleu foncé, Bleu clair, etc.", frb), False)
     kz = PLAN[3]["de"]
     gleich("Kristallzweig: kein «Schere» mehr", "Schere" in anwenden("und ist als Weidenzweig-Schere gestaltet.", kz), False)
+    tz = PLAN[4]["de"]
+    t_tz = "<p>Latinen-Tanzstiefel mit weichem Sohlen eignen sich ideal für Tanzsport und Fitness. Die Schuhe bestehen aus echtem Seidenfutter.</p><h3>Das zeichnet es aus</h3><ul>\n<li>Speziell für Latinen-Tanz und Fitness-Training</li>\n<li>Obermaterial: Echte Seide</li></ul>"
+    n_tz = anwenden(t_tz, tz)
+    gleich("Tanzstiefel: kein «Latinen» und kein «weichem Sohlen» mehr", ("Latinen" in n_tz or "weichem" in n_tz), False)
+    gleich("Tanzstiefel: Rest bleibt (Seide, Fitness)", ("Obermaterial: Echte Seide" in n_tz and "Tanzsport und Fitness" in n_tz and "Lateintanz und Fitness-Training" in n_tz), True)
+    gleich("Tanzstiefel: zweiter Lauf = unverändert", anwenden(n_tz, tz), n_tz)
+    wirft("Tanzstiefel: Fundstelle doppelt (Satzanfang nur am Textanfang)", lambda: anwenden("<p>x</p>" + t_tz, tz))
     alle = "".join(neu for p in PLAN for _, neu in p["de"] + (p["fr"] or []))
     gleich("kein Eszett", "ß" in alle, False)
     gleich("keine Preis-/Lieferangabe in den Ersätzen", any(w in alle for w in ("CHF", "Werktage", "Lieferzeit")), False)
@@ -155,7 +169,9 @@ def main(argv):
             print(f"{p['handle'][:40]}: Titel {'neu' if neu_t != pr['title'] else 'gleich'} · DE {'Änderung' if neu_d != pr['descriptionHtml'] else 'unverändert'} · FR {'Änderung' if fr_neu and fr_t and fr_neu != fr_t['value'] else '—'}" + ("" if scharf else " (TROCKEN)"))
         if not scharf:
             continue
-        if not rueck:
+        if not rueck and neu_d == pr["descriptionHtml"] and neu_t == pr["title"] and (fr_neu is None or not fr_t or fr_neu == fr_t["value"]):
+            continue    # schon im Zielzustand: weder schreiben noch den Vorher-Zustand im Ledger überschreiben (sonst ginge der Rückweg verloren)
+        if not rueck and p["handle"] not in ledger:
             ledger[p["handle"]] = {"id": p["id"], "titel": pr["title"], "descriptionHtml": pr["descriptionHtml"], "fr_body": fr_t["value"] if (p["fr"] and fr_t) else None}
             json.dump(ledger, open(LEDGER, "w"), ensure_ascii=False, indent=1)
         eingabe = {"id": p["id"], "descriptionHtml": neu_d}
