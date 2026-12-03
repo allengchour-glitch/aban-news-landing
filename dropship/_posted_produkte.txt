@@ -723,3 +723,6 @@ slug:nahtloser-body-mit-bauch-und-po-formung
 slug:bildreel-tragbarer-smoothie-mixer-mit-650-ml-1a41bc
 pid:16745122824583
 slug:tragbarer-smoothie-mixer-mit-650-ml-1a41bc
+name:mandolinezumschneidenundzerkleinern
+pid:16755864273287
+slug:mandoline-zum-schneiden-und-zerkleinern-c759b0
