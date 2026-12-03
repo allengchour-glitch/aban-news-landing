@@ -68,4 +68,14 @@ def get_cf_leer(url, h, timeout=20):
     return 200, json.dumps({"result": []})
 ok(kb.demo_gestern("tok", "acc", "2026-12-01", get=get_cf_leer) is None, "kein Namespace = nicht messbar")
 
+posts = []
+def post(url, body):
+    posts.append(body); return 202
+abos_mail = [dict(abos[0], email="A@x.ch", created=1, status="canceled"), dict(abos[1], email="a@x.ch", created=2, status="trialing"), dict(abos[2], email=None)]
+ok(kb.klaviyo_status(abos_mail, "pk", post=post) == 1, "ein Profil je E-Mail, ohne E-Mail übersprungen")
+ok(posts[0]["data"]["attributes"]["properties"]["ki_helfer_status"] == "trialing", "neuestes Abo zählt")
+ok(posts[0]["data"]["attributes"]["email"] == "a@x.ch", "E-Mail klein")
+def post_fehler(url, body):
+    raise OSError("netz")
+ok(kb.klaviyo_status(abos_mail, "pk", post=post_fehler) == 0, "Fehler bricht nicht ab")
 print(f"ok Prüfungen KI-Helfer-Bericht: {n}")
