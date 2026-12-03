@@ -410273,3 +410273,17 @@
 67757659455879	heben	46.90	48.90	39.07	2026-12-03	ergonomischer-sitzkissen-zur-haltungskorrektur-622700
 67757659488647	heben	46.90	48.90	39.07	2026-12-03	ergonomischer-sitzkissen-zur-haltungskorrektur-622700
 67757659521415	heben	46.90	48.90	39.07	2026-12-03	ergonomischer-sitzkissen-zur-haltungskorrektur-622700
+55898627244417	heben	40.90	42.90	34.28	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627277185	heben	41.90	42.90	34.44	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627309953	heben	41.90	43.90	34.77	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627342721	heben	42.90	43.90	34.93	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627408257	heben	40.90	42.90	34.28	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627441025	heben	41.90	42.90	34.44	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627473793	heben	41.90	43.90	34.77	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55898627506561	heben	42.90	43.90	34.93	2026-12-03	open-toe-high-heel-sandalen-fruhling-sommer-865088
+55905299136897	heben	42.90	44.90	35.74	2026-12-03	kinder-roller-skates-mit-4-radern-630400
+55913280340353	heben	46.90	47.90	37.83	2026-12-03	tubular-haarwickler-5-in-1-mit-negativ-ionen-603100
+56069462360449	heben	32.90	33.90	26.47	2026-12-03	chenille-non-slip-sofauberzug-wei-braun-blau-g-609200
+56082906743169	heben	46.90	47.90	38.04	2026-12-03	reisetasche-mit-schuhfach-333504
+67652236411271	heben	46.90	47.90	38.04	2026-12-03	reisetasche-mit-schuhfach-333504
+56084450804097	heben	46.90	54.90	43.91	2026-12-03	gusseisen-teekanne-sandguss-unbeschichtet-609800
