@@ -113,7 +113,7 @@ UMSCHREIBEN = {
                    "Verschiedene Designs für Katzen und Hunde", "Aufladen via USB", "Keine Abo-Gebühren"]),
         seo_t="Haustier-Tracker mit Halsband · Bluetooth (ohne GPS) | LuxeStyle CH",
         seo_d="Bluetooth-/NFC-Tracker-Anhänger mit Halsband für Katzen und Hunde, ohne GPS-Modul und ohne Abo – bei LuxeStyle Schweiz." + SEO_FUSS),
-    # 03.12.2026 00:35 UTC (Routine «GPS-unklar»): CJ-Datenblatt product/query?variantSku=CJYD233603802BY: «Packing list: Finder * 1 + Silicone cover * 1 +
+    # 03.12.2026 ~00:30 UTC (Routine «GPS-unklar»): CJ-Datenblatt product/query?variantSku=CJYD233603802BY: «Packing list: Finder * 1 + Silicone cover * 1 +
     # Collar * 1 + Instruction manual * 1», Bluetooth 5.0, 220 mAh, «Adjustable size 35-46CM», Halterung 4.6 × 7.4 × 1.4 cm; die CJ-Detailbilder zeigen die
     # Kopplung über die Apple-App «Wo ist?» («Other supported items») — also ein Find-My-Tracker, kein GPS. Der Widerspruch «Lieferumfang ohne Tracker» ist
     # damit aufgelöst (unser alter Text hatte «Finder» weggelassen). Bilder 2, 4 und 6 trugen Fremdversprechen («Remote positioning at any distance»,

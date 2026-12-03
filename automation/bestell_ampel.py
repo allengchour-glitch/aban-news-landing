@@ -54,7 +54,7 @@ def unversandt_warnung(stati, h):
 # ob CJ die Menge überhaupt hat — sonst zahlt er für Ware, die CJ nicht liefern kann (Lehre #1006/#1009: «aktiv» ≠ lagernd). NUR LESEN:
 # 1 Detail-Abfrage (shopping/order/getOrderDetail → productList[{vid, quantity}]) + 1 Bestands-Abfrage je Position
 # (product/stock/queryByVid → data = LISTE von Lagerzeilen {vid, areaEn, countryCode, storageNum, totalInventoryNum, cjInventoryNum,
-# factoryInventoryNum}, GEMESSEN 03.12. 00:57 UTC an CJYD233603802BY: China Warehouse CN, total 6161 = Fabrik 6161, CJ-Lager 0).
+# factoryInventoryNum}, GEMESSEN 03.12. ~00:37 UTC an CJYD233603802BY: China Warehouse CN, total 6161 = Fabrik 6161, CJ-Lager 0).
 # Nichts wird blockiert, cj_order_engine bleibt unberührt; ein Fehler hier darf die Ampelzeile nie stören. Dateiname beginnt mit «bestell»
 # → cj_takt.IMMER_FREI (kein Vorrang-Warten); der gemeinsame Takt (1,8 s) gilt trotzdem.
 CJ_BASIS = "https://developers.cjdropshipping.com/api2.0/v1/"
