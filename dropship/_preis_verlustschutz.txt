@@ -412184,3 +412184,27 @@
 56148725006721	heben	34.90	36.90	29.55	2026-12-03	leinen-monk-schuhe-atmungsaktiv-613900
 56148725039489	heben	35.90	37.90	29.88	2026-12-03	leinen-monk-schuhe-atmungsaktiv-613900
 56148725072257	heben	35.90	37.90	30.20	2026-12-03	leinen-monk-schuhe-atmungsaktiv-613900
+56164271620481	heben	37.90	38.90	30.55	2026-12-03	motorrad-rucksitz-rucksack-607900
+56216040898945	heben	37.90	46.90	37.39	2026-12-03	antihaft-bratpfanne-mit-holzgriff-624800
+56210780389761	heben	37.90	40.90	32.49	2026-12-03	schrage-glasfutterschale-fur-katze-hund-7b59a7
+56217360368001	heben	37.90	46.90	37.71	2026-12-03	smolny-kathedrale-mini-bausteine-mit-beleuchtu-377920
+56217908707713	sperren	37.90	123.90	100.08	2026-12-03	samt-sofabezug-fur-alle-jahreszeiten-619700
+15524023304577	draft				2026-12-03	samt-sofabezug-fur-alle-jahreszeiten-619700
+56217906348417	sperren	37.90	103.90	84.04	2026-12-03	camel-bag-knight-messenger-helmrucksack-996096
+15524021666177	draft				2026-12-03	camel-bag-knight-messenger-helmrucksack-996096
+67617175863687	heben	37.90	41.90	33.38	2026-12-03	softshell-sportanzug-fur-herren-245e4d
+55882091594113	heben	37.90	41.90	33.47	2026-12-03	widerstandsbander-set-fur-fitness-939393
+67668282311047	heben	37.90	38.90	31.26	2026-12-03	uv-desinfektionstasche-fur-babyflaschen-73f7ed
+67674020184455	heben	37.90	38.90	31.26	2026-12-03	uv-desinfektionstasche-fur-babyflaschen-73f7ed
+67722343907719	heben	36.90	50.90	40.60	2026-12-03	canvas-rucksack-20-35-l-wasser-und-verschleiss-447808
+67739583283591	heben	36.90	50.90	40.60	2026-12-03	canvas-rucksack-20-35-l-wasser-und-verschleiss-447808
+67739583316359	heben	37.90	51.90	41.14	2026-12-03	canvas-rucksack-20-35-l-wasser-und-verschleiss-447808
+67739583349127	heben	36.90	50.90	40.60	2026-12-03	canvas-rucksack-20-35-l-wasser-und-verschleiss-447808
+67739583381895	heben	36.90	50.90	40.60	2026-12-03	canvas-rucksack-20-35-l-wasser-und-verschleiss-447808
+67748010721671	heben	37.90	38.90	30.75	2026-12-03	keramik-blumentopf-fur-pflanzen-606500
+68301493371271	heben	37.90	38.90	30.52	2026-12-03	holzgewurzregal-4-stufen-mit-schubladen-637800
+55887348400513	heben	31.90	32.90	25.72	2026-12-03	mesh-tanzschuhe-fur-damen-625700
+55887348433281	heben	31.90	32.90	26.05	2026-12-03	mesh-tanzschuhe-fur-damen-625700
+55887348793729	heben	31.90	32.90	25.72	2026-12-03	mesh-tanzschuhe-fur-damen-625700
+55887348826497	heben	31.90	32.90	26.05	2026-12-03	mesh-tanzschuhe-fur-damen-625700
+55904809091457	heben	37.90	38.90	31.10	2026-12-03	gemuse-trocknerkorb-637900
