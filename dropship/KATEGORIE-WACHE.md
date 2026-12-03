@@ -1,4 +1,4 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-03T15:43Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-03T16:45Z
 
 Aktive gescannt: 10 · ohne Kategorie: 10 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- armelfreier-baby-overall-aus-baumwolle-471424 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- lavendel-schwan-strampler-fur-madchen-392382 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- dreiteiliges-baby-set-mit-langarmligem-shirt-u-924416 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-madchen-trage-set-armellos-rosa-324608 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- foto-decke-100-cm-100-cm-fur-baby-077888 · Baby & Kinder → Baby & Toddler > Swaddling & Receiving Blankets
+- vierfarbiges-kinder-overall-aus-baumwolle-999104 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-overall-mit-tiermotiv-523072 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- blumiger-baby-overall-aus-baumwolle-fur-madche-849600 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-madchen-strampler-mit-puffarmel-389184 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
 
