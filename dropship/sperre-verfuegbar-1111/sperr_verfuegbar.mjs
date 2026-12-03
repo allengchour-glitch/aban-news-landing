@@ -32,7 +32,11 @@ const SICHERUNG = process.env.SICHERUNG || join(HIER, 'sicherung.json');
 const LIVE = process.env.LIVE === '1';
 const ZURUECK = process.env.ZURUECK === '1';
 const PRUEFEN = process.env.PRUEFEN === '1';
-const BEKANNT = new Set((process.env.BEKANNT_KAUFBAR || '').split(',').map((s) => s.trim()).filter(Boolean));   // nur für PRUEFEN: bekannte Lücken zählen nicht
+// 03.12.2026, Entscheid des Besitzers «Nein, kaufbar lassen»: Magnet und Bügeltransfer sind ABSICHTLICH serverseitig kaufbar (die Sperre gilt nur auf der Seite,
+// Marke «mode=blocked» + Skript). Sie zählen in PRUEFEN immer als bekannte Lücke, auch wenn BEKANNT_KAUFBAR (der Workflow nennt nur den Dad-Cap) sie nicht nennt.
+// Die Server-Sperre wiederherstellen: LIVE=1 node sperr_verfuegbar.mjs (und diese Zeile leeren).
+const BEKANNT_STANDARD = ['magnet-zum-selbstgestalten', 'buegeltransfer-selbst-gestalten'];
+const BEKANNT = new Set([...BEKANNT_STANDARD, ...(process.env.BEKANNT_KAUFBAR || '').split(',').map((s) => s.trim()).filter(Boolean)]);   // nur für PRUEFEN: bekannte Lücken zählen nicht
 const HANDLES = ['magnet-zum-selbstgestalten', 'buegeltransfer-selbst-gestalten', 'dad-cap-selbst-gestalten'];
 const SHOP = process.env.SHOPIFY_SHOP || 'au3j0y-hq.myshopify.com';
 const API = '2026-01';
@@ -96,15 +100,16 @@ async function setze(produkt, v, ziel) {
 const ist = await lesen();
 
 if (PRUEFEN) {
-  let offen = 0;
+  let offen = 0, bekanntN = 0;
   for (const p of ist) for (const v of p.varianten) {
     const kaufbarTrotzSperre = p.gesperrt && v.kaufbar;
     const bekannt = kaufbarTrotzSperre && BEKANNT.has(p.handle);
     const schlecht = kaufbarTrotzSperre && !bekannt;
     if (schlecht) offen++;
+    if (bekannt) bekanntN++;
     console.log(`${schlecht ? 'KAUFBAR TROTZ SPERRE' : bekannt ? 'bekannte Lücke (zählt nicht)' : 'ok'} ${p.handle} | ${v.titel} | sperre=${p.gesperrt} ${zeile(v)}`);
   }
-  console.log(offen ? `${offen} Variante(n) gesperrter Produkte sind kaufbar.` : 'Kein gesperrtes Produkt ist kaufbar.');
+  console.log(offen ? `${offen} Variante(n) gesperrter Produkte sind kaufbar.` : bekanntN ? `Keine neue Lücke; ${bekanntN} Variante(n) gelten als bekannte Lücke (kaufbar gelassen, Besitzer 03.12.).` : 'Kein gesperrtes Produkt ist kaufbar.');
   process.exit(offen ? 2 : 0);
 }
 
