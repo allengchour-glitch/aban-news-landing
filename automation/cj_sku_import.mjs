@@ -20,7 +20,7 @@ import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Produkt»
 import { seoTitel } from './seo_titel.mjs';   // 05.10.: SEO-Titel ≤ 70 ohne stille Kappung
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
-import { textErzeugen } from './groq_text.mjs';
+import { textErzeugen, kontingentFrei } from './groq_text.mjs';
 import { medizinZweck } from './medizin_zweck.mjs';
 import { tierschutzGeraet } from './tierschutz_geraet.mjs';
 import { essbar } from './essbar.mjs';   // 09.10.2026: Essbares aus China nicht verkaufen (data/essbar_regel.json)
@@ -283,7 +283,7 @@ const done = new Set(fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, 'utf8').spl
 const t = await shTok();
 const SET = `mutation($i:ProductSetInput!){ productSet(synchronous:true,input:$i){ product{id} userErrors{field message} } }`;
 
-let ohneText = 0, angelegt = 0;
+let ohneText = 0, angelegt = 0, kiLeer = false;
 // 🎯 K8 (13.10.2026): Suchaufträge laufen als JOBS — ein Suchbegriff darf bis zu PRO_SUCHE Produkte anlegen (Default 1,
 // der Queue-Runner setzt 3) und probiert dafür höchstens 3×PRO_SUCHE relevante Kandidaten aus einem Seiten-Puffer
 // (vorher: nur der ERSTE Kandidat; war er eine Dublette, war der Suchbegriff verbraucht). sku:/pid: unverändert.
@@ -314,6 +314,10 @@ process.on('exit', () => {
 });
 for (let ji = 0; ji < JOBS.length; ji++) {
   jobFertig();
+  // 03.12.2026 (Groq-Vorsorge, Gegenstück zu cj_category_fill seit 27.11.): ist die Text-KI leer, kostet jede CJ-Abfrage Punkte für ein Produkt,
+  // das danach als «keine Texte» verworfen wird (Gratis-Tarif ab 14.12.: 100 Anfragen/Tag und Modell). Vor der ersten Abfrage anhalten;
+  // Exit 3 am Ende hält die Suchaufträge offen, der Queue-Runner pausiert 30 Min (Merker: groq_text.mjs, /tmp/groq_tpd_leer.json).
+  if (!kontingentFrei()) { kiLeer = true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
   const item = JOBS[ji];
   const [kind, ...rest] = item.split(':'); const val = rest.join(':');
   let pid = null;
@@ -545,5 +549,6 @@ for (let ji = 0; ji < JOBS.length; ji++) {
 jobFertig();
 { const sum = [...suchStand.values()].reduce((a, x) => a + x.n, 0);
   if (suchStand.size) console.log(`RELEVANT\t${sum}\tgesamt\t(${suchStand.size} Suchaufträge, ${relSumme.irrelevant} irrelevant verworfen, ${relSumme.angelegt} angelegt)`); }
+if (kiLeer) { console.error(`PAUSE: Text-KI leer — ${angelegt} angelegt, die übrigen Aufträge bleiben offen (Exit 3)`); process.exit(3); }
 if (ohneText > 0 && angelegt === 0) { console.error(`ABBRUCH: ${ohneText} Produkte gefunden, aber keine Texte (Groq?) — Exit 3`); process.exit(3); }
 console.log('FERTIG.');

@@ -191,6 +191,44 @@ def ki_textstufe():
         return None
 
 
+GROQ_MERKER = os.environ.get("GROQ_TPD_DATEI", "/tmp/groq_tpd_leer.json")
+GROQ_KONTINGENT = os.environ.get("GROQ_KONTINGENT_DATEI", "/tmp/groq_kontingent.json")
+
+
+def groq_kontingent():
+    """GROQ-KONTINGENT (03.12.2026): Die Produkttexte der Importer kommen aus dem Gratis-Tarif von Groq (Tokens/Tag je Modell UND Organisation; ab
+    14.12.2026 zusätzlich nur noch 100 Anfragen/Tag und Modell statt 1'000). Ist alles am Limit, setzt groq_text.mjs den Merker /tmp/groq_tpd_leer.json,
+    und die Importer halten VOR den CJ-Abfragen an (keine verbrannten Punkte) — das passiert täglich und ist keine Meldung wert. Gemeldet wird nur
+    DAUERNDE Not: Merker seit ≥ 8 h ohne Lücke von 2 h («erstmals», vom Merker selbst geführt), dazu der Füllstand je Modell (Beobachter
+    /tmp/groq_kontingent.json, mit Nachfüll-Schätzung). Kein Netz. Kein Merker / kaputte Datei = keine Not = still."""
+    jetzt = time.time()
+    try:
+        m = json.load(open(GROQ_MERKER))
+        bis = float(m["bis"]) / 1000
+        erstmals = float(m.get("erstmals") or m.get("gesetzt") or 0) / 1000
+    except Exception:
+        return None
+    if not erstmals or jetzt - bis > 2 * 3600 or jetzt - erstmals < 8 * 3600:   # abgelaufen (>2 h) oder die Not ist noch nicht dauerhaft
+        return None
+    teile = [f"Text-KI seit {(jetzt - erstmals) / 3600:.0f} h am Tageslimit — die Importer pausieren vor den CJ-Abfragen (keine Punkte verbrannt), neue Produkte stocken"]
+    try:
+        je, lim = {}, 0.0
+        for k, v in json.load(open(GROQ_KONTINGENT)).items():
+            alter = jetzt - float(v["t"]) / 1000
+            if alter > 36 * 3600 or not float(v["lim"]) > 0:
+                continue
+            a = min(1.0, (float(v["rest"]) + max(0.0, alter) * float(v["lim"]) / 86400) / float(v["lim"]))
+            mo = k.split("|")[0].split("/")[-1]
+            je[mo] = min(je.get(mo, 1.0), a)
+            lim = max(lim, float(v["lim"]))
+        if je:
+            teile.append("Anfrage-Eimer " + ", ".join(f"{mo} {a * 100:.0f} %" for mo, a in sorted(je.items())) + f" (Limit {lim:.0f}/Tag)")
+    except Exception:
+        pass
+    teile.append("mehr Durchsatz gibt es nur mit einem zweiten Gratis-KI-Anbieter (Schlüssel vom Betreiber)")
+    return "🤖 GROQ-KONTINGENT: " + " · ".join(teile)
+
+
 def cj_dispute_stand():
     """Fragt CJ selbst: gibt es fuer die zurueckgesandte Messer-Bestellung eine Reklamation?
 
@@ -1908,7 +1946,7 @@ def main():
     ohne_token = not os.path.exists(TOKPFAD)
     # Pruefungen, die den Shop-Token brauchen, laufen ohne ihn nicht — alle anderen schon (26.09.).
     MIT_TOKEN = (liechtenstein_gesperrt, klingen_pingpong, grow_zaehler, drafts_ohne_quittung, datei_speicher_voll, video_deckel, alter_lieferblock)
-    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
+    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
     teile = [zugang_weg()]
     for f in pruefungen:
         if ohne_token and f in MIT_TOKEN:

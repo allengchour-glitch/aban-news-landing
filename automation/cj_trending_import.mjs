@@ -15,7 +15,7 @@ import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
-import { textErzeugen } from './groq_text.mjs';
+import { textErzeugen, kontingentFrei } from './groq_text.mjs';
 import { googleKategorie } from './google_kategorie.mjs';
 import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: Typ statt «Trend-Gadget»
 import { seoTitel } from './seo_titel.mjs';   // 05.10.: SEO-Titel ≤ 70 ohne stille Kappung
@@ -244,6 +244,8 @@ const BAN=/wholesale|\bsample\b|disney|marvel|frozen|spider|barbie|pokemon|ninte
 const done=new Set(fs.existsSync(LEDGER)?fs.readFileSync(LEDGER,'utf8').split('\n').map(s=>s.replace('cj:','').trim()).filter(Boolean):[]);
 const st=DRY?null:await shTok();
 
+// 03.12.2026 (Groq-Vorsorge): Text-KI leer → die Welle gar nicht erst starten (die Listenabfragen kosten Punkte UND schieben den Seiten-Cursor weiter).
+if(!kontingentFrei()){console.log('PAUSE: Text-KI leer — Welle nicht gestartet, keine CJ-Abfrage');process.exit(0);}
 // 1) Top-N nach listedNum einsammeln (ab Cursor-Seite PSTART)
 const cand=[];
 let lastPage=PSTART;
@@ -270,6 +272,7 @@ console.log(`Seiten ${PSTART}–${lastPage}: ${cand.length} Kandidaten nach Filt
 let total=0;
 for(const p of cand){
  if(total>=CAPT)break;
+ if(!kontingentFrei()){console.log('PAUSE: Text-KI leer — Welle endet, keine weitere CJ-Abfrage');break;}   // 03.12.2026: die Detailabfrage unten kostet Punkte
  const nm=p.productNameEn||'';
  const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
  const d=dj.data||{}; const imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
