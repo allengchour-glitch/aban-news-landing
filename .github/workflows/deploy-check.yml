@@ -16,6 +16,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          # Metadaten zuerst laden; vollständigen Checkout für Dateiexistenzprüfungen behalten.
+          filter: blob:none
 
       - name: Setup Node
         uses: actions/setup-node@v4

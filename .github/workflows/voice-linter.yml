@@ -18,6 +18,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          # Alle Texte, Linter und Konfiguration behalten; keine Medien/3D-Blobs laden.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+            !*.mp3
+            !*.wav
+            !*.stl
+            !*.glb
 
       - name: Setup Python
         uses: actions/setup-python@v5
