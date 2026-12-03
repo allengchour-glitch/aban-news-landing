@@ -1,54 +1,52 @@
 {
- "stand": "2026-12-02T12:03Z",
- "gescannt": 57474,
- "seiten": 230,
+ "stand": "2026-12-03T08:10Z",
+ "gescannt": 57628,
+ "seiten": 231,
  "vollstaendig": true,
- "blocker": 14,
+ "blocker": 7,
  "klassen": {
-  "Promotional overlay on image": 11,
-  "Tobacco products & related equipment": 1,
+  "Promotional overlay on image": 3,
+  "Image processing or experiencing delays": 1,
+  "Restricted adult content": 1,
   "Item pending processing": 1,
   "Adult-oriented content": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4680,
+ "anzeigen_meldungen": 4661,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
-   "tragbares-water-flosser-set-639900",
-   "hupfball-fur-kinder-und-erwachsene-616200",
-   "reflektierende-halsband-identifikationsplakett-31c087",
-   "kabelloses-15w-schnellladepad-25e6c7",
-   "business-travel-rucksack-mit-laptopfach-025280",
    "6-farben-wasserfester-nude-matt-lippenstift-798464",
-   "faltbare-doppel-futternapfe-fur-unterwegs-411328",
-   "luna-lampe-3d-magnetische-mondleuchte-130944",
-   "3d-mondtischlampe-mit-fernbedienung-482368",
-   "led-schreibtischlampe-mit-kabellosem-ladegerat-5feb35"
+   "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300"
   ],
-  "Tobacco products & related equipment": [
-   "automatischer-seifenspender-1adb26"
+  "Image processing or experiencing delays": [
+   "silberne-hochzeitsmandeln-fga26417"
+  ],
+  "Restricted adult content": [
+   "bauch-und-busen-shaper-294336"
   ],
   "Item pending processing": [
    "manikure-set-family-portrait-gem-box-205504"
   ],
   "Adult-oriented content": [
-   "plusch-hundegeschirr-mit-leine-744320"
+   "porenreiniger-mit-vakuum-saugfunktion-5236f9"
   ]
  },
  "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 12
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 94
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 1321,
+  "Missing shipping info in some countries [LI]": 896,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 68,
+  "Personalized advertising: personal hardships": 66,
   "Personalized advertising: legal restrictions": 8,
-  "Personalized advertising: Identity and belief": 3
+  "Personalized advertising: Identity and belief": 4,
+  "Personalized advertising: Sexual interests": 1
  },
  "ziel_leer": {
+  "Restricted adult content": 1,
   "Adult-oriented content": 1
  },
  "lieferlaender": [
@@ -56,6 +54,12 @@
   "LI"
  ],
  "handles_personalisiert": {
+  "Personalized advertising: Identity and belief": [
+   "kreuz-halskette-gold-edelstahl",
+   "sakyamuni-buddha-statue-dekoration-b981c3",
+   "concealer-kissen-607000",
+   "maitreya-buddha-statue-auf-goldkrote-618500"
+  ],
   "Personalized advertising: personal hardships": [
    "nagelpflege-stift-set-615900",
    "ximonth-nagelpflege-pflaster-956673",
@@ -80,11 +84,10 @@
    "elegantes-zweiteiliges-spitzenkleid-fur-fotosh-629900",
    "atemaktiver-gurt-fur-schwangerschaft-633728",
    "stillkissen-mit-lagerungskissen-608100",
-   "beruhigendes-kuscheltier-608200",
    "umstands-jeans-shorts-mit-rissen-637900",
+   "u-formiges-schwangerschafts-und-stillkissen-617200",
    "kabellose-tattoo-maschine-4-gang-einstellbar-627008",
    "umstands-maxikleid-mit-schnurung-perlen-619400",
-   "multifunktionales-c-formiges-schwangerschaftsk-846400",
    "multifunktionales-kissen-fur-schwangerschaft-u-315072",
    "elektrisches-nagelfraser-set-628000",
    "portabler-luftreifenpumpe-064960",
@@ -115,7 +118,6 @@
    "nackenkissen-mit-massagefunktion-627200",
    "tattoo-und-augenbrauen-maschine-433280",
    "danhui-hand-tattoo-stift-set-001088",
-   "mutterkissen-mit-rucken-und-bauchstutze-633200",
    "halbliegendes-kissen-fur-magen-und-speiserohre-609600",
    "umstands-kleid-mit-ruschensaum-634400",
    "grosser-mummy-rucksack-fur-unterwegs-441664",
@@ -126,6 +128,9 @@
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "multifunktionales-schwangerschaftskissen-aus-r-999552"
   ],
+  "Personalized advertising: Sexual interests": [
+   "bauch-und-busen-shaper-294336"
+  ],
   "Personalized advertising: legal restrictions": [
    "kuhlrucksack-fur-wein-und-bier-16l-175104",
    "ultraleichter-wasserdichter-faltrucksack-0ae55d",
@@ -135,29 +140,21 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300"
-  ],
-  "Personalized advertising: Identity and belief": [
-   "sakyamuni-buddha-statue-dekoration-b981c3",
-   "concealer-kissen-607000",
-   "maitreya-buddha-statue-auf-goldkrote-618500"
   ]
  },
  "wartet": {
-  "Image under review": 35,
-  "Title under review": 26
+  "Image under review": 26,
+  "Title under review": 8
  },
  "handles_wartet": {
   "Image under review": [
    "matter-langanhaltender-flussiglippenstift-606500",
    "minimalistischer-pendler-rucksack-fur-15-zoll-605600",
-   "hd-digital-camcorder-mit-flip-screen-610600",
    "3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264",
    "keramik-wasser-bowl-fur-haustiere-639800",
-   "sitzkissen-mit-integrierter-ruckenlehne-616400",
    "farbiger-regenwolken-befeuchter-601900",
    "cocktail-shaker-set-618400",
    "kellner-portemonnaie-fga45733",
-   "plusch-schildkrote-30-cm-fga17844",
    "bruder-bworld-fahrradshop-fga063120",
    "smartwatch-mit-sprachassistent-offline-zahlung-602800",
    "dtx-smartwatch-1-78-hd-sport-alarm-356160",
@@ -165,56 +162,32 @@
    "wasserflasche-611200",
    "nagelbohrmaschine-621600",
    "externes-usb-3-0-dvd-laufwerk-929152",
-   "6-teiliges-reise-organizer-set-fur-kleidung-359040",
    "holzkorb-fur-fruchte-und-gemuse-609800",
    "catnip-ball-beissfestes-katzenspielzeug-202880",
-   "bluetooth-wireless-game-controller-823936",
-   "10-teiliges-silikon-kuchenhelfer-set-986048",
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "elektrischer-rasierer-264576",
-   "v-face-gerat-634100",
    "huftstutze-663744",
    "baseball-wurfmaschine-fur-kinder-394560",
    "peach-blossom-frosted-handgemalte-nagel-316928",
    "thermobeker-edelstahl-600ml-636200",
    "katzenwasserschussel-aus-keramik-607936",
-   "business-rucksack-mit-usb-grosser-stauraum-010960",
    "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
-   "retro-led-lampe-mit-usb-ladefunktion-004416",
-   "hood-car-garland-kopfdeck-sticker-094848"
+   "retro-led-lampe-mit-usb-ladefunktion-004416"
   ],
   "Title under review": [
    "titan-schneidebrett-mit-griff-611800",
    "hundegurt-zur-fluchtsicherung-medium-large-625500",
-   "tpu-schutzhulle-fur-nintendo-switch-470656",
-   "kabelloses-kragenmikrofon-874944",
-   "3-in-1-winkel-und-lochlehre-fur-holz-615300",
-   "modernes-graues-sofakissen-641216",
-   "japanisches-baumwoll-leinen-kissen-rutschfest-947264",
-   "geweebter-kissenbezug-mit-tufting-muster-271488",
-   "vier-jahreszeiten-holland-fleece-sitzkissen-241088",
-   "keramik-schalchen-mit-deckel-639300",
-   "handgenahte-sisal-bodenmatte-im-tatami-stil-986240",
-   "katzenklettergerust-862080",
-   "kissenbezug-satin-uni-923264",
-   "fliegendes-feder-spielzeug-494912",
    "mehrlagiges-asymmetrisches-maxikleid-mit-rusch-619000",
-   "hundegeschirr-mit-fliege-grau-5f6782",
-   "supermooi-nudelholz-aus-massivem-nussbaumholz-684992",
    "blumen-perlen-nagel-set-zum-aufkleben-623200",
-   "samtiges-hundehalsband-set-mit-leine-schleife-439424",
-   "buntes-fisch-diamond-painting-rund-oder-eckig-380928",
-   "handgemachte-luxus-press-on-nagel-drachen-phon-619900",
    "zirkon-schmetterling-press-on-nagel-600300",
    "mandel-manikure-mit-blush-effekt-624200",
-   "diy-sticknadel-set-mit-holzgriff-704320",
    "qixi-valentine-s-day-lippenstift-set-860416",
    "fehlerdiagnosegerat-fur-auto-und-lkw-motoren-9517d2"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 294
+  "Inappropriate image": 297
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -249,7 +222,6 @@
    "damen-spitzen-tube-top-mit-offener-ruckenparti-601800",
    "yoga-tank-top-mit-shaping-effekt-616800",
    "v-ausschnitt-kirschen-print-pyjama-jumpsuit-609100",
-   "damen-jumpsuit-mit-print-und-hohem-bund-627800",
    "eleganter-jumpsuit-mit-cut-outs-615900",
    "chic-halter-top-shorts-mit-spitze-630000",
    "gestreifte-slimming-leggings-mit-kordelzug-610400",
@@ -259,6 +231,7 @@
    "west-moon-hals-pflege-pads-glatte-zarte-halsha-898498",
    "erste-hilfe-organizer-tasche-601800",
    "gesichtsdampfer-mit-warm-und-kaltfunktion-615700",
+   "retro-velohelm-fur-city-outdoor-602600",
    "urne-fur-haustier-asche-mit-fotorahmen-106114",
    "silikon-photon-maske-led-620400",
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
@@ -270,13 +243,13 @@
    "erhohter-futternapf-fur-katzen-mit-transparent-253504",
    "seifenblasen-maschinenpistole-583168",
    "einpersonen-schlafpad-638600",
-   "arm-strength-trainer-627900",
    "farbenfroher-luftbefeuchter-mit-mikroatomisier-549504",
    "taktischer-rucksack-mit-tarnmuster-630700",
    "aromatherapie-diffuser-mit-grosser-kapazitat-175232",
    "kleiner-outdoor-lufter-fur-camping-619400",
    "portabler-gaskocher-fur-outdoor-629800",
    "sportlicher-jumpsuit-mit-formeffekt-600200",
+   "taille-rucksack-set-627500",
    "leder-taille-bag-601700",
    "ultrasonische-portabler-zahnersatzreiniger-624400",
    "camping-rucksack-camouflage-639200",
@@ -298,9 +271,7 @@
    "knicklichter-mega-party-pack-fga33101",
    "gruselpuppe-50-cm-weiss-fga910036",
    "pluschtier-hute-fur-haustiere-634600",
-   "kerzenhalter-aus-schmiedeeisen-im-retro-stil-603400",
    "handlicher-gasbrenner-fur-kuche-und-grill-618700",
-   "wasserfarben-set-601600",
    "mahjong-spielset-aus-acryl-611400",
    "solar-laterne-aus-schmiedeeisen-637600",
    "kuscheldecke-rot-schwarz-kariert-613800",
@@ -311,12 +282,15 @@
    "hochdruckreiniger-spruhpistole-2200psi-573504",
    "m22-hochdruckreiniger-pistole-mit-verlangerung-48ba76",
    "reptilien-heizmatte-mit-thermostat-280064",
+   "bauch-und-busen-shaper-294336",
    "franzosisches-nachthemd-aus-baumwolle-mit-spit-635100",
+   "hitzebestandiges-borosilikatglas-mit-henkel-607500",
    "tragbarer-all-in-one-kassettenkocher-635700",
    "uv-reinigungsgerat-fur-zahnspangen-prothesen-608200",
    "taktischer-outdoor-rucksack-607300",
    "rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43",
    "duale-usb-katzen-speichersticks-fur-handy-pc-648704",
+   "velohelm-mit-kuhlung-und-komfort-b71cef",
    "elegantes-mesh-maxikleid-in-grossen-grossen-637100",
    "60-l-tarn-rucksack-fur-reisen-und-camping-557952",
    "leuchtender-spielball-fur-katzen-624300",
@@ -331,6 +305,7 @@
    "rucken-spannungsgurt-zur-dekompression-637600",
    "bluetooth-gaming-pistole-fur-shooter-cfa637",
    "led-teelichter-flackernd-batteriebetrieben-594688",
+   "gamepad-tasten-fur-dein-smartphone-551ec7",
    "4-in-1-bauchtrainer-mit-rebound-funktion-620600",
    "schienbein-und-waden-trainer-602700",
    "straffendes-korperol-set-mit-massagegerat-608300",
@@ -345,6 +320,7 @@
    "schmetterlings-diamantmalerei-579499",
    "aroma-diffuser-mit-flammen-simulation-611000",
    "leichtes-jagd-stuhl-630400",
+   "goldener-rundbugel-633000",
    "3p-outdoor-sport-rucksack-358208",
    "camping-kochset-fur-1-2-personen-138752",
    "grosser-wasserdichter-wanderrucksack-116864",
@@ -400,7 +376,6 @@
    "automatische-teleskop-hundeleine-3m-eafb13",
    "ac-dc-digital-stromzange-e2b7da",
    "photonen-hautverjungungsgerat-mit-mikrostrom-604400",
-   "ovaler-tischkamin-ethanol-feuerstelle-620700",
    "flammen-aroma-diffusor-mit-stimmungslicht-572480",
    "solar-led-outdoor-kerze-109312",
    "lange-press-on-nagel-in-nude-047936",
@@ -500,6 +475,7 @@
    "verstellbare-nachttischlampe-aus-bambus-und-ho-607200",
    "metallbasierte-aromatherapie-wachslampe-610600",
    "aroma-diffusor-fur-zuhause-0c5516",
+   "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
    "ems-gesichtsslimming-und-v-line-formgerat-616300",
    "mikrostrom-gesichtspflegegerat-278016",
@@ -515,15 +491,15 @@
   ]
  },
  "rueckmeldung": {
-  "gescannt": 57474,
-  "leer": 51481,
-  "leer_prozent": 89.6,
-  "frisch_24h": 2153,
-  "frisch_72h": 3401,
-  "juengste": "2026-12-02T10:20:33Z"
+  "gescannt": 57628,
+  "leer": 52024,
+  "leer_prozent": 90.3,
+  "frisch_24h": 872,
+  "frisch_72h": 2713,
+  "juengste": "2026-12-03T08:08:19Z"
  },
- "dauer_s": 625,
- "wartet_summe": 61,
+ "dauer_s": 316,
+ "wartet_summe": 34,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 1,
  "wartet_aeltestes": "2026-10-19"
