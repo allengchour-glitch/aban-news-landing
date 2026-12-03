@@ -1,9 +1,11 @@
 {
- "stand": "2026-12-02T08:12Z",
+ "stand": "2026-12-03T05:05Z",
  "links_alt": 1525,
- "links_neu": 1525,
+ "links_neu": 1526,
  "rueckgang": 0,
- "neu": [],
+ "neu": [
+  "kuscheldecken-winter"
+ ],
  "weg": [],
  "geschrieben": true
 }
