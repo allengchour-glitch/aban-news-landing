@@ -32,6 +32,7 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | «Ähnliche Produkte» schiebt den Seitenfuss beim Nachladen (CLS 0,14–0,26 bei zügigem Scrollen, 0,002 bei langsamem) | Platzhalter reserviert Höhe (`min-height` nur solange das Skeleton steht, nur Produktseiten): Sprung-Scroll 0,165–0,249 → 0,001 (3 Läufe), Scheich Handy 0,14 → 0,002, Alligator Handy 0,002 / Desktop 0,17 → 0,094 | `rec_platz_css_0312.py` | `--zurueck` |
 | Newsletter-Popup (WELCOME10) legt sich auf den **französischen Warenkorb** (Hinweis Codex R386, selbst gemessen: `/fr/cart` Popup nach 64 s; `/cart` nie) — die Seitenprüfung kannte die Sprachvorsilbe nicht | Prüfung `^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(cart\|checkouts\|account)`; danach `/fr/cart` kein Popup in 95 s, `/fr/pages/faq` weiterhin Popup | `popup_fr_0312.py` | `--zurueck` |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
+| Reine Textseiten ohne sichtbaren Kauf-Einstieg: Geschenkkarte nur Textlink (y 521), «Selbst gestalten» Knopf erst bei y 4848 von 5731 (Handy) | Knopf wie am Seitenende: Geschenkkarte (Textlink → Knopf + zweiter vor «Mehr Ideen»), «Selbst gestalten» (DE + FR) direkt unter der Einleitung; gemessen nachher: y 523 / 489 (FR 571), Desktop 453 / 423, Ziele unverändert | `cta_oben_0312.py` (Vorher-Zustand `dropship/cta-oben-0312.json`) | `SCHARF=1 … --zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)
 
