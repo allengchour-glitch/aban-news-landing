@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 13:03 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 14:05 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 166 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 65 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 168 · **102 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 84, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 65 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -106,3 +106,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
 | Multifunktions-Obstsaftpresse aus Edelstahl (`multifunktions-obstsaftpresse-aus-edelstahl-11a649`) | 2 | 2 | 16.46–19.33 | 53.90 | Rose gold, Space silver |
+| Plüschiger Kaustab für Hund – geräuschaktiv (`pluschiger-kaustab-fur-hund-gerauschaktiv-629500`) | 2 | 2 | 3.66–3.66 | 16.90 | Brown, Khaki |
+| Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |

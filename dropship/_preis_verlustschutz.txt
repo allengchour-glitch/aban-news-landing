@@ -413506,3 +413506,8 @@
 67674606961031	heben	31.90	35.90	28.31	2026-12-03	kinder-digitalmikroskop-mit-1000-fach-vergross-628000
 67674606993799	heben	31.90	35.90	28.31	2026-12-03	kinder-digitalmikroskop-mit-1000-fach-vergross-628000
 67674607026567	heben	31.90	35.90	28.31	2026-12-03	kinder-digitalmikroskop-mit-1000-fach-vergross-628000
+55882161095041	heben	19.90	20.90	16.25	2026-12-03	herren-workwear-hoodie-rot-langarm-629900
+55884630655361	heben	28.90	29.90	23.77	2026-12-03	mehrzweck-trekking-schuhe-611100
+55884631015809	heben	28.90	29.90	23.77	2026-12-03	mehrzweck-trekking-schuhe-611100
+55884631376257	heben	28.90	29.90	23.77	2026-12-03	mehrzweck-trekking-schuhe-611100
+55884631736705	heben	28.90	29.90	23.77	2026-12-03	mehrzweck-trekking-schuhe-611100
