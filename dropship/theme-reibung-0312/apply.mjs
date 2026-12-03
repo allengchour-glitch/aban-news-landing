@@ -106,8 +106,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const up = async (text) => (await gql(`mutation($id:ID!,$f:[OnlineStoreThemeFilesUpsertFileInput!]!){themeFilesUpsert(themeId:$id,files:$f){userErrors{field message}}}`, { id: main.id, f: [{ filename: P.datei, body: { type: 'TEXT', value: text } }] })).themeFilesUpsert;
     const r = await up(soll);
     if (r.userErrors.length) { console.error(`[${k}] Fehler`, JSON.stringify(r.userErrors)); process.exit(3); }
-    const nach = await lesen();
-    if (nach !== soll) { console.error(`[${k}] RÜCKLESEN ABWEICHEND — stelle den alten Stand her`); await up(alt); process.exit(6); }
+    // Rücklesen mit Wiederholung: das erste Lesen direkt nach dem Schreiben kann noch den alten Stand liefern (03.12. 23:53 UTC:
+    // «RÜCKLESEN ABWEICHEND» bei der Kaufleiste, Datei danach wieder im alten Stand). Gleich = identisch oder nur Leerraum am Ende.
+    const gleich = (a, b) => a === b || a.replace(/\s+$/, '') === b.replace(/\s+$/, '');
+    let nach = null, ok = false;
+    for (const wartMs of [0, 1500, 3000, 5000, 8000, 12000]) {
+      await new Promise((res) => setTimeout(res, wartMs));
+      nach = await lesen();
+      if (gleich(nach, soll)) { ok = true; break; }
+    }
+    if (!ok) {
+      let i = 0; const n = Math.min(nach.length, soll.length); while (i < n && nach[i] === soll[i]) i++;
+      console.error(`[${k}] RÜCKLESEN ABWEICHEND nach 6 Versuchen (Länge ist ${nach.length}, soll ${soll.length}, erste Abweichung bei ${i}) — stelle den alten Stand her`);
+      console.error('   soll:', JSON.stringify(soll.slice(Math.max(0, i - 40), i + 80))); console.error('   ist :', JSON.stringify(nach.slice(Math.max(0, i - 40), i + 80)));
+      await up(alt); await new Promise((res) => setTimeout(res, 3000)); const zur = await lesen();
+      console.error(`[${k}] alter Stand ${gleich(zur, alt) ? 'wiederhergestellt (md5 ' + md5(zur) + ')' : 'NICHT bestätigt — Datei von Hand prüfen: ' + P.datei}`);
+      process.exit(6);
+    }
     console.log(`[${k}] geschrieben, Rücklesen GLEICH (md5 ${md5(nach)}); Sicherung ${path.relative(process.cwd(), sp)}`);
   }
 }
