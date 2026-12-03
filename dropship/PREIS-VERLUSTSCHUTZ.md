@@ -1,22 +1,28 @@
-# Preis-Verlustschutz — scharf 2026-12-03 09:35 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 09:41 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **12** · Varianten gehoben: **60** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **18** · Varianten gehoben: **33** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.02× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 12 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 18 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Selbstreinigende Haarbürste | 19.90 | 16.28 | **20.90** | 1.05× |
-| Grosses Ölfilter Gefäss Edelstahl | 16.90 | 16.82 | **21.90** | 1.30× |
-| Rollender Grillkorb aus Metall | 22.90 | 18.37 | **23.90** | 1.04× |
-| Patchwork-Hemd mit Kurzarm | 39.90 | 32.47 | **40.90** | 1.03× |
-| Staubdichter Tür-Schuhschrank (10 Schichten) | 45.90 | 37.32 | **46.90** | 1.02× |
-| Tarnmuster-Stiefel | 45.90 | 37.59 | **46.90** | 1.02× |
-| Europäischer Delfin-Weinregal Dekor | 45.90 | 41.89 | **52.90** | 1.15× |
-| Retro-Polo mit Stickerei | 40.90 | 33.21 | **41.90** | 1.02× |
-| Feuerfeste, wasserdichte Faltbox mit Schloss | 45.90 | 37.55 | **46.90** | 1.02× |
-| Aroma Diffuser 2.5L | 45.90 | 37.37 | **46.90** | 1.02× |
-| Ultrasonischer Luftbefeuchter | 45.90 | 38.17 | **47.90** | 1.04× |
-| SK-300 Meerwasser-Eiweissabschäumer | 45.90 | 37.89 | **47.90** | 1.04× |
+| 7-teiliges Küchenhelfer-Set, Edelstahl & Silikon | 44.90 | 38.72 | **48.90** | 1.09× |
+| Rotes Kirchenmodell zum Bauen | 44.90 | 64.04 | **79.90** | 1.78× |
+| Schneidebrett mit Schleifstein Ebony | 44.90 | 36.70 | **45.90** | 1.02× |
+| Memory-Schaum Kissen | 41.90 | 34.52 | **42.90** | 1.02× |
+| Bambus Badematte | 44.90 | 36.23 | **45.90** | 1.02× |
+| Feuerfeste, abschliessbare Faltschachtel mit Gri | 44.90 | 36.99 | **45.90** | 1.02× |
+| Hundeschüssel aus Kunststoff | 44.90 | 38.40 | **47.90** | 1.07× |
+| Wasserdichte Rückensatteltasche für Mountainbike | 44.90 | 36.23 | **45.90** | 1.02× |
+| Tennistrainer Holzschläger | 44.90 | 36.22 | **45.90** | 1.02× |
+| Manueller Eiscrusher aus Edelstahl | 44.90 | 36.37 | **45.90** | 1.02× |
+| Taktischer Packtasche aus robustem Nylon | 44.90 | 36.74 | **45.90** | 1.02× |
+| Pinpointer-Metalldetektor | 44.90 | 38.24 | **47.90** | 1.07× |
+| Rucksack für Bergsteigen und Reisen | 44.90 | 36.35 | **45.90** | 1.02× |
+| Grosser Computer-Rucksack mit vielen Fächern | 44.90 | 54.17 | **67.90** | 1.51× |
+| Reisetasche Sportlich 75 l Schwarz-Camo | 44.90 | 36.45 | **45.90** | 1.02× |
+| Business Casual Rucksack 20-35L | 44.90 | 36.51 | **45.90** | 1.02× |
+| College-Reisetasche 20-35 L | 44.90 | 36.42 | **45.90** | 1.02× |
+| Taktischer Rucksack mit grosser Kapazität | 44.90 | 36.23 | **45.90** | 1.02× |
