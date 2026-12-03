@@ -77,28 +77,31 @@
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
   function werkzeug(root, opt) {
-    var aufgabe = opt.start || "offerte";
+    var aufgabe = opt.start || "offerte", laeuft = false;
     var tabs = $$(".kh-tab", root), feld = $("textarea", root), aus = $(".kh-ausgabe", root), los = $(".kh-los", root), kop = $(".kh-kopieren", root), m = $(".kh-meld", root), bsp = $(".kh-beispiele", root), lab = $(".kh-feldname", root);
+    var quelle = document.createElement("p"); quelle.className = "kh-hinweis kh-ergebnis-quelle"; quelle.hidden = true; aus.insertAdjacentElement("beforebegin", quelle);
+    function zeigeErgebnis(text, a) { aus.classList.remove("leer"); aus.textContent = text; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; }
     function setze(a) {
       aufgabe = a; tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.aufgabe === a)); });
       if (lab) lab.textContent = EINGABE[a];
       var quelle = opt.beispiele ? opt.beispiele() : BEISPIELE; bsp.innerHTML = ""; (quelle[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
       var gesperrt = opt.erlaubt && opt.erlaubt.indexOf(a) < 0;
-      los.disabled = !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : "");
+      los.disabled = laeuft || !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : "");
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { setze(t.dataset.aufgabe); }); });
     los.addEventListener("click", function () {
-      var text = feld.value.trim(); if (text.length < 10) { meld(m, "Bitte mindestens 10 Zeichen eingeben.", "fehler"); return; }
-      los.disabled = true; var alt = los.textContent; los.textContent = "Entwurf wird geschrieben …"; meld(m, ""); aus.classList.add("leer"); aus.textContent = "Einen Moment …";
-      api(opt.pfad, Object.assign({ aufgabe: aufgabe, text: text }, opt.extra ? opt.extra() : {}), opt.schluessel && opt.schluessel()).then(function (j) {
-        los.disabled = false; los.textContent = alt;
-        if (j.ok) { aus.classList.remove("leer"); aus.textContent = j.text; kop.hidden = false; if (opt.fertig) opt.fertig(j, aufgabe, text); }
-        else { aus.textContent = ""; aus.classList.add("leer"); meld(m, j.fehler || "Fehler.", "fehler"); if (opt.fehler) opt.fehler(j); }
+      if (laeuft) return;
+      var gesendeteAufgabe = aufgabe, text = feld.value.trim(); if (text.length < 10) { meld(m, "Bitte mindestens 10 Zeichen eingeben.", "fehler"); return; }
+      laeuft = true; los.disabled = true; var alt = los.textContent; los.textContent = "Entwurf wird geschrieben …"; meld(m, ""); kop.hidden = true; quelle.hidden = true; quelle.textContent = ""; aus.classList.add("leer"); aus.textContent = "Einen Moment …";
+      api(opt.pfad, Object.assign({ aufgabe: gesendeteAufgabe, text: text }, opt.extra ? opt.extra() : {}), opt.schluessel && opt.schluessel()).then(function (j) {
+        laeuft = false; los.textContent = alt; setze(aufgabe);
+        if (j.ok) { zeigeErgebnis(j.text, gesendeteAufgabe); if (opt.fertig) opt.fertig(j, gesendeteAufgabe, text); }
+        else { aus.textContent = ""; aus.classList.add("leer"); kop.hidden = true; quelle.hidden = true; quelle.textContent = ""; meld(m, j.fehler || "Fehler.", "fehler"); if (opt.fehler) opt.fehler(j); }
       });
     });
     kop.addEventListener("click", function () { kopieren(aus.textContent, kop); });
     setze(aufgabe);
-    return { setze: setze, erlauben: function (l) { opt.erlaubt = l; setze(aufgabe); } };
+    return { setze: setze, erlauben: function (l) { opt.erlaubt = l; setze(aufgabe); }, zeigeErgebnis: zeigeErgebnis };
   }
 
   var RUHIG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -195,7 +198,7 @@
     function verlaufZeigen() {
       var l = $("#verlauf"); l.innerHTML = ""; var v = verlauf();
       if (!v.length) { l.innerHTML = '<p class="kh-hinweis">Noch keine Entwürfe. Sie werden nur in diesem Browser gespeichert.</p>'; return; }
-      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; var o = $("#werkzeug .kh-ausgabe"); o.textContent = e.o; o.classList.remove("leer"); $("#werkzeug .kh-kopieren").hidden = false; }; l.appendChild(b); });
+      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); }; l.appendChild(b); });
     }
     function standZeigen(profilFuellen) {
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
