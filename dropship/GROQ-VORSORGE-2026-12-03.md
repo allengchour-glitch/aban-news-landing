@@ -23,7 +23,7 @@ ist ein Produkt verloren, **nachdem** die CJ-Detailabfrage (10 Punkte) schon bez
 - Schlüssel `GEMINI_API_KEY_TEXT` (Google AI Studio, **neues Projekt ohne Abrechnung** — der bisherige `GEMINI_API_KEY` gehört zu einem Prepaid-Projekt, 402). Modell
   `GEMINI_TEXT_MODEL` (Vorgabe `gemini-2.5-flash`; die Gratis-Stufe kann auf Flash-Lite beschränkt sein — gültige IDs: `GET https://generativelanguage.googleapis.com/v1beta/models?key=…`).
 - Gesperrt wird **datei-gemeinsam** (`/tmp/gemini_frei_leer.json`, jeder Runner ist ein eigener Prozess): Tageslimit (429 «PerDay») 30 min, falscher Schlüssel/Modell
-  (400/401/403/404) 2 h; Minutenlimit: Wartezeit aus «retryDelay» (5–45 s), zwei Versuche; 5xx: kein Merker.
+  (400/401/403/404) 2 h; Minutenlimit: Wartezeit aus «retryDelay» (5–45 s), zwei Versuche; 5xx und Netzfehler: 5 s warten, einmal wiederholen, danach Sperre 10 min (alle Prozesse sehen sie).
 - `kontingentFrei()` sagt «frei», solange der Anbieter eingerichtet und nicht gesperrt ist — sonst legte ein leeres Groq die Importer still, obwohl Texte möglich wären.
 - Die Importer drucken `✍️ Text via gemini-gratis`. Daten: nur CJ-Produkttitel/-beschreibungen gehen an Google (Gratis-Stufe: Google darf Eingaben zur Produktverbesserung nutzen — keine Kundendaten).
 

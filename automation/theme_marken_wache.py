@@ -63,6 +63,8 @@ MARKEN = [
     ("sections/lux-assistent.liquid", "LX-LUXAS-NAV-0312", "Hilfe-Knopf über der Handy-Leiste — automation/luxas_nav_0312.py"),
     ("sections/lx-collection-welten.liquid", "LX-INTRO-KUERZEN-0312", "Kollektions-Einleitung an der Satzgrenze — automation/kollektion_intro_0312.py"),
     ("snippets/lx-intro-kuerzen.liquid", "truncatewords", "Baustein der Einleitungs-Kürzung vorhanden — automation/kollektion_intro_0312.py"),
+    # 03.12.2026 abends Design-Politur (Auftrag «Theme-Korrektur»): eine Zeile im global gerenderten Snippet, Rückweg ZURUECK=1 LIVE=1
+    ("snippets/lx-ankuendigung-stabil.liquid", "lx-schrift-erben", "Knöpfe, Felder und Auswahllisten erben die Seitenschrift statt Arial (Suche, Merkliste-Herz, Judge.me-Fenster) — dropship/design-politur-0312/apply.mjs"),
 ]
 
 

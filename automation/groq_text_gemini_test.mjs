@@ -207,6 +207,19 @@ console.log(JSON.stringify({ n: calls.gem.length, schlaf: globalThis.__schlaf })
   pruefe('bezahltes Gemini, Minutenlimit: 3 Versuche, 2 Pausen à 15 s (nicht nach dem letzten)', [(t.out || {}).n, (t.out || {}).schlaf], [3, [15000, 15000]]);
 }
 
+{
+  // scheitert das Umbenennen der Sperr-Datei (das Ziel ist ein nicht leerer Ordner), bleibt keine Zwischendatei liegen — und die Sperre gilt trotzdem im Prozess
+  const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `
+fplan = () => TAGESFEHLER;
+await m.textErzeugen('x'); const n1 = calls.gem.length;
+await m.textErzeugen('y');
+const dir = process.env.GEMINI_FREI_DATEI.replace(/[^/]*$/, '');
+console.log(JSON.stringify({ n1, n2: calls.gem.length - n1, reste: fs.readdirSync(dir).filter(f => /^frei\\.json\\./.test(f)) }));`,
+    (p) => { fs.mkdirSync(p.frei); fs.writeFileSync(path.join(p.frei, 'x'), '1'); });
+  const o = t.out || {};
+  pruefe('Gratis-Merker: Umbenennen scheitert → keine Zwischendatei, Sperre gilt im Prozess', [o.reste, o.n1, o.n2], [[], 1, 0]);
+}
+
 // ── 4) falscher Schlüssel/Modell (400/401/403/404): Konfiguration, kein Zufall → 2 h; Minutenlimit und Serverfehler: kein Merker ─────────────────
 for (const code of [400, 401, 403, 404]) {
   const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `
@@ -225,12 +238,31 @@ console.log(JSON.stringify({ modell: r && r._modell, n: calls.gem.length, datei:
   pruefe('Minutenlimit (PerMinute): zweimal versucht (Gratis: 2 Versuche), KEIN Merker, DeepSeek übernimmt', [o.modell, o.n, o.datei], ['deepseek', 2, false]);
 }
 {
+  // Dienst gestört (5xx): einmal nach 5 s wiederholen, scheitert auch das → Sperre 10 min (sonst bezahlt der Importer die CJ-Abfragen für Produkte ohne Text); DeepSeek übernimmt
   const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `
 fplan = () => ({ error: { code: 503, message: 'The model is overloaded', status: 'UNAVAILABLE' } });
 const r = await m.textErzeugen('x');
-console.log(JSON.stringify({ modell: r && r._modell, n: calls.gem.length, datei: fs.existsSync(process.env.GEMINI_FREI_DATEI) }));`);
+console.log(JSON.stringify({ modell: r && r._modell, n: calls.gem.length, datei: lies(process.env.GEMINI_FREI_DATEI), schlaf: globalThis.__schlaf }));`);
+  const o = t.out || {}, d = o.datei || {};
+  pruefe('Serverfehler 503: zweiter Versuch nach 5 s, dann Merker 10 min, DeepSeek übernimmt', [o.modell, o.n, d.bis - d.gesetzt, o.schlaf], ['deepseek', 2, 600e3, [5000]]);
+}
+{
+  // ein einzelner 503, dann Erfolg: Text von Gemini gratis, KEIN Merker
+  const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `
+let nn = 0; fplan = () => ++nn === 1 ? ({ error: { code: 503, message: 'overloaded', status: 'UNAVAILABLE' } }) : ({ candidates: [{ content: { parts: [{ text: GUT }] } }] });
+const r = await m.textErzeugen('x');
+console.log(JSON.stringify({ modell: r && r._modell, n: calls.gem.length, datei: fs.existsSync(process.env.GEMINI_FREI_DATEI), schlaf: globalThis.__schlaf }));`);
   const o = t.out || {};
-  pruefe('Serverfehler 503: ein Aufruf, KEIN Merker (vorübergehend), DeepSeek übernimmt', [o.modell, o.n, o.datei], ['deepseek', 1, false]);
+  pruefe('einzelner 503, dann Text: Gemini gratis liefert, KEIN Merker', [o.modell, o.n, o.datei, o.schlaf], ['gemini-gratis', 2, false, [5000]]);
+}
+{
+  // Netz weg (fetch wirft) nur für Gemini: wie ein gestörter Dienst — zweiter Versuch nach 5 s, dann Merker 10 min
+  const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `
+fplan = () => { throw new Error('getaddrinfo ENOTFOUND generativelanguage.googleapis.com'); };
+const r = await m.textErzeugen('x');
+console.log(JSON.stringify({ modell: r && r._modell, datei: lies(process.env.GEMINI_FREI_DATEI), schlaf: globalThis.__schlaf }));`);
+  const o = t.out || {}, d = o.datei || {};
+  pruefe('Netz weg (Gemini): Merker 10 min, eine Pause von 5 s, DeepSeek übernimmt', [o.modell, d.bis - d.gesetzt, o.schlaf], ['deepseek', 600e3, [5000]]);
 }
 {
   const t = lauf({ ...K5, ...FREI, ...DS }, KOPF + `

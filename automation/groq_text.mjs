@@ -363,11 +363,16 @@ async function geminiText(prompt, key = GEMINI_KEY, modell = 'gemini-2.5-flash',
           const c = j.error.code;
           if (c === 429 && /per ?day/i.test(JSON.stringify(j.error))) { geminiFreiMerken(1800); break; }
           if (c === 400 || c === 401 || c === 403 || c === 404) { geminiFreiMerken(7200); break; }
+          // Dienst gestört (5xx, «overloaded»): einmal nach 5 s wiederholen, scheitert auch das, 10 min Pause — sonst bezahlt der Importer die CJ-Abfragen für Produkte ohne Text
+          if (c >= 500) { if (i < versuche - 1) { await sleep(5000); continue; } geminiFreiMerken(600); break; }
         }
         if (j.error.code === 429) { if (i < versuche - 1) await sleep(wartezeitGemini(j.error)); continue; } break;      // nach dem letzten Versuch nicht mehr warten
       }
       const o = jsonAusText(j.candidates?.[0]?.content?.parts?.[0]?.text); if (o && o.title && o.html) return o;
-    } catch {}
+    } catch {
+      // Netz weg oder Antwort kein JSON (Proxy-Fehlerseite): wie ein gestörter Dienst — einmal wiederholen, dann 10 min Pause (nur Gratis-Stufe)
+      if (frei) { if (i < versuche - 1) { await sleep(5000); continue; } geminiFreiMerken(600); }
+    }
   }
   return null;
 }
