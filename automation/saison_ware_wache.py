@@ -49,8 +49,13 @@ SCHWEIZ_TAGS = ("profil-ch-lager", "ch-lager", "blitzversand", "fortura", "eu-la
 # Titelmuster mit Wortgrenze: «Adventskalender», «Advents-Kalender», «Advent Calendar»; NICHT «Adventure-Rucksack».
 REGELN = {
     "advent": {
-        "titel": re.compile(r"\badvents?[-\s]?kalender|\badvent[-\s]calendar", re.I),
-        "suche": "title:*advent*",
+        # 03.12.2026 (Landeseiten-QA B34): derselbe Anlass unter anderem Namen — «Weihnachts-Countdown …», «Weihnachtskalender … 24 Tagesfächern»,
+        # «Weihnachts-Schneehäuschen-Kalender», «Überraschungs-Countdown-Box» (9 aktive CJ-Direktversand-Produkte entgingen dem reinen «Adventskalender»-Muster).
+        # Bewusst NICHT: Uhren/Timer «mit Countdown» (kein Weihnachts-Wort), Wandkalender, «Eid Mubarak Countdown-Kalender» (Ramadan, anderer Anlass).
+        "titel": re.compile(r"\badvents?[-\s]?kalender|\badvent[-\s]calendar"
+                            r"|\bweihnachts[-\s]?(?:countdown|kalender)|\bweihnachts\S*[-\s]kalender\b"
+                            r"|\b(?:24|vierundzwanzig)[-\s]?(?:tages)?(?:f[äa]cher|t[üu]rchen|boxen)|\btagesf[äa]cher|\b[üu]berraschungs[-\s]?countdown", re.I),
+        "suche": "(title:*advent* OR title:*countdown* OR title:*kalender* OR title:*tagesf* OR title:*türchen* OR title:*turchen*)",
         "von": (11, 3),    # ab hier kommt Direktversand (bis zu 28 Tage) nicht mehr vor dem 1.12. an
         "bis": (9, 30),    # ab 1.10. wieder verkäuflich (Saisonstart im Herbst)
     },
@@ -200,7 +205,18 @@ def selbsttest():
 
     r = REGELN["advent"]
     for t, soll in (("Adventskalender mit 24 Türchen", True), ("Advents-Kalender Set", True), ("Advent Calendar Beauty", True),
-                    ("Adventure-Rucksack für Outdoor", False), ("Weihnachtsdeko Kranz", False), ("Socken-Adventskalender 24 Paar", True)):
+                    ("Adventure-Rucksack für Outdoor", False), ("Weihnachtsdeko Kranz", False), ("Socken-Adventskalender 24 Paar", True),
+                    # 03.12.2026: echte Titel, die dem alten Muster entgingen
+                    ("Weihnachts-Countdown Kosmetik- und Hautpflege-Geschenkbox", True), ("Weihnachts-Countdown-Set aus Sperrholz", True),
+                    ("Weihnachts-Countdown Katzen Spielzeug", True), ("Weihnachts-Countdown-Auto-Spielzeug", True),
+                    ("Weihnachts-Countdown-Anhänger mit Tiermotiv", True), ("Weihnachts-Countdown-Dekoration mit Glöckchen", True),
+                    ("Weihnachtskalender aus MDF – mit 24 Tagesfächern", True), ("Weihnachts-Schneehäuschen-Kalender aus Papier", True),
+                    ("Acryl-Anhänger Überraschungs-Countdown-Box", True), ("Holz-Kalender mit 24 Türchen zum Befüllen", True),
+                    # bleibt: andere Anlässe und Wörter mit «Countdown»/«Kalender»
+                    ("Sportuhr mit Countdown und Dualzeit", False), ("Küchen-Timer mit Countdown-Funktion", False),
+                    ("Elektronisches Zeitschloss mit Countdown-Timer", False), ("Eid Mubarak Countdown-Kalender aus Filz", False),
+                    ("Weihnachts-Wandkalender 2027", False), ("Fotokalender selbst gestalten", False), ("Touchscreen Digitaluhr mit Kalender", False),
+                    ("Weihnachtskugeln, antik, 8 cm · 12 Stück", False), ("Abreisskalender Tischkalender 2027", False)):
         gl(f"Titel {t}", bool(r["titel"].search(t)), soll)
     for d, soll in ((dt.date(2026, 11, 2), False), (dt.date(2026, 11, 3), True), (dt.date(2026, 12, 15), True), (dt.date(2027, 9, 30), True),
                     (dt.date(2027, 10, 1), False), (dt.date(2026, 10, 20), False)):
@@ -253,7 +269,7 @@ def selbsttest():
     for name, regel in REGELN.items():
         for k in ("titel", "suche", "von", "bis"):
             gl(f"Regel {name} hat {k}", k in regel, True)
-        gl(f"Regel {name}: Suche beginnt mit title:", regel["suche"].startswith("title:"), True)
+        gl(f"Regel {name}: Suche beginnt mit title: (auch als Gruppe «(title:… OR title:…)»)", regel["suche"].lstrip("(").startswith("title:"), True)
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
