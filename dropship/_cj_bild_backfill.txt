@@ -3203,3 +3203,5 @@ gid://shopify/Product/16752058237319	schon-mehr-bilder/w2	CJ-AA6B5251-8AD7-4E39-
 gid://shopify/Product/16750766621063	keine-weiteren/w2	CJ-29599A39-B8A2-4BD1-982D-4F4997B56909	2026-12-02T04:26:28.496Z
 gid://shopify/Product/16750913913223	schon-mehr-bilder/w2	CJBHNSNS08699-Blue	2026-12-02T04:26:28.863Z
 gid://shopify/Product/16750949892487	schon-mehr-bilder/w2	CJBHNSNS16351-Grey-S	2026-12-02T04:26:29.147Z
+gid://shopify/Product/15504149873025	keine-cj-ref/w2	CJYD233603802BY	2026-12-03T20:29:25.559Z
+gid://shopify/Product/16754738889095	keine-cj-ref/w2	CJZBNSSY00314-Purple	2026-12-03T20:29:25.813Z
