@@ -172,6 +172,29 @@ def befunde(rows, jetzt, alle=False, termine=None, plan=None):
     return zeilen
 
 
+BILD_NETZE = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
+
+
+def bild_netze_zeile(pfad=None, jetzt=None):
+    """03.12.2026: Stand des Plattform-Filters für Bild-Reels (dropship/_bild_reel_netze_aus.json, geschrieben von bild_reel_auswahl.py stand();
+    gelesen von automation/lib/bild_reel_netze.mjs). Fehlt der Stand, ist er älter als 48 h oder fehlt der Lernstand, nehmen die Poster Bild-Reels auf KEINEM
+    Netz (fail-closed) — das muss im Keepalive sichtbar sein, sonst versiegt die Bild-Reel-Quelle still. → Text für die REEL-KADENZ-Zeile."""
+    pfad = pfad or BILD_NETZE
+    jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        d = json.load(open(pfad, encoding="utf-8"))
+        t = datetime.datetime.strptime(d["zeit"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    except (OSError, ValueError, KeyError, TypeError):
+        return "⚠️ Bild-Reel-Netz-Stand fehlt oder unlesbar — Poster nehmen Bild-Reels auf keinem Netz (python3 automation/bild_reel_auswahl.py --stand)"
+    alter = (jetzt - t).total_seconds() / 3600
+    if alter > 48:
+        return f"⚠️ Bild-Reel-Netz-Stand {alter:.0f} h alt — Poster nehmen Bild-Reels auf keinem Netz (Reel-Motor läuft nicht? python3 automation/bild_reel_auswahl.py --stand)"
+    if not d.get("lernen_gelesen"):
+        return "⚠️ Bild-Reel-Netz-Stand ohne Lernstand (social/_lernen.json) — Poster nehmen Bild-Reels auf keinem Netz"
+    aus = d.get("aus") or []
+    return "Bild-Reels nicht auf: " + ", ".join(aus) if aus else "Bild-Reels auf allen Netzen erlaubt"
+
+
 def nachschub_diagnose(rows, log="/tmp/reel_engine_runner.log", librosa_da=None):
     """01.12.2026: die ANGEBOTSSEITE der Lücke. Fünf Tage lang meldete die Wache «IG/FB 119 h, TikTok 110 h, YouTube 122 h» und riet «Poster-Log prüfen» —
     die Ursache stand im Reel-Motor-Log: jeder Schnitt scheiterte mit «ModuleNotFoundError: No module named 'librosa'» (Paket nach dem Container-Wechsel weg),
@@ -306,6 +329,21 @@ def test():
     ok &= "FEHLER" not in d18 and "2× Material ungeeignet (normal)" in d18                                             # Fall 18: Ablehnung ist kein Fehler
     os.unlink(logq)
     os.unlink(logp)
+    # Fall 21–26 (03.12.2026): Zeile zum Plattform-Filter der Bild-Reels
+    _jetzt = datetime.datetime(2026, 12, 3, 12, 0, tzinfo=datetime.timezone.utc)
+    _d = tempfile.mkdtemp()
+
+    def _stand(name, d):
+        pp = os.path.join(_d, name)
+        open(pp, "w", encoding="utf-8").write(json.dumps(d))
+        return pp
+    z_ok = bild_netze_zeile(_stand("ok.json", {"zeit": "2026-12-03T10:00:00Z", "lernen_gelesen": True, "aus": ["instagram"]}), _jetzt)
+    ok &= z_ok == "Bild-Reels nicht auf: instagram"                                                                    # Fall 21: frisch, Instagram gesperrt
+    ok &= bild_netze_zeile(_stand("leer.json", {"zeit": "2026-12-03T10:00:00Z", "lernen_gelesen": True, "aus": []}), _jetzt) == "Bild-Reels auf allen Netzen erlaubt"   # Fall 22
+    ok &= bild_netze_zeile(os.path.join(_d, "gibtsnicht.json"), _jetzt).startswith("⚠️ Bild-Reel-Netz-Stand fehlt")      # Fall 23: fail-closed sichtbar
+    ok &= "h alt" in bild_netze_zeile(_stand("alt.json", {"zeit": "2026-12-01T09:00:00Z", "lernen_gelesen": True, "aus": []}), _jetzt) and bild_netze_zeile(_stand("alt2.json", {"zeit": "2026-12-01T09:00:00Z", "lernen_gelesen": True, "aus": []}), _jetzt).startswith("⚠️")   # Fall 24: 51 h alt
+    ok &= "ohne Lernstand" in bild_netze_zeile(_stand("ohne.json", {"zeit": "2026-12-03T10:00:00Z", "lernen_gelesen": False, "aus": []}), _jetzt)   # Fall 25
+    ok &= bild_netze_zeile(_stand("kaputt.json", "kein-objekt"), _jetzt).startswith("⚠️")                              # Fall 26: kaputter Inhalt kein Absturz
     print("TEST", "BESTANDEN" if ok else "GESCHEITERT", b2, b3, b4, b5, "| plan:", b6, b6b, b7, b8, b9)
     return 0 if ok else 1
 
@@ -317,4 +355,4 @@ if __name__ == "__main__":
     ids = {m.group(1) for r in rows for m in [OHNE_URL_RE.match((r.get("post_url") or "").strip())] if m}
     b = befunde(rows, datetime.datetime.now(datetime.timezone.utc), "--alle" in sys.argv, metricool_termine(ids), plan_lesen())
     if b:
-        print("REEL-KADENZ: " + " · ".join(b) + ("" if "--alle" in sys.argv else " → Nachschub: " + nachschub_diagnose(rows) + " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autopilot.log (Poster)"))
+        print("REEL-KADENZ: " + " · ".join(b) + ("" if "--alle" in sys.argv else " → Nachschub: " + nachschub_diagnose(rows) + " · " + bild_netze_zeile() + " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autopilot.log (Poster)"))

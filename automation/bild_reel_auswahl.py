@@ -33,7 +33,11 @@ A/B-TEST (Gutachten R2, Schritte 4–6):
     schreibt social_lernen.mjs als «quelle» und «quelle_je_kanal» (Median-Score je Kanal, nur Posts ab 48 h) in social/_lernen.json.
   - ABBRUCH 1: Jury-Quote der Bild-Reels < 40 % (ab 10 Urteilen in diesem Ledger) → das Skript baut nichts mehr (Exit 5).
   - ABBRUCH 2: Median der Bild-Reels < 0,7 × Video-Median auf einer Plattform (je ≥ 10 Posts) → dort keine Bild-Reels mehr.
-    Die Poster haben dafür noch keinen Plattform-Filter (offen) → bis dahin stoppt dieses Skript GANZ (Exit 5).
+    SEIT 03.12.2026 mit Plattform-Filter: `netze_aus()` rechnet die Kanäle, `stand()` schreibt sie nach dropship/_bild_reel_netze_aus.json, die Poster
+    (metricool_tiktok_post.mjs je NETZ, meta_reel_post.mjs für Instagram+Facebook) lesen sie über automation/lib/bild_reel_netze.mjs und nehmen
+    «bildreel-…» auf gesperrten Netzen nicht (fail-closed: Stand älter als 48 h oder Lernstand fehlt → auf keinem Netz). Dieses Skript stoppt nur noch GANZ
+    (Exit 5), wenn ALLE drei Kanäle (TikTok, YouTube, Instagram) durchfallen. Anlass: der Ganz-Stopp wegen Instagram allein (n 10/64) legte die Bild-Reel-Quelle still,
+    während die CJ-Video-Quelle leer war (0 Kandidaten, ready 1) — TikTok 27 h, YouTube 22 h, IG/FB 20 h ohne Post (GEMESSEN 03.12. 04:30 UTC).
   - Hält beides nach dem Test: Tagesmenge = max(0, 10 − Video-Zugang der letzten 3 Tage), höchstens 8 Renders/Tag, Gemini-
     Aufrufe im Budget — umgesetzt durch Hochsetzen von MAX_TAG/RENDER_TAG, nicht vorher.
   - Messung danach: Jury-Quote (Ausgang 7/9 handverlesen), Median-Aufrufe je Plattform und Quelle nach 48 h, 0 Bild-Reels mit
@@ -268,18 +272,46 @@ def tageszahlen(zeilen, tag):
     return sum(1 for z in heute if z[2] == "ready"), sum(1 for z in heute if z[2] not in ("ungeeignet", "set-einzelteil"))
 
 
+KANAELE = ("tiktok", "youtube", "instagram")
+NETZE_AUS_DATEI = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
+
+
+def netze_aus(lernen=None):
+    """{kanal: Grund} der Kanäle, auf denen Bild-Reels NICHT mehr gepostet werden: Regel 2 je Plattform (Bild-Median < 0,7 × Video-Median, je ≥ 10 Posts).
+    «instagram» heisst Instagram UND Facebook (ein Poster plant beide zusammen)."""
+    q = (lernen or {}).get("quelle_je_kanal") or {}
+    aus = {}
+    for kanal in KANAELE:
+        b, v = q.get(f"{kanal} bild") or {}, q.get(f"{kanal} video") or {}
+        if b.get("n", 0) >= AB_MIN_N and v.get("n", 0) >= AB_MIN_N and b.get("median_score", 0) < AB_FAKTOR * v.get("median_score", 0):
+            aus[kanal] = f"Bild-Median {b['median_score']} < {AB_FAKTOR} × Video-Median {v['median_score']} (n {b['n']}/{v['n']})"
+    return aus
+
+
+def netze_aus_schreiben(lernen, pfad=None):
+    """Schreibt den Stand für die Poster (automation/lib/bild_reel_netze.mjs liest ihn): welche Netze keine Bild-Reels bekommen.
+    `lernen_gelesen` false (social/_lernen.json fehlt/kaputt) → die Poster nehmen Bild-Reels auf KEINEM Netz (fail-closed)."""
+    aus = netze_aus(lernen)
+    daten = {"zeit": jetzt().strftime("%Y-%m-%dT%H:%M:%SZ"), "lernen_gelesen": bool(lernen), "aus": sorted(aus), "gruende": aus,
+             "regel": f"Bild-Median < {AB_FAKTOR} × Video-Median je Kanal, je ≥ {AB_MIN_N} Posts (social/_lernen.json quelle_je_kanal)"}
+    pfad = pfad or NETZE_AUS_DATEI
+    tmp = pfad + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(daten, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, pfad)
+    return daten
+
+
 def abbruch(zeilen, lernen=None):
-    """'' = weiter, sonst Grund. Regel 1: Jury-Quote < 40 % ab 10 Urteilen. Regel 2: Bild-Median < 0,7 × Video je Plattform."""
+    """'' = weiter, sonst Grund. Regel 1: Jury-Quote < 40 % ab 10 Urteilen (global). Regel 2: Bild-Median < 0,7 × Video je Plattform —
+    03.12.2026: nur noch dort aus (netze_aus + Poster-Filter automation/lib/bild_reel_netze.mjs); GANZ gestoppt wird erst, wenn auf ALLEN Kanälen."""
     ja = sum(1 for z in zeilen if z[2] == "ready")
     nein = sum(1 for z in zeilen if z[2] == "jury")
     if ja + nein >= JURY_MIN_N and ja / (ja + nein) < JURY_MIN_QUOTE:
         return f"ABBRUCH 1: Jury-Quote {ja}/{ja + nein} = {ja / (ja + nein):.0%} < {JURY_MIN_QUOTE:.0%}"
-    q = (lernen or {}).get("quelle_je_kanal") or {}
-    for kanal in ("tiktok", "youtube", "instagram"):
-        b, v = q.get(f"{kanal} bild") or {}, q.get(f"{kanal} video") or {}
-        if b.get("n", 0) >= AB_MIN_N and v.get("n", 0) >= AB_MIN_N and b.get("median_score", 0) < AB_FAKTOR * v.get("median_score", 0):
-            return (f"ABBRUCH 2: {kanal} Bild-Median {b['median_score']} < {AB_FAKTOR} × Video-Median {v['median_score']} "
-                    f"(n {b['n']}/{v['n']}) — Poster brauchen einen Plattform-Filter, bis dahin keine Bild-Reels")
+    aus = netze_aus(lernen)
+    if len(aus) == len(KANAELE):
+        return "ABBRUCH 2: Bild-Reels auf allen Kanälen schwächer als Video-Reels — " + " · ".join(f"{k}: {g}" for k, g in aus.items())
     return ""
 
 
@@ -796,6 +828,11 @@ def stand(ausgabe=True):
     except Exception:
         lj = {}
     ab = abbruch(led, lj)
+    try:
+        na = netze_aus_schreiben(lj)          # derselbe Stand, den die Poster lesen (fail-closed bei Alter > 48 h oder fehlendem Lernstand)
+    except OSError as e:
+        na = {"aus": [], "gruende": {}}
+        print(f"WARNUNG: Netz-Stand nicht geschrieben ({e}) — die Poster nehmen Bild-Reels dann auf keinem Netz", file=sys.stderr)
     ja = sum(1 for z in led if z[2] == "ready")
     nein = sum(1 for z in led if z[2] == "jury")
     if ausgabe:
@@ -804,6 +841,8 @@ def stand(ausgabe=True):
         q = lj.get("quelle_je_kanal") or {}
         if q:
             print("  A/B (Median-Score, Posts ≥ 48 h): " + " · ".join(f"{k} n={v.get('n')} {v.get('median_score')}" for k, v in sorted(q.items())))
+        print("  Bild-Reels NICHT auf: " + (", ".join(f"{k} ({g})" for k, g in na["gruende"].items()) if na["gruende"] else "—")
+              + " · erlaubt auf: " + (", ".join(k for k in KANAELE if k not in na["aus"]) or "keinem Kanal"))
     return led, r, n, ab
 
 
@@ -931,11 +970,25 @@ def selbsttest():
     pr("Abbruch 1 nicht: 4/10", abbruch([["t", f"h{i}", "ready" if i < 4 else "jury", ""] for i in range(10)]) == "")
     pr("Abbruch 1 nicht unter 10 Urteilen", abbruch([["t", f"h{i}", "jury", ""] for i in range(9)]) == "")
     lj = {"quelle_je_kanal": {"tiktok bild": {"n": 10, "median_score": 150}, "tiktok video": {"n": 12, "median_score": 250}}}
-    pr("Abbruch 2 greift: TikTok 150 < 0,7 × 250", abbruch([], lj).startswith("ABBRUCH 2: tiktok"))
+    pr("Regel 2 je Plattform: TikTok 150 < 0,7 × 250 → TikTok aus, kein Ganz-Stopp", list(netze_aus(lj)) == ["tiktok"] and abbruch([], lj) == "")
     lj["quelle_je_kanal"]["tiktok bild"]["median_score"] = 180
-    pr("Abbruch 2 nicht: 180 ≥ 175", abbruch([], lj) == "")
+    pr("Regel 2 nicht: 180 ≥ 175", netze_aus(lj) == {} and abbruch([], lj) == "")
     lj["quelle_je_kanal"]["tiktok bild"] = {"n": 9, "median_score": 1}
-    pr("Abbruch 2 nicht unter n=10", abbruch([], lj) == "")
+    pr("Regel 2 nicht unter n=10", netze_aus(lj) == {} and abbruch([], lj) == "")
+    # 03.12.2026: Instagram schwach (GEMESSEN n 10/64: 19.2 < 0,7 × 38.3), TikTok in Ordnung (15/85: 244 ≥ 0,7 × 278), YouTube zu wenig Posts (6)
+    lj = {"quelle_je_kanal": {"instagram bild": {"n": 10, "median_score": 19.2}, "instagram video": {"n": 64, "median_score": 38.3},
+                              "tiktok bild": {"n": 15, "median_score": 244}, "tiktok video": {"n": 85, "median_score": 278},
+                              "youtube bild": {"n": 6, "median_score": 47}, "youtube video": {"n": 59, "median_score": 138}}}
+    pr("Stand 03.12.: nur Instagram aus, TikTok + YouTube erlaubt, kein Ganz-Stopp", list(netze_aus(lj)) == ["instagram"] and abbruch([], lj) == "")
+    alle = {"quelle_je_kanal": {f"{k} {x}": {"n": 12, "median_score": 100 if x == "video" else 10} for k in KANAELE for x in ("bild", "video")}}
+    pr("Regel 2 auf ALLEN Kanälen → ABBRUCH 2 (Ganz-Stopp)", sorted(netze_aus(alle)) == sorted(KANAELE) and abbruch([], alle).startswith("ABBRUCH 2"))
+    pr("Regel 1 bleibt global (Jury 3/10) auch mit erlaubten Kanälen", abbruch([["t", f"h{i}", "ready" if i < 3 else "jury", ""] for i in range(10)], lj).startswith("ABBRUCH 1"))
+    import tempfile
+    _t = os.path.join(tempfile.mkdtemp(), "netze.json")
+    _d = netze_aus_schreiben(lj, _t)
+    _g = json.load(open(_t, encoding="utf-8"))
+    pr("Stand-Datei: aus=[instagram], lernen_gelesen, Zeit gesetzt, Grund genannt", _g == _d and _g["aus"] == ["instagram"] and _g["lernen_gelesen"] and "19.2" in _g["gruende"]["instagram"] and _g["zeit"].endswith("Z"))
+    pr("Stand-Datei ohne Lernstand: lernen_gelesen false (Poster fail-closed)", netze_aus_schreiben({}, _t)["lernen_gelesen"] is False)
     # 4. Länge, Zeilen, Musik
     import bild_reel
     pr("dauer_fuer: 3 → 8, 4 → 8, 5 → 11, 9 → 11", [bild_reel.dauer_fuer(n) for n in (3, 4, 5, 9)] == [8, 8, 11, 11])

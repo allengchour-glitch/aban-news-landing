@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import { trendTrack, trendMerken, videoDauer } from './lib/tt_trend.mjs';   // 18.10.2026: TikTok-Trendton (Commercial Music Library) ueber Metricool
 import { verlaufLesen, musikSortieren } from './lib/musik_sortiert.mjs';   // 18.10.2026: kein Stueck zweimal hintereinander
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
+import { stand as bildNetzeStand, bildReelErlaubt, gesperrteZaehlen } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (A/B-Regel 2 je Kanal, fail-closed)
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { lock as postLock, seen as postSeen, mark as postMark, preisVeraltet, produktMerkenReel, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, modelSperre } from './post_guard.mjs';
@@ -154,8 +155,16 @@ if (process.env.PRUEFEN === '1') {
 // Kandidat: ready, Video noch nirgends gepostet, NICHT stumm (TikTok ohne Ton wirkt tot — Plan 26.08.:
 // stumme Marken-Videos bekommen den Trend-Sound in der TikTok-App, nicht ueber Metricool). Produkt-Reels
 // (cjreel-*, mit Musik aus der ffmpeg-Pipeline) zuerst, Marken-Videos danach.
+// 03.12.2026: Bild-Reels (bildreel-…) nur auf Kanälen, auf denen die A/B-Regel 2 sie noch zulässt (Stand aus automation/bild_reel_auswahl.py stand(), Datei
+// dropship/_bild_reel_netze_aus.json; Stand fehlt/älter 48 h/Lernstand fehlt = fail-closed: Bild-Reels auf keinem Netz). CJ-Video-Reels (cjreel-…) unberührt.
+const _bildNetze = bildNetzeStand();
 const passt = r => get(r, 'status') === 'ready' && get(r, 'video_url') && !postSeen(get(r, 'video_url')) && !/stumm/i.test(get(r, 'video_url'))
+  && bildReelErlaubt(get(r, 'id'), NETZ, _bildNetze)
   && !socialPause({ id: get(r, 'id'), caption: get(r, 'caption') }, _socialPause);   // 13.10. Anlass-Sperre (TikTok/YouTube/IG über Metricool)
+{
+  const _bn = gesperrteZaehlen(rows.slice(1).filter(r => get(r, 'status') === 'ready'), r => get(r, 'id'), NETZ, _bildNetze);
+  if (_bn) console.log(`   Bild-Reel-Filter: ${_bn} Bild-Reel(s) auf ${NETZ} nicht erlaubt (${_bildNetze.ok ? 'A/B-Regel 2' : _bildNetze.grund}) — bleiben ready für andere Netze`);
+}
 const _alle = rows.slice(1).filter(passt);
 const _reihe = montageErst(nachVorrang([..._alle.filter(r => /raw\.githubusercontent/.test(get(r, 'video_url'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && /^cjreel-/.test(get(r, 'id'))), ..._alle.filter(r => !/raw\.githubusercontent/.test(get(r, 'video_url')) && !/^cjreel-/.test(get(r, 'id')))], r => get(r, 'caption')), r => get(r, 'id'));   // 25.09. Saison-Vorrang (Herbst) zuerst
 // 09.10.2026 (Betreiber «fb, zeige weniger asiaten»): Instagram+Facebook bekommen zuerst Reels, die das PRODUKT zeigen —

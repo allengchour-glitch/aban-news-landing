@@ -616,3 +616,4 @@
 2026-12-03T00:49:35.085Z	luxe-epic-tech.wav	17.54	allgemein	cjreel-CJLS292396501AZ	stimme:nein	anteil
 2026-12-03T00:50:55.889Z	luxe-epic-elegant.wav	26	allgemein	cjreel-CJLS292387401AZ	stimme:nein	anteil
 2026-12-03T00:53:56.048Z	luxe-epic-sport.wav	54.5	allgemein	cjreel-CJLS292395501AZ	stimme:nein	anteil
+2026-12-03T04:46:04.000Z	luxe-epic-warm.wav	49.67	kueche	bildreel-tragbarer-smoothie-mixer-mit-650-ml-1a41bc	stimme:nein	fehler	quelle:bild

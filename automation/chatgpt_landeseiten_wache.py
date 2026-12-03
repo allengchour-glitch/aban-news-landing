@@ -18,6 +18,10 @@ dropship/CHATGPT-LANDESEITEN.md; die Ampel (betreiber_ampel.chatgpt_landeseiten)
 import datetime, json, os, re, subprocess, sys, time
 from urllib.parse import urlsplit
 
+_HIER = os.path.dirname(os.path.abspath(__file__))
+if _HIER not in sys.path:
+    sys.path.insert(0, _HIER)          # eimer_etikette liegt neben diesem Helfer, auch wenn ein Aufrufer von woanders importiert
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAND = os.environ.get("CLW_STAND") or os.path.join(ROOT, "dropship", "_chatgpt_landeseiten.json")
 BERICHT = os.environ.get("CLW_BERICHT") or os.path.join(ROOT, "dropship", "CHATGPT-LANDESEITEN.md")
@@ -30,6 +34,12 @@ LOCALE = re.compile(r"^/(fr|en|it)(?=/|$)")
 
 
 def gql(q, v=None):
+    # 03.12.2026 (Zweites Gehirn «helfer-ohne-eimer»): dieser Helfer wird von gps_ehrlich_0212, gps_titel_wache, kasse_konfig_wache und shop_signale
+    # importiert — ohne Eimer-Boden erbt jeder Aufrufer die Lücke. Nach jeder Antwort throttleStatus lesen und notfalls warten (eimer_etikette.nachlauf).
+    try:
+        from eimer_etikette import nachlauf as _nachlauf
+    except Exception:
+        _nachlauf = lambda d: 0.0
     grund = "kein Versuch"
     for versuch in range(6):
         r = subprocess.run(["curl", "-s", "--max-time", "90", f"https://{SHOP}/admin/api/2025-10/graphql.json",
@@ -40,6 +50,7 @@ def gql(q, v=None):
         except Exception:
             grund = "kein JSON"; time.sleep(5); continue
         if d.get("data") is not None and not d.get("errors"):
+            _nachlauf(d)
             return d["data"]
         grund = str(d.get("errors") or d)[:300]
         time.sleep(min(30, 6 * (versuch + 1)))

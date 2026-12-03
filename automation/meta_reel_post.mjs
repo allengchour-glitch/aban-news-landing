@@ -13,6 +13,7 @@
  */
 import fs from 'node:fs';
 import { socialPause, pauseSchluessel } from './lib/social_pause.mjs';   // 13.10.: Anlass-Social-Sperre (Halloween-CJ 15.10.–01.11.)
+import { stand as bildNetzeStand, bildReelErlaubt } from './lib/bild_reel_netze.mjs';   // 03.12.2026: Plattform-Filter für Bild-Reels (Instagram + Facebook zusammen = «instagram»)
 const _socialPause = pauseSchluessel();
 import { schreiben as queueSchreiben, schnappschuss as queueSchnappschuss, lesen as queueLesen } from './lib/queue_csv.mjs';
 import { preisVeraltet, produktMerkenReel, markierungFehlt, lock as postLock, seen as postSeen, mark as postMark, fbSeitenIdentitaet, familieKuerzlich, familieMerken, nachVorrang, montageErst, montagePruefen, montageQuelle, juryPruefen, juryVorrang, igUserTags } from './post_guard.mjs';
@@ -144,7 +145,9 @@ for (const r of rows.slice(1)) {
   if (st.startsWith('posted') || st === 'posting') { const k = vkey(r[idx.video_url]); if (k) postedVideos.add(k); }
 }
 // Nächste fällige Zeile: ready + instagram + fällig + Video noch NIE gepostet
+const _bildNetze = bildNetzeStand();   // 03.12.2026: Bild-Reels nur, wenn Instagram/Facebook nicht in dropship/_bild_reel_netze_aus.json steht (fail-closed)
 const _passt = r => (r[idx.status] || '').trim() === 'ready'
+  && bildReelErlaubt((r[idx.id] || '').trim(), 'instagram', _bildNetze)
   && /instagram/i.test(r[idx.platforms] || '')
   && (r[idx.scheduled_date] || '9999') <= today
   && !postedVideos.has(vkey(r[idx.video_url]))
