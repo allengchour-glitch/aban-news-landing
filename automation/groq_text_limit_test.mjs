@@ -304,6 +304,15 @@ plan = () => ok(GUT, eimer(90));
 const r = await m.groqText('x');
 console.log(JSON.stringify({ r: !!r, calls }));`;
 {
+  // Schreiben führt zusammen: Einträge anderer Prozesse bleiben, solche über 48 h fallen heraus, der eigene kommt dazu
+  const t = lauf(K5, KOPF + `plan = () => ok(GUT, eimer(90)); await m.groqText('x'); console.log(JSON.stringify({ d: JSON.parse(fs.readFileSync(process.env.GROQ_KONTINGENT_DATEI, 'utf8')) }));`,
+    (p) => fs.writeFileSync(p.kont, JSON.stringify({ [`${M120}|org:g1`]: eintrag(70, Date.now() - 60e3), [`${QWEN}|org:g0`]: eintrag(33, Date.now() - 49 * 3600e3) })));
+  const d = (t.out || {}).d || {};
+  pruefe('Beobachter: Einträge anderer Prozesse bleiben beim Schreiben erhalten', d[`${M120}|org:g1`] && d[`${M120}|org:g1`].rest, 70);
+  pruefe('Beobachter: Einträge älter als 48 h fallen heraus', d[`${QWEN}|org:g0`], undefined);
+  pruefe('Beobachter: der neue Eintrag steht daneben', d[`${M20}|org:g0`] && d[`${M20}|org:g0`].rest, 90);
+}
+{
   const o = (lauf(K5, ersteRunde, (p) => fs.writeFileSync(p.kont, JSON.stringify({ [`${M20}|${sidVon('k1')}`]: eintrag(10, Date.now()) }))).out || {});
   pruefe('Datei (je Schlüssel): k1 steht bei 10 % → neuer Prozess fragt k2', o.calls, [[M20, 'k2']]);
 }
