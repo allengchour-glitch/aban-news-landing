@@ -408292,3 +408292,11 @@
 67841486651783	heben	18.90	25.90	20.60	2026-12-03	d-type-lenkradhulle-fur-alle-jahreszeiten-867392
 67841486684551	heben	18.90	25.90	20.60	2026-12-03	d-type-lenkradhulle-fur-alle-jahreszeiten-867392
 67841486717319	heben	18.90	25.90	20.60	2026-12-03	d-type-lenkradhulle-fur-alle-jahreszeiten-867392
+55889671750017	heben	46.90	50.90	41.06	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889672765825	heben	147.90	154.90	125.02	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889672798593	heben	74.90	78.90	63.41	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889672831361	heben	273.90	283.90	230.03	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889672864129	heben	45.90	49.90	39.89	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889673093505	heben	88.90	95.90	77.49	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+55889673126273	heben	82.90	86.90	69.77	2026-12-03	faltbare-reise-duffelbag-mit-grossem-volumen-041664
+56001195770241	heben	333.90	334.90	271.17	2026-12-03	seagate-exos-enterprise-helium-festplatte-10-t-890240
