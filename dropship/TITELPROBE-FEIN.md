@@ -1,4 +1,4 @@
-# Titelprobe-Fein — Stand 2026-12-01 11:38 UTC
+# Titelprobe-Fein — Stand 2026-12-03 12:09 UTC
 
 Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
@@ -25,6 +25,8 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Blumenprint-Midi mit Volantsärmeln und A-Silhouette  [G: Dresses]
 - Blaues Denim für Herren  [G: Pants]
 - Einseitige Schulter, Meerjungfrau-Schnitt  [G: Dresses]
+- Einseitiger Rüschensprunganzug  [G: Jumpsuits & Rompers]
+- Einteiliger Rückenfreier Sommeranzug  [G: Jumpsuits & Rompers]
 - Türkisfarbener Boho-Handgelenk-Band  [G: Bracelets]
 - Langtrench mit Slim-Fit  [G: Coats & Jackets]
 - Mittellanger Damen-Trench mit Taschen  [G: Coats & Jackets]
@@ -47,8 +49,6 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Personalisiertes Fotolicht mit Musik  [G: Necklaces]
 - RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
 - Eisen-Mond-Pendelleuchte  [G: Necklaces]
-- Einseitiger Rüschensprunganzug  [G: Jumpsuits & Rompers]
-- Einteiliger Rückenfreier Sommeranzug  [G: Jumpsuits & Rompers]
 - Knöchelgerissene Kurzbeine für Damen  [G: Pants]
 - Einseitige Schulter, Midi-Länge  [G: Dresses]
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
