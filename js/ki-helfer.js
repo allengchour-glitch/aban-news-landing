@@ -101,8 +101,34 @@
     return { setze: setze, erlauben: function (l) { opt.erlaubt = l; setze(aufgabe); } };
   }
 
+  var RUHIG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Live-Vorschau: tippt die Beispieltexte nacheinander (lokal, ohne Anfrage)
+  function vorschau() {
+    var ein = $("#vorschau-ein"), aus = $("#vorschau-aus"); if (!ein || !aus || RUHIG || !("IntersectionObserver" in window)) return;
+    var tEin = ein.textContent, hAus = aus.innerHTML, tAus = aus.textContent, lief = false;
+    var cur = document.createElement("span"); cur.className = "kh-cursor"; cur.setAttribute("aria-hidden", "true");
+    function tippe(el, text, ms, fertig) { var i = 0; el.textContent = ""; el.appendChild(cur); (function n() { if (i < text.length) { cur.insertAdjacentText("beforebegin", text.charAt(i++)); setTimeout(n, ms); } else fertig(); })(); }
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting || lief) return; lief = true; io.disconnect(); aus.textContent = "";
+      tippe(ein, tEin, 22, function () { setTimeout(function () { tippe(aus, tAus, 12, function () { aus.innerHTML = hAus; }); }, 350); });
+    }, { threshold: .4 });
+    io.observe(ein);
+  }
+  function einblenden() {
+    var el = $$(".kh-rein"); if (!el.length) return;
+    if (RUHIG || !("IntersectionObserver" in window)) { el.forEach(function (x) { x.classList.add("da"); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("da"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    el.forEach(function (x) { io.observe(x); });
+  }
+  function ctaLeiste() {
+    var l = $("#cta-leiste"), ziele = ["#preise", "#demo"].map(function (s) { return $(s); }).filter(Boolean); if (!l || !("IntersectionObserver" in window)) return;
+    var sichtbar = {}; var io = new IntersectionObserver(function (es) { es.forEach(function (e) { sichtbar[e.target.id] = e.isIntersecting; }); l.classList.toggle("weg", Object.keys(sichtbar).some(function (k) { return sichtbar[k]; })); });
+    ziele.forEach(function (z) { io.observe(z); });
+  }
+
   // Seite: Angebot
   function angebot() {
+    vorschau(); einblenden(); ctaLeiste();
     var d = $("#demo");
     if (d) {
       var br = brancheAusUrl();
