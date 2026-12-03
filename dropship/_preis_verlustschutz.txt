@@ -408568,3 +408568,12 @@
 56209848467841	heben	84.90	85.90	68.91	2026-12-03	kran-raupenfahrzeug-3d-metallbausatz-rc-554432
 56159452299649	heben	83.90	111.90	90.01	2026-12-03	sportwagen-modell-bausteine-spielzeug-222272
 67744617988487	heben	80.90	81.90	65.83	2026-12-03	zwei-saftpressen-fur-zitrusfruchte-2ee627
+55878350995841	heben	82.90	83.90	67.84	2026-12-03	smarter-5l-futterautomat-mit-app-steuerung-628300
+56029891821953	heben	83.90	84.90	68.06	2026-12-03	salatschleuder-mit-gemuseschneider-601300
+56094081581441	heben	81.90	82.90	66.71	2026-12-03	multifunktionales-pilates-fitness-board-615300
+56095175803265	heben	81.90	82.90	66.32	2026-12-03	multifunktionale-nagelpoliermaschine-mit-staub-600300
+56096081183105	heben	82.90	83.90	67.31	2026-12-03	multifunktionales-split-bauchtrainer-610800
+56159452103041	heben	82.90	88.90	71.86	2026-12-03	sportwagen-bausatz-fur-kinder-634880
+68311581655431	heben	82.90	83.90	67.10	2026-12-03	quadratischer-gewurzbehalter-aus-glas-mit-holz-617400
+56160666943873	sperren	82.90	221.90	179.63	2026-12-03	handheld-golf-entfernungsmesser-outdoor-5f99a5
+15510409740673	draft				2026-12-03	handheld-golf-entfernungsmesser-outdoor-5f99a5
