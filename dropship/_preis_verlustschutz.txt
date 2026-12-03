@@ -407863,3 +407863,12 @@
 67866320372103	heben	16.90	20.90	16.15	2026-12-03	federgriff-schlackenhammer-aus-karbonstahl-479232
 67866303693191	heben	16.90	29.90	23.21	2026-12-03	weisser-holzleim-fur-teppich-tufting-663232
 67866303725959	heben	16.90	29.90	23.21	2026-12-03	weisser-holzleim-fur-teppich-tufting-663232
+67866208371079	heben	16.90	21.90	16.91	2026-12-03	keramik-futternapf-mit-hohem-fuss-441408
+67866208403847	heben	16.90	21.90	16.91	2026-12-03	keramik-futternapf-mit-hohem-fuss-441408
+67866208436615	heben	16.90	21.90	16.91	2026-12-03	keramik-futternapf-mit-hohem-fuss-441408
+67866155811207	heben	20.90	22.90	17.85	2026-12-03	keramik-futternapf-mit-hohem-fuss-583040
+67866155843975	heben	20.90	22.90	17.85	2026-12-03	keramik-futternapf-mit-hohem-fuss-583040
+67866155909511	heben	18.90	19.90	15.74	2026-12-03	keramik-futternapf-mit-hohem-fuss-583040
+67866155975047	heben	20.90	21.90	17.34	2026-12-03	keramik-futternapf-mit-hohem-fuss-583040
+67866151780743	heben	16.90	23.90	18.93	2026-12-03	hoher-keramiknapf-fur-katzen-kippsicher-355008
+67866151813511	heben	16.90	23.90	18.93	2026-12-03	hoher-keramiknapf-fur-katzen-kippsicher-355008
