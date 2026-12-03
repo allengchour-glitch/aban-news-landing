@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-03 14:15 UTC
+# Auswahl nachrüsten — scharf 2026-12-03 16:19 UTC
 
-umgebaut: 1 · MANUELL: 482 · Fehler: 0
+umgebaut: 0 · MANUELL: 483 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -22,6 +22,7 @@ umgebaut: 1 · MANUELL: 482 · Fehler: 0
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - DIY Stickset Vibrato Decompress (`diy-stickset-vibrato-decompress-411904`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetische Bausteine Set (`magnetische-bausteine-set-666ad9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
