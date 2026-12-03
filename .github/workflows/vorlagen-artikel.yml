@@ -1,0 +1,76 @@
+name: Vorlagen-Artikel (automatisch)
+
+# Di und Fr: EINE neue Vorlagen-Seite (vorlage-<slug>.html) aus data/vorlagen-themen.json.
+# Claude schreibt, das Skript prüft (Länge, keine Prozente/Studien/Preise, Brand-Voice-Linter),
+# dazu html-validate. Nur wenn alles grün ist: Commit nach main und Deploy. Sonst Telegram.
+# Pause: Datei data/vorlagen-PAUSE. Handstart mit «trocken» zeigt den Text nur im Protokoll.
+on:
+  schedule:
+    - cron: '23 5 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      trocken:
+        description: 'Nur erzeugen und im Protokoll zeigen, nichts veröffentlichen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vorlagen-artikel
+  cancel-in-progress: false
+
+jobs:
+  artikel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Tests
+        run: python3 automation/vorlagen_artikel_test.py
+      - name: Artikel schreiben und prüfen
+        id: schreiben
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TROCKEN: ${{ (github.event_name == 'workflow_dispatch' && inputs.trocken) && '1' || '0' }}
+          AUSGABE: ${{ runner.temp }}/vorlage
+        run: |
+          set +e
+          python3 automation/vorlagen_artikel.py; rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+      - name: HTML prüfen
+        if: ${{ steps.schreiben.outcome == 'success' }}
+        run: |
+          npm install --no-save --silent html-validate@8 >/dev/null 2>&1
+          dateien=$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -E '^vorlage.*\.html$' || true)
+          [ -z "$dateien" ] && dateien=$(ls "$RUNNER_TEMP"/vorlage/*.html 2>/dev/null || true)
+          [ -z "$dateien" ] && { echo "keine neue Seite"; exit 0; }
+          npx html-validate $dateien
+      - name: Veröffentlichen
+        if: ${{ steps.schreiben.outcome == 'success' && !(github.event_name == 'workflow_dispatch' && inputs.trocken) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain --untracked-files=all | grep -E 'vorlage')" ]; then echo "nichts Neues"; exit 0; fi
+          python3 tools/ki_helfer_version.py
+          python3 tools/sitemap_luecken.py --fix || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add vorlage*.html sitemap.xml
+          git commit -m "Vorlagen: neuer Artikel (automatisch, Prüfungen bestanden)"
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
+          gh workflow run cf-deploy-mainsite.yml --ref main || echo "::warning::Deploy nicht gestartet"
+      - name: Melden bei Fehler
+        if: ${{ failure() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] || exit 0
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" -H 'content-type: application/json' \
+            -d "{\"chat_id\":\"${TELEGRAM_CHAT_ID}\",\"text\":\"Vorlagen-Artikel: nicht veröffentlicht (Prüfung durchgefallen). Details im Lauf ${GITHUB_RUN_ID}.\"}" >/dev/null

@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Tests für vorlagen_artikel.py ohne Netz."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vorlagen_artikel as va
+
+n = 0
+def ok(c, m):
+    global n
+    assert c, m
+    n += 1
+
+gut = {"beschreibung": "Vorlage für eine Offerte im Malerbetrieb, mit Mustertext zum Kopieren.",
+       "einleitung": "Eine klare Offerte schafft Vertrauen. Hier findest du einen Aufbau, der für Malerarbeiten passt. " * 3,
+       "checkliste": ["Leistung genau beschreiben", "Fläche und Material nennen", "Gültigkeit angeben", "Zahlungsbedingungen klären"],
+       "mustertext": ("Guten Tag [Name]\nVielen Dank für Ihre Anfrage vom [Datum]. Gerne offerieren wir Ihnen den Innenanstrich für [Betrag]. " * 12),
+       "fehler": ["Leistung zu ungenau beschrieben, das führt zu Rückfragen.", "Gültigkeit vergessen, der Preis bleibt dann offen.", "Kein nächster Schritt, der Kunde weiss nicht weiter."],
+       "tipp": "Schicke die Offerte am selben Tag, solange das Gespräch frisch ist."}
+ok(va.pruefen(gut, linter=False) == [], "gute Vorlage besteht")
+def mit(**k):
+    d = json.loads(json.dumps(gut)); d.update(k); return d
+ok("Prozentzahl" in va.pruefen(mit(tipp="So sparst du 30 % Zeit."), linter=False), "Prozente gesperrt")
+ok("Studienbehauptung" in va.pruefen(mit(tipp="Laut einer Studie lesen Kunden lieber kurze Mails."), linter=False), "Studien gesperrt")
+ok("konkreter Preis" in va.pruefen(mit(mustertext=gut["mustertext"] + " Total CHF 450."), linter=False), "Preise gesperrt")
+ok("Versprechen" in va.pruefen(mit(tipp="Damit ist der Auftrag garantiert."), linter=False), "Versprechen gesperrt")
+ok("ß statt ss" in va.pruefen(mit(tipp="Grüße aus Bern."), linter=False), "ß gesperrt")
+ok("Mustertext ohne Platzhalter" in va.pruefen(mit(mustertext="Guten Tag, danke. " * 40), linter=False), "Platzhalter nötig")
+ok(any(f.startswith("Länge") for f in va.pruefen(mit(einleitung="Kurz.", mustertext="[A]", tipp="x"), linter=False)), "zu kurz")
+ok(va.lesen('Hier: {"beschreibung":"a","einleitung":"b","checkliste":["c"],"mustertext":"[d]","fehler":["e"],"tipp":"f"} Ende')["tipp"] == "f", "JSON aus Text")
+try:
+    va.lesen('{"beschreibung":"a"}'); ok(False, "fehlende Felder")
+except ValueError:
+    ok(True, "fehlende Felder erkannt")
+themen = [{"slug": "a"}, {"slug": "b"}]
+ok(va.naechstes_thema(themen, {"vorlage-a.html"})["slug"] == "b", "nächstes offenes Thema")
+ok(va.naechstes_thema(themen, {"vorlage-a.html", "vorlage-b.html"}) is None, "alles erledigt")
+t = {"slug": "offerte-maler", "titel": "Offerte schreiben als Maler", "branche": "Malerbetrieb"}
+s = va.seite(t, gut, "2026-12-03")
+ok("<script" in s and "[Name]" in s and "<b>" not in gut["mustertext"] and "&lt;" not in "Guten Tag", "Seite enthält Mustertext")
+ok(va.seite(t, mit(tipp="<script>x</script>"), "2026-12-03").count("<script") == 1, "HTML wird maskiert")
+u = va.uebersicht([t, {"slug": "x", "titel": "X"}], {"vorlage-offerte-maler.html"})
+ok("vorlage-offerte-maler.html" in u and "vorlage-x.html" not in u, "Übersicht nur vorhandene")
+print(f"ok Prüfungen Vorlagen-Artikel: {n}")
