@@ -391,5 +391,113 @@ await testcase('Profilbestätigung entsperrt keinen wartenden Werkzeuglauf', asy
   check('Nach beiden Antworten manuell bedienbar, kein dritter Schreibaufruf', !h.run.disabled && !h.save.disabled && h.requests.length === 3 && h.pending.length === 0);
 });
 
+// Eigene Seitenschale für das vorhandene Wiederherstellungsformular; gleicher kompletter Client.
+function zugangHarness() {
+  const form = new Node(), button = new Node(), email = new Node(), invoice = new Node(), message = new Node(), next = new Node();
+  button.textContent = 'Neuen Schlüssel holen'; button.parent = email.parent = invoice.parent = message.parent = next.parent = form;
+  email.value = 'demo@example.invalid'; invoice.value = 'DEMO-0001'; next.hidden = true;
+  Object.defineProperty(next, 'href', { get: () => next.getAttribute('href') || '', set: value => next.setAttribute('href', value) });
+  next.href = '/ki-helfer-app.html';
+  const nodes = { '#zugang-form': form, '#z-email': email, '#z-rechnung': invoice, '#meld': message, '#z-weiter': next };
+  function select(selector) {
+    const normal = selector.replace(/["']/g, '').replace(/\s+/g, ' ').trim();
+    if (normal === 'button[type=submit]' || normal === '#zugang-form button[type=submit]') return button;
+    if (!(normal in nodes)) throw Error('Unerwartete Auswahl im Wiederherstellungsformular: ' + selector);
+    return nodes[normal];
+  }
+  form.querySelector = select;
+  const oldKey = 'kh_nur_erfundener_vorheriger_zugang', oldHistory = '[{"a":"mail","o":"Erfundener alter Entwurf"}]';
+  const local = new Map([['ki-helfer-schluessel', oldKey], ['ki-helfer-verlauf', oldHistory]]), requests = [], pending = [], writes = [];
+  const context = { document: { body: { dataset: { seite: 'zugang' } }, querySelector: select, querySelectorAll: () => [], createElement: () => new Node() },
+    window: {}, location: { hash: '', search: '', pathname: '/ki-helfer-zugang.html' },
+    history: { replaceState() { throw Error('Unerwartete Navigation im Wiederherstellungsformular'); } },
+    URLSearchParams, Promise, JSON, Date, Math, String, Object, Array, navigator: {},
+    setTimeout: () => { throw Error('Unerwarteter automatischer Wiederanlauf'); },
+    localStorage: { getItem: k => local.get(k) ?? null,
+      setItem: (k, v) => { writes.push([k, String(v)]); local.set(k, String(v)); }, removeItem: k => local.delete(k) },
+    fetch: (url, options) => {
+      if (url !== '/api/helfer-zugang' || options.method !== 'POST' || options.headers.Authorization) throw Error('Unerwarteter Wiederherstellungsaufruf');
+      const request = { url, method: options.method, body: JSON.parse(options.body) }; requests.push(request);
+      return new Promise((resolve, reject) => pending.push({ request, resolve, reject }));
+    } };
+  vm.createContext(context); vm.runInContext(source, context);
+  function submit() { for (const fn of form.listeners.get('submit') || []) fn.call(form, { preventDefault() {} }); }
+  // Native Klick-/Enter-Übermittlung findet beim deaktivierten Standardknopf nicht statt.
+  const submitFromUI = () => { if (!button.disabled) submit(); };
+  function replyAt(index, data, status = 200) {
+    const p = pending.splice(index, 1)[0]; if (!p) throw Error('Keine lokale Wiederherstellungsanfrage');
+    p.resolve({ status, ok: status >= 200 && status < 300, json: async () => JSON.parse(JSON.stringify(data)) }); return p.request;
+  }
+  return { form, button, email, invoice, message, next, local, requests, pending, writes, oldKey, oldHistory,
+    click: submitFromUI, enter: submitFromUI, submit, replyAt, reply: (data, status) => replyAt(0, data, status),
+    edit: (e, n) => { email.value = e; invoice.value = n; },
+    fail: kind => {
+      const p = pending.shift(); if (!p) throw Error('Keine lokale Wiederherstellungsanfrage für Störung');
+      if (kind === 'Netz') p.reject(new Error('Erfundener Netzfehler'));
+      else p.resolve({ status: 200, ok: true, json: async () => { throw new SyntaxError('Erfundene JSON-Störung'); } });
+    } };
+}
+function weiterOhneSchluessel(h) { return h.next.hidden && !h.next.href.includes('#k='); }
+const neuerDemoKey = n => 'kh_nur_erfundener_wiederhergestellter_zugang_' + n;
+
+await testcase('Zugang: normale Wiederherstellung ohne Nebenaufrufe', async () => {
+  const h = zugangHarness(), restored = neuerDemoKey(1);
+  check('Zugang beginnt ohne Anfrage, mit verborgenem Weiterlink und bedienbarem Knopf', h.requests.length === 0 && h.next.hidden && !h.button.disabled);
+  h.click();
+  check('Wiederherstellung sperrt den Knopf bis zur Antwort', h.button.disabled && h.message.textContent === 'Wird geprüft …');
+  check('E-Mail und Rechnung bleiben während der Prüfung bearbeitbar', !h.email.disabled && !h.invoice.disabled);
+  const request = h.reply({ ok: true, schluessel: restored }); await tick();
+  check('Wiederherstellung sendet die eingegebenen Rechnungsangaben genau einmal', equal(request.body, { email: 'demo@example.invalid', rechnung: 'DEMO-0001' }) && h.requests.length === 1);
+  check('Bestätigter Schlüssel wird gespeichert und im Weiterlink verwendet', h.local.get('ki-helfer-schluessel') === restored && !h.next.hidden && h.next.href === '/ki-helfer-app.html#k=' + encodeURIComponent(restored));
+  check('Erfolg meldet Wiederherstellung und gibt den ursprünglichen Knopf wieder frei', h.message.className.includes('gut') && h.message.textContent.includes('wiederhergestellt') && !h.button.disabled && h.button.textContent === 'Neuen Schlüssel holen');
+  check('Wiederherstellung verändert keinen Verlauf und erzeugt keinen Folgeaufruf', h.local.get('ki-helfer-verlauf') === h.oldHistory && h.writes.length === 1 && h.requests.length === 1 && h.pending.length === 0);
+});
+
+for (const route of ['Klick', 'Enter', 'direkter Submit']) await testcase('Zugang: ' + route + ' rotiert keinen zweiten parallelen Schlüssel', async () => {
+  const h = zugangHarness(); h.click();
+  if (route === 'Klick') h.click(); else if (route === 'Enter') h.enter(); else h.submit();
+  check(route + ': Wiederherstellungs-Knopf bleibt während der Prüfung gesperrt', h.button.disabled);
+  check(route + ': genau ein POST und keine zweite Schlüsselrotation', h.requests.length === 1 && h.pending.length === 1);
+  // Server rotiert Schlüssel in Anfragereihenfolge; Antworten werden bewusst umgekehrt zugestellt.
+  const lastKey = neuerDemoKey(h.pending.length);
+  while (h.pending.length) { const index = h.pending.length - 1; h.replyAt(index, { ok: true, schluessel: neuerDemoKey(index + 1) }); await tick(); }
+  check(route + ': Weiterlink und Speicher behalten den zuletzt serverseitig ausgegebenen Schlüssel', h.local.get('ki-helfer-schluessel') === lastKey && h.next.href.endsWith('#k=' + encodeURIComponent(lastKey)));
+  check(route + ': nach Abschluss wieder bedienbar, ohne zusätzliche automatische Anfrage', !h.button.disabled && h.requests.length === 1 && h.writes.length === 1);
+});
+
+await testcase('Zugang: neue Eingaben bleiben während genau eines Laufs erhalten', async () => {
+  const h = zugangHarness(); h.click(); h.edit('andere-demo@example.invalid', 'ANDERS-0002'); h.submit();
+  check('Geänderte Rechnungsangaben starten keinen zweiten laufenden Auftrag', h.requests.length === 1 && h.button.disabled);
+  check('Die gesendete Anfrage behält ihre ursprünglichen Angaben', equal(h.requests[0].body, { email: 'demo@example.invalid', rechnung: 'DEMO-0001' }));
+  // Erst den ursprünglichen Auftrag abschliessen, ohne aus geänderten Feldern eine Anfrage zu erfinden.
+  while (h.pending.length) { h.reply({ ok: true, schluessel: neuerDemoKey(3) }); await tick(); }
+  check('Antwort überschreibt keine inzwischen bearbeiteten Rechnungsfelder', h.email.value === 'andere-demo@example.invalid' && h.invoice.value === 'ANDERS-0002');
+  h.enter(); const request = h.reply({ ok: true, schluessel: neuerDemoKey(4) }); await tick();
+  check('Bewusstes erneutes Enter sendet die neuen Angaben und speichert deren bestätigten Schlüssel', equal(request.body, { email: 'andere-demo@example.invalid', rechnung: 'ANDERS-0002' }) && h.local.get('ki-helfer-schluessel') === neuerDemoKey(4) && !h.next.hidden && h.next.href.endsWith('#k=' + neuerDemoKey(4)));
+  check('Nur zwei bewusste Wiederherstellungen, keine automatische dritte Anfrage', h.requests.length === 2 && h.pending.length === 0 && !h.button.disabled);
+});
+
+for (const outcome of ['Erfolg', 'HTTP404', 'HTTP503', 'Netz', 'JSON']) await testcase('Zugang: alten Weiterlink beim neuen Lauf entfernen, Abschluss ' + outcome, async () => {
+  const h = zugangHarness(), first = neuerDemoKey(5), next = neuerDemoKey(6);
+  h.click(); h.reply({ ok: true, schluessel: first }); await tick();
+  check(outcome + ': erste normale Wiederherstellung liefert bedienbaren Weiterlink', !h.next.hidden && h.next.href.endsWith('#k=' + first));
+  h.edit('erneut-demo@example.invalid', 'ERNEUT-0003'); h.click();
+  check(outcome + ': neuer Lauf verbirgt alten Weiterlink und entfernt dessen Schlüsselhash', weiterOhneSchluessel(h));
+  check(outcome + ': vorhandener gespeicherter Schlüssel wird ohne neue Bestätigung nicht überschrieben', h.local.get('ki-helfer-schluessel') === first && h.writes.length === 1);
+  if (outcome === 'Erfolg') h.reply({ ok: true, schluessel: next });
+  else if (outcome.startsWith('HTTP')) h.reply({ ok: false, fehler: 'Erfundene Wiederherstellungsstörung' }, Number(outcome.slice(4)));
+  else h.fail(outcome);
+  await tick();
+  if (outcome === 'Erfolg') {
+    check('Erneuter Erfolg zeigt ausschliesslich den neuen bestätigten Schlüssel', !h.next.hidden && h.next.href.endsWith('#k=' + next) && h.local.get('ki-helfer-schluessel') === next && h.writes.length === 2 && !h.button.disabled);
+  } else {
+    check(outcome + ': Fehler gibt den Knopf frei und lässt den ungültig möglichen alten Weiterlink verborgen', !h.button.disabled && h.button.textContent === 'Neuen Schlüssel holen' && weiterOhneSchluessel(h) && h.message.className.includes('fehler') && h.message.textContent.length > 0);
+    check(outcome + ': Fehler verändert weder gespeicherten Schlüssel noch Verlauf', h.local.get('ki-helfer-schluessel') === first && h.writes.length === 1 && h.local.get('ki-helfer-verlauf') === h.oldHistory);
+    check(outcome + ': Fehler erzeugt keine automatische Wiederholung', h.requests.length === 2 && h.pending.length === 0);
+    h.enter(); const request = h.reply({ ok: true, schluessel: next }); await tick();
+    check(outcome + ': manuelle Wiederaufnahme nutzt die aktuelle Eingabe und bestätigt den neuen Schlüssel', equal(request.body, { email: 'erneut-demo@example.invalid', rechnung: 'ERNEUT-0003' }) && !h.button.disabled && !h.next.hidden && h.next.href.endsWith('#k=' + next) && h.local.get('ki-helfer-schluessel') === next && h.requests.length === 3 && h.writes.length === 2);
+  }
+});
+
 console.log(`${passed} ok, ${failed} Fehler, ${runtimeErrors} Laufzeitfehler, ${cases} Fälle, ${skipped} Folgeprüfungen übersprungen`);
 process.exitCode = failed || runtimeErrors ? 1 : 0;
