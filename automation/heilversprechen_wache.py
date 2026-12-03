@@ -350,6 +350,33 @@ ERSATZ += [
     ("um eine gesunde Körperhaltung zu fördern und Fehlstellungen entgegenzuwirken.", "um eine aufrechte Haltung im Alltag zu unterstützen."),
     ("Das Produkt ist ideal für den Einsatz in Szenarien, die eine gesundheitsfördernde Massage unterstützen, und trägt dazu bei, die Wirbelsäule zu korrigieren.", "Das Produkt lässt sich diskret unter der Kleidung tragen."),
 ]
+# 03.12.2026 (Landeseiten-QA B02, Klasse statt Einzelfälle): Körperstruktur-/Haltungsaussagen bei neun weiteren Produkten — Offline-Test der neuen MUSTER-Zeilen gegen den Voll-Export (57'613 aktive), jede Phrase am Live-Text
+# gelesen. Aussagen zu Wirbelsäule, Fehlhaltung, Kyphose, Rundrücken, Beschwerden, «Traktion», «Hilfsmittel», «Physiotherapie» auf Stütz- und Komfortaussagen zurückgenommen (wie 607000/616000 am 09:57).
+ERSATZ += [
+    ("um eine aufrechte Körperhaltung zu fördern und Fehlhaltungen entgegenzuwirken.", "um eine aufrechte Körperhaltung im Alltag zu unterstützen."),
+    ("<li>Kompaktes orthopädisches Gerät</li>", "<li>Kompaktes Gerät mit Vibrationssignal</li>"),
+    ("einzunehmen und einer Kyphose entgegenzuwirken.", "einzunehmen."),
+    ("um den Nacken zu entlasten und bei Beschwerden im Bereich der Halswirbelsäule zu unterstützen.", "um den Nacken zu entlasten."),
+    ("Dieses Hilfsmittel kann dazu beitragen, eine bessere Haltung zu fördern und Verspannungen im Nackenbereich zu mindern. ", ""),
+    ("bietet die Stütze einen personalisierten Komfort und eine gezielte Traktion.", "bietet die Stütze einen individuellen Komfort."),
+    ("oder unter Nackenverspannungen leiden.", "."),
+    ("<li>Unterstützt die Entlastung der Halswirbelsäule</li>", "<li>Entlastet den Nacken</li>"),
+    ("Dieses Gesundheitskissen wurde speziell für die Physiotherapie der Halswirbelsäule entwickelt.", "Dieses Heizkissen wurde speziell für den Nackenbereich entwickelt."),
+    ("<li>Gezielte Unterstützung für die Halswirbelsäule</li>", "<li>Stützt den Nacken bequem</li>"),
+    ("Er hilft effektiv bei der Korrektur eines Rundrückens und unterstützt dich dabei,", "Er unterstützt dich dabei,"),
+    ("Verspannungen im Nacken- und Schulterbereich lindern und", "Nacken und Schultern lockern und"),
+    ("<li>Funktion: Rundrückenkorrektur und Körpertraining</li>", "<li>Funktion: Haltungstraining und Körpertraining</li>"),
+    ("unterstützt das Kissen eine gesunde Körperhaltung und hilft, das Rundrücken-Problem zu vermeiden, wodurch deine Halswirbelsäule entspannt wird.", "stützt das Kissen Kopf und Nacken bequem beim Ausruhen."),
+    ("Jede Stufe unterstützt die gesunde Entwicklung der Halswirbelsäule.", "Jede Stufe ist auf das jeweilige Alter abgestimmt."),
+    ("ist speziell für die gesunde Entwicklung von Kindern konzipiert.", "ist speziell für Kinder konzipiert."),
+    ("den Nacken während des Schlafs stützt und die Wirbelsäule ausrichtet.", "den Nacken während des Schlafs bequem stützt."),
+    ("zu stützen und so Fehlhaltungen entgegenzuwirken.", "zu stützen und so eine aufrechte Haltung zu unterstützen."),
+    # Nachschliff nach dem Korrekturlesen der Live-Texte (Leerzeichen vor dem Punkt, Restaussagen in Stichpunkten, Grammatik)
+    ("am Schreibtisch verbringen .", "am Schreibtisch verbringen."),
+    ("<li>Ergonomische 20 cm Höhe zur Entlastung der Halswirbelsäule</li>", "<li>Ergonomische Höhe von 20 cm für Kopf und Nacken</li>"),
+    ("<li>Ergonomisches Design für gesunde Entwicklung</li>", "<li>Ergonomisches Design für Kinder</li>"),
+    ("hilft dir, sich im Alltag bewusster deiner Haltung zu werden.", "hilft dir, im Alltag auf deine Haltung zu achten."),
+]
 ERSATZ.sort(key=lambda p: -len(p[0]))
 
 MUSTER = re.compile(
@@ -396,7 +423,12 @@ MUSTER = re.compile(
     # 22.10.2026 (Inventur texte T2): «Ultraschall-Fettabbaugerät … Reduktion von hartnäckiger Cellulite und Fettansammlungen» und «Silikon-Springseil … für Fettabbau»
     # liefen durch — «Cellulite (reduz|…)» kennt die Wendung «Reduktion von … Cellulite» nicht. Offline-Test gegen 56'684 aktive (Titel+Text): 3 Treffer, alle gelesen.
     # «Cellulite-Massage» (Roller) bleibt bewusst draussen (beschreibt die Anwendung, verspricht nichts).
-    r"|Fettabbau\w*|Reduktion von (?:\w+ )?(?:Cellulite|Fett\w*)|Fettansammlung\w*", re.I)
+    r"|Fettabbau\w*|Reduktion von (?:\w+ )?(?:Cellulite|Fett\w*)|Fettansammlung\w*"
+    # 03.12.2026 (Landeseiten-QA B02): Körperstruktur-/Haltungsaussagen — Offline-Test gegen 57'613 aktive (Titel+Text): 11 Produkte, alle gelesen und echt, kein Fehlalarm
+    # (Haltungsgurte «Fehlhaltungen entgegenzuwirken», «einer Kyphose», «Korrektur eines Rundrückens», Kissen «die Wirbelsäule ausrichtet», «gesunde Entwicklung der Halswirbelsäule»).
+    # Bewusst eng: NICHT «erholsamen Schlaf» (übliche weiche Kissenfloskel, 12 von 168) und nicht jedes «Halswirbelsäule» (Taxonomie-Namen wie «Nacken- und Halswirbelkissen»).
+    r"|Wirbelsäul\w*\s+(?:zu\s+)?(?:korrigier|begradig|ausricht|wiederherstell)\w*|Fehlstellung\w*|Fehlhaltung\w*\s+entgegen\w*|Kyphose|Rundr[üu]cken|Skolio\w*"
+    r"|(?:Entwicklung|Beschwerden|Physiotherapie)[^.<]{0,25}Halswirbels\w*", re.I)
 FEHLALARM = re.compile(
     r"Bezug abnehmen|l[äa]sst sich \w* ?abnehmen|anbringen und \w* ?abnehmen|Anbringen und Abnehmen"
     r"|Ratgeber:|nicht für medizinische|selbst heilt|Spezialeffekt|Kunstblut|Halloween|Wundschminke|Beschaffenheit des Holzes|Digital Detox|Geräusche wie|schnarchende|durch Schnarchen gestört"
@@ -407,6 +439,8 @@ FEHLALARM = re.compile(
     r"|\bleck\w*|\bWunde[n]?\b|\bWundkragen|\bOperation\w*|Halskrause|Kragen|Halsring|Genesung|Borsten|Pinsel|Plüsch|haarausfallfrei|\bFell\w*|\bKatze\w*|\bHund\w*|\bHaustier\w*|\bTier(?:e|en|bedarf)?\b|Vierbeiner|Zuhause|Wohnung|im Haus"
     # Smartwatch-Funktion, keine Heilzusage
     r"|Messung|misst|Überwachung|erfassen|Monitoring|Blutsauerstoff"
+    # 03.12.2026 (Landeseiten-QA B02): erhöhte Futternäpfe «stützen die Halswirbelsäule» des Hundes/der Katze — das Tierwort steht oft weiter als 60 Zeichen entfernt (~9 Fehlalarme im Offline-Test)
+    r"|\w*napf\w*|Futterschüssel|Futterstation|Trinkbrunnen"
     r"|Erste-Hilfe|Insekten", re.I)
 
 
