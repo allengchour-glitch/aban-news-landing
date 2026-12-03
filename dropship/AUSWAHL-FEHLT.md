@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 17:15 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 18:18 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 180 · **119 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 25, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 179 · **118 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 24, keine: 2; Preisspanne > 2×: 17) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -40,7 +40,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Gestreiftes Baumwoll-Bettwäsche-Set (`gestreiftes-baumwoll-bettwasche-set-617200`) | 42 | 42 | 19.97–28.65 | 76.90 | Cream Blue-1.2m flat sheet 3pcs, Cream Blue-1.5m flat sheet 4pcs, Cream Blue-1.8m flat sheet 4pcs, Cream Blue-2.0m flat sheet 4pcs |
 | Hundehalsband mit Metallschnalle (`hundehalsband-mit-metallschnalle-237824`) | 42 | 24 | 2.78–3.08 | 15.90 | Brilliant Red Golden Necklace-S, Brilliant Red Golden Necklace-M, Brilliant Red Golden Necklace-L, Rose Red Golden Necklace-S |
 | Lustiges Hunde-Kopfkissen (`lustiges-hunde-kopfkissen-074432`) | 41 | 41 | 2.61–3.54 | 21.90 | A-33X38CM, A-Hand in pillow, B-33X38CM, B-38X48CM |
-| Bequemer Riesen-Sitzsack (`bequemer-riesen-sitzsack-3918d2`) | 40 | 2 | 8.0–47.08 | 27.90 | Purple-100x120cm, Blue-90x100cm, Purple Cover-80x90cm, Red-70X80cm |
 | Leder-Leinen- und Halsband-Set für Hunde (`leder-leinen-und-halsband-set-fur-hunde-168064`) | 39 | 39 | 3.21–16.2 | 22.90 | Green-Set A, Green-Set B, Green-Set C, Green-Collar S |
 | Atmungsaktiver Keramik-Blumentopf aus Lila Ton (`atmungsaktiver-keramik-blumentopf-aus-lila-ton-607900`) | 38 | 19 | 3.09–7.99 | 32.90 | Yellow Oversized-Medium Purple Sand, Gao Lan Medium-Medium Purple Sand, Gao Lan Large-Medium Purple Sand, Galant Large-Medium Purple Sand |
 | Rundes Rattan-Hängesesselkissen (`rundes-rattan-hangesesselkissen-606800`) | 32 | 32 | 8.09–11.41 | 39.90 | Dark Brown Round Pad-120cm, Dark Brown Round Pad-105cm, Rainbow Purple Round Pad-120cm, Rainbow Purple Round Pad-105cm |

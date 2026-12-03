@@ -737,3 +737,6 @@ pid:16756075069831
 slug:magnetische-levitation-mondlampe
 pid:16732147089799
 slug:weisser-kapuzen-shearling-mantel
+name:roterweihnachtsstrumpfmitsantamotiv
+pid:16757507719559
+slug:roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8
