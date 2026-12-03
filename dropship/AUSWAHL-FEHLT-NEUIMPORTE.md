@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 09:55 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 10:57 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 157 · **92 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 75, teilweise: 11, keine: 6; Preisspanne > 2×: 28) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 162 · **97 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 80, teilweise: 11, keine: 6; Preisspanne > 2×: 30) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -15,6 +15,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`) | 23 | 19 | 6.94–6.94 | 16.90 | A2156 Tundra Green, A2938 Dark Gray, A2940 Brown, A2969 Orange |
 | Mini-Projektor T300 HD 1080p für Home Office (`mini-projektor-t300-hd-1080p-fur-home-office-0635bb`) | 21 | 21 | 10.77–10.77 | 28.90 | Yellow-EU, Blue-AU, Blue-EU, Blue-UK |
 | Kariertes Imitationskaschmir-Schal 130 × 150 cm (`kariertes-imitationskaschmir-schal-130-150-cm-602500`) | 20 | 9 | 5.31–5.31 | 20.90 | Red-130x150CM, Purple-130x150CM, Khaki-130x150CM, Black-130x150CM |
+| Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
 | Einweg-Überschuhe-Maschine (`einweg-uberschuhe-maschine-b7f7d0`) | 14 | 11 | 2.46–9.69 | 62.90 | Purple and Plastic bag, Gold and Plastic bag, Plastic bag, Rose set with ENG box |
 | Magnetische Globusdekoration 8 Zoll (`magnetische-globusdekoration-8-zoll-08ea62`) | 13 | 13 | 19.69–26.7 | 67.90 | Llluminous Globe-8 inches, Silver black-8 inches, Blue glow-8 inches, Silver blue-6 inches |
 | Stahlcup-Waschgerät mit Hochdruck-Schub (`stahlcup-waschgerat-mit-hochdruck-schub-755840`) | 13 | 13 | 0.46–30.43 | 61.90 | Black, Silver, Gold, 20cm |
@@ -67,6 +68,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Stahlarmbanduhr mit Kalender und Wasserdichtigkeit (`stahlarmbanduhr-mit-kalender-und-wasserdichtig-cef343`) | 5 | 5 | 4.7–4.7 | 16.90 | G001 Blue Silver Chain, G001Rose gold black chain, G001 White Silver Chain, G001 Black Silver Chain |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
+| Kristallperlenarmband mit Sieben Chakren (`kristallperlenarmband-mit-sieben-chakren-67f1c6`) | 5 | 5 | 2.08–20.8 | 36.90 | Seven chakras, Seven chakras 3PCS, Seven chakras 4PCS, Seven chakras 10PCS |
 | Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`) | 4 | 4 | 2.1–6.3 | 30.90 | PrayerJournal-1PCS, Pink-1PCS, Pink-2PCS, Pink-3PCS |
 | Digitaler Sprachrekorder Schlüsselanhänger (`digitaler-sprachrekorder-schlusselanhanger-a5a62e`) | 4 | 0 | 16.29–21.33 | 31.90 | Sliver-64GB, Black-32GB, Sliver-32GB, Black-64GB |
 | Kompakter Dokumentenscanner mit 900 DPI (`kompakter-dokumentenscanner-mit-900-dpi-8d25da`) | 4 | 4 | 34.08–111.16 | 141.90 | Battery set, Charging WIFI, Battery, Charging |
@@ -88,6 +90,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
+| Verstellbares Armband mit Süsswasserperlen (`verstellbares-armband-mit-susswasserperlen-375488`) | 3 | 3 | 2.44–6.08 | 16.90 | Irregular pearl-1PC, Pink-1PC, Irregular pearl-2PCS |
+| Barock-Perlenarmband mit Pfirsichblüte (`barock-perlenarmband-mit-pfirsichblute-9c6cc6`) | 3 | 3 | 3.73–5.15 | 16.90 | A Set, Purple, Pink |
 | Bambus-Schreibset mit Aufbewahrung (`bambus-schreibset-mit-aufbewahrung-6aef67`) | 2 | 1 | 3.97–4.08 | 16.90 | True color, Ballpoint pen |
 | Ergonomische vertikale Maus für den Bürogebrauch (`ergonomische-vertikale-maus-fur-den-burogebrau-893888`) | 2 | 2 | 3.82–4.86 | 16.90 | Dry battery version black, Charging version black |
 | Handgefertigtes Skizzenbuch aus Rindsleder (`handgefertigtes-skizzenbuch-aus-rindsleder-633408`) | 2 | 2 | 9.3–12.49 | 30.90 | Brown, Set |
@@ -98,3 +102,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
+| Multifunktions-Obstsaftpresse aus Edelstahl (`multifunktions-obstsaftpresse-aus-edelstahl-11a649`) | 2 | 2 | 16.46–19.33 | 53.90 | Rose gold, Space silver |
