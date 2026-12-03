@@ -163,7 +163,7 @@ def kollektionen_stand(handles):
 
 def main():
     teile = []; warn = False
-    for typ, name in (('MENU', 'Menü'), ('LINK', 'Links'), ('SHOP_POLICY', 'Policies')):
+    for typ, name in (('MENU', 'Menü'), ('LINK', 'Links'), ('SHOP_POLICY', 'Policies'), ('FILTER', 'Filter')):   # 03.12.2026: Filter-Beschriftungen (Search & Discovery) — 4 von 8 hatten keine fr-Übersetzung (B12), automation/fr_filter_0312.py
         f, o = stand(typ)
         if f or o:
             warn = True; teile.append(f'{name} fehlt {f}/veraltet {o}')
@@ -185,7 +185,7 @@ def main():
     live = 'fr' in alt
     if not live:
         teile.append(f'/fr NICHT veröffentlicht (WebPresence {alt}) — Betreiber-Klick oder webPresenceUpdate')
-    print(('⚠️ ' if warn else '') + 'FR: ' + ('; '.join(teile) if teile else f'vollständig (Menü, Links, Policies; alle {nseiten} /fr-Landeseiten der letzten 90 T = {sitz} Sitzungen), /fr live'))
+    print(('⚠️ ' if warn else '') + 'FR: ' + ('; '.join(teile) if teile else f'vollständig (Menü, Links, Policies, Filter; alle {nseiten} /fr-Landeseiten der letzten 90 T = {sitz} Sitzungen), /fr live'))
 
 
 if __name__ == '__main__':

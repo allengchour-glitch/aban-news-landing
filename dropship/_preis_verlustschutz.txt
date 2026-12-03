@@ -411622,3 +411622,5 @@
 67738911834503	heben	39.90	40.90	32.16	2026-12-03	canvas-reisetasche-20-35-l-urbaner-travel-bag-608900
 67738911867271	heben	39.90	40.90	32.16	2026-12-03	canvas-reisetasche-20-35-l-urbaner-travel-bag-608900
 67738911900039	heben	39.90	40.90	32.16	2026-12-03	canvas-reisetasche-20-35-l-urbaner-travel-bag-608900
+55914314170753	heben	37.90	46.90	37.08	2026-12-03	schwarze-cargo-hose-mit-mehreren-taschen-621200
+55980453265793	heben	39.90	40.90	32.69	2026-12-03	faltbare-waschbare-spielmatte-fur-kinder-623600
