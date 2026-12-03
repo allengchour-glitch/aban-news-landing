@@ -398563,3 +398563,7 @@
 67650031845767	heben	18.90	19.90	15.59	2026-12-03	langarmliges-t-shirt-mit-karomuster-606500
 67650031878535	heben	18.90	19.90	15.75	2026-12-03	langarmliges-t-shirt-mit-karomuster-606500
 67650031911303	heben	18.90	20.90	15.92	2026-12-03	langarmliges-t-shirt-mit-karomuster-606500
+67843989930375	heben	19.90	23.90	18.50	2026-12-03	keramik-katzennappe-mit-halschutz-200-ml-657856
+67843989963143	heben	18.90	22.90	17.89	2026-12-03	keramik-katzennappe-mit-halschutz-200-ml-657856
+67843989995911	heben	18.90	22.90	17.86	2026-12-03	keramik-katzennappe-mit-halschutz-200-ml-657856
+67843990028679	heben	18.90	22.90	18.05	2026-12-03	keramik-katzennappe-mit-halschutz-200-ml-657856
