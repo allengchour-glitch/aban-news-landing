@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 385,
-  "updatedAt": "2026-12-02T18:05:21Z",
+  "revision": 386,
+  "updatedAt": "2026-12-03T07:18:44Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -16,20 +16,20 @@
     "checkLogBeforeReading": true,
     "metricsFlowAndBroadSalesMaxPerDay": 1,
     "exception": "new_concrete_finding_with_recorded_reason",
-    "currentDayEvidenceDate": "2026-12-02",
-    "currentDayEvidenceKind": "R383_MORGENLAUF",
-    "currentDayEvidence": "Kanalwerte vom 25.11.–01.12. und Klaviyo-Authentifizierungsfehler heute erhoben. Am selben Tag nur mit konkret neuem Anlass wiederholen.",
+    "currentDayEvidenceDate": "2026-12-03",
+    "currentDayEvidenceKind": "R386_MORGENLAUF",
+    "currentDayEvidence": "26.11.–02.12. je Kanal mit Tageslücken ausgewertet. Klaviyo-Konto und Placed Order UNAUTHORIZED. Nur bei konkret neuem Befund erneut abfragen.",
     "completedReports": {
       "metricool": {
-        "localDate": "2026-12-02",
-        "range": "2026-11-25/2026-12-01",
+        "localDate": "2026-12-03",
+        "range": "2026-11-26/2026-12-02",
         "missingIsUnknown": true,
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
       },
       "klaviyo": {
-        "localDate": "2026-12-02",
+        "localDate": "2026-12-03",
         "status": "AUTH_BLOCKED",
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
       },
       "purchaseWatchEnded": true
     }
@@ -6663,6 +6663,11 @@
         "atUTC": "2026-11-20T23:54:18Z",
         "liveContentChanges": 7,
         "stagedSeoTheme": "214526394759"
+      },
+      "run386": {
+        "date": "2026-12-03",
+        "details": "addendum386.buyPath",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
       }
     },
     {
@@ -33130,6 +33135,11 @@
           "screenshotByteIdentical": true
         },
         "productionWrites": 0
+      },
+      "run386": {
+        "date": "2026-12-03",
+        "details": "addendum386.mug",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
       }
     },
     {
@@ -45967,6 +45977,11 @@
         "shootingNote": "dropship/codex-handoff-20261018/runs/20261121-r278/PROJEKTOR-A-DREHNOTIZ.md",
         "salesQa": "dropship/codex-handoff-20261018/runs/20261121-r278/sales/BROWSER-LAUFZEIT.json",
         "evidence": "Four old projector posts confirmed, no documented same-UUID provider-only retry"
+      },
+      "run386": {
+        "date": "2026-12-03",
+        "details": "addendum386.social",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
       }
     },
     {
@@ -51714,6 +51729,14 @@
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/253da0e2740d64186d11f7348996e1a3e342e0cc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#abendlauf-am-2-dezember"
       ]
+    },
+    {
+      "revision": 386,
+      "at": "2026-12-03T07:18:44Z",
+      "summary": "Zwei Body-Produktseiten auf Deutsch und Französisch korrigiert. Beide Grössen der Fototasse im privaten französischen Druckdialog mit bytegleichen DE-/FR-Druckdateien geprüft. Drei bestehende Body-Posts, ein aus Produktfotos gebauter YouTube-Termin und sieben Tage ohne Folgetermine belegt.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+      ]
     }
   ],
   "salesGoal": {
@@ -53876,6 +53899,33 @@
             "localDate": "2026-11-28",
             "status": "AUTH_BLOCKED",
             "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/claude/luxestyle-status-tztnn1/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md"
+          },
+          "purchaseWatchEnded": true
+        }
+      }
+    },
+    {
+      "dateZurich": "2026-12-02",
+      "archivedByRun": "R386",
+      "record": {
+        "timezone": "Europe/Zurich",
+        "checkLogBeforeReading": true,
+        "metricsFlowAndBroadSalesMaxPerDay": 1,
+        "exception": "new_concrete_finding_with_recorded_reason",
+        "currentDayEvidenceDate": "2026-12-02",
+        "currentDayEvidenceKind": "R383_MORGENLAUF",
+        "currentDayEvidence": "Kanalwerte vom 25.11.–01.12. und Klaviyo-Authentifizierungsfehler heute erhoben. Am selben Tag nur mit konkret neuem Anlass wiederholen.",
+        "completedReports": {
+          "metricool": {
+            "localDate": "2026-12-02",
+            "range": "2026-11-25/2026-12-01",
+            "missingIsUnknown": true,
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
+          },
+          "klaviyo": {
+            "localDate": "2026-12-02",
+            "status": "AUTH_BLOCKED",
+            "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/d05325e9fd16db0ce0b89390de674c1212a50c92/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md"
           },
           "purchaseWatchEnded": true
         }
@@ -86956,5 +87006,118 @@
       "newCjReplySince14": false
     },
     "next": "Auf neue Cascade-Originale oder Rechte prüfen, sonst auf dem nächsten belegten Kaufweg weiterarbeiten. Öffentlicher französischer Fototassen-Druckdialog ist ein Freigabevorschlag."
+  },
+  "addendum386": {
+    "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md",
+    "marker": "[LUXESTYLE_R386_20261203_MORGENLAUF]",
+    "timezone": "Europe/Zurich",
+    "brandId": "6227837",
+    "shop": "94368563585",
+    "buyPath": {
+      "productIds": [
+        "15448108401025",
+        "15448108564865"
+      ],
+      "verifiedVariants": [
+        {
+          "id": "55874557247873",
+          "priceCHF": "29.90",
+          "image": "70640647799169"
+        },
+        {
+          "id": "55874558656897",
+          "priceCHF": "41.90",
+          "productImage": "69855651856769"
+        }
+      ],
+      "deFieldCount": 6,
+      "translationsFR": 13,
+      "publicReadbackCount": 4,
+      "bioCollection": "756379189639",
+      "bioAdded": false,
+      "block": "rueckhol-0907"
+    },
+    "mug": {
+      "productId": "15427282633089",
+      "unpublishedTheme": "213482963335",
+      "md5": "be27e21a0f2c7da8d15d44e6ac2ae60b",
+      "proofs": [
+        {
+          "variant": "55792263233921",
+          "printful": 1320,
+          "ml": 325,
+          "priceCHF": "22.90",
+          "sha256": "7509852275b901fa4c71a63504f75480b6502353b331c38a2f6a0304efb16a86"
+        },
+        {
+          "variant": "55792263266689",
+          "printful": 4830,
+          "ml": 444,
+          "priceCHF": "25.90",
+          "sha256": "46504187f7c29911df4ada577e44288cb02df49b111034f629628a49b2bdb959"
+        }
+      ],
+      "publicRollout": "owner_approval_pending",
+      "orderSubmitted": false
+    },
+    "social": {
+      "from": "2026-12-03",
+      "through": "2026-12-10",
+      "readWindowLocal": "08:07/08:11",
+      "publishedByOtherWorkflows": [
+        {
+          "channel": "instagram",
+          "id": 451860634,
+          "uuid": "6214974072590124847"
+        },
+        {
+          "channel": "facebook",
+          "id": 451860641,
+          "uuid": "5687416403289590236"
+        },
+        {
+          "channel": "tiktok",
+          "id": 451860805,
+          "uuid": "1589502449821827893"
+        }
+      ],
+      "pending": {
+        "channel": "youtube",
+        "id": 452013209,
+        "uuid": "-1035891859547535526",
+        "plannedLocal": "10:05",
+        "mediaSHA256": "89ed4f9233dfac6caff279ee63604b9f806bbfa262f7ff6a79d748d0114090e6",
+        "quality": "four_photo_slideshow",
+        "draft": false,
+        "autoPublish": true
+      },
+      "lastEveningCarousel": {
+        "id": 451663534,
+        "uuid": "-609986747702883163",
+        "dateLocal": "2026-12-02T22:36"
+      },
+      "allSixChannelsNoSlots": "2026-12-04/2026-12-10",
+      "missingToday": [
+        "threads",
+        "pinterest"
+      ],
+      "ownWrites": 0
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "variant": "67870931517831",
+      "newOriginals": false,
+      "newRights": false,
+      "approvedMP4": false,
+      "cut": "B zu A bei 4,0 s mit linker Kugel am selben Bildort"
+    },
+    "followups": {
+      "bfsNew": false,
+      "cjNew": false,
+      "dnsMatched": 4,
+      "cartCapture": "French cart popup reproduced, no activation or submissions",
+      "adsKeywordRead": "Windsor account limit"
+    },
+    "next": "Öffentliche FR-Fototasse mit neuer Hilfe nur nach Freigabe. Im nächsten regulären Lauf YouTube-UUID kanalweise zurücklesen. Bei neuen Cascade-Originalen §12 anwenden. Abgeschlossene Kaufwache ruhen lassen."
   }
 }

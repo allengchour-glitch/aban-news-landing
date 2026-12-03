@@ -1,3 +1,9 @@
+# R386 · Bodys im Shop und Druckprobe der Fototasse · 03.12.2026
+
+Zwei Body-Produktseiten auf Deutsch und Französisch korrigiert. Beide Grössen der Fototasse im privaten französischen Druckdialog mit bytegleichen DE-/FR-Druckdateien geprüft. Drei bestehende Body-Posts, ein aus Produktfotos gebauter YouTube-Termin und sieben Tage ohne Folgetermine belegt. Zur Freigabe steht die öffentliche Freischaltung des FR-Druckdialogs nur für diese Fototasse mit angepasstem Hilfetext. Der nächste reguläre Lauf kann den 10.05-Uhr-YouTube-Termin gezielt zurücklesen und neue Cascade-Originale oder Rechte prüfen. Tageszahlen und Klaviyo-Zugriffsstatus sind heute bereits erhoben. [Morgenbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md)
+
+[LUXESTYLE_R386_20261203_MORGENLAUF]
+
 # R385 · Schmuckständer und Druckhilfe der Fototasse · 02.12.2026
 
 Schmuckständer in DE und FR mit zwei verifizierten Farbvarianten korrigiert. Am Fototassen-Editor die zweisprachige Druckhilfe ergänzt. Der Abendabgleich bestätigt die fünf heutigen Auslieferungen aus bestehenden Abläufen. [Abendbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/253da0e2740d64186d11f7348996e1a3e342e0cc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261202.md#abendlauf-am-2-dezember)
