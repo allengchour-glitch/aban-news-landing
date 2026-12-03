@@ -408763,3 +408763,17 @@
 56099889086849	heben	71.90	72.90	58.38	2026-12-03	stretch-trainingsstab-mit-expander-623400
 56106753393025	heben	71.90	72.90	58.19	2026-12-03	motorrad-bausatz-608600
 56111313682817	heben	71.90	83.90	67.70	2026-12-03	usb-lade-rucksack-fur-laptops-277440
+56124520956289	heben	71.90	72.90	58.79	2026-12-03	diy-miniatur-cafe-tasting-cottage-059648
+67610905051527	heben	71.90	72.90	58.56	2026-12-03	feuchtigkeitsspendendes-hautpflege-set-603900
+56225346355585	heben	71.90	77.90	62.58	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031436167	heben	57.90	75.90	60.63	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031206791	sperren	30.90	70.90	56.51	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031239559	sperren	33.90	70.90	57.03	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031272327	sperren	33.90	70.90	57.14	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031305095	sperren	27.90	69.90	56.14	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031337863	sperren	26.90	69.90	55.84	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031370631	sperren	33.90	70.90	57.03	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031403399	sperren	30.90	70.90	56.67	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031468935	sperren	35.90	71.90	57.54	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67746031501703	sperren	27.90	69.90	56.00	2026-12-03	kleine-bausteine-fur-tragerfiguren-822400
+67665474945415	heben	71.90	72.90	58.29	2026-12-03	mini-bike-fitness-trainingsgerat-551680
