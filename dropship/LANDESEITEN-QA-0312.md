@@ -19,6 +19,8 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | Desktop-Raster springt von 4 auf 5 Spalten (CLS 0,28–0,33 auf Suche/Kollektionen) | Regel zusätzlich im `<head>` (stand am Ende eines 2,3-MB-Dokuments) → CLS 0,00–0,005 | `grid5_kopf_0312.py` | `--zurueck` |
 | Notizbuch-Beschreibung: «In Shop öffnest du …», «Printful nennt …» | 2 Sätze ersetzt, Editor-Block byte-gleich (vorher: `scratchpad/notizbuch_vorher.html`) | einmalig (productUpdate) | Satz zurücksetzen |
 | FR-Karte «Mini-projecteur 1080p» (DE ohne 1080p) | FR title/meta_title/body/meta_description von Hand nachgezogen | einmalig | — |
+| Lieferdatum im grünen Kasten bricht mitten in der Spanne um (8 von 8 Produktseiten), Filtername «kategorie» klein (jede Kollektion/Suche) | zwei CSS-Regeln im `<head>` (`white-space:nowrap`, `::first-letter`) | `kleinkram_css_0312.py` | `--zurueck` |
+| Service-Angaben widersprechen sich (Italiano nur auf der Versand-Seite, Antwortzeit «24h» vs «in der Regel»); Tracking-Abschnitt ohne Link | Versand-Seite (DE+FR) und Über-uns (DE) wie die Kontakt-Seite; Link `/pages/tracking` | `seiten_text_0312.py` (Ledger `dropship/seiten-text-0312.json`) | `--zurueck` |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)
