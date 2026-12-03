@@ -12,7 +12,7 @@ index 671a8a958b8ea6a850d676a870c68be1749c2913..6d7117fd776744389b0dcf200f26c026
 +}
 diff --git a/tools/trading/krypto_bot/daytrading_app_connection.js b/tools/trading/krypto_bot/daytrading_app_connection.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..6f5b0f1d32c2fbd8aa30ceca145fb306c40341d3
+index 0000000000000000000000000000000000000000..8ae53892c3660904465c55e9c68efc8308f7a79a
 --- /dev/null
 +++ b/tools/trading/krypto_bot/daytrading_app_connection.js
 @@ -0,0 +1,50 @@
@@ -36,7 +36,7 @@ index 0000000000000000000000000000000000000000..6f5b0f1d32c2fbd8aa30ceca145fb306
 +  <main>
 +    <h1>Verbindung zum Papierbot fehlt</h1>
 +    <p>Prüfe den SSH-Tunnel in Termux und tippe danach auf „Neu verbinden“. Den Dienststand auf Hetzner kann die App erst nach der Verbindung prüfen.</p>
-+    <form action="/#trade-desk" method="get">
++    <form action="/" method="get">
 +      <input type="hidden" name="app" value="reconnect">
 +      <button type="submit">Neu verbinden</button>
 +    </form>
@@ -67,7 +67,7 @@ index 0000000000000000000000000000000000000000..6f5b0f1d32c2fbd8aa30ceca145fb306
 +  })));
 +});
 diff --git a/tools/trading/krypto_bot/daytrading_start.py b/tools/trading/krypto_bot/daytrading_start.py
-index 1fce34a7c722fbc128bd0e78b5a7dbaa0f58f995..71c6bce9ba7817a3f9fad3a91488a09eb38d37c5 100644
+index 1fce34a7c722fbc128bd0e78b5a7dbaa0f58f995..1e21792e606ed50bb3d80f1fdda8fec91ea627b4 100644
 --- a/tools/trading/krypto_bot/daytrading_start.py
 +++ b/tools/trading/krypto_bot/daytrading_start.py
 @@ -22,6 +22,7 @@ MAX_REVIEW_BYTES = 1024 * 1024
@@ -78,16 +78,20 @@ index 1fce34a7c722fbc128bd0e78b5a7dbaa0f58f995..71c6bce9ba7817a3f9fad3a91488a09e
             "/daytrading_app_192.png": ("daytrading_app_192.png", "image/png"),
             "/daytrading_app_512.png": ("daytrading_app_512.png", "image/png"),
             "/daytrading_kern.js": ("daytrading_kern.js", "text/javascript"),
-@@ -256,7 +257,8 @@ class Seite(BaseHTTPRequestHandler):
+@@ -256,6 +257,13 @@ class Seite(BaseHTTPRequestHandler):
              self.end_headers()
              self.wfile.write(daten)
              return
--        datei = DATEIEN.get(self.path)
-+        page_path = '/' if self.path == '/?app=reconnect' else self.path
-+        datei = DATEIEN.get(page_path)
++        if self.path == '/?app=reconnect':
++            self.send_response(303)
++            self.send_header('Location', '/#trade-desk')
++            self.send_header('Cache-Control', 'no-store')
++            self.send_header('Content-Length', '0')
++            self.end_headers()
++            return
+         datei = DATEIEN.get(self.path)
          if datei is None:
              self.send_error(404)
-             return
 diff --git a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js b/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
 index 297a63af50c5ca81fab30cbcb45c7d819ed49c0b..4bd488b712b8952fd0fc6135be44f05d2efe0d06 100644
 --- a/tools/trading/krypto_bot/test_daytrading_autobot_browser.js
@@ -102,7 +106,7 @@ index 297a63af50c5ca81fab30cbcb45c7d819ed49c0b..4bd488b712b8952fd0fc6135be44f05d
    const {executionSettings}=await import(require('node:url').pathToFileURL(path.join(__dirname,'daytrading_settings.js')).href);
    const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])])):value;
 diff --git a/tools/trading/krypto_bot/test_daytrading_money_browser.js b/tools/trading/krypto_bot/test_daytrading_money_browser.js
-index 4669cf1909ac8e71e267509bb95639aad9d38e4f..a21e25aaa2a3dcdf8cc5db875139f5c46b78a17b 100644
+index 4669cf1909ac8e71e267509bb95639aad9d38e4f..d5ab8626bff4bb8e4261fe9f8c9738d1f930227e 100644
 --- a/tools/trading/krypto_bot/test_daytrading_money_browser.js
 +++ b/tools/trading/krypto_bot/test_daytrading_money_browser.js
 @@ -18,7 +18,7 @@ let browser;
@@ -124,7 +128,7 @@ index 4669cf1909ac8e71e267509bb95639aad9d38e4f..a21e25aaa2a3dcdf8cc5db875139f5c4
   const install=page.locator('#paper-app-install'),hint=page.locator('#paper-app-hint');
   await page.setViewportSize({width:320,height:900});
   await install.click();
-@@ -127,5 +124,24 @@ let browser;
+@@ -127,5 +124,28 @@ let browser;
   assert.equal(await page.locator('#money-equity').textContent(),'—');assert.equal(await page.locator('#money-winrate').textContent(),'—');
   assert.equal(await page.locator('#trades-winrate').textContent(),'—');assert.equal(await page.locator('#trades-fees').textContent(),'—');
   assert.equal(posts,0);assert.deepEqual(errors,[]);
@@ -143,9 +147,13 @@ index 4669cf1909ac8e71e267509bb95639aad9d38e4f..a21e25aaa2a3dcdf8cc5db875139f5c4
 + assert.equal(await appPage.locator('#money-equity').count(),0,'offline keine gespeicherte Gewinnanzeige');
 + assert.deepEqual(await appPage.evaluate(()=>caches.keys()),[]);
 + await appPage.screenshot({path:'/tmp/aban-paper-app-reconnect-mobile.png'});
++ const offlineRetry=appPage.waitForResponse(response=>response.url()===base+'/?app=reconnect');
++ await appPage.getByRole('button',{name:'Neu verbinden'}).click();
++ assert.equal((await offlineRetry).status(),503);
++ await appPage.waitForURL(base+'/?app=reconnect');
 + await appContext.setOffline(false);
 + await appPage.getByRole('button',{name:'Neu verbinden'}).click();
-+ await appPage.waitForURL(base+'/?app=reconnect#trade-desk');
++ await appPage.waitForURL(base+'/#trade-desk');
 + assert.ok(await appPage.locator('#desk-title').isVisible());
 + assert.deepEqual(await appPage.evaluate(()=>caches.keys()),[]);
 + console.log('ok Geldübersicht und Handy-App: Kapital, Abschlüsse, 320px, Verbindungsausfall, Wiederverbindung ohne gespeicherte Handelsdaten und keine Steuerbefehle');
