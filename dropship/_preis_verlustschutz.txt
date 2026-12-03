@@ -413838,3 +413838,4 @@
 55976055570817	heben	19.90	20.90	16.40	2026-12-03	lassiges-hoodie-kleid-mit-langen-armeln-608000
 55976055603585	heben	20.90	21.90	16.73	2026-12-03	lassiges-hoodie-kleid-mit-langen-armeln-608000
 55976055701889	heben	22.90	26.90	21.08	2026-12-03	lassiges-hoodie-kleid-mit-langen-armeln-608000
+56007880802689	heben	28.90	29.90	23.79	2026-12-03	usb-2-0-festplatten-dockingstation-mit-kartenl-950720

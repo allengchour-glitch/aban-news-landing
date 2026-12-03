@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 15:13 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 16:14 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 256 · **39 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 28, teilweise: 7, keine: 4; Preisspanne > 2×: 8) · 1 CJ-Variante: 216 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 255 · **38 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 27, teilweise: 7, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 216 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -9,7 +9,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Astronauten-Handyhülle mit 3D-Motiv (`astronaut-phone-case-298816`) | 96 | 96 | 1.2–1.2 | 15.90 | Light cyan-Iphone13, Light cyan-Iphone13pro, Light cyan-Iphone13promax, Light cyan-Iphone13mini |
 | Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`) | 90 | 90 | 2.07–7.08 | 21.90 | S484-1 Letter, S484-2 Letters, S484-3 Letters, S484-4 Letters |
 | Leder-Wickelarmband mit Edelstahl-Verschluss, braun (`schmuckband-mit-kristallanhanger-aus-edelstahl-143040`) | 90 | 90 | 0.67–0.91 | 19.90 | Black-1mm-40cm, Black-1mm-45cm, Black-1mm-50cm, Black-1mm-55cm |
-| Flanell-Sofabezug (`flanell-sofabezug-604200`) | 85 | 85 | 6.77–23.26 | 28.90 | Red-180x130cm , Red-180x150cm , Red-180x180cm , Red-180x200cm  |
 | Halskette mit Initialen – Kupfer, Kreuzkette (`halskette-mit-initialen-kupfer-kreuzkette-609400`) | 78 | 53 | 3.84–3.84 | 16.90 | Gold-A-January, Gold-A-February, Gold-A-March, Gold-B-January |
 | Mini-Reisekoffer mit Rollen für Reisen (`mini-reisekoffer-mit-rollen-fur-reisen-601000`) | 72 | 72 | 7.3–12.27 | 38.90 | Bright And White-2 Pull Rods High End Lining-Standard Model, Bright And White-2 Pull Rods High End Lining-Upgraded Version, Bright And White-2 Pull Rods-Standard Model, Bright And White-2 Pull Rods-Upgraded Version |
 | Panzerglas Schutzfolie für iPhone · 4er-Pack (`temperglast-schutzfolie-562240`) | 70 | 70 | 0.27–4.76 | 14.90 | Photo Color-IPhone X-1pc, Photo Color-IPhone XS-1pc, Photo Color-IPhone XR-1pc, Photo Color-IPhone XS Max-1pc |
