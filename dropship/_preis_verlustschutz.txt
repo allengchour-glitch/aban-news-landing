@@ -414043,3 +414043,11 @@
 56141216121217	heben	26.90	27.90	21.93	2026-12-03	sandalen-mit-doppelter-schnalle-606200
 56141216678273	heben	26.90	27.90	21.93	2026-12-03	sandalen-mit-doppelter-schnalle-606200
 56158411555201	heben	30.90	58.90	47.45	2026-12-03	pizzateller-aus-schwarznuss-7f9db1
+56065575485825	heben	17.90	21.90	17.07	2026-12-03	velo-frontlicht-aus-aluminiumlegierung-620100
+56065575518593	heben	17.90	20.90	16.10	2026-12-03	velo-frontlicht-aus-aluminiumlegierung-620100
+56065575551361	heben	27.90	37.90	30.46	2026-12-03	velo-frontlicht-aus-aluminiumlegierung-620100
+56131182100865	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
+56131182461313	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
+56131182821761	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
+56131183182209	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
+56131183542657	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
