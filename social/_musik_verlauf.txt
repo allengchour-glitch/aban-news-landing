@@ -622,3 +622,4 @@
 2026-12-03T05:45:47.000Z	luxe-epic-glamour.wav	48.65	mode	bildreel-weisser-kapuzen-shearling-mantel-631600	stimme:nein	fehler	quelle:bild
 2026-12-03T12:41:12.323Z	luxe-orchestra.wav	21.88	schmuck	cjreel-B2A24E6C-0A0F-424B-8F37-35A65667F1C6	stimme:nein	anteil
 2026-12-03T12:44:19.121Z	luxe-epic-hero.wav	5.72	schmuck	cjreel-1408267841773375488	stimme:nein	anteil
+2026-12-03T12:45:56.779Z	luxe-epic-herbst.wav	20.96	home	cjreel-1686684506264178688	stimme:nein	fehler
