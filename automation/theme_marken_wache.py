@@ -30,6 +30,19 @@ MARKEN = [
     ("sections/product-information.liquid", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste «Auswählen»: CSS-Block + Attribut data-lx-leiste (03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
     ("assets/sticky-add-to-cart.js", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste: eigene Wahl merken (#lxGewaehlt/#lxLabel, 03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
     ("layout/theme.liquid", "LX-FR-COOKIE-0312", "Cookie-Banner auf /fr/ französisch (03.12.2026, automation/fr_cookie_0312.py; Rückweg --zurueck)"),
+    # 03.12.2026 Top-Landeseiten-QA (dropship/LANDESEITEN-QA-0312.md) — jede Änderung mit Skript, Sicherung und --zurueck
+    ("layout/theme.liquid", "LX-GRID5-KOPF-0312", "5-Spalten-Regel des Desktop-Rasters im Kopf; ohne sie springt das Raster (CLS 0,3) — automation/grid5_kopf_0312.py"),
+    ("layout/theme.liquid", "LX-KLEINKRAM-0312", "Lieferdatum ohne Umbruch + Filtername «Kategorie» gross — automation/kleinkram_css_0312.py"),
+    ("layout/theme.liquid", "LX-RECPLATZ-0312", "«Ähnliche Produkte» reservieren ihre Höhe (CLS beim Nachladen) — automation/rec_platz_css_0312.py"),
+    ("layout/theme.liquid", "LX-DIGITAL-0312", "Warenkorb-Balken: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
+    ("layout/theme.liquid", "LX-DIGITAL2-0312", "Warenkorb-Balken: Geschenkkarte zählt nicht zur Gratis-Schwelle — automation/digital_korb_0312.py"),
+    ("snippets/cart-summary.liquid", "LX-DIGITAL-0312", "Warenkorb-Hinweis: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
+    ("snippets/cart-summary.liquid", "LX-DIGITAL2-0312", "Warenkorb-Hinweis: Geschenkkarte zählt nicht zur Gratis-Schwelle — automation/digital_korb_0312.py"),
+    ("templates/product.json", "LX-GESPERRT-LIEFER-0312", "gesperrte Personalisierung ohne «Bestelle jetzt»-Lieferbox — automation/gesperrt_liefer_0312.py"),
+    ("templates/product.json", "je nach Druckpartner dauert es 7–14 oder 10–20 Werktage", "Aufklapptext Druck-Lieferzeit ohne Widerspruch zum Datum — automation/druck_text_0312.py"),
+    ("sections/lux-assistent.liquid", "LX-LUXAS-NAV-0312", "Hilfe-Knopf über der Handy-Leiste — automation/luxas_nav_0312.py"),
+    ("sections/lx-collection-welten.liquid", "LX-INTRO-KUERZEN-0312", "Kollektions-Einleitung an der Satzgrenze — automation/kollektion_intro_0312.py"),
+    ("snippets/lx-intro-kuerzen.liquid", "truncatewords", "Baustein der Einleitungs-Kürzung vorhanden — automation/kollektion_intro_0312.py"),
 ]
 
 
