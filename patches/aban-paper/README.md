@@ -93,3 +93,14 @@ Getestete Basis ist `ccb2969586080f9b360cefe1d6514ae226d0c836` oder der Stand na
 git apply --check /pfad/zum/einstiegspruefung.patch
 git apply /pfad/zum/einstiegspruefung.patch
 ```
+
+## Letzter belegter Einstiegsfilter
+
+`letzter-einstiegsausschluss.patch` zeigt im Handy-Botstatus den jüngsten bestätigten Ausschluss aus den letzten 30 Journalereignissen. Zeitpunkt, Handelspaar, Strategie und der belegte Grund stammen aus dem gespeicherten Papierjournal. Die Anzeige folgt der Journalreihenfolge auch bei gleichen Zeitstempeln und bleibt bei veraltetem Live-Scan als datierter Eintrag verfügbar.
+
+Getestete Basis ist `70cbeb4b2e77857ed4189a8751f962d577ada960` oder der Stand nach Anwendung der acht vorigen Patches.
+
+```bash
+git apply --check /pfad/zum/letzter-einstiegsausschluss.patch
+git apply /pfad/zum/letzter-einstiegsausschluss.patch
+```

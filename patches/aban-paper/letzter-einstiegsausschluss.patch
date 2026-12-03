@@ -1,0 +1,466 @@
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.css b/tools/trading/krypto_bot/daytrading_remote_view.css
+index eb1e3f119ec6c31053cb71385766f0cdee318c0c..2736995b4ba8bb1a82a391a2fd771f12345a511f 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.css
++++ b/tools/trading/krypto_bot/daytrading_remote_view.css
+@@ -205,6 +205,31 @@ h2 {
+   border-color: var(--amber);
+ }
+ 
++.last-rejection {
++  margin: 11px 0;
++  padding-top: 10px;
++  border-top: 1px solid var(--line);
++  font-size: 11px;
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++}
++
++.last-rejection > strong {
++  display: block;
++  color: var(--muted);
++  font-weight: 600;
++}
++
++.last-rejection > p {
++  margin: 4px 0;
++}
++
++.last-rejection > time {
++  display: block;
++  color: var(--muted);
++  font-variant-numeric: tabular-nums;
++}
++
+ .connection::before {
+   content: "";
+   height: 6px;
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.html b/tools/trading/krypto_bot/daytrading_remote_view.html
+index 5999ba6babaf34a4beb99cac5b92c166ac57d0f3..a4d1a9257c51aa61ed27cd6e77f8b14ea23f1f62 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.html
++++ b/tools/trading/krypto_bot/daytrading_remote_view.html
+@@ -28,6 +28,12 @@
+       <p id="remote-decision-detail"></p>
+       <time id="remote-decision-time" hidden></time>
+     </div>
++    <div id="remote-last-rejection" class="last-rejection" aria-labelledby="remote-rejection-label" hidden>
++      <strong id="remote-rejection-label">Letzter Ausschluss im Journalausschnitt</strong>
++      <p id="remote-rejection-market"></p>
++      <p id="remote-rejection-reason"></p>
++      <time id="remote-rejection-time"></time>
++    </div>
+     <div class="refresh-row"><time id="remote-asof">Noch kein bestätigter Stand</time><button id="remote-refresh" type="button">Aktualisieren</button></div>
+   </section>
+   <section id="trade-overview" aria-labelledby="remote-result-title">
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.js b/tools/trading/krypto_bot/daytrading_remote_view.js
+index 59f6aca583b43105351b8fdc9e8971dc6ae3684e..4da3cb6f4f505fa881aee172f0cf4c8571a12602 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.js
++++ b/tools/trading/krypto_bot/daytrading_remote_view.js
+@@ -141,6 +141,42 @@ function renderDecision(decision) {
+   }
+ }
+ 
++function renderLastRejection(current) {
++  const reasons = {
++    profile:'Profilfilter', 'book-liquidity':'Sichtbare Orderbuchmenge',
++    'daily-risk':'Tagesrisikogrenze', capital:'Kapitalgrenze', parallel:'Grenze für parallele Trades'
++  };
++  const labels = {
++    causal:'Kurs nach Kerzenschluss', spread:'Spread', volume:'Volumen',
++    'cost-atr':'Kosten im Verhältnis zur ATR', volatility:'Volatilität', trend:'Trendrichtung',
++    'net-rr':'Netto-Chance/Risiko', 'stress-rr':'Chance/Risiko mit Slippage',
++    'book-liquidity':'Sichtbare Orderbuchmenge', 'paper-daily-risk':'Tagesrisikogrenze'
++  };
++  const value = current && record(data.lastRejection) ? data.lastRejection : null;
++  const valid = value && Number.isSafeInteger(value.at) && value.at > 0 && value.at <= data.asOf &&
++    symbol(value.symbol) && strategy(value.strategy) && typeof value.reason === 'string' &&
++    Object.hasOwn(reasons,value.reason) && Array.isArray(value.checks) && value.checks.length <= 10 &&
++    value.checks.every(check => typeof check === 'string' && Object.hasOwn(labels,check)) &&
++    new Set(value.checks).size === value.checks.length &&
++    (value.reason === 'profile' ? value.checks.every(check => !['book-liquidity','paper-daily-risk'].includes(check)) :
++      value.reason === 'book-liquidity' ? value.checks.length === 1 && value.checks[0] === 'book-liquidity' :
++      value.reason === 'daily-risk' ? value.checks.length === 1 && value.checks[0] === 'paper-daily-risk' :
++      value.checks.length === 0);
++  $('remote-last-rejection').hidden = !valid;
++  text('remote-rejection-market',valid ? value.symbol + ' · ' + names[value.strategy] : '');
++  const reason = valid ? reasons[value.reason] : '';
++  const checks = valid ? value.checks.map(check => labels[check]).filter(label => label !== reason) : [];
++  text('remote-rejection-reason',valid ? [reason,...checks].join(' · ') : '');
++  const time = $('remote-rejection-time');
++  if (valid) {
++    text('remote-rejection-time',stamp.format(value.at) + ' · Zürich');
++    time.dateTime = new Date(value.at).toISOString();
++  } else {
++    text('remote-rejection-time','');
++    time.removeAttribute('datetime');
++  }
++}
++
+ function renderHold(current, worker, now) {
+   const hold = current && record(data.hold) ? data.hold : null;
+   const valid = hold && hold.symbol === 'BTCUSDT' &&
+@@ -408,6 +444,7 @@ function render(now=Date.now()){
+       data.running?'Einstiege benötigen passende Signale und freie Risikolimits.':'Warte auf bestätigten Dienststart.');
+   text('remote-detail',detail);
+   renderDecision(decision);
++  renderLastRejection(current);
+   text('remote-asof',current?'Stand '+stamp.format(data.asOf)+' · Zürich':'Noch kein aktueller Stand');
+   if(current)$('remote-asof').dateTime=new Date(data.asOf).toISOString();else $('remote-asof').removeAttribute('datetime');
+   amount('remote-closed-net',current?data.closedNet:null,true);amount('remote-open-net',worker?data.openNet:null,true);
+diff --git a/tools/trading/krypto_bot/daytrading_remote_view.py b/tools/trading/krypto_bot/daytrading_remote_view.py
+index 3088d4e3c9cca344f1c8c10d5d0a704e1bf0792d..14df52b22b32fb80064fb71ec42f391cf4d82f24 100644
+--- a/tools/trading/krypto_bot/daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/daytrading_remote_view.py
+@@ -12,12 +12,14 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
+ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+ 
+ from daytrading_diagnose import diagnose
++from daytrading_remote_analysis import CHECKS
+ 
+ 
+ DASHBOARD = 'http://127.0.0.1:8781'
+ ROOT = Path(__file__).resolve().parent
+ MAX_RESPONSE = 2 * 1024 * 1024
+ STRATEGIES = {'cross', 'breakout', 'pullback', 'reversion'}
++FILTER_CHECKS = (*CHECKS, 'book-liquidity', 'paper-daily-risk')
+ ASSETS = {
+     '/': ('daytrading_remote_view.html', 'text/html; charset=utf-8'),
+     '/daytrading_remote_view.css': ('daytrading_remote_view.css', 'text/css; charset=utf-8'),
+@@ -255,11 +257,83 @@ def project_decision(state, as_of, now):
+     return decision
+ 
+ 
++def filter_rejection(payload, profile, at):
++    details = record(payload.get('filterDetails'))
++    candle, quote = count(details.get('candleTime')), count(details.get('quoteTime'))
++    raw = details.get('checks')
++    if (not isinstance(profile, str) or payload.get('profile') != profile or candle is None or quote is None or
++        not 0 < candle < quote <= at or
++        not isinstance(raw, list) or len(raw) > 32):
++        return None
++    seen, failed = set(), set()
++    for check in raw:
++        check = record(check)
++        code, passed = check.get('id'), check.get('passed')
++        if not isinstance(code, str) or code in seen or type(passed) is not bool:
++            return None
++        seen.add(code)
++        if not passed:
++            failed.add(code)
++    if raw and not failed:
++        return None
++    codes = [code for code in FILTER_CHECKS if code in failed]
++    if 'book-liquidity' in failed:
++        if failed != {'book-liquidity'} or not record(payload.get('entryLiquidity')):
++            return None
++        return 'book-liquidity', codes
++    if 'paper-daily-risk' in failed:
++        if failed != {'paper-daily-risk'} or not record(payload.get('dailyRisk')):
++            return None
++        return 'daily-risk', codes
++    return 'profile', codes
++
++
++def limit_rejection(payload):
++    slots = count(record(payload.get('parallel')).get('maxPositions'))
++    if not slots:
++        return None
++    if 'paperWallet' not in payload:
++        return 'parallel', []
++    if record(payload['paperWallet']).get('state') in ('active', 'waiting'):
++        return 'capital', []
++    return None
++
++
++def project_entry_rejection(state, dashboard):
++    events = state.get('events')
++    if not isinstance(events, list) or not 1 <= len(events) <= 30:
++        return None
++    ids = [count(record(event).get('id')) for event in events]
++    if (any(identifier is None or identifier == 0 for identifier in ids) or
++        ids[0] != count(state.get('journalLastId')) or any(a <= b for a, b in zip(ids, ids[1:]))):
++        return None
++    item = next((event for event in events if event.get('type') in ('filter', 'limit')), None)
++    if item is None:
++        return None
++    at = count(item.get('time'))
++    payload = record(item.get('data'))
++    symbol, strategy = payload.get('symbol'), payload.get('strategy')
++    if (at is None or not 0 < at <= dashboard['asOf'] or count(payload.get('time')) != at or
++        payload.get('type') != item['type'] or not isinstance(symbol, str) or
++        symbol not in {market['symbol'] for market in dashboard['markets']} or
++        not isinstance(strategy, str) or strategy not in STRATEGIES):
++        return None
++    if item['type'] == 'filter':
++        rejection = filter_rejection(payload, state.get('profile'), at)
++    else:
++        rejection = limit_rejection(payload)
++    if rejection is None:
++        return None
++    reason, checks = rejection
++    return {'at': at, 'symbol': symbol, 'strategy': strategy, 'reason': reason, 'checks': checks}
++
++
+ def read_snapshot():
+     state = read_paper_json('/api/autobot')
+     now = int(time.time() * 1000)
+     dashboard = project_status(state, now)
+     dashboard['decision'] = project_decision(state, dashboard['asOf'], now)
++    dashboard['lastRejection'] = project_entry_rejection(state, dashboard)
+     through = count(state.get('journalLastId'))
+     if through is not None and dashboard['closedTrades'] is not None:
+         try:
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+index 9e7d40b293cb8d427987493278849c82bd45e2fb..48247951a70b424391478d0e3b1cde591963cb1e 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
++++ b/tools/trading/krypto_bot/test_daytrading_remote_history_browser.js
+@@ -31,7 +31,7 @@ function holdSamples() {
+   const source = String.raw`
+ import json,sqlite3
+ from daytrading_hold import PaperHold
+-from daytrading_remote_view import project_status
++from daytrading_remote_view import project_status,project_entry_rejection
+ from test_daytrading_remote_view import fixture,NOW
+ state,_=fixture()
+ quote={'symbol':'BTCUSDT','bid':100,'ask':100.02,'time':NOW-1000,'bookRequestedAt':NOW-1200}
+@@ -56,6 +56,13 @@ hold.apply_quote(quote,NOW+1000,False)
+ result['off']=sample(NOW+1000)
+ hold.set_enabled(True)
+ result['waiting']=sample(NOW+1000)
++at=NOW-60000
++payload={'type':'filter','time':at,'symbol':'BTCUSDT','strategy':'breakout','profile':state['profile'],
++         'filterDetails':{'candleTime':at-2000,'quoteTime':at-1000,'checks':[
++             {'id':'volume','passed':False,'label':'private-fixture-label'},
++             {'id':'cost-atr','passed':False},{'id':'spread','passed':True}]}}
++state['events']=[{'id':state['journalLastId'],'type':'filter','time':at,'data':payload}]
++result['rejection']={'value':project_entry_rejection(state,project_status(state,NOW+1000)),'asOf':NOW+1000}
+ print(json.dumps(result))
+ db.close()
+ `;
+@@ -66,6 +73,7 @@ db.close()
+   assert.equal(samples.closing.hold.state, 'closing');
+   assert.equal(samples.off.hold.closedTrades, 1);
+   assert.equal(samples.waiting.hold.state, 'waiting');
++  assert.equal(samples.rejection.value.reason, 'profile');
+   return samples;
+ }
+ 
+@@ -83,6 +91,7 @@ async function checkHistory() {
+     let reportAvailable = true;
+     let holdMode = 'open';
+     let decisionMode = 'absent';
++    let rejectionMode = 'absent';
+     page.on('pageerror', error => errors.push(error.message));
+     await page.route('**/*', route => {
+       const request = route.request();
+@@ -118,6 +127,26 @@ async function checkHistory() {
+               decision.counts = {noSignal:8,profileBlocked:0,riskBlocked:0,nextCandle:0,candidate:0};
+             }
+           }
++          let lastRejection;
++          if (rejectionMode !== 'absent') {
++            lastRejection = {...samples.rejection.value,
++              at:asOf-(samples.rejection.asOf-samples.rejection.value.at)};
++            if (rejectionMode === 'empty-profile') lastRejection.checks = [];
++            if (rejectionMode === 'capital' || rejectionMode === 'parallel') {
++              lastRejection.reason = rejectionMode; lastRejection.checks = [];
++            }
++            if (rejectionMode === 'book-liquidity' || rejectionMode === 'daily-risk') {
++              lastRejection.reason = rejectionMode;
++              lastRejection.checks = [rejectionMode === 'daily-risk' ? 'paper-daily-risk' : 'book-liquidity'];
++            }
++            if (rejectionMode === 'future') lastRejection.at = asOf+1;
++            if (rejectionMode === 'unknown-reason') lastRejection.reason = 'private-fixture-label';
++            if (rejectionMode === 'unknown-check') lastRejection.checks = ['private-fixture-label'];
++            if (rejectionMode === 'duplicate') lastRejection.checks = ['volume','volume'];
++            if (rejectionMode === 'mismatch') lastRejection.reason = 'capital';
++            if (rejectionMode === 'malformed') lastRejection.strategy = {name:'breakout'};
++            if (rejectionMode === 'null') lastRejection = null;
++          }
+           return route.fulfill({json: {
+             available: true, paperOnly: true, asOf,
+             workerFresh: true, running: true, desiredRunning: true,
+@@ -126,7 +155,8 @@ async function checkHistory() {
+             wallet: null, positions: [], hold,
+             markets: ['BTCUSDT', 'ETHUSDT'].map(symbol => ({symbol, bid: null, ask: null, time: null})),
+             latestTrades: [], tradesAvailable: true,
+-            ...(decision === undefined ? {} : {decision})
++            ...(decision === undefined ? {} : {decision}),
++            ...(lastRejection === undefined ? {} : {lastRejection})
+           }});
+         }
+         if (url.pathname === '/api/remote-paper/history') {
+@@ -149,6 +179,7 @@ async function checkHistory() {
+     await page.goto(origin);
+     await page.getByText('Papierbot läuft', {exact: true}).waitFor();
+     assert.equal(await page.locator('#remote-decision').isHidden(), true, 'Alter Backendstand behält bestehende Anzeige.');
++    assert.equal(await page.locator('#remote-last-rejection').isHidden(), true, 'Ohne Ausschluss bleibt die Zeile vollständig verborgen.');
+     assert.equal(await page.locator('#remote-position-status').textContent(), 'Keine offenen Strategiepositionen.');
+     assert.equal(await page.locator('#remote-hold-state').textContent(), 'LONG offen');
+     assert.ok(await page.locator('#remote-hold-values').isVisible());
+@@ -190,6 +221,7 @@ async function checkHistory() {
+     }
+ 
+     decisionMode = 'observing';
++    rejectionMode = 'profile';
+     await page.locator('#remote-refresh').click();
+     await page.waitForFunction(() => document.getElementById('remote-decision').dataset.state === 'observing');
+     assert.equal(await page.locator('#remote-bot-state').textContent(), 'Papierbot läuft');
+@@ -197,6 +229,16 @@ async function checkHistory() {
+     assert.match(await page.locator('#remote-decision-detail').textContent(), /Strategie × Markt/);
+     assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /Profilfilter|Risikosperre|Signalkandidat/);
+     assert.ok(await page.locator('#remote-decision-time').isVisible());
++    assert.ok(await page.locator('#remote-last-rejection').isVisible());
++    assert.equal(await page.locator('#remote-rejection-market').textContent(), 'BTCUSDT · Ausbruch');
++    assert.match(await page.locator('#remote-rejection-reason').textContent(), /Kosten im Verhältnis zur ATR/);
++    assert.match(await page.locator('#remote-rejection-reason').textContent(), /Volumen/);
++    assert.doesNotMatch(await page.locator('#remote-rejection-reason').textContent(), /Spread|private-fixture-label/);
++    const rejectionAt = await page.locator('#remote-rejection-time').getAttribute('datetime');
++    const expectedTimestamp = new Intl.DateTimeFormat('de-CH', {
++      timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'
++    }).format(new Date(rejectionAt));
++    assert.equal(await page.locator('#remote-rejection-time').textContent(), expectedTimestamp+' · Zürich');
+     await page.evaluate(() => {
+       window.remoteTestNow = Date.now;
+       Date.now = () => window.remoteTestNow() + 11000;
+@@ -204,6 +246,8 @@ async function checkHistory() {
+     await page.waitForFunction(() => document.getElementById('remote-decision-label').textContent === 'Analyse nicht aktuell bestätigt');
+     assert.doesNotMatch(await page.locator('#remote-decision-detail').textContent(), /8 ohne Signal/);
+     assert.equal(await page.locator('#remote-decision-time').isHidden(), true);
++    assert.ok(await page.locator('#remote-last-rejection').isVisible(), 'Gespeicherter Ausschluss bleibt bei abgelaufenem Scan sichtbar.');
++    assert.match(await page.locator('#remote-rejection-reason').textContent(), /Kosten im Verhältnis zur ATR/);
+     await page.evaluate(() => {Date.now = window.remoteTestNow; delete window.remoteTestNow;});
+ 
+     decisionMode = 'mixed';
+@@ -213,6 +257,36 @@ async function checkHistory() {
+     assert.match(await page.locator('#remote-decision-detail').textContent(), /Prüfungen je Strategie × Markt\./);
+     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+     await page.locator('.status-panel').screenshot({path:'/tmp/aban-unterwegs-einstiegspruefung-320.png'});
++    await page.locator('.status-panel').screenshot({path:'/tmp/aban-unterwegs-letzter-ausschluss-320.png'});
++
++    for (const [mode,label] of [['empty-profile','Profilfilter'],['capital','Kapitalgrenze'],
++      ['parallel','Grenze für parallele Trades'],['book-liquidity','Sichtbare Orderbuchmenge'],
++      ['daily-risk','Tagesrisikogrenze']]) {
++      rejectionMode = mode;
++      await page.locator('#remote-refresh').click();
++      await page.waitForFunction(expected => document.getElementById('remote-rejection-reason').textContent === expected,label);
++      assert.ok(await page.locator('#remote-last-rejection').isVisible());
++    }
++    for (const mode of ['future','unknown-reason','unknown-check','duplicate','mismatch','malformed','null']) {
++      rejectionMode = mode;
++      await page.locator('#remote-refresh').click();
++      await page.waitForFunction(() => !document.getElementById('remote-refresh').disabled);
++      await page.locator('#remote-last-rejection').waitFor({state:'hidden'});
++      assert.equal(await page.locator('#remote-rejection-reason').textContent(), '');
++    }
++    rejectionMode = 'profile';
++    decisionMode = 'paused';
++    await page.locator('#remote-refresh').click();
++    await page.waitForFunction(() => document.getElementById('remote-decision').dataset.state === 'paused');
++    assert.ok(await page.locator('#remote-last-rejection').isVisible(), 'Ausschluss bleibt von einer Pause unabhängig.');
++    await page.evaluate(() => {
++      window.remoteTestNow = Date.now;
++      Date.now = () => window.remoteTestNow() + 21000;
++    });
++    await page.locator('#remote-last-rejection').waitFor({state:'hidden'});
++    assert.equal(await page.locator('#remote-rejection-time').getAttribute('datetime'), null);
++    await page.evaluate(() => {Date.now = window.remoteTestNow; delete window.remoteTestNow;});
++    rejectionMode = 'absent';
+ 
+     decisionMode = 'provider-wait';
+     await page.locator('#remote-refresh').click();
+@@ -277,7 +351,7 @@ async function checkHistory() {
+     assert.equal(reads, 2);
+     assert.deepEqual(unexpected, []);
+     assert.deepEqual(errors, []);
+-    console.log('ABAN Unterwegs: frische/abgelaufene Einstiegszähler, Anbieterwartefrist und Diagnosestatus; echte separate Hold-Projektion; Verlauf auf Abruf, Zeitraumwahl, neuer Abschluss, Ausfall, 320 Pixel.');
++    console.log('ABAN Unterwegs: echter projizierter Journalausschluss mit statischen Gründen, unabhängig von Scan/Pause und verborgen bei altem Dienststand; Einstiegsdiagnose, Hold, Verlauf, 320 Pixel.');
+   } finally {
+     await browser.close();
+   }
+diff --git a/tools/trading/krypto_bot/test_daytrading_remote_view.py b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+index 8c4e49e091a63574e0e47b8a75b34c4fc4cc9ef6..8c1ba1173efdcd7b98f07206234b1084a341c96a 100644
+--- a/tools/trading/krypto_bot/test_daytrading_remote_view.py
++++ b/tools/trading/krypto_bot/test_daytrading_remote_view.py
+@@ -66,6 +66,20 @@ def hold_fixture():
+             'positionKey': 'private'}
+ 
+ 
++def rejection_event(identifier=40, at=NOW - 5000, kind='filter'):
++    data = {'type': kind, 'time': at, 'symbol': 'BTCUSDT', 'strategy': 'breakout',
++            'message': 'raw-message', 'settingsHash': 'not-projected'}
++    if kind == 'filter':
++        data.update(profile='paper-test', filterDetails={
++            'candleTime': at - 500, 'quoteTime': at - 200,
++            'checks': [{'id': 'cost-atr', 'passed': False, 'label': 'raw-check-label'},
++                       {'id': 'spread', 'passed': True}, {'id': 'raw-future-code', 'passed': False}],
++            'metrics': {'raw-spread': 1.25}})
++    if kind == 'limit':
++        data['parallel'] = {'maxPositions': 8, 'openPositions': 8}
++    return {'id': identifier, 'time': at, 'type': kind, 'data': data}
++
++
+ def history_fixture(closed=None, created=NOW):
+     """Echtes Performance-Format aus synthetischen Abschlüssen mit Kontenabgleich."""
+     state, _ = fixture()
+@@ -103,10 +117,61 @@ class ProjectionTests(unittest.TestCase):
+         self.assertIs(result['workerFresh'], True)
+         self.assertIs(result['tradesAvailable'], True)
+         self.assertEqual(result['decision'], {'state': 'unconfirmed', 'scanAt': None, 'counts': None, 'retryUntil': None})
++        self.assertIsNone(result['lastRejection'])
+         self.assertEqual(result['markets'][1], {'symbol': 'ETHUSDT', 'bid': None, 'ask': None, 'time': None})
+         self.assertEqual(result['latestTrades'][0]['closed'], NOW - 60000)
+         self.assertNotRegex(json.dumps(result), 'controlToken|synthetic-sensitive|private|settings|positionKey')
+ 
++    def test_newest_recorded_rejection_uses_journal_order_and_only_allowlisted_fields(self):
++        state, page = fixture()
++        recent, older = rejection_event(identifier=39), rejection_event(identifier=38)
++        older['data']['symbol'] = 'ETHUSDT'
++        state['events'] = [rejection_event(kind='parallel-limit'), recent, older]
++        with patch.object(view.time, 'time', return_value=NOW / 1000), patch.object(view, 'read_paper_json', side_effect=[state, page]):
++            result = view.read_snapshot()
++        self.assertEqual(result['lastRejection'], {'at': recent['time'], 'symbol': 'BTCUSDT',
++                                                  'strategy': 'breakout', 'reason': 'profile', 'checks': ['cost-atr']})
++        self.assertEqual(result['decision']['state'], 'unconfirmed')
++        self.assertNotRegex(json.dumps(result), 'raw-message|raw-check-label|raw-future-code|raw-spread|not-projected')
++
++    def test_recorded_rejections_use_evidence_fields_instead_of_message_text(self):
++        for reason, kind, code, evidence in (
++            ('profile', 'filter', None, {}),
++            ('book-liquidity', 'filter', 'book-liquidity', {'entryLiquidity': {'remainingQuantity': None}}),
++            ('daily-risk', 'filter', 'paper-daily-risk', {'dailyRisk': {'limit': 20}}),
++            ('capital', 'limit', None, {'paperWallet': {'state': 'waiting'}}),
++            ('parallel', 'limit', None, {}),
++        ):
++            with self.subTest(reason=reason):
++                state, _ = fixture()
++                event = rejection_event(kind=kind)
++                event['data'].update(evidence)
++                if kind == 'filter':
++                    event['data']['filterDetails']['checks'] = [{'id': code, 'passed': False}] if code else []
++                state['events'] = [event]
++                confirmed = view.project_entry_rejection(state, view.project_status(state, NOW))
++                self.assertEqual(confirmed['reason'], reason)
++                self.assertEqual(confirmed['checks'], [code] if code else [])
++
++    def test_entry_rejection_with_inconsistent_latest_record_is_withheld(self):
++        for label, mutate in (
++            ('future time', lambda row: row.update(time=NOW + 1)),
++            ('unmatched time', lambda row: row['data'].update(time=NOW - 1)),
++            ('wrong type', lambda row: row['data'].update(type='limit')),
++            ('unconfigured market', lambda row: row['data'].update(symbol='DOGEUSDT')),
++            ('invalid strategy', lambda row: row['data'].update(strategy=[])),
++            ('unpinned head', lambda row: row.update(id=39)),
++            ('no causal quote', lambda row: row['data']['filterDetails'].update(quoteTime=NOW - 7000)),
++            ('ambiguous checks', lambda row: row['data']['filterDetails']['checks'].append({'id': 'cost-atr', 'passed': True})),
++            ('liquidity evidence missing', lambda row: row['data']['filterDetails'].update(checks=[{'id': 'book-liquidity', 'passed': False}])),
++        ):
++            with self.subTest(label=label):
++                state, _ = fixture()
++                latest = rejection_event()
++                mutate(latest)
++                state['events'] = [latest, rejection_event(identifier=38)]
++                self.assertIsNone(view.project_entry_rejection(state, view.project_status(state, NOW)))
++
+     def test_current_entry_reasons_are_aggregated_without_raw_gates_or_filters(self):
+         state, gates = decision_fixture()
+         gates[('BTCUSDT', 'cross')]['gate'] = 'PRIVATE_RISK_DETAIL'
