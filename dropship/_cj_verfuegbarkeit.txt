@@ -52953,3 +52953,5 @@ gid://shopify/Product/16612707467655	ok
 gid://shopify/Product/16612707500423	ok
 gid://shopify/Product/16612707533191	ok
 gid://shopify/Product/16612707565959	ok
+gid://shopify/Product/16612707631495	ok
+gid://shopify/Product/16612707697031	ok

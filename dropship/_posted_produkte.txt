@@ -729,3 +729,11 @@ slug:mandoline-zum-schneiden-und-zerkleinern-c759b0
 name:kristallperlenarmbandmitsiebenchakren
 pid:16756403700103
 slug:kristallperlenarmband-mit-sieben-chakren-67f1c6
+pid:1408267841773375488
+pid:16756403110279
+slug:verstellbares-armband-mit-susswasserperlen
+name:magnetischelevitationmondlampe
+pid:16756075069831
+slug:magnetische-levitation-mondlampe
+pid:16732147089799
+slug:weisser-kapuzen-shearling-mantel

@@ -69,3 +69,4 @@
 2026-11-27T12:50:25.218Z	kubanische-gliederkette-mit-strass-45-cm-629400	Schmuck & Accessoires	metricool:444336063	neu-eingetroffen	bild=roh
 2026-11-29T13:22:12.268Z	farbenfrohe-aromatherapie-lampe-fur-schreibtis-334848	Schlaf & Aromatherapie	metricool:446397734	hype-jetzt	bild=roh
 2026-12-01T13:35:48.441Z	rhinestone-kalenderuhr-fur-herren-980864	Herrenmode Schweiz	metricool:449420924	bestseller	bild=roh
+2026-12-03T13:45:00.043Z	weisser-kapuzen-shearling-mantel-631600	Sommerkleider & Damenmode 2026	metricool:452574609	hype-jetzt	bild=roh

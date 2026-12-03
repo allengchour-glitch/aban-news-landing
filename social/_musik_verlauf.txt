@@ -625,3 +625,4 @@
 2026-12-03T12:45:56.779Z	luxe-epic-herbst.wav	20.96	home	cjreel-1686684506264178688	stimme:nein	fehler
 2026-12-03T12:48:54.000Z	luxe-adventure-uplift.wav	45.12	allgemein	bildreel-silikon-gesichtsreinigungsburste-0787a2	stimme:nein	anteil	quelle:bild
 2026-12-03T12:49:51.000Z	luxe-epic-anime.wav	4.86	haustier	bildreel-fressnapf-aus-keramik-fur-haustiere-a94de9	stimme:nein	anteil	quelle:bild
+2026-12-03T13:47:10.873Z	luxe-epic-elegant.wav	38.1	home	cjreel-1783685442697699328	stimme:nein	anteil
