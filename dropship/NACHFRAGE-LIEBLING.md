@@ -1,10 +1,10 @@
-# Nachfrage-Lieblinge (automatisch, 2026-12-02 13:17 UTC)
+# Nachfrage-Lieblinge (automatisch, 2026-12-03 09:32 UTC)
 
 > `automation/nachfrage_liebling.py`: Produktseiten mit ≥2 Warenkorb- oder ≥1 Kassen-Sitzung (90 T, nur Menschen) → Tag `nachfrage-liebling` → Vorrang in allen Social-Queues (nach `kunden-liebling`).
 
 | Handle | Sitzungen | Warenkorb | Kasse | Status |
 |---|---:|---:|---:|---|
-| rizinusol-wickel-wiederverwendbar-bauch-nacken | 64 | 7 | 5 | ✅ Tag |
+| rizinusol-wickel-wiederverwendbar-bauch-nacken | 67 | 7 | 5 | ✅ Tag |
 | 2-teiliges-leinen-set-provence-hemd-wide-leg-hose | 51 | 2 | 2 | ✅ Tag |
 | shirt-zum-selbstgestalten | 17 | 2 | 2 | ✅ Tag |
 | led-wasserwellen-projektionsleuchte-677504 | 16 | 2 | 2 | ✅ Tag |
@@ -17,12 +17,12 @@
 | adventskalender-geschenkbox-603200 | 4 | 1 | 1 | — DRAFT |
 | polygel-nagelverlangerungs-kit-caefd5 | 2 | 1 | 1 | ✅ Tag |
 | waffel-und-kuchenform-fur-haushalt-557f6d | 2 | 1 | 1 | ✅ Tag |
-| bondi-blue-petpullover-fur-katzen-760576 | 1 | 1 | 1 | ✅ Tag |
-| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
-| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
-| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | ✅ Tag |
-| jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
-| scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
-| irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
 | nibosi-quarzuhr-mit-edelstahlband-e89d0a | 1 | 1 | 1 | — DRAFT |
 | y2k-harajuku-hoodie-mit-nieten-629700 | 1 | 1 | 1 | ✅ Tag |
+| bondi-blue-petpullover-fur-katzen-760576 | 1 | 1 | 1 | ✅ Tag |
+| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | ✅ Tag |
+| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
+| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
+| irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
+| scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
+| jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
