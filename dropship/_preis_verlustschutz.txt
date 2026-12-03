@@ -414051,3 +414051,8 @@
 56131182821761	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
 56131183182209	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
 56131183542657	heben	23.90	24.90	19.22	2026-12-03	herren-mesh-sneaker-atmungsaktiv-einfarbig-912064
+56203938267521	sperren	30.90	102.90	82.94	2026-12-03	bequemer-riesen-sitzsack-3918d2
+15522140619137	draft				2026-12-03	bequemer-riesen-sitzsack-3918d2
+56218251952513	sperren	30.90	83.90	67.86	2026-12-03	sofauberwurf-im-mittelalter-stil-628400
+15524079600001	draft				2026-12-03	sofauberwurf-im-mittelalter-stil-628400
+67618299085191	heben	29.90	34.90	27.28	2026-12-03	hundemantel-golden-retriever-labrador-anti-rab-246720
