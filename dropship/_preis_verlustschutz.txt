@@ -412290,3 +412290,11 @@
 56110910177665	heben	36.90	39.90	31.40	2026-12-03	gestepptes-baumwoll-homewear-shirt-mit-koi-pri-605200
 56110910210433	heben	36.90	39.90	31.40	2026-12-03	gestepptes-baumwoll-homewear-shirt-mit-koi-pri-605200
 56111368012161	heben	35.90	44.90	35.59	2026-12-03	leichtes-geschaftsbeutel-194880
+56130727412097	heben	36.90	48.90	38.98	2026-12-03	kuchenhelfer-set-12-teilig-silikon-waldgrun-349568
+55877817827713	heben	36.90	41.90	33.02	2026-12-03	gemuseschneider-mit-1-5l-behalter-490114
+56140723945857	heben	36.90	40.90	32.66	2026-12-03	freedom-outdoor-multifunktionale-eimertasche-114880
+56158885773697	heben	36.90	40.90	32.28	2026-12-03	beauty-set-lippenstift-lidschatten-nagellack-321344
+56197908595073	heben	36.90	51.90	41.66	2026-12-03	eiswurfelbehalter-aus-kristallglas-1650ml-327424
+67666021450119	heben	36.90	55.90	44.76	2026-12-03	rucksack-mit-lowen-gesicht-804480
+67673139937671	heben	36.90	55.90	44.76	2026-12-03	rucksack-mit-lowen-gesicht-804480
+67673139970439	heben	36.90	55.90	44.76	2026-12-03	rucksack-mit-lowen-gesicht-804480
