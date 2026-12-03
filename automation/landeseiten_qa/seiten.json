@@ -1,0 +1,567 @@
+{
+ "jobs": [
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/",
+   "url": "https://luxestyle.ch/",
+   "slug": "start",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/fr",
+   "url": "https://luxestyle.ch/fr",
+   "slug": "fr",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/cart",
+   "url": "https://luxestyle.ch/cart",
+   "slug": "cart",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/search?q=geschenk",
+   "url": "https://luxestyle.ch/search?q=geschenk",
+   "slug": "search-q-geschenk",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/faq",
+   "url": "https://luxestyle.ch/pages/faq",
+   "slug": "pages-faq",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/versand-lieferung",
+   "url": "https://luxestyle.ch/pages/versand-lieferung",
+   "slug": "pages-versand-lieferung",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/rueckgabe",
+   "url": "https://luxestyle.ch/pages/rueckgabe",
+   "slug": "pages-rueckgabe",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/kontakt-support",
+   "url": "https://luxestyle.ch/pages/kontakt-support",
+   "slug": "pages-kontakt-support",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/ueber-uns",
+   "url": "https://luxestyle.ch/pages/ueber-uns",
+   "slug": "pages-ueber-uns",
+   "kaufweg": false
+  },
+  {
+   "batch": "b1-start-rahmen",
+   "pfad": "/pages/groessentabelle",
+   "url": "https://luxestyle.ch/pages/groessentabelle",
+   "slug": "pages-groessentabelle",
+   "kaufweg": false
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "url": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "slug": "products-rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/thermo-strumpfhose-mit-fleece-futter-065536",
+   "url": "https://luxestyle.ch/products/thermo-strumpfhose-mit-fleece-futter-065536",
+   "slug": "products-thermo-strumpfhose-mit-fleece-futter-065536",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/heizbare-kuscheldecke-mit-armeln-und-kapuze-606000",
+   "url": "https://luxestyle.ch/products/heizbare-kuscheldecke-mit-armeln-und-kapuze-606000",
+   "slug": "products-heizbare-kuscheldecke-mit-armeln-und-kapuze-606000",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/elegante-damenbluse-mit-ruschen-und-knopfleist-606400",
+   "url": "https://luxestyle.ch/products/elegante-damenbluse-mit-ruschen-und-knopfleist-606400",
+   "slug": "products-elegante-damenbluse-mit-ruschen-und-knopfleist-6064",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/schwarzer-langmantel-mit-fellkragen-602100",
+   "url": "https://luxestyle.ch/products/schwarzer-langmantel-mit-fellkragen-602100",
+   "slug": "products-schwarzer-langmantel-mit-fellkragen-602100",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/langmantel-mit-fellkragen-in-camel-639400",
+   "url": "https://luxestyle.ch/products/langmantel-mit-fellkragen-in-camel-639400",
+   "slug": "products-langmantel-mit-fellkragen-in-camel-639400",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/warmes-fleece-pyjama-set-mit-kapuze-632900",
+   "url": "https://luxestyle.ch/products/warmes-fleece-pyjama-set-mit-kapuze-632900",
+   "slug": "products-warmes-fleece-pyjama-set-mit-kapuze-632900",
+   "kaufweg": true
+  },
+  {
+   "batch": "b2-produkte-kern",
+   "pfad": "/products/memory-nackenkissen-schmetterlingsform-2690ad",
+   "url": "https://luxestyle.ch/products/memory-nackenkissen-schmetterlingsform-2690ad",
+   "slug": "products-memory-nackenkissen-schmetterlingsform-2690ad",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/shirt-zum-selbstgestalten",
+   "url": "https://luxestyle.ch/products/shirt-zum-selbstgestalten",
+   "slug": "products-shirt-zum-selbstgestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/unisex-hoodie-selbst-gestalten",
+   "url": "https://luxestyle.ch/products/unisex-hoodie-selbst-gestalten",
+   "slug": "products-unisex-hoodie-selbst-gestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/tasse-zum-selbstgestalten",
+   "url": "https://luxestyle.ch/products/tasse-zum-selbstgestalten",
+   "slug": "products-tasse-zum-selbstgestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/buegeltransfer-selbst-gestalten",
+   "url": "https://luxestyle.ch/products/buegeltransfer-selbst-gestalten",
+   "slug": "products-buegeltransfer-selbst-gestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/hardcase-iphone®-hulle-mit-magsafe®-selbst-gestalten",
+   "url": "https://luxestyle.ch/products/hardcase-iphone%C2%AE-hulle-mit-magsafe%C2%AE-selbst-gestalten",
+   "slug": "products-hardcase-iphone-hulle-mit-magsafe-selbst-gestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/spiral-notizbuch-selbst-gestalten",
+   "url": "https://luxestyle.ch/products/spiral-notizbuch-selbst-gestalten",
+   "slug": "products-spiral-notizbuch-selbst-gestalten",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/luxestyle-gutschein",
+   "url": "https://luxestyle.ch/products/luxestyle-gutschein",
+   "slug": "products-luxestyle-gutschein",
+   "kaufweg": true
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/products/adventskalender-geschenkbox-603200",
+   "url": "https://luxestyle.ch/products/adventskalender-geschenkbox-603200",
+   "slug": "products-adventskalender-geschenkbox-603200",
+   "kaufweg": false
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/collections/selbst-gestalten",
+   "url": "https://luxestyle.ch/collections/selbst-gestalten",
+   "slug": "collections-selbst-gestalten",
+   "kaufweg": false
+  },
+  {
+   "batch": "b3-selbst-gestalten-spezial",
+   "pfad": "/pages/selbst-gestalten",
+   "url": "https://luxestyle.ch/pages/selbst-gestalten",
+   "slug": "pages-selbst-gestalten",
+   "kaufweg": false
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/reisebeutel-aus-rindsleder-44x20x28-cm-01ba7c",
+   "url": "https://luxestyle.ch/products/reisebeutel-aus-rindsleder-44x20x28-cm-01ba7c",
+   "slug": "products-reisebeutel-aus-rindsleder-44x20x28-cm-01ba7c",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "url": "https://luxestyle.ch/products/led-wasserwellen-projektionsleuchte-677504",
+   "slug": "products-led-wasserwellen-projektionsleuchte-677504",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/mauspad-mit-us-dollar-muster-40-60-cm-628900",
+   "url": "https://luxestyle.ch/products/mauspad-mit-us-dollar-muster-40-60-cm-628900",
+   "slug": "products-mauspad-mit-us-dollar-muster-40-60-cm-628900",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/usb-gewitterwolken-licht-mit-app-musik-sync-105984",
+   "url": "https://luxestyle.ch/products/usb-gewitterwolken-licht-mit-app-musik-sync-105984",
+   "slug": "products-usb-gewitterwolken-licht-mit-app-musik-sync-105984",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/weihnachts-dekoration-acryl-kristallzweig-612400",
+   "url": "https://luxestyle.ch/products/weihnachts-dekoration-acryl-kristallzweig-612400",
+   "slug": "products-weihnachts-dekoration-acryl-kristallzweig-612400",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/weihnachtsbaumdecke-mit-vergoldung-738496",
+   "url": "https://luxestyle.ch/products/weihnachtsbaumdecke-mit-vergoldung-738496",
+   "slug": "products-weihnachtsbaumdecke-mit-vergoldung-738496",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/kristall-tischlampe-mit-touch-funktion-775808",
+   "url": "https://luxestyle.ch/products/kristall-tischlampe-mit-touch-funktion-775808",
+   "slug": "products-kristall-tischlampe-mit-touch-funktion-775808",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/vintage-cap-heritage-washed-bestickt-unisex",
+   "url": "https://luxestyle.ch/products/vintage-cap-heritage-washed-bestickt-unisex",
+   "slug": "products-vintage-cap-heritage-washed-bestickt-unisex",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/plusch-alligator-fga88595",
+   "url": "https://luxestyle.ch/products/plusch-alligator-fga88595",
+   "slug": "products-plusch-alligator-fga88595",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/kostum-arabischer-scheich-fgss8904",
+   "url": "https://luxestyle.ch/products/kostum-arabischer-scheich-fgss8904",
+   "slug": "products-kostum-arabischer-scheich-fgss8904",
+   "kaufweg": true
+  },
+  {
+   "batch": "b4-produkte-deko-gadget-chlager",
+   "pfad": "/products/boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose",
+   "url": "https://luxestyle.ch/products/boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose",
+   "slug": "products-boho-resort-set-2-teilig-sommer-kollektion-2026-top",
+   "kaufweg": true
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/weihnachtspyjama-familie",
+   "url": "https://luxestyle.ch/collections/weihnachtspyjama-familie",
+   "slug": "collections-weihnachtspyjama-familie",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/weihnachten-2026",
+   "url": "https://luxestyle.ch/collections/weihnachten-2026",
+   "slug": "collections-weihnachten-2026",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/blitzversand-schweiz",
+   "url": "https://luxestyle.ch/collections/blitzversand-schweiz",
+   "slug": "collections-blitzversand-schweiz",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/spielzeug-ch-lager",
+   "url": "https://luxestyle.ch/collections/spielzeug-ch-lager",
+   "slug": "collections-spielzeug-ch-lager",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/premium-geschenke",
+   "url": "https://luxestyle.ch/collections/premium-geschenke",
+   "slug": "collections-premium-geschenke",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/geschenke-unter-50-franken",
+   "url": "https://luxestyle.ch/collections/geschenke-unter-50-franken",
+   "slug": "collections-geschenke-unter-50-franken",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/🎁-geschenke-bis-chf-30",
+   "url": "https://luxestyle.ch/collections/%F0%9F%8E%81-geschenke-bis-chf-30",
+   "slug": "collections-geschenke-bis-chf-30",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/hype-jetzt",
+   "url": "https://luxestyle.ch/collections/hype-jetzt",
+   "slug": "collections-hype-jetzt",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/collections/neu-eingetroffen",
+   "url": "https://luxestyle.ch/collections/neu-eingetroffen",
+   "slug": "collections-neu-eingetroffen",
+   "kaufweg": false
+  },
+  {
+   "batch": "b5-kollektionen-geschenk-weihnachten",
+   "pfad": "/pages/geschenkkarte-schweiz",
+   "url": "https://luxestyle.ch/pages/geschenkkarte-schweiz",
+   "slug": "pages-geschenkkarte-schweiz",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/pc-gaming",
+   "url": "https://luxestyle.ch/collections/pc-gaming",
+   "slug": "collections-pc-gaming",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/damen-jacken-kunstfell",
+   "url": "https://luxestyle.ch/collections/damen-jacken-kunstfell",
+   "slug": "collections-damen-jacken-kunstfell",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/herren-pullover-strick",
+   "url": "https://luxestyle.ch/collections/herren-pullover-strick",
+   "slug": "collections-herren-pullover-strick",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/wasserfester-schmuck",
+   "url": "https://luxestyle.ch/collections/wasserfester-schmuck",
+   "slug": "collections-wasserfester-schmuck",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/punk-gothic-schmuck",
+   "url": "https://luxestyle.ch/collections/punk-gothic-schmuck",
+   "slug": "collections-punk-gothic-schmuck",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/tier-pullover",
+   "url": "https://luxestyle.ch/collections/tier-pullover",
+   "slug": "collections-tier-pullover",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/make-up-sets",
+   "url": "https://luxestyle.ch/collections/make-up-sets",
+   "slug": "collections-make-up-sets",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/glaetteisen-locken-foehn",
+   "url": "https://luxestyle.ch/collections/glaetteisen-locken-foehn",
+   "slug": "collections-glaetteisen-locken-foehn",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/wohnen-dekoration",
+   "url": "https://luxestyle.ch/collections/wohnen-dekoration",
+   "slug": "collections-wohnen-dekoration",
+   "kaufweg": false
+  },
+  {
+   "batch": "b6-kollektionen-sortiment-a",
+   "pfad": "/collections/kuschel-heizdecken",
+   "url": "https://luxestyle.ch/collections/kuschel-heizdecken",
+   "slug": "collections-kuschel-heizdecken",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/products/elegante-damenbluse-mit-ruschen-und-knopfleist-606400",
+   "url": "https://luxestyle.ch/fr/products/elegante-damenbluse-mit-ruschen-und-knopfleist-606400",
+   "slug": "fr-products-elegante-damenbluse-mit-ruschen-und-knopfleist-6",
+   "kaufweg": true
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/products/boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose",
+   "url": "https://luxestyle.ch/fr/products/boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose",
+   "slug": "fr-products-boho-resort-set-2-teilig-sommer-kollektion-2026-",
+   "kaufweg": true
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/products/haltungskorrektur-fur-den-rucken-607000",
+   "url": "https://luxestyle.ch/fr/products/haltungskorrektur-fur-den-rucken-607000",
+   "slug": "fr-products-haltungskorrektur-fur-den-rucken-607000",
+   "kaufweg": true
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/products/unisex-hoodie-selbst-gestalten",
+   "url": "https://luxestyle.ch/fr/products/unisex-hoodie-selbst-gestalten",
+   "slug": "fr-products-unisex-hoodie-selbst-gestalten",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/collections/premium-geschenke",
+   "url": "https://luxestyle.ch/fr/collections/premium-geschenke",
+   "slug": "fr-collections-premium-geschenke",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+   "url": "https://luxestyle.ch/fr/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+   "slug": "fr-blogs-ratgeber-rizinusoel-wickel-anwendung-anleitung",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+   "url": "https://luxestyle.ch/blogs/ratgeber/rizinusoel-wickel-anwendung-anleitung",
+   "slug": "blogs-ratgeber-rizinusoel-wickel-anwendung-anleitung",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/blogs/ratgeber/weihnachtsgeschenke-2026-schweiz-ideen",
+   "url": "https://luxestyle.ch/blogs/ratgeber/weihnachtsgeschenke-2026-schweiz-ideen",
+   "slug": "blogs-ratgeber-weihnachtsgeschenke-2026-schweiz-ideen",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/pages/influencer-partner",
+   "url": "https://luxestyle.ch/pages/influencer-partner",
+   "slug": "pages-influencer-partner",
+   "kaufweg": false
+  },
+  {
+   "batch": "b7-fr-ratgeber-rest",
+   "pfad": "/policies/legal-notice",
+   "url": "https://luxestyle.ch/policies/legal-notice",
+   "slug": "policies-legal-notice",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/damen-jacken-kapuze",
+   "url": "https://luxestyle.ch/collections/damen-jacken-kapuze",
+   "slug": "collections-damen-jacken-kapuze",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/herren-jeans-destroyed",
+   "url": "https://luxestyle.ch/collections/herren-jeans-destroyed",
+   "slug": "collections-herren-jeans-destroyed",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/personalisierte-armbaender",
+   "url": "https://luxestyle.ch/collections/personalisierte-armbaender",
+   "slug": "collections-personalisierte-armbaender",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/creolen-ohrclips",
+   "url": "https://luxestyle.ch/collections/creolen-ohrclips",
+   "slug": "collections-creolen-ohrclips",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/sub-kueche",
+   "url": "https://luxestyle.ch/collections/sub-kueche",
+   "slug": "collections-sub-kueche",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/kostueme-ch-lager",
+   "url": "https://luxestyle.ch/collections/kostueme-ch-lager",
+   "slug": "collections-kostueme-ch-lager",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/tanz-ballettschuhe",
+   "url": "https://luxestyle.ch/collections/tanz-ballettschuhe",
+   "slug": "collections-tanz-ballettschuhe",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/wandbilder-wanddeko",
+   "url": "https://luxestyle.ch/collections/wandbilder-wanddeko",
+   "slug": "collections-wandbilder-wanddeko",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/kochutensilien-sets",
+   "url": "https://luxestyle.ch/collections/kochutensilien-sets",
+   "slug": "collections-kochutensilien-sets",
+   "kaufweg": false
+  },
+  {
+   "batch": "b8-kollektionen-sortiment-b",
+   "pfad": "/collections/wasserfester-schmuck?sort_by=price-ascending",
+   "url": "https://luxestyle.ch/collections/wasserfester-schmuck?sort_by=price-ascending",
+   "slug": "collections-wasserfester-schmuck-sort-by-price-ascending",
+   "kaufweg": false
+  }
+ ],
+ "batches": [
+  "b1-start-rahmen",
+  "b2-produkte-kern",
+  "b3-selbst-gestalten-spezial",
+  "b4-produkte-deko-gadget-chlager",
+  "b5-kollektionen-geschenk-weihnachten",
+  "b6-kollektionen-sortiment-a",
+  "b7-fr-ratgeber-rest",
+  "b8-kollektionen-sortiment-b"
+ ]
+}

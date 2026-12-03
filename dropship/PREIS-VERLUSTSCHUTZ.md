@@ -1,25 +1,20 @@
-# Preis-Verlustschutz — scharf 2026-12-03 08:26 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 08:31 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **16** · Varianten gehoben: **43** · gesperrt (Faktor > 2.0): 1
+- Produkte mit Anpassung: **10** · Varianten gehoben: **20** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.02× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 16 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 10 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Motorrad-Hecktasche, Grau | 57.90 | 47.46 | **58.90** | 1.02× |
-| Sauerteig Gärkorb & Backzubehör Set | 57.90 | 46.82 | **58.90** | 1.02× |
-| Baumwollkordel Deko-Wandbehang | 58.90 | 47.84 | **59.90** | 1.02× |
-| Multifunktionale Nylon-Reisetasche Schwarz | 58.90 | 47.65 | **59.90** | 1.02× |
-| Sofa-Überzug einfarbig, rutschfest | 57.90 | 47.54 | **58.90** | 1.02× |
-| Runder Keramikteller "Blue Creative" | 57.90 | 47.37 | **58.90** | 1.02× |
-| Retro Sandalen | 53.90 | 46.29 | **57.90** | 1.07× |
-| Mesh Bandeau-Minikleid mit Puffrock | 55.90 | 46.19 | **57.90** | 1.04× |
-| RC Schaumstoff-Flugzeug 2.4G | 57.90 | 47.17 | **58.90** | 1.02× |
-| Renn-Drift-Truck | 57.90 | 50.55 | **62.90** | 1.09× |
-| Tiger Panzer RC Modellbausatz | 57.90 | 47.00 | **58.90** | 1.02× |
-| Universeller Küchenhobel | 57.90 | 46.92 | **58.90** | 1.02× |
-| Retro-Sparkle-Oldtimer Spardose | 57.90 | 46.81 | **58.90** | 1.02× |
-| Boho Wandteppich Vorhang Beige | 57.90 | 47.49 | **58.90** | 1.02× |
-| Retro Wasserkocher mit Temperaturanzeige | 57.90 | 47.05 | **58.90** | 1.02× |
+| Verstellbares Keilkissen-Set · 3-teilig | 56.90 | 45.99 | **57.90** | 1.02× |
+| Universal Sofa-Bezug | 56.90 | 46.26 | **57.90** | 1.02× |
+| Autom. Futtermittelspender mit Zeitsteuerung | 56.90 | 46.58 | **57.90** | 1.02× |
+| Grosser Wachswärmer mit Digitalanzeige | 56.90 | 46.36 | **57.90** | 1.02× |
+| Canvas Rucksack für Outdoor, 20-35 l | 56.90 | 46.35 | **57.90** | 1.02× |
+| Wachs-Rucksack wasserdicht | 56.90 | 49.46 | **61.90** | 1.09× |
+| Laptop-Tasche mit Anti-Diebstahl-Sicherung | 56.90 | 46.07 | **57.90** | 1.02× |
+| Grosser Rucksack mit wasserdichtem Innenfutter | 56.90 | 46.00 | **57.90** | 1.02× |
+| Retro-Canvas-Rucksack für Männer – schwarz | 56.90 | 46.43 | **57.90** | 1.02× |
+| Gewebte Etiketten für Kleidung | 56.90 | 46.25 | **57.90** | 1.02× |
