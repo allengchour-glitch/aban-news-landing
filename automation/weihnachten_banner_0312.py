@@ -32,8 +32,8 @@ HG = "sections/header-group.json"
 SEK = "header_announcements_9jGBFp"
 BLOCK = "ls_announce_xmas"
 NACH_BLOCK = "ls_announce_3"          # der neue Block steht direkt dahinter (Vertrauenszeile bleibt die erste Meldung)
-TEXT = "🎄 Geschenke ab Schweizer Lager – meist in 2–3 Werktagen bei dir (genaues Lieferdatum auf der Produktseite)"
-LINK = "/collections/blitzversand-schweiz"
+TEXT = "🎄 Geschenke ab Schweizer Lager: Plüsch & Spielzeug meist in 2–3 Werktagen bei dir (genaues Lieferdatum auf der Produktseite)"
+LINK = "/collections/spielzeug-ch-lager"   # 03.12. (QA-Befund b5a-7): die Ankündigung führte auf Taschen/Partyware zuoberst — Plüsch & Spielzeug ab CH-Lager passen zum Geschenke-Versprechen
 SICH = os.path.join(HIER, "..", "theme_backup", "sections__header-group.json.vor-xmas-banner-0312")
 MAX_TEXT = 140
 
