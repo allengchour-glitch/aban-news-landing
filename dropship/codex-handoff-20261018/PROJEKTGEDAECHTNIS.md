@@ -1,3 +1,9 @@
+# R388 · Abendbeiträge, Velohelme und private Posterprobe · 03.12.2026
+
+Perlenarmband, Mondlampe und Shaker auf Deutsch und Französisch korrigiert. Zwei französische Velohelm-Kategorien berichtigt. Zwei matte Posterformate im privaten Theme bis zur Druckdatei geprüft. Zehn Auslieferungen bestehender Abläufe bestätigt, fünf davon seit 14 Uhr. Nach Freigabe nur die beiden geprüften matten Postergrössen öffentlich übernehmen. Beim nächsten regulären Lauf Cascade nach §12 prüfen. Fehlt neues Material, den ersten noch deutsch angezeigten Kinderhelm auf dem FR-Kaufweg prüfen. Bio-Aufnahme für die zwei Abendprodukte erst bei eindeutiger Lieferausführung. [Abendbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember)
+
+[LUXESTYLE_R388_20261203_ABENDLAUF]
+
 # R387 · Mandoline im Bio-Regal und Druckformat des Posters · 03.12.2026
 
 Mandoline aus TikTok im Bio-Regal an erste Stelle gesetzt und die Produktseite auf Deutsch und Französisch korrigiert. Französischen Poster-Kaufweg sowie Originalmasse berichtigt. Für die matten Grössen 30 × 40 und A2 eine Korrektur der Druckfläche mit aktuellen Printful-Vorlagen privat getestet. Zwei weitere Beiträge aus bestehenden Abläufen wurden ausgeliefert. Beim nächsten regulären Lauf neue Originale und Rechte zu Cascade prüfen. Für die öffentliche Druckflächenänderung am Poster steht die Freigabe aus. [Nachmittagsbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember)

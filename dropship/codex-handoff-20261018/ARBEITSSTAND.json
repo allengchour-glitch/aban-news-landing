@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 387,
-  "updatedAt": "2026-12-03T13:19:00Z",
+  "revision": 388,
+  "updatedAt": "2026-12-03T18:08:39Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -6673,6 +6673,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
         "details": "addendum387.buyPath"
+      },
+      "run388": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
+        "details": "addendum388.buyPath"
       }
     },
     {
@@ -33150,6 +33155,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
         "details": "addendum387.pod"
+      },
+      "run388": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
+        "details": "addendum388.pod"
       }
     },
     {
@@ -39487,6 +39497,11 @@
         "at": "2026-11-28T22:36:07Z",
         "scope": "FR-Kaufweg für faltbaren Doppelnapf; Titel, SEO, Beschreibung und Farben",
         "report": "https://github.com/allengchour-glitch/aban-news-landing/blob/13bf12d6dbd240f81e986d5b5673fcc21bbeb571/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261128.md#grundpreise-für-sechs-lippenstiftfarben-und-französischer-doppelnapf"
+      },
+      "run388": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
+        "details": "addendum388.collections"
       }
     },
     {
@@ -45997,6 +46012,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
         "details": "addendum387.social"
+      },
+      "run388": {
+        "date": "2026-12-03",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
+        "details": "addendum388.social"
       }
     },
     {
@@ -51759,6 +51779,14 @@
       "summary": "Mandoline aus TikTok im Bio-Regal an erste Stelle gesetzt und die Produktseite auf Deutsch und Französisch korrigiert. Französischen Poster-Kaufweg sowie Originalmasse berichtigt. Für die matten Grössen 30 × 40 und A2 eine Korrektur der Druckfläche mit aktuellen Printful-Vorlagen privat getestet.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember"
+      ]
+    },
+    {
+      "revision": 388,
+      "at": "2026-12-03T18:08:39Z",
+      "summary": "Perlenarmband, Mondlampe und Shaker auf Deutsch und Französisch korrigiert. Zwei französische Velohelm-Kategorien berichtigt. Zwei matte Posterformate im privaten Theme bis zur Druckdatei geprüft. Zehn Auslieferungen bestehender Abläufe bestätigt, fünf davon seit 14 Uhr.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember"
       ]
     }
   ],
@@ -87283,5 +87311,201 @@
     "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/5565109e738bdcdd5d2dbab50c23453b69b29c9a/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#nachmittagslauf-am-3-dezember",
     "marker": "[LUXESTYLE_R387_20261203_NACHMITTAG]",
     "next": "Bei Freigabe die matten Poster 30 × 40 und A2 noch im unveröffentlichten Theme auf tatsächlichen Ausschnitt und Druckdatei testen, dann über den bestehenden Freigabeweg ausrollen. Cascade weiter nach §12. Tagesberichte vom Morgen verwenden."
+  },
+  "addendum388": {
+    "date": "2026-12-03",
+    "scope": "Abend",
+    "shop": "94368563585",
+    "brandId": "6227837",
+    "timezone": "Europe/Zurich",
+    "buyPath": {
+      "products": [
+        {
+          "id": "16756403110279",
+          "variant": "68391479738759",
+          "priceCHF": "16.90",
+          "deFields": 4,
+          "frFields": 4,
+          "hasProduct": false,
+          "reason": "2PCS vs. einzelnes Armband im Film, Farbzuordnung offen."
+        },
+        {
+          "id": "16756075069831",
+          "variant": "68388621746567",
+          "priceCHF": "109.90",
+          "deFields": 4,
+          "frFields": 4,
+          "hasProduct": false,
+          "reason": "Nur eine Standardvariante zu Fotos mit 14 und 18 cm sowie verschiedenen Sockeln."
+        },
+        {
+          "id": "16745122824583",
+          "name": "Elektrischer Shaker mit 650 ml",
+          "blueCHF": "30.90",
+          "otherThreeCHF": "31.90",
+          "frFields": 9,
+          "shortStillOld": true
+        }
+      ],
+      "shelf": {
+        "id": "756379189639",
+        "size": 44,
+        "first": "16755864273287",
+        "publicRoutes": [
+          "/ig",
+          "/tt"
+        ],
+        "fullOrderConfirmed": true,
+        "eveningWrite": false
+      }
+    },
+    "collections": {
+      "frUpdates": [
+        {
+          "id": "756155351431",
+          "handle": "velohelme-kinder"
+        },
+        {
+          "id": "756155318663",
+          "handle": "velohelme"
+        }
+      ],
+      "fields": [
+        "body_html",
+        "meta_title",
+        "meta_description"
+      ],
+      "priorH1Retained": true,
+      "nextPublicFRProductHandle": "velohelm-marienkafer-fur-kinder-84ceff"
+    },
+    "social": {
+      "from": "2026-12-03",
+      "through": "2026-12-10",
+      "publishedByExistingRoutines": {
+        "instagram": 2,
+        "facebook": 2,
+        "tiktok": 3,
+        "youtube": 2,
+        "pinterest": 1,
+        "threads": 0
+      },
+      "publishedSinceAfternoon": [
+        {
+          "localTime": "14.54",
+          "channel": "Pinterest",
+          "product": "Weisser Kapuzenmantel",
+          "id": "452574609",
+          "uuid": "9022963594701784888",
+          "url": "https://www.pinterest.es/pin/1111333645587216354",
+          "state": "PUBLISHED"
+        },
+        {
+          "localTime": "16.05",
+          "channel": "YouTube",
+          "product": "Kristallperlenarmband",
+          "id": "452511642",
+          "uuid": "-2916061907601175676",
+          "url": "https://www.youtube.com/shorts/I8kqOnLZ0rY",
+          "state": "PUBLISHED"
+        },
+        {
+          "localTime": "18.05",
+          "channel": "Instagram",
+          "product": "Verstellbares Perlenarmband",
+          "id": "452570752",
+          "uuid": "2767240634888438391",
+          "url": "https://www.instagram.com/reel/DgfpCrchlJQ/",
+          "state": "PUBLISHED"
+        },
+        {
+          "localTime": "18.05",
+          "channel": "Facebook",
+          "product": "Verstellbares Perlenarmband",
+          "id": "452570760",
+          "uuid": "-118644705570173792",
+          "url": "https://facebook.com/reel/2972546943099374",
+          "state": "PUBLISHED"
+        },
+        {
+          "localTime": "18.05",
+          "channel": "TikTok",
+          "product": "Schwebende Mondlampe",
+          "id": "452572059",
+          "uuid": "8874849343256546962",
+          "url": "https://www.tiktok.com/@luxestyle.ch/video/7715127503701937447",
+          "state": "PUBLISHED"
+        }
+      ],
+      "futureAllSixNoSlots": "2026-12-04/2026-12-10",
+      "newCandidateClips": 2,
+      "bothRightsAndMusicUnverified": true,
+      "ownWrites": 0
+    },
+    "pod": {
+      "scope": "Private, unassigned test view",
+      "themeId": "213482963335",
+      "role": "UNPUBLISHED",
+      "storefrontPreview": "https://luxestyle.ch/fr/products/poster-zum-selbstgestalten?variant=55791753298305&view=luxe-poster-test-0312&preview_theme_id=213482963335&pb=0#lspod-start",
+      "material": "Matt",
+      "formats": [
+        {
+          "variant": "55791753298305",
+          "label": "30 × 40 cm",
+          "priceCHF": "27.90",
+          "png": [
+            3543,
+            4724
+          ],
+          "maxEdgeErrorCssPx": 0.57,
+          "sha256": "c58c87098127de9b61bd9bd736fb1f2a1b1ba7ec1a59489e1e512b8509f8a158"
+        },
+        {
+          "variant": "55791753396609",
+          "label": "A2",
+          "priceCHF": "28.90",
+          "png": [
+            4961,
+            7016
+          ],
+          "maxEdgeErrorCssPx": 1,
+          "sha256": "5fd1a42e5662c4f49d3a4fa0c213bdb3b32d2d1f33b41d6514394a2bd4844a32"
+        }
+      ],
+      "publicChange": false,
+      "printTest": false,
+      "submittedOrder": false
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "variant": "67870931517831",
+      "priceCHF": "26.90",
+      "driveIntakeEmpty": true,
+      "newRights": false,
+      "newOriginals": false,
+      "approvedMaster": false,
+      "takeC": {
+        "frames": [
+          300,
+          375,
+          449
+        ],
+        "sourceFrames": [
+          30,
+          105,
+          179
+        ],
+        "newInstruction": "Reflexionen auf linker Kugel und Tropfen mit matter Karte ums Objektiv prüfen."
+      }
+    },
+    "other": {
+      "dailyMetricoolAndKlaviyo": "R386 reused",
+      "klaviyoReport": "unknown / UNAUTHORIZED",
+      "newBfsUidReply": false,
+      "newCjPhotoRightsReply": false,
+      "purchaseWatchQueried": false
+    },
+    "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
+    "marker": "[LUXESTYLE_R388_20261203_ABENDLAUF]",
+    "next": "Nach Freigabe nur die beiden geprüften matten Postergrössen öffentlich übernehmen. Beim nächsten regulären Lauf Cascade nach §12 prüfen. Fehlt neues Material, den ersten noch deutsch angezeigten Kinderhelm auf dem FR-Kaufweg prüfen. Bio-Aufnahme für die zwei Abendprodukte erst bei eindeutiger Lieferausführung."
   }
 }
