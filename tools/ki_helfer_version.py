@@ -18,7 +18,7 @@ def main():
     pruefen = "--pruefen" in sys.argv
     v = {d: version(d) for d in DATEIEN}
     falsch = 0
-    for html in sorted(glob.glob("ki-helfer*.html")):
+    for html in sorted(glob.glob("ki-helfer*.html") + glob.glob("vorlage*.html")):
         s = open(html, encoding="utf-8").read()
         neu = s
         for d, h in v.items():

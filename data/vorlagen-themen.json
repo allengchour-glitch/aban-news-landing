@@ -1,0 +1,482 @@
+[
+ {
+  "slug": "offerte-maler",
+  "titel": "Offerte schreiben als Maler: Vorlage und Beispiel",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-coiffeur",
+  "titel": "Offerte schreiben als Coiffeur: Vorlage und Beispiel",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-elektriker",
+  "titel": "Offerte schreiben als Elektriker: Vorlage und Beispiel",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-restaurant",
+  "titel": "Offerte schreiben als Restaurant: Vorlage und Beispiel",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-garage",
+  "titel": "Offerte schreiben als Garage: Vorlage und Beispiel",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-treuhand",
+  "titel": "Offerte schreiben als Treuhand: Vorlage und Beispiel",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-schreiner",
+  "titel": "Offerte schreiben als Schreiner: Vorlage und Beispiel",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-sanitaer",
+  "titel": "Offerte schreiben als Sanitär: Vorlage und Beispiel",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-reinigung",
+  "titel": "Offerte schreiben als Reinigung: Vorlage und Beispiel",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "offerte-gartenbau",
+  "titel": "Offerte schreiben als Gartenbau: Vorlage und Beispiel",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "offerte",
+  "werkzeug": "offerte"
+ },
+ {
+  "slug": "nachfassen-maler",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Maler",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-coiffeur",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Coiffeur",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-elektriker",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Elektriker",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-restaurant",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Restaurant",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-garage",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Garage",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-treuhand",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Treuhand",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-schreiner",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Schreiner",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-sanitaer",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Sanitär",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-reinigung",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Reinigung",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "nachfassen-gartenbau",
+  "titel": "Nachfass-Mail nach einer Offerte: Vorlage für Gartenbau",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "nachfassen",
+  "werkzeug": "nachfassen"
+ },
+ {
+  "slug": "preis-einwand-maler",
+  "titel": "«Zu teuer»: so antwortest du als Maler auf Preis-Einwände",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-coiffeur",
+  "titel": "«Zu teuer»: so antwortest du als Coiffeur auf Preis-Einwände",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-elektriker",
+  "titel": "«Zu teuer»: so antwortest du als Elektriker auf Preis-Einwände",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-restaurant",
+  "titel": "«Zu teuer»: so antwortest du als Restaurant auf Preis-Einwände",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-garage",
+  "titel": "«Zu teuer»: so antwortest du als Garage auf Preis-Einwände",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-treuhand",
+  "titel": "«Zu teuer»: so antwortest du als Treuhand auf Preis-Einwände",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-schreiner",
+  "titel": "«Zu teuer»: so antwortest du als Schreiner auf Preis-Einwände",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-sanitaer",
+  "titel": "«Zu teuer»: so antwortest du als Sanitär auf Preis-Einwände",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-reinigung",
+  "titel": "«Zu teuer»: so antwortest du als Reinigung auf Preis-Einwände",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "preis-einwand-gartenbau",
+  "titel": "«Zu teuer»: so antwortest du als Gartenbau auf Preis-Einwände",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "preis-einwand",
+  "werkzeug": "einwand"
+ },
+ {
+  "slug": "schlechte-bewertung-maler",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Maler",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-coiffeur",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Coiffeur",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-elektriker",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Elektriker",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-restaurant",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Restaurant",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-garage",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Garage",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-treuhand",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Treuhand",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-schreiner",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Schreiner",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-sanitaer",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Sanitär",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-reinigung",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Reinigung",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "schlechte-bewertung-gartenbau",
+  "titel": "Antwort auf eine schlechte Google-Bewertung: Vorlage für Gartenbau",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "schlechte-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-maler",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Maler",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-coiffeur",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Coiffeur",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-elektriker",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Elektriker",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-restaurant",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Restaurant",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-garage",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Garage",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-treuhand",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Treuhand",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-schreiner",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Schreiner",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-sanitaer",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Sanitär",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-reinigung",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Reinigung",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "gute-bewertung-gartenbau",
+  "titel": "Danke sagen auf eine gute Google-Bewertung: Vorlage für Gartenbau",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "gute-bewertung",
+  "werkzeug": "bewertung"
+ },
+ {
+  "slug": "terminabsage-maler",
+  "titel": "Termin absagen oder verschieben: Mustertext für Maler",
+  "branche": "Malerbetrieb",
+  "branche_kurz": "maler",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-coiffeur",
+  "titel": "Termin absagen oder verschieben: Mustertext für Coiffeur",
+  "branche": "Coiffeursalon",
+  "branche_kurz": "coiffeur",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-elektriker",
+  "titel": "Termin absagen oder verschieben: Mustertext für Elektriker",
+  "branche": "Elektroinstallateur",
+  "branche_kurz": "elektriker",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-restaurant",
+  "titel": "Termin absagen oder verschieben: Mustertext für Restaurant",
+  "branche": "Restaurant",
+  "branche_kurz": "restaurant",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-garage",
+  "titel": "Termin absagen oder verschieben: Mustertext für Garage",
+  "branche": "Autogarage",
+  "branche_kurz": "garage",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-treuhand",
+  "titel": "Termin absagen oder verschieben: Mustertext für Treuhand",
+  "branche": "Treuhandbüro",
+  "branche_kurz": "treuhand",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-schreiner",
+  "titel": "Termin absagen oder verschieben: Mustertext für Schreiner",
+  "branche": "Schreinerei",
+  "branche_kurz": "schreiner",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-sanitaer",
+  "titel": "Termin absagen oder verschieben: Mustertext für Sanitär",
+  "branche": "Sanitärbetrieb",
+  "branche_kurz": "sanitaer",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-reinigung",
+  "titel": "Termin absagen oder verschieben: Mustertext für Reinigung",
+  "branche": "Reinigungsfirma",
+  "branche_kurz": "reinigung",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ },
+ {
+  "slug": "terminabsage-gartenbau",
+  "titel": "Termin absagen oder verschieben: Mustertext für Gartenbau",
+  "branche": "Gartenbaufirma",
+  "branche_kurz": "gartenbau",
+  "art": "terminabsage",
+  "werkzeug": "mail"
+ }
+]
