@@ -36,6 +36,7 @@ MARKEN = [
     ("layout/theme.liquid", "LX-RECPLATZ-0312", "«Ähnliche Produkte» reservieren ihre Höhe (CLS beim Nachladen) — automation/rec_platz_css_0312.py"),
     ("layout/theme.liquid", "LX-BESCH-H2-0312", "h2 der Produktbeschreibung kleiner als der Produkttitel — automation/besch_h2_0312.py"),
     ("sections/lx-collection-details.liquid", "LX-DETAILS-ICON-0312", "Aufklapp-Symbol der Zeile «Mehr über …» am Kollektionsende — automation/details_icon_0312.py"),
+    ("blocks/buy-buttons.liquid", "D’abord, personnalisez votre article", "französischer Kaufknopf-Ersatz für Designzwang-Produkte (/fr) — automation/fr_designzwang_0312.py"),
     ("layout/theme.liquid", "LX-DIGITAL-0312", "Warenkorb-Balken: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
     ("layout/theme.liquid", "LX-DIGITAL2-0312", "Warenkorb-Balken: Geschenkkarte zählt nicht zur Gratis-Schwelle — automation/digital_korb_0312.py"),
     ("snippets/cart-summary.liquid", "LX-DIGITAL-0312", "Warenkorb-Hinweis: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
