@@ -119,6 +119,7 @@
   }
   function einblenden() {
     var el = $$(".kh-rein"); if (!el.length) return;
+    if (!RUHIG && "IntersectionObserver" in window) document.body.classList.add("kh-js");
     if (RUHIG || !("IntersectionObserver" in window)) { el.forEach(function (x) { x.classList.add("da"); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("da"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     el.forEach(function (x) { io.observe(x); });
