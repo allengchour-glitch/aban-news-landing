@@ -31,7 +31,11 @@ pause() { echo "PAUSE: $1 — nächster Versuch über den 2-h-Anspruch des Aufse
 echo "START $(date -u +%FT%TZ): Fortura-Bestand"   # Marke für still_gestorben() im Aufseher
 NEU=/tmp/fortura_feed_neu.csv
 if ! bash automation/fortura_fetch_feed.sh "$NEU"; then
-  pause "Feed-Abruf gescheitert (Zugang in /tmp/fortura_env.sh?) — nichts geschrieben"; exit 2
+  # 03.12.2026: der WAHRE Grund aus fortura_fetch_feed.sh (/tmp/fortura_fetch.grund: Server nicht erreichbar / Login abgelehnt /
+  # Antwort kein JSON …). Vorher stand hier fest «Zugang in /tmp/fortura_env.sh?» — falsch, wenn der Lieferanten-Server die
+  # Verbindung zurücksetzt (ab 03.12. 04:29 UTC). Fehlt die Grund-Datei (altes Skript, anderer Abbruch), bleibt der alte Hinweis.
+  GRUND=$(head -c 200 /tmp/fortura_fetch.grund 2>/dev/null | tr '\n\t' '  ') || GRUND=""
+  pause "Feed-Abruf gescheitert: ${GRUND:-Grund unbekannt (Zugang in /tmp/fortura_env.sh?)}"; exit 2
 fi
 # Der neue Feed ersetzt den alten erst nach geglücktem Download (fortura_image_backfill & Co. lesen /tmp/fortura_feed.csv).
 cp "$NEU" /tmp/fortura_feed.csv

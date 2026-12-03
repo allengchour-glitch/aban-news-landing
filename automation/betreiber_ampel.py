@@ -1028,7 +1028,7 @@ def fortura_bestand_alter():
         try:
             pz = open("/tmp/fortura_bestand.pause", encoding="utf-8").read().strip()
             if pz and pz[:19] > t.strftime("%Y-%m-%dT%H:%M:%S"):
-                pause = f" · PAUSE seit {pz[11:16]} UTC: {pz[21:111]}"
+                pause = f" · PAUSE seit {pz[11:16]} UTC: {pz[21:181]}"   # 03.12.2026: 90 → 160 Zeichen, damit der wahre Grund («Server setzt Verbindung zurück …, nicht die Zugangsdaten») nicht abgeschnitten wird
         except OSError:
             pass
         if h > 30:

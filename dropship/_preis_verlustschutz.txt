@@ -413864,3 +413864,7 @@
 55874200174977	heben	28.90	29.90	23.52	2026-12-03	damen-bikini-set-203969
 55874200207745	heben	28.90	29.90	23.52	2026-12-03	damen-bikini-set-203969
 56074387423617	heben	28.90	30.90	24.56	2026-12-03	gimbal-mit-gesichtsverfolgung-und-kuhlfunktion-624900
+56080847176065	heben	28.90	29.90	23.25	2026-12-03	grosser-computer-rucksack-fur-alltag-reisen-606300
+67652250960263	heben	28.90	29.90	23.25	2026-12-03	grosser-computer-rucksack-fur-alltag-reisen-606300
+67652250993031	heben	28.90	29.90	23.25	2026-12-03	grosser-computer-rucksack-fur-alltag-reisen-606300
+56086934880641	heben	28.90	29.90	23.44	2026-12-03	xilan-kiefer-katzen-hangebrucke-mit-kletternes-465216
