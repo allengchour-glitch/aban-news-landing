@@ -1,0 +1,170 @@
+[
+ [
+  "gid://shopify/DeliveryMethodDefinition/1108712784257",
+  "name",
+  "ef6691545d2c5523efed00424407cb261aeb0037d165ca5792f7f8bac3381362",
+  "Standard",
+  "Livraison standard"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1108903461249",
+  "name",
+  "0f12fe8282229b9c7745409a045be0e0acc9a1d065ce3f1d9c2e90542228e33a",
+  "[Free Shipping]",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1527737287047",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1538225242503",
+  "name",
+  "e8991874eed8cfbdcdc46ecde03d5c4ab48a9d7794d990d0894d7f2a3cfc8504",
+  "Standard Liechtenstein",
+  "Livraison standard Liechtenstein"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1539826778503",
+  "name",
+  "ef6691545d2c5523efed00424407cb261aeb0037d165ca5792f7f8bac3381362",
+  "Standard",
+  "Livraison standard"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1539826811271",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1539826844039",
+  "name",
+  "e8991874eed8cfbdcdc46ecde03d5c4ab48a9d7794d990d0894d7f2a3cfc8504",
+  "Standard Liechtenstein",
+  "Livraison standard Liechtenstein"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540167238023",
+  "name",
+  "ef6691545d2c5523efed00424407cb261aeb0037d165ca5792f7f8bac3381362",
+  "Standard",
+  "Livraison standard"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540167270791",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540167303559",
+  "name",
+  "e8991874eed8cfbdcdc46ecde03d5c4ab48a9d7794d990d0894d7f2a3cfc8504",
+  "Standard Liechtenstein",
+  "Livraison standard Liechtenstein"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540193485191",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540193517959",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1540193550727",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1546074521991",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1546074554759",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/DeliveryMethodDefinition/1583637856647",
+  "name",
+  "cfed9bbc6e854b9b8ba20a2ede6d7bcb8dc507b79edcd74eac65d56714efad41",
+  "Kostenloser Versand",
+  "Livraison gratuite"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeSectionGroup/header-group?theme_id=214565814663",
+  "section.sections/header-group.json.header_announcements_9jGBFp.ls_announce_gk.text:3h4ahquwwkmxt",
+  "a4179809219d18644a1fb8839ab9c5426b74b8a0d9cf1284334d17478a502d79",
+  "🎁 Geschenkkarte ab CHF 25 – kommt sofort per E-Mail, ideal für kurzfristige Geschenke",
+  "🎁 Carte cadeau dès CHF 25 – envoyée aussitôt par e-mail, idéale pour les cadeaux de dernière minute"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/cart?theme_id=214565814663",
+  "section.cart.json.cart-section.cart-page-title.title:ffson5e94pnq",
+  "d6de36e1cfbb892cadbc1a3dd1fc871b53f0935256a1b1e4ab3d2c06fe325320",
+  "Warenkorb",
+  "Panier"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/cart?theme_id=214565814663",
+  "section.cart.json.product_list_NNFgcy.static-header__product_list_text_fifeh4.text:27h7qdg4ek6cv",
+  "d4b1dea50be6517d0f1cb2279f5a52af527a6e8ff40e6703b0c8e91e131e35f5",
+  "<h3>Das könnte dir auch gefallen</h3>",
+  "<h3>Cela pourrait aussi vous plaire</h3>"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/cart?theme_id=214565814663",
+  "section.cart.json.product_list_NNFgcy.static-header__product_list_button_eibbma.label:2bkjyggphdm8f",
+  "d8612756c353d2bf56ef7bf905e15dd954f7b50e6dfe6ac3f42dac302abb4e47",
+  "Alle anzeigen",
+  "Tout afficher"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/404?theme_id=214565814663",
+  "section.404.json.main.text_GqmVFf.text:2i368gao346xo",
+  "0e31a2738f6372be404b48f29af2e59fa5a555a80ff624a851e8e57060cada41",
+  "<h1>Seite nicht gefunden</h1>",
+  "<h1>Page introuvable</h1>"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/404?theme_id=214565814663",
+  "section.404.json.main.text_Ua9XAW.text:10io0lm5gwd3m",
+  "43f0fb45d55e9cb420342be7e2f12e7d4075daecf55a7637ed699a1c909c93d9",
+  "<p>Der Link ist womöglich fehlerhaft oder die Seite wurde entfernt.</p>",
+  "<p>Le lien est peut-être erroné ou la page a été supprimée.</p>"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/404?theme_id=214565814663",
+  "section.404.json.main.button_PAQMwR.label:30ry970vkw0bt",
+  "327b96bead1334fdfecdccb05f89419f3f7399f0671d294220907d5085ce83e1",
+  "Weiter einkaufen",
+  "Continuer vos achats"
+ ],
+ [
+  "gid://shopify/OnlineStoreThemeJsonTemplate/page.contact?theme_id=214565814663",
+  "section.page.contact.json.form.contact_form_UwiCkQ__submit-button.label:1691dx6kcaglv",
+  "0527c3584b1a437b0f26a67c48d017f8c6da0e1d41924a7be33732709631c44f",
+  "Anfrage senden",
+  "Envoyer la demande"
+ ]
+]
