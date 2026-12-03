@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 07:47 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 08:52 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 161 · **96 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 79, teilweise: 11, keine: 6; Preisspanne > 2×: 28) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 157 · **92 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 75, teilweise: 11, keine: 6; Preisspanne > 2×: 28) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -66,7 +66,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Stahlarmbanduhr mit Kalender und Wasserdichtigkeit (`stahlarmbanduhr-mit-kalender-und-wasserdichtig-cef343`) | 5 | 5 | 4.7–4.7 | 16.90 | G001 Blue Silver Chain, G001Rose gold black chain, G001 White Silver Chain, G001 Black Silver Chain |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
-| Geometrischer Cashmere-Schal 130x150 cm (`geometrischer-cashmere-schal-130x150-cm-63bdc9`) | 5 | 5 | 5.17–5.17 | 19.90 | Indian bright red, Indian green, Indian blue, Indian navy blue |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Gebets- und Dankbarkeits-Notizbuch (`gebets-und-dankbarkeits-notizbuch-604100`) | 4 | 4 | 2.1–6.3 | 30.90 | PrayerJournal-1PCS, Pink-1PCS, Pink-2PCS, Pink-3PCS |
 | Digitaler Sprachrekorder Schlüsselanhänger (`digitaler-sprachrekorder-schlusselanhanger-a5a62e`) | 4 | 0 | 16.29–21.33 | 31.90 | Sliver-64GB, Black-32GB, Sliver-32GB, Black-64GB |
@@ -76,7 +75,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
-| Holzoptik-Uhrendreher für mechanische Uhren (`holzoptik-uhrendreher-fur-mechanische-uhren-615700`) | 4 | 4 | 50.0–50.0 | 168.90 | US-Walnut wood, EU-Walnut wood, UK-Walnut wood, AU-Walnut wood |
 | Solarrucksack mit faltbarem Tagesrucksack (`solarrucksack-mit-faltbarem-tagesrucksack-648064`) | 3 | 3 | 23.88–23.88 | 42.90 | Red, Light Grey, Water Blue |
 | Malerroboter für Kinder – Lernhilfe beim Zeichnen (`malerroboter-fur-kinder-lernhilfe-beim-zeichne-a476ac`) | 3 | 3 | 49.42–49.42 | 89.90 | English version-USB, Standard version-USB, Ultimate version-USB |
 | Ergonomische kabelgebundene Maus mit RGB (`ergonomische-kabelgebundene-maus-mit-rgb-298646`) | 3 | 3 | 12.11–14.81 | 29.90 | Innocence, Symphony, Standard |
@@ -100,5 +98,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
-| USB Silikon Nachtlicht mit Aufladefunktion (`usb-silikon-nachtlicht-mit-aufladefunktion-816896`) | 2 | 2 | 4.32–4.32 | 16.90 | 1.3W-Pink, 1.3W-Green |
-| Wasserdichte Silikon-Gesichtsreinigungsbürste (`wasserdichte-silikon-gesichtsreinigungsburste-1c829a`) | 2 | 2 | 3.39–3.39 | 16.90 | Pink, Blue |

@@ -27,6 +27,8 @@ Werkzeug (Sitzungsordner, nach dem Lauf nach `automation/landeseiten_qa/` kopier
 | «Personalisiertes Boho Foto-Wandbild»: Text verlangt Foto-Upload, Formular hat kein Feld (0 Bestellungen) | DRAFT + Tag `personalisierung-ohne-upload-0312` (in `cj_versand_ch_revive.RISIKO`, damit kein Rückholer es aktiviert) | einmalig | Status ACTIVE, sobald ein Upload-Weg steht |
 | FR-Ankündigungsleiste: heutige Weihnachts-Meldung deutsch, 2 Links auf deutsche Pfade, 4 Zeilen veraltet | 7 FR-Übersetzungen (Text + Link `xmas`, Link `gk`, Zeilen 1/3/4/5) | `fr_banner_0312.py` | zusätzlich unter neuem Schlüssel; nach Rückbau 25.12. wirkungslos |
 | «Neuheiten 2026» versprach «alle Produkte der letzten 7 Tage» (25'787 Treffer, Regel Tag `neuheit` wird nie abgeräumt) | Satz ehrlich umformuliert («Neuheiten … Neue Artikel kommen laufend dazu»), alt/neu in `dropship/landeseiten-qa-0312-neuheiten-text.json` | einmalig (collectionUpdate) | Text aus der JSON zurück |
+| 4 Haltungs-/Rückenstützen als «Hautpflege» typisiert (Beauty-Brotkrume, Kosmetik-Regeln greifen) | Typ → «Sport & Outdoor», Tags beauty/hautpflege/pflege/skincare entfernt (alt: `dropship/landeseiten-qa-0312-haltung-typen.json`); Jugend-Gurt: Bild «Correct the spine …» gelöscht (`…-jugend-vorher.json`) | einmalig | Typ/Tags aus der JSON |
+| Buchstaben-Armband: «Im Lieferumfang ist eine Halskette enthalten» (nicht belegbar) | Satz entfernt (alt/neu `dropship/landeseiten-qa-0312-armband-text.json`) | einmalig | Text aus der JSON |
 | Ankündigungsbalken-Text/-Link | neuer Text, Link `/collections/spielzeug-ch-lager` | `weihnachten_banner_0312.py` | `--zurueck` |
 
 ## Offen (Messung stand, Umsetzung wartet)

@@ -1,26 +1,24 @@
-# Preis-Verlustschutz — scharf 2026-12-03 08:49 UTC
+# Preis-Verlustschutz — scharf 2026-12-03 08:53 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **16** · Varianten gehoben: **23** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.02× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 16 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **14** · Varianten gehoben: **25** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.08× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 14 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Elegantes Damen-Sommerkleid im französischen Sti | 51.90 | 44.71 | **55.90** | 1.08× |
-| Sandwich-Toaster für leichtes Frühstück | 52.90 | 42.90 | **53.90** | 1.02× |
-| Leichter Wanderrucksack mit Signalpfeife | 52.90 | 43.08 | **53.90** | 1.02× |
-| Faltbares Schneidebrett aus Kunststoff | 52.90 | 42.89 | **53.90** | 1.02× |
-| Kabelloser Staubbläser | 52.90 | 43.35 | **53.90** | 1.02× |
-| Maifan Stein Steak- und Omelettpfanne | 52.90 | 42.94 | **53.90** | 1.02× |
-| Sieben-teiliger Pflege-Set für Gesicht | 52.90 | 43.09 | **53.90** | 1.02× |
-| Holzbausteine mit Pflanzen-Einlagen aus Acryl ·  | 36.90 | 33.06 | **41.90** | 1.14× |
-| Wasserdichter Camping-Rucksack | 52.90 | 45.58 | **56.90** | 1.08× |
-| Wasserdichte Fahrradtasche für Gepäckträger, 18– | 52.90 | 42.69 | **53.90** | 1.02× |
-| Sportrucksack mit Nass- und Trockenfach | 52.90 | 43.32 | **53.90** | 1.02× |
-| Outdoor Wasserdichter Rucksack 30×15×46 cm | 52.90 | 42.70 | **53.90** | 1.02× |
-| Leichter Rollkoffer mit 20 Zoll | 52.90 | 42.89 | **53.90** | 1.02× |
-| Winkelschleifer-Ständer | 52.90 | 42.79 | **53.90** | 1.02× |
-| Gamecontroller mit Hall-Effekt-Trigger und Dual- | 52.90 | 42.97 | **53.90** | 1.02× |
-| Wachs-Schmelzer aus Schmiedeeisen für Aromathera | 52.90 | 42.98 | **53.90** | 1.02× |
+| 3D Schmetterlingskleid mit Taillengürtel | 50.90 | 44.08 | **54.90** | 1.08× |
+| 3D Puzzle "Ruolai Arcade" (148 Teile) | 51.90 | 41.94 | **52.90** | 1.02× |
+| Haarentferner für den ganzen Körper | 51.90 | 42.78 | **53.90** | 1.04× |
+| Elegantes trägerloses Tencel-Kleid | 51.90 | 44.55 | **55.90** | 1.08× |
+| Vintage Leinenkleid im French-Stil | 45.90 | 40.15 | **49.90** | 1.09× |
+| Multifunktionaler Business Rucksack für Herren | 51.90 | 42.08 | **52.90** | 1.02× |
+| Multifunktionaler Business-Reise-Rucksack | 51.90 | 42.58 | **52.90** | 1.02× |
+| Outdoor Reise-Rucksack, gross | 51.90 | 41.94 | **52.90** | 1.02× |
+| Antihaft-Wok – Induktion & Gasherd Universal | 48.90 | 39.71 | **49.90** | 1.02× |
+| Piratenschiff «Black Pearl» Bausteine | 51.90 | 41.94 | **52.90** | 1.02× |
+| Klimmzug-Dreieckgriff für Kabelzugmaschinen | 51.90 | 41.91 | **52.90** | 1.02× |
+| Fitnessstange für vielseitiges Training | 51.90 | 41.95 | **52.90** | 1.02× |
+| Tarnmuster Jacke | 51.90 | 42.86 | **53.90** | 1.04× |
+| Vakuumversiegelungsgerät für Lebensmittel | 51.90 | 42.20 | **52.90** | 1.02× |

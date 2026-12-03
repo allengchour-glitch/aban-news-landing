@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 07:45 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 08:52 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 182 · **121 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 93, teilweise: 26, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 181 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 26, keine: 2; Preisspanne > 2×: 18) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -56,7 +56,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kinder-Buchweizenkissen aus Baumwolle (`kinder-buchweizenkissen-aus-baumwolle-605000`) | 16 | 12 | 2.09–2.82 | 21.90 | Red Squinting Bear-Pillowcase, Red Squinting Bear-Pillowcase Buckwheat Hull, Green Squinting Bear-Pillowcase, Green Squinting Bear-Pillowcase Buckwheat Hull |
 | Handgemachtes Press-on Nägel Set (`handgemachtes-press-on-nagel-set-610100`) | 16 | 16 | 2.57–2.57 | 16.90 | Short Square-XS, Short Square-S, Short Square-M, Short Square-L |
 | Faltbares Anti-Mückennetz für Babys & Kleinkinder (`faltbares-anti-muckennetz-fur-babys-kleinkinde-616200`) | 14 | 14 | 5.27–6.08 | 35.90 | Pink Space Rabbit-98x55x60cm, Pink Space Rabbit-120X60x65cm, Pink Space Rabbit-128x65x70cm, Gray Space Rabbit Purple-98x55x60cm |
-| GPS-Halsband für Katzen mit Cartoon-Muster (`gps-halsband-fur-katzen-mit-cartoon-muster-619500`) | 13 | 13 | 4.21–5.47 | 19.90 | Collar Black Black Locator-For Apple, Collar Black White Locator-For Apple, Collar Pink Black Locator-For Apple, Collar Pink White Locator-For Apple |
 | Nordisches Kissenbezug-Set mit geometrischem Muster (`nordisches-kissenbezug-set-mit-geometrischem-m-522944`) | 13 | 13 | 5.62–5.62 | 16.90 | Q4668-45x45cm, Q4669-45x45cm, Q4670-45x45cm, Q4671-45x45cm |
 | Aromatherapie-Uhrenarmband aus Metall (`aromatherapie-uhrenarmband-aus-metall-608200`) | 12 | 6 | 4.19–4.19 | 23.90 | Star Gold Luminous Green-42/44/45/46/49MM, Starlight Gold Transparent-42/44/45/46/49MM, Starlight Gold Black-42/44/45/46/49MM, Starlight Gold Midnight Blue-42/44/45/46/49MM |
 | Dynamische Reflexion Keramik-Kaffeetasse (`dynamische-reflexion-keramik-kaffeetasse-621700`) | 12 | 12 | 6.47–6.47 | 24.90 | Upgraded Majin-240ml, Upgraded Version Of Ma Yin-240ml, Upgraded Butterfly Gold-240ml, Upgraded Butterfly Silver-240ml |

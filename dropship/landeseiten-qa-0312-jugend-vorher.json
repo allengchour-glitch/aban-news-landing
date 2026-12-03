@@ -1,0 +1,35 @@
+{
+ "media": [
+  {
+   "id": "gid://shopify/MediaImage/70603215995265",
+   "image": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d054d0e4-66b6-436c-84a5-54a319414452.jpg?v=1787206781"
+   }
+  },
+  {
+   "id": "gid://shopify/MediaImage/70603215667585",
+   "image": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5a04ffbc-69ba-45f3-b281-9190936bb9f9_trans.jpg?v=1787206783"
+   }
+  },
+  {
+   "id": "gid://shopify/MediaImage/70603215962497",
+   "image": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cc25af1f-40cf-4730-8a82-9699afaaeae3_trans.jpg?v=1787206782"
+   }
+  },
+  {
+   "id": "gid://shopify/MediaImage/70603216028033",
+   "image": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/97042353-bdad-4f75-af90-d7d4b9e2c4c7_trans.jpg?v=1787206781"
+   }
+  },
+  {
+   "id": "gid://shopify/MediaImage/70603216060801",
+   "image": {
+    "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/70de1825-3529-4ab4-bc67-f6a5bd8e41df_trans.jpg?v=1787206782"
+   }
+  }
+ ],
+ "hinweis": "Position 2 gelöscht: Bildtext 'Correct the spine and straighten your posture' (Landeseiten-QA 03.12.)"
+}
