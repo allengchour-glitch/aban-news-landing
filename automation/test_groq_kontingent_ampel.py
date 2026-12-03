@@ -1,7 +1,7 @@
 """Gegenprobe für die Ampelzeile GROQ-KONTINGENT (03.12.2026): gemeldet wird nur DAUERNDE Not der Text-KI (Merker seit ≥ 8 h ohne Lücke von 2 h),
 nie die tägliche Tagespause. Fälle in BEIDE Richtungen (ein Test, der nur «still» kann, ist keiner).
 Aufruf: python3 automation/test_groq_kontingent_ampel.py   (Exit 0 = alle grün)"""
-import importlib, json, os, shutil, sys, tempfile, time
+import importlib, json, os, re, shutil, subprocess, sys, tempfile, time
 
 REAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REAL, "automation"))
@@ -80,6 +80,16 @@ faelle = [
     ("Tageslimit-Merker (art «tag») seit 3 h → still (Schwelle bleibt 8 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "tag"}), None),
     ("Ausfall + Gemini gratis offen → still (die Importer laufen über Gemini weiter)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}, gemini="x"), None),
     ("Ausfall ohne Gemini: nennt Gemini als möglichen Träger", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -3 * H, "art": "ausfall", "stufe": 3}), "GEMINI_API_KEY_TEXT"),
+    # ── Schwellen von BEIDEN Seiten (Gegenlesung 03.12.: die Mutationsjagd verschob jede einzeln, ohne dass ein Fall rot wurde) ──
+    ("Merker 2 h 30 min abgelaufen → still (Grenze 2 h)", dict(merker={"bis": -150 * 60, "gesetzt": -180 * 60, "erstmals": -10 * H}), None),
+    ("Merker 1 h 50 min abgelaufen → meldet (Grenze 2 h)", dict(merker={"bis": -110 * 60, "gesetzt": -140 * 60, "erstmals": -10 * H}), "seit 10 h"),
+    ("Not seit 8 h 10 min → meldet (Schwelle 8 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -(8 * H + 600)}), "seit 8 h"),
+    ("Beobachtung 37 h alt zählt nicht (Grenze 36 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"openai/gpt-oss-20b|aaaaaa": (1, 100, -37 * H)}), "KEIN:Anfrage-Eimer"),
+    ("Beobachtung 35 h alt zählt (Grenze 36 h)", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"openai/gpt-oss-20b|aaaaaa": (1, 100, -35 * H)}), "gpt-oss-20b"),
+    ("Eintrag mit Limit 0 verdirbt die gültigen nicht", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"x/y|nul": (5, 0, 0), "openai/gpt-oss-20b|org:g0": (12, 100, 0)}), "gpt-oss-20b 12 %"),
+    ("Beobachtung aus der Zukunft (Uhrenabweichung) senkt den Stand nicht: 50 %", dict(merker={"bis": 20 * 60, "gesetzt": 0, "erstmals": -9 * H}, kontingent={"openai/gpt-oss-20b|org:g0": (50, 100, 3600)}, reset=7200), "gpt-oss-20b 50 %"),
+    ("Altformat ohne «erstmals», aber «gesetzt» vor 9 h → meldet", dict(merker={"bis": 20 * 60, "gesetzt": -9 * H}), "seit 9 h"),
+    ("Merker ohne Zeitangaben (nur «bis») → still, keine «seit 490000 h»", dict(merker={"bis": 20 * 60}), None),
 ]
 ok = True
 for name, kw, erwartet in faelle:
@@ -92,5 +102,26 @@ for name, kw, erwartet in faelle:
         gut = r is not None and erwartet in r
     ok &= gut
     print(f"  {'ok  ' if gut else 'FEHL'} {name}" + ("" if gut else f"\n        → {r}"))
+
+# Standardpfade: Ampel und Modul müssen dieselben Dateien meinen (sonst schweigt die Ampel für immer)
+src_js = open(os.environ.get("GROQ_TEXT_MOD") or os.path.join(REAL, "automation", "groq_text.mjs"), encoding="utf-8").read()      # GROQ_TEXT_MOD: andere Fassung des Moduls (Mutationsprobe)
+js = {k: re.search(k + r" \|\| '([^']+)'", src_js).group(1) for k in ("GROQ_TPD_DATEI", "GROQ_KONTINGENT_DATEI", "GEMINI_FREI_DATEI")}
+env = {k: v for k, v in os.environ.items() if k not in js}
+env["PYTHONPATH"] = os.path.join(REAL, "automation")
+r = subprocess.run([sys.executable, "-c", "import betreiber_ampel as b; print(b.GROQ_MERKER); print(b.GROQ_KONTINGENT); print(b.GEMINI_FREI_DATEI)"],
+                   capture_output=True, text=True, env=env, cwd=REAL, timeout=60)
+zeilen = r.stdout.strip().splitlines()[-3:]
+for name, ist, soll in (("Standardpfad Merker: Ampel = Modul", zeilen[0] if len(zeilen) == 3 else None, js["GROQ_TPD_DATEI"]),
+                        ("Standardpfad Kontingent: Ampel = Modul", zeilen[1] if len(zeilen) == 3 else None, js["GROQ_KONTINGENT_DATEI"]),
+                        ("Standardpfad Gratis-Gemini-Sperre: Ampel = Modul", zeilen[2] if len(zeilen) == 3 else None, js["GEMINI_FREI_DATEI"])):
+    gut = ist == soll
+    ok &= gut
+    print(f"  {'ok  ' if gut else 'FEHL'} {name}" + ("" if gut else f"\n        → {ist} ≠ {soll}"))
+# Die Prüfung ist in main() eingehängt (sonst schweigt die Zeile für immer)
+quelle = open(os.path.join(REAL, "automation", "betreiber_ampel.py"), encoding="utf-8").read()
+m = re.search(r"pruefungen = \(([^)]*)\)", quelle)
+gut = bool(m) and "groq_kontingent" in [x.strip() for x in m.group(1).split(",")]
+ok &= gut
+print(f"  {'ok  ' if gut else 'FEHL'} groq_kontingent steht in main().pruefungen")
 print("ALLE GRUEN" if ok else "FEHLSCHLAG")
 sys.exit(0 if ok else 1)

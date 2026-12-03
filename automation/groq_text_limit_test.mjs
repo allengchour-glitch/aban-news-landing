@@ -31,11 +31,11 @@ function pruefe(name, ist, soll) {
 }
 
 // Ein Fall = ein Prozess. pre(p) bereitet Dateien vor; Rückgabe: { out (letzte stdout-Zeile als JSON), tpd, kont, dir, stderr }.
-function lauf(env, code, pre) {
+function lauf(env, code, pre, opt = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont }), ...env };      // ohneUmleitung: nur für den Attrappen-Schutz (3f), fs-Aufrufe werden dort aufgezeichnet
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });      // je Fall; die Mutationsprobe setzt weniger
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 400)); return { ...p, out: null }; }
@@ -182,6 +182,207 @@ await m.groqText('x');
 const mk = JSON.parse(fs.readFileSync(process.env.GROQ_TPD_DATEI, 'utf8'));
 console.log(JSON.stringify({ dauer: (mk.bis - mk.gesetzt) / 1000 }));`);
   pruefe('Merker höchstens 2 h, auch bei retry-after 24 h', (t.out || {}).dauer, 7200);
+}
+
+// ── 3d) Zeitstempel aus der Zukunft (Uhrsprung / fremder Schreiber; 03.12.2026 schrieb ein Prüflauf mit vorgestellter Uhr «erstmals» 161 min voraus in die ECHTE Merker-Datei) ──
+{
+  const t = lauf(K5, KOPF + `
+plan = (model, key) => sperr('rpd', model, key);
+await m.groqText('x');
+const mk = JSON.parse(fs.readFileSync(process.env.GROQ_TPD_DATEI, 'utf8'));
+console.log(JSON.stringify({ ok: mk.erstmals <= mk.gesetzt, gleich: mk.erstmals === mk.gesetzt }));`,
+    (p) => fs.writeFileSync(p.tpd, JSON.stringify({ bis: Date.now() + 60e3, gesetzt: Date.now() - 60e3, erstmals: Date.now() + 9000e3 })));
+  pruefe('Merker: «erstmals» aus der Zukunft wird beim nächsten Setzen auf jetzt gekappt', [(t.out || {}).ok, (t.out || {}).gleich], [true, true]);
+}
+for (const [titel, merker, soll] of [
+  ['bis 24 h voraus (Uhrsprung/fremder Schreiber) wird ignoriert', () => ({ bis: Date.now() + 24 * 3600e3, gesetzt: Date.now() }), true],
+  ['bis genau 2 h voraus (Obergrenze der Marke) gilt', () => ({ bis: Date.now() + 7200e3, gesetzt: Date.now() }), false],
+  ['bis 2 h + 1 min voraus (Toleranz) gilt noch', () => ({ bis: Date.now() + 7260e3, gesetzt: Date.now() }), false],
+  ['bis 3 h voraus wird ignoriert', () => ({ bis: Date.now() + 3 * 3600e3, gesetzt: Date.now() }), true],
+  ['gesetzt in der Zukunft wird ignoriert', () => ({ bis: Date.now() + 1800e3, gesetzt: Date.now() + 3600e3 }), true],
+  ['bis keine Zahl wird ignoriert', () => ({ bis: 'bald', gesetzt: Date.now() }), true],
+  ['bis als Text statt Zahl wird ignoriert', () => ({ bis: String(Date.now() + 600e3), gesetzt: Date.now() }), true],
+  ['gültig (10 min) gilt', () => ({ bis: Date.now() + 600e3, gesetzt: Date.now() - 1000 }), false],
+]) pruefe(`Merker ${titel}`, lauf({}, frei, (p) => fs.writeFileSync(p.tpd, JSON.stringify(merker()))).out, soll);
+{
+  // Eintrag «leer» mit Zeitstempel aus der Zukunft darf den Eimer nicht bis dahin sperren (sonst Reserve voll → 20b wird übersprungen)
+  const futur = Date.now() + 3 * 3600e3;
+  const t = lauf(K5, KOPF + `
+plan = () => ({ status: 200, hdr: {}, json: { choices: [{ message: { content: GUT } }] } });
+const r = await m.groqText('x');
+console.log(JSON.stringify({ ok: !!r, calls: kurz(calls) }));`,
+    (p) => fs.writeFileSync(p.kont, JSON.stringify({ [M20 + '|org:g0']: { rest: 0, lim: 100, t: futur }, [M20 + '|org:g1']: { rest: 0, lim: 100, t: futur } })));
+  pruefe('Beobachter-Datei: «leer» aus der Zukunft sperrt das Modell nicht (erster Versuch geht an gpt-oss-20b)', [(t.out || {}).ok, ((t.out || {}).calls || [])[0]], [true, 'gpt-oss-20b:k1']);
+}
+{
+  const t = lauf(K5, KOPF + `
+plan = () => ({ status: 200, hdr: eimer(60), json: { choices: [{ message: { content: GUT } }] } });
+await m.groqText('x');
+const d = JSON.parse(fs.readFileSync(process.env.GROQ_KONTINGENT_DATEI, 'utf8'));
+console.log(JSON.stringify({ keys: Object.keys(d).sort() }));`,
+    (p) => fs.writeFileSync(p.kont, JSON.stringify({
+      'zukunft|org:g0': { rest: 0, lim: 100, t: Date.now() + 3 * 3600e3 },
+      'gueltig|org:g0': { rest: 50, lim: 100, t: Date.now() - 3600e3 },
+      'uralt|org:g0': { rest: 50, lim: 100, t: Date.now() - 49 * 3600e3 },
+      'kaputt|org:g0': { rest: 'x', lim: 100, t: Date.now() },
+    })));
+  pruefe('Beobachter-Datei beim Schreiben: Zukunft, uralt und kaputt fliegen raus, gültige bleiben', (t.out || {}).keys, ['gueltig|org:g0', M20 + '|org:g0']);
+}
+
+// ── 3e) Ausfall statt Kontingent (Gegenlesung 03.12.2026): Schlüssel widerrufen (401/403), Modell weg (404/«model_decommissioned»), Dienst gestört (5xx), Netz weg ──
+// Früher: weder Merker noch Vorschau reagierten (nur reine Tageslimit-429 zählten) → ein widerrufener Schlüssel kostete in der Simulation 332'260 CJ-Punkte am Tag.
+const AUSFAELLE = [
+  ['401 überall (Schlüssel widerrufen)', `plan = () => ({ status: 401, hdr: {}, text: '', json: { error: { message: 'Invalid API Key', code: 'invalid_api_key' } } });`],
+  ['403 überall', `plan = () => ({ status: 403, hdr: {}, text: '', json: {} });`],
+  ['404 überall (Modell weg, Statuscode allein)', `plan = () => ({ status: 404, hdr: {}, text: '', json: { error: { code: 'not_found' } } });`],
+  ['500 überall (Dienst gestört)', `plan = () => ({ status: 500, hdr: {}, text: '', json: {} });`],
+  ['503 überall (Dienst gestört)', `plan = () => ({ status: 503, hdr: {}, text: '', json: {} });`],
+  ['400 «model_decommissioned» überall', `plan = () => ({ status: 400, hdr: {}, text: '', json: { error: { code: 'model_decommissioned', message: 'The model has been decommissioned' } } });`],
+  ['Netz weg (fetch wirft) überall', `globalThis.fetch = async () => { calls.push(['netz', 'x']); throw new Error('getaddrinfo ENOTFOUND api.groq.com'); };`],
+];
+for (const [titel, planCode] of AUSFAELLE) {
+  const t = lauf(K5, KOPF + `
+${planCode}
+const r = await m.groqText('x', { runde: 2 });
+console.log(JSON.stringify({ r, n: calls.length, frei: m.kontingentFrei() }));`);
+  const o = t.out || {}, mk = fs.existsSync(t.tpd) ? JSON.parse(fs.readFileSync(t.tpd, 'utf8')) : {};
+  pruefe(`Ausfall ${titel}: null, alle 14 Paare gefragt, nicht mehr frei`, [o.r, o.n, o.frei], [null, 14, false]);
+  pruefe(`Ausfall ${titel}: Merker «ausfall», Stufe 0, 10 min`, [mk.art, mk.stufe, (mk.bis - mk.gesetzt) / 1000], ['ausfall', 0, 600]);
+}
+// KEIN Ausfall: Anfrage-Fehler des Produkts (400 ohne Modellbezug), Antwort ohne brauchbaren Text, Minutengrenze → kein Merker (jedes dieser Produkte kann einzeln scheitern)
+for (const [titel, planCode] of [
+  ['400 ohne Modellbezug (Anfrage des Produkts)', `plan = () => ({ status: 400, hdr: {}, text: '', json: { error: { code: 'invalid_request_error', message: 'bad prompt' } } });`],
+  ['200 ohne JSON im Inhalt', `plan = () => ok('Entschuldigung, das kann ich nicht.');`],
+  ['200 mit leerem Inhalt', `plan = () => ok('');`],
+]) {
+  const t = lauf(K5, KOPF + `
+${planCode}
+const r = await m.groqText('x', { runde: 2 });
+console.log(JSON.stringify({ r, n: calls.length, frei: m.kontingentFrei() }));`);
+  const o = t.out || {};
+  pruefe(`kein Ausfall: ${titel} → null, 14 Versuche, KEIN Merker, weiter frei`, [o.r, o.n, fs.existsSync(t.tpd), o.frei], [null, 14, false, true]);
+}
+{
+  // Minutengrenze (RPM) auf der ersten Organisation + 503 sonst: Minutensperre im Spiel → kein Merker (die Wiederholungsrunden regeln das)
+  const t = lauf(K5, KOPF + `
+plan = (model, key) => (model.includes('20b') && key === 'k1') ? sperr('rpm', model, key, '1') : { status: 503, hdr: {}, text: '', json: {} };
+const r = await m.groqText('x', { runde: 2 });
+console.log(JSON.stringify({ r }));`);
+  pruefe('Minutengrenze + 503: KEIN Merker', [(t.out || {}).r, fs.existsSync(t.tpd)], [null, false]);
+}
+{
+  // Tageslimit der Organisation A + widerrufener Schlüssel 3 (Organisation B): Tageslimit-Merker (≥ 30 min, ohne Stufe), nicht der kurze Ausfall-Merker
+  const t = lauf(K5, KOPF + `
+plan = (model, key) => key === 'k3' ? { status: 401, hdr: {}, text: '', json: { error: { code: 'invalid_api_key' } } } : sperr('rpd', model, key);
+const r = await m.groqText('x', { runde: 2 });
+console.log(JSON.stringify({ r, n: calls.length, calls: kurz(calls), frei: m.kontingentFrei() }));`);
+  const o = t.out || {}, mk = fs.existsSync(t.tpd) ? JSON.parse(fs.readFileSync(t.tpd, 'utf8')) : {};
+  pruefe('Tageslimit A + Schlüssel 3 widerrufen: null, 5 Versuche (je Organisation und Modell einer), nicht frei', [o.r, o.n, o.frei], [null, 5, false]);
+  pruefe('Tageslimit A + Schlüssel 3 widerrufen: Merker «tag» (≥ 30 min), ohne Stufe', [mk.art, (mk.bis - mk.gesetzt) / 1000 >= 1800, 'stufe' in mk], ['tag', true, false]);
+}
+{
+  // ein gesunder Schlüssel rettet die Runde: Text da, kein Merker
+  const t = lauf(K5, KOPF + `
+plan = (model, key) => key === 'k1' ? { status: 401, hdr: {}, text: '', json: { error: { code: 'invalid_api_key' } } } : ok(GUT);
+const r = await m.groqText('x');
+console.log(JSON.stringify({ ok: !!(r && r.title), n: calls.length, frei: m.kontingentFrei() }));`);
+  const o = t.out || {};
+  pruefe('ein Schlüssel widerrufen, der nächste liefert: Text, 2 Versuche, KEIN Merker, frei', [o.ok, o.n, fs.existsSync(t.tpd), o.frei], [true, 2, false, true]);
+}
+{
+  // Verdopplung 10 → 20 → 40 → 80 → 120 min (Deckel), gleichzeitig scheiternde Prozesse steigern nicht, nach > 2 h Lücke wieder von vorn (Uhr vorgestellt, kein echtes Warten)
+  const t = lauf(K5, KOPF + `
+const jetzt = Date.now.bind(Date); let versatz = 0; Date.now = () => jetzt() + versatz;
+const lies = () => JSON.parse(fs.readFileSync(process.env.GROQ_TPD_DATEI, 'utf8'));
+plan = () => ({ status: 503, hdr: {}, text: '', json: {} });
+const folge = []; let frei4 = null;
+for (const dt of [0, 30, 660, 1260, 2460, 4860, 7260, 7260, 14460]) {
+  versatz += dt * 1000; await m.groqText('x', { runde: 2 }); const k = lies(); folge.push([k.stufe, (k.bis - k.gesetzt) / 1000]);
+  if (dt === 4860) frei4 = m.kontingentFrei();         // Deckel 7200 s: liegt noch innerhalb der Plausibilitätsgrenze (2 h + 2 min) → gilt
+}
+console.log(JSON.stringify({ folge, frei4 }));`);
+  const o = t.out || {};
+  pruefe('Ausfall-Stufen: 10 min (aktiv: gleiche Stufe), 20, 40, 80, 120 (Deckel), Stufe höchstens 5, nach Lücke > 2 h wieder 10',
+    o.folge, [[0, 600], [0, 600], [1, 1200], [2, 2400], [3, 4800], [4, 7200], [5, 7200], [5, 7200], [0, 600]]);
+  pruefe('Ausfall-Merker mit Deckel 2 h gilt (kontingentFrei = false)', o.frei4, false);
+}
+{
+  // Ausfall → später Tageslimit: der Tageslimit-Merker trägt keine Ausfall-Stufe, die Dauer der Not («erstmals») läuft weiter
+  const t = lauf(K5, KOPF + `
+const jetzt = Date.now.bind(Date); let versatz = 0; Date.now = () => jetzt() + versatz;
+const lies = () => JSON.parse(fs.readFileSync(process.env.GROQ_TPD_DATEI, 'utf8'));
+plan = () => ({ status: 503, hdr: {}, text: '', json: {} });
+await m.groqText('x', { runde: 2 }); const a = lies();
+versatz = 700e3; plan = (model, key) => sperr('rpd', model, key);
+await m.groqText('x', { runde: 2 }); const b = lies();
+console.log(JSON.stringify({ a: [a.art, a.stufe], b: [b.art, 'stufe' in b], gleich: b.erstmals === a.erstmals }));`);
+  const o = t.out || {};
+  pruefe('Ausfall → Tageslimit: Art wechselt, keine Stufe mehr, «erstmals» bleibt (dieselbe Not)', [o.a, o.b, o.gleich], [['ausfall', 0], ['tag', false], true]);
+}
+
+{
+  // abgelaufener Tageslimit-Merker, danach Ausfall: die Ausfall-Stufe beginnt bei 0 (10 min) — sie erbt nichts vom Tageslimit; «erstmals» läuft weiter (dieselbe Not)
+  const t = lauf(K5, KOPF + `
+const jetzt = Date.now.bind(Date); let versatz = 0; Date.now = () => jetzt() + versatz;
+const lies = () => JSON.parse(fs.readFileSync(process.env.GROQ_TPD_DATEI, 'utf8'));
+plan = (model, key) => sperr('rpd', model, key);
+await m.groqText('x', { runde: 2 }); const a = lies();
+versatz = 2000e3; plan = () => ({ status: 503, hdr: {}, text: '', json: {} });
+await m.groqText('x', { runde: 2 }); const b = lies();
+console.log(JSON.stringify({ a: a.art, b: [b.art, b.stufe, (b.bis - b.gesetzt) / 1000], gleich: b.erstmals === a.erstmals }));`);
+  const o = t.out || {};
+  pruefe('Tageslimit (abgelaufen) → Ausfall: Stufe 0 (10 min), «erstmals» läuft weiter', [o.a, o.b, o.gleich], ['tag', ['ausfall', 0, 600], true]);
+}
+
+// ── 3f) Attrappen-Schutz: mit ERSETZTEM fetch und NICHT umgelenkten Dateien wird weder in die echten /tmp-Dateien geschrieben noch aus ihnen gelesen ────────────────
+// (03.12.2026: Prüfläufe der Gegenleser mit Attrappe schrieben in /tmp/groq_tpd_leer.json und /tmp/groq_kontingent.json — «erstmals» 161 min voraus, Einträge «org_AAA», «lim 100».)
+// Die fs-Aufrufe werden im Kindprozess aufgezeichnet, NICHTS wird echt geschrieben — auch eine kaputte Fassung des Schutzes (Mutationsprobe) kann die echten Dateien nicht anfassen.
+const FS_AUFZEICHNEN = `
+const rf = fs.readFileSync, schreib = [], lese = [];
+fs.writeFileSync = (p) => { schreib.push(String(p)); };
+fs.renameSync = (a, b) => { schreib.push('mv ' + b); };
+fs.unlinkSync = () => {};
+fs.readFileSync = (p, ...a) => { const s = String(p); if (/^\\/tmp\\/(groq_|gemini_frei)/.test(s)) { lese.push(s); throw new Error('ENOENT'); } return rf(p, ...a); };
+`;
+{
+  const t = lauf(K5, FS_AUFZEICHNEN + KOPF + `
+plan = (model, key) => sperr('rpd', model, key);                      // Tageslimit auf allem: würde den Merker schreiben
+const r = await m.groqText('x');
+console.log(JSON.stringify({ r, schreib, lese }));`, null, { ohneUmleitung: true });
+  const o = t.out || {};
+  pruefe('Attrappe ohne Umleitung: Tageslimit-Lauf schreibt und liest KEINE echte Datei', [o.r, o.schreib, o.lese], [null, [], []]);
+}
+{
+  // frischer Prozess (keine Sperren im Prozess): kontingentFrei() fragt den echten Merker gar nicht erst und meldet «frei»
+  const t = lauf(K5, FS_AUFZEICHNEN + KOPF + `
+console.log(JSON.stringify({ frei: m.kontingentFrei(), lese }));`, null, { ohneUmleitung: true });
+  const o = t.out || {};
+  pruefe('Attrappe ohne Umleitung: kontingentFrei() liest den echten Merker nicht (frei)', [o.frei, o.lese], [true, []]);
+}
+{
+  const t = lauf(K5, FS_AUFZEICHNEN + KOPF + `
+plan = () => ({ status: 200, hdr: eimer(40), json: { choices: [{ message: { content: GUT } }] } });
+const r = await m.groqText('x');
+console.log(JSON.stringify({ ok: !!(r && r.title), schreib, lese }));`, null, { ohneUmleitung: true });
+  const o = t.out || {};
+  pruefe('Attrappe ohne Umleitung: Eimer-Beobachtung schreibt und liest KEINE echte Datei', [o.ok, o.schreib, o.lese], [true, [], []]);
+}
+{
+  // dasselbe MIT Umleitung: geschrieben wird (die Selbsttests sind darauf angewiesen)
+  const t = lauf(K5, FS_AUFZEICHNEN + KOPF + `
+plan = (model, key) => sperr('rpd', model, key);
+await m.groqText('x');
+console.log(JSON.stringify({ n: schreib.length, mv: schreib.filter(s => s.startsWith('mv ')).map(s => s.slice(3) === process.env.GROQ_TPD_DATEI) }));`);
+  const o = t.out || {};
+  pruefe('Attrappe MIT Umleitung: der Merker wird in die umgelenkte Datei geschrieben', [o.n > 0, o.mv], [true, [true]]);
+}
+{
+  const t = lauf(K5, `
+const vorher = m.schreibenErlaubt(undefined);                         // fetch noch das eingebaute
+` + KOPF + `
+console.log(JSON.stringify({ vorher, nachher: m.schreibenErlaubt(undefined), umgelenkt: m.schreibenErlaubt('/irgendwo') }));`, null, { ohneUmleitung: true });
+  const o = t.out || {};
+  pruefe('schreibenErlaubt: echtes fetch → ja; ersetztes fetch → nein; umgelenkte Datei → ja', [o.vorher, o.nachher, o.umgelenkt], [true, false, true]);
 }
 
 // ── 4) Minutengrenze (RPM/TPM) ist KEIN Tageslimit: wiederholen, kein Merker; die Schlüssel derselben Organisation werden bis retry-after gemieden ────────

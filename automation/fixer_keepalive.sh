@@ -1923,11 +1923,15 @@ fi
   fi
   # ── GROQ-VORSORGE (03.12.2026, Verbesserungsrunde): Groq stellt den Gratis-Tarif ab 14.12. auf 100 Anfragen/Tag und Modell um. Stündlich: Selbsttest der
   #    Tageslimit-/Reserve-Regeln in groq_text.mjs (RPD/TPD, Organisationen, Bulk-Reserve, Wächter in den Importern) und der Ampelzeile GROQ-KONTINGENT
-  #    (Attrappen, kein Modellaufruf, ~5 s); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
+  #    (Attrappen, kein Modellaufruf, ~30 s: Limit-/Zusatz-/Gemini-gratis-/Reserve-Test + Ampel); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
+  #    Doku: dropship/GROQ-VORSORGE-2026-12-03.md. Alle Tests lenken die Merker-/Eimer-Dateien um — die echten /tmp-Dateien bleiben unberührt.
   if [ -f "$REPO/automation/groq_text_limit_test.mjs" ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/groq_limit_test.stamp 2>/dev/null || echo 0) )) -gt 3300 ] && touch /tmp/groq_limit_test.stamp; then
-    ( cd "$REPO" && timeout 120 /opt/node22/bin/node automation/groq_text_limit_test.mjs >/tmp/groq_limit_test.log 2>&1 \
+    ( cd "$REPO" && timeout 180 /opt/node22/bin/node automation/groq_text_limit_test.mjs >/tmp/groq_limit_test.log 2>&1 \
+        && timeout 120 /opt/node22/bin/node automation/groq_text_zusatz_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 120 /opt/node22/bin/node automation/groq_text_gemini_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 120 /opt/node22/bin/node automation/groq_text_reserve_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
         && timeout 60 python3 automation/test_groq_kontingent_ampel.py >>/tmp/groq_limit_test.log 2>&1 ) \
-      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Reserve der Importer prüfen (/tmp/groq_limit_test.log)"
+      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve der Importer prüfen (/tmp/groq_limit_test.log)"
   fi
 # SUCHE-WACHE (05.10.2026, Bereich Suche, FIX-12H Punkt 11): misst täglich, ob die Shop-Vorschlagsliste die 26 volumenstärksten
 # Semrush-Begriffe trifft und ob oben Fremdware steht («schuhe» → Schulrucksäcke). Nur lesend (Storefront, kein Token), Ledger

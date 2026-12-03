@@ -88,13 +88,44 @@ const SPERRE_MINUTE_MAX = 20;       // Minutengrenze (RPM/TPM): retry-after, hö
 const MERKER_SEK = [1800, 7200];    // Merker «Text-KI leer»: mindestens/höchstens
 const klemme = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 let ersatzSeit = 0;
-function tpdMerken(sek) {
+// Attrappen-Schutz (03.12.2026): Prüfläufe mit ERSETZTEM fetch und NICHT umgelenkten Dateien schrieben in die ECHTEN Standarddateien (Merker mit «erstmals» 161 min voraus, Eimer-Einträge «org_AAA» / «lim 100»;
+// ein Merker aus einem Prüflauf legt die Importer bis zu 2 h still, ein falscher Eimer sperrt Modelle über die Reserve). Ist fetch nach dem Laden dieses Moduls ersetzt worden, liest und schreibt
+// das Modul die Standarddateien nicht (umgelenkte Dateien — GROQ_TPD_DATEI, GROQ_KONTINGENT_DATEI, GEMINI_FREI_DATEI — bleiben erlaubt; so laufen die Selbsttests). Im Betrieb bleibt fetch das eingebaute.
+const FETCH_ECHT = globalThis.fetch;
+let attrappeGemeldet = false;
+export function schreibenErlaubt(umgelenkt) {
+  if (umgelenkt || globalThis.fetch === FETCH_ECHT) return true;
+  if (!attrappeGemeldet) { attrappeGemeldet = true; console.warn('  ⚠️ groq_text: fetch ist ersetzt (Prüflauf?) und die Merker-/Eimer-Dateien sind nicht umgelenkt — die echten /tmp-Dateien werden weder gelesen noch geschrieben'); }
+  return false;
+}
+// Ein Merker gilt nur, wenn er plausibel ist: nicht aus der Zukunft gesetzt und höchstens MERKER_SEK[1] (+ 2 min Toleranz) voraus. Sonst war es ein Uhrsprung oder ein
+// fremder Schreiber (03.12.2026: ein Prüflauf mit vorgestellter Uhr schrieb «erstmals» 161 min in die Zukunft in die ECHTE Datei) — so ein Merker legte die Importer für
+// Stunden oder Tage still. Dasselbe gilt für die Datei des Gemini-Gratis-Anbieters.
+function merkerAktiv(m, jetzt = Date.now()) {
+  if (!m || !Number.isFinite(m.bis) || jetzt >= m.bis) return false;
+  return m.bis - jetzt <= (MERKER_SEK[1] + 120) * 1000 && !(Number(m.gesetzt) > jetzt + 120e3);
+}
+// Eine Eimer-Beobachtung ist brauchbar, wenn die Zahlen stimmen, sie nicht aus der Zukunft stammt (ein Eintrag «leer, in 3 h» würde den Eimer bis dahin sperren) und höchstens 48 h alt ist.
+const beobachtungOk = (v, jetzt = Date.now()) => !!v && v.lim > 0 && Number.isFinite(Number(v.rest)) && Number.isFinite(v.t) && v.t <= jetzt + 60e3 && jetzt - v.t < 48 * 3600e3;
+// Ausfall (kein Kontingent: Schlüssel widerrufen 401/403, Modell abgeschaltet 404/«model_decommissioned», Dienst gestört 5xx, Netz weg): jedes Produkt scheitert, und die CJ-Abfragen davor
+// kosten Punkte (Gegenlesung 03.12.2026: widerrufener Schlüssel 3 → 33'226 von 33'768 Details ohne Text = 332'260 Punkte am Tag). Erste Sperre 10 min, nach jedem Ablauf mit erneutem
+// Fehlschlag doppelt so lang, höchstens 2 h; gleichzeitig scheiternde Prozesse steigern die Stufe nicht, solange der Merker läuft.
+const AUSFALL_SEK = [600, 7200];
+function tpdMerken(sek, ausfall = false) {
+  if (!schreibenErlaubt(process.env.GROQ_TPD_DATEI)) return;
   const jetzt = Date.now();
-  // «erstmals» = seit wann die Text-KI OHNE längere Lücke (2 h) am Limit ist — die Ampel meldet erst dauerhafte Not, nicht jede Tagespause.
-  let erstmals = jetzt;
-  try { const alt = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); if (alt && jetzt - alt.bis < 2 * 3600e3) erstmals = alt.erstmals || alt.gesetzt || jetzt; } catch {}
+  // «erstmals» = seit wann die Text-KI OHNE längere Lücke (2 h) am Limit ist — die Ampel meldet erst dauerhafte Not, nicht jede Tagespause. Nie aus der Zukunft (Uhrsprung, fremder Schreiber).
+  let erstmals = jetzt, stufe = 0;
+  try {
+    const alt = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8'));
+    if (alt && jetzt - alt.bis < 2 * 3600e3) {
+      erstmals = Math.min(jetzt, Number(alt.erstmals || alt.gesetzt) || jetzt);
+      if (ausfall && alt.art === 'ausfall') stufe = Math.min(5, (Number(alt.stufe) || 0) + (jetzt >= alt.bis ? 1 : 0));
+    }
+  } catch {}
+  const dauer = ausfall ? Math.min(AUSFALL_SEK[1], AUSFALL_SEK[0] * 2 ** stufe) : klemme(sek || 0, MERKER_SEK[0], MERKER_SEK[1]);
   const tmp = TPD_DATEI + '.' + process.pid;       // atomar: eine zerrissene Lesung gälte als «frei»
-  try { fs.writeFileSync(tmp, JSON.stringify({ bis: jetzt + klemme(sek || 0, MERKER_SEK[0], MERKER_SEK[1]) * 1000, gesetzt: jetzt, erstmals })); fs.renameSync(tmp, TPD_DATEI); }
+  try { fs.writeFileSync(tmp, JSON.stringify({ bis: jetzt + dauer * 1000, gesetzt: jetzt, erstmals, art: ausfall ? 'ausfall' : 'tag', ...(ausfall ? { stufe } : {}) })); fs.renameSync(tmp, TPD_DATEI); }
   catch { try { fs.unlinkSync(tmp); } catch {} }
 }
 // Tageslimit (Tokens ODER Anfragen je Tag) — Warten hilft nicht. Minutengrenzen («per minute», TPM/RPM) bleiben bewusst ausgenommen.
@@ -151,7 +182,8 @@ let dateiStand = { t: 0, m: new Map() };
 function dateiBeobachtungen() {
   if (Date.now() - dateiStand.t < 20000) return dateiStand.m;
   dateiStand = { t: Date.now(), m: new Map() };
-  try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(KONTINGENT_DATEI, 'utf8')) || {})) if (v && v.lim > 0) dateiStand.m.set(k, v); } catch {}
+  if (!schreibenErlaubt(process.env.GROQ_KONTINGENT_DATEI)) return dateiStand.m;
+  try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(KONTINGENT_DATEI, 'utf8')) || {})) if (beobachtungOk(v)) dateiStand.m.set(k, v); } catch {}
   return dateiStand.m;
 }
 function stand(model, key) {      // frischeste Beobachtung: dieser Prozess oder Datei, je Organisation oder (älter/unbekannt) je Schlüssel
@@ -177,12 +209,13 @@ function kontingentBeobachten(model, key, h) {
     const e = { rest, lim, t: Date.now() }, reset = dauerSek(h.get('x-ratelimit-reset-requests'));
     if (reset != null) e.reset = reset;
     beobachtet.set(bKey(model, key), e);
+    if (!schreibenErlaubt(process.env.GROQ_KONTINGENT_DATEI)) return;
     // wird der Eimer knapp (< 50 %), sofort teilen — die anderen Prozesse sollen die Reserve nicht blind unterschreiten; sonst höchstens alle 15 s schreiben
     if (Date.now() - zuletztGeschrieben < 15000 && anteilJetzt(e) >= 0.5) return;
     zuletztGeschrieben = Date.now();
     let alt = {}; try { alt = JSON.parse(fs.readFileSync(KONTINGENT_DATEI, 'utf8')) || {}; } catch {}
     const neu = {};
-    for (const [k, v] of Object.entries(alt)) if (v && Date.now() - v.t < 48 * 3600e3) neu[k] = v;
+    for (const [k, v] of Object.entries(alt)) if (beobachtungOk(v)) neu[k] = v;
     for (const [k, v] of beobachtet) if (!neu[k] || neu[k].t <= v.t) neu[k] = v;      // gleiche Millisekunde: der eigene, frischere Stand gewinnt
     const tmp = KONTINGENT_DATEI + '.' + process.pid;
     fs.writeFileSync(tmp, JSON.stringify(neu)); fs.renameSync(tmp, KONTINGENT_DATEI);
@@ -198,15 +231,16 @@ function alleGesperrt() {
 // (die CJ-Abfragen davor kosten Punkte; ohne diese Vorschau zahlte jeder Merker-Ablauf, ~48× am Tag, ein verworfenes Produkt). Hat ein Ersatzanbieter vor Kurzem
 // geliefert, ist die Sperre von Groq kein Hindernis.
 export function kontingentFrei() {
-  let m = null; try { m = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); } catch {}
-  if (m && Date.now() < m.bis && !(ersatzSeit > (m.gesetzt || 0))) return false;
+  if (geminiFreiOffen()) return true;      // ein zweiter Gratis-Anbieter ist eingerichtet und heute nicht erschöpft → Groq allein entscheidet nicht
+  let m = null; try { if (schreibenErlaubt(process.env.GROQ_TPD_DATEI)) m = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); } catch {}
+  if (merkerAktiv(m) && !(ersatzSeit > (m.gesetzt || 0))) return false;
   if (alleGesperrt() && !(ersatzSeit && Date.now() - ersatzSeit < 1800e3)) return false;
   return true;
 }
 export async function groqText(prompt, { temperature = 0.5, nachbesserung = false, runde = 0 } = {}) {
   let warte = 0;      // 26.11.2026: höchste retry-after-Angabe der MINUTEN-Grenzen dieser Runde (Sekunden); Tageslimits zählen hier nicht (Warten hilft nicht, 03.12.)
   let warteTag = 0;   // höchste retry-after der Tageslimits → Dauer des Merkers
-  let versuche = 0, tagesgrenze = 0, uebersprungenTag = 0, uebersprungenMinute = 0;
+  let versuche = 0, tagesgrenze = 0, uebersprungenTag = 0, uebersprungenMinute = 0, ausfall = 0;
   for (const { model, body } of GROQ_MODELLE) for (const key of schluesselFuer(model)) {
     // 03.12.2026: Tageslimit der Organisation schon bekannt oder Bulk-Reserve erreicht → gar nicht erst fragen; Minutengrenze der Organisation → bis retry-after meiden
     if (tagGesperrt(model, key) || reserveVoll(model, key)) { uebersprungenTag++; continue; }
@@ -226,7 +260,9 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
         else { warte = Math.max(warte, retry); sperren(minBis, model, key, Math.min(retry, SPERRE_MINUTE_MAX)); }
         continue;
       }
-      const j = await r.json(); if (j.error) continue;
+      // 03.12.2026 (Gegenlesung): kein Kontingent, sondern Ausfall — Schlüssel widerrufen (401/403), Modell weg (404 / «model_decommissioned»), Dienst gestört (5xx), Netz (Ausnahme)
+      if (r.status === 401 || r.status === 403 || r.status === 404 || r.status >= 500) { ausfall++; continue; }
+      const j = await r.json(); if (j.error) { if (/model_(decommissioned|not_found)/i.test(JSON.stringify(j.error))) ausfall++; continue; }
       const o = jsonAusText(j.choices?.[0]?.message?.content);
       if (o && o.title && o.html) {
         // 03.09.: Stichprobe 8 Neuimporte → 2 mit «sorgt für»/«hochwertig». Einmal nachbessern
@@ -241,11 +277,12 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
         }
         return o;
       }
-    } catch {}
+    } catch { ausfall++; }
   }
   // 27.11.: alle Modelle × Schlüssel am Tageslimit — Warten hilft nicht. 03.12.: auch wenn ein Teil gar nicht erst gefragt wurde (Tageslimit der Organisation schon
   // bekannt / Reserve), solange keine Minutensperre im Spiel ist — und auch ohne einen einzigen echten Versuch.
-  if (versuche + uebersprungenTag > 0 && uebersprungenMinute === 0 && tagesgrenze === versuche) { tpdMerken(warteTag); return null; }
+  // 03.12.: ebenso, wenn der Rest AUSFIEL (Schlüssel/Modell/Dienst, s. o.) — dann gilt für reinen Ausfall der kurze Merker mit Verdopplung, bei Tageslimit im Spiel der Tageslimit-Merker.
+  if (versuche + uebersprungenTag > 0 && uebersprungenMinute === 0 && tagesgrenze + ausfall === versuche) { tpdMerken(warteTag, tagesgrenze === 0 && uebersprungenTag === 0); return null; }
   // 26.11.2026: Waren ALLE Versuche gedrosselt (Minutengrenze), einmal warten und neu versuchen statt das Produkt zu verwerfen —
   // ein verworfenes Produkt hat seine CJ-Punkte schon gekostet und kommt später erneut (doppelte Punkte).
   if (warte && runde < 2) { await new Promise(res => setTimeout(res, Math.min(20, warte) * 1000)); return groqText(prompt, { temperature, nachbesserung, runde: runde + 1 }); }
@@ -262,6 +299,32 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const DS_KEY = (process.env.DEEPSEEK_API_KEY || '').trim();
 const GEMINI_KEY = (process.env.GEMINI_API_KEY || '').trim();
+// 03.12.2026: zweiter GRATIS-Anbieter, vorbereitet und OHNE Schlüssel unwirksam (Groq: ab 14.12. nur 100 Anfragen/Tag und Modell). Google AI Studio hat eine Gratis-Stufe für Projekte OHNE
+// Abrechnung (Limits je PROJEKT, nicht je Schlüssel; die Tageskontingente setzen um Mitternacht Pacific zurück). Der bisherige GEMINI_API_KEY gehört zu einem Projekt mit Prepaid-Abrechnung
+// (402 «prepayment depleted») und ist für Bilder da → hier ein Schlüssel aus einem NEUEN Projekt ohne Abrechnung als GEMINI_API_KEY_TEXT (der Betreiber legt ihn an).
+// Modell per GEMINI_TEXT_MODEL (Vorgabe wie beim bezahlten Weg gemini-2.5-flash; die Gratis-Stufe kann auf Flash-Lite-Modelle beschränkt sein — gültige IDs: GET
+// https://generativelanguage.googleapis.com/v1beta/models?key=…). Reihenfolge der Kette: Groq → Gemini gratis → DeepSeek → Gemini bezahlt. Gesperrt wird DATEI-GEMEINSAM
+// (GEMINI_FREI_DATEI, jeder Runner ist ein eigener Prozess): Tageslimit der Gratis-Stufe (429, Quota «PerDay») 30 min, falscher Schlüssel/Modell (400/401/403/404) 2 h.
+// kontingentFrei() sagt «frei», solange dieser Anbieter eingerichtet und nicht gesperrt ist — sonst legte ein leeres Groq die Importer still, obwohl Texte möglich wären.
+// Bewusst OHNE Nachbesserung (zweite Anfrage je Produkt): jede Anfrage der Gratis-Stufe zählt.
+const GEMINI_FREI_KEY = (process.env.GEMINI_API_KEY_TEXT || '').trim();
+const GEMINI_FREI_MODELL = (process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash').trim();
+const GEMINI_FREI_DATEI = process.env.GEMINI_FREI_DATEI || '/tmp/gemini_frei_leer.json';
+let geminiFreiBis = 0;
+function geminiFreiMerken(sek) {
+  const jetzt = Date.now(); geminiFreiBis = jetzt + sek * 1000;
+  if (!schreibenErlaubt(process.env.GEMINI_FREI_DATEI)) return;
+  const tmp = GEMINI_FREI_DATEI + '.' + process.pid;      // atomar wie der Groq-Merker
+  try { fs.writeFileSync(tmp, JSON.stringify({ bis: geminiFreiBis, gesetzt: jetzt })); fs.renameSync(tmp, GEMINI_FREI_DATEI); }
+  catch { try { fs.unlinkSync(tmp); } catch {} }
+}
+function geminiFreiOffen() {
+  if (!GEMINI_FREI_KEY) return false;
+  const jetzt = Date.now();
+  if (jetzt < geminiFreiBis) return false;
+  let m = null; try { if (schreibenErlaubt(process.env.GEMINI_FREI_DATEI)) m = JSON.parse(fs.readFileSync(GEMINI_FREI_DATEI, 'utf8')); } catch {}
+  return !merkerAktiv(m, jetzt);
+}
 let groqTotGemeldet = false;
 
 async function deepseekText(prompt) {
@@ -280,15 +343,29 @@ async function deepseekText(prompt) {
   return null;
 }
 
-async function geminiText(prompt) {
-  if (!GEMINI_KEY) return null;
-  for (let i = 0; i < 3; i++) {
+// Gemini nennt die Wartezeit im Fehler («retryDelay»: «23s»); sonst 15 s. Mindestens 5, höchstens 45 s (der Importer hat die CJ-Abfragen schon bezahlt, ein Prozess soll aber nicht minutenlang stehen).
+function wartezeitGemini(err) {
+  const m = /"retryDelay":\s*"(\d+(?:\.\d+)?)s"/.exec(JSON.stringify(err || {}));
+  return m ? Math.round(Math.min(45, Math.max(5, Number(m[1]) + 1)) * 1000) : 15000;
+}
+async function geminiText(prompt, key = GEMINI_KEY, modell = 'gemini-2.5-flash', frei = false) {
+  if (!key) return null;
+  const versuche = frei ? 2 : 3;
+  for (let i = 0; i < versuche; i++) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`, { method: 'POST',
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modell}:generateContent?key=${key}`, { method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.5, maxOutputTokens: 1500, thinkingConfig: { thinkingBudget: 0 }, responseMimeType: 'application/json' } }) });
-      const j = await r.json(); if (j.error) { if (j.error.code === 429) { await sleep(15000); continue; } break; }
+      const j = await r.json();
+      if (j.error) {
+        if (frei) {      // Gratis-Stufe: Tageslimit → nicht warten, Datei-Merker; Schlüssel/Modell/Region falsch → Konfiguration, kein Zufall → 2 h
+          const c = j.error.code;
+          if (c === 429 && /per ?day/i.test(JSON.stringify(j.error))) { geminiFreiMerken(1800); break; }
+          if (c === 400 || c === 401 || c === 403 || c === 404) { geminiFreiMerken(7200); break; }
+        }
+        if (j.error.code === 429) { if (i < versuche - 1) await sleep(wartezeitGemini(j.error)); continue; } break;      // nach dem letzten Versuch nicht mehr warten
+      }
       const o = jsonAusText(j.candidates?.[0]?.content?.parts?.[0]?.text); if (o && o.title && o.html) return o;
     } catch {}
   }
@@ -309,7 +386,11 @@ async function mitNachbesserung(o, prompt, fn) {
 }
 export async function textErzeugen(prompt) {
   const g = await groqText(prompt); if (g) { g._modell = 'groq'; return g; }   // bessert selbst nach
-  if (!groqTotGemeldet) { groqTotGemeldet = true; console.log('  ⚠️ Groq liefert nichts (Schlüssel/Modell?) — Texte laufen über das Fallback (DeepSeek/Gemini, bezahlt)'); }
+  if (!groqTotGemeldet) { groqTotGemeldet = true; console.log(`  ⚠️ Groq liefert nichts (Schlüssel/Modell/Tageslimit?) — Texte laufen über das Fallback (${GEMINI_FREI_KEY ? 'Gemini gratis, dann ' : ''}DeepSeek/Gemini bezahlt)`); }
+  if (geminiFreiOffen()) {
+    const f = await geminiText(prompt, GEMINI_FREI_KEY, GEMINI_FREI_MODELL, true);
+    if (f) { f._modell = 'gemini-gratis'; return f; }      // kein ersatzSeit: geminiFreiOffen() entscheidet in kontingentFrei() selbst, solange der Anbieter offen ist
+  }
   const d = await mitNachbesserung(await deepseekText(prompt), prompt, deepseekText); if (d) { d._modell = 'deepseek'; ersatzSeit = Date.now(); return d; }
   const m = await mitNachbesserung(await geminiText(prompt), prompt, geminiText); if (m) { m._modell = 'gemini'; ersatzSeit = Date.now(); return m; }
   return null;

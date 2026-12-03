@@ -415164,3 +415164,6 @@
 56169405350273	heben	28.90	38.90	31.05	2026-12-03	keramik-schale-mit-holzdeckel-f0e987
 56197601853825	sperren	28.90	94.90	76.09	2026-12-03	pluschtier-kissen-cartoon-tier-7cff1c
 15521219019137	draft				2026-12-03	pluschtier-kissen-cartoon-tier-7cff1c
+56217496519041	heben	28.90	29.90	23.86	2026-12-03	reiserucksack-fur-damen-und-herren-914560
+56224140657025	heben	28.90	41.90	33.49	2026-12-03	hemede-marine-lord-sbdx001-stahlarmband-62df91
+56225338982785	heben	28.90	33.90	26.96	2026-12-03	wandbild-golf-stadion-gerahmt-40-60-cm-639300
