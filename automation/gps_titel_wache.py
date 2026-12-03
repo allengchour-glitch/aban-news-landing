@@ -191,7 +191,9 @@ def main():
     rest.append("\n" + z + "\n")
     rest.append("Regel: Titel mit «GPS» (Tracker/Halsband/Anhänger/Locator/Haustier) braucht Mobilfunk-Beleg (4G/LTE/GSM/SIM) im Text, oder der Titel sagt selbst «ohne GPS».")
     rest.append("Korrigiert am 02.12.2026 mit `automation/gps_ehrlich_0212.py` (Sicherung `dropship/sicherung-0212/gps_ehrlich_vorher.json`, `--zurueck`).")
-    rest.append("Elektroreizgeräte für Hunde: TSchV Art. 76 Abs. 2 (Fedlex SR 455.1). Unklare Fälle: Tag `gps-unklar-0212` (Entwurf bis zur CJ-Abfrage).\n")
+    rest.append("Elektroreizgeräte für Hunde: TSchV Art. 76 Abs. 2 (Fedlex SR 455.1). Unklare Fälle: Tag `gps-unklar-0212`.")
+    rest.append("CJ-Abfrage am 03.12.2026 (Routine «GPS-unklar»): 623600 = Find-My-Tracker mit «Finder ×1» im Karton → ehrlich umgeschrieben und aktiv; 622200 bei CJ ausgelistet (1602002, Tags `cj-entfernt`) → Entwurf; "
+                "622300 bleibt Entwurf (Packliste «Plastic Collar ×1» gegen Bilder mit Wireless-Tag, 22.5–33.5 cm = Katze). Details: Journal 03.12. 🪙, Skript `gps_ehrlich_0212.py` (`ENTWURF`).\n")
     for titel, liste in (("FALSCH (Bluetooth/Find-My als GPS verkauft)", nach["falsch"]), ("Elektroreiz (hart)", [(p["handle"], p["title"], g) for p, g in hart]),
                          ("Prüfen (Anti-Bell/Ultraschall/Sprüh/Stachel)", pruefen), ("Unbelegt (nur Zahl)", nach["unbelegt"])):
         rest.append(f"## {titel}: {len(liste)}")

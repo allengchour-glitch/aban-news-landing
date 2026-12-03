@@ -14007,3 +14007,4 @@ sensor-kopflampe-mit-starkem-licht-fur-nachtan-323136	1357564975392100352	7	6.12
 warmendes-hunde-kleid-aus-baumwolle-613700	2501030842481613900	16	8.89	ok	landeseite
 kuhlventilator-607600	2510060634301607800	16	6.69	ok	landeseite
 vga-zu-hdmi-weiblicher-stecker-mit-usb-audio-610200	2509130247501610400	16	7.43	ok	landeseite
+metal-shock-absorber-k989-fur-rc-car-upgrades-627400	2509120350531627600	16	5.25	ok	landeseite
