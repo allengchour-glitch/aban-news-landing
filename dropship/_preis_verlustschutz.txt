@@ -413696,3 +413696,5 @@
 15524074193281	draft				2026-12-03	flanell-sofabezug-604200
 56218243793281	sperren	30.90	95.90	77.07	2026-12-03	nordischer-sofauberzug-mit-geometrischem-muste-604000
 15524076290433	draft				2026-12-03	nordischer-sofauberzug-mit-geometrischem-muste-604000
+67620922392967	heben	31.90	34.90	27.42	2026-12-03	sofabett-mit-modernem-muster-617500
+67668289421703	heben	31.90	32.90	26.19	2026-12-03	solar-glaskugel-gartendekoration-624400
