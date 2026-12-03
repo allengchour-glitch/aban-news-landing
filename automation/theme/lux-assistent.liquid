@@ -509,6 +509,8 @@
     if(document.querySelector('dialog[open],.menu-drawer-container[open],.cart-drawer[open]'))h=true;
     if(h)root.setAttribute('data-hold','');else root.removeAttribute('data-hold');
     var up=!!document.querySelector('.sticky-add-to-cart__bar[data-stuck="true"]');
+    /* LX-LUXAS-NAV-0312: Die feste Handy-Leiste der Startseite (.lx-bottom-nav, z-index 20) deckt den Knopf (z-index 5, 14 px über dem Rand) sonst fast ganz zu — Knopf und Blase darüber. */
+    if(!up){var nv=document.querySelector('.lx-bottom-nav');if(nv){var cn=getComputedStyle(nv);up=cn.display!=='none'&&cn.visibility!=='hidden'&&nv.getClientRects().length>0}}
     if(up!==root.classList.contains('luxas-up'))root.classList.toggle('luxas-up',up);
   }
   function zeigen(){
