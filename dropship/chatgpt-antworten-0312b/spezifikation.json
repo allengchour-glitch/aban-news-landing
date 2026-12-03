@@ -1,0 +1,213 @@
+{
+ "auto-interieur-zierteile": {
+  "f1": "Welche Armlehnen, Schaltknäufe und Zierteile gibt es?",
+  "a1": "Es gibt Polster und Hüllen für die Armlehne, Schaltknäufe, Zierteile fürs Lenkrad, Fussmatten sowie Anhänger fürs Auto. Bei mehreren Teilen steht ein Fahrzeugmodell im Titel, einige sind als universal bezeichnet.",
+  "nomen": "Artikel",
+  "pf": "Was kostet ein Teil für den Auto-Innenraum?",
+  "rk": "std",
+  "rf": "Kann ich ein Teil für den Auto-Innenraum zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Passt das Teil in mein Auto?",
+    "a": "Bei Teilen mit genanntem Fahrzeugmodell oder dem Hinweis «universal» zeigt das die Produktseite. Prüfe die Angaben, bevor du bestellst."
+   }
+  ]
+ },
+ "auto-duft-luft": {
+  "f1": "Welche Auto-Düfte, Luftreiniger und Luftbefeuchter gibt es?",
+  "a1": "Es gibt Luftbefeuchter und Luftreiniger fürs Auto, dazu Aroma-Diffusoren, Sprays und Lufterfrischer. Mehrere Geräte sind als Mini beschrieben, einige auch für das Zuhause.",
+  "nomen": "Artikel",
+  "pf": "Was kostet ein Luftbefeuchter, Luftreiniger oder Autoduft?",
+  "rk": "std",
+  "rf": "Kann ich einen Luftbefeuchter oder Luftreiniger zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Wie werden die Geräte mit Strom versorgt?",
+    "a": "Das hängt vom Modell ab und steht meist auf der Produktseite. Einige Titel nennen USB, einzelne Solar. Prüfe die Angabe, bevor du bestellst."
+   }
+  ]
+ },
+ "geschenkverpackung": {
+  "f1": "Welche Geschenkverpackungen gibt es?",
+  "a1": "Es gibt Geschenkboxen und Geschenkbeutel, dazu Sets und Artikel mit Geschenkbox sowie einzelne Geschenkbänder. Einige Boxen sind für Schmuck, Hochzeiten oder Neugeborene gedacht, einige mit LED.",
+  "nomen": "Artikel",
+  "pf": "Was kostet eine Geschenkverpackung?",
+  "rk": "std",
+  "rf": "Kann ich eine Geschenkverpackung zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Ist in der Geschenkbox schon etwas drin?",
+    "a": "Das hängt vom Artikel ab. Manche Titel nennen neben der Box einen Artikel, etwa Make-up oder Schmuck, andere nur die Box. Was dabei ist, steht auf der Produktseite; prüfe es vor dem Kauf."
+   }
+  ]
+ },
+ "tier-halskrausen": {
+  "f1": "Welche Halskrausen und Schutzkragen gibt es?",
+  "a1": "Es gibt Halskrausen, Schutzringe sowie aufblasbare, weiche und wasserdichte Kragen, für Katzen, Hunde oder beide. Viele sind als Leck-, Beiss- oder Kratzschutz beschrieben, einzelne aus Baumwolle.",
+  "nomen": "Halskrausen",
+  "pf": "Was kostet eine Halskrause für Hund oder Katze?",
+  "rk": "std",
+  "rf": "Kann ich eine Halskrause zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Welche Grösse passt meinem Tier?",
+    "a": "Das zeigt die Produktseite: Bei den meisten Modellen wählst du die Grösse selbst, zum Beispiel S, M oder L. Miss vor der Bestellung den Halsumfang deines Tieres und vergleiche ihn mit den Massen beim Modell, soweit angegeben."
+   }
+  ]
+ },
+ "glieder-hiphop-ketten": {
+  "f1": "Welche Gliederketten und Hip-Hop-Ketten gibt es?",
+  "a1": "Die meisten Modelle sind kubanische Ketten (auch Cuban-Ketten genannt), darunter mehrere Gliederketten; dazu kommen Ketten im Hip-Hop-Stil. Einige Modelle haben einen Anhänger, einige Strass oder Zirkonia.",
+  "nomen": "Ketten",
+  "pf": "Was kostet eine Gliederkette oder Hip-Hop-Kette?",
+  "rk": "schmuck",
+  "rf": "Kann ich eine Kette zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Welche Länge haben die Ketten?",
+    "a": "Das zeigt die Produktseite: Bei einigen Modellen kannst du die Länge wählen, ein Titel nennt zum Beispiel 20 bis 60 cm. Prüfe die Länge, bevor du bestellst."
+   }
+  ]
+ },
+ "golf-billard": {
+  "f1": "Welche Golf- und Billardartikel gibt es?",
+  "a1": "Die meisten Artikel sind Golfzubehör: Golftaschen, Taschen für Golfschuhe, Abdeckungen und Trainingshilfen. Für Billard gibt es nur wenige Artikel.",
+  "nomen": "Artikel",
+  "pf": "Was kostet Golf- und Billardzubehör?",
+  "rk": "std",
+  "rf": "Kann ich einen Artikel zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Passen Taschen und Abdeckungen zu meiner Ausrüstung?",
+    "a": "Das zeigt die Produktseite mit Material und Massen, soweit angegeben. Vergleiche die Angaben mit deinem Golfbag oder deinem Putter, bevor du bestellst."
+   }
+  ]
+ },
+ "haarstyling-geraete": {
+  "f1": "Welche Haarstyling-Geräte gibt es?",
+  "a1": "Es gibt vor allem Lockenstäbe, dazu Glätteisen, Haarglätter und Glättbürsten sowie Haartrockner und Warmluftbürsten. Viele Geräte sind kabellos, viele mit Keramik, mehrere mit LCD-Anzeige oder USB-Ladefunktion.",
+  "nomen": "Geräte",
+  "pf": "Was kostet ein Haarstyling-Gerät?",
+  "rk": "std",
+  "rf": "Kann ich ein Haarstyling-Gerät zurückgeben?",
+  "stecker": true,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Gibt es Geräte, die glätten und locken?",
+    "a": "Ja, viele Modelle sind als 2-in-1 beschrieben und verbinden Lockenstab und Glätteisen. Was ein Modell genau kann, zeigt die Produktseite."
+   }
+  ]
+ },
+ "teekannen-kaffeeservice": {
+  "f1": "Welche Teekannen, Teekessel und Tee-Sets gibt es?",
+  "a1": "Es gibt Teekannen, Teekessel und Tee-Sets, darunter Kung Fu Tee-Sets, Teekannen-Sets und Matcha-Sets mit Schale und Zubehör. Dazu kommen einzelne Artikel wie eine Kaffeekanne mit Filter oder ein Teeservice.",
+  "nomen": "Artikel",
+  "pf": "Was kostet eine Teekanne oder ein Tee-Set?",
+  "rk": "std",
+  "rf": "Kann ich eine Teekanne zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Aus welchem Material sind die Artikel?",
+    "a": "Mehrere Titel nennen Keramik, dazu kommen Gusseisen, Kupfer und Purpursand; einzelne Titel nennen Edelstahl, Emaille oder Porzellan. Bei den übrigen steht das Material in der Beschreibung auf der Produktseite."
+   }
+  ]
+ },
+ "wanddeko": {
+  "f1": "Welche Wandbilder und Wanddekorationen gibt es?",
+  "a1": "Es gibt Wanddekorationen, Wandbilder, Wandbehänge und Leinwandbilder, dazu Wandtattoos und Traumfänger. Viele Wanddekorationen sind aus Metall oder Eisen, mehrere Motive sind abstrakt oder zeigen eine Landschaft.",
+  "nomen": "Artikel",
+  "pf": "Was kostet ein Wandbild oder eine Wanddekoration?",
+  "rk": "std",
+  "rf": "Kann ich ein Wandbild zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Gibt es Wandbilder im Set?",
+    "a": "Ja, mehrere Titel nennen Sets, zum Beispiel ein 3er-Set Wandbilder, ein 5er-Set Pferde-Wandbilder und 3- oder 5-teilige Leinwandbilder. Was zum Set gehört, steht in der Beschreibung auf der Produktseite."
+   }
+  ],
+  "rueck_zusatz": "Personalisierte Bilder sind von der 30-Tage-Rückgabe ausgenommen, ausser bei einem Mangel oder einer Falschlieferung."
+ },
+ "kreuz-schmuck": {
+  "f1": "Welche Schmuckstücke mit Kreuz gibt es?",
+  "a1": "Überwiegend sind es Halsketten und Armbänder mit Kreuz, dazu kommen Kreuz-Anhänger und Ringe. Mehrere Modelle sind aus Edelstahl oder mit Zirkonia.",
+  "nomen": "Artikel",
+  "pf": "Was kostet Kreuz-Schmuck?",
+  "rk": "schmuck",
+  "rf": "Kann ich Schmuck zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Gibt es Kreuz-Schmuck für Herren?",
+    "a": "Ja, mehrere Titel nennen Herren, zum Beispiel ein Lederarmband, ein Armband aus Titanstahl mit Kreuz-Anhänger und einen Ring mit Kreuz-Design. Bei weiteren Modellen nennt die Beschreibung auf der Produktseite oft die Zielgruppe."
+   }
+  ],
+  "rueck_zusatz": "Personalisierter Schmuck, etwa mit Initialen, ist von der 30-Tage-Rückgabe ausgenommen, ausser bei einem Mangel oder einer Falschlieferung."
+ },
+ "streaming-hdmi-adapter": {
+  "f1": "Welche TV-Boxen und HDMI-Adapter gibt es?",
+  "a1": "Es gibt TV-Boxen und Set-Top-Boxen, dazu Konverter, Adapter, Dongles und Wireless-Geräte. Mehrere Titel nennen HDMI, VGA oder 4K, einzelne Artikel sind eine Capture-Box oder ein HDMI Switch.",
+  "nomen": "Artikel",
+  "pf": "Was kostet eine TV-Box oder ein HDMI-Adapter?",
+  "rk": "std",
+  "rf": "Kann ich ein Gerät zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Passt das Gerät zu meinem Fernseher?",
+    "a": "Das zeigt die Produktseite mit den genannten Anschlüssen, zum Beispiel HDMI oder VGA, und der Verbindung. Prüfe die Angaben, bevor du bestellst."
+   }
+  ]
+ },
+ "nachtwaesche-pyjamas": {
+  "f1": "Welche Nachtwäsche und Pyjamas gibt es?",
+  "a1": "Es gibt Nachthemden, Pyjama-Sets und Bademäntel sowie Pyjamas für die ganze Familie, dazu Partnerlook- und Weihnachts-Pyjamas. Einige Modelle sind aus Baumwolle, einige mit Spitze.",
+  "nomen": "Artikel",
+  "pf": "Was kostet ein Pyjama oder Nachthemd?",
+  "rk": "std",
+  "rf": "Kann ich einen Pyjama oder ein Nachthemd zurückgeben?",
+  "stecker": false,
+  "groesse": true,
+  "extra": [
+   {
+    "q": "Gibt es Pyjamas für Kinder?",
+    "a": "Ja. Mehrere Pyjamas gibt es für Kinder oder für die ganze Familie. Für welche Grösse ein Modell passt, steht auf seiner Produktseite."
+   }
+  ]
+ },
+ "malen-nach-zahlen-sets": {
+  "f1": "Welche Malen-nach-Zahlen-Sets gibt es?",
+  "a1": "Es gibt Malen-nach-Zahlen-Sets mit Landschaften, Blumen, Booten und Stadtlandschaften sowie mit Tieren wie Pferd, Katze oder Löwe. Dazu kommen Komplettsets, Sets für Erwachsene und Sets für Kinder.",
+  "nomen": "Sets",
+  "pf": "Was kostet ein Malen-nach-Zahlen-Set?",
+  "rk": "std",
+  "rf": "Kann ich ein Malen-nach-Zahlen-Set zurückgeben?",
+  "stecker": false,
+  "groesse": false,
+  "extra": [
+   {
+    "q": "Gibt es die Sets mit Rahmen?",
+    "a": "Ja, einige Sets sind gerahmt oder mit Rahmen, andere rahmenlos oder ohne Rahmen. Ob ein Rahmen dabei ist, steht auf der jeweiligen Produktseite."
+   }
+  ],
+  "rueck_zusatz": "Sets, die nach deinen Vorgaben angefertigt werden, etwa mit eigenem Motiv oder deinem Namen, sind von der 30-Tage-Rückgabe ausgenommen, ausser bei einem Mangel oder einer Falschlieferung."
+ }
+}

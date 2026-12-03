@@ -59,11 +59,12 @@ for h, e in SPEC.items():
     assert 'kost' in e['pf'].lower(), h + ': Preisfrage ohne «kost»'
     S[h] = (e['f1'], e['a1'], e['nomen'], e['pf'], e['rk'], e['rf'], extra)
 HANDLES = list(S.keys())
+RZ = {h: e['rueck_zusatz'] for h, e in SPEC.items() if e.get('rueck_zusatz')}   # Zusatz an der Rückgabe-Antwort (Anfertigungen, 03.12.)
 def bauen(h, n, ab, bis, med, mins):
     f1, a1, nomen, pf, rk, rf, extra = S[h]
     an = anteil(mins, nomen)
     preis = f"Ab {chf(ab)} bis {chf(bis)}, der mittlere Einstiegspreis liegt bei {chf(med)}" + (f", und {an}." if an else ".") + VERSAND
-    rueck = {"std": RUECK, "schmuck": RUECK_SCHMUCK, "personal": RUECK_PERSONAL}[rk]
+    rueck = {"std": RUECK, "schmuck": RUECK_SCHMUCK, "personal": RUECK_PERSONAL}[rk] + (" " + RZ[h] if h in RZ else "")
     teile = [q(f1, a1)] + [q(f, a) for f, a in extra] + [q(pf, preis), q("Wie lange dauert die Lieferung?", LIEFER), q(rf, rueck), q("Wie kann ich bezahlen?", ZAHLEN)]
     return block(teile)
 plan = {}; fehler = []
