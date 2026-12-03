@@ -415167,3 +415167,7 @@
 56217496519041	heben	28.90	29.90	23.86	2026-12-03	reiserucksack-fur-damen-und-herren-914560
 56224140657025	heben	28.90	41.90	33.49	2026-12-03	hemede-marine-lord-sbdx001-stahlarmband-62df91
 56225338982785	heben	28.90	33.90	26.96	2026-12-03	wandbild-golf-stadion-gerahmt-40-60-cm-639300
+67614199153031	heben	28.90	39.90	31.52	2026-12-03	faltbarer-grill-fur-drinnen-und-draussen-828992
+67617178616199	heben	28.90	45.90	36.77	2026-12-03	gusseisenpfanne-fur-die-kuche-136512
+67622295961991	heben	28.90	31.90	25.57	2026-12-03	kissenmatte-aus-baumwolle-40-60-cm-639700
+67622296060295	heben	28.90	52.90	42.24	2026-12-03	runde-dicke-bodenmatte-aus-polyester-637700
