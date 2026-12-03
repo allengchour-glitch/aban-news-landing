@@ -412413,3 +412413,7 @@
 67670365176199	heben	35.90	36.90	29.34	2026-12-03	dreieckiges-bettkissen-2332b1
 56217907069313	heben	35.90	37.90	29.69	2026-12-03	grosser-usb-reiserucksack-mit-laptopfach-860928
 56222306697601	heben	35.90	36.90	29.01	2026-12-03	grillrost-fur-air-fryer-rechteckig-8-quarts-601600
+56224780124545	heben	35.90	37.90	30.08	2026-12-03	wellenkopfstutze-aus-memory-schaum-627700
+56225365787009	heben	35.90	46.90	37.51	2026-12-03	memory-foam-kissen-fur-schlafzimmer-604700
+67649658126727	heben	35.90	36.90	29.39	2026-12-03	solarbetriebener-rucksack-mit-wasserdichtem-ox-552704
+67668289388935	heben	35.90	36.90	29.29	2026-12-03	elfen-figur-fur-den-garten-629600
