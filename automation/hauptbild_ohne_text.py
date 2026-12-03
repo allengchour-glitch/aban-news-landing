@@ -107,7 +107,7 @@ def neue_kandidaten(stunden, erledigt, limit):
     knoten, cur = [], None
     for _ in range(10):
         d = gql('query($q:String!,$c:String){products(first:100, after:$c, sortKey:CREATED_AT, reverse:true, query:$q)'
-                '{pageInfo{hasNextPage endCursor} nodes{id mediaCount{count}}}}', {"q": f"status:active AND created_at:>{ab}", "c": cur})
+                '{pageInfo{hasNextPage endCursor} nodes{id mediaCount{count}}}}', {"q": f"status:active AND created_at:>'{ab}'", "c": cur})
         pr = ((d or {}).get("data") or {}).get("products") or {}
         knoten += pr.get("nodes") or []
         if len(waehle_neue(knoten, erledigt, limit)) >= limit or not (pr.get("pageInfo") or {}).get("hasNextPage"):

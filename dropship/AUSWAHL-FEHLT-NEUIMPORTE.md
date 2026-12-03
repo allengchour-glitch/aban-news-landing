@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 11:59 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-03 13:03 UTC)
 
-Suche: `status:active AND created_at:>=2026-11-30` · gemessen 164 · **99 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 11, keine: 6; Preisspanne > 2×: 30) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND created_at:>=2026-11-30` · gemessen 166 · **100 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 82, teilweise: 12, keine: 6; Preisspanne > 2×: 31) · 1 CJ-Variante: 65 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -13,6 +13,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aquarellstifte 24-farbig mit Geschenken (`aquarellstifte-24-farbig-mit-geschenken-644096`) | 36 | 20 | 2.31–40.54 | 79.90 | 1style, 2style, 3style, 4style |
 | Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`) | 36 | 36 | 37.33–210.94 | 411.90 | US-Black  brown-0200E, US-Black  brown-0400E, US-Black  brown-0600E, US-Black-0200E |
 | Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`) | 23 | 19 | 6.94–6.94 | 16.90 | A2156 Tundra Green, A2938 Dark Gray, A2940 Brown, A2969 Orange |
+| Magnetische Bausteine Set (`magnetische-bausteine-set-666ad9`) | 22 | 19 | 3.38–28.28 | 80.90 | 119 piece set, 145 pieces, 234 pieces, 148pieces |
 | Mini-Projektor T300 HD 1080p für Home Office (`mini-projektor-t300-hd-1080p-fur-home-office-0635bb`) | 21 | 21 | 10.77–10.77 | 28.90 | Yellow-EU, Blue-AU, Blue-EU, Blue-UK |
 | Kariertes Imitationskaschmir-Schal 130 × 150 cm (`kariertes-imitationskaschmir-schal-130-150-cm-602500`) | 20 | 9 | 5.31–5.31 | 20.90 | Red-130x150CM, Purple-130x150CM, Khaki-130x150CM, Black-130x150CM |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |

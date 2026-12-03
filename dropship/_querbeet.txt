@@ -237,3 +237,9 @@ gid://shopify/Product/16752848437639	2026-12-02	Schuhe
 gid://shopify/Product/16745087074695	2026-12-02	Wohnen & Dekoration
 gid://shopify/Product/16751418376583	2026-12-02	Kinder & Baby
 gid://shopify/Product/16608597279111	2026-12-02	Auto & KFZ-Zubehör
+gid://shopify/Product/16755871220103	2026-12-03	Damen-Mode
+gid://shopify/Product/16756089356679	2026-12-03	Herren-Mode
+gid://shopify/Product/16755871220103	2026-12-03	Schuhe
+gid://shopify/Product/16752464298375	2026-12-03	Haustierwelt
+gid://shopify/Product/16752456794503	2026-12-03	Kinder & Baby
+gid://shopify/Product/16756981662087	2026-12-03	Spielzeug & Plüsch

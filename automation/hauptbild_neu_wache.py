@@ -62,7 +62,7 @@ def holen(jetzt):
     ab = (jetzt - datetime.timedelta(hours=FENSTER_H)).strftime("%Y-%m-%dT%H:%M:%SZ")
     knoten, cur = [], None
     for _ in range(10):
-        r = urllib.request.Request(URL, data=json.dumps({"query": Q, "variables": {"q": f"status:active AND created_at:>{ab}", "c": cur}}).encode(),
+        r = urllib.request.Request(URL, data=json.dumps({"query": Q, "variables": {"q": f"status:active AND created_at:>'{ab}'", "c": cur}}).encode(),
                                    headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
         pr = json.load(urllib.request.urlopen(r, timeout=60))["data"]["products"]
         knoten += pr["nodes"]

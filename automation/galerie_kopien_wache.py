@@ -47,6 +47,20 @@ def hat_kopie(galerie_urls, variantenbild_urls):
     return False
 
 
+def nur_ab(knoten, s):
+    """Nur Produkte, deren createdAt >= s ist (die Shopify-Suche allein reicht nicht: ohne Anführungszeichen um den Zeitstempel zählt sie den GANZEN Tag).
+    Kaputte oder fehlende Zeitstempel fallen heraus — lieber ein Produkt zu wenig geprüft als ein Fehlalarm über Alt-Importe."""
+    aus = []
+    for p in knoten:
+        try:
+            t = datetime.datetime.fromisoformat(str(p["createdAt"]).replace("Z", "+00:00"))
+        except (KeyError, ValueError, TypeError):
+            continue
+        if t >= s:
+            aus.append(p)
+    return aus
+
+
 def bewerten(geprueft, betroffen):
     """(Zustand, Text) — Zustand 'ok' | 'warn'."""
     if geprueft and (betroffen >= ABSOLUT or (geprueft >= MIN_FUER_ANTEIL and betroffen / geprueft >= ANTEIL)):
@@ -77,6 +91,12 @@ def selbsttest():
     gleich("2 von 8 = warn (25 %)", bewerten(8, 2)[0], "warn")
     gleich("2 von 7 = ok (zu wenig für Anteil)", bewerten(7, 2)[0], "ok")
     gleich("nichts geprüft = ok, kein Alarm", bewerten(0, 0)[0], "ok")
+    s0 = datetime.datetime(2026, 12, 3, 13, 0, tzinfo=datetime.timezone.utc)
+    kn = [{"handle": "alt-am-selben-tag", "createdAt": "2026-12-03T07:35:00Z"}, {"handle": "knapp-davor", "createdAt": "2026-12-03T12:59:59Z"},
+          {"handle": "genau", "createdAt": "2026-12-03T13:00:00Z"}, {"handle": "neu", "createdAt": "2026-12-03T13:40:00Z"}, {"handle": "morgen", "createdAt": "2026-12-04T00:05:00Z"}]
+    gleich("Uhrzeit zählt: nur ab Stichzeit, nicht der ganze Tag", [p["handle"] for p in nur_ab(kn, s0)], ["genau", "neu", "morgen"])
+    gleich("kaputte/fehlende Zeitstempel fallen heraus", [p["handle"] for p in nur_ab([{"handle": "x", "createdAt": "nix"}, {"handle": "y"}, {"handle": "z", "createdAt": None}, kn[3]], s0)], ["neu"])
+    gleich("leere Liste", nur_ab([], s0), [])
     print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -104,7 +124,9 @@ def main(argv):
         return 0
     from kaufwille_zeile import gql
     try:
-        d = gql(Q, {"q": f"status:active tag:cj-real created_at:>{s:%Y-%m-%dT%H:%M:%SZ}"})["products"]["nodes"]
+        # ⚠️ 03.12.2026: die Shopify-Suche löst die UHRZEIT nur auf, wenn der Zeitstempel in Anführungszeichen steht (ungequotet zählt sie den ganzen Tag: 125 statt 5).
+        # Darum gequotet UND zur Sicherheit clientseitig nach createdAt gefiltert — die erste Fassung meldete 16 von 30 «Kopien» von Produkten, die VOR dem Fix angelegt waren.
+        d = nur_ab(gql(Q, {"q": f"status:active tag:cj-real created_at:>'{s:%Y-%m-%dT%H:%M:%SZ}'"})["products"]["nodes"], s)
     except Exception as e:
         print(f"GALERIE-KOPIEN: unklar — {type(e).__name__}: {str(e)[:80]}")
         return 0
