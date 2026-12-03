@@ -89,8 +89,10 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
     localStorage: { getItem: k => local.get(k) ?? null,
       setItem: (k, v) => { writes.push([k, String(v)]); local.set(k, String(v)); }, removeItem: k => local.delete(k) },
     fetch: (url, options) => {
-      if (!['/api/helfer-profil', '/api/helfer-run'].includes(url)) throw Error('Nicht erlaubter lokaler Aufruf: ' + url);
+      if (!['/api/helfer-profil', '/api/helfer-run', '/api/helfer-verlauf'].includes(url)) throw Error('Nicht erlaubter lokaler Aufruf: ' + url);
       if (options.headers.Authorization !== 'Bearer ' + key) throw Error('Erfundener Schlüssel fehlt');
+      // Verlauf auf allen Geräten: hier ausgeschaltet (Vorgabe); der Ablauf der Entwürfe bleibt unverändert.
+      if (url === '/api/helfer-verlauf') return Promise.resolve({ status: 200, ok: true, json: async () => ({ ok: true, sync: false, eintraege: [] }) });
       const request = { url, method: options.method, body: options.body === undefined ? null : JSON.parse(options.body) };
       requests.push(request);
       return new Promise((resolve, reject) => pending.push({ request, resolve, reject }));

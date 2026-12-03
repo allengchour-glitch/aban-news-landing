@@ -98,6 +98,24 @@ export async function aboPruefen(env, k, { fetchFn = fetch, jetzt = Date.now() }
 }
 export const aktiv = (k) => AKTIV.includes(k.status);
 
+// Verlauf auf allen Geräten (nur mit Einwilligung des Kunden): verl:<kunde> = Liste der letzten Entwürfe.
+export const VERLAUF_MAX = 30;
+export function verlaufBereinigen(liste) {
+  const ok = new Set([...Object.keys(AUFGABEN)]);
+  const out = [];
+  for (const e of Array.isArray(liste) ? liste : []) {
+    if (!e || typeof e !== "object" || !ok.has(e.a)) continue;
+    const t = Number(e.t); const i = String(e.i == null ? "" : e.i).slice(0, 4000); const o = String(e.o == null ? "" : e.o).slice(0, 8000);
+    if (!Number.isFinite(t) || t <= 0 || !o) continue;
+    out.push({ t: Math.round(t), a: e.a, i, o });
+    if (out.length >= VERLAUF_MAX) break;
+  }
+  return out;
+}
+export async function verlaufLesen(env, kunde) { const t = await env.HELFER_KV.get("verl:" + kunde); if (!t) return []; try { return verlaufBereinigen(JSON.parse(t)); } catch { return []; } }
+export async function verlaufSchreiben(env, kunde, liste) { await env.HELFER_KV.put("verl:" + kunde, JSON.stringify(verlaufBereinigen(liste))); }
+export async function verlaufLoeschen(env, kunde) { await env.HELFER_KV.delete("verl:" + kunde); }
+
 // Textbausteine: wiederkehrende Sätze (Zahlungsbedingung, Gruss, Hinweis). Höchstens 12, Titel 40, Text 600 Zeichen.
 export const BAUSTEINE_MAX = 12;
 export function bausteineBereinigen(liste) {
