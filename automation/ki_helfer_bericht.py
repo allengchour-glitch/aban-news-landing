@@ -29,9 +29,9 @@ def stripe_abos(key, get=_get):
     """Alle Abos mit KI-Helfer-Preis (alle Status), seitenweise."""
     abos, start = [], None
     while True:
-        q = {"limit": "100", "status": "all", "expand[]": "data.items.data.price"}
+        q = [("limit", "100"), ("status", "all"), ("expand[]", "data.items.data.price"), ("expand[]", "data.customer")]
         if start:
-            q["starting_after"] = start
+            q.append(("starting_after", start))
         s, t = get("https://api.stripe.com/v1/subscriptions?" + urllib.parse.urlencode(q), {"Authorization": "Bearer " + key})
         j = json.loads(t)
         for a in j.get("data", []):
@@ -39,7 +39,8 @@ def stripe_abos(key, get=_get):
                          if isinstance(i.get("price"), dict) and i["price"].get("lookup_key") in LOOKUP), None)
             if plan:
                 abos.append({"id": a["id"], "plan": plan, "status": a.get("status"), "created": a.get("created") or 0,
-                             "canceled_at": a.get("canceled_at") or 0})
+                             "canceled_at": a.get("canceled_at") or 0,
+                             "email": (a.get("customer") or {}).get("email") if isinstance(a.get("customer"), dict) else None})
         if not j.get("has_more") or not j.get("data"):
             return abos
         start = j["data"][-1]["id"]
@@ -59,6 +60,30 @@ def demo_gestern(token, account, tag, get=_get):
         if e.code == 404:
             return 0
         raise
+
+
+def klaviyo_status(abos, key, post=None):
+    """Setzt ki_helfer_status je Kunde in Klaviyo (für die Testphasen-Erinnerung). Gibt Anzahl ok zurück."""
+    def _post(url, body):
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+            "Authorization": "Klaviyo-API-Key " + key, "revision": "2024-10-15",
+            "content-type": "application/vnd.api+json", "accept": "application/vnd.api+json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status
+    post = post or _post
+    neuester = {}
+    for a in sorted(abos, key=lambda a: a["created"]):
+        if a.get("email"):
+            neuester[a["email"].lower()] = a
+    ok = 0
+    for email, a in neuester.items():
+        try:
+            s = post("https://a.klaviyo.com/api/profile-import/", {"data": {"type": "profile", "attributes": {
+                "email": email, "properties": {"ki_helfer_status": a["status"], "ki_helfer_paket": a["plan"]}}}})
+            ok += 1 if s in (200, 201, 202) else 0
+        except Exception:
+            pass
+    return ok
 
 
 def bericht(abos, demo, jetzt, wochentag_immer=0):
@@ -100,6 +125,9 @@ def main():
             demo = demo_gestern(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), gestern)
         except Exception as e:
             fehler.append(f"Cloudflare nicht lesbar ({type(e).__name__})")
+    if abos and os.environ.get("KLAVIYO_PRIVATE_KEY") and os.environ.get("TROCKEN") != "1":
+        n_ok = klaviyo_status(abos, os.environ["KLAVIYO_PRIVATE_KEY"].strip())
+        print(f"Klaviyo-Status nachgeführt: {n_ok}")
     text, senden = bericht(abos, demo, jetzt)
     if fehler:
         text += "\nWarnung: " + "; ".join(fehler)

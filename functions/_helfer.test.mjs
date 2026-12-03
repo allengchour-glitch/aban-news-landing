@@ -16,11 +16,12 @@ ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgabe
 
 function kv() { const m = new Map(); return { m, get: async (k) => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async (k) => { m.delete(k); } }; }
 const jetzt = Math.floor(Date.now() / 1000);
-let stripe = {}; let llmCalls = []; let stripeCalls = [];
+let stripe = {}; let llmCalls = []; let stripeCalls = []; let klaviyoCalls = [];
 globalThis.fetch = async (url, o = {}) => {
   url = String(url);
   if (url.startsWith('https://api.anthropic.com/')) { const b = JSON.parse(o.body); llmCalls.push(b); return new Response(JSON.stringify({ content: [{ type: 'thinking', thinking: 'x' }, { type: 'text', text: 'ENTWURF: ' + b.messages[0].content.slice(0, 20) }], stop_reason: 'end_turn' }), { status: 200 }); }
   if (url.startsWith('https://api.telegram.org/')) return new Response('{}');
+  if (url.startsWith('https://a.klaviyo.com/')) { klaviyoCalls.push({ url, o }); return new Response('', { status: 202 }); }
   assert.ok(url.startsWith('https://api.stripe.com/v1/'), url); assert.equal(o.headers.Authorization, 'Bearer sk_demo');
   const p = url.slice('https://api.stripe.com/v1'.length); stripeCalls.push((o.method || 'GET') + ' ' + p);
   const f = stripe[p.split('?')[0]] || stripe[p]; if (!f) return new Response('{}', { status: 404 });
@@ -47,6 +48,20 @@ r = await call(start.onRequestPost, { session_id: 'cs_live_abc' }); ok(r.s === 4
 stripe['/checkout/sessions/cs_live_abc'] = [200, { mode: 'subscription', status: 'complete', customer: 'cus_1', created: jetzt, subscription: abo() }];
 r = await call(start.onRequestPost, { session_id: 'cs_live_abc' }); ok(r.s === 200 && r.j.plan === 'starter' && r.j.neu === true && /^kh_/.test(r.j.schluessel), 'Start ok');
 ok(stripeCalls.at(-1).includes('expand[]=subscription'), 'Abo mitgelesen');
+ok(klaviyoCalls.length === 0, 'ohne Klaviyo-Schlüssel keine Mail-Auslösung');
+{ // Klaviyo: neuer Kunde löst Ereignis aus, ohne Zugangsschlüssel
+  stripe['/checkout/sessions/cs_live_kvtest'] = [200, { mode: 'subscription', status: 'complete', customer: 'cus_kv', created: jetzt, customer_details: { email: 'kunde@beispiel.ch' }, subscription: { ...abo(), id: 'sub_kv', trial_end: jetzt + 14 * 86400 } }];
+  const warten = []; const rr = await start.onRequestPost({ request: req({ session_id: 'cs_live_kvtest' }), env: { ...env, HELFER_KV: kv(), KLAVIYO_PRIVATE_KEY: 'pk_test' }, waitUntil: (p) => warten.push(p) }); await Promise.all(warten);
+  const j = await rr.json(); const c = klaviyoCalls.at(-1); const b = c && JSON.parse(c.o.body);
+  ok(rr.status === 200 && c && c.o.headers.Authorization === 'Klaviyo-API-Key pk_test', 'Klaviyo-Ereignis gesendet');
+  ok(b.data.attributes.profile.data.attributes.email === 'kunde@beispiel.ch' && b.data.attributes.metric.data.attributes.name === 'KI-Helfer Start', 'E-Mail und Ereignisname');
+  ok(!c.o.body.includes(j.schluessel), 'Zugangsschlüssel nie an Klaviyo');
+  ok(!c.o.body.includes('pk_test'), 'API-Schlüssel nie im Inhalt');
+  { const n0 = klaviyoCalls.length; ok(await H.klaviyoEreignis({}, { email: 'a@b.ch', plan: 'pro' }) === false && klaviyoCalls.length === n0, 'ohne Schlüssel kein Aufruf'); }
+  ok(b.data.attributes.profile.data.attributes.properties.ki_helfer_status === 'trialing' && /^\d{4}-\d{2}-\d{2}$/.test(b.data.attributes.properties.testende), 'Status und Testende');
+  ok(await H.klaviyoEreignis({ KLAVIYO_PRIVATE_KEY: 'pk' }, { email: 'a@b.ch', plan: 'pro' }, async () => { throw new Error('netz'); }) === false, 'Klaviyo-Fehler blockiert nicht');
+  ok(await H.klaviyoEreignis({ KLAVIYO_PRIVATE_KEY: 'pk' }, { email: 'kaputt', plan: 'pro' }) === false, 'ungültige E-Mail nicht senden');
+}
 const k1 = r.j.schluessel;
 ok(![...env.HELFER_KV.m.values()].some(v => v.includes(k1)), 'Schlüssel nie im Klartext gespeichert');
 r = await call(start.onRequestPost, { session_id: 'cs_live_abc' }); const k2 = r.j.schluessel; ok(r.j.neu === false && k2 !== k1, 'zweiter Start: neuer Schlüssel');

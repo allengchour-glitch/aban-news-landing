@@ -123,8 +123,9 @@ jobs:
           STRIPE_API_KEY: ${{ secrets.STRIPE_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          KLAVIYO_PRIVATE_KEY: ${{ secrets.KLAVIYO_PRIVATE_KEY }}
         run: |
-          for n in STRIPE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+          for n in STRIPE_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID KLAVIYO_PRIVATE_KEY; do
             v="${!n}"
             if [ -n "$v" ]; then printf '%s' "$v" | npx --yes wrangler@3 pages secret put "$n" --project-name="$PROJECT" >/dev/null && echo "$n gesetzt (Wert nie ausgegeben)"; else echo "$n: kein GitHub-Secret, übersprungen"; fi
           done

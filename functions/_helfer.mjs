@@ -110,6 +110,24 @@ export async function telegram(env, text, fetchFn = fetch) {
   try { await fetchFn(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text }) }); return true; } catch { return false; }
 }
 
+// Klaviyo: Ereignis für Service-Mails (Willkommen, Tipp, Testphasen-Erinnerung). Ohne Schlüssel: nichts.
+// Gesendet werden nur E-Mail, Paket, Status und Testende, nie der Zugangsschlüssel.
+export const KLAVIYO_REVISION = "2024-10-15";
+export async function klaviyoEreignis(env, { email, plan, status, trialEnde, aboId }, fetchFn = fetch) {
+  const key = (env.KLAVIYO_PRIVATE_KEY || "").trim();
+  if (!key || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return false;
+  const body = { data: { type: "event", attributes: {
+    properties: { paket: PLAENE[plan] ? PLAENE[plan].name : plan, status, testende: trialEnde || null },
+    metric: { data: { type: "metric", attributes: { name: "KI-Helfer Start" } } },
+    profile: { data: { type: "profile", attributes: { email, properties: { ki_helfer_status: status, ki_helfer_paket: plan, ki_helfer_testende: trialEnde || null } } } },
+    unique_id: aboId ? "ki-helfer-start-" + aboId : undefined,
+  } } };
+  try {
+    const r = await fetchFn("https://a.klaviyo.com/api/events/", { method: "POST", headers: { Authorization: "Klaviyo-API-Key " + key, revision: KLAVIYO_REVISION, "content-type": "application/vnd.api+json", accept: "application/vnd.api+json" }, body: JSON.stringify(body) });
+    return r.status === 202 || r.ok;
+  } catch { return false; }
+}
+
 // --- Aufgaben und Vorlagen
 export const AUFGABEN = {
   offerte: {
