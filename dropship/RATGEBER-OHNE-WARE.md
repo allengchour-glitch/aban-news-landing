@@ -22,8 +22,6 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Schweizer Wohlfühl-Geheimnisse — 7 Rituale, die wir aus den ](/blogs/ratgeber/schweizer-wohlfuhl-geheimnisse) | 0 |
 | [Die besten Aroma-Diffuser 2026 — Kaufratgeber für die Schwei](/blogs/ratgeber/beste-aroma-diffuser-2026-kaufratgeber-schweiz) | 0 |
 | [Open-Ear Kopfhörer: Die bessere Wahl für Sport, Velo & Büro?](/blogs/ratgeber/open-ear-kopfhoerer-sport-velo-ratgeber) | 0 |
-| [Strohtaschen & Beach-Bags 2026: die schönsten Sommer-Looks](/blogs/ratgeber/strohtaschen-beach-bags-sommer-looks-2026) | 0 |
-| [Leinen pflegen: knitterfrei waschen, trocknen & bügeln](/blogs/ratgeber/leinen-pflegen-knitterfrei-material-guide) | 0 |
 | [Gaming-Zubehör 2026: Maus, Headset & Tastatur richtig auswäh](/blogs/ratgeber/gaming-zubehoer-2026-maus-headset-tastatur) | 0 |
 | [Fitness zuhause 2026: Die richtige Ausrüstung für dein Heimt](/blogs/ratgeber/fitness-zuhause-2026-heimtraining-ausruestung) | 0 |
 | [Bartpflege & Rasur 2026: Der komplette Ratgeber für gepflegt](/blogs/ratgeber/bartpflege-rasur-2026-ratgeber) | 0 |

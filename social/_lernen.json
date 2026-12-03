@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-03T12:57:05.288Z",
+  "stand": "2026-12-03T19:01:09.937Z",
   "methode": "Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+5)/(Median+5), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + 3)) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ 3. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter 24 h zählen nicht.",
   "fenster_tage": 90,
   "k_glaettung": 3,
@@ -10,12 +10,12 @@
     "pinterest": 455,
     "facebook": 100,
     "youtube": 90,
-    "zu_jung": 2
+    "zu_jung": 3
   },
   "inhalte": 695,
   "posts": 1072,
   "musik_verlauf": {
-    "zeilen": 627,
+    "zeilen": 629,
     "verknuepfte_inhalte": 95
   },
   "quellen_fehler": [],
@@ -785,7 +785,7 @@
     "kinder": {
       "n": 30,
       "gewicht": 1.23,
-      "vorsprung": 0.208,
+      "vorsprung": 0.21,
       "median_rel": 1.01,
       "belastbar": true
     },
@@ -820,7 +820,7 @@
     "allgemein": {
       "n": 162,
       "gewicht": 1.03,
-      "vorsprung": 0.027,
+      "vorsprung": 0.028,
       "median_rel": 1,
       "belastbar": true
     },
@@ -833,8 +833,8 @@
     },
     "schmuck": {
       "n": 32,
-      "gewicht": 0.97,
-      "vorsprung": -0.025,
+      "gewicht": 0.98,
+      "vorsprung": -0.024,
       "median_rel": 1,
       "belastbar": true
     },
@@ -934,8 +934,8 @@
     "instagram 18–21": {
       "n": 54,
       "gewicht": 1.06,
-      "vorsprung": 0.055,
-      "median_rel": 1.06,
+      "vorsprung": 0.058,
+      "median_rel": 1.08,
       "belastbar": true
     },
     "tiktok 06–09": {
@@ -973,19 +973,19 @@
       "median_rel": 1.04,
       "belastbar": true
     },
+    "instagram 21–24": {
+      "n": 35,
+      "gewicht": 1.01,
+      "vorsprung": 0.006,
+      "median_rel": 0.96,
+      "belastbar": true
+    },
     "tiktok 00–03": {
       "n": 1,
       "gewicht": 1,
       "vorsprung": 0.004,
       "median_rel": 1.01,
       "belastbar": false
-    },
-    "instagram 21–24": {
-      "n": 35,
-      "gewicht": 1,
-      "vorsprung": 0.003,
-      "median_rel": 0.96,
-      "belastbar": true
     },
     "instagram 09–12": {
       "n": 43,
@@ -1660,7 +1660,7 @@
     "#onlineshopping": {
       "n": 112,
       "gewicht": 1.16,
-      "vorsprung": 0.148,
+      "vorsprung": 0.149,
       "median_rel": 1,
       "belastbar": true
     },
@@ -1681,7 +1681,7 @@
     "#shoppingschweiz": {
       "n": 108,
       "gewicht": 1.14,
-      "vorsprung": 0.134,
+      "vorsprung": 0.135,
       "median_rel": 0.99,
       "belastbar": true
     },
@@ -2133,6 +2133,13 @@
       "median_rel": 1.06,
       "belastbar": true
     },
+    "#mamaleben": {
+      "n": 7,
+      "gewicht": 1.02,
+      "vorsprung": 0.022,
+      "median_rel": 1,
+      "belastbar": true
+    },
     "#christbaumschmuck": {
       "n": 4,
       "gewicht": 1.02,
@@ -2146,6 +2153,55 @@
       "vorsprung": 0.02,
       "median_rel": 0.88,
       "belastbar": true
+    },
+    "#blackfriday": {
+      "n": 3,
+      "gewicht": 1.02,
+      "vorsprung": 0.017,
+      "median_rel": 1,
+      "belastbar": true
+    },
+    "#blackweek": {
+      "n": 3,
+      "gewicht": 1.02,
+      "vorsprung": 0.017,
+      "median_rel": 1,
+      "belastbar": true
+    },
+    "#blackfridayschweiz": {
+      "n": 3,
+      "gewicht": 1.02,
+      "vorsprung": 0.017,
+      "median_rel": 1,
+      "belastbar": true
+    },
+    "#weihnachtsgeschenke": {
+      "n": 3,
+      "gewicht": 1.02,
+      "vorsprung": 0.017,
+      "median_rel": 1,
+      "belastbar": true
+    },
+    "#statementohrringe": {
+      "n": 2,
+      "gewicht": 1.01,
+      "vorsprung": 0.015,
+      "median_rel": 1.04,
+      "belastbar": false
+    },
+    "#retroohrringe": {
+      "n": 2,
+      "gewicht": 1.01,
+      "vorsprung": 0.015,
+      "median_rel": 1.04,
+      "belastbar": false
+    },
+    "#geometrisch": {
+      "n": 2,
+      "gewicht": 1.01,
+      "vorsprung": 0.015,
+      "median_rel": 1.04,
+      "belastbar": false
     },
     "#oversized": {
       "n": 2,
@@ -2217,13 +2273,6 @@
       "median_rel": 1.05,
       "belastbar": false
     },
-    "#mamaleben": {
-      "n": 7,
-      "gewicht": 1.01,
-      "vorsprung": 0.012,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#fyp": {
       "n": 19,
       "gewicht": 1.01,
@@ -2266,34 +2315,6 @@
       "median_rel": 0.94,
       "belastbar": true
     },
-    "#blackfriday": {
-      "n": 3,
-      "gewicht": 1,
-      "vorsprung": 0.003,
-      "median_rel": 1,
-      "belastbar": true
-    },
-    "#blackweek": {
-      "n": 3,
-      "gewicht": 1,
-      "vorsprung": 0.003,
-      "median_rel": 1,
-      "belastbar": true
-    },
-    "#blackfridayschweiz": {
-      "n": 3,
-      "gewicht": 1,
-      "vorsprung": 0.003,
-      "median_rel": 1,
-      "belastbar": true
-    },
-    "#weihnachtsgeschenke": {
-      "n": 3,
-      "gewicht": 1,
-      "vorsprung": 0.003,
-      "median_rel": 1,
-      "belastbar": true
-    },
     "#halloweendeko": {
       "n": 7,
       "gewicht": 1,
@@ -2307,27 +2328,6 @@
       "vorsprung": 0,
       "median_rel": 1.01,
       "belastbar": true
-    },
-    "#statementohrringe": {
-      "n": 2,
-      "gewicht": 1,
-      "vorsprung": 0,
-      "median_rel": 1,
-      "belastbar": false
-    },
-    "#retroohrringe": {
-      "n": 2,
-      "gewicht": 1,
-      "vorsprung": 0,
-      "median_rel": 1,
-      "belastbar": false
-    },
-    "#geometrisch": {
-      "n": 2,
-      "gewicht": 1,
-      "vorsprung": 0,
-      "median_rel": 1,
-      "belastbar": false
     },
     "#kaffeezeit": {
       "n": 1,
@@ -2777,6 +2777,13 @@
       "median_rel": 1,
       "belastbar": true
     },
+    "#kinder": {
+      "n": 12,
+      "gewicht": 0.96,
+      "vorsprung": -0.039,
+      "median_rel": 0.93,
+      "belastbar": true
+    },
     "#krallenschleifer": {
       "n": 2,
       "gewicht": 0.96,
@@ -2839,13 +2846,6 @@
       "vorsprung": -0.046,
       "median_rel": 0.89,
       "belastbar": false
-    },
-    "#kinder": {
-      "n": 12,
-      "gewicht": 0.95,
-      "vorsprung": -0.046,
-      "median_rel": 0.93,
-      "belastbar": true
     },
     "#trend": {
       "n": 3,
@@ -2973,6 +2973,13 @@
       "median_rel": 0.83,
       "belastbar": true
     },
+    "#familie": {
+      "n": 10,
+      "gewicht": 0.94,
+      "vorsprung": -0.065,
+      "median_rel": 0.93,
+      "belastbar": true
+    },
     "#hochlandrind": {
       "n": 4,
       "gewicht": 0.93,
@@ -3000,13 +3007,6 @@
       "vorsprung": -0.071,
       "median_rel": 0.75,
       "belastbar": false
-    },
-    "#familie": {
-      "n": 10,
-      "gewicht": 0.93,
-      "vorsprung": -0.073,
-      "median_rel": 0.93,
-      "belastbar": true
     },
     "#aufbewahrung": {
       "n": 3,
@@ -3477,18 +3477,18 @@
       "median_rel": 0.59,
       "belastbar": true
     },
+    "#geschenkideen": {
+      "n": 9,
+      "gewicht": 0.78,
+      "vorsprung": -0.246,
+      "median_rel": 1,
+      "belastbar": true
+    },
     "#jewelry": {
       "n": 4,
       "gewicht": 0.78,
       "vorsprung": -0.246,
       "median_rel": 0.74,
-      "belastbar": true
-    },
-    "#geschenkideen": {
-      "n": 9,
-      "gewicht": 0.78,
-      "vorsprung": -0.253,
-      "median_rel": 1,
       "belastbar": true
     },
     "#cozy": {
@@ -3579,15 +3579,15 @@
     }
   },
   "quelle_je_kanal": {
+    "instagram video": {
+      "n": 65,
+      "median_score": 39.6,
+      "median_views": 37
+    },
     "instagram bild": {
       "n": 10,
       "median_score": 19.2,
       "median_views": 21
-    },
-    "instagram video": {
-      "n": 64,
-      "median_score": 38.3,
-      "median_views": 35
     },
     "tiktok bild": {
       "n": 15,
@@ -3599,15 +3599,15 @@
       "median_score": 278,
       "median_views": 277
     },
+    "facebook video": {
+      "n": 68,
+      "median_score": 10.5,
+      "median_views": 10
+    },
     "facebook bild": {
       "n": 11,
       "median_score": 90,
       "median_views": 90
-    },
-    "facebook video": {
-      "n": 67,
-      "median_score": 10,
-      "median_views": 9
     },
     "youtube video": {
       "n": 59,
