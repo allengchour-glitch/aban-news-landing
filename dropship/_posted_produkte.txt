@@ -720,3 +720,6 @@ slug:nahtloser-bodysuit-mit-bauchkontrolle
 name:nahtloserbodymitbauchundpoformung
 pid:15448108401025
 slug:nahtloser-body-mit-bauch-und-po-formung
+slug:bildreel-tragbarer-smoothie-mixer-mit-650-ml-1a41bc
+pid:16745122824583
+slug:tragbarer-smoothie-mixer-mit-650-ml-1a41bc
