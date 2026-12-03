@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T08:41Z",
+ "stand": "2026-12-03T08:45Z",
  "profil": "gid://shopify/DeliveryProfile/152645108103",
  "stufe": 2,
  "stufe_roh": {
@@ -78,9 +78,9 @@
   "shirt-znueni",
   "shirt-zum-selbstgestalten"
  ],
- "kosten_alter_tage": 0.0,
+ "kosten_alter_tage": 1.0,
  "geloest": 0,
- "zugeordnet": 245,
+ "zugeordnet": 0,
  "kein_tarif": {},
  "matrix": {
   "zeilen": [
@@ -154,18 +154,9 @@
    },
    {
     "fall": "Druck + CH-Lager CH",
-    "land": "CH",
-    "zwischensumme": 49.8,
-    "versand": 0.0,
-    "erwartet": 0.0,
-    "vorher": 7.0,
-    "tarife": [
-     [
-      0.0,
-      "Standard"
-     ]
-    ],
-    "urteil": "ok"
+    "fehlt": [
+     "K"
+    ]
    },
    {
     "fall": "Druck allein LI",
@@ -251,10 +242,7 @@
     "gid://shopify/ProductVariant/55743280021889",
     44.9
    ],
-   "K": [
-    "gid://shopify/ProductVariant/55970707276161",
-    19.9
-   ]
+   "K": null
   }
  },
  "im_profil_varianten": 245,
