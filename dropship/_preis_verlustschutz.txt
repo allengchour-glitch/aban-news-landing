@@ -414477,3 +414477,8 @@
 55879766638977	heben	27.90	28.90	22.65	2026-12-03	business-freizeitjacke-fur-herren-624000
 55879766802817	heben	27.90	28.90	22.49	2026-12-03	business-freizeitjacke-fur-herren-624000
 55879766835585	heben	27.90	28.90	22.65	2026-12-03	business-freizeitjacke-fur-herren-624000
+55879808516481	heben	28.90	29.90	23.23	2026-12-03	herren-anzug-mit-reverskragen-622000
+55879808549249	heben	28.90	29.90	23.40	2026-12-03	herren-anzug-mit-reverskragen-622000
+55879792886145	heben	26.90	27.90	21.61	2026-12-03	retro-distressed-denim-jacke-mit-schulterpolst-625300
+56169321660801	heben	28.90	31.90	25.36	2026-12-03	kissenbezug-aus-hochwertiger-wolle-gestreift-9b832c
+56197912625537	heben	29.90	31.90	25.02	2026-12-03	tiefe-servierplatte-aus-steinzeug-mit-hanfseil-898304
