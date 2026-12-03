@@ -37,5 +37,22 @@
    }
   ],
   "varianten": 3
+ },
+ "wellen-lockenstab-601200": {
+  "produkt": "gid://shopify/Product/15454914871681",
+  "option": "gid://shopify/ProductOption/17888279757185",
+  "werte": [
+   {
+    "id": "gid://shopify/ProductOptionValue/12316086534529",
+    "alt": "Four Gear Powder-EU",
+    "neu": "Rosa, EU"
+   },
+   {
+    "id": "gid://shopify/ProductOptionValue/12316086698369",
+    "alt": "Vier Gänge Lila, EU",
+    "neu": "Lila, EU"
+   }
+  ],
+  "varianten": 2
  }
 }
