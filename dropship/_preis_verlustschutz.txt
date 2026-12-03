@@ -413686,3 +413686,13 @@
 55878307381633	heben	30.90	31.90	25.50	2026-12-03	profi-haarglatter-mit-touchscreen-607800
 56158200791425	heben	31.90	39.90	31.99	2026-12-03	kuschelige-decke-aus-polyester-mit-kissenbezug-628800
 55878318227841	heben	30.90	31.90	25.31	2026-12-03	multifunktionaler-haarschneider-fur-herren-611200
+56203811258753	heben	30.90	36.90	29.28	2026-12-03	eierkocher-mit-abschaltautomatik-600000
+56203945378177	heben	30.90	55.90	44.89	2026-12-03	memory-cotton-schmetterlingskissen-mit-gelschi-61e6eb
+56209903485313	heben	31.90	48.90	38.78	2026-12-03	militar-modellbausatz-beweglicher-soldat-788480
+56217068831105	heben	31.90	48.90	38.75	2026-12-03	acryl-handtuchhalter-229952
+56217360236929	heben	30.90	32.90	25.91	2026-12-03	trankebecken-aus-kunststoff-fur-vieh-477c77
+56218257719681	heben	30.90	34.90	28.05	2026-12-03	3d-holzpuzzle-traktor-fur-jungen-200000
+56218239992193	sperren	30.90	99.90	80.08	2026-12-03	flanell-sofabezug-604200
+15524074193281	draft				2026-12-03	flanell-sofabezug-604200
+56218243793281	sperren	30.90	95.90	77.07	2026-12-03	nordischer-sofauberzug-mit-geometrischem-muste-604000
+15524076290433	draft				2026-12-03	nordischer-sofauberzug-mit-geometrischem-muste-604000
