@@ -1,0 +1,20 @@
+  assign lx_intro = section.settings.intro
+  capture lx_quick_navigation
+    unless lx_is_compact
+      assign lx_description_parts = collection.description | split: '</p>'
+      for lx_part in lx_description_parts
+        if lx_part contains '<p><strong>Winter-Kategorien:' or lx_part contains '<p><strong>Decken nach Typ:' or lx_part contains '<p><strong>Schnellfilter:'
+          echo lx_part
+          echo '</p>'
+        elsif lx_intro == blank and lx_part contains '<p>'
+          unless lx_part contains '<p><a '
+          assign lx_intro = lx_part | strip_html | strip | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | truncatewords: 24
+          endunless
+        endif
+      endfor
+      if lx_intro == blank and collection.description != blank
+        assign lx_intro = collection.description | strip_html | strip | replace: '&amp;', '&' | truncatewords: 24
+      endif
+    endunless
+  endcapture
+  assign lx_quick_navigation = lx_quick_navigation | strip
