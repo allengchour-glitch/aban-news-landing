@@ -34,6 +34,7 @@ MARKEN = [
     ("layout/theme.liquid", "LX-GRID5-KOPF-0312", "5-Spalten-Regel des Desktop-Rasters im Kopf; ohne sie springt das Raster (CLS 0,3) — automation/grid5_kopf_0312.py"),
     ("layout/theme.liquid", "LX-KLEINKRAM-0312", "Lieferdatum ohne Umbruch + Filtername «Kategorie» gross — automation/kleinkram_css_0312.py"),
     ("layout/theme.liquid", "LX-RECPLATZ-0312", "«Ähnliche Produkte» reservieren ihre Höhe (CLS beim Nachladen) — automation/rec_platz_css_0312.py"),
+    ("layout/theme.liquid", "LX-BESCH-H2-0312", "h2 der Produktbeschreibung kleiner als der Produkttitel — automation/besch_h2_0312.py"),
     ("layout/theme.liquid", "LX-DIGITAL-0312", "Warenkorb-Balken: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
     ("layout/theme.liquid", "LX-DIGITAL2-0312", "Warenkorb-Balken: Geschenkkarte zählt nicht zur Gratis-Schwelle — automation/digital_korb_0312.py"),
     ("snippets/cart-summary.liquid", "LX-DIGITAL-0312", "Warenkorb-Hinweis: nur digitale Ware = keine Versandkosten — automation/digital_korb_0312.py"),
