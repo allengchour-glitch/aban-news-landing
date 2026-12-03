@@ -342,6 +342,14 @@ TITEL_ERSATZ += [   # 22.10.2026 (Inventur texte T2)
     ("Silikon-Springseil 3 m für Fettabbau", "Silikon-Springseil 3 m für Fitness & Ausdauer"),
     ("Springseil für Fitness und Gewichtsverlust", "Springseil für Fitness und Training"),
 ]
+# 03.12.2026 (Landeseiten-QA B02, Nachprüfung): Rest der Klasse bei «Haltungskorrektur für den Rücken» (607000) und «Haltungskorrektur-Gurt für Jugendliche» (616000) —
+# Korrektur-/Heilaussagen zu Körperhaltung und Wirbelsäule auf Tragekomfort und aufrechte Haltung zurückgenommen; jede Phrase am Live-Text gelesen (je genau 1×).
+ERSATZ += [
+    (" Es ist eine einfache und effektive Methode, um deine Körperhaltung zu verbessern und sich selbstbewusster zu fühlen.", ""),
+    ("<li>Unterstützt die Korrektur der Rückenhaltung</li>", "<li>Unterstützt eine aufrechte Haltung</li>"),
+    ("um eine gesunde Körperhaltung zu fördern und Fehlstellungen entgegenzuwirken.", "um eine aufrechte Haltung im Alltag zu unterstützen."),
+    ("Das Produkt ist ideal für den Einsatz in Szenarien, die eine gesundheitsfördernde Massage unterstützen, und trägt dazu bei, die Wirbelsäule zu korrigieren.", "Das Produkt lässt sich diskret unter der Kleidung tragen."),
+]
 ERSATZ.sort(key=lambda p: -len(p[0]))
 
 MUSTER = re.compile(
