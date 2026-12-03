@@ -10360,3 +10360,13 @@ gid://shopify/Product/15497437020545	zugeordnet	36	Ärmelloses V-Ausschnitt Frei
 gid://shopify/Product/15497437118849	zugeordnet	48	Luftiges Midi-Kleid aus Baumwoll-Leinen
 gid://shopify/Product/15497437282689	zugeordnet	15	Elegante Off-Shoulder Bluse mit Rüschen
 gid://shopify/Product/15497437380993	zugeordnet	30	Slim-Fit Shirt mit Puffärmeln
+gid://shopify/Product/15497437446529	zugeordnet	24	High Heels mit spitzem Zeh und Strass
+gid://shopify/Product/15497437512065	bild-urls-tot
+gid://shopify/Product/15497437577601	zugeordnet	36	High-Top Sandalen für Damen
+gid://shopify/Product/15497437774209	zugeordnet	20	Freizeit-Sandalen mit Leopardenmuster
+gid://shopify/Product/15497438101889	zugeordnet	24	Outdoor-Herrenschuhe mit hohem Schaft
+gid://shopify/Product/15497438200193	zugeordnet	12	Atmosphere Basic Slip-on Lederschuhe
+gid://shopify/Product/15497438331265	zugeordnet	27	Atmungsaktive Mesh-Freizeitschuhe
+gid://shopify/Product/15497438462337	zugeordnet	12	Gefütterte High-Top Sportschuhe aus Leder
+gid://shopify/Product/15497438560641	zugeordnet	44	Leichte Arbeitschuhe mit Stahlkappe
+gid://shopify/Product/15497438626177	zugeordnet	41	Wildleder-Freizeitschuh mit weicher Sohle
