@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 13:33 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 14:44 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 121 · **65 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 55, teilweise: 6, keine: 4; Preisspanne > 2×: 16) · 1 CJ-Variante: 56 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 119 · **63 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 53, teilweise: 6, keine: 4; Preisspanne > 2×: 17) · 1 CJ-Variante: 56 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -34,7 +34,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`) | 6 | 6 | 11.81–11.81 | 69.90 | Yellow Flower Black Basket-39 x 49 x 65cm, White Flower Gray Basket-39 x 49 x 65cm, White And Yellow Basket-39 x 49 x 65cm, White And Gray Laundry Basket-39 x 49 x 65cm |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
-| Leckmatte aus Silikon (`leckmatte-aus-silikon-630100`) | 6 | 6 | 2.76–2.76 | 16.90 | Purple, Light Blue, Sky Blue, Brown |
 | Kabellose Tischlampe mit Qi-Ladefunktion (`kabellose-tischlampe-mit-qi-ladefunktion-edeb79`) | 5 | 5 | 10.11–13.51 | 37.90 | Silver, Black, Pink, Advanced Black |
 | Business-Füllfederhalter (`business-fullfederhalter-b2623f`) | 5 | 0 | 2.44–2.44 | 16.90 | Tiger wood-0.7mm, Ebony-0.7mm, Rosewood-0.7mm, Branch Sandalwood-0.7mm |
 | Wasserlösliche Buntstifte – 2B, B, 5B, 3B, H, 4B (`wasserlosliche-buntstifte-2b-b-5b-3b-h-4b-07636a`) | 5 | 0 | 3.46–17.78 | 41.90 | 12colors, 48colors, 36colors, 72colors |
@@ -44,7 +43,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
-| Dreiteiliges Set: Mütze, Schal und Handschuhe (`dreiteiliges-set-mutze-schal-und-handschuhe-721216`) | 5 | 5 | 6.14–6.14 | 19.90 | Red, Yellow, Black, Pink |
+| Weihnachtskostüm für Hunde – Santa Claus (`weihnachtskostum-fur-hunde-santa-claus-e53aae`) | 5 | 5 | 2.4–2.48 | 16.90 | red-XL, Red-L, red-S, red-XS |
 | Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`) | 4 | 4 | 2.33–2.33 | 16.90 | Bule, Yellow, White, Pink |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
@@ -53,13 +52,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`) | 4 | 4 | 2.48–3.25 | 33.90 | White Single Layer, Orange Single Layer, White Double Layer, Orange Double Layer |
 | Feuchtigkeitsdichter Aufbewahrungsbehälter 20 L (`feuchtigkeitsdichter-aufbewahrungsbehalter-20-615500`) | 4 | 4 | 3.3–3.69 | 33.90 | Coffee Color-Without Wheels, Coffee Color-With Wheels, White-Without Wheels, White-With Wheels |
 | Keramik-Box für Butter und Küchenwerkzeuge (`keramik-box-fur-butter-und-kuchenwerkzeuge-610200`) | 4 | 4 | 5.27–5.73 | 28.90 | Red Butter Box, Pink Butter Box, Red Tool Barrel, Pink Tool Barrel |
+| Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
+| Weihnachtskranz 30 cm aus Kunststoff (`weihnachtskranz-30-cm-aus-kunststoff-5b0c5a`) | 4 | 4 | 3.81–5.64 | 18.90 | Red, Gold, Silver, Purple |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
-| Gemüseschneider mit 3-Klingen-Spiralschneider (`gemuseschneider-mit-3-klingen-spiralschneider-12d6aa`) | 3 | 3 | 9.2–9.2 | 33.90 | Green, Red, Blue |
 | Hundekauknochen aus Plüsch mit Tiger- und Löwenmotiv (`hundekauknochen-aus-plusch-mit-tiger-und-lowen-635500`) | 3 | 3 | 10.94–10.94 | 21.90 | Pull Ring Crocodile, Pull Ring Lion, Pull Ring Tiger |
-| Kauspielzeug Schlauchfussball für Hunde (`kauspielzeug-schlauchfussball-fur-hunde-620000`) | 3 | 3 | 2.54–2.54 | 16.90 | Blue, Purple, Green |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
@@ -69,5 +68,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
-| Antikdruck Schals für Damen – Sonnen- und Winteraccessoire (`antikdruck-schals-fur-damen-sonnen-und-wintera-705728`) | 2 | 2 | 3.28–3.28 | 16.90 | Grey, Navy |
 | Schneidebrett mit Saftrinne aus Holz (`schneidebrett-mit-saftrinne-aus-holz-505344`) | 2 | 2 | 28.89–40.85 | 70.90 | Maple-Square, Black Walnut-Square |

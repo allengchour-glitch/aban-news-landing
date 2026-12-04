@@ -20,5 +20,29 @@ reine Detail-/Stoffbilder, ein Modell mit Sturmmaske.
 **Rückbau:** erst `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/theme.py` (spielt die Sicherung zurück, bricht ab, wenn das Theme seither verändert wurde), dann
 `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/anlegen.py` (löscht beide Sammlungen, nimmt beide Tags wieder weg).
 
+## Runde 2 («und viele mehr», 04.12. ~16–19 UTC)
+
+**Auswahl:** `pool_bauen.py` baut aus dem Katalog einen Pool von 900 Kandidaten (gleiche Filter wie Runde 1, ohne die 56 schon gewählten) und nummerierte Kontaktbögen (40 je Bogen, 236 px);
+alle 524 ersten Kandidaten einzeln gesichtet (A = stark, B = solide; Weihnacht/Halloween, Marken, Religion, Politik, Anstössiges, Detailbilder, Schuhe, Kinder, Doppelte aussortiert) → **263 neue** (`auswahl2.json`:
+id, Titel, Preis, Stufe, Gruppe). Regal danach 319 Stücke.
+
+**Gebaut** (`runde2.py`, Trockenlauf ist Vorgabe, `LIVE=1` schreibt): setzt `look-streetwear` + `start-geprueft-0412` auf die 263, ordnet die Sammlung `streetwear-grafik` neu (die ersten 11 nach Runde 1, dann
+reihum nach Gruppen Hoodie / Hemd / Strick / Shirt / Jacke, A vor B, `collectionReorderProducts` in Blöcken zu ≤ 100) und stellt den Startseiten-Pool `startseite-pool-streetwear` auf **eigene Auswahl**:
+Tag `look-streetwear-start` (48 Stücke der Stufe A, je Gruppe gedeckelt Hoodie 9 / Hemd 7 / Strick 8 / Shirt 8 / Jacke 5, Rest nach Gruppen gemischt) statt «alles mit `look-streetwear`». Stand der Ids: `stand_runde2.json`.
+Rückbau Runde 2: `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/runde2.py` (Tags der Runde 2 weg, Pool-Regel zurück auf `look-streetwear`).
+
+**Zweite Prüfung der Pool-Stücke in Hochauflösung** (450×560, 12 je Bogen; die 236-px-Bögen hatten Marken nicht gezeigt): 3 von 48 mussten raus — «Kapuzenpullover mit Letter-Graffiti-Print» (Supreme-Etikett im Kragen,
+Schrift-Grafik ein Supreme-Nachbau), «Hoodie mit Stickerei im New Chinese-Stil» (Louis-Vuitton-Tasche im Foto) und «Cartoon-Pullover für Herren» (markenähnliche Grafik, Marken-Kappe). Alle drei tragen weder
+`look-streetwear` noch `start-geprueft-0412` noch `look-streetwear-start` mehr; die beiden mit eigener Marke bekamen zusätzlich `marken-pruefen` (bestehender Mechanismus: `google_sperrtags_durchsetzen.py` nimmt sie
+aus dem Google-Kanal, Ware bleibt im Shop, Urteil Betreiber/Sitzung nach Bildprüfung, `marke_als_ware.py`). Pool danach 45.
+
+**Texterkennung über das ganze Regal** (`marken_ocr.py`, Tesseract, normal + invertiert, Treffer gegen eine Markenliste mit Wortgrenzen, Selbsttest 16): reine TRIAGE — ein Treffer heisst «hinsehen», kein Treffer
+heisst nicht «frei von Marken» (kleine Etiketten, Logos ohne Schrift, Grafik-Schrift wird oft falsch gelesen). Ergebnis in `marken_ocr.json`.
+
+**Sparmodus gegen Ultracode (Lehre):** Der Plan sah zwölf parallele Bild-Prüfer plus Hochauflösungs-Gegenprobe über rund 900 Kandidaten vor; der Workflow-Aufruf wurde vom Berechtigungssystem abgelehnt
+(Sparmodus des Betreibers vom 22.10.: keine Workflows/Unteragenten) und nicht umgangen. Die Sichtung lief deshalb allein in einem Durchgang ohne unabhängige Zweitprüfung — daher die Hochauflösungs-Nachprüfung des
+Pools und die Texterkennung. Wer ein zweites Paar Augen will, kann dem Betreiber die Freigabe für den Workflow-Aufruf vorschlagen.
+
 **Offen / Betreiber:** Menü-Eintrag (nicht angefasst: `menuUpdate` ersetzt den ganzen Baum); weitere Stücke aufnehmen = Tag `look-streetwear` + `start-geprueft-0412` setzen (die Sammlung zieht sie von selbst,
-neue Stücke landen hinten); Nachmessen: Besuche/Klicks auf `/collections/streetwear-grafik` und Bestellungen aus dieser Sammlung in 14 Tagen (18.12.).
+neue Stücke landen hinten; für die Startseite zusätzlich `look-streetwear-start`); Nachmessen: Besuche/Klicks auf `/collections/streetwear-grafik` und Bestellungen aus dieser Sammlung in 14 Tagen (18.12.).
+Nicht hochauflösend geprüft: die ~270 Regal-Stücke ausserhalb des Pools (nur 236-px-Sicht + Texterkennung).

@@ -4137,3 +4137,5 @@
 16761433784711	Farbe:5:5	2026-12-04	dreiteiliges-set-mutze-schal-und-handschuhe-721216
 16761238684039	Farbe:3:3	2026-12-04	gemuseschneider-mit-3-klingen-spiralschneider-12d6aa
 16761236455815	Farbe:2:2	2026-12-04	antikdruck-schals-fur-damen-sonnen-und-wintera-705728
+16761714606471	Grösse:5:5	2026-12-04	weihnachtskostum-fur-hunde-santa-claus-e53aae
+16761713262983	Farbe:4:4	2026-12-04	weihnachtskranz-30-cm-aus-kunststoff-5b0c5a
