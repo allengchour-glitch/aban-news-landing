@@ -21,6 +21,25 @@ CJ_STATUS = {"CREATED": "angelegt, UNBEZAHLT", "IN_CART": "im CJ-Warenkorb, UNBE
              "TRASH": "verworfen", "CANCELLED": "storniert"}
 ZAHLLISTE = "https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5"   # wartende Zahlungen (ZAHLUNG-LINKS-MERKEN.md)
 LEDGER = os.path.join(REPO, "dropship/_cj_orders_done.txt")
+RUNNER_LOG = "/tmp/cj_fulfill_runner.log"          # Bestell-Dauerlauf (cj_fulfill_runner.sh, alle 5 Minuten)
+
+
+def engine_grund(nr, pfad=RUNNER_LOG):
+    """04.12.2026 (#1053): WARUM hat eine bezahlte Bestellung noch keinen CJ-Auftrag? Die letzte Zeile des Bestell-Automaten zu dieser Nummer
+    («#1053: CJ-Punkte knapp (16900500) — nächster Lauf», «⏳ erst 9 min alt …», «⚠️ Variante nicht gefunden …») aus dem Ende des Runner-Logs.
+    Vorher stand dort nur «KEIN CJ-Auftrag» — wer die Zeile las, musste das Log suchen; #1053 wartete so 20 Minuten unbemerkt auf leere CJ-Punkte.
+    Nur Zeilen der Form «  #<nr>: …» zählen (nicht «  #<nr> (LX…): Status …»); «schon angelegt» ist kein Grund. Fehlt das Log → '' (wirft nie)."""
+    import re
+    try:
+        with open(pfad, "rb") as f:
+            f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000))
+            text = f.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+    treffer = re.findall(r"^\s+#" + re.escape(str(nr)) + r":\s*(.+?)\s*$", text, re.M)
+    if not treffer or "schon angelegt" in treffer[-1]:
+        return ""
+    return treffer[-1].replace("⚠️ ", "").strip()[:90]
 
 
 def ledger_eintrag(nr, pfad=LEDGER):
@@ -231,6 +250,19 @@ def selbsttest():
                (bestand_hinweis("1098", _cj(50), led), (" · CJ-Bestand: nicht prüfbar (keine CJ-Auftragsnummer im Ledger)", "")),
                (bestand_hinweis("1097", _cj(50), led), (" · CJ-Bestand: nicht prüfbar (keine CJ-Auftragsnummer im Ledger)", ""))]
     os.unlink(led)
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log") as f:        # 04.12.2026 (#1053): Grund aus dem Runner-Log
+        f.write("=== 16:12 Bestellungen anlegen\nCJ kennt bereits 65 Bestellnummern\noffene bezahlte Bestellungen: 3 | schon angelegt: 23 | DRY=False\n"
+                "  #1053: ⏳ erst 9 min alt — Cloud wartet 10 min\n  #1052: schon angelegt (SD2611302314570655300)\n"
+                "=== 16:17 Bestellungen anlegen\n  #1053: ⚠️ CJNS220155703CX: variantSku «CJNS220155703CX» bei CJ nicht gefunden\n"
+                "=== 16:23 Bestellungen anlegen\n  #1053: CJ-Punkte knapp (16900500) — nächster Lauf\n  #1054: ⏳ erst 2 min alt — Cloud wartet 10 min\n"
+                "=== 16:23 bezahlen/fulfillen\n  #1053 (LX1053): Status CREATED — wartet auf Versand\n")
+    faelle += [(engine_grund("1053", f.name), "CJ-Punkte knapp (16900500) — nächster Lauf"),     # letzte Engine-Zeile gewinnt, nicht die Status-Zeile
+               (engine_grund("1054", f.name), "⏳ erst 2 min alt — Cloud wartet 10 min"),
+               (engine_grund("1052", f.name), ""),                                                  # «schon angelegt» ist kein Grund
+               (engine_grund("105", f.name), ""),                                                   # kein Präfix-Treffer
+               (engine_grund("1099", f.name), ""),
+               (engine_grund("1053", "/tmp/gibt_es_nicht.log"), "")]                                # fehlendes Log wirft nie
+    os.unlink(f.name)
     ok = all(a == b for a, b in faelle)
     for i, (a, b) in enumerate(faelle):
         print(f"  {'OK  ' if a == b else 'FEHL'} Fall {i + 1}: {a}")
@@ -323,7 +355,10 @@ def _bestellungen():
                 if lx else "KEIN CJ-Auftrag"
             if any(watch[k].get("status") in ("CREATED", "IN_CART", "UNPAID") for k in lx):
                 st += f" → 💳 zahlen: {ZAHLLISTE}"          # 12.10.: die Zeile führt direkt zum Bezahlen (Dauerauftrag 11.10.)
-            warn = " ⚠️" if (not lx and h > 2) or any(watch[k].get("status") in ("TRASH", "CANCELLED") for k in lx) else ""
+            # 04.12.2026 (#1053): CJ-Ware ohne CJ-Auftrag warnt nach 45 Minuten statt 2 Stunden (der Automat legt sonst nach ~15 Minuten an,
+            # auch der Bestell-Vorrang bei leeren CJ-Punkten braucht nur ~5); andere Ware (Printful, Fortura, von Hand) bleibt bei 2 Stunden.
+            frist = 0.75 if any((x or "").upper().startswith("CJ") for x in skus) else 2
+            warn = " ⚠️" if (not lx and h > frist) or any(watch[k].get("status") in ("TRASH", "CANCELLED") for k in lx) else ""
             warn = warn or unversandt_warnung([watch[k].get("status") for k in lx], h)
             # 19.10.2026 (Betreiber «1024 check? mail? wo ist es»): von Hand bestellte Ware (Mister DTF, A-Post ohne Sendungsnummer)
             # hat keinen Abgleich — ohne diese Frist stand #1024 acht Tage ohne ⚠️ da. Zusage 3–5 Arbeitstage + A-Post ≈ 8 Tage.
@@ -342,6 +377,10 @@ def _bestellungen():
                     st = (f"{le['lx']} angelegt ({le['sd']}{', ' + le['betrag'] if le['betrag'] else ''}), CJ-Abgleich folgt — "
                           f"falls unbezahlt: 💳 {ZAHLLISTE}")
                     warn = " ⚠️" if h > 6 else ""
+                else:
+                    grund = engine_grund(nr)          # 04.12.2026 (#1053): Warum wartet sie? Letzte Zeile des Bestell-Automaten
+                    if grund:
+                        st += f" (Engine: {grund})"
             # 03.12.2026: wartet der CJ-Auftrag auf Zahlung, vorher den CJ-Bestand der Menge ansehen (nur lesen, blockiert nichts)
             if any(watch[k].get("status") in ("CREATED", "IN_CART", "UNPAID") for k in lx) or le:
                 b_text, b_warn = bestand_hinweis(nr)

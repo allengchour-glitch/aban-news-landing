@@ -420771,3 +420771,4 @@
 55874629534081	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
 55874629566849	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
 55874629599617	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+56069893620097	heben	20.90	23.90	18.59	2026-12-04	vintage-neckholder-satin-mermaid-abendkleid-603600
