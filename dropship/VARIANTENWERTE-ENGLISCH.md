@@ -6,14 +6,14 @@
 
 ## Zahlen
 
-- Produkte gesehen: **12'654**
-- Optionen mit englischen Werten (Kandidaten): 551
+- Produkte gesehen: **14'440**
+- Optionen mit englischen Werten (Kandidaten): 635
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'482
+- Werte mit unbekanntem Wort (unverändert): 1'771
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 19
-- übersprungen «kleidungsstueck-im-wert»: 12
+- übersprungen «kollision-nach-uebersetzung»: 23
+- übersprungen «kleidungsstueck-im-wert»: 13
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -48,6 +48,10 @@
 - `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
 - `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
 - `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -79,5 +83,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 75, `powder` 44, `diamond` 37, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 19, `lamp` 19, `holder` 19, `four` 18, `line` 18, `size` 17, `tea` 17, `⟨satzbau:praeposition⟩` 17, `cherry` 17, `degrees` 17, `carbon` 17, `pin` 15, `tc` 15, `blossom` 14, `to` 14, `rain` 14, `elegant` 13, `cup` 13, `titanium` 12, `sunflower` 12, `ball` 11, `bag` 11, `shell` 11, `hat` 10, `color` 10, `⟨satzbau:adjektivfolge⟩` 10, `of` 10, `the` 10, `fiber` 10, `ding` 10, `milk` 9, `hot` 9, `insert` 9, `deep` 9, `cocoa` 9, `promax` 9, `data` 9, `full` 8, `gun` 8, `electric` 8, `glittering` 8, `waist` 8, `rope` 8, `ice` 8, `soft` 8, `stone` 8
+`⟨satzbau:adjektiv-vor-nomen⟩` 98, `powder` 69, `diamond` 37, `high` 27, `end` 26, `plush` 24, `cherry` 23, `eyelashes` 23, `opp` 22, `chain` 20, `four` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `one` 19, `lamp` 19, `holder` 19, `line` 18, `of` 18, `size` 17, `tea` 17, `⟨satzbau:praeposition⟩` 17, `degrees` 17, `carbon` 17, `elegant` 15, `pin` 15, `blossom` 15, `tc` 15, `strawberry` 15, `shell` 14, `lotus` 14, `to` 14, `the` 14, `rain` 14, `cup` 13, `bag` 12, `dragon` 12, `waist` 12, `titanium` 12, `sunflower` 12, `ball` 11, `⟨satzbau:adjektivfolge⟩` 11, `deep` 11, `festive` 11, `hat` 10, `color` 10, `fiber` 10, `ding` 10, `milk` 9, `hot` 9, `three` 9, `zircon` 9, `insert` 9, `root` 9, `ice` 9, `cocoa` 9, `stone` 9, `promax` 9
 
