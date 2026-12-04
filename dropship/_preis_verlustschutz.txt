@@ -416017,3 +416017,6 @@
 67759004221831	heben	24.90	25.90	20.66	2026-12-04	prazise-feinwaage-fur-schmuck-mehr-617100
 56074486808961	heben	24.90	25.90	19.96	2026-12-04	crimpzange-fur-dupont-stecker-620800
 56080572875137	heben	24.90	43.90	35.04	2026-12-04	krabbelmatte-im-nordic-style-029440
+56086924689793	heben	24.90	25.90	20.20	2026-12-04	bange-umhangetasche-fur-herren-163200
+67652620190087	heben	24.90	25.90	20.20	2026-12-04	bange-umhangetasche-fur-herren-163200
+56087382294913	heben	24.90	32.90	25.90	2026-12-04	armband-und-halskette-mit-drei-kreisen-636500

@@ -2575,3 +2575,11 @@ gid://shopify/Product/15448495292801	ok	High-Impact Push-Up Sport-BH
 gid://shopify/Product/15448495325569	ok	Integriertes Sport-Tanktop für Damen
 gid://shopify/Product/15448495456641	kein-video-beim-lieferanten
 gid://shopify/Product/15448496112001	kein-video-beim-lieferanten
+gid://shopify/Product/15448496144769	kein-video-beim-lieferanten
+gid://shopify/Product/15448496341377	ok	Langarm-Shirt mit Kordelzug für Yoga & Sport
+gid://shopify/Product/15448501059969	kein-video-beim-lieferanten
+gid://shopify/Product/15448501780865	kein-video-beim-lieferanten
+gid://shopify/Product/15448501813633	kein-video-beim-lieferanten
+gid://shopify/Product/15448501846401	kein-video-beim-lieferanten
+gid://shopify/Product/15448501879169	kein-video-beim-lieferanten
+gid://shopify/Product/15448501911937	kein-video-beim-lieferanten
