@@ -243,3 +243,7 @@ gid://shopify/Product/16755871220103	2026-12-03	Schuhe
 gid://shopify/Product/16752464298375	2026-12-03	Haustierwelt
 gid://shopify/Product/16752456794503	2026-12-03	Kinder & Baby
 gid://shopify/Product/16756981662087	2026-12-03	Spielzeug & Plüsch
+gid://shopify/Product/16761108693383	2026-12-04	Damen-Mode
+gid://shopify/Product/16755878560135	2026-12-04	Schuhe
+gid://shopify/Product/16755869417863	2026-12-04	Kinder & Baby
+gid://shopify/Product/16760372887943	2026-12-04	Spielzeug & Plüsch

@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T12:29Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T13:30Z
 
-Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
+Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinder-herbstkleidungsset-8f2c6d · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-set-cartoon-bar-top-shorts-392576 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- feuchtigkeitsdichter-aufbewahrungsbehalter-20-615500 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- dreiteiliges-set-mutze-schal-und-handschuhe-721216 · Accessoires → Apparel & Accessories > Clothing Accessories
-- schneidebrett-mit-saftrinne-aus-holz-505344 · Küche & Bar → Home & Garden > Kitchen & Dining
+- babybody-mit-rippmuster-66-90-cm-587328 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- leckmatte-aus-silikon-630100 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- baby-strampler-mit-kopfbandchen-sonnenblumen-p-020096 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- strickjacke-mit-stehkragen-und-batwing-armeln-633200 · Damenmode → Apparel & Accessories > Clothing
+- hundekauknochen-aus-plusch-mit-tiger-und-lowen-635500 · Spielzeug & Spiele → Toys & Games > Toys
 
