@@ -420759,3 +420759,15 @@
 56069713133953	heben	20.90	25.90	20.28	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
 55988612497793	heben	20.90	21.90	16.75	2026-12-04	doppelwandiger-isolierbecher-mit-strohhalm-650-639600
 56005007180161	heben	20.90	21.90	16.86	2026-12-04	weissrauschen-schlafhilfe-391936
+55874629239169	heben	22.90	23.90	18.38	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629271937	heben	22.90	26.90	20.92	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629304705	heben	22.90	23.90	18.38	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629337473	heben	22.90	23.90	18.38	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629370241	heben	22.90	23.90	18.38	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629403009	heben	22.90	23.90	18.38	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629435777	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629468545	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629501313	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629534081	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629566849	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
+55874629599617	heben	22.90	23.90	18.54	2026-12-04	eleganter-langarm-jumpsuit-mit-weitem-bein-601600
