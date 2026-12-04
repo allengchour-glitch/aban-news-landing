@@ -765,3 +765,6 @@ pid:16638533632391
 slug:langarmshirt-mit-druck-aus-polyester
 pid:16617658417543
 slug:freizeitshirt-mit-patchwork-streifen-kurzarmli
+slug:bildreel-fressnapf-aus-keramik-fur-haustiere-a94de9
+pid:15523963339137
+slug:fressnapf-aus-keramik-fur-haustiere-a94de9

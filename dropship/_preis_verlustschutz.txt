@@ -420816,3 +420816,5 @@
 56080583393665	heben	20.90	21.90	16.86	2026-12-04	retro-casual-pullover-mit-stehkragen-607100
 56080583426433	heben	20.90	21.90	17.02	2026-12-04	retro-casual-pullover-mit-stehkragen-607100
 56080583459201	heben	20.90	21.90	17.19	2026-12-04	retro-casual-pullover-mit-stehkragen-607100
+56087010836865	heben	20.90	21.90	17.00	2026-12-04	lenkrad-halterung-fur-ps5-controller-a8b398
+67652522574215	heben	20.90	21.90	16.99	2026-12-04	unisex-crossbody-bag-schlicht-trendig-464064
