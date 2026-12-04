@@ -18,6 +18,14 @@ tote_landeseiten.py nach 3 Tagen blind geworden. Abschneiden wäre falsch: hinte
 Jetzt: mehrere Dateien, gleiches Fenster (startDate/endDate) Pflicht, nur die LETZTE darf hasMore=false melden, Seiten
 werden nach URL zusammengeführt. Der Filter «/products/» hält die Zahl klein (tote_landeseiten liest nur Produktseiten).
 Daten gibt es erst ab 04.10.2026 — «tage» zählt nur Tage mit Daten.
+
+04.12.2026 — DIE LETZTE, KLEINE SEITE: Der Harness legt nur Antworten über der Grössengrenze als Datei ab; die letzte Seite
+(z. B. 122 Zeilen) kommt INLINE und lässt sich dem Skript nicht übergeben (Handarbeit, sechs Aufrufe). Jetzt: dieselbe Abfrage
+ab startRow = Summe − 1000 wiederholen (wird gross, also Datei), die Dateien mit ihrem startRow aufrufen — die Überlappung
+wird vorn abgeschnitten, nichts zählt doppelt — und die Summe (startRow + rowCount der Inline-Antwort) als --ende nennen,
+weil der Konnektor bei rowCount == rowLimit hasMore=true meldet, auch wenn danach nichts mehr kommt:
+
+    python3 tools/gsc_schnappschuss.py a.txt b.txt c.txt d.txt@2122 --ende=3122
 """
 import datetime as dt, json, os, sys
 
@@ -34,25 +42,54 @@ def lies(pfad):
     return d
 
 
-def zusammenfuehren(antworten):
-    """→ (fenster(start, ende), zeilen) oder wirft ValueError mit Grund."""
+def arg_zerlegen(arg):
+    """'datei' oder 'datei@startRow' → (pfad, startRow|None). Die abgelegte Antwort kennt ihr startRow nicht — es wird mitgegeben."""
+    if "@" in arg:
+        pfad, s = arg.rsplit("@", 1)
+        if s.isdigit():
+            return pfad, int(s)
+    return arg, None
+
+
+def zusammenfuehren(antworten, starts=None, ende=None):
+    """→ (fenster(start, ende), zeilen) oder wirft ValueError mit Grund.
+
+    starts[i] = startRow, ab dem Antwort i geladen wurde (None = lückenlos im Anschluss an die vorige). Überlappende Zeilen
+    zählen NICHT doppelt (sie werden vorn abgeschnitten), eine Lücke ist ein Fehler. ende = Zeilen insgesamt (startRow + rowCount
+    der letzten Inline-Antwort mit hasMore=false) — dann darf die letzte Datei hasMore=true melden: der Konnektor meldet true,
+    sobald rowCount == rowLimit, auch wenn danach nichts mehr kommt (gemessen 04.12.2026: Zeilen 2122–3121 von 3122)."""
     if not antworten:
         raise ValueError("keine Antwort")
+    starts = list(starts) if starts else [None] * len(antworten)
+    if len(starts) != len(antworten):
+        raise ValueError("starts passt nicht zu den Antworten")
     fenster = set()
+    bisher = 0
+    neue = []   # je Antwort die Zeilen OHNE Überlappung
     for i, d in enumerate(antworten):
         if not d.get("ok") or "rows" not in d:
             raise ValueError(f"Antwort {i + 1}: ohne rows/ok")
         fenster.add((d.get("startDate"), d.get("endDate")))
         letzte = i == len(antworten) - 1
-        if d.get("hasMore") and letzte:
-            raise ValueError(f"Antwort {i + 1} (letzte) meldet hasMore=true — startRow {1000 * (i + 1)} nachladen")
         if not d.get("hasMore") and not letzte:
             raise ValueError(f"Antwort {i + 1} meldet hasMore=false, danach kommen noch {len(antworten) - i - 1} — Reihenfolge?")
+        start = bisher if starts[i] is None else starts[i]
+        if start > bisher:
+            raise ValueError(f"Antwort {i + 1} beginnt bei Zeile {start}, davor fehlen {start - bisher} Zeilen — Lücke")
+        weg = bisher - start
+        if weg > len(d["rows"]):
+            raise ValueError(f"Antwort {i + 1} (ab Zeile {start}) endet vor Zeile {bisher} — nichts Neues")
+        neue.append(d["rows"][weg:])
+        bisher += len(d["rows"]) - weg
+    if antworten[-1].get("hasMore") and ende is None:
+        raise ValueError(f"Antwort {len(antworten)} (letzte) meldet hasMore=true — startRow {bisher} nachladen")
+    if ende is not None and bisher != ende:
+        raise ValueError(f"{bisher} Zeilen gesammelt, ende={ende} erwartet")
     if len(fenster) != 1:
         raise ValueError(f"verschiedene Zeitfenster: {sorted(fenster)}")
     seiten = {}
-    for d in antworten:
-        for r in d["rows"]:
+    for rows in neue:
+        for r in rows:
             page = (r.get("keys") or [r.get("page")])[0]
             if not page:
                 continue
@@ -69,24 +106,49 @@ def selbsttest():
     b = {"ok": True, "startDate": "2026-09-13", "endDate": "2026-10-10", "hasMore": False,
          "rows": [{"keys": ["https://luxestyle.ch/products/b"], "clicks": 0, "impressions": 4, "position": 30.0}]}
     c = dict(b, startDate="2026-09-14")
+
+    def row(n, k, i):
+        return {"keys": [f"https://luxestyle.ch/products/{n}"], "clicks": k, "impressions": i, "position": 10.0}
+
+    def ant(rows, mehr):
+        return {"ok": True, "startDate": "2026-09-13", "endDate": "2026-10-10", "hasMore": mehr, "rows": rows}
+
+    p = [row("p0", 1, 10), row("p1", 2, 20), row("p2", 3, 30), row("p3", 4, 40)]
+    ueber = [ant(p[:2], True), ant(p[1:], True)]   # zweite Datei ab Zeile 1, meldet (wie der Konnektor) hasMore=true
     faelle = [
-        ("zwei Seiten", [a, b], 2),
-        ("letzte hasMore", [a], "hasMore=true"),
-        ("Reihenfolge", [b, a], "Reihenfolge"),
-        ("Fenster", [a, c], "Zeitfenster"),
-        ("leer", [], "keine Antwort"),
-        ("eine Seite", [b], 1),
+        ("zwei Seiten", [a, b], {}, 2),
+        ("letzte hasMore", [a], {}, "hasMore=true"),
+        ("Reihenfolge", [b, a], {}, "Reihenfolge"),
+        ("Fenster", [a, c], {}, "Zeitfenster"),
+        ("leer", [], {}, "keine Antwort"),
+        ("eine Seite", [b], {}, 1),
+        # 04.12.2026: die letzte, kleine Seite kommt inline (keine Datei) → ersatzweise eine grosse Abfrage ab startRow Summe − 1000
+        ("Überlappung", ueber, {"starts": [None, 1], "ende": 4}, 4),
+        ("Überlappung ohne ende", ueber, {"starts": [None, 1]}, "hasMore=true"),
+        ("Lücke", [ant(p[:2], True), ant(p[3:], False)], {"starts": [None, 3]}, "Lücke"),
+        ("ende passt nicht", ueber, {"starts": [None, 1], "ende": 5}, "ende=5"),
+        ("Antwort liegt davor", [ant(p[:3], True), ant(p[:1], False)], {"starts": [None, 0]}, "endet vor"),
+        ("starts falsch lang", [a, b], {"starts": [None]}, "passt nicht"),
     ]
     fehler = 0
-    for name, eingabe, soll in faelle:
+    for name, eingabe, kw, soll in faelle:
         try:
-            _, z = zusammenfuehren(eingabe)
+            _, z = zusammenfuehren(eingabe, **kw)
             ist = len(z)
         except ValueError as e:
             ist = str(e)
         ok = ist == soll if isinstance(soll, int) else (isinstance(ist, str) and soll in ist)
         fehler += not ok
         print(f"  {'✓' if ok else '✗'} {name}: {ist}")
+    _, z = zusammenfuehren(ueber, starts=[None, 1], ende=4)   # keine Doppelzählung der überlappenden Zeile p1
+    summen = (sum(r["clicks"] for r in z), sum(r["impressions"] for r in z))
+    ok = summen == (10, 100)
+    fehler += not ok
+    print(f"  {'✓' if ok else '✗'} Überlappung zählt nicht doppelt: Klicks/Impr. {summen}")
+    for arg, soll in (("x/a.txt", ("x/a.txt", None)), ("x/a.txt@2122", ("x/a.txt", 2122)), ("x@y/a.txt", ("x@y/a.txt", None))):
+        ok = arg_zerlegen(arg) == soll
+        fehler += not ok
+        print(f"  {'✓' if ok else '✗'} Argument {arg}: {arg_zerlegen(arg)}")
     print(f"SELBSTTEST {'OK' if not fehler else f'{fehler} FEHLER'}")
     return fehler == 0
 
@@ -102,7 +164,9 @@ def faellig_zeile(max_h=20):
         return 1
     print(f"⚠️ SESSION-AUFGABE GSC-Schnappschuss ({int(h)} h alt): OpenSEO get_search_console_performance projectId "
           "443c940c-93c9-4feb-9d0c-1e4d1d88c6cf, dimensions [page], dateRange last_28_days, rowLimit 1000, "
-          "Filter page contains /products/, startRow 0/1000/… solange hasMore → python3 tools/gsc_schnappschuss.py <Antworten>")
+          "Filter page contains /products/, startRow 0/1000/… solange hasMore → python3 tools/gsc_schnappschuss.py <Antworten>; "
+          "kam die letzte, kleine Seite INLINE (keine Datei): dieselbe Abfrage ab startRow = Summe − 1000 (gross → Datei) und "
+          "<Dateien> <letzte>@<startRow> --ende=<Summe> übergeben")
     return 0
 
 
@@ -115,8 +179,16 @@ def main():
     dateien = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not dateien:
         print(__doc__); return 2
+    ende = None
+    for a in sys.argv[1:]:
+        if a.startswith("--ende="):
+            try:
+                ende = int(a.split("=", 1)[1])
+            except ValueError:
+                print(f"⚠️ kein Schnappschuss: {a} ist keine Zahl"); return 2
+    paare = [arg_zerlegen(a) for a in dateien]
     try:
-        (von, bis), zeilen = zusammenfuehren([lies(p) for p in dateien])
+        (von, bis), zeilen = zusammenfuehren([lies(p) for p, _ in paare], [s for _, s in paare], ende)
     except ValueError as e:
         print(f"⚠️ kein Schnappschuss: {e}"); return 1
     start = max(dt.date.fromisoformat(von), ERSTER_DATENTAG)
