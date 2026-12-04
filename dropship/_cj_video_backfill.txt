@@ -2472,3 +2472,8 @@ gid://shopify/Product/15448110694785	kein-video-beim-lieferanten
 gid://shopify/Product/15448110727553	kein-video-beim-lieferanten
 gid://shopify/Product/15448110760321	kein-video-beim-lieferanten
 gid://shopify/Product/15448110793089	kein-video-beim-lieferanten
+gid://shopify/Product/15448110825857	kein-video-beim-lieferanten
+gid://shopify/Product/15448110858625	kein-video-beim-lieferanten
+gid://shopify/Product/15448110924161	kein-video-beim-lieferanten
+gid://shopify/Product/15448110956929	kein-video-beim-lieferanten
+gid://shopify/Product/15448110989697	ok	Neckholder-Playsuit mit Volant, Crinkle-Optik
