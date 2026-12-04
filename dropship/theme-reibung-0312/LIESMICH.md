@@ -1,9 +1,9 @@
 # Reibung am Handy beseitigen (03.12.2026 spät, Gegenprobe «keine Käufe heute»)
 
-> **STAND 04.12.2026 00:10 UTC: NICHTS davon ist live — alles wartet auf das ausdrückliche OK des Betreibers.**
-> Der erste Live-Versuch für `auswahl` schrieb die Datei, das Rücklesen wich ab, das Werkzeug stellte den alten Stand selbst wieder her (Live-md5 danach wieder 23829757…, bestätigt).
-> Ein Diagnose-Schreibversuch danach wurde vom Berechtigungsfilter abgelehnt und nicht umgangen. Das Werkzeug liest seither bis zu 6-mal zurück (0 / 1.5 / 3 / 5 / 8 / 12 s) und nennt bei Abweichung die erste Differenzstelle.
-> Dritter Punkt: Klaviyo-Abbruch-Mail 1 (Flow XEGbTB) — Ausschlussfilter wirkt nicht (drei Hard-Bounces nach dem 09.11. an genau das gesperrte Muster); Vorher-/Vorschlag-Dateien in `klaviyo-e1/` (`vor.json` = Rückweg, `neu.json` = Vorschlag, nichts gesendet).
+> **STAND 04.12.2026 00:50 UTC (Betreiber «mach alles sauber», dreimal):**
+> - `auswahl` (Kaufleiste, B3) **LIVE seit 00:42 UTC** — geschrieben, Rücklesen gleich (md5 9f235c28…); live gemessen (LED-Leuchte, Handy 390×844): nach dem Tipp liegt die Variantenwahl bei Oberkante 72 px, 704 von 720 px im Bild (vorher 0). Der erste Versuch vom 03.12. 23:53 war an einem zu frühen Rücklesen gescheitert (Werkzeug stellte selbst zurück); jetzt liest es bis zu 6-mal zurück.
+> - Klaviyo-Abbruch-Mail 1 (Flow XEGbTB, Nachricht VfffLv): neuer Ausschlussfilter **LIVE seit 00:44 UTC** (`klaviyo-e1/nachher.json`, Rückweg `klaviyo-e1/vor.json`); Wiedervorlage 11.12. (Bounces messen).
+> - `banner` (B2, Cookie-Banner auf /cart am Handy): vorbereitet und vorab getestet, **noch nicht live** — erst nach der Gegenprobe «verfügbare Variante wählen → Warenkorb 0→1» (mein erster Test ergab 0→0, Ursache offen; läuft als Vergleich alte/neue Datei). Prüfung am Live-Shop: `node dropship/theme-reibung-0312/pruefen_live.mjs`.
 
 Anlass: Betreiber «keine kunden mach weiter … titelbild neu machen? … viele besucher, keine käufe heute». Die Gegenprobe (Workflow `wf_a877069e-f7d`,
 13 Tests im echten Browser, Handy 390×844 + Desktop 1440×900) fand den Kaufweg technisch durchgängig, aber zwei Stellen mit Reibung, beide nur am Handy.
@@ -25,7 +25,7 @@ PUNKT=banner  LIVE=1 node dropship/theme-reibung-0312/apply.mjs
 PUNKT=<…> ZURUECK=1 LIVE=1 node dropship/theme-reibung-0312/apply.mjs   # nimmt die Änderung wieder heraus
 ```
 Eine Datei je Lauf; der Lauf bricht ab, wenn der Anker nicht genau einmal im Live-Stand steht (Theme inzwischen verändert); `sicherung/*.vor` = Stand vor der Änderung. Rücklesen mit Wiederholung (Shopify liefert direkt nach dem Schreiben manchmal noch den alten Stand); stimmt es nach 6 Versuchen nicht, wird der alte Stand zurückgeschrieben und bestätigt (Exit 6).
-Wächter: Marken `lxZurAuswahl` (Kaufleiste) und `LX-COOKIE-OBEN-CART-0312` (Banner) in `automation/theme_marken_wache.py`.
+Wächter: Marke `lxZurAuswahl` (Kaufleiste) steht seit 04.12. in `automation/theme_marken_wache.py`; `LX-COOKIE-OBEN-CART-0312` (Banner) kommt erst nach dem Live-Gang dazu. Hinweis: der Kommentar im Live-Code der Kaufleiste nennt als Rückweg `theme_backup/…vor-auswahl-0312` — die echte Sicherung liegt in `sicherung/assets__sticky-add-to-cart.js.vor`.
 
 ## Vorab-Tests (ohne Shop-Änderung)
 Die Live-Seite wurde im echten Browser geladen und die geänderte Datei nur lokal ausgeliefert (`page.route`): `auswahl_test.mjs` (Variantenwahl nach dem Tipp sichtbar? Wahl → Tipp → Warenkorb 0→1)
