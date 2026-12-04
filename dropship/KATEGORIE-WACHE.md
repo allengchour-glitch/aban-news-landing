@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T14:26Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T15:44Z
 
-Aktive gescannt: 9 · ohne Kategorie: 9 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
+Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 6 (SCHARF, CAP 1500) · danach offen: 6 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -9,11 +9,13 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 - Baby & Kinder: 3
 - Büro & Home Office: 2
+- Trend-Produkt: 1
 
 ## Beispiele (heute gesetzt)
 
-- damen-mantel-mit-rollkragen-aus-polyester-637700 · Damenmode → Apparel & Accessories > Clothing
-- rose-satin-kaftan-mit-rundhalsausschnitt-418432 · Damenmode → Apparel & Accessories > Clothing
-- madchen-outfit-set-mit-blumenmuster-462016 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- armelloses-langkleid-mit-ruckenausschnitt-483392 · Damenmode → Apparel & Accessories > Clothing
+- weihnachtsstiefel-mit-grossem-innenraum-6b99bb · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weihnachtskranz-30-cm-aus-kunststoff-5b0c5a · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weihnachtskostum-fur-hunde-santa-claus-e53aae · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- cardigan-mit-reissverschluss-street-fashion-lo-617601 · Trend-Produkt → Apparel & Accessories > Clothing
+- brosche-mit-seidenknoten-und-susswasserperle-5-650944 · Schmuck → Apparel & Accessories > Jewelry
 

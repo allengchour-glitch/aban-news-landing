@@ -26,6 +26,10 @@
   "angelegt": 3
  },
  "2026-12-04": {
-  "suchen": 1
+  "suchen": 6,
+  "irrelevant": 216,
+  "relevant": 2,
+  "angelegt": 2,
+  "ohne_treffer": 2
  }
 }
