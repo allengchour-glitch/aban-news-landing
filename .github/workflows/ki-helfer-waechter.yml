@@ -41,6 +41,7 @@ jobs:
             .github/workflows/ki-helfer-waechter.yml
             .github/workflows/ki-helfer-bericht.yml
             .github/workflows/vorlagen-artikel.yml
+            .github/workflows/buero-zentrale.yml
             .github/workflows/tages-update.yml
           sparse-checkout-cone-mode: false
       - name: Tests

@@ -29,7 +29,7 @@ def eingaben(on_block, trigger):
     return set(re.findall(r"^      (\w+):\s*$", m.group(1), re.M))
 
 
-NAMEN = ["ki-helfer-waechter", "ki-helfer-bericht", "vorlagen-artikel"]
+NAMEN = ["ki-helfer-waechter", "ki-helfer-bericht", "vorlagen-artikel", "buero-zentrale"]
 tages = WF("tages-update")
 for name in NAMEN:
     t = WF(name)
@@ -62,4 +62,6 @@ v = WF("vorlagen-artikel")
 ok("MIN_ABSTAND_TAGE: ${{ inputs.abstand_ignorieren && '0' || '3' }}" in v, "vorlagen-artikel: Takt (Abstand 3 Tage) nicht gesetzt")
 # Der Wächter macht aus dem Aufruf die echte Demo-Anfrage
 ok(re.search(r"ki-helfer-waechter\.yml\n    with:\n      echt: true", tages) is not None, "tages-update: Wächter ohne echte Demo-Anfrage")
+# Der Deploy der Hauptseite hängt nicht mehr an der Büro-Zentrale (sie committet nichts: 4 blinde Deploys am Tag).
+ok("workflow_run" not in WF("cf-deploy-mainsite"), "cf-deploy-mainsite: workflow_run-Auslöser ist zurück")
 print(f"ok Prüfungen KI-Helfer-Workflows: {n}")
