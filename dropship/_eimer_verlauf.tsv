@@ -10,3 +10,4 @@
 2026-12-04T11:12:39Z	up50min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-04T11:31:59Z	up2min	NEUSTART-STOSS	min1997	med1999	max1999	von2000	frei	4Skripte	cj_fulfill_runner,cj_video_reel_engine,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-04T12:11:28Z	up5min	NEUSTART-STOSS	min68	med117	max236	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_fulfill_runner,druck_profil,kosten_neu_runner,preis_verlustschutz,website_hygiene_runner	aufseher
+2026-12-04T12:30:32Z	up4min	NEUSTART-STOSS	min549	med969	max1347	von2000	Etikette arbeitet (Boden)	4Skripte	cj_fulfill_runner,cj_video_reel_engine,preis_verlustschutz,website_hygiene_runner	aufseher
