@@ -10094,3 +10094,30 @@ wimpernstempel-eyeliner-2-in-1-577600	Dieser Eyeliner ist ein praktisches 2-in-1
 15495396917633	Diese Herren-Armbanduhr überzeugt mit ihrem schlichten und doch stilvollen Design, das sich perfekt für den Alltag eignet.
 15495397474689	Dieses universelle kabellose Ladegerät ist speziell für die Apple Watch entwickelt worden. Effizientes kabelloses Laden mit 2500 mA Ladestrom.
 15495397572993	Diese multifunktionale Herrenarmbanduhr im Business-Stil ist der ideale Begleiter für den modernen Mann. Wasserdicht mit Leuchtfunktion.
+15495397638529	Dieser elektrische Haarschneider aus Edelstahl ist ein vielseitiges Gerät für präzises Haarstyling.
+15495397867905	Der Mori Style Rucksack ist ein vielseitiger Begleiter für Alltag und Freizeit. Atmungsaktiv, wasserdicht und verschleissfest.
+15495398162817	Dieses kompakte Auto-Ladegerät bietet superschnelles Laden mit 30W Leistung.
+15495398228353	Diese sportliche Herren-Quarzuhr ist ein echter Blickfang. Markante Gehäusedicke von 15 mm.
+15495398326657	Der LCD Haarglätter A5626 sorgt für geschmeidiges, glattes Haar.
+15495398556033	Dieser robuste Schulrucksack aus strapazierfähigem Canvas ist der ideale Begleiter für den Alltag. Masse: 32x13x34cm.
+15495398785409	Diese modische Herrenuhr kombiniert Stil mit Funktionalität. Wasserdichtes Design.
+15495398916481	Dieser vollautomatische, kabellose Lockenstab mit Keramikbeschichtung ist dein idealer Begleiter für Reisen und schnelle Stylings.
+15495398982017	Dieses kabellose Ladegerät bietet schnelles Aufladen mit 15W für eine Vielzahl von Smartphones.
+15495399145857	Dieser stilvolle und schlichte Rucksack bietet viel Platz für Schule, Uni oder Freizeitaktivitäten. Masse: 34 cm (Länge) x 12 cm (Breite) x 45 cm (Höhe).
+15495399440769	Diese Quarzuhr ist der ideale Begleiter für Sport und Freizeit. Angenehmes Silikonarmband.
+15495399702913	Dieses kabellose 3-in-1 Ladegerät ist kompatibel mit iPhone Modellen, der Apple Watch und AirPods. Eingangsleistung: 12 V.
+15495399833985	Dieser farbenfrohe Dinosaurier-Rucksack wurde speziell für Kinder im Primarschulalter entwickelt. Wasserdichtes und verschleissfestes Material.
+15495400423809	Dieser vielseitige Haarformer mit negativen Ionen ist ideal für Männer und Frauen, die ihrem Haar mehr Volumen und Fülle verleihen möchten.
+15495400554881	Dieser Multifunktionsrucksack für Herren ist der ideale Begleiter für Alltag und Freizeit. Atmungsaktiv, wasserdicht und verschleissfest.
+15495401177473	Dieses vielseitige 2-in-1 Gerät ist Lockenstab und Glätteisen in einem und ermöglicht dir mühelos verschiedene Frisuren.
+15495401275777	Diese Herrenuhr kombiniert ein einzigartiges Design mit praktischen Funktionen. Wasserdicht bis 3 ATM (30 Meter).
+15495401832833	Dieses vielseitige Styling-Gerät ist ideal für alle, die sowohl glattes als auch lockiges Haar wünschen. Optimale Stylingzeit: unter 1 Minute.
+15495401931137	Dieser Bluetooth Controller ist die ideale Ergänzung für deine PS4 Slim oder PS4 Pro Konsole. Kabellose Bluetooth-Verbindung.
+15495402553729	Dieses kabellose Gamepad ist dein idealer Begleiter für Gaming unterwegs oder zu Hause.
+15495402652033	Dieses ärmellose Maxikleid vereint einzigartiges Design mit angenehmem Tragekomfort.
+15495403176321	Erweitere dein PS4-Erlebnis mit diesem praktischen Handle Back Button.
+15495403405697	Dieses elegante ärmellose Midi-Kleid ist ein vielseitiges Einzelstück für verschiedene Anlässe.
+15495403962753	Dieser rechteckige Wandbehang im europäischen Stil bringt weihnachtliche Stimmung in jedes Kinderzimmer oder Spielbereich.
+15495404061057	Dieses elegante, ärmellose Kleidungsstück kombiniert ein Top mit einem langen Vintage-Rock zu einem stilvollen Einteiler.
+15495404388737	Dieser hochwertige Joystick wurde speziell für Gaming-Enthusiasten entwickelt und bietet ein immersives Spielerlebnis.
+15495404683649	Die stilvolle Tischdecke aus Polyester ist eine Bereicherung für jedes Zuhause.

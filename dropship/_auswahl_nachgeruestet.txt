@@ -4125,3 +4125,4 @@
 16757113618823	Farbe:2:2	2026-12-03	pluschiger-kaustab-fur-hund-gerauschaktiv-629500
 16758115271047	Farbe:2:2	2026-12-03	perlenbrosche-mit-gold-zirkon-akzent-2c70f0
 16760186405255	Modell:4:4	2026-12-04	bartpflege-set-mit-ol-creme-burste-zubehor-1c4031
+16615344439687	Material:2+Grösse:3:6+ki	2026-12-04	minimalistischer-ring-aus-silber-mit-geometris-601500
