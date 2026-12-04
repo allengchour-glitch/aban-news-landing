@@ -1,18 +1,33 @@
 name: Vorlagen-Artikel (automatisch)
 
-# Di und Fr: EINE neue Vorlagen-Seite (vorlage-<slug>.html) aus data/vorlagen-themen.json.
+# Höchstens 2 pro Woche, mindestens 3 Tage Abstand (das prüft das Skript, nicht der Cron): EINE neue
+# Vorlagen-Seite (vorlage-<slug>.html) aus data/vorlagen-themen.json.
+# Kein eigener Zeitplan (Regel des Repos: Crons nur einzeln und höchstens 1x täglich; der eigene Cron
+# «Di und Fr» hat am 04.12.2026 nicht gefeuert): hängt als Aufruf am Tages-Update (tages-update.yml).
 # Claude schreibt, das Skript prüft (Länge, keine Prozente/Studien/Preise, Brand-Voice-Linter),
 # dazu html-validate. Nur wenn alles grün ist: Commit nach main und Deploy. Sonst Telegram.
 # Pause: Datei data/vorlagen-PAUSE. Handstart mit «trocken» zeigt den Text nur im Protokoll.
 on:
-  schedule:
-    - cron: '23 5 * * 2,5'
+  workflow_call:
+    inputs:
+      trocken:
+        description: 'Nur erzeugen und im Protokoll zeigen, nichts veröffentlichen'
+        type: boolean
+        default: false
+      abstand_ignorieren:
+        description: 'Takt (Abstand, 2 pro Woche) übergehen'
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       trocken:
         description: 'Nur erzeugen und im Protokoll zeigen, nichts veröffentlichen'
         type: boolean
         default: true
+      abstand_ignorieren:
+        description: 'Takt (Abstand, 2 pro Woche) übergehen'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,7 +51,8 @@ jobs:
         id: schreiben
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TROCKEN: ${{ (github.event_name == 'workflow_dispatch' && inputs.trocken) && '1' || '0' }}
+          TROCKEN: ${{ inputs.trocken && '1' || '0' }}
+          MIN_ABSTAND_TAGE: ${{ inputs.abstand_ignorieren && '0' || '3' }}
           AUSGABE: ${{ runner.temp }}/vorlage
         run: |
           set +e
@@ -52,7 +68,7 @@ jobs:
           [ -z "$dateien" ] && { echo "keine neue Seite"; exit 0; }
           npx html-validate $dateien
       - name: Veröffentlichen
-        if: ${{ steps.schreiben.outcome == 'success' && !(github.event_name == 'workflow_dispatch' && inputs.trocken) }}
+        if: ${{ steps.schreiben.outcome == 'success' && !inputs.trocken }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
