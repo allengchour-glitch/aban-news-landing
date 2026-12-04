@@ -10454,3 +10454,6 @@ gid://shopify/Product/15497447571841	zugeordnet	12	Nahtloses Kurzarmhemd mit Rev
 gid://shopify/Product/15497447768449	zugeordnet	10	Kurzarmhemd aus Eisseide mit Allover-Print
 gid://shopify/Product/15497447866753	zugeordnet	96	Herren Baumwollhemd mit Karomuster
 gid://shopify/Product/15497449832833	zugeordnet	12	Strandkleid mit V-Ausschnitt & leicht ausgestellten Ärmeln
+gid://shopify/Product/15497449996673	zugeordnet	45	Sommer-Sandalen mit überkreuzten Riemen
+gid://shopify/Product/15497450062209	zugeordnet	15	Elegantes Wickelkleid mit ausgestelltem Saum
+gid://shopify/Product/15497450127745	zugeordnet	7	Retro-Sandalen mit Quasten
