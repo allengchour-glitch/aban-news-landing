@@ -1216,3 +1216,4 @@ gid://shopify/Product/15470001062273	reaktiviert	Draculazähne mit Make-Up
 gid://shopify/Product/15470013383041	reaktiviert	Engelsflügel Glam schwarz
 gid://shopify/Product/15470074593665	reaktiviert	Deko-Set Glitzer-Kronleuchter · 17-teilig
 gid://shopify/Product/15470078689665	reaktiviert	Spinnennetz weiss
+gid://shopify/Product/15450857210241	draft-ausverkauft	Nordische Fransen-Strickdecke · 130 × 170 cm

@@ -1,11 +1,12 @@
 {
- "stand": "2026-12-03T05:05Z",
- "links_alt": 1525,
- "links_neu": 1526,
- "rueckgang": 0,
- "neu": [
-  "kuscheldecken-winter"
+ "stand": "2026-12-04T08:14Z",
+ "links_alt": 1526,
+ "links_neu": 1524,
+ "rueckgang": 2,
+ "neu": [],
+ "weg": [
+  "adventskalender",
+  "saison-adventskalender"
  ],
- "weg": [],
  "geschrieben": true
 }

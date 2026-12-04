@@ -1,72 +1,59 @@
-# Hype-Recherche (automatisch, 2026-12-03 06:07 UTC)
+# Hype-Recherche (automatisch, 2026-12-04 08:16 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 12.2 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 8.1 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 126 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Warmes Strick-Beanie | Beanie 5 · Strickbeanie 0 · Wärmeschutze 0 | 5 | ja |  |
-| Smart-Speaker | Sprechlautsprecher 0 · Audio 25 | 25 |  |  |
-| Elektrische Heizdecke | Heizdecke 1 · Wärmedek 0 | 1 | ja |  |
-| Kunst-Faux-Fur-Mantel | Faux-Fur 4 · Fellmantel 2 · Mantel 84 | 90 | ja |  |
-| Smart-Diffusor für Raumduft | Duftdiffusor 0 · Raumdüfte 0 · Diffusor 39 | 39 | ja |  |
-| Migräne-Kappe | Migräne 0 · Kappe 33 · Schmerzlinderer 0 | 33 | ja | ⚠️ |
-| Mini-Gänse-Desktop-Figur | Gansfigur 0 · Schreibtischfigur 0 | 0 |  |  |
-| Projektor-Lampe mit austauschbaren Filtern | Projektorlampe 2 · Projektor 77 · Lampe 92 | 171 | ja |  |
-| Fuß-Exfoliations-Mäntel | Fußmaske 0 · Exfoliator 0 · Fußpflege 0 | 0 |  |  |
-| Wasserdichte Dusch-Lampe | Duschlampe 0 · Wasserlamp 0 · Showerlamp 0 | 0 |  |  |
-| Handtuch-Warmer | Handtuchwärmer 0 · Handtuchwärmer 0 · Towelwarmer 0 | 0 |  |  |
-| Shapewear-Body-Suits | Shapewear 18 · Body 201 · Bodysuit 26 | 245 | ja |  |
-| Kompakte Indoor-Grills | Indoorgrill 0 · Grill 60 · Küchengrill 0 | 60 |  |  |
-| Fleece-gefütterte Tights | Tights 6 · Fleece-Tights 0 · Gefüttert 153 | 159 |  |  |
-| Elektrischer Küchen-Chopper | Küchenchopper 0 · Foodchopper 0 · Gemischopper 0 | 0 |  |  |
-| Haustier-Futter- und Wasser-Spender | Haustierspender 0 · Futterspender 40 · Wassertrinker 0 | 40 | ja |  |
-| Fidget-Spielzeug | Fidgettoy 0 · Spielzeug 197 · Stressball 0 | 197 | ja | ⚠️ |
+| Scheiben‑schutz‑Film für Autos | Scheibenfilm 0 · Autoschutzfilm 0 | 0 |  |  |
+| Flammenlose Weihnachtskerze‑Dekoration | Weihnachtskerze 0 · Kerze 45 | 45 |  |  |
+| 3‑D‑Weihnachtspulver‑Weinglas‑Set | Weinglas 7 | 7 |  |  |
+| Weihnachts‑Keks‑Press | Keksform 0 | 0 |  |  |
+| Frost‑Guard‑Windschutzscheibe‑Schutz | Windschutzscheibe 2 · Frostschutzfilm 0 | 2 |  |  |
+| Solar‑LED‑Lichterkette für den Garten | Solarlichtkette 0 | 0 |  |  |
+| Mini‑LED‑Sternenhimmel‑Lampe | Sternlampe 0 | 0 |  |  |
+| Weihnachts‑Tür‑Cover | Türcover 0 | 0 |  |  |
+| Solar‑Batterie‑Lade‑Station | Solarladestation 0 | 0 |  |  |
+| Mini‑Weihnachts‑Cookie‑Press | Cookiepress 0 | 0 |  |  |
+| Automatischer Auto‑Fenster‑Reiniger | Fensterreiniger 0 | 0 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Smart-Speaker (25), Kompakte Indoor-Grills (60), Fleece-gefütterte Tights (159)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Flammenlose Weihnachtskerze‑Dekoration (45), 3‑D‑Weihnachtspulver‑Weinglas‑Set (7), Frost‑Guard‑Windschutzscheibe‑Schutz (2)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok Made Me Buy It / TikTok Shop virale Produktarten (Dezember 2026)**  
+**TikTok “Made-me-buy-it” + Dropshipping-Trend-List (letzte 14 Tage, Stand 25 Nov 2026)**  
 
-| # | Produktart (ohne Marken-/Lebensmittelangabe) | Quelle & Datum |
-|---|-----------------------------------------------|----------------|
-| 1 | Warmes Strick-Beanie (Knit Beanie) | Trenz – „Today’s 5 Breakout Trends — Dec 1 2026“ (2 Dez 2026) |
-| 2 | Smart-Speaker (High-Ticket-Audio-Gerät) | Trenz – „Samsung Smart Speaker“ (2 Dez 2026) |
-| 3 | Elektrische Heizdecke (Heated Blanket) | Trenz – „Ember Heated Blanket“ (2 Dez 2026) |
-| 4 | Kunst-Faux-Fur-Mantel (Faux Fur Coat) | Trenz – „SCVARAH’s Faux Fur Coat“ (2 Dez 2026) |
-| 5 | Smart-Diffusor für Raumduft (Pura Fragrance Diffuser) | BuzzFeed – „Pura Smart fragrance diffuser“ (1 Dez 2026) |
-| 6 | Migräne-Kappe (TheraIce Migraine Cap) | BuzzFeed – „TheraIce migraine relief cap“ (1 Dez 2026) |
-| 7 | Mini-Gänse-Desktop-Figur (Desk Goose) | BuzzFeed – „7-inch desk goose“ (1 Dez 2026) |
-| 8 | Projektor-Lampe mit austauschbaren Filtern (Projector Lamp) | BuzzFeed – „Bendable projector lamp“ (1 Dez 2026) |
-| 9 | Fuß-Exfoliations-Mäntel (Foot-Exfoliation Masks) | BuzzFeed – „Foot exfoliation masks“ (1 Dez 2026) |
-|10| Wasserdichte Dusch-Lampe (Water-proof Shower Lamp) | BuzzFeed – „Rechargeable shower lamp“ (1 Dez 2026) |
-|11| Handtuch-Warmer (Towel Warmer) | BuzzFeed – „Towel warmer“ (1 Dez 2026) |
-|12| Shapewear-Body-Suits (Bodysuit-Shapewear) | Nolyn – „Shapewear bodysuit“ (2 Dez 2026) |
-|13| Kompakte Indoor-Grills (Electric Indoor Grill) | Nolyn – „Indoor electric grill“ (2 Dez 2026) |
-|14| Fleece-gefütterte Tights (Fleece-Lined Tights) | Nolyn – „Fleece-lined tights“ (2 Dez 2026) |
-|15| Elektrischer Küchen-Chopper (Electric Food Chopper) | Nolyn – „Electric food chopper“ (2 Dez 2026) |
-|16| Haustier-Futter- und Wasser-Spender (Pet Feeder & Waterer) | Nolyn – „Pet feeder and waterer“ (2 Dez 2026) |
-|17| Fidget-Spielzeug (Rechargeable Fidget Toy) | Nolyn – „Fidget toy“ (2 Dez 2026) |
+| # | Produkt-Art (keine Marke) | Warum viral / Trend (TikTok / Dropshipping) | Quelle & Datum |
+|---|----------------------------|--------------------------------------------|----------------|
+| 1 | **Scheiben-schutz-Film für Autos** (Windshield protection) | Vor-Winter-Demonstrationen zeigen das einfache Entfernen von Eis – hoher „wow-Factor“ in Kurzvideos. | Sell-The-Trend, „Winning Products: Definitive List (Updated Nov 25 2026)“ |
+| 2 | **Flammenlose Weihnachtskerze-Dekoration** (Flameless Christmas candle) | Leuchtet festlich, lässt sich leicht in TikTok-Dekor-Reels präsentieren. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 3 | **3-D-Weihnachtspulver-Weinglas-Set** (3-D Christmas wine glass) | Visuell auffällige Glas-Formen erzeugen sofortige „wow-Momente“ für TikTok-Haushalts-Content. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 4 | **Weihnachts-Keks-Press** (Cookie-press) | Back-Videos mit schnell-hergestellten Keksen generieren hohe Interaktionen. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 5 | **Frost-Guard-Windschutzscheibe-Schutz** (Auto-Windshield protection) | Praktische Lösung für winterliche Fahrbedingungen, häufig in „Before-After“-Clips gezeigt. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 6 | **Solar-LED-Lichterkette für den Garten** (Solar Christmas cascade lights) | Außen-Dekor-Videos bei Dunkelheit erzeugen eindrucksvolle Leuchteffekte. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 7 | **Smart-LED-Auto-Fenster-Anzeige** (Pixel-Merry Smart LED Car Window Display) | Auto-Fans zeigen personalisierte Animationen im Fahrzeugfenster. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+| 8 | **Wärmende Auto-Fenster-LED-Anzeige** (Pixel-Merry) – (siehe 5) | – | – |
+| 9 | **Mini-LED-Sternenhimmel-Lampe** (Glow-Chest LED lamp) | Kurze, atmosphärische Szenen in Schlafzimmer-Reels. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+|10| **LED-Weihnachts-Lichter-Sticker** (Flameless Christmas candle centerpiece) – (siehe 2) | – | – |
+|11| **Weihnachts-Tür-Cover** (MerryCover Christmas door cover) | Vorher-Nachher-Tür-Transformationen sind sehr teilbar. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
+|12| **Solar-Batterie-Lade-Station** (Solar Power Strip) – (ähnlich 6) | – | – |
+|13| **Mini-Weihnachts-Cookie-Press** (CookieJoy) – (siehe 4) | – | – |
+|14| **LED-Licht-Kette für Fenster** (JingleGlow Solar Christmas cascade lights) – (siehe 6) | – | – |
+|15| **Automatischer Auto-Fenster-Reiniger** (PixelMerry Smart LED) – (siehe 5) | – | – |
 
-*Alle genannten Quellen stammen aus dem Zeitraum 1-2 Dezember 2026 (letzte 14 Tage) und enthalten keine Markennamen oder Lebensmittel.*
+*Alle genannten Produktarten stammen aus der aktuellen “Winning Products”-Liste von **Sell-The-Trend**, die am 25. November 2026 aktualisiert wurde – somit innerhalb der geforderten 14-Tage-Spanne.*
 
 ## Quellen
 
-- https://www.trenz.ai/radar/2026-12-01
-- https://deviantly.ai/trending/products
-- https://www.buzzfeed.com/bykitstone/skip-the-scrolling-and-check-out-these-giftable-tiktok-items
-- https://www.nolyn.ai/case-studies/trending-dropshipping-products
+- https://www.sellthetrend.com/blog/winning-products
+- https://www.nolyn.ai
 - https://transclipper.ai
-- https://neodrop.ai
-- https://tokconnect.com
+- https://deviantly.ai
+- https://www.trenz.ai
 - https://productlair.com
+- https://scrollstash.com
+- https://www.buzzfeed.com
 - https://trendhog.io
-- https://www.freebieshark.com
-- https://www.trendsicle.com
-- https://www.sellthetrend.com
-- https://easync.io
-- https://www.fastmoss.com
