@@ -7,3 +7,4 @@
 2026-12-04T09:32:23Z	up0min	NEUSTART-STOSS	min250	med441	max512	von2000	Etikette arbeitet (Boden)	7Skripte	bild_werbetext_rueckholer,cj_ausgelistet_sichtbar,cj_fulfill_runner,fortura_image_backfill,kosten_neu_runner,preis_verlustschutz,website_hygiene_runner	aufseher
 2026-12-04T10:28:26Z	up5min	NEUSTART-STOSS	min263	med303	max790	von2000	TIEF	9Skripte	bild_werbetext_rueckholer,ch_lager_profil,cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,druck_profil,kosten_neu_runner,textbild_fix,website_hygiene_runner	aufseher
 2026-12-04T10:53:08Z	up30min	DAUERZUSTAND	min1928	med1974	max1992	von2000	frei	5Skripte	auswahl_nachruesten,bild_werbetext_rueckholer,cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
+2026-12-04T11:12:39Z	up50min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
