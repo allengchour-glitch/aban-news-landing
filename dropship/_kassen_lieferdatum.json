@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T06:10Z",
+ "stand": "2026-12-04T00:40Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -67,30 +67,21 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 55505
+   "anzahl": 55557
   }
  },
  "ch_lager_im_asien_profil": false,
  "theme_kassendatum": {
   "befunde": [],
   "md5": {
-   "templates/cart.json": "6d200bdbad2efc8cbb5b8066bb2cd25e",
-   "templates/product.json": "0aed380ff250ffba01a956ddcffc65ca"
+   "templates/cart.json": "0f2b7425db0f991a16e82a341b4b951e",
+   "templates/product.json": "eb0b2396041ddee84a7b91e52b69f840"
   }
  },
  "zusage_ch_lager": {
   "soll": "2–3",
   "treffer": 0,
   "je_quelle": {},
-  "liste": [],
-  "produkte": {
-   "gelesen": 1596,
-   "offen_vorher": 0,
-   "geschrieben": 0,
-   "unloesbar": 0,
-   "fehler": 0,
-   "beispiele": [],
-   "offen_nachher": 0
-  }
+  "liste": []
  }
 }
