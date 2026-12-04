@@ -1,12 +1,9 @@
 {
- "stand": "2026-12-04T08:14Z",
- "links_alt": 1526,
+ "stand": "2026-12-04T08:29Z",
+ "links_alt": 1524,
  "links_neu": 1524,
- "rueckgang": 2,
+ "rueckgang": 0,
  "neu": [],
- "weg": [
-  "adventskalender",
-  "saison-adventskalender"
- ],
+ "weg": [],
  "geschrieben": true
 }
