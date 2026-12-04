@@ -19489,3 +19489,15 @@ gid://shopify/Product/16760327438727	42->0	Augenmassagegerät mit Musik und falt
 gid://shopify/Product/16760372461959	109->0	Sommer-Trend-Top mit Rückenteil und Taillenknoten
 gid://shopify/Product/16760373084551	27->0	Baby-Schlafsack Plüsch, 6-9 Monate
 gid://shopify/Product/16760373182855	40->0	Strapless Spitzenkleid Party
+gid://shopify/Product/16760416371079	10->0	Baby-Set mit T-Shirt und Shorts – Giraffen-Print
+gid://shopify/Product/16760416436615	67->0	Baby Girl Strampler Sommer 6–24 Monate
+gid://shopify/Product/16760416764295	50->1	Baumwoll-Quilt für Baby 120 × 120 cm
+gid://shopify/Product/16760416895367	81->0	A-Linienrock mit Puppenkragen
+gid://shopify/Product/16760876269959	81->0	Abendkleid mit Pailletten
+gid://shopify/Product/16760876728711	28->0	Schwarzes Satin-Maxikleid mit Rückenausschnitt
+gid://shopify/Product/16760876958087	21->3	Kleid in Blau, Orange oder Weiss
+gid://shopify/Product/16760923750791	61->2	Langärmliger Baby-Body in Khaki
+gid://shopify/Product/16761083396487	112->0	Babybody mit Streifen – Baumwolle
+gid://shopify/Product/16761096044935	32->0	Winterlicher Baby-Strampler mit Samt
+gid://shopify/Product/16761104466311	135->0	Rüschiges Baby-Strampler-Set
+gid://shopify/Product/16761108693383	70->2	Flache Damensandale aus PU, rutschfeste Sohle

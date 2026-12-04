@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 09:44 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 10:53 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 116 · **61 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 49, teilweise: 7, keine: 5; Preisspanne > 2×: 17) · 1 CJ-Variante: 55 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 113 · **57 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 47, teilweise: 6, keine: 4; Preisspanne > 2×: 17) · 1 CJ-Variante: 56 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -53,8 +53,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
-| Gasbehälter-Luftbefeuchter mit USB (`gasbehalter-luftbefeuchter-mit-usb-d0371c`) | 3 | 0 | 5.07–5.07 | 16.90 | Pink, Blue, White |
-| Aufladbarer Augenmassagegerät mit Luftdruck (`aufladbarer-augenmassagegerat-mit-luftdruck-e4eeb1`) | 3 | 1 | 27.22–27.22 | 51.90 | White, Black, Pink |
+| Volumen-Glätteisen mit Mehrfach-Temperatur (`volumen-glatteisen-mit-mehrfach-temperatur-674200`) | 3 | 3 | 6.25–6.25 | 21.90 | US, EU, UK |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
@@ -64,6 +63,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
-| Delfin-Form Elektro-Schwimmball mit Musik und Licht (`delfin-form-elektro-schwimmball-mit-musik-und-610800`) | 2 | 2 | 3.11–3.11 | 19.90 | 3375B Pink Dolphin-Factory Version, 3375B Yellow Dolphin-Factory Version |
-| Elektrische Gesichtsreinigungsbürste mit Feuchtigkeitscreme (`elektrische-gesichtsreinigungsburste-mit-feuch-c30da8`) | 2 | 2 | 14.62–14.62 | 26.90 | Blue, White |
-| Beauty-Instrument zur Akne-Marken-Reparatur (`beauty-instrument-zur-akne-marken-reparatur-563136`) | 2 | 2 | 4.35–4.35 | 16.90 | Silver, Rose Gold |

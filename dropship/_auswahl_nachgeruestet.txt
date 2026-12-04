@@ -4131,3 +4131,4 @@
 16760416993671	Farbe:3:3	2026-12-04	aufladbarer-augenmassagegerat-mit-luftdruck-e4eeb1
 16760416731527	Farbe:3:3	2026-12-04	gasbehalter-luftbefeuchter-mit-usb-d0371c
 16760372887943	Farbe:2:2	2026-12-04	delfin-form-elektro-schwimmball-mit-musik-und-610800
+16761111216519	stecker-eu	2026-12-04	volumen-glatteisen-mit-mehrfach-temperatur-674200
