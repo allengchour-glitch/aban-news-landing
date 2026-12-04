@@ -2525,3 +2525,10 @@ gid://shopify/Product/15448114332033	kein-video-beim-lieferanten
 gid://shopify/Product/15448114463105	kein-video-beim-lieferanten
 gid://shopify/Product/15448114495873	kein-video-beim-lieferanten
 gid://shopify/Product/15448114561409	kein-video-beim-lieferanten
+gid://shopify/Product/15448114594177	kein-video-beim-lieferanten
+gid://shopify/Product/15448114626945	kein-video-beim-lieferanten
+gid://shopify/Product/15448114659713	kein-video-beim-lieferanten
+gid://shopify/Product/15448114725249	kein-video-beim-lieferanten
+gid://shopify/Product/15448114758017	kein-video-beim-lieferanten
+gid://shopify/Product/15448114889089	kein-video-beim-lieferanten
+gid://shopify/Product/15448114954625	kein-video-beim-lieferanten
