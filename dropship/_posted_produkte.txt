@@ -752,3 +752,6 @@ slug:nahtloser-leopard-jumpsuit-fur-yoga-fitness
 slug:bildreel-hundelange-aus-braunem-faux-mink-wolle
 pid:16605072458119
 slug:hundelange-aus-braunem-faux-mink-wolle
+name:ledphotonenmaskefürhautaufhellung
+pid:16760306794887
+slug:led-photonen-maske-fur-hautaufhellung
