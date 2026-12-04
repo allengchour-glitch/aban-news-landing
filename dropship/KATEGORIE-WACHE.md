@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T00:31Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T02:12Z
 
-Aktive gescannt: 8 · ohne Kategorie: 8 · heute gesetzt: 5 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kinderwintermantel-aus-baumwolle-mit-kapuze-82907f · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outerwear
-- baby-bodyshort-mit-kurzen-armeln-und-bogen-b21d61 · Baby & Kinder → Baby & Toddler
-- kinder-sport-set-fur-herbst-sweatshirt-hose-522688 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- leopard-print-baby-overall-fur-madchen-455616 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- kinder-sweatshirt-mit-alphabeta-print-311424 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
+- familien-set-eltern-und-kind-tops-in-hip-hop-p-329856 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- weihnachtsbaum-schneemann-rock-cb472f · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Bottoms
+- waffel-print-overall-set-fur-madchen-360960 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- zwei-teiliger-kurbis-halloween-hut-360186 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- baby-overall-baren-karo-kurzarmlig-2-teilig-282368 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 

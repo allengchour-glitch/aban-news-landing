@@ -416063,3 +416063,14 @@
 56094948917633	heben	25.90	26.90	20.80	2026-12-04	off-shoulder-chiffon-kleid-614000
 56094948950401	heben	25.90	26.90	20.96	2026-12-04	off-shoulder-chiffon-kleid-614000
 56095009931649	heben	23.90	24.90	19.20	2026-12-04	retro-ombre-v-ausschnitt-kleid-mit-bischofsarm-626100
+56095384863105	heben	26.90	27.90	22.33	2026-12-04	vibrationssensor-fur-smart-home-806336
+56095305138561	heben	24.90	25.90	20.14	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305171329	heben	24.90	25.90	20.30	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305269633	heben	25.90	26.90	20.79	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305400705	heben	24.90	25.90	20.14	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305433473	heben	24.90	25.90	20.30	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305531777	heben	25.90	26.90	20.79	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305662849	heben	24.90	25.90	20.14	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305695617	heben	24.90	25.90	20.30	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095305793921	heben	25.90	26.90	20.79	2026-12-04	sportliche-schnurschuhe-mit-flacher-sohle-942528
+56095629410689	heben	26.90	49.90	39.85	2026-12-04	stretch-sofabezug-mit-pflanzenmuster-b07b29
