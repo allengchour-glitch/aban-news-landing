@@ -743,3 +743,6 @@ slug:roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8
 slug:bildreel-duftlampe-mit-dimmbarer-kerzenlicht-base
 pid:16744892563847
 slug:duftlampe-mit-dimmbarer-kerzenlicht-base
+slug:bildreel-silikon-gesichtsreinigungsburste-0787a2
+pid:15510323528065
+slug:silikon-gesichtsreinigungsburste-0787a2
