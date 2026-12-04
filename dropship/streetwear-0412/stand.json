@@ -1,0 +1,22 @@
+{
+ "sections/luxe-edit-home.liquid": {
+  "alt": "c9471f704f00195b",
+  "neu": "f2895f77fb6e0774"
+ },
+ "snippets/lx-rot-ok.liquid": {
+  "alt": "21814eaf64002094",
+  "neu": "6942c1f9a9cecfa2"
+ },
+ "locales/de.json": {
+  "alt": "06919b929423fec2",
+  "neu": "5d567d919eff1852"
+ },
+ "locales/fr.json": {
+  "alt": "177211e36eee23c6",
+  "neu": "08c4ef994b8a68aa"
+ },
+ "locales/en.default.json": {
+  "alt": "622ad9e8f8ddbed7",
+  "neu": "aba7bbe3cfb7d52e"
+ }
+}

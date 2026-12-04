@@ -6,7 +6,7 @@ die ersten 120 nach Punktzahl als Kontaktbogen gesichtet (Bild 1–3 in der Sitz
 keine Schuhe/Stiefel, kein Marken-/Religions-Schriftzug, keine reinen Detail- oder Stoffbilder.
 
   python3 dropship/streetwear-0412/anlegen.py            Trockenlauf: Liste prüfen, nichts schreiben (Vorgabe)
-  LIVE=1 python3 dropship/streetwear-0412/anlegen.py     Tag «look-streetwear» setzen, Sammlungen anlegen + veröffentlichen, Reihenfolge setzen, nachzählen
+  LIVE=1 python3 dropship/streetwear-0412/anlegen.py     Tags «look-streetwear» + «start-geprueft-0412» setzen, Sammlungen anlegen + veröffentlichen, Reihenfolge setzen, nachzählen
   ZURUECK=1 LIVE=1 python3 …                             Tag wieder entfernen, beide Sammlungen löschen (die Startseitenzeile erst vorher aus dem Theme nehmen)
 Zugang: Token aus /tmp/cj_shop_token.txt (oder SHOPIFY_ADMIN_TOKEN), Shop au3j0y-hq.myshopify.com.
 """
@@ -19,6 +19,7 @@ TOKEN = (os.environ.get("SHOPIFY_ADMIN_TOKEN") or open("/tmp/cj_shop_token.txt")
 LIVE = os.environ.get("LIVE") == "1"
 ZURUECK = os.environ.get("ZURUECK") == "1"
 TAG = "look-streetwear"
+TAG2 = "start-geprueft-0412"  # einzeln gesichtet (Titel + Hauptbild): hebt auf der Startseite NUR die Sperre «rueckhol» (Massenrückholung 07.09.) auf, siehe snippets/lx-rot-ok.liquid
 SEITE, POOL = "streetwear-grafik", "startseite-pool-streetwear"
 PUBS = {"Onlineshop": "301970915713", "Shop": "301971014017", "TikTok": "302032716161", "Meta": "302566834561", "Google": "302872297857", "Pinterest": "302994456961"}
 # Indizes im Kandidatenbogen (streetwear_kand120.json), in der Reihenfolge der Anzeige-Wunsch: die stärksten zuerst
@@ -69,7 +70,7 @@ def auswahl():
 
 
 def pruefen(plan):
-    """Frisch gegen den Shop: aktiv, Preis, keine Sperr-Tags."""
+    """Frisch gegen den Shop: aktiv, keine Sperr-Tags (der Lauf ist wiederholbar: ein schon gesetztes Tag ist kein Fehler)."""
     ids = [p["id"] for p in plan]
     schlecht = []
     for i in range(0, len(ids), 40):
@@ -77,8 +78,8 @@ def pruefen(plan):
         for n in d["data"]["nodes"]:
             if not n: continue
             t = " ".join(n["tags"]).lower()
-            if n["status"] != "ACTIVE" or any(w in t for w in ("adult", "18plus", "nicht-bewerben", "compliance", "waffe", "klinge", "lizenz", "kostuem", "halloween")) or TAG in n["tags"]:
-                schlecht.append((n["id"], n["title"][:50], n["status"], TAG in n["tags"]))
+            if n["status"] != "ACTIVE" or any(w in t for w in ("adult", "18plus", "nicht-bewerben", "compliance", "waffe", "klinge", "lizenz", "kostuem", "halloween")):
+                schlecht.append((n["id"], n["title"][:50], n["status"]))
     return schlecht
 
 
@@ -87,9 +88,10 @@ def main():
     print(f"Auswahl: {len(plan)} Produkte")
     for p in plan[:6]: print("  ", p["price"], p["title"][:70])
     schlecht = pruefen(plan)
-    print("Prüfung (aktiv, keine Sperr-Tags, Tag noch nicht gesetzt):", "alle in Ordnung" if not schlecht else schlecht)
+    print("Prüfung (aktiv, keine Sperr-Tags):", "alle in Ordnung" if not schlecht else schlecht)
     if schlecht:
         gesperrt = {s[0] for s in schlecht}; plan = [p for p in plan if p["id"] not in gesperrt]; print("  entfernt:", len(gesperrt), "→", len(plan))
+    if not plan: sys.exit("ABBRUCH: leere Auswahl nach der Prüfung — nichts geschrieben")
     json.dump(plan, open(f"{HIER}/auswahl.json", "w"), ensure_ascii=False, indent=1)
     if not LIVE:
         print("Trockenlauf — nichts geschrieben. LIVE=1 setzt Tag, legt beide Sammlungen an."); return
@@ -98,7 +100,7 @@ def main():
     # 1) Tag setzen (20 je Mutation)
     for i in range(0, len(plan), 20):
         teil = plan[i:i+20]
-        q = "mutation{ " + " ".join(f'a{j}: tagsAdd(id:"{p["id"]}", tags:["{TAG}"]){{ userErrors{{ message }} }}' for j, p in enumerate(teil)) + " }"
+        q = "mutation{ " + " ".join(f'a{j}: tagsAdd(id:"{p["id"]}", tags:["{TAG}","{TAG2}"]){{ userErrors{{ message }} }}' for j, p in enumerate(teil)) + " }"
         d = gql(q)
         fehl = [e for e in (d.get("errors") or [])] + [u for v in (d.get("data") or {}).values() for u in (v or {}).get("userErrors", [])]
         print(f"Tags {i+1}-{i+len(teil)}:", "ok" if not fehl else fehl)
@@ -147,7 +149,7 @@ def zurueck(plan):
         print("gelöscht:", h, r["data"]["collectionDelete"])
     for i in range(0, len(plan), 20):
         teil = plan[i:i+20]
-        q = "mutation{ " + " ".join(f'a{j}: tagsRemove(id:"{p["id"]}", tags:["{TAG}"]){{ userErrors{{ message }} }}' for j, p in enumerate(teil)) + " }"
+        q = "mutation{ " + " ".join(f'a{j}: tagsRemove(id:"{p["id"]}", tags:["{TAG}","{TAG2}"]){{ userErrors{{ message }} }}' for j, p in enumerate(teil)) + " }"
         gql(q); time.sleep(1)
     print("Tags entfernt:", len(plan))
 
