@@ -853,3 +853,15 @@ search:harajuku graphic sweatshirt
 search:patchwork embroidery hoodie
 search:art illustration print t-shirt men
 search:retro varsity jacket men
+# 2026-12-04 Betreiber «printerest top sachen in shop» (Pinterest-Digest + Trend-Themen Winter: Quarter-Zip/Rollkragen/Strick, Karo-Mäntel, Braun-Töne, Heavyweight-Basics, Kerzenhalter): marken- und kostümfreie Suchen,
+# die nach den schon abgearbeiteten (knit cardigan, turtleneck, trench, corduroy, candle warmer) noch fehlen. Die Relevanz-Schranke des Runners gilt; Treffer mit Marken-Etikett fliegen in der Sichtung raus.
+search:quarter zip pullover men
+search:half zip knit sweater women
+search:plaid flannel overshirt men
+search:brown faux suede jacket
+search:oversized plaid wool blend coat
+search:mock neck knit top women
+search:fleece lined hoodie men
+search:graphic crewneck sweatshirt women
+search:heavyweight cotton t-shirt oversized
+search:ceramic candle holder set

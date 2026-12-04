@@ -295,9 +295,16 @@ for (const k of kandidaten) {   // 23.09. 22:58: Text-Hauptbild nie als Rohbild 
 if (!kandidat) { console.log(`Kein Pin-Kandidat (${kandidaten.length} geprüft, alle abgelehnt; Quellen: ${QUELLEN.join(', ')}).`); process.exit(3); }
 
 const suchtext = `${kandidat.title} ${kandidat.productType}`;
-const boardName = (BOARDS.find(([rx]) => rx.test(suchtext)) || [null, 'Geschenkideen Schweiz'])[1];
+// 04.12.2026 (Betreiber «printerest top sachen in shop»): Ware aus dem Streetwear-Regal (Sammlung streetwear-grafik) bekommt ein eigenes
+// Board, sobald es auf dem Konto steht. Anlegen geht nur in der Pinterest-App (Metricool kann keine Boards anlegen, der Hetzner-Agent steht
+// seit 23.11.) — bis dahin das passende Mode-Board statt des Auffang-Boards «Geschenkideen Schweiz» (Hoodie/Hemd ist kein Geschenk-Pin).
+const STREETWEAR_BOARD = 'Streetwear & Grafik-Looks';
+const streetwear = kandidat.quelle === 'streetwear-grafik';
+const boardName = streetwear ? STREETWEAR_BOARD : (BOARDS.find(([rx]) => rx.test(suchtext)) || [null, 'Geschenkideen Schweiz'])[1];
 const boards = DRY && !TOKEN ? [] : (await mc('/v2/scheduler/boards/pinterest?brandId=' + BLOG)).data || [];
-const board = boards.find(b => b.name === boardName) || boards.find(b => b.name === 'Geschenkideen Schweiz');
+const board = boards.find(b => b.name === boardName)
+  || (streetwear ? boards.find(b => b.name === (/damen|frauen|women/i.test(suchtext) ? 'Sommerkleider & Damenmode 2026' : 'Herrenmode Schweiz')) : null)
+  || boards.find(b => b.name === 'Geschenkideen Schweiz');
 const preis = `CHF ${parseFloat(kandidat.priceRangeV2.minVariantPrice.amount).toFixed(2)}`;
 const saetze = text(kandidat.descriptionHtml).split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && !HEIL.test(s) && !/vergriffen|Sommer 2026|Premium-Liebling/i.test(s)
   && !/Warum bei LuxeStyle|Details\s*Marke|hochwertige Qualit|Schweizer Support|info@luxestyle|\?\s*$/i.test(s));   // 18.10.: Fortura-Vorlagenmüll («…Warum bei LuxeStyle kaufen?») stand in 9 von 19 geplanten Pins
