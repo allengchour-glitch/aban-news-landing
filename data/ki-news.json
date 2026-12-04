@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T03:44:50Z",
+ "stand": "2026-12-04T05:09:45Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,82 +18,82 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
-   "u": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+   "t": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+   "u": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
    "q": "TechCrunch AI",
-   "d": "2026-12-03T02:10:36Z",
-   "s": "Despite the long and rocky history of the leaders of these two companies, OpenAI has decided not to ditch Cursor after all.",
+   "d": "2026-12-04T00:35:52Z",
+   "s": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
    "sprache": "en"
   },
   {
-   "t": "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’",
-   "u": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
+   "t": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
+   "u": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
    "q": "TechCrunch AI",
-   "d": "2026-12-02T20:46:53Z",
-   "s": "The senator's warning comes at a time when AI is front of mind on Capitol Hill as Nvidia CEO Jensen Huang testifies before various legislators.",
+   "d": "2026-12-04T00:14:12Z",
+   "s": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
    "sprache": "en"
   },
   {
-   "t": "Proaktive und persönliche KI-Agenten: OpenAI bringt Dots nach Deutschland",
-   "u": "https://t3n.de/news/ki-agenten-openai-dots-deutschland-1776630/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-02T20:38:40Z",
-   "s": "Nach dem Start in den USA bringt OpenAI seine Dots genannten KI-Agenten auch nach Deutschland. Zunächst ist ihr Einsatz auf Nutzer:innen ab 18 Jahren beschränkt, die über ein ChatGPT-Plus- oder -Pro-A…",
-   "sprache": "de"
-  },
-  {
-   "t": "The demand for frontier intelligence",
-   "u": "https://openai.com/index/the-demand-for-frontier-intelligence",
-   "q": "OpenAI",
-   "d": "2026-12-02T20:00:00Z",
-   "s": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
-   "sprache": "en"
-  },
-  {
-   "t": "How Leave a Nest’s CIO caught an outdated slide with his dot",
-   "u": "https://openai.com/business/customer-stories/leave-a-nest",
-   "q": "OpenAI",
-   "d": "2026-12-02T20:00:00Z",
-   "s": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
-   "sprache": "en"
-  },
-  {
-   "t": "Anzeige: Ein eigenes KI-Labor für IT und Cybersecurity aufbauen",
-   "u": "https://www.golem.de/news/anzeige-ein-eigenes-ki-labor-fuer-it-und-cybersecurity-aufbauen-2612-215883.html",
-   "q": "Golem",
-   "d": "2026-12-02T17:45:02Z",
-   "s": "Ein lokales KI-Labor ermöglicht Experimente mit KI-Modellen auf eigener Hardware. Ein Online-Workshop vermittelt die Einrichtung und Anwendung in der IT-Sicherheit. (Golem Karrierewelt, Server-Applika…",
-   "sprache": "de"
-  },
-  {
-   "t": "ChatGPT Dots: OpenAI weitet proaktive KI-Agenten auf Europa aus",
-   "u": "https://www.golem.de/news/chatgpt-dots-openai-weitet-proaktive-ki-agenten-auf-europa-aus-2612-215937.html",
-   "q": "Golem",
-   "d": "2026-12-02T17:18:02Z",
-   "s": "OpenAI macht seine dauerhaft aktiven KI-Agenten Dots auch für Nutzer in Deutschland verfügbar. (KI, Software)",
-   "sprache": "de"
-  },
-  {
-   "t": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-   "u": "https://huggingface.co/blog/allenai/molmoweb2",
+   "t": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "u": "https://huggingface.co/blog/qwen4",
    "q": "Hugging Face",
-   "d": "2026-12-02T15:59:23Z",
+   "d": "2026-12-04T00:00:00Z",
    "s": "",
    "sprache": "en"
   },
   {
-   "t": "Character AI: Die intimen Chats von 21 Millionen Nutzern stehen zum Verkauf",
-   "u": "https://t3n.de/news/character-ai-insolvenz-nutzerdaten-verkauf-1776567/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Stummes Diktat für KI-Assistenten: Wie die Kopfhörer von Tacit Zunge und Kiefer abtasten",
+   "u": "https://t3n.de/news/tacit-kopfhoerer-lautlose-sprache-text-1776884/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-02T15:15:02Z",
-   "s": "Viele Nutzer:innen vertrauen KI-Chatbots im Alltag intime Gedanken, gesundheitliche Sorgen oder persönliche Krisen an. Dabei verlässt sich die Mehrheit auf Datenschutzerklärungen, deren Schutz im Erns…",
+   "d": "2026-12-03T20:19:27Z",
+   "s": "Wer im Zug oder im Büro KI-Assistenten nutzt, muss bisher entweder langsam tippen oder vertrauliche Anweisungen laut vor anderen aussprechen. Neue Hardware aus Kalifornien soll diesen Zielkonflikt bei…",
    "sprache": "de"
   },
   {
-   "t": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-   "u": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "t": "Introducing mid-conversation instructions in the Gemini API",
+   "u": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "q": "Google AI",
+   "d": "2026-12-03T18:00:00Z",
+   "s": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+   "sprache": "en"
+  },
+  {
+   "t": "Anzeige: Reverse Engineering mit KI: Software ohne Coding nachbauen",
+   "u": "https://www.golem.de/news/anzeige-reverse-engineering-mit-ki-software-ohne-coding-nachbauen-2612-215885.html",
+   "q": "Golem",
+   "d": "2026-12-03T17:45:03Z",
+   "s": "Reverse Engineering mit KI ermöglicht den Nachbau von Softwarefunktionen ohne Programmierkenntnisse. Ein Workshop vermittelt die Methode anhand praktischer Beispiele. (Golem Karrierewelt, Programmiers…",
+   "sprache": "de"
+  },
+  {
+   "t": "KI-Rechenzentren in Deutschland: Greenpeace-Liste schreckt Betreiber auf",
+   "u": "https://www.heise.de/news/KI-Rechenzentren-in-Deutschland-Greenpeace-Liste-schreckt-Betreiber-auf-11548495.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-03T17:36:00Z",
+   "s": "Greenpeace bewertet 22 von 33 Projekten für KI-Rechenzentren als „mangelhaft“ oder „untragbar“. Branchenverbände halten dagegen, fordern aber auch Transparenz.",
+   "sprache": "de"
+  },
+  {
+   "t": "The latest AI news we announced in November 2026",
+   "u": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+   "q": "Google AI",
+   "d": "2026-12-03T17:00:00Z",
+   "s": "Here are Google’s latest AI updates from November 2026",
+   "sprache": "en"
+  },
+  {
+   "t": "Von Kindeswohlgefährdung bis Gefahrenlagen: KI darf in Bayern jetzt entscheiden",
+   "u": "https://www.heise.de/news/Bayern-erlaubt-KI-auch-fuer-Entscheidungen-wie-Kindeswohlgefaehrdung-11531630.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-03T16:19:00Z",
+   "s": "In Bayern darf KI künftig auch Entscheidungen in der Verwaltung treffen, bei denen es keine eindeutige Antwort gibt. Der Landtag hat das Gesetz verabschiedet.",
+   "sprache": "de"
+  },
+  {
+   "t": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "u": "https://huggingface.co/blog/allenai/molmo3",
    "q": "Hugging Face",
-   "d": "2026-12-02T15:06:47Z",
+   "d": "2026-12-03T15:55:32Z",
    "s": "",
    "sprache": "en"
   }
