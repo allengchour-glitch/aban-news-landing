@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T19:48Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T20:46Z
 
-Aktive gescannt: 39 · ohne Kategorie: 39 · heute gesetzt: 32 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- tierhulle-mit-knopf-knitted-sweater-fur-kleine-180224 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- bunte-flurensandalen-mit-blumen-bander-440128 · Damenschuhe → Apparel & Accessories > Shoes
-- karo-strickpullover-fur-katze-931520 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- tragbarer-usb-luftbefeuchter-mit-aroma-diffusi-0d78e9 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- katzenweste-rhombus-love-in-granatapfelrot-831296 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- wedge-roman-sandalen-mit-plateausohle-b57115 · Damenschuhe → Apparel & Accessories > Shoes
+- led-beauty-maske-7-farb-lichtgerat-657472 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- strickpullover-aus-polyester-fur-hunde-katzen-527552 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- fleece-jacke-mit-kapuze-655500 · Mode → Apparel & Accessories > Clothing
+- hochwertige-winterstiefel-mit-kunstpelz-67fc94 · Damenschuhe → Apparel & Accessories > Shoes
 
