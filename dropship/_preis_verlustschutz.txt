@@ -420175,3 +420175,5 @@
 55881259057537	heben	21.90	22.90	18.13	2026-12-04	faux-jeans-oberteil-635400
 55881259123073	heben	22.90	23.90	18.78	2026-12-04	faux-jeans-oberteil-635400
 56192619446657	heben	24.90	32.90	25.81	2026-12-04	kreuzhalterung-fur-optische-achsen-doppelloch-82cdc7
+67682361901447	heben	23.90	26.90	20.97	2026-12-04	zierleiste-fur-autoturscheibe-027712
+67717873205639	heben	24.90	27.90	22.32	2026-12-04	rucksack-fur-laptop-und-studium-wasserabweisen-474176
