@@ -873,8 +873,8 @@
 #   Cinch-Ware nachholen (Relevanz-Tor: «2rca» ≠ «rca», darum die Zahlform im Begriff). Neue Produkte bekommen das Tag von selbst (anschluss_taeglich.sh) — nur wenn «Cinch/RCA» in ihrer Beschreibung steht.
 # 2026-12-04 Betreiber-Bild «so etwas» (AliExpress: «MP3 Player BT 5.4», Type-C, 1,8-Zoll-Display, ca. CHF 5): ein kleiner Bluetooth-MP3-Player fehlt im Shop
 #   (nur «Musik-Player» mit BT 4.2 und das Touchscreen-Gerät). ERLEDIGT 04.12. 21:17 UTC: «Kompakter MP3-Player mit Bluetooth und 1,8-Zoll-Display» (CJ 2603210739121618500) von Hand importiert; die drei Suchzeilen sind entfernt — `product/list` sucht den Namen nur lose (liefert Autoradios/Lautsprecher), die brauchbare Suche ist `product/listV2?keyWord=` (siehe cj_ersatz_suche.py).
-search:3.5mm to 2rca audio cable
-search:rca audio cable male to male
+#ohne-treffer 2026-12-04 search:3.5mm to 2rca audio cable
+#ohne-treffer 2026-12-04 search:rca audio cable male to male
 search:hifi stereo amplifier rca
 search:bluetooth receiver rca output
 search:rhinestone jewelry set women necklace earrings
