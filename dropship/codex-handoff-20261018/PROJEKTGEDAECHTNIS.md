@@ -1,3 +1,9 @@
+# R389 · Rosa Bürste im Bio-Regal und offene Social-Termine · 04.12.2026
+
+Die im TikTok gezeigte rosa Bürste steht jetzt im Bio-Regal. Kaufwege für Bürste, LED-Maske und Marienkäfer-Velohelm auf Deutsch und Französisch korrigiert. Im französischen Gestaltungskatalog stehen die Einstiegspreise mit «Dès». Drei bestehende Beiträge für 10.05 Uhr erfordern Prüfung. Im nächsten regulären Lauf die vier bestehenden Termine je UUID und Kanal zurücklesen. Bei neuem Material Cascade nach §12 weiterbearbeiten. Für die zwei privaten matten Postergrössen steht die öffentliche Übernahme zur Freigabe. Bei unverändertem Material den französischen Kaufweg des zweiten Kinderhelms prüfen. Die Tageswerte und den Klaviyo-Zugriffsstatus aus dem Morgenlauf verwenden. [Morgenbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md)
+
+[LUXESTYLE_R389_20261204_MORGENLAUF]
+
 # R388 · Abendbeiträge, Velohelme und private Posterprobe · 03.12.2026
 
 Perlenarmband, Mondlampe und Shaker auf Deutsch und Französisch korrigiert. Zwei französische Velohelm-Kategorien berichtigt. Zwei matte Posterformate im privaten Theme bis zur Druckdatei geprüft. Zehn Auslieferungen bestehender Abläufe bestätigt, fünf davon seit 14 Uhr. Nach Freigabe nur die beiden geprüften matten Postergrössen öffentlich übernehmen. Beim nächsten regulären Lauf Cascade nach §12 prüfen. Fehlt neues Material, den ersten noch deutsch angezeigten Kinderhelm auf dem FR-Kaufweg prüfen. Bio-Aufnahme für die zwei Abendprodukte erst bei eindeutiger Lieferausführung. [Abendbeleg](https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember)

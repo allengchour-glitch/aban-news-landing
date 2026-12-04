@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "brand": "luxestyle.ch",
-  "revision": 388,
-  "updatedAt": "2026-12-03T18:08:39Z",
+  "revision": 389,
+  "updatedAt": "2026-12-04T07:17:05Z",
   "timezone": "Europe/Zurich",
   "purpose": "project_memory_not_execution_authority",
   "coordinator": "claude",
@@ -16,20 +16,20 @@
     "checkLogBeforeReading": true,
     "metricsFlowAndBroadSalesMaxPerDay": 1,
     "exception": "new_concrete_finding_with_recorded_reason",
-    "currentDayEvidenceDate": "2026-12-03",
-    "currentDayEvidenceKind": "R386_MORGENLAUF",
-    "currentDayEvidence": "26.11.–02.12. je Kanal mit Tageslücken ausgewertet. Klaviyo-Konto und Placed Order UNAUTHORIZED. Nur bei konkret neuem Befund erneut abfragen.",
+    "currentDayEvidenceDate": "2026-12-04",
+    "currentDayEvidenceKind": "R389_MORGENLAUF",
+    "currentDayEvidence": "27.11.–03.12. je Kanal mit Tageslücken ausgewertet. Klaviyo meldet UNAUTHORIZED. Tagesprüfungen nur bei neuem konkretem Anlass wiederholen.",
     "completedReports": {
       "metricool": {
-        "localDate": "2026-12-03",
-        "range": "2026-11-26/2026-12-02",
+        "localDate": "2026-12-04",
+        "range": "2026-11-27/2026-12-03",
         "missingIsUnknown": true,
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
       },
       "klaviyo": {
-        "localDate": "2026-12-03",
+        "localDate": "2026-12-04",
         "status": "AUTH_BLOCKED",
-        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/f421871414eb54a44db43ab494ce97960cafc5fc/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md"
+        "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
       },
       "purchaseWatchEnded": true
     }
@@ -6678,6 +6678,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
         "details": "addendum388.buyPath"
+      },
+      "run389": {
+        "date": "2026-12-04",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
+        "details": "addendum389.buyPath"
       }
     },
     {
@@ -33160,6 +33165,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
         "details": "addendum388.pod"
+      },
+      "run389": {
+        "date": "2026-12-04",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
+        "details": "addendum389.pod"
       }
     },
     {
@@ -39502,6 +39512,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
         "details": "addendum388.collections"
+      },
+      "run389": {
+        "date": "2026-12-04",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
+        "details": "addendum389.buyPath"
       }
     },
     {
@@ -46017,6 +46032,11 @@
         "date": "2026-12-03",
         "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
         "details": "addendum388.social"
+      },
+      "run389": {
+        "date": "2026-12-04",
+        "source": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
+        "details": "addendum389.social"
       }
     },
     {
@@ -51787,6 +51807,14 @@
       "summary": "Perlenarmband, Mondlampe und Shaker auf Deutsch und Französisch korrigiert. Zwei französische Velohelm-Kategorien berichtigt. Zwei matte Posterformate im privaten Theme bis zur Druckdatei geprüft. Zehn Auslieferungen bestehender Abläufe bestätigt, fünf davon seit 14 Uhr.",
       "sources": [
         "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember"
+      ]
+    },
+    {
+      "revision": 389,
+      "at": "2026-12-04T07:17:05Z",
+      "summary": "Die im TikTok gezeigte rosa Bürste steht jetzt im Bio-Regal. Kaufwege für Bürste, LED-Maske und Marienkäfer-Velohelm auf Deutsch und Französisch korrigiert. Im französischen Gestaltungskatalog stehen die Einstiegspreise mit «Dès». Drei bestehende Beiträge für 10.05 Uhr erfordern Prüfung.",
+      "sources": [
+        "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md"
       ]
     }
   ],
@@ -87507,5 +87535,164 @@
     "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/0b30f131988165d3088d196765a933e4bd7f93e2/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261203.md#abendlauf-am-3-dezember",
     "marker": "[LUXESTYLE_R388_20261203_ABENDLAUF]",
     "next": "Nach Freigabe nur die beiden geprüften matten Postergrössen öffentlich übernehmen. Beim nächsten regulären Lauf Cascade nach §12 prüfen. Fehlt neues Material, den ersten noch deutsch angezeigten Kinderhelm auf dem FR-Kaufweg prüfen. Bio-Aufnahme für die zwei Abendprodukte erst bei eindeutiger Lieferausführung."
+  },
+  "addendum389": {
+    "date": "2026-12-04",
+    "scope": "Morgen",
+    "proof": "https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md",
+    "marker": "[LUXESTYLE_R389_20261204_MORGENLAUF]",
+    "shop": "94368563585",
+    "timezone": "Europe/Zurich",
+    "brandId": "6227837",
+    "buyPath": {
+      "brush": {
+        "product": "15510323528065",
+        "shownVariant": "67744616776071",
+        "image": "77783859560839",
+        "priceCHF": "34.90",
+        "deFields": 1,
+        "frFields": 8,
+        "publicPathsChecked": 8
+      },
+      "shelf": {
+        "id": "756379189639",
+        "before": 44,
+        "after": 45,
+        "sortJob": "c5565eac-1dc0-4673-b461-482cf23205d5",
+        "done": true,
+        "allPriorInOrder": true,
+        "first": "15510323528065",
+        "second": "16755864273287",
+        "routes": [
+          "/tt",
+          "/ig",
+          "/fr/collections/aus-tiktok-und-instagram"
+        ],
+        "variantLinkLocation": "collection description, with Rosa/Rose instruction in visible introduction"
+      },
+      "mask": {
+        "id": "16760306794887",
+        "variant": "68401922507143",
+        "priceCHF": "57.90",
+        "deFields": 4,
+        "frFields": 4,
+        "publicVariantForms": 2,
+        "evidence": "11 gallery images, no SKU-specific colour or neck attachment guarantee; removed skin-lightening and regeneration claims"
+      },
+      "helmet": {
+        "id": "15495081558401",
+        "green": "67797748187527",
+        "greenCHF": "22.90",
+        "otherTwoCHF": "23.90",
+        "deFields": 2,
+        "frFields": 9,
+        "publicPathsChecked": 6,
+        "scope": "rueckhol-0907 blocks social"
+      }
+    },
+    "social": {
+      "windowThrough": "2026-12-11",
+      "additionalExistingDeliveriesSinceR388": [
+        [
+          "2026-12-03T21:06",
+          "TikTok",
+          "452996674",
+          "6844740100496770423"
+        ],
+        [
+          "2026-12-03T22:13",
+          "YouTube",
+          "453207484",
+          "-8908707834749959672"
+        ],
+        [
+          "2026-12-04T07:05",
+          "TikTok",
+          "453416890",
+          "8036995398905382274"
+        ]
+      ],
+      "existingPendingAt1005": [
+        [
+          "instagram",
+          "453579591",
+          "8309949257497922518",
+          "rueckhol-0907"
+        ],
+        [
+          "facebook",
+          "453579604",
+          "-6948671887170254721",
+          "rueckhol-0907"
+        ],
+        [
+          "tiktok",
+          "453664037",
+          "-6331176947811726754",
+          "Bildaussage und Text unbelegt, Ausführung unklar"
+        ],
+        [
+          "youtube",
+          "453629537",
+          "-1581647288645107474",
+          "madeForKids=false"
+        ]
+      ],
+      "todayOpen": [
+        "threads",
+        "pinterest"
+      ],
+      "allSixOpen": "2026-12-05/2026-12-11",
+      "additionalCandidates": 6,
+      "ownPlannerWrites": 0,
+      "historicalAudioDraftLocalReadable": false,
+      "historicalLocalLedgerReadable": false
+    },
+    "master": {
+      "id": "luxe_cascade_creolen_20261122",
+      "variant": "67870931517831",
+      "priceCHF": "26.90",
+      "newOriginals": false,
+      "newRights": false,
+      "licensedFilmApproved": false,
+      "requiredMissingTakes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "music": {
+        "canonicalOriginal": "a7674ecadb21fca447267be25c7e9cc44f35d2a1583ec0953d4185c7a3b16688",
+        "fluidR3ComparisonCorrelation": [
+          0.99956,
+          0.99955
+        ],
+        "stereoFrames": 2835968,
+        "bitIdentical": false,
+        "firstGlockenspielSeconds": 10,
+        "historicalManifest": false
+      },
+      "draftCaptions": 6
+    },
+    "pod": {
+      "nativeKey": "luxe_category.from",
+      "themeId": "214565814663",
+      "frValue": "Dès",
+      "publicCardPricesCHF": [
+        "22.90",
+        "25.90"
+      ],
+      "posterSelectedPriceCHF": "27.90",
+      "privatePosterRolloutApproved": false
+    },
+    "followups": {
+      "metricsRange": "2026-11-27/2026-12-03",
+      "flows": "unknown, UNAUTHORIZED",
+      "bfsNewUID": false,
+      "cjNewPhotoReply": false,
+      "dnsFourMatch": true,
+      "ads": "Windsor free quota; HYPD no account selected",
+      "purchaseWatchQueries": 0
+    },
+    "next": "Im nächsten regulären Lauf die vier bestehenden Termine je UUID und Kanal zurücklesen. Bei neuem Material Cascade nach §12 weiterbearbeiten. Für die zwei privaten matten Postergrössen steht die öffentliche Übernahme zur Freigabe. Bei unverändertem Material den französischen Kaufweg des zweiten Kinderhelms prüfen. Die Tageswerte und den Klaviyo-Zugriffsstatus aus dem Morgenlauf verwenden."
   }
 }

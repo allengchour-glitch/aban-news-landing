@@ -4540,3 +4540,15 @@ Beleg WISSENSTRANSFER-CLAUDE-20261111-R180.md. Frühere heutige R175–R179 blei
 [LUXESTYLE_R387_20261203_NACHMITTAG]
 
 [LUXESTYLE_R388_20261203_ABENDLAUF]
+
+## 04.12.2026
+
+| Bereich | Was Codex gemacht hat | Ergebnis / Status |
+|---|---|---|
+| Bio-Regal und Bürste | Rosa Variante aus dem veröffentlichten TikTok-Video mit Film, Fotos und vier Preisen abgeglichen. Produkt aufgenommen, an die erste Stelle gesetzt und Direktlink zur rosa Ausführung für DE und FR ergänzt. Bürstentexte und Farbauswahl berichtigt. | Alle vier Farben sind für CHF 34.90 kaufbar. /tt, /ig und das französische Regal zeigten 45 Produkte. Alle bisherigen 44 behielten ihre Reihenfolge. [Rosa Bürste](https://luxestyle.ch/products/silikon-gesichtsreinigungsburste-0787a2?variant=67744616776071) |
+| Maske und Kinderhelm | Die LED-Maske anhand von elf Bildern und ihrer einzigen Variante geprüft. Unbelegte Wirkversprechen im DE-/FR-Kaufweg entfernt. Beim Kinderhelm zwei DE-Felder korrigiert und neun FR-Werte einschliesslich der Farben ergänzt. | Maske CHF 57.90, Lieferfarbe und Halszubehör offen. Beim Kinderhelm sind Grün CHF 22.90, Rot/Gelb je CHF 23.90 und sechs Kaufwege bestätigt. [Produktbelege](https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md#kaufwege-auf-deutsch-und-französisch) |
+| Selbst gestalten | Fehlendes französisches Wort vor dem Einstiegspreis im Gestaltungskatalog ergänzt. Auf Tasse und Poster getippt und Editor sowie Zielvarianten geprüft. | Öffentlich «Dès CHF 22.90» und «Dès CHF 25.90». Der vorausgewählte matte 30-×-40-Artikel kostet CHF 27.90. [Gestaltungskatalog](https://luxestyle.ch/fr/collections/selbst-gestalten-1?view=luxe-gestalten) |
+| Auslieferung und Planung | Shop, Marke, sechs Konten, fällige Beiträge und Planung bis 11.12. geprüft. Den Jumpsuit-Sperrtag und das Wirkversprechen im Maskenfilm vor dem geplanten Termin dokumentiert. | Heute Bürste um 07.05 Uhr auf TikTok PUBLISHED. Vier bestehende Termine um 10.05 Uhr sind PENDING. Threads und Pinterest heute offen, 05.–11.12. jeden Tag alle sechs Kanäle offen. Sechs neue Filmkandidaten ohne Freigaben. [Beitrags-IDs und UUIDs](https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md) |
+| Cascade und Tagesprüfungen | Materialeingang, Produkt, sechs UTM-Ziele und Musik geprüft. Pflicht-WAV mit Partitur und dokumentierter Klangbibliothek verglichen. Kennzahlen 27.11.–03.12. erfasst, Klaviyo, DNS, Ads und BFS-/CJ-Eingang geprüft. | Glockenspiel und Bildschnitt treffen bei 10 s zusammen. Drei Originalaufnahmen und Filmrechte fehlen. Klaviyo-Anmeldung und Ads-Kontozugang blockieren aktuelle Berichte. Alle vier DNS-Werte stimmen, keine neue BFS-UID oder CJ-Fotoauskunft. [Entwurf und Messung](https://github.com/allengchour-glitch/aban-news-landing/blob/c6f11c663b650c6b745eb4457bef1d80b34f2413/dropship/codex-social/antwort/CODEX-LUXESTYLE-20261204.md#cascade-modell-1) |
+
+[LUXESTYLE_R389_20261204_MORGENLAUF]
