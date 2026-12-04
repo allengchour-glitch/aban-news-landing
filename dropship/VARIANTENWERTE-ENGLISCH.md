@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-04 05:53 UTC, Stand 2026-12-04 09:31 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-04 05:53 UTC, Stand 2026-12-04 09:36 UTC — **vollständig**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **54'051**
-- Optionen mit englischen Werten (Kandidaten): 1'489
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
+- Produkte gesehen: **57'743**
+- Optionen mit englischen Werten (Kandidaten): 1'738
+- Optionen übersetzt: **34** · Werte übersetzt: **184**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 4'281
+- Werte mit unbekanntem Wort (unverändert): 5'448
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 36
+- übersprungen «kleidungsstueck-im-wert»: 52
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -33,6 +33,15 @@
 - `16603765899655` [Farbe] **Baby Strick-Set mit Hose und Haarband · 3 Stück** — hose, pullover · Titel nennt Set: Cardigan Sweater | Knitted Pants | Haarband | Three Piece Set
 - `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
 - `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
+- `16745284796807` [Farbe] **Sommer-Set für Jungen: T-Shirt und Shorts aus Baumwolle** — hose, oberteil · Titel nennt Set: Green shirt | Green stars | Yellow pants | Blue crocodile | Grey pants | Blue shirt | Red crocodile | Blue stars
+- `16745754001799` [Farbe] **Baumwoll-Set mit T-Shirt und Hose** — hose, overall · Titel nennt Set: Beige Romper | Dark pink romper | White short sleeve | Pink short sleeve | White shorts | Pink shorts
+- `16750273069447` [Farbe] **Kinderpullover mit Blumenmuster** — weste: Beige Vest | Blue Denim | 038 Blue | 3913 Beige Suit
+- `16751065334151` [Farbe] **Kinderpullover Langarm, einfarbig, koreanisch** — hose, jacke: Apricot-Pants | Apricot-Jacket
+- `16751872967047` [Farbe] **Einarmiges Strickkleid mit langen Ärmeln** — rock: Aprikose | Weiss | Schwarz | Blau | Rot | Skirt white | Grün
+- `16752304456071` [Farbe] **Baby-Pyjama aus 95 % Baumwolle für Herbst & Winter** — hose, kleid: Long sleeve-80 86 | Long sleeve-68 74 | Dress-140 146 | Fart clothes-92 98 | Leggings-68 74 | Leggings-128 134 | Long sleeve-128 134 | Dress-116 122
+- `16755229000071` [Farbe] **Bestickter Baby-Overall für Herbst und Winter** — jacke, overall: Romper | Coat | Rompers and coats
+- `16755839172999` [Farbe] **Baby-Strickpullover mit Rundhalsausschnitt** — hose, oberteil: Braun | Cremeweiss | Blau | Off white shirt | Pink shirt | White leggings | Blue leggings | Pink leggings
+- `16759006396807` [Farbe] **Baumwoll-Overall für Jungen – kurz, dünn** — oberteil, overall: Suit Romper Bib | Suit Striped Romper Overalls | Suit Striped Shirt Overalls
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -99,5 +108,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 155, `powder` 106, `french` 84, `core` 78, `elegant` 73, `size` 69, `high` 69, `one` 63, `cherry` 57, `shell` 51, `diamond` 48, `four` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 40, `lotus` 38, `inner` 38, `(insole` 36, `color` 34, `avocado` 34, `×` 33, `end` 33, `space` 33, `carbon` 32, `tc` 31, `li` 31, `of` 30, `blossom` 29, `star` 28, `opp` 28, `intergold` 28, `tea` 27, `basic` 27, `plush` 27, `weiß` 26, `gel` 26, `stickers` 26, `to` 25, `happy` 25, `gun` 24, `two` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `crown` 22, `love` 21, `inside` 21, `light` 20, `2er` 20, `three` 20, `no` 20, `deer` 20, `perforated` 20, `⟨satzbau:menge-vor-nomen⟩` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `rabbit` 20, `cool` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 170, `powder` 117, `inner` 92, `french` 84, `core` 81, `elegant` 74, `opp` 72, `size` 70, `high` 70, `one` 68, `bear` 67, `cherry` 57, `of` 56, `diamond` 53, `to` 52, `four` 51, `shell` 51, `color` 50, `code` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 41, `lotus` 41, `star` 40, `avocado` 37, `rabbit` 36, `(insole` 36, `full` 35, `weiß` 35, `little` 34, `carbon` 34, `×` 33, `end` 33, `space` 33, `light` 32, `three` 31, `tc` 31, `basic` 31, `li` 31, `two` 30, `⟨satzbau:menge-vor-nomen⟩` 30, `blossom` 29, `deer` 29, `⟨satzbau:nomen-vor-farbe⟩` 28, `intergold` 28, `about` 28, `tea` 27, `old` 27, `plush` 27, `gel` 26, `stickers` 26, `happy` 25, `dinosaur` 25, `⟨satzbau:praeposition⟩` 24, `gun` 24, `⟨satzbau:material-vor-farbe⟩` 24, `you` 24, `eyelashes` 23, `royal` 22, `cloud` 22, `suit` 22
 
