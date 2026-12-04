@@ -1505,8 +1505,14 @@ while true; do
   # (Google-Vorschläge gl=ch), nur Themen mit ≥ 6 kaufbaren Produkten, Faktenprüfung durch Zweitmodell, FAQ-JSON-LD;
   # danach Wirkungsmessung (dropship/SEO-AUTOPILOT.md) und 15 bestehende Artikel aufwerten (passende Produkte + FAQ/JSON-LD,
   # Text unverändert; Produktblock alle 30 T neu). Marke je Tag, flock gegen Doppelstart.
+  # ⚠️ 04.12.2026 GEMESSEN (/tmp/seo_autopilot.log): die Tagesmarke entsteht NUR, wenn der Neu-Artikel-Schritt gelingt. Scheiterte er (Regeln «ß statt ss»,
+  #    «zu kurz», Groq 429), startete der Block bei JEDEM Aufseher-Zyklus neu — 855 Läufe seit 23.11., 344 allein am 03.12. (je ~60 Groq-Anfragen,
+  #    überwiegend 429, dazu Schreibversuche am selben Artikel). Jetzt höchstens ein Versuch alle 2 h (Marke /tmp/seo_autopilot_versuch.stamp, überlebt
+  #    Neustarts); gelingt der Neu-Artikel, bleibt es bei der Tagesmarke. Gegenstück in seo_autopilot.py: ist_faellig() («teil»/«fehler» nur 1×/Tag).
   SA_MARKE="/tmp/seo_autopilot_$(date -u +%F).done"
-  if [ -f "$REPO/automation/seo_autopilot.py" ] && [ ! -f "$SA_MARKE" ] && [ "$(date -u +%H)" -ge 7 ]; then
+  SA_VERSUCH=/tmp/seo_autopilot_versuch.stamp
+  if [ -f "$REPO/automation/seo_autopilot.py" ] && [ ! -f "$SA_MARKE" ] && [ "$(date -u +%H)" -ge 7 ] \
+     && [ $(( $(date +%s) - $(stat -c %Y "$SA_VERSUCH" 2>/dev/null || echo 0) )) -gt 7200 ] && touch "$SA_VERSUCH"; then
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_seo_autopilot.lock; flock -n 9 || exit 0; \
         SCHARF=1 MAX=1 timeout 1800 python3 automation/seo_autopilot.py && touch '$SA_MARKE'; \
         timeout 300 python3 automation/seo_autopilot.py --messen; \

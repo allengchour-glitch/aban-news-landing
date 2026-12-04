@@ -146,5 +146,57 @@ class UnklarerSchreibstandTest(unittest.TestCase):
                 self.assertEqual(auswahl.call_count, erwartet)
                 self.assertEqual(m.auffrisch_ledger()["schmuck"][2], "unklar" if stand not in (self.neu, self.alt) else "ok")
 
+import time  # noqa: E402
+
+
+class FaelligkeitTest(unittest.TestCase):
+    """04.12.2026: «teil»/«fehler» waren bei JEDEM Lauf fällig → derselbe Artikel wurde 134× neu geschrieben (162 von 188 Überschreibungen auf zwei Artikel)."""
+    jetzt = time.mktime(time.strptime("2026-12-04 08:00", "%Y-%m-%d %H:%M"))
+    heute = "2026-12-04"
+
+    def test_teil_und_fehler_heute_schon_versucht_nicht_noch_einmal(self):
+        for status in ("teil", "fehler"):
+            self.assertFalse(m.ist_faellig(("a", "2026-12-04", status, "produkte:Kaffee"), self.jetzt, self.heute), status)
+
+    def test_teil_und_fehler_gestern_versucht_heute_wieder(self):
+        for status in ("teil", "fehler"):
+            self.assertTrue(m.ist_faellig(("a", "2026-12-03", status, "faq-später"), self.jetzt, self.heute), status)
+
+    def test_ok_erst_nach_produkt_tagen(self):
+        self.assertFalse(m.ist_faellig(("a", "2026-11-05", "ok", ""), self.jetzt, self.heute))   # 29 Tage
+        self.assertTrue(m.ist_faellig(("a", "2026-11-04", "ok", ""), self.jetzt, self.heute))    # 30 Tage = PRODUKT_TAGE
+        self.assertTrue(m.ist_faellig(("a", "2026-10-01", "ok", ""), self.jetzt, self.heute))
+
+    def test_ohne_ledgereintrag_immer_faellig(self):
+        self.assertTrue(m.ist_faellig(None, self.jetzt, self.heute))
+
+    def test_heute_ohne_uebergabe_nimmt_das_tagesdatum(self):
+        z = ("a", time.strftime("%Y-%m-%d"), "teil", "")
+        self.assertFalse(m.ist_faellig(z, time.time()))
+
+    def test_auffrischen_nutzt_ist_faellig(self):
+        quelle = Path("automation/seo_autopilot.py").read_text(encoding="utf-8")
+        self.assertIn("return ist_faellig(led.get(a[\"handle\"]), jetzt)", quelle)
+        self.assertNotIn('z[2] in ("fehler", "teil") or', quelle)   # die alte Zeile darf nicht zurückkommen
+
+
+class AufseherDrosselTest(unittest.TestCase):
+    """Der Aufseher darf den Autopilot-Block nicht bei jedem Zyklus starten (344 Läufe am 03.12.)."""
+    quelle = Path("automation/fixer_keepalive.sh").read_text(encoding="utf-8")
+
+    def test_versuchsmarke_vorhanden_und_zwei_stunden(self):
+        self.assertIn("SA_VERSUCH=/tmp/seo_autopilot_versuch.stamp", self.quelle)
+        self.assertRegex(self.quelle, r'stat -c %Y "\$SA_VERSUCH"[^\n]*-gt 7200 \] && touch "\$SA_VERSUCH"; then')
+
+    def test_tagesmarke_bleibt(self):
+        self.assertIn("SCHARF=1 MAX=1 timeout 1800 python3 automation/seo_autopilot.py && touch '$SA_MARKE'", self.quelle)
+        self.assertIn('[ ! -f "$SA_MARKE" ]', self.quelle)
+
+    def test_shell_syntax(self):
+        import subprocess
+        r = subprocess.run(["bash", "-n", "automation/fixer_keepalive.sh"], capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stderr.strip()), (0, ""))
+
+
 ergebnis = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
 sys.exit(1 if bad or not ergebnis.wasSuccessful() else 0)

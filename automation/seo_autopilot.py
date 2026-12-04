@@ -645,6 +645,22 @@ def besuche_je_artikel():
     return z
 
 
+def ist_faellig(z, jetzt, heute=None):
+    """Ist ein Artikel zum Auffrischen fällig? z = letzter Ledger-Eintrag des Artikels (oder None), jetzt = time.time().
+
+    ⚠️ GEMESSEN 04.12.2026 (/tmp/seo_autopilot.log, 855 Läufe seit 23.11.): «teil» (Produktblock fertig, FAQ später) und «fehler» galten bei
+    JEDEM Lauf als fällig. Weil der Aufseher den Block bei jedem Zyklus startete (344 Läufe am 03.12.) und die FAQ ohne Zweitprüfer nie fertig
+    wurde, schrieb der Lauf immer wieder denselben, meistbesuchten Artikel neu (geschenke-fuer-kaffeeliebhaber 134×, ein zweiter 28× — 162 von
+    188 Überschreibungen), mit wechselnder Produktauswahl. Jetzt: «teil»/«fehler» höchstens EINMAL PRO TAG erneut (das Ledger führt nur das Datum),
+    alles andere erst nach PRODUKT_TAGE."""
+    if not z:
+        return True
+    heute = heute or time.strftime("%Y-%m-%d")
+    if z[2] in ("fehler", "teil"):
+        return z[1][:10] < heute
+    return (jetzt - time.mktime(time.strptime(z[1][:10], "%Y-%m-%d"))) / 86400 >= PRODUKT_TAGE
+
+
 def auffrischen(n):
     led = auffrisch_ledger()
     besuche = besuche_je_artikel()
@@ -659,11 +675,8 @@ def auffrischen(n):
     jetzt = time.time()
 
     def faellig(a):
-        z = led.get(a["handle"])
-        if not z:
-            return True
-        return z[2] in ("fehler", "teil") or (jetzt - time.mktime(time.strptime(z[1][:10], "%Y-%m-%d"))) / 86400 >= PRODUKT_TAGE
-    nur = [h for h in os.environ.get("NUR", "").split(",") if h]
+        return ist_faellig(led.get(a["handle"]), jetzt)
+    nur =[h for h in os.environ.get("NUR", "").split(",") if h]
     # Der Artikellauf hat die aktuellen Bodies soeben gelesen. Offene Writes vor der normalen Auswahl auflösen.
     offen = {z[4]: z for z in led.values() if len(z) == 7 and z[2] == "unklar"}
     vorhandene_ids = {a["id"] for a in arts}
