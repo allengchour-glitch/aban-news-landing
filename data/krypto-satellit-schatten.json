@@ -213,10 +213,17 @@
    "S2": 9942.92,
    "BTC150": 9198.48,
    "BTC": 7597.61
+  },
+  {
+   "tag": "2026-12-03",
+   "S1": 9942.92,
+   "S2": 9942.92,
+   "BTC150": 9198.48,
+   "BTC": 6813.59
   }
  ],
  "preise": {
-  "BTCUSDT": 58934.83,
+  "BTCUSDT": 52853.16,
   "PEPEUSDT": 4.52e-06
  },
  "reihen": {
@@ -225,7 +232,7 @@
    "bar": 9942.922921145833,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-11-26",
+   "entschieden": "2026-12-03",
    "handel": 2
   },
   "S2": {
@@ -233,7 +240,7 @@
    "bar": 9942.922921145833,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-11-26",
+   "entschieden": "2026-12-03",
    "handel": 2
   },
   "BTC150": {
@@ -241,7 +248,7 @@
    "bar": 9198.480332032515,
    "menge": {},
    "ziele": {},
-   "entschieden": "2026-11-26",
+   "entschieden": "2026-12-03",
    "handel": 2
   },
   "BTC": {
@@ -253,10 +260,10 @@
    "ziele": {
     "BTCUSDT": 1.0
    },
-   "entschieden": "2026-11-26",
+   "entschieden": "2026-12-03",
    "handel": 1
   }
  },
- "letzter_stand": "2026-12-02",
+ "letzter_stand": "2026-12-03",
  "fehlende_coins": []
 }
