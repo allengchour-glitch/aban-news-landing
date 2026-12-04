@@ -10457,3 +10457,4 @@ gid://shopify/Product/15497449832833	zugeordnet	12	Strandkleid mit V-Ausschnitt 
 gid://shopify/Product/15497449996673	zugeordnet	45	Sommer-Sandalen mit überkreuzten Riemen
 gid://shopify/Product/15497450062209	zugeordnet	15	Elegantes Wickelkleid mit ausgestelltem Saum
 gid://shopify/Product/15497450127745	zugeordnet	7	Retro-Sandalen mit Quasten
+gid://shopify/Product/15497450193281	zugeordnet	8	Ärmelloses Plissee-Tanktop-Kleid im Retro-Stil
