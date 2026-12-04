@@ -42,6 +42,7 @@ RX = {
     "aux": re.compile(r"(?<![a-zäöüß0-9])aux(?![a-zäöüß])|(?<![a-zäöüß])klinke|kopfhörer[\s-]?(?:buchse|anschluss)|headphone[\s-]?jack|(?<![0-9])(?:3[.,]5|2[.,]5)\s?mm[\s-]*(?:klinke|jack|stecker|audio|buchse|anschluss|kopfhörer|aux)", re.I),
     "hdmi": re.compile(r"(?<![a-z])hdmi(?![a-z])", re.I),
     "wlan": re.compile(r"(?<![a-z])(?:wlan|wi-?fi)(?![a-z])", re.I),
+    "mp3": re.compile(r"(?<![a-z0-9])mp3", re.I),
     # «Typ C» mit Leerzeichen steht in Variantenlisten («Typ Typ A Typ B Typ C», 04.12. Gegenprobe) — nur USB-C, Type-C und Typ-C mit Bindestrich
     "usbc": re.compile(r"(?<![a-z])usb[\s-]?(?:type[\s-]?|typ[\s-]?)?c(?![a-z])|(?<![a-z])type[\s-]?c(?![a-z])|(?<![a-z])typ-c(?![a-z])", re.I),
 }
@@ -53,11 +54,23 @@ ZUBEHOER = re.compile(r"h(?:ü|ue)lle|etui|\bcase\b|\bcover\b|schutzfolie|schutz
 # Höchstens EIN Wort zwischen Signalwort und Nennung: «ohne integriertes Bluetooth» ja, «Kein Kabelsalat dank Bluetooth» nein (04.12., Gegenprobe am Katalog).
 NEG_VOR = re.compile(r"\b(?:ohne|kein|keine|keinen|keiner|keinem|nicht|without|no|non)\s+(?:[\w-]+\s+)?$", re.I)
 KOMPAT_VOR = re.compile(r"\b(?:für|fur|for|passend\s+(?:zu|für)|kompatibel\s+(?:mit|zu)|geeignet\s+für|compatible\s+with|fits?|works?\s+with|nutzbar\s+mit)\s+(?:[\w-]+\s+)?$", re.I)
+# «Unterstützung für MP3 / Anschluss für Bluetooth-Kopfhörer / Eingang für HDMI» nennt ein MERKMAL des Produkts (Musik-Player ee1d09: «Unterstützung für MP3-Musikformat»), keine Verträglichkeit
+FEATURE_FUER = re.compile(r"\b(?:unterstützung|support|wiedergabe|funktion|modus|betrieb|verbindung|anschluss|eingang|ausgang|schnittstelle|unterstützt)\s+(?:für|for)\s+(?:[\w-]+\s+)?$", re.I)
 NEG_NACH = re.compile(r"^[^.;:!?\n]{0,35}\b(?:nicht angegeben|nicht vorhanden|nicht enthalten|nicht unterstützt|nicht integriert|nicht verfügbar|fehlt|not included|not supported|not available|n/a)\b", re.I)
 SATZ_NEG = re.compile(r"quelle nennt|nicht ausgewiesen|kein nachweis|nicht belegt|nicht genannt|nicht angegeben|nicht ersichtlich|keine angabe|keine aussage|nicht bekannt|nicht behauptet|nicht zugesagt|nicht zugesichert|nicht geklärt|nicht bestätigt|nicht erwähnt|nicht aufgeführt|nicht dokumentiert|nicht nachgewiesen|\bunklar\b|\bweder\b|nicht vorhanden|nicht enthalten|nicht unterstützt|nicht integriert|nicht verfügbar|not specified|not stated|not included", re.I)
 NACH_DESIGN = re.compile(r"^[\s\u2011-]*(?:logo|symbol|zeichen|form|motiv)", re.I)
 NAEHE_USBC = re.compile(r"anschluss|eingang|ausgang|schnittstelle|\bport\b|buchse|kabel|stecker|\bhub\b|adapter|ladeport|docking|dock\b|ladegerät|netzteil|power\s?bank|powerbank", re.I)
-EIGENSCHAFTEN = ("bluetooth", "wlan", "usbc", "hdmi", "aux", "cinch")
+EIGENSCHAFTEN = ("bluetooth", "wlan", "usbc", "hdmi", "aux", "cinch", "mp3")
+
+
+def tag(e):
+    """Tag je Eigenschaft: Anschlüsse `anschluss-…`, die Funktion MP3 `funktion-mp3`."""
+    return "funktion-mp3" if e == "mp3" else f"anschluss-{e}"
+
+
+TAGS = {tag(e) for e in ("bluetooth", "wlan", "usbc", "hdmi", "aux", "cinch", "mp3")}
+# MP3 als Aufzählung kompatibler/aufladbarer Geräte («Geräte wie Mobiltelefone, MP3/4-Player …», Solar-Ladegerät) ist keine Funktion des Produkts
+MP3_KOMPAT = re.compile(r"(?:geräte|devices)\s+(?:wie|like)\b[^.;:!?\n]{0,50}$|\blad(?:en|e|ung)\b[^.;:!?\n]{0,40}$", re.I)
 # USB-C und WLAN gelten nur in Elektronik-Typen (ein Rührbecher mit Type-C-Ladung ist kein «Elektronik nach Anschluss»)
 TYP_ELEKTRONIK = {"Elektronik", "Gadget", "Gaming-Zubehör", "Auto-Zubehör", "Spass-Elektronik", "Beleuchtung", "Uhren", "Haustierbedarf", "Aufbewahrung & Organizer", "Sport & Outdoor"}
 TYP_NUR_ELEKTRONIK = {"usbc": {"Elektronik", "Gadget", "Gaming-Zubehör", "Auto-Zubehör", "Spass-Elektronik"}}
@@ -69,20 +82,18 @@ def klartext(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h or ""))).strip()
 
 
-def echte_nennungen(rx, text, nahe=None):
+def echte_nennungen(rx, text, nahe=None, extra_vor=None):
     """Anzahl der Nennungen, die weder verneint noch Verträglichkeitsangabe noch bloss Design sind (Satzprüfung für die Vorsichtssätze des Shops)."""
     n = 0
     for m in rx.finditer(text):
         vor = text[max(0, m.start() - 45):m.start()]
         nach = text[m.end():m.end() + 45]
-        if NEG_VOR.search(vor) or KOMPAT_VOR.search(vor) or NEG_NACH.search(nach) or NACH_DESIGN.search(nach):
+        if NEG_VOR.search(vor) or (KOMPAT_VOR.search(vor) and not FEATURE_FUER.search(vor)) or NEG_NACH.search(nach) or NACH_DESIGN.search(nach) or (extra_vor is not None and extra_vor.search(vor)):
             continue
         a = max(text.rfind(c, 0, m.start()) for c in ".;!?\n")
         b = [text.find(c, m.end()) for c in ".;!?\n"]; b = min([x for x in b if x >= 0] or [len(text)])
         if SATZ_NEG.search(text[a + 1:b]):
             continue
-        if re.search(r"\bnicht\b|\bweder\b", text[max(a + 1, m.start() - 60):min(b, m.end() + 60)], re.I):
-            continue          # «nicht»/«weder» im selben Satz nahe der Nennung: Präzision vor Vollständigkeit
         if nahe is not None and not nahe.search(text[max(0, m.start() - 28):m.end() + 28]):
             continue
         n += 1
@@ -103,6 +114,7 @@ def eigenschaften(titel, beschreibung, optionen="", tags=(), typ=""):
         if e in TYP_NUR_ELEKTRONIK and typ not in TYP_NUR_ELEKTRONIK[e]:
             continue
         nahe = NAEHE_USBC if e == "usbc" else None
+        extra = MP3_KOMPAT if e == "mp3" else None
         if e in ("cinch", "aux"):
             if not KONTEXT.search(voll) or (e == "cinch" and MODE_KONTEXT.search(titel)):
                 continue
@@ -112,12 +124,12 @@ def eigenschaften(titel, beschreibung, optionen="", tags=(), typ=""):
                 voll_e = voll
         else:
             voll_e = voll
-        n_titel = echte_nennungen(rx, titel, nahe)
+        n_titel = echte_nennungen(rx, titel, nahe, extra)
         if n_titel and not (zubehoer and e != "bluetooth"):
             out[e] = "titel"; continue
         if zubehoer:
             continue
-        if echte_nennungen(rx, voll_e, nahe):
+        if echte_nennungen(rx, voll_e, nahe, extra):
             out[e] = "text"
     return out
 
@@ -162,7 +174,15 @@ def selbsttest():
     ok("Vorsichtssatz «Die Quelle nennt weder HDMI-Ausgang noch …» zählt nicht", "hdmi" in e("Mini-Konsole", "Die Quelle nennt weder HDMI-Ausgang noch eine bestimmte Bildschirmgrösse."), False)
     ok("Vorsichtssatz «HDMI-Anschluss allein ist kein Nachweis» zählt nicht", "hdmi" in e("Mini-Konsole mit AV-Anschluss", "Ein HDMI-Anschluss allein ist dafür kein Nachweis."), False)
     ok("«wird nicht behauptet» zählt nicht", "hdmi" in e("TV-Konsole", "Eine HDMI-Verbindung oder Kompatibilität mit modernen Konsolen wird nicht behauptet."), False)
-    ok("«nicht» nahe der Nennung schliesst aus", "bluetooth" in e("Lautsprecher", "Der Lautsprecher ist nicht wasserdicht, nutzt aber Bluetooth."), False)
+    ok("«nicht» im selben Satz stört nicht («nicht wasserdicht … Bluetooth»)", e("Lautsprecher", "Der Lautsprecher ist nicht wasserdicht, nutzt aber Bluetooth.").get("bluetooth"), "text")
+    ok("«nicht rutschendes Design» ist keine Verneinung von Bluetooth (Musik-Player ee1d09)", e("Musik-Player", "Der Musik-Player unterstützt Bluetooth 4.2 und bietet ein mattes, nicht rutschendes Design.").get("bluetooth"), "text")
+    ok("«Unterstützung für MP3-Musikformat» ist ein Merkmal", e("Musik-Player", "Unterstützung für MP3-Musikformat und AMV-Videoformat.").get("mp3"), "text")
+    ok("«Hülle für MP3-Player» bleibt Verträglichkeit", "mp3" in e("Tasche", "Praktische Hülle für MP3-Player."), False)
+    ok("MP3 im Titel", e("Bluetooth MP3-Player mit Touchscreen").get("mp3"), "titel")
+    ok("MP3 als Dateiformat im Text", e("Lautsprecher", "Unterstützt MP3- und WAV-Dateien über USB.").get("mp3"), "text")
+    ok("MP3-Player als aufladbares Gerät zählt nicht", "mp3" in e("Solar-Ladegerät", "Daran hängen kannst du diverse Geräte wie Mobiltelefone, MP3/4-Player, Digitalkameras."), False)
+    ok("Hülle für MP3-Player ist Zubehör", "mp3" in e("Schutzhülle für MP3-Player", "Passt für MP3-Player."), False)
+    ok("MP3 verneint", "mp3" in e("Lautsprecher", "Kein MP3 Support, nur Bluetooth."), False)
     ok("«nicht» weit weg stört nicht", e("Lautsprecher", "Er ist laut und klar. Bluetooth 5.3 verbindet in Sekunden. Das Gehäuse ist nicht gummiert.").get("bluetooth"), "text")
     ok("WLAN-Logo als Design zählt nicht", "wlan" in e("LED Wandlampe", "WLAN-Logo-Form, humorvolles Design"), False)
     ok("Variante «Typ C» ist kein USB-C", "usbc" in eigenschaften("Sofakissenbezug", "Kissen", "Typ Typ A Typ B Typ C", (), "Elektronik"), False)
@@ -245,7 +265,7 @@ def trocken(stichprobe=14):
     for p, ei in katalog():
         n += 1
         for e in EIGENSCHAFTEN:
-            if f"anschluss-{e}" in (p.get("tags") or []): hat[e].add(p["id"])
+            if tag(e) in (p.get("tags") or []): hat[e].add(p["id"])
         for e, art in ei.items():
             zaehl[e][art] += 1; ziel[e].add(p["id"])
             if len(proben[e][art]) < 400: proben[e][art].append(f'{p["title"][:70]} | {p.get("productType","")[:14]}')
@@ -284,12 +304,12 @@ def live():
     plan = {}
     if os.environ.get("ZURUECK") == "1":
         for p, _ in katalog():
-            r = [t for t in (p.get("tags") or []) if t.startswith("anschluss-")]
+            r = sorted(TAGS & set(p.get("tags") or []))
             if r: plan[p["id"]] = ([], r)
     else:
         for p, ei in katalog():
-            soll = {f"anschluss-{e}" for e in ei}
-            hat = {t for t in (p.get("tags") or []) if t.startswith("anschluss-") and t.split("-", 1)[1] in EIGENSCHAFTEN}
+            soll = {tag(e) for e in ei}
+            hat = TAGS & set(p.get("tags") or [])
             add, rem = sorted(soll - hat), sorted(hat - soll)
             if add or rem: plan[p["id"]] = (add, rem)
     print(f"Änderungen: {len(plan)} Produkte (+{sum(len(a) for a, _ in plan.values())} −{sum(len(r) for _, r in plan.values())})")
@@ -317,21 +337,28 @@ SEITEN = {
                   seo="Cinch- & RCA-Anschluss: Audio-Adapter und Player | LuxeStyle CH",
                   text="Elektronik mit Cinch- bzw. RCA-Anschluss: Audio-Adapter, Player und Zubehör für Stereoanlage und Fernseher. Der Anschluss steht jeweils in Titel oder Beschreibung des Produkts. Die Auswahl ist noch klein."),
 }
+KOMBI = {
+    "bluetooth_mp3": dict(handle="bluetooth-mp3-geraete", titel="Bluetooth-Geräte mit MP3-Wiedergabe", eig=("bluetooth", "mp3"), min=6,
+                          seo="Bluetooth-Geräte mit MP3: Player, Lautsprecher, Transmitter | LuxeStyle CH",
+                          text="Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player, Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, Kopfhörer, Smartwatches mit Musikspeicher und Auto-Transmitter. Jedes Produkt nennt Bluetooth und MP3 in Titel oder Beschreibung; Speicher, Bluetooth-Version und Akkulaufzeit stehen auf der jeweiligen Produktseite."),
+}
 HUB = dict(handle="elektronik-nach-anschluss", titel="Elektronik nach Anschluss", seo="Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI | LuxeStyle CH")
 
 
 def geplante_zahlen():
-    """Mitgliederzahl je Eigenschaft aus der Einstufung des Bulk-Exports (die Shopify-Suche zählt frisch gesetzte Tags erst nach Minuten)."""
-    z = {e: 0 for e in EIGENSCHAFTEN}
+    """Mitgliederzahl je Seite aus der Einstufung des Bulk-Exports (die Shopify-Suche zählt frisch gesetzte Tags erst nach Minuten)."""
+    z = {e: 0 for e in EIGENSCHAFTEN}; k = {n: 0 for n in KOMBI}
     for _, ei in katalog():
         for e in ei: z[e] += 1
-    return z
+        for n, kd in KOMBI.items():
+            if all(e in ei for e in kd["eig"]): k[n] += 1
+    return z, k
 
 
-def zaehle_tag(tag):
+def zaehle_tag(tag_name):
     n, cur = 0, None
     while True:
-        d = gql('query($c:String){ products(first:250, after:$c, query:"tag:%s AND status:active"){ pageInfo{hasNextPage endCursor} nodes{ id } } }' % tag, {"c": cur})["data"]["products"]
+        d = gql('query($c:String){ products(first:250, after:$c, query:"tag:%s AND status:active"){ pageInfo{hasNextPage endCursor} nodes{ id } } }' % tag_name, {"c": cur})["data"]["products"]
         n += len(d["nodes"])
         if not d["pageInfo"]["hasNextPage"]: return n
         cur = d["pageInfo"]["endCursor"]
@@ -352,16 +379,18 @@ def sammlung(handle, titel, html_text, seo_titel, seo_text, regeln, oder):
 
 def seiten():
     if os.environ.get("LIVE") != "1": print("Trockenlauf — LIVE=1 setzen"); return 0
-    z = geplante_zahlen(); angelegt = []
-    for e in EIGENSCHAFTEN:
-        sd = SEITEN[e]
+    z, k = geplante_zahlen(); angelegt = []
+    for e, sd in SEITEN.items():
         print(f"{e}: {z[e]} Produkte (Mindestens {sd['min']})")
         if z[e] < sd["min"]: print("  zu klein — keine Seite"); continue
         beschr = f"<p>{sd['text']} {SATZ_VERSAND}</p>"
-        if sammlung(sd["handle"], sd["titel"], beschr, sd["seo"], sd["text"][:150] + " " + SATZ_VERSAND, [f"anschluss-{e}"], False): angelegt.append(e)
+        if sammlung(sd["handle"], sd["titel"], beschr, sd["seo"], sd["text"][:150] + " " + SATZ_VERSAND, [tag(e)], False): angelegt.append(e)
+    for n, kd in KOMBI.items():
+        print(f"{n}: {k[n]} Produkte (Mindestens {kd['min']})")
+        if k[n] < kd["min"]: print("  zu klein — keine Seite"); continue
+        sammlung(kd["handle"], kd["titel"], f"<p>{kd['text']} {SATZ_VERSAND}</p>", kd["seo"], kd["text"][:150] + " " + SATZ_VERSAND, [tag(e) for e in kd["eig"]], False)
     if len(angelegt) >= 2:
-        beschr = hub_html(angelegt)
-        sammlung(HUB["handle"], HUB["titel"], beschr, HUB["seo"], "Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI, AUX und Cinch. " + SATZ_VERSAND, [f"anschluss-{e}" for e in angelegt], True)
+        sammlung(HUB["handle"], HUB["titel"], hub_html(angelegt), HUB["seo"], "Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI, AUX und Cinch. " + SATZ_VERSAND, [tag(e) for e in angelegt], True)
     return 0
 
 
@@ -374,12 +403,17 @@ def texte_aktualisieren():
     """Beschreibung und SEO-Text der vorhandenen Seiten aus SEITEN/HUB nachziehen (Titel, Handle, Regeln bleiben)."""
     if os.environ.get("LIVE") != "1": print("Trockenlauf — LIVE=1 setzen"); return 0
     vorhanden = []
-    for e in EIGENSCHAFTEN:
+    for e in SEITEN:
         sd = SEITEN[e]; c = gql('{ collectionByHandle(handle:"%s"){ id } }' % sd["handle"])["data"]["collectionByHandle"]
         if not c: continue
         vorhanden.append(e)
         r = gql('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ userErrors{ message } } }', {"i": {"id": c["id"], "descriptionHtml": f"<p>{sd['text']} {SATZ_VERSAND}</p>", "seo": {"title": sd["seo"][:70], "description": (sd["text"][:150] + " " + SATZ_VERSAND)[:320]}}})["data"]["collectionUpdate"]
         print(f"  {sd['handle']}: {'ok' if not r['userErrors'] else r['userErrors']}")
+    for n, kd in KOMBI.items():
+        c = gql('{ collectionByHandle(handle:"%s"){ id } }' % kd["handle"])["data"]["collectionByHandle"]
+        if c:
+            r = gql('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ userErrors{ message } } }', {"i": {"id": c["id"], "descriptionHtml": f"<p>{kd['text']} {SATZ_VERSAND}</p>", "seo": {"title": kd["seo"][:70], "description": (kd["text"][:150] + " " + SATZ_VERSAND)[:320]}}})["data"]["collectionUpdate"]
+            print(f"  {kd['handle']}: {'ok' if not r['userErrors'] else r['userErrors']}")
     c = gql('{ collectionByHandle(handle:"%s"){ id } }' % HUB["handle"])["data"]["collectionByHandle"]
     if c and vorhanden:
         r = gql('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ userErrors{ message } } }', {"i": {"id": c["id"], "descriptionHtml": hub_html(vorhanden)}})["data"]["collectionUpdate"]

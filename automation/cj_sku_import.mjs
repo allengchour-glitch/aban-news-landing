@@ -21,6 +21,13 @@ import { typAusKategorie } from './produkttyp_aus_kategorie.mjs';   // 05.10.: T
 import { seoTitel } from './seo_titel.mjs';   // 05.10.: SEO-Titel ≤ 70 ohne stille Kappung
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
 import { textErzeugen, kontingentFrei } from './groq_text.mjs';
+// 04.12.2026 (Sitzungs-Text): Ist die Text-KI leer (Groq-Tageslimit), kann die Sitzung Titel + Beschreibung selbst schreiben und in
+// dropship/_text_vorgaben.json ablegen ({"<pid>": {"title": "...", "html": "<p>..</p><h3>Das zeichnet es aus</h3><ul>..</ul>"}}).
+// Gilt NUR für «pid:»-Aufträge mit Vorgabe; alle Wachen danach (Marke, Titel-Sprache, Technik, Medizin, Preis, Dubletten) laufen unverändert,
+// und der Text geht durch dieselben Sicherungen wie die KI-Ausgabe (messSicher … fallenSicher). Kein Vorgabe-Eintrag = alles wie bisher.
+const VORGABEN_DATEI = 'dropship/_text_vorgaben.json';
+function vorgaben() { try { return JSON.parse(fs.readFileSync(VORGABEN_DATEI, 'utf8')) || {}; } catch { return {}; } }
+function hatVorgabe(pid, v = vorgaben()) { const e = v[String(pid || '').trim()]; return !!(e && String(e.title || '').trim() && String(e.html || '').trim()); }
 import { medizinZweck } from './medizin_zweck.mjs';
 import { tierschutzGeraet } from './tierschutz_geraet.mjs';
 import { essbar } from './essbar.mjs';   // 09.10.2026: Essbares aus China nicht verkaufen (data/essbar_regel.json)
@@ -317,8 +324,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // 03.12.2026 (Groq-Vorsorge, Gegenstück zu cj_category_fill seit 27.11.): ist die Text-KI leer, kostet jede CJ-Abfrage Punkte für ein Produkt,
   // das danach als «keine Texte» verworfen wird (Gratis-Tarif ab 14.12.: 100 Anfragen/Tag und Modell). Vor der ersten Abfrage anhalten;
   // Exit 3 am Ende hält die Suchaufträge offen, der Queue-Runner pausiert 30 Min (Merker: groq_text.mjs, /tmp/groq_tpd_leer.json).
-  if (!kontingentFrei()) { kiLeer = true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
   const item = JOBS[ji];
+  const mitVorgabe = /^pid:/.test(String(item)) && hatVorgabe(String(item).slice(4));   // 04.12.2026: Sitzungs-Text vorhanden → Text-KI nicht nötig
+  if (!mitVorgabe && !kontingentFrei()) { kiLeer = true; console.log('PAUSE: Text-KI leer — keine CJ-Abfrage'); break; }
   const [kind, ...rest] = item.split(':'); const val = rest.join(':');
   let pid = null;
   let st = null;
@@ -366,13 +374,18 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (!pid) { console.log('✗ nicht gefunden/alles schon da:', item); continue; }
   if (done.has(String(pid))) { console.log('= schon importiert:', item); continue; }
   // 03.12.2026: zweite Prüfung direkt vor der Detailabfrage (10 Punkte) — bis hierher liegen bis zu 5 Listenabrufe mit je 1,3 s Pause, in der Zeit kann die Text-KI leer gelaufen sein
-  if (!kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
+  if (!hatVorgabe(pid) && !kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const g = await groq(d.productNameEn || val, feats, d.categoryName || '');
+  let g;
+  if (hatVorgabe(pid)) {
+    const vg = vorgaben()[String(pid).trim()];
+    console.log('  ✍️ Text via Sitzung (Vorgabe)');
+    g = fallenSicher(wahlSicher(textPolieren(wirkSicher(messSicher({ title: String(vg.title), html: String(vg.html) })))), d.productNameEn || val);
+  } else g = await groq(d.productNameEn || val, feats, d.categoryName || '');
   if (!g) { console.log('✗ keine Texte:', item); ohneText++; if (st) st.textFehlt = true; continue; }
   // Marken-Filter (14.08.2026), siehe automation/marken_filter.mjs
   const ms = produktSaeubern(g.title, g.html);

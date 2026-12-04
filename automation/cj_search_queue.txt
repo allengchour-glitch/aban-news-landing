@@ -871,6 +871,11 @@
 #done search:stainless steel necklace earrings ring set
 # 2026-12-04 Betreiber «auch eigene seite … anschluss cinch und bluetooth»: die Seite «Mit Cinch-Anschluss (RCA)» (anschluss-cinch) hat nur 3 Produkte, die Suche nach «cinch/rca» im Katalog fand sonst nichts.
 #   Cinch-Ware nachholen (Relevanz-Tor: «2rca» ≠ «rca», darum die Zahlform im Begriff). Neue Produkte bekommen das Tag von selbst (anschluss_taeglich.sh) — nur wenn «Cinch/RCA» in ihrer Beschreibung steht.
+# 2026-12-04 Betreiber-Bild «so etwas» (AliExpress: «MP3 Player BT 5.4», Type-C, 1,8-Zoll-Display, ca. CHF 5): ein kleiner Bluetooth-MP3-Player fehlt im Shop
+#   (nur «Musik-Player» mit BT 4.2 und das Touchscreen-Gerät). Treffer gegen Bild + CJ-Text prüfen; Bluetooth-Version und USB-C nur nennen, wenn der Lieferant sie schreibt.
+search:bluetooth mp3 player
+search:mp3 walkman bluetooth
+search:portable mp3 music player
 search:3.5mm to 2rca audio cable
 search:rca audio cable male to male
 search:hifi stereo amplifier rca
