@@ -19501,3 +19501,12 @@ gid://shopify/Product/16761083396487	112->0	Babybody mit Streifen – Baumwolle
 gid://shopify/Product/16761096044935	32->0	Winterlicher Baby-Strampler mit Samt
 gid://shopify/Product/16761104466311	135->0	Rüschiges Baby-Strampler-Set
 gid://shopify/Product/16761108693383	70->2	Flache Damensandale aus PU, rutschfeste Sohle
+gid://shopify/Product/16761233736071	35->0	USB-Wärmeschal mit Massagefunktion
+gid://shopify/Product/16761429524871	21->0	Kinder Herbstkleidungsset
+gid://shopify/Product/16761433686407	31->0	Feuchtigkeitsdichter Aufbewahrungsbehälter 20 L
+gid://shopify/Product/16761433883015	21->0	Schneidebrett mit Saftrinne aus Holz
+gid://shopify/Product/16761484509575	56->1	Baby-Strampler mit Kopfbändchen Sonnenblumen-Print · 2 Stück
+gid://shopify/Product/16761485427079	11->0	Strickjacke mit Stehkragen und Batwing-Ärmeln
+gid://shopify/Product/16761485984135	44->0	Hundekauknochen aus Plüsch mit Tiger- und Löwenmotiv
+gid://shopify/Product/16761564922247	66->0	Babykleidchen mit Tiermotiv aus Baumwolle
+gid://shopify/Product/16761565839751	61->0	Damen-Mantel mit Rollkragen aus Polyester

@@ -1747,3 +1747,4 @@ startseite-pool-kinder	ok	18	Startseite Pool Kinder
 startseite-pool-sport	ok	23	Startseite Pool Sport
 black-week	ok	29	Black Week: 15 % ab CHF 80
 kuscheldecken-winter	ok	13	Kuscheldecken & Wolldecken für den Winter
+streetwear-grafik	ok	30	Streetwear & Grafik-Looks
