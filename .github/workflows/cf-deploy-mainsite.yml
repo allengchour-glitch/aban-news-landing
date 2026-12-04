@@ -53,7 +53,8 @@ permissions:
 
 concurrency:
   group: cf-mainsite-deploy
-  cancel-in-progress: true
+  # Ein laufender Upload darf nie abgebrochen werden (sonst fehlt auch der Cache-Purge); neuere Läufe warten.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -97,7 +98,7 @@ jobs:
       # Projektanlage/Secret-Übernahme nur im separat freigegebenen Handstart.
       - name: Pages-Projekt anlegen (idempotent)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
-        run: npx --yes wrangler@3 pages project create "${{ env.PROJECT }}" --production-branch=main || true
+        run: npx --yes wrangler@3.114.17 pages project create "${{ env.PROJECT }}" --production-branch=main || true
 
       - name: Anthropic-Key ins Pages-Projekt schreiben (falls GitHub-Secret gesetzt)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.einrichten == true }}
@@ -105,7 +106,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then
-            printf '%s' "$ANTHROPIC_API_KEY" | npx --yes wrangler@3 pages secret put ANTHROPIC_API_KEY --project-name="${{ env.PROJECT }}"
+            printf '%s' "$ANTHROPIC_API_KEY" | npx --yes wrangler@3.114.17 pages secret put ANTHROPIC_API_KEY --project-name="${{ env.PROJECT }}"
             echo "ANTHROPIC_API_KEY ins Pages-Projekt geschrieben (Wert nie ausgegeben)."
           else
             echo "Kein GitHub-Secret ANTHROPIC_API_KEY — KI-Tools bleiben im 503-Fallback."
@@ -117,7 +118,7 @@ jobs:
           ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
         run: |
           if [ -n "$ETSY_API_KEY" ]; then
-            printf '%s' "$ETSY_API_KEY" | npx --yes wrangler@3 pages secret put ETSY_API_KEY --project-name="${{ env.PROJECT }}"
+            printf '%s' "$ETSY_API_KEY" | npx --yes wrangler@3.114.17 pages secret put ETSY_API_KEY --project-name="${{ env.PROJECT }}"
             echo "ETSY_API_KEY ins Pages-Projekt geschrieben (Wert nie ausgegeben)."
           else
             echo "Kein GitHub-Secret ETSY_API_KEY — /api/etsy-auth antwortet 503."
@@ -130,15 +131,15 @@ jobs:
           ABAN_PINTEREST_APP_SECRET: ${{ secrets.ABAN_PINTEREST_APP_SECRET }}
         run: |
           if [ -n "$ABAN_PINTEREST_APP_ID" ] && [ -n "$ABAN_PINTEREST_APP_SECRET" ]; then
-            printf '%s' "$ABAN_PINTEREST_APP_ID" | npx --yes wrangler@3 pages secret put ABAN_PINTEREST_APP_ID --project-name="${{ env.PROJECT }}"
-            printf '%s' "$ABAN_PINTEREST_APP_SECRET" | npx --yes wrangler@3 pages secret put ABAN_PINTEREST_APP_SECRET --project-name="${{ env.PROJECT }}"
+            printf '%s' "$ABAN_PINTEREST_APP_ID" | npx --yes wrangler@3.114.17 pages secret put ABAN_PINTEREST_APP_ID --project-name="${{ env.PROJECT }}"
+            printf '%s' "$ABAN_PINTEREST_APP_SECRET" | npx --yes wrangler@3.114.17 pages secret put ABAN_PINTEREST_APP_SECRET --project-name="${{ env.PROJECT }}"
             echo "Pinterest-App ins Pages-Projekt geschrieben (Werte nie ausgegeben)."
           else
             echo "Keine ABAN_PINTEREST_APP_ID/_SECRET — /api/pinterest-auth antwortet 503."
           fi
 
       - name: Deploy (Direct Upload)
-        run: npx --yes wrangler@3 pages deploy _site --project-name="${{ env.PROJECT }}" --branch=main
+        run: npx --yes wrangler@3.114.17 pages deploy _site --project-name="${{ env.PROJECT }}" --branch=main
 
       # ⚠️ GEMESSEN 2026-09-23: interne .md-Dateien (CLAUDE.md, SHARED-MEMORY.md …) sind seit #2531
       # nicht mehr im Deploy (mit ?cache-buster: 404) — aber bereits abgerufene URLs hielt der
