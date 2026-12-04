@@ -46,8 +46,10 @@ class DeploymentGrenze(unittest.TestCase):
 
     def test_bisherige_ausloeser_und_frequenz_bleiben(self):
         trigger = self.text.split('\npermissions:', 1)[0]
-        for name in ['push:', 'workflow_run:', 'schedule:', 'workflow_dispatch:']:
+        for name in ['push:', 'schedule:', 'workflow_dispatch:']:
             self.assertEqual(trigger.count('\n  ' + name), 1)
+        # 04.12.2026 bewusst entfernt: Die Büro-Zentrale committet nichts, jeder Deploy danach baute denselben Stand neu.
+        self.assertEqual(trigger.count('\n  workflow_run:'), 0)
         self.assertEqual(re.findall(r"cron: '([^']+)'", trigger), ['45 6 * * *'])
 
 
