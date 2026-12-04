@@ -4260,6 +4260,14 @@ JSON
     echo "$(date -u +%H:%M) restart $R"; sleep 3
   done
   fi
+  # ── EIMER-SONDE (04.12.2026, Aufgabe #42 «Vormittags-Drosselung»): alle ~20 min EINE Zeile nach dropship/_eimer_verlauf.tsv (nur lesen, 3 Punkte, ~10 s)
+  #    mit Betriebszeit der Maschine (NEUSTART-STOSS < 15 min · anlaufend < 30 · DAUERZUSTAND). Meldet NUR, wenn der Eimer im DAUERZUSTAND dreimal
+  #    hintereinander unter 250 lag (--wache): dann trinken Schreiber OHNE Etikette mit, nicht nur der Neustart-Stoss. Schweigen = in Ordnung.
+  #    Test: automation/test_eimer_probe.py · Doku: GEDAECHTNIS-JOURNAL.md 04.12. «🪣».
+  if [ -f "$REPO/automation/eimer_probe.py" ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/eimer_probe.stamp 2>/dev/null || echo 0) )) -gt 1140 ] && touch /tmp/eimer_probe.stamp; then
+    ( cd "$REPO" && EIMER_PROBE_N=3 EIMER_PROBE_ABSTAND=4 timeout 60 python3 automation/eimer_probe.py aufseher >>/tmp/eimer_probe.log 2>&1 )
+    ( cd "$REPO" && timeout 20 python3 automation/eimer_probe.py --wache 2>/dev/null | head -n 2 )
+  fi
   # ⚠️ 23.08.2026 — HERZSCHLAG. Von aussen war bisher nur «0 Instanzen» und «>1
   # Instanzen» erkennbar. Ein Aufseher, der LEBT aber haengt (z. B. in do_wait auf
   # ein Kind, siehe Lehre 0f), besteht jede Prozesspruefung und startet trotzdem
