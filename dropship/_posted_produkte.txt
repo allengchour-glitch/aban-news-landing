@@ -771,3 +771,4 @@ slug:fressnapf-aus-keramik-fur-haustiere-a94de9
 name:tierhüllemitknopf
 pid:16762216677767
 slug:tierhulle-mit-knopf-knitted-sweater-fur-kleine
+slug:leckmatte-fur-hunde-katzen
