@@ -421835,3 +421835,4 @@
 55879774404993	heben	21.90	22.90	18.09	2026-12-04	eleganter-trenchcoat-fur-herren-626300
 55879774437761	heben	22.90	23.90	18.42	2026-12-04	eleganter-trenchcoat-fur-herren-626300
 55879774470529	heben	22.90	23.90	18.74	2026-12-04	eleganter-trenchcoat-fur-herren-626300
+67666020008327	heben	23.90	35.90	28.45	2026-12-04	wasserdichte-reisetasche-mit-grossem-fassungsv-167040
