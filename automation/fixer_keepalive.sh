@@ -264,6 +264,17 @@ while true; do
     ( cd "$REPO" && setsid bash -c "exec 8>&- 9>&-; exec bash automation/fortura_bestand_taeglich.sh" >> "$FBL" 2>&1 & )
     echo "$(date -u +%H:%M) Fortura-Bestand: Tageslauf gestartet (letzter Erfolg vor $(( ( $(date +%s) - $(stat -c %Y "$FB" 2>/dev/null || echo 0) ) / 3600 )) h)"
   fi
+  # 🔌 ANSCHLUSS-SEITEN (04.12.2026, Betreiber «auch eigene seite … anschluss cinch und bluetooth mehr eigenschaften»): täglich neue Produkte einstufen und die Tags
+  # `anschluss-*` nachführen (die sieben Seiten hängen nur am Tag). Anspruch 2 h, Erfolg 20 h (Muster Fortura). automation/anschluss_seiten.py, Journal 04.12. 🔌
+  AN=/tmp/anschluss_seiten.stamp; ANC=/tmp/anschluss_seiten.claim; ANL=/tmp/anschluss_seiten.log
+  if [ -f "$REPO/automation/anschluss_taeglich.sh" ] \
+     && [ $(( $(date +%s) - $(stat -c %Y "$AN" 2>/dev/null || echo 0) )) -gt 72000 ] \
+     && [ $(( $(date +%s) - $(stat -c %Y "$ANC" 2>/dev/null || echo 0) )) -gt 7200 ] \
+     && ! ps -eo args --no-headers | awk '$1=="bash" && $2 ~ /anschluss_taeglich\.sh$/ {f=1} END{exit(f?0:1)}'; then
+    touch "$ANC"
+    ( cd "$REPO" && setsid bash -c "exec 8>&- 9>&-; exec bash automation/anschluss_taeglich.sh" >> "$ANL" 2>&1 & )
+    echo "$(date -u +%H:%M) Anschluss-Seiten: Tageslauf gestartet"
+  fi
   # 🧾 LEDGER-SCHRUMPF-RÜCKSCHAU (15.10.2026): stündlich die Commits der letzten 26 h — ist ein Ledger in dropship/ bei HEAD noch
   # um ≥ 200 Zeilen und > 50 % geschrumpft gegenüber der Fassung vor dem Schrumpf-Commit, wird es vereinigt und gestaged (der
   # nächste Committer nimmt es mit). Gemessen 15.10.: _cj_nachpruefung.tsv 8'842 → 190 lag unbemerkt auf origin. Erste Verteidigung

@@ -867,8 +867,14 @@
 # 2026-12-04 Betreiber «komplette schmuck silber für frau set in shop» → Regal «Silberfarbene Schmuck-Sets» (automation/silberfarben_sets.py). ⛔ KEINE Suchen nach 925/Sterling/Echtsilber:
 #   seit 17.11.2026 gesperrt (Edelmetallkontrollgesetz, origin/main:dropship/silber-bazg-1711/README.md), der Silber-Wächter draftet solche Produkte. Nur Edelstahl/Strass/Zirkonia in Silberfarbe.
 #   Nach dem Import: python3 automation/silberfarben_sets.py --seit <Tag> listet Kandidaten; Bilder sichten, Handle in dropship/silberfarben_sets_geprueft.tsv, dann --live.
-search:stainless steel jewelry set women
-search:stainless steel necklace earrings ring set
+#done search:stainless steel jewelry set women
+#done search:stainless steel necklace earrings ring set
+# 2026-12-04 Betreiber «auch eigene seite … anschluss cinch und bluetooth»: die Seite «Mit Cinch-Anschluss (RCA)» (anschluss-cinch) hat nur 3 Produkte, die Suche nach «cinch/rca» im Katalog fand sonst nichts.
+#   Cinch-Ware nachholen (Relevanz-Tor: «2rca» ≠ «rca», darum die Zahlform im Begriff). Neue Produkte bekommen das Tag von selbst (anschluss_taeglich.sh) — nur wenn «Cinch/RCA» in ihrer Beschreibung steht.
+search:3.5mm to 2rca audio cable
+search:rca audio cable male to male
+search:hifi stereo amplifier rca
+search:bluetooth receiver rca output
 search:rhinestone jewelry set women necklace earrings
 search:titanium steel necklace bracelet set
 search:ceramic candle holder set
