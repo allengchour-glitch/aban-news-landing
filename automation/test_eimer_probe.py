@@ -133,5 +133,33 @@ pruefe("Einbau steht INNERHALB der Hauptschleife (while … done)", start < einb
 r = subprocess.run(["bash", "-n", os.path.join(REAL, "automation", "fixer_keepalive.sh")], capture_output=True, text=True, timeout=60)
 pruefe("bash -n fixer_keepalive.sh ohne Fehler", (r.returncode, r.stderr.strip()), (0, ""))
 
+print("Ampel (betreiber_ampel.eimer_tief — damit die Meldung im Keepalive SICHTBAR wird)")
+sys.path.insert(0, os.path.join(REAL, "automation"))
+import importlib  # noqa: E402
+b = importlib.import_module("betreiber_ampel")
+alt_env = os.environ.get("EIMER_VERLAUF")
+
+
+def ampel(pfad):
+    os.environ["EIMER_VERLAUF"] = pfad
+    try:
+        return b.eimer_tief()
+    finally:
+        if alt_env is None:
+            os.environ.pop("EIMER_VERLAUF", None)
+        else:
+            os.environ["EIMER_VERLAUF"] = alt_env
+
+
+pruefe("frische tiefe Dauerzustand-Messungen -> Ampelteil «⚠️ EIMER:»",
+       ampel(ledger([zeile(40, 120, 150, jetzt=jetzt_echt), zeile(20, 140, 150, jetzt=jetzt_echt), zeile(1, 160, 150, jetzt=jetzt_echt)])).startswith("⚠️ EIMER:"), True)
+pruefe("freier Eimer -> still", ampel(ledger([zeile(40, 120, 900, jetzt=jetzt_echt), zeile(20, 140, 900, jetzt=jetzt_echt), zeile(1, 160, 900, jetzt=jetzt_echt)])), "")
+pruefe("tief, aber Neustart-Stoss -> still", ampel(ledger([zeile(40, 2, 100, jetzt=jetzt_echt), zeile(20, 4, 100, jetzt=jetzt_echt), zeile(1, 6, 100, jetzt=jetzt_echt)])), "")
+pruefe("Verlaufsdatei fehlt -> still", ampel(os.path.join(d, "gibt_es_nicht.tsv")), "")
+quelle_a = open(os.path.join(REAL, "automation", "betreiber_ampel.py"), encoding="utf-8").read()
+m = __import__("re").search(r"pruefungen = \(([^)]*)\)", quelle_a)
+pruefe("eimer_tief steht in main().pruefungen (sonst schweigt die Meldung für immer)", bool(m) and "eimer_tief" in [x.strip() for x in m.group(1).split(",")], True)
+pruefe("eimer_tief ist NICHT an den Token gebunden (liest nur eine Datei)", "eimer_tief" not in getattr(b, "MIT_TOKEN", ()) and "eimer_tief" not in str(getattr(b, "MIT_TOKEN", "")), True)
+
 print("ALLE GRUEN" if ok else "FEHLSCHLAG")
 sys.exit(0 if ok else 1)

@@ -692,6 +692,18 @@ def claude_md_groesse():
     return ""
 
 
+def eimer_tief():
+    """EIMER (04.12.2026, Aufgabe #42 «Vormittags-Drosselung»): ⚠️ nur, wenn der Shopify-Eimer im DAUERZUSTAND (Maschine ≥ 30 min oben) dreimal hintereinander
+    unter 250 lag — unter dem Boden aller Etikette-Schreiber, also trinken Schreiber OHNE Etikette mit; ein tiefer Eimer in den ersten 15 min nach einem
+    Neustart ist normal und zählt nicht. Der Aufseher misst alle ~20 min (eimer_probe.py → dropship/_eimer_verlauf.tsv); hier wird nur gelesen (kein Netz).
+    Datei oder Modul fehlt (Server-Spiegelkopie) oder kein Befund = still. Test: automation/test_eimer_probe.py."""
+    try:
+        import eimer_probe as ep
+        return ep.wache(os.environ.get("EIMER_VERLAUF") or os.path.join(REPO, "dropship", "_eimer_verlauf.tsv"))
+    except Exception:
+        return ""
+
+
 def merkliste_netz():
     """Merkliste (automation/merkliste_wache.py, 21.10.2026): ⚠️ wenn ein Teil des Herzens/der Liste im LIVE-Theme fehlt, die Prüfung «unklar» ist oder der
     Stand älter als 36 h ist. Leer, solange die Prüfung nie lief (ohne dropship/_merkliste_v3_aktiv.txt prüft sie nur den alten Stand)."""
@@ -1988,7 +2000,7 @@ def main():
     ohne_token = not os.path.exists(TOKPFAD)
     # Pruefungen, die den Shop-Token brauchen, laufen ohne ihn nicht — alle anderen schon (26.09.).
     MIT_TOKEN = (liechtenstein_gesperrt, klingen_pingpong, grow_zaehler, drafts_ohne_quittung, datei_speicher_voll, video_deckel, alter_lieferblock)
-    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
+    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, eimer_tief, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
     teile = [zugang_weg()]
     for f in pruefungen:
         if ohne_token and f in MIT_TOKEN:
