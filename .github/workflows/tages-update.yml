@@ -224,6 +224,31 @@ jobs:
     uses: ./.github/workflows/markets-build.yml
     secrets: inherit
 
+  # KI-Helfer (abannews.com/ki-helfer): drei Aufrufe am einen Tages-Cron, jeder für sich (kein needs untereinander).
+  # Eigene Crons dieser Workflows haben nie gefeuert (Cron-Regel oben). Wächter: Seite, Bezahllinks, Funktionen, eine echte
+  # Demo-Anfrage; Bericht: Abos und Gebrauch per Telegram (nur bei Ereignis, montags immer); Vorlagen-Artikel: das Skript
+  # hält den Takt (mindestens 3 Tage Abstand, höchstens 2 pro Woche), Pause mit data/vorlagen-PAUSE.
+  ki-helfer-waechter:
+    if: always()
+    uses: ./.github/workflows/ki-helfer-waechter.yml
+    with:
+      echt: true
+    secrets: inherit
+
+  ki-helfer-bericht:
+    if: always()
+    uses: ./.github/workflows/ki-helfer-bericht.yml
+    with:
+      trocken: false
+    secrets: inherit
+
+  vorlagen-artikel:
+    if: always()
+    uses: ./.github/workflows/vorlagen-artikel.yml
+    with:
+      trocken: false
+    secrets: inherit
+
   buero-pflege:
     # Nutzt den bestehenden Tages-Cron; kein zusätzlicher Zeitplan.
     needs: ki-news

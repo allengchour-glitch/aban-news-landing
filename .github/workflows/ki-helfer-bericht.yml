@@ -1,10 +1,15 @@
 name: KI-Helfer Tagesbericht
 
 # Täglich: Abos (Stripe), neue Abos und Kündigungen, Demo-Nutzung (Cloudflare KV) per Telegram.
+# Kein eigener Zeitplan: hängt als Aufruf am Tages-Update (tages-update.yml), Regel des Repos.
 # Nur lesend. Meldet nur, wenn etwas passiert ist; montags immer eine Übersicht.
 on:
-  schedule:
-    - cron: '13 6 * * *'
+  workflow_call:
+    inputs:
+      trocken:
+        description: 'Nur anzeigen, nichts senden'
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       trocken:
@@ -36,5 +41,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           KLAVIYO_PRIVATE_KEY: ${{ secrets.KLAVIYO_PRIVATE_KEY }}
-          TROCKEN: ${{ (github.event_name == 'workflow_dispatch' && inputs.trocken) && '1' || '0' }}
+          TROCKEN: ${{ inputs.trocken && '1' || '0' }}
         run: python3 automation/ki_helfer_bericht.py

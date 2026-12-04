@@ -175,9 +175,37 @@ def uebersicht(themen, vorhanden):
 """
 
 
+def veroeffentlichungsdaten(verzeichnis="."):
+    """Daten (datePublished) der vorhandenen Vorlagen-Seiten vorlage-*.html. Unlesbare Seiten zählen nicht."""
+    out = []
+    for name in os.listdir(verzeichnis):
+        if not (name.startswith("vorlage-") and name.endswith(".html")):
+            continue
+        try:
+            m = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})"', open(os.path.join(verzeichnis, name), encoding="utf-8").read())
+            if m:
+                out.append(dt.date.fromisoformat(m.group(1)))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def abstand_ok(daten, heute, min_tage=3, max_woche=2):
+    """Takt unabhängig vom Wochentag des täglichen Laufs: mindestens min_tage seit dem letzten Artikel
+    und höchstens max_woche Artikel in den letzten 7 Tagen. Spätere Daten als heute werden ignoriert."""
+    d = [x for x in daten if x <= heute]
+    if d and (heute - max(d)).days < min_tage:
+        return False
+    return sum(1 for x in d if (heute - x).days < 7) < max_woche
+
+
 def main():
     if os.path.exists("data/vorlagen-PAUSE") and os.environ.get("TROCKEN") != "1":
         print("Pausiert (data/vorlagen-PAUSE).")
+        return 0
+    min_tage = int(os.environ.get("MIN_ABSTAND_TAGE", "3") or 0)
+    if min_tage > 0 and os.environ.get("TROCKEN") != "1" and not abstand_ok(veroeffentlichungsdaten(), dt.date.today(), min_tage):
+        print(f"Noch zu früh für den nächsten Artikel (mindestens {min_tage} Tage Abstand, höchstens 2 in 7 Tagen). Nichts zu tun.")
         return 0
     themen = json.load(open(THEMEN, encoding="utf-8"))
     vorhanden = set(os.listdir("."))

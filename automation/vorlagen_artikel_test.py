@@ -42,4 +42,24 @@ u = va.uebersicht([t, {"slug": "x", "titel": "X"}], {"vorlage-offerte-maler.html
 ok("vorlage-offerte-maler.html" in u and "vorlage-x.html" not in u, "Übersicht nur vorhandene")
 ok("Mustertext mischt du und Sie" in va.pruefen(mit(mustertext=gut["mustertext"] + " Danke für deine Anfrage."), linter=False), "du/Sie-Mix erkannt")
 ok("style=" not in va.seite(t, gut, "2026-12-03") and "style=" not in u, "keine Inline-Stile")
+# --- Takt: Abstand und Wochengrenze, unabhängig vom Wochentag
+import datetime as dt, tempfile
+D = dt.date
+h = D(2026, 12, 8)
+ok(va.abstand_ok([], h), "kein Artikel: erlaubt")
+ok(va.abstand_ok([D(2026, 12, 5)], h), "genau 3 Tage Abstand: erlaubt")
+ok(not va.abstand_ok([D(2026, 12, 6)], h), "2 Tage Abstand: zu früh")
+ok(not va.abstand_ok([D(2026, 12, 8)], h), "gleicher Tag: zu früh")
+ok(not va.abstand_ok([D(2026, 12, 2), D(2026, 12, 5)], h), "zwei in den letzten 7 Tagen: Wochengrenze")
+ok(va.abstand_ok([D(2026, 12, 1), D(2026, 12, 5)], h), "nur einer in 7 Tagen (der andere genau 7 Tage alt): erlaubt")
+ok(va.abstand_ok([D(2026, 12, 20)], h), "Datum in der Zukunft wird ignoriert")
+ok(va.abstand_ok([D(2026, 11, 1)], h, min_tage=3, max_woche=2), "alter Artikel blockiert nicht")
+ok(not va.abstand_ok([D(2026, 12, 6)], h, min_tage=3) and va.abstand_ok([D(2026, 12, 6)], h, min_tage=2), "min_tage wird ausgewertet")
+ok(not va.abstand_ok([D(2026, 12, 2), D(2026, 12, 3)], D(2026, 12, 8), min_tage=1, max_woche=2), "max_woche wird ausgewertet")
+with tempfile.TemporaryDirectory() as tmp:
+    open(os.path.join(tmp, "vorlage-a.html"), "w", encoding="utf-8").write('{"datePublished": "2026-12-03"}')
+    open(os.path.join(tmp, "vorlage-b.html"), "w", encoding="utf-8").write('{"datePublished":"2026-13-45"}')
+    open(os.path.join(tmp, "vorlagen.html"), "w", encoding="utf-8").write('{"datePublished": "2026-12-07"}')
+    open(os.path.join(tmp, "andere.html"), "w", encoding="utf-8").write('{"datePublished": "2026-12-07"}')
+    ok(va.veroeffentlichungsdaten(tmp) == [D(2026, 12, 3)], "Daten nur aus vorlage-*.html, kaputte und fremde Seiten zählen nicht")
 print(f"ok Prüfungen Vorlagen-Artikel: {n}")
