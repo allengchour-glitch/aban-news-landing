@@ -639,5 +639,70 @@ for (const failure of ['HTTP', 'Netz', 'JSON']) await testcase('Nachbearbeiten: 
   check(failure + ': nur die bewusste erfolgreiche Bearbeitung ergänzt einen Verlaufseintrag', modelPosts(h).length === 2 && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2 && h.get('#genutzt').textContent === '1 von 100' && captionIs(h, 'Überarbeitet'));
 });
 
+async function withReworkedDraft(options = {}) {
+  const h = await withDraft(options), original = h.output.textContent;
+  h.clickRewrite('kuerzer');
+  h.reply({ ok: true, text: 'Erfundener bestätigter kurzer Entwurf aus einer Überarbeitung', genutzt: 2 }); await tick();
+  return { h, original, entry: JSON.parse(h.local.get('ki-helfer-verlauf'))[0] };
+}
+function onlyToolVisible(h) { return h.sections.filter(s => !s.hidden).length === 1 && !h.get('#werkzeug').hidden; }
+function selectedToolTabs(h) { return h.get('#werkzeug').querySelectorAll('.kh-tab').filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.dataset.aufgabe); }
+
+await testcase('Überarbeiteter Verlauf: tatsächlich erzeugten Eintrag öffnen, kopieren und bewusst erneut bearbeiten', async () => {
+  const { h, original, entry } = await withReworkedDraft(), stored = h.local.get('ki-helfer-verlauf'), count = modelPosts(h).length;
+  check('Erfolgreiche Überarbeitung speichert ihre tatsächliche Aufgabe und ursprüngliche Eingabe', entry.a === 'ueberarbeiten' && entry.i === original && entry.o === h.output.textContent);
+  h.nav('verlauf'); h.openHistory(0);
+  check('Überarbeiteter Verlauf öffnet genau den bestehenden Werkzeugbereich', onlyToolVisible(h));
+  check('Überarbeiteter Verlauf lädt Eingabe, bestätigten Text und richtige Ergebnisquelle', h.input.value === entry.i && h.output.textContent === entry.o && captionIs(h, 'Überarbeitet'));
+  check('Öffnen des überarbeiteten Eintrags verändert weder Verlauf noch Modellkontingent', h.local.get('ki-helfer-verlauf') === stored && modelPosts(h).length === count && h.get('#genutzt').textContent === '2 von 100');
+  if (onlyToolVisible(h)) { h.clickCopy(); await tick(); }
+  check('Kopie ist aus dem sichtbaren Werkzeug erreichbar und enthält nur den überarbeiteten Text', onlyToolVisible(h) && h.clipboard.at(-1) === entry.o);
+  if (onlyToolVisible(h)) h.clickRewrite('fr'); else h.dispatchRewrite('fr');
+  check('Erst bewusste neue Überarbeitung sendet den wieder geöffneten fertigen Text', modelPosts(h).length === count + 1 && rewriteBodyIs(modelPosts(h).at(-1).body, 'fr', entry.o));
+  h.reply({ ok: true, text: 'Erfundene französische Fassung des erneut geöffneten Entwurfs', genutzt: 3 }); await tick();
+  check('Bestätigte erneute Überarbeitung bleibt sichtbar und ergänzt genau einen Eintrag', onlyToolVisible(h) && captionIs(h, 'Überarbeitet') && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 3 && h.get('#genutzt').textContent === '3 von 100');
+});
+
+for (const choice of [
+  { plan: 'starter', task: 'mail', disabled: false },
+  { plan: 'starter', task: 'social', disabled: true },
+  { plan: 'pro', task: 'einwand', disabled: false },
+  { plan: 'pro', task: 'social', disabled: false },
+]) await testcase('Überarbeiteter Verlauf: Hauptauswahl und Rechte erhalten ' + choice.plan + '/' + choice.task, async () => {
+  const { h, entry } = await withReworkedDraft({ plan: choice.plan });
+  h.nav(choice.task); const tabs = selectedToolTabs(h), count = modelPosts(h).length;
+  h.nav('verlauf'); h.openHistory(0);
+  check(choice.plan + '/' + choice.task + ': bestehendes Werkzeug statt leerem Arbeitsplatz sichtbar', onlyToolVisible(h));
+  check(choice.plan + '/' + choice.task + ': vorher gewählte Hauptaufgabe bleibt ausgewählt', equal(selectedToolTabs(h), tabs) && equal(tabs, [choice.task]));
+  check(choice.plan + '/' + choice.task + ': Starter-/Pro-Berechtigung bleibt unverändert', h.run.disabled === choice.disabled);
+  check(choice.plan + '/' + choice.task + ': Ergebnis ist richtig zugeordnet und vorhandene Nachbearbeitung bedienbar', captionIs(h, 'Überarbeitet') && h.output.textContent === entry.o && rewriteReady(h));
+  check(choice.plan + '/' + choice.task + ': Verlaufsabruf startet keinen weiteren Modellauftrag', modelPosts(h).length === count && h.pending.length === 0);
+});
+
+await testcase('Normaler Verlauf: Mail öffnet weiterhin die passende Hauptaufgabe', async () => {
+  const { h } = await withReworkedDraft({ plan: 'pro' }); h.nav('social'); const count = modelPosts(h).length;
+  h.nav('verlauf'); h.openHistory(1);
+  check('Normaler Mail-Eintrag öffnet weiterhin genau das Werkzeug', onlyToolVisible(h));
+  check('Normaler Mail-Eintrag wählt weiterhin die tatsächliche Hauptaufgabe aus', equal(selectedToolTabs(h), ['mail']) && !h.run.disabled);
+  check('Normaler Mail-Eintrag zeigt seine ursprüngliche Quelle und seinen fertigen Text', captionIs(h, 'E-Mail-Antwort') && h.output.textContent === 'Erfundener gültiger E-Mail-Entwurf zum manuellen Bearbeiten');
+  check('Normaler Verlaufsabruf erzeugt keinen zusätzlichen Modellaufruf', modelPosts(h).length === count && h.pending.length === 0);
+});
+
+await testcase('Überarbeiteter Verlauf: Öffnen während Hauptlauf erhält den gemeinsamen Requestschutz', async () => {
+  const { h, entry } = await withReworkedDraft(), stored = h.local.get('ki-helfer-verlauf');
+  h.input.value = 'Erfundene neue Kundenanfrage während erneutem Verlaufsabruf'; h.clickRun();
+  const count = modelPosts(h).length;
+  h.nav('verlauf'); h.openHistory(0);
+  check('Überarbeiteter Eintrag bleibt beim wartenden Hauptlauf sichtbar', onlyToolVisible(h) && h.output.textContent === entry.o && captionIs(h, 'Überarbeitet'));
+  check('Verlaufsabruf entsperrt weder normalen Auftrag noch Überarbeitung', h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  h.dispatchRun(); h.dispatchRewrite('kuerzer');
+  check('Direkte Zusatzereignisse nach Verlaufsabruf bleiben ohne weiteren Modellauftrag', modelPosts(h).length === count && h.pending.length === 1);
+  h.reply({ ok: false, fehler: 'Erfundene Störung während erneutem Verlaufsabruf' }, 503); await tick();
+  check('Normaler Fehler bereinigt Ausgabe und Ergebniscache ohne alten Verlauf zu löschen', h.output.textContent === '' && captionHidden(h) && h.copy.hidden && h.rewrite.hidden && h.local.get('ki-helfer-verlauf') === stored);
+  h.nav('verlauf'); h.openHistory(0);
+  check('Bewusst erneut geöffneter überarbeiteter Eintrag wird wieder sichtbar und bearbeitbar', onlyToolVisible(h) && h.output.textContent === entry.o && captionIs(h, 'Überarbeitet') && rewriteReady(h));
+  check('Auch die bewusste Wiederöffnung bleibt ohne automatischen Modellaufruf', modelPosts(h).length === count && h.pending.length === 0);
+});
+
 console.log(`${passed} ok, ${failed} Fehler, ${runtimeErrors} Laufzeitfehler, ${cases} Fälle, ${skipped} Folgeprüfungen übersprungen`);
 process.exitCode = failed || runtimeErrors ? 1 : 0;
