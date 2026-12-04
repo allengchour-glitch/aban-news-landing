@@ -416014,3 +416014,6 @@
 55992318820737	heben	24.90	25.90	20.07	2026-12-04	solar-ultraschall-tier-und-nagerschreck-630600
 56001653703041	heben	24.90	25.90	20.28	2026-12-04	usb-mikrofon-rgb-fur-handy-pc-live-streaming-622100
 56007453639041	heben	24.90	25.90	19.96	2026-12-04	45w-power-bank-mit-kabel-20000-mah-629900
+67759004221831	heben	24.90	25.90	20.66	2026-12-04	prazise-feinwaage-fur-schmuck-mehr-617100
+56074486808961	heben	24.90	25.90	19.96	2026-12-04	crimpzange-fur-dupont-stecker-620800
+56080572875137	heben	24.90	43.90	35.04	2026-12-04	krabbelmatte-im-nordic-style-029440
