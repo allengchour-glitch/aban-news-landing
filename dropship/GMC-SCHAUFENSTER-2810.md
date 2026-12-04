@@ -20,6 +20,7 @@ Der Besitzer zeigte am 28.10.2026 das Merchant Center («Products › Needs atte
 | nie | Sperrtag (`lib/kanal_sperren.mjs`), keine Google-Kategorie, `cj-ausgelistet`, `bild-zu-klein`, offene Prüf-Tags (`PRUEF_TAGS`: `stecker-unklar`, `versand-pruefen`, `lieferumfang-unklar` …), schwach bewertet (höchstens 3,8 Sterne bei mindestens 3 Stimmen, wie `rating_guard.mjs`), Lizenzname im Titel (`LIZENZ` aus `gmc_feed_item.mjs`, wie im Feed, dazu `LIZENZ_PLUS`: Pikachu, Garfield, Pingu, Wednesday, Morticia, Patrick Star, Zelda), Variantenzahl unbekannt | gilt vor allem anderen, auch vor Fortura und «bewährt» |
 | 1 | Fortura/CH-Lager (Tags `fortura`, `ch-lager`) | immer, auch mit Ausschlussfeld (aber nie gegen eine «nie»-Zeile: GEMESSEN 52 Fortura-Produkte gehen, 41 davon wegen `bild-zu-klein`; die Bilder zu ersetzen holt sie über `aufnehmen` zurück) |
 | 0 | **bewährt**: in einer bezahlten, nicht stornierten/erstatteten Bestellung, oder mindestens 4 Sterne bei mindestens 3 Bewertungen (`reviews.rating`/`rating_count`) | immer, auch mit Ausschlussfeld, ohne Kategorie-Deckel |
+| 0 | **Nachfrage/Anlass** (seit 04.12.2026): eines der Tags `nachfrage-liebling` (Warenkorb/Kasse) oder `google-behalten` (Google-Besuch, Anlass) | immer, auch mit Ausschlussfeld, ohne Kategorie-Deckel; allein über diese Tags höchstens 8 000 Varianten; jede «nie»-Zeile schlägt auch sie |
 | 2 | Marge A oder B (Tags `mengenrabatt-a`/`-b`) | immer, ausser mit Ausschlussfeld |
 | 3 | der Rest ohne Ausschlussfeld | bis das Budget voll ist; wenige Varianten zuerst; je Google-Kategorie (zwei Ebenen) höchstens 15 % des Budgets |
 
@@ -122,3 +123,40 @@ Tests:
 
 **LIVE 16.11.2026 (nach dem Merge von PR #3173):** Handstart `plan` um 02:33 UTC: Exit 0, 0 Abwahlen, 28 Aufnahmen. Handstart `aufnehmen` um 02:36 UTC: «AUFNEHMEN: 28 von 28», «danach höchstens 78000 (jetzt 77792, unklar 0, dazu 208)», «erfolgreich 28, Fehler 0, 9 s». Die Nachprüfung zwei Minuten später: 78 000 Varianten auf Google, Defekt 0, auf Google ausserhalb des Schaufensters 0, Exit 0. Das Manifest liegt auf `main` (`1f0be3111f`, 28 Zeilen «auf»), und seine Produkte sind von 31 280 auf 31 252 gesunken. 55 Manifest-Produkte sind nicht mehr aktiv; sie werden nicht angefasst.
 
+## Stufe «Nachfrage/Anlass» (04.12.2026)
+
+Marken wie oben. **GEMESSEN 04.12.2026** (Katalog 57 749 aktive Produkte frisch gelesen, das Manifest von `main`, `PHASE=plan`, nichts geschrieben).
+
+**Befund.** Die Rangfolge kannte weder Besuche noch Anlässe. Die Nachfrage-Wache (`google_nachfrage_wache.py`, ShopifyQL, nur Menschen, 120 Tage) zählte 221 Produkte mit Besuchern aus Google (Gratis-Einträge oder Suche); 202 davon sind aktiv, **109 liegen auf dem Kanal (445 Varianten), 93 nicht mehr (1 548 Varianten)**. Von den 16 meistbesuchten Produkt-Landeseiten (30 Tage, alle Quellen) lagen 6 auf Google, bei der Kollektion «Weihnachtspyjamas für die ganze Familie» 1 von 30 Produkten. Dazu 14 Produkte mit Warenkorb- oder Kassen-Sitzungen (Tag `nachfrage-liebling`, `automation/nachfrage_liebling.py`); der Entscheid «nachfrage-liebling als Stufe 0 ins Schaufenster» stand seit dem 27.11.2026 offen. Das LED-Wasserwellen-Licht (verkauft, Liebling) liegt NICHT wegen der Rangfolge draussen, sondern wegen des Tags `google-bild-abgelehnt`: eine «nie»-Zeile, die auch die neue Stufe nicht überstimmt.
+
+**Regel.** Stufe 0 gilt zusätzlich für Produkte, die eines der Tags `NACHFRAGE_TAGS` tragen (`lib/gmc_schaufenster.mjs`):
+- `nachfrage-liebling`: Warenkorb- oder Kassen-Sitzungen in 90 Tagen; setzt und entfernt `nachfrage_liebling.py` (läuft täglich im Aufseher).
+- `google-behalten`: Google brachte Besucher (120 Tage) oder ein Anlass-Fenster läuft (zum Beispiel Valentinstag). Den Schreiber `google_behalten.py` und sein Tag-Schema («gb-…»-Begründungstags) pflegt der Betreiber-Zweig; ein Mensch darf das Tag auch von Hand setzen. Nur genau diese Schreibweise zählt.
+- Die Reihenfolge in `stufe()` ist Absicht: erst alle «nie»-Gründe (Sperrtag, keine Kategorie, Negativ-Tag, Prüf-Tag, schwach bewertet, Lizenzname), dann Fortura/CH-Lager, dann bewährt, dann die Nachfrage-Tags, dann das Ausschlussfeld. Ein Nachfrage-Tag öffnet also nie, was eine «nie»-Zeile sperrt; Fortura und bewährt behalten ihre eigene Stufe (und zählen nicht gegen die Obergrenze).
+- **Obergrenze 8 000 Varianten** (`NACHFRAGE_MAX_VARIANTEN`, rund 10 % des Budgets), gezählt nur für Produkte, die allein über ein Nachfrage-Tag in Stufe 0 kommen, in der Reihenfolge «wenige Varianten zuerst, dann Handle». Warum: die Stufen 0 bis 2 sind immer drin, ein Schreiber, der zu viel markiert, könnte das Budget sonst leeren. Was darüber liegt, gilt als trüge es das Tag nicht (mit Ausschlussfeld geht es vom Kanal, ohne fällt es in Stufe 2 oder 3 zurück); `plan` nennt es als `HINWEIS nachfrage-obergrenze` (kein Fehler, der Lauf geht weiter). Der heutige Bedarf: 1 830 Varianten.
+- Unverändert: Budget 78 000, Deckel je Kategorie, `HARTE_GRENZE`, die Schranke für das Zurücklegen, der Zeitplan (nur `abwaehlen`), der Workflow. Neu im Bericht: «davon Nachfrage/Anlass» in der Zeile «im Schaufenster» und bei «AUFNEHMEN», dazu Beispiele und der Hinweis.
+
+**Wirkung im Trockenlauf** (Google-Tags emuliert: alle 221 Handles mit Google-Besuch tragen `google-behalten`; `nachfrage-liebling` wie heute gesetzt):
+
+| | main | mit der Stufe |
+|---|---:|---:|
+| Stufe 0 (Produkte / Varianten) | 1 449 / 12 469 | 1 638 / 14 299 |
+| davon Nachfrage/Anlass | 0 | 189 / 1 830 |
+| Stufe 2 | 2 056 / 10 626 | 2 035 / 10 546 |
+| Stufe 3 | 19 237 / 54 282 | 18 929 / 52 532 |
+| Varianten im Schaufenster | 78 000 | 78 000 |
+| ABWÄHLEN (Zeitplan) | 63 | 259 (Deckel 127, Budget 89, Ausschlussfeld 43) |
+| AUFNEHMEN (Handstart) | 196 | 252, davon 94 Nachfrage |
+
+Nur mit den schon gesetzten `nachfrage-liebling`-Tags: 8 zulässige Produkte (59 Varianten), AUFNEHMEN 194 statt 196. **Was das heisst:** die Stufe nimmt die Plätze vom Rand der Stufe 3 (196 zusätzlich abzuwählende Produkte mit zusammen 1 277 Varianten, im Schnitt 6,5; 127 davon Kleidung, wo der Kategorie-Deckel greift, 16 Schuhe; keines davon hat einen Nachfragebeleg) und gibt sie 94 Produkten zurück, bei denen Google nachweislich Besucher brachte; 109 weitere, die schon auf Google liegen, sind künftig vor dem nächtlichen Abwählen geschützt. **Belegt ist der Besuch, nicht der Kauf:** Google-Suche brachte 5 Käufe in 337 Sitzungen (30 Tage); ob die zurückgeholten Produkte kaufen, zeigt erst die Nachmessung (Erinnerung 17.12.).
+
+**Inkraftsetzen** (Trockenlauf zuerst, nie blind):
+1. PR mergen (Betreiber). Bis dahin sind die Tags wirkungslos.
+2. Der Schreiber setzt `google-behalten` (Betreiber-Zweig, täglich im Aufseher).
+3. Actions «Google-Schaufenster» von Hand: `plan` (Zahlen lesen: «davon Nachfrage/Anlass», ABWÄHLEN, AUFNEHMEN, kein `HINWEIS nachfrage-obergrenze`), dann `aufnehmen` mit Höchstzahl «alle» (legt nur zurück, was das Schaufenster selbst abgewählt hat; Freigabe `GMC-SCHAUFENSTER-FREI.txt`), nach zwei Minuten die automatische Nachprüfung.
+4. Der Zeitplan wählt ab jetzt die Stufe-3-Ränder ab, die für die Nachfrage-Produkte Platz machen müssen (erste Nacht: rund 200 Produkte mehr als bisher).
+**Rücknahme:** das Tag `google-behalten` von den Produkten entfernen (Schreiber stoppen) oder die Konstante `NACHFRAGE_TAGS` in der Bibliothek leeren; danach rechnet das Schaufenster wie vorher, ein Handstart `aufnehmen` holt zurück, was dann wieder passt.
+
+**Grenzen (ehrlich).** Das Schaufenster liest nur Tags; ob der Schreiber richtig markiert, prüft es nicht (nur die Obergrenze fängt ein Zuviel ab). Ein Produkt, das nicht auf Google lag und nie von hier abgewählt wurde, kommt auch mit Tag nie dazu. Anlässe (Valentinstag) brauchen Vorlauf: Google braucht nach dem Zurücklegen Stunden bis Tage, die Lieferung aus China 10 bis 20 Werktage; für Weihnachten 2026 ist es zu spät, für Valentinstag rechtzeitig, wenn die Produkte spätestens Mitte Dezember zurück sind.
+
+Tests: Regel 213 Prüfungen (vorher 169; neu: beide Tags, jede «nie»-Zeile gegen das Tag, Reihenfolge Fortura/bewährt/Tag, Obergrenze auf der Grenze und darüber, Eingabereihenfolge, Plan mit Hinweis, Rückkehr aus dem Manifest, Gegenproben Schreibweisen und Verwandte), Lauf 71 (vorher 62; neu: Bericht, Abwählen mit Tag, Rückkehr nach dem Tag, Obergrenze im Lauf), Workflow 51 unverändert.
