@@ -99,7 +99,7 @@ export const BEWAEHRT_MIN_ANZAHL = 3;
 export const NACHFRAGE_TAGS = ['nachfrage-liebling', 'google-behalten'];
 /**
  * Obergrenze (SETZUNG, rund 10 % des Budgets) der Varianten, die ALLEIN über ein Nachfrage-Tag in Stufe 0 kommen dürfen. GEMESSEN 04.12.2026: der heutige Bedarf liegt bei
- * wenigen Tausend Varianten (14 Lieblinge, rund 60 aktive Produkte mit Google-Besuch, die vom Kanal gingen); ein Anlass-Fenster braucht Platz dazu. Die Stufen 0 bis 2
+ * rund 1 800 Varianten (16 Lieblinge, 202 aktive Produkte mit Google-Besuch, davon 93 nicht mehr auf dem Kanal); ein Anlass-Fenster braucht Platz dazu. Die Stufen 0 bis 2
  * sind immer drin, ein Schreiber, der zu viel markiert, könnte das Budget sonst leeren. Darüber behandelt `waehle` das Produkt, als trüge es das Tag nicht;
  * `plan` nennt die Zahl als Hinweis.
  */
