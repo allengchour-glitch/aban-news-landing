@@ -1,0 +1,2632 @@
+[
+ {
+  "id": "gid://shopify/Product/15500515213697",
+  "handle": "kurzarm-leinenhemd-mit-blumenmuster-fur-herren-625000",
+  "title": "Kurzarm Leinenhemd mit Blumenmuster für Herren",
+  "price": 18.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#3",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15497465299329",
+  "handle": "kurzarmhemd-mit-tiefseefisch-print-fur-herren-633900",
+  "title": "Kurzarmhemd mit Tiefseefisch-Print für Herren",
+  "price": 18.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#4",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448106434945",
+  "handle": "sweatshirt-mit-leoparden-kirschen-print-626000",
+  "title": "Sweatshirt mit Leoparden-Kirschen-Print",
+  "price": 19.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#14",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16615658029447",
+  "handle": "hemd-mit-amerikanischem-western-muster-610400",
+  "title": "Hemd mit amerikanischem Western-Muster",
+  "price": 17.9,
+  "media": 33,
+  "tier": "A",
+  "quelle": "pool2#16",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15447953736065",
+  "handle": "hoodie-kirschblute-street-hip-hop-retro-621300",
+  "title": "Hoodie Kirschblüte Street Hip Hop Retro",
+  "price": 24.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#23",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/16615807713671",
+  "handle": "langarmshirt-mit-totenkopf-print-616900",
+  "title": "Langarmshirt mit Totenkopf-Print",
+  "price": 18.9,
+  "media": 11,
+  "tier": "A",
+  "quelle": "pool2#34",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15458793980289",
+  "handle": "weicher-cardigan-mit-cartoon-muster-614200",
+  "title": "Weicher Cardigan mit Cartoon-Muster",
+  "price": 19.9,
+  "media": 13,
+  "tier": "A",
+  "quelle": "pool2#48",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15478315221377",
+  "handle": "retro-graffiti-hoodie-613700",
+  "title": "Retro Graffiti Hoodie",
+  "price": 31.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#49",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15501064077697",
+  "handle": "blumenhemd-langarm-im-retro-look-fur-herren-622400",
+  "title": "Blumenhemd langarm im Retro-Look für Herren",
+  "price": 20.9,
+  "media": 31,
+  "tier": "A",
+  "quelle": "pool2#53",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15470380286337",
+  "handle": "herren-hemd-mit-blumenprint-und-kurzarm-632200",
+  "title": "Herren Hemd mit Blumenprint und Kurzarm",
+  "price": 19.9,
+  "media": 16,
+  "tier": "A",
+  "quelle": "pool2#54",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15458793521537",
+  "handle": "vintage-rose-pullover-614000",
+  "title": "Vintage-Rose-Pullover",
+  "price": 25.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#55",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15524893229441",
+  "handle": "damen-kapuzenpullover-mit-zebra-print-601100",
+  "title": "Damen Kapuzenpullover mit Zebra-Print",
+  "price": 27.9,
+  "media": 19,
+  "tier": "A",
+  "quelle": "pool2#57",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15503148482945",
+  "handle": "freizeit-hemd-mit-bambus-streifen-und-digitald-621700",
+  "title": "Freizeit-Hemd mit Bambus-Streifen und Digitaldruck",
+  "price": 20.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#61",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15454002905473",
+  "handle": "oranges-t-shirt-mit-retro-muster-611900",
+  "title": "Oranges T-Shirt mit Retro-Muster",
+  "price": 62.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#65",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15478273835393",
+  "handle": "retro-western-strick-pullover-fur-herren-631200",
+  "title": "Retro Western Strick-Pullover für Herren",
+  "price": 19.9,
+  "media": 20,
+  "tier": "A",
+  "quelle": "pool2#71",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15473061101953",
+  "handle": "strickpullover-mit-schmetterlingsmuster-632300",
+  "title": "Strickpullover mit Schmetterlingsmuster",
+  "price": 20.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#90",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449580306817",
+  "handle": "cartoon-pullover-fur-herren-602400",
+  "title": "Cartoon-Pullover für Herren",
+  "price": 27.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#97",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449108480385",
+  "handle": "strick-cardigan-mit-fruchtemuster-631800",
+  "title": "Strick-Cardigan mit Früchtemuster",
+  "price": 23.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#104",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15476113932673",
+  "handle": "retro-t-shirt-mit-print-und-rundhals-625000",
+  "title": "Retro T-Shirt mit Print und Rundhals",
+  "price": 20.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#107",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15451929575809",
+  "handle": "herren-hemd-mit-animal-print-und-kurzen-armeln-611500",
+  "title": "Herren Hemd mit Animal-Print und kurzen Ärmeln",
+  "price": 19.9,
+  "media": 27,
+  "tier": "A",
+  "quelle": "pool2#108",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15454473093505",
+  "handle": "retro-street-t-shirt-629200",
+  "title": "Retro Street T-Shirt",
+  "price": 19.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#109",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449110970753",
+  "handle": "hoodie-mit-stickerei-im-new-chinese-stil-605200",
+  "title": "Hoodie mit Stickerei im New Chinese-Stil",
+  "price": 31.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#113",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15491858366849",
+  "handle": "retro-jacke-im-american-style-lockerer-schnitt-619900",
+  "title": "Retro-Jacke im American Style, lockerer Schnitt",
+  "price": 23.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#115",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15524944806273",
+  "handle": "herren-hemd-mit-leopardenmuster-626200",
+  "title": "Herren Hemd mit Leopardenmuster",
+  "price": 27.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#120",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15485882433921",
+  "handle": "kapuzen-sweatshirt-mit-schleifenprint-627100",
+  "title": "Kapuzen-Sweatshirt mit Schleifenprint",
+  "price": 22.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#121",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449102451073",
+  "handle": "cartoon-sweatshirt-mit-lippen-print-fur-damen-614100",
+  "title": "Cartoon Sweatshirt mit Lippen-Print für Damen",
+  "price": 18.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#133",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493084709249",
+  "handle": "retro-gothic-king-size-t-shirt-fur-herren-607400",
+  "title": "Retro Gothic King-Size T-Shirt für Herren",
+  "price": 17.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#134",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493706580353",
+  "handle": "st-michael-distressed-zip-up-hoodie-616100",
+  "title": "Zip-Hoodie im Vintage-Look mit St.-Michael-Print",
+  "price": 44.9,
+  "media": 12,
+  "tier": "A",
+  "quelle": "pool2#137",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448797741441",
+  "handle": "kapuzen-sweatshirt-mit-cartoon-print-fur-herre-610500",
+  "title": "Kapuzen-Sweatshirt mit Cartoon-Print für Herren",
+  "price": 24.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#138",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15473061167489",
+  "handle": "jacquard-strickpullover-mit-sternenmuster-633700",
+  "title": "Jacquard-Strickpullover mit Sternenmuster",
+  "price": 22.9,
+  "media": 11,
+  "tier": "A",
+  "quelle": "pool2#145",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15490789081473",
+  "handle": "halb-knopf-pullover-mit-patchwork-karo-630100",
+  "title": "Halb-Knopf Pullover mit Patchwork-Karo",
+  "price": 31.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#147",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15454781997441",
+  "handle": "streetstyle-kurzarm-t-shirt-herren-632900",
+  "title": "Streetstyle Kurzarm-T-Shirt Herren",
+  "price": 19.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#152",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15477534753153",
+  "handle": "damen-kapuzen-sweatshirt-mit-blumenprint-608700",
+  "title": "Damen Kapuzen-Sweatshirt mit Blumenprint",
+  "price": 20.9,
+  "media": 10,
+  "tier": "A",
+  "quelle": "pool2#157",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15497432826241",
+  "handle": "retro-satin-hemd-mit-kubakragen-fur-herren-638300",
+  "title": "Retro Satin Hemd mit Kubakragen für Herren",
+  "price": 21.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#160",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15497446195585",
+  "handle": "herren-hemd-mit-textur-und-patchwork-619300",
+  "title": "Herren Hemd mit Textur und Patchwork",
+  "price": 33.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#166",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15522216640897",
+  "handle": "freizeit-hemd-gestreift-in-washed-blue-621100",
+  "title": "Freizeit Hemd gestreift in Washed Blue",
+  "price": 79.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#168",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15467097751937",
+  "handle": "graffiti-print-unisex-hoodie-625100",
+  "title": "Graffiti-Print Unisex Hoodie",
+  "price": 19.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#183",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449055265153",
+  "handle": "hoodie-mit-patchwork-print-fur-damen-608500",
+  "title": "Hoodie mit Patchwork-Print für Damen",
+  "price": 21.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#192",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15460667359617",
+  "handle": "vielseitiger-langarm-strickpullover-mit-rippen-630700",
+  "title": "Vielseitiger Langarm-Strickpullover mit Rippenmuster",
+  "price": 19.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#200",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448660869505",
+  "handle": "t-shirt-mit-cartoon-print-und-kurzen-armeln-624600",
+  "title": "T-Shirt mit Cartoon-Print und kurzen Ärmeln",
+  "price": 19.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#206",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449150292353",
+  "handle": "y2k-harajuku-hoodie-mit-nieten-629700",
+  "title": "Y2K Harajuku Hoodie mit Nieten",
+  "price": 22.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#210",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15524474093953",
+  "handle": "hoodie-mit-geometrischem-muster-633500",
+  "title": "Hoodie mit geometrischem Muster",
+  "price": 28.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#211",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15493716869505",
+  "handle": "ukiyo-e-koi-fisch-kapuzenpullover-fur-herren-637600",
+  "title": "Ukiyo-e Koi Fisch Kapuzenpullover für Herren",
+  "price": 32.9,
+  "media": 11,
+  "tier": "A",
+  "quelle": "pool2#213",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15450848231809",
+  "handle": "langarm-sweatshirt-mit-totenkopf-print-17304a",
+  "title": "Langarm-Sweatshirt mit Totenkopf-Print",
+  "price": 20.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#214",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493874254209",
+  "handle": "vintage-hoodie-aus-baumwolle-mit-schneeflocken-633701",
+  "title": "Vintage Hoodie aus Baumwolle mit Schneeflocken-Print",
+  "price": 20.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#216",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15477090353537",
+  "handle": "corduroy-baseball-jacke-fur-herren-613000",
+  "title": "Corduroy Baseball Jacke für Herren",
+  "price": 25.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#220",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15478518514049",
+  "handle": "cardigan-mit-blumenmuster-632900",
+  "title": "Cardigan mit Blumenmuster",
+  "price": 21.9,
+  "media": 13,
+  "tier": "A",
+  "quelle": "pool2#221",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16603334181255",
+  "handle": "kunstlerischer-strickmantel-in-3d-muster-625100",
+  "title": "Bunte Steppjacke mit abstraktem Muster",
+  "price": 33.9,
+  "media": 14,
+  "tier": "A",
+  "quelle": "pool2#222",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15491857940865",
+  "handle": "retro-letter-print-strickjacke-mit-kapuze-616700",
+  "title": "Retro Letter-Print Strickjacke mit Kapuze",
+  "price": 18.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#231",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15449101959553",
+  "handle": "american-retro-hoodie-mit-ball-8-print-601100",
+  "title": "American Retro Hoodie mit Ball 8 Print",
+  "price": 18.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#233",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15454385635713",
+  "handle": "herren-freizeit-shirt-mit-digital-streifenmust-635400",
+  "title": "Herren Freizeit-Shirt mit Digital-Streifenmuster",
+  "price": 19.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#248",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493706776961",
+  "handle": "freizeit-pullover-mit-print-aus-polyester-624900",
+  "title": "Freizeit-Pullover mit Print aus Polyester",
+  "price": 22.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#261",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15512318869889",
+  "handle": "herren-langarmshirt-mit-mehrfarbigem-muster-622200",
+  "title": "Herren Langarmshirt mit mehrfarbigem Muster",
+  "price": 24.9,
+  "media": 11,
+  "tier": "A",
+  "quelle": "pool2#264",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448714346881",
+  "handle": "t-shirt-mit-karpfen-print-und-feder-cape-618900",
+  "title": "T-Shirt mit Karpfen-Print und Feder-Cape",
+  "price": 17.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#266",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449103499649",
+  "handle": "starry-puppy-print-hoodie-601700",
+  "title": "Starry Puppy Print Hoodie",
+  "price": 40.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#272",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15502068351361",
+  "handle": "herren-langarmhemd-im-western-stil-622000",
+  "title": "Herren Langarmhemd im Western-Stil",
+  "price": 19.9,
+  "media": 25,
+  "tier": "A",
+  "quelle": "pool2#292",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/16608491667847",
+  "handle": "bambus-und-leinenhemd-fur-herren-608200",
+  "title": "Bambus- und Leinenhemd für Herren",
+  "price": 18.9,
+  "media": 24,
+  "tier": "A",
+  "quelle": "pool2#299",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15493862588801",
+  "handle": "kapuzenpullover-mit-3d-print-fur-damen-628100",
+  "title": "Kapuzenpullover mit 3D-Print für Damen",
+  "price": 19.9,
+  "media": 18,
+  "tier": "A",
+  "quelle": "pool2#306",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449102156161",
+  "handle": "3d-digitaldruck-hoodie-fur-damen-637700",
+  "title": "3D Digitaldruck Hoodie für Damen",
+  "price": 21.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#310",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449148293505",
+  "handle": "vintage-stil-kapuzen-cardigan-fur-fruhling-her-605700",
+  "title": "Vintage-Stil Kapuzen-Cardigan für Frühling & Herbst",
+  "price": 40.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#313",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15493874418049",
+  "handle": "heavyweight-kapuzenjacke-im-used-look-631300",
+  "title": "Heavyweight Kapuzenjacke im Vintage-Look",
+  "price": 22.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#316",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15454473486721",
+  "handle": "cartoonesque-pullover-607500",
+  "title": "Cartoonesque Pullover",
+  "price": 21.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#318",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449108316545",
+  "handle": "hummer-print-kurzarm-t-shirt-619800",
+  "title": "Hummer-Print Kurzarm-T-Shirt",
+  "price": 22.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#325",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15474040045953",
+  "handle": "kapuzen-sweatshirt-mit-digitalprint-fur-herren-608100",
+  "title": "Kapuzen-Sweatshirt mit Digitalprint für Herren",
+  "price": 20.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#330",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448670011777",
+  "handle": "pullover-mit-schleifenmuster-und-kontrastdetai-634000",
+  "title": "Pullover mit Schleifenmuster und Kontrastdetails",
+  "price": 34.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#332",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15478174974337",
+  "handle": "herren-kurzarmhemd-mit-stilvollem-karomuster-600800",
+  "title": "Herren Kurzarmhemd mit stilvollem Karomuster",
+  "price": 19.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#350",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15493933400449",
+  "handle": "3d-retro-hoodie-fur-herren-618200",
+  "title": "3D Retro Hoodie für Herren",
+  "price": 19.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#367",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15497433710977",
+  "handle": "retro-kurzarmhemd-fur-herren-628500",
+  "title": "Retro Kurzarmhemd für Herren",
+  "price": 19.9,
+  "media": 14,
+  "tier": "A",
+  "quelle": "pool2#371",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15493061738881",
+  "handle": "herzgemusterter-strickpullover-fur-damen-630100",
+  "title": "Herzgemusterter Strickpullover für Damen",
+  "price": 25.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#386",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15493706645889",
+  "handle": "freizeitpullover-aus-bedrucktem-polyester-623000",
+  "title": "Freizeitpullover aus bedrucktem Polyester",
+  "price": 22.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#387",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448104567169",
+  "handle": "damen-pullover-sweatshirt-mit-print-604700",
+  "title": "Damen Pullover Sweatshirt mit Print",
+  "price": 19.9,
+  "media": 17,
+  "tier": "A",
+  "quelle": "pool2#388",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15525485281665",
+  "handle": "3d-digital-bedrucktes-sweatshirt-fur-damen-600400",
+  "title": "3D Digital-bedrucktes Sweatshirt für Damen",
+  "price": 27.9,
+  "media": 17,
+  "tier": "A",
+  "quelle": "pool2#409",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15458725167489",
+  "handle": "loose-fit-printed-cardigan-herren-621700",
+  "title": "Loose Fit Printed Cardigan Herren",
+  "price": 18.9,
+  "media": 23,
+  "tier": "A",
+  "quelle": "pool2#429",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15492069228929",
+  "handle": "herren-hoodie-mit-totenkopf-print-617300",
+  "title": "Herren-Hoodie mit Totenkopf-Print",
+  "price": 19.9,
+  "media": 4,
+  "tier": "A",
+  "quelle": "pool2#436",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448590614913",
+  "handle": "damen-strickpullover-mit-herzmuster-reissversc-602300",
+  "title": "Damen Strickpullover mit Herzmuster-Reissverschluss",
+  "price": 25.9,
+  "media": 13,
+  "tier": "A",
+  "quelle": "pool2#447",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449372426625",
+  "handle": "3d-digital-print-flannel-sweatshirt-609400",
+  "title": "3D Digital-Print Flannel Sweatshirt",
+  "price": 20.9,
+  "media": 7,
+  "tier": "A",
+  "quelle": "pool2#449",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449148064129",
+  "handle": "oversized-kapuzenpullover-im-american-style-610700",
+  "title": "Oversized Kapuzenpullover im American Style",
+  "price": 42.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#453",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15524895621505",
+  "handle": "kapuzenpullover-mit-weihnachtsmuster-fur-damen-612600",
+  "title": "Damen-Rundhalspullover mit Tiermotiv, locker geschnitten",
+  "price": 25.9,
+  "media": 17,
+  "tier": "A",
+  "quelle": "pool2#457",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449067684225",
+  "handle": "herren-kapuzenpullover-mit-print-606800",
+  "title": "Herren Kapuzenpullover mit Print",
+  "price": 21.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#468",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15453893722497",
+  "handle": "vintage-hoodie-mit-rhinestones-608000",
+  "title": "Vintage Hoodie mit Rhinestones",
+  "price": 25.9,
+  "media": 9,
+  "tier": "A",
+  "quelle": "pool2#475",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15503303737729",
+  "handle": "hemd-mit-bambus-streifen-und-reverskragen-637300",
+  "title": "Hemd mit Bambus-Streifen und Reverskragen",
+  "price": 18.9,
+  "media": 28,
+  "tier": "A",
+  "quelle": "pool2#477",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449102320001",
+  "handle": "damen-sweatshirt-mit-hellblauem-karomuster-613600",
+  "title": "Damen Sweatshirt mit hellblauem Karomuster",
+  "price": 24.9,
+  "media": 4,
+  "tier": "A",
+  "quelle": "pool2#478",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449111036289",
+  "handle": "damen-3d-digital-print-hoodie-mit-kapuze-612500",
+  "title": "Damen 3D Digital-Print Hoodie mit Kapuze",
+  "price": 23.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#485",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15503148876161",
+  "handle": "retro-3d-cardigan-fur-herren-634400",
+  "title": "Retro 3D-Cardigan für Herren",
+  "price": 18.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#487",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15500515639681",
+  "handle": "3d-gedrucktes-kurzarmhemd-fur-herren-615700",
+  "title": "3D-gedrucktes Kurzarmhemd für Herren",
+  "price": 18.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#488",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449476858241",
+  "handle": "vintage-jacquard-pullover-613700",
+  "title": "Vintage Jacquard Pullover",
+  "price": 25.9,
+  "media": 5,
+  "tier": "A",
+  "quelle": "pool2#491",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15503626142081",
+  "handle": "freizeit-shirt-aus-polyester-mit-print-603600",
+  "title": "Freizeit-Shirt aus Polyester mit Print",
+  "price": 21.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#493",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15508352762241",
+  "handle": "retro-langarmhemd-im-ethno-stil-618900",
+  "title": "Retro Langarmhemd im Ethno-Stil",
+  "price": 27.9,
+  "media": 37,
+  "tier": "A",
+  "quelle": "pool2#498",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449103237505",
+  "handle": "retro-jacquard-pullover-mit-rundhalsausschnitt-634700",
+  "title": "Retro Jacquard Pullover mit Rundhalsausschnitt",
+  "price": 22.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#499",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15460667261313",
+  "handle": "strick-cardigan-mit-herzmotiv-612000",
+  "title": "Strick-Cardigan mit Herzmotiv",
+  "price": 23.9,
+  "media": 11,
+  "tier": "A",
+  "quelle": "pool2#501",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15496279294337",
+  "handle": "herren-sommerhemd-mit-print-604400",
+  "title": "Herren Sommerhemd mit Print",
+  "price": 20.9,
+  "media": 13,
+  "tier": "A",
+  "quelle": "pool2#513",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15504199319937",
+  "handle": "herren-langarmshirt-mit-3d-streifenmuster-608300",
+  "title": "Herren Langarmshirt mit 3D-Streifenmuster",
+  "price": 19.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool2#516",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449473450369",
+  "handle": "gedruckter-hoodie-cardigan-mit-rei-verschluss-617100",
+  "title": "Gedruckter Hoodie-Cardigan mit Reissverschluss",
+  "price": 17.9,
+  "media": 6,
+  "tier": "A",
+  "quelle": "pool2#517",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/16608486621575",
+  "handle": "bambus-und-leinen-herrenhemd-603200",
+  "title": "Bambus und Leinen Herrenhemd",
+  "price": 18.9,
+  "media": 14,
+  "tier": "A",
+  "quelle": "pool2#522",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/16655745483143",
+  "handle": "langarmshirt-mit-leopardenmuster-639100",
+  "title": "Langarmshirt mit Leopardenmuster",
+  "price": 18.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#1",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15524945920385",
+  "handle": "herren-hemd-aus-eisseide-mit-blumenmuster-610100",
+  "title": "Herren Hemd aus Eisseide mit Blumenmuster",
+  "price": 26.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#2",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15522693546369",
+  "handle": "japanisches-double-layer-baumwollgaze-langarms-633900",
+  "title": "Japanisches Double-Layer Baumwollgaze Langarmshirt",
+  "price": 27.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool2#5",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16603333329287",
+  "handle": "floral-polyesterjacke-fur-altere-damen-635200",
+  "title": "Polyesterjacke mit Blumenmuster für Damen",
+  "price": 28.9,
+  "media": 28,
+  "tier": "B",
+  "quelle": "pool2#7",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/16608455229831",
+  "handle": "freizeitshirt-mit-blumenmuster-626400",
+  "title": "Freizeitshirt mit Blumenmuster",
+  "price": 16.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#9",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15524902044033",
+  "handle": "freizeit-hemd-langarm-mit-3d-blumenmuster-617200",
+  "title": "Freizeit Hemd Langarm mit 3D-Blumenmuster",
+  "price": 27.9,
+  "media": 26,
+  "tier": "B",
+  "quelle": "pool2#11",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15454644437377",
+  "handle": "slim-fit-strandhemd-mit-blumenmuster-619100",
+  "title": "Slim-Fit Strandhemd mit Blumenmuster",
+  "price": 18.9,
+  "media": 29,
+  "tier": "B",
+  "quelle": "pool2#20",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15510312714625",
+  "handle": "leinenhemd-mit-blumenmuster-fur-herren-608300",
+  "title": "Leinenhemd mit Blumenmuster für Herren",
+  "price": 30.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#25",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448004198785",
+  "handle": "vesthoodie-im-japanischen-stil-639200",
+  "title": "Vesthoodie im japanischen Stil",
+  "price": 17.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#26",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15493853512065",
+  "handle": "herren-rundhals-pullover-mit-jacquard-muster-eb6232",
+  "title": "Herren Rundhals-Pullover mit Jacquard-Muster",
+  "price": 38.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#27",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448765727105",
+  "handle": "herren-strickpullover-im-schwarz-weiss-karomus-611501",
+  "title": "Herren Strickpullover im Schwarz-Weiss Karomuster",
+  "price": 26.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#29",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449105334657",
+  "handle": "japanischer-retro-color-block-herz-pullover-619300",
+  "title": "Japanischer Retro Colorblock Herz Pullover",
+  "price": 28.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#33",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15497447670145",
+  "handle": "loose-herren-kurzarmhemd-mit-blumenprint-604700",
+  "title": "Loose Herren Kurzarmhemd mit Blumenprint",
+  "price": 18.9,
+  "media": 36,
+  "tier": "B",
+  "quelle": "pool2#35",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448717853057",
+  "handle": "herren-ubergangsjacke-mit-revers-und-blumenpri-612000",
+  "title": "Herren Übergangsjacke mit Revers und Blumenprint",
+  "price": 27.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#37",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15497433022849",
+  "handle": "retro-hawaiihemd-mit-kubakragen-fur-herren-638700",
+  "title": "Retro Hawaiihemd mit Kubakragen für Herren",
+  "price": 19.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#39",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15490614100353",
+  "handle": "kapuzenpullover-mit-blumenmuster-und-langen-ar-635500",
+  "title": "Kapuzenpullover mit Blumenmuster und langen Ärmeln",
+  "price": 19.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#40",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448092443009",
+  "handle": "patchwork-hoodie-pullover-fur-damen-605500",
+  "title": "Patchwork Hoodie Pullover für Damen",
+  "price": 30.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#42",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15493084545409",
+  "handle": "blau-weisses-langarmshirt-mit-porzellan-print-601500",
+  "title": "Blau-weisses Langarmshirt mit Porzellan-Print",
+  "price": 22.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#43",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448036442497",
+  "handle": "langarmshirt-mit-herz-stickerei-und-streifenmu-632700",
+  "title": "Langarmshirt mit Herz-Stickerei und Streifenmuster",
+  "price": 18.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#47",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15503592227201",
+  "handle": "retro-streetwear-hemdjacke-fur-herren-613700",
+  "title": "Retro Streetwear Hemdjacke für Herren",
+  "price": 21.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool2#51",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15448102961537",
+  "handle": "bohemian-cardigan-mit-langarm-und-geometermust-613000",
+  "title": "Bohemian Cardigan mit Langarm und Geometermuster",
+  "price": 22.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#63",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449474302337",
+  "handle": "pullover-mit-buchstaben-druck-632300",
+  "title": "Pullover mit Buchstaben-Druck · Modell 2",
+  "price": 21.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#64",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16615658062215",
+  "handle": "hemd-mit-blumenmuster-und-revers-611200",
+  "title": "Hemd mit Blumenmuster und Revers",
+  "price": 16.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool2#67",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15475999310209",
+  "handle": "damen-langarmshirt-mit-blumenprint-608100",
+  "title": "Damen Langarmshirt mit Blumenprint",
+  "price": 21.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#74",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16654364148103",
+  "handle": "locker-geschnittener-cardigan-mit-geometermust-605500",
+  "title": "Locker geschnittener Cardigan mit Geometermuster",
+  "price": 23.9,
+  "media": 12,
+  "tier": "B",
+  "quelle": "pool2#75",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16733036347783",
+  "handle": "hawaiianisches-kurzarmshirt-mit-streifenmuster-618600",
+  "title": "Hawaiianisches Kurzarmshirt mit Streifenmuster",
+  "price": 16.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#78",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15454852645249",
+  "handle": "herren-retro-diamant-muster-steppweste-619000",
+  "title": "Herren-Retro-Diamant-Muster-Steppweste",
+  "price": 22.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#80",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/16617658417543",
+  "handle": "freizeitshirt-mit-patchwork-streifen-kurzarmli-629600",
+  "title": "Freizeitshirt mit Patchwork-Streifen, kurzärmlig",
+  "price": 24.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#86",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15512319656321",
+  "handle": "kurzarmhemd-mit-blumenmuster-fur-herren-606600",
+  "title": "Kurzarmhemd mit Blumenmuster für Herren",
+  "price": 26.9,
+  "media": 30,
+  "tier": "B",
+  "quelle": "pool2#88",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15474792563073",
+  "handle": "patchwork-kapuzen-sweatshirt-jacke-637800",
+  "title": "Patchwork Kapuzen Sweatshirt Jacke",
+  "price": 23.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#92",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448766579073",
+  "handle": "kurzarmhemd-mit-blumenmuster-im-ethno-stil-631400",
+  "title": "Kurzarmhemd mit Blumenmuster im Ethno-Stil",
+  "price": 19.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#93",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15510307045761",
+  "handle": "langarmhemd-fur-herren-mit-blumenmuster-615700",
+  "title": "Langarmhemd für Herren mit Blumenmuster",
+  "price": 27.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#98",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15455656903041",
+  "handle": "retro-kompass-print-shirt-herren-631900",
+  "title": "Retro-Kompass-Print-Shirt Herren",
+  "price": 18.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#100",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449158451585",
+  "handle": "beanie-jacke-mit-geometrischem-patchwork-muste-633000",
+  "title": "Beanie-Jacke mit geometrischem Patchwork-Muster",
+  "price": 17.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#103",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15508469481857",
+  "handle": "kariertes-denim-hemd-im-vintage-stil-620800",
+  "title": "Kariertes Denim-Hemd im Vintage-Stil",
+  "price": 33.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#105",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15523951837569",
+  "handle": "freizeitshirt-mit-blumenprint-locker-geschnitt-610200",
+  "title": "Freizeitshirt mit Blumenprint, locker geschnitten",
+  "price": 26.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#106",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16603857748359",
+  "handle": "hooded-sweatshirt-mit-gemustertem-taschen-desi-615400",
+  "title": "Kapuzenpullover mit grafischem Rückendruck",
+  "price": 26.9,
+  "media": 25,
+  "tier": "B",
+  "quelle": "pool2#110",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448026022273",
+  "handle": "retro-tie-dye-langarmshirt-639200",
+  "title": "Retro Tie-Dye Langarmshirt",
+  "price": 21.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#111",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16603593474439",
+  "handle": "weisses-pullover-cardigan-mit-langen-armeln-603500",
+  "title": "Strick-Cardigan für Herren mit Jacquard-Muster",
+  "price": 32.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#123",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449477054849",
+  "handle": "blauer-pullover-mit-wellenmuster-633000",
+  "title": "Blauer Pullover mit Wellenmuster",
+  "price": 24.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#126",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16733438280071",
+  "handle": "schwarzes-t-shirt-mit-totenkopf-print-605100",
+  "title": "Schwarzes T-Shirt mit Totenkopf-Print",
+  "price": 16.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#127",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15500629803393",
+  "handle": "gestreiftes-langarmhemd-fur-herren-im-retro-lo-622600",
+  "title": "Gestreiftes Langarmhemd für Herren im Retro-Look",
+  "price": 19.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#128",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15508308361601",
+  "handle": "atmungsaktives-sport-shirt-mit-blumenprint-638000",
+  "title": "Atmungsaktives Sport-Shirt mit Blumenprint",
+  "price": 26.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool2#130",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15454385963393",
+  "handle": "hawaiianer-print-kurzarmhemd-631500",
+  "title": "Hawaiianer-Print-Kurzarmhemd",
+  "price": 19.9,
+  "media": 24,
+  "tier": "B",
+  "quelle": "pool2#131",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15486308319617",
+  "handle": "retro-sweatshirt-mit-streifen-und-stickerei-634000",
+  "title": "Retro-Sweatshirt mit Streifen und Stickerei",
+  "price": 34.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#139",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15508353515905",
+  "handle": "retro-denimhemd-im-japanischen-stil-fur-herren-609300",
+  "title": "Retro Denimhemd im japanischen Stil für Herren",
+  "price": 33.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#143",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15478175957377",
+  "handle": "retro-kurzarmhemd-im-american-style-618200",
+  "title": "Retro Kurzarmhemd im American Style",
+  "price": 66.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#144",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448718442881",
+  "handle": "retro-steampunk-weste-fur-herren-612100",
+  "title": "Retro Steampunk Weste für Herren",
+  "price": 19.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#149",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15510298624385",
+  "handle": "strand-kurzarmhemd-fur-herren-mit-blumenmuster-617200",
+  "title": "Strand-Kurzarmhemd für Herren mit Blumenmuster",
+  "price": 28.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool2#154",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15524696064385",
+  "handle": "kurzarmhemd-aus-baumwolle-mit-stickerei-600300",
+  "title": "Kurzarmhemd aus Baumwolle mit Stickerei",
+  "price": 51.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#156",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15495215317377",
+  "handle": "herrenhemd-mit-blumenmuster-langarm-631700",
+  "title": "Herrenhemd mit Blumenmuster, Langarm",
+  "price": 22.9,
+  "media": 24,
+  "tier": "B",
+  "quelle": "pool2#159",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15475019055489",
+  "handle": "retro-streetwear-hoodie-615500",
+  "title": "Retro Streetwear Hoodie",
+  "price": 19.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#161",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15523963306369",
+  "handle": "herren-biker-jacke-im-retro-look-614000",
+  "title": "Herren Biker-Jacke im Retro-Look",
+  "price": 31.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#163",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15522167816577",
+  "handle": "kariertes-oversize-hemd-im-retro-look-608300",
+  "title": "Kariertes Oversize-Hemd im Retro-Look",
+  "price": 27.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#164",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449441665409",
+  "handle": "pullover-mit-buchstaben-druck-635100",
+  "title": "Pullover mit Buchstaben-Druck",
+  "price": 19.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#169",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16615657374087",
+  "handle": "hemd-mit-blattermuster-und-kurzen-armeln-629300",
+  "title": "Hemd mit Blättermuster und kurzen Ärmeln",
+  "price": 23.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#174",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449159598465",
+  "handle": "vielseitiger-oversize-pullover-fur-damen-609700",
+  "title": "Vielseitiger Oversize Pullover für Damen",
+  "price": 27.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#175",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449102614913",
+  "handle": "cartoon-print-loose-hoodie-fur-damen-631600",
+  "title": "Cartoon Print Loose Hoodie für Damen",
+  "price": 25.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#177",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448033296769",
+  "handle": "langarmshirt-aus-baumwolle-mit-letter-print-616100",
+  "title": "Langarmshirt aus Baumwolle mit Schriftzug-Print",
+  "price": 19.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#178",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449165758849",
+  "handle": "herren-langarmshirt-mit-rundhals-und-plaid-mus-606300",
+  "title": "Herren Langarmshirt mit Rundhals und Plaid-Muster",
+  "price": 17.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#179",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15484600516993",
+  "handle": "herren-bikerweste-aus-kunstleder-621100",
+  "title": "Herren Bikerweste aus Kunstleder",
+  "price": 27.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool2#181",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15447989780865",
+  "handle": "blumige-strickweste-im-vintage-stil-637500",
+  "title": "Blumige Strickweste im Vintage-Stil",
+  "price": 19.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#182",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15449157108097",
+  "handle": "kapuzen-sweatshirt-mit-blumenmuster-602000",
+  "title": "Kapuzen-Sweatshirt mit Blumenmuster",
+  "price": 18.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#184",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15454201840001",
+  "handle": "street-punk-hemd-mit-kontrastnahten-618600",
+  "title": "Street-Punk-Hemd mit Kontrastnähten",
+  "price": 19.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#185",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/16740948935047",
+  "handle": "chain-print-langarmshirt-mit-retro-kragen-601100",
+  "title": "Chain-Print Langarmshirt mit Retro-Kragen",
+  "price": 18.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#186",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449403687297",
+  "handle": "leopard-print-hoodie-621100",
+  "title": "Leopard-Print Hoodie",
+  "price": 21.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#187",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448675451265",
+  "handle": "kurze-biker-jacke-aus-lederimitat-und-fell-602900",
+  "title": "Kurze Biker-Jacke aus Lederimitat und Fell",
+  "price": 38.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#190",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15476214727041",
+  "handle": "cardigan-mit-buchstaben-stickerei-607600",
+  "title": "Cardigan mit Buchstaben-Stickerei",
+  "price": 21.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool2#194",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449150947713",
+  "handle": "langarm-sweatshirt-mit-sternenmuster-600600",
+  "title": "Langarm-Sweatshirt mit Sternenmuster",
+  "price": 20.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#204",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448665850241",
+  "handle": "color-block-strickjacke-im-oversize-look-635700",
+  "title": "Colorblock Strickjacke im Oversize-Look",
+  "price": 32.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#208",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15523182707073",
+  "handle": "hawaiihemd-fur-herren-mit-3d-print-606700",
+  "title": "Hawaiihemd für Herren mit 3D-Print",
+  "price": 26.9,
+  "media": 33,
+  "tier": "B",
+  "quelle": "pool2#212",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15522645803393",
+  "handle": "loose-fit-langarmshirt-mit-digitaldruck-634000",
+  "title": "Loose-Fit Langarmshirt mit Digitaldruck",
+  "price": 25.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#218",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449059230081",
+  "handle": "kapuzenpullover-mit-schmetterlings-print-601100",
+  "title": "Kapuzenpullover mit Schmetterlings-Print",
+  "price": 19.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#224",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15509233336705",
+  "handle": "kurzarmhemd-gelb-kariert-mit-stickerei-628100",
+  "title": "Kurzarmhemd Gelb Kariert mit Stickerei",
+  "price": 30.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#225",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448765890945",
+  "handle": "herren-retro-strickpullover-gestreift-625900",
+  "title": "Herren Retro Strickpullover gestreift",
+  "price": 27.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#228",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15449149505921",
+  "handle": "lassiges-color-block-sweatshirt-mit-leopardenp-621300",
+  "title": "Lässiges Colorblock Sweatshirt mit Leopardenprint",
+  "price": 17.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#230",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15506199413121",
+  "handle": "freizeit-hemd-mit-blumenmuster-schmale-passfor-639400",
+  "title": "Freizeit-Hemd mit Blumenmuster, schmale Passform",
+  "price": 19.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool2#234",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449150456193",
+  "handle": "kapuzenpullover-fur-damen-mit-print-und-tasche-635200",
+  "title": "Kapuzenpullover für Damen mit Print und Taschen",
+  "price": 20.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#240",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449498943873",
+  "handle": "damen-lassiger-druck-sweatshirt-langarm-635400",
+  "title": "Damen lässiger Druck-Sweatshirt Langarm",
+  "price": 23.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#245",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449103696257",
+  "handle": "damen-kapuzenpullover-mit-streifenmuster-623200",
+  "title": "Damen Kapuzenpullover mit Streifenmuster",
+  "price": 25.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#247",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448106336641",
+  "handle": "3d-digital-print-freizeit-sweatshirt-fur-damen-605600",
+  "title": "3D Digital Print Freizeit-Sweatshirt für Damen",
+  "price": 23.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#249",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15492666818945",
+  "handle": "jacquard-cardigan-mit-leo-print-610700",
+  "title": "Jacquard Cardigan mit Leo-Print",
+  "price": 25.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#258",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16745084879239",
+  "handle": "kurzarmliger-strickcardigan-mit-jacquardmuster-600400",
+  "title": "Kurzärmliger Strickcardigan mit Jacquardmuster",
+  "price": 24.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#265",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15500926583169",
+  "handle": "kurzarmhemd-mit-retro-tiermuster-604800",
+  "title": "Kurzarmhemd mit Retro-Tiermuster",
+  "price": 19.9,
+  "media": 3,
+  "tier": "B",
+  "quelle": "pool2#267",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15504196338049",
+  "handle": "herren-langarmhemd-im-retro-look-612000",
+  "title": "Herren Langarmhemd im Retro-Look",
+  "price": 19.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#269",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449149079937",
+  "handle": "langarm-freizeitshirt-mit-half-zip-und-print-615600",
+  "title": "Langarm-Freizeitshirt mit Half-Zip und Print",
+  "price": 19.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#275",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15477051130241",
+  "handle": "herren-jacke-mit-patchwork-textur-634500",
+  "title": "Herren-Jacke mit Patchwork-Textur",
+  "price": 30.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#276",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15449436258689",
+  "handle": "retro-lassiges-sweatshirt-634200",
+  "title": "Retro-Lässiges Sweatshirt",
+  "price": 18.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#278",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449102975361",
+  "handle": "freizeit-sweatshirt-mit-print-und-reissverschl-617700",
+  "title": "Freizeit-Sweatshirt mit Print und Reissverschluss",
+  "price": 22.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#279",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16603324809607",
+  "handle": "leoparden-cardigan-in-relaxed-fit-624800",
+  "title": "Leoparden-Cardigan in Relaxed-Fit",
+  "price": 32.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#281",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448027791745",
+  "handle": "bedrucktes-langarm-sweatshirt-fur-damen-627400",
+  "title": "Bedrucktes Langarm-Sweatshirt für Damen",
+  "price": 21.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#283",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493862424961",
+  "handle": "kapuzenpullover-im-streetwear-stil-fur-damen-607400",
+  "title": "Kapuzenpullover im Streetwear-Stil für Damen",
+  "price": 19.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool2#288",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15510298689921",
+  "handle": "tropisches-hawaii-hemd-fur-herren-607200",
+  "title": "Tropisches Hawaii-Hemd für Herren",
+  "price": 26.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool2#291",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15522216444289",
+  "handle": "hawaii-kurzarmhemd-fur-herren-vielseitig-trend-628000",
+  "title": "Hawaii Kurzarmhemd für Herren – Vielseitig & Trendy",
+  "price": 27.9,
+  "media": 23,
+  "tier": "B",
+  "quelle": "pool2#296",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15523952525697",
+  "handle": "herren-hemd-kurzarm-hawaii-stil-619500",
+  "title": "Herren Hemd Kurzarm Hawaii-Stil",
+  "price": 27.9,
+  "media": 27,
+  "tier": "B",
+  "quelle": "pool2#303",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15502483030401",
+  "handle": "herren-langarmhemd-im-used-look-620200",
+  "title": "Herren Langarmhemd im Vintage-Look",
+  "price": 22.9,
+  "media": 23,
+  "tier": "B",
+  "quelle": "pool2#305",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/16606017421703",
+  "handle": "3d-digital-flightjack-fur-manner-301824",
+  "title": "Herren-Bomberjacke mit 3D-Motocross-Druck",
+  "price": 43.9,
+  "media": 12,
+  "tier": "B",
+  "quelle": "pool2#314",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15489439334785",
+  "handle": "retro-denim-strick-cardigan-616400",
+  "title": "Retro Denim Strick-Cardigan",
+  "price": 26.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#323",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448717197697",
+  "handle": "herren-retro-hemd-mit-brusttasche-622800",
+  "title": "Herren Retro-Hemd mit Brusttasche",
+  "price": 30.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#324",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/16608600424839",
+  "handle": "kurzarmshirt-mit-3d-druck-fur-herren-611800",
+  "title": "Kurzarmshirt mit 3D-Druck für Herren",
+  "price": 17.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool2#326",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448674042241",
+  "handle": "wende-steppjacke-mit-patchwork-karo-634500",
+  "title": "Wende-Steppjacke mit Patchwork-Karo",
+  "price": 29.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#327",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15448093196673",
+  "handle": "lassiges-langarmshirt-mit-print-fur-damen-614300",
+  "title": "Lässiges Langarmshirt mit Print für Damen",
+  "price": 21.9,
+  "media": 18,
+  "tier": "B",
+  "quelle": "pool2#328",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15497464676737",
+  "handle": "hawaiihemd-fur-herren-mit-kurzen-armeln-614700",
+  "title": "Hawaiihemd für Herren mit kurzen Ärmeln",
+  "price": 19.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#329",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15455587238273",
+  "handle": "weiten-baumchenmuster-hoodie-609900",
+  "title": "Weiten Bäumchenmuster-Hoodie",
+  "price": 17.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#339",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15492255875457",
+  "handle": "sweatshirt-mit-pflanzen-print-und-reissverschl-607100",
+  "title": "Sweatshirt mit Pflanzen-Print und Reissverschluss",
+  "price": 19.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#340",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448106172801",
+  "handle": "lassiger-pullover-mit-geometrischem-muster-619800",
+  "title": "Lässiger Pullover mit Geometrischem Muster",
+  "price": 22.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#341",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15466877059457",
+  "handle": "retro-karrierejacke-632000",
+  "title": "Retro-Karrierejacke",
+  "price": 24.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#342",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15449107661185",
+  "handle": "sommerliches-kurzarm-t-shirt-mit-herz-stickere-611700",
+  "title": "Sommerliches Kurzarm-T-Shirt mit Herz-Stickerei",
+  "price": 19.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#346",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15472047423873",
+  "handle": "bunter-polka-dot-patchwork-pullover-614000",
+  "title": "Bunter Polka-Dot Patchwork Pullover",
+  "price": 23.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#349",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16615803814279",
+  "handle": "kapuzen-cardigan-mit-3d-tiermuster-623000",
+  "title": "Kapuzen-Cardigan mit 3D-Tiermuster",
+  "price": 23.9,
+  "media": 12,
+  "tier": "B",
+  "quelle": "pool2#355",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/16608495141255",
+  "handle": "bambus-leinen-hemd-626400",
+  "title": "Bambus-Leinen-Hemd",
+  "price": 18.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#359",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15497472049537",
+  "handle": "besticktes-baumwoll-leinen-hemd-618300",
+  "title": "Besticktes Baumwoll-Leinen Hemd",
+  "price": 18.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#360",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15466098753921",
+  "handle": "damen-cat-paw-print-flauschiges-sweatshirt-626200",
+  "title": "Damen Cat-Paw Print Flauschiges Sweatshirt",
+  "price": 20.9,
+  "media": 25,
+  "tier": "B",
+  "quelle": "pool2#363",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16611781837191",
+  "handle": "langarm-t-shirt-mit-digitalem-print-618800",
+  "title": "Langarm-T-Shirt mit digitalem Print",
+  "price": 17.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#365",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448022188417",
+  "handle": "v-neck-langarm-pullover-mit-lockerem-print-601100",
+  "title": "V-Neck Langarm-Pullover mit lockerem Print",
+  "price": 19.9,
+  "media": 12,
+  "tier": "B",
+  "quelle": "pool2#370",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15522692956545",
+  "handle": "besticktes-denim-hemd-fur-damen-618100",
+  "title": "Besticktes Denim-Hemd für Damen",
+  "price": 29.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#374",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448003936641",
+  "handle": "retro-color-block-strickweste-fur-damen-633000",
+  "title": "Retro Colorblock Strickweste für Damen",
+  "price": 20.9,
+  "media": 19,
+  "tier": "B",
+  "quelle": "pool2#376",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15476184318337",
+  "handle": "herren-hoodie-mit-reissverschluss-print-606400",
+  "title": "Herren Hoodie mit Reissverschluss & Print",
+  "price": 19.9,
+  "media": 22,
+  "tier": "B",
+  "quelle": "pool2#379",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15497607774593",
+  "handle": "retro-kurzarmhemd-616500",
+  "title": "Retro Kurzarmhemd",
+  "price": 19.9,
+  "media": 14,
+  "tier": "B",
+  "quelle": "pool2#392",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449158746497",
+  "handle": "3d-digitaldruck-v-ausschnitt-pullover-fur-dame-632000",
+  "title": "3D Digitaldruck V-Ausschnitt Pullover für Damen",
+  "price": 21.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#393",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15502484013441",
+  "handle": "herren-langarmshirt-mit-3d-digitaldruck-608600",
+  "title": "Herren Langarmshirt mit 3D-Digitaldruck",
+  "price": 19.9,
+  "media": 26,
+  "tier": "B",
+  "quelle": "pool2#394",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15478175269249",
+  "handle": "herren-sweatshirt-mit-print-locker-geschnitten-635300",
+  "title": "Herren-Sweatshirt mit Print – Locker geschnitten",
+  "price": 19.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool2#396",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449150194049",
+  "handle": "damen-sweatshirt-mit-3d-druck-609600",
+  "title": "Damen Sweatshirt mit 3D-Druck",
+  "price": 18.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#404",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16746387112327",
+  "handle": "lassiges-3d-print-shirt-fur-herren-605400",
+  "title": "Lässiges 3D-Print-Shirt für Herren",
+  "price": 18.9,
+  "media": 27,
+  "tier": "B",
+  "quelle": "pool2#406",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15448714838401",
+  "handle": "kurzarmhemd-mit-print-fur-herren-621300",
+  "title": "Kurzarmhemd mit Print für Herren",
+  "price": 22.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#407",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15449151635841",
+  "handle": "damen-bedrucktes-freizeit-sweatshirt-613700",
+  "title": "Damen bedrucktes Freizeit-Sweatshirt",
+  "price": 21.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#411",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15454473224577",
+  "handle": "lockeres-herren-t-shirt-mit-aufdruck-612700",
+  "title": "Lockeres Herren-T-Shirt mit Aufdruck",
+  "price": 22.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#414",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15474847285633",
+  "handle": "warhorse-print-freizeit-t-shirt-619500",
+  "title": "Warhorse Print Freizeit-T-Shirt",
+  "price": 20.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool2#416",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15454782161281",
+  "handle": "retro-t-shirt-606500",
+  "title": "Retro-T-Shirt · Herren",
+  "price": 17.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#423",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16655193440647",
+  "handle": "long-sleeve-sweatshirt-mit-herz-print-sweatpan-616900",
+  "title": "Long Sleeve Sweatshirt mit Herz-Print & Sweatpants Set",
+  "price": 17.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool2#424",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15516107276673",
+  "handle": "cardigan-mit-print-und-minimalistischer-jupe-624000",
+  "title": "Cardigan mit Print und minimalistischer Jupe",
+  "price": 35.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#425",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15494893339009",
+  "handle": "slim-fit-t-shirt-mit-totem-print-608400",
+  "title": "Slim-Fit T-Shirt mit Totem-Print",
+  "price": 29.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#433",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15475020726657",
+  "handle": "strick-hoodie-mit-geometrie-und-streifenmuster-609300",
+  "title": "Strick-Hoodie mit Geometrie- und Streifenmuster",
+  "price": 21.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#441",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15495138083201",
+  "handle": "herren-retro-schlangenleder-matte-jacke-631800",
+  "title": "Herren Retro-Schlangenleder-Matte Jacke",
+  "price": 33.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool2#442",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15483934245249",
+  "handle": "gedrucktes-hoodie-a58c7f",
+  "title": "Gedrucktes Hoodie",
+  "price": 29.9,
+  "media": 12,
+  "tier": "B",
+  "quelle": "pool2#444",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/16603865022855",
+  "handle": "herren-kapuzenpullover-mit-knopfen-600000",
+  "title": "Herren Langarmshirt mit Knopfleiste und Druck",
+  "price": 25.9,
+  "media": 27,
+  "tier": "B",
+  "quelle": "pool2#450",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15478426272129",
+  "handle": "pullover-mit-herz-und-pfoten-print-636500",
+  "title": "Pullover mit Herz- und Pfoten-Print",
+  "price": 20.9,
+  "media": 21,
+  "tier": "B",
+  "quelle": "pool2#459",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15472337420673",
+  "handle": "herren-hoodie-im-used-look-633500",
+  "title": "Herren Hoodie im Vintage-Look",
+  "price": 31.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool2#462",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15453601530241",
+  "handle": "retro-damen-jacket-611700",
+  "title": "Retro-Damen-Jacke",
+  "price": 18.9,
+  "media": 17,
+  "tier": "B",
+  "quelle": "pool2#464",
+  "gruppe": "jacke"
+ },
+ {
+  "id": "gid://shopify/Product/15497447768449",
+  "handle": "kurzarmhemd-aus-eisseide-mit-allover-print-609100",
+  "title": "Kurzarmhemd aus Eisseide mit Allover-Print",
+  "price": 18.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool2#467",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15454003822977",
+  "handle": "retro-herren-t-shirt-617800",
+  "title": "Retro-Herren-T-Shirt",
+  "price": 21.9,
+  "media": 21,
+  "tier": "B",
+  "quelle": "pool2#470",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449150751105",
+  "handle": "3d-print-v-ausschnitt-sweatshirt-fur-damen-635700",
+  "title": "3D-Print V-Ausschnitt Sweatshirt für Damen",
+  "price": 18.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool2#473",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15493795905921",
+  "handle": "color-blocked-hoodie-mit-letter-print-634000",
+  "title": "Color-Blocked Hoodie mit Letter-Print",
+  "price": 19.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#483",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449151504769",
+  "handle": "damen-hoodie-mit-print-aus-weichem-wollmix-618400",
+  "title": "Damen Hoodie mit Print aus weichem Wollmix",
+  "price": 18.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#484",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448106664321",
+  "handle": "sweatshirt-kirschbluten-muster-605700",
+  "title": "Sweatshirt Kirschblüten-Muster",
+  "price": 20.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool2#489",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449150882177",
+  "handle": "kapuzenpullover-mit-3d-muster-618700",
+  "title": "Kapuzenpullover mit 3D-Muster",
+  "price": 18.9,
+  "media": 8,
+  "tier": "B",
+  "quelle": "pool2#505",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15470367637889",
+  "handle": "hoodie-mit-print-fur-damen-626100",
+  "title": "Hoodie mit Print für Damen",
+  "price": 19.9,
+  "media": 23,
+  "tier": "B",
+  "quelle": "pool2#512",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449435210113",
+  "handle": "retro-sweatshirt-637600",
+  "title": "Retro Sweatshirt · Damen",
+  "price": 20.9,
+  "media": 20,
+  "tier": "B",
+  "quelle": "pool2#514",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/16608492454279",
+  "handle": "bambus-und-leinen-t-shirt-601700",
+  "title": "Bambus- und Leinen-T-Shirt",
+  "price": 18.9,
+  "media": 24,
+  "tier": "B",
+  "quelle": "pool2#518",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15497612820865",
+  "handle": "herrenhemd-mit-3d-digitaldruck-638900",
+  "title": "Herrenhemd mit 3D-Digitaldruck",
+  "price": 21.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool2#519",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15458792735105",
+  "handle": "retro-hoodie-mit-cartoon-muster-635000",
+  "title": "Retro-Hoodie mit Cartoon-Muster",
+  "price": 21.9,
+  "media": 24,
+  "tier": "A",
+  "quelle": "pool#44",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15509285568897",
+  "handle": "herren-hemd-mit-stickerei-und-karomuster-605800",
+  "title": "Herren Hemd mit Stickerei und Karomuster",
+  "price": 38.9,
+  "media": 8,
+  "tier": "A",
+  "quelle": "pool#48",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448105779585",
+  "handle": "retro-harajuku-hoodie-fur-damen-und-herren-628100",
+  "title": "Retro Harajuku Hoodie für Damen und Herren",
+  "price": 18.9,
+  "media": 17,
+  "tier": "A",
+  "quelle": "pool#70",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15449436488065",
+  "handle": "retro-leopard-print-cardigan-mit-kapuze-634200",
+  "title": "Retro Leopard-Print Cardigan mit Kapuze",
+  "price": 29.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool#1",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16615804109191",
+  "handle": "cardigan-mit-leopardenmuster-604200",
+  "title": "Cardigan mit Leopardenmuster",
+  "price": 39.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool#4",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448092377473",
+  "handle": "retro-v-neck-besticktes-langarm-top-612100",
+  "title": "Retro V-Neck Besticktes Langarm-Top",
+  "price": 18.9,
+  "media": 11,
+  "tier": "B",
+  "quelle": "pool#9",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/16608628867463",
+  "handle": "kurzarmhemd-im-japanischen-retro-karo-601500",
+  "title": "Kurzarmhemd im japanischen Retro-Karo",
+  "price": 24.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool#19",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448023138689",
+  "handle": "lockerer-strickpullover-mit-schmetterlings-pat-569346",
+  "title": "Lockerer Strickpullover mit Schmetterlings-Patchwork",
+  "price": 29.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool#21",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15448019206529",
+  "handle": "strick-cardigan-mit-blumenmuster-625400",
+  "title": "Strick-Cardigan mit Blumenmuster",
+  "price": 25.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool#24",
+  "gruppe": "strick"
+ },
+ {
+  "id": "gid://shopify/Product/15520241123713",
+  "handle": "hawaiihemd-mit-blumenmuster-fur-herren-623300",
+  "title": "Hawaiihemd mit Blumenmuster für Herren",
+  "price": 25.9,
+  "media": 10,
+  "tier": "B",
+  "quelle": "pool#27",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448107942273",
+  "handle": "fleece-hoodie-mit-leopardenmuster-607700",
+  "title": "Fleece-Hoodie mit Leopardenmuster",
+  "price": 23.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool#28",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15523938533761",
+  "handle": "kurzarmhemd-mit-blumenmuster-625200",
+  "title": "Kurzarmhemd mit Blumenmuster",
+  "price": 26.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool#30",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15503113879937",
+  "handle": "herren-hawaii-hemd-mit-blumenmuster-637900",
+  "title": "Herren Hawaii Hemd mit Blumenmuster",
+  "price": 21.9,
+  "media": 9,
+  "tier": "B",
+  "quelle": "pool#37",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15448011178369",
+  "handle": "t-shirt-mit-cartoon-hasen-print-fur-damen-639400",
+  "title": "T-Shirt mit Cartoon-Hasen-Print für Damen",
+  "price": 19.9,
+  "media": 21,
+  "tier": "B",
+  "quelle": "pool#43",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15524941889921",
+  "handle": "baumwollhemd-mit-blumenmuster-610700",
+  "title": "Baumwollhemd mit Blumenmuster",
+  "price": 49.9,
+  "media": 6,
+  "tier": "B",
+  "quelle": "pool#47",
+  "gruppe": "hemd"
+ },
+ {
+  "id": "gid://shopify/Product/15491625353601",
+  "handle": "kapuzen-sweatshirt-mit-leopardenmuster-600500",
+  "title": "Kapuzen-Sweatshirt mit Leopardenmuster",
+  "price": 27.9,
+  "media": 5,
+  "tier": "B",
+  "quelle": "pool#49",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15448093032833",
+  "handle": "retro-sweatshirt-mit-geometrischem-muster-618700",
+  "title": "Retro Sweatshirt mit geometrischem Muster",
+  "price": 20.9,
+  "media": 15,
+  "tier": "B",
+  "quelle": "pool#54",
+  "gruppe": "shirt"
+ },
+ {
+  "id": "gid://shopify/Product/15449474269569",
+  "handle": "retro-hoodie-mit-farbblock-muster-625200",
+  "title": "Retro-Hoodie mit Farbblock-Muster",
+  "price": 18.9,
+  "media": 13,
+  "tier": "B",
+  "quelle": "pool#74",
+  "gruppe": "hoodie"
+ },
+ {
+  "id": "gid://shopify/Product/15524892836225",
+  "handle": "t-shirt-mit-herzmuster-und-strasssteinen-627800",
+  "title": "T-Shirt mit Herzmuster und Strasssteinen",
+  "price": 28.9,
+  "media": 7,
+  "tier": "B",
+  "quelle": "pool#77",
+  "gruppe": "shirt"
+ }
+]
