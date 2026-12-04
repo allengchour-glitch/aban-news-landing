@@ -850,18 +850,25 @@
 #done search:bamboo print short sleeve shirt men
 #ohne-treffer 2026-12-04 search:star print oversized t-shirt
 #ohne-treffer 2026-12-04 search:harajuku graphic sweatshirt
-search:patchwork embroidery hoodie
-search:art illustration print t-shirt men
-search:retro varsity jacket men
+#ohne-treffer 2026-12-04 search:patchwork embroidery hoodie
+#ohne-treffer 2026-12-04 search:art illustration print t-shirt men
+#done search:retro varsity jacket men
 # 2026-12-04 Betreiber «printerest top sachen in shop» (Pinterest-Digest + Trend-Themen Winter: Quarter-Zip/Rollkragen/Strick, Karo-Mäntel, Braun-Töne, Heavyweight-Basics, Kerzenhalter): marken- und kostümfreie Suchen,
 # die nach den schon abgearbeiteten (knit cardigan, turtleneck, trench, corduroy, candle warmer) noch fehlen. Die Relevanz-Schranke des Runners gilt; Treffer mit Marken-Etikett fliegen in der Sichtung raus.
-search:quarter zip pullover men
-search:half zip knit sweater women
-search:plaid flannel overshirt men
-search:brown faux suede jacket
-search:oversized plaid wool blend coat
-search:mock neck knit top women
-search:fleece lined hoodie men
-search:graphic crewneck sweatshirt women
-search:heavyweight cotton t-shirt oversized
+#ohne-treffer 2026-12-04 search:quarter zip pullover men
+#done search:half zip knit sweater women
+#ohne-treffer 2026-12-04 search:plaid flannel overshirt men
+#ohne-treffer 2026-12-04 search:brown faux suede jacket
+#ohne-treffer 2026-12-04 search:oversized plaid wool blend coat
+#done search:mock neck knit top women
+#done search:fleece lined hoodie men
+#ohne-treffer 2026-12-04 search:graphic crewneck sweatshirt women
+#ohne-treffer 2026-12-04 search:heavyweight cotton t-shirt oversized
+# 2026-12-04 Betreiber «komplette schmuck silber für frau set in shop» → Regal «Silberfarbene Schmuck-Sets» (automation/silberfarben_sets.py). ⛔ KEINE Suchen nach 925/Sterling/Echtsilber:
+#   seit 17.11.2026 gesperrt (Edelmetallkontrollgesetz, origin/main:dropship/silber-bazg-1711/README.md), der Silber-Wächter draftet solche Produkte. Nur Edelstahl/Strass/Zirkonia in Silberfarbe.
+#   Nach dem Import: python3 automation/silberfarben_sets.py --seit <Tag> listet Kandidaten; Bilder sichten, Handle in dropship/silberfarben_sets_geprueft.tsv, dann --live.
+search:stainless steel jewelry set women
+search:stainless steel necklace earrings ring set
+search:rhinestone jewelry set women necklace earrings
+search:titanium steel necklace bracelet set
 search:ceramic candle holder set

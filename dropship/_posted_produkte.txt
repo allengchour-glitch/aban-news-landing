@@ -768,3 +768,6 @@ slug:freizeitshirt-mit-patchwork-streifen-kurzarmli
 slug:bildreel-fressnapf-aus-keramik-fur-haustiere-a94de9
 pid:15523963339137
 slug:fressnapf-aus-keramik-fur-haustiere-a94de9
+name:tierhüllemitknopf
+pid:16762216677767
+slug:tierhulle-mit-knopf-knitted-sweater-fur-kleine
