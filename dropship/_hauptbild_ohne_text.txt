@@ -60813,3 +60813,14 @@ gid://shopify/Product/16760372429191	schon-sauber	0
 gid://shopify/Product/16760372396423	schon-sauber	0
 gid://shopify/Product/16760372298119	schon-sauber	0
 gid://shopify/Product/16760372167047	schon-sauber	0
+gid://shopify/Product/16760417386887	schon-sauber	1
+gid://shopify/Product/16760417223047	schon-sauber	0
+gid://shopify/Product/16760416993671	schon-sauber	0
+gid://shopify/Product/16760416895367	schon-sauber	0
+gid://shopify/Product/16760416764295	schon-sauber	0
+gid://shopify/Product/16760416731527	schon-sauber	0
+gid://shopify/Product/16760416698759	schon-sauber	0
+gid://shopify/Product/16760416633223	schon-sauber	0
+gid://shopify/Product/16760416534919	schon-sauber	0
+gid://shopify/Product/16760416436615	schon-sauber	0
+gid://shopify/Product/16760416371079	schon-sauber	0
