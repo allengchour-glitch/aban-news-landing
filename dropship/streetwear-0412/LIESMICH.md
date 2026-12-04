@@ -69,3 +69,22 @@ liegen davor die 16 Einkaufswelt-Kacheln von «Was passt zu dir?» (zwei Spalten
 **Rückbau:** `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/oben.py` (spielt Abschnitt + drei Sprachdateien zurück und löscht das Snippet; bricht ab, wenn der Abschnitt seither verändert wurde), danach — falls gewünscht —
 `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/theme.py` für die ursprüngliche Reihe weiter unten (Reihenfolge: erst `oben.py`, dann `theme.py`).
 **Prüfen:** Shopifys Edge-Cache liefert Theme-Änderungen erst nach 1–2 Minuten aus (`?cb=…` hilft nicht); zuerst per Admin-API zurücklesen; Firecrawl (`maxAge:0`) am Abschnitt `#lx-edit-streetwear` und an der ersten Kachel `data-category-handle="streetwear-grafik"`.
+
+## Pinterest («weiter verbessern, kunden holen irgendwie, printerest top sachen in shop», 04.12. ~16 UTC)
+
+**Messung vorher:** `NUR_QUELLE=streetwear-grafik DRY=1 node automation/metricool_pinterest_pin.mjs` fand 25 Kandidaten, alle scheiterten an «Gemini-Jury ohne Urteil» (Gemini 402, Groq-Tageskontingent leer) — ohne Urteil postet der Poster nichts. Das Pinterest-Konto hat 15 Boards (keines für Streetwear); Metricool kann keine Boards anlegen, der Hetzner-Agent (`pinterest_boards_anlegen.mjs`) steht (Aufträge vom 23.11. liegen noch in `auftraege/offen/`).
+
+**Gebaut:**
+1. `dropship/_pinterest_vorrang.txt`: `streetwear-grafik<TAB>2026-12-31<TAB>start-geprueft-0412` — das Regal kommt vor den Standard-Quellen dran, aber nur mit dem Pflicht-Tag (einzeln gesichtete Stücke).
+2. `automation/metricool_pinterest_pin.mjs`: Quelle `streetwear-grafik` → Board «Streetwear & Grafik-Looks» (gewünscht); fehlt es → «Herrenmode Schweiz» (bei «damen/frauen/women» im Titel «Sommerkleider & Damenmode 2026»), erst danach das Auffang-Board. Wird das Board in der Pinterest-App angelegt (Betreiber, optional), gehen die Pins von selbst dorthin.
+3. `bild_formate.py --formate pin <handles>` (1000×1500, Titel + Preis im Band) → Bögen in 440×660 angesehen → **`pin_sichtung.py`**: Urteilstabelle der Sitzung (Trockenlauf Vorgabe, `LIVE=1` schreibt nach `dropship/_gemini_jury.tsv`; `--selbsttest`). Schlüssel = sha1(Pin-Datei + «Titel\nCHF Preis»), Formel wie `jury_sitzung.py` (Schnitt ≥ 7.0, tiefste Note ≥ 5, kein K.-o.), Noten nach dem Ansehen, Begründung konkret.
+
+**Ergebnis (14 gesichtet):** 9 frei (Schnitt 7.17–8.33), 5 abgelehnt — 3 mit lesbarem Fremdzeichen (Kragenetikett «CRAXYON», Kappe mit «DUKE», Marken-Etikett «VISUAL CASTLE»; die drei sind aus Regal und Pool genommen: Tags `look-streetwear` + `start-geprueft-0412` ab, `marken-pruefen` dazu, Regal jetzt 293), 2 wegen Titel≠Bild bzw. grober Freisteller-Kanten («Kapuzen-Cardigan mit 3D-Tiermuster» zeigt ein Norweger-Muster, «Herren-Bomberjacke mit 3D-Motocross-Druck» Schnitt 6.83).
+
+**LEHRE:** 3 von 14 (21 %) trugen bei 450 px **nicht lesbare** Fremdzeichen — die Regal-Sichtung bei 450 px lässt kleine Kragenetiketten und Mützenaufdrucke durch. Der Rest des Regals ist nur bei 450 px gesichtet. Darum nehmen Pins nur Ware, die in 1000 px gesichtet ist (die Pin-Pipeline ist das 1000-px-Tor). Ein Vollgang über alle ~290 Stücke in 1000 px (≈ 60 Bögen à 5) wäre die Gegenprobe — nur auf Anweisung.
+
+**Eingeplant (Metricool, Board «Herrenmode Schweiz»):** 04.12. 17:20 Strickpolo (454359590), 04.12. 19:40 Flammen-Totenkopf-Overshirt (454359891), 05.12. 08:16 Patchwork-Streifenhemd (454360058). Der Autopilot (48 h, Marke `/tmp/_autopilot_letzter_pin`, nächster ~05.12. 14:45 Zürich) nimmt die übrigen 6 freigegebenen von selbst (~12 Tage). Gehen die Urteile aus (Exit 3 «Kein Pin-Kandidat», Wiederholung alle 2 h), Charge wiederholen: `bild_formate.py --formate pin <handles>` → ansehen → `URTEILE` in `pin_sichtung.py` ergänzen → `LIVE=1` → pushen (der Poster prüft die 2:3-Datei auf raw.githubusercontent.com per HTTP 200 + SHA-1).
+
+**Nachschub:** 10 Pinterest-Trend-Suchen am Ende von `automation/cj_search_queue.txt` (Quarter-Zip, Half-Zip-Strick, Flanell-Overshirt, braune Wildleder-Optik, Karo-Wollmantel, Mock-Neck, Fleece-Hoodie, Crewneck, Heavyweight-Tee, Keramik-Kerzenhalter; Strick/Rollkragen/Trench/Cord/Kerzenwärmer waren schon erledigt).
+
+**Wiedervorlage:** `trig_018XxsnTzhjJzdYmmZaRba4S` am 08.12. 09:47 Zürich — Pinterest Predicts 2027 (erscheint 08.12.) → `hype_kuratieren.py` THEMEN/QUELLE, 8–10 Suchen; zugleich Pin-Messung (Metricool-Impressionen/Klicks der drei Pins, Shopify `utm_source=pinterest`) — die 48-h-Kadenz nur nach Messung ändern.
