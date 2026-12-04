@@ -6,13 +6,13 @@
 
 ## Zahlen
 
-- Produkte gesehen: **42'014**
-- Optionen mit englischen Werten (Kandidaten): 1'269
+- Produkte gesehen: **42'604**
+- Optionen mit englischen Werten (Kandidaten): 1'274
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'732
+- Werte mit unbekanntem Wort (unverändert): 3'737
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 29
+- übersprungen «kollision-nach-uebersetzung»: 30
 - übersprungen «kleidungsstueck-im-wert»: 26
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -62,6 +62,7 @@
 - `15498676502913` [Farbe] kapuzen-shirt-mit-stickerei-und-hakel-details-620500: 3 Apricot → 3 Aprikose; 3 Apricot color → 3 Aprikose
 - `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Black Color → Schwarz
 - `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
+- `15517782933889` [Farbe] a-linien-kleid-mit-spitze-und-ruschen-616000: Emerald Green → Smaragdgrün
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -93,5 +94,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 128, `powder` 102, `french` 84, `core` 70, `size` 69, `elegant` 62, `one` 59, `high` 57, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 42, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `end` 31, `li` 31, `carbon` 29, `blossom` 28, `avocado` 28, `intergold` 28, `opp` 27, `of` 27, `tea` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `two` 24, `you` 24, `×` 23, `eyelashes` 23, `lotus` 22, `weiß` 22, `⟨satzbau:praeposition⟩` 21, `love` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `basic` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `⟨satzbau:nomen-vor-farbe⟩` 18, `full` 18, `color` 18
+`⟨satzbau:adjektiv-vor-nomen⟩` 128, `powder` 102, `french` 84, `core` 70, `size` 69, `elegant` 62, `one` 59, `high` 57, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 43, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `end` 31, `li` 31, `carbon` 29, `blossom` 28, `avocado` 28, `intergold` 28, `opp` 27, `of` 27, `tea` 26, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `two` 24, `you` 24, `×` 23, `eyelashes` 23, `lotus` 22, `weiß` 22, `⟨satzbau:praeposition⟩` 21, `love` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `basic` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `⟨satzbau:nomen-vor-farbe⟩` 18, `full` 18, `color` 18
 
