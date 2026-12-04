@@ -29,6 +29,7 @@ MARKEN = [
     ("layout/theme.liquid", "LX-WARENKORB-WARTET-0312", "Rückkehr-Hinweis «Dein Warenkorb wartet» (03.12.2026, automation/warenkorb_wartet_0312.py; Rückweg: Block von der Marke bis endunless löschen oder --zurueck)"),
     ("sections/product-information.liquid", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste «Auswählen»: CSS-Block + Attribut data-lx-leiste (03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
     ("assets/sticky-add-to-cart.js", "LX-KAUFLEISTE-0312", "Handy-Kaufleiste: eigene Wahl merken (#lxGewaehlt/#lxLabel, 03.12.2026, automation/kaufleiste_0312.py; Rückweg --zurueck)"),
+    ("assets/sticky-add-to-cart.js", "lxZurAuswahl", "Tipp auf «Auswählen» scrollt zur Variantenwahl statt zum Kaufknopf-Block (04.12.2026, dropship/theme-reibung-0312/apply.mjs PUNKT=auswahl; Rückweg ZURUECK=1 LIVE=1)"),
     ("layout/theme.liquid", "LX-FR-COOKIE-0312", "Cookie-Banner auf /fr/ französisch (03.12.2026, automation/fr_cookie_0312.py; Rückweg --zurueck)"),
     # 03.12.2026 Top-Landeseiten-QA (dropship/LANDESEITEN-QA-0312.md) — jede Änderung mit Skript, Sicherung und --zurueck
     ("layout/theme.liquid", "LX-GRID5-KOPF-0312", "5-Spalten-Regel des Desktop-Rasters im Kopf; ohne sie springt das Raster (CLS 0,3) — automation/grid5_kopf_0312.py"),

@@ -1,0 +1,9 @@
+{
+ "hinweis": "Stand NACH der Änderung, zurückgelesen an der Nachricht VfffLv (get_flow_message): updated 2026-12-04T00:44:29+00:00. Die Aktion 120053545 zeigt dieselbe Definition; ihr eigenes «updated» bleibt bei Nachrichten-Änderungen auf 2026-11-09 stehen.",
+ "geschrieben": "2026-12-04T00:44Z mit update_flow_action (Aktion 120053545) auf Betreiber-Anweisung «mach alles sauber»",
+ "filter_gruppe_A": "E-Mail beginnt nicht mit «mail» UND endet nicht auf @example.com UND nicht auf @ilovemyemail.net",
+ "filter_gruppe_B": "E-Mail endet nicht auf @protonmail.com, @proton.me, @proton.com, @example.com, @ilovemyemail.net",
+ "regel": "E1 wird gesendet, wenn Gruppe A ODER Gruppe B zutrifft; gesperrt bleibt, was mit «mail» beginnt UND bei Proton liegt, sowie Testadressen",
+ "rueckweg": "update_flow_action mit klaviyo-e1/vor.json (Definition der Aktion 120053545)",
+ "wiedervorlage": "2026-12-11 09:07 UTC (Bounces seit 04.12. 00:44 UTC messen)"
+}
