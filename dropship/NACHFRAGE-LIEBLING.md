@@ -1,4 +1,4 @@
-# Nachfrage-Lieblinge (automatisch, 2026-12-03 09:32 UTC)
+# Nachfrage-Lieblinge (automatisch, 2026-12-04 07:00 UTC)
 
 > `automation/nachfrage_liebling.py`: Produktseiten mit ≥2 Warenkorb- oder ≥1 Kassen-Sitzung (90 T, nur Menschen) → Tag `nachfrage-liebling` → Vorrang in allen Social-Queues (nach `kunden-liebling`).
 
@@ -15,14 +15,14 @@
 | polygel-set-mit-3-farben-und-dual-tips-5bb219 | 2 | 2 | 2 | ✅ Tag |
 | heizbare-kuscheldecke-mit-armeln-und-kapuze-606000 | 16 | 1 | 1 | — DRAFT |
 | adventskalender-geschenkbox-603200 | 4 | 1 | 1 | — DRAFT |
-| polygel-nagelverlangerungs-kit-caefd5 | 2 | 1 | 1 | ✅ Tag |
 | waffel-und-kuchenform-fur-haushalt-557f6d | 2 | 1 | 1 | ✅ Tag |
+| polygel-nagelverlangerungs-kit-caefd5 | 2 | 1 | 1 | ✅ Tag |
+| scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
+| irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
+| jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
+| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
+| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | ✅ Tag |
 | nibosi-quarzuhr-mit-edelstahlband-e89d0a | 1 | 1 | 1 | — DRAFT |
+| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
 | y2k-harajuku-hoodie-mit-nieten-629700 | 1 | 1 | 1 | ✅ Tag |
 | bondi-blue-petpullover-fur-katzen-760576 | 1 | 1 | 1 | ✅ Tag |
-| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | ✅ Tag |
-| kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
-| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
-| irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
-| scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
-| jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
