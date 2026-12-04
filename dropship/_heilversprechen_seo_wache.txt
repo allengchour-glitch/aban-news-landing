@@ -51,3 +51,4 @@
 2026-12-03	gid://shopify/Product/15524779327873	title+description	memory-foam-nackenkissen-schmetterlingsform-619900
 2026-12-03	gid://shopify/Product/16608456114567	title+description	gedachtnisschaum-nackenstutzkissen-60-35-13-cm-619300
 2026-12-03	gid://shopify/Product/16638898897287	title+description	atmungsaktives-nackenstutzkissen-fur-sommer-613700
+2026-12-04	gid://shopify/Product/16760876663175	title+description	beauty-instrument-zur-akne-marken-reparatur-563136

@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 14:43 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 15:51 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 178 · **117 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 177 · **116 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 91, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -65,7 +65,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Mini Powerbank mit LED-Taschenlampe (`mini-powerbank-mit-led-taschenlampe-204f73`) | 12 | 4 | 2.99–3.83 | 22.90 | Black-3600mA, Blue-2400mA, Black-4500mA, Red-6000mA |
 | Alice Wonderland aufklebbare Nägel (`alice-wonderland-aufklebbare-nagel-669824`) | 12 | 12 | 2.41–2.41 | 21.90 | Short Ladder-Extra Small XS, Short Ladder-Small Size S, Short Ladder-Medium M, Short Ladder-Large L |
 | Pet Sweater mit Retro-Pleats in Kontrastfarben (`pet-sweater-mit-retro-pleats-in-kontrastfarben-726336`) | 12 | 12 | 3.16–4.21 | 16.90 | Color Contrast Check-S, Color Contrast Check-M, Color Contrast Check-L, Color Contrast Check-XL |
-| Full HD Smart Home Beamer Tragbar (`full-hd-smart-home-beamer-tragbar-614900`) | 10 | 10 | 45.69–54.35 | 84.90 | Medium Gauge-Android 4K Full HD Version, Medium Gauge-Same Screen Version, American Standard-Android 4K Full HD Version, American Standard-Same Screen Version |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
 | Hundehalsband mit Gravur und Zugfunktion (`hundehalsband-mit-gravur-und-zugfunktion-063168`) | 10 | 10 | 2.38–5.82 | 16.90 | Pink graffiti-L, Pink graffiti-M, Pink graffiti-S, Pink graffiti-XL |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |

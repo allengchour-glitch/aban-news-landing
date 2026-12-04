@@ -12362,3 +12362,7 @@ gid://shopify/Product/15430491308417	1796383789	ok	4 Shop / 52 CJ / 0 fehlend / 
 gid://shopify/Product/15430491373953	1796383789	ok	3 Shop / 6 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15430491439489	1796383789	ok	5 Shop / 60 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15430491668865	1796383789	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15430498353537	1796398886	ok	3 Shop / 56 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15431384269185	1796398886	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (6 lebend) — Ableitung pruefen
+gid://shopify/Product/15431384498561	1796398886	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (8 lebend) — Ableitung pruefen
+gid://shopify/Product/15431384859009	1796398886	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (15 lebend) — Ableitung pruefen

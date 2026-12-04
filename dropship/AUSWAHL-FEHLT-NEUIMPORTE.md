@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 14:44 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 15:52 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 119 · **63 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 53, teilweise: 6, keine: 4; Preisspanne > 2×: 17) · 1 CJ-Variante: 56 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 121 · **64 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 54, teilweise: 6, keine: 4; Preisspanne > 2×: 17) · 1 CJ-Variante: 57 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -9,7 +9,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Grosses Gaming-Mauspad mit rutschfestem Boden (`grosses-gaming-mauspad-mit-rutschfestem-boden-868672`) | 99 | 99 | 25.41–25.41 | 52.90 | A1-200x250mm, A1-300x600mm, A1-300x700mm, A1-300x800mm |
 | Schutzhülle iPad Pro 10.5/10.9 mit Stiftfach (`schutzhulle-ipad-pro-10-5-10-9-mit-stiftfach-7a84ad`) | 64 | 8 | 3.14–4.49 | 16.90 | Black-Ipad5 air1 air2, Black-Mini4 5, Lavender-Ipad 10.2 inch, Dark blue-Pro10.5 |
 | Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`) | 60 | 60 | 3.91–10.51 | 29.90 | Orange-S, Orange-M, Orange-L, Orange-XL |
+| Cardigan mit Reissverschluss – Street-Fashion-Look (`cardigan-mit-reissverschluss-street-fashion-lo-617601`) | 54 | 54 | 6.77–6.77 | 22.90 | Black-S, Black-M, Black-L, Black-XL |
 | Schal aus künstlicher Kaschmir – 70×200 cm (`schal-aus-kunstlicher-kaschmir-70-200-cm-602100`) | 51 | 19 | 2.44–2.44 | 16.90 | 1 Red-70x200cm, 2 Milky White-70x200cm, 3 Khaki-70x200cm, 4 Pink-70x200cm |
+| Punk-Grafik-Tee aus Baumwolle (`punk-grafik-tee-aus-baumwolle-621800`) | 48 | 48 | 4.48–4.48 | 18.90 | 1color-S, 1color-M, 1color-L, 1color-XL |
 | Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`) | 36 | 36 | 37.33–210.94 | 411.90 | US-Black  brown-0200E, US-Black  brown-0400E, US-Black  brown-0600E, US-Black-0200E |
 | Naturstein Aromatherapie-Tablett – 25 cm × 12 cm (`naturstein-aromatherapie-tablett-25-cm-12-cm-639500`) | 24 | 24 | 8.85–18.92 | 56.90 | Natural Cave Stone-25x12cm, Natural Cave Stone-30x15cm, Natural Cave Stone-25x25cm, Natural Cave Stone-30x20cm |
 | Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`) | 23 | 19 | 6.94–6.94 | 16.90 | A2156 Tundra Green, A2938 Dark Gray, A2940 Brown, A2969 Orange |
@@ -43,7 +45,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
-| Weihnachtskostüm für Hunde – Santa Claus (`weihnachtskostum-fur-hunde-santa-claus-e53aae`) | 5 | 5 | 2.4–2.48 | 16.90 | red-XL, Red-L, red-S, red-XS |
 | Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`) | 4 | 4 | 2.33–2.33 | 16.90 | Bule, Yellow, White, Pink |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
@@ -53,7 +54,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Feuchtigkeitsdichter Aufbewahrungsbehälter 20 L (`feuchtigkeitsdichter-aufbewahrungsbehalter-20-615500`) | 4 | 4 | 3.3–3.69 | 33.90 | Coffee Color-Without Wheels, Coffee Color-With Wheels, White-Without Wheels, White-With Wheels |
 | Keramik-Box für Butter und Küchenwerkzeuge (`keramik-box-fur-butter-und-kuchenwerkzeuge-610200`) | 4 | 4 | 5.27–5.73 | 28.90 | Red Butter Box, Pink Butter Box, Red Tool Barrel, Pink Tool Barrel |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
-| Weihnachtskranz 30 cm aus Kunststoff (`weihnachtskranz-30-cm-aus-kunststoff-5b0c5a`) | 4 | 4 | 3.81–5.64 | 18.90 | Red, Gold, Silver, Purple |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
@@ -69,3 +69,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Schneidebrett mit Saftrinne aus Holz (`schneidebrett-mit-saftrinne-aus-holz-505344`) | 2 | 2 | 28.89–40.85 | 70.90 | Maple-Square, Black Walnut-Square |
+| Knotenbrosche – Bambusgrün oder Traumrot (`knotenbrosche-bambusgrun-oder-traumrot-162752`) | 2 | 2 | 46.17–46.17 | 58.90 | Bamboo green, Dream red |

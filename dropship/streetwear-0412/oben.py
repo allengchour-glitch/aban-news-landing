@@ -79,6 +79,7 @@ A_SIZES_NEU = (A_SIZES_ALT + "\n                {% if lx_parts[1] == 'streetwear
 A_STYLE_ANKER = '    <section class="lx-worlds lx-section{% if lx_standard_home %} lx-worlds--photo-grid{% endif %}" id="lx-worlds"'
 STYLE = ('    <style>/* LX-STREETWEAR-OBEN-0412: grosses Streetwear-Feld als erste Kachel in «Was passt zu dir?» (zwei Spalten breit, Handy volle Breite) */'
          '.lx-home.lx-browse-home .lx-worlds--photo-grid .lx-category-tile[data-category-handle="streetwear-grafik"]{grid-column:span 2;aspect-ratio:2.7/1}'
+         '.lx-home.lx-browse-home .lx-worlds--photo-grid .lx-category-tile[data-category-handle="streetwear-grafik"]::after{background:linear-gradient(180deg,rgba(41,39,34,0) 60%,rgba(41,39,34,.55) 82%,rgba(41,39,34,.9) 100%)}'
          '@media (max-width:760px){.lx-home.lx-browse-home .lx-worlds--photo-grid .lx-category-tile[data-category-handle="streetwear-grafik"]{aspect-ratio:2/1}}</style>\n')
 A_REIHE_ANKER = "    {% assign lx_winter_collection = collections['winter-kaelte'] %}"
 A_REIHE_NEU = "    {% render 'lx-edit-streetwear', stops: lx_trend_stops, sid: section.id %}\n" + A_REIHE_ANKER
