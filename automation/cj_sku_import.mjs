@@ -61,13 +61,21 @@ import { titelMitMenge } from './stueckzahl.mjs';
 import { dubletteFinden, slugMerken } from './cj_dublette.mjs';
 import { snippet } from './cj_snippet.mjs';   // Google-Suchergebnis-Text, EINE Quelle
 
+// 04.12.2026: CJ_PUNKTE_WARTEN=<Sekunden> — nur für gezielte Einzelaufträge («pid:» mit Sitzungs-Text, Betreiber-Wunsch): bei leerem Punkte-Topf (16900500) bis zu so lange
+// alle 3 s wiederholen statt sofort mit Exit 3 zu enden. Gemessen 04.12. abends: 13 Verbraucher leeren den Topf (~1 Punkt/s), ein 10-Punkte-Aufruf kommt nach 0–60 s durch.
+// Ohne die Variable bleibt alles wie bisher (sofort Exit 3, Queue-Runner pausiert 30 Min).
+const PUNKTE_WARTEN_S = Math.min(300, Math.max(0, parseInt(process.env.CJ_PUNKTE_WARTEN || '0', 10) || 0));
 async function cj(path) {
+  const warteBis = Date.now() + PUNKTE_WARTEN_S * 1000;
   for (let a = 0; a < 6; a++) {
     await cjTakt();
     const r = await fetch('https://developers.cjdropshipping.com/api2.0/v1' + path, { headers: { 'CJ-Access-Token': CJT } });
     const j = await r.json().catch(() => ({}));
     if (j.code === 1600200) { await sleep(2500); continue; } // QPS
-    if (j.code === 16900500) { console.error('CJ-PUNKTE AUFGEBRAUCHT — Abbruch (Exit 3)'); process.exit(3); }
+    if (j.code === 16900500) {
+      if (Date.now() < warteBis) { await sleep(3000); a--; continue; }
+      console.error('CJ-PUNKTE AUFGEBRAUCHT — Abbruch (Exit 3)'); process.exit(3);
+    }
     return j;
   }
   return {};
