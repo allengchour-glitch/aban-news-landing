@@ -15,6 +15,7 @@ Regeln (Präzision vor Vollständigkeit — eine Hülle «für Bluetooth-Kopfhö
   python3 automation/anschluss_seiten.py --lesen           # Bulk-Export aller aktiven Produkte → /tmp/anschluss_katalog.jsonl (~1–3 Min.)
   python3 automation/anschluss_seiten.py                   # Trockenlauf: Zahlen je Eigenschaft, Stichproben, Tag-Unterschied (schreibt nichts)
   LIVE=1 python3 automation/anschluss_seiten.py --live     # Tags setzen/entfernen (Pakete zu 20, 3 parallel, Throttle-Wiederholung)
+  LIVE=1 python3 automation/anschluss_seiten.py --texte    # Beschreibung/SEO bestehender Seiten aus den Definitionen nachziehen
   LIVE=1 python3 automation/anschluss_seiten.py --seiten   # Sammlungen + Sammel-Seite anlegen, in 6 Kanälen veröffentlichen (Handle belegt = nie überschreiben)
   python3 automation/anschluss_seiten.py --selbsttest
 Rücknahme: `ZURUECK=1 LIVE=1 … --live` entfernt alle `anschluss-*`-Tags; Sammlungen im Admin auf «nicht verfügbar» stellen.
@@ -299,22 +300,22 @@ def live():
 SEITEN = {
     "bluetooth": dict(handle="bluetooth-geraete", titel="Bluetooth-Geräte", min=12,
                       seo="Bluetooth-Geräte: Lautsprecher, Kopfhörer, Smartwatches | LuxeStyle CH",
-                      text="Elektronik mit Bluetooth quer durch alle Kategorien: Lautsprecher, Kopfhörer, Smartwatches, Tastaturen, Controller, Tracker, Adapter und mehr. Jedes Produkt nennt Bluetooth in seiner Beschreibung; Version und Reichweite stehen auf der jeweiligen Produktseite."),
+                      text="Elektronik mit Bluetooth quer durch alle Kategorien: Lautsprecher, Kopfhörer, Smartwatches, Tastaturen, Controller, Tracker, Adapter und mehr. Jedes Produkt nennt Bluetooth in Titel oder Beschreibung; Version und Reichweite stehen auf der jeweiligen Produktseite."),
     "wlan": dict(handle="wlan-geraete", titel="WLAN- & WiFi-Geräte", min=12,
                  seo="WLAN- & WiFi-Geräte: Kameras, Drohnen, Beamer, Smart Home | LuxeStyle CH",
-                 text="Elektronik mit WLAN bzw. WiFi: Überwachungskameras, Drohnen, Beamer, Smart-Home-Geräte, Streaming-Boxen und mehr. Jedes Produkt nennt WLAN oder WiFi in seiner Beschreibung."),
+                 text="Elektronik mit WLAN bzw. WiFi: Überwachungskameras, Drohnen, Beamer, Smart-Home-Geräte, Streaming-Boxen und mehr. Jedes Produkt nennt WLAN oder WiFi in Titel oder Beschreibung."),
     "usbc": dict(handle="usb-c-anschluss", titel="Mit USB-C-Anschluss", min=12,
                  seo="USB-C-Anschluss: Kabel, Hubs, Ladegeräte, Controller | LuxeStyle CH",
-                 text="Elektronik mit USB-C-Anschluss: Ladegeräte, Kabel, Hubs, Docks, Controller, Powerbanks und Geräte, die über USB-C laden oder verbinden. Jedes Produkt nennt den USB-C- bzw. Type-C-Anschluss in seiner Beschreibung."),
+                 text="Elektronik mit USB-C-Anschluss: Ladegeräte, Kabel, Hubs, Docks, Controller, Powerbanks und Geräte, die über USB-C laden oder verbinden. Jedes Produkt nennt den USB-C- bzw. Type-C-Anschluss in Titel oder Beschreibung."),
     "hdmi": dict(handle="hdmi-anschluss", titel="Mit HDMI-Anschluss", min=12,
                  seo="HDMI-Anschluss: Spielkonsolen, Beamer, Streaming, Adapter | LuxeStyle CH",
-                 text="Elektronik mit HDMI-Anschluss: Spielkonsolen für den Fernseher, Beamer, Streaming-Boxen, Adapter, Switches und Zubehör. Jedes Produkt nennt HDMI in seiner Beschreibung."),
+                 text="Elektronik mit HDMI-Anschluss: Spielkonsolen für den Fernseher, Beamer, Streaming-Boxen, Adapter, Switches und Zubehör. Jedes Produkt nennt HDMI in Titel oder Beschreibung."),
     "aux": dict(handle="aux-klinke-anschluss", titel="Mit AUX- & Klinken-Anschluss (3,5 mm)", min=12,
                 seo="AUX- & Klinken-Anschluss (3,5 mm): Kopfhörer, Lautsprecher | LuxeStyle CH",
-                text="Elektronik mit AUX-Eingang oder 3,5-mm-Klinkenanschluss: kabelgebundene Kopfhörer und Headsets, Lautsprecher, Adapter und Audio-Geräte. Jedes Produkt nennt den Anschluss in seiner Beschreibung."),
+                text="Elektronik mit AUX-Eingang oder 3,5-mm-Klinkenanschluss: kabelgebundene Kopfhörer und Headsets, Lautsprecher, Adapter und Audio-Geräte. Jedes Produkt nennt den Anschluss in Titel oder Beschreibung."),
     "cinch": dict(handle="cinch-anschluss-rca", titel="Mit Cinch-Anschluss (RCA)", min=3,
                   seo="Cinch- & RCA-Anschluss: Audio-Adapter und Player | LuxeStyle CH",
-                  text="Elektronik mit Cinch- bzw. RCA-Anschluss: Audio-Adapter, Player und Zubehör für Stereoanlage und Fernseher. Der Anschluss steht jeweils in der Beschreibung des Produkts. Die Auswahl ist noch klein."),
+                  text="Elektronik mit Cinch- bzw. RCA-Anschluss: Audio-Adapter, Player und Zubehör für Stereoanlage und Fernseher. Der Anschluss steht jeweils in Titel oder Beschreibung des Produkts. Die Auswahl ist noch klein."),
 }
 HUB = dict(handle="elektronik-nach-anschluss", titel="Elektronik nach Anschluss", seo="Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI | LuxeStyle CH")
 
@@ -359,9 +360,30 @@ def seiten():
         beschr = f"<p>{sd['text']} {SATZ_VERSAND}</p>"
         if sammlung(sd["handle"], sd["titel"], beschr, sd["seo"], sd["text"][:150] + " " + SATZ_VERSAND, [f"anschluss-{e}"], False): angelegt.append(e)
     if len(angelegt) >= 2:
-        links = " · ".join(f'<a href="/collections/{SEITEN[e]["handle"]}">{SEITEN[e]["titel"]}</a>' for e in angelegt)
-        beschr = (f"<p>Elektronik nach Anschluss: wähle die Verbindung, die dein Gerät braucht. {links}</p><p>Die Zuordnung folgt den Angaben in der Produktbeschreibung. {SATZ_VERSAND}</p>")
+        beschr = hub_html(angelegt)
         sammlung(HUB["handle"], HUB["titel"], beschr, HUB["seo"], "Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI, AUX und Cinch. " + SATZ_VERSAND, [f"anschluss-{e}" for e in angelegt], True)
+    return 0
+
+
+def hub_html(angelegt):
+    links = " · ".join(f'<a href="/collections/{SEITEN[e]["handle"]}">{SEITEN[e]["titel"]}</a>' for e in angelegt)
+    return (f"<p>Elektronik nach Anschluss: wähle die Verbindung, die dein Gerät braucht. {links}</p><p>Die Zuordnung folgt den Angaben in Titel und Beschreibung der Produkte. {SATZ_VERSAND}</p>")
+
+
+def texte_aktualisieren():
+    """Beschreibung und SEO-Text der vorhandenen Seiten aus SEITEN/HUB nachziehen (Titel, Handle, Regeln bleiben)."""
+    if os.environ.get("LIVE") != "1": print("Trockenlauf — LIVE=1 setzen"); return 0
+    vorhanden = []
+    for e in EIGENSCHAFTEN:
+        sd = SEITEN[e]; c = gql('{ collectionByHandle(handle:"%s"){ id } }' % sd["handle"])["data"]["collectionByHandle"]
+        if not c: continue
+        vorhanden.append(e)
+        r = gql('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ userErrors{ message } } }', {"i": {"id": c["id"], "descriptionHtml": f"<p>{sd['text']} {SATZ_VERSAND}</p>", "seo": {"title": sd["seo"][:70], "description": (sd["text"][:150] + " " + SATZ_VERSAND)[:320]}}})["data"]["collectionUpdate"]
+        print(f"  {sd['handle']}: {'ok' if not r['userErrors'] else r['userErrors']}")
+    c = gql('{ collectionByHandle(handle:"%s"){ id } }' % HUB["handle"])["data"]["collectionByHandle"]
+    if c and vorhanden:
+        r = gql('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ userErrors{ message } } }', {"i": {"id": c["id"], "descriptionHtml": hub_html(vorhanden)}})["data"]["collectionUpdate"]
+        print(f"  {HUB['handle']}: {'ok' if not r['userErrors'] else r['userErrors']}")
     return 0
 
 
@@ -371,6 +393,7 @@ def main():
     if "--lesen" in a: sys.exit(lesen())
     if "--live" in a: sys.exit(live())
     if "--seiten" in a: sys.exit(seiten())
+    if "--texte" in a: sys.exit(texte_aktualisieren())
     trocken()
 
 
