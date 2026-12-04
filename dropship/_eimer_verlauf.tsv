@@ -13,3 +13,4 @@
 2026-12-04T12:30:32Z	up4min	NEUSTART-STOSS	min549	med969	max1347	von2000	Etikette arbeitet (Boden)	4Skripte	cj_fulfill_runner,cj_video_reel_engine,preis_verlustschutz,website_hygiene_runner	aufseher
 2026-12-04T12:51:29Z	up25min	anlaufend	min1952	med1962	max1962	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-04T13:31:34Z	up4min	NEUSTART-STOSS	min601	med1317	max1775	von2000	frei	7Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_verfuegbarkeit,cj_video_reel_engine,druck_profil,kosten_neu_runner,website_hygiene_runner	aufseher
+2026-12-04T13:52:30Z	up1min	NEUSTART-STOSS	min1205	med1238	max1416	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
