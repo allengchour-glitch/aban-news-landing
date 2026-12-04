@@ -416541,3 +416541,7 @@
 15524022780289	draft				2026-12-04	sofa-kissenbezug-rutschfest-chenille-624400
 56222449762689	heben	26.90	38.90	30.63	2026-12-04	keramik-vorratsdose-fur-gewurze-736000
 67612756115847	heben	26.90	31.90	25.06	2026-12-04	kreative-weihnachts-souvenirs-kleine-geschenke-627100
+67885548700039	heben	24.90	25.90	20.40	2026-12-04	laptop-tasche-schultertasche-50b73c
+67885548929415	heben	24.90	25.90	20.40	2026-12-04	laptop-tasche-schultertasche-50b73c
+67885548994951	heben	24.90	25.90	20.40	2026-12-04	laptop-tasche-schultertasche-50b73c
+67885549224327	heben	24.90	25.90	20.40	2026-12-04	laptop-tasche-schultertasche-50b73c
