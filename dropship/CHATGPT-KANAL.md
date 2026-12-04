@@ -1,15 +1,16 @@
 # ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)
 
-Stand 2026-12-04 13:41 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
+Stand 2026-12-04 14:03 UTC. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).
 
-Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen — aber nur etwa jede fünfte mobile Kasse endet
-mit einem Kauf (übrige: jede zweite). Kleine Zahlen (Kassen im Bereich 20–30): ein Hinweis, kein Beweis.
+Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem
+Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle
+(8 von 15). Der Verlust liegt vor der E-Mail-Eingabe. Kleine Zahlen (Kassen im Bereich 20–30): ein Hinweis, kein Beweis.
 
 ### 30 Tage
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 557 | 43 | 22 | 4 | 7,7 % | 51 % | 18 % |
+| ChatGPT | mobile | 558 | 43 | 22 | 4 | 7,7 % | 51 % | 18 % |
 | ChatGPT | desktop | 94 | 7 | 2 | 1 | 7,4 % | 29 % | 50 % |
 | ChatGPT | tablet | 2 | 0 | 0 | 0 | 0,0 % | – | – |
 | übrige | mobile | 477 | 16 | 8 | 4 | 3,4 % | 50 % | 50 % |
@@ -20,7 +21,7 @@ mit einem Kauf (übrige: jede zweite). Kleine Zahlen (Kassen im Bereich 20–30)
 
 | Gruppe | Gerät | Sitzungen | Warenkorb | Kasse erreicht | Kauf | Warenkorb/Sitzung | Kasse/Warenkorb | Kauf/Kasse |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT | mobile | 812 | 61 | 30 | 7 | 7,5 % | 49 % | 23 % |
+| ChatGPT | mobile | 813 | 61 | 30 | 7 | 7,5 % | 49 % | 23 % |
 | ChatGPT | desktop | 133 | 9 | 2 | 1 | 6,8 % | 22 % | 50 % |
 | ChatGPT | tablet | 3 | 0 | 0 | 0 | 0,0 % | – | – |
 | übrige | mobile | 892 | 26 | 17 | 10 | 2,9 % | 65 % | 59 % |
@@ -29,22 +30,48 @@ mit einem Kauf (übrige: jede zweite). Kleine Zahlen (Kassen im Bereich 20–30)
 
 ### Wochen (Sitzungen ChatGPT, letzte = laufende Woche)
 
-`42 / 150 / 168 / 118 / 161 / 96`
+`42 / 150 / 168 / 118 / 161 / 97`
 
-## Was die Lücke sein kann (nicht belegt)
+## Einzel-Kassen (Klaviyo, gemessen 04.12.): die Lücke liegt vor der E-Mail-Eingabe
 
-1. **In-App-Browser der ChatGPT-App:** Shopify beschreibt ChatGPT als Entdeckungskanal; bezahlt wird im Online-Shop, auch im In-App-Browser. Zahlungswege mit
-   App-Wechsel (TWINT) oder Weiterleitung (Klarna) könnten dort stocken. Belegt ist nur: Apple Pay und Google Pay gingen bei ChatGPT-Käufen (3 von 9 bezahlten).
-2. **Kalte Käuferinnen:** nach der Empfehlung wird noch nach Preis, Lieferzeit, Bewertungen gesucht; der unbekannte Shop verliert gegen bekannte.
+Quelle: Klaviyo-Ereignisse «Checkout Started» (Metrik XhnJPv) und «Placed Order» (W7XTVD), 04.10.–03.12., verbunden über das Kassen-Token (`$extra.token` = `$extra.checkout_token`);
+Herkunft aus `$extra.full_landing_site` (`utm_source=chatgpt.com` = ChatGPT, `srsltid`/`utm_source=google` = Google, `/cart/c/` = Shop-App-Link). «Checkout Started» entsteht
+erst, wenn die E-Mail eingegeben ist — gezählt werden also Kassen, die den ersten Schritt schon hinter sich haben.
+
+| Quelle | Kassen mit E-Mail | Bestellungen | Rate |
+|---|---:|---:|---:|
+| ChatGPT | 15 | 8 | 53 % |
+| Google | 7 | 6 | 86 % |
+| Shop-App-Link | 3 | 3 | 100 % |
+| direkt / unbekannt (Landeseite `/`) | 25 | 9 | 36 % |
+| sonst (Warenkorb-Links, einzelne Seiten) | 22 | 4 | 18 % |
+| zusammen | 72 | 30 | 42 % |
+
+13 der 22 «sonst»-Kassen stammen vom 13.10.: Warenkorb-Links mit immer denselben Variantenpaaren, keine Bestellung (wahrscheinlich Eigentests); dazu je zwei Kassen am 24.10. und
+02.11. mit gleichem Wert. Ohne diese 17 liegt die Quote bei 30 von 55 (55 %). Gegenprobe: alle 30 Bestellungen haben so eine Kasse (0 ohne) — der Strom ist vollständig.
+
+30-Tage-Fenster ChatGPT: ShopifyQL zählt 24 Kassen (22 mobil), davon hatten 11 eine E-Mail, 5 endeten mit einem Kauf — das sind die 5 echten ChatGPT-Bestellungen; ShopifyQL
+zählt die Käufe also richtig, die «Kasse erreicht» aber auch Besuche, die nie eine Adresse tippen. Die 7 ChatGPT-Kassen mit E-Mail ohne Kauf (CHF 19.90 bis 255.20, zusammen
+CHF 520) sind Fälle für die Abbruch-Mail (Klaviyo-Nachmessung 11.12.).
+
+Rezept (nur über den Klaviyo-Konnektor möglich, kein Skript): `get_events` mit `equals(metric_id,"XhnJPv"),greater-or-equal(datetime,<Start>)`, `fields_event` =
+`datetime`, `event_properties.$value`, `event_properties.Item Count`, `event_properties.$extra.token`, `event_properties.$extra.full_landing_site`,
+`event_properties.$extra.referring_site`, `page_size` 500, `sort` -datetime; dasselbe mit `W7XTVD` und `$extra.checkout_token`/`$extra.name` für die Bestellungen;
+verbinden über die ersten 8 Zeichen des Tokens, Herkunft aus `full_landing_site`.
+
+## Was vor der E-Mail passieren kann (nicht belegt)
+
+1. **Kasse ohne Kaufabsicht:** die ChatGPT-Karten führen mit einem Tipp in die Kasse; wer nur schauen wollte, geht, bevor er die Adresse tippt. Das ist kein Fehler im Shop.
+2. **In-App-Browser der ChatGPT-App:** Shopify bezahlt dort (Apple Pay und Google Pay gingen bei ChatGPT-Käufen, 3 von 9 bezahlten); ohne gespeicherte Wallet muss am Handy alles
+   getippt werden. Wer die E-Mail einmal eingegeben hat, kauft normal — ein Zahlungsproblem (TWINT-App-Wechsel, Klarna-Weiterleitung) ist damit nicht belegt.
 3. **Versandzuschlag:** unter CHF 50 kommen CHF 7.00 dazu (5 von 11 abgebrochenen Kassen seit 04.11. mit Kontaktdaten); der Warenkorb zeigt die Regel schon.
 
-## Testkauf (3 Minuten, nur der Betreiber kann ihn machen)
+## Testkauf (optional, 3 Minuten, nur der Betreiber kann ihn machen)
 
-ChatGPT-App auf dem Handy öffnen → «Rizinusöl Wickel Schweiz kaufen» (oder ein anderes Produkt aus dem Shop) fragen → den Link zu luxestyle.ch antippen →
-Artikel in den Warenkorb → zur Kasse → bis zum Bezahlschritt gehen und notieren, WO es hakt (Seite lädt nicht, Zahlart fehlt, TWINT öffnet die App nicht, Warenkorb leer,
-Preis überrascht). Danach dieselbe Kette in Safari/Chrome. Ein Unterschied zwischen beiden zeigt die Ursache.
+Nicht mehr dringend. Wer es trotzdem prüfen will: ChatGPT-App auf dem Handy → «Rizinusöl Wickel Schweiz kaufen» fragen → den Link zu luxestyle.ch antippen → Artikel in
+den Warenkorb → zur Kasse → notieren, WO es hakt (Seite lädt nicht, Zahlart fehlt, TWINT öffnet die App nicht, Preis überrascht). Danach dieselbe Kette in Safari/Chrome.
 
 ## Nachmessen
 
-Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Nach jeder Änderung
-(Theme, Testkauf-Fund) 14 Tage warten und `Kasse→Kauf mobil` neu lesen; erst ab etwa 40 mobilen Kassen ist der Abstand belastbar.
+Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Am 18.12. den Klaviyo-Join
+(Rezept oben) wiederholen und «Kassen mit E-Mail / ShopifyQL-Kassen» der ChatGPT-Besucher notieren; nach einer Änderung an der Kasse (Theme) 14 Tage warten.

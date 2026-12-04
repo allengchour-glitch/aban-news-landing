@@ -3,16 +3,20 @@
 
 ANLASS (Betreiber 04.12. «viel besser machen alles»): Die Verbesserungsrunde ging von «Google ist der einzige Kanal mit Gewinn» aus (Stand 14.09./01.10.).
 GEMESSEN 04.12. (ShopifyQL `sessions`, nur Menschen, `utm_source = 'chatgpt.com'`, 30 T): 653 von 1'307 Sitzungen (50 %), 85 % mobil; Woche 05.10. 6 → 150–168
-Mitte Nov.; Warenkorb 7,7 % (alle übrigen 3,4 %); 6 von 19 Bestellungen im November (Google 5, direkt/unbekannt 8). DIE LÜCKE: von 22 mobilen ChatGPT-Kassen
-endeten 4 mit einem Kauf (18 %; 60 T 7 von 30 = 23 %) — bei allen übrigen mobilen Besuchern 4 von 8 (50 %). Bei gleichem Verkehr wären das etwa +7 Käufe im Monat.
-URSACHE UNBEKANNT. Hypothesen: (1) die Kasse läuft im In-App-Browser der ChatGPT-App (Shopify: ChatGPT ist ein Entdeckungskanal, bezahlt wird im Online-Shop «auch im
-In-App-Browser»); (2) kalte Käuferinnen, die nach der Empfehlung noch Preis und Lieferzeit vergleichen. Belegt ist nur: Apple Pay / Google Pay funktionieren bei
-ChatGPT-Käufen (3 von 9 bezahlten Bestellungen). ShopifyQL kennt keine Kassen-Teilschritte (Kontakt/Versand/Zahlung) — ein Schritt-Detail gibt es hier nicht.
+Mitte Nov.; Warenkorb 7,7 % (alle übrigen 3,4 %); 6 von 19 Bestellungen im November (Google 5, direkt/unbekannt 8). DIE LÜCKE (ShopifyQL): von 22 mobilen ChatGPT-Kassen
+endeten 4 mit einem Kauf (18 %; 60 T 7 von 30 = 23 %) — bei allen übrigen mobilen Besuchern 4 von 8 (50 %).
+EINZEL-KASSEN (Klaviyo «Checkout Started» + «Placed Order», über das Kassen-Token verbunden, 04.10.–03.12., am 04.12. nachgemessen): 72 Kassen mit E-Mail-Adresse, 30
+Bestellungen, JEDE Bestellung hatte so eine Kasse. ChatGPT: 15 Kassen mit E-Mail → 8 Bestellungen (53 %) = der Durchschnitt (ohne 17 Warenkorb-Link-Kassen 55 %); im
+30-T-Fenster 11 → 5, während ShopifyQL 24 ChatGPT-Kassen (alle Geräte) zählt. DIE LÜCKE LIEGT ALSO VOR DER E-MAIL-EINGABE (rund jede zweite ChatGPT-Kasse wird verlassen,
+bevor die Adresse getippt ist), nicht bei Zahlung oder Versand: wer die E-Mail eingibt, kauft so oft wie alle anderen. Die frühere Rechnung «+7 Käufe im Monat bei gleichem
+Verkehr» ist damit hinfällig. Belegt: Apple Pay / Google Pay funktionieren bei ChatGPT-Käufen (3 von 9 bezahlten Bestellungen); alle 9 ChatGPT-Bestellungen seit 01.10. laufen
+über den Kanal «Online Store», keine im Chat (Shopify: was nicht im Chat endet, wird «im In-App-Browser» der ChatGPT-App bzw. in einem neuen Tab bezahlt). ShopifyQL kennt
+keine Kassen-Teilschritte (Kontakt/Versand/Zahlung).
 
 WAS DAS SKRIPT TUT: drei Abfragen (30 T ChatGPT je Gerät, 30 T alle übrigen je Gerät, Wochenreihe ChatGPT), eine Zeile für den Aufseher («CHATGPT: …»), die Tabelle
 dropship/CHATGPT-KANAL.md und je Tag eine Zeile in dropship/_chatgpt_kanal_verlauf.tsv (so lässt sich jede Änderung — Theme, Testkauf-Fund — nachmessen).
 ⚠️ NUR bei einem Befund, der Handeln verlangt: der Verkehr bricht ein (letzte volle Woche unter der Hälfte des Medians der drei Wochen davor). Die Kassen-Lücke
-selbst steht ohne ⚠️ in der Zeile (ein Dauerbefund ohne Handgriff wäre Rauschen); sie ist ein Betreiber-Testkauf-Auftrag, siehe Bericht.
+selbst steht ohne ⚠️ in der Zeile (ein Dauerbefund ohne Handgriff wäre Rauschen); Einordnung und Rezept der Klaviyo-Einzelmessung stehen im Bericht.
 Kleine Zahlen: 22 Kassen sind wenig. Die Zeile nennt immer «a/b»; das Urteil «LÜCKE» braucht mindestens 15 mobile ChatGPT-Kassen und 6 der übrigen.
 
     python3 automation/chatgpt_kanal_messen.py            # eine Zeile (höchstens alle 6 h neu gemessen, sonst aus /tmp/_chatgpt_kanal.json)
@@ -124,7 +128,7 @@ def zeile(d):
              f"Warenkorb {prozent(rate(cw, cs), 1)} (übrige {prozent(rate(rw, rs), 1)})",
              f"Kasse→Kauf mobil {prozent(rate(mob[3], mob[2]))} ({mob[3]}/{mob[2]}) gegen {prozent(rate(rmob[3], rmob[2]))} ({rmob[3]}/{rmob[2]}) bei den übrigen"]
     u = urteil(mob, rmob)
-    teile.append({"LUECKE": "Lücke, Ursache offen → Betreiber-Testkauf per ChatGPT-App (dropship/CHATGPT-KANAL.md)",
+    teile.append({"LUECKE": "Lücke liegt laut Klaviyo-Einzelmessung 04.12. vor der E-Mail-Eingabe (mit E-Mail kauften 8/15) → dropship/CHATGPT-KANAL.md",
                   "OK": "kein Abstand", "ZU_WENIG": "zu wenig Kassen für ein Urteil"}[u])
     w = d.get("wochen") or []
     if len(w) >= 2:
@@ -170,21 +174,38 @@ def bericht(d, jetzt):
     zeit = dt.datetime.fromtimestamp(jetzt, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     z = ["# ChatGPT-Kanal — Trichter und Lücke (Messgerät `automation/chatgpt_kanal_messen.py`)", "",
          f"Stand {zeit}. ShopifyQL `sessions`, nur Menschen (`human_or_bot_session = 'human'`), Quelle `utm_source = 'chatgpt.com'` gegen alle übrigen (NULL zählt zu «übrige»).", "",
-         "Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen — aber nur etwa jede fünfte mobile Kasse endet",
-         "mit einem Kauf (übrige: jede zweite). Kleine Zahlen (Kassen im Bereich 20–30): ein Hinweis, kein Beweis.", ""]
+         "Lesart: ChatGPT bringt rund die Hälfte der echten Besucher und legt doppelt so oft in den Warenkorb wie alle anderen. Dass nur etwa jede fünfte mobile Kasse mit einem",
+         "Kauf endet (übrige: jede zweite), ist laut Einzelmessung (Klaviyo, Abschnitt unten) KEIN Zahlungsfehler: ChatGPT-Besucher, die ihre E-Mail eingeben, kaufen so oft wie alle",
+         "(8 von 15). Der Verlust liegt vor der E-Mail-Eingabe. Kleine Zahlen (Kassen im Bereich 20–30): ein Hinweis, kein Beweis.", ""]
     z += tab(f"{d['tage']} Tage", d["chat"], d["rest"]) + [""] + tab("60 Tage", d["chat60"], d["rest60"]) + [""]
     z += ["### Wochen (Sitzungen ChatGPT, letzte = laufende Woche)", "", "`" + " / ".join(str(x) for x in d["wochen"]) + "`", "",
-          "## Was die Lücke sein kann (nicht belegt)", "",
-          "1. **In-App-Browser der ChatGPT-App:** Shopify beschreibt ChatGPT als Entdeckungskanal; bezahlt wird im Online-Shop, auch im In-App-Browser. Zahlungswege mit",
-          "   App-Wechsel (TWINT) oder Weiterleitung (Klarna) könnten dort stocken. Belegt ist nur: Apple Pay und Google Pay gingen bei ChatGPT-Käufen (3 von 9 bezahlten).",
-          "2. **Kalte Käuferinnen:** nach der Empfehlung wird noch nach Preis, Lieferzeit, Bewertungen gesucht; der unbekannte Shop verliert gegen bekannte.",
+          "## Einzel-Kassen (Klaviyo, gemessen 04.12.): die Lücke liegt vor der E-Mail-Eingabe", "",
+          "Quelle: Klaviyo-Ereignisse «Checkout Started» (Metrik XhnJPv) und «Placed Order» (W7XTVD), 04.10.–03.12., verbunden über das Kassen-Token (`$extra.token` = `$extra.checkout_token`);",
+          "Herkunft aus `$extra.full_landing_site` (`utm_source=chatgpt.com` = ChatGPT, `srsltid`/`utm_source=google` = Google, `/cart/c/` = Shop-App-Link). «Checkout Started» entsteht",
+          "erst, wenn die E-Mail eingegeben ist — gezählt werden also Kassen, die den ersten Schritt schon hinter sich haben.", "",
+          "| Quelle | Kassen mit E-Mail | Bestellungen | Rate |", "|---|---:|---:|---:|",
+          "| ChatGPT | 15 | 8 | 53 % |", "| Google | 7 | 6 | 86 % |", "| Shop-App-Link | 3 | 3 | 100 % |",
+          "| direkt / unbekannt (Landeseite `/`) | 25 | 9 | 36 % |",
+          "| sonst (Warenkorb-Links, einzelne Seiten) | 22 | 4 | 18 % |", "| zusammen | 72 | 30 | 42 % |", "",
+          "13 der 22 «sonst»-Kassen stammen vom 13.10.: Warenkorb-Links mit immer denselben Variantenpaaren, keine Bestellung (wahrscheinlich Eigentests); dazu je zwei Kassen am 24.10. und",
+          "02.11. mit gleichem Wert. Ohne diese 17 liegt die Quote bei 30 von 55 (55 %). Gegenprobe: alle 30 Bestellungen haben so eine Kasse (0 ohne) — der Strom ist vollständig.", "",
+          "30-Tage-Fenster ChatGPT: ShopifyQL zählt 24 Kassen (22 mobil), davon hatten 11 eine E-Mail, 5 endeten mit einem Kauf — das sind die 5 echten ChatGPT-Bestellungen; ShopifyQL",
+          "zählt die Käufe also richtig, die «Kasse erreicht» aber auch Besuche, die nie eine Adresse tippen. Die 7 ChatGPT-Kassen mit E-Mail ohne Kauf (CHF 19.90 bis 255.20, zusammen",
+          "CHF 520) sind Fälle für die Abbruch-Mail (Klaviyo-Nachmessung 11.12.).", "",
+          "Rezept (nur über den Klaviyo-Konnektor möglich, kein Skript): `get_events` mit `equals(metric_id,\"XhnJPv\"),greater-or-equal(datetime,<Start>)`, `fields_event` =",
+          "`datetime`, `event_properties.$value`, `event_properties.Item Count`, `event_properties.$extra.token`, `event_properties.$extra.full_landing_site`,",
+          "`event_properties.$extra.referring_site`, `page_size` 500, `sort` -datetime; dasselbe mit `W7XTVD` und `$extra.checkout_token`/`$extra.name` für die Bestellungen;",
+          "verbinden über die ersten 8 Zeichen des Tokens, Herkunft aus `full_landing_site`.", "",
+          "## Was vor der E-Mail passieren kann (nicht belegt)", "",
+          "1. **Kasse ohne Kaufabsicht:** die ChatGPT-Karten führen mit einem Tipp in die Kasse; wer nur schauen wollte, geht, bevor er die Adresse tippt. Das ist kein Fehler im Shop.",
+          "2. **In-App-Browser der ChatGPT-App:** Shopify bezahlt dort (Apple Pay und Google Pay gingen bei ChatGPT-Käufen, 3 von 9 bezahlten); ohne gespeicherte Wallet muss am Handy alles",
+          "   getippt werden. Wer die E-Mail einmal eingegeben hat, kauft normal — ein Zahlungsproblem (TWINT-App-Wechsel, Klarna-Weiterleitung) ist damit nicht belegt.",
           "3. **Versandzuschlag:** unter CHF 50 kommen CHF 7.00 dazu (5 von 11 abgebrochenen Kassen seit 04.11. mit Kontaktdaten); der Warenkorb zeigt die Regel schon.", "",
-          "## Testkauf (3 Minuten, nur der Betreiber kann ihn machen)", "",
-          "ChatGPT-App auf dem Handy öffnen → «Rizinusöl Wickel Schweiz kaufen» (oder ein anderes Produkt aus dem Shop) fragen → den Link zu luxestyle.ch antippen →",
-          "Artikel in den Warenkorb → zur Kasse → bis zum Bezahlschritt gehen und notieren, WO es hakt (Seite lädt nicht, Zahlart fehlt, TWINT öffnet die App nicht, Warenkorb leer,",
-          "Preis überrascht). Danach dieselbe Kette in Safari/Chrome. Ein Unterschied zwischen beiden zeigt die Ursache.", "",
-          "## Nachmessen", "", "Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Nach jeder Änderung",
-          "(Theme, Testkauf-Fund) 14 Tage warten und `Kasse→Kauf mobil` neu lesen; erst ab etwa 40 mobilen Kassen ist der Abstand belastbar.", ""]
+          "## Testkauf (optional, 3 Minuten, nur der Betreiber kann ihn machen)", "",
+          "Nicht mehr dringend. Wer es trotzdem prüfen will: ChatGPT-App auf dem Handy → «Rizinusöl Wickel Schweiz kaufen» fragen → den Link zu luxestyle.ch antippen → Artikel in",
+          "den Warenkorb → zur Kasse → notieren, WO es hakt (Seite lädt nicht, Zahlart fehlt, TWINT öffnet die App nicht, Preis überrascht). Danach dieselbe Kette in Safari/Chrome.", "",
+          "## Nachmessen", "", "Verlauf: `dropship/_chatgpt_kanal_verlauf.tsv` (je Tag eine Zeile; Spalten Datum · ChatGPT S/W/K/B · mobil K/B · übrige mobil K/B). Am 18.12. den Klaviyo-Join",
+          "(Rezept oben) wiederholen und «Kassen mit E-Mail / ShopifyQL-Kassen» der ChatGPT-Besucher notieren; nach einer Änderung an der Kasse (Theme) 14 Tage warten.", ""]
     return "\n".join(z)
 
 
@@ -284,6 +305,10 @@ def selbsttest():
     finally:
         globals()["BERICHT"], globals()["VERLAUF"] = alt_b, alt_v
     pr("Bericht nennt Testkauf und Wochen", all(s in bericht(d, 0) for s in ("Testkauf", "6 / 31 / 90", "In-App-Browser")))
+    pr("Bericht nennt die Klaviyo-Einzelmessung (8 von 15 = 53 %, vor der E-Mail, Rezept mit beiden Metriken)",
+       all(s in bericht(d, 0) for s in ("Klaviyo", "| 15 | 8 | 53 % |", "vor der E-Mail-Eingabe", "XhnJPv", "W7XTVD", "| zusammen | 72 | 30 | 42 % |")))
+    pr("Zeile sagt «vor der E-Mail-Eingabe» und nicht mehr «Ursache offen»", "vor der E-Mail-Eingabe" in zeile(d) and "Ursache offen" not in zeile(d))
+    pr("Zeile: ohne Lücke (ZU_WENIG) keine Klaviyo-Aussage", "Klaviyo" not in zeile(dict(d, chat={"mobile": (557, 43, 10, 4)})))
 
     def ql_falsch(q):
         raise RuntimeError("Netz weg")
