@@ -60768,3 +60768,10 @@ gid://shopify/Product/16759675421063	schon-sauber	0
 gid://shopify/Product/16759671292295	schon-sauber	0
 gid://shopify/Product/16759667425671	schon-sauber	0
 gid://shopify/Product/16759659463047	schon-sauber	0
+gid://shopify/Product/16760186503559	schon-sauber	0
+gid://shopify/Product/16760186438023	schon-sauber	0
+gid://shopify/Product/16760186405255	alle-mit-text	-
+gid://shopify/Product/16760186372487	schon-sauber	0
+gid://shopify/Product/16760186339719	schon-sauber	0
+gid://shopify/Product/16760186306951	schon-sauber	0
+gid://shopify/Product/16760186012039	schon-sauber	0
