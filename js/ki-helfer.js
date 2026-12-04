@@ -238,7 +238,7 @@
     function verlaufZeigen() {
       var l = $("#verlauf"); l.innerHTML = ""; var v = verlauf();
       if (!v.length) { l.innerHTML = '<p class="kh-hinweis">Noch keine Entwürfe.</p>'; return; }
-      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = (vs.sync && e.g === 1 ? "★ " : "") + new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); gutZeigen(e.t, e.g); }; l.appendChild(b); });
+      v.forEach(function (e) { var b = document.createElement("button"); b.type = "button"; b.textContent = (vs.sync && e.g === 1 ? "★ " : "") + new Date(e.t).toLocaleString("de-CH") + " · " + TITEL[e.a] + " · " + e.i.slice(0, 60); b.onclick = function () { zeige(e.a === "ueberarbeiten" ? "werkzeug" : e.a); $("#werkzeug textarea").value = e.i; wz.zeigeErgebnis(e.o, e.a); gutZeigen(e.t, e.g); }; l.appendChild(b); });
     }
     function bausteine() { return (stand && stand.bausteine) || []; }
     function bausteineSpeichern(liste, meldung) {
