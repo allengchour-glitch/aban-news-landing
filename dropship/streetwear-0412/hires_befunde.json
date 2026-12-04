@@ -33,5 +33,125 @@
   "id": "gid://shopify/Product/15490614100353",
   "title": "Kapuzenpullover mit Blumenmuster und langen Ärmeln",
   "grund": "Detail-Ausschnitt (Kapuze) statt Gesamtbild, unscharf"
+ },
+ {
+  "idx": "t12",
+  "platz": 153,
+  "id": "gid://shopify/Product/15449159598465",
+  "title": "Vielseitiger Oversize Pullover für Damen",
+  "grund": "Freisteller: Hintergrund entfernt, Beine abgeschnitten (Bildproblem)",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t36",
+  "platz": 177,
+  "id": "gid://shopify/Product/15508353515905",
+  "title": "Retro Denimhemd im japanischen Stil für Herren",
+  "grund": "zwei überlappte Hemden, Marken-Etiketten im Bild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t50",
+  "platz": 191,
+  "id": "gid://shopify/Product/15483934245249",
+  "title": "Gedrucktes Hoodie",
+  "grund": "Detail-Ausschnitt («King» + Krone) statt Gesamtbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t72",
+  "platz": 213,
+  "id": "gid://shopify/Product/15478426272129",
+  "title": "Pullover mit Herz- und Pfoten-Print",
+  "grund": "Beschriftung «Sweatshirt Only» im Hauptbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t100",
+  "platz": 241,
+  "id": "gid://shopify/Product/15449067422081",
+  "title": "Kapuzen-Sweatshirt mit Leopardenmuster und Skelett-Print",
+  "grund": "Detail-Ausschnitt (Kapuze) statt Gesamtbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t104",
+  "platz": 245,
+  "id": "gid://shopify/Product/15448794005889",
+  "title": "Patchwork Denim Jacke für Herren",
+  "grund": "Ärmelmuster wie Goyard-Monogramm (Markenmuster-Verdacht)",
+  "marken_pruefen": true
+ },
+ {
+  "idx": "t107",
+  "platz": 248,
+  "id": "gid://shopify/Product/15449473778049",
+  "title": "Pullover mit Buchstaben-Stickerei",
+  "grund": "Aufdruck «UNUSED 64» (Marke UNUSED, Markenverdacht)",
+  "marken_pruefen": true
+ },
+ {
+  "idx": "t125",
+  "platz": 266,
+  "id": "gid://shopify/Product/15497472049537",
+  "title": "Besticktes Baumwoll-Leinen Hemd",
+  "grund": "Beschriftungen «Navy Blue» / «Water ice cream» im Hauptbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t130",
+  "platz": 271,
+  "id": "gid://shopify/Product/15454473224577",
+  "title": "Lockeres Herren-T-Shirt mit Aufdruck",
+  "grund": "Produkt winzig im Bild, Text unlesbar",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t132",
+  "platz": 273,
+  "id": "gid://shopify/Product/15474847285633",
+  "title": "Warhorse Print Freizeit-T-Shirt",
+  "grund": "Marken-Etikett und Schrift «GOODBRAND» im Bild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t136",
+  "platz": 277,
+  "id": "gid://shopify/Product/16655193440647",
+  "title": "Long Sleeve Sweatshirt mit Herz-Print & Sweatpants Set",
+  "grund": "Detail-Ausschnitt («Truck full of love») statt Gesamtbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t144",
+  "platz": 285,
+  "id": "gid://shopify/Product/15449150751105",
+  "title": "3D-Print V-Ausschnitt Sweatshirt für Damen",
+  "grund": "Weihnachtsbaum-Motiv (saisonal)",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t147",
+  "platz": 288,
+  "id": "gid://shopify/Product/15524898668929",
+  "title": "Hemd mit Rosendruck, Langarm, schmale Passform",
+  "grund": "Kragen-Etikett «ZEROYAA» (Fremdmarke im Bild)",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t156",
+  "platz": 297,
+  "id": "gid://shopify/Product/15524892836225",
+  "title": "T-Shirt mit Herzmuster und Strasssteinen",
+  "grund": "Beschriftungen «DETAIL-1/2» im Hauptbild",
+  "marken_pruefen": false
+ },
+ {
+  "idx": "t165",
+  "platz": 306,
+  "id": "gid://shopify/Product/15473627890049",
+  "title": "Vintage T-Shirt mit Print und Waschung",
+  "grund": "Aufdruck «nine inch nails» (Bandmarke/Lizenz)",
+  "marken_pruefen": true
  }
 ]

@@ -31,18 +31,23 @@ reihum nach Gruppen Hoodie / Hemd / Strick / Shirt / Jacke, A vor B, `collection
 Tag `look-streetwear-start` (48 Stücke der Stufe A, je Gruppe gedeckelt Hoodie 9 / Hemd 7 / Strick 8 / Shirt 8 / Jacke 5, Rest nach Gruppen gemischt) statt «alles mit `look-streetwear`». Stand der Ids: `stand_runde2.json`.
 Rückbau Runde 2: `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/runde2.py` (Tags der Runde 2 weg, Pool-Regel zurück auf `look-streetwear`).
 
-**Zweite Prüfung der Pool-Stücke in Hochauflösung** (450×560, 12 je Bogen; die 236-px-Bögen hatten Marken nicht gezeigt): 3 von 48 mussten raus — «Kapuzenpullover mit Letter-Graffiti-Print» (Supreme-Etikett im Kragen,
-Schrift-Grafik ein Supreme-Nachbau), «Hoodie mit Stickerei im New Chinese-Stil» (Louis-Vuitton-Tasche im Foto) und «Cartoon-Pullover für Herren» (markenähnliche Grafik, Marken-Kappe). Alle drei tragen weder
-`look-streetwear` noch `start-geprueft-0412` noch `look-streetwear-start` mehr; die beiden mit eigener Marke bekamen zusätzlich `marken-pruefen` (bestehender Mechanismus: `google_sperrtags_durchsetzen.py` nimmt sie
-aus dem Google-Kanal, Ware bleibt im Shop, Urteil Betreiber/Sitzung nach Bildprüfung, `marke_als_ware.py`). Pool danach 45.
+**Zweite Prüfung in Hochauflösung über das GANZE Regal** (450×560, 12 Stücke je Bogen; die 236-px-Bögen hatten Marken und Etiketten nicht gezeigt): 23 von 319 (7 %) mussten raus — 3 von 48 im Pool, 5 von 95 weiteren
+sichtbaren Plätzen, 15 von 176 im Rest. Gründe (je Stück `hires_befunde.json`: Id, Titel, Grund): Marken/Lizenz im Bild (Supreme-Etikett im Kragen, Louis-Vuitton-Tasche, Marken-Kappe, «GLFS»-, «ZEROYAA»-, «GOODBRAND»-Etikett,
+Hang-Tag + «Members Only», «nine inch nails», «UNUSED 64», Ärmelmuster wie Goyard), Lieferanten-Wasserzeichen «1688.com», Text-Overlays im Hauptbild («DETAIL-1/2», «Sweatshirt Only», «Navy Blue», «non-denim»),
+Detail-Ausschnitte statt Gesamtbild, Freisteller, Produkt winzig im Bild, Weihnachtsbaum-Motiv. Alle 23 tragen weder `look-streetwear` noch `start-geprueft-0412` noch `look-streetwear-start` mehr; die fünf mit erkennbarer
+Marke/Lizenz (Supreme-Kapuzenpullover, Cartoon-Pullover mit Marken-Kappe, Jacke mit Goyard-Muster, «UNUSED», «nine inch nails») bekamen zusätzlich `marken-pruefen` (bestehender Mechanismus: `google_sperrtags_durchsetzen.py`
+nimmt sie aus dem Google-Kanal, Ware bleibt im Shop; Urteil nach Bildprüfung, `marke_als_ware.py`). Die Produkte mit Wasserzeichen/Text-Overlay im Hauptbild sind ein Fall für den bestehenden Overlay-Weg (Merchant-Overlay,
+Nachmessung 05.12.). **Stand: Regal 296 Stücke, Pool 45.** Nicht gesichtet: die ~380 übrigen Pool-Kandidaten (Rest der 900, Punktzahl 2).
 
-**Texterkennung über das ganze Regal** (`marken_ocr.py`, Tesseract, normal + invertiert, Treffer gegen eine Markenliste mit Wortgrenzen, Selbsttest 16): reine TRIAGE — ein Treffer heisst «hinsehen», kein Treffer
-heisst nicht «frei von Marken» (kleine Etiketten, Logos ohne Schrift, Grafik-Schrift wird oft falsch gelesen). Ergebnis in `marken_ocr.json`.
+**Texterkennung — Positivkontrolle durchgefallen** (`marken_ocr.py`, Tesseract normal + invertiert, `OMP_THREAD_LIMIT=1`, Breite 800, fortsetzbar über `marken_ocr.jsonl`, Selbsttest 16): an den drei bekannten Marken-Fällen
+las sie 0, 0 und 2 Wörter und fand nichts; 81 von 316 Regal-Bildern ergaben kein einziges Wort. «0 Treffer» über das Regal sagt also nichts — für Schriftgrafik und kleine Etiketten ist das Verfahren kein Marken-Detektor.
+Neue Messgeräte immer erst an bekannten Fällen prüfen. (Ohne `OMP_THREAD_LIMIT=1` brauchte der Lauf mit 4 Arbeitern auf der belasteten Maschine über 10 Minuten statt einer.)
 
 **Sparmodus gegen Ultracode (Lehre):** Der Plan sah zwölf parallele Bild-Prüfer plus Hochauflösungs-Gegenprobe über rund 900 Kandidaten vor; der Workflow-Aufruf wurde vom Berechtigungssystem abgelehnt
-(Sparmodus des Betreibers vom 22.10.: keine Workflows/Unteragenten) und nicht umgangen. Die Sichtung lief deshalb allein in einem Durchgang ohne unabhängige Zweitprüfung — daher die Hochauflösungs-Nachprüfung des
-Pools und die Texterkennung. Wer ein zweites Paar Augen will, kann dem Betreiber die Freigabe für den Workflow-Aufruf vorschlagen.
+(Sparmodus des Betreibers vom 22.10.: keine Workflows/Unteragenten) und nicht umgangen. Die Sichtung lief deshalb allein; die Hochauflösungs-Durchgänge über das ganze Regal ersetzen die unabhängige Zweitprüfung nur
+teilweise (dieselbe Sicht, höhere Auflösung). Wer ein zweites Paar Augen will, kann dem Betreiber die Freigabe für den Workflow-Aufruf vorschlagen.
+
+**Nachschub:** 15 CJ-Suchaufträge am Ende von `automation/cj_search_queue.txt` (Grafik-/Streetwear-Motive, bewusst ohne Auto-Marken); neue Importe tragen die Regal-Tags nicht von selbst — Auswahl wieder per `pool_bauen.py` + Sichtung.
 
 **Offen / Betreiber:** Menü-Eintrag (nicht angefasst: `menuUpdate` ersetzt den ganzen Baum); weitere Stücke aufnehmen = Tag `look-streetwear` + `start-geprueft-0412` setzen (die Sammlung zieht sie von selbst,
 neue Stücke landen hinten; für die Startseite zusätzlich `look-streetwear-start`); Nachmessen: Besuche/Klicks auf `/collections/streetwear-grafik` und Bestellungen aus dieser Sammlung in 14 Tagen (18.12.).
-Nicht hochauflösend geprüft: die ~270 Regal-Stücke ausserhalb des Pools (nur 236-px-Sicht + Texterkennung).
