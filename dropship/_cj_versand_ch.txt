@@ -1731,3 +1731,4 @@ gid://shopify/Product/16756075102599	ok	Holzoptik-Uhrendreher für mechanische U
 gid://shopify/Product/15454384980353	ok	Tisch-Humidifikator mit Wasserspiel
 gid://shopify/Product/16743765344647	ok	Atmungsaktives Hundebett – Waschbare Hängematte
 gid://shopify/Product/16750085276039	ok	Kompakter Dokumentenscanner mit 900 DPI
+gid://shopify/Product/16756074840455	ok	LED-Skinenmaske mit 7 Farben
