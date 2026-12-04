@@ -70,3 +70,6 @@
 2026-11-29T13:22:12.268Z	farbenfrohe-aromatherapie-lampe-fur-schreibtis-334848	Schlaf & Aromatherapie	metricool:446397734	hype-jetzt	bild=roh
 2026-12-01T13:35:48.441Z	rhinestone-kalenderuhr-fur-herren-980864	Herrenmode Schweiz	metricool:449420924	bestseller	bild=roh
 2026-12-03T13:45:00.043Z	weisser-kapuzen-shearling-mantel-631600	Sommerkleider & Damenmode 2026	metricool:452574609	hype-jetzt	bild=roh
+2026-12-04T16:10:45.073Z	kurzarmliger-strickcardigan-mit-jacquardmuster-600400	Herrenmode Schweiz	metricool:454359590	streetwear-grafik	bild=2:3
+2026-12-04T16:10:55.969Z	langarmshirt-mit-druck-aus-polyester-606500	Herrenmode Schweiz	metricool:454359891	streetwear-grafik	bild=2:3
+2026-12-04T16:11:02.237Z	freizeitshirt-mit-patchwork-streifen-kurzarmli-629600	Herrenmode Schweiz	metricool:454360058	streetwear-grafik	bild=2:3
