@@ -416530,3 +416530,5 @@
 55879716798849	heben	19.90	20.90	15.90	2026-12-04	3d-farbverlauf-digital-print-hoodie-fur-damen-632000
 56159421202817	heben	26.90	29.90	23.24	2026-12-04	niedliches-prinzessin-wind-kissen-847360
 56159465931137	heben	26.90	29.90	23.96	2026-12-04	silikonform-fur-mousse-3er-set-e69065
+56169413476737	sperren	26.90	65.90	52.87	2026-12-04	3-teiliges-samt-bettwasche-set-fur-den-winter-15bcb2
+15512282628481	draft				2026-12-04	3-teiliges-samt-bettwasche-set-fur-den-winter-15bcb2
