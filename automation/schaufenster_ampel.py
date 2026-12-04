@@ -25,7 +25,43 @@ def gh(*args, timeout=180):
     return r.stdout
 
 
+BEHALTEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dropship", "_google_behalten_stand.json")
+
+
+def behalten_zeile(pfad=BEHALTEN, jetzt=None):
+    """Zeile zur Stufe «Nachfrage/Anlass» (04.12.2026, PR #3331; Schreiber google_behalten.py). Leer, wenn es nichts zu sagen gibt.
+    Pflichtlage: Regel auf main UND getaggte Produkte, die noch nicht zurück sind → Handstart «aufnehmen» im Workflow fällig."""
+    try:
+        b = json.load(open(pfad))
+    except (OSError, ValueError):
+        return ""
+    jetzt = jetzt or time.time()
+    try:
+        alter_h = (jetzt - datetime.strptime(b["stand"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp()) / 3600
+    except (KeyError, ValueError):
+        return "GOOGLE-BEHALTEN: Stand unlesbar ⚠️"
+    off = b.get("rueckkehr_offen")
+    if b.get("regel_auf_main") is True:
+        if b.get("abbruch"):
+            return f"GOOGLE-BEHALTEN: ⚠️ Schreiber bricht ab ({', '.join(b['abbruch'])}) — dropship/GOOGLE-BEHALTEN.md lesen"
+        if alter_h > 50:
+            return f"GOOGLE-BEHALTEN: ⚠️ Stand {alter_h:.0f} h alt (Schreiber lief nicht)"
+        if off:
+            return (f"GOOGLE-BEHALTEN: Regel auf main, {b.get('soll', '?')} Produkte getaggt, ⚠️ {off} warten auf den Handstart «aufnehmen» "
+                    "(Actions → Google-Schaufenster: erst plan, dann aufnehmen)")
+        return ""
+    if b.get("regel_auf_main") is False:
+        return f"GOOGLE-BEHALTEN: wartet auf den Merge von PR #3331 (Betreiber) — {b.get('soll', '?')} Kandidaten, {off if off is not None else '?'} kämen zurück"
+    return ""
+
+
 def main():
+    try:
+        z = behalten_zeile()
+        if z:
+            print(z)
+    except Exception as e:  # noqa: BLE001
+        print(f"GOOGLE-BEHALTEN: unklar ({str(e)[:60]})")
     try:
         st = json.load(open(STAND))
     except (OSError, ValueError):

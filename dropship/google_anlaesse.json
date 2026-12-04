@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Anlass-Fenster für das Tag google-behalten (automation/google_behalten.py, Google-Schaufenster-Stufe «Nachfrage/Anlass», PR #3331). Ein Eintrag = ein Anlass: id (a-z, 0-9, Bindestrich), von/bis (ISO, beide Tage eingeschlossen, höchstens 120 Tage), kollektionen (Handles; die Mitglieder tragen das Tag, solange das Fenster läuft), max (optional, Vorgabe 400, höchstens 1000). Das Fenster beginnt VOR dem Bestellschluss, weil Google nach dem Zurücklegen Stunden bis Tage braucht. Beispiel: {\"id\": \"valentinstag\", \"von\": \"2026-12-28\", \"bis\": \"2027-01-14\", \"kollektionen\": [\"valentinstag-geschenke\"], \"max\": 300}. Weihnachten 2026 bewusst NICHT: Kipptag Direktversand 09.12. (dropship/_anlass_hinweis.json).",
+  "anlaesse": []
+}
