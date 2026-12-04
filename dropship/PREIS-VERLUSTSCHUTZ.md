@@ -1,4 +1,4 @@
-# Preis-Verlustschutz — scharf 2026-12-04 16:06 UTC
+# Preis-Verlustschutz — scharf 2026-12-04 16:13 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
@@ -8,4 +8,4 @@ Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Frach
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Doppelwandiger Isolierbecher mit Strohhalm, 650  | 20.90 | 16.75 | **21.90** | 1.05× |
+| Weissrauschen-Schlafhilfe | 20.90 | 16.86 | **21.90** | 1.05× |
