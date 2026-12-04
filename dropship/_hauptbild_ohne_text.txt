@@ -60861,3 +60861,8 @@ gid://shopify/Product/16761089065351	umgestellt	8	gid://shopify/MediaImage/78359
 gid://shopify/Product/16761086378375	schon-sauber	0
 gid://shopify/Product/16761083396487	schon-sauber	0
 gid://shopify/Product/16761080742279	schon-sauber	0
+gid://shopify/Product/16761239994759	umgestellt	8	gid://shopify/MediaImage/78359847698823	gid://shopify/MediaImage/78359847960967
+gid://shopify/Product/16761238684039	schon-sauber	0
+gid://shopify/Product/16761236455815	schon-sauber	0
+gid://shopify/Product/16761233736071	schon-sauber	0
+gid://shopify/Product/16761231999367	schon-sauber	0
