@@ -468,6 +468,7 @@ def main():
             print(f"ABBRUCH {s}", flush=True)
         ctx["meldungen"] = meld + [f"ABBRUCH {s}" for s in stopp]
         bericht_schreiben(ctx)
+        print(f"PAUSE google_behalten: {len(stopp)} Sicherung(en) haben angeschlagen, nichts geschrieben (Aufseher kühlt eine Stunde; FORCE=1 hebt die Mengen-Sicherungen bewusst auf)", flush=True)
         sys.exit(2)
     if DRY:
         bericht_schreiben(ctx)
@@ -476,10 +477,14 @@ def main():
     ok, fehler, abgebrochen = schreibe(plan)
     bericht_schreiben(ctx)
     if abgebrochen:
+        print("PAUSE google_behalten: Shopify antwortete nicht mehr, der nächste Lauf macht idempotent weiter", flush=True)
         sys.exit(4)
-    print(f"{'FERTIG' if not fehler else 'TEIL'} google_behalten: soll {len(soll)} (Google {google_n}, Anlass {anlass_n}), geschrieben {ok}, Fehler {fehler}, "
-          f"Rückkehr offen {offen if offen is not None else '?'}", flush=True)
-    sys.exit(1 if fehler else 0)
+    if fehler:
+        print(f"TEIL google_behalten: geschrieben {ok}, Fehler {fehler}", flush=True)
+        print("PAUSE google_behalten: einzelne Produkte schlugen fehl, der nächste Lauf versucht sie erneut", flush=True)
+        sys.exit(1)
+    print(f"FERTIG google_behalten: soll {len(soll)} (Google {google_n}, Anlass {anlass_n}), geschrieben {ok}, Rückkehr offen {offen if offen is not None else '?'}", flush=True)
+    sys.exit(0)
 
 
 def selbsttest():
@@ -490,4 +495,10 @@ def selbsttest():
 if __name__ == "__main__":
     if "--selbsttest" in sys.argv:
         sys.exit(selbsttest())
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"PAUSE google_behalten: {type(e).__name__}: {str(e)[:200]} — nichts oder nur Teile geschrieben (idempotent), der Aufseher kühlt eine Stunde", flush=True)
+        sys.exit(4)
