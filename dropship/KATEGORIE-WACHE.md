@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T13:30Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T14:26Z
 
-Aktive gescannt: 18 · ohne Kategorie: 18 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
+Aktive gescannt: 9 · ohne Kategorie: 9 · heute gesetzt: 4 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,8 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- babybody-mit-rippmuster-66-90-cm-587328 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- leckmatte-aus-silikon-630100 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- baby-strampler-mit-kopfbandchen-sonnenblumen-p-020096 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- strickjacke-mit-stehkragen-und-batwing-armeln-633200 · Damenmode → Apparel & Accessories > Clothing
-- hundekauknochen-aus-plusch-mit-tiger-und-lowen-635500 · Spielzeug & Spiele → Toys & Games > Toys
+- damen-mantel-mit-rollkragen-aus-polyester-637700 · Damenmode → Apparel & Accessories > Clothing
+- rose-satin-kaftan-mit-rundhalsausschnitt-418432 · Damenmode → Apparel & Accessories > Clothing
+- madchen-outfit-set-mit-blumenmuster-462016 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- armelloses-langkleid-mit-ruckenausschnitt-483392 · Damenmode → Apparel & Accessories > Clothing
 
