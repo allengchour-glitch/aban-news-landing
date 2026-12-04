@@ -836,3 +836,20 @@
 #done search:sherpa fleece throw blanket
 #ohne-treffer 2026-11-26 search:compression packing cubes set
 #done search:canvas weekender bag
+# 2026-12-04 Betreiber «coole sachen aber in webshop sehe ich das ned» + «und viele mehr» (Pinterest-Digest: Grafik-Hoodies, Bambus-/Panda-Hemd, Sternen-Shirt, Kunstdruck): Streetwear-Regal `streetwear-grafik` hat 316 Stücke — Nachschub
+# für die nächste Auswahl (dropship/streetwear-0412/). KEINE Auto-/Marken-Motive (BMW/Porsche aus dem Screenshot = Markenrecht); Treffer mit Marken-Etikett fliegen in der Sichtung raus (marken_ocr.py).
+search:graphic print oversized hoodie men
+search:gothic graphic hoodie
+search:y2k graphic zip up hoodie
+search:angel wings print hoodie
+search:letter graffiti print sweatshirt
+search:vintage washed oversized t-shirt men
+search:acid wash oversized t-shirt
+search:chinese style embroidery shirt men
+search:panda embroidery t-shirt
+search:bamboo print short sleeve shirt men
+search:star print oversized t-shirt
+search:harajuku graphic sweatshirt
+search:patchwork embroidery hoodie
+search:art illustration print t-shirt men
+search:retro varsity jacket men

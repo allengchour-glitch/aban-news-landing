@@ -17,6 +17,8 @@ import concurrent.futures as cf, io, json, os, re, subprocess, sys, tempfile, ti
 HIER = os.path.dirname(os.path.abspath(__file__))
 URL = "https://au3j0y-hq.myshopify.com/admin/api/2025-10/graphql.json"
 HANDLE = "streetwear-grafik"
+BREITE = os.environ.get("OCR_BREITE", "800")
+JSONL = os.path.join(HIER, "marken_ocr.jsonl")   # je Stueck eine Zeile, sofort geschrieben -> ein Neustart des Containers verliert nichts
 
 # Markenliste: Wortgrenzen, kleingeschrieben. Mehrwort-Marken mit Leerzeichen; Kuerzel (lv, ck, ck) bewusst NUR als ganzes Wort.
 MARKEN = [
@@ -93,7 +95,8 @@ def lesen(png):
             im = ImageOps.invert(Image.open(png).convert("L"))
             pfad = png + ".inv.png"
             im.save(pfad)
-        r = subprocess.run(["tesseract", pfad, "stdout", "--psm", "11", "-l", "eng"], capture_output=True, text=True, timeout=90)
+        r = subprocess.run(["tesseract", pfad, "stdout", "--psm", "11", "-l", "eng"], capture_output=True, text=True, timeout=120,
+                           env={**os.environ, "OMP_THREAD_LIMIT": "1"})
         texte.append(r.stdout)
     return "\n".join(texte)
 
@@ -103,7 +106,7 @@ def pruefe(p):
     if not u:
         return {"id": p["id"], "title": p["title"], "fehler": "kein Bild"}
     try:
-        roh = urllib.request.urlopen(u + ("&" if "?" in u else "?") + "width=1100", timeout=40).read()
+        roh = urllib.request.urlopen(u + ("&" if "?" in u else "?") + "width=" + BREITE, timeout=40).read()
         with tempfile.TemporaryDirectory() as td:
             f = os.path.join(td, "b.png")
             from PIL import Image
@@ -118,19 +121,35 @@ def pruefe(p):
 def main():
     if "--selbsttest" in sys.argv:
         sys.exit(1 if selbsttest() else 0)
+    os.nice(5)
     tok = open("/tmp/cj_shop_token.txt").read().strip()
     ps = mitglieder(tok)
-    print("Mitglieder:", len(ps))
-    with cf.ThreadPoolExecutor(4) as ex:
-        res = list(ex.map(pruefe, ps))
+    fertig = {}
+    if os.path.exists(JSONL):
+        for z in open(JSONL, encoding="utf-8"):
+            try:
+                r = json.loads(z)
+            except ValueError:
+                continue
+            if not r.get("fehler"):
+                fertig[r["id"]] = r
+    offen = [p for p in ps if p["id"] not in fertig]
+    print(f"Mitglieder {len(ps)} · schon gelesen {len(fertig)} · offen {len(offen)}", flush=True)
+    with cf.ThreadPoolExecutor(4) as ex, open(JSONL, "a", encoding="utf-8") as out:
+        for i, r in enumerate(ex.map(pruefe, offen), 1):
+            out.write(json.dumps(r, ensure_ascii=False) + "\n")
+            out.flush()
+            if not r.get("fehler"):
+                fertig[r["id"]] = r
+            if i % 25 == 0:
+                print(f"  {i}/{len(offen)}", flush=True)
+    imregal = {p["id"] for p in ps}
+    res = [fertig[i] for i in fertig if i in imregal]
     json.dump(res, open(os.path.join(HIER, "marken_ocr.json"), "w"), ensure_ascii=False, indent=1)
-    fehl = [r for r in res if r.get("fehler")]
     hits = [r for r in res if r.get("treffer")]
-    print(f"geprueft {len(res)} · Treffer {len(hits)} · Fehler {len(fehl)}")
+    print(f"gelesen {len(res)} von {len(ps)} · Treffer {len(hits)}", flush=True)
     for r in hits:
-        print(" ·", r["id"].split("/")[-1], "|", r["title"][:60], "|", ", ".join(r["treffer"]))
-    for r in fehl[:10]:
-        print(" ! FEHLER", r["id"].split("/")[-1], r["fehler"])
+        print(" ·", r["id"].split("/")[-1], "|", r["title"][:60], "|", ", ".join(r["treffer"]), flush=True)
 
 
 if __name__ == "__main__":
