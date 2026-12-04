@@ -51,3 +51,21 @@ teilweise (dieselbe Sicht, höhere Auflösung). Wer ein zweites Paar Augen will,
 
 **Offen / Betreiber:** Menü-Eintrag (nicht angefasst: `menuUpdate` ersetzt den ganzen Baum); weitere Stücke aufnehmen = Tag `look-streetwear` + `start-geprueft-0412` setzen (die Sammlung zieht sie von selbst,
 neue Stücke landen hinten; für die Startseite zusätzlich `look-streetwear-start`); Nachmessen: Besuche/Klicks auf `/collections/streetwear-grafik` und Bestellungen aus dieser Sammlung in 14 Tagen (18.12.).
+
+## Ganz oben auf der Startseite («weiter verbessern, das in startseite rein», 04.12. ~15:40 UTC)
+
+**Messung vorher:** Die Zeile stand als fünfte Reihe unter dem Hero (nach «Trends entdecken», «Winterzeit. Geschenkzeit.», «Weihnachtszauber», «Warm durch den Winter», rund 27 % der Seitenlänge); auf dem Handy
+liegen davor die 16 Einkaufswelt-Kacheln von «Was passt zu dir?» (zwei Spalten, acht Reihen). Vier Karten, kaum zu finden.
+
+**Gebaut** (`oben.py`, Trockenlauf Vorgabe, `LIVE=1`; Sicherungen `theme_backup/*.vor-streetwear-oben-0412`, Prüfsummen `stand_oben.json`):
+1. **Erste Kachel in «Was passt zu dir?»**: «Streetwear und Grafik» (Schlüssel `luxe_home.categories.streetwear`, de/fr/en), zwei Spalten breit (Handy volle Breite, Seitenverhältnis 2:1; Desktop 2,7:1), Bild = Collage aus acht
+   einzeln gesichteten Stücken als Sammlungsbild (`kollage_stand.json`, MediaImage 78363130495367, 1600×800; Quellen: Patchwork-Smiley, Koi/Pagode, Freiheitsstatue/Skelett, Frosch-Pilz, Sushi, Herz-gegen-Hirn, Renaissance,
+   Dick-Katze). Der Rest der Kacheln bleibt unverändert (16 + 1 breite = 18 Plätze, auf dem Handy aufgehend).
+2. **Reihe direkt unter «Trends entdecken»** (vor dem Saison-Block): neues Snippet `snippets/lx-edit-streetwear.liquid`, **acht** Karten statt vier (Handy: seitlich wischen; Desktop: zwei Reihen à vier,
+   `--lx-edit-columns:4`), Fenster 16 aus `startseite-pool-streetwear`, alle vier Stunden ein anderes (`lx-rot-start`), gleiche Karte/Sperrliste (`lx-rot-ok`, Ausnahme `start-geprueft`). Aufruf in
+   `sections/luxe-edit-home.liquid` vor `lx_winter_collection`; die alte Zeile `streetwear|streetwear-grafik|streetwear` ist aus `lx_edit_groups` entfernt (sonst doppelt).
+3. Die Sammlung `streetwear-grafik` hat jetzt ein Bild (vorher keines) — es erscheint auch im Kopf der Sammlungsseite und in Vorschauen.
+
+**Rückbau:** `ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/oben.py` (spielt Abschnitt + drei Sprachdateien zurück und löscht das Snippet; bricht ab, wenn der Abschnitt seither verändert wurde), danach — falls gewünscht —
+`ZURUECK=1 LIVE=1 python3 dropship/streetwear-0412/theme.py` für die ursprüngliche Reihe weiter unten (Reihenfolge: erst `oben.py`, dann `theme.py`).
+**Prüfen:** Shopifys Edge-Cache liefert Theme-Änderungen erst nach einigen Minuten aus (`?cb=…` hilft nicht); Firecrawl (`maxAge:0`) am Abschnitt `#lx-edit-streetwear` und an der ersten Kachel `data-category-handle="streetwear-grafik"`.
