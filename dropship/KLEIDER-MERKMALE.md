@@ -1,18 +1,17 @@
-# Kleider-Merkmale Länge/Ärmel (2026-12-03 16:45 UTC, SCHARF)
+# Kleider-Merkmale Länge/Ärmel (2026-12-04 12:46 UTC, SCHARF)
 
 Werkzeug `automation/kleider_merkmale.py`. Filter einschalten: Search & Discovery → Filter → «Rock-/Kleiderlänge», «Ärmellänge».
 
 | Zustand | Produkte |
 |---|---:|
-| skirt- ohne Titelwort | 3016 |
-| skirt- schon gesetzt | 1148 |
-| skirt- → midi | 1 |
-| skirt- → mini | 1 |
-| sleeve ohne Titelwort | 7713 |
-| sleeve schon gesetzt | 2632 |
+| skirt- ohne Titelwort | 3071 |
+| skirt- schon gesetzt | 1150 |
+| skirt- → maxi | 2 |
+| sleeve ohne Titelwort | 7805 |
+| sleeve schon gesetzt | 2651 |
 | sleeve uneindeutig | 4 |
-| sleeve → aermellos | 3 |
+| sleeve → aermellos | 2 |
 | sleeve → kurz | 6 |
-| sleeve → lang | 9 |
-| sleeve → spaghetti | 1 |
-| **geschrieben** | 21 (Fehler 0) |
+| sleeve → lang | 10 |
+| sleeve → traegerlos | 2 |
+| **geschrieben** | 22 (Fehler 0) |
