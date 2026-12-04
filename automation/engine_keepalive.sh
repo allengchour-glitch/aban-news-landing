@@ -833,6 +833,9 @@ if [ -f /tmp/_secret_neustart_autostart ] && [ "${VORRANG:-0}" = 0 ]; then
   bash "$REPO/automation/autostart.sh" 2>&1 | grep -E "gestartet|abgelehnt" | head -5
 fi
 timeout 240 python3 "$REPO_AUTO/schaufenster_ampel.py" 2>/dev/null || echo "SCHAUFENSTER: unklar (Skript-Fehler)"   # 27.11.: GMC-Schaufenster (origin/main) — Log nur je neuem Lauf
+# 04.12.2026 (Betreiber «viel besser machen alles»): ChatGPT ist die GRÖSSTE Quelle echter Besucher (653 von 1'307 Sitzungen/30 T) — Trichter und die Lücke Kasse→Kauf
+# (mobil 18 % gegen 50 % der übrigen), höchstens alle 6 h neu gemessen (3 ShopifyQL-Abfragen), ⚠️ nur wenn der Verkehr einbricht. Bericht dropship/CHATGPT-KANAL.md.
+[ -f "$REPO_AUTO/chatgpt_kanal_messen.py" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null | tr -d '\n')" timeout 150 python3 "$REPO_AUTO/chatgpt_kanal_messen.py" 2>/dev/null || echo "CHATGPT: unklar (Messung abgebrochen)"; }
 echo "STAND: $(zaehle cj_runner) CJ-Runner, Aufseher=$(zaehle_aufseher)"
 
 # 💾 Snapshot-Rewind-Erkennung (25.08.2026, 4× an einem Morgen): Der Container stellt beim

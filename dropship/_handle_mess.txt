@@ -273,3 +273,4 @@ gid://shopify/Product/16739508879751	genuine-leder-portemonnaie-weinrot-622300	g
 gid://shopify/Product/15448960434561	15er-set-reise-schmuckkastchen-aus-pu-leder-461889	reise-schmuckkastchen-mit-reissverschluss-im-15er-set-461889	301
 gid://shopify/Product/16745074327943	leder-crossbody-umhangetasche-fur-herren-926784	kunstleder-crossbody-umhangetasche-fur-herren-926784	301
 gid://shopify/Product/16751468642695	schachbrett-crossbody-leder-tasche-fur-herren-587776	schachbrett-crossbody-kunstleder-tasche-fur-herren-587776	301
+gid://shopify/Product/16756491714951	casual-lederschuhe-fur-herren-flacher-absatz-5a4020	casual-kunstlederschuhe-fur-herren-flacher-absatz-5a4020	301

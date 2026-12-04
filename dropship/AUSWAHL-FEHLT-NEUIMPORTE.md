@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 10:53 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 13:33 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 113 · **57 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 47, teilweise: 6, keine: 4; Preisspanne > 2×: 17) · 1 CJ-Variante: 56 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 121 · **65 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 55, teilweise: 6, keine: 4; Preisspanne > 2×: 16) · 1 CJ-Variante: 56 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -11,6 +11,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundekühlweste für Sommer (`hundekuhlweste-fur-sommer-559872`) | 60 | 60 | 3.91–10.51 | 29.90 | Orange-S, Orange-M, Orange-L, Orange-XL |
 | Schal aus künstlicher Kaschmir – 70×200 cm (`schal-aus-kunstlicher-kaschmir-70-200-cm-602100`) | 51 | 19 | 2.44–2.44 | 16.90 | 1 Red-70x200cm, 2 Milky White-70x200cm, 3 Khaki-70x200cm, 4 Pink-70x200cm |
 | Vertikaler Uhrenbeweger aus Holz (`vertikaler-uhrenbeweger-aus-holz-617600`) | 36 | 36 | 37.33–210.94 | 411.90 | US-Black  brown-0200E, US-Black  brown-0400E, US-Black  brown-0600E, US-Black-0200E |
+| Naturstein Aromatherapie-Tablett – 25 cm × 12 cm (`naturstein-aromatherapie-tablett-25-cm-12-cm-639500`) | 24 | 24 | 8.85–18.92 | 56.90 | Natural Cave Stone-25x12cm, Natural Cave Stone-30x15cm, Natural Cave Stone-25x25cm, Natural Cave Stone-30x20cm |
 | Suede-Leder Schlüsselhülle für Porsche (`suede-leder-schlusselhulle-fur-porsche-612300`) | 23 | 19 | 6.94–6.94 | 16.90 | A2156 Tundra Green, A2938 Dark Gray, A2940 Brown, A2969 Orange |
 | Magnetische Bausteine Set (`magnetische-bausteine-set-666ad9`) | 22 | 19 | 3.38–28.28 | 80.90 | 119 piece set, 145 pieces, 234 pieces, 148pieces |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
@@ -23,15 +24,17 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Messenger Tasche für Damen (`messenger-tasche-fur-damen-4f0a1f`) | 9 | 9 | 3.08–4.55 | 16.90 | blue, grey, purple, black |
 | Portabler Baby-Organizer mit mehreren Fächern (`portabler-baby-organizer-mit-mehreren-fachern-627000`) | 9 | 9 | 2.76–2.76 | 16.90 | Animal World, Whale, Forest, Leaves |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
-| LED-Photonen-Maske für Hautaufhellung (`led-photonen-maske-fur-hautaufhellung-657024`) | 9 | 9 | 6.14–24.0 | 57.90 | White gift box-USB, Pink gift box-USB, Golden gift box-USB, White without bag-USB |
 | Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`) | 8 | 8 | 2.35–3.56 | 17.90 | Red bronze-A5, Green bronze-A6, Silver-A6, Deep red-A5 |
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
+| Wasserdichte Aufbewahrungstasche für nasse und trockene Wäsche (`wasserdichte-aufbewahrungstasche-fur-nasse-und-607000`) | 8 | 8 | 5.54–7.64 | 22.90 | Silver-42X14.3X56cm, Silver-0.5mmPVC, Black-42X14.3X56cm, Black-0.5mmPVC |
+| USB-Wärmeschal mit Massagefunktion (`usb-warmeschal-mit-massagefunktion-e438e1`) | 7 | 7 | 6.8–6.8 | 16.90 | Purple1, Red, White, Brown |
 | Sporttasche aus Nylon – Hand-/Schulter-/Cross-Body-Trage (`sporttasche-aus-nylon-hand-schulter-cross-body-a6bc0f`) | 6 | 6 | 6.33–6.92 | 24.90 | Pink, Blue, Purple, Green |
 | Geweckter Aufbewahrungskorb aus Baumwolle (`geweckter-aufbewahrungskorb-aus-baumwolle-631200`) | 6 | 6 | 11.81–11.81 | 69.90 | Yellow Flower Black Basket-39 x 49 x 65cm, White Flower Gray Basket-39 x 49 x 65cm, White And Yellow Basket-39 x 49 x 65cm, White And Gray Laundry Basket-39 x 49 x 65cm |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
+| Leckmatte aus Silikon (`leckmatte-aus-silikon-630100`) | 6 | 6 | 2.76–2.76 | 16.90 | Purple, Light Blue, Sky Blue, Brown |
 | Kabellose Tischlampe mit Qi-Ladefunktion (`kabellose-tischlampe-mit-qi-ladefunktion-edeb79`) | 5 | 5 | 10.11–13.51 | 37.90 | Silver, Black, Pink, Advanced Black |
 | Business-Füllfederhalter (`business-fullfederhalter-b2623f`) | 5 | 0 | 2.44–2.44 | 16.90 | Tiger wood-0.7mm, Ebony-0.7mm, Rosewood-0.7mm, Branch Sandalwood-0.7mm |
 | Wasserlösliche Buntstifte – 2B, B, 5B, 3B, H, 4B (`wasserlosliche-buntstifte-2b-b-5b-3b-h-4b-07636a`) | 5 | 0 | 3.46–17.78 | 41.90 | 12colors, 48colors, 36colors, 72colors |
@@ -41,19 +44,22 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
-| Beauty Salon Hautpflege-Set 10 ml × 6 (`beauty-salon-hautpflege-set-10-ml-6-226880`) | 5 | 5 | 3.96–8.56 | 17.90 | Bochromatic Factor, Blue Copper Peptide, Polypeptide, Astaxanthin |
+| Dreiteiliges Set: Mütze, Schal und Handschuhe (`dreiteiliges-set-mutze-schal-und-handschuhe-721216`) | 5 | 5 | 6.14–6.14 | 19.90 | Red, Yellow, Black, Pink |
 | Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`) | 4 | 4 | 2.33–2.33 | 16.90 | Bule, Yellow, White, Pink |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`) | 4 | 4 | 2.48–3.25 | 33.90 | White Single Layer, Orange Single Layer, White Double Layer, Orange Double Layer |
-| Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`) | 3 | 3 | 2.5–4.1 | 16.90 | 72 holes, 48 holes, 36 holes |
+| Feuchtigkeitsdichter Aufbewahrungsbehälter 20 L (`feuchtigkeitsdichter-aufbewahrungsbehalter-20-615500`) | 4 | 4 | 3.3–3.69 | 33.90 | Coffee Color-Without Wheels, Coffee Color-With Wheels, White-Without Wheels, White-With Wheels |
+| Keramik-Box für Butter und Küchenwerkzeuge (`keramik-box-fur-butter-und-kuchenwerkzeuge-610200`) | 4 | 4 | 5.27–5.73 | 28.90 | Red Butter Box, Pink Butter Box, Red Tool Barrel, Pink Tool Barrel |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
-| Volumen-Glätteisen mit Mehrfach-Temperatur (`volumen-glatteisen-mit-mehrfach-temperatur-674200`) | 3 | 3 | 6.25–6.25 | 21.90 | US, EU, UK |
+| Gemüseschneider mit 3-Klingen-Spiralschneider (`gemuseschneider-mit-3-klingen-spiralschneider-12d6aa`) | 3 | 3 | 9.2–9.2 | 33.90 | Green, Red, Blue |
+| Hundekauknochen aus Plüsch mit Tiger- und Löwenmotiv (`hundekauknochen-aus-plusch-mit-tiger-und-lowen-635500`) | 3 | 3 | 10.94–10.94 | 21.90 | Pull Ring Crocodile, Pull Ring Lion, Pull Ring Tiger |
+| Kauspielzeug Schlauchfussball für Hunde (`kauspielzeug-schlauchfussball-fur-hunde-620000`) | 3 | 3 | 2.54–2.54 | 16.90 | Blue, Purple, Green |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
@@ -63,3 +69,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
+| Antikdruck Schals für Damen – Sonnen- und Winteraccessoire (`antikdruck-schals-fur-damen-sonnen-und-wintera-705728`) | 2 | 2 | 3.28–3.28 | 16.90 | Grey, Navy |
+| Schneidebrett mit Saftrinne aus Holz (`schneidebrett-mit-saftrinne-aus-holz-505344`) | 2 | 2 | 28.89–40.85 | 70.90 | Maple-Square, Black Walnut-Square |
