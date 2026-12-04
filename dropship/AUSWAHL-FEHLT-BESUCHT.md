@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 08:37 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 09:43 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 265 · **36 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 26, teilweise: 7, keine: 3; Preisspanne > 2×: 8) · 1 CJ-Variante: 227 · ohne Antwort: 2
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 263 · **34 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 24, teilweise: 7, keine: 3; Preisspanne > 2×: 8) · 1 CJ-Variante: 227 · ohne Antwort: 2
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -28,7 +28,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | ROCKBROS Velo Frontlicht USB-Ladefunktion (`rockbros-velo-frontlicht-usb-ladefunktion-0d243e`) | 8 | 7 | 5.15–23.68 | 20.90 | LUMEN TD-100, R31000-1000lumens bright headlights, D31000-1000lumens bright headlights, LUMEN BC02-700 |
 | DIY Stickset mit 50 Garnfarben (`diy-stickset-mit-50-garnfarben-cb3e23`) | 7 | 0 | 2.57–7.17 | 21.90 | 136pcs, 10pcs, 12pcs, Set AC177 |
 | Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion (`auto-montierbarer-5g-gps-tracker-mit-aufnahmef-634300`) | 6 | 6 | 4.9–9.8 | 18.90 | Enhanced Version-Cloud Storage, Deluxe Edition-Cloud Storage, Permanent Version-Cloud Storage, Endurance Edition-Cloud Storage |
-| Minimalistischer Ring aus Silber mit geometrischer Form (`minimalistischer-ring-aus-silber-mit-geometris-601500`) | 6 | 6 | 8.03–8.95 | 17.90 | 18K Gold-6, 18K Gold-7, 18K Gold-8, White Gold Color-6 |
 | Webteppich mit Leoparden-Motiv (`sofabett-mit-modernem-muster-617500`) | 6 | 6 | 5.51–9.12 | 28.90 | Earrings Girl-130x160cm, Female Newspaper Reader-130x160cm, Pink Panther-130x160cm, Shell-130x160cm |
 | MN78 RC Rock Crawler 1:12 (`mn78-rc-rock-crawler-1-12-640960`) | 6 | 5 | 29.15–33.36 | 71.90 | Blue-one, Blue-two, Blue-three, Silver-one |
 | Fischschuppen-Entferner (`fischschuppen-scraper-c60881`) | 5 | 4 | 0.04–1.88 | 15.90 | 20x5.5cm-GreenA, 20x5.5cm-Blue, 16x5.5x4.2cm-white, 16x5.5x4.2cm-blue |
@@ -40,5 +39,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Multifunktionales Silikon-Wärmepad (`multifunktionales-silikon-warmepad-625400`) | 3 | 3 | 14.93–14.93 | 50.90 | EU230V Dark Blue 60 X38cm, US110V Beige 60x38cm, US110V Dark Blue 60 X38cm |
 | Elektrischer Gemüseschneider Multifunktional – Schneiden, Reiben & Hobeln (`elektrischer-gemuseschneider-multifunktional-schneiden-reiben-hobeln`) | 2 | 0 | 11.87–12.44 | 74.90 | White with adapter-220V US, Green-USB |
 | Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`) | 2 | 2 | 6.1–18.34 | 43.90 | Set, Black |
-| Geometrische Metall-Disc Layered Halskette (`geometrische-metall-disc-layered-halskette-602400`) | 2 | 2 | 2.37–2.61 | 21.90 | 01 Gold 7602, 02 Gold 7608 |
 | Mini Akku-Kettensäge 4 Zoll (`mini-akku-kettensage-4-zoll-905088`) | 2 | 2 | 14.17–14.17 | 69.90 | AU, US |

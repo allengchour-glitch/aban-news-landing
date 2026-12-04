@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 04:42 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 09:44 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 108 · **56 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 6, keine: 4; Preisspanne > 2×: 16) · 1 CJ-Variante: 52 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 116 · **61 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 49, teilweise: 7, keine: 5; Preisspanne > 2×: 17) · 1 CJ-Variante: 55 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -41,18 +41,20 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | Mehrschichtiger Kochtopf 26 cm aus Edelstahl (`mehrschichtiger-kochtopf-26-cm-aus-edelstahl-795776`) | 5 | 5 | 12.53–26.38 | 59.90 | Gold-26cm, Rose Gold-26cm, Steel color-26cm, Symphony0-26cm |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
+| Beauty Salon Hautpflege-Set 10 ml × 6 (`beauty-salon-hautpflege-set-10-ml-6-226880`) | 5 | 5 | 3.96–8.56 | 17.90 | Bochromatic Factor, Blue Copper Peptide, Polypeptide, Astaxanthin |
 | Grosses Cartoon-Notizbuch mit Magnetverschluss (`grosses-cartoon-notizbuch-mit-magnetverschluss-c59a74`) | 4 | 4 | 2.33–2.33 | 16.90 | Bule, Yellow, White, Pink |
 | Taktische MOLLE-Waistbag für Outdoor (`taktische-molle-waistbag-fur-outdoor-637000`) | 4 | 4 | 6.77–6.77 | 21.90 | Black-27X19X6cm, Khaki-27X19X6cm, Army Green-27X19X6cm, Dark Night Camouflage-27X19X6cm |
 | LED-Photon-Hautgerät mit RF-Technik (`led-photon-hautgerat-mit-rf-technik-2826d5`) | 4 | 4 | 6.63–7.34 | 25.90 | Default, Set1, Pink, Black |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Eier Aufbewahrungsbox einlagig, Lebensmittel-Kunststoff (`eier-aufbewahrungsbox-einlagig-lebensmittel-ku-622400`) | 4 | 4 | 2.48–3.25 | 33.90 | White Single Layer, Orange Single Layer, White Double Layer, Orange Double Layer |
-| Bartpflege-Set mit Öl, Creme, Bürste & Zubehör (`bartpflege-set-mit-ol-creme-burste-zubehor-1c4031`) | 4 | 4 | 6.48–6.48 | 18.90 | 1 style, 3 style, 4 style, 2 style |
 | Stofftasche mit 72 Löchern – 95×19,5 cm (`stofftasche-mit-72-lochern-95-19-5-cm-b56909`) | 3 | 3 | 2.5–4.1 | 16.90 | 72 holes, 48 holes, 36 holes |
 | Elektrische Dumpling-Maschine (`elektrische-dumpling-maschine-542976`) | 3 | 3 | 4.36–8.62 | 33.90 | Electric dumpling machine-USB, Electric dumpling machine 2PC-USB, English version-USB |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
+| Gasbehälter-Luftbefeuchter mit USB (`gasbehalter-luftbefeuchter-mit-usb-d0371c`) | 3 | 0 | 5.07–5.07 | 16.90 | Pink, Blue, White |
+| Aufladbarer Augenmassagegerät mit Luftdruck (`aufladbarer-augenmassagegerat-mit-luftdruck-e4eeb1`) | 3 | 1 | 27.22–27.22 | 51.90 | White, Black, Pink |
 | Wassergetriebene Rotationsreinigungsbürste (`wassergetriebene-rotationsreinigungsburste-3c3f9f`) | 2 | 2 | 2.63–5.03 | 23.90 | Black2pcs, Black |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
@@ -62,3 +64,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
+| Delfin-Form Elektro-Schwimmball mit Musik und Licht (`delfin-form-elektro-schwimmball-mit-musik-und-610800`) | 2 | 2 | 3.11–3.11 | 19.90 | 3375B Pink Dolphin-Factory Version, 3375B Yellow Dolphin-Factory Version |
+| Elektrische Gesichtsreinigungsbürste mit Feuchtigkeitscreme (`elektrische-gesichtsreinigungsburste-mit-feuch-c30da8`) | 2 | 2 | 14.62–14.62 | 26.90 | Blue, White |
+| Beauty-Instrument zur Akne-Marken-Reparatur (`beauty-instrument-zur-akne-marken-reparatur-563136`) | 2 | 2 | 4.35–4.35 | 16.90 | Silver, Rose Gold |

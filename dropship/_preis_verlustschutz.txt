@@ -417444,3 +417444,17 @@
 56126169743745	heben	22.90	23.90	18.61	2026-12-04	freizeit-hemd-langarm-kariert-baumwolle-slim-f-624900
 56126169907585	heben	22.90	23.90	18.44	2026-12-04	freizeit-hemd-langarm-kariert-baumwolle-slim-f-624900
 56126169940353	heben	22.90	23.90	18.61	2026-12-04	freizeit-hemd-langarm-kariert-baumwolle-slim-f-624900
+56129940423041	heben	26.90	27.90	21.61	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940455809	heben	26.90	28.90	22.59	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940488577	heben	26.90	28.90	22.59	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940554113	heben	26.90	27.90	22.27	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940619649	heben	26.90	27.90	22.10	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940685185	heben	26.90	27.90	22.27	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940717953	heben	26.90	27.90	21.61	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940783489	heben	26.90	27.90	22.10	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940849025	heben	26.90	27.90	21.94	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940881793	heben	26.90	27.90	21.94	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940947329	heben	26.90	28.90	22.43	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129940980097	heben	26.90	27.90	21.78	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129941045633	heben	26.90	28.90	22.43	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
+56129941078401	heben	26.90	27.90	21.78	2026-12-04	bequeme-kindersandalen-mit-weicher-sohle-2a812c
