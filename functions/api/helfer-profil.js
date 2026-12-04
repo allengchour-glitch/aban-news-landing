@@ -12,8 +12,9 @@ function stand(k) {
   return { plan: k.plan, planName: p.name, aufgaben: p.aufgaben, limit: p.limit, genutzt: n, status: k.status, aktiv: aktiv(k), profil: k.profil || {}, bausteine: bausteineBereinigen(k.bausteine) };
 }
 export async function onRequestGet({ request, env }) {
-  const { k, fehler } = await laden(request, env); if (fehler) return fehler;
-  await aboPruefen(env, k);
+  const { k: geladen, fehler } = await laden(request, env); if (fehler) return fehler;
+  const k = await aboPruefen(env, geladen);
+  if (!k) return json({ ok: false, fehler: "Zugang ungültig. Bitte «Zugang wiederherstellen» benutzen.", anmelden: true }, 401);
   return json({ ok: true, ...stand(k) });
 }
 export async function onRequestPost({ request, env }) {

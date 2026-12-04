@@ -86,15 +86,20 @@ export async function kontoAusSchluessel(env, request) {
 // Abo-Status höchstens stündlich bei Stripe nachlesen; Stripe nicht erreichbar -> letzter Stand gilt bis 24 h.
 export async function aboPruefen(env, k, { fetchFn = fetch, jetzt = Date.now() } = {}) {
   if (k.aboStand && jetzt - k.aboStand < 3600e3) return k;
-  try {
-    const r = await stripeGet(env, `/subscriptions/${encodeURIComponent(k.abo)}`, { fetchFn });
-    if (r.ok && r.j && r.j.status) {
-      k.status = r.j.status; k.plan = planAusAbo(r.j) || k.plan; k.aboStand = jetzt; await kontoSchreiben(env, k); return k;
-    }
-    if (r.status === 404) { k.status = "canceled"; k.aboStand = jetzt; await kontoSchreiben(env, k); return k; }
-  } catch {}
-  if (!k.aboStand || jetzt - k.aboStand > 24 * 3600e3) k.status = "unbekannt";
-  return k;
+  let r;
+  try { r = await stripeGet(env, `/subscriptions/${encodeURIComponent(k.abo)}`, { fetchFn }); } catch {}
+  // Während Stripe antwortet, können Profil, Nutzung oder Zugang schon geändert sein.
+  // Nur Abo-Felder in die frisch gelesene Fassung übernehmen; KV ist nicht atomar.
+  const aktuell = await kontoLesen(env, k.kunde);
+  if (!aktuell || aktuell.kunde !== k.kunde || aktuell.abo !== k.abo || aktuell.tokHash !== k.tokHash
+      || await env.HELFER_KV.get("tok:" + k.tokHash) !== k.kunde) return null;
+  if (r && r.ok && r.j && r.j.status) {
+    aktuell.status = r.j.status; aktuell.plan = planAusAbo(r.j) || aktuell.plan; aktuell.aboStand = jetzt;
+    await kontoSchreiben(env, aktuell); return aktuell;
+  }
+  if (r && r.status === 404) { aktuell.status = "canceled"; aktuell.aboStand = jetzt; await kontoSchreiben(env, aktuell); return aktuell; }
+  if (!aktuell.aboStand || jetzt - aktuell.aboStand > 24 * 3600e3) aktuell.status = "unbekannt";
+  return aktuell;
 }
 export const aktiv = (k) => AKTIV.includes(k.status);
 
