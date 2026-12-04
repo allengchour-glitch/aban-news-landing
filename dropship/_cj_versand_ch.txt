@@ -1727,3 +1727,7 @@ gid://shopify/Product/16752585867655	ok	Stein-Aufbewahrungsschale Pandora 40×30
 gid://shopify/Product/16748936888711	ok	Zeichentablett A30 mit 10×6 Zoll Zeichenfläche
 gid://shopify/Product/16744285569415	nicht-versendbar	Minimalistische Tischlampe mit Stoffabdeckung
 gid://shopify/Product/16742284165511	ok	Unterspülen-Organizer aus Eisen – Ausziehbarer Aufbewahrungskorb
+gid://shopify/Product/16756075102599	ok	Holzoptik-Uhrendreher für mechanische Uhren
+gid://shopify/Product/15454384980353	ok	Tisch-Humidifikator mit Wasserspiel
+gid://shopify/Product/16743765344647	ok	Atmungsaktives Hundebett – Waschbare Hängematte
+gid://shopify/Product/16750085276039	ok	Kompakter Dokumentenscanner mit 900 DPI
