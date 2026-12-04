@@ -63,13 +63,19 @@ try {
         }, verf.options);
         await warte(2500);
         z.nachWahl = await lesen(p);
-        const vor = await p.evaluate(() => fetch('/cart.js').then((x) => x.json()).then((c) => c.item_count)).catch(() => -1);
+        const zaehle = () => p.evaluate(() => fetch('/cart.js').then((x) => x.json()).then((c) => c.item_count)).catch(() => -1);
+        // (a) Tipp auf die Kaufleiste: bei VORGEWÄHLTER Variante springt sie nur zur Auswahl (Absicht vom 03.12.: nie still die erste Variante einlegen) → 0 erwartbar
+        const vor = await zaehle();
         const stick = p.locator('sticky-add-to-cart [ref="addToCartButton"]').first();
-        const kauf = (await stick.isVisible().catch(() => false)) ? stick : p.locator('product-form-component [ref="addToCartButton"]').first();
-        await kauf.click({ timeout: 8000 }).catch((e) => fehler.push('Klick2: ' + e.message.slice(0, 80)));
+        if (await stick.isVisible().catch(() => false)) { await stick.click({ timeout: 8000 }).catch((e) => fehler.push('Klick Leiste: ' + e.message.slice(0, 80))); await warte(2500); }
+        z.warenkorbUeberLeiste = { vor, nach: await zaehle() };
+        // (b) Haupt-Kaufknopf im Produktformular (ins Bild holen, dann klicken) — der eigentliche Kaufweg
+        const kauf = p.locator('product-form-component [ref="addToCartButton"]').first();
+        await kauf.scrollIntoViewIfNeeded().catch(() => {}); await warte(800);
+        await kauf.click({ timeout: 8000 }).catch((e) => fehler.push('Klick Kaufknopf: ' + e.message.slice(0, 80)));
         await warte(3000);
-        const nach = await p.evaluate(() => fetch('/cart.js').then((x) => x.json()).then((c) => c.item_count)).catch(() => -1);
-        z.warenkorb = { vor, nach };
+        const nach = await zaehle();
+        z.warenkorb = { vor: z.warenkorbUeberLeiste.nach, nach };
         // Warenkorbseite: Cookie-Banner offen (frischer Kontext), «Zur Kasse» frei?
         if (nach > 0) {
           await warte(10000);

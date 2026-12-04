@@ -1,0 +1,39 @@
+{
+ "gemessen": "2026-12-04T01:00Z",
+ "werkzeug": "dropship/theme-reibung-0312/pruefen_live.mjs",
+ "gerät": "Handy 390x844, echter Browser (tools/browser.mjs), luxestyle.ch live",
+ "kaufleiste": {
+  "produkt": "/products/led-wasserwellen-projektionsleuchte-677504",
+  "variantenwahl_sichtbar_px_vorher": 0,
+  "nach_tipp_px": 704,
+  "von_px": 720,
+  "pickerTop_nach_tipp": 72
+ },
+ "warenkorb": {
+  "ueber_leiste_bei_vorgewaehlter_variante": {
+   "vor": 0,
+   "nach": 0
+  },
+  "ueber_haupt_kaufknopf": {
+   "vor": 0,
+   "nach": 1
+  },
+  "cart_add_js_status": 200,
+  "alte_datei_gleiches_ergebnis": true
+ },
+ "warenkorbseite_banner": {
+  "http": 200,
+  "banner_top_bottom": [
+   0,
+   46
+  ],
+  "zur_kasse_top_bottom": [
+   801,
+   853
+  ],
+  "frei_von_5_messpunkten": 5,
+  "vorher_frei_von_5": 0,
+  "style_block_im_html": true
+ },
+ "js_fehler": []
+}
