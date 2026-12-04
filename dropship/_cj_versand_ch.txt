@@ -1742,3 +1742,6 @@ gid://shopify/Product/16750909882759	ok	Leder-Umhängetasche für Herren – Dun
 gid://shopify/Product/15502900756865	ok	Motor Reparatur Werkzeug-Set für Land Rover
 gid://shopify/Product/16604933718407	ok	Outdoor Faltwagen
 gid://shopify/Product/16743518667143	ok	Pixel-Display Rucksack für Schule
+gid://shopify/Product/16743524467079	ok	Erhöhtes, wasserabweisendes Hundebett M
+gid://shopify/Product/16744962621831	ok	Holzpendel mit LED-Licht – 15 W Soft Light
+gid://shopify/Product/16750908834183	ok	Marble Tray mit mehrfarbigem Agate-Boden
