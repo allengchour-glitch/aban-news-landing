@@ -103,3 +103,4 @@ CJWC296729301AZ	2026-12-04	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 CJWL296735501AZ	2026-12-04	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJWC296744501AZ	2026-12-04	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJYD273139901AZ	2026-12-04	schnitt 3: UNGEEIGNET: kein sauberes Material (kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+FC03CE06-A7FA-4788-80C9-31A9F1225631	2026-12-04	HOOK 2.32 < 3.0
