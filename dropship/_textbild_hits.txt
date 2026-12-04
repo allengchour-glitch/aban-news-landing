@@ -19479,3 +19479,9 @@ gid://shopify/Product/16759866491271	14->0	Familien-Set: Eltern- und Kind-Tops i
 gid://shopify/Product/16759869997447	32->2	Weihnachtsbaum-Schneemann-Rock
 gid://shopify/Product/16760186405255	92->1	Bartpflege-Set mit Öl, Creme, Bürste & Zubehör
 gid://shopify/Product/16760306434439	8->1	Baby Schlafsack mit Cartoon-Print
+gid://shopify/Product/16760306499975	12->0	Weihnachtliches Baby-Body mit langen Ärmeln
+gid://shopify/Product/16760306565511	11->0	Baby-Body mit Dreiecksmuster
+gid://shopify/Product/16760306663815	18->0	Bunte Kurzarm-Shorts mit Regenbogenprint
+gid://shopify/Product/16760306860423	65->0	Lidschatten-Palette mit zehn Farbtönen
+gid://shopify/Product/16760306893191	89->0	Spitzen-Umstandsrock mit Hohem Taillenschnitt
+gid://shopify/Product/16760309252487	8->0	Kurzärmliger Baby-Strampler aus Baumwolle
