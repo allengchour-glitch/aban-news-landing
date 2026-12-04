@@ -1,7 +1,7 @@
 name: Büro-Zentrale (Planung, Prüfung, Obsidian)
 on:
-  schedule:
-    - cron: '20 */6 * * *'
+  # Kein eigener Zeitplan (Repo-Regel: ein Cron, höchstens 1x täglich): tages-update.yml ruft diesen Workflow auf.
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:

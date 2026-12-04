@@ -249,6 +249,11 @@ jobs:
       trocken: false
     secrets: inherit
 
+  buero-zentrale:
+    if: always()
+    uses: ./.github/workflows/buero-zentrale.yml
+    secrets: inherit
+
   buero-pflege:
     # Nutzt den bestehenden Tages-Cron; kein zusätzlicher Zeitplan.
     needs: ki-news
