@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 02:18 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 04:42 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-01` · gemessen 103 · **54 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 44, teilweise: 6, keine: 4; Preisspanne > 2×: 14) · 1 CJ-Variante: 49 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-01` · gemessen 108 · **56 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 6, keine: 4; Preisspanne > 2×: 16) · 1 CJ-Variante: 52 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -23,6 +23,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Messenger Tasche für Damen (`messenger-tasche-fur-damen-4f0a1f`) | 9 | 9 | 3.08–4.55 | 16.90 | blue, grey, purple, black |
 | Portabler Baby-Organizer mit mehreren Fächern (`portabler-baby-organizer-mit-mehreren-fachern-627000`) | 9 | 9 | 2.76–2.76 | 16.90 | Animal World, Whale, Forest, Leaves |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
+| LED-Photonen-Maske für Hautaufhellung (`led-photonen-maske-fur-hautaufhellung-657024`) | 9 | 9 | 6.14–24.0 | 57.90 | White gift box-USB, Pink gift box-USB, Golden gift box-USB, White without bag-USB |
 | Notizbuch Tree of Life (`notizbuch-tree-of-life-9b0fe3`) | 8 | 8 | 2.35–3.56 | 17.90 | Red bronze-A5, Green bronze-A6, Silver-A6, Deep red-A5 |
 | Uhrenbox aus Leder – 1–3 Uhren (`uhrenbox-aus-leder-1-3-uhren-611600`) | 8 | 7 | 7.99–13.89 | 25.90 | Light Brown-Double Watch Box, Light Brown-Triple Watch Box, Dark Coffee Brown-Double Watch Box, Dark Coffee Brown-Triple Watch Box |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
@@ -60,3 +61,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Multifunktions-Obstsaftpresse aus Edelstahl (`multifunktions-obstsaftpresse-aus-edelstahl-11a649`) | 2 | 2 | 16.46–19.33 | 53.90 | Rose gold, Space silver |
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
+| Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |

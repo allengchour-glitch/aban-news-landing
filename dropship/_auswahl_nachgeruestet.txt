@@ -4124,3 +4124,4 @@
 16756032995719	Farbe:5:5	2026-12-03	geometrischer-cashmere-schal-130x150-cm-63bdc9
 16757113618823	Farbe:2:2	2026-12-03	pluschiger-kaustab-fur-hund-gerauschaktiv-629500
 16758115271047	Farbe:2:2	2026-12-03	perlenbrosche-mit-gold-zirkon-akzent-2c70f0
+16760186405255	Modell:4:4	2026-12-04	bartpflege-set-mit-ol-creme-burste-zubehor-1c4031
