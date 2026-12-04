@@ -225,6 +225,43 @@ FARBE_EN = {"schwarz":"black","weiss":"white","rot":"red","blau":"blue","gruen":
 
 
 AUSGELISTET = "⛔ bei CJ AUSGELISTET (1602002) — nicht lieferbar: Ersatz (z. B. Fortura) oder Rückerstattung, Produkt → DRAFT"
+# 04.12.2026 (#1053): 16900500 = CJ-Punkte-Topf leer. Die Variantensuche meldete dann «variantSku … bei CJ nicht gefunden» (die Antwort
+# trägt data=null) — ein Fehlalarm, der zu «Kunde erstatten» verleiten kann; die Fracht-Stufe kannte den Fall seit dem 27.11. schon.
+PUNKTE_KNAPP = "CJ-Punkte knapp (16900500) — nächster Lauf"
+
+
+def punkte_knapp(d):
+    """True, wenn CJ wegen leerem Punkte-Topf abweist (Code 16900500 / «Insufficient API points») — KEINE Aussage über die Ware."""
+    return isinstance(d, dict) and (str(d.get("code")) == "16900500" or "Insufficient API points" in str(d.get("message") or ""))
+
+
+VORRANG_SEK = 200          # so lange bleiben die CJ-Punkte-Verbraucher angehalten (automation/cj_bestell_vorrang.sh)
+VORRANG_SAMMELN_SEK = 90   # so lange sammelt der Topf Punkte (~1 je Sekunde), bevor der Lauf einmal wiederholt wird
+
+
+def vorrang_und_wiederholen():
+    """04.12.2026 (#1053): CJ-Punkte-Topf leer, obwohl eine BEZAHLTE Kundenbestellung wartet (Grind, Backfills und Lagerabgleich ziehen jeden
+    nachfliessenden Punkt weg; der Topf füllt sich nur mit ~1 Punkt/s, eine Bestellung braucht ~20). Statt bis zum Reset (00:00 UTC) zu warten:
+    Verbraucher kurz anhalten, Punkte sammeln, EINEN Lauf wiederholen (CJ_VORRANG_WIEDERHOLT verhindert Schleifen), Verbraucher freigeben.
+    Handlauf am 04.12.: LX1053 stand 2 Minuten nach dem Anhalten. → True, wenn der Wiederholungslauf stattfand."""
+    skript = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cj_bestell_vorrang.sh")
+    if SELBSTTEST or not os.path.exists(skript):
+        return False
+    print(f"  ⏸️ Bestell-Vorrang: CJ-Punkte knapp → Verbraucher {VORRANG_SEK} s anhalten, {VORRANG_SAMMELN_SEK} s sammeln, Lauf einmal wiederholen", flush=True)
+    try:
+        r = subprocess.run(["bash", skript, str(VORRANG_SEK)], capture_output=True, text=True, timeout=60)
+        zeilen = (r.stdout or "").strip().splitlines()
+        print("   " + (zeilen[-1] if zeilen else "(keine Ausgabe)"), flush=True)
+        if r.returncode != 0:
+            return False          # z. B. 3 Anhalte-Läufe in der letzten Stunde → nächster regulärer Lauf
+        time.sleep(VORRANG_SAMMELN_SEK)
+        subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, CJ_VORRANG_WIEDERHOLT="1"), timeout=600)
+        return True
+    except Exception as ex:
+        print(f"   ⚠️ Bestell-Vorrang gescheitert ({type(ex).__name__}: {str(ex)[:80]}) — nächster regulärer Lauf", flush=True)
+        return False
+    finally:
+        subprocess.run(["bash", skript, "--weiter"], capture_output=True, text=True, timeout=30)
 
 
 def zuordnung_vid(sku):
@@ -274,6 +311,8 @@ def vid_fuer(sku, variant_title):
     if zv and not s.upper().startswith("CJ"):
         # Nicht-CJ-SKU mit freigegebenem Ersatz (Kristall-Set #1020): Variante direkt per vid, Auslistung prüfen.
         d = cj(f"/api2.0/v1/product/variant/queryByVid?vid={urllib.parse.quote(zv)}")
+        if punkte_knapp(d):
+            return None, PUNKTE_KNAPP
         v = d.get("data") if isinstance(d.get("data"), dict) else None
         if v and (v.get("vid") or "").upper() == zv.upper():
             chk = cj(f"/api2.0/v1/product/query?pid={v.get('pid')}")
@@ -293,6 +332,8 @@ def vid_fuer(sku, variant_title):
         if not SKU_FORM_B.fullmatch(vsku):
             return None, f"SKU «{s}» passt zu keinem CJ-Schema"
         d = cj(f"/api2.0/v1/product/query?variantSku={urllib.parse.quote(vsku)}")
+        if punkte_knapp(d):
+            return None, PUNKTE_KNAPP
         if str(d.get("code")) == "1602002":
             return None, AUSGELISTET
         data = d.get("data")
@@ -308,9 +349,13 @@ def vid_fuer(sku, variant_title):
     # 27.09.2026 (#1019): variant/query liefert auch für AUSGELISTETE Produkte noch Varianten — LX1019 wurde angelegt,
     # CJ lehnte erst beim Übergeben ab («Produkt entfernt»). Deshalb zuerst product/query: 1602002 = ausgelistet.
     chk = cj(f"/api2.0/v1/product/query?pid={m.group(1)}")
+    if punkte_knapp(chk):
+        return None, PUNKTE_KNAPP
     if str(chk.get("code")) == "1602002":
         return None, AUSGELISTET
     d = cj(f"/api2.0/v1/product/variant/query?pid={m.group(1)}")
+    if punkte_knapp(d):
+        return None, PUNKTE_KNAPP
     vs = d.get("data") or []
     if not vs:
         return None, "keine-variante-bei-cj"
@@ -548,6 +593,7 @@ def main(host=None):
     print(f"offene bezahlte Bestellungen: {len(bestellungen)} | schon angelegt: {len(done)} | DRY={DRY} | "
           f"Rechner: {'Server (legt sofort an)' if server else f'Cloud (wartet {CLOUD_WARTE_MIN:.0f} min)'}", flush=True)
 
+    punkte_gesehen = False        # 04.12.2026 (#1053): Punkte-Topf leer bei einer wartenden Bestellung → Bestell-Vorrang nach der Schleife
     for o in bestellungen:
         nr = o["name"].lstrip("#")
         if o["name"] in done:
@@ -610,6 +656,10 @@ def main(host=None):
             produkte.append({"vid": v["vid"], "quantity": li["quantity"]})
             ware_usd += float(v.get("variantSellPrice") or 0) * li["quantity"]
             time.sleep(0.5)
+        if fehler and PUNKTE_KNAPP in fehler:
+            print(f"  {o['name']}: {PUNKTE_KNAPP}", flush=True)
+            punkte_gesehen = True
+            continue
         if fehler:
             print(f"  {o['name']}: ⚠️ {fehler}", flush=True)
             melde(f"{o['name']}-variante", f"⚠️ Bestellung {o['name']}: Variante nicht gefunden", f"{fehler[:180]}")
@@ -624,6 +674,7 @@ def main(host=None):
         opts = fracht(produkte, land)
         if opts is None:
             print(f"  {o['name']}: CJ-Punkte knapp (16900500) — nächster Lauf", flush=True)
+            punkte_gesehen = True
             continue
         if not opts:
             print(f"  {o['name']}: ⚠️ keine Versandoption nach {land}", flush=True)
@@ -696,6 +747,9 @@ def main(host=None):
                   f"Tippen → CJ → Bestellungen → LX{nr} → {sd} → Pay."
                   + (" (CJ-Liste nach der Anlage nicht lesbar — Doppel-Prüfung macht cj_zahlung_offen.)" if staemme is None else ""))
         time.sleep(1)
+    f.close()
+    if punkte_gesehen and not DRY and not os.environ.get("CJ_VORRANG_WIEDERHOLT"):
+        vorrang_und_wiederholen()
 
 
 def selbsttest_cj_einmal():
@@ -729,13 +783,51 @@ def selbsttest_cj_einmal():
     return fehler
 
 
+def selbsttest_punkte():
+    """04.12.2026 (#1053): vid_fuer() mit gefälschtem cj() — «Insufficient API points» darf NIE als «nicht gefunden» durchgehen,
+    eine echte leere Antwort aber weiterhin. Kein Netz."""
+    g = globals()
+    alt = g["cj"]
+    leer = {"code": 16900500, "result": False, "message": "Insufficient API points. Used today: 157430, Remaining: 0, Required: 10", "data": None}
+    echt_leer = {"code": 200, "result": True, "message": "Success", "data": {"variants": []}}
+    ok200 = {"code": 200, "result": True, "message": "Success", "data": {}}
+    faelle = [  # (Name, Antworten je Aufruf der Reihe nach, SKU, soll Fehler-Teil, soll Aufrufe)
+        ("Form b: Punkte leer → PUNKTE_KNAPP", [leer], "CJNS220155703CX", PUNKTE_KNAPP, 1),
+        ("Form b: echte leere Antwort bleibt «nicht gefunden»", [echt_leer], "CJNS220155703CX", "bei CJ nicht gefunden", 1),
+        ("Form a: product/query leer → PUNKTE_KNAPP", [leer], "CJ-1234567890123", PUNKTE_KNAPP, 1),
+        ("Form a: variant/query leer → PUNKTE_KNAPP", [ok200, leer], "CJ-1234567890123", PUNKTE_KNAPP, 2),
+        ("Form a: variant/query echt leer bleibt «keine-variante»", [ok200, {"code": 200, "data": []}], "CJ-1234567890123", "keine-variante-bei-cj", 2),
+    ]
+    fehler = 0
+    try:
+        for name, antworten, sku, soll, soll_n in faelle:
+            aufrufe = []
+
+            def fake(path, body=None, einmal=False):
+                aufrufe.append(path)
+                return antworten[len(aufrufe) - 1] if len(aufrufe) <= len(antworten) else {"code": 200, "data": {}}
+            g["cj"] = fake
+            v, err = vid_fuer(sku, None)
+            ok = v is None and soll in (err or "") and len(aufrufe) == soll_n
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} vid_fuer(): {name}: Fehler={str(err)[:60]!r} Aufrufe={len(aufrufe)}")
+    finally:
+        g["cj"] = alt
+    for d, soll in ((leer, True), ({"code": "16900500"}, True), ({"code": 200, "message": "Insufficient API points left"}, True),
+                    (echt_leer, False), ({}, False), (None, False)):
+        ok = punkte_knapp(d) is soll
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} punkte_knapp({str(d)[:40]}) → {soll}")
+    return fehler
+
+
 def selbsttest():
     """13.10.2026 (Hetzner-Plan Schritt 3): main() mit gefälschtem CJ/Shopify/Push — KEIN echter Aufruf, kein Push.
     Je Fall: Rechner, Alter der Shopify-Bestellung, was die CJ-Liste beim 1./2./3. Lesen zeigt (3. = nach der Anlage),
     Antwort von createOrderV2 → angelegt ja/nein, Ledger-Zeile, Text im Log, Push (Titel-Teil, mit Zahllink ja/nein)."""
     import tempfile, io, contextlib
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen")}
     jetzt = dt.datetime.now(dt.timezone.utc)
     SV, CL = "ubuntu-4gb-nbg1-1", "vm"
     EIGEN = {"orderNum": "LX9001", "cjOrderId": "SDTESTLX9001", "orderId": "SDTESTLX9001", "orderStatus": "UNPAID"}
@@ -771,8 +863,15 @@ def selbsttest():
          ZAHL, "CJBJPFMZ00313-S0482A813 STYLE-Q10PCS"),
         ("Fremd-SKU «fortura-1234» bleibt «anderer Lieferant»", SV, 1, [], None, None, OK200, False, None, "keine CJ-Artikel (anderer Lieferant)", None,
          "fortura-1234"),
+        # 04.12.2026 (#1053): Punkte-Topf leer bei der Variantensuche → nichts anlegen, NICHT «Variante nicht gefunden» melden (kein Push)
+        ("CJ-Punkte knapp bei der Variantensuche → still auf den nächsten Lauf, Bestell-Vorrang EINMAL", SV, 1, [], None, None, OK200, False, None,
+         "CJ-Punkte knapp (16900500)", None, "CJNS220155703CX", (None, PUNKTE_KNAPP), True),
+        ("CJ-Punkte knapp bei der Fracht → Bestell-Vorrang EINMAL", SV, 1, [], None, None, OK200, False, None,
+         "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, True, None),
+        ("Punkte knapp, aber Wiederholungslauf (CJ_VORRANG_WIEDERHOLT) → KEIN Vorrang (keine Schleife)", SV, 1, [], None, None, OK200, False, None,
+         "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, False, None, True),
     ]
-    fehler = selbsttest_cj_einmal()
+    fehler = selbsttest_cj_einmal() + selbsttest_punkte()
     # 20.10.2026: Zeichensatz/Länge der variantSku (Form b)
     for sku, soll in (("CJYDQXHB00011-BROWN-39", True), ("CJBJPFMZ00313-S0482A813 STYLE-Q10PCS", True), ("CJJZGJSD00802-7.5X7.5CM-Q4PCS", True),
                       ("CJ" + "X" * 70, True), ("CJ" + "X" * 90, False), ("CJ;DROP", False), ("CJ/../x", False), ("ab", False)):
@@ -783,6 +882,11 @@ def selbsttest():
         for fall in faelle:
             name, host, alter, liste1, liste2, liste3, antwort, soll_an, soll_ledger, soll_text, soll_push = fall[:11]
             fall_sku = fall[11] if len(fall) > 11 else "CJ-1234567890123"
+            fall_vid = fall[12] if len(fall) > 12 and fall[12] is not None else ({"vid": "V1", "variantSellPrice": 5}, None)
+            fall_vorrang = fall[13] if len(fall) > 13 else False
+            fall_fracht = fall[14] if len(fall) > 14 else [{"logisticName": "CJPacket", "logisticPrice": 6.0, "logisticAging": "6-10"}]
+            fall_wiederholt = fall[15] if len(fall) > 15 else False
+            vorrang_aufrufe = []
             lesungen, angelegt, pushes = [liste1, liste2, liste3], [], []
 
             def fake_cj(path, body=None, einmal=False):
@@ -811,17 +915,21 @@ def selbsttest():
                                                                     "variantTitle": None}]}}
             ledger = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt"); ledger.close()
             g.update(cj=fake_cj, offene_bestellungen=lambda: [bestellung], token_pruefen=lambda: True,
-                     vid_fuer=lambda sku, vt: ({"vid": "V1", "variantSellPrice": 5}, None),
-                     fracht=lambda p, land="CH": [{"logisticName": "CJPacket", "logisticPrice": 6.0, "logisticAging": "6-10"}],
+                     vid_fuer=lambda sku, vt, _v=fall_vid: _v,
+                     fracht=lambda p, land="CH", _f=fall_fracht: _f,
+                     vorrang_und_wiederholen=lambda: vorrang_aufrufe.append(1) or True,
                      LEDGER=ledger.name, DRY=False,
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((titel, text, klick)))
             log = io.StringIO()
+            if fall_wiederholt:
+                os.environ["CJ_VORRANG_WIEDERHOLT"] = "1"
             try:
                 with contextlib.redirect_stdout(log):
                     main(host=host)
             except Exception as ex:          # z. B. CJ-Liste öfter gelesen als erwartet → Fall gilt als FEHL
                 log.write(f"\nAUSNAHME {type(ex).__name__}: {ex}")
                 angelegt.append("AUSNAHME")
+            os.environ.pop("CJ_VORRANG_WIEDERHOLT", None)
             zeilen = open(ledger.name).read().splitlines()
             os.unlink(ledger.name)
             ist_ledger = None if not zeilen else zeilen[0].split("\t")[1]
@@ -832,7 +940,7 @@ def selbsttest():
                            and (soll_push[1] or "nicht" in pushes[0][1].lower() or "nichts" in pushes[0][0].lower()))
             ok = ((bool(angelegt) == soll_an) and len(angelegt) <= 1 and len(zeilen) <= 1
                   and (ist_ledger is None if soll_ledger is None else (ist_ledger or "").startswith(soll_ledger))
-                  and soll_text in log.getvalue() and push_ok)
+                  and soll_text in log.getvalue() and push_ok and len(vorrang_aufrufe) == (1 if fall_vorrang else 0))
             fehler += not ok
             print(f"  {'OK  ' if ok else 'FEHL'} {name}: angelegt={angelegt or '—'} Ledger={zeilen or '—'} "
                   f"Push={[(p[0], 'Link' if p[2] else 'ohne Link') for p in pushes] or '—'}")
