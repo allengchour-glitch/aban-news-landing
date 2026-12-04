@@ -19510,3 +19510,13 @@ gid://shopify/Product/16761485427079	11->0	Strickjacke mit Stehkragen und Batwin
 gid://shopify/Product/16761485984135	44->0	Hundekauknochen aus Plüsch mit Tiger- und Löwenmotiv
 gid://shopify/Product/16761564922247	66->0	Babykleidchen mit Tiermotiv aus Baumwolle
 gid://shopify/Product/16761565839751	61->0	Damen-Mantel mit Rollkragen aus Polyester
+gid://shopify/Product/16762219659655	19->0	Tragbarer USB-Luftbefeuchter mit Aroma-Diffusion
+gid://shopify/Product/16762220052871	10->0	Weihnachtsstrickpullover für H, rot-grün, XS–XXL
+gid://shopify/Product/16762220380551	14->0	Lippenpflege-Roller Handbetrieb
+gid://shopify/Product/16762221101447	79->1	Hundepullover mit Holzknopf und Schleife
+gid://shopify/Product/16762252099975	16->0	Retro-Cardigan mit Kordelkragen aus Fleece
+gid://shopify/Product/16762252362119	43->1	Retro Quilted Jacke – Baumwollmantel mit Patchwork
+gid://shopify/Product/16762256163207	11->3	Multifunktionales Eis-Kompressionsgerät für Gesicht und Nack
+gid://shopify/Product/16762462798215	131->0	Männer-Fleece-Halbbereiz-Strick mit Rollkragen
+gid://shopify/Product/16762483245447	58->0	Warmes Hundesweatshirt für grosse Hunde
+gid://shopify/Product/16762493108615	51->1	Hochwertige Winterstiefel mit Kunstpelz
