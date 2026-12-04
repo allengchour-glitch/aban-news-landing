@@ -842,10 +842,10 @@
 #done search:gothic graphic hoodie
 #done search:y2k graphic zip up hoodie
 #ohne-treffer 2026-12-04 search:angel wings print hoodie
-search:letter graffiti print sweatshirt
-search:vintage washed oversized t-shirt men
-search:acid wash oversized t-shirt
-search:chinese style embroidery shirt men
+#ohne-treffer 2026-12-04 search:letter graffiti print sweatshirt
+#ohne-treffer 2026-12-04 search:vintage washed oversized t-shirt men
+#ohne-treffer 2026-12-04 search:acid wash oversized t-shirt
+#ohne-treffer 2026-12-04 search:chinese style embroidery shirt men
 search:panda embroidery t-shirt
 search:bamboo print short sleeve shirt men
 search:star print oversized t-shirt
