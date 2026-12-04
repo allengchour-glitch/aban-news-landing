@@ -39,7 +39,7 @@ jobs:
             git config user.name "aban-news-bot"
             git config user.email "bot@users.noreply.github.com"
             git commit -m "chore(ki-news): Meldungen des Tages [skip ci]"
-            for _i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
+            bash automation/lib/git_push_retry.sh
           else
             echo "Keine Aenderung."
           fi
@@ -70,7 +70,7 @@ jobs:
             git config user.name "aban-news-bot"
             git config user.email "bot@users.noreply.github.com"
             git commit -m "chore(uebungsdepot): Entscheidungen + eigene Statistik des Tages [skip ci]"
-            for _i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
+            bash automation/lib/git_push_retry.sh
           else
             echo "Keine Aenderung."
           fi
@@ -141,7 +141,7 @@ jobs:
             git config user.email "bot@users.noreply.github.com"
             git commit -m "chore(ki-bot): Spielgeld-Logbücher des Tages [skip ci]"
             git stash --include-untracked || true
-            for _i in 1 2 3 4 5; do git push && break; git pull --rebase origin main || true; sleep 3; done
+            bash automation/lib/git_push_retry.sh
             # Pushes mit dem Actions-Token lösen keinen Deploy aus → ki-bot-tagebuch.html zeigte sonst alte Zahlen
             gh workflow run cf-deploy-mainsite.yml --ref main && echo "Deploy gestartet." || echo "::warning::Deploy nicht gestartet"
           else
@@ -211,7 +211,7 @@ jobs:
             git config user.email "bot@users.noreply.github.com"
             git commit -m "chore(merchant): Produktfeed des Tages [skip ci]"
             git stash --include-untracked || true
-            for _i in 1 2 3 4 5; do git push && break; git pull --rebase origin main || true; sleep 3; done
+            bash automation/lib/git_push_retry.sh
             # Pushes mit dem Actions-Token loesen keinen Deploy aus (Lehre vom 01.10.)
             gh workflow run cf-deploy-mainsite.yml --ref main && echo "Deploy gestartet." || echo "::warning::Deploy nicht gestartet"
           else

@@ -78,13 +78,13 @@ jobs:
 
       - name: Pages-Projekt sicherstellen (Direct Upload)
         run: |
-          npx --yes wrangler@3 pages project create "${{ steps.radar.outputs.dir }}" \
+          npx --yes wrangler@3.114.17 pages project create "${{ steps.radar.outputs.dir }}" \
             --production-branch=main 2>/dev/null \
             || echo "Projekt existiert bereits — ok."
 
       - name: Deploy (Direct Upload)
         run: |
-          npx --yes wrangler@3 pages deploy "${{ steps.radar.outputs.dir }}/dist" \
+          npx --yes wrangler@3.114.17 pages deploy "${{ steps.radar.outputs.dir }}/dist" \
             --project-name="${{ steps.radar.outputs.dir }}" \
             --branch=main
 
