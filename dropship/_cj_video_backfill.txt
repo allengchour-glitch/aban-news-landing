@@ -2574,3 +2574,4 @@ gid://shopify/Product/15448495260033	kein-video-beim-lieferanten
 gid://shopify/Product/15448495292801	ok	High-Impact Push-Up Sport-BH
 gid://shopify/Product/15448495325569	ok	Integriertes Sport-Tanktop für Damen
 gid://shopify/Product/15448495456641	kein-video-beim-lieferanten
+gid://shopify/Product/15448496112001	kein-video-beim-lieferanten
