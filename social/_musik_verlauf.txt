@@ -628,3 +628,4 @@
 2026-12-03T13:47:10.873Z	luxe-epic-elegant.wav	38.1	home	cjreel-1783685442697699328	stimme:nein	anteil
 2026-12-03T15:15:51.737Z	luxe-epic-fantasy.wav	34.48	allgemein	cjreel-DF6DD0F2-FE0A-4D50-98FF-AA743747CDB8	stimme:nein	fehler
 2026-12-04T00:43:44.000Z	luxe-epic-hybrid.wav	41.37	allgemein	bildreel-kreative-nachrichtentafel-953728	stimme:nein	fehler	quelle:bild
+2026-12-04T02:12:27.135Z	luxe-epic-sport.wav	6.5	fitness	cjreel-CJLT296705101AZ	stimme:nein	fehler
