@@ -1,6 +1,6 @@
 # Judge.me-Wache — unechte Bewertungen (nur lesen)
 
-Stand: 2026-12-03 08:03 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 181 s
+Stand: 2026-12-04 08:37 UTC · Skript `automation/judgeme_fake_wache.py` (taeglich im Aufseher) · Dauer 150 s
 
 **JUDGEME: 1 verdaechtig · 1 Namen unmaskiert · 51 ausgeblendet · 14558 von 17012 gelesen · API-Deckel: Rest älter als ID 1199671739, zuletzt vollständig gelesen (ID ≤ 1368220721) · NACH-STOPP: 119 veroeffentlicht, 1191 ausgeblendet (Importer-Muster, ID > 1374773944), 0 neu seit der letzten Messung ⚠️ Altbestand sichtbar**
 
@@ -39,7 +39,7 @@ Judge.me schreibt sie zeitverzoegert; der Waechter unten liest sie bei jedem Lau
 |---|---|---|
 | all_reviews_count | 12577 | 2026-11-28T08:36:03Z |
 | all_reviews_rating | 4.83 | 2026-10-20T08:06:30Z |
-| reviews_grid.metafield_updated_at | 2026-11-28T08:33:14Z | 2026-11-28T08:33:18Z |
+| reviews_grid.metafield_updated_at | 2026-12-03T09:55:32Z | 2026-12-03T09:55:34Z |
 | shop_reviews_count | 1 | 2026-10-23T17:49:16Z |
 | shop_reviews_rating | 1.00 | 2026-10-23T17:49:16Z |
 

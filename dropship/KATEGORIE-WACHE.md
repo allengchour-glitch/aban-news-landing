@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-04T08:08Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-04T08:39Z
 
-Aktive gescannt: 15 · ohne Kategorie: 15 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 5 · Fehler: 0
+Aktive gescannt: 8 · ohne Kategorie: 8 · heute gesetzt: 3 (SCHARF, CAP 3000) · danach offen: 5 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,7 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- zwei-teiliger-strickcardigan-fur-kinder-223936 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- winterlicher-baby-body-mit-reissverschluss-008768 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- plus-size-kleid-mit-hoher-taille-und-kurzen-ar-1463ff · Damenmode → Apparel & Accessories > Clothing
-- kinder-anzug-aus-baumwolle-schwarz-rosa-3-teil-826944 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- abendkleid-mit-pailletten-619072 · Damenmode → Apparel & Accessories > Clothing
+- feuchtigkeitscreme-mit-aufhellung-50-g-64eb7c · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
+- kleid-in-blau-orange-oder-weiss-771648 · Damenmode → Apparel & Accessories > Clothing
+- baby-set-mit-kapuze-und-haarband-191744 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 

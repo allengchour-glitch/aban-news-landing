@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 04:41 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-04 08:37 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 179 · **118 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 24, keine: 2; Preisspanne > 2×: 17) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 178 · **117 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 92, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -31,7 +31,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Wasserdichter Bürostuhlbezug (`wasserdichter-burostuhlbezug-8364e3`) | 51 | 0 | 4.02–8.35 | 16.90 | Light coffee-L, Blue-S, Brown print-L, Wave point-S |
 | Khaki Kissenbezug mit Rüschen & Stickerei (`khaki-kissenbezug-mit-ruschen-stickerei-205120`) | 50 | 50 | 5.8–11.74 | 17.90 | Jade pink 1-45x45cm, Jade pink 1-50x50cm, Jade pink 1-55x55cm, Jade pink 1-60x60cm |
 | Muschelförmiges Schmuckkästchen aus Samt (`muschelformiges-schmuckkastchen-aus-samt-628301`) | 49 | 42 | 2.1–3.18 | 14.90 | Ring box-Deep blue, Ring box-Purple, Ring box-Grass green, Ring box-Coffee brown |
-| 3-teiliges Samt-Bettwäsche-Set für den Winter (`3-teiliges-samt-bettwasche-set-fur-den-winter-15bcb2`) | 49 | 41 | 4.21–15.67 | 23.90 | Blue Sheet Quilt Cover set-150x200, Blue Sheet Quilt Cover set-180x220, Blue Sheet Quilt Cover set-200x230, Blue Sheet Quilt Cover set-220x240 |
 | Sommerdecke aus Baumwollgaze mit Sojafasern (`sommerdecke-aus-baumwollgaze-mit-sojafasern-614300`) | 48 | 48 | 30.43–37.26 | 102.90 | Clover-150x200cm 1.2kg, Clover-150x200cm 1.6kg, Clover-200x230cm 1.6kg, Clover-200x230cm 2.8kg |
 | Kissenbezug im französischen Stil mit Rüschen (`kissenbezug-im-franzosischen-stil-mit-ruschen-637600`) | 48 | 48 | 2.71–3.98 | 21.90 | Beige-30X50CM-Pillowcase, Beige-30X50CM-Pillow, Beige-45X45CM-Pillowcase, Beige-45X45CM-Pillow |
 | Tutu Samt-Bettwäsche, 4-teilig (`tutu-samt-bettwasche-4-teilig-878528`) | 48 | 48 | 36.16–45.67 | 58.90 | Bean-1.2m, Bean-1.5m, Bean-1.5mbed, Bean-1.8m |
