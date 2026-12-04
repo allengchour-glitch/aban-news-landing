@@ -52,7 +52,7 @@ class Node {
 function harness(initialProfile = profile, initialHistory = [], options = {}) {
   const nodes = new Map(), fields = names.map(name => Object.assign(new Node(), { name }));
   const get = id => {
-    id = ({ '#werkzeug textarea': 'textarea', '#werkzeug .kh-ausgabe': '.kh-ausgabe', '#werkzeug .kh-kopieren': '.kh-kopieren' })[id] || id;
+    id = ({ '#werkzeug textarea': 'textarea', '#werkzeug .kh-ausgabe': '.kh-ausgabe', '#werkzeug .kh-kopieren': '.kh-kopieren', '#werkzeug .kh-los': '.kh-los', '#werkzeug .kh-meld': '.kh-meld' })[id] || id;
     if (!nodes.has(id)) nodes.set(id, new Node()); return nodes.get(id);
   };
   const sections = ['start', 'profil', 'werkzeug', 'verlauf', 'konto'].map(b => {
@@ -60,6 +60,9 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   });
   const menus = ['start', 'profil', ...tasks, 'verlauf', 'konto'].map(b => Object.assign(new Node(), { dataset: { ziel: b } }));
   const tabs = tasks.map(a => Object.assign(new Node(), { dataset: { aufgabe: a } }));
+  const rewriteButtons = ['kuerzer', 'foermlicher', 'herzlicher', 'fr', 'it', 'en'].map(art => Object.assign(new Node(), { dataset: { art } }));
+  const rewrite = get('#nachbearbeiten'); rewrite.hidden = true; rewrite.parent = get('#werkzeug');
+  for (const button of rewriteButtons) rewrite.appendChild(button);
   const local = new Map([['ki-helfer-schluessel', key], ['ki-helfer-verlauf', JSON.stringify(initialHistory)]]);
   const writes = [], requests = [], pending = [], clipboard = [], timers = [];
   for (const id of ['#anmelden', '#arbeitsplatz', '#anm-form', '#anm-key', '#anm-meld', '#paket', '#genutzt', '#balken',
@@ -71,7 +74,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   save.textContent = 'Profil speichern'; save.parent = get('#profil-form');
   run.textContent = 'Entwurf schreiben'; copy.hidden = true; output.className = 'kh-ausgabe leer';
   get('#werkzeug').querySelector = selector => get(selector);
-  get('#werkzeug').querySelectorAll = selector => selector === '.kh-tab' ? tabs : [];
+  get('#werkzeug').querySelectorAll = selector => selector === '.kh-tab' ? tabs : selector === '#nachbearbeiten [data-art]' || selector === '#nachbearbeiten button' ? rewriteButtons : [];
   for (const field of fields) field.parent = get('#profil-form');
   get('#profil-form').parent = sections.find(n => n.dataset.bereich === 'profil');
   input.parent = run.parent = output.parent = copy.parent = get('#werkzeug');
@@ -80,7 +83,8 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
     querySelector: selector => get(selector),
     querySelectorAll: selector => selector === '[data-bereich]' ? sections
       : selector === '.kh-menue button[data-ziel]' ? menus
-        : selector === '#profil-form [name]' ? fields : [],
+        : selector === '#profil-form [name]' ? fields
+          : selector === '#nachbearbeiten [data-art]' || selector === '#nachbearbeiten button' ? rewriteButtons : [],
     createElement: () => new Node() };
   const context = { document, window: { KH_VORLAGEN: options.templates || {} }, location: { hash: '', pathname: '/ki-helfer-app.html', search: '' },
     history: { replaceState() {} }, URLSearchParams, Promise, JSON, Date, Math, String, Object, Array,
@@ -117,8 +121,10 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   // Ein deaktivierter Standard-Submitknopf löst weder Klick noch implizites Enter-Submit aus.
   // submit() bleibt zusätzlich ein direktes Formereignis, um den Pendingguard selbst zu prüfen.
   const saveFromUI = () => { if (!save.disabled) { event(save, 'click'); event(get('#profil-form'), 'submit'); } };
-  return { get, fields, sections, local, writes, requests, pending, clipboard, input, output, run, copy, save, reply, nav, values, edit, state,
+  return { get, fields, sections, local, writes, requests, pending, clipboard, input, output, run, copy, save, reply, nav, values, edit, state, rewrite, rewriteButtons,
     clickRun: () => event(run, 'click'), submit: () => event(get('#profil-form'), 'submit'),
+    clickRewrite: art => event(rewriteButtons.find(b => b.dataset.art === art), 'click'),
+    dispatchRewrite: art => { const b = rewriteButtons.find(b => b.dataset.art === art); for (const fn of b.listeners.get('click') || []) fn.call(b, { preventDefault() {} }); },
     dispatchRun: () => { for (const fn of run.listeners.get('click') || []) fn.call(run, { preventDefault() {} }); },
     clickTab: task => event(tabs.find(t => t.dataset.aufgabe === task), 'click'),
     clickCopy: () => event(copy, 'click'), openHistory: index => event(get('#verlauf').children[index], 'click'),
@@ -499,6 +505,138 @@ for (const outcome of ['Erfolg', 'HTTP404', 'HTTP503', 'Netz', 'JSON']) await te
     h.enter(); const request = h.reply({ ok: true, schluessel: next }); await tick();
     check(outcome + ': manuelle Wiederaufnahme nutzt die aktuelle Eingabe und bestätigt den neuen Schlüssel', equal(request.body, { email: 'erneut-demo@example.invalid', rechnung: 'ERNEUT-0003' }) && !h.button.disabled && !h.next.hidden && h.next.href.endsWith('#k=' + next) && h.local.get('ki-helfer-schluessel') === next && h.requests.length === 3 && h.writes.length === 2);
   }
+});
+
+async function withDraft(options = {}) {
+  const h = await loaded(profile, [], options);
+  h.nav('mail'); h.input.value = 'Erfundene Kundenmail für einen gültigen ersten Entwurf'; h.clickRun();
+  h.reply({ ok: true, text: 'Erfundener gültiger E-Mail-Entwurf zum manuellen Bearbeiten', genutzt: 1 }); await tick();
+  return h;
+}
+async function finishModelRequests(h, text, used = 2) {
+  while (h.pending.length) {
+    const index = h.pending.length - 1;
+    if (h.pending[index].request.url !== '/api/helfer-run') throw Error('Unerwartete wartende Nicht-Modellanfrage');
+    h.replyAt(index, { ok: true, text, genutzt: used + index }); await tick();
+  }
+}
+function rewriteReady(h) { return !h.rewrite.hidden && h.rewriteButtons.every(b => !b.disabled); }
+function modelPosts(h) { return h.requests.filter(r => r.url === '/api/helfer-run'); }
+function rewriteBodyIs(body, art, text) { return body.aufgabe === 'ueberarbeiten' && body.art === art && body.text === text && equal(Object.keys(body).sort(), ['art', 'aufgabe', 'text']); }
+
+await testcase('Nachbearbeiten: Hauptlauf lässt keinen parallelen Wartetext-Aufruf zu', async () => {
+  const h = await withDraft(), firstHistory = JSON.parse(h.local.get('ki-helfer-verlauf'));
+  check('Gültiger Entwurf bietet alle sechs vorhandenen Bearbeitungsarten an', rewriteReady(h) && h.rewriteButtons.length === 6);
+  h.input.value = 'Eine andere erfundene Kundenanfrage für den zweiten Entwurf'; h.clickRun();
+  check('Neuer Hauptlauf sperrt alle Nachbearbeitungsaktionen und verbirgt die alte Leiste', h.run.disabled && h.rewrite.hidden && h.rewriteButtons.every(b => b.disabled));
+  check('Neuer Hauptlauf verbirgt alte Kopie und Ergebnisquelle', h.copy.hidden && captionHidden(h));
+  h.dispatchRewrite('kuerzer');
+  check('Auch direktes Bearbeitungsereignis erzeugt keinen zweiten Pending-POST', modelPosts(h).length === 2 && h.pending.length === 1);
+  check('Kein Modellaufruf erhält den Wartetext als Kundentext', !modelPosts(h).some(r => r.body.text === 'Einen Moment …'));
+  await finishModelRequests(h, 'Erfundener gültiger zweiter E-Mail-Entwurf');
+  const history = JSON.parse(h.local.get('ki-helfer-verlauf'));
+  check('Nur der neue Hauptlauf aktualisiert Verlauf und Nutzung einmal', history.length === firstHistory.length + 1 && history[0].a === 'mail' && h.get('#genutzt').textContent === '2 von 100');
+  check('Nach gültiger Hauptantwort sind Leiste und normale Bedienung wieder verfügbar', rewriteReady(h) && !h.run.disabled && captionIs(h, 'E-Mail-Antwort'));
+});
+
+for (const route of ['Menü', 'Tab']) await testcase('Nachbearbeiten: ' + route + ' und Zusatzereignisse entsperren keinen laufenden Auftrag', async () => {
+  const h = await withDraft({ plan: 'pro' }), original = h.output.textContent;
+  h.clickRewrite('kuerzer');
+  check(route + ': Haupt- und Bearbeitungsknöpfe sind während Überarbeitung gemeinsam gesperrt', h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  check(route + ': ursprünglicher gültiger Entwurf bleibt sichtbar, Kopieren wartet auf Abschluss', h.output.textContent === original && h.copy.hidden && captionIs(h, 'E-Mail-Antwort'));
+  if (route === 'Menü') h.nav('offerte'); else h.clickTab('offerte');
+  check(route + ': Auswahlwechsel gibt keine Modellknöpfe frei', h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  h.dispatchRun(); h.dispatchRewrite('fr');
+  check(route + ': direkt zugestellte Zusatzereignisse bleiben ohne weiteren Modell-POST', modelPosts(h).length === 2 && h.pending.length === 1);
+  await finishModelRequests(h, 'Erfundener gekürzter Entwurf mit bestätigter Antwort');
+  const history = JSON.parse(h.local.get('ki-helfer-verlauf'));
+  check(route + ': Erfolg wird eindeutig Überarbeitet statt alter Aufgabe zugeordnet', captionIs(h, 'Überarbeitet') && history.length === 2 && history[0].a === 'ueberarbeiten' && history[0].i === original);
+  check(route + ': Nutzung und Entwurf werden genau einmal übernommen', h.get('#genutzt').textContent === '2 von 600' && h.output.textContent === 'Erfundener gekürzter Entwurf mit bestätigter Antwort' && !h.copy.hidden);
+  h.clickCopy(); await tick();
+  check(route + ': Kopie enthält nur den bestätigten bearbeiteten Text', h.clipboard.at(-1) === h.output.textContent && !h.run.disabled && rewriteReady(h));
+});
+
+for (const art of ['kuerzer', 'foermlicher', 'herzlicher', 'fr', 'it', 'en']) await testcase('Nachbearbeiten: vorhandene Art ' + art + ' bleibt manuell verfügbar', async () => {
+  const h = await withDraft(), original = h.output.textContent;
+  h.clickRewrite(art);
+  check(art + ': genau die gewählte Art und der gültige Entwurf werden gesendet', modelPosts(h).length === 2 && rewriteBodyIs(modelPosts(h)[1].body, art, original));
+  const result = 'Erfundener bestätigter bearbeiteter Entwurf für ' + art;
+  await finishModelRequests(h, result);
+  check(art + ': Erfolg erhält passende Quelle, Text und genau einen Verlaufseintrag', captionIs(h, 'Überarbeitet') && h.output.textContent === result && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2);
+  check(art + ': normale und erneute manuelle Bearbeitung werden wieder bedienbar', rewriteReady(h) && !h.run.disabled && h.get('#genutzt').textContent === '2 von 100');
+});
+
+for (const failure of ['HTTP', 'Netz', 'JSON']) await testcase('Nachbearbeiten: ' + failure + '-Fehler erhält gültigen Entwurf und erlaubt bewusste Wiederholung', async () => {
+  const h = await withDraft(), original = h.output.textContent, historyBefore = h.local.get('ki-helfer-verlauf');
+  h.clickRewrite('foermlicher');
+  check(failure + ': während Anfrage sind alte Kopie und alle Modellknöpfe gesperrt', h.copy.hidden && h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  if (failure === 'HTTP') h.reply({ ok: false, fehler: 'Erfundene Überarbeitungsstörung' }, 503);
+  else if (failure === 'Netz') h.networkError(); else h.jsonError();
+  await tick();
+  check(failure + ': Fehler erhält ursprünglichen gültigen Entwurf mit Quelle und Kopie', h.output.textContent === original && captionIs(h, 'E-Mail-Antwort') && !h.copy.hidden);
+  check(failure + ': Fehler ändert weder Verlauf noch Nutzung und erklärt die Störung', h.local.get('ki-helfer-verlauf') === historyBefore && h.get('#genutzt').textContent === '1 von 100' && h.get('.kh-meld').className.includes('fehler') && h.get('.kh-meld').textContent.length > 0);
+  check(failure + ': erlaubte Haupt- und Bearbeitungsknöpfe werden ohne automatischen Retry wieder frei', !h.run.disabled && rewriteReady(h) && modelPosts(h).length === 2 && h.pending.length === 0);
+  h.clickRewrite('foermlicher');
+  check(failure + ': bewusste Wiederholung verwendet weiterhin den gültigen Entwurf', rewriteBodyIs(modelPosts(h)[2].body, 'foermlicher', original));
+  await finishModelRequests(h, 'Erfundene erfolgreiche Wiederholung der Überarbeitung');
+  check(failure + ': erst bestätigte Wiederholung aktualisiert Kontingent und Verlauf', modelPosts(h).length === 3 && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2 && h.get('#genutzt').textContent === '2 von 100' && captionIs(h, 'Überarbeitet'));
+});
+
+await testcase('Nachbearbeiten: Profilantwort entsperrt laufende Überarbeitung nicht', async () => {
+  const h = await withDraft({ plan: 'pro' }); h.clickRewrite('herzlicher');
+  h.nav('profil'); h.edit(edited); h.clickSave();
+  h.replyAt(1, h.state({ ...profile, ...edited }, 1)); await tick();
+  check('Profilbestätigung lässt alle Modellknöpfe während Überarbeitung gesperrt', h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  h.nav('mail'); h.dispatchRun(); h.dispatchRewrite('en');
+  check('Menü und Zusatzereignisse nach Profilbestätigung senden keine weitere Modellanfrage', modelPosts(h).length === 2 && h.pending.length === 1);
+  await finishModelRequests(h, 'Erfundener bestätigter herzlicher Entwurf');
+  check('Überarbeitungsantwort erhält neue Firmenangaben und richtige Ergebniszuordnung', Object.entries(edited).every(([k, v]) => h.values()[k] === v) && captionIs(h, 'Überarbeitet'));
+  check('Nur bestätigte Überarbeitung ergänzt Verlauf und Nutzung', JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2 && h.get('#genutzt').textContent === '2 von 600' && !h.run.disabled && rewriteReady(h));
+});
+
+await testcase('Nachbearbeiten: aktuelle Starter-Sperre bleibt nach Überarbeitung bestehen', async () => {
+  const h = await withDraft(); h.clickRewrite('it'); h.clickTab('social');
+  check('Starter-Sperre und Bearbeitungsbusyzustand gelten gleichzeitig', h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  await finishModelRequests(h, 'Erfundene italienische Fassung eines gültigen E-Mail-Entwurfs');
+  check('Antwort gibt die aktuell ausgeschlossene Social-Aufgabe nicht frei', h.run.disabled);
+  check('Vorhandener Entwurf bleibt auch bei gesperrter Auswahl manuell bearbeitbar', rewriteReady(h) && captionIs(h, 'Überarbeitet'));
+  h.clickTab('mail'); check('Zurück auf erlaubter Aufgabe ist normale Bedienung wieder frei', !h.run.disabled && modelPosts(h).length === 2);
+});
+
+await testcase('Nachbearbeiten: gültiger Verlaufsabruf statt Wartetext ist manuell bearbeitbar', async () => {
+  const entry = { t: 1760000000000, a: 'mail', i: 'Erfundene historische Anfrage', o: 'Erfundener gültiger historischer E-Mail-Entwurf' };
+  const h = await loaded(profile, [entry]); h.nav('verlauf'); h.openHistory(0);
+  check('Gültiger Verlaufseintrag aktiviert vorhandene Bearbeitungsleiste', rewriteReady(h) && captionIs(h, 'E-Mail-Antwort'));
+  if (rewriteReady(h)) h.clickRewrite('en'); else h.dispatchRewrite('en');
+  check('Verlaufsbearbeitung sendet genau den abgerufenen Text', modelPosts(h).length === 1 && rewriteBodyIs(modelPosts(h)[0].body, 'en', entry.o));
+  await finishModelRequests(h, 'Erfundene englische Fassung des historischen Entwurfs', 1);
+  check('Bearbeiteter Verlauf erhält neue Quelle und bewahrt den alten Eintrag', captionIs(h, 'Überarbeitet') && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2);
+});
+
+for (const failure of ['HTTP', 'Netz', 'JSON']) await testcase('Nachbearbeiten: historischer Entwurf während fehlschlagendem Hauptlauf wird danach nicht unsichtbar verwendet ' + failure, async () => {
+  const entry = { t: 1760000000010, a: 'mail', i: 'Erfundene ältere Kundenmail', o: 'Erfundener gültiger älterer E-Mail-Entwurf' };
+  const h = await loaded(profile, [entry]), historyBefore = h.local.get('ki-helfer-verlauf');
+  h.nav('mail'); h.input.value = 'Erfundene neue Kundenmail mit späterem Fehler'; h.clickRun();
+  h.nav('verlauf'); h.openHistory(0);
+  check(failure + ': während Hauptlauf geöffneter Verlauf ist sichtbar, bleibt aber zur Bearbeitung gesperrt', h.output.textContent === entry.o && h.run.disabled && h.rewriteButtons.every(b => b.disabled));
+  if (failure === 'HTTP') h.reply({ ok: false, fehler: 'Erfundene Störung im neuen Hauptlauf' }, 503);
+  else if (failure === 'Netz') h.networkError(); else h.jsonError();
+  await tick();
+  check(failure + ': Hauptfehler entfernt Ausgabe, Quelle und Kopiermöglichkeit', h.output.textContent === '' && captionHidden(h) && h.copy.hidden);
+  check(failure + ': ohne sichtbaren gültigen Entwurf sind Bearbeitungsleiste und ihre Knöpfe verborgen oder gesperrt', h.rewrite.hidden && h.rewriteButtons.every(b => b.disabled));
+  check(failure + ': Hauptfehler verändert weder alten Verlauf noch Nutzung', h.local.get('ki-helfer-verlauf') === historyBefore && h.get('#genutzt').textContent === '0 von 100');
+  h.dispatchRewrite('kuerzer');
+  check(failure + ': direkter Bearbeitungsklick nach Hauptfehler sendet keinen unsichtbaren alten Text', modelPosts(h).length === 1 && h.pending.length === 0);
+  // Eine fehlerhafte Gegenprobe wird vollständig abgearbeitet, ohne sie als Erfolg zu werten.
+  await finishModelRequests(h, 'Erfundene unerwünschte Überarbeitung aus der Gegenprobe', 1);
+  const index = JSON.parse(h.local.get('ki-helfer-verlauf')).findIndex(e => e.o === entry.o);
+  if (index < 0) throw Error('Alter Verlaufseintrag wurde unerwartet entfernt');
+  h.nav('verlauf'); h.openHistory(index);
+  check(failure + ': bewusst erneut geöffneter alter Entwurf ist wieder sichtbar und bearbeitbar', h.output.textContent === entry.o && captionIs(h, 'E-Mail-Antwort') && rewriteReady(h));
+  if (rewriteReady(h)) h.clickRewrite('en'); else h.dispatchRewrite('en');
+  check(failure + ': erst bewusste erneute Bearbeitung sendet wieder den ausgewählten gültigen Text', rewriteBodyIs(modelPosts(h).at(-1).body, 'en', entry.o));
+  await finishModelRequests(h, 'Erfundene bestätigte englische Fassung des erneut geöffneten Entwurfs', 1);
+  check(failure + ': nur die bewusste erfolgreiche Bearbeitung ergänzt einen Verlaufseintrag', modelPosts(h).length === 2 && JSON.parse(h.local.get('ki-helfer-verlauf')).length === 2 && h.get('#genutzt').textContent === '1 von 100' && captionIs(h, 'Überarbeitet'));
 });
 
 console.log(`${passed} ok, ${failed} Fehler, ${runtimeErrors} Laufzeitfehler, ${cases} Fälle, ${skipped} Folgeprüfungen übersprungen`);

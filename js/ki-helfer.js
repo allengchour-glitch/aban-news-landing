@@ -77,28 +77,47 @@
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
   function werkzeug(root, opt) {
-    var aufgabe = opt.start || "offerte", laeuft = false;
+    var aufgabe = opt.start || "offerte", laeuft = false, ergebnis = null;
     var tabs = $$(".kh-tab", root), feld = $("textarea", root), aus = $(".kh-ausgabe", root), los = $(".kh-los", root), kop = $(".kh-kopieren", root), m = $(".kh-meld", root), bsp = $(".kh-beispiele", root), lab = $(".kh-feldname", root);
+    var nach = $("#nachbearbeiten", root), nachKnoepfe = $$("#nachbearbeiten [data-art]", root);
     var quelle = document.createElement("p"); quelle.className = "kh-hinweis kh-ergebnis-quelle"; quelle.hidden = true; aus.insertAdjacentElement("beforebegin", quelle);
-    function zeigeErgebnis(text, a) { aus.classList.remove("leer"); aus.textContent = text; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; }
+    function nachZeigen() { if (nach) nach.hidden = !ergebnis; nachKnoepfe.forEach(function (b) { b.disabled = laeuft || !ergebnis; }); }
+    function zeigeErgebnis(text, a) { aus.classList.remove("leer"); aus.textContent = text; ergebnis = { text: aus.textContent, a: a }; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; nachZeigen(); }
     function setze(a) {
       aufgabe = a; tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.aufgabe === a)); });
       if (lab) lab.textContent = EINGABE[a];
       var quelle = opt.beispiele ? opt.beispiele() : BEISPIELE; bsp.innerHTML = ""; (quelle[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
       var gesperrt = opt.erlaubt && opt.erlaubt.indexOf(a) < 0;
-      los.disabled = laeuft || !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : "");
+      los.disabled = laeuft || !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : ""); nachZeigen();
+    }
+    function anfragen(a, text, art) {
+      if (laeuft) return;
+      var vorher = a === "ueberarbeiten" ? ergebnis : null;
+      laeuft = true; los.disabled = true; var alt = los.textContent; los.textContent = a === "ueberarbeiten" ? "Wird überarbeitet …" : "Entwurf wird geschrieben …"; meld(m, ""); kop.hidden = true;
+      if (!vorher) { ergebnis = null; quelle.hidden = true; quelle.textContent = ""; aus.classList.add("leer"); aus.textContent = "Einen Moment …"; }
+      else meld(m, "Wird überarbeitet …");
+      nachZeigen(); if (opt.beginn) opt.beginn(a);
+      var daten = Object.assign({ aufgabe: a, text: text }, opt.extra ? opt.extra() : {}); if (vorher) daten.art = art;
+      api(opt.pfad, daten, opt.schluessel && opt.schluessel()).then(function (j) {
+        laeuft = false; los.textContent = alt; setze(aufgabe);
+        if (j.ok) { zeigeErgebnis(j.text, a); if (opt.fertig) opt.fertig(j, a, text); if (vorher) meld(m, "Überarbeitet ✓", "gut"); }
+        else {
+          if (vorher) zeigeErgebnis(vorher.text, vorher.a);
+          else { ergebnis = null; aus.textContent = ""; aus.classList.add("leer"); kop.hidden = true; quelle.hidden = true; quelle.textContent = ""; nachZeigen(); }
+          meld(m, j.fehler || "Fehler.", "fehler"); if (opt.fehler) opt.fehler(j);
+        }
+      });
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { setze(t.dataset.aufgabe); }); });
     los.addEventListener("click", function () {
       if (laeuft) return;
-      var gesendeteAufgabe = aufgabe, text = feld.value.trim(); if (text.length < 10) { meld(m, "Bitte mindestens 10 Zeichen eingeben.", "fehler"); return; }
-      laeuft = true; los.disabled = true; var alt = los.textContent; los.textContent = "Entwurf wird geschrieben …"; meld(m, ""); kop.hidden = true; quelle.hidden = true; quelle.textContent = ""; aus.classList.add("leer"); aus.textContent = "Einen Moment …";
-      api(opt.pfad, Object.assign({ aufgabe: gesendeteAufgabe, text: text }, opt.extra ? opt.extra() : {}), opt.schluessel && opt.schluessel()).then(function (j) {
-        laeuft = false; los.textContent = alt; setze(aufgabe);
-        if (j.ok) { zeigeErgebnis(j.text, gesendeteAufgabe); if (opt.fertig) opt.fertig(j, gesendeteAufgabe, text); }
-        else { aus.textContent = ""; aus.classList.add("leer"); kop.hidden = true; quelle.hidden = true; quelle.textContent = ""; meld(m, j.fehler || "Fehler.", "fehler"); if (opt.fehler) opt.fehler(j); }
-      });
+      var text = feld.value.trim(); if (text.length < 10) { meld(m, "Bitte mindestens 10 Zeichen eingeben.", "fehler"); return; }
+      anfragen(aufgabe, text);
     });
+    nachKnoepfe.forEach(function (b) { b.addEventListener("click", function () {
+      if (laeuft || !ergebnis || ergebnis.text.trim().length < 10) return;
+      anfragen("ueberarbeiten", ergebnis.text.trim(), b.dataset.art);
+    }); });
     kop.addEventListener("click", function () { kopieren(aus.textContent, kop); });
     setze(aufgabe);
     return { setze: setze, erlauben: function (l) { opt.erlaubt = l; setze(aufgabe); }, zeigeErgebnis: zeigeErgebnis };
@@ -284,20 +303,9 @@
       if (vs.sync) { eintrag.g = 0; vs.liste = [eintrag].concat(vs.liste).slice(0, 30); api("helfer-verlauf", { eintrag: eintrag }, key()); gutZeigen(eintrag.t, 0); }
       else { var v = verlaufLokal(); v.unshift(eintrag); speicher(VERLAUF, JSON.stringify(v.slice(0, 30))); }
       standZeigen(); verlaufZeigen(); var nb = $("#nachbearbeiten"); if (nb) nb.hidden = false; }
-    wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: gemerkt, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
+    wz = werkzeug($("#werkzeug"), { pfad: "helfer-run", schluessel: key, fertig: gemerkt, beginn: function (a) { if (a !== "ueberarbeiten") gutZeigen(0, 0); }, fehler: function (j) { if (j.profil) zeige("profil"); if (j.anmelden) anmelden(j.fehler); } });
     function profilWerte() { var p = {}; $$("#profil-form [name]").forEach(function (el) { p[el.name] = el.value; }); return p; }
     var profilSpeichert = false, profilKnopf = $("#profil-form button[type=\"submit\"]");
-    $$("#nachbearbeiten [data-art]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var aus = $("#werkzeug .kh-ausgabe"), m = $("#werkzeug .kh-meld"), text = aus.textContent.trim(); if (text.length < 10) return;
-        var knoepfe = $$("#nachbearbeiten button"); knoepfe.forEach(function (x) { x.disabled = true; }); meld(m, "Wird überarbeitet …");
-        api("helfer-run", { aufgabe: "ueberarbeiten", art: b.dataset.art, text: text }, key()).then(function (j) {
-          knoepfe.forEach(function (x) { x.disabled = false; });
-          if (j.ok) { gemerkt(j, "ueberarbeiten", text); aus.textContent = j.text; aus.classList.remove("leer"); meld(m, "Überarbeitet ✓", "gut"); }
-          else meld(m, j.fehler || "Fehler.", "fehler");
-        });
-      });
-    });
     var dr = $("#drucken");
     if (dr) dr.addEventListener("click", function () {
       var p = (stand && stand.profil) || {}, k = $("#druckkopf");
@@ -339,7 +347,6 @@
       speicher(VERLAUF, null);
       if (vs.sync) { vs.liste = []; verlaufZeigen(); api("helfer-verlauf", { leeren: true }, key()); } else verlaufZeigen();
     });
-    $("#werkzeug .kh-los").addEventListener("click", function () { gutZeigen(0, 0); });
     $("#gut-merken").addEventListener("click", function () {
       var k = this, t = letzte.t, neu = !letzte.g; if (!t) return; k.disabled = true;
       api("helfer-verlauf", { bewerten: { t: t, g: neu } }, key()).then(function (j) {
