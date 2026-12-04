@@ -420745,3 +420745,15 @@
 67674640155015	heben	18.90	25.90	20.15	2026-12-04	herren-netze-sneaker-fur-spaziergange-609100
 67674640187783	heben	18.90	25.90	20.47	2026-12-04	herren-netze-sneaker-fur-spaziergange-609100
 55927375331713	heben	20.90	21.90	16.82	2026-12-04	olivenholz-gewurzbehalter-nordisch-631800
+56069712413057	heben	20.90	23.90	18.52	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712478593	heben	20.90	23.90	18.52	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712544129	heben	20.90	21.90	16.77	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712707969	heben	20.90	21.90	16.77	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712773505	heben	20.90	27.90	21.70	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712806273	heben	20.90	23.90	18.52	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712871809	heben	20.90	21.90	16.77	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712904577	heben	20.90	21.90	16.77	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069712970113	heben	20.90	23.90	18.52	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069713035649	heben	20.90	25.90	20.28	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069713068417	heben	20.90	25.90	20.28	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee
+56069713133953	heben	20.90	25.90	20.28	2026-12-04	reflektierende-winterweste-fur-grosse-hunde-b2d0ee

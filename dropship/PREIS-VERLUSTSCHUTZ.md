@@ -1,11 +1,11 @@
-# Preis-Verlustschutz — scharf 2026-12-04 15:51 UTC
+# Preis-Verlustschutz — scharf 2026-12-04 15:59 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **1** · Varianten gehoben: **1** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
+- Produkte mit Anpassung: **1** · Varianten gehoben: **12** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.14× · Varianten ohne EK (nicht geprüft): 0
 - geschrieben: 1 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Olivenholz Gewürzbehälter – nordisch | 20.90 | 16.82 | **21.90** | 1.05× |
+| Reflektierende Winterweste für grosse Hunde | 20.90 | 18.52 | **23.90** | 1.14× |
