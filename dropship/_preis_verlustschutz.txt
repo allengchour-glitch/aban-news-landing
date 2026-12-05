@@ -429915,3 +429915,4 @@
 56110752039297	heben	19.90	28.90	23.05	2026-12-05	personalisiertes-haustier-leinwandportrat-cda6a1
 56114517016961	heben	18.90	23.90	18.38	2026-12-05	japanisches-halsband-fur-kleine-hunde-900096
 56115524436353	heben	19.90	25.90	20.69	2026-12-05	backset-mit-spritztullen-und-tortenwerkzeugen-934848
+55878281986433	heben	18.90	19.90	15.52	2026-12-05	leichte-crossbody-bag-fur-herren-im-street-sty-638800
