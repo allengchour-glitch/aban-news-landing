@@ -285,7 +285,7 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Newsletter wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die tägliche Ausgabe (Mo–Fr) ist und bleibt gratis — ohne versteckte Kosten. Premium und Founding sind optionale Upgrades: werbefrei, das durchsuchbare Voll-Archiv und die Tool-Datenbank."}}, {"@type": "Question", "name": "Wie oft kommt die E-Mail — und wie lang ist sie?", "acceptedAnswer": {"@type": "Answer", "text": "Jeden Werktag um 7:30 Uhr, in rund 5 Minuten gelesen: 3 relevante KI-Updates, 1 getestetes Tool und 1 Prompt zum Kopieren. Am Wochenende ist Ruhe."}}, {"@type": "Question", "name": "Kann ich jederzeit kündigen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, mit einem Klick über den Abmelde-Link in jeder E-Mail. Die Anmeldung läuft per Double-Opt-in, deine Daten werden DSGVO-konform behandelt — kein Tracking-Pixel."}}, {"@type": "Question", "name": "Was unterscheidet Premium von Founding?", "acceptedAnswer": {"@type": "Answer", "text": "Premium kostet €9 pro Monat oder €89 pro Jahr und bringt das durchsuchbare Voll-Archiv, die Tool-Datenbank und werbefreies Lesen. Founding ist eine einmalige Zahlung von €69 und sichert dir alle Premium-Inhalte auf Lebenszeit plus den direkten Draht zu mir."}}, {"@type": "Question", "name": "Wer steckt hinter aban news?", "acceptedAnswer": {"@type": "Answer", "text": "aban news wird von Allen Chour in Belp (Schweiz) kuratiert — kein anonymes Netzwerk. Impressum und Datenschutz sind im Footer verlinkt, Hintergründe findest du auf der Über-Seite."}}]}
   </script>
-<style>.mehr{margin-top:1rem}.mehr>summary{cursor:pointer;display:inline-block;padding:.7rem 1.2rem;min-height:44px;border:1px solid var(--line,#d8d8d8);border-radius:999px;font-weight:700;list-style:none}.mehr>summary::-webkit-details-marker{display:none}.mehr[open]>summary{margin-bottom:1rem}</style>
+<style>@media(max-width:860px){.hgrid .mock{display:none}.prices.zu .price.extra{display:none}}.prices-mehr{display:none;margin:1rem auto 0}@media(max-width:860px){.prices.zu+.prices-mehr{display:block}.prices-mehr[hidden]{display:none}}.mehr{margin-top:1rem}.mehr>summary{cursor:pointer;display:inline-block;padding:.7rem 1.2rem;min-height:44px;border:1px solid var(--line,#d8d8d8);border-radius:999px;font-weight:700;list-style:none}.mehr>summary::-webkit-details-marker{display:none}.mehr[open]>summary{margin-bottom:1rem}</style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -778,7 +778,7 @@
         <button type="button" id="c-eur" class="on" aria-pressed="true">€&nbsp;EUR</button>
         <button type="button" id="c-chf" aria-pressed="false">CHF</button>
       </div>
-      <div class="prices">
+      <div class="prices" id="prices">
         <!-- Free -->
         <div class="price">
           <div class="pname">Free</div>
@@ -808,7 +808,7 @@
           <a href="/founding.html" id="prem-buy" class="btn btn--amber">Premium ansehen</a>
         </div>
         <!-- Pro -->
-        <div class="price">
+        <div class="price extra">
           <div class="pname">Pro ✨</div>
           <div class="pp"><span class="amt" data-v="19">€19</span><small> /Monat</small></div>
           <div class="psub">oder <span class="amt" data-v="190">€190</span> / Jahr · ⭐ 2 Monate gratis</div>
@@ -822,7 +822,7 @@
           <a href="/ki-studio.html" class="btn btn--amber">KI-Studio ansehen</a>
         </div>
         <!-- Founding -->
-        <div class="price">
+        <div class="price extra">
           <div class="pname">Founding</div>
           <div class="pp"><span class="amt" data-v="69">€69</span><small> einmalig</small></div>
           <div class="psub">lifetime — keine Abo-Gebühr</div>
@@ -837,6 +837,7 @@
           <a href="/founding.html" class="btn">Founding sichern</a>
         </div>
       </div>
+      <button type="button" class="btn btn--ghost prices-mehr" id="prices-mehr" aria-expanded="false" aria-controls="prices">Pro und Founding ansehen</button>
       <p class="pfine">Preise in € oder CHF (Richtwert, 1:1) · beim Checkout in deiner Landeswährung abgerechnet · jederzeit kündbar · Zahlung sicher über den Anbieter. Details &amp; FAQ auf der <a href="/founding.html">Premium-Seite</a>.</p>
     </div>
   </section>
@@ -1020,6 +1021,8 @@
       mNl.innerHTML=d.items.map(function(x){return '<li>'+x+'</li>';}).join('');
       if(body){body.classList.remove('fade');void body.offsetWidth;body.classList.add('fade');}
     }
+    (function(){var b=document.getElementById('prices-mehr'),g=document.getElementById('prices');
+      if(b&&g){g.classList.add('zu');b.addEventListener('click',function(){g.classList.remove('zu');b.hidden=true;b.setAttribute('aria-expanded','true');});}})();
     if(mNl&&mSubj&&mFrom){
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(!reduce){
