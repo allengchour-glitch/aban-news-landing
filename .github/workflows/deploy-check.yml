@@ -51,6 +51,9 @@ jobs:
       # Vorher: jede der 2 726 HTML-Dateien einzeln mit npx (gemessen mindestens 0,4 s je Aufruf, also über 18 Minuten bei 8 Minuten Zeitlimit). Es griff
       # darum bei JEDEM Lauf, der Job endete als «cancelled», und die danach liegenden, blockierenden Schritte (JSON-LD, launch.html) liefen nie.
       # Jetzt: nur die geänderten HTML-Dateien, in einem einzigen Aufruf.
+      - name: KI-Helfer-Workflows prüfen (ein Cron, Aufrufe, Sparse-Liste)
+        run: python3 automation/ki_helfer_workflows_test.py
+
       - name: Push-Wiederholung der Workflows prüfen
         run: python3 automation/git_push_retry_test.py
 
