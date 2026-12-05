@@ -1,7 +1,7 @@
 {
   "_zweck": "Fertige Nutzlast der Microsoft-Ads-Suchkampagne «Uhren CH» (Betreiber 05.12.2026: «habe 100 microsoft ads einbezahlt mache was»). Wird erst NACH der Verbindung (Opus Growth, Microsoft) angelegt: Kampagne/Anzeigengruppe/Anzeige immer PAUSIERT, zurücklesen, dann einschalten. tools/ads_paket_pruefen.py prüft diese Datei (Längen, Wortsperren, Du-Form, Selbst-Sperre).",
   "landeseite": "https://luxestyle.ch/collections/uhren-auswahl",
-  "landeseite_hinweis": "Eigene, nicht verlinkte, noindex-Sammlung mit den 21 Uhren der Test-Liste (33.90–44.90, gemessen 05.12.); Skript dropship/google-ads-0512/landing_uhren_anlegen.py (--zurueck löscht sie). NICHT die Sammlungen herren-uhren/uhren-herren: dort Preis ab 15.90, «ab CHF 33.90» wäre falsch.",
+  "landeseite_hinweis": "Eigene, nicht verlinkte, noindex-Sammlung mit den 20 Uhren der Test-Liste (05.12.: von 21 auf 20, eine Uhr mit STAR WARS/DISNEY-Aufdruck ist DRAFT) (33.90–44.90, gemessen 05.12.); Skript dropship/google-ads-0512/landing_uhren_anlegen.py (--zurueck löscht sie). NICHT die Sammlungen herren-uhren/uhren-herren: dort Preis ab 15.90, «ab CHF 33.90» wäre falsch.",
   "final_url_suffix": "utm_source=bing&utm_medium=cpc&utm_campaign=ms-uhren-1205",
   "kampagne": {
     "name": "Uhren CH - Test 1205",

@@ -23,7 +23,11 @@ MARKEN = ["rolex", "omega", "cartier", "patek", "audemars", "piguet", "hublot", 
           "seiko", "citizen", "casio", "g-shock", "gshock", "swatch", "fossil", "michael kors", "armani", "diesel", "hugo boss", "gucci", "chanel", "dior",
           "louis vuitton", "prada", "hermes", "hermès", "versace", "burberry", "tommy", "calvin klein", "nike", "adidas", "puma", "apple", "samsung",
           "huawei", "xiaomi", "garmin", "fitbit", "richard mille", "vacheron", "jaeger", "lecoultre", "zenith", "tudor", "rado", "hamilton", "bulova",
-          "orient", "timex", "daniel wellington", "skagen", "suunto", "polar", "amazfit", "mont blanc", "montblanc", "bvlgari", "bulgari", "boss", "guess"]
+          "orient", "timex", "daniel wellington", "skagen", "suunto", "polar", "amazfit", "mont blanc", "montblanc", "bvlgari", "bulgari", "boss", "guess",
+          # Lizenz-/Figurenmarken (Lücke 05.12.2026: «Quarz-Armbanduhr mit Dual-Display, 56 mm» trug STAR WARS + DISNEY CUTIES auf dem Zifferblatt,
+          # bestand die Prüfung und stand 20 Minuten in der Google-Shopping-Kampagne → draft + marke-faelschung)
+          "star wars", "disney", "marvel", "pixar", "hello kitty", "pokemon", "pokémon", "nintendo", "harry potter", "minecraft", "spiderman", "spider-man",
+          "batman", "avengers", "mickey", "minnie", "paw patrol", "lego", "ferrari", "porsche", "lamborghini", "mercedes", "playstation", "xbox", "fortnite"]
 # «chanfl»/«chanel»-artige Fehllesungen: Unschärfe-Toleranz über zwei Zeichen Abstand beim Wort «chanel»
 SWISS = re.compile(r"swiss|suisse|schweiz|switzerland|made in sw", re.I)
 
@@ -81,6 +85,8 @@ def selbsttest():
     ok("CHANFL (Fehllesung) trotzdem erkannt", "chanel~" in treffer("CHANFL PARIS")[0])
     ok("Teilwort ist kein Treffer ('boss' in 'bossy', 'polar' in 'polarized')", treffer("bossy polarized")[0] == [])
     ok("Mehrwort-Marke", treffer("TAG HEUER Carrera")[0].count("tag heuer") == 1)
+    ok("Lizenz erkannt (echter Fall 05.12.: STAR WARS / DISNEY CUTIES)", treffer("STAR WARS  FP  DISNEY CUTIES  SPLIT")[0] == ["disney", "star wars"])
+    ok("Lizenz: Teilwort ist kein Treffer ('marvelous', 'legoland')", treffer("marvelous legoland")[0] == [])
     # Echter Fall: das Tesseract-Programm liest eine künstliche Schrift (Gegenprobe gegen eine Kopie, kein Netz nötig)
     try:
         from PIL import Image, ImageDraw, ImageFont

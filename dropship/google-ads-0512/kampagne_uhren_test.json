@@ -1,6 +1,11 @@
 {
   "_zweck": "Google-Shopping-Uhren-Test (Betreiber 05.12.2026: «uhr ja», «mach du alles»). Angelegt über Opus Growth, PAUSIERT, dann zurückgelesen und eingeschaltet. Gleiche Liste/Landeseite-Logik wie Microsoft (kampagne.json). Deckel: CHF 5/Tag, höchstens CHF 70 insgesamt, 14 Tage (bis Sa 19.12.).",
-  "konto": {"google_ads_kunde": "7198263241", "merchant_center": "5797470070", "feed_label": "CHF_99383214465", "waehrung": "CHF"},
+  "konto": {
+    "google_ads_kunde": "7198263241",
+    "merchant_center": "5797470070",
+    "feed_label": "CHF_99383214465",
+    "waehrung": "CHF"
+  },
   "angelegt_05_12": {
     "kampagne_id": "24606001564",
     "anzeigengruppe_id": "202153083106",
@@ -10,7 +15,7 @@
     "gebot": "Manuelle CPC, max. CHF 0.30",
     "tagesbudget": 5,
     "standort": "Schweiz (PRESENCE), Suchpartner aus, lokal aus",
-    "produktgruppen": "37 ITEM_ID (21 Uhren x bis zu 2 Varianten), alles andere ausgeschlossen",
+    "produktgruppen": "35 ITEM_ID (20 Uhren x bis zu 2 Varianten), alles andere ausgeschlossen (Stand 05.12. ~22:05 UTC; angelegt mit 37, davon 2 Artikel der Lizenz-Uhr nach 20 Min. entfernt)",
     "tracking_vorlage": "{lpurl}&utm_source=google&utm_medium=cpc&utm_campaign=uhren-test",
     "tracking_hinweis": "Die Merchant-Links tragen schon ?variant=…&utm_medium=product_sync&utm_source=google&utm_campaign=sag_organic (gemessen 05.12.). Die Vorlage hängt die eigenen UTM mit & an, damit die Variante erhalten bleibt. DOPPELTE Schlüssel: nach den ersten Klicks in Shopify prüfen (FROM sessions SHOW sessions GROUP BY utm_campaign), welcher Wert gewinnt; gewinnt sag_organic, zählt für den Test nur Google Ads (Klicks/Kosten) plus gclid.",
     "kein_ende_datum": "Opus kennt kein Enddatum für Google-Kampagnen: Pause von Hand am Sa 19.12. (Erinnerung gesetzt).",
@@ -25,7 +30,23 @@
     "hart": "CHF 70 Ausgaben ODER Sa 19.12.",
     "ohne_warenkorb": "CHF 30 Ausgaben ohne einen einzigen Warenkorb → Kampagne PAUSIEREN",
     "zu_wenig_auslieferung": "unter 20 Impressionen nach 24 h: max. CPC auf 0.45 anheben (Tagesbudget bleibt 5, Deckel unverändert), nach 48 h unter 50 Impressionen: Ursache lesen (Produktstatus, Gebot), nicht weiter erhöhen",
-    "messtermine": ["2026-12-12", "2026-12-19"]
+    "messtermine": [
+      "2026-12-12",
+      "2026-12-19"
+    ]
   },
-  "rueckweg": "google_ads_update_campaign_status → PAUSED; google_ads_update_campaign status REMOVED (nur wenn der Test endgültig vorbei ist)"
+  "rueckweg": "google_ads_update_campaign_status → PAUSED; google_ads_update_campaign status REMOVED (nur wenn der Test endgültig vorbei ist)",
+  "lizenz_vorfall_05_12": {
+    "was": "Uhr «Quarz-Armbanduhr mit Dual-Display, 56 mm» (quarz-armbanduhr-mit-dual-display-56-mm-19526a, Rang 90) trägt auf JEDEM Bild «STAR WARS» und «DISNEY CUTIES» (Sichtung 05.12.).",
+    "warum_durchgerutscht": "tools/ads_bild_ocr.py kannte nur Uhren-/Modemarken (MARKEN), keine Lizenz-/Figurenmarken; ein «kein Treffer» heisst «nichts gelesen».",
+    "getan": [
+      "aus der Kampagne genommen (set_shopping_listing_groups, 35 Artikel)",
+      "DRAFT + Tags marke-faelschung, marken-pruefen (automation/marke_als_ware.py --draften)",
+      "aus der Sammlung uhren-auswahl entfernt",
+      "handle in dropship/google-ads-0512/bild_sperre.txt",
+      "MARKEN um Lizenzmarken erweitert + Selbsttest (tools/ads_bild_ocr.py)",
+      "artikel_ids.csv/.txt auf 84 IDs / 20 Uhren gekürzt"
+    ],
+    "offen_beim_betreiber": "Die Uhr war 7 Kanäle lang aktiv (Google-Kanal, free listings, Shop-App …). Jetzt DRAFT = in keinem Kanal mehr; Rücknahme nur, wenn der Betreiber sie wieder will (nicht empfohlen: Lizenzmarken ohne Lizenz)."
+  }
 }

@@ -1,0 +1,97 @@
+{
+  "_zweck": "Meta-Test «100 fr ausgeben» (Betreiber 05.12.2026): Nutzlast, angelegt erst NACH dem Tap «Facebook-Seite anhaken» (reconnect_url). Alles PAUSIERT anlegen, zurücklesen, dann einschalten. Texte durch tools/ads_paket_pruefen.py (pruefe_texte) geprüft; Bilder am 05.12. gesichtet (keine Fremdmarken-/Lizenzschrift auf den sechs Hauptbildern; STAR WARS-Uhr ist DRAFT).",
+  "konto": {
+    "meta_konto": "2753403131698821",
+    "pixel": "1676528663551701",
+    "seite_id": "TODO nach list_meta_pages (LuxeStyle, früher 1049840534888592)",
+    "instagram": "TODO"
+  },
+  "landeseite": "https://luxestyle.ch/collections/uhren-auswahl",
+  "utm": "utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+  "kampagne": {
+    "name": "Uhren-Test Meta 1205",
+    "objective": "OUTCOME_TRAFFIC",
+    "budget": "kein Kampagnenbudget (kein CBO): Lebensdauer-Budget je Anzeigengruppe",
+    "status": "PAUSED anlegen"
+  },
+  "anzeigengruppen": [
+    {
+      "name": "Neukunden CH 25-60",
+      "lifetime_budget": 70,
+      "start_time": "2026-12-06T08:00:00+0100",
+      "end_time": "2026-12-16T23:59:00+0100",
+      "optimization_goal": "LANDING_PAGE_VIEWS",
+      "billing_event": "IMPRESSIONS",
+      "countries": "CH",
+      "age_min": 25,
+      "age_max": 60,
+      "publisher_platforms": "facebook,instagram",
+      "audience_expansion": "off"
+    },
+    {
+      "name": "Besucher 30 Tage",
+      "lifetime_budget": 30,
+      "start_time": "2026-12-06T08:00:00+0100",
+      "end_time": "2026-12-16T23:59:00+0100",
+      "optimization_goal": "LANDING_PAGE_VIEWS",
+      "billing_event": "IMPRESSIONS",
+      "countries": "CH",
+      "custom_audience_ids": "TODO aus create_meta_website_audience (Pixel 1676528663551701, PageView, 30 Tage)",
+      "publisher_platforms": "facebook,instagram",
+      "hinweis": "fällt weg, wenn die Zielgruppe zu klein ist oder Meta die Nutzungsbedingungen für eigene Zielgruppen verlangt: dann CHF 100 in die erste Gruppe"
+    }
+  ],
+  "anzeige": {
+    "typ": "Karussell (create_meta_carousel_ad)",
+    "cta_type": "SHOP_NOW",
+    "message": "Quarz-, Holz- und Chronograph-Uhren ab CHF 33.90. 30 Tage Rückgaberecht. Direktversand aus Asien: meist 10–20 Werktage, vor Weihnachten nicht garantiert.",
+    "karten": [
+      {
+        "link": "https://luxestyle.ch/products/armbanduhr-rettangolo-rechteckig-unisex?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Rettangolo · CHF 39.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dd3c7992-11e1-40ab-b8d0-1fc347d808c8.jpg?v=1780245456"
+      },
+      {
+        "link": "https://luxestyle.ch/products/sportliche-herrenuhr-fur-training-outdoor-625200?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Sport-Digitaluhr · CHF 43.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/76cb49d6-1239-44c1-8bae-112c5d886c2c.jpg?v=1783192987"
+      },
+      {
+        "link": "https://luxestyle.ch/products/leuchtende-doppel-display-armbanduhr-f2b837?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Doppel-Display · CHF 34.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1745953817678.jpg?v=1787887028"
+      },
+      {
+        "link": "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Edelstahl-Quarzuhr · CHF 34.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29811319833354.jpg?v=1788221521"
+      },
+      {
+        "link": "https://luxestyle.ch/products/holzuhr-fur-herren-quarz-50-mm-zifferblatt-90b630?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Holzuhr 50 mm · CHF 34.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3455937748303.jpg?v=1788548924"
+      },
+      {
+        "link": "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
+        "headline": "Quadratisch · CHF 33.90",
+        "description": "30 Tage Rückgaberecht",
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94907f48-7e1f-4fcb-afbd-f98b8fec6546.jpg?v=1787361278"
+      }
+    ]
+  },
+  "stopp": {
+    "hart": "CHF 100 gesamt (Lebensdauer-Budgets) oder 16.12.",
+    "ohne_warenkorb": "CHF 30 Ausgaben ohne Warenkorb aus utm_source=facebook → beide Gruppen PAUSIEREN (Messung: python3 tools/besucher_quellen.py)",
+    "haeufigkeit": "Häufigkeit > 3 bei «Besucher 30 Tage» → pausieren",
+    "messtermine": [
+      "2026-12-12",
+      "2026-12-19"
+    ]
+  },
+  "rueckweg": "update_meta_campaign status PAUSED; delete_meta_campaign; Zielgruppe delete_meta_audience"
+}
