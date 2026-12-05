@@ -15,7 +15,9 @@ export const FAELLE = [
   { aufgabe: "nachfassen", text: "Offerte an Familie Keller vom 10.11., CHF 1240 für Malerarbeiten, bisher keine Rückmeldung.", platzhalter: false },
   { aufgabe: "einwand", text: "Ein anderer Betrieb ist 300 Franken billiger. Warum sollten wir bei Ihnen bleiben?", platzhalter: false },
 ];
-const zahlen = (t) => new Set((String(t).replace(/\[[^\]\n]*\]/g, " ").match(/\d+(?:[.,'’]\d+)*/g) || []).map((z) => z.replace(/['’]/g, "").replace(/[.,]$/, "")));
+// Zahlen nur als Ziffernfolgen (Daten wie «10.11.» und «10. November» stimmen so überein; «1'240» zerfällt in 1 und 240).
+// Platzhalter in eckigen Klammern, Listen- und Tabellenpositionen (Zeilenanfang «1.», Zelle nur aus 1 bis 2 Ziffern) zählen nicht.
+const zahlen = (t) => new Set((String(t).replace(/\[[^\]\n]*\]/g, " ").replace(/^\s*\|?\s*\d{1,2}\s*[.)|]/gm, " ").replace(/\|\s*\d{1,2}\s*(?=\|)/g, "|").match(/\d+/g) || []));
 
 // Gibt eine Liste von Befunden zurück (leer = bestanden).
 export function pruefen(ausgabe, { eingabe, profil = PROFIL, platzhalter }) {
