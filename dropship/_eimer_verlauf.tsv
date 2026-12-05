@@ -28,3 +28,4 @@
 2026-12-05T01:23:55Z	up31min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	4Skripte	cj_ausgelistet_sichtbar,cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-05T04:34:00Z	up8min	NEUSTART-STOSS	min64	med88	max96	von2000	TIEF	8Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,kosten_neu_runner,such_boost,website_hygiene_runner	aufseher
 2026-12-05T10:44:06Z	up9min	NEUSTART-STOSS	min12	med18	max43	von2000	TIEF	7Skripte	auswahl_nachruesten,ch_lager_profil,cj_ausgelistet_sichtbar,cj_fulfill_runner,kosten_neu_runner,preis_verlustschutz,website_hygiene_runner	aufseher
+2026-12-05T11:05:29Z	up31min	DAUERZUSTAND	min25	med31	max46	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,kosten_neu_runner,website_hygiene_runner	aufseher
