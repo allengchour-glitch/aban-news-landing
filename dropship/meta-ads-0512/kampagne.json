@@ -51,39 +51,40 @@
         "link": "https://luxestyle.ch/products/armbanduhr-rettangolo-rechteckig-unisex?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Rettangolo · CHF 39.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dd3c7992-11e1-40ab-b8d0-1fc347d808c8.jpg?v=1780245456"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dd3c7992-11e1-40ab-b8d0-1fc347d808c8.jpg?v=1780245456&format=pjpg&width=1080"
       },
       {
         "link": "https://luxestyle.ch/products/sportliche-herrenuhr-fur-training-outdoor-625200?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Sport-Digitaluhr · CHF 43.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/76cb49d6-1239-44c1-8bae-112c5d886c2c.jpg?v=1783192987"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/76cb49d6-1239-44c1-8bae-112c5d886c2c.jpg?v=1783192987&format=pjpg&width=1080"
       },
       {
         "link": "https://luxestyle.ch/products/leuchtende-doppel-display-armbanduhr-f2b837?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Doppel-Display · CHF 34.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1745953817678.jpg?v=1787887028"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1745953817678.jpg?v=1787887028&format=pjpg&width=1080"
       },
       {
         "link": "https://luxestyle.ch/products/edle-quarzuhr-aus-edelstahl-eca88d?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Edelstahl-Quarzuhr · CHF 34.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29811319833354.jpg?v=1788221521"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/29811319833354.jpg?v=1788221521&format=pjpg&width=1080"
       },
       {
         "link": "https://luxestyle.ch/products/holzuhr-fur-herren-quarz-50-mm-zifferblatt-90b630?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Holzuhr 50 mm · CHF 34.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3455937748303.jpg?v=1788548924"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3455937748303.jpg?v=1788548924&format=pjpg&width=1080"
       },
       {
         "link": "https://luxestyle.ch/products/herren-quarz-armbanduhr-quadratisch-996672?utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205",
         "headline": "Quadratisch · CHF 33.90",
         "description": "30 Tage Rückgaberecht",
-        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94907f48-7e1f-4fcb-afbd-f98b8fec6546.jpg?v=1787361278"
+        "image_url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94907f48-7e1f-4fcb-afbd-f98b8fec6546.jpg?v=1787361278&format=pjpg&width=1080"
       }
-    ]
+    ],
+    "bild_hinweis": "Opus-Wache lehnt AVIF ab: Der Shopify-CDN liefert AVIF, sobald der Client es akzeptiert. `&format=pjpg&width=1080` erzwingt image/jpeg (geprüft mit AVIF-Accept-Header); `format=jpg` und `format=png` reichen NICHT."
   },
   "stopp": {
     "hart": "CHF 100 gesamt (Lebensdauer-Budgets) oder 16.12.",
@@ -94,5 +95,16 @@
       "2026-12-19"
     ]
   },
-  "rueckweg": "update_meta_campaign status PAUSED; delete_meta_campaign; Zielgruppe delete_meta_audience"
+  "rueckweg": "update_meta_campaign status PAUSED; delete_meta_campaign; Zielgruppe delete_meta_audience",
+  "angelegt_05_12": {
+    "konto": "1009159934884793",
+    "kampagne_id": "120254915757330202",
+    "kampagne_status": "PAUSED",
+    "anzeigengruppe_id": "120254915757720202",
+    "anzeigengruppe_status": "PAUSED",
+    "anzeigengruppe": "Neukunden CH 25-60, Lebensdauer-Budget CHF 100 (10000 Rappen), 06.12. 08:00 bis 16.12. 23:59 (+0100), LINK_CLICKS, Facebook + Instagram, CH, 25–60, Erweiterung aus",
+    "abweichung_vom_plan": "EINE Anzeigengruppe mit CHF 100 statt 70/30: Der Pixel feuert kaum (zuletzt 05.12. 00:32), die Zielgruppe «Besucher 30 Tage» wäre zu klein; Ziel LINK_CLICKS statt LANDING_PAGE_VIEWS.",
+    "anzeige": "NICHT angelegt: Meta meldet «The ad account has no valid payment method» (Billing). Nach dem Eintragen der Zahlungsmethode `create_meta_carousel_ad` mit page_id 1049840534888592 wiederholen (Nutzlast in `anzeige`, Bilder mit pjpg).",
+    "seite": "list_meta_pages bleibt leer (keine Seite angehakt); ob die Anzeige mit der expliziten page_id durchgeht, ist bis zur Zahlungsmethode unbestätigt."
+  }
 }
