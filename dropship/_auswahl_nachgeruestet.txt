@@ -4171,3 +4171,6 @@
 16762629095815	Farbe:8:8	2026-12-05	handtasche-mit-schultergurt-aus-leder-0df16b
 16762576372103	Farbe:7:7	2026-12-05	runde-ohrringe-aus-edelstahl-in-farbvarianten-676300
 16762575815047	Modell:2:2	2026-12-05	stahlarmband-mit-zirkon-geometrisches-design-635200
+16764238070151	Modell:2:2	2026-12-05	mannerarmband-aus-vergoldetem-metall-748288
+16763759296903	Farbe:6:6	2026-12-05	matte-pu-leder-brieftasche-mit-schloss-c4e1a8
+16763685208455	Farbe:2:2	2026-12-05	runde-abendclutch-mit-kettenhenkel-c331f2

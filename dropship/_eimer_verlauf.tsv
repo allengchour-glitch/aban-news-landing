@@ -30,3 +30,4 @@
 2026-12-05T10:44:06Z	up9min	NEUSTART-STOSS	min12	med18	max43	von2000	TIEF	7Skripte	auswahl_nachruesten,ch_lager_profil,cj_ausgelistet_sichtbar,cj_fulfill_runner,kosten_neu_runner,preis_verlustschutz,website_hygiene_runner	aufseher
 2026-12-05T11:05:29Z	up31min	DAUERZUSTAND	min25	med31	max46	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_verfuegbarkeit,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-05T11:26:32Z	up52min	DAUERZUSTAND	min34	med87	max111	von2000	TIEF	5Skripte	ch_lager_profil,cj_fulfill_runner,cj_verfuegbarkeit,kosten_neu_runner,website_hygiene_runner	aufseher
+2026-12-05T12:02:22Z	up8min	NEUSTART-STOSS	min573	med716	max956	von2000	Etikette arbeitet (Boden)	4Skripte	cj_fulfill_runner,kosten_neu_runner,tierschutz_guard,website_hygiene_runner	aufseher

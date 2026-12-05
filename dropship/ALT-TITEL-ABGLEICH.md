@@ -1,14 +1,19 @@
-# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-04 15:53 UTC
+# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-05 12:08 UTC
 
-Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 57777 aktive · Produkte geändert: 4 · Alt-Texte: 34 · Fehler: 0 · offen für den nächsten Lauf: 0
+Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 57942 aktive · Produkte geändert: 9 · Alt-Texte: 81 · Fehler: 0 · offen für den nächsten Lauf: 0
 
-## titel+zusatz (2 Produkte)
+## titel+zusatz (8 Produkte)
 
 - «Sonnenaufgangs-Wecker mit Bluetooth-Soundund – Bild 3 | LuxeStyle» → «Sonnenaufgangs-Wecker mit Bluetooth-Sound – Bild 3 | LuxeStyle»
 - «Blumenmuster-Kleid mit Rundhals und Bindedetailil | LuxeStyle» → «Blumenmuster-Kleid mit Rundhals und Bindedetail | LuxeStyle»
+- «Metall-Schalhalter, rechteckig & rundund | LuxeStyle» → «Metall-Schalhalter, rechteckig & rund | LuxeStyle»
+- «Retro-Spiegel in Schwarz, rundund – Bild 5 | LuxeStyle» → «Retro-Spiegel in Schwarz, rund – Bild 5 | LuxeStyle»
+- «Patchwork Kleid mit hohem Taillenbundund – Bild 3 | LuxeStyle» → «Patchwork Kleid mit hohem Taillenbund – Bild 3 | LuxeStyle»
+- «Keramische Doppelschüssel für Katze & kleinen Hundund | LuxeStyle» → «Keramische Doppelschüssel für Katze & kleinen Hund | LuxeStyle»
+- «Rosa A-Linien-Partykleid mit hohem Taillenbundund | LuxeStyle» → «Rosa A-Linien-Partykleid mit hohem Taillenbund | LuxeStyle»
+- «Intelligenter ferngesteuerter Roboterhundund | LuxeStyle» → «Intelligenter ferngesteuerter Roboterhund | LuxeStyle»
 
-## anderer titel (2 Produkte)
+## anderer titel (1 Produkte)
 
-- «Casual Lederschuhe für Herren – flacher Absatz | LuxeStyle» → «Casual Kunstlederschuhe für Herren – flacher Absatz | LuxeStyle»
-- «LED-Photonen-Maske für Hautaufhellung – Bild 2 | LuxeStyle» → «LED-Maske für Gesicht oder Hals – Bild 2 | LuxeStyle»
+- «MP3-Player mit Touch-Display – Bild 2 | LuxeStyle» → «MP3-Player mit 1,8-Zoll-Display und Tasten – Bild 2 | LuxeStyle»
 

@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 10:39 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 12:10 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 176 · **115 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 90, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 60 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 177 · **116 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 91, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 60 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -27,6 +27,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Lenkradbezug aus Leder (`lenkradbezug-aus-leder-602800`) | 56 | 56 | 3.02–3.02 | 20.90 | Black Dusk White-JEEP Compass, Black Dusk White-JEEP Free Light, Black Dusk White-Jeep Renegade, Black Dusk White-JeepWrangler |
 | Titanstahl-Adlerring mit Edelstein (`titanstahl-adlerring-mit-edelstein-639800`) | 56 | 56 | 2.11–2.28 | 14.90 | HR363 Steel Red Diamond-7, HR363 Steel Red Diamond-8, HR363 Steel Red Diamond-9, HR363 Steel Red Diamond-10 |
 | Auslaufsicheres Hundehalsband – 8 Grössen (`auslaufsicheres-hundehalsband-8-grossen-112640`) | 56 | 56 | 4.61–11.44 | 24.90 | Red-XXS, Red-XS, Red-S, Red-M |
+| Cardigan mit Reissverschluss – Street-Fashion-Look (`cardigan-mit-reissverschluss-street-fashion-lo-617601`) | 54 | 54 | 6.77–6.77 | 22.90 | Black-S, Black-M, Black-L, Black-XL |
 | Halsband mit grosser Schleife für Katzen & Hunde (`halsband-mit-grosser-schleife-fur-katzen-hunde-877120`) | 52 | 52 | 4.21–5.4 | 19.90 | Pearl purple-XS, Pearl purple-S, Pearl purple-M, Pearl purple-L |
 | Wasserdichter Bürostuhlbezug (`wasserdichter-burostuhlbezug-8364e3`) | 51 | 0 | 4.02–8.35 | 16.90 | Light coffee-L, Blue-S, Brown print-L, Wave point-S |
 | Khaki Kissenbezug mit Rüschen & Stickerei (`khaki-kissenbezug-mit-ruschen-stickerei-205120`) | 50 | 50 | 5.8–11.74 | 17.90 | Jade pink 1-45x45cm, Jade pink 1-50x50cm, Jade pink 1-55x55cm, Jade pink 1-60x60cm |

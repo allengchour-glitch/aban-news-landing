@@ -1026,6 +1026,108 @@ class Balance(HTMLParser):
             self.stack.pop()
 
 
+# ───────────────────────── Batch 5 (05.12. mittags): Uhren — die Kategorie, aus der 4 der letzten 7 bezahlten Bestellungen stammen ─────────────────────────
+# ANLASS: Betreiber «weiter»; gemessen 05.12.: #1048/#1050/#1053/#1054 sind Herrenuhren (CHF 29–36, Google-Gratis-Einträge/direkt); die Uhren-Hubs tragen
+# 9–54 Wörter Text und keinen H2-Abschnitt. Fakten aus dem Export vom 04.12. (aktive Uhren-Titel): Quarz ist die häufigste Bauart, danach Automatik/mechanisch.
+# Nichts über Marken, «Swiss made», Preise oder Werte, die der Lieferant nicht nennt. Gemessen wird am 19.12. (Task #84, jetzt auch diese Seiten).
+# ⚠️ Herkunftsbezeichnung: «Swiss/Schweiz/Schweizer» darf an Uhren NICHT im Text, Titel oder Meta stehen (Swissness-Recht für Uhren; die Ware kommt von Lieferanten
+# ausserhalb der Schweiz). Der Selbsttest erzwingt das für diese Handles; GSC zeigt «schweizer …»-Suchen, die auf diesen Seiten landen — sie werden nicht bedient.
+UHREN_HANDLES = {"uhren", "herren-uhren", "uhren-damen", "damen-uhren", "chronographen-automatik", "herrenuhren-schmuck"}
+eintrag("uhren", "Uhren für Damen & Herren: Quarz, Automatik" + MARKE,
+        "Armbanduhren für Damen und Herren: Quarz, Automatik, Digital. Werk, Glas, Armband und Wasserdichtigkeit im Überblick. " + GRATIS, """
+<h2>Uhren kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Werk:</strong> Quarzuhren laufen mit Batterie, gehen genau und brauchen kaum Pflege. Automatikuhren ziehen sich über die Bewegung des Handgelenks auf, mechanische Uhren werden von Hand aufgezogen. Digitaluhren und Smartwatches zeigen die Zeit auf einem Display.</li>
+<li><strong>Glas:</strong> Mineralglas ist weit verbreitet, Saphirglas ist deutlich kratzfester. Welches Glas verbaut ist, steht beim Artikel, soweit der Lieferant es angibt.</li>
+<li><strong>Gehäuse und Armband:</strong> Edelstahl ist robust, Leder fühlt sich angenehm an, mag aber kein Wasser, Silikon ist sportlich und wasserfest. Mesh-Bänder lassen sich oft stufenlos einstellen.</li>
+<li><strong>Wasserdichtigkeit:</strong> Die Angabe in ATM oder Metern ist ein Prüfwert unter Laborbedingungen, keine Tauchtiefe für den Alltag. Bei 3 ATM genügen Regen und Händewaschen, zum Schwimmen braucht es mindestens 5 ATM. Drücker und Krone nie unter Wasser betätigen.</li>
+<li><strong>Grösse:</strong> Miss deinen Handgelenkumfang und vergleiche ihn mit Gehäusedurchmesser und Armbandlänge. Sehr grosse Gehäuse wirken an schmalen Handgelenken schnell wuchtig.</li>
+</ul>
+<h3>Quarz oder Automatik?</h3>
+<p>Quarz ist die unkomplizierte Wahl für jeden Tag. Automatikuhren gefallen allen, die ein sichtbares mechanisches Werk mögen; sie bleiben stehen, wenn sie einige Tage nicht getragen werden. Eine Auswahl findest du bei den <a href="/collections/chronographen-automatik">Chronographen und Automatikuhren</a>.</p>
+<h3>Wo finde ich die passende Uhr?</h3>
+<p>Für ihn gibt es die <a href="/collections/uhren-herren">Herrenuhren</a>, für sie die <a href="/collections/uhren-damen">Damenuhren</a>, für Anrufe und Fitnessdaten die <a href="/collections/smartwatches">Smartwatches</a>. Neue Bänder stehen unter <a href="/collections/uhrenarmbaender">Uhrenarmbänder</a>, eine Alternative aus Naturmaterial sind <a href="/collections/holzuhren">Holzuhren</a>.</p>
+""")
+
+eintrag("herren-uhren", "Herrenuhren: Quarz, Automatik, Chronograph" + MARKE,
+        "Herrenuhren mit Quarz- oder Automatikwerk, Chronograph, Skelett und Sportuhren. Gehäuse, Band und Funktionen. " + GRATIS, """
+<h2>Herrenuhr kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Stil:</strong> Flache Business-Uhren mit schlichtem Zifferblatt passen unter die Hemdmanschette, Sportuhren mit Silikonband und Leuchtzeigern vertragen Alltag und Freizeit. Vintage- und Retro-Modelle greifen klassische Formen auf.</li>
+<li><strong>Werk:</strong> Die meisten Herrenuhren laufen mit Quarzwerk. Manche Automatik- und mechanischen Modelle zeigen ein offenes Zifferblatt oder einen Glasboden, durch den das Werk zu sehen ist.</li>
+<li><strong>Gehäusedurchmesser:</strong> Üblich sind etwa 38 bis 46 Millimeter. Ab ungefähr 44 Millimetern wirkt eine Uhr an schmalen Handgelenken gross, flache Gehäuse tragen sich unauffälliger.</li>
+<li><strong>Armband:</strong> Edelstahl ist robust und pflegeleicht, Leder wirkt klassisch und braucht Schutz vor Nässe, Silikon steckt Wetter und Schweiss weg. Bei vielen Uhren lässt sich das Band mit Federstegen wechseln; die Bandbreite am Gehäuse muss dann passen.</li>
+<li><strong>Funktionen:</strong> Datum und Wochentag, Leuchtzeiger, Stoppfunktion oder Mondphase: Überlege vor dem Kauf, welche Anzeigen du im Alltag wirklich liest.</li>
+</ul>
+<h3>Welche Herrenuhr passt zu welchem Anlass?</h3>
+<p>Fürs Büro eignen sich flache Quarzuhren mit Stahl- oder Lederband, für Sport und Outdoor robuste Modelle mit Silikonband. Wer Mechanik mag, schaut bei den <a href="/collections/chronographen-automatik">Chronographen und Automatikuhren</a> vorbei, wer Naturmaterial bevorzugt, bei den <a href="/collections/holzuhren">Holzuhren</a>.</p>
+<h3>Wie passt die Uhr zum Handgelenk?</h3>
+<p>Miss den Umfang mit einem Massband und prüfe, ob die Armbandlänge etwas Spielraum lässt. Noch mehr Modelle zeigt die Gesamtübersicht der <a href="/collections/uhren-herren">Herrenuhren</a>, Ersatzbänder stehen unter <a href="/collections/uhrenarmbaender">Uhrenarmbänder</a>.</p>
+""")
+
+eintrag("uhren-damen", "Damenuhren: Quarz, Edelstahl, Vintage & Strass" + MARKE,
+        "Damenuhren: schlicht, elegant oder verspielt, mit Edelstahl-, Leder- oder Mesh-Band. Grösse und Material. " + GRATIS, """
+<h2>Damenuhr kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Stil:</strong> Schlichte Modelle mit dünnem Gehäuse und klarem Zifferblatt passen zu Büro und Alltag, Vintage-Uhren mit eckigem Gehäuse und kleinem Zifferblatt wirken verspielt, Modelle mit Strasssteinen setzen am Abend einen Akzent.</li>
+<li><strong>Gehäusegrösse:</strong> Damenuhren liegen meist bei etwa 24 bis 36 Millimetern Durchmesser. Kleine Gehäuse wirken zierlich, grössere im Boyfriend-Stil lassen sich besser ablesen.</li>
+<li><strong>Armband:</strong> Edelstahl- und Mesh-Bänder sind pflegeleicht, Leder braucht Schutz vor Wasser, Silikon passt zum Sport. Viele Mesh-Bänder haben eine Schiebeschliesse und lassen sich stufenlos an die Handgelenkweite anpassen.</li>
+<li><strong>Gold- und Roségoldtöne:</strong> Diese Farbtöne entstehen bei Uhren dieser Art meist durch eine Beschichtung. Die Angabe zum Material steht beim Artikel, soweit der Lieferant sie macht.</li>
+<li><strong>Wasser:</strong> Für Händewaschen und Regen genügt meist eine einfache Wasserdichtigkeit, zum Schwimmen brauchst du eine höhere Angabe als beim Alltagsmodell.</li>
+</ul>
+<h3>Quarzuhr oder Smartwatch?</h3>
+<p>Quarzuhren sind leicht, brauchen kein Aufladen und laufen mit einer Batterie oft ein bis zwei Jahre. Smartwatches zeigen Nachrichten und Fitnessdaten an, müssen aber regelmässig geladen werden; eine Übersicht gibt es bei den <a href="/collections/smartwatches">Smartwatches</a>.</p>
+<h3>Gibt es noch mehr Damenuhren?</h3>
+<p>Weitere Modelle in anderem Zuschnitt zeigen die <a href="/collections/damen-uhren">Damen-Uhren</a>, passende Ersatzbänder stehen unter <a href="/collections/uhrenarmbaender">Uhrenarmbänder</a>.</p>
+""")
+
+eintrag("damen-uhren", "Damen-Uhren nach Stil: schlicht, retro, Strass" + MARKE,
+        "Damen-Uhren in schlichtem, retro oder glamourösem Stil. Metallfarbe, Armband und Gehäusegrösse wählen. " + GRATIS, """
+<h2>Damen-Uhren nach Stil auswählen</h2>
+<ul>
+<li><strong>Schlicht und minimalistisch:</strong> Ein dünnes Gehäuse, ein ruhiges Zifferblatt ohne viele Zusatzanzeigen und ein Band in neutraler Farbe lassen sich zu fast jedem Outfit tragen.</li>
+<li><strong>Vintage und Retro:</strong> Quadratische oder rechteckige Gehäuse, kleine Zifferblätter und feine Zeiger erinnern an frühere Jahrzehnte; Lederbänder in Braun, Schwarz oder Creme unterstreichen den Look.</li>
+<li><strong>Strass und Glanz:</strong> Steine am Gehäuse oder Zifferblatt fangen das Licht, dazu passen Bänder aus Edelstahl oder Mesh. Ob Kristalle oder Glassteine verwendet werden, nennt die Produktbeschreibung, soweit der Lieferant es angibt.</li>
+<li><strong>Metallfarbe abstimmen:</strong> Trägst du meist Silberschmuck, passt eine silberfarbene Uhr, bei Goldschmuck eine goldfarbene. Mischen geht, wirkt aber ruhiger, wenn ein Farbton überwiegt.</li>
+<li><strong>Sport und Alltag:</strong> Silikonbänder und eine höhere Wasserdichtigkeit machen eine Uhr fürs Training tauglich, digitale Anzeigen helfen beim Stoppen.</li>
+</ul>
+<h3>Worauf achte ich beim Verschenken einer Damenuhr?</h3>
+<p>Schau dir an, welche Metallfarbe und welche Gehäusegrösse die beschenkte Person sonst trägt, und halte dich lieber an einen schlichten Stil. Weitere Ideen stehen unter <a href="/collections/geschenke-unter-50-franken">Geschenkideen</a>.</p>
+<h3>Wo gibt es mehr Auswahl?</h3>
+<p>Die Übersicht der <a href="/collections/uhren-damen">Damenuhren</a> zeigt weitere Stile und Bänder, für Anrufe und Fitnessdaten gibt es die <a href="/collections/smartwatches">Smartwatches</a>, Ersatzbänder stehen unter <a href="/collections/uhrenarmbaender-smartwatch">Uhrenarmbänder und Smartwatch-Armbänder</a>.</p>
+""")
+
+eintrag("chronographen-automatik", "Chronographen & Automatikuhren: Ratgeber" + MARKE,
+        "Chronographen, Automatik-, Skelett- und Taucheruhren: Stoppfunktion, Aufzug, Gangreserve und Pflege erklärt. " + GRATIS, """
+<h2>Chronographen und Automatikuhren: worauf es ankommt</h2>
+<ul>
+<li><strong>Chronograph:</strong> Die Stoppfunktion wird über Drücker am Gehäuse gestartet, gestoppt und zurückgesetzt, kleine Zusatzzifferblätter zeigen Sekunden, Minuten oder Stunden der Messung. Chronographen gibt es mit Quarz- und mit mechanischem Werk.</li>
+<li><strong>Automatikwerk:</strong> Ein Rotor zieht die Feder durch die Bewegung deines Handgelenks auf. Wird die Uhr einige Tage nicht getragen, bleibt sie stehen; dann Zeit und Datum neu einstellen und die Krone ein paar Mal drehen.</li>
+<li><strong>Gangreserve:</strong> So heisst die Zeit, die eine aufgezogene Uhr ohne Tragen weiterläuft. Bei vielen Automatikwerken liegt sie bei etwa ein bis zwei Tagen; steht eine Angabe beim Artikel, stammt sie vom Lieferanten.</li>
+<li><strong>Skelett und Tourbillon:</strong> Skelettuhren zeigen das Werk durch ein offenes Zifferblatt, ein Tourbillon ist ein drehender Käfig um die Hemmung. Was ein Artikel tatsächlich verbaut hat, steht in seiner Beschreibung.</li>
+<li><strong>Taucheruhren:</strong> Taucheruhren haben meist eine drehbare Lünette für die Zeitmessung und eine höhere Wasserdichtigkeit. Welcher Wert gilt, nennt die Produktseite.</li>
+</ul>
+<h3>Wie genau geht eine mechanische Uhr?</h3>
+<p>Mechanische Uhren weichen im Alltag stärker vom exakten Gang ab als Quarzuhren. Das ist normal und kein Defekt, denn Lage, Temperatur und Tragedauer verändern den Gang.</p>
+<h3>Wie pflege ich eine Automatikuhr?</h3>
+<p>Trage sie regelmässig, halte sie von starken Magneten wie Lautsprechern fern, vermeide harte Stösse und wische das Gehäuse mit einem weichen Tuch ab. Wer lieber ohne Aufziehen auskommt, findet Quarzmodelle bei den <a href="/collections/uhren-herren">Herrenuhren</a>.</p>
+""")
+
+eintrag("herrenuhren-schmuck", "Herrenuhren & Schmuck: Quarz, Automatik, Sport" + MARKE,
+        "Herrenuhren und Herrenschmuck: Quarz, Automatik, Sport, dazu Ringe. Tipps zu Stil, Metallfarbe und Anlass. " + GRATIS, """
+<h2>Herrenuhren und Schmuck kombinieren</h2>
+<ul>
+<li><strong>Die Uhr zuerst:</strong> Wähle die Uhr als Hauptstück und stimme Ringe und Armbänder darauf ab. Eine auffällige Uhr verträgt dezenten Schmuck, eine schlichte Uhr einen markanteren Ring.</li>
+<li><strong>Metallfarbe:</strong> Silberfarbene Gehäuse passen zu Edelstahlschmuck, goldfarbene zu Goldtönen, schwarze Gehäuse zu mattem Schwarz oder Stahl. Mehr als zwei Metallfarben gleichzeitig wirken schnell unruhig.</li>
+<li><strong>Anlass:</strong> Fürs Büro eine flache Quarzuhr mit Stahl- oder Lederband, für Sport und Freizeit eine robuste Uhr mit Silikonband, für besondere Tage ein Modell mit sichtbarem Automatikwerk.</li>
+<li><strong>Bänder:</strong> Ein Lederarmband am Handgelenk und ein Uhrenband sollten sich in Farbe und Oberfläche vertragen, etwa braunes Leder zu braunem Uhrenband.</li>
+<li><strong>Gewicht:</strong> Uhr und Armband sitzen am selben Handgelenk; rechne Breite und Gewicht zusammen, damit nichts drückt oder verrutscht.</li>
+</ul>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Quarz- und Sportmodelle stehen bei den <a href="/collections/uhren-herren">Herrenuhren</a>, Mechanik bei den <a href="/collections/chronographen-automatik">Chronographen und Automatikuhren</a>, Naturmaterial bei den <a href="/collections/holzuhren">Holzuhren</a>, dazu passen <a href="/collections/herrenringe">Herrenringe</a> und Ersatzbänder unter <a href="/collections/uhrenarmbaender">Uhrenarmbänder</a>.</p>
+""")
+
+
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
@@ -1077,6 +1179,8 @@ def selbsttest():
         ok(f"{h}: keine Floskel/Heilsversprechen ({VERBOTEN.search(alles).group(0) if VERBOTEN.search(alles) else ''})", not VERBOTEN.search(alles))
         ok(f"{h}: keine Preis-/Liefer-/Mengenzusage im Text ({ZUSAGEN.search(p['html']).group(0) if ZUSAGEN.search(p['html']) else ''})", not ZUSAGEN.search(p["html"]))
         ok(f"{h}: kein Skript/Stil", not re.search(r"<script|style=", p["html"]))
+        if h in UHREN_HANDLES:
+            ok(f"{h}: keine Herkunftsangabe «Swiss/Schweiz» im Uhrentext", not re.search(r"\b(Swiss|Schweizer?|Schweiz)\b", alles, re.I))
         for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
             ok(f"{h}: Link-Handle «{lh}» nicht auf sich selbst", lh != h)
         ok(f"{h}: Links relativ", not re.search(r'href="https?:', p["html"]))

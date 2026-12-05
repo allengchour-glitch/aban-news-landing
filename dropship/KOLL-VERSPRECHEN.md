@@ -1,14 +1,77 @@
-# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-04 15:53 UTC
+# Kollektionen: Versprechen ohne Beleg — Stand 2026-12-05 12:08 UTC
 
-⚠️ KOLL-VERSPRECHEN: 1 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 0/1 · R5 0/0 · R6 1/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok
+⚠️ KOLL-VERSPRECHEN: 64 veröffentlicht / 43 unveröffentlicht (R1 0/0 · R3 0/0 · R4 0/1 · R5 0/0 · R6 64/1 · R9 0/41) · manuell 0/28 · Premium-Hinweis 4/4 · Ware-Hinweis 11/0 · JSON-LD Organization 1 (Soll 1) · Slogan ok
 
-Geprüft: 1750 Kollektionen (1572 im Onlineshop veröffentlicht, 178 nicht — die meisten davon hängen an «Luxe Style Headless», «Shop» oder «Google & YouTube»). Anteil profil-ch-lager live gemessen für 4 Kollektionen mit Tempo-/Werktage-Angabe. Theme gid://shopify/OnlineStoreTheme/214565814663. Regel: `automation/data/versprechen_regel.json` → `kollektion` (S3, 14.10.2026). Der Wächter schreibt nichts; ersetzt wird mit `automation/kollektion_versprechen_s3.py` (feste Satzpaare, dieselben Finder).
+Geprüft: 1759 Kollektionen (1581 im Onlineshop veröffentlicht, 178 nicht — die meisten davon hängen an «Luxe Style Headless», «Shop» oder «Google & YouTube»). Anteil profil-ch-lager live gemessen für 4 Kollektionen mit Tempo-/Werktage-Angabe. Theme gid://shopify/OnlineStoreTheme/214565814663. Regel: `automation/data/versprechen_regel.json` → `kollektion` (S3, 14.10.2026). Der Wächter schreibt nichts; ersetzt wird mit `automation/kollektion_versprechen_s3.py` (feste Satzpaare, dieselben Finder).
 
 R1 «✔ Geprüfte …» · R3 «Geprüft…» · R4 Tempo/Werktage ohne belegtes CH-Lager (Anteil < 95 %; 50–94 % nur Werktage in qualifiziertem Satzteil; der Lager-Ort allein ist kein Fund) · R5 «Premium-Marken/-Qualität» ausserhalb Premium-Kollektionen · R6 «ab CHF 50» ohne Land in der Nähe der Zusage · R9 Markenname ohne ein aktives Produkt im Shop (Liste `marken_ohne_ware`). «manuell» = Titel/SEO-Titel (das Werkzeug schreibt sie nicht), «Premium-Hinweis» = Premium-Kollektion (dort nur Satzpaare, PREMIUM_VOLL aus) — beide zählen nicht in die Rot-Zahl, stehen aber unten mit Handle. «Ware-Hinweis» = im Text genannte Ware, die in der Kollektion kein aktives Produkt hat (Liste `ware_im_text`, zählt nicht rot).
 
-## Im Onlineshop veröffentlicht (1)
+## Im Onlineshop veröffentlicht (64)
 
+- `action-sport-wildkameras` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `akku-ladegeraete` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `alarm-sensoren-melder` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `allround-sportschuhe` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `aroma-diffuser-duftlampen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `auto-ladegeraete` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `aux-klinke-anschluss` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `batterien-akkus` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `beamer-heimprojektoren` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `bluetooth-geraete` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `bluetooth-lautsprecher-boxen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `bluetooth-mp3-geraete` — R6 seo.description: «Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player & Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, G»
+- `cinch-anschluss-rca` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `computer-maeuse` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `drohnen-zubehoer-fpv` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `elektronik-technik` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `fernbedienungen-universal` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `fitness-tracker-smartbands` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `fritteusen-kochfelder-oefen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `gaming-kopfhoerer-headsets` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `glaetteisen-locken-foehn` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `gps-tracker-ortung` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `hdmi-anschluss` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `herren-hemden` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `herren-jacken-kapuze` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `herren-sportbekleidung` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kabellos-laden` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kameradrohnen-quadrocopter` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kinder-sneaker` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kissen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kopfhoerer-ohrhoerer` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `kuechengeraete-alle` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
 - `kuscheldecken-winter` — R6 descriptionHtml: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `ladegeraete-netzteile` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `ladekabel-datenkabel` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `laptop-tablet-staender` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `luftbefeuchter-raumbefeuchter` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `mikrofone-zubehoer` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `mixer-entsafter-zerkleinerer` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `netzwerk-router` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `nudel-eis-snackmaschinen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `personalisierte-armbaender` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `powerbanks` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `reiskocher-dampfgarer` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `schreibtischlampen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `sitz-rueckenkissen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `smartwatches` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `solar-panels-ladegeraete` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `speicherkarten-kartenleser` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `ssd-festplatten` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `staubsauger-zubehoer` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `tastaturen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `tuerklingeln-tuerspione` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `ueberwachungskameras` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `uhrenarmbaender-smartwatch` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `usb-c-anschluss` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `usb-flash-sticks` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `usb-hubs-docks` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `vorratsdosen` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `vr-brillen-headsets` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `waesche-buegeln-fusselentferner` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `waffeleisen-sandwichmaker-toaster` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `webcams-uebersetzer-rechner` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
+- `wlan-geraete` — R6 seo.description: «Gratis-Versand ab CHF 50 nach Rabatt»
 
 ## Nicht im Onlineshop veröffentlicht (43)
 

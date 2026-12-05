@@ -518,5 +518,53 @@
    "title": "Glätteisen, Lockenstäbe & Föhne online kaufen | LuxeStyle CH",
    "description": "Glätteisen, Lockenstäbe und Föhne: kabellose Lockenstäbe, Glättbürsten, Warmluftbürsten, Haartrockner. Lieferung in die Schweiz, gratis ab CHF 50 nach Rabatt."
   }
+ },
+ "uhren": {
+  "id": "gid://shopify/Collection/688930062721",
+  "descriptionHtml": "<p>Entdecke deine neue Lieblingsuhr: elegante Damenuhren mit Strass oder Keramik, markante Herren-Chronographen, mechanische Skeleton-Uhren, smarte Fitness-Watches und Retro-Digitaluhren. Faire Preise, Gratis-Versand in der Schweiz ab CHF 50 und 30 Tage Rückgabe.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schmuck-uhren\">Schmuck &amp; Uhren</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Uhren online kaufen – Damen- & Herrenuhren | LuxeStyle CH",
+   "description": "Uhren für Damen & Herren bei LuxeStyle Schweiz: elegante Damenuhren, sportliche Herrenuhren, Chronographen & Automatikuhren. Gratis-Versand CH ab CHF 50."
+  }
+ },
+ "herren-uhren": {
+  "id": "gid://shopify/Collection/689027645825",
+  "descriptionHtml": "<p>Herren-Uhren für jeden Stil: klassische Quarz- und Automatik-Modelle, sportliche Chronographen, mechanische Skeleton-Uhren und smarte Fitness-Watches. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/fur-ihn\">Herren</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Herrenuhren online kaufen | LuxeStyle Schweiz",
+   "description": "Herrenuhren online kaufen: sportliche, elegante und klassische Modelle für jeden Anlass bei LuxeStyle. Gratis-Versand CH ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ "uhren-damen": {
+  "id": "gid://shopify/Collection/690801869185",
+  "descriptionHtml": "<p>⌚ Damenuhren bei LuxeStyle — kuratierte Auswahl, Schweizer Online-Shop.</p>",
+  "seo": {
+   "title": "Damenuhren online kaufen | LuxeStyle Schweiz",
+   "description": "Elegante und sportliche Damenuhren, von zurückhaltend bis auffällig. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ "damen-uhren": {
+  "id": "gid://shopify/Collection/689027678593",
+  "descriptionHtml": "<p>Entdecke hier deine neue Damenuhr! Ob elegant mit Strasssteinen, minimalistisch mit Edelstahl-Armband oder im Retro-Stil mit Holz-Gehäuse – bei uns findest du eine vielfältige Auswahl an Quarz-Damenuhren. Finde jetzt das perfekte Modell, das deinen Stil unterstreicht!</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ 30 Tage Rückgabe · –10 % mit Code WELCOME10</p><!--gd2-->",
+  "seo": {
+   "title": "Damen-Uhren kaufen | LuxeStyle Schweiz",
+   "description": "Damen-Uhren online: elegante Designs mit Quarzwerk, Strass oder Edelstahl. Schweizer Shop, gratis Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ "chronographen-automatik": {
+  "id": "gid://shopify/Collection/689721213313",
+  "descriptionHtml": "<p>Präzision am Handgelenk: Unsere Kollektion <strong>Chronographen &amp; Automatikuhren</strong> vereint sportliche Stoppfunktionen, mechanische Automatikwerke und robuste Taucheruhren. Vom eleganten Aviator-Chronographen bis zur wasserdichten Diver-Uhr – entdecke Zeitmesser mit Charakter, die technisches Können und zeitloses Design verbinden.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/uhren\">Uhren</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Chronographen & Automatikuhren | LuxeStyle",
+   "description": "Chronographen, Automatikuhren & Taucheruhren – mechanische Präzision und sportliches Design. Jetzt bei LuxeStyle entdecken."
+  }
+ },
+ "herrenuhren-schmuck": {
+  "id": "gid://shopify/Collection/687520186753",
+  "descriptionHtml": "<p>Entdecke bei LuxeStyle exklusive Herrenuhren und hochwertigen Schmuck, der Stil und Präzision vereint. Ob eine sportlich-elegante Armbanduhr, ein minimalistisches Modell oder eine klassische Business-Uhr, hier findest du das perfekte Accessoire, das deine Persönlichkeit unterstreicht und zu jedem Anlass passt. Profitiere dabei von unserem Gratis-Versand in der Schweiz ab CHF 50 und der bequemen 30-Tage-Rückgabe.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/collections/schmuck-uhren\">Schmuck &amp; Uhren</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Herrenuhren & Schmuck kaufen | LuxeStyle Schweiz",
+   "description": "Herrenuhren & Schmuck online kaufen bei LuxeStyle: Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe, Lieferzeit auf jeder Produktseite."
+  }
  }
 }
