@@ -344,12 +344,70 @@ def selbsttest():
         ok("live: bekannter Handle gefunden, Block lesbar", bool(echt) and isinstance(shop_block(echt["descriptionHtml"]), dict))
     except Exception as e:
         ok("live: " + str(e)[:90], False)
+    # Faktenblock-Abdeckung (Fortschrittsmass; nur Shopify-Lesen)
+    blk = lambda n: '<p>Text</p><div class="ls-produktdetails"><h4>Produktdetails</h4><ul>' + "".join(f"<li><strong>K{i}:</strong> v</li>" for i in range(n)) + "</ul></div>"
+    z = abdeckung_aus_beschreibungen(["<p>nur Text</p>", blk(3), blk(8), '<h4>Details</h4><ul><li>x</li></ul>', "", None])
+    ok("Abdeckung: ohne Block / mit Block / fremde Liste / leer", (z["aktiv"], z["ohne_block"], z["mit_block"], z["fremde_liste"]) == (6, 3, 2, 1))
+    ok("Abdeckung: dünn = höchstens 4 Zeilen (3 Zeilen ja, 8 nein), Median aus den Blöcken", z["duenn"] == 1 and z["median_zeilen"] == 5.5)
+    ok("Abdeckung: leere Liste → alles 0, Median None", abdeckung_aus_beschreibungen([]) == {"aktiv": 0, "ohne_block": 0, "fremde_liste": 0, "mit_block": 0, "duenn": 0, "median_zeilen": None})
+    ok("Abdeckung: ein Block mit 4 Zeilen ist noch «dünn», mit 5 nicht", abdeckung_aus_beschreibungen([blk(4)])["duenn"] == 1 and abdeckung_aus_beschreibungen([blk(5)])["duenn"] == 0)
+    try:
+        ok("live: Unsinn-Typ ergibt 0 Produkte (Filter filtert), echter Typ > 0", abdeckung("ZZZ-gibt-es-nicht")["aktiv"] == 0 and abdeckung("Uhren")["aktiv"] > 100)
+    except Exception as e:
+        ok("live: " + str(e)[:100], False)
     print(f"cj_details_vergleich selbsttest: {'ALLES OK' if not fehler else str(fehler) + ' FEHLER'}")
     return 0 if not fehler else 1
 
 
+BLOCK_RE = re.compile(r'<div class="ls-produktdetails">[\s\S]*?</div>')
+FREMD_RE = re.compile(r'<h4>Details</h4>|class="(?:ls-feed-details|gmc-details)"')
+
+
+def abdeckung_aus_beschreibungen(htmls):
+    """Rein. Liste von descriptionHtml → {'aktiv', 'ohne_block', 'fremde_liste', 'mit_block', 'duenn' (≤ 4 Zeilen), 'median_zeilen'}.
+    «Block» = unser <div class="ls-produktdetails"> (Faktenblock aus CJ, automation/cj_specs.mjs)."""
+    z = {"aktiv": 0, "ohne_block": 0, "fremde_liste": 0, "mit_block": 0, "duenn": 0}
+    reihen = []
+    for h in htmls:
+        z["aktiv"] += 1
+        m = BLOCK_RE.search(h or "")
+        if m:
+            z["mit_block"] += 1
+            n = len(re.findall(r"<li>", m.group(0)))
+            reihen.append(n)
+            z["duenn"] += n <= 4
+        elif FREMD_RE.search(h or ""):
+            z["fremde_liste"] += 1
+        else:
+            z["ohne_block"] += 1
+    reihen.sort()
+    z["median_zeilen"] = (reihen[len(reihen) // 2] if len(reihen) % 2 else (reihen[len(reihen) // 2 - 1] + reihen[len(reihen) // 2]) / 2) if reihen else None
+    return z
+
+
+def abdeckung(typ="Uhren"):
+    """Faktenblock-Abdeckung der aktiven Produkte eines Typs — nur Shopify-Lesen, KEINE CJ-Punkte (Fortschrittsmass des Nachtrags cj_specs_backfill)."""
+    from kaufwille_zeile import gql
+    q = 'query($q:String!,$c:String){products(first:100,after:$c,query:$q){pageInfo{hasNextPage endCursor} nodes{descriptionHtml}}}'
+    cur, htmls = None, []
+    while True:
+        d = gql(q, {"q": f'status:active product_type:"{typ}"', "c": cur})["products"]
+        htmls += [n["descriptionHtml"] for n in d["nodes"]]
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    return abdeckung_aus_beschreibungen(htmls)
+
+
 def main(a):
-    handles = [x for x in a if not x.startswith("--") and (a.index(x) == 0 or a[a.index(x) - 1] not in ("--json", "--probe"))]
+    if "--abdeckung" in a:
+        typ = a[a.index("--abdeckung") + 1] if len(a) > a.index("--abdeckung") + 1 and not a[a.index("--abdeckung") + 1].startswith("--") else "Uhren"
+        z = abdeckung(typ)
+        pr = lambda x, n: f"{x} ({100 * x / max(1, n):.0f} %)"
+        print(f"Faktenblock «{typ}» (aktiv): {z['aktiv']} Produkte · ohne Block {pr(z['ohne_block'], z['aktiv'])} · mit Block {z['mit_block']} (Median {z['median_zeilen']} Zeilen, ≤ 4 Zeilen: {z['duenn']}) · fremde Liste {z['fremde_liste']}")
+        return 0
+    handles = [
+x for x in a if not x.startswith("--") and (a.index(x) == 0 or a[a.index(x) - 1] not in ("--json", "--probe"))]
     if "--probe" in a:
         handles += proben(a[a.index("--probe") + 1])
     alle = []

@@ -12,7 +12,7 @@
     HAND: Betreiber klickt zweimal nach dem Weg in dropship/GA4-VERBINDEN-0512.md (Shopify → Google & YouTube → Google-Analytics-Property verbinden; OpenSEO → Integrationen → Google Analytics), sagt «ga4 ist verbunden»; die Sitzung prüft danach measurement_health und traffic_acquisition
 
 - [ ] T4: Zwei bei CJ ausgelistete Uhren der Testliste sind im Shop nicht mehr aktiv und tragen die Wächter-Tags (nachgelesen am Objekt, Rückweg: status ACTIVE + tagsRemove)
-    PRUEFUNG: python3 -c "import sys;sys.path.insert(0,'automation');import cj_ausgelistet_sichtbar as g;ps=[g.gql('query(\$q:String!){products(first:1,query:\$q){nodes{status tags}}}',{'q':'handle:'+h})['products']['nodes'][0] for h in ('herren-automatikuhr-mit-edelstahlarmband-328640','herren-quarzuhr-mit-kalender-und-edelstahlarmb-388480')];assert all(p['status']=='DRAFT' and 'cj-entfernt' in p['tags'] for p in ps),ps;print('TOR-OK')"
+    PRUEFUNG: python3 -c "import sys;sys.path.insert(0,'automation');import kaufwille_zeile as g;ps=[g.gql('query(\$q:String!){products(first:1,query:\$q){nodes{status tags}}}',{'q':'handle:'+h})['products']['nodes'][0] for h in ('herren-automatikuhr-mit-edelstahlarmband-328640','herren-quarzuhr-mit-kalender-und-edelstahlarmb-388480')];assert all(p['status']=='DRAFT' and 'cj-entfernt' in p['tags'] for p in ps),ps;print('TOR-OK')"
     ERWARTET: TOR-OK
 
 - [ ] T5: Die drei Prüfwerkzeuge bestehen ihren Selbsttest (je Bedingung ein Fall, Unsinn-Filter live): CJ-Urteil, CJ-Detailabgleich, Anzeigen-Artikel-IDs

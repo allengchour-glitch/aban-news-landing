@@ -135,6 +135,20 @@ async function main() {
       j = await cjProdukt(sku); await sleep(1100);
     }
     if (budgetLeer(j)) { console.log('CJ-Tagesbudget erschöpft — Pause'); break; }
+    // 05.12.2026: CJ 1602002 «removed from shelves» ist das Urteil der Auslistungs-Wächter (automation/cj_ausgelistet_sichtbar.py): DRAFT + Tags (tagsAdd, nie tags: ersetzen).
+    // Der Nachtrag fragt CJ ohnehin je Produkt; ohne diese Regel meldete er «unklar» OHNE Quittung und stolperte bei jedem Lauf über dieselben Produkte am Kopf der Schlange
+    // (die ersten zwei offenen Einträge der Prio-Liste waren beide bei CJ weg und im Shop aktiv — die Wächter prüfen rollierend nur ~5'300 von 55'662 in 30 Tagen).
+    if (String(j?.code) === '1602002') {
+      const heuteU = new Date().toISOString().slice(0, 10);
+      console.log(`  ⛔ bei CJ ausgelistet (1602002): ${h}${DRY ? ' [DRY: nichts geschrieben]' : ' → DRAFT + cj-entfernt'}`);
+      if (!DRY) {
+        const a = await sgql(`mutation($i:ProductInput!){ productUpdate(input:$i){ product{ status } userErrors{ message } } }`, { i: { id: p.id, status: 'DRAFT' } });
+        const b2 = await sgql(`mutation($id:ID!,$t:[String!]!){ tagsAdd(id:$id,tags:$t){ userErrors{ message } } }`, { id: p.id, t: ['cj-entfernt', `cj-entfernt-${heuteU}`] });
+        if (a.data?.productUpdate?.product?.status === 'DRAFT' && !a.data.productUpdate.userErrors?.length && !b2.data?.tagsAdd?.userErrors?.length) fs.appendFileSync(LEDGER, `${h}\tcj-entfernt\n`);
+        else console.log('  ⛔ Entwurf/Tags nicht bestätigt — keine Quittung', h, JSON.stringify([a.data?.productUpdate?.userErrors, b2.data?.tagsAdd?.userErrors]));
+      }
+      continue;
+    }
     if (j?.unbekannteForm) { console.log('  keine CJ-SKU', h, sku); if (!DRY) fs.appendFileSync(LEDGER, `${h}\tkeine-cj-sku\n`); continue; }
     if (!j || !j.result || !j.data) { console.log('  unklar', h, String(j?.message || '').slice(0, 60)); continue; }   // keine Quittung
     const block = produktdetails(j.data, p.title);

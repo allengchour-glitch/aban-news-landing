@@ -180,7 +180,7 @@ function alleCjVarianten(cjVarianten, shopVarianten) {
 // GEMESSEN an 22 Uhren der Anzeigen-Testliste mit tools/cj_details_vergleich.py: CJ nennt Gehäusedurchmesser, Armband- und Gehäusematerial,
 // Uhrwerk, Uhrglas, Wasserdichtigkeit in Metern und eine Packliste — der Faktenblock führte nichts davon (19 von 24 Blöcken ohne Datenblatt-Zeilen),
 // weil nur Schlüssel MIT Wörterbuch eine Zeile bekommen. Regeln bleiben fail-closed: unbekannter Wert → die Zeile fällt weg, nie ein englisches
-// Wort in der deutschen Tabelle. Uhren-Schlüssel gelten nur für Uhren (Kategorie ODER Produktname), sonst würde «Case material» einer Handyhülle
+// Wort in der deutschen Tabelle. Uhren-Schlüssel gelten nur für Uhren (Unterkategorie «…Watches»; ohne Kategorie der Produktname), sonst würde «Case material» einer Handyhülle
 // zum «Gehäusematerial», «Band width» eines Haarbands zur «Armbandbreite».
 // ============================================================================================================
 const norm=s=>String(s||'').toLowerCase().replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();

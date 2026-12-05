@@ -308,6 +308,23 @@ def r_fortura_total(dateien):
     return treffer
 
 
+def r_eigene_cj_sku_regel(dateien):
+    """05.12.2026 — eine EIGENE Regel für CJ-Varianten-SKUs neben der einen Quelle `automation/cj_sku.py` (seit 20.10.2026). Der Faktenblock-Nachtrag
+    `cj_specs_backfill.mjs` kannte nur `^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$` und gab bei Optionsanhang («CJZBNSSY01993-Black», «CJYDQXHB00011-BROWN-39»)
+    auf («keine-cj-sku», 237 im Ledger; cj_sku.py nennt 3'466 Varianten, die die ältere Regel nicht erkannte). Gemeldet wird jede Datei, die eine
+    Regex `CJ[A-Z]{2…` schreibt UND CJ fragt (product/query, variantSku, productSku), aber `cj_sku` nirgends erwähnt."""
+    treffer = []
+    for p, t in dateien.items():
+        if p.suffix not in (".py", ".mjs", ".js") or AUTO not in p.parents or p.name in ("cj_sku.py", "cj_sku_wache.py"):
+            continue
+        if re.search(r"cj_sku", t):
+            continue
+        m = re.search(r"CJ\[A-Z\]\{2", t)
+        if m and re.search(r"product(?:/variant)?/query|variantSku|productSku", t):
+            treffer.append((p, t.count("\n", 0, m.start()) + 1, "eigene CJ-SKU-Regex neben automation/cj_sku.py (abfrage() nutzen)"))
+    return treffer
+
+
 def r_eimer_fehlt(dateien):
     """02.10.2026 — Produkt-ANLEGER ohne Eimer-Boden. Fünf parallele `cj_category_fill`-Läufe + `cj_sku_import` (Grind seit
     01.10.) hielten den Shopify-Eimer auf ~50/2'000; cj_versand_ch_guard, sku_dup_scan und farbe_metafeld starben mit «12x gedrosselt
@@ -400,6 +417,7 @@ REGELN = [
     ("kontingent-wortlaut", r_kontingent_wortlaut, "06.10.2026"),
     ("fremder-bulk", r_fremder_bulk, "07.10.2026"),
     ("fortura-total", r_fortura_total, "20.10.2026"),
+    ("eigene-cj-sku-regel", r_eigene_cj_sku_regel, "05.12.2026"),
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -433,6 +451,8 @@ KOEDER = {
                      'gql("mutation{bulkOperationRunQuery(query:Q){bulkOperation{id}}}")\nc = gql("{currentBulkOperation{status url}}")\n'),
     # Der ECHTE Fall aus fortura_bestand_sync.mjs / fortura_import*.mjs (bis 20.10.):
     "fortura-total": ("automation/koeder_ft.mjs", "const COL = { stock: ['Lagerbestand Total'] };\nconst i = header.indexOf('Lagerbestand Total');\n"),
+    # Der ECHTE Fall aus cj_specs_backfill.mjs (bis 05.12.): eigene Regex, Optionsanhang unbekannt.
+    "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
 }
 # Echte Faelle, die NICHT gemeldet werden duerfen — sonst meldet die Regel Gesundes krank.
 ECHT = {
@@ -462,6 +482,9 @@ ECHT = {
     # Echt: die richtige Spalte, daneben die falsche nur im Kommentar und im Text einer Fehlermeldung.
     "fortura-total": ("automation/koeder_ft.mjs", "const COL = { stock: ['Lagerbestand Fortura'] };   // NIE 'Lagerbestand Total' (Bazar)\n"
                       "console.error(`kein Rückfall auf 'Lagerbestand Total'.`);\n"),
+    # Echt: dieselbe Regex, aber die gemeinsame Quelle ist eingebunden (heutige Fassung von cj_specs_backfill.mjs).
+    "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "// Optionsanhang kennt nur cj_sku.abfrage\nconst q = spawnSync('python3', ['-c', 'import cj_sku; cj_sku.abfrage(1)']);\n"
+                            "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
 }
 
 
