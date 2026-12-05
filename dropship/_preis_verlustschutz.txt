@@ -427182,3 +427182,4 @@
 56123220001153	heben	18.90	19.90	15.07	2026-12-05	kinder-mesh-freizeitschuhe-mit-klettverschluss-460160
 56123179598209	sperren	18.90	58.90	47.26	2026-12-05	elastischer-sofauberzug-aus-stoff-b970f9
 15503124988289	draft				2026-12-05	elastischer-sofauberzug-aus-stoff-b970f9
+56130006024577	heben	21.90	22.90	17.86	2026-12-05	aufblasbare-nackenstutze-605600
