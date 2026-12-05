@@ -12,6 +12,11 @@ Fortschritt → `dropship/_bild_lizenz_sweep_done.txt` (eine Produkt-ID je Zeile
   python3 automation/bild_lizenz_sweep.py --selbsttest
   OCR_ARBEITER=2 python3 automation/bild_lizenz_sweep.py --tags uhr,uhren,kategorie-uhr      # alle aktiven Uhren, Google-Kanal zuerst
   python3 automation/bild_lizenz_sweep.py --tags uhr --limit 40                              # Stichprobe
+  SCHARF=1 python3 automation/bild_lizenz_sweep.py --wache   # Aufseher (täglich): NEUE Hauptbilder der Risiko-Gruppen lesen; Treffer ohne Urteil → Tag `marken-pruefen`
+                                                             # (raus aus Google bis zur Sichtung; kein DRAFT, kein Urteil) + EINE Zeile «LIZENZ-BILD: …»
+  python3 automation/bild_lizenz_sweep.py --offen            # Treffer, für die in _bild_lizenz_sweep_urteil.tsv noch kein Urteil steht
+Ergebnis 05.12.2026 (Uhren, 2'936 Bilder, 27 min): 18 Treffer, 9 davon Fehltreffer (Herstellermarken auf dem Zifferblatt, Rauschen) — darum immer am Bild
+urteilen; 2 Nachbauten (CHANFL/Kamelie, DIESEL DZ 7313) + 5 «SWISS MADE/BRAND/DESIGN» auf dem Zifferblatt → DRAFT (Journal 05.12. 🔎).
 Eingabe: /tmp/export.jsonl (`automation/hype_export_bauen.py`: id, title, status, tags, g = im Google-Kanal). Fehlt sie oder ist sie älter als
 24 h, wird sie neu gebaut.
 Grenze (ehrlich): gelesen wird NUR das Hauptbild; «kein Treffer» heisst «nichts gelesen», nicht «sauber» (Lehre ads_bild_ocr).
@@ -27,6 +32,19 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 EXPORT = os.environ.get("EXPORT", "/tmp/export.jsonl")
 TREFFER = os.environ.get("TREFFER_DATEI", os.path.join(ROOT, "dropship", "_bild_lizenz_sweep.tsv"))
 FERTIG = os.environ.get("FERTIG_DATEI", os.path.join(ROOT, "dropship", "_bild_lizenz_sweep_done.txt"))
+URTEIL = os.environ.get("URTEIL_DATEI", os.path.join(ROOT, "dropship", "_bild_lizenz_sweep_urteil.tsv"))
+SCHARF = os.environ.get("SCHARF") == "1"
+# Wer eines dieser Tags trägt, hat ein Urteil oder ist schon in Prüfung: wird nicht noch einmal markiert.
+URTEIL_TAGS = {"marke-ok", "marke-faelschung", "lizenz-nicht-bewerben", "lizenz-risiko", "swiss-aufdruck", "marken-pruefen"}
+# Risiko-Gruppen der Wache (Uhren, Taschen, Armbänder, Kinder/Spielzeug); weitere Gruppen: Umgebungsvariable LIZENZ_TAGS (kommagetrennt).
+WACHE_TAGS = ("uhr,uhren,kategorie-uhr,kategorie-tasche,tasche,kat-taschen,taschen,rucksack,damen-taschen,"
+              "kategorie-armband,armband,sort-uhrenarmbaender,kat-kinder-baby,sort-kinder-baby,kinder,spielzeug,baby-kids,baby")
+
+
+def gql(q, v=None):
+    """Gemeinsamer Aufseher-Helfer (Geduld bei Drosselung, Token aus /tmp/cj_shop_token.txt) — derselbe wie in marke_als_ware.py."""
+    from seo_autopilot import gql as g
+    return g(q, v or {})
 
 
 def waehle(zeilen, tags, done, nur_google=False):
@@ -64,7 +82,6 @@ def export_zeilen():
 
 def bilder_laden(ids):
     """GID → (handle, Hauptbild-URL) in Paketen zu 50."""
-    from kaufwille_zeile import gql
     aus = {}
     for i in range(0, len(ids), 50):
         d = gql("query($ids:[ID!]!){nodes(ids:$ids){... on Product{ id handle featuredImage{url} }}}", {"ids": ids[i:i + 50]})
@@ -75,14 +92,65 @@ def bilder_laden(ids):
     return aus
 
 
-def lauf(tags, limit=0, nur_google=False, arbeiter=2, paket=100):
+def soll_markieren(tags):
+    """Rein: nur wer noch kein Urteil und keine laufende Prüfung trägt, bekommt `marken-pruefen`."""
+    return not (set(tags or []) & URTEIL_TAGS)
+
+
+def markier_aktion(markieren, scharf, tags):
+    """Rein: wird für diesen Treffer wirklich geschrieben? Alle drei Bedingungen zugleich (Probe je Bedingung im Selbsttest)."""
+    return bool(markieren and scharf and soll_markieren(tags))
+
+
+def tag_setzen(pid, tag="marken-pruefen"):
+    """Setzt EIN Tag (Google-Ausschluss setzt google_sperrtags_durchsetzen). True nur, wenn Shopify keinen Fehler meldet."""
+    try:
+        r = gql('mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}', {"id": pid, "t": [tag]})
+        r = r.get("data", r)
+        return not ((r.get("tagsAdd") or {}).get("userErrors"))
+    except Exception:
+        return False
+
+
+def _gids(pfad, spalte=1):
+    if not os.path.exists(pfad):
+        return []
+    aus = []
+    for z in open(pfad, encoding="utf-8"):
+        t = z.rstrip("\n").split("\t")
+        if len(t) > spalte and t[spalte].startswith("gid://"):
+            aus.append(t[spalte])
+    return aus
+
+
+def offene_treffer(treffer_pfad=None, urteil_pfad=None):
+    """Treffer-IDs (Reihenfolge der Datei, ohne Doppelte), für die in der Urteilsdatei noch keine Zeile steht."""
+    gesehen = set(_gids(urteil_pfad or URTEIL))
+    offen = []
+    for g in _gids(treffer_pfad or TREFFER):
+        if g not in gesehen and g not in offen:
+            offen.append(g)
+    return offen
+
+
+def wache_zeile(gelesen, treffer, markiert, offen):
+    """Rein: die EINE Zeile für den Aufseher. ⚠️ bei neuen oder noch ungesichteten Treffern, sonst «ok»."""
+    if treffer or offen:
+        return (f"⚠️ LIZENZ-BILD: {treffer} neue Treffer ({markiert} → marken-pruefen, raus aus Google), {offen} ungesichtet insgesamt — "
+                f"am Bild urteilen (dropship/_bild_lizenz_sweep.tsv, Urteil in _bild_lizenz_sweep_urteil.tsv)")
+    return f"LIZENZ-BILD: ok — {gelesen} neue Hauptbilder gelesen, 0 Treffer"
+
+
+def lauf(tags, limit=0, nur_google=False, arbeiter=2, paket=100, markieren=False, schreiber=None):
     import ads_bild_ocr as O
+    schreiber = schreiber or tag_setzen
     done = lade_done()
     todo = waehle(export_zeilen(), tags, done, nur_google)
     if limit:
         todo = todo[:limit]
-    print(f"{time.strftime('%H:%M:%S')} START {len(todo)} Produkte offen (schon erledigt {len(done)}), Tags {sorted(tags)}, Arbeiter {arbeiter}", flush=True)
-    gelesen = treffer_n = fehler = 0
+    print(f"{time.strftime('%H:%M:%S')} START {len(todo)} Produkte offen (schon erledigt {len(done)}), Tags {sorted(tags)}, Arbeiter {arbeiter}"
+          f"{', markieren' if markieren and SCHARF else ''}", flush=True)
+    gelesen = treffer_n = fehler = markiert_n = 0
     for s in range(0, len(todo), paket):
         stueck = todo[s:s + paket]
         urls = bilder_laden([d["id"] for d in stueck])
@@ -109,16 +177,23 @@ def lauf(tags, limit=0, nur_google=False, arbeiter=2, paket=100):
                 m, sw = tr
                 if m or sw:
                     treffer_n += 1
+                    mk = "-"
+                    if markier_aktion(markieren, SCHARF, d.get("tags")):
+                        if schreiber(d["id"]):
+                            markiert_n += 1
+                            mk = "marken-pruefen"
+                        else:
+                            mk = "FEHLER"
                     zeilen_ok.append("\t".join([time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), d["id"], urls[d["id"]][0], "google" if d.get("g") else "-",
-                                                ",".join(m) + (" swiss" if sw else ""), (d.get("title") or "")[:70], txt]))
+                                                ",".join(m) + (" swiss" if sw else ""), (d.get("title") or "")[:70], txt, mk]))
         if zeilen_ok:
             with open(TREFFER, "a", encoding="utf-8") as f:
                 f.write("\n".join(zeilen_ok) + "\n")
         with open(FERTIG, "a", encoding="utf-8") as f:
             f.write("".join(i + "\n" for i in ids_ok))
         print(f"{time.strftime('%H:%M:%S')} [{min(s + paket, len(todo))}/{len(todo)}] gelesen {gelesen} · Treffer {treffer_n} · Fehler {fehler}", flush=True)
-    print(f"FERTIG gelesen {gelesen} · Treffer {treffer_n} · Fehler/ohne Bild {fehler} → {os.path.relpath(TREFFER, ROOT)}", flush=True)
-    return 0
+    print(f"FERTIG gelesen {gelesen} · Treffer {treffer_n} · markiert {markiert_n} · Fehler/ohne Bild {fehler} → {os.path.relpath(TREFFER, ROOT)}", flush=True)
+    return {"gelesen": gelesen, "treffer": treffer_n, "markiert": markiert_n, "fehler": fehler}
 
 
 def selbsttest():
@@ -145,6 +220,34 @@ def selbsttest():
         ok("Fortschritt: leere Datei = nichts erledigt", lade_done(p) == set())
         open(p, "w").write("a\nb\n\n")
         ok("Fortschritt: zwei Einträge, Leerzeile ignoriert", lade_done(p) == {"a", "b"})
+    # --- Wache: Markieren nur ohne Urteil, nur scharf, nur im Wache-Modus (je Bedingung eine Probe) ---
+    ok("Markieren: ohne Tags → ja", soll_markieren([]) and soll_markieren(None) and soll_markieren(["uhr", "geschenk"]))
+    for t in ("marke-ok", "marke-faelschung", "lizenz-nicht-bewerben", "lizenz-risiko", "swiss-aufdruck", "marken-pruefen"):
+        ok(f"Markieren: Tag «{t}» schützt vor erneutem Markieren", not soll_markieren(["uhr", t]))
+    ok("Aktion: alle drei Bedingungen erfüllt → schreiben", markier_aktion(True, True, ["uhr"]))
+    ok("Aktion: ohne Wache-Modus nie schreiben (reiner Sweep)", not markier_aktion(False, True, ["uhr"]))
+    ok("Aktion: ohne SCHARF=1 nie schreiben (Trockenlauf)", not markier_aktion(True, False, ["uhr"]))
+    ok("Aktion: mit Urteils-Tag nie schreiben", not markier_aktion(True, True, ["marke-ok"]))
+    gesch = []
+    try:
+        for tg in (["uhr"], ["marke-ok"], None):   # Schreiber nur bei erfüllter Aktion — ein Fehlgriff würde hier sichtbar
+            if markier_aktion(True, True, tg):
+                gesch.append(tg)
+    except Exception as e:
+        ok("Aktion: keine Ausnahme: " + str(e)[:60], False)
+    ok("Aktion: genau ein Schreibfall unter drei Produkten", gesch == [["uhr"], None])
+    with tempfile.TemporaryDirectory() as tmp:
+        tr, ur = os.path.join(tmp, "treffer.tsv"), os.path.join(tmp, "urteil.tsv")
+        kopf = lambda g: f"2026-12-05T22:00Z\tgid://shopify/Product/{g}\thandle-{g}\tgoogle\tnike\tTitel\tocr\t-\n"
+        open(tr, "w", encoding="utf-8").write(kopf(1) + kopf(2) + kopf(1) + kopf(3))
+        ok("Offen: ohne Urteilsdatei sind alle offen, Doppelte einmal", [g.split("/")[-1] for g in offene_treffer(tr, ur)] == ["1", "2", "3"])
+        open(ur, "w", encoding="utf-8").write("2026-12-05T22:08Z\tgid://shopify/Product/2\thandle-2\tkein-treffer\tRauschen\n")
+        ok("Offen: Produkt mit Urteil fällt heraus", [g.split("/")[-1] for g in offene_treffer(tr, ur)] == ["1", "3"])
+        ok("Offen: ohne Trefferdatei nichts offen", offene_treffer(os.path.join(tmp, "gibtsnicht.tsv"), ur) == [])
+    ok("Zeile: nichts gefunden, nichts offen → ok", wache_zeile(120, 0, 0, 0).startswith("LIZENZ-BILD: ok"))
+    ok("Zeile: neue Treffer → ⚠️", wache_zeile(120, 2, 2, 2).startswith("⚠️ LIZENZ-BILD: 2 neue Treffer (2 → marken-pruefen"))
+    ok("Zeile: alte ungesichtete Treffer allein melden sich weiter", wache_zeile(0, 0, 0, 3).startswith("⚠️ LIZENZ-BILD: 0 neue Treffer"))
+    ok("Wache-Gruppen: Uhren, Taschen, Armbänder, Kinder dabei", all(t in WACHE_TAGS.split(",") for t in ("uhr", "tasche", "kategorie-armband", "kat-kinder-baby")))
     try:
         import ads_bild_ocr as O
         from PIL import Image, ImageDraw, ImageFont
@@ -169,11 +272,24 @@ def selbsttest():
 def main(a):
     if "--selbsttest" in a:
         return selbsttest()
+    if "--offen" in a:
+        offen = offene_treffer()
+        for g in offen:
+            print(g)
+        print(f"{len(offen)} Treffer ohne Urteil")
+        return 0
+    if "--wache" in a:
+        # Aufseher: nur NEUE Produkte (Fortschrittsdatei), höchstens LIZENZ_LIMIT je Lauf, ein Arbeiter (schont die gemeinsame CPU).
+        tags = [t for t in os.environ.get("LIZENZ_TAGS", WACHE_TAGS).split(",") if t]
+        r = lauf(tags, int(os.environ.get("LIZENZ_LIMIT", "1500")), False, int(os.environ.get("OCR_ARBEITER", "1")), markieren=True)
+        print(wache_zeile(r["gelesen"], r["treffer"], r["markiert"], len(offene_treffer())), flush=True)
+        return 0
     tags = a[a.index("--tags") + 1].split(",") if "--tags" in a else []
     if not tags:
         sys.exit("--tags fehlt (z. B. --tags uhr,uhren,kategorie-uhr)")
     limit = int(a[a.index("--limit") + 1]) if "--limit" in a else 0
-    return lauf(tags, limit, "--nur-google" in a, int(os.environ.get("OCR_ARBEITER", "2")))
+    lauf(tags, limit, "--nur-google" in a, int(os.environ.get("OCR_ARBEITER", "2")))
+    return 0
 
 
 if __name__ == "__main__":

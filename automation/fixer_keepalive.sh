@@ -379,6 +379,23 @@ while true; do
     ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_marke_als_ware.lock; flock -n 9 || exit 0; \
         SCHARF=1 lauf_mit_logstempel $MW 1800 bash automation/shopify_schranke.sh python3 automation/marke_als_ware.py" >> "$MW" 2>&1 9>&- & )
   fi
+  # LIZENZ-BILD-WACHE (05.12.2026, Sweep über 2'936 Uhren-Hauptbilder: 2 Nachbauten «CHANFL»/«DIESEL DZ 7313» und 5 Uhren mit «SWISS MADE/BRAND/DESIGN»
+  # auf dem Zifferblatt chinesischer Ware; Journal 05.12. 🔎). Liest das Hauptbild NEUER Produkte der Risiko-Gruppen (Uhren, Taschen, Armbänder,
+  # Kinder/Spielzeug; Fortschritt in dropship/_bild_lizenz_sweep_done.txt, höchstens 1500 je Lauf, ein Arbeiter, nice). Treffer OHNE Urteil → Tag
+  # `marken-pruefen` (raus aus Google; KEIN Draft — rund jeder zweite Treffer ist ein Fehltreffer, Urteil nur am Bild: dropship/_bild_lizenz_sweep_urteil.tsv).
+  # Sperre /tmp/lock_bild_lizenz.lock gilt auch für den Durchlauf von Hand. Die Zeile erscheint nur bei ⚠️/unklar (ungesichtete Treffer melden sich weiter).
+  LZB=/tmp/bild_lizenz_wache.log
+  if [ -f "$REPO/automation/bild_lizenz_sweep.py" ] \
+     && { [ $(( $(date +%s) - $(stat -c %Y "$LZB" 2>/dev/null || echo 0) )) -gt 72000 ] || absturz_nachholen "$LZB"; } \
+     && command -v tesseract > /dev/null 2>&1 \
+     && ( cd "$REPO" && OCR_ARBEITER=1 timeout 250 python3 automation/bild_lizenz_sweep.py --selbsttest > /dev/null 2>&1 ); then
+    touch "$LZB"
+    ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_bild_lizenz.lock; flock -n 9 || exit 0; \
+        SCHARF=1 lauf_mit_logstempel $LZB 3300 bash automation/shopify_schranke.sh nice -n 10 python3 automation/bild_lizenz_sweep.py --wache" >> "$LZB" 2>&1 9>&- & )
+  fi
+  if [ -s "$LZB" ] && tail -n 1 "$LZB" | grep -qE "⚠️ LIZENZ-BILD|unklar"; then
+    echo "$(date -u +%H:%M) $(tail -n 1 "$LZB")"
+  fi
   # KASSEN-LIEFERDATUM (10.10.2026, Kaufweg-Test): Kasse «Zustellung 20. Okt» vs Produktseite «26. Okt – 9. Nov» — Bearbeitungszeit
   # P1D, CJ versendet nach Median 2 / bis 5 Werktagen. Nur lesen; Stand → dropship/_kassen_lieferdatum.json → Ampel «KASSEN-DATUM».
   KL=/tmp/kassen_lieferdatum.log
