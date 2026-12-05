@@ -427175,3 +427175,5 @@
 56120519393665	heben	21.90	36.90	28.90	2026-12-05	crimpzange-set-fur-kabelschuhe-mit-kabelschnei-360064
 56122982072705	heben	18.90	19.90	15.51	2026-12-05	uv-sterilisator-fur-handy-masken-076608
 56122292404609	heben	19.90	20.90	15.95	2026-12-05	kupferkopfhammer-aus-karbonstahl-274880
+56123034141057	sperren	18.90	41.90	33.44	2026-12-05	nail-art-graffiti-pen-12-acrylfarben-605500
+15503089664385	draft				2026-12-05	nail-art-graffiti-pen-12-acrylfarben-605500
