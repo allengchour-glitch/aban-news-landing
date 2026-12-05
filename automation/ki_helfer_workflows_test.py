@@ -64,4 +64,13 @@ ok("MIN_ABSTAND_TAGE: ${{ inputs.abstand_ignorieren && '0' || '3' }}" in v, "vor
 ok(re.search(r"ki-helfer-waechter\.yml\n    with:\n      echt: true", tages) is not None, "tages-update: Wächter ohne echte Demo-Anfrage")
 # Der Deploy der Hauptseite hängt nicht mehr an der Büro-Zentrale (sie committet nichts: 4 blinde Deploys am Tag).
 ok("workflow_run" not in WF("cf-deploy-mainsite"), "cf-deploy-mainsite: workflow_run-Auslöser ist zurück")
+# Der Wächter-Job checkt nur eine feste Dateiliste aus: jede Datei, die dieser Test liest, muss darin stehen
+# (05.12.2026: cf-deploy-mainsite.yml fehlte, der Test brach im Wächter-Job ab, der Wächter lief gar nicht).
+def sparse_liste(text):
+    m = re.search(r"sparse-checkout: \|\n((?:            .*\n)+)", text)
+    return {z.strip() for z in m.group(1).splitlines()} if m else set()
+liste = sparse_liste(WF("ki-helfer-waechter"))
+gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + ["tages-update", "cf-deploy-mainsite"]}
+ok(gelesen <= liste, f"Sparse-Checkout des Wächters fehlt: {sorted(gelesen - liste)}")
+ok("automation/ki_helfer_workflows_test.py" in liste, "Sparse-Checkout des Wächters ohne diesen Test")
 print(f"ok Prüfungen KI-Helfer-Workflows: {n}")
