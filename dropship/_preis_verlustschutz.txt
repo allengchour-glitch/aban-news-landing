@@ -428470,3 +428470,7 @@
 55881062187393	heben	18.90	19.90	15.25	2026-12-05	damen-half-zip-hoodie-top-mit-geometrischem-mu-607200
 55881062220161	heben	18.90	19.90	15.41	2026-12-05	damen-half-zip-hoodie-top-mit-geometrischem-mu-607200
 55881062318465	heben	19.90	20.90	15.90	2026-12-05	damen-half-zip-hoodie-top-mit-geometrischem-mu-607200
+67651845652871	heben	20.90	24.90	19.30	2026-12-05	aluminium-holzwerkzeug-schneider-1c545c
+67652923163015	heben	18.90	26.90	21.31	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
+67671571628423	heben	18.90	26.90	21.43	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
+67671571661191	heben	18.90	26.90	21.43	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
