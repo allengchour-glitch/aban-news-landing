@@ -429885,3 +429885,4 @@
 55997490364801	heben	19.90	20.90	16.38	2026-12-05	color-block-pullover-mit-puffarmeln-600600
 55997490430337	heben	20.90	21.90	16.70	2026-12-05	color-block-pullover-mit-puffarmeln-600600
 56003549659521	heben	20.90	22.90	17.86	2026-12-05	power-bank-mit-schnellladung-integriertem-kabe-601500
+56004654662017	heben	15.90	20.90	16.52	2026-12-05	kabelloses-ansteckmikrofon-fur-outdoor-aufnahm-620600
