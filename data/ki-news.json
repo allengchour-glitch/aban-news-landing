@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T05:09:45Z",
+ "stand": "2026-12-05T13:15:39Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,82 +18,82 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
-   "u": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-04T00:35:52Z",
-   "s": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
-   "sprache": "en"
-  },
-  {
-   "t": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
-   "u": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-04T00:14:12Z",
-   "s": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
-   "sprache": "en"
-  },
-  {
-   "t": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-   "u": "https://huggingface.co/blog/qwen4",
-   "q": "Hugging Face",
-   "d": "2026-12-04T00:00:00Z",
-   "s": "",
-   "sprache": "en"
-  },
-  {
-   "t": "Stummes Diktat für KI-Assistenten: Wie die Kopfhörer von Tacit Zunge und Kiefer abtasten",
-   "u": "https://t3n.de/news/tacit-kopfhoerer-lautlose-sprache-text-1776884/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-03T20:19:27Z",
-   "s": "Wer im Zug oder im Büro KI-Assistenten nutzt, muss bisher entweder langsam tippen oder vertrauliche Anweisungen laut vor anderen aussprechen. Neue Hardware aus Kalifornien soll diesen Zielkonflikt bei…",
-   "sprache": "de"
-  },
-  {
-   "t": "Introducing mid-conversation instructions in the Gemini API",
-   "u": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-   "q": "Google AI",
-   "d": "2026-12-03T18:00:00Z",
-   "s": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
-   "sprache": "en"
-  },
-  {
-   "t": "Anzeige: Reverse Engineering mit KI: Software ohne Coding nachbauen",
-   "u": "https://www.golem.de/news/anzeige-reverse-engineering-mit-ki-software-ohne-coding-nachbauen-2612-215885.html",
+   "t": "Stummes Diktieren: Kopfhörer lesen die Lippen",
+   "u": "https://www.golem.de/news/stummes-diktieren-kopfhoerer-lesen-die-lippen-2612-216045.html",
    "q": "Golem",
-   "d": "2026-12-03T17:45:03Z",
-   "s": "Reverse Engineering mit KI ermöglicht den Nachbau von Softwarefunktionen ohne Programmierkenntnisse. Ein Workshop vermittelt die Methode anhand praktischer Beispiele. (Golem Karrierewelt, Programmiers…",
+   "d": "2026-12-05T12:06:01Z",
+   "s": "Der Kopfhörer Tacit soll Lippen-, Zungen- und Kieferbewegungen in Text umwandeln. (Kopfhörer, KI)",
    "sprache": "de"
   },
   {
-   "t": "KI-Rechenzentren in Deutschland: Greenpeace-Liste schreckt Betreiber auf",
-   "u": "https://www.heise.de/news/KI-Rechenzentren-in-Deutschland-Greenpeace-Liste-schreckt-Betreiber-auf-11548495.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "\"Habit Hugging\": Warum 42 Prozent der Beschäftigten heimlich bei alten Tools bleiben",
+   "u": "https://t3n.de/news/habit-hugging-ki-tools-1775867/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-05T12:00:00Z",
+   "s": "KI soll die Produktivität massiv steigern. Aber die Einführung neuer Tools und Prozesse reicht allein nicht aus – denn oft halten Mitarbeiter:innen an ihren alten Gewohnheiten fest. Was steckt dahinte…",
+   "sprache": "de"
+  },
+  {
+   "t": "Wegen KI-Verdacht: Fast neun von zehn Arbeitgeber haben deshalb schon Bewerbungen abgelehnt",
+   "u": "https://t3n.de/news/wegen-ki-verdacht-fast-neun-von-zehn-arbeitgeber-haben-deshalb-schon-bewerbungen-abgelehnt-1777132/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-05T10:53:09Z",
+   "s": "Wenn es um KI geht, sind Bewerber:innen und Personalverantwortliche gleichermaßen skeptisch – und das zurecht. Daraus hat sich allerdings ein Teufelskreis entwickelt, der sich nur schwer überwinden lä…",
+   "sprache": "de"
+  },
+  {
+   "t": "KI vor Gericht und Sonys Echtheitszertifikat – Fotonews der Woche 49/26",
+   "u": "https://www.heise.de/news/KI-vor-Gericht-und-Sonys-Echtheitszertifikat-Fotonews-der-Woche-49-26-11549839.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-03T17:36:00Z",
-   "s": "Greenpeace bewertet 22 von 33 Projekten für KI-Rechenzentren als „mangelhaft“ oder „untragbar“. Branchenverbände halten dagegen, fordern aber auch Transparenz.",
+   "d": "2026-12-05T09:00:00Z",
+   "s": "Deutsche Fotografen verklagen Stability AI, Sony will echte Fotos schützen, Fujifilm bringt die X-T6 und Nikon die Z70 mit 41 Megapixeln.",
    "sprache": "de"
   },
   {
-   "t": "The latest AI news we announced in November 2026",
-   "u": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
-   "q": "Google AI",
-   "d": "2026-12-03T17:00:00Z",
-   "s": "Here are Google’s latest AI updates from November 2026",
+   "t": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+   "u": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T01:29:08Z",
+   "s": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
    "sprache": "en"
   },
   {
-   "t": "Von Kindeswohlgefährdung bis Gefahrenlagen: KI darf in Bayern jetzt entscheiden",
-   "u": "https://www.heise.de/news/Bayern-erlaubt-KI-auch-fuer-Entscheidungen-wie-Kindeswohlgefaehrdung-11531630.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "OpenAI’s annualized revenue reportedly hovers at $50B",
+   "u": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T00:14:47Z",
+   "s": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+   "sprache": "en"
+  },
+  {
+   "t": "Vögel beobachten vom Sofa: Die besten Futterhäuser & Nistkästen mit Kamera",
+   "u": "https://www.heise.de/bestenlisten/testsieger/voegel-beobachten-vom-sofa-die-besten-futterhaeuser-und-nistkaesten-mit-kamera/1zfv3b1?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-03T16:19:00Z",
-   "s": "In Bayern darf KI künftig auch Entscheidungen in der Verwaltung treffen, bei denen es keine eindeutige Antwort gibt. Der Landtag hat das Gesetz verabschiedet.",
+   "d": "2026-12-04T19:00:00Z",
+   "s": "Ein Vogelhaus oder Futterhaus mit Kamera bringt das Gartenleben live aufs Smartphone: mit Livestream, KI-Vogelerkennung oder zum Selberbauen.",
    "sprache": "de"
   },
   {
-   "t": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-   "u": "https://huggingface.co/blog/allenai/molmo3",
+   "t": "Anzeige: Microsoft 365 Copilot sicher integrieren und administrieren",
+   "u": "https://www.golem.de/news/anzeige-microsoft-365-copilot-sicher-integrieren-und-administrieren-2612-215887.html",
+   "q": "Golem",
+   "d": "2026-12-04T17:45:02Z",
+   "s": "Microsoft 365 Copilot stellt IT-Administratoren vor neue technische und sicherheitsbezogene Aufgaben. Ein Online-Workshop vermittelt Grundlagen für den produktiven Betrieb. (Golem Karrierewelt, Server…",
+   "sprache": "de"
+  },
+  {
+   "t": "Expanding AI access for California’s public servants",
+   "u": "https://openai.com/index/expanding-ai-access-california-government",
+   "q": "OpenAI",
+   "d": "2026-12-04T16:00:00Z",
+   "s": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "sprache": "en"
+  },
+  {
+   "t": "Ash: a leading Physical AI model built for the edge",
+   "u": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
    "q": "Hugging Face",
-   "d": "2026-12-03T15:55:32Z",
+   "d": "2026-12-04T15:30:06Z",
    "s": "",
    "sprache": "en"
   }
