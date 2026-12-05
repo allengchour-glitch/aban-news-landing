@@ -79,6 +79,9 @@ jobs:
       - name: KI-Helfer Abo (Start, Profil, Entwürfe, Portal, Zugang, Demo, Löschen)
         run: node functions/_helfer.test.mjs
 
+      - name: Stripe-Webhook (Signatur, Doppelzustellung, Abgleich; inaktiv ohne Secret)
+        run: node functions/_stripe_webhook.test.mjs
+
       - name: KI-Helfer Firmenprofileingaben bei Entwurfsantwort erhalten
         run: node functions/_helfer_client.test.mjs
 
