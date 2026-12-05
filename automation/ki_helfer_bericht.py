@@ -119,7 +119,7 @@ def klaviyo_status(abos, key, post=None):
     return ok
 
 
-def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False):
+def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False, klaviyo=True):
     tag = 24 * 3600
     t = jetzt.timestamp()
     neu = [a for a in abos if a["created"] >= t - tag]
@@ -139,6 +139,8 @@ def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False):
     zeilen.append("Demo gestern: " + ("nicht messbar" if demo is None else f"{demo} Anfragen"))
     if stat is not False and jetzt.weekday() == wochentag_immer:
         zeilen.append(stat_zeile(stat, jetzt.strftime("%Y-%m")))
+    if not klaviyo:
+        zeilen.append("Klaviyo-Schlüssel fehlt: keine Willkommens- und Testende-Mails (Besitzer-Schritt offen).")
     etwas = bool(neu or weg or (demo or 0) > 0)
     return "\n".join(zeilen), etwas or jetzt.weekday() == wochentag_immer
 
@@ -169,7 +171,7 @@ def main():
             stat = stat_monat(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), jetzt.strftime("%Y-%m"))
         except Exception as e:
             fehler.append(f"Zähler nicht lesbar ({type(e).__name__})")
-    text, senden = bericht(abos, demo, jetzt, stat=stat)
+    text, senden = bericht(abos, demo, jetzt, stat=stat, klaviyo=bool(os.environ.get("KLAVIYO_PRIVATE_KEY")))
     if fehler:
         text += "\nWarnung: " + "; ".join(fehler)
         senden = True

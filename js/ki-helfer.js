@@ -378,7 +378,7 @@
     var loesch = $("#loeschen");
     loesch.addEventListener("click", function () {
       if (!loesch.dataset.sicher) { loesch.dataset.sicher = "1"; loesch.textContent = "Wirklich alles löschen? Nochmals tippen"; return; }
-      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), "Deine Daten sind gelöscht. Denk daran, das Abo im Kundenportal zu kündigen, falls noch nicht geschehen.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
+      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), j.aboAktiv ? "Deine Daten sind gelöscht. Wichtig: Dein Abo läuft weiter und wird weiter abgerechnet, bis du es im Kundenportal kündigst." : "Deine Daten sind gelöscht.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
     });
     laden();
   }

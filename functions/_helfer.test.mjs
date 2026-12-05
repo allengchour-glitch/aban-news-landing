@@ -240,7 +240,8 @@ ok(H.systemPrompt({ firma: 'A' }) === H.systemPrompt({ firma: 'A' }, []) && !H.s
 await call(verlauf.onRequestPost, { leeren: true }, { key: k3 });
 
 // --- Löschen
-r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht');
+telegramCalls.length = 0;
+r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht'); ok(r.j.aboAktiv === true && telegramCalls.some(x => x.includes('Abo läuft aber weiter')), 'Löschen bei laufendem Abo: Kunde und Besitzer wissen es');
 ok(!env.HELFER_KV.m.has('acc:cus_1') && ![...env.HELFER_KV.m.keys()].some(x => x.startsWith('tok:')), 'Konto und Schlüssel weg');
 ok(![...env.HELFER_KV.m.keys()].some(x => x.startsWith('verl:')), 'Löschen entfernt auch den Server-Verlauf');
 r = await call(profil.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 401, 'nach Löschen kein Zugang');
