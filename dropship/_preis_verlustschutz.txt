@@ -429028,3 +429028,5 @@
 56004645224833	heben	18.90	19.90	15.36	2026-12-05	stiletto-sandalen-mit-schnallenriemen-632500
 56004645486977	heben	18.90	19.90	15.36	2026-12-05	stiletto-sandalen-mit-schnallenriemen-632500
 56087339041153	heben	18.90	20.90	16.61	2026-12-05	rc-classics-uv-nagellack-set-238db9
+55876604002689	heben	18.90	19.90	15.47	2026-12-05	freizeit-shorts-im-retro-stil-mit-fransen-610800
+55876604100993	heben	19.90	20.90	15.96	2026-12-05	freizeit-shorts-im-retro-stil-mit-fransen-610800

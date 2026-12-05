@@ -1,6 +1,73 @@
 {
- "stand": "2026-12-05T19:01Z",
+ "stand": "2026-12-05T19:03Z",
  "produkte": [
+  {
+   "handle": "armbanduhr-aus-holz-mit-chronograph-und-kalend-87818a",
+   "typ": "Uhren",
+   "cj_sku": "CJZBNSSY01993-Black",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "55 g",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal,Wood",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "10 Zeilen",
+     "shop": "4 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "No Waterproof",
+     "shop": "verneint",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "5",
+     "shop": "5",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "3",
+     "shop": "3",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
   {
    "handle": "armbanduhr-rettangolo-rechteckig-unisex",
    "typ": "Uhren",
@@ -20,9 +87,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "ja",
-     "urteil": "gleich"
+     "urteil": "besser"
     },
     {
      "feld": "datenblatt_masse",
@@ -32,7 +99,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "9 Zeilen",
+     "cj": "7 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -87,9 +154,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -99,7 +166,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "6 Zeilen",
+     "cj": "3 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -136,6 +203,87 @@
    ]
   },
   {
+   "handle": "edle-quarzuhr-aus-edelstahl-eca88d",
+   "typ": "Uhren",
+   "cj_sku": "CJZBNSSY02865-Between gold red",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "85 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": ",metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "1X Quartz watch",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "4 Werte",
+     "shop": "3 von 4 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "9 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "4",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "3",
+     "shop": "3",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "herren-automatikuhr-mit-edelstahlarmband-328640",
+   "typ": "Uhren",
+   "cj_sku": "CJ-1638538667113328640",
+   "status": "ACTIVE",
+   "felder": [
+    {
+     "feld": "cj_ausgelistet",
+     "cj": "removed from shelves",
+     "shop": "ACTIVE",
+     "urteil": "schlechter"
+    }
+   ]
+  },
+  {
    "handle": "herren-quarz-armbanduhr-quadratisch-996672",
    "typ": "Uhren",
    "cj_sku": "CJSY137362701AZ",
@@ -166,7 +314,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "6 Zeilen",
+     "cj": "3 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -221,9 +369,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -266,6 +414,20 @@
      "cj": "—",
      "shop": "keins",
      "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "herren-quarzuhr-mit-kalender-und-edelstahlarmb-388480",
+   "typ": "Uhren",
+   "cj_sku": "CJ-1625748458810388480",
+   "status": "ACTIVE",
+   "felder": [
+    {
+     "feld": "cj_ausgelistet",
+     "cj": "removed from shelves",
+     "shop": "ACTIVE",
+     "urteil": "schlechter"
     }
    ]
   },
@@ -355,9 +517,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "ja",
-     "urteil": "gleich"
+     "urteil": "besser"
     },
     {
      "feld": "datenblatt_masse",
@@ -367,7 +529,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "6 Zeilen",
+     "cj": "3 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -422,9 +584,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -434,15 +596,15 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "8 Zeilen",
+     "cj": "6 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
     {
      "feld": "wasserdichtigkeit",
-     "cj": "NICHT wasserdicht",
-     "shop": "Shop sagt wasserdicht/wasserfest",
-     "urteil": "schlechter"
+     "cj": "Not water-resistant Water Resistance",
+     "shop": "verneint",
+     "urteil": "gleich"
     },
     {
      "feld": "video",
@@ -460,6 +622,73 @@
      "feld": "varianten",
      "cj": "1",
      "shop": "1",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "holzuhr-fur-herren-quarz-50-mm-zifferblatt-90b630",
+   "typ": "Uhren",
+   "cj_sku": "CJZBNSSY02372-Light color",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "230 g",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "material",
+     "cj": ",wood",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "2 Werte",
+     "shop": "2 von 2 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "9 Zeilen",
+     "shop": "5 Zeilen im Block",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "No Waterproof",
+     "shop": "verneint",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "2",
+     "shop": "4",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "3",
+     "shop": "3",
      "urteil": "gleich"
     },
     {
@@ -489,9 +718,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -501,7 +730,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "5 Zeilen",
+     "cj": "3 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -568,7 +797,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "4 Zeilen",
+     "cj": "3 Zeilen",
      "shop": "2 Zeilen im Block",
      "urteil": "gleich"
     },
@@ -605,6 +834,73 @@
    ]
   },
   {
+   "handle": "leuchtende-doppel-display-armbanduhr-f2b837",
+   "typ": "Uhren",
+   "cj_sku": "CJXFZNZN01477-Orange",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "100 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "3 Werte",
+     "shop": "2 von 3 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "8 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "Yes 30M Waterproof Waterproof performance",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "6",
+     "shop": "6",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "6",
+     "shop": "6",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
    "handle": "magnetisches-kabelloses-ladegerat-fur-handy-613400",
    "typ": "Elektronik",
    "cj_sku": "CJYD229617601AZ",
@@ -623,9 +919,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "ja",
-     "urteil": "gleich"
+     "urteil": "besser"
     },
     {
      "feld": "datenblatt_masse",
@@ -635,9 +931,9 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "1 Zeilen",
+     "cj": "0 Zeilen",
      "shop": "2 Zeilen im Block",
-     "urteil": "gleich"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "wasserdichtigkeit",
@@ -690,9 +986,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -702,7 +998,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "4 Zeilen",
+     "cj": "1 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -769,7 +1065,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "7 Zeilen",
+     "cj": "6 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -836,7 +1132,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "14 Zeilen",
+     "cj": "11 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -873,6 +1169,73 @@
    ]
   },
   {
+   "handle": "personalisierte-quarzuhr-im-trend-design-febd59",
+   "typ": "Uhren",
+   "cj_sku": "CJZBNSSY02734-Brown",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "35 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": ",metal,leather",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "3 Werte",
+     "shop": "2 von 3 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "17 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "Yes 30M Waterproof Waterproof performance",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "3",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "4",
+     "shop": "4",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
    "handle": "s19-holz-armbanduhr-615600",
    "typ": "Uhren",
    "cj_sku": "CJ-2607151023401615600",
@@ -891,9 +1254,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "ja",
-     "urteil": "gleich"
+     "urteil": "besser"
     },
     {
      "feld": "datenblatt_masse",
@@ -903,7 +1266,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "4 Zeilen",
+     "cj": "1 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -970,7 +1333,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "10 Zeilen",
+     "cj": "9 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -1025,9 +1388,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "urteil": "cj_hat_es_nicht"
     },
     {
      "feld": "datenblatt_masse",
@@ -1037,7 +1400,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "4 Zeilen",
+     "cj": "1 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -1092,9 +1455,9 @@
     },
     {
      "feld": "lieferumfang",
-     "cj": "Plastic bags",
+     "cj": "—",
      "shop": "ja",
-     "urteil": "gleich"
+     "urteil": "besser"
     },
     {
      "feld": "datenblatt_masse",
@@ -1104,7 +1467,7 @@
     },
     {
      "feld": "datenblatt_zeilen",
-     "cj": "4 Zeilen",
+     "cj": "1 Zeilen",
      "shop": "0 Zeilen im Block",
      "urteil": "fehlt_im_shop"
     },
@@ -1143,45 +1506,50 @@
  ],
  "zaehler": {
   "gewicht": {
-   "gleich": 4,
-   "fehlt_im_shop": 11,
+   "gleich": 6,
+   "fehlt_im_shop": 14,
    "cj_hat_es_nicht": 1,
    "besser": 1
   },
   "material": {
-   "gleich": 14,
-   "fehlt_im_shop": 3
+   "gleich": 18,
+   "fehlt_im_shop": 4
   },
   "lieferumfang": {
-   "gleich": 6,
-   "fehlt_im_shop": 11
+   "cj_hat_es_nicht": 9,
+   "besser": 6,
+   "fehlt_im_shop": 6,
+   "gleich": 1
   },
   "datenblatt_masse": {
-   "gleich": 11,
-   "fehlt_im_shop": 3,
-   "cj_hat_es_nicht": 3
+   "cj_hat_es_nicht": 4,
+   "gleich": 15,
+   "fehlt_im_shop": 3
   },
   "datenblatt_zeilen": {
-   "fehlt_im_shop": 15,
-   "gleich": 2
+   "fehlt_im_shop": 19,
+   "gleich": 2,
+   "cj_hat_es_nicht": 1
   },
   "wasserdichtigkeit": {
-   "cj_hat_es_nicht": 12,
-   "gleich": 4,
-   "schlechter": 1
+   "gleich": 9,
+   "cj_hat_es_nicht": 13
   },
   "video": {
-   "besser": 1,
-   "gleich": 16
+   "gleich": 21,
+   "besser": 1
   },
   "bilder": {
-   "gleich": 17
+   "gleich": 22
   },
   "varianten": {
-   "gleich": 17
+   "gleich": 22
   },
   "lieferanten_leck": {
-   "gleich": 17
+   "gleich": 22
+  },
+  "cj_ausgelistet": {
+   "schlechter": 2
   }
  }
 }
