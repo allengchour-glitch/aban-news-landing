@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T16:50Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T17:46Z
 
-Aktive gescannt: 11 · ohne Kategorie: 11 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 16 · ohne Kategorie: 16 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kabelloser-bluetooth-gamecontroller-mit-hall-e-633700 · Gaming-Zubehör → Electronics > Video Game Console Accessories
-- kurzarmel-v-ausschnitt-kleid-mit-gurtel-610100 · Damenmode → Apparel & Accessories > Clothing
-- technikerinnen-kleid-mit-a-linien-rock-717440 · Damenmode → Apparel & Accessories > Clothing
-- sommerkleid-mit-kurzen-armeln-lockeres-schnitt-873536 · Damenmode → Apparel & Accessories > Clothing
-- lila-baby-overall-aus-baumwolle-448576 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- fruchtprint-kurzarmel-bodysuit-1ef279 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- langarmliges-herren-shirt-mit-schmaler-passfor-613100 · Herrenmode → Apparel & Accessories > Clothing
+- panini-steak-grill-fur-fruhstuck-256832 · Küche & Bar → Home & Garden > Kitchen & Dining
+- langarmliger-pullover-fur-herren-slim-fit-624200 · Herrenmode → Apparel & Accessories > Clothing
+- 5er-set-baby-bhunde-fur-0-3-monate-683392 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
