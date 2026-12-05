@@ -1749,3 +1749,11 @@ black-week	ok	29	Black Week: 15 % ab CHF 80
 kuscheldecken-winter	ok	13	Kuscheldecken & Wolldecken für den Winter
 streetwear-grafik	ok	30	Streetwear & Grafik-Looks
 startseite-pool-streetwear	ok	30	Startseite Pool Streetwear
+silberfarbene-schmuck-sets-damen	ok	12	Silberfarbene Schmuck-Sets für Damen
+bluetooth-geraete	ok	30	Bluetooth-Geräte
+wlan-geraete	ok	30	WLAN- & WiFi-Geräte
+usb-c-anschluss	ok	30	Mit USB-C-Anschluss
+hdmi-anschluss	ok	30	Mit HDMI-Anschluss
+aux-klinke-anschluss	ok	30	Mit AUX- & Klinken-Anschluss (3,5 mm)
+cinch-anschluss-rca	ok	9	Mit Cinch-Anschluss (RCA)
+elektronik-nach-anschluss	ok	30	Elektronik nach Anschluss
