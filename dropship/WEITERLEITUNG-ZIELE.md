@@ -1,9 +1,9 @@
-# Weiterleitungen ins Leere — Stand 2026-12-04 08:41 UTC (FIX, Lauf 2026-12-04T0836)
+# Weiterleitungen ins Leere — Stand 2026-12-05 10:44 UTC (FIX, Lauf 2026-12-05T1038)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
-- Weiterleitungen gesamt: 1957
-- Ziel lebt: 1921 · zwei Sprünge (Kette): 0 · ins Leere: 2 (2 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Weiterleitungen gesamt: 1960
+- Ziel lebt: 1924 · zwei Sprünge (Kette): 0 · ins Leere: 2 (2 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
 - Dieser Lauf: gedreht 0 · angelegt 0 · offen 2 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 

@@ -2354,3 +2354,11 @@
 2026-11-29	16744291762567	68346083410311	CJYD189813506FU	US Netzteil / 32 × 32 cm	sperren	DENY	True	0	gesperrt-belegt
 2026-12-01	16741606130055	68359168524679	CJJZSNSN00537-Black with US adapter	Schwarz mit US-Adapter	sperren-ohne-eu	CONTINUE	False	0	sperre-geplant
 2026-12-01	16741606130055	68359168524679	CJJZSNSN00537-Black with US adapter	Schwarz mit US-Adapter	sperren-ohne-eu	DENY	True	0	gesperrt-belegt
+2026-12-05	16740933403015	68404925923719	CJSN263146201AZ	CN · Dimmer Switch · 1PCS	sperren	CONTINUE	False	0	sperre-geplant
+2026-12-05	16740933403015	68404925956487	CJSN263146202BY	CN · TimerDimming Switch · 1PCS	sperren	CONTINUE	False	0	sperre-geplant
+2026-12-05	16740933403015	68404925923719	CJSN263146201AZ	CN · Dimmer Switch · 1PCS	sperren	DENY	True	0	gesperrt-belegt
+2026-12-05	16740933403015	68404925956487	CJSN263146202BY	CN · TimerDimming Switch · 1PCS	sperren	DENY	True	0	gesperrt-belegt
+2026-12-05	15480283627905	68405782184327	CJYD224721009IR	Australische Vorschriften / Android 4K Full‑HD-Version	sperren	CONTINUE	False	0	sperre-geplant
+2026-12-05	15480283627905	68405782217095	CJYD224721010JQ	Australische Vorschriften / Gleiche Bildschirm‑Version	sperren	CONTINUE	False	0	sperre-geplant
+2026-12-05	15480283627905	68405782184327	CJYD224721009IR	Australische Vorschriften / Android 4K Full‑HD-Version	sperren	DENY	True	0	gesperrt-belegt
+2026-12-05	15480283627905	68405782217095	CJYD224721010JQ	Australische Vorschriften / Gleiche Bildschirm‑Version	sperren	DENY	True	0	gesperrt-belegt

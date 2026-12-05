@@ -374,5 +374,69 @@
    "title": "Ständer & Kühler für Laptop, Tablet & Monitor online kaufen",
    "description": "Ständer & Kühler für Laptop, Tablet & Monitor online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
   }
+ },
+ "elektronik-nach-anschluss": {
+  "id": "gid://shopify/Collection/760693784967",
+  "descriptionHtml": "<p>Elektronik nach Anschluss: wähle die Verbindung, die dein Gerät braucht. <a href=\"/collections/bluetooth-geraete\">Bluetooth-Geräte</a> · <a href=\"/collections/wlan-geraete\">WLAN- &amp; WiFi-Geräte</a> · <a href=\"/collections/usb-c-anschluss\">Mit USB-C-Anschluss</a> · <a href=\"/collections/hdmi-anschluss\">Mit HDMI-Anschluss</a> · <a href=\"/collections/aux-klinke-anschluss\">Mit AUX- &amp; Klinken-Anschluss (3,5 mm)</a> · <a href=\"/collections/cinch-anschluss-rca\">Mit Cinch-Anschluss (RCA)</a></p><p>Die Zuordnung folgt den Angaben in Titel und Beschreibung der Produkte. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI | LuxeStyle CH",
+   "description": "Elektronik nach Anschluss: Bluetooth, WLAN, USB-C, HDMI, AUX und Cinch. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "bluetooth-geraete": {
+  "id": "gid://shopify/Collection/760693588359",
+  "descriptionHtml": "<p>Elektronik mit Bluetooth quer durch alle Kategorien: Lautsprecher, Kopfhörer, Smartwatches, Tastaturen, Controller, Tracker, Adapter und mehr. Jedes Produkt nennt Bluetooth in Titel oder Beschreibung; Version und Reichweite stehen auf der jeweiligen Produktseite. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "Bluetooth-Geräte: Lautsprecher, Kopfhörer, Smartwatches | LuxeStyle CH",
+   "description": "Elektronik mit Bluetooth quer durch alle Kategorien: Lautsprecher, Kopfhörer, Smartwatches, Tastaturen & Controller. Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "wlan-geraete": {
+  "id": "gid://shopify/Collection/760693621127",
+  "descriptionHtml": "<p>Elektronik mit WLAN bzw. WiFi: Überwachungskameras, Drohnen, Beamer, Smart-Home-Geräte, Streaming-Boxen und mehr. Jedes Produkt nennt WLAN oder WiFi in Titel oder Beschreibung. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "WLAN- & WiFi-Geräte: Kameras, Drohnen, Beamer, Smart Home | LuxeStyle ",
+   "description": "Elektronik mit WLAN bzw. WiFi: Überwachungskameras, Drohnen, Beamer, Smart-Home-Geräte, Streaming-Boxen und mehr. Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "usb-c-anschluss": {
+  "id": "gid://shopify/Collection/760693653895",
+  "descriptionHtml": "<p>Elektronik mit USB-C-Anschluss: Ladegeräte, Kabel, Hubs, Docks, Controller, Powerbanks und Geräte, die über USB-C laden oder verbinden. Jedes Produkt nennt den USB-C- bzw. Type-C-Anschluss in Titel oder Beschreibung. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "USB-C-Anschluss: Kabel, Hubs, Ladegeräte, Controller | LuxeStyle CH",
+   "description": "Elektronik mit USB-C-Anschluss: Ladegeräte, Kabel, Hubs, Docks, Controller, Powerbanks und Geräte. Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "hdmi-anschluss": {
+  "id": "gid://shopify/Collection/760693686663",
+  "descriptionHtml": "<p>Elektronik mit HDMI-Anschluss: Spielkonsolen für den Fernseher, Beamer, Streaming-Boxen, Adapter, Switches und Zubehör. Jedes Produkt nennt HDMI in Titel oder Beschreibung. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "HDMI-Anschluss: Spielkonsolen, Beamer, Streaming, Adapter | LuxeStyle ",
+   "description": "Elektronik mit HDMI-Anschluss: Spielkonsolen für den Fernseher, Beamer, Streaming-Boxen & Adapter. Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "aux-klinke-anschluss": {
+  "id": "gid://shopify/Collection/760693719431",
+  "descriptionHtml": "<p>Elektronik mit AUX-Eingang oder 3,5-mm-Klinkenanschluss: kabelgebundene Kopfhörer und Headsets, Lautsprecher, Adapter und Audio-Geräte. Jedes Produkt nennt den Anschluss in Titel oder Beschreibung. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "AUX- & Klinken-Anschluss (3,5 mm): Kopfhörer, Lautsprecher | LuxeStyle",
+   "description": "Elektronik mit AUX-Eingang oder 3,5-mm-Klinkenanschluss: kabelgebundene Kopfhörer und Headsets, Lautsprecher. Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "bluetooth-mp3-geraete": {
+  "id": "gid://shopify/Collection/760694702471",
+  "descriptionHtml": "<p>Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player, Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, Kopfhörer, Smartwatches mit Musikspeicher und Auto-Transmitter. Jedes Produkt nennt Bluetooth und MP3 in Titel oder Beschreibung; Speicher, Bluetooth-Version und Akkulaufzeit stehen auf der jeweiligen Produktseite. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "Bluetooth-Geräte mit MP3: Player, Lautsprecher, Transmitter | LuxeStyl",
+   "description": "Bluetooth-Geräte, die auch MP3 abspielen: MP3-Player & Lautsprecher mit USB- oder Speicherkarten-Wiedergabe, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "streetwear-grafik": {
+  "id": "gid://shopify/Collection/760651448711",
+  "descriptionHtml": "<p>Hoodies, Hemden und Jacken mit Print, Stickerei und Retro-Motiven – ausgewählt für alle, die auffallen wollen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt.</p>",
+  "seo": {
+   "title": "Streetwear & Grafik-Looks | LuxeStyle",
+   "description": "Streetwear & Grafik-Looks: Hoodies, Hemden und Jacken mit Print, Stickerei und Retro-Motiven. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
  }
 }

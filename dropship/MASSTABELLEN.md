@@ -1,4 +1,4 @@
-# Masstabellen des Modells — Stand 2026-12-04 09:21 UTC
+# Masstabellen des Modells — Stand 2026-12-05 10:50 UTC
 
 40 Produkte mit Doppellesung · 18 bestanden · 22 nicht geschrieben (Grund unten). Regel: `automation/masstabelle_schreiben.py`, Daten `dropship/_masstabellen.json`.
 

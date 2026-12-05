@@ -1,22 +1,10 @@
 {
- "zeit": "2026-12-05T08:38Z",
- "plan": 47,
- "ok": 47,
+ "zeit": "2026-12-05T10:57Z",
+ "plan": 55,
+ "ok": 55,
  "befunde": [],
  "seo_abweichend": [],
  "duenn": [
-  {
-   "handle": "elektronik-nach-anschluss",
-   "woerter": 53,
-   "produkte": 1566,
-   "pfad": "Elektronik > Nach Anschluss"
-  },
-  {
-   "handle": "bluetooth-geraete",
-   "woerter": 42,
-   "produkte": 1002,
-   "pfad": "Elektronik > Nach Anschluss > Bluetooth"
-  },
   {
    "handle": "elektronik-kleinteile",
    "woerter": 36,
@@ -40,18 +28,6 @@
    "woerter": 52,
    "produkte": 299,
    "pfad": "Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser"
-  },
-  {
-   "handle": "usb-c-anschluss",
-   "woerter": 38,
-   "produkte": 292,
-   "pfad": "Elektronik > Nach Anschluss > USB-C"
-  },
-  {
-   "handle": "wlan-geraete",
-   "woerter": 32,
-   "produkte": 250,
-   "pfad": "Elektronik > Nach Anschluss > WLAN & WiFi"
   },
   {
    "handle": "gamepads-controller",
@@ -114,22 +90,10 @@
    "pfad": "Wohnen & Garten > Raumluft & Klima > Ventilatoren & Handventilatoren"
   },
   {
-   "handle": "hdmi-anschluss",
-   "woerter": 31,
-   "produkte": 72,
-   "pfad": "Elektronik > Nach Anschluss > HDMI"
-  },
-  {
    "handle": "laptop-taschen-huellen",
    "woerter": 18,
    "produkte": 62,
    "pfad": "Elektronik > PC & Computer > Laptop-Taschen & Hüllen"
-  },
-  {
-   "handle": "aux-klinke-anschluss",
-   "woerter": 32,
-   "produkte": 61,
-   "pfad": "Elektronik > Nach Anschluss > AUX & Klinke (3,5 mm)"
   },
   {
    "handle": "kabel-adapter",
@@ -286,12 +250,6 @@
    "woerter": 13,
    "produkte": 20,
    "pfad": "Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte"
-  },
-  {
-   "handle": "bluetooth-mp3-geraete",
-   "woerter": 46,
-   "produkte": 19,
-   "pfad": "Elektronik > Nach Anschluss > Bluetooth + MP3"
   },
   {
    "handle": "drucker-scanner-bueromaschinen",

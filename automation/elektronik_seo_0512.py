@@ -752,6 +752,112 @@ eintrag("laptop-tablet-staender", "Laptop-Ständer, Kühler & Monitorständer" +
 """)
 
 
+# ───────────────────────── Batch 3 (05.12. mittags): die neuen Anschluss-Seiten und das Streetwear-Regal ─────────────────────────
+# ANLASS: Von den 10 Seiten der Index-Runde 7 standen direkt nach dem Antrag 8 auf «Crawled - currently not indexed»; sieben davon tragen nur 170–390 Zeichen Text.
+# Nur der Abschnitt wird ergänzt; SEO-Titel und -Meta bleiben (titel/meta = None).
+eintrag("elektronik-nach-anschluss", None, None, """
+<h2>Welcher Anschluss passt zu deinem Gerät?</h2>
+<ul>
+<li><a href="/collections/bluetooth-geraete">Bluetooth</a>: kabellose Verbindung für Lautsprecher, Kopfhörer, Smartwatches, Tastaturen und Controller. Wichtig sind Bluetooth-Version und Reichweite; ältere und neuere Geräte arbeiten zusammen, dann gilt die kleinere gemeinsame Funktion.</li>
+<li><a href="/collections/wlan-geraete">WLAN</a>: Geräte, die sich ins Heimnetz einbuchen, etwa Überwachungskameras, Steckdosen, Beamer und Streaming-Boxen. Viele günstige Smart-Home-Geräte funken nur im 2,4-GHz-Band.</li>
+<li><a href="/collections/usb-c-anschluss">USB-C</a>: der heutige Standardstecker für Laden und Daten, der sich in beide Richtungen einstecken lässt. Ob ein Anschluss auch Bild oder schnelles Laden überträgt, hängt vom Gerät und vom Kabel ab.</li>
+<li><a href="/collections/hdmi-anschluss">HDMI</a>: überträgt Bild und Ton zum Fernseher, Monitor oder Beamer; Adapter und Hubs verbinden Laptop, Handy oder Konsole mit dem Bildschirm.</li>
+<li><a href="/collections/aux-klinke-anschluss">AUX und Klinke (3,5 mm)</a>: der klassische Audio-Eingang für Kopfhörer, Lautsprecher und Autoradios.</li>
+<li><a href="/collections/cinch-anschluss-rca">Cinch (RCA)</a>: rot-weisse Stecker für ältere Verstärker, Plattenspieler und Fernseher.</li>
+</ul>
+<h3>Was gilt, wenn ein Gerät mehrere Anschlüsse hat?</h3>
+<p>Dann taucht es in mehreren Listen auf. Welche Anschlüsse ein Artikel wirklich bietet, steht auf seiner Produktseite, dort findest du auch die Angaben zu Handy, Laptop oder Fernseher, mit denen er zusammenarbeitet. Alle Rubriken ausserhalb dieser Liste erreichst du über die <a href="/collections/elektronik-technik">Elektronik-Übersicht</a>.</p>
+""")
+
+eintrag("bluetooth-geraete", None, None, """
+<h2>Bluetooth-Geräte: worauf es ankommt</h2>
+<ul>
+<li><strong>Version:</strong> Neuere Bluetooth-Versionen verbinden stabiler und brauchen weniger Strom. Die Version steht auf der Produktseite, soweit der Lieferant sie nennt; mit einem älteren Handy funktioniert ein neueres Gerät trotzdem, nur eben mit dem kleineren Funktionsumfang.</li>
+<li><strong>Reichweite:</strong> Im Freien sind es meist rund zehn Meter, Wände und andere Funkgeräte verkürzen das. Für Lautsprecher im Garten oder für Tracker lohnt ein Blick auf diese Angabe.</li>
+<li><strong>Kopplung:</strong> Die meisten Geräte koppelst du über das Bluetooth-Menü deines Handys. Modelle mit Multipoint merken sich zwei Geräte gleichzeitig, etwa Handy und Laptop.</li>
+<li><strong>Akku:</strong> Laufzeit und Ladeanschluss (meist USB-C oder Micro-USB) unterscheiden sich von Gerät zu Gerät; Kopfhörer und Smartwatches brauchen oft ihr eigenes Kabel.</li>
+</ul>
+<h3>Welche Bluetooth-Geräte gibt es hier?</h3>
+<p>Stöbere nach Gerätetyp: <a href="/collections/bluetooth-lautsprecher-boxen">Bluetooth-Lautsprecher</a>, <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörer und Ohrhörer</a>, <a href="/collections/smartwatches">Smartwatches</a>, <a href="/collections/tastaturen">Tastaturen</a>, <a href="/collections/gamepads-controller">Gamepads und Controller</a>, <a href="/collections/gps-tracker-ortung">Tracker</a> und <a href="/collections/bluetooth-mp3-geraete">Bluetooth-Geräte mit MP3</a>. Diese Seite sammelt alles, was Bluetooth in Titel oder Beschreibung nennt.</p>
+<h3>Mein Gerät verbindet sich nicht. Was kann ich tun?</h3>
+<p>Schalte Bluetooth am Handy aus und wieder ein, lösche den alten Eintrag in der Geräteliste und starte die Kopplung neu. Achte darauf, dass das Gerät im Kopplungsmodus ist; das erkennst du meist an einer blinkenden Leuchte.</p>
+""")
+
+eintrag("wlan-geraete", None, None, """
+<h2>WLAN-Geräte: worauf es ankommt</h2>
+<ul>
+<li><strong>Frequenzband:</strong> Viele Smart-Home-Geräte funken nur im 2,4-GHz-Band. Nutzt dein Router beide Bänder unter demselben Namen, kann die Einrichtung stocken; dann hilft es, für das 5-GHz-Band vorübergehend einen eigenen Netzwerknamen zu vergeben.</li>
+<li><strong>App und Konto:</strong> Kameras, Steckdosen und Sensoren richtest du meist über eine App des Herstellers ein. Prüfe vorher, ob es sie für dein Handy-System gibt, iOS oder Android.</li>
+<li><strong>Reichweite:</strong> Eine Kamera im Garten braucht ein stabiles Signal. Ein WLAN-Repeater trägt das Heimnetz dorthin, wenn der Router zu weit entfernt steht.</li>
+<li><strong>Sicherheit:</strong> Ändere Standardpasswörter, spiele Updates ein, soweit der Hersteller sie anbietet, und richte Kameras nur auf dein eigenes Grundstück.</li>
+<li><strong>Stromversorgung:</strong> Netzstecker, USB oder Akku: Akku-Kameras brauchen regelmässiges Aufladen, Steckdosen-Geräte sind dauerhaft online.</li>
+</ul>
+<h3>Was brauche ich für den Einstieg?</h3>
+<p>Ein WLAN-Netz mit Internetzugang und ein Smartphone. Für mehr Sicherheit zu Hause schaust du bei den <a href="/collections/ueberwachungskameras">Überwachungskameras</a> und <a href="/collections/tuerklingeln-tuerspione">Türklingeln</a> vorbei, für ein schnelleres Heimnetz bei <a href="/collections/netzwerk-router">Routern und Repeatern</a>, für den Filmabend bei den <a href="/collections/beamer-heimprojektoren">Beamern</a>.</p>
+""")
+
+eintrag("usb-c-anschluss", None, None, """
+<h2>USB-C: worauf es ankommt</h2>
+<ul>
+<li><strong>Gleicher Stecker, verschiedene Fähigkeiten:</strong> USB-C beschreibt nur die Steckerform. Ob ein Anschluss auch Bild ausgibt, schnell lädt oder Daten rasch überträgt, entscheidet das Gerät, beim Kabel das, was es unterstützt.</li>
+<li><strong>Laden:</strong> Für schnelles Laden müssen Ladegerät, Kabel und Gerät dasselbe Verfahren beherrschen, etwa USB Power Delivery. Ein einfaches Kabel kann den Vorgang bremsen. Mehr dazu bei den <a href="/collections/ladegeraete-netzteile">Ladegeräten</a> und den <a href="/collections/ladekabel-datenkabel">Ladekabeln</a>.</li>
+<li><strong>Bildausgabe:</strong> Hubs und Docks mit HDMI setzen voraus, dass der USB-C-Anschluss deines Laptops oder Handys Bild ausgeben kann. Ob er das tut, steht in den Angaben zu deinem Gerät.</li>
+<li><strong>Datenübertragung:</strong> Bei Festplatten und Speicher zählt die Geschwindigkeit des Anschlusses; eine schnelle <a href="/collections/ssd-festplatten">SSD</a> wird an einem langsamen Port ausgebremst.</li>
+</ul>
+<h3>Passt USB-C auch zu meinen älteren Geräten?</h3>
+<p>Geräte mit Micro-USB brauchen weiterhin ihr eigenes Kabel oder einen Adapter. Wenn du neu kaufst, lohnt USB-C, weil Ladegerät, Powerbank und Zubehör oft dasselbe Kabel nutzen. Passende <a href="/collections/powerbanks">Powerbanks</a> und <a href="/collections/usb-hubs-docks">USB-Hubs und Docks</a> findest du in den eigenen Rubriken.</p>
+""")
+
+eintrag("hdmi-anschluss", None, None, """
+<h2>HDMI-Anschluss: worauf es ankommt</h2>
+<ul>
+<li><strong>Ein Kabel für Bild und Ton:</strong> HDMI überträgt beides gleichzeitig vom Zuspieler zum Fernseher, Monitor oder Beamer. Prüfe, ob dein Laptop, Handy, deine Konsole oder Streaming-Box einen passenden Ausgang hat.</li>
+<li><strong>Adapter und Steckergrössen:</strong> HDMI gibt es in Standard-, Mini- und Micro-Grösse. Handys und Laptops mit USB-C brauchen einen Adapter oder einen Hub mit HDMI-Ausgang.</li>
+<li><strong>Auflösung:</strong> Für 4K und hohe Bildraten müssen Zuspieler, Kabel und Bildschirm mitspielen; ein schwaches Glied bremst die ganze Kette. Die Auflösung steht auf der Produktseite, soweit der Lieferant sie nennt.</li>
+<li><strong>Verteiler und Umschalter:</strong> Ein Splitter zeigt ein Bild auf mehreren Bildschirmen, ein Switch lässt mehrere Quellen an einem Fernseher zu.</li>
+</ul>
+<h3>Welche Geräte nutzen HDMI?</h3>
+<p>Typisch sind <a href="/collections/beamer-heimprojektoren">Beamer</a>, <a href="/collections/streaming-hdmi-adapter">Streaming-Boxen und HDMI-Adapter</a> und <a href="/collections/usb-hubs-docks">Docking-Stationen</a>. Wer den Laptop an den Fernseher hängen will, braucht oft nur den passenden Adapter. Weitere Anschlussarten zeigt die <a href="/collections/elektronik-nach-anschluss">Übersicht nach Anschluss</a>.</p>
+""")
+
+eintrag("aux-klinke-anschluss", None, None, """
+<h2>AUX und Klinke (3,5 mm): worauf es ankommt</h2>
+<ul>
+<li><strong>Stecker:</strong> Die 3,5-mm-Klinke hat zwei bis vier Kontaktringe. Stereo-Kopfhörer nutzen drei, Headsets mit Mikrofon vier; ein nicht passender Stecker kann das Mikrofon stumm lassen.</li>
+<li><strong>Handy ohne Klinkenbuchse:</strong> Neuere Handys haben oft keinen Kopfhöreranschluss mehr. Mit einem Adapter von USB-C oder Lightning auf 3,5 mm steckst du kabelgebundene Kopfhörer trotzdem an.</li>
+<li><strong>Auto und Anlage:</strong> Ein AUX-Kabel verbindet das Handy mit dem Autoradio oder einer Stereoanlage mit AUX-Eingang. Länge und gewinkelter Stecker stehen im jeweiligen Artikel.</li>
+<li><strong>Störungen:</strong> Kabel mit guter Abschirmung brummen weniger. Stellst du die Lautstärke am Handy nicht zu niedrig ein, kann das Rauschen verringern.</li>
+</ul>
+<h3>Kabel oder Bluetooth?</h3>
+<p>Ein Kabel liefert den Ton ohne Kopplung und ohne Akku, und es gibt keine Verzögerung, was bei Videos und Spielen hilft. Bluetooth ist bequemer, braucht aber einen Akku. Beides findest du bei den <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörern</a> und den <a href="/collections/bluetooth-lautsprecher-boxen">Lautsprechern</a>.</p>
+""")
+
+eintrag("bluetooth-mp3-geraete", None, None, """
+<h2>Bluetooth und MP3: worauf es ankommt</h2>
+<ul>
+<li><strong>Quelle der Musik:</strong> MP3-Player und Lautsprecher mit Speicherkarten- oder USB-Anschluss spielen Dateien ohne Handy ab. Bluetooth kommt dazu, wenn du zusätzlich vom Handy streamen oder Kopfhörer koppeln willst.</li>
+<li><strong>Speicher:</strong> Der interne Speicher oder die unterstützte Kartengrösse entscheidet, wie viel Musik hineinpasst. Welche Karten ein Gerät annimmt, steht im Artikel.</li>
+<li><strong>Dateiformate:</strong> MP3 ist am weitesten verbreitet; Formate wie WAV oder FLAC spielt nicht jedes Gerät ab. Die unterstützten Formate nennt die Produktseite, soweit der Lieferant sie angibt.</li>
+<li><strong>Auto-Transmitter:</strong> Modelle mit FM-Sender spielen die Musik über das Autoradio ab. Diese Modelle brauchen eine freie Radiofrequenz und einen Stromanschluss im Auto.</li>
+</ul>
+<h3>Wie kommt die Musik auf den MP3-Player?</h3>
+<p>Meist kopierst du die Dateien per USB vom Computer auf den Speicher oder die Karte. Die genaue Anleitung liegt dem Gerät bei. Passende Karten findest du bei den <a href="/collections/speicherkarten-kartenleser">Speicherkarten und Kartenlesern</a>, Kopfhörer bei den <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörern</a>.</p>
+""")
+
+eintrag("streetwear-grafik", None, None, """
+<h2>Streetwear mit Print: worauf es ankommt</h2>
+<ul>
+<li><strong>Passform:</strong> Streetwear fällt oft weit aus. Vergleiche deine Masse mit der Grössentabelle auf der Produktseite, statt nur die gewohnte Grösse zu wählen; Schulterbreite und Länge verraten am meisten.</li>
+<li><strong>Print und Stickerei:</strong> Gedruckte Motive liegen flach auf dem Stoff, Stickereien sind erhaben und griffiger. Beides hält länger, wenn du die Teile auf links und bei niedriger Temperatur wäschst.</li>
+<li><strong>Material:</strong> Baumwolle fühlt sich weich an und nimmt Feuchtigkeit auf, Polyester trocknet schneller und knittert weniger, Mischgewebe verbinden beides. Die Zusammensetzung steht im Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Motive:</strong> Von Retro-Grafiken über Totenkopf und Tiermuster bis zu Blumen auf dem Hemd zeigt die Auswahl, wie unterschiedlich Streetwear aussehen kann.</li>
+<li><strong>Kombinieren:</strong> Ein Print-Teil trägt das Outfit, der Rest darf ruhig bleiben, zum Beispiel eine einfarbige Hose und schlichte Schuhe.</li>
+</ul>
+<h3>Wo finde ich passende Basics?</h3>
+<p>Zu den Print-Teilen passen <a href="/collections/herren-t-shirts-print">T-Shirts mit Print</a> und <a href="/collections/damen-hoodies-oversize">Oversize-Hoodies</a>. Was gerade gefragt ist, zeigt die Kollektion <a href="/collections/hype-jetzt">Gerade im Trend</a>.</p>
+""")
+
+
 # ───────────────────────── Prüfung ─────────────────────────
 SIE = re.compile(r"\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)\b")
 VERBOTEN = re.compile(r"hochwertig|perfekt|ideal|optimal|einzigartig|Premium|sorgt für|garantiert|Bestseller|heilt|lindert|Therapie|Sterilis|Desinfek|Ozon", re.I)

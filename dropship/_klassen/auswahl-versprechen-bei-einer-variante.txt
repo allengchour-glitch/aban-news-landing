@@ -40,7 +40,6 @@
 15477527445889	Duftkerze im Aluminiumgehäuse
 15479338631553	Augenbrauen- & Wimpernstempel für natürlichen Look
 15479378051457	Lenkradbezug aus Leder
-15480283627905	Full HD Smart Home Beamer Tragbar
 15480492720513	Nagel-Set "Thigh Coarse Hair Bow" · Press-on-Nägel
 15481396035969	Super-schnelle Mini Power Bank
 15481775849857	Magnetische Wireless Powerbank
@@ -158,7 +157,6 @@
 15515289813377	Kompakte, tragbare Mini-Kaffeemaschine
 15518514676097	Leder-Leinen- und Halsband-Set für Hunde
 15520384188801	Kleiner Hammer mit Messinggriff
-15520398639489	Gusseisen Tortenpresse Rund
 15520406503809	Multifunktionale Wangenauflage-Tasche
 15520407814529	Antihaft Pfannenset mit Titanbeschichtung
 15522109620609	Kabelloses Lade-Mauspad mit RGB-Beleuchtung
@@ -183,3 +181,4 @@
 16740931862919	Handgemachtes Press-on Nägel Set
 16741014700423	Nordisches Kissenbezug-Set mit geometrischem Muster
 16745946218887	Pet Sweater mit Retro-Pleats in Kontrastfarben
+16761827459463	Cardigan mit Reissverschluss – Street-Fashion-Look
