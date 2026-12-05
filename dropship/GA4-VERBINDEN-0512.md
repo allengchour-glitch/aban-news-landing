@@ -7,7 +7,7 @@
 | Ort | Befund |
 |---|---|
 | Shop (Web-Pixel-Liste der Startseite, frisch über Firecrawl gelesen) | Die App «Google & YouTube» lädt zwei Google-Tags: **AW-18174567886** (Google Ads) und **GT-WVRZQPLZ** (Google-Tag). **Keine `G-`-Messkennung**, kein gtag und kein Tag-Manager im Seitentext → GA4 empfängt nichts. Ebenfalls aktiv: Facebook-Pixel 1676528663551701, TikTok-Pixel D8EQE4JC77UAEKHUJCM0, Pinterest-Tag 2613605355430, Klaviyo, Clarity (x8nwmudt3z), Judge.me, Printful. |
-| OpenSEO, Projekt «LuxeStyle CH» | `list_google_analytics_properties` → `accounts: []`: kein Google-Konto für Analytics verbunden (die Search Console läuft separat). |
+| OpenSEO, Projekt «LuxeStyle CH» | `list_google_analytics_properties` → `accounts: []` (zweimal gemessen, zuletzt 05.12. ~19:40 UTC): kein Google-Konto für Analytics verbunden (die Search Console läuft separat). |
 | Opus Growth | verbunden ist nur die Search Console; GA4 nicht. |
 | Adspirer (Analytics-Werkzeug) | nicht benutzt: Gratis-Aufrufe 14 von 15 verbraucht. |
 

@@ -6053,3 +6053,7 @@ herrenuhr-set-magnate-quarz-armband	upgrade-1-7
 portabel-mini-elektrosewingmaschine-multifunkt-810113	cj-entfernt
 handgemaltes-abstraktes-olgemalde-984064	cj-entfernt
 holz-armbanduhr-sportlich-personalisiert-623700	gesetzt-9
+holzuhr-fur-herren-quarz-50-mm-zifferblatt-90b630	upgrade-5-9
+hundelange-aus-braunem-faux-mink-wolle-601600	keine-fakten
+kubanische-gliederkette-mit-strass-45-cm-629400	upgrade-2-3
+leuchtende-doppel-display-armbanduhr-f2b837	gesetzt-9

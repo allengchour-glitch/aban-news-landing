@@ -27,9 +27,9 @@
 | 11 | Kontingent-Falle «Etikett schreiben ändert das Produkt» (Aurora, 13.10.) | Keine Schreibvorgänge am Produkt, Artikel-IDs statt Etiketten | EINGEARBEITET |
 | 12 | Autopilot-Region «Alle Regionen» gegen «Schweiz» (02.12.) | Abweichung im Screenshot; Wirkung unbelegt | **OFFEN (Betreiber)**, Paket Abschnitt 8 |
 | 13 | Gratis-Aufrufe des Connectors | 14 von 15 verbraucht (die Antworten zeigten 13, der Zähler hinkt um eins nach; erst `get_connections_status` zeigte es); 1 Aufruf für das Pausieren am 09.12. reserviert, Zurücklesen per Änderungsverlauf (Betreiber) | EINGEARBEITET (Zahl korrigiert 05.12. ~19:00 UTC) |
+| 14 | Datenschutz (nDSG) bei Enhanced Conversions | Sie senden gehashte Kundendaten; Cookie-Banner existiert, Einwilligungsweg nicht geprüft | **OFFEN: nicht geprüft** — bleibt aus, bis geprüft |
 | 15 | Ware, die der Lieferant nicht mehr führt | 2 der 24 Uhren der ersten Liste waren bei CJ ausgelistet (1602002), im Shop aktiv; die Wächter-Ledger kannten sie als «ok» (einmalige Prüfung) | EINGEARBEITET (CJ-Tor in `ads_artikel_ids.py`, beide Uhren im Shop auf Entwurf) |
 | 16 | UWG Art. 3 / Google «Irreführende Darstellung»: Wasseraussage im Titel ohne Beleg | 4 Uhren versprachen «wasserdicht» (Titel oder Text); das CJ-Datenblatt nennt keine Wasserangabe, «Waterproof» steht nur im CJ-Produktnamen | EINGEARBEITET (Wasser-Tor: unbelegt oder gegen CJ → nicht in die Liste); die vier Seiten selbst unverändert: **OFFEN (Betreiber)**, siehe `CJ-DETAILS-VERGLEICH-0512.md` §6 |
-| 14 | Datenschutz (nDSG) bei Enhanced Conversions | Sie senden gehashte Kundendaten; Cookie-Banner existiert, Einwilligungsweg nicht geprüft | **OFFEN: nicht geprüft** — bleibt aus, bis geprüft |
 
 ## C. Rechnung aus den Rohdaten gegengerechnet
 
