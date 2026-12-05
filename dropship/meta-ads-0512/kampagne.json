@@ -1,7 +1,8 @@
 {
   "_zweck": "Meta-Test «100 fr ausgeben» (Betreiber 05.12.2026): Nutzlast, angelegt erst NACH dem Tap «Facebook-Seite anhaken» (reconnect_url). Alles PAUSIERT anlegen, zurücklesen, dann einschalten. Texte durch tools/ads_paket_pruefen.py (pruefe_texte) geprüft; Bilder am 05.12. gesichtet (keine Fremdmarken-/Lizenzschrift auf den sechs Hauptbildern; STAR WARS-Uhr ist DRAFT).",
   "konto": {
-    "meta_konto": "2753403131698821",
+    "meta_konto": "1009159934884793",
+    "konto_hinweis": "Zwei Konten heissen «Luxestyle.ch» (CHF, ACTIVE): 1009159934884793 (von Opus autorisiert seit dem Klick 05.12. ~22:15 UTC, trägt Pixel luxeshop 1676528663551701 und die Juni-Kampagne «Sommer-Kollektion 2026», CHF 5/Tag, also eine Zahlart, die funktioniert hat) und 2753403131698821 (nicht autorisiert, Verlauf unbekannt). Es gilt 1009159934884793. Pixel luxeshop feuerte zuletzt 05.12. 00:32 (+0100): Ziel «LANDING_PAGE_VIEWS» ist darum unsicher, LINK_CLICKS wählen.",
     "pixel": "1676528663551701",
     "seite_id": "TODO nach list_meta_pages (LuxeStyle, früher 1049840534888592)",
     "instagram": "TODO"
