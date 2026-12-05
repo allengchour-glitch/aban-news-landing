@@ -967,3 +967,10 @@
 2026-12-02T16:17:53Z	gid://shopify/Product/15525512544641	google-gesperrt-fehlalarm	Google & YouTube	plusch-hundegeschirr-mit-leine-744320
 2026-12-02T16:17:54Z	gid://shopify/Product/16754000265607	kostuem	Google & YouTube	fotografie-kostum-fur-kinder-aus-baumwolle-f94117
 2026-12-02T16:39:17Z	gid://shopify/Product/15519830147457	google-gesperrt-fehlalarm	Google & YouTube	business-travel-rucksack-mit-laptopfach-025280
+2026-12-05T01:03:41Z	gid://shopify/Product/15448794005889	marken-pruefen	Google & YouTube	patchwork-denim-jacke-fur-herren-606801
+2026-12-05T01:03:42Z	gid://shopify/Product/15449473778049	marken-pruefen	Google & YouTube	pullover-mit-buchstaben-stickerei-632600
+2026-12-05T01:03:43Z	gid://shopify/Product/15449580306817	marken-pruefen	Google & YouTube	cartoon-pullover-fur-herren-602400
+2026-12-05T01:03:44Z	gid://shopify/Product/15473627890049	marken-pruefen	Google & YouTube	vintage-t-shirt-mit-print-und-waschung-601200
+2026-12-05T01:03:45Z	gid://shopify/Product/16615657374087	marken-pruefen	Google & YouTube	hemd-mit-blattermuster-und-kurzen-armeln-629300
+2026-12-05T01:03:46Z	gid://shopify/Product/16654364148103	marken-pruefen	Google & YouTube	locker-geschnittener-cardigan-mit-geometermust-605500
+2026-12-05T01:03:47Z	gid://shopify/Product/16763112948103	kostuem	Google & YouTube	halloween-baby-kostum-set-933312

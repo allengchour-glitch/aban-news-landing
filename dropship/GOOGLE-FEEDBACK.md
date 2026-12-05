@@ -1,21 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-04T04:40Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-05T01:04Z
 
-Gescannt: 57698 aktive Produkte in 231 Seiten (vollständig), 576 s. Meldungen nur für Shopping Ads (ignoriert): 4730.
+Gescannt: 57856 aktive Produkte in 232 Seiten (vollständig), 585 s. Meldungen nur für Shopping Ads (ignoriert): 4767.
 
-Rückmeldungs-Abdeckung (21.10.2026): 52083 von 57698 aktiven Produkten (90.3 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 416 / 2797, jüngste Rückmeldung 2026-12-04T02:52:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 52258 von 57856 aktiven Produkten (90.3 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 483 / 1827, jüngste Rückmeldung 2026-12-05T01:03:23Z.
 
-## Free-Listings-Blocker: 6
+## Free-Listings-Blocker: 10
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 3 | 0 | – |
-| Image processing or experiencing delays | 1 | 0 | – |
+| Promotional overlay on image | 4 | 0 | – |
+| Image processing or experiencing delays | 2 | 0 | – |
 | Restricted adult content | 1 | 0 | 1 |
 | Adult-oriented content | 1 | 0 | 1 |
+| Image not processed | 1 | 0 | – |
+| Local Requirements | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 28
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 25
 
-- Image under review: 27
+- Image under review: 24
 - Title under review: 1
 
 Verweildauer (dropship/_google_pruefung_seit.json): 0 länger als 14 Tage, ältestes seit 2026-11-23.
@@ -27,39 +29,41 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Missing shipping info in some countries [LI]: 843
+- Missing shipping info in some countries [LI]: 764
 - Alcoholic beverages [LI]: 4
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 291
+- Inappropriate image: 295
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 69
+- Personalized advertising: personal hardships: 70
 - Personalized advertising: legal restrictions: 9
 - Personalized advertising: Identity and belief: 3
 - Personalized advertising: Sexual interests: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 45
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 7
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (3)
+### Promotional overlay on image (4)
 
 - wiederaufladbare-led-gesichtsmaske-309696
 - 6-farben-wasserfester-nude-matt-lippenstift-798464
 - rucksack-manner-56-75l-mit-anti-diebstahl-und-600300
+- alpaka-fleece-set-hut-schal-handschuhe-651600
 
-### Image processing or experiencing delays (1)
+### Image processing or experiencing delays (2)
 
 - silberne-hochzeitsmandeln-fga26417
+- baby-strampler-mit-langen-armeln-59-90-cm-993600
 
 ### Restricted adult content (1)
 
@@ -69,7 +73,15 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 - porenreiniger-mit-vakuum-saugfunktion-5236f9
 
-### wartet: Image under review (27) — die ältesten zuerst
+### Image not processed (1)
+
+- robuster-baumwoll-strampler-fur-jungen-und-mad-889216
+
+### Local Requirements (1)
+
+- baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680
+
+### wartet: Image under review (24) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -77,7 +89,6 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - smartwatch-mit-sprachassistent-offline-zahlung-602800 (seit 2026-11-24)
 - elektrischer-rasierer-264576 (seit 2026-11-25)
 - cocktail-shaker-set-618400 (seit 2026-11-26)
-- dtx-smartwatch-1-78-hd-sport-alarm-356160 (seit 2026-11-26)
 - katzenwasserschussel-aus-keramik-607936 (seit 2026-11-26)
 - rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5 (seit 2026-11-26)
 - thermobeker-edelstahl-600ml-636200 (seit 2026-11-26)
@@ -93,13 +104,11 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - baseball-wurfmaschine-fur-kinder-394560 (seit 2026-12-01)
 - wasserflasche-611200 (seit 2026-12-01)
 - induktionsnachtlicht-led-plexiglas-druckknopf-edbd08 (seit 2026-12-02)
-- kleine-bluetooth-griffshelle-073856 (seit 2026-12-02)
 - retro-led-lampe-mit-usb-ladefunktion-004416 (seit 2026-12-02)
-- freizeit-sneaker-mit-mesh-oberflache-2aee88 (seit 2026-12-04)
 - green-link-externe-festplattenstation-875840 (seit 2026-12-04)
 - seiden-kissenbezug-doppelseitig-600400 (seit 2026-12-04)
 
 ### wartet: Title under review (1) — die ältesten zuerst
 
-- blumen-perlen-nagel-set-zum-aufkleben-623200 (seit 2026-11-27)
+- elektronische-multifunktions-sportuhr-mit-pfei-601700 (seit 2026-12-05)
 

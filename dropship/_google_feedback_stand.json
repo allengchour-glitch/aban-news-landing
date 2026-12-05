@@ -1,42 +1,52 @@
 {
- "stand": "2026-12-04T04:40Z",
- "gescannt": 57698,
- "seiten": 231,
+ "stand": "2026-12-05T01:04Z",
+ "gescannt": 57856,
+ "seiten": 232,
  "vollstaendig": true,
- "blocker": 6,
+ "blocker": 10,
  "klassen": {
-  "Promotional overlay on image": 3,
-  "Image processing or experiencing delays": 1,
+  "Promotional overlay on image": 4,
+  "Image processing or experiencing delays": 2,
   "Restricted adult content": 1,
-  "Adult-oriented content": 1
+  "Adult-oriented content": 1,
+  "Image not processed": 1,
+  "Local Requirements": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4730,
+ "anzeigen_meldungen": 4767,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
    "6-farben-wasserfester-nude-matt-lippenstift-798464",
-   "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300"
+   "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300",
+   "alpaka-fleece-set-hut-schal-handschuhe-651600"
   ],
   "Image processing or experiencing delays": [
-   "silberne-hochzeitsmandeln-fga26417"
+   "silberne-hochzeitsmandeln-fga26417",
+   "baby-strampler-mit-langen-armeln-59-90-cm-993600"
   ],
   "Restricted adult content": [
    "bauch-und-busen-shaper-294336"
   ],
   "Adult-oriented content": [
    "porenreiniger-mit-vakuum-saugfunktion-5236f9"
+  ],
+  "Image not processed": [
+   "robuster-baumwoll-strampler-fur-jungen-und-mad-889216"
+  ],
+  "Local Requirements": [
+   "baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680"
   ]
  },
  "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 45
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 7
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 843,
+  "Missing shipping info in some countries [LI]": 764,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 69,
+  "Personalized advertising: personal hardships": 70,
   "Personalized advertising: legal restrictions": 9,
   "Personalized advertising: Identity and belief": 3,
   "Personalized advertising: Sexual interests": 1
@@ -114,12 +124,13 @@
    "umstands-kleid-mit-ruschensaum-634400",
    "grosser-mummy-rucksack-fur-unterwegs-441664",
    "sicherheitsgurt-fur-schwangere-im-auto-df4988",
-   "seitenschlaferkissen-fur-schwangerschaft-610800",
    "schwangerschaftskissen-fur-bauchstutze-619000",
    "mehrzweck-babypflaster-fur-muttermilch-stillki-629200",
+   "smartwatch-mit-herzfrequenz-messung-612900",
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "multifunktionales-schwangerschaftskissen-aus-r-999552",
-   "baby-wasserdichtes-esschenkragen-set-857280"
+   "baby-wasserdichtes-esschenkragen-set-857280",
+   "beauty-instrument-zur-akne-marken-reparatur-563136"
   ],
   "Personalized advertising: Sexual interests": [
    "bauch-und-busen-shaper-294336"
@@ -133,7 +144,7 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
-   "figurbetontes-wickelkleid-979904"
+   "armelloses-langkleid-mit-ruckenausschnitt-483392"
   ],
   "Personalized advertising: Identity and belief": [
    "sakyamuni-buddha-statue-dekoration-b981c3",
@@ -142,7 +153,7 @@
   ]
  },
  "wartet": {
-  "Image under review": 27,
+  "Image under review": 24,
   "Title under review": 1
  },
  "handles_wartet": {
@@ -155,8 +166,6 @@
    "bruder-bworld-fahrradshop-fga063120",
    "smartwatch-mit-sprachassistent-offline-zahlung-602800",
    "green-link-externe-festplattenstation-875840",
-   "dtx-smartwatch-1-78-hd-sport-alarm-356160",
-   "kleine-bluetooth-griffshelle-073856",
    "wasserflasche-611200",
    "nagelbohrmaschine-621600",
    "externes-usb-3-0-dvd-laufwerk-929152",
@@ -172,15 +181,14 @@
    "katzenwasserschussel-aus-keramik-607936",
    "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
-   "retro-led-lampe-mit-usb-ladefunktion-004416",
-   "freizeit-sneaker-mit-mesh-oberflache-2aee88"
+   "retro-led-lampe-mit-usb-ladefunktion-004416"
   ],
   "Title under review": [
-   "blumen-perlen-nagel-set-zum-aufkleben-623200"
+   "elektronische-multifunktions-sportuhr-mit-pfei-601700"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 291
+  "Inappropriate image": 295
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -240,6 +248,7 @@
    "aromatherapie-diffuser-mit-grosser-kapazitat-175232",
    "kleiner-outdoor-lufter-fur-camping-619400",
    "portabler-gaskocher-fur-outdoor-629800",
+   "sportlicher-jumpsuit-mit-formeffekt-600200",
    "taille-rucksack-set-627500",
    "leder-taille-bag-601700",
    "ultrasonische-portabler-zahnersatzreiniger-624400",
@@ -250,7 +259,6 @@
    "kratzfester-katzen-turm-627300",
    "wasserdichter-multifunktionaler-trekking-rucks-625900",
    "dickgewebte-vier-lagen-jacquard-decke-mit-fran-614800",
-   "schlauchhalter-spitzenkleid-damen-636500",
    "tarnweste-set-631300",
    "moderner-ethanol-tischkamin-aus-metall-631100",
    "durchsichtiges-kleid-620300",
@@ -278,8 +286,8 @@
    "tragbarer-all-in-one-kassettenkocher-635700",
    "uv-reinigungsgerat-fur-zahnspangen-prothesen-608200",
    "taktischer-outdoor-rucksack-607300",
+   "ladestation-mit-3-in-1-anschluss-und-wireless-746267",
    "rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43",
-   "duale-usb-katzen-speichersticks-fur-handy-pc-648704",
    "velohelm-mit-kuhlung-und-komfort-b71cef",
    "elegantes-mesh-maxikleid-in-grossen-grossen-637100",
    "60-l-tarn-rucksack-fur-reisen-und-camping-557952",
@@ -293,6 +301,7 @@
    "taktischer-outdoor-rucksack-wasserdicht-166144",
    "elektrischer-wein-dekanter-mit-sensor-172800",
    "rucken-spannungsgurt-zur-dekompression-637600",
+   "bluetooth-gaming-pistole-fur-shooter-cfa637",
    "canvas-rucksack-mit-totenkopf-print-068416",
    "led-teelichter-flackernd-batteriebetrieben-594688",
    "gamepad-tasten-fur-dein-smartphone-551ec7",
@@ -306,6 +315,7 @@
    "wellenroller-32mm-619700",
    "stilvolle-frauen-tasche-248512",
    "aromatherapie-box-e59a5e",
+   "kabelloses-vertikal-ladegerat-fur-smartphones-412288",
    "aroma-diffuser-mit-flammen-simulation-611000",
    "4d-netz-badewannenkissen-mit-7-saugnapfen-804352",
    "leichtes-jagd-stuhl-630400",
@@ -447,19 +457,18 @@
    "flanell-lazydecke-130-180-cm-601800",
    "leichte-elastische-camouflage-aufbewahrungstas-631500",
    "zundkerze-fur-gasherde-601200",
-   "herren-umhangetasche-camouflage-603400",
    "bauchschlanker-gurtel-609000",
    "wachs-schmelzer-aus-schmiedeeisen-fur-aromathe-608200",
    "spitzen-und-samtkleid-mit-ruckenoffnung-607300",
    "rustikale-minimalistische-nachttischlampe-aus-623000",
    "magnetisches-mondlicht-orb-nachtlicht-639900",
    "g45-schlusselanhanger-1-4-massstab-634100",
+   "keramische-butterlampe-rot-633300",
    "auto-luftpumpe-mit-stromversorgung-605600",
    "wasserdichte-gartenpfeilerlampe-fur-wege-und-t-619900",
    "pvc-neon-led-board-fur-kaffee-werbung-610600",
    "glas-nachtlicht-mit-led-sternlicht-617400",
    "verstellbare-nachttischlampe-aus-bambus-und-ho-607200",
-   "metallbasierte-aromatherapie-wachslampe-610600",
    "aroma-diffusor-fur-zuhause-0c5516",
    "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
@@ -473,20 +482,23 @@
    "solarlicht-sensorleuchte-fur-aussenbereich-503872",
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
    "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
-   "kariertes-imitationskaschmir-schal-130-150-cm-602500",
-   "zwei-teiliger-kurbis-halloween-hut-360186"
+   "strapless-spitzenkleid-party-114944",
+   "schwarzes-satin-maxikleid-mit-ruckenausschnitt-654656",
+   "baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680",
+   "led-beauty-maske-7-farb-lichtgerat-657472",
+   "led-kerzenlicht-mit-langem-stiel-669700"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 57698,
-  "leer": 52083,
+  "gescannt": 57856,
+  "leer": 52258,
   "leer_prozent": 90.3,
-  "frisch_24h": 416,
-  "frisch_72h": 2797,
-  "juengste": "2026-12-04T02:52:18Z"
+  "frisch_24h": 483,
+  "frisch_72h": 1827,
+  "juengste": "2026-12-05T01:03:23Z"
  },
- "dauer_s": 576,
- "wartet_summe": 28,
+ "dauer_s": 585,
+ "wartet_summe": 25,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 0,
  "wartet_aeltestes": "2026-11-23"
