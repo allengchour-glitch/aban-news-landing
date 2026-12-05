@@ -423581,3 +423581,14 @@
 56123975205249	heben	18.90	19.90	15.18	2026-12-05	peep-toe-sandalen-mit-hohem-absatz-606900
 56123975467393	heben	18.90	19.90	15.18	2026-12-05	peep-toe-sandalen-mit-hohem-absatz-606900
 56123975729537	heben	18.90	19.90	15.18	2026-12-05	peep-toe-sandalen-mit-hohem-absatz-606900
+56124472164737	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124472426881	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124472689025	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124472951169	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124473213313	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124473475457	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124473737601	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124473999745	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124474261889	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124474524033	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
+56124474786177	heben	18.90	19.90	15.10	2026-12-05	hemd-mit-bambus-streifen-und-reverskragen-637300
