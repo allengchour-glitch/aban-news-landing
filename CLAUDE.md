@@ -105,6 +105,11 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-05 abends, später («suche im netz und github für verb. und alles»; Plan genehmigt; PR folgt):**
+- **Recherche (Blogs und Foren, GitHub-Suche ohne Treffer):** GitHub-Cron ist best effort (Verspätung, stilles Auslassen): Reserve per externem Auslöser auf `workflow_dispatch`; `tages-update.yml` hat `workflow_dispatch` und `concurrency` schon. Stripe: Webhook als Hauptsignal plus frischer Abgleich, Signatur, Ereignis-IDs. Für «Einklappen bringt mobil mehr Käufe» fand sich keine belastbare Quelle: Wirkung der Kürzung ungemessen, nur die Höhe ist gemessen.
+- **Gebaut (inaktiv):** `functions/api/stripe-webhook.js`, `aboAnwenden` aus `aboPruefen` herausgelöst (gleiche Regeln, 140 Prüfungen weiter grün), Test `_stripe_webhook.test.mjs` 26 Prüfungen im CI, 17 Mutanten von Hand (einer überlebte zuerst: ohne Längenprüfung gälte ein abgeschnittenes `v1`; mit Test geschlossen). Anleitung `docs/STRIPE-WEBHOOK.md`. **Wirkt erst nach deinem Schritt:** Endpunkt in Stripe anlegen und `STRIPE_WEBHOOK_SECRET` in Cloudflare setzen. Ungemessen: echte Zustellung.
+- **Layout live (390 px):** Startseite 17 929 px nach Wegweiser (#3351), vorher 18 639, Anfang 45 726.
+- **Lehre:** `grep -r` über das ganze Repo (rund 17 000 Dateien) läuft in die Zeitgrenze: `git grep` nehmen.
 **📌 2026-12-05 abends («weiter ja», dann «mehr verbessern die automationen und gute layout»; PR #3350 gemergt, Wegweiser-PR folgt):**
 - **Startseite live GEMESSEN (390 px, Playwright):** 20 248 → **18 639 px** nach #3350 (Hero-Mail-Vorschau am Handy ausgeblendet; Pro und Founding hinter Knopf «Pro und Founding ansehen», ohne JS alle sichtbar, Desktop 1440 px unverändert). Ziel unter 15 000 weiter NICHT erreicht. Wegweiser «Was suchst du?» am Handy in 2 Spalten ohne Beschreibungstext (lokal 460 px statt rund 1 100; live nach Deploy nachmessen).
 - **Automation gemessen:** `tages-update` Zeitplanlauf 05.12. 13:14 UTC: alle Jobs grün ausser `ki-helfer-waechter` (mein Fehler aus #3329, in #3333 behoben, Handstart danach grün); nächster Zeitplanlauf ungemessen.
