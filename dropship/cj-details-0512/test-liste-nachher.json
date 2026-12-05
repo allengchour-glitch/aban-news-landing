@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:49Z",
+ "stand": "2026-12-05T20:01Z",
  "produkte": [
   {
    "handle": "armbanduhr-aus-holz-mit-chronograph-und-kalend-87818a",
@@ -429,13 +429,13 @@
     {
      "feld": "datenblatt_masse",
      "cj": "3 Werte",
-     "shop": "1 von 3 im Text",
-     "urteil": "fehlt_im_shop"
+     "shop": "3 von 3 im Text",
+     "urteil": "gleich"
     },
     {
      "feld": "datenblatt_zeilen",
      "cj": "6 Zeilen",
-     "shop": "8 Zeilen im Block",
+     "shop": "10 Zeilen im Block",
      "urteil": "gleich"
     },
     {
@@ -1493,8 +1493,8 @@
   },
   "datenblatt_masse": {
    "cj_hat_es_nicht": 4,
-   "gleich": 16,
-   "fehlt_im_shop": 2
+   "gleich": 17,
+   "fehlt_im_shop": 1
   },
   "datenblatt_zeilen": {
    "gleich": 20,
