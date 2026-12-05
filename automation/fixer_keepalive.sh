@@ -1734,6 +1734,20 @@ while true; do
     fi
     tail -1 "$FPW" 2>/dev/null | grep -q -E "⚠️|unklar" && echo "$(tail -1 "$FPW" | cut -c1-220)"
   fi
+  # 🔎 ELEKTRONIK-SEO-WÄCHTER (05.12.2026, Hausregel 05.10. «jede behobene Klasse = Regel + Wächter»): die 47 Kollektionstexte «worauf es ankommt»
+  # (automation/elektronik_seo_0512.py, Betreiber «seo inhalte schwach bei elektro geräte») täglich lesen: Abschnitt genau 1× da, Schutzblöcke
+  # (FAQ/gd2/ls-verwandt) nicht verloren; dazu die noch dünnen Elektronik-/Geräte-Kollektionen als Kandidaten (dropship/ELEKTRONIK-SEO-0512.md).
+  # Liest nur. ⚠️ nur bei fehlendem/doppeltem Abschnitt, verlorenem Schutzblock oder unklarem Lauf; sonst still.
+  ESW=/tmp/elektronik_seo_wache.log
+  if [ -f "$REPO/automation/elektronik_seo_0512.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$ESW" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ]; then
+      touch "$ESW"
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_elektronik_seo_wache.lock; flock -n 9 || exit 0; exec timeout 600 python3 automation/elektronik_seo_0512.py --wache" >> "$ESW" 2>&1 9>&- & )
+      echo "$(date -u +%H:%M) elektronik-seo-wache gestartet"
+    fi
+    tail -1 "$ESW" 2>/dev/null | grep -q -E "⚠️|unklar" && echo "$(tail -1 "$ESW" | cut -c1-220)"
+  fi
   # FAQ-PREISE NACHZIEHEN (01.12.2026, «weiter verb. alles mögliche»): der Preislauf (mindest_stueckgewinn.py) hebt täglich Preise — die Preis-Sätze der
   # Blöcke «Häufige Fragen» (ChatGPT zitiert sie wörtlich; 25 Landeseiten) wurden falsch (edelstahl-titanarmbaender: «alle unter CHF 25» → nicht mehr wahr), der
   # Wächter meldet nur wöchentlich. Täglich den Standard-Satz an den Bestand angleichen: nur dieser eine Satz, Sperre, Rücklesen, Ledger

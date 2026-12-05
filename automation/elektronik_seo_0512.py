@@ -20,6 +20,7 @@ Ledger: dropship/elektronik-seo-0512/vorher.json (Altwerte, wird nie überschrie
   python3 automation/elektronik_seo_0512.py                   # Trockenlauf (liest live, schreibt nichts)
   SCHARF=1 python3 automation/elektronik_seo_0512.py          # schreibt + liest zurück
   SCHARF=1 python3 automation/elektronik_seo_0512.py --zurueck
+  python3 automation/elektronik_seo_0512.py --wache            # nur lesend, täglich im Aufseher: Abschnitte/Schutzblöcke da? + noch dünne Kollektionen
 Letzte Zeile: «ELEKTRONIK-SEO: …».
 """
 import json
@@ -862,8 +863,46 @@ def selbsttest():
         ok("einsetzen: fehlender Kopf wirft", False)
     except ValueError:
         ok("einsetzen: fehlender Kopf wirft", True)
+    # Wächter-Bausteine
+    ok("abschnitt_status ok", abschnitt_status("<h2>A</h2>x", "<h2>A</h2>") == "ok")
+    ok("abschnitt_status fehlt", abschnitt_status("x", "<h2>A</h2>") == "fehlt")
+    ok("abschnitt_status doppelt", abschnitt_status("<h2>A</h2><h2>A</h2>", "<h2>A</h2>") == "doppelt")
+    ok("woerter_kopf zählt nur den Kopf", woerter_kopf("<p>eins zwei drei</p><h2>Häufige Fragen</h2><p>a b c d e</p>") == 3)
+    ok("woerter_kopf ohne Schutzblock = alles", woerter_kopf("<p>eins zwei</p>") == 2)
+    ok("schutz_verloren: nichts verloren", schutz_verloren("<p>x</p><!--gd2-->", "<p>y</p><!--gd2-->") == [])
+    ok("schutz_verloren: gd2 weg", schutz_verloren("<p>x</p><!--gd2-->", "<p>y</p>") == ["<!--gd2-->"])
+    ok("schutz_verloren: FAQ weg", "FAQ" in schutz_verloren("<h2>Häufige Fragen</h2><p>a</p>", "<p>b</p>"))
+    ok("schutz_verloren: Block neu dazu ist kein Verlust", schutz_verloren("<p>x</p>", "<p>x</p><!-- ls-verwandt -->y<!-- /ls-verwandt -->") == [])
     print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen, {len(PLAN)} Seiten)"))
     return 1 if f else 0
+
+
+STAND = os.path.join(REPO, "dropship", "_elektronik_seo_stand.json")
+BERICHT = os.path.join(REPO, "dropship", "ELEKTRONIK-SEO-0512.md")
+SCHUTZ = ("<!--gd2-->", "<!-- ls-verwandt -->", "<!-- /ls-verwandt -->")
+FAQ_RE = re.compile(r"<h2[^>]*>\s*Häufige Fragen")
+THEMEN_RE = re.compile(r"Küchengeräte|Haushaltsgeräte|Putzen & Haushalt|Raumluft|Auto-Elektronik")
+DUENN_WOERTER, DUENN_PRODUKTE = 60, 15
+
+
+def abschnitt_status(html, marke):
+    """'ok' | 'fehlt' | 'doppelt': der eigene H2 steht genau einmal."""
+    n = (html or "").count(marke)
+    return "ok" if n == 1 else ("fehlt" if n == 0 else "doppelt")
+
+
+def woerter_kopf(html):
+    """Wörter im Kopf (vor dem ersten Schutzblock) — Mass für «dünn»."""
+    kopf, _ = teile(html or "")
+    return len(text(kopf).split())
+
+
+def schutz_verloren(vorher, jetzt):
+    """Schutzblöcke, die im Altwert standen und jetzt seltener vorkommen."""
+    weg = [k for k in SCHUTZ if (jetzt or "").count(k) < (vorher or "").count(k)]
+    if len(FAQ_RE.findall(jetzt or "")) < len(FAQ_RE.findall(vorher or "")):
+        weg.append("FAQ")
+    return weg
 
 
 Q = ('query($h:String!){ c:collectionByHandle(handle:$h){ id handle descriptionHtml seo{ title description } '
@@ -876,9 +915,95 @@ def norm(h):
     return re.sub(r">\s+<", "><", (h or "").strip())
 
 
+def wache():
+    """Nur lesend. Letzte Zeile «ELEKTRONIK-SEO: …» (⚠️/unklar fällt im Aufseher auf). Exit 0 = gelesen, 2 = unklar."""
+    from datetime import datetime, timezone
+    from kaufwille_zeile import gql
+    ledger = json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {}
+
+    def lesen(handles):
+        aus = {}
+        for i in range(0, len(handles), 15):
+            blk = handles[i:i + 15]
+            q = "query{" + " ".join(
+                f'c{j}:collectionByHandle(handle:"{h}"){{ descriptionHtml seo{{ title description }} productsCount{{ count }} resourcePublicationsCount{{ count }} }}'
+                for j, h in enumerate(blk)) + "}"
+            r = gql(q)
+            for j, h in enumerate(blk):
+                aus[h] = (r or {}).get(f"c{j}")
+        return aus
+    try:
+        live = lesen([p["handle"] for p in PLAN])
+        sys.path.insert(0, HIER)
+        from kollektion_accessoires_fix import _menu_lesen
+        menu = _menu_lesen()
+    except Exception as e:  # Netz/Zeitlimit: nie «0 Befunde» melden
+        print(f"ELEKTRONIK-SEO: unklar ({type(e).__name__}: {str(e)[:120]})")
+        return 2
+    befunde, seo_abw, ok = [], [], 0
+    for p in PLAN:
+        h, c = p["handle"], live.get(p["handle"])
+        if not c:
+            befunde.append(f"{h}: Kollektion fehlt"); continue
+        if (c["resourcePublicationsCount"] or {}).get("count", 0) < 1:
+            befunde.append(f"{h}: nicht veröffentlicht"); continue
+        marke = re.match(r"<h2>.*?</h2>", p["html"]).group(0)
+        st = abschnitt_status(c["descriptionHtml"], marke)
+        weg = schutz_verloren((ledger.get(h) or {}).get("descriptionHtml"), c["descriptionHtml"])
+        if st != "ok":
+            befunde.append(f"{h}: Abschnitt {st}")
+        elif weg:
+            befunde.append(f"{h}: Schutzblock verloren {weg}")
+        else:
+            ok += 1
+        seo = c["seo"] or {}
+        if (p["titel"] and seo.get("title") != p["titel"]) or (p["meta"] and seo.get("description") != p["meta"]):
+            seo_abw.append(h)
+    # noch dünne Elektronik-/Geräte-Kollektionen im Hauptmenü (Kandidaten für die nächste Runde)
+    def gehen(items, pfad=()):
+        for i in items:
+            yield pfad + (i["title"],), i
+            yield from gehen(i.get("items") or [], pfad + (i["title"],))
+    plan_h = {p["handle"] for p in PLAN}
+    kand = {}
+    for pfad, i in gehen(menu["items"]):
+        m = re.search(r"/collections/([a-z0-9\-]+)", i.get("url") or "")
+        if m and m.group(1) not in plan_h and (pfad[0] == "Elektronik" or THEMEN_RE.search(" > ".join(pfad))):
+            kand[m.group(1)] = " > ".join(pfad)
+    try:
+        lk = lesen(sorted(kand))
+    except Exception as e:
+        print(f"ELEKTRONIK-SEO: unklar (Kandidaten: {type(e).__name__}: {str(e)[:100]})")
+        return 2
+    duenn = sorted(((c["productsCount"]["count"], woerter_kopf(c["descriptionHtml"]), h) for h, c in lk.items()
+                    if c and (c["resourcePublicationsCount"] or {}).get("count", 0) >= 1
+                    and woerter_kopf(c["descriptionHtml"]) < DUENN_WOERTER and c["productsCount"]["count"] >= DUENN_PRODUKTE), reverse=True)
+    stand = {"zeit": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "plan": len(PLAN), "ok": ok, "befunde": befunde,
+             "seo_abweichend": seo_abw, "duenn": [{"handle": h, "woerter": w, "produkte": n, "pfad": kand.get(h, "")} for n, w, h in duenn[:80]]}
+    json.dump(stand, open(STAND, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    zeilen = ["# Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)", "",
+              f"Stand {stand['zeit']} · {ok}/{len(PLAN)} Abschnitte da · {len(befunde)} Befunde · SEO-Titel/-Meta abweichend: {len(seo_abw)}", "",
+              "Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).",
+              "Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).", ""]
+    if befunde:
+        zeilen += ["## Befunde", ""] + [f"- {b}" for b in befunde] + [""]
+    if seo_abw:
+        zeilen += ["## SEO-Titel/-Meta weichen vom Plan ab (anderer Schreiber? absichtlich?)", ""] + [f"- {h}" for h in seo_abw] + [""]
+    zeilen += [f"## Noch dünn (< {DUENN_WOERTER} Wörter, ≥ {DUENN_PRODUKTE} Produkte): {len(duenn)} Kandidaten", "", "| Produkte | Wörter | Kollektion | Menüpfad |", "|---:|---:|---|---|"]
+    zeilen += [f"| {n} | {w} | `{h}` | {kand.get(h, '')} |" for n, w, h in duenn[:60]]
+    open(BERICHT, "w", encoding="utf-8").write("\n".join(zeilen) + "\n")
+    kopf = "⚠️ " if befunde else ""
+    det = ("; ".join(befunde[:4]) + (" …" if len(befunde) > 4 else "")) if befunde else ""
+    print(f"{kopf}ELEKTRONIK-SEO: {ok}/{len(PLAN)} Abschnitte da · {len(befunde)} Befunde" + (f" ({det})" if det else "")
+          + f" · SEO abweichend {len(seo_abw)} · noch dünn {len(duenn)} Kandidaten (< {DUENN_WOERTER} Wörter, ≥ {DUENN_PRODUKTE} Produkte) → dropship/ELEKTRONIK-SEO-0512.md")
+    return 0
+
+
 def main(argv):
     if "--selbsttest" in argv:
         return selbsttest()
+    if "--wache" in argv:
+        return wache()
     if selbsttest():
         print("ELEKTRONIK-SEO: Selbsttest fehlgeschlagen — nichts getan")
         return 1

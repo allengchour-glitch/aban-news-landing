@@ -1,0 +1,321 @@
+{
+ "zeit": "2026-12-05T04:35Z",
+ "plan": 47,
+ "ok": 47,
+ "befunde": [],
+ "seo_abweichend": [],
+ "duenn": [
+  {
+   "handle": "elektronik-nach-anschluss",
+   "woerter": 53,
+   "produkte": 1566,
+   "pfad": "Elektronik > Nach Anschluss"
+  },
+  {
+   "handle": "bluetooth-geraete",
+   "woerter": 42,
+   "produkte": 1002,
+   "pfad": "Elektronik > Nach Anschluss > Bluetooth"
+  },
+  {
+   "handle": "elektronik-kleinteile",
+   "woerter": 36,
+   "produkte": 733,
+   "pfad": "Elektronik > Elektronik-Kleinteile"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "woerter": 15,
+   "produkte": 640,
+   "pfad": "Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke"
+  },
+  {
+   "handle": "drohnen-kameras",
+   "woerter": 41,
+   "produkte": 453,
+   "pfad": "Elektronik > Kamera, Foto & Drohnen"
+  },
+  {
+   "handle": "sub-aroma-diffuser",
+   "woerter": 52,
+   "produkte": 299,
+   "pfad": "Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser"
+  },
+  {
+   "handle": "usb-c-anschluss",
+   "woerter": 38,
+   "produkte": 292,
+   "pfad": "Elektronik > Nach Anschluss > USB-C"
+  },
+  {
+   "handle": "wlan-geraete",
+   "woerter": 32,
+   "produkte": 250,
+   "pfad": "Elektronik > Nach Anschluss > WLAN & WiFi"
+  },
+  {
+   "handle": "gamepads-controller",
+   "woerter": 17,
+   "produkte": 193,
+   "pfad": "Elektronik > Gaming & VR > Gamepads & Controller"
+  },
+  {
+   "handle": "pc-homeoffice",
+   "woerter": 25,
+   "produkte": 175,
+   "pfad": "Elektronik > PC & Computer"
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "woerter": 23,
+   "produkte": 171,
+   "pfad": "Elektronik > Ersatzteile & Zubehör"
+  },
+  {
+   "handle": "konsolen-zubehoer-ladestationen",
+   "woerter": 11,
+   "produkte": 165,
+   "pfad": "Elektronik > Gaming & VR > Konsolen-Zubehör"
+  },
+  {
+   "handle": "aktentaschen-messenger",
+   "woerter": 10,
+   "produkte": 149,
+   "pfad": "Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags"
+  },
+  {
+   "handle": "solar-energie",
+   "woerter": 17,
+   "produkte": 148,
+   "pfad": "Elektronik > Strom, Batterien & Solar"
+  },
+  {
+   "handle": "haushaltsgeraete",
+   "woerter": 27,
+   "produkte": 109,
+   "pfad": "Küche > Küchengeräte > Haushaltsgeräte"
+  },
+  {
+   "handle": "reinigungsmittel-buersten-mopps",
+   "woerter": 16,
+   "produkte": 79,
+   "pfad": "Wohnen & Garten > Putzen & Haushalt"
+  },
+  {
+   "handle": "wasserkocher-kaffeemaschinen",
+   "woerter": 7,
+   "produkte": 77,
+   "pfad": "Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen"
+  },
+  {
+   "handle": "ventilatoren-handventilatoren",
+   "woerter": 16,
+   "produkte": 74,
+   "pfad": "Wohnen & Garten > Raumluft & Klima > Ventilatoren & Handventilatoren"
+  },
+  {
+   "handle": "hdmi-anschluss",
+   "woerter": 31,
+   "produkte": 72,
+   "pfad": "Elektronik > Nach Anschluss > HDMI"
+  },
+  {
+   "handle": "laptop-taschen-huellen",
+   "woerter": 18,
+   "produkte": 62,
+   "pfad": "Elektronik > PC & Computer > Laptop-Taschen & Hüllen"
+  },
+  {
+   "handle": "aux-klinke-anschluss",
+   "woerter": 32,
+   "produkte": 61,
+   "pfad": "Elektronik > Nach Anschluss > AUX & Klinke (3,5 mm)"
+  },
+  {
+   "handle": "kabel-adapter",
+   "woerter": 26,
+   "produkte": 60,
+   "pfad": "Elektronik > Kabel & Adapter"
+  },
+  {
+   "handle": "handyhalter-staender",
+   "woerter": 18,
+   "produkte": 60,
+   "pfad": "Elektronik > Handy & Laden > Handyhalter & Ständer"
+  },
+  {
+   "handle": "luftreiniger-klimageraete",
+   "woerter": 38,
+   "produkte": 55,
+   "pfad": "Wohnen & Garten > Raumluft & Klima > Luftreiniger & Klimageräte"
+  },
+  {
+   "handle": "bueroelektronik",
+   "woerter": 13,
+   "produkte": 49,
+   "pfad": "Elektronik > Büro & Drucker > Büroelektronik"
+  },
+  {
+   "handle": "schreibwaren-stifte",
+   "woerter": 11,
+   "produkte": 49,
+   "pfad": "Elektronik > Büro & Drucker > Schreibwaren & Stifte"
+  },
+  {
+   "handle": "audio-zubehoer-adapter",
+   "woerter": 15,
+   "produkte": 44,
+   "pfad": "Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter"
+  },
+  {
+   "handle": "kuechengeraete-weitere",
+   "woerter": 14,
+   "produkte": 41,
+   "pfad": "Küche > Küchengeräte > Weitere Küchengeräte"
+  },
+  {
+   "handle": "kamerataschen-foto-zubehoer",
+   "woerter": 19,
+   "produkte": 31,
+   "pfad": "Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör"
+  },
+  {
+   "handle": "smartwatch-zubehoer",
+   "woerter": 7,
+   "produkte": 29,
+   "pfad": "Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör"
+  },
+  {
+   "handle": "vr-brillen-zubehoer",
+   "woerter": 15,
+   "produkte": 28,
+   "pfad": "Elektronik > Gaming & VR > VR-Zubehör"
+  },
+  {
+   "handle": "selfie-stative-foto",
+   "woerter": 15,
+   "produkte": 28,
+   "pfad": "Elektronik > Handy & Laden > Selfie, Stative & Foto"
+  },
+  {
+   "handle": "radios-audioplayer-diktiergeraete",
+   "woerter": 14,
+   "produkte": 27,
+   "pfad": "Elektronik > Kopfhörer & Audio > Radios & MP3-Player"
+  },
+  {
+   "handle": "starthilfe-batterie-wandler",
+   "woerter": 23,
+   "produkte": 26,
+   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Starthilfe & Batterieladegeräte"
+  },
+  {
+   "handle": "schloesser-safes",
+   "woerter": 6,
+   "produkte": 26,
+   "pfad": "Elektronik > Sicherheit & Überwachung > Schlösser & Safes"
+  },
+  {
+   "handle": "kalender-planer",
+   "woerter": 10,
+   "produkte": 25,
+   "pfad": "Elektronik > Büro & Drucker > Kalender & Planer"
+  },
+  {
+   "handle": "auto-diagnose-messgeraete",
+   "woerter": 15,
+   "produkte": 24,
+   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Diagnose, Messgeräte & Anzeigen"
+  },
+  {
+   "handle": "streaming-hdmi-adapter",
+   "woerter": 14,
+   "produkte": 24,
+   "pfad": "Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI"
+  },
+  {
+   "handle": "messerschaerfer",
+   "woerter": 11,
+   "produkte": 24,
+   "pfad": "Küche > Küchengeräte > Messerschärfer"
+  },
+  {
+   "handle": "3d-drucker-zubehoer",
+   "woerter": 11,
+   "produkte": 23,
+   "pfad": "Elektronik > 3D-Drucker & Zubehör"
+  },
+  {
+   "handle": "kuechengeraete-zubehoer",
+   "woerter": 6,
+   "produkte": 23,
+   "pfad": "Küche > Küchengeräte > Zubehör für Küchengeräte"
+  },
+  {
+   "handle": "auto-multimedia-navi",
+   "woerter": 19,
+   "produkte": 22,
+   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation"
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "woerter": 14,
+   "produkte": 22,
+   "pfad": "Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken"
+  },
+  {
+   "handle": "pc-bauteile",
+   "woerter": 12,
+   "produkte": 22,
+   "pfad": "Elektronik > PC & Computer > PC-Bauteile"
+  },
+  {
+   "handle": "handyhuellen-displayschutz",
+   "woerter": 16,
+   "produkte": 21,
+   "pfad": "Elektronik > Handy & Laden > Hüllen & Displayschutz"
+  },
+  {
+   "handle": "muelleimer-abfall",
+   "woerter": 18,
+   "produkte": 20,
+   "pfad": "Wohnen & Garten > Putzen & Haushalt > Mülleimer & Abfall"
+  },
+  {
+   "handle": "desinfektion-reinigungsgeraete",
+   "woerter": 13,
+   "produkte": 20,
+   "pfad": "Wohnen & Garten > Putzen & Haushalt > Desinfektions- & Reinigungsgeräte"
+  },
+  {
+   "handle": "bluetooth-mp3-geraete",
+   "woerter": 46,
+   "produkte": 19,
+   "pfad": "Elektronik > Nach Anschluss > Bluetooth + MP3"
+  },
+  {
+   "handle": "drucker-scanner-bueromaschinen",
+   "woerter": 19,
+   "produkte": 19,
+   "pfad": "Elektronik > Büro & Drucker > Drucker & Scanner"
+  },
+  {
+   "handle": "fernglaeser-nachtsicht",
+   "woerter": 8,
+   "produkte": 17,
+   "pfad": "Elektronik > Kamera, Foto & Drohnen > Ferngläser & Nachtsicht"
+  },
+  {
+   "handle": "dashcams-rueckfahrkameras",
+   "woerter": 17,
+   "produkte": 15,
+   "pfad": "Auto & Motorrad > Auto-Elektronik & Laden"
+  },
+  {
+   "handle": "funkgeraete-megaphone",
+   "woerter": 14,
+   "produkte": 15,
+   "pfad": "Elektronik > Kopfhörer & Audio > Funkgeräte & Megaphone"
+  }
+ ]
+}
