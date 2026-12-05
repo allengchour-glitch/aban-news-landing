@@ -1,0 +1,1055 @@
+{
+ "stand": "2026-12-05T18:59Z",
+ "produkte": [
+  {
+   "handle": "herrenuhr-executive-business-quarz",
+   "typ": "Uhren",
+   "cj_sku": "CJSY291459601AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "100 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Watch * 1",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "3 Werte",
+     "shop": "0 von 3 im Text",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "6 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "Not waterproof Water resistance",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "7",
+     "shop": "8",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "6",
+     "shop": "6",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "antike-taschenuhr-mit-quarz-uhrwerk-626800",
+   "typ": "Uhren",
+   "cj_sku": "CJ-CJYD283885701AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "40 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "OPP bag",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "1 Werte",
+     "shop": "1 von 1 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "5 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "6",
+     "shop": "12",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "6",
+     "shop": "6",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "edelstahl-armband-amore-herz-geburtsstein-gold",
+   "typ": "Schmuck",
+   "cj_sku": "CJLX293554301AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "10 g",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "1* Bracelet / 1* Necklace",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "4 Zeilen",
+     "shop": "1 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "bilder",
+     "cj": "11",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "24",
+     "shop": "24",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "geflochtenes-kupferarmband-mit-seil-muster-628500",
+   "typ": "Schmuck",
+   "cj_sku": "CJ-CJSL295984101AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Bracelet*1",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "4 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "7",
+     "shop": "9",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "2",
+     "shop": "2",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "elegantes-sommerkleid-a-linie-hemdkragen-fliessend-damen-3-farben",
+   "typ": "Damenmode",
+   "cj_sku": "CJLY291603001AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "material",
+     "cj": "Cloth",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "20 Zeilen",
+     "shop": "2 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "7",
+     "shop": "8",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "15",
+     "shop": "15",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "wide-leg-hose-damen-fliessend-locker-elegant-2026",
+   "typ": "Damenmode",
+   "cj_sku": "CJYD291736301AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "material",
+     "cj": "Cloth",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "6 Zeilen",
+     "shop": "1 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "6",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "9",
+     "shop": "9",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "kuhlschrank-seitenregal-zur-aufbewahrung-937280",
+   "typ": "Haushalt & Küche",
+   "cj_sku": "CJMJ140329201AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Refrigerator rack*1",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "5 Zeilen",
+     "shop": "2 Zeilen im Block",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "9",
+     "shop": "9",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "8",
+     "shop": "8",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "kuhlschrank-seitenregal-zur-aufbewahrung-937280",
+   "typ": "Haushalt & Küche",
+   "cj_sku": "CJMJ140329201AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Refrigerator rack*1",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "5 Zeilen",
+     "shop": "2 Zeilen im Block",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "9",
+     "shop": "9",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "8",
+     "shop": "8",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "smartwatch-pro-1-78-amoled-herzfrequenz-fitness-tracker-bluetooth",
+   "typ": "Elektronik",
+   "cj_sku": "CJ-CJZN169265501AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "120 g",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "material",
+     "cj": "Others",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Smart watch * 1, magnetic charging stand * 1, operation manu",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "2 Werte",
+     "shop": "1 von 2 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "11 Zeilen",
+     "shop": "5 Zeilen im Block",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "5",
+     "shop": "9",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "1",
+     "shop": "1",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "kabelloses-magsafe-auto-ladegerat-610400",
+   "typ": "Elektronik",
+   "cj_sku": "CJ-2602230629411610400",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "200 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Plastic",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "4 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "4",
+     "shop": "4",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "1",
+     "shop": "1",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "kuhlmatte-fur-hunde-katzen-ice-silk-selbstkuhlend-waschbar",
+   "typ": "Haustierbedarf",
+   "cj_sku": "CJYD291391601AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "material",
+     "cj": "Others",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Floor Mat x 1pc",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "16 Werte",
+     "shop": "10 von 16 im Text",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "6 Zeilen",
+     "shop": "1 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "Breathable, Waterproof, Warmth-Keeping",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "22",
+     "shop": "5",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "varianten",
+     "cj": "57",
+     "shop": "1",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "reise-schallzahnburste-4-modi-magnetschwebe-motor-antibakterielle-box",
+   "typ": "Beauty & Pflege",
+   "cj_sku": "CJYD291548901AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "300 g",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "material",
+     "cj": "Plastic",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Main unit * 1 + Brush head * 2 + Charging cable * 1 + Instru",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "8 Zeilen",
+     "shop": "3 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "7",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "2",
+     "shop": "2",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "led-solar-lichterkette-xl-8-leuchtmodi-wetterfest-fur-garten-balkon",
+   "typ": "Garten & Pflanzen",
+   "cj_sku": "CJYD291508502BY",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "—",
+     "shop": "ja",
+     "urteil": "besser"
+    },
+    {
+     "feld": "material",
+     "cj": "Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "3 Werte",
+     "shop": "0 von 3 im Text",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "5 Zeilen",
+     "shop": "3 Zeilen im Block",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "[Solar-Powered] 12 meters, 100 lights – 8 modes; [Plug-In] 1",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "7",
+     "shop": "7",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "5",
+     "shop": "4",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "2-in-1-huhnermist-schaufel-und-rechen-616700",
+   "typ": "Garten & Pflanzen",
+   "cj_sku": "CJ-2511190343221616700",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "820 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Plastic,Metal",
+     "shop": "ja",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "—",
+     "shop": "—",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "4 Zeilen",
+     "shop": "0 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "5",
+     "shop": "5",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "varianten",
+     "cj": "1",
+     "shop": "1",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  },
+  {
+   "handle": "sunset-projektor-led-lampe-stimmungslicht-usb-16-farben-fur-foto-deko",
+   "typ": "Beleuchtung",
+   "cj_sku": "CJ-CJJT194948101AZ",
+   "felder": [
+    {
+     "feld": "gewicht",
+     "cj": "450 g",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "material",
+     "cj": "Others",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "lieferumfang",
+     "cj": "Plastic bags",
+     "shop": "nein",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_masse",
+     "cj": "1 Werte",
+     "shop": "0 von 1 im Text",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "datenblatt_zeilen",
+     "cj": "5 Zeilen",
+     "shop": "1 Zeilen im Block",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "wasserdichtigkeit",
+     "cj": "—",
+     "shop": "nein",
+     "urteil": "cj_hat_es_nicht"
+    },
+    {
+     "feld": "video",
+     "cj": "nein",
+     "shop": "nein",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "bilder",
+     "cj": "28",
+     "shop": "4",
+     "urteil": "fehlt_im_shop"
+    },
+    {
+     "feld": "varianten",
+     "cj": "1",
+     "shop": "1",
+     "urteil": "gleich"
+    },
+    {
+     "feld": "lieferanten_leck",
+     "cj": "—",
+     "shop": "keins",
+     "urteil": "gleich"
+    }
+   ]
+  }
+ ],
+ "zaehler": {
+  "gewicht": {
+   "fehlt_im_shop": 5,
+   "gleich": 3,
+   "cj_hat_es_nicht": 3,
+   "besser": 4
+  },
+  "material": {
+   "gleich": 12,
+   "fehlt_im_shop": 3
+  },
+  "lieferumfang": {
+   "fehlt_im_shop": 9,
+   "gleich": 6
+  },
+  "datenblatt_masse": {
+   "fehlt_im_shop": 3,
+   "gleich": 3,
+   "cj_hat_es_nicht": 9
+  },
+  "datenblatt_zeilen": {
+   "fehlt_im_shop": 11,
+   "gleich": 4
+  },
+  "wasserdichtigkeit": {
+   "gleich": 1,
+   "cj_hat_es_nicht": 12,
+   "fehlt_im_shop": 2
+  },
+  "video": {
+   "gleich": 14,
+   "besser": 1
+  },
+  "bilder": {
+   "gleich": 13,
+   "fehlt_im_shop": 2
+  },
+  "varianten": {
+   "gleich": 14,
+   "fehlt_im_shop": 1
+  },
+  "lieferanten_leck": {
+   "gleich": 15
+  }
+ }
+}
