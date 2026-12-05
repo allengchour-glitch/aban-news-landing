@@ -354,12 +354,25 @@ def feuerzeug_kanarien():
 # main) → google_sperrtags_durchsetzen nimmt die Ware aus Google UND den übrigen Werbekanälen. Entschieden wird am Titel, nie am Beschreibungstext
 # (Texte: heilversprechen_wache/ERSATZ). NICHT in der Klasse: «antibakteriell» bei Textilien/Schneidebrettern (Materialaussage, kein Gerät).
 DESINFEKTION_TAG = "google-kanal-desinfektion"
-DESINFEKTION = re.compile(
-    r'desinfek|desinfiz|sterilis|keimt[öo]t|keimfrei|entkeim|germizid|bakterizid|'
-    r'(?<![\wäöü])uv-?c(?![\wäöü])|ultraviolett|(?<![\wäöü])keime(?![\wäöü])|(?<![\wäöü])ozon', re.I)
+def _desinfektion_regel():
+    """05.12.2026, Vorbild heilschmuck: Regel + Kanarien stehen EINMAL in data/desinfektion_regel.json — cat_tags.mjs liest dieselbe Datei
+    beim Import (py=js), damit neue Ware mit dem Tag geboren wird statt erst beim nächsten Durchsetzer-Lauf getaggt zu werden."""
+    import json as _j   # `_json` wird erst weiter unten importiert (Heil-Schmuck-Abschnitt)
+    for k in (os.path.join(_repo(), "data", "desinfektion_regel.json"),
+              os.path.join(os.path.dirname(_HIER), "data", "desinfektion_regel.json")):
+        if os.path.exists(k):
+            return _j.load(open(k, encoding="utf-8"))
+    # Kein harter Abbruch (dieses Modul importieren ein Dutzend Publizierer, auch als /tmp-Spiegel): die Regel trifft dann nichts, die Kanarien
+    # fallen durch → der Durchsetzer überspringt den Abschnitt laut.
+    print("⚠️ google_sperrliste: data/desinfektion_regel.json fehlt → Desinfektions-Regel aus", file=sys.stderr, flush=True)
+    return {"muster": "(?!)", "nicht": "(?!)", "kanarien": [["UV-Desinfektionslampe E27", True]]}
+
+
+_DF = _desinfektion_regel()
+DESINFEKTION = re.compile(_DF["muster"], re.I)
 # Ausnahmen: Händedesinfektions-Spender/-Sprüher-Zubehör ist kein Gerät mit eigener Aussage, Babyflaschen-Sterilisatoren sind eine übliche
 # Warengruppe, «nach Sterilisation» ist die Kastration beim Haustier, ein Regal «für Kosmetik & Desinfektionsmittel» trägt nur das Wort.
-DESINFEKTION_NICHT = re.compile(r'spender|dispenser|baby|schnuller|nach\s+(?:der\s+)?sterilis|leckschutz|kastrat|regal', re.I)
+DESINFEKTION_NICHT = re.compile(_DF["nicht"], re.I)
 
 
 def ist_desinfektion(titel, typ=""):
@@ -367,31 +380,7 @@ def ist_desinfektion(titel, typ=""):
     return bool(DESINFEKTION.search(t)) and not DESINFEKTION_NICHT.search(t)
 
 
-DESINFEKTION_KANARIEN = [
-    ("UV-Desinfektionslampe E27", True),
-    ("Ozon-Generator zur Sterilisation & Geruchsentfernung", True),
-    ("Mini Luftreiniger gegen Rauch & Keime", True),
-    ("Intelligenter WC-Sterilisator mit UV-Licht", True),
-    ("QBA-05 UVC Sterilisationsstift", True),
-    ("Ozon Luftreiniger gegen Formaldehyd", True),
-    ("USB Luftreiniger mit Ozon & Negativ-Ionen", True),
-    ("Kabellose Desinfektionspistole", True),
-    ("Kühlschrank Deodorant Sterilisator", True),
-    ("Aromatherapie UV-Sterilisationsbox mit Wireless Charger", True),
-    ("Automatischer Händedesinfektions-Spender", False),
-    ("Babyflaschen Sterilisator – kompakt & USB-betrieben", False),
-    ("UV-Desinfektionstasche für Babyflaschen", False),
-    ("Katzenhalsband – Leckschutz nach Sterilisation", False),
-    ("Wandregal für Kosmetik & Desinfektionsmittel", False),
-    ("UV-Nagellampe 48W mit Timer", False),
-    ("Antibakterielles Polo-Shirt mit Revers", False),
-    ("Schneidebrett aus Massivholz, antibakteriell", False),
-    ("Sticker «Zodiac Virgo» · 1 Stück", False),
-    ("Virtuelle Laser-Tastatur mit Mausfunktion", False),
-    ("Sprossen-Keimglas aus Glas mit Ständer", False),
-    ("Luftreiniger mit HEPA-Filter für Allergiker", False),
-    ("Leichter Daunenmantel für Damen", False),
-]
+DESINFEKTION_KANARIEN = [tuple(k) for k in _DF["kanarien"]]   # data/desinfektion_regel.json (py=js)
 
 
 def desinfektion_kanarien():

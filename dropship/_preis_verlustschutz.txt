@@ -428319,3 +428319,5 @@
 56116130939265	heben	20.90	21.90	16.90	2026-12-05	leopard-samt-stiefeletten-fur-kinder-0c7e2d
 56116130972033	heben	20.90	22.90	17.55	2026-12-05	leopard-samt-stiefeletten-fur-kinder-0c7e2d
 56118461497729	heben	20.90	22.90	18.11	2026-12-05	dekokissen-mit-pflanzenmuster-648960
+56123340325249	heben	17.90	20.90	16.13	2026-12-05	wasserdichter-burostuhlbezug-8364e3
+56124003910017	heben	16.90	23.90	18.71	2026-12-05	automatischer-eier-roll-maker-705536

@@ -27,6 +27,21 @@ export function istHeilschmuck(text) {
   return HEILSCHMUCK_SCHMUCK.test(s) && HEILSCHMUCK_HEIL.test(s) && !HEILSCHMUCK_NICHT.test(s);
 }
 
+// ── DESINFEKTION / STERILISATION (05.12.2026, Task #85) ───────────────────────────────────────
+// UV-C-/Ozon-/Sterilisationsgeräte = Biozid-/Gesundheitsaussage + Sicherheitsware: raus aus Google UND den Werbekanälen, der Laden bleibt
+// kaufbar (Betreiber-Linie «kaufbar lassen»). Bisher taggte NUR der Durchsetzer (google_sperrtags_durchsetzen, alle paar Stunden, Schranke
+// oft 45 min voll) — neue Ware stand bis dahin in allen sechs Kanälen. Jetzt wird sie mit dem Tag geboren (+ «heilversprechen-risiko», das
+// kennt das Google-Schaufenster auf main), und cj_sku_import veröffentlicht sie nur in Onlineshop + Shop. Regel + Kanarien EINMAL in
+// data/desinfektion_regel.json (Bestand-Zwilling: google_sperrliste.ist_desinfektion). Hier läuft der Text inkl. englischem Lieferanten-
+// namen («UVC Sterilizer», «Ozone Generator»); rohe Schreibung, KEINE normTitel (die Regel enthält Umlaute).
+const _DF = JSON.parse(_lies(new URL('../data/desinfektion_regel.json', import.meta.url), 'utf8'));
+const DESINFEKTION_JA = new RegExp(_DF.muster, 'i'), DESINFEKTION_NICHT = new RegExp(_DF.nicht, 'i');
+export const DESINFEKTION_TAGS = ['google-kanal-desinfektion', 'heilversprechen-risiko'];
+export function istDesinfektion(text) {
+  const s = String(text || '');
+  return DESINFEKTION_JA.test(s) && !DESINFEKTION_NICHT.test(s);
+}
+
 const FAHRZEUG = /traktor|bagger|lkw|kipper|dozer|lader|schlepper|maehdrescher|bruder|john deere|fendt|claas|case ih|new holland|caterpillar|bworld|roadmax|beregnung|frontlader|teleskoplader|massey|joskin|land rover|defender|\bram \d|\bjeep\b|(?:wannenkipp|bordwand|fass|pferde|einachs|tank|holztransport|hakenlift|tieflade|vieh|ballen|abroll|mulden|rucke)anhanger|(?:transport|kipp)-?anhanger|fliegl|krampe/;
 
 // ── BELEUCHTUNG (23.09.2026, Audit-Befund 2) ─────────────────────────────────────────────────
@@ -183,6 +198,7 @@ export function catTags(text) {
   if (istBeleuchtung(text)) out.add('beleuchtung');
   if (istGuertel(s)) out.add('Gurtel');
   if (istHeilschmuck(text)) { out.add('nicht-bewerben'); out.add('heilschmuck'); }   // 13.10.2026, data/heilschmuck_regel.json
+  if (istDesinfektion(text)) DESINFEKTION_TAGS.forEach(t => out.add(t));            // 05.12.2026, data/desinfektion_regel.json
   return [...out];
 }
 
@@ -259,6 +275,10 @@ if (process.argv[1] && process.argv[1].endsWith('cat_tags.mjs') && process.argv.
   pruefe('guertel', KANARIEN_GUERTEL.nein, false, hatGuertel);
   // Heil-Schmuck: dieselben Kanarien wie google_sperrliste.heilschmuck_kanarien() (py=js)
   for (const [t, soll] of _HS.kanarien) if (istHeilschmuck(t) !== soll) { fehler++; console.log(`FALSCH heilschmuck soll=${soll}: ${t}`); }
+  // Desinfektion: dieselben Kanarien wie google_sperrliste.desinfektion_kanarien() (py=js) + die Tags kommen wirklich aus catTags
+  for (const [t, soll] of _DF.kanarien) if (istDesinfektion(t) !== soll) { fehler++; console.log(`FALSCH desinfektion soll=${soll}: ${t}`); }
+  const dfJa = catTags('UV-Desinfektionslampe E27 UV Disinfection Lamp'), dfNein = catTags('Sprossen-Keimglas aus Glas mit Ständer');
+  if (!DESINFEKTION_TAGS.every(t => dfJa.includes(t)) || DESINFEKTION_TAGS.some(t => dfNein.includes(t))) { fehler++; console.log('FALSCH desinfektion: Tags aus catTags', dfJa, dfNein); }
   // Nebenwirkungsprobe: die übrigen Regeln bleiben unverändert (Stichprobe)
   const ring = catTags('Silberner Damenring mit Zirkonia');
   if (!ring.includes('schmuck')) { fehler++; console.log('FALSCH Nebenwirkung: Ring ohne schmuck', ring); }

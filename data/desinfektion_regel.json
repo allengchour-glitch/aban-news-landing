@@ -1,0 +1,99 @@
+{
+ "_zweck": "Desinfektions-/Sterilisationsgeräte (UV-C, Ozon, Keimtötung) = Biozid-/Gesundheitsaussage und Sicherheitsware (05.12.2026, Task #85). Entschieden am TITEL (beim Import zusätzlich am englischen Lieferantennamen), nie am Beschreibungstext. Folge: Tags «google-kanal-desinfektion» + «heilversprechen-risiko» → google_sperrtags_durchsetzen nimmt die Ware aus Google UND allen Werbekanälen (TikTok, Facebook & Instagram, Pinterest), cj_sku_import veröffentlicht sie gleich nur in Onlineshop + Shop; der Laden bleibt kaufbar. Gelesen von automation/google_sperrliste.py (ist_desinfektion, Bestand + Durchsetzer) und automation/cat_tags.mjs (istDesinfektion, Import). «muster» und «nicht» sind reguläre Ausdrücke ohne Flags (beide Seiten wenden sie klein-/grossschreibungsunabhängig an); «kanarien» = [Titel, soll] und laufen auf BEIDEN Seiten (py=js). Rückweg: Datei leeren/löschen schaltet die Regel ab (Python meldet es laut), Tags per dropship/_desinfektion_getaggt.tsv rückgängig machen.",
+ "muster": "desinfek|desinfiz|sterilis|keimt[öo]t|keimfrei|entkeim|germizid|bakterizid|(?<![\\wäöü])uv-?c(?![\\wäöü])|ultraviolett|(?<![\\wäöü])keime(?![\\wäöü])|(?<![\\wäöü])ozon",
+ "nicht": "spender|dispenser|baby|schnuller|nach\\s+(?:der\\s+)?sterilis|leckschutz|kastrat|regal",
+ "kanarien": [
+  [
+   "UV-Desinfektionslampe E27",
+   true
+  ],
+  [
+   "Ozon-Generator zur Sterilisation & Geruchsentfernung",
+   true
+  ],
+  [
+   "Mini Luftreiniger gegen Rauch & Keime",
+   true
+  ],
+  [
+   "Intelligenter WC-Sterilisator mit UV-Licht",
+   true
+  ],
+  [
+   "QBA-05 UVC Sterilisationsstift",
+   true
+  ],
+  [
+   "Ozon Luftreiniger gegen Formaldehyd",
+   true
+  ],
+  [
+   "USB Luftreiniger mit Ozon & Negativ-Ionen",
+   true
+  ],
+  [
+   "Kabellose Desinfektionspistole",
+   true
+  ],
+  [
+   "Kühlschrank Deodorant Sterilisator",
+   true
+  ],
+  [
+   "Aromatherapie UV-Sterilisationsbox mit Wireless Charger",
+   true
+  ],
+  [
+   "Automatischer Händedesinfektions-Spender",
+   false
+  ],
+  [
+   "Babyflaschen Sterilisator – kompakt & USB-betrieben",
+   false
+  ],
+  [
+   "UV-Desinfektionstasche für Babyflaschen",
+   false
+  ],
+  [
+   "Katzenhalsband – Leckschutz nach Sterilisation",
+   false
+  ],
+  [
+   "Wandregal für Kosmetik & Desinfektionsmittel",
+   false
+  ],
+  [
+   "UV-Nagellampe 48W mit Timer",
+   false
+  ],
+  [
+   "Antibakterielles Polo-Shirt mit Revers",
+   false
+  ],
+  [
+   "Schneidebrett aus Massivholz, antibakteriell",
+   false
+  ],
+  [
+   "Sticker «Zodiac Virgo» · 1 Stück",
+   false
+  ],
+  [
+   "Virtuelle Laser-Tastatur mit Mausfunktion",
+   false
+  ],
+  [
+   "Sprossen-Keimglas aus Glas mit Ständer",
+   false
+  ],
+  [
+   "Luftreiniger mit HEPA-Filter für Allergiker",
+   false
+  ],
+  [
+   "Leichter Daunenmantel für Damen",
+   false
+  ]
+ ]
+}

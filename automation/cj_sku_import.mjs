@@ -10,7 +10,7 @@ import { nachlauf } from './eimer_etikette.mjs';   // 02.10.: Eimer-Boden für M
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
 import { schonBeansprucht } from './cj_claim.mjs';
-import { catTags, saisonTags } from './cat_tags.mjs';
+import { catTags, saisonTags, DESINFEKTION_TAGS } from './cat_tags.mjs';
 import { produktSaeubern } from './marken_filter.mjs';
 import { markeAlsWare } from './marke_als_ware.mjs';   // 10.10.2026: Fremdmarke als Ware («Harrods Keramik-Tasse», «iPhone 12» = Smartwatch)
 import { echoVomLieferanten } from './titel_sprache.mjs';
@@ -45,9 +45,10 @@ import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB } from './cj_publ
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
 const NUR_LADEN = ['301970915713', '301971014017'];   // Online Store · Shop
-const publishVerified = (tok, pid, klinge, waffe = false) => _publishVerified(
+// 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json).
+const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
   sgql, tok, pid,
-  waffe ? PUBS.filter(x => NUR_LADEN.some(id => x.publicationId.endsWith('/' + id)))
+  nurLaden ? PUBS.filter(x => NUR_LADEN.some(id => x.publicationId.endsWith('/' + id)))
         : klinge ? PUBS.filter(x => !x.publicationId.endsWith(GOOGLE_PUB)) : PUBS);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // ⚠️ 22.08.2026 — DIESER IMPORTER HATTE EINEN PREISBODEN VON CHF 4.90 und rechnete die
@@ -560,7 +561,9 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   // publiziert, nicht spaeter entfernt. Google ist der EINZIGE Kanal mit belegten
   // Verkaeufen; 85 Neuprodukte in drei Tagen fehlten dort.
   if (waffeZub) console.log(`  🎯 Schusswaffen-Zubehör (${waffeZub}) → Tag waffe-pruefen, nur Onlineshop + Shop: ${title.slice(0, 44)}`);
-  await publishVerified(t, spid, klinge, !!waffeZub);
+  const desinf = tagsFinal.includes(DESINFEKTION_TAGS[0]);
+  if (desinf) console.log(`  🧴 Desinfektion/Sterilisation → Tags ${DESINFEKTION_TAGS.join(' + ')}, nur Onlineshop + Shop: ${title.slice(0, 44)}`);
+  await publishVerified(t, spid, klinge, !!waffeZub || desinf);
   if (d.productVideo && /^https/.test(d.productVideo)) await attachVideo(t, spid, d.productVideo, String(pid).slice(-6));
   fs.appendFileSync(LEDGER, 'cj:' + pid + '\n');
   angelegt++;
