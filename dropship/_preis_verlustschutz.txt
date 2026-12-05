@@ -428474,3 +428474,6 @@
 67652923163015	heben	18.90	26.90	21.31	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
 67671571628423	heben	18.90	26.90	21.43	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
 67671571661191	heben	18.90	26.90	21.43	2026-12-05	doppelschale-mit-trinkwasserautomat-8c9076
+67660153160071	heben	19.90	26.90	21.35	2026-12-05	stahlarmband-mit-tpu-rahmen-fur-apple-watch-806208
+67660580487559	heben	16.90	22.90	17.68	2026-12-05	gaming-tastatur-und-maus-set-mit-hintergrundbe-c222b5
+67671089774983	heben	17.90	22.90	18.00	2026-12-05	gaming-tastatur-und-maus-set-mit-hintergrundbe-c222b5
