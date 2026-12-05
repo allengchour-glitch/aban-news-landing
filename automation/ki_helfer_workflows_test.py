@@ -73,4 +73,13 @@ liste = sparse_liste(WF("ki-helfer-waechter"))
 gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + ["tages-update", "cf-deploy-mainsite"]}
 ok(gelesen <= liste, f"Sparse-Checkout des Wächters fehlt: {sorted(gelesen - liste)}")
 ok("automation/ki_helfer_workflows_test.py" in liste, "Sparse-Checkout des Wächters ohne diesen Test")
+# Ein roter KI-Helfer-Job muss gemeldet werden (auch wenn er vor dem Skript scheitert).
+m = re.search(r"^  ki-helfer-melden:\n((?:    .*\n|\n)+)", tages, re.M)
+ok(m is not None, "tages-update: Job ki-helfer-melden fehlt")
+if m:
+    b = m.group(1)
+    for n_ in NAMEN:
+        ok(n_ in b.split("steps:")[0], f"ki-helfer-melden: wartet nicht auf {n_}")
+    ok("contains(needs.*.result, 'failure')" in b, "ki-helfer-melden: läuft nicht bei Fehler")
+    ok("TELEGRAM_BOT_TOKEN" in b and "TELEGRAM_CHAT_ID" in b, "ki-helfer-melden: Telegram-Zugang fehlt")
 print(f"ok Prüfungen KI-Helfer-Workflows: {n}")
