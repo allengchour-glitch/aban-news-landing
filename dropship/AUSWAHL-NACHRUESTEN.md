@@ -1,12 +1,15 @@
-# Auswahl nachrüsten — scharf 2026-12-05 22:45 UTC
+# Auswahl nachrüsten — scharf 2026-12-05 23:45 UTC
 
-umgebaut: 6 · MANUELL: 465 · Fehler: 0
+umgebaut: 2 · MANUELL: 468 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Smart Fingerprint Schloss mit Bluetooth (`smart-fingerprint-schloss-mit-bluetooth-294592`): KI-Übersetzung fehlt/abgelehnt: ['L3 fingerprint model', 'L3fingerprint Graffiti APP']
-- Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`): Preisspreizung > 4× (0.44–4.92)
-- Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
+- Sportuhr mit Chronograph und wasserdichtem Edelstahlarmband (`sportuhr-mit-chronograph-und-wasserdichtem-ede-547d55`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sportliche Chronographen-Uhr mit Luminanz (`sportliche-chronographen-uhr-mit-luminanz-c1708d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Männliche wasserdichte Doppelkalender-Quarz-Uhr (`mannliche-wasserdichte-doppelkalender-quarz-uh-265088`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- CURREN Herren Militärsport-Uhr 45mm (`curren-herren-militarsport-uhr-45mm-79f448`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Männermechanische Uhr 43 mm (`mannermechanische-uhr-43-mm-131584`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sport-Armtasche mit elastischem Gurt (`sport-armtasche-mit-elastischem-gurt-140480`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Campingmatratze (`campingmatratze-063788`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

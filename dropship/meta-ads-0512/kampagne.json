@@ -104,7 +104,7 @@
     "anzeigengruppe_status": "PAUSED",
     "anzeigengruppe": "Neukunden CH 25-60, Lebensdauer-Budget CHF 100 (10000 Rappen), 06.12. 08:00 bis 16.12. 23:59 (+0100), LINK_CLICKS, Facebook + Instagram, CH, 25–60, Erweiterung aus",
     "abweichung_vom_plan": "EINE Anzeigengruppe mit CHF 100 statt 70/30: Der Pixel feuert kaum (zuletzt 05.12. 00:32), die Zielgruppe «Besucher 30 Tage» wäre zu klein; Ziel LINK_CLICKS statt LANDING_PAGE_VIEWS.",
-    "anzeige": "NICHT angelegt: Meta meldet «The ad account has no valid payment method» (Billing). Nach dem Eintragen der Zahlungsmethode `create_meta_carousel_ad` mit page_id 1049840534888592 wiederholen (Nutzlast in `anzeige`, Bilder mit pjpg).",
+    "anzeige": "NICHT angelegt: Zahlungsmethode/CHF 100 ist drin, aber Meta meldet «IDENTITY VERIFICATION is pending» (blockiert jede Anlage/Änderung). Betreiber schliesst die Prüfung ab (Ads Manager-Banner / Business Suite › Sicherheit); danach EIN Versuch `create_meta_carousel_ad` mit page_id 1049840534888592 (Nutzlast in `anzeige`, Bilder mit pjpg), dann zurücklesen und einschalten. Bis dahin nicht wiederholen.",
     "seite": "list_meta_pages bleibt leer (keine Seite angehakt); ob die Anzeige mit der expliziten page_id durchgeht, ist bis zur Zahlungsmethode unbestätigt."
   }
 }
