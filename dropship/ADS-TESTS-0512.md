@@ -11,7 +11,7 @@ Meine Rechnung vom 05.12. sagt für alle drei Tests **Verlust** voraus: Netto-Ma
 
 Mein Google-Konnektor (Adspirer) kennt nur Google Ads, und dort sind 14 von 15 Gratis-Aufrufen verbraucht (GEMESSEN 05.12.). An Meta und Microsoft komme ich nur über eine Verbindung, die **du** freigibst (Opus Growth, bei dem die Search Console schon hängt):
 
-**Die Links wechseln bei jedem Abruf der Sitzung** (`get_connection_status` gibt jedes Mal neue aus; GEMESSEN 05.12. abends, drei Abrufe, drei verschiedene Sätze). Gilt ein Link nicht mehr: «neuer Link» an die Sitzung. Stand 05.12. ~21:30 UTC (Higgsfield-Meta ebenfalls nicht verbunden, gemessen `meta_connection` = «none»; Opus deckt alle drei Plattformen mit einem Anbieter ab, darum keine zweite Verbindung):
+**Die Links wechseln bei jedem Abruf der Sitzung** (`get_connection_status` gibt jedes Mal neue aus; GEMESSEN 05.12. abends, drei Abrufe, drei verschiedene Sätze). Gilt ein Link nicht mehr: «neuer Link» an die Sitzung. Stand 05.12. abends (~20:30 UTC) (Higgsfield-Meta ebenfalls nicht verbunden, gemessen `meta_connection` = «none»; Opus deckt alle drei Plattformen mit einem Anbieter ab, darum keine zweite Verbindung):
 
 | Zweck | Link | Danach darf ich |
 |---|---|---|

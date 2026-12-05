@@ -971,6 +971,7 @@ Produktseite und die Weiterleitung schaltet sich von selbst ab.
 
 
 ## Gmail «Senden als» info@luxestyle.ch (03.09.2026)
+✅ **ÜBERHOLT 05.12.2026:** Der Zoho-Mail-Konnektor (MCP) ist verbunden und sendet/antwortet ALS info@luxestyle.ch; der Gmail-Alias ist für die Sitzungen nicht mehr nötig (Journal 05.12. 📬).
 Kundenmails aus dem Konnektor gehen vom privaten Gmail raus. In Gmail → Einstellungen → Konten → «Senden als» die Adresse info@luxestyle.ch hinzufügen (SMTP der Domain-Mailbox) und als Standard setzen. Danach tragen Kundenmails die Shop-Adresse.
 
 ## 🧹 Klaviyo: 1'482 Karteileichen aus dem Bewertungs-Import (04.09.2026)

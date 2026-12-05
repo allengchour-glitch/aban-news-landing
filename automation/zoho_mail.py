@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """zoho_mail.py — Mail-Automatik für info@luxestyle.ch (Zoho EU) aus der Cloud-Sandbox.
 
+⛔ ÜBERHOLT / TOT (05.12.2026): IMAP/SMTP sind vom Cloud-Proxy gesperrt (gemessen 19.10.). Stattdessen den Zoho-Mail-Konnektor
+   `mcp__Zoho_Mail__ZohoMCP_*` benutzen (lesen, senden ALS info@) — Regeln: Journal 05.12. 📬. Datei bleibt nur als Vorlage.
+
 Die Sandbox erlaubt nur Ausgang über den HTTPS-Proxy → wir tunneln IMAP/SMTP per
 HTTP-CONNECT durch den Proxy (beide Ports vom Proxy freigegeben, getestet 2026-07-07).
 

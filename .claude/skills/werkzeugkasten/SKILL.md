@@ -64,6 +64,13 @@ nur im Journal steht, wird vergessen; eine Lehre als Regel meldet sich von selbs
 **Der Köder kommt aus dem echten Fall, nicht aus der Vorstellung** (17.09.: ein selbstgebauter
 Einzeiler-Köder liess die Regel dreimal «0» melden, während der Anlassfall im Repo stand).
 
+## Mail (info@luxestyle.ch, seit 05.12.2026)
+
+| Werkzeug | tut |
+|---|---|
+| `mcp__Zoho_Mail__ZohoMCP_*` (Konnektor, kein Repo-Skript) | **Postfach lesen und ALS info@ senden/antworten.** Ablauf `listProducts` → `getFeatures` → `listTools` (Gruppen «Messages», «Folders», «Search») → `getSchema` → `executeTool`. Zugang liegt im Konnektor, nie im Repo. `accountId` aus `ZohoMail_list_accounts` (nicht die Adresse); lesen `list_mails` + `get_mail_plain_content`; senden `send_mail` (`fromAddress` Pflicht) / `reply_to_mail`. Regeln, Ordner-IDs: Journal 05.12. 📬 |
+| `automation/zoho_mail.py` | ⛔ TOT (IMAP/SMTP vom Cloud-Proxy gesperrt, 19.10.) — nicht mehr benutzen |
+
 ## Recherche
 
 | Werkzeug | tut |

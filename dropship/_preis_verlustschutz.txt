@@ -429875,3 +429875,13 @@
 55994397327745	heben	19.90	20.90	15.93	2026-12-05	five-point-denim-shorts-fur-herren-636300
 55994397360513	heben	19.90	20.90	16.10	2026-12-05	five-point-denim-shorts-fur-herren-636300
 55994397393281	heben	19.90	20.90	16.26	2026-12-05	five-point-denim-shorts-fur-herren-636300
+55997490069889	heben	19.90	20.90	16.21	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490102657	heben	19.90	20.90	16.38	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490168193	heben	20.90	21.90	16.70	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490200961	heben	19.90	20.90	16.21	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490233729	heben	19.90	20.90	16.38	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490299265	heben	20.90	21.90	16.70	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490332033	heben	19.90	20.90	16.21	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490364801	heben	19.90	20.90	16.38	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+55997490430337	heben	20.90	21.90	16.70	2026-12-05	color-block-pullover-mit-puffarmeln-600600
+56003549659521	heben	20.90	22.90	17.86	2026-12-05	power-bank-mit-schnellladung-integriertem-kabe-601500
