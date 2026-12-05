@@ -1758,3 +1758,5 @@ aux-klinke-anschluss	ok	30	Mit AUX- & Klinken-Anschluss (3,5 mm)
 cinch-anschluss-rca	ok	9	Mit Cinch-Anschluss (RCA)
 elektronik-nach-anschluss	ok	30	Elektronik nach Anschluss
 bluetooth-mp3-geraete	ok	25	Bluetooth-Geräte mit MP3-Wiedergabe
+glamour-glitzer	ok	30	Glamour & Glitzer
+startseite-pool-glamour	ok	30	Startseite Pool Glamour
