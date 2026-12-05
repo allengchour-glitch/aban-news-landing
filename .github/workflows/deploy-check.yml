@@ -57,6 +57,9 @@ jobs:
       - name: Push-Wiederholung der Workflows prüfen
         run: python3 automation/git_push_retry_test.py
 
+      - name: KI-Helfer-Stichprobe, Prüfregeln offline testen
+        run: node automation/ki_helfer_stichprobe_test.mjs
+
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
