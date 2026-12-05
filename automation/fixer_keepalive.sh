@@ -1741,12 +1741,14 @@ while true; do
   ESW=/tmp/elektronik_seo_wache.log
   if [ -f "$REPO/automation/elektronik_seo_0512.py" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$ESW" 2>/dev/null || echo 0) ))
-    if [ "$ALTER" -gt 86400 ]; then
+    # 05.12. 08:30: der erste Lauf (06:51) hinterliess ein LEERES Log (Ausgabe gepuffert, Lauf vor dem Neustart gestorben oder von timeout beendet) — der Tag galt als
+    # erledigt. Jetzt wie die anderen Tageswächter: START-Marke zuerst, FERTIG/PAUSE zuletzt, absturz_nachholen/still_gestorben im Tor, Warnung nur aus dem LETZTEN Lauf.
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$ESW" || still_gestorben "$ESW"; then
       touch "$ESW"
-      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_elektronik_seo_wache.lock; flock -n 9 || exit 0; exec timeout 600 python3 automation/elektronik_seo_0512.py --wache" >> "$ESW" 2>&1 9>&- & )
+      ( cd "$REPO" && setsid bash -c "exec 9>/tmp/lock_elektronik_seo_wache.lock; flock -n 9 || exit 0; exec timeout 900 python3 -u automation/elektronik_seo_0512.py --wache" >> "$ESW" 2>&1 9>&- & )
       echo "$(date -u +%H:%M) elektronik-seo-wache gestartet"
     fi
-    tail -1 "$ESW" 2>/dev/null | grep -q -E "⚠️|unklar" && echo "$(tail -1 "$ESW" | cut -c1-220)"
+    letzter_lauf "$ESW" | grep -E "⚠️|unklar" | tail -1 | cut -c1-220
   fi
   # FAQ-PREISE NACHZIEHEN (01.12.2026, «weiter verb. alles mögliche»): der Preislauf (mindest_stueckgewinn.py) hebt täglich Preise — die Preis-Sätze der
   # Blöcke «Häufige Fragen» (ChatGPT zitiert sie wörtlich; 25 Landeseiten) wurden falsch (edelstahl-titanarmbaender: «alle unter CHF 25» → nicht mehr wahr), der

@@ -919,6 +919,7 @@ def wache():
     """Nur lesend. Letzte Zeile «ELEKTRONIK-SEO: …» (⚠️/unklar fällt im Aufseher auf). Exit 0 = gelesen, 2 = unklar."""
     from datetime import datetime, timezone
     from kaufwille_zeile import gql
+    print("START " + datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), flush=True)   # Aufseher-Konvention: START zuerst, FERTIG/PAUSE zuletzt (still_gestorben/absturz_nachholen)
     ledger = json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {}
 
     def lesen(handles):
@@ -938,7 +939,8 @@ def wache():
         from kollektion_accessoires_fix import _menu_lesen
         menu = _menu_lesen()
     except Exception as e:  # Netz/Zeitlimit: nie «0 Befunde» melden
-        print(f"ELEKTRONIK-SEO: unklar ({type(e).__name__}: {str(e)[:120]})")
+        print(f"ELEKTRONIK-SEO: unklar ({type(e).__name__}: {str(e)[:120]})", flush=True)
+        print("PAUSE Elektronik-SEO-Wache (Plan-Seiten/Menü nicht lesbar)", flush=True)
         return 2
     befunde, seo_abw, ok = [], [], 0
     for p in PLAN:
@@ -973,7 +975,8 @@ def wache():
     try:
         lk = lesen(sorted(kand))
     except Exception as e:
-        print(f"ELEKTRONIK-SEO: unklar (Kandidaten: {type(e).__name__}: {str(e)[:100]})")
+        print(f"ELEKTRONIK-SEO: unklar (Kandidaten: {type(e).__name__}: {str(e)[:100]})", flush=True)
+        print("PAUSE Elektronik-SEO-Wache (Kandidaten nicht lesbar)", flush=True)
         return 2
     duenn = sorted(((c["productsCount"]["count"], woerter_kopf(c["descriptionHtml"]), h) for h, c in lk.items()
                     if c and (c["resourcePublicationsCount"] or {}).get("count", 0) >= 1
@@ -995,7 +998,8 @@ def wache():
     kopf = "⚠️ " if befunde else ""
     det = ("; ".join(befunde[:4]) + (" …" if len(befunde) > 4 else "")) if befunde else ""
     print(f"{kopf}ELEKTRONIK-SEO: {ok}/{len(PLAN)} Abschnitte da · {len(befunde)} Befunde" + (f" ({det})" if det else "")
-          + f" · SEO abweichend {len(seo_abw)} · noch dünn {len(duenn)} Kandidaten (< {DUENN_WOERTER} Wörter, ≥ {DUENN_PRODUKTE} Produkte) → dropship/ELEKTRONIK-SEO-0512.md")
+          + f" · SEO abweichend {len(seo_abw)} · noch dünn {len(duenn)} Kandidaten (< {DUENN_WOERTER} Wörter, ≥ {DUENN_PRODUKTE} Produkte) → dropship/ELEKTRONIK-SEO-0512.md", flush=True)
+    print("FERTIG Elektronik-SEO-Wache", flush=True)
     return 0
 
 
