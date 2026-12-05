@@ -334,6 +334,13 @@
         meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut");
       }).finally(function () { profilSpeichert = false; profilKnopf.disabled = false; });
     });
+    var wBtn = $("#wunsch-senden");
+    if (wBtn) wBtn.addEventListener("click", function () {
+      var feld = $("#wunsch-text"), m = $("#wunsch-meld"), txt = feld ? String(feld.value).trim() : "";
+      if (txt.length < 10) { meld(m, "Bitte etwas mehr schreiben.", "fehler"); return; }
+      wBtn.disabled = true;
+      api("helfer-wunsch", { text: txt }, key()).then(function (j) { wBtn.disabled = false; if (j.ok) { feld.value = ""; meld(m, "Danke, dein Wunsch ist angekommen.", "gut"); } else meld(m, j.fehler, "fehler"); });
+    });
     $("#portal").addEventListener("click", function () { var b = this; b.disabled = true; api("helfer-portal", {}, key()).then(function (j) { b.disabled = false; if (j.ok) location.href = j.url; else meld($("#konto-meld"), j.fehler, "fehler"); }); });
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });
     $("#key-kopieren").addEventListener("click", function () { kopieren(key(), $("#key-kopieren")); });

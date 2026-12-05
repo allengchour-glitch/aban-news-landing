@@ -104,4 +104,12 @@ text, senden = kb.bericht(ruhig, 0, jetzt, klaviyo=False)
 ok("Klaviyo-Schlüssel fehlt" in text and not senden, "Klaviyo fehlt: Zeile im Bericht, löst aber keine Meldung aus")
 text, senden = kb.bericht(ruhig, 0, jetzt)
 ok("Klaviyo" not in text, "Klaviyo da (Vorgabe): keine Zeile")
+text, senden = kb.bericht(ruhig, 0, montag if 'montag' in globals() else jetzt + dt.timedelta(days=5), wuensche=4)
+ok("Kundenwünsche" in text and ": 4" in text, "Montag: Wunschzähler im Bericht")
+text, senden = kb.bericht(ruhig, 0, jetzt, wuensche=4)
+ok("Kundenwünsche" not in text, "Mittwoch: keine Wunschzeile")
+def kv_get(url, h):
+    if "namespaces?" in url: return 200, json.dumps({"result": [{"title": "HELFER_KV", "id": "n1"}]})
+    return 200, "7"
+ok(kb.wuensche_monat("t", "a", "2026-12", get=kv_get) == 7, "Wunschzähler aus dem KV gelesen")
 print(f"ok Prüfungen KI-Helfer-Bericht: {n}")
