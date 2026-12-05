@@ -1,21 +1,20 @@
 {
  "host": "vm",
- "stunde": "2026-12-05T17:00Z",
- "stand": "2026-12-05T17:35:14Z",
+ "stunde": "2026-12-05T18:00Z",
+ "stand": "2026-12-05T18:21:30Z",
  "fenster_min": 60,
- "summe": 750,
+ "summe": 1168,
  "skripte": {
-  "cj_kosten_backfill.mjs": 522,
-  "cj_lager_abgleich.py": 53,
-  "cj_category_fill.mjs": 48,
-  "versand_stillstand.py": 39,
-  "cj_zahlung_offen.py": 32,
-  "cj_video_index.mjs": 23,
-  "cj_order_engine.py": 16,
-  "cj_fulfill_engine.py": 8,
-  "cj_dispute_wache.py": 3,
-  "auswahl_fehlt_messen.py": 3,
-  "cj_video_reel_engine.mjs": 2,
-  "cj_order_watch.py": 1
+  "cj_kosten_backfill.mjs": 960,
+  "cj_category_fill.mjs": 60,
+  "versand_stillstand.py": 52,
+  "cj_zahlung_offen.py": 44,
+  "cj_order_engine.py": 20,
+  "cj_fulfill_engine.py": 10,
+  "cj_lager_abgleich.py": 6,
+  "auswahl_nachruesten.py": 6,
+  "auswahl_fehlt_messen.py": 5,
+  "cj_dispute_wache.py": 4,
+  "cj_video_reel_engine.mjs": 1
  }
 }
