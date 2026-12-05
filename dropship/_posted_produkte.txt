@@ -795,3 +795,6 @@ slug:freizeit-oberteil-mit-print
 name:memorybaumwollkissenmitfroschbezug
 pid:16764878750087
 slug:memory-baumwoll-kissen-mit-frosch-bezug
+pid:1384075557720952832
+pid:16764309864839
+slug:gesichtsmassagegerat-mit-negativ-und-positiv-i
