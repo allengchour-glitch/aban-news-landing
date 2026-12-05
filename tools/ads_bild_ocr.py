@@ -44,16 +44,46 @@ def lev(a, b):
     return d[-1]
 
 
+def _nahe(sq_text, b):
+    """«exakt», «~» (höchstens 1 Fehler) oder None: steht b (nur a-z0-9) im OCR-Text ohne Trenner? Schnell über die Taubenschlag-Regel:
+    mit höchstens einem Fehler muss eine der beiden Hälften von b unverändert im Text stehen."""
+    if b in sq_text:
+        return "exakt"
+    n = len(b)
+    h = n // 2
+    for hälfte, versatz in ((b[:h], 0), (b[h:], h)):
+        start = 0
+        while True:
+            p = sq_text.find(hälfte, start)
+            if p < 0:
+                break
+            for d in (-1, 0, 1):
+                a = p - versatz + d
+                for w in (n - 1, n, n + 1):
+                    if a >= 0 and a + w <= len(sq_text) and lev(b, sq_text[a:a + w]) <= 1:
+                        return "~"
+            start = p + 1
+    return None
+
+
 def treffer(text):
-    """Rein: (marken, swiss) aus OCR-Text. Marken als ganzes Wort (≥ 4 Zeichen) oder mit Abstand ≤ 1 bei Wörtern ab 6 Zeichen."""
+    """Rein: (marken, swiss) aus OCR-Text. Marken als ganzes Wort (≥ 4 Zeichen) oder mit Abstand ≤ 1 bei Wörtern ab 6 Zeichen.
+    Mehrwort-Marken zusätzlich OHNE Trenner gelesen (05.12.2026, echter Fall «STAR.WARS», «STAR-WARS», «-starwars», «sranwars» auf dem Zifferblatt):
+    Leerzeichen, Bindestrich und Punkt zählen nicht, ein Lesefehler ist erlaubt (nur bei ≥ 7 Zeichen, sonst Zufallstreffer im Rauschen)."""
     t = re.sub(r"[^a-zäöüéè0-9\- ]", " ", (text or "").lower())
     woerter = t.split()
     voll = " ".join(woerter)
+    sq = re.sub(r"[^a-zäöüéè0-9]", "", t)
     out = []
     for m in MARKEN:
         if " " in m or "-" in m:
             if m in voll:
                 out.append(m)
+            else:
+                b = re.sub(r"[^a-zäöüéè0-9]", "", m)
+                r = _nahe(sq, b) if len(b) >= 7 else None
+                if r:
+                    out.append(m if r == "exakt" else m + "~")
         elif len(m) >= 4 and m in woerter:
             out.append(m)
         elif len(m) >= 6 and any(lev(m, w) <= 1 for w in woerter if 5 <= len(w) <= len(m) + 1):
@@ -61,14 +91,22 @@ def treffer(text):
     return sorted(set(out)), bool(SWISS.search(t))
 
 
-def ocr(url):
-    from PIL import Image
+def ocr_bild(im):
+    """Zwei Durchgänge: normal und 2× vergrössert (echter Fall 05.12.: «STAR WARS» auf 1000 px nur als «-sranwars» gelesen, vergrössert exakt)."""
     import pytesseract
     os.environ["OMP_THREAD_LIMIT"] = "1"   # 05.12.: ohne Grenze 4 Prozesse x 4 Threads auf 4 Kernen = bis zu 234 s je Bild bei Last 16
+    from PIL import Image
+    g = im.convert("L")
+    t = pytesseract.image_to_string(g, config="--psm 11")
+    t += "\n" + pytesseract.image_to_string(g.resize((g.width * 2, g.height * 2), Image.LANCZOS), config="--psm 11")
+    return t
+
+
+def ocr(url):
+    from PIL import Image
     u = url + ("&" if "?" in url else "?") + "width=1000"
     raw = subprocess.run(["curl", "-s", "-m", "40", "-L", u], capture_output=True).stdout
-    im = Image.open(io.BytesIO(raw)).convert("L")
-    return pytesseract.image_to_string(im, config="--psm 11")
+    return ocr_bild(Image.open(io.BytesIO(raw)))
 
 
 def selbsttest():
@@ -87,6 +125,11 @@ def selbsttest():
     ok("Mehrwort-Marke", treffer("TAG HEUER Carrera")[0].count("tag heuer") == 1)
     ok("Lizenz erkannt (echter Fall 05.12.: STAR WARS / DISNEY CUTIES)", treffer("STAR WARS  FP  DISNEY CUTIES  SPLIT")[0] == ["disney", "star wars"])
     ok("Lizenz: Teilwort ist kein Treffer ('marvelous', 'legoland')", treffer("marvelous legoland")[0] == [])
+    # Echte OCR-Lesarten vom Zifferblatt der STAR-WARS-Uhr (05.12.2026): Trenner, fehlendes Leerzeichen, ein Lesefehler
+    for lesart, soll in (("STAR.WARS << Cul", "star wars"), ("STAR-WARS rn UU", "star wars"), ("-starwars @ fog", "star wars"), ("B -starwar5 @ NCS", "star wars~")):
+        ok(f"Lizenz ohne Trenner gelesen: {lesart!r} → {soll}", soll in treffer(lesart)[0])
+    ok("Köder: «starters wars» (zwei Wörter, zwei Fehler) ist kein STAR WARS", "star wars" not in " ".join(treffer("starters wars")[0]) and "star wars~" not in treffer("starters wars")[0])
+    ok("Köder: OCR-Rauschen ohne Marke", treffer("ae ia Se eS ir ay ss AS EE WL 34 55 sec RS")[0] == [])
     # Echter Fall: das Tesseract-Programm liest eine künstliche Schrift (Gegenprobe gegen eine Kopie, kein Netz nötig)
     try:
         from PIL import Image, ImageDraw, ImageFont
