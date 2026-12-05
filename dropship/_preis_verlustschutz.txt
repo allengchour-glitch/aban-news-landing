@@ -427158,3 +427158,5 @@
 56108409356673	heben	19.90	20.90	16.01	2026-12-05	dicke-baumwoll-sportschuhe-mit-hasenmotiv-cb116c
 56108409389441	heben	19.90	20.90	16.01	2026-12-05	dicke-baumwoll-sportschuhe-mit-hasenmotiv-cb116c
 56108409422209	heben	19.90	20.90	16.34	2026-12-05	dicke-baumwoll-sportschuhe-mit-hasenmotiv-cb116c
+56108491637121	heben	19.90	20.90	15.98	2026-12-05	retro-keramik-platte-897792
+56110696628609	heben	21.90	22.90	18.04	2026-12-05	kinderrucksack-atmungsaktiv-robust-059264
