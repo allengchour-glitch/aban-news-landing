@@ -423007,3 +423007,7 @@
 56001195540865	heben	19.90	20.90	16.06	2026-12-05	niche-fishnet-sandalen-609200
 56001195606401	heben	20.90	21.90	16.71	2026-12-05	niche-fishnet-sandalen-609200
 56080494920065	heben	19.90	27.90	22.11	2026-12-05	dekokissen-mit-modernen-geometrischen-mustern-078592
+56080528277889	heben	19.90	20.90	16.31	2026-12-05	auto-kratzer-reparatur-set-8a2469
+56080688513409	heben	19.90	20.90	15.92	2026-12-05	outdoor-camping-notfall-set-638100
+56084534821249	heben	19.90	20.90	16.41	2026-12-05	anti-rutsch-silikonmatte-fur-boote-wohnmobile-627200
+67652230775175	heben	19.90	20.90	16.41	2026-12-05	anti-rutsch-silikonmatte-fur-boote-wohnmobile-627200
