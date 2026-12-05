@@ -234,6 +234,7 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/schmuck-sets-gruppe` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/schmuck-sets` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/kombisets-kette-armband-ohrringe` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/silberfarbene-schmuck-sets-damen` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/broschen-pins` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/koerper-fussschmuck` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/premium-schmuck` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
@@ -429,6 +430,13 @@ Das Menü ist die Navigation, die jede Besucherin benutzt. Diese Einträge führ
 - `/en/collections/radios-audioplayer-diktiergeraete` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/audio-zubehoer-adapter` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/funkgeraete-megaphone` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/elektronik-nach-anschluss` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/bluetooth-geraete` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/bluetooth-mp3-geraete` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/wlan-geraete` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/usb-c-anschluss` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/hdmi-anschluss` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
+- `/en/collections/aux-klinke-anschluss` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/smartwatches` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/fitness-tracker-smartbands` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
 - `/en/collections/uhrenarmbaender-smartwatch` — Sprachpfad /en/ ist nicht veroeffentlicht → HTTP 404
