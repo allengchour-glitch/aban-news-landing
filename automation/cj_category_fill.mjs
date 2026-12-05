@@ -60,7 +60,8 @@ const DRY=process.env.DRY==='1', CAP=parseInt(process.env.CAP||'40',10);
 { const ki=[process.env.GROQ_API_KEY,process.env.GROQ_API_KEY2,process.env.GROQ_API_KEY3,process.env.DEEPSEEK_API_KEY,GK].some(k=>(k||'').trim());
   if(!ki && process.env.OHNE_KI_OK!=='1'){ console.log('⛔ KEINE TEXT-KI (GROQ_API_KEY*/GEMINI/DEEPSEEK fehlen) — kein Import, keine CJ-Punkte verbraucht'); process.exit(0); } }
 const LEDGER='dropship/cj_niche_done.txt';
-import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB } from './cj_publish.mjs';
+import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
+import { istDesinfektion, DESINFEKTION_TAGS } from './cat_tags.mjs';   // 05.12.2026: Desinfektions-/Sterilisationsgeräte (data/desinfektion_regel.json)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // ⚠️ 05.10.2026 — DREI LOKALE KOPIEN ENTFERNT (chf, gewicht, kosten), siebte Wiederholung der Geschwister-Lehre.
 // Diese Datei rechnete bis heute mit ihrer EIGENEN Preis- und Kostenformel aus dem August:
@@ -477,7 +478,8 @@ function pubsFuer(title){
 // Publizieren + Quittung liegen seit 28.08.2026 in automation/cj_publish.mjs — es gab
 // drei Fassungen dieser Funktion, und alle drei lasen nur die ANTWORT der Mutation
 // statt des Zustands (Google fiel still aus, userErrors blieb leer).
-const publishVerified = (tok, pid, title) => _publishVerified(sgql, tok, pid, pubsFuer(title));
+// 05.12.2026: nurLaden = Desinfektions-/Sterilisationsgerät (Biozid-Aussage) → nur Onlineshop + Shop, nie Google/TikTok/FB/IG/Pinterest (cj_publish.pubsNurLaden)
+const publishVerified = (tok, pid, title, nurLaden = false) => _publishVerified(sgql, tok, pid, nurLaden ? pubsNurLaden() : pubsFuer(title));
 
 // ⚠️ 20.08.2026: Der Slug-Stamm wird an EINER Stelle gebildet. Die Handle-Wache muss exakt
 // so kürzen wie der Handle-Bau — sonst sucht sie nach einem Stamm, den es im Shop nie gibt.
@@ -973,6 +975,13 @@ for(const [cat,label] of grp.cats){
    // hier, NACH allen Tag-Filtern, und in tagsFinal selbst (die Nachschreibe-Pfade unten bauen auf tagsFinal auf).
    // Bestand-Wächter: automation/cj_real_luecke.py (prüft auch per Selbsttest, dass diese Zeile hier steht).
    if(variants.some(v=>/^CJ/i.test(v?.inventoryItem?.sku||'')) && !tagsFinal.includes('cj-real')) tagsFinal=[...tagsFinal,'cj-real'];
+   // 🧴 05.12.2026: Desinfektions-/Sterilisationsgeräte (UV-C, Ozon, Keimtötung) = Biozid-Aussage → beide Tags schon beim Anlegen und nur Onlineshop + Shop (unten am publishVerified).
+   // Regel EINMAL: data/desinfektion_regel.json über cat_tags.istDesinfektion; Bestand-Wächter google_sperrtags_durchsetzen.py; Klasse dropship/DESINFEKTION-KLASSE-0512.md.
+   // Urteil aus Titel + englischem CJ-Namen wie in cj_sku_import.
+   if(istDesinfektion(`${title} ${p.productNameEn||''}`)){
+     tagsFinal=[...new Set([...tagsFinal,...DESINFEKTION_TAGS])];
+     console.log(`  🧴 Desinfektion/Sterilisation → Tags ${DESINFEKTION_TAGS.join(', ')}, nur Onlineshop + Shop: ${title.slice(0,50)}`);
+   }
    const input={title,handle:slug,productType:typeFinal,vendor:'LuxeStyle',
     status:(med||tsch||ess)?'DRAFT':'ACTIVE',
     tags:[...tagsFinal,
@@ -1238,7 +1247,7 @@ for(const [cat,label] of grp.cats){
     console.log(`  🕵️ ${heik.gruppe} (${heik.grund}) → ${heik.verboten?'DRAFT':'kein Kanal'}, Tag ${tag}: ${title.slice(0,40)}`);
     fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid)); got++; total++; continue;
    }
-   await publishVerified(st,pid,title);
+   await publishVerified(st,pid,title,tagsFinal.includes(DESINFEKTION_TAGS[0]));
  if(d.productVideo&&/^https/.test(d.productVideo))await attachVideo(st,pid,d.productVideo,p.pid);
    fs.appendFileSync(LEDGER,'cj:'+p.pid+'\n'); done.add(String(p.pid));
    got++;total++; console.log(`✅ ${title} → ${pid.split('/').pop()}`);

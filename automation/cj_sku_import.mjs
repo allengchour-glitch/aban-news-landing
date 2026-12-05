@@ -40,15 +40,14 @@ const LEDGER = 'dropship/cj_niche_done.txt';
 // Publizieren + Quittung liegen seit 28.08.2026 in automation/cj_publish.mjs — es gab
 // drei Fassungen dieser Funktion, und alle drei lasen nur die ANTWORT der Mutation
 // statt des Zustands. Ergebnis: am 27./28.08. erneut Produkte in 5 von 6 Kanaelen.
-import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB } from './cj_publish.mjs';
+import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';
 // 14.10.2026: Schusswaffen-Zubehör (Tag «waffe-pruefen») nur in Onlineshop + Shop — nie Google, TikTok, FB/IG, Pinterest.
 // Regel: data/schusswaffen_zubehoer_regel.json (= google_sperrliste.ist_schusswaffen_zubehoer, Bestand-Wächter).
 import { istSchusswaffenZubehoer, kanarienFehler as swzKanarienFehler } from './schusswaffen_zubehoer.mjs';
-const NUR_LADEN = ['301970915713', '301971014017'];   // Online Store · Shop
-// 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json).
+// 05.12.2026: dasselbe für Desinfektions-/Sterilisationsgeräte (UV-C, Ozon; Tags aus cat_tags.istDesinfektion, Regel data/desinfektion_regel.json). Kanal-Liste: cj_publish.pubsNurLaden().
 const publishVerified = (tok, pid, klinge, nurLaden = false) => _publishVerified(
   sgql, tok, pid,
-  nurLaden ? PUBS.filter(x => NUR_LADEN.some(id => x.publicationId.endsWith('/' + id)))
+  nurLaden ? pubsNurLaden()
         : klinge ? PUBS.filter(x => !x.publicationId.endsWith(GOOGLE_PUB)) : PUBS);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // ⚠️ 22.08.2026 — DIESER IMPORTER HATTE EINEN PREISBODEN VON CHF 4.90 und rechnete die

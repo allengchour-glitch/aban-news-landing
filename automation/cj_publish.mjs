@@ -29,8 +29,12 @@ export const GOOGLE_PUB = '302872297857';
 export const PUBS = ['301970915713', '301971014017', '302032716161', '302566834561',
                      '302872297857', '302994456961']
   .map(id => ({ publicationId: `gid://shopify/Publication/${id}` }));
+// 05.12.2026: Ware, die nur im Laden stehen soll (Schusswaffen-Zubehör, Desinfektions-/Sterilisationsgeräte): Onlineshop + Shop, keine Werbekanäle.
+// EINE Liste für alle Importer (cj_sku_import, cj_category_fill, cj_trending_import) — vorher stand sie lokal in cj_sku_import.
+export const NUR_LADEN = ['301970915713', '301971014017'];   // Online Store · Shop
+export const pubsNurLaden = () => PUBS.filter(x => NUR_LADEN.some(id => x.publicationId.endsWith('/' + id)));
 
-const PUB_MUT = `mutation($id:ID!,$p:[PublicationInput!]!){` +
+const PUB_MUT =`mutation($id:ID!,$p:[PublicationInput!]!){` +
                 `publishablePublish(id:$id,input:$p){userErrors{message}}}`;
 const PUB_LESEN = `query($id:ID!){product(id:$id){` +
                   `resourcePublications(first:20){nodes{isPublished publication{id}}}}}`;
