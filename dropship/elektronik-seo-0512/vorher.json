@@ -566,5 +566,77 @@
    "title": "Herrenuhren & Schmuck kaufen | LuxeStyle Schweiz",
    "description": "Herrenuhren & Schmuck online kaufen bei LuxeStyle: Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe, Lieferzeit auf jeder Produktseite."
   }
+ },
+ "schmuck": {
+  "id": "gid://shopify/Collection/755392840071",
+  "descriptionHtml": "<p>Halsketten, Ohrringe, Armbänder, Ringe und Schmuck-Sets — Schmuck für jeden Tag und für besondere Anlässe.</p>",
+  "seo": {
+   "title": "Schmuck online kaufen | LuxeStyle CH",
+   "description": "Schmuck: Halsketten, Ohrringe, Armbänder, Ringe und Schmuck-Sets. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "sub-armbaender": {
+  "id": "gid://shopify/Collection/688563683713",
+  "descriptionHtml": "<p>Entdecke dein neues Lieblingsarmband! Ob filigrane Glieder oder moderne Mesh-Designs — hier wird dein Handgelenk stilvoll geschmückt.</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ 30 Tage Rückgabe · –10 % mit Code WELCOME10</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schmuck-uhren\">Schmuck &amp; Uhren</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Armband Damen: Armreifen & Perlenarmbänder | LuxeStyle",
+   "description": "Armband für Damen: Armreifen, Kettenarmbänder, Perlenarmbänder, Herz-Armbänder und geflochtene Boho-Armbänder. Versand in die ganze Schweiz."
+  }
+ },
+ "damen-kleider": {
+  "id": "gid://shopify/Collection/755402637703",
+  "descriptionHtml": "<p>Kleider für Damen in allen Längen: Mini, Midi und Maxi.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/products/elegantes-blumenkleid-639000\">Blumenkleid</a> · <a href=\"/products/elegantes-leopard-kleid-627600\">Leoparden Kleid</a> · <a href=\"/products/elegantes-off-shoulder-kleid-602200\">Off Shoulder Kleid</a> · <a href=\"/products/elegantes-zweiteiler-kleid-im-a-linien-schnitt-612400\">Kleid Zweiteiler</a></p><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-mode\">Damen</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Kleider online kaufen | LuxeStyle CH",
+   "description": "Kleider online kaufen. Kleider für Damen in allen Längen: Mini, Midi und Maxi. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "damen-jacken-maentel": {
+  "id": "gid://shopify/Collection/689718559105",
+  "descriptionHtml": "<p>Jacken, Mäntel, Blazer und Westen für Damen. Von der Übergangsjacke über den Trenchcoat bis zur Winter- und Daunenjacke.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-mode\">Damen</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Jacken & Mäntel für Damen online kaufen | LuxeStyle CH",
+   "description": "Jacken & Mäntel für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "damen-jacken-winter": {
+  "id": "gid://shopify/Collection/755403653511",
+  "descriptionHtml": "<p>Winter- &amp; Daunenjacken aus unserer Auswahl «Jacken &amp; Mäntel» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-jacken-maentel\">Jacken &amp; Mäntel</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Winter- & Daunenjacken für Damen online kaufen",
+   "description": "Winter- & Daunenjacken für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "katzenwelt": {
+  "id": "gid://shopify/Collection/689884070273",
+  "descriptionHtml": "<p>Alles für deine Katze: Spielzeug, Kratzbäume, Näpfe, Pflege und Zubehör. 🇨🇭 Schweizer Shop · 30 Tage Rückgabe · Code WELCOME10 = –10%.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/products/sisal-kratzsaule-fur-katzen-629500\">Kratzsäule</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Katzenspielzeug, Kratzbaum & Katzenzubehör kaufen | LuxeStyle",
+   "description": "Alles für deine Katze: Katzenspielzeug, Kratzbäume, Katzenbetten, Näpfe und Pflege bei LuxeStyle Schweiz. Gratis-Versand CH ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ "haustier-hunde": {
+  "id": "gid://shopify/Collection/691318849921",
+  "descriptionHtml": "<p>Alles für deinen Hund: Betten, Leinen, Geschirre, Spielzeug, Näpfe und Pflege — für treue Begleiter. Gratis-Versand in der Schweiz ab CHF 50.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-haustier\">Haustierwelt</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Hundezubehör kaufen – Geschirre, Näpfe & Pflege | LuxeStyle",
+   "description": "Alles für deinen Hund: Betten, Leinen, Geschirre, Spielzeug, Näpfe und Pflege — für treue Begleiter. Gratis-Versand in der Schweiz ab CHF 50."
+  }
+ },
+ "nachtlichter-ambiente": {
+  "id": "gid://shopify/Collection/755392414087",
+  "descriptionHtml": "<p>Nachtlichter, Sternenhimmel-Projektoren und Stimmungslicht für Kinderzimmer, Schlafzimmer und Wohnzimmer.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-beleuchtung\">Beleuchtung</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Nachtlichter & Ambiente-Licht online kaufen | LuxeStyle CH",
+   "description": "Nachtlichter & Ambiente-Licht: Projektoren, Stimmungslicht und Nachtlichter. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "raeucherwerk-duftoele": {
+  "id": "gid://shopify/Collection/756167147911",
+  "descriptionHtml": "<p>Räucherstäbchenhalter, Räuchergefässe, Rückflussbrunnen und Duftöle für Diffuser und Aromalampen.</p>",
+  "seo": {
+   "title": "Räucherwerk & Duftöle online kaufen | LuxeStyle CH",
+   "description": "Räucherwerk & Duftöle online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
  }
 }

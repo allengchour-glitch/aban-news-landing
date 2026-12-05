@@ -1128,6 +1128,149 @@ eintrag("herrenuhren-schmuck", "Herrenuhren & Schmuck: Quarz, Automatik, Sport" 
 """)
 
 
+# ───────────────────────── Batch 6 (05.12. nachmittags): Kategorien, in denen verkauft wurde und der Kopftext dünn ist ─────────────────────────
+# ANLASS: Betreiber «weiter toller machen»; Abgleich der 38 bezahlten Bestellungen (03.07.–04.12.) mit den Kollektionstexten: Uhren 6, Rizinus 5, Damenmode 4,
+# Schmuck 3, Haustier 2 … — die Hubs `schmuck` (15 Wörter), `sub-armbaender` (17), `damen-kleider` (10), `damen-jacken-maentel` (18), `damen-jacken-winter` (11),
+# `katzenwelt` (22), `haustier-hunde` (22), `nachtlichter-ambiente` (9), `raeucherwerk-duftoele` (9) tragen fast keinen Text. Fakten aus Titelhäufigkeiten (250er-Stichprobe je Kollektion).
+# Leitplanken (im Selbsttest erzwungen): kein 925/Sterling/Echtsilber/Karat und keine Wirkversprechen bei Schmuck; keine Angst-/Stress-/Krankheits-Aussagen bei Tierseiten;
+# keine Wellness-Versprechen bei Duft und Licht. Gemessen wird am 19.12. (Task #84).
+SCHMUCK_HANDLES = {"schmuck", "sub-armbaender"}
+TIER_HANDLES = {"katzenwelt", "haustier-hunde", "raeucherwerk-duftoele"}
+WELLNESS_HANDLES = {"raeucherwerk-duftoele", "nachtlichter-ambiente"}
+
+eintrag("schmuck", "Schmuck: Armbänder, Ketten, Ringe & Ohrringe" + MARKE,
+        "Schmuck für Damen und Herren: Armbänder, Ketten, Ringe, Ohrringe und Broschen. Material, Verschluss und Grösse. " + GRATIS, """
+<h2>Schmuck kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Material:</strong> Edelstahl und Titanstahl sind robust und bleiben im Alltag formstabil, Kupfer und Messing laufen mit der Zeit an. Vergoldete Stücke tragen nur eine dünne Schicht über einem anderen Metall, Zirkonia und Strass sind künstlich hergestellte Steine.</li>
+<li><strong>Empfindliche Haut:</strong> Wer auf Metalle reagiert, achtet auf die Materialangabe beim Artikel und trägt neuen Schmuck zunächst nur kurz.</li>
+<li><strong>Grösse:</strong> Bei Ringen zählt der Innenumfang, bei Armbändern der Handgelenkumfang plus ein bis zwei Zentimeter Spiel, bei Ketten die Länge vom Verschluss bis zum Anhänger. Verstellbare Modelle verzeihen kleine Abweichungen.</li>
+<li><strong>Verschluss:</strong> Karabiner halten sicher, Magnetverschlüsse lassen sich einhändig schliessen, Schiebeknoten und Gliederverschlüsse erlauben eine stufenlose oder abgestufte Weite.</li>
+<li><strong>Pflege:</strong> Parfum, Creme und Haarspray kommen vor dem Schmuck an den Körper. Nach dem Tragen mit einem weichen Tuch abwischen und die Stücke getrennt aufbewahren, damit sich nichts verkratzt.</li>
+</ul>
+<h3>Wie kombiniere ich Schmuck?</h3>
+<p>Eine auffällige Kette verträgt dezente Ohrringe, mehrere schmale Armbänder wirken gestapelt besonders gut. Bleibe bei einer Metallfarbe, wenn du unsicher bist. Beliebte Rubriken sind <a href="/collections/sub-armbaender">Armbänder</a>, <a href="/collections/sub-halsketten">Halsketten</a>, <a href="/collections/sub-ringe">Ringe</a> und <a href="/collections/sub-ohrringe">Ohrringe</a>.</p>
+<h3>Was passt für Herren und als Geschenk?</h3>
+<p>Für ihn gibt es <a href="/collections/schmuck-herren-gruppe">Schmuck für Herren</a>, Namen und Buchstaben stehen bei den <a href="/collections/schmuck-personalisiert-gruppe">personalisierten Stücken</a>, Zusammengehöriges bei den <a href="/collections/schmuck-sets">Schmuck-Sets</a>. Zum sicheren Verwahren dient die <a href="/collections/schmuckaufbewahrung">Schmuckaufbewahrung</a>.</p>
+""")
+
+eintrag("sub-armbaender", "Armbänder für Damen & Herren: Leder, Edelstahl" + MARKE,
+        "Armbänder für Damen und Herren aus Leder, Edelstahl, Titanstahl und Perlen. Verschluss, Länge und Material. " + GRATIS, """
+<h2>Armband kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Material:</strong> Lederarmbänder fühlen sich weich an, mögen aber kein Wasser. Edelstahl- und Titanstahlarmbänder sind robust und pflegeleicht, Perlenarmbänder wirken zierlich und brauchen sanfte Behandlung. Vergoldete Stücke tragen nur eine dünne Schicht.</li>
+<li><strong>Bauform:</strong> Ein Armreif ist starr und wird übergestreift oder seitlich aufgebogen, ein Gliederarmband passt sich der Bewegung an, geflochtene Armbänder lassen sich über Schiebeknoten verstellen.</li>
+<li><strong>Länge:</strong> Miss dein Handgelenk mit einem Massband und rechne ein bis zwei Zentimeter dazu, damit das Armband locker sitzt. Verstellbare Modelle gleichen kleine Abweichungen aus.</li>
+<li><strong>Verschluss:</strong> Karabiner und Klappverschluss halten sicher, Magnetverschlüsse lassen sich mit einer Hand schliessen.</li>
+<li><strong>Stapeln:</strong> Mehrere schmale Armbänder in einer Metallfarbe wirken ruhig, unterschiedliche Materialien setzen bewusst Kontraste.</li>
+</ul>
+<h3>Welches Armband passt zu welchem Anlass?</h3>
+<p>Schlichte Edelstahl- oder Lederbänder passen zum Alltag, Modelle mit Zirkonia oder Strass zum Abend, Armband-Sets zum Verschenken. Personalisierte Varianten stehen bei den <a href="/collections/personalisierte-armbaender">Armbändern mit Namen</a>, Lederbänder bei den <a href="/collections/lederarmbaender">Lederarmbändern</a>, Perlen bei den <a href="/collections/perlen-edelsteinarmbaender">Perlen- und Edelsteinarmbändern</a>.</p>
+<h3>Wo finde ich mehr Schmuck?</h3>
+<p>Alle Rubriken stehen in der Übersicht <a href="/collections/schmuck">Schmuck</a>; für Herren gibt es zusätzlich <a href="/collections/schmuck-herren-gruppe">Schmuck für Herren</a>, Glieder- und Tennisarmbänder stehen bei den <a href="/collections/gliederarmbaender">Gliederarmbändern</a>.</p>
+""")
+
+eintrag("damen-kleider", "Damenkleider: Midi, Maxi, Strick, Spitze, Abend" + MARKE,
+        "Damenkleider als Mini, Midi und Maxi, aus Strick, Samt oder Spitze, mit V-Ausschnitt oder Puffärmeln. " + GRATIS, """
+<h2>Damenkleid kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Länge:</strong> Minikleider enden oberhalb des Knies, Midikleider zwischen Knie und Wade, Maxikleider reichen bis zum Knöchel. Midi passt zu Stiefeln und Sneakern, Maxi zu flachen Sandalen und Absätzen.</li>
+<li><strong>Schnitt:</strong> A-Linien-Kleider fallen locker ab der Taille, enge Bodycon-Modelle zeigen die Figur, Modelle mit Taillenbetonung strecken die Silhouette. Rüschen, Puffärmel und Off-Shoulder-Ausschnitte setzen Akzente an Schultern und Ärmeln.</li>
+<li><strong>Stoff:</strong> Strick und Samt sind warm und eignen sich für Herbst und Winter, Leinen und leichte Webstoffe für den Sommer, Spitze für festliche Anlässe. Ob ein Stoff dehnbar ist, steht beim Artikel.</li>
+<li><strong>Ausschnitt und Ärmel:</strong> Ein V-Ausschnitt streckt den Oberkörper optisch, lange Ärmel halten warm, ärmellose Kleider lassen sich mit Jacke oder Strickjacke kombinieren.</li>
+<li><strong>Grösse:</strong> Vergleiche Brust-, Taillen- und Hüftumfang mit der Grössentabelle des Artikels. Bei engen Schnitten oder wenig dehnbaren Stoffen lohnt eine Nummer mehr.</li>
+</ul>
+<h3>Welches Kleid für welchen Anlass?</h3>
+<p>Fürs Büro eignen sich schlichte <a href="/collections/damen-kleider-business">Business-Kleider</a>, für Feste <a href="/collections/damen-kleider-abend">Abendkleider</a> und <a href="/collections/damen-kleider-spitze">Spitzenkleider</a>, für warme Tage <a href="/collections/damen-kleider-sommer">Sommerkleider</a> und <a href="/collections/damen-kleider-blumen">Blumenkleider</a>.</p>
+<h3>Wie trage ich ein Kleid im Winter?</h3>
+<p>Strickkleider tragen sich mit blickdichten Strumpfhosen und Stiefeln, darüber passen ein <a href="/collections/damen-jacken-maentel-maentel">Mantel</a> oder eine <a href="/collections/damen-jacken-winter">Winterjacke</a>. Wärme bringen auch <a href="/collections/damen-kleider-strick">Strickkleider</a> und <a href="/collections/damen-pullover">Pullover</a>.</p>
+""")
+
+eintrag("damen-jacken-maentel", "Damenjacken & Mäntel: Trench, Steppjacke, Puffer" + MARKE,
+        "Damenjacken und Damenmäntel: Trenchcoat, Steppjacke, Pufferjacke und Baumwollmantel. Jahreszeit, Länge, Passform. " + GRATIS, """
+<h2>Damenjacke und Damenmantel kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Jahreszeit:</strong> Leichte Baumwolljacken und Trenchcoats begleiten Frühling und Herbst, gefütterte Mäntel, Steppjacken und Pufferjacken sind für kalte Tage gedacht.</li>
+<li><strong>Füllung:</strong> Daunen und Kunstfaser wärmen, indem sie Luft einschliessen. Welche Füllung verwendet wird und wie schwer sie ist, steht beim Artikel, soweit der Lieferant es angibt.</li>
+<li><strong>Länge:</strong> Kurze Jacken lassen viel Bewegungsfreiheit, mittellange und lange Mäntel schützen Oberschenkel und Knie vor Wind. Wer viel mit Velo oder Bus unterwegs ist, wählt eher kurz.</li>
+<li><strong>Kapuze und Kragen:</strong> Eine Kapuze schützt Kopf und Hals, ein Stehkragen hält den Nacken warm, ein Fellkragen wirkt winterlich. Ob der Kragen abnehmbar ist, nennt die Beschreibung.</li>
+<li><strong>Passform:</strong> Trägst du dicke Pullover unter der Jacke, wähle eine Nummer grösser. Ärmellänge und Schulterbreite zeigt die Grössentabelle.</li>
+</ul>
+<h3>Welche Jacke für welchen Zweck?</h3>
+<p>Für kalte Wintertage gibt es <a href="/collections/damen-jacken-winter">Winterjacken und Daunenjacken</a>, klassisch zum Kleid passen <a href="/collections/damen-jacken-maentel-maentel">Mäntel</a>, sportlich-lässig wirken <a href="/collections/damen-jacken-kapuze">Jacken mit Kapuze</a>, als Zwischenschicht dienen <a href="/collections/damen-jacken-westen">Westen</a>.</p>
+""")
+
+eintrag("damen-jacken-winter", "Winterjacken Damen: Daunenjacke, Steppjacke" + MARKE,
+        "Winterjacken für Damen: gefütterte Steppjacken, Daunenjacken und Pufferjacken mit Kapuze oder Stehkragen. " + GRATIS, """
+<h2>Winterjacke für Damen: worauf es ankommt</h2>
+<ul>
+<li><strong>Wärme:</strong> Gefütterte und gepolsterte Jacken halten bei Frost warm, Daunen- und Pufferjacken fallen durch ihre Steppnähte auf. Für kurze Wege genügt eine leichtere Füllung, für lange Aufenthalte im Freien eine dickere.</li>
+<li><strong>Schnitt:</strong> Kurze Steppjacken lassen sich leicht tragen und passen zu Hosen, längere Modelle decken Hüfte und Oberschenkel ab.</li>
+<li><strong>Kapuze, Kragen, Bündchen:</strong> Kapuze und Stehkragen halten Wind vom Hals fern, elastische Bündchen und ein Saum mit Kordelzug verhindern, dass Kälte eindringt.</li>
+<li><strong>Wetter:</strong> Wasserabweisende Oberstoffe schützen vor leichtem Regen und Schnee, ersetzen aber keine Regenjacke mit verschweissten Nähten. Die Angabe steht beim Artikel.</li>
+<li><strong>Pflege:</strong> Gefütterte Jacken wäschst du nach Etikett im Schonprogramm und ohne Weichspüler; Daunenfüllungen trocknen am besten flach und werden zwischendurch aufgeschüttelt.</li>
+</ul>
+<h3>Wie viele Schichten passen unter die Jacke?</h3>
+<p>Plane Platz für Pullover oder Strickjacke ein und prüfe die Brustweite in der Grössentabelle. Passende Oberteile findest du unter <a href="/collections/damen-pullover">Pullover und Strick</a>, die ganze Auswahl unter <a href="/collections/damen-jacken-maentel">Jacken und Mäntel</a>.</p>
+""")
+
+eintrag("katzenwelt", "Katzenzubehör: Geschirr, Pullover, Spielzeug" + MARKE,
+        "Katzenzubehör: Geschirre, Leinen, Näpfe, Futterspender, Spielzeug und Pullover. Passform und Material im Überblick. " + GRATIS, """
+<h2>Katzenzubehör kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Geschirr und Leine:</strong> Ein Katzengeschirr sitzt über Brust und Rücken, nicht am Hals. Es soll so eng sein, dass die Katze nicht herausschlüpft, und trotzdem zwei Finger zwischen Gurt und Körper lassen. Gewöhne die Katze zuerst in der Wohnung an das Geschirr.</li>
+<li><strong>Näpfe:</strong> Keramik und Edelstahl lassen sich gut reinigen und kippen weniger leicht um als leichte Kunststoffnäpfe. Flache, breite Formen sind für viele Katzen bequemer.</li>
+<li><strong>Futterspender:</strong> Automatische Futterspender geben Portionen zu festen Zeiten aus. Menge und Plan stellst du selbst ein; Füllmenge und Stromversorgung stehen beim Artikel.</li>
+<li><strong>Spielzeug:</strong> Federn, Bälle und Spielzeuge mit Bewegung sprechen den Jagdinstinkt an. Spiele gemeinsam mit der Katze und räume kleine Teile nach dem Spiel weg.</li>
+<li><strong>Kleidung:</strong> Pullover und Mäntel sind vor allem für haarlose oder sehr kurzhaarige Katzen gedacht, die schnell auskühlen. Probiere zuerst kurz, ob deine Katze Kleidung duldet.</li>
+</ul>
+<h3>Woran erkenne ich die richtige Geschirrgrösse?</h3>
+<p>Miss den Brustumfang hinter den Vorderbeinen und vergleiche ihn mit der Grössentabelle des Artikels. Weitere Ideen stehen unter <a href="/collections/haustier-katzen">Katzen</a>, <a href="/collections/haustier-futter-naepfe">Futter und Näpfe</a> und <a href="/collections/tier-leinen-kleidung">Leinen, Geschirre und Tierkleidung</a>.</p>
+""")
+
+eintrag("haustier-hunde", "Hundezubehör: Pullover, Geschirr, Leine" + MARKE,
+        "Hundezubehör: Pullover, Mäntel, Geschirre, Halsbänder und Leinen für kleine und grosse Hunde. Grösse und Material. " + GRATIS, """
+<h2>Hundezubehör kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Grösse messen:</strong> Für Pullover und Mäntel zählen Rückenlänge, Brustumfang und Halsumfang. Vergleiche die Werte mit der Tabelle des Artikels, denn Hundegrössen fallen von Modell zu Modell verschieden aus.</li>
+<li><strong>Geschirr oder Halsband:</strong> Ein Brustgeschirr verteilt den Zug auf Brust und Schultern und schont den Hals, ein Halsband passt zu Hunden, die ruhig an der Leine gehen. Miss vor dem Kauf Hals- und Brustumfang.</li>
+<li><strong>Leine:</strong> Kurze Leinen geben Kontrolle im Strassenverkehr, Zugseile und längere Leinen mehr Freiraum auf Wiesen. Reflektierende Nähte erhöhen die Sichtbarkeit in der Dämmerung.</li>
+<li><strong>Kälteschutz:</strong> Kleine, kurzhaarige und ältere Hunde frieren schneller; Pullover aus Wolle oder Strick und wattierte Mäntel halten warm, wasserdichte Modelle schützen vor Regen.</li>
+<li><strong>Pflege:</strong> Die meisten Pullover und Geschirre lassen sich bei niedriger Temperatur waschen; die genauen Hinweise stehen beim Artikel.</li>
+</ul>
+<h3>Wie gewöhne ich meinen Hund an Kleidung?</h3>
+<p>Beginne mit kurzen Spaziergängen und belohne ruhiges Verhalten. Sitzt ein Kleidungsstück zu eng oder scheuert es, nimm es ab. Mehr Auswahl findest du beim <a href="/collections/haustier-hund">Hunde-Zubehör</a>, Leinen und Geschirre bei <a href="/collections/tier-leinen-kleidung">Leinen, Geschirren und Tierkleidung</a>, Näpfe bei <a href="/collections/haustier-futter-naepfe">Futter und Näpfe</a> und Katzenbedarf unter <a href="/collections/haustier-katzen">Katzen</a>.</p>
+""")
+
+eintrag("nachtlichter-ambiente", "Nachtlichter: Sternenprojektor, LED & Touch" + MARKE,
+        "Nachtlichter, Sternenhimmel-Projektoren und LED-Stimmungslichter mit USB, Touch oder Bluetooth. Lichtfarbe und Strom. " + GRATIS, """
+<h2>Nachtlicht und Projektor kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Lichtfarbe:</strong> Warmweisses Licht wirkt gemütlich und blendet im Dunkeln weniger als kühles Weiss. Modelle mit mehreren Farben und Dimmstufen lassen sich der Stimmung anpassen.</li>
+<li><strong>Projektion:</strong> Sternenhimmel-, Galaxie- und Aurora-Projektoren werfen Muster an Decke und Wand. Wie gross der Bereich ist und wie scharf das Bild wird, hängt vom Abstand zur Wand ab.</li>
+<li><strong>Stromversorgung:</strong> Viele Modelle laufen per USB-Kabel, andere mit Akku. Bei Akku-Modellen steht die Ladezeit beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Bedienung:</strong> Touch-Steuerung, Fernbedienung oder Schalter am Gerät; ein Timer schaltet das Licht nach einer eingestellten Zeit aus, wenn das Modell einen hat.</li>
+<li><strong>Zusatzfunktionen:</strong> Manche Nachtlichter haben einen Bluetooth-Lautsprecher und spielen Musik; ob das zutrifft, steht in der Beschreibung.</li>
+</ul>
+<h3>Wo stelle ich ein Nachtlicht am besten auf?</h3>
+<p>Auf ein stabiles Möbel in Steckdosennähe, nicht abgedeckt durch Stoff oder Papier. Im Kinderzimmer führst du Kabel ausser Reichweite. Mehr Licht für Tisch und Schlafzimmer zeigen <a href="/collections/nachttischlampen">Nachttischlampen</a> und <a href="/collections/licht-nachtlicht-projektor">Nachtlicht und Projektoren</a>, eine grössere Auswahl steht unter <a href="/collections/sub-beleuchtung">Beleuchtung</a>.</p>
+""")
+
+eintrag("raeucherwerk-duftoele", "Räucherwerk & Duftöle: Räucherofen, Halter" + MARKE,
+        "Räucherwerk, Räucherofen, Halter und Duftöle für Räume. Sicherer Umgang mit Feuer und Ölen im Überblick. " + GRATIS, """
+<h2>Räucherwerk und Duftöle: worauf es ankommt</h2>
+<ul>
+<li><strong>Räuchergefässe:</strong> Keramik- und Marmoröfen halten die Hitze aus, Räucherstäbchenhalter fangen die Asche auf. Stelle Ofen und Halter auf eine feuerfeste Unterlage und lass brennendes Räucherwerk nie unbeaufsichtigt.</li>
+<li><strong>Duftöle:</strong> Ätherische Öle sind stark konzentriert. Verwende sie nicht pur auf der Haut und nie im Mund; Flaschen gehören ausser Reichweite von Kindern und Haustieren.</li>
+<li><strong>Diffusor:</strong> Für Duftöle eignen sich Diffusoren und Duftlampen mit Wasserschale; wie viele Tropfen ins Wasser gehören, steht in der Anleitung des Geräts.</li>
+<li><strong>Raum:</strong> Lüfte nach dem Räuchern kurz durch. Wer auf Düfte oder Rauch empfindlich reagiert, wählt schwache Düfte oder verzichtet darauf.</li>
+<li><strong>Haustiere:</strong> Manche Tiere reagieren empfindlich auf Düfte, besonders Katzen; setze Duftöle nicht dort ein, wo das Tier sich nicht entfernen kann.</li>
+</ul>
+<h3>Welche Geräte gehören dazu?</h3>
+<p>Diffusoren und Luftbefeuchter mit Aromafunktion stehen unter <a href="/collections/sub-aroma-diffuser">Aroma und Diffuser</a>, <a href="/collections/aroma-diffuser-duftlampen">Aroma-Diffuser und Duftlampen</a> und <a href="/collections/luftbefeuchter-aroma">Luftbefeuchter mit Aroma-Funktion</a>.</p>
+""")
+
+
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
@@ -1181,6 +1324,12 @@ def selbsttest():
         ok(f"{h}: kein Skript/Stil", not re.search(r"<script|style=", p["html"]))
         if h in UHREN_HANDLES:
             ok(f"{h}: keine Herkunftsangabe «Swiss/Schweiz» im Uhrentext", not re.search(r"\b(Swiss|Schweizer?|Schweiz)\b", alles, re.I))
+        if h in SCHMUCK_HANDLES:
+            ok(f"{h}: kein Echtmetall-/Wirkversprechen bei Schmuck", not re.search(r"925|Sterling|Echtsilber|Karat|Platin|Rheuma|Arthrose|Durchblutung|Schmerz|Heilstein|Energie", alles, re.I))
+        if h in TIER_HANDLES:
+            ok(f"{h}: keine Angst-/Stress-/Krankheitsaussage", not re.search(r"Angst|Stress|Krankheit|Schmerz|Verhaltens", alles, re.I))
+        if h in WELLNESS_HANDLES:
+            ok(f"{h}: kein Wellness-/Gesundheitsversprechen", not re.search(r"Entspann|beruhig|Gesundheit|Konzentration|Wohlbefinden|Einschlaf|Aromatherap", alles, re.I))
         for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
             ok(f"{h}: Link-Handle «{lh}» nicht auf sich selbst", lh != h)
         ok(f"{h}: Links relativ", not re.search(r'href="https?:', p["html"]))

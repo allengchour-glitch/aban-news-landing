@@ -427160,3 +427160,10 @@
 56108409422209	heben	19.90	20.90	16.34	2026-12-05	dicke-baumwoll-sportschuhe-mit-hasenmotiv-cb116c
 56108491637121	heben	19.90	20.90	15.98	2026-12-05	retro-keramik-platte-897792
 56110696628609	heben	21.90	22.90	18.04	2026-12-05	kinderrucksack-atmungsaktiv-robust-059264
+56110900248961	heben	21.90	25.90	20.32	2026-12-05	high-street-style-canvas-rucksack-361216
+67653250974087	heben	21.90	25.90	20.32	2026-12-05	high-street-style-canvas-rucksack-361216
+67653251006855	heben	21.90	25.90	20.32	2026-12-05	high-street-style-canvas-rucksack-361216
+67653251039623	heben	21.90	25.90	20.32	2026-12-05	high-street-style-canvas-rucksack-361216
+56111148138881	heben	21.90	22.90	17.90	2026-12-05	kinder-freizeit-sportschuhe-7f8eb0
+56111148171649	heben	21.90	22.90	17.90	2026-12-05	kinder-freizeit-sportschuhe-7f8eb0
+56111183167873	heben	19.90	21.90	16.87	2026-12-05	spiral-lockenstab-glatteisen-2-in-1-695744
