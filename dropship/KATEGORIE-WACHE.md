@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T01:19Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T04:32Z
 
-Aktive gescannt: 33 · ohne Kategorie: 33 · heute gesetzt: 26 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 22 · ohne Kategorie: 22 · heute gesetzt: 15 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- baby-strampler-mit-wickelknopf-745984 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baby-strampler-in-einfarbigem-strick-418624 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- halloween-baby-kostum-set-933312 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- kinder-hanfu-babybody-mit-langen-armeln-390720 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baby-bellyband-strampler-neutraler-stoff-156032 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-strampler-mit-langen-armeln-und-aufdruck-131968 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-bauchgewand-ohne-armel-aus-baumwolle-773960 · Baby & Kinder → Baby & Toddler
+- gestickter-roter-baby-strampler-langarm-655744 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-schlafsack-aus-baumwolle-6a573c · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Sleepwear
+- kinder-2er-set-mit-barenmutze-066240 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
