@@ -26,7 +26,7 @@
 | 10 | Kauf-Erfassung | Wert war fest «1 USD», jetzt vom Tag; Kauf-Tag selbst nicht verifizierbar, Enhanced Conversions unbekannt, zwei YouTube-Aktionen primär | Wert EINGEARBEITET; Rest **OFFEN (Betreiber)**, Paket Abschnitt 2 |
 | 11 | Kontingent-Falle «Etikett schreiben ändert das Produkt» (Aurora, 13.10.) | Keine Schreibvorgänge am Produkt, Artikel-IDs statt Etiketten | EINGEARBEITET |
 | 12 | Autopilot-Region «Alle Regionen» gegen «Schweiz» (02.12.) | Abweichung im Screenshot; Wirkung unbelegt | **OFFEN (Betreiber)**, Paket Abschnitt 8 |
-| 13 | Gratis-Aufrufe des Connectors | 13 von 15 verbraucht; 2 für den 09.12. reserviert (Zurücklesen, Pausieren) | EINGEARBEITET |
+| 13 | Gratis-Aufrufe des Connectors | 14 von 15 verbraucht (die Antworten zeigten 13, der Zähler hinkt um eins nach; erst `get_connections_status` zeigte es); 1 Aufruf für das Pausieren am 09.12. reserviert, Zurücklesen per Änderungsverlauf (Betreiber) | EINGEARBEITET (Zahl korrigiert 05.12. ~19:00 UTC) |
 | 14 | Datenschutz (nDSG) bei Enhanced Conversions | Sie senden gehashte Kundendaten; Cookie-Banner existiert, Einwilligungsweg nicht geprüft | **OFFEN: nicht geprüft** — bleibt aus, bis geprüft |
 
 ## C. Rechnung aus den Rohdaten gegengerechnet
@@ -42,4 +42,4 @@
 1. Texterkennung ist kein Ersatz für eine Sichtprobe (Zeile 2b).
 2. Keine unabhängige Zweitlesung (Sparmodus); die Selbstprüfung kann blinde Flecken der eigenen Sitzung nicht sehen.
 3. Das Werkzeug zeigt das Tagesbudget der Pyjama-Kampagne als 0.00, die Ausgabe liegt stabil bei CHF 2.46–2.49: Anzeigefehler vermutet, nicht belegt.
-4. Die fünf Änderungen am Konto sind nicht zurückgelesen (Gratis-Aufrufe); jede Schreibantwort bestätigte ihre Änderung, das Zurücklesen folgt am 09.12.
+4. Die fünf Änderungen am Konto sind nicht zurückgelesen (nur noch 1 Gratis-Aufruf); jede Schreibantwort bestätigte ihre Änderung, das Zurücklesen macht der Betreiber im Änderungsverlauf.

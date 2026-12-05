@@ -25,8 +25,8 @@ GEMESSEN 05.12.2026 17:56 UTC (`dropship/google-ads-0512/besucher-vorher.json`; 
 ## 1. Adspirer (Konto-Zugang)
 
 - **Verbunden:** Lesekonnektor «Marketing Analytics & Attribution» und Schreibkonnektor «Ads Performance Marketing Agent» zeigen beide Konto 7198263241 als `connected`, `active` (GEMESSEN `get_connections_status` 05.12.). Ein zweites Konto 9076249080 steht auf `not_activated` — ignoriert.
-- **Gratis-Stufe:** 15 Aufrufe im Monat für beide zusammen; **13 verbraucht, 2 übrig bis 04.01.2027** (GEMESSEN `get_usage_status`). Kostenlos bleiben `get_tool_schema`, `get_connections_status`, `get_usage_status`; `search_tools` ist gratis, liefert aber jedes Mal die ganze Liste von 176 Werkzeugen (nur einmal rufen).
-- **Folge:** Die letzten 2 Aufrufe sind für die Nachmessung am 09.12. reserviert (Zurücklesen der Kampagne und ein Pausieren). Alles Weitere am Konto läuft über die Google-Ads-Oberfläche oder ein Upgrade (Preis nicht geprüft, Betreiber-Entscheid).
+- **Gratis-Stufe:** 15 Aufrufe im Monat für beide zusammen; **14 verbraucht, 1 übrig bis 04.01.2027** (GEMESSEN `get_connections_status` 05.12. abends; die Antworten der Schreibaufrufe zeigten 12 und 13, der angezeigte Zähler hinkt um eins nach). Kostenlos bleiben `get_tool_schema`, `get_connections_status`, `get_usage_status`; `search_tools` ist gratis, liefert aber jedes Mal die ganze Liste von 176 Werkzeugen (nur einmal rufen).
+- **Folge:** Der letzte Aufruf ist für das Pausieren der Pyjama-Kampagne am 09.12. reserviert. Das Zurücklesen der fünf Änderungen machst du in Google Ads unter Werkzeuge → Änderungsverlauf; dort muss die Anzeige zudem «Zugelassen» zeigen (nicht «Eingeschränkt» oder «Abgelehnt»). Alles Weitere am Konto läuft über die Google-Ads-Oberfläche oder ein Upgrade (Preis nicht geprüft, Betreiber-Entscheid).
 - **Sonst bleibt «Opus Growth»** nur mit der Search Console verbunden (GEMESSEN 05.12.) — kein Ads-Zugang darüber.
 
 ## 2. Conversion-Messung (Kauf-Erfassung)

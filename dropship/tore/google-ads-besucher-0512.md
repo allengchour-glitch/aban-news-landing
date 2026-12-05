@@ -32,8 +32,8 @@
     PRUEFUNG: python3 -c "j=open('GEDAECHTNIS-JOURNAL.md',encoding='utf-8').read(3000000);c=open('CLAUDE.md',encoding='utf-8').read();assert 'google ads pimp' in j[:60000] and 'google-ads-0512' in c and len(c.encode())<70500;print('TOR-OK')"
     ERWARTET: TOR-OK
 
-- [ ] T9: Fünf Änderungen am Ads-Konto sind frisch zurückgelesen (57 Ausschlusswörter, 5 Keywords pausiert, Anzeige mit 15/4 Texten, Suchpartner aus, Kauf-Wert nicht mehr fix) — Rücklesen kostet einen der letzten 2 Gratis-Aufrufe, deshalb erst bei der Nachmessung am 09.12.
-    HAND: Sitzung liest am 09.12. mit get_campaign_structure zurück (Aufruf 14 von 15)
+- [ ] T9: Fünf Änderungen am Ads-Konto sind im Änderungsverlauf sichtbar und die neue Anzeige steht auf «Zugelassen» (57 Ausschlusswörter, 5 Keywords pausiert, Anzeige mit 15/4 Texten, Suchpartner aus, Kauf-Wert nicht mehr fix). Der letzte Gratis-Aufruf (14 von 15 verbraucht) ist für das Pausieren am 09.12. reserviert, also liest der Betreiber zurück.
+    HAND: Betreiber schaut in Google Ads → Werkzeuge → Änderungsverlauf und Anzeigen-Status (30 Sekunden)
 
 - [ ] T10: Conversion-Messung im Ads-Konto: die zwei YouTube-Aktionen auf «sekundär» und der Kauf-Tag als «Aufzeichnung läuft» bestätigt (Google-Mail «Conversion-Analyse einrichten» vom 02.12.)
     HAND: Betreiber-Klick nach Anleitung im Paket, Abschnitt 2 (3 Minuten)
