@@ -429743,3 +429743,6 @@
 56069556240769	heben	18.90	22.90	17.78	2026-12-05	aroma-duschkopf-mit-filter-632400
 55966153343361	heben	15.90	21.90	16.75	2026-12-05	geburtsstein-ring-624700
 55966157570433	heben	15.90	21.90	16.75	2026-12-05	personalisierbarer-geburtsstein-ring-633800
+56069717492097	heben	20.90	21.90	17.30	2026-12-05	warme-wasserdichte-winterjacke-fur-kleine-hund-ebd8a9
+56069717655937	heben	20.90	21.90	17.30	2026-12-05	warme-wasserdichte-winterjacke-fur-kleine-hund-ebd8a9
+56069717852545	heben	20.90	21.90	17.30	2026-12-05	warme-wasserdichte-winterjacke-fur-kleine-hund-ebd8a9
