@@ -61088,3 +61088,6 @@ gid://shopify/Product/16764309864839	schon-sauber	0
 gid://shopify/Product/16764309307783	schon-sauber	0
 gid://shopify/Product/16764308947335	schon-sauber	1
 gid://shopify/Product/16764308554119	schon-sauber	0
+gid://shopify/Product/16764308259207	schon-sauber	0
+gid://shopify/Product/16764307898759	schon-sauber	0
+gid://shopify/Product/16764307702151	umgestellt	9	gid://shopify/MediaImage/78375648100743	gid://shopify/MediaImage/78375648428423

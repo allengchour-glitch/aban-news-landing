@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 12:12 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 14:57 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-02` · gemessen 94 · **53 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 2, keine: 5; Preisspanne > 2×: 14) · 1 CJ-Variante: 41 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-02` · gemessen 92 · **49 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 2, keine: 1; Preisspanne > 2×: 14) · 1 CJ-Variante: 43 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -18,21 +18,18 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | Weihnachtsstrickpullover für H, rot-grün, XS–XXL (`weihnachtsstrickpullover-fur-h-rot-grun-xs-xxl-435520`) | 11 | 11 | 2.1–6.56 | 16.90 | Red and green striped sweater-XS, Red and green striped sweater-S, Red and green striped sweater-M, Red and green striped sweater-L |
-| Leder Damen Geldbörse mit Reissverschluss (`leder-damen-geldborse-mit-reissverschluss-016896`) | 10 | 10 | 5.27–5.27 | 16.90 | White, Yellow, Red, Red wine |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
 | Weibliches Lederportemonnaie mit grosser Kapazität (`weibliches-lederportemonnaie-mit-grosser-kapaz-685248`) | 9 | 9 | 8.24–8.24 | 19.90 | Black Patent Leather, Gold Patent Leather, Blue Patent Leather, Red Patent Leather |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`) | 8 | 8 | 9.52–9.52 | 24.90 | Silver, Dark green, Pink, Red |
-| Lange Damen-Geldbörse mit Reissverschluss (`lange-damen-geldborse-mit-reissverschluss-1e2acf`) | 7 | 0 | 3.22–3.22 | 16.90 | Pink, Green, Purple, Brown |
+| Aufbewahrungsbox für Modellautos (Plastik) (`aufbewahrungsbox-fur-modellautos-plastik-600600`) | 7 | 7 | 5.09–5.09 | 16.90 | Gray, Blue, Orange, Green |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
-| Damen Geldbörse (`damen-geldborse-1ea366`) | 6 | 6 | 3.05–3.57 | 16.90 | Sky blue, Light green, Black, Pink |
-| Geldbörse mit Handyhülle (`geldborse-mit-handyhulle-76bae3`) | 6 | 0 | 5.74–5.74 | 16.90 | Brown, black, green, blue |
-| Matte PU-Leder Brieftasche mit Schloss (`matte-pu-leder-brieftasche-mit-schloss-c4e1a8`) | 6 | 0 | 3.07–3.07 | 16.90 | Pink, brown, Grey, blue |
+| Kissenbezug 50 × 50 cm, Baumwollmix, Mehrfarbig (`kissenbezug-50-50-cm-baumwollmix-mehrfarbig-5073fc`) | 6 | 6 | 10.97–11.3 | 22.90 | Green-50x50cm, Beige-50x50cm, Sky blue-50x50cm, Orange-50x50cm |
+| Sand- und Wasser-Spieltisch 70 cm – Sensory Play Table (`sand-und-wasser-spieltisch-70-cm-sensory-play-639000`) | 6 | 6 | 36.46–36.46 | 181.90 | Black-70cm, White-70cm, Blue-70cm, Purple-70cm |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
-| Halbkreisförmige Bambus-Clutch (`halbkreisformige-bambus-clutch-739211`) | 5 | 5 | 11.04–11.04 | 34.90 | White, Wood color, Black, Pink |
 | Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`) | 5 | 5 | 4.98–4.98 | 16.90 | Pink, Goose Yellow, Blue, Black |
 | Gehwagen mit Sitz und Handbremse (`gehwagen-mit-sitz-und-handbremse-678800`) | 5 | 5 | 46.53–107.03 | 394.90 | Deep Black, Dark Blue, Chinese Red, Gray |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
@@ -42,11 +39,14 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 6WD RC Kletter-Truck 28 cm – Hochgeschwindigkeits Monster (`6wd-rc-kletter-truck-28-cm-hochgeschwindigkeit-663000`) | 4 | 4 | 4.39–5.27 | 25.90 | Black-Single Battery, Black-Dual Battery, Red-Single Battery, Red-Dual Battery |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Handgewebtes Lederarmband (`handgewebtes-lederarmband-678848`) | 4 | 4 | 3.93–38.95 | 57.90 | Blue-1pcs, Blue-3PCS, Blue-4PCS, Blue-10PCS |
+| Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
+| Kleiderhaken-Set aus Holz – 4 Haken (`kleiderhaken-set-aus-holz-4-haken-632700`) | 4 | 4 | 3.07–3.07 | 22.90 | Wood Color-Four Hooks, Dark Coffee Color-Four Hooks, Coffee Color-Four Hooks, Gray White-Four Hooks |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
 | Vintage Leder Umhängetasche (`vintage-leder-umhangetasche-2a50b0`) | 3 | 3 | 35.02–35.02 | 68.90 | Drak coffee, Brown, Black |
 | Mini Schultertasche mit Dinosaurier-Design (`mini-schultertasche-mit-dinosaurier-design-77de1c`) | 3 | 3 | 8.4–8.4 | 24.90 | Gules, black, Pink |
+| Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Küchen-Schredder aus Draht – ABS & Edelstahl (`kuchen-schredder-aus-draht-abs-edelstahl-f6851b`) | 2 | 2 | 3.4–6.74 | 27.90 | White, Standard |
 | Magnetisches Kühlschrankregal mit Stufen (`magnetisches-kuhlschrankregal-mit-stufen-626900`) | 2 | 2 | 5.3–6.77 | 41.90 | Single Layer, Double Layer |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
@@ -54,8 +54,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
-| Umhängetasche aus Kunstleder mit Schultergurt (`umhangetasche-aus-kunstleder-mit-schultergurt-6e5bfe`) | 2 | 0 | 6.3–6.3 | 19.90 | Black, White |
-| Herren Aktentasche mit Laptopfach (`herren-aktentasche-mit-laptopfach-27378d`) | 2 | 2 | 16.92–16.92 | 44.90 | Gray, Black |
-| Retro Dinner Geschenktasche aus Hanf (`retro-dinner-geschenktasche-aus-hanf-7f9b49`) | 2 | 2 | 5.91–5.91 | 20.90 | White, Yellow |
-| Runde Abendclutch mit Kettenhenkel (`runde-abendclutch-mit-kettenhenkel-c331f2`) | 2 | 2 | 15.25–15.25 | 30.90 | Black, Red |
-| Männerarmband aus vergoldetem Metall (`mannerarmband-aus-vergoldetem-metall-748288`) | 2 | 2 | 3.59–7.15 | 16.90 | ZJ6300, ZJ6377 |
+| Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
