@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 14:57 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 15:54 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-02` · gemessen 92 · **49 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 2, keine: 1; Preisspanne > 2×: 14) · 1 CJ-Variante: 43 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-02` · gemessen 102 · **55 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 50, teilweise: 3, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 47 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -15,23 +15,25 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`) | 25 | 25 | 3.42–3.88 | 16.90 | U-XS, U-S, U-M, U-L |
 | Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`) | 24 | 24 | 2.7–2.93 | 16.90 | Red Bear-XS, Red Bear-S, Red Bear-M, Red Bear-L |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
+| Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | Weihnachtsstrickpullover für H, rot-grün, XS–XXL (`weihnachtsstrickpullover-fur-h-rot-grun-xs-xxl-435520`) | 11 | 11 | 2.1–6.56 | 16.90 | Red and green striped sweater-XS, Red and green striped sweater-S, Red and green striped sweater-M, Red and green striped sweater-L |
+| J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
 | Weibliches Lederportemonnaie mit grosser Kapazität (`weibliches-lederportemonnaie-mit-grosser-kapaz-685248`) | 9 | 9 | 8.24–8.24 | 19.90 | Black Patent Leather, Gold Patent Leather, Blue Patent Leather, Red Patent Leather |
+| 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`) | 8 | 8 | 9.52–9.52 | 24.90 | Silver, Dark green, Pink, Red |
-| Aufbewahrungsbox für Modellautos (Plastik) (`aufbewahrungsbox-fur-modellautos-plastik-600600`) | 7 | 7 | 5.09–5.09 | 16.90 | Gray, Blue, Orange, Green |
+| Babykissen aus Baumwolle (`babykissen-aus-baumwolle-81a3f0`) | 7 | 7 | 6.44–6.44 | 25.90 | 6style, 4style, 1style, 7style |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
-| Kissenbezug 50 × 50 cm, Baumwollmix, Mehrfarbig (`kissenbezug-50-50-cm-baumwollmix-mehrfarbig-5073fc`) | 6 | 6 | 10.97–11.3 | 22.90 | Green-50x50cm, Beige-50x50cm, Sky blue-50x50cm, Orange-50x50cm |
-| Sand- und Wasser-Spieltisch 70 cm – Sensory Play Table (`sand-und-wasser-spieltisch-70-cm-sensory-play-639000`) | 6 | 6 | 36.46–36.46 | 181.90 | Black-70cm, White-70cm, Blue-70cm, Purple-70cm |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`) | 5 | 5 | 4.98–4.98 | 16.90 | Pink, Goose Yellow, Blue, Black |
 | Gehwagen mit Sitz und Handbremse (`gehwagen-mit-sitz-und-handbremse-678800`) | 5 | 5 | 46.53–107.03 | 394.90 | Deep Black, Dark Blue, Chinese Red, Gray |
+| Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Leder-Organizer mit 3-Fächern – 2 l Kapazität (`leder-organizer-mit-3-fachern-2-l-kapazitat-601000`) | 4 | 4 | 9.55–27.6 | 78.90 | Gray Three grid, Gray Four grid, Gray Five grid, Gray 3 piece Set |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
@@ -40,7 +42,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Handgewebtes Lederarmband (`handgewebtes-lederarmband-678848`) | 4 | 4 | 3.93–38.95 | 57.90 | Blue-1pcs, Blue-3PCS, Blue-4PCS, Blue-10PCS |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
-| Kleiderhaken-Set aus Holz – 4 Haken (`kleiderhaken-set-aus-holz-4-haken-632700`) | 4 | 4 | 3.07–3.07 | 22.90 | Wood Color-Four Hooks, Dark Coffee Color-Four Hooks, Coffee Color-Four Hooks, Gray White-Four Hooks |
+| Handgefertigter Kissenbezug aus weicher Chenille (`handgefertigter-kissenbezug-aus-weicher-chenil-074870`) | 4 | 0 | 6.59–6.59 | 17.90 | Pink, Ivory, Yellow, Blue |
+| Make-up-Pinsel-Set mit 12 Stücken · 12 Stück (`make-up-pinsel-set-mit-12-stucken-12-stuck-309056`) | 4 | 4 | 2.41–4.1 | 16.90 | Morandi, Morandi set brush to send beig, Morandi set brush to send gray, Pink |
+| Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
@@ -55,3 +59,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Roter Weihnachtsstrumpf mit Santa-Motiv (`roter-weihnachtsstrumpf-mit-santa-motiv-47cdb8`) | 2 | 2 | 2.63–2.63 | 16.90 | Santa Claus, Snowman |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
+| Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
+| Orthopädisches Latex-Nackenkissen (`orthopadisches-latex-nackenkissen-629632`) | 2 | 2 | 3.98–6.45 | 37.90 | White jacquard-50x30x10, White jacquard-60X34X12cm |
