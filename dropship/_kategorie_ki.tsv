@@ -57,3 +57,10 @@
 2026-11-30	kompakter-dokumentenscanner-mit-900-dpi-8d25da	Büro & Home Office	Kompakter Dokumentenscanner mit 900 DPI	qwen/qwen3.8-27b:0	groq:qwen/qwen3.8-27b:0	KEINER
 2026-11-30	elektronische-holzbearbeitungsmassstange-aus-e-f69d31	Büro & Home Office	Elektronische Holzbearbeitungsmassstange aus Edelstahl	qwen/qwen3.8-27b:ha-15-36	groq:qwen/qwen3.8-27b:ha-15-36	GESETZT
 2026-12-01	kartonage-tisch-mit-papiertaschenfach-608500	Büro & Home Office	Kartonage-Tisch mit Papiertaschenfach	sitzung:hg-10-16	sitzung:hg-10-16	GESETZT
+2026-12-05	ergonomische-handstutze-fur-arm-schwarz-857984	Büro & Home Office	Ergonomische Handstütze für Arm – Schwarz	openai/gpt-oss-20b:hb-1	groq:openai/gpt-oss-120b:hb-1	GESETZT
+2026-12-05	verstellbarer-malstander-aus-aluminium-cf8aad	Büro & Home Office	Verstellbarer Malständer aus Aluminium	openai/gpt-oss-20b:ae-2-1	groq:openai/gpt-oss-120b:ae-2-1	GESETZT
+2026-12-05	einteiler-aus-100-baumwolle-551872	Baby & Kinder	Einteiler aus 100 % Baumwolle	openai/gpt-oss-20b:aa-1-25-1	groq:openai/gpt-oss-120b:aa-1-25-10	UNEINIG
+2026-12-05	kinder-sling-jumper-mit-elch-motiv-d9f948	Baby & Kinder	Kinder-Sling-Jumper mit Elch-Motiv	openai/gpt-oss-20b:aa-1-25-7	groq:openai/gpt-oss-120b:aa-1-25-10	UNEINIG
+2026-12-05	boys-sommer-short-mit-kapuze-in-tarnmuster-176320	Baby & Kinder	Boys Sommer Short mit Kapuze in Tarnmuster	openai/gpt-oss-20b:aa-1-25-5	groq:openai/gpt-oss-120b:aa-1-25-5	GESETZT
+2026-12-05	punk-grafik-tee-aus-baumwolle-621800	Trend-Produkt	Punk-Grafik-Tee aus Baumwolle	openai/gpt-oss-20b:aa-1	groq:openai/gpt-oss-120b:aa-1	GESETZT
+2026-12-05	manner-fleece-halbbereiz-strick-mit-rollkragen-636300	Trend-Produkt	Männer-Fleece-Halbbereiz-Strick mit Rollkragen	openai/gpt-oss-20b:aa-8	groq:openai/gpt-oss-120b:aa-1	UNEINIG
