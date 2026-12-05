@@ -1,0 +1,54 @@
+{
+ "_zweck": "Anzeigentexte und Listen für die Pyjama-Suchkampagne (24403263741, Anzeigengruppe 199943553005, Anzeige 829846730083) — Stand 05.12.2026. tools/ads_paket_pruefen.py prüft diese Datei (Längen, Zahl, Wortsperren, Du-Form) UND ob dieselben Texte im Paket stehen.",
+ "kampagne_id": "24403263741",
+ "anzeigengruppe_id": "199943553005",
+ "anzeige_id": "829846730083",
+ "headlines": [
+  "Weihnachtspyjama für Familien",
+  "Partnerlook-Pyjama für Paare",
+  "Passende Pyjamas für alle",
+  "Familien-Sets ansehen",
+  "Grösse für jede Person wählen",
+  "30 Tage Rückgaberecht",
+  "Bezahlen mit TWINT & Klarna",
+  "Ehrliche Lieferzeit je Artikel",
+  "Versand in die Schweiz",
+  "Direktversand aus Asien",
+  "Partner-Pyjama Weihnachten",
+  "Familien-Pyjama Weihnachten",
+  "Schlafanzug-Sets für Paare",
+  "Motive für die Festtage",
+  "LuxeStyle – dein Online-Shop"
+ ],
+ "descriptions": [
+  "Wähle für jede Person Ausführung und Grösse einzeln. Sets für Paare und Familien.",
+  "Direktversand aus Asien: meist 10–20 Werktage. Vor Weihnachten nicht garantiert.",
+  "30 Tage Rückgaberecht. Bezahlen mit TWINT, Karte, PayPal oder Klarna.",
+  "Gratisversand ab CHF 50 nach Rabatt. Die Lieferzeit steht bei jedem Artikel."
+ ],
+ "campaign_negatives_phrase": [
+  "christmas", "xmas", "pajamas", "family", "couple", "couples", "matching", "famille", "noel", "noël",
+  "onesie", "jumpsuit", "einteiler",
+  "calida", "c&a", "h&m", "zara", "primark", "lidl", "aldi", "manor", "ochsner", "dagsmejan", "globi", "griswold",
+  "harry potter", "grinch", "disney", "hello kitty", "snoopy",
+  "pullover", "pulli", "sweater", "jumper", "jumpers", "socken", "outfit", "outfits", "kleid", "festlich", "shorts",
+  "amazon", "ebay", "ricardo", "temu", "shein", "aliexpress", "zalando",
+  "diy", "anleitung", "selber machen", "vorlage", "pdf", "basteln", "sprüche", "secondhand", "second hand"
+ ],
+ "keywords_aktiv": [
+  "weihnachts pyjama familie", "weihnachtspyjama familie", "weihnachtspyjama familie baumwolle", "weihnachtsschlafanzug familie",
+  "weihnachtspyjama familie set", "weihnachts pyjama familie set", "weihnachtspyjama für familie", "weihnachtspyjama für die familie",
+  "weihnachts pyjama für die ganze familie", "weihnachts pyjama pärchen", "familien weihnachtspyjama", "weihnachtspyjama für ganze familie",
+  "familien weihnachtspyjama set", "weihnachtsschlafanzug pärchen", "weihnachtspyjamas für die ganze familie", "weihnachts pyjama partnerlook",
+  "familien weihnachtsschlafanzüge", "weihnachten pyjama familie baumwolle", "weihnachtspyjama familie set baumwolle", "weihnachts pyjama set familie",
+  "weihnachtspyjama pärchen", "familien weihnachts pyjama set", "weihnachtspyjama partnerlook", "weihnachtsschlafanzüge für die ganze familie",
+  "weihnachtspyjama ganze familie", "partnerlook weihnachten pyjama", "passende weihnachtspyjama", "weihnachts pyjama familie set baumwolle"
+ ],
+ "keywords_pausieren": [
+  {"id": "562726565268", "text": "family weihnachts pyjama", "grund": "englisches Wort «family» (BROAD)"},
+  {"id": "574462769515", "text": "weihnachtspyjama family", "grund": "englisches Wort «family» (BROAD)"},
+  {"id": "820705441853", "text": "family weihnachtspyjama", "grund": "englisches Wort «family» (BROAD)"},
+  {"id": "946880441896", "text": "matching weihnachtspyjamas", "grund": "englisches Wort «matching» (BROAD)"},
+  {"id": "2170161611937", "text": "weihnachtspyjama familie h&m", "grund": "Fremdmarke im Suchbegriff (BROAD) — zog C&A, Calida, H&M an"}
+ ]
+}
