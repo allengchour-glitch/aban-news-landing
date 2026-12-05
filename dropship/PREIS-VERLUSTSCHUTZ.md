@@ -1,19 +1,20 @@
-# Preis-Verlustschutz — scharf 2026-12-05 01:29 UTC
+# Preis-Verlustschutz — scharf 2026-12-05 01:34 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **9** · Varianten gehoben: **63** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **10** · Varianten gehoben: **65** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 9 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 10 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Aroma Diffuser mit Rattan Stäbchen | 22.90 | 18.33 | **23.90** | 1.04× |
-| 3D Digital-Print Kleid für Damen | 18.90 | 15.12 | **19.90** | 1.05× |
-| Herren Cardigan mit Stehkragen und langen Ärmeln | 18.90 | 15.21 | **19.90** | 1.05× |
-| Polo-Shirt mit Reissverschluss und Streifen | 18.90 | 15.17 | **19.90** | 1.05× |
-| Keilabsatz-Sandalen mit Kette | 18.90 | 15.18 | **19.90** | 1.05× |
-| Keile-Sandalen mit Schnallenriemen | 18.90 | 15.18 | **19.90** | 1.05× |
-| Strand-Sandalen | 18.90 | 15.28 | **19.90** | 1.05× |
-| Keile Sandalen mit Schleife und Strass | 18.90 | 15.09 | **19.90** | 1.05× |
-| Sandalen mit Farbblock und runder Zehenpartie | 18.90 | 15.47 | **19.90** | 1.05× |
+| Herren Strickhemd mit Revers und Lochmuster | 18.90 | 15.12 | **19.90** | 1.05× |
+| Sportliche Kinderschuhe mit Klettverschluss | 18.90 | 15.06 | **19.90** | 1.05× |
+| Baby Sportschuhe Korean Style | 18.90 | 15.23 | **19.90** | 1.05× |
+| Kurzarmhemd aus Eisseide mit Allover-Print | 18.90 | 15.14 | **19.90** | 1.05× |
+| Freizeitschuhe High-Top für Jungen | 18.90 | 15.18 | **19.90** | 1.05× |
+| Glitzer-Sandalen für Damen mit Kristalldetails | 18.90 | 15.14 | **19.90** | 1.05× |
+| Gestreiftes Spitzenkleid mit Häkeldetails | 18.90 | 15.13 | **19.90** | 1.05× |
+| Elegante Sandalen mit Fersenriemen | 18.90 | 15.10 | **19.90** | 1.05× |
+| Business-Casual Langarmhemd für Herren | 18.90 | 15.13 | **19.90** | 1.05× |
+| Unifarbenes Freizeithemd mit Knopfleiste für Her | 18.90 | 15.14 | **19.90** | 1.05× |
