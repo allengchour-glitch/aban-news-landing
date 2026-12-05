@@ -858,6 +858,151 @@ eintrag("streetwear-grafik", None, None, """
 """)
 
 
+# ───────────────────────── Batch 4 (05.12. nachmittags): Kollektionen in Reichweite (GSC 28 T: Position 22–45, ≥ 12 Impressionen, Kopf < 20 Wörter) ─────────────────────────
+# ANLASS: Betreiber «ales besser machen»; GSC-Seitenabfrage (OpenSEO, 05.12.): 44 Kollektionsseiten stehen auf Position 22–45 ohne Klick; die zehn mit dünnem Kopftext
+# bekommen einen Kaufberatungs-Abschnitt plus SEO-Titel/-Meta. Gemessen wird am 19.12. (Task #84, jetzt auch diese Seiten).
+GRATIS_B4 = GRATIS
+eintrag("herren-jacken-kapuze", "Herren-Kapuzenjacken: gefüttert, Fleece, Parka" + MARKE,
+        "Kapuzenjacken für Herren: gefüttert, mit Fleece, als Parka oder sportlich. Futter, Taschen und Passform im Überblick. " + GRATIS, """
+<h2>Kapuzenjacke für Herren: worauf es ankommt</h2>
+<ul>
+<li><strong>Futter und Wärme:</strong> Fleece-gefütterte Modelle halten bei kühlem Wetter warm, ungefütterte Jacken eignen sich für die Übergangszeit und für Sport. Die Angaben zu Futter und Material stehen auf der Produktseite, soweit der Lieferant sie nennt.</li>
+<li><strong>Wasser und Wind:</strong> Eine wasserabweisende oder winddichte Oberfläche schützt vor Nieselregen und Zugluft, ersetzt aber keine Regenjacke mit verschweissten Nähten. Achte auf die genaue Beschreibung im Artikel.</li>
+<li><strong>Kapuze und Verschluss:</strong> Die Kapuze kann fest angenäht oder verstellbar sein. Ein durchgehender Reissverschluss schliesst bis zum Kinn, doppelte Reissverschlüsse lassen sich von unten öffnen, was beim Sitzen hilft.</li>
+<li><strong>Taschen:</strong> Seiten-, Brust- und Innentaschen entscheiden, ob Handy, Schlüssel und Geldbeutel sicher Platz finden. Arbeitsjacken haben oft mehrere Taschen.</li>
+<li><strong>Passform:</strong> Vergleiche Brustumfang und Ärmellänge mit der Grössentabelle. Trägst du einen dicken Pullover darunter, wählst du eine Nummer grösser.</li>
+</ul>
+<h3>Welche Jacke für welchen Zweck?</h3>
+<p>Sportliche Modelle aus Polyester trocknen schnell, gefütterte Parkas und Mäntel sind für den Alltag im Winter gedacht. Für kalte Tage schaust du bei den <a href="/collections/herren-jacken-winter">Winterjacken für Herren</a> vorbei, für Training und Laufen bei der <a href="/collections/herren-sportbekleidung">Sportbekleidung</a>.</p>
+""")
+
+eintrag("herren-sportbekleidung", "Sportbekleidung Herren: Laufshirts, Baselayer" + MARKE,
+        "Sportbekleidung für Herren: Laufshirts, Baselayer, Trainingsanzüge und Radbekleidung. Schichtprinzip und Material. " + GRATIS, """
+<h2>Sportbekleidung für Herren: worauf es ankommt</h2>
+<ul>
+<li><strong>Schichtprinzip:</strong> Ein Baselayer transportiert Schweiss von der Haut weg, darüber kommt je nach Wetter ein Fleece oder Langarmshirt, aussen eine winddichte Jacke. So passt du dich schnell an Temperatur und Belastung an.</li>
+<li><strong>Material:</strong> Polyester und Elasthan trocknen schneller als Baumwolle, die Feuchtigkeit speichert und bei Kälte auskühlt. Fleece-gefütterte Laufshirts sind für kalte Tage gedacht.</li>
+<li><strong>Passform:</strong> Enge Baselayer liegen an der Haut, Shorts und Trainingshosen dürfen lockerer sitzen. Beim Radfahren bieten Radanzüge mit passendem Schnitt weniger Luftwiderstand.</li>
+<li><strong>Wetter:</strong> Softshell- und Laufjacken halten Wind ab; ob sie auch Regen abweisen, steht im Artikel.</li>
+<li><strong>Pflege:</strong> Waschen bei niedriger Temperatur und ohne Weichspüler erhält die Elastizität von Funktionsstoffen.</li>
+</ul>
+<h3>Was brauche ich für den Einstieg?</h3>
+<p>Für Lauf- und Fitnesstraining reichen ein atmungsaktives Shirt, eine Hose und bequeme <a href="/collections/allround-sportschuhe">Sportschuhe</a>. Wer im Freien trainiert, ergänzt eine <a href="/collections/herren-jacken-kapuze">Kapuzenjacke</a> und eine Tasche aus den <a href="/collections/rucksaecke-sport">Sportrucksäcken</a>.</p>
+""")
+
+eintrag("vorratsdosen", "Vorratsdosen: Keramik, Edelstahl, Silikon & mehr" + MARKE,
+        "Vorratsdosen und Frischhaltedosen aus Keramik, Edelstahl und Silikon. Deckel, Dichtung und Grösse im Vergleich. " + GRATIS, """
+<h2>Vorratsdosen und Frischhaltedosen: worauf es ankommt</h2>
+<ul>
+<li><strong>Material:</strong> Keramik hält den Inhalt lichtgeschützt und sieht auf der Arbeitsfläche gut aus, ist aber schwerer und bruchempfindlich. Edelstahl ist robust und leicht zu reinigen, Silikon faltet sich platzsparend zusammen, Kunststoffdosen sind leicht und günstig.</li>
+<li><strong>Deckel und Dichtung:</strong> Silikondichtungen und Klickverschlüsse halten Gerüche und Feuchtigkeit besser ab als lose aufgelegte Deckel. Ob eine Dose luftdicht schliesst, nennt die Produktseite, soweit der Lieferant das angibt.</li>
+<li><strong>Inhalt:</strong> Für Mehl, Zucker und Nudeln eignen sich Dosen mit grosser Öffnung und Löffel, für Gewürze kleine Gläser. Für Brot sind Brotkästen aus Bambus oder Holz verbreitet.</li>
+<li><strong>Grösse und Stapeln:</strong> Miss Schrank und Regal aus, bevor du bestellst. Stapelbare Sets sparen Platz im Schrank.</li>
+<li><strong>Reinigung:</strong> Ob eine Dose spülmaschinenfest oder mikrowellengeeignet ist, steht im Artikel. Fehlt die Angabe, spülst du von Hand und erhitzt nichts darin.</li>
+</ul>
+<h3>Welche Dose passt zu welchem Lebensmittel?</h3>
+<p>Trockenes wie Reis und Mehl hält sich in dichten Behältern länger frisch, Gemüse und Reste gehören in Frischhaltedosen für den Kühlschrank. Ordnung im Schrank schaffst du mit <a href="/collections/schrank-organizer">Schrank-Organizern</a> und <a href="/collections/etageren">Etageren</a>, mehr Küchenzubehör findest du bei <a href="/collections/sub-kueche">Küche &amp; Kochen</a>.</p>
+""")
+
+eintrag("herren-hemden", "Herrenhemden: Kurzarm, Langarm, Leinen & Karo" + MARKE,
+        "Herrenhemden in Kurz- und Langarm: Leinen, Karo, Cord und Business. Passform, Stoff und Kragen im Überblick. " + GRATIS, """
+<h2>Herrenhemden: worauf es ankommt</h2>
+<ul>
+<li><strong>Passform:</strong> Slim-Fit-Hemden sind körpernah geschnitten, Regular-Fit lässt mehr Raum, Oversize-Modelle sind bewusst weit. Vergleiche Brustumfang, Schulterbreite und Ärmellänge mit der Grössentabelle des Artikels, denn die Schnitte weichen je nach Lieferant ab.</li>
+<li><strong>Stoff:</strong> Baumwolle fühlt sich weich an, Leinen ist luftig und knittert, Cord ist wärmer und robuster. Polyester-Mischungen sind meist bügelleicht. Die Zusammensetzung steht auf der Produktseite, soweit der Lieferant sie nennt.</li>
+<li><strong>Kragen:</strong> Klassische Kragen passen zu Krawatte und Sakko, ein Stehkragen (Mandarin) wirkt lässiger.</li>
+<li><strong>Anlass:</strong> Business-Hemden sind meist einfarbig oder fein gestreift. Karo, Hawaii-Muster und Kurzarm passen zur Freizeit.</li>
+<li><strong>Pflege:</strong> Wasche Leinen und Baumwolle bei der Temperatur auf dem Etikett und hänge sie feucht auf, das erspart viel Bügeln.</li>
+</ul>
+<h3>Welche Hemden passen zu welcher Jahreszeit?</h3>
+<p>Kurzarm und Leinen im Sommer, Cord und dickere Stoffe im Herbst. Dazu passen <a href="/collections/herren-jacken-winter">Jacken für Herren</a>, <a href="/collections/herren-t-shirts-print">T-Shirts mit Print</a> und <a href="/collections/herren-uhren">Herrenuhren</a>.</p>
+""")
+
+eintrag("allround-sportschuhe", "Allround-Sportschuhe für Alltag & Freizeit" + MARKE,
+        "Allround-Sportschuhe für Alltag und Freizeit, für Damen, Herren und Kinder. Grösse, Material und Sohle erklärt. " + GRATIS, """
+<h2>Allround-Sportschuhe: worauf es ankommt</h2>
+<ul>
+<li><strong>Einsatz:</strong> Diese Schuhe sind für Spaziergang, Alltag und leichtes Training gedacht. Für lange Läufe oder Ballsportarten gibt es spezielle Laufschuhe und Hallenschuhe.</li>
+<li><strong>Grösse:</strong> Miss die Fusslänge am Nachmittag in Zentimetern und vergleiche sie mit der Grössentabelle des Artikels. Bei Kinderschuhen rechnest du etwa eine Daumenbreite Platz vor den Zehen ein, damit der Fuss wachsen kann.</li>
+<li><strong>Obermaterial:</strong> Mesh ist luftig und leicht, geschlossenes Material hält Wind und Spritzwasser besser ab. Atmungsaktiv bedeutet nicht wasserdicht.</li>
+<li><strong>Verschluss:</strong> Schnürsenkel passen sich genau an, Klettverschlüsse erleichtern Kindern das Anziehen, Slip-on-Modelle schlüpfst du ohne Binden an.</li>
+<li><strong>Sohle:</strong> Eine weiche, flexible Sohle dämpft Schritte auf hartem Boden. Auf nassem Untergrund hilft ein deutliches Profil.</li>
+</ul>
+<h3>Gibt es Modelle für Damen, Herren und Kinder?</h3>
+<p>Ja, alle drei Gruppen sind vertreten. Für eine engere Auswahl gehst du zu den <a href="/collections/damen-sportschuhe">Damen-Sportschuhen</a> oder den <a href="/collections/kinder-sneaker">Kinder-Sneakern</a>; passende Kleidung gibt es bei der <a href="/collections/herren-sportbekleidung">Herren-Sportbekleidung</a>.</p>
+""")
+
+eintrag("kissen", "Sofakissen & Zierkissen: Chenille & Baumwolle" + MARKE,
+        "Sofakissen und Zierkissen aus Chenille, Baumwolle und Seide. Hülle oder Kissen, Grösse und Pflege im Überblick. " + GRATIS, """
+<h2>Kissen und Zierkissen: worauf es ankommt</h2>
+<ul>
+<li><strong>Bezug oder Kissen mit Füllung:</strong> Manche Artikel sind nur die Hülle, andere kommen als fertiges Kissen. Was geliefert wird, steht in Titel und Beschreibung; bei einer Hülle brauchst du ein passendes Innenkissen.</li>
+<li><strong>Grösse:</strong> Übliche Sofakissen messen 40 × 40 oder 50 × 50 Zentimeter, grössere Formate wie 70 × 70 Zentimeter wirken grosszügig. Für Hüllen wählst du die Füllung gern eine Nummer grösser, dann sieht das Kissen praller aus.</li>
+<li><strong>Stoff:</strong> Chenille fühlt sich weich und samtig an, Baumwolle ist pflegeleicht, Seidenkissenbezüge sind glatt und für das Bett beliebt. Prüfe, ob der Bezug abnehmbar und waschbar ist.</li>
+<li><strong>Motiv und Farbe:</strong> Uni-Farben beruhigen, Muster und Tier-Prints setzen Akzente. Zwei bis drei Kissen in verwandten Farben wirken stimmig.</li>
+<li><strong>Verschluss:</strong> Ein verdeckter Reissverschluss ist unauffällig und erleichtert das Waschen.</li>
+</ul>
+<h3>Wie kombiniere ich Kissen auf dem Sofa?</h3>
+<p>Mische unterschiedliche Grössen und Strukturen, bleibe aber bei einer Farbfamilie. Für ruhigen Schlaf findest du <a href="/collections/kopfkissen-nackenkissen">Kopf- und Nackenkissen</a>, für den Stuhl <a href="/collections/sitz-rueckenkissen">Sitz- und Rückenkissen</a>, weitere Heimtextilien bei den <a href="/collections/kissen-wohntextilien">Wohntextilien</a>.</p>
+""")
+
+eintrag("personalisierte-armbaender", "Armbänder mit Namen, Buchstaben & Gravur" + MARKE,
+        "Armbänder mit Namen, Buchstaben oder Gravur als persönliches Geschenk. Material, Grösse und Personalisierung. " + GRATIS, """
+<h2>Personalisierte Armbänder: worauf es ankommt</h2>
+<ul>
+<li><strong>Art der Personalisierung:</strong> Bei einem Namensarmband besteht der Name aus Buchstaben-Perlen oder Anhängern, bei einer Gravur wird Text in eine Platte oder in den Armreif eingraviert. Wie die Personalisierung entsteht und was du angeben kannst, steht auf der jeweiligen Produktseite.</li>
+<li><strong>Material:</strong> Edelstahl ist robust und rostbeständig, Kupfer kann sich mit der Zeit verfärben, Leder wird mit dem Tragen weicher. Wer empfindlich auf Nickel reagiert, prüft die Materialangabe im Artikel.</li>
+<li><strong>Grösse:</strong> Miss das Handgelenk mit einem Massband und gib ein bis zwei Zentimeter dazu. Armreifen sind starr, Gliederarmbänder und Modelle mit Verlängerungskette lassen sich anpassen.</li>
+<li><strong>Zeichenzahl:</strong> Länge und Schriftart begrenzen, wie viel Text auf das Armband passt.</li>
+<li><strong>Tragen:</strong> Salzwasser, Parfüm und Cremes setzen Schmuck zu; nimm ihn zum Schwimmen und Duschen ab, wenn der Artikel nichts anderes sagt.</li>
+</ul>
+<h3>Als Geschenk verschenken</h3>
+<p>Ein Armband mit Initialen oder Datum ist ein persönliches Geschenk für Geburtstag, Jahrestag oder Weihnachten. Mehr Ideen findest du bei den <a href="/collections/personalisierte-ketten">personalisierten Ketten</a> und den <a href="/collections/geschenke-unter-50-franken">Geschenkideen für kleines Budget</a>.</p>
+""")
+
+eintrag("sitz-rueckenkissen", "Sitzkissen & Rückenkissen: Stuhl, Sofa, Auto" + MARKE,
+        "Sitzkissen, Stuhlauflagen und Rückenkissen für Stuhl, Sofa und Auto. Füllung, Halt und Grösse im Vergleich. " + GRATIS, """
+<h2>Sitzkissen und Rückenkissen: worauf es ankommt</h2>
+<ul>
+<li><strong>Zweck:</strong> Sitzauflagen polstern harte Stühle, Lendenkissen stützen den unteren Rücken im Büro, im Auto oder auf dem Sofa. Dreieckige Kissen eignen sich zum Anlehnen im Bett.</li>
+<li><strong>Füllung:</strong> Memory Foam passt sich der Körperform an und federt langsam zurück, Schaumstoff und Watte sind weicher und leichter. Beim Sitzen auf Dauer hält Schaum die Form meist länger als lose Watte.</li>
+<li><strong>Halt:</strong> Rutschschutz-Noppen oder Haltebänder verhindern, dass die Auflage vom Stuhl rutscht. Für Auto und Bürostuhl sind Bänder zum Befestigen praktisch.</li>
+<li><strong>Grösse:</strong> Miss die Sitzfläche oder Rückenlehne aus und vergleiche mit den Massen im Artikel.</li>
+<li><strong>Bezug:</strong> Abnehmbare und waschbare Bezüge halten das Kissen sauber.</li>
+</ul>
+<h3>Welches Kissen für welchen Platz?</h3>
+<p>Für Büro und Auto passt ein flaches Sitzkissen mit Rückenstütze. Für Schlafzimmer und Sofa schaust du bei den <a href="/collections/kissen">Zier- und Sofakissen</a> oder den <a href="/collections/kopfkissen-nackenkissen">Kopf- und Nackenkissen</a> nach.</p>
+""")
+
+eintrag("kinder-sneaker", "Kinder-Sneaker: leicht & atmungsaktiv" + MARKE,
+        "Kinder-Sneaker und Turnschuhe: leicht, atmungsaktiv, mit Klett oder Schnürung. Grösse, Sohle und Material. " + GRATIS, """
+<h2>Kinder-Sneaker: worauf es ankommt</h2>
+<ul>
+<li><strong>Grösse und Wachstum:</strong> Miss die Fusslänge in Zentimetern und lass vorne etwa eine Daumenbreite Platz. Kinderfüsse wachsen schnell, prüfe die Passform alle paar Monate.</li>
+<li><strong>Material:</strong> Mesh ist luftig und leicht, Canvas ist pflegeleicht und robust, geschlossene Modelle sind für kühlere Tage gedacht. Atmungsaktiv heisst nicht wasserdicht.</li>
+<li><strong>Verschluss:</strong> Klettverschlüsse können schon kleine Kinder selbst bedienen, Schnürsenkel sitzen genauer und passen für ältere Kinder und Jugendliche.</li>
+<li><strong>Sohle:</strong> Eine flexible, rutschfeste Sohle erleichtert Rennen und Spielen. Bei hohen Modellen (High-Top) stützt der Schaft den Knöchel.</li>
+<li><strong>LED-Schuhe:</strong> Modelle mit Leuchteffekt laufen über einen Akku oder Batterien; wie sie aufgeladen werden, steht im Artikel.</li>
+</ul>
+<h3>Welche Schuhe brauchen Kinder im Alltag?</h3>
+<p>Für Schule und Freizeit passen leichte Sneaker, für nasse Tage <a href="/collections/kinder-stiefel">Kinderstiefel</a>, für festliche Anlässe <a href="/collections/kinder-ballerinas">Ballerinas</a>. Sportschuhe für die ganze Familie findest du bei den <a href="/collections/allround-sportschuhe">Allround-Sportschuhen</a>.</p>
+""")
+
+eintrag("glaetteisen-locken-foehn", "Haarglätter, Lockenstäbe & Föhn kaufen" + MARKE,
+        "Haarglätter, Lockenstäbe, Curler und Föhne für zuhause und unterwegs. Temperatur, Beschichtung und Stecker erklärt. " + GRATIS, """
+<h2>Haarglätter, Lockenstab und Föhn: worauf es ankommt</h2>
+<ul>
+<li><strong>Haartyp und Temperatur:</strong> Feines Haar verträgt weniger Hitze als dickes. Starte mit einer niedrigen Stufe und erhöhe nur, wenn das Haar nicht mitmacht. Modelle mit mehreren Temperaturstufen sind flexibler.</li>
+<li><strong>Beschichtung:</strong> Keramik- und Turmalinplatten verteilen die Wärme gleichmässiger als einfaches Metall. Was der Lieferant zur Beschichtung nennt, steht im Artikel.</li>
+<li><strong>Funktionen:</strong> Ionen-Technik soll statische Aufladung verringern, Dampf-Modelle befeuchten das Haar beim Glätten. Das sind Herstellerangaben, die sich je nach Modell unterscheiden.</li>
+<li><strong>Formen:</strong> Glätteisen gibt es für gerades Haar und für Wellen, Lockenstäbe für grosse oder enge Locken, automatische Curler wickeln die Strähne selbst ein. Multistyler wechseln Aufsätze für mehrere Looks.</li>
+<li><strong>Sicherheit und Stecker:</strong> Abschaltautomatik und ein Hitzeschutz-Stand schützen vor Verbrennungen. Prüfe den Stecker: Euro-Flachstecker passen in Schweizer Steckdosen, Schuko-Stecker nicht ohne Adapter.</li>
+</ul>
+<h3>Wie schütze ich mein Haar vor Hitzeschäden?</h3>
+<p>Trockne das Haar vor dem Glätten oder Locken, nutze ein Hitzeschutzspray und gehe pro Strähne nur einmal durch. Mehr Geräte zum Stylen stehen bei den <a href="/collections/haarstyling-geraete">Haarstyling-Geräten</a>.</p>
+""")
+
+
 # ───────────────────────── Prüfung ─────────────────────────
 SIE = re.compile(r"\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)\b")
 VERBOTEN = re.compile(r"hochwertig|perfekt|ideal|optimal|einzigartig|Premium|sorgt für|garantiert|Bestseller|heilt|lindert|Therapie|Sterilis|Desinfek|Ozon", re.I)
