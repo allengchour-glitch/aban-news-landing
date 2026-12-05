@@ -6048,3 +6048,8 @@ bobo-bird-holzarmbanduhr-t34-herren-621200	gesetzt-7
 edle-quarzuhr-aus-edelstahl-eca88d	gesetzt-9
 herren-quarz-armbanduhr-quadratisch-996672	gesetzt-6
 herren-quarzuhr-mit-chronograph-und-kalender-712256	gesetzt-12
+herrenuhr-executive-business-quarz	upgrade-2-10
+herrenuhr-set-magnate-quarz-armband	upgrade-1-7
+portabel-mini-elektrosewingmaschine-multifunkt-810113	cj-entfernt
+handgemaltes-abstraktes-olgemalde-984064	cj-entfernt
+holz-armbanduhr-sportlich-personalisiert-623700	gesetzt-9
