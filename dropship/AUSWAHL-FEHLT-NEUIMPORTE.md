@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 15:54 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 17:10 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-02` · gemessen 102 · **55 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 50, teilweise: 3, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 47 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-02` · gemessen 102 · **53 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 49, teilweise: 3, keine: 1; Preisspanne > 2×: 16) · 1 CJ-Variante: 49 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -26,9 +26,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`) | 8 | 8 | 9.52–9.52 | 24.90 | Silver, Dark green, Pink, Red |
-| Babykissen aus Baumwolle (`babykissen-aus-baumwolle-81a3f0`) | 7 | 7 | 6.44–6.44 | 25.90 | 6style, 4style, 1style, 7style |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
+| Kabelloser Bluetooth-Gamecontroller mit Hall-Effekt-Joystick (`kabelloser-bluetooth-gamecontroller-mit-hall-e-633700`) | 6 | 6 | 7.12–7.29 | 18.90 | White Orange, Black, Gray, Transparent Yellow |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`) | 5 | 5 | 4.98–4.98 | 16.90 | Pink, Goose Yellow, Blue, Black |
@@ -42,7 +42,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Handgewebtes Lederarmband (`handgewebtes-lederarmband-678848`) | 4 | 4 | 3.93–38.95 | 57.90 | Blue-1pcs, Blue-3PCS, Blue-4PCS, Blue-10PCS |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
-| Handgefertigter Kissenbezug aus weicher Chenille (`handgefertigter-kissenbezug-aus-weicher-chenil-074870`) | 4 | 0 | 6.59–6.59 | 17.90 | Pink, Ivory, Yellow, Blue |
 | Make-up-Pinsel-Set mit 12 Stücken · 12 Stück (`make-up-pinsel-set-mit-12-stucken-12-stuck-309056`) | 4 | 4 | 2.41–4.1 | 16.90 | Morandi, Morandi set brush to send beig, Morandi set brush to send gray, Pink |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
@@ -60,4 +59,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
-| Orthopädisches Latex-Nackenkissen (`orthopadisches-latex-nackenkissen-629632`) | 2 | 2 | 3.98–6.45 | 37.90 | White jacquard-50x30x10, White jacquard-60X34X12cm |
