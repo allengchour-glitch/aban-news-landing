@@ -423899,3 +423899,14 @@
 56141733953921	heben	18.90	19.90	15.23	2026-12-05	prinzessinnen-zehen-badeschuhe-fur-kinder-139904
 56141734379905	heben	18.90	19.90	15.06	2026-12-05	prinzessinnen-zehen-badeschuhe-fur-kinder-139904
 56141734412673	heben	18.90	19.90	15.23	2026-12-05	prinzessinnen-zehen-badeschuhe-fur-kinder-139904
+56065570439553	heben	19.90	20.90	15.96	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+56065570570625	heben	18.90	19.90	15.11	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+56065570603393	heben	18.90	19.90	15.11	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+56065570636161	heben	18.90	19.90	15.11	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+56065570668929	heben	18.90	19.90	15.11	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+56065570701697	heben	18.90	19.90	15.11	2026-12-05	retro-halbschalenhelm-fur-e-motorrader-604800
+55878863782273	heben	18.90	19.90	15.10	2026-12-05	kapuzen-sweatshirt-fur-damen-609200
+55878863978881	heben	18.90	19.90	15.10	2026-12-05	kapuzen-sweatshirt-fur-damen-609200
+55878864175489	heben	18.90	19.90	15.10	2026-12-05	kapuzen-sweatshirt-fur-damen-609200
+55878866731393	heben	18.90	19.90	15.62	2026-12-05	chinesischer-baumwollpullover-fur-madchen-631900
+55878866895233	heben	18.90	19.90	15.29	2026-12-05	chinesischer-baumwollpullover-fur-madchen-631900
