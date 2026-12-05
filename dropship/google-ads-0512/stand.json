@@ -1,0 +1,19 @@
+{
+ "stand": "2026-12-05T17:56Z",
+ "geprueft": 2988,
+ "ok": 827,
+ "auswahl": 250,
+ "gruende": {
+  "nicht_im_google_kanal": 1059,
+  "preis_ausserhalb": 1161,
+  "marge_zu_klein": 1435,
+  "google_meldung": 450,
+  "zu_wenig_bilder": 7,
+  "ads_ausgeschlossen": 603,
+  "heikler_titel": 3,
+  "nicht_aktiv": 1,
+  "sperre": 1,
+  "ek_unbekannt": 1
+ },
+ "komplett": true
+}
