@@ -784,3 +784,6 @@ slug:gefutterte-jacke-mit-farbblocken
 slug:bildreel-damen-mantel-mit-rollkragen-aus-polyester
 pid:16761565839751
 slug:damen-mantel-mit-rollkragen-aus-polyester
+name:mattepulederbrieftaschemitschloss
+pid:16763759296903
+slug:matte-pu-leder-brieftasche-mit-schloss-c4e1a8

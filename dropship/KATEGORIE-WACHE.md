@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T08:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T09:27Z
 
-Aktive gescannt: 21 · ohne Kategorie: 21 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 16 · ohne Kategorie: 16 · heute gesetzt: 9 (SCHARF, CAP 3000) · danach offen: 7 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- vintage-leder-umhangetasche-2a50b0 · Taschen → Luggage & Bags
-- baby-overall-aus-gekammter-baumwolle-013248 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- herren-aktentasche-mit-laptopfach-27378d · Taschen → Luggage & Bags
-- baby-hutiger-strickoverall-mit-kapuze-600000 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- neugeborenen-kleid-100-tage-d5f3ee · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
+- leder-damen-geldborse-mit-reissverschluss-016896 · Taschen → Luggage & Bags
+- strampler-set-mit-langarmligem-oberteil-und-ho-716480 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- runde-abendclutch-mit-kettenhenkel-c331f2 · Taschen → Luggage & Bags
+- herbst-winter-baby-jumpsuit-in-grau-dunkelblau-010688 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- kinder-herbst-winter-jeans-set-0b17db · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 
