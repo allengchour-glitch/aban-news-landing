@@ -1,0 +1,939 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""elektronik_seo_0512.py — Kaufberatung + SEO-Titel/-Meta für 47 dünne Elektronik- und Geräte-Kollektionen (05.12.2026, 27 + 20).
+
+ANLASS: Betreiber «mach alles besser, seo inhalte schwach bei elektro geräte etc». GEMESSEN 05.12.: von 123 Elektronik-/Geräte-Kollektionen im
+Hauptmenü tragen die meisten 10–40 Wörter Text (Smartwatches 12, Küchengeräte 19, Ladegeräte 18, Bluetooth-Lautsprecher 19 …), die SEO-Titel
+sind «X online kaufen | LuxeStyle CH». Die Produktseiten sind in Ordnung (Stichprobe 200 Bestseller: 58–220 Wörter, SEO-Titel und -Meta bei 200/200).
+Auf der Seite steht die Beschreibung UNTER dem Produktraster («Details zu …»), ein längerer Text verdrängt also keine Ware.
+
+WAS ES TUT: je Kollektion EIN Abschnitt Kaufberatung (H2, Stichpunkte, 1–3 H3-Fragen) wird hinter den vorhandenen Einleitungssatz gesetzt;
+SEO-Titel (≤ 60 Zeichen) und -Meta (≤ 155) werden neu geschrieben (beide Felder, SEOInput ersetzt).
+NICHT ANGEFASST (Byte für Byte): alles ab dem ersten Schutzblock — Vertrauenszeile «🚚 Lieferzeit …» + <!--gd2--> (kollektion_versprechen_s3.py),
+«<h2>Häufige Fragen</h2>» (ChatGPT-Antwortseiten, faq_preis_wache.py/faq_preise_nachziehen.py), «<!-- ls-verwandt -->» (interne_links.py).
+Ausnahme: `staubsauger-zubehoer` — dort ersetzt der Kopf «Staubsauger & Zubehör aus unserem Sortiment.» durch einen echten Einleitungssatz.
+Texte: Sitzung (kein Groq), du-Form, kein ß, kein «!», keine Preise/Lieferzeiten/Mengen (die gehören den Wächtern), keine Heilsversprechen,
+keine Fremdmarken; technische Aussagen sind allgemeines Wissen oder stehen mit «soweit der Lieferant sie nennt» unter Vorbehalt (nichts erfunden).
+Ledger: dropship/elektronik-seo-0512/vorher.json (Altwerte, wird nie überschrieben); Rückweg `--zurueck`.
+
+  python3 automation/elektronik_seo_0512.py --selbsttest      # Textprüfung ohne Netz
+  python3 automation/elektronik_seo_0512.py                   # Trockenlauf (liest live, schreibt nichts)
+  SCHARF=1 python3 automation/elektronik_seo_0512.py          # schreibt + liest zurück
+  SCHARF=1 python3 automation/elektronik_seo_0512.py --zurueck
+Letzte Zeile: «ELEKTRONIK-SEO: …».
+"""
+import json
+import os
+import re
+import sys
+import time
+from html.parser import HTMLParser
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HIER)
+sys.path.insert(0, HIER)
+LEDGER = os.path.join(REPO, "dropship", "elektronik-seo-0512", "vorher.json")
+GRATIS = "Gratis-Versand ab CHF 50 nach Rabatt."
+MARKE = " | LuxeStyle"
+
+# Schutzblöcke: ab hier gehört der Text anderen Schreibern.
+TAIL_RE = re.compile(r"<p>[^<]*🚚 Lieferzeit auf jeder Produktseite|<!--gd2-->|<h2[^>]*>\s*Häufige Fragen|<!--\s*ls-verwandt\s*-->")
+
+PLAN = []
+
+
+def eintrag(handle, titel, meta, html, kopf_alt=None, kopf_neu=None):
+    PLAN.append({"handle": handle, "titel": titel, "meta": meta, "html": html.strip(), "kopf_alt": kopf_alt, "kopf_neu": kopf_neu})
+
+
+# ───────────────────────── Batch 1: Handy & Laden ─────────────────────────
+eintrag("powerbanks", "Powerbanks kaufen: Mini, magnetisch & Solar" + MARKE,
+        "Powerbanks kaufen: Mini, magnetisch, mit Kabel oder Solar. Kapazität in mAh und Anschlüsse im Vergleich. " + GRATIS, """
+<h2>Powerbank kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Kapazität:</strong> Die Angabe in mAh sagt, wie viel Strom die Zellen speichern. Beim Laden gehen Verluste an, nutzbar sind meist etwa 60 bis 70 Prozent. Eine Powerbank mit 10'000 mAh lädt ein durchschnittliches Smartphone ungefähr ein- bis zweimal, eine mit 20'000 mAh entsprechend öfter.</li>
+<li><strong>Anschlüsse:</strong> USB-C ist der gängige Anschluss und lädt oft auch die Powerbank selbst schneller auf. Modelle mit mehreren Ausgängen versorgen zwei oder mehr Geräte gleichzeitig; die Leistung je Anschluss steht auf der Produktseite, soweit der Lieferant sie nennt.</li>
+<li><strong>Ladeleistung:</strong> Für schnelles Laden müssen Powerbank, Kabel und Gerät dasselbe Verfahren unterstützen, zum Beispiel USB Power Delivery. Fehlt eines davon, lädt das Gerät langsamer.</li>
+<li><strong>Bauform:</strong> Mini-Modelle passen in die Jackentasche, Modelle mit 20'000 mAh und mehr sind grösser und schwerer. Magnetische Powerbanks haften an Handys mit Magnetring oder passender Hülle, Modelle mit eingebautem Kabel ersparen dir das lose Kabel.</li>
+<li><strong>Solar-Modelle:</strong> Die kleine Solarzelle liefert nur wenig Strom und taugt als Notreserve im Freien, aber nicht als Hauptlademethode.</li>
+</ul>
+<h3>Darf eine Powerbank ins Flugzeug?</h3>
+<p>Powerbanks gehören ins Handgepäck, nicht in den aufgegebenen Koffer. Bis 100 Wh sind sie bei den meisten Fluggesellschaften ohne Sondergenehmigung erlaubt; bei 3,7 V entsprechen rund 27'000 mAh etwa 100 Wh. Einzelne Airlines begrenzen die Anzahl oder die Nutzung an Bord, lies deshalb vor dem Flug die Regeln deiner Fluggesellschaft nach.</p>
+<h3>Wie gehe ich sicher mit einer Powerbank um?</h3>
+<p>Schütze sie vor Hitze und Nässe, benutze keine Powerbank mit sichtbaren Schäden oder aufgeblähtem Gehäuse und lass sie beim Laden nicht auf weichen Unterlagen wie Bett oder Sofa liegen. Dazu passen <a href="/collections/ladekabel-datenkabel">Ladekabel</a>, <a href="/collections/ladegeraete-netzteile">Netzteile</a> und <a href="/collections/kabellos-laden">kabellose Ladegeräte</a>.</p>
+""")
+
+eintrag("kabellos-laden", "Kabelloses Laden: Qi-Lader & Ladestationen" + MARKE,
+        "Kabellose Ladegeräte mit und ohne Magnet, Ladepads und 2-in-1- oder 3-in-1-Stationen für Handy, Ohrhörer und Uhr. " + GRATIS, """
+<h2>Kabellos laden: worauf es ankommt</h2>
+<ul>
+<li><strong>Standard:</strong> Die meisten kabellosen Ladegeräte arbeiten nach dem Qi-Standard. Dein Handy muss kabelloses Laden unterstützen; ob es das tut, steht in den technischen Angaben des Geräts.</li>
+<li><strong>Magnetisch oder Pad:</strong> Magnetische Lader halten das Handy genau auf der Spule, wenn es einen Magnetring oder eine passende Hülle hat. Ladepads ohne Magnet funktionieren mit jedem kompatiblen Handy, das Handy muss aber mittig aufliegen.</li>
+<li><strong>Leistung:</strong> Kabellos lädt ein Handy meist langsamer als per Kabel. Höhere Wattzahlen laden schneller, wenn Handy und Netzteil sie unterstützen; die Angabe steht beim Artikel.</li>
+<li><strong>Mehrfach-Stationen:</strong> 2-in-1- und 3-in-1-Stationen laden zum Beispiel Handy, Ohrhörer und Uhr gleichzeitig. Die Ladefläche für die Uhr ist oft nur für bestimmte Modelle gedacht, prüfe sie vor dem Kauf.</li>
+<li><strong>Netzteil:</strong> Viele Lader brauchen ein separates USB-Netzteil. Was zum Lieferumfang gehört, steht auf der Produktseite.</li>
+</ul>
+<h3>Warum lädt mein Handy nicht?</h3>
+<p>Meist liegt es an der Ausrichtung oder an der Hülle. Dicke Hüllen, Metallplatten, Kartenfächer und Ringhalter auf der Handyrückseite stören die Übertragung. Lege das Handy mittig auf und nimm im Zweifel die Hülle ab. Magnetkarten und Schlüsselkarten gehören nicht zwischen Handy und Ladefläche.</p>
+<h3>Wird das Handy beim kabellosen Laden warm?</h3>
+<p>Etwas Wärme entsteht bei jedem Laden, beim kabellosen etwas mehr, weil ein Teil der Energie als Wärme verloren geht. Wird das Handy ungewöhnlich heiss, unterbrich das Laden und prüfe die Ausrichtung. Weitere Möglichkeiten: <a href="/collections/powerbanks">Powerbanks</a>, <a href="/collections/ladegeraete-netzteile">Netzteile</a> und <a href="/collections/auto-ladegeraete">Auto-Ladegeräte</a>.</p>
+""")
+
+eintrag("ladegeraete-netzteile", "Ladegeräte & Netzteile: USB-C, GaN, Mehrfach" + MARKE,
+        "USB-C-Ladegeräte, Schnelllader, GaN-Netzteile und Mehrfach-Lader für Handy, Tablet und andere USB-Geräte. " + GRATIS, """
+<h2>Ladegerät kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Leistung in Watt:</strong> Ein Gerät zieht in der Regel nur so viel Strom, wie es verträgt. Ein stärkeres Netzteil ist deshalb meist unbedenklich, ein zu schwaches lädt langsam. Laptops brauchen oft deutlich mehr Leistung als Handys.</li>
+<li><strong>Schnellladeverfahren:</strong> Über USB-C ist USB Power Delivery (PD) verbreitet. Daneben gibt es herstellerspezifische Verfahren, die nur passende Geräte nutzen. Schnell lädt dein Gerät, wenn Netzteil, Kabel und Gerät dasselbe Verfahren beherrschen.</li>
+<li><strong>Anschlüsse:</strong> Mehrfach-Lader mit USB-C und USB-A versorgen mehrere Geräte. Die Gesamtleistung verteilt sich dabei auf die Anschlüsse; Angaben zur Leistung je Port stehen beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>GaN-Technik:</strong> Ladegeräte mit Galliumnitrid (GaN) sind bei gleicher Leistung oft kleiner und erwärmen sich weniger.</li>
+<li><strong>Stecker:</strong> Schweizer Steckdosen (Typ J) nehmen den Euro-Flachstecker (Typ C), aber keine Schuko-, UK-, US- oder AU-Stecker. Die Steckerform steht auf der Produktseite des Artikels.</li>
+</ul>
+<h3>Reicht mein altes Netzteil?</h3>
+<p>Für ein Handy meist ja, es lädt dann nur langsamer als mit einem Schnelllader. Auch das Kabel zählt: Kabel, die mehr als 60 Watt übertragen, brauchen einen entsprechenden Chip, und ein einfaches Datenkabel bremst das Laden. Passende <a href="/collections/ladekabel-datenkabel">Ladekabel</a> findest du hier, ohne Steckdose helfen <a href="/collections/powerbanks">Powerbanks</a>.</p>
+""")
+
+eintrag("auto-ladegeraete", "Auto-Ladegeräte: USB, USB-C & kabellos" + MARKE,
+        "Auto-Ladegeräte für den Zigarettenanzünder und kabellose Auto-Lader mit Halterung oder Magnet. " + GRATIS, """
+<h2>Auto-Ladegerät: worauf es ankommt</h2>
+<ul>
+<li><strong>Bordspannung:</strong> Personenwagen haben ein 12-Volt-Bordnetz, Lastwagen oft 24 Volt. Lader mit der Angabe «12–24 V» passen in beide; prüfe die Angabe, bevor du einen Lader in einem Lastwagen einsteckst.</li>
+<li><strong>Ports und Leistung:</strong> Zwei oder mehr Anschlüsse laden die Handys von Fahrer und Beifahrer gleichzeitig. Für schnelles Laden braucht es einen USB-C-Anschluss mit passendem Verfahren, zum Beispiel USB Power Delivery, und ein passendes Kabel.</li>
+<li><strong>Kabellose Auto-Lader:</strong> Diese Modelle laden das Handy während der Fahrt und halten es mit Magnet oder Halterung. Prüfe, ob sie zur Grösse deines Handys und zum Platz im Auto (Lüftungsgitter, Armaturenbrett, Scheibe) passen. Dicke Hüllen oder Metallteile hinten am Handy können das Laden stören.</li>
+<li><strong>Sitz in der Buchse:</strong> Ein fester Sitz vermeidet Wackelkontakte. Decke den Lader nicht ab, er wird im Betrieb warm.</li>
+<li><strong>Stillstand:</strong> Bleibt die Buchse nach dem Abstellen des Motors unter Strom, belastet ein dauerhaft steckender Lader bei längerem Stillstand die Autobatterie. Im Zweifel ziehst du ihn nach der Fahrt ab.</li>
+</ul>
+<h3>Wie lade ich im Auto am schnellsten?</h3>
+<p>Kombiniere einen Lader mit USB-C-Schnellladeanschluss mit einem passenden USB-C-Kabel. Ob dein Handy schnell lädt und welches Verfahren es nutzt, steht in dessen Datenblatt. Zum Nachladen unterwegs eignen sich ausserdem <a href="/collections/powerbanks">Powerbanks</a>, für den festen Platz im Auto <a href="/collections/handyhalter-staender">Handyhalter</a>.</p>
+""")
+
+eintrag("handy-zubehoer", None, None, """
+<h2>Handy-Zubehör im Überblick</h2>
+<ul>
+<li><a href="/collections/powerbanks">Powerbanks</a>: Reserve-Akkus für unterwegs, vergleiche Kapazität in mAh und Anschlüsse.</li>
+<li><a href="/collections/ladegeraete-netzteile">Ladegeräte &amp; Netzteile</a>: achte auf die Leistung in Watt und das Schnellladeverfahren.</li>
+<li><a href="/collections/kabellos-laden">Kabelloses Laden</a>: Qi-Lader mit und ohne Magnet, auch als Mehrfach-Station.</li>
+<li><a href="/collections/auto-ladegeraete">Auto-Ladegeräte</a>: für den Zigarettenanzünder oder kabellos mit Halterung.</li>
+<li><a href="/collections/ladekabel-datenkabel">Ladekabel &amp; Datenkabel</a>: USB-C, Micro-USB und Mehrfachkabel.</li>
+<li><a href="/collections/handyhalter-staender">Handyhalter &amp; Ständer</a>: zum Aufstellen oder Befestigen.</li>
+<li><a href="/collections/handyhuellen-displayschutz">Hüllen &amp; Displayschutz</a>: nur passend zum genauen Handymodell.</li>
+<li><a href="/collections/selfie-stative-foto">Selfie, Stative &amp; Foto-Zubehör</a>: für Fotos und Videos mit dem Handy.</li>
+</ul>
+<h3>So findest du das passende Zubehör</h3>
+<p>Entscheidend ist der genaue Modellname deines Handys, nicht nur die Marke: Hüllen, Displayschutz und Halterungen passen nur zu bestimmten Modellen. Bei Ladegeräten und Kabeln zählt der Anschluss am Handy, zum Beispiel USB-C, Lightning oder Micro-USB. Elektrische Artikel nennen auf der Produktseite die Steckerform; Schweizer Steckdosen nehmen den Euro-Flachstecker (Typ C).</p>
+""")
+
+eintrag("ladekabel-datenkabel", "Ladekabel & Datenkabel: USB-C, Micro-USB" + MARKE,
+        "USB-C-, Micro-USB- und Mehrfachkabel zum Laden und für Daten, auch zum Schnellladen. " + GRATIS, """
+<h2>Ladekabel kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Anschlüsse:</strong> Am Handy-Ende sitzt je nach Modell USB-C, Lightning oder Micro-USB, das andere Ende steckt meist in USB-A oder USB-C. Der Anschluss muss zu deinem Gerät passen.</li>
+<li><strong>Leistung:</strong> Für schnelles Laden muss das Kabel die Leistung tragen. Kabel, die mehr als 60 Watt übertragen, brauchen einen entsprechenden Chip; die Wattangabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Laden oder Daten:</strong> Nicht jedes Kabel überträgt Daten. Viele magnetische und sehr dünne Kabel laden nur oder übertragen langsam; wer Fotos kopieren will, achtet auf eine ausdrücklich genannte Datenübertragung.</li>
+<li><strong>Länge und Material:</strong> Längere Kabel sind bequemer, bei sehr langen Kabeln sinkt unter Umständen die Ladeleistung. Geflochtene oder verstärkte Kabel halten Knicken oft länger stand.</li>
+<li><strong>Mehrfachkabel:</strong> 3-in-1- und 4-in-1-Kabel haben mehrere Stecker für verschiedene Geräte; geladen wird meist nur ein Gerät gleichzeitig.</li>
+</ul>
+<h3>Warum lädt mein Gerät mit diesem Kabel langsam?</h3>
+<p>Meist bremst ein Glied der Kette: ein schwaches Netzteil, ein Kabel ohne Schnellladeunterstützung oder ein Gerät, das die Leistung nicht annimmt. Prüfe alle drei. Passende <a href="/collections/ladegeraete-netzteile">Netzteile</a> und <a href="/collections/powerbanks">Powerbanks</a> findest du ebenfalls hier.</p>
+""")
+
+# ───────────────────────── Audio ─────────────────────────
+eintrag("bluetooth-lautsprecher-boxen", "Bluetooth-Lautsprecher: wasserdicht & Outdoor" + MARKE,
+        "Bluetooth-Lautsprecher und Boxen für unterwegs, Outdoor und Badezimmer. Akku, Schutzart und Anschlüsse vergleichen. " + GRATIS, """
+<h2>Bluetooth-Lautsprecher kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Akku und Laufzeit:</strong> Die Laufzeitangabe gilt meist bei mittlerer Lautstärke; bei voller Lautstärke und eingeschaltetem Licht ist der Akku früher leer. Geladen wird meist per USB.</li>
+<li><strong>Schutzart:</strong> IPX4 schützt vor Spritzwasser, IPX5 und IPX6 vor Strahlwasser, IPX7 hält kurzes Untertauchen aus. Für Dusche, Garten oder Strand reicht je nach Einsatz eine dieser Stufen; die Angabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Klang:</strong> Die Watt-Angabe sagt wenig über die tatsächliche Lautstärke aus. Mehr Aussagekraft haben Gehäusegrösse, Anzahl der Treiber und eine Passivmembran für mehr Bass. Kleine Boxen klingen bei hoher Lautstärke schneller verzerrt.</li>
+<li><strong>Anschlüsse:</strong> Neben Bluetooth haben viele Modelle einen AUX-Eingang, einen USB-Anschluss oder einen Speicherkartenleser. Einzelne Boxen lassen sich zu einem Stereo-Paar koppeln.</li>
+<li><strong>Zusatzfunktionen:</strong> Freisprecheinrichtung mit Mikrofon, Lichteffekte, Radio, Trageschlaufe für unterwegs oder ein Mikrofon-Eingang fürs Karaoke.</li>
+</ul>
+<h3>Wie weit reicht die Bluetooth-Verbindung?</h3>
+<p>Meist rund zehn Meter ohne Hindernisse; Wände und Türen verkürzen die Reichweite. Bricht die Verbindung ab, hilft oft ein kürzerer Abstand oder das erneute Koppeln. Dazu passen <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörer</a>, <a href="/collections/mikrofone-zubehoer">Mikrofone</a> und <a href="/collections/powerbanks">Powerbanks</a> für Strom unterwegs.</p>
+""")
+
+eintrag("kopfhoerer-ohrhoerer", "Kopfhörer & Ohrhörer: In-Ear, Bluetooth, Sport" + MARKE,
+        "Kopfhörer und Ohrhörer mit Bluetooth: In-Ear, Over-Ear, Open-Ear und Sport-Modelle, teils mit Geräuschunterdrückung. " + GRATIS, """
+<h2>Kopfhörer und Ohrhörer: worauf es ankommt</h2>
+<ul>
+<li><strong>Bauform:</strong> In-Ear-Ohrhörer sitzen im Gehörgang, Over-Ear-Kopfhörer umschliessen die Ohren. Open-Ear- und Knochenschall-Modelle lassen die Ohren frei, damit du Umgebungsgeräusche weiter hörst.</li>
+<li><strong>Passform:</strong> Bei In-Ear-Modellen entscheidet der Sitz über Klang und Halt. Ohrstöpsel in mehreren Grössen helfen, Ohrhaken und Bügel halten Sportmodelle beim Laufen.</li>
+<li><strong>Geräuschunterdrückung:</strong> Aktive Geräuschunterdrückung (ANC) dämpft gleichmässige Geräusche wie Motorenlärm und verbraucht dafür Akku. Stimmen und plötzliche Geräusche dämpft sie weniger.</li>
+<li><strong>Akku:</strong> Achte auf die Laufzeit pro Ladung und mit Ladebox, die Angaben gelten meist bei mittlerer Lautstärke.</li>
+<li><strong>Telefonieren und Steuerung:</strong> Ein eingebautes Mikrofon ermöglicht Gespräche, Touch- oder Tastensteuerung regelt Musik und Anrufe. Für Videos und Spiele lohnt sich ein Modell mit geringer Verzögerung.</li>
+<li><strong>Schweiss und Wasser:</strong> Für Sport ist ein Wasserschutz wie IPX4 sinnvoll, er schützt vor Schweiss und Spritzwasser.</li>
+</ul>
+<h3>Was bedeutet «True Wireless»?</h3>
+<p>True-Wireless-Ohrhörer haben kein Kabel zwischen den beiden Hörern und werden in einer Ladebox aufbewahrt und geladen. Das macht sie klein und bequem, doch sie gehen leichter verloren als Modelle mit Nackenbügel oder Kabel.</p>
+<h3>Wie laut darf ich hören?</h3>
+<p>Dauerhaft sehr laute Wiedergabe belastet das Gehör. Stelle die Lautstärke so ein, dass du Gespräche in deiner Nähe noch verstehst, und mache Pausen. Dazu passen <a href="/collections/bluetooth-lautsprecher-boxen">Bluetooth-Lautsprecher</a> und <a href="/collections/gaming-kopfhoerer-headsets">Gaming-Headsets</a>.</p>
+""")
+
+eintrag("mikrofone-zubehoer", "Mikrofone: USB, Funk & Karaoke kaufen" + MARKE,
+        "USB-Kondensatormikrofone, Funkmikrofone und Karaoke-Sets, dazu Ständer. USB oder Funk, Kondensator oder dynamisch? " + GRATIS, """
+<h2>Mikrofon kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>USB oder Funk:</strong> USB-Mikrofone schliesst du direkt an Computer oder Handy an, zusätzliche Technik brauchst du nicht. Funkmikrofone sind für Bewegung und Bühne gedacht und brauchen einen Empfänger oder ein Anschlussstück am Gerät.</li>
+<li><strong>Kondensator oder dynamisch:</strong> Kondensatormikrofone nehmen feine Details auf, auch Raumgeräusche; sie eignen sich für Gesang, Podcast und Streaming in ruhiger Umgebung. Dynamische Mikrofone sind robuster und nehmen weniger Nebengeräusche auf, deshalb sind sie auf Bühne und beim Karaoke verbreitet.</li>
+<li><strong>Richtcharakteristik:</strong> Eine Nierencharakteristik nimmt vor allem von vorn auf, das passt für eine einzelne Stimme am Schreibtisch.</li>
+<li><strong>Anschluss am Handy:</strong> Je nach Handy ist es USB-C, Lightning oder die 3,5-mm-Klinke. Der Anschluss muss zum Gerät passen, manche Handys brauchen einen Adapter.</li>
+<li><strong>Zubehör:</strong> Ständer, Pop-Schutz und Halterungen verbessern Klang und Halt; prüfe auch die Kabellänge.</li>
+</ul>
+<h3>Welches Mikrofon passt zum Karaoke?</h3>
+<p>Kabellose Karaoke-Mikrofone und Sets sind am einfachsten, weil sie ohne Mischpult laufen; ob ein Lautsprecher eingebaut ist, steht beim Artikel. Passende <a href="/collections/bluetooth-lautsprecher-boxen">Lautsprecher</a> und <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörer</a> zum Abhören findest du bei den Nachbarkategorien.</p>
+""")
+
+# ───────────────────────── Uhren & Wearables ─────────────────────────
+eintrag("smartwatches", "Smartwatches: Bluetooth-Anrufe, GPS & Puls" + MARKE,
+        "Smartwatches für Damen und Herren mit Bluetooth-Anrufen, Herzfrequenz und Schlafanalyse, teils mit GPS. " + GRATIS, """
+<h2>Smartwatch kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Kompatibilität:</strong> Die Uhr koppelt sich per Bluetooth mit einer App auf dem Handy. Prüfe, ob sie Android, iOS oder beides unterstützt; die Angabe steht auf der Produktseite, soweit der Lieferant sie nennt.</li>
+<li><strong>Bluetooth-Anrufe:</strong> Bei Modellen mit Telefonfunktion nimmst du Anrufe über Lautsprecher und Mikrofon der Uhr an. Die Verbindung zum Handy bleibt dafür nötig, sofern keine eigene SIM-Karte vorgesehen ist.</li>
+<li><strong>GPS:</strong> Manche Uhren haben ein eigenes GPS-Modul, andere nutzen das GPS des gekoppelten Handys. Wer ohne Handy laufen will, braucht ein Modell mit eigenem GPS.</li>
+<li><strong>Display und Armband:</strong> Im Freien zählt die Helligkeit des Displays. Wechselbare Armbänder gibt es bei vielen Modellen; wichtig ist die Breite des Armbands am Gehäuse in Millimetern.</li>
+<li><strong>Akku und Laden:</strong> Die Laufzeit hängt stark davon ab, wie oft das Display aktiv ist und ob GPS und Anrufe laufen. Geladen wird meist über ein magnetisches Ladekabel, das zur Uhr passt.</li>
+<li><strong>Wasserschutz:</strong> Angaben wie IP67 oder IP68 bedeuten Schutz vor Spritzwasser und kurzem Untertauchen, nicht automatisch Schwimmen oder Duschen.</li>
+</ul>
+<h3>Wie genau sind Herzfrequenz, Blutsauerstoff und Schlafwerte?</h3>
+<p>Smartwatches messen mit optischen Sensoren am Handgelenk. Die Werte eignen sich zur groben Orientierung im Alltag und beim Sport, sie ersetzen kein medizinisches Messgerät und keine ärztliche Untersuchung. Bei Beschwerden wende dich an eine Ärztin oder einen Arzt.</p>
+<h3>Was passt dazu?</h3>
+<p>Ersatzarmbänder findest du bei den <a href="/collections/uhrenarmbaender-smartwatch">Smartwatch-Armbändern</a>, Ladekabel und Schutzhüllen im <a href="/collections/smartwatch-zubehoer">Smartwatch-Zubehör</a>. Wer es schlanker mag, vergleicht <a href="/collections/fitness-tracker-smartbands">Fitness-Tracker und Smartbands</a>.</p>
+""")
+
+eintrag("fitness-tracker-smartbands", "Fitness-Tracker, Smartbands & Smart Rings" + MARKE,
+        "Fitness-Tracker, Smartbands und Smart Rings mit Herzfrequenz, Schrittzähler und Schlaf-Tracking. " + GRATIS, """
+<h2>Fitness-Tracker, Smartband oder Smart Ring: was passt?</h2>
+<ul>
+<li><strong>Smartband:</strong> Ein schlankes Armband mit kleinem Display, das Schritte, Puls und Benachrichtigungen zeigt. Es läuft oft länger mit einer Ladung als eine Smartwatch, weil Funktionen und Display schlichter sind.</li>
+<li><strong>Smart Ring:</strong> Der Ring sitzt am Finger und misst zum Beispiel Puls und Schlaf. Die richtige Ringgrösse ist wichtig: Miss den Fingerumfang am besten am Abend und vergleiche mit der Grössentabelle auf der Produktseite.</li>
+<li><strong>Funktionen:</strong> Schrittzähler, Herzfrequenz, Schlaf-Tracking und Sportmodi sind üblich; manche Modelle zeigen Anrufe an oder steuern Musik. Ein eigenes GPS haben nur einzelne Modelle.</li>
+<li><strong>App und Kompatibilität:</strong> Die Daten laufen über eine App auf dem Handy. Prüfe, ob sie für Android, iOS oder beides gedacht ist.</li>
+<li><strong>Tragekomfort:</strong> Für die Nacht zählen ein weiches Band und ein flaches Gehäuse, für den Sport ein festes, atmungsaktives Band. Ein Wasserschutz wie IP67 schützt vor Spritzwasser, nicht automatisch beim Schwimmen.</li>
+</ul>
+<h3>Was sagen die Messwerte aus?</h3>
+<p>Die Sensoren liefern Richtwerte für Alltag und Training, ein medizinisches Messgerät sind sie nicht; bei gesundheitlichen Fragen wende dich an eine Ärztin oder einen Arzt. Wer mehr Funktionen will, schaut bei den <a href="/collections/smartwatches">Smartwatches</a> vorbei, passende Bänder gibt es bei den <a href="/collections/uhrenarmbaender-smartwatch">Smartwatch-Armbändern</a>.</p>
+""")
+
+eintrag("uhrenarmbaender-smartwatch", "Uhrenarmbänder & Smartwatch-Armbänder" + MARKE,
+        "Ersatzarmbänder aus Silikon, Leder, Metall und Nylon für Uhren und Smartwatches. Bandbreite messen, passend wählen. " + GRATIS, """
+<h2>Uhrenarmband kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Bandbreite:</strong> Gemessen wird der Abstand zwischen den Bügeln am Uhrengehäuse in Millimetern, üblich sind zum Beispiel 18, 20 und 22 mm. Stimmt die Breite nicht, sitzt das Band nicht sauber.</li>
+<li><strong>Befestigung:</strong> Die meisten Armbänder haben Federstege, die du mit einem Federstegwerkzeug wechselst. Manche Smartwatches haben eigene Anschlüsse oder einen Schnellwechsel; dann passen nur Bänder für genau dieses Modell.</li>
+<li><strong>Material:</strong> Silikon ist weich und wasserfest, Leder fühlt sich angenehm an und braucht mehr Pflege, Metall und Edelstahl sind robust, aber schwerer, Nylon ist leicht und atmungsaktiv.</li>
+<li><strong>Länge:</strong> Miss den Umfang deines Handgelenks und vergleiche ihn mit der Längenangabe des Artikels.</li>
+<li><strong>Hautverträglichkeit:</strong> Wer auf Metalle empfindlich reagiert, wählt Silikon oder Textil. Angaben zu Nickelfreiheit stehen nur dort, wo der Lieferant sie macht.</li>
+</ul>
+<h3>Wie messe ich die Bandbreite?</h3>
+<p>Lege ein Lineal zwischen die beiden Bügel, an denen das Band befestigt ist, und lies den Abstand in Millimetern ab. Die passenden Uhren findest du bei den <a href="/collections/smartwatches">Smartwatches</a>, Ladekabel und Hüllen im <a href="/collections/smartwatch-zubehoer">Smartwatch-Zubehör</a>.</p>
+""")
+
+# ───────────────────────── Bild, Ton, Raum ─────────────────────────
+eintrag("beamer-heimprojektoren", "Mini-Beamer & Heimprojektoren kaufen" + MARKE,
+        "Mini-Beamer und Heimprojektoren mit WLAN, HDMI oder Handy-Anschluss. Worauf du bei Helligkeit und Auflösung achtest. " + GRATIS, """
+<h2>Mini-Beamer kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Helligkeit:</strong> Die Helligkeit wird in Lumen angegeben. Achte darauf, ob der Wert in ANSI-Lumen genannt ist: Bei einfachen Geräten sind Werte ohne diesen Zusatz nicht vergleichbar und fallen oft höher aus. Im abgedunkelten Raum reichen kleine Werte, bei Tageslicht braucht es deutlich mehr Helligkeit.</li>
+<li><strong>Auflösung:</strong> Entscheidend ist die native Auflösung des Geräts. «Unterstützt 1080p» heisst nur, dass das Gerät ein solches Signal annimmt; die Bildschärfe hängt von der tatsächlichen Auflösung ab.</li>
+<li><strong>Bildgrösse und Abstand:</strong> Je weiter der Beamer von der Wand steht, desto grösser wird das Bild. Angaben zu Bilddiagonale und Abstand stehen beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Bild einrichten:</strong> Mit Fokus und Trapezkorrektur stellst du das Bild scharf und gleichst eine schräge Ausrichtung aus; ob das automatisch oder von Hand geschieht, unterscheidet sich je nach Modell.</li>
+<li><strong>Anschlüsse:</strong> HDMI und USB für Zuspieler, WLAN oder Bildschirmspiegelung fürs Handy. Die Spiegelung funktioniert je nach Handy und Beamer unterschiedlich gut, per Kabel ist die Verbindung meist zuverlässiger.</li>
+<li><strong>Ton und Lüfter:</strong> Mini-Beamer haben kleine Lautsprecher und einen hörbaren Lüfter. Für Filmabende lohnen sich externe <a href="/collections/bluetooth-lautsprecher-boxen">Lautsprecher</a>.</li>
+</ul>
+<h3>Brauche ich eine Leinwand?</h3>
+<p>Eine helle, glatte Wand genügt für den Anfang. Eine Leinwand bringt mehr Kontrast und ein gleichmässigeres Bild, besonders bei Tageslicht. Mehr zur Auswahl findest du bei den <a href="/collections/beamer-heimkino">Beamern und Heimkino</a> und bei <a href="/collections/streaming-hdmi-adapter">TV-Boxen und HDMI-Adaptern</a>.</p>
+""")
+
+eintrag("luftbefeuchter-raumbefeuchter", "Luftbefeuchter: Ultraschall, USB & Nachtlicht" + MARKE,
+        "Luftbefeuchter für Schreibtisch und Zimmer: Ultraschall-Vernebler mit Nachtlicht oder USB. Tank und Pflege. " + GRATIS, """
+<h2>Luftbefeuchter kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Funktionsweise:</strong> Die meisten Modelle sind Ultraschall-Vernebler: Eine schwingende Membran macht aus Wasser kühlen Nebel. Solche Geräte arbeiten leise und brauchen wenig Strom.</li>
+<li><strong>Tankgrösse:</strong> Kleine Geräte mit rund 300 ml eignen sich für Schreibtisch und Nachttisch, Geräte mit mehreren Litern für grössere Zimmer. Die Laufzeit hängt von Tankinhalt und Nebelstufe ab.</li>
+<li><strong>Raumgrösse:</strong> Die Herstellerangabe zur Fläche ist ein Richtwert. Ein kleiner USB-Vernebler befeuchtet nicht ein ganzes Wohnzimmer.</li>
+<li><strong>Lautstärke und Licht:</strong> Fürs Schlafzimmer zählen niedrige Geräuschwerte und ein Nachtlicht, das sich ausschalten lässt.</li>
+<li><strong>Sicherheit:</strong> Eine Abschaltautomatik bei leerem Tank schützt das Gerät.</li>
+<li><strong>Wasser:</strong> Hartes Leitungswasser kann bei Ultraschallgeräten weissen Kalkstaub in die Raumluft bringen. Entkalktes oder gefiltertes Wasser mindert das.</li>
+<li><strong>Zubehör:</strong> Ersatzfilter und Ersatzteile passen nur zu dem Gerät, das in der Artikelbezeichnung genannt ist.</li>
+</ul>
+<h3>Wie pflege ich einen Luftbefeuchter?</h3>
+<p>Wechsle das Wasser täglich und leere und trockne den Tank, wenn du das Gerät nicht benutzt. In stehendem Wasser vermehren sich Keime und Kalk setzt sich ab. Reinige Tank und Vernebler regelmässig nach der Anleitung des Geräts.</p>
+<h3>Welche Luftfeuchtigkeit ist angenehm?</h3>
+<p>Als angenehm gelten meist 40 bis 60 Prozent relative Luftfeuchtigkeit. Ein kleines Hygrometer zeigt dir den Wert; zu feuchte Luft kann Schimmel fördern, deshalb lässt du das Gerät nicht dauerhaft auf hoher Stufe laufen. Duftöle gehören nur in Geräte mit Aroma-Funktion, siehe <a href="/collections/aroma-diffuser-duftlampen">Aroma-Diffusoren</a>.</p>
+""")
+
+eintrag("aroma-diffuser-duftlampen", "Aroma-Diffusor & Duftlampen kaufen" + MARKE,
+        "Aroma-Diffusoren, Ultraschall-Vernebler und Duftlampen mit Licht und Timer. Tank, Öle und Pflege im Überblick. " + GRATIS, """
+<h2>Aroma-Diffusor kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Bauart:</strong> Ultraschall-Diffusoren vernebeln Wasser mit einigen Tropfen Duftöl, Duftlampen erwärmen das Öl. Welche Bauart ein Artikel hat, steht in der Beschreibung.</li>
+<li><strong>Tank, Timer, Abschaltung:</strong> Ein grösserer Tank und eine wählbare Laufzeit erleichtern den Alltag, eine Abschaltautomatik bei leerem Tank schützt das Gerät.</li>
+<li><strong>Licht und Lautstärke:</strong> Viele Modelle haben ein Stimmungslicht, das sich dimmen oder ausschalten lässt. Fürs Schlafzimmer ist ein leiser Betrieb wichtig.</li>
+<li><strong>Öle:</strong> Verwende nur Öle und Mengen, die laut Anleitung für dein Gerät gedacht sind. Zu viel Öl oder ungeeignete Öle können Kunststoff und Membran angreifen.</li>
+<li><strong>Kinder und Tiere:</strong> Ätherische Öle sind für Kleinkinder und Haustiere, besonders Katzen, nicht unbedenklich. Stelle den Diffusor ausser Reichweite, lüfte regelmässig und frage im Zweifel bei der Tierärztin oder beim Kinderarzt nach.</li>
+<li><strong>Pflege:</strong> Leere den Tank nach dem Gebrauch, wische ihn trocken und entkalke ihn nach der Anleitung.</li>
+</ul>
+<h3>Ist ein Aroma-Diffusor dasselbe wie ein Luftbefeuchter?</h3>
+<p>Nicht ganz. Beide vernebeln Wasser, ein Diffusor ist aber für Duftöle gedacht und hat meist einen kleinen Tank. Ein <a href="/collections/luftbefeuchter-raumbefeuchter">Luftbefeuchter</a> bringt mehr Wasser in die Raumluft und hat keine Aroma-Funktion, wenn sie nicht ausdrücklich genannt ist. Mischgeräte «mit Befeuchter» gibt es ebenfalls; die Beschreibung des Artikels nennt, was sie können.</p>
+""")
+
+# ───────────────────────── Küche ─────────────────────────
+eintrag("kuechengeraete-alle", "Küchengeräte: Mixer, Fritteuse, Toaster & mehr" + MARKE,
+        "Küchengeräte im Überblick: Mixer, Entsafter, Heissluftfritteusen, Reiskocher, Toaster und Waffeleisen. " + GRATIS, """
+<h2>Küchengeräte im Überblick</h2>
+<ul>
+<li><a href="/collections/mixer-entsafter-zerkleinerer">Mixer, Entsafter &amp; Zerkleinerer</a>: für Smoothies, Saft, Teig und Hackfleisch.</li>
+<li><a href="/collections/wasserkocher-kaffeemaschinen">Wasserkocher &amp; Kaffeemaschinen</a>: Heisswasser, Filterkaffee und Mühlen.</li>
+<li><a href="/collections/fritteusen-kochfelder-oefen">Fritteusen, Kochfelder &amp; Öfen</a>: Heissluftfritteusen, Induktionskochfelder und Tischherde.</li>
+<li><a href="/collections/reiskocher-dampfgarer">Reiskocher &amp; Dampfgarer</a>: dazu Eierkocher und elektrische Kochtöpfe.</li>
+<li><a href="/collections/waffeleisen-sandwichmaker-toaster">Waffeleisen, Sandwichmaker &amp; Toaster</a>: fürs Frühstück und für Snacks.</li>
+<li><a href="/collections/nudel-eis-snackmaschinen">Nudel-, Eis- &amp; Snackmaschinen</a>: Pasta, Eis, Popcorn und Zuckerwatte.</li>
+<li><a href="/collections/kuechengeraete-weitere">Weitere Küchengeräte</a> und <a href="/collections/kuechengeraete-zubehoer">Zubehör für Küchengeräte</a>.</li>
+</ul>
+<h3>Worauf du bei Küchengeräten achten kannst</h3>
+<ul>
+<li><strong>Leistung und Fassungsvermögen:</strong> Watt und Liter stehen beim Artikel, soweit der Lieferant sie nennt. Davon hängt ab, für wie viele Personen ein Gerät reicht.</li>
+<li><strong>Material:</strong> Teile mit Lebensmittelkontakt bestehen häufig aus Edelstahl, Glas oder Kunststoff. Es zählt die Materialangabe der Produktseite.</li>
+<li><strong>Reinigung:</strong> Abnehmbare Teile sind einfacher zu putzen. Ob sie spülmaschinenfest sind, steht nur dort, wo der Lieferant es angibt.</li>
+<li><strong>Strom und Stecker:</strong> Die Steckerform nennt die Produktseite; Schweizer Steckdosen nehmen den Euro-Flachstecker (Typ C).</li>
+<li><strong>Sicherheit:</strong> Lies vor dem ersten Einsatz die Anleitung und stelle Geräte mit Heizelement auf eine ebene, hitzefeste Fläche.</li>
+</ul>
+""")
+
+eintrag("mixer-entsafter-zerkleinerer", "Mixer, Entsafter & Zerkleinerer kaufen" + MARKE,
+        "Standmixer, Stabmixer, tragbare Entsafter, Zerkleinerer und Fleischwölfe. Netz oder Akku, Leistung und Pflege. " + GRATIS, """
+<h2>Mixer, Entsafter und Zerkleinerer: worauf es ankommt</h2>
+<ul>
+<li><strong>Netz oder Akku:</strong> Tragbare Mixer und Entsafter mit USB-Ladefunktion sind klein und für unterwegs gedacht. Mit weniger Leistung als Geräte mit Netzstecker eignen sie sich vor allem für weiche Zutaten und kleine Mengen.</li>
+<li><strong>Leistung und Fassung:</strong> Mehr Watt bedeuten mehr Kraft für Eis oder harte Zutaten. Die Becher- oder Behältergrösse bestimmt, wie viel du auf einmal zubereitest.</li>
+<li><strong>Klingen und Sicherheit:</strong> Schalte das Gerät nur mit aufgesetztem Deckel oder Aufsatz ein und fasse die Klingen beim Reinigen vorsichtig an. Ziehe vorher den Stecker oder schalte das Gerät aus.</li>
+<li><strong>Entsafter und Aufsätze:</strong> Zitruspressen-Aufsätze passen nur zu bestimmten Küchenmaschinen; die Beschreibung des Artikels nennt, zu welchen.</li>
+<li><strong>Fleischwolf:</strong> Teile aus Edelstahl lassen sich gut reinigen. Zerlege den Wolf nach dem Gebrauch sofort und wasche alle Teile, die mit rohem Fleisch in Berührung kamen.</li>
+</ul>
+<h3>Kann ich heisse Flüssigkeiten in einen tragbaren Mixer füllen?</h3>
+<p>Davon raten Hersteller bei tragbaren, geschlossenen Mixbechern in der Regel ab: Heisse Flüssigkeiten erzeugen Druck, der den Deckel lösen kann. Verwende kalte oder lauwarme Zutaten und lies die Anleitung. Mehr zum Thema findest du bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a>.</p>
+""")
+
+eintrag("fritteusen-kochfelder-oefen", "Fritteusen, Heissluftfritteusen & Kochfelder" + MARKE,
+        "Heissluftfritteusen, Fritteusen, Induktionskochfelder und Tischherde für Küche und Arbeitsplatte. " + GRATIS, """
+<h2>Fritteuse, Heissluftfritteuse und Kochfeld: worauf es ankommt</h2>
+<ul>
+<li><strong>Fassungsvermögen:</strong> Heissluftfritteusen werden in Litern angegeben. Kleine Modelle bis etwa 3 Liter passen für ein bis zwei Personen, für Familien sind Geräte ab etwa 5 Liter praktischer.</li>
+<li><strong>Heissluft oder Öl:</strong> Heissluftfritteusen garen mit heisser, bewegter Luft und brauchen wenig oder kein Öl. Fritteusen mit Öl brauchen mehr Öl und mehr Aufsicht.</li>
+<li><strong>Leistung und Temperatur:</strong> Mehr Watt heizen schneller auf. Eine einstellbare Temperatur und ein Timer erleichtern das Garen; bei Ölfritteusen ist eine Temperaturkontrolle wichtig.</li>
+<li><strong>Reinigung:</strong> Abnehmbare Körbe und eine Antihaftbeschichtung erleichtern das Putzen. Scharfe Reiniger und harte Schwämme schaden der Beschichtung.</li>
+<li><strong>Induktionskochfeld:</strong> Es funktioniert nur mit Töpfen und Pfannen mit magnetischem Boden. Halte einen Magneten an den Boden, um dein Geschirr zu testen.</li>
+<li><strong>Sicherheit:</strong> Stelle das Gerät auf eine ebene, hitzefeste Fläche, lass Abstand zur Wand und lass heisses Öl nie unbeaufsichtigt. Giesse kein Wasser in heisses Öl.</li>
+</ul>
+<h3>Was kann ich in einer Heissluftfritteuse zubereiten?</h3>
+<p>Pommes, Gemüse, Poulet, aufgewärmte Reste und vieles mehr; die Zeiten und Temperaturen stehen in der Anleitung des Geräts. Weitere Geräte für die Küche findest du bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a>.</p>
+""")
+
+eintrag("reiskocher-dampfgarer", "Reiskocher, Dampfgarer & Eierkocher" + MARKE,
+        "Reiskocher, Dampfgarer, Eierkocher und elektrische Kochtöpfe für Reis, Eintöpfe, Eier und Dampfgaren. " + GRATIS, """
+<h2>Reiskocher, Dampfgarer und Eierkocher: worauf es ankommt</h2>
+<ul>
+<li><strong>Fassungsvermögen:</strong> Reiskocher geben das Volumen in Litern oder in Tassen an. Für ein bis zwei Personen genügen kleine Modelle, für Familien lohnt sich ein grösserer Topf. Bei Eierkochern zählt die Zahl der Eier, die gleichzeitig Platz haben.</li>
+<li><strong>Funktionen:</strong> Warmhalten, Timer und Abschaltautomatik machen den Alltag einfacher. Multifunktionstöpfe schmoren oder dämpfen; welche Programme ein Gerät hat, steht beim Artikel.</li>
+<li><strong>Topf und Einsatz:</strong> Antihaftbeschichtete Töpfe sind leicht zu reinigen, vertragen aber keine Metalllöffel. Dämpfeinsätze nehmen Gemüse oder Fisch auf.</li>
+<li><strong>Mikrowellen-Eierkocher:</strong> Diese Modelle brauchen keinen eigenen Strom, sondern laufen in der Mikrowelle. Stelle Leistung und Zeit nach der Anleitung ein, damit die Eier nicht platzen.</li>
+<li><strong>Sicherheit:</strong> Heisser Dampf kann verbrühen. Öffne den Deckel vorsichtig, stelle das Gerät auf eine ebene, hitzefeste Fläche und beachte die Füllmarkierung.</li>
+</ul>
+<h3>Was kann ich sonst noch kochen?</h3>
+<p>Je nach Modell auch Suppe, Eintopf oder Porridge; die Programme nennt die Beschreibung des Artikels. Mehr Auswahl bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a>.</p>
+""")
+
+eintrag("waffeleisen-sandwichmaker-toaster", "Waffeleisen, Sandwichmaker & Toaster" + MARKE,
+        "Waffeleisen, Sandwichmaker, Toaster und Pancake-Maker fürs Frühstück und für Snacks. Platten, Leistung und Pflege. " + GRATIS, """
+<h2>Waffeleisen, Sandwichmaker und Toaster: worauf es ankommt</h2>
+<ul>
+<li><strong>Platten:</strong> Antihaftbeschichtete Platten lösen Teig und Käse leichter. Manche Geräte haben Wechselplatten für Waffeln, Sandwiches oder Pancakes; ob sie dabei sind, steht beim Artikel.</li>
+<li><strong>Leistung und Temperatur:</strong> Mehr Watt heizen schneller auf, eine Kontrollleuchte zeigt, wann das Gerät bereit ist. Eine Temperaturregelung hilft, Waffeln gleichmässig zu bräunen.</li>
+<li><strong>Gusseisen:</strong> Gusseisen-Waffeleisen speichern Wärme gut, sind aber schwer. Pflege sie nach der Anleitung, meist nicht in der Spülmaschine und nach dem Waschen sofort getrocknet, damit nichts rostet.</li>
+<li><strong>Platzbedarf:</strong> Prüfe Masse und Gewicht; ein Gerät, das sich aufrecht verstauen lässt, spart Platz im Schrank.</li>
+<li><strong>Sicherheit:</strong> Die Platten werden sehr heiss. Lass das Gerät nach dem Gebrauch abkühlen, bevor du es reinigst, und nimm nur Holz- oder Silikonwerkzeug, damit die Beschichtung heil bleibt.</li>
+</ul>
+<h3>Wie reinige ich ein Waffeleisen?</h3>
+<p>Ziehe den Stecker, lass die Platten abkühlen und wische sie mit einem feuchten Tuch ab. Verwende keine Metallbürsten und keine scharfen Reiniger, damit die Antihaftbeschichtung bleibt. Mehr Auswahl bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a>.</p>
+""")
+
+eintrag("nudel-eis-snackmaschinen", "Nudel-, Eis- & Snackmaschinen kaufen" + MARKE,
+        "Nudelmaschinen, Eismaschinen, Brotbackautomaten, Popcorn- und Zuckerwattemaschinen für zu Hause. " + GRATIS, """
+<h2>Nudel-, Eis- und Snackmaschinen: worauf es ankommt</h2>
+<ul>
+<li><strong>Nudelmaschinen:</strong> Manuelle Maschinen rollen den Teig aus und schneiden ihn in Streifen, elektrische Nudelbereiter übernehmen auch das Kneten. Teigdicke und Aufsätze nennt der Artikel. Reinige manuelle Maschinen trocken mit einer Bürste, nicht unter Wasser.</li>
+<li><strong>Eismaschinen:</strong> Viele einfache Modelle brauchen einen Behälter, der vorher mehrere Stunden im Gefrierfach kühlen muss; das gilt auch für Platten bei Eisrollen. Plane die Zeit ein. Handkurbel-Modelle laufen ohne Strom.</li>
+<li><strong>Brotbackautomat und Pizzamaschine:</strong> Programme, Gärfunktion und Füllmenge bestimmen, was du backen kannst.</li>
+<li><strong>Popcorn und Zuckerwatte:</strong> Für Popcorn brauchst du Mais zum Poppen, für Zuckerwatte feinen Zucker. Verwende nur, was die Anleitung des Geräts erlaubt.</li>
+<li><strong>Lebensmittelkontakt:</strong> Achte auf die Materialangabe der Teile, die mit Lebensmitteln in Berührung kommen.</li>
+</ul>
+<h3>Wo finde ich weitere Geräte?</h3>
+<p>Weitere Geräte für Küche und Frühstück findest du bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a> und bei den <a href="/collections/waffeleisen-sandwichmaker-toaster">Waffeleisen und Toastern</a>.</p>
+""")
+
+eintrag("staubsauger-zubehoer", "Staubsauger, Saugroboter & Zubehör" + MARKE,
+        "Saugroboter mit und ohne Wischfunktion, Akku-Handstaubsauger, Fensterputzroboter und Aufsätze. " + GRATIS, """
+<h2>Staubsauger und Saugroboter: worauf es ankommt</h2>
+<ul>
+<li><strong>Saugroboter oder Handstaubsauger:</strong> Saugroboter nehmen dir das tägliche Saugen auf glatten Böden und niedrigen Teppichen ab. Für Ecken, Treppen und Polster bleibt ein Handstaubsauger praktisch.</li>
+<li><strong>Akku und Laufzeit:</strong> Die Laufzeit hängt von der Saugstufe ab. Viele Saugroboter fahren bei leerem Akku selbständig zur Ladestation zurück, Akku-Handstaubsauger schalten sich ab.</li>
+<li><strong>Saugkraft:</strong> Die Angabe in Pascal (Pa) lässt sich zwischen Geräten nur bedingt vergleichen; Bürstenform, Filter und Bodenart zählen mit.</li>
+<li><strong>Wischfunktion:</strong> Saug- und Wischroboter ziehen ein feuchtes Tuch mit. Das hält glatte Böden sauber, ersetzt bei starker Verschmutzung aber kein gründliches Wischen.</li>
+<li><strong>Behälter und Filter:</strong> Ein grösserer Staubbehälter wird seltener geleert. Filter müssen je nach Nutzung gereinigt oder ersetzt werden.</li>
+<li><strong>Zubehör:</strong> Aufsätze und Bürsten passen nur, wenn der Anschlussdurchmesser stimmt; häufig sind es 32 oder 35 mm.</li>
+</ul>
+<h3>Wie bereite ich den Boden für einen Saugroboter vor?</h3>
+<p>Räume Kabel, Socken und lose Teile weg und schliesse Türen zu Bereichen, die der Roboter meiden soll. Hohe Schwellen und dicke Teppiche überwinden nicht alle Modelle. Setze einen Fensterputzroboter nur mit befestigter Sicherungsleine ein, sofern das Modell eine hat. Weitere Geräte findest du bei den <a href="/collections/haushaltsgeraete">Haushaltsgeräten</a>.</p>
+""", kopf_alt="<p>Staubsauger &amp; Zubehör aus unserem Sortiment.</p>",
+        kopf_neu="<p>Staubsauger, Saugroboter mit und ohne Wischfunktion, Akku-Handstaubsauger, Fensterputzroboter und Aufsätze für die Reinigung.</p>")
+
+eintrag("waesche-buegeln-fusselentferner", "Wäschepflege: Dampfglätter, Wäschekörbe & mehr" + MARKE,
+        "Dampfglätter, Reisebügeleisen, Fusselentferner, Wäschekörbe und Wäscheständer für die Wäschepflege. " + GRATIS, """
+<h2>Wäschepflege: Dampfglätter, Reisebügeleisen und Co.</h2>
+<ul>
+<li><strong>Dampfglätter und Reisebügeleisen:</strong> Handliche Geräte glätten Hemden und Blusen schnell und brauchen weniger Platz als ein Bügelbrett. Beachte das Pflegeetikett im Kleidungsstück: Empfindliche Stoffe wie Seide oder Kunstfasern vertragen nicht jede Temperatur.</li>
+<li><strong>Wassertank und Aufheizzeit:</strong> Ein grösserer Tank dampft länger, ein kleiner Tank ist leichter. Die Aufheizzeit steht beim Artikel, soweit der Lieferant sie nennt. Bei hartem Leitungswasser hilft entkalktes Wasser gegen Kalkflecken.</li>
+<li><strong>Fusselentferner:</strong> Elektrische Modelle schneiden Knötchen vom Stoff. Prüfe Akku oder USB-Ladung, Auffangbehälter und Klingenschutz und gehe bei zarten Strickstoffen vorsichtig vor.</li>
+<li><strong>Faltbare Waschmaschine und Wäschetrockner:</strong> Kleine, faltbare Geräte für wenig Wäsche, auf Reisen oder beim Camping. Prüfe Fassungsvermögen und Stromversorgung; sie ersetzen keine Haushaltsmaschine.</li>
+<li><strong>Wäsche aufbewahren:</strong> Wäschekörbe, Wäschesäcke und Leinen gibt es in verschiedenen Materialien; Masse und Tragkraft stehen beim Artikel.</li>
+</ul>
+""")
+
+# ───────────────────────── Sicherheit, Drohnen, Tracker ─────────────────────────
+eintrag("kameradrohnen-quadrocopter", "Drohnen mit Kamera kaufen: Mini, faltbar, FPV" + MARKE,
+        "Drohnen mit Kamera: faltbare Mini-Drohnen, Quadrocopter und FPV-Modelle. Worauf du bei Flugzeit und Kamera achtest. " + GRATIS, """
+<h2>Drohne kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Einstieg:</strong> Mini-Drohnen sind leicht zu fliegen und verzeihen Fehler. Modelle mit Höhenhaltung und Rotorschutz eignen sich für Anfänger. Übe zuerst im Freien bei Windstille.</li>
+<li><strong>Kamera:</strong> Die Auflösung ist nur ein Teil der Bildqualität, Bildstabilisierung, Sensor und Licht zählen mit. Prüfe, ob das Bild live aufs Handy oder auf den Bildschirm der Fernsteuerung kommt.</li>
+<li><strong>Flugzeit:</strong> Ein Akku reicht bei kleinen Drohnen oft nur für wenige Minuten. Wer länger fliegen will, plant einen Ersatzakku ein.</li>
+<li><strong>Steuerung:</strong> Mit Handy-App oder Fernsteuerung, teils mit Bildschirm. Die Reichweite im Datenblatt gilt unter besten Bedingungen.</li>
+<li><strong>Faltbar und Hinderniserkennung:</strong> Faltbare Modelle passen in die Tasche. Hindernissensoren helfen, ersetzen aber nicht den Sichtkontakt zur Drohne.</li>
+</ul>
+<h3>Was gilt in der Schweiz?</h3>
+<p>Für Drohnen mit Kamera gelten Registrierungs- und Betriebsregeln des Bundesamts für Zivilluftfahrt (BAZL). Dazu kommen Flugverbotszonen, zum Beispiel rund um Flughäfen, Abstände zu Menschen und der Schutz der Privatsphäre. Informiere dich vor dem ersten Flug auf der Webseite des BAZL über die aktuell gültigen Regeln. Ersatzakkus und Rotoren findest du bei <a href="/collections/drohnen-zubehoer-fpv">Drohnen-Zubehör und FPV</a>.</p>
+""")
+
+eintrag("ueberwachungskameras", "Überwachungskameras: WLAN, Nachtsicht, Akku" + MARKE,
+        "Überwachungs- und Heimkameras für Innen und Aussen: WLAN, Nachtsicht, Bewegungserkennung, Solar- und Akkubetrieb. " + GRATIS, """
+<h2>Überwachungskamera kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Strom:</strong> Kameras mit Netzteil laufen dauerhaft. Akku- und Solarmodelle lassen sich flexibel montieren, brauchen aber Aufladung oder genügend Sonne.</li>
+<li><strong>WLAN:</strong> Viele WLAN-Kameras funken nur im 2,4-GHz-Band. Prüfe, ob dein Router dieses Band anbietet und ob die Kamera am vorgesehenen Ort noch guten Empfang hat.</li>
+<li><strong>Bild und Nachtsicht:</strong> Auflösung, zum Beispiel 1080p oder 2K, und Nachtsicht bestimmen, was bei Dunkelheit erkennbar ist.</li>
+<li><strong>Speicher:</strong> Aufnahmen werden je nach Modell auf einer microSD-Karte oder in einem Cloud-Konto gespeichert. Ob Cloud-Speicher kostet, entscheidet der Anbieter der Kamera-App; prüfe das vor dem Kauf in der App.</li>
+<li><strong>Funktionen:</strong> Bewegungserkennung mit Benachrichtigung, Schwenk-Neige-Funktion, Gegensprechfunktion und Auto-Tracking.</li>
+<li><strong>Attrappen:</strong> Kamera-Attrappen nehmen nichts auf und dienen nur der Abschreckung.</li>
+</ul>
+<h3>Was ist beim Datenschutz zu beachten?</h3>
+<p>Richte die Kamera nur auf dein eigenes Grundstück oder deine Wohnung. Nachbarn, Passanten und den öffentlichen Raum solltest du nicht filmen, und Besucher sollten über die Kamera informiert sein, etwa mit einem Hinweisschild. Dazu passen <a href="/collections/tuerklingeln-tuerspione">Türklingeln und Türspione</a> sowie <a href="/collections/alarm-sensoren-melder">Alarm und Sensoren</a>.</p>
+""")
+
+eintrag("gps-tracker-ortung", "GPS-Tracker & Anti-Verlust-Tracker kaufen" + MARKE,
+        "Bluetooth-Anti-Verlust-Tracker, Fahrzeug-Tracker und GPS-Ortungsgeräte für Schlüssel, Auto und Haustiere. " + GRATIS, """
+<h2>GPS-Tracker oder Anti-Verlust-Tracker: was ist der Unterschied?</h2>
+<ul>
+<li><strong>Bluetooth-Tracker:</strong> Diese Tracker melden sich nur in Bluetooth-Reichweite beim Handy, meist einige Meter, und lassen einen Ton erklingen. Ausserhalb der Reichweite hilft nur ein Netz anderer Geräte, falls Gerät und App es unterstützen.</li>
+<li><strong>GPS-Tracker mit SIM:</strong> Diese Modelle bestimmen den Standort per Satellit und senden ihn über Mobilfunk an die App. Dafür braucht es meist eine SIM-Karte mit Datentarif. Ob eine SIM nötig ist, steht beim Artikel, soweit der Lieferant es nennt.</li>
+<li><strong>Mobilfunknetz:</strong> Prüfe, welche Mobilfunkstandards das Gerät nutzt. Ältere Netze wie 2G sind in der Schweiz weitgehend abgeschaltet.</li>
+<li><strong>Akku:</strong> Je öfter ein Tracker den Standort meldet, desto früher ist der Akku leer.</li>
+<li><strong>Einsatz:</strong> Für Fahrzeug, Haustier, Gepäck oder Schlüssel zählen Befestigung (Halsband, Magnet, Anhänger), Grösse und Wasserschutz.</li>
+</ul>
+<h3>Was ist beim Orten von Personen zu beachten?</h3>
+<p>Orte nur Dinge, die dir gehören, und Personen nur mit deren Wissen und Einverständnis. Das heimliche Orten erwachsener Personen ist in der Regel unzulässig; Kinder sollten altersgerecht informiert werden. Weitere Sicherheitsartikel findest du bei <a href="/collections/ueberwachungskameras">Überwachungskameras</a> und <a href="/collections/alarm-sensoren-melder">Alarm und Sensoren</a>.</p>
+""")
+
+# ───────────────────────── Hub ─────────────────────────
+eintrag("elektronik-technik", None,
+        "Elektronik online kaufen: Powerbanks, Kopfhörer, Smartwatches, Drohnen, Beamer und mehr. Kompatibilität prüfen. " + GRATIS, """
+<h2>Elektronik im Überblick</h2>
+<ul>
+<li><a href="/collections/handy-zubehoer">Handy &amp; Laden</a>: Powerbanks, Ladegeräte, kabelloses Laden, Kabel und Halter.</li>
+<li><a href="/collections/kopfhoerer-audio">Kopfhörer &amp; Audio</a>: Kopfhörer, Ohrhörer, Bluetooth-Lautsprecher und Mikrofone.</li>
+<li><a href="/collections/smartwatches-wearables">Smartwatches &amp; Wearables</a>: Smartwatches, Fitness-Tracker und Armbänder.</li>
+<li><a href="/collections/drohnen-kameras">Kamera, Foto &amp; Drohnen</a>: Drohnen, Action-Kameras und Foto-Zubehör.</li>
+<li><a href="/collections/beamer-heimkino">TV, Beamer &amp; Streaming</a>: Mini-Beamer, Heimkino und HDMI-Adapter.</li>
+<li><a href="/collections/gaming">Gaming &amp; VR</a>: Gamepads, Konsolen-Zubehör und VR-Brillen.</li>
+<li><a href="/collections/pc-homeoffice">PC &amp; Computer</a>: Tastaturen, Mäuse, USB-Sticks, SSD und USB-Hubs.</li>
+<li><a href="/collections/ueberwachungskameras">Sicherheit &amp; Überwachung</a>: Kameras, Türklingeln, Alarm und GPS-Tracker.</li>
+<li><a href="/collections/solar-energie">Strom, Batterien &amp; Solar</a>: Batterien, Akku-Ladegeräte und Solar-Ladegeräte.</li>
+<li><a href="/collections/smart-home-gadgets">Smart Home &amp; smarte Gadgets</a>.</li>
+<li><a href="/collections/elektronik-nach-anschluss">Elektronik nach Anschluss</a>: Bluetooth, WLAN, USB-C, HDMI und AUX.</li>
+</ul>
+<h3>Kompatibilität prüfen</h3>
+<p>Elektronik ist nur dann praktisch, wenn Anschluss, Stecker und Gerät zusammenpassen. Prüfe vor dem Kauf den Anschluss am Gerät, zum Beispiel USB-C, HDMI oder die 3,5-mm-Klinke, die Steckerform und die genannten kompatiblen Geräte. Schweizer Steckdosen nehmen den Euro-Flachstecker (Typ C). Wo der Lieferant eine Angabe nicht macht, schreiben wir sie auch nicht dazu; auf der Produktseite steht, was bekannt ist.</p>
+""")
+
+
+# ───────────────────────── Batch 2 (PC, Speicher, Strom, Sicherheit, Kamera) ─────────────────────────
+eintrag("tastaturen", "Tastaturen: mechanisch, Bluetooth & Sets" + MARKE,
+        "Tastaturen für Computer, Laptop und Tablet: mechanisch, kabellos, mit Beleuchtung oder als Set mit Maus. " + GRATIS, """
+<h2>Tastatur kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Mechanisch oder Membran:</strong> Mechanische Tastaturen haben pro Taste einen eigenen Schalter und fühlen sich präziser an, sie sind meist lauter und schwerer. Membran- und Silikon-Tastaturen sind leise und leicht.</li>
+<li><strong>Schaltertyp:</strong> Bei mechanischen Modellen unterscheidet man lineare Schalter (gleichmässig, oft «rot» genannt), taktile Schalter (spürbarer Druckpunkt, oft «braun») und klickende Schalter (hörbarer Klick, oft «blau»). Hot-Swap-Modelle erlauben den Schalterwechsel ohne Löten.</li>
+<li><strong>Grösse und Layout:</strong> Kompakte Tastaturen mit 87 oder weniger Tasten sparen Platz, lassen aber oft den Ziffernblock weg. Beschriftung und Layout, zum Beispiel QWERTZ oder QWERTY, nennt der Artikel, soweit der Lieferant sie angibt.</li>
+<li><strong>Verbindung:</strong> Per Kabel gibt es keine Verzögerung und keinen Akku. Bluetooth verbindet sich ohne Empfänger mit Tablet und Laptop, 2,4-GHz-Funk braucht einen USB-Empfänger und ist meist stabil. Manche Modelle merken sich mehrere Geräte.</li>
+<li><strong>Beleuchtung und Akku:</strong> Hintergrundbeleuchtung verkürzt die Akkulaufzeit, lässt sich aber bei vielen Modellen dimmen oder abschalten.</li>
+</ul>
+<h3>Tastatur-Maus-Set oder einzeln?</h3>
+<p>Sets sind praktisch fürs Büro, weil beide Geräte über einen Empfänger laufen. Wer viel schreibt oder spielt, wählt Tastatur und <a href="/collections/computer-maeuse">Maus</a> besser einzeln. Für Tablets gibt es Bluetooth-Tastaturen mit Halterung. Mehr zum Arbeitsplatz bei <a href="/collections/pc-homeoffice">PC &amp; Homeoffice</a>.</p>
+""")
+
+eintrag("computer-maeuse", "Computer-Mäuse: kabellos, Gaming & Bluetooth" + MARKE,
+        "Kabellose und kabelgebundene Mäuse für Büro, Laptop und Gaming: Bluetooth, Funk, Vertikalmäuse und Trackball. " + GRATIS, """
+<h2>Computer-Maus kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Verbindung:</strong> Kabelmäuse brauchen keinen Akku und reagieren ohne Verzögerung. Funkmäuse nutzen einen USB-Empfänger, Bluetooth-Mäuse verbinden sich ohne Empfänger mit Laptop und Tablet. Manche Modelle bieten mehrere Verbindungsarten.</li>
+<li><strong>DPI:</strong> Der DPI-Wert beschreibt die Empfindlichkeit des Sensors. Höher ist nicht automatisch besser; praktisch sind einstellbare Stufen, damit du die Geschwindigkeit an Bildschirm und Aufgabe anpasst.</li>
+<li><strong>Form und Grösse:</strong> Die Maus muss gut in der Hand liegen. Vertikalmäuse halten die Hand in einer seitlichen Haltung, Trackball-Mäuse bleiben beim Bedienen an Ort und Stelle und brauchen weniger Platz.</li>
+<li><strong>Tasten:</strong> Für das Büro reichen wenige Tasten, Gaming-Mäuse haben Zusatztasten zum Belegen. Leise Modelle verzichten auf lautes Klicken.</li>
+<li><strong>Akku oder Batterie:</strong> Wiederaufladbare Mäuse laden per USB, andere laufen mit Batterien. Beleuchtung verkürzt die Laufzeit.</li>
+</ul>
+<h3>Welche Maus passt zu welchem Einsatz?</h3>
+<p>Fürs Büro genügt eine leise Bluetooth- oder Funkmaus. Wer spielt, achtet auf einen präzisen Sensor und eine geringe Verzögerung, deshalb sind Kabelmodelle und Funkmodelle mit 2,4 GHz verbreitet. Passende Geräte findest du bei den <a href="/collections/tastaturen">Tastaturen</a> und bei <a href="/collections/pc-homeoffice">PC &amp; Homeoffice</a>.</p>
+""")
+
+eintrag("usb-flash-sticks", "USB-Sticks: Mini, Metall, USB 3.0 & Dual" + MARKE,
+        "USB-Sticks für Smartphone und Computer: Mini-Sticks, Metall und Holz, USB 3.0 und Dual-Stecker. Worauf du achtest. " + GRATIS, """
+<h2>USB-Stick kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Speicherplatz:</strong> Fotos und Dokumente brauchen wenig, Videos und grosse Sicherungen deutlich mehr. Die Angabe in Gigabyte (GB) steht beim Artikel; am Computer erscheint der Wert etwas tiefer als die Herstellerangabe.</li>
+<li><strong>Geschwindigkeit:</strong> USB 3.0 und neuer überträgt deutlich schneller als USB 2.0, wenn auch der Anschluss am Gerät mitspielt. Die Geschwindigkeit steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Anschluss:</strong> USB-A passt an die meisten Computer. Sticks mit USB-C-, Micro-USB- oder zwei Steckern lassen sich auch am Smartphone nutzen, sofern das Handy OTG unterstützt.</li>
+<li><strong>Dateisystem:</strong> FAT32 speichert nur Dateien bis 4 GB, für grössere Videos ist exFAT oder NTFS nötig. Formatiere den Stick bei Bedarf am Computer.</li>
+<li><strong>Bauform und Extras:</strong> Mini-Sticks bleiben im Anschluss stecken, Gehäuse aus Metall sind robust, Holz und Motive dekorativ. Modelle mit Fingerabdrucksensor oder Verschlüsselung brauchen oft zusätzliche Software; die Anforderungen nennt die Produktseite.</li>
+</ul>
+<h3>Ist ein USB-Stick ein sicheres Backup?</h3>
+<p>Nicht allein: Sticks gehen verloren oder fallen aus. Speichere wichtige Daten zusätzlich auf einer <a href="/collections/ssd-festplatten">externen Festplatte oder SSD</a>. Wirf den Stick am Computer über «Sicher entfernen» aus, sonst können Daten verloren gehen. Für Kameras und Handys gibt es <a href="/collections/speicherkarten-kartenleser">Speicherkarten und Kartenleser</a>.</p>
+""")
+
+eintrag("ssd-festplatten", "SSD & externe Festplatten: M.2, USB 3.0" + MARKE,
+        "SSD und Festplatten für Notebook, PC und Smartphone: extern, mobil oder M.2. SATA oder NVMe? Kaufberatung. " + GRATIS, """
+<h2>SSD und Festplatte kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>SSD oder HDD:</strong> SSDs haben keine beweglichen Teile, sind schneller und unempfindlicher gegen Stösse. Klassische Festplatten (HDD) bieten meist mehr Speicherplatz fürs gleiche Geld, reagieren aber empfindlich auf Erschütterungen.</li>
+<li><strong>Intern oder extern:</strong> Externe SSDs und Festplatten schliesst du per USB an und nutzt sie an mehreren Geräten. Interne Laufwerke wie M.2-SSDs sitzen im Laptop oder PC.</li>
+<li><strong>M.2 ist nur die Bauform:</strong> M.2-Laufwerke gibt es mit SATA- und mit NVMe-Schnittstelle. Der Steckplatz im Gerät muss zur Schnittstelle und zur Länge des Laufwerks passen; prüfe die Angaben deines Laptops oder Mainboards.</li>
+<li><strong>Anschluss und Tempo:</strong> Bei externen Laufwerken bestimmen die USB-Version von Laufwerk, Kabel und Anschluss gemeinsam das Tempo. Ein schnelles Laufwerk an einem langsamen Anschluss bleibt langsam.</li>
+<li><strong>Kapazität:</strong> Der angezeigte Speicherplatz liegt am Computer etwas unter der Herstellerangabe.</li>
+</ul>
+<h3>Wie sichere ich meine Daten richtig?</h3>
+<p>Kein Laufwerk hält ewig, deshalb gehören wichtige Daten an mindestens zwei Orte. Für kleine Datenmengen und den Transport reichen <a href="/collections/usb-flash-sticks">USB-Sticks</a>, für Kameras und Handys <a href="/collections/speicherkarten-kartenleser">Speicherkarten</a>. Trenne externe Laufwerke immer über «Sicher entfernen».</p>
+""")
+
+eintrag("speicherkarten-kartenleser", "Speicherkarten & Kartenleser: microSD, USB-C" + MARKE,
+        "microSD-Speicherkarten und Kartenleser mit USB-A, USB-C oder Micro-USB für Handy, Kamera und Recorder. " + GRATIS, """
+<h2>Speicherkarte und Kartenleser: worauf es ankommt</h2>
+<ul>
+<li><strong>Kartentyp:</strong> Handys und viele Kameras nutzen microSD-Karten (auch TF-Karten genannt), andere Kameras und Recorder SD-Karten in Normalgrösse. Ein Adapter macht aus einer microSD-Karte eine SD-Karte.</li>
+<li><strong>Kapazitätsklassen:</strong> SDHC-Karten fassen bis 32 GB, SDXC-Karten mehr. Dein Gerät muss die jeweilige Klasse unterstützen; das steht in dessen Anleitung.</li>
+<li><strong>Geschwindigkeit:</strong> Für Videoaufnahmen zählt die Schreibgeschwindigkeit. Für 4K-Video nennen Hersteller meist Karten der Klasse U3 oder V30. Welche Klasse die Karte hat, steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Kartenleser:</strong> Es gibt Leser mit USB-A, USB-C oder Micro-USB. Fürs Handy brauchst du einen Leser mit passendem Anschluss, und das Handy muss OTG unterstützen. Der Leser begrenzt, wie schnell Daten fliessen.</li>
+<li><strong>Aufbewahrung:</strong> Etuis schützen Karten vor Staub, Feuchtigkeit und Verlust.</li>
+</ul>
+<h3>Meine Karte wird nicht erkannt: was tun?</h3>
+<p>Prüfe, ob das Gerät die Kartenklasse unterstützt und ob die Karte richtig sitzt. Formatiere die Karte im Gerät, in dem du sie nutzen willst, aber erst nachdem du wichtige Daten gesichert hast. Zum Sichern passen <a href="/collections/ssd-festplatten">SSD und Festplatten</a> oder <a href="/collections/usb-flash-sticks">USB-Sticks</a>.</p>
+""")
+
+eintrag("usb-hubs-docks", "USB-Hubs & Docking-Stationen: USB-C, HDMI" + MARKE,
+        "USB-Hubs und Docking-Stationen für Laptop und Tablet: USB-C, HDMI, Ethernet und Kartenleser. Worauf du achtest. " + GRATIS, """
+<h2>USB-Hub und Docking-Station: worauf es ankommt</h2>
+<ul>
+<li><strong>Anschlüsse:</strong> Ein Hub vervielfacht USB-Ports. Docking-Stationen bringen zusätzlich HDMI, VGA, Ethernet (RJ45), Kartenleser und einen Ladeanschluss. Zähle, was du gleichzeitig brauchst.</li>
+<li><strong>Bildausgabe:</strong> Damit ein USB-C-Hub ein Bild auf einen Monitor bringt, muss der USB-C-Anschluss deines Geräts Bildausgabe unterstützen. Auflösung und Bildwiederholrate hängen von Hub und Gerät ab; die Angabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Stromversorgung:</strong> Stromhungrige Geräte wie Festplatten laufen an Hubs mit eigenem Netzteil zuverlässiger. Ein Power-Anschluss am Hub leitet Ladestrom an den Laptop weiter; ein Teil der Leistung bleibt dabei für den Hub selbst.</li>
+<li><strong>Geschwindigkeit:</strong> USB 3.0 ist deutlich schneller als USB 2.0. Teilen sich mehrere Geräte einen Anschluss am Laptop, teilen sie sich auch die Bandbreite.</li>
+<li><strong>Wärme:</strong> Hubs werden im Betrieb warm, besonders mit vielen Anschlüssen. Decke die Lüftungsschlitze nicht ab.</li>
+</ul>
+<h3>USB-C oder USB-A?</h3>
+<p>Das hängt vom Gerät ab: Moderne Laptops und Tablets haben oft nur USB-C, ältere Geräte USB-A. Prüfe den Anschluss deines Geräts, bevor du bestellst. Mehr zum Thema bei den Geräten <a href="/collections/usb-c-anschluss">mit USB-C-Anschluss</a> und <a href="/collections/hdmi-anschluss">mit HDMI-Anschluss</a>.</p>
+""")
+
+eintrag("webcams-uebersetzer-rechner", "Webcams, Übersetzer & Taschenrechner" + MARKE,
+        "USB-Webcams für Videokonferenzen, Sprachübersetzer, Übersetzungsstifte sowie Tisch- und Taschenrechner. " + GRATIS, """
+<h2>Webcam, Übersetzer und Rechner: worauf es ankommt</h2>
+<ul>
+<li><strong>Webcam-Auflösung:</strong> Full HD (1080p) reicht für Videokonferenzen. Mehr Auflösung hilft nur, wenn auch Software und Verbindung sie nutzen.</li>
+<li><strong>Fokus und Sichtfeld:</strong> Autofokus hält dich scharf, wenn du dich bewegst. Ein weites Sichtfeld zeigt mehr vom Raum, ein enges konzentriert sich auf dich.</li>
+<li><strong>Ton und Licht:</strong> Das eingebaute Mikrofon einer Webcam ist meist einfach gehalten. Für klaren Ton lohnt sich ein separates <a href="/collections/mikrofone-zubehoer">Mikrofon</a>; Licht von vorn verbessert das Bild.</li>
+<li><strong>Anschluss und Halterung:</strong> USB-Webcams laufen oft ohne Treiber (Plug and Play). Clip oder Stativgewinde erleichtern die Montage am Monitor.</li>
+<li><strong>Datenschutz:</strong> Eine Abdeckung oder Blende verdeckt die Linse, wenn die Kamera nicht gebraucht wird.</li>
+<li><strong>Übersetzer und Übersetzungsstifte:</strong> Prüfe, welche Sprachen unterstützt werden und ob die Übersetzung offline oder nur mit Internet läuft. Die Genauigkeit hängt von Sprache und Satz ab, bei wichtigen Texten lohnt sich ein Gegencheck.</li>
+<li><strong>Taschenrechner:</strong> Für den Alltag genügen einfache Modelle, für Schule oder Statistik zählt der Funktionsumfang.</li>
+</ul>
+""")
+
+eintrag("gaming-kopfhoerer-headsets", "Gaming-Headsets mit Mikrofon kaufen" + MARKE,
+        "Gaming-Headsets mit Mikrofon, teils mit Beleuchtung, kabelgebunden oder kabellos für PC und Konsole. " + GRATIS, """
+<h2>Gaming-Headset kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Anschluss:</strong> Viele Headsets verbinden sich über die 3,5-mm-Klinke mit Konsole oder Controller, andere über USB mit dem PC. Kabellose Modelle nutzen Bluetooth oder einen Funkempfänger. Prüfe, ob das Headset zu deinem Gerät passt, zum Beispiel PC, Konsole oder Handy.</li>
+<li><strong>Mikrofon:</strong> Ein einklappbares oder abnehmbares Mikrofon ist praktisch. Achte darauf, dass es sich nah an den Mund bringen lässt.</li>
+<li><strong>Surround-Klang:</strong> «7.1» bedeutet bei einfachen Headsets in der Regel virtuellen Surround-Klang, der per Software berechnet wird.</li>
+<li><strong>Komfort:</strong> Weiche Ohrpolster und ein geringes Gewicht zählen bei langen Sitzungen. In-Ear-Modelle sind leichter, Over-Ear-Modelle schirmen Umgebungsgeräusche besser ab.</li>
+<li><strong>Beleuchtung und Kabel:</strong> RGB-Beleuchtung ist Geschmackssache und braucht Strom. Prüfe die Kabellänge, wenn du weit vom Gerät sitzt.</li>
+</ul>
+<h3>Taugt ein Gaming-Headset auch fürs Telefonieren?</h3>
+<p>Ja, wenn es sich mit dem Gerät verbinden lässt, an dem du telefonierst; fürs Handy passen Klinke oder Bluetooth. Weitere Auswahl bei <a href="/collections/kopfhoerer-ohrhoerer">Kopfhörern und Ohrhörern</a>, <a href="/collections/gamepads-controller">Gamepads und Controllern</a> und im <a href="/collections/gaming">Gaming-Bereich</a>.</p>
+""")
+
+eintrag("vr-brillen-headsets", "VR-Brillen für Smartphone & Standalone" + MARKE,
+        "VR-Brillen für das Smartphone, Standalone-VR-Headsets und Controller für Spiele, Filme und zum Ausprobieren. " + GRATIS, """
+<h2>VR-Brille kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Smartphone-Brille oder Standalone:</strong> Brillen für das Smartphone nehmen dein Handy auf und nutzen dessen Bildschirm; die passende Bildschirmgrösse steht beim Artikel. Standalone-Headsets brauchen kein Handy, haben dafür eigene Bildschirme und einen eigenen Akku.</li>
+<li><strong>Sitz und Einstellung:</strong> Ein einstellbarer Linsenabstand und ein bequemes Kopfband machen das Bild schärfer und den Sitz angenehmer. Brillenträger prüfen, ob sich der Abstand der Linsen zum Auge verstellen lässt.</li>
+<li><strong>Inhalte:</strong> Smartphone-Brillen zeigen VR-Apps und 3D-Videos; die Auswahl hängt von Betriebssystem und Apps ab.</li>
+<li><strong>Steuerung:</strong> Bluetooth-Controller oder Gamepads erleichtern Spiele. Manche Brillen haben Tasten oder eine Fernbedienung.</li>
+<li><strong>Zubehör:</strong> Ladestationen für Controller, Schutzhüllen und Tragetaschen schützen die Brille unterwegs.</li>
+</ul>
+<h3>Worauf sollte ich bei der Nutzung achten?</h3>
+<p>Mache regelmässig Pausen und höre bei Schwindel oder Unwohlsein sofort auf. Für Kinder gelten die Altersangaben der Hersteller. Sorge für genug freien Platz, damit du nichts umstösst. Mehr Auswahl bei <a href="/collections/vr-brillen-zubehoer">VR-Zubehör</a> und <a href="/collections/gamepads-controller">Gamepads und Controllern</a>.</p>
+""")
+
+eintrag("schreibtischlampen", "Schreibtischlampen & Leselampen: LED, Akku" + MARKE,
+        "LED-Schreibtischlampen und Leselampen, dimmbar, mit Akku oder Klemme für Büro, Studium und Bett. " + GRATIS, """
+<h2>Schreibtischlampe kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Lichtfarbe:</strong> Warmweisses Licht wirkt gemütlich und passt zum Lesen am Abend, neutral- bis kaltweisses Licht ist für konzentriertes Arbeiten verbreitet. Praktisch sind Lampen, bei denen du Lichtfarbe und Helligkeit stufenweise ändern kannst.</li>
+<li><strong>Helligkeit und Blendung:</strong> Die Lampe soll die Arbeitsfläche gleichmässig ausleuchten, ohne dich zu blenden. Ein verstellbarer Arm oder Kopf hilft, das Licht von der Seite zu lenken.</li>
+<li><strong>Akku oder Netz:</strong> Akku-Lampen lassen sich überall aufstellen, brauchen aber Aufladung. Netzbetriebene Lampen leuchten dauerhaft. Die Laufzeit hängt von der Helligkeitsstufe ab.</li>
+<li><strong>Befestigung:</strong> Standfuss, Klemme oder Wandhalter: Prüfe, wie viel Platz du am Tisch hast und ob sich die Tischkante für eine Klemme eignet.</li>
+<li><strong>Zusätze:</strong> USB-Ladeanschluss, Bewegungssensor, Timer oder Projektorfunktion sind Extras, die nicht jedes Modell hat.</li>
+</ul>
+<h3>Welche Lampe für welchen Platz?</h3>
+<p>Fürs Büro eignet sich eine verstellbare Lampe mit mehreren Helligkeitsstufen, fürs Bett eine kleine Akku-Leselampe, für unterwegs eine faltbare Lampe. Mehr Ideen für den Arbeitsplatz findest du bei <a href="/collections/buro-home-office">Büro &amp; Home Office</a>.</p>
+""")
+
+eintrag("solar-panels-ladegeraete", "Solarpanels & Solar-Ladegeräte kaufen" + MARKE,
+        "Faltbare Solarpanels, Solar-Ladegeräte fürs Handy, Laderegler und Halterungen. Leistung, Ausrichtung und Anschluss. " + GRATIS, """
+<h2>Solarpanel und Solar-Ladegerät: worauf es ankommt</h2>
+<ul>
+<li><strong>Leistung:</strong> Die Wattangabe gilt bei voller Sonne und guter Ausrichtung. Bei Bewölkung, Schatten oder falschem Winkel liefert ein Panel deutlich weniger.</li>
+<li><strong>Handy laden oder Batterie laden:</strong> Faltbare Solar-Ladegeräte mit USB-Ausgang laden Handy oder Powerbank direkt. Panels für 12-Volt-Batterien brauchen einen Laderegler, der das Laden steuert und die Batterie schützt.</li>
+<li><strong>Zellentyp:</strong> Monokristalline Panels sind in der Regel effizienter als polykristalline und brauchen für dieselbe Leistung weniger Fläche.</li>
+<li><strong>Ausrichtung:</strong> In der Schweiz zeigt ein Panel am besten nach Süden und steht schräg zur Sonne; der beste Winkel ändert sich mit der Jahreszeit.</li>
+<li><strong>Wasser und Robustheit:</strong> Für den Einsatz im Freien zählt der Wasserschutz; die Angabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Halterungen:</strong> Halter für Wohnmobil oder Dach müssen zur Panelgrösse passen.</li>
+</ul>
+<h3>Reicht ein kleines Solar-Ladegerät für ein Handy?</h3>
+<p>Je nach Sonne und Leistung lädt es ein Handy langsam, an trüben Tagen kaum. Als Reserve beim Wandern oder Campen passt es zusammen mit einer <a href="/collections/powerbanks">Powerbank</a>. Weitere Produkte bei <a href="/collections/solar-energie">Solar &amp; Outdoor-Energie</a>.</p>
+""")
+
+eintrag("batterien-akkus", "Batterien & Akkus: 18650, AA/AAA, Ersatzakkus" + MARKE,
+        "Batterien und Akkus: Knopfzellen, 18650-Zellen, AA und AAA sowie Ersatzakkus. Passend zum Gerät wählen. " + GRATIS, """
+<h2>Batterien und Akkus: worauf es ankommt</h2>
+<ul>
+<li><strong>Passend zum Gerät:</strong> Spannung (V), Kapazität und Bauform müssen stimmen. Ersatzakkus sind meist für ein bestimmtes Gerät oder eine Gerätereihe gebaut; die Artikelbezeichnung nennt, für welche.</li>
+<li><strong>Kapazität:</strong> mAh und Ah geben die Ladungsmenge an, 1 Ah entspricht 1'000 mAh. Die gespeicherte Energie in Wattstunden (Wh) erhältst du, wenn du Spannung mal Amperestunden rechnest.</li>
+<li><strong>Zellentyp:</strong> Knopfzellen, AA und AAA, 18650-Zellen und Akkupacks erfüllen unterschiedliche Aufgaben. Zellen vom Typ 18650 stecken zum Beispiel in Taschenlampen, Powerbanks und Akkupacks und brauchen ein passendes Ladegerät.</li>
+<li><strong>Sicherheit:</strong> Lade Lithium-Akkus nur mit dem passenden Ladegerät, öffne und quetsche sie nicht und lagere sie nicht bei Hitze. Beschädigte oder aufgeblähte Akkus verwendest du nicht weiter.</li>
+<li><strong>Transport:</strong> Ersatzakkus gehören im Flugzeug ins Handgepäck.</li>
+<li><strong>Entsorgung:</strong> Altbatterien und Akkus gehören nicht in den Hausmüll. Verkaufsstellen und Sammelstellen in der Schweiz nehmen sie zurück.</li>
+</ul>
+<h3>Welches Ladegerät passt?</h3>
+<p>Das Ladegerät muss zu Akkuart und Spannung passen. Passende Geräte findest du bei den <a href="/collections/akku-ladegeraete">Akku- und Batterieladegeräten</a>, für unterwegs bei den <a href="/collections/powerbanks">Powerbanks</a>.</p>
+""")
+
+eintrag("akku-ladegeraete", "Akku- & Batterieladegeräte kaufen" + MARKE,
+        "Ladegeräte für 18650-Zellen, AA- und AAA-Akkus, Kamera-, Werkzeug- und Fahrzeugbatterien. " + GRATIS, """
+<h2>Akku-Ladegerät kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Akkuart:</strong> Ladegeräte sind für bestimmte Akkuarten gebaut, zum Beispiel NiMH (AA, AAA), Lithium-Ionen (18650, Kamera- und Werkzeugakkus) oder Blei-Batterien in Fahrzeugen. Ein falsches Ladegerät kann den Akku beschädigen.</li>
+<li><strong>Spannung und Strom:</strong> Die Ladespannung muss zum Akku passen, bei Fahrzeugbatterien sind 12 V und 24 V üblich. Ein höherer Ladestrom lädt schneller und belastet den Akku stärker.</li>
+<li><strong>Einzelschächte:</strong> Bei AA- und AAA-Ladegeräten überwachen Modelle mit einzelnen Schächten jeden Akku getrennt, das ist schonender als das Laden in Paaren.</li>
+<li><strong>Anzeige und Schutz:</strong> Eine Ladestandsanzeige (LED oder LCD) zeigt den Fortschritt. Schutzfunktionen wie Überladeschutz und Abschaltautomatik nennt der Artikel, soweit der Lieferant sie angibt.</li>
+<li><strong>Anschluss:</strong> Kamera- und Werkzeugakkus brauchen ein Ladegerät für genau diesen Akkutyp; achte auf die Modellangaben.</li>
+</ul>
+<h3>Worauf muss ich beim Laden von Autobatterien achten?</h3>
+<p>Schliesse die Klemmen mit richtiger Polarität an (Plus an Plus, Minus an Minus) und lade in einem gut gelüfteten Raum, weil beim Laden von Bleibatterien Gase entstehen können. Lies vorher die Anleitung von Ladegerät und Batterie. Passende Akkus findest du bei den <a href="/collections/batterien-akkus">Batterien und Akkus</a>, Starthilfe-Geräte bei <a href="/collections/starthilfe-batterie-wandler">Starthilfe und Spannungswandlern</a>.</p>
+""")
+
+eintrag("tuerklingeln-tuerspione", "Türklingeln & Türspione: Funk, Video, WLAN" + MARKE,
+        "Funk- und Video-Türklingeln mit Kamera und Gegensprechfunktion sowie digitale Türspione. Strom, WLAN und Speicher. " + GRATIS, """
+<h2>Türklingel und Türspion: worauf es ankommt</h2>
+<ul>
+<li><strong>Funk oder Video:</strong> Funk-Türklingeln brauchen keine Verkabelung, der Empfänger steht in der Wohnung. Video-Türklingeln zeigen und speichern, wer klingelt, und lassen sich meist per App bedienen.</li>
+<li><strong>Strom:</strong> Es gibt Modelle mit Batterie oder Akku, mit Netzteil und solche für den Anschluss an eine bestehende Klingelleitung. Prüfe, was zu deiner Haustür passt.</li>
+<li><strong>WLAN:</strong> Smarte Klingeln brauchen am Standort genug WLAN-Empfang; viele nutzen nur das 2,4-GHz-Band.</li>
+<li><strong>Speicher und Gegensprechen:</strong> Aufnahmen landen je nach Modell auf einer Speicherkarte oder in einem Cloud-Konto. Ob Cloud-Speicher kostet, entscheidet der Anbieter der App. Mit Gegensprechfunktion sprichst du mit Besuchern, auch wenn du nicht zu Hause bist.</li>
+<li><strong>Türspion:</strong> Digitale Türspione ersetzen den optischen Spion durch einen Bildschirm. Prüfe vor dem Kauf Türstärke und Bohrungsdurchmesser.</li>
+</ul>
+<h3>Was gilt für Mieterinnen und Mieter?</h3>
+<p>Wer mietet, fragt vor Bohrungen an der Tür bei der Vermietung nach. Filme nur deinen eigenen Eingangsbereich, nicht Nachbartüren oder öffentliche Wege. Mehr Sicherheit bei den <a href="/collections/ueberwachungskameras">Überwachungskameras</a> und bei <a href="/collections/alarm-sensoren-melder">Alarm, Sensoren und Meldern</a>.</p>
+""")
+
+eintrag("alarm-sensoren-melder", "Alarm, Sensoren & Melder für Haus und Wohnung" + MARKE,
+        "Alarmanlagen, Bewegungsmelder, Tür- und Fenstersensoren, Wassermelder und Kohlenmonoxidmelder. Worauf du achtest. " + GRATIS, """
+<h2>Alarm, Sensoren und Melder: worauf es ankommt</h2>
+<ul>
+<li><strong>Tür- und Fenstersensoren:</strong> Diese Sensoren melden das Öffnen von Türen und Fenstern. Smarte Modelle benachrichtigen dich per App; ob dafür ein zusätzliches Gateway nötig ist, steht beim Artikel.</li>
+<li><strong>Bewegungsmelder:</strong> Infrarot-Bewegungsmelder reagieren auf Wärme in Bewegung. Platziere sie so, dass Haustiere oder Heizkörper keine Fehlalarme auslösen.</li>
+<li><strong>Wassermelder:</strong> Platziere sie auf dem Boden neben Waschmaschine, Spülmaschine oder Heizung; sie melden Wasser, bevor ein Schaden grösser wird.</li>
+<li><strong>Kohlenmonoxidmelder:</strong> Ein CO-Melder warnt vor dem geruchlosen Gas bei defekten Heizungen oder Feuerstätten. Ob ein Melder eine Prüfnorm erfüllt, steht beim Artikel nur, wenn der Lieferant es angibt. Ein Melder ersetzt keine regelmässige Wartung der Heizung.</li>
+<li><strong>Batterien:</strong> Die meisten Sensoren laufen mit Batterien. Teste sie regelmässig und wechsle die Batterien rechtzeitig.</li>
+<li><strong>Alarmsysteme:</strong> Systeme mit WLAN und GSM können Meldungen über das Mobilfunknetz senden; welche Verbindung sie nutzen und ob eine SIM-Karte nötig ist, steht beim Artikel.</li>
+</ul>
+<h3>Wo finde ich Kameras und Türklingeln?</h3>
+<p>Kameras gibt es bei den <a href="/collections/ueberwachungskameras">Überwachungskameras</a>, Klingeln bei den <a href="/collections/tuerklingeln-tuerspione">Türklingeln und Türspionen</a>, Ortungsgeräte bei den <a href="/collections/gps-tracker-ortung">GPS-Trackern</a>.</p>
+""")
+
+eintrag("action-sport-wildkameras", "Action-, Sport- & Wildkameras kaufen" + MARKE,
+        "Action-Kameras, Sportkameras, Camcorder, Kinderkameras und Wildkameras. Auflösung, Wasserschutz, Akku und Speicher. " + GRATIS, """
+<h2>Action-Kamera, Sportkamera und Wildkamera: worauf es ankommt</h2>
+<ul>
+<li><strong>Auflösung und Bildrate:</strong> Full HD (1080p) genügt für viele Aufnahmen, 4K bringt mehr Details und braucht mehr Speicher. Bei günstigen Modellen sagt die Auflösungsangabe allein wenig über die Bildqualität; achte auch auf Bildrate (Bilder pro Sekunde) und Stabilisierung, soweit angegeben.</li>
+<li><strong>Wasserschutz:</strong> Viele Action-Kameras sind nur mit Schutzgehäuse wasserdicht. Prüfe Tiefe und ob das Gehäuse dabei ist.</li>
+<li><strong>Akku und Speicher:</strong> Aufnahmen landen auf einer microSD-Karte; für 4K-Video wählst du eine schnelle Karte. Ein zweiter Akku verlängert den Tag.</li>
+<li><strong>Halterungen:</strong> Helm-, Brust-, Velo- und Stativhalter machen eine Action-Kamera vielseitig; was im Lieferumfang ist, steht beim Artikel.</li>
+<li><strong>Wildkameras:</strong> Diese Kameras lösen per Bewegungssensor aus und nehmen nachts oft mit Infrarot-Licht auf. Richte sie nur auf dein eigenes Gelände.</li>
+<li><strong>Bodycams und Kinderkameras:</strong> Beim Filmen anderer Personen gelten Datenschutz und Persönlichkeitsrechte.</li>
+</ul>
+<h3>Wie hängen Kamera und Speicherkarte zusammen?</h3>
+<p>Die Kamera schreibt das Video auf die Karte, und die Karte muss schnell genug sein, sonst bricht die Aufnahme ab. Passende Karten und Leser gibt es bei den <a href="/collections/speicherkarten-kartenleser">Speicherkarten und Kartenlesern</a>, Fotozubehör bei <a href="/collections/kamerataschen-foto-zubehoer">Kamerataschen und Foto-Zubehör</a>.</p>
+""")
+
+eintrag("drohnen-zubehoer-fpv", "Drohnen-Zubehör & FPV-Teile: Akkus, Taschen" + MARKE,
+        "Akkus, Ladegeräte, Propeller, Taschen und Ersatzteile für Drohnen und FPV-Flugmodelle. " + GRATIS, """
+<h2>Drohnen-Zubehör: worauf es ankommt</h2>
+<ul>
+<li><strong>Passend zum Modell:</strong> Akkus, Propeller, Ladegeräte und Ersatzteile sind fast immer für ein bestimmtes Drohnenmodell gebaut. Vergleiche die Modellbezeichnung im Artikelnamen genau mit deiner Drohne.</li>
+<li><strong>Akkus:</strong> Drohnenakkus sind meist LiPo- oder Lithium-Ionen-Akkus. Lade sie mit dem passenden Ladegerät, nicht unbeaufsichtigt und nie, wenn sie aufgebläht sind. Ersatzakkus gehören im Flugzeug ins Handgepäck.</li>
+<li><strong>Propeller:</strong> Propeller nutzen sich ab und gehen bei Landungen kaputt, ein Ersatzsatz gehört in die Tasche. Beachte bei der Montage die Drehrichtung nach den Markierungen.</li>
+<li><strong>Taschen und Rucksäcke:</strong> Prüfe die Innenmasse für Drohne, Fernsteuerung und Akkus. Hartschalen schützen besser, Stofftaschen sind leichter.</li>
+<li><strong>FPV-Teile:</strong> Flugcontroller, GPS-Chips und andere Bauteile für selbst gebaute Fluggeräte setzen Wissen zu Firmware, Verkabelung und Löten voraus. Prüfe die Kompatibilität mit deinen übrigen Bauteilen.</li>
+</ul>
+<h3>Wo finde ich die Drohne selbst?</h3>
+<p>Mini-Drohnen, faltbare Kameradrohnen und FPV-Modelle findest du bei den <a href="/collections/kameradrohnen-quadrocopter">Drohnen mit Kamera</a>; dort stehen auch Hinweise zu den Regeln für den Flug in der Schweiz.</p>
+""")
+
+eintrag("fernbedienungen-universal", "Fernbedienungen: Universal & Ersatz" + MARKE,
+        "Universal- und Ersatz-Fernbedienungen für Fernseher, Klimaanlagen, Garagentore und Smart-Home. " + GRATIS, """
+<h2>Fernbedienung kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Ersatz oder Universal:</strong> Eine Ersatz-Fernbedienung ist für ein bestimmtes Gerät gebaut. Vergleiche Typ und Modellnummer mit dem Aufdruck auf deinem Gerät oder der alten Fernbedienung. Eine Universal-Fernbedienung unterstützt mehrere Geräte; je nach Modell richtest du sie über eine Codeliste oder die Lernfunktion ein.</li>
+<li><strong>Infrarot oder Funk:</strong> Infrarot braucht Sichtverbindung zum Gerät. Funk-Fernbedienungen funktionieren auch durch Wände und um Ecken, brauchen aber einen passenden Empfänger.</li>
+<li><strong>Smart-Fernbedienungen:</strong> WLAN-Modelle senden Infrarot-Befehle per App und lassen sich teils per Sprachassistent bedienen. Viele brauchen ein 2,4-GHz-WLAN; die Angabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Batterien:</strong> Die Batterieart, zum Beispiel AAA oder AA, und ob Batterien dabei sind, steht beim Artikel.</li>
+</ul>
+<h3>Wie finde ich die richtige Fernbedienung?</h3>
+<p>Lies die Modellnummer deines Geräts ab und gleiche sie mit der Angabe im Artikel ab. Ist dein Modell nicht genannt, ist die Fernbedienung nicht sicher passend. Mehr für Wohnzimmer und Heimnetz bei den <a href="/collections/smart-home-gadgets">Smart-Home-Gadgets</a> und den <a href="/collections/streaming-hdmi-adapter">TV-Boxen und HDMI-Adaptern</a>.</p>
+""")
+
+eintrag("netzwerk-router", "Router, WLAN-Repeater & Netzwerk-Zubehör" + MARKE,
+        "WLAN-Router, Repeater, 4G-Router und Netzwerk-Zubehör für stabiles Internet. Bänder und Reichweite im Überblick. " + GRATIS, """
+<h2>Router, Repeater und Netzwerk-Zubehör: worauf es ankommt</h2>
+<ul>
+<li><strong>WLAN-Standard und Bänder:</strong> Dualband-Geräte funken im 2,4- und im 5-GHz-Band. 2,4 GHz reicht weiter, 5 GHz ist schneller. Der WLAN-Standard, zum Beispiel WLAN 5 oder 6, steht beim Artikel, soweit der Lieferant ihn nennt.</li>
+<li><strong>Repeater:</strong> Ein Repeater erweitert die Reichweite, kann dabei aber die Geschwindigkeit verringern. Stelle ihn dorthin, wo noch gutes Signal ankommt, nicht dorthin, wo es schon schwach ist.</li>
+<li><strong>4G-Router:</strong> Mobile Router mit SIM-Karte bringen Internet ohne Festnetzanschluss. Prüfe, ob das Gerät die in der Schweiz genutzten LTE-Bänder unterstützt und ob dein Mobilfunkabo für den Router geeignet ist.</li>
+<li><strong>Kabel und Adapter:</strong> Ethernet-Kabel der Kategorie 5e oder 6 genügen für die meisten Heimnetze. USB-Ethernet-Adapter bringen einen Netzwerkanschluss an Geräte ohne.</li>
+<li><strong>Sicherheit:</strong> Ändere nach dem Einrichten das Standardpasswort und installiere Firmware-Updates, wenn der Hersteller welche anbietet.</li>
+</ul>
+<h3>Mein WLAN ist langsam: was hilft?</h3>
+<p>Ein zentraler Standort des Routers, wenig Wände dazwischen und das 5-GHz-Band für nahe Geräte bringen oft am meisten. Mehr zu Geräten mit WLAN bei den <a href="/collections/wlan-geraete">WLAN- und WiFi-Geräten</a>, Hubs und Adapter bei <a href="/collections/usb-hubs-docks">USB-Hubs und Docking-Stationen</a>.</p>
+""")
+
+eintrag("laptop-tablet-staender", "Laptop-Ständer, Kühler & Monitorständer" + MARKE,
+        "Ständer, Halterungen und Kühler für Laptop, Tablet und Monitor: faltbar, verstellbar, teils mit USB-Ladeanschluss. " + GRATIS, """
+<h2>Laptop-Ständer und Kühler: worauf es ankommt</h2>
+<ul>
+<li><strong>Höhe und Neigung:</strong> Ein verstellbarer Ständer bringt den Bildschirm näher auf Augenhöhe. Für längeres Arbeiten brauchst du dann eine externe <a href="/collections/tastaturen">Tastatur</a> und eine <a href="/collections/computer-maeuse">Maus</a>.</li>
+<li><strong>Material und Stabilität:</strong> Aluminium-Ständer sind stabil und leiten Wärme ab. Prüfe Tragkraft und Grösse der Auflagefläche für dein Gerät.</li>
+<li><strong>Faltbar für unterwegs:</strong> Faltbare Ständer passen in die Laptoptasche. Achte auf Gewicht und Packmass.</li>
+<li><strong>Kühler:</strong> Notebook-Kühler haben Lüfter, die meist über USB laufen und Luft unter den Laptop bringen; Lautstärke und Lüftergrösse unterscheiden sich je nach Modell.</li>
+<li><strong>Monitorständer:</strong> Modelle mit Ablagen schaffen Platz auf dem Tisch; einzelne haben einen USB-Ladeanschluss.</li>
+</ul>
+<h3>Passt der Ständer zu meinem Gerät?</h3>
+<p>Vergleiche die Bildschirmgrösse in Zoll mit der Angabe im Artikel. Für Taschen und Hüllen findest du passende Modelle bei den <a href="/collections/laptop-taschen-huellen">Laptop-Taschen und Hüllen</a>.</p>
+""")
+
+
+# ───────────────────────── Prüfung ─────────────────────────
+SIE = re.compile(r"\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)\b")
+VERBOTEN = re.compile(r"hochwertig|perfekt|ideal|optimal|einzigartig|Premium|sorgt für|garantiert|Bestseller|heilt|lindert|Therapie|Sterilis|Desinfek|Ozon", re.I)
+ZUSAGEN = re.compile(r"\bCHF\b|Werktag|Rückgabe|Lieferzeit|kostenlos|gratis|\d+\s*(Artikel|Produkte|Modelle)\b", re.I)
+
+
+class Balance(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stack, self.fehler = [], []
+        self.leer = {"br", "img", "hr"}
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.leer:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            self.fehler.append(f"</{tag}> passt nicht zu {self.stack[-1:] }")
+        else:
+            self.stack.pop()
+
+
+def text(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+
+def teile(html):
+    """(Kopf, Schwanz) — Schwanz beginnt beim ersten Schutzblock."""
+    m = TAIL_RE.search(html)
+    i = m.start() if m else len(html)
+    return html[:i], html[i:]
+
+
+def einsetzen(alt, p):
+    """Neuer descriptionHtml: Kopf (ggf. ersetzt) + Abschnitt + Schwanz unverändert. Fail-closed."""
+    marke = re.match(r"<h2>.*?</h2>", p["html"]).group(0)
+    if marke in alt:
+        return alt                                        # schon eingebaut
+    kopf, schwanz = teile(alt)
+    if p["kopf_alt"]:
+        if kopf.count(p["kopf_alt"]) != 1:
+            raise ValueError(f"Kopf «{p['kopf_alt'][:40]}» steht {kopf.count(p['kopf_alt'])}× statt 1×")
+        kopf = kopf.replace(p["kopf_alt"], p["kopf_neu"], 1)
+    sep = "" if kopf.endswith("\n") or not kopf else "\n"
+    neu = kopf + sep + p["html"] + ("\n" if schwanz and not schwanz.startswith("\n") else "") + schwanz
+    if not neu.endswith(schwanz):
+        raise ValueError("Schwanz nicht byte-gleich")
+    return neu
+
+
+def selbsttest():
+    f, n = [], [0]
+
+    def ok(name, bed):
+        n[0] += 1
+        if not bed:
+            f.append(name)
+    handles = [p["handle"] for p in PLAN]
+    ok("Handles eindeutig", len(handles) == len(set(handles)))
+    for p in PLAN:
+        h, t = p["handle"], text(p["html"])
+        w = len(t.split())
+        ok(f"{h}: 120–420 Wörter ({w})", 120 <= w <= 420)
+        ok(f"{h}: beginnt mit H2", p["html"].startswith("<h2>"))
+        b = Balance(); b.feed(p["html"])
+        ok(f"{h}: HTML ausgeglichen {b.fehler[:1]}{b.stack[:1]}", not b.fehler and not b.stack)
+        alles = p["html"] + " " + (p["kopf_neu"] or "") + " " + (p["titel"] or "") + " " + (p["meta"] or "")
+        ok(f"{h}: kein ß", "ß" not in alles)
+        ok(f"{h}: kein «!»", "!" not in alles)
+        ok(f"{h}: keine Sie-Form ({SIE.search(alles).group(0) if SIE.search(alles) else ''})", not SIE.search(alles))
+        ok(f"{h}: keine Floskel/Heilsversprechen ({VERBOTEN.search(alles).group(0) if VERBOTEN.search(alles) else ''})", not VERBOTEN.search(alles))
+        ok(f"{h}: keine Preis-/Liefer-/Mengenzusage im Text ({ZUSAGEN.search(p['html']).group(0) if ZUSAGEN.search(p['html']) else ''})", not ZUSAGEN.search(p["html"]))
+        ok(f"{h}: kein Skript/Stil", not re.search(r"<script|style=", p["html"]))
+        for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
+            ok(f"{h}: Link-Handle «{lh}» nicht auf sich selbst", lh != h)
+        ok(f"{h}: Links relativ", not re.search(r'href="https?:', p["html"]))
+        if p["titel"]:
+            ok(f"{h}: SEO-Titel ≤ 60 ({len(p['titel'])}) und mit Marke", len(p["titel"]) <= 60 and p["titel"].endswith(MARKE))
+        if p["meta"]:
+            ok(f"{h}: Meta 90–155 ({len(p['meta'])}) mit Versandsatz", 90 <= len(p["meta"]) <= 155 and p["meta"].endswith(GRATIS))
+        ok(f"{h}: Kopf-Paar vollständig", bool(p["kopf_alt"]) == bool(p["kopf_neu"]))
+    # Sätze dürfen sich nicht seitenübergreifend wiederholen (Duplicate Content), ausser kurzen Standardsätzen
+    sätze = {}
+    for p in PLAN:
+        for s in re.split(r"(?<=[.:])\s+", text(p["html"])):
+            if len(s.split()) >= 12:
+                sätze.setdefault(s, []).append(p["handle"])
+    doppelt = {s: hs for s, hs in sätze.items() if len(hs) > 1}
+    ok(f"keine doppelten langen Sätze: {list(doppelt.items())[:2]}", not doppelt)
+    # teile()/einsetzen(): Schutzblöcke bleiben byte-gleich
+    voll = '<p>Kopf.</p><p>🚚 Lieferzeit auf jeder Produktseite · X</p><!--gd2-->\n<!-- ls-verwandt --><p>V</p><!-- /ls-verwandt -->'
+    k, s = teile(voll)
+    ok("teile: Kopf = erster Absatz", k == "<p>Kopf.</p>")
+    ok("teile: Schwanz ab Vertrauenszeile", s.startswith("<p>🚚 Lieferzeit") and s.endswith("<!-- /ls-verwandt -->"))
+    k, s = teile('<p>Kopf.</p>\n<h2>Häufige Fragen</h2><h3>F</h3><p>A</p>\n<!-- ls-verwandt -->x<!-- /ls-verwandt -->')
+    ok("teile: Schwanz ab FAQ", s.startswith("<h2>Häufige Fragen") and "ls-verwandt" in s)
+    k, s = teile("<p>Nur Kopf.</p>")
+    ok("teile: ohne Schutzblock = nur Kopf", s == "" and k == "<p>Nur Kopf.</p>")
+    q = {"handle": "x", "titel": None, "meta": None, "html": "<h2>Neu</h2><p>Text.</p>", "kopf_alt": None, "kopf_neu": None}
+    for alt in (voll, '<p>Kopf.</p>\n<h2>Häufige Fragen</h2><p>A</p>', "<p>Nur Kopf.</p>", "<p>Kopf.</p>\n<!-- ls-verwandt -->x<!-- /ls-verwandt -->"):
+        neu = einsetzen(alt, q)
+        ok(f"einsetzen: Schwanz byte-gleich ({alt[:25]!r})", neu.endswith(teile(alt)[1]) and neu.count("<h2>Neu</h2>") == 1 and neu.startswith(teile(alt)[0]))
+        ok(f"einsetzen: zweiter Lauf unverändert ({alt[:25]!r})", einsetzen(neu, q) == neu)
+    q2 = dict(q, kopf_alt="<p>Alt.</p>", kopf_neu="<p>Neu.</p>")
+    ok("einsetzen: Kopf ersetzt", einsetzen("<p>Alt.</p>\n<!-- ls-verwandt -->x", q2).startswith("<p>Neu.</p>"))
+    try:
+        einsetzen("<p>Anders.</p>", q2)
+        ok("einsetzen: fehlender Kopf wirft", False)
+    except ValueError:
+        ok("einsetzen: fehlender Kopf wirft", True)
+    print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen, {len(PLAN)} Seiten)"))
+    return 1 if f else 0
+
+
+Q = ('query($h:String!){ c:collectionByHandle(handle:$h){ id handle descriptionHtml seo{ title description } '
+     'resourcePublicationsCount{ count } } }')
+M = ('mutation($i:CollectionInput!){ collectionUpdate(input:$i){ collection{ id descriptionHtml seo{ title description } } '
+     'userErrors{ field message } } }')
+
+
+def norm(h):
+    return re.sub(r">\s+<", "><", (h or "").strip())
+
+
+def main(argv):
+    if "--selbsttest" in argv:
+        return selbsttest()
+    if selbsttest():
+        print("ELEKTRONIK-SEO: Selbsttest fehlgeschlagen — nichts getan")
+        return 1
+    from kaufwille_zeile import gql
+    scharf = os.environ.get("SCHARF") == "1"
+    rueck = "--zurueck" in argv
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    ledger = json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {}
+    nur = [x for x in os.environ.get("HANDLES", "").split(",") if x]
+    stat = {"geschrieben": 0, "schon": 0, "fehler": 0, "trocken": 0}
+    for p in PLAN:
+        h = p["handle"]
+        if nur and h not in nur:
+            continue
+        c = (gql(Q, {"h": h}) or {}).get("c")
+        if not c:
+            print(f"{h}: Kollektion fehlt — übersprungen"); stat["fehler"] += 1; continue
+        if (c["resourcePublicationsCount"] or {}).get("count", 0) < 1:
+            print(f"{h}: nicht veröffentlicht — übersprungen"); stat["fehler"] += 1; continue
+        if rueck:
+            alt = ledger.get(h)
+            if not alt:
+                print(f"{h}: kein Altwert im Ledger"); continue
+            ziel = {"descriptionHtml": alt["descriptionHtml"], "seo": alt["seo"]}
+        else:
+            try:
+                neu_html = einsetzen(c["descriptionHtml"] or "", p)
+            except ValueError as e:
+                print(f"{h}: ABBRUCH (fail-closed): {e}"); stat["fehler"] += 1; continue
+            seo_alt = c["seo"] or {}
+            ziel = {"descriptionHtml": neu_html,
+                    "seo": {"title": p["titel"] or seo_alt.get("title") or "", "description": p["meta"] or seo_alt.get("description") or ""}}
+            if neu_html == (c["descriptionHtml"] or "") and ziel["seo"] == {"title": seo_alt.get("title") or "", "description": seo_alt.get("description") or ""}:
+                print(f"{h}: schon im Zielzustand"); stat["schon"] += 1; continue
+        print(f"{h}: {len(c['descriptionHtml'] or '')} → {len(ziel['descriptionHtml'])} Zeichen · Titel «{ziel['seo']['title']}» ({len(ziel['seo']['title'])}) · Meta {len(ziel['seo']['description'])}")
+        if not scharf:
+            stat["trocken"] += 1; continue
+        if not rueck and h not in ledger:                  # Altwert sichern, nie überschreiben
+            ledger[h] = {"id": c["id"], "descriptionHtml": c["descriptionHtml"], "seo": c["seo"]}
+            json.dump(ledger, open(LEDGER, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        r = gql(M, {"i": {"id": c["id"], "descriptionHtml": ziel["descriptionHtml"], "seo": ziel["seo"]}})["collectionUpdate"]
+        if r["userErrors"]:
+            print("  FEHLER", r["userErrors"]); stat["fehler"] += 1; continue
+        gut = False
+        for _ in range(6):
+            time.sleep(2.5)
+            b = gql(Q, {"h": h})["c"]
+            gut = norm(b["descriptionHtml"]) == norm(ziel["descriptionHtml"]) and (b["seo"] or {}).get("title") == ziel["seo"]["title"] and (b["seo"] or {}).get("description") == ziel["seo"]["description"]
+            if gut:
+                break
+        print("  RÜCKGELESEN ✓" if gut else "  ⚠️ RÜCKLESEN ABWEICHEND")
+        stat["geschrieben" if gut else "fehler"] += 1
+    print(f"ELEKTRONIK-SEO: {stat['geschrieben']} geschrieben · {stat['schon']} schon da · {stat['trocken']} trocken · {stat['fehler']} Fehler" + ("" if scharf else "  (TROCKEN — SCHARF=1 schreibt)"))
+    return 0 if not stat["fehler"] else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
