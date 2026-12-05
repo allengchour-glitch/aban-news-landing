@@ -38,7 +38,8 @@ WERBUNG = {
 ALLE_WERBEKANAELE = {"nicht-bewerben", "18plus", "erotik", "raucher", "smoke-zubehoer",
                      "adult-nicht-bewerben", "gmc-adult-pull", "waffengesetz-verboten",
                      "verdeckte-ueberwachung", "messer-nicht-bewerben",
-                     "waffe-pruefen"}  # 14.10.2026: Glock-Holster/AK74-Montage/Gewehrriemen trugen den Tag, standen aber auf TikTok/FB-IG/Pinterest (Hausregel 29.08.: Waffe = alle Werbekanäle)
+                     "waffe-pruefen",  # 14.10.2026: Glock-Holster/AK74-Montage/Gewehrriemen trugen den Tag, standen aber auf TikTok/FB-IG/Pinterest (Hausregel 29.08.: Waffe = alle Werbekanäle)
+                     "google-kanal-desinfektion"}  # 05.12.2026: Desinfektions-/Sterilisationsgeräte (UV-C, Ozon) = Biozid-/Gesundheitsaussage → alle Werbekanäle (google_sperrliste.ist_desinfektion)
 
 
 def gql(q, v=None):
@@ -64,7 +65,10 @@ def gql(q, v=None):
 # 20.10.2026: gs.ausschluss_tag() kennt auch den Präfix `google-gesperrt-*` (von Google gemeldete Verstösse; merchant_issue_fix.py
 # legt ihn an UND nimmt aus dem Kanal), aber die Suche unten fragte nur die exakten Tags aus AUSSCHLUSS_TAGS — wer einen
 # `google-gesperrt-adult` per Hand setzte, blieb im Google-Kanal (gemessen 20.10.: 3 Produkte, Trockenlauf fand 0).
-PRAEFIX_SUCHTAGS = ("google-gesperrt-adult", "google-gesperrt-cbd", "google-gesperrt-notlage")
+PRAEFIX_SUCHTAGS = ("google-gesperrt-adult", "google-gesperrt-cbd", "google-gesperrt-notlage",
+                    # 05.12.2026: Desinfektions-Klasse — `productTags` zeigte das neue Tag in Lauf 2 (4 min nach dem Taggen) noch nicht, die 56 Google-Träger
+                    # blieben unentdeckt (35 Suchtreffer, 0 Treffer). Feste Namen suchen immer, unabhängig vom Verzeichnis der Shop-Tags.
+                    "google-kanal-desinfektion")
 
 
 # 22.10.2026 (Sauber-Inventur G6): gs.ausschluss_tag() erklärt JEDEN Tag mit Präfix `google-kanal-` als Ausschluss, die Vorfilter-Suche kannte aber nur
@@ -260,6 +264,62 @@ def feuerzeug_kandidaten():
     return raus
 
 
+DESINFEKTION_LEDGER = "dropship/_desinfektion_getaggt.tsv"
+
+
+def desinfektion_kandidaten():
+    """05.12.2026: Desinfektions-/Sterilisationsgeräte (gs.ist_desinfektion, am Titel) im Google- ODER einem Werbekanal ohne Tag
+    `google-kanal-desinfektion`. Titelsuche findet nur Wortanfänge → zusätzlich der Voll-Export (höchstens 30 h alt, ohne schon
+    getaggte Träger); jeder Treffer wird live gegengeprüft (Status, Tags, Kanäle). Schon getaggte Träger kostet kein Lauf mehr."""
+    kanaele = [GOOGLE] + list(WERBUNG.values())
+    namen = ["Google & YouTube"] + list(WERBUNG.keys())
+    raus, gesehen, ids = [], set(), []
+    suche = ("status:active AND -tag:" + gs.DESINFEKTION_TAG + " AND (title:*desinfek* OR title:*desinfiz* OR title:*sterilis* "
+             "OR title:*uvc* OR title:*ozon* OR title:*keime* OR title:*keimt* OR title:*entkeim*)")
+    nach = None
+    while True:
+        d = gql("""query($q:String,$n:String){products(first:100,after:$n,query:$q){pageInfo{hasNextPage endCursor}
+          nodes{id}}}""", {"q": suche, "n": nach})
+        p = d["data"]["products"]
+        ids += [x["id"] for x in p["nodes"]]
+        if not p["pageInfo"]["hasNextPage"]:
+            break
+        nach = p["pageInfo"]["endCursor"]
+    exp = os.environ.get("EXPORT", "/tmp/export.jsonl")
+    if os.path.exists(exp) and time.time() - os.path.getmtime(exp) < 30 * 3600:
+        for zeile in open(exp, encoding="utf-8"):
+            try:
+                x = json.loads(zeile)
+            except Exception:
+                continue
+            if (x.get("status") == "ACTIVE" and gs.ist_desinfektion(x.get("title") or "")
+                    and gs.DESINFEKTION_TAG not in {str(t).lower() for t in (x.get("tags") or [])}):
+                ids.append(x["id"])
+    else:
+        print(f"⚠️ Export fehlt/zu alt ({exp}) — Desinfektionsgeräte nur über die Titelsuche (Wortanfang)")
+    # Produkte mit der Aussage nur im Text (von Hand gelesene Liste in google_sperrliste).
+    hq = " OR ".join("handle:" + h for h in gs.DESINFEKTION_TEXT_HANDLES)
+    if hq:
+        d = gql("""query($q:String){products(first:50,query:$q){nodes{id handle tags}}}""", {"q": "status:active AND (" + hq + ")"})
+        ids += [x["id"] for x in d["data"]["products"]["nodes"]
+                if gs.DESINFEKTION_TAG not in {t.lower() for t in x["tags"]}]
+    for pid in dict.fromkeys(ids):
+        if pid in gesehen:
+            continue
+        gesehen.add(pid)
+        q = "query($id:ID!" + "".join(f",$k{i}:ID!" for i in range(len(kanaele))) + "){product(id:$id){id handle title tags status productType " + \
+            " ".join(f"p{i}:publishedOnPublication(publicationId:$k{i})" for i in range(len(kanaele))) + "}}"
+        v = {"id": pid, **{f"k{i}": k for i, k in enumerate(kanaele)}}
+        lp = ((gql(q, v).get("data") or {}).get("product")) or {}
+        if (lp.get("status") == "ACTIVE"
+                and (gs.ist_desinfektion(lp["title"], lp.get("productType") or "") or lp.get("handle") in gs.DESINFEKTION_TEXT_HANDLES)
+                and gs.DESINFEKTION_TAG not in {t.lower() for t in lp["tags"]}
+                and any(lp.get(f"p{i}") for i in range(len(kanaele)))):
+            lp["_kanaele"] = [namen[i] for i in range(len(kanaele)) if lp.get(f"p{i}")]
+            raus.append(lp)
+    return raus
+
+
 HEILSCHMUCK_LEDGER = "dropship/_heilschmuck_getaggt.tsv"
 
 
@@ -317,6 +377,12 @@ def main():
             print(f"  FEHLER Heil-Schmuck: «{t}» erwartet {e}")
         print(f"FERTIG: {n3} Heil-Schmuck-Kanarien, {len(f3)} Fehler")
         if f3:
+            sys.exit(1)
+        n4, f4 = gs.desinfektion_kanarien()
+        for t, e in f4:
+            print(f"  FEHLER Desinfektion: «{t}» erwartet {e}")
+        print(f"FERTIG: {n4} Desinfektions-Kanarien, {len(f4)} Fehler")
+        if f4:
             sys.exit(1)
         n2, f2 = gs.feuerzeug_kanarien()
         for t, e in f2:
@@ -387,6 +453,29 @@ def main():
                 f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{p['id']}\t{p['handle']}\t{p['title']}\t"
                         f"{','.join(p['tags'])}\t{','.join(p['_kanaele'])}\n")
         if hs and not DRY:
+            time.sleep(20)
+    # Desinfektions-/Sterilisationsgeräte (05.12.2026): Tag «google-kanal-desinfektion» → unten raus aus Google + allen Werbekanälen.
+    # Altwerte-Ledger (Tags und Kanäle VORHER) = Rückweg: tagsRemove [google-kanal-desinfektion] + publishablePublish.
+    n4, f4 = gs.desinfektion_kanarien()
+    if f4:
+        print(f"⚠️ Desinfektions-Kanarien: {len(f4)} von {n4} falsch — Desinfektions-Regel übersprungen")
+    else:
+        ds = desinfektion_kandidaten()
+        print(f"Desinfektions-Regel: {len(ds)} ohne {gs.DESINFEKTION_TAG} in Google/Werbekanälen")
+        for p in ds:
+            print(f"  + {gs.DESINFEKTION_TAG} (Desinfektion) | {p['title'][:70]}")
+            if DRY:
+                continue
+            d = gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}",
+                    {"id": p["id"], "t": [gs.DESINFEKTION_TAG]})
+            ta = (d.get("data") or {}).get("tagsAdd") or {}
+            if ta.get("userErrors") or d.get("errors") or not d.get("data"):
+                print(f"    ⚠️ Tag nicht gesetzt: {ta.get('userErrors') or str(d.get('errors'))[:160]}")
+                continue
+            with open(DESINFEKTION_LEDGER, "a") as f:
+                f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{p['id']}\t{p['handle']}\t{p['title']}\t"
+                        f"{','.join(p['tags'])}\t{','.join(p['_kanaele'])}\n")
+        if ds and not DRY:
             time.sleep(20)
     roh = kandidaten()
     # Shopifys tag:'kostuem' trifft auch «kostuem-hut» (Plüschmützen, 65 am 23.09.) — die Suche

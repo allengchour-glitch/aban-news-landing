@@ -343,6 +343,77 @@ def feuerzeug_kanarien():
 
 
 # ---------------------------------------------------------------------------
+# DESINFEKTIONS-/STERILISATIONSGERÄTE (05.12.2026, Task «luftreiniger-klimageraete: Ozon/Sterilisation prüfen») —
+# Biozid- und Gesundheitsaussagen im TITEL: «UV-Desinfektionslampe», «Ozon-Desinfektionsgerät», «WC-Sterilisator mit UV-Licht»,
+# «Mini Luftreiniger gegen Rauch & Keime». GEMESSEN 05.12. (Export 04.12., 57'817 aktive): 65 Titel in der Klasse, 5 Ausnahmen
+# (Händedesinfektions-Spender, Babyflaschen-Sterilisatoren); im Luftreiniger-Bereich tragen weitere 12 von 55 Produkten die Aussage nur im
+# Text («Eliminiert Bakterien, Schimmel und Viren», «sterilisiert die Luft») — sie bekommen das Tag von Hand (dropship/_desinfektion_getaggt.tsv).
+# Warum nicht beworben: «desinfiziert / tötet Keime» ist in der Schweiz eine Biozid- bzw. Heilmittel-Aussage (VBP, UWG) und bei Google, Meta,
+# TikTok und Pinterest ein Gesundheitsversprechen; UV-C-Lampen und Ozon-Erzeuger sind zudem Sicherheitsware. Der Laden bleibt kaufbar
+# (Betreiber-Linie «kaufbar lassen», 03.12.). Tag `google-kanal-desinfektion` (Präfix `google-kanal-` ist schon ein Ausschluss, auch im Code auf
+# main) → google_sperrtags_durchsetzen nimmt die Ware aus Google UND den übrigen Werbekanälen. Entschieden wird am Titel, nie am Beschreibungstext
+# (Texte: heilversprechen_wache/ERSATZ). NICHT in der Klasse: «antibakteriell» bei Textilien/Schneidebrettern (Materialaussage, kein Gerät).
+DESINFEKTION_TAG = "google-kanal-desinfektion"
+DESINFEKTION = re.compile(
+    r'desinfek|desinfiz|sterilis|keimt[öo]t|keimfrei|entkeim|germizid|bakterizid|'
+    r'(?<![\wäöü])uv-?c(?![\wäöü])|ultraviolett|(?<![\wäöü])keime(?![\wäöü])|(?<![\wäöü])ozon', re.I)
+# Ausnahmen: Händedesinfektions-Spender/-Sprüher-Zubehör ist kein Gerät mit eigener Aussage, Babyflaschen-Sterilisatoren sind eine übliche
+# Warengruppe, «nach Sterilisation» ist die Kastration beim Haustier, ein Regal «für Kosmetik & Desinfektionsmittel» trägt nur das Wort.
+DESINFEKTION_NICHT = re.compile(r'spender|dispenser|baby|schnuller|nach\s+(?:der\s+)?sterilis|leckschutz|kastrat|regal', re.I)
+
+
+def ist_desinfektion(titel, typ=""):
+    t = titel or ""
+    return bool(DESINFEKTION.search(t)) and not DESINFEKTION_NICHT.search(t)
+
+
+DESINFEKTION_KANARIEN = [
+    ("UV-Desinfektionslampe E27", True),
+    ("Ozon-Generator zur Sterilisation & Geruchsentfernung", True),
+    ("Mini Luftreiniger gegen Rauch & Keime", True),
+    ("Intelligenter WC-Sterilisator mit UV-Licht", True),
+    ("QBA-05 UVC Sterilisationsstift", True),
+    ("Ozon Luftreiniger gegen Formaldehyd", True),
+    ("USB Luftreiniger mit Ozon & Negativ-Ionen", True),
+    ("Kabellose Desinfektionspistole", True),
+    ("Kühlschrank Deodorant Sterilisator", True),
+    ("Aromatherapie UV-Sterilisationsbox mit Wireless Charger", True),
+    ("Automatischer Händedesinfektions-Spender", False),
+    ("Babyflaschen Sterilisator – kompakt & USB-betrieben", False),
+    ("UV-Desinfektionstasche für Babyflaschen", False),
+    ("Katzenhalsband – Leckschutz nach Sterilisation", False),
+    ("Wandregal für Kosmetik & Desinfektionsmittel", False),
+    ("UV-Nagellampe 48W mit Timer", False),
+    ("Antibakterielles Polo-Shirt mit Revers", False),
+    ("Schneidebrett aus Massivholz, antibakteriell", False),
+    ("Sticker «Zodiac Virgo» · 1 Stück", False),
+    ("Virtuelle Laser-Tastatur mit Mausfunktion", False),
+    ("Sprossen-Keimglas aus Glas mit Ständer", False),
+    ("Luftreiniger mit HEPA-Filter für Allergiker", False),
+    ("Leichter Daunenmantel für Damen", False),
+]
+
+
+def desinfektion_kanarien():
+    f = [(t, s) for t, s in DESINFEKTION_KANARIEN if ist_desinfektion(t) != s]
+    return len(DESINFEKTION_KANARIEN), f
+
+
+# Produkte mit unauffälligem Titel, die die Aussage nur im TEXT tragen. GEMESSEN 05.12.: Bereich «luftreiniger-klimageraete» = 55 aktive Produkte,
+# 12 mit Biozid-Wörtern in Titel oder Text, 6 davon NUR im Text («sterilisiert die Luft», «Sterilisationsfunktion», «Eliminiert Bakterien, Schimmel
+# und Viren», «Mikroorganismen, Viren»). Von Hand gelesen; nicht aufgenommen sind reine Filter-/Pollen-/Allergen-Aussagen und «HEPA + UV-C-Licht»
+# als Merkmal. Neue Fälle dieser Art meldet die Heilversprechen-Wache (MUSTER) im Bericht dropship/HEILVERSPRECHEN.md.
+DESINFEKTION_TEXT_HANDLES = (
+    "halskette-mit-mini-luftreiniger-693cde",
+    "kuhlschrank-luftreiniger-mit-geruchsneutralisi-620700",
+    "kuhlschrank-geruchskiller-luftreiniger-200512",
+    "solar-luftreiniger-furs-auto-mit-ionisator-594624",
+    "tragbarer-usb-mini-luftreiniger-als-halskette-9bd8c6",
+    "auto-luftreiniger-d6e66b",
+)
+
+
+# ---------------------------------------------------------------------------
 # HEIL-SCHMUCK (13.10.2026) — Schmuck, der seiner ART nach ein Therapie-Artikel ist (Magnettherapie-, Lymph-, Abnehm-,
 # Terahertz-, Germanium-, Ionen-Schmuck). Hausregel «Wellness-/Magnet-Armband = Heilversprechen», präzisiert: die Grenze
 # ist die AUSSAGE, nie das Material (Kupfer, Titanstahl, Magnetverschluss bleiben). GEMESSEN 13.10.: 298 aktive Schmuck-
