@@ -4554,3 +4554,12 @@ gid://shopify/Product/16760306827655	kleider	Tassel Suspendierkleid – einfarbi
 gid://shopify/Product/16760309481863	kleider	V-Ausschnitt Trägerkleid – A-Line Sommerkleid
 gid://shopify/Product/16760372855175	kleider	Röckchen mit Rüschen – Sommerkleid
 gid://shopify/Product/16760372986247	kleider	Strapless Wickelkleid aus Strick
+gid://shopify/Product/16760373182855	kleider	Strapless Spitzenkleid Party
+gid://shopify/Product/16760416633223	kleider	Baby-Set mit Langarm-Body und Blumenkleid
+gid://shopify/Product/16760416698759	kleider	Schulterfreies Partykleid mit Schlitz und Glitzer
+gid://shopify/Product/16760876269959	kleider	Abendkleid mit Pailletten
+gid://shopify/Product/16760876466567	kleider	Boho Maxikleid für Strand
+gid://shopify/Product/16760876728711	kleider	Schwarzes Satin-Maxikleid mit Rückenausschnitt
+gid://shopify/Product/16761112330631	taschen	Kleiner Sporttasche mit Trocken/Wettscheidung
+gid://shopify/Product/16761239994759	taschen	Wasserdichte Aufbewahrungstasche für nasse und trockene Wäsche
+gid://shopify/Product/16761637536135	kleider	Ärmelloses Langkleid mit Rückenausschnitt
