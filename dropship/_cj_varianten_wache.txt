@@ -12368,3 +12368,4 @@ gid://shopify/Product/15431384498561	1796398886	unklar	ALLE 4 Shop-SKUs fehlen b
 gid://shopify/Product/15431384859009	1796398886	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (15 lebend) — Ableitung pruefen
 gid://shopify/Product/15431384269185	1796445032	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (6 lebend) — Ableitung pruefen
 gid://shopify/Product/15431384498561	1796445032	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (8 lebend) — Ableitung pruefen
+gid://shopify/Product/15431384859009	1796445032	unklar	ALLE 4 Shop-SKUs fehlen bei CJ (15 lebend) — Ableitung pruefen
