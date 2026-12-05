@@ -792,3 +792,6 @@ pid:16763121500551
 slug:flanell-bodysuit-mit-kapuze-fur-babys-c6d390
 pid:16615811416455
 slug:freizeit-oberteil-mit-print
+name:memorybaumwollkissenmitfroschbezug
+pid:16764878750087
+slug:memory-baumwoll-kissen-mit-frosch-bezug

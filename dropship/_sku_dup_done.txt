@@ -726,3 +726,4 @@ gid://shopify/Product/16742123995527	CJJJJFZT00681-DARK COFFEE-45X45CM	Kissenbez
 gid://shopify/Product/16742370935175	CJBHNSNS07288-BLACK-15 INCHES	Anti-Diebstahl-Rucksack mit USB-Aufladung
 gid://shopify/Product/16744848556423	CJSN100021401AZ	3D LED Herzballon Nachtlicht
 gid://shopify/Product/16741862244743	CJJJJFZT00705-BEIGE-WATER DROP	Akupunkturmatte mit Nackenkissen und Transportbeutel
+gid://shopify/Product/16764877209991	CJJJJFZT00709-PINK	Handgefertigter Kissenbezug aus weicher Chenille

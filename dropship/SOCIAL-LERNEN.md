@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-05 10:36 UTC
+# Social-Lernen — Stand 2026-12-05 16:40 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pinterest 460 · Facebook-Reels 103 · YouTube 94 → **710 Inhalte**; 8 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pinterest 461 · Facebook-Reels 103 · YouTube 94 → **711 Inhalte**; 7 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -12,10 +12,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.40 | 1.29 | ja |
 | gadget | 48 | 1.26 | 1.01 | ja |
-| kinder | 30 | 1.22 | 1.00 | ja |
-| mode | 116 | 1.22 | 1.01 | ja |
+| kinder | 30 | 1.23 | 1.00 | ja |
+| mode | 117 | 1.22 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
-| fitness | 20 | 1.10 | 1.09 | ja |
+| fitness | 20 | 1.11 | 1.09 | ja |
 | allgemein | 168 | 1.03 | 1.01 | ja |
 | kueche | 52 | 1.01 | 0.99 | ja |
 | home | 160 | 0.97 | 0.98 | ja |
@@ -56,7 +56,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 53 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 14 | 1.24 | 0.89 | ja |
+| pinterest 15–18 | 15 | 1.22 | 0.89 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
@@ -68,8 +68,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | instagram 21–24 | 36 | 1.00 | 0.98 | ja |
 | instagram 09–12 | 44 | 0.99 | 0.96 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
-| pinterest 12–15 | 18 | 0.99 | 0.94 | ja |
 | instagram 15–18 | 43 | 0.99 | 0.95 | ja |
+| pinterest 12–15 | 18 | 0.99 | 0.94 | ja |
 | instagram 06–09 | 29 | 0.96 | 0.89 | ja |
 | instagram 03–06 | 18 | 0.94 | 0.93 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
@@ -108,8 +108,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | #nachtlicht | 9 | 1.25 | 1.05 | ja |
 | #fundstück | 114 | 1.23 | 1.00 | ja |
 | #accessoires | 10 | 1.22 | 1.10 | ja |
-| #christbaumdecke | 3 | 1.22 | 1.80 | ja |
 | #swissstyle | 153 | 1.22 | 1.00 | ja |
+| #christbaumdecke | 3 | 1.22 | 1.80 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
 | #wohnaccessoires | 4 | 1.21 | 1.24 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
@@ -125,15 +125,15 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | #zirkonia | 4 | 1.17 | 1.17 | ja |
 | #shoppingschweiz | 113 | 1.16 | 1.00 | ja |
 | #onlineshopping | 121 | 1.16 | 1.00 | ja |
-| #küchenhelfer | 22 | 1.15 | 1.01 | ja |
 | #katze | 10 | 1.15 | 1.06 | ja |
+| #küchenhelfer | 22 | 1.15 | 1.01 | ja |
 | #alltag | 118 | 1.14 | 1.00 | ja |
 | #sneaker | 4 | 1.14 | 1.38 | ja |
 | #haustier | 54 | 1.13 | 1.00 | ja |
 | #zuhause | 58 | 1.12 | 1.00 | ja |
+| #homedecor | 51 | 1.12 | 1.00 | ja |
 | #gemuesehobel | 5 | 1.12 | 1.20 | ja |
 | #kuechenhelfer | 5 | 1.12 | 1.20 | ja |
-| #homedecor | 51 | 1.12 | 1.00 | ja |
 | #duftbefeuchter | 10 | 1.12 | 1.43 | ja |
 | #zürich | 177 | 1.11 | 1.00 | ja |
 | #viral | 15 | 1.11 | 1.01 | ja |
@@ -166,10 +166,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.40 | 1.29 | ja |
 | gadget | 48 | 1.26 | 1.01 | ja |
-| kinder | 30 | 1.22 | 1.00 | ja |
-| mode | 116 | 1.22 | 1.01 | ja |
+| kinder | 30 | 1.23 | 1.00 | ja |
+| mode | 117 | 1.22 | 1.00 | ja |
 | haustier | 55 | 1.21 | 1.03 | ja |
-| fitness | 20 | 1.10 | 1.09 | ja |
+| fitness | 20 | 1.11 | 1.09 | ja |
 | allgemein | 168 | 1.03 | 1.01 | ja |
 | kueche | 52 | 1.01 | 0.99 | ja |
 | home | 160 | 0.97 | 0.98 | ja |
@@ -189,7 +189,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 53 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 14 | 1.24 | 0.89 | ja |
+| pinterest 15–18 | 15 | 1.22 | 0.89 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
@@ -202,8 +202,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | instagram 21–24 | 36 | 1.00 | 0.98 | ja |
 | instagram 09–12 | 44 | 0.99 | 0.96 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
-| pinterest 12–15 | 18 | 0.99 | 0.94 | ja |
 | instagram 15–18 | 43 | 0.99 | 0.95 | ja |
+| pinterest 12–15 | 18 | 0.99 | 0.94 | ja |
 | instagram 06–09 | 29 | 0.96 | 0.89 | ja |
 | instagram 03–06 | 18 | 0.94 | 0.93 | ja |
 | tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
@@ -230,9 +230,9 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | Dreifach-Ladegerät | 1 | 1.35 | 3.34 | vorläufig |
 | Kennst du das schon? | 4 | 1.33 | 1.42 | ja |
 | Für die Katze, die alles darf | 3 | 1.31 | 1.58 | ja |
-| Dumpling-Maschine | 1 | 1.30 | 2.89 | vorläufig |
-| Gemüsebrett mit Sieb | 1 | 1.24 | 2.38 | vorläufig |
+| Dumpling-Maschine | 1 | 1.30 | 2.87 | vorläufig |
 | Lenkrad-Tisch | 1 | 1.24 | 2.38 | vorläufig |
+| Gemüsebrett mit Sieb | 1 | 1.24 | 2.35 | vorläufig |
 | Charger Nachtlicht | 1 | 1.23 | 2.30 | vorläufig |
 | Neu bei LuxeStyle | 11 | 1.21 | 1.09 | ja |
 | LED-Velo-Blinklicht | 1 | 1.21 | 2.11 | vorläufig |
@@ -240,7 +240,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 
 ### Musik und Stimme
 
-101 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (645 Verlaufszeilen).
+101 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (647 Verlaufszeilen).
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
@@ -283,7 +283,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | tiktok bild | 15 | 245 | 243 |
 | tiktok video | 89 | 278 | 277 |
 | youtube bild | 7 | 41 | 40 |
-| youtube video | 61 | 147 | 147 |
+| youtube video | 62 | 156 | 154.5 |
 
 ### Formate (roher Median-Score je Kanal)
 
@@ -295,8 +295,8 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 277 · TikTok 160 · Pi
 | tiktok reel | 160 | 269.5 |
 | facebook reel | 103 | 11 |
 | youtube reel | 94 | 97.5 |
+| pinterest pin | 365 | 3 |
 | pinterest pin-video | 96 | 2 |
-| pinterest pin | 364 | 3 |
 
 ## Stärkste 5 (gegen den eigenen Kanal-Median)
 - ×8.00 (Score 26627, Median 278) · tiktok reel · Leicht wie Sommer, gemacht für den Herbst 🍂 Leinen-Set «Provence» – H · https://www.tiktok.com/@luxestyle.ch/video/7691437492066733344
