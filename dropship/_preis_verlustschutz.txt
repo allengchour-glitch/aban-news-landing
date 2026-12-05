@@ -426606,3 +426606,5 @@
 55912083652993	heben	18.90	19.90	15.28	2026-12-05	weit-geschnittene-retro-strick-oberteile-fur-p-633600
 55912083685761	heben	18.90	19.90	15.45	2026-12-05	weit-geschnittene-retro-strick-oberteile-fur-p-633600
 55912083718529	heben	18.90	19.90	15.61	2026-12-05	weit-geschnittene-retro-strick-oberteile-fur-p-633600
+55912660074881	heben	20.90	21.90	16.73	2026-12-05	herren-cardigan-mit-kapuze-621700
+55912660304257	heben	20.90	21.90	16.73	2026-12-05	herren-cardigan-mit-kapuze-621700
