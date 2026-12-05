@@ -875,8 +875,8 @@
 #   (nur «Musik-Player» mit BT 4.2 und das Touchscreen-Gerät). ERLEDIGT 04.12. 21:17 UTC: «Kompakter MP3-Player mit Bluetooth und 1,8-Zoll-Display» (CJ 2603210739121618500) von Hand importiert; die drei Suchzeilen sind entfernt — `product/list` sucht den Namen nur lose (liefert Autoradios/Lautsprecher), die brauchbare Suche ist `product/listV2?keyWord=` (siehe cj_ersatz_suche.py).
 #ohne-treffer 2026-12-04 search:3.5mm to 2rca audio cable
 #ohne-treffer 2026-12-04 search:rca audio cable male to male
-search:hifi stereo amplifier rca
-search:bluetooth receiver rca output
-search:rhinestone jewelry set women necklace earrings
-search:titanium steel necklace bracelet set
+#ohne-treffer 2026-12-05 search:hifi stereo amplifier rca
+#ohne-treffer 2026-12-05 search:bluetooth receiver rca output
+#ohne-treffer 2026-12-05 search:rhinestone jewelry set women necklace earrings
+#done search:titanium steel necklace bracelet set
 search:ceramic candle holder set
