@@ -638,3 +638,5 @@
 2026-12-04T20:10:07.509Z	luxe-adventure-uplift.wav	22.18	haustier	cjreel-1391952700224180224	stimme:nein	fehler
 2026-12-05T00:28:19.000Z	luxe-epic-glamour.wav	37.54	mode	bildreel-gefutterte-jacke-mit-farbblocken-639300	stimme:nein	fehler	quelle:bild
 2026-12-05T00:29:31.000Z	luxe-epic-anime.wav	18.73	kinder	bildreel-flanell-bodysuit-mit-kapuze-fur-babys-c6d390	stimme:nein	anteil	quelle:bild
+2026-12-05T00:54:39.000Z	luxe-epic-fantasy.wav	24.83	kinder	bildreel-gepolsterter-baby-overall-mit-kapuze-cc058b	stimme:nein	fehler	quelle:bild
+2026-12-05T00:56:07.000Z	luxe-epic-spielerisch.wav	1.66	kinder	bildreel-kurzarm-baby-strampler-aus-baumwolle-d4769c	stimme:nein	anteil	quelle:bild
