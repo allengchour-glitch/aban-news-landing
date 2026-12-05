@@ -110,6 +110,10 @@ jobs:
       - name: KI-Bots gegen passive Vergleichslinie (nur Protokoll, nur lesend)
         if: always()
         continue-on-error: true
+        env:
+          BERICHT_SENDEN: '1'   # sendet nur montags (siehe soll_senden); sonst nur Protokoll
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 automation/ki_bots_vergleich.py
       - name: Krypto-Pilot Schattenbuch (Spielgeld)
         if: always()

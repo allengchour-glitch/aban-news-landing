@@ -5,8 +5,12 @@ Liest data/ki-bot-schatten.json (Verlauf je Strategie) und data/ki-cloud/ki-trad
 Passive Vergleichslinie = Strategie «Ausgleich» (gleichgewichtet, kein Eingreifen); KI-Trader gegen den reinen Kursverlauf
 von BTC und ETH seit der ersten Einschätzung. Gibt Text aus; ändert nichts. Wenige Wochen Spielgeld belegen keinen Vorteil.
 """
+import datetime as dt
 import json
+import os
 import sys
+import urllib.parse
+import urllib.request
 
 BASIS = "Ausgleich"
 
@@ -44,10 +48,32 @@ def bericht(sch, tr, n_trader):
     return "\n".join(z)
 
 
-def main(pfad_s="data/ki-bot-schatten.json", pfad_t="data/ki-cloud/ki-trader.json"):
+def soll_senden(heute, senden_an):
+    """Nur montags und nur, wenn der Lauf ausdrücklich senden soll (BERICHT_SENDEN=1)."""
+    return bool(senden_an) and heute.weekday() == 0
+
+
+def telegram_senden(text, token, chat, post=None):
+    """Schickt den Text per Telegram. Gibt True bei Erfolg zurück; Fehler brechen nie ab."""
+    def _post(url, daten):
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(daten).encode())
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status
+    try:
+        return (post or _post)(f"https://api.telegram.org/bot{token}/sendMessage", {"chat_id": chat, "text": text}) == 200
+    except Exception:
+        return False
+
+
+def main(pfad_s="data/ki-bot-schatten.json", pfad_t="data/ki-cloud/ki-trader.json", heute=None):
     s = json.load(open(pfad_s, encoding="utf-8"))
     t = json.load(open(pfad_t, encoding="utf-8"))
-    print(bericht(schatten(s), trader(t), len(t.get("entscheide") or [])))
+    text = bericht(schatten(s), trader(t), len(t.get("entscheide") or []))
+    print(text)
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    heute = heute or dt.datetime.now(dt.timezone.utc)
+    if soll_senden(heute, os.environ.get("BERICHT_SENDEN") == "1") and tok and chat:
+        print("Telegram:", "gesendet" if telegram_senden(text, tok, chat) else "nicht gesendet")
 
 
 if __name__ == "__main__":
