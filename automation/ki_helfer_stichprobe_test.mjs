@@ -15,4 +15,9 @@ ok(pruefen("kurz", { eingabe, platzhalter: false }).some((x) => x.includes("Län
 ok(pruefen(gut + " Das kostet CHF 90 pro Stunde.", { eingabe, platzhalter: true }).length === 0, "Zahl aus dem Profil (90) ist erlaubt");
 ok(pruefen(gut + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "Zahl nur im Ausgabetext wird erkannt");
 ok(FAELLE.length === 3 && PROFIL.firma.includes("Demo"), "3 Fälle, erfundenes Profil");
+const tab = "Guten Tag, Ihre Offerte:\n| Pos. | Leistung | Menge | Preis |\n|---|---|---|---|\n| 1 | Beratung vor Ort | 1 | kostenlos |\n| 2 | Malerarbeiten (ca. 20 m²) | ca. 20 m² | [Preis prüfen] |\n" + lang + " Zeit [Datum].";
+ok(pruefen(tab, { eingabe, platzhalter: true }).length === 0, "Tabellenpositionen und Menge 1 zählen nicht als Zahlen");
+ok(pruefen(tab + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "freie Zahl 3 wird trotzdem erkannt");
+ok(pruefen(gut.replace("zu 20 m²", "zu 20 m², Ihre Offerte vom 10. November"), { eingabe: eingabe + " Offerte vom 10.11.", platzhalter: true }).length === 0, "Datum 10.11. und 10. November stimmen überein");
+ok(pruefen(gut.replace("zu 20 m²", "zu 20 m², Offerte vom 12. November"), { eingabe: eingabe + " Offerte vom 10.11.", platzhalter: true }).some((x) => x.includes("12")), "falsches Datum wird erkannt");
 console.log(`ok Prüfungen KI-Helfer-Stichprobe: ${n}`);
