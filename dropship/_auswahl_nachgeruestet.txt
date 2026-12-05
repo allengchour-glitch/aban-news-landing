@@ -4195,3 +4195,6 @@
 16765147447687	Menge:2:2	2026-12-05	acryl-aufbewahrungsbox-mit-6-fachern-607700
 16765147120007	Farbe:6:6	2026-12-05	silikon-aufbewahrungsbeutel-fur-kosmetik-wasse-613800
 16765226221959	Farbe:7:7	2026-12-05	yoga-rad-fur-ruckenflexibilitat-718912
+16765268164999	Farbe:4:4	2026-12-05	uhr-aufbewahrungsbox-mit-6-fachern-tragbar-631800
+16765267771783	Farbe:2:2	2026-12-05	dreifachklapp-geldborse-aus-pu-leder-432768
+16765263315335	Farbe:7:7	2026-12-05	klassische-lederportemonnaie-mit-karomuster-923648
