@@ -1,14 +1,12 @@
-# Auswahl nachrüsten — scharf 2026-12-05 21:39 UTC
+# Auswahl nachrüsten — scharf 2026-12-05 22:45 UTC
 
-umgebaut: 3 · MANUELL: 467 · Fehler: 0
+umgebaut: 6 · MANUELL: 465 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Nordische Deckenlampe für Flur (`nordische-deckenlampe-fur-flur-609200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Tragbarer Clip-Ventilator mit Akku (`tragbarer-clip-ventilator-mit-akku-621100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- MN78 RC Rock Crawler 1:12 (`mn78-rc-rock-crawler-1-12-640960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Smart Fingerprint Schloss mit Bluetooth (`smart-fingerprint-schloss-mit-bluetooth-294592`): KI-Übersetzung fehlt/abgelehnt: ['L3 fingerprint model', 'L3fingerprint Graffiti APP']
+- Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`): Preisspreizung > 4× (0.44–4.92)
+- Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
 - Sport-Armtasche mit elastischem Gurt (`sport-armtasche-mit-elastischem-gurt-140480`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Campingmatratze (`campingmatratze-063788`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
