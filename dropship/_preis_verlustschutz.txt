@@ -427406,3 +427406,6 @@
 67674065568135	heben	21.90	31.90	25.16	2026-12-05	multifunktions-gemusehobel-880064
 67643251130759	sperren	21.90	46.90	37.11	2026-12-05	verdichter-duschvorhang-wasser-und-schimmelfes-706816
 16610399093127	draft				2026-12-05	verdichter-duschvorhang-wasser-und-schimmelfes-706816
+67676057567623	heben	22.90	27.90	22.12	2026-12-05	pragewalze-aus-gummi-200-mm-38b382
+67716005167495	heben	21.90	26.90	21.01	2026-12-05	grosser-schulranzen-rucksack-aus-nylon-353600
+67738905674119	heben	21.90	26.90	21.01	2026-12-05	grosser-schulranzen-rucksack-aus-nylon-353600
