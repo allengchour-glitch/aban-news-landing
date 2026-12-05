@@ -326,8 +326,11 @@
     var hub = document.getElementById("aban-hub");
     if (hub) {
       hub.className = (hub.className ? hub.className + " " : "") + "abn-hub";
-      hub.innerHTML = '<input class="abn-hsearch" placeholder="🔍 Alle Tools & Seiten durchsuchen…" aria-label="Tools durchsuchen"><div class="abn-gw"></div>';
-      var hs = hub.querySelector(".abn-hsearch"), gw = hub.querySelector(".abn-gw");
+      hub.innerHTML = '<input class="abn-hsearch" placeholder="🔍 Alle Tools & Seiten durchsuchen…" aria-label="Tools durchsuchen"><button type="button" class="abn-hmore" aria-expanded="false" style="display:block;margin:0 0 12px;padding:.7rem 1.2rem;min-height:44px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer">Alle Bereiche anzeigen</button><div class="abn-gw" hidden></div>';
+      var hs = hub.querySelector(".abn-hsearch"), gw = hub.querySelector(".abn-gw"), hm = hub.querySelector(".abn-hmore");
+      /* Eingeklappt starten (die Liste machte die Startseite am Handy rund 22 000 px länger); Suche oder Knopf öffnen sie. */
+      function hubOffen(auf) { gw.hidden = !auf; hm.setAttribute("aria-expanded", auf ? "true" : "false"); hm.textContent = auf ? "Bereiche einklappen" : "Alle Bereiche anzeigen"; }
+      hm.addEventListener("click", function () { hubOffen(gw.hidden); });
       function renderHub() {
         var v = hs.value.trim().toLowerCase(), cats = {}, order = [];
         CAT.forEach(function (it) {
@@ -343,7 +346,7 @@
             }).join("")
           : '<p style="color:#6b7280">Nichts gefunden.</p>';
       }
-      hs.addEventListener("input", renderHub);
+      hs.addEventListener("input", function () { if (hs.value.trim()) hubOffen(true); renderHub(); });
       renderHub();
     }
   } catch (e) { /* nie die Seite kaputt machen */ }
