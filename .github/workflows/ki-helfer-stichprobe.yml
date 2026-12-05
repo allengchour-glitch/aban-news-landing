@@ -1,0 +1,30 @@
+name: KI-Helfer Stichprobe (echter KI-Aufruf)
+# Nur Handstart (kein eigener Zeitplan, Repo-Regel). 3 Aufrufe mit erfundenem Profil, Kosten im Cent-Bereich.
+# Prüft, ob die Entwürfe die Regeln des Systemtexts einhalten (Platzhalter statt Raten, Sie, kein ß, keine erfundenen Zahlen).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stichprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            functions
+            automation/ki_helfer_stichprobe.mjs
+            automation/ki_helfer_stichprobe_test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prüfregeln offline testen
+        run: node automation/ki_helfer_stichprobe_test.mjs
+      - name: Echte Stichprobe
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node automation/ki_helfer_stichprobe.mjs
