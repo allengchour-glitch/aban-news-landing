@@ -1,45 +1,15 @@
 {
- "trackingStatus": "Unsuccessful Delivery",
- "logisticName": "CJPacket EQ Sensitive",
+ "trackingStatus": "Dispatched",
+ "logisticName": "CJPacket YT Ordinary",
  "routes": [
   {
-   "acceptAddress": "SHANGHAI",
-   "acceptTime": "2026-09-15 14:15:25",
-   "remark": "Returned to Original depot"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-09-12 21:57:11",
-   "remark": "Departed from Equick operation center"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-09-12 21:47:11",
-   "remark": "Arrived at Equick operation center"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-09-12 21:37:11",
-   "remark": "Departed from Original Depot"
-  },
-  {
-   "acceptAddress": "SHANGHAI",
-   "acceptTime": "2026-09-12 21:17:11",
-   "remark": "Arrived at SHA Depot"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-09-12 20:17:11",
-   "remark": "Picked up from shipper"
-  },
-  {
-   "acceptAddress": "CHINA",
-   "acceptTime": "2026-09-07 22:56:08",
-   "remark": "Shipping Label Created"
+   "acceptAddress": "",
+   "acceptTime": "2026-12-01 23:42:01",
+   "remark": "Shipment information received"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-09-07 14:56:08",
+   "acceptTime": "2026-12-01 15:42:02",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]

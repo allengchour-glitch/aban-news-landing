@@ -182,6 +182,50 @@ def fortura_stand(nr, h, pfad=FORTURA_LEDGER, jetzt=None):
     return f"Fortura: {fst}", "" if ok else " ⚠️"
 
 
+UNBEZAHLT_STATI = ("CREATED", "IN_CART", "UNPAID")
+
+
+def braucht_auffrischung(watch, alter_s, grenze_s=600):
+    """True, wenn ein LX-Auftrag in der Watch-Datei noch UNBEZAHLT steht und die Datei älter als grenze_s ist.
+    04.12.2026: LX1054 wurde 21:16 UTC bezahlt, die Watch-Datei (Takt 2 h, dazu Container-Neustarts) sagte um 00:19 UTC noch «CREATED» —
+    die Ampel zeigte drei Stunden «UNBEZAHLT», obwohl die Zahlungswache «nichts offen» meldete. Von Hand eingetragene Bestellungen (#10xx) zählen nicht."""
+    offen = any(isinstance(v, dict) and str(v.get("status")) in UNBEZAHLT_STATI
+                for k, v in (watch or {}).items() if str(k).startswith("LX"))
+    return bool(offen and alter_s is not None and alter_s > grenze_s)
+
+
+def _watch_lesen():
+    """Watch-Datei lesen; steht ein Auftrag noch auf UNBEZAHLT und ist die Datei älter als 10 Minuten, den Watcher kurz laufen lassen
+    (1 CJ-Listenabruf, 0 Punkte; höchstens alle 10 Minuten, Merker /tmp/bestell_ampel_watch.stamp). Fehler ändern nichts: es bleibt der alte Stand."""
+    pfad = os.path.join(REPO, "dropship/_cj_order_watch_state.json")
+    try:
+        watch = json.load(open(pfad))
+    except Exception:
+        watch = {}
+    try:
+        alter = time.time() - os.path.getmtime(pfad)
+    except OSError:
+        alter = None
+    if braucht_auffrischung(watch, alter):
+        stamp = "/tmp/bestell_ampel_watch.stamp"
+        try:
+            stamp_alter = time.time() - os.path.getmtime(stamp)
+        except OSError:
+            stamp_alter = 1e9
+        if stamp_alter > 600:
+            try:
+                open(stamp, "w").close()
+            except OSError:
+                pass
+            try:
+                import subprocess
+                subprocess.run([sys.executable, os.path.join(REPO, "automation/cj_order_watch.py")], cwd=REPO, timeout=90, capture_output=True)
+                watch = json.load(open(pfad))
+            except Exception:
+                pass
+    return watch
+
+
 def selbsttest():
     import tempfile
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt") as f:
@@ -263,6 +307,13 @@ def selbsttest():
                (engine_grund("1099", f.name), ""),
                (engine_grund("1053", "/tmp/gibt_es_nicht.log"), "")]                                # fehlendes Log wirft nie
     os.unlink(f.name)
+    faelle += [(braucht_auffrischung({"LX1054": {"status": "CREATED"}}, 700), True),            # unbezahlt + Stand alt → Watcher nachziehen
+               (braucht_auffrischung({"LX1054": {"status": "CREATED"}}, 100), False),           # frisch genug
+               (braucht_auffrischung({"LX1054": {"status": "UNSHIPPED"}}, 9999), False),        # schon bezahlt
+               (braucht_auffrischung({"LX1054": {"status": "IN_CART"}}, 9999), True),
+               (braucht_auffrischung({"#1024": {"status": "CREATED"}}, 9999), False),           # von Hand eingetragen zählt nicht
+               (braucht_auffrischung({}, 9999), False),
+               (braucht_auffrischung({"LX1054": {"status": "CREATED"}}, None), False)]          # Datei fehlt → nichts erzwingen
     ok = all(a == b for a, b in faelle)
     for i, (a, b) in enumerate(faelle):
         print(f"  {'OK  ' if a == b else 'FEHL'} Fall {i + 1}: {a}")
@@ -309,10 +360,7 @@ def _bestellungen():
             time.sleep(2 + 2 * versuch)
     if nodes is None:
         print(f"BESTELLUNGEN: unklar (Shopify: {fehler})"); return
-    try:
-        watch = json.load(open(os.path.join(REPO, "dropship/_cj_order_watch_state.json")))
-    except Exception:
-        watch = {}
+    watch = _watch_lesen()
     if not nodes:
         print("BESTELLUNGEN: 0 offen"); return
     now = dt.datetime.now(dt.timezone.utc)

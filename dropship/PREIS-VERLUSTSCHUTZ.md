@@ -1,24 +1,22 @@
-# Preis-Verlustschutz — scharf 2026-12-05 00:15 UTC
+# Preis-Verlustschutz — scharf 2026-12-05 00:24 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **14** · Varianten gehoben: **150** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **13** · Varianten gehoben: **165** · gesperrt (Faktor > 2.0): 1
 - Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 14 · Fehler: 0 · Lesefehler: 0
+- geschrieben: 13 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Kristall-Sandalen | 19.90 | 15.91 | **20.90** | 1.05× |
-| Jute-Riemen-Sandalen | 18.90 | 15.43 | **19.90** | 1.05× |
-| Damen-Open-Toe-Stilettos mit Schleifen-Detail | 20.90 | 16.86 | **21.90** | 1.05× |
-| Retro Espadrille Sandalen für Damen | 19.90 | 15.93 | **20.90** | 1.05× |
-| Vintage Mary Jane Sandalen | 23.90 | 19.65 | **24.90** | 1.04× |
-| Retro Plateau Sneaker für Damen | 23.90 | 19.65 | **24.90** | 1.04× |
-| Sommer-Sandalen mit Schnürung | 18.90 | 15.17 | **19.90** | 1.05× |
-| Damen Sneaker mit Mesh und verstecktem Absatz | 19.90 | 17.07 | **21.90** | 1.10× |
-| Bestickte Mesh-Mules mit tiefem Absatz | 23.90 | 19.56 | **24.90** | 1.04× |
-| Orientalische bestickte Mesh Mary Jane Flats | 20.90 | 18.36 | **23.90** | 1.14× |
-| Vintage Keil-Flip-Flops für Damen | 23.90 | 19.65 | **24.90** | 1.04× |
-| Kühlende Liegematte für Haustiere | 18.90 | 20.44 | **25.90** | 1.37× |
-| Dayan Haustier-Soundspielzeug | 14.90 | 13.53 | **17.90** | 1.20× |
-| Wand-Deko Character Kunstharz | 23.90 | 19.43 | **24.90** | 1.04× |
+| Unisex-Schnelltrocknende Outdoor-Badeschuhe | 20.90 | 16.84 | **21.90** | 1.05× |
+| Herren Freizeit-Shirt, langärmlig, Baumwolle | 20.90 | 17.54 | **22.90** | 1.10× |
+| Blumen-Muster Vorhänge | 23.90 | 19.84 | **24.90** | 1.04× |
+| Elegantes Gradienten-Kleid | 19.90 | 16.92 | **21.90** | 1.10× |
+| Jungen-Lauflernschuhe | 18.90 | 15.19 | **19.90** | 1.05× |
+| Leichte Sommerhose Herren | 19.90 | 16.21 | **20.90** | 1.05× |
+| Fitness-Laufschuhe für Outdoor-Aktivitäten | 17.90 | 15.07 | **19.90** | 1.11× |
+| Patchwork-Denim-Hosen | 19.90 | 16.67 | **20.90** | 1.05× |
+| Woll-Top mit Crew-Ausschnitt | 19.90 | 19.46 | **24.90** | 1.25× |
+| Mode Damen Einfarbiger Crew-Neck Casual Pullover | 21.90 | 17.77 | **22.90** | 1.05× |
+| Elegantes Freizeitkleid | 20.90 | 17.56 | **22.90** | 1.10× |
+| Toiletten-Schüssel für Nudeln | 19.90 | 16.03 | **20.90** | 1.05× |
