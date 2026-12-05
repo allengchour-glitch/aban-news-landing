@@ -423386,3 +423386,11 @@
 56107412750721	heben	19.90	20.90	16.04	2026-12-05	lacetop-mit-patchwork-tasche-601500
 56107412947329	heben	19.90	20.90	16.04	2026-12-05	lacetop-mit-patchwork-tasche-601500
 56107413143937	heben	19.90	20.90	16.04	2026-12-05	lacetop-mit-patchwork-tasche-601500
+55876361486721	heben	21.90	23.90	19.08	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361519489	heben	22.90	24.90	19.40	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361552257	heben	22.90	24.90	19.73	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361585025	heben	22.90	25.90	20.06	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361617793	heben	21.90	23.90	19.08	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361650561	heben	22.90	24.90	19.40	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361683329	heben	22.90	24.90	19.73	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
+55876361716097	heben	22.90	25.90	20.06	2026-12-05	high-waist-flared-pants-mit-bauchkontrolle-626100
