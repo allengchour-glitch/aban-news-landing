@@ -6042,3 +6042,8 @@ reinigungs-tucher-5er-set-mit-grunem-streifen-786946	nicht-aktiv
 sammelbehalter-fur-leergut-100l-beige-704130	nicht-aktiv
 wandtattoo-set-waldtiere-507905	nicht-aktiv
 rosegold-glattburste-fur-geschmeidiges-haar-222786	nicht-aktiv
+armbanduhr-aus-holz-mit-chronograph-und-kalend-87818a	upgrade-4-8
+armbanduhr-rettangolo-rechteckig-unisex	upgrade-1-10
+bobo-bird-holzarmbanduhr-t34-herren-621200	gesetzt-7
+edle-quarzuhr-aus-edelstahl-eca88d	gesetzt-9
+herren-quarz-armbanduhr-quadratisch-996672	gesetzt-6
