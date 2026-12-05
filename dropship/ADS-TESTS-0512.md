@@ -11,11 +11,14 @@ Meine Rechnung vom 05.12. sagt für alle drei Tests **Verlust** voraus: Netto-Ma
 
 Mein Google-Konnektor (Adspirer) kennt nur Google Ads, und dort sind 14 von 15 Gratis-Aufrufen verbraucht (GEMESSEN 05.12.). An Meta und Microsoft komme ich nur über eine Verbindung, die **du** freigibst (Opus Growth, bei dem die Search Console schon hängt):
 
+**Die Links wechseln bei jedem Abruf der Sitzung** (`get_connection_status` gibt jedes Mal neue aus; GEMESSEN 05.12. abends, drei Abrufe, drei verschiedene Sätze). Gilt ein Link nicht mehr: «neuer Link» an die Sitzung. Stand 05.12. ~21:30 UTC (Higgsfield-Meta ebenfalls nicht verbunden, gemessen `meta_connection` = «none»; Opus deckt alle drei Plattformen mit einem Anbieter ab, darum keine zweite Verbindung):
+
 | Zweck | Link | Danach darf ich |
 |---|---|---|
-| Meta | https://googleads.opus-growth.com/c/IRarIQAFPx | Kampagne, Anzeigengruppen, Anzeigen anlegen (immer pausiert) und nach Prüfung einschalten |
-| Microsoft Ads | https://googleads.opus-growth.com/c/BRzl95KQ7C | dasselbe für Bing |
-| Google Ads (optional, spart dir Klicks) | https://googleads.opus-growth.com/c/a17M57x0Q6 | Klick 1 selbst erledigen, den Uhren-Test mit allen 87 IDs anlegen und zurücklesen, am Mi 09.12. die Pyjama-Kampagne pausieren (ohne den letzten Adspirer-Aufruf) |
+| Meta | https://googleads.opus-growth.com/c/yD8eZ04nSO | Kampagne, Anzeigengruppen, Anzeigen anlegen (immer pausiert) und nach Prüfung einschalten |
+| Microsoft Ads | https://googleads.opus-growth.com/c/PEPkhaqZMG | dasselbe für Bing |
+| Google Ads (optional, spart dir Klicks) | https://googleads.opus-growth.com/c/sMIGyfPZ2U | Klick 1 selbst erledigen, den Uhren-Test mit allen 87 IDs anlegen und zurücklesen, am Mi 09.12. die Pyjama-Kampagne pausieren (ohne den letzten Adspirer-Aufruf) |
+| GA4 (Task T3) | https://googleads.opus-growth.com/c/EeGMoUg25M | Messung der Besucher nach Quelle ergänzen (siehe `GA4-VERBINDEN-0512.md`) |
 
 Der Dienst legt Kampagnen, Anzeigengruppen und Anzeigen **immer pausiert** an («Opus Growth always creates this not serving»); eingeschaltet wird nur nach Rücklesen und innerhalb der Deckel unten. Danach schreibst du «verbunden».
 
