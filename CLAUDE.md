@@ -105,6 +105,10 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
   Hauptmodell, darum bei Fable mit `model: "sonnet"` oder `"opus"` starten. Wirkung ab dem nächsten Sitzungsstart, ungemessen.
 
 ## Stand
+**📌 2026-12-05 später (🔕 Papierbot-Aufgabe aus; Besitzer «zu viel» mit Bild der Handy-Meldungen, auf meine Frage «Papierbot-Dashboard ganz aus, solange nicht live»):**
+- **GEMESSEN 15:24 UTC:** `update_trigger` für `trig_01TNbAtSUBCbnVU1e9mJSWJX` («Papierbot-Dashboard füllen», `17 */3 * * *`) antwortete `enabled: false`. Vorher meldete sie 8× am Tag «nicht aktualisiert», weil Hetzner `papierbot/stand.json` auf dem Zweig `papierbot-daten` noch nicht sendet. **Wieder einschalten** (`update_trigger enabled=true`) erst, wenn die Datei lesbar ist und `format == "aban-papierbot-stand-v1"`.
+- **Bleiben, nicht gewählt:** «KI-Büro auffrischen (täglich 07:16)» (`trig_0111wEXMJw4N3ZWyiWskPt5F`, meldete 05.12. «nicht möglich») und «Auswahl-Lauf täglich prüfen» («konnte nicht laufen»). Auf Zuruf: ausschalten oder seltener.
+- **Weiter offen beim Besitzer:** Cloudflare-Token «Workers CI Write» (Prüflauf 04.12.: «Authentication error»).
 **📌 2026-12-05 (🔧 tages-update gemessen: alle vier Jobs aufgerufen, Wächter-Fehler gefunden und behoben; Besitzer «weiter bis fertig machen»; PR #3333):**
 - **GEMESSEN:** Zeitplanlauf 05.12. 13:14 UTC (Lauf 47523907767) rief Tagesbericht, Vorlagen-Artikel («nichts Neues»), Büro-Zentrale und Wächter auf (04.12. 05:08 und 03.12. 03:43 UTC liefen ebenfalls). **Wächter war rot: mein Fehler aus #3329** — der Test las `cf-deploy-mainsite.yml`, die im Sparse-Checkout des Wächter-Jobs fehlte (`FileNotFoundError`), die echte Prüfung lief nicht. Behoben in #3333 (Datei in der Liste; der Test prüft die Liste selbst, 59 Prüfungen, Mutant erkannt; Test läuft jetzt auch bei jedem PR in `deploy-check`). Handstart des Wächters nach dem Merge 15:11 UTC: grün.
 - **Lehre:** Ein Test, der in einem Job mit Sparse-Checkout läuft, darf nur Dateien lesen, die der Job auscheckt: Test und Liste zusammen prüfen und den Test bei PRs mit vollem Checkout laufen lassen.
