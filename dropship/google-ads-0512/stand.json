@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-05T18:07Z",
+ "stand": "2026-12-05T18:39Z",
  "geprueft": 2988,
- "ok": 615,
+ "ok": 614,
  "auswahl": 200,
  "gruende": {
   "nicht_im_google_kanal": 1059,
@@ -15,6 +15,7 @@
   "fremdmarke_im_titel": 104,
   "ads_ausgeschlossen": 603,
   "heikler_titel": 3,
+  "bild_schrift": 1,
   "nicht_aktiv": 1,
   "sperre": 1,
   "ek_unbekannt": 1
