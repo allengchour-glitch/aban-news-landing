@@ -90,6 +90,15 @@
     "kennung": "chronographen-automatik",
     "stelle": "ei vielen Automatikwerken liegt sie bei etwa ein bis zwei Tagen; steht eine Angabe beim Artikel, s"
    }
-  ]
+  ],
+  "produkte": {
+   "gelesen": 1596,
+   "offen_vorher": 0,
+   "geschrieben": 0,
+   "unloesbar": 0,
+   "fehler": 0,
+   "beispiele": [],
+   "offen_nachher": 0
+  }
  }
 }
