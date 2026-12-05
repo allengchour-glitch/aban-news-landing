@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 17:10 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 18:06 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-02` · gemessen 102 · **53 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 49, teilweise: 3, keine: 1; Preisspanne > 2×: 16) · 1 CJ-Variante: 49 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-02` · gemessen 107 · **58 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 54, teilweise: 3, keine: 1; Preisspanne > 2×: 16) · 1 CJ-Variante: 49 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -26,9 +26,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geometrische Anstecknadel für Anzug (`geometrische-anstecknadel-fur-anzug-913216`) | 8 | 8 | 2.63–2.63 | 16.90 | Round purple, Round white, Round black, Square black |
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`) | 8 | 8 | 9.52–9.52 | 24.90 | Silver, Dark green, Pink, Red |
+| Twist Warm Mütze-Schal-Handschuh-Set aus Baumwolle (`twist-warm-mutze-schal-handschuh-set-aus-baumw-783296`) | 8 | 8 | 8.82–8.82 | 23.90 | Black-Suit, Leather Pink-Suit, Dark Grey-Suit, Beige-Suit |
+| Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
 | Kabelloser Bluetooth-Gamecontroller mit Hall-Effekt-Joystick (`kabelloser-bluetooth-gamecontroller-mit-hall-e-633700`) | 6 | 6 | 7.12–7.29 | 18.90 | White Orange, Black, Gray, Transparent Yellow |
+| Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
+| Dreiecksschal aus Rayon 180 cm × 100 cm (`dreiecksschal-aus-rayon-180-cm-100-cm-902400`) | 6 | 6 | 7.2–7.2 | 16.90 | SET1, SET2, SET3, SET4 |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`) | 5 | 5 | 4.98–4.98 | 16.90 | Pink, Goose Yellow, Blue, Black |
@@ -59,3 +63,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
+| Plüsch-Kauspielzeug mit Quietscher und Tennisbällen (`plusch-kauspielzeug-mit-quietscher-und-tennisb-605900`) | 2 | 2 | 4.78–4.78 | 16.90 | Corn, Beans |

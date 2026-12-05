@@ -4189,3 +4189,5 @@
 16764882649479	Modell:7:7	2026-12-05	babykissen-aus-baumwolle-81a3f0
 16764879667591	Grösse:2:2	2026-12-05	orthopadisches-latex-nackenkissen-629632
 16764877209991	Farbe:4:4	2026-12-05	handgefertigter-kissenbezug-aus-weicher-chenil-074870
+16765106356615	Modell:6:6	2026-12-05	dreiecksschal-aus-rayon-180-cm-100-cm-902400
+16765022634375	Farbe:6:6	2026-12-05	kabelloser-bluetooth-gamecontroller-mit-hall-e-633700
