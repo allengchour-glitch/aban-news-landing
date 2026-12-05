@@ -1,0 +1,80 @@
+{
+  "_zweck": "Fertige Nutzlast der Microsoft-Ads-Suchkampagne «Uhren CH» (Betreiber 05.12.2026: «habe 100 microsoft ads einbezahlt mache was»). Wird erst NACH der Verbindung (Opus Growth, Microsoft) angelegt: Kampagne/Anzeigengruppe/Anzeige immer PAUSIERT, zurücklesen, dann einschalten. tools/ads_paket_pruefen.py prüft diese Datei (Längen, Wortsperren, Du-Form, Selbst-Sperre).",
+  "landeseite": "https://luxestyle.ch/collections/uhren-auswahl",
+  "landeseite_hinweis": "Eigene, nicht verlinkte, noindex-Sammlung mit den 21 Uhren der Test-Liste (33.90–44.90, gemessen 05.12.); Skript dropship/google-ads-0512/landing_uhren_anlegen.py (--zurueck löscht sie). NICHT die Sammlungen herren-uhren/uhren-herren: dort Preis ab 15.90, «ab CHF 33.90» wäre falsch.",
+  "final_url_suffix": "utm_source=bing&utm_medium=cpc&utm_campaign=ms-uhren-1205",
+  "kampagne": {
+    "name": "Uhren CH - Test 1205",
+    "typ": "Search",
+    "ai_max": false,
+    "tagesbudget": "Guthaben ÷ 14 Tage, aufgerundet auf 0.50 (bei CHF 100: 7.00); Währung des Kontos ZUERST lesen (list_microsoft_accounts)",
+    "ende": "2026-12-19",
+    "standort": "Schweiz (microsoft_location_search → add_microsoft_location_target)",
+    "sprache": "German"
+  },
+  "anzeigengruppe": {
+    "name": "Uhren Herren",
+    "cpc_gebot": 0.40,
+    "end_date": "2026-12-19"
+  },
+  "headlines": [
+    "Herrenuhren ab CHF 33.90",
+    "Uhren-Auswahl für Herren",
+    "Quarz, Holz und Chronograph",
+    "30 Tage Rückgaberecht",
+    "Bezahlen mit TWINT & Klarna",
+    "Direktversand in die Schweiz",
+    "Lieferzeit 10–20 Werktage",
+    "Armbanduhr für Herren",
+    "Holz-Armbanduhr für Herren",
+    "Herrenuhr mit Chronograph",
+    "Sportliche & klassische Uhren",
+    "LuxeStyle – dein Online-Shop"
+  ],
+  "descriptions": [
+    "Quarz-, Holz- und Chronograph-Uhren ab CHF 33.90. Alle Details stehen bei jeder Uhr.",
+    "Direktversand aus Asien: meist 10–20 Werktage. Vor Weihnachten nicht garantiert.",
+    "30 Tage Rückgaberecht. Bezahlen mit TWINT, Karte, PayPal oder Klarna.",
+    "Gratisversand ab CHF 50 nach Rabatt. Die Lieferzeit steht bei jedem Artikel."
+  ],
+  "path1": "uhren",
+  "path2": "herren",
+  "keywords_aktiv": [
+    "herrenuhr",
+    "herrenuhren",
+    "armbanduhr herren",
+    "herren armbanduhr",
+    "quarzuhr herren",
+    "holzuhr herren",
+    "holz armbanduhr herren",
+    "chronograph herren",
+    "herren chronograph uhr",
+    "sportuhr herren",
+    "uhr herren günstig",
+    "herrenuhr günstig",
+    "armbanduhr herren günstig",
+    "herren uhr edelstahl"
+  ],
+  "keywords_match_type": "Phrase",
+  "campaign_negatives_phrase": [
+    "rolex", "omega", "seiko", "citizen", "casio", "g-shock", "gshock", "swatch", "fossil", "tissot", "timex", "skagen", "junghans", "nomos", "orient",
+    "apple watch", "garmin", "samsung", "huawei", "xiaomi", "amazfit", "polar", "suunto",
+    "daniel wellington", "hublot", "breitling", "tag heuer", "cartier", "longines", "rado", "certina", "mondaine", "victorinox", "michael kors",
+    "emporio armani", "hugo boss", "diesel", "tommy hilfiger", "guess", "calvin klein",
+    "gebraucht", "occasion", "reparatur", "reparieren", "batterie", "batteriewechsel", "armband wechseln", "ersatzarmband", "uhrenarmband", "uhrenband",
+    "ersatzglas", "werkstatt", "service", "anleitung", "bedienungsanleitung", "einstellen", "diy", "selber bauen", "selber machen", "vorlage", "zeichnung",
+    "ausmalen", "pdf", "wecker", "uhrzeit", "app", "smartwatch", "smart watch", "fitnessuhr", "fitnessarmband", "taschenuhr",
+    "kinder", "kinderuhr", "damen", "damenuhr", "frauen", "mädchen", "jungen",
+    "gratis", "kostenlos", "luxus", "luxusuhr", "luxury", "automatik", "automatikuhr", "mechanisch", "mechanische uhr", "skelett",
+    "swiss made", "schweizer uhr", "schweizer uhren", "made in switzerland", "replica", "fake", "kopie",
+    "amazon", "ebay", "ricardo", "galaxus", "digitec", "manor", "migros", "coop", "ochsner", "jelmoli", "aliexpress", "temu", "shein", "alibaba", "tutti", "anibis",
+    "zalando", "otto", "lidl", "aldi", "c&a", "h&m"
+  ],
+  "stopp": {
+    "hart": "Guthaben aufgebraucht ODER Enddatum 19.12.",
+    "ohne_warenkorb": "CHF 30 Ausgaben ohne Warenkorb aus utm_source=bing → Kampagne PAUSIEREN (Messung: python3 tools/besucher_quellen.py, Quelle bing / cpc)",
+    "messtermine": ["2026-12-12", "2026-12-19"]
+  },
+  "uet_tag": "create_microsoft_uet_tag legt den Tag an; die Installation im Shop (Einstellungen → Kundenereignisse → eigenes Pixel) ist ein Klick des Betreibers — ohne Tag zählt die Wahrheit Shopify über die UTMs",
+  "rueckweg": "update_microsoft_campaign_status → Paused; delete_microsoft_campaign; Landeseite: landing_uhren_anlegen.py --zurueck"
+}
