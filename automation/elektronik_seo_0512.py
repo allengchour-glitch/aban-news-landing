@@ -1271,6 +1271,79 @@ eintrag("raeucherwerk-duftoele", "Räucherwerk & Duftöle: Räucherofen, Halter"
 """)
 
 
+# ───────────────────────── Batch 7 (05.12. abends): der Rest der Uhren-Hubs und weitere Kategorien mit Verkäufen ─────────────────────────
+# ANLASS: Betreiber «weiter verbessern und so»; Task #90 (uhren-herren ohne Kaufberatung) + Hubs mit Verkäufen und dünnem Kopf (kuechenhelfer-vorrat 12 Wörter,
+# kueche-kochen 19, hautpflege-skincare 32). Leitplanken im Selbsttest: Uhren nie Swiss/Schweiz (auch uhren-herren, dessen alte Meta «Schweizer Online-Shop» + «−10% mit Code»
+# trug), Küche ohne Messer/Klingen (Klingen-Regel), Hautpflege ohne Wirk-/Heilaussagen. Gemessen wird am 19.12. (Task #84).
+UHREN_HANDLES = UHREN_HANDLES | {"uhren-herren"}
+KOSMETIK_HANDLES = {"hautpflege-skincare"}
+KUECHE_HANDLES = {"kueche-kochen", "kuechenhelfer-vorrat"}
+
+eintrag("uhren-herren", "Herrenuhren: Sport, Datum, Holz, Skelett" + MARKE,
+        "Alle Herrenuhren im Überblick: Sport, Datum, Holz und Skelett. Funktionen, Zifferblatt und Armband erklärt. " + GRATIS, """
+<h2>Herrenuhr auswählen: Funktionen und Anzeigen im Überblick</h2>
+<ul>
+<li><strong>Datum und Wochentag:</strong> Eine Datumsanzeige zeigt den Tag des Monats, bei manchen Uhren kommt der Wochentag dazu. Nach dem Batteriewechsel und nach Monaten mit weniger als 31 Tagen muss das Datum meist von Hand nachgestellt werden.</li>
+<li><strong>Leuchtzeiger:</strong> Zeiger und Stundenmarken mit Leuchtmasse bleiben im Dunkeln ablesbar. Wie lange sie nachleuchten, hängt von der Masse ab und steht nur bei manchen Artikeln dabei.</li>
+<li><strong>Chronograph und zweite Zeitzone:</strong> Ein Chronograph stoppt Zeiten, eine zweite Zeitzone zeigt die Uhrzeit an einem anderen Ort. Das Einstellen braucht etwas Übung; die Bedienung erklärt, soweit vorhanden, die Anleitung des Artikels.</li>
+<li><strong>Zifferblattfarbe:</strong> Schwarze und dunkelblaue Blätter wirken vielseitig, weisse und silberne klassisch, grüne und braune Töne setzen einen Akzent. Die Gehäusefarbe sollte zu deinem Schmuck und zur Gürtelschnalle passen.</li>
+<li><strong>Skelett und Holz:</strong> Skelettuhren zeigen Räder und Feder durch ein offenes Zifferblatt, Holzuhren setzen auf Naturmaterial und sind meist leichter als Modelle aus Edelstahl.</li>
+</ul>
+<h3>Wie lange hält die Batterie einer Quarzuhr?</h3>
+<p>Je nach Modell etwa ein bis drei Jahre. Lass den Wechsel möglichst von einem Uhrmacher machen, besonders bei wasserdichten Uhren, denn nach dem Öffnen muss die Dichtung geprüft werden.</p>
+<h3>Welche Uhr für den Alltag, welche für den Sport?</h3>
+<p>Im Alltag passen schlichte Quarzuhren mit Stahl- oder Lederband, beim Sport robuste Modelle mit Silikonband und gut ablesbaren Zeigern. Eine ausführliche Kaufberatung steht bei den <a href="/collections/herren-uhren">Herrenuhren</a>, Mechanik bei den <a href="/collections/chronographen-automatik">Chronographen und Automatikuhren</a>, Naturmaterial bei den <a href="/collections/holzuhren">Holzuhren</a> und Anrufe am Handgelenk bei den <a href="/collections/smartwatches">Smartwatches</a>.</p>
+""")
+
+eintrag("kuechenhelfer-vorrat", "Küchenhelfer: Schneidebrett, Reibe, Sieb, Waage" + MARKE,
+        "Küchenhelfer: Schneidebretter, Gemüseschneider, Reiben, Siebe, Küchenwaagen und Gewürzmühlen. Material und Pflege. " + GRATIS, """
+<h2>Küchenhelfer kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Material:</strong> Holz und Bambus sehen warm aus und brauchen Pflege mit etwas Öl, Edelstahl ist robust und rostfrei, Silikon hält Hitze aus und schont Pfannen. Die Temperaturangabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+<li><strong>Schneidebrett:</strong> Ein rutschfester Fuss und eine Saftrille am Rand halten die Arbeitsfläche sauber. Für rohes Fleisch und für Gemüse verwendest du am besten getrennte Bretter.</li>
+<li><strong>Gemüseschneider und Reiben:</strong> Ein Halter oder Fingerschutz hält die Hand vom Schneideeinsatz fern. Reinige die Einsätze direkt nach dem Gebrauch, damit nichts antrocknet.</li>
+<li><strong>Küchenwaage:</strong> Mit der Tara-Funktion stellst du das Gewicht der Schale auf null. Achte auf die Tragkraft und darauf, ob die Waage Batterien braucht.</li>
+<li><strong>Siebe, Abtropfgestelle, Gewürzmühlen:</strong> Je feiner die Maschen, desto weniger rutscht durch. Gewürzmühlen haben ein Mahlwerk aus Keramik oder Stahl, bei vielen lässt sich der Mahlgrad einstellen.</li>
+</ul>
+<h3>Wie pflege ich Holz und Bambus?</h3>
+<p>Wasche Holz- und Bambusbretter von Hand, trockne sie sofort ab und reibe sie ab und zu mit Speiseöl ein. Die Spülmaschine lässt Holz quellen und reissen.</p>
+<h3>Wo finde ich passende Ergänzungen?</h3>
+<p>Aufbewahrung bieten <a href="/collections/vorratsdosen">Vorratsdosen</a> und <a href="/collections/kuechen-organizer">Küchen-Organizer</a>, weitere Helfer stehen unter <a href="/collections/kuechenhelfer">Küchenhelfer und Gadgets</a>, Pfannen und Töpfe bei <a href="/collections/pfannen-toepfe">Pfannen und Töpfen</a>, Geräte bei den <a href="/collections/kuechengeraete-alle">Küchengeräten</a>.</p>
+""")
+
+eintrag("kueche-kochen", "Kochgeschirr: Pfannen, Töpfe & Backformen" + MARKE,
+        "Kochgeschirr und Küchenbedarf: Pfannen, Töpfe, Backformen und Küchengeräte. Material, Herdart und Pflege. " + GRATIS, """
+<h2>Kochgeschirr kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Herdart:</strong> Auf Induktionsherden funktionieren nur Pfannen und Töpfe mit magnetischem Boden. Ob ein Artikel für Induktion geeignet ist, steht in der Beschreibung, soweit der Lieferant es angibt.</li>
+<li><strong>Antihaft:</strong> Antihaftpfannen braten mit wenig Fett. Verwende Holz- oder Silikonwerkzeug, erhitze sie nicht leer und reinige sie von Hand, damit die Beschichtung lange hält.</li>
+<li><strong>Edelstahl:</strong> Edelstahltöpfe sind robust und vertragen auch kräftiges Reinigen. Ein dicker Boden verteilt die Wärme gleichmässiger und lässt Speisen weniger anbrennen.</li>
+<li><strong>Backformen:</strong> Silikonformen sind flexibel und lassen das Backgut leicht lösen, Metallformen bräunen stärker. Fette Metallformen vor dem Backen ein und lege Silikonformen auf ein Blech.</li>
+<li><strong>Elektrische Geräte:</strong> Prüfe Leistung, Fassungsvermögen und Steckertyp beim Artikel und lies vor dem ersten Einsatz die Anleitung. Teile, die mit Lebensmitteln in Berührung kommen, werden nach jedem Gebrauch gereinigt.</li>
+</ul>
+<h3>Welche Pfanne passt zu meiner Küche?</h3>
+<p>Für den Alltag genügt meist eine Bratpfanne mit Antihaftboden in einer Grösse, die zu deinem Herd passt; Woks brauchen eine kräftige Hitzequelle. Eine Übersicht bieten <a href="/collections/pfannen-woks">Pfannen und Woks</a>, <a href="/collections/pfannen-woks-antihaft">Antihaftpfannen</a> und <a href="/collections/toepfe-pfannen-backen">Töpfe, Pfannen und Backen</a>.</p>
+<h3>Was brauche ich zum Backen?</h3>
+<p>Backformen und Bleche stehen unter <a href="/collections/backformen-backbleche">Backformen und Backblechen</a>, Formen für Torten und Dekoration bei den <a href="/collections/kuechenformen-tortendeko">Küchenformen</a>; praktische Helfer findest du bei den <a href="/collections/kuechenhelfer">Küchenhelfern</a> und Geräte bei den <a href="/collections/kuechenmaschinen-geraete">Küchenmaschinen und Geräten</a>.</p>
+""")
+
+eintrag("hautpflege-skincare", "Hautpflege: Cremes, Masken, Pflege-Sets" + MARKE,
+        "Hautpflege für Gesicht und Körper: Cremes, Masken, Pflege-Sets und Geräte. Hauttyp, Reihenfolge, Haltbarkeit. " + GRATIS, """
+<h2>Hautpflege kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Hauttyp:</strong> Trockene, fettige, gemischte und empfindliche Haut verlangen unterschiedliche Texturen: Lotionen und Gele sind leichter, Cremes und Balsame reichhaltiger. Orientiere dich daran, was deine Haut im Alltag braucht.</li>
+<li><strong>Inhaltsstoffe:</strong> Die Liste der Inhaltsstoffe steht beim Artikel, soweit der Lieferant sie angibt. Lies sie, wenn du auf bestimmte Stoffe wie Duftstoffe empfindlich reagierst.</li>
+<li><strong>Erster Test:</strong> Trage ein neues Produkt zuerst an einer kleinen Stelle auf, etwa an der Innenseite des Unterarms, und warte einen Tag, bevor du es im Gesicht verwendest.</li>
+<li><strong>Reihenfolge:</strong> Üblich ist reinigen, dann Gesichtswasser oder Serum, dann Creme; tagsüber kommt Sonnenschutz dazu. Für den Anfang genügen wenige Schritte.</li>
+<li><strong>Haltbarkeit und Lagerung:</strong> Das Symbol mit dem offenen Tiegel zeigt, wie viele Monate ein Produkt nach dem Öffnen verwendbar ist. Lagere es kühl und trocken und entnimm Creme aus dem Tiegel mit sauberen Händen oder einem Spatel.</li>
+</ul>
+<h3>Pflege-Set oder Einzelprodukte?</h3>
+<p>Pflege-Sets sind praktisch zum Einstieg und als Geschenk, Einzelprodukte lassen sich besser auf die eigene Haut abstimmen. Bei Reinigungs- und Massagegeräten gilt die Anleitung des Artikels, auf verletzter oder gereizter Haut setzt du sie nicht ein.</p>
+<h3>Wo finde ich weitere Rubriken?</h3>
+<p>Geräte stehen bei den <a href="/collections/hautpflege-tools">Hautpflege-Tools</a>, Cremes bei <a href="/collections/gesichtscreme-serum">Gesichtscreme und Serum</a>, Masken bei <a href="/collections/gesichtsmasken-peelings">Masken und Peelings</a>, Zusammengehöriges bei den <a href="/collections/hautpflege-sets">Hautpflege-Sets</a>.</p>
+""")
+
+
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
@@ -1328,6 +1401,10 @@ def selbsttest():
             ok(f"{h}: kein Echtmetall-/Wirkversprechen bei Schmuck", not re.search(r"925|Sterling|Echtsilber|Karat|Platin|Rheuma|Arthrose|Durchblutung|Schmerz|Heilstein|Energie", alles, re.I))
         if h in TIER_HANDLES:
             ok(f"{h}: keine Angst-/Stress-/Krankheitsaussage", not re.search(r"Angst|Stress|Krankheit|Schmerz|Verhaltens", alles, re.I))
+        if h in KOSMETIK_HANDLES:
+            ok(f"{h}: keine Wirk-/Heilaussage bei Hautpflege", not re.search(r"Falte|Akne|Entzünd|Ekzem|Heil|lindert|Narbe|Cellulite|entgift|Wirkung|wirkt|klinisch|dermatolog|garantiert|verjüng|straff|Collagen|Hyaluron|Anti-?Aging", alles, re.I))
+        if h in KUECHE_HANDLES:
+            ok(f"{h}: keine Messer/Klingen im Küchentext (Klingen-Regel)", not re.search(r"\bMesser|Klinge|Cutter|Beil\b|scharf", alles, re.I))
         if h in WELLNESS_HANDLES:
             ok(f"{h}: kein Wellness-/Gesundheitsversprechen", not re.search(r"Entspann|beruhig|Gesundheit|Konzentration|Wohlbefinden|Einschlaf|Aromatherap", alles, re.I))
         for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
