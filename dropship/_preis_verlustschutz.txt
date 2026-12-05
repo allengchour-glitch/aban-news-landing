@@ -427177,3 +427177,8 @@
 56122292404609	heben	19.90	20.90	15.95	2026-12-05	kupferkopfhammer-aus-karbonstahl-274880
 56123034141057	sperren	18.90	41.90	33.44	2026-12-05	nail-art-graffiti-pen-12-acrylfarben-605500
 15503089664385	draft				2026-12-05	nail-art-graffiti-pen-12-acrylfarben-605500
+56123219280257	heben	18.90	19.90	15.07	2026-12-05	kinder-mesh-freizeitschuhe-mit-klettverschluss-460160
+56123219640705	heben	18.90	19.90	15.07	2026-12-05	kinder-mesh-freizeitschuhe-mit-klettverschluss-460160
+56123220001153	heben	18.90	19.90	15.07	2026-12-05	kinder-mesh-freizeitschuhe-mit-klettverschluss-460160
+56123179598209	sperren	18.90	58.90	47.26	2026-12-05	elastischer-sofauberzug-aus-stoff-b970f9
+15503124988289	draft				2026-12-05	elastischer-sofauberzug-aus-stoff-b970f9
