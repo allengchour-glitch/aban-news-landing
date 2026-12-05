@@ -1,12 +1,11 @@
-# Preis-Verlustschutz — scharf 2026-12-05 20:21 UTC
+# Preis-Verlustschutz — scharf 2026-12-05 20:23 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **2** · Varianten gehoben: **57** · gesperrt (Faktor > 2.0): 0
-- Median-Faktor der Hebungen: 1.15× · Varianten ohne EK (nicht geprüft): 0
-- geschrieben: 2 · Fehler: 0 · Lesefehler: 0
+- Produkte mit Anpassung: **1** · Varianten gehoben: **28** · gesperrt (Faktor > 2.0): 0
+- Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
+- geschrieben: 1 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Cardigan aus Kunstwolle | 17.90 | 17.39 | **21.90** | 1.22× |
-| Retro-Blumenkleid | 19.90 | 16.21 | **20.90** | 1.05× |
+| Blumenkleid mit Herzen | 18.90 | 15.77 | **19.90** | 1.05× |
