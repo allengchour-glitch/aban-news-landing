@@ -49,3 +49,4 @@
 2026-12-05T20:21:58Z	up167min	DAUERZUSTAND	min1992	med1993	max1999	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-05T20:42:56Z	up188min	DAUERZUSTAND	min1722	med1755	max1787	von2000	frei	3Skripte	cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-05T21:23:52Z	up1min	NEUSTART-STOSS	min238	med392	max561	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_video_reel_engine,kosten_neu_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
+2026-12-05T21:44:02Z	up22min	anlaufend	min1995	med1999	max1999	von2000	frei	4Skripte	cj_fulfill_runner,kosten_neu_runner,mindest_stueckgewinn,website_hygiene_runner	aufseher
