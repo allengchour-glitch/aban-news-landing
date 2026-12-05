@@ -423011,3 +423011,13 @@
 56080688513409	heben	19.90	20.90	15.92	2026-12-05	outdoor-camping-notfall-set-638100
 56084534821249	heben	19.90	20.90	16.41	2026-12-05	anti-rutsch-silikonmatte-fur-boote-wohnmobile-627200
 67652230775175	heben	19.90	20.90	16.41	2026-12-05	anti-rutsch-silikonmatte-fur-boote-wohnmobile-627200
+56063708955009	heben	20.90	29.90	23.63	2026-12-05	wasserhahnfilter-aus-edelstahl-6263ce
+56086749151617	sperren	23.90	51.90	41.83	2026-12-05	intelligenter-roboter-dinosaurier-mit-spruhfun-97eac7
+15495114457473	draft				2026-12-05	intelligenter-roboter-dinosaurier-mit-spruhfun-97eac7
+56087270719873	heben	19.90	20.90	16.18	2026-12-05	bluetooth-gamepad-fur-switch-pc-und-android-06f284
+67652513956231	heben	19.90	20.90	16.18	2026-12-05	bluetooth-gamepad-fur-switch-pc-und-android-06f284
+56087320887681	heben	19.90	20.90	15.89	2026-12-05	canvas-rucksack-fur-freizeit-und-reisen-919360
+67652512678279	heben	19.90	20.90	15.89	2026-12-05	canvas-rucksack-fur-freizeit-und-reisen-919360
+67652512711047	heben	19.90	20.90	15.89	2026-12-05	canvas-rucksack-fur-freizeit-und-reisen-919360
+67652512743815	heben	19.90	20.90	15.89	2026-12-05	canvas-rucksack-fur-freizeit-und-reisen-919360
+67652512776583	heben	19.90	20.90	15.89	2026-12-05	canvas-rucksack-fur-freizeit-und-reisen-919360

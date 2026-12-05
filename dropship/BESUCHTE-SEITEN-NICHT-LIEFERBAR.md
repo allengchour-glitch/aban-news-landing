@@ -34,3 +34,4 @@ Quelle: `automation/besuchte_seiten_lieferbar.py`. DRAFT erst nach zwei unabhän
 | `d16-mini-drohne-mit-dual-kamera-630700` | ⏳ erstes NEIN (2026-12-02) — Draft beim nächsten NEIN (≥ 12 h später) | KEINE Versandoption (Gewicht 365.0 g) · 2. Messung bestaetigt | `CJ-CJYD287640501AZ` |
 | `d16-mini-drohne-mit-dual-kamera-630700` | ✅ DRAFT gesetzt 2026-12-03 (zweites NEIN) | KEINE Versandoption (Gewicht 365.0 g) · 2. Messung bestaetigt | `CJ-CJYD287640501AZ` |
 | `faltbares-36w-solarpanel-fur-outdoor-626600` | ✅ DRAFT gesetzt 2026-12-03 (zweites NEIN) | KEINE Versandoption (Gewicht 1000.0 g) · 2. Messung bestaetigt | `CJ-2509100228091626600` |
+| `seiden-satin-haarhaube-fur-die-nacht-205378` | ⏳ erstes NEIN (2026-12-05) — Draft beim nächsten NEIN (≥ 12 h später) | vom Lieferanten ausgelistet | `CJ-1989262418879205378` |
