@@ -638,5 +638,21 @@
    "title": "Räucherwerk & Duftöle online kaufen | LuxeStyle CH",
    "description": "Räucherwerk & Duftöle online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
   }
+ },
+ "uhren-herren": {
+  "id": "gid://shopify/Collection/690801836417",
+  "descriptionHtml": "<p>Armbanduhren für Herren: Viele Modelle sind Quarzuhren, dazu kommen mechanische Uhren, zum Teil mit Automatikwerk, einige Uhren im Skelett-Design sowie einige mit Digitalanzeige. Als Armband gibt es laut Artikelangabe Leder oder Kunstleder, Edelstahl und Silikon, vereinzelt ein Milanaise-Geflecht. Neben runden Zifferblättern findest du quadratische Modelle und einige in Tonneau-Form. Zu den Funktionen gehören Kalender oder Datumsanzeige und Leuchtzeiger, bei einigen Uhren ein Chronograph oder eine zweite Zeitzone.</p><p><strong>So wählst du:</strong> Lege zuerst das Uhrwerk fest. Quarzuhren laufen in der Regel mit Batterie, mechanische Werke, auch Automatikwerke, kommen ohne aus. Vergleiche Durchmesser und Dicke mit einer Uhr, die dir passt: Viele Artikel nennen diese Masse in Millimetern. Beim Armband zählt auch die Schliesse, zum Beispiel Dornschliesse oder Faltschliesse. Meist wählst du zwischen mehreren Farben. Angaben zum Schutz vor Wasser unterscheiden sich und fehlen teilweise: Lies beim jeweiligen Artikel nach.</p>",
+  "seo": {
+   "title": "Herrenuhren | LuxeStyle",
+   "description": "Herrenuhren bei LuxeStyle – Schweizer Online-Shop. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe, −10% mit Code WELCOME10."
+  }
+ },
+ "kuechenhelfer-vorrat": {
+  "id": "gid://shopify/Collection/756480278919",
+  "descriptionHtml": "<p>Schneidebretter, Gemüseschneider und Reiben, Spatel und Kochutensilien, Siebe, Küchenwaagen, Organizer und Vorratsdosen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/kueche-kochen\">Küche</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Küchenhelfer & Vorrat online kaufen | LuxeStyle CH",
+   "description": "Küchenhelfer & Vorrat online kaufen. Schneidebretter, Reiben, Siebe, Organizer und Vorratsdosen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
  }
 }

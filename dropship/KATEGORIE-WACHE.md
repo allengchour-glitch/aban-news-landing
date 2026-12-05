@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T11:58Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T14:54Z
 
-Aktive gescannt: 22 · ohne Kategorie: 22 · heute gesetzt: 15 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 27 · ohne Kategorie: 27 · heute gesetzt: 20 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- 6wd-rc-kletter-truck-28-cm-hochgeschwindigkeit-663000 · Spass-Elektronik → Electronics
-- gehwagen-mit-sitz-und-handbremse-678800 · Sport & Outdoor → Sporting Goods
-- winter-haustierbett-mit-langem-fell-604200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c · Spielzeug & Spiele → Toys & Games > Toys
-- neugeborenen-set-sommer-t-shirt-shorts-mit-kok-382464 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- roter-strampler-mit-tier-und-buchstabenmuster-744320 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- baby-body-mit-kapuze-beige-59-80-cm-109376 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- kinder-sportset-shirt-und-hose-baumwollmix-547840 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- silberne-kinderschuhe-mit-perlen-low-top-pu-667700 · Kinderschuhe → Apparel & Accessories > Shoes
 
