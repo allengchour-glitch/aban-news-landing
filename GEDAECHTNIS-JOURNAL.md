@@ -62,6 +62,11 @@
 
 
 
+## 📨 CJ-Nachfrage LX1050 / LX1052 gesendet (Routine trig_011JNMvRCJyNjkL6TAvHw4CN, Betreiber «ja morgen um 12.00 uhr», 05.12. 11:20 UTC)
+- **GEMESSEN:** beide Aufträge weiter **UNSHIPPED** (LX1050 `SD2611301059270646000`, $15.36, bezahlt 30.11. 11:18, Tracking EQKPT8613595547YQ; LX1052 `SD2611302314570655300`, $76.98, bezahlt 01.12. 13:03, EQKPT8613614410YQ); der Watcher und `getOrderDetail` stimmen überein. Gmail: kein Faden zu diesen Aufträgen (Suche nach LX-Nummer, SD-Nummer, Tracking = 0 Treffer; die CJ-Mails der letzten 8 Tage betreffen LX1021, LX1046, LX1047, Ölsprüher).
+- **GETAN:** EINE englische Mail an support@cjdropshipping.com (Thread `1a245e9a2b539e80`): Auftragsnummern, Beträge, Zahlungsdaten, Tracking, Frage nach Grund, Versanddatum und Status; keine Kundendaten, keine Zusagen, keine Erstattung. Ledger `dropship/_cj_nachfragen.tsv`.
+- **WEITER:** die stündliche Zahlungswache liest CJ-Antworten mit (`from:cjdropshipping.com newer_than:1d`); nicht doppelt nachfragen, frühestens am 07.12. eine zweite, danach den Betreiber fragen (Kundin informieren, Erstattung wäre sein Entscheid).
+
 ## 🧱 «habe ich lego» (Betreiber, 05.12. ~12:00 UTC): echte LEGO nur als Entwurf, 458 No-Name-Klemmbausteine aktiv, Markenname aus einem Produkttext genommen
 - **GEMESSEN (eine Abfrage):** Vendor LEGO = 3 Produkte, **alle DRAFT** und ohne Bestand — «LEGO Bauset 30706» (CHF 14.90), «LEGO Creator 31147 Retro-Kamera» (CHF 63.90), «Action-Bausteine …» (Vendor «Lego», CHF 58.90); alle drei BigBuy-Importe (SKU `bb-S…`), Tag `nicht-lieferbar-ch` (BigBuy ist seit 15.09. beendet, die Marke «LEGO» kommt bei CJ nicht vor). ACTIVE mit Vendor LEGO: 0. Aktive Spielzeuge mit «Baustein/Klemmbaustein/Bauklötze» im Titel: 458 (CJ, No-Name; Tags `sort-bausteine`, `sort-klemmbausteine-bausaetze`).
 - **GETAN:** das einzige AKTIVE Produkt, das «Lego» im Text führte (`sweetheart-dreamers-bausteine-795456`: «kompatibel mit Lego-Kleinpartikel-Bausteinen», 2×), nennt die Marke nicht mehr («Klemmbausteine im Kleinpartikel-Format»; Hausregel keine Fremdmarken; Sicherung `dropship/lego-text-0512.json`, Rücklesen ✓). Die Shopify-Suche «lego» (alle Status) findet nur noch die 3 Entwürfe.
