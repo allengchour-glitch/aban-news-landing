@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T10:49Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T11:58Z
 
-Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
+Aktive gescannt: 22 · ohne Kategorie: 22 · heute gesetzt: 15 (SCHARF, CAP 1500) · danach offen: 7 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- elf-pullover-mit-tiermustern-fur-kinder-523136 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
-- baby-strampler-mit-langen-armeln-und-hosen-set-a9e380 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-strampler-mit-kopfband-aus-baumwolle-822720 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- sommer-set-aus-baumwolle-leinen-polo-und-hose-678144 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- puff-rock-mit-langen-armeln-schwarze-farbe-061120 · Damenmode → Apparel & Accessories > Clothing
+- 6wd-rc-kletter-truck-28-cm-hochgeschwindigkeit-663000 · Spass-Elektronik → Electronics
+- gehwagen-mit-sitz-und-handbremse-678800 · Sport & Outdoor → Sporting Goods
+- winter-haustierbett-mit-langem-fell-604200 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c · Spielzeug & Spiele → Toys & Games > Toys
+- neugeborenen-set-sommer-t-shirt-shorts-mit-kok-382464 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 

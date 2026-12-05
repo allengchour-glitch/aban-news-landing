@@ -1,27 +1,33 @@
 {
-"stand": "2026-12-04T12:37Z",
-"von": "2026-11-04",
-"bis": "2026-12-01",
+"stand": "2026-12-05T11:58Z",
+"von": "2026-11-05",
+"bis": "2026-12-02",
 "tage": 28,
-"quelle": "OpenSEO get_search_console_performance [page] last_28_days, 4 Seite(n)",
+"quelle": "OpenSEO get_search_console_performance [page] last_28_days, 3 Seite(n)",
 "zeilen": [
 {
 "page": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
-"clicks": 42,
-"impressions": 770,
+"clicks": 48,
+"impressions": 811,
 "position": 8.3
 },
 {
 "page": "https://luxestyle.ch/products/lenkrad-aufsatz-fur-ps5-controller-610500",
 "clicks": 2,
-"impressions": 9,
-"position": 22.8
+"impressions": 10,
+"position": 20.9
 },
 {
 "page": "https://luxestyle.ch/products/tasse-postauto-horn",
 "clicks": 2,
 "impressions": 6,
 "position": 12.2
+},
+{
+"page": "https://luxestyle.ch/fr/products/flower-knows-unicorn-relief-puder-blush-203584?variant=67948425871751&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
+"clicks": 1,
+"impressions": 1,
+"position": 1
 },
 {
 "page": "https://luxestyle.ch/fr/products/fraser-fur-tur-und-fensterrahmen-8mm-fe0960?variant=56177962877313",
@@ -84,12 +90,6 @@
 "position": 35
 },
 {
-"page": "https://luxestyle.ch/products/2-in-1-mini-glatteisen-fur-pony-kurze-haare-606700",
-"clicks": 1,
-"impressions": 2,
-"position": 4
-},
-{
 "page": "https://luxestyle.ch/products/2-in-1-mini-glatteisen-lockenstab-751360",
 "clicks": 1,
 "impressions": 4,
@@ -134,8 +134,14 @@
 {
 "page": "https://luxestyle.ch/products/elastisches-stoff-armband-fur-herrenuhr-629000",
 "clicks": 1,
-"impressions": 21,
-"position": 44.9
+"impressions": 23,
+"position": 44.5
+},
+{
+"page": "https://luxestyle.ch/products/elektrischer-make-up-pinselreiniger-550912",
+"clicks": 1,
+"impressions": 1,
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/faltbares-36w-solarpanel-fur-outdoor-626600",
@@ -146,20 +152,20 @@
 {
 "page": "https://luxestyle.ch/products/flower-knows-unicorn-relief-puder-blush-203584?variant=56149801468289&country=CH&currency=CHF",
 "clicks": 1,
-"impressions": 30,
-"position": 10
+"impressions": 33,
+"position": 9.5
 },
 {
 "page": "https://luxestyle.ch/products/flower-knows-unicorn-relief-puder-blush-203584?variant=67948425838983&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
 "clicks": 1,
-"impressions": 1,
-"position": 2
+"impressions": 2,
+"position": 1.5
 },
 {
 "page": "https://luxestyle.ch/products/g11-pro-dual-system-tv-retro-konsole-611500",
 "clicks": 1,
-"impressions": 9,
-"position": 11.3
+"impressions": 10,
+"position": 11.1
 },
 {
 "page": "https://luxestyle.ch/products/gaming-controller-mit-rgb-beleuchtung-604800?variant=68300903940487&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -178,6 +184,18 @@
 "clicks": 1,
 "impressions": 1,
 "position": 5
+},
+{
+"page": "https://luxestyle.ch/products/haarbursten-tasche-610700",
+"clicks": 1,
+"impressions": 2,
+"position": 9
+},
+{
+"page": "https://luxestyle.ch/products/halsband-leine-set-aus-canvas-mit-schleife-604000",
+"clicks": 1,
+"impressions": 1,
+"position": 20
 },
 {
 "page": "https://luxestyle.ch/products/halsband-mit-glocke-und-blumen-design-050368",
@@ -206,8 +224,8 @@
 {
 "page": "https://luxestyle.ch/products/kabelloser-negative-ionen-haarglatter-mit-spru-631900",
 "clicks": 1,
-"impressions": 4,
-"position": 6
+"impressions": 5,
+"position": 8.6
 },
 {
 "page": "https://luxestyle.ch/products/kabelloses-gamepad-mit-ladehafen-618800?variant=67671753752967&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -254,14 +272,14 @@
 {
 "page": "https://luxestyle.ch/products/lotto-abdeckplattli-box-15-mm-fga85530",
 "clicks": 1,
-"impressions": 14,
-"position": 11.4
+"impressions": 13,
+"position": 11.8
 },
 {
 "page": "https://luxestyle.ch/products/mesh-haartrockenhaube-fur-locken-627900",
 "clicks": 1,
-"impressions": 7,
-"position": 7.6
+"impressions": 9,
+"position": 14.1
 },
 {
 "page": "https://luxestyle.ch/products/mini-reisekoffer-mit-rollen-fur-reisen-601000",
@@ -308,8 +326,8 @@
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-braunvieh",
 "clicks": 1,
-"impressions": 8,
-"position": 4.6
+"impressions": 7,
+"position": 5
 },
 {
 "page": "https://luxestyle.ch/products/rc-schaumstoff-flugzeug-fur-stunts-619700",
@@ -326,8 +344,8 @@
 {
 "page": "https://luxestyle.ch/products/retro-arcade-handheld-konsole-x9-615000",
 "clicks": 1,
-"impressions": 6,
-"position": 26.3
+"impressions": 1,
+"position": 1
 },
 {
 "page": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961905031&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -342,16 +360,16 @@
 "position": 6
 },
 {
-"page": "https://luxestyle.ch/products/schwingerhose-fgahb2887ml",
-"clicks": 1,
-"impressions": 4,
-"position": 16.3
-},
-{
 "page": "https://luxestyle.ch/products/shiatsu-massage-pad-sofa-stuhl",
 "clicks": 1,
 "impressions": 1,
 "position": 49
+},
+{
+"page": "https://luxestyle.ch/products/smartwatch-mit-integrierten-bluetooth-kopfhore-633472?variant=67802073792903&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
+"clicks": 1,
+"impressions": 1,
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/taiyaki-eisen-fur-waffeln-und-kuchen-7878a9",
@@ -362,8 +380,8 @@
 {
 "page": "https://luxestyle.ch/products/teleskopisches-kuchenregal-bd5499",
 "clicks": 1,
-"impressions": 4,
-"position": 22
+"impressions": 3,
+"position": 22.3
 },
 {
 "page": "https://luxestyle.ch/products/tote-apero-time",
@@ -404,8 +422,8 @@
 {
 "page": "https://luxestyle.ch/products/weihnachts-pyjama-sets-fur-die-ganze-familie-613100",
 "clicks": 1,
-"impressions": 130,
-"position": 49.1
+"impressions": 131,
+"position": 48.8
 },
 {
 "page": "https://luxestyle.ch/products/wickel-shorts-mit-paisley-print-601900",
@@ -442,12 +460,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 6.7
-},
-{
-"page": "https://luxestyle.ch/fr/products/30-stuckes-makeup-pinselset-mit-silikonborsten-624500?variant=67743641567623&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 29
 },
 {
 "page": "https://luxestyle.ch/fr/products/316l-edelstahl-lunchbox-mit-dammung-619700",
@@ -560,14 +572,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/automatischer-lockenstab-mit-infrarot-technolo-092096",
 "clicks": 0,
-"impressions": 3,
-"position": 29.7
-},
-{
-"page": "https://luxestyle.ch/fr/products/automatischer-trinkbrunnen-fur-katzen-764416",
-"clicks": 0,
-"impressions": 1,
-"position": 5
+"impressions": 4,
+"position": 27
 },
 {
 "page": "https://luxestyle.ch/fr/products/baby-top-und-hosen-set-629200",
@@ -606,16 +612,10 @@
 "position": 46
 },
 {
-"page": "https://luxestyle.ch/fr/products/bausteine-motorrad-stadt-serie-230272",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
 "page": "https://luxestyle.ch/fr/products/bedruckter-baumwollstoff-im-retro-stil-030912",
 "clicks": 0,
-"impressions": 11,
-"position": 71
+"impressions": 12,
+"position": 73.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/beiges-kleid-mit-puffarmeln-hoher-taille-623000?variant=56162945433985&country=CH&currency=CHF",
@@ -626,8 +626,14 @@
 {
 "page": "https://luxestyle.ch/fr/products/bequeme-sport-sneaker-628300",
 "clicks": 0,
-"impressions": 4,
-"position": 64.5
+"impressions": 5,
+"position": 59.6
+},
+{
+"page": "https://luxestyle.ch/fr/products/bequemer-herren-sneaker-aus-rindsleder-600300",
+"clicks": 0,
+"impressions": 1,
+"position": 82
 },
 {
 "page": "https://luxestyle.ch/fr/products/besteckset-aus-holz-4-teilig-fga25832",
@@ -698,8 +704,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/casual-sandalen-im-romischen-stil-mit-dicker-s-188992",
 "clicks": 0,
-"impressions": 3,
-"position": 22.3
+"impressions": 4,
+"position": 28.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/chelsea-boots-aus-leder-fur-herren-625500",
@@ -720,28 +726,10 @@
 "position": 56
 },
 {
-"page": "https://luxestyle.ch/fr/products/damen-flanell-kapuzenpullover-628300",
-"clicks": 0,
-"impressions": 1,
-"position": 5
-},
-{
 "page": "https://luxestyle.ch/fr/products/damen-langarmshirt-mit-blumenmuster-623800",
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/fr/products/damen-loungewear-set-cozy-hoodie-hose",
-"clicks": 0,
-"impressions": 1,
-"position": 7
-},
-{
-"page": "https://luxestyle.ch/fr/products/damen-polka-dot-print-top-armellos-606800",
-"clicks": 0,
-"impressions": 1,
-"position": 54
 },
 {
 "page": "https://luxestyle.ch/fr/products/damen-rollkragenpullover-aus-strick-606700",
@@ -786,12 +774,6 @@
 "position": 63
 },
 {
-"page": "https://luxestyle.ch/fr/products/doppelspruh-luftbefeuchter-5dda1b",
-"clicks": 0,
-"impressions": 1,
-"position": 39
-},
-{
 "page": "https://luxestyle.ch/fr/products/dreieckiges-kissen-abnehmbar-waschbar-863744",
 "clicks": 0,
 "impressions": 1,
@@ -802,12 +784,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 2
-},
-{
-"page": "https://luxestyle.ch/fr/products/dunne-fleece-jacke-fur-haarlose-katzen-624100",
-"clicks": 0,
-"impressions": 1,
-"position": 8
 },
 {
 "page": "https://luxestyle.ch/fr/products/durchsichtige-schubladenbox-613200",
@@ -890,8 +866,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/elegantes-tragerloses-tencel-kleid-605400",
 "clicks": 0,
-"impressions": 3,
-"position": 35.7
+"impressions": 1,
+"position": 39
 },
 {
 "page": "https://luxestyle.ch/fr/products/elegantes-zweiteiler-kleid-im-a-linien-schnitt-612400",
@@ -930,22 +906,10 @@
 "position": 20.8
 },
 {
-"page": "https://luxestyle.ch/fr/products/elektrisches-pluschtier-mit-sound-fur-katzen-617700",
-"clicks": 0,
-"impressions": 1,
-"position": 27
-},
-{
 "page": "https://luxestyle.ch/fr/products/elektrisches-vakuumiergerat-603900",
 "clicks": 0,
 "impressions": 1,
 "position": 69
-},
-{
-"page": "https://luxestyle.ch/fr/products/erhohter-futternapf-fur-katzen-mit-transparent-253504",
-"clicks": 0,
-"impressions": 1,
-"position": 55
 },
 {
 "page": "https://luxestyle.ch/fr/products/etagere-metall-rund-4-facher-618100",
@@ -996,12 +960,6 @@
 "position": 20
 },
 {
-"page": "https://luxestyle.ch/fr/products/fini-happy-party-xl-fga33750",
-"clicks": 0,
-"impressions": 1,
-"position": 13
-},
-{
 "page": "https://luxestyle.ch/fr/products/fitness-smart-armband-mit-schrittzahler-und-le-623600?variant=56063709086081&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
 "clicks": 0,
 "impressions": 1,
@@ -1022,8 +980,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/flipflop-sandalen-619500",
 "clicks": 0,
-"impressions": 6,
-"position": 44.3
+"impressions": 10,
+"position": 43.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/freizeit-sneaker-fur-damen-635600",
@@ -1070,8 +1028,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/glitzer-sandalen-fur-damen-mit-kristalldetails-347392",
 "clicks": 0,
-"impressions": 3,
-"position": 40
+"impressions": 2,
+"position": 32.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/gold-edelstahl-fingerkette-608300",
@@ -1082,8 +1040,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/gps-halsband-fur-hunde-und-katzen-623600",
 "clicks": 0,
-"impressions": 25,
-"position": 48.8
+"impressions": 27,
+"position": 46.4
 },
 {
 "page": "https://luxestyle.ch/fr/products/gps-tracker-fur-haustiere-wasserdicht-727616",
@@ -1094,8 +1052,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/gro-e-aufbewahrungs-tasche-605800",
 "clicks": 0,
-"impressions": 15,
-"position": 16.4
+"impressions": 16,
+"position": 15.9
 },
 {
 "page": "https://luxestyle.ch/fr/products/grosser-business-reiserucksack-fur-herren-464320",
@@ -1170,12 +1128,6 @@
 "position": 54.2
 },
 {
-"page": "https://luxestyle.ch/fr/products/herren-hemd-mit-streifen-und-karomuster-603000",
-"clicks": 0,
-"impressions": 1,
-"position": 1
-},
-{
 "page": "https://luxestyle.ch/fr/products/herren-hoodie-trainerhosen-set-fleece-gefutter-626200",
 "clicks": 0,
 "impressions": 2,
@@ -1202,8 +1154,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/herren-leinenhemd-mit-stehkragen-619700",
 "clicks": 0,
-"impressions": 2,
-"position": 51.5
+"impressions": 3,
+"position": 50.7
 },
 {
 "page": "https://luxestyle.ch/fr/products/herren-pullover-rundhals-langarm-626300",
@@ -1216,12 +1168,6 @@
 "clicks": 0,
 "impressions": 23,
 "position": 36.4
-},
-{
-"page": "https://luxestyle.ch/fr/products/herren-sportshirt-mit-langen-armeln-609101",
-"clicks": 0,
-"impressions": 1,
-"position": 83
 },
 {
 "page": "https://luxestyle.ch/fr/products/herren-strickpullover-mit-reissverschluss-polo-603800",
@@ -1238,8 +1184,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/herren-turtleneck-slim-fit-langarmlig-601100",
 "clicks": 0,
-"impressions": 2,
-"position": 13.5
+"impressions": 1,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/fr/products/herrenuhr-carre-minimalist-square",
@@ -1262,14 +1208,20 @@
 {
 "page": "https://luxestyle.ch/fr/products/holzduft-parfum-822272",
 "clicks": 0,
-"impressions": 5,
-"position": 13
+"impressions": 4,
+"position": 7.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/horrorpuppe-mit-beweglichen-fga910994",
 "clicks": 0,
 "impressions": 1,
 "position": 50
+},
+{
+"page": "https://luxestyle.ch/fr/products/hundeleine-halsband-und-gstaltli-set-394624",
+"clicks": 0,
+"impressions": 1,
+"position": 9
 },
 {
 "page": "https://luxestyle.ch/fr/products/induktives-auto-diebstahlschutzsystem-855680",
@@ -1360,12 +1312,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 18.5
-},
-{
-"page": "https://luxestyle.ch/fr/products/katzen-kratzball-fusselfreies-spielzeug-709248",
-"clicks": 0,
-"impressions": 1,
-"position": 53
 },
 {
 "page": "https://luxestyle.ch/fr/products/katzenhalskette-mit-perlen-962496",
@@ -1472,8 +1418,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/kostum-one-piece-nami-fgssck4613",
 "clicks": 0,
-"impressions": 2,
-"position": 74.5
+"impressions": 3,
+"position": 50
 },
 {
 "page": "https://luxestyle.ch/fr/products/kostum-steampunkerin-fgss0807",
@@ -1506,16 +1452,16 @@
 "position": 94
 },
 {
-"page": "https://luxestyle.ch/fr/products/kupferring-mit-geburtsstein-fur-damen-615500?variant=67801291260295&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 81
-},
-{
 "page": "https://luxestyle.ch/fr/products/kuschel-chipsspielzeug-613000",
 "clicks": 0,
 "impressions": 5,
 "position": 15.2
+},
+{
+"page": "https://luxestyle.ch/fr/products/land-rover-defender-mit-anhanger-und-scram-fga02589?variant=55970886156673&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
+"clicks": 0,
+"impressions": 1,
+"position": 1
 },
 {
 "page": "https://luxestyle.ch/fr/products/langarm-dress-609300",
@@ -1558,18 +1504,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 5
-},
-{
-"page": "https://luxestyle.ch/fr/products/leichte-outdoor-shorts-fur-damen-629900",
-"clicks": 0,
-"impressions": 1,
-"position": 56
-},
-{
-"page": "https://luxestyle.ch/fr/products/leichte-schnurschuhe-fur-herren-600300",
-"clicks": 0,
-"impressions": 1,
-"position": 8
 },
 {
 "page": "https://luxestyle.ch/fr/products/leinenhemd-kurzarm-herren-620100",
@@ -1634,20 +1568,14 @@
 {
 "page": "https://luxestyle.ch/fr/products/mannliche-stahl-armbanduhr-628400",
 "clicks": 0,
-"impressions": 24,
-"position": 48.9
+"impressions": 25,
+"position": 49.7
 },
 {
 "page": "https://luxestyle.ch/fr/products/manueller-kaffeemuhle-tragbar-166848",
 "clicks": 0,
-"impressions": 15,
-"position": 56.7
-},
-{
-"page": "https://luxestyle.ch/fr/products/meditations-augenmaske-mit-musik-449728",
-"clicks": 0,
-"impressions": 1,
-"position": 13
+"impressions": 13,
+"position": 55.4
 },
 {
 "page": "https://luxestyle.ch/fr/products/memory-schaum-kissen-fur-nackenstutze-639500",
@@ -1746,18 +1674,6 @@
 "position": 76
 },
 {
-"page": "https://luxestyle.ch/fr/products/multifunktions-outdoor-uhr-fur-herren-601500",
-"clicks": 0,
-"impressions": 3,
-"position": 72
-},
-{
-"page": "https://luxestyle.ch/fr/products/multisport-smart-armband-689152?variant=67814904594823&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 95
-},
-{
 "page": "https://luxestyle.ch/fr/products/nail-basic-gel-set-df9dbc",
 "clicks": 0,
 "impressions": 1,
@@ -1768,12 +1684,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 52
-},
-{
-"page": "https://luxestyle.ch/fr/products/naturstein-armband-mit-lederband-630600",
-"clicks": 0,
-"impressions": 1,
-"position": 85
 },
 {
 "page": "https://luxestyle.ch/fr/products/niedliches-cartoon-kinder-sofa-2-in-1-930ac9",
@@ -1910,8 +1820,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/polo-shirt-kurzarm-golf-casual-top-612500",
 "clicks": 0,
-"impressions": 3,
-"position": 48
+"impressions": 4,
+"position": 46.8
 },
 {
 "page": "https://luxestyle.ch/fr/products/porenreiniger-gegen-mitesser-bd5a88",
@@ -1922,8 +1832,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/profi-haarschere-silver-skull-c77140?variant=67790485913991&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 3,
-"position": 55.3
+"impressions": 2,
+"position": 54.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/profi-nagelfraser-kabellos-leistungsstark-953024",
@@ -1936,12 +1846,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 9
-},
-{
-"page": "https://luxestyle.ch/fr/products/quadratische-outdoor-sportuhr-609600",
-"clicks": 0,
-"impressions": 1,
-"position": 7
 },
 {
 "page": "https://luxestyle.ch/fr/products/randlose-sonnenbrille-unisex-639600?variant=56063771410817&country=CH&currency=CHF",
@@ -1998,12 +1902,6 @@
 "position": 9.5
 },
 {
-"page": "https://luxestyle.ch/fr/products/retro-slim-fit-jeansrock-fur-damen-606700",
-"clicks": 0,
-"impressions": 1,
-"position": 52
-},
-{
 "page": "https://luxestyle.ch/fr/products/retro-streetwear-hoodie-615500",
 "clicks": 0,
 "impressions": 1,
@@ -2014,12 +1912,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 68.3
-},
-{
-"page": "https://luxestyle.ch/fr/products/retro-western-boots-fur-herren-601400",
-"clicks": 0,
-"impressions": 2,
-"position": 9.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/reward-sport-quarz-herrenuhr-silikon-629200?variant=67814845546887&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -2054,8 +1946,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/rohrbursten-aufsatz-fur-elektro-werkzeuge-626700",
 "clicks": 0,
-"impressions": 2,
-"position": 79.5
+"impressions": 3,
+"position": 79.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/roller-pinsel-fur-wandfarben-814400",
@@ -2066,8 +1958,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/rolling-ball-spielzeug-fur-hunde-katzen-625700",
 "clicks": 0,
-"impressions": 5,
-"position": 29
+"impressions": 4,
+"position": 34.8
 },
 {
 "page": "https://luxestyle.ch/fr/products/runder-massivholz-beistelltisch-001280",
@@ -2084,8 +1976,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/schlusseletui-aus-leder-mit-sichtfenster-397184",
 "clicks": 0,
-"impressions": 2,
-"position": 67.5
+"impressions": 3,
+"position": 67
 },
 {
 "page": "https://luxestyle.ch/fr/products/schlusselschale-aus-leder-615900",
@@ -2138,8 +2030,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/sicherheitsschuhe-mit-stahlkappe-und-durchtrit-e0d746",
 "clicks": 0,
-"impressions": 36,
-"position": 44.3
+"impressions": 40,
+"position": 45.4
 },
 {
 "page": "https://luxestyle.ch/fr/products/sicherungsprufer-und-fehlerdetektor-602800",
@@ -2160,18 +2052,6 @@
 "position": 48
 },
 {
-"page": "https://luxestyle.ch/fr/products/sleeveless-bluse-607300",
-"clicks": 0,
-"impressions": 1,
-"position": 11
-},
-{
-"page": "https://luxestyle.ch/fr/products/slip-on-driving-shoes-fur-herren-630300",
-"clicks": 0,
-"impressions": 1,
-"position": 94
-},
-{
 "page": "https://luxestyle.ch/fr/products/smart-armband-mit-bluetooth-anruf-herzfrequenz-939840",
 "clicks": 0,
 "impressions": 1,
@@ -2180,14 +2060,14 @@
 {
 "page": "https://luxestyle.ch/fr/products/smart-gps-tracker-halsband-fur-katzen-635200",
 "clicks": 0,
-"impressions": 97,
-"position": 67.5
+"impressions": 101,
+"position": 66.7
 },
 {
 "page": "https://luxestyle.ch/fr/products/smart-heiz-hoodie-mit-dual-control-614700",
 "clicks": 0,
-"impressions": 5,
-"position": 27.2
+"impressions": 6,
+"position": 24
 },
 {
 "page": "https://luxestyle.ch/fr/products/smarte-bluetooth-kopfhorer-mit-kamera-637800",
@@ -2214,6 +2094,12 @@
 "position": 87
 },
 {
+"page": "https://luxestyle.ch/fr/products/smartwatch-mit-bluetooth-headset-198336",
+"clicks": 0,
+"impressions": 1,
+"position": 4
+},
+{
 "page": "https://luxestyle.ch/fr/products/smartwatch-mit-bluetooth-telefonie-und-touchsc-164672",
 "clicks": 0,
 "impressions": 1,
@@ -2228,14 +2114,14 @@
 {
 "page": "https://luxestyle.ch/fr/products/sommer-sandalen-im-romer-stil-604100",
 "clicks": 0,
-"impressions": 12,
-"position": 47.8
+"impressions": 13,
+"position": 47.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/sommer-sneaker-628200",
 "clicks": 0,
-"impressions": 25,
-"position": 43
+"impressions": 30,
+"position": 42.9
 },
 {
 "page": "https://luxestyle.ch/fr/products/sommerliche-pantoletten-mit-weicher-sohle-618900",
@@ -2252,8 +2138,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/sonnensegel-mit-zubehor-fur-aussenbereiche-626400",
 "clicks": 0,
-"impressions": 17,
-"position": 53.5
+"impressions": 18,
+"position": 50.9
 },
 {
 "page": "https://luxestyle.ch/fr/products/spicy-lip-plumping-booster-579649",
@@ -2348,8 +2234,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/tasse-zum-selbstgestalten",
 "clicks": 0,
-"impressions": 166,
-"position": 63.5
+"impressions": 188,
+"position": 63.6
 },
 {
 "page": "https://luxestyle.ch/fr/products/teddy-hundegeschirr-mit-halsband-760256",
@@ -2358,10 +2244,16 @@
 "position": 12
 },
 {
-"page": "https://luxestyle.ch/fr/products/tennis-schlager-tasche-aus-composite-nylon-621800",
+"page": "https://luxestyle.ch/fr/products/teleskop-eckpinsel-set-fur-nahtloses-streichen-049472",
 "clicks": 0,
 "impressions": 1,
-"position": 9
+"position": 13
+},
+{
+"page": "https://luxestyle.ch/fr/products/tierkrawatte-661824",
+"clicks": 0,
+"impressions": 1,
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/fr/products/trachtenhemd-weinrot-kariert-fgsshb2775",
@@ -2450,8 +2342,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/v-shape-gesichtsstraffer-mit-ems-4932e3",
 "clicks": 0,
-"impressions": 1,
-"position": 58
+"impressions": 2,
+"position": 54.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/velo-lenkerlicht-mit-blinkfunktion-fb7b8a",
@@ -2480,8 +2372,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/vintage-rollkragen-pullover-mit-halbem-reissve-620600",
 "clicks": 0,
-"impressions": 5,
-"position": 84.4
+"impressions": 4,
+"position": 85.5
 },
 {
 "page": "https://luxestyle.ch/fr/products/vintage-stufenrock-mit-stickerei-und-schleife-620800",
@@ -2532,12 +2424,6 @@
 "position": 46
 },
 {
-"page": "https://luxestyle.ch/fr/products/wasserdichte-herren-crossbody-tasche-aus-oxfor-625500",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
 "page": "https://luxestyle.ch/fr/products/wasserdichte-picknick-und-weinrucksack-mit-32-040960",
 "clicks": 0,
 "impressions": 1,
@@ -2570,8 +2456,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/wasserfester-lippenstift-matte-finish-615500",
 "clicks": 0,
-"impressions": 6,
-"position": 26.5
+"impressions": 7,
+"position": 28.6
 },
 {
 "page": "https://luxestyle.ch/fr/products/webcam-mit-full-hd-led-ringlicht-108608",
@@ -2594,8 +2480,8 @@
 {
 "page": "https://luxestyle.ch/fr/products/weisser-baumwollmantel-mit-kapuze-637400",
 "clicks": 0,
-"impressions": 2,
-"position": 48.5
+"impressions": 3,
+"position": 43.3
 },
 {
 "page": "https://luxestyle.ch/fr/products/wheel-shoes-fur-kinder-und-jugendliche-018688",
@@ -2634,12 +2520,6 @@
 "position": 96
 },
 {
-"page": "https://luxestyle.ch/fr/products/wolframring-mit-stufenfacetten-und-roter-besch-631500",
-"clicks": 0,
-"impressions": 1,
-"position": 53
-},
-{
 "page": "https://luxestyle.ch/fr/products/zauberer-kostum-fgss0114",
 "clicks": 0,
 "impressions": 1,
@@ -2658,16 +2538,10 @@
 "position": 2
 },
 {
-"page": "https://luxestyle.ch/it/products/auto-schnellladegerat-pd-ausziehbares-kabel-fur-apple-android",
-"clicks": 0,
-"impressions": 2,
-"position": 81
-},
-{
 "page": "https://luxestyle.ch/products/%F0%9F%8C%99-sleep-ritual-box-salzkristall-lampe-pillow-spray-cashmere-wolldecke-spare-chf-25",
 "clicks": 0,
-"impressions": 2,
-"position": 47
+"impressions": 1,
+"position": 44
 },
 {
 "page": "https://luxestyle.ch/products/%F0%9F%A6%83-black-friday-mega-deal-40-auf-premium-set",
@@ -2676,16 +2550,10 @@
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/10-paar-damen-fusslinge-seidig-glatt-257473",
-"clicks": 0,
-"impressions": 1,
-"position": 20
-},
-{
 "page": "https://luxestyle.ch/products/10-teiliges-silikon-kuchenhelfer-set-10-stuck-3739d2",
 "clicks": 0,
-"impressions": 5,
-"position": 60.6
+"impressions": 6,
+"position": 61.8
 },
 {
 "page": "https://luxestyle.ch/products/10er-pack-lr1130-ag10-alkaline-knopfzellen-433537",
@@ -2708,7 +2576,7 @@
 {
 "page": "https://luxestyle.ch/products/12-teiliges-silikon-kuchenhelfer-set-mit-holzg-558208",
 "clicks": 0,
-"impressions": 2,
+"impressions": 1,
 "position": 59
 },
 {
@@ -2778,12 +2646,6 @@
 "position": 4
 },
 {
-"page": "https://luxestyle.ch/products/24-teilige-feuchtigkeitspflege-blind-box-616700",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
 "page": "https://luxestyle.ch/products/24-teiliges-edelstahl-besteckset-617700",
 "clicks": 0,
 "impressions": 7,
@@ -2792,8 +2654,8 @@
 {
 "page": "https://luxestyle.ch/products/24-teiliges-silikon-kuchenhelfer-set-0728d4?variant=56150581576065&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 6,
-"position": 56.3
+"impressions": 5,
+"position": 56
 },
 {
 "page": "https://luxestyle.ch/products/24er-make-up-pinsel-set-6e9449?_pos=1&_sid=50bec7e2e&_ss=r",
@@ -2876,8 +2738,8 @@
 {
 "page": "https://luxestyle.ch/products/360-panorama-uberwachungskamera-218176",
 "clicks": 0,
-"impressions": 3,
-"position": 38.3
+"impressions": 8,
+"position": 22.9
 },
 {
 "page": "https://luxestyle.ch/products/3d-augenbrauen-sticker-89115e",
@@ -2894,8 +2756,8 @@
 {
 "page": "https://luxestyle.ch/products/3d-druckstift-ca59c0",
 "clicks": 0,
-"impressions": 10,
-"position": 28.1
+"impressions": 9,
+"position": 28.9
 },
 {
 "page": "https://luxestyle.ch/products/3d-druckstift-der-sechsten-generation-fbe9ab",
@@ -2912,8 +2774,8 @@
 {
 "page": "https://luxestyle.ch/products/3d-glas-aroma-diffusor-mit-farblicht-677613",
 "clicks": 0,
-"impressions": 3,
-"position": 8
+"impressions": 2,
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/3d-highland-cow-adventskalender-631200",
@@ -2948,8 +2810,8 @@
 {
 "page": "https://luxestyle.ch/products/3k-carbon-einlegesohle-fur-stossdampfung-618100?variant=56123189461377&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 3,
-"position": 62
+"impressions": 4,
+"position": 62.8
 },
 {
 "page": "https://luxestyle.ch/products/4-in-1-magnetischer-make-up-pinsel-600800",
@@ -2960,14 +2822,8 @@
 {
 "page": "https://luxestyle.ch/products/40-liter-taktik-rucksack-in-tarnmuster-d021b8",
 "clicks": 0,
-"impressions": 1,
-"position": 10
-},
-{
-"page": "https://luxestyle.ch/products/47-teilig-beauty-set-mit-pinsel-taschchen-608000",
-"clicks": 0,
-"impressions": 1,
-"position": 11
+"impressions": 4,
+"position": 10.5
 },
 {
 "page": "https://luxestyle.ch/products/4er-schneidebrett-set-mit-antirutsch-stander-896065",
@@ -2984,8 +2840,8 @@
 {
 "page": "https://luxestyle.ch/products/4k-drohne-mit-3-seitiger-hindernisvermeidung-929408",
 "clicks": 0,
-"impressions": 16,
-"position": 44.6
+"impressions": 10,
+"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/5-teiliges-lip-glaze-lippenstift-set-629500",
@@ -2998,12 +2854,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/products/6-paar-plus-size-strumpfhosen-fur-damen-556481",
-"clicks": 0,
-"impressions": 2,
-"position": 28
 },
 {
 "page": "https://luxestyle.ch/products/6-teiliges-kuchenhelfer-set-aus-edelstahl-640128",
@@ -3020,14 +2870,14 @@
 {
 "page": "https://luxestyle.ch/products/6l-mini-kuhlschrank-fur-getranke-629400",
 "clicks": 0,
-"impressions": 70,
-"position": 24.9
+"impressions": 73,
+"position": 26.5
 },
 {
 "page": "https://luxestyle.ch/products/7-in-1-gesichtsreiniger-lifter-216832",
 "clicks": 0,
-"impressions": 3,
-"position": 15.7
+"impressions": 1,
+"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/7-teiliges-make-up-pinselset-634400",
@@ -3122,7 +2972,7 @@
 {
 "page": "https://luxestyle.ch/products/abtropfmatte-aus-silikon-selbstentleerend-214145",
 "clicks": 0,
-"impressions": 3,
+"impressions": 4,
 "position": 48.3
 },
 {
@@ -3200,8 +3050,8 @@
 {
 "page": "https://luxestyle.ch/products/ambiente-luftbefeuchter-005440",
 "clicks": 0,
-"impressions": 117,
-"position": 25.9
+"impressions": 120,
+"position": 25.4
 },
 {
 "page": "https://luxestyle.ch/products/american-football-helm-fgabo01393",
@@ -3246,12 +3096,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/anmei-18-teiliges-make-up-pinselset-aus-tierha-601300",
-"clicks": 0,
-"impressions": 1,
-"position": 99
-},
-{
 "page": "https://luxestyle.ch/products/anti-diebstahl-rucksack-aus-rindsleder-872064",
 "clicks": 0,
 "impressions": 1,
@@ -3260,8 +3104,8 @@
 {
 "page": "https://luxestyle.ch/products/anti-schling-fressnapf-fur-hunde-und-katzen-625400",
 "clicks": 0,
-"impressions": 31,
-"position": 54.5
+"impressions": 30,
+"position": 54.3
 },
 {
 "page": "https://luxestyle.ch/products/antihaft-hotpot-mit-trennwand-fur-gas-und-indu-623300",
@@ -3282,16 +3126,16 @@
 "position": 82
 },
 {
+"page": "https://luxestyle.ch/products/anzugtasche-fur-geschaftsreisen-602400?variant=56182092792193&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
+"clicks": 0,
+"impressions": 1,
+"position": 46
+},
+{
 "page": "https://luxestyle.ch/products/aqua-make-up-schminkset-einhorn-fga45816",
 "clicks": 0,
 "impressions": 1,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/aquamarin-anhanger-mit-diamant-inlay-und-rosen-608200",
-"clicks": 0,
-"impressions": 1,
-"position": 88
 },
 {
 "page": "https://luxestyle.ch/products/aquarell-skizzenbuch-aus-holzschliff-a4-629400",
@@ -3332,8 +3176,8 @@
 {
 "page": "https://luxestyle.ch/products/armband-just-breathe-edelstahl",
 "clicks": 0,
-"impressions": 2,
-"position": 10
+"impressions": 3,
+"position": 9.7
 },
 {
 "page": "https://luxestyle.ch/products/armbanduhr-holzquarz-mit-zeiger-a9546c?variant=56224546718081&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -3354,12 +3198,6 @@
 "position": 37
 },
 {
-"page": "https://luxestyle.ch/products/armelloses-jeanskleid-fur-damen-603900?variant=56197844697473&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 51
-},
-{
 "page": "https://luxestyle.ch/products/armelloses-maxi-kleid-mit-blumenmuster-628300?variant=56159357796737",
 "clicks": 0,
 "impressions": 6,
@@ -3372,12 +3210,6 @@
 "position": 4
 },
 {
-"page": "https://luxestyle.ch/products/armygrune-freizeitjacke-614700",
-"clicks": 0,
-"impressions": 1,
-"position": 32
-},
-{
 "page": "https://luxestyle.ch/products/aroma-diffuser-mit-bluetooth-lautsprecher-uhr-5f023d",
 "clicks": 0,
 "impressions": 2,
@@ -3386,13 +3218,13 @@
 {
 "page": "https://luxestyle.ch/products/aroma-diffuser-mit-ultraschall-und-led-licht-7aee10",
 "clicks": 0,
-"impressions": 3,
-"position": 34.7
+"impressions": 4,
+"position": 36.3
 },
 {
 "page": "https://luxestyle.ch/products/aroma-diffuser-persimmon-kaki-frucht-design-mit-licht-%F0%9F%8D%82",
 "clicks": 0,
-"impressions": 2,
+"impressions": 1,
 "position": 10
 },
 {
@@ -3408,22 +3240,22 @@
 "position": 16
 },
 {
-"page": "https://luxestyle.ch/products/aromatherapie-duftol-fur-luftbefeuchter-640556",
-"clicks": 0,
-"impressions": 33,
-"position": 43.4
-},
-{
-"page": "https://luxestyle.ch/products/aromatherapie-luftbefeuchter-mit-nachtlicht-636900",
+"page": "https://luxestyle.ch/products/aromatherapie-diffusor-gold-bronze-bdb9c1",
 "clicks": 0,
 "impressions": 1,
-"position": 84
+"position": 14
+},
+{
+"page": "https://luxestyle.ch/products/aromatherapie-duftol-fur-luftbefeuchter-640556",
+"clicks": 0,
+"impressions": 32,
+"position": 44.2
 },
 {
 "page": "https://luxestyle.ch/products/aromatherapie-ol-set-fur-manner-627800",
 "clicks": 0,
-"impressions": 3,
-"position": 26.3
+"impressions": 2,
+"position": 8.5
 },
 {
 "page": "https://luxestyle.ch/products/astronaut-galaxy-sternenlicht-projektor-836224",
@@ -3452,7 +3284,7 @@
 {
 "page": "https://luxestyle.ch/products/atmungsaktive-casual-schuhe-198016",
 "clicks": 0,
-"impressions": 6,
+"impressions": 8,
 "position": 1
 },
 {
@@ -3464,26 +3296,20 @@
 {
 "page": "https://luxestyle.ch/products/atmungsaktive-herren-freizeit-und-laufschuhe-692160",
 "clicks": 0,
-"impressions": 14,
-"position": 45.4
+"impressions": 15,
+"position": 45.1
 },
 {
 "page": "https://luxestyle.ch/products/atmungsaktive-herren-freizeitschuhe-059968",
 "clicks": 0,
-"impressions": 1,
-"position": 59
+"impressions": 2,
+"position": 50
 },
 {
 "page": "https://luxestyle.ch/products/atmungsaktive-herren-sneaker-im-korean-style-600100",
 "clicks": 0,
 "impressions": 1,
 "position": 44
-},
-{
-"page": "https://luxestyle.ch/products/atmungsaktive-mesh-casual-dad-schuhe-herren-618900",
-"clicks": 0,
-"impressions": 1,
-"position": 14
 },
 {
 "page": "https://luxestyle.ch/products/atmungsaktive-mesh-kinderschuhe-555712",
@@ -3534,6 +3360,12 @@
 "position": 64
 },
 {
+"page": "https://luxestyle.ch/products/atmungsaktiver-popcorn-sneaker-fur-herren-615000?variant=56124003156353&country=CH&currency=CHF",
+"clicks": 0,
+"impressions": 1,
+"position": 5
+},
+{
 "page": "https://luxestyle.ch/products/atmungsaktiver-sport-minirock-630300",
 "clicks": 0,
 "impressions": 1,
@@ -3548,8 +3380,8 @@
 {
 "page": "https://luxestyle.ch/products/atmungsaktives-korsett-zur-haltungskorrektur-623100",
 "clicks": 0,
-"impressions": 2,
-"position": 6
+"impressions": 3,
+"position": 22
 },
 {
 "page": "https://luxestyle.ch/products/audrey-hepburn-stil-schleifen-maxikleid-626800",
@@ -3558,22 +3390,10 @@
 "position": 5
 },
 {
-"page": "https://luxestyle.ch/products/aufbewahrungsset-mit-druckmotiv-613700",
-"clicks": 0,
-"impressions": 2,
-"position": 80.5
-},
-{
 "page": "https://luxestyle.ch/products/aufblasbare-frauenpuppe-fga91852",
 "clicks": 0,
 "impressions": 12,
 "position": 41.8
-},
-{
-"page": "https://luxestyle.ch/products/ausziehbarer-diebstahlschutz-mit-stahlseil-491200",
-"clicks": 0,
-"impressions": 1,
-"position": 31
 },
 {
 "page": "https://luxestyle.ch/products/ausziehbares-spulbecken-regal-627000",
@@ -3582,16 +3402,10 @@
 "position": 30
 },
 {
-"page": "https://luxestyle.ch/products/ausziehbares-staufach-fur-mittelkonsole-634700",
+"page": "https://luxestyle.ch/products/auto-clicker-fur-mobiltelefone-609400",
 "clicks": 0,
 "impressions": 1,
-"position": 22
-},
-{
-"page": "https://luxestyle.ch/products/auto-kratzer-reparatur-set-8a2469",
-"clicks": 0,
-"impressions": 1,
-"position": 15
+"position": 6
 },
 {
 "page": "https://luxestyle.ch/products/auto-lufterfrischer-ai-smart-roboter-wiederaufladbare-duft-auto-diffusor-lufterfrischer-aromatherapie-parfum-universal-zubehor",
@@ -3620,8 +3434,8 @@
 {
 "page": "https://luxestyle.ch/products/automatikuhr-fur-herren-621700",
 "clicks": 0,
-"impressions": 1,
-"position": 83
+"impressions": 3,
+"position": 77
 },
 {
 "page": "https://luxestyle.ch/products/automatikuhr-fur-herren-wasserdicht-612000",
@@ -3644,26 +3458,20 @@
 {
 "page": "https://luxestyle.ch/products/automatische-herrenuhr-mit-doppelfunktionskale-632800",
 "clicks": 0,
-"impressions": 1,
-"position": 78
+"impressions": 2,
+"position": 76
 },
 {
 "page": "https://luxestyle.ch/products/automatische-skelett-herrenuhr-mit-silikonarmb-742464",
 "clicks": 0,
-"impressions": 39,
-"position": 76.1
+"impressions": 32,
+"position": 72.1
 },
 {
 "page": "https://luxestyle.ch/products/automatischer-futterautomat-fur-hunde-katzen-4-622800?variant=67948237947271&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 4,
 "position": 36.8
-},
-{
-"page": "https://luxestyle.ch/products/automatischer-futterspender-fur-katzen-hunde-653760",
-"clicks": 0,
-"impressions": 1,
-"position": 23
 },
 {
 "page": "https://luxestyle.ch/products/automatischer-kartenmischer-720320",
@@ -3804,12 +3612,6 @@
 "position": 57
 },
 {
-"page": "https://luxestyle.ch/products/babyflaschen-sterilisator-kompakt-usb-betriebe-7df948",
-"clicks": 0,
-"impressions": 2,
-"position": 81
-},
-{
 "page": "https://luxestyle.ch/products/babykissen-aus-baumwolle-einfarbig-603800?_pos=1&_sid=682b60f38&_ss=r",
 "clicks": 0,
 "impressions": 1,
@@ -3828,12 +3630,6 @@
 "position": 15
 },
 {
-"page": "https://luxestyle.ch/products/bambus-aufbewahrungssystem-modular",
-"clicks": 0,
-"impressions": 1,
-"position": 26
-},
-{
 "page": "https://luxestyle.ch/products/bambus-drainagematte-fur-bad-rutschfest-619500",
 "clicks": 0,
 "impressions": 3,
@@ -3844,12 +3640,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 52
-},
-{
-"page": "https://luxestyle.ch/products/bambusfaser-stretch-businesshemd-fur-herren-656400",
-"clicks": 0,
-"impressions": 1,
-"position": 81
 },
 {
 "page": "https://luxestyle.ch/products/bandeau-top-mit-taillenschnurung-618700",
@@ -3894,6 +3684,12 @@
 "position": 29.7
 },
 {
+"page": "https://luxestyle.ch/products/baseball-cap-fur-pferdeliebhaber-683266",
+"clicks": 0,
+"impressions": 1,
+"position": 13
+},
+{
 "page": "https://luxestyle.ch/products/baseball-cap-mit-stern-stickerei-241090",
 "clicks": 0,
 "impressions": 1,
@@ -3904,12 +3700,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 27
-},
-{
-"page": "https://luxestyle.ch/products/baseball-cap-washed-vintage-damen",
-"clicks": 0,
-"impressions": 1,
-"position": 45
 },
 {
 "page": "https://luxestyle.ch/products/basketballschuhe-mit-dampfung-und-rebound-613500",
@@ -3954,6 +3744,12 @@
 "position": 47
 },
 {
+"page": "https://luxestyle.ch/products/bauchwickel-fur-die-ruckbildung-636800",
+"clicks": 0,
+"impressions": 1,
+"position": 9
+},
+{
 "page": "https://luxestyle.ch/products/baumwoll-leinen-hemd-mit-stehkragen-630500?variant=56126288298369",
 "clicks": 0,
 "impressions": 1,
@@ -3988,24 +3784,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/products/beauty-and-wolf-diamond-painting-b4df42",
-"clicks": 0,
-"impressions": 1,
-"position": 26
-},
-{
-"page": "https://luxestyle.ch/products/beauty-girl-warrior-pinselset-9c6791",
-"clicks": 0,
-"impressions": 1,
-"position": 2
-},
-{
-"page": "https://luxestyle.ch/products/beauty-tools-make-up-pinsel-set-17d814?variant=56115373998465&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 19
 },
 {
 "page": "https://luxestyle.ch/products/beheizbare-sturmhaube-fur-motorradfahrer-620700",
@@ -4158,12 +3936,6 @@
 "position": 24
 },
 {
-"page": "https://luxestyle.ch/products/blue-eyed-pearl-ohrringe-aus-edelstahl-628000",
-"clicks": 0,
-"impressions": 1,
-"position": 56
-},
-{
 "page": "https://luxestyle.ch/products/bluetooth-lautsprecher-bausatz-zum-selberbauen-925376",
 "clicks": 0,
 "impressions": 34,
@@ -4186,12 +3958,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 65
-},
-{
-"page": "https://luxestyle.ch/products/bluetooth-mp3-decoder-fm-radio-modul-170688?variant=56130826535297&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/bluetooth-schlafmaske-fur-lange-wimpern-626400",
@@ -4228,12 +3994,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 38
-},
-{
-"page": "https://luxestyle.ch/products/blush-mud-schimmer-puder-623000",
-"clicks": 0,
-"impressions": 1,
-"position": 98
 },
 {
 "page": "https://luxestyle.ch/products/blutstillendes-pulver-fur-hunde-und-katzenkral-613600",
@@ -4340,8 +4100,8 @@
 {
 "page": "https://luxestyle.ch/products/bruder-bworld-polizei-fga062733",
 "clicks": 0,
-"impressions": 1,
-"position": 5
+"impressions": 3,
+"position": 41.7
 },
 {
 "page": "https://luxestyle.ch/products/bruder-land-rover-defender-fga02599?variant=55970876850561&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -4452,12 +4212,6 @@
 "position": 67.5
 },
 {
-"page": "https://luxestyle.ch/products/business-freizeitjacke-fur-herren-624000",
-"clicks": 0,
-"impressions": 1,
-"position": 47
-},
-{
 "page": "https://luxestyle.ch/products/business-hemd-slim-fit-fur-herren-619600",
 "clicks": 0,
 "impressions": 2,
@@ -4502,8 +4256,8 @@
 {
 "page": "https://luxestyle.ch/products/business-lederschuhe-mit-spitzer-zehe-619500",
 "clicks": 0,
-"impressions": 1,
-"position": 39
+"impressions": 2,
+"position": 38.5
 },
 {
 "page": "https://luxestyle.ch/products/business-rucksack-aus-leder-fur-herren-629000",
@@ -4526,8 +4280,8 @@
 {
 "page": "https://luxestyle.ch/products/business-rucksack-fur-laptops-bis-15-6-zoll-734144",
 "clicks": 0,
-"impressions": 7,
-"position": 59.1
+"impressions": 8,
+"position": 58.8
 },
 {
 "page": "https://luxestyle.ch/products/business-rucksack-leicht-multifunktional-019008",
@@ -4568,20 +4322,14 @@
 {
 "page": "https://luxestyle.ch/products/butterfly-bluetooth-earphones-617900",
 "clicks": 0,
-"impressions": 2,
-"position": 9.5
+"impressions": 3,
+"position": 25.3
 },
 {
 "page": "https://luxestyle.ch/products/butterfly-clip-stahlarmband-herren-wasseruhr-l-479808",
 "clicks": 0,
 "impressions": 1,
 "position": 14
-},
-{
-"page": "https://luxestyle.ch/products/bworld-forstwirtschaft-fga062650",
-"clicks": 0,
-"impressions": 1,
-"position": 25
 },
 {
 "page": "https://luxestyle.ch/products/camo-hosen-fur-herren-retro-stylish-619400",
@@ -4622,8 +4370,8 @@
 {
 "page": "https://luxestyle.ch/products/carbonfaser-einlegesohlen-fur-sportschuhe-609200",
 "clicks": 0,
-"impressions": 3,
-"position": 65
+"impressions": 4,
+"position": 68.8
 },
 {
 "page": "https://luxestyle.ch/products/cargohosen-im-camouflage-look-615000",
@@ -4646,8 +4394,8 @@
 {
 "page": "https://luxestyle.ch/products/casual-canvas-sneaker-626900",
 "clicks": 0,
-"impressions": 1,
-"position": 35
+"impressions": 2,
+"position": 35.5
 },
 {
 "page": "https://luxestyle.ch/products/casual-chic-kleid-621300",
@@ -4658,19 +4406,13 @@
 {
 "page": "https://luxestyle.ch/products/casual-high-waist-jeans-mit-rissen-611500",
 "clicks": 0,
-"impressions": 2,
-"position": 56
-},
-{
-"page": "https://luxestyle.ch/products/casual-langarmhemd-fur-herren-602100?variant=56085147746689&country=CH&currency=CHF",
-"clicks": 0,
 "impressions": 1,
-"position": 6
+"position": 47
 },
 {
 "page": "https://luxestyle.ch/products/casual-yoga-jumpsuit-mit-tragern-604400",
 "clicks": 0,
-"impressions": 3,
+"impressions": 4,
 "position": 43
 },
 {
@@ -4716,12 +4458,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/chronograph-sport-holzuhr-fur-herren-209728",
-"clicks": 0,
-"impressions": 1,
-"position": 1
-},
-{
 "page": "https://luxestyle.ch/products/chunky-boots-mit-mittelhohem-absatz-621800",
 "clicks": 0,
 "impressions": 4,
@@ -4752,12 +4488,6 @@
 "position": 56.6
 },
 {
-"page": "https://luxestyle.ch/products/classic-aromatic-cologne-spray-843329",
-"clicks": 0,
-"impressions": 1,
-"position": 98
-},
-{
 "page": "https://luxestyle.ch/products/classic-calendar-centennial-quarzuhr-108288",
 "clicks": 0,
 "impressions": 2,
@@ -4776,6 +4506,12 @@
 "position": 79.5
 },
 {
+"page": "https://luxestyle.ch/products/color-block-kurzarmhemd-fur-herren-610700",
+"clicks": 0,
+"impressions": 1,
+"position": 12
+},
+{
 "page": "https://luxestyle.ch/products/concealer-highlighter-foundation-stick-639100",
 "clicks": 0,
 "impressions": 2,
@@ -4784,8 +4520,8 @@
 {
 "page": "https://luxestyle.ch/products/corduroy-baseball-jacke-fur-herren-613000",
 "clicks": 0,
-"impressions": 30,
-"position": 50
+"impressions": 31,
+"position": 49.3
 },
 {
 "page": "https://luxestyle.ch/products/cowhide-messenger-bag-retro-design-933440",
@@ -4798,6 +4534,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 96
+},
+{
+"page": "https://luxestyle.ch/products/ctrs-5s-uv-led-lichthartungsgerat-616600",
+"clicks": 0,
+"impressions": 1,
+"position": 114
 },
 {
 "page": "https://luxestyle.ch/products/d11-bluetooth-stretch-controller-fur-mobile-ga-612100",
@@ -4854,22 +4596,10 @@
 "position": 6
 },
 {
-"page": "https://luxestyle.ch/products/damen-fleece-cardigan-mit-kapuze-619600",
-"clicks": 0,
-"impressions": 1,
-"position": 25
-},
-{
 "page": "https://luxestyle.ch/products/damen-fleece-jumpsuit-langarm-overall-639700",
 "clicks": 0,
 "impressions": 1,
 "position": 37
-},
-{
-"page": "https://luxestyle.ch/products/damen-halterneck-top-mit-spitze-und-ruschen-617000",
-"clicks": 0,
-"impressions": 1,
-"position": 18
 },
 {
 "page": "https://luxestyle.ch/products/damen-high-waist-ripped-stretch-jeans-634100",
@@ -4884,16 +4614,16 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/damen-langarm-sweatshirt-mit-print-608400",
+"page": "https://luxestyle.ch/products/damen-langarm-bodysuit-mit-herz-print-614400",
 "clicks": 0,
 "impressions": 1,
-"position": 47
+"position": 9
 },
 {
-"page": "https://luxestyle.ch/products/damen-pantoletten-mit-blockabsatz-601600",
+"page": "https://luxestyle.ch/products/damen-langarm-top-mit-spitzenruschen-612800",
 "clicks": 0,
 "impressions": 1,
-"position": 60
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/damen-pantoletten-mit-farbigen-strass-steinen-614700",
@@ -4922,20 +4652,8 @@
 {
 "page": "https://luxestyle.ch/products/damen-print-top-hose-zweiteiler-604700",
 "clicks": 0,
-"impressions": 1,
-"position": 53
-},
-{
-"page": "https://luxestyle.ch/products/damen-quarzarmbanduhr-aus-edelstahl-702f72?variant=67801781731719&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 3,
-"position": 8.3
-},
-{
-"page": "https://luxestyle.ch/products/damen-retro-weitgeschnitten-westerncowboystief-637200",
-"clicks": 0,
-"impressions": 1,
-"position": 21
+"impressions": 2,
+"position": 51
 },
 {
 "page": "https://luxestyle.ch/products/damen-rollkragenpullover-aus-strick-606700",
@@ -4974,12 +4692,6 @@
 "position": 13
 },
 {
-"page": "https://luxestyle.ch/products/damen-schuhe-aus-leder-604000?variant=56037116477825&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 57
-},
-{
 "page": "https://luxestyle.ch/products/damen-sommerhemd-mit-geometermuster-600100",
 "clicks": 0,
 "impressions": 1,
@@ -4998,12 +4710,6 @@
 "position": 6
 },
 {
-"page": "https://luxestyle.ch/products/damen-stiefel-mit-schnurung-und-plateau-603000",
-"clicks": 0,
-"impressions": 1,
-"position": 26
-},
-{
 "page": "https://luxestyle.ch/products/damen-strick-sneaker-mit-keilabsatz-519744",
 "clicks": 0,
 "impressions": 1,
@@ -5014,12 +4720,6 @@
 "clicks": 0,
 "impressions": 5,
 "position": 62.2
-},
-{
-"page": "https://luxestyle.ch/products/damen-v-ausschnitt-sweatshirt-im-relaxed-fit-604100",
-"clicks": 0,
-"impressions": 1,
-"position": 53
 },
 {
 "page": "https://luxestyle.ch/products/damen-yoga-jumpsuit-mit-mock-neck-626800",
@@ -5082,6 +4782,12 @@
 "position": 27
 },
 {
+"page": "https://luxestyle.ch/products/denim-latzhose-im-loose-fit-634100",
+"clicks": 0,
+"impressions": 1,
+"position": 49
+},
+{
 "page": "https://luxestyle.ch/products/denim-shorts-mit-spitze-strass-hohem-bund-627400",
 "clicks": 0,
 "impressions": 1,
@@ -5138,8 +4844,8 @@
 {
 "page": "https://luxestyle.ch/products/digitaler-handzahler-fur-personenstatistik-f8c2e6",
 "clicks": 0,
-"impressions": 22,
-"position": 55.9
+"impressions": 23,
+"position": 54
 },
 {
 "page": "https://luxestyle.ch/products/digitaler-handzahler-fur-personenstatistik-f8c2e6?variant=67880022540679&country=CH&currency=CHF",
@@ -5202,10 +4908,16 @@
 "position": 11
 },
 {
+"page": "https://luxestyle.ch/products/diy-klemmbausteine-modellauto-mitsubishi-lance-242688",
+"clicks": 0,
+"impressions": 1,
+"position": 1
+},
+{
 "page": "https://luxestyle.ch/products/diy-nagel-accessoires-set-625200",
 "clicks": 0,
-"impressions": 15,
-"position": 47.1
+"impressions": 16,
+"position": 48.1
 },
 {
 "page": "https://luxestyle.ch/products/diy-nagelbild-set-zur-entspannung-575552",
@@ -5292,12 +5004,6 @@
 "position": 29
 },
 {
-"page": "https://luxestyle.ch/products/doppelspruh-luftbefeuchter-5dda1b",
-"clicks": 0,
-"impressions": 1,
-"position": 29
-},
-{
 "page": "https://luxestyle.ch/products/doppelsteg-sonnenbrille-601300",
 "clicks": 0,
 "impressions": 2,
@@ -5316,16 +5022,10 @@
 "position": 10
 },
 {
-"page": "https://luxestyle.ch/products/doppelstockiges-drehbares-beauty-tablett-624800?variant=56143958442369&country=CH&currency=CHF",
+"page": "https://luxestyle.ch/products/doppelwandige-teeflasche-mit-sieb-143488",
 "clicks": 0,
 "impressions": 1,
-"position": 25
-},
-{
-"page": "https://luxestyle.ch/products/dr-collagen-multi-effekt-starkendes-serum-110274",
-"clicks": 0,
-"impressions": 1,
-"position": 58
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/dr-reismilch-gesichtscreme-50g-555521",
@@ -5342,32 +5042,20 @@
 {
 "page": "https://luxestyle.ch/products/drahtlose-retro-konsole-fur-hdmi-tv-281920",
 "clicks": 0,
-"impressions": 12,
-"position": 59.7
+"impressions": 9,
+"position": 55
 },
 {
 "page": "https://luxestyle.ch/products/dreamy-eau-de-parfum-floral-30ml-852162",
 "clicks": 0,
-"impressions": 3,
-"position": 20.7
-},
-{
-"page": "https://luxestyle.ch/products/drehbare-schale-c9e057",
-"clicks": 0,
 "impressions": 2,
-"position": 8
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/drehbarer-kleiderstander-605200",
 "clicks": 0,
-"impressions": 4,
-"position": 12.8
-},
-{
-"page": "https://luxestyle.ch/products/drehbares-gewurzregal-aus-edelstahl-und-glas-434880?variant=56115739132289&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 2,
-"position": 82
+"impressions": 5,
+"position": 10.6
 },
 {
 "page": "https://luxestyle.ch/products/drehwinkelmesser-fur-fahrzeuge-360-messung-846016",
@@ -5380,6 +5068,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 13
+},
+{
+"page": "https://luxestyle.ch/products/dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600",
+"clicks": 0,
+"impressions": 1,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/drift-rennwagen-2-4g-447616?variant=67797483553159&country=CH&currency=CHF",
@@ -5406,16 +5100,10 @@
 "position": 27
 },
 {
-"page": "https://luxestyle.ch/products/dunnes-mesh-t-shirt-fur-herren-635900",
-"clicks": 0,
-"impressions": 1,
-"position": 91
-},
-{
 "page": "https://luxestyle.ch/products/durchsichtige-kosmetik-organizerbox-fur-schmin-c59b04",
 "clicks": 0,
-"impressions": 4,
-"position": 10.8
+"impressions": 3,
+"position": 10.7
 },
 {
 "page": "https://luxestyle.ch/products/durchsichtige-nachtrobe-613300",
@@ -5472,12 +5160,6 @@
 "position": 4
 },
 {
-"page": "https://luxestyle.ch/products/edelstahl-armband-615500?variant=67801305448839&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 83
-},
-{
 "page": "https://luxestyle.ch/products/edelstahl-armband-amore-herz-geburtsstein-gold",
 "clicks": 0,
 "impressions": 1,
@@ -5510,8 +5192,8 @@
 {
 "page": "https://luxestyle.ch/products/edelstahl-trinkflasche-hydro-570-ml",
 "clicks": 0,
-"impressions": 1,
-"position": 12
+"impressions": 2,
+"position": 7
 },
 {
 "page": "https://luxestyle.ch/products/edelstahl-trinkflasche-mit-strohhalm-selbst-gestalten",
@@ -5520,22 +5202,16 @@
 "position": 93.7
 },
 {
-"page": "https://luxestyle.ch/products/edelstahlring-mit-26-buchstaben-624500",
-"clicks": 0,
-"impressions": 1,
-"position": 57
-},
-{
 "page": "https://luxestyle.ch/products/einfache-herren-armbanduhr-621500",
 "clicks": 0,
 "impressions": 1,
 "position": 12
 },
 {
-"page": "https://luxestyle.ch/products/einfaches-zelt-612400",
+"page": "https://luxestyle.ch/products/einfarbiger-kurzarm-overall-mit-reverskragen-607400",
 "clicks": 0,
 "impressions": 1,
-"position": 79
+"position": 64
 },
 {
 "page": "https://luxestyle.ch/products/einfarbiges-minimalistisch-kleid-635900",
@@ -5548,18 +5224,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 10
-},
-{
-"page": "https://luxestyle.ch/products/einpersonen-schlafpad-638600",
-"clicks": 0,
-"impressions": 1,
-"position": 74
-},
-{
-"page": "https://luxestyle.ch/products/einteilige-shorts-mit-beauty-rucken-614600",
-"clicks": 0,
-"impressions": 1,
-"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/einteiliger-damen-badeanzug-614500",
@@ -5580,6 +5244,12 @@
 "position": 8
 },
 {
+"page": "https://luxestyle.ch/products/einzelne-wimpernverlangerung-0-20-leicht-flach-070016",
+"clicks": 0,
+"impressions": 1,
+"position": 10
+},
+{
 "page": "https://luxestyle.ch/products/elastische-hundeleine-fur-kleine-bis-grosse-hu-945472",
 "clicks": 0,
 "impressions": 1,
@@ -5592,12 +5262,6 @@
 "position": 28
 },
 {
-"page": "https://luxestyle.ch/products/elastischer-antirutsch-sofabezug-mit-streifenm-638800",
-"clicks": 0,
-"impressions": 1,
-"position": 82
-},
-{
 "page": "https://luxestyle.ch/products/elastischer-sitzkissenbezug-fur-stuhle-und-sof-603500",
 "clicks": 0,
 "impressions": 2,
@@ -5606,8 +5270,8 @@
 {
 "page": "https://luxestyle.ch/products/elastischer-sofauberzug-aus-stoff-b970f9",
 "clicks": 0,
-"impressions": 1,
-"position": 56
+"impressions": 2,
+"position": 60.5
 },
 {
 "page": "https://luxestyle.ch/products/elastisches-herrenhemd-bugelfrei-knitterarm-618800?_pos=1&_sid=0c908769a&_ss=r",
@@ -5624,8 +5288,8 @@
 {
 "page": "https://luxestyle.ch/products/elastisches-seidenhemd-fur-herren-langarmlig-619500",
 "clicks": 0,
-"impressions": 13,
-"position": 35.9
+"impressions": 16,
+"position": 34
 },
 {
 "page": "https://luxestyle.ch/products/elefantengott-raucherofen-627456",
@@ -5654,14 +5318,8 @@
 {
 "page": "https://luxestyle.ch/products/elegante-bordeauxrote-wollweste-fur-damen-620200",
 "clicks": 0,
-"impressions": 3,
-"position": 8
-},
-{
-"page": "https://luxestyle.ch/products/elegante-business-schuhe-fur-herren-627300",
-"clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 2,
+"position": 6.5
 },
 {
 "page": "https://luxestyle.ch/products/elegante-damenuhr-in-rosegold-668544",
@@ -5690,8 +5348,8 @@
 {
 "page": "https://luxestyle.ch/products/elegante-plateau-stiefel-mit-hohem-absatz-604800",
 "clicks": 0,
-"impressions": 2,
-"position": 68.5
+"impressions": 1,
+"position": 76
 },
 {
 "page": "https://luxestyle.ch/products/elegante-pumps-aus-rindsleder-mit-karree-spitz-628600?variant=56123977302401&country=CH&currency=CHF",
@@ -5714,8 +5372,8 @@
 {
 "page": "https://luxestyle.ch/products/elegante-stiletto-heels-mit-rhinsternen-621900",
 "clicks": 0,
-"impressions": 2,
-"position": 82.5
+"impressions": 3,
+"position": 75
 },
 {
 "page": "https://luxestyle.ch/products/elegante-stiletto-sandalen-mit-perlen-439296",
@@ -5762,8 +5420,8 @@
 {
 "page": "https://luxestyle.ch/products/eleganter-plisseerock-fur-damen-623700?_pos=1&_sid=f2d94a394&_ss=r",
 "clicks": 0,
-"impressions": 6,
-"position": 85.2
+"impressions": 5,
+"position": 83.8
 },
 {
 "page": "https://luxestyle.ch/products/eleganter-rollkragenpullover-aus-wolle-639200",
@@ -5774,8 +5432,8 @@
 {
 "page": "https://luxestyle.ch/products/eleganter-wollmantel-fur-damen-601200",
 "clicks": 0,
-"impressions": 5,
-"position": 54.8
+"impressions": 4,
+"position": 57
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-a-linien-midikleid-mit-riemchendesig-610300",
@@ -5786,14 +5444,14 @@
 {
 "page": "https://luxestyle.ch/products/elegantes-armelloses-plissee-kleid-fur-damen-620300",
 "clicks": 0,
-"impressions": 6,
-"position": 74
+"impressions": 5,
+"position": 77
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-blazer-kleid-im-slim-fit-608400?variant=56151130964353&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 2,
-"position": 72.5
+"impressions": 3,
+"position": 48.7
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-bodycon-minikleid-mit-fransen-605600",
@@ -5810,8 +5468,8 @@
 {
 "page": "https://luxestyle.ch/products/elegantes-cheongsam-kleid-im-mid-waist-stil-606300",
 "clicks": 0,
-"impressions": 8,
-"position": 58.9
+"impressions": 9,
+"position": 55.9
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-etui-kleid-mit-stehkragen-611200",
@@ -5874,6 +5532,12 @@
 "position": 50
 },
 {
+"page": "https://luxestyle.ch/products/elegantes-samtkleid-mit-v-ausschnitt-627800",
+"clicks": 0,
+"impressions": 1,
+"position": 19
+},
+{
 "page": "https://luxestyle.ch/products/elegantes-satin-neckholder-kleid-623300",
 "clicks": 0,
 "impressions": 1,
@@ -5882,14 +5546,14 @@
 {
 "page": "https://luxestyle.ch/products/elegantes-satin-neckholder-maxi-abendkleid-605200?variant=56151339663745&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 1,
-"position": 61
+"impressions": 2,
+"position": 35
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-seidenkleid-im-chinesischen-stil-601300",
 "clicks": 0,
-"impressions": 16,
-"position": 60.1
+"impressions": 14,
+"position": 59.6
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-seidenkleid-mit-fledermausarmeln-631300",
@@ -5912,8 +5576,8 @@
 {
 "page": "https://luxestyle.ch/products/elegantes-spitzenkleid-mit-a-linie-605500",
 "clicks": 0,
-"impressions": 1,
-"position": 58
+"impressions": 2,
+"position": 59.5
 },
 {
 "page": "https://luxestyle.ch/products/elegantes-spitzenkleid-mit-schleifendetail-618100?variant=56094439113089&country=CH&currency=CHF",
@@ -5942,8 +5606,8 @@
 {
 "page": "https://luxestyle.ch/products/elegantes-wickelkleid-mit-ausgestelltem-saum-619400",
 "clicks": 0,
-"impressions": 4,
-"position": 13
+"impressions": 5,
+"position": 10.6
 },
 {
 "page": "https://luxestyle.ch/products/elektrische-faszienpistole-1653af",
@@ -5952,16 +5616,16 @@
 "position": 95
 },
 {
+"page": "https://luxestyle.ch/products/elektrische-gesichtsmaske-mit-massagefunktion-032576",
+"clicks": 0,
+"impressions": 1,
+"position": 2
+},
+{
 "page": "https://luxestyle.ch/products/elektrische-gesichtsreinigungsburste-4-in-1-289b83",
 "clicks": 0,
 "impressions": 2,
 "position": 20.5
-},
-{
-"page": "https://luxestyle.ch/products/elektrische-grillplatte-und-hot-pot-624300",
-"clicks": 0,
-"impressions": 1,
-"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/elektrische-heizkissen-mit-ruckenlehne-fur-das-e19886",
@@ -5992,6 +5656,12 @@
 "clicks": 0,
 "impressions": 7,
 "position": 47.9
+},
+{
+"page": "https://luxestyle.ch/products/elektrische-rotationszahnburste-mit-usb-ladung-535360?variant=56080872898945",
+"clicks": 0,
+"impressions": 1,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/elektrische-u-formige-zahnburste-610700",
@@ -6026,14 +5696,14 @@
 {
 "page": "https://luxestyle.ch/products/elektrischer-flaschenoffner-mit-zubehor-701952",
 "clicks": 0,
-"impressions": 3,
-"position": 10
+"impressions": 2,
+"position": 10.5
 },
 {
 "page": "https://luxestyle.ch/products/elektrischer-gemuseschneider-multifunktional-schneiden-reiben-hobeln",
 "clicks": 0,
-"impressions": 10,
-"position": 48.1
+"impressions": 9,
+"position": 43.6
 },
 {
 "page": "https://luxestyle.ch/products/elektrischer-gesichtsreiniger-c9a3c1",
@@ -6074,8 +5744,8 @@
 {
 "page": "https://luxestyle.ch/products/elektrischer-teekocher-mit-warmhaltefunktion-797568",
 "clicks": 0,
-"impressions": 1,
-"position": 6
+"impressions": 2,
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/elektrischer-ventilator-fur-buro-und-zuhause-633300",
@@ -6086,8 +5756,8 @@
 {
 "page": "https://luxestyle.ch/products/elektrischer-wasserdispenser-mit-usb-akku-597312",
 "clicks": 0,
-"impressions": 13,
-"position": 24.4
+"impressions": 12,
+"position": 24.7
 },
 {
 "page": "https://luxestyle.ch/products/elektrisches-dinosaurier-spielzeug-c9d14d",
@@ -6158,8 +5828,8 @@
 {
 "page": "https://luxestyle.ch/products/ergonomische-vertikale-maus-c41e46",
 "clicks": 0,
-"impressions": 7,
-"position": 62.1
+"impressions": 8,
+"position": 61.1
 },
 {
 "page": "https://luxestyle.ch/products/ergonomisches-lendenkissen-mit-hohenverstellun-252f36",
@@ -6177,7 +5847,7 @@
 "page": "https://luxestyle.ch/products/erhohter-futternapf-fur-katzen-mit-transparent-253504",
 "clicks": 0,
 "impressions": 4,
-"position": 29
+"position": 15.3
 },
 {
 "page": "https://luxestyle.ch/products/ersatz-verstellschraube-fur-fitnessgerate-385280",
@@ -6204,12 +5874,6 @@
 "position": 3
 },
 {
-"page": "https://luxestyle.ch/products/etuikleid-fur-damen-mit-reissverschluss-609800",
-"clicks": 0,
-"impressions": 1,
-"position": 1
-},
-{
 "page": "https://luxestyle.ch/products/eva-hardcase-rucksack-fur-15-6-zoll-laptops-2a703b",
 "clicks": 0,
 "impressions": 1,
@@ -6224,14 +5888,14 @@
 {
 "page": "https://luxestyle.ch/products/explosives-auto-modell-zum-zusammenbauen-230976",
 "clicks": 0,
-"impressions": 11,
-"position": 50.5
+"impressions": 13,
+"position": 49.3
 },
 {
 "page": "https://luxestyle.ch/products/extra-dicke-daunenjacke-im-patchwork-stil-619100",
 "clicks": 0,
-"impressions": 3,
-"position": 5
+"impressions": 5,
+"position": 7.8
 },
 {
 "page": "https://luxestyle.ch/products/eye-serum-gegen-augenringe-630800",
@@ -6246,10 +5910,16 @@
 "position": 8
 },
 {
+"page": "https://luxestyle.ch/products/fahrrad-gepacktragertasche-618000",
+"clicks": 0,
+"impressions": 2,
+"position": 80.5
+},
+{
 "page": "https://luxestyle.ch/products/fahrzeug-tracker-604900",
 "clicks": 0,
-"impressions": 163,
-"position": 61.5
+"impressions": 168,
+"position": 61.1
 },
 {
 "page": "https://luxestyle.ch/products/fajas-colombianas-postpartum-shapewear-889346",
@@ -6326,8 +5996,8 @@
 {
 "page": "https://luxestyle.ch/products/faltbarer-campingstuhl-601700",
 "clicks": 0,
-"impressions": 22,
-"position": 33.9
+"impressions": 21,
+"position": 33.7
 },
 {
 "page": "https://luxestyle.ch/products/faltbarer-handyhalter-mit-vielseitiger-befesti-601900",
@@ -6342,18 +6012,6 @@
 "position": 50.7
 },
 {
-"page": "https://luxestyle.ch/products/faltbarer-reise-napf-fur-hunde-und-katzen-613300",
-"clicks": 0,
-"impressions": 1,
-"position": 17
-},
-{
-"page": "https://luxestyle.ch/products/faltbarer-reisenapf-fur-hunde-und-katzen-08adc4",
-"clicks": 0,
-"impressions": 1,
-"position": 24
-},
-{
 "page": "https://luxestyle.ch/products/faltbarer-silikon-napf-fur-hunde-und-katzen-615800",
 "clicks": 0,
 "impressions": 1,
@@ -6362,8 +6020,8 @@
 {
 "page": "https://luxestyle.ch/products/faltbarer-trekkingstock-aus-aluminium-615100",
 "clicks": 0,
-"impressions": 6,
-"position": 16.8
+"impressions": 5,
+"position": 3.6
 },
 {
 "page": "https://luxestyle.ch/products/faltbarer-waschekorb-aus-leder-wasserdicht-629600",
@@ -6414,12 +6072,6 @@
 "position": 11.5
 },
 {
-"page": "https://luxestyle.ch/products/farbverlauf-eyelashes-616800",
-"clicks": 0,
-"impressions": 1,
-"position": 95
-},
-{
 "page": "https://luxestyle.ch/products/farbwechsel-folie-fur-auto-dekoration-807936",
 "clicks": 0,
 "impressions": 1,
@@ -6434,8 +6086,8 @@
 {
 "page": "https://luxestyle.ch/products/farbwechsel-sturmhaube-fur-outdoor-cycling-608800",
 "clicks": 0,
-"impressions": 3,
-"position": 7
+"impressions": 4,
+"position": 6.3
 },
 {
 "page": "https://luxestyle.ch/products/farbwechselnde-abdeck-foundation-634900",
@@ -6458,8 +6110,8 @@
 {
 "page": "https://luxestyle.ch/products/fashion-automatikuhr-fur-damen-269312",
 "clicks": 0,
-"impressions": 26,
-"position": 49.5
+"impressions": 25,
+"position": 43.2
 },
 {
 "page": "https://luxestyle.ch/products/fashion-brustgeschirr-mit-leine-fur-hunde-818624",
@@ -6470,20 +6122,14 @@
 {
 "page": "https://luxestyle.ch/products/feder-spielzeug-fur-katzen-flauschiger-ball-616700",
 "clicks": 0,
-"impressions": 2,
-"position": 13.5
+"impressions": 1,
+"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/federschmuck-ohrringe-626700",
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/products/feenhaus-waldhutte-bausteine-717696",
-"clicks": 0,
-"impressions": 2,
-"position": 7
 },
 {
 "page": "https://luxestyle.ch/products/feng-shui-dekorationsmalerei-608500",
@@ -6494,8 +6140,8 @@
 {
 "page": "https://luxestyle.ch/products/ferngesteuerter-mini-helikopter-fur-kinder-098176",
 "clicks": 0,
-"impressions": 24,
-"position": 56.3
+"impressions": 25,
+"position": 57.3
 },
 {
 "page": "https://luxestyle.ch/products/ferngesteuertes-fluggerat-mit-hd-bildschirm-625500",
@@ -6546,12 +6192,6 @@
 "position": 5
 },
 {
-"page": "https://luxestyle.ch/products/figurbetontes-hollow-out-kleid-fur-damen-637400?variant=56091027997057",
-"clicks": 0,
-"impressions": 1,
-"position": 3
-},
-{
 "page": "https://luxestyle.ch/products/finger-roboter-fur-die-steuerung-810944?variant=56114893128065&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 3,
@@ -6572,8 +6212,8 @@
 {
 "page": "https://luxestyle.ch/products/fitness-armband-mit-gewichten-624900",
 "clicks": 0,
-"impressions": 3,
-"position": 60
+"impressions": 1,
+"position": 74
 },
 {
 "page": "https://luxestyle.ch/products/fitness-expander-mit-zugseil-fur-zuhause-494848",
@@ -6584,14 +6224,14 @@
 {
 "page": "https://luxestyle.ch/products/fitness-huft-stretch-yoga-gurt-424448",
 "clicks": 0,
-"impressions": 59,
-"position": 57.5
+"impressions": 62,
+"position": 56.5
 },
 {
 "page": "https://luxestyle.ch/products/fitness-leggings-mit-shaping-effekt-613200",
 "clicks": 0,
-"impressions": 26,
-"position": 65.4
+"impressions": 25,
+"position": 66.2
 },
 {
 "page": "https://luxestyle.ch/products/fitness-smart-armband-mit-schrittzahler-und-le-623600",
@@ -6624,16 +6264,10 @@
 "position": 47
 },
 {
-"page": "https://luxestyle.ch/products/flache-ledersandalen-fur-damen-624800?variant=56140779258241&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 6
-},
-{
 "page": "https://luxestyle.ch/products/flammen-aroma-diffusor-fur-zuhause-910208",
 "clicks": 0,
-"impressions": 3,
-"position": 5.3
+"impressions": 4,
+"position": 21
 },
 {
 "page": "https://luxestyle.ch/products/flammen-diffuser-715840",
@@ -6726,12 +6360,6 @@
 "position": 8.7
 },
 {
-"page": "https://luxestyle.ch/products/franzosische-nagel-tips-extra-lang-c-curve-007618",
-"clicks": 0,
-"impressions": 1,
-"position": 30
-},
-{
 "page": "https://luxestyle.ch/products/franzosisches-off-shoulder-langarm-kleid-604200",
 "clicks": 0,
 "impressions": 1,
@@ -6752,8 +6380,8 @@
 {
 "page": "https://luxestyle.ch/products/freizeit-hemd-aus-baumwoll-leinen-stehkragen-622200?variant=56156432793985&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 6,
-"position": 41.3
+"impressions": 9,
+"position": 35
 },
 {
 "page": "https://luxestyle.ch/products/freizeit-hemd-gestreift-langarm-grosse-grossen-629000",
@@ -6788,8 +6416,8 @@
 {
 "page": "https://luxestyle.ch/products/freizeit-sportschuh-fur-herren-637000",
 "clicks": 0,
-"impressions": 18,
-"position": 40.4
+"impressions": 19,
+"position": 40.2
 },
 {
 "page": "https://luxestyle.ch/products/french-cat-eye-press-on-nagel-609900",
@@ -6812,8 +6440,8 @@
 {
 "page": "https://luxestyle.ch/products/fressnapf-fur-katzen-kleine-hunde-619008",
 "clicks": 0,
-"impressions": 52,
-"position": 25.1
+"impressions": 53,
+"position": 24.8
 },
 {
 "page": "https://luxestyle.ch/products/fressnapf-katze-schrag-erhoht-keramik-616800",
@@ -6850,6 +6478,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 48
+},
+{
+"page": "https://luxestyle.ch/products/fu-badewanne-mit-massage-620900",
+"clicks": 0,
+"impressions": 1,
+"position": 5
 },
 {
 "page": "https://luxestyle.ch/products/full-hd-heimprojektor-mit-screen-casting-626900",
@@ -6900,10 +6534,10 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/futterloffel-fur-katzen-snacks-637300",
+"page": "https://luxestyle.ch/products/g4-bluetooth-mobile-game-controller-3b55d2",
 "clicks": 0,
 "impressions": 1,
-"position": 15
+"position": 8
 },
 {
 "page": "https://luxestyle.ch/products/galaxy-projektor-821248",
@@ -6966,12 +6600,6 @@
 "position": 98
 },
 {
-"page": "https://luxestyle.ch/products/gedruckter-rundhals-casual-hoodie-607300",
-"clicks": 0,
-"impressions": 1,
-"position": 70
-},
-{
 "page": "https://luxestyle.ch/products/geflochtener-korb-aus-baumwollschnur-616000",
 "clicks": 0,
 "impressions": 3,
@@ -7008,16 +6636,10 @@
 "position": 50.7
 },
 {
-"page": "https://luxestyle.ch/products/gefutterte-daunenjacke-fur-damen-628200",
-"clicks": 0,
-"impressions": 1,
-"position": 27
-},
-{
 "page": "https://luxestyle.ch/products/gefutterte-kinder-schneestiefel-851584?variant=56159349703041&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 1,
-"position": 90
+"impressions": 2,
+"position": 74
 },
 {
 "page": "https://luxestyle.ch/products/gefutterte-lauflernschuhe-mit-klettverschluss-e913c1",
@@ -7050,12 +6672,6 @@
 "position": 46
 },
 {
-"page": "https://luxestyle.ch/products/gefutterter-kapuzenpullover-fur-damen-608400",
-"clicks": 0,
-"impressions": 2,
-"position": 39
-},
-{
 "page": "https://luxestyle.ch/products/gehhilfe-fur-haustiere-633800",
 "clicks": 0,
 "impressions": 1,
@@ -7068,12 +6684,6 @@
 "position": 69
 },
 {
-"page": "https://luxestyle.ch/products/gel-nagelsticker-784448",
-"clicks": 0,
-"impressions": 1,
-"position": 27
-},
-{
 "page": "https://luxestyle.ch/products/geldsack-aus-stoff-mit-kordel-fgabo54341",
 "clicks": 0,
 "impressions": 1,
@@ -7082,8 +6692,8 @@
 {
 "page": "https://luxestyle.ch/products/gemuse-kissen-fur-sofa-und-deko-669568",
 "clicks": 0,
-"impressions": 5,
-"position": 6.2
+"impressions": 4,
+"position": 6
 },
 {
 "page": "https://luxestyle.ch/products/gemuseschneider-mit-reiben-und-hobeln-964352",
@@ -7098,28 +6708,10 @@
 "position": 35
 },
 {
-"page": "https://luxestyle.ch/products/geometrisches-lamm-samt-kissen-203200",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
 "page": "https://luxestyle.ch/products/gepolsterte-snow-boots-fur-damen-603200",
 "clicks": 0,
 "impressions": 1,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/gepolsterte-snow-boots-fur-damen-603200?variant=55886559773057&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 30
-},
-{
-"page": "https://luxestyle.ch/products/geraumige-geruchsdichte-katzentoilette-aus-ede-462595",
-"clicks": 0,
-"impressions": 1,
-"position": 78
 },
 {
 "page": "https://luxestyle.ch/products/gerauschreduzierendes-nackenkissen-635008",
@@ -7130,20 +6722,8 @@
 {
 "page": "https://luxestyle.ch/products/geschafts-taschenuhr-fur-herren-602700",
 "clicks": 0,
-"impressions": 3,
-"position": 26
-},
-{
-"page": "https://luxestyle.ch/products/geschirrspuler-zubehorkorb-a060d9",
-"clicks": 0,
-"impressions": 1,
-"position": 25
-},
-{
-"page": "https://luxestyle.ch/products/gesichtsmaske-mit-photonenlicht-980cef",
-"clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 6,
+"position": 39.2
 },
 {
 "page": "https://luxestyle.ch/products/gesichtsreiniger-mit-massagefunktion-097984",
@@ -7156,12 +6736,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 7
-},
-{
-"page": "https://luxestyle.ch/products/gesichtsreinigungsburste-mit-7-geschwindigkeit-604700",
-"clicks": 0,
-"impressions": 1,
-"position": 64
 },
 {
 "page": "https://luxestyle.ch/products/gesichtsreinigungsburste-wasserfest-6a6592",
@@ -7200,12 +6774,6 @@
 "position": 61
 },
 {
-"page": "https://luxestyle.ch/products/gestreiftes-kurzarm-shirt-fur-herren-621400?variant=56169514762625",
-"clicks": 0,
-"impressions": 1,
-"position": 11
-},
-{
 "page": "https://luxestyle.ch/products/gestreiftes-langarmshirt-fur-vielseitige-looks-623300",
 "clicks": 0,
 "impressions": 2,
@@ -7216,12 +6784,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 42
-},
-{
-"page": "https://luxestyle.ch/products/gestreiftes-patchwork-hemd-fur-herren-609200?variant=56159478448513&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/gestrickte-armellose-weste-mit-aushohlungen-600800",
@@ -7274,14 +6836,8 @@
 {
 "page": "https://luxestyle.ch/products/ginkgo-schale-aus-keramik-602200",
 "clicks": 0,
-"impressions": 3,
-"position": 28.3
-},
-{
-"page": "https://luxestyle.ch/products/glanzende-leggings-in-leder-optik-635800",
-"clicks": 0,
-"impressions": 1,
-"position": 88
+"impressions": 2,
+"position": 32
 },
 {
 "page": "https://luxestyle.ch/products/glas-topf-fur-herd-transparenter-mini-suppento-959232?variant=67879885799815&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -7292,14 +6848,8 @@
 {
 "page": "https://luxestyle.ch/products/glatteisen-fur-trockenes-und-nasses-haar-281472",
 "clicks": 0,
-"impressions": 22,
-"position": 24.8
-},
-{
-"page": "https://luxestyle.ch/products/glatteisen-kamm-kombi-637300",
-"clicks": 0,
-"impressions": 1,
-"position": 37
+"impressions": 25,
+"position": 26.1
 },
 {
 "page": "https://luxestyle.ch/products/glatteisen-lockenstab-2-in-1-mit-keramikplatte-560704",
@@ -7328,8 +6878,8 @@
 {
 "page": "https://luxestyle.ch/products/glitzer-sneaker-mit-dicker-sohle-494144",
 "clicks": 0,
-"impressions": 5,
-"position": 47
+"impressions": 6,
+"position": 45.7
 },
 {
 "page": "https://luxestyle.ch/products/glitzer-spray-fur-strahlende-haut-436033",
@@ -7340,8 +6890,8 @@
 {
 "page": "https://luxestyle.ch/products/glitzer-winterschuhe-fur-kinder-248192",
 "clicks": 0,
-"impressions": 3,
-"position": 8
+"impressions": 4,
+"position": 9.3
 },
 {
 "page": "https://luxestyle.ch/products/glitzerndes-korper-puder-939456",
@@ -7382,8 +6932,8 @@
 {
 "page": "https://luxestyle.ch/products/golf-handtuch-mit-stickerei-639200",
 "clicks": 0,
-"impressions": 26,
-"position": 44.2
+"impressions": 27,
+"position": 43.2
 },
 {
 "page": "https://luxestyle.ch/products/gothic-spinnennetz-sandalen-616200",
@@ -7394,20 +6944,14 @@
 {
 "page": "https://luxestyle.ch/products/gps-anti-verlust-tracker-fur-auto-handy-644100",
 "clicks": 0,
-"impressions": 84,
-"position": 54.8
-},
-{
-"page": "https://luxestyle.ch/products/gps-mini-tracker-fur-auto-kinder-senioren-0e15c4",
-"clicks": 0,
-"impressions": 1,
-"position": 88
+"impressions": 81,
+"position": 54.4
 },
 {
 "page": "https://luxestyle.ch/products/gps-ortungsgerat-fur-fahrzeuge-623800",
 "clicks": 0,
-"impressions": 38,
-"position": 50.7
+"impressions": 36,
+"position": 50
 },
 {
 "page": "https://luxestyle.ch/products/gps-tracker-fur-katzen-und-hunde-637800",
@@ -7426,12 +6970,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 7.5
-},
-{
-"page": "https://luxestyle.ch/products/grauer-einfahrtsflor-mit-tpe-ruckseite-726786",
-"clicks": 0,
-"impressions": 1,
-"position": 47
 },
 {
 "page": "https://luxestyle.ch/products/griffband-fur-schlager-atmungsaktiv-5-stuck-619072",
@@ -7460,8 +6998,8 @@
 {
 "page": "https://luxestyle.ch/products/gro-es-reise-organizer-beutel-600500",
 "clicks": 0,
-"impressions": 8,
-"position": 53.8
+"impressions": 7,
+"position": 54.6
 },
 {
 "page": "https://luxestyle.ch/products/grosse-business-laptoptasche-fur-reisen-857088",
@@ -7496,8 +7034,8 @@
 {
 "page": "https://luxestyle.ch/products/grosser-business-rucksack-fur-herren-603300",
 "clicks": 0,
-"impressions": 3,
-"position": 50.7
+"impressions": 5,
+"position": 56.2
 },
 {
 "page": "https://luxestyle.ch/products/grosser-campus-rucksack-mit-laptopfach-638900",
@@ -7602,6 +7140,12 @@
 "position": 11
 },
 {
+"page": "https://luxestyle.ch/products/grosses-canvas-tote-mit-tragegriff-619400",
+"clicks": 0,
+"impressions": 3,
+"position": 34.7
+},
+{
 "page": "https://luxestyle.ch/products/grosses-nylon-rucksack-331520",
 "clicks": 0,
 "impressions": 8,
@@ -7640,8 +7184,8 @@
 {
 "page": "https://luxestyle.ch/products/grosses-trinkflaschen-set-630100",
 "clicks": 0,
-"impressions": 2,
-"position": 53
+"impressions": 3,
+"position": 50
 },
 {
 "page": "https://luxestyle.ch/products/grune-britisch-karierte-strumpfhose-610100",
@@ -7662,6 +7206,12 @@
 "position": 5
 },
 {
+"page": "https://luxestyle.ch/products/gts8-smartwatch-mit-bluetooth-625900",
+"clicks": 0,
+"impressions": 1,
+"position": 9
+},
+{
 "page": "https://luxestyle.ch/products/gummistiefel-kinder-regenstiefel-044a4e",
 "clicks": 0,
 "impressions": 1,
@@ -7676,8 +7226,8 @@
 {
 "page": "https://luxestyle.ch/products/h8-mini-rc-helikopter-02cd95",
 "clicks": 0,
-"impressions": 26,
-"position": 65.7
+"impressions": 27,
+"position": 65.3
 },
 {
 "page": "https://luxestyle.ch/products/h88-4k-mini-action-kamera-fur-sport-outdoor-608500",
@@ -7690,12 +7240,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 1
-},
-{
-"page": "https://luxestyle.ch/products/haarschneider-retro-look-fur-herren-609536",
-"clicks": 0,
-"impressions": 1,
-"position": 92
 },
 {
 "page": "https://luxestyle.ch/products/habibear-kinder-schuhe-fur-breite-fusse-628900",
@@ -7788,12 +7332,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/halsstutze-mit-memory-schaum-621100",
-"clicks": 0,
-"impressions": 1,
-"position": 86
-},
-{
 "page": "https://luxestyle.ch/products/haltungskorrektur-gurt-535232",
 "clicks": 0,
 "impressions": 3,
@@ -7820,14 +7358,14 @@
 {
 "page": "https://luxestyle.ch/products/handgefertigte-atmungsaktive-leder-halbschuhe-621400?variant=56099921232257&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 2,
-"position": 24.5
+"impressions": 3,
+"position": 18
 },
 {
 "page": "https://luxestyle.ch/products/handgefertigte-halskette-oder-armband-635300?variant=56169293414785&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 3,
-"position": 48.3
+"impressions": 2,
+"position": 43
 },
 {
 "page": "https://luxestyle.ch/products/handgelenk-trinkflasche-fur-sport-outdoor-746880",
@@ -7850,20 +7388,14 @@
 {
 "page": "https://luxestyle.ch/products/handgemachter-perlen-taillengurtel-620100",
 "clicks": 0,
-"impressions": 3,
-"position": 36.7
+"impressions": 2,
+"position": 10.5
 },
 {
 "page": "https://luxestyle.ch/products/handgemachtes-hunde-halsband-mit-leine-768704",
 "clicks": 0,
 "impressions": 1,
 "position": 67
-},
-{
-"page": "https://luxestyle.ch/products/handgenahte-damen-freizeitschuhe-mit-weicher-s-620000?variant=55887232500097&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 2,
-"position": 47.5
 },
 {
 "page": "https://luxestyle.ch/products/handgestrickter-fleece-schal-mit-schneemann-606500",
@@ -7892,8 +7424,8 @@
 {
 "page": "https://luxestyle.ch/products/handliche-isoliertasche-fur-unterwegs-619900",
 "clicks": 0,
-"impressions": 3,
-"position": 10
+"impressions": 4,
+"position": 16
 },
 {
 "page": "https://luxestyle.ch/products/handlicher-mini-ventilator-mit-akku-b4c3f9",
@@ -7940,8 +7472,8 @@
 {
 "page": "https://luxestyle.ch/products/hasenskelett-16-cm-fga910991",
 "clicks": 0,
-"impressions": 13,
-"position": 15.5
+"impressions": 12,
+"position": 16.2
 },
 {
 "page": "https://luxestyle.ch/products/haushaltsreinigungstucher-832321",
@@ -7974,12 +7506,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/hd-drohne-mit-hindernisvermeidung-fur-kinder-614600",
-"clicks": 0,
-"impressions": 1,
-"position": 50
-},
-{
 "page": "https://luxestyle.ch/products/hd-panorama-uberwachungskamera-fur-smartphones-623600",
 "clicks": 0,
 "impressions": 5,
@@ -7996,12 +7522,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 35
-},
-{
-"page": "https://luxestyle.ch/products/heart-to-heart-beauty-kit-mascara-615500",
-"clicks": 0,
-"impressions": 1,
-"position": 13
 },
 {
 "page": "https://luxestyle.ch/products/heatless-curls-set-seide",
@@ -8078,8 +7598,8 @@
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-628200",
 "clicks": 0,
-"impressions": 1,
-"position": 87
+"impressions": 4,
+"position": 59.5
 },
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-aus-edelstahl-899328",
@@ -8090,26 +7610,26 @@
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-im-casual-stil-511872",
 "clicks": 0,
-"impressions": 1,
-"position": 68
+"impressions": 2,
+"position": 66.5
 },
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-mechanisch-wasserdicht-9de026",
 "clicks": 0,
-"impressions": 7,
-"position": 69.1
+"impressions": 8,
+"position": 69.3
 },
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-mit-doppeltem-kalender-944064",
 "clicks": 0,
-"impressions": 1,
-"position": 63
+"impressions": 2,
+"position": 61
 },
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-mit-skelett-zifferblatt-621700",
 "clicks": 0,
-"impressions": 3,
-"position": 54.3
+"impressions": 2,
+"position": 32
 },
 {
 "page": "https://luxestyle.ch/products/herren-automatikuhr-mit-transparentem-gehauseb-767424",
@@ -8138,8 +7658,8 @@
 {
 "page": "https://luxestyle.ch/products/herren-casual-lederschuhe-atmungsaktiv-621900",
 "clicks": 0,
-"impressions": 1,
-"position": 42
+"impressions": 2,
+"position": 41.5
 },
 {
 "page": "https://luxestyle.ch/products/herren-casual-weste-mit-rautenmuster-616800",
@@ -8150,8 +7670,8 @@
 {
 "page": "https://luxestyle.ch/products/herren-chronograph-mit-lederarmband-602300",
 "clicks": 0,
-"impressions": 8,
-"position": 79.5
+"impressions": 10,
+"position": 78.8
 },
 {
 "page": "https://luxestyle.ch/products/herren-clutch-wallet-leder-tasche-628200",
@@ -8172,12 +7692,6 @@
 "position": 9
 },
 {
-"page": "https://luxestyle.ch/products/herren-elektronuhr-mit-3d-rad-627600?variant=67814898499975&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 91
-},
-{
 "page": "https://luxestyle.ch/products/herren-fleece-gefutterte-hemdjacke-624800?variant=56126336041345&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
@@ -8188,12 +7702,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 56
-},
-{
-"page": "https://luxestyle.ch/products/herren-funktionsveste-mit-taschen-609600",
-"clicks": 0,
-"impressions": 1,
-"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/herren-hawaiihemd-gestreift-620900",
@@ -8210,8 +7718,8 @@
 {
 "page": "https://luxestyle.ch/products/herren-hemd-blau-weiss-gestreift-630700?variant=56094449598849",
 "clicks": 0,
-"impressions": 14,
-"position": 72.5
+"impressions": 12,
+"position": 72.8
 },
 {
 "page": "https://luxestyle.ch/products/herren-hemd-gestreift-mit-revers-und-langen-ar-629400",
@@ -8226,34 +7734,16 @@
 "position": 14
 },
 {
-"page": "https://luxestyle.ch/products/herren-hemd-mit-brusttasche-und-reverskragen-610800?variant=56222939414913&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 50
-},
-{
 "page": "https://luxestyle.ch/products/herren-hemd-mit-knopfleiste-629600?variant=56115406733697&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
 "position": 10
 },
 {
-"page": "https://luxestyle.ch/products/herren-high-top-wintersportschuh-654848?variant=56116166263169&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 92
-},
-{
 "page": "https://luxestyle.ch/products/herren-hoodie-mit-katzen-print-608800?variant=56080576971137&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/herren-jacquard-pullover-langarm-629800",
-"clicks": 0,
-"impressions": 1,
-"position": 17
 },
 {
 "page": "https://luxestyle.ch/products/herren-jazz-hemd-629300",
@@ -8268,6 +7758,12 @@
 "position": 53.5
 },
 {
+"page": "https://luxestyle.ch/products/herren-kaschmir-kurzmantel-doubleface-604200?variant=55877266833793&country=CH&currency=CHF",
+"clicks": 0,
+"impressions": 1,
+"position": 20
+},
+{
 "page": "https://luxestyle.ch/products/herren-kletter-und-camp-camouflagehose-615400?variant=55906588328321&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
@@ -8276,20 +7772,14 @@
 {
 "page": "https://luxestyle.ch/products/herren-knochelstiefel-625900",
 "clicks": 0,
-"impressions": 2,
-"position": 47.5
+"impressions": 1,
+"position": 52
 },
 {
 "page": "https://luxestyle.ch/products/herren-kunstfelljacke-british-style-637200",
 "clicks": 0,
-"impressions": 2,
-"position": 32.5
-},
-{
-"page": "https://luxestyle.ch/products/herren-kurzarm-shirt-sommer-casual-dunn-601500?variant=56210334384513&country=CH&currency=CHF",
-"clicks": 0,
 "impressions": 1,
-"position": 98
+"position": 21
 },
 {
 "page": "https://luxestyle.ch/products/herren-kurzarmhemd-aus-baumwoll-leinen-mix-627400",
@@ -8304,18 +7794,6 @@
 "position": 7
 },
 {
-"page": "https://luxestyle.ch/products/herren-langarm-polohemd-mit-button-down-kragen-634500?variant=56130766209409",
-"clicks": 0,
-"impressions": 2,
-"position": 90
-},
-{
-"page": "https://luxestyle.ch/products/herren-langarmhemd-aus-leinenmischung-628300?variant=56148866859393",
-"clicks": 0,
-"impressions": 1,
-"position": 3
-},
-{
 "page": "https://luxestyle.ch/products/herren-langarmshirt-im-camouflage-look-604900",
 "clicks": 0,
 "impressions": 1,
@@ -8324,14 +7802,8 @@
 {
 "page": "https://luxestyle.ch/products/herren-leder-schuhe-615100",
 "clicks": 0,
-"impressions": 1,
-"position": 73
-},
-{
-"page": "https://luxestyle.ch/products/herren-leinen-hoodie-armellos-unifarben-615600?variant=55980848218497&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 11
+"impressions": 2,
+"position": 45
 },
 {
 "page": "https://luxestyle.ch/products/herren-leinen-hose-lino-straight-leg",
@@ -8343,7 +7815,7 @@
 "page": "https://luxestyle.ch/products/herren-leinenhemd-kurzarm-625000",
 "clicks": 0,
 "impressions": 17,
-"position": 57.5
+"position": 56.4
 },
 {
 "page": "https://luxestyle.ch/products/herren-loafer-mit-weicher-sohle-628500?variant=55887717925249&country=CH&currency=CHF",
@@ -8358,16 +7830,16 @@
 "position": 34.7
 },
 {
+"page": "https://luxestyle.ch/products/herren-multisport-schuh-atmungsaktiv-006272",
+"clicks": 0,
+"impressions": 1,
+"position": 17
+},
+{
 "page": "https://luxestyle.ch/products/herren-outdoor-freizeitschuh-601600",
 "clicks": 0,
 "impressions": 1,
 "position": 33
-},
-{
-"page": "https://luxestyle.ch/products/herren-outdoor-mesh-laufschuhe-919744",
-"clicks": 0,
-"impressions": 1,
-"position": 95
 },
 {
 "page": "https://luxestyle.ch/products/herren-outdoor-sandalen-mit-lochmuster-616700",
@@ -8382,18 +7854,6 @@
 "position": 7
 },
 {
-"page": "https://luxestyle.ch/products/herren-patchwork-t-shirt-weit-geschnitten-626900",
-"clicks": 0,
-"impressions": 1,
-"position": 45
-},
-{
-"page": "https://luxestyle.ch/products/herren-polo-mit-stehbund-619400?variant=55913279357313&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 43
-},
-{
 "page": "https://luxestyle.ch/products/herren-polo-mit-waffel-webmuster-636700",
 "clicks": 0,
 "impressions": 1,
@@ -8402,14 +7862,14 @@
 {
 "page": "https://luxestyle.ch/products/herren-pullover-aus-seide-622300",
 "clicks": 0,
-"impressions": 46,
+"impressions": 43,
 "position": 82.7
 },
 {
 "page": "https://luxestyle.ch/products/herren-pullover-mit-druck-polyester-631400",
 "clicks": 0,
-"impressions": 3,
-"position": 77.7
+"impressions": 2,
+"position": 82.5
 },
 {
 "page": "https://luxestyle.ch/products/herren-pullover-mit-perlen-design-626200?variant=56159239504257",
@@ -8444,20 +7904,14 @@
 {
 "page": "https://luxestyle.ch/products/herren-rucksack-fur-pendler-und-freizeit-604900",
 "clicks": 0,
-"impressions": 5,
-"position": 53.8
+"impressions": 8,
+"position": 48.8
 },
 {
 "page": "https://luxestyle.ch/products/herren-schnurschuhe-aus-lederimitat-603600",
 "clicks": 0,
 "impressions": 1,
 "position": 67
-},
-{
-"page": "https://luxestyle.ch/products/herren-schnurschuhe-casual-sneaker-629200?variant=56156389704065&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 89
 },
 {
 "page": "https://luxestyle.ch/products/herren-sicherheitsschuhe-mit-stahlkappe-493696?variant=56116156563841&country=CH&currency=CHF",
@@ -8468,32 +7922,20 @@
 {
 "page": "https://luxestyle.ch/products/herren-sicherheitsschuhe-mit-stahlkappe-493696?variant=56116158693761",
 "clicks": 0,
-"impressions": 2,
-"position": 37.5
-},
-{
-"page": "https://luxestyle.ch/products/herren-sneaker-aus-echtem-leder-621900?_pos=1&_sid=8ee964c60&_ss=r",
-"clicks": 0,
-"impressions": 1,
-"position": 86
+"impressions": 4,
+"position": 49.5
 },
 {
 "page": "https://luxestyle.ch/products/herren-sneaker-aus-wildleder-613700",
 "clicks": 0,
-"impressions": 16,
-"position": 43.6
+"impressions": 17,
+"position": 42.8
 },
 {
 "page": "https://luxestyle.ch/products/herren-sneaker-korean-style-atmungsaktiv-961984",
 "clicks": 0,
 "impressions": 1,
 "position": 18
-},
-{
-"page": "https://luxestyle.ch/products/herren-sneaker-mit-weicher-sohle-608500",
-"clicks": 0,
-"impressions": 1,
-"position": 46
 },
 {
 "page": "https://luxestyle.ch/products/herren-sommer-hemd-kurzarm-gestreift-floral-635200?variant=55895443702145",
@@ -8520,12 +7962,6 @@
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/herren-sportschuhe-fly-woven-622400?variant=56169430319489&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 99
-},
-{
 "page": "https://luxestyle.ch/products/herren-strickcardigan-612200",
 "clicks": 0,
 "impressions": 1,
@@ -8544,22 +7980,10 @@
 "position": 40.5
 },
 {
-"page": "https://luxestyle.ch/products/herren-t-shirt-mit-reverskragen-kurzarm-623900?variant=56194041840001&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 82
-},
-{
 "page": "https://luxestyle.ch/products/herren-tang-jacke-im-retro-look-600400?variant=56110932590977&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
 "position": 10
-},
-{
-"page": "https://luxestyle.ch/products/herren-uhr-mit-gro-em-zifferblatt-und-wasserdi-614800",
-"clicks": 0,
-"impressions": 1,
-"position": 97
 },
 {
 "page": "https://luxestyle.ch/products/herren-umhangetasche-aus-echtleder-728576",
@@ -8604,12 +8028,6 @@
 "position": 90
 },
 {
-"page": "https://luxestyle.ch/products/herz-ring-604200",
-"clicks": 0,
-"impressions": 1,
-"position": 97
-},
-{
 "page": "https://luxestyle.ch/products/herz-strass-langarmshirt-mit-mesh-armeln-774146",
 "clicks": 0,
 "impressions": 1,
@@ -8620,18 +8038,6 @@
 "clicks": 0,
 "impressions": 5,
 "position": 78.8
-},
-{
-"page": "https://luxestyle.ch/products/herzformige-huggie-ohrringe-mit-moissanite-012801",
-"clicks": 0,
-"impressions": 1,
-"position": 51
-},
-{
-"page": "https://luxestyle.ch/products/herzformiger-silberchoker-634400",
-"clicks": 0,
-"impressions": 1,
-"position": 3
 },
 {
 "page": "https://luxestyle.ch/products/herztopf-aus-emailliertem-gusseisen-591872",
@@ -8666,8 +8072,8 @@
 {
 "page": "https://luxestyle.ch/products/high-waist-leggings-fur-fitness-yoga-353152",
 "clicks": 0,
-"impressions": 1,
-"position": 41
+"impressions": 4,
+"position": 43.8
 },
 {
 "page": "https://luxestyle.ch/products/high-waist-loose-fit-jeans-im-retro-look-625800",
@@ -8702,14 +8108,8 @@
 {
 "page": "https://luxestyle.ch/products/high-waist-yoga-pants-fur-damen-212162?_pos=1&_sid=f9015c27d&_ss=r",
 "clicks": 0,
-"impressions": 19,
-"position": 55.4
-},
-{
-"page": "https://luxestyle.ch/products/high-waist-yoga-shorts-fur-damen-118145",
-"clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 16,
+"position": 56.1
 },
 {
 "page": "https://luxestyle.ch/products/hip-hop-hemden-360320",
@@ -8726,8 +8126,8 @@
 {
 "page": "https://luxestyle.ch/products/hippo-nachtlicht-aus-silikon-636700",
 "clicks": 0,
-"impressions": 1,
-"position": 1
+"impressions": 2,
+"position": 3
 },
 {
 "page": "https://luxestyle.ch/products/hoch-elastisches-gummiband-628100",
@@ -8736,22 +8136,10 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/hochfrequenz-elektrotherapie-beauty-gerat-655424",
-"clicks": 0,
-"impressions": 1,
-"position": 17
-},
-{
 "page": "https://luxestyle.ch/products/hochleistungs-akku-fur-modellflugzeuge-850mah-606100",
 "clicks": 0,
 "impressions": 2,
 "position": 5
-},
-{
-"page": "https://luxestyle.ch/products/hochtaillierte-weitbeine-damen-jeans-mit-spitz-603700?variant=55907048948097&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 23
 },
 {
 "page": "https://luxestyle.ch/products/hochwertiger-porridge-topf-fur-gasherde-467008",
@@ -8784,12 +8172,6 @@
 "position": 19.6
 },
 {
-"page": "https://luxestyle.ch/products/holz-drehteller-mit-teaser-stab-fur-katzen-637000",
-"clicks": 0,
-"impressions": 1,
-"position": 26
-},
-{
 "page": "https://luxestyle.ch/products/holz-etagere-fur-kuchen-und-desserts-a8fc46",
 "clicks": 0,
 "impressions": 5,
@@ -8808,16 +8190,10 @@
 "position": 19
 },
 {
-"page": "https://luxestyle.ch/products/holz-schatztruhe-fur-kinder-622600",
-"clicks": 0,
-"impressions": 2,
-"position": 85
-},
-{
-"page": "https://luxestyle.ch/products/holz-tray-fur-schreibtisch-611500",
+"page": "https://luxestyle.ch/products/holz-sanduhr-15-minuten-628400?variant=67880067826055&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
-"position": 72
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/holz-werkzeughalter-128064",
@@ -8888,8 +8264,8 @@
 {
 "page": "https://luxestyle.ch/products/holzverbrennungs-ofen-zelt-608100",
 "clicks": 0,
-"impressions": 67,
-"position": 54.6
+"impressions": 72,
+"position": 55.2
 },
 {
 "page": "https://luxestyle.ch/products/hooded-dress-616900",
@@ -8952,12 +8328,6 @@
 "position": 13
 },
 {
-"page": "https://luxestyle.ch/products/hunde-lederjacke-autumn-252032",
-"clicks": 0,
-"impressions": 1,
-"position": 5
-},
-{
 "page": "https://luxestyle.ch/products/hunde-regenschirm-mit-leine-767808",
 "clicks": 0,
 "impressions": 3,
@@ -8976,12 +8346,6 @@
 "position": 51.8
 },
 {
-"page": "https://luxestyle.ch/products/hunde-und-katzen-geschirr-und-leinen-627600",
-"clicks": 0,
-"impressions": 1,
-"position": 1
-},
-{
 "page": "https://luxestyle.ch/products/hundefreundliche-krawatten-849216",
 "clicks": 0,
 "impressions": 1,
@@ -8996,8 +8360,20 @@
 {
 "page": "https://luxestyle.ch/products/hundegeschirr-mit-brustgurt-cd12e6",
 "clicks": 0,
-"impressions": 2,
-"position": 67.5
+"impressions": 3,
+"position": 69.3
+},
+{
+"page": "https://luxestyle.ch/products/hundegeschirr-mit-leine-im-gittermuster-b8bd12",
+"clicks": 0,
+"impressions": 1,
+"position": 61
+},
+{
+"page": "https://luxestyle.ch/products/hundehalsband-nylon-reflektierend-verstellbar-357952",
+"clicks": 0,
+"impressions": 1,
+"position": 66
 },
 {
 "page": "https://luxestyle.ch/products/hundekostum-fur-halloween-und-weihnachten-636800",
@@ -9062,8 +8438,8 @@
 {
 "page": "https://luxestyle.ch/products/hxsj-k99-gaming-tastatur-maus-set-fur-mobile-g-c2eabb",
 "clicks": 0,
-"impressions": 1,
-"position": 13
+"impressions": 3,
+"position": 7.7
 },
 {
 "page": "https://luxestyle.ch/products/hyaluron-gesichtsserum-gegen-trockene-haut-424d35",
@@ -9078,16 +8454,16 @@
 "position": 9
 },
 {
+"page": "https://luxestyle.ch/products/indianerkostum-fgss5900",
+"clicks": 0,
+"impressions": 1,
+"position": 3
+},
+{
 "page": "https://luxestyle.ch/products/individuelles-nylon-hundehalsband-57af21",
 "clicks": 0,
 "impressions": 1,
 "position": 68
-},
-{
-"page": "https://luxestyle.ch/products/industrielles-silikonband-hitzebestandig-627000",
-"clicks": 0,
-"impressions": 1,
-"position": 1
 },
 {
 "page": "https://luxestyle.ch/products/infrarot-dampfstyler-fur-locken-und-glatte-813056",
@@ -9098,8 +8474,8 @@
 {
 "page": "https://luxestyle.ch/products/infrarot-detektor-mit-alarmfunktion-bae45c",
 "clicks": 0,
-"impressions": 2,
-"position": 45.5
+"impressions": 3,
+"position": 52.3
 },
 {
 "page": "https://luxestyle.ch/products/infrarot-fernbedienung-fur-smartphones-020608",
@@ -9134,26 +8510,14 @@
 {
 "page": "https://luxestyle.ch/products/insekten-schutz-fur-turen-432962",
 "clicks": 0,
-"impressions": 10,
-"position": 53.8
-},
-{
-"page": "https://luxestyle.ch/products/instalift-pdrn-kollagen-augen-pads-615400",
-"clicks": 0,
-"impressions": 1,
-"position": 5
+"impressions": 9,
+"position": 52.7
 },
 {
 "page": "https://luxestyle.ch/products/instant-noodle-schale-65-inch-153728",
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/products/integriertes-sport-tanktop-fur-damen-724290",
-"clicks": 0,
-"impressions": 1,
-"position": 59
 },
 {
 "page": "https://luxestyle.ch/products/intelligente-futter-und-wasserschale-fur-katze-614000",
@@ -9186,22 +8550,10 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/intelligenter-springball-fur-hund-und-katze-610800",
-"clicks": 0,
-"impressions": 2,
-"position": 61.5
-},
-{
 "page": "https://luxestyle.ch/products/intelligentes-glas-mit-touch-steuerung-629500",
 "clicks": 0,
 "impressions": 1,
 "position": 49
-},
-{
-"page": "https://luxestyle.ch/products/intelligentes-katzen-spielgerat-613500",
-"clicks": 0,
-"impressions": 1,
-"position": 51
 },
 {
 "page": "https://luxestyle.ch/products/intelligentes-wecker-armband-mit-vibrationsala-620000",
@@ -9220,12 +8572,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/interaktives-katzen-spielzeug-fruchtball-229888",
-"clicks": 0,
-"impressions": 1,
-"position": 16
 },
 {
 "page": "https://luxestyle.ch/products/interstellar-epoxidharz-lampe-619000",
@@ -9266,8 +8612,8 @@
 {
 "page": "https://luxestyle.ch/products/itag-bluetooth-itemfinder-530624",
 "clicks": 0,
-"impressions": 3,
-"position": 24
+"impressions": 4,
+"position": 24.5
 },
 {
 "page": "https://luxestyle.ch/products/jacquard-cashew-fransen-schal-fur-damen-621300",
@@ -9296,14 +8642,14 @@
 {
 "page": "https://luxestyle.ch/products/japanische-umhangetasche-fur-herren-325376",
 "clicks": 0,
-"impressions": 2,
+"impressions": 1,
 "position": 6
 },
 {
 "page": "https://luxestyle.ch/products/japanisches-katzen-sitzkissen-mit-memory-foam-250240",
 "clicks": 0,
-"impressions": 2,
-"position": 20.5
+"impressions": 1,
+"position": 13
 },
 {
 "page": "https://luxestyle.ch/products/japanisches-kinderkissen-aus-baumwolle-411904",
@@ -9330,10 +8676,10 @@
 "position": 35.3
 },
 {
-"page": "https://luxestyle.ch/products/jeans-top-mit-revers-und-tragern-605800?variant=55874031419777&country=CH&currency=CHF",
+"page": "https://luxestyle.ch/products/jeans-geldborse-faltbar-blau-grau-631500",
 "clicks": 0,
 "impressions": 1,
-"position": 9
+"position": 13
 },
 {
 "page": "https://luxestyle.ch/products/jetons-wertmarken-pfand-rot-fga872537",
@@ -9458,8 +8804,8 @@
 {
 "page": "https://luxestyle.ch/products/kabelloser-mini-haarglatter-mit-usb-c-760128",
 "clicks": 0,
-"impressions": 6,
-"position": 11.3
+"impressions": 7,
+"position": 10.3
 },
 {
 "page": "https://luxestyle.ch/products/kabelloser-mini-haarglatter-und-lockenstab-fur-626700",
@@ -9492,12 +8838,6 @@
 "position": 39
 },
 {
-"page": "https://luxestyle.ch/products/kabelloses-haarglatter-614100",
-"clicks": 0,
-"impressions": 1,
-"position": 94
-},
-{
 "page": "https://luxestyle.ch/products/kabelloses-videouberwachungs-set-437824",
 "clicks": 0,
 "impressions": 5,
@@ -9510,28 +8850,16 @@
 "position": 31
 },
 {
-"page": "https://luxestyle.ch/products/kaffee-blutenform-983168",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
 "page": "https://luxestyle.ch/products/kalkschutz-vorfilter-fur-boiler-634800",
 "clicks": 0,
 "impressions": 1,
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/kalt-und-warmkompressen-beauty-gerat-aafe28",
-"clicks": 0,
-"impressions": 1,
-"position": 3
-},
-{
 "page": "https://luxestyle.ch/products/kamera-drohne-mit-hindernis-vermeidung-622200",
 "clicks": 0,
-"impressions": 14,
-"position": 38.1
+"impressions": 10,
+"position": 38.6
 },
 {
 "page": "https://luxestyle.ch/products/kamera-drohne-mit-hindernisvermeidung-055360",
@@ -9552,6 +8880,12 @@
 "position": 35
 },
 {
+"page": "https://luxestyle.ch/products/kampfjet-pilot-overall-grun-fgssck4700",
+"clicks": 0,
+"impressions": 1,
+"position": 10
+},
+{
 "page": "https://luxestyle.ch/products/kapodaster-fur-folk-und-e-gitarren-fed160?variant=56185920258433",
 "clicks": 0,
 "impressions": 1,
@@ -9564,34 +8898,16 @@
 "position": 10
 },
 {
-"page": "https://luxestyle.ch/products/kapuzen-sweatshirt-im-american-streetwear-stil-637100",
-"clicks": 0,
-"impressions": 1,
-"position": 68
-},
-{
-"page": "https://luxestyle.ch/products/kapuzenpullover-fur-damen-mit-ethno-print-609100",
-"clicks": 0,
-"impressions": 1,
-"position": 22
-},
-{
-"page": "https://luxestyle.ch/products/karierte-color-block-leggings-fur-damen-634200",
-"clicks": 0,
-"impressions": 1,
-"position": 10
-},
-{
 "page": "https://luxestyle.ch/products/kaschmir-kurzmantel-fur-damen-611500",
 "clicks": 0,
-"impressions": 39,
-"position": 70.8
+"impressions": 34,
+"position": 71.3
 },
 {
 "page": "https://luxestyle.ch/products/kaschmir-mantel-mit-kapuze-611900",
 "clicks": 0,
-"impressions": 69,
-"position": 54
+"impressions": 67,
+"position": 52.7
 },
 {
 "page": "https://luxestyle.ch/products/kaschmir-schal-mit-ethno-muster-637700",
@@ -9606,28 +8922,10 @@
 "position": 50.5
 },
 {
-"page": "https://luxestyle.ch/products/katzchen-slipper-608400",
-"clicks": 0,
-"impressions": 2,
-"position": 73
-},
-{
-"page": "https://luxestyle.ch/products/katzen-kratzbaum-pilzform-sisal-vertikal-062464",
-"clicks": 0,
-"impressions": 2,
-"position": 20.5
-},
-{
-"page": "https://luxestyle.ch/products/katzen-olgemalde-nach-zahlen-932c2c",
+"page": "https://luxestyle.ch/products/katzenhalsband-mit-fliege-745152",
 "clicks": 0,
 "impressions": 1,
-"position": 13
-},
-{
-"page": "https://luxestyle.ch/products/katzen-spielzeug-mit-futter-feeder-605200",
-"clicks": 0,
-"impressions": 1,
-"position": 4
+"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/katzenpullover-aus-fleece-fur-haarlose-katzen-612300",
@@ -9648,22 +8946,10 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/katzenspielzeug-mit-katzenminze-628300",
-"clicks": 0,
-"impressions": 1,
-"position": 79
-},
-{
 "page": "https://luxestyle.ch/products/katzentoilette-mit-doppeltur-033538",
 "clicks": 0,
 "impressions": 1,
 "position": 9
-},
-{
-"page": "https://luxestyle.ch/products/kauspielzeug-set-fur-katzen-2er-pack-mit-katze-166274",
-"clicks": 0,
-"impressions": 1,
-"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/keilabsatz-peep-toe-pumps-fur-damen-620200",
@@ -9684,10 +8970,10 @@
 "position": 43.8
 },
 {
-"page": "https://luxestyle.ch/products/keramik-doppelnapf-fur-katzen-und-hunde-895104?variant=56116130283905&country=CH&currency=CHF",
+"page": "https://luxestyle.ch/products/keramik-doppelnapf-fur-katze-kleinen-hund-grau-821824",
 "clicks": 0,
 "impressions": 1,
-"position": 54
+"position": 13
 },
 {
 "page": "https://luxestyle.ch/products/keramik-futternapf-fur-haustiere-979b00",
@@ -9698,8 +8984,8 @@
 {
 "page": "https://luxestyle.ch/products/keramik-futternapf-fur-hunde-katzen-628600",
 "clicks": 0,
-"impressions": 5,
-"position": 54.8
+"impressions": 2,
+"position": 42
 },
 {
 "page": "https://luxestyle.ch/products/keramik-futternapf-fur-katze-nackenschonend-084736",
@@ -9726,6 +9012,18 @@
 "position": 52.6
 },
 {
+"page": "https://luxestyle.ch/products/keramik-futternapf-fur-langsames-fressen-620f78",
+"clicks": 0,
+"impressions": 1,
+"position": 6
+},
+{
+"page": "https://luxestyle.ch/products/keramik-haarglatter-mit-temperaturregelung-300992?_pos=1&_sid=aca3d4d88&_ss=r",
+"clicks": 0,
+"impressions": 1,
+"position": 23
+},
+{
 "page": "https://luxestyle.ch/products/keramik-katzenmahlbecher-mit-hohen-beinen-188928",
 "clicks": 0,
 "impressions": 1,
@@ -9746,14 +9044,14 @@
 {
 "page": "https://luxestyle.ch/products/keramik-pfanne-mit-antihaft-beschichtung-624200",
 "clicks": 0,
-"impressions": 17,
-"position": 45.6
+"impressions": 20,
+"position": 44.1
 },
 {
 "page": "https://luxestyle.ch/products/keramik-reibe-fur-ingwer-knoblauch-mini-morser-schalchen",
 "clicks": 0,
-"impressions": 11,
-"position": 55.5
+"impressions": 13,
+"position": 53.1
 },
 {
 "page": "https://luxestyle.ch/products/keramik-ruhrschussel-mit-blumenmuster-659200",
@@ -9804,12 +9102,6 @@
 "position": 10.7
 },
 {
-"page": "https://luxestyle.ch/products/keramik-wassernapf-fur-haustiere-792000?variant=56151103111553",
-"clicks": 0,
-"impressions": 1,
-"position": 2
-},
-{
 "page": "https://luxestyle.ch/products/keramiknapf-fur-haustiere-nackenschutz-e2fce2?variant=67879914668423",
 "clicks": 0,
 "impressions": 1,
@@ -9828,10 +9120,10 @@
 "position": 49.3
 },
 {
-"page": "https://luxestyle.ch/products/kerzenstander-aus-glas-im-modernen-design-613700",
+"page": "https://luxestyle.ch/products/kettensagen-scharfset-im-etui-090560",
 "clicks": 0,
 "impressions": 1,
-"position": 87
+"position": 1
 },
 {
 "page": "https://luxestyle.ch/products/khaki-high-waist-plissee-midi-jupe-627700",
@@ -9866,8 +9158,8 @@
 {
 "page": "https://luxestyle.ch/products/kinder-buchweizenkissen-aus-baumwolle-605000",
 "clicks": 0,
-"impressions": 1,
-"position": 5
+"impressions": 2,
+"position": 4.5
 },
 {
 "page": "https://luxestyle.ch/products/kinder-coconut-sneakers-124864",
@@ -9882,22 +9174,10 @@
 "position": 55
 },
 {
-"page": "https://luxestyle.ch/products/kinder-hausschuhe-socken-atmungsaktiv-rutschfe-199040",
-"clicks": 0,
-"impressions": 1,
-"position": 91
-},
-{
 "page": "https://luxestyle.ch/products/kinder-high-top-canvas-schuhe-im-koreanischen-136128",
 "clicks": 0,
 "impressions": 1,
 "position": 3
-},
-{
-"page": "https://luxestyle.ch/products/kinder-high-top-sneaker-648300?_pos=1&_sid=966bc545d&_ss=r",
-"clicks": 0,
-"impressions": 1,
-"position": 44
 },
 {
 "page": "https://luxestyle.ch/products/kinder-korksandale-fur-draussen-unisex-226496",
@@ -9944,14 +9224,20 @@
 {
 "page": "https://luxestyle.ch/products/kinder-schwimmbrille-hd-wasserdicht-antibeschl-620700",
 "clicks": 0,
-"impressions": 5,
-"position": 42.4
+"impressions": 6,
+"position": 41.5
 },
 {
 "page": "https://luxestyle.ch/products/kinder-sneaker-rutschfeste-weiche-sohle-freize-391296?variant=55923901399425",
 "clicks": 0,
 "impressions": 1,
 "position": 8
+},
+{
+"page": "https://luxestyle.ch/products/kinder-spielzeug-handy-mit-touch-musik-bb3812",
+"clicks": 0,
+"impressions": 1,
+"position": 14
 },
 {
 "page": "https://luxestyle.ch/products/kinder-spielzeugauto-mit-sound-licht-abc7f1",
@@ -10070,8 +9356,8 @@
 {
 "page": "https://luxestyle.ch/products/kissen-zum-selbstgestalten",
 "clicks": 0,
-"impressions": 176,
-"position": 66.9
+"impressions": 184,
+"position": 66.7
 },
 {
 "page": "https://luxestyle.ch/products/kissenbezug-aus-polyesterfaser-758848",
@@ -10098,6 +9384,12 @@
 "position": 11
 },
 {
+"page": "https://luxestyle.ch/products/kitten-heels-riemchensandalen-im-romer-stil-639700",
+"clicks": 0,
+"impressions": 1,
+"position": 9
+},
+{
 "page": "https://luxestyle.ch/products/klassische-halbschuhe-fur-kinder-987008?_pos=1&_sid=9f2709036&_ss=r",
 "clicks": 0,
 "impressions": 1,
@@ -10112,8 +9404,8 @@
 {
 "page": "https://luxestyle.ch/products/klassisches-unisex-t-shirt-selbst-gestalten",
 "clicks": 0,
-"impressions": 33,
-"position": 72.3
+"impressions": 41,
+"position": 71.2
 },
 {
 "page": "https://luxestyle.ch/products/klebendes-aufbewahrungsregal-fur-smartphone-fe-578560",
@@ -10190,8 +9482,8 @@
 {
 "page": "https://luxestyle.ch/products/kontaktloses-tastatur-desinfektionsgerat-97dade",
 "clicks": 0,
-"impressions": 12,
-"position": 82.3
+"impressions": 13,
+"position": 83.1
 },
 {
 "page": "https://luxestyle.ch/products/kopfhorerhalterung-aus-acryl-zum-kleben-3359e2",
@@ -10204,18 +9496,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 24
-},
-{
-"page": "https://luxestyle.ch/products/korallen-fischli-muschel-ohrringe-611000",
-"clicks": 0,
-"impressions": 1,
-"position": 9
-},
-{
-"page": "https://luxestyle.ch/products/korallen-ornament-mit-kristallbasis-631400?variant=56210394644865&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 27
 },
 {
 "page": "https://luxestyle.ch/products/korean-style-drapierendes-herrenhemd-610700",
@@ -10334,8 +9614,8 @@
 {
 "page": "https://luxestyle.ch/products/kostum-hello-kitty-fgsseu70720",
 "clicks": 0,
-"impressions": 5,
-"position": 28.8
+"impressions": 4,
+"position": 24.5
 },
 {
 "page": "https://luxestyle.ch/products/kostum-hexe-fgss0265",
@@ -10382,8 +9662,8 @@
 {
 "page": "https://luxestyle.ch/products/kostum-mermaid-fgssor5465",
 "clicks": 0,
-"impressions": 8,
-"position": 53.6
+"impressions": 7,
+"position": 56.4
 },
 {
 "page": "https://luxestyle.ch/products/kostum-miss-haftling-fgss3498",
@@ -10430,8 +9710,8 @@
 {
 "page": "https://luxestyle.ch/products/kostum-polizei-hund-1-2-jahre-fgaeu706581?variant=55970753905025&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 1,
-"position": 8
+"impressions": 2,
+"position": 30
 },
 {
 "page": "https://luxestyle.ch/products/kostum-ritter-fgsseu720901",
@@ -10530,24 +9810,6 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/kratzbaum-und-bett-fur-katzen-aus-karton-625500",
-"clicks": 0,
-"impressions": 1,
-"position": 2
-},
-{
-"page": "https://luxestyle.ch/products/kratzbox-aus-holz-fur-katzen-632500",
-"clicks": 0,
-"impressions": 1,
-"position": 25
-},
-{
-"page": "https://luxestyle.ch/products/kratzbrett-gegen-schuppen-606500",
-"clicks": 0,
-"impressions": 1,
-"position": 52
-},
-{
 "page": "https://luxestyle.ch/products/kreativer-wecker-aus-aluminium-leuchtend-789504",
 "clicks": 0,
 "impressions": 1,
@@ -10558,12 +9820,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/kristall-samt-kissen-fur-seitenschlafer-623100",
-"clicks": 0,
-"impressions": 1,
-"position": 76
 },
 {
 "page": "https://luxestyle.ch/products/kristall-samt-kissen-und-decke-381504",
@@ -10584,6 +9840,12 @@
 "position": 2
 },
 {
+"page": "https://luxestyle.ch/products/kuchen-drehteller-backformen-set-406-teile-578064",
+"clicks": 0,
+"impressions": 1,
+"position": 15
+},
+{
 "page": "https://luxestyle.ch/products/kuchen-geschirrschrank-mit-auszugregal-611700",
 "clicks": 0,
 "impressions": 14,
@@ -10596,6 +9858,12 @@
 "position": 3.5
 },
 {
+"page": "https://luxestyle.ch/products/kuchenschaufel-aus-legiertem-silber-465536",
+"clicks": 0,
+"impressions": 1,
+"position": 7
+},
+{
 "page": "https://luxestyle.ch/products/kuchenutensilien-set-aus-edelstahl-438080",
 "clicks": 0,
 "impressions": 13,
@@ -10606,6 +9874,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 7
+},
+{
+"page": "https://luxestyle.ch/products/kugelspiel-fur-grosse-hunde-45-cm-624100",
+"clicks": 0,
+"impressions": 2,
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/kuhlbasis-fur-computer-abluftventilator-2297cd",
@@ -10622,14 +9896,14 @@
 {
 "page": "https://luxestyle.ch/products/kuhlende-lendenwirbelstutze-615300",
 "clicks": 0,
-"impressions": 10,
-"position": 19.3
+"impressions": 11,
+"position": 18.9
 },
 {
 "page": "https://luxestyle.ch/products/kuhlende-sommerdecke-cool-feel-atmungsaktiv-waschbar",
 "clicks": 0,
-"impressions": 51,
-"position": 38.1
+"impressions": 55,
+"position": 38.9
 },
 {
 "page": "https://luxestyle.ch/products/kuhlende-warmende-augenmasken-mutze-611000",
@@ -10646,8 +9920,8 @@
 {
 "page": "https://luxestyle.ch/products/kuhlmatte-fur-hunde-katzen-ice-silk-selbstkuhlend-waschbar",
 "clicks": 0,
-"impressions": 4,
-"position": 55.3
+"impressions": 1,
+"position": 30
 },
 {
 "page": "https://luxestyle.ch/products/kuhlschrank-organizer-fur-snacks-trockenfrucht-782400",
@@ -10658,8 +9932,8 @@
 {
 "page": "https://luxestyle.ch/products/kunstliche-fingernagel-zum-aufkleben-209024",
 "clicks": 0,
-"impressions": 1,
-"position": 38
+"impressions": 2,
+"position": 21
 },
 {
 "page": "https://luxestyle.ch/products/kunstliche-kamelien-633800",
@@ -10716,12 +9990,6 @@
 "position": 99
 },
 {
-"page": "https://luxestyle.ch/products/kurze-locker-geschnittene-damen-steppjacke-631600?variant=55876909105537&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 14
-},
-{
 "page": "https://luxestyle.ch/products/kurze-velo-handschuhe-fur-damen-604800",
 "clicks": 0,
 "impressions": 2,
@@ -10730,14 +9998,14 @@
 {
 "page": "https://luxestyle.ch/products/kurzes-plissee-kleid-mit-v-ausschnitt-634700",
 "clicks": 0,
-"impressions": 7,
-"position": 73.6
+"impressions": 6,
+"position": 76.2
 },
 {
 "page": "https://luxestyle.ch/products/kurzes-yoga-sport-top-mit-rundhals-610300",
 "clicks": 0,
-"impressions": 1,
-"position": 38
+"impressions": 2,
+"position": 34.5
 },
 {
 "page": "https://luxestyle.ch/products/kuscheldecke-613200",
@@ -10758,12 +10026,6 @@
 "position": 81.7
 },
 {
-"page": "https://luxestyle.ch/products/kuscheliges-winterbett-fur-katzen-635600",
-"clicks": 0,
-"impressions": 1,
-"position": 7
-},
-{
 "page": "https://luxestyle.ch/products/kuscheliges-zierkissen-mit-pluschballen-217664",
 "clicks": 0,
 "impressions": 1,
@@ -10780,12 +10042,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 14
-},
-{
-"page": "https://luxestyle.ch/products/lackschichtdickenmessgerat-fur-fahrzeuge-610100",
-"clicks": 0,
-"impressions": 1,
-"position": 40
 },
 {
 "page": "https://luxestyle.ch/products/lackschuhe-mit-schleife-fur-madchen-540672",
@@ -10832,8 +10088,8 @@
 {
 "page": "https://luxestyle.ch/products/langarmhemd-slim-fit-diverse-farben-633800",
 "clicks": 0,
-"impressions": 6,
-"position": 44.2
+"impressions": 5,
+"position": 44.8
 },
 {
 "page": "https://luxestyle.ch/products/langarmlige-rockjacke-631800?_pos=1&_sid=3dfeb7b91&_ss=r",
@@ -10844,8 +10100,8 @@
 {
 "page": "https://luxestyle.ch/products/langarmliges-freizeithemd-fur-herren-608200",
 "clicks": 0,
-"impressions": 3,
-"position": 72.3
+"impressions": 2,
+"position": 84.5
 },
 {
 "page": "https://luxestyle.ch/products/langarmliges-leinen-kleid-mit-knopfleiste-635200",
@@ -10860,21 +10116,15 @@
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/langarmshirt-fur-herren-leger-modern-626500?variant=56210311610753&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 7
-},
-{
 "page": "https://luxestyle.ch/products/lange-damenstiefel-mit-schnallen-und-nieten-627400?variant=55885844578689&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 2,
-"position": 57.5
+"impressions": 1,
+"position": 48
 },
 {
 "page": "https://luxestyle.ch/products/langer-damenmantel-im-kaschmir-look-600600",
 "clicks": 0,
-"impressions": 188,
+"impressions": 187,
 "position": 56.4
 },
 {
@@ -10886,14 +10136,20 @@
 {
 "page": "https://luxestyle.ch/products/langes-abendkleid-mit-v-ausschnitt-627300?variant=56124423438721&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 5,
-"position": 30.8
+"impressions": 7,
+"position": 22.7
 },
 {
 "page": "https://luxestyle.ch/products/langes-bedrucktes-kleid-mit-rundhalsausschnitt-624600",
 "clicks": 0,
 "impressions": 2,
 "position": 44.5
+},
+{
+"page": "https://luxestyle.ch/products/langes-neckholder-kleid-621200",
+"clicks": 0,
+"impressions": 1,
+"position": 46
 },
 {
 "page": "https://luxestyle.ch/products/langes-v-neck-kleid-mit-leoparden-print-614600",
@@ -10904,8 +10160,8 @@
 {
 "page": "https://luxestyle.ch/products/laptop-rucksack-aus-canvas-fur-herren-840768?_pos=1&_sid=3f3deb4e0&_ss=r",
 "clicks": 0,
-"impressions": 3,
-"position": 96
+"impressions": 2,
+"position": 99
 },
 {
 "page": "https://luxestyle.ch/products/laptop-rucksack-fur-studium-und-business-356096",
@@ -10926,12 +10182,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/lassiger-damen-cardigan-mit-reissverschluss-339585?variant=55874474738049&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 48
-},
-{
 "page": "https://luxestyle.ch/products/lassiges-langarmhemd-fur-herren-603300",
 "clicks": 0,
 "impressions": 1,
@@ -10940,8 +10190,8 @@
 {
 "page": "https://luxestyle.ch/products/latex-gesichtsmaske-mit-kopfband-619300",
 "clicks": 0,
-"impressions": 2,
-"position": 48.5
+"impressions": 3,
+"position": 32.7
 },
 {
 "page": "https://luxestyle.ch/products/latex-kappe-glatzkopf-fgabo04224",
@@ -11046,6 +10296,12 @@
 "position": 10.7
 },
 {
+"page": "https://luxestyle.ch/products/led-leucht-sneaker-fur-kinder-604416?variant=56099951509889&country=CH&currency=CHF",
+"clicks": 0,
+"impressions": 1,
+"position": 36
+},
+{
 "page": "https://luxestyle.ch/products/led-leuchtschuhe-fur-kinder-771968",
 "clicks": 0,
 "impressions": 2,
@@ -11060,14 +10316,14 @@
 {
 "page": "https://luxestyle.ch/products/led-lichttherapie-gesichtsmaske-613300",
 "clicks": 0,
-"impressions": 1,
-"position": 56
+"impressions": 2,
+"position": 32
 },
 {
 "page": "https://luxestyle.ch/products/led-maske-fur-hautverjungung-8290f9",
 "clicks": 0,
-"impressions": 2,
-"position": 55
+"impressions": 1,
+"position": 53
 },
 {
 "page": "https://luxestyle.ch/products/led-nachtlicht-fur-entspannung-und-schlaf-612200",
@@ -11166,12 +10422,6 @@
 "position": 45.3
 },
 {
-"page": "https://luxestyle.ch/products/leder-diamanten-schmuckkassette-609000?variant=56110630109569&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 2,
-"position": 72
-},
-{
 "page": "https://luxestyle.ch/products/leder-freizeit-sneaker-fur-herren-825088",
 "clicks": 0,
 "impressions": 1,
@@ -11256,12 +10506,6 @@
 "position": 75.2
 },
 {
-"page": "https://luxestyle.ch/products/lederrucksack-fur-herren-621700",
-"clicks": 0,
-"impressions": 1,
-"position": 88
-},
-{
 "page": "https://luxestyle.ch/products/lederrucksack-fur-jugendliche-top-leder-mittle-0d19f8",
 "clicks": 0,
 "impressions": 1,
@@ -11276,8 +10520,8 @@
 {
 "page": "https://luxestyle.ch/products/lederwerkzeug-set-4-teilig-531328?variant=56150637379969&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 2,
-"position": 16
+"impressions": 1,
+"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/legere-baseballjacke-im-flight-stil-606900",
@@ -11294,14 +10538,14 @@
 {
 "page": "https://luxestyle.ch/products/leichte-atmungsaktive-badminton-schuhe-697152?_pos=1&_sid=fd19d3eeb&_ss=r",
 "clicks": 0,
-"impressions": 4,
-"position": 27.5
+"impressions": 5,
+"position": 29.2
 },
 {
 "page": "https://luxestyle.ch/products/leichte-atmungsaktive-sneaker-fur-herren-618800",
 "clicks": 0,
-"impressions": 1,
-"position": 47
+"impressions": 2,
+"position": 40.5
 },
 {
 "page": "https://luxestyle.ch/products/leichte-atmungsaktive-sportschuhe-fur-herren-634100",
@@ -11352,12 +10596,6 @@
 "position": 55.5
 },
 {
-"page": "https://luxestyle.ch/products/leichte-slip-on-sportschuhe-fur-herren-613700",
-"clicks": 0,
-"impressions": 1,
-"position": 93
-},
-{
 "page": "https://luxestyle.ch/products/leichte-sommer-arbeitsschuhe-mit-stahlkappe-604300?variant=56148713668993&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 1,
@@ -11402,8 +10640,8 @@
 {
 "page": "https://luxestyle.ch/products/leichter-multifunktionaler-rucksack-mit-grosse-617500",
 "clicks": 0,
-"impressions": 26,
-"position": 55.6
+"impressions": 27,
+"position": 55.3
 },
 {
 "page": "https://luxestyle.ch/products/leichter-nylon-rucksack-mit-kontrastfarben-314176",
@@ -11474,14 +10712,8 @@
 {
 "page": "https://luxestyle.ch/products/leinenrock-mit-seitenschlitz-639800",
 "clicks": 0,
-"impressions": 17,
-"position": 39.6
-},
-{
-"page": "https://luxestyle.ch/products/leinwand-box-fur-uhren-12-bit-luxus-version-mi-003840",
-"clicks": 0,
-"impressions": 1,
-"position": 90
+"impressions": 16,
+"position": 38.6
 },
 {
 "page": "https://luxestyle.ch/products/leisure-computer-backpack-618200",
@@ -11510,8 +10742,8 @@
 {
 "page": "https://luxestyle.ch/products/leopard-plateau-high-heels-614500",
 "clicks": 0,
-"impressions": 1,
-"position": 14
+"impressions": 2,
+"position": 12.5
 },
 {
 "page": "https://luxestyle.ch/products/leopard-print-rose-gold-halsband-und-leinen-se-577024",
@@ -11540,8 +10772,8 @@
 {
 "page": "https://luxestyle.ch/products/leuchtende-kinderschuhe-344832?variant=55907473916289&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 2,
-"position": 75
+"impressions": 1,
+"position": 50
 },
 {
 "page": "https://luxestyle.ch/products/leuchtender-auto-fensteraufkleber-021312",
@@ -11574,12 +10806,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/liebesherz-anhanger-mit-blume-und-fruchten-608400",
-"clicks": 0,
-"impressions": 1,
-"position": 94
-},
-{
 "page": "https://luxestyle.ch/products/light-fog-honey-powder-naturlich-tragbar-483904",
 "clicks": 0,
 "impressions": 1,
@@ -11610,12 +10836,6 @@
 "position": 56
 },
 {
-"page": "https://luxestyle.ch/products/loafer-damen-rundkappe-flach-vielseitig-basic-2026?variant=55748885381505",
-"clicks": 0,
-"impressions": 1,
-"position": 24
-},
-{
 "page": "https://luxestyle.ch/products/lockenstab-fur-einfache-stylings-631872?variant=56110693679489",
 "clicks": 0,
 "impressions": 2,
@@ -11624,8 +10844,8 @@
 {
 "page": "https://luxestyle.ch/products/lockenstab-glatteisen-2-in-1-fur-vielfaltige-s-ef6926",
 "clicks": 0,
-"impressions": 1,
-"position": 6
+"impressions": 2,
+"position": 33.5
 },
 {
 "page": "https://luxestyle.ch/products/lockenstab-glatteisen-mit-keramikheizung-47bb5d",
@@ -11656,12 +10876,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 45
-},
-{
-"page": "https://luxestyle.ch/products/loose-fit-printed-cardigan-herren-621700?variant=55924095418753",
-"clicks": 0,
-"impressions": 1,
-"position": 2
 },
 {
 "page": "https://luxestyle.ch/products/lordosenstutzkissen-fur-burostuhle-651520?_pos=1&_sid=85be63e15&_ss=r",
@@ -11754,22 +10968,10 @@
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/magic-flame-luftbefeuchter-aroma-diffuser-337088",
-"clicks": 0,
-"impressions": 1,
-"position": 3
-},
-{
 "page": "https://luxestyle.ch/products/magnet-zum-selbstgestalten",
 "clicks": 0,
 "impressions": 1,
 "position": 59
-},
-{
-"page": "https://luxestyle.ch/products/magnetische-falschaugenwimpern-636500",
-"clicks": 0,
-"impressions": 1,
-"position": 60
 },
 {
 "page": "https://luxestyle.ch/products/magnetische-kuchenuhr-ohne-bohren-227456",
@@ -11786,8 +10988,8 @@
 {
 "page": "https://luxestyle.ch/products/magnetische-wimpern-629500",
 "clicks": 0,
-"impressions": 8,
-"position": 55.3
+"impressions": 11,
+"position": 52.7
 },
 {
 "page": "https://luxestyle.ch/products/magnetischer-bithalter-multidirektional-007360",
@@ -11796,16 +10998,10 @@
 "position": 53.5
 },
 {
-"page": "https://luxestyle.ch/products/magnetisches-beauty-licht-furs-smartphone-602000",
-"clicks": 0,
-"impressions": 1,
-"position": 15
-},
-{
 "page": "https://luxestyle.ch/products/magnetisches-fliegengitter-fur-turen-fenster-058241",
 "clicks": 0,
-"impressions": 31,
-"position": 50.5
+"impressions": 30,
+"position": 48.9
 },
 {
 "page": "https://luxestyle.ch/products/magnetisches-led-ladekabel-fur-usb-c-iphone-8480b5",
@@ -11826,22 +11022,16 @@
 "position": 59
 },
 {
-"page": "https://luxestyle.ch/products/magnetisches-wimpern-set-606600",
-"clicks": 0,
-"impressions": 1,
-"position": 91
-},
-{
 "page": "https://luxestyle.ch/products/maifan-stein-antihaft-pfanne-155264",
 "clicks": 0,
 "impressions": 1,
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/make-up-burste-620800",
+"page": "https://luxestyle.ch/products/maillard-doppel-schicht-garn-bettwasche-set-635500",
 "clicks": 0,
 "impressions": 1,
-"position": 59
+"position": 6
 },
 {
 "page": "https://luxestyle.ch/products/make-up-bursten-c75542",
@@ -11886,18 +11076,6 @@
 "position": 76
 },
 {
-"page": "https://luxestyle.ch/products/makeup-pinsel-set-11-teilig-holz-handle-ecd512",
-"clicks": 0,
-"impressions": 1,
-"position": 11
-},
-{
-"page": "https://luxestyle.ch/products/makeup-set-621400",
-"clicks": 0,
-"impressions": 1,
-"position": 52
-},
-{
 "page": "https://luxestyle.ch/products/malen-nach-zahlen-weisser-tiger-260800",
 "clicks": 0,
 "impressions": 1,
@@ -11936,8 +11114,8 @@
 {
 "page": "https://luxestyle.ch/products/manner-leder-geldborse-657700",
 "clicks": 0,
-"impressions": 3,
-"position": 54.7
+"impressions": 1,
+"position": 24
 },
 {
 "page": "https://luxestyle.ch/products/manner-leder-rucksack-mit-20-35l-kapazitat-603800",
@@ -11948,8 +11126,8 @@
 {
 "page": "https://luxestyle.ch/products/manner-schulter-crossbody-tasche-607700",
 "clicks": 0,
-"impressions": 1,
-"position": 8
+"impressions": 2,
+"position": 18
 },
 {
 "page": "https://luxestyle.ch/products/manner-uhr-aus-leder-mit-quarzbewegung-d2451c",
@@ -12012,12 +11190,6 @@
 "position": 50
 },
 {
-"page": "https://luxestyle.ch/products/marmor-optik-vase-luxe-30-cm",
-"clicks": 0,
-"impressions": 1,
-"position": 1
-},
-{
 "page": "https://luxestyle.ch/products/martin-booties-fur-kinder-622016",
 "clicks": 0,
 "impressions": 1,
@@ -12062,14 +11234,14 @@
 {
 "page": "https://luxestyle.ch/products/mechanische-armbanduhr-mit-skelett-design-600300",
 "clicks": 0,
-"impressions": 12,
-"position": 87.9
+"impressions": 9,
+"position": 83.6
 },
 {
 "page": "https://luxestyle.ch/products/mechanische-armbanduhr-mit-tourbillon-605000",
 "clicks": 0,
 "impressions": 131,
-"position": 66.2
+"position": 65.4
 },
 {
 "page": "https://luxestyle.ch/products/mechanische-gaming-tastatur-mit-hintergrundbel-1062da",
@@ -12156,18 +11328,6 @@
 "position": 3
 },
 {
-"page": "https://luxestyle.ch/products/mermaid-sofa-uberwurf-493184",
-"clicks": 0,
-"impressions": 1,
-"position": 71
-},
-{
-"page": "https://luxestyle.ch/products/mesh-tanzschuhe-mit-weicher-sohle-662144?variant=55888032268673&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 6
-},
-{
 "page": "https://luxestyle.ch/products/messenger-umhangetasche-fur-herren-704832",
 "clicks": 0,
 "impressions": 2,
@@ -12214,6 +11374,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 11
+},
+{
+"page": "https://luxestyle.ch/products/militar-armbanduhr-wasserdicht-606800",
+"clicks": 0,
+"impressions": 1,
+"position": 16
 },
 {
 "page": "https://luxestyle.ch/products/mini-akku-haarglatter-967936",
@@ -12326,8 +11492,8 @@
 {
 "page": "https://luxestyle.ch/products/mini-kuhlschrank-629100",
 "clicks": 0,
-"impressions": 20,
-"position": 55.3
+"impressions": 12,
+"position": 57.3
 },
 {
 "page": "https://luxestyle.ch/products/mini-luftbefeuchter-fur-buro-und-zuhause-b4048e",
@@ -12398,8 +11564,8 @@
 {
 "page": "https://luxestyle.ch/products/minimalistische-press-on-nagel-mit-kreisen-074177",
 "clicks": 0,
-"impressions": 24,
-"position": 69.2
+"impressions": 25,
+"position": 68.8
 },
 {
 "page": "https://luxestyle.ch/products/minimalistischer-kosmetik-organizer-aus-metall-607800?variant=56128997163393&country=CH&currency=CHF",
@@ -12450,12 +11616,6 @@
 "position": 14.3
 },
 {
-"page": "https://luxestyle.ch/products/modegewaschene-high-waist-jeans-fur-damen-601800",
-"clicks": 0,
-"impressions": 1,
-"position": 28
-},
-{
 "page": "https://luxestyle.ch/products/modellauto-set-rennwagen-und-klassiker-1-64-9678ab?variant=67822095499655",
 "clicks": 0,
 "impressions": 1,
@@ -12470,8 +11630,8 @@
 {
 "page": "https://luxestyle.ch/products/modernes-sofakissen-aus-plusch-683776",
 "clicks": 0,
-"impressions": 4,
-"position": 55.5
+"impressions": 5,
+"position": 64.2
 },
 {
 "page": "https://luxestyle.ch/products/modische-chunky-boots-aus-wildleder-613600",
@@ -12490,12 +11650,6 @@
 "clicks": 0,
 "impressions": 8,
 "position": 34.9
-},
-{
-"page": "https://luxestyle.ch/products/moissanit-ring-aus-925er-sterlingsilber-mit-st-188994?variant=67801529647495&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 93
 },
 {
 "page": "https://luxestyle.ch/products/moissanite-herzkette-coeur-s925-silber-infinity",
@@ -12554,14 +11708,8 @@
 {
 "page": "https://luxestyle.ch/products/mousepad-feierabig",
 "clicks": 0,
-"impressions": 2,
-"position": 8
-},
-{
-"page": "https://luxestyle.ch/products/mozanite-schlusselbein-kette-damen-613400",
-"clicks": 0,
 "impressions": 1,
-"position": 58
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/mp3-decoder-modul-mit-bluetooth-fur-car-audio-768512",
@@ -12584,14 +11732,8 @@
 {
 "page": "https://luxestyle.ch/products/muay-thai-boxhandschuh-fur-training-119872?_pos=1&_sid=8c63a4f3f&_ss=r",
 "clicks": 0,
-"impressions": 2,
-"position": 55
-},
-{
-"page": "https://luxestyle.ch/products/muay-thai-boxhandschuh-fur-training-119872?variant=67814884311431&country=CH&currency=CHF",
-"clicks": 0,
 "impressions": 1,
-"position": 53
+"position": 51
 },
 {
 "page": "https://luxestyle.ch/products/muckennetz-tur-mit-schmetterlings-stickerei-853889",
@@ -12604,6 +11746,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 62
+},
+{
+"page": "https://luxestyle.ch/products/multi-pocket-yoga-pants-635300",
+"clicks": 0,
+"impressions": 1,
+"position": 47
 },
 {
 "page": "https://luxestyle.ch/products/multicolor-matte-lidschatten-palette-148864",
@@ -12648,16 +11796,10 @@
 "position": 9
 },
 {
-"page": "https://luxestyle.ch/products/multifunktionale-make-up-palette-409986",
-"clicks": 0,
-"impressions": 3,
-"position": 61.3
-},
-{
 "page": "https://luxestyle.ch/products/multifunktionale-messenger-bag-2261c8",
 "clicks": 0,
-"impressions": 4,
-"position": 49.5
+"impressions": 5,
+"position": 53.2
 },
 {
 "page": "https://luxestyle.ch/products/multifunktionale-quarzuhr-620600",
@@ -12704,8 +11846,8 @@
 {
 "page": "https://luxestyle.ch/products/multifunktionaler-eierkocher-a80578",
 "clicks": 0,
-"impressions": 1,
-"position": 31
+"impressions": 2,
+"position": 39.5
 },
 {
 "page": "https://luxestyle.ch/products/multifunktionaler-gemusehobel-reibe-604500",
@@ -12738,6 +11880,12 @@
 "position": 35
 },
 {
+"page": "https://luxestyle.ch/products/multifunktionaler-reisepass-organizer-612900",
+"clicks": 0,
+"impressions": 2,
+"position": 12
+},
+{
 "page": "https://luxestyle.ch/products/multifunktionaler-skateboard-rucksack-622100?variant=68122359890311&country=CH&currency=CHF",
 "clicks": 0,
 "impressions": 2,
@@ -12764,8 +11912,8 @@
 {
 "page": "https://luxestyle.ch/products/multifunktionales-plank-und-sit-up-trainingsge-986240?_pos=1&_sid=2b6707263&_ss=r",
 "clicks": 0,
-"impressions": 4,
-"position": 56.5
+"impressions": 3,
+"position": 56
 },
 {
 "page": "https://luxestyle.ch/products/multifunktionales-schrankschloss-4er-set-413632",
@@ -12804,12 +11952,6 @@
 "position": 12
 },
 {
-"page": "https://luxestyle.ch/products/multikant-stahlkombi-ringset-633800",
-"clicks": 0,
-"impressions": 1,
-"position": 54
-},
-{
 "page": "https://luxestyle.ch/products/multimedia-bluetooth-radio-lautsprecher-328704",
 "clicks": 0,
 "impressions": 2,
@@ -12836,8 +11978,8 @@
 {
 "page": "https://luxestyle.ch/products/nachtlicht-figur-aus-kunstharz-628200?variant=67668176929159",
 "clicks": 0,
-"impressions": 1,
-"position": 12
+"impressions": 2,
+"position": 24
 },
 {
 "page": "https://luxestyle.ch/products/nachtlicht-mit-bluetooth-funktion-e1822e",
@@ -12910,12 +12052,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 67
-},
-{
-"page": "https://luxestyle.ch/products/nackenmassagegerat-mit-bluetooth-736896",
-"clicks": 0,
-"impressions": 1,
-"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/nackenstutzendes-memory-schaum-kissen-636700",
@@ -13038,6 +12174,12 @@
 "position": 11.7
 },
 {
+"page": "https://luxestyle.ch/products/nappaleder-imitat-1-6mm-mit-samtboden-906304",
+"clicks": 0,
+"impressions": 1,
+"position": 64
+},
+{
 "page": "https://luxestyle.ch/products/natur-latex-nackenkissen-fur-erwachsene-412096",
 "clicks": 0,
 "impressions": 6,
@@ -13112,20 +12254,14 @@
 {
 "page": "https://luxestyle.ch/products/niedliches-tier-kissen-975168",
 "clicks": 0,
-"impressions": 10,
-"position": 31.4
+"impressions": 13,
+"position": 36.6
 },
 {
 "page": "https://luxestyle.ch/products/non-slip-slipper-fur-kinder-a8a030",
 "clicks": 0,
 "impressions": 1,
 "position": 32
-},
-{
-"page": "https://luxestyle.ch/products/nordisches-sofa-schonertuch-mit-wellenmuster-078016",
-"clicks": 0,
-"impressions": 1,
-"position": 73
 },
 {
 "page": "https://luxestyle.ch/products/notfallradio-fur-senioren-377984",
@@ -13148,8 +12284,8 @@
 {
 "page": "https://luxestyle.ch/products/nylon-rucksack-fur-business-und-alltag-623100",
 "clicks": 0,
-"impressions": 3,
-"position": 60.3
+"impressions": 2,
+"position": 57.5
 },
 {
 "page": "https://luxestyle.ch/products/nylon-rucksack-fur-damen-302528",
@@ -13178,8 +12314,8 @@
 {
 "page": "https://luxestyle.ch/products/oceaura-body-care-cream-414721",
 "clicks": 0,
-"impressions": 8,
-"position": 16
+"impressions": 7,
+"position": 8.7
 },
 {
 "page": "https://luxestyle.ch/products/offene-sandalen-fur-damen-639200",
@@ -13212,12 +12348,6 @@
 "position": 41.5
 },
 {
-"page": "https://luxestyle.ch/products/ol-und-abriebfeste-freizeitschuhe-fur-herren-608700?variant=56148679557505&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 13
-},
-{
 "page": "https://luxestyle.ch/products/olivenholz-gewurzbehalter-nordisch-631800",
 "clicks": 0,
 "impressions": 2,
@@ -13246,6 +12376,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 12
+},
+{
+"page": "https://luxestyle.ch/products/outdoor-casual-martin-boots-607300",
+"clicks": 0,
+"impressions": 1,
+"position": 62
 },
 {
 "page": "https://luxestyle.ch/products/outdoor-faltmatte-xpe-624900",
@@ -13286,14 +12422,14 @@
 {
 "page": "https://luxestyle.ch/products/outdoor-sportuhr-fur-bergsteigen-und-schwimmen-600768",
 "clicks": 0,
-"impressions": 10,
-"position": 25.3
+"impressions": 12,
+"position": 27.8
 },
 {
 "page": "https://luxestyle.ch/products/outdoor-sportuhr-mit-gps-und-bluetooth-telefon-620200",
 "clicks": 0,
-"impressions": 18,
-"position": 24.8
+"impressions": 20,
+"position": 26.8
 },
 {
 "page": "https://luxestyle.ch/products/outdoor-sportuhr-mit-hohenmesser-und-kompass-745152",
@@ -13330,6 +12466,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 12
+},
+{
+"page": "https://luxestyle.ch/products/oxford-hemd-aus-reiner-baumwolle-600400",
+"clicks": 0,
+"impressions": 2,
+"position": 49.5
 },
 {
 "page": "https://luxestyle.ch/products/oxford-rucksack-fur-herren-7b5598",
@@ -13398,12 +12540,6 @@
 "position": 6
 },
 {
-"page": "https://luxestyle.ch/products/perlen-armreif-vergoldet-vintage-stil-747904",
-"clicks": 0,
-"impressions": 1,
-"position": 82
-},
-{
 "page": "https://luxestyle.ch/products/perlen-halskette-aus-su-wasserperlen-615700",
 "clicks": 0,
 "impressions": 1,
@@ -13418,8 +12554,8 @@
 {
 "page": "https://luxestyle.ch/products/personalisiertes-hunde-halsband-mit-gravur-339195",
 "clicks": 0,
-"impressions": 2,
-"position": 70
+"impressions": 3,
+"position": 70.3
 },
 {
 "page": "https://luxestyle.ch/products/personalisiertes-hunde-halsband-mit-leine-schl-395968",
@@ -13446,16 +12582,10 @@
 "position": 12
 },
 {
-"page": "https://luxestyle.ch/products/perucke-izuku-midoriya-fgack4622",
+"page": "https://luxestyle.ch/products/perucke-one-piece-nami-fgack4620",
 "clicks": 0,
 "impressions": 1,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/perucke-lou-lou-fuchsia-fga909757",
-"clicks": 0,
-"impressions": 1,
-"position": 29
 },
 {
 "page": "https://luxestyle.ch/products/pet-circle-halskrause-fur-hunde-katzen-b51c08",
@@ -13506,12 +12636,6 @@
 "position": 7.8
 },
 {
-"page": "https://luxestyle.ch/products/pilates-anti-rutsch-socken-fur-damen-606900",
-"clicks": 0,
-"impressions": 1,
-"position": 19
-},
-{
 "page": "https://luxestyle.ch/products/pilates-rolle-yoga-hilfsset-623700",
 "clicks": 0,
 "impressions": 2,
@@ -13526,8 +12650,8 @@
 {
 "page": "https://luxestyle.ch/products/pinguin-aromadiffusor-mit-duftolen-828288",
 "clicks": 0,
-"impressions": 4,
-"position": 13
+"impressions": 5,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/pinguin-mini-handwarmer-powerbank-637000",
@@ -13538,32 +12662,20 @@
 {
 "page": "https://luxestyle.ch/products/pinpointer-metalldetektor-e2a58f",
 "clicks": 0,
-"impressions": 2,
-"position": 79
+"impressions": 1,
+"position": 82
 },
 {
-"page": "https://luxestyle.ch/products/plaid-t-shirt-mit-reissverschluss-fur-herren-869440?variant=55889799217537&country=CH&currency=CHF",
+"page": "https://luxestyle.ch/products/pinsel-set-fur-lidschatten-638784",
 "clicks": 0,
 "impressions": 1,
-"position": 19
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/plateau-sandalen-mit-bast-absatz-613400",
 "clicks": 0,
 "impressions": 1,
 "position": 33
-},
-{
-"page": "https://luxestyle.ch/products/plissiertes-langarmkleid-621500",
-"clicks": 0,
-"impressions": 2,
-"position": 67
-},
-{
-"page": "https://luxestyle.ch/products/plus-size-trend-sneaker-fur-herren-609700",
-"clicks": 0,
-"impressions": 1,
-"position": 87
 },
 {
 "page": "https://luxestyle.ch/products/plusch-bush-baby-galagos-fga33587",
@@ -13610,8 +12722,8 @@
 {
 "page": "https://luxestyle.ch/products/plusch-pantoffeln-626000",
 "clicks": 0,
-"impressions": 11,
-"position": 47.1
+"impressions": 12,
+"position": 45.3
 },
 {
 "page": "https://luxestyle.ch/products/plusch-pferd-25-cm-fga41676",
@@ -13628,14 +12740,8 @@
 {
 "page": "https://luxestyle.ch/products/plusch-sofabezug-a3f08e",
 "clicks": 0,
-"impressions": 5,
-"position": 17.8
-},
-{
-"page": "https://luxestyle.ch/products/plusch-sonic-classic-fga20396",
-"clicks": 0,
-"impressions": 1,
-"position": 2
+"impressions": 6,
+"position": 25.8
 },
 {
 "page": "https://luxestyle.ch/products/pluschige-tierpfoten-handschuhe-629500",
@@ -13656,10 +12762,10 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/pod-sticker-badge-coffee",
+"page": "https://luxestyle.ch/products/pluschtier-kissen-cartoon-tier-7cff1c",
 "clicks": 0,
-"impressions": 1,
-"position": 38
+"impressions": 2,
+"position": 68.5
 },
 {
 "page": "https://luxestyle.ch/products/pod-sticker-badge-explorer",
@@ -13688,8 +12794,8 @@
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-buenzli",
 "clicks": 0,
-"impressions": 3,
-"position": 7
+"impressions": 4,
+"position": 8.3
 },
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-chuchichaeschtli",
@@ -13712,8 +12818,8 @@
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-fondue-caquelon",
 "clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 2,
+"position": 2.5
 },
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-haeee",
@@ -13724,8 +12830,8 @@
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-heidi",
 "clicks": 0,
-"impressions": 2,
-"position": 6
+"impressions": 1,
+"position": 2
 },
 {
 "page": "https://luxestyle.ch/products/pod-sticker-ch-postauto-horn",
@@ -13830,12 +12936,6 @@
 "position": 13
 },
 {
-"page": "https://luxestyle.ch/products/pod-sticker-surfboard",
-"clicks": 0,
-"impressions": 1,
-"position": 28
-},
-{
 "page": "https://luxestyle.ch/products/pod-sticker-swan",
 "clicks": 0,
 "impressions": 1,
@@ -13890,16 +12990,10 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/polo-shirt-mit-farbakzenten-fur-herren-610600",
-"clicks": 0,
-"impressions": 1,
-"position": 5
-},
-{
 "page": "https://luxestyle.ch/products/polyester-bluse-632100",
 "clicks": 0,
-"impressions": 1,
-"position": 11
+"impressions": 2,
+"position": 22.5
 },
 {
 "page": "https://luxestyle.ch/products/polygel-nagelverlangerungs-kit-caefd5",
@@ -13936,6 +13030,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 53
+},
+{
+"page": "https://luxestyle.ch/products/port-workwear-martin-boots-442816",
+"clicks": 0,
+"impressions": 1,
+"position": 44
 },
 {
 "page": "https://luxestyle.ch/products/portables-bluetooth-audio-mit-kabellosem-mikro-654656",
@@ -13998,22 +13098,28 @@
 "position": 32.5
 },
 {
-"page": "https://luxestyle.ch/products/ps5-multifunktions-lufter-ladestation-dc5065",
-"clicks": 0,
-"impressions": 1,
-"position": 12
-},
-{
 "page": "https://luxestyle.ch/products/ptc-heizstab-fur-grosse-wellen-und-locken-8b4889",
 "clicks": 0,
 "impressions": 1,
 "position": 4
 },
 {
+"page": "https://luxestyle.ch/products/pu-fashion-leder-rucksack-fur-freizeit-laptop-16a35d",
+"clicks": 0,
+"impressions": 1,
+"position": 48
+},
+{
 "page": "https://luxestyle.ch/products/pu-leder-mit-metallfolien-effekt-283136",
 "clicks": 0,
 "impressions": 1,
 "position": 51
+},
+{
+"page": "https://luxestyle.ch/products/pvc-crossbody-bag-mit-grosser-kapazitat-606400",
+"clicks": 0,
+"impressions": 1,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/q36-clip-on-bluetooth-kopfhorer-mit-gerauschun-634400",
@@ -14076,12 +13182,6 @@
 "position": 1
 },
 {
-"page": "https://luxestyle.ch/products/quarzuhr-mit-kalender-626900",
-"clicks": 0,
-"impressions": 1,
-"position": 98
-},
-{
 "page": "https://luxestyle.ch/products/rabe-mit-federn-fga93063",
 "clicks": 0,
 "impressions": 1,
@@ -14110,6 +13210,12 @@
 "clicks": 0,
 "impressions": 2,
 "position": 17.5
+},
+{
+"page": "https://luxestyle.ch/products/rattan-funf-sterne-led-licht-599b76",
+"clicks": 0,
+"impressions": 1,
+"position": 8
 },
 {
 "page": "https://luxestyle.ch/products/rattan-optik-aufbewahrungskorb-3er-set-mit-dec-600400",
@@ -14150,14 +13256,14 @@
 {
 "page": "https://luxestyle.ch/products/recycelte-allover-jogginghosen-selbst-gestalten",
 "clicks": 0,
-"impressions": 82,
-"position": 67.8
+"impressions": 84,
+"position": 67.3
 },
 {
 "page": "https://luxestyle.ch/products/recycelter-unisex-allover-hoodie-selbst-gestalten",
 "clicks": 0,
-"impressions": 810,
-"position": 85.1
+"impressions": 807,
+"position": 84.8
 },
 {
 "page": "https://luxestyle.ch/products/red-disc-highlight-buhnen-make-up-903424",
@@ -14168,8 +13274,8 @@
 {
 "page": "https://luxestyle.ch/products/reed-diffuser-aroma-duftstabchen-ohne-flamme",
 "clicks": 0,
-"impressions": 4,
-"position": 31
+"impressions": 5,
+"position": 38.4
 },
 {
 "page": "https://luxestyle.ch/products/reflektierende-taktikjacke-fur-hunde-604500",
@@ -14186,8 +13292,8 @@
 {
 "page": "https://luxestyle.ch/products/reflektierendes-hunde-halsband-mit-schnellvers-687424",
 "clicks": 0,
-"impressions": 1,
-"position": 55
+"impressions": 2,
+"position": 58.5
 },
 {
 "page": "https://luxestyle.ch/products/reflektierendes-hundegeschirr-gepolstert-717589",
@@ -14214,6 +13320,12 @@
 "position": 11
 },
 {
+"page": "https://luxestyle.ch/products/regenbogen-halbkreis-fussmatte-rutschfest-011776",
+"clicks": 0,
+"impressions": 1,
+"position": 21
+},
+{
 "page": "https://luxestyle.ch/products/regenbogen-kissen-furs-kinderzimmer-ce902d",
 "clicks": 0,
 "impressions": 3,
@@ -14233,12 +13345,6 @@
 },
 {
 "page": "https://luxestyle.ch/products/reinigungs-tucher-5er-set-mit-grunem-streifen-786946",
-"clicks": 0,
-"impressions": 1,
-"position": 8
-},
-{
-"page": "https://luxestyle.ch/products/reinigungsburste-fur-fahrzeuginnenraum-868544",
 "clicks": 0,
 "impressions": 1,
 "position": 8
@@ -14268,16 +13374,10 @@
 "position": 95
 },
 {
-"page": "https://luxestyle.ch/products/reise-rucksack-mit-laptopfach-761856",
-"clicks": 0,
-"impressions": 1,
-"position": 9
-},
-{
 "page": "https://luxestyle.ch/products/reise-schallzahnburste-4-modi-magnetschwebe-motor-antibakterielle-box",
 "clicks": 0,
-"impressions": 5,
-"position": 15.6
+"impressions": 6,
+"position": 21.7
 },
 {
 "page": "https://luxestyle.ch/products/reisebecher-fur-sie-473ml-oder-591ml-610200",
@@ -14370,16 +13470,10 @@
 "position": 11.4
 },
 {
-"page": "https://luxestyle.ch/products/retro-herrenuhr-mit-pragung-und-krallendesign-631400",
-"clicks": 0,
-"impressions": 1,
-"position": 6
-},
-{
 "page": "https://luxestyle.ch/products/retro-hofkleid-631900",
 "clicks": 0,
-"impressions": 3,
-"position": 46.3
+"impressions": 2,
+"position": 44
 },
 {
 "page": "https://luxestyle.ch/products/retro-hosen-mit-haltegurten-629600",
@@ -14456,20 +13550,14 @@
 {
 "page": "https://luxestyle.ch/products/retro-slim-fit-jeans-610100",
 "clicks": 0,
-"impressions": 17,
-"position": 39.9
+"impressions": 15,
+"position": 35.9
 },
 {
 "page": "https://luxestyle.ch/products/retro-sofa-kissen-universal-chenille-621200",
 "clicks": 0,
 "impressions": 1,
 "position": 69
-},
-{
-"page": "https://luxestyle.ch/products/retro-straight-leg-freizeithose-fur-herren-629000",
-"clicks": 0,
-"impressions": 1,
-"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/retro-style-jeans-mit-streifen-633000",
@@ -14480,8 +13568,8 @@
 {
 "page": "https://luxestyle.ch/products/retro-super-console-x-cube-058112",
 "clicks": 0,
-"impressions": 16,
-"position": 8
+"impressions": 15,
+"position": 8.1
 },
 {
 "page": "https://luxestyle.ch/products/rf-hautverjungungsgerat-fur-zuhause-604800",
@@ -14500,12 +13588,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/rhinestone-maske-fur-besondere-anlasse-613300",
-"clicks": 0,
-"impressions": 2,
-"position": 18
 },
 {
 "page": "https://luxestyle.ch/products/riemchensandalen-mit-eckiger-spitze-absatz-602500",
@@ -14540,8 +13622,8 @@
 {
 "page": "https://luxestyle.ch/products/rizinusol-roll-on-fur-haarwachstum-pflege-737089",
 "clicks": 0,
-"impressions": 2,
-"position": 50
+"impressions": 1,
+"position": 91
 },
 {
 "page": "https://luxestyle.ch/products/rizinusol-wickel-wiederverwendbar-bauch-nacken?variant=66048961708423&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -14558,7 +13640,7 @@
 {
 "page": "https://luxestyle.ch/products/robuste-outdoor-sportuhr-mit-grossem-digitaldi-638700",
 "clicks": 0,
-"impressions": 47,
+"impressions": 51,
 "position": 70.4
 },
 {
@@ -14594,8 +13676,8 @@
 {
 "page": "https://luxestyle.ch/products/rohraufweiter-set-fur-kaltetechnik-604700",
 "clicks": 0,
-"impressions": 4,
-"position": 38.5
+"impressions": 5,
+"position": 35.2
 },
 {
 "page": "https://luxestyle.ch/products/rohrreiniger-fur-haushalt-und-abflusse-638976",
@@ -14648,14 +13730,14 @@
 {
 "page": "https://luxestyle.ch/products/romer-sandalen-in-ubergrosse-619400",
 "clicks": 0,
-"impressions": 5,
-"position": 39
+"impressions": 6,
+"position": 39.7
 },
 {
 "page": "https://luxestyle.ch/products/romer-sandalen-mit-kreuzriemen-607700",
 "clicks": 0,
-"impressions": 2,
-"position": 51
+"impressions": 3,
+"position": 48
 },
 {
 "page": "https://luxestyle.ch/products/romer-sandalen-mit-offener-spitze-und-schnalle-611500",
@@ -14666,8 +13748,8 @@
 {
 "page": "https://luxestyle.ch/products/romer-sandalen-mit-strass-schnalle-604300",
 "clicks": 0,
-"impressions": 4,
-"position": 46
+"impressions": 5,
+"position": 45.8
 },
 {
 "page": "https://luxestyle.ch/products/romische-sandalen-635000",
@@ -14678,14 +13760,8 @@
 {
 "page": "https://luxestyle.ch/products/rosenkernol-haarpflege-set-100-g-623900",
 "clicks": 0,
-"impressions": 6,
-"position": 7
-},
-{
-"page": "https://luxestyle.ch/products/rosmarin-haarol-kraftigendes-haarwachstum-632600",
-"clicks": 0,
-"impressions": 1,
-"position": 88
+"impressions": 5,
+"position": 8.2
 },
 {
 "page": "https://luxestyle.ch/products/rosmarin-minze-haarwuchs-fluid-kopfhautmassage-616700",
@@ -14698,12 +13774,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 9
-},
-{
-"page": "https://luxestyle.ch/products/rote-punkte-schuhe-fur-madchen-606500?variant=55910473236865&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 2,
-"position": 7.5
 },
 {
 "page": "https://luxestyle.ch/products/rote-samt-juwelierbox-mit-doppeloffnung-636700",
@@ -14774,14 +13844,8 @@
 {
 "page": "https://luxestyle.ch/products/ruige-herren-armbanduhr-im-outdoor-stil-614200",
 "clicks": 0,
-"impressions": 2,
-"position": 5
-},
-{
-"page": "https://luxestyle.ch/products/runaway-girl-off-shoulder-t-shirt-mit-ruschen-612800",
-"clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 3,
+"position": 5.7
 },
 {
 "page": "https://luxestyle.ch/products/runde-korean-bbq-platte-aus-maifan-stein-230720",
@@ -14832,22 +13896,10 @@
 "position": 11.8
 },
 {
-"page": "https://luxestyle.ch/products/rustikales-kissen-fur-stilvolles-wohnen-617000",
-"clicks": 0,
-"impressions": 1,
-"position": 30
-},
-{
 "page": "https://luxestyle.ch/products/rutschfeste-dual-use-pantoletten-612200",
 "clicks": 0,
 "impressions": 1,
 "position": 29
-},
-{
-"page": "https://luxestyle.ch/products/s925-silberring-mit-krappenfassung-610000?variant=67801469714823&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 96
 },
 {
 "page": "https://luxestyle.ch/products/sace-lady-flussig-mascara-wasserfest-langanhal-ebb71b?variant=56118128574849&country=CH&currency=CHF",
@@ -14888,20 +13940,14 @@
 {
 "page": "https://luxestyle.ch/products/samt-pailletten-kissen-mit-schleife-109312",
 "clicks": 0,
-"impressions": 2,
-"position": 35
+"impressions": 3,
+"position": 37
 },
 {
 "page": "https://luxestyle.ch/products/samt-schmuckbox-fur-armbander-halsketten-613700",
 "clicks": 0,
-"impressions": 13,
-"position": 14.5
-},
-{
-"page": "https://luxestyle.ch/products/samtiger-lipgloss-stift-611900",
-"clicks": 0,
-"impressions": 2,
-"position": 13.5
+"impressions": 14,
+"position": 14.4
 },
 {
 "page": "https://luxestyle.ch/products/samtkleid-mit-v-ausschnitt-und-a-linie-612800?variant=68331534614919&country=CH&currency=CHF",
@@ -14930,8 +13976,8 @@
 {
 "page": "https://luxestyle.ch/products/satin-top-mit-spitzenbesatz-621000",
 "clicks": 0,
-"impressions": 4,
-"position": 45
+"impressions": 5,
+"position": 40.8
 },
 {
 "page": "https://luxestyle.ch/products/saug-wisch-kehrroboter-ultradunn-796288",
@@ -14942,8 +13988,8 @@
 {
 "page": "https://luxestyle.ch/products/schachbrett-schneidebrett-aus-kautschuk-und-eb-627800",
 "clicks": 0,
-"impressions": 4,
-"position": 11.5
+"impressions": 2,
+"position": 12
 },
 {
 "page": "https://luxestyle.ch/products/schaeff-hr16-mini-bagger-fga02432",
@@ -14966,20 +14012,8 @@
 {
 "page": "https://luxestyle.ch/products/schlusselschale-aus-leder-615900",
 "clicks": 0,
-"impressions": 26,
-"position": 30.7
-},
-{
-"page": "https://luxestyle.ch/products/schmale-spitzschuhsandalen-mit-stiletto-absatz-618800",
-"clicks": 0,
-"impressions": 1,
-"position": 75
-},
-{
-"page": "https://luxestyle.ch/products/schmaler-echtleder-gurtel-fur-damen-609900",
-"clicks": 0,
-"impressions": 1,
-"position": 17
+"impressions": 27,
+"position": 31.5
 },
 {
 "page": "https://luxestyle.ch/products/schmerzfreie-halskissenkissen-aus-memory-schau-634200",
@@ -15024,12 +14058,6 @@
 "position": 12
 },
 {
-"page": "https://luxestyle.ch/products/schnallen-sandalen-fur-damen-521664",
-"clicks": 0,
-"impressions": 1,
-"position": 58
-},
-{
 "page": "https://luxestyle.ch/products/schnelltrocknende-strandschuhe-fur-paare-643900",
 "clicks": 0,
 "impressions": 5,
@@ -15044,8 +14072,8 @@
 {
 "page": "https://luxestyle.ch/products/schottenrock-fgss7075",
 "clicks": 0,
-"impressions": 6,
-"position": 48.5
+"impressions": 7,
+"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/schraglocher-finder-fur-holzarbeiten-25-teilig-7f53ca",
@@ -15090,12 +14118,6 @@
 "position": 5
 },
 {
-"page": "https://luxestyle.ch/products/schutz-kollektion-fur-hunde-und-katzen-344256",
-"clicks": 0,
-"impressions": 1,
-"position": 29
-},
-{
 "page": "https://luxestyle.ch/products/schwan-aufbewahrungsset-aus-zinklegierung-627000",
 "clicks": 0,
 "impressions": 1,
@@ -15118,12 +14140,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 38.7
-},
-{
-"page": "https://luxestyle.ch/products/schwarze-feuerzange-255296",
-"clicks": 0,
-"impressions": 1,
-"position": 30
 },
 {
 "page": "https://luxestyle.ch/products/schwarze-kleiderleine-300-cm-615800",
@@ -15180,34 +14196,22 @@
 "position": 22
 },
 {
-"page": "https://luxestyle.ch/products/schwimmende-solar-poolabdeckung-300-cm-535938",
-"clicks": 0,
-"impressions": 1,
-"position": 88
-},
-{
 "page": "https://luxestyle.ch/products/schwimmschuhe-aus-elastischem-mesh-617700",
 "clicks": 0,
 "impressions": 6,
 "position": 14.7
 },
 {
+"page": "https://luxestyle.ch/products/schwingerhose-fgahb2887ml",
+"clicks": 0,
+"impressions": 3,
+"position": 16
+},
+{
 "page": "https://luxestyle.ch/products/seaside-strandkleid-635500",
 "clicks": 0,
 "impressions": 3,
 "position": 92.3
-},
-{
-"page": "https://luxestyle.ch/products/sechskant-schraubendreher-0-9mm-fur-modellbau-020672",
-"clicks": 0,
-"impressions": 1,
-"position": 15
-},
-{
-"page": "https://luxestyle.ch/products/seewasserperle-hanf-armband-14k-gold-8bf2bf",
-"clicks": 0,
-"impressions": 1,
-"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/seiden-gesichtsmaske-mit-uv-schutz-634900",
@@ -15264,6 +14268,12 @@
 "position": 36.4
 },
 {
+"page": "https://luxestyle.ch/products/sexy-party-rockdress-618600",
+"clicks": 0,
+"impressions": 1,
+"position": 1
+},
+{
 "page": "https://luxestyle.ch/products/shirt-apero-time",
 "clicks": 0,
 "impressions": 2,
@@ -15284,8 +14294,8 @@
 {
 "page": "https://luxestyle.ch/products/shirt-braunvieh",
 "clicks": 0,
-"impressions": 3,
-"position": 15.7
+"impressions": 2,
+"position": 21.5
 },
 {
 "page": "https://luxestyle.ch/products/shirt-buenzli",
@@ -15314,8 +14324,8 @@
 {
 "page": "https://luxestyle.ch/products/shirt-eidgenoss",
 "clicks": 0,
-"impressions": 22,
-"position": 10.8
+"impressions": 25,
+"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/shirt-enzian",
@@ -15333,7 +14343,7 @@
 "page": "https://luxestyle.ch/products/shirt-feierabig?variant=55792255697281",
 "clicks": 0,
 "impressions": 4,
-"position": 7.8
+"position": 6.8
 },
 {
 "page": "https://luxestyle.ch/products/shirt-fondue",
@@ -15380,20 +14390,20 @@
 {
 "page": "https://luxestyle.ch/products/shirt-postauto-horn",
 "clicks": 0,
-"impressions": 14,
-"position": 8.1
+"impressions": 15,
+"position": 8.2
 },
 {
 "page": "https://luxestyle.ch/products/shirt-swiss-cross-badge",
 "clicks": 0,
-"impressions": 1,
-"position": 55
+"impressions": 2,
+"position": 74.5
 },
 {
 "page": "https://luxestyle.ch/products/shirt-zum-selbstgestalten",
 "clicks": 0,
-"impressions": 1159,
-"position": 82.8
+"impressions": 1136,
+"position": 82.5
 },
 {
 "page": "https://luxestyle.ch/products/shungit-mineral-seife-fur-korper-gesicht-726208",
@@ -15438,28 +14448,10 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/silikon-armband-fur-samsung-galaxy-watch-7-47m-600500",
-"clicks": 0,
-"impressions": 1,
-"position": 95
-},
-{
 "page": "https://luxestyle.ch/products/silikon-backform-liegende-kuh-617500",
 "clicks": 0,
 "impressions": 3,
 "position": 10.3
-},
-{
-"page": "https://luxestyle.ch/products/silikon-beauty-maske-mit-photonen-hautverjungu-626800",
-"clicks": 0,
-"impressions": 1,
-"position": 12
-},
-{
-"page": "https://luxestyle.ch/products/silikon-bluetooth-selfie-stick-stativ-339520",
-"clicks": 0,
-"impressions": 1,
-"position": 48
 },
 {
 "page": "https://luxestyle.ch/products/silikon-creme-applikator-mit-abnehmbarer-kugel-602600",
@@ -15468,16 +14460,10 @@
 "position": 9
 },
 {
-"page": "https://luxestyle.ch/products/silikon-eierpochierer-gondel-145537",
-"clicks": 0,
-"impressions": 1,
-"position": 28
-},
-{
 "page": "https://luxestyle.ch/products/silikon-gesichtsreinigungsburste-mit-vibration-624300",
 "clicks": 0,
-"impressions": 2,
-"position": 20.5
+"impressions": 1,
+"position": 34
 },
 {
 "page": "https://luxestyle.ch/products/silikon-griff-trainer-fur-manner-691392",
@@ -15500,14 +14486,14 @@
 {
 "page": "https://luxestyle.ch/products/silikon-kuchenhelfer-set-5e0cf9",
 "clicks": 0,
-"impressions": 2,
-"position": 56.5
+"impressions": 1,
+"position": 56
 },
 {
 "page": "https://luxestyle.ch/products/silikon-kuchenhelfer-set-6-teilig-075648",
 "clicks": 0,
-"impressions": 32,
-"position": 50.3
+"impressions": 31,
+"position": 50.1
 },
 {
 "page": "https://luxestyle.ch/products/silikon-kuchenhelfer-set-mit-holzgriff-099264?variant=67948177490311&country=CH&currency=CHF",
@@ -15526,6 +14512,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 14
+},
+{
+"page": "https://luxestyle.ch/products/silikon-massage-gurt-fur-bauchformung-613200",
+"clicks": 0,
+"impressions": 1,
+"position": 56
 },
 {
 "page": "https://luxestyle.ch/products/silikon-mikrowellendeckel-067328",
@@ -15548,8 +14540,8 @@
 {
 "page": "https://luxestyle.ch/products/silikonform-fur-mousse-und-kuchen-kreationen-083072",
 "clicks": 0,
-"impressions": 5,
-"position": 11.2
+"impressions": 6,
+"position": 11.3
 },
 {
 "page": "https://luxestyle.ch/products/sitzbezug-aus-leder-fur-auto-ce6c07",
@@ -15584,26 +14576,20 @@
 {
 "page": "https://luxestyle.ch/products/skelett-automatik-uhr-im-tonneau-gehause-624400",
 "clicks": 0,
-"impressions": 7,
-"position": 48.9
+"impressions": 12,
+"position": 53.8
 },
 {
 "page": "https://luxestyle.ch/products/skelett-herrenuhr-mit-mechanischem-werk-633000",
 "clicks": 0,
-"impressions": 35,
-"position": 87.6
+"impressions": 33,
+"position": 87.2
 },
 {
 "page": "https://luxestyle.ch/products/slim-fit-jeans-fur-herren-in-verschiedenen-far-609700?variant=55977854402945",
 "clicks": 0,
 "impressions": 2,
 "position": 3
-},
-{
-"page": "https://luxestyle.ch/products/slim-fit-woll-anzugjacke-fur-herren-611000",
-"clicks": 0,
-"impressions": 1,
-"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/slip-on-martin-boots-fur-herren-612100",
@@ -15618,12 +14604,6 @@
 "position": 4
 },
 {
-"page": "https://luxestyle.ch/products/smart-armband-fur-herzfrequenz-schlaf-635900",
-"clicks": 0,
-"impressions": 1,
-"position": 92
-},
-{
 "page": "https://luxestyle.ch/products/smart-armband-fur-temperaturmessung-131328",
 "clicks": 0,
 "impressions": 1,
@@ -15632,8 +14612,8 @@
 {
 "page": "https://luxestyle.ch/products/smart-armband-herzfrequenz-604100",
 "clicks": 0,
-"impressions": 8,
-"position": 62.8
+"impressions": 13,
+"position": 59.8
 },
 {
 "page": "https://luxestyle.ch/products/smart-armband-mit-bluetooth-5-1-051cce",
@@ -15646,12 +14626,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 62
-},
-{
-"page": "https://luxestyle.ch/products/smart-armband-mit-gps-herzfrequenz-blutdruckme-628200",
-"clicks": 0,
-"impressions": 2,
-"position": 54.5
 },
 {
 "page": "https://luxestyle.ch/products/smart-armband-mit-herzfrequenz-und-schrittzahl-419520",
@@ -15692,8 +14666,8 @@
 {
 "page": "https://luxestyle.ch/products/smart-bouncing-ball-fur-katzen-116416",
 "clicks": 0,
-"impressions": 6,
-"position": 10.7
+"impressions": 5,
+"position": 6.8
 },
 {
 "page": "https://luxestyle.ch/products/smart-business-armband-mit-herzfrequenzmessung-baa6b7",
@@ -15736,12 +14710,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/smart-sportuhr-mit-kamera-628800",
-"clicks": 0,
-"impressions": 1,
-"position": 100
 },
 {
 "page": "https://luxestyle.ch/products/smart-sportuhr-mit-multi-funktionen-606200",
@@ -15794,8 +14762,8 @@
 {
 "page": "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700",
 "clicks": 0,
-"impressions": 6,
-"position": 8.5
+"impressions": 9,
+"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/smarter-katzenfutterautomat-mit-bewegungssenso-620700?variant=56110761312641",
@@ -15812,14 +14780,14 @@
 {
 "page": "https://luxestyle.ch/products/smarter-thermostat-fur-heizsysteme-575040",
 "clicks": 0,
-"impressions": 11,
-"position": 39.4
+"impressions": 12,
+"position": 41.3
 },
 {
 "page": "https://luxestyle.ch/products/smarter-turspion-mit-hd-kamera-652736",
 "clicks": 0,
-"impressions": 15,
-"position": 52.5
+"impressions": 16,
+"position": 52.4
 },
 {
 "page": "https://luxestyle.ch/products/smartes-fitness-armband-mit-blutsauerstoffmess-133824?variant=67802101940615&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -15842,8 +14810,8 @@
 {
 "page": "https://luxestyle.ch/products/smartes-sportarmband-mit-herzfrequenz-und-blut-833216",
 "clicks": 0,
-"impressions": 3,
-"position": 56
+"impressions": 2,
+"position": 53
 },
 {
 "page": "https://luxestyle.ch/products/smartuhr-mit-blut-sauerstoff-messung-und-bluet-856512",
@@ -15856,6 +14824,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 6
+},
+{
+"page": "https://luxestyle.ch/products/smartwatch-bluetooth-earbuds-set-mit-dual-armb-629700",
+"clicks": 0,
+"impressions": 1,
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/smartwatch-dual-kamera-4g-mit-herzfrequenz-552448?variant=56221039985025&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -15892,6 +14866,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 86
+},
+{
+"page": "https://luxestyle.ch/products/smartwatch-mit-bluetooth-kopfhorer-2-in-1-7fc390?variant=56185948701057&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
+"clicks": 0,
+"impressions": 1,
+"position": 4
 },
 {
 "page": "https://luxestyle.ch/products/smartwatch-mit-bluetooth-nfc-und-bewegungserke-822464",
@@ -15942,6 +14922,12 @@
 "position": 9
 },
 {
+"page": "https://luxestyle.ch/products/smartwatch-mit-kamera-und-telefonfunktion-619500",
+"clicks": 0,
+"impressions": 1,
+"position": 7
+},
+{
 "page": "https://luxestyle.ch/products/smartwatch-mit-musik-bluetooth-anruffunktion-331328",
 "clicks": 0,
 "impressions": 1,
@@ -15978,22 +14964,10 @@
 "position": 9
 },
 {
-"page": "https://luxestyle.ch/products/sniffball-bissspielzeug-fur-hund-katze-564544?variant=56140314804609&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 2,
-"position": 72
-},
-{
 "page": "https://luxestyle.ch/products/sofa-armausstattungs-tablett-aus-akazienholz-622500",
 "clicks": 0,
 "impressions": 2,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/sofa-kissenhulle-im-minimalistischen-design-639300",
-"clicks": 0,
-"impressions": 1,
-"position": 24
 },
 {
 "page": "https://luxestyle.ch/products/sofa-schoner-3er-set-601900",
@@ -16011,7 +14985,7 @@
 "page": "https://luxestyle.ch/products/solar-boost-controller-620000",
 "clicks": 0,
 "impressions": 8,
-"position": 35.1
+"position": 34.6
 },
 {
 "page": "https://luxestyle.ch/products/solar-hd-uberwachungskamera-mit-alarm-936128",
@@ -16032,22 +15006,10 @@
 "position": 48
 },
 {
-"page": "https://luxestyle.ch/products/solar-powerbank-wasserdicht-outdoor",
-"clicks": 0,
-"impressions": 1,
-"position": 63
-},
-{
 "page": "https://luxestyle.ch/products/solidwood-uhrenschrank-mit-schloss-601700",
 "clicks": 0,
 "impressions": 1,
 "position": 35
-},
-{
-"page": "https://luxestyle.ch/products/sommer-mini-kleid-631500",
-"clicks": 0,
-"impressions": 1,
-"position": 94
 },
 {
 "page": "https://luxestyle.ch/products/sommer-polo-shirt-637900?variant=56091514929537",
@@ -16064,7 +15026,7 @@
 {
 "page": "https://luxestyle.ch/products/sommerdress-aus-seidensamt-622700",
 "clicks": 0,
-"impressions": 5,
+"impressions": 7,
 "position": 1
 },
 {
@@ -16090,12 +15052,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 63
-},
-{
-"page": "https://luxestyle.ch/products/sonic-cleansing-brush-silikon",
-"clicks": 0,
-"impressions": 1,
-"position": 1
 },
 {
 "page": "https://luxestyle.ch/products/sonnenblenden-organizer-mit-brillenclip-621700",
@@ -16130,8 +15086,8 @@
 {
 "page": "https://luxestyle.ch/products/sonnensegel-mit-zubehor-fur-aussenbereiche-626400",
 "clicks": 0,
-"impressions": 20,
-"position": 49.3
+"impressions": 21,
+"position": 47.4
 },
 {
 "page": "https://luxestyle.ch/products/sonnensystem-modell-zum-zusammenbauen-471552",
@@ -16143,7 +15099,7 @@
 "page": "https://luxestyle.ch/products/sos-armband-fur-senioren-mit-standortfunktion-617600",
 "clicks": 0,
 "impressions": 38,
-"position": 50.6
+"position": 49.9
 },
 {
 "page": "https://luxestyle.ch/products/south-moon-fuss-pflegelosung-944002",
@@ -16154,8 +15110,8 @@
 {
 "page": "https://luxestyle.ch/products/south-moon-perianalpflege-creme-056513",
 "clicks": 0,
-"impressions": 4,
-"position": 9.5
+"impressions": 6,
+"position": 9.7
 },
 {
 "page": "https://luxestyle.ch/products/spezialwerkzeug-set-fur-motor-timing-22-teilig-621800",
@@ -16182,12 +15138,6 @@
 "position": 48
 },
 {
-"page": "https://luxestyle.ch/products/spielzeug-set-fur-katzen-91d1a7",
-"clicks": 0,
-"impressions": 1,
-"position": 12
-},
-{
 "page": "https://luxestyle.ch/products/spiral-notizbuch-selbst-gestalten",
 "clicks": 0,
 "impressions": 15,
@@ -16196,8 +15146,8 @@
 {
 "page": "https://luxestyle.ch/products/spitze-slip-on-pumps-mit-chunky-absatz-634700",
 "clicks": 0,
-"impressions": 4,
-"position": 68.5
+"impressions": 5,
+"position": 69.8
 },
 {
 "page": "https://luxestyle.ch/products/spitzen-langarmshirt-mit-asymmetrischem-aussch-634400",
@@ -16214,8 +15164,8 @@
 {
 "page": "https://luxestyle.ch/products/sport-gesichtsmaske-mit-aktivkohlefilter-059778",
 "clicks": 0,
-"impressions": 2,
-"position": 76.5
+"impressions": 1,
+"position": 90
 },
 {
 "page": "https://luxestyle.ch/products/sport-hoodie-fur-herren-624600",
@@ -16254,12 +15204,6 @@
 "position": 19
 },
 {
-"page": "https://luxestyle.ch/products/sportliche-herren-quarzuhr-mit-chronograph-214592?variant=55889729388929&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 18
-},
-{
 "page": "https://luxestyle.ch/products/sportliche-herrenuhr-fur-training-outdoor-625200",
 "clicks": 0,
 "impressions": 1,
@@ -16268,8 +15212,8 @@
 {
 "page": "https://luxestyle.ch/products/sportliche-messenger-bag-754304",
 "clicks": 0,
-"impressions": 3,
-"position": 38
+"impressions": 2,
+"position": 56.5
 },
 {
 "page": "https://luxestyle.ch/products/sportliche-quarzuhr-mit-kautschukarmband-609700?variant=56095573180801&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -16282,12 +15226,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 10
-},
-{
-"page": "https://luxestyle.ch/products/sportliche-viertellange-shorts-fur-damen-616700",
-"clicks": 0,
-"impressions": 1,
-"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/sportlicher-yoga-jumpsuit-mit-ruckenfrei-desig-601500",
@@ -16304,14 +15242,14 @@
 {
 "page": "https://luxestyle.ch/products/sportliches-tennis-kleid-mit-reissverschluss-615100",
 "clicks": 0,
-"impressions": 5,
-"position": 30.4
+"impressions": 6,
+"position": 29.2
 },
 {
 "page": "https://luxestyle.ch/products/sportliches-yoga-set-aus-nylon-4cfba1",
 "clicks": 0,
-"impressions": 2,
-"position": 14.5
+"impressions": 4,
+"position": 33.5
 },
 {
 "page": "https://luxestyle.ch/products/sportschuhe-mit-klettverschluss-128064",
@@ -16322,8 +15260,8 @@
 {
 "page": "https://luxestyle.ch/products/sporttasche-fussball-rucksack-38b2f6",
 "clicks": 0,
-"impressions": 5,
-"position": 35.4
+"impressions": 7,
+"position": 32
 },
 {
 "page": "https://luxestyle.ch/products/sportuhr-mit-bluetooth-762816",
@@ -16342,12 +15280,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 22
-},
-{
-"page": "https://luxestyle.ch/products/springender-spielball-fur-katzen-2e5170",
-"clicks": 0,
-"impressions": 1,
-"position": 11
 },
 {
 "page": "https://luxestyle.ch/products/stahlband-quarzuhr-fur-sport-und-business-f06ad7",
@@ -16428,10 +15360,16 @@
 "position": 12
 },
 {
+"page": "https://luxestyle.ch/products/sternenleuchte-2268c3",
+"clicks": 0,
+"impressions": 1,
+"position": 77
+},
+{
 "page": "https://luxestyle.ch/products/sternenlicht-projektor-fur-schlafzimmer-732544",
 "clicks": 0,
-"impressions": 6,
-"position": 63.2
+"impressions": 4,
+"position": 62
 },
 {
 "page": "https://luxestyle.ch/products/sternenlicht-projektor-mit-musikfunktion-732160",
@@ -16452,12 +15390,6 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/stickerei-sonnenschutz-atmungsaktiv-leicht-her-618300",
-"clicks": 0,
-"impressions": 1,
-"position": 42
-},
-{
 "page": "https://luxestyle.ch/products/stiletto-high-heels-633500",
 "clicks": 0,
 "impressions": 22,
@@ -16466,14 +15398,14 @@
 {
 "page": "https://luxestyle.ch/products/stilettos-mit-cut-out-detail-603500",
 "clicks": 0,
-"impressions": 2,
-"position": 13
+"impressions": 4,
+"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/stoff-aufbewahrungsbox-fur-kleider-textilien-608800",
 "clicks": 0,
-"impressions": 45,
-"position": 38.6
+"impressions": 47,
+"position": 38.5
 },
 {
 "page": "https://luxestyle.ch/products/strand-cardigan-riviera-leichter-uv-schutz-uberwurf?variant=55747640066433&country=CH&currency=CHF",
@@ -16532,8 +15464,8 @@
 {
 "page": "https://luxestyle.ch/products/studenten-rucksack-622464",
 "clicks": 0,
-"impressions": 3,
-"position": 29
+"impressions": 5,
+"position": 24.6
 },
 {
 "page": "https://luxestyle.ch/products/sturmfeuerzeug-fur-outdoor-kuche-620900",
@@ -16550,8 +15482,8 @@
 {
 "page": "https://luxestyle.ch/products/stylischer-jeans-gurtel-fur-damen-606600",
 "clicks": 0,
-"impressions": 2,
-"position": 25.5
+"impressions": 1,
+"position": 7
 },
 {
 "page": "https://luxestyle.ch/products/suede-business-casual-loafers-636200?variant=56086780313985",
@@ -16582,12 +15514,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 12
-},
-{
-"page": "https://luxestyle.ch/products/susse-kinderschuhe-mit-schleife-atm-619900",
-"clicks": 0,
-"impressions": 2,
-"position": 74.5
 },
 {
 "page": "https://luxestyle.ch/products/susswasserperlen-halskette-echte-perlen",
@@ -16704,6 +15630,12 @@
 "position": 6
 },
 {
+"page": "https://luxestyle.ch/products/tasse-heidi",
+"clicks": 0,
+"impressions": 1,
+"position": 2
+},
+{
 "page": "https://luxestyle.ch/products/tasse-hoi-zaeme",
 "clicks": 0,
 "impressions": 3,
@@ -16736,8 +15668,8 @@
 {
 "page": "https://luxestyle.ch/products/tasse-zum-selbstgestalten",
 "clicks": 0,
-"impressions": 581,
-"position": 79.8
+"impressions": 537,
+"position": 79.2
 },
 {
 "page": "https://luxestyle.ch/products/tastatur-maus-set-mit-stummschaltung-610300",
@@ -16766,8 +15698,8 @@
 {
 "page": "https://luxestyle.ch/products/teleskop-reinigungsburste-613300",
 "clicks": 0,
-"impressions": 2,
-"position": 14
+"impressions": 1,
+"position": 1
 },
 {
 "page": "https://luxestyle.ch/products/temporares-haarfarbspray-30ml-016385",
@@ -16812,12 +15744,6 @@
 "position": 52.3
 },
 {
-"page": "https://luxestyle.ch/products/thermisolierte-beauty-kuhltasche-620200",
-"clicks": 0,
-"impressions": 1,
-"position": 16
-},
-{
 "page": "https://luxestyle.ch/products/thermo-outdoor-winterstiefel-mid-cut-603900",
 "clicks": 0,
 "impressions": 1,
@@ -16838,8 +15764,8 @@
 {
 "page": "https://luxestyle.ch/products/threebox-rucksack-im-britisch-koreanischen-sti-680640",
 "clicks": 0,
-"impressions": 1,
-"position": 34
+"impressions": 2,
+"position": 21
 },
 {
 "page": "https://luxestyle.ch/products/tibetisches-mantra-armband-aus-925-silber-639700",
@@ -16858,12 +15784,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 17
-},
-{
-"page": "https://luxestyle.ch/products/tierra-microstrom-ems-gesichtsgerat-494528",
-"clicks": 0,
-"impressions": 1,
-"position": 100
 },
 {
 "page": "https://luxestyle.ch/products/tischbrunnen-flowing-water-deko-ornament-577472",
@@ -16904,8 +15824,8 @@
 {
 "page": "https://luxestyle.ch/products/titan-schneidebrett-911425",
 "clicks": 0,
-"impressions": 12,
-"position": 43.5
+"impressions": 13,
+"position": 42.9
 },
 {
 "page": "https://luxestyle.ch/products/titan-schneidebrett-doppelseitig-607200",
@@ -16920,22 +15840,10 @@
 "position": 5
 },
 {
-"page": "https://luxestyle.ch/products/titan-wok-kochfeld-280128",
-"clicks": 0,
-"impressions": 2,
-"position": 10
-},
-{
 "page": "https://luxestyle.ch/products/titanium-craftsman-holzofen-fur-outdoor-615808",
 "clicks": 0,
 "impressions": 2,
 "position": 6
-},
-{
-"page": "https://luxestyle.ch/products/titanium-stahlarmband-635400",
-"clicks": 0,
-"impressions": 1,
-"position": 35
 },
 {
 "page": "https://luxestyle.ch/products/toastbrot-kissen-mit-kopfstutze-329792",
@@ -16964,8 +15872,8 @@
 {
 "page": "https://luxestyle.ch/products/top-gun-bomberjacke-fgss5810",
 "clicks": 0,
-"impressions": 8,
-"position": 28.5
+"impressions": 10,
+"position": 30.3
 },
 {
 "page": "https://luxestyle.ch/products/topfer-topf-fur-offenes-feuer-611500?variant=67948198429063&country=CH&currency=CHF",
@@ -17000,8 +15908,8 @@
 {
 "page": "https://luxestyle.ch/products/tote-zum-selbstgestalten",
 "clicks": 0,
-"impressions": 151,
-"position": 65.3
+"impressions": 158,
+"position": 66
 },
 {
 "page": "https://luxestyle.ch/products/touchscreen-digitaluhr-mit-kalender-957888?variant=67679840469383&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -17014,12 +15922,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 1
-},
-{
-"page": "https://luxestyle.ch/products/tpee-faserkissen-mit-nackenstutze-621300?variant=56225598964097",
-"clicks": 0,
-"impressions": 1,
-"position": 41
 },
 {
 "page": "https://luxestyle.ch/products/tpu-3d-druck-filament-aec44b?_pos=1&_sid=74d2268ae&_ss=r",
@@ -17082,18 +15984,6 @@
 "position": 72
 },
 {
-"page": "https://luxestyle.ch/products/tragbares-hunde-brustgeschirr-mit-leine-602400",
-"clicks": 0,
-"impressions": 1,
-"position": 45
-},
-{
-"page": "https://luxestyle.ch/products/tragerloses-bodycon-partykleid-fur-damen-615200?_pos=1&_sid=5d3c8635b&_ss=r",
-"clicks": 0,
-"impressions": 1,
-"position": 2
-},
-{
 "page": "https://luxestyle.ch/products/tragerloses-mesh-maxikleid-mit-drapierung-618000",
 "clicks": 0,
 "impressions": 1,
@@ -17110,12 +16000,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 43
-},
-{
-"page": "https://luxestyle.ch/products/transparente-extra-lange-mesh-handschuhe-619500",
-"clicks": 0,
-"impressions": 1,
-"position": 2
 },
 {
 "page": "https://luxestyle.ch/products/transparente-kabellose-powerbank-magnetisch-112128",
@@ -17190,12 +16074,6 @@
 "position": 10
 },
 {
-"page": "https://luxestyle.ch/products/trendige-freizeitschuhe-fur-herren-605200",
-"clicks": 0,
-"impressions": 3,
-"position": 65.7
-},
-{
 "page": "https://luxestyle.ch/products/trendige-mesh-jelly-popcorn-daddy-shoes-877376",
 "clicks": 0,
 "impressions": 1,
@@ -17218,12 +16096,6 @@
 "clicks": 0,
 "impressions": 3,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/trinkbrunnen-fur-haustiere-411520",
-"clicks": 0,
-"impressions": 1,
-"position": 99
 },
 {
 "page": "https://luxestyle.ch/products/trinkflasche-aus-kunststoff-631200",
@@ -17324,8 +16196,8 @@
 {
 "page": "https://luxestyle.ch/products/ultraschall-hautschaufel-reinigungsgerat-630144",
 "clicks": 0,
-"impressions": 5,
-"position": 51.6
+"impressions": 6,
+"position": 56.2
 },
 {
 "page": "https://luxestyle.ch/products/ultraschall-luftbefeuchter-hase-mit-led-250ml-e25110",
@@ -17358,6 +16230,12 @@
 "position": 43
 },
 {
+"page": "https://luxestyle.ch/products/umhangetasche-herren-casual-445376",
+"clicks": 0,
+"impressions": 2,
+"position": 59
+},
+{
 "page": "https://luxestyle.ch/products/umstands-strickkleid-mit-halbem-rollkragen-611700",
 "clicks": 0,
 "impressions": 1,
@@ -17368,12 +16246,6 @@
 "clicks": 0,
 "impressions": 6,
 "position": 7.8
-},
-{
-"page": "https://luxestyle.ch/products/unifarbener-kapuzenpullover-fur-damen-602300?variant=55875666641281&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 13
 },
 {
 "page": "https://luxestyle.ch/products/unisex-allover-bomberjacke-selbst-gestalten",
@@ -17416,12 +16288,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 23
-},
-{
-"page": "https://luxestyle.ch/products/universal-motorradhelm-four-seasons-913b93?variant=55907472900481&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 42
 },
 {
 "page": "https://luxestyle.ch/products/universal-usb-gamepad-fur-diverse-plattformen-030528",
@@ -17564,8 +16430,8 @@
 {
 "page": "https://luxestyle.ch/products/uutone-mikrostrom-gesichtsstraffer-d32dec",
 "clicks": 0,
-"impressions": 1,
-"position": 74
+"impressions": 3,
+"position": 28.7
 },
 {
 "page": "https://luxestyle.ch/products/uv-led-lichthartungsgerat-fur-beide-hande-96w-043968",
@@ -17600,8 +16466,8 @@
 {
 "page": "https://luxestyle.ch/products/v-hobel-mit-funf-funktionen-56d450",
 "clicks": 0,
-"impressions": 7,
-"position": 39.6
+"impressions": 8,
+"position": 41.3
 },
 {
 "page": "https://luxestyle.ch/products/v-neck-baumwoll-leinen-bluse-fur-damen-627200",
@@ -17630,20 +16496,20 @@
 {
 "page": "https://luxestyle.ch/products/vakuumiergerat-fur-trockene-und-feuchte-lebens-dc6e67",
 "clicks": 0,
-"impressions": 5,
-"position": 32.4
+"impressions": 7,
+"position": 25.6
 },
 {
 "page": "https://luxestyle.ch/products/velo-abdeckung-regen-und-staubschutz-625800",
 "clicks": 0,
 "impressions": 79,
-"position": 52.4
+"position": 53.4
 },
 {
 "page": "https://luxestyle.ch/products/velo-hupe-mit-licht-wasserdicht-usb-ladefunkti-626900",
 "clicks": 0,
-"impressions": 1,
-"position": 8
+"impressions": 2,
+"position": 7
 },
 {
 "page": "https://luxestyle.ch/products/velo-nachtlicht-mit-helmhalterung-8afedc",
@@ -17658,16 +16524,16 @@
 "position": 75
 },
 {
+"page": "https://luxestyle.ch/products/velo-rucklicht-mit-fernbedienung-blinker-173568",
+"clicks": 0,
+"impressions": 1,
+"position": 10
+},
+{
 "page": "https://luxestyle.ch/products/velo-schweissfanger-fur-rollentrainer-624300",
 "clicks": 0,
 "impressions": 2,
 "position": 11
-},
-{
-"page": "https://luxestyle.ch/products/velvet-matte-lippenstift-linierer-603100?variant=55904654426497&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 69
 },
 {
 "page": "https://luxestyle.ch/products/ventildiffusor-auto-duft-487232",
@@ -17738,8 +16604,8 @@
 {
 "page": "https://luxestyle.ch/products/vielseitige-brusttasche-fur-herren-472576",
 "clicks": 0,
-"impressions": 4,
-"position": 31
+"impressions": 2,
+"position": 49
 },
 {
 "page": "https://luxestyle.ch/products/vielseitige-freizeit-herrenschuhe-624000?variant=56103749943681",
@@ -17750,8 +16616,8 @@
 {
 "page": "https://luxestyle.ch/products/vielseitige-sneaker-im-korean-style-fur-herren-607800",
 "clicks": 0,
-"impressions": 2,
-"position": 63.5
+"impressions": 1,
+"position": 30
 },
 {
 "page": "https://luxestyle.ch/products/vielseitiger-reise-rucksack-mit-grossem-volume-564736",
@@ -17838,16 +16704,10 @@
 "position": 10
 },
 {
-"page": "https://luxestyle.ch/products/volumen-und-pony-clip-mit-kaltluft-lockenstab-625900",
-"clicks": 0,
-"impressions": 2,
-"position": 81.5
-},
-{
 "page": "https://luxestyle.ch/products/vorratsdose-edelstahl-luftdicht-627500?variant=67880061698439&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
 "clicks": 0,
-"impressions": 1,
-"position": 4
+"impressions": 2,
+"position": 3.5
 },
 {
 "page": "https://luxestyle.ch/products/vr-brille-fur-3d-filme-games-612200",
@@ -17892,10 +16752,10 @@
 "position": 38.3
 },
 {
-"page": "https://luxestyle.ch/products/wandmontierter-handtuchhalter-aus-teakholz-106754",
+"page": "https://luxestyle.ch/products/wandmontierbarer-rgb-bluetooth-lautsprecher-608600",
 "clicks": 0,
 "impressions": 1,
-"position": 90
+"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/wandregal-akazie-massivholz-mit-naturkante-664769",
@@ -17916,6 +16776,18 @@
 "position": 36
 },
 {
+"page": "https://luxestyle.ch/products/warm-kalt-augenmassagegerat-mit-musik-608600",
+"clicks": 0,
+"impressions": 2,
+"position": 8.5
+},
+{
+"page": "https://luxestyle.ch/products/warme-gurtel-fur-den-bauch-603800",
+"clicks": 0,
+"impressions": 1,
+"position": 55
+},
+{
 "page": "https://luxestyle.ch/products/warme-high-top-winterschuhe-fur-herren-609900",
 "clicks": 0,
 "impressions": 1,
@@ -17926,12 +16798,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 38
-},
-{
-"page": "https://luxestyle.ch/products/warme-retro-stiefeletten-aus-samt-fur-herren-613500?variant=55886193000833&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 41
 },
 {
 "page": "https://luxestyle.ch/products/warme-velcro-kinderschuhe-622200",
@@ -17946,12 +16812,6 @@
 "position": 13
 },
 {
-"page": "https://luxestyle.ch/products/warmende-sitzauflage-fur-model-3-y-vorderreihe-610300",
-"clicks": 0,
-"impressions": 1,
-"position": 49
-},
-{
 "page": "https://luxestyle.ch/products/warmendes-herzkissen-mit-3d-geometrie-602300",
 "clicks": 0,
 "impressions": 1,
@@ -17962,12 +16822,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 28
-},
-{
-"page": "https://luxestyle.ch/products/warmer-strickpullover-fur-damen-630800",
-"clicks": 0,
-"impressions": 2,
-"position": 29
 },
 {
 "page": "https://luxestyle.ch/products/warmes-fleece-hemd-fur-herren-637300",
@@ -17982,22 +16836,10 @@
 "position": 15
 },
 {
-"page": "https://luxestyle.ch/products/warmes-sweater-fur-haarlose-katzen-615100?variant=67660067766663",
-"clicks": 0,
-"impressions": 1,
-"position": 3
-},
-{
 "page": "https://luxestyle.ch/products/warmhaltige-kinderstiefel-27aa09",
 "clicks": 0,
 "impressions": 1,
 "position": 37
-},
-{
-"page": "https://luxestyle.ch/products/waschbares-katzen-hangemattenbett-602000",
-"clicks": 0,
-"impressions": 2,
-"position": 20.5
 },
 {
 "page": "https://luxestyle.ch/products/waschekorb-auf-rollen-602100",
@@ -18018,6 +16860,12 @@
 "position": 65
 },
 {
+"page": "https://luxestyle.ch/products/wasserabweisender-laptop-rucksack-fur-studiere-608800",
+"clicks": 0,
+"impressions": 1,
+"position": 65
+},
+{
 "page": "https://luxestyle.ch/products/wasserdicht-leuchtend-luxus-trend-automatik-le-614400",
 "clicks": 0,
 "impressions": 4,
@@ -18026,26 +16874,14 @@
 {
 "page": "https://luxestyle.ch/products/wasserdichte-armbanduhr-mit-edelstahlband-615424",
 "clicks": 0,
-"impressions": 20,
-"position": 39
-},
-{
-"page": "https://luxestyle.ch/products/wasserdichte-armbanduhr-mit-edelstahlband-615424?variant=56118349398401&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 88
+"impressions": 24,
+"position": 38.1
 },
 {
 "page": "https://luxestyle.ch/products/wasserdichte-bluetooth-smartwatch-223424",
 "clicks": 0,
 "impressions": 1,
 "position": 52
-},
-{
-"page": "https://luxestyle.ch/products/wasserdichte-digitale-sportuhr-fur-herren-072514",
-"clicks": 0,
-"impressions": 1,
-"position": 99
 },
 {
 "page": "https://luxestyle.ch/products/wasserdichte-hd-kamera-fur-sport-und-outdoor-409344",
@@ -18082,6 +16918,12 @@
 "clicks": 0,
 "impressions": 1,
 "position": 39
+},
+{
+"page": "https://luxestyle.ch/products/wasserdichte-laptop-tasche-fur-business-reisen-632900",
+"clicks": 0,
+"impressions": 1,
+"position": 5
 },
 {
 "page": "https://luxestyle.ch/products/wasserdichte-led-sportuhr-563648",
@@ -18122,8 +16964,8 @@
 {
 "page": "https://luxestyle.ch/products/wasserdichte-slip-on-freizeit-sneakers-fur-her-635300",
 "clicks": 0,
-"impressions": 1,
-"position": 49
+"impressions": 2,
+"position": 48
 },
 {
 "page": "https://luxestyle.ch/products/wasserdichte-smartwatch-mit-bluetooth-kamera-6e455e",
@@ -18180,12 +17022,6 @@
 "position": 11
 },
 {
-"page": "https://luxestyle.ch/products/wasserdichter-sofauberzug-fur-modulare-sofas-492800",
-"clicks": 0,
-"impressions": 1,
-"position": 12
-},
-{
 "page": "https://luxestyle.ch/products/wasserdichtes-anti-rutsch-haustier-sofa-kissen-939328",
 "clicks": 0,
 "impressions": 1,
@@ -18196,12 +17032,6 @@
 "clicks": 0,
 "impressions": 1,
 "position": 8
-},
-{
-"page": "https://luxestyle.ch/products/wasserfeste-mascara-fur-schwung-lange-945408?variant=56123044364673&country=CH&currency=CHF",
-"clicks": 0,
-"impressions": 1,
-"position": 57
 },
 {
 "page": "https://luxestyle.ch/products/wasserfeste-pu-nackenhaube-mit-lederriemen-626000",
@@ -18230,8 +17060,8 @@
 {
 "page": "https://luxestyle.ch/products/wasserhahn-schutz-fur-babys-024064?variant=56130800484737&country=CH&currency=CHF",
 "clicks": 0,
-"impressions": 9,
-"position": 9.2
+"impressions": 10,
+"position": 9
 },
 {
 "page": "https://luxestyle.ch/products/wasserwellen-projektor-mit-sternenlicht-bluetooth-musik-fernbedienung-nachtlicht-furs-schlafzimmer",
@@ -18248,8 +17078,8 @@
 {
 "page": "https://luxestyle.ch/products/waterproof-stainless-steel-jewelry-set-18k-gold-tarnish-free",
 "clicks": 0,
-"impressions": 22,
-"position": 51.4
+"impressions": 23,
+"position": 53.1
 },
 {
 "page": "https://luxestyle.ch/products/waterproof-stainless-steel-jewelry-set-18k-gold-tarnish-free?variant=55752421835137&country=CH&currency=CHF&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic",
@@ -18348,12 +17178,6 @@
 "position": 4
 },
 {
-"page": "https://luxestyle.ch/products/weihnachtsschmuck-fur-katzen-795072",
-"clicks": 0,
-"impressions": 1,
-"position": 14
-},
-{
 "page": "https://luxestyle.ch/products/weisse-low-rise-denim-shorts-fur-damen-624800",
 "clicks": 0,
 "impressions": 4,
@@ -18374,8 +17198,8 @@
 {
 "page": "https://luxestyle.ch/products/weiten-stilvoller-damen-hoodie-624500",
 "clicks": 0,
-"impressions": 2,
-"position": 58
+"impressions": 1,
+"position": 73
 },
 {
 "page": "https://luxestyle.ch/products/wellen-curler-mit-ionen-pflege-609000",
@@ -18428,8 +17252,8 @@
 {
 "page": "https://luxestyle.ch/products/wimpern-augenbrauengel-6a42a6",
 "clicks": 0,
-"impressions": 4,
-"position": 28
+"impressions": 5,
+"position": 32.4
 },
 {
 "page": "https://luxestyle.ch/products/wimpern-dauerwelle-starter-kit-147008",
@@ -18442,12 +17266,6 @@
 "clicks": 0,
 "impressions": 2,
 "position": 10.5
-},
-{
-"page": "https://luxestyle.ch/products/winddichte-gesichtsmaske-fur-herbst-und-winter-609100",
-"clicks": 0,
-"impressions": 1,
-"position": 10
 },
 {
 "page": "https://luxestyle.ch/products/winter-arbeitsschuhe-mit-stahlkappe-613100",
@@ -18494,7 +17312,7 @@
 {
 "page": "https://luxestyle.ch/products/winter-sneaker-fur-herren-warm-gefuttert-602700",
 "clicks": 0,
-"impressions": 29,
+"impressions": 28,
 "position": 44.1
 },
 {
@@ -18506,8 +17324,8 @@
 {
 "page": "https://luxestyle.ch/products/winter-stiefel-fur-babys-7a1570",
 "clicks": 0,
-"impressions": 3,
-"position": 43.3
+"impressions": 4,
+"position": 44.3
 },
 {
 "page": "https://luxestyle.ch/products/winter-warme-haussocken-mit-anti-rutsch-sohle-927808",
@@ -18570,6 +17388,12 @@
 "position": 6
 },
 {
+"page": "https://luxestyle.ch/products/wolljacke-fur-herren-grau-slim-fit-605700",
+"clicks": 0,
+"impressions": 1,
+"position": 2
+},
+{
 "page": "https://luxestyle.ch/products/wollstiefel-fur-madchen-ee80b8",
 "clicks": 0,
 "impressions": 1,
@@ -18618,10 +17442,10 @@
 "position": 8
 },
 {
-"page": "https://luxestyle.ch/products/ximia-armband-mit-naturstein-wurfelkette-611900",
+"page": "https://luxestyle.ch/products/ximonth-nagelpflege-essenz-mit-bienengift-843393",
 "clicks": 0,
 "impressions": 1,
-"position": 55
+"position": 58
 },
 {
 "page": "https://luxestyle.ch/products/xlite100-intelligentes-velo-rucklicht-40565d",
@@ -18632,26 +17456,38 @@
 {
 "page": "https://luxestyle.ch/products/yoga-bolster-halbrund-baumwolle",
 "clicks": 0,
-"impressions": 25,
-"position": 52.5
+"impressions": 16,
+"position": 55.6
 },
 {
 "page": "https://luxestyle.ch/products/yoga-gurt-fur-stretching-training-03d0d3",
 "clicks": 0,
-"impressions": 89,
-"position": 55.5
+"impressions": 90,
+"position": 54.7
+},
+{
+"page": "https://luxestyle.ch/products/yoga-matte-fur-sport-und-fitness-139330",
+"clicks": 0,
+"impressions": 1,
+"position": 40
 },
 {
 "page": "https://luxestyle.ch/products/yoga-top-mit-reissverschluss-langarm-602200",
 "clicks": 0,
-"impressions": 23,
-"position": 28.3
+"impressions": 26,
+"position": 29.9
 },
 {
 "page": "https://luxestyle.ch/products/ysm8004-randlose-sonnenbrille-unisex-639600",
 "clicks": 0,
-"impressions": 2,
-"position": 6
+"impressions": 1,
+"position": 7
+},
+{
+"page": "https://luxestyle.ch/products/yulu-hanf-strandtuch-634700",
+"clicks": 0,
+"impressions": 6,
+"position": 63
 },
 {
 "page": "https://luxestyle.ch/products/z01-smartwatch-3833c9",
@@ -18708,22 +17544,10 @@
 "position": 31.5
 },
 {
-"page": "https://luxestyle.ch/products/zwei-rad-sportsschuhe-562560",
-"clicks": 0,
-"impressions": 1,
-"position": 61
-},
-{
 "page": "https://luxestyle.ch/products/zwei-wege-ortungsgerat-fur-kinder-279872",
 "clicks": 0,
 "impressions": 1,
 "position": 1
-},
-{
-"page": "https://luxestyle.ch/products/zweisfarbiger-wangenblass-0cb179",
-"clicks": 0,
-"impressions": 1,
-"position": 97
 },
 {
 "page": "https://luxestyle.ch/products/zweiteiler-crop-top-maxi-rock-971521",
