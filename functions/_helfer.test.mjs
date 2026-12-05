@@ -16,11 +16,11 @@ ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgabe
 
 function kv() { const m = new Map(); return { m, get: async (k) => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async (k) => { m.delete(k); } }; }
 const jetzt = Math.floor(Date.now() / 1000);
-let stripe = {}; let llmCalls = []; let stripeCalls = []; let klaviyoCalls = [];
+let stripe = {}; let llmCalls = []; let stripeCalls = []; let klaviyoCalls = []; let telegramCalls = [];
 globalThis.fetch = async (url, o = {}) => {
   url = String(url);
   if (url.startsWith('https://api.anthropic.com/')) { const b = JSON.parse(o.body); llmCalls.push(b); return new Response(JSON.stringify({ content: [{ type: 'thinking', thinking: 'x' }, { type: 'text', text: 'ENTWURF: ' + b.messages[0].content.slice(0, 20) }], stop_reason: 'end_turn' }), { status: 200 }); }
-  if (url.startsWith('https://api.telegram.org/')) return new Response('{}');
+  if (url.startsWith('https://api.telegram.org/')) { telegramCalls.push(JSON.parse(o.body).text); return new Response('{}'); }
   if (url.startsWith('https://a.klaviyo.com/')) { klaviyoCalls.push({ url, o }); return new Response('', { status: 202 }); }
   assert.ok(url.startsWith('https://api.stripe.com/v1/'), url); assert.equal(o.headers.Authorization, 'Bearer sk_demo');
   const p = url.slice('https://api.stripe.com/v1'.length); stripeCalls.push((o.method || 'GET') + ' ' + p);
@@ -109,6 +109,15 @@ r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.pl
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];
 const a3 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a3.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a3));
 r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 402 && r.j.abo, 'gekündigt sperrt');
+ok(telegramCalls.some(x => x.includes('auf canceled') && !x.includes('@')), 'Besitzer erfährt die Kündigung (ohne Namen)');
+// Zahlung offen: Zugang bleibt, Besitzer wird einmal informiert
+telegramCalls.length = 0;
+stripe['/subscriptions/sub_1'] = [200, abo('past_due', 'ki_helfer_pro_monat')];
+const a5 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a5.status = 'active'; a5.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a5));
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200, 'Zahlung offen: Zugang bleibt');
+ok(telegramCalls.length === 1 && telegramCalls[0].includes('auf past_due'), 'Zahlung offen: genau eine Meldung');
+const a6 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a6.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a6));
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200 && telegramCalls.length === 1, 'Zahlung offen: keine zweite Meldung ohne Wechsel');
 // Stripe nicht erreichbar: letzter Stand gilt bis 24 h
 const a4 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a4.status = 'active'; a4.aboStand = Date.now() - 2 * 3600e3; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a4));
 stripe['/subscriptions/sub_1'] = [500, {}];

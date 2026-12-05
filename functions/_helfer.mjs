@@ -94,8 +94,14 @@ export async function aboPruefen(env, k, { fetchFn = fetch, jetzt = Date.now() }
   if (!aktuell || aktuell.kunde !== k.kunde || aktuell.abo !== k.abo || aktuell.tokHash !== k.tokHash
       || await env.HELFER_KV.get("tok:" + k.tokHash) !== k.kunde) return null;
   if (r && r.ok && r.j && r.j.status) {
+    const vorher = aktuell.status;
     aktuell.status = r.j.status; aktuell.plan = planAusAbo(r.j) || aktuell.plan; aktuell.aboStand = jetzt;
-    await kontoSchreiben(env, aktuell); return aktuell;
+    await kontoSchreiben(env, aktuell);
+    // Dem Besitzer genau einmal je Wechsel melden (ohne Namen oder E-Mail): Zahlung offen oder gekündigt.
+    if (vorher !== aktuell.status && ["past_due", "canceled"].includes(aktuell.status)) {
+      try { await telegram(env, `KI-Helfer: ein Abo wechselt von ${vorher || "neu"} auf ${aktuell.status} (Paket ${aktuell.plan || "?"}).`, fetchFn); } catch {}
+    }
+    return aktuell;
   }
   if (r && r.status === 404) { aktuell.status = "canceled"; aktuell.aboStand = jetzt; await kontoSchreiben(env, aktuell); return aktuell; }
   if (!aktuell.aboStand || jetzt - aktuell.aboStand > 24 * 3600e3) aktuell.status = "unbekannt";

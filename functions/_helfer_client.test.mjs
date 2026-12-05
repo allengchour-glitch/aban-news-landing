@@ -66,7 +66,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   const local = new Map([['ki-helfer-schluessel', key], ['ki-helfer-verlauf', JSON.stringify(initialHistory)]]);
   const writes = [], requests = [], pending = [], clipboard = [], timers = [];
   for (const id of ['#anmelden', '#arbeitsplatz', '#anm-form', '#anm-key', '#anm-meld', '#paket', '#genutzt', '#balken',
-    '#abo-status', '#profil-fehlt', '#profil-form', '#profil-meld', '#verlauf', '#portal', '#konto-meld', '#zeige-key',
+    '#abo-status', '#abo-hinweis', '#profil-fehlt', '#profil-form', '#profil-meld', '#verlauf', '#portal', '#konto-meld', '#zeige-key',
     '#key-anzeige', '#key-kopieren', '#abmelden', '#verlauf-leeren', '#loeschen', '#app-meld', '#vorlage', '#vorlage-laden',
     '[data-schritt=profil]', '[data-schritt=entwurf]']) get(id);
   const input = get('textarea'), output = get('.kh-ausgabe'), run = get('.kh-los'), copy = get('.kh-kopieren');
@@ -117,7 +117,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   const values = () => Object.fromEntries(fields.map(f => [f.name, f.value]));
   const edit = changes => { for (const [name, value] of Object.entries(changes)) fields.find(f => f.name === name).value = value; };
   const state = (p = initialProfile, used = 0) => ({ ok: true, profil: { ...p }, plan: options.plan || 'starter', planName: options.plan === 'pro' ? 'Pro' : 'Starter',
-    genutzt: used, limit: options.plan === 'pro' ? 600 : 100, status: 'trialing', aufgaben: options.plan === 'pro' ? [...tasks] : ['offerte', 'mail', 'nachfassen'] });
+    genutzt: options.used ?? used, limit: options.plan === 'pro' ? 600 : 100, status: options.status || 'trialing', aufgaben: options.plan === 'pro' ? [...tasks] : ['offerte', 'mail', 'nachfassen'] });
   // Ein deaktivierter Standard-Submitknopf löst weder Klick noch implizites Enter-Submit aus.
   // submit() bleibt zusätzlich ein direktes Formereignis, um den Pendingguard selbst zu prüfen.
   const saveFromUI = () => { if (!save.disabled) { event(save, 'click'); event(get('#profil-form'), 'submit'); } };
@@ -153,6 +153,19 @@ await testcase('Erstbefüllung', async () => {
   const h = await loaded(); fieldsEqual(h, profile, 'Gespeichertes Firmenwissen wird beim Öffnen befüllt');
   check('Erstladung zeigt Arbeitsplatz und Starterkontingent', !h.get('#arbeitsplatz').hidden && h.get('#genutzt').textContent === '0 von 100');
   check('Erstladung erzeugt keinen Entwurf oder Schreibaufruf', h.requests.length === 1 && h.writes.length === 0);
+});
+
+await testcase('Hinweise zu Zahlung und Kontingent', async () => {
+  let h = await loaded(profile, [], {});
+  check('Normal: kein Hinweis', h.get('#abo-hinweis').hidden === true && h.get('#abo-hinweis').textContent === '');
+  h = await loaded(profile, [], { used: 80 });
+  check('80 von 100: Hinweis mit Zahlen', h.get('#abo-hinweis').hidden === false && h.get('#abo-hinweis').textContent.includes('80 von 100'));
+  h = await loaded(profile, [], { used: 79 });
+  check('79 von 100: noch kein Hinweis', h.get('#abo-hinweis').hidden === true);
+  h = await loaded(profile, [], { used: 100 });
+  check('100 von 100: Kontingent erreicht', h.get('#abo-hinweis').textContent.includes('erreicht'));
+  h = await loaded(profile, [], { status: 'past_due' });
+  check('Zahlung offen: Hinweis auf Abo verwalten', h.get('#abo-hinweis').hidden === false && h.get('#abo-hinweis').textContent.includes('Abo verwalten'));
 });
 
 await testcase('Zwei Entwürfe nach Änderungen', async () => {
