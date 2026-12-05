@@ -14034,3 +14034,4 @@ portabel-mini-elektrosewingmaschine-multifunkt-810113	-	-	-	unklar pid 1602002 P
 handgemaltes-abstraktes-olgemalde-984064	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 zitrus-krauter-kerze-163266	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 4er-set-pvc-fussmatten-fur-auto-suv-truck-schn-525954	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+4-in-1-messerscharfer-schwarz-ca325b	-	-	-	unklar pid 16900500 Insufficient API points. Used 	klinge
