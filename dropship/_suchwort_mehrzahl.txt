@@ -4544,3 +4544,13 @@ gid://shopify/Product/16756006748551	hosen	Männchen Anzug Kurzhose Set mit Kraw
 gid://shopify/Product/16756089323911	kleider	Figurbetontes Wickelkleid
 gid://shopify/Product/16756341670279	kleider	Trägerkleid – einfarbig, niedriger Taillenb
 gid://shopify/Product/16756671578503	kleider	Kurzkleid mit runder Hals und Trompetenärmel
+gid://shopify/Product/16758931030407	kleider	Schwarzes Prinzessinnenkleid für Mädchen 6-24 Monate
+gid://shopify/Product/16758940959111	kleider	Geburtstagskleid für Mädchen, 1-jährig
+gid://shopify/Product/16759007904135	kleider	Babykleid mit langen Ärmeln aus Baumwolle
+gid://shopify/Product/16759018652039	kleider	Babykleid Set aus weicher Baumwolle, einfarbig rot
+gid://shopify/Product/16760186306951	kleider	Abendkleid Damen Schwarz Polyester
+gid://shopify/Product/16760186372487	kleider	Lolita-Prinzessinkleid
+gid://shopify/Product/16760306827655	kleider	Tassel Suspendierkleid – einfarbig
+gid://shopify/Product/16760309481863	kleider	V-Ausschnitt Trägerkleid – A-Line Sommerkleid
+gid://shopify/Product/16760372855175	kleider	Röckchen mit Rüschen – Sommerkleid
+gid://shopify/Product/16760372986247	kleider	Strapless Wickelkleid aus Strick
