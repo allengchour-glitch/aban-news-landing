@@ -214,5 +214,165 @@
    "title": "Elektronik & Technik kaufen | LuxeStyle Schweiz",
    "description": "Elektronik & Technik bei LuxeStyle Schweiz: Fernbedienungen, Audio- und Ladezubehör entdecken. Anschlüsse und Kompatibilität direkt am Artikel prüfen."
   }
+ },
+ "tastaturen": {
+  "id": "gid://shopify/Collection/756131168647",
+  "descriptionHtml": "<p>Tastaturen für Computer, Laptop und Tablet: kabellos oder mit Kabel, mechanisch, mit Gaming-Beleuchtung, faltbar oder als Set mit Maus.</p>",
+  "seo": {
+   "title": "Tastaturen & Tastatur-Sets online kaufen | LuxeStyle CH",
+   "description": "Tastaturen & Tastatur-Sets online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "computer-maeuse": {
+  "id": "gid://shopify/Collection/756131299719",
+  "descriptionHtml": "<p>Kabellose und kabelgebundene Mäuse für Büro, Laptop und Gaming: Bluetooth- und Funkmäuse, ergonomische Vertikalmäuse und Luftmäuse.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/pc-homeoffice\">PC &amp; Computer</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Computer-Mäuse online kaufen | LuxeStyle CH",
+   "description": "Computer-Mäuse online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "usb-flash-sticks": {
+  "id": "gid://shopify/Collection/756131430791",
+  "descriptionHtml": "<p>USB-Sticks für Smartphone und Computer: Mini-Sticks, Modelle aus Metall oder Holz, wasserdichte Sticks und Sticks im Motiv-Design.</p>",
+  "seo": {
+   "title": "USB-Sticks online kaufen | LuxeStyle CH",
+   "description": "USB-Sticks online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "ssd-festplatten": {
+  "id": "gid://shopify/Collection/756131463559",
+  "descriptionHtml": "<p>SSD und Festplatten für Notebook, PC und Smartphone: externe, mobile und M. 2-Laufwerke.</p>",
+  "seo": {
+   "title": "SSD & externe Festplatten online kaufen | LuxeStyle CH",
+   "description": "SSD & externe Festplatten online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "speicherkarten-kartenleser": {
+  "id": "gid://shopify/Collection/756131594631",
+  "descriptionHtml": "<p>Speicherkarten für Handy, Kamera und Fahrzeug-Recorder, Kartenleser für USB-A, Micro-USB und USB-C sowie Etuis für Speicherkarten.</p>",
+  "seo": {
+   "title": "Speicherkarten & Kartenleser online kaufen | LuxeStyle CH",
+   "description": "Speicherkarten & Kartenleser online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "usb-hubs-docks": {
+  "id": "gid://shopify/Collection/756131692935",
+  "descriptionHtml": "<p>USB-Hubs und Docking-Stationen für Laptop, MacBook und iPad: mehrere USB-Ports, HDMI, Ethernet, Kartenleser und USB-C.</p>",
+  "seo": {
+   "title": "USB-Hubs & Docking-Stationen online kaufen | LuxeStyle CH",
+   "description": "USB-Hubs & Docking-Stationen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "webcams-uebersetzer-rechner": {
+  "id": "gid://shopify/Collection/756131856775",
+  "descriptionHtml": "<p>USB-Webcams für Videoanrufe, Sprachübersetzer und Übersetzungsstifte sowie Tischrechner und Taschenrechner.</p>",
+  "seo": {
+   "title": "Webcams, Übersetzer & Taschenrechner online kaufen",
+   "description": "Webcams, Übersetzer & Taschenrechner online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "gaming-kopfhoerer-headsets": {
+  "id": "gid://shopify/Collection/756133134727",
+  "descriptionHtml": "<p>Headsets zum Spielen: mit Mikrofon, teils mit Beleuchtung, kabelgebunden oder kabellos, für PC und Konsole.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/kopfhoerer-audio\">Kopfhörer &amp; Audio</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Gaming-Headsets online kaufen | LuxeStyle CH",
+   "description": "Gaming-Headsets online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "vr-brillen-headsets": {
+  "id": "gid://shopify/Collection/755393429895",
+  "descriptionHtml": "<p>VR-Brillen für das Smartphone, Standalone-VR-Headsets und Controller für Virtual Reality — zum Spielen, Filme schauen und Ausprobieren.</p>",
+  "seo": {
+   "title": "VR-Brillen & Headsets online kaufen | LuxeStyle CH",
+   "description": "VR-Brillen & Headsets: Virtual Reality für Smartphone und Standalone, mit Controller. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "schreibtischlampen": {
+  "id": "gid://shopify/Collection/755393626503",
+  "descriptionHtml": "<p>Schreibtischlampen, Leselampen und Monitor-Lichtleisten — blendfrei, dimmbar und mit Akku für Büro und Studium.</p>",
+  "seo": {
+   "title": "Schreibtisch- & Leselampen online kaufen | LuxeStyle CH",
+   "description": "Schreibtisch- & Leselampen: dimmbare LED-Lampen und Monitor-Lichtleisten. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "solar-panels-ladegeraete": {
+  "id": "gid://shopify/Collection/756135035271",
+  "descriptionHtml": "<p>Faltbare Solarpanels, Solar-Ladegeräte fürs Handy, Laderegler und Halterungen für Solarmodule.</p>",
+  "seo": {
+   "title": "Solarpanels & Solar-Ladegeräte online kaufen | LuxeStyle CH",
+   "description": "Solarpanels & Solar-Ladegeräte online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "batterien-akkus": {
+  "id": "gid://shopify/Collection/756134936967",
+  "descriptionHtml": "<p>Batterien und wiederaufladbare Akkus: Knopfzellen, 18650-Zellen, AA/AAA sowie Ersatzakkus für Kameras und Fahrzeuge, dazu Batterietester und Batterie-Zubehör.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/solar-energie\">Strom, Batterien &amp; Solar</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Batterien & Akkus online kaufen | LuxeStyle CH",
+   "description": "Batterien & Akkus online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "akku-ladegeraete": {
+  "id": "gid://shopify/Collection/756135068039",
+  "descriptionHtml": "<p>Ladegeräte für wiederaufladbare Akkus und Batterien: Lader für 18650-Zellen, AA- und AAA-Akkus, Kamera- und Lithium-Akkus, mit USB-Anschluss oder als Set zusammen mit Akkus.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/solar-energie\">Strom, Batterien &amp; Solar</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Akku- & Batterieladegeräte online kaufen | LuxeStyle CH",
+   "description": "Akku- & Batterieladegeräte online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "tuerklingeln-tuerspione": {
+  "id": "gid://shopify/Collection/756132020615",
+  "descriptionHtml": "<p>Funk- und Video-Türklingeln mit Kamera und Gegensprechfunktion sowie digitale Türspione.</p>",
+  "seo": {
+   "title": "Türklingeln & Türspione online kaufen | LuxeStyle CH",
+   "description": "Türklingeln & Türspione online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "alarm-sensoren-melder": {
+  "id": "gid://shopify/Collection/756132053383",
+  "descriptionHtml": "<p>Alarmanlagen, Bewegungsmelder, Tür- und Fenstersensoren, Wassermelder, Kohlenmonoxidmelder sowie Detektoren für versteckte Kameras.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/ueberwachungskameras\">Sicherheit &amp; Überwachung</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Alarm, Sensoren & Melder online kaufen | LuxeStyle CH",
+   "description": "Alarm, Sensoren & Melder online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "action-sport-wildkameras": {
+  "id": "gid://shopify/Collection/756133691783",
+  "descriptionHtml": "<p>Action-Kameras, Sport- und Outdoor-Kameras, Camcorder, Kinderkameras und Wildkameras.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/drohnen-kameras\">Kamera, Foto &amp; Drohnen</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Action-, Sport- & Wildkameras online kaufen | LuxeStyle CH",
+   "description": "Action-, Sport- & Wildkameras online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "drohnen-zubehoer-fpv": {
+  "id": "gid://shopify/Collection/756133953927",
+  "descriptionHtml": "<p>Akkus, Ladegeräte, Propeller, Taschen, Rucksäcke und Ersatzteile für Drohnen und FPV-Flugmodelle.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/drohnen-kameras\">Kamera, Foto &amp; Drohnen</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Drohnen-Zubehör & FPV-Teile online kaufen | LuxeStyle CH",
+   "description": "Drohnen-Zubehör & FPV-Teile online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "fernbedienungen-universal": {
+  "id": "gid://shopify/Collection/756133659015",
+  "descriptionHtml": "<p>Universal- und Ersatz-Fernbedienungen für Fernseher, Klimaanlagen, Garagentore und Smart-Home-Geräte.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/beamer-heimkino\">TV, Beamer &amp; Streaming</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Fernbedienungen online kaufen | LuxeStyle CH",
+   "description": "Fernbedienungen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "netzwerk-router": {
+  "id": "gid://shopify/Collection/689991909761",
+  "descriptionHtml": "<p>Router, WLAN-Repeater und Netzwerk-Zubehör für stabiles Internet. 🇨🇭 Schweizer Shop · 30 Tage Rückgabe · Code WELCOME10 = –10%.</p>",
+  "seo": {
+   "title": "Netzwerk & WLAN kaufen Schweiz | LuxeStyle",
+   "description": "Router, WLAN-Repeater und Netzwerk-Zubehör für stabiles Internet."
+  }
+ },
+ "laptop-tablet-staender": {
+  "id": "gid://shopify/Collection/756131627399",
+  "descriptionHtml": "<p>Ständer, Halterungen und Kühler für Laptop, Tablet und Monitor: faltbar, verstellbar, teils mit Kühlfunktion oder USB-Ladeanschluss.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/pc-homeoffice\">PC &amp; Computer</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Ständer & Kühler für Laptop, Tablet & Monitor online kaufen",
+   "description": "Ständer & Kühler für Laptop, Tablet & Monitor online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
  }
 }
