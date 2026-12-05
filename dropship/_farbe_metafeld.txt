@@ -561,3 +561,4 @@ gid://shopify/Product/16752460464519	Braun
 gid://shopify/Product/15510920659329	Silber
 gid://shopify/Product/16762221298055	Weiss
 gid://shopify/Product/16763506655623	Rot
+gid://shopify/Product/16765190013319	Blau
