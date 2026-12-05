@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-05 06:49 UTC, Stand 2026-12-05 09:19 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-05 06:49 UTC, Stand 2026-12-05 09:22 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **34'839**
-- Optionen mit englischen Werten (Kandidaten): 1'150
-- Optionen übersetzt: **0** · Werte übersetzt: **0**
+- Produkte gesehen: **45'657**
+- Optionen mit englischen Werten (Kandidaten): 1'346
+- Optionen übersetzt: **1** · Werte übersetzt: **1**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'479
+- Werte mit unbekanntem Wort (unverändert): 3'911
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 27
-- übersprungen «kleidungsstueck-im-wert»: 22
+- übersprungen «kollision-nach-uebersetzung»: 30
+- übersprungen «kleidungsstueck-im-wert»: 27
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -60,6 +60,9 @@
 - `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
 - `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 - `15498676502913` [Farbe] kapuzen-shirt-mit-stickerei-und-hakel-details-620500: 3 Apricot → 3 Aprikose; 3 Apricot color → 3 Aprikose
+- `15504103768449` [Farbe] pailletten-disco-hemd-fur-teenager-618700: Black Color → Schwarz
+- `15509446885761` [Grösse] magic-academy-freizeit-rucksack-2c9b67: 16 inches → 16 Zoll; 16inches → 16 Zoll
+- `15517782933889` [Farbe] a-linien-kleid-mit-spitze-und-ruschen-616000: Emerald Green → Smaragdgrün
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -88,5 +91,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 123, `powder` 99, `french` 84, `size` 69, `cherry` 53, `elegant` 53, `high` 53, `core` 52, `one` 50, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `chain` 39, `four` 37, `(insole` 36, `space` 33, `inner` 33, `tc` 31, `li` 31, `end` 29, `blossom` 28, `carbon` 28, `intergold` 28, `opp` 27, `of` 27, `plush` 26, `gel` 26, `stickers` 26, `happy` 25, `tea` 24, `avocado` 24, `basic` 24, `you` 24, `×` 23, `eyelashes` 23, `two` 21, `lotus` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `light` 19, `gun` 19, `line` 19, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `weiß` 19, `lamp` 19, `holder` 19, `full` 18, `color` 18, `waist` 18, `to` 18, `the` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `degrees` 17, `ice` 17
+`⟨satzbau:adjektiv-vor-nomen⟩` 143, `powder` 103, `french` 84, `core` 70, `size` 69, `elegant` 65, `high` 64, `one` 60, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 44, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `end` 31, `li` 31, `carbon` 30, `blossom` 29, `avocado` 29, `of` 29, `lotus` 28, `intergold` 28, `opp` 27, `tea` 27, `plush` 27, `gel` 26, `stickers` 26, `×` 25, `happy` 25, `two` 24, `weiß` 24, `basic` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `love` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `the` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `⟨satzbau:nomen-vor-farbe⟩` 18, `full` 18
 

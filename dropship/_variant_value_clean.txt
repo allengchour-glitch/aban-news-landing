@@ -4639,3 +4639,4 @@ gid://shopify/Product/16760416764295	Farbe	1
 gid://shopify/Product/16760876269959	Farbe	42
 gid://shopify/Product/16760921194887	Farbe	2
 gid://shopify/Product/16760923750791	Farbe	8
+gid://shopify/Product/15508448084353	Farbe	1

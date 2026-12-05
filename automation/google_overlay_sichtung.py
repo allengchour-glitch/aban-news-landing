@@ -16,6 +16,12 @@ ABLAUF (schreibt in den Shop nur «anwenden» mit SCHARF=1):
                               verlangt die Datei aus Schritt 2 (angewendet wird, was angesehen wurde). Ohne SCHARF nur «würde …».
   Rückweg: SCHARF=1 python3 automation/google_variantenbild_overlay.py --zurueck <handle>
 
+  4. galerie-weg datei.json  LÖSCHT Galeriebilder mit eingebranntem Werbetext/Infografik (05.12.2026: Google las «The new upgrade · EASY TO USE …»,
+                              «PRODUCT FEATURES · shop now» in NICHT-Hauptbildern, an denen keine Variante hängt). [{"handle": "…", "media": ["86433", …], "grund": "…"}]
+                              Nie das Hauptbild, nie ein Variantenbild, mindestens 2 Bilder bleiben; Rücklesen; Zeile in
+                              dropship/_bild_werbetext_entfernt.txt (URL bleibt, Rückholung möglich) UND im Ledger (art «galerie-geloescht»).
+                              Ohne SCHARF=1 nur «würde …». Ein gelöschtes ALTES Variantenbild (Spalte alte_media der Zuschnitt-Zeilen) macht --zurueck dafür unmöglich.
+
 urteile.json = Liste von Einträgen; «media» = die letzten Ziffern der Bild-ID aus dem Bogen (muss unter den Medien des Produkts eindeutig sein):
   {"handle": "…", "media": "50480769", "methode": "textweg"}                                        # bild_text_weg.bearbeite (OCR, nur gleichmässiger Grund)
   {"handle": "…", "media": "62811527", "methode": "fill", "region": [0, .74, 1, .97], "pad": 8}      # Text in der Region (Bruchteile) mit Randfarbe füllen
@@ -56,6 +62,34 @@ def finde_medium(medien, kurz):
     if len(treffer) != 1:
         raise ValueError(f"Bild «{kurz}»: {len(treffer)} Treffer unter den Produktmedien (eindeutig muss es sein)")
     return treffer[0]
+
+
+def galerie_pruefen(liste):
+    """Prüft die Datei für «galerie-weg»: [{handle, media: [Endziffern…], grund?}]. ValueError bei Formfehlern."""
+    if not isinstance(liste, list) or not liste:
+        raise ValueError("galerie-weg: Liste von Einträgen erwartet")
+    for i, e in enumerate(liste):
+        if not isinstance(e, dict) or not e.get("handle") or not isinstance(e.get("media"), list) or not e["media"] \
+                or not all(isinstance(k, (str, int)) and str(k).strip() for k in e["media"]):
+            raise ValueError(f"Eintrag {i}: handle und eine nichtleere media-Liste sind Pflicht")
+    return liste
+
+
+def galerie_plan(alle, hauptbild, an_variante, ziele, mindest=2):
+    """Rein: (weg, probleme). Nie das Hauptbild, nie ein Variantenbild, und es müssen mindestens «mindest» Bilder bleiben."""
+    weg, probleme = [], []
+    for z in ziele:
+        if z in weg:
+            continue
+        if z == hauptbild:
+            probleme.append(f"…{z[-8:]} ist das Hauptbild")
+        elif z in an_variante:
+            probleme.append(f"…{z[-8:]} hängt an einer Variante (erst umhängen/zuschneiden)")
+        else:
+            weg.append(z)
+    if not probleme and len(alle) - len(weg) < mindest:
+        probleme.append(f"es blieben nur {len(alle) - len(weg)} Bild(er) (Mindestzahl {mindest})")
+    return weg, probleme
 
 
 def urteile_pruefen(liste):
@@ -322,6 +356,59 @@ def cmd_anwenden(datei):
     return 0
 
 
+ENTFERNT = os.path.join(REPO, "dropship", "_bild_werbetext_entfernt.txt")
+Q_GALERIE = ('query($id:ID!){product(id:$id){featuredMedia{id} media(first:100){nodes{id ... on MediaImage{image{url}}}}}}')
+M_GAL_DEL = ('mutation($id:ID!,$m:[ID!]!){productDeleteMedia(productId:$id,mediaIds:$m)'
+             '{deletedMediaIds mediaUserErrors{field message}}}')
+
+
+def cmd_galerie_weg(datei):
+    import werbetest_sperre as wts
+    gvo = _gvo()
+    liste = galerie_pruefen(json.load(open(datei, encoding="utf-8")))
+    heute = time.strftime("%Y-%m-%d")
+    iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    n_weg = n_fehl = 0
+    for e in liste:
+        h = e["handle"]
+        if wts.gesperrt(h):
+            print("SPERRE (Werbetest)", h); continue
+        p = produkt(h)
+        if p["status"] != "ACTIVE":
+            print("nicht aktiv", h); continue
+        d = gvo.gql(Q_GALERIE, {"id": p["id"]})["data"]["product"]
+        haupt = (d.get("featuredMedia") or {}).get("id")
+        alle = [m["id"] for m in d["media"]["nodes"]]
+        urls = {m["id"]: (m.get("image") or {}).get("url", "") for m in d["media"]["nodes"]}
+        an_var = {v["media"] for v in gvo.varianten_lesen(p["id"]) if v["media"]}
+        ziele = [finde_medium(alle, k) for k in e["media"]]
+        weg, probleme = galerie_plan(alle, haupt, an_var, ziele)
+        if probleme:
+            n_fehl += 1
+            print(f"✗ {h[:44]}: {'; '.join(probleme)} → nichts gelöscht"); continue
+        if not SCHARF:
+            print(f"würde löschen {h[:44]:44} {len(weg)} von {len(alle)} Bildern: " + ", ".join("…" + gvo.kurz(w)[-8:] for w in weg)); continue
+        r = ((gvo.gql(M_GAL_DEL, {"id": p["id"], "m": weg}).get("data") or {}).get("productDeleteMedia") or {})
+        if r.get("mediaUserErrors"):
+            print(f"⚠️ {h[:44]}: {str(r['mediaUserErrors'][0])[:120]}")
+        d2 = gvo.gql(Q_GALERIE, {"id": p["id"]})["data"]["product"]
+        danach = {m["id"] for m in d2["media"]["nodes"]}
+        haupt2 = (d2.get("featuredMedia") or {}).get("id")
+        for mid in weg:
+            if mid in danach:
+                n_fehl += 1
+                print(f"⛔ …{gvo.kurz(mid)[-8:]} steht nach der Mutation NOCH — nicht quittiert"); continue
+            with open(ENTFERNT, "a", encoding="utf-8") as fh:
+                fh.write("\t".join([p["id"], mid, urls.get(mid, ""), iso]) + "\n")
+            gvo.ledger_schreiben(datum=heute, handle=h, produkt=gvo.kurz(p["id"]), art="galerie-geloescht", alte_media=mid, neue_media="",
+                                 varianten="", methode="sichtung-galerie-weg",
+                                 notiz=((e.get("grund") or "Werbetext im Galeriebild") + " · URL: " + urls.get(mid, ""))[:400])
+            n_weg += 1
+        print(f"✅ {h[:44]:44} {len(weg)} gelöscht · {len(danach)} Bilder übrig · Hauptbild {'unverändert' if haupt2 == haupt else 'GEÄNDERT ' + str(haupt2)}", flush=True)
+    print(f"FERTIG{'' if SCHARF else ' (TROCKEN — SCHARF=1 schreibt)'}: {n_weg} gelöscht, {n_fehl} Problem(e)")
+    return 1 if n_fehl else 0
+
+
 # ───────────────────────────── Selbsttest ─────────────────────────────
 
 def selbsttest():
@@ -396,6 +483,17 @@ def selbsttest():
         soll(fuellen(a, [0, 0, .3, .3], 8)[0], None, "fill: Region ohne Text → nichts")
     except OSError:
         print("Hinweis: DejaVu-Schrift fehlt — fill-Test übersprungen")
+    A = ["gid://x/M/1", "gid://x/M/2", "gid://x/M/3", "gid://x/M/4"]
+    soll(galerie_plan(A, A[0], {A[1]}, [A[2]]), ([A[2]], []), "Galerie: normales Bild geht weg")
+    soll(galerie_plan(A, A[0], {A[1]}, [A[2], A[2]])[0], [A[2]], "Galerie: doppelt genannt zählt einmal")
+    soll(galerie_plan(A, A[0], set(), [A[0]])[0], [], "Galerie: Hauptbild bleibt")
+    soll(len(galerie_plan(A, A[0], set(), [A[0]])[1]), 1, "Galerie: Hauptbild meldet Problem")
+    soll(galerie_plan(A, A[0], {A[1]}, [A[1]])[0], [], "Galerie: Variantenbild bleibt")
+    soll(len(galerie_plan(A[:3], A[0], set(), [A[1], A[2]])[1]), 1, "Galerie: nie unter 2 Bilder")
+    soll(galerie_plan(A[:3], A[0], set(), [A[1]]), ([A[1]], []), "Galerie: drei Bilder, eines weg → zwei bleiben")
+    wirft(lambda: galerie_pruefen([]), "Galerie: leere Liste")
+    wirft(lambda: galerie_pruefen([{"handle": "h", "media": []}]), "Galerie: leere media")
+    soll(len(galerie_pruefen([{"handle": "h", "media": ["123", 456]}])), 1, "Galerie: gültiger Eintrag")
     print(f"SELBSTTEST {'OK' if not f else 'FEHLER'}: {n - f}/{n}")
     return 1 if f else 0
 
@@ -409,6 +507,8 @@ def main(argv):
         cmd_kandidaten(argv[1]); return 0
     if len(argv) == 2 and argv[0] == "anwenden":
         return cmd_anwenden(argv[1])
+    if len(argv) == 2 and argv[0] == "galerie-weg":
+        return cmd_galerie_weg(argv[1])
     print(__doc__)
     return 2
 
