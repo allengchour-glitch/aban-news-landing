@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const tmp = mkdtempSync(path.join(tmpdir(), 'helfer-'));
 const H = await import(pathToFileURL(path.join(here, '_helfer.mjs')).href);
 const lade = async (name) => { const src = readFileSync(path.join(here, 'api', name + '.js'), 'utf8').replace('"../_helfer.mjs"', JSON.stringify(pathToFileURL(path.join(here, '_helfer.mjs')).href)); const f = path.join(tmp, name + '.mjs'); writeFileSync(f, src); return import(pathToFileURL(f).href); };
-const [start, profil, run, portal, zugang, demo, loeschen, verlauf] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen', 'helfer-verlauf'].map(lade));
+const [start, profil, run, portal, zugang, demo, loeschen, verlauf, wunsch] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen', 'helfer-verlauf', 'helfer-wunsch'].map(lade));
 let checks = 0; const ok = (c, m) => { assert.ok(c, m); checks++; };
 
 ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgaben.includes('einwand') && ['nachfassen', 'einwand'].every((x) => H.PLAENE.pro.aufgaben.includes(x) && H.AUFGABEN[x]), 'Pakete: Nachfassen in Starter, Einwand nur Pro');
@@ -105,6 +105,17 @@ r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'constructor'
 r = await call(demo.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für die Anfrage.' }, { ip: '9.9.9.9' }); ok(r.s === 400, 'Demo: Überarbeiten nur für Kunden');
 ok(H.PLAENE.starter.aufgaben.includes('ueberarbeiten') && H.PLAENE.pro.aufgaben.includes('ueberarbeiten'), 'Überarbeiten in beiden Paketen');
 r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.plan === 'pro' && r.j.limit === 600, 'Plan nachgeführt');
+// Wunsch-Kanal: nur für Kunden, Text nur per Telegram (ohne Kundenangaben), nicht gespeichert, höchstens 3 am Tag
+telegramCalls.length = 0;
+r = await call(wunsch.onRequestPost, { text: 'Bitte mehr Vorlagen für Treuhänder' }, {}); ok(r.s === 401, 'Wunsch: ohne Zugang abgelehnt');
+r = await call(wunsch.onRequestPost, { text: 'kurz' }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu kurz');
+r = await call(wunsch.onRequestPost, { text: 'x'.repeat(801) }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu lang');
+r = await call(wunsch.onRequestPost, { text: '  Bitte mehr Vorlagen   für Treuhänder  ' }, { key: k2 }); ok(r.s === 200 && r.j.ok, 'Wunsch: angenommen');
+ok(telegramCalls.length === 1 && telegramCalls[0].includes('Bitte mehr Vorlagen für Treuhänder') && telegramCalls[0].includes('Paket pro') && !telegramCalls[0].includes('cus_1') && !telegramCalls[0].includes('@'), 'Wunsch: Telegram mit Paket, ohne Kundenangaben');
+ok([...env.HELFER_KV.m.entries()].every(([k, v]) => !String(v).includes('Treuhänder')), 'Wunsch: Text nicht gespeichert');
+ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '1', 'Wunsch: Monatszähler');
+await call(wunsch.onRequestPost, { text: 'Zweiter Wunsch für die App' }, { key: k2 }); await call(wunsch.onRequestPost, { text: 'Dritter Wunsch für die App' }, { key: k2 });
+r = await call(wunsch.onRequestPost, { text: 'Vierter Wunsch für die App' }, { key: k2 }); ok(r.s === 429 && telegramCalls.length === 3, 'Wunsch: höchstens 3 am Tag'); ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '3', 'Wunsch: Monatszähler zählt weiter (3)');
 // Kündigung sperrt
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];
 const a3 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a3.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a3));

@@ -83,6 +83,25 @@ def stat_monat(token, account, monat, get=_get):
         raise
 
 
+def wuensche_monat(token, account, monat, get=_get):
+    """Anzahl der Kundenwünsche im Monat (nur der Zähler, nie die Texte). None = nicht messbar, 0 = noch keine."""
+    h = {"Authorization": "Bearer " + token}
+    base = f"https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces"
+    s, t = get(base + "?per_page=100", h)
+    ns = [n for n in json.loads(t).get("result") or [] if n.get("title") == "HELFER_KV"]
+    if not ns:
+        return None
+    try:
+        s, t = get(f"{base}/{ns[0]['id']}/values/" + urllib.parse.quote(f"wuensche:{monat}", safe=""), h)
+        return int(str(t).strip() or 0)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return 0
+        raise
+    except ValueError:
+        return None
+
+
 def stat_zeile(stat, monat):
     if stat is None:
         return "Gebrauch: nicht messbar"
@@ -119,7 +138,7 @@ def klaviyo_status(abos, key, post=None):
     return ok
 
 
-def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False, klaviyo=True):
+def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False, klaviyo=True, wuensche=None):
     tag = 24 * 3600
     t = jetzt.timestamp()
     neu = [a for a in abos if a["created"] >= t - tag]
@@ -139,6 +158,8 @@ def bericht(abos, demo, jetzt, wochentag_immer=0, stat=False, klaviyo=True):
     zeilen.append("Demo gestern: " + ("nicht messbar" if demo is None else f"{demo} Anfragen"))
     if stat is not False and jetzt.weekday() == wochentag_immer:
         zeilen.append(stat_zeile(stat, jetzt.strftime("%Y-%m")))
+    if wuensche is not None and jetzt.weekday() == wochentag_immer:
+        zeilen.append(f"Kundenwünsche {jetzt.strftime('%Y-%m')}: {wuensche}")
     if not klaviyo:
         zeilen.append("Klaviyo-Schlüssel fehlt: keine Willkommens- und Testende-Mails (Besitzer-Schritt offen).")
     etwas = bool(neu or weg or (demo or 0) > 0)
@@ -171,7 +192,13 @@ def main():
             stat = stat_monat(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), jetzt.strftime("%Y-%m"))
         except Exception as e:
             fehler.append(f"Zähler nicht lesbar ({type(e).__name__})")
-    text, senden = bericht(abos, demo, jetzt, stat=stat, klaviyo=bool(os.environ.get("KLAVIYO_PRIVATE_KEY")))
+    wuensche = None
+    if os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        try:
+            wuensche = wuensche_monat(os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), jetzt.strftime("%Y-%m"))
+        except Exception as e:
+            fehler.append(f"Wunschzähler nicht lesbar ({type(e).__name__})")
+    text, senden = bericht(abos, demo, jetzt, stat=stat, klaviyo=bool(os.environ.get("KLAVIYO_PRIVATE_KEY")), wuensche=wuensche)
     if fehler:
         text += "\nWarnung: " + "; ".join(fehler)
         senden = True

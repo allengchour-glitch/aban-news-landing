@@ -93,7 +93,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
     localStorage: { getItem: k => local.get(k) ?? null,
       setItem: (k, v) => { writes.push([k, String(v)]); local.set(k, String(v)); }, removeItem: k => local.delete(k) },
     fetch: (url, options) => {
-      if (!['/api/helfer-profil', '/api/helfer-run', '/api/helfer-verlauf'].includes(url)) throw Error('Nicht erlaubter lokaler Aufruf: ' + url);
+      if (!['/api/helfer-profil', '/api/helfer-run', '/api/helfer-verlauf', '/api/helfer-wunsch'].includes(url)) throw Error('Nicht erlaubter lokaler Aufruf: ' + url);
       if (options.headers.Authorization !== 'Bearer ' + key) throw Error('Erfundener Schlüssel fehlt');
       // Verlauf auf allen Geräten: hier ausgeschaltet (Vorgabe); der Ablauf der Entwürfe bleibt unverändert.
       if (url === '/api/helfer-verlauf') return Promise.resolve({ status: 200, ok: true, json: async () => ({ ok: true, sync: false, eintraege: [] }) });
@@ -122,6 +122,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   // submit() bleibt zusätzlich ein direktes Formereignis, um den Pendingguard selbst zu prüfen.
   const saveFromUI = () => { if (!save.disabled) { event(save, 'click'); event(get('#profil-form'), 'submit'); } };
   return { get, fields, sections, local, writes, requests, pending, clipboard, input, output, run, copy, save, reply, nav, values, edit, state, rewrite, rewriteButtons,
+    clickWunsch: () => event(get('#wunsch-senden'), 'click'),
     clickRun: () => event(run, 'click'), submit: () => event(get('#profil-form'), 'submit'),
     clickRewrite: art => event(rewriteButtons.find(b => b.dataset.art === art), 'click'),
     dispatchRewrite: art => { const b = rewriteButtons.find(b => b.dataset.art === art); for (const fn of b.listeners.get('click') || []) fn.call(b, { preventDefault() {} }); },
@@ -153,6 +154,18 @@ await testcase('Erstbefüllung', async () => {
   const h = await loaded(); fieldsEqual(h, profile, 'Gespeichertes Firmenwissen wird beim Öffnen befüllt');
   check('Erstladung zeigt Arbeitsplatz und Starterkontingent', !h.get('#arbeitsplatz').hidden && h.get('#genutzt').textContent === '0 von 100');
   check('Erstladung erzeugt keinen Entwurf oder Schreibaufruf', h.requests.length === 1 && h.writes.length === 0);
+});
+
+await testcase('Wunsch-Kanal', async () => {
+  const h = await loaded();
+  h.get('#wunsch-text').value = 'kurz'; h.clickWunsch();
+  check('Zu kurzer Wunsch: nichts gesendet', h.requests.length === 1 && h.get('#wunsch-meld').textContent.includes('mehr schreiben'));
+  h.get('#wunsch-text').value = '  Bitte eine Vorlage für Treuhänder  '; h.clickWunsch();
+  check('Wunsch wird gesendet, Knopf gesperrt', h.requests.length === 2 && h.requests[1].url === '/api/helfer-wunsch' && h.requests[1].body.text === 'Bitte eine Vorlage für Treuhänder' && h.get('#wunsch-senden').disabled === true);
+  h.reply({ ok: true }); await tick();
+  check('Nach Erfolg: Feld leer, Dank, Knopf frei', h.get('#wunsch-text').value === '' && h.get('#wunsch-meld').textContent.includes('Danke') && h.get('#wunsch-senden').disabled === false);
+  h.get('#wunsch-text').value = 'Noch ein Wunsch an das Team'; h.clickWunsch(); h.reply({ ok: false, fehler: 'Für heute sind genug Wünsche eingegangen.' }, 429); await tick();
+  check('Fehler: Text bleibt, Meldung sichtbar', h.get('#wunsch-text').value === 'Noch ein Wunsch an das Team' && h.get('#wunsch-meld').textContent.includes('genug'));
 });
 
 await testcase('Hinweise zu Zahlung und Kontingent', async () => {
