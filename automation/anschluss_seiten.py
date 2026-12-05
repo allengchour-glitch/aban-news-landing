@@ -226,18 +226,27 @@ def gql(q, v=None, versuche=5):
 BULK = '{ products(query: "status:active") { edges { node { id handle title status tags productType vendor descriptionHtml options { name values } } } } }'
 
 
+# 05.12.2026 (Gehirn-Regel «fremder-bulk», Aufseher-Meldung 10:42): den Stand der EIGENEN Bulk-Operation über ihre ID abfragen, nie über
+# `currentBulkOperation` — das ist der zuletzt gestartete Export der App, bei mehreren Wächtern also oft ein fremder (klinge_ch_wache las so
+# 47'084 statt 81'415 Produkte). Hier hätte ein fremder Export die Einstufung und damit die Tags `anschluss-*` verfälscht.
+BULK_STAND = "query($i:ID!){ node(id:$i){ ... on BulkOperation{ id status errorCode objectCount url } } }"
+
+
 def lesen():
     from bulk_laden import bulk_laden
+    bid = None
     for versuch in range(12):
         d = gql('mutation($q:String!){ bulkOperationRunQuery(query:$q){ bulkOperation{ id status } userErrors{ message } } }', {"q": BULK})["data"]["bulkOperationRunQuery"]
-        if not d["userErrors"]: break
-        print("  Bulk läuft schon:", d["userErrors"][0]["message"][:80], "— warte 20 s"); time.sleep(20)
-    else:
+        if not d["userErrors"] and d.get("bulkOperation"):
+            bid = d["bulkOperation"]["id"]; break
+        msg = d["userErrors"][0]["message"][:80] if d["userErrors"] else "keine Operation zurückgegeben"
+        print("  Bulk läuft schon:", msg, "— warte 20 s"); time.sleep(20)
+    if not bid:
         print("Bulk-Operation nicht startbar"); return 3
     t0 = time.time()
     while time.time() - t0 < 600:
         time.sleep(8)
-        s = gql('{ currentBulkOperation(type: QUERY){ id status errorCode objectCount url } }')["data"]["currentBulkOperation"]
+        s = gql(BULK_STAND, {"i": bid})["data"]["node"]
         if s and s["status"] == "COMPLETED": break
         if s and s["status"] in ("FAILED", "CANCELED", "EXPIRED"): print("Bulk", s); return 3
     else:
