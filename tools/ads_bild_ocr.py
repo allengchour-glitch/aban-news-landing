@@ -86,7 +86,7 @@ def treffer(text):
                     out.append(m if r == "exakt" else m + "~")
         elif len(m) >= 4 and m in woerter:
             out.append(m)
-        elif len(m) >= 6 and any(lev(m, w) <= 1 for w in woerter if 5 <= len(w) <= len(m) + 1):
+        elif len(m) >= 6 and any(len(w) == len(m) and lev(m, w) <= 1 for w in woerter):   # nur Ersetzung desselben Wortes: «watch» (5) ist nicht «swatch», «heres» nicht «hermes» (Sweep 05.12.: 2 von 100 Uhren-Treffern waren so Fehlalarme)
             out.append(m + "~")
     return sorted(set(out)), bool(SWISS.search(t))
 
@@ -123,6 +123,7 @@ def selbsttest():
     ok("CHANFL (Fehllesung) trotzdem erkannt", "chanel~" in treffer("CHANFL PARIS")[0])
     ok("Teilwort ist kein Treffer ('boss' in 'bossy', 'polar' in 'polarized')", treffer("bossy polarized")[0] == [])
     ok("Mehrwort-Marke", treffer("TAG HEUER Carrera")[0].count("tag heuer") == 1)
+    ok("Köder: das Wort «WATCH» ist nicht «swatch», «heres» nicht «hermes»", treffer("SMART SPORTS WATCH heres your watch")[0] == [])
     ok("Lizenz erkannt (echter Fall 05.12.: STAR WARS / DISNEY CUTIES)", treffer("STAR WARS  FP  DISNEY CUTIES  SPLIT")[0] == ["disney", "star wars"])
     ok("Lizenz: Teilwort ist kein Treffer ('marvelous', 'legoland')", treffer("marvelous legoland")[0] == [])
     # Echte OCR-Lesarten vom Zifferblatt der STAR-WARS-Uhr (05.12.2026): Trenner, fehlendes Leerzeichen, ein Lesefehler
