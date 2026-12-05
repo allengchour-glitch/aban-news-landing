@@ -57,6 +57,9 @@ jobs:
       - name: Push-Wiederholung der Workflows prüfen
         run: python3 automation/git_push_retry_test.py
 
+      - name: KI-Bots-Vergleich prüfen
+        run: python3 automation/ki_bots_vergleich_test.py
+
       - name: Geänderte HTML-Dateien bestimmen
         id: html
         run: |

@@ -107,6 +107,10 @@ jobs:
           if [ -f data/ki-bot-schatten.json ]; then cp data/ki-bot-schatten.json data/ki-bot.json; fi
           python tools/trading/ki_bot/bot.py --lauf
           cp data/ki-bot.json data/ki-bot-schatten.json
+      - name: KI-Bots gegen passive Vergleichslinie (nur Protokoll, nur lesend)
+        if: always()
+        continue-on-error: true
+        run: python3 automation/ki_bots_vergleich.py
       - name: Krypto-Pilot Schattenbuch (Spielgeld)
         if: always()
         run: python tools/trading/schatten/pilot_schatten.py --lauf
