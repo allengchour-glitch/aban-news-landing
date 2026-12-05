@@ -6,7 +6,6 @@ gid://shopify/Product/15493847843201
 gid://shopify/Product/15493848629633
 gid://shopify/Product/15493863178625
 gid://shopify/Product/15495087456641
-gid://shopify/Product/15495114457473
 gid://shopify/Product/15495226261889
 gid://shopify/Product/15495227572609
 gid://shopify/Product/15495233569153
