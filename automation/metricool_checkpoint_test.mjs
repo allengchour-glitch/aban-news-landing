@@ -5,6 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+// Zeitbombe entschärft (05.12.2026): das feste Datum 2026-12-01T10:00:00 lag ab dem 01.12. 10:00 UTC in der Vergangenheit, das Skript meldet dann
+// «Planungszeitpunkt liegt in der Vergangenheit» und jede Zeile bleibt `ready`. Jetzt: immer 2 Tage in der Zukunft.
+const ZUKUNFT = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 19);
+
 const LIVE = { DRY_RUN: '0', APPROVE_PUBLISH: '1', METRICOOL_USER_TOKEN: 'fake-token',
   METRICOOL_USER_ID: '1', METRICOOL_BLOG_ID: '2' };
 
@@ -19,7 +23,7 @@ function fixture(t, count = 1) {
   const csv = path.join(root, 'social/metricool_queue.csv');
   fs.writeFileSync(csv, 'id,publish_date,media_url,text,networks,status,scheduled_at,note\n' +
     Array.from({ length: count }, (_, i) =>
-      `post-${i + 1},2026-12-01T10:00:00,https://example.invalid/${i + 1}.mp4,Text,instagram,ready,,existing-note\n`).join(''));
+      `post-${i + 1},${ZUKUNFT},https://example.invalid/${i + 1}.mp4,Text,instagram,ready,,existing-note\n`).join(''));
   return { root, script, csv, lock: csv + '.lock' };
 }
 
@@ -226,7 +230,7 @@ const PIN_BODY = `let body=null;
 
 test('Pinterest-Zeile sendet boardId und pinTitle mit', t => {
   const f = pinFixture(t,
-    'pin-1,2026-12-01T10:00:00,https://example.invalid/1.jpg,Text,pinterest,ready,,,B123,Mein Pin,https://luxestyle.ch/p\n');
+    'pin-1,' + ZUKUNFT + ',https://example.invalid/1.jpg,Text,pinterest,ready,,,B123,Mein Pin,https://luxestyle.ch/p\n');
   const r = run(f, PIN_BODY);
   assert.equal(r.status, 0, r.stderr);
   const body = JSON.parse(fs.readFileSync(path.join(f.root, 'body.json'), 'utf8'));
@@ -238,7 +242,7 @@ test('Pinterest-Zeile sendet boardId und pinTitle mit', t => {
 test('Pinterest ohne Board oder Titel wird laut NICHT gesendet und bleibt ready', t => {
   for (const [board, title] of [['', 'Titel'], ['B123', ''], ['', '']]) {
     const f = pinFixture(t,
-      `pin-x,2026-12-01T10:00:00,https://example.invalid/1.jpg,Text,pinterest,ready,,,${board},${title},\n`);
+      `pin-x,${ZUKUNFT},https://example.invalid/1.jpg,Text,pinterest,ready,,,${board},${title},\n`);
     const r = run(f, `globalThis.fetch=async(url,opts={})=>{
       ${NORMALIZE}
       throw new Error('POST DARF NICHT PASSIEREN');
@@ -253,7 +257,7 @@ test('Pinterest ohne Board oder Titel wird laut NICHT gesendet und bleibt ready'
 // und eine Queue ohne die Pinterest-Spalten muss weiterlaufen.
 test('Nicht-Pinterest-Zeile setzt kein pinterestData', t => {
   const f = pinFixture(t,
-    'ig-1,2026-12-01T10:00:00,https://example.invalid/1.jpg,Text,instagram,ready,,,,,\n');
+    'ig-1,' + ZUKUNFT + ',https://example.invalid/1.jpg,Text,instagram,ready,,,,,\n');
   const r = run(f, PIN_BODY);
   assert.equal(r.status, 0, r.stderr);
   const body = JSON.parse(fs.readFileSync(path.join(f.root, 'body.json'), 'utf8'));
