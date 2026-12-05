@@ -778,3 +778,6 @@ slug:kreative-nachrichtentafel
 slug:bildreel-hundekuscheldecke-mit-v-ausschnitt-streifen
 pid:16611936010631
 slug:hundekuscheldecke-mit-v-ausschnitt-streifen
+slug:bildreel-gefutterte-jacke-mit-farbblocken
+pid:16652069667207
+slug:gefutterte-jacke-mit-farbblocken
