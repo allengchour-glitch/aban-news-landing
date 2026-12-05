@@ -219,7 +219,7 @@ def _watch_lesen():
                 pass
             try:
                 import subprocess
-                subprocess.run([sys.executable, os.path.join(REPO, "automation/cj_order_watch.py")], cwd=REPO, timeout=90, capture_output=True)
+                subprocess.run([sys.executable, os.path.join(REPO, "automation/cj_order_watch.py")], cwd=REPO, timeout=45, capture_output=True)
                 watch = json.load(open(pfad))
             except Exception:
                 pass
