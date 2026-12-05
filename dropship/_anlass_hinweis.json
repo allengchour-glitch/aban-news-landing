@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T16:12Z",
+ "stand": "2026-12-05T16:15Z",
  "scharf": true,
  "hinweise": [
   {
@@ -35,10 +35,10 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261224",
-   "schnell_bis_text": "Do, 24. Dez.",
-   "link": "/products/luxestyle-gutschein",
-   "link_text": "Digitale Geschenkkarte – kommt sofort per E-Mail",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -139,10 +139,10 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261224",
-   "schnell_bis_text": "Do, 24. Dez.",
-   "link": "/products/luxestyle-gutschein",
-   "link_text": "Digitale Geschenkkarte – kommt sofort per E-Mail",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   },
   {
@@ -152,15 +152,15 @@
    "datum_text": "Do, 24. Dez.",
    "ab": "20261126",
    "kipptag": "20261209",
-   "schnell_bis": "20261224",
-   "schnell_bis_text": "Do, 24. Dez.",
-   "link": "/products/luxestyle-gutschein",
-   "link_text": "Digitale Geschenkkarte – kommt sofort per E-Mail",
+   "schnell_bis": "20261215",
+   "schnell_bis_text": "Di, 15. Dez.",
+   "link": "",
+   "link_text": "",
    "mit_datum": false
   }
  ],
  "metafeld_aktuell": true,
- "metafeld_updated": "2026-12-05T16:12:43Z",
+ "metafeld_updated": "2026-12-05T16:15:45Z",
  "block_im_theme": true,
  "befunde": [],
  "zubehoer": null,
