@@ -1,0 +1,31 @@
+{
+  "_zweck": "Google-Shopping-Uhren-Test (Betreiber 05.12.2026: «uhr ja», «mach du alles»). Angelegt über Opus Growth, PAUSIERT, dann zurückgelesen und eingeschaltet. Gleiche Liste/Landeseite-Logik wie Microsoft (kampagne.json). Deckel: CHF 5/Tag, höchstens CHF 70 insgesamt, 14 Tage (bis Sa 19.12.).",
+  "konto": {"google_ads_kunde": "7198263241", "merchant_center": "5797470070", "feed_label": "CHF_99383214465", "waehrung": "CHF"},
+  "angelegt_05_12": {
+    "kampagne_id": "24606001564",
+    "anzeigengruppe_id": "202153083106",
+    "anzeige_id": "833782546287",
+    "name": "Uhren-Test 1205",
+    "typ": "Standard-Shopping",
+    "gebot": "Manuelle CPC, max. CHF 0.30",
+    "tagesbudget": 5,
+    "standort": "Schweiz (PRESENCE), Suchpartner aus, lokal aus",
+    "produktgruppen": "37 ITEM_ID (21 Uhren x bis zu 2 Varianten), alles andere ausgeschlossen",
+    "tracking_vorlage": "{lpurl}&utm_source=google&utm_medium=cpc&utm_campaign=uhren-test",
+    "tracking_hinweis": "Die Merchant-Links tragen schon ?variant=…&utm_medium=product_sync&utm_source=google&utm_campaign=sag_organic (gemessen 05.12.). Die Vorlage hängt die eigenen UTM mit & an, damit die Variante erhalten bleibt. DOPPELTE Schlüssel: nach den ersten Klicks in Shopify prüfen (FROM sessions SHOW sessions GROUP BY utm_campaign), welcher Wert gewinnt; gewinnt sag_organic, zählt für den Test nur Google Ads (Klicks/Kosten) plus gclid.",
+    "kein_ende_datum": "Opus kennt kein Enddatum für Google-Kampagnen: Pause von Hand am Sa 19.12. (Erinnerung gesetzt).",
+    "id_quelle": "dropship/google-ads-0512/artikel_ids.csv (Gruppe ads-uhren, je Uhr die ersten 2 Varianten); Merchant-IDs heissen shopify_ZZ_<Produkt>_<Variante> (gross), Google Ads rechnet klein: shopify_zz_…"
+  },
+  "geprueft_05_12": {
+    "alle_87_im_google_kanal": "ja (GAQL shopping_product: 87 von 87, je de und fr, IN_STOCK; NOT_ELIGIBLE nur wegen «not_eligible_in_any_campaign»)",
+    "shopping_ads_zulassung": "6 Stichproben (Rang 4, 38, 71, 83, 86, 90): SHOPPING_ADS approved [CH, LI], issues []",
+    "klick_1": "YouTube channel subscriptions (7704161997) ist ein von Google verwalteter Typ: per API NICHT änderbar (not_mutable), steht weiter auf primär. Nur im Google-Ads-Menü: Ziele > Conversions. Folge für den Test klein (manuelle CPC, keine Gebotsoptimierung auf Conversions)."
+  },
+  "stopp": {
+    "hart": "CHF 70 Ausgaben ODER Sa 19.12.",
+    "ohne_warenkorb": "CHF 30 Ausgaben ohne einen einzigen Warenkorb → Kampagne PAUSIEREN",
+    "zu_wenig_auslieferung": "unter 20 Impressionen nach 24 h: max. CPC auf 0.45 anheben (Tagesbudget bleibt 5, Deckel unverändert), nach 48 h unter 50 Impressionen: Ursache lesen (Produktstatus, Gebot), nicht weiter erhöhen",
+    "messtermine": ["2026-12-12", "2026-12-19"]
+  },
+  "rueckweg": "google_ads_update_campaign_status → PAUSED; google_ads_update_campaign status REMOVED (nur wenn der Test endgültig vorbei ist)"
+}
