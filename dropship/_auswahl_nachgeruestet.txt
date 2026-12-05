@@ -4180,3 +4180,5 @@
 16763506164103	Farbe:6:6	2026-12-05	geldborse-mit-handyhulle-76bae3
 16763420541319	Farbe:2:2	2026-12-05	umhangetasche-aus-kunstleder-mit-schultergurt-6e5bfe
 16763417100679	Farbe:6:6	2026-12-05	damen-geldborse-1ea366
+16763417035143	Farbe:5:5	2026-12-05	halbkreisformige-bambus-clutch-739211
+16763404026247	Farbe:7:7	2026-12-05	lange-damen-geldborse-mit-reissverschluss-1e2acf
