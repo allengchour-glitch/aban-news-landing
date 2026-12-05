@@ -39,3 +39,4 @@
 2026-12-05T16:09:21Z	up47min	DAUERZUSTAND	min1980	med1999	max1999	von2000	frei	5Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_verfuegbarkeit,kosten_neu_runner,website_hygiene_runner	aufseher
 2026-12-05T16:30:25Z	up5min	NEUSTART-STOSS	min1898	med1984	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-05T16:50:46Z	up1min	NEUSTART-STOSS	min1988	med1991	max1999	von2000	frei	4Skripte	cj_category_fill,cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
+2026-12-05T17:35:00Z	up0min	NEUSTART-STOSS	min1284	med1472	max1714	von2000	frei	4Skripte	cj_category_fill,cj_fulfill_runner,kosten_neu_runner,website_hygiene_runner	aufseher
