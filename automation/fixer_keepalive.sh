@@ -3996,7 +3996,9 @@ JSON
     # der Politur (besuchte Seiten) haetten nie einen Faktenblock bekommen. Die Frage ist nicht
     # «stand da mal FERTIG», sondern «gibt es Prio-Handles ohne Quittung» (prio minus done).
     SB_OFFEN=$(comm -23 <(cut -f1 "$REPO/dropship/_cj_specs_prio.txt" | sort -u) <(cut -f1 "$REPO/dropship/_cj_specs_done.txt" 2>/dev/null | sort -u) | wc -l)
-    if [ "$SB_OFFEN" -gt 0 ] && [ "$SB_ALTER" -gt 43200 ]; then
+    # 05.12.2026: 12-Stunden-Tor → 25 Min. Der Lauf kommt jetzt über den SPECS-ANTEIL (cj_takt.mjs) auch hinter dem Kosten-Vorrang voran, stirbt aber am stündlichen
+    # Container-Neustart; mit 12 h Tor startete er pro Tag höchstens zweimal und kam nie weit (Ledger seit 30.11. unverändert). `flock -n` verhindert Doppelläufe.
+    if [ "$SB_OFFEN" -gt 0 ] && [ "$SB_ALTER" -gt 1500 ]; then
       # ⚠️ Umleitung HINTER dem Schloss: `>` leert das Log schon beim Einrichten. Ein Lauf, der
       # am `flock -n` scheitert, haette hier gleich zwei Tore zurueckgesetzt — die «FERTIG:»-Zeile
       # waere weg (der Lauf finge von vorn an) und die mtime waere frisch (12-Stunden-Tor).

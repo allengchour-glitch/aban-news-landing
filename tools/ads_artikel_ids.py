@@ -12,8 +12,13 @@ Uhren seit 01.10. kosten CHF 23.90–35.90 — SETZUNG: dort ist Kaufverhalten b
     python3 tools/ads_artikel_ids.py --selbsttest
     python3 tools/ads_artikel_ids.py [--n 24]          # schreibt dropship/google-ads-0512/artikel_ids.{txt,csv}
     python3 tools/ads_artikel_ids.py --pruefen         # liest die Dateien frisch gegen den Shop; druckt TOR-OK
+    python3 tools/ads_artikel_ids.py --pruefen --cj-frisch   # fragt zusätzlich JEDES Produkt jetzt bei CJ (≈ 10–20 Punkte je Produkt) — vor dem Einfügen der IDs
+
+CJ-TOR (05.12.2026): Vor der Aufnahme fragt das Werkzeug CJ je Produkt (`tools/cj_urteil.py`): nur «ok» kommt in die Liste; eine bei CJ ausgelistete Uhr («removed from shelves»,
+1602002) wird ersetzt und gemeldet — gemessen: 2 der 24 Produkte der ersten Liste waren bei CJ weg, im Shop ACTIVE, im Ledger `_cj_verfuegbarkeit.txt` «ok» (prüft nur einmal).
+Das Urteil steht in `cj_urteil.tsv` (handle, Datum, Urteil, CJ-Abfrage); `--pruefen` verlangt zu jedem Produkt der Liste ein «ok» von höchstens CJ_MAX_TAGE Tagen.
 """
-import csv, math, os, re, sys
+import csv, datetime, math, os, re, sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
@@ -27,6 +32,8 @@ SPERRE = os.path.join(ORDNER, "bild_sperre.txt")
 GEPRUEFT = os.path.join(ORDNER, "bild_geprueft.txt")
 TXT = os.path.join(ORDNER, "artikel_ids.txt")
 CSV_OUT = os.path.join(ORDNER, "artikel_ids.csv")
+CJ_LEDGER = os.path.join(ORDNER, "cj_urteil.tsv")
+CJ_MAX_TAGE = 3
 BAND_MAX = 36.9
 ID_RE = re.compile(r"^shopify_zz_(\d+)_(\d+)$")
 
@@ -64,6 +71,53 @@ def waehle(rows, n=24, sperre=frozenset(), band_max=BAND_MAX):
     return gew[:n] + sorted(nimm_band + nimm_rest, key=lambda r: int(r["rang"]))
 
 
+def waehle_mit_cj(rows, n, sperre, urteil_fn, max_runden=8):
+    """Rein (das CJ-Urteil kommt als Funktion von aussen). Wählt wie `waehle`, fragt CJ je Produkt EINMAL und ersetzt jedes, dessen Urteil nicht «ok» ist,
+    durch den nächsten Kandidaten. Rückgabe: (Auswahl, {handle: urteil} aller gefragten). Gehen die Kandidaten aus, wird die Liste kürzer — nie länger."""
+    urteile, sp = {}, set(sperre)
+    for _ in range(max_runden):
+        wahl = waehle(rows, n, sp)
+        for r in wahl:
+            if r["handle"] not in urteile:
+                urteile[r["handle"]] = urteil_fn(r)
+        schlecht = [r["handle"] for r in wahl if urteile[r["handle"]] != "ok"]
+        if not schlecht:
+            return wahl, urteile
+        sp |= set(schlecht)
+    return [r for r in waehle(rows, n, sp) if urteile.get(r["handle"]) == "ok"], urteile
+
+
+def urteil_mit_wasser(urteil, wasser):
+    """Rein. urteil = CJ-Urteil («ok» …), wasser = Urteil des Messgeräts cj_details_vergleich zur Wasserdichtigkeit (oder None). Ein Produkt, dessen Titel oder Text
+    «wasserdicht» verspricht, ohne dass CJ es belegt («unbelegt_im_shop») oder gar gegen CJ («schlechter»), kommt nicht in eine Werbeliste: Das Shopping-Inserat
+    zeigt den Titel. Das CJ-Urteil schlägt alles (ein ausgelistetes Produkt bleibt «weg»)."""
+    if urteil == "ok" and wasser in ("unbelegt_im_shop", "schlechter"):
+        return "wasser_" + wasser
+    return urteil
+
+
+def cj_ledger_parse(text):
+    """Rein. Zeilen «handle<TAB>JJJJ-MM-TT<TAB>urteil<TAB>abfrage» → {handle: (datum, urteil)}; der jüngste Eintrag gilt (bei gleichem Datum der spätere)."""
+    out = {}
+    for l in (text or "").splitlines():
+        t = l.rstrip("\n").split("\t")
+        if len(t) >= 3 and re.match(r"^\d{4}-\d{2}-\d{2}$", t[1]) and t[1] >= out.get(t[0], ("", ""))[0]:
+            out[t[0]] = (t[1], t[2])
+    return out
+
+
+def cj_ok_frisch(ledger, handle, heute, max_tage=CJ_MAX_TAGE):
+    """Rein. True nur, wenn der jüngste Ledger-Eintrag des Produkts «ok» ist und höchstens max_tage Tage alt."""
+    e = ledger.get(handle)
+    if not e or e[1] != "ok":
+        return False
+    try:
+        alter = (datetime.date.fromisoformat(heute) - datetime.date.fromisoformat(e[0])).days
+    except ValueError:
+        return False
+    return 0 <= alter <= max_tage
+
+
 def pruefe_id(p, vid):
     """Rein. p = Produkt-Dict (siehe ABFRAGE) oder None. Rückgabe: Liste von Gründen (leer = bewerbbar)."""
     if not p:
@@ -89,7 +143,7 @@ def pruefe_id(p, vid):
 ABFRAGE = '''query($ids:[ID!]!){ nodes(ids:$ids){ ... on Product{ id handle title status tags
   publishedOnGoogle: publishedOnPublication(publicationId:"%s")
   exd: metafield(namespace:"mm-google-shopping", key:"excluded_destination"){ value }
-  variants(first:60){ nodes{ id title price availableForSale } } } } }''' % ak.GOOGLE_PUB
+  variants(first:60){ nodes{ id title price availableForSale sku } } } } }''' % ak.GOOGLE_PUB
 
 
 def lies_produkte(ids):
@@ -109,7 +163,40 @@ def main(a):
     gp = geprueft_laden()
     if not gp:
         print("ABBRUCH: keine bild_geprueft.txt — erst `python3 tools/ads_bild_ocr.py --schreiben` laufen lassen"); return 2
-    wahl = waehle(nur_geprueft(rows, gp), n, bild_sperre())
+    import cj_urteil
+    heute = datetime.date.today().isoformat()
+    refs = {}
+
+    def cj_fn(r):
+        """Frische CJ-Frage zum Produkt (erste Variante → SKU → cj_sku.abfrage); jede Lücke = kein «ok»."""
+        p = lies_produkte([r["id"]]).get(r["id"])
+        sku = next((v.get("sku") for v in ((p or {}).get("variants") or {}).get("nodes") or [] if v.get("sku")), None)
+        if not sku:
+            refs[r["handle"]] = "keine SKU"
+            return "keine_sku"
+        try:
+            u, q, daten = cj_urteil.frage_voll(sku)
+        except FileNotFoundError:
+            raise SystemExit("ABBRUCH: kein CJ-Token (/tmp/cj_token.json) — ohne CJ-Urteil entsteht keine Liste (fail-closed)")
+        refs[r["handle"]] = f"{q[0]}={q[1]}" if q else "keine CJ-Referenz"
+        wasser = None
+        if u == "ok" and daten:
+            import cj_details_vergleich as cdv
+            shop = cdv.shop_laden(r["handle"])
+            if shop:
+                wasser = next((x["urteil"] for x in cdv.analysiere(shop, daten) if x["feld"] == "wasserdichtigkeit"), None)
+        u = urteil_mit_wasser(u, wasser)
+        return u or ("keine_cj_referenz" if q is None else "kein_urteil")
+    wahl, urteile = waehle_mit_cj(nur_geprueft(rows, gp), n, bild_sperre(), cj_fn)
+    with open(CJ_LEDGER, "a", encoding="utf-8") as f:
+        for h, u in urteile.items():
+            f.write(f"{h}\t{heute}\t{u}\t{refs.get(h, '')}\n")
+    weg = [h for h, u in urteile.items() if u == "weg"]
+    nicht_ok = {h: u for h, u in urteile.items() if u != "ok"}
+    if nicht_ok:
+        print(f"CJ-TOR: {len(nicht_ok)} Produkt(e) aus der Auswahl genommen und ersetzt: {nicht_ok}")
+    if weg:
+        print("⚠️ Bei CJ ausgelistet, im Shop vermutlich noch aktiv → DRAFT + Tags cj-entfernt / cj-entfernt-<datum> (Regel: automation/cj_ausgelistet_sichtbar.py):", ", ".join(weg))
     prod = lies_produkte([r["id"] for r in wahl])
     zeilen, ohne = [], []
     for r in wahl:
@@ -132,8 +219,9 @@ def main(a):
     return 0
 
 
-def pruefen():
-    """Liest die Dateien FRISCH gegen den Shop (nicht gegen das Lauf-Protokoll)."""
+def pruefen(cj_frisch=False):
+    """Liest die Dateien FRISCH gegen den Shop (nicht gegen das Lauf-Protokoll). Dazu CJ: jedes Produkt braucht ein «ok» von höchstens CJ_MAX_TAGE Tagen;
+    mit cj_frisch fragt es jedes Produkt jetzt noch einmal bei CJ (und schreibt die Antwort ins Ledger)."""
     zeilen = list(csv.DictReader(open(CSV_OUT, encoding="utf-8"), delimiter=";"))
     ids = [l.strip() for l in open(TXT, encoding="utf-8") if l.strip()]
     f = []
@@ -153,8 +241,26 @@ def pruefen():
             f.append("ungültige ID " + i); continue
         pids.setdefault("gid://shopify/Product/" + m.group(1), []).append(m.group(2))
     prod = lies_produkte(pids)
+    heute = datetime.date.today().isoformat()
+    led = cj_ledger_parse(open(CJ_LEDGER, encoding="utf-8").read()) if os.path.exists(CJ_LEDGER) else {}
+    if cj_frisch:
+        import cj_urteil
+        for gid in pids:
+            p = prod.get(gid) or {}
+            sku = next((v.get("sku") for v in (p.get("variants") or {}).get("nodes") or [] if v.get("sku")), None)
+            try:
+                u, q = cj_urteil.frage(sku) if sku else ("keine_sku", None)
+            except FileNotFoundError:
+                f.append("kein CJ-Token (/tmp/cj_token.json)"); break
+            u = u or ("keine_cj_referenz" if q is None else "kein_urteil")
+            with open(CJ_LEDGER, "a", encoding="utf-8") as lf:
+                lf.write(f"{p.get('handle', gid)}\t{heute}\t{u}\t{(q[0] + '=' + q[1]) if q else ''}\n")
+            led[p.get("handle", gid)] = (heute, u)
     for gid, vids in pids.items():
         p = prod.get(gid)
+        hh = (p or {}).get("handle")
+        if hh and not cj_ok_frisch(led, hh, heute):
+            f.append(f"{hh}: kein CJ-Urteil «ok» von höchstens {CJ_MAX_TAGE} Tagen (Ledger: {led.get(hh, 'fehlt')}) — `--pruefen --cj-frisch` fragt CJ jetzt")
         for v in vids:
             g = pruefe_id(p, v)
             if g:
@@ -203,6 +309,38 @@ def selbsttest():
         ok(f"{name} → {grund}", pruefe_id(m, "9") == [grund])
     ok("falsche Varianten-ID → variante_fehlt", pruefe_id(gut, "10") == ["variante_fehlt"])
     ok("Produkt fehlt (None) → produkt_fehlt", pruefe_id(None, "9") == ["produkt_fehlt"])
+    # --- CJ-Tor (je Bedingung ein Fall, in dem NUR sie entscheidet)
+    kand = [dict(rang=str(i), gruppe="ads-uhren", handle=f"u{i}", preis_max="30") for i in range(1, 9)]
+    ruf = []
+
+    def fn(urteile):
+        def f(r):
+            ruf.append(r["handle"])
+            return urteile.get(r["handle"], "ok")
+        return f
+    w, u = waehle_mit_cj(kand, 3, set(), fn({}))
+    ok("CJ-Tor: alle «ok» → dieselbe Auswahl wie ohne Tor", [r["handle"] for r in w] == [r["handle"] for r in waehle(kand, 3)] == ["u1", "u2", "u3"])
+    ruf.clear()
+    w, u = waehle_mit_cj(kand, 3, set(), fn({"u2": "weg"}))
+    ok("CJ-Tor: bei CJ ausgelistet («weg») → ersetzt durch den nächsten Kandidaten", [r["handle"] for r in w] == ["u1", "u3", "u4"] and u["u2"] == "weg")
+    ok("CJ-Tor: jedes Produkt wird nur EINMAL gefragt (CJ-Punkte)", len(ruf) == len(set(ruf)))
+    for was in ("unklar", "eimer", "kein_urteil", "keine_sku", "keine_cj_referenz", None):
+        w, u = waehle_mit_cj(kand, 3, set(), fn({"u1": was}))
+        ok(f"CJ-Tor: Urteil {was!r} ist KEIN «ok» (fail-closed) → u1 fällt", "u1" not in [r["handle"] for r in w] and len(w) == 3)
+    w, u = waehle_mit_cj(kand, 3, set(), fn({r["handle"]: "weg" for r in kand}))
+    ok("CJ-Tor: gehen die Kandidaten aus, wird die Liste kürzer (leer), nie länger und nie endlos", w == [])
+    w, u = waehle_mit_cj(kand, 3, set(), fn({"u1": "weg", "u2": "weg", "u3": "weg", "u4": "weg"}), max_runden=2)
+    ok("CJ-Tor: Runden aufgebraucht → nur geprüfte «ok» bleiben (keine ungefragten)", all(u.get(r["handle"]) == "ok" for r in w))
+    ok("Wasser-Tor: «unbelegt_im_shop» (Titel/Text verspricht, CJ schweigt) → kein «ok»", urteil_mit_wasser("ok", "unbelegt_im_shop") == "wasser_unbelegt_im_shop")
+    ok("Wasser-Tor: «schlechter» (CJ sagt NICHT wasserdicht, Shop sagt ja) → kein «ok»", urteil_mit_wasser("ok", "schlechter") == "wasser_schlechter")
+    ok("Wasser-Tor: belegt/stumm lässt durch (gleich, fehlt_im_shop, cj_hat_es_nicht, None)", all(urteil_mit_wasser("ok", w) == "ok" for w in ("gleich", "fehlt_im_shop", "cj_hat_es_nicht", None)))
+    ok("Wasser-Tor: das CJ-Urteil schlägt das Wasserurteil (weg bleibt weg, unklar bleibt unklar)", urteil_mit_wasser("weg", "unbelegt_im_shop") == "weg" and urteil_mit_wasser("unklar", "schlechter") == "unklar" and urteil_mit_wasser(None, "schlechter") is None)
+    led = cj_ledger_parse("a\t2026-12-05\tok\tpid=1\nb\t2026-12-05\tweg\tpid=2\nc\t2026-12-01\tok\tpid=3\nd\t2026-12-01\tok\tx\nd\t2026-12-05\tweg\tx\ne\t2026-12-01\tweg\tx\ne\t2026-12-05\tok\tx\nkaputt\n")
+    ok("CJ-Ledger: frisches «ok» zählt", cj_ok_frisch(led, "a", "2026-12-05") is True)
+    ok("CJ-Ledger: «weg» zählt nie", cj_ok_frisch(led, "b", "2026-12-05") is False)
+    ok("CJ-Ledger: «ok» von 4 Tagen ist zu alt, von 3 Tagen noch gültig", cj_ok_frisch(led, "c", "2026-12-05") is False and cj_ok_frisch(led, "c", "2026-12-04") is True)
+    ok("CJ-Ledger: der jüngste Eintrag gilt (ok, später weg → False; weg, später ok → True)", cj_ok_frisch(led, "d", "2026-12-05") is False and cj_ok_frisch(led, "e", "2026-12-05") is True)
+    ok("CJ-Ledger: fehlendes Produkt und Datum in der Zukunft → False", cj_ok_frisch(led, "zz", "2026-12-05") is False and cj_ok_frisch(led, "a", "2026-12-01") is False)
     try:  # Unsinn-Filter live: eine Produkt-ID, die es nicht gibt, MUSS als fehlend gelten
         p = lies_produkte(["gid://shopify/Product/1"])
         ok("live: unbekannte Produkt-ID liefert None (Prüfer sieht den Unterschied)", p["gid://shopify/Product/1"] is None)
@@ -218,4 +356,4 @@ def selbsttest():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    sys.exit(selbsttest() if "--selbsttest" in a else pruefen() if "--pruefen" in a else main(a))
+    sys.exit(selbsttest() if "--selbsttest" in a else pruefen("--cj-frisch" in a) if "--pruefen" in a else main(a))

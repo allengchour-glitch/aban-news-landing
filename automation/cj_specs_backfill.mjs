@@ -9,7 +9,8 @@
 // CJ-CJXX…/CJXX… (Varianten-SKU) → product/variant/query?productSku= liefert pid → product/query?pid=.
 // CJ-Budget leer (16900500) → Lauf endet OHNE Quittung; «unklar» wird nie quittiert.
 import fs from 'node:fs';
-import { produktdetails } from './cj_specs.mjs';
+import { spawnSync } from 'node:child_process';
+import { produktdetails, specZeilen, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml } from './cj_specs.mjs';
 import { takt as cjTakt } from './cj_takt.mjs';
 import { gesperrt as werbetestGesperrt, HINWEIS as WERBETEST_HINWEIS } from './lib/werbetest_sperre.mjs';
 
@@ -20,6 +21,11 @@ const PRIO = 'dropship/_cj_specs_prio.txt';
 const LEDGER = 'dropship/_cj_specs_done.txt';
 const DRY = process.env.DRY === '1';
 const LIMIT = parseInt(process.env.LIMIT || process.env.CAP || '40', 10);
+// 05.12.2026 (Betreiber «cj details in unseren shop auch gleich oder besser»): HANDLES=a,b,c arbeitet genau diese Produkte ab (am Ledger und an der Prio-Liste
+// vorbei, ohne «hat-liste»-Quittung); UPGRADE=1 ersetzt einen vorhandenen, von uns geschriebenen Block (class ls-produktdetails) durch den neuen, wenn dabei
+// nichts verloren geht (cj_specs.upgradeErlaubt). Fremde Listen («<h4>Details</h4>», gmc-details, ls-feed-details) bleiben immer unangetastet.
+const HANDLES = (process.env.HANDLES || '').split(',').map(x => x.trim()).filter(Boolean);
+const UPGRADE = process.env.UPGRADE === '1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function sgql(q, v) {
@@ -53,12 +59,27 @@ async function cj(pfad) {
 }
 function budgetLeer(j) { return String(j?.code) === '16900500' || /Insufficient API points/i.test(String(j?.message || '')); }
 
+// → [feld, wert] aus automation/cj_sku.py (abfrage), oder null (keine CJ-Referenz / Python nicht erreichbar → wie bisher «unbekannte Form»).
+function cjAbfrageGemeinsam(sku) {
+  try {
+    const r = spawnSync('python3', ['-c', 'import sys,json; sys.path.insert(0,"automation"); import cj_sku; print(json.dumps(cj_sku.abfrage(sys.argv[1])))', String(sku)], { encoding: 'utf8', timeout: 10000 });
+    const j = JSON.parse((r.stdout || 'null').trim() || 'null');
+    return Array.isArray(j) && j.length === 2 && ['pid', 'variantSku', 'productSku'].includes(j[0]) ? j : null;
+  } catch { return null; }
+}
 async function cjProdukt(sku) {
   const s = String(sku || '').trim();
   const mPid = s.match(/^CJ-(\d{10,}|[0-9A-F-]{36})$/i);
   if (mPid) return await cj(`product/query?pid=${mPid[1]}`);
   const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);
-  if (!mVar) return { result: false, unbekannteForm: true };
+  if (!mVar) {
+    // 05.12.2026: SKU-Formen mit Optionsanhang («CJZBNSSY01993-Black», «CJYDQXHB00011-BROWN-39», ~3'500 Produkte) kannte nur die Python-Regel
+    // cj_sku.abfrage (EINE Quelle, 20.10.2026) — dieser Nachtrag gab bei ihnen auf («keine-cj-sku»). Erst wenn die alten Regeln nichts treffen,
+    // fragt er die gemeinsame Quelle; was die alten Regeln trafen, läuft unverändert weiter.
+    const q = cjAbfrageGemeinsam(s);
+    if (!q) return { result: false, unbekannteForm: true };
+    return await cj(`product/query?${q[0]}=${encodeURIComponent(q[1])}`);
+  }
   let j = await cj(`product/variant/query?productSku=${mVar[1]}`);
   if (budgetLeer(j)) return j;
   // Varianten-Anhaenge: «…01AZ» (zwei Ziffern + zwei Buchstaben, 22.08.) und «…0001» (vier Ziffern hinter
@@ -85,7 +106,7 @@ async function main() {
   const offen = fs.readFileSync(PRIO, 'utf8').split('\n').map(l => l.trim().split('\t')[0]).filter(h => h && !h.startsWith('#') && !done.has(h));
   // 13.10.2026 Werbetest A: beworbene Produkte bis Testende nicht schreiben (dropship/_werbetest_sperre.txt). KEINE Quittung —
   // sie bleiben in der Prio-Liste und kommen nach dem Ende der Sperre von selbst dran (Silberarmband stand auf Pos. 499).
-  const handles = offen.filter(h => { if (!werbetestGesperrt(h)) return true; console.log(`  ${WERBETEST_HINWEIS} ${h}`); return false; });
+  const handles = (HANDLES.length ? HANDLES : offen).filter(h => { if (!werbetestGesperrt(h)) return true; console.log(`  ${WERBETEST_HINWEIS} ${h}`); return false; });
   let n = 0, gesetzt = 0, leer = 0;
   for (const h of handles) {
     if (n >= LIMIT) break;
@@ -99,7 +120,9 @@ async function main() {
     const alt = (p.descriptionHtml || '').match(/<div class="(?:ls-produktdetails|ls-feed-details|gmc-details)">[\s\S]*?<\/div>/);
     const altKeys = alt ? [...alt[0].matchAll(/<strong>([^<]*?):?<\/strong>/g)].map(m => m[1].trim().replace(/:$/, '')) : [];
     const nurVersand = alt && altKeys.length > 0 && altKeys.every(k => /^(Versand|Lieferzeit|Lieferung)$/i.test(k));
-    if ((alt && !nurVersand) || /<h4>Details<\/h4>/.test(p.descriptionHtml || '')) { if (!DRY) fs.appendFileSync(LEDGER, `${h}\that-liste\n`); continue; }
+    const hatListe = (alt && !nurVersand) || /<h4>Details<\/h4>/.test(p.descriptionHtml || '');
+    const upgrade = !!(hatListe && UPGRADE && alt && !nurVersand && /^<div class="ls-produktdetails">/.test(alt[0]) && !/<h4>Details<\/h4>/.test(p.descriptionHtml || ''));
+    if (hatListe && !upgrade) { if (HANDLES.length) console.log('  hat-liste (fremd oder ohne UPGRADE=1):', h); else if (!DRY) fs.appendFileSync(LEDGER, `${h}\that-liste\n`); continue; }
     const sku = p.variants.nodes[0]?.sku; n++;
     let j = await cjProdukt(sku); await sleep(1100);
     // ⚠️ 04.09.2026: 16900500 kommt AUCH bei leerem Eimer, nicht nur am Tagesende (Lehre
@@ -115,8 +138,26 @@ async function main() {
     if (j?.unbekannteForm) { console.log('  keine CJ-SKU', h, sku); if (!DRY) fs.appendFileSync(LEDGER, `${h}\tkeine-cj-sku\n`); continue; }
     if (!j || !j.result || !j.data) { console.log('  unklar', h, String(j?.message || '').slice(0, 60)); continue; }   // keine Quittung
     const block = produktdetails(j.data, p.title);
-    if (!block) { leer++; console.log('  keine belegten Fakten', h); if (!DRY) fs.appendFileSync(LEDGER, `${h}\tkeine-fakten\n`); continue; }
+    if (!block) { leer++; console.log('  keine belegten Fakten', h); if (!DRY && !upgrade) fs.appendFileSync(LEDGER, `${h}\tkeine-fakten\n`); continue; }
     const zeilen = (block.match(/<li>/g) || []).length;
+    if (upgrade) {
+      const alte = blockZeilen(alt[0]), neue = zusammenfuehren(blockZeilen(alt[0]), specZeilen(j.data, p.title));
+      const u = upgradeErlaubt(alte, neue);
+      if (!u.ok) { console.log(`  ⏭ ${h}: ${u.grund}`); continue; }   // keine Quittung: ein spaeterer Lauf darf es erneut versuchen
+      if (DRY) { console.log(`  [DRY] UPGRADE ${h}: ${alte.length} → ${neue.length} Zeilen: ${neue.map(r => r.join(': ')).join(' · ').slice(0, 220)}`); gesetzt++; continue; }
+      const qU = await sgql(`query($id:ID!){ product(id:$id){ descriptionHtml } }`, { id: p.id });
+      const liveU = qU.data?.product?.descriptionHtml; if (!liveU) continue;
+      const mLive = liveU.match(/<div class="ls-produktdetails">[\s\S]*?<\/div>/);
+      if (!mLive) { console.log('  ⏭ Block live nicht mehr da', h); continue; }
+      const u2 = upgradeErlaubt(blockZeilen(mLive[0]), neue);   // zwischen Lesen und Schreiben kann ein anderer Schreiber den Block geaendert haben
+      if (u2.ok && JSON.stringify(blockZeilen(mLive[0])) !== JSON.stringify(alte)) { console.log('  ⏭ Block live inzwischen anders — nicht angefasst', h); continue; }
+      if (!u2.ok) { console.log(`  ⏭ ${h} (live): ${u2.grund}`); continue; }
+      const mU = await sgql(`mutation($i:ProductInput!){ productUpdate(input:$i){ product{ descriptionHtml } userErrors{ message } } }`, { i: { id: p.id, descriptionHtml: liveU.replace(mLive[0], () => blockHtml(neue)) } });
+      const puU = mU.data?.productUpdate;
+      if (!puU || puU.userErrors?.length || !(puU.product?.descriptionHtml || '').includes(`${neue[0][0]}:</strong>`)) { console.log('  ⛔ Upgrade nicht geschrieben', h, JSON.stringify(puU?.userErrors || '')); continue; }
+      fs.appendFileSync(LEDGER, `${h}\tupgrade-${alte.length}-${neue.length}\n`); gesetzt++; console.log(`  ✔ UPGRADE ${h} (${alte.length} → ${neue.length} Zeilen)`);
+      continue;
+    }
     if (DRY) { console.log(`  [DRY] ${h} → ${zeilen} Zeilen: ${block.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 160)}`); gesetzt++; continue; }
     // LIVE erneut lesen (paralleler Schreiber), dann sofort schreiben
     const q2 = await sgql(`query($id:ID!){ product(id:$id){ descriptionHtml } }`, { id: p.id });

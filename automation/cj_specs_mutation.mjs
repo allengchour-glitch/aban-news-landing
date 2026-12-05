@@ -1,0 +1,59 @@
+// cj_specs_mutation.mjs — Mutationsprobe für cj_specs_test.mjs (05.12.2026, Skill messgeraet-zuerst).
+// Je Schutzbedingung des Uhren-Datenblatts baut dieses Skript eine KOPIE von cj_specs.mjs an einem anderen Pfad, in der genau diese Bedingung
+// ausgebaut ist, und verlangt, dass cj_specs_test.mjs dann ROT wird. Bleibt ein Test grün, schützt kein Fall diese Bedingung.
+//   node automation/cj_specs_mutation.mjs            → «MUTATIONSPROBE: n von n erkannt» (Exit 0) oder die überlebenden Mutationen (Exit 1)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const QUELLE = fs.readFileSync(path.join(HIER, 'cj_specs.mjs'), 'utf8');
+const MUTATIONEN = [
+  ['Kopfkategorie «Jewelry & Watches» zählt als Uhr', "if(teile.length>1) return /watch/i.test(teile.slice(1).join(' '));", "if(teile.length>1) return /watch/i.test(teile.join(' '));"],
+  ['Produktname entscheidet auch MIT Kategorie', "return !teile.length && /\\bwatch(?:es)?\\b/i.test(String(d?.productNameEn||''));", "return /\\bwatch(?:es)?\\b/i.test(String(d?.productNameEn||''));"],
+  ['Spannen-Prüfung der Masse fehlt', "||mm.some(x=>x<lo||x>hi)", ""],
+  ['Einheit-Pflicht der Masse fehlt', "||!mm.length", ""],
+  ['«Wasserdicht: ja» bleibt neben der Tiefe', "out=out.filter(([k,v])=>!(k==='Wasserdicht'&&v==='ja'));", ";"],
+  ['allgemeine Material-Zeile fällt schon beim Armband allein', "k==='Gehäusematerial')) out=out", "k==='Gehäusematerial'||k==='Armbandmaterial')) out=out"],
+  ['allgemeine Material-Zeile bleibt neben dem Gehäusematerial', "if(uhr.some(([k])=>k==='Gehäusematerial')) out=out.filter(([k])=>k!=='Material');", ";"],
+  ['Titelabgleich der Uhren-Materialien fehlt', "if(!materialWiderspruch(titelGetrennt, allMats)) for(const [k,v] of matRows) add(k,v);", "for(const [k,v] of matRows) add(k,v);"],
+  ['Komposita («Edelstahlarmband») werden nicht getrennt', ".replace(/(Edelstahl|Leder|Silikon|Holz|Nylon|Gummi|Keramik|Kunststoff|Titan|Metall|Stahl)(?=[a-zäöü]{3,})/gi,'$1 ')", ""],
+  ['halbe Packliste statt keine', "if(!de||n<1) return null;", "if(!de||n<1) continue;"],
+  ['Packliste ohne Zahl wird erraten', "else { m=t.match(/^(.+?)\\s*[*x×]\\s*(\\d{1,2})\\s*(?:pcs?|pieces?|stk\\.?)?$/i); if(!m) return null; nom=m[1]; n=Number(m[2]); }", "else { m=t.match(/^(.+?)\\s*[*x×]\\s*(\\d{1,2})\\s*(?:pcs?|pieces?|stk\\.?)?$/i); if(!m){ nom=t; n=1; } else { nom=m[1]; n=Number(m[2]); } }"],
+  ['Uhrglas: unbekannter Wert wird durchgereicht', "add('Uhrglas',UHR_GLAS[norm(v)])", "add('Uhrglas',UHR_GLAS[norm(v)]||v)"],
+  ['Uhrwerk: unbekannter Wert wird durchgereicht', "add('Uhrwerk',uhrwerk(v))", "add('Uhrwerk',uhrwerk(v)||v)"],
+  ['Wasserdichtigkeit: 30 m ohne Hinweis', "return n<=30 ?", "return n<=0 ?"],
+  ['Wasserdichtigkeit: Tiefe 0 und 999 erlaubt', "if(n==null||n<=0||n>300) return null;", "if(n==null) return null;"],
+  ['Material-Wörterbuch lässt Unbekanntes durch', "if(de.some(x=>!x)) return null;", "de=de.map((x,i)=>x||teile[i]);"],
+  ['Zielgruppe «Für» auch bei Nicht-Uhren', "if(istUhr(d)){\n    const uhr=uhrZeilen(", "if(true){\n    const uhr=uhrZeilen("],
+  ['Leerzeichen vor der Einheit fehlt', "MASSLABEL.has(k)?normMass(v):v", "v"],
+  ['Reihenfolge nicht sortiert', ".sort((a,b)=>rang(a[0])-rang(b[0]))", ""],
+  ['Upgrade: «Material» darf auch ohne Gehäusematerial verschwinden', "if(k==='Material' && neuKeys.has('Gehäusematerial')) continue;", "if(k==='Material') continue;"],
+  ['Upgrade: «Wasserdicht: ja» darf auch ohne Tiefe verschwinden', "if(k==='Wasserdicht' && nv(v)==='ja' && neuKeys.has('Wasserdichtigkeit')) continue;", "if(k==='Wasserdicht') continue;"],
+  ['Upgrade: Werte werden nicht verglichen', "const gleich=neu.find(([nk,nvv])=>nk===k && nv(nvv)===nv(v));", "const gleich=neu.find(([nk])=>nk===k);"],
+  ['Upgrade: «nichts Neues» wird nicht erkannt', "if(!neu.some(([k])=>!altKeys.has(k))) return { ok:false, grund:'nichts Neues' };", ""],
+  ['Block lesen: Zeilenumbrüche im gespeicherten Block', "/<li>\\s*<strong>([^<]*?)\\s*<\\/strong>\\s*([^<]*?)\\s*<\\/li>/g", "/<li><strong>([^<]*?)<\\/strong> ([^<]*?)<\\/li>/g"],
+  ['Widerspruch «Waterproof: No» + 30M bleibt in der Tabelle', "if(out.some(([k,v])=>k==='Wasserdicht'&&v==='nein')) out=out.filter(([k])=>k!=='Wasserdichtigkeit');", ""],
+  ['Zusammenführen: alte Zeilen gehen verloren', "return [...neu, ...alt.filter(([k,v])=>!neuKeys.has(k)&&!ersetzt(k,v))];", "return [...neu];"],
+  ['Zusammenführen: verdrängte Zeilen bleiben doppelt', "return [...neu, ...alt.filter(([k,v])=>!neuKeys.has(k)&&!ersetzt(k,v))];", "return [...neu, ...alt.filter(([k])=>!neuKeys.has(k))];"],
+  ['Zusammenführen: «Wasserdicht: nein» wird mitverdrängt', "(k==='Wasserdicht'&&String(v).toLowerCase().replace(/\\s+/g,'')==='ja'&&neuKeys.has('Wasserdichtigkeit'))", "(k==='Wasserdicht'&&neuKeys.has('Wasserdichtigkeit'))"],
+  ['blockHtml: «<» wird nicht maskiert', "String(v).replace(/</g,'&lt;')", "String(v)"],
+  ['Packliste: Folgezeile wird nicht gelesen', "if(!v && i+1<z.length && z[i+1] && !KEY.test(z[i+1])){ v=z[i+1]; i++; }", ""],
+];
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cj_specs_mut_'));
+let erkannt = 0; const ueberlebt = [];
+for (const [name, alt, neu] of MUTATIONEN) {
+  const n = QUELLE.split(alt).length - 1;
+  if (n !== 1) { ueberlebt.push(`${name}: Muster steht ${n}× in cj_specs.mjs (muss genau 1× stehen — Quelle und Probe laufen auseinander)`); continue; }
+  const kopie = path.join(tmp, 'cj_specs_mut.mjs');
+  fs.writeFileSync(kopie, QUELLE.replace(alt, () => neu));
+  const r = spawnSync(process.execPath, [path.join(HIER, 'cj_specs_test.mjs')], { env: { ...process.env, SPECS: kopie }, encoding: 'utf8' });
+  if (r.status !== 0) { erkannt++; console.log('  ✓ erkannt:', name); }
+  else { ueberlebt.push(name + ' (Test blieb grün)'); console.log('  ✗ ÜBERLEBT:', name); }
+}
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log(`MUTATIONSPROBE: ${erkannt} von ${MUTATIONEN.length} erkannt` + (ueberlebt.length ? ' — überlebt/fehlerhaft: ' + ueberlebt.join(' | ') : ''));
+process.exit(ueberlebt.length ? 1 : 0);

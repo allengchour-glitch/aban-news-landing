@@ -66,6 +66,18 @@ async function vorrangWarten() {
       }
     }
   }
+  // 05.12.2026 SPECS-ANTEIL: der Faktenblock-Nachtrag (cj_specs_backfill: Datenblatt, Gewicht, Material, Packliste aus CJ in die Produktseite, Betreiber 27.09. «push die infos
+  // von cj auch in shop», 05.12. «cj details … gleich oder besser») stand hinter dem Kosten-Nachtrag (Vorrang) fest: sein Ledger ist seit dem 30.11. unverändert (6'044 Zeilen),
+  // jeder Start wartete bis zu 90 min je Aufruf und starb am stündlichen Container-Neustart. Gemessen: 2'173 von 2'959 aktiven Uhren (73 %) ohne Datenblatt. Er läuft trotz
+  // Vorrang, aber höchstens 1 Aufruf je SPECS_ANTEIL_S (Vorgabe 150 s = ≤ 24/h ≈ 12–24 Produkte/h, ≈ 5–10k Punkte/Tag), eigene Uhr.
+  if (name.startsWith('cj_specs_backfill')) {
+    const A = parseFloat(process.env.SPECS_ANTEIL_S || '150') * 1000, UHR = '/tmp/cj_specs_anteil_letzter';
+    for (;;) {
+      let alter; try { alter = Date.now() - fs.statSync(UHR).mtimeMs; } catch { alter = A; }
+      if (alter >= A) { try { fs.writeFileSync(UHR, name); } catch {} return; }
+      await sleep(Math.min(A - alter, 30000) + 100);
+    }
+  }
   const ende = Date.now() + VORRANG_MAX_S * 1000;
   while (Date.now() < ende) {
     let alter; try { alter = Date.now() - fs.statSync(VORRANG_DATEI).mtimeMs; } catch { return; }
