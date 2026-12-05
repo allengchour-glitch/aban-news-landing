@@ -466,8 +466,10 @@ def main():
             print(f"  + {gs.DESINFEKTION_TAG} (Desinfektion) | {p['title'][:70]}")
             if DRY:
                 continue
+            # Zusatz-Tag «heilversprechen-risiko»: steht auf main in PRUEF_TAGS des Google-Schaufensters («kommt nie zurück») — so muss dort kein Code
+            # geändert werden, damit das Schaufenster die 14 Träger aus seinem Manifest nicht wieder aufnimmt (GEMESSEN 05.12.: 14 von 70 im Manifest).
             d = gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}",
-                    {"id": p["id"], "t": [gs.DESINFEKTION_TAG]})
+                    {"id": p["id"], "t": [gs.DESINFEKTION_TAG, "heilversprechen-risiko"]})
             ta = (d.get("data") or {}).get("tagsAdd") or {}
             if ta.get("userErrors") or d.get("errors") or not d.get("data"):
                 print(f"    ⚠️ Tag nicht gesetzt: {ta.get('userErrors') or str(d.get('errors'))[:160]}")
