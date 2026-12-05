@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 18:06 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 19:09 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-02` · gemessen 107 · **58 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 54, teilweise: 3, keine: 1; Preisspanne > 2×: 16) · 1 CJ-Variante: 49 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-02` · gemessen 112 · **62 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 57, teilweise: 4, keine: 1; Preisspanne > 2×: 16) · 1 CJ-Variante: 50 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -15,6 +15,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`) | 25 | 25 | 3.42–3.88 | 16.90 | U-XS, U-S, U-M, U-L |
 | Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`) | 24 | 24 | 2.7–2.93 | 16.90 | Red Bear-XS, Red Bear-S, Red Bear-M, Red Bear-L |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
+| LED Mondkugel-Lampe, 4-Farben, IP42 (`led-mondkugel-lampe-4-farben-ip42-9695f3`) | 16 | 14 | 3.73–5.47 | 18.90 | Pink-Battery, Pink-USB, Blue-Battery, Blue-USB |
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
@@ -27,12 +28,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 96-Tasten-mechanisches Gaming-Keyboard (`96-tasten-mechanisches-gaming-keyboard-413120`) | 8 | 8 | 13.17–13.86 | 34.90 | Black gray red black axis, Gray black red green axis, Bluewhite redgreen axis, White blue red green axis |
 | Abendtasche mit Streifen, Doppelgriff, Hart, Rot (`abendtasche-mit-streifen-doppelgriff-hart-rot-f6f2cb`) | 8 | 8 | 9.52–9.52 | 24.90 | Silver, Dark green, Pink, Red |
 | Twist Warm Mütze-Schal-Handschuh-Set aus Baumwolle (`twist-warm-mutze-schal-handschuh-set-aus-baumw-783296`) | 8 | 8 | 8.82–8.82 | 23.90 | Black-Suit, Leather Pink-Suit, Dark Grey-Suit, Beige-Suit |
+| Massivholz-Eckregal 40 × 20 × 20 cm (`massivholz-eckregal-40-20-20-cm-638900`) | 8 | 8 | 4.42–7.55 | 32.90 | Walnut Color-40x20x20CM, Walnut Color-Add 10 Cm Of LED Strip, Walnut Color-Add A 20 Cm Light Strip, Walnut Color-Add Light Strip 20 Cm 10 Cm |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Stein-Aufbewahrungsschale Pandora 40×30×4 cm (`stein-aufbewahrungsschale-pandora-40-30-4-cm-618900`) | 6 | 6 | 34.38–50.0 | 197.90 | Pandora-40x26x4cm, Persian White Jade-40x26x4cm, Pandora With Carbon Black-52x26x6cm, Persian White Jade Black-52x26x6cm |
 | Ultraschall-Beauty-Instrument silberweiss/pink (`ultraschall-beauty-instrument-silberweiss-pink-d7abfd`) | 6 | 6 | 5.31–51.96 | 80.90 | Pink 2pcs, White 2pcs, Pink White set, Set |
-| Kabelloser Bluetooth-Gamecontroller mit Hall-Effekt-Joystick (`kabelloser-bluetooth-gamecontroller-mit-hall-e-633700`) | 6 | 6 | 7.12–7.29 | 18.90 | White Orange, Black, Gray, Transparent Yellow |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
-| Dreiecksschal aus Rayon 180 cm × 100 cm (`dreiecksschal-aus-rayon-180-cm-100-cm-902400`) | 6 | 6 | 7.2–7.2 | 16.90 | SET1, SET2, SET3, SET4 |
+| Silikon-Aufbewahrungsbeutel für Kosmetik – wasserdicht, faltbar (`silikon-aufbewahrungsbeutel-fur-kosmetik-wasse-613800`) | 6 | 6 | 6.94–6.94 | 16.90 | Pink-21X9.5X5CM, Dark Blue-21X9.5X5CM, Light Blue-21X9.5X5CM, Khaki-21X9.5X5CM |
 | Faltbares Gemüsebrett mit Sieb (`faltbares-gemusebrett-mit-sieb-f6e204`) | 5 | 5 | 4.23–16.93 | 73.90 | Gray 2pcs, Gray 4pcs, Gray, Grey green |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Rhomboidiger Mini-Make-up-Beutel (`rhomboidiger-mini-make-up-beutel-914624`) | 5 | 5 | 4.98–4.98 | 16.90 | Pink, Goose Yellow, Blue, Black |
@@ -48,6 +49,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Make-up-Pinsel-Set mit 12 Stücken · 12 Stück (`make-up-pinsel-set-mit-12-stucken-12-stuck-309056`) | 4 | 4 | 2.41–4.1 | 16.90 | Morandi, Morandi set brush to send beig, Morandi set brush to send gray, Pink |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
+| Magnetischer faltbarer kabelloser Ladegerät 15 W (`magnetischer-faltbarer-kabelloser-ladegerat-15-606300`) | 4 | 4 | 7.81–7.81 | 17.90 | Black, White, Black Orange, White Orange |
 | Schwarzwalnuss-Holz Schneidebrett mit Griff (`schwarzwalnuss-holz-schneidebrett-mit-griff-24d3cf`) | 3 | 3 | 12.65–20.23 | 57.90 | Round, Rectangula L, Rectangular S |
 | Mechanischer Küchen-Timer aus Edelstahl (`mechanischer-kuchen-timer-aus-edelstahl-278cfe`) | 3 | 1 | 3.73–3.85 | 16.90 | silvery, green, gules |
 | Campinglampe mit USB-Ladefunktion (`campinglampe-mit-usb-ladefunktion-583168`) | 3 | 3 | 3.69–3.69 | 16.90 | Khaki-USB, Misty White-USB, Obsidian Black-USB |
@@ -64,3 +66,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Plüsch-Kauspielzeug mit Quietscher und Tennisbällen (`plusch-kauspielzeug-mit-quietscher-und-tennisb-605900`) | 2 | 2 | 4.78–4.78 | 16.90 | Corn, Beans |
+| Acryl Aufbewahrungsbox mit 6 Fächern (`acryl-aufbewahrungsbox-mit-6-fachern-607700`) | 2 | 2 | 2.39–4.56 | 30.90 | 1 Pack-36.2X17.8X3.2CM, 2 Pack-36.2X17.8X3.2CM |
+| USB-C Ladegerät – Kunststoff, 3 Farben (`usb-c-ladegerat-kunststoff-3-farben-627900`) | 2 | 2 | 3.25–3.25 | 16.90 | Yellow, White |

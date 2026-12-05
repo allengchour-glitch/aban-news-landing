@@ -4191,3 +4191,6 @@
 16764877209991	Farbe:4:4	2026-12-05	handgefertigter-kissenbezug-aus-weicher-chenil-074870
 16765106356615	Modell:6:6	2026-12-05	dreiecksschal-aus-rayon-180-cm-100-cm-902400
 16765022634375	Farbe:6:6	2026-12-05	kabelloser-bluetooth-gamecontroller-mit-hall-e-633700
+16765167239559	Farbe:4:4	2026-12-05	magnetischer-faltbarer-kabelloser-ladegerat-15-606300
+16765147447687	Menge:2:2	2026-12-05	acryl-aufbewahrungsbox-mit-6-fachern-607700
+16765147120007	Farbe:6:6	2026-12-05	silikon-aufbewahrungsbeutel-fur-kosmetik-wasse-613800

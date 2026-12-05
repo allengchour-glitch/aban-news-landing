@@ -429030,3 +429030,6 @@
 56087339041153	heben	18.90	20.90	16.61	2026-12-05	rc-classics-uv-nagellack-set-238db9
 55876604002689	heben	18.90	19.90	15.47	2026-12-05	freizeit-shorts-im-retro-stil-mit-fransen-610800
 55876604100993	heben	19.90	20.90	15.96	2026-12-05	freizeit-shorts-im-retro-stil-mit-fransen-610800
+56110639055233	heben	20.90	21.90	16.87	2026-12-05	turteldiamanten-dc1c7b
+56110697906561	sperren	16.90	34.90	27.32	2026-12-05	sofabezug-aus-baumwolle-und-leinen-017920
+15500913082753	draft				2026-12-05	sofabezug-aus-baumwolle-und-leinen-017920
