@@ -429908,3 +429908,4 @@
 56032128237953	heben	15.90	18.90	14.80	2026-12-05	moderne-leinwand-730240
 56079313731969	heben	17.90	28.90	23.02	2026-12-05	sofa-kissenhusse-mit-jacquard-muster-493440
 56079808070017	heben	20.90	26.90	21.00	2026-12-05	signalgenerator-fur-reine-sinuswellen-304512
+56080886563201	heben	20.90	26.90	21.44	2026-12-05	chenille-fussmatte-saugstark-rutschfest-628600

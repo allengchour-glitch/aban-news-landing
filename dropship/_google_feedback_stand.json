@@ -1,29 +1,25 @@
 {
- "stand": "2026-12-05T01:04Z",
- "gescannt": 57856,
- "seiten": 232,
+ "stand": "2026-12-05T21:35Z",
+ "gescannt": 58011,
+ "seiten": 233,
  "vollstaendig": true,
- "blocker": 10,
+ "blocker": 6,
  "klassen": {
-  "Promotional overlay on image": 4,
-  "Image processing or experiencing delays": 2,
+  "Promotional overlay on image": 2,
+  "Image processing or experiencing delays": 1,
   "Restricted adult content": 1,
   "Adult-oriented content": 1,
-  "Image not processed": 1,
-  "Local Requirements": 1
+  "Unable to show image": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4767,
+ "anzeigen_meldungen": 4685,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
-   "6-farben-wasserfester-nude-matt-lippenstift-798464",
-   "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300",
-   "alpaka-fleece-set-hut-schal-handschuhe-651600"
+   "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300"
   ],
   "Image processing or experiencing delays": [
-   "silberne-hochzeitsmandeln-fga26417",
-   "baby-strampler-mit-langen-armeln-59-90-cm-993600"
+   "silberne-hochzeitsmandeln-fga26417"
   ],
   "Restricted adult content": [
    "bauch-und-busen-shaper-294336"
@@ -31,18 +27,15 @@
   "Adult-oriented content": [
    "porenreiniger-mit-vakuum-saugfunktion-5236f9"
   ],
-  "Image not processed": [
-   "robuster-baumwoll-strampler-fur-jungen-und-mad-889216"
-  ],
-  "Local Requirements": [
-   "baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680"
+  "Unable to show image": [
+   "dreiecksschal-aus-rayon-180-cm-100-cm-902400"
   ]
  },
  "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 7
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 79
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 764,
+  "Missing shipping info in some countries [LI]": 756,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
@@ -129,8 +122,8 @@
    "smartwatch-mit-herzfrequenz-messung-612900",
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "multifunktionales-schwangerschaftskissen-aus-r-999552",
-   "baby-wasserdichtes-esschenkragen-set-857280",
-   "beauty-instrument-zur-akne-marken-reparatur-563136"
+   "gehwagen-mit-sitz-und-handbremse-678800",
+   "j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7"
   ],
   "Personalized advertising: Sexual interests": [
    "bauch-und-busen-shaper-294336"
@@ -144,7 +137,7 @@
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
-   "armelloses-langkleid-mit-ruckenausschnitt-483392"
+   "kosmetiktasche-mit-verstellbaren-fachern-744512"
   ],
   "Personalized advertising: Identity and belief": [
    "sakyamuni-buddha-statue-dekoration-b981c3",
@@ -153,8 +146,8 @@
   ]
  },
  "wartet": {
-  "Image under review": 24,
-  "Title under review": 1
+  "Image under review": 27,
+  "Title under review": 3
  },
  "handles_wartet": {
   "Image under review": [
@@ -174,21 +167,26 @@
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "seiden-kissenbezug-doppelseitig-600400",
    "elektrischer-rasierer-264576",
+   "holz-tray-mit-glas-abdeckung-616100",
    "huftstutze-663744",
+   "7er-set-kompressions-reisetaschen-616400",
    "baseball-wurfmaschine-fur-kinder-394560",
    "peach-blossom-frosted-handgemalte-nagel-316928",
    "thermobeker-edelstahl-600ml-636200",
    "katzenwasserschussel-aus-keramik-607936",
    "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
-   "retro-led-lampe-mit-usb-ladefunktion-004416"
+   "retro-led-lampe-mit-usb-ladefunktion-004416",
+   "fruchtprint-kurzarmel-bodysuit-1ef279"
   ],
   "Title under review": [
-   "elektronische-multifunktions-sportuhr-mit-pfei-601700"
+   "elektronische-multifunktions-sportuhr-mit-pfei-601700",
+   "nordic-minimalist-nachttischlampe-59-cm-615700",
+   "sketch-marker-set-mit-80-farben-feine-pinselsp-109568"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 295
+  "Inappropriate image": 292
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -469,6 +467,7 @@
    "pvc-neon-led-board-fur-kaffee-werbung-610600",
    "glas-nachtlicht-mit-led-sternlicht-617400",
    "verstellbare-nachttischlampe-aus-bambus-und-ho-607200",
+   "metallbasierte-aromatherapie-wachslampe-610600",
    "aroma-diffusor-fur-zuhause-0c5516",
    "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
@@ -482,23 +481,19 @@
    "solarlicht-sensorleuchte-fur-aussenbereich-503872",
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
    "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
-   "strapless-spitzenkleid-party-114944",
-   "schwarzes-satin-maxikleid-mit-ruckenausschnitt-654656",
-   "baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680",
-   "led-beauty-maske-7-farb-lichtgerat-657472",
-   "led-kerzenlicht-mit-langem-stiel-669700"
+   "led-beauty-maske-7-farb-lichtgerat-657472"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 57856,
-  "leer": 52258,
-  "leer_prozent": 90.3,
-  "frisch_24h": 483,
-  "frisch_72h": 1827,
-  "juengste": "2026-12-05T01:03:23Z"
+  "gescannt": 58011,
+  "leer": 52502,
+  "leer_prozent": 90.5,
+  "frisch_24h": 137,
+  "frisch_72h": 807,
+  "juengste": "2026-12-05T21:08:18Z"
  },
- "dauer_s": 585,
- "wartet_summe": 25,
+ "dauer_s": 750,
+ "wartet_summe": 30,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 0,
  "wartet_aeltestes": "2026-11-23"

@@ -1,24 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-05T01:04Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-05T21:35Z
 
-Gescannt: 57856 aktive Produkte in 232 Seiten (vollständig), 585 s. Meldungen nur für Shopping Ads (ignoriert): 4767.
+Gescannt: 58011 aktive Produkte in 233 Seiten (vollständig), 750 s. Meldungen nur für Shopping Ads (ignoriert): 4685.
 
-Rückmeldungs-Abdeckung (21.10.2026): 52258 von 57856 aktiven Produkten (90.3 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 483 / 1827, jüngste Rückmeldung 2026-12-05T01:03:23Z.
+Rückmeldungs-Abdeckung (21.10.2026): 52502 von 58011 aktiven Produkten (90.5 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 137 / 807, jüngste Rückmeldung 2026-12-05T21:08:18Z.
 
-## Free-Listings-Blocker: 10
+## Free-Listings-Blocker: 6
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
-| Promotional overlay on image | 4 | 0 | – |
-| Image processing or experiencing delays | 2 | 0 | – |
+| Promotional overlay on image | 2 | 0 | – |
+| Image processing or experiencing delays | 1 | 0 | – |
 | Restricted adult content | 1 | 0 | 1 |
 | Adult-oriented content | 1 | 0 | 1 |
-| Image not processed | 1 | 0 | – |
-| Local Requirements | 1 | 0 | – |
+| Unable to show image | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 25
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 30
 
-- Image under review: 24
-- Title under review: 1
+- Image under review: 27
+- Title under review: 3
 
 Verweildauer (dropship/_google_pruefung_seit.json): 0 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -29,14 +28,14 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Missing shipping info in some countries [LI]: 764
+- Missing shipping info in some countries [LI]: 756
 - Alcoholic beverages [LI]: 4
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
 
 ## Nur Demand-Gen-Werbung (blockiert Gratis-Einträge vermutlich NICHT — wir schalten keine Demand-Gen-Werbung)
 
-- Inappropriate image: 295
+- Inappropriate image: 292
 
 Quelle: Google Merchant Help «Demand Gen product ads format requirements» (answer/13389785): Waffen, Totenköpfe, Körperfokus, Rauch/Flammen u. a. sind nur für Demand-Gen-Bilder verboten; «disapproved Demand Gen assets may continue to run on Google's other properties». Bestätigung = Status je Ziel im Merchant Center (Betreiber). Kein Bildtausch dafür (Aufseher seit 14.10.).
 
@@ -49,21 +48,18 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 7
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 79
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
-### Promotional overlay on image (4)
+### Promotional overlay on image (2)
 
 - wiederaufladbare-led-gesichtsmaske-309696
-- 6-farben-wasserfester-nude-matt-lippenstift-798464
 - rucksack-manner-56-75l-mit-anti-diebstahl-und-600300
-- alpaka-fleece-set-hut-schal-handschuhe-651600
 
-### Image processing or experiencing delays (2)
+### Image processing or experiencing delays (1)
 
 - silberne-hochzeitsmandeln-fga26417
-- baby-strampler-mit-langen-armeln-59-90-cm-993600
 
 ### Restricted adult content (1)
 
@@ -73,15 +69,11 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 - porenreiniger-mit-vakuum-saugfunktion-5236f9
 
-### Image not processed (1)
+### Unable to show image (1)
 
-- robuster-baumwoll-strampler-fur-jungen-und-mad-889216
+- dreiecksschal-aus-rayon-180-cm-100-cm-902400
 
-### Local Requirements (1)
-
-- baby-lamb-einteiliges-ganzkorpershirt-mit-reis-255680
-
-### wartet: Image under review (24) — die ältesten zuerst
+### wartet: Image under review (27) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -107,8 +99,13 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - retro-led-lampe-mit-usb-ladefunktion-004416 (seit 2026-12-02)
 - green-link-externe-festplattenstation-875840 (seit 2026-12-04)
 - seiden-kissenbezug-doppelseitig-600400 (seit 2026-12-04)
+- 7er-set-kompressions-reisetaschen-616400 (seit 2026-12-05)
+- fruchtprint-kurzarmel-bodysuit-1ef279 (seit 2026-12-05)
+- holz-tray-mit-glas-abdeckung-616100 (seit 2026-12-05)
 
-### wartet: Title under review (1) — die ältesten zuerst
+### wartet: Title under review (3) — die ältesten zuerst
 
 - elektronische-multifunktions-sportuhr-mit-pfei-601700 (seit 2026-12-05)
+- nordic-minimalist-nachttischlampe-59-cm-615700 (seit 2026-12-05)
+- sketch-marker-set-mit-80-farben-feine-pinselsp-109568 (seit 2026-12-05)
 
