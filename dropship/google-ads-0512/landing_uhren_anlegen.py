@@ -51,18 +51,19 @@ def lese_ids():
 
 
 def selbsttest():
-    """Gegenprobe ohne Netz: die Liste hat 21 Uhren, alle mit GID, keine Doppelten, Rang aufsteigend."""
+    """Gegenprobe ohne Netz: die Liste hat 20 Uhren, alle mit GID, keine Doppelten, Rang aufsteigend. (05.12.: von 21 auf 20, die «Dual-Display 56 mm» trägt STAR WARS/DISNEY auf dem Zifferblatt → draft + raus.)"""
     liste = lese_liste()
     ids = lese_ids()
-    assert len(liste) == 21, f"erwartet 21 Uhren, gefunden {len(liste)}"
-    assert len({h for _, h, _ in liste}) == 21, "Handle doppelt"
+    assert len(liste) == 20, f"erwartet 20 Uhren, gefunden {len(liste)}"
+    assert len({h for _, h, _ in liste}) == 20, "Handle doppelt"
     fehlt = [h for _, h, _ in liste if h not in ids]
     assert not fehlt, f"ohne GID: {fehlt}"
     assert all(ids[h].startswith("gid://shopify/Product/") for _, h, _ in liste)
     assert [r for r, _, _ in liste] == sorted(r for r, _, _ in liste)
     # Köder: eine Nicht-Uhr der Liste darf NICHT drin sein
     assert not any("kabelloses" in h or "kette" in h or "hundepullover" in h for _, h, _ in liste), "Gewinner-Nicht-Uhr in der Uhrenliste"
-    print("SELBSTTEST ok: 21 Uhren, alle mit GID, keine Nicht-Uhr")
+    assert not any("dual-display-56" in h for _, h, _ in liste), "Lizenz-Uhr (STAR WARS/DISNEY) in der Uhrenliste"
+    print("SELBSTTEST ok: 20 Uhren, alle mit GID, keine Nicht-Uhr, keine Lizenz-Uhr")
 
 
 def main():

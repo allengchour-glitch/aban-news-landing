@@ -429909,3 +429909,6 @@
 56079313731969	heben	17.90	28.90	23.02	2026-12-05	sofa-kissenhusse-mit-jacquard-muster-493440
 56079808070017	heben	20.90	26.90	21.00	2026-12-05	signalgenerator-fur-reine-sinuswellen-304512
 56080886563201	heben	20.90	26.90	21.44	2026-12-05	chenille-fussmatte-saugstark-rutschfest-628600
+56086526722433	heben	20.90	39.90	31.64	2026-12-05	elastischer-sofabezug-four-seasons-374272
+56086632726913	sperren	16.90	35.90	28.14	2026-12-05	vier-jahreszeiten-kissenbezug-baumwoll-leinen-939008
+15495081623937	draft				2026-12-05	vier-jahreszeiten-kissenbezug-baumwoll-leinen-939008
