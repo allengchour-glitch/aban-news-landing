@@ -1,32 +1,38 @@
-# Feinkategorie (automatisch, 2026-12-04 21:42 UTC)
+# Feinkategorie (automatisch, 2026-12-05 00:14 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 37381 |
-| shopify-feiner | 16776 |
-| rueckfall-grob | 1316 |
-| anderer-zweig | 1248 |
-| kein-google | 1023 |
-| kreuz | 13 |
+| gleich | 37410 |
+| shopify-feiner | 16788 |
+| rueckfall-grob | 1312 |
+| anderer-zweig | 1249 |
+| kein-google | 1024 |
+| kreuz | 15 |
+| titelprobe-nein | 14 |
+| ohne-kategorie | 14 |
 | schon-im-ledger | 13 |
-| titelprobe-nein | 13 |
-| ohne-kategorie | 7 |
+| verfeinern | 9 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 9 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 2 → Clothing > Shirts & Tops
+- 2 → Clothing > Outerwear > Coats & Jackets
+- 2 → Handbags, Wallets & Cases > Handbags
+- 1 → Clothing > Outfit Sets
+- 1 → Jewelry > Bracelets
+- 1 → Audio > Audio Players & Recorders
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
 - 4 × Dresses
 - 3 × Activewear
+- 2 × Necklaces
 - 2 × Bracelets
 - 1 × Pants
-- 1 × Necklaces
 - 1 × Shorts
 - 1 × Skirts
   - «Damen- und Kind-Freizeitanzug mit Print» → Activewear

@@ -772,3 +772,9 @@ name:tierhüllemitknopf
 pid:16762216677767
 slug:tierhulle-mit-knopf-knitted-sweater-fur-kleine
 slug:leckmatte-fur-hunde-katzen
+slug:bildreel-kreative-nachrichtentafel
+pid:15449401885057
+slug:kreative-nachrichtentafel
+slug:bildreel-hundekuscheldecke-mit-v-ausschnitt-streifen
+pid:16611936010631
+slug:hundekuscheldecke-mit-v-ausschnitt-streifen
