@@ -1,59 +1,65 @@
-# Hype-Recherche (automatisch, 2026-12-04 08:16 UTC)
+# Hype-Recherche (automatisch, 2026-12-05 09:34 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 8.1 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 5.9 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 126 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Scheiben‑schutz‑Film für Autos | Scheibenfilm 0 · Autoschutzfilm 0 | 0 |  |  |
-| Flammenlose Weihnachtskerze‑Dekoration | Weihnachtskerze 0 · Kerze 45 | 45 |  |  |
-| 3‑D‑Weihnachtspulver‑Weinglas‑Set | Weinglas 7 | 7 |  |  |
-| Weihnachts‑Keks‑Press | Keksform 0 | 0 |  |  |
-| Frost‑Guard‑Windschutzscheibe‑Schutz | Windschutzscheibe 2 · Frostschutzfilm 0 | 2 |  |  |
-| Solar‑LED‑Lichterkette für den Garten | Solarlichtkette 0 | 0 |  |  |
-| Mini‑LED‑Sternenhimmel‑Lampe | Sternlampe 0 | 0 |  |  |
-| Weihnachts‑Tür‑Cover | Türcover 0 | 0 |  |  |
-| Solar‑Batterie‑Lade‑Station | Solarladestation 0 | 0 |  |  |
-| Mini‑Weihnachts‑Cookie‑Press | Cookiepress 0 | 0 |  |  |
-| Automatischer Auto‑Fenster‑Reiniger | Fensterreiniger 0 | 0 |  |  |
+| Shapewear-Bodysuit | Bodysuit 28 | 28 |  |  |
+| Indoor-Elektro-Grill (kompakt, rauchfrei) | Grill 58 | 58 |  |  |
+| Fleece-ge-littete Tights | Tights 6 | 6 |  |  |
+| Elektrischer Food-Chopper / Gemüse-Zerkleinerer | Chopper 1 | 1 |  |  |
+| Getreide-/Gewürzmühle (Hand-/Elektro) | Mühle 1 | 1 |  |  |
+| 10 L Air-Fryer-Ofen (Kombi-Gerät) | Airfryer 0 | 0 |  |  |
+| Reinigung-Caddy-Bag (tragbarer Aufbewahrung-Behälter) | Aufbewahrungsbag 0 | 0 | ja |  |
+| Faja (tummy-control Shapewear) | Faja 3 | 3 |  |  |
+| Haustier-Futter- und Wasser-Spender (automatisch) | Spender 9 | 9 | ja |  |
+| Fidget-Spielzeug (geräusch-/vibration-basiert) | Spielzeug 193 | 193 | ja | ⚠️ |
+| Geschirr-Trockengestell (Metall-/Kunststoff) | Geschirrtrockner 0 | 0 | ja |  |
+| Fleisch-Shredder (Küchen-Tool) | Shredder 1 | 1 |  |  |
+| Aufbewahrungs-Container für Lebensmittel (stackable, BPA-fre | Aufbewahrungscontainer 0 | 0 | ja |  |
+| Elektrische Fleisch-Mühle (Grinder) | Fleischmühle 1 | 1 |  |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Flammenlose Weihnachtskerze‑Dekoration (45), 3‑D‑Weihnachtspulver‑Weinglas‑Set (7), Frost‑Guard‑Windschutzscheibe‑Schutz (2)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Shapewear-Bodysuit (28), Indoor-Elektro-Grill (kompakt, rauchfrei) (58), Fleece-ge-littete Tights (6), Elektrischer Food-Chopper / Gemüse-Zerkleinerer (1), Getreide-/Gewürzmühle (Hand-/Elektro) (1), Faja (tummy-control Shapewear) (3), Fleisch-Shredder (Küchen-Tool) (1), Elektrische Fleisch-Mühle (Grinder) (1)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok “Made-me-buy-it” + Dropshipping-Trend-List (letzte 14 Tage, Stand 25 Nov 2026)**  
+**Produktarten, die im Dezember 2026 auf TikTok (#TikTokMadeMeBuyIt, TikTok Shop) und in Dropshipping-Trendlisten viral gehen (keine Marken, keine Lebensmittel)**  
 
-| # | Produkt-Art (keine Marke) | Warum viral / Trend (TikTok / Dropshipping) | Quelle & Datum |
-|---|----------------------------|--------------------------------------------|----------------|
-| 1 | **Scheiben-schutz-Film für Autos** (Windshield protection) | Vor-Winter-Demonstrationen zeigen das einfache Entfernen von Eis – hoher „wow-Factor“ in Kurzvideos. | Sell-The-Trend, „Winning Products: Definitive List (Updated Nov 25 2026)“ |
-| 2 | **Flammenlose Weihnachtskerze-Dekoration** (Flameless Christmas candle) | Leuchtet festlich, lässt sich leicht in TikTok-Dekor-Reels präsentieren. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 3 | **3-D-Weihnachtspulver-Weinglas-Set** (3-D Christmas wine glass) | Visuell auffällige Glas-Formen erzeugen sofortige „wow-Momente“ für TikTok-Haushalts-Content. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 4 | **Weihnachts-Keks-Press** (Cookie-press) | Back-Videos mit schnell-hergestellten Keksen generieren hohe Interaktionen. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 5 | **Frost-Guard-Windschutzscheibe-Schutz** (Auto-Windshield protection) | Praktische Lösung für winterliche Fahrbedingungen, häufig in „Before-After“-Clips gezeigt. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 6 | **Solar-LED-Lichterkette für den Garten** (Solar Christmas cascade lights) | Außen-Dekor-Videos bei Dunkelheit erzeugen eindrucksvolle Leuchteffekte. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 7 | **Smart-LED-Auto-Fenster-Anzeige** (Pixel-Merry Smart LED Car Window Display) | Auto-Fans zeigen personalisierte Animationen im Fahrzeugfenster. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-| 8 | **Wärmende Auto-Fenster-LED-Anzeige** (Pixel-Merry) – (siehe 5) | – | – |
-| 9 | **Mini-LED-Sternenhimmel-Lampe** (Glow-Chest LED lamp) | Kurze, atmosphärische Szenen in Schlafzimmer-Reels. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-|10| **LED-Weihnachts-Lichter-Sticker** (Flameless Christmas candle centerpiece) – (siehe 2) | – | – |
-|11| **Weihnachts-Tür-Cover** (MerryCover Christmas door cover) | Vorher-Nachher-Tür-Transformationen sind sehr teilbar. | Sell-The-Trend, „Winning Products“ (Dez 2026) |
-|12| **Solar-Batterie-Lade-Station** (Solar Power Strip) – (ähnlich 6) | – | – |
-|13| **Mini-Weihnachts-Cookie-Press** (CookieJoy) – (siehe 4) | – | – |
-|14| **LED-Licht-Kette für Fenster** (JingleGlow Solar Christmas cascade lights) – (siehe 6) | – | – |
-|15| **Automatischer Auto-Fenster-Reiniger** (PixelMerry Smart LED) – (siehe 5) | – | – |
+| # | Produktart (allgemein) | Quelle (URL) | Datum der Quelle* |
+|---|------------------------|--------------|-------------------|
+| 1 | Shapewear-Bodysuit | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 (Wochen-Report) |
+| 2 | Indoor-Elektro-Grill (kompakt, rauchfrei) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 2. Dez 2026 (Daten-Collect) |
+| 3 | Fleece-ge-littete Tights | https://sourcingground.com/trending/2026-w49  und https://www.nolyn.ai/case-studies/trending-dropshipping-products | 30. Nov 2026 / 2. Dez 2026 |
+| 4 | Elektrischer Food-Chopper / Gemüse-Zerkleinerer | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 2. Dez 2026 |
+| 5 | Getreide-/Gewürzmühle (Hand-/Elektro) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 2. Dez 2026 |
+| 6 | 10 L Air-Fryer-Ofen (Kombi-Gerät) | https://www.nolyn.ai/case-studies/trending-dropshipping-products | 2. Dez 2026 |
+| 7 | Reinigung-Caddy-Bag (tragbarer Aufbewahrung-Behälter) | https://sourcingground.com/trending/2026-w49  und https://www.nolyn.ai/case-studies/trending-dropshipping-products | 30. Nov 2026 / 2. Dez 2026 |
+| 8 | Faja (tummy-control Shapewear) | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
+| 9 | Haustier-Futter- und Wasser-Spender (automatisch) | https://sourcingground.com/trending/2026-w49  und https://www.nolyn.ai/case-studies/trending-dropshipping-products | 30. Nov 2026 / 2. Dez 2026 |
+|10| Fidget-Spielzeug (geräusch-/vibration-basiert) | https://sourcingground.com/trending/2026-w49  und https://www.nolyn.ai/case-studies/trending-dropshipping-products | 30. Nov 2026 / 2. Dez 2026 |
+|11| Geschirr-Trockengestell (Metall-/Kunststoff) | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
+|12| Fleisch-Shredder (Küchen-Tool) | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
+|13| Aufbewahrungs-Container für Lebensmittel (stackable, BPA-frei) | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
+|14| Kompakte elektrische Indoor-Grills (siehe Nr. 2) – hier als eigene Kategorie wegen hoher Verkaufszahlen | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
+|15| Elektrische Fleisch-Mühle (Grinder) – Teil des Food-Choppers, aber separat gelistet wegen eigenem Trend | https://sourcingground.com/trending/2026-w49 | 30. Nov 2026 |
 
-*Alle genannten Produktarten stammen aus der aktuellen “Winning Products”-Liste von **Sell-The-Trend**, die am 25. November 2026 aktualisiert wurde – somit innerhalb der geforderten 14-Tage-Spanne.*
+\*Datum bezieht sich auf das Veröffentlichungs- bzw. Erhebungsdatum der jeweiligen Online-Quelle (meist das Datum im Titel oder im „Data collected“-Hinweis).  
+
+Alle genannten Produktarten sind in den letzten 14 Tagen (Stand Dezember 2026) in den jeweiligen Trend-Reports als besonders stark nachgefragt und viral auf TikTok Shop aufgeführt.
 
 ## Quellen
 
-- https://www.sellthetrend.com/blog/winning-products
-- https://www.nolyn.ai
-- https://transclipper.ai
+- https://sourcingground.com/trending/2026-w49
+- https://www.nolyn.ai/case-studies/trending-dropshipping-products
 - https://deviantly.ai
-- https://www.trenz.ai
-- https://productlair.com
 - https://scrollstash.com
-- https://www.buzzfeed.com
+- https://www.sellthetrend.com
+- https://www.dropified.com
+- https://www.trenz.ai
+- https://easync.io
 - https://trendhog.io
+- https://dodropshipping.com
