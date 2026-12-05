@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-05T12:29Z · 80/80 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 0
+Stand 2026-12-05T14:54Z · 84/84 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 0
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).

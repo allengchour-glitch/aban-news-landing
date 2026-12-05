@@ -654,5 +654,21 @@
    "title": "Küchenhelfer & Vorrat online kaufen | LuxeStyle CH",
    "description": "Küchenhelfer & Vorrat online kaufen. Schneidebretter, Reiben, Siebe, Organizer und Vorratsdosen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
   }
+ },
+ "kueche-kochen": {
+  "id": "gid://shopify/Collection/756480409991",
+  "descriptionHtml": "<p>Alles zum Kochen: Pfannen, Töpfe und Backformen, Küchenhelfer wie Schneidebretter, Reiben und Vorratsdosen sowie Küchengeräte von Mixer bis Fritteuse.</p>",
+  "seo": {
+   "title": "Küchenbedarf & Kochzubehör online kaufen | LuxeStyle CH",
+   "description": "Küchenbedarf & Kochzubehör online kaufen. Pfannen, Küchenhelfer und Küchengeräte. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
+ },
+ "hautpflege-skincare": {
+  "id": "gid://shopify/Collection/688391979393",
+  "descriptionHtml": "<p>Hier findest du Produkte für Gesichts- und Körperpflege sowie ausgewählte Pflegegeräte. Die Artikel unterscheiden sich nach Anwendung, Inhalt und Ausführung.</p><p>Prüfe die genaue Produktbeschreibung, verfügbare Varianten und Anwendungshinweise direkt beim jeweiligen Artikel.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/beauty-pflege\">Beauty &amp; Pflege</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Skincare-Produkte: Cremes, Masken & Pflege-Sets | LuxeStyle",
+   "description": "Hautpflege und Skincare bei LuxeStyle entdecken. Anwendung, Inhalt, Varianten und produktspezifische Hinweise direkt beim jeweiligen Artikel prüfen."
+  }
  }
 }

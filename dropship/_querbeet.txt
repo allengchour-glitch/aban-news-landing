@@ -247,3 +247,5 @@ gid://shopify/Product/16761108693383	2026-12-04	Damen-Mode
 gid://shopify/Product/16755878560135	2026-12-04	Schuhe
 gid://shopify/Product/16755869417863	2026-12-04	Kinder & Baby
 gid://shopify/Product/16760372887943	2026-12-04	Spielzeug & Plüsch
+gid://shopify/Product/16763506655623	2026-12-05	Damen-Mode
+gid://shopify/Product/16740932616583	2026-12-05	Küche & Kochen
