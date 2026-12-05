@@ -429913,3 +429913,5 @@
 56086632726913	sperren	16.90	35.90	28.14	2026-12-05	vier-jahreszeiten-kissenbezug-baumwoll-leinen-939008
 15495081623937	draft				2026-12-05	vier-jahreszeiten-kissenbezug-baumwoll-leinen-939008
 56110752039297	heben	19.90	28.90	23.05	2026-12-05	personalisiertes-haustier-leinwandportrat-cda6a1
+56114517016961	heben	18.90	23.90	18.38	2026-12-05	japanisches-halsband-fur-kleine-hunde-900096
+56115524436353	heben	19.90	25.90	20.69	2026-12-05	backset-mit-spritztullen-und-tortenwerkzeugen-934848
