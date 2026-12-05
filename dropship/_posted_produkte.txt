@@ -781,3 +781,6 @@ slug:hundekuscheldecke-mit-v-ausschnitt-streifen
 slug:bildreel-gefutterte-jacke-mit-farbblocken
 pid:16652069667207
 slug:gefutterte-jacke-mit-farbblocken
+slug:bildreel-damen-mantel-mit-rollkragen-aus-polyester
+pid:16761565839751
+slug:damen-mantel-mit-rollkragen-aus-polyester

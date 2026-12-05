@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-04 11:30 UTC
+# Google behalten — Stand 2026-12-05 08:31 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**194 Produkte sollen das Tag tragen** (Google-Besuch 194, Anlass 0) · neu 194 · weg 0 · nicht getaggt wegen Hausregel/Status 27 · Rückkehr offen (nicht auf Google, im Manifest): 88 · Trockenlauf
+**193 Produkte sollen das Tag tragen** (Google-Besuch 193, Anlass 0) · neu 193 · weg 0 · nicht getaggt wegen Hausregel/Status 27 · Rückkehr offen (nicht auf Google, im Manifest): 86 · Trockenlauf
 
 ## Meldungen
 
@@ -62,7 +62,6 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `englische-madchenlederschuhe-mit-weichsohle-605700`
 - `ferngesteuerte-infrarot-wurst-223168`
 - `fledermaus-lampe-631400`
-- `fressnapf-katze-schrag-erhoht-keramik-616800`
 - `gaming-controller-mit-rgb-beleuchtung-604800`
 - `geflochtene-haremshose-herren-trendig-615700`
 - `geflochtener-kissenbezug-aus-baumwoll-leinen-ec3af1`
@@ -104,4 +103,5 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `nagelverlangerungs-gel-set-198336`
 - `new-minority-skateboard-schuhe-605200`
 - `personalisierbare-kopfhorer-a8ab40`
+- `pinguin-aromadiffusor-mit-duftolen-828288`
 
