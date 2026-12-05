@@ -1,11 +1,15 @@
 {
- "stand": "2026-12-04T20:43Z",
+ "stand": "2026-12-05T16:49Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
   [
    "#1051",
    4
+  ],
+  [
+   "#1050",
+   5
   ],
   [
    "#1049",
@@ -46,14 +50,10 @@
   [
    "#1038",
    6
-  ],
-  [
-   "#1037",
-   1
   ]
  ],
- "median": 3.0,
- "p80": 5.600000000000001,
+ "median": 3.5,
+ "p80": 5.800000000000001,
  "empfohlen": 6,
  "zu_frueh": false,
  "ch_lager_profil": {
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 55715
+   "anzahl": 55877
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -80,17 +80,16 @@
  },
  "zusage_ch_lager": {
   "soll": "2–3",
-  "treffer": 0,
-  "je_quelle": {},
-  "liste": [],
-  "produkte": {
-   "gelesen": 1596,
-   "offen_vorher": 0,
-   "geschrieben": 0,
-   "unloesbar": 0,
-   "fehler": 0,
-   "beispiele": [],
-   "offen_nachher": 0
-  }
+  "treffer": 1,
+  "je_quelle": {
+   "Kollektion": 1
+  },
+  "liste": [
+   {
+    "quelle": "Kollektion",
+    "kennung": "chronographen-automatik",
+    "stelle": "ei vielen Automatikwerken liegt sie bei etwa ein bis zwei Tagen; steht eine Angabe beim Artikel, s"
+   }
+  ]
  }
 }

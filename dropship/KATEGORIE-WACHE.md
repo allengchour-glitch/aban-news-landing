@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T15:50Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-05T16:50Z
 
-Aktive gescannt: 27 · ohne Kategorie: 27 · heute gesetzt: 24 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 11 · ohne Kategorie: 11 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- baby-sportset-mit-flanell-halskragen-484672 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-strampler-mit-rentier-print-a94ea7 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- pu-leder-sonnenbrillen-aufbewahrungsbox-mit-8-606400 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- bedruckter-strickpullover-fur-kinder-905152 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Tops
-- eye-shadow-set-mit-177-farben-und-bronzing-pal-54aae7 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- kabelloser-bluetooth-gamecontroller-mit-hall-e-633700 · Gaming-Zubehör → Electronics > Video Game Console Accessories
+- kurzarmel-v-ausschnitt-kleid-mit-gurtel-610100 · Damenmode → Apparel & Accessories > Clothing
+- technikerinnen-kleid-mit-a-linien-rock-717440 · Damenmode → Apparel & Accessories > Clothing
+- sommerkleid-mit-kurzen-armeln-lockeres-schnitt-873536 · Damenmode → Apparel & Accessories > Clothing
+- lila-baby-overall-aus-baumwolle-448576 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
 
