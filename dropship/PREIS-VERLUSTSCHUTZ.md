@@ -1,11 +1,11 @@
-# Preis-Verlustschutz — scharf 2026-12-05 23:35 UTC
+# Preis-Verlustschutz — scharf 2026-12-05 23:42 UTC
 
 Regel: Preis ≥ Mindestpreis bei **15% Rabatt + Gratisversand** (EK inkl. Fracht, 2.9 % + 0.30 Gebühr, 1.5 % Währung), aufgerundet auf .90. Nur heben. Faktor > 2.0 → Variante nicht kaufbar statt absurder Preis.
 
-- Produkte mit Anpassung: **1** · Varianten gehoben: **14** · gesperrt (Faktor > 2.0): 0
+- Produkte mit Anpassung: **1** · Varianten gehoben: **1** · gesperrt (Faktor > 2.0): 0
 - Median-Faktor der Hebungen: 1.05× · Varianten ohne EK (nicht geprüft): 0
 - geschrieben: 1 · Fehler: 0 · Lesefehler: 0
 
 | Produkt (erste Variante) | Preis alt | EK | Preis neu | Faktor |
 |---|---|---|---|---|
-| Herren-Loose-Crew-Neck-Sweater | 18.90 | 15.21 | **19.90** | 1.05× |
+| Wasserdichte Hundejacke mit Baumwollfüllung | 19.90 | 16.00 | **20.90** | 1.05× |

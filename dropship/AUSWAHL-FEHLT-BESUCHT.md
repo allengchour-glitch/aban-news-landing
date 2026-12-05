@@ -1,12 +1,11 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 22:37 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-05 23:41 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 254 · **33 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 25, teilweise: 5, keine: 3; Preisspanne > 2×: 6) · 1 CJ-Variante: 220 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 250 · **29 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 22, teilweise: 4, keine: 3; Preisspanne > 2×: 5) · 1 CJ-Variante: 220 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
 | Produkt | CJ-Var. | Bilder da | CJ USD | Shop CHF | Beispiele |
 |---|---|---|---|---|---|
-| Personalisiertes 3D-Kupferarmband (`personalisiertes-3d-kupferarmband-610500`) | 90 | 90 | 2.07–7.08 | 21.90 | S484-1 Letter, S484-2 Letters, S484-3 Letters, S484-4 Letters |
 | Mini-Reisekoffer mit Rollen für Reisen (`mini-reisekoffer-mit-rollen-fur-reisen-601000`) | 72 | 72 | 7.3–12.27 | 38.90 | Bright And White-2 Pull Rods High End Lining-Standard Model, Bright And White-2 Pull Rods High End Lining-Upgraded Version, Bright And White-2 Pull Rods-Standard Model, Bright And White-2 Pull Rods-Upgraded Version |
 | Faltbare Matratzenauflage für Studenten-Wohnheime (`faltbare-matratzenauflage-fur-studenten-wohnhe-08e315`) | 62 | 62 | 4.98–7.93 | 17.90 | Pink-1.0×2m, Gray-0.9×2m, Cactus-1.5×2m, Strawberry-1.8×2m |
 | Titanstahl-Ring mit Emaille und grossem Edelstein (`titanstahl-ring-mit-emaille-und-grossem-edelst-621500`) | 60 | 60 | 2.72–3.49 | 15.90 | Golden White Dripping Oil-No 6, Golden White Dripping Oil-No 7, Golden White Dripping Oil-No 8, Golden White Dripping Oil-No 9 |
@@ -26,13 +25,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | DIY Stickset mit 50 Garnfarben (`diy-stickset-mit-50-garnfarben-cb3e23`) | 7 | 0 | 2.57–7.17 | 21.90 | 136pcs, 10pcs, 12pcs, Set AC177 |
 | Auto-Montierbarer 5G GPS-Tracker mit Aufnahmefunktion (`auto-montierbarer-5g-gps-tracker-mit-aufnahmef-634300`) | 6 | 6 | 4.9–9.8 | 18.90 | Enhanced Version-Cloud Storage, Deluxe Edition-Cloud Storage, Permanent Version-Cloud Storage, Endurance Edition-Cloud Storage |
 | Webteppich mit Leoparden-Motiv (`sofabett-mit-modernem-muster-617500`) | 6 | 6 | 5.51–9.12 | 28.90 | Earrings Girl-130x160cm, Female Newspaper Reader-130x160cm, Pink Panther-130x160cm, Shell-130x160cm |
-| Tragbarer Clip-Ventilator mit Akku (`tragbarer-clip-ventilator-mit-akku-621100`) | 6 | 6 | 7.17–9.65 | 23.90 | Fashion Gray-4000 MA, Fashion Gray-10000 MA, Orange-4000 MA, Orange-10000 MA |
-| MN78 RC Rock Crawler 1:12 (`mn78-rc-rock-crawler-1-12-640960`) | 6 | 5 | 29.15–33.36 | 71.90 | Blue-one, Blue-two, Blue-three, Silver-one |
 | Fischschuppen-Entferner (`fischschuppen-scraper-c60881`) | 5 | 4 | 0.04–1.88 | 15.90 | 20x5.5cm-GreenA, 20x5.5cm-Blue, 16x5.5x4.2cm-white, 16x5.5x4.2cm-blue |
 | 3D-gedruckte Gummimatte (`3d-gedruckte-gummimatte-621900`) | 4 | 4 | 4.86–4.86 | 14.90 | Black-33x60cm-US, Black-33x60cm-UK, Black-33x60cm-AU, Black-33x60cm-EU |
 | Grosser Wachswärmer mit Digitalanzeige (`grosser-wachswarmer-mit-digitalanzeige-607700`) | 4 | 4 | 19.66–19.66 | 56.90 | Black-US, Brown-US, Pink-US, White-US |
 | Gebäude-Modell Bausatz für Erwachsene (`gebaude-modell-bausatz-fur-erwachsene-600200`) | 4 | 4 | 2.19–2.19 | 16.90 | Peking University Standard, Tsinghua University Standard, Wuhan University Standard, Fudan University Standard |
-| Nordische Deckenlampe für Flur (`nordische-deckenlampe-fur-flur-609200`) | 4 | 4 | 10.42–11.22 | 37.90 | Black-Electrodeless Dimming-120cm, Black-Tricolor Light-120cm, Black-Warm Light-120cm, Black-White Light-120cm |
 | Kleine ABS-Teile für Bau- und Experimentierspiel (`kleine-abs-teile-fur-bau-und-experimentierspie-987520`) | 4 | 4 | 4.25–4.25 | 19.90 | Sweetheart handmade, Afternoon time, Annies studio, Sunshine Flower House |
 | Glättbürste mit Dampf-Sprühfunktion (`glattburste-mit-dampf-spruhfunktion-e765b5`) | 3 | 3 | 15.49–15.49 | 29.90 | UK plug, US plug, EU plug |
 | Multifunktionales Silikon-Wärmepad (`multifunktionales-silikon-warmepad-625400`) | 3 | 3 | 14.93–14.93 | 50.90 | EU230V Dark Blue 60 X38cm, US110V Beige 60x38cm, US110V Dark Blue 60 X38cm |

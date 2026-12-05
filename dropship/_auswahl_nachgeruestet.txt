@@ -4204,3 +4204,5 @@
 15508405059969	Modell:18+Länge:5:90+ki	2026-12-05	personalisiertes-3d-kupferarmband-610500
 16765484761479	stecker-eu	2026-12-05	portabler-massage-vakuum-body-former-e40dc6
 16765480436103	Farbe:3:3	2026-12-05	schnellreinigungs-rad-fur-schuhe-42964e
+16765537255815	Farbe:6:6	2026-12-05	sportuhr-mit-dualdisplay-56-mm-30-m-wassertaug-571456
+16765536993671	Farbe:2:2	2026-12-05	armbanduhr-480bb6
