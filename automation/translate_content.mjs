@@ -46,7 +46,7 @@ async function translateBatch(map, lang){ // map: {key:value} → {key:translate
   try{ const o=JSON.parse(stripFences(t)); return (o&&typeof o==='object')?o:{}; }catch{ return {}; }
 }
 
-const T_REG=`mutation($id:ID!,$tr:[TranslationInput!]!){ translationsRegister(resourceId:$id, translations:$tr){ userErrors{ field message } } }`;
+const T_REG=`mutation($id:ID!,$tr:[TranslationInput!]!){ translationsRegister(resourceId:$id, translations:$tr){ translations{ key locale } userErrors{ field message } } }`;
 const Q_BYTYPE=`query($type:TranslatableResourceType!,$n:Int!,$after:String){ translatableResources(first:$n, resourceType:$type, after:$after){ pageInfo{ hasNextPage endCursor } edges{ node{ resourceId translatableContent{ key value digest type } } } } }`;
 const Q_BYID=`query($id:ID!){ translatableResource(resourceId:$id){ resourceId translatableContent{ key value digest type } } }`;
 const Q_HANDLE=`query($h:String!){ productByHandle(handle:$h){ id } }`;
@@ -69,9 +69,27 @@ async function translateResource(res){
     const out=await translateBatch(map, loc);
     const tr=[]; for(const c of todo){ const val=out[c.key]; if(typeof val==='string' && val.trim()){ tr.push({locale:loc, key:c.key, value:val, translatableContentDigest:c.digest}); } }
     if(!tr.length){ continue; }
-    const r=await gql(tok,T_REG,{id,tr}); const ue=r?.data?.translationsRegister?.userErrors||[];
-    if(ue.length){ console.error(`   ✗ ${id} ${loc}:`,JSON.stringify(ue).slice(0,140)); continue; }
-    for(const c of todo) mark(id,loc,c.digest); regs++;
+    const response = await gql(tok, T_REG, {id, tr});
+    const registration = response?.data?.translationsRegister;
+    const errors = response?.errors?.length ? response.errors : registration?.userErrors;
+    if (!Array.isArray(errors) || errors.length || !Array.isArray(registration?.translations)) {
+      const reason = errors?.length ? JSON.stringify(errors).slice(0, 140) : 'Shopify-Bestätigung fehlt';
+      console.error(`   ✗ ${id} ${loc}:`, reason);
+      continue;
+    }
+    const submitted = new Set(tr.map(field => field.key));
+    const confirmed = new Set(registration.translations
+      .filter(field => field.locale === loc && submitted.has(field.key))
+      .map(field => field.key));
+    if (!confirmed.size) continue;
+
+    // Das bestehende Register speichert Digests ohne Feldnamen. Gleichlautende Felder teilen einen Eintrag.
+    const completeDigests = new Set(todo.map(field => field.digest));
+    for (const field of todo) {
+      if (!confirmed.has(field.key)) completeDigests.delete(field.digest);
+    }
+    for (const digest of completeDigests) mark(id, loc, digest);
+    regs++;
     await new Promise(x=>setTimeout(x,250));
   }
   return {regs};
