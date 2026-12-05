@@ -20,6 +20,16 @@ Node ist **`/opt/node22/bin/node`**. Jedes Werkzeug hier hat `--selbsttest` mit 
 | `tools/varianten_deutsch.mjs` | übersetzt rohe Variantentexte; **Grössen bleiben unangetastet**, Wächter prüft das | `… tools/varianten_deutsch.mjs "Red-FatherS"` |
 | `automation/homepage_slim.mjs` | stellt die Startseite von 17 auf 4 Produktreihen um (nur in eine Theme-Kopie) | `… automation/homepage_slim.mjs` |
 
+## Werbung / Besucher (Google Ads, 05.12.2026)
+
+| Werkzeug | tut | Aufruf |
+|---|---|---|
+| `tools/besucher_quellen.py` | menschliche Sitzungen, Körbe, Käufe je Kanal und je `utm_source/utm_medium`, 30 T gegen 30 T davor (Bots ausgeschlossen); Vorher-Stand `dropship/google-ads-0512/besucher-vorher.json` | `python3 tools/besucher_quellen.py [--json datei]` |
+| `tools/ads_kandidaten.py` | welche Produkte verdienen Shopping-Geld: Marge ≥ 12, Preis 19–79, kein Sperr-Tag/Gesundheitsversprechen/Fremdmarke/Bildschrift, Nachfrage belegt → `kandidaten.csv` | `python3 tools/ads_kandidaten.py --n 200` |
+| `tools/ads_bild_ocr.py` | liest die Schrift auf den Hauptbildern (Fremdmarken, «Swiss»); **unter Last nur mit `OMP_THREAD_LIMIT=1`** (im Werkzeug gesetzt), 200 Bilder ≈ 100 s | `python3 tools/ads_bild_ocr.py --csv … --schreiben` |
+| `tools/ads_artikel_ids.py` | Artikel-IDs `shopify_zz_<pid>_<vid>` für Google-Ads-Produktgruppen — **kein Schreibvorgang am Produkt** (ein Etikett ändert das Produkt, Aurora 13.10.) | `--n 24`, `--pruefen` (frisch gegen den Shop) |
+| `tools/ads_paket_pruefen.py` | mechanische Gegenlesung der Anzeigentexte (Längen, Wortsperren, Fristen, Du-Form, Selbst-Sperre durch Ausschlusswörter, Paket ↔ Datei) | `--selbsttest`, `--paket dropship/GOOGLE-ADS-PAKET-0512.md` |
+
 ## Webseite messen (abannews.com)
 
 | Werkzeug | misst |
