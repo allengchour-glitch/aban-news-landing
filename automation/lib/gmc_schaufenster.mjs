@@ -23,6 +23,10 @@
  *            mindestens BEWAEHRT_MIN_ANZAHL Bewertungen: immer, auch mit Ausschlussfeld, ohne Kategorie-Deckel (Prüfer 28.10.: ohne diese
  *            Stufe gingen 7 von 14 verkauften Produkten und 904 von 971 gut bewerteten allein wegen des Ausschlussfelds vom Kanal).
  *            ACHTUNG: die Bewertungen sind importierte CJ-Käuferbewertungen (verified_buyer überall false), kein Beleg für LuxeStyle-Nachfrage.
+ *   Stufe 0  «Nachfrage/Anlass» (04.12.2026): eines der Tags NACHFRAGE_TAGS, nämlich `nachfrage-liebling` (Warenkorb oder Kasse in den letzten 90 Tagen,
+ *            `automation/nachfrage_liebling.py`) oder `google-behalten` (Google brachte Besucher oder ein Anlass läuft; setzt ein eigener Schreiber): ebenfalls
+ *            immer, auch mit Ausschlussfeld und ohne Kategorie-Deckel, aber allein über ein solches Tag höchstens NACHFRAGE_MAX_VARIANTEN Varianten; darüber gilt
+ *            das Produkt, als trüge es das Tag nicht. Die «nie»-Gründe schlagen auch diese Tags.
  *   Stufe 2  Marge A oder B (Tags `mengenrabatt-a`/`-b`) ohne Ausschlussfeld: immer (GEMESSEN 28.10.: 4 424 Marge-Produkte tragen das Ausschlussfeld und gehen mit)
  *   Stufe 3  der Rest ohne Ausschlussfeld, bis das Budget voll ist; wenige Varianten zuerst (jede Variante
  *            kostet einen Platz), je Google-Kategorie (zwei Ebenen) höchstens KATEGORIE_DECKEL des Budgets
@@ -81,6 +85,25 @@ export const LIZENZ_PLUS = /\b(pikachu|garfield|pingu|wednesday|morticia|patrick
 /** «Bewährt» (SETZUNG): mindestens so viele Sterne bei mindestens so vielen Bewertungen. */
 export const BEWAEHRT_MIN_RATING = 4;
 export const BEWAEHRT_MIN_ANZAHL = 3;
+/**
+ * Stufe «Nachfrage/Anlass» (04.12.2026). WARUM (GEMESSEN 04.12.2026 am Kanal «Google & YouTube», `productsCount` mit `publication_ids`): von den 16 meistbesuchten
+ * Produkt-Landeseiten (echte Besucher, 30 Tage) lagen 6 auf Google, bei der Kollektion «Weihnachtspyjamas für die ganze Familie» (meistbesuchte Such-Landeseite)
+ * 1 von 30 Produkten; die Nachfrage-Wache (`google_nachfrage_wache.py`, 01:13 UTC) zählte 221 Produkte mit Google-Besuch in 120 Tagen, 112 davon nicht mehr auf
+ * dem Kanal. Besuche und Anlass kamen in der Rangfolge nicht vor: viele Grössen-Varianten und das Ausschlussfeld schoben solche Produkte hinaus, obwohl die
+ * Google-Suche der Kanal mit den meisten Käufen ist (5 Käufe in 337 Sitzungen). Das Schaufenster liest nur Tags und kennt weder Besuche noch Kalender.
+ *   `nachfrage-liebling`  Warenkorb- oder Kassen-Sitzungen (ShopifyQL, 90 Tage, nur Menschen); setzt und entfernt `automation/nachfrage_liebling.py`
+ *   `google-behalten`     Google brachte Besucher (120 Tage) oder ein Anlass-Fenster läuft (zum Beispiel Valentinstag); setzt und entfernt der Schreiber
+ *                         `automation/google_behalten.py` (auch ein Mensch darf es setzen)
+ * Nur kleingeschrieben und genau so: «Google-Behalten» zählt nicht.
+ */
+export const NACHFRAGE_TAGS = ['nachfrage-liebling', 'google-behalten'];
+/**
+ * Obergrenze (SETZUNG, rund 10 % des Budgets) der Varianten, die ALLEIN über ein Nachfrage-Tag in Stufe 0 kommen dürfen. GEMESSEN 04.12.2026: der heutige Bedarf liegt bei
+ * rund 1 800 Varianten (16 Lieblinge, 202 aktive Produkte mit Google-Besuch, davon 93 nicht mehr auf dem Kanal); ein Anlass-Fenster braucht Platz dazu. Die Stufen 0 bis 2
+ * sind immer drin, ein Schreiber, der zu viel markiert, könnte das Budget sonst leeren. Darüber behandelt `waehle` das Produkt, als trüge es das Tag nicht;
+ * `plan` nennt die Zahl als Hinweis.
+ */
+export const NACHFRAGE_MAX_VARIANTEN = 8_000;
 /** Bestellungen in diesen Zuständen zählen als verkauft (nicht storniert, nicht Test). Vollständig erstattete und nicht bezahlte nicht. */
 const BEZAHLT = new Set(['PAID', 'PARTIALLY_REFUNDED']);
 
@@ -124,7 +147,10 @@ export function ausschlussGilt(wert) {
 }
 const katSchluessel = p => String(p.kategorie || '').split(' > ').slice(0, 2).join(' > ');
 
-/** Stufe 0 bis 3 oder null (mit Grund). Reihenfolge ist Absicht: Sperren zuerst (auch vor Fortura und vor «bewährt»), dann Fortura, dann bewährt, dann das Ausschlussfeld. */
+/**
+ * Stufe 0 bis 3 oder null (mit Grund). Reihenfolge ist Absicht: Sperren zuerst (auch vor Fortura, vor «bewährt» und vor den Nachfrage-Tags), dann Fortura,
+ * dann bewährt, dann ein Nachfrage-Tag (Stufe 0 mit `nachfrage: true`, weil `waehle` sie mit einer Obergrenze zählt), dann das Ausschlussfeld.
+ */
 export function stufe(p) {
   const tags = Array.isArray(p.tags) ? p.tags : [];
   if (!p.kategorie) return { stufe: null, grund: 'keine-google-kategorie' };
@@ -135,6 +161,7 @@ export function stufe(p) {
   if (p.titel && (LIZENZ.test(String(p.titel)) || LIZENZ_PLUS.test(String(p.titel)))) return { stufe: null, grund: 'lizenz-titel' };
   if (hatTag(p, 'fortura') || hatTag(p, 'ch-lager')) return { stufe: 1 };
   if (bewaehrt(p)) return { stufe: 0 };
+  if (NACHFRAGE_TAGS.some(t => hatTag(p, t))) return { stufe: 0, nachfrage: true };
   if (ausschlussGilt(p.ausschluss)) return { stufe: null, grund: 'ausschluss-shopping-ads' };
   if (hatTag(p, 'mengenrabatt-a') || hatTag(p, 'mengenrabatt-b')) return { stufe: 2 };
   return { stufe: 3 };
@@ -147,14 +174,29 @@ export function stufe(p) {
 export function waehle(zeilen, opt = {}) {
   const budget = opt.budget ?? BUDGET_VARIANTEN;
   const deckel = Math.ceil((opt.katDeckel ?? KATEGORIE_DECKEL) * budget);
+  const nachfrageMax = opt.nachfrageMax ?? NACHFRAGE_MAX_VARIANTEN;
   const stufen = { 0: [], 1: [], 2: [], 3: [] };
+  const nachfrage = [];   // nur über ein Tag in Stufe 0: mit Obergrenze (unten)
   const draussen = [];
+  /** Wenige Varianten zuerst (jede kostet einen Platz), bei Gleichstand der Handle, dann die ID: unabhängig von der Eingabereihenfolge. */
+  const reihe = (a, b) => a.v - b.v || String(a.handle).localeCompare(String(b.handle)) || String(a.id).localeCompare(String(b.id));
   for (const p of zeilen) {
     const v = Number(p.varianten);
     if (!Number.isFinite(v) || v < 1) { draussen.push({ id: p.id, grund: 'varianten-unbekannt' }); continue; }
     const s = stufe(p);
     if (s.stufe === null) { draussen.push({ id: p.id, grund: s.grund }); continue; }   // Stufe 0 ist gültig (und falsy)
+    if (s.nachfrage) { nachfrage.push({ ...p, v }); continue; }
     stufen[s.stufe].push({ ...p, v });
+  }
+  // Nachfrage/Anlass (ein Tag aus NACHFRAGE_TAGS): bis zur Obergrenze Stufe 0. Was darüber liegt, gilt als trüge es das Tag nicht: es bleibt, was die übrigen Stufen ihm zugestehen
+  // (mit Ausschlussfeld geht es vom Kanal, ohne kommt es in Stufe 2 oder 3 und konkurriert um das Budget).
+  const nachfrageIds = new Set();
+  let nachfrageVarianten = 0, ueber = 0, ueberVarianten = 0;
+  for (const p of nachfrage.sort(reihe)) {
+    if (nachfrageVarianten + p.v <= nachfrageMax) { stufen[0].push(p); nachfrageIds.add(p.id); nachfrageVarianten += p.v; continue; }
+    ueber++; ueberVarianten += p.v;
+    const ohne = stufe({ ...p, tags: p.tags.filter(t => !NACHFRAGE_TAGS.includes(t)) });
+    if (ohne.stufe === null) draussen.push({ id: p.id, grund: ohne.grund }); else stufen[ohne.stufe].push(p);
   }
   const drin = new Map();
   const proKat = new Map();
@@ -164,7 +206,7 @@ export function waehle(zeilen, opt = {}) {
     const k = katSchluessel(p); proKat.set(k, (proKat.get(k) || 0) + p.v);
   };
   for (const s of [0, 1, 2]) for (const p of stufen[s]) nimm(p, s);
-  const rest = stufen[3].sort((a, b) => a.v - b.v || String(a.handle).localeCompare(String(b.handle)) || String(a.id).localeCompare(String(b.id)));
+  const rest = stufen[3].sort(reihe);
   let gesamt = summen[0] + summen[1] + summen[2];
   for (const p of rest) {
     if (gesamt + p.v > budget) { draussen.push({ id: p.id, grund: 'budget' }); continue; }
@@ -172,12 +214,14 @@ export function waehle(zeilen, opt = {}) {
     nimm(p, 3); gesamt += p.v;
   }
   return {
-    drin, draussen,
+    drin, draussen, nachfrageDrin: nachfrageIds,
     zahlen: {
       budget, katDeckel: deckel,
       produkte: { 0: stufen[0].length, 1: stufen[1].length, 2: stufen[2].length, 3: stufen[3].length },
       drin: { 0: [...drin.values()].filter(s => s === 0).length, 1: [...drin.values()].filter(s => s === 1).length, 2: [...drin.values()].filter(s => s === 2).length, 3: [...drin.values()].filter(s => s === 3).length },
       varianten: { 0: summen[0], 1: summen[1], 2: summen[2], 3: summen[3], gesamt },
+      // Die Tags «Nachfrage/Anlass» (Teil von Stufe 0): zulässig, davon bis zur Obergrenze drin, darüber (zählt nicht als Tag)
+      nachfrage: { tags: NACHFRAGE_TAGS, produkte: nachfrage.length, drin: nachfrageIds.size, varianten: nachfrageVarianten, max: nachfrageMax, ueber, ueberVarianten },
     },
   };
 }
@@ -201,7 +245,7 @@ export function plan(zeilen, manifest = new Set(), opt = {}) {
   // (Gegenprüfer 15.11.2026: 86 solche Produkte mit 175 Varianten belegten Budget).
   const erreichbar = p => p.aufGoogle !== false || manifest.has(p.id);
   const ausserhalb = zeilen.filter(p => !erreichbar(p));
-  const { drin, draussen, zahlen } = waehle(zeilen.filter(erreichbar), opt);
+  const { drin, draussen, zahlen, nachfrageDrin } = waehle(zeilen.filter(erreichbar), opt);
   const gruende = new Map(draussen.map(d => [d.id, d.grund]));
   // «Unklar» = nie anfassen: Kanalstatus nicht true/false, fremde ID oder unbekannte Variantenzahl (Unbekannt ist kein Befund, Prüfer 28.10.: 701 Zeilen ohne variantsCount wurden abgewählt)
   const klar = p => typeof p.aufGoogle === 'boolean' && PRODUKT_GID.test(String(p.id)) && Number.isFinite(Number(p.varianten)) && Number(p.varianten) >= 1;
@@ -215,7 +259,7 @@ export function plan(zeilen, manifest = new Set(), opt = {}) {
     // (seit 16.11.2026 auch nicht: von CJ ausgelistet, Bild zu klein, Bild von Google abgelehnt; Gegenprüfer: sonst kämen abgelehnte Bilder zurück)
     if (p.aufGoogle === false && manifest.has(p.id) && !sperrTags(p.tags || []).length && !(p.tags || []).some(t => NEGATIV_TAGS.test(t))) zuruecksetzen.push({ id: p.id, handle: p.handle, varianten: Number(p.varianten) });
     if (p.aufGoogle === true && !drin.has(p.id)) abwaehlen.push({ id: p.id, handle: p.handle, grund: gruende.get(p.id) || 'unbekannt', varianten: Number(p.varianten) || 0 });
-    if (p.aufGoogle === false && manifest.has(p.id) && drin.has(p.id)) aufnehmen.push({ id: p.id, handle: p.handle, stufe: drin.get(p.id), varianten: Number(p.varianten) });
+    if (p.aufGoogle === false && manifest.has(p.id) && drin.has(p.id)) aufnehmen.push({ id: p.id, handle: p.handle, stufe: drin.get(p.id), varianten: Number(p.varianten), nachfrage: nachfrageDrin.has(p.id) });
   }
   // Wie viele Varianten liegen NACH dem Lauf auf Google? (nur Produkte mit bekannter Variantenzahl)
   const nachher = zeilen.reduce((s, p) => {
@@ -233,15 +277,18 @@ export function plan(zeilen, manifest = new Set(), opt = {}) {
   const aufGoogleJetzt = zeilen.filter(p => klar(p) && p.aufGoogle === true).length;
   if (aufGoogleJetzt && abwaehlen.length / aufGoogleJetzt > MAX_ABWAHL_ANTEIL) fehler.push(`zu-viele-abwaehlen: ${abwaehlen.length} von ${aufGoogleJetzt} Produkten auf Google (Grenze ${Math.round(MAX_ABWAHL_ANTEIL * 100)} %; lückenhafte Lesung oder falsches BUDGET?)`);
   if (zeilen.length && zeilen.filter(p => !p.kategorie).length / zeilen.length > MAX_OHNE_KATEGORIE) fehler.push(`zu-viele-ohne-kategorie: ${zeilen.filter(p => !p.kategorie).length} von ${zeilen.length} Zeilen (Metafeld nicht gelesen?)`);
+  // Hinweise sind keine Fehler: der Lauf geht weiter, der Bericht nennt sie. Zu viel Nachfrage-Tag heisst meist: der Schreiber markiert zu viel.
+  const hinweise = [];
+  if (zahlen.nachfrage.ueber) hinweise.push(`nachfrage-obergrenze: ${zahlen.nachfrage.ueber} Produkte (${zahlen.nachfrage.ueberVarianten} Varianten) über der Obergrenze von ${zahlen.nachfrage.max} Varianten für ${NACHFRAGE_TAGS.join('/')}; für sie zählt das Tag nicht (Schreiber prüfen)`);
   return {
-    ok: fehler.length === 0, fehler, abwaehlen, aufnehmen, zuruecksetzen, zahlen,
+    ok: fehler.length === 0, fehler, hinweise, abwaehlen, aufnehmen, zuruecksetzen, zahlen,
     varianten: { vorher, nachher },
     ausserhalb: { produkte: ausserhalb.length, varianten: ausserhalb.reduce((s, p) => s + (Number.isFinite(Number(p.varianten)) ? Number(p.varianten) : 0), 0) },
     // Varianten in Zeilen mit unklarem Kanalstatus: sie könnten auf Google liegen (die Schranke vor dem Zurücklegen rechnet sie mit)
     unklarVarianten: unklar.reduce((s, p) => s + (Number.isFinite(Number(p.varianten)) ? Number(p.varianten) : 0), 0),
     // Varianten auf Google, wenn nur abgewählt wird (der Zeitplan fährt nur «abwaehlen»; «nachher» rechnet die Aufnahmen mit)
     nurAbwahl: vorher - abwaehlen.reduce((s, x) => s + x.varianten, 0),
-    gruende: zaehleGruende(abwaehlen), unklar: unklar.length, drin, draussen,
+    gruende: zaehleGruende(abwaehlen), unklar: unklar.length, drin, draussen, nachfrageDrin,
   };
 }
 

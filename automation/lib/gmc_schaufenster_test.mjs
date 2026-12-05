@@ -3,8 +3,10 @@ import {
   stufe, waehle, plan, stuecke, mutation, auswerten, parseManifest, manifestZeile, ausschlussGilt,
   PRUEF_TAGS, BEWAEHRT_MIN_RATING, BEWAEHRT_MIN_ANZAHL, SCHWACH_MAX_RATING, SCHWACH_MIN_ANZAHL, LIZENZ_PLUS, ratingAus, bewaehrt, bestellteIds,
   GOOGLE_PUBLICATION, BUDGET_VARIANTEN, HARTE_GRENZE, MIN_PRODUKTE, MIN_ZEILEN, MIN_BUDGET, MAX_ABWAHL_ANTEIL, MAX_OHNE_KATEGORIE, KATEGORIE_DECKEL,
+  NACHFRAGE_TAGS, NACHFRAGE_MAX_VARIANTEN, NEGATIV_TAGS,
 } from './gmc_schaufenster.mjs';
 import { AUSSCHLUSS_TAGS } from './mengenrabatt.mjs';
+import { sperrTags } from './kanal_sperren.mjs';
 
 let ok = 0, fehler = 0;
 const pruef = (name, ist, soll) => {
@@ -396,6 +398,93 @@ pruef('ratingAus: Text statt Zahl = null', ratingAus('gut', 'viele'), null);
 pruef('Manifest: BOM am Dateianfang verliert keine Zeile', [...parseManifest('\uFEFF' + manifestZeile('gid://shopify/Product/5', undefined, 'd', 'ab-versucht') + '\n').ids], ['gid://shopify/Product/5']);
 pruef('Manifest: CRLF-Zeilenenden sind in Ordnung', [...parseManifest(manifestZeile('gid://shopify/Product/6', undefined, 'd') + '\r\n' + manifestZeile('gid://shopify/Product/7', undefined, 'd') + '\r\n').ids].sort(), ['gid://shopify/Product/6', 'gid://shopify/Product/7']);
 pruef('Grenzen sind gesetzt', [HARTE_GRENZE > BUDGET_VARIANTEN, HARTE_GRENZE < 150000, MIN_PRODUKTE > 0], [true, true, true]);
+
+// --- Stufe 0 «Nachfrage/Anlass» (04.12.2026): die Tags nachfrage-liebling und google-behalten
+{
+  const AUS = '["Shopping_ads"]';
+  pruef('Konstanten als Literale: die zwei Tags und die Obergrenze 8000 Varianten', [NACHFRAGE_TAGS, NACHFRAGE_MAX_VARIANTEN], [['nachfrage-liebling', 'google-behalten'], 8000]);
+  for (const t of NACHFRAGE_TAGS) {
+    pruef(`${t}: Stufe 0, mit dem Merkmal «nachfrage»`, stufe(P({ tags: [t] })), { stufe: 0, nachfrage: true });
+    pruef(`${t}: auch mit Ausschlussfeld Stufe 0 (ohne Tag: draussen)`, [stufe(P({ tags: [t], ausschluss: AUS })), stufe(P({ ausschluss: AUS })).grund], [{ stufe: 0, nachfrage: true }, 'ausschluss-shopping-ads']);
+    pruef(`${t}: ohne Google-Kategorie bleibt draussen (Sperre vor Nachfrage)`, stufe(P({ tags: [t], kategorie: null })).grund, 'keine-google-kategorie');
+    pruef(`${t}: Sperrtag schlägt das Tag`, stufe(P({ tags: [t, 'adult-nicht-bewerben'] })).grund, 'sperrtag');
+    pruef(`${t}: ausgelistet / Bild zu klein / Bild abgelehnt schlagen das Tag`, ['cj-ausgelistet', 'bild-zu-klein', 'google-bild-abgelehnt'].map(n => stufe(P({ tags: [t, n] })).grund), ['nicht-lieferbar-oder-bild', 'nicht-lieferbar-oder-bild', 'nicht-lieferbar-oder-bild']);
+    pruef(`${t}: Prüf-Tag schlägt das Tag`, stufe(P({ tags: [t, 'stecker-unklar'] })).grund, 'pruef-tag');
+    pruef(`${t}: schwach bewertet schlägt das Tag`, stufe(P({ tags: [t], rating: 3.5, bewertungen: 10 })).grund, 'schwach-bewertet');
+    pruef(`${t}: Lizenzname schlägt das Tag`, stufe(P({ tags: [t], titel: 'Mickey Mouse Folienballon' })).grund, 'lizenz-titel');
+    pruef(`${t}: Fortura bleibt Stufe 1 (ohne Merkmal)`, stufe(P({ tags: ['fortura', t] })), { stufe: 1 });
+    pruef(`${t}: bewährt bleibt Stufe 0 ohne Merkmal (zählt nicht gegen die Obergrenze)`, [stufe(P({ tags: [t], bestellt: true })), stufe(P({ tags: [t], rating: 4.5, bewertungen: 5 }))], [{ stufe: 0 }, { stufe: 0 }]);
+    pruef(`${t}: Marge A mit Ausschlussfeld und Tag = Stufe 0 (nicht Stufe 2)`, stufe(P({ tags: [t, 'mengenrabatt-a'], ausschluss: AUS })), { stufe: 0, nachfrage: true });
+  }
+  // Gegenproben: nur genau diese Schreibweisen zählen; Verwandte (Reason-Tags des Schreibers, Social-Lieblinge) sperren und öffnen nichts
+  pruef('Gegenprobe: Schreibweisen und Verwandte sind kein Nachfrage-Tag (alle Stufe 3)',
+    ['Google-Behalten', 'google-behalten-x', 'xgoogle-behalten', 'nachfrage-liebling-x', 'Nachfrage-Liebling', 'nachfrage', 'kunden-liebling', 'gb-google', 'gb-anlass-valentinstag'].map(t => stufe(P({ tags: [t] })).stufe),
+    [3, 3, 3, 3, 3, 3, 3, 3, 3]);
+  pruef('Gegenprobe: die Nachfrage-Tags sind weder Sperr- noch Prüf- noch Negativ-Tag noch Teil der Liste «nie bewerben» (sonst wären sie wirkungslos oder sperrten)',
+    [NACHFRAGE_TAGS.filter(t => sperrTags([t]).length), NACHFRAGE_TAGS.filter(t => PRUEF_TAGS.test(t)), NACHFRAGE_TAGS.filter(t => NEGATIV_TAGS.test(t)), NACHFRAGE_TAGS.filter(t => AUSSCHLUSS_TAGS.includes(t))],
+    [[], [], [], []]);
+}
+{
+  const AUS = '["Shopping_ads"]';
+  // Obergrenze: drei Produkte mit je 4 Varianten, Obergrenze 10: zwei kommen über das Tag in Stufe 0, das dritte nicht
+  const a = P({ varianten: 4, handle: 'a', tags: ['google-behalten'], ausschluss: AUS }), b = P({ varianten: 4, handle: 'b', tags: ['nachfrage-liebling'], ausschluss: AUS }), c = P({ varianten: 4, handle: 'c', tags: ['google-behalten'], ausschluss: AUS });
+  const w = waehle([c, a, b], { budget: 1000, katDeckel: 1, nachfrageMax: 10 });
+  pruef('Obergrenze: a und b drin als Stufe 0, c (mit Ausschlussfeld) draussen mit dem Grund des Ausschlussfelds',
+    [w.drin.get(a.id), w.drin.get(b.id), w.drin.has(c.id), w.draussen.find(d => d.id === c.id).grund], [0, 0, false, 'ausschluss-shopping-ads']);
+  pruef('Obergrenze: die Zahlen nennen zulässig 3, drin 2 (8 Varianten), darüber 1 (4 Varianten)', w.zahlen.nachfrage, { tags: ['nachfrage-liebling', 'google-behalten'], produkte: 3, drin: 2, varianten: 8, max: 10, ueber: 1, ueberVarianten: 4 });
+  pruef('Obergrenze: nachfrageDrin nennt genau die zwei', [...w.nachfrageDrin].sort(), [a.id, b.id].sort());
+  const w2 = waehle([a, b, c], { budget: 1000, katDeckel: 1, nachfrageMax: 10 });
+  pruef('Obergrenze: unabhängig von der Eingabereihenfolge (wenige Varianten zuerst, dann der Handle)', [[...w.drin].sort().join(), [...w.nachfrageDrin].sort().join()], [[...w2.drin].sort().join(), [...w2.nachfrageDrin].sort().join()]);
+  pruef('Obergrenze: Stufe 0 zählt nur die drin gebliebenen (8 Varianten, 2 Produkte)', [w.zahlen.produkte[0], w.zahlen.varianten[0], w.zahlen.drin[0]], [2, 8, 2]);
+  // genau auf der Grenze passt noch, ein Variante mehr nicht mehr
+  pruef('Obergrenze: 8 von 8 Varianten passen (<=), 9 nicht', [waehle([P({ varianten: 8, tags: ['google-behalten'], ausschluss: AUS })], { nachfrageMax: 8 }).zahlen.nachfrage.drin, waehle([P({ varianten: 9, tags: ['google-behalten'], ausschluss: AUS })], { nachfrageMax: 8 }).zahlen.nachfrage.drin], [1, 0]);
+  // ohne Ausschlussfeld fällt der Überlauf in die normale Stufe zurück: Stufe 3 mit Budget und Deckel, Marge A in Stufe 2
+  const d = P({ varianten: 6, handle: 'd', tags: ['google-behalten'] }), e = P({ varianten: 6, handle: 'e', tags: ['google-behalten'] });
+  const w3 = waehle([e, d], { budget: 1000, katDeckel: 1, nachfrageMax: 6 });
+  pruef('Überlauf ohne Ausschlussfeld: d (gleiche Varianten, Handle zuerst) bleibt Stufe 0, e fällt in Stufe 3 zurück und kommt über das Budget',
+    [w3.drin.get(d.id), w3.drin.get(e.id), w3.zahlen.nachfrage.ueber], [0, 3, 1]);
+  const w4 = waehle([P({ varianten: 6, handle: 'a', tags: ['google-behalten'] }), P({ varianten: 6, handle: 'b', tags: ['google-behalten', 'mengenrabatt-b'] })], { budget: 1000, katDeckel: 1, nachfrageMax: 6 });
+  pruef('Überlauf mit Marge B: Stufe 2 statt Stufe 3', [...w4.drin.values()].sort(), [0, 2]);
+  // der Überlauf mit Sperre geht mit dem Grund der Sperre (nicht erreichbar, weil nie vorher; Gegenprobe der Reihenfolge)
+  // Stufe 0 über Nachfrage ist immer drin: über dem Budget und über dem Kategorie-Deckel
+  const gross = P({ varianten: 50, kategorie: 'A > B', tags: ['google-behalten'], ausschluss: AUS }), klein = P({ varianten: 1, kategorie: 'A > B' });
+  const w5 = waehle([gross, klein], { budget: 10, katDeckel: 0.1, nachfrageMax: 100 });
+  pruef('Nachfrage über Budget und Deckel: drin; der Rest nicht (Grund budget)', [w5.drin.get(gross.id), w5.drin.has(klein.id), w5.draussen.find(x => x.id === klein.id).grund], [0, false, 'budget']);
+  // ohne Tag ändert sich nichts: alte Zahlen, leere Nachfrage
+  const w6 = waehle([P({ tags: ['fortura'], varianten: 5 }), P({ varianten: 3 })], { budget: 100, katDeckel: 1 });
+  pruef('ohne Nachfrage-Tag: Zahlen wie vorher, Nachfrage leer', [w6.zahlen.varianten, w6.zahlen.nachfrage.produkte, w6.zahlen.nachfrage.ueber, w6.nachfrageDrin.size], [{ 0: 0, 1: 5, 2: 0, 3: 3, gesamt: 8 }, 0, 0, 0]);
+  // unbekannte Variantenzahl: nie schätzen, auch mit Tag
+  pruef('Tag und unbekannte Variantenzahl: draussen «varianten-unbekannt»', waehle([P({ varianten: undefined, tags: ['google-behalten'] })]).draussen.map(x => x.grund), ['varianten-unbekannt']);
+}
+{
+  const AUS = '["Shopping_ads"]';
+  const mach = (o = {}) => Array.from({ length: 1100 }, () => P(o));
+  // plan: Nachfrage-Produkt mit Ausschlussfeld auf Google wird NICHT abgewählt, das ohne Tag schon
+  const mit = P({ tags: ['nachfrage-liebling'], ausschluss: AUS, varianten: 3, handle: 'liebling' }), ohne = P({ ausschluss: AUS, varianten: 3, handle: 'ohne-tag' });
+  const p1 = plan([...mach(), mit, ohne], new Set(), { budget: 5000, katDeckel: 1 });
+  pruef('plan: das Nachfrage-Produkt mit Ausschlussfeld bleibt, das ohne Tag geht', [p1.abwaehlen.some(a => a.handle === 'liebling'), p1.abwaehlen.some(a => a.handle === 'ohne-tag')], [false, true]);
+  pruef('plan: hinweise leer, nachfrageDrin enthält das Produkt', [p1.hinweise, p1.nachfrageDrin.has(mit.id)], [[], true]);
+  // plan: vom Werkzeug abgewählt (Manifest), nicht mehr auf Google, trägt das Tag: kommt zurück (aufnehmen), als Nachfrage gekennzeichnet
+  const weg = P({ aufGoogle: false, tags: ['google-behalten'], ausschluss: AUS, varianten: 7, handle: 'zurueck' }), alt = P({ aufGoogle: false, varianten: 2, handle: 'alt' });
+  const p2 = plan([...mach(), weg, alt], new Set([weg.id, alt.id]), { budget: 5000, katDeckel: 1 });
+  pruef('plan: Manifest-Produkt mit Tag kommt zurück (Stufe 0, Nachfrage), das gewöhnliche auch (Stufe 3, keine Nachfrage)', p2.aufnehmen.map(a => [a.handle, a.stufe, a.nachfrage]).sort(), [['alt', 3, false], ['zurueck', 0, true]]);
+  pruef('plan: zählt in die Zahl nach dem Lauf (1100 + 7 + 2)', p2.varianten.nachher, 1109);
+  // plan: nicht auf Google und NICHT im Manifest: auch mit Tag nie aufgenommen, zählt als ausserhalb
+  const fremd = P({ aufGoogle: false, tags: ['google-behalten'], varianten: 4 });
+  const p3 = plan([...mach(), fremd], new Set(), { budget: 5000, katDeckel: 1 });
+  pruef('plan: ohne Manifest-Eintrag nie aufgenommen, auch mit Tag', [p3.aufnehmen.length, p3.ausserhalb], [0, { produkte: 1, varianten: 4 }]);
+  // plan: Manifest-Produkt mit Tag UND Sperrtag bleibt draussen (Sperre vor Nachfrage)
+  const gesperrt = P({ aufGoogle: false, tags: ['nachfrage-liebling', 'adult-nicht-bewerben'] });
+  const p4 = plan([...mach(), gesperrt], new Set([gesperrt.id]), { budget: 5000, katDeckel: 1 });
+  pruef('plan: Tag und Sperrtag: nicht aufgenommen', p4.aufnehmen.length, 0);
+  // plan: Hinweis, wenn die Obergrenze greift; der Plan bleibt erlaubt
+  const viel = Array.from({ length: 5 }, (_, i) => P({ tags: ['google-behalten'], ausschluss: AUS, varianten: 3, handle: `viel-${i}` }));
+  const p5 = plan([...mach(), ...viel], new Set(), { budget: 5000, katDeckel: 1, nachfrageMax: 9 });
+  pruef('plan: Obergrenze erreicht: ein Hinweis mit Zahlen, kein Fehler; die zwei über der Grenze gehen vom Kanal', [p5.ok, p5.hinweise.length, p5.hinweise[0].startsWith('nachfrage-obergrenze: 2 Produkte (6 Varianten)'), p5.abwaehlen.length, p5.gruende], [true, 1, true, 2, { 'ausschluss-shopping-ads': 2 }]);
+  // zahlen: Produkte, drin und Varianten je Stufe inkl. Nachfrage in Stufe 0
+  const z = waehle([P({ bestellt: true, varianten: 4 }), P({ tags: ['google-behalten'], varianten: 6, ausschluss: AUS }), P({ tags: ['fortura'], varianten: 1 })], { budget: 100, katDeckel: 1 }).zahlen;
+  pruef('zahlen: bewährt und Nachfrage zusammen in Stufe 0, die Nachfrage getrennt genannt', [z.produkte, z.varianten, z.nachfrage.drin, z.nachfrage.varianten], [{ 0: 2, 1: 1, 2: 0, 3: 0 }, { 0: 10, 1: 1, 2: 0, 3: 0, gesamt: 11 }, 1, 6]);
+}
 
 console.log(`${ok} ok, ${fehler} Fehler`);
 process.exit(fehler ? 1 : 0);
