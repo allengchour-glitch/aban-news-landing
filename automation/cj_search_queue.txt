@@ -880,3 +880,10 @@
 #ohne-treffer 2026-12-05 search:rhinestone jewelry set women necklace earrings
 #done search:titanium steel necklace bracelet set
 #done search:ceramic candle holder set
+# 2026-12-05 PINTEREST-TRENDS-0512.md: Lücken gegen Pinterest Predicts 2026 (Treffer gegen Bild/Kategorie prüfen)
+search:wax seal stamp kit letter
+search:stationery letter writing paper set envelope
+search:art deco vase gold
+search:circus stripe home decor
+search:chunky gold statement necklace women
+search:ice blue glacier jewelry set

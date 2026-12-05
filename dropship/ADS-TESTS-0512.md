@@ -1,0 +1,73 @@
+# Werbe-Tests 05.12.2026 abends — «uhr ja» · «100 fr ausgeben für meta» · «habe 100 microsoft ads einbezahlt mache was»
+
+Entscheide des Betreibers (wörtlich, 05.12. ~20:00 UTC, Sitzung «Luxestyle status»): `1 anleitung und link` · `uhr ja` · `1 erledigt` · `printerest sachen auch in unser shop` · `100 fr ausgeben für meta` · `habe 100 microsoft ads einbezahlt mache was`.
+Zahlen tragen **GEMESSEN** (mit Quelle), **QUELLE** oder **SETZUNG**. Vorarbeit und Rechnung: `GOOGLE-ADS-PAKET-0512.md`, `META-VS-GOOGLE-0512.md`.
+
+## 0. Einordnung in drei Sätzen (ehrlich, einmal)
+
+Meine Rechnung vom 05.12. sagt für alle drei Tests **Verlust** voraus: Netto-Marge der Uhren Median CHF 15.70–16.62, Klick CHF 0.30–0.52, Shop-Kaufquote 0.9 % (12 Kauf-Sitzungen von 1'328, GEMESSEN) — Break-even erst ab 1.8–3 % Kaufquote. Die Tests laufen trotzdem, weil du entschieden hast; sie sind darum als **Lernkosten mit hartem Deckel** gebaut (zusammen höchstens CHF 270), und alle drei bewerben **dieselben Uhren** auf **dieselben Seiten**, damit die Kanäle vergleichbar sind. **Weihnachten:** Direktversand aus Asien braucht 10–20 Werktage, ab etwa 09.12. kommt keine Bestellung mehr bis zum 24.12. an — die Anzeigen versprechen darum keine Lieferung vor dem Fest; gemessen wird der Normalfall «für sich selbst / zu Neujahr».
+
+## 1. Was ich von dir brauche (3 Taps, je ~1 Minute)
+
+Mein Google-Konnektor (Adspirer) kennt nur Google Ads, und dort sind 14 von 15 Gratis-Aufrufen verbraucht (GEMESSEN 05.12.). An Meta und Microsoft komme ich nur über eine Verbindung, die **du** freigibst (Opus Growth, bei dem die Search Console schon hängt):
+
+| Zweck | Link | Danach darf ich |
+|---|---|---|
+| Meta | https://googleads.opus-growth.com/c/IRarIQAFPx | Kampagne, Anzeigengruppen, Anzeigen anlegen (immer pausiert) und nach Prüfung einschalten |
+| Microsoft Ads | https://googleads.opus-growth.com/c/BRzl95KQ7C | dasselbe für Bing |
+| Google Ads (optional, spart dir Klicks) | https://googleads.opus-growth.com/c/a17M57x0Q6 | Klick 1 selbst erledigen, den Uhren-Test mit allen 87 IDs anlegen und zurücklesen, am Mi 09.12. die Pyjama-Kampagne pausieren (ohne den letzten Adspirer-Aufruf) |
+
+Der Dienst legt Kampagnen, Anzeigengruppen und Anzeigen **immer pausiert** an («Opus Growth always creates this not serving»); eingeschaltet wird nur nach Rücklesen und innerhalb der Deckel unten. Danach schreibst du «verbunden».
+
+## 2. Klick 1 — YouTube-Aktionen in Google Ads auf «sekundär» (Anleitung und Link)
+
+**Warum:** Google zählt heute auch «YouTube channel subscriptions» und «YouTube follow-on views» (je 1 CHF) als Conversions; die Gebote würden auf diese wertlosen Aktionen optimieren statt auf Käufe (Paket §2, GEMESSEN 05.12.). «Kauf» bleibt primär.
+
+**Link:** https://ads.google.com/aw/conversions?__c=7198263241 — öffnet sich das Konto nicht direkt, über https://ads.google.com das Konto **719-826-3241** wählen.
+
+1. Menü links → **Ziele** → **Conversions** → **Zusammenfassung**.
+2. In der Tabelle **«YouTube channel subscriptions»** antippen → **Einstellungen bearbeiten**.
+3. Bei **«Ziel- und Aktionsoptimierung»** von **«Primäre Aktion»** auf **«Sekundäre Aktion»** (nur Beobachtung) stellen — in älteren Ansichten heisst der Schalter «Als primäre Aktion verwenden»: **ausschalten**.
+4. **Fertig** → **Speichern**.
+5. Dasselbe für **«YouTube follow-on views»**.
+6. Kontrolle: in der Zusammenfassung steht bei beiden in der Spalte «Primäre Aktion» **Nein**, bei «Kauf» **Ja**.
+
+Mit der Google-Verbindung (§1, dritter Link) erledige ich es selbst (`google_ads_update_conversion_action`) und lese den Stand zurück.
+**«1 erledigt»:** ich lese es als Punkt 2 (Autopilot-Region auf «Schweiz»); Punkt 1 bleibt offen, bis du es sagst oder die Verbindung steht.
+
+## 3. Google-Uhren-Test («uhr ja») — CHF 5/Tag, höchstens CHF 70, 14 Tage
+
+**Liste (heute frisch bei CJ und im Shop geprüft, GEMESSEN 05.12. ~20:05 UTC):** `python3 tools/ads_artikel_ids.py --pruefen --cj-frisch` → `TOR-OK 87 IDs aus 24 Produkten` (21 Uhren CHF 33.90–44.90, 3 Gewinner). Datei: `dropship/google-ads-0512/artikel_ids.txt` (Format `shopify_zz_<Produkt>_<Variante>`).
+**Aufbau (SETZUNG, Paket §3):** pausierte Kampagne «Sales-Shopping-1» (ID 24340093418, Standard-Shopping) wiederverwenden: Budget CHF 5/Tag, Max-CPC CHF 0.30, Standort Schweiz (Präsenz), Sprache Deutsch, Final-URL-Suffix `utm_source=google&utm_medium=cpc&utm_campaign=uhren-test`; Produktgruppen nach **Artikel-ID** unterteilen, die 87 IDs einfügen, **«Alles andere» ausschliessen**.
+**Ohne Google-Verbindung (von Hand):** Link https://ads.google.com/aw/campaigns?__c=7198263241 → «Sales-Shopping-1» → Produktgruppen → «Alle Produkte» → Unterteilen nach **Artikel-ID** → IDs aus der Datei einfügen (jede muss «gefunden» zeigen; sonst über die Ziffern der Produkt-ID suchen) → «Alles andere» ausschliessen → **Screenshot der Produktgruppen an mich, bevor du einschaltest** (Lehre 10.10.: ein falscher Baum bewirbt alles).
+**Mit Google-Verbindung:** ich setze die Gruppen mit `google_ads_set_shopping_listing_groups` (ersetzt die Gruppen eines Anzeigengruppen-Baums), lese den Baum zurück (87 Zeilen + «Alles andere» ausgeschlossen = Kontrolle statt Screenshot) und schalte erst dann ein.
+**Stopp (Paket §7):** pausieren bei **CHF 30 Ausgaben ohne Warenkorb**, bei **CHF 70 gesamt** oder nach 14 Tagen; kein Nachladen ohne neuen Entscheid.
+
+## 4. Meta — «100 fr ausgeben»: lebenslanges Budget CHF 100, Ende nach 10 Tagen
+
+**Plan (SETZUNG, nach dem Rücklesen von Konto, Pixel, Katalog, Seite):**
+- **Eine Kampagne**, Ziel Verkäufe/Traffic je nachdem, ob der Pixel Käufe zählt (`list_meta_pixels`); sonst **Traffic mit Optimierung auf Seitenaufrufe** (mit CHF 100 lernt keine Kaufoptimierung).
+- **Zwei Anzeigengruppen**, beide mit **Lebensdauer-Budget und Enddatum** (Meta verlangt das Paar): (a) **Neukunden**, Schweiz, 25–60, CHF 70, Advantage+ aus bei Zielgruppe; (b) **Besucher der letzten 30 Tage** (Website-Zielgruppe, falls gross genug) CHF 30.
+- **Anzeigen:** Karussell aus den Uhren der Liste (Bild 1 = Uhr am Handgelenk wenn vorhanden), Text ehrlich: Preis, «Direktversand, Lieferzeit 10–20 Werktage», «30 Tage Rückgaberecht», **kein «wasserdicht», kein «Swiss/Schweizer»**; Katalog-Anzeige (DPA) mit der Produktgruppe der 24, wenn der Katalog sauber synchron ist. Link mit `utm_source=facebook&utm_medium=paid&utm_campaign=meta-test-1205`.
+- Videoanzeige nur, wenn ein geprüftes Video da ist (von den 24 Produkten hat eines ein Video: `armbanduhr-rettangolo-rechteckig-unisex`).
+**Stopp:** **CHF 100 gesamt** (Lebensdauer-Budget), **CHF 30 ohne Warenkorb** (dann pausiere ich beide Gruppen), Häufigkeit > 3 bei der Besucher-Gruppe.
+**Erwartung (SETZUNG, ehrlich):** CHF 100 ≈ 190 Klicks bei CHF 0.52; bei 0.9 % Kaufquote ≈ 1.7 Käufe ≈ CHF 28 Marge → **Verlust rund CHF 70**; Gewinn nur bei ≥ 3 % Kaufquote. Das ist der Preis der Frage «kauft Meta-Verkehr überhaupt?».
+
+## 5. Microsoft Ads — Guthaben «100» aufbrauchen
+
+**Plan (SETZUNG, nach dem Rücklesen von Konto, Währung, Guthaben):**
+- **Suchkampagne «Uhren CH»**, Deutsch, Standort Schweiz, Tagesbudget so, dass das Guthaben in 14 Tagen verbraucht ist (CHF 7/Tag bei CHF 100), Enddatum 19.12.
+- **Schlüsselwörter** (Phrase/Exakt, keine Broad): herrenuhr, armbanduhr herren, quarzuhr herren, automatikuhr herren, holzuhr herren, chronograph herren, herren armbanduhr edelstahl, uhr herren günstig; **Ausschlusswörter** aus der Pyjama-Liste übernehmen, wo sie passen (gratis, gebraucht, diy, anleitung, Marken wie Rolex/Casio/Swatch), dazu «reparatur», «batterie», «armband wechseln».
+- **Anzeige** (RSA, du-Form): «Herrenuhren ab CHF 33.90», «Direktversand in die Schweiz», «30 Tage Rückgaberecht», «TWINT & Klarna»; **Lieferzeit ehrlich**; Zielseite `/collections/herren-uhren` mit `utm_source=bing&utm_medium=cpc&utm_campaign=ms-uhren-1205`.
+- **UET-Tag** lege ich an; die Installation wäre ein Klick von dir (Shopify → Einstellungen → Kundenereignisse → eigenes Pixel mit dem UET-Code). **Ohne den Tag zählt die Wahrheit Shopify** über die UTMs — für CHF 100 reicht das.
+**Stopp:** **Guthaben aufgebraucht**, **CHF 30 ohne Warenkorb**, 14 Tage. **Bisherige Messung (Oktober, `MEHR-KAEUFER-2026-10-13.md`):** Bing brachte 34 Sitzungen in 90 Tagen, 0 Warenkörbe; die Erwartung ist darum noch vorsichtiger als bei Meta.
+
+## 6. Gemeinsame Messung
+
+- **Wahrheit = Shopify**, nicht die Plattform: `python3 tools/besucher_quellen.py --json dropship/google-ads-0512/besucher-nachher.json` zeigt je `utm_source / utm_medium` Sitzungen, Warenkörbe, Käufe (`google / cpc`, `facebook / paid`, `bing / cpc`). Termine: **Sa 12.12.** und **Sa 19.12.**; ein Kauf über eine Anzeige ist der Beleg, nicht der Klickpreis.
+- **Reihenfolge:** erst die Verbindungen (§1), dann Google (Klick 1 + Uhren-Test), Meta, Microsoft; jede Kampagne **pausiert anlegen → zurücklesen → einschalten**.
+- **Notbremse:** «ads aus» an die Sitzung = alle drei pausieren; oder je Plattform «Pausieren».
+
+## 7. Rückweg
+
+Alle Anlagen sind neu (nichts Bestehendes wird überschrieben ausser den Produktgruppen von «Sales-Shopping-1», die vorher leer/pausiert sind). Zurück: Kampagne pausieren und entfernen; Klick 1: Aktionen wieder auf «primär». Pyjama-Kampagne: weiterhin Mi 09.12. pausieren (Paket §4, §10).
