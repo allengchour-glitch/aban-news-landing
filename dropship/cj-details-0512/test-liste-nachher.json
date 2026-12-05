@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T19:46Z",
+ "stand": "2026-12-05T19:49Z",
  "produkte": [
   {
    "handle": "armbanduhr-aus-holz-mit-chronograph-und-kalend-87818a",
@@ -1349,14 +1349,14 @@
     {
      "feld": "gewicht",
      "cj": "160 g",
-     "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "shop": "ja",
+     "urteil": "gleich"
     },
     {
      "feld": "material",
      "cj": "Metal",
-     "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "shop": "ja",
+     "urteil": "gleich"
     },
     {
      "feld": "lieferumfang",
@@ -1373,8 +1373,8 @@
     {
      "feld": "datenblatt_zeilen",
      "cj": "1 Zeilen",
-     "shop": "0 Zeilen im Block",
-     "urteil": "fehlt_im_shop"
+     "shop": "5 Zeilen im Block",
+     "urteil": "gleich"
     },
     {
      "feld": "wasserdichtigkeit",
@@ -1416,14 +1416,14 @@
     {
      "feld": "gewicht",
      "cj": "145 g",
-     "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "shop": "ja",
+     "urteil": "gleich"
     },
     {
      "feld": "material",
      "cj": "Metal",
-     "shop": "nein",
-     "urteil": "fehlt_im_shop"
+     "shop": "ja",
+     "urteil": "gleich"
     },
     {
      "feld": "lieferumfang",
@@ -1440,8 +1440,8 @@
     {
      "feld": "datenblatt_zeilen",
      "cj": "1 Zeilen",
-     "shop": "0 Zeilen im Block",
-     "urteil": "fehlt_im_shop"
+     "shop": "5 Zeilen im Block",
+     "urteil": "gleich"
     },
     {
      "feld": "wasserdichtigkeit",
@@ -1478,14 +1478,13 @@
  ],
  "zaehler": {
   "gewicht": {
-   "gleich": 18,
+   "gleich": 20,
    "cj_hat_es_nicht": 1,
-   "besser": 1,
-   "fehlt_im_shop": 2
+   "besser": 1
   },
   "material": {
-   "gleich": 19,
-   "fehlt_im_shop": 3
+   "gleich": 21,
+   "fehlt_im_shop": 1
   },
   "lieferumfang": {
    "cj_hat_es_nicht": 9,
@@ -1498,8 +1497,8 @@
    "fehlt_im_shop": 2
   },
   "datenblatt_zeilen": {
-   "gleich": 18,
-   "fehlt_im_shop": 3,
+   "gleich": 20,
+   "fehlt_im_shop": 1,
    "cj_hat_es_nicht": 1
   },
   "wasserdichtigkeit": {

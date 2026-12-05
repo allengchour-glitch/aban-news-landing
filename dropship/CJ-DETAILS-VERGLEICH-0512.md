@@ -12,7 +12,7 @@
 - **Stichprobe quer durch den Shop** (15 Produkte aus 9 Typen, `dropship/cj-details-0512/probe-1.json`): Datenblatt fehlt bei 11, Gewicht bei 5, Material bei 3, Bilder bei 2, Varianten bei 1; Lieferanten-Leck 0.
 - **Ganzes Uhren-Sortiment vor den Änderungen:** 2'959 aktive Uhren (alle CJ-Ware), 2'173 (73 %) ohne Block, 786 mit Block (Median 3.5 Zeilen, 584 mit höchstens 4).
 - **Ausgelistete Ware im Shop:** bei zwei Uhren der Liste meldete CJ «Product has been removed from shelves» (1602002), im Shop standen sie aktiv und im Ledger `_cj_verfuegbarkeit.txt` auf «ok» (es prüft jedes Produkt nur einmal). Zwei weitere (Mini-Nähmaschine, Ölgemälde) fielen beim Probelauf des Nachtrags auf. Der tägliche Wächter prüft rollierend nur **5'316 von 55'662** aktiven CJ-Produkten in 30 Tagen (Bericht 05.12. 11:19); seine Trefferquote lag in den letzten 30 Tagen bei 8 von 13'109 (0.06 %), insgesamt bei 85 von 28'663 (0.30 %). Hochrechnung auf den ganzen Bestand (SETZUNG, kein Messwert): 30–170 ausgelistete Produkte stehen gerade aktiv im Shop.
-- **Wasserversprechen ohne Beleg:** 4 Uhren (`wasserdichte-herren-automaticuhr-mit-14mm-geha-619500`, `trendy-automatikuhr-mit-leuchtzifferblatt-620100`, `herrenuhr-automatic-606600`, `herren-sport-quarzuhr-wasserdicht-779072`) nennen «wasserdicht» im Titel oder Text; im CJ-Datenblatt steht keine Tiefe, kein ATM, kein IP — «Waterproof» steht nur im Produktnamen des Lieferanten.
+- **Wasserversprechen ohne Beleg:** 4 Uhren nennen «wasserdicht» im Titel oder Text, ohne dass das CJ-Datenblatt es belegt: zwei standen in der alten Anzeigen-Liste und damit unter den 22 (`wasserdichte-herren-automaticuhr-mit-14mm-geha-619500`, `trendy-automatikuhr-mit-leuchtzifferblatt-620100`), zwei fielen beim Neuaufbau der Liste durchs Wasser-Tor (`herrenuhr-automatic-606600`, `herren-sport-quarzuhr-wasserdicht-779072`). Im CJ-Datenblatt steht bei allen vier keine Tiefe, kein ATM, kein IP — «Waterproof» steht nur im Produktnamen des Lieferanten.
 
 ## 3. Ursachen
 
@@ -33,24 +33,24 @@
 | `tools/ads_artikel_ids.py` + `tools/cj_urteil.py` | **CJ-Tor:** nur CJ-«ok» kommt in die Anzeigen-Liste (fail-closed: unklar, Eimer leer, keine SKU = raus), ersetzt durch den nächsten Kandidaten; **Wasser-Tor:** unbelegtes «wasserdicht» im Titel oder Text = raus; Ledger `google-ads-0512/cj_urteil.tsv`, `--pruefen` verlangt ein «ok» von höchstens 3 Tagen, `--pruefen --cj-frisch` fragt CJ jetzt | Selbsttest (je Bedingung ein Fall) + Mutationsprobe 10 von 10 erkannt; Liste neu: 24 Produkte, **87 IDs** (vorher 84), `--pruefen` TOR-OK |
 | `tools/cj_details_vergleich.py`, `tools/cj_urteil.py` | die zwei Messgeräte (§1) | `--selbsttest` je ALLES OK |
 
-**Live am Shop (alle mit Rückweg, §7):** (a) 4 bei CJ ausgelistete Produkte auf DRAFT mit Tags `cj-entfernt` + `cj-entfernt-2026-12-05` (`herren-automatikuhr-mit-edelstahlarmband-328640`, `herren-quarzuhr-mit-kalender-und-edelstahlarmb-388480`, `portabel-mini-elektrosewingmaschine-multifunkt-810113`, `handgemaltes-abstraktes-olgemalde-984064`; keine Bestellung mit diesen SKUs); (b) 12 neue Faktenblöcke und 6 Upgrades dünner Blöcke bei den Uhren (Ledger `dropship/_cj_specs_done.txt`), 1 Produkt ohne belegte Fakten (Hundepullover der Liste, bewusst nichts geschrieben), 1 übersprungen (Wächter-Regel «nichts verlieren») — **Lauf bei Berichtsstand noch nicht beendet**. Sicherung der Beschreibungen vorher: `dropship/cj-details-0512/sicherung-beschreibung-vorher.json`.
+**Live am Shop (alle mit Rückweg, §7):** (a) 4 bei CJ ausgelistete Produkte auf DRAFT mit Tags `cj-entfernt` + `cj-entfernt-2026-12-05` (`herren-automatikuhr-mit-edelstahlarmband-328640`, `herren-quarzuhr-mit-kalender-und-edelstahlarmb-388480`, `portabel-mini-elektrosewingmaschine-multifunkt-810113`, `handgemaltes-abstraktes-olgemalde-984064`; keine Bestellung mit diesen SKUs); (b) 14 neue Faktenblöcke und 6 Upgrades dünner Blöcke bei den Uhren (Ledger `dropship/_cj_specs_done.txt`), 1 Produkt ohne belegte Fakten (Hundepullover der Liste, bewusst nichts geschrieben), 1 übersprungen (Wächter-Regel «nichts verlieren»). Sicherung der Beschreibungen vorher: `dropship/cj-details-0512/sicherung-beschreibung-vorher.json`.
 
 ## 5. Nachher (GEMESSEN, gleiche 22 Uhren, Datei `dropship/cj-details-0512/test-liste-nachher.json`, CJ-Seite aus dem Zwischenspeicher vom selben Tag)
 
 | Feld | vorher: gleich / besser | vorher: fehlt im Shop | nachher: gleich / besser | nachher: fehlt im Shop | nachher: sonst |
 |---|---:|---:|---:|---:|---|
-| Gewicht | 7 | 14 | 19 | 2 | cj_hat_es_nicht 1 |
-| Material | 18 | 4 | 19 | 3 | – |
+| Gewicht | 7 | 14 | 21 | 0 | cj_hat_es_nicht 1 |
+| Material | 18 | 4 | 21 | 1 | – |
 | Lieferumfang (Packliste) | 7 | 6 | 13 | 0 | cj_hat_es_nicht 9 |
 | Masse im Datenblatt | 15 | 3 | 16 | 2 | cj_hat_es_nicht 4 |
-| Datenblatt-Zeilen (Schlüssel: Wert) | 2 | 19 | 18 | 3 | cj_hat_es_nicht 1 |
+| Datenblatt-Zeilen (Schlüssel: Wert) | 2 | 19 | 20 | 1 | cj_hat_es_nicht 1 |
 | Wasserdichtigkeit | 9 | 0 | 9 | 0 | cj_hat_es_nicht 11, unbelegt_im_shop 2 |
 | Video | 22 | 0 | 22 | 0 | – |
 | Bilder | 22 | 0 | 22 | 0 | – |
 | Varianten | 22 | 0 | 22 | 0 | – |
 | Lieferanten-Leck im Text | 22 | 0 | 22 | 0 | – |
 
-**Ganzes Uhren-Sortiment nach den Änderungen** (`python3 tools/cj_details_vergleich.py --abdeckung Uhren`, nur Shopify-Lesen): 2959 aktive Uhren, **ohne Faktenblock 2161 (73 %)** (vorher 2'173, 73 %), mit Block 798 (Median 4.0 Zeilen, höchstens 4 Zeilen: 582; vorher Median 3.5 und 584).
+**Ganzes Uhren-Sortiment nach den Änderungen** (`python3 tools/cj_details_vergleich.py --abdeckung Uhren`, nur Shopify-Lesen): 2959 aktive Uhren, **ohne Faktenblock 2159 (73 %)** (vorher 2'173, 73 %), mit Block 800 (Median 4.0 Zeilen, höchstens 4 Zeilen: 582; vorher Median 3.5 und 584).
 
 **Seiten am Objekt gelesen (Firecrawl, frisch, 05.12.):** `armbanduhr-rettangolo-rechteckig-unisex` zeigt in «Spezifikationen & Details» Gehäusedurchmesser 46 mm, Dicke 10 mm, Gehäusematerial Metall-Legierung, Armbandmaterial Silikon, Uhrwerk Quarz, Anzeige Analog (Zeiger), Gewicht, Stil, Stromversorgung — dieselben Zahlen (46 mm, 100 g, Legierung) wie der ältere Textabschnitt «Datenblatt des Lieferanten» darunter, also keine Widersprüche. `herren-quarzuhr-mit-chronograph-und-kalender-712256` zeigt 12 Zeilen bis «Wasserdichtigkeit: 30 m (nur spritzwassergeschützt, nicht zum Schwimmen)».
 
@@ -60,7 +60,7 @@
 
 1. **Vier Uhren mit unbelegtem «wasserdicht»** (§2): die Seiten sind unverändert. Vorschlag: «wasserdicht» aus Titel und Text nehmen (Titel-Wahrheit-Lauf, `titel_korrigieren.mjs`), solange CJ keine Tiefe nennt. Preis: Titel mit dem Suchwort «wasserdicht» fallen aus dieser Suche. Aus der Anzeigen-Liste sind sie draussen. **Dein Entscheid.**
 2. **Material-Zeile des Themes widerspricht neuen Zeilen:** die Tabelle zeigt zusätzlich «Material» aus dem Google-Metafeld `mm-google-shopping.material` (heuristisch gesetzt, z. B. «Edelstahl», «Glas»). Bei `herren-quarzuhr-mit-chronograph-und-kalender-712256` steht «Material: Edelstahl» neben «Gehäusematerial: Metall-Legierung» und «Armbandmaterial: Silikon» (CJ: Schliesse Edelstahl). Gemessen an den 22 Uhren: bei 1 von 11 mit Metafeld und CJ-Zeilen widerspricht das Metafeld dem CJ-Material (`herren-quarz-armbanduhr-quadratisch-996672` Metafeld «Edelstahl» ↔ Gehäuse –, Armband –). Vorschlag: das Metafeld bei Uhren aus dem CJ-Gehäusematerial setzen (eigene Runde; jeder Schreibvorgang ist für die Google-Anzeigen-Liste ein neuer Zug um das Kontingent).
-3. **Rest des Sortiments:** Offen sind 2161 Uhren ohne Block und 582 mit höchstens 4 Zeilen, zusammen 2743 Uhren ≈ 41k CJ-Punkte (SETZUNG 15 je Produkt) — bei 12–24 Produkten/h etwa 5–10 Tage; die dünnen Blöcke erneuert der Nachtrag nur mit `UPGRADE=1` (Standardlauf überspringt sie). Der Nachtrag läuft jetzt von selbst (SPECS-ANTEIL, Start alle 25 Min.), nach Besuchen geordnet (Prio-Liste, neue besuchte Seiten kommen über die tägliche «Politur» dazu). Schneller: `SPECS_ANTEIL_S` kleiner (Preis: mehr CJ-Punkte, 150 s = 5–10k Punkte/Tag). Der Faktenblock für andere Typen (Schmuck, Taschen, Haushalt …) braucht je ein eigenes Wörterbuch nach dem Muster `uhrZeilen` (mit Test und Mutationsprobe).
+3. **Rest des Sortiments:** Offen sind 2159 Uhren ohne Block und 582 mit höchstens 4 Zeilen, zusammen 2741 Uhren ≈ 41k CJ-Punkte (SETZUNG 15 je Produkt) — bei 12–24 Produkten/h etwa 5–10 Tage; die dünnen Blöcke erneuert der Nachtrag nur mit `UPGRADE=1` (Standardlauf überspringt sie). Der Nachtrag läuft jetzt von selbst (SPECS-ANTEIL, Start alle 25 Min.), nach Besuchen geordnet (Prio-Liste, neue besuchte Seiten kommen über die tägliche «Politur» dazu). Schneller: `SPECS_ANTEIL_S` kleiner (Preis: mehr CJ-Punkte, 150 s = 5–10k Punkte/Tag). Der Faktenblock für andere Typen (Schmuck, Taschen, Haushalt …) braucht je ein eigenes Wörterbuch nach dem Muster `uhrZeilen` (mit Test und Mutationsprobe).
 4. **Wächter für ausgelistete Ware:** 5'316 von 55'662 Produkten in 30 Tagen heisst, ein ausgelistetes Produkt kann Monate aktiv bleiben (#1019-Klasse). Der Nachtrag drafted jetzt nebenbei; ein höherer Anteil der Punkte für `cj_ausgelistet_sichtbar` wäre die Alternative. Entscheid beim Punktebudget.
 5. **Anzeigen-Test:** vor dem Einfügen der IDs `python3 tools/ads_artikel_ids.py --pruefen --cj-frisch`; die geschriebenen Uhrenseiten sind für Google «geändert» (95 % der Produkte werden ohnehin wöchentlich geschrieben, Oktober-Messung; ein Schreibvorgang wirft ein Produkt nicht sicher aus der Werbung, `WERBETEST-GESCHENKE-VORBEREITUNG-2026-10-13.md` §1 Punkt 5).
 

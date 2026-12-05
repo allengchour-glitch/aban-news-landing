@@ -429371,3 +429371,5 @@
 55889941135745	heben	15.90	20.90	16.16	2026-12-05	beauty-haarband-fur-gesichtspflege-sport-f03801
 55889941299585	heben	14.90	19.90	15.57	2026-12-05	beauty-haarband-fur-gesichtspflege-sport-f03801
 55895402152321	heben	20.90	22.90	17.81	2026-12-05	kabelloser-glattkamm-mit-anionen-technologie-843776
+55895466377601	heben	18.90	19.90	15.37	2026-12-05	herren-strick-cardigan-mit-lochmuster-614000
+55895466541441	heben	18.90	19.90	15.37	2026-12-05	herren-strick-cardigan-mit-lochmuster-614000

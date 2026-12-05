@@ -78,6 +78,13 @@ ok(hat(uh('Dial diameter: 4.6cm'), 'Gehäusedurchmesser') === '4.6 cm', '«4.6cm
 ok(hat(uh('Strap width: 22 millimeters'), 'Armbandbreite') === '22 mm', '«22 millimeters» → «22 mm»');
 ok(hat(uh('Strap length: 140-230mm'), 'Armbandlänge') === '140-230 mm', 'Spanne «140-230mm»');
 ok(uh('Strap width: 70mm').length === 0, 'Armbandbreite 70 mm (ausserhalb 8–35) → keine Zeile');
+const CJ_TEXT_DICKE = 'Dial diameter: 49.5 millimeters\nWidth of alloy strap (near the dial): 22 millimeters\nDial thickness: 9 millimeters';   // wörtlich aus herrenuhr-executive-business-quarz (CJ, 05.12.2026)
+ok(uh(CJ_TEXT_DICKE).map(([k, v]) => `${k}=${v}`).join('|') === 'Gehäusedurchmesser=49.5 mm|Dicke=9 mm|Armbandbreite=22 mm', 'echter CJ-Text: Durchmesser, Dicke, Armbandbreite in dieser Reihenfolge: ' + JSON.stringify(uh(CJ_TEXT_DICKE)));
+ok(uh('Dial thickness: 90 millimeters').length === 0, 'Dicke 90 mm (ausserhalb 3–30, Tippfehler für 9.0) → keine Zeile');
+ok(uh('Dial thickness: 2 millimeters').length === 0, 'Dicke 2 mm (unter 3) → keine Zeile');
+ok(uh('Dial thickness: 9').length === 0, 'Dicke ohne Einheit → keine Zeile');
+ok(uh('Thickness: 90 millimeters').length === 0, 'ein nacktes «Thickness» ist kein Uhren-Schlüssel der Uhren-Tabelle (das allgemeine Wörterbuch entscheidet darüber)');
+ok(uh('Width of alloy strap (near the dial): 220 millimeters').length === 0, 'Armbandbreite «near the dial» 220 mm (ausserhalb 8–35) → keine Zeile');
 ok(normMass('15.5MM / 10mm × 20cm') === '15.5 mm / 10 mm × 20 cm', 'normMass: Leerzeichen vor der Einheit, Einheit klein');
 
 // --- Wasserdichtigkeit

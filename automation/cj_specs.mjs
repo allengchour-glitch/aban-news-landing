@@ -210,7 +210,8 @@ export function istUhr(d){
 export function normMass(v){ return String(v).replace(/(\d)\s*(mm|cm|m|g|kg)\b/gi,(_,n,u)=>`${n} ${u.toLowerCase()}`); }
 
 const UHR_MASS={ 'dial diameter':['Gehäusedurchmesser',15,70], 'case diameter':['Gehäusedurchmesser',15,70], 'case width':['Gehäusebreite',15,70],
-  'strap width':['Armbandbreite',8,35], 'band width':['Armbandbreite',8,35], 'strap length':['Armbandlänge',90,300], 'band length':['Armbandlänge',90,300] };
+  'strap width':['Armbandbreite',8,35], 'band width':['Armbandbreite',8,35], 'width of alloy strap (near the dial)':['Armbandbreite',8,35], 'strap length':['Armbandlänge',90,300], 'band length':['Armbandlänge',90,300],
+  'dial thickness':['Dicke',3,30], 'case thickness':['Dicke',3,30] };   // 05.12.2026: «Dial thickness» + «Width of alloy strap (near the dial)» aus herrenuhr-executive-business-quarz (CJ-Text)
 // Wert → Millimeter-Spanne; nur mit Einheit (ohne Einheit weiss niemand, ob mm oder cm gemeint ist).
 function mmWerte(v){
   const w=[...einheiten(v).matchAll(/(\d+(?:[.,]\d+)?)\s*(mm|cm)\b/gi)].map(m=>Number(m[1].replace(',','.'))*(m[2].toLowerCase()==='cm'?10:1));
@@ -289,7 +290,7 @@ export function uhrZeilen(desc, titel, mats=[]){
   // Deutsche Uhrentitel sind Komposita («Edelstahlarmband», «Holzuhr»): die Wortgrenze von materialWiderspruch sähe «Edelstahl» darin nicht.
   const titelGetrennt=String(titel||'').replace(/(Edelstahl|Leder|Silikon|Holz|Nylon|Gummi|Keramik|Kunststoff|Titan|Metall|Stahl)(?=[a-zäöü]{3,})/gi,'$1 ');
   if(!materialWiderspruch(titelGetrennt, allMats)) for(const [k,v] of matRows) add(k,v);
-  const ORDER=['Gehäusedurchmesser','Gehäusebreite','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Uhrglas','Uhrwerk','Anzeige','Zifferblattform','Wasserdichtigkeit','Für'];
+  const ORDER=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Uhrglas','Uhrwerk','Anzeige','Zifferblattform','Wasserdichtigkeit','Für'];
   return rows.sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
 }
 const UHR_REIHE=['Gehäusedurchmesser','Gehäusebreite','Dicke','Armbandbreite','Armbandlänge','Gehäusematerial','Armbandmaterial','Schliessenmaterial','Material','Uhrglas','Uhrwerk','Anzeige','Zifferblattform',

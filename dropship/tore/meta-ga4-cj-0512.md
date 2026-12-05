@@ -23,7 +23,7 @@
     PRUEFUNG: python3 tools/ads_artikel_ids.py --pruefen | tail -1
     ERWARTET: TOR-OK
 
-- [ ] T7: Datenblatt-Bau für Uhren und Lieferumfang: Test grün, jede der 30 Mutationen wird erkannt, alter Regressionstest grün
+- [ ] T7: Datenblatt-Bau für Uhren und Lieferumfang: Test grün, jede Mutation wird erkannt (33 von 33), alter Regressionstest grün
     PRUEFUNG: /opt/node22/bin/node automation/cj_specs_test.mjs | tail -1 && /opt/node22/bin/node automation/cj_specs_mutation.mjs | tail -1 && /opt/node22/bin/node automation/textpolitur_test.mjs | tail -1 && python3 -c "print('TOR-OK')"
     ERWARTET: TOR-OK
 
