@@ -5,6 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+// Zeitbombe entschärft (05.12.2026): feste Termine 2026-12-01/-02 lagen ab dem 01.12. in der Vergangenheit («Planungszeitpunkt liegt in der
+// Vergangenheit», Zeilen bleiben `ready`). Jetzt: immer 2 bzw. 3 Tage in der Zukunft.
+const ZUKUNFT = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 19);
+const ZUKUNFT2 = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 19);
+
 function fixture(t, script) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'luxe-review-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -23,8 +28,8 @@ function fixture(t, script) {
   }
   fs.writeFileSync(path.join(root, 'social/metricool_queue.csv'),
     'id,publish_date,media_url,text,networks,status,scheduled_at,note\n' +
-    'one,2026-12-01T10:00:00,https://example.com/one.mp4,First,instagram,ready,,\n' +
-    'two,2026-12-02T10:00:00,https://example.com/two.mp4,Second,instagram,ready,,\n');
+    'one,' + ZUKUNFT + ',https://example.com/one.mp4,First,instagram,ready,,\n' +
+    'two,' + ZUKUNFT2 + ',https://example.com/two.mp4,Second,instagram,ready,,\n');
   return { root, file };
 }
 
