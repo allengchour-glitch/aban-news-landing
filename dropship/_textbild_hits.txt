@@ -19520,3 +19520,10 @@ gid://shopify/Product/16762256163207	11->3	Multifunktionales Eis-Kompressionsger
 gid://shopify/Product/16762462798215	131->0	Männer-Fleece-Halbbereiz-Strick mit Rollkragen
 gid://shopify/Product/16762483245447	58->0	Warmes Hundesweatshirt für grosse Hunde
 gid://shopify/Product/16762493108615	51->1	Hochwertige Winterstiefel mit Kunstpelz
+gid://shopify/Product/16762623918471	9->3	Gürteltasche mit Reissverschlusstasche aus PU-Leder
+gid://shopify/Product/16762629095815	15->1	Handtasche mit Schultergurt aus Leder
+gid://shopify/Product/16762719469959	50->0	Split Leder Langportemonnaie für Frauen
+gid://shopify/Product/16763091288455	69->0	Zirkonarmband aus Edelstahl – geometrische Form
+gid://shopify/Product/16763092697479	17->0	Keramische Aroma Statue – moderner Duftspender
+gid://shopify/Product/16763093188999	53->0	LED Kerzenlicht mit langem Stiel
+gid://shopify/Product/16763103150471	103->0	Baby-Strampler mit Wickelknopf
