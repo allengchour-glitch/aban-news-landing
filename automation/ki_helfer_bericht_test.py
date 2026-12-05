@@ -100,4 +100,8 @@ ok(posts[0]["data"]["attributes"]["email"] == "a@x.ch", "E-Mail klein")
 def post_fehler(url, body):
     raise OSError("netz")
 ok(kb.klaviyo_status(abos_mail, "pk", post=post_fehler) == 0, "Fehler bricht nicht ab")
+text, senden = kb.bericht(ruhig, 0, jetzt, klaviyo=False)
+ok("Klaviyo-Schlüssel fehlt" in text and not senden, "Klaviyo fehlt: Zeile im Bericht, löst aber keine Meldung aus")
+text, senden = kb.bericht(ruhig, 0, jetzt)
+ok("Klaviyo" not in text, "Klaviyo da (Vorgabe): keine Zeile")
 print(f"ok Prüfungen KI-Helfer-Bericht: {n}")

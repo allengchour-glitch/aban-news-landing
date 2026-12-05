@@ -267,6 +267,14 @@
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
       $("#balken").style.width = Math.min(100, Math.round(100 * stand.genutzt / stand.limit)) + "%";
       $("#abo-status").textContent = { trialing: "Testphase", active: "aktiv", past_due: "Zahlung offen", canceled: "gekündigt", unbekannt: "wird geprüft" }[stand.status] || stand.status;
+      var hw = $("#abo-hinweis");
+      if (hw) {
+        var ht = "";
+        if (stand.status === "past_due") ht = "Deine letzte Zahlung ist noch offen. Unter «Abo verwalten» kannst du die Zahlungsart prüfen, damit der Zugang bleibt.";
+        else if (stand.limit && stand.genutzt >= stand.limit) ht = "Das Monatskontingent ist erreicht. Es setzt sich am Monatsersten zurück.";
+        else if (stand.limit && stand.genutzt >= Math.ceil(0.8 * stand.limit)) ht = "Du hast " + stand.genutzt + " von " + stand.limit + " Entwürfen diesen Monat genutzt. Am Monatsersten beginnt das Kontingent neu.";
+        hw.textContent = ht; hw.hidden = !ht;
+      }
       knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; if (profilFuellen) $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
@@ -370,7 +378,7 @@
     var loesch = $("#loeschen");
     loesch.addEventListener("click", function () {
       if (!loesch.dataset.sicher) { loesch.dataset.sicher = "1"; loesch.textContent = "Wirklich alles löschen? Nochmals tippen"; return; }
-      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), "Deine Daten sind gelöscht. Denk daran, das Abo im Kundenportal zu kündigen, falls noch nicht geschehen.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
+      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), j.aboAktiv ? "Deine Daten sind gelöscht. Wichtig: Dein Abo läuft weiter und wird weiter abgerechnet, bis du es im Kundenportal kündigst." : "Deine Daten sind gelöscht.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
     });
     laden();
   }
