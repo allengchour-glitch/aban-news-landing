@@ -1,0 +1,785 @@
+[
+ {
+  "idx": 3,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16604848488839",
+  "handle": "schleifen-brosche-mit-strasssteinen-gold-618000",
+  "title": "Schleifen-Brosche mit Strasssteinen, Gold",
+  "price": 26.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 43,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15431537131905",
+  "handle": "schmetterling-ohrhanger-papillon-kristall-grun",
+  "title": "Schmetterling-Ohrhänger «Papillon» · Kristall, Grün",
+  "price": 24.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 33,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15452687761793",
+  "handle": "18k-goldplattiertes-oval-zirkonia-armband-mit-129666",
+  "title": "Vergoldetes Oval Zirkonia Armband mit Geschenkbox",
+  "price": 28.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 11,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15524699767169",
+  "handle": "kubanische-gliederkette-mit-strass-45-cm-629400",
+  "title": "Kubanische Gliederkette mit Strass, 20 bis 60 cm",
+  "price": 22.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 5,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15524884349313",
+  "handle": "sonnenblumen-ring-mit-zirkonia-vergoldet-603100",
+  "title": "Sonnenblumen-Ring mit Zirkonia, vergoldet",
+  "price": 25.9,
+  "gruppe": "ring"
+ },
+ {
+  "idx": 42,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15504119988609",
+  "handle": "strass-haarreif-im-retro-hofstil-371904",
+  "title": "Strass-Haarreif im Retro-Hofstil",
+  "price": 20.9,
+  "gruppe": "haar"
+ },
+ {
+  "idx": 119,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16612105453959",
+  "handle": "vintage-abendtasche-mit-perlen-634400",
+  "title": "Vintage Abendtasche mit Perlen",
+  "price": 23.9,
+  "gruppe": "tasche"
+ },
+ {
+  "idx": 61,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448899944833",
+  "handle": "retro-blumen-schmuckset-628700",
+  "title": "Retro Blumen Schmuckset",
+  "price": 25.9,
+  "gruppe": "sonst"
+ },
+ {
+  "idx": 19,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16734418731399",
+  "handle": "vintage-brosche-mit-schleifenblume-737984",
+  "title": "Vintage Brosche mit Schleifenblume",
+  "price": 18.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 47,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448902271361",
+  "handle": "koreanische-ohrstecker-mit-kristallblume-915713",
+  "title": "Koreanische Ohrstecker mit Kristallblume",
+  "price": 28.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 36,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15491416588673",
+  "handle": "barock-perlenarmband-edelstahl-18k-vergoldet-617800",
+  "title": "Barock Perlenarmband – Edelstahl, vergoldet",
+  "price": 17.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 12,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15449116737921",
+  "handle": "vintage-halskette-mit-schmetterling-und-perle-607000",
+  "title": "Vintage-Halskette mit Schmetterling und Perle",
+  "price": 15.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 29,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15428427940225",
+  "handle": "statement-ring-zirkonia-kristall",
+  "title": "Statement-Ring Zirkonia · Grosser Kristall",
+  "price": 15.9,
+  "gruppe": "ring"
+ },
+ {
+  "idx": 107,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15496331035009",
+  "handle": "blumen-haarband-mit-farbigen-strass-steinen-6dd4c8",
+  "title": "Blumen-Haarband mit farbigen Strass-Steinen",
+  "price": 21.9,
+  "gruppe": "haar"
+ },
+ {
+  "idx": 23,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16615814758791",
+  "handle": "schmetterlings-brosche-mit-kristall-einlage-605700",
+  "title": "Schmetterlings-Brosche mit Kristall-Einlage",
+  "price": 36.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 59,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15449117720961",
+  "handle": "koreanische-luxus-ohrstecker-mit-kristallblume-181761",
+  "title": "Koreanische Luxus Ohrstecker mit Kristallblumen",
+  "price": 28.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 37,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15452687663489",
+  "handle": "vintage-blumenarmreif-mit-zirkonia-und-blumenv-288449",
+  "title": "Vintage-Blumenarmreif mit Zirkonia und Blumenverschluss",
+  "price": 30.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 78,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16690384765319",
+  "handle": "choker-halskette-damen-voll-kristall-strass-sc-cbbc67",
+  "title": "Choker-Halskette Damen Voll Kristall-Strass Schmuck für Hochzeit",
+  "price": 14.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 134,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15431609418113",
+  "handle": "ring-astra-stern-mond-drehbar-verstellbar",
+  "title": "Ring «Astra» · Stern & Mond, drehbar & verstellbar",
+  "price": 22.9,
+  "gruppe": "ring"
+ },
+ {
+  "idx": 26,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16604846129543",
+  "handle": "bogen-pin-mit-kronen-glitzer-602000",
+  "title": "Schleifen-Brosche mit Strass, Hellblau",
+  "price": 25.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 65,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15421171859841",
+  "handle": "statement-ohrringe-dore-geburstetes-gold-quadratisch",
+  "title": "Statement-Ohrringe «Doré» · gebürstetes Gold, quadratisch",
+  "price": 29.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 53,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448898208129",
+  "handle": "blumen-armreif-mit-zirkonia-schnalle-379842",
+  "title": "Blumen-Armreif mit Zirkonia-Schnalle",
+  "price": 35.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 101,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448899682689",
+  "handle": "schlange-kette-mit-perlen-schleifen-anhanger-896514",
+  "title": "Schlange-Kette mit Perlen-Schleifen-Anhänger",
+  "price": 33.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 28,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16753776198023",
+  "handle": "handgefertigte-perlenbrosche-vintage-029184",
+  "title": "Handgefertigte Perlenbrosche Vintage",
+  "price": 31.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 76,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448902238593",
+  "handle": "koreanische-kristallblumen-ohrstecker-191361",
+  "title": "Koreanische Kristallblumen-Ohrstecker",
+  "price": 28.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 71,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448896569729",
+  "handle": "ovales-zirkonia-armband-vergoldet-844737",
+  "title": "Ovales Zirkonia-Armband, vergoldet",
+  "price": 36.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 32,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16758115271047",
+  "handle": "perlenbrosche-mit-gold-zirkon-akzent-2c70f0",
+  "title": "Perlenbrosche mit Gold-Zirkon-Akzent",
+  "price": 38.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 84,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15453415997825",
+  "handle": "vintage-ohrhanger-mit-farbigen-steinen-und-perle-goldfarben-696386",
+  "title": "Vintage-Ohrhänger mit farbigen Steinen und Perle, goldfarben",
+  "price": 16.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 72,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448893391233",
+  "handle": "armband-mit-bunten-zirkonia-steinen-18k-vergol-018946",
+  "title": "Armband mit bunten Zirkonia-Steinen, vergoldet",
+  "price": 30.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 51,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16615814889863",
+  "handle": "vintage-broschennadel-mit-strasssteinen-611200",
+  "title": "Vintage Broschennadel mit Strasssteinen",
+  "price": 17.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 86,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448902533505",
+  "handle": "koreanische-lila-kristallblumen-ohrstecker-516226",
+  "title": "Koreanische Lila Kristallblumen Ohrstecker",
+  "price": 28.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 82,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448897356161",
+  "handle": "liebesherz-armreif-mit-zirkonia-713345",
+  "title": "Liebesherz-Armreif mit Zirkonia",
+  "price": 36.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 52,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16615814824327",
+  "handle": "brosche-mit-blumen-und-schleife-603100",
+  "title": "Brosche mit Blumen und Schleife",
+  "price": 18.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 99,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15449117983105",
+  "handle": "elegante-emaille-ohrringe-mit-blumenmuster-719809",
+  "title": "Elegante Emaille-Ohrringe mit Blumenmuster",
+  "price": 24.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 89,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15510920200577",
+  "handle": "elegantes-zirkonia-armband-mit-herz-design-614600",
+  "title": "Elegantes Zirkonia-Armband mit Herz-Design",
+  "price": 26.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 54,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16615814660487",
+  "handle": "broschen-set-mit-perlen-631800",
+  "title": "Broschen-Set mit Perlen",
+  "price": 25.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 114,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15448900895105",
+  "handle": "koreanische-kristall-ohrringe-mit-lila-blume-249537",
+  "title": "Koreanische Kristall-Ohrringe mit lila Blume",
+  "price": 35.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 63,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16604847210887",
+  "handle": "lily-of-the-valley-kupferbrosche-grun-622900",
+  "title": "Maiglöckchen-Brosche aus Kupfer mit Perlen, Grün",
+  "price": 29.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 136,
+  "stufe": "A",
+  "id": "gid://shopify/Product/15449117294977",
+  "handle": "geometrisch-barocke-perlenohrstecker-fur-fraue-805634",
+  "title": "Geometrisch-barocke Perlenohrstecker für Frauen",
+  "price": 19.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 68,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16734418141575",
+  "handle": "vintage-blaue-pfingstrosen-brosche-750208",
+  "title": "Vintage blaue Pfingstrosen-Brosche",
+  "price": 16.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 75,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16761833947527",
+  "handle": "brosche-mit-seidenknoten-und-susswasserperle-5-650944",
+  "title": "Brosche mit Seidenknoten und Süsswasserperle 5,5 cm",
+  "price": 22.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 97,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16611793928583",
+  "handle": "silberne-blumen-und-perlenbrosche-632200",
+  "title": "Silberne Blumen- und Perlenbrosche",
+  "price": 19.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 108,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16603689582983",
+  "handle": "muschel-und-susswasserperlenbrosche-618700",
+  "title": "Muschel- und Süsswasserperlenbrosche",
+  "price": 22.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 116,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16733919150471",
+  "handle": "atmospharische-kristall-leopard-brosche-796416",
+  "title": "Atmosphärische Kristall-Leopard-Brosche",
+  "price": 24.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 133,
+  "stufe": "A",
+  "id": "gid://shopify/Product/16604848750983",
+  "handle": "blumige-kupferbrosche-mit-gelbdiamant-630900",
+  "title": "Blumen-Brosche aus Kupfer mit gelbem Schmuckstein",
+  "price": 29.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 8,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16604847669639",
+  "handle": "blumenkorb-brosche-mit-strass-622900",
+  "title": "Blumenkorb-Brosche mit Strass",
+  "price": 31.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 6,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15431606796673",
+  "handle": "ohrhanger-fleur-herz-mit-trockenblumen-gold",
+  "title": "Ohrhänger «Fleur» · Herz mit Trockenblumen, Gold",
+  "price": 22.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 7,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15524001350017",
+  "handle": "herzarmband-mit-strass-und-emaille-616200",
+  "title": "Herzarmband mit Strass und Emaille",
+  "price": 26.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 27,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448900272513",
+  "handle": "stern-herz-halskette-aus-18k-vergoldetem-stahl-634100",
+  "title": "Stern- & Herz-Halskette aus vergoldetem Stahl",
+  "price": 25.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 50,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15450857701761",
+  "handle": "haarband-mit-kristallen-und-perlen-e3b46f",
+  "title": "Haarband mit Kristallen und Perlen",
+  "price": 15.9,
+  "gruppe": "haar"
+ },
+ {
+  "idx": 10,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16604850585991",
+  "handle": "emaille-schmetterlingsbrosche-fur-damen-606400",
+  "title": "Emaille-Schmetterlingsbrosche für Damen",
+  "price": 26.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 9,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448901386625",
+  "handle": "blumen-ohrstecker-mit-strass-perlen-058113",
+  "title": "Blumen-Ohrstecker mit Strass & Perlen",
+  "price": 32.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 13,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448892834177",
+  "handle": "exquisites-zirkonia-herz-armreif-im-western-st-473153",
+  "title": "Exquisites Zirkonia Herz Armreif im Western-Stil",
+  "price": 32.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 49,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15493828379009",
+  "handle": "halskette-mit-runden-strasssteinen-und-perlen-626200",
+  "title": "Halskette mit runden Strasssteinen und Perlen",
+  "price": 20.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 58,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16733766222215",
+  "handle": "vintage-brosche-mit-geometrischem-design-in-bl-651904",
+  "title": "Vintage Brosche mit geometrischem Design in Blau, Lila, Grün",
+  "price": 26.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 17,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15449595707777",
+  "handle": "retro-ohrhanger-mit-emaille-blumen-066370",
+  "title": "Retro-Ohrhänger mit Emaille-Blumen",
+  "price": 21.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 25,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15523905962369",
+  "handle": "kupferarmband-mit-zirkonia-herzblumen-schmette-603500",
+  "title": "Kupferarmband mit Zirkonia-Herzblumen-Schmetterling",
+  "price": 25.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 57,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15454107926913",
+  "handle": "keramik-perlenkette-in-goldenem-finish-638100",
+  "title": "Perlenkette mit Blüten und Seestern-Anhänger, goldfarben",
+  "price": 15.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 85,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16611793830279",
+  "handle": "herzformige-rot-agate-brosche-625500",
+  "title": "Herzförmige Rot-Agate-Brosche",
+  "price": 24.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 22,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448902762881",
+  "handle": "chinesische-emaille-blumen-ohrringe-mit-perle-800001",
+  "title": "Chinesische Emaille Blumen Ohrringe mit Perle",
+  "price": 30.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 38,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15431536968065",
+  "handle": "edelstahl-armband-coeur-herz-gold",
+  "title": "Edelstahl-Armband «Cœur» · Herz, Gold",
+  "price": 34.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 66,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15443243598209",
+  "handle": "vergoldete-halskette-blatt-18k-gold-optik-633400",
+  "title": "Vergoldete Halskette «Blatt» · Gold-Optik",
+  "price": 30.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 127,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16617717039495",
+  "handle": "vintage-blumenbrosche-fur-damen-289280",
+  "title": "Vintage Blumenbrosche für Damen",
+  "price": 19.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 39,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15443243729281",
+  "handle": "zirkonia-ohrringe-facher-grun-gold-optik-025280",
+  "title": "Zirkonia-Ohrringe «Fächer» Grün · Gold-Optik",
+  "price": 31.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 44,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448895259009",
+  "handle": "regenbogen-armband-mit-zirkonia-18k-vergoldet-869890",
+  "title": "Regenbogen-Armband mit Zirkonia, vergoldet",
+  "price": 32.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 100,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15449595380097",
+  "handle": "sternenhimmel-halskette-mit-cz-steinen-457538",
+  "title": "Sternenhimmel-Halskette mit CZ-Steinen",
+  "price": 21.9,
+  "gruppe": "kette"
+ },
+ {
+  "idx": 142,
+  "stufe": "B",
+  "id": "gid://shopify/Product/16603689025927",
+  "handle": "orientalische-brosche-aus-seide-und-reisperlen-621200",
+  "title": "Orientalische Brosche aus Seide und Reisperlen",
+  "price": 31.9,
+  "gruppe": "brosche"
+ },
+ {
+  "idx": 88,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448902893953",
+  "handle": "blumen-ohrringe-mit-zirkonia-036481",
+  "title": "Blumen-Ohrringe mit Zirkonia",
+  "price": 24.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 55,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448897159553",
+  "handle": "vergoldetes-armband-mit-bunten-zirkonia-ovalen-440578",
+  "title": "Vergoldetes Armband mit bunten Zirkonia-Ovalen",
+  "price": 34.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 120,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15431606862209",
+  "handle": "statement-ohrstecker-etincelle-blute-kristall",
+  "title": "Statement-Ohrstecker «Étincelle» · Blüte, Kristall",
+  "price": 27.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 56,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15507828441473",
+  "handle": "kristall-zirkon-armband-im-retro-stil-602100",
+  "title": "Kristall-Zirkon-Armband im Retro-Stil",
+  "price": 25.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 121,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448902435201",
+  "handle": "vergoldete-ohrstecker-mit-bunten-strasssteinen-065217",
+  "title": "Vergoldete Ohrstecker mit bunten Strasssteinen",
+  "price": 43.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 64,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15452688220545",
+  "handle": "18k-goldverplattetes-cubic-zirconia-geometrisc-626689",
+  "title": "Vergoldetes Cubic Zirconia Geometrisches Blumenarmband",
+  "price": 30.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 138,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15453119218049",
+  "handle": "vintag-ohrstecker-278145",
+  "title": "Vintage-Ohrstecker mit Zirkonia-Besatz, silberfarben",
+  "price": 20.9,
+  "gruppe": "ohrringe"
+ },
+ {
+  "idx": 70,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15452687991169",
+  "handle": "18k-goldplattiertes-zirkonia-armband-307202",
+  "title": "Vergoldetes Zirkonia-Armband",
+  "price": 30.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 73,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15431536673153",
+  "handle": "edelstahl-armband-amore-herz-geburtsstein-gold",
+  "title": "Edelstahl-Armband «Amore» · Herz & Geburtsstein, Gold",
+  "price": 39.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 74,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448894046593",
+  "handle": "vergoldetes-ovales-zirkonia-armreif-886786",
+  "title": "Vergoldetes ovales Zirkonia Armreif",
+  "price": 30.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 81,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15508401652097",
+  "handle": "vergoldetes-edelstahl-armband-im-retro-stil-628300",
+  "title": "Vergoldetes Edelstahl-Armband im Retro-Stil",
+  "price": 25.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 92,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15448898535809",
+  "handle": "vergoldetes-zirkonia-armband-geometrisch-729153",
+  "title": "Vergoldetes Zirkonia Armband, geometrisch",
+  "price": 33.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 96,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15517430022529",
+  "handle": "retro-pfingstrosen-armreif-603000",
+  "title": "Retro Pfingstrosen Armreif",
+  "price": 28.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 106,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15452687794561",
+  "handle": "chic-zirkonia-herz-armband-343617",
+  "title": "Chic Zirkonia-Herz Armband",
+  "price": 35.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 110,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15503126724993",
+  "handle": "perlenarmband-aus-edelstahl-vergoldet-609500",
+  "title": "Perlenarmband aus Edelstahl, vergoldet",
+  "price": 15.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 122,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15521322664321",
+  "handle": "vergoldetes-armband-mit-kugelperlen-627600",
+  "title": "Vergoldetes Armband mit Kugelperlen",
+  "price": 24.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 125,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15495235961217",
+  "handle": "vintage-schlangenknochen-armband-mit-strass-605800",
+  "title": "Vintage Schlangenknochen-Armband mit Strass",
+  "price": 19.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 130,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15502145978753",
+  "handle": "armband-seestern-emaille-strass-besetzt-620400",
+  "title": "Armband Seestern Emaille Strass-besetzt",
+  "price": 16.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 137,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15452688023937",
+  "handle": "goldplattiertes-zirkonia-ovalarmband-mit-schmu-779522",
+  "title": "Vergoldetes Zirkonia-Ovalarmband mit Schmuck",
+  "price": 28.9,
+  "gruppe": "armband"
+ },
+ {
+  "idx": 139,
+  "stufe": "B",
+  "id": "gid://shopify/Product/15450831585665",
+  "handle": "perlen-armreif-vergoldet-vintage-stil-747904",
+  "title": "Perlen Armreif vergoldet, Vintage-Stil",
+  "price": 15.9,
+  "gruppe": "armband"
+ }
+]
