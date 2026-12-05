@@ -2722,3 +2722,5 @@ gid://shopify/Product/15448574034305	kein-video-beim-lieferanten
 gid://shopify/Product/15448574099841	kein-video-beim-lieferanten
 gid://shopify/Product/15448574230913	kein-video-beim-lieferanten
 gid://shopify/Product/15448574329217	kein-video-beim-lieferanten
+gid://shopify/Product/15448574427521	kein-video-beim-lieferanten
+gid://shopify/Product/15448574460289	kein-video-beim-lieferanten
