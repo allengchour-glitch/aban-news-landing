@@ -14238,3 +14238,9 @@ farbblock-dress-600200	2607140757181600900	16	10.09	ok	landeseite
 herbst-winter-leopard-print-maxikleid-611200	2607140629171612300	16	10.85	ok	landeseite
 retro-vollleder-herren-rucksack-614000	2606270955561614600	16	24.86	ok	landeseite
 damen-kurzarm-elegant-kleid-605400	2607140439061606000	16	9.10	ok	landeseite
+retro-schultertasche-623700	2606270249201624800	16	12.76	ok	landeseite
+warmer-pullover-mit-kapuze-626700	2606280620161627300	16	14.37	ok	landeseite
+kapuzenpullover-621000	2606260821121621700	16	8.92	ok	landeseite
+2-in-1-umlege-handtuch-rucksack-610800	2606260708401611400	16	15.03	ok	landeseite
+retro-bootcut-hosen-mit-weiten-beinen-aus-hoch-618100	2606280507031618800	16	11.64	ok	landeseite
+robuster-hundeauslaufleine-fur-kleine-mittelgr-618200	2606260739051618900	16	9.29	ok	landeseite
