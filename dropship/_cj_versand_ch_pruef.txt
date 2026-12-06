@@ -14569,3 +14569,6 @@ elegantes-abendkleid-mit-schulter-slits-601400	2607150210261601900	16	11.61	ok	l
 sternen-sneaker-fur-kleinkinder-181568	1460216310196736000	16	11.80	ok	landeseite
 klassische-gitarren-saiten-622900	2607140538011623600	16	5.32	ok	landeseite
 weiche-leder-cotton-boots-fur-kinder-524992	1459367692606771200	16	11.31	ok	landeseite
+schutzabdeckung-fur-avata360-objektive-617100	2607140527381617900	0	-	KEINE CH-Option → DRAFT	landeseite
+plusch-kotzen-britischer-stil-509888	1459056437916471296	16	11.92	ok	landeseite
+sportuhr-wasserdicht-619200	2605300452391619900	7	6.64	ok	landeseite

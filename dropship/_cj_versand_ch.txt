@@ -1851,3 +1851,6 @@ gid://shopify/Product/15495136805249	ok	Futterautomat mit Kamera für Katzen, 6L
 gid://shopify/Product/15495142998401	ok	Schnellladegerät für Elektrowerkzeuge
 gid://shopify/Product/15501659865473	ok	Intelligente Futternapf-Kamera
 gid://shopify/Product/15509379711361	ok	Natur Jade Heizkissen für Nacken & Wirbelsäule
+gid://shopify/Product/15509382300033	ok	Automatisches Luftwellen-Massagegerät für Waden
+gid://shopify/Product/15522194751873	ok	H18 Smartwatch mit rundem IPS-Display
+gid://shopify/Product/16617732571527	ok	Smarter Futterautomat mit Kamera
