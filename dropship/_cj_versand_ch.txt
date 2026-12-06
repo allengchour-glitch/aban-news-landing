@@ -1988,3 +1988,14 @@ gid://shopify/Product/16732279898503	ok	Warmweisses LED-Nachtlicht mit USB-Ladun
 gid://shopify/Product/15479516594561	nicht-versendbar	Kompakte 10000 mAh Powerbank mit integriertem Kabel
 gid://shopify/Product/15479637082497	nicht-versendbar	Solar Powerbank 30000 mAh
 gid://shopify/Product/15480143839617	ok	M2 Magnetisches Handy-Festplattengehäuse
+gid://shopify/Product/15495091585409	nicht-versendbar	JJRC H36 Mini Drohne mit Headless Modus
+gid://shopify/Product/15495186841985	ok	Augenmassagegerät mit EMS
+gid://shopify/Product/15508468400513	ok	Heizkissen für Rücken und Körper, 12x24"
+gid://shopify/Product/15509382791553	ok	Duales USB Desktop Wireless-Ladegerät
+gid://shopify/Product/15449001099649	nicht-versendbar	Gua Sha Gesichts-Massagegerät mit LED & Mikrostrom
+gid://shopify/Product/15449486295425	ok	WLAN-Überwachungskamera mit Nachtsicht
+gid://shopify/Product/15450164560257	ok	1080P HD-Fahrzeugrekorder mit 4 Kameras, HD-Nachtsicht, Vorne/Hinten/Lieferung
+gid://shopify/Product/15499595186561	ok	3-Port Ladestation mit LED-Lampe
+gid://shopify/Product/15500486672769	ok	Elektrischer Rasierer
+gid://shopify/Product/16741398741383	ok	USB-LED-Lampe mit Touch-Steuerung
+gid://shopify/Product/16741632082311	ok	LED-Blumen-Nachtlicht im Blumentopf
