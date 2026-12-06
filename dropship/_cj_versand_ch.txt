@@ -1963,3 +1963,8 @@ gid://shopify/Product/15448825889153	nicht-versendbar	Desert Rose Parfüm Spray 
 gid://shopify/Product/15449432621441	ok	Sternenprojektor für Kinderzimmer
 gid://shopify/Product/15502129955201	ok	Smart-Ladegerät mit LCD-Display
 gid://shopify/Product/15503133245825	ok	Kamera-Umhängetasche aus Canvas
+gid://shopify/Product/15510924132737	ok	GPS-Brustgeschirr mit LED-Licht für Hunde
+gid://shopify/Product/15516103377281	ok	Bluetooth Sport Smartwatch mit Schrittzähler
+gid://shopify/Product/15517567943041	ok	M16Plus Smartwatch mit Gesundheitsmonitoring
+gid://shopify/Product/15521256604033	ok	Sternenlicht-Projektor für Schlafzimmer
+gid://shopify/Product/15522129084801	ok	ESM Beauty Augenmasken-Massagegerät
