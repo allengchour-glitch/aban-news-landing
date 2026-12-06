@@ -24,13 +24,42 @@ import os as _os_takt, sys as _sys_takt
 _sys_takt.path.insert(0, _os_takt.path.join(_os_takt.environ.get('REPO', '/home/user/aban-news-landing'), 'automation'))
 from cj_takt import takt  # 21.09.: reservierte Startzeiten gegen CJs 1/s-Drossel
 
-CJTOK = open("/tmp/_cjtok").read().strip()
-STOK  = open("/tmp/cj_shop_token.txt").read().strip()
+SELBSTTEST = __name__ == "__main__" and "--selbsttest" in sys.argv     # 06.12.2026: Selbsttest ohne Token-Dateien, ohne Netz
+CJTOK = "" if SELBSTTEST else open("/tmp/_cjtok").read().strip()
+STOK  = "" if SELBSTTEST else open("/tmp/cj_shop_token.txt").read().strip()
 SHOP  = "au3j0y-hq.myshopify.com"
 DRY   = os.environ.get("DRY") == "1"
 LEDGER = "dropship/_cj_orders_done.txt"
 # Kunden benachrichtigen, wenn die Sendung wirklich unterwegs ist (Standard: ja)
 NOTIFY = os.environ.get("NOTIFY", "1") == "1"
+try:   # 06.12.2026 (Lieferanten-Plan Rang 5): wie in cj_order_engine — der Push darf den Nachlauf nie aufhalten
+    from betreiber_push import senden as _push
+except Exception:
+    _push = None
+
+
+def melde(schluessel, titel, text):
+    """Einmal je Schlüssel eine Handy-Nachricht an den Betreiber (betreiber_push); ohne Thema nur Log. Fehler hier stoppen den Lauf nie."""
+    if _push and not DRY:
+        try:
+            _push(schluessel, titel, text, klick=None, tags="warning")
+        except Exception as e:
+            print(f"    (Push gescheitert: {type(e).__name__})", flush=True)
+
+
+def status_meldung(liste_status, offene_cj_positionen):
+    """(Zeile, laut) für einen CJ-Listenstatus, bei dem hier NICHTS erfüllt wird (nicht SHIPPED/DELIVERED/IN_CART).
+    Vor dem 06.12.2026 hiess jeder dieser Stati «wartet auf Versand» — auch TRASH/CANCELLED (wird nie versandt) und CLOSED (abgeschlossen, ohne dass Shopify je erfüllt wurde = Kundin ohne Versandmeldung).
+    offene_cj_positionen = Liste der in Shopify noch offenen CJ-Positionen (leer = Shopify ist schon erfüllt, None = nicht lesbar). laut=True → Betreiber-Hinweis."""
+    if liste_status in ("TRASH", "CANCELLED", "CLOSED"):
+        if offene_cj_positionen is None:
+            return f"⚠️ CJ-Status {liste_status} — Shopify-Positionen nicht lesbar: von Hand prüfen (neu anlegen, erstatten oder Tracking eintragen)", True
+        if not offene_cj_positionen:
+            return f"CJ-Status {liste_status} — in Shopify keine offene CJ-Position, nichts zu tun", False
+        if liste_status == "CLOSED":
+            return "⚠️ CJ-Status CLOSED, Shopify noch offen — hier wird nichts erfüllt: Tracking bei CJ prüfen und von Hand erfüllen", True
+        return f"⚠️ CJ-Status {liste_status} — wird NIE versandt: bei CJ neu anlegen oder die Kundin erstatten", True
+    return f"Status {liste_status} — wartet auf Versand", False
 
 
 def cj(path, body=None):
@@ -305,7 +334,19 @@ def main():
             continue
         if liste_status not in ("SHIPPED", "DELIVERED", "IN_CART"):
             # 27.11.: nie fulfillen, nur weil die Liste schon eine Nummer trägt (bei UNSHIPPED vorhanden, z. B. LX1045)
-            print(f"  {name} ({lx}): Status {liste_status} — wartet auf Versand", flush=True); continue
+            # 06.12.2026 (Rang 5): TRASH/CANCELLED/CLOSED bei noch offener Shopify-Bestellung sind KEIN «wartet auf Versand» — laut sagen, was zu tun ist (erfüllt wird hier weiterhin nichts).
+            offen_cj = None
+            if liste_status in ("TRASH", "CANCELLED", "CLOSED"):
+                bestellung = positionen_holen(offen[name]["id"])
+                offen_cj = cj_positionen(bestellung)[0] if bestellung else None
+            zeile, laut = status_meldung(liste_status, offen_cj)
+            print(f"  {name} ({lx}): {zeile}", flush=True)
+            if laut:
+                melde(f"{name}-cj-{liste_status}", f"⚠️ Bestellung {name}: CJ-Auftrag {liste_status}",
+                      f"{lx} steht bei CJ auf {liste_status}, die bezahlte Bestellung {name} ist in Shopify noch offen. "
+                      + ("Der Auftrag wird nie versandt — bitte bei CJ neu anlegen oder die Kundin erstatten." if liste_status != "CLOSED"
+                         else "CJ hat ihn abgeschlossen, die Versandmeldung an die Kundin fehlt — Tracking bei CJ nachsehen und in Shopify von Hand erfüllen (nichts wurde automatisch erfüllt)."))
+            continue
         voll = (cj(f"/api2.0/v1/shopping/order/getOrderDetail?orderId={det.get('orderId')}").get("data"))
         if not voll:
             # Nicht auf den Listeneintrag ausweichen: der hat keine Tracking-Nummer, und
@@ -352,5 +393,70 @@ def main():
         print(f"  {name} ({lx}): Status {status}, Tracking {track or '—'} — nichts zu tun", flush=True)
 
 
+def selbsttest():
+    """06.12.2026 (Lieferanten-Plan Rang 5): main() mit gespieltem CJ/Shopify — nichts geht ins Netz, nichts wird wirklich erfüllt oder gepusht.
+    Je Fall: CJ-Listenstatus, Zustand der Shopify-Positionen, Text im Log, Anzahl Pushes, Anzahl Erfüllungen."""
+    import io, contextlib, tempfile
+    g = globals()
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "cj_bestellungen", "positionen_holen", "fulfillen", "guthaben", "_ist_cj_sku", "_push", "LEDGER", "DRY")}
+
+    def pos(sku="CJYD225829901AZ", rest=1, fo_status="OPEN"):
+        return {"displayFulfillmentStatus": "UNFULFILLED", "fulfillmentOrders": {"nodes": [{"id": "gid://shopify/FulfillmentOrder/1", "status": fo_status,
+                "lineItems": {"nodes": [{"id": "gid://shopify/FulfillmentOrderLineItem/1", "remainingQuantity": rest, "lineItem": {"sku": sku}}]}}]}}
+    faelle = [  # (Name, CJ-Status, Track, Shopify-Positionen, Text im Log, Pushes, Erfüllungen, Aufrufe positionen_holen)
+        ("TRASH + offene CJ-Position → laut, nichts erfüllt", "TRASH", "TRK1", pos(), "wird NIE versandt", 1, 0, 1),
+        ("CANCELLED + offene CJ-Position → laut", "CANCELLED", "", pos(), "CJ-Status CANCELLED", 1, 0, 1),
+        ("CLOSED + offene CJ-Position → laut, NICHT automatisch erfüllt (CLOSED trägt auch Nummern ohne Versand)", "CLOSED", "TRK1", pos(), "CLOSED, Shopify noch offen", 1, 0, 1),
+        ("CLOSED, Position schon erfüllt → still", "CLOSED", "TRK1", pos(rest=0), "keine offene CJ-Position", 0, 0, 1),
+        ("CLOSED, nur Fortura-Position offen → still (anderer Automat)", "CLOSED", "TRK1", pos(sku="fortura-1234"), "keine offene CJ-Position", 0, 0, 1),
+        ("TRASH, Shopify nicht lesbar → laut (kein Schweigen aus Unwissen)", "TRASH", "", {}, "nicht lesbar", 1, 0, 1),
+        ("UNSHIPPED → «wartet auf Versand», kein Shopify-Aufruf", "UNSHIPPED", "TRK1", pos(), "wartet auf Versand", 0, 0, 0),
+        ("SHIPPED mit Tracking → wird erfüllt (bisheriges Verhalten)", "SHIPPED", "TRK1", pos(), "fulfilled TRK1", 0, 1, 1),
+    ]
+    fehler = 0
+    try:
+        for name, cj_status, track, order, soll_text, soll_push, soll_erfuellt, soll_holen in faelle:
+            led = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt")
+            led.write("#9001\tSDTEST\tLX9001\n"); led.close()
+            pushes, erfuellt, geholt = [], [], []
+            g.update(LEDGER=led.name, DRY=False, _ist_cj_sku=lambda sku: (sku or "").upper().startswith("CJ"),
+                     cj_bestellungen=lambda _s=cj_status: {"LX9001": {"orderStatus": _s, "orderId": "OID9001"}},
+                     offene_bestellungen=lambda: {"#9001": {"id": "gid://shopify/Order/9001", "name": "#9001", "displayFulfillmentStatus": "UNFULFILLED"}},
+                     positionen_holen=lambda oid, _o=order: geholt.append(oid) or _o,
+                     guthaben=lambda: 0.0,
+                     cj=lambda path, body=None, _s=cj_status, _t=track: {"data": {"orderStatus": _s, "trackNumber": _t, "orderAmount": 10, "trackingProvider": "Yun", "logisticName": "CJPacket"}},
+                     fulfillen=lambda fo_id, track, provider, logistic, positionen=None: erfuellt.append(track) or {},
+                     _push=lambda schl, titel, text, klick=None, **kw: pushes.append((schl, titel, text)))
+            log = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(log):
+                    main()
+            except Exception as ex:
+                log.write(f"\nAUSNAHME {type(ex).__name__}: {ex}")
+            os.unlink(led.name)
+            zeilen = [z for z in log.getvalue().splitlines() if z.startswith("  #9001")]
+            push_ok = len(pushes) == soll_push and all(pu[0] == f"#9001-cj-{cj_status}" and cj_status in pu[1] for pu in pushes)
+            ok = (soll_text in log.getvalue() and push_ok and len(erfuellt) == soll_erfuellt and len(geholt) == soll_holen
+                  and len(zeilen) == 1 and "AUSNAHME" not in log.getvalue())
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} {name}: Pushes={len(pushes)} erfüllt={erfuellt or '—'} Shopify-Abrufe={len(geholt)}")
+            if not ok:
+                print("       Log: " + log.getvalue().strip().replace("\n", "\n            "))
+    finally:
+        g.update(alt)
+    # reine Funktion: jeder Zweig einzeln
+    for st, offen_cj, soll_laut, teil in (("TRASH", [1], True, "NIE versandt"), ("CANCELLED", [1], True, "NIE versandt"), ("CLOSED", [1], True, "CLOSED, Shopify noch offen"),
+                                          ("TRASH", [], False, "nichts zu tun"), ("CLOSED", [], False, "nichts zu tun"), ("CLOSED", None, True, "nicht lesbar"),
+                                          ("UNSHIPPED", [1], False, "wartet auf Versand"), ("UNPAID", None, False, "wartet auf Versand")):
+        z, laut = status_meldung(st, offen_cj)
+        ok = laut is soll_laut and teil in z
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} status_meldung({st}, {offen_cj}) → laut={laut}")
+    print("SELBSTTEST", "OK" if not fehler else f"FEHLER ({fehler})")
+    return 0 if not fehler else 1
+
+
 if __name__ == "__main__":
+    if SELBSTTEST:
+        sys.exit(selbsttest())
     main()
