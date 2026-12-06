@@ -117,6 +117,8 @@ zeigten vier Fehlgriffe, die kein Einzelbeispiel gezeigt hätte.
 
 **Zweitmuster erben keinen Schutz (06.12.2026):** Hat ein Wächter dasselbe Ding in zwei Schreibweisen (Ziffern «1–2 Werktage», ausgeschrieben «ein bis zwei Tagen»), braucht JEDE Schreibweise ihren eigenen Kontext-Kanarienvogel mit dem echten Fehlfall. `kassen_lieferdatum_wache.py` meldete ⚠️ ZUSAGE CH-LAGER wegen des Gangreserve-Satzes im eigenen Uhren-Kollektionstext: nur das Ziffernmuster verlangte ein CH-Lager-Wort, das ausgeschriebene nicht. Texte, die wir selbst schreiben (Fachsprache: Gangreserve, Akkulaufzeit, Garantie), treffen sonst irgendwann die eigene Wache.
 
+**Vor einem Alarm die ganze Menge messen, nicht eine Stichprobe (06.12.2026):** Eine einzige Uhr stand für Shopping-Anzeigen in CH auf «Over capacity» — fast wäre der bezahlte Google-Test als ausgefallen gemeldet worden. `shopping_product` (Google Ads, Gross-ZZ-IDs, je Sprache eine Zeile) für alle 35 Artikel zeigte 34 ELIGIBLE. **Und: ein Wächter, der nur misst, heilt nichts** — die Tageskette `versprechen_kette.sh` hat «Gratis-Versand ohne Land» bei 85 Kollektionen nur gezählt; der geprüfte Heiler `kollektion_versprechen_s3.py` läuft seit dem 06.12. als Schritt davor (CAP 40, bei null Befunden schreibt er nichts).
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

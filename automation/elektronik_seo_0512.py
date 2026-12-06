@@ -34,7 +34,10 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 LEDGER = os.path.join(REPO, "dropship", "elektronik-seo-0512", "vorher.json")
-GRATIS = "Gratis-Versand ab CHF 50 nach Rabatt."
+# 06.12.2026: «Gratis-Versand ab CHF 50» braucht ein Land in der Nähe (Regel R6, kollektion_versprechen_s3.py): Liechtenstein zahlt immer CHF 14.90.
+# Vorher «Gratis-Versand ab CHF 50 nach Rabatt.» → 83 Kollektionen rot in der Ampel KOLL-VERSPRECHEN. «Versandfrei CH …» ist genauso lang (37 Zeichen) und
+# sprengt die 155 Zeichen der SEO-Beschreibung nicht (mit «Gratis-Versand CH …» waren es 12 Seiten zu lang) — dieselbe Kurzform wählt S3 selbst bei engem Platz.
+GRATIS = "Versandfrei CH ab CHF 50 nach Rabatt."
 MARKE = " | LuxeStyle"
 
 # Schutzblöcke: ab hier gehört der Text anderen Schreibern.
@@ -1414,6 +1417,8 @@ def selbsttest():
             ok(f"{h}: SEO-Titel ≤ 60 ({len(p['titel'])}) und mit Marke", len(p["titel"]) <= 60 and p["titel"].endswith(MARKE))
         if p["meta"]:
             ok(f"{h}: Meta 90–155 ({len(p['meta'])}) mit Versandsatz", 90 <= len(p["meta"]) <= 155 and p["meta"].endswith(GRATIS))
+            # 06.12.2026 (Regel R6, kollektion_versprechen_s3.py): ein Gratis-/Versandfrei-Satz ohne Land ist für Liechtenstein falsch (immer CHF 14.90)
+            ok(f"{h}: Meta nennt das Land beim Versandsatz", bool(re.search(r"\b(?:CH|Schweiz)\b", p["meta"][-60:])))
         ok(f"{h}: Kopf-Paar vollständig", bool(p["kopf_alt"]) == bool(p["kopf_neu"]))
     # Sätze dürfen sich nicht seitenübergreifend wiederholen (Duplicate Content), ausser kurzen Standardsätzen
     sätze = {}
