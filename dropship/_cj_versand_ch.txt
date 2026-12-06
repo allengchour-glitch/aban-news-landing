@@ -2150,3 +2150,5 @@ gid://shopify/Product/15496372978049	ok	Kupfer Magnetarmband für Herren, verste
 gid://shopify/Product/15496378253697	ok	Verstellbares Magnetarmband
 gid://shopify/Product/15501034226049	ok	Nano Hydrating Gesichtssprayer
 gid://shopify/Product/15501683655041	nicht-versendbar	Drone-Akkus
+gid://shopify/Product/16612790600071	ok	Magnetisches Edelstahlarmband für Smartwatches
+gid://shopify/Product/16613763776903	ok	Magnetisches Silikon-Loop-Uhrenarmband für Apple Watch
