@@ -1868,3 +1868,15 @@ gid://shopify/Product/15449485934977	ok	Wasserdichte Action-Kamera mit 4K-Auflö
 gid://shopify/Product/15455680168321	nicht-versendbar	Kamera-Helikopter für Luftaufnahmen
 gid://shopify/Product/15508415807873	ok	X7 Smartwatch mit TWS Bluetooth Headset
 gid://shopify/Product/15449598165377	ok	Solar 5 Smartwatch
+gid://shopify/Product/15451638530433	ok	H9R Outdoor-Sportkamera wasserdicht mit HD
+gid://shopify/Product/15493854527873	nicht-versendbar	Auto Starthilfe Powerbank
+gid://shopify/Product/15495028048257	ok	Smarter Velohelm mit LED-Beleuchtung
+gid://shopify/Product/16741665407367	ok	Magnetische Levitation Mondlampe – Touch-Bedienung
+gid://shopify/Product/15411555533185	ok	Smartwatch Pro 1.78″ AMOLED – Herzfrequenz, Fitness-Tracker & Bluetooth
+gid://shopify/Product/15519829098881	ok	Sport-Smartwatch mit Touchscreen
+gid://shopify/Product/16652106662279	ok	Moderne wiederaufladbare LED-Schreibtischlampe
+gid://shopify/Product/15465835856257	ok	Akku-Rasentrimmer, faltbar, 2 Akkus
+gid://shopify/Product/15522211692929	ok	Smart Mini Beamer – Kabelloses Heimkino
+gid://shopify/Product/15523182936449	ok	LED-Gesichtsgerät mit Rot- und Blaulicht
+gid://shopify/Product/15504081322369	ok	Akku-Elektroschrauber, multifunktional
+gid://shopify/Product/15508417839489	ok	Fotorucksack für Spiegelreflexkameras
