@@ -23,11 +23,13 @@ function fixture(t, script) {
   }
   fs.writeFileSync(path.join(root, 'social/metricool_queue.csv'),
     'id,publish_date,media_url,text,networks,status,scheduled_at,note\n' +
-    'one,2026-12-01T10:00:00,https://example.com/one.mp4,First,instagram,ready,,\n' +
-    'two,2026-12-02T10:00:00,https://example.com/two.mp4,Second,instagram,ready,,\n');
+    'one,'+zukunft(1)+',https://example.com/one.mp4,First,instagram,ready,,\n' +
+    'two,'+zukunft(2)+',https://example.com/two.mp4,Second,instagram,ready,,\n');
   return { root, file };
 }
 
+// Termine relativ zu heute, sonst kippt der Test, sobald ein fester Termin in der Vergangenheit liegt
+function zukunft(tage) { return new Date(Date.now() + (tage + 30) * 864e5).toISOString().slice(0, 19); }
 function run(f, env = {}, fake = "globalThis.fetch = async () => { throw new Error('NETWORK MUST NOT RUN'); };") {
   const preload = path.join(f.root, 'fake.mjs');
   // The managed Node runtime may buffer console output at process.exit().
