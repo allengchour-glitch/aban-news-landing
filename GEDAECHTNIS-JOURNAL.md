@@ -22801,3 +22801,7 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 ## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🕰️ «Wachen brauchen Kontext je Muster UND Heilung je Schreiber») — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
 
 - 2026-12-06 · 🕰️ **Wachen brauchen Kontext je Muster UND Heilung je Schreiber.** (1) «ZUSAGE CH-LAGER» war Fehlalarm (Muster `_ZWORT` in `kassen_lieferdatum_wache.py` ohne CH-Lager-Kontext → Kontextpflicht, Mutationsprobe 3/3). (2) R6 «Gratis-Versand ab CHF 50» ohne Land stand bei 85 Kollektionen rot → `kollektion_versprechen_s3.py` (Schritt `koll_s3` in `versprechen_kette.sh`, VOR der Messung; Quelle «Versandfrei CH …»). Eine «Over capacity»-Stichprobe ≠ Testausfall (34 von 35 ELIGIBLE). Messlage 06.12.: 368 Sitzungen/7 T, 3 Käufe, E-Mail-Liste 17.** `GEDAECHTNIS-JOURNAL.md` 06.12. 🕰️
+
+## 📚 Index-Archiv: Einzeile vom 06.12.2026 (📺 TikTok «claude ads») — aus CLAUDE.md verschoben 06.12.2026 (Platz für die 🗣️-Regel, Index über 70 KB)
+
+- 2026-12-06 · 📺 **TikTok «claude ads» (Betreiber-Link, `#AmborasPartner` = bezahlte Werbung): nichts übernommen — Shop-Varianten testen braucht bei 0.82 % Conversion ~34'300 Sitzungen je Variante (186 Wochen bei 368/Woche), Engpass bleibt Verkehr; «profitabelste Anzeige» setzt Kauf-Messung voraus (Pixel fehlt, #102, Betreiber-Klick); TikTok-Text per `curl` + `subtitleInfos`.** `dropship/LERNEN-TIKTOK-CLAUDE-ADS-2026-12-06.md`
