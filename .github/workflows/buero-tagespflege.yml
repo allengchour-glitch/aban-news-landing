@@ -18,9 +18,10 @@ on:
         type: boolean
         default: false
       tests:
-        # Im Tages-Update false: dieselben Tests liefen schon bei jedem PR und Push.
-        type: boolean
-        default: true
+        # Im Tages-Update 'nein': dieselben Tests liefen schon bei jedem PR und Push.
+        # Text statt boolean: bei PR/Push ist inputs.tests leer, und leer == false in GitHub-Ausdrücken.
+        type: string
+        default: 'ja'
     secrets:
       INDEXNOW_KEY:
         required: false
@@ -52,7 +53,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tests:
-    if: inputs.tests != false
+    if: inputs.tests != 'nein'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

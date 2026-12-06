@@ -84,7 +84,7 @@ if m:
     ok("TELEGRAM_BOT_TOKEN" in b and "TELEGRAM_CHAT_ID" in b, "ki-helfer-melden: Telegram-Zugang fehlt")
 # Büro-Pflege im Tages-Update: Tests laufen schon bei jedem PR, der tägliche Aufruf überspringt sie, der Pflege-Schritt läuft trotzdem.
 bp = WF("buero-tagespflege")
-ok("tests: false" in tages.split("buero-pflege:")[1].split("\n\n")[0], "tages-update: buero-pflege ohne tests: false")
-ok("inputs.tests != false" in bp, "buero-tagespflege: tests-Job ist nicht abschaltbar")
+ok("tests: 'nein'" in tages.split("buero-pflege:")[1].split("\n\n")[0], "tages-update: buero-pflege ohne tests: false")
+ok("inputs.tests != 'nein'" in bp, "buero-tagespflege: tests-Job ist nicht abschaltbar")
 ok("needs.tests.result != 'failure'" in bp and "if: always()" in bp, "buero-tagespflege: pflege läuft nicht, wenn tests übersprungen wird")
 print(f"ok Prüfungen KI-Helfer-Workflows: {n}")
