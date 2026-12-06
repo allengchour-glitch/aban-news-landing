@@ -116,3 +116,4 @@ CJTZ296717401AZ	2026-12-06	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 CJTZ296712806FU	2026-12-06	schnitt 3: UNGEEIGNET: nur 4.9 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
 CJTZ296757501AZ	2026-12-06	DAUER 5.6 s
 CJTZ296667701AZ	2026-12-06	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (< 6 s, Regel Handwerk: dann das ganze Video verwerfen)
+1724327287497166848	2026-12-06	schnitt 3: UNGEEIGNET: keine Einstellung lang genug fuer den Hook

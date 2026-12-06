@@ -3073,3 +3073,4 @@ gid://shopify/Product/15448607031681	kein-video-beim-lieferanten
 gid://shopify/Product/15448607195521	kein-video-beim-lieferanten
 gid://shopify/Product/15448607326593	kein-video-beim-lieferanten
 gid://shopify/Product/15448607392129	kein-video-beim-lieferanten
+gid://shopify/Product/16744971272583	ok-lokal
