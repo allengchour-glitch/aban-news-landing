@@ -1,0 +1,590 @@
+{
+ "stand": "06.12.2026 15:00 UTC",
+ "gruppen": [
+  {
+   "titel": "Heute",
+   "hinweis": "Nach Nutzen sortiert.",
+   "items": [
+    {
+     "id": "groq_developer",
+     "titel": "Groq auf «Developer» stellen (Text-KI für den Import)",
+     "dauer": "3 Min.",
+     "art": "entscheid",
+     "warum": "Deine fünf Groq-Schlüssel sind nur **zwei Konten**. Mehrere Konten gegen die Limits verbietet Groq (Sperre ohne Vorwarnung möglich), und ab **14.12.** gibt es gratis nur noch 100 Anfragen pro Tag und Modell. «Developer» hat **keine Grundgebühr**, rechnet nach Verbrauch ab und ist je Text voraussichtlich 2–3× günstiger als Kimi (Listenpreis, rund CHF 0.001 pro Produkt).",
+     "vorschlag": "Ja, auf «Developer» stellen und ein Monatslimit von 20 USD setzen. Ich ändere nichts am Code; die Schlüssel bleiben dieselben.",
+     "schritte": [
+      "https://console.groq.com/settings/billing öffnen (mit dem Konto, in dem die Schlüssel 1, 2, 4 und 5 liegen; unter «Settings → Organization» muss die Organisations-ID auf `…s9vb` enden).",
+      "«Upgrade» wählen, Zahlungsmittel eintragen (Kreditkarte oder SEPA).",
+      "Unter «Settings → Limits» ein **Spend Limit** setzen (Vorschlag 20 USD pro Monat).",
+      "Unten auf dieser Karte «Ja, umstellen» antippen. Ich messe danach selbst, ob die Limits gestiegen sind."
+     ],
+     "links": [
+      {
+       "label": "Groq Abrechnung",
+       "url": "https://console.groq.com/settings/billing"
+      },
+      {
+       "label": "Groq Bedingungen (AUP)",
+       "url": "https://console.groq.com/docs/legal/ai-policy"
+      }
+     ],
+     "antworten": [
+      {
+       "wert": "ja",
+       "label": "Ja, umstellen"
+      },
+      {
+       "wert": "spaeter",
+       "label": "Später"
+      },
+      {
+       "wert": "nein",
+       "label": "Nein, bei Kimi bleiben"
+      }
+     ],
+     "danach": "Die Ampel «GROQ-SCHLÜSSEL» zeigt den bezahlten Tarif (Probe angenommen), die Kopfzeilen nennen 500'000 Anfragen pro Tag statt 1'000. Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert."
+    },
+    {
+     "id": "etsy_zahlung_22_12",
+     "titel": "Etsy-Rechnung CHF 1.26 bezahlen",
+     "warum": "Sonst sperrt Etsy das Konto (Frist 22.12.).",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC oder Handy im Browser https://www.etsy.com/your/account/billing öffnen (anmelden) und prüfen, ob die NEUE Kreditkarte (seit 13.10.) hinterlegt ist; sonst «Update your card on file» und die neue Karte eintragen.",
+      "https://www.etsy.com/your/bill/payments öffnen (Etsy-Mail-Link). Alternativ: Shop Manager → Finances → Payment account.",
+      "Unter «Amount due» auf «Pay now» tippen, den Betrag (CHF 1.26) wählen, die Zahlart wählen, «Submit Payment» antippen.",
+      "Fragt die Bank nach einer Bestätigung (Banking-App/SMS), bestätigen.",
+      "Optional: Autobilling aktivieren, dann zieht Etsy offene Beträge am 1. des Monats selbst ab (Hilfe: «enroll in autobilling»)."
+     ],
+     "einfuege": [],
+     "danach": "Sitzung: Gmail-Suche from:etsy.com seit 06.12. (Zahlungsbestätigung, keine neue «WICHTIG»-Mail); Betreiber sieht «Amount due 0»."
+    },
+    {
+     "id": "pr3331",
+     "titel": "Google-Schaufenster (PR #3331) mergen",
+     "warum": "Ändert nur Regeldatei, Tests und Doku; wirkt erst nach «aufnehmen» (bis 196 Randprodukte verlassen den Google-Kanal, 87 mit Besuchen kommen zurück). **Ich habe den Zweig schon auf den Stand von main gebracht; PR #3336 (alter Zeitbomben-Fix) habe ich geschlossen, weil main ihn selbst behoben hat.** Frist 27.12.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "https://github.com/allengchour-glitch/aban-news-landing/pull/3331 öffnen und ganz nach unten scrollen.",
+      "Prüfpunkt «tests» muss grün sein (die drei «Workers Builds …» dürfen rot sein, sie sind auch auf main rot). Ist er noch gelb: 5 Minuten warten.",
+      "«Ready for review» antippen, dann «Merge pull request» und «Confirm merge»."
+     ],
+     "einfuege": [],
+     "danach": "Ich prüfe, dass der PR gemergt ist, die Aktion gmc-schaufenster erfolgreich läuft (höchstens 78'000 Varianten) und messe am 17.12. die Besuche der zurückgeholten Produkte.",
+     "links": [
+      {
+       "label": "PR #3331",
+       "url": "https://github.com/allengchour-glitch/aban-news-landing/pull/3331"
+      }
+     ]
+    },
+    {
+     "id": "index_runde_8",
+     "titel": "Google-Index: 10 Seiten beantragen (Runde 8)",
+     "dauer": "10 Min.",
+     "art": "klick",
+     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis, die nächste Runde nimmt sie nicht noch einmal.",
+     "schritte": [
+      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
+      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+     ],
+     "links": [
+      {
+       "label": "1. Klemmbausteine-Weihnachtsratgeber",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=cil4tM06qwIPnD-Ah3mHgQ&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "2. Satin-Kleider",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=oDxqO6WaiTgpjMGktiKd7Q&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "3. Geschenkideen",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ifx4tqkYEQ_vHALX1ZUe7Q&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "4. Herrenuhr-Guide",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=YAjqSMXFCqFXgvf8NkVqPA&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "5. Winterjacken",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=E0NPfU0eWlHFtuRv0eRKQA&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "6. Herren-Jeans Loose",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=vVDhvnmXNcWYUhva1ap7Pw&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "7. Smartwatches",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=TS9SrvmINr3AOc1XPFB6qQ&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "8. Hoodies-Ratgeber",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=w9g8ak_xrnv7CR3c9AKrcA&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "9. Rizinusöl",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=a3heQ--Mx3hJXdDfFPPOUg&utm_medium=link&utm_source=api"
+      },
+      {
+       "label": "10. Halskrausen",
+       "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=oMw732Muq5NUKrHuyJlPow&utm_medium=link&utm_source=api"
+      }
+     ],
+     "danach": "Nachmessung am 09.12. (Index-Status der zehn Seiten)."
+    },
+    {
+     "id": "meta_identitaet",
+     "titel": "Meta: Identitätsprüfung des Werbekontos",
+     "warum": "Ohne sie liefert keine Meta-Anzeige aus (Werbetest CHF 100, Konto 1009159934884793).",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am Handy im Browser mit dem Facebook-Login anmelden, dem das Werbekonto «Luxestyle.ch» (1009159934884793) gehört, dann öffnen: https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio . Erwartet: Seite «Autorisierungen und Verifizierungen». Wirkt sie abgeschnitten: Browser-Menü «Desktop-Website» oder PC nehmen (Meta verlangt die Verifizierung teils am Computer).",
+      "Das Werbekonto «Luxestyle.ch» wählen und den Status lesen: «Wird überprüft», «Verifizierung erfolgreich», «Weitere Informationen erforderlich», «Verifizierung nicht erfolgreich» oder nur die Schaltfläche «Verifizierung starten».",
+      "«Wird überprüft»: nichts tun, nichts nochmals einreichen. Meta aktualisiert normalerweise innerhalb von 2 Werktagen (spätestens Di 08.12.). Weiter mit Schritt 6.",
+      "Nur «Verifizierung starten»: antippen, «Dich selbst verifizieren» wählen (Einzelunternehmen ohne Handelsregister = Person), Land «Schweiz», Ausweisart wählen, Ausweisfoto hochladen, «Senden». Name/Adresse müssen genau zum Ausweis passen. Captcha oder Code per SMS/Anruf ausführen, falls verlangt. «Eine Organisation verifizieren» nur, wenn Firmenunterlagen vorliegen.",
+      "«Weitere Informationen erforderlich» oder «nicht erfolgreich»: die Erklärung im Status lesen, das Problem beheben (meist Name/Adresse passen nicht zum Ausweis, Foto unleserlich) und neu einreichen; dieselben Angaben unverändert nochmals zu senden ändert meist nichts. Hilfe: https://www.facebook.com/business/help/1002318563746662/",
+      "Der Sitzung schreiben: «Meta verifiziert» (Status «Verifizierung erfolgreich») oder den Status-Wortlaut mit Einreichdatum bzw. Screenshot. Die Sitzung macht dann genau einen Anzeigen-Versuch.",
+      "Alternativer Einstieg nur am Computer: Werbeanzeigenmanager -> Werbeeinstellungen -> «Verifizierungen und Werbetransparenz»: https://adsmanager.facebook.com/adsmanager/manage/advertising_settings/beneficiary_payer"
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Meta verifiziert   (oder: Meta Status: <Wortlaut>, eingereicht am <TT.MM.>)"
+      }
+     ],
+     "danach": "Betreiber-Wort oder Status-Screenshot; danach list_meta_ads zeigt in Gruppe 120254915757720202 die neue Anzeige (nach dem Einschalten ACTIVE), preview_meta_ad rendert sie, meta_campaign_insights (heute) zeigt nach 2-3 h Impressionen > 0, …"
+    },
+    {
+     "id": "keepalive_routine",
+     "titel": "Stunden-Routine wieder einschalten",
+     "warum": "Steht seit 26.10. auf AUS; sie startet tote Prozesse nach einem Neustart.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am Handy oder PC https://claude.ai/code/routines öffnen (mit dem Konto angemeldet, das die Routinen angelegt hat).",
+      "In der Liste die Routine «LuxeStyle Aufseher-Keepalive (stündlich) — Grind AN seit 01.10. (4 Runner, Grow aktiv)» antippen (steht auf pausiert/aus).",
+      "Oben auf der Detailseite den Ein/Aus-Schalter einschalten (laut Claude-Doku: «on/off switch at the top of the page to pause or resume the schedule»).",
+      "Prüfen: Die Seite zeigt wieder einen nächsten Lauf (Minute :07 der nächsten Stunde)."
+     ],
+     "einfuege": [],
+     "danach": "Sitzung: get_trigger trig_01Uy3zVefXbzCZn9Dr2qvkwh zeigt enabled true und next_run_at in der Zukunft; nach der nächsten vollen Stunde last_fired_at jünger als 26.10. (Commit-Autor luxe-keepalive im git log)."
+    },
+    {
+     "id": "kaufmessung",
+     "titel": "Kaufmessung einbauen (eigenes Pixel)",
+     "warum": "Google Ads und GA4 sehen heute keinen einzigen Kauf (0 in 28 Tagen). Ein eingefügtes Pixel behebt beides, ist mit einem Klick («Trennen») rückgängig und ändert weder Theme noch Google-Konten.",
+     "dauer": "10 Min.",
+     "art": "klick",
+     "schritte": [
+      "Entscheid (Standard: JA zu Weg B, dem eigenen Pixel). Gründe: ein Einfügen, mit einem Klick («Trennen») rückgängig, ändert weder Theme noch Google-Konten und behebt GA4 UND «Kauf» zugleich; bei 3 Käufen pro 7 Tage zählt jede Bestellung. Weg A (Verkaufskanäle > Google & YouTube mit dem Ads-Konto 719-826-3241 neu verbinden) ist Shopifys eigener Weg, setzt aber voraus, dass das Google-Konto der App Administrator von 719-826-3241 ist (nicht gemessen), stellt die App von AW-18174567886 um (Folgen für die Merchant-Center-/Feed-Verknüpfung nicht gemessen) und sendet GA4 nichts, solange GA4 nicht zusätzlich in der App verbunden wird. Weg A nur nehmen, wenn Weg B im Echtkauf scheitert.",
+      "Vorher prüfen (1 Minute, schützt vor Doppelzählung): Shopify-Admin > Verkaufskanäle > Google & YouTube > Einstellungen, Abschnitt zu Google Analytics. Ist dort eine Property verbunden, melde es mir und ändere nichts. Ist nichts verbunden (so gemessen), verbinde GA4 dort NICHT: Klick 1 der Anleitung vom 05.12. entfällt wegen dieses Pixels.",
+      "Öffne https://admin.shopify.com/store/au3j0y-hq/settings/customer_events (Menü: Einstellungen > Kundenereignisse), am besten am PC. Sichtbar: die Reiter «Partner-Pixel» und «Eigene Pixel». Im Reiter «Eigene Pixel» nachsehen: Gibt es dort schon ein Pixel mit Google-, GA4- oder gtag-Code (per API nicht lesbar, nicht gemessen)? Dann KEIN zweites anlegen, sondern es mir melden.",
+      "Auf «Eigenes Pixel hinzufügen» tippen, als Namen LuxeStyle Kaufmessung eintragen, «Pixel hinzufügen» bestätigen.",
+      "Im Code-Feld alles Vorhandene löschen und den Einfüge-Text dieser Karte vollständig einfügen (alles markieren, kopieren, kein Zeichen ändern). Den Bereich «Kundendatenschutz» NICHT ändern (Standard bleibt).",
+      "Oben rechts «Speichern», danach «Verbinden». Sichtbar danach: beim Pixel LuxeStyle Kaufmessung der Status «Verbunden».",
+      "Test ohne Bestellung: auf Handy oder PC https://luxestyle.ch/?lxtest=1 öffnen und 10 Sekunden warten. Dann in Google Analytics (Property luxestyle) Berichte > Echtzeit öffnen (https://analytics.google.com/analytics/web/#/p561291627/realtime/overview), Karte «Ereignisanzahl nach Ereignisname»: lx_pixel_test muss mit 1 erscheinen (bis 1 Minute Verzögerung; alternativ Verwalten > DebugView). Erscheint nichts: Status «Verbunden» prüfen, Werbeblocker ausschalten, dann mir melden.",
+      "Mir «Kaufmessung verbunden» schreiben. Mehr musst du nicht tun: Ich prüfe lesend, sobald die nächste echte Bestellung eintrifft, und melde, ob sie in GA4 und im Ads-Konto angekommen ist (Rückweg jederzeit: Pixel > «Trennen»)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "/* LuxeStyle Kaufmessung v1 (Stand 06.12.2026)\n   Wo: Shopify-Admin > Einstellungen > Kundenereignisse > Eigene Pixel > Pixel hinzufuegen\n   Was: sendet NUR den abgeschlossenen Kauf (checkout_completed) an\n        1) Google Analytics 4: Ereignis \"purchase\" an G-YJXJVC5KRX (Datenstrom luxestyle.ch)\n        2) Google Ads: Conversion \"Kauf\" an AW-18193126949/FqGnCJOgvJodEKWslOND (Konto 719-826-3241)\n   Bewusst NICHT enthalten: page_view, view_item, add_to_cart, begin_checkout. Die Google-App liefert die\n   Seitenaufrufe schon; die Pixel-Sandbox hat keine Cookies, jede dort gesendete Seite waere in GA4 eine neue Sitzung.\n   Doppelzaehlschutz: transaction_id = Shopify-Bestell-ID (GA4 und Google Ads erkennen denselben Kauf wieder).\n   Aus-Schalter: Kundenereignisse > dieses Pixel > \"Trennen\". Der Code bleibt gespeichert. */\n\nconst GA4_ID = 'G-YJXJVC5KRX';\nconst ADS_ID = 'AW-18193126949';\nconst ADS_LABEL = 'FqGnCJOgvJodEKWslOND';\nconst GA4_SENDEN = true;   // false = GA4 aus\nconst ADS_SENDEN = true;   // false = Google Ads aus (z. B. wenn der Kauf spaeter aus GA4 in Google Ads importiert wird)\nconst LOG = false;         // true = jede gesendete Nutzlast in die Browser-Konsole schreiben (nur zum Testen)\nconst SITE = 'https://luxestyle.ch';\n\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() { window.dataLayer.push(arguments); }\n\n// gtag.js laden (Shopify-Umschreibung von <script src=...>, siehe Hilfe \"Creating custom pixel code\")\nconst skript = document.createElement('script');\nskript.async = true;\nskript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;\ndocument.head.appendChild(skript);\n\ngtag('js', new Date());\n// Shopify startet dieses Pixel nur, wo die Einstellung \"Kundendatenschutz\" es erlaubt (CH: ohne Einwilligung; LI/EWR: erst nach Zustimmung).\ngtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });\n\nfunction zahl(m) {\n  const v = (m !== null && typeof m === 'object') ? m.amount : m;\n  const n = Number(v);\n  return isFinite(n) ? n : 0;\n}\nfunction rund(n) { return Math.round(n * 100) / 100; }\nfunction ziffern(id) { return String(id === undefined || id === null ? '' : id).replace(/^gid:\\/\\/shopify\\/[A-Za-z]+\\//, ''); }\nasync function cookie(name) {\n  try { const v = await browser.cookie.get(name); return v ? String(v) : ''; } catch (e) { return ''; }\n}\n// _ga = \"GA1.1.<zahl>.<zahl>\"  ->  client_id \"<zahl>.<zahl>\" (so bleibt der Kauf beim bekannten GA4-Nutzer)\nfunction gaKlient(c) { const t = String(c || '').split('.'); return t.length >= 4 ? t[2] + '.' + t[3] : ''; }\n// _gcl_aw = \"GCL.<sekunden>.<gclid>\"; nur Klicks der letzten 30 Tage (= Rueckschaufenster der Aktion \"Kauf\")\nfunction gclidAusCookie(c) {\n  const t = String(c || '').split('.');\n  if (t.length < 3 || t[0] !== 'GCL') return '';\n  const alterSek = Date.now() / 1000 - Number(t[1]);\n  return (alterSek >= 0 && alterSek <= 30 * 86400) ? t.slice(2).join('.') : '';\n}\nfunction melde(was, nutzlast) { if (LOG) console.log('LX Kaufmessung', was, JSON.stringify(nutzlast)); }\n\nanalytics.subscribe('checkout_completed', async (event) => {\n  try {\n    const co = event && event.data && event.data.checkout;\n    if (!co) return;\n    const bestellId = ziffern((co.order && co.order.id) || co.token || event.id);\n    const waehrung = co.currencyCode || (co.totalPrice && co.totalPrice.currencyCode) || 'CHF';\n    const versand = zahl(co.shippingLine && co.shippingLine.price);\n    const steuer = zahl(co.totalTax);\n    const gesamt = zahl(co.totalPrice);\n    const wert = rund(co.subtotalPrice ? zahl(co.subtotalPrice) : Math.max(0, gesamt - versand - steuer)); // ohne Versand, ohne Steuer\n    if (!bestellId || !(wert > 0)) { melde('uebersprungen', { bestellId: bestellId, wert: wert }); return; }\n\n    const marke = 'lx_kauf_' + bestellId;\n    let schon = false;\n    try { schon = !!(await browser.localStorage.getItem(marke)); } catch (e) {}\n    if (schon) return;\n\n    const positionen = (co.lineItems || []).map((li, i) => {\n      const v = (li && li.variant) || {};\n      const p = v.product || {};\n      const menge = Math.max(1, Number(li && li.quantity) || 1);\n      const zeile = zahl(li && li.finalLinePrice);   // nach Rabatt, ganze Zeile\n      const o = {\n        item_id: 'shopify_ZZ_' + ziffern(p.id) + '_' + ziffern(v.id),   // gleiche Kennung wie im Google-Merchant-Feed\n        item_name: p.title || (li && li.title) || '',\n        price: zeile > 0 ? rund(zeile / menge) : rund(zahl(v.price)),\n        quantity: menge,\n        index: i\n      };\n      if (v.title && v.title !== 'Default Title') o.item_variant = v.title;\n      if (p.type) o.item_category = p.type;\n      return o;\n    });\n    const kupon = (co.discountApplications || []).map((d) => d && d.title).filter(Boolean).join(',').slice(0, 100);\n    const neu = co.order && co.order.customer ? co.order.customer.isFirstOrder : null;\n\n    const klient = gaKlient(await cookie('_ga'));\n    const gclid = gclidAusCookie(await cookie('_gcl_aw'));\n\n    if (GA4_SENDEN) {\n      const konfig = {\n        send_page_view: false,\n        page_title: 'Bestellung abgeschlossen',\n        page_location: SITE + '/bestellung-abgeschlossen' + (gclid ? '?gclid=' + encodeURIComponent(gclid) : '')\n      };\n      if (klient) konfig.client_id = klient;\n      const kauf = { send_to: GA4_ID, transaction_id: bestellId, value: wert, currency: waehrung, tax: rund(steuer), shipping: rund(versand), items: positionen };\n      if (kupon) kauf.coupon = kupon;\n      if (neu === true || neu === false) kauf.customer_type = neu ? 'new' : 'returning';\n      gtag('config', GA4_ID, konfig);\n      gtag('event', 'purchase', kauf);\n      melde('GA4 purchase', kauf);\n    }\n    if (ADS_SENDEN) {\n      const conv = { send_to: ADS_ID + '/' + ADS_LABEL, value: wert, currency: waehrung, transaction_id: bestellId };\n      if (neu === true || neu === false) conv.new_customer = neu;\n      gtag('config', ADS_ID, { send_page_view: false });\n      gtag('event', 'conversion', conv);\n      melde('Ads conversion', conv);\n    }\n    try { await browser.localStorage.setItem(marke, String(Date.now())); } catch (e) {}\n  } catch (fehler) {\n    console.error('LX Kaufmessung: Fehler', fehler);\n  }\n});\n\n// Selbsttest ohne Bestellung: nur Aufrufe mit ?lxtest=1 in der Adresse senden ein GA4-Testereignis (Admin > DebugView).\nanalytics.subscribe('page_viewed', (event) => {\n  try {\n    const q = (event && event.context && event.context.document && event.context.document.location && event.context.document.location.search) || '';\n    if (!/[?&]lxtest=1(&|$)/.test(q)) return;\n    gtag('config', GA4_ID, { send_page_view: false, debug_mode: true, page_location: SITE + '/lxtest', page_title: 'LX Pixel-Test' });\n    gtag('event', 'lx_pixel_test', { send_to: GA4_ID, debug_mode: true, pixel_version: 'kaufmessung-v1' });\n    melde('Testereignis lx_pixel_test', {});\n  } catch (fehler) {\n    console.error('LX Kaufmessung (Test): Fehler', fehler);\n  }\n});"
+      }
+     ],
+     "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
+    },
+    {
+     "id": "youtube_conversion_primaer",
+     "titel": "Google Ads: YouTube-Abos nicht als Kauf zählen",
+     "warum": "Eine Aktion steht noch auf «primär» und verfälscht die Berichte (Klick 1 war nur halb erledigt).",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC (am Handy: Browser-Menü «Desktop-Website») https://ads.google.com/aw/conversions?__c=7198263241 öffnen; öffnet sich das Konto nicht direkt: https://ads.google.com und das Konto 719-826-3241 wählen.",
+      "Linkes Menü «Ziele» (in der Hilfe «Zielvorhaben») -> «Conversions» -> «Zusammenfassung».",
+      "In der Tabelle das Ziel mit der Aktion «YouTube channel subscriptions» suchen und «Ziel bearbeiten» (bzw. die Aktion antippen und «Einstellungen bearbeiten») wählen.",
+      "Bei «Optimierung der Conversion-Aktion» (älter «Ziel- und Aktionsoptimierung») von «Primär» auf «Sekundär (nur beobachten)» stellen, danach «Fertig» und «Speichern».",
+      "Kontrolle: in der Zusammenfassung zeigt «YouTube channel subscriptions» in der Spalte «Primäre Aktion» «Nein», «Kauf» weiterhin «Ja». «YouTube follow-on views» ist schon sekundär: nichts tun."
+     ],
+     "einfuege": [],
+     "danach": "google_ads_query FROM conversion_action: include_in_conversions_metric = false für 7704161997, «Kauf» (7840141331) bleibt true."
+    },
+    {
+     "id": "gsc_antrag_geschenkkarten",
+     "titel": "Google-Index: 4 Geschenkkarten-Seiten beantragen",
+     "warum": "Geschenkkarten und Last-Minute-Ideen sind bis etwa 24.12. verkaufsrelevant.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am Handy oder PC https://search.google.com/search-console öffnen und mit dem Google-Konto anmelden, dem die Property luxestyle.ch gehört.",
+      "Den ersten der vier Direktlinks aus dem Kasten unten öffnen (er zeigt die URL-Prüfung der Seite pages/geschenkkarte-schweiz). Geht ein Link nicht: im Suchfeld oben die Adresse der Seite einfügen und Enter (Hilfe: «Prüfen Sie die Seiten-URL»).",
+      "Auf der Prüfergebnisseite lesen, was bei «Seitenindexierung» steht (erwartet: «Gefunden – zurzeit nicht indexiert» oder «URL ist Google nicht bekannt»).",
+      "«Indexierung beantragen» antippen und warten, bis der Live-Test fertig ist (1–2 Minuten). Erwartet: «Indexierung beantragt». Kommt «Kontingent überschritten» oder eine Fehlermeldung: STOPP, nicht wiederholen, im Chat melden.",
+      "Dasselbe mit den drei übrigen Links (nur diese 4 URLs, nicht mehr)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "https://luxestyle.ch/pages/geschenkkarte-schweiz\nhttps://luxestyle.ch/pages/last-minute-geschenkideen-2026\nhttps://luxestyle.ch/products/luxestyle-gutschein\nhttps://luxestyle.ch/pages/warm-durch-den-winter\n\nDirektlinks zur URL-Prüfung (Reihenfolge wie oben):\nhttps://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=GynOpI4-nKNPU_bAdsemZw\nhttps://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=3KtboMs_S29IJYCtupe2nQ\nhttps://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=vH6TADsVkulgpOmHJolsiQ\nhttps://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Dbdh_mvjSq9zZv9H80pEDA"
+      }
+     ],
+     "danach": "Sitzung: OpenSEO inspect_urls nach 1–3 Tagen für dieselben 4 URLs (coverageState wechselt von «Gefunden – zurzeit nicht indexiert»/«URL ist Google nicht bekannt» auf indexiert); die 4 URLs werden in dropship/_gsc_index_angefragt.tsv eingetragen; Erinnerung …"
+    }
+   ]
+  },
+  {
+   "titel": "Diese Woche",
+   "hinweis": "Wichtig, aber nicht eilig.",
+   "items": [
+    {
+     "id": "ausgleichskasse_uid",
+     "titel": "UID bei der Ausgleichskasse Bern anfragen (Gmail-Entwurf senden)",
+     "warum": "Vertrauen und TikTok-Verifizierung; Unterlagenfrist 31.01.2027.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Brief der Ausgleichskasse Bern vom 09.07.2026 hervorholen; Aktenzeichen/Kundennummer und Absender-Stelle notieren.",
+      "In Gmail «Entwürfe» öffnen und den Entwurf «Frage zur Anmeldung als Selbständigerwerbender (zwei Online-Tätigkeiten)» antippen.",
+      "[Vorname Nachname] und [Adresse] ersetzen; die Zeile «Hinweis (vor dem Senden löschen) …» ganz unten löschen; das Aktenzeichen aus dem Brief in die erste Zeile setzen. Hat die Ausgleichskasse dich schon angemeldet: «möchte mich anmelden» durch «habe Ihren Brief vom 09.07.2026 erhalten» ersetzen.",
+      "Den Zusatzsatz aus dem Kasten unten ans Ende der Mail setzen (UID-Meldung ans BFS).",
+      "Empfängeradresse von https://www.akbern.ch/de/AHV-21/Kontakt/Kontakt.html (Seite «Kontakt» der Ausgleichskasse Bern) übernehmen und senden.",
+      "Verlangt die Ausgleichskasse das Formular: https://www.akbern.ch/de/Versicherungen/AHV-Beitrage/Selbstandigerwerbende/Selbstaendigerwerbende.html öffnen, ganz unten «318.146 – Antrag Selbständigerwerbende» ausfüllen und zurückschicken.",
+      "Sobald die Ausgleichskasse die Anmeldung bestätigt: Bestätigung mit dem zweiten Text unten an uid@bfs.admin.ch senden (BFS-Empfehlung vom 30.11.; beschleunigt die Zuteilung). Die UID kommt per Brief."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Zusatzsatz für die Ausgleichskasse: Bitte melden Sie meine Anmeldung auch dem Bundesamt für Statistik (UID-Register), damit mir die UID zugeteilt wird.\n\nMail an das BFS (uid@bfs.admin.ch), Betreff: Ticket 982485 – Anmeldebestätigung Ausgleichskasse. Text: Guten Tag, wie von Ihnen am 30.11. empfohlen, sende ich Ihnen die Anmeldebestätigung der Ausgleichskasse des Kantons Bern (Anhang). Bitte weisen Sie mir die UID zu. Freundliche Grüsse [Name]"
+      }
+     ],
+     "danach": "Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf Antwort der Ausgleichskasse bzw. UID-Brief; Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID»."
+    },
+    {
+     "id": "autopilot_region_schweiz",
+     "titel": "Shop-Autopilot: Region auf «Schweiz» stellen",
+     "warum": "Steht auf «Alle Regionen»; Messung am 09.12.",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "https://admin.shopify.com/store/au3j0y-hq öffnen -> linkes Menü «Growth» -> «Autopilot».",
+      "Abschnitt «Guardrails»: Zeile Regionen (Target regions) lesen.",
+      "Steht «Alle Regionen»: «Edit» -> «Schweiz» (Liechtenstein dazu, falls wählbar) -> «Save». Erwartet: die Zeile zeigt danach «Schweiz». Steht schon «Schweiz»: nichts ändern.",
+      "Screenshot der Guardrails-Zeile an die Sitzung."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Autopilot Region = <Schweiz / Schweiz + Liechtenstein / Alle Regionen>"
+      }
+     ],
+     "danach": "Betreiber-Screenshot der Guardrails (Admin-API liefert den Autopiloten nicht); 09.12. Nachmessung Kanal «Shop»."
+    },
+    {
+     "id": "autopilot_region_cac",
+     "titel": "Shop-Autopilot: CAC-Vorschlag beantworten",
+     "warum": "Vorschlag 12 → 16 (Zielbestellwert 35) wartet auf Antwort.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Nur nach einem Ja: https://admin.shopify.com/store/au3j0y-hq öffnen -> «Growth» -> «Autopilot».",
+      "Abschnitt «Guardrails» -> «Edit».",
+      "CAC von 12.00 auf 16.00 und Ziel-ROAS von 3x auf 2.2 setzen (hat die Seite ein Feld für den Zielbestellwert: 35), «Save». Erwartet: die Zeile zeigt die neuen Werte; laufende Kampagnen bleiben, neue Taktiken nutzen sie.",
+      "Screenshot der Guardrails an die Sitzung; die Sitzung wendet die Stopp-Regel bei der Nachmessung an."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Autopilot gesetzt am <TT.MM.>: CAC = 16.00, Ziel-ROAS = 2.2"
+      }
+     ],
+     "danach": "Screenshot der Guardrails; 3 und 7 Tage später ShopifyQL sales_channel «Shop» (Bestellungen, Umsatz) und Ausgaben/ROAS aus dem Autopilot-Screenshot; Stopp-Regel anwenden."
+    },
+    {
+     "id": "gemini_key",
+     "titel": "Gemini-Gratisschlüssel für die Text-KI (Alternative zu Groq «Developer»)",
+     "warum": "Nur nötig, wenn du bei Groq nicht aufrüstest; vor dem 14.12.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC oder Handy https://aistudio.google.com/apikey öffnen, mit einem Google-Konto anmelden, Nutzungsbedingungen akzeptieren.",
+      "Wichtig: ein NEUES Projekt ohne Abrechnung verwenden, nicht das Projekt mit dem Prepaid-Guthaben. «Create API key» antippen und «in new project» wählen (Beschriftung nicht aus der Hilfe belegt). Hat dein Google-Konto schon Cloud-Projekte, legt AI Studio keines automatisch an: dann in AI Studio Dashboard → Projects → «Import projects» ein neues, abrechnungsfreies Projekt holen (laut Hilfe braucht ein importiertes Projekt evtl. eine Verifizierung). KEINE Zahlungsart hinterlegen.",
+      "Den Schlüssel kopieren (beginnt mit AQ. oder AIza). Nirgends in den Chat einfügen.",
+      "In der Claude-App bzw. auf claude.ai bei dieser Sitzung oben in der Titelleiste das Menü der Cloud-Umgebung öffnen → «Edit» → Bereich für Umgebungsvariablen → zwei Einträge hinzufügen (Text unten) → speichern.",
+      "In AI Studio https://aistudio.google.com/rate-limit öffnen, die Tageslimite (RPD) für gemini-3.5-flash-lite ablesen und die Zahl in den Chat schreiben (die Hilfe nennt keine festen Werte).",
+      "Meldet die Sitzung später Fehler 401, im Chat melden: Ursache wäre der Schlüsseltyp «Authorization» (Forum), dann sucht die Sitzung die Lösung."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "GEMINI_API_KEY_TEXT = (hier den Schlüssel aus Schritt 3 einfügen)\nGEMINI_TEXT_MODEL = gemini-3.5-flash-lite"
+      }
+     ],
+     "danach": "Sitzung: env | grep -c GEMINI_API_KEY_TEXT = 1 (Wert nie anzeigen); Importer-Logs zeigen «Text via gemini-gratis»; /tmp/gemini_frei_leer.json fehlt oder trägt nur einen Tageslimit-Merker; node automation/groq_text_gemini_test.mjs grün; Ampel «GROQ-KONTINGENT» …"
+    },
+    {
+     "id": "qa_entscheide",
+     "titel": "Landeseiten-QA: fünf Entscheide",
+     "warum": "Elf Punkte, davon fünf brauchen dein Wort.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Du musst nur fünf Fragen beantworten, jeweils mit ja, nein oder dem Buchstaben. Die Standardvorschläge stehen unten und sind im Kopiertext schon eingetragen.",
+      "E1 Sterne: ja heisst: sichtbarer Herkunftshinweis am Bewertungs-Widget, Sterne für Google (aggregateRating) aus, bis 10 echte Käuferbewertungen vorliegen, und die ausgeblendeten 1–3-Sterne-Bewertungen wieder zeigen. Standard ja (Begründung im Punkt sterne_hinweis_entscheid).",
+      "E2 Personalisierungsware: rund 206 Artikel versprechen Name, Buchstaben, Foto oder Gravur, der Shop hat aber kein Eingabefeld, bisher 0 Bestellungen. A = diese Artikel in den Entwurf, B = Eingabefeld bauen (Projekt), C = Wunsch nach dem Kauf per Mail klären. Standard A. Achtung: das verkleinert den Katalog (dein Satz vom 14.09.), darum brauche ich dein Wort.",
+      "E3 Französischer Editor: ja nur, wenn jemand die 157 französischen Dialogtexte gegenliest (rechtlich relevante Bestätigungstexte), sonst nein. Standard nein, bis ein Gegenleser da ist.",
+      "E4 Gesperrte Selbst-gestalten-Produkte (Dad-Cap, Bügeltransfer, Magnet): ja heisst Entwurf mit Weiterleitung auf /collections/selbst-gestalten, bis die Druckdatei-Übergabe technisch bestätigt ist. Standard ja.",
+      "E8 Rizinus-Gewinnerseite: ja heisst: nur den Fehler 'Schwarz führt in Nicht verfügbar' beheben (automatisch auf eine verfügbare Ausführung wechseln), vorher und nachher im Echtlauf prüfen; der Rest der Seite bleibt. Standard ja.",
+      "Sende der Sitzung den Satz unten und ändere nur das Wort, wo du anders entscheidest."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "QA-Entscheide: 1 ja · 2 A · 3 nein · 4 ja · 8 ja"
+      }
+     ],
+     "danach": "Die Sitzung liest nach der Umsetzung zurück: E1 Hinweis und aggregateRating-Zeile im Live-Theme (Admin-API theme.files) und den Stand der 1–3-Sterne; E2 productsCount(tag:personalisierung-ohne-upload-0312 AND status:active) gleich 0; E4 beide Seiten DRAFT und …"
+    },
+    {
+     "id": "ek_deckel",
+     "titel": "Einkaufspreis-Obergrenze für CJ-Ware",
+     "warum": "40 Preis-Ausreisser, davon zehn Preisfehler.",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "Entscheide, ob es eine Obergrenze für den Einkaufspreis geben soll (Einstand inklusive Fracht, je Variante). Grund: CJ verlangt bei teurer Ware Vorauszahlung, und jede Bestellung braucht ohnehin deinen Klick in der CJ-Konsole.",
+      "Standardvorschlag: JA, CHF 150, nur für CJ-Ware (Schweizer Lager bleibt unberührt). Zahlen: 40 Treffer, 30 gingen neu in den Entwurf, 5 blieben aktiv (alle unter CHF 150), 3 sind schon Entwurf, 2 Schweizer-Lager-Artikel bleiben. Bei CHF 250 wären es nur 12 Treffer, bei CHF 400 nur 6.",
+      "Antworte der Sitzung im Chat mit einem dieser Sätze: «EK-Deckel 150 ja», «EK-Deckel 250 ja» oder «EK-Deckel nein» (den ersten kannst du unten kopieren).",
+      "Mehr ist nicht zu tun: Die Sitzung repariert zuerst die 10 Preisfehler, zeigt dir dann die Liste der Entwürfe und schreibt erst nach Sicherung."
+     ],
+     "einfuege": [],
+     "danach": "Nach dem Lauf liest die Sitzung PREIS-AUSREISSER.md neu (aktive Treffer sinken von 37 auf höchstens 7), zählt productsCount(query: tag:ek-deckel-0612 AND status:draft) = 30 und liest 5 Stichproben zurück (Status DRAFT, Tag gesetzt, Ledger-Eintrag)."
+    },
+    {
+     "id": "microsoft_pending",
+     "titel": "Microsoft-Ads-Konto steht auf «Pending»",
+     "warum": "CHF 100 einbezahlt, Kampagnen laufen noch nicht; Messung 12.12.",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC (am Handy: Browser-Menü «Desktop-Website») https://ads.microsoft.com öffnen, mit dem Microsoft-Login des Werbekontos anmelden, oben im Konto-Wähler «LuxeStyle» (G1203U3V) wählen. Erwartet: Startseite mit einem Hinweisbanner zum Kontostatus; Wortlaut notieren oder Screenshot.",
+      "Linkes Menü: auf «Billing» zeigen und «Payment methods» wählen. Erwartet: mindestens eine Zahlungsmethode mit Markierung «Primary». Fehlt jede: «Add card» -> Land der Rechnungsadresse -> Kartennummer, Ablaufdatum, Sicherheitscode, Name, Adresse -> «Save» (erste Karte wird automatisch primär).",
+      "Im Menü «Billing» die Seite mit Guthaben/Zahlungsverlauf öffnen (je nach Ansicht «Billing summary», «Payment history» oder «Add funds»): Sind die CHF 100 verbucht oder noch unterwegs? Zahlart und Datum notieren.",
+      "Sind Zahlungsmethode und Guthaben in Ordnung und das Konto bleibt über 10 Minuten danach «Pending»: Microsoft-Support kontaktieren (Hilfe-Symbol «?» oben rechts, oder https://go.microsoft.com/fwlink?LinkId=398371) und schreiben: Account G1203U3V (customer 254980113) stays Pending although payment method and CHF 100 funds are in place, please activate.",
+      "Optional: linkes Menü «Settings» -> «Account verifications»: steht dort «Not verified» oder «Action required» (nur bei ausgewählten Werbetreibenden vorhanden), dem Hinweis folgen und den Wortlaut melden.",
+      "Der Sitzung die Ergebnisse von Schritt 1-3 schreiben (Text unten ausfüllen)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Microsoft Konto G1203U3V: Banner = <Wortlaut>; Zahlungsmethode = <Karte / PayPal / Überweisung / keine>; Einzahlung CHF 100 am <TT.MM.> = <verbucht / unterwegs / nicht sichtbar>; Status jetzt = <Pending / Active>"
+      }
+     ],
+     "danach": "list_microsoft_accounts zeigt status ACTIVE (lifecycle Active); 1-2 h später microsoft_performance_report (heute) mit Zeilen > 0; Shopify-Messung Sa 12.12. und Sa 19.12. (Task 101)."
+    },
+    {
+     "id": "tiktok_neukonto_vertrag",
+     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
+     "warum": "Seit 67 Tagen «Vertrag offen», Guthaben 0.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
+      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
+      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
+      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
+      "Ohne Startwunsch: nichts tun."
+     ],
+     "einfuege": [],
+     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
+    },
+    {
+     "id": "bot_still",
+     "titel": "Hetzner-Agent «BOT STILL» seit 33 Tagen",
+     "warum": "Server prüfen und wiederbeleben (Agent ja, Wächter nein).",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Warte, bis die Sitzung «Aufträge entschärft» meldet (Eintrag bot_quittungen_13_laufend). Sonst startet der Server sofort 110 Pinterest- und 13 Storefront-Aufträge auf einmal.",
+      "Am PC (nicht am Handy, die Konsole braucht eine Tastatur) https://console.hetzner.com öffnen (ältere Notizen nennen console.hetzner.cloud) und anmelden (Code kommt per Mail).",
+      "Das Projekt öffnen und die Server-Liste ansehen: Stehen «luxestyle» und «ubuntu-4gb-nbg1-1» noch dort mit Status «Running»? Im Konto-Menü bei Rechnungen/Zahlungen nachsehen, ob eine offene Rechnung oder Sperre gemeldet ist. Ergebnis in den Chat (Server da/weg, Rechnung offen ja/nein). Ist der Server weg: hier aufhören.",
+      "Server anklicken → oben das Symbol «>_» (Console) öffnen → als «root» anmelden. Passwort unbekannt: im Server-Menü «Rescue» → «Root password» → «Reset root password»; das neue Passwort erscheint direkt in der Hetzner-Console (nicht in den Chat kopieren).",
+      "Die erste Zeile des Textes unten eintippen (holt das Skript), dann die zweite (Probelauf, ändert nichts). Ausgabe lesen: Wie voll ist «/»? Welche Timer? Fehler?",
+      "Zeigt der Probelauf keinen Abbruch: dritte Zeile eintippen (scharf). Das Skript schafft Platz, richtet den 10-Minuten-Notfall-Timer ein, schaltet die Timer an und wartet bis zu 150 Sekunden auf ein Ergebnis. Fehler «curl»: «https://» vor «raw» setzen und wiederholen.",
+      "Danach die vierte Zeile eintippen: schaltet den Wächter-Timer wieder ab (das Skript schaltet alle drei Dienste an; der Wächter würde die knappen CJ-Tagespunkte doppelt verbrauchen).",
+      "Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (server/token-setzen.sh)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "curl -fsSL -o /dev/shm/wb.sh raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh\nDRY=1 bash /dev/shm/wb.sh\nbash /dev/shm/wb.sh\nsystemctl disable --now luxe-waechter.timer"
+      }
+     ],
+     "danach": "In etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (git log --author=luxe-agent), auftraege/_puls.json letzter_lauf jünger als 2 h, erste Quittungen in auftraege/erledigt; Aufseher-Zeilen «BOT STILL» und «SERVER-PLATTE VOLL» verschwinden bzw. …"
+    },
+    {
+     "id": "trustpilot_land",
+     "titel": "Trustpilot: Land auf «Switzerland» stellen",
+     "warum": "Steht auf «United States».",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC oder Handy https://business.trustpilot.com öffnen und mit dem Konto anmelden, das das Profil beansprucht hat. (Im Papierkorb lag am 25.11. die Mail «Activate your Trustpilot account»; falls das Konto nie aktiviert wurde, zuerst aktivieren.)",
+      "Einstellungen → «Public profile settings» → «Profile page» (Direktlink: https://businessapp.b2b.trustpilot.com/company-settings).",
+      "Den Bereich mit den Kontaktdaten («Contact info») aufklappen und das Land bzw. den Markt auf «Switzerland» stellen.",
+      "«Save and publish» antippen.",
+      "Gibt es dort kein änderbares Länderfeld: den Text unten an den Trustpilot-Support schicken (https://help.trustpilot.com → «Contact us»)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Hello, our business profile luxestyle.ch (claimed in November 2026) shows 'United States' under Contact info. The business is run in Switzerland (Belp, canton of Bern) and sells to Switzerland and Liechtenstein only. Please change the listed country/market of the profile to Switzerland. Thank you."
+      }
+     ],
+     "danach": "Sitzung: Firecrawl-Scrape von https://www.trustpilot.com/review/luxestyle.ch; «Contact info» zeigt Switzerland/Schweiz (kann einige Stunden dauern)."
+    },
+    {
+     "id": "sterne_hinweis_entscheid",
+     "titel": "Sterne-Hinweis an importierten Bewertungen: ja/nein",
+     "warum": "Herkunftshinweis und aggregateRating für Google bis 10.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Entscheide drei Dinge: (1) Herkunftshinweis am Bewertungs-Widget («Bewertungen aus dem Lieferanten-Katalog, nicht von Kundinnen unseres Shops»), (2) Sterne im Google-Ergebnis (aggregateRating) ausschalten, bis 10 echte Käuferbewertungen da sind, (3) die ausgeblendeten 1–3-Sterne-Bewertungen wieder zeigen, damit der Hinweis keine Rosinenauswahl mit Etikett ist.",
+      "Standardvorschlag: (1) ja, (2) ja, (3) ja. Preis: die angezeigten Sterne sinken bei vielen Produkten von 5.0 auf etwa 3.3 bis 4.3 und die Google-Sterne verschwinden; Gewinn: kein Verstoss gegen Googles Review-Richtlinie und keine irreführende Auswahl (UWG). Stufe 3 (importierte Sterne ganz ausblenden) nein, ausser du willst keine Lieferantentexte zeigen.",
+      "Antworte der Sitzung im Chat mit dem Satz unten (ändere ja in nein, wo du anders entscheidest).",
+      "Danach baut die Sitzung zuerst den Hinweis (Wortlaut zum Gegenlesen vorgelegt) und schaltet die Sterne-Zeile ab; die 1–3-Sterne werden erst nach deinem Ja zu (3) sichtbar."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Sterne: Hinweis ja · aggregateRating aus ja · 1-3 Sterne wieder zeigen ja"
+      }
+     ],
+     "danach": "Die Sitzung liest product-information.liquid und product.json über die Admin-API zurück (Marke für den Hinweis, 'if false and' in der aggregateRating-Zeile), prüft per WebFetch auf zwei Produktseiten, dass der Hinweis steht und das JSON-LD kein …"
+    },
+    {
+     "id": "zweiter_tipp_kaufleiste",
+     "titel": "Kaufleiste am Handy: zweiter Tipp direkt in den Warenkorb?",
+     "warum": "Entscheid ja/nein.",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "schritte": [
+      "Frage: Soll am Handy der zweite Tipp auf die Kaufleiste die angezeigte Ausführung in den Warenkorb legen? Standardvorschlag: JA, mit der Ausführung im Knopftext.",
+      "Begründung: Ohne das kann eine Besucherin mit vorgewählter Ausführung die Leiste nie zum Einlegen bringen (sie springt immer wieder zur Auswahl); bei 77 Prozent Handy-Anteil ist das die einzige bekannte Sackgasse im Kaufweg.",
+      "Antworte der Sitzung im Chat mit dem Satz unten."
+     ],
+     "einfuege": [],
+     "danach": "Die Sitzung liest die Datei zurück (Marke), prüft im Echtbrowser mit pruefen_live.mjs, dass Tipp 1 zur Auswahl springt und Tipp 2 den Warenkorb von 0 auf 1 setzt, und dass die Gewinnerseite und Editor-Produkte unverändert bleiben."
+    },
+    {
+     "id": "hero_herrenuhr_frage",
+     "titel": "Startseite: Herrenuhr als zehnten Hero-Pin?",
+     "warum": "Platz 3 ist leer.",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "schritte": [
+      "Frage: Soll Platz 3 der Hero-Reihe (die gedraftete NIBOSI-Uhr) durch eine andere Herrenuhr ersetzt werden? Standardvorschlag: JA, wegen der Uhren-Bestellungen und der drei laufenden Uhren-Tests.",
+      "Die Sitzung wählt die Uhr nach den vier Kriterien (aktiv, CJ-geprüft, ohne Marken- oder Wasserversprechen, mit Bestellung) und zeigt dir den Namen vor dem Einbau.",
+      "Antworte der Sitzung im Chat mit dem Satz unten."
+     ],
+     "einfuege": [],
+     "danach": "Die Sitzung liest templates/index.json über die Admin-API zurück (9 Handles, alle ACTIVE) und prüft per WebFetch, dass die Reihe 'Trends entdecken' 9 Karten inklusive Uhr zeigt."
+    },
+    {
+     "id": "judgeme_anfrage_nach_lieferung",
+     "titel": "Judge.me: Bewertungsanfrage nach Lieferung einschalten",
+     "warum": "Nur 2 echte Bewertungen von 36 Käufern.",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "Judge.me öffnen > «Reviews» > «Review requests» > Reiter «Sent»: Datum der ersten gesendeten Anfrage notieren.",
+      "Nur wenn «Sent» leer ist: «Settings» > «Request scheduling» > «Timing» > «Domestic orders» > «Send requests for domestic orders» einschalten, Auslöser «Fulfilled», 21 «Days», «Save».",
+      "Das Ergebnis der Sitzung melden (Satz im Punkt judgeme_anfrage_unbestaetigt)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Judge.me Anfragen: Sent-Reiter hat ... Einträge, erste am ..."
+      }
+     ],
+     "danach": "Datum in dropship/_judgeme_anfrage_an.txt, echte_bewertungen_wache.py zeigt faellig_nach_anfrage über 0."
+    },
+    {
+     "id": "shopify_kasse_einstellungen",
+     "titel": "Shopify-Kasse: Trinkgeld aus, Crypto aus, TWINT nach vorn",
+     "warum": "Kleine Einstellungen mit Wirkung auf den Kauf.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Trinkgeld aus: Shopify-App am Handy > Menü > Einstellungen > Kasse (am Rechner https://admin.shopify.com/settings/checkout). Im Abschnitt «Tipping» den Schalter «Show tipping options at checkout» ausschalten, «Save» tippen. Es wirkt nach bis zu 30 Sekunden.",
+      "E-Mail-Marketing nicht vorauswählen: gleiche Seite, Abschnitt «Marketing opt-in»: «Email» einschalten (oder angehakt lassen), «Regions you choose» wählen, «Edit» tippen, KEINE Region auswählen, «Save». Danach ist das Häkchen nie vorausgewählt.",
+      "USDC: Einstellungen > Zahlungen > Abschnitt Shopify Payments > «Manage» > «More actions» > «Manage payment methods». Im Bereich «Crypto» «USDC» ausschalten. Findest du den Eintrag nicht, ist nichts zu tun.",
+      "TWINT an die erste Stelle: nicht machen (Standard nein). Es bräuchte eine zusätzliche App mit weiten Rechten für die Zahlarten-Reihenfolge; heute ist keine installiert. Die Sitzung schlägt vor, TWINT in der Kasse so zu lassen, wie Shopify es sortiert.",
+      "PayPal-Test (2 Minuten, nicht bezahlen): am Handy einen Artikel in den Warenkorb legen, «Zur Kasse», PayPal wählen bis die PayPal-Seite erscheint, dann abbrechen. Notiere, ob die PayPal-Seite lädt.",
+      "Schicke der Sitzung je einen Screenshot der Seite «Kasse» (Abschnitte Tipping und Marketing opt-in) und das Ergebnis des PayPal-Tests."
+     ],
+     "einfuege": [],
+     "danach": "Die Sitzung liest die Screenshots (Schalter Tipping aus, Marketing opt-in ohne Region) und prüft mit WebFetch auf /cart und per Admin-API paymentSettings, dass keine Zahlart verloren ging; die Schalter selbst sind per API nicht lesbar."
+    }
+   ]
+  },
+  {
+   "titel": "Später",
+   "items": [
+    {
+     "id": "spaeter",
+     "titel": "Alles Weitere (41 Punkte, ohne Zeitdruck)",
+     "dauer": "nach Lust",
+     "art": "klick",
+     "warum": "Nichts davon eilt. Ich erinnere rechtzeitig; die ausführlichen Schritte stehen in `dropship/BETREIBER-ANLEITUNG-0612.md`.",
+     "schritte": [
+      "Altes TikTok-Werbekonto 7646349875793182738 (Historie, Pixel) liegt im BC eines anderen Logins und ist nicht erreichbar",
+      "Shop-Autopilot: Region «Alle Regionen» statt Schweiz (Screenshot 05.12.) und ausstehende SEO-Aktion «Produkt-SEO verbessern» …",
+      "Chrome-Agent 02.12.: Microsoft Merchant Center, Bing AI Performance, Brave-Meldung (Schritte 2, 3, 6), kein Rücklauf",
+      "Microsoft Merchant Center: Store genehmigt, aber 0 aktive Produkte - «Nachsehen ab 29.11.» nie nachgemessen",
+      "TikTok-Pixel im neuen Werbekonto Luxestyle_adv",
+      "Search Console: 7 nicht indexierte Seiten ohne Indexierungsantrag (heute: 1 indexiert, 3 Anträge sinnvoll, 3 bewusst nicht)",
+      "ChatGPT-Business-Profil (Business Hub) beanspruchen — optional",
+      "Chrome-Agent-Nachtrag 03.12. (7 Lese-Schritte): auf 2 Handgriffe verkürzen (Abbruch-Mail prüfen, optional FR-Kasse)",
+      "Shopify: Werbe-Banner «Good/Critical» schliessen; App «SMART Checkout Rules» bei 0 Regeln deinstallieren",
+      "Klaviyo-Konto: Währung von USD auf CHF stellen (Sprache de-CH ist bei Klaviyo nicht wählbar)",
+      "Klaviyo: zweite Willkommens-Mail von Hand bauen (3 Tage Pause, Vorlage «Welcome T+3d · Discovery») und 2 Profile umhängen",
+      "Betreiber-PC «MSI» ist für Cloud-Sitzungen nicht erreichbar (Remote-Control-Ordner «not_available»)",
+      "PC: Windows-Aufgabe «LuxeMarketing» deaktivieren (ruft Skript vom eingefrorenen Altzweig auf)",
+      "Discord-Webhook aus der hängenden Sitzung «Weekly billing audit» löschen (statt neu erzeugen)",
+      "TikTok-Entwickler-Apps «luxe» und «LuxeStyle Publisher»: Secrets standen im Chat, abgelehnte App löschen bzw. Secret zurücksetzen",
+      "Shopify-Admin-Kleinklicks aus COWORK-BEFEHL-0312: Trinkgeld aus, Marketing-Vorauswahl aus, USDC aus (Rest später oder nie)",
+      "Zwei Aufträge für «Claude in Chrome» (02.12./03.12.) ohne Rücklauf: Standard nicht als Ganzes ausführen lassen",
+      "Hetzner-Wächter (luxe-waechter) steht seit 16.10. (51 Tage): Standard aus lassen, getrennt vom Agenten (bot_still)",
+      "75 offene PRs: nur den Dependabot-PR #3358 schliessen, den Rest liegen lassen",
+      "9 UV-/Ozon-Geräte mit der Aussage nur im Text: Kanalfrage (Klasse entscheidet am Titel)",
+      "Kassentest mit reiner Geschenkkarte am Handy (nicht bezahlen): was sieht die Kundin?",
+      "Rechtsurteil Hunde-P-Ketten (TSchV Art. 76): 7 Produkte aktiv (4 gemeldete plus 3)",
+      "Judge.me: Bewertungsanfragen nach Lieferung (Stand klären, Datenschutz-Absatz entscheiden)",
+      "Shop-App: 'Store gestalten' (Kollektionslisten, Logo, Hintergrundbild) und Screenshot 'Ineligible products'",
+      "Optional: Block E (Freunde-Aktion) in die Shopify-Bestellbestätigung einsetzen",
+      "Judge.me 'Review requests' nie bestätigt: 28 fällige Bestellungen, nur 2 echte Bewertungen von 36 Käufern",
+      "Judge.me: 119 Importer-Bewertungen nach dem Import-Stopp noch sichtbar, Entscheid 'ausblenden'",
+      "Baustein 'Sorglos shoppen: Geprüfte Angaben …' steht weiter in den Produkttexten (jetzt 55137)",
+      "93 veraltete FR-Übersetzungen: Entscheid Gemini-Textschlüssel / Translate & Adapt / Rückfall",
+      "Bild-Reels (aus Bildern gebautes Video): als Format ERLAUBT (ja); auf Instagram/Facebook weiter NEIN (Standard). Kein manueller …",
+      "TikTok-Bio-Link (anklickbares Feld «Links») nicht gesetzt: heute nicht setzbar (569 Follower statt 1'000; kein CH-Firmendokument …",
+      "Social-Vorlauf (Metricool 7 Tage voraus) seit 25.10. aus; Entscheid «rollierend weiter?» nie gegeben. Standard: NEIN, jetzt …",
+      "BigBuy: Eingang der Wallet-Auszahlung (Ticket HT60802, fällig bis 23.10.) ist nicht belegt — Betreiber muss Bank und BigBuy-Konto …",
+      "CJ-Erstattungen USD 70.75 (#1017 25.54, LX1046 35.54, LX1042 9.67) als erledigt gemeldet, aber nicht im CJ-Wallet — Eingang bei …",
+      "Spocket Pro (USD 59.99/Monat, 24 bei Jahreszahlung): Betreiber-Entscheid offen — Standardvorschlag NEIN",
+      "NEU gefunden: Fortura-Rechnungen 1041116 (CHF 216.20, fällig 02.08.) und 1051158 (CHF 24.30, fällig 09.11.) — Zahlstand nicht …",
+      "Sechs Entscheide mit Standard «nein»: Ricardo, local.ch, search.ch, Trusted Shops, Trustpilot-Sterne-Widget, US-Markt",
+      "ChatGPT: Testkauf in der ChatGPT-App (optional) und Business-Profil beanspruchen (optional)",
+      "COWORK-BEFEHL Punkte C-H (22.09.): E Absender-E-Mail offen, F und H3 erledigt, H4 Entscheid, C/D/G überholt oder nicht gemessen",
+      "Datenschutzerklärung nennt laufende Dienste nicht (Judge.me, Klaviyo, Clarity, TikTok-Pixel, UpPromote) und hat 25 ß",
+      "Mobilnummer des Betreibers steht in 6 Rechtstexten, die Kontaktseite sagt «keine Telefon-Hotline»"
+     ]
+    }
+   ]
+  }
+ ]
+}
