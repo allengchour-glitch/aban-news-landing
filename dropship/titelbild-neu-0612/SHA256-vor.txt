@@ -1,0 +1,10 @@
+b68370c0518405bdd67f44687cbe8b5c140c169c915ae9cb4c32d0a356fa0253  ./assets/luxe-edit.css
+02c8b94fa3a11907a6568017afd69d318033e3e602b8bef190744bc214aae809  ./assets/luxe-edit.js
+addd2c3f9f2b5cdd008612434ca4a4f1aa4a494bf31edbabba06f8d47563dacb  ./assets/luxe-scroll-hero.js
+96ed9496885490b36b943cf562d7572763d67a20bc82189bc77c0178f781af5a  ./layout/theme.liquid
+44fe7372bc0cf5207ba38c25c7f9b543a9fc76eb954bbdd91a5825d0ee5dd40b  ./locales/de.json
+862b113bdc832aafbedcee26afde987ab9812a8e5a629dc93319730dddb5b3fc  ./locales/en.default.json
+f0900924df0b6e045fa1e4289ef31165e97ad48cbdae0229b27d2776d61cea93  ./locales/fr.json
+e753f76ebbce124d274c90f023b8a3469efc135219bd2882f93d78f0ecd294ee  ./sections/luxe-edit-home.liquid
+ae33f3f770da2d5bf62f9e41d0b35806986521b9c4b28ce2a9f9c5623289cf73  ./snippets/meta-tags.liquid
+73c1b38243e1c612711ac7c43e2bf43636a004871656edfda6df7b6e630407df  ./templates/index.json
