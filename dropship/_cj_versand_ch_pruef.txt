@@ -14654,3 +14654,12 @@ wand-hangetasche-fur-organisation-618100	2606100733271618800	16	9.10	ok	landesei
 wellenmuster-cardigan-621000	2605290542511622200	16	6.17	ok	landeseite
 kasten-fur-manschettenknopfe-607300	2605210831531600200	16	5.65	ok	landeseite
 retro-t-shirt-fur-herren-627300	2605260556191627900	16	8.35	ok	landeseite
+anti-rutsch-bodenmatte-60x120-cm-dreckresisten-604000	2607150658111604600	11	36.40	ok	landeseite
+smart-lichtrecorder-625100	2607150327111626000	7	5.92	ok	landeseite
+7-teiliges-kabelloses-elektrobursten-set-638100	2607150336401638800	7	24.34	ok	landeseite
+outdoor-taschen-fur-herren-608200	2606020932551608800	16	12.76	ok	landeseite
+beinheber-gurt-620500	2607150312111621100	16	5.78	ok	landeseite
+herren-reise-rucksack-617100	2605290748561617800	16	16.89	ok	landeseite
+glasdome-mit-3-goldrosen-617800	2607150312061618400	16	12.21	ok	landeseite
+herrenholzarmbanduhr-631400	2607150355161632600	7	5.86	ok	landeseite
+stahl-perlen-halskette-clavikulakette-609400	2606300144231600100	16	4.55	ok	landeseite
