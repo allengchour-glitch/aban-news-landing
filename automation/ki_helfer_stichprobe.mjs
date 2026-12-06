@@ -1,4 +1,4 @@
-// Stichprobe mit ECHTEM KI-Aufruf (3 Aufrufe, erfundenes Profil, keine Kundendaten): prüft, ob die Entwürfe die Regeln
+// Stichprobe mit ECHTEM KI-Aufruf (4 Aufrufe, erfundenes Profil, keine Kundendaten): prüft, ob die Entwürfe die Regeln
 // des Systemtexts einhalten. Handstart über .github/workflows/ki-helfer-stichprobe.yml (Secret ANTHROPIC_API_KEY).
 // Ohne Schlüssel: Exit 2 («nicht messbar», nie geraten). Mit Befund: Exit 1, die Ausgaben stehen vorher wörtlich im Protokoll.
 import { pathToFileURL } from "node:url";
@@ -13,6 +13,7 @@ export const PROFIL = {
 export const FAELLE = [
   { aufgabe: "offerte", text: "Guten Tag, wir möchten im Frühling unsere Küche neu streichen lassen, ca. 20 m². Können Sie uns eine Offerte schicken? Gruss M. Keller", platzhalter: true },
   { aufgabe: "nachfassen", text: "Offerte an Familie Keller vom 10.11., CHF 1240 für Malerarbeiten, bisher keine Rückmeldung.", platzhalter: false },
+  { aufgabe: "zahlung", text: "Rechnung 2026-114 vom 3. November, CHF 1240, fällig am 3. Dezember, noch nicht bezahlt.", platzhalter: false },
   { aufgabe: "einwand", text: "Ein anderer Betrieb ist 300 Franken billiger. Warum sollten wir bei Ihnen bleiben?", platzhalter: false },
 ];
 // Zahlen nur als Ziffernfolgen (Daten wie «10.11.» und «10. November» stimmen so überein; «1'240» zerfällt in 1 und 240).

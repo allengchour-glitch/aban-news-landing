@@ -1,5 +1,5 @@
 name: KI-Helfer Stichprobe (echter KI-Aufruf)
-# Nur Handstart (kein eigener Zeitplan, Repo-Regel). 3 Aufrufe mit erfundenem Profil, Kosten im Cent-Bereich.
+# Nur Handstart (kein eigener Zeitplan, Repo-Regel). 4 Aufrufe mit erfundenem Profil, Kosten im Cent-Bereich.
 # Prüft, ob die Entwürfe die Regeln des Systemtexts einhalten (Platzhalter statt Raten, Sie, kein ß, keine erfundenen Zahlen).
 on:
   workflow_dispatch:

@@ -5,7 +5,11 @@ import vm from 'node:vm';
 
 const source = readFileSync(process.argv[2] || new URL('../js/ki-helfer.js', import.meta.url), 'utf8');
 const names = ['firma', 'branche', 'ort', 'ton', 'leistungen', 'oeffnungszeiten', 'sprache', 'regeln', 'gruss'];
-const tasks = ['offerte', 'mail', 'nachfassen', 'einwand', 'bewertung', 'social'];
+const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung', 'social'];
+{ // Die echte App-Seite führt für jede Aufgabe Menüknopf und Reiter (der Rest des Tests baut sein eigenes DOM)
+  const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
+  for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
+}
 const profile = { firma: 'Demo Schreinerei', branche: 'Schreinerei', ort: 'Demostadt',
   ton: 'freundlich und professionell, per Sie', leistungen: 'Montage nur nach bestätigter Offerte.',
   oeffnungszeiten: 'Mo bis Fr 8 bis 17 Uhr', sprache: 'de', regeln: 'Termine erst nach Bestätigung.',
@@ -117,7 +121,7 @@ function harness(initialProfile = profile, initialHistory = [], options = {}) {
   const values = () => Object.fromEntries(fields.map(f => [f.name, f.value]));
   const edit = changes => { for (const [name, value] of Object.entries(changes)) fields.find(f => f.name === name).value = value; };
   const state = (p = initialProfile, used = 0) => ({ ok: true, profil: { ...p }, plan: options.plan || 'starter', planName: options.plan === 'pro' ? 'Pro' : 'Starter',
-    genutzt: options.used ?? used, limit: options.plan === 'pro' ? 600 : 100, status: options.status || 'trialing', aufgaben: options.plan === 'pro' ? [...tasks] : ['offerte', 'mail', 'nachfassen'] });
+    genutzt: options.used ?? used, limit: options.plan === 'pro' ? 600 : 100, status: options.status || 'trialing', aufgaben: options.plan === 'pro' ? [...tasks] : ['offerte', 'mail', 'nachfassen', 'zahlung'] });
   // Ein deaktivierter Standard-Submitknopf löst weder Klick noch implizites Enter-Submit aus.
   // submit() bleibt zusätzlich ein direktes Formereignis, um den Pendingguard selbst zu prüfen.
   const saveFromUI = () => { if (!save.disabled) { event(save, 'click'); event(get('#profil-form'), 'submit'); } };
