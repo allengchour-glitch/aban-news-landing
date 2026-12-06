@@ -1880,3 +1880,15 @@ gid://shopify/Product/15522211692929	ok	Smart Mini Beamer – Kabelloses Heimkin
 gid://shopify/Product/15523182936449	ok	LED-Gesichtsgerät mit Rot- und Blaulicht
 gid://shopify/Product/15504081322369	ok	Akku-Elektroschrauber, multifunktional
 gid://shopify/Product/15508417839489	ok	Fotorucksack für Spiegelreflexkameras
+gid://shopify/Product/16655500378503	ok	Smartwatch mit Herzfrequenz- und SpO2-Messung
+gid://shopify/Product/16656658170247	ok	Magnetische Rennstrecke mit Auto – 68-Teile-Set
+gid://shopify/Product/15480160944513	ok	Smartwatch Sportmodell
+gid://shopify/Product/15481680527745	ok	Sternenprojektor
+gid://shopify/Product/15496536949121	ok	Akku-Überwachungskamera mit HD Nachtsicht
+gid://shopify/Product/15449130762625	ok	Magnetische PBT-Tastenkappen, hellgrün
+gid://shopify/Product/15449826165121	ok	Magnetischer 4-in-1-Ladegeraet
+gid://shopify/Product/15500254773633	ok	Haartrockner mit Mehrfachfunktionen
+gid://shopify/Product/15500259950977	ok	Baseus Swan 3-in-1 Wireless Ladestation
+gid://shopify/Product/15500438700417	ok	Luftkabel-Lader für Smartphone, Armband und Kopfhörer
+gid://shopify/Product/15480275108225	ok	C1S Tragbare Sportkamera 1080P HD
+gid://shopify/Product/15493367234945	ok	Outdoor Solar Powerbank für Mobiltelefone

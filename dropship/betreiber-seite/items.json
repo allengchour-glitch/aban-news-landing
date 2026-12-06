@@ -1,5 +1,5 @@
 {
- "stand": "06.12.2026 15:05 UTC",
+ "stand": "06.12.2026 15:00 UTC",
  "gruppen": [
   {
    "titel": "Heute",
@@ -63,13 +63,12 @@
     {
      "id": "pr3331",
      "titel": "Google-Schaufenster (PR #3331) mergen",
-     "warum": "Ändert nur Regeldatei, Tests und Doku; wirkt erst nach «aufnehmen» (bis 196 Randprodukte verlassen den Google-Kanal, 87 mit Besuchen kommen zurück). **Ich habe den Zweig schon auf den Stand von main gebracht; PR #3336 (alter Zeitbomben-Fix) habe ich geschlossen, weil main ihn selbst behoben hat.** Frist 27.12.",
-     "dauer": "2 Min.",
+     "warum": "Ändert nur Regeldatei, Tests und Doku; wirkt erst nach «aufnehmen» (bis 196 Randprodukte verlassen den Google-Kanal, 87 mit Besuchen kommen zurück). **Ich habe den Zweig auf den Stand von main gebracht, die Prüfung «tests» ist grün und der Entwurf ist freigegeben; PR #3336 habe ich geschlossen (main hat den Fehler selbst behoben).** Es fehlt nur dein Merge, Frist 27.12.",
+     "dauer": "1 Min.",
      "art": "klick",
      "schritte": [
       "https://github.com/allengchour-glitch/aban-news-landing/pull/3331 öffnen und ganz nach unten scrollen.",
-      "Prüfpunkt «tests» muss grün sein (die drei «Workers Builds …» dürfen rot sein, sie sind auch auf main rot). Ist er noch gelb: 5 Minuten warten.",
-      "«Ready for review» antippen, dann «Merge pull request» und «Confirm merge»."
+      "«Merge pull request» antippen, dann «Confirm merge». (Die drei roten «Workers Builds …» sind auch auf main rot und gehören nicht dazu.)"
      ],
      "einfuege": [],
      "danach": "Ich prüfe, dass der PR gemergt ist, die Aktion gmc-schaufenster erfolgreich läuft (höchstens 78'000 Varianten) und messe am 17.12. die Besuche der zurückgeholten Produkte.",

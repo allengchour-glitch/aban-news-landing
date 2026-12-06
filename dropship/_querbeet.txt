@@ -249,3 +249,10 @@ gid://shopify/Product/16755869417863	2026-12-04	Kinder & Baby
 gid://shopify/Product/16760372887943	2026-12-04	Spielzeug & Plüsch
 gid://shopify/Product/16763506655623	2026-12-05	Damen-Mode
 gid://shopify/Product/16740932616583	2026-12-05	Küche & Kochen
+gid://shopify/Product/16766372970887	2026-12-06	Herren-Mode
+gid://shopify/Product/16766352916871	2026-12-06	Schuhe
+gid://shopify/Product/16766350557575	2026-12-06	Küche & Kochen
+gid://shopify/Product/16764021080455	2026-12-06	Haustierwelt
+gid://shopify/Product/16763678392711	2026-12-06	Kinder & Baby
+gid://shopify/Product/16766349902215	2026-12-06	Spielzeug & Plüsch
+gid://shopify/Product/16613823578503	2026-12-06	Auto & KFZ-Zubehör
