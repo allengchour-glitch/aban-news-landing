@@ -2023,3 +2023,15 @@ gid://shopify/Product/15523222946177	ok	Smartwatch mit HD-Farbdisplay
 gid://shopify/Product/15523818930561	ok	USB Akku Mini Schleifstift Set mit Drehzahlregelung
 gid://shopify/Product/16732151382407	ok	Smartwatch mit Herzfrequenz, Blutsauerstoff & Körpertemperatur
 gid://shopify/Product/16732309520775	ok	LED Nachttischlampe mit Ladestation
+gid://shopify/Product/15453811114369	ok	LED-Hautpflege-Gerät mit Rot- & Blaulicht
+gid://shopify/Product/15454069784961	ok	LED-High-Top-Sneaker mit Licht
+gid://shopify/Product/15493975769473	ok	Drohne mit Gestensteuerung am Handgelenk
+gid://shopify/Product/15495012712833	ok	3-in-1 Kabelloses Ladegerät für Samsung
+gid://shopify/Product/15495083524481	ok	PS5 Dual-Ladestation für Gamepads
+gid://shopify/Product/15502534476161	nicht-versendbar	Powerbank aus Edelstahl, 10'000 mAh
+gid://shopify/Product/15503240003969	ok	Multifunktionales Schraubenzieher-Set mit Magnet
+gid://shopify/Product/15503828976001	ok	Wasserdichte Multifunktions-Kameratasche
+gid://shopify/Product/16613785665927	ok	Wifi-Kamera mit Cloud-Speicher
+gid://shopify/Product/16649554264455	ok	LED-Rucksack mit Fernbedienung für Sicherheit
+gid://shopify/Product/15450835845505	ok	Kabellose Hasenohren-Kopfhörer mit Lichteffekt
+gid://shopify/Product/15452708274561	ok	Multifunktionaler 3-in-1 Haartrockner
