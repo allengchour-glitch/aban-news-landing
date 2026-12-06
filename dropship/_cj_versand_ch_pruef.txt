@@ -14704,3 +14704,7 @@ leinenbluse-fur-damen-617600	2607150329271618500	16	8.35	ok	landeseite
 usb-licht-fur-sicheres-radfahren-b766f3	478329C0-ADCA-4703-B5D4-986728B7352E	7	7.36	ok	landeseite
 wasserdichte-crossbody-tasche-601900	2511130543481602100	16	13.29	ok	landeseite
 fanny-pack-fur-friseure-134272	1631500125694603264	16	9.29	ok	landeseite
+fahrradlampe-fur-bergstra-en-8313b7	297B2878-F527-4ABB-853D-7EBFD5E190AC	7	11.18	ok	landeseite
+grosses-leder-crossbody-bag-602300	2511080937531602500	16	12.07	ok	landeseite
+vintage-t-shirt-mit-print-615600	2606270555101616200	16	6.80	ok	landeseite
+leder-taille-rucksack-392192	1626064537252278272	16	11.64	ok	landeseite
