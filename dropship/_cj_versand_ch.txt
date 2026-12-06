@@ -1841,3 +1841,7 @@ gid://shopify/Product/15450857046401	ok	HD WiFi Spiegelreflexkamera mit Flip-Scr
 gid://shopify/Product/15450857374081	ok	Deformierbare LED-Garagenleuchte
 gid://shopify/Product/15453824909697	ok	Kinder-Drohne mit 4K-Kamera
 gid://shopify/Product/15495191167361	ok	Profi-UAV mit HD-Kamera
+gid://shopify/Product/15495232258433	ok	Ail Beauty Nagelfräser Akku-Betrieb
+gid://shopify/Product/16756981662087	ok	Magnetische Bausteine Set
+gid://shopify/Product/15411556614529	ok	Rugged Smartwatch X5 – 5 ATM Wasserdicht, GPS, Bluetooth-Calling
+gid://shopify/Product/15447913890177	ok	Smart-Brille mit 8MP Kamera
