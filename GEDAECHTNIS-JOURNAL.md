@@ -62,6 +62,27 @@
 
 
 
+## 🔎 Routine «Autonome Verbesserungsrunde» 06.12.2026 ~17:00–18:00 UTC (Ultracode an): die Karte «groq_developer» versprach eine Nachprüfung, die die Ampelzeile nicht lieferte — Tarif je Konto aus den Kopfzeilen + Sofortmessung `--tarif-messen`
+
+**Klasse:** Betreiber-Haken ohne Nachprüfweg (Skill `betreiber-seite`, Schritt B: «den Haken selbst nachprüfen»). Die Karte sagte «die Ampel zeigt nach dem Upgrade den bezahlten Tarif (Probe angenommen)» — aber `groq_schluessel_status.mjs` fragt ein Konto, das die Karte schon kennt, NIE wieder (`zuFragen` nimmt nur Schlüssel ohne Konto): die Zeile wäre nach dem Upgrade Wort für Wort dieselbe geblieben, und die Sitzung hätte «grün» aus der Abwesenheit einer Änderung gelesen.
+
+**GEMESSEN (vor dem Bauen)**
+- Eingänge: zwei Cloudflare-Bot-Meldungen zu PR #3331 («Deployment skipped», nichts zu tun); Zahlungswache: `CJ-ZAHLUNG: nichts offen · Guthaben $9.08`; `BESTELLUNGEN: 2 offen` (#1053/#1054, bei CJ bezahlt, Versandnummer vorhanden — normal); `cj_dispute_wache.py` still; CJ-Mail 13:22 UTC = nur die Versandbestätigung für LX1050 (05.12.) und LX1052 (06.12.), keine Rückfrage; Zoho-Postfach (Posteingang + Benachrichtigungen) nichts Neues ausser derselben CJ-Mail; `klick`-Sammlung der Betreiber-Seite leer (noch kein Haken), Index-Runde 8 steht oben.
+- Beobachtungsdatei `/tmp/groq_kontingent.json` (von `groq_text.mjs` bei jedem echten Aufruf geschrieben): `lim` = 1000 je Modell und Organisation (Gratis); Schlüssel `modell|org:org_…` (echte Organisations-ID) neben alten `org:g0`/`g1`.
+- Live-Gegenprobe: `--tarif-messen` (eine Anfrage mit `max_tokens 1` je Konto) lieferte `x-ratelimit-limit-requests` 1000 für beide Konten — dieselbe Zahl wie die Datei.
+- Google-Feedback-Blocker 6 (alle bekannt), 30 «in Prüfung» (0 länger als 14 Tage); Besucher 7 Tage: 393 Menschen (+38 %), 22 Warenkörbe, 3 Kassenabschlüsse; ChatGPT 187 Sitzungen, Google-Anzeigen 36 Sitzungen (0 Käufe).
+
+**GETAN** (Commit f03466e06c)
+1. `groq_schluessel_status.mjs`: `tarifeAus()` (Beobachtungsdatei → Tarif je Organisation; nur echte `org_…`-IDs, höchstens 48 h alt, nicht aus der Zukunft, der JÜNGSTE Eintrag gilt — nicht der höchste; Schwelle `TARIF_BEZAHLT_AB` 100'000 zwischen Gratis 1'000 bzw. ab 14.12. 100 und Developer 500'000), `zeileAus(…, {tarife})` zeigt «Tarif: Plätze 1,2,4,5 Gratis (1'000/Tag) | Platz 3 Gratis (1'000/Tag)»; «Tarif unbekannt (keine Beobachtung < 48 h)» statt Gratis, wo nichts vorliegt; der AUP-Hinweis wechselt je Tarif («sauber: Tarif Developer» → «Konten ohne bezahlten Tarif: Betreiber-Entscheid» → entfällt, wenn alle Konten bezahlt sind). Neuer Befehl `--tarif-messen` (je Konto ein Schlüssel, eine Anfrage, nur die Kopfzeile wird gelesen, schreibt nichts). `groq_text.mjs` exportiert `KONTINGENT_DATEI`.
+2. Test: Selbsttest 76 → **110 Prüfungen** (Beobachtung, Grenzen 100000/99999, Alter 47/48 h, Zukunft, jüngster Eintrag in beide Richtungen, Zeilenformen, Zahlenform, Sofortmessung mit Attrappen-Kopfzeilen, 429, Text/0 als Kopfzeile, unbrauchbarer Schlüssel, Befehlszeile Ende-zu-Ende mit umgelenkter Datei); Mutationsprobe 41 → **68/68 erkannt** (zwei Anker waren erst «ungültig»/nicht erkannt: eine Mutante kompilierte nicht, die Grenze der Sofortmessung hatte keinen Test).
+3. Karte `groq_developer` («danach»), `dropship/BETREIBER-ANLEITUNG-0612.md` und Skill `betreiber-seite` (Schritt B) nennen den neuen Nachprüfweg; Betreiber-Seite als Version 4 neu veröffentlicht (`klick`-Daten unberührt).
+
+**LEHREN**
+- **Ein Haken ohne Nachprüfweg ist ein Versprechen ohne Messgerät:** wer der Betreiber-Seite einen «danach»-Satz schreibt, muss den Befehl, der ihn belegt, vorher selbst ausgeführt haben (hier: die Zeile hätte sich nicht geändert).
+- Eine Beobachtungsdatei, die ohnehin bei jedem echten Aufruf entsteht, ist die billigste Messung (kein Netz, keine Kosten); die Sofortmessung ist der Rückfall, wenn lange kein echter Aufruf stattfand.
+- «Jüngster Eintrag» statt «höchster»: sonst bliebe eine Rückstufung (Zahlung vergessen, Limit gesenkt) bis zu 48 h unsichtbar.
+- Mutationsanker dürfen sich nicht überschneiden: ein neuer Code, der eine bestehende Zeichenfolge («method: 'POST', signal: …») ein zweites Mal enthält, macht die ALTE Mutation «ungültig» — die Felder der neuen Anfrage wurden darum anders angeordnet.
+
 ## 📦 Bestellkette («Lieferanten-Plan» Rang 5, 06.12.2026 ~16:00–16:40 UTC, Ultracode an): bezahlte Ware ohne Automaten wurde still übersprungen — jetzt laut, eine Quelle für «wer bestellt das?», Ampel und Nachlauf sagen, was zu tun ist
 
 **Klasse:** Ein Automat, der Ware, die er nicht kennt, mit `continue` überspringt, ist für die Kundin dasselbe wie keiner (die Lehre vom 03.09. galt nur für Fehlschläge, nicht für «nicht zuständig»).
