@@ -1,0 +1,24 @@
+GRUNDLINIE Selbsttest: rc=0 ✓ SELBSTTEST OK (48 Prüfungen)
+MUTANT Fundstelle darf mehrfach vorkommen (n < 1 statt n != 1): rc=1 erkannt ✓
+MUTANT Fundstelle darf fehlen (n > 1 statt n != 1): rc=1 erkannt ✓
+MUTANT Titel-Abweichung wird nicht geprüft: rc=1 erkannt ✓
+MUTANT falscher Handle wird nicht geprüft: rc=1 erkannt ✓
+MUTANT Rest-Zählung «Ohrclip» aus: rc=1 erkannt ✓
+MUTANT Behauptung «ohne Ohrloch» wird nicht geprüft: rc=1 erkannt ✓
+MUTANT Titel-Länge wird nicht geprüft: rc=1 erkannt ✓
+MUTANT neuer Titel mit «Ohrclip»/ohne Ohrring-Wort wird nicht geprüft: rc=1 erkannt ✓
+MUTANT unplausible Text-Länge wird nicht geprüft: rc=1 erkannt ✓
+MUTANT Idempotenz: zweiter Lauf meldet nicht «schon neu»: rc=1 erkannt ✓
+MUTANT Marker ls-var-v1 bleibt nicht vorn: rc=1 erkannt ✓
+MUTANT SEO-Titel: Wort darf fehlen/mehrfach stehen: rc=1 erkannt ✓
+MUTANT SEO-Beschreibung: Wort darf fehlen/mehrfach stehen: rc=1 erkannt ✓
+MUTANT Rückweg: fremde Änderung wird überschrieben: rc=1 erkannt ✓
+MUTANT Sicherung vorher.json wird überschrieben: rc=1 erkannt ✓
+MUTANT Klarstellungssatz verändert (nicht mehr wörtlich aus dem Auftrag): rc=1 erkannt ✓
+MUTANT Einleitung Vintage-Set nennt das Ohrloch nicht mehr: rc=1 erkannt ✓
+MUTANT Schmetterling-Ear-Cuff nicht mehr als «unverändert» geführt: rc=1 erkannt ✓
+MUTANT Rücklesen: Beschreibung wird nicht verglichen: rc=1 erkannt ✓
+MUTANT Rücklesen: SEO wird nicht verglichen: rc=1 erkannt ✓
+MUTANT Rücklesen: fehlendes Produkt wird nicht gemeldet: rc=1 erkannt ✓
+MUTANT Text-Schloss: keine Frist (hängt ewig): rc=124 erkannt ✓ (Zeitüberschreitung (hängt))
+MUTATIONSPROBE: 22/22 Mutanten erkannt — alle erkannt

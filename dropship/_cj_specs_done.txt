@@ -6181,3 +6181,7 @@ pflanzkubel-fur-fische-und-schildkroten-613700	gesetzt-1
 titanstahl-herz-quadrat-rund-halskette-626700	gesetzt-1
 herz-sutra-armband-gefrostet-609600	gesetzt-2
 sportlicher-jumpsuit-mit-formeffekt-600200	hat-liste
+kleiner-aquarium-filter-mit-wasserpumpe-612700	gesetzt-2
+freizeit-overall-mit-hosentragern-626500	hat-liste
+overall-mit-langen-armeln-602100	hat-liste
+lace-up-jumpsuit-slim-fit-durchsichtiges-spitz-617800	hat-liste

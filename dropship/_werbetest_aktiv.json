@@ -26,7 +26,7 @@
   "silberarmband-614500"
  ],
  "sperre": "dropship/_werbetest_sperre.txt",
- "status": "VORBEREITET — Betreiber verknüpft Konto, stellt Produktgruppen um, Screenshot, aktiviert (Klickweg im Plan, Abschnitt «Für den Betreiber»)",
+ "status": "NIE GESTARTET — abgelaufen 24.10.2026 (06.12. gemessen: 0 Sitzungen utm_campaign=geschenke-test seit 01.10., 0 cpc-Sitzungen 14.–24.10.; Google-Ads-Konto ohne Impression 11.10.–28.11., nur Sirène-Test 10.10.). Abgelöst durch die Uhren-Tests 05.12. (dropship/ADS-TESTS-0512.md). start/ende/handles nicht ändern: die Ampel schweigt nur wegen ende + 3 Tage.",
  "hinweis_handle": "Kein Einzel-«handle»: mehrere Testprodukte stehen in «handles»; betreiber_ampel.werbetest() prüft sie über tools/werbetest_trichter.wache() (fremde Landeseiten, Google-Meldung [CH], seit Teststart geändert).",
  "vorher": {
   "kampagne": "sirene-test",
