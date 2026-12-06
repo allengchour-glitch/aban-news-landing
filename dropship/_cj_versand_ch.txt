@@ -1923,3 +1923,12 @@ gid://shopify/Product/15497453928833	nicht-versendbar	Mini Auto Starthilfe Power
 gid://shopify/Product/15509345567105	ok	Smartwatch mit Bluetooth-Telefonie und Encoder
 gid://shopify/Product/15519837651329	ok	Smartwatch mit Herzfrequenz- und Sporttracking
 gid://shopify/Product/15522109555073	ok	WLAN 1080P Überwachungskamera mit 360° Panorama
+gid://shopify/Product/15479469441409	ok	Smartwatch mit Herzfrequenz- & Schlaf-Tracking
+gid://shopify/Product/15480167858561	ok	Smartwatch mit AMOLED-Display & NFC
+gid://shopify/Product/16612785488263	ok	Tragbarer Mini LED Projektor
+gid://shopify/Product/16639259836807	ok	Smartwatch Rund mit Bluetooth und Pulsmesser
+gid://shopify/Product/15519823167873	ok	L13 Smartwatch mit Herzfrequenzmessung
+gid://shopify/Product/15522451882369	ok	Wasserdichte Smartwatch mit Schlafüberwachung
+gid://shopify/Product/15478469394817	ok	Smartwatch mit 1.4 Zoll HD-Display und Herzfrequenz
+gid://shopify/Product/15479417667969	ok	105W Multifunktionales Magnetisches GaN Wireless Ladegerät
+gid://shopify/Product/15480826233217	ok	Oculus Quest 3 Kopfband mit 10000mAh Powerbank
