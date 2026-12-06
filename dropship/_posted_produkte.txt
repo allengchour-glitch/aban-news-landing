@@ -820,3 +820,6 @@ name:bauklötzeblumensetmitschmutzschutz
 pid:16744971272583
 slug:bauklotze-blumen-set-mit-schmutzschutz
 slug:gestreifter-retro-pullover-mit-rundhals
+pid:1701865274279997440
+pid:16766373069191
+slug:herren-armbanduhr-mit-quarzwerk-wasserdicht
