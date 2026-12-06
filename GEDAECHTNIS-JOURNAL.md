@@ -62,6 +62,12 @@
 
 
 
+## 🪙 SPARMODUS AUFGEHOBEN (Betreiber, 06.12.2026 ~11:00 UTC, wörtlich «keine sparnode, mache alles und nur ich mit anleitung»)
+
+- **Bedeutung:** Workflows, Unteragenten, gründliche Messungen und ausführliche Antworten sind wieder erlaubt; der «Ultracode»-Hinweis des Systems gilt. «Mache alles und nur ich mit Anleitung» = was ohne den Betreiber geht, erledigt die Sitzung selbst und beweist es; was nur er tun kann (Logins, Klicks, Zahlungen, Entscheide), bekommt eine Schritt-für-Schritt-Anleitung mit Link/Menüpfad, Einfüge-Text und Prüfweg — nicht bloss «delegiert».
+- **Eingetragen:** CLAUDE.md «Aktueller Stand» (die 🪙-Zeile ersetzt die Sparmodus-Zeile vom 22.10.). Erinnerungs-Texte, die «SPARMODUS» nennen (z. B. Pinterest Predicts 08.12., Shop-Autopilot 09.12., die vier vom 06.12.), sind damit überholt; Grenzen bleiben: Shop-Schreiber mit Eimer-Etikette/Sicherung/Rücklesen, keine Zahlungen, keine Kundenmails ohne Entscheid, kein `sleep`-Polling.
+- **Erste Anwendung:** Workflow `wf_6e41ede8-734` «offene-punkte-sweep» (3 Leser + Prüfer je Bereich, nur lesend) → Betreiber-Anleitung `dropship/BETREIBER-ANLEITUNG-0612.md` + Klickliste als Seite.
+
 ## 🗓️ «automatisch offene punkte abarbeiten bis keine mehr» (Betreiber, 06.12.2026 ~10:40–11:00 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde auch hier NICHT als Aufhebung des Sparmodus gelesen): jede wartende Aufgabe gegen die Erinnerungen gelegt, drei ohne Termin ergänzt, zwei erledigt
 
 **GEMESSEN**

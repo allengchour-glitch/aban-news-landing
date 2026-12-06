@@ -14080,3 +14080,5 @@ mandala-vorlage-lineal-630800	2607131228071631500	16	5.06	ok	landeseite
 5-in-1-hei-luft-burste-multifunktionaler-hochl-627000	2505171606351627400	7	20.89	ok	landeseite
 portabler-wasserkocher-629000	2607131223221620300	16	16.76	ok	landeseite
 tubular-haarwickler-5-in-1-mit-negativ-ionen-603100	2505171456151603600	7	21.08	ok	landeseite
+menstruationscup-fur-frauen-625600	2607131158551626100	16	5.32	ok	landeseite
+multifunktionaler-automatischer-wellenlockenst-626700	2505140230021627100	7	16.22	ok	landeseite
