@@ -62,6 +62,33 @@
 
 
 
+## 🧠 «cj produkten farmen 2027» (Betreiber, 06.12.2026 ~13:00–14:30 UTC, Ultracode an, Sparmodus aufgehoben): die Text-KI war der Engpass — Kimi k2.6 als bezahlte letzte Reserve (Tagesdeckel), Prompt-Reihenfolge für den Groq-Cache, Zahlenwache gegen erfundene Angaben
+
+**Klasse:** Alle vier Grind-Runner standen auf «PAUSE: Text-KI-Tageslimit (Groq TPD) — 0 angelegt» (13:43–13:59 UTC; Merker `/tmp/groq_tpd_leer.json`). Nicht CJ (Punkte reichen), nicht Shopify: die Titel+Beschreibungen kamen nirgends mehr her.
+
+**GEMESSEN**
+- Groq-Textmodelle (`GET /models`, beide Organisationen): gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-20b, qwen3.8-27b (+ allam-2-7b mit 4'096 Kontext — unbrauchbar). safeguard: TPM 2'000 → HTTP 413 für unsere ~2'000-Token-Prompts. Andere Anbieter: OpenAI «no credits», MiniMax 402, DeepSeek 0.00, Gemini bezahlt «prepayment depleted», Gemini-Gratis-Schlüssel (`GEMINI_API_KEY_TEXT`) fehlt.
+- **Kimi k2.6** (Guthaben $16.43 → $15.79 nach den Tests; der Guthaben-Endpunkt HINKT: zehn Aufrufe, sofort danach keine Änderung): nur mit `thinking:{type:'disabled'}` und `temperature 0.6` nutzbar (Denkmodus: nach 33–45 s leerer `content`; k2.7-code-highspeed verlangt Denkmodus; k3.1-pro-highspeed liefert kein JSON, 2'500 Ausgabe-Tokens Reasoning). Bake-off 10/10 gültig, 4–9 s, ~2'200 Eingabe-Tokens (2'048 gecacht), 190–300 Ausgabe. Preis (platform.kimi.ai/docs/pricing/chat, 06.12.): Eingabe 0.95 / gecacht 0.16 / Ausgabe 4.00 USD je Mio. Tokens → **≈ USD 0.00135 je Produkt** (ungecacht ≤ 0.003).
+- Kimi erfindet «übliche» Angaben: «Sie wird mit einer CR2032-Knopfzelle (DC 3 V) betrieben», obwohl die Features nur «Working voltage: DC3V» nennen (1 von 10). «600 g» aus «0.6KG» ist dagegen eine saubere Umrechnung.
+- **Groq-Prompt-Cache:** `usage.prompt_tokens_details.cached_tokens`; laut Doku «Cached tokens do not count towards your rate limits» — gemessen: der Minuten-Zähler sank pro Aufruf nur um die UNGECACHTEN Tokens (≈ 880 statt 1'932). Körnung **1'024 Tokens** (Präfix ≈ 1'700 → gecacht 1'024; erst ab Präfix ≥ 2'048 würden 2'048 gecacht), Treffer sporadisch (~⅔), Verfall nach 2 h ohne Nutzung. Die Doku nennt nur gpt-oss; **qwen3.8-27b cacht ebenfalls** (gemessen). Vorher lagen die Produktdaten in der MITTE des Prompts und schnitten die Hälfte vom Cache ab.
+- Qualität: derselbe Megaphon-Drohnen-Eintrag — Groq/qwen: «Bindestrang», «Magik‑Aufklebern», «DJI Wu 1/2», «Yu Mavic» (Pinyin-Markennamen wörtlich); Kimi: «Megaphon-Aufsatz für Drohnen», sauber. Die Gratis-Texte sind NICHT besser als Kimi; ob die Reihenfolge der Kette geändert wird, entscheidet nur eine A/B-Messung (offen).
+
+**GETAN**
+1. `automation/cj_copy_prompt.mjs`: feste Regeln VORN, Produktdaten GANZ HINTEN (Block `PRODUKTDATEN` + Schlusszeile); neue Regel «Zahlen und Angaben» (nie Batterie-/Akkutypen, Anschlussarten, Schutzarten, Prüfzeichen, Garantien, Marken erfinden; Umrechnung erlaubt). Kimi-Bake-off vorher/nachher gleich: 10/10 gültig, 0× «Dies…», 0 Floskeln.
+2. `automation/lib/zahlen_wache.mjs` (+ `zahlen_wache_test.mjs`, 22 Prüfungen, Mutationsprobe 9/9): jede Zahl im Ergebnis muss in Name/Features stehen oder eine Zehnerpotenz davon sein; die Quelle liest `quelleAusPrompt()` aus dem Importer-Prompt (Importer unverändert).
+3. `automation/groq_text.mjs`: Stufe **Kimi** (Kette Groq → Gemini gratis → DeepSeek → **Kimi** → Gemini bezahlt). Schutz: **Tagesdeckel USD 1.00 je UTC-Tag** (`KIMI_TAG_MAX_USD`, ≈ 330–740 Texte, aus dem Log gerechnet, nicht aus dem hinkenden Guthaben), **Boden USD 8** (`KIMI_MIN_GUTHABEN_USD`, Guthaben höchstens alle 10 min gelesen, darunter 1 h zu), Schlüssel 401/403 → 2 h zu, Guthaben/Quota leer → 1 h, Störung/Netz → 10 min; jede Anfrage = eine Zeile in `/tmp/kimi_text_log.tsv`; Ergebnis trägt `_modell='kimi'` (Importer druckt «✍️ Text via kimi»); erfundene Zahl → EINE Wiederholung mit Hinweis, sonst verworfen; `kontingentFrei()` kennt Kimi (die Runner pausieren nicht mehr, solange Deckel und Boden es erlauben). Ohne `KIMI_API_KEY` unwirksam. Test `groq_text_kimi_test.mjs` (33 Prüfungen, Mutationsprobe 12/12 auf Kopie mit Symlinks). Ampel: `automation/kimi_text_ampel.py` (Selbsttest 9/9), Aufseher-Zeile «KIMI-TEXT: heute $x von $y · n Texte».
+4. Die vier alten Textketten-Tests laufen grün (176 + 79 + 57 + 18); zwei davon waren seit dem 04.12. ROT (Quell-Regex erwartete `if (!kontingentFrei())`, der Code hat seit der Sitzungs-Text-Vorgabe `if (!mitVorgabe && !kontingentFrei())`) — Regex angepasst.
+5. Runner geweckt (die `sleep 900`-Kinder beendet), 14:05 UTC liefen alle vier wieder; Groq lieferte zu dem Zeitpunkt noch (Merker war für ganze 30 min gesetzt, obwohl ein Paar wieder Platz hatte).
+
+**LEHREN**
+- **Die Mutationsprobe «Schutz ausgebaut» schrieb in die ECHTEN /tmp-Dateien** (zwei Mock-Zeilen im echten Kimi-Log, Mock-Guthaben 15.8 in der Sperrdatei; gelöscht): hartkodierte Standardpfade + ein Test, der gerade die «nicht umgelenkt»-Bedingung prüft. Test-Läufe bekommen den Standardpfad per `KIMI_TMP_DIR` in einen Wegwerf-Ordner; der Fall «ohne Umleitung» prüft zusätzlich, dass dort nichts entsteht.
+- Ein Guthaben-Endpunkt, der hinkt, ist kein Kostenzähler: Ausgaben aus der `usage`-Angabe jedes Aufrufs rechnen und lokal summieren; das Guthaben nur als zweite Sicherung (Boden).
+- Ein bezahlter Ersatz braucht Deckel, Boden, Log, Kennzeichnung im Ergebnis UND eine Ampelzeile — sonst wird aus einem Ausfall eine Rechnung (Gemini 14.09., neun Tage).
+- Quell-Regex-Tests, die den Code NUR auf Muster prüfen, brechen still, wenn jemand ihn umformt — und sie liefen nirgends regelmässig. Offen: die Textketten-Tests in eine Kette (`versprechen_kette.sh`) aufnehmen.
+- Ein Modell, das fliessender schreibt, erfindet fliessender: die Zahlenwache gehört an die Kette, nicht an das Modell.
+
+**OFFEN:** Queue 2027 (Workflow `wf_7cfe7695-f89`); Betreiber: Gemini-Gratis-Schlüssel (`GEMINI_API_KEY_TEXT`, Google AI Studio, NEUES Projekt ohne Abrechnung) würde Kimi weitgehend ersetzen; Kimi-Guthaben reicht beim Deckel ~8 Tage (USD 15.79 − Boden 8).
+
 ## 🔬 Routine «Autonome Verbesserungsrunde» 06.12.2026 ~12:15–13:30 UTC (solo, Ultracode an, Sparmodus aufgehoben): CJ-Bestandsprüfung — besuchte pid-Seiten ohne gültige Prüfung, Alter je Risikogruppe, Hauptkonto-Weg
 
 **Klasse:** Eine Bestandsprüfung, die «keine-cj-sku»/«unklar» schreibt, ist keine Prüfung — und niemand sah es, weil kein Gerät das ALTER der letzten GÜLTIGEN Prüfung je Risikogruppe mass.
@@ -22857,3 +22884,11 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 ## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🧯 «Ozon-/UV-C-Geräte», Sicherheitshinweis) — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
 
 - 2026-12-06 · 🧯 **Ozon-/UV-C-Geräte (#85): keines der 44 Klassen-Geräte trug einen Warnhinweis → `automation/ozon_sicherheit_0612.py` (Selbsttest 53/53, Sicherung `dropship/ozon-sicherheit-0612/vorher.json`, `--zurueck`) schrieb ihn bei 53 Produkten (44 Klasse + 9 mit «UV-Sterilisation» nur im Text) und nahm vier Wirkaussagen heraus; Schritt `ozon_sich` in `versprechen_kette.sh`; Kanäle unverändert; SEO-Text `luftreiniger-klimageraete` ehrlich neu (kein Klimagerät im Sortiment). Lehre: Hinweis nach der GEFAHR zugangsfähig machen, nicht nach dem Kanal-Etikett.** `GEDAECHTNIS-JOURNAL.md` 06.12. 🧯 · `dropship/OZON-SICHERHEIT-0612.md`
+
+## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🗓️ «offene Punkte abarbeiten», Erinnerungen) — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
+
+- 2026-12-06 · 🗓️ **«automatisch offene punkte abarbeiten» (Betreiber): jede wartende Aufgabe gegen `list_triggers` gelegt — #70/#81/#84 hatten keinen Termin → Erinnerungen 17./18./19.12. (`trig_014Uvbd8…`, `trig_01D4LwKU…`, `trig_01DU7BLY…`); #89 war erledigt (LX1050/LX1052 bei CJ SHIPPED, Nachfrage entfällt), Violettlicht-Geräte brauchen keinen Hinweis. Lehre: Aufgabenliste ≠ Termin, vor einer Nachfrage den Ist-Zustand messen. Dazu `trig_019VQahr…` (05.01.2027: OpenSEO-Crawler-Signatur läuft 08.01. ab). Bezahlte Uhren-Tests: Gesamtdeckel CHF 270 (Betreiber 05.12.; Details `dropship/ADS-TESTS-0512.md`, Erinnerungen 07./12./19./20.12.).** `GEDAECHTNIS-JOURNAL.md` 06.12. 🗓️
+
+## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🧵 «Printful XS ausverkauft», POD-Lager-Wache) — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
+
+- 2026-12-06 · 🧵 **Printful XS ausverkauft, Shopify kaufbar (Screenshot «Dot»): `5599797_9526` von Hand auf DENY; neu `automation/pod_lager_wache.py` (Kette `pod_lager`, Selbsttest 65 + Mutation 7/7): 499 Produkte / 1'613 Varianten / 340 Katalog-IDs, EU/EU_LV/EU_ES `in_stock` oder `stocked_on_demand` = lieferbar, «nur US» (47 Varianten: Mauspad 18×16, Magnete, 5XL) nur gemeldet, Bestand am Fremdlager «Printful» nicht beschreibbar (nur Policy), Hygiene urteilt jetzt gleich. Lehre: Wortschatz + Grundgesamtheit messen vor dem Urteil — das globale `in_stock` ist bei on-demand False.** `GEDAECHTNIS-JOURNAL.md` 06.12. 🧵

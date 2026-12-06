@@ -73,6 +73,14 @@ Einzeiler-Köder liess die Regel dreimal «0» melden, während der Anlassfall i
 | `mcp__Zoho_Mail__ZohoMCP_*` (Konnektor, kein Repo-Skript) | **Postfach lesen und ALS info@ senden/antworten.** Ablauf `listProducts` → `getFeatures` → `listTools` (Gruppen «Messages», «Folders», «Search») → `getSchema` → `executeTool`. Zugang liegt im Konnektor, nie im Repo. `accountId` aus `ZohoMail_list_accounts` (nicht die Adresse); lesen `list_mails` + `get_mail_plain_content`; senden `send_mail` (`fromAddress` Pflicht) / `reply_to_mail`. Regeln, Ordner-IDs: Journal 05.12. 📬 |
 | `automation/zoho_mail.py` | ⛔ TOT (IMAP/SMTP vom Cloud-Proxy gesperrt, 19.10.) — nicht mehr benutzen |
 
+## Textkette der CJ-Importer (06.12.2026)
+
+| Werkzeug | tut | Aufruf |
+|---|---|---|
+| `automation/groq_text.mjs` | EINE Kette für alle Importer: Groq (3 Modelle × 2 Organisationen, Eimer-Beobachter, Reserve für die Jury) → Gemini gratis (nur mit `GEMINI_API_KEY_TEXT`) → DeepSeek → **Kimi k2.6** (bezahlt, Tagesdeckel USD 1.00, Boden USD 8) → Gemini bezahlt; `_modell` im Ergebnis, `kontingentFrei()` vor jeder CJ-Abfrage | Tests: `node automation/groq_text_{limit,reserve,zusatz,gemini,kimi}_test.mjs` (+ `groq_text_kimi_test.mjs --mutationen`) |
+| `automation/lib/zahlen_wache.mjs` | erfundene Zahlen im KI-Text (Quelle = Name + Features aus dem Prompt, Zehnerpotenzen erlaubt) | `node automation/zahlen_wache_test.mjs [--mutationen]` |
+| `automation/kimi_text_ampel.py` | Tagesstand der Kimi-Ausgaben (Zeile «KIMI-TEXT:» im Aufseher) | `python3 automation/kimi_text_ampel.py --zeile \| --selbsttest` |
+
 ## Recherche
 
 | Werkzeug | tut |

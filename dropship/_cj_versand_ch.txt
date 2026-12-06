@@ -1812,3 +1812,5 @@ gid://shopify/Product/15499492032897	ok	Faltbares Solar-Ladegerät
 gid://shopify/Product/15523938337153	ok	Kabelloser tragbarer Projektor
 gid://shopify/Product/15525265867137	ok	Smartuhr mit Multifunktionsarmband und Kopfhörer
 gid://shopify/Product/16639259509127	ok	Smartwatch für Outdoor und Tauchsport
+gid://shopify/Product/16732159410567	ok	Leinen-Türschlüssel mit Magnetverschluss
+gid://shopify/Product/15479634755969	nicht-versendbar	Starthilfe & Reifenfüller Powerbank

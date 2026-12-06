@@ -154,6 +154,14 @@ nicht nur «lief durch»; (2) eine **Arbeitsliste mit Timeout** muss die Risikog
 das auf «0 offen» läuft, zeigt den nächsten Restfall (hier eine unbekannte SKU-Form, `cj_sku.py` Form C) — den letzten Rest immer einzeln lesen, bevor man «Kapazität» sagt.
 Eine Stichprobe von 50 trägt keine Hochrechnung (1/50 = 0,35–10,5 %): beides sagen, «vorhanden» und «Grösse unbekannt». Vollständig: `GEDAECHTNIS-JOURNAL.md` 06.12. 🔬.
 
+## Die Mutationsprobe darf nie in die echten Dateien schreiben (06.12.2026)
+
+Beim Test der Kimi-Reserve (`automation/groq_text_kimi_test.mjs`) schrieb die Mutation «Attrappen-Schutz ausgebaut» zwei Mock-Zeilen ins ECHTE `/tmp/kimi_text_log.tsv` und ein
+Mock-Guthaben (15.8) in die echte Sperrdatei: hartkodierte Standardpfade, und der Fall «ohne umgelenkte Datei» lässt sie absichtlich ungesetzt. **Regel:** jeder Test-Lauf bekommt den
+Standardpfad per Umgebungsvariable in einen Wegwerf-Ordner (`KIMI_TMP_DIR`), auch der Ohne-Umleitung-Fall; dort wird zusätzlich geprüft, dass NICHTS entsteht. Nach einer Mutationsprobe
+`ls -la` auf die echten Dateien — sie dürfen nicht existieren. Dazu: ein Guthaben-Endpunkt, der hinkt, ist kein Kostenzähler (Ausgaben aus `usage` lokal summieren), und ein Test, der nur
+Muster im Quelltext prüft, wird still rot, wenn jemand den Code umformt — in eine regelmässig laufende Kette aufnehmen.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).
