@@ -1854,3 +1854,9 @@ gid://shopify/Product/15509379711361	ok	Natur Jade Heizkissen für Nacken & Wirb
 gid://shopify/Product/15509382300033	ok	Automatisches Luftwellen-Massagegerät für Waden
 gid://shopify/Product/15522194751873	ok	H18 Smartwatch mit rundem IPS-Display
 gid://shopify/Product/16617732571527	ok	Smarter Futterautomat mit Kamera
+gid://shopify/Product/15448877662593	ok	Kinder Smartwatch mit GPS und Videoanruf
+gid://shopify/Product/15480459460993	ok	Kinder Smartwatch mit SOS-Funktion & Kamera
+gid://shopify/Product/15495143063937	ok	Vierfach-Schnellladegerät für Elektrowerkzeuge
+gid://shopify/Product/15508452573569	ok	Show Off S20WS Sport-Kamera
+gid://shopify/Product/15524257857921	ok	Smartwatch mit 2-Zoll-Display und Silikonarmband
+gid://shopify/Product/15460659691905	ok	Quadrocopter mit HD-Kamera und Gestensteuerung

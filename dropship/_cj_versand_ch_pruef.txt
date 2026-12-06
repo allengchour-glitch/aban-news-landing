@@ -14572,3 +14572,7 @@ weiche-leder-cotton-boots-fur-kinder-524992	1459367692606771200	16	11.31	ok	land
 schutzabdeckung-fur-avata360-objektive-617100	2607140527381617900	0	-	KEINE CH-Option → DRAFT	landeseite
 plusch-kotzen-britischer-stil-509888	1459056437916471296	16	11.92	ok	landeseite
 sportuhr-wasserdicht-619200	2605300452391619900	7	6.64	ok	landeseite
+american-football-jacke-605300	2607100811391605900	16	9.29	ok	landeseite
+retro-leichtgewicht-bauchtasche-609700	2605300329251600400	16	6.17	ok	landeseite
+sport-pendel-603300	2607130549491603800	16	4.40	ok	landeseite
+ethno-retro-sandalen-fur-madchen-mit-weichen-s-614600	2605300143291615200	16	12.10	ok	landeseite
