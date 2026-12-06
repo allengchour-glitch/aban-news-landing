@@ -62,6 +62,12 @@
 
 
 
+## 🧭 Menü + Kollektionstitel («ich_jetzt»-Inventar, 06.12.2026 ~17:25 UTC): zwei Regale im Hauptmenü, «Luftreiniger & Klimageräte» → «Luftreiniger, Heizlüfter & Entfeuchter»
+
+**GEMESSEN vorher:** `streetwear-grafik` (293 aktive Produkte) und `glamour-glitzer` (87) standen als Startseiten-Reihen, aber in KEINEM Menü; die Kollektion `luftreiniger-klimageraete` (55 Produkte) verspricht Klimageräte, es gibt keines (SEO-Titel war schon ehrlich).
+**GETAN (live, `automation/menue_regale_0612.py`, Sicherung `dropship/menu_backup_2026-12-06_1523_vor_regale_0612.json`):** beide Regale als LETZTE Unterpunkte von «Highlights» eingehängt (Bedingungen des vorhandenen Menü-Schreibers: ≥ 30 aktive, Onlineshop + Headless veröffentlicht); Menüeintrag und Kollektionstitel umbenannt (Handle/URL bleiben); FR-Titel «Purificateurs d'air, radiateurs soufflants & déshumidificateurs» neu registriert (`outdated=false`). **Rücklesen:** Menü 786 → 788 Einträge, 0 verlorene IDs, Titel ok, Highlights-Ende = die zwei Regale. Selbsttest 15 Prüfungen, 7/7 Mutationen gefangen (eine fiel zuerst durch: «Hauptpunkt mit Teilstring» — Fall «Mehr Highlights» davor ergänzt). `--zurueck DATEI` stellt Menü und Kollektionstitel wieder her.
+**OFFEN (klein):** die FR-Beschriftung der drei Menüeinträge liegt nicht an Shopify-Übersetzungen (die `Menu`-Ressource trägt nur «Main menu»), sondern in einer Titel→FR-Tabelle (`dropship/fr-uebersetzung-0811/menue_fr_2.mjs`, nur auf origin/main); die neuen Einträge fallen im FR-Menü auf Deutsch zurück. Repo-Seite: `lib/kategorien.mjs` Z. 493 (nur main) trägt noch den alten Titel — die Kategorien-Engine schreibt bei bestehenden Kollektionen den Titel nur mit dem Schalter `aktualisiere`, ein Lauf setzt ihn also nicht zurück; Angleichung per PR nach main, wenn dort ohnehin etwas geändert wird.
+
 ## ⌚ Vier Uhren mit unbelegtem «wasserdicht» («ich_jetzt»-Inventar, 06.12.2026 ~17:00 UTC, Ultracode an): Aussage aus Titel, SEO und Text entfernt, ehrlicher Satz an die Stelle — und 569 weitere Uhren ohne genannten Prüfwert gemessen
 
 **Klasse:** eine Zusage, die kein Datenblatt trägt (UWG Art. 3, Hausregel «nur Belegtes»); gleiche Klasse wie Heil-/Klingen-Aussagen. Das CJ-Datenblatt nennt bei den vier Uhren weder Tiefe noch ATM noch IP («Waterproof» steht nur im CJ-Produktnamen).
