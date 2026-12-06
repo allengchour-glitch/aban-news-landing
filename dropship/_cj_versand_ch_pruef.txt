@@ -14422,3 +14422,10 @@ teleskop-reinigungsburste-613300	2607140157431614000	16	16.49	ok	landeseite
 kuschelpuppe-636700	2606150650461639000	16	7.95	ok	landeseite
 pluschrabbe-15-cm-601100	2606140901261601800	16	7.43	ok	landeseite
 farbenfroher-foldedrohne-637800	2606130606141638500	0	-	KEINE CH-Option → DRAFT	landeseite
+drahtloser-zaun-612100	2606120336201613200	7	16.97	ok	landeseite
+dunkelblau-patchwork-plaid-tierharnisch-set-611200	2606121452371611800	16	7.43	ok	landeseite
+pearlescent-eyeshadow-612600	2606111032041613600	3	7.29	ok	landeseite
+sommer-sonnenhut-608300	2607140338241609100	16	6.96	ok	landeseite
+trendige-allround-stecktasche-619400	2606110329021610000	16	7.43	ok	landeseite
+ohrhorer-etui-604600	2607140535061605300	16	4.87	ok	landeseite
+schmale-herrenhose-bequem-gerade-passform-mult-610100	2606171204401610700	16	11.64	ok	landeseite

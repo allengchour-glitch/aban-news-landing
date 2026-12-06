@@ -13669,3 +13669,22 @@ gid://shopify/Product/15448080679297	1796552200	ok	6 Shop / 6 CJ / 0 fehlend / 0
 gid://shopify/Product/15448080744833	1796552200	ok	25 Shop / 25 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15448080810369	1796552200	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15448080843137	1796552200	ok	10 Shop / 10 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448080908673	1796552200	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448080941441	1796552200	ok	24 Shop / 24 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448080974209	1796552200	ok	4 Shop / 4 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081006977	1796552200	ok	4 Shop / 4 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081039745	1796552200	ok	16 Shop / 16 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081072513	1796552200	ok	15 Shop / 15 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081105281	1796552200	ok	28 Shop / 28 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081138049	1796552200	ok	6 Shop / 6 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081170817	1796552200	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081203585	1796552200	ok	5 Shop / 5 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081269121	1796552200	ok	18 Shop / 18 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081301889	1796552200	ok	60 Shop / 99 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448081334657	1796552200	ok	5 Shop / 30 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448088281473	1796552200	ok	30 Shop / 30 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448088314241	1796552200	produkt-weg	gedraftet (CJ-CJWC296662001AZ)
+gid://shopify/Product/15448088347009	1796552200	ok	48 Shop / 48 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448088379777	1796552200	produkt-weg	gedraftet (CJ-CJWC296671801AZ)
+gid://shopify/Product/15448088412545	1796552200	ok	24 Shop / 24 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15448088445313	1796552200	produkt-weg	gedraftet (CJ-CJWC296664701AZ)
