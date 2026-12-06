@@ -20,7 +20,7 @@
 
     <div class="lxh-info">
       <p class="lxh-code"><b class="lxh-proz">–10 %</b> {{ 'luxe_home.hero.code_text' | t }} <b class="lxh-codewort" translate="no">WELCOME10</b></p>
-      <p class="lxh-vertrauen"><span>{{ 'luxe_home.hero.trust_1' | t }}</span> <span>{{ 'luxe_home.hero.trust_2' | t }}</span></p>
+      <ul class="lxh-vertrauen" role="list"><li>{{ 'luxe_home.hero.trust_1' | t }}</li><li>{{ 'luxe_home.hero.trust_2' | t }}</li></ul>
     </div>
   </div>
 
@@ -33,19 +33,19 @@
             assign lxh_nr = forloop.index
             case lxh_nr
               when 1
-                assign lxh_sizes = '(min-width:1280px) 270px, (min-width:1100px) 210px, (min-width:600px) 230px, 120px'
+                assign lxh_sizes = '(min-width:1920px) 265px, (min-width:1280px) 195px, (min-width:1100px) 210px, (min-width:600px) 230px, 125px'
                 assign lxh_breite = 480
-                assign lxh_widths = '240, 320, 480'
+                assign lxh_widths = '160, 240, 320, 480'
               when 2
-                assign lxh_sizes = '(min-width:1280px) 220px, (min-width:1100px) 180px, (min-width:600px) 190px, 100px'
+                assign lxh_sizes = '(min-width:1920px) 220px, (min-width:1280px) 165px, (min-width:1100px) 175px, (min-width:600px) 190px, 105px'
                 assign lxh_breite = 360
                 assign lxh_widths = '160, 240, 360'
               when 3
-                assign lxh_sizes = '(min-width:1280px) 190px, (min-width:1100px) 150px, (min-width:600px) 160px, 95px'
+                assign lxh_sizes = '(min-width:1920px) 185px, (min-width:1280px) 140px, (min-width:1100px) 145px, (min-width:600px) 160px, 100px'
                 assign lxh_breite = 360
                 assign lxh_widths = '160, 240, 360'
               else
-                assign lxh_sizes = '(min-width:1280px) 160px, 140px'
+                assign lxh_sizes = '(min-width:1920px) 160px, (min-width:1280px) 120px, 140px'
                 assign lxh_breite = 360
                 assign lxh_widths = '160, 240, 360'
             endcase
