@@ -23,6 +23,13 @@ on:
         required: false
         default: 'all'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: shop-autopilot-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   autopilot:
     runs-on: ubuntu-latest
