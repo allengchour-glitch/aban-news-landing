@@ -14763,3 +14763,6 @@ spiegelfach-aufbewahrungsregal-ohne-bohren-3-g-608300	2607150831281608900	16	9.8
 woll-modal-pullover-fur-herren-639500	2603170856251630000	16	11.80	ok	landeseite
 retro-strickpullover-mit-lockiger-passform-und-613800	2603160119311614200	16	12.10	ok	landeseite
 elegantes-hinten-offenes-kurzkleid-620200	2607150858251620900	16	7.12	ok	landeseite
+pullover-mit-textur-638400	2603160115391638800	16	14.57	ok	landeseite
+gelbe-sommerschoner-maxi-dress-mit-spaghetti-t-612500	2607150833341613100	16	8.92	ok	landeseite
+herren-strickjacke-langarm-623900	2603141353511624600	16	9.29	ok	landeseite

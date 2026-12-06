@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 20:19 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 21:22 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 200 · **101 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 88, teilweise: 4, keine: 9; Preisspanne > 2×: 29) · 1 CJ-Variante: 99 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 217 · **114 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 101, teilweise: 4, keine: 9; Preisspanne > 2×: 32) · 1 CJ-Variante: 103 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -16,19 +16,24 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`) | 25 | 25 | 3.42–3.88 | 16.90 | U-XS, U-S, U-M, U-L |
 | Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`) | 24 | 24 | 2.7–2.93 | 16.90 | Red Bear-XS, Red Bear-S, Red Bear-M, Red Bear-L |
+| Universal Presswasserhahn-Sprayer 360° drehbar (`universal-presswasserhahn-sprayer-360-drehbar-962368`) | 21 | 11 | 3.09–10.56 | 23.90 | Yellow-A-1PC, Yellow-B-1PC, Yellow-C-1PC, Yellow-D-1PC |
 | U-Form-Mütze für Schwangere 70x130 cm (`u-form-mutze-fur-schwangere-70x130-cm-353728`) | 18 | 18 | 5.24–7.85 | 39.90 | Purple-70x130cm, Blue Rabbit-70x130cm, Grey and Navy-70x130cm, White-70x130cm |
 | Mehrzweck-Obst- und Gemüseaufschneider mit Drainage (`mehrzweck-obst-und-gemuseaufschneider-mit-drai-225792`) | 18 | 18 | 5.03–18.17 | 40.90 | Pink eight piece set-Tableware, Sky blue eight piece set-Tableware, Grey eight piece set-Tableware, Dark blue nine piece set-Tableware |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
+| Nachtlicht Cartoon Babyzimmer (`nachtlicht-cartoon-babyzimmer-a45769`) | 14 | 14 | 3.96–3.96 | 21.90 | Yellow rabbit-US, Beer-EU, Pink rabbit-EU, Panda-US |
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Schwangerschaftskissen in Schmetterlingsform (`schwangerschaftskissen-in-schmetterlingsform-b89a59`) | 13 | 13 | 3.02–3.1 | 20.90 | Camel, Grey crown, Pink, Red Stripe |
+| Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`) | 13 | 13 | 3.5–3.5 | 16.90 | 10, 6, 17, 4 |
 | Stiftetui Student – rechteckig, Canvas (`stiftetui-student-rechteckig-canvas-261376`) | 12 | 12 | 5.25–5.41 | 16.90 | Light Yellow, Light Blue, Khaki, Navy |
 | Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`) | 12 | 12 | 8.43–8.87 | 28.90 | Brown-US, Brown-EU, Brown-UK, Green-US |
 | Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`) | 12 | 12 | 12.22–15.68 | 37.90 | AU-Red, EU-Red, UK-Red, US-Red |
+| Multifunktionale Bluetooth-Tischlampe mit Weckfunktion (`multifunktionale-bluetooth-tischlampe-mit-weck-953536`) | 12 | 12 | 16.42–16.42 | 43.90 | Rectangular Lampshade-US, Rectangular Lampshade-EU, Rectangular Lampshade-UK, Rectangular Lampshade-AU |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`) | 11 | 11 | 5.77–5.77 | 21.90 | Royal blue, Orange, Light pink, Silver grey |
 | Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`) | 11 | 11 | 6.82–6.82 | 16.90 | A-40x40cm pillowcase plus pillow, B-40x40cm pillowcase plus pillow, C-40x40cm pillowcase plus pillow, D-40x40cm pillowcase plus pillow |
 | Automatik-Armbanduhr mit Skelett-Zifferblatt (`automatik-armbanduhr-mit-skelett-zifferblatt-804160`) | 11 | 11 | 12.44–13.02 | 22.90 | 1, 2, 3, 4 |
+| Faltbarer transparenter Schuhregal aus Plastik (`faltbarer-transparenter-schuhregal-aus-plastik-607700`) | 11 | 11 | 12.14–86.79 | 607.90 | Double Row-3rd floor-White, Double Row-6th floor-Transparent on 3 sides, Double Row-6th floor-White, Double Row-9th floor-Transparent on 3 sides |
 | J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Campingmatratze (`campingmatratze-063788`) | 10 | 10 | 16.86–50.94 | 93.90 | 1p orange mat only, 2p blue with pillow, 1p orange pillow only, 1p blue pillow only |
 | Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`) | 10 | 10 | 0.44–4.92 | 16.90 | White 9pc, Blue, White 2pc, Blue 5pc |
@@ -44,7 +49,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`) | 8 | 0 | 5.91–22.92 | 75.90 | Black-Folding-2pcs, Black-Telescopic-4pcs, Black-Telescopic-1pc, Black-Telescopic-3pcs |
 | Herren-Armbanduhr mit Quarzwerk, wasserdicht (`herren-armbanduhr-mit-quarzwerk-wasserdicht-997440`) | 8 | 8 | 24.89–24.89 | 35.90 | 5003G Steel Belt Book Black, 5003G Steel Belt Blue, 5003G Steel Belt Book White, 5003G Belt Book Black |
 | Fleece-gefülltes A-Line-T-Shirt-Set (`fleece-gefulltes-a-line-t-shirt-set-653700`) | 8 | 8 | 8.51–8.51 | 28.90 | Black-S-Conventional, Black-S-Fleece Lined, Black-M-Conventional, Black-M-Fleece Lined |
-| Doppelwandige Edelstahl-Schüssel 11-20 cm (`doppelwandige-edelstahl-schussel-11-20-cm-673800`) | 8 | 8 | 0.88–1.8 | 16.90 | 11.5x10.8x5.5cm, 12x11.3x6.1cm, 13x12.5x6.1cm, 14x13.3x7cm |
+| Elektronische Messlöffelwaage 300-500 g (`elektronische-messloffelwaage-300-500-g-400499`) | 8 | 8 | 2.28–5.56 | 16.90 | Black2pc, Green, Set, White |
+| Tischlampe Schmetterling 15 × 30 cm 8 W (`tischlampe-schmetterling-15-30-cm-8-w-609800`) | 8 | 8 | 13.27–13.27 | 38.90 |  Warm light-Butterfly desk lamp-EU, White light-Butterfly desk lamp-EU, Neutral light-Butterfly desk lamp-EU, 3color light-Butterfly desk lamp-EU |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`) | 7 | 7 | 5.49–12.1 | 25.90 | Blue, Arc, Curved 3 teeth, Plane 3 teeth |
@@ -56,6 +62,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Partnerarmband mit Kreuz-Design · 1 Paar (`partnerarmband-mit-kreuz-design-1-paar-5ac601`) | 6 | 6 | 2.55–5.16 | 16.90 | Black no tail chain2pcs, Set1, Black no tail chain, Gold tail chain |
 | U-förmiges Schwangerschaftskissen – Taillenstütze (`u-formiges-schwangerschaftskissen-taillenstutz-204416`) | 6 | 5 | 3.55–4.32 | 23.90 | Pink Independent Liner, Blue Independent Liner, Green Independent Liner, Pink Not Detachable |
 | Ausziehbare Küchenarmatur für Kochfeld (`ausziehbare-kuchenarmatur-fur-kochfeld-408960`) | 6 | 6 | 28.71–38.14 | 89.90 | Chrome silver, Brushed primary color, Black, Gold |
+| LED-Weihnachtsstern zum Aufhängen · batteriebetrieben (`led-weihnachtsstern-zum-aufhangen-batteriebetr-600900`) | 6 | 6 | 3.19–9.9 | 34.90 | Bell-Battery Type, Christmas Tree-Battery Type, Merry Christmas-Battery Type, Santa Claus-Battery Type |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
@@ -63,7 +70,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`) | 5 | 5 | 3.1–3.1 | 16.90 | 9.6x8.2x1.6CM-silvery, 9.6x8.2x1.6CM-blue, 9.6x8.2x1.6CM-Golden, 9.6x8.2x1.6CM-black |
 | Sofahusse elastisch · geometrisch · 90–140 cm (`sofahusse-elastisch-geometrisch-90-140-cm-981248`) | 5 | 5 | 5.62–15.63 | 42.90 | Spring-Single 90to140cm, Spring-Double 150to185cm, Spring-Three 190to230cm, Spring-Four people 235to300cm |
 | Armband mit Krone-Charme, verstellbar 16 cm (`armband-mit-krone-charme-verstellbar-16-cm-392000`) | 5 | 5 | 6.71–20.89 | 36.90 | Rose Gold, Silver, Black, Gold |
-| Navy Blue Thermo Lunch Tote (`navy-blue-thermo-lunch-tote-619800`) | 5 | 5 | 2.54–2.54 | 16.90 | Navy Blue, Pink, Black, Blue |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
@@ -78,6 +84,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Universal-Maulschlüssel 6 Zoll, 14-in-1 (`universal-maulschlussel-6-zoll-14-in-1-091299`) | 4 | 0 | 2.91–6.18 | 18.90 | 6 inch, 6 inch red black, 8 inch, 8 inch open |
 | Kosmetikspiegel mit LED und Vergrösserung (`kosmetikspiegel-mit-led-und-vergrosserung-624300`) | 4 | 4 | 7.99–9.03 | 24.90 | Black-10 Times, Black-20 Times, Black-30 Times, Black-40 Times |
 | LED Gesichtsmasken-Set mit Farblicht (`led-gesichtsmasken-set-mit-farblicht-278656`) | 4 | 4 | 10.49–11.29 | 34.90 | Gold-No box-USB, Gold-Tape box-USB, Rose Gold-No box-USB, Rose Gold-Tape box-USB |
+| Aufbewahrungsbox aus Baumwollseil mit Deckel (`aufbewahrungsbox-aus-baumwollseil-mit-deckel-635300`) | 4 | 4 | 8.14–8.14 | 54.90 | White Solid Color Style-46cmx36cm, Pure Black Style-46cmx36cm, Light Coffee White Model-46cmx36cm, Black Coffee Style-46cmx36cm |
+| Multifunktionaler elektrischer Kochtopf 600 W (`multifunktionaler-elektrischer-kochtopf-600-w-913408`) | 4 | 4 | 8.51–8.59 | 46.90 | White-US, White-EU, White-UK, White-AU |
+| Käsereibe aus Edelstahl (`kasereibe-aus-edelstahl-b24991`) | 4 | 4 | 2.62–5.16 | 22.90 | Bagged, Two cheese grates boxed, Single cheese planer set boxe, Boxed |
+| Kinderzimmer-Wandlampe bunte Wolke (`kinderzimmer-wandlampe-bunte-wolke-614720`) | 4 | 4 | 19.2–19.2 | 46.90 | Blue, Yellow, Pink, White |
+| Grosse Deckenlampe – schlicht & modern (`grosse-deckenlampe-schlicht-modern-607680`) | 4 | 4 | 31.48–52.39 | 88.90 | Single lap 40cm black-White light, Single lap 40cm black-Stepless dimming, Single lap 60cm black-White light, Single lap 60cm black-Stepless dimming |
+| Tischläufer mit Elch und Schneemann, 35 x 180 cm (`tischlaufer-mit-elch-und-schneemann-35-x-180-c-7cdb1a`) | 4 | 4 | 2.95–3.12 | 16.90 | B, K, A, C |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -88,7 +100,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`) | 3 | 3 | 9.93–22.14 | 31.90 | Silver-Couples, Silver-Male ring, Silver-Female  ring |
 | Barberschere 17,5 cm – Edelstahl, 62 HRC (`barberschere-17-5-cm-edelstahl-62-hrc-60163a`) | 3 | 0 | 5.96–11.92 | 30.90 | Flat shear, Two piece set, Dental scissors |
 | Gesichtsprimer für mattes Finish – 30 g (`gesichtsprimer-fur-mattes-finish-30-g-239471`) | 3 | 0 | 4.38–4.38 | 16.90 | Natural color, Light Green, Light Purple |
-| Gesichts-Massager mit Gyro-Dumbbell (`gesichts-massager-mit-gyro-dumbbell-192888`) | 3 | 3 | 6.65–6.65 | 16.90 | Pink, Gold, White |
+| 2-in-1 Ölspender mit Silikon-Pinsel, 550 ml (`2-in-1-olspender-mit-silikon-pinsel-550-ml-656960`) | 3 | 3 | 2.37–2.37 | 19.90 | Yellow, Green, Brown |
+| Silikon-Mushroom-Eiswürfelform – leicht lösbar (`silikon-mushroom-eiswurfelform-leicht-losbar-440320`) | 3 | 3 | 2.09–2.09 | 16.90 | Grey, Yellow, Baby blue |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
@@ -106,4 +119,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`) | 2 | 2 | 3.98–4.98 | 16.90 | Gold, A Gold |
 | Süsswasserperlen-Armband · 18 cm (`susswasserperlen-armband-18-cm-53d7bf`) | 2 | 0 | 16.86–16.86 | 26.90 | Single ring, Double Loop |
 | Paar-Ringe Dream Planet aus 925er Silber (`paar-ringe-dream-planet-aus-925er-silber-907840`) | 2 | 2 | 6.16–11.67 | 20.90 | Silver-Women's, Silver-MEN |
-| Ultraschall-Gesichtsreiniger mit negativem Ionen-Effekt (`ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91`) | 2 | 1 | 20.44–20.44 | 30.90 | Black, White |
+| Küchenhacker aus 4116 Molybdän-Vanadium-Stahl (`kuchenhacker-aus-4116-molybdan-vanadium-stahl-694036`) | 2 | 2 | 9.48–10.87 | 28.90 | Knife, Knife + sharpener |
