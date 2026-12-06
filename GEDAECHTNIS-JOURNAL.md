@@ -62,6 +62,20 @@
 
 
 
+## ⌚ Vier Uhren mit unbelegtem «wasserdicht» («ich_jetzt»-Inventar, 06.12.2026 ~17:00 UTC, Ultracode an): Aussage aus Titel, SEO und Text entfernt, ehrlicher Satz an die Stelle — und 569 weitere Uhren ohne genannten Prüfwert gemessen
+
+**Klasse:** eine Zusage, die kein Datenblatt trägt (UWG Art. 3, Hausregel «nur Belegtes»); gleiche Klasse wie Heil-/Klingen-Aussagen. Das CJ-Datenblatt nennt bei den vier Uhren weder Tiefe noch ATM noch IP («Waterproof» steht nur im CJ-Produktnamen).
+
+**GEÄNDERT (live, Admin-API zurückgelesen ✓ bei allen vier; Handles unverändert):**
+- `wasserdichte-herren-automaticuhr-…-619500`: Titel «Herren-Automaticuhr mit 14mm Gehäuse», SEO-Titel/-Text, Satz «Die wasserdichte …» → «Die …», Punkt «Wasserdichtes Design» weg.
+- `herren-sport-quarzuhr-wasserdicht-779072`: Titel + SEO-Titel ohne «, wasserdicht» (der Text sagte schon ehrlich «Ein Wert für den Wasserschutz ist nicht angegeben» — Titel und Text widersprachen sich).
+- `herrenuhr-automatic-606600`: Satz «Sie ist wasserdicht …» und Punkt «Wasserdicht für den täglichen Gebrauch» weg.
+- `trendy-automatikuhr-mit-leuchtzifferblatt-620100`: Punkt «wasserfest» weg.
+- Bei den drei Uhren mit Text-Eingriff steht vor der Aufzählung (Marke `<!-- ls-wasser-0612 -->`): «Wasserschutz: Für diese Uhr ist kein Wert für den Wasserschutz angegeben. Trage sie deshalb nicht beim Schwimmen oder Duschen.» Live-Seite per Web-Abruf gegengelesen (Titel, kein «wasserdicht», Hinweis da). Keine FR-Übersetzungen vorhanden (leere Abfrage).
+- Werkzeug `automation/uwg_wasserdicht_0612.py`: Trockenlauf Vorgabe, `SCHARF=1` sichert den Vorher-Stand nach `dropship/uwg-wasserdicht-0612/vorher.json` (mit Prüfsumme des Nachher-Stands), schreibt, liest zurück; `--zurueck` stellt nur wieder her, wenn das Produkt noch genau unserem Nachher-Stand entspricht (sonst Exit 3, nichts überschrieben); jedes Muster muss genau 1× passen (sonst Abbruch); bliebe nach dem Plan irgendwo eine Wasseraussage stehen, wird nichts geschrieben. Selbsttest 29 Prüfungen, 6/6 Mutationen gefangen (eine fiel zuerst durch: «Trockenlauf schreibt»).
+
+**GEMESSEN (nur lesen, `--messen`):** von 2'083 aktiven Uhren (Tag `uhren`, inkl. Smartwatches) tragen 1'099 eine Wasseraussage in Titel/Beschreibung, **569 davon OHNE genannten Prüfwert** (IP/ATM/Meter/bar). Ein genannter Wert belegt noch nichts, er macht die Aussage nur prüfbar. **Offen (Folgeaufgabe, kein Betreiber-Punkt):** je Produkt das CJ-Datenblatt fragen (≈ 10 Punkte je Produkt, ≈ 5'700 Punkte, nach dem Reset 00:00 UTC): Wert vorhanden → Aussage mit Wert formulieren («bis 3 ATM laut Datenblatt»), sonst Aussage raus + ehrlicher Satz — dasselbe Werkzeug mit einer Regel statt vier Handplänen; nie auf Verdacht schreiben.
+
 ## 🎠 Karussell-Takt («ich_jetzt»-Inventar, 06.12.2026 ~15:00–16:00 UTC, Ultracode an): «Kein postbares Karussell» setzte mit Exit 0 die 24-h-Marke — 1 Karussell in 3,5 Tagen statt täglich
 
 **Klasse:** Ein Poster, der ein WARTENDES Set mit Exit 0 meldet, gibt dem Autopiloten die Tagesmarke ohne Post («nichts zu tun» ≠ «noch nicht»).
