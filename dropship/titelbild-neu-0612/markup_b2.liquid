@@ -5,7 +5,7 @@
   assign lxh_produkte = settings.lxh_products
   assign lxh_anzahl = lxh_produkte | size
 -%}
-<section data-hero class="lxh-hero" aria-labelledby="lxh-h1">
+<section data-hero class="lxh-hero{% if lxh_anzahl < 3 %} lxh-leer{% endif %}" aria-labelledby="lxh-h1">
   <div class="lxh-licht" aria-hidden="true"></div>
   <div class="lxh-kegel" aria-hidden="true"></div>
 
@@ -64,7 +64,7 @@
                 {%- endif -%}
               {%- endif -%}
             </span>
-            <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}{{ p.price | money }}</span></a></li>
+            <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}<span class="lxh-betrag">{{ p.price | money }}</span></span></a></li>
         {%- endfor -%}
       </ul>
     </div>

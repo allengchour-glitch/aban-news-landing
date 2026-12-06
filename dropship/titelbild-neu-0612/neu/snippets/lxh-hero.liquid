@@ -3,7 +3,7 @@
   Aufruf: render-Tag mit den Argumenten settings (= section.settings) und locale_root (= lx_locale_root) in sections/luxe-edit-home.liquid; Einstellung hero_version
   Ohne Video, ohne JavaScript; Bilder über image_url mit passender Breite; Produkte = Einstellung lxh_products (nur VERÖFFENTLICHTE erscheinen, ein
   Entwurfs-Produkt fällt von selbst heraus). Texte: luxe_home.hero.* (de/fr/en). Rückweg: hero_version = alt oder apply.mjs ZURUECK=1.
-  CSS-Block unverändert aus dem geprüften Entwurf übernommen (SHA-256 cda0258ecc0c1901…).
+  CSS-Block unverändert aus dem geprüften Entwurf übernommen (SHA-256 a216427a8d596583…).
 {%- endcomment -%}
 <style>
 /* ===== LuxeStyle · Titelbild «Dunkel und Licht» v2 · alle Klassen lxh- · nichts bewegt sich ===== */
@@ -86,8 +86,9 @@
   box-shadow:inset 0 0 24px rgba(52,30,8,.30),inset 0 10px 18px -10px rgba(255,244,222,.45)}
 .lxh-hero .lxh-bogen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lxh-hero .lxh-frei img{object-fit:contain;mix-blend-mode:multiply}
-.lxh-hero .lxh-preis{display:block;height:var(--lxh-regal);padding-top:11px;text-align:center;white-space:nowrap;
+.lxh-hero .lxh-preis{display:block;height:var(--lxh-regal);padding-top:11px;text-align:center;
   font:600 12.5px/1.2 var(--lxh-sans);letter-spacing:.01em;color:var(--lxh-gold-hell)}
+.lxh-hero .lxh-betrag{white-space:nowrap}
 .lxh-hero .lxh-ab{font-weight:400;font-size:.9em;color:var(--lxh-leise)}
 .lxh-hero .lxh-link{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;
   min-height:44px;margin:4px auto 0;padding:0 6px;
@@ -142,6 +143,10 @@
   .lxh-hero .lxh-reihe{gap:3%}
   .lxh-hero .lxh-k1{flex-basis:37%}.lxh-hero .lxh-k2{flex-basis:31%}.lxh-hero .lxh-k3{flex-basis:26%}.lxh-hero .lxh-k4{display:none}
   .lxh-hero .lxh-link{margin-top:6px;font-size:16px}
+  /* weniger als drei Produkte erscheinen (Entwurf/gesperrt): keine leere rechte Spalte, nur Text und der Link darunter */
+  .lxh-hero.lxh-leer{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "buehne";min-height:0;padding-bottom:22px}
+  .lxh-hero.lxh-leer .lxh-buehne{justify-self:start;width:auto;margin-top:4px}
+  .lxh-hero.lxh-leer .lxh-link{margin-left:0}
 }
 @media (min-width:1280px){
   .lxh-hero .lxh-reihe{gap:2%}
@@ -161,7 +166,7 @@
   assign lxh_produkte = settings.lxh_products
   assign lxh_anzahl = lxh_produkte | size
 -%}
-<section data-hero class="lxh-hero" aria-labelledby="lxh-h1">
+<section data-hero class="lxh-hero{% if lxh_anzahl < 3 %} lxh-leer{% endif %}" aria-labelledby="lxh-h1">
   <div class="lxh-licht" aria-hidden="true"></div>
   <div class="lxh-kegel" aria-hidden="true"></div>
 
@@ -220,7 +225,7 @@
                 {%- endif -%}
               {%- endif -%}
             </span>
-            <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}{{ p.price | money }}</span></a></li>
+            <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}<span class="lxh-betrag">{{ p.price | money }}</span></span></a></li>
         {%- endfor -%}
       </ul>
     </div>
