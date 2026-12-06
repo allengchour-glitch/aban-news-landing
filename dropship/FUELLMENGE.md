@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-05 12:12 UTC
+# Füllmenge fehlt — Stand 2026-12-06 10:36 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 140 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 1 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 139 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -145,4 +145,3 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Flüssige Foundation mit Concealer und Öl-Kontrolle](https://luxestyle.ch/products/flussige-foundation-mit-concealer-und-ol-kontr-640000) | — | nichts lesbar |  |
 | [Bartpflege-Set mit Öl, Balsam und Zubehör](https://luxestyle.ch/products/bartpflege-set-mit-ol-balsam-und-zubehor-261568) | — | nichts lesbar |  |
 | [Elektrischer Gesichtsreiniger gegen Mitesser](https://luxestyle.ch/products/elektrischer-gesichtsreiniger-gegen-mitesser-c40c7a) | — | nichts lesbar |  |
-| [Retinol-Creme mit Vitamin C und E](https://luxestyle.ch/products/retinol-creme-mit-vitamin-c-und-e-9cf06c) | 50 ml | sicher (ml+oz) · geschrieben | 50 @ 353847170466.jpg; 50 1.7 @ 2459996672603.jpg; 50 @ 980939690098.jpg |
