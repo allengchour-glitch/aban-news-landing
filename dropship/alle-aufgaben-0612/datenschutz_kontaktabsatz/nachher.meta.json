@@ -6,8 +6,9 @@
  "byte_gleich_zum_plan": true,
  "sha256_fr": "18e0e18e1bf98925e4ae1f4a56cf25bf2ba719974a2458052152f7c3ed2e8edc",
  "zeichen_fr": 22856,
- "fr_geschrieben_utc": "2026-12-06T23:22:28Z",
+ "fr_geschrieben_utc": "2026-12-06T23:21:21Z",
  "fr_outdated": false,
  "andere_policies_unveraendert": true,
- "en_it_unveroeffentlicht_unberuehrt": true
+ "en_it_unveroeffentlicht_unberuehrt": true,
+ "de_geschrieben_utc_laut_shopify": "2026-12-06T23:20:47Z"
 }

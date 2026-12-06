@@ -1,0 +1,242 @@
+{
+ "luxe_home.extra.eyebrow": {
+  "fr": "Une sélection pour ton quotidien",
+  "outdated": false,
+  "de": "Auswahl für deinen Alltag",
+  "digest": "fede0bf675be482c9dc07cda3ee446eeb0efadc3c133c19e44b9b6de373c433b"
+ },
+ "luxe_home.extra.jewellery_intro": {
+  "fr": "De nouveaux détails pour ton style.",
+  "outdated": false,
+  "de": "Neue Akzente für deinen persönlichen Stil.",
+  "digest": "003185c482d4bc1fb47aeb7acaa4301f5199039ace6db155e38f5cf6a7663af1"
+ },
+ "luxe_home.extra.home_heading": {
+  "fr": "Pour ta maison",
+  "outdated": false,
+  "de": "Für dein Zuhause",
+  "digest": "3aea605e1f25b3246e20e7e07315255f05de9332cdc3bc9fcf581a5b73da7b74"
+ },
+ "luxe_home.extra.home_intro": {
+  "fr": "Des détails singuliers pour ton intérieur.",
+  "outdated": false,
+  "de": "Entdecke besondere Details für deine Räume.",
+  "digest": "ef23ad1f065bed6666f71e00d01a364f2bb8010a357552db1c1a65a94824ef7a"
+ },
+ "luxe_home.extra.season_intro": {
+  "fr": "Découvre notre sélection hivernale et trouve de l’inspiration pour Noël.",
+  "outdated": false,
+  "de": "Entdecke unsere Winterauswahl und sammle Ideen für Weihnachten.",
+  "digest": "5dfab5742da9caeb4dc04afd21339983adeaa276a78fb99c06b9545fedf11045"
+ },
+ "luxe_home.extra.gifts_heading": {
+  "fr": "Idées cadeaux pour tes proches",
+  "outdated": false,
+  "de": "Geschenkideen für deine Liebsten",
+  "digest": "a60e48a61abd7f40cadec2fb4b918bd8b82af8f3a519824ab9a1ba161506fac3"
+ },
+ "luxe_home.extra.beauty_intro": {
+  "fr": "Pinceaux, miroirs, coiffure et nail art pour ta routine beauté.",
+  "outdated": false,
+  "de": "Pinsel, Spiegel, Haar-Styling und Nageldesign für deine Beauty-Routine.",
+  "digest": "b272a44d1dbf881de7b27969a661df11792c164a9d06e77680f77d2dc3174bf1"
+ },
+ "luxe_home.discovery.eyebrow": {
+  "fr": "De nouvelles idées pour ton quotidien",
+  "outdated": false,
+  "de": "Neue Ideen für deinen Alltag",
+  "digest": "ec462334c15966dae776cbe3fbd589f8441f54c6d491fd98b7f95f8232c02323"
+ },
+ "luxe_home.discovery.jewellery": {
+  "fr": "Des bijoux pour ton style.",
+  "outdated": false,
+  "de": "Schmuckstücke für deinen persönlichen Stil.",
+  "digest": "32c94e7c325a6f45cf00f9959d1467a6148f4f3c2248ee2e891f90153febe47c"
+ },
+ "luxe_home.discovery.home": {
+  "fr": "De nouveaux détails pour ton lieu préféré.",
+  "outdated": false,
+  "de": "Neue Akzente für deinen Lieblingsort.",
+  "digest": "9f0c59df595a4751ed6b40d6bd24d49557ccbc8c0c6c53cdfd8285456e6fc00e"
+ },
+ "luxe_home.budget.heading": {
+  "fr": "Trouver ta prochaine découverte",
+  "outdated": false,
+  "de": "Finde deine nächste Entdeckung",
+  "digest": "952eb7c5b16ef05107d1795e9a78614c1b6b1840ea5ac0f2cb0300c8a7ce7625"
+ },
+ "luxe_home.budget.medium_note": {
+  "fr": "Des idées pour toi et pour les autres",
+  "outdated": false,
+  "de": "Ideen für dich und andere",
+  "digest": "aae1c55bf439320585cc184efa91c45cb653bdd1092be9fce92fe62406095412"
+ },
+ "luxe_home.help.intro": {
+  "fr": "Trouve les options qui te conviennent et les informations sur ta commande.",
+  "outdated": false,
+  "de": "Finde die passende Auswahl und die Informationen zu deiner Bestellung.",
+  "digest": "b817616546bfb042071900e68f600221896062e44033569a7ff3dfcdbfa777b4"
+ },
+ "luxe_home.help.answer_options": {
+  "fr": "Les options disponibles et les détails figurent sur la page de chaque produit. Si une information manque, contacte-nous avant de commander.",
+  "outdated": false,
+  "de": "Die verfügbaren Ausführungen und Angaben findest du auf der jeweiligen Produktseite. Fehlt eine Information, kontaktiere uns vor deiner Bestellung.",
+  "digest": "9c9945031fcd113a7a7552e0d27806919d77decd05cd682c4b01bd7c2cea32e7"
+ },
+ "luxe_home.help.answer_delivery": {
+  "fr": "Consulte les informations actuelles sur les pages suivantes avant de commander.",
+  "outdated": false,
+  "de": "Lies die aktuellen Informationen auf den folgenden Seiten, bevor du bestellst.",
+  "digest": "7f616c4dff5a266737976b71cfea714bee9ed97c74587cba9d0eb95151bf1a05"
+ },
+ "luxe_home.choices.intro": {
+  "fr": "Ta création commence par le bon produit. Découvre des t-shirts, des sweats à capuche, des tasses et bien plus.",
+  "outdated": false,
+  "de": "Deine Gestaltung beginnt mit dem passenden Produkt. Entdecke T-Shirts, Hoodies, Tassen und mehr.",
+  "digest": "c5947948d8ca3a240e2e98524afe6ba6bd1bd3b32eabb5c671a1797f3beabb6a"
+ },
+ "luxe_home.hero.description": {
+  "fr": "Mode, maison, cadeaux et bien plus. Découvre ton prochain coup de cœur.",
+  "outdated": false,
+  "de": "Mode, Wohnen, Geschenke und mehr. Entdecke deine nächste Lieblingsidee.",
+  "digest": "a1cedfa86bb6370c3e765f1f926232c10139558f76b1086bc30dff1384fce492"
+ },
+ "luxe_home.hero.code_text": {
+  "fr": "sur ta première commande avec le code",
+  "outdated": false,
+  "de": "auf deine erste Bestellung mit Code",
+  "digest": "c40f236d4445e6688e7acef599c714c13f65d0cb97961e09c301699a0019c23b"
+ },
+ "luxe_home.sch_nes_f_r_deinen_alltag_14a23": {
+  "fr": "De belles idées pour ton quotidien",
+  "outdated": false,
+  "de": "Schönes für deinen Alltag",
+  "digest": "14a237b345833a9e73e92e66d1529b88116003cca9fbcb9106ebfbc4f10e0656"
+ },
+ "luxe_home.dein_raum_4d8b3": {
+  "fr": "Ton espace.",
+  "outdated": false,
+  "de": "Dein Raum.",
+  "digest": "4d8b3397eb5897098ce2f71b7c2abe6bb85a94b6bab687bd32a7a32aed36e6ec"
+ },
+ "luxe_home.dein_84624": {
+  "fr": "Ton",
+  "outdated": false,
+  "de": "Dein",
+  "digest": "8462494e1bbd3a7db6f281c64e8bf315b8a33b76e771903408520c23fd2d19b2"
+ },
+ "luxe_home.manchmal_beginnt_etwas_besondere_c2d36": {
+  "fr": "Parfois, un petit détail suffit à créer un moment particulier. Découvre le projecteur de ciel étoilé chez LuxeStyle.",
+  "outdated": false,
+  "de": "Manchmal beginnt etwas Besonderes mit einem kleinen Detail. Entdecke den Sternenlicht-Projektor bei LuxeStyle.",
+  "digest": "c2d36f332c08afde31af82f68f403911450d78ce2a498bd46dd3cc19ef666687"
+ },
+ "luxe_home.oder_finde_deine_einkaufswelt_e4733": {
+  "fr": "Ou trouver ton univers",
+  "outdated": false,
+  "de": "Oder finde deine Einkaufswelt",
+  "digest": "e47332c7324c719756460dfdae9285b6a5c739d959883dc964703c11cbdab47c"
+ },
+ "luxe_home.das_detail_f_r_dein_zuhause_8ab47": {
+  "fr": "Le détail pour ta maison",
+  "outdated": false,
+  "de": "Das Detail für dein Zuhause",
+  "digest": "8ab47a56fec32e11b1b6585087049e7c758c70db5a7899ffd12ebff4d6d7457f"
+ },
+ "luxe_home.deine_einkaufswelten_8c136": {
+  "fr": "Tes univers",
+  "outdated": false,
+  "de": "Deine Einkaufswelten",
+  "digest": "8c136bca826bc13b16a1b24d9eb3e781bc1a5653af72a4a2f3d3623a74f5a5a4"
+ },
+ "luxe_home.was_passt_zu_dir_8d3c4": {
+  "fr": "Qu’est-ce qui te correspond ?",
+  "outdated": false,
+  "de": "Was passt zu dir?",
+  "digest": "8d3c49068e695c41fe4767ea9d645bc65f0373402160635d3466602e7b31bb89"
+ },
+ "luxe_home.ideen_f_r_dein_zuhause_58dba": {
+  "fr": "Des idées pour ta maison",
+  "outdated": false,
+  "de": "Ideen für dein Zuhause",
+  "digest": "58dba5ea10e37d0fd3aaf4adb6e156cf0efbef6af63d9897b4897a7ecc4c176b"
+ },
+ "luxe_home.ganz_dein_stil_dc520": {
+  "fr": "Tout à fait ton style.",
+  "outdated": false,
+  "de": "Ganz dein Stil.",
+  "digest": "dc5207b1fb80a6475b1266df22db63672183444ed53aa942b71ff8220dc1c52b"
+ },
+ "luxe_home.f_r_dein_zuhause_3aea6": {
+  "fr": "Pour ta maison",
+  "outdated": false,
+  "de": "Für dein Zuhause",
+  "digest": "3aea605e1f25b3246e20e7e07315255f05de9332cdc3bc9fcf581a5b73da7b74"
+ },
+ "luxe_home.du_8f547": {
+  "fr": "toi.",
+  "outdated": false,
+  "de": "du.",
+  "digest": "8f5478856cec215d481981cad16269bdcfc21effcbaf5ca0efefb37917c44262"
+ },
+ "luxe_home.entdecke_das_blumenkleid_mit_sch_43f24": {
+  "fr": "Découvre la robe à fleurs et à laçage. Tu trouveras la taille qui te convient et toutes les informations directement sur la page du produit.",
+  "outdated": false,
+  "de": "Entdecke das Blumenkleid mit Schnürung. Die passende Grösse und alle Produktangaben findest du direkt beim Artikel.",
+  "digest": "43f241a699cd6c2856aaaaa003fd056bc951f52b50fbb6588c38aebf57d8f1e7"
+ },
+ "luxe_home.f_r_dich_9f11f": {
+  "fr": "pour toi.",
+  "outdated": false,
+  "de": "für dich.",
+  "digest": "9f11fc21cfb07413b8b450f6469f550809cf84e85488cedbb015b335bdd3e496"
+ },
+ "luxe_home.eine_idee_f_r_einen_lieben_mensc_976d1": {
+  "fr": "Une idée pour une personne qui compte. Un nouveau détail pour la maison. Trouve ton prochain petit moment préféré.",
+  "outdated": false,
+  "de": "Eine Idee für einen lieben Menschen. Ein neues Detail für zuhause. Finde deinen nächsten kleinen Lieblingsmoment.",
+  "digest": "976d1ad2783a536f88fd896a4aa374ed2db0adda65eb71b1858187b2df1c6816"
+ },
+ "luxe_home.sch_nes_f_r_deinen_alltag_ecdb9": {
+  "fr": "De belles idées pour ton quotidien.",
+  "outdated": false,
+  "de": "Schönes für deinen Alltag.",
+  "digest": "ecdb94314f9e5e48a77141d36e88e79438d8c63bb0d64916bf347dedd1f57271"
+ },
+ "luxe_home.was_suchst_du_672c5": {
+  "fr": "Que cherches-tu ?",
+  "outdated": false,
+  "de": "Was suchst du?",
+  "digest": "672c54507215272b135a6d62aee5065de7547497af0a12493f14683d8e6830e0"
+ },
+ "luxe_home.design.eyebrow": {
+  "fr": "Ton idée. Ton choix.",
+  "outdated": false,
+  "de": "Deine Idee. Deine Auswahl.",
+  "digest": "f9712e14f33660d5a0a9a5e7ac29d6ea70adc7672e8076721bb77eb24d5f9fbf"
+ },
+ "luxe_home.design.heading": {
+  "fr": "Créer à ton image.",
+  "outdated": false,
+  "de": "Mach es persönlich.",
+  "digest": "3350a9d5fc5610692a58e28318a26f510ed2315c1f49c700f79dcbc785eb9880"
+ },
+ "luxe_home.design.description": {
+  "fr": "T-shirts, sweats à capuche, tasses et bien plus : découvre les produits, les couleurs, les tailles et les options au même endroit.",
+  "outdated": false,
+  "de": "T-Shirts, Hoodies, Tassen und mehr: Entdecke die Produkte und ihre Farben, Grössen und Ausführungen an einem Ort.",
+  "digest": "847970ab4118557fd93628c515a757daa06d191d66e5b99291a2d35074225541"
+ },
+ "luxe_home.more.eyebrow": {
+  "fr": "De nouvelles idées pour ton quotidien",
+  "outdated": false,
+  "de": "Neue Ideen für deinen Alltag",
+  "digest": "ec462334c15966dae776cbe3fbd589f8441f54c6d491fd98b7f95f8232c02323"
+ },
+ "luxe_home.more.intro": {
+  "fr": "Pour tes sorties, ta routine ou ton chien. Découvre d’autres produits et leurs options.",
+  "outdated": false,
+  "de": "Für unterwegs, für deine Routine oder für deinen Hund. Entdecke weitere Produkte und ihre Auswahl.",
+  "digest": "a83fe5931a0e293c7e38bc4e3ae37a16db93df0cfe5044c51b97025b62429292"
+ }
+}

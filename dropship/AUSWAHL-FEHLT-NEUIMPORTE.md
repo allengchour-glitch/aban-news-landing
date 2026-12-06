@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 22:24 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 23:25 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 222 · **115 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 100, teilweise: 4, keine: 11; Preisspanne > 2×: 32) · 1 CJ-Variante: 107 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 230 · **123 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 107, teilweise: 5, keine: 11; Preisspanne > 2×: 32) · 1 CJ-Variante: 107 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -12,16 +12,21 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kissenbezug 50 × 50 cm grau (`kissenbezug-50-50-cm-grau-849280`) | 50 | 50 | 2.98–7.57 | 21.90 | Earthy yellow-30x50cmpillow, Earthy yellow-30x50cmpillowcase, Earthy yellow-45x45cmpillow, Earthy yellow-45x45cmpillowcase |
 | Männer-Fleece-Halbbereiz-Strick mit Rollkragen (`manner-fleece-halbbereiz-strick-mit-rollkragen-636300`) | 40 | 40 | 13.78–13.78 | 29.90 | Army Green-M, Army Green-L, Army Green-XL, Army Green-S |
 | Warmes Hundesweatshirt für grosse Hunde (`warmes-hundesweatshirt-fur-grosse-hunde-697280`) | 36 | 36 | 3.4–6.76 | 17.90 | Red and black grid-XS, Red and black grid-S, Red and black grid-M, Red and black grid-L |
+| Hundeshirt mit kurzem Ärmel (`hundeshirt-mit-kurzem-armel-523cee`) | 32 | 8 | 3.48–5.74 | 16.90 | Red-4XL, Blue-XXL, Red-L, Yellow-XL |
 | Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`) | 29 | 29 | 2.27–6.48 | 16.90 | Green-L, Green-S, Grey-XS, Green-XXL |
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`) | 25 | 25 | 3.42–3.88 | 16.90 | U-XS, U-S, U-M, U-L |
 | Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`) | 24 | 24 | 2.7–2.93 | 16.90 | Red Bear-XS, Red Bear-S, Red Bear-M, Red Bear-L |
 | Universal Presswasserhahn-Sprayer 360° drehbar (`universal-presswasserhahn-sprayer-360-drehbar-962368`) | 21 | 11 | 3.09–10.56 | 23.90 | Yellow-A-1PC, Yellow-B-1PC, Yellow-C-1PC, Yellow-D-1PC |
+| Hundepullover · warme Weste für den Winter (`hundepullover-warme-weste-fur-den-winter-c0b72f`) | 21 | 0 | 3.49–3.6 | 16.90 | Red-XL, Red-XS, Red-XXL, Grey-XL |
 | U-Form-Mütze für Schwangere 70x130 cm (`u-form-mutze-fur-schwangere-70x130-cm-353728`) | 18 | 18 | 5.24–7.85 | 39.90 | Purple-70x130cm, Blue Rabbit-70x130cm, Grey and Navy-70x130cm, White-70x130cm |
 | Mehrzweck-Obst- und Gemüseaufschneider mit Drainage (`mehrzweck-obst-und-gemuseaufschneider-mit-drai-225792`) | 18 | 18 | 5.03–18.17 | 40.90 | Pink eight piece set-Tableware, Sky blue eight piece set-Tableware, Grey eight piece set-Tableware, Dark blue nine piece set-Tableware |
+| Hundewinterpullover – warm & dick (`hundewinterpullover-warm-dick-331648`) | 18 | 18 | 6.23–6.42 | 16.90 | Blue-XS, Blue-S, Blue-M, Blue-L |
 | Geometrisches Armband in Roségold (`geometrisches-armband-in-rosegold-293824`) | 16 | 16 | 2.22–3.25 | 16.90 | Rose Gold-17cm, Rose Gold-18cm, Rose Gold-19cm, Rose Gold-20cm |
+| Hundepullover aus Baumwolle mit Samtfutter (`hundepullover-aus-baumwolle-mit-samtfutter-0234ea`) | 15 | 15 | 4.71–4.71 | 16.90 | Yellow-M, Yellow-L, Black-M, White-S |
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Nachtlicht Cartoon Babyzimmer (`nachtlicht-cartoon-babyzimmer-a45769`) | 14 | 14 | 3.96–3.96 | 21.90 | Yellow rabbit-US, Beer-EU, Pink rabbit-EU, Panda-US |
+| Hundepullover mit Kapuze, Schneeflockenmuster (`hundepullover-mit-kapuze-schneeflockenmuster-089344`) | 14 | 14 | 4.39–4.39 | 16.90 | Khaki-XS, Khaki-S, Khaki-M, Khaki-L |
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Schwangerschaftskissen in Schmetterlingsform (`schwangerschaftskissen-in-schmetterlingsform-b89a59`) | 13 | 13 | 3.02–3.1 | 20.90 | Camel, Grey crown, Pink, Red Stripe |
 | Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`) | 13 | 13 | 3.5–3.5 | 16.90 | 10, 6, 17, 4 |
@@ -29,7 +34,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`) | 12 | 12 | 8.43–8.87 | 28.90 | Brown-US, Brown-EU, Brown-UK, Green-US |
 | Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`) | 12 | 12 | 12.22–15.68 | 37.90 | AU-Red, EU-Red, UK-Red, US-Red |
 | Multifunktionale Bluetooth-Tischlampe mit Weckfunktion (`multifunktionale-bluetooth-tischlampe-mit-weck-953536`) | 12 | 12 | 16.42–16.42 | 43.90 | Rectangular Lampshade-US, Rectangular Lampshade-EU, Rectangular Lampshade-UK, Rectangular Lampshade-AU |
-| Winterpullover für Golden Retriever (`winterpullover-fur-golden-retriever-921303`) | 12 | 0 | 7.53–10.54 | 24.90 | Yellow green-XXL, Yellow green-7XL, Orange blue-6XL, Yellow green-6XL |
+| Hundepullover mit Reissverschluss und Kontrastnähten (`hundepullover-mit-reissverschluss-und-kontrast-491200`) | 12 | 12 | 5.92–5.92 | 16.90 | Pink-XS, Pink-S, Pink-M, Pink-L |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`) | 11 | 11 | 5.77–5.77 | 21.90 | Royal blue, Orange, Light pink, Silver grey |
 | Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`) | 11 | 11 | 6.82–6.82 | 16.90 | A-40x40cm pillowcase plus pillow, B-40x40cm pillowcase plus pillow, C-40x40cm pillowcase plus pillow, D-40x40cm pillowcase plus pillow |
@@ -41,10 +46,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Hundepullover in Lila mit Rollkragen (`hundepullover-in-lila-mit-rollkragen-684736`) | 10 | 10 | 2.32–2.97 | 16.90 | Color-XS, Color-S, Color-M, Color-L |
 | Pflanzenbindemaschine für Garten (`pflanzenbindemaschine-fur-garten-eb1d09`) | 10 | 10 | 0.22–20.0 | 72.90 | Set-2PC, Blue Tape-1pc, Red Tape-1pc, White Tape-1pc |
 | Runder Eckziegel-Entferner für Rasenmäher (`runder-eckziegel-entferner-fur-rasenmaher-32fa8a`) | 10 | 10 | 0.92–11.44 | 90.90 | 6 inches-Cheap 2pcs, 6inches-Cheap 3pcs, No size-4piece accessories, 8 inches-Cheap Set A |
+| Hundesweatshirt mit Weihnachtsmütze · XS–XL (`hundesweatshirt-mit-weihnachtsmutze-xs-xl-603392`) | 10 | 10 | 4.04–4.04 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
 | Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`) | 9 | 0 | 3.9–6.79 | 38.90 | I, E, G, H |
+| Hundepullover Herbst/Winter aus Polyester (`hundepullover-herbst-winter-aus-polyester-734720`) | 9 | 9 | 3.03–3.42 | 16.90 | Grey-S, Grey-M, Grey-L, Grey-XL |
 | Lockenstab mit Glättfunktion · 35 W (`lockenstab-mit-glattfunktion-35-w-630800`) | 8 | 8 | 9.03–9.38 | 25.90 | Black-EU, Black-US, Black-AUS, Black-UK |
 | Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`) | 8 | 8 | 7.25–14.5 | 36.90 | Blue-USB, Pink-USB, Blue set-USB, Pink set-USB |
 | Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`) | 8 | 0 | 5.91–22.92 | 75.90 | Black-Folding-2pcs, Black-Telescopic-4pcs, Black-Telescopic-1pc, Black-Telescopic-3pcs |
@@ -56,6 +63,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`) | 7 | 7 | 5.49–12.1 | 25.90 | Blue, Arc, Curved 3 teeth, Plane 3 teeth |
 | Automatikuhr mit Datumsanzeige und Sichtboden (`automatikuhr-mit-datumsanzeige-und-sichtboden-df7ac2`) | 7 | 7 | 15.45–15.45 | 24.90 | All black, Inter Gold Black, Inter Gold Blue, Inter gold white |
+| Hundekapuzenpullover Biene · gestreift (`hundekapuzenpullover-biene-gestreift-576064`) | 7 | 7 | 5.67–5.67 | 16.90 | Yellow striped bee costume-XS, Yellow striped bee costume-S, Yellow striped bee costume-M, Yellow striped bee costume-L |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
 | Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`) | 6 | 6 | 2.72–2.72 | 16.90 | Dark Brown, Dark Brown Colored Dots, Pink, Pink Color Point |
 | Autoschutzmatte für Türen · 66 × 56 cm (`autoschutzmatte-fur-turen-66-56-cm-154816`) | 6 | 6 | 8.67–13.11 | 32.90 | Beige-Left, Beige-Right, Beige-Double, Black-Left |
@@ -73,7 +81,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`) | 5 | 5 | 3.1–3.1 | 16.90 | 9.6x8.2x1.6CM-silvery, 9.6x8.2x1.6CM-blue, 9.6x8.2x1.6CM-Golden, 9.6x8.2x1.6CM-black |
 | Sofahusse elastisch · geometrisch · 90–140 cm (`sofahusse-elastisch-geometrisch-90-140-cm-981248`) | 5 | 5 | 5.62–15.63 | 42.90 | Spring-Single 90to140cm, Spring-Double 150to185cm, Spring-Three 190to230cm, Spring-Four people 235to300cm |
 | Armband mit Krone-Charme, verstellbar 16 cm (`armband-mit-krone-charme-verstellbar-16-cm-392000`) | 5 | 5 | 6.71–20.89 | 36.90 | Rose Gold, Silver, Black, Gold |
-| Hundemantel mit Druckgrafik (`hundemantel-mit-druckgrafik-686848`) | 5 | 5 | 3.72–3.95 | 16.90 | Photo Color-S, Photo Color-M, Photo Color-L, Photo Color-XL |
+| Hundesweater Warm Teddy-Bär Stil – Blau (`hundesweater-warm-teddy-bar-stil-blau-778752`) | 5 | 5 | 7.29–7.29 | 16.90 | Blue-S, Blue-M, Blue-L, Blue-XL |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |

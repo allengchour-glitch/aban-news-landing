@@ -1,0 +1,69 @@
+{
+ "zeitpunkt_utc": "2026-12-06T23:28Z",
+ "status": "ACTIVE",
+ "updatedAt": "2026-12-06T23:28:29Z",
+ "featuredMedia_id": "gid://shopify/MediaImage/69932980470145",
+ "medien_reihenfolge": [
+  {
+   "position": 1,
+   "id": "gid://shopify/MediaImage/69932980470145",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans.jpg?v=1783904780",
+   "breite": 1920
+  },
+  {
+   "position": 2,
+   "id": "gid://shopify/MediaImage/69932980404609",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b828a7d4-af22-4dad-80ad-2b3777fdfda2_fine.jpg?v=1783904779",
+   "breite": 1200
+  },
+  {
+   "position": 3,
+   "id": "gid://shopify/MediaImage/69932980437377",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5abaed92-274c-44a5-94bb-46daa9dda538_trans.jpg?v=1783904780",
+   "breite": 1000
+  },
+  {
+   "position": 4,
+   "id": "gid://shopify/MediaImage/69932980502913",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans.jpg?v=1783904779",
+   "breite": 1000
+  },
+  {
+   "position": 5,
+   "id": "gid://shopify/MediaImage/69932980535681",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01ee0ec9-a293-4d52-8ee2-3657d98b0fef_trans.jpg?v=1783904780",
+   "breite": 1000
+  },
+  {
+   "position": 6,
+   "id": "gid://shopify/MediaImage/77452075532679",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans_e4afdd69-987d-439e-92f5-2e6e880affc2.jpg?v=1791161932",
+   "breite": 1920
+  },
+  {
+   "position": 7,
+   "id": "gid://shopify/MediaImage/77452075565447",
+   "status": "READY",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans_a32e4e62-1732-40bd-ac67-9ec379d9a36c.jpg?v=1791161932",
+   "breite": 1000
+  }
+ ],
+ "ocr_neues_hauptbild": {
+  "alte_lesung_woerter": [
+   "FAI"
+  ],
+  "mess_lesung": {
+   "n": 1,
+   "text": "FAI 4 28/28° 43 96000 7, 50 a ¦ FA 12-29 V4"
+  },
+  "treffer": []
+ },
+ "gleiche_medien_wie_vorher": true,
+ "rueckweg": "productReorderMedia(id=gid://shopify/Product/15454180049281, moves=[{id:gid://shopify/MediaImage/69932980404609,newPosition:'0'}]) stellt die alte Reihenfolge wieder her"
+}
