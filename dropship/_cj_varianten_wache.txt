@@ -13023,3 +13023,7 @@ gid://shopify/Product/15447934468481	1796552200	ok	3 Shop / 3 CJ / 0 fehlend / 0
 gid://shopify/Product/15447934632321	1796552200	ok	2 Shop / 2 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447934828929	1796552200	ok	9 Shop / 9 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447935058305	1796552200	ok	6 Shop / 6 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447935222145	1796552200	ok	6 Shop / 6 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447935385985	1796552200	ok	8 Shop / 8 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447935517057	1796552200	ok	8 Shop / 8 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447935648129	1796552200	ok	10 Shop / 10 CJ / 0 fehlend / 0 DENY
