@@ -14548,3 +14548,7 @@ taktische-arbeitstasche-mit-mehreren-fachern-626900	2606050128081627600	16	9.29	
 4k-hd-quadrocopter-fur-luftaufnahmen-957376	1721834560679317504	0	-	KEINE CH-Option → DRAFT	landeseite
 kamera-helikopter-fur-luftaufnahmen-220608	1716397909584912384	0	-	KEINE CH-Option → DRAFT	landeseite
 herren-pu-jacke-warmend-stylisch-fur-fruhling-621700	2607150342021622300	16	20.91	ok	landeseite
+edelstahl-lunchbox-612800	2606050331061614100	16	11.31	ok	landeseite
+sport-hoodie-fur-herren-624600	2607150237521625300	16	9.94	ok	landeseite
+retro-sweater-herren-crew-neck-chunky-knit-630500	2606161253181631100	16	12.89	ok	landeseite
+herren-modischer-langarm-strickpullover-617300	2606161124331618000	16	12.07	ok	landeseite
