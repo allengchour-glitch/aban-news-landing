@@ -6104,3 +6104,4 @@ kleiner-reisekoffer-600100	nicht-aktiv
 atmungsaktiver-laptop-rucksack-600500	gesetzt-2
 einfarbiger-rucksack-fur-unisex-611100	gesetzt-1
 aufblasbare-badewanne-612600	nicht-aktiv
+retro-geschaftstasche-622000	gesetzt-1

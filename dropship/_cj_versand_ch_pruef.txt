@@ -14252,3 +14252,13 @@ herren-oberteil-kurzarm-stehkragen-622100	2606270626561622700	16	7.43	ok	landese
 herren-halbzip-t-shirt-fruhling-outdoor-casual-624300	2606261455211625000	16	8.35	ok	landeseite
 sportive-freizeithemd-624000	2606261108271624900	16	7.99	ok	landeseite
 usb-lichter-fur-herd-609900	2607141104011600600	0	-	KEINE CH-Option → DRAFT	landeseite
+einheitsfarbenes-t-shirt-fur-herren-634300	2606161011461635000	16	7.43	ok	landeseite
+intelligenter-bodenventilator-622700	2607140712481625600	3	75.45	ok	landeseite
+amerikanisches-t-shirt-bordeauxrot-abgeflachte-638200	2606150829521638800	16	7.28	ok	landeseite
+gestreiftes-poloshirt-fur-herren-616500	2606150610371617500	16	7.28	ok	landeseite
+mini-lautsprecher-fur-drohnen-634300	2607140531251635000	7	7.08	ok	landeseite
+herren-halbzipfelpolo-mit-kragen-und-kurzarm-616400	2606150340211617800	16	7.43	ok	landeseite
+sitzkissen-mit-integrierter-ruckenlehne-616400	2607140403051616900	16	26.70	ok	landeseite
+herren-v-ausschnitt-raglan-waffelstrick-t-shir-639200	2606150326401630100	16	8.23	ok	landeseite
+zweifach-klammer-fur-wellen-glatten-635700	2607140332011636400	7	10.27	ok	landeseite
+badezimmerregal-mit-toilettenpapierhalter-ohne-625600	2607140250381626200	16	11.46	ok	landeseite
