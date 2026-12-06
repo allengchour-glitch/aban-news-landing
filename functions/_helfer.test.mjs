@@ -264,4 +264,5 @@ ok(H.planAusAbo(null) === null && H.planAusAbo(abo('active', 'ki_helfer_pro_mona
 ok(H.systemPrompt({ firma: 'A', sprache: 'fr' }).includes('Französisch'), 'Sprache');
 rmSync(tmp, { recursive: true, force: true });
 console.log(`ok Pruefungen KI-Helfer: ${checks}`);
+ok(H.systemPrompt({ firma: 'Muster AG' }).includes('Klartext ohne Markdown') && H.systemPrompt({ firma: 'Muster AG' }).includes('keine Sternchen'), 'Systemtext: Klartext ohne Markdown');
 ok(H.systemPrompt({ firma: 'Muster AG' }).includes('Platzhalter in eckigen Klammern') && H.systemPrompt({ firma: 'Muster AG' }).includes('«Sie»'), 'Systemtext: Platzhalter statt Raten und Sie-Anrede');

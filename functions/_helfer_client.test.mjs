@@ -10,6 +10,17 @@ const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung
   const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
   for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
   // Einfachere Oberfläche: Startkarten führen zur Aufgabe, seltene Profilfelder und Sprach-Chips liegen in <details>
+  { // Klartext, Demo-Vorbefüllung, Leiste erst nach dem Hero
+    const js = readFileSync(new URL('../js/ki-helfer.js', import.meta.url), 'utf8');
+    const kt = js.match(/function klartext\(t\) \{[^\n]*\}/);
+    if (!kt) { console.error('klartext fehlt'); process.exit(1); }
+    const klartext = new Function(kt[0] + '; return klartext;')();
+    const faelle = [['**Betreff:** Offerte', 'Betreff: Offerte'], ['__fett__ und **auch**', 'fett und auch'], ['# Titel\n## Unter\nText', 'Titel\nUnter\nText'], ['  ### Eingerückt', 'Eingerückt'], ['CHF 18 × 25 m² = CHF 450 - Anfahrt #12', 'CHF 18 × 25 m² = CHF 450 - Anfahrt #12'], ['Punkt 1: a*b und 2*3', 'Punkt 1: a*b und 2*3']];
+    for (const [ein, aus] of faelle) if (klartext(ein) !== aus) { console.error('klartext(' + JSON.stringify(ein) + ') = ' + JSON.stringify(klartext(ein)) + ', erwartet ' + JSON.stringify(aus)); process.exit(1); }
+    if (!/function zeigeErgebnis\(text, a\) \{ text = klartext\(text\);/.test(js)) { console.error('zeigeErgebnis wendet klartext nicht an'); process.exit(1); }
+    if ((js.match(/vorbefuellen: true/g) || []).length !== 1 || !/werkzeug\(d, \{ pfad: "helfer-demo", vorbefuellen: true/.test(js)) { console.error('Vorbefüllung nur in der Demo erlaubt'); process.exit(1); }
+    if (!/\["#start", "#preise", "#demo"\]/.test(js) || !readFileSync(new URL('../ki-helfer.html', import.meta.url), 'utf8').includes('<section class="kh-hero" id="start">')) { console.error('Knopfleiste beobachtet den Hero nicht'); process.exit(1); }
+  }
   { // Angebotsseite: kurzer Weg zum Bezahlen (Preise vor den Werkzeugen, Preiszeile, Knopf nach der Demo)
     const land = readFileSync(new URL('../ki-helfer.html', import.meta.url), 'utf8');
     const pos = (id) => land.indexOf('id="' + id + '"');
