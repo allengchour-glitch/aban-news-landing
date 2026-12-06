@@ -763,7 +763,8 @@ fi
 [ -f "$REPO_AUTO/queue_auffuellen.py" ] && { timeout 20 python3 "$REPO_AUTO/queue_auffuellen.py" --zeile 2>/dev/null || echo "CJ-QUEUE: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: GROQ-SCHLÜSSEL — wie viele Groq-KONTEN stecken hinter den Schlüsseln? Ein Limit gilt je Konto, nicht je Schlüssel (gemessen: fünf Schlüssel = zwei Konten); nur Schlüssel aus ANDEREN Konten bringen Kontingent.
 # --probe-fehlende fragt neue Schlüssel ohne Kontingent (zu grosse Anfrage an ein Modell ausserhalb der Kette → 413 mit Konto) höchstens stündlich je Schlüssel und füllt die Konten-Karte (/tmp/groq_org_karte.json), die jeder Runner beim Start liest; ⚠️ bei ungültigem Schlüssel.
-[ -f "$REPO_AUTO/groq_schluessel_status.mjs" ] && { timeout 40 /opt/node22/bin/node "$REPO_AUTO/groq_schluessel_status.mjs" --zeile --probe-fehlende 2>/dev/null || echo "GROQ-SCHLÜSSEL: unklar (Zeile nicht lesbar)"; }
+# 06.12.2026 (Gegenlesung STATUS-MAIN-SYMLINK): eine LEERE Ausgabe ist ein Fehler, kein «alles gut» — der Aufruf über einen Symlink-Pfad (Hetzner: Repo = Symlink) tat früher nichts und endete mit Exit 0, ohne Zeile, ohne «unklar».
+[ -f "$REPO_AUTO/groq_schluessel_status.mjs" ] && { GS_ZEILE="$(timeout 40 /opt/node22/bin/node "$REPO_AUTO/groq_schluessel_status.mjs" --zeile --probe-fehlende 2>/dev/null)"; if [ -n "$GS_ZEILE" ]; then echo "$GS_ZEILE"; else echo "GROQ-SCHLÜSSEL: unklar (Zeile nicht lesbar)"; fi; }
 # 18.10. (Prüfung): unter _SOCIAL_STOPP zieht der Prüfer die vorausgeplanten Posts zurück — der Autopilot startet unter Stopp nicht, also auch hier (idempotent, billig).
 [ -f "${REPO_AUTO%/automation}/dropship/_SOCIAL_STOPP" ] && [ -f "$REPO_AUTO/social_vorlauf.py" ] && { SCHARF=1 timeout 150 python3 "$REPO_AUTO/social_vorlauf.py" --pruefen 2>&1 | tail -3 || true; }
 # 18.10.2026: KOMMENTARE-WACHE — der Autopilot räumt alle 3 h auf (social-comment-reply.mjs, Stand /tmp/_kommentare_stand.json). Bericht nur bei
