@@ -801,3 +801,6 @@ slug:gesichtsmassagegerat-mit-negativ-und-positiv-i
 slug:bildreel-gepolsterter-baby-overall-mit-kapuze-cc058b
 pid:16763135066503
 slug:gepolsterter-baby-overall-mit-kapuze-cc058b
+slug:bildreel-kurzarm-baby-strampler-aus-baumwolle-d4769c
+pid:16763133526407
+slug:kurzarm-baby-strampler-aus-baumwolle-d4769c
