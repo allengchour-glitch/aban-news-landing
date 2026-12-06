@@ -57184,3 +57184,19 @@ roman-sandal-mit-hohen-absatzen-und-streifen-6626fa	aa-8	Damenschuhe	2026-12-06T
 casual-fashion-sneaker-mit-flyknit-socke-332224	aa-8	Herrenschuhe	2026-12-06T18:15Z
 trend-herren-sneaker-c6158f	aa-8	Herrenschuhe	2026-12-06T18:15Z
 coil-band-buroplaner-mit-stickern-602400	os	Trend-Produkt	2026-12-06T18:15Z
+fleece-gefulltes-a-line-t-shirt-set-653700	aa-1	Mode	2026-12-06T20:00Z
+led-gesichtsmasken-set-mit-farblicht-278656	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+barberschere-17-5-cm-edelstahl-62-hrc-60163a	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+beard-pflege-set-fur-manner-ae8935	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+hautpflege-serum-dunkles-bier-98fae7	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+mannerbalancierende-feuchtigkeitscreme-099ad4	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+augenmassagegerat-mit-warme-vibration-59871f	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+gesichtsprimer-fur-mattes-finish-30-g-239471	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+navy-blue-thermo-lunch-tote-619800	lb	Taschen	2026-12-06T20:00Z
+ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+kinderleder-sneaker-mit-klettverschluss-618200	aa-8	Kinderschuhe	2026-12-06T20:00Z
+lanternen-gluhlicht-aus-stoff-weihnachts-pingu-610300	hg-3	Wohnen & Deko	2026-12-06T20:00Z
+elektrischer-pickel-und-mitesser-entferner-b3a4a3	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+weisser-wollmantel-601500	aa-1	Damenmode	2026-12-06T20:00Z
+gesichts-massager-mit-gyro-dumbbell-192888	hb-3-2-9	Hautpflege	2026-12-06T20:00Z
+oatmeal-wollmantel-lockeres-damenmodell-616800	aa-1	Damenmode	2026-12-06T20:00Z
