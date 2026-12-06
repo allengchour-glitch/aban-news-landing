@@ -63,12 +63,12 @@
             </ol>
           </div>
           <div class="kh-raster" style="margin-top:16px">
-            <div class="kh-karte"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">🔁</span><h3>Nachfassen</h3><p>Offene Offerte einfügen, freundliche Nachfrage erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">💬</span><h3>Preis-Einwand</h3><p>Kundenaussage einfügen, sachliche Antwort erhalten (Pro).</p></div>
-            <div class="kh-karte"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></div>
-            <div class="kh-karte"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></div>
+            <a href="#" class="kh-karte" data-gehe="offerte" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="mail" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="nachfassen" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">🔁</span><h3>Nachfassen</h3><p>Offene Offerte einfügen, freundliche Nachfrage erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="einwand" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">💬</span><h3>Preis-Einwand</h3><p>Kundenaussage einfügen, sachliche Antwort erhalten (Pro).</p></a>
+            <a href="#" class="kh-karte" data-gehe="bewertung" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></a>
+            <a href="#" class="kh-karte" data-gehe="social" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></a>
           </div>
         </section>
 
@@ -83,13 +83,15 @@
           <form id="profil-form" class="kh-form" style="margin-top:14px">
             <label for="p-firma">Firmenname *<input id="p-firma" name="firma" maxlength="80" required></label>
             <label for="p-branche">Branche<input id="p-branche" name="branche" maxlength="60" placeholder="z. B. Malerbetrieb"></label>
-            <label for="p-ort">Ort<input id="p-ort" name="ort" maxlength="60"></label>
             <label for="p-ton">Ton<select id="p-ton" name="ton"><option value="freundlich und professionell, per Sie">Freundlich, per Sie</option><option value="locker und herzlich, per Du">Locker, per Du</option><option value="kurz und sachlich, per Sie">Kurz und sachlich</option><option value="herzlich und persönlich, per Sie">Herzlich, per Sie</option></select></label>
             <label class="voll" for="p-leist">Leistungen und Preise<textarea id="p-leist" name="leistungen" maxlength="3000" placeholder="z. B. Innenanstrich CHF 18 pro m²; Anfahrt in der Stadt gratis; Preise exkl. 8,1 % MWST"></textarea></label>
+            <details class="voll kh-mehr-felder"><summary class="kh-hinweis" style="cursor:pointer">Weitere Angaben (Ort, Öffnungszeiten, Sprache, Regeln, Grussformel)</summary><div class="kh-form" style="margin-top:12px">
+            <label for="p-ort">Ort<input id="p-ort" name="ort" maxlength="60"></label>
             <label for="p-zeiten">Öffnungszeiten<input id="p-zeiten" name="oeffnungszeiten" maxlength="300" placeholder="Mo bis Fr 8 bis 17 Uhr"></label>
             <label for="p-sprache">Sprache der Entwürfe<select id="p-sprache" name="sprache"><option value="de">Deutsch (Schweiz)</option><option value="fr">Französisch</option><option value="it">Italienisch</option><option value="en">Englisch</option></select></label>
             <label class="voll" for="p-regeln">Regeln (Gültigkeit Offerten, Termine, Zahlung)<textarea id="p-regeln" name="regeln" maxlength="1500" placeholder="z. B. Offerten gelten 30 Tage; Zahlung 30 Tage netto; Besichtigung gratis"></textarea></label>
             <label class="voll" for="p-gruss">Grussformel<input id="p-gruss" name="gruss" maxlength="200" placeholder="Freundliche Grüsse, Ihr Team der …"></label>
+            </div></details>
             <div class="voll"><button class="kh-btn" type="submit">Profil speichern</button><p id="profil-meld" class="kh-meld" role="status"></p></div>
           </form>
         </section>
@@ -122,9 +124,11 @@
             <button type="button" class="kh-chip" data-art="kuerzer">Kürzer</button>
             <button type="button" class="kh-chip" data-art="foermlicher">Förmlicher</button>
             <button type="button" class="kh-chip" data-art="herzlicher">Herzlicher</button>
-            <button type="button" class="kh-chip" data-art="fr">Französisch</button>
-            <button type="button" class="kh-chip" data-art="it">Italienisch</button>
-            <button type="button" class="kh-chip" data-art="en">Englisch</button>
+            <details style="display:inline-block"><summary class="kh-chip" style="cursor:pointer;display:inline-block">Übersetzen</summary>
+              <button type="button" class="kh-chip" data-art="fr">Französisch</button>
+              <button type="button" class="kh-chip" data-art="it">Italienisch</button>
+              <button type="button" class="kh-chip" data-art="en">Englisch</button>
+            </details>
             <button type="button" class="kh-btn sek klein" id="drucken">Als PDF / Drucken</button>
           </div>
           <p class="kh-hinweis kh-abstand-klein">Jede Überarbeitung zählt als ein Entwurf.</p>
