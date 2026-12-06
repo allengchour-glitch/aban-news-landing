@@ -9,7 +9,7 @@ hier = pathlib.Path(__file__).resolve().parent
 NB = '\\u00a0'
 TEXTE = {
   'de.json': {
-    'sub': 'Mode, Wohnen, Geschenke und mehr.',
+    'eyebrow': 'Mode · Wohnen · Geschenke',
     'cta_gifts': 'Geschenke entdecken',
     'code_text': 'auf deine erste Bestellung mit Code',
     'trust_1': f'Schweizer Shop · TWINT · Klarna{NB}(Rechnung)',
@@ -18,7 +18,7 @@ TEXTE = {
     'products_label': 'Ausgewählte Produkte',
   },
   'fr.json': {
-    'sub': 'Mode, maison, cadeaux et bien plus.',
+    'eyebrow': 'Mode · Maison · Cadeaux',
     'cta_gifts': 'Découvrir les cadeaux',
     'code_text': 'sur ta première commande avec le code',
     'trust_1': f'Boutique suisse · TWINT · Klarna{NB}(facture)',
@@ -27,7 +27,7 @@ TEXTE = {
     'products_label': 'Produits sélectionnés',
   },
   'en.default.json': {
-    'sub': 'Fashion, home, gifts and more.',
+    'eyebrow': 'Fashion · Home · Gifts',
     'cta_gifts': 'Discover gifts',
     'code_text': 'off your first order with code',
     'trust_1': f'Swiss shop · TWINT · Klarna{NB}(invoice)',
