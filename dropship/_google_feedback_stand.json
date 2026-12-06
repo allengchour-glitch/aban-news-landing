@@ -1,25 +1,26 @@
 {
- "stand": "2026-12-05T21:35Z",
- "gescannt": 58011,
+ "stand": "2026-12-06T17:41Z",
+ "gescannt": 58245,
  "seiten": 233,
  "vollstaendig": true,
- "blocker": 6,
+ "blocker": 7,
  "klassen": {
   "Promotional overlay on image": 2,
-  "Image processing or experiencing delays": 1,
+  "Image processing or experiencing delays": 2,
   "Restricted adult content": 1,
   "Adult-oriented content": 1,
-  "Unable to show image": 1
+  "Item pending processing": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4685,
+ "anzeigen_meldungen": 4819,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
    "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300"
   ],
   "Image processing or experiencing delays": [
-   "silberne-hochzeitsmandeln-fga26417"
+   "silberne-hochzeitsmandeln-fga26417",
+   "gestreiftes-kurzarm-shirt-aus-polyester-616000"
   ],
   "Restricted adult content": [
    "bauch-und-busen-shaper-294336"
@@ -27,19 +28,19 @@
   "Adult-oriented content": [
    "porenreiniger-mit-vakuum-saugfunktion-5236f9"
   ],
-  "Unable to show image": [
-   "dreiecksschal-aus-rayon-180-cm-100-cm-902400"
+  "Item pending processing": [
+   "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
   ]
  },
  "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 79
+  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 2
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 756,
+  "Missing shipping info in some countries [LI]": 753,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 70,
+  "Personalized advertising: personal hardships": 71,
   "Personalized advertising: legal restrictions": 9,
   "Personalized advertising: Identity and belief": 3,
   "Personalized advertising: Sexual interests": 1
@@ -122,8 +123,9 @@
    "smartwatch-mit-herzfrequenz-messung-612900",
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "multifunktionales-schwangerschaftskissen-aus-r-999552",
-   "gehwagen-mit-sitz-und-handbremse-678800",
-   "j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7"
+   "schwangerschafts-kissen-fur-die-taille-809884",
+   "u-form-mutze-fur-schwangere-70x130-cm-353728",
+   "u-formiges-schwangerschaftskissen-taillenstutz-204416"
   ],
   "Personalized advertising: Sexual interests": [
    "bauch-und-busen-shaper-294336"
@@ -146,8 +148,8 @@
   ]
  },
  "wartet": {
-  "Image under review": 27,
-  "Title under review": 3
+  "Image under review": 26,
+  "Title under review": 2
  },
  "handles_wartet": {
   "Image under review": [
@@ -167,7 +169,6 @@
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "seiden-kissenbezug-doppelseitig-600400",
    "elektrischer-rasierer-264576",
-   "holz-tray-mit-glas-abdeckung-616100",
    "huftstutze-663744",
    "7er-set-kompressions-reisetaschen-616400",
    "baseball-wurfmaschine-fur-kinder-394560",
@@ -177,12 +178,11 @@
    "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
    "retro-led-lampe-mit-usb-ladefunktion-004416",
-   "fruchtprint-kurzarmel-bodysuit-1ef279"
+   "armbanduhr-480bb6"
   ],
   "Title under review": [
-   "elektronische-multifunktions-sportuhr-mit-pfei-601700",
-   "nordic-minimalist-nachttischlampe-59-cm-615700",
-   "sketch-marker-set-mit-80-farben-feine-pinselsp-109568"
+   "sketch-marker-set-mit-80-farben-feine-pinselsp-109568",
+   "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
   ]
  },
  "nur_demand_gen": {
@@ -234,6 +234,7 @@
    "urne-fur-haustier-asche-mit-fotorahmen-106114",
    "silikon-photon-maske-led-620400",
    "verdunkelungsvorhange-mit-osen-2-stuck-340353",
+   "ultraschall-luftbefeuchter-mit-aromatherapie-327744",
    "antigravitations-nebel-feuchter-580ml-354048",
    "verstellbare-hundeleine-604600",
    "vulkan-flammen-aroma-diffusor-luftbefeuchter-860288",
@@ -298,7 +299,6 @@
    "130l-outdoor-rucksack-844800",
    "taktischer-outdoor-rucksack-wasserdicht-166144",
    "elektrischer-wein-dekanter-mit-sensor-172800",
-   "rucken-spannungsgurt-zur-dekompression-637600",
    "bluetooth-gaming-pistole-fur-shooter-cfa637",
    "canvas-rucksack-mit-totenkopf-print-068416",
    "led-teelichter-flackernd-batteriebetrieben-594688",
@@ -485,15 +485,15 @@
   ]
  },
  "rueckmeldung": {
-  "gescannt": 58011,
-  "leer": 52502,
-  "leer_prozent": 90.5,
-  "frisch_24h": 137,
-  "frisch_72h": 807,
-  "juengste": "2026-12-05T21:08:18Z"
+  "gescannt": 58245,
+  "leer": 52606,
+  "leer_prozent": 90.3,
+  "frisch_24h": 282,
+  "frisch_72h": 823,
+  "juengste": "2026-12-06T17:41:18Z"
  },
- "dauer_s": 750,
- "wartet_summe": 30,
+ "dauer_s": 281,
+ "wartet_summe": 28,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 0,
  "wartet_aeltestes": "2026-11-23"

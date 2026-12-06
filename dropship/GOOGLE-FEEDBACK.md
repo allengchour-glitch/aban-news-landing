@@ -1,23 +1,23 @@
-# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-05T21:35Z
+# Google-Diagnosen (product.feedback der App «Google & YouTube») — Stand 2026-12-06T17:41Z
 
-Gescannt: 58011 aktive Produkte in 233 Seiten (vollständig), 750 s. Meldungen nur für Shopping Ads (ignoriert): 4685.
+Gescannt: 58245 aktive Produkte in 233 Seiten (vollständig), 281 s. Meldungen nur für Shopping Ads (ignoriert): 4819.
 
-Rückmeldungs-Abdeckung (21.10.2026): 52502 von 58011 aktiven Produkten (90.5 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 137 / 807, jüngste Rückmeldung 2026-12-05T21:08:18Z.
+Rückmeldungs-Abdeckung (21.10.2026): 52606 von 58245 aktiven Produkten (90.3 %) haben KEINE Rückmeldung der App «Google & YouTube» — «leer» heisst NICHT «sauber», sondern «Google hat uns nichts gemeldet»; frisch (≤ 24 h / ≤ 72 h): 282 / 823, jüngste Rückmeldung 2026-12-06T17:41:18Z.
 
-## Free-Listings-Blocker: 6
+## Free-Listings-Blocker: 7
 
 | Klasse | Produkte | davon ohne onlineStoreUrl | davon Ziel «[]» |
 |---|---:|---:|---:|
 | Promotional overlay on image | 2 | 0 | – |
-| Image processing or experiencing delays | 1 | 0 | – |
+| Image processing or experiencing delays | 2 | 0 | – |
 | Restricted adult content | 1 | 0 | 1 |
 | Adult-oriented content | 1 | 0 | 1 |
-| Unable to show image | 1 | 0 | – |
+| Item pending processing | 1 | 0 | – |
 
-## Wartet bei Google (Prüfung, kein Fehler bei uns): 30
+## Wartet bei Google (Prüfung, kein Fehler bei uns): 28
 
-- Image under review: 27
-- Title under review: 3
+- Image under review: 26
+- Title under review: 2
 
 Verweildauer (dropship/_google_pruefung_seit.json): 0 länger als 14 Tage, ältestes seit 2026-11-23.
 Nicht reagieren, solange die Verweildauer kurz ist: Google prüft. Wer hier ein Bild tauscht, setzt die Prüfung neu.
@@ -28,7 +28,7 @@ Ziel «[]» = die App nennt kein betroffenes Ziel («… in [] [CH]» statt «in
 
 Blockiert die Schweiz NICHT, aber die Gratis-Einträge in diesem Lieferland.
 
-- Missing shipping info in some countries [LI]: 756
+- Missing shipping info in some countries [LI]: 753
 - Alcoholic beverages [LI]: 4
 
 «Missing shipping info … [LI]»: In Shopify gibt es den Tarif (General profile, Zone «Liechtenstein» CHF 14.90, seit 09.10.), Google hat ihn nicht übernommen — und übernimmt ihn von selbst NIE: QUELLE Shopify Help (help.shopify.com/en/manual/online-sales-channels/google/requirements) «You can import rates to ship your products only to the target country in your Google & YouTube channel» — die automatische Versandübernahme gilt nur für das EINE Zielland (CH). «Versand neu importieren» hilft deshalb nicht (GEMESSEN: 9 Tage seit der Freigabe ohne Wirkung). Optionen (Betreiber): (a) nichts tun — die Schweiz ist nicht betroffen, LI ist ein sehr kleiner Markt; (b) im Merchant Center unter «Versand und Rückgaben» einen Service «Liechtenstein, CHF 14.90» von Hand anlegen — QUELLE Google (support.google.com/merchants/answer/14232591): der Shopify-Sync «may overwrite manual updates from Merchant Center», ob der LI-Service überlebt, ist UNBELEGT. NICHT das Land aus dem Shopify-Markt entfernen — LI ist Lieferland. Wirkung = diese Zahl beim nächsten Scan.
@@ -41,14 +41,14 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 ## Nur personalisierte Werbung (blockiert Gratis-Einträge NICHT — Targeting-Regel, siehe Kopf)
 
-- Personalized advertising: personal hardships: 70
+- Personalized advertising: personal hardships: 71
 - Personalized advertising: legal restrictions: 9
 - Personalized advertising: Identity and belief: 3
 - Personalized advertising: Sexual interests: 1
 
 ## Meldungen anderer Kanal-Apps (kein Google-Blocker)
 
-- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 79
+- [Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal: 2
 
 «ohne onlineStoreUrl» = nicht im Onlineshop publiziert, aber im Google-Kanal — Google sieht eine 404. Reparatur: Onlineshop-Publikation nachziehen oder aus dem Google-Kanal nehmen (Fixer folgt).
 
@@ -57,9 +57,10 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - wiederaufladbare-led-gesichtsmaske-309696
 - rucksack-manner-56-75l-mit-anti-diebstahl-und-600300
 
-### Image processing or experiencing delays (1)
+### Image processing or experiencing delays (2)
 
 - silberne-hochzeitsmandeln-fga26417
+- gestreiftes-kurzarm-shirt-aus-polyester-616000
 
 ### Restricted adult content (1)
 
@@ -69,11 +70,11 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 
 - porenreiniger-mit-vakuum-saugfunktion-5236f9
 
-### Unable to show image (1)
+### Item pending processing (1)
 
-- dreiecksschal-aus-rayon-180-cm-100-cm-902400
+- ultraschall-beauty-instrument-silberweiss-pink-d7abfd
 
-### wartet: Image under review (27) — die ältesten zuerst
+### wartet: Image under review (26) — die ältesten zuerst
 
 - 3-in-1-pet-flasche-mit-wasser-futter-mullbeute-387264 (seit 2026-11-23)
 - lederrucksack-crazy-horse-im-retro-stil-959488 (seit 2026-11-23)
@@ -100,12 +101,10 @@ Quelle: Google Merchant Help «Demand Gen product ads format requirements» (ans
 - green-link-externe-festplattenstation-875840 (seit 2026-12-04)
 - seiden-kissenbezug-doppelseitig-600400 (seit 2026-12-04)
 - 7er-set-kompressions-reisetaschen-616400 (seit 2026-12-05)
-- fruchtprint-kurzarmel-bodysuit-1ef279 (seit 2026-12-05)
-- holz-tray-mit-glas-abdeckung-616100 (seit 2026-12-05)
+- armbanduhr-480bb6 (seit 2026-12-06)
 
-### wartet: Title under review (3) — die ältesten zuerst
+### wartet: Title under review (2) — die ältesten zuerst
 
-- elektronische-multifunktions-sportuhr-mit-pfei-601700 (seit 2026-12-05)
-- nordic-minimalist-nachttischlampe-59-cm-615700 (seit 2026-12-05)
 - sketch-marker-set-mit-80-farben-feine-pinselsp-109568 (seit 2026-12-05)
+- ultraschall-beauty-instrument-silberweiss-pink-d7abfd (seit 2026-12-06)
 
