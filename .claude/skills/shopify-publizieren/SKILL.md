@@ -77,6 +77,15 @@ gepushtes Theme. `--allow-live` bleibt bewusst ungenutzt: in die Kopie pushen, d
 Gemessen: die CLI ist nicht installiert, aber `@shopify/cli` (4.8.0) ist aus dem Container
 erreichbar. **Es fehlt allein das Token, das der User einmal erzeugt.**
 
+## Theme-Dateien per Admin-API schreiben (`themeFilesUpsert`) — zwei Fallen (06.12.2026)
+
+Vorbild: `dropship/titelbild-neu-0612/apply.mjs` (Trockenlauf ist Vorgabe, Sicherung `vor/` + SHA256, Drift-Prüfung, Rücklesen, selbsttätiger Rückweg, `ZURUECK=1`).
+1. **Das Schema einer Section prüft Shopify erst beim SPEICHERN** («setting with id=… label is too long (max 70 characters)»); die Vorschau in `theme_bash` sieht das nicht.
+   Vorher selbst prüfen (`pruefeSchema`: Etiketten ≤ 70 Zeichen, auch in Blöcken, «t:»-Schlüssel ausgenommen).
+2. **Rückweg je Datei planen** (`rueckwegPlanen`): nur zurückspielen, was die Änderung angefasst hat; fremde Änderung seit dem Einspielen = Abbruch (Exit 5).
+   Den Rückweg-Trockenlauf gegen den Live-Stand LESEN, bevor er als Sicherheitsnetz genannt wird.
+`theme_bash`/`theme_screenshot` arbeiten auf einem älteren Schnappschuss als live: nur Vorschau, nie Quelle der Wahrheit.
+
 ## Video an ein Produkt hängen — ohne Theme-Zugriff
 
 `stagedUploadsCreate` → Datei per `PUT` auf die erhaltene URL → Medium über **`productUpdate`**

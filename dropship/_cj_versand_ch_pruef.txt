@@ -14910,3 +14910,5 @@ gro-e-kristallglas-fruchtschale-couchtisch-612600	2601220800081613000	11	51.19	o
 hochwertige-fruchtschale-snackbrett-fur-buro-623900	2601220231031624300	11	58.25	ok	landeseite
 modernes-kunstgefass-glasierte-fruchtschale-621800	2601210932541622100	11	65.90	ok	landeseite
 goldfolien-huhnerflugel-holzchen-schimmelresis-614100	2601210024331614500	16	6.67	ok	landeseite
+leckdichter-fruhstuckstasse-mit-porridgefach-e-626400	2601150937441626600	16	6.05	ok	landeseite
+holzuhr-r16-classic-613900	2607151026291614700	7	6.28	ok	landeseite

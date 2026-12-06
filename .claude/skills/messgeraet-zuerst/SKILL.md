@@ -179,6 +179,13 @@ verlinken, nur die mutierte als Kopie) — sonst bleibt der Schutz in der Lib un
 - **Test-Hermetik gilt für jede Datei, die ein Modul beim LADEN liest** (Konten-Karte) — auch in den Fällen «ohne Umlenkung»; fs-Aufzeichnungen müssen die umgelenkte Datei durchlassen.
 - **Eine Ampel, die nie wieder fragt, bleibt grün** (Schlüssel mit bekanntem Konto wurde nie neu geprüft): sie misst täglich neu, was sie behauptet.
 
+## Ein Sicherheitsnetz ist erst eines, wenn sein Trockenlauf gegen den echten Stand gelesen wurde (06.12.2026)
+
+`apply.mjs` fürs neue Titelbild hatte Rückweg und Selbsttest — und der Rückweg spielte trotzdem fünf Dateien zurück, die das Einspielen nie angefasst hatte
+(fremde Änderungen daran wären still verloren gegangen). Gezeigt hat es erst der Trockenlauf `ZURUECK=1` gegen den Live-Stand: Zeile für Zeile lesen.
+Dasselbe für Entwürfe: der eigene Prüfrahmen findet Verdeckung und Überlauf, nicht aber, was der echte Renderer macht (geschütztes Leerzeichen als «fl»,
+fehlender Abstand) — vor LIVE einmal im echten Renderer ansehen.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).
