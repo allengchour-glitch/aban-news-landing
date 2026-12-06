@@ -1,0 +1,1783 @@
+{
+ "menu_id": "gid://shopify/Menu/310224093569",
+ "gemessen": "2026-12-06T23:04:11Z",
+ "eintraege_gesamt": 788,
+ "punkte": [
+  {
+   "id": "gid://shopify/MenuItem/798549639553",
+   "title": "Uhren",
+   "type": "HTTP",
+   "url": "/collections/uhren",
+   "resourceId": null,
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/1483136860551",
+     "title": "Smartwatches & Wearables",
+     "type": "HTTP",
+     "url": "/collections/smartwatches-wearables",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483136893319",
+     "title": "Herrenuhren",
+     "type": "HTTP",
+     "url": "/collections/uhren-herren",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483136926087",
+     "title": "Damenuhren",
+     "type": "HTTP",
+     "url": "/collections/uhren-damen",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483136958855",
+     "title": "Uhrenarmbänder & Smartwatch-Armbänder",
+     "type": "HTTP",
+     "url": "/collections/uhrenarmbaender",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483136991623",
+     "title": "Chronographen & Automatik",
+     "type": "HTTP",
+     "url": "/collections/chronographen-automatik",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/1487426617735",
+   "title": "Küche",
+   "type": "COLLECTION",
+   "url": "/en/collections/kueche-kochen",
+   "resourceId": "gid://shopify/Collection/756480409991",
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/1487426650503",
+     "title": "Kochen, Grillen & Backen",
+     "type": "COLLECTION",
+     "url": "/en/collections/kochen-grillen-backen",
+     "resourceId": "gid://shopify/Collection/756480246151",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1487426683271",
+       "title": "Pfannen & Woks",
+       "type": "COLLECTION",
+       "url": "/en/collections/pfannen-woks",
+       "resourceId": "gid://shopify/Collection/756162331015",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426716039",
+       "title": "Töpfe & Kochgeschirr-Sets",
+       "type": "COLLECTION",
+       "url": "/en/collections/toepfe-kochgeschirr-sets",
+       "resourceId": "gid://shopify/Collection/756162494855",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426748807",
+       "title": "Backformen & Backbleche",
+       "type": "COLLECTION",
+       "url": "/en/collections/backformen-backbleche",
+       "resourceId": "gid://shopify/Collection/756162625927",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426781575",
+       "title": "Formen, Teigroller & Tortendeko",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechenformen-tortendeko",
+       "resourceId": "gid://shopify/Collection/756162724231",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426814343",
+       "title": "Grillpfannen & Elektrogrills",
+       "type": "COLLECTION",
+       "url": "/en/collections/grillpfannen-elektrogrills",
+       "resourceId": "gid://shopify/Collection/756162855303",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426847111",
+       "title": "Küche & Kochen (alle)",
+       "type": "HTTP",
+       "url": "/collections/sub-kueche",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1487426879879",
+     "title": "Küchenhelfer & Vorrat",
+     "type": "COLLECTION",
+     "url": "/en/collections/kuechenhelfer-vorrat",
+     "resourceId": "gid://shopify/Collection/756480278919",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1487426912647",
+       "title": "Schneidebretter",
+       "type": "COLLECTION",
+       "url": "/en/collections/schneidebretter-bretter",
+       "resourceId": "gid://shopify/Collection/756162888071",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426945415",
+       "title": "Gemüseschneider, Schäler & Reiben",
+       "type": "COLLECTION",
+       "url": "/en/collections/schneiden-reiben-schaelen",
+       "resourceId": "gid://shopify/Collection/756162986375",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487426978183",
+       "title": "Kochlöffel, Zangen & Sets",
+       "type": "COLLECTION",
+       "url": "/en/collections/kochutensilien-sets",
+       "resourceId": "gid://shopify/Collection/756163117447",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427010951",
+       "title": "Siebe, Mühlen & Messhilfen",
+       "type": "COLLECTION",
+       "url": "/en/collections/siebe-muehlen-messhilfen",
+       "resourceId": "gid://shopify/Collection/756163281287",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427043719",
+       "title": "Küchengadgets",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechengadgets",
+       "resourceId": "gid://shopify/Collection/756163445127",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427076487",
+       "title": "Küchen-Organizer & Abtropfgestelle",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechen-organizer",
+       "resourceId": "gid://shopify/Collection/755391889799",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427109255",
+       "title": "Vorratsdosen & Frischhaltedosen",
+       "type": "COLLECTION",
+       "url": "/en/collections/vorratsdosen",
+       "resourceId": "gid://shopify/Collection/755391922567",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427142023",
+       "title": "Küchen- & Feinwaagen",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechenwaagen-feinwaagen",
+       "resourceId": "gid://shopify/Collection/756163477895",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427174791",
+       "title": "Waagen",
+       "type": "COLLECTION",
+       "url": "/en/collections/waagen",
+       "resourceId": "gid://shopify/Collection/755391955335",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1487427207559",
+     "title": "Küchengeräte",
+     "type": "COLLECTION",
+     "url": "/en/collections/kuechengeraete-alle",
+     "resourceId": "gid://shopify/Collection/756480311687",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1487427240327",
+       "title": "Mixer, Entsafter & Zerkleinerer",
+       "type": "COLLECTION",
+       "url": "/en/collections/mixer-entsafter-zerkleinerer",
+       "resourceId": "gid://shopify/Collection/756163510663",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427273095",
+       "title": "Wasserkocher & Kaffeemaschinen",
+       "type": "COLLECTION",
+       "url": "/en/collections/wasserkocher-kaffeemaschinen",
+       "resourceId": "gid://shopify/Collection/756163903879",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427305863",
+       "title": "Fritteusen, Kochfelder & Öfen",
+       "type": "COLLECTION",
+       "url": "/en/collections/fritteusen-kochfelder-oefen",
+       "resourceId": "gid://shopify/Collection/756163641735",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427338631",
+       "title": "Reiskocher & Dampfgarer",
+       "type": "COLLECTION",
+       "url": "/en/collections/reiskocher-dampfgarer",
+       "resourceId": "gid://shopify/Collection/756163674503",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427371399",
+       "title": "Waffeleisen & Toaster",
+       "type": "COLLECTION",
+       "url": "/en/collections/waffeleisen-sandwichmaker-toaster",
+       "resourceId": "gid://shopify/Collection/756163707271",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427404167",
+       "title": "Nudel-, Eis- & Snackmaschinen",
+       "type": "COLLECTION",
+       "url": "/en/collections/nudel-eis-snackmaschinen",
+       "resourceId": "gid://shopify/Collection/756163772807",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427436935",
+       "title": "Weitere Küchengeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechengeraete-weitere",
+       "resourceId": "gid://shopify/Collection/756163805575",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427469703",
+       "title": "Zubehör für Küchengeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/kuechengeraete-zubehoer",
+       "resourceId": "gid://shopify/Collection/756163838343",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427502471",
+       "title": "Messerschärfer",
+       "type": "COLLECTION",
+       "url": "/en/collections/messerschaerfer",
+       "resourceId": "gid://shopify/Collection/756163871111",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1487427535239",
+       "title": "Haushaltsgeräte",
+       "type": "HTTP",
+       "url": "/collections/haushaltsgeraete",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/798550655361",
+   "title": "Elektronik",
+   "type": "HTTP",
+   "url": "/collections/elektronik-technik",
+   "resourceId": null,
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/805458641281",
+     "title": "Elektronik & Technik",
+     "type": "HTTP",
+     "url": "/collections/elektronik-technik",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/804806132097",
+     "title": "Handy & Laden",
+     "type": "HTTP",
+     "url": "/collections/handy-zubehoer",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486540898695",
+       "title": "Powerbanks",
+       "type": "COLLECTION",
+       "url": "/en/collections/powerbanks",
+       "resourceId": "gid://shopify/Collection/756130283911",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486540931463",
+       "title": "Ladegeräte & Netzteile",
+       "type": "COLLECTION",
+       "url": "/en/collections/ladegeraete-netzteile",
+       "resourceId": "gid://shopify/Collection/756130578823",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486540964231",
+       "title": "Kabelloses Laden",
+       "type": "COLLECTION",
+       "url": "/en/collections/kabellos-laden",
+       "resourceId": "gid://shopify/Collection/756130709895",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486540996999",
+       "title": "Auto-Ladegeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-ladegeraete",
+       "resourceId": "gid://shopify/Collection/756130480519",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541029767",
+       "title": "Ladekabel & Datenkabel",
+       "type": "COLLECTION",
+       "url": "/en/collections/ladekabel-datenkabel",
+       "resourceId": "gid://shopify/Collection/756130873735",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541062535",
+       "title": "Handyhalter & Ständer",
+       "type": "COLLECTION",
+       "url": "/en/collections/handyhalter-staender",
+       "resourceId": "gid://shopify/Collection/756130939271",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541095303",
+       "title": "Hüllen & Displayschutz",
+       "type": "COLLECTION",
+       "url": "/en/collections/handyhuellen-displayschutz",
+       "resourceId": "gid://shopify/Collection/756130906503",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541128071",
+       "title": "Selfie, Stative & Foto",
+       "type": "COLLECTION",
+       "url": "/en/collections/selfie-stative-foto",
+       "resourceId": "gid://shopify/Collection/756131070343",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/805458706817",
+     "title": "Kopfhörer & Audio",
+     "type": "HTTP",
+     "url": "/collections/kopfhoerer-audio",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541160839",
+       "title": "Kopfhörer & Ohrhörer",
+       "type": "COLLECTION",
+       "url": "/en/collections/kopfhoerer-ohrhoerer",
+       "resourceId": "gid://shopify/Collection/756132938119",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541193607",
+       "title": "Gaming-Headsets",
+       "type": "COLLECTION",
+       "url": "/en/collections/gaming-kopfhoerer-headsets",
+       "resourceId": "gid://shopify/Collection/756133134727",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541226375",
+       "title": "Bluetooth-Lautsprecher",
+       "type": "COLLECTION",
+       "url": "/en/collections/bluetooth-lautsprecher-boxen",
+       "resourceId": "gid://shopify/Collection/756133167495",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541259143",
+       "title": "Mikrofone & Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/mikrofone-zubehoer",
+       "resourceId": "gid://shopify/Collection/756133265799",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541291911",
+       "title": "Radios & MP3-Player",
+       "type": "COLLECTION",
+       "url": "/en/collections/radios-audioplayer-diktiergeraete",
+       "resourceId": "gid://shopify/Collection/756133396871",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541324679",
+       "title": "Audio-Zubehör & Adapter",
+       "type": "COLLECTION",
+       "url": "/en/collections/audio-zubehoer-adapter",
+       "resourceId": "gid://shopify/Collection/756133462407",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541357447",
+       "title": "Funkgeräte & Megaphone",
+       "type": "COLLECTION",
+       "url": "/en/collections/funkgeraete-megaphone",
+       "resourceId": "gid://shopify/Collection/756133429639",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1499103297927",
+     "title": "Nach Anschluss",
+     "type": "COLLECTION",
+     "url": "/en/collections/elektronik-nach-anschluss",
+     "resourceId": "gid://shopify/Collection/760693784967",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1499103330695",
+       "title": "Bluetooth",
+       "type": "COLLECTION",
+       "url": "/en/collections/bluetooth-geraete",
+       "resourceId": "gid://shopify/Collection/760693588359",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1499111489927",
+       "title": "Bluetooth + MP3",
+       "type": "COLLECTION",
+       "url": "/en/collections/bluetooth-mp3-geraete",
+       "resourceId": "gid://shopify/Collection/760694702471",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1499103363463",
+       "title": "WLAN & WiFi",
+       "type": "COLLECTION",
+       "url": "/en/collections/wlan-geraete",
+       "resourceId": "gid://shopify/Collection/760693621127",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1499103396231",
+       "title": "USB-C",
+       "type": "COLLECTION",
+       "url": "/en/collections/usb-c-anschluss",
+       "resourceId": "gid://shopify/Collection/760693653895",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1499103428999",
+       "title": "HDMI",
+       "type": "COLLECTION",
+       "url": "/en/collections/hdmi-anschluss",
+       "resourceId": "gid://shopify/Collection/760693686663",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1499103461767",
+       "title": "AUX & Klinke (3,5 mm)",
+       "type": "COLLECTION",
+       "url": "/en/collections/aux-klinke-anschluss",
+       "resourceId": "gid://shopify/Collection/760693719431",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/805458674049",
+     "title": "Smartwatches & Wearables",
+     "type": "HTTP",
+     "url": "/collections/smartwatches-wearables",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541390215",
+       "title": "Smartwatches",
+       "type": "COLLECTION",
+       "url": "/en/collections/smartwatches",
+       "resourceId": "gid://shopify/Collection/756134412679",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541422983",
+       "title": "Fitness-Tracker",
+       "type": "COLLECTION",
+       "url": "/en/collections/fitness-tracker-smartbands",
+       "resourceId": "gid://shopify/Collection/756134576519",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541455751",
+       "title": "Smartwatch-Armbänder",
+       "type": "COLLECTION",
+       "url": "/en/collections/uhrenarmbaender-smartwatch",
+       "resourceId": "gid://shopify/Collection/756134740359",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541488519",
+       "title": "Smartwatch-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/smartwatch-zubehoer",
+       "resourceId": "gid://shopify/Collection/756134707591",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190482823",
+       "title": "Smarte Brillen & KI-Gadgets",
+       "type": "COLLECTION",
+       "url": "/en/collections/smarte-brillen-ki",
+       "resourceId": "gid://shopify/Collection/755393462663",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/805458772353",
+     "title": "Kamera, Foto & Drohnen",
+     "type": "HTTP",
+     "url": "/collections/drohnen-kameras",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541521287",
+       "title": "Drohnen mit Kamera",
+       "type": "COLLECTION",
+       "url": "/en/collections/kameradrohnen-quadrocopter",
+       "resourceId": "gid://shopify/Collection/756133855623",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541554055",
+       "title": "Drohnen-Zubehör & FPV",
+       "type": "COLLECTION",
+       "url": "/en/collections/drohnen-zubehoer-fpv",
+       "resourceId": "gid://shopify/Collection/756133953927",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541586823",
+       "title": "Action- & Wildkameras",
+       "type": "COLLECTION",
+       "url": "/en/collections/action-sport-wildkameras",
+       "resourceId": "gid://shopify/Collection/756133691783",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541619591",
+       "title": "Kamerataschen & Foto-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/kamerataschen-foto-zubehoer",
+       "resourceId": "gid://shopify/Collection/756133790087",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541652359",
+       "title": "Ferngläser & Nachtsicht",
+       "type": "COLLECTION",
+       "url": "/en/collections/fernglaeser-nachtsicht",
+       "resourceId": "gid://shopify/Collection/756133822855",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/805458739585",
+     "title": "TV, Beamer & Streaming",
+     "type": "HTTP",
+     "url": "/collections/beamer-heimkino",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541685127",
+       "title": "Beamer & Heimprojektoren",
+       "type": "COLLECTION",
+       "url": "/en/collections/beamer-heimprojektoren",
+       "resourceId": "gid://shopify/Collection/756133527943",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541717895",
+       "title": "TV-Boxen, Streaming & HDMI",
+       "type": "COLLECTION",
+       "url": "/en/collections/streaming-hdmi-adapter",
+       "resourceId": "gid://shopify/Collection/756133626247",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541750663",
+       "title": "Fernbedienungen",
+       "type": "COLLECTION",
+       "url": "/en/collections/fernbedienungen-universal",
+       "resourceId": "gid://shopify/Collection/756133659015",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486541783431",
+     "title": "Gaming & VR",
+     "type": "COLLECTION",
+     "url": "/en/collections/gaming",
+     "resourceId": "gid://shopify/Collection/687966814593",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541816199",
+       "title": "Gamepads & Controller",
+       "type": "COLLECTION",
+       "url": "/en/collections/gamepads-controller",
+       "resourceId": "gid://shopify/Collection/756134052231",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541848967",
+       "title": "Konsolen & Retro-Handhelds",
+       "type": "COLLECTION",
+       "url": "/en/collections/spielkonsolen-retro-handhelds",
+       "resourceId": "gid://shopify/Collection/756134183303",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541881735",
+       "title": "Konsolen-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/konsolen-zubehoer-ladestationen",
+       "resourceId": "gid://shopify/Collection/756134281607",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541914503",
+       "title": "VR-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/vr-brillen-zubehoer",
+       "resourceId": "gid://shopify/Collection/756134379911",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190450055",
+       "title": "VR-Brillen & Headsets",
+       "type": "COLLECTION",
+       "url": "/en/collections/vr-brillen-headsets",
+       "resourceId": "gid://shopify/Collection/755393429895",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/805458805121",
+     "title": "PC & Computer",
+     "type": "HTTP",
+     "url": "/collections/pc-homeoffice",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486541947271",
+       "title": "Tastaturen",
+       "type": "COLLECTION",
+       "url": "/en/collections/tastaturen",
+       "resourceId": "gid://shopify/Collection/756131168647",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486541980039",
+       "title": "Computer-Mäuse",
+       "type": "COLLECTION",
+       "url": "/en/collections/computer-maeuse",
+       "resourceId": "gid://shopify/Collection/756131299719",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542012807",
+       "title": "USB-Sticks",
+       "type": "COLLECTION",
+       "url": "/en/collections/usb-flash-sticks",
+       "resourceId": "gid://shopify/Collection/756131430791",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542045575",
+       "title": "SSD & Festplatten",
+       "type": "COLLECTION",
+       "url": "/en/collections/ssd-festplatten",
+       "resourceId": "gid://shopify/Collection/756131463559",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542078343",
+       "title": "Speicherkarten & Kartenleser",
+       "type": "COLLECTION",
+       "url": "/en/collections/speicherkarten-kartenleser",
+       "resourceId": "gid://shopify/Collection/756131594631",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542111111",
+       "title": "Laptop- & Tablet-Ständer",
+       "type": "COLLECTION",
+       "url": "/en/collections/laptop-tablet-staender",
+       "resourceId": "gid://shopify/Collection/756131627399",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542143879",
+       "title": "Laptop-Taschen & Hüllen",
+       "type": "COLLECTION",
+       "url": "/en/collections/laptop-taschen-huellen",
+       "resourceId": "gid://shopify/Collection/756131660167",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542176647",
+       "title": "USB-Hubs & Docking",
+       "type": "COLLECTION",
+       "url": "/en/collections/usb-hubs-docks",
+       "resourceId": "gid://shopify/Collection/756131692935",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542209415",
+       "title": "PC-Bauteile",
+       "type": "COLLECTION",
+       "url": "/en/collections/pc-bauteile",
+       "resourceId": "gid://shopify/Collection/756131758471",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1483137614215",
+       "title": "Netzwerk & WLAN",
+       "type": "HTTP",
+       "url": "/collections/netzwerk-router",
+       "resourceId": null,
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/807734542721",
+     "title": "Büro & Drucker",
+     "type": "HTTP",
+     "url": "/collections/buro-home-office",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486542242183",
+       "title": "Drucker & Scanner",
+       "type": "COLLECTION",
+       "url": "/en/collections/drucker-scanner-bueromaschinen",
+       "resourceId": "gid://shopify/Collection/756131824007",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542274951",
+       "title": "Webcams & Rechner",
+       "type": "COLLECTION",
+       "url": "/en/collections/webcams-uebersetzer-rechner",
+       "resourceId": "gid://shopify/Collection/756131856775",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190581127",
+       "title": "Büro-Organizer & Ablage",
+       "type": "COLLECTION",
+       "url": "/en/collections/buero-organizer-ablage",
+       "resourceId": "gid://shopify/Collection/755393495431",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190613895",
+       "title": "Kalender & Planer",
+       "type": "COLLECTION",
+       "url": "/en/collections/kalender-planer",
+       "resourceId": "gid://shopify/Collection/755393528199",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190646663",
+       "title": "Schreibwaren & Stifte",
+       "type": "COLLECTION",
+       "url": "/en/collections/schreibwaren-stifte",
+       "resourceId": "gid://shopify/Collection/755393560967",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190679431",
+       "title": "Büroelektronik",
+       "type": "COLLECTION",
+       "url": "/en/collections/bueroelektronik",
+       "resourceId": "gid://shopify/Collection/755393593735",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190712199",
+       "title": "Laptop- & Business-Rucksäcke",
+       "type": "COLLECTION",
+       "url": "/en/collections/laptop-business-rucksaecke",
+       "resourceId": "gid://shopify/Collection/755684671879",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190744967",
+       "title": "Aktentaschen & Messenger Bags",
+       "type": "COLLECTION",
+       "url": "/en/collections/aktentaschen-messenger",
+       "resourceId": "gid://shopify/Collection/755392938375",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1484190777735",
+       "title": "Schreibtisch- & Leselampen",
+       "type": "COLLECTION",
+       "url": "/en/collections/schreibtischlampen",
+       "resourceId": "gid://shopify/Collection/755393626503",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486542307719",
+     "title": "Sicherheit & Überwachung",
+     "type": "COLLECTION",
+     "url": "/en/collections/ueberwachungskameras",
+     "resourceId": "gid://shopify/Collection/756131889543",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486542340487",
+       "title": "Türklingeln & Türspione",
+       "type": "COLLECTION",
+       "url": "/en/collections/tuerklingeln-tuerspione",
+       "resourceId": "gid://shopify/Collection/756132020615",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542373255",
+       "title": "Alarm & Sensoren",
+       "type": "COLLECTION",
+       "url": "/en/collections/alarm-sensoren-melder",
+       "resourceId": "gid://shopify/Collection/756132053383",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542406023",
+       "title": "Schlösser & Safes",
+       "type": "COLLECTION",
+       "url": "/en/collections/schloesser-safes",
+       "resourceId": "gid://shopify/Collection/756132086151",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542438791",
+       "title": "GPS-Tracker",
+       "type": "COLLECTION",
+       "url": "/en/collections/gps-tracker-ortung",
+       "resourceId": "gid://shopify/Collection/756132118919",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542471559",
+       "title": "Arbeitsschutz & Masken",
+       "type": "COLLECTION",
+       "url": "/en/collections/arbeitsschutz-masken",
+       "resourceId": "gid://shopify/Collection/756132151687",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484190417287",
+     "title": "Strom, Batterien & Solar",
+     "type": "COLLECTION",
+     "url": "/en/collections/solar-energie",
+     "resourceId": "gid://shopify/Collection/755393692039",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486542504327",
+       "title": "Batterien & Akkus",
+       "type": "COLLECTION",
+       "url": "/en/collections/batterien-akkus",
+       "resourceId": "gid://shopify/Collection/756134936967",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542537095",
+       "title": "Akku-Ladegeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/akku-ladegeraete",
+       "resourceId": "gid://shopify/Collection/756135068039",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486542569863",
+       "title": "Solar-Panels & Ladegeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/solar-panels-ladegeraete",
+       "resourceId": "gid://shopify/Collection/756135035271",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483137646983",
+     "title": "Smart Home & smarte Gadgets",
+     "type": "HTTP",
+     "url": "/collections/smart-home-gadgets",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484190515591",
+     "title": "3D-Drucker & Zubehör",
+     "type": "COLLECTION",
+     "url": "/en/collections/3d-drucker-zubehoer",
+     "resourceId": "gid://shopify/Collection/755392807303",
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1471189057927",
+     "title": "Kabel & Adapter",
+     "type": "HTTP",
+     "url": "/collections/kabel-adapter",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/804813013377",
+     "title": "Elektronik-Kleinteile",
+     "type": "HTTP",
+     "url": "/collections/elektronik-kleinteile",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486632485255",
+     "title": "Ersatzteile & Zubehör",
+     "type": "HTTP",
+     "url": "/collections/ersatzteile-zubehoer",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/1486552826247",
+   "title": "Auto & Motorrad",
+   "type": "COLLECTION",
+   "url": "/en/collections/auto-kfz-zubehoer",
+   "resourceId": "gid://shopify/Collection/689714987393",
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/1486552859015",
+     "title": "Innenraum & Komfort",
+     "type": "COLLECTION",
+     "url": "/en/collections/lenkradbezuege",
+     "resourceId": "gid://shopify/Collection/756136771975",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486552891783",
+       "title": "Autositzbezüge & Sitzauflagen",
+       "type": "COLLECTION",
+       "url": "/en/collections/autositzbezuege-auflagen",
+       "resourceId": "gid://shopify/Collection/756136870279",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486552924551",
+       "title": "Sitzkissen & Nackenstützen",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-kissen-stuetzen",
+       "resourceId": "gid://shopify/Collection/756136903047",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486552957319",
+       "title": "Auto-Organizer & Ablagen",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-organizer-ablagen",
+       "resourceId": "gid://shopify/Collection/756137001351",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486552990087",
+       "title": "Armlehnen & Zierteile",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-interieur-zierteile",
+       "resourceId": "gid://shopify/Collection/756137099655",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553022855",
+       "title": "Autoduft & Luftreiniger",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-duft-luft",
+       "resourceId": "gid://shopify/Collection/756137132423",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553055623",
+       "title": "Heizen, Kühlen & Reise-Komfort",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-komfort-reise",
+       "resourceId": "gid://shopify/Collection/756137165191",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486553088391",
+     "title": "Aussen, Schlüssel & Sicherheit",
+     "type": "COLLECTION",
+     "url": "/en/collections/auto-aussen-dekor-licht",
+     "resourceId": "gid://shopify/Collection/756137197959",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486553121159",
+       "title": "Karosserie & Wetterschutz",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-karosserie-wetterschutz",
+       "resourceId": "gid://shopify/Collection/756137230727",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553153927",
+       "title": "Autoschlüssel & Etuis",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-schluessel-etuis",
+       "resourceId": "gid://shopify/Collection/756137263495",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553186695",
+       "title": "Diebstahlschutz & Sicherheit",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-diebstahlschutz-sicherheit",
+       "resourceId": "gid://shopify/Collection/756137296263",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486553219463",
+     "title": "Auto-Elektronik & Laden",
+     "type": "COLLECTION",
+     "url": "/en/collections/dashcams-rueckfahrkameras",
+     "resourceId": "gid://shopify/Collection/756137329031",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486553252231",
+       "title": "Multimedia & Navigation",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-multimedia-navi",
+       "resourceId": "gid://shopify/Collection/756137361799",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553284999",
+       "title": "Starthilfe & Batterieladegeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/starthilfe-batterie-wandler",
+       "resourceId": "gid://shopify/Collection/756137394567",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553317767",
+       "title": "Diagnose, Messgeräte & Anzeigen",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-diagnose-messgeraete",
+       "resourceId": "gid://shopify/Collection/756137427335",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553350535",
+       "title": "Auto-Ladegeräte",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-ladegeraete",
+       "resourceId": "gid://shopify/Collection/756130480519",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486553383303",
+     "title": "Pflege & Werkzeug",
+     "type": "COLLECTION",
+     "url": "/en/collections/autowaesche-reinigung",
+     "resourceId": "gid://shopify/Collection/756137460103",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486553416071",
+       "title": "Politur, Wachs & Scheibenpflege",
+       "type": "COLLECTION",
+       "url": "/en/collections/autopflege-politur-lack",
+       "resourceId": "gid://shopify/Collection/756137558407",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553448839",
+       "title": "Auto-Werkzeug & Reparatur",
+       "type": "COLLECTION",
+       "url": "/en/collections/auto-reparatur-karosseriewerkzeug",
+       "resourceId": "gid://shopify/Collection/756137591175",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553481607",
+       "title": "Reifen, Luftpumpen & Reifendruck",
+       "type": "COLLECTION",
+       "url": "/en/collections/reifen-luftpumpen",
+       "resourceId": "gid://shopify/Collection/756137623943",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486553514375",
+     "title": "Motorrad, E-Scooter & Velo",
+     "type": "COLLECTION",
+     "url": "/en/collections/motorrad-taschen-gepaeck",
+     "resourceId": "gid://shopify/Collection/756137656711",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486553547143",
+       "title": "Motorradhelme, Schutz & Bekleidung",
+       "type": "COLLECTION",
+       "url": "/en/collections/motorrad-helme-bekleidung",
+       "resourceId": "gid://shopify/Collection/756137820551",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553579911",
+       "title": "Motorrad-Zubehör, Teile & Werkzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/motorrad-zubehoer-teile",
+       "resourceId": "gid://shopify/Collection/756137853319",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553612679",
+       "title": "Scooter- & E-Bike-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/e-scooter-e-bike-zubehoer",
+       "resourceId": "gid://shopify/Collection/756137886087",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486553645447",
+       "title": "Velo & Radsport",
+       "type": "COLLECTION",
+       "url": "/en/collections/velo-radsport",
+       "resourceId": "gid://shopify/Collection/688928915841",
+       "tags": [],
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/804806164865",
+   "title": "Gaming & Gadgets",
+   "type": "HTTP",
+   "url": "/collections/gaming",
+   "resourceId": null,
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/1483137352071",
+     "title": "Controller & Gamepads",
+     "type": "HTTP",
+     "url": "/collections/gaming-controller",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483137384839",
+     "title": "PC-Gaming",
+     "type": "HTTP",
+     "url": "/collections/pc-gaming",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1483137417607",
+     "title": "Retro & Handheld-Gaming",
+     "type": "HTTP",
+     "url": "/collections/retro-handheld",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484190810503",
+     "title": "Konsolen & Zubehör",
+     "type": "COLLECTION",
+     "url": "/en/collections/konsolen-zubehoer",
+     "resourceId": "gid://shopify/Collection/755392774535",
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/805723341185",
+     "title": "Lifestyle & Trends",
+     "type": "HTTP",
+     "url": "/collections/trends-gadgets",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/MenuItem/798550688129",
+   "title": "Haustiere",
+   "type": "HTTP",
+   "url": "/collections/sub-haustier",
+   "resourceId": null,
+   "tags": [],
+   "items": [
+    {
+     "id": "gid://shopify/MenuItem/798779244929",
+     "title": "Hunde",
+     "type": "HTTP",
+     "url": "/collections/haustier-hunde",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/798779277697",
+     "title": "Katzen",
+     "type": "HTTP",
+     "url": "/collections/haustier-katzen",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484191007111",
+     "title": "Spazieren & Unterwegs",
+     "type": "COLLECTION",
+     "url": "/en/collections/leinen-halsbaender-geschirre",
+     "resourceId": "gid://shopify/Collection/755393233287",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486620426631",
+       "title": "Hundeleinen & Katzenleinen",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-leinen",
+       "resourceId": "gid://shopify/Collection/756159840647",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620459399",
+       "title": "Halsbänder",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-halsbaender",
+       "resourceId": "gid://shopify/Collection/756160004487",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620492167",
+       "title": "Geschirre & Brustgurte",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-geschirre",
+       "resourceId": "gid://shopify/Collection/756160135559",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620524935",
+       "title": "Halsband-, Geschirr- & Leinen-Sets",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-halsband-leine-sets",
+       "resourceId": "gid://shopify/Collection/756160266631",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620557703",
+       "title": "Tracker, Kameras & AirTag-Zubehör",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-tracker",
+       "resourceId": "gid://shopify/Collection/756160364935",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620590471",
+       "title": "Tragetaschen & Transport",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-transport",
+       "resourceId": "gid://shopify/Collection/756160397703",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620623239",
+       "title": "Auto-Zubehör für Haustiere",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-auto",
+       "resourceId": "gid://shopify/Collection/756160430471",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484191039879",
+     "title": "Kleidung & Accessoires",
+     "type": "COLLECTION",
+     "url": "/en/collections/hunde-katzen-kleidung",
+     "resourceId": "gid://shopify/Collection/755393266055",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486620656007",
+       "title": "Pullover, Strick & Hoodies",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-pullover",
+       "resourceId": "gid://shopify/Collection/756161151367",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620688775",
+       "title": "Mäntel, Jacken & Westen",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-maentel-jacken",
+       "resourceId": "gid://shopify/Collection/756161249671",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620721543",
+       "title": "Kleider, Shirts & Schlafanzüge",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-kleider-shirts",
+       "resourceId": "gid://shopify/Collection/756161347975",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620754311",
+       "title": "Accessoires & Schuhe",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-accessoires",
+       "resourceId": "gid://shopify/Collection/756161380743",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/798779343233",
+     "title": "Spielzeug",
+     "type": "HTTP",
+     "url": "/collections/tierspielzeug",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486620787079",
+       "title": "Katzenspielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-katzenspielzeug",
+       "resourceId": "gid://shopify/Collection/756160823687",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620819847",
+       "title": "Kau-, Beiss- & Zerrspielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-kauspielzeug",
+       "resourceId": "gid://shopify/Collection/756160954759",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620852615",
+       "title": "Bälle & Wurfspielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-baelle",
+       "resourceId": "gid://shopify/Collection/756160987527",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620885383",
+       "title": "Plüsch- & Quietschspielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-plueschspielzeug",
+       "resourceId": "gid://shopify/Collection/756161020295",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620918151",
+       "title": "Intelligenz- & Schnüffelspielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-intelligenzspielzeug",
+       "resourceId": "gid://shopify/Collection/756161053063",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620950919",
+       "title": "Interaktives Spielzeug",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-interaktives-spielzeug",
+       "resourceId": "gid://shopify/Collection/756161085831",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486620983687",
+       "title": "Weiteres Spielzeug & Spielsets",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-weiteres-spielzeug",
+       "resourceId": "gid://shopify/Collection/756161118599",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484191072647",
+     "title": "Smarte Geräte & Technik",
+     "type": "COLLECTION",
+     "url": "/en/collections/haustier-tech",
+     "resourceId": "gid://shopify/Collection/689253613953",
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/798779376001",
+     "title": "Futter & Trinken",
+     "type": "HTTP",
+     "url": "/collections/tier-naepfe-fuettern",
+     "resourceId": null,
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486621016455",
+       "title": "Näpfe & Schüsseln",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-naepfe",
+       "resourceId": "gid://shopify/Collection/756160463239",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621049223",
+       "title": "Futterautomaten & Futterspender",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-futterautomaten",
+       "resourceId": "gid://shopify/Collection/756160627079",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621081991",
+       "title": "Trinkbrunnen & Wasserspender",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-trinkbrunnen",
+       "resourceId": "gid://shopify/Collection/756160692615",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621114759",
+       "title": "Anti-Schling-Näpfe & Leckmatten",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-anti-schling",
+       "resourceId": "gid://shopify/Collection/756160725383",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621147527",
+       "title": "Erhöhte Näpfe & Futterstationen",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-erhoehte-naepfe",
+       "resourceId": "gid://shopify/Collection/756160758151",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621180295",
+       "title": "Napf-Zubehör & Futterbehälter",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-napfzubehoer",
+       "resourceId": "gid://shopify/Collection/756160790919",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/798779408769",
+     "title": "Pflege & Unterwegs",
+     "type": "HTTP",
+     "url": "/collections/tier-pflege-unterwegs",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1471932596615",
+     "title": "Kratzbäume",
+     "type": "HTTP",
+     "url": "/collections/kratzbaeume",
+     "resourceId": null,
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484191105415",
+     "title": "Schlafen, Möbel & Pflege",
+     "type": "COLLECTION",
+     "url": "/en/collections/tierbetten-kratzbaeume",
+     "resourceId": "gid://shopify/Collection/755393167751",
+     "tags": [],
+     "items": [
+      {
+       "id": "gid://shopify/MenuItem/1486621213063",
+       "title": "Betten, Matten & Decken",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-betten-koerbe",
+       "resourceId": "gid://shopify/Collection/756161413511",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621245831",
+       "title": "Kratzbäume & Kletterwände",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-kratzmoebel",
+       "resourceId": "gid://shopify/Collection/756161544583",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621278599",
+       "title": "Fell-, Krallen- & Zahnpflege",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-pflege",
+       "resourceId": "gid://shopify/Collection/756161642887",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621311367",
+       "title": "Katzentoiletten, Streu & Kotbeutel",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-toilette-hygiene",
+       "resourceId": "gid://shopify/Collection/756161675655",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621344135",
+       "title": "Halskrausen & Schutzkragen",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-halskrausen",
+       "resourceId": "gid://shopify/Collection/756161708423",
+       "tags": [],
+       "items": []
+      },
+      {
+       "id": "gid://shopify/MenuItem/1486621376903",
+       "title": "Gehhilfen & Hilfsmittel",
+       "type": "COLLECTION",
+       "url": "/en/collections/tier-hilfsmittel",
+       "resourceId": "gid://shopify/Collection/756161741191",
+       "tags": [],
+       "items": []
+      }
+     ]
+    },
+    {
+     "id": "gid://shopify/MenuItem/1484191138183",
+     "title": "Aquarium & Fische",
+     "type": "COLLECTION",
+     "url": "/en/collections/aquarium-fische",
+     "resourceId": "gid://shopify/Collection/755393200519",
+     "tags": [],
+     "items": []
+    },
+    {
+     "id": "gid://shopify/MenuItem/1486621409671",
+     "title": "Kleintiere & Vögel",
+     "type": "COLLECTION",
+     "url": "/en/collections/tier-kleintiere-voegel",
+     "resourceId": "gid://shopify/Collection/756161773959",
+     "tags": [],
+     "items": []
+    }
+   ]
+  }
+ ]
+}

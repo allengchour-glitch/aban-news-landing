@@ -14984,3 +14984,6 @@ doppelwandiger-campingwasserglas-600000	2607151145591600900	16	6.72	ok	landeseit
 flip-wallet-multifunktionaler-kartenhalter-623400	2507090209521623600	16	6.01	ok	landeseite
 lassige-damen-midi-kleid-626400	2607160156401629700	16	10.70	ok	landeseite
 holzarmbanduhr-sportlich-einzigartig-herren-638100	2607151431391638800	7	6.28	ok	landeseite
+elegante-streifen-damen-langarm-v-ausschnitt-s-617200	2607151414031617800	16	7.53	ok	landeseite
+holzarmbanduhr-bamboo-casual-stilvoll-632400	2607151414421633200	7	6.28	ok	landeseite
+minimalistische-holzerne-armbanduhren-614200	2607151243061615200	7	6.64	ok	landeseite

@@ -60,7 +60,7 @@ SCHARF = os.environ.get("SCHARF") == "1"
 
 LEDGER = os.path.join(REPO, "dropship", "_preisfehler_varianten.tsv")
 VORHER = os.environ.get("VORHER", os.path.join(REPO, "dropship", "alle-aufgaben-0612", "neu_preisfehler_varianten", "vorher.json"))
-BERICHT = os.path.join(REPO, "dropship", "alle-aufgaben-0612", "neu_preisfehler_varianten", "plan.json")
+BERICHT = os.environ.get("BERICHT", os.path.join(REPO, "dropship", "alle-aufgaben-0612", "neu_preisfehler_varianten", "plan.json"))
 
 HANDLES_0612 = [
     "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
@@ -132,6 +132,12 @@ def ziel_plus(ek, minimum=None):
 
 def sollpreis_aus_ek(ek, gramm):
     return max(formel_preis(ek, gramm), ziel_plus(ek))
+
+
+def sollpreis_cj(usd, gramm):
+    """Preis einer CJ-Variante aus ihren EIGENEN CJ-Daten (cj_preis.chf), nie unter EK + MIN_GEWINN — die Rechnung, die `auswahl_nachruesten.py`
+    je Variante braucht, wenn der Preis des Einzelprodukts vom oberen Ende der CJ-Spanne stammt."""
+    return max(chf_cj(usd, gramm), ziel_plus(kosten_cj(usd, gramm)))
 
 
 # ---------------------------------------------------------------- Bewertung (reine Funktion, kein Netz)
@@ -337,10 +343,11 @@ def zurueck():
         print("ZURÜCK: kein Ledger — nichts zu tun")
         return 0
     gql = _gql()
+    nur = {h.strip() for h in os.environ.get("NUR_HANDLE", "").split(",") if h.strip()}   # Rückweg auch für einzelne Produkte
     je_produkt = {}
     for z in open(LEDGER, encoding="utf-8"):
         t = z.rstrip("\n").split("\t")
-        if len(t) >= 8:
+        if len(t) >= 8 and (not nur or t[2] in nur):
             je_produkt.setdefault((t[1], t[2]), []).append(t)
     n = 0
     for (pid, handle), zeilen in je_produkt.items():
@@ -348,8 +355,12 @@ def zurueck():
         if not cur:
             print(f"  ✗ {handle}: nicht lesbar"); continue
         ist = {v["id"]: v["preis"] for v in cur["varianten"]}
-        zu = [(t[3], t[5]) for t in zeilen if t[3] in ist and abs(ist[t[3]] - float(t[6])) < 0.005]
-        print(f"  {handle}: {len(zu)} von {len(zeilen)} Ledger-Zeilen noch auf dem geschriebenen Preis", flush=True)
+        je_variante = {}   # eine Variante kann mehrfach im Ledger stehen (erneuter Lauf): der ÄLTESTE alte Preis gilt, die Variante nur einmal setzen
+        for t in zeilen:
+            if t[3] in ist and abs(ist[t[3]] - float(t[6])) < 0.005 and t[3] not in je_variante:
+                je_variante[t[3]] = t[5]
+        zu = list(je_variante.items())
+        print(f"  {handle}: {len(zu)} Varianten von {len(zeilen)} Ledger-Zeilen noch auf dem geschriebenen Preis", flush=True)
         if zu and SCHARF:
             setze_preise(pid, zu, gql)
             nach = {v["id"]: v["preis"] for v in lies(handle, gql)["varianten"]}
@@ -384,6 +395,9 @@ def selbsttest():
 
     # 1) Formel gegen cj_preis.mjs (Gegenprobe: derselbe Code, den die Importer benutzen)
     grid = [(u, g) for u in (0.5, 1.69, 5, 11.2, 27.2, 37.8, 59.4, 120, 390) for g in (15, 70, 250, 500, 950, 1495, 2040, 4170, 10020)]
+    # dichtes Raster im Bereich, in dem der Verlustschutz-Boden den Preis bestimmt (EK ≈ 15–75): damit eine verstellte Konstante auch an einer
+    # .90-Grenze kippt (Mutationsprobe 06.12.: GEB_F 0.30 → 0.31 blieb im groben Raster unentdeckt)
+    grid += [(round(8 + 0.37 * i, 2), g) for i in range(140) for g in (120, 500, 1495)]
     node = _node_gegenprobe(grid)
     pruefe(node is not None and len(node) == len(grid), "Node-Gegenprobe gegen cj_preis.mjs lief nicht")
     if node:

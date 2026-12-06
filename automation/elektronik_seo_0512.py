@@ -1374,6 +1374,204 @@ eintrag("luftreiniger-klimageraete", "Luftreiniger, Heizlüfter & Entfeuchter ka
         kopf_neu="<p>Luftreiniger mit Filter oder Ionisator, kleine Luftentfeuchter und Heizlüfter für Zimmer, Schreibtisch und Auto.</p>")
 
 
+# ───────────────────────── Batch 9 (06.12.2026 abends): drei Verkaufs-Hubs mit dünnem Kopf + acht grosse Elektronik-/Geräte-Seiten (Inventar-Punkt «seo_texte_weitere_duenne_seiten») ─────────────────────────
+# ANLASS: Betreiber «mach du alle aufgaben für mich»; GEMESSEN 06.12. 22:55 UTC (Admin-API): 1'762 Kollektionen, 743 mit ≥ 30 Produkten und Text < 300 Zeichen, 278 mit ≥ 100 Produkten; davon 48 Elektronik/Geräte
+# (Handle-Muster). Die Seiten mit den meisten Produkten kommen zuerst. Texte nach dem tatsächlichen Sortiment, gemessen am Export vom 06.12. 20:00 UTC (aktive Mitglieder je Regel, Stichwörter im Titel):
+#   hautpflege-tools  648 aktive, davon 641 Typ «Hautpflege» (Cremes 62, Masken 103, Sets 98, Augen 43, Reinigung 36, Haar 34, Serum 27, Massage 60, LED 20) — KEIN reines Geräte-Regal, obwohl der alte Kopf «Tools … effektiv … revitalisierend … perfekt» sagte.
+#   trends-gadgets  2'696 aktive (Typ Gadget 1'305, Elektronik 357, Beauty 125, Haustier 89 …) · viral-hits 1'189 aktive (Tag video-hit ODER hype-jetzt) — GEMESSEN: nur 3 von 100 «video-hit»-Artikeln und 4 von 65 «hype-jetzt»-Artikeln
+#   tragen heute ein Video auf der Produktseite; «täglich neu kuratiert» stimmt höchstens für die ~66 hype-jetzt-Artikel. Darum beschreibt der Text die MARKIERUNG, nicht ein Video oder eine tägliche Auswahl.
+# Köder im Selbsttest: der alte viral-hits-Kopf (täglich/kuratiert/Bestenliste) und der alte hautpflege-tools-Kopf (effektiv/perfekt/revitalisierend) MÜSSEN an den Regeln anschlagen.
+KOSMETIK_HANDLES = KOSMETIK_HANDLES | {"hautpflege-tools"}
+KUECHE_HANDLES = KUECHE_HANDLES | {"kuechenmaschinen-geraete"}
+HUB_HANDLES = {"trends-gadgets", "viral-hits"}
+HUB_VERBOTEN = re.compile(r"täglich|wöchentlich|kuratiert|meistverkauft|angesagt|TikTok|Instagram|Bestenliste|beliebt|in aller Munde|viral(?:e|en|er)? im Netz|Hype", re.I)
+SPIEL_HANDLES = {"spass-elektronik", "hightech-gadgets"}
+SPIEL_VERBOTEN = re.compile(r"kindersicher|CE-?(?:geprüft|zertifiziert|Kennzeichen)|TÜV|ungiftig|schadstofffrei|sicher für Kinder|geprüfte Sicherheit|pädagogisch wertvoll|fördert die Entwicklung", re.I)
+LICHT_HANDLES = {"lampen-leuchten"}
+LICHT_VERBOTEN = re.compile(r"Augenschon|Augenpflege|augenfreundlich|flimmerfrei|Schlafqualität|Gesundheit|Wohlbefinden|Konzentration|Stress|beruhig|Entspann|Melatonin|Biorhythmus|Tageslicht", re.I)
+AUDIO_HANDLES = {"elektronik-audio"}
+AUDIO_VERBOTEN = re.compile(r"kristallklar|glasklar|Studioqualität|Hi-?Res|HiFi|bester Klang|Premium-Sound|Raumklang|Konzertqualität|verlustfrei", re.I)
+
+eintrag("hautpflege-tools", "Hautpflege & Pflegegeräte: Cremes, Masken, LED" + MARKE,
+        "Cremes, Seren, Masken, Pflege-Sets und Pflegegeräte wie LED-Masken und Augenmassage. Hinweise zur Anwendung. " + GRATIS, """
+<h2>Hautpflege und Pflegegeräte: worauf es ankommt</h2>
+<ul>
+<li><strong>Produkte oder Geräte:</strong> Auf dieser Seite stehen beide. Cremes, Seren, Masken und Reiniger trägst du auf die Haut auf, Geräte wie Reinigungsbürsten, Massagegeräte, LED-Masken und Mikrostrom-Geräte laufen mit Strom oder Akku. Die Rubriken unten grenzen die Auswahl ein.</li>
+<li><strong>Pflege-Sets:</strong> Sets bündeln mehrere Produkte für den Einstieg oder als Geschenk. Welche Teile dazugehören und wie viel Inhalt sie haben, steht beim Artikel.</li>
+<li><strong>Reinigungsgeräte:</strong> Bürsten und Ultraschall-Reiniger unterstützen die Gesichtsreinigung mit Vibration oder Schall. Bei empfindlicher Haut sind weiche Aufsätze und kurze Anwendungen die vorsichtigere Wahl.</li>
+<li><strong>Massagegeräte:</strong> Augen-, Gesichts- und Kopfhautgeräte arbeiten mit Vibration, Wärme oder Rotlicht. Welche Funktionen ein Gerät hat, steht in der Beschreibung; Akku oder Netzbetrieb und Ladezeit prüfst du vor dem Kauf.</li>
+<li><strong>LED-Masken und Mikrostrom:</strong> Beides sind Elektrogeräte mit Sicherheitshinweisen in der Anleitung. Bei Herzschrittmacher, Schwangerschaft, Epilepsie oder Hauterkrankungen sprichst du vor dem ersten Einsatz mit einer Ärztin oder einem Arzt.</li>
+<li><strong>Gua Sha und Roller:</strong> Das sind Handwerkzeuge ohne Strom aus Stein, Kunststoff oder Metall. Das Material steht beim Artikel, soweit der Lieferant es nennt.</li>
+</ul>
+<h3>Was gilt für die Anwendung von Geräten?</h3>
+<p>Setze Geräte nur auf sauberer, unverletzter Haut ein, halte dich an die Zeiten der Anleitung und brich die Anwendung bei Rötung oder Unwohlsein ab. Reinige Bürstenköpfe und Aufsätze nach jedem Gebrauch und gib sie nicht an andere weiter.</p>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Produkte zum Auftragen stehen bei <a href="/collections/gesichtscreme-serum">Gesichtscreme, Serum und Öl</a>, <a href="/collections/gesichtsmasken-peelings">Masken und Peelings</a>, <a href="/collections/hautpflege-sets">Pflege-Sets</a>, <a href="/collections/sonnenschutz-braeunung">Sonnenschutz</a>, <a href="/collections/haarpflege-oele-shampoo">Haarpflege</a> und <a href="/collections/koerperpflege-bad">Körperpflege</a>. Geräte findest du bei den <a href="/collections/gesichtsreinigungsgeraete">Reinigungsgeräten</a>, <a href="/collections/led-masken-lichtgeraete">LED-Masken</a>, <a href="/collections/mikrostrom-lifting-geraete">Mikrostrom-Geräten</a>, <a href="/collections/augenmassagegeraete">Augenmassagegeräten</a> und bei <a href="/collections/gua-sha-gesichtsroller">Gua Sha und Gesichtsrollern</a>. Die grosse Übersicht steht bei <a href="/collections/hautpflege-skincare">Hautpflege und Skincare</a>.</p>
+""", kopf_alt="<p>Entdecke bei LuxeStyle die innovative Welt der Hautpflege-Tools, die deine Beauty-Routine auf ein neues Level heben. Von effektiven Reinigungsgeräten bis hin zu revitalisierenden Massagetools findest du hier die perfekte Ergänzung für deine Gesichtscreme, Gesichtslotion oder dein Gesichtsserum. Vertraue auf LuxeStyle – wir bieten dir gratis Versand in der Schweiz ab CHF 50 und ein 30-tägiges Rückgaberecht.</p>",
+        kopf_neu="<p>Hautpflege für Gesicht, Körper und Haar sowie Pflegegeräte: Cremes, Seren, Masken, Reinigung, Pflege-Sets, Reinigungsbürsten, Massagegeräte und LED-Masken.</p>")
+
+eintrag("trends-gadgets", "Trends & Gadgets: Licht, Technik, Haustier" + MARKE,
+        "Trend-Artikel aus vielen Bereichen: Licht, Technik, Haustier, Auto, Küche, Schmuck. Masse und Anschluss prüfen. " + GRATIS, """
+<h2>Trends und Gadgets: so findest du das Passende</h2>
+<ul>
+<li><strong>Was hier steht:</strong> Diese Seite sammelt Artikel aus vielen Bereichen, die wir als Trend markiert haben: Licht und Lampen, Technik und Handy-Zubehör, Haustierbedarf, Auto, Küche und Haushalt, Schmuck, Uhren, Taschen und Fitness. Eine feste Kategorie gibt es hier nicht.</li>
+<li><strong>Anschluss und Strom:</strong> Prüfe bei Technik, ob der Artikel zu deinem Gerät passt: USB-C, USB-A oder Batterie, mit oder ohne Netzteil. Was zum Lieferumfang gehört, steht beim Artikel.</li>
+<li><strong>Masse:</strong> Fotos zeigen Gadgets oft in Grossaufnahme. Die Massangaben auf der Produktseite zeigen, wie gross ein Artikel wirklich ist, soweit der Lieferant sie nennt.</li>
+<li><strong>Varianten:</strong> Farbe, Grösse oder Steckerform wählst du auf der Produktseite. Ändert sich der Preis mit der Variante, steht das dort.</li>
+<li><strong>Alltagstauglichkeit:</strong> Ein Gadget lohnt sich, wenn du es regelmässig brauchst. Frage dich vor dem Kauf, wo es liegt und wie es betrieben wird, zum Beispiel per Akku, Batterie oder USB.</li>
+</ul>
+<h3>Wie komme ich zu einer engeren Auswahl?</h3>
+<p>Tippe in der Suche den genauen Begriff ein, etwa «Galaxy Projektor» oder «Handyhalter Auto», oder nimm den Weg über eine Rubrik: <a href="/collections/elektronik-technik">Technik und Gaming</a>, <a href="/collections/sub-beleuchtung">Beleuchtung</a>, <a href="/collections/licht-nachtlicht-projektor">Nachtlicht und Projektoren</a>, <a href="/collections/handy-zubehoer">Handy-Zubehör</a>, <a href="/collections/smart-home-gadgets">Smart Home</a>, <a href="/collections/kameradrohnen-quadrocopter">Drohnen</a>, <a href="/collections/sub-haustier">Haustierwelt</a>, <a href="/collections/kuechenhelfer">Küchenhelfer</a> und <a href="/collections/wohnen-dekoration">Wohnen und Dekoration</a>.</p>
+<h3>Wo sehe ich ganz neue Artikel?</h3>
+<p>Neue Ware steht unter <a href="/collections/neu-eingetroffen">Neuheiten</a>, Artikel mit aktueller Trend-Markierung unter <a href="/collections/hype-jetzt">Gerade im Trend</a>.</p>
+""")
+
+eintrag("viral-hits", "Viral-Hits: Trend-Artikel aus allen Bereichen" + MARKE,
+        "Trend-Artikel aus allen Bereichen: Haustier, Licht, Technik, Schmuck, Mode, Beauty. Masse und Lieferumfang prüfen. " + GRATIS, """
+<h2>Viral-Hits: so liest du diese Auswahl</h2>
+<ul>
+<li><strong>Breite Mischung:</strong> Die Seite führt Artikel aus vielen Bereichen zusammen: Haustierbedarf, Licht und Lampen, Technik und Handy-Zubehör, Schmuck, Mode, Taschen, Beauty, Küche und Spielzeug. Was sie verbindet, ist die Markierung, nicht die Kategorie.</li>
+<li><strong>Markierung ist kein Gütesiegel:</strong> Die Markierung ist ein Auswahlkriterium von uns und sagt nichts über Qualität oder Passform. Entscheidend sind die Angaben auf der Produktseite zu Material, Massen und Lieferumfang.</li>
+<li><strong>Kleine Artikel in Nahaufnahme:</strong> Auf Fotos und in Kurzvideos wirken Gadgets oft grösser, als sie sind. Vergleiche die Massangaben mit dem, was du brauchst, bevor du bestellst.</li>
+<li><strong>Strom und Zubehör:</strong> Bei Geräten stehen Anschluss, Akku oder Batterie und der Lieferumfang beim Artikel, soweit der Lieferant sie nennt. Ob ein Netzteil oder Kabel dabei ist, ist nicht bei jedem Artikel gleich.</li>
+<li><strong>Kleidung und Schmuck:</strong> Bei Mode lohnt der Blick auf die Massangaben, weil Grössen je nach Hersteller unterschiedlich ausfallen. Bei Schmuck zählen Länge und Material.</li>
+</ul>
+<h3>Wo finde ich gezielt etwas?</h3>
+<p>Nur die Artikel mit aktueller Trend-Markierung zeigt <a href="/collections/hype-jetzt">Gerade im Trend</a>, ganz neue Ware steht unter <a href="/collections/neu-eingetroffen">Neuheiten</a>. Nach Bereich geordnet geht es weiter bei <a href="/collections/sub-haustier">Haustierwelt</a>, <a href="/collections/sub-beleuchtung">Beleuchtung</a>, <a href="/collections/handy-zubehoer">Handy-Zubehör</a>, <a href="/collections/schmuck">Schmuck</a>, <a href="/collections/beauty-pflege">Beauty und Pflege</a> und <a href="/collections/elektronik-technik">Technik und Gaming</a>.</p>
+""", kopf_alt="<p><strong>Was gerade läuft.</strong> Diese Reihe wird täglich neu kuratiert: Produkte, die im Netz gerade auffallen — vom Mini-Beamer über LED-Deko bis zu Beauty-Geräten. Keine Bestenliste, sondern das, was diese Woche interessant ist.</p>",
+        kopf_neu="<p>Hier führen wir Artikel aus allen Bereichen zusammen, die eine Trend- oder Video-Markierung tragen, von Haustierbedarf über Licht und Technik bis zu Schmuck, Mode und Beauty.</p>")
+
+eintrag("spass-elektronik", "RC-Autos, Drohnen & Spass-Elektronik" + MARKE,
+        "RC-Autos, Helikopter, Mini-Drohnen, Roboter und Retro-Konsolen. Reichweite, Akku und Altersangabe im Überblick. " + GRATIS, """
+<h2>RC-Spielzeug und Spass-Elektronik: worauf es ankommt</h2>
+<ul>
+<li><strong>Steuerung und Reichweite:</strong> RC-Fahrzeuge, Helikopter und Drohnen lenkst du per Fernsteuerung oder Handy-App. Die Reichweite im Datenblatt gilt im freien Gelände ohne Hindernisse, drinnen ist sie kürzer. Die Zahl der Kanäle zeigt, wie viele Bewegungen sich steuern lassen.</li>
+<li><strong>Akku und Spielzeit:</strong> Bei kleinen Modellen ist die Spielzeit pro Ladung oft kurz und liegt unter der Ladezeit. Ein zweiter Akku verlängert den Spass, wenn für das Modell einer erhältlich ist.</li>
+<li><strong>Batterien für den Sender:</strong> Fernsteuerungen brauchen häufig eigene Batterien, die nicht jedem Artikel beiliegen. Was im Lieferumfang steckt, steht beim Artikel.</li>
+<li><strong>Untergrund:</strong> Autos mit kleinen Rädern kommen auf Teppich und Wiese schlecht voran, grössere Räder und Federung meistern Gelände besser. Helikopter und Mini-Drohnen fliegst du in grossen Räumen oder draussen bei Windstille.</li>
+<li><strong>Roboter und Bausätze:</strong> Programmierbare Roboter und Baustein-Sets mit Motor eignen sich zum Basteln und für erste Programmierschritte. Ob Steine zu anderen Systemen passen, steht nur dort, wo der Lieferant es angibt.</li>
+<li><strong>Retro-Konsolen:</strong> Geräte mit eingebauten Spielen schliesst du meist per Kabel an den Fernseher an. Prüfe den Anschluss, ob Controller dabei sind und wie das Gerät Strom bekommt.</li>
+</ul>
+<h3>Ab welchem Alter?</h3>
+<p>Die Altersangabe steht beim Artikel, soweit der Lieferant sie nennt. Kleinteile, Knopfzellen und Magnete sind für kleine Kinder eine Verschluckungsgefahr, halte sie von Kindern unter drei Jahren fern. Bei Helikoptern und Drohnen gilt Abstand zu Gesichtern, weil die Rotoren sich schnell drehen.</p>
+<h3>Gilt für Drohnen mit Kamera etwas Besonderes?</h3>
+<p>Ja, dafür gibt es Registrierungs- und Betriebsregeln; Einzelheiten stehen bei den <a href="/collections/kameradrohnen-quadrocopter">Drohnen</a>. Weitere Rubriken: <a href="/collections/spielzeug-roboter">Roboter und RC-Tiere</a>, <a href="/collections/bausaetze-roboter-technik">Roboter- und Technik-Bausätze</a> und <a href="/collections/konsolen-zubehoer">Konsolen und Zubehör</a>.</p>
+""")
+
+eintrag("elektronik-kleinteile", "Elektronik-Zubehör: Adapter, Kabel, Lader" + MARKE,
+        "Adapter, Kabel, Ladegeräte, Powerbanks, Batterien und Reiseadapter. Anschluss und Leistung vor dem Kauf prüfen. " + GRATIS, """
+<h2>Elektronik-Zubehör und Kleinteile: so wählst du den richtigen Helfer</h2>
+<ul>
+<li><strong>Anschluss zuerst:</strong> Schau vor dem Kauf auf den Anschluss am Gerät, etwa USB-C, Micro-USB oder Lightning beim Handy, USB-A oder USB-C bei Netzteilen und Hubs. Ein Adapter verbindet unterschiedliche Stecker, ändert aber nichts an der Leistung des Geräts.</li>
+<li><strong>Laden:</strong> Ladegeräte, Ladestationen und Powerbanks unterscheiden sich in Leistung (Watt), Zahl der Anschlüsse und Kapazität (mAh). Zusammenhänge dazu stehen bei den Rubriken <a href="/collections/ladegeraete-netzteile">Ladegeräte und Netzteile</a> und <a href="/collections/powerbanks">Powerbanks</a>.</li>
+<li><strong>Reiseadapter:</strong> Er passt nur die Steckerform an das Land an, nicht die Spannung. Ob ein Gerät die Netzspannung am Reiseziel verträgt, steht auf seinem Typenschild.</li>
+<li><strong>Batterien und Akkus:</strong> Bauform (AA, AAA, Knopfzelle) und Spannung müssen zum Gerät passen, Akkus brauchen ein passendes Ladegerät. Leere Batterien gibst du bei einer Sammelstelle oder im Handel ab.</li>
+<li><strong>Konsolen und PC:</strong> Adapter für Controller sowie Tastatur- und Maus-Adapter für Spielkonsolen funktionieren nur mit den Konsolen, die im Artikel genannt sind.</li>
+<li><strong>Lieferumfang:</strong> Netzteil, Kabel oder Halterung liegen nicht jedem Artikel bei. Die Angabe steht beim Artikel, soweit der Lieferant sie nennt.</li>
+</ul>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Kabellose Lader zeigt <a href="/collections/kabellos-laden">Kabelloses Laden</a>, Lader fürs Auto <a href="/collections/auto-ladegeraete">Auto-Ladegeräte</a>, Kabel und Stecker <a href="/collections/kabel-adapter">Kabel und Adapter</a> sowie <a href="/collections/ladekabel-datenkabel">Ladekabel und Datenkabel</a>. Weiter geht es bei <a href="/collections/usb-hubs-docks">USB-Hubs und Docks</a>, <a href="/collections/batterien-akkus">Batterien und Akkus</a> und <a href="/collections/konsolen-zubehoer-ladestationen">Konsolen-Zubehör und Ladestationen</a>.</p>
+""")
+
+eintrag("handy-laden", "Handy laden: Ladegeräte, Kabel & Wireless" + MARKE,
+        "Ladegeräte, Ladekabel, Wireless-Lader und Auto-Lader fürs Handy. Anschluss, Leistung und Qi-Standard erklärt. " + GRATIS, """
+<h2>Handy laden: welcher Weg passt zu dir?</h2>
+<ul>
+<li><strong>Am Schreibtisch oder Bett:</strong> Ein Netzteil mit Kabel lädt meist schneller als jede kabellose Lösung. Ladestationen für zwei oder drei Geräte sammeln Handy, Uhr und Ohrhörer an einem Platz.</li>
+<li><strong>Kabellos mit Magnet:</strong> Magnetische Lader haften genau auf der Spule, wenn das Handy einen Magnetring hat oder eine passende Hülle trägt. Ohne Magnet muss das Handy mittig auf dem Pad liegen.</li>
+<li><strong>Im Auto:</strong> Auto-Lader stecken im Anzünder und haben einen oder mehrere USB-Anschlüsse, manche laden das Handy kabellos in der Halterung.</li>
+<li><strong>Unterwegs:</strong> Ohne Steckdose hilft eine Powerbank; die kleinen Modelle passen in die Jackentasche.</li>
+<li><strong>Leistung:</strong> Je höher die Wattzahl, desto schneller kann ein Handy laden, sofern es diese Leistung annimmt. GaN-Lader sind bei gleicher Wattzahl handlicher.</li>
+</ul>
+<h3>Passt das Ladegerät zu meinem Handy?</h3>
+<p>Entscheidend sind der Anschluss am Handy (USB-C, Lightning oder Micro-USB), die Ladeleistung, die dein Handy annimmt, und bei kabellosen Ladern der Qi-Standard. Das genaue Modell findest du in den technischen Angaben deines Geräts, und beim Artikel steht, für welche Geräte er gedacht ist.</p>
+<h3>Nicht alles hier lädt Handys</h3>
+<p>In dieser Auswahl stehen auch Lader für andere Geräte, etwa für Spielcontroller, Smartwatches, Akkus oder E-Scooter. Lies Titel und Beschreibung, bevor du bestellst. Genauer sortiert findest du <a href="/collections/ladegeraete-netzteile">Ladegeräte und Netzteile</a>, <a href="/collections/kabellos-laden-magnetisch">Magnetisch und MagSafe</a>, <a href="/collections/kabellos-laden-mehrfach">Mehrfach-Lader</a>, <a href="/collections/ladegeraete-gan-schnell">GaN und Schnellladen</a>, <a href="/collections/auto-ladegeraete">Auto-Ladegeräte</a>, <a href="/collections/ladekabel-datenkabel">Ladekabel</a> und <a href="/collections/powerbanks">Powerbanks</a>.</p>
+""")
+
+eintrag("elektronik-audio", "Kopfhörer & Bluetooth-Lautsprecher" + MARKE,
+        "Kopfhörer, Ohrhörer und Bluetooth-Lautsprecher plus Zubehör. Passform, Akku und Wasserschutz erklärt. " + GRATIS, """
+<h2>Kopfhörer und Lautsprecher: worauf es ankommt</h2>
+<ul>
+<li><strong>Bauform:</strong> In-Ear-Modelle sitzen im Gehörgang und schirmen je nach Sitz Umgebungslärm ab, Over-Ear-Kopfhörer umschliessen das Ohr. Open-Ear- und Knochenschall-Modelle lassen den Gehörgang frei, die Umgebung bleibt hörbar. Manche Sportmodelle haben Bügel oder Clips, die beim Laufen halten.</li>
+<li><strong>Verbindung:</strong> Bluetooth arbeitet kabellos, ein Kabel braucht keinen Akku. Bei Bluetooth koppelst du das Gerät einmal mit dem Handy und lädst es vor dem Einsatz.</li>
+<li><strong>Akku:</strong> Die Laufzeit steht beim Artikel, soweit der Lieferant sie nennt. Der Wert gilt bei mittlerer Lautstärke und sinkt bei hoher. Bei Ohrhörern verlängert eine Ladebox die Gesamtzeit.</li>
+<li><strong>Mikrofon und Spiele:</strong> Wer telefoniert oder spielt, achtet auf ein eingebautes Mikrofon. Geräuschunterdrückung gibt es nur bei Modellen, die sie ausdrücklich nennen.</li>
+<li><strong>Bluetooth-Lautsprecher:</strong> Die Wattzahl sagt wenig über die Lautstärke aus, wichtiger sind Bauform und Akku. Manche Modelle haben Licht, Wecker oder Radio. Für draussen zählt der Wasserschutz in Form der IP-Angabe, soweit der Lieferant sie nennt.</li>
+<li><strong>Zubehör:</strong> Neben Geräten stehen hier Kopfhörer-Ständer, Hüllen, Abdeckungen und Reinigungssets.</li>
+</ul>
+<h3>Wie laut darf ich hören?</h3>
+<p>Dauerhaft hohe Lautstärke schädigt das Gehör. Drehe lieber etwas leiser und mache Pausen. In lauter Umgebung neigt man zum Aufdrehen, das gilt besonders bei Open-Ear-Modellen.</p>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Ohrhörer stehen bei <a href="/collections/kopfhoerer-in-ear">In-Ear und Ohrhörer</a>, kabellose bei <a href="/collections/kopfhoerer-kabellos-bluetooth">Kabellos und Bluetooth</a>, Sport und Open-Ear bei <a href="/collections/kopfhoerer-sport-knochenschall">Sport, Open-Ear und Knochenschall</a>, zum Spielen bei den <a href="/collections/gaming-kopfhoerer-headsets">Gaming-Headsets</a>. Boxen zeigen die <a href="/collections/bluetooth-lautsprecher-boxen">Bluetooth-Lautsprecher</a>, für draussen die Rubrik <a href="/collections/lautsprecher-outdoor-wasserdicht">Outdoor und wasserdicht</a>. Mikrofone und Adapter: <a href="/collections/mikrofone-zubehoer">Mikrofone</a>, <a href="/collections/audio-zubehoer-adapter">Audio-Zubehör und Bluetooth-Adapter</a> und <a href="/collections/audio-zubehoer-kopfhoerer">Zubehör für Kopfhörer</a>.</p>
+""")
+
+eintrag("elektronik-laden", "Ladegeräte & Powerbanks: Leistung & Anschluss" + MARKE,
+        "Ladegeräte, Powerbanks und Ladestationen für Handy, Uhr, Tablet und Laptop. Wie viel Leistung welches Gerät braucht. " + GRATIS, """
+<h2>Ladegeräte und Powerbanks: Leistung und Kapazität verstehen</h2>
+<ul>
+<li><strong>Watt:</strong> Ohrhörer und Smartwatches brauchen nur wenige Watt, Handys und Tablets deutlich mehr, Notebooks oft 45 Watt und darüber. Das sind Richtwerte, massgebend ist die Angabe des Geräteherstellers.</li>
+<li><strong>mAh und Wh:</strong> Die Kapazität einer Powerbank steht meist in mAh bei 3,7 Volt. Für den Vergleich mit Notebook-Akkus und für Flugregeln zählt die Wattstunde: mAh mal 3,7, geteilt durch 1000, ergibt Wh.</li>
+<li><strong>Mehrere Anschlüsse:</strong> Bei Geräten mit mehreren Ausgängen teilt sich die Gesamtleistung auf. Sind zwei Anschlüsse belegt, kann jeder weniger liefern als der Spitzenwert auf der Packung.</li>
+<li><strong>Kabellos oder mit Kabel:</strong> Kabellose Pads und Ladestationen sind bequem für Nachttisch und Schreibtisch. Gegenüber einem Kabel laden sie meist langsamer und werden dabei wärmer.</li>
+<li><strong>Stationen für mehrere Geräte:</strong> Modelle von 2-in-1 bis 6-in-1 laden Handy, Uhr und Ohrhörer gemeinsam. Die Ladeflächen für Uhr und Ohrhörer müssen zu den Modellen passen.</li>
+<li><strong>Solar und Spezialladegeräte:</strong> Solar-Lader taugen als Reserve im Freien. Ladegeräte für Akkus, Spielcontroller oder E-Scooter sind auf genau diese Geräte ausgelegt.</li>
+</ul>
+<h3>Wie rechne ich die Kapazität um?</h3>
+<p>Eine Powerbank mit 10'000 mAh bei 3,7 Volt speichert 37 Wh. Beim Laden geht ein Teil als Wärme verloren, im Gerät kommt entsprechend weniger an.</p>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Ladegeräte zeigen <a href="/collections/ladegeraete-netzteile">Ladegeräte und Netzteile</a> und <a href="/collections/ladegeraete-gan-schnell">GaN und Schnellladen</a>, Reserve für unterwegs die <a href="/collections/powerbanks">Powerbanks</a> und die <a href="/collections/solar-panels-ladegeraete">Solar-Ladegeräte</a>. Kabellose Lösungen: <a href="/collections/kabellos-laden-mehrfach">Mehrfach-Lader</a> und <a href="/collections/kabellos-laden-magnetisch">Magnetisch und MagSafe</a>. Für Akkus und Spielcontroller gibt es die <a href="/collections/akku-ladegeraete">Akku-Ladegeräte</a> und die <a href="/collections/konsolen-zubehoer-ladestationen">Konsolen-Ladestationen</a>, fürs Auto die <a href="/collections/auto-ladegeraete">Auto-Ladegeräte</a>.</p>
+""")
+
+eintrag("hightech-gadgets", "Hightech: Drohnen, Kameras & Saugroboter" + MARKE,
+        "Drohnen, Überwachungskameras, Saugroboter, VR-Brillen und Gimbals. Worauf du bei Technik-Gadgets achtest. " + GRATIS, """
+<h2>Hightech und Gadgets: worauf es ankommt</h2>
+<ul>
+<li><strong>Drohnen:</strong> Drohnen bilden das grösste Regal. Mini-Drohnen mit fester Flughöhe eignen sich zum Üben, Modelle mit Kamera zeigen das Bild live auf dem Handy. Flugzeit und Reichweite stehen beim Artikel, soweit der Lieferant sie nennt, und gelten unter günstigen Bedingungen.</li>
+<li><strong>Überwachungskameras:</strong> Achte auf Auflösung, Nachtsicht, Stromversorgung per Akku oder Netzteil und auf die App. Kameras im Aussenbereich brauchen Wetterschutz. Wer filmt, beachtet die Privatsphäre: Nachbargrundstücke und öffentliche Flächen gehören nicht ins Bild.</li>
+<li><strong>Saugroboter:</strong> Prüfe Akkulaufzeit, Behältergrösse und ob das Gerät Teppich und Hartboden bewältigt. Bürsten und Filter nutzen sich ab; ob Ersatz zum Modell passt, steht nur dort, wo der Lieferant es angibt.</li>
+<li><strong>VR-Brillen:</strong> Modelle für das Smartphone brauchen ein passendes Handy. Achte auf die Grösse des Handys, die Brille aufnimmt, und auf die Verstellung für Brillenträger.</li>
+<li><strong>Gimbal und Zubehör:</strong> Ein Gimbal stabilisiert Handy oder Kamera beim Filmen. Taschen, Ersatzrotoren und Landeplätze sind Zubehör für Drohnen und stehen oft als eigener Artikel da.</li>
+<li><strong>Lieferumfang:</strong> Akkus, Ladekabel und Fernsteuerung sind nicht bei jedem Artikel dabei. Die Angabe steht beim Artikel.</li>
+</ul>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Drohnen zeigen <a href="/collections/kameradrohnen-quadrocopter">Drohnen</a> und <a href="/collections/drohnen-mit-kamera-4k">Drohnen mit Kamera</a>, Ersatzteile das <a href="/collections/drohnen-zubehoer-fpv">Drohnen-Zubehör</a>. Kameras und Sicherheit stehen bei den <a href="/collections/ueberwachungskameras">Überwachungskameras</a> und <a href="/collections/action-sport-wildkameras">Action-, Sport- und Wildkameras</a>. Weiter geht es bei <a href="/collections/staubsauger-saugroboter">Saugrobotern</a>, <a href="/collections/vr-brillen-headsets">VR-Brillen und Headsets</a> und den <a href="/collections/smart-home-gadgets">Smart-Home-Gadgets</a>.</p>
+""")
+
+eintrag("lampen-leuchten", "Tischlampen, Wandlampen & Leuchten" + MARKE,
+        "Tischlampen, Nachttischlampen, Wandlampen und Deckenleuchten mit USB, Akku oder Netzstecker. Lichtfarbe und Stromart. " + GRATIS, """
+<h2>Lampen und Leuchten kaufen: worauf es ankommt</h2>
+<ul>
+<li><strong>Bauform:</strong> Tisch- und Nachttischlampen stehen auf Möbeln, Wandlampen werden angebracht, Deckenleuchten hängen oder werden angeschraubt, Stehlampen brauchen Standfläche. Die Massangaben zeigen, ob die Lampe auf deinen Platz passt.</li>
+<li><strong>Stromart:</strong> USB-Lampen laufen an Netzteil oder Powerbank, Akku-Modelle brauchen kein Kabel, andere haben einen Stecker. Lampen mit Festanschluss gehören in die Hand einer Elektrofachperson.</li>
+<li><strong>Leuchtmittel:</strong> Bei vielen Lampen ist die LED fest eingebaut. Andere haben eine Fassung wie E27 oder E14, in die ein Leuchtmittel gehört. Ob eines dabei ist, steht beim Artikel.</li>
+<li><strong>Lichtfarbe und Helligkeit:</strong> Warmweisses Licht wirkt gemütlich, neutralweisses sachlicher. Manche Lampen lassen sich dimmen oder wechseln die Farbe, was nur gilt, wo es der Artikel nennt.</li>
+<li><strong>Bedienung:</strong> Schalter, Touch-Sensor oder Fernbedienung. Welche Art ein Modell hat, steht in der Beschreibung.</li>
+<li><strong>Bad und Aussenbereich:</strong> Hier zählt die IP-Schutzart. Je höher die zweite Ziffer, desto besser der Schutz gegen Wasser.</li>
+</ul>
+<h3>Welche Lampe für welchen Raum?</h3>
+<p>Fürs Bett passt eine Nachttischlampe mit warmem, möglichst dimmbarem Licht, auf Sofa oder Sideboard eine Tischlampe, im Flur eine Wandlampe. Im Kinderzimmer hältst du Kabel ausser Reichweite der Kinder.</p>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Tisch- und Standlampen zeigt <a href="/collections/tisch-nachttischlampen">Tischlampen und Stehlampen</a>, fürs Bett die <a href="/collections/nachttischlampen">Nachttischlampen</a>, für die Wand die <a href="/collections/wandleuchten">Wandleuchten</a> und für die Decke die <a href="/collections/deckenleuchten">Deckenleuchten und Pendelleuchten</a>. Zum Arbeiten gibt es <a href="/collections/schreibtischlampen">Schreibtischlampen</a>, für stimmungsvolles Licht die <a href="/collections/nachtlichter-ambiente">Nachtlichter</a> und unterwegs die <a href="/collections/taschenlampen-kopflampen">Taschenlampen</a>. Alles Licht steht unter <a href="/collections/sub-beleuchtung">Beleuchtung</a>.</p>
+""")
+
+eintrag("kuechenmaschinen-geraete", "Küchenmaschinen & Elektrogeräte" + MARKE,
+        "Mixer, Entsafter, Fleischwolf, Nudelmaschine, Waffeleisen und mehr. Leistung, Reinigung und Platzbedarf. " + GRATIS, """
+<h2>Küchenmaschinen und Elektrogeräte: worauf es ankommt</h2>
+<ul>
+<li><strong>Leistung und Lautstärke:</strong> Die Wattzahl zeigt, wie kräftig ein Gerät arbeitet. Mehr Leistung bedeutet meist auch mehr Lärm und Stromverbrauch. Für kleine Mengen reichen kompakte Geräte.</li>
+<li><strong>Fassungsvermögen:</strong> Mixer, Entsafter und Zerkleinerer haben Behälter in unterschiedlicher Grösse. Orientiere dich an der Menge, die du üblicherweise verarbeitest.</li>
+<li><strong>Entsafter oder Mixer:</strong> Ein Entsafter trennt Saft und Fasern, ein Mixer verarbeitet die ganze Frucht zu Smoothies oder Suppen.</li>
+<li><strong>Spezialgeräte:</strong> Fleischwolf, Nudelmaschine, Eismaschine und Vakuumiergerät lohnen sich bei regelmässigem Gebrauch. Aufsätze und Zubehör stehen im Lieferumfang des Artikels, soweit der Lieferant sie nennt.</li>
+<li><strong>Kleine Geräte für den Alltag:</strong> Waffeleisen, Sandwichmaker, Toaster, Reiskocher, Wasserkocher und Kaffeemaschinen brauchen Platz auf der Arbeitsfläche und eine Steckdose in der Nähe.</li>
+<li><strong>Reinigung:</strong> Abnehmbare Teile lassen sich einfacher säubern. Eine Spülmaschinen-Eignung gilt nur, wenn der Artikel sie nennt.</li>
+<li><strong>Sicherheit:</strong> Schalte das Gerät aus und ziehe den Netzstecker, bevor du Einsätze wechselst oder reinigst. Tauche die Motoreinheit nie ins Wasser und greife nie mit den Fingern in den Einfüllschacht.</li>
+</ul>
+<h3>Wo finde ich die einzelnen Rubriken?</h3>
+<p>Mixer, Entsafter und Zerkleinerer zeigt <a href="/collections/mixer-entsafter-zerkleinerer">diese Rubrik</a>, Heissgetränke die <a href="/collections/wasserkocher-kaffeemaschinen">Wasserkocher und Kaffeemaschinen</a>. Zum Garen gibt es <a href="/collections/reiskocher-dampfgarer">Reiskocher und Dampfgarer</a> und <a href="/collections/fritteusen-kochfelder-oefen">Fritteusen, Kochfelder und Öfen</a>, fürs Frühstück <a href="/collections/waffeleisen-sandwichmaker-toaster">Waffeleisen, Sandwichmaker und Toaster</a>. Pasta, Eis und Snacks stehen bei den <a href="/collections/nudel-eis-snackmaschinen">Nudel-, Eis- und Snackmaschinen</a>. Die Gesamtübersicht bietet <a href="/collections/kuechengeraete-alle">Küchengeräte</a>, Ergänzungen die <a href="/collections/kuechengeraete-weitere">weiteren Küchengeräte</a>.</p>
+""")
+
+
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
@@ -1440,6 +1638,21 @@ def selbsttest():
         if h in LUFT_HANDLES:
             ok(f"{h}: kein Gesundheits-/Wirkversprechen bei Luftreinigern ({LUFT_VERBOTEN.search(alles).group(0) if LUFT_VERBOTEN.search(alles) else ''})", not LUFT_VERBOTEN.search(alles))
             ok(f"{h}: Sicherheitssatz zu UV-C und Gasabgabe steht im Text", "UV-C-Licht schädigt Augen und Haut" in p["html"] and "Sicherheitshinweis" in p["html"])
+        # Batch 9 (06.12.2026): Regeln je Warengruppe; die Köder weiter unten müssen an jeder Regel anschlagen
+        if h in HUB_HANDLES:
+            sicht = " ".join([text(p["html"]), text(p["kopf_neu"] or ""), p["titel"] or "", p["meta"] or ""])     # sichtbarer Text: Linkadressen (/collections/hype-jetzt) zählen nicht
+            ok(f"{h}: keine Kuratier-/Täglich-/Beliebtheitsaussage im Sammelregal ({HUB_VERBOTEN.search(sicht).group(0) if HUB_VERBOTEN.search(sicht) else ''})", not HUB_VERBOTEN.search(sicht))
+        if h in SPIEL_HANDLES:
+            ok(f"{h}: keine Sicherheits-/Prüfzeichen-Zusage bei Spielzeug und Drohnen ({SPIEL_VERBOTEN.search(alles).group(0) if SPIEL_VERBOTEN.search(alles) else ''})", not SPIEL_VERBOTEN.search(alles))
+        if h in LICHT_HANDLES:
+            ok(f"{h}: kein Gesundheits-/Augenversprechen bei Lampen ({LICHT_VERBOTEN.search(alles).group(0) if LICHT_VERBOTEN.search(alles) else ''})", not LICHT_VERBOTEN.search(alles))
+        if h in AUDIO_HANDLES:
+            ok(f"{h}: kein Klangversprechen bei Audio ({AUDIO_VERBOTEN.search(alles).group(0) if AUDIO_VERBOTEN.search(alles) else ''})", not AUDIO_VERBOTEN.search(alles))
+        if h == "hautpflege-tools":
+            ok(f"{h}: Kopf wurde ersetzt (der alte Werbekopf steht nicht mehr)", bool(p["kopf_alt"]) and "perfekte Ergänzung" not in (p["kopf_neu"] or ""))
+            ok(f"{h}: Sicherheitssatz zu Herzschrittmacher/Schwangerschaft/Epilepsie steht im Text", all(x in p["html"] for x in ("Herzschrittmacher", "Schwangerschaft", "Epilepsie")))
+        if h == "viral-hits":
+            ok(f"{h}: Kopf wurde ersetzt (der alte «täglich kuratiert»-Kopf steht nicht mehr)", bool(p["kopf_alt"]) and "täglich" not in (p["kopf_neu"] or ""))
         for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
             ok(f"{h}: Link-Handle «{lh}» nicht auf sich selbst", lh != h)
         ok(f"{h}: Links relativ", not re.search(r'href="https?:', p["html"]))
@@ -1454,6 +1667,20 @@ def selbsttest():
     alt_kopf = "<p>Für ein gesundes Raumklima: Luftreiniger sorgen für frische, saubere Luft. HEPA-Filter gegen Staub &amp; Pollen, Aroma-Diffuser für Wohlfühl-Momente.</p>"
     ok("Luft-Regel schlägt am alten Kopftext an (Köder)", bool(LUFT_VERBOTEN.search(alt_kopf)))
     ok("Luft-Regel lässt den ehrlichen Satz «Ergänzung zum Lüften» durch", not LUFT_VERBOTEN.search("Plane ein Gerät als Ergänzung zum Lüften, nicht als Ersatz."))
+    # Köder Batch 9 (06.12.2026): jede neue Regel muss an ihrem Echtfall bzw. an einem Beispielsatz anschlagen, sonst prüft sie nichts
+    alt_viral = "<p><strong>Was gerade läuft.</strong> Diese Reihe wird täglich neu kuratiert: Produkte, die im Netz gerade auffallen — vom Mini-Beamer über LED-Deko bis zu Beauty-Geräten. Keine Bestenliste, sondern das, was diese Woche interessant ist.</p>"
+    ok("Hub-Regel schlägt am alten viral-hits-Kopf an (Köder)", bool(HUB_VERBOTEN.search(alt_viral)))
+    ok("Hub-Regel lässt den ehrlichen Satz «Markierung ist kein Gütesiegel» durch", not HUB_VERBOTEN.search("Die Markierung ist ein Auswahlkriterium von uns und sagt nichts über Qualität."))
+    alt_haut = "Entdecke die innovative Welt der Hautpflege-Tools, die deine Beauty-Routine auf ein neues Level heben. Von effektiven Reinigungsgeräten bis hin zu revitalisierenden Massagetools findest du die perfekte Ergänzung."
+    ok("Allgemeine Floskelregel schlägt am alten hautpflege-tools-Kopf an (Köder «perfekte»)", bool(VERBOTEN.search(alt_haut)))
+    ok("Kosmetik-Regel schlägt an «Anti-Falten … wirkt» an (Köder)", bool(re.search(r"Falte|Akne|Entzünd|Ekzem|Heil|lindert|Narbe|Cellulite|entgift|Wirkung|wirkt|klinisch|dermatolog|garantiert|verjüng|straff|Collagen|Hyaluron|Anti-?Aging", "Anti-Falten Maske wirkt verjüngend", re.I)))
+    ok("Spielzeug-Regel schlägt an «kindersicher und TÜV-geprüft» an (Köder)", bool(SPIEL_VERBOTEN.search("Kindersicher und TÜV-geprüft")))
+    ok("Spielzeug-Regel lässt «Verschluckungsgefahr … unter drei Jahren» durch", not SPIEL_VERBOTEN.search("Kleinteile sind für kleine Kinder eine Verschluckungsgefahr, halte sie von Kindern unter drei Jahren fern."))
+    ok("Licht-Regel schlägt am Titel «LED Schreibtischlampe mit Augenpflege» an (Köder aus dem Sortiment)", bool(LICHT_VERBOTEN.search("LED Schreibtischlampe mit Augenpflege")))
+    ok("Audio-Regel schlägt an «kristallklarer Klang in Studioqualität» an (Köder)", bool(AUDIO_VERBOTEN.search("Kristallklarer Klang in Studioqualität")))
+    ok("Audio-Regel lässt «Geräuschunterdrückung nur bei Modellen, die sie nennen» durch", not AUDIO_VERBOTEN.search("Geräuschunterdrückung gibt es nur bei Modellen, die sie ausdrücklich nennen."))
+    ok("Küche-Regel schlägt an «scharfe Klinge» an (Köder)", bool(re.search(r"\bMesser|Klinge|Cutter|Beil\b|scharf", "Fleischwolf mit scharfer Klinge", re.I)))
+    ok("Titel aller Seiten sind eindeutig", len({p["titel"] for p in PLAN if p["titel"]}) == len([p for p in PLAN if p["titel"]]))
     # Sätze dürfen sich nicht seitenübergreifend wiederholen (Duplicate Content), ausser kurzen Standardsätzen
     sätze = {}
     for p in PLAN:

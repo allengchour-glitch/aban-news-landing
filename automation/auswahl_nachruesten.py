@@ -25,6 +25,12 @@ AUTOMATISCH NUR, WAS BELEGT IST (alles andere steht im Bericht als «MANUELL» m
   * Jede neue SKU passt zum Schema des Bestell-Automaten (Form b, exakte variantSku).
   * Netzstecker (EU/US/UK/AU): keine Auswahl, sondern die EINE EU-SKU — nur wenn die EU-Variante nicht teurer ist.
 Preis/EK/Streichpreis wie heute; teurere CJ-Varianten (> 1.15 × günstigste) proportional, auf .90 — nie billiger als heute.
+AUSNAHME (06.12.2026, Auftrag neu_preisfehler_varianten): Der Preis des Einzelprodukts stammt vom OBEREN Ende der CJ-Spanne UND vom schwersten
+Gewicht (`cj_preis.obereGrenze`), die Basis «heute» gilt hier aber für die GÜNSTIGSTE Variante — alle Varianten erbten so den Höchstpreis (Zement-
+Hantel 689.90 bei EK 170.43 = 4.05×, Armkraft-Trainer 3.5×). Liegt `heute` über dem 3-fachen der wahren Kosten der günstigsten Variante
+(`preis_plan`), rechnet der Plan JEDE Variante aus ihren eigenen CJ-Daten (Preis, Gewicht → `cj_preis.chf`/`kosten`, Rechnung in
+`preisfehler_varianten.py`, per Node gegen cj_preis.mjs geprüft); danach gilt für jede Zeile die Obergrenze Preis ≤ 3 × EK (Ausnahme: der
+Preisboden 16.90 und der Sollpreis selbst) — sonst MANUELL statt eines Preisfehlers. Test: `automation/auswahl_nachruesten_preis_test.py`.
 
 SCHREIBEN (Prüfer-Befunde 24.09., 22 bestätigt): Scheitert irgendetwas NACH productOptionsCreate, wird zurückgebaut
 (productOptionsDelete strategy POSITION — am Wegwerf-Entwurf getestet: die ursprüngliche Varianten-ID bleibt, zurück auf
@@ -44,6 +50,8 @@ from auswahl_fehlt_messen import stamm                       # noqa: E402
 from auswahl_werte import (farbe, ausfuehrung, plane_optionen,  # noqa: E402,F401  (farbe/ausfuehrung: alte Aufrufer)
                            uebersetze_ki)
 from werbetest_sperre import gesperrt as werbetest_gesperrt, HINWEIS as WERBETEST_HINWEIS  # noqa: E402
+from preisfehler_varianten import (kosten_cj, sollpreis_cj, sollpreis_aus_ek, gewicht_gramm,  # noqa: E402
+                                   PREIS_EK_MAX)
 
 MESSUNG = os.environ.get("MESSUNG", "dropship/_auswahl_fehlt.jsonl")
 VORRANG = os.environ.get("VORRANG", "")
@@ -101,6 +109,45 @@ def preis(v):
 
 def rund90(x):
     return round(int(x) + 0.90, 2) if x - int(x) <= 0.90 else round(int(x) + 1.90, 2)
+
+
+def preis_plan(heute, ek, streich, rows, cmin, gew_shop=None, max_faktor=None, gate=True):
+    """Preis/EK/Streichpreis je Plan-Zeile (Reihenfolge wie `rows`). REINE Funktion → (zeilen, hinweis, fehler).
+    Normalfall: wie bisher («wie heute», teurere proportional, nie billiger). Ausnahme siehe Kopf der Datei (06.12.2026): liegt `heute` über dem
+    3-fachen der Kosten der GÜNSTIGSTEN Variante (aus deren CJ-Preis und -Gewicht), kommt jede Zeile aus ihren eigenen CJ-Daten. `max_faktor`/`gate`
+    sind nur für die Mutationsprobe offen."""
+    mf = PREIS_EK_MAX if max_faktor is None else max_faktor
+    gew = [float(v.get("variantWeight") or 0) or (gew_shop or 0) or None for v, _ in rows]
+    i_min = min(range(len(rows)), key=lambda i: preis(rows[i][0]))
+    kmin = kosten_cj(preis(rows[i_min][0]), gew[i_min]) if gew[i_min] else None
+    # Preisfehler = Basis über dem 3-fachen der Kosten der günstigsten Variante UND über deren eigenem Sollpreis (der Preisboden 16.90 liegt bei
+    # Kosten ≤ 5.63 legitim über 3× und ist kein Fehler).
+    ueber = bool(kmin) and heute > mf * kmin and heute > sollpreis_cj(preis(rows[i_min][0]), gew[i_min]) + 0.005
+    zeilen, hinweis = [], ""
+    if ueber:
+        if any(not g for g in gew):
+            return None, "", (f"Preis {heute:.2f} über dem {mf:g}-fachen der Kosten der günstigsten Variante ({kmin:.2f}), aber bei Varianten fehlt das "
+                              f"CJ-Gewicht — Preis nicht neu rechenbar → Mensch")
+        for (v, _), g in zip(rows, gew):
+            vk = sollpreis_cj(preis(v), g)
+            zeilen.append({"preis": f"{vk:.2f}", "ek": f"{kosten_cj(preis(v), g):.2f}",
+                           "streich": f"{rund90(vk * streich / heute):.2f}" if streich and streich > heute else None})
+        hinweis = f"Preis je Variante neu aus CJ-Daten: heute {heute:.2f} = {heute / kmin:.1f}× Kosten der günstigsten"
+    else:
+        for v, _ in rows:
+            faktor = 1.0 if preis(v) <= cmin * 1.15 else preis(v) / cmin
+            vk = heute if faktor == 1.0 else max(heute, rund90(heute * faktor))
+            zeilen.append({"preis": f"{vk:.2f}",
+                           "ek": f"{ek * preis(v) / cmin:.2f}" if ek else None,
+                           "streich": f"{(rund90(streich * faktor) if faktor != 1.0 else streich):.2f}" if streich and streich > heute else None})
+    if gate:
+        # Obergrenze Preis ≤ 3 × EK je Zeile. Ausnahme: der Preis ist nicht höher als der Sollpreis der Formel (Preisboden 16.90 bei EK ≤ 5.6 ist
+        # legitim > 3×). Nie stillschweigend kappen: ein zu niedriger EK würde den Preis unter die wahren Kosten ziehen → MANUELL.
+        for (v, _), z, g in zip(rows, zeilen, gew):
+            if z["ek"] and float(z["preis"]) > mf * float(z["ek"]) + 1e-9 and float(z["preis"]) > sollpreis_aus_ek(float(z["ek"]), g) + 0.005:
+                return None, "", (f"Plan-Preis {z['preis']} bei EK {z['ek']} = {float(z['preis']) / float(z['ek']):.1f}× (> {mf:g}×) und über dem Sollpreis "
+                                  f"{sollpreis_aus_ek(float(z['ek']), g):.2f} → EK/Preis prüfen (Mensch)")
+    return zeilen, hinweis, None
 
 
 def cj_varianten(sku):
@@ -253,19 +300,18 @@ def plane(zeile):
     heute = float(var["price"])
     ek = float(((var.get("inventoryItem") or {}).get("unitCost") or {}).get("amount") or 0) or None
     streich = float(var["compareAtPrice"]) if var.get("compareAtPrice") else None
+    gew_shop = gewicht_gramm((((var.get("inventoryItem") or {}).get("measurement") or {}).get("weight")))
+    preise, preis_hinweis, preis_fehler = preis_plan(heute, ek, streich, rows, cmin, gew_shop)
+    if preis_fehler:
+        return None, preis_fehler
     plan = []
-    for v, w in rows:
-        faktor = 1.0 if preis(v) <= cmin * 1.15 else preis(v) / cmin
-        vk = heute if faktor == 1.0 else max(heute, rund90(heute * faktor))
+    for (v, w), pz in zip(rows, preise):
         bild = stamm(v["variantImage"]) if v.get("variantImage") else None
-        plan.append({"werte": w, "sku": v["variantSku"], "media": medien.get(bild) if bild else None, "bild": bild,
-                     "preis": f"{vk:.2f}",
-                     "ek": f"{ek * preis(v) / cmin:.2f}" if ek else None,
-                     "streich": f"{(rund90(streich * faktor) if faktor != 1.0 else streich):.2f}" if streich and streich > heute else None})
+        plan.append({"werte": w, "sku": v["variantSku"], "media": medien.get(bild) if bild else None, "bild": bild, **pz})
     if len({x["sku"] for x in plan}) != len(plan):
         return None, "CJ-SKUs nicht eindeutig"
     return {"p": p, "var": var, "optionen": op["optionen"], "plan": plan, "nachladen": fehlt, "ki": op["ki"],
-            "stecker_gefiltert": op["stecker_gefiltert"], "platzhalter": platzhalter}, None
+            "stecker_gefiltert": op["stecker_gefiltert"], "platzhalter": platzhalter, "preis_hinweis": preis_hinweis}, None
 
 
 def tag(pid, t):
@@ -538,7 +584,7 @@ def main():
             continue
         versuche += 1
         kopf = " × ".join(f"{n}({len(ws)})" for n, ws in pl["optionen"]) or "EU-SKU"
-        zeile = f"{r['titel'][:50]} — {kopf}{' [KI]' if pl.get('ki') else ''}: " + \
+        zeile = f"{r['titel'][:50]} — {kopf}{' [KI]' if pl.get('ki') else ''}{' [' + pl['preis_hinweis'] + ']' if pl.get('preis_hinweis') else ''}: " + \
             " | ".join(f"{' / '.join(x['werte'])} {x.get('preis', '')}" for x in pl["plan"][:6]) + \
             (f" … (+{len(pl['plan']) - 6})" if len(pl["plan"]) > 6 else "")
         if not SCHARF:

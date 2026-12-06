@@ -24,6 +24,12 @@ REGEL (SETZUNG, am Bestand kalibriert): ein Produkt ist Treffer, wenn sein BILLI
   (b) einer Art ohne belastbaren Median angehört und ≥ ABS_PREIS (CHF 250) kostet.
 «Billigster Preis», weil eine Variante für CHF 21.90 das Produkt verkäuflich macht, auch wenn eine andere CHF 441.90 kostet.
 
+VARIANTEN-VERHÄLTNIS (06.12.2026 abends, Auftrag neu_preisfehler_varianten): Die Regel oben sieht nur den BILLIGSTEN Preis eines Produkts. Zehn Produkte
+trugen Varianten, deren Preis ein Vielfaches des EIGENEN Einkaufspreises war (Holz-Fotorahmen 135×, Kettensäge 38×, Dumbbell 20×), obwohl ihr billigster
+Preis die Regel nicht auslöste. Zweiter Messwert (`variantenfehler`): je Produkt die Varianten mit Preis > 3 × EK UND über dem Sollpreis der Formel
+(`preisfehler_varianten.sollpreis_aus_ek`, + CHF 3 Toleranz für das unbekannte Gewicht; der Preisboden 16.90 ist bei EK ≤ 5.6 legitim über 3×).
+Bericht: Abschnitt «Varianten über 3× Einkaufspreis», Zustand `variantenverhaeltnis`. Heilung: `automation/preisfehler_varianten.py` (nur senken, mit Sicherung).
+
   python3 automation/preis_ausreisser_wache.py --selbsttest     # Köder + Mutationsprobe je Schutzbedingung
   python3 automation/preis_ausreisser_wache.py                  # Export (Cache ≤ 12 h wiederverwendet), Bericht, Zustand
   python3 automation/preis_ausreisser_wache.py --neu            # Export erzwingen
@@ -73,7 +79,7 @@ def lies_export(pfad):
             pid = o.get("__parentId")
             if pid is None:
                 prod[o["id"]] = {"handle": o.get("handle", ""), "titel": o.get("title", ""), "art": o.get("productType") or "",
-                                 "tags": o.get("tags") or [], "erstellt": o.get("createdAt") or "", "preise": [], "ek": []}
+                                 "tags": o.get("tags") or [], "erstellt": o.get("createdAt") or "", "preise": [], "ek": [], "paare": []}
             elif pid in prod and "/ProductVariant/" in o.get("id", ""):
                 try:
                     prod[pid]["preise"].append(float(o.get("price")))
@@ -83,6 +89,10 @@ def lies_export(pfad):
                 try:
                     if uc is not None:
                         prod[pid]["ek"].append(float(uc))
+                except (TypeError, ValueError):
+                    pass
+                try:    # Paar (Preis, EK) je Variante für das Verhältnis (06.12.2026); EK None, wenn keiner hinterlegt ist
+                    prod[pid]["paare"].append((float(o.get("price")), float(uc) if uc is not None else None))
                 except (TypeError, ValueError):
                     pass
     return prod
@@ -114,6 +124,29 @@ def bewerte(prod, min_preis=MIN_PREIS, faktor=FAKTOR, min_gruppe=MIN_GRUPPE, abs
                           "erstellt": p["erstellt"], "grund": grund})
     funde.sort(key=lambda x: (x["faktor"] or 999, x["pmin"]), reverse=True)
     return funde, median
+
+
+def variantenfehler(prod, schwelle=None, toleranz=3.0, boden=True):
+    """Reine Funktion: Produkte mit Varianten, deren Preis über schwelle (3) × EK UND über dem Sollpreis der Formel (+ toleranz) liegt.
+    `boden=False` (Mutationsprobe) lässt die Sollpreis-Ausnahme weg — dann wäre der legitime Preisboden 16.90 bei EK 5 ein Treffer."""
+    from preisfehler_varianten import sollpreis_aus_ek, PREIS_EK_MAX
+    schwelle = PREIS_EK_MAX if schwelle is None else schwelle
+    funde = []
+    for pid, p in prod.items():
+        n_ueber, mx, mx_preis, mx_ek = 0, 0.0, None, None
+        for preis, ek in p.get("paare") or []:
+            if not ek or ek <= 0 or preis <= schwelle * ek + 1e-9:
+                continue
+            if boden and preis <= sollpreis_aus_ek(ek, None) + toleranz:
+                continue
+            n_ueber += 1
+            if preis / ek > mx:
+                mx, mx_preis, mx_ek = preis / ek, preis, ek
+        if n_ueber:
+            funde.append({"id": pid, "handle": p["handle"], "titel": p["titel"], "varianten": len(p["paare"]), "ueber": n_ueber,
+                          "max": round(mx, 1), "preis": mx_preis, "ek": mx_ek})
+    funde.sort(key=lambda x: (x["max"], x["ueber"]), reverse=True)
+    return funde
 
 
 def drafts_auswahl(funde, cap=CAP):
@@ -162,9 +195,12 @@ def schreibe(prod, funde):
     grenze24 = (jetzt - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     neu24 = [x for x in funde if x["erstellt"] >= grenze24]
     offen = [x for x in funde if x["auswahl_offen"]]
+    vf = variantenfehler(prod)
     zustand = {"stand": jetzt.strftime("%Y-%m-%dT%H:%M:%SZ"), "aktiv": len(prod), "ausreisser": len(funde), "neu_24h": len(neu24),
                "auswahl_offen": len(offen), "regel": {"min_preis": MIN_PREIS, "faktor": FAKTOR, "min_gruppe": MIN_GRUPPE, "abs_preis": ABS_PREIS},
-               "handles": [x["handle"] for x in funde[:200]]}
+               "handles": [x["handle"] for x in funde[:200]],
+               "variantenverhaeltnis": {"produkte": len(vf), "varianten": sum(x["ueber"] for x in vf), "max": vf[0]["max"] if vf else 0,
+                                        "handles": [x["handle"] for x in vf[:100]]}}
     with open(ZUSTAND, "w", encoding="utf-8") as f:
         json.dump(zustand, f, ensure_ascii=False, indent=1)
     z = [f"# Preis-Ausreisser (aktive Produkte) — Stand {zustand['stand']}", "",
@@ -175,6 +211,14 @@ def schreibe(prod, funde):
     for x in funde[:60]:
         z.append(f"| {x['pmin']:.2f} | {x['pmin']:.0f}–{x['pmax']:.0f} | {x['ek'] if x['ek'] is not None else '—'} | {x['faktor'] or '—'} | {x['art'] or '—'} | "
                  f"{'ja' if x['auswahl_offen'] else 'nein'} | [{x['titel'][:70]}](https://luxestyle.ch/products/{x['handle']}) |")
+    z += ["", "## Varianten über 3× Einkaufspreis", "",
+          f"**{len(vf)}** aktive Produkte mit mindestens einer Variante, deren Preis über dem 3-fachen des eigenen EK UND über dem Sollpreis der Formel liegt "
+          f"(zusammen {sum(x['ueber'] for x in vf)} Varianten; Sollpreis + CHF 3 Toleranz, weil das Gewicht im Export fehlt). Heilung: "
+          "`SCHARF=1 python3 automation/preisfehler_varianten.py` (nur senken, Sicherung, Rücklesen). **Messwerte, kein Urteil** — Sperrgut und Zubehör-Varianten "
+          "nimmt das Heilwerkzeug bewusst aus.", "",
+          "| höchstes Verhältnis | Varianten über 3× / alle | Preis | EK | Titel |", "|---|---|---|---|---|"]
+    for x in vf[:40]:
+        z.append(f"| {x['max']}× | {x['ueber']} / {x['varianten']} | {x['preis']:.2f} | {x['ek']:.2f} | [{x['titel'][:70]}](https://luxestyle.ch/products/{x['handle']}) |")
     with open(BERICHT, "w", encoding="utf-8") as f:
         f.write("\n".join(z) + "\n")
     return zustand
@@ -297,6 +341,21 @@ def selbsttest():
                            ("abs_preis=0", dict(abs_preis=0.0), "Klein10-x1"), ("hoch={Deko}", dict(hoch={"Deko"}), "Deko-x0")]:
         f3, _ = bewerte(prod, **kw)
         pruefe((kopf in {x["handle"] for x in f3}) != (kopf in treffer), f"Mutation {name} kippt {kopf} NICHT — die Bedingung wird nicht geprüft")
+    # Variantenverhältnis (06.12.2026): jedes Produkt prüft GENAU eine Bedingung
+    def vp(paare, name):
+        return {"handle": name, "titel": name, "art": "X", "tags": [], "erstellt": "", "preise": [p for p, _ in paare],
+                "ek": [e for _, e in paare if e], "paare": list(paare)}
+    vprod = {"fehler": vp([(150.0, 30.0), (40.0, 30.0)], "fehler"),   # 5× UND weit über dem Sollpreis → Treffer; die zweite Variante (1.3×) nicht
+             "knapp": vp([(90.0, 30.0)], "knapp"),                      # genau 3× → kein Treffer
+             "boden": vp([(16.90, 5.0)], "boden"),                      # Preisboden bei EK 5: 3.4×, aber nicht über dem Sollpreis → kein Treffer
+             "tol": vp([(18.90, 5.0)], "tol"),                          # 3.8×, über dem Sollpreis 16.90, aber innerhalb der CHF-3-Toleranz → kein Treffer
+             "ohne_ek": vp([(500.0, None)], "ohne_ek")}                 # kein EK → nicht messbar
+    vt = {x["handle"]: x for x in variantenfehler(vprod)}
+    pruefe(set(vt) == {"fehler"}, f"Variantenverhältnis: Treffer soll genau {{fehler}} sein, ist {set(vt)}")
+    pruefe((vt.get("fehler") or {}).get("ueber") == 1 and (vt.get("fehler") or {}).get("varianten") == 2 and (vt.get("fehler") or {}).get("max") == 5.0,
+           f"Variantenverhältnis: Zählung/Höchstwert falsch: {vt.get('fehler')}")
+    for name, kw, kopf in [("schwelle=1", dict(schwelle=1.0), "knapp"), ("boden aus", dict(boden=False), "boden"), ("toleranz=0", dict(toleranz=0.0), "tol")]:
+        pruefe(kopf in {x["handle"] for x in variantenfehler(vprod, **kw)}, f"Mutation {name} kippt {kopf} NICHT — die Bedingung wird nicht geprüft")
     if fehler:
         print(f"SELBSTTEST FEHLER ({len(fehler)} von {n[0]}):")
         for x in fehler:
@@ -321,6 +380,8 @@ def main():
     funde, _ = bewerte(prod)
     z = schreibe(prod, funde)
     print(f"PREIS-AUSREISSER: {z['ausreisser']} von {z['aktiv']} aktiven · neu 24 h {z['neu_24h']} · auswahl-offen {z['auswahl_offen']}", flush=True)
+    vv = z["variantenverhaeltnis"]
+    print(f"VARIANTEN-VERHÄLTNIS: {vv['produkte']} Produkte mit {vv['varianten']} Varianten über 3× EK (höchstens {vv['max']}×)", flush=True)
     for x in funde[:8]:
         print(f"   {x['pmin']:8.2f} (EK {x['ek']}) ×{x['faktor']} {x['art'] or '—'} | {x['titel'][:70]} | {'auswahl-offen' if x['auswahl_offen'] else ''}", flush=True)
     if "--drafts" in sys.argv:

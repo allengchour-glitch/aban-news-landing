@@ -1,0 +1,384 @@
+{
+ "kategorien": {
+  "auto-kfz-zubehoer": {
+   "aktiv": 513,
+   "ohne": 140,
+   "anteil_ohne": 0.273,
+   "je_kind": {
+    "autowaesche-reinigung": 24,
+    "auto-aussen-dekor-licht": 20,
+    "autositzbezuege-auflagen": 31,
+    "auto-schluessel-etuis": 26,
+    "auto-diebstahlschutz-sicherheit": 11,
+    "auto-organizer-ablagen": 31,
+    "auto-karosserie-wetterschutz": 10,
+    "auto-kissen-stuetzen": 57,
+    "auto-diagnose-messgeraete": 5,
+    "autopflege-politur-lack": 15,
+    "auto-reparatur-karosseriewerkzeug": 2,
+    "motorrad-zubehoer-teile": 1,
+    "velo-radsport": 3,
+    "starthilfe-batterie-wandler": 5,
+    "auto-interieur-zierteile": 22,
+    "auto-duft-luft": 7,
+    "auto-komfort-reise": 5,
+    "lenkradbezuege": 74,
+    "motorrad-taschen-gepaeck": 1,
+    "auto-multimedia-navi": 8,
+    "dashcams-rueckfahrkameras": 12,
+    "auto-ladegeraete": 3
+   },
+   "woerter": [
+    [
+     "radsocken",
+     5
+    ],
+    [
+     "nackenkissen",
+     4
+    ],
+    [
+     "lordosenstütze",
+     4
+    ],
+    [
+     "lendenstütze",
+     4
+    ],
+    [
+     "schlüsselhülle",
+     4
+    ],
+    [
+     "memory",
+     3
+    ],
+    [
+     "sitzkissen",
+     3
+    ],
+    [
+     "alcantara",
+     3
+    ],
+    [
+     "rückenstütze",
+     2
+    ],
+    [
+     "streifen",
+     2
+    ],
+    [
+     "tragbarer",
+     2
+    ],
+    [
+     "babys",
+     2
+    ],
+    [
+     "waschbar",
+     2
+    ],
+    [
+     "memory-schaum",
+     2
+    ],
+    [
+     "nacken-",
+     2
+    ],
+    [
+     "kopfstütze",
+     2
+    ],
+    [
+     "kabelloser",
+     2
+    ],
+    [
+     "kindersitz",
+     2
+    ],
+    [
+     "kindersitze",
+     2
+    ],
+    [
+     "zuhause",
+     2
+    ],
+    [
+     "rückbank",
+     2
+    ],
+    [
+     "hochdruckreiniger-pistole",
+     2
+    ],
+    [
+     "tragbare",
+     2
+    ],
+    [
+     "hunde",
+     2
+    ],
+    [
+     "wasserdicht",
+     2
+    ]
+   ],
+   "koll_ohne": {
+    "auto-zubehoer": 140,
+    "auto-halterungen": 140,
+    "bestseller-unter-50": 123,
+    "neu-eingetroffen": 61,
+    "sub-baby-kids": 20,
+    "lendenstuetzen-rueckenkissen": 14,
+    "baby-ausstattung": 12,
+    "baby-kinderwagen-unterwegs": 12,
+    "kinderwagen-kindersitz-zubehoer": 11,
+    "sub-haustier": 8,
+    "tier-auto": 7,
+    "hochdruckreiniger-schaumkanonen": 7,
+    "gps-tracker-ortung": 7,
+    "haustier-hunde": 6,
+    "💎-premium-ab-chf-80": 5,
+    "accessoires": 5,
+    "neu": 5,
+    "blitzversand-schweiz": 5,
+    "ft-fanartikel": 5,
+    "socken-strumpfe": 5,
+    "elektronik-nach-anschluss": 4,
+    "handy-zubehoer": 3,
+    "baby-kleinkind": 3,
+    "bluetooth-geraete": 3,
+    "gadgets": 3,
+    "elektronik-technik": 3,
+    "trends-gadgets": 3,
+    "elektronik-computer": 3,
+    "elektronik-gadgets": 3,
+    "schluessel-taschenanhaenger": 2,
+    "schmuck-zubehoer-gruppe": 2,
+    "handwerkzeug": 2,
+    "wandbilder-poster": 2,
+    "baby-schlafen-kuscheln": 2,
+    "wohnen-aufbewahrung": 2,
+    "ordnung-aufbewahrung": 2,
+    "decken-plaids": 2,
+    "winter-kaelte": 2,
+    "massagekissen-matten": 2,
+    "beauty-tools": 2
+   },
+   "titel": "Auto & Motorrad",
+   "handle": "auto-kfz-zubehoer",
+   "kinder": [
+    "lenkradbezuege",
+    "autositzbezuege-auflagen",
+    "auto-kissen-stuetzen",
+    "auto-organizer-ablagen",
+    "auto-interieur-zierteile",
+    "auto-duft-luft",
+    "auto-komfort-reise",
+    "auto-aussen-dekor-licht",
+    "auto-karosserie-wetterschutz",
+    "auto-schluessel-etuis",
+    "auto-diebstahlschutz-sicherheit",
+    "dashcams-rueckfahrkameras",
+    "auto-multimedia-navi",
+    "starthilfe-batterie-wandler",
+    "auto-diagnose-messgeraete",
+    "auto-ladegeraete",
+    "autowaesche-reinigung",
+    "autopflege-politur-lack",
+    "auto-reparatur-karosseriewerkzeug",
+    "reifen-luftpumpen",
+    "motorrad-taschen-gepaeck",
+    "motorrad-helme-bekleidung",
+    "motorrad-zubehoer-teile",
+    "e-scooter-e-bike-zubehoer",
+    "velo-radsport"
+   ],
+   "sekunden": 7.4,
+   "gross": [],
+   "kandidaten": []
+  },
+  "gaming": {
+   "aktiv": 374,
+   "ohne": 55,
+   "anteil_ohne": 0.147,
+   "je_kind": {
+    "controller-handy-mobile": 59,
+    "gaming-controller": 147,
+    "controller-konsole-pc": 45,
+    "controller-bluetooth-kabellos": 106,
+    "konsolen-zubehoer": 134,
+    "retro-handheld": 29,
+    "pc-gaming": 17,
+    "trends-gadgets": 1
+   },
+   "woerter": [
+    [
+     "gamepad",
+     14
+    ],
+    [
+     "tastatur",
+     5
+    ],
+    [
+     "mechanische",
+     4
+    ],
+    [
+     "gaming",
+     4
+    ],
+    [
+     "joystick",
+     3
+    ],
+    [
+     "wireless",
+     3
+    ],
+    [
+     "tasten",
+     2
+    ],
+    [
+     "joystick-griff",
+     2
+    ],
+    [
+     "somatosensorik",
+     2
+    ],
+    [
+     "tastenkappen-set",
+     2
+    ],
+    [
+     "kabellose",
+     2
+    ],
+    [
+     "universal",
+     2
+    ],
+    [
+     "vibration",
+     2
+    ],
+    [
+     "feizhi",
+     1
+    ],
+    [
+     "hornets",
+     1
+    ],
+    [
+     "finger-design",
+     1
+    ],
+    [
+     "usb-c",
+     1
+    ],
+    [
+     "switches",
+     1
+    ],
+    [
+     "macro-programmierbarer",
+     1
+    ],
+    [
+     "meterring",
+     1
+    ],
+    [
+     "symmetrischen",
+     1
+    ],
+    [
+     "rockern",
+     1
+    ],
+    [
+     "schwarz",
+     1
+    ],
+    [
+     "andere",
+     1
+    ],
+    [
+     "games",
+     1
+    ]
+   ],
+   "koll_ohne": {
+    "gaming-zubehor": 55,
+    "xbox": 50,
+    "bestseller-unter-50": 45,
+    "pc-komponenten": 43,
+    "gamepads-controller": 27,
+    "neu-eingetroffen": 25,
+    "elektronik-nach-anschluss": 12,
+    "elektronik-technik": 12,
+    "tastatur-maus": 10,
+    "pc-homeoffice": 9,
+    "computer-zubehoer": 9,
+    "gaming-maeuse": 8,
+    "tastaturen": 7,
+    "bluetooth-geraete": 7,
+    "💎-premium-ab-chf-80": 6,
+    "hype-2026": 5,
+    "tastenkappen": 4,
+    "tastaturen-sets": 4,
+    "geschenke-unter-30": 3,
+    "usb-c-anschluss": 3,
+    "nintendo-switch": 3,
+    "tastaturen-kabellos": 3,
+    "spielzeug-fahrzeuge": 3,
+    "handy-zubehoer": 3,
+    "tastaturen-gaming": 3,
+    "computer-maeuse": 3,
+    "mengenrabatt-ab-2-stueck": 2,
+    "mengenrabatt-ab-3-stueck": 2,
+    "maeuse-kabellos": 2,
+    "wlan-geraete": 2,
+    "querbeet": 1,
+    "konsolen-zubehoer-ladestationen": 1,
+    "drohnen-zubehoer-dji": 1,
+    "drohnen-zubehoer-fpv": 1,
+    "aux-klinke-anschluss": 1,
+    "auto-multimedia-navi": 1,
+    "laptop-tablet-zubehoer": 1,
+    "handy-laden": 1,
+    "ladegeraete": 1,
+    "elektronik-kleinteile": 1
+   },
+   "titel": "Gaming & Gadgets",
+   "handle": "gaming",
+   "kinder": [
+    "gaming-controller",
+    "controller-bluetooth-kabellos",
+    "controller-handy-mobile",
+    "controller-konsole-pc",
+    "pc-gaming",
+    "retro-handheld",
+    "konsolen-zubehoer",
+    "trends-gadgets"
+   ],
+   "sekunden": 6.9,
+   "gross": [],
+   "kandidaten": []
+  }
+ },
+ "gemessen": "2026-12-06T23:06:03Z"
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "gid://shopify/MenuItem/1499861909895",
+  "title": "Smartwatches",
+  "type": "COLLECTION",
+  "url": "/en/collections/smartwatches",
+  "resourceId": "gid://shopify/Collection/756134412679",
+  "pfad": "Uhren > Smartwatches & Wearables > Smartwatches"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499861942663",
+  "title": "Fitness-Tracker",
+  "type": "COLLECTION",
+  "url": "/en/collections/fitness-tracker-smartbands",
+  "resourceId": "gid://shopify/Collection/756134576519",
+  "pfad": "Uhren > Smartwatches & Wearables > Fitness-Tracker"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499861975431",
+  "title": "Smartwatch-Armbänder",
+  "type": "COLLECTION",
+  "url": "/en/collections/uhrenarmbaender-smartwatch",
+  "resourceId": "gid://shopify/Collection/756134740359",
+  "pfad": "Uhren > Uhrenarmbänder & Smartwatch-Armbänder > Smartwatch-Armbänder"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862008199",
+  "title": "Für Apple Watch",
+  "type": "COLLECTION",
+  "url": "/en/collections/armbaender-apple-watch",
+  "resourceId": "gid://shopify/Collection/756134871431",
+  "pfad": "Uhren > Uhrenarmbänder & Smartwatch-Armbänder > Für Apple Watch"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862040967",
+  "title": "Metall- & Edelstahlarmbänder",
+  "type": "COLLECTION",
+  "url": "/en/collections/armbaender-metall-edelstahl",
+  "resourceId": "gid://shopify/Collection/756134838663",
+  "pfad": "Uhren > Uhrenarmbänder & Smartwatch-Armbänder > Metall- & Edelstahlarmbänder"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862073735",
+  "title": "Lederarmbänder",
+  "type": "COLLECTION",
+  "url": "/en/collections/armbaender-leder",
+  "resourceId": "gid://shopify/Collection/756134805895",
+  "pfad": "Uhren > Uhrenarmbänder & Smartwatch-Armbänder > Lederarmbänder"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862106503",
+  "title": "Silikonarmbänder",
+  "type": "COLLECTION",
+  "url": "/en/collections/armbaender-silikon",
+  "resourceId": "gid://shopify/Collection/756134773127",
+  "pfad": "Uhren > Uhrenarmbänder & Smartwatch-Armbänder > Silikonarmbänder"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862139271",
+  "title": "Holzuhren",
+  "type": "COLLECTION",
+  "url": "/en/collections/holzuhren",
+  "resourceId": "gid://shopify/Collection/754037981575",
+  "pfad": "Uhren > Holzuhren"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862172039",
+  "title": "PC-Komponenten & Speicher",
+  "type": "COLLECTION",
+  "url": "/en/collections/pc-komponenten",
+  "resourceId": "gid://shopify/Collection/689776198017",
+  "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862204807",
+  "title": "Festplattengehäuse & Docks",
+  "type": "COLLECTION",
+  "url": "/en/collections/festplattengehaeuse-docks",
+  "resourceId": "gid://shopify/Collection/756131496327",
+  "pfad": "Elektronik > PC & Computer > Festplattengehäuse & Docks"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862237575",
+  "title": "Ventilatoren & Kühlung",
+  "type": "COLLECTION",
+  "url": "/en/collections/ventilatoren",
+  "resourceId": "gid://shopify/Collection/689722196353",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862270343",
+  "title": "Luftreiniger, Heizlüfter & Entfeuchter",
+  "type": "COLLECTION",
+  "url": "/en/collections/luftreiniger-klimageraete",
+  "resourceId": "gid://shopify/Collection/689722229121",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Luftreiniger, Heizlüfter & Entfeuchter"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862303111",
+  "title": "Luftbefeuchter",
+  "type": "COLLECTION",
+  "url": "/en/collections/luftbefeuchter-raumbefeuchter",
+  "resourceId": "gid://shopify/Collection/756167278983",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Luftbefeuchter"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862335879",
+  "title": "Aroma & Diffuser",
+  "type": "COLLECTION",
+  "url": "/en/collections/sub-aroma-diffuser",
+  "resourceId": "gid://shopify/Collection/688563814785",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862368647",
+  "title": "Staubsauger & Zubehör",
+  "type": "COLLECTION",
+  "url": "/en/collections/staubsauger-zubehoer",
+  "resourceId": "gid://shopify/Collection/756165214599",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Staubsauger & Zubehör"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862401415",
+  "title": "Schädlingsabwehr & Insektenfallen",
+  "type": "COLLECTION",
+  "url": "/en/collections/schaedlingsabwehr-insektenschutz",
+  "resourceId": "gid://shopify/Collection/756136509831",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862434183",
+  "title": "Wecker",
+  "type": "COLLECTION",
+  "url": "/en/collections/wecker-radiowecker",
+  "resourceId": "gid://shopify/Collection/756166885767",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Wecker"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862466951",
+  "title": "Wanduhren & Tischuhren",
+  "type": "COLLECTION",
+  "url": "/en/collections/wanduhren-tischuhren",
+  "resourceId": "gid://shopify/Collection/756166852999",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862499719",
+  "title": "Nachtlichter & Ambiente-Licht",
+  "type": "COLLECTION",
+  "url": "/en/collections/nachtlichter-ambiente",
+  "resourceId": "gid://shopify/Collection/755392414087",
+  "pfad": "Elektronik > Smart Home & smarte Gadgets > Nachtlichter & Ambiente-Licht"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862532487",
+  "title": "Kabellos & Bluetooth",
+  "type": "COLLECTION",
+  "url": "/en/collections/controller-bluetooth-kabellos",
+  "resourceId": "gid://shopify/Collection/756134117767",
+  "pfad": "Gaming & Gadgets > Controller & Gamepads > Kabellos & Bluetooth"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862565255",
+  "title": "Für Handy & Tablet",
+  "type": "COLLECTION",
+  "url": "/en/collections/controller-handy-mobile",
+  "resourceId": "gid://shopify/Collection/756134084999",
+  "pfad": "Gaming & Gadgets > Controller & Gamepads > Für Handy & Tablet"
+ },
+ {
+  "id": "gid://shopify/MenuItem/1499862598023",
+  "title": "Für PS, Xbox, Switch & PC",
+  "type": "COLLECTION",
+  "url": "/en/collections/controller-konsole-pc",
+  "resourceId": "gid://shopify/Collection/756134150535",
+  "pfad": "Gaming & Gadgets > Controller & Gamepads > Für PS, Xbox, Switch & PC"
+ }
+]

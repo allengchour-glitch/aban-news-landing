@@ -6,6 +6,14 @@ erstellen?». GEMESSEN: Die App-Chips sind die Menü-Unterpunkte; unter «Techni
 und «Elektronik-Kleinteile» vor den starken Gruppen, und 20+ fertige Fachkollektionen (Powerbanks 347, Lautsprecher 236, Mikrofone 286,
 Tastaturen & Mäuse 296, Controller 216, Drohnen & FPV 305 …) hatten KEINEN Menüplatz — sie existierten nur für die Suche.
 
+STAND 06.12.2026: Das Menü wurde 03.–06.12. neu gebaut (Hauptpunkte «Uhren», «Elektronik», «Gaming & Gadgets», «Auto & Motorrad» statt «Schmuck & Uhren» /
+«Technik & Gaming»). Der PLAN trägt deshalb nur noch die vier Hauptpunkte mit Lücken (UNTERKATEGORIEN-ABDECKUNG.md: Uhren 38 %, Elektronik 27 %, Gaming 32 %,
+Auto 27 % ohne Unterkollektion); die Einträge vom 22.10. (Beauty, Herren, Kinder & Haustier, Sport & Party) trafen das heutige Menü nicht mehr und hätten Beauty/Herren/
+Sport ungefragt umgebaut — entfernt (sie stehen in der Git-Historie). Neue Einträge sind vom Typ COLLECTION mit resourceId (wie 513 von 526 Einträgen der 3. Ebene).
+Einzelne Hauptpunkte: NUR="Uhren,Elektronik" (Komma-getrennt, Titel wie im Menü).
+Schreib-Schutz: Das Menü wird unmittelbar vor dem Schreiben noch einmal gelesen; hat es sich seit dem Planen verändert (anderer Schreiber), bricht der Lauf ab (Exit 3),
+statt dessen Änderung zu überschreiben — menuUpdate ersetzt den ganzen Baum.
+
 Je Menüpunkt (Titel) im PLAN:
   reihenfolge  Handles in Sollreihenfolge; nicht genannte Unterpunkte folgen danach in alter Reihenfolge
   einhaengen   (Titel, Handle, Eltern-Handle): neuer Eintrag UNTER dem Eltern-Unterpunkt (3. Ebene) bzw. Eltern-Handle = None → 2. Ebene am Ende
@@ -32,64 +40,56 @@ ONLINESHOP = "gid://shopify/Publication/301970915713"
 HEADLESS = "gid://shopify/Publication/391626359175"
 
 PLAN = {
-    "Technik & Gaming": {
-        # Relevanz statt Zufall: starke Fachgruppen zuerst, Sammel-/Randgruppen zuletzt («Lifestyle & Trends» ist keine Elektronik)
-        "reihenfolge": ["elektronik-technik", "smartwatches-wearables", "kopfhoerer-audio", "elektronik-laden", "handy-zubehoer", "kabel-adapter",
-                        "gaming", "drohnen-kameras", "beamer-heimkino", "pc-homeoffice", "buro-home-office", "smart-home-gadgets",
-                        "usb-sticks", "auto-kfz-zubehoer", "elektronik-kleinteile", "trends-gadgets"],
+    # Elektronik: PC-Zubehör unter «PC & Computer», Haushalts-/Klimageräte unter «Smart Home & smarte Gadgets» (Doppelplatz mit «Wohnen & Garten» ist gewollt:
+    # dieselben Produkte tragen das Tag `elektronik`, standen aber in keinem Elektronik-Chip). Nur Kollektionen ≥ 30 aktiv, im Onlineshop UND Headless veröffentlicht.
+    "Elektronik": {
+        "reihenfolge": [],
         "einhaengen": [
-            ("Uhrenarmbänder & Smartwatch-Armbänder", "uhrenarmbaender", "smartwatches-wearables"),
-            ("Lautsprecher & Boxen", "lautsprecher", "kopfhoerer-audio"),
-            ("Mikrofone & Streaming", "mikrofone", "kopfhoerer-audio"),
-            ("Powerbanks", "handy-powerbanks", "handy-zubehoer"),
-            ("Halterungen & MagSafe", "handy-halterungen", "handy-zubehoer"),
-            ("Handyhüllen & Cases", "handy-huellen", "handy-zubehoer"),
-            ("Controller & Gamepads", "gaming-controller", "gaming"),
-            ("PC-Gaming", "pc-gaming", "gaming"),
-            ("Gaming-Mäuse", "gaming-maeuse", "gaming"),
-            ("Retro & Handheld-Gaming", "retro-handheld", "gaming"),
-            ("Drohnen & FPV", "drohnen-fpv", "drohnen-kameras"),
-            ("Foto & Video", "foto-tech", "drohnen-kameras"),
-            ("Tastaturen & Mäuse", "tastatur-maus", "pc-homeoffice"),
-            ("Laptop- & Tablet-Zubehör", "laptop-tablet-zubehoer", "pc-homeoffice"),
             ("PC-Komponenten & Speicher", "pc-komponenten", "pc-homeoffice"),
-            ("Netzwerk & WLAN", "netzwerk-router", "pc-homeoffice"),
-            ("Smart Home & smarte Gadgets", "smart-home-gadgets", None),
+            ("Festplattengehäuse & Docks", "festplattengehaeuse-docks", "pc-homeoffice"),
+            ("Ventilatoren & Kühlung", "ventilatoren", "smart-home-gadgets"),
+            ("Luftreiniger, Heizlüfter & Entfeuchter", "luftreiniger-klimageraete", "smart-home-gadgets"),
+            ("Luftbefeuchter", "luftbefeuchter-raumbefeuchter", "smart-home-gadgets"),
+            ("Aroma & Diffuser", "sub-aroma-diffuser", "smart-home-gadgets"),
+            ("Staubsauger & Zubehör", "staubsauger-zubehoer", "smart-home-gadgets"),
+            ("Schädlingsabwehr & Insektenfallen", "schaedlingsabwehr-insektenschutz", "smart-home-gadgets"),
+            ("Wecker", "wecker-radiowecker", "smart-home-gadgets"),
+            ("Wanduhren & Tischuhren", "wanduhren-tischuhren", "smart-home-gadgets"),
+            ("Nachtlichter & Ambiente-Licht", "nachtlichter-ambiente", "smart-home-gadgets"),
         ],
     },
-    # Datengestützt aus dropship/UNTERKATEGORIEN-ABDECKUNG.md (Kandidaten = bestehende Kollektionen, die Lücken-Produkte abdecken)
-    "Schmuck & Uhren": {
-        "reihenfolge": ["premium-schmuck", "uhren", "sub-armbaender", "sub-ringe", "sub-halsketten", "sub-ohrringe", "schmuck-sets", "sonnenbrillen-alle"],
-        "einhaengen": [   # 462 der Produkte ohne Unterkollektion sind Smartwatches; unter «Uhren» gruppiert
-            ("Smartwatches & Wearables", "smartwatches-wearables", "uhren"),
-            ("Herrenuhren", "uhren-herren", "uhren"),
-            ("Damenuhren", "uhren-damen", "uhren"),
-            ("Uhrenarmbänder & Smartwatch-Armbänder", "uhrenarmbaender", "uhren"),
-            ("Chronographen & Automatik", "chronographen-automatik", "uhren"),
-        ],
-    },
-    "Beauty & Pflege": {
-        "reihenfolge": ["beauty-pflege", "make-up", "hautpflege-skincare", "beauty-haar", "haarstyling-geraete", "naegel-manikuere", "wimpern-lashes", "parfum-duefte"],
-        "einhaengen": [   # Diffuser/Luftbefeuchter/Geräte liegen in der Kategorie, hatten aber keinen Chip
-            ("Beauty-Geräte & Haarentfernung", "beauty-geraete", None),
-            ("Gesichtspflege-Geräte", "gesichtspflege-geraete", None),
-            ("Aroma & Diffuser", "sub-aroma-diffuser", None),
-            ("Luftbefeuchter", "luftbefeuchter", None),
-            ("Schminkspiegel", "schminkspiegel", None),
-        ],
-    },
-    "Herren": {   # 22.10.: Herren-Jeans neu (150 aktive, Regel Tag such-herren-jeans) direkt hinter «Hosen»
-        "reihenfolge": ["herren-schuhe", "herren-hemden", "herren-shirts", "herren-hosen", "herren-jeans", "herren-pullover", "herren-jacken",
-                        "herren-uhren", "sub-bart-rasur"],
-        "einhaengen": [("Herren-Jeans", "herren-jeans", None)],
-    },
-    "Kinder & Haustier": {
+    # Uhren: 1'153 von 2'974 (38 %) ohne Chip — meist unisex-Quarz-/Sport-/Armbanduhren ohne «Herren»/«Damen» im Titel. Vorhandene Fachkollektionen decken davon
+    # ~250 (Holzuhren 72, Smartwatch-Armbänder 72, Smartwatches 46, Metallarmbänder 20, Fitness-Tracker 21 …); der grosse Rest braucht NEUE Kollektionen (Sport-, Quarz-,
+    # Taschenuhren) — siehe dropship/alle-aufgaben-0612/unterkategorien_6_hauptkategorien/BERICHT.md.
+    "Uhren": {
         "reihenfolge": [],
-        "einhaengen": [("Geschenke für Kinder", "geschenke-fuer-kinder", None)],
+        "einhaengen": [
+            ("Holzuhren", "holzuhren", None),
+            ("Smartwatches", "smartwatches", "smartwatches-wearables"),
+            ("Fitness-Tracker", "fitness-tracker-smartbands", "smartwatches-wearables"),
+            ("Smartwatch-Armbänder", "uhrenarmbaender-smartwatch", "uhrenarmbaender"),
+            ("Für Apple Watch", "armbaender-apple-watch", "uhrenarmbaender"),
+            ("Metall- & Edelstahlarmbänder", "armbaender-metall-edelstahl", "uhrenarmbaender"),
+            ("Lederarmbänder", "armbaender-leder", "uhrenarmbaender"),
+            ("Silikonarmbänder", "armbaender-silikon", "uhrenarmbaender"),
+        ],
     },
-    "Sport & Party": {
+    # Gaming & Gadgets: 122 von 374 (32 %) ohne Chip, fast alles Gamepads. Die drei Controller-Teilkollektionen hängen unter «Controller & Gamepads»
+    # (die Zwillings-Kollektion `gamepads-controller` bleibt draussen: gleicher Name in anderer Wortfolge wäre ein doppelter Chip).
+    "Gaming & Gadgets": {
         "reihenfolge": [],
-        "einhaengen": [("Velo & Radsport", "velo-radsport", None)],
+        "einhaengen": [
+            ("Kabellos & Bluetooth", "controller-bluetooth-kabellos", "gaming-controller"),
+            ("Für Handy & Tablet", "controller-handy-mobile", "gaming-controller"),
+            ("Für PS, Xbox, Switch & PC", "controller-konsole-pc", "gaming-controller"),
+        ],
+    },
+    # Auto & Motorrad: keine Fachkollektion mit ≥ 30 aktiven Produkten frei (Lendenkissen 28) — die Zeile bleibt als Wächter: ab 30 hängt der nächste Lauf sie ein.
+    "Auto & Motorrad": {
+        "reihenfolge": [],
+        "einhaengen": [
+            ("Lendenkissen & Lordosenstützen", "lendenstuetzen-rueckenkissen", "lenkradbezuege"),
+        ],
     },
 }
 
@@ -105,9 +105,12 @@ def neu_ordnen(items, reihenfolge):
     return sorted(items, key=lambda i: (pos.get(handle_von(i), len(pos)),))
 
 
-def einhaengen(items, titel, handle, eltern):
-    """Hängt «titel» unter den Unterpunkt mit Handle `eltern` (3. Ebene, ans Ende der Enkel) bzw. ans Ende von `items`. Gibt True zurück, wenn gesetzt."""
+def einhaengen(items, titel, handle, eltern, rid=None):
+    """Hängt «titel» unter den Unterpunkt mit Handle `eltern` (3. Ebene, ans Ende der Enkel) bzw. ans Ende von `items`. Gibt True zurück, wenn gesetzt.
+    Mit `rid` (Kollektions-GID) wird ein COLLECTION-Eintrag angelegt (wie die meisten Menüpunkte), sonst ein HTTP-Link."""
     eintrag = {"title": titel, "type": "HTTP", "url": f"/collections/{handle}", "items": []}
+    if rid:
+        eintrag = {"title": titel, "type": "COLLECTION", "resourceId": rid, "url": f"/collections/{handle}", "items": []}
     if eltern is None:
         items.append(eintrag)
         return True
@@ -132,15 +135,20 @@ def pruefe_ziel(gql, handle):
     c = gql('query($h:String!){collectionByHandle(handle:$h){id publishedOnPublication(publicationId:"%s") hl: publishedOnPublication(publicationId:"%s")}}' % (ONLINESHOP, HEADLESS),
             {"h": handle})["collectionByHandle"]
     if not c:
-        return None, "Kollektion fehlt"
+        return None, "Kollektion fehlt", None
     n = gql('query($q:String!){productsCount(query:$q, limit:null){count}}', {"q": f"collection_id:{c['id'].split('/')[-1]} status:active"})["productsCount"]["count"]
     if n < MIN_AKTIV:
-        return n, f"nur {n} aktive"
+        return n, f"nur {n} aktive", c["id"]
     if not c["publishedOnPublication"]:
-        return n, "nicht im Onlineshop veröffentlicht"
+        return n, "nicht im Onlineshop veröffentlicht", c["id"]
     if not c["hl"]:
-        return n, "nicht im Headless-Kanal (App)"
-    return n, None
+        return n, "nicht im Headless-Kanal (App)", c["id"]
+    return n, None, c["id"]
+
+
+def signatur(items):
+    """Vergleichbarer Fingerabdruck eines Menübaums (ID, Titel, Typ, URL, Ressource, Kinder) — für den Schreib-Schutz."""
+    return tuple((i.get("id"), i.get("title"), i.get("type"), i.get("url"), i.get("resourceId"), signatur(i.get("items") or [])) for i in items)
 
 
 def selbsttest():
@@ -162,11 +170,31 @@ def selbsttest():
             f.append("D Eltern=None soll ans Ende der 2. Ebene")
         if m.alle_handles(items) != {"p", "q", "n1", "n3"}:
             f.append(f"E alle_handles {m.alle_handles(items)}")
+        col = [I("p")]
+        m.einhaengen(col, "Neu", "n9", "p", "gid://shopify/Collection/9")
+        e = col[0]["items"][0]
+        if e.get("type") != "COLLECTION" or e.get("resourceId") != "gid://shopify/Collection/9" or m.handle_von(e) != "n9":
+            f.append(f"F Eintrag mit ID: {e}")
+        if m.einhaengen([I("p")], "Neu", "n8", None)  and m.einhaengen(col2 := [I("p")], "Neu", "n8", None) and col2[-1].get("type") != "HTTP":
+            f.append("F2 ohne ID bleibt HTTP-Link")
+        import copy
+        a1 = [{"id": "1", "title": "A", "type": "COLLECTION", "url": "/collections/a", "resourceId": "r1", "items": [{"id": "2", "title": "B", "url": "/collections/b", "items": []}]}]
+        if m.signatur(a1) != m.signatur(copy.deepcopy(a1)):
+            f.append("G1 gleiche Bäume haben verschiedene Signatur")
+        for name, ae in (("Titel", lambda t: t[0].update(title="X")), ("Kind-Titel", lambda t: t[0]["items"][0].update(title="X")), ("Kind fehlt", lambda t: t[0]["items"].pop()),
+                         ("Kind neu", lambda t: t[0]["items"].append({"id": "3", "title": "C", "items": []})), ("Ressource", lambda t: t[0].update(resourceId="r2")),
+                         ("Reihenfolge", lambda t: t.insert(0, t.pop()) if len(t) > 1 else t.append({"id": "9", "title": "Z", "items": []}))):
+            b = copy.deepcopy(a1)
+            ae(b)
+            if m.signatur(b) == m.signatur(a1):
+                f.append(f"G2 Signatur übersieht Änderung: {name}")
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("Sortierung kehrt um", "key=lambda i: (pos.get(handle_von(i), len(" + "pos)),)", "key=lambda i: (-pos.get(handle_von(i), len(pos)),)"),
            ("falscher Eltern-Vergleich", "if handle_von(i) == " + "eltern:", "if handle_von(i) != eltern:"),
-           ("3. Ebene wird 2. Ebene", "i.setdefault(\"items\", []).append(" + "eintrag)", "items.append(eintrag)")]
+           ("3. Ebene wird 2. Ebene", "i.setdefault(\"items\", []).append(" + "eintrag)", "items.append(eintrag)"),
+           ("Signatur ignoriert Kinder", "signatur(i.get(\"items\") " + "or []))", "())"),
+           ("Eintrag ohne resourceId", "if " + "rid:\n        eintrag = {\"title\": titel, \"type\": \"COLLECTION\"", "if False:\n        eintrag = {\"title\": titel, \"type\": \"COLLECTION\"")]
     erkannt = 0
     for name, alt, neu in mut:
         if quelle.count(alt) != 1:
@@ -185,7 +213,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 5 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 8 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
@@ -201,7 +229,10 @@ def main():
     vorher = _zaehle_items(m["items"])
     items = _als_input(m["items"])
     neu_n = 0
+    nur = {t.strip() for t in os.environ.get("NUR", "").split(",") if t.strip()}
     for titel_punkt, plan in PLAN.items():
+        if nur and titel_punkt not in nur:
+            continue
         punkt = next((i for i in items if i["title"].strip() == titel_punkt), None)
         if not punkt:
             print(f"  ⛔ Menüpunkt «{titel_punkt}» nicht gefunden"); continue
@@ -211,10 +242,10 @@ def main():
         for titel, handle, eltern in plan["einhaengen"]:
             if handle in drin_hier:
                 print(f"  = «{titel}» steht schon unter «{titel_punkt}»"); continue
-            n, grund = pruefe_ziel(gql, handle)
+            n, grund, rid = pruefe_ziel(gql, handle)
             if grund:
                 print(f"  ⏭️ «{titel}» ({handle}): {grund} — nicht verlinkt"); continue
-            if einhaengen(punkt["items"], titel, handle, eltern):
+            if einhaengen(punkt["items"], titel, handle, eltern, rid):
                 neu_n += 1
                 print(f"  + «{titel}» ({n} aktiv) → {'unter ' + eltern if eltern else 'Ebene 2 am Ende'}")
             else:
@@ -223,6 +254,11 @@ def main():
     print(f"Menü vorher: {vorher} Einträge · geplant: +{neu_n}" + ("" if SCHARF else " · DRY"))
     if not SCHARF:
         return 0
+    if neu_n == 0 and all(neu_ordnen(p["items"], PLAN[p["title"].strip()]["reihenfolge"]) == p["items"] for p in items if p["title"].strip() in PLAN):
+        print("Nichts zu ändern — nichts geschrieben."); return 0
+    frisch = _menu_lesen()                       # Schreib-Schutz: menuUpdate ersetzt den ganzen Baum — hat ein anderer Schreiber das Menü seit dem Lesen geändert, abbrechen
+    if signatur(frisch["items"]) != signatur(m["items"]):
+        print("  ⛔ Das Menü hat sich seit dem Lesen verändert (anderer Schreiber) — nichts geschrieben, Lauf neu starten."); return 3
     sich = os.path.join(REPO, "dropship", f"menu_backup_{datetime.now(timezone.utc):%Y-%m-%d_%H%M}_vor_unterkat_ordnen.json")
     json.dump(m, open(sich, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("  Sicherung:", os.path.relpath(sich, REPO))

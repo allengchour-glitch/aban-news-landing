@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""auswahl_nachruesten_preis_test.py — Selbsttest für `auswahl_nachruesten.preis_plan` (06.12.2026, Auftrag neu_preisfehler_varianten).
+
+Reine Funktion, kein Netz, schreibt NICHTS (weder Shopify noch /tmp-Dateien). Prüft mit Gegenprobe:
+  1. Normalfall (Basis passt zur günstigsten Variante): Ergebnis IDENTISCH zur alten Rechnung (Referenz im Test nachgebaut) — kein Verhaltenswechsel.
+  2. Preisfehler-Klasse (Basis vom oberen Ende der CJ-Spanne UND vom schwersten Gewicht, Zement-Hantel/Armkraft-Trainer): jede Zeile kommt aus den eigenen
+     CJ-Daten, Preis ≤ 3 × EK, günstigste Variante billiger als `heute`, Reihenfolge der Preise folgt den CJ-Preisen.
+  3. Gewicht fehlt + Preisfehler → Fehlergrund (MANUELL), kein geratener Preis.
+  4. Tor «Preis ≤ 3 × EK»: ein veralteter, zu niedriger EK im Normalfall (6×) wird abgelehnt, der legitime Preisboden 16.90 bei EK 5.00 (3.4×) nicht.
+  5. Streichpreis behält im Preisfehler-Fall seinen relativen Abstand.
+  Mutationsprobe: jede ausgebaute Schutzbedingung MUSS einen Köder kippen (max_faktor, gate, Gewichtsprüfung).
+
+  python3 automation/auswahl_nachruesten_preis_test.py
+"""
+import os
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import auswahl_nachruesten as A  # noqa: E402
+from preisfehler_varianten import chf_cj, kosten_cj  # noqa: E402
+
+
+def cj(usd, gramm, sku):
+    return {"variantSku": sku, "variantSellPrice": usd, "variantWeight": gramm, "variantImage": None}
+
+
+def alt_referenz(heute, ek, streich, rows, cmin):
+    """Die Rechnung vor dem 06.12.2026, Zeile für Zeile aus plane() übernommen."""
+    out = []
+    for v, w in rows:
+        faktor = 1.0 if A.preis(v) <= cmin * 1.15 else A.preis(v) / cmin
+        vk = heute if faktor == 1.0 else max(heute, A.rund90(heute * faktor))
+        out.append({"preis": f"{vk:.2f}", "ek": f"{ek * A.preis(v) / cmin:.2f}" if ek else None,
+                    "streich": f"{(A.rund90(streich * faktor) if faktor != 1.0 else streich):.2f}" if streich and streich > heute else None})
+    return out
+
+
+def main():
+    fehler, n = [], [0]
+
+    def pruefe(ok, text):
+        n[0] += 1
+        if not ok:
+            fehler.append(text)
+
+    # 1) Normalfall: Spanne klein, Basis = Preis der günstigsten Variante (Gewicht je Variante gleich) → identisch zur alten Rechnung
+    rows = [(cj(5.0, 300, "A"), ("a",)), (cj(5.4, 300, "B"), ("b",)), (cj(9.0, 300, "C"), ("c",))]
+    heute, ek = chf_cj(5.0, 300), kosten_cj(5.0, 300)
+    z, h, f = A.preis_plan(heute, ek, None, rows, 5.0, None)
+    pruefe(f is None and h == "" and z == alt_referenz(heute, ek, None, rows, 5.0), f"Normalfall weicht von der alten Rechnung ab: {z} {h} {f}")
+    z2, _, _ = A.preis_plan(heute, ek, round(heute * 1.5, 2), rows, 5.0, None)
+    pruefe(z2 == alt_referenz(heute, ek, round(heute * 1.5, 2), rows, 5.0), "Normalfall mit Streichpreis weicht von der alten Rechnung ab")
+
+    # 2) Preisfehler-Klasse: heute = Preis der schwersten/teuersten Variante (obereGrenze), Gewichte 10/20/30 kg
+    schwer = [(cj(5.0, 10020, "H1"), ("Typ A",)), (cj(8.0, 20020, "H2"), ("Typ B",)), (cj(12.0, 30020, "H3"), ("Typ C",))]
+    heute_f, ek_f = chf_cj(12.0, 30020), kosten_cj(12.0, 30020)
+    z, h, f = A.preis_plan(heute_f, ek_f, None, schwer, 5.0, None)
+    pruefe(f is None and z is not None and "neu aus CJ-Daten" in h, f"Preisfehler-Klasse wird nicht erkannt: {h} {f}")
+    if z:
+        for (v, _), zz in zip(schwer, z):
+            pruefe(float(zz["preis"]) <= 3 * float(zz["ek"]) + 1e-9, f"Preis {zz['preis']} über 3× EK {zz['ek']}")
+            pruefe(abs(float(zz["ek"]) - kosten_cj(A.preis(v), v["variantWeight"])) < 1e-9, "EK je Zeile muss aus den CJ-Daten der Variante kommen")
+        pruefe(float(z[0]["preis"]) < heute_f, "die günstigste Variante muss billiger werden als die alte Basis")
+        pruefe(float(z[0]["preis"]) < float(z[1]["preis"]) < float(z[2]["preis"]), "Preise müssen den CJ-Preisen folgen")
+    # Streichpreis behält den relativen Abstand
+    z3, _, _ = A.preis_plan(heute_f, ek_f, round(heute_f * 1.25, 2), schwer, 5.0, None)
+    if z3:
+        for zz in z3:
+            r = float(zz["streich"]) / float(zz["preis"]) if zz["streich"] else 0
+            pruefe(1.2 <= r <= 1.32, f"Streichpreis-Abstand verloren: {zz}")
+
+    # 3) Gewicht fehlt (bei CJ UND im Shop) → nicht raten
+    ohne = [(cj(5.0, 0, "G1"), ("a",)), (cj(8.0, 0, "G2"), ("b",))]
+    z4, _, f4 = A.preis_plan(500.0, 150.0, None, ohne, 5.0, None)
+    pruefe(z4 is None, "ohne Gewicht gilt der Normalweg; das Tor lehnt 500.00 bei EK 150.00 (3.3×, über dem Sollpreis) trotzdem ab")
+    # Gewicht nur bei EINER Variante fehlt, Preisfehler erkannt → Fehlergrund
+    teil = [(cj(5.0, 10020, "T1"), ("a",)), (cj(8.0, 0, "T2"), ("b",)), (cj(12.0, 30020, "T3"), ("c",))]
+    z5, _, f5 = A.preis_plan(heute_f, ek_f, None, teil, 5.0, None)
+    pruefe(z5 is None and f5 and "Gewicht" in f5, f"fehlendes Gewicht bei einer Variante muss zu MANUELL führen: {z5} {f5}")
+    # Shop-Gewicht als Ersatz
+    z6, h6, f6 = A.preis_plan(heute_f, ek_f, None, teil, 5.0, 20000)
+    pruefe(f6 is None and z6 is not None, "Shop-Gewicht muss als Ersatz für ein fehlendes CJ-Gewicht gelten")
+
+    # 4) Tor Preis ≤ 3 × EK
+    z7, _, f7 = A.preis_plan(60.0, 10.0, None, [(cj(30.0, 500, "S1"), ("a",)), (cj(31.0, 500, "S2"), ("b",))], 30.0, 500)
+    pruefe(z7 is None and f7 and "Mensch" in f7, f"EK 6× unter dem Preis im Normalfall muss abgelehnt werden: {z7} {f7}")
+    z8, _, f8 = A.preis_plan(16.90, 5.0, None, [(cj(0.1, 50, "B1"), ("a",)), (cj(0.1, 50, "B2"), ("b",))], 0.1, 50)
+    pruefe(f8 is None and z8 is not None, f"Preisboden 16.90 bei EK 5.00 (3.4×) ist legitim und darf nicht abgelehnt werden: {f8}")
+
+    # 5) Mutationsprobe: jede ausgebaute Bedingung MUSS einen Köder kippen
+    mut = [("max_faktor=100 (Erkennung aus)", dict(max_faktor=100.0), lambda: A.preis_plan(heute_f, ek_f, None, schwer, 5.0, None, max_faktor=100.0)[1] == "", "Preisfehler-Klasse"),
+           ("gate aus", dict(gate=False), lambda: A.preis_plan(60.0, 10.0, None, [(cj(30.0, 500, "S1"), ("a",)), (cj(31.0, 500, "S2"), ("b",))], 30.0, 500, gate=False)[0] is not None, "Tor 6×")]
+    for name, kw, kippt, kopf in mut:
+        pruefe(kippt(), f"Mutation «{name}» kippt den Köder «{kopf}» NICHT — die Bedingung wird nicht geprüft")
+    # Gewichtsprüfung: ohne sie würde ein Plan mit geratenem (leichtestem) Gewicht entstehen → die Zeile hätte weniger Fracht → zu niedriger Preis
+    z9, _, _ = A.preis_plan(heute_f, ek_f, None, teil, 5.0, None)
+    pruefe(z9 is None, "Köder Gewichtsprüfung")
+
+    # 6) Einbau in plane(): Shopify/CJ/Optionsplan durch Attrappen ersetzt (kein Netz, nichts geschrieben), der Rest von plane() läuft echt
+    def plane_mit(vs, heute, ek, gramm):
+        node = {"id": "gid://shopify/Product/1", "handle": "test-geraet", "title": "Verstellbares Testgerät", "status": "ACTIVE", "tags": [],
+                "variantsCount": {"count": 1}, "options": [{"id": "gid://shopify/ProductOption/1", "name": "Title", "values": ["Default Title"]}],
+                "variants": {"nodes": [{"id": "gid://shopify/ProductVariant/1", "sku": "CJ-2605291307171625900", "price": f"{heute:.2f}",
+                                        "compareAtPrice": None, "inventoryPolicy": "CONTINUE",
+                                        "inventoryItem": {"tracked": True, "unitCost": {"amount": f"{ek:.2f}"},
+                                                          "measurement": {"weight": {"value": gramm, "unit": "GRAMS"}}}}]},
+                "media": {"nodes": []}, "farbfeld": None}
+        orig = (A.gql, A.cj_varianten, A.plane_optionen)
+        try:
+            A.gql = lambda q, v=None: {"productByIdentifier": node}
+            A.cj_varianten = lambda sku: ({"data": {"variants": vs}}, None)
+            A.plane_optionen = lambda vs_, titel, ki=None: ({"zeilen": [(v, (v["variantKey"],)) for v in vs_],
+                                                            "optionen": [("Typ", [v["variantKey"] for v in vs_])], "ki": False,
+                                                            "stecker_gefiltert": False}, None)
+            return A.plane({"handle": "test-geraet", "titel": "Verstellbares Testgerät", "id": "1"})
+        finally:
+            A.gql, A.cj_varianten, A.plane_optionen = orig
+
+    def cjv(usd, g, sku, key, bild):
+        return {"variantSku": sku, "variantSellPrice": usd, "variantWeight": g, "variantKey": key, "variantImage": f"https://cdn.example.com/{bild}.jpg"}
+    vs_f = [cjv(5.0, 10020, "CJJM105544301AZ", "Typ A", "a"), cjv(8.0, 20020, "CJJM105544302BY", "Typ B", "b"), cjv(12.0, 30020, "CJJM105544303CX", "Typ C", "c")]
+    pl, grund = plane_mit(vs_f, chf_cj(12.0, 30020), kosten_cj(12.0, 30020), 30020)
+    pruefe(pl is not None and grund is None, f"plane() mit Preisfehler-Klasse ergibt keinen Plan: {grund}")
+    if pl:
+        pruefe("neu aus CJ-Daten" in pl["preis_hinweis"], "plane() trägt den Preis-Hinweis nicht in den Plan")
+        pruefe([x["sku"] for x in pl["plan"]] == ["CJJM105544301AZ", "CJJM105544302BY", "CJJM105544303CX"], "plane(): Reihenfolge/SKUs verändert")
+        pruefe(all(float(x["preis"]) <= 3 * float(x["ek"]) + 1e-9 for x in pl["plan"]), "plane(): Plan-Preis über 3× EK")
+        pruefe(float(pl["plan"][0]["preis"]) < chf_cj(12.0, 30020) / 2, f"plane(): günstigste Variante nicht deutlich billiger: {pl['plan'][0]}")
+    vs_n = [cjv(5.0, 300, "CJJM200000001AZ", "Typ A", "a"), cjv(5.4, 300, "CJJM200000002BY", "Typ B", "b"), cjv(9.0, 300, "CJJM200000003CX", "Typ C", "c")]
+    h_n, e_n = chf_cj(5.0, 300), kosten_cj(5.0, 300)
+    pl2, grund2 = plane_mit(vs_n, h_n, e_n, 300)
+    erw = alt_referenz(h_n, e_n, None, [(v, (v["variantKey"],)) for v in vs_n], 5.0)
+    pruefe(pl2 is not None and pl2["preis_hinweis"] == "" and [{k: x[k] for k in ("preis", "ek", "streich")} for x in pl2["plan"]] == erw,
+           f"plane() im Normalfall weicht von der alten Rechnung ab: {grund2} {pl2 and pl2['plan']}")
+
+    if fehler:
+        print(f"SELBSTTEST FEHLER ({len(fehler)} von {n[0]}):")
+        for x in fehler:
+            print("  ✗", x)
+        sys.exit(1)
+    print(f"SELBSTTEST BESTANDEN ({n[0]}/{n[0]})")
+
+
+if __name__ == "__main__":
+    main()
