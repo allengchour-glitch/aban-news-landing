@@ -672,7 +672,640 @@
     "sub-kueche"
    ],
    "kandidaten": []
+  },
+  "elektronik-technik": {
+   "aktiv": 4636,
+   "ohne": 1258,
+   "anteil_ohne": 0.271,
+   "je_kind": {
+    "aux-klinke-anschluss": 51,
+    "bluetooth-geraete": 756,
+    "elektronik-nach-anschluss": 1202,
+    "tastaturen": 61,
+    "wlan-geraete": 172,
+    "netzwerk-router": 25,
+    "fernbedienungen-universal": 40,
+    "handy-zubehoer": 547,
+    "drohnen-kameras": 227,
+    "kameradrohnen-quadrocopter": 72,
+    "kopfhoerer-ohrhoerer": 112,
+    "kopfhoerer-audio": 210,
+    "gaming-kopfhoerer-headsets": 15,
+    "mikrofone-zubehoer": 132,
+    "elektronik-kleinteile": 671,
+    "gaming": 113,
+    "konsolen-zubehoer-ladestationen": 163,
+    "alarm-sensoren-melder": 30,
+    "pc-bauteile": 19,
+    "powerbanks": 153,
+    "usb-c-anschluss": 249,
+    "uhrenarmbaender-smartwatch": 201,
+    "smartwatches-wearables": 759,
+    "smartwatches": 534,
+    "usb-flash-sticks": 58,
+    "ersatzteile-zubehoer": 82,
+    "kabel-adapter": 55,
+    "kabellos-laden": 176,
+    "vr-brillen-zubehoer": 23,
+    "akku-ladegeraete": 22,
+    "ladegeraete-netzteile": 107,
+    "auto-ladegeraete": 74,
+    "smartwatch-zubehoer": 27,
+    "fitness-tracker-smartbands": 207,
+    "vr-brillen-headsets": 15,
+    "usb-hubs-docks": 28,
+    "hdmi-anschluss": 46,
+    "pc-homeoffice": 91,
+    "bluetooth-lautsprecher-boxen": 93,
+    "computer-maeuse": 37,
+    "ueberwachungskameras": 69,
+    "smart-home-gadgets": 67,
+    "gps-tracker-ortung": 14,
+    "tuerklingeln-tuerspione": 15,
+    "webcams-uebersetzer-rechner": 16,
+    "bueroelektronik": 24,
+    "kamerataschen-foto-zubehoer": 13,
+    "beamer-heimkino": 77,
+    "beamer-heimprojektoren": 73,
+    "ssd-festplatten": 15,
+    "speicherkarten-kartenleser": 19,
+    "batterien-akkus": 33,
+    "buro-home-office": 30,
+    "audio-zubehoer-adapter": 26,
+    "solar-energie": 64,
+    "radios-audioplayer-diktiergeraete": 20,
+    "laptop-taschen-huellen": 3,
+    "laptop-tablet-staender": 15,
+    "handyhuellen-displayschutz": 2,
+    "schloesser-safes": 12,
+    "action-sport-wildkameras": 45,
+    "solar-panels-ladegeraete": 17,
+    "drohnen-zubehoer-fpv": 24,
+    "streaming-hdmi-adapter": 20,
+    "drucker-scanner-bueromaschinen": 6,
+    "bluetooth-mp3-geraete": 15,
+    "funkgeraete-megaphone": 13,
+    "selfie-stative-foto": 22,
+    "spielkonsolen-retro-handhelds": 1,
+    "3d-drucker-zubehoer": 1,
+    "handyhalter-staender": 36,
+    "fernglaeser-nachtsicht": 10,
+    "gamepads-controller": 7,
+    "smarte-brillen-ki": 8,
+    "schreibwaren-stifte": 4,
+    "ladekabel-datenkabel": 25,
+    "schreibtischlampen": 2
+   },
+   "woerter": [
+    [
+     "elektrischer",
+     33
+    ],
+    [
+     "quarzuhr",
+     27
+    ],
+    [
+     "elektrische",
+     23
+    ],
+    [
+     "smarter",
+     21
+    ],
+    [
+     "wasserdichte",
+     21
+    ],
+    [
+     "luftbefeuchter",
+     21
+    ],
+    [
+     "tragbarer",
+     20
+    ],
+    [
+     "intelligenter",
+     19
+    ],
+    [
+     "wecker",
+     18
+    ],
+    [
+     "herrenuhr",
+     18
+    ],
+    [
+     "zuhause",
+     18
+    ],
+    [
+     "kabelloser",
+     16
+    ],
+    [
+     "smart",
+     15
+    ],
+    [
+     "luftreiniger",
+     15
+    ],
+    [
+     "sportuhr",
+     15
+    ],
+    [
+     "wanduhr",
+     14
+    ],
+    [
+     "automatischer",
+     14
+    ],
+    [
+     "aroma",
+     14
+    ],
+    [
+     "nachtlicht",
+     13
+    ],
+    [
+     "multifunktionaler",
+     13
+    ],
+    [
+     "kalender",
+     13
+    ],
+    [
+     "fernbedienung",
+     12
+    ],
+    [
+     "edelstahl",
+     12
+    ],
+    [
+     "saugroboter",
+     12
+    ],
+    [
+     "diffuser",
+     12
+    ]
+   ],
+   "koll_ohne": {
+    "elektronik-gadgets": 1257,
+    "elektronik-computer": 1257,
+    "gadgets": 1244,
+    "bestseller-unter-50": 1029,
+    "trends-gadgets": 827,
+    "neu-eingetroffen": 466,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 248,
+    "sub-uhren": 193,
+    "uhren": 176,
+    "herrenuhren-schmuck": 167,
+    "💎-premium-ab-chf-80": 97,
+    "uhren-herren": 69,
+    "pc-komponenten": 53,
+    "sommer-2026": 45,
+    "sub-aroma-diffuser": 44,
+    "sub-beleuchtung": 42,
+    "beleuchtung-lampen": 42,
+    "kueche-kochen": 41,
+    "ventilatoren": 41,
+    "ventilatoren-handventilatoren": 40,
+    "sub-baby-kids": 39,
+    "messwerkzeug": 39,
+    "sub-massage": 38,
+    "beauty-tools": 37,
+    "staubsauger-zubehoer": 35,
+    "schaedlingsabwehr-insektenschutz": 31,
+    "festplattengehaeuse-docks": 29,
+    "geschenke-unter-30": 29,
+    "wecker-radiowecker": 29,
+    "luftreiniger-klimageraete": 29,
+    "nachtlichter-ambiente": 28,
+    "spielzeug-fahrzeuge": 27,
+    "licht-nachtlicht-projektor": 27,
+    "kuechenmaschinen-geraete": 27,
+    "kuechengeraete-alle": 27,
+    "herren-uhren": 26,
+    "wanduhren-tischuhren": 25,
+    "staubsauger-saugroboter": 25,
+    "luftbefeuchter": 25,
+    "luftbefeuchter-raumbefeuchter": 24
+   },
+   "titel": "Elektronik",
+   "handle": "elektronik-technik",
+   "kinder": [
+    "elektronik-technik",
+    "handy-zubehoer",
+    "powerbanks",
+    "ladegeraete-netzteile",
+    "kabellos-laden",
+    "auto-ladegeraete",
+    "ladekabel-datenkabel",
+    "handyhalter-staender",
+    "handyhuellen-displayschutz",
+    "selfie-stative-foto",
+    "kopfhoerer-audio",
+    "kopfhoerer-ohrhoerer",
+    "gaming-kopfhoerer-headsets",
+    "bluetooth-lautsprecher-boxen",
+    "mikrofone-zubehoer",
+    "radios-audioplayer-diktiergeraete",
+    "audio-zubehoer-adapter",
+    "funkgeraete-megaphone",
+    "elektronik-nach-anschluss",
+    "bluetooth-geraete",
+    "bluetooth-mp3-geraete",
+    "wlan-geraete",
+    "usb-c-anschluss",
+    "hdmi-anschluss",
+    "aux-klinke-anschluss",
+    "smartwatches-wearables",
+    "smartwatches",
+    "fitness-tracker-smartbands",
+    "uhrenarmbaender-smartwatch",
+    "smartwatch-zubehoer",
+    "smarte-brillen-ki",
+    "drohnen-kameras",
+    "kameradrohnen-quadrocopter",
+    "drohnen-zubehoer-fpv",
+    "action-sport-wildkameras",
+    "kamerataschen-foto-zubehoer",
+    "fernglaeser-nachtsicht",
+    "beamer-heimkino",
+    "beamer-heimprojektoren",
+    "streaming-hdmi-adapter",
+    "fernbedienungen-universal",
+    "gaming",
+    "gamepads-controller",
+    "spielkonsolen-retro-handhelds",
+    "konsolen-zubehoer-ladestationen",
+    "vr-brillen-zubehoer",
+    "vr-brillen-headsets",
+    "pc-homeoffice",
+    "tastaturen",
+    "computer-maeuse",
+    "usb-flash-sticks",
+    "ssd-festplatten",
+    "speicherkarten-kartenleser",
+    "laptop-tablet-staender",
+    "laptop-taschen-huellen",
+    "usb-hubs-docks",
+    "pc-bauteile",
+    "netzwerk-router",
+    "buro-home-office",
+    "drucker-scanner-bueromaschinen",
+    "webcams-uebersetzer-rechner",
+    "buero-organizer-ablage",
+    "kalender-planer",
+    "schreibwaren-stifte",
+    "bueroelektronik",
+    "laptop-business-rucksaecke",
+    "aktentaschen-messenger",
+    "schreibtischlampen",
+    "ueberwachungskameras",
+    "tuerklingeln-tuerspione",
+    "alarm-sensoren-melder",
+    "schloesser-safes",
+    "gps-tracker-ortung",
+    "arbeitsschutz-masken",
+    "solar-energie",
+    "batterien-akkus",
+    "akku-ladegeraete",
+    "solar-panels-ladegeraete",
+    "smart-home-gadgets",
+    "3d-drucker-zubehoer",
+    "kabel-adapter",
+    "elektronik-kleinteile",
+    "ersatzteile-zubehoer"
+   ],
+   "sekunden": 59.8,
+   "gross": [],
+   "kandidaten": [
+    {
+     "handle": "pc-komponenten",
+     "titel": "PC-Komponenten & Speicher",
+     "luecke": 53,
+     "gesamt": 546,
+     "im_eltern": 0.6
+    },
+    {
+     "handle": "ventilatoren",
+     "titel": "Ventilatoren & Kühlung",
+     "luecke": 41,
+     "gesamt": 78,
+     "im_eltern": 0.55
+    },
+    {
+     "handle": "ventilatoren-handventilatoren",
+     "titel": "Ventilatoren & Handventilatoren",
+     "luecke": 40,
+     "gesamt": 74,
+     "im_eltern": 0.57
+    },
+    {
+     "handle": "staubsauger-zubehoer",
+     "titel": "Staubsauger & Zubehör",
+     "luecke": 35,
+     "gesamt": 54,
+     "im_eltern": 0.67
+    },
+    {
+     "handle": "schaedlingsabwehr-insektenschutz",
+     "titel": "Schädlingsabwehr & Insektenfallen",
+     "luecke": 31,
+     "gesamt": 48,
+     "im_eltern": 0.69
+    },
+    {
+     "handle": "festplattengehaeuse-docks",
+     "titel": "Festplattengehäuse & Festplatten-Docks",
+     "luecke": 29,
+     "gesamt": 37,
+     "im_eltern": 0.95
+    },
+    {
+     "handle": "wecker-radiowecker",
+     "titel": "Wecker",
+     "luecke": 29,
+     "gesamt": 42,
+     "im_eltern": 0.81
+    },
+    {
+     "handle": "luftreiniger-klimageraete",
+     "titel": "Luftreiniger, Heizlüfter & Entfeuchter",
+     "luecke": 29,
+     "gesamt": 55,
+     "im_eltern": 0.64
+    },
+    {
+     "handle": "wanduhren-tischuhren",
+     "titel": "Wanduhren & Tischuhren",
+     "luecke": 25,
+     "gesamt": 35,
+     "im_eltern": 0.71
+    },
+    {
+     "handle": "staubsauger-saugroboter",
+     "titel": "Saugroboter",
+     "luecke": 25,
+     "gesamt": 30,
+     "im_eltern": 0.87
+    }
+   ]
+  },
+  "sub-haustier": {
+   "aktiv": 3831,
+   "ohne": 100,
+   "anteil_ohne": 0.026,
+   "je_kind": {
+    "tier-pullover": 166,
+    "hunde-katzen-kleidung": 367,
+    "haustier-hunde": 1997,
+    "tier-betten-koerbe": 89,
+    "tierbetten-kratzbaeume": 128,
+    "tier-maentel-jacken": 164,
+    "haustier-katzen": 849,
+    "tier-plueschspielzeug": 84,
+    "tier-halsbaender": 472,
+    "haustier-tech": 376,
+    "tier-kratzmoebel": 76,
+    "kratzbaeume": 29,
+    "tier-weiteres-spielzeug": 39,
+    "aquarium-fische": 19,
+    "tier-geschirre": 250,
+    "tier-accessoires": 47,
+    "tier-toilette-hygiene": 17,
+    "tier-tracker": 54,
+    "leinen-halsbaender-geschirre": 496,
+    "tier-leinen": 496,
+    "tier-naepfe-fuettern": 348,
+    "tier-naepfe": 348,
+    "tier-erhoehte-naepfe": 60,
+    "tier-futterautomaten": 94,
+    "tierspielzeug": 452,
+    "tier-katzenspielzeug": 206,
+    "tier-halsband-leine-sets": 276,
+    "tier-anti-schling": 75,
+    "tier-pflege-unterwegs": 36,
+    "tier-pflege": 36,
+    "tier-intelligenzspielzeug": 66,
+    "tier-kauspielzeug": 110,
+    "tier-trinkbrunnen": 43,
+    "tier-hilfsmittel": 30,
+    "tier-kleider-shirts": 32,
+    "tier-baelle": 57,
+    "tier-kleintiere-voegel": 18,
+    "tier-transport": 32,
+    "tier-auto": 29,
+    "tier-napfzubehoer": 26,
+    "tier-interaktives-spielzeug": 28,
+    "tier-halskrausen": 34
+   },
+   "woerter": [
+    [
+     "haustiere",
+     22
+    ],
+    [
+     "fotorahmen",
+     3
+    ],
+    [
+     "faltbare",
+     2
+    ],
+    [
+     "haustiertasche",
+     2
+    ],
+    [
+     "hüfttasche",
+     2
+    ],
+    [
+     "kissen",
+     2
+    ],
+    [
+     "schutzhülle",
+     2
+    ],
+    [
+     "haustier-rucksack",
+     2
+    ],
+    [
+     "haustier",
+     2
+    ],
+    [
+     "tierasche",
+     2
+    ],
+    [
+     "silikon",
+     2
+    ],
+    [
+     "er-pack",
+     2
+    ],
+    [
+     "zuhause",
+     2
+    ],
+    [
+     "pferde",
+     2
+    ],
+    [
+     "schafe",
+     2
+    ],
+    [
+     "haustierbett",
+     2
+    ],
+    [
+     "wollpullover",
+     2
+    ],
+    [
+     "transparenter",
+     1
+    ],
+    [
+     "rucksack",
+     1
+    ],
+    [
+     "platz",
+     1
+    ],
+    [
+     "oxford-stoff",
+     1
+    ],
+    [
+     "nylon-rucksack",
+     1
+    ],
+    [
+     "waschtes",
+     1
+    ],
+    [
+     "denim-kleidungskostüm",
+     1
+    ],
+    [
+     "brustschutz",
+     1
+    ]
+   ],
+   "koll_ohne": {
+    "bestseller-unter-50": 88,
+    "neu-eingetroffen": 43,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 19,
+    "mengenrabatt-ab-2-stueck": 10,
+    "aufbewahrung-sub": 8,
+    "wohnen-dekoration": 8,
+    "trends-gadgets": 6,
+    "elektronik-technik": 6,
+    "💎-premium-ab-chf-80": 6,
+    "gadgets": 5,
+    "elektronik-gadgets": 5,
+    "elektronik-computer": 5,
+    "neu": 5,
+    "puppen-spielfiguren": 5,
+    "sub-taschen": 4,
+    "kissen-wohntextilien": 4,
+    "geschenke-fuer-kinder": 4,
+    "pluesch-kuscheltiere": 4,
+    "sub-baby-kids": 4,
+    "viral-hits": 3,
+    "trend-gadgets": 3,
+    "wandbilder-poster": 3,
+    "kissen": 3,
+    "spielzeug-pluesch": 3,
+    "gartendeko-windspiele": 3,
+    "spielzeug-neuheiten": 3,
+    "kinderspielzeug": 3,
+    "spielzeug": 3,
+    "sub-kueche": 2,
+    "bilderrahmen-wandtattoos-tapeten": 2,
+    "damen-hoodies-sweatshirts": 2,
+    "damen-mode": 2,
+    "premium-geschenke": 2,
+    "geschenke-unter-50-franken": 2,
+    "🎁-geschenke-bis-chf-30": 2,
+    "solar-energie": 2,
+    "drohnen-kameras": 2,
+    "ft-pluesch": 2,
+    "spass-elektronik": 2,
+    "baby-kleinkind": 2
+   },
+   "titel": "Haustiere",
+   "handle": "sub-haustier",
+   "kinder": [
+    "haustier-hunde",
+    "haustier-katzen",
+    "leinen-halsbaender-geschirre",
+    "tier-leinen",
+    "tier-halsbaender",
+    "tier-geschirre",
+    "tier-halsband-leine-sets",
+    "tier-tracker",
+    "tier-transport",
+    "tier-auto",
+    "hunde-katzen-kleidung",
+    "tier-pullover",
+    "tier-maentel-jacken",
+    "tier-kleider-shirts",
+    "tier-accessoires",
+    "tierspielzeug",
+    "tier-katzenspielzeug",
+    "tier-kauspielzeug",
+    "tier-baelle",
+    "tier-plueschspielzeug",
+    "tier-intelligenzspielzeug",
+    "tier-interaktives-spielzeug",
+    "tier-weiteres-spielzeug",
+    "haustier-tech",
+    "tier-naepfe-fuettern",
+    "tier-naepfe",
+    "tier-futterautomaten",
+    "tier-trinkbrunnen",
+    "tier-anti-schling",
+    "tier-erhoehte-naepfe",
+    "tier-napfzubehoer",
+    "tier-pflege-unterwegs",
+    "kratzbaeume",
+    "tierbetten-kratzbaeume",
+    "tier-betten-koerbe",
+    "tier-kratzmoebel",
+    "tier-pflege",
+    "tier-toilette-hygiene",
+    "tier-halskrausen",
+    "tier-hilfsmittel",
+    "aquarium-fische",
+    "tier-kleintiere-voegel"
+   ],
+   "sekunden": 35.2,
+   "gross": [
+    "haustier-hunde"
+   ],
+   "kandidaten": []
   }
  },
- "gemessen": "2026-12-06T22:55:32Z"
+ "gemessen": "2026-12-06T22:57:22Z"
 }

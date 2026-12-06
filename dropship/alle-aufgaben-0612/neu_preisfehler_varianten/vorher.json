@@ -1,0 +1,1325 @@
+{
+ "gesichert": "2026-12-06T22:56:20Z",
+ "quelle": "Shopify Admin API, live gelesen",
+ "hinweis": "Preise je Variante vor dem Senken (neu_preisfehler_varianten); Rückweg: SCHARF=1 python3 automation/preisfehler_varianten.py --zurueck",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16612775952775",
+   "handle": "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
+   "titel": "Holz-Fotorahmen aus schwarzer Walnuss, rechteckig",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68122745995655",
+     "sku": "CJYD252410402BY",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 31.6,
+     "gramm": 950.0,
+     "werte": "Schwarznuss / A3 Magnetic 297 42cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746028423",
+     "sku": "CJYD252410403CX",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 13.17,
+     "gramm": 250.0,
+     "werte": "Schwarznuss / 10.2 × 15.2 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746061191",
+     "sku": "CJYD252410404DW",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 14.5,
+     "gramm": 300.0,
+     "werte": "Schwarznuss / 12.7 × 17.8 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746093959",
+     "sku": "CJYD252410405EV",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 16.06,
+     "gramm": 370.0,
+     "werte": "Schwarznuss / 15.2 × 20.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746126727",
+     "sku": "CJYD252410406FU",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 19.88,
+     "gramm": 520.0,
+     "werte": "Schwarznuss / 20.3 × 25.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746159495",
+     "sku": "CJYD252410407GT",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 23.5,
+     "gramm": 680.0,
+     "werte": "Schwarznuss / 25.3 × 30.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746192263",
+     "sku": "CJYD252410408HS",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 15.26,
+     "gramm": 310.0,
+     "werte": "Schwarznuss / 15.2 × 15.2 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746225031",
+     "sku": "CJYD252410409IR",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 16.74,
+     "gramm": 380.0,
+     "werte": "Schwarznuss / 17.8 × 17.8 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746257799",
+     "sku": "CJYD252410410JQ",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 17.91,
+     "gramm": 420.0,
+     "werte": "Schwarznuss / 20.3 × 20.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746290567",
+     "sku": "CJYD252410411KP",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 21.21,
+     "gramm": 550.0,
+     "werte": "Schwarznuss / 25.3 × 25.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746323335",
+     "sku": "CJYD252410412LO",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 21.7,
+     "gramm": 580.0,
+     "werte": "Schwarznuss / 21 × 29.7 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746356103",
+     "sku": "CJYD252410413MN",
+     "preis": 3379.9,
+     "streich": null,
+     "ek": 1282.24,
+     "gramm": 950.0,
+     "werte": "Schwarznuss / 29.7 × 42 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746388871",
+     "sku": "CJYD252410414NM",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 24.82,
+     "gramm": 580.0,
+     "werte": "Teak / A4 Magnetic 21 Cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746421639",
+     "sku": "CJYD252410416PK",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 13.17,
+     "gramm": 250.0,
+     "werte": "Teak / 10.2 × 15.2 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746454407",
+     "sku": "CJYD252410417QJ",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 14.5,
+     "gramm": 300.0,
+     "werte": "Teak / 12.7 × 17.8 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746487175",
+     "sku": "CJYD252410418RI",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 16.06,
+     "gramm": 370.0,
+     "werte": "Teak / 15.2 × 20.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746519943",
+     "sku": "CJYD252410419SH",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 19.88,
+     "gramm": 520.0,
+     "werte": "Teak / 20.3 × 25.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746552711",
+     "sku": "CJYD252410420TG",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 23.5,
+     "gramm": 680.0,
+     "werte": "Teak / 25.3 × 30.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746585479",
+     "sku": "CJYD252410421UF",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 15.26,
+     "gramm": 310.0,
+     "werte": "Teak / 15.2 × 15.2 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746618247",
+     "sku": "CJYD252410422VE",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 16.74,
+     "gramm": 380.0,
+     "werte": "Teak / 17.8 × 17.8 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746651015",
+     "sku": "CJYD252410423WD",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 17.91,
+     "gramm": 420.0,
+     "werte": "Teak / 20.3 × 20.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746683783",
+     "sku": "CJYD252410424XC",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 21.21,
+     "gramm": 550.0,
+     "werte": "Teak / 25.3 × 25.3 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746716551",
+     "sku": "CJYD252410425YB",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 21.7,
+     "gramm": 580.0,
+     "werte": "Teak / 21 × 29.7 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68122746749319",
+     "sku": "CJYD252410426ZA",
+     "preis": 1784.9,
+     "streich": null,
+     "ek": 30.12,
+     "gramm": 950.0,
+     "werte": "Teak / 29.7 × 42 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16608455328135",
+   "handle": "kettensage-mit-lithiumbatterie-57947d",
+   "titel": "Kettensäge mit Lithiumbatterie",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "heimwerken",
+    "neu",
+    "neuheit",
+    "sort-gartengeraete-gartenpflege",
+    "varianten-nachgezogen-1025",
+    "werkzeug"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67874139210119",
+     "sku": "CJJZGJSD01810-Black-Chain",
+     "preis": 208.9,
+     "streich": null,
+     "ek": 6.52,
+     "gramm": 70.0,
+     "werte": "Schwarz · Kette"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874139242887",
+     "sku": "CJJZGJSD01810-Set-Accessories",
+     "preis": 208.9,
+     "streich": null,
+     "ek": 5.52,
+     "gramm": 86.0,
+     "werte": "Set · Zubehör"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67874139275655",
+     "sku": "CJJZGJSD01810-Red-EU",
+     "preis": 237.9,
+     "streich": null,
+     "ek": 52.22,
+     "gramm": 1495.0,
+     "werte": "Rot · EU"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16638442373511",
+   "handle": "hexagonaler-gummieinsatz-dumbbell-12-5-kg-39a41a",
+   "titel": "Hexagonaler Gummieinsatz-Dumbbell 12,5 kg",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "fitness",
+    "neuheit",
+    "outdoor",
+    "sort-hanteln-kettlebells",
+    "sport",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67814909149575",
+     "sku": "CJYDQTJM02021-2.5kg",
+     "preis": 961.9,
+     "streich": null,
+     "ek": 47.49,
+     "gramm": 2520.0,
+     "werte": "2.5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909182343",
+     "sku": "CJYDQTJM02021-5kg",
+     "preis": 964.9,
+     "streich": null,
+     "ek": 90.05,
+     "gramm": 5020.0,
+     "werte": "5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909215111",
+     "sku": "CJYDQTJM02021-7.5kg",
+     "preis": 967.9,
+     "streich": null,
+     "ek": 133.2,
+     "gramm": 7520.0,
+     "werte": "7.5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909247879",
+     "sku": "CJYDQTJM02021-10kg",
+     "preis": 970.9,
+     "streich": null,
+     "ek": 176.37,
+     "gramm": 10020.0,
+     "werte": "10kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909280647",
+     "sku": "CJYDQTJM02021-15kg",
+     "preis": 976.9,
+     "streich": null,
+     "ek": 262.68,
+     "gramm": 15020.0,
+     "werte": "15kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909313415",
+     "sku": "CJYDQTJM02021-17.5kg",
+     "preis": 979.9,
+     "streich": null,
+     "ek": 305.84,
+     "gramm": 17520.0,
+     "werte": "17.5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909346183",
+     "sku": "CJYDQTJM02021-20kg",
+     "preis": 982.9,
+     "streich": null,
+     "ek": 349.0,
+     "gramm": 20020.0,
+     "werte": "20kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909378951",
+     "sku": "CJYDQTJM02021-22.5kg",
+     "preis": 985.9,
+     "streich": null,
+     "ek": 392.16,
+     "gramm": 22520.0,
+     "werte": "22.5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909411719",
+     "sku": "CJYDQTJM02021-27.5kg",
+     "preis": 991.9,
+     "streich": null,
+     "ek": 478.47,
+     "gramm": 27520.0,
+     "werte": "27.5kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909444487",
+     "sku": "CJYDQTJM02021-30kg",
+     "preis": 994.9,
+     "streich": null,
+     "ek": 521.63,
+     "gramm": 30020.0,
+     "werte": "30kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909477255",
+     "sku": "CJYDQTJM02021-6Kg",
+     "preis": 967.9,
+     "streich": null,
+     "ek": 108.66,
+     "gramm": 6020.0,
+     "werte": "6Kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909510023",
+     "sku": "CJYDQTJM02021-15kg 2pcs",
+     "preis": 994.9,
+     "streich": null,
+     "ek": 521.76,
+     "gramm": 30028.0,
+     "werte": "15kg 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909542791",
+     "sku": "CJYDQTJM02021-20kg 2PCS",
+     "preis": 1007.9,
+     "streich": null,
+     "ek": 694.41,
+     "gramm": 40028.0,
+     "werte": "20kg 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909575559",
+     "sku": "CJYDQTJM02021-10kg   2pcs",
+     "preis": 982.9,
+     "streich": null,
+     "ek": 349.0,
+     "gramm": 20020.0,
+     "werte": "10kg 2 Stück"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909608327",
+     "sku": "CJYDQTJM02021-25kg",
+     "preis": 988.9,
+     "streich": null,
+     "ek": 435.31,
+     "gramm": 25020.0,
+     "werte": "25kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814909641095",
+     "sku": "CJYDQTJM02021-12.5kg",
+     "preis": 973.9,
+     "streich": null,
+     "ek": 219.52,
+     "gramm": 12520.0,
+     "werte": "12.5kg"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16612766286215",
+   "handle": "gusseiserne-kettlebell-4-24-kg-866816",
+   "titel": "Gusseiserne Kettlebell 4-24 kg",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "fitness",
+    "neuheit",
+    "outdoor",
+    "sort-hanteln-kettlebells",
+    "sport",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67814887817607",
+     "sku": "CJJM104560301AZ",
+     "preis": 491.9,
+     "streich": null,
+     "ek": 74.6,
+     "gramm": 4020.0,
+     "werte": "4 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814887850375",
+     "sku": "CJJM104560302BY",
+     "preis": 495.9,
+     "streich": null,
+     "ek": 110.03,
+     "gramm": 6020.0,
+     "werte": "6 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814887883143",
+     "sku": "CJJM104560303CX",
+     "preis": 499.9,
+     "streich": null,
+     "ek": 145.47,
+     "gramm": 8020.0,
+     "werte": "8 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814887915911",
+     "sku": "CJJM104560304DW",
+     "preis": 502.9,
+     "streich": null,
+     "ek": 180.9,
+     "gramm": 10020.0,
+     "werte": "10 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814887948679",
+     "sku": "CJJM104560305EV",
+     "preis": 506.9,
+     "streich": null,
+     "ek": 216.34,
+     "gramm": 12020.0,
+     "werte": "12 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814887981447",
+     "sku": "CJJM104560306FU",
+     "preis": 513.9,
+     "streich": null,
+     "ek": 287.21,
+     "gramm": 16020.0,
+     "werte": "16 kg"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67814888014215",
+     "sku": "CJJM104560307GT",
+     "preis": 520.9,
+     "streich": null,
+     "ek": 358.08,
+     "gramm": 20020.0,
+     "werte": "20 kg"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16604926017927",
+   "handle": "blumentopf-mond-bonsai-aus-purpursand-619700",
+   "titel": "Bonsai-Blumentopf aus Purpurton (Zisha) in Mondform",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-pflanztoepfe-pflanzenzubehoer",
+    "sort-vasen",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67870800740743",
+     "sku": "CJYL252928802BY",
+     "preis": 260.9,
+     "streich": null,
+     "ek": 198.16,
+     "gramm": 10300.0,
+     "werte": "Modell 8"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67870800773511",
+     "sku": "CJYL252928801AZ",
+     "preis": 260.9,
+     "streich": null,
+     "ek": 41.66,
+     "gramm": 2040.0,
+     "werte": "Modell 13"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16612762386823",
+   "handle": "verstellbare-zement-hantel-mit-gummibeschichtu-285440",
+   "titel": "Verstellbare Zement-Hantel mit Gummibeschichtung",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "hanteln",
+    "neuheit",
+    "outdoor",
+    "sort-hanteln-kettlebells",
+    "sport"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67653178589575",
+     "sku": "CJJM105544301AZ",
+     "preis": 689.9,
+     "streich": null,
+     "ek": 170.43,
+     "gramm": 10020.0,
+     "werte": "Typ A"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671329112455",
+     "sku": "CJJM105544302BY",
+     "preis": 1040.9,
+     "streich": null,
+     "ek": 335.31,
+     "gramm": 20020.0,
+     "werte": "Typ B"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671329145223",
+     "sku": "CJJM105544303CX",
+     "preis": 1319.9,
+     "streich": null,
+     "ek": 499.8,
+     "gramm": 30020.0,
+     "werte": "Typ C"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16610068988295",
+   "handle": "3-karat-moissanit-ring-mit-diamantfassung-606500",
+   "titel": "3-Karat Moissanit-Ring mit Diamantfassung",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "kat-ringe",
+    "neuheit",
+    "schmuck",
+    "sort-moissanit-ringe",
+    "sort-ringe",
+    "sort-schmuck",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67790753661319",
+     "sku": "CJYD287967602BY",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 10 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753694087",
+     "sku": "CJYD287967603CX",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 10 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753726855",
+     "sku": "CJYD287967604DW",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 10 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753759623",
+     "sku": "CJYD287967607GT",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 10.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753792391",
+     "sku": "CJYD287967610JQ",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 50.97,
+     "gramm": 15.0,
+     "werte": "US-Grösse 11 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753825159",
+     "sku": "CJYD287967611KP",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 4 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753857927",
+     "sku": "CJYD287967612LO",
+     "preis": 206.9,
+     "streich": null,
+     "ek": 103.73,
+     "gramm": 30.0,
+     "werte": "US-Grösse 4 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753890695",
+     "sku": "CJYD287967613MN",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 39.03,
+     "gramm": 15.0,
+     "werte": "US-Grösse 4 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753923463",
+     "sku": "CJYD287967614NM",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 4.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753956231",
+     "sku": "CJYD287967615OL",
+     "preis": 206.9,
+     "streich": null,
+     "ek": 103.73,
+     "gramm": 30.0,
+     "werte": "US-Grösse 4.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790753988999",
+     "sku": "CJYD287967616PK",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 39.03,
+     "gramm": 15.0,
+     "werte": "US-Grösse 4.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754021767",
+     "sku": "CJYD287967617QJ",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754054535",
+     "sku": "CJYD287967618RI",
+     "preis": 206.9,
+     "streich": null,
+     "ek": 103.73,
+     "gramm": 30.0,
+     "werte": "US-Grösse 5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754087303",
+     "sku": "CJYD287967619SH",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 39.03,
+     "gramm": 15.0,
+     "werte": "US-Grösse 5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754120071",
+     "sku": "CJYD287967620TG",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 5.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754152839",
+     "sku": "CJYD287967621UF",
+     "preis": 213.9,
+     "streich": null,
+     "ek": 108.77,
+     "gramm": 30.0,
+     "werte": "US-Grösse 5.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754185607",
+     "sku": "CJYD287967622VE",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 15.0,
+     "werte": "US-Grösse 5.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754218375",
+     "sku": "CJYD287967623WD",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 6 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754251143",
+     "sku": "CJYD287967624XC",
+     "preis": 213.9,
+     "streich": null,
+     "ek": 108.77,
+     "gramm": 30.0,
+     "werte": "US-Grösse 6 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754283911",
+     "sku": "CJYD287967625YB",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 15.0,
+     "werte": "US-Grösse 6 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754316679",
+     "sku": "CJYD287967626ZA",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 6.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754349447",
+     "sku": "CJYD287967627AZ",
+     "preis": 213.9,
+     "streich": null,
+     "ek": 108.77,
+     "gramm": 30.0,
+     "werte": "US-Grösse 6.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754382215",
+     "sku": "CJYD287967628BY",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 43.51,
+     "gramm": 15.0,
+     "werte": "US-Grösse 6.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754414983",
+     "sku": "CJYD287967629CX",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 7.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754447751",
+     "sku": "CJYD287967630DW",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 7.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754480519",
+     "sku": "CJYD287967631EV",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 7.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754513287",
+     "sku": "CJYD287967632FU",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 8 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754546055",
+     "sku": "CJYD287967633GT",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 8 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754578823",
+     "sku": "CJYD287967634HS",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 8 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754611591",
+     "sku": "CJYD287967635IR",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 8.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754644359",
+     "sku": "CJYD287967636JQ",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 8.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754677127",
+     "sku": "CJYD287967637KP",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 8.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754709895",
+     "sku": "CJYD287967638LO",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 9 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754742663",
+     "sku": "CJYD287967639MN",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 9 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754775431",
+     "sku": "CJYD287967640NM",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 9 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754808199",
+     "sku": "CJYD287967641OL",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 9.5 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754840967",
+     "sku": "CJYD287967642PK",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 9.5 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754873735",
+     "sku": "CJYD287967643QJ",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 9.5 / Sekundärring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754906503",
+     "sku": "CJYD287967644RI",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 58.43,
+     "gramm": 15.0,
+     "werte": "US-Grösse 7 / Hauptring"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754939271",
+     "sku": "CJYD287967645SH",
+     "preis": 217.9,
+     "streich": null,
+     "ek": 112.13,
+     "gramm": 30.0,
+     "werte": "US-Grösse 7 / Ringset"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790754972039",
+     "sku": "CJYD287967646TG",
+     "preis": 150.9,
+     "streich": null,
+     "ek": 47.98,
+     "gramm": 15.0,
+     "werte": "US-Grösse 7 / Sekundärring"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16612711367047",
+   "handle": "armkraft-trainingsgerat-mit-verstellbarem-grif-388160",
+   "titel": "Armkraft-Trainingsgerät mit verstellbarem Griff",
+   "status": "ACTIVE",
+   "tags": [
+    "auswahl-nachgeruestet",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "neuheit",
+    "outdoor",
+    "sort-trainingsgeraete-arm-bein-ganzkoerper",
+    "sport"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67652934140295",
+     "sku": "CJJM106817601AZ",
+     "preis": 246.9,
+     "streich": null,
+     "ek": 76.09,
+     "gramm": 2973.0,
+     "werte": "Typ A"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671331242375",
+     "sku": "CJJM106817602BY",
+     "preis": 317.9,
+     "streich": null,
+     "ek": 96.02,
+     "gramm": 3773.0,
+     "werte": "Typ B"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671331275143",
+     "sku": "CJJM106817603CX",
+     "preis": 353.9,
+     "streich": null,
+     "ek": 101.18,
+     "gramm": 3873.0,
+     "werte": "Typ C"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671331307911",
+     "sku": "CJJM106817604DW",
+     "preis": 450.9,
+     "streich": null,
+     "ek": 144.91,
+     "gramm": 5973.0,
+     "werte": "Typ D"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671331340679",
+     "sku": "CJJM106817605EV",
+     "preis": 465.9,
+     "streich": null,
+     "ek": 162.75,
+     "gramm": 6973.0,
+     "werte": "Typ E"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67671331373447",
+     "sku": "CJJM106817606FU",
+     "preis": 512.9,
+     "streich": null,
+     "ek": 183.65,
+     "gramm": 7973.0,
+     "werte": "Typ F"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/16615698203015",
+   "handle": "abstrakte-wandbilder-morandi-3er-set-602800",
+   "titel": "Abstrakte Wandbilder Morandi – 3er-Set",
+   "status": "ACTIVE",
+   "tags": [
+    "basteln",
+    "cj-real",
+    "diy",
+    "dropship",
+    "handarbeit",
+    "hobby",
+    "kreativ",
+    "neuheit",
+    "sort-wandbilder",
+    "sort-wandbilder-wanddeko",
+    "sort-wanddeko",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67948043960711",
+     "sku": "CJJT230351801AZ",
+     "preis": 283.9,
+     "streich": null,
+     "ek": 81.52,
+     "gramm": 4170.0,
+     "werte": "A / 40 × 60 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948043993479",
+     "sku": "CJJT230351802BY",
+     "preis": 288.9,
+     "streich": null,
+     "ek": 118.15,
+     "gramm": 6170.0,
+     "werte": "A / 50 × 70 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044026247",
+     "sku": "CJJT230351803CX",
+     "preis": 296.9,
+     "streich": null,
+     "ek": 155.91,
+     "gramm": 8120.0,
+     "werte": "A / 60 × 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044059015",
+     "sku": "CJJT230351804DW",
+     "preis": 304.9,
+     "streich": null,
+     "ek": 209.74,
+     "gramm": 11020.0,
+     "werte": "A / 70 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044091783",
+     "sku": "CJJT230351805EV",
+     "preis": 283.9,
+     "streich": null,
+     "ek": 81.52,
+     "gramm": 4170.0,
+     "werte": "B / 40 × 60 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044124551",
+     "sku": "CJJT230351806FU",
+     "preis": 288.9,
+     "streich": null,
+     "ek": 118.15,
+     "gramm": 6170.0,
+     "werte": "B / 50 × 70 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044157319",
+     "sku": "CJJT230351807GT",
+     "preis": 296.9,
+     "streich": null,
+     "ek": 155.91,
+     "gramm": 8120.0,
+     "werte": "B / 60 × 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044190087",
+     "sku": "CJJT230351808HS",
+     "preis": 304.9,
+     "streich": null,
+     "ek": 209.74,
+     "gramm": 11020.0,
+     "werte": "B / 70 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044222855",
+     "sku": "CJJT230351809IR",
+     "preis": 283.9,
+     "streich": null,
+     "ek": 81.52,
+     "gramm": 4170.0,
+     "werte": "C / 40 × 60 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044255623",
+     "sku": "CJJT230351810JQ",
+     "preis": 288.9,
+     "streich": null,
+     "ek": 118.15,
+     "gramm": 6170.0,
+     "werte": "C / 50 × 70 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044288391",
+     "sku": "CJJT230351811KP",
+     "preis": 296.9,
+     "streich": null,
+     "ek": 155.91,
+     "gramm": 8120.0,
+     "werte": "C / 60 × 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044321159",
+     "sku": "CJJT230351812LO",
+     "preis": 304.9,
+     "streich": null,
+     "ek": 209.74,
+     "gramm": 11020.0,
+     "werte": "C / 70 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044353927",
+     "sku": "CJJT230351813MN",
+     "preis": 283.9,
+     "streich": null,
+     "ek": 81.52,
+     "gramm": 4170.0,
+     "werte": "D / 40 × 60 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044386695",
+     "sku": "CJJT230351814NM",
+     "preis": 288.9,
+     "streich": null,
+     "ek": 118.15,
+     "gramm": 6170.0,
+     "werte": "D / 50 × 70 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044419463",
+     "sku": "CJJT230351815OL",
+     "preis": 296.9,
+     "streich": null,
+     "ek": 155.91,
+     "gramm": 8120.0,
+     "werte": "D / 60 × 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044452231",
+     "sku": "CJJT230351816PK",
+     "preis": 304.9,
+     "streich": null,
+     "ek": 209.74,
+     "gramm": 11020.0,
+     "werte": "D / 70 × 90 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044484999",
+     "sku": "CJJT230351817QJ",
+     "preis": 283.9,
+     "streich": null,
+     "ek": 81.52,
+     "gramm": 4170.0,
+     "werte": "E / 40 × 60 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044517767",
+     "sku": "CJJT230351818RI",
+     "preis": 288.9,
+     "streich": null,
+     "ek": 118.15,
+     "gramm": 6170.0,
+     "werte": "E / 50 × 70 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044550535",
+     "sku": "CJJT230351819SH",
+     "preis": 296.9,
+     "streich": null,
+     "ek": 155.91,
+     "gramm": 8120.0,
+     "werte": "E / 60 × 80 cm"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67948044583303",
+     "sku": "CJJT230351820TG",
+     "preis": 304.9,
+     "streich": null,
+     "ek": 209.74,
+     "gramm": 11020.0,
+     "werte": "E / 70 × 90 cm"
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/15480569037185",
+   "handle": "magnetische-mobile-ssd-618700",
+   "titel": "Magnetische Mobile SSD",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "rueckhol-0907",
+    "sort-pc-komponenten",
+    "sort-ssd-festplatten",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67790459896199",
+     "sku": "CJYD227357902BY",
+     "preis": 235.9,
+     "streich": null,
+     "ek": 72.51,
+     "gramm": 220.0,
+     "werte": "512GB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790459928967",
+     "sku": "CJYD227357903CX",
+     "preis": 305.9,
+     "streich": null,
+     "ek": 131.07,
+     "gramm": 220.0,
+     "werte": "1TB"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67790459961735",
+     "sku": "CJYD227357904DW",
+     "preis": 376.9,
+     "streich": null,
+     "ek": 191.52,
+     "gramm": 220.0,
+     "werte": "2TB"
+    }
+   ]
+  }
+ ]
+}
