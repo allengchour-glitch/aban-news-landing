@@ -10,7 +10,8 @@ BEFUND main
   dropship/_status_cowork.md  Z.36   Bankinstitut + Kontoinhaber (seit 18.09. 20:46 UTC, Squash 178ddbf4e, PR #2521)
   dropship/STAND-ARCHIV.md    Z.839  Kontoinhaber + Bankinstitut + vollstaendige GUELTIGE IBAN (Pruefziffer mod 97 stimmt)
                                      im Satzteil nach «Konto aus der gesendeten Mail des Besitzers an BigBuy (11.09.):».
-                                     Datei kam mit PR #3123 (11.11.) auf main, der Inhalt ist aelter (Stand-Block 27./28.10.).
+                                     Auf main seit Commit 83b5f3988 (27.10.2026 18:40 UTC), gemessen am Dateistand je Commit
+                                     (davor 398b0ecfb 27.10. 15:41 UTC ohne Werte) -> rund 40 Tage oeffentlich lesbar.
   Repo-weit auf main: die Ziffernfolge der Kontonummer (beliebige Trenner) steht genau 1x (Z.839 oben);
                       sonst nur zwei bekannte Beispiel-IBAN in Werkzeug-/Testseiten.
   _status_cowork.md Z.30/31/43 nennen nur das WORT IBAN (ohne Wert) -> unveraendert.

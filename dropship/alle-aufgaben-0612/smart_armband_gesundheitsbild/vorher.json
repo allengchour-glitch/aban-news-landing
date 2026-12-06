@@ -1,0 +1,97 @@
+{
+ "zeitpunkt_utc": "2026-12-06T23:14Z",
+ "produkt_id": "gid://shopify/Product/15454180049281",
+ "handle": "smart-armband-mit-hauttemperaturmessung-613800",
+ "titel": "Smart Armband mit Hauttemperaturmessung",
+ "status": "ACTIVE",
+ "updatedAt": "2026-11-01T22:20:49Z",
+ "featuredMedia_id": "gid://shopify/MediaImage/69932980404609",
+ "kanaele_veroeffentlicht": [
+  "Online Store",
+  "Shop",
+  "TikTok",
+  "Facebook & Instagram",
+  "Pinterest",
+  "Google & YouTube",
+  "Luxe Style Headless"
+ ],
+ "medien_reihenfolge": [
+  {
+   "position": 1,
+   "id": "gid://shopify/MediaImage/69932980404609",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 1 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b828a7d4-af22-4dad-80ad-2b3777fdfda2_fine.jpg?v=1783904779",
+   "breite": 1200,
+   "hoehe": 1200,
+   "md5_der_geladenen_datei": "14875e8f9ca9614e335ba7539a214624"
+  },
+  {
+   "position": 2,
+   "id": "gid://shopify/MediaImage/69932980437377",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 2 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5abaed92-274c-44a5-94bb-46daa9dda538_trans.jpg?v=1783904780",
+   "breite": 1000,
+   "hoehe": 1000,
+   "md5_der_geladenen_datei": "f7fc4701b9b474f26761939acb71db9f"
+  },
+  {
+   "position": 3,
+   "id": "gid://shopify/MediaImage/69932980470145",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 3 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans.jpg?v=1783904780",
+   "breite": 1920,
+   "hoehe": 1920,
+   "md5_der_geladenen_datei": "c30d120ad3ec5d231b37859f91b1cc5f"
+  },
+  {
+   "position": 4,
+   "id": "gid://shopify/MediaImage/69932980502913",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 4 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans.jpg?v=1783904779",
+   "breite": 1000,
+   "hoehe": 1000,
+   "md5_der_geladenen_datei": "b7f4c27fe3e6ebc4794b14e899b0e3bc"
+  },
+  {
+   "position": 5,
+   "id": "gid://shopify/MediaImage/69932980535681",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 5 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01ee0ec9-a293-4d52-8ee2-3657d98b0fef_trans.jpg?v=1783904780",
+   "breite": 1000,
+   "hoehe": 1000,
+   "md5_der_geladenen_datei": "362520c97956029da93af9c3b340a6c0"
+  },
+  {
+   "position": 6,
+   "id": "gid://shopify/MediaImage/77452075532679",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 1 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans_e4afdd69-987d-439e-92f5-2e6e880affc2.jpg?v=1791161932",
+   "breite": 1920,
+   "hoehe": 1920,
+   "md5_der_geladenen_datei": "c30d120ad3ec5d231b37859f91b1cc5f"
+  },
+  {
+   "position": 7,
+   "id": "gid://shopify/MediaImage/77452075565447",
+   "status": "READY",
+   "alt": "Smart Armband mit Hauttemperaturmessung – Bild 2 | LuxeStyle",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans_a32e4e62-1732-40bd-ac67-9ec379d9a36c.jpg?v=1791161932",
+   "breite": 1000,
+   "hoehe": 1000,
+   "md5_der_geladenen_datei": "b7f4c27fe3e6ebc4794b14e899b0e3bc"
+  }
+ ],
+ "text_pruefung": {
+  "titel_kritisch": false,
+  "beschreibung_kritisch": false,
+  "seo_titel_kritisch": false,
+  "seo_beschreibung_kritisch": false,
+  "regel": "wearable_messversprechen.kritisch (Blutdruck, Blutzucker, EKG/ECG, Harnsäure, Blutfett); Sauerstoffsättigung bleibt erlaubt"
+ }
+}

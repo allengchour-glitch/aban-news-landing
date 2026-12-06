@@ -14991,3 +14991,14 @@ holz-armbanduhr-klassisch-622300	2607151239221624100	7	6.64	ok	landeseite
 flugelarmel-pullover-weit-geschnitten-622800	2607160253571623800	16	10.85	ok	landeseite
 kabelmuster-strickjacke-fur-damen-612900	2607151034571613700	16	10.09	ok	landeseite
 einfache-klassische-holz-analog-quarzuhr-604600	2607151235501605300	7	6.64	ok	landeseite
+holz-armbanduhr-minimalistisch-614400	2607151231011615000	7	6.28	ok	landeseite
+unisex-sportuhren-aus-holz-614100	2607151223421614700	7	6.64	ok	landeseite
+holz-armbanduhr-unisex-605300	2607151220461606000	7	6.64	ok	landeseite
+vintage-uhr-aus-resin-und-holz-632200	2607151215071632900	7	6.28	ok	landeseite
+sommerhemd-herren-kurzarm-streifen-607800	2607151314391608500	16	7.43	ok	landeseite
+herren-lappli-stil-strandmode-casual-hemd-623200	2607151001451623900	16	8.35	ok	landeseite
+holz-armbanduhr-klassik-627800	2607151009501628500	7	6.64	ok	landeseite
+herren-casual-strickcardigan-langarm-617600	2607160115041618300	16	12.36	ok	landeseite
+sportliche-holzuhr-im-naturlichen-design-627500	2607151351281628100	7	6.64	ok	landeseite
+retro-schmetterling-ring-franzosisch-modisch-607800	2607151406421608400	16	4.50	ok	landeseite
+stimmungsaufhellendes-gelb-gestreiftes-hemd-623300	2606150905041624200	16	8.17	ok	landeseite
