@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-06T11:39Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T12:35Z
 
-Aktive gescannt: 19 · ohne Kategorie: 19 · heute gesetzt: 15 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- babyfoodzubereiter-handgerat-mit-mixbecher-cce55f · Küche & Bar → Home & Garden > Kitchen & Dining
-- maifan-steinkochpfanne-ohne-deckel-756288 · Küche & Bar → Home & Garden > Kitchen & Dining
-- ladegerat-set-fur-4-bzw-8-lithiumbatterien-620000 · Elektronik → Electronics
-- gan-schnellladegerat-mit-digitalanzeige-611900 · Elektronik → Electronics
-- vier-slot-schnelllade-dock-fur-nintendo-switch-630000 · Elektronik → Electronics
+- sandalen-mit-bunten-strasssteinen-ec48dd · Damenschuhe → Apparel & Accessories > Shoes
+- rhinestone-glitter-sandalen-bohemia-968512 · Damenschuhe → Apparel & Accessories > Shoes
+- python-muster-sandalen-mit-pu-obermaterial-6f7d33 · Damenschuhe → Apparel & Accessories > Shoes
+- kinder-set-aus-baumwolle-gelb-kurz-332672 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- atmungsaktive-mesh-sandalen-mit-flachem-absatz-e91781 · Damenschuhe → Apparel & Accessories > Shoes
 

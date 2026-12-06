@@ -14310,3 +14310,12 @@ atmungsvelcroschuhe-fur-kinder-603300	2606220838241604000	16	12.10	ok	landeseite
 interaktives-katzen-spielzeug-609700	2505100936431600000	7	15.56	ok	landeseite
 langsam-fress-matte-fur-hunde-616600	2504150923201616800	16	14.09	ok	landeseite
 haustier-keramik-mundspulbecher-fur-den-hausha-611400	2504110942341611700	16	12.39	ok	landeseite
+katzenbett-mit-hangematte-600000	2507110358351600600	11	76.74	ok	landeseite
+hund-katze-langsam-futter-silikon-mat-629600	2503250209331629800	16	7.25	ok	landeseite
+kinder-laufsneaker-981056	1589199795443478528	16	11.31	ok	landeseite
+bentonit-katzenstreu-622400	2412280359171622700	0	-	KEINE CH-Option → DRAFT	landeseite
+wintersneaker-fur-kinder-092928	1587381443481841664	16	11.31	ok	landeseite
+rote-madchenstiefel-901056	1582968024393592832	16	10.55	ok	landeseite
+kuschelkatzenbett-606900	2412070924321607100	16	18.00	ok	landeseite
+wasserdichte-kindermartinsschuhe-147904	1561286238580256768	16	12.10	ok	landeseite
+gelb-dinosaurier-katzenbett-604600	2412070853171604800	16	13.00	ok	landeseite
