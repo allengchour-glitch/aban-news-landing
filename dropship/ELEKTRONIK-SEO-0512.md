@@ -1,9 +1,75 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-05T14:54Z · 84/84 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 0
+Stand 2026-12-06T08:44Z · 84/84 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
+
+## SEO-Titel/-Meta weichen vom Plan ab (anderer Schreiber? absichtlich?)
+
+- powerbanks
+- kabellos-laden
+- ladegeraete-netzteile
+- auto-ladegeraete
+- ladekabel-datenkabel
+- mikrofone-zubehoer
+- smartwatches
+- fitness-tracker-smartbands
+- luftbefeuchter-raumbefeuchter
+- aroma-diffuser-duftlampen
+- kuechengeraete-alle
+- mixer-entsafter-zerkleinerer
+- fritteusen-kochfelder-oefen
+- reiskocher-dampfgarer
+- waffeleisen-sandwichmaker-toaster
+- nudel-eis-snackmaschinen
+- staubsauger-zubehoer
+- waesche-buegeln-fusselentferner
+- ueberwachungskameras
+- gps-tracker-ortung
+- elektronik-technik
+- tastaturen
+- computer-maeuse
+- usb-flash-sticks
+- ssd-festplatten
+- speicherkarten-kartenleser
+- usb-hubs-docks
+- webcams-uebersetzer-rechner
+- gaming-kopfhoerer-headsets
+- vr-brillen-headsets
+- schreibtischlampen
+- batterien-akkus
+- akku-ladegeraete
+- tuerklingeln-tuerspione
+- alarm-sensoren-melder
+- drohnen-zubehoer-fpv
+- fernbedienungen-universal
+- netzwerk-router
+- laptop-tablet-staender
+- herren-sportbekleidung
+- vorratsdosen
+- herren-hemden
+- allround-sportschuhe
+- kissen
+- personalisierte-armbaender
+- sitz-rueckenkissen
+- kinder-sneaker
+- herren-uhren
+- uhren-damen
+- damen-uhren
+- chronographen-automatik
+- herrenuhren-schmuck
+- schmuck
+- sub-armbaender
+- damen-kleider
+- damen-jacken-maentel
+- damen-jacken-winter
+- haustier-hunde
+- raeucherwerk-duftoele
+- uhren-herren
+- kuechenhelfer-vorrat
+- kueche-kochen
+- hautpflege-skincare
 
 ## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 45 Kandidaten
 
@@ -11,8 +77,8 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 |---:|---:|---|---|
 | 733 | 36 | `elektronik-kleinteile` | Elektronik > Elektronik-Kleinteile |
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
-| 453 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 299 | 52 | `sub-aroma-diffuser` | Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser |
+| 454 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 303 | 52 | `sub-aroma-diffuser` | Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 175 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 171 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |

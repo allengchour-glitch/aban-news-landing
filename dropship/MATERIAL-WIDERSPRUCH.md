@@ -1,10 +1,10 @@
-# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-05 12:08 UTC
+# Material-Widerspruch Titel ↔ Materialangabe — Stand 2026-12-06 08:54 UTC
 
-Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 1 · Fehler: 0 · nur gemeldet: 1
+Regel: `automation/material_widerspruch.py` (Leder automatisch, Rest gemeldet). Geändert: 0 · Fehler: 0 · nur gemeldet: 1
 
 ## Änderungen
 
-- `split-leder-langportemonnaie-fur-frauen-403655` (leder, Material «pu-leder»): «Split Leder Langportemonnaie für Frauen» → «Split Kunstleder Langportemonnaie für Frauen»
+
 
 ## Nur gemeldet (Sichtprüfung)
 

@@ -119,6 +119,15 @@ zeigten vier Fehlgriffe, die kein Einzelbeispiel gezeigt hätte.
 
 **Vor einem Alarm die ganze Menge messen, nicht eine Stichprobe (06.12.2026):** Eine einzige Uhr stand für Shopping-Anzeigen in CH auf «Over capacity» — fast wäre der bezahlte Google-Test als ausgefallen gemeldet worden. `shopping_product` (Google Ads, Gross-ZZ-IDs, je Sprache eine Zeile) für alle 35 Artikel zeigte 34 ELIGIBLE. **Und: ein Wächter, der nur misst, heilt nichts** — die Tageskette `versprechen_kette.sh` hat «Gratis-Versand ohne Land» bei 85 Kollektionen nur gezählt; der geprüfte Heiler `kollektion_versprechen_s3.py` läuft seit dem 06.12. als Schritt davor (CAP 40, bei null Befunden schreibt er nichts).
 
+## Eine Schutzregel nach oben braucht ihren Gegenfall — und Grundgesamtheit vor Urteil (06.12.2026)
+
+`cj_preis.mjs` preist die Standardvariante einer CJ-Preisspanne mit dem **Maximum** (Schutz vor Verlust bei der teuersten Variante). Ohne den Gegenfall im Messgerät
+wurde daraus ein Kissenbezug für CHF 441.90 in sieben Kanälen. Beim Bau der Wache `automation/preis_ausreisser_wache.py` gilt dasselbe wie bei jeder Regel mit mehreren
+Schutzbedingungen: **jede** Bedingung (Preisboden, Faktor, billigste Variante, Gruppengrösse 30/29, Absolutpreis, Ausnahmeart) bekommt einen Köder, in dem **nur sie** entscheidet,
+und die Mutationsprobe (Bedingung ausbauen → Köder kippt) ist Teil des Selbsttests (16/16). Und: **1 von 60 ist ein Verdacht, 40 von 58'086 ist das Mass** — erst die Grundgesamtheit
+(ein Bulk-Export, ~100 s) sagte, dass die Klasse klein ist (0,07 %) und eine Wache mit enger Heilung genügt, kein Umbau des laufenden Importers. Eine **laufende bash-Datei** wird nie
+VOR ihrer aktuellen Zeile geändert (bash liest sie fortlaufend): neue Schritte ans Ende hängen, vor `exit 0`.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

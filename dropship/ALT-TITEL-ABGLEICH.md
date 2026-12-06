@@ -1,6 +1,6 @@
-# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-05 12:08 UTC
+# Bild-Alt-Texte ↔ aktueller Titel — Stand 2026-12-06 08:55 UTC
 
-Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 57942 aktive · Produkte geändert: 9 · Alt-Texte: 81 · Fehler: 0 · offen für den nächsten Lauf: 0
+Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | LuxeStyle», POD/Editor ausgenommen, live entschieden). Export: 58087 aktive · Produkte geändert: 8 · Alt-Texte: 66 · Fehler: 0 · offen für den nächsten Lauf: 0
 
 ## titel+zusatz (8 Produkte)
 
@@ -12,8 +12,4 @@ Regel: `automation/alt_titel_abgleich.py` (nur Schema «<Titel> – Bild N | Lux
 - «Keramische Doppelschüssel für Katze & kleinen Hundund | LuxeStyle» → «Keramische Doppelschüssel für Katze & kleinen Hund | LuxeStyle»
 - «Rosa A-Linien-Partykleid mit hohem Taillenbundund | LuxeStyle» → «Rosa A-Linien-Partykleid mit hohem Taillenbund | LuxeStyle»
 - «Intelligenter ferngesteuerter Roboterhundund | LuxeStyle» → «Intelligenter ferngesteuerter Roboterhund | LuxeStyle»
-
-## anderer titel (1 Produkte)
-
-- «MP3-Player mit Touch-Display – Bild 2 | LuxeStyle» → «MP3-Player mit 1,8-Zoll-Display und Tasten – Bild 2 | LuxeStyle»
 

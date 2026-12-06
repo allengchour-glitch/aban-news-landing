@@ -22,4 +22,9 @@ schritt alt_titel 2400 SCHARF=1 timeout 2400 python3 automation/alt_titel_abglei
 schritt essbar    900  SCHARF=1 timeout 900  python3 automation/essbar_wache.py
 schritt haendler  1500 SCHARF=1 timeout 1500 python3 automation/haendlerwort.py
 schritt dein_bezug 1500 SCHARF=1 timeout 1500 python3 automation/dein_bezug.py
+# 06.12.2026: Preis-Ausreisser (Ursache, Regel, Zahlen im Kopf von preis_ausreisser_wache.py: 40 von 58'086 aktiven, 3 davon auswahl-offen und nicht verkäuflich).
+# Misst mit EINEM Bulk-Export, DRAFT nur für Regel a + auswahl-offen + eine Variante (CAP 10, Ledger dropship/_preis_ausreisser_drafts.tsv, Rückweg --zurueck).
+# ⚠️ Ans ENDE gehängt, weil diese Datei beim Einhängen schon lief (bash liest ein laufendes Skript fortlaufend: nichts VOR der aktuellen Zeile ändern).
+schritt preis_ausr 1800 SCHARF=1 timeout 1800 python3 automation/preis_ausreisser_wache.py --drafts
+grep -E '^PREIS-AUSREISSER|^HEILUNG|^DRAFT-AUSWAHL|SELBSTTEST FEHLER|^ABBRUCH|^PAUSE' /tmp/_vk_preis_ausr.out 2>/dev/null | tail -4
 exit 0

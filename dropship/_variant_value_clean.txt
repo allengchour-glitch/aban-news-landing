@@ -4667,3 +4667,4 @@ gid://shopify/Product/16763499282823	Farbe	5
 gid://shopify/Product/16763500003719	Farbe	5
 gid://shopify/Product/16763500429703	Farbe	1
 gid://shopify/Product/16763681636743	Farbe	10
+gid://shopify/Product/15448933269889	Modell	4
