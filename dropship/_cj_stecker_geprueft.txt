@@ -1213,3 +1213,8 @@
 16750776385927	kein-stecker-merkmal	2026-12-01	Multifunktionaler Business-Ordner mit kabellosem Ladegerät
 16750866694535	kein-stecker-merkmal	2026-12-01	Aufbewahrungsbeutel für Haartrockner und Accessoires
 16761111216519	eu-variante-belegt	2026-12-05	Volumen-Glätteisen mit Mehrfach-Temperatur
+16765167239559	mehrere-varianten	2026-12-06	Magnetischer faltbarer kabelloser Ladegerät 15 W
+16765167632775	mehrere-varianten	2026-12-06	USB-C Ladegerät – Kunststoff, 3 Farben
+16765479911815	kein-stecker-merkmal	2026-12-06	Nadelspindler für Nähmaschinen
+16766003478919	kein-stecker-merkmal	2026-12-06	Ladegerät-Set für 4- bzw. 8-Lithiumbatterien
+16766003970439	unklar-eu-vorhanden:EU/UK/US	2026-12-06	GaN Schnellladegerät mit Digitalanzeige

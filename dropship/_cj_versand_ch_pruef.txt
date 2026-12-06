@@ -14072,3 +14072,11 @@ massiver-kleiderhaken-aus-kupfer-625100	2607130741401625800	16	17.02	ok	landesei
 automatischer-haarlockenwickler-32mm-623700	2506150637221623900	7	12.80	ok	landeseite
 aufblasbare-schwimmplattform-mit-motor-628300	2607140242081614000	7	10.27	ok	landeseite
 wasserwellen-haarkrausler-3-in-1-617400	2506060615521617800	7	18.33	ok	landeseite
+leistungsstarker-staubsauger-stick-2-in-1-624400	2607140137201626000	7	31.75	ok	landeseite
+6-in-1-haarstyling-set-620000	2506030643531620200	7	33.84	ok	landeseite
+kuhlbox-aufbewahrung-610600	2607131237221611200	16	22.45	ok	landeseite
+anion-haarglattierer-haarwelle-602500	2505171613201602800	7	13.21	ok	landeseite
+mandala-vorlage-lineal-630800	2607131228071631500	16	5.06	ok	landeseite
+5-in-1-hei-luft-burste-multifunktionaler-hochl-627000	2505171606351627400	7	20.89	ok	landeseite
+portabler-wasserkocher-629000	2607131223221620300	16	16.76	ok	landeseite
+tubular-haarwickler-5-in-1-mit-negativ-ionen-603100	2505171456151603600	7	21.08	ok	landeseite
