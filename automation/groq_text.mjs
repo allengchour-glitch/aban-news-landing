@@ -112,7 +112,7 @@ export function jsonAusText(c) {
 //  Schätzung folgt der Kopfzeile x-ratelimit-reset-requests (Zeit bis voll, bei festem Fenster ebenso richtig), ohne sie dem 24-h-Takt.
 //  Selbsttest: node automation/groq_text_limit_test.mjs (Dateien per GROQ_TPD_DATEI / GROQ_KONTINGENT_DATEI umlenkbar).
 const TPD_DATEI = process.env.GROQ_TPD_DATEI || '/tmp/groq_tpd_leer.json';
-const KONTINGENT_DATEI = process.env.GROQ_KONTINGENT_DATEI || '/tmp/groq_kontingent.json';
+export const KONTINGENT_DATEI = process.env.GROQ_KONTINGENT_DATEI || '/tmp/groq_kontingent.json';   // exportiert: groq_schluessel_status.mjs liest daraus den Tarif je Konto (x-ratelimit-limit-requests)
 const BULK_RESERVE = (() => { const v = Number(process.env.GROQ_BULK_RESERVE_PROZENT ?? 20); return Number.isFinite(v) ? Math.min(90, Math.max(0, v)) / 100 : 0.2; })();
 const NACHBESSERUNG_AB = 0.5;       // zweite Anfrage je Produkt (Floskel-Neufassung) nur, wenn der Eimer noch mindestens halb voll ist
 const SPERRE_TAG_SEK = [60, 600];   // Tageslimit: so lange meidet dieser Prozess das Paar (Modell, Organisation): retry-after, mindestens/höchstens

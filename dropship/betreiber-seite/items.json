@@ -1,5 +1,5 @@
 {
- "stand": "06.12.2026 15:00 UTC",
+ "stand": "06.12.2026 17:30 UTC",
  "gruppen": [
   {
    "titel": "Heute",
@@ -42,7 +42,7 @@
        "label": "Nein, bei Kimi bleiben"
       }
      ],
-     "danach": "Die Ampel «GROQ-SCHLÜSSEL» zeigt den bezahlten Tarif (Probe angenommen), die Kopfzeilen nennen 500'000 Anfragen pro Tag statt 1'000. Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert."
+     "danach": "Die Ampelzeile «GROQ-SCHLÜSSEL» nennt beim Konto «Developer ✓ (500'000/Tag)» statt «Gratis (1'000/Tag)»; nach deinem «Ja» messe ich es sofort selbst (Befehl `groq_schluessel_status.mjs --tarif-messen`). Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert."
     },
     {
      "id": "etsy_zahlung_22_12",
