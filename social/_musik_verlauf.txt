@@ -655,3 +655,4 @@
 2026-12-06T09:45:51.224Z	luxe-epic-tech.wav	7.86	allgemein	cjreel-1730048981658513408	stimme:nein	anteil
 2026-12-06T10:25:14.000Z	luxe-epic-trailer.wav	7.82	mode	bildreel-armelloses-printkleid-mit-ruschen-hoher-taille-2ae168	stimme:nein	anteil	quelle:bild
 2026-12-06T10:27:11.000Z	luxe-epic-winter.wav	28.84	mode	bildreel-sommerkleid-mit-blumenprint-und-ruschen-067136	stimme:nein	fehler	quelle:bild
+2026-12-06T17:13:28.961Z	luxe-orchestra.wav	21.88	schmuck	cjreel-1701865274279997440	stimme:nein	anteil
