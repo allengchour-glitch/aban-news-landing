@@ -1823,3 +1823,6 @@ gid://shopify/Product/15525513986433	ok	C80 Mini-Heimprojektor 720p
 gid://shopify/Product/16638820450695	ok	Smartwatch GPS Herzfrequenz Outdoor
 gid://shopify/Product/15454198071681	ok	Nachtsicht-Turkamera
 gid://shopify/Product/15481081594241	ok	Magnetische Handy-Kamerahilfe MOCA ARCO
+gid://shopify/Product/15503115944321	nicht-versendbar	LED-Lichttherapie-Maske für zuhause
+gid://shopify/Product/15510323134849	ok	Smartwatch-Gehäuse aus Metall mit Kautschukarmband
+gid://shopify/Product/15520410796417	ok	Mini Beamer für Zuhause mit Bildschirm
