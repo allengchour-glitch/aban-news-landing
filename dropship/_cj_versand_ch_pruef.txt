@@ -14060,3 +14060,6 @@ business-rucksack-fur-herren-mit-gro-er-kapazi-618200	2601080803461618400	16	21.
 portabler-haarglatter-lockenstab-626000	2508230907001626300	7	8.83	ok	landeseite
 modischer-herren-rucksack-grosses-fassungsverm-604800	2512191208391605000	16	16.49	ok	landeseite
 strickpullover-mit-kragen-dunkelgrau-610100	2607140135201610900	16	11.61	ok	landeseite
+grossraum-tote-fur-die-schulter-603600	2512160820231603800	16	17.09	ok	landeseite
+wellen-lockenstab-601200	2507290859531602200	7	11.92	ok	landeseite
+herren-polo-mit-stehbund-619400	2607140246091610100	16	7.62	ok	landeseite
