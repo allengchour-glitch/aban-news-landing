@@ -14412,3 +14412,13 @@ halbtransparente-kuchengardine-mit-spitze-603300	2606171128321603900	16	5.61	ok	
 316l-edelstahl-lunchbox-mit-dammung-619700	2606160949341610300	16	13.43	ok	landeseite
 bauchtrainer-mit-digitalanzeige-ruckprall-639300	2606160853491631300	3	134.62	ok	landeseite
 elegantes-damenkleid-616300	2607140346541616900	16	10.85	ok	landeseite
+leichtes-damenkleid-629100	2607140342101620000	16	10.85	ok	landeseite
+holz-aufbewahrungsbox-fur-kuchenutensilien-613300	2606261004131614000	16	15.56	ok	landeseite
+tulpen-print-kartoon-schadel-hoodie-damen-herb-615800	2606200824451616400	16	10.09	ok	landeseite
+multi-farben-camouflage-strickrand-bequemer-pu-619500	2606171122001610200	16	10.09	ok	landeseite
+waschbecken-abfallbehalter-accessoires-619000	2606200712051619600	16	7.20	ok	landeseite
+weiten-baumchenmuster-hoodie-609900	2606170604151601200	16	10.17	ok	landeseite
+teleskop-reinigungsburste-613300	2607140157431614000	16	16.49	ok	landeseite
+kuschelpuppe-636700	2606150650461639000	16	7.95	ok	landeseite
+pluschrabbe-15-cm-601100	2606140901261601800	16	7.43	ok	landeseite
+farbenfroher-foldedrohne-637800	2606130606141638500	0	-	KEINE CH-Option → DRAFT	landeseite
