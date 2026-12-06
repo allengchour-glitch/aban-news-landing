@@ -1,15 +1,15 @@
 {
  "trackingStatus": "Dispatched",
- "logisticName": "CJPacket YT Ordinary",
+ "logisticName": "CJPacket Ordinary VIP",
  "routes": [
   {
-   "acceptAddress": "",
-   "acceptTime": "2026-12-01 23:42:01",
-   "remark": "Shipment information received"
+   "acceptAddress": "CHINA",
+   "acceptTime": "2026-11-30 20:50:17",
+   "remark": "Shipping Label Created"
   },
   {
    "acceptAddress": "",
-   "acceptTime": "2026-12-01 15:42:02",
+   "acceptTime": "2026-11-30 12:50:17",
    "remark": "Label created. Warehouse is processing this order. Please wait in patience."
   }
  ]

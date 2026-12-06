@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-05T23:34Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T00:30Z
 
-Aktive gescannt: 10 · ohne Kategorie: 10 · heute gesetzt: 7 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- armbanduhr-480bb6 · Uhren → Apparel & Accessories > Jewelry > Watches
-- mannermechanische-uhr-43-mm-131584 · Uhren → Apparel & Accessories > Jewelry > Watches
-- sportuhr-mit-dualdisplay-56-mm-30-m-wassertaug-571456 · Uhren → Apparel & Accessories > Jewelry > Watches
-- curren-herren-militarsport-uhr-45mm-79f448 · Uhren → Apparel & Accessories > Jewelry > Watches
-- mannliche-wasserdichte-doppelkalender-quarz-uh-265088 · Uhren → Apparel & Accessories > Jewelry > Watches
+- stillkissen-u-form-56x65-cm-964288 · Wohnen & Deko → Home & Garden > Decor
+- schulterstutzkissen-fur-schwangere-frauen-487232 · Wohnen & Deko → Home & Garden > Decor
+- memory-fellkissen-30-50-10-7-cm-c51d9c · Wohnen & Deko → Home & Garden > Decor
+- geometrisches-kissen-45-45-cm-kernlos-533248 · Wohnen & Deko → Home & Garden > Decor
+- schwangerschafts-kissen-fur-die-taille-809884 · Wohnen & Deko → Home & Garden > Decor
 
