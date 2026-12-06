@@ -25,6 +25,7 @@ export function pruefen(ausgabe, { eingabe, profil = PROFIL, platzhalter }) {
   const b = [], t = String(ausgabe || "");
   if (t.length < 80 || t.length > 2500) b.push(`Länge ${t.length} ausserhalb 80 bis 2500`);
   if (t.includes("ß")) b.push("enthält ß (Schweizer Schreibweise verlangt ss)");
+  if (/\*\*|__|^\s*#{1,6}\s/m.test(t)) b.push("enthält Markdown (Sternchen oder #-Überschrift)");
   if (!/\b(Sie|Ihnen|Ihre[mnrs]?|Ihr)\b/.test(t)) b.push("keine Sie-Anrede erkennbar");
   if (platzhalter && !/\[[^\]\n]{2,60}\]/.test(t)) b.push("kein Platzhalter in eckigen Klammern, obwohl Angaben fehlen");
   const erlaubt = zahlen(`${eingabe} ${Object.values(profil).join(" ")}`);

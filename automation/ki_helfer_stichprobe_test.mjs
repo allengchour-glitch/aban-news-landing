@@ -6,6 +6,8 @@ const lang = " Wir freuen uns auf Ihre Rückmeldung und beraten Sie gerne persö
 const eingabe = "Wir möchten die Küche streichen, ca. 20 m².";
 const gut = "Guten Tag Herr Keller, vielen Dank für Ihre Anfrage zu 20 m². Der Preis beträgt [Betrag CHF], Beginn am [Datum]." + lang;
 ok(pruefen(gut, { eingabe, platzhalter: true }).length === 0, "gute Ausgabe besteht");
+ok(pruefen(gut.replace("Ihre Anfrage", "**Ihre** Anfrage"), { eingabe, platzhalter: true }).some((x) => x.includes("Markdown")), "Markdown wird erkannt");
+ok(pruefen(gut, { eingabe, platzhalter: true }).every((x) => !x.includes("Markdown")), "guter Text ohne Markdown-Befund");
 ok(pruefen(gut.replace("Ihre Anfrage", "Ihre Anfrage ß"), { eingabe, platzhalter: true }).some((x) => x.includes("ß")), "ß wird erkannt");
 ok(pruefen(gut.replace("[Betrag CHF]", "1500 CHF").replace("[Datum]", "[Beginn]"), { eingabe, platzhalter: true }).some((x) => x.includes("1500")), "erfundene Zahl wird erkannt");
 ok(pruefen(gut.replace("[Betrag CHF]", "ein Betrag").replace("[Datum]", "bald"), { eingabe, platzhalter: true }).some((x) => x.includes("Platzhalter")), "fehlender Platzhalter wird erkannt");
