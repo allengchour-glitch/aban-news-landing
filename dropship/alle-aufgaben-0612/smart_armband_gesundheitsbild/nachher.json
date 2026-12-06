@@ -65,5 +65,5 @@
   "treffer": []
  },
  "gleiche_medien_wie_vorher": true,
- "rueckweg": "productReorderMedia(id=gid://shopify/Product/15454180049281, moves=[{id:gid://shopify/MediaImage/69932980404609,newPosition:'0'}]) stellt die alte Reihenfolge wieder her"
+ "rueckweg": "Alte Reihenfolge exakt wiederherstellen (Reihenfolge vorher steht in vorher.json): mutation { productReorderMedia(id:\"gid://shopify/Product/15454180049281\", moves:[{id:\"gid://shopify/MediaImage/69932980404609\", newPosition:\"0\"},{id:\"gid://shopify/MediaImage/69932980437377\", newPosition:\"1\"}]) { job{id} mediaUserErrors{message} } } — danach featuredMedia = 69932980404609 und Reihenfolge 1,2,3,4,5,6,7. Nur das Hauptbild zurück: erste Zeile allein."
 }
