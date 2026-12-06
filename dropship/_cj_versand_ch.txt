@@ -1798,3 +1798,5 @@ gid://shopify/Product/15493276631425	ok	Kabelloser Handstaubsauger mit Lithium-A
 gid://shopify/Product/15522211561857	ok	3D Holographischer LED-Projektor
 gid://shopify/Product/15523907207553	ok	Smartwatch mit Temperatur- und Herzfrequenzmessung
 gid://shopify/Product/16639248138631	ok	Rucksack für Digitalkameras
+gid://shopify/Product/16656667181447	ok	Smartwatch mit Blutsauerstoff & Herzfrequenz
+gid://shopify/Product/15448852201857	ok	Smarte Brille mit 8MP Kamera & Bluetooth 5.4

@@ -22716,3 +22716,8 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 ## 📚 Index-Archiv: Einzeile vom 05.12.2026 (🔵 «microsoft / verbinden alles», aus CLAUDE.md verschoben am 06.12.2026 ~01:20 UTC wegen der 70-KB-Grenze, Platz für die zusammengeführte 🕰️-Zeile)
 
 - 2026-12-05 · 🔵 **«microsoft» / «verbinden alles» (Betreiber): Microsoft Ads bei Opus VERBUNDEN (Konto 188430232, CHF, Status «Pending» → liefert erst nach Abrechnung/Prüfung aus); Kampagne «Uhren CH - Test 1205» (490861938) angelegt, zurückgelesen, EINGESCHALTET (CHF 7/Tag, CPC 0.40, Schweiz PeopleIn, 14 Phrase-Keywords, 117 Negative, Ende 19.12., UTM bing/cpc/ms-uhren-1205) auf `/collections/uhren-auswahl` (21 Uhren 33.90–44.90, noindex; `herren-uhren` beginnt bei 15.90); Meta + Google Ads noch NICHT verbunden (Links wechseln je Abruf; MCP-Antwort: Engpass sind die Opus-Anmeldungen).** `GEDAECHTNIS-JOURNAL.md` 05.12. 🔵 · `dropship/ADS-TESTS-0512.md` §8
+
+## 📚 Index-Archiv: Einzeilen vom 05.12.2026 (🧾 «spocket pro abo?», 🧠 «#memory») — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
+
+- 2026-12-05 · 🧾 **«spocket pro abo?»: Empfehlung NEIN jetzt (USD 59.99/Mt, 250 Produkte, Zoll trägt die Kundin, Bestellweg ausserhalb CJ-Engine/Ampel); nur 7-Tage-Test auf Wunsch, Entscheid Betreiber.** `GEDAECHTNIS-JOURNAL.md` 05.12. 🧾
+- 2026-12-05 · 🧠 **«Use #memory for this» (Betreiber): #memory (`mcp__memory-8afdf408__*`) war leer; Steckbrief «LuxeStyle CH — Automation-Steckbrief» angelegt (`externalRef` `luxestyle-automation-stand`): Sitzungsstart `search_memories` «luxestyle», bei Änderungen mit gleichem `externalRef` ersetzen; nie Geheimnisse/Kundendaten.** `GEDAECHTNIS-JOURNAL.md` 05.12. 🧠
