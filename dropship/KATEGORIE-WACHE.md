@@ -1,20 +1,20 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-06T00:30Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T04:34Z
 
-Aktive gescannt: 20 · ohne Kategorie: 20 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 3 · Fehler: 0
+Aktive gescannt: 17 · ohne Kategorie: 17 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Baby & Kinder: 2
+- Baby & Kinder: 3
 - Trend-Produkt: 1
 
 ## Beispiele (heute gesetzt)
 
-- stillkissen-u-form-56x65-cm-964288 · Wohnen & Deko → Home & Garden > Decor
-- schulterstutzkissen-fur-schwangere-frauen-487232 · Wohnen & Deko → Home & Garden > Decor
-- memory-fellkissen-30-50-10-7-cm-c51d9c · Wohnen & Deko → Home & Garden > Decor
-- geometrisches-kissen-45-45-cm-kernlos-533248 · Wohnen & Deko → Home & Garden > Decor
-- schwangerschafts-kissen-fur-die-taille-809884 · Wohnen & Deko → Home & Garden > Decor
+- hoodie-hose-set-aus-baumwolle-461376 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- babybekleidungssatz-baumwolle-kurzarm-weiss-949696 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
+- kapuzensprossling-overall-70-95-8b9943 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- strickpullover-fur-babys-lange-armel-einteilig-425920 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- koala-print-oberteil-mit-gestreifter-hose-218304 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
 

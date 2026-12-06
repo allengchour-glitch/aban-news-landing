@@ -1,12 +1,12 @@
 {
- "stand": "2026-12-06T00:30Z",
- "gescannt": 20,
- "ohne_kategorie_vorher": 20,
- "gesetzt": 17,
- "ohne_kategorie_nachher": 3,
+ "stand": "2026-12-06T04:34Z",
+ "gescannt": 17,
+ "ohne_kategorie_vorher": 17,
+ "gesetzt": 13,
+ "ohne_kategorie_nachher": 4,
  "fehler": 0,
  "unbekannte_typen": {
-  "Baby & Kinder": 2,
+  "Baby & Kinder": 3,
   "Trend-Produkt": 1
  },
  "scharf": true
