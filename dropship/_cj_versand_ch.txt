@@ -1792,3 +1792,4 @@ gid://shopify/Product/15454201872769	ok	Intelligente Tierfernfütterung mit HD-K
 gid://shopify/Product/15455081824641	nicht-versendbar	Gesichts- und Nackenmassagegerät mit Impulsfunktion
 gid://shopify/Product/15480271536513	ok	Solar-Überwachungskamera mit Akku
 gid://shopify/Product/15480285299073	nicht-versendbar	Ersatzakku für DJI Phantom 3SE/3P/3A (4500mAh)
+gid://shopify/Product/15481692258689	ok	HD Mini-Projektor für Zuhause
