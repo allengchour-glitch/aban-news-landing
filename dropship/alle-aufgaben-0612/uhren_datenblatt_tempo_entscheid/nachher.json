@@ -1,0 +1,66 @@
+{
+ "id": "uhren_datenblatt_tempo_entscheid",
+ "zeitpunkt_utc": "2026-12-06T23:55Z",
+ "entscheid": "SPECS_ANTEIL_S bleibt 150 (Messung: Nachtrag = 271 von 21'409 CJ-Aufrufen am 06.12. = 1.27 %, kein Mehrverbrauch). Der Engpass ist nicht das Tempo, sondern die Reihenfolge: gleiche Slots, Uhren zuerst.",
+ "zaehler_uhren_nachher": {
+  "aktiv": 2968,
+  "ohne_block": 2153,
+  "ohne_block_prozent": 72.5,
+  "mit_block": 815,
+  "hinweis": "unverändert zu vorher — diese Sitzung schreibt nichts im Shop; der laufende Dauerläufer (PID 25933) arbeitet noch mit der alten Reihenfolge"
+ },
+ "vorrang_liste": {
+  "datei": "dropship/_cj_specs_vorn.txt",
+  "handles": 2146,
+  "stufe1_signal": 122,
+  "stufe2_uebrige_jüngste_zuerst": 2024,
+  "nicht_in_prio_liste_kaemen_sonst_nie": 34,
+  "im_ledger_quittiert_ausgeschlossen": 7,
+  "ausgeschlossen_mit_block_oder_fremder_liste": 815,
+  "sha256_16": "923ea763899a52be",
+  "signale": "Bestellungen seit 01.09. (5 Uhren ohne Block), Search-Console-Seiten 06.11.–03.12. (100), Shopify-Sitzungen 30 T (1), besuchte Seiten (26)"
+ },
+ "dateien_neu_oder_geaendert": {
+  "automation/lib/specs_reihenfolge.mjs": "8c2da00cb25bade7",
+  "automation/cj_specs_backfill.mjs": "4cc1aece38ff98ab",
+  "automation/cj_specs_reihenfolge_test.mjs": "e25f183612b5bd61",
+  "automation/cj_specs_reihenfolge_mutation.mjs": "837be7feb5a0b932",
+  "automation/uhren_specs_vorn.py": "2639f4d7df945ecc",
+  "dropship/_cj_specs_vorn.txt": "923ea763899a52be"
+ },
+ "tests": {
+  "cj_specs_reihenfolge_test.mjs": "alle Fälle bestanden (12 rein, 2 echte Prio-Liste bitgleich zur alten Auswertung, 7 Verdrahtung)",
+  "cj_specs_reihenfolge_mutation.mjs": "17 von 17 erkannt, unveränderte Quelle grün",
+  "uhren_specs_vorn.py --selbsttest": "ALLES OK (Köder: Uhr mit Block, fremde Liste, quittiert)",
+  "uhren_specs_vorn.py --mutation": "15 von 15 erkannt, unveränderte Quelle grün",
+  "cj_specs_test.mjs (bestehend)": "alle Fälle bestanden",
+  "node --check / py_compile": "ok",
+  "Integrationsprobe": "DRY=1 LIMIT=0 node automation/cj_specs_backfill.mjs → «Reihenfolge: 2146 Handles aus dropship/_cj_specs_vorn.txt zuerst, danach die Prio-Liste (40373 offen gesamt)»; mit VORN=0 keine solche Zeile (alte Reihenfolge); kein Shopify-/CJ-Aufruf"
+ },
+ "daemon": {
+  "pid": 25933,
+  "alte_reihenfolge_laeuft_noch": true,
+  "beenden_versucht": "kill 25933 wurde vom Berechtigungsfilter abgelehnt («Destructive or Unwanted Actions») — nicht umgangen, nichts anderes versucht",
+  "uebernahme": "Beim nächsten Start liest der Nachtrag die neue Reihenfolge: nach `kill 25933` (eigener Bash-Aufruf) startet fixer_keepalive.sh ihn nach höchstens ~25 Min. neu (Log-Alter-Tor); oder beim nächsten Container-Neustart"
+ },
+ "prognose_setzung": {
+  "annahme": "gemessener Durchsatz 111 Produkte/Tag, Uhren-Ausbeute 115 von 115 früheren Versuchen",
+  "stufe1_122_uhren": "~1.1 Tage",
+  "ziel_unter_60_prozent": "373 Blöcke nötig (2153 → 1780) ≈ 3.4 Tage nach dem Neustart des Nachtrags; selbst bei einem Viertel des Durchsatzes 13.4 Tage → Ziel 20.12. hält, wenn der Neustart bis ~16.12. kommt",
+  "alle_2146_uhren": "~19 Tage (≈ 26.12.)",
+  "tempo_5x_nur_zur_info": "SPECS_ANTEIL_S=30 ≈ +1'100 Aufrufe/Tag ≈ +7–8k CJ-Punkte/Tag (SETZUNG: 149k Punkte / 21'409 Aufrufe ≈ 7 je Aufruf) — nicht nötig"
+ },
+ "messung_wochentlich": "python3 automation/uhren_specs_vorn.py --fortschritt (nur Lesen; gleicher Zähler wie tools/cj_details_vergleich.py --abdeckung Uhren + Stand der Vorrang-Liste + Stichprobe von bis zu 5 gesetzten Uhren mit Zeilenzahl)",
+ "rueckweg": [
+  "VORN=0 in der Umgebung des Nachtrags (alte Reihenfolge) oder dropship/_cj_specs_vorn.txt löschen — wirkt beim nächsten Start des Nachtrags",
+  "git revert der Änderung an automation/cj_specs_backfill.mjs (+8/-1 Zeilen)",
+  "geschriebene Blöcke je Produkt: <div class=\"ls-produktdetails\">…</div> aus der Beschreibung entfernen; die Stufe-1-Beschreibungen vorher stehen in vorher_stufe1_beschreibung.json, jedes geschriebene Handle steht im Ledger dropship/_cj_specs_done.txt als gesetzt-N",
+  "Voll-Export aller 2968 Uhren vorher nur lokal: /tmp/claude-0/sicherung-0612/uhren_datenblatt_tempo_entscheid/uhren_vorher_voll.json"
+ ],
+ "offen": [
+  "Dauerläufer neu starten (kill 25933)",
+  "dünne Uhren-Blöcke (587 mit höchstens 4 Zeilen): Lauf mit UPGRADE=1 erst nach den 2153 ohne Block (≈ 15 Punkte je Produkt, SETZUNG)",
+  "Material-Metafeld der Uhren aus dem Gehäusematerial ableiten ohne CJ-Aufruf: erst NACH dem Uhren-Lauf (heute haben nur 14 von 815 Uhren mit Block eine Zeile «Gehäusematerial»; davon 12 mit leerem, «Glas»- oder widersprechendem Metafeld; zwei der Widersprüche stehen in der Google-Anzeigen-Liste)",
+  "Wörterbücher Schmuck/Taschen/Haushalt vor dem Tag, an dem der Nachtrag diese Kategorien erreicht (nach den Uhren, ≈ 26.12.): Ausgangsliste der Datenblatt-Schlüssel in schluessel_je_gruppe.json (aus 819 zwischengespeicherten CJ-Datensätzen); heute haben 66 % der vom Nachtrag geschriebenen Blöcke höchstens 2 Zeilen"
+ ]
+}

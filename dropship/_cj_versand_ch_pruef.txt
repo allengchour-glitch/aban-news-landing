@@ -15065,3 +15065,12 @@ moderne-wanduhr-605700	2607160246521606500	7	16.12	ok	landeseite
 halsband-fur-mittelgrosse-hunde-616100	2512041240281616300	16	6.42	ok	landeseite
 glasnebelvermeidender-spray-623100	2607151240031623700	0	-	KEINE CH-Option → DRAFT	landeseite
 non-stick-bratpfanne-haushalt-ohne-beschichtun-618600	2607151221001619400	11	47.68	ok	landeseite
+induktionstauglicher-slow-cooker-mit-babyfood-608100	2607151137471608700	16	22.35	ok	landeseite
+titan-armband-605800	2607160609361606500	16	4.75	ok	landeseite
+holzquarzuhren-626700	2607151025521627400	7	6.64	ok	landeseite
+modisch-stilvoll-edelstahl-armband-621900	2607160607471622600	16	4.36	ok	landeseite
+damenarmband-mit-herzverschluss-600200	2607160600551601500	16	4.87	ok	landeseite
+rundes-damenring-mit-zwei-tropfen-615900	2607160554241616500	16	4.47	ok	landeseite
+exzentrisch-geometrischer-damenring-628200	2607160547021629000	16	4.50	ok	landeseite
+naturliche-tigeraugen-bortenohrringe-621100	2607160552081621700	16	4.42	ok	landeseite
+damen-langarmlos-kleid-einzelseiten-624800	2607160623251625600	16	6.48	ok	landeseite
