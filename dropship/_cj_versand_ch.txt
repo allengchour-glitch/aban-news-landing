@@ -2152,3 +2152,5 @@ gid://shopify/Product/15501034226049	ok	Nano Hydrating Gesichtssprayer
 gid://shopify/Product/15501683655041	nicht-versendbar	Drone-Akkus
 gid://shopify/Product/16612790600071	ok	Magnetisches Edelstahlarmband für Smartwatches
 gid://shopify/Product/16613763776903	ok	Magnetisches Silikon-Loop-Uhrenarmband für Apple Watch
+gid://shopify/Product/16655504048519	ok	Lichtleiste für Motorradhelm – 2 AA Batterien
+gid://shopify/Product/16656510157191	ok	Magnetische Hartschale für Sammelkarten
