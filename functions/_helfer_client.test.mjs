@@ -10,6 +10,12 @@ const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung
   const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
   for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
   // Einfachere Oberfläche: Startkarten führen zur Aufgabe, seltene Profilfelder und Sprach-Chips liegen in <details>
+  { // TWINT nur als Zahlweg auf Anfrage (kein Stripe-Versprechen), in HTML und JSON-LD
+    const h = readFileSync(new URL('../ki-helfer.html', import.meta.url), 'utf8');
+    const n = (h.match(/Lieber mit TWINT\?/g) || []).length;
+    if (n !== 2 || !/Lieber mit TWINT\? Schreib uns über die <a href="\/kontakt\.html">Kontaktseite<\/a>/.test(h)) { console.error('TWINT-Satz in FAQ und JSON-LD erwartet, gefunden: ' + n); process.exit(1); }
+    if (/TWINT[^.]{0,60}Stripe|Stripe[^.]{0,60}TWINT/.test(h.replace(/Über Stripe mit Kreditkarte[^<"]*/g, ''))) { console.error('TWINT darf nicht als Stripe-Zahlart genannt werden'); process.exit(1); }
+  }
   { // Klartext, Demo-Vorbefüllung, Leiste erst nach dem Hero
     const js = readFileSync(new URL('../js/ki-helfer.js', import.meta.url), 'utf8');
     const kt = js.match(/function klartext\(t\) \{[^\n]*\}/);
