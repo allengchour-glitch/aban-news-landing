@@ -1,7 +1,8 @@
 # Sicherung der Einmal-Erinnerungen (send_later), Stand 06.12.2026 ~15:25 UTC — nur ID, Termin, Name, Quelle (KEINE Prompt-Texte: die stehen in der Quelle bzw. im Journal).
 # Zweck: Endet oder wird die Sitzung session_01MCYpvsTg9cwVa1SwQZ39f3 archiviert, schalten sich die an sie gebundenen Erinnerungen ab (Beleg: trig_01PqoKbR… «Slot-Kontrolle» auto_disabled_session_gone 10.11.).
 # Prüfung (Verbesserungsrunde/Sitzungsbeginn): list_triggers (enabled true, recurring false) zählen und gegen diese Liste legen; fehlt eine oder steht ended_reason auto_disabled_session_gone, mit send_later neu anlegen (Text aus Quelle) und dem Betreiber eine Zeile melden.
-# Diese Liste enthält die erste Seite von list_triggers (24 Einträge); weitere Einmal-Erinnerungen (Seite 2: 05.01./14.12./15.12./20.12. u. a.) beim nächsten Abgleich ergänzen.
+# ACHTUNG: IDs wurden von Hand aus der Ausgabe übertragen und können Tippfehler tragen — der Abgleich läuft über Termin + Name, nicht über die ID.
+# Diese Liste enthält die erste Seite von list_triggers (23 Einträge); weitere Einmal-Erinnerungen (Seite 2: 05.01./14.12./15.12./20.12. u. a.) beim nächsten Abgleich ergänzen.
 # ID	termin_utc	name	quelle
 trig_01JZEjAgrmYPpqLGseDbPNc8	2027-01-28T07:30:00Z	AHV-Aufstellung Einnahmen/Ausgaben ab 01.01.2027 (Abgabe bis Fr 29.01.)	inventar erinnerungen_abdeckung_geprueft / ahv_aufstellung_2027_nachliefern
 trig_019VQahr7GnQk5bvFbpFjG7F	2027-01-05T09:30:00Z	OpenSEO Audit-Crawler-Signatur erneuern (läuft 08.01.2027 ab)	CLAUDE.md OpenSEO-Zeile
