@@ -1,21 +1,21 @@
-# Auswahl nachrüsten — scharf 2026-12-06 21:27 UTC
+# Auswahl nachrüsten — scharf 2026-12-06 22:28 UTC
 
-umgebaut: 3 · MANUELL: 509 · Fehler: 0
+umgebaut: 2 · MANUELL: 509 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Japanische Laterne – wasserfest & sonnenbeständig (`japanische-laterne-wasserfest-sonnenbestandig-628600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
+- Japanische Laterne – wasserfest & sonnenbeständig (`japanische-laterne-wasserfest-sonnenbestandig-628600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Aufbewahrungskorb aus Baumwollseil mit Löwenmuster (`aufbewahrungskorb-aus-baumwollseil-mit-lowenmu-620100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Künstliche Nägel «Pure Hand Drawing» (`kunstliche-nagel-pure-hand-drawing-613300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Katzenspielzeug mit Glocke, Feder und Korkball (`katzenspielzeug-mit-glocke-feder-und-korkball-614200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtsbaumdecke aus Vliesstoff 40 x 25 cm (`weihnachtsbaumdecke-aus-vliesstoff-40-x-25-cm-862464`): Titel verspricht «40 x», CJ führt 6 Einzelvarianten → Titel prüfen (Mensch)
 - Tischläufer mit Elch und Schneemann, 35 x 180 cm (`tischlaufer-mit-elch-und-schneemann-35-x-180-c-7cdb1a`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED-Weihnachtsstern zum Aufhängen · batteriebetrieben (`led-weihnachtsstern-zum-aufhangen-batteriebetr-600900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
 - Tischlampe Schmetterling 15 × 30 cm 8 W (`tischlampe-schmetterling-15-30-cm-8-w-609800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nachtlicht Cartoon Babyzimmer (`nachtlicht-cartoon-babyzimmer-a45769`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Grosse Deckenlampe – schlicht & modern (`grosse-deckenlampe-schlicht-modern-607680`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Küchenhacker aus 4116 Molybdän-Vanadium-Stahl (`kuchenhacker-aus-4116-molybdan-vanadium-stahl-694036`): CJ-variantSku passt nicht zum Bestell-Automaten: 'CJJJJTCF00871-Knife + sharpener'
 - Multifunktionale Bluetooth-Tischlampe mit Weckfunktion (`multifunktionale-bluetooth-tischlampe-mit-weck-953536`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Universal Presswasserhahn-Sprayer 360° drehbar (`universal-presswasserhahn-sprayer-360-drehbar-962368`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektronische Messlöffelwaage 300-500 g (`elektronische-messloffelwaage-300-500-g-400499`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

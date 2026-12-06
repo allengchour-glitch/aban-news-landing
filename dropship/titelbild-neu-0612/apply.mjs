@@ -20,7 +20,18 @@ export function pruefeJson(datei, text) {
   const i = text.indexOf('{'); if (i < 0) return datei + ': kein JSON-Objekt';
   try { JSON.parse(text.slice(i)); return null; } catch (e) { return datei + ': ' + String(e.message).slice(0, 120); }
 }
-export const erlaubt = (datei) => REIHENFOLGE.some(p => datei.startsWith(p)) && !datei.includes('..') && !datei.startsWith('/');
+/** Shopify prüft das Schema einer Section erst beim SPEICHERN (06.12.: «setting with id="lxh_freisteller" label is too long (max 70 characters)» — der erste LIVE-Lauf scheiterte erst am Server,
+ *  der Rückweg stellte alles selbsttätig her). Darum vorher selbst prüfen: Etiketten der Einstellungen (Section und Blöcke) höchstens 70 Zeichen; «t:»-Schlüssel zählen nicht. */
+export function pruefeSchema(datei, text) {
+  if (!/^(sections|blocks)\/.+\.liquid$/.test(datei)) return null;
+  const m = text.match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/); if (!m) return null;
+  let s; try { s = JSON.parse(m[1]); } catch (e) { return datei + ': Schema ist kein gültiges JSON (' + String(e.message).slice(0, 80) + ')'; }
+  const listen = [s.settings, ...(Array.isArray(s.blocks) ? s.blocks.map(b => b && b.settings) : [])].filter(Array.isArray);
+  const zu = [];
+  for (const l of listen) for (const e of l) if (e && typeof e.label === 'string' && !e.label.startsWith('t:') && e.label.length > 70) zu.push(`${e.id || e.type || '?'} (${e.label.length})`);
+  return zu.length ? `${datei}: Etikett über 70 Zeichen: ${zu.join(', ')}` : null;
+}
+export const erlaubt = (datei) =>REIHENFOLGE.some(p => datei.startsWith(p)) && !datei.includes('..') && !datei.startsWith('/');
 /** Plan je Datei: live = aktueller Live-Text oder null, vor = gesicherter Text oder null, neu = Ziel-Text. */
 export function planen(liste) {
   return liste.map(({ datei, live, vor, neu }) => {
@@ -71,6 +82,14 @@ function selbsttest() {
   const r = rueckwegPlan(['sections/a.liquid', 'locales/de.json'], ['sections/a.liquid', 'snippets/neu.liquid', 'locales/de.json']);
   t('Rückweg: zurückspielen in Reihenfolge', JSON.stringify(r.zurueckspielen) === JSON.stringify(['locales/de.json', 'sections/a.liquid']));
   t('Rückweg: nur Neues wird gelöscht', JSON.stringify(r.loeschen) === JSON.stringify(['snippets/neu.liquid']));
+  const sch = (settings, datei = 'sections/x.liquid', blocks) => pruefeSchema(datei, '{% schema %}' + JSON.stringify({ name: 'x', settings, ...(blocks ? { blocks } : {}) }) + '{% endschema %}');
+  t('Schema: kurzes Etikett → ok', sch([{ id: 'a', type: 'text', label: 'kurz' }]) === null);
+  t('Schema: Etikett mit genau 70 Zeichen → ok (Grenze)', sch([{ id: 'a', type: 'text', label: 'x'.repeat(70) }]) === null);
+  t('Schema: GEGENPROBE Etikett mit 71 Zeichen → gemeldet (der Fehler vom 06.12.)', /lxh_zu_lang \(71\)/.test(sch([{ id: 'lxh_zu_lang', type: 'text', label: 'x'.repeat(71) }]) || ''));
+  t('Schema: GEGENPROBE zu langes Etikett in einem Block → gemeldet', sch([], 'sections/x.liquid', [{ type: 'b', settings: [{ id: 'c', type: 'text', label: 'y'.repeat(71) }] }]) !== null);
+  t('Schema: langer «t:»-Schlüssel zählt nicht', sch([{ id: 'a', type: 'text', label: 't:' + 'k'.repeat(90) }]) === null);
+  t('Schema: kaputtes JSON im Schema → gemeldet', pruefeSchema('sections/x.liquid', '{% schema %}{"name":{% endschema %}') !== null);
+  t('Schema: Datei ohne Schema / Nicht-Section wird nicht geprüft', pruefeSchema('sections/x.liquid', '<p>x</p>') === null && sch([{ id: 'a', label: 'x'.repeat(99) }], 'snippets/x.liquid') === null);
   const rw = (o) => rueckwegPlanen([{ datei: 'sections/x.liquid', ...o }])[0].aktion;
   t('Rückweg je Datei: von neu/ geänderte Datei, live = neu → zurückspielen', rw({ live: 'b', vor: 'a', neu: 'b' }) === 'zurueckspielen');
   t('Rückweg je Datei: GEGENPROBE gesicherte, aber nie veränderte Datei (vor = neu) → unberührt', rw({ live: 'FREMD', vor: 'a', neu: 'a' }) === 'unberuehrt');
@@ -141,6 +160,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!namen.length) { console.error('neu/ ist leer'); process.exit(2); }
   const fj = namen.map(d => pruefeJson(d, neu[d])).filter(Boolean);
   if (fj.length) { console.error('JSON ungültig:', fj.join(' | ')); process.exit(2); }
+  const fs2 = namen.map(d => pruefeSchema(d, neu[d])).filter(Boolean);
+  if (fs2.length) { console.error('Schema ungültig:', fs2.join(' | ')); process.exit(2); }
   const lv = await lesen(namen.filter(d => true));
   const vorhanden = {}; // Dateien, die es live NICHT gibt, liefert die API gar nicht → null
   const plan = planen(namen.map(d => ({ datei: d, live: (d in lv) ? lv[d] : null, vor: (d in vor) ? vor[d] : null, neu: neu[d] })));
