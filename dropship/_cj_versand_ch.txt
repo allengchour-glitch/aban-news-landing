@@ -2047,3 +2047,13 @@ gid://shopify/Product/15450852786561	ok	Kabellose Bluetooth-Kopfhörer mit Noise
 gid://shopify/Product/15481713099137	nicht-versendbar	Oarmio Powerbank 20000 mAh
 gid://shopify/Product/15481775849857	nicht-versendbar	Magnetische Wireless Powerbank
 gid://shopify/Product/15481839780225	nicht-versendbar	PD66W Powerbank 20000 mAh mit Kabel
+gid://shopify/Product/15495081591169	ok	Faltbares 3-in-1 MagSafe-Ladegerät
+gid://shopify/Product/15495086670209	ok	RC Vogel Drohne – Ferngesteuerter Flugspass
+gid://shopify/Product/15503124332929	ok	3-in-1 Wireless Charger für Handy, Kopfhörer & Uhr
+gid://shopify/Product/15503259894145	ok	Outdoor Überwachungskamera mit WLAN
+gid://shopify/Product/16656790651271	ok	Quarzuhr mit magnetischem Kugelsystem
+gid://shopify/Product/16740778049927	ok	PVC Neon-LED-Board für Kaffee-Werbung
+gid://shopify/Product/15449129681281	ok	HD Mini Sportkamera
+gid://shopify/Product/15449401917825	ok	Kabelloses 6-in-1 Ladegerät
+gid://shopify/Product/15481692291457	ok	Sternenhimmel Projektor mit Musik und App
+gid://shopify/Product/15481712509313	nicht-versendbar	Ultradünne magnetische Powerbank mit Schnellladekabel
