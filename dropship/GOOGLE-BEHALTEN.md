@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-05 08:31 UTC
+# Google behalten — Stand 2026-12-06 04:45 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**193 Produkte sollen das Tag tragen** (Google-Besuch 193, Anlass 0) · neu 193 · weg 0 · nicht getaggt wegen Hausregel/Status 27 · Rückkehr offen (nicht auf Google, im Manifest): 86 · Trockenlauf
+**192 Produkte sollen das Tag tragen** (Google-Besuch 192, Anlass 0) · neu 192 · weg 0 · nicht getaggt wegen Hausregel/Status 29 · Rückkehr offen (nicht auf Google, im Manifest): 87 · Trockenlauf
 
 ## Meldungen
 
@@ -27,6 +27,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `lidschatten-deborah-n-05-bb265249`: nicht aktiv
 - `midikleid-mit-zopfmuster-und-blumenprint-600200`: Hausregel: Tag «auto-entwurf-0926»
 - `morgenstern-71-cm-fgabo73235`: nicht aktiv
+- `ozon-desinfektionsgerat-fur-den-haushalt-4b3520`: Hausregel: Tag «google-kanal-desinfektion»
 - `paul-hewitt-armband-r-23m-s0397548`: nicht aktiv
 - `pgm-golfschlager-holz-fur-damen-und-herren-604000`: nicht aktiv
 - `pilzsammel-taschen-set-421313`: nicht aktiv
@@ -34,6 +35,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `rotes-schaumstoff-flugzeug-mit-elektromotor-860418`: nicht aktiv
 - `rotlicht-therapie-gurt-fur-katzen-hunde-612900`: nicht aktiv
 - `schwingerhose-fgahb2887ml`: nicht aktiv
+- `seiden-satin-haarhaube-fur-die-nacht-205378`: nicht aktiv
 - `taiyaki-eisen-fur-waffeln-und-kuchen-7878a9`: Hausregel: Tag «sort-waffeleisen-sandwichmaker-toaster»
 - `turkis-ohrringe-fur-frauen-614800`: nicht aktiv
 - `waschmaschinen-untergestell-mit-rollen-2-stk-306370`: nicht aktiv
@@ -68,6 +70,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `gymnastikschuhe-fur-damen-601200`
 - `haarbursten-tasche-610700`
 - `halsband-mit-glocke-und-blumen-design-050368`
+- `handgemachte-press-on-nagel-im-gothic-stil-637800`
 - `handy-schutzfolie-mit-anime-stickern-968512`
 - `herren-clutch-aus-vollleder-634000`
 - `herren-hemd-mit-blumenprint-und-kurzarm-632200`
@@ -103,5 +106,4 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `nagelverlangerungs-gel-set-198336`
 - `new-minority-skateboard-schuhe-605200`
 - `personalisierbare-kopfhorer-a8ab40`
-- `pinguin-aromadiffusor-mit-duftolen-828288`
 
