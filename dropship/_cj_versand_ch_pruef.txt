@@ -14816,3 +14816,5 @@ kristall-lauflernschuhe-529344	1786334629369221120	16	9.29	ok	landeseite
 weiche-kinderschuhe-mit-klettverschluss-467328	1785959017278353408	16	8.92	ok	landeseite
 personalisierte-hundehalsband-615200	2512110511371615400	16	6.01	ok	landeseite
 saugnapf-tierkelle-verstellbar-601100	2503070229371601300	16	13.26	ok	landeseite
+okologisches-acryl-aquarium-5eae0c	06096E43-89A4-4507-B5C3-9C756C67607F	16	18.66	ok	landeseite
+automatischer-wifi-futternapf-fur-haustiere-623300	2502240211501623900	7	27.92	ok	landeseite

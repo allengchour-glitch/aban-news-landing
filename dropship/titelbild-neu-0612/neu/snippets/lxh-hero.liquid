@@ -1,0 +1,245 @@
+{%- comment -%}
+  snippets/lxh-hero.liquid — Titelbild «Dunkel und Licht» (Betreiber 06.12.2026 «weiter alles titelbild neu und besser machen»).
+  Aufruf: render-Tag mit den Argumenten settings (= section.settings) und locale_root (= lx_locale_root) in sections/luxe-edit-home.liquid; Einstellung hero_version
+  Ohne Video, ohne JavaScript; Bilder über image_url mit passender Breite; Produkte = Einstellung lxh_products (nur VERÖFFENTLICHTE erscheinen, ein
+  Entwurfs-Produkt fällt von selbst heraus). Texte: luxe_home.hero.* (de/fr/en). Rückweg: hero_version = alt oder apply.mjs ZURUECK=1.
+  CSS-Block unverändert aus dem geprüften Entwurf übernommen (SHA-256 ba7456eb089384b1…).
+{%- endcomment -%}
+<style>
+/* ===== LuxeStyle · Titelbild «Dunkel und Licht» · alle Klassen lxh- ===== */
+.lxh-hero{
+  /* Farben nur hier (Rahmen-Variablen --lx-cream/--lx-serif/--lx-sans bleiben die Basis; diese Zusatz-Tokens gehören ins Theme) */
+  --lxh-nacht-0:#130d09;--lxh-nacht:#17110d;--lxh-nacht-2:#21170f;--lxh-nacht-3:#33251a;   /* Espresso-Braun, dunkel→hell */
+  --lxh-gold:#e9d7ba;--lxh-gold-rgb:233,215,186;      /* Akzent auf Dunkel (Vorgabe) */
+  --lxh-gold-hell:#f8eed9;--lxh-leise:#d8cab2;         /* Zahl/Code · Zweittext */
+  --lxh-tinte:#2a2118;                                 /* Schrift auf hellem Gold */
+  --lxh-knopf-1:#f9efdb;--lxh-knopf-2:#e8d1a2;         /* Hauptknopf (Champagner) */
+  --lxh-papier-1:#fffaf0;--lxh-papier-2:#f1e4cc;--lxh-papier-3:#d9c4a0;  /* beleuchtete Karte */
+  --lxh-glut:226,178,104;--lxh-schein:255,228,176;--lxh-funke:255,240,205;
+  --lxh-regal:34px;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"kopf" "knopf" "info" "buehne" "alle";
+  margin:0 16px;padding:18px 18px 8px;
+  border-radius:24px;background:var(--lxh-nacht);color:var(--lx-cream);
+  box-shadow:inset 0 1px 0 rgba(var(--lxh-gold-rgb),.2);
+  font-family:var(--lx-sans);
+}
+.lxh-hero *,.lxh-hero *::before,.lxh-hero *::after{box-sizing:border-box}
+
+/* ---- Licht-Ebenen (nur Verläufe, kein Bild) ---- */
+.lxh-hero .lxh-licht{position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(circle at 89% 7%,rgba(var(--lxh-schein),.55) 0 1.6px,rgba(var(--lxh-schein),.17) 4px,rgba(var(--lxh-schein),.06) 9px,transparent 15px),
+    radial-gradient(80% 42% at 44% 79%,rgba(var(--lxh-glut),.34),rgba(var(--lxh-glut),.09) 55%,transparent 78%),
+    radial-gradient(135% 92% at 46% 42%,transparent 52%,rgba(0,0,0,.42)),
+    linear-gradient(168deg,var(--lxh-nacht-3) 0%,var(--lxh-nacht-2) 42%,var(--lxh-nacht-0) 100%)}
+.lxh-hero .lxh-kegel{position:absolute;inset:0 0 22% 0;z-index:-2;pointer-events:none;
+  background:conic-gradient(from 148deg at 44% -14%,rgba(var(--lxh-schein),0) 0deg,rgba(var(--lxh-schein),.05) 10deg,rgba(var(--lxh-schein),.13) 32deg,rgba(var(--lxh-schein),.05) 54deg,rgba(var(--lxh-schein),0) 64deg,transparent 360deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 50%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 50%,transparent 100%)}
+.lxh-hero .lxh-funkeln{position:absolute;inset:-14px -7% var(--lxh-regal) -7%;pointer-events:none}
+.lxh-hero .lxh-funkeln::before,.lxh-hero .lxh-funkeln::after{content:"";position:absolute;inset:0;background-repeat:no-repeat;
+  animation:lxh-funkeln 5.5s ease-in-out infinite alternate}
+.lxh-hero .lxh-funkeln::before{background-image:
+  radial-gradient(circle at 56% 14%,rgba(var(--lxh-funke),.95) 0 1.2px,transparent 2.6px),
+  radial-gradient(circle at 79% 10%,rgba(var(--lxh-funke),.8) 0 1px,transparent 2.3px),
+  radial-gradient(circle at 91% 27%,rgba(var(--lxh-funke),.85) 0 1.1px,transparent 2.4px),
+  radial-gradient(circle at 68% 31%,rgba(var(--lxh-funke),.7) 0 1px,transparent 2.2px),
+  radial-gradient(circle at 97% 45%,rgba(var(--lxh-funke),.75) 0 1px,transparent 2.2px),
+  radial-gradient(circle at 84% 41%,rgba(var(--lxh-funke),.8) 0 1.1px,transparent 2.4px)}
+.lxh-hero .lxh-funkeln::after{animation-duration:7.5s;animation-delay:-3s;background-image:
+  radial-gradient(circle at 63% 22%,rgba(var(--lxh-funke),.9) 0 1.1px,transparent 2.4px),
+  radial-gradient(circle at 87% 15%,rgba(var(--lxh-funke),.8) 0 1.2px,transparent 2.6px),
+  radial-gradient(circle at 74% 19%,rgba(var(--lxh-funke),.65) 0 1px,transparent 2.2px),
+  radial-gradient(circle at 94% 35%,rgba(var(--lxh-funke),.85) 0 1.1px,transparent 2.4px),
+  radial-gradient(circle at 59% 37%,rgba(var(--lxh-funke),.7) 0 1px,transparent 2.2px),
+  radial-gradient(circle at 76% 49%,rgba(var(--lxh-funke),.75) 0 1px,transparent 2.2px)}
+@keyframes lxh-funkeln{from{opacity:.2}to{opacity:1}}
+
+/* ---- Text ---- */
+.lxh-hero .lxh-kopf{grid-area:kopf;position:relative;z-index:1}
+.lxh-hero .lxh-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;
+  font:600 12px/1.3 var(--lx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lxh-gold)}
+.lxh-hero .lxh-eyebrow::before{content:"";flex:0 0 22px;height:1px;background:currentColor;opacity:.7}
+.lxh-hero .lxh-h1{margin:0 0 10px;font:400 clamp(30px,8.7vw,40px)/1.06 var(--lx-serif);letter-spacing:-.012em;color:var(--lx-cream)}
+.lxh-hero .lxh-z1,.lxh-hero .lxh-z2{display:block}
+.lxh-hero .lxh-z2{font-style:italic;color:var(--lxh-gold)}
+.lxh-hero .lxh-sub{display:none;margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--lxh-leise)}
+.lxh-hero .lxh-aktion{display:contents}
+.lxh-hero .lxh-knopf{grid-area:knopf;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;margin:0;padding:0 24px;border-radius:14px;
+  font:600 16px/1.2 var(--lx-sans);letter-spacing:.005em;color:var(--lxh-tinte);text-decoration:none;
+  background:linear-gradient(180deg,var(--lxh-knopf-1) 0%,var(--lxh-knopf-2) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 10px 26px -10px rgba(var(--lxh-glut),.7)}
+.lxh-hero .lxh-pfeil{width:18px;height:18px;stroke-width:2}
+.lxh-hero .lxh-link{grid-area:alle;position:relative;z-index:1;justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
+  font-size:15px;color:var(--lx-cream);text-decoration:underline;text-decoration-color:rgba(var(--lxh-gold-rgb),.55);text-underline-offset:5px}
+.lxh-hero .lxh-info{grid-area:info;position:relative;z-index:1;margin:13px 0 0;padding-top:12px;border-top:1px solid rgba(var(--lxh-gold-rgb),.2)}
+.lxh-hero .lxh-code{margin:0;font-size:13px;line-height:1.4;color:var(--lx-cream);text-wrap:balance}
+.lxh-hero .lxh-proz{color:var(--lxh-gold);font-weight:700}
+.lxh-hero .lxh-codewort{color:var(--lxh-gold-hell);font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.lxh-hero .lxh-vertrauen{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--lxh-leise)}
+.lxh-hero .lxh-vertrauen span{display:block}
+
+/* ---- Bühne: Bogenfenster auf einem Regal ---- */
+.lxh-hero .lxh-buehne{grid-area:buehne;position:relative;margin:16px 0 0;padding:0}
+.lxh-hero .lxh-reihe{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:3.5%}
+.lxh-hero .lxh-reihe>li{margin:0;padding:0;min-width:0}
+.lxh-hero .lxh-k1{flex:0 0 37%}.lxh-hero .lxh-k2{flex:0 0 30%}.lxh-hero .lxh-k3{flex:0 0 26%}.lxh-hero .lxh-k4{display:none}
+.lxh-hero .lxh-buehne::before{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(var(--lxh-regal) - 22px);height:46px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(var(--lxh-glut),.40),transparent 72%)}
+.lxh-hero .lxh-buehne::after{content:"";position:absolute;left:-3%;right:-3%;bottom:var(--lxh-regal);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--lxh-gold-rgb),.75) 12%,rgba(var(--lxh-gold-rgb),.75) 88%,transparent);
+  box-shadow:0 0 14px 1px rgba(var(--lxh-glut),.55)}
+.lxh-hero .lxh-karte{display:block;position:relative;color:inherit;text-decoration:none;border-radius:14px}
+.lxh-hero .lxh-karte::before{content:"";position:absolute;z-index:0;top:-5px;left:-5px;right:-5px;aspect-ratio:4/5;pointer-events:none;
+  border:1px solid rgba(var(--lxh-gold-rgb),.34);border-radius:50% 50% 14px 14px/40% 40% 14px 14px}
+.lxh-hero .lxh-bogen{display:block;position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;
+  border-radius:50% 50% 10px 10px/40% 40% 10px 10px;
+  background:radial-gradient(100% 80% at 50% 28%,var(--lxh-papier-1) 0,var(--lxh-papier-2) 58%,var(--lxh-papier-3) 100%);
+  box-shadow:0 0 0 1px rgba(var(--lxh-gold-rgb),.6),0 18px 32px -12px rgba(0,0,0,.7),0 0 38px -4px rgba(var(--lxh-glut),.38)}
+.lxh-hero .lxh-bogen::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 24px rgba(52,30,8,.30),inset 0 10px 18px -10px rgba(255,244,222,.45)}
+.lxh-hero .lxh-bogen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lxh-hero .lxh-frei img{object-fit:contain;mix-blend-mode:multiply}
+.lxh-hero .lxh-preis{display:block;height:var(--lxh-regal);padding-top:11px;text-align:center;white-space:nowrap;
+  font:600 12.5px/1.2 var(--lx-sans);letter-spacing:.01em;color:var(--lxh-gold-hell)}
+.lxh-hero .lxh-ab{font-weight:400;color:var(--lxh-leise)}
+
+.lxh-hero a:focus-visible{outline:3px solid var(--lxh-gold);outline-offset:4px}
+.lxh-hero .lxh-karte:focus-visible{outline-offset:9px}
+@media (hover:hover){
+  .lxh-hero .lxh-karte{transition:transform .35s ease}
+  .lxh-hero .lxh-karte:hover{transform:translateY(-4px)}
+}
+
+/* ---- kurze Handys (360×640, 375×667): Produkte vor Gutschein/Vertrauen ---- */
+@media (max-width:599px) and (max-height:700px){
+  .lxh-hero{grid-template-areas:"kopf" "knopf" "buehne" "info" "alle"}
+  .lxh-hero .lxh-buehne{margin-top:18px}
+  .lxh-hero .lxh-info{margin-top:14px}
+}
+/* hohe Handys: Zusatzzeile zeigen */
+@media (max-width:599px) and (min-height:900px){
+  .lxh-hero .lxh-sub{display:block}
+}
+
+/* ---- Tablet ---- */
+@media (min-width:600px){
+  .lxh-hero{margin:0 24px;padding:34px 34px 20px;border-radius:28px;
+    grid-template-areas:"kopf" "aktion" "info" "buehne"}
+  .lxh-hero .lxh-h1{font-size:50px}
+  .lxh-hero .lxh-sub{display:block;font-size:17px}
+  .lxh-hero .lxh-aktion{grid-area:aktion;display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;position:relative;z-index:1}
+  .lxh-hero .lxh-knopf{min-width:260px}
+  .lxh-hero .lxh-link{justify-self:auto}
+  .lxh-hero .lxh-info{margin-top:18px;padding-top:14px;max-width:560px}
+  .lxh-hero .lxh-code{font-size:14px}
+  .lxh-hero .lxh-vertrauen{font-size:13px}
+  .lxh-hero .lxh-buehne{margin-top:30px}
+  .lxh-hero .lxh-funkeln{inset:-26px -6% var(--lxh-regal) -6%}
+  .lxh-hero .lxh-k1{flex-basis:31%}.lxh-hero .lxh-k2{flex-basis:25%}.lxh-hero .lxh-k3{flex-basis:21%}.lxh-hero .lxh-k4{display:block;flex-basis:17%}
+  .lxh-hero .lxh-reihe{gap:2.4%}
+  .lxh-hero .lxh-preis{font-size:13.5px}
+}
+/* ---- Desktop ---- */
+@media (min-width:900px){
+  .lxh-hero{margin:0 43px;padding:52px 52px 40px 64px;border-radius:28px;min-height:560px;align-content:center;column-gap:24px;
+    grid-template-columns:minmax(0,4.3fr) minmax(0,6.9fr);
+    grid-template-areas:"kopf buehne" "aktion buehne" "info buehne"}
+  .lxh-hero .lxh-kegel{background:conic-gradient(from 148deg at 72% -14%,rgba(var(--lxh-schein),0) 0deg,rgba(var(--lxh-schein),.05) 10deg,rgba(var(--lxh-schein),.14) 32deg,rgba(var(--lxh-schein),.05) 54deg,rgba(var(--lxh-schein),0) 64deg,transparent 360deg)}
+  .lxh-hero .lxh-eyebrow{font-size:12.5px;margin-bottom:14px}
+  .lxh-hero .lxh-h1{font-size:clamp(52px,4.6vw,68px);margin-bottom:16px}
+  .lxh-hero .lxh-sub{font-size:18px;margin-bottom:26px}
+  .lxh-hero .lxh-knopf{min-height:56px;font-size:17px;padding:0 28px;min-width:0}
+  .lxh-hero .lxh-link{font-size:16px}
+  .lxh-hero .lxh-info{margin-top:26px;padding-top:16px;max-width:470px}
+  .lxh-hero .lxh-buehne{align-self:center;justify-self:center;width:100%;max-width:880px;margin:0;--lxh-regal:42px}
+  .lxh-hero .lxh-bogen{aspect-ratio:3/4;border-radius:50% 50% 12px 12px/37.5% 37.5% 12px 12px}
+  .lxh-hero .lxh-karte::before{aspect-ratio:3/4;border-radius:50% 50% 16px 16px/37.5% 37.5% 16px 16px}
+  .lxh-hero .lxh-funkeln{inset:-120px -5% var(--lxh-regal) -5%}
+  .lxh-hero .lxh-preis{padding-top:13px;font-size:14.5px}
+  .lxh-hero .lxh-k1{flex-basis:33%}.lxh-hero .lxh-k2{flex-basis:26%}.lxh-hero .lxh-k3{flex-basis:20.5%}.lxh-hero .lxh-k4{flex-basis:15%}
+  .lxh-hero .lxh-reihe{gap:1.8%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .lxh-hero .lxh-funkeln::before,.lxh-hero .lxh-funkeln::after{animation:none;opacity:.55}
+  .lxh-hero .lxh-karte{transition:none}
+}
+</style>
+{%- liquid
+  assign lxh_loc = locale_root | default: '/'
+  assign lxh_geschenke = lxh_loc | append: 'collections/geschenke-unter-50-franken'
+  assign lxh_alle = pages['alle-kategorien'].url
+  assign lxh_produkte = settings.lxh_products
+  assign lxh_anzahl = lxh_produkte | size
+-%}
+<section data-hero class="lxh-hero" aria-labelledby="lxh-h1">
+  <div class="lxh-licht" aria-hidden="true"></div>
+  <div class="lxh-kegel" aria-hidden="true"></div>
+
+  <div class="lxh-kopf">
+    <p class="lxh-eyebrow">{{ 'luxe_home.sch_nes_f_r_deinen_alltag_14a23' | t }}</p>
+    <h1 class="lxh-h1" id="lxh-h1"><span class="lxh-z1">{{ 'luxe_home.hero.heading_first' | t }}</span> <span class="lxh-z2">{{ 'luxe_home.hero.heading_second' | t }}</span></h1>
+    <p class="lxh-sub">{{ 'luxe_home.hero.sub' | t }}</p>
+  </div>
+
+  <div class="lxh-aktion">
+    <a class="lxh-knopf" data-cta href="{{ lxh_geschenke }}">{{ 'luxe_home.hero.cta_gifts' | t }}
+      <svg class="lxh-pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="lxh-link" href="{{ lxh_alle }}">{{ 'luxe_home.hero.categories' | t }}</a>
+  </div>
+
+  <div class="lxh-info">
+    <p class="lxh-code"><b class="lxh-proz">–10&nbsp;%</b> {{ 'luxe_home.hero.code_text' | t }} <b class="lxh-codewort" translate="no">WELCOME10</b></p>
+    <p class="lxh-vertrauen"><span>{{ 'luxe_home.hero.trust_1' | t }}</span> <span>{{ 'luxe_home.hero.trust_2' | t }}</span></p>
+  </div>
+
+  {%- if lxh_anzahl >= 3 -%}
+  <div class="lxh-buehne">
+    <div class="lxh-funkeln" aria-hidden="true"></div>
+    <ul class="lxh-reihe" aria-label="{{ 'luxe_home.hero.products_label' | t | escape }}">
+      {%- for p in lxh_produkte limit: 4 -%}
+        {%- liquid
+          assign lxh_nr = forloop.index
+          case lxh_nr
+            when 1
+              assign lxh_sizes = '(min-width:900px) 390px, (min-width:600px) 260px, 170px'
+              assign lxh_breite = 480
+              assign lxh_widths = '240, 320, 480'
+            when 2
+              assign lxh_sizes = '(min-width:900px) 240px, (min-width:600px) 200px, 120px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+            when 3
+              assign lxh_sizes = '(min-width:900px) 200px, (min-width:600px) 170px, 100px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+            else
+              assign lxh_sizes = '(min-width:900px) 190px, 130px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+          endcase
+          assign lxh_frei = false
+          if settings.lxh_freisteller contains p.handle
+            assign lxh_frei = true
+          endif
+        -%}
+        <li class="lxh-k{{ lxh_nr }}"><a class="lxh-karte" href="{{ p.url }}">
+          <span class="lxh-bogen{% if lxh_frei %} lxh-frei{% endif %}">
+            {%- if p.featured_image -%}
+              {%- if lxh_nr == 1 -%}
+                {{ p.featured_image | image_url: width: lxh_breite | image_tag: widths: lxh_widths, sizes: lxh_sizes, alt: p.title, loading: 'eager', fetchpriority: 'high' }}
+              {%- else -%}
+                {{ p.featured_image | image_url: width: lxh_breite | image_tag: widths: lxh_widths, sizes: lxh_sizes, alt: p.title, loading: 'lazy', decoding: 'async' }}
+              {%- endif -%}
+            {%- endif -%}
+          </span>
+          <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}{{ p.price | money }}</span></a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  {%- endif -%}
+</section>

@@ -2168,3 +2168,5 @@ gid://shopify/Product/15506241880449	ok	D18 Smartwatch mit Farbdisplay
 gid://shopify/Product/15450850427265	ok	Magnetisches 3-in-1 Ladekabel (540° drehbar)
 gid://shopify/Product/15500984844673	ok	T100 Kabelloses Ladegerät mit Ständer
 gid://shopify/Product/15500999197057	nicht-versendbar	DIY Powerbank für 2x 18650 Akkus
+gid://shopify/Product/15451639251329	ok	FPV-Monitor 4,3 Zoll mit DVR
+gid://shopify/Product/15454351720833	ok	Mittelrahmen-Abdeckung für DJI Mavic Air 2
