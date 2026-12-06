@@ -53180,3 +53180,5 @@ gid://shopify/Product/16612778377607	ok
 gid://shopify/Product/16612778443143	ok
 gid://shopify/Product/15447935779201	bei-cj-weg	CJ-CJWZ278253401AZ	via-varianten-wache-2026-12-06
 gid://shopify/Product/15447958192513	bei-cj-weg	CJ-CJYD273472402BY	via-varianten-wache-2026-12-06
+gid://shopify/Product/15447976739201	bei-cj-weg	CJ-CJLS296611001AZ	via-varianten-wache-2026-12-06
+gid://shopify/Product/15447976935809	bei-cj-weg	CJ-CJWC296606301AZ	via-varianten-wache-2026-12-06
