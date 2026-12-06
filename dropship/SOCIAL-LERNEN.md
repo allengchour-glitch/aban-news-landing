@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-06 11:02 UTC
+# Social-Lernen — Stand 2026-12-06 17:07 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pinterest 466 · Facebook-Reels 105 · YouTube 94 → **720 Inhalte**; 4 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pinterest 467 · Facebook-Reels 105 · YouTube 94 → **721 Inhalte**; 4 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -12,14 +12,14 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.40 | 1.29 | ja |
 | gadget | 48 | 1.26 | 1.03 | ja |
-| kinder | 30 | 1.23 | 1.02 | ja |
+| kinder | 30 | 1.23 | 1.01 | ja |
 | mode | 120 | 1.22 | 1.00 | ja |
 | haustier | 59 | 1.18 | 1.01 | ja |
 | fitness | 21 | 1.11 | 1.05 | ja |
-| allgemein | 169 | 1.04 | 1.01 | ja |
+| allgemein | 170 | 1.04 | 1.00 | ja |
 | kueche | 52 | 1.02 | 0.99 | ja |
-| home | 160 | 0.97 | 0.97 | ja |
-| schmuck | 33 | 0.96 | 1.00 | ja |
+| home | 160 | 0.97 | 0.98 | ja |
+| schmuck | 33 | 0.95 | 1.00 | ja |
 
 ### Hooks
 
@@ -56,7 +56,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 54 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 15 | 1.22 | 0.89 | ja |
+| pinterest 15–18 | 16 | 1.21 | 0.94 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
@@ -92,17 +92,17 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | #haarspange | 3 | 1.50 | 1.38 | ja |
 | #keks | 3 | 1.50 | 1.38 | ja |
 | #technik | 33 | 1.47 | 1.09 | ja |
-| #kochenmitliebe | 10 | 1.45 | 1.32 | ja |
+| #kochenmitliebe | 10 | 1.46 | 1.32 | ja |
 | #luftbefeuchter | 8 | 1.37 | 1.63 | ja |
 | #gadgets | 41 | 1.36 | 1.09 | ja |
 | #wichtelgeschenk | 7 | 1.35 | 1.31 | ja |
-| #rucksack | 4 | 1.34 | 1.09 | ja |
+| #hundeliebe | 12 | 1.34 | 1.00 | ja |
 | #ootd | 20 | 1.34 | 1.10 | ja |
-| #hundeliebe | 12 | 1.33 | 1.00 | ja |
+| #rucksack | 4 | 1.33 | 1.09 | ja |
 | #outdoor | 4 | 1.30 | 1.14 | ja |
+| #haustiere | 35 | 1.29 | 1.00 | ja |
 | #küchengadget | 5 | 1.29 | 1.20 | ja |
 | #knoblauch | 5 | 1.29 | 1.20 | ja |
-| #haustiere | 35 | 1.29 | 1.00 | ja |
 | #pflege | 18 | 1.27 | 1.10 | ja |
 | #tierliebe | 38 | 1.26 | 1.01 | ja |
 | #nachtlicht | 9 | 1.25 | 1.05 | ja |
@@ -111,11 +111,11 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | #wasserwellenlampe | 4 | 1.22 | 1.17 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
 | #wohnideen | 28 | 1.22 | 1.19 | ja |
+| #stimmungslicht | 11 | 1.21 | 1.00 | ja |
 | #wohnaccessoires | 4 | 1.21 | 1.24 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
 | #traktor | 3 | 1.21 | 1.09 | ja |
 | #fundstück | 118 | 1.21 | 1.00 | ja |
-| #stimmungslicht | 11 | 1.21 | 1.00 | ja |
 | #weihnachtsbaum | 4 | 1.20 | 1.34 | ja |
 | #fashionschweiz | 54 | 1.19 | 1.00 | ja |
 | #swissstyle | 165 | 1.19 | 1.00 | ja |
@@ -123,10 +123,10 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | #ledlicht | 10 | 1.19 | 1.26 | ja |
 | #smartwatch | 4 | 1.18 | 1.17 | ja |
 | #zirkonia | 4 | 1.17 | 1.17 | ja |
-| #shoppingschweiz | 113 | 1.17 | 1.00 | ja |
+| #shoppingschweiz | 113 | 1.16 | 1.00 | ja |
 | #onlineshopping | 122 | 1.16 | 1.00 | ja |
 | #katze | 10 | 1.15 | 1.06 | ja |
-| #küchenhelfer | 22 | 1.14 | 1.01 | ja |
+| #küchenhelfer | 22 | 1.15 | 1.01 | ja |
 | #gemuesehobel | 5 | 1.14 | 1.40 | ja |
 | #kuechenhelfer | 5 | 1.14 | 1.40 | ja |
 | #sneaker | 4 | 1.14 | 1.38 | ja |
@@ -134,7 +134,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | #lederarmband | 7 | 1.13 | 1.19 | ja |
 | #hufeisenarmband | 7 | 1.13 | 1.19 | ja |
 | #alltag | 121 | 1.13 | 1.00 | ja |
-| #zuhause | 58 | 1.13 | 1.00 | ja |
+| #zuhause | 58 | 1.12 | 1.00 | ja |
 | #homedecor | 51 | 1.12 | 1.00 | ja |
 | #zürich | 177 | 1.12 | 1.00 | ja |
 
@@ -167,14 +167,14 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 |---|---:|---:|---:|---|
 | beauty | 28 | 1.40 | 1.29 | ja |
 | gadget | 48 | 1.26 | 1.03 | ja |
-| kinder | 30 | 1.23 | 1.02 | ja |
+| kinder | 30 | 1.23 | 1.01 | ja |
 | mode | 120 | 1.22 | 1.00 | ja |
 | haustier | 59 | 1.18 | 1.01 | ja |
 | fitness | 21 | 1.11 | 1.05 | ja |
-| allgemein | 169 | 1.04 | 1.01 | ja |
+| allgemein | 170 | 1.04 | 1.00 | ja |
 | kueche | 52 | 1.02 | 0.99 | ja |
-| home | 160 | 0.97 | 0.97 | ja |
-| schmuck | 33 | 0.96 | 1.00 | ja |
+| home | 160 | 0.97 | 0.98 | ja |
+| schmuck | 33 | 0.95 | 1.00 | ja |
 
 ### Zeitfenster (Schweizer Zeit, je Kanal)
 
@@ -190,7 +190,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 54 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 15 | 1.22 | 0.89 | ja |
+| pinterest 15–18 | 16 | 1.21 | 0.94 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
@@ -296,7 +296,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 164 · Pi
 | tiktok reel | 164 | 268 |
 | facebook reel | 105 | 13 |
 | youtube reel | 94 | 97.5 |
-| pinterest pin | 368 | 3 |
+| pinterest pin | 369 | 3 |
 | pinterest pin-video | 98 | 2 |
 
 ## Stärkste 5 (gegen den eigenen Kanal-Median)

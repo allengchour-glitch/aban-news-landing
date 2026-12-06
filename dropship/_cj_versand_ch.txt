@@ -2109,3 +2109,17 @@ gid://shopify/Product/15495408812417	ok	Controller mit Powerbank-Funktion
 gid://shopify/Product/15496264188289	ok	Kabelloses Ladegerät für Möbel, versteckt
 gid://shopify/Product/15500262146433	ok	Bluetooth Kopfhörer-Ladestation
 gid://shopify/Product/15500282659201	ok	Kabelloses Ladegerät für Smartphone, vertikal
+gid://shopify/Product/15512283152769	ok	Magnetische Metall-Pinnnadeln
+gid://shopify/Product/16603303969159	ok	USB Sternprojektor mit austauschbaren Filmscheiben
+gid://shopify/Product/16749721911687	ok	Teleskopische Lupe mit 4 LED-Lichtern – Desktop-Lupe
+gid://shopify/Product/15447561929089	nicht-versendbar	USB C Schnellladegerät-Set für Android (2 Stück)
+gid://shopify/Product/15447571104129	ok	Wiederaufladbares Batterie-Set Nr. 5 & Nr. 7
+gid://shopify/Product/15449596526977	ok	Elektronische Sportuhr mit LED-Display
+gid://shopify/Product/15449825771905	ok	Schnellladegerät
+gid://shopify/Product/15454001561985	ok	Drehfadenhalter mit Magnet
+gid://shopify/Product/15454192959873	ok	Wi-Fi LED-Steuerung für RGB-LEDs
+gid://shopify/Product/15454193254785	ok	Signaldetektor gegen Wanzen und Kameras
+gid://shopify/Product/15481839321473	ok	Bluetooth Audio Outdoor Ladestation
+gid://shopify/Product/15482000343425	ok	AI-Übersetzungs-Kopfhörer mit Geräuschunterdrückung
+gid://shopify/Product/15495320666497	ok	Kabelloses Desktop-Ladegerät für Smartphones
+gid://shopify/Product/15496516239745	ok	Schnellladegerät 15W
