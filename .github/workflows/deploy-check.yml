@@ -67,7 +67,9 @@ jobs:
         run: python3 automation/lauf_bilanz_test.py
 
       - name: Workflow-Härtung prüfen
-        run: python3 automation/workflow_haertung_test.py
+        run: |
+          python3 -m pip install --quiet 'pyyaml==6.0.2'
+          python3 automation/workflow_haertung_test.py
 
       - name: Geänderte HTML-Dateien bestimmen
         id: html
