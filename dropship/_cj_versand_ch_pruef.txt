@@ -14093,3 +14093,15 @@ kabelloser-glattungskamm-mit-anionen-portabel-611600	2504021035321611800	7	9.63	
 32-mm-drei-in-eins-haarstyler-605300	2503150148031606200	7	20.10	ok	landeseite
 mini-lockenwickler-613400	2503140719561613600	7	10.45	ok	landeseite
 stahlbox-set-4er-set-aus-edelstahl-1-2-liter-637400	2607130121451638100	11	34.29	ok	landeseite
+porzellan-teller-606600	2505200958591607100	16	16.09	ok	landeseite
+drohne-mit-doppelkamera-435712	1773541386931933184	0	-	KEINE CH-Option → DRAFT	landeseite
+s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408	1768932135710232576	0	-	KEINE CH-Option → DRAFT	landeseite
+faltbare-hd-drohne-mit-hinderniserkennung-692992	1746059232757161984	0	-	KEINE CH-Option → DRAFT	landeseite
+hd-quadcopter-mit-fernsteuerung-hindernisverme-355840	1736309792907464704	0	-	KEINE CH-Option → DRAFT	landeseite
+flugroboter-mit-hindernisvermeidung-973632	1731624055981219840	0	-	KEINE CH-Option → DRAFT	landeseite
+rollendes-kamera-drohne-fur-kinder-555712	1730164781912436736	0	-	KEINE CH-Option → DRAFT	landeseite
+kinder-drohne-mit-doppelfoto-hochflug-712960	1727271733364793344	0	-	KEINE CH-Option → DRAFT	landeseite
+warme-lauflernschuhe-mit-grippsohlen-626800	2409210931321627000	16	6.48	ok	landeseite
+sommer-eva-sandalen-in-einheitsfarben-623600	2408130205111623800	16	8.54	ok	landeseite
+kinder-sandalen-mit-bar-print-weiche-sohle-kle-628100	2408130153241628300	16	7.99	ok	landeseite
+kinder-laufschuhe-weiche-sohle-rutschsicher-628600	2408060620321628800	16	11.31	ok	landeseite
