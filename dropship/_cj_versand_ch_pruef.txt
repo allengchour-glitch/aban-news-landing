@@ -14598,3 +14598,4 @@ damenblau-arbeitshose-aus-baumwoll-mischung-ge-639500	2605280539431630000	16	12.
 damen-leggings-hochtaillierte-dick-klassische-614900	2510221100311615000	16	8.35	ok	landeseite
 damen-yogahose-mit-hohenwirkung-623200	2510220848541623500	16	9.10	ok	landeseite
 herrenuhr-aus-holz-625700	2607150408051626700	7	5.73	ok	landeseite
+elegante-kettenuhr-604000	2607150338341604600	7	6.10	ok	landeseite
