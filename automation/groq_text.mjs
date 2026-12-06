@@ -428,7 +428,12 @@ async function kimiText(prompt) {
     if (a.fehler) { kimiSperren(a.fehler); return null; }
     const falsch = erfundeneZahlen(a.o, quelle);
     if (!falsch.length) return a.o;
-    kimiBuchen(Date.now(), 0, null, 'erfundene-zahlen:' + falsch.join(','));
+    // Diagnose: Produktname (50 Zeichen) und die Stelle im Text — sind es Fehlalarme (abgeleitete Zahlen, Grössenreihen) oder echte Erfindungen?
+    const kennung = (/Name \(EN\): ([^\n]{0,50})/.exec(quelle) || [])[1] || '';
+    const klar = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const text = klar(a.o.title) + ' ¶ ' + klar(a.o.html), ix = text.indexOf(falsch[0]);
+    const kontext = ix >= 0 ? text.slice(Math.max(0, ix - 28), ix + falsch[0].length + 20) : '';
+    kimiBuchen(Date.now(), 0, null, (versuch ? 'verworfen-zahlen:' : 'erfundene-zahlen:') + falsch.join(',') + ' | ' + kennung.replace(/\s+/g, ' ') + ' | …' + kontext + '…');
     p = prompt + zahlenHinweis(falsch);
   }
   return null;      // auch die zweite Fassung erfindet Zahlen (oder kein JSON) → das Produkt wird verworfen, nicht mit einer unbelegten Angabe angelegt

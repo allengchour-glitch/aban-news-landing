@@ -1821,3 +1821,5 @@ gid://shopify/Product/15524004594049	ok	Smartwatch P20 mit Gesundheitsfunktionen
 gid://shopify/Product/15524361372033	ok	Sport-Smartwatch mit Temperatur- und Pulsmessung
 gid://shopify/Product/15525513986433	ok	C80 Mini-Heimprojektor 720p
 gid://shopify/Product/16638820450695	ok	Smartwatch GPS Herzfrequenz Outdoor
+gid://shopify/Product/15454198071681	ok	Nachtsicht-Turkamera
+gid://shopify/Product/15481081594241	ok	Magnetische Handy-Kamerahilfe MOCA ARCO

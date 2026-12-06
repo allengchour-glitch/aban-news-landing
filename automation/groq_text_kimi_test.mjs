@@ -187,12 +187,13 @@ const r = await m.textErzeugen(P);
 const log = zeilen(process.env.KIMI_LOG_DATEI);
 console.log(JSON.stringify({ modell: r && r._modell, html: r && r.html, n: calls.kimi.length, hinweis: /2032/.test(calls.kimi[1].body.messages[0].content) && /ACHTUNG/.test(calls.kimi[1].body.messages[0].content), erste: /ACHTUNG/.test(calls.kimi[0].body.messages[0].content), log: log.map(z => z.split('\\t').pop()) }));`);
   pruefe('8 erste Fassung erfindet 2032 → zweite mit Hinweis wird genommen', [t.out?.modell, /CR2032/.test(t.out?.html || ''), t.out?.n, t.out?.hinweis, t.out?.erste], ['kimi', false, 2, true, false]);
-  pruefe('8 Log: bezahlter Aufruf, Vermerk der erfundenen Zahl, bezahlte Wiederholung', t.out?.log, ['ok', 'erfundene-zahlen:2032', 'ok']);
+  pruefe('8 Log: bezahlter Aufruf, Vermerk der erfundenen Zahl samt Produktname und Textstelle, bezahlte Wiederholung', [t.out?.log?.length, t.out?.log?.[0], /^erfundene-zahlen:2032 \| Garage Remote 300-390MHz \| ….*CR2032-Knopfzelle.*…$/.test(t.out?.log?.[1] || ''), t.out?.log?.[2]], [3, 'ok', true, 'ok']);
   const t2 = lauf({ ...K5, ...DS, ...KIMI }, KOPF + `
 kimiPlan = () => KIMI_OK(ERFUNDEN);
 const r = await m.textErzeugen(P);
-console.log(JSON.stringify({ r, n: calls.kimi.length, sperre: lies(process.env.KIMI_SPERRE_DATEI)?.grund || null }));`);
+console.log(JSON.stringify({ r, n: calls.kimi.length, sperre: lies(process.env.KIMI_SPERRE_DATEI)?.grund || null, log: zeilen(process.env.KIMI_LOG_DATEI).map(z => z.split('\\t').pop()) }));`);
   pruefe('8 beide Fassungen erfinden → verworfen, keine dritte Anfrage, keine Sperre', [t2.out?.r, t2.out?.n, t2.out?.sperre], [null, 2, null]);
+  pruefe('8 Log: zweite Fassung erfindet wieder → «verworfen-zahlen»', [t2.out?.log?.length, t2.out?.log?.[0], /^erfundene-zahlen:2032 \|/.test(t2.out?.log?.[1] || ''), t2.out?.log?.[2], /^verworfen-zahlen:2032 \| Garage Remote 300-390MHz \| ….*CR2032.*…$/.test(t2.out?.log?.[3] || '')], [4, 'ok', true, 'ok', true]);
   const t3 = lauf({ ...K5, ...DS, ...KIMI }, KOPF + `
 kimiPlan = () => KIMI_OK(JSON.stringify({ title: 'Fernbedienung', html: '<p>12 mA bei 3 V.</p>' }));
 const r = await m.textErzeugen(P);

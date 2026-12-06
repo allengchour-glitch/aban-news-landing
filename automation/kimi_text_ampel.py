@@ -30,7 +30,7 @@ def stand(jetzt=None, log=None, sperre=None, hat_schluessel=None, tag_max=None, 
     tag_max = _zahl("KIMI_TAG_MAX_USD", 1.0) if tag_max is None else tag_max
     boden = _zahl("KIMI_MIN_GUTHABEN_USD", 8.0) if boden is None else boden
     tag = datetime.datetime.utcfromtimestamp(jetzt).strftime("%Y-%m-%d")
-    usd, n, erfunden = 0.0, 0, 0
+    usd, n, erfunden, verworfen = 0.0, 0, 0, 0
     try:
         for z in open(log, encoding="utf-8"):
             sp = z.rstrip("\n").split("\t")
@@ -44,6 +44,8 @@ def stand(jetzt=None, log=None, sperre=None, hat_schluessel=None, tag_max=None, 
                 n += 1
             elif sp[6].startswith("erfundene-zahlen"):
                 erfunden += 1
+            elif sp[6].startswith("verworfen-zahlen"):
+                verworfen += 1
     except OSError:
         pass
     s = {}
@@ -55,7 +57,7 @@ def stand(jetzt=None, log=None, sperre=None, hat_schluessel=None, tag_max=None, 
     gesetzt = float(s.get("gesetzt") or 0) / 1000
     aktiv = jetzt < bis <= jetzt + 8 * 3600 and not gesetzt > jetzt + 120      # wie kimiSperreLesen() im Modul: unplausibel = keine Sperre
     guth = s.get("guthaben")
-    return dict(hat=hat, usd=usd, n=n, erfunden=erfunden, tag_max=tag_max, boden=boden, sperre=(s.get("grund"), bis) if aktiv else None,
+    return dict(hat=hat, usd=usd, n=n, erfunden=erfunden, verworfen=verworfen, tag_max=tag_max, boden=boden, sperre=(s.get("grund"), bis) if aktiv else None,
                 guthaben=float(guth) if isinstance(guth, (int, float)) else None)
 
 
@@ -63,8 +65,8 @@ def zeile(st):
     if not st["hat"]:
         return "KIMI-TEXT: aus (kein KIMI_API_KEY) — Textkette endet bei Groq/Gemini/DeepSeek"
     teile = [f"heute ${st['usd']:.2f} von ${st['tag_max']:.2f} · {st['n']} Texte"]
-    if st["erfunden"]:
-        teile.append(f"{st['erfunden']}× erfundene Zahl bemerkt (Wiederholung/verworfen)")
+    if st["erfunden"] or st["verworfen"]:
+        teile.append(f"{st['erfunden']}× erfundene Zahl bemerkt, {st['verworfen']} Produkte deshalb verworfen")
     if st["guthaben"] is not None:
         teile.append(f"Guthaben ${st['guthaben']:.2f} (Boden ${st['boden']:.0f})")
     warn = False
@@ -92,10 +94,10 @@ def selbsttest():
     gestern = datetime.datetime.utcfromtimestamp(jetzt - 86400).strftime("%Y-%m-%dT12:00:00.000Z")
     with tempfile.TemporaryDirectory() as d:
         log, sp = os.path.join(d, "log.tsv"), os.path.join(d, "sperre.json")
-        open(log, "w").write(f"{gestern}\t5.000000\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.001352\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.001352\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.000000\t\t\t\tkimi-k2.6\terfundene-zahlen:2032\n")
+        open(log, "w").write(f"{gestern}\t5.000000\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.001352\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.001352\t2200\t2048\t220\tkimi-k2.6\tok\n{heute}\t0.000000\t\t\t\tkimi-k2.6\terfundene-zahlen:2032 | Remote\n{heute}\t0.000000\t\t\t\tkimi-k2.6\tverworfen-zahlen:2032 | Remote\n")
         st = stand(jetzt, log, sp, True, 1.0, 8.0)
         pruefe("zählt nur heute (gestern 5 USD nicht)", (round(st["usd"], 6), st["n"], st["erfunden"]), (0.002704, 2, 1))
-        pruefe("Zeile ohne Sperre", zeile(st), "KIMI-TEXT: heute $0.00 von $1.00 · 2 Texte · 1× erfundene Zahl bemerkt (Wiederholung/verworfen)")
+        pruefe("Zeile ohne Sperre", zeile(st), "KIMI-TEXT: heute $0.00 von $1.00 · 2 Texte · 1× erfundene Zahl bemerkt, 1 Produkte deshalb verworfen")
         pruefe("ohne Schlüssel", zeile(stand(jetzt, log, sp, False, 1.0, 8.0)).startswith("KIMI-TEXT: aus"), True)
         open(sp, "w").write(json.dumps({"bis": (jetzt + 3000) * 1000, "gesetzt": jetzt * 1000, "grund": "boden", "guthaben": 7.6}))
         z = zeile(stand(jetzt, log, sp, True, 1.0, 8.0))

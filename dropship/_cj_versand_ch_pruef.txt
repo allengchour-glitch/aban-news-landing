@@ -14544,3 +14544,4 @@ drohne-mit-3-kameras-flugstabilitat-935616	1740572707667845120	0	-	KEINE CH-Opti
 hindernisvermeidender-aufklarungshelikopter-969856	1738805628522467328	7	12.09	ok	landeseite
 dunn-transparente-seidenstrumpfhose-casual-und-600600	2607150225411601300	16	7.80	ok	landeseite
 lern-und-spa-drohne-200000	1722629373502697472	0	-	KEINE CH-Option → DRAFT	landeseite
+taktische-arbeitstasche-mit-mehreren-fachern-626900	2606050128081627600	16	9.29	ok	landeseite
