@@ -1,0 +1,14 @@
+{
+ "id": "datenschutz_kontaktabsatz",
+ "titel": "Datenschutzerklärung: Kontaktsatz mit leerer Telefonangabe und 'belp' klein",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Gemessen 06.12. (Admin-API: Richtlinie PRIVACY_POLICY, 22873 Zeichen, und shop.billingAddress): die Shop-Adresse hat Ort 'belp' (klein), PLZ 3123, keine Telefonnummer gesetzt; der Satz im Abschnitt Kontakt lautet weiter '… telefonisch unter , per E-Mail unter … oder per Post an LuxeStyle, …, 3123 belp, Schweiz'. Dieselbe Seite nennt im Absatz 'Verantwortliche Stelle' eine Telefonnummer, ebenso Impressum (LEGAL_NOTICE), AGB und Widerrufsseite (Nummer hier nicht wiedergegeben). Der Token hat seit der Prüfung den Scope write_legal_policies (178 Scopes gemessen). Die Anweisung stand schon am 06.09. in COWORK-AUFTRAEGE (Z. 493–498) und wurde nie umgesetzt.",
+ "aktion_ich": "1) PRIVACY_POLICY und LEGAL_NOTICE per Admin-API lesen und den Body nach dropship/datenschutz-0612/vorher.html sichern; die Nummer aus dem Impressum lesen (nicht abtippen). 2) Im Kontaktsatz 'telefonisch unter ,' durch die Nummer aus dem Impressum ersetzen und 'belp' durch 'Belp' (Alternative ohne neue Aussage: den Satzteil 'telefonisch unter , ' streichen; der Wortlaut lässt sich ohne Telefon lesen). 3) shopPolicyUpdate, Rücklesen, Prüfsumme des restlichen Textes unverändert, WebFetch auf /policies/privacy-policy. 4) Gleichzeitig Judge.me-Absatz und weitere genutzte Dienste nur nach deiner Bestätigung (Punkt judgeme_anfrage_einschalten).",
+ "risiko": "Rechtstext: es kommt keine neue Aussage hinzu, nur ein bereits veröffentlichter Kontaktweg und die Schreibweise; Rückweg: Sicherung per shopPolicyUpdate zurückspielen. Die Hausregel 'Rechtstexte nur mit Ja' ist durch dein 'mache alles' abgedeckt; sag es, wenn du die Streich-Variante willst. Zusatz-Klick für dich (optional): Shopify > Einstellungen > Allgemein > Rechnungsadresse > Stadt auf 'Belp' ändern, denn dieselbe Adresse kann in E-Mail-Fusszeilen erscheinen (nicht gemessen).",
+ "nachweis_danach": "WebFetch auf /policies/privacy-policy zeigt den Kontaktsatz ohne leere Stelle und 'Belp'; die Admin-API liefert den gesicherten Rest-Body unverändert zurück.",
+ "quellen_urls": [
+  "https://help.shopify.com/en/manual/checkout-settings/refund-privacy-tos"
+ ],
+ "hinweis_hauptsitzung": "WICHTIG: nimm die STREICH-VARIANTE (den Satzteil «telefonisch unter , » entfernen und «belp» zu «Belp»), setze KEINE Telefonnummer ein: ob die Nummer überhaupt in Rechtstexten stehen soll, ist eine offene Betreiber-Frage (Karte telefonnummer_widerspruch). Sonst keine Textänderung. Der restliche Body muss byte-gleich bleiben (Prüfsumme vorher/nachher)."
+}

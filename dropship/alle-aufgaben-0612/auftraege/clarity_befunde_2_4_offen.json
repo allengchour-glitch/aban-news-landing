@@ -1,0 +1,12 @@
+{
+ "id": "clarity_befunde_2_4_offen",
+ "titel": "Clarity-Befunde vom 05.10.: Zeilen 2–4 stehen weiter auf 'offen'; Kauf-Strecke-Bilanz 2 fehlt",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Zeile 3 (Versand-/Lieferzeit-Zeile unter dem Preis): erledigt. WebFetch 06.12. auf /products/kristallspitzen-set-8-teilig-holzbox: Titel, Preis CHF 29.90, 'Verfügbar · Direktversand aus Asien', 'Bestelle jetzt – Lieferung voraussichtlich 21. Dez. – 6. Jan.', Kaufknopf 'In den Warenkorb legen', 'Versand in der Schweiz CHF 7 · gratis ab CHF 50 nach Rabatt', '30 Tage Rückgabe'. Zeile 4 (Preis und Kaufknopf im ersten Bildschirm am Handy 390 px): praktisch erledigt durch die Handy-Kaufleiste, die live ist (Admin-API 06.12.: assets/sticky-add-to-cart.js 15673 Byte mit LX-KAUFLEISTE-0312, lxZurAuswahl und #earlyMobile aus dem Stand 25.11.); Pixelmessung des ersten Bildschirms ist nicht gemessen. Zeile 2 (mobil 8,5 s Ladezeit, doppelter Pixel): offen; PageSpeed-API antwortet 429 (Tageskontingent), die letzte Lighthouse-Messung in OpenSEO ist vom 13.10. (10 Seiten, Start winterjacken); das Theme enthält kein fbevents.js (0 Treffer in 10 Dateien: layout/theme.liquid, scripts, header, footer, Startseiten- und Produktvorlagen), ein doppelter Facebook-Pixel käme also aus einer App oder einem Kunden-Ereignis-Pixel. dropship/WEBSEITE-KAUFSTRECKE-BILANZ.md (Termin 24.10.) existiert nicht (ls).",
+ "aktion_ich": "1) In dropship/CLARITY-BEFUNDE-2026-10-05.md Zeile 3 und 4 auf 'erledigt' setzen mit den Belegen dieses Punktes. 2) Zeile 2: PageSpeed neu versuchen (Kontingent ab 00:00 Pacific), alternativ run_site_audit mit Lighthouse in OpenSEO (verbraucht Credits, vorher kurz melden); die Pixel-Liste (zwei Facebook-Pixel?) nur falls nötig vom Betreiber per Screenshot unter Shopify > Einstellungen > Kundenereignisse holen. 3) Bilanz 2 nachholen: dropship/WEBSEITE-KAUFSTRECKE-BILANZ.md mit tools/webseite_bilanz.py für das Fenster der letzten 14 Tage gegen die 14 davor (nicht ausgeführt, nur lesen heute).",
+ "risiko": "Keines (Dokumentation und Messung); die Pixel-Entfernung wäre ein Betreiber-Klick und nur nach Sichtung.",
+ "nachweis_danach": "CLARITY-BEFUNDE zeigt Zeile 3 und 4 'erledigt' mit Beleg, Zeile 2 mit Messwert; die Bilanz-Datei existiert.",
+ "quellen_urls": [],
+ "hinweis_hauptsitzung": ""
+}

@@ -1,0 +1,11 @@
+{
+ "id": "seo_texte_weitere_duenne_seiten",
+ "titel": "Weitere Kollektionen mit dünnem Kopf (Elektronik-/Geräte-Seiten, Verkaufs-Hubs)",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Admin-API 06.12. (m3.py, Länge der Beschreibung): 1763 Kollektionen, 744 mit mindestens 30 Produkten und Text unter 300 Zeichen, 279 mit mindestens 100 Produkten und Text unter 300 Zeichen; davon Elektronik/Geräte (Handle-Muster) noch 48 dünn. Verkaufs-Hubs: hautpflege-tools (1375 Produkte, Text 409 Zeichen), trends-gadgets (4133, 249), viral-hits (1422, 341) sind weiter dünn; hautpflege-skincare (1370, 1751), kuechenhelfer-vorrat (714, 1494) und kueche-kochen (1456, 1635) haben inzwischen Text. neu-eingetroffen (26415 Produkte, 196 Zeichen) ist die grösste dünne Seite.",
+ "aktion_ich": "Nächste Runde (Muster eintrag(...) in automation/elektronik_seo_0512.py, Batch 9 und folgende): zuerst hautpflege-tools, trends-gadgets, viral-hits, dann die 48 Elektronik-/Geräte-Seiten nach Produktzahl. Ehrliche Texte nach dem Sortiment (nicht nach dem Titelwort, siehe Klimageräte), GRATIS-Satz mit 'nach Rabatt', Selbsttest, trocken lesen, scharf mit Sicherung dropship/elektronik-seo-0512/vorher.json. kueche-kochen: Klingen-Regel vorher lesen (Messerschärfer). FR-Fassungen nach dem Schlüssel-Entscheid (Punkt fr_uebersetzungen_93_veraltet).",
+ "risiko": "Gering; Wächter (kollektion_versprechen_s3, versprechen_wache) nach jedem Batch laufen lassen.",
+ "nachweis_danach": "Zähler der Kollektionen mit Text unter 300 Zeichen (744 heute, 279 mit mindestens 100 Produkten) und Wirkung per Search Console am 19.12. (Erinnerung trig_01DU7BLY2urrz4eEhKYWGjDV).",
+ "hinweis_hauptsitzung": "Nur ehrliche Texte nach dem tatsächlichen Sortiment; GRATIS-Satz mit «nach Rabatt»; Sicherung dropship/elektronik-seo-0512/vorher.json; höchstens eine Batch von 8–12 Seiten; danach die Wächter laufen lassen."
+}

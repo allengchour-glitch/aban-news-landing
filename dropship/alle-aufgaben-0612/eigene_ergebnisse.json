@@ -1,0 +1,24 @@
+{
+ "youtube_ziel": {
+  "status": "erledigt",
+  "zeit": "2026-12-06T22:58Z",
+  "vorher": "ENGAGEMENT/YOUTUBE_HOSTED biddable PRIMARY; Aktion 7704161997 included_in_conversions=true",
+  "nachher": "ENGAGEMENT/YOUTUBE_HOSTED biddable=false SECONDARY; 7704161997 included_in_conversions=false; Kauf 7840141331 unverändert true (zurückgelesen)",
+  "rueckweg": "google_ads_update_conversion_goal customer 7198263241 category ENGAGEMENT origin YOUTUBE_HOSTED role PRIMARY confirm true"
+ },
+ "keepalive": {
+  "status": "belegt_abgelehnt",
+  "zeit": "2026-12-06T22:55Z",
+  "beleg": "update_trigger enabled=true auf trig_01Uy3zVefXbzCZn9Dr2qvkwh wurde vom Berechtigungsfilter (auto mode classifier, «Unsanctioned Communication») abgelehnt, wie schon am 01.12.; nicht umgangen. Bleibt Betreiber-Klick (claude.ai/code/routines)."
+ },
+ "pr3358": {
+  "status": "erledigt",
+  "beleg": "Dependabot-PR #3358 (231 Dateien, Workflows) per PATCH state=closed geschlossen, Rückweg state=open"
+ },
+ "zoho_selbsttest": {
+  "status": "offen"
+ },
+ "klickliste": {
+  "status": "offen"
+ }
+}

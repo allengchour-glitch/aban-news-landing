@@ -1,0 +1,11 @@
+{
+ "id": "werbetest_a_nie_gestartet",
+ "titel": "Werbetest A «geschenke-test» lief nie an - CLAUDE.md führt ihn weiter als aktiv (Sperre bis 24.10., Ampel zählt ab erstem Tag)",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Opus google_ads_query 06.12.2026: Kampagne «Sales-Shopping-1» 24340093418 PAUSED und ENDED (Ende 17.10.), Lifetime 24 Klicks / CHF 11.51 / 711 Impressionen, ALLE an einem einzigen Datum, 10.10. (keine Zeile 14.-21.10.) = der Sirène-Test, nicht Werbetest A. account_snapshot Google: nur 3 Kampagnen (Pyjama, Sales-Shopping-1, Uhren-Test 1205). dropship/_werbetest_aktiv.json: status «VORBEREITET - Betreiber verknüpft Konto…», start 14.10., ende 21.10., kein «aktiviert». _werbetest_sperre.txt «ende: 2026-10-24» abgelaufen. automation/betreiber_ampel.py werbetest() (Z.965-1000) liefert für nicht aktivierte Tests ab ende + 3 Tage (seit 25.10.) None = die Ampel schweigt schon. CLAUDE.md-Absatz «Werbetest A» (Z.17/18) führt ihn weiter als laufend. Keine Sitzungen mit utm_campaign=geschenke-test (Journal 19.10.: 0 seit 14.10.; heute nicht neu gemessen, Befehl unten).",
+ "aktion_ich": "(1) Messung: ShopifyQL FROM sessions SHOW sessions WHERE utm_campaign = 'geschenke-test' SINCE 2026-10-01 UNTIL today, erwartet 0. (2) grep -rn \"status\" tools/werbetest_trichter.py automation/werbetest_sperre.py: prüfen, dass kein Skript das Feld status parst. (3) dropship/_werbetest_aktiv.json nur das Textfeld status ändern in «NIE GESTARTET - abgelaufen 24.10.2026 (06.12. gemessen)»; start/ende/handles/pausiert/aktiviert NICHT anfassen. (4) CLAUDE.md-Absatz «Werbetest A» ersetzen durch: «lief NIE an (Google Ads keine Auslieferung 14.-21.10., nur Sirène-Test 10.10.); Sperre abgelaufen 24.10.; Ampel schweigt; abgelöst durch die Uhren-Tests 05.12. (ADS-TESTS-0512.md)». (5) Journal-Zeile, committen, pushen; danach python3 automation/betreiber_ampel.py: die Zeile WERBETEST bleibt leer.",
+ "risiko": "Sehr gering: nur Textfelder. Die Ampel liest status nicht (start, ende, pausiert, aktiviert, handles, kampagne). Falls ein Skript status parst: git diff prüfen, Rückweg git revert. Nicht ändern: start/ende/handles (sonst meldet die Ampel wieder).",
+ "nachweis_danach": "ShopifyQL-Ergebnis 0 Sitzungen; betreiber_ampel.py-Lauf ohne WERBETEST-Zeile; git diff zeigt nur den Textabsatz und das Feld status.",
+ "hinweis_hauptsitzung": ""
+}

@@ -1,0 +1,11 @@
+{
+ "id": "uhren_datenblatt_tempo_entscheid",
+ "titel": "Uhren-Datenblätter: Tempo des Nachtrags (SPECS_ANTEIL_S) und Rest",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Admin-API 06.12. (Produktart): 2963 Uhren (2957 Art 'Uhren' plus 6 'Gadget'), davon 864 mit Datenblock-Marker (29 Prozent), 2099 ohne (71 Prozent); 05.12. waren es 2158 von 2959 ohne (73 Prozent), also etwa 63 Uhren in rund einem Tag (bei diesem Tempo rund 33 Tage bis zum Ende). automation/cj_takt.mjs Z. 69–74: SPECS_ANTEIL_S Vorgabe 150 s (höchstens 24 Aufrufe je Stunde, 5–10k CJ-Punkte am Tag von rund 149k Tagespunkten, Topf zuletzt leer ab 21:11 UTC). Die 22 Test-Uhren der bezahlten Tests haben das Datenblatt bereits. Uhren-Bestellungen seit 01.09.: 6 Uhren-Titel mit je 1 Bestellung (ShopifyQL, 36 nicht stornierte Bestellungen).",
+ "aktion_ich": "Standard: SPECS_ANTEIL_S bleibt 150 (kein Mehrverbrauch an CJ-Punkten, die Importen und dem Lagerabgleich fehlen würden). Ohne Entscheid machbar und von der Sitzung zu erledigen: Material-Metafeld bei Uhren aus CJ ohne CJ-Aufruf setzen (Wörterbuch in cj_specs.mjs), Wörterbücher für Schmuck, Taschen und Haushalt ergänzen, Priorität für Uhren mit Bestellung oder Besuchen (Search Console). Fortschritt wöchentlich mit demselben Zähler messen.",
+ "risiko": "Gering: reines Nachtragen von Faktenzeilen aus vorhandenen CJ-Daten; Rückweg über die Sicherung des Body-HTML je Produkt.",
+ "nachweis_danach": "Wöchentlicher Zähler (ohne Faktenblock), Ziel unter 60 Prozent bis 20.12.; Stichprobe 5 Uhren zurücklesen.",
+ "hinweis_hauptsitzung": ""
+}

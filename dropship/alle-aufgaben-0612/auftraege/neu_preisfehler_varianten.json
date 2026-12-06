@@ -1,0 +1,11 @@
+{
+ "id": "neu_preisfehler_varianten",
+ "titel": "Neu: 10 Produkte mit Variantenpreisen über dem 3-fachen Einkaufspreis (Preisfehler, nicht Nischenware)",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Messung 06.12. (ek_listen.py auf /tmp/preis_export.jsonl und PREIS-AUSREISSER.md): 10 der 40 Treffer haben Varianten mit Preis über dem 3-fachen EK; Verhältnis Preis zu EK der Variante: Holz-Fotorahmen 135, Kettensäge 38, Dumbbell 20, Kettlebell 6.6, Bonsai-Topf 6.3, Zement-Hantel 4.0, Moissanit-Ring 3.9, Armkraft-Trainer 3.5, Wandbilder Morandi 3.5, Mobile SSD 3.3; die übrige Ware liegt bei 1.2 bis 1.4. Ursache: obereGrenze() in cj_preis.mjs (Maximum der CJ-Spanne als Standardpreis; die Wache erkannte es am 06.12.) und auswahl_nachruesten.py Z. 27 (teurere Varianten proportional, nie billiger als heute). Alle 10 stehen ACTIVE.",
+ "aktion_ich": "1) Je Variante den Sollpreis nach cj_preis.mjs rechnen (landed = u*0.9 + max(0, Fracht minus 7); Preis = max(landed*1.4, landed*1.167+8.2, 16.90, Bodenschutz)); Altpreise vorher als JSON sichern (dropship/preisfehler-0612/vorher.json). 2) Nur Varianten mit Preis über 3-fach EK senken (productVariantsBulkUpdate), Eimer-Etikette, Rücklesen, danach Google-Feed-Preis prüfen. 3) Ursache beheben: auswahl_nachruesten.py bekommt eine Obergrenze Preis zu EK von höchstens 3 und rechnet von der günstigsten Variante; preis_ausreisser_wache.py meldet künftig das Verhältnis je Variante. 4) Selbsttest und --zurueck.",
+ "risiko": "Preissenkung an 10 Produkten: Merchant kann 1 bis 3 Tage 'Preis weicht ab' melden; Rückweg Sicherung zurückspielen. Schwere Varianten (Dumbbell, Kettlebell, Fotorahmen) bleiben danach ein Fall für den EK-Deckel (Punkt ek_deckel).",
+ "nachweis_danach": "preis_ausreisser_wache.py neu laufen lassen: keine Variante der 10 Produkte mit Preis über 3-fach EK; Preise per Admin-API zurücklesen.",
+ "hinweis_hauptsitzung": "Preise nur SENKEN und nur Varianten, die über dem 3-fachen Einkaufspreis liegen. Formel und Bodenschutz aus automation/cj_preis.mjs lesen (nicht aus dem Gedächtnis). Schwere Sperrgut-Varianten (Hantel, Kettlebell, Fotorahmen) NICHT anfassen, sondern in offen_fuer_betreiber nennen. Keine CJ-Aufrufe ausser lesend (die CJ-Tagespunkte sind knapp, Reset 00:00 UTC); Einkaufspreise aus dem Shop (inventoryItem.unitCost) bzw. Ledger/Datei nehmen."
+}

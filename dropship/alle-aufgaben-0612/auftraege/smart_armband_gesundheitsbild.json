@@ -1,0 +1,11 @@
+{
+ "id": "smart_armband_gesundheitsbild",
+ "titel": "Smart-Armband mit 'All accurate to medical level' im Hauptbild (Gesundheitsversprechen im Bild)",
+ "status": "offen",
+ "klasse": "ich_jetzt",
+ "beleg": "Produkt 15454180049281 (smart-armband-mit-hauttemperaturmessung-613800): ACTIVE, 7 Medien, in 7 Kanälen veröffentlicht inklusive Google & YouTube (Admin-API 06.12.); Urteil in dropship/_bild_lizenz_sweep_urteil.tsv (05.12. 22:08Z): Hauptbild trägt viel Werbetext und 'All accurate to medical level' (EKG, Blutsauerstoff, Körpertemperatur) = Overlay- und Gesundheitsversprechen-Klasse, nichts geändert. Die Hausregel für Heilversprechen im Bild gibt es schon: automation/bild_heilversprechen.py (23.09.) liest das Hauptbild per Tesseract und holt das erste saubere Bild per productReorderMedia nach vorn, ohne Entwurf (Betreiber 14.09. 'Katalog nicht verkleinern'); es kennt aber die Wörter 'medical level', EKG, SpO2 nicht. Weitere Lücke: Nebenbilder und Logo-Nachahmungen ohne Schrift sieht die OCR nicht.",
+ "aktion_ich": "1) bild_heilversprechen.py um die Muster 'medical (level|grade)', 'ECG', 'EKG', 'SpO2', 'blood oxygen', 'blood pressure' ergänzen, Selbsttest. 2) Trockenlauf über alle aktiven Smartwatches, Armbänder und Fitness-Tracker (Zahl der Treffer melden). 3) Beim Smart-Armband die 6 anderen Medien lesen und das erste Bild ohne Gesundheitsaussage nach vorn holen (productReorderMedia, nichts löschen). 4) Gibt es kein sauberes Bild: nur den Kanal-Ausschluss über die vorhandene Sperrliste (automation/google_sperrliste.py), kein Entwurf; Text-Seite prüft wearable_messversprechen.py.",
+ "risiko": "Gering: Reihenfolge der Bilder ist umkehrbar (productReorderMedia zurück), kein Löschen; der Google-Feed bekommt ein neues Hauptbild (Bild-URL ändert sich).",
+ "nachweis_danach": "featuredMedia des Produkts per Admin-API zeigt ein Bild ohne Treffer (OCR), Rücklesen der Reihenfolge, Google-Feedback-Wache (dropship/GOOGLE-FEEDBACK.md) ohne neue 'Promotional overlay' für das Produkt.",
+ "hinweis_hauptsitzung": "Nichts löschen; nur die Reihenfolge der Medien ändern (productReorderMedia) und nur, wenn ein sauberes Bild bleibt. Kann kein Bild ohne Gesundheitsaussage nach vorn, melde das als offen statt etwas zu verändern."
+}
