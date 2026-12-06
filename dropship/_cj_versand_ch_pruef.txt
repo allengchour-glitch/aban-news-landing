@@ -14443,3 +14443,5 @@ kunstlerische-anhanger-perlen-632600	2606060739081633200	16	4.36	ok	landeseite
 kuhldecke-fur-den-sommer-608600	2606060232011609300	16	7.62	ok	landeseite
 moderne-kissen-fur-bett-und-sofa-623400	2605130802331623900	16	7.99	ok	landeseite
 romper-pyjama-632100	2607141106121632701	16	6.27	ok	landeseite
+weiche-einheitskleid-mit-kapuze-fur-zuhause-619800	2607141100141610700	16	15.70	ok	landeseite
+wasserdichter-huftbeutel-fur-herren-606800	2607140853291607300	16	7.99	ok	landeseite
