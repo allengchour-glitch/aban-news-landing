@@ -10499,3 +10499,5 @@ gid://shopify/Product/15497456222593	zugeordnet	30	Kinder Stiefeletten Kurz
 gid://shopify/Product/15497456386433	zugeordnet	30	Atmungsaktive Mesh-Kinderschuhe mit weicher Sohle
 gid://shopify/Product/15489102938497	zugeordnet	5	Lockere Damen-Tunika
 gid://shopify/Product/15489103200641	zugeordnet	12	Rüschen-Kleid · Damen
+gid://shopify/Product/15489103528321	zugeordnet	16	Elegantes Abendkleid
+gid://shopify/Product/15489104347521	zugeordnet	25	Eleganter Patchwork-Rock mit Schleife
