@@ -220,9 +220,14 @@ def mutationen():
             continue
         ns = {"__name__": "mutant", "__file__": os.path.abspath(__file__)}
         try:
-            exec(compile(quelltext.replace(alt, neu), "mutant", "exec"), ns)
+            code = compile(quelltext.replace(alt, neu), "mutant", "exec")
+        except SyntaxError as e:     # ein Mutant, der nicht einmal übersetzt, beweist nichts — die Probe ist kaputt
+            ungefangen.append(f"{name}: Mutant ist kein gültiger Code ({e.msg}) — die Probe ist selbst kaputt")
+            continue
+        try:
+            exec(code, ns)
             fehler = ns["test"](stumm=True)
-        except Exception as e:   # eine Mutation, die den Test sprengt, ist ebenfalls «gefangen»
+        except Exception as e:   # eine Mutation, die den Test zur Laufzeit sprengt, ist «gefangen»
             fehler = [f"Ausnahme {type(e).__name__}"]
         print(("  gefangen   " if fehler else "  UNGEFANGEN ") + name + (f"  ({fehler[0][:70]})" if fehler else ""))
         if not fehler:

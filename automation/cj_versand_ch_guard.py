@@ -115,6 +115,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cj_takt import takt, frei   # EIN Takt fuer alle CJ-Verbraucher (21.09.)
 import cj_sku                    # 20.10.2026: EINE Quelle fuer CJ-SKU-Formen
+import cj_risiko_klasse          # 06.12.2026: Reihenfolge nach Risikoklasse (Akku/Powerbank/Drohne zuerst) statt nur nach Preis; KLASSE_MAX=0|1|2 fuer einen gezielten Lauf
 
 
 def cj(pfad, body=None, params=None):
@@ -232,7 +233,7 @@ def main():
     cur, kandidaten, gescannt, luecken = None, [], 0, 0
     while True:
         d = gql('query($c:String,$q:String!){products(first:100,after:$c,query:$q){'
-                'pageInfo{hasNextPage endCursor} nodes{id title '
+                'pageInfo{hasNextPage endCursor} nodes{id title tags '
                 'priceRangeV2{minVariantPrice{amount}} variants(first:1){nodes{sku}}}}}',
                 {"c": cur, "q": query})
         pg = (d.get("data") or {}).get("products")
@@ -256,21 +257,28 @@ def main():
             # 24.11.2026 (Betreiber «leute kaufen und es sollte auch haben statt immer rückerstattung»): Akku-, Flüssig- und
             # Magnetware fährt nur über Sensitive-Linien und hat am ehesten GAR KEINE Linie in die CH (#1016; Powerbank
             # 30000 mAh am 24.11. ohne Linie, VK 21.90) → unabhängig vom Preis prüfen, nicht erst ab CHF 100.
-            if (preis >= MINPREIS or SENSIBEL.search(p.get("title") or "")) and ist_kandidat(sku):
-                kandidaten.append((p["id"], p["title"], preis, sku))
+            # 06.12.2026 (Lieferanten-Plan Rang 4): Klasse 0/1 (Akku/Powerbank/Drohne, Magnet/Fluessig/Spray) unabhaengig vom Preis — 84 % der aktiven CJ-Ware hatten nie ein CH-Urteil,
+            # und genau diese Klassen haben die hoechste Keine-Linie-Rate (64-79 % bei Stichproben).
+            kl = cj_risiko_klasse.risikoklasse(p.get("title"), p.get("tags"))
+            if (preis >= MINPREIS or SENSIBEL.search(p.get("title") or "") or kl <= 1) and ist_kandidat(sku):
+                kandidaten.append((p["id"], p["title"], preis, sku, p.get("tags") or []))
         if not pg["pageInfo"]["hasNextPage"]:
             break
         cur = pg["pageInfo"]["endCursor"]
-    kandidaten.sort(key=lambda x: -x[2])            # teuerste zuerst
-    print(f"{gescannt} aktive Produkte durchgesehen | zu prüfen (ab CHF {MINPREIS:.0f}, "
-          f"CJ-SKU): {len(kandidaten)}", flush=True)
+    # Reihenfolge: Risikoklasse, innerhalb der Klasse teuerste zuerst (dort ist der Schaden je Fehlbestellung am groessten). KLASSE_MAX=0|1|2 begrenzt einen gezielten Lauf.
+    kmax = cj_risiko_klasse.klasse_max_aus_env()
+    kandidaten = cj_risiko_klasse.sortiere(kandidaten, kmax)
+    verteilung = [sum(1 for k in kandidaten if cj_risiko_klasse.risikoklasse(k[1], k[4]) == c) for c in (0, 1, 2)]
+    print(f"{gescannt} aktive Produkte durchgesehen | zu prüfen (ab CHF {MINPREIS:.0f} oder Risikoklasse 0/1, "
+          f"CJ-SKU): {len(kandidaten)} · Klassen 0/1/2: {verteilung[0]}/{verteilung[1]}/{verteilung[2]} · KLASSE_MAX={kmax}", flush=True)
 
     done = set()
     if os.path.exists(LEDGER):
         done = {l.split("\t")[0] for l in open(LEDGER)}
     f = open(LEDGER, "a")
     raus = ok = unklar = 0
-    for gid, titel, preis, sku in kandidaten:
+    punkte_leer = 0
+    for gid, titel, preis, sku, _tags in kandidaten:
         if gid in done and not REVIVE:
             continue
         zustand, warum = versandfaehig(sku)
@@ -289,7 +297,14 @@ def main():
         if zustand is None:
             unklar += 1
             print(f"  ❔ unklar: {titel[:44]} — {warum}", flush=True)
+            # 06.12.2026: bei leerem Tagestopf (16900500) antwortet jede weitere Frage genauso — der Lauf fragte am 06.12. 400 Produkte nacheinander ins Leere (je ~3 s,
+            # alle «unklar»). Nach 6 solchen Antworten in Folge Abbruch; der Ledger kennt «unklar» nicht, der naechste Lauf macht dort weiter.
+            punkte_leer = punkte_leer + 1 if "16900500" in str(warum) else 0
+            if punkte_leer >= 6:
+                print(f"  ⏹️ CJ-Punkte leer (16900500 sechsmal in Folge) → Abbruch; {unklar} unklar, der Rest bleibt unberührt und kommt beim nächsten Lauf dran", flush=True)
+                break
             continue
+        punkte_leer = 0
         if zustand:
             ok += 1
             print(f"  ✅ CHF {preis:>6.2f} {titel[:40]} — {warum}", flush=True)
