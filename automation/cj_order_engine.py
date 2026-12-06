@@ -289,10 +289,9 @@ def ist_cj_sku(sku):
     20.10.2026 (Vollmessung über 552'927 Varianten): die frühere Regel ^CJ[A-Z]{2}\\d{6,} verfehlte 3'466 nackte CJ-SKUs
     («CJYDQXHB00011-BROWN-39», «CJJJJTJT22925»). Eine Bestellung mit so einer Zeile galt als «anderer Lieferant» und wurde
     übersprungen — der Kunde hätte bezahlt, bei CJ wäre nichts bestellt worden. Die Form prüft jetzt cj_sku.ist_cj_form()."""
-    u = (sku or "").strip().upper()
-    # 06.12.2026 (Lieferanten-Plan Rang 5): «CJY 104734501AZ» (6 aktive Produkte, u. a. die beworbene Leckmatte) — nur HIER als CJ angenommen: findet CJ die variantSku nicht, meldet vid_fuer() das LAUT («bei CJ nicht gefunden»)
-    # statt die bezahlte Bestellung als «anderer Lieferant» still zu überspringen.
-    return u.startswith("CJ-") or cj_sku.ist_cj_form(sku) or cj_sku.leerzeichen_form(sku) or bool(zuordnung_vid(sku))
+    # 06.12.2026 (Lieferanten-Plan Rang 5): EINE Quelle für Motor und Bestell-Ampel (cj_sku.familie). Dazu die Leerzeichen-Form «CJY 104734501AZ» (6 aktive Produkte, u. a. die beworbene Leckmatte) — nur HIER als CJ
+    # angenommen: findet CJ die variantSku nicht, meldet vid_fuer() das LAUT («bei CJ nicht gefunden») statt die bezahlte Bestellung als «anderer Lieferant» still zu überspringen.
+    return cj_sku.familie(sku, zuordnung_vid) == "cj"
 
 
 # 06.12.2026 (Lieferanten-Plan Rang 5): bezahlte Ware OHNE Automaten wurde bisher nur mit «keine CJ-Artikel (anderer Lieferant)» übersprungen — eine Zeile im Log, niemand las sie.

@@ -103,6 +103,17 @@ def eigener_weg(sku):
     return bool(_EIGENER_WEG.match((sku or "").strip()))
 
 
+def familie(sku, zugeordnet=None):
+    """Welcher Automat bestellt diese Ware? EINE Quelle für Bestellmotor und Bestell-Ampel (06.12.2026, Rang 5):
+       'cj'    cj_order_engine bestellt sie: «CJ-»-Präfix, eine CJ-Form (auch die Leerzeichen-Form) oder eine belegte Ersatz-Zuordnung (zugeordnet(sku) → wahr)
+       'eigen' ein anderer Automat: Fortura, Printful, Prodigi (eigener_weg)
+       'ohne'  KEIN Automat (SET-…, LX-BUNDLE-…, Transfer, BigBuy, leere SKU) — eine bezahlte Bestellung damit liegt, bis ein Mensch sie sieht."""
+    s = (sku or "").strip()
+    if s.upper().startswith("CJ-") or ist_cj_form(s) or leerzeichen_form(s) or (zugeordnet is not None and zugeordnet(s)):
+        return "cj"
+    return "eigen" if eigener_weg(s) else "ohne"
+
+
 def stamm(sku):
     k = kern(sku)
     if not k.upper().startswith("CJ"):
@@ -207,6 +218,13 @@ def _selbsttest():
               "SHIRT-KQ-KING-S", "LXSCH-GIFT-1", "200000182:193#Red", "BB-659558", "bb-S3414715", "TRANSFER-A3", "WM-TRIKOT-RO-XL", "9000001_4012_x", "LS_12", "fortura-",
               "GLOBAL-", "12345_4012", "5599797_40", "X5599797_4012", "fortura- 12"):
         ok(f"eigener Weg verworfen: {s!r}", not eigener_weg(s))
+    # familie(): EINE Antwort für Motor und Ampel
+    ok("familie cj", all(familie(x) == "cj" for x in ("CJ-2608071241571604000", "cj-slug-egal", "CJYDQXHB00011-BROWN-39", "CJY 104734501AZ", "CJLS291603531EV")))
+    ok("familie eigen", all(familie(x) == "eigen" for x in ("fortura-1234", "5599797_4012", "9000001_10163", "GLOBAL-FAP-A4")))
+    ok("familie ohne", all(familie(x) == "ohne" for x in ("SET-AURA-3", "", None, "BB-659558", "TRANSFER-A3", "WM-TRIKOT-RO-XL", "LX-BUNDLE-ABC", "9000001_4012_x")))
+    ok("familie: belegte Zuordnung macht eine Fremd-SKU zu 'cj'", familie("LX-23-KRISTALL-SET-3-TEILIG", lambda s: s == "LX-23-KRISTALL-SET-3-TEILIG") == "cj"
+       and familie("LX-23-KRISTALL-SET-3-TEILIG", lambda s: False) == "ohne" and familie("LX-23-KRISTALL-SET-3-TEILIG") == "ohne")
+    ok("familie: CJ schlägt eigener Weg nie um (CJ-Präfix gewinnt gegen Printful-Form)", familie("CJ-5599797_4012") == "cj")
     # Gegenprobe Altregel: sie hätte genau die Hyphen-Formen verfehlt
     alt = re.compile(r"^CJ[A-Z]{2}\d{6,}")
     ok("Altregel verfehlt die Hyphen-Form (Anlass)", not alt.match("CJYDQXHB00011-BROWN-39") and not alt.match("CJJJJTJT22925"))

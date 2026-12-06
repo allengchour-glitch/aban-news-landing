@@ -24,6 +24,50 @@ LEDGER = os.path.join(REPO, "dropship/_cj_orders_done.txt")
 RUNNER_LOG = "/tmp/cj_fulfill_runner.log"          # Bestell-Dauerlauf (cj_fulfill_runner.sh, alle 5 Minuten)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cj_sku    # 06.12.2026 (Rang 5): EINE Quelle für «wer bestellt diese Ware?» — dieselbe Antwort wie im Bestellmotor
+ZUORDNUNG = os.path.join(REPO, "dropship", "_cj_varianten_zuordnung.tsv")   # belegte Ersatz-Zuordnungen (Kristall-Set #1020), dieselbe Datei wie cj_order_engine.zuordnung_vid
+
+
+def _zuordnung(sku, pfad=None):
+    """Wahr, wenn für diese Nicht-CJ-SKU eine belegte Zuordnung zu einer CJ-Variante besteht (Datei fehlt → falsch, nie ein Fehler)."""
+    try:
+        for z in open(pfad or ZUORDNUNG, encoding="utf-8"):
+            f = z.rstrip("\n").split("\t")
+            if len(f) >= 2 and not z.startswith("#") and f[0].strip().upper() == (sku or "").strip().upper():
+                return True
+    except OSError:
+        pass
+    return False
+
+
+def frist_h(familien):
+    """Stunden, nach denen eine bezahlte Bestellung ohne CJ-Auftrag warnt: CJ-Ware UND Ware ohne Bestellweg 0,75 (der Automat legt nach ~15 min an bzw. meldet nach 45 min),
+    nur versorgte Fremdware (Fortura/Printful/Prodigi, `cj_sku.familie` = 'eigen') bleibt bei 2 h. Vor dem 06.12.2026 zählte nur «SKU beginnt mit CJ» für 45 min."""
+    return 2 if all(f == "eigen" for f in familien) else 0.75
+
+
+def endstatus_warnung(stati, unerfuellt):
+    """CJ-Auftrag tot oder abgeschlossen, die Shopify-Bestellung aber noch offen → Warnzusatz MIT Handlungsanweisung, sonst ''.
+    TRASH/CANCELLED: der Auftrag wird nie versandt (immer). CLOSED: CJ hat ihn nach der Zustellung abgeschlossen — steht die Shopify-Bestellung noch UNERFÜLLT da, fehlt die Versandmeldung an die Kundin
+    (cj_fulfill_engine erfüllt nur SHIPPED/DELIVERED); teilerfüllte Bestellungen bleiben still (der CJ-Teil ist dort längst erfüllt)."""
+    if "TRASH" in stati:
+        return " ⚠️ CJ-Auftrag verworfen (TRASH) → neu anlegen oder erstatten"
+    if "CANCELLED" in stati:
+        return " ⚠️ CJ-Auftrag storniert → neu anlegen oder erstatten"
+    if unerfuellt and "CLOSED" in stati:
+        return " ⚠️ CJ-Auftrag CLOSED, Shopify noch unerfüllt → Tracking prüfen und von Hand erfüllen"
+    return ""
+
+
+def warnung(h, stati, unerfuellt, familien):
+    """⚠️-Zusatz einer Bestell-Zeile (ohne die Sonderfälle Fortura/Unversandt/Handbestellung): Endstatus des CJ-Auftrags, sonst «kein CJ-Auftrag nach der Frist»."""
+    end = endstatus_warnung(stati, unerfuellt)
+    if end:
+        return end
+    return " ⚠️" if (not stati and h > frist_h(familien)) else ""
+
+
 def engine_grund(nr, pfad=RUNNER_LOG):
     """04.12.2026 (#1053): WARUM hat eine bezahlte Bestellung noch keinen CJ-Auftrag? Die letzte Zeile des Bestell-Automaten zu dieser Nummer
     («#1053: CJ-Punkte knapp (16900500) — nächster Lauf», «⏳ erst 9 min alt …», «⚠️ Variante nicht gefunden …») aus dem Ende des Runner-Logs.
@@ -314,6 +358,106 @@ def selbsttest():
                (braucht_auffrischung({"#1024": {"status": "CREATED"}}, 9999), False),           # von Hand eingetragen zählt nicht
                (braucht_auffrischung({}, 9999), False),
                (braucht_auffrischung({"LX1054": {"status": "CREATED"}}, None), False)]          # Datei fehlt → nichts erzwingen
+    # 06.12.2026 (Rang 5): Frist je Warenfamilie, Endstatus mit Handlungsanweisung, Zuordnungsdatei
+    TRASH_T, CANC_T, CLOS_T = (" ⚠️ CJ-Auftrag verworfen (TRASH) → neu anlegen oder erstatten", " ⚠️ CJ-Auftrag storniert → neu anlegen oder erstatten",
+                               " ⚠️ CJ-Auftrag CLOSED, Shopify noch unerfüllt → Tracking prüfen und von Hand erfüllen")
+    faelle += [(frist_h(["cj"]), 0.75), (frist_h(["ohne"]), 0.75), (frist_h(["cj", "eigen"]), 0.75), (frist_h(["eigen", "ohne"]), 0.75),
+               (frist_h(["eigen"]), 2), (frist_h(["eigen", "eigen"]), 2), (frist_h([]), 2),
+               (endstatus_warnung(["TRASH"], True), TRASH_T), (endstatus_warnung(["TRASH"], False), TRASH_T), (endstatus_warnung(["CANCELLED"], False), CANC_T),
+               (endstatus_warnung(["UNSHIPPED", "TRASH"], True), TRASH_T),                       # verworfener Zweitauftrag neben einem lebenden: wie bisher ⚠️
+               (endstatus_warnung(["CLOSED"], True), CLOS_T), (endstatus_warnung(["SHIPPED", "CLOSED"], True), CLOS_T),
+               (endstatus_warnung(["CLOSED"], False), ""),                                         # teilerfüllt: der CJ-Teil ist längst erfüllt (LX1022/1023/1025/1026-Klasse)
+               (endstatus_warnung(["DELIVERED", "CLOSED"], False), ""), (endstatus_warnung(["UNSHIPPED"], True), ""),
+               (endstatus_warnung(["SHIPPED"], True), ""), (endstatus_warnung([], True), ""),
+               (warnung(1.0, [], True, ["ohne"]), " ⚠️"), (warnung(0.5, [], True, ["ohne"]), ""),     # 45 min: Ware ohne Bestellweg
+               (warnung(1.0, [], True, ["eigen"]), ""), (warnung(2.5, [], True, ["eigen"]), " ⚠️"),    # versorgte Fremdware: 2 h
+               (warnung(1.0, [], True, ["cj"]), " ⚠️"), (warnung(0.5, [], True, ["cj"]), ""),
+               (warnung(1.0, ["UNSHIPPED"], True, ["cj"]), ""),                                      # es gibt einen CJ-Auftrag → keine «kein Auftrag»-Warnung
+               (warnung(1.0, ["TRASH"], True, ["cj"]), TRASH_T), (warnung(1.0, ["CLOSED"], True, ["cj"]), CLOS_T), (warnung(1.0, ["CLOSED"], False, ["cj"]), "")]
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as f:
+        f.write("# Zuordnung\n# LX-ALT\tCJVIDALT\tauskommentiert\nLX-23-KRISTALL-SET-3-TEILIG\tCJVID123\tKristall-Set\n")
+    faelle += [(_zuordnung("LX-23-KRISTALL-SET-3-TEILIG", f.name), True), (_zuordnung("lx-23-kristall-set-3-teilig", f.name), True),
+               (_zuordnung("SET-AURA-3", f.name), False), (_zuordnung("# Zuordnung", f.name), False), (_zuordnung("# LX-ALT", f.name), False), (_zuordnung("", f.name), False),
+               (_zuordnung("LX-23-KRISTALL-SET-3-TEILIG", "/tmp/gibt_es_nicht.tsv"), False)]
+    os.unlink(f.name)
+    # Verdrahtung (06.12.2026, Rang 5): _bestellungen() mit gespielter Shopify-Antwort — die reinen Funktionen oben beweisen nicht, dass die Zeile sie auch richtig füttert
+    import io, contextlib
+    jetzt = _d.datetime(2026, 12, 6, 16, 0, tzinfo=_d.timezone.utc)
+
+    def _o(nr, h, skus, status="UNFULFILLED"):
+        return {"name": f"#{nr}", "createdAt": (jetzt - _d.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ"), "displayFulfillmentStatus": status,
+                "totalPriceSet": {"shopMoney": {"amount": "30.00"}}, "refunds": [], "lineItems": {"nodes": [{"title": "T", "sku": x} for x in skus]}}
+
+    CJS = "CJYD225829901AZ"
+    orders = [_o(90001, 1, ["SET-AURA-3"]), _o(90002, 1, ["5599797_4012"]), _o(90003, 3, ["5599797_4012"]), _o(90004, 1, [CJS]), _o(90005, 2, [CJS]),
+              _o(90006, 2, [CJS], "PARTIALLY_FULFILLED"), _o(90007, 2, [CJS]), _o(90008, 1, [CJS]), _o(90009, 1, [CJS, "SET-AURA-3"]), _o(90010, 0.5, ["SET-AURA-3"]),
+              _o(90011, 1, ["fortura-1234", "SET-AURA-3"]), _o(90012, 2, [CJS], "PARTIALLY_FULFILLED")]
+    wa = {"LX90005": {"status": "CLOSED"}, "LX90006": {"status": "CLOSED"}, "LX90007": {"status": "TRASH"}, "LX90008": {"status": "UNSHIPPED"}, "LX90012": {"status": "CANCELLED"}}
+    puffer = io.StringIO()
+    with contextlib.redirect_stdout(puffer):
+        _bestellungen(holen=lambda: (orders, ""), watch=wa, jetzt=jetzt)
+    ausgabe = puffer.getvalue().strip()
+    z = {t.split(" ", 1)[0]: t for t in ausgabe.split(" · ", 1)[1].split(" | ")}
+    faelle += [(ausgabe.startswith("BESTELLUNGEN: 12 offen · "), True),
+               ("kein Bestellweg für SET-AURA-3" in z["#90001"] and "⚠️" in z["#90001"], True),                 # Ware ohne Bestellweg: nach 1 h ⚠️ mit Namen
+               ("KEIN CJ-Auftrag" in z["#90002"] and "⚠️" not in z["#90002"], True),                            # Printful nach 1 h: noch ruhig (2-h-Frist)
+               ("⚠️" in z["#90003"], True), ("kein Bestellweg" not in z["#90003"], True),                       # … nach 3 h ⚠️, aber nie «kein Bestellweg» (Printful hat einen)
+               ("KEIN CJ-Auftrag" in z["#90004"] and "⚠️" in z["#90004"] and "kein Bestellweg" not in z["#90004"], True),   # CJ-Ware: 45 min
+               ("CLOSED, Shopify noch unerfüllt" in z["#90005"], True),                                         # CJ CLOSED + Shopify UNFULFILLED = Versandmeldung fehlt
+               ("⚠️" not in z["#90006"], True),                                                                  # CLOSED + teilerfüllt = still
+               ("verworfen (TRASH)" in z["#90007"], True), ("⚠️" not in z["#90008"], True),                     # TRASH warnt, ein lebender UNSHIPPED nicht
+               ("⚠️" in z["#90009"] and "kein Bestellweg für" not in z["#90009"], True),                         # Mischkorb mit CJ: Motor meldet «gemischt», Ampel hängt kein «kein Bestellweg» an
+               ("⚠️" not in z["#90010"], True),                                                                  # 30 min: noch in der Frist
+               ("kein Bestellweg für SET-AURA-3" in z["#90011"] and "fortura" not in z["#90011"].split("kein Bestellweg für")[1], True),   # nur das SET wird genannt
+               ("storniert" in z["#90012"], True)]                                                              # CANCELLED warnt auch bei teilerfüllt
+    # Abfrage: die Felder, auf die sich die Verdrahtung stützt (sonst gälte jede Bestellung als «teilerfüllt» bzw. würde nur 3 Positionen sehen)
+    gesehen = []
+
+    class _Antwort(io.BytesIO):
+        pass
+
+    def _offen_fake(req, timeout=0):
+        gesehen.append(json.loads(req.data)["query"])
+        return _Antwort(json.dumps({"data": {"orders": {"nodes": [{"name": "#90001"}]}}}).encode())
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt") as tf:
+        tf.write("TESTTOKEN\n")
+    nd, gr = _orders_holen(tf.name, _offen_fake)
+    os.unlink(tf.name)
+    faelle += [(nd, [{"name": "#90001"}]), (gr, ""), (len(gesehen), 1),
+               ("displayFulfillmentStatus" in gesehen[0] and "lineItems(first:20)" in gesehen[0] and "fulfillment_status:partial" in gesehen[0], True)]
+    alt_sleep, time.sleep = time.sleep, (lambda x: None)
+    try:
+        def _kaputt(req, timeout=0):
+            raise OSError("Testausfall")
+        nd2, gr2 = _orders_holen(tf.name, _kaputt)          # Token-Datei ist weg → kein Token, kein Netz
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt") as tf2:
+            tf2.write("TESTTOKEN\n")
+        nd3, gr3 = _orders_holen(tf2.name, _kaputt)
+        os.unlink(tf2.name)
+    finally:
+        time.sleep = alt_sleep
+    faelle += [(nd2, None), (gr2.startswith("kein Shop-Token"), True), (nd3, None), (gr3, "Shopify: Testausfall")]
+    # belegte Zuordnung wirkt in der Zeile: eine Fremd-SKU MIT Zuordnung ist CJ-Ware (kein «kein Bestellweg»), nach 45 min ⚠️ als «KEIN CJ-Auftrag»
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".tsv") as tf3:
+        tf3.write("LX-TEST-MAPPED\tCJVID9\tTest\n")
+    global ZUORDNUNG
+    alt_z, ZUORDNUNG = ZUORDNUNG, tf3.name
+    try:
+        zbuf = io.StringIO()
+        with contextlib.redirect_stdout(zbuf):
+            _bestellungen(holen=lambda: ([_o(90013, 1, ["LX-TEST-MAPPED"])], ""), watch={}, jetzt=jetzt)
+    finally:
+        ZUORDNUNG = alt_z
+        os.unlink(tf3.name)
+    faelle += [("KEIN CJ-Auftrag" in zbuf.getvalue() and "kein Bestellweg" not in zbuf.getvalue() and "⚠️" in zbuf.getvalue(), True)]
+    nodes_aus = io.StringIO()
+    with contextlib.redirect_stdout(nodes_aus):
+        _bestellungen(holen=lambda: (None, "Shopify: Testausfall"), watch={}, jetzt=jetzt)
+    faelle += [(nodes_aus.getvalue().strip(), "BESTELLUNGEN: unklar (Shopify: Testausfall)")]                  # ein Ausfall sieht nie aus wie «0 offen»
+    leer_aus = io.StringIO()
+    with contextlib.redirect_stdout(leer_aus):
+        _bestellungen(holen=lambda: ([], ""), watch={}, jetzt=jetzt)
+    faelle += [(leer_aus.getvalue().strip(), "BESTELLUNGEN: 0 offen")]
     ok = all(a == b for a, b in faelle)
     for i, (a, b) in enumerate(faelle):
         print(f"  {'OK  ' if a == b else 'FEHL'} Fall {i + 1}: {a}")
@@ -321,19 +465,22 @@ def selbsttest():
     return 0 if ok else 1
 
 
-def _bestellungen():
+def _orders_holen(token_pfad="/tmp/cj_shop_token.txt", oeffnen=None):
+    """(nodes, grund): bezahlte, offene, unerfüllte/teilerfüllte Bestellungen aus Shopify. nodes=None → grund nennt den Ausfall (Text für «BESTELLUNGEN: unklar (…)»).
+    token_pfad/oeffnen sind für den Selbsttest einspeisbar (Vorgabe: echtes Token, urllib)."""
+    oeffnen = oeffnen or urllib.request.urlopen
     try:
-        tok = open("/tmp/cj_shop_token.txt").read().strip()
+        tok = open(token_pfad).read().strip()
     except Exception as e:
-        print(f"BESTELLUNGEN: unklar (kein Shop-Token: {e})"); return
+        return None, f"kein Shop-Token: {e}"
     # 13.10.2026 Nachtrag: teilerfüllt (Fortura-Teil versandt, CJ-Teil oder Ersatzfall offen) darf nicht aus der Ampel fallen.
     # GEMESSEN: «(… OR …)» wirkt (unfulfilled 12 + shipped 11 = 23); ob «unfulfilled» partial schon einschliesst, war nicht
     # messbar (0 teilerfüllte Bestellungen) → ausdrücklich dazu.
     q = ('{orders(first:20,query:"financial_status:paid AND (fulfillment_status:unfulfilled OR fulfillment_status:partial) AND status:open",'
-         'sortKey:CREATED_AT,reverse:true){nodes{name createdAt '
+         'sortKey:CREATED_AT,reverse:true){nodes{name createdAt displayFulfillmentStatus '
          'totalPriceSet{shopMoney{amount}} '
          'refunds(first:3){id totalRefundedSet{shopMoney{amount}} transactions(first:5){nodes{kind status amountSet{shopMoney{amount}}}}} '
-         'lineItems(first:3){nodes{title sku}}}}}')
+         'lineItems(first:20){nodes{title sku}}}}}')
     req = urllib.request.Request(f"https://{SHOP}/admin/api/2026-01/graphql.json",
         data=json.dumps({"query": q}).encode(),
         headers={"X-Shopify-Access-Token": tok, "Content-Type": "application/json"})
@@ -345,7 +492,7 @@ def _bestellungen():
     nodes, fehler = None, ""
     for versuch in range(6):
         try:
-            d = json.load(urllib.request.urlopen(req, timeout=30))
+            d = json.load(oeffnen(req, timeout=30))
         except Exception as e:
             fehler = str(e)[:80]; time.sleep(2 + 2 * versuch); continue
         if d.get("data"):
@@ -359,11 +506,19 @@ def _bestellungen():
         else:
             time.sleep(2 + 2 * versuch)
     if nodes is None:
-        print(f"BESTELLUNGEN: unklar (Shopify: {fehler})"); return
-    watch = _watch_lesen()
+        return None, f"Shopify: {fehler}"
+    return nodes, ""
+
+
+def _bestellungen(holen=None, watch=None, jetzt=None):
+    """Eine Zeile «BESTELLUNGEN: …». holen/watch/jetzt sind für den Selbsttest einspeisbar (Vorgabe: Shopify, Watch-Datei, Uhr)."""
+    nodes, grund = (holen or _orders_holen)()
+    if nodes is None:
+        print(f"BESTELLUNGEN: unklar ({grund})"); return
+    watch = _watch_lesen() if watch is None else watch
     if not nodes:
         print("BESTELLUNGEN: 0 offen"); return
-    now = dt.datetime.now(dt.timezone.utc)
+    now = jetzt or dt.datetime.now(dt.timezone.utc)
     teile = []
     for o in nodes:
         nr = o["name"].lstrip("#")
@@ -405,8 +560,12 @@ def _bestellungen():
                 st += f" → 💳 zahlen: {ZAHLLISTE}"          # 12.10.: die Zeile führt direkt zum Bezahlen (Dauerauftrag 11.10.)
             # 04.12.2026 (#1053): CJ-Ware ohne CJ-Auftrag warnt nach 45 Minuten statt 2 Stunden (der Automat legt sonst nach ~15 Minuten an,
             # auch der Bestell-Vorrang bei leeren CJ-Punkten braucht nur ~5); andere Ware (Printful, Fortura, von Hand) bleibt bei 2 Stunden.
-            frist = 0.75 if any((x or "").upper().startswith("CJ") for x in skus) else 2
-            warn = " ⚠️" if (not lx and h > frist) or any(watch[k].get("status") in ("TRASH", "CANCELLED") for k in lx) else ""
+            # 06.12.2026 (Rang 5): auch Ware OHNE Bestellweg warnt nach 45 min (vorher 2 h), und CJ-Endstatus (verworfen/storniert/CLOSED bei offener Shopify-Bestellung) sagt, was zu tun ist — siehe warnung().
+            fam = [cj_sku.familie(x, _zuordnung) for x in skus]
+            warn = warnung(h, [watch[k].get("status") for k in lx], o.get("displayFulfillmentStatus") == "UNFULFILLED", fam)
+            ohne_skus = sorted({(x or "").strip() or "ohne SKU" for x, f in zip(skus, fam) if f == "ohne"})
+            if not lx and ohne_skus and "cj" not in fam:
+                st += f", kein Bestellweg für {', '.join(ohne_skus)[:80]}"
             warn = warn or unversandt_warnung([watch[k].get("status") for k in lx], h)
             # 19.10.2026 (Betreiber «1024 check? mail? wo ist es»): von Hand bestellte Ware (Mister DTF, A-Post ohne Sendungsnummer)
             # hat keinen Abgleich — ohne diese Frist stand #1024 acht Tage ohne ⚠️ da. Zusage 3–5 Arbeitstage + A-Post ≈ 8 Tage.
