@@ -14854,3 +14854,15 @@ schokoladen-ohrring-haarstecker-609700	2607140643491601400	16	4.37	ok	landeseite
 sommer-strand-tasche-633000	2607150825301633700	16	9.78	ok	landeseite
 schmuckkasten-618500	2607150153031619100	16	6.48	ok	landeseite
 holzschneidebrett-629100	2605130316001629600	11	55.43	ok	landeseite
+faltbarer-halter-611100	2607111216161612000	16	6.96	ok	landeseite
+personliche-einkaufstasche-612900	2607150840021613600	16	7.25	ok	landeseite
+kaffeebecher-edelstahl-607200	2607140331491607800	16	7.28	ok	landeseite
+kuscheldecke-614600	2607090506111615200	16	9.29	ok	landeseite
+edelstahl-sieb-632100	2606280459381632800	16	7.28	ok	landeseite
+strandtuch-mit-totenkopfmuster-634900	2606230325051635600	16	6.80	ok	landeseite
+kapen-tuch-637600	2606130600571638300	16	8.54	ok	landeseite
+toilettenschrank-3-stufig-600400	2606080941181606200	1	42.45	ok	landeseite
+langarm-pyjama-set-621300	2607141531141621900	16	10.85	ok	landeseite
+nagellack-farbtabelle-605200	2607150859451605900	16	9.29	ok	landeseite
+elektro-kopfmasseur-619700	2607150637431610301	7	18.33	ok	landeseite
+elektrische-wimpernwicklung-mit-temperaturrege-618800	2606250513011619500	7	6.28	ok	landeseite
