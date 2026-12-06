@@ -3,7 +3,7 @@
   Aufruf: render-Tag mit den Argumenten settings (= section.settings) und locale_root (= lx_locale_root) in sections/luxe-edit-home.liquid; Einstellung hero_version
   Ohne Video, ohne JavaScript; Bilder über image_url mit passender Breite; Produkte = Einstellung lxh_products (nur VERÖFFENTLICHTE erscheinen, ein
   Entwurfs-Produkt fällt von selbst heraus). Texte: luxe_home.hero.* (de/fr/en). Rückweg: hero_version = alt oder apply.mjs ZURUECK=1.
-  CSS-Block unverändert aus dem geprüften Entwurf übernommen (SHA-256 11ecd67dd7756547…).
+  CSS-Block unverändert aus dem geprüften Entwurf übernommen (SHA-256 cda0258ecc0c1901…).
 {%- endcomment -%}
 <style>
 /* ===== LuxeStyle · Titelbild «Dunkel und Licht» v2 · alle Klassen lxh- · nichts bewegt sich ===== */
@@ -23,7 +23,7 @@
   position:relative;isolation:isolate;overflow:hidden;
   display:grid;grid-template-columns:minmax(0,1fr);
   grid-template-areas:"kopf" "knopf" "info" "buehne";
-  margin:0 16px;padding:18px 18px 8px;
+  margin:16px 16px 0;padding:18px 18px 8px;
   border-radius:24px;background:var(--lxh-nacht);color:var(--lxh-creme);
   box-shadow:inset 0 1px 0 rgba(var(--lxh-gold-rgb),.2);
   font-family:var(--lxh-sans);
@@ -59,7 +59,7 @@
 .lxh-hero .lxh-pfeil{width:18px;height:18px;stroke-width:2}
 .lxh-hero .lxh-info{grid-area:info;position:relative;z-index:1;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(var(--lxh-gold-rgb),.2)}
 .lxh-hero .lxh-code{margin:0;font-size:14px;line-height:1.4;color:var(--lxh-creme);text-wrap:balance}
-.lxh-hero .lxh-proz{font:italic 600 1.3em/1 var(--lxh-serif);color:var(--lxh-gold)}
+.lxh-hero .lxh-proz{font:italic 600 1.3em/1 var(--lxh-serif);color:var(--lxh-gold);white-space:nowrap}
 .lxh-hero .lxh-codewort{color:var(--lxh-gold-hell);font-weight:700;letter-spacing:.06em;white-space:nowrap}
 .lxh-hero .lxh-vertrauen{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--lxh-leise)}
 .lxh-hero .lxh-vertrauen span{display:block;text-wrap:balance}
@@ -108,7 +108,7 @@
 
 /* ---- Tablet und kleiner Laptop (600–1099): gestapelt und mittig ---- */
 @media (min-width:600px){
-  .lxh-hero{margin:0 24px;padding:34px 34px 14px;border-radius:28px;text-align:center}
+  .lxh-hero{margin:20px 24px 0;padding:34px 34px 14px;border-radius:28px;text-align:center}
   .lxh-hero .lxh-eyebrow{justify-content:center}
   .lxh-hero .lxh-eyebrow::after{display:block}
   .lxh-hero .lxh-h1{font-size:50px;margin-bottom:24px}
@@ -123,7 +123,7 @@
 }
 /* ---- Desktop (ab 1100): Text links, Bühne rechts; bis 1279 nur drei Bogen ---- */
 @media (min-width:1100px){
-  .lxh-hero{margin:0 43px;padding:52px 52px 28px 64px;border-radius:28px;min-height:560px;align-items:center;column-gap:28px;text-align:left;
+  .lxh-hero{margin:20px 43px 0;padding:52px 52px 28px 64px;border-radius:28px;min-height:560px;align-items:center;column-gap:28px;text-align:left;
     grid-template-columns:minmax(0,5.2fr) minmax(0,6fr);
     grid-template-areas:"text buehne"}
   .lxh-hero .lxh-text{display:flex;flex-direction:column;align-items:flex-start;grid-area:text;position:relative;z-index:1}
@@ -175,7 +175,7 @@
       <svg class="lxh-pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
     <div class="lxh-info">
-      <p class="lxh-code"><b class="lxh-proz">–10&nbsp;%</b> {{ 'luxe_home.hero.code_text' | t }} <b class="lxh-codewort" translate="no">WELCOME10</b></p>
+      <p class="lxh-code"><b class="lxh-proz">–10 %</b> {{ 'luxe_home.hero.code_text' | t }} <b class="lxh-codewort" translate="no">WELCOME10</b></p>
       <p class="lxh-vertrauen"><span>{{ 'luxe_home.hero.trust_1' | t }}</span> <span>{{ 'luxe_home.hero.trust_2' | t }}</span></p>
     </div>
   </div>

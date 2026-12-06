@@ -14851,3 +14851,6 @@ runde-goldperle-kette-616000	2607150647051616700	16	4.50	ok	landeseite
 bobo-strohflasche-400-ml-mit-deckel-und-trageb-632800	2605090308181633400	16	7.68	ok	landeseite
 gold-edelstahl-fingerkette-608300	2607141056381608900	16	4.36	ok	landeseite
 schokoladen-ohrring-haarstecker-609700	2607140643491601400	16	4.37	ok	landeseite
+sommer-strand-tasche-633000	2607150825301633700	16	9.78	ok	landeseite
+schmuckkasten-618500	2607150153031619100	16	6.48	ok	landeseite
+holzschneidebrett-629100	2605130316001629600	11	55.43	ok	landeseite
