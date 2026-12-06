@@ -14912,3 +14912,6 @@ modernes-kunstgefass-glasierte-fruchtschale-621800	2601210932541622100	11	65.90	
 goldfolien-huhnerflugel-holzchen-schimmelresis-614100	2601210024331614500	16	6.67	ok	landeseite
 leckdichter-fruhstuckstasse-mit-porridgefach-e-626400	2601150937441626600	16	6.05	ok	landeseite
 holzuhr-r16-classic-613900	2607151026291614700	7	6.28	ok	landeseite
+holzuhr-s27-604200	2607151025041604800	7	6.28	ok	landeseite
+s19-holz-armbanduhr-615600	2607151023401616600	7	6.28	ok	landeseite
+herren-damenuhr-minimalistisch-retro-holz-616000	2607151314041616600	7	6.64	ok	landeseite
