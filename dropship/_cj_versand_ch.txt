@@ -2161,3 +2161,10 @@ gid://shopify/Product/15482000212353	ok	Kabelgebundene In-Ear Kopfhörer aus Met
 gid://shopify/Product/15482000900481	ok	In-Ear Kopfhörer mit Spiegel-Display
 gid://shopify/Product/15493854462337	ok	QC3.0 Schnellladegerät für Mobiltelefone
 gid://shopify/Product/15493860917633	ok	Magnetisiergerät
+gid://shopify/Product/15497442328961	ok	Micro-USB Ladekabel für Android (1.5m)
+gid://shopify/Product/15497453994369	ok	Kabelloses 10W Ultra-Slim Ladegerät
+gid://shopify/Product/15506145575297	ok	Leuchthalsband für Hunde mit LED-Beleuchtung
+gid://shopify/Product/15506241880449	ok	D18 Smartwatch mit Farbdisplay
+gid://shopify/Product/15450850427265	ok	Magnetisches 3-in-1 Ladekabel (540° drehbar)
+gid://shopify/Product/15500984844673	ok	T100 Kabelloses Ladegerät mit Ständer
+gid://shopify/Product/15500999197057	nicht-versendbar	DIY Powerbank für 2x 18650 Akkus
