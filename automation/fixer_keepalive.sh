@@ -3112,6 +3112,27 @@ KLT=/tmp/test_klingen_tor.log
     fi
   fi
 
+  # 06.12.2026 (Lieferanten-Plan Rang 5): BESTELLKETTE-KANARIENVOGEL — Bestellmotor (Ware ohne Bestellweg, Leerzeichen-SKU), Ampel (Frist je Warenfamilie, CJ-Endstatus) und
+  # Nachlauf (TRASH/CANCELLED/CLOSED bei offener Shopify-Bestellung) haben je einen Selbsttest ohne Netz und ohne echte Dateien; verrutscht cj_sku.familie() bei einer neuen SKU-Familie,
+  # hiesse das für die Kundin «bezahlt, nichts passiert». Täglich, ~40 s.
+  BKK=/tmp/test_bestellkette.log
+  if [ -f "$REPO/automation/cj_fulfill_engine.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$BKK" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$BKK"; then
+      ( cd "$REPO" && for t in cj_sku cj_order_engine bestell_ampel cj_fulfill_engine; do
+          timeout 240 python3 "automation/$t.py" --selbsttest > "/tmp/_bk_$t.out" 2>&1; rc=$?
+          echo "$(date -u +%F' '%H:%M) $t rc=$rc $(grep -E 'SELBSTTEST' "/tmp/_bk_$t.out" | tail -1)" >> "$BKK"
+          if [ "$rc" -ne 0 ]; then
+            echo "$(date -u +%F' '%H:%M) BESTELLKETTE FEHLER $t (Exit $rc)" >> "$BKK"
+            grep -E "FEHL|Traceback|Error" "/tmp/_bk_$t.out" | head -5 >> "$BKK"
+          fi
+        done )
+    fi
+    if [ -s "$BKK" ] && tail -n 12 "$BKK" | grep -q "FEHLER\|GESCHEITERT"; then
+      echo "⚠️ BESTELLKETTE: Kanarienvogel gefallen — tail -12 $BKK"
+    fi
+  fi
+
   # 20.10.2026: GOOGLE-ENTFERNT-LEDGER-KANARIENVOGEL — bewusst aus dem Google-Kanal entfernte Handles (Ledger _*unpub*.tsv, ohne Sperr-Tag)
   # holte der taegliche Kanal-Schliesser zurueck (112 in 109 s am 13.10.). Der Helfer lebt in google_sperrliste.entfernte_handles().
   GEL=/tmp/test_google_entfernt_ledger.log

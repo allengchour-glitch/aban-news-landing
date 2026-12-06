@@ -62,6 +62,29 @@
 
 
 
+## 📦 Bestellkette («Lieferanten-Plan» Rang 5, 06.12.2026 ~16:00–16:40 UTC, Ultracode an): bezahlte Ware ohne Automaten wurde still übersprungen — jetzt laut, eine Quelle für «wer bestellt das?», Ampel und Nachlauf sagen, was zu tun ist
+
+**Klasse:** Ein Automat, der Ware, die er nicht kennt, mit `continue` überspringt, ist für die Kundin dasselbe wie keiner (die Lehre vom 03.09. galt nur für Fehlschläge, nicht für «nicht zuständig»).
+
+**GEMESSEN (06.12.)**
+- Letzte 52 Bestellungen (seit 21.06., 64 Positionen): 49 CJ, 3 Printful, 2 Fortura, **10 «andere»** — Mister-DTF-Transfer (#1024), Kristall-Set (#1020, per Zuordnung), BigBuy `BB-…` (#1004–#1010), WM-Trikot (#1005), SKU leer (#1008). Jede lief nur, weil ein Mensch sie sah; der Bestellmotor schrieb dazu «keine CJ-Artikel (anderer Lieferant)» ins Log.
+- 6 aktive Produkte tragen die Leerzeichen-SKU «CJY 104734501AZ» (u. a. die am 04.12. beworbene Leckmatte); `ist_cj_sku` lehnte sie ab → eine bezahlte Bestellung wäre ohne ein Wort liegengeblieben.
+- Nachlauf `cj_fulfill_engine`: jeder CJ-Status ausser SHIPPED/DELIVERED/IN_CART hiess «wartet auf Versand» — auch TRASH/CANCELLED (wird nie versandt) und CLOSED (abgeschlossen, Shopify nie erfüllt = Kundin ohne Versandmeldung). Die Ampel kannte TRASH/CANCELLED ohne Text, CLOSED gar nicht.
+
+**GEÄNDERT (alles committed, Draft-PR #1608)**
+- `cj_sku.py`: `eigener_weg()` (Fortura `fortura-…`, Printful `<6–8 Ziffern>_<4–6>`, Prodigi `GLOBAL-…`), `leerzeichen_form()` (bewusst NICHT in `ist_cj_form`: die Lager-/Auslistungs-Wächter prüfen sie nicht auf Verdacht), **`familie(sku, zugeordnet)` → 'cj' | 'eigen' | 'ohne'** = EINE Antwort für Motor, Ampel und Nachlauf.
+- `cj_order_engine.py`: `ohne_bestellweg()` (nicht CJ, kein eigener Weg, versendet, kein Gutschein); Bestellung ohne CJ-Position und mit solcher Ware → nach `OHNE_WEG_MIN` (45) Minuten EINE Meldung je Bestellung (Schlüssel `<nr>-ohneweg`, ohne Zahllink, Text «von Hand bestellen oder erstatten»), davor «⏳ … meldet sich nach 45 min»; unlesbares `createdAt` meldet sofort. Die Bestell-Abfrage liefert dafür `requiresShipping` + `isGiftCard`.
+- `bestell_ampel.py`: Frist «KEIN CJ-Auftrag» 45 min für CJ-Ware UND Ware ohne Bestellweg, 2 h nur noch für versorgte Fremdware; Beschriftung «kein Bestellweg für SKU»; `endstatus_warnung()`: TRASH/CANCELLED immer, CLOSED nur bei unerfüllter Shopify-Bestellung (teilerfüllt bleibt still), jeweils mit Handlungstext; Abfrage liest `displayFulfillmentStatus` und 20 statt 3 Positionen. `_orders_holen()`/`_bestellungen()` einspeisbar, damit die Verdrahtung getestet ist.
+- `cj_fulfill_engine.py`: TRASH/CANCELLED/CLOSED bei noch offener CJ-Position in Shopify → laut + ein Push je Bestellung/Status (`<nr>-cj-<STATUS>`); **erfüllt wird weiterhin nichts** (CLOSED trägt auch Nummern ohne Versand); still bei schon erfüllter Shopify-Bestellung oder nur Fortura-Positionen; unlesbares Shopify = laut. Neu `--selbsttest`.
+
+**BEWEIS:** Selbsttests `cj_sku` (alle ok), `cj_order_engine` (+9 Fälle, Direktprüfung je Bedingung, Abfrage-Felder), `bestell_ampel` (94 Fälle inkl. Verdrahtung über gespielte Shopify-Antwort), `cj_fulfill_engine` (8 Fälle + 8 Zweige). **Mutationsproben:** Motor/SKU 20 (19 erkannt, 1 äquivalent: `re.match` verankert schon), Ampel 22/22, Nachlauf 14/14 (eine redundante Schicht nur im Doppel erkannt). Zwei Proben fielen zuerst durch und führten zu je einem neuen Fall («unlesbares Alter» im Motor, «Kommentarzeile mit Tab» in der Zuordnung).
+
+**WÄCHTER:** `fixer_keepalive.sh` — täglicher BESTELLKETTE-Kanarienvogel (`/tmp/test_bestellkette.log`, die vier Selbsttests; Alarm «⚠️ BESTELLKETTE: Kanarienvogel gefallen»; Block mit einem absichtlich kaputten Test auf Alarm geprüft). Wirkt nach dem nächsten Aufseher-Neustart.
+
+**FALLE (für den nächsten Bauer):** `NTFY_TOPIC` ist in dieser Umgebung nicht gesetzt → die Pushes laufen nur ins Log und in die Ampel-Zeile («Engine: Ware ohne Bestellweg …»); der Betreiber-Schritt «ntfy-Thema eintragen» (Klickliste) macht sie erst zu einer Handy-Nachricht. Printful/Prodigi-Ware zeigt weiter «KEIN CJ-Auftrag ⚠️» nach 2 h (bisheriges Verhalten, unverändert).
+
+**OFFEN (Rang 5, kleiner):** Routine-Text «Bestellwächter» nennt die Ware-ohne-Bestellweg-Meldung noch nicht (braucht Betreiber-Ja für Routinen-Änderung); `ausverkauft.sperren` nach dem Push; Mischkörbe CJ + Nicht-CJ melden weiter «gemischt, manuell aufteilen» (laut, aber ohne Automat — der Nachlauf kann seit 27.11. Teilerfüllung, der Motor noch nicht).
+
 ## 🧭 Menü + Kollektionstitel («ich_jetzt»-Inventar, 06.12.2026 ~17:25 UTC): zwei Regale im Hauptmenü, «Luftreiniger & Klimageräte» → «Luftreiniger, Heizlüfter & Entfeuchter»
 
 **GEMESSEN vorher:** `streetwear-grafik` (293 aktive Produkte) und `glamour-glitzer` (87) standen als Startseiten-Reihen, aber in KEINEM Menü; die Kollektion `luftreiniger-klimageraete` (55 Produkte) verspricht Klimageräte, es gibt keines (SEO-Titel war schon ehrlich).
