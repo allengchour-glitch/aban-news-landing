@@ -1,7 +1,7 @@
 {
- "zeit": "2026-12-06T08:44Z",
- "plan": 84,
- "ok": 84,
+ "zeit": "2026-12-06T10:39Z",
+ "plan": 85,
+ "ok": 85,
  "befunde": [],
  "seo_abweichend": [
   "powerbanks",
@@ -170,12 +170,6 @@
    "woerter": 18,
    "produkte": 60,
    "pfad": "Elektronik > Handy & Laden > Handyhalter & Ständer"
-  },
-  {
-   "handle": "luftreiniger-klimageraete",
-   "woerter": 38,
-   "produkte": 55,
-   "pfad": "Wohnen & Garten > Raumluft & Klima > Luftreiniger & Klimageräte"
   },
   {
    "handle": "bueroelektronik",
