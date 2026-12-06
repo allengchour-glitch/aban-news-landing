@@ -10543,3 +10543,17 @@ gid://shopify/Product/15489629094273	zugeordnet	3	High-Waist Slim-Fit Jeans für
 gid://shopify/Product/15489629192577	zugeordnet	18	Herren Jeansjacke im Relaxed Fit
 gid://shopify/Product/15489629290881	zugeordnet	40	Outdoor-Jacke für Herren mit Kapuze
 gid://shopify/Product/15489629323649	zugeordnet	15	Amerikanische Herrenjacke mit Reverskragen
+gid://shopify/Product/15489629454721	zugeordnet	21	Herren Cord-Jacke mit Revers, gefüttert
+gid://shopify/Product/15489629487489	zugeordnet	21	Denim-Jacke für Herren
+gid://shopify/Product/15489629553025	zugeordnet	30	Outdoor Fleecejacke für Herren
+gid://shopify/Product/15489629618561	zugeordnet	36	Herren Kapuzen-Mantel, dick wattiert
+gid://shopify/Product/15489700954497	zugeordnet	36	Laufschuhe mit Hoehe
+gid://shopify/Product/15489701216641	zugeordnet	44	Outdoor-Schuhe
+gid://shopify/Product/15489701478785	zugeordnet	12	Graffiti Sneaker
+gid://shopify/Product/15489702068609	zugeordnet	54	Wasserdichte Worker-Stiefel
+gid://shopify/Product/15489829831041	zugeordnet	16	Gestreifte Sneaker
+gid://shopify/Product/15489830355329	zugeordnet	21	Sommer-Sneaker · Herren
+gid://shopify/Product/15489830584705	zugeordnet	20	Chinesische Stoffschuhe
+gid://shopify/Product/15489830879617	zugeordnet	40	Atmungsaktive Freizeitschuhe
+gid://shopify/Product/15489830977921	zugeordnet	16	Hohe Lederstiefel
+gid://shopify/Product/15490086994305	zugeordnet	28	Winter Schuhe
