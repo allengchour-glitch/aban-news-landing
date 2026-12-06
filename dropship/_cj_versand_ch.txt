@@ -1860,3 +1860,11 @@ gid://shopify/Product/15495143063937	ok	Vierfach-Schnellladegerät für Elektrow
 gid://shopify/Product/15508452573569	ok	Show Off S20WS Sport-Kamera
 gid://shopify/Product/15524257857921	ok	Smartwatch mit 2-Zoll-Display und Silikonarmband
 gid://shopify/Product/15460659691905	ok	Quadrocopter mit HD-Kamera und Gestensteuerung
+gid://shopify/Product/15479467049345	ok	H10 Smartwatch mit Runddisplay
+gid://shopify/Product/15499809522049	nicht-versendbar	Lithium-Ionen-Akkumulator für ferngesteuerte Fahrzeuge
+gid://shopify/Product/15501848445313	nicht-versendbar	Half Moon LED-Nagellampe mit Handyhalterung
+gid://shopify/Product/15448950604161	ok	Vogelhaus mit Infrarotkamera & Solarpanel
+gid://shopify/Product/15449485934977	ok	Wasserdichte Action-Kamera mit 4K-Auflösung
+gid://shopify/Product/15455680168321	nicht-versendbar	Kamera-Helikopter für Luftaufnahmen
+gid://shopify/Product/15508415807873	ok	X7 Smartwatch mit TWS Bluetooth Headset
+gid://shopify/Product/15449598165377	ok	Solar 5 Smartwatch
