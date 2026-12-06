@@ -1,0 +1,74 @@
+{%- liquid
+  assign lxh_loc = locale_root | default: '/'
+  assign lxh_geschenke = lxh_loc | append: 'collections/geschenke-unter-50-franken'
+  assign lxh_alle = pages['alle-kategorien'].url
+  assign lxh_produkte = settings.lxh_products
+  assign lxh_anzahl = lxh_produkte | size
+-%}
+<section data-hero class="lxh-hero" aria-labelledby="lxh-h1">
+  <div class="lxh-licht" aria-hidden="true"></div>
+  <div class="lxh-kegel" aria-hidden="true"></div>
+
+  <div class="lxh-kopf">
+    <p class="lxh-eyebrow">{{ 'luxe_home.sch_nes_f_r_deinen_alltag_14a23' | t }}</p>
+    <h1 class="lxh-h1" id="lxh-h1"><span class="lxh-z1">{{ 'luxe_home.hero.heading_first' | t }}</span> <span class="lxh-z2">{{ 'luxe_home.hero.heading_second' | t }}</span></h1>
+    <p class="lxh-sub">{{ 'luxe_home.hero.sub' | t }}</p>
+  </div>
+
+  <div class="lxh-aktion">
+    <a class="lxh-knopf" data-cta href="{{ lxh_geschenke }}">{{ 'luxe_home.hero.cta_gifts' | t }}
+      <svg class="lxh-pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="lxh-link" href="{{ lxh_alle }}">{{ 'luxe_home.hero.categories' | t }}</a>
+  </div>
+
+  <div class="lxh-info">
+    <p class="lxh-code"><b class="lxh-proz">–10&nbsp;%</b> {{ 'luxe_home.hero.code_text' | t }} <b class="lxh-codewort" translate="no">WELCOME10</b></p>
+    <p class="lxh-vertrauen"><span>{{ 'luxe_home.hero.trust_1' | t }}</span> <span>{{ 'luxe_home.hero.trust_2' | t }}</span></p>
+  </div>
+
+  {%- if lxh_anzahl >= 3 -%}
+  <div class="lxh-buehne">
+    <div class="lxh-funkeln" aria-hidden="true"></div>
+    <ul class="lxh-reihe" aria-label="{{ 'luxe_home.hero.products_label' | t | escape }}">
+      {%- for p in lxh_produkte limit: 4 -%}
+        {%- liquid
+          assign lxh_nr = forloop.index
+          case lxh_nr
+            when 1
+              assign lxh_sizes = '(min-width:900px) 390px, (min-width:600px) 260px, 170px'
+              assign lxh_breite = 480
+              assign lxh_widths = '240, 320, 480'
+            when 2
+              assign lxh_sizes = '(min-width:900px) 240px, (min-width:600px) 200px, 120px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+            when 3
+              assign lxh_sizes = '(min-width:900px) 200px, (min-width:600px) 170px, 100px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+            else
+              assign lxh_sizes = '(min-width:900px) 190px, 130px'
+              assign lxh_breite = 360
+              assign lxh_widths = '160, 240, 360'
+          endcase
+          assign lxh_frei = false
+          if settings.lxh_freisteller contains p.handle
+            assign lxh_frei = true
+          endif
+        -%}
+        <li class="lxh-k{{ lxh_nr }}"><a class="lxh-karte" href="{{ p.url }}">
+          <span class="lxh-bogen{% if lxh_frei %} lxh-frei{% endif %}">
+            {%- if p.featured_image -%}
+              {%- if lxh_nr == 1 -%}
+                {{ p.featured_image | image_url: width: lxh_breite | image_tag: widths: lxh_widths, sizes: lxh_sizes, alt: p.title, loading: 'eager', fetchpriority: 'high' }}
+              {%- else -%}
+                {{ p.featured_image | image_url: width: lxh_breite | image_tag: widths: lxh_widths, sizes: lxh_sizes, alt: p.title, loading: 'lazy', decoding: 'async' }}
+              {%- endif -%}
+            {%- endif -%}
+          </span>
+          <span class="lxh-preis">{% if p.price_varies %}<span class="lxh-ab">{{ 'luxe_home.hero.ab' | t }} </span>{% endif %}{{ p.price | money }}</span></a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  {%- endif -%}
+</section>
