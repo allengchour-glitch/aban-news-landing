@@ -1968,3 +1968,4 @@ gid://shopify/Product/15516103377281	ok	Bluetooth Sport Smartwatch mit Schrittz�
 gid://shopify/Product/15517567943041	ok	M16Plus Smartwatch mit Gesundheitsmonitoring
 gid://shopify/Product/15521256604033	ok	Sternenlicht-Projektor für Schlafzimmer
 gid://shopify/Product/15522129084801	ok	ESM Beauty Augenmasken-Massagegerät
+gid://shopify/Product/15523199287681	ok	Smartwatch mit Anruffunktion
