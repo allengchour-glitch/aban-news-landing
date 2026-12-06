@@ -14348,3 +14348,6 @@ keramik-raucherofen-mit-handzeichnung-620200	2505160319071620400	16	8.92	ok	land
 leuchtende-sommer-schuhe-fur-babys-832192	1493049990233329664	16	6.48	ok	landeseite
 weiche-babyschuhe-aus-plusch-807744	1490920009600471040	16	5.47	ok	landeseite
 kinder-webbing-sandalen-345280	1482975556168454144	16	7.99	ok	landeseite
+keramik-vase-im-origami-stil-609000	2504160145131609200	16	20.79	ok	landeseite
+badetuch-set-mit-logodruck-603500	2512210316021603800	16	6.17	ok	landeseite
+3-teiliges-kochset-fur-unterwegs-607400	2503120959111607600	16	23.00	ok	landeseite
