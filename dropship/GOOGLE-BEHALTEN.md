@@ -1,12 +1,8 @@
-# Google behalten — Stand 2026-12-06 04:45 UTC
+# Google behalten — Stand 2026-12-06 21:39 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**192 Produkte sollen das Tag tragen** (Google-Besuch 192, Anlass 0) · neu 192 · weg 0 · nicht getaggt wegen Hausregel/Status 29 · Rückkehr offen (nicht auf Google, im Manifest): 87 · Trockenlauf
-
-## Meldungen
-
-- Schaufenster-Stufe «Nachfrage/Anlass» steht noch nicht auf main (PR #3331): nur Trockenlauf, keine Tags geschrieben (OHNE_PR=1 schreibt trotzdem)
+**200 Produkte sollen das Tag tragen** (Google-Besuch 200, Anlass 0) · neu 200 · weg 0 · nicht getaggt wegen Hausregel/Status 29 · Rückkehr offen (nicht auf Google, im Manifest): 91 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -91,6 +87,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `kupferarmreif-mit-bunten-zirkonia-einlagen-614900`
 - `kuscheldecke-mit-halloween-print-611200`
 - `lauflern-socken-mit-grip-288576`
+- `led-lichtervorhang-santa-claus-637700`
 - `led-wasserwellen-projektionsleuchte-677504`
 - `lederjacke-im-korean-style-fur-herren-636600`
 - `leinen-set-lino-weste-weite-hose`
@@ -98,12 +95,11 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `lenkrad-aufsatz-fur-ps5-controller-610500`
 - `leoparden-volantkleid-fur-den-sommer-462400`
 - `leuchtendes-diamond-painting-fur-erwachsene-557376`
+- `loungewear-pyjama-set-fur-die-ganze-familie-603800`
 - `manner-geldborse-mit-tri-fold-design-607600`
 - `marathon-carbon-racing-laufschuhe-609500`
 - `mattes-portugiesisches-besteck-set-24-teilig-059968`
 - `maxi-kleid-aria-langarm-tailliert-mit-gurtel`
 - `mesh-haartrockenhaube-fur-locken-627900`
 - `nagelverlangerungs-gel-set-198336`
-- `new-minority-skateboard-schuhe-605200`
-- `personalisierbare-kopfhorer-a8ab40`
 
