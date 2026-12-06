@@ -6124,3 +6124,4 @@ keramik-einzelportion-pfanne-629400	gesetzt-1
 leder-rucksack-fur-business-alltag-623000	gesetzt-3
 leder-rucksack-mit-mehreren-taschen-621100	gesetzt-3
 portabler-isolierbecher-623700	gesetzt-3
+leichtes-reisegepack-605900	gesetzt-3
