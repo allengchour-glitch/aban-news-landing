@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 21:22 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 22:24 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 217 · **114 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 101, teilweise: 4, keine: 9; Preisspanne > 2×: 32) · 1 CJ-Variante: 103 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 222 · **115 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 100, teilweise: 4, keine: 11; Preisspanne > 2×: 32) · 1 CJ-Variante: 107 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -29,6 +29,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`) | 12 | 12 | 8.43–8.87 | 28.90 | Brown-US, Brown-EU, Brown-UK, Green-US |
 | Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`) | 12 | 12 | 12.22–15.68 | 37.90 | AU-Red, EU-Red, UK-Red, US-Red |
 | Multifunktionale Bluetooth-Tischlampe mit Weckfunktion (`multifunktionale-bluetooth-tischlampe-mit-weck-953536`) | 12 | 12 | 16.42–16.42 | 43.90 | Rectangular Lampshade-US, Rectangular Lampshade-EU, Rectangular Lampshade-UK, Rectangular Lampshade-AU |
+| Winterpullover für Golden Retriever (`winterpullover-fur-golden-retriever-921303`) | 12 | 0 | 7.53–10.54 | 24.90 | Yellow green-XXL, Yellow green-7XL, Orange blue-6XL, Yellow green-6XL |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`) | 11 | 11 | 5.77–5.77 | 21.90 | Royal blue, Orange, Light pink, Silver grey |
 | Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`) | 11 | 11 | 6.82–6.82 | 16.90 | A-40x40cm pillowcase plus pillow, B-40x40cm pillowcase plus pillow, C-40x40cm pillowcase plus pillow, D-40x40cm pillowcase plus pillow |
@@ -63,6 +64,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | U-förmiges Schwangerschaftskissen – Taillenstütze (`u-formiges-schwangerschaftskissen-taillenstutz-204416`) | 6 | 5 | 3.55–4.32 | 23.90 | Pink Independent Liner, Blue Independent Liner, Green Independent Liner, Pink Not Detachable |
 | Ausziehbare Küchenarmatur für Kochfeld (`ausziehbare-kuchenarmatur-fur-kochfeld-408960`) | 6 | 6 | 28.71–38.14 | 89.90 | Chrome silver, Brushed primary color, Black, Gold |
 | LED-Weihnachtsstern zum Aufhängen · batteriebetrieben (`led-weihnachtsstern-zum-aufhangen-batteriebetr-600900`) | 6 | 6 | 3.19–9.9 | 34.90 | Bell-Battery Type, Christmas Tree-Battery Type, Merry Christmas-Battery Type, Santa Claus-Battery Type |
+| Weihnachtsbaumdecke aus Vliesstoff 40 x 25 cm (`weihnachtsbaumdecke-aus-vliesstoff-40-x-25-cm-862464`) | 6 | 6 | 4.1–4.1 | 24.90 | Style1, Style2, Style3, Style4 |
+| Katzenspielzeug mit Glocke, Feder und Korkball (`katzenspielzeug-mit-glocke-feder-und-korkball-614200`) | 6 | 0 | 2.94–3.68 | 16.90 | Playful Meow Bell Ball, Cat Paw Print Bell Ball, Heart Cat Bell Ball, Feather Play Cat Bell Ball |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
@@ -70,6 +73,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`) | 5 | 5 | 3.1–3.1 | 16.90 | 9.6x8.2x1.6CM-silvery, 9.6x8.2x1.6CM-blue, 9.6x8.2x1.6CM-Golden, 9.6x8.2x1.6CM-black |
 | Sofahusse elastisch · geometrisch · 90–140 cm (`sofahusse-elastisch-geometrisch-90-140-cm-981248`) | 5 | 5 | 5.62–15.63 | 42.90 | Spring-Single 90to140cm, Spring-Double 150to185cm, Spring-Three 190to230cm, Spring-Four people 235to300cm |
 | Armband mit Krone-Charme, verstellbar 16 cm (`armband-mit-krone-charme-verstellbar-16-cm-392000`) | 5 | 5 | 6.71–20.89 | 36.90 | Rose Gold, Silver, Black, Gold |
+| Hundemantel mit Druckgrafik (`hundemantel-mit-druckgrafik-686848`) | 5 | 5 | 3.72–3.95 | 16.90 | Photo Color-S, Photo Color-M, Photo Color-L, Photo Color-XL |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
@@ -85,9 +89,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kosmetikspiegel mit LED und Vergrösserung (`kosmetikspiegel-mit-led-und-vergrosserung-624300`) | 4 | 4 | 7.99–9.03 | 24.90 | Black-10 Times, Black-20 Times, Black-30 Times, Black-40 Times |
 | LED Gesichtsmasken-Set mit Farblicht (`led-gesichtsmasken-set-mit-farblicht-278656`) | 4 | 4 | 10.49–11.29 | 34.90 | Gold-No box-USB, Gold-Tape box-USB, Rose Gold-No box-USB, Rose Gold-Tape box-USB |
 | Aufbewahrungsbox aus Baumwollseil mit Deckel (`aufbewahrungsbox-aus-baumwollseil-mit-deckel-635300`) | 4 | 4 | 8.14–8.14 | 54.90 | White Solid Color Style-46cmx36cm, Pure Black Style-46cmx36cm, Light Coffee White Model-46cmx36cm, Black Coffee Style-46cmx36cm |
-| Multifunktionaler elektrischer Kochtopf 600 W (`multifunktionaler-elektrischer-kochtopf-600-w-913408`) | 4 | 4 | 8.51–8.59 | 46.90 | White-US, White-EU, White-UK, White-AU |
 | Käsereibe aus Edelstahl (`kasereibe-aus-edelstahl-b24991`) | 4 | 4 | 2.62–5.16 | 22.90 | Bagged, Two cheese grates boxed, Single cheese planer set boxe, Boxed |
-| Kinderzimmer-Wandlampe bunte Wolke (`kinderzimmer-wandlampe-bunte-wolke-614720`) | 4 | 4 | 19.2–19.2 | 46.90 | Blue, Yellow, Pink, White |
 | Grosse Deckenlampe – schlicht & modern (`grosse-deckenlampe-schlicht-modern-607680`) | 4 | 4 | 31.48–52.39 | 88.90 | Single lap 40cm black-White light, Single lap 40cm black-Stepless dimming, Single lap 60cm black-White light, Single lap 60cm black-Stepless dimming |
 | Tischläufer mit Elch und Schneemann, 35 x 180 cm (`tischlaufer-mit-elch-und-schneemann-35-x-180-c-7cdb1a`) | 4 | 4 | 2.95–3.12 | 16.90 | B, K, A, C |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
@@ -100,7 +102,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`) | 3 | 3 | 9.93–22.14 | 31.90 | Silver-Couples, Silver-Male ring, Silver-Female  ring |
 | Barberschere 17,5 cm – Edelstahl, 62 HRC (`barberschere-17-5-cm-edelstahl-62-hrc-60163a`) | 3 | 0 | 5.96–11.92 | 30.90 | Flat shear, Two piece set, Dental scissors |
 | Gesichtsprimer für mattes Finish – 30 g (`gesichtsprimer-fur-mattes-finish-30-g-239471`) | 3 | 0 | 4.38–4.38 | 16.90 | Natural color, Light Green, Light Purple |
-| 2-in-1 Ölspender mit Silikon-Pinsel, 550 ml (`2-in-1-olspender-mit-silikon-pinsel-550-ml-656960`) | 3 | 3 | 2.37–2.37 | 19.90 | Yellow, Green, Brown |
 | Silikon-Mushroom-Eiswürfelform – leicht lösbar (`silikon-mushroom-eiswurfelform-leicht-losbar-440320`) | 3 | 3 | 2.09–2.09 | 16.90 | Grey, Yellow, Baby blue |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |

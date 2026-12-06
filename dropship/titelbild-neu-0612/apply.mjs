@@ -3,7 +3,8 @@
 // Rücklesen und selbsttätigem Rückweg. Vorgabe ist der TROCKENLAUF.
 //   node dropship/titelbild-neu-0612/apply.mjs               Trockenlauf: zeigt je Datei neu / ändern / gleich
 //   LIVE=1 node dropship/titelbild-neu-0612/apply.mjs        schreibt (Reihenfolge: locales → snippets → assets → sections → templates → layout)
-//   ZURUECK=1 LIVE=1 node …/apply.mjs                        stellt den Stand aus vor/ wieder her und löscht Dateien, die es vorher nicht gab
+//   ZURUECK=1 [LIVE=1] node …/apply.mjs                      Rückweg (ohne LIVE nur Trockenlauf): spielt NUR die Dateien aus vor/ zurück, die neu/ verändert hat, und löscht Dateien, die es vorher nicht gab.
+//                                                            Weicht eine Live-Datei von neu/ UND vor/ ab (fremde Änderung seit dem Einspielen) → Abbruch Exit 5 (RUECKWEG_ERZWINGEN=1 überschreibt bewusst).
 //   node dropship/titelbild-neu-0612/apply.mjs --selbsttest  prüft die reinen Teile (Reihenfolge, Drift, JSON, Rückweg-Plan)
 // Regeln: vor/ enthält den Live-Stand VOR der Änderung (SHA256-vor.txt); weicht eine Live-Datei davon ab, bricht der Lauf ab (Exit 5),
 // damit nie eine fremde Änderung überschrieben wird. Neue Dateien (nur in neu/) werden beim Rückweg gelöscht.
@@ -34,6 +35,19 @@ export function rueckwegPlan(vorDateien, neuDateien) {
   const vor = new Set(vorDateien);
   return { zurueckspielen: sortiere(vorDateien), loeschen: sortiere(neuDateien.filter(d => !vor.has(d))).reverse() };
 }
+/** Rückweg je Datei. Fehler vom 06.12.: der erste Rückweg spielte ALLE gesicherten Dateien zurück, auch fünf, die das Einspielen nie angefasst hat (theme.liquid, meta-tags, luxe-edit.*) —
+ *  eine fremde Änderung daran wäre still überschrieben worden. live = Live-Text oder null; vor = gesicherter Text oder null (Datei gab es vorher nicht);
+ *  neu = Text aus neu/ oder null (die Änderung berührt die Datei gar nicht). */
+export function rueckwegPlanen(liste) {
+  return liste.map(({ datei, live, vor, neu }) => {
+    if (!erlaubt(datei)) return { datei, aktion: 'ABGELEHNT', grund: 'Pfad nicht erlaubt' };
+    if (neu == null || (vor != null && sha(vor) === sha(neu))) return { datei, aktion: 'unberuehrt' };
+    if (live == null && vor == null) return { datei, aktion: 'gleich' };
+    if (live != null && vor != null && sha(live) === sha(vor)) return { datei, aktion: 'gleich' };
+    if (live != null && sha(live) !== sha(neu)) return { datei, aktion: 'DRIFT', grund: 'Live-Datei weicht von der Änderung ab (fremde Änderung seit dem Einspielen)' };
+    return { datei, aktion: vor == null ? 'loeschen' : 'zurueckspielen' };
+  });
+}
 
 function lesenBaum(ordner) {
   const aus = {}; if (!fs.existsSync(ordner)) return aus;
@@ -57,6 +71,17 @@ function selbsttest() {
   const r = rueckwegPlan(['sections/a.liquid', 'locales/de.json'], ['sections/a.liquid', 'snippets/neu.liquid', 'locales/de.json']);
   t('Rückweg: zurückspielen in Reihenfolge', JSON.stringify(r.zurueckspielen) === JSON.stringify(['locales/de.json', 'sections/a.liquid']));
   t('Rückweg: nur Neues wird gelöscht', JSON.stringify(r.loeschen) === JSON.stringify(['snippets/neu.liquid']));
+  const rw = (o) => rueckwegPlanen([{ datei: 'sections/x.liquid', ...o }])[0].aktion;
+  t('Rückweg je Datei: von neu/ geänderte Datei, live = neu → zurückspielen', rw({ live: 'b', vor: 'a', neu: 'b' }) === 'zurueckspielen');
+  t('Rückweg je Datei: GEGENPROBE gesicherte, aber nie veränderte Datei (vor = neu) → unberührt', rw({ live: 'FREMD', vor: 'a', neu: 'a' }) === 'unberuehrt');
+  t('Rückweg je Datei: GEGENPROBE Datei nur in vor/ (neu/ berührt sie nicht) → unberührt', rw({ live: 'FREMD', vor: 'a', neu: null }) === 'unberuehrt');
+  t('Rückweg je Datei: live schon = vor → gleich', rw({ live: 'a', vor: 'a', neu: 'b' }) === 'gleich');
+  t('Rückweg je Datei: GEGENPROBE fremde Änderung (weder vor noch neu) → DRIFT', rw({ live: 'FREMD', vor: 'a', neu: 'b' }) === 'DRIFT');
+  t('Rückweg je Datei: neue Datei (vor fehlt), live = neu → löschen', rw({ live: 'b', vor: null, neu: 'b' }) === 'loeschen');
+  t('Rückweg je Datei: neue Datei schon weg → gleich', rw({ live: null, vor: null, neu: 'b' }) === 'gleich');
+  t('Rückweg je Datei: GEGENPROBE neue Datei live verändert → DRIFT, nicht löschen', rw({ live: 'FREMD', vor: null, neu: 'b' }) === 'DRIFT');
+  t('Rückweg je Datei: live fehlt, Sicherung da → zurückspielen', rw({ live: null, vor: 'a', neu: 'b' }) === 'zurueckspielen');
+  t('Rückweg je Datei: Pfad ausserhalb → abgelehnt', rueckwegPlanen([{ datei: 'secrets/x', live: null, vor: 'a', neu: 'b' }])[0].aktion === 'ABGELEHNT');
   t('sha unterscheidet 1 Zeichen', sha('a') !== sha('b'));
   console.log(`${ok} Prüfungen bestanden, ${fehler.length} gescheitert`); for (const f of fehler) console.log('  ✗ ' + f);
   return fehler.length === 0;
@@ -94,13 +119,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   const vor = lesenBaum(path.join(hier, 'vor')), neu = lesenBaum(path.join(hier, 'neu'));
   if (zurueck) {
-    const rp = rueckwegPlan(Object.keys(vor), Object.keys(neu));
-    console.log('RÜCKWEG: zurückspielen', rp.zurueckspielen.join(', '), '| löschen', rp.loeschen.join(', ') || '–');
-    if (!live) { console.log('Trockenlauf'); process.exit(0); }
-    await schreiben(vor, gruppen(rp.zurueckspielen));
-    for (const d of rp.loeschen) { const r = (await gql(`mutation($id:ID!,$f:[String!]!){themeFilesDelete(themeId:$id,files:$f){deletedThemeFiles{filename} userErrors{filename message}}}`, { id: main.id, f: [d] })).themeFilesDelete; if (r.userErrors.length) console.error('Löschen', d, JSON.stringify(r.userErrors)); }
-    const nach = await lesen(rp.zurueckspielen);
-    const ab = rp.zurueckspielen.filter(d => nach[d] !== vor[d]);
+    const alle = [...new Set([...Object.keys(vor), ...Object.keys(neu)])];
+    const lv = await lesen(alle);
+    const rplan = rueckwegPlanen(alle.map(d => ({ datei: d, live: (d in lv) ? lv[d] : null, vor: (d in vor) ? vor[d] : null, neu: (d in neu) ? neu[d] : null })));
+    for (const p of rplan) console.log(p.aktion.padEnd(13), p.datei, p.grund || '');
+    const erzwingen = process.env.RUECKWEG_ERZWINGEN === '1';
+    if (rplan.some(p => p.aktion === 'ABGELEHNT' || (p.aktion === 'DRIFT' && !erzwingen))) { console.error('ABBRUCH: fremde Änderung oder unerlaubter Pfad (RUECKWEG_ERZWINGEN=1 überschreibt sie bewusst)'); process.exit(5); }
+    const spielen = sortiere(rplan.filter(p => p.aktion === 'zurueckspielen' || (p.aktion === 'DRIFT' && vor[p.datei] != null)).map(p => p.datei));
+    const loeschen = sortiere(rplan.filter(p => p.aktion === 'loeschen' || (p.aktion === 'DRIFT' && vor[p.datei] == null)).map(p => p.datei)).reverse();
+    console.log('RÜCKWEG: zurückspielen', spielen.join(', ') || '–', '| löschen', loeschen.join(', ') || '–');
+    if (!live) { console.log('Trockenlauf — nichts geschrieben'); process.exit(0); }
+    if (!spielen.length && !loeschen.length) { console.log('Rückweg: nichts zu tun'); process.exit(0); }
+    await schreiben(vor, gruppen(spielen));
+    for (const d of loeschen) { const r = (await gql(`mutation($id:ID!,$f:[String!]!){themeFilesDelete(themeId:$id,files:$f){deletedThemeFiles{filename} userErrors{filename message}}}`, { id: main.id, f: [d] })).themeFilesDelete; if (r.userErrors.length) console.error('Löschen', d, JSON.stringify(r.userErrors)); }
+    const nach = await lesen([...spielen, ...loeschen]);
+    const ab = [...spielen.filter(d => nach[d] !== vor[d]), ...loeschen.filter(d => d in nach)];
     if (ab.length) { console.error('RÜCKLESEN ABWEICHEND:', ab.join(', ')); process.exit(3); }
     console.log('Rückweg fertig, Rücklesen GLEICH'); process.exit(0);
   }
