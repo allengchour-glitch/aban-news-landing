@@ -14377,3 +14377,15 @@ wasserdichter-rucksack-fur-unisex-603800	2606210807461604400	16	18.27	ok	landese
 casual-hohlkreuz-wasserdichte-manuelle-mechani-638100	2606230302501638800	16	6.90	ok	landeseite
 wassermelonnen-schmuck-611200	2607140541341612300	16	5.12	ok	landeseite
 ovale-ohrringe-630000	2607110656561630600	16	4.86	ok	landeseite
+kubanischer-anhanger-608200	2607140616111608800	16	4.92	ok	landeseite
+reise-rucksack-mit-viel-platz-635000	2606200923241635600	16	15.16	ok	landeseite
+befeuchtungslampe-mit-ionentechnologie-usb-bet-118976	1415564827253936128	16	10.47	ok	landeseite
+led-beauty-maske-photonen-skin-rejuvenation-071104	1414487223650357248	7	16.71	ok	landeseite
+portabler-desinfektions-sprayer-923456	1412292563494375424	7	9.01	ok	landeseite
+leiser-luftbefeuchter-857344	1411866796339892224	16	9.29	ok	landeseite
+mini-massagegerat-mit-warmepulse-507008	1410131265071484928	6	15.50	ok	landeseite
+feng-shui-dekoration-261632	1410136591984365568	11	48.39	ok	landeseite
+nano-ion-dampf-gesichtsreiniger-767168	1408255783090655232	16	17.02	ok	landeseite
+usb-ladefan-mit-befeuchtung-072128	1406071675379912704	7	21.04	ok	landeseite
+ultraschall-aromadiffuser-801920	1405037937657253888	16	17.09	ok	landeseite
+luftbefeuchter-fur-schreibtisch-buro-033728	1403270075754090496	16	10.01	ok	landeseite

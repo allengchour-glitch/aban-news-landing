@@ -6114,3 +6114,5 @@ dreistufiger-aufbewahrungswagen-639800	nicht-aktiv
 outdoor-rucksack-mit-wasserschutz-606800	gesetzt-1
 portabler-gaskocher-fur-outdoor-629800	gesetzt-2
 reise-rucksack-fur-laptop-608000	gesetzt-2
+einfache-umhangetasche-fur-herren-614200	gesetzt-4
+ultra-leichter-lauf-und-sportrucksack-fur-mara-635600	gesetzt-1
