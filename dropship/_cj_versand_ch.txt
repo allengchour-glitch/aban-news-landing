@@ -2099,3 +2099,9 @@ gid://shopify/Product/15503259468161	ok	Bluetooth-Lautsprecher mit Wecker und Ra
 gid://shopify/Product/15504081453441	ok	USB Fusselrasierer
 gid://shopify/Product/16638319853959	ok	Doppelspirale LED-Nachtlicht
 gid://shopify/Product/16638827561351	ok	Sternenhimmel-Projektor für Auto-Interieur
+gid://shopify/Product/15449167757697	ok	Wasserdichte Falttasche für E-Scooter
+gid://shopify/Product/15449429180801	nicht-versendbar	Mini Magnetisches Powerbank für schnelles Laden
+gid://shopify/Product/15455532843393	ok	Gesichtsspray mit Nano-Feuchtigkeit
+gid://shopify/Product/15455661228417	ok	Weiche Magnet-Wimpern
+gid://shopify/Product/15482001654145	ok	Gamepad Ladestation mit Lichteffekt für PS5
+gid://shopify/Product/15482002735489	ok	Ladestation für Gamepad
