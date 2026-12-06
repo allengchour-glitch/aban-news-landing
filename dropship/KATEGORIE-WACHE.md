@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-06T12:35Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T13:32Z
 
-Aktive gescannt: 14 · ohne Kategorie: 14 · heute gesetzt: 10 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 12 · ohne Kategorie: 12 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- sandalen-mit-bunten-strasssteinen-ec48dd · Damenschuhe → Apparel & Accessories > Shoes
-- rhinestone-glitter-sandalen-bohemia-968512 · Damenschuhe → Apparel & Accessories > Shoes
-- python-muster-sandalen-mit-pu-obermaterial-6f7d33 · Damenschuhe → Apparel & Accessories > Shoes
-- kinder-set-aus-baumwolle-gelb-kurz-332672 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- atmungsaktive-mesh-sandalen-mit-flachem-absatz-e91781 · Damenschuhe → Apparel & Accessories > Shoes
+- buddha-klangschale-aus-kupfer-70cbed · Küche & Bar → Home & Garden > Kitchen & Dining
+- weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- schwarzer-hundemantel-aus-minkschaum-574208 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- aa-ladeetui-mit-led-anzeige-613600 · Elektronik → Electronics
+- warmer-baumwollpullover-fur-haarlose-katzen-099008 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
 

@@ -14445,3 +14445,5 @@ moderne-kissen-fur-bett-und-sofa-623400	2605130802331623900	16	7.99	ok	landeseit
 romper-pyjama-632100	2607141106121632701	16	6.27	ok	landeseite
 weiche-einheitskleid-mit-kapuze-fur-zuhause-619800	2607141100141610700	16	15.70	ok	landeseite
 wasserdichter-huftbeutel-fur-herren-606800	2607140853291607300	16	7.99	ok	landeseite
+kleiner-taktik-rucksack-mit-camouflage-muster-624700	2606050311081625700	16	11.00	ok	landeseite
+windfester-energieeffizienter-infrarotheizkami-626700	2606120937541627300	16	19.98	ok	landeseite
