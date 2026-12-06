@@ -14708,3 +14708,6 @@ fahrradlampe-fur-bergstra-en-8313b7	297B2878-F527-4ABB-853D-7EBFD5E190AC	7	11.18
 grosses-leder-crossbody-bag-602300	2511080937531602500	16	12.07	ok	landeseite
 vintage-t-shirt-mit-print-615600	2606270555101616200	16	6.80	ok	landeseite
 leder-taille-rucksack-392192	1626064537252278272	16	11.64	ok	landeseite
+weinflaschenoffner-edelstahl-628700	2607150847041629500	16	5.85	ok	landeseite
+intelligente-fahrrad-ruckleuchte-142811	20F442F8-063B-48B3-84F5-61F0DC60C14A	7	5.29	ok	landeseite
+mannlicher-schulterbeutel-aus-echtleder-616500	2511080928521616800	16	13.16	ok	landeseite
