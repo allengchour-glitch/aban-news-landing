@@ -6095,3 +6095,4 @@ baumwoll-handtuch-schnell-trocknend-609200	gesetzt-1
 20-pp-trolleykoffer-623700	gesetzt-4
 bodenablauf-abdeckung-622500	gesetzt-2
 outdoor-stream-tracking-rucksack-mit-ipx7-wass-613400	gesetzt-1
+reisegepack-trolley-bag-621000	gesetzt-1
