@@ -155,22 +155,24 @@ function bericht(p, alle) {
   const z = p.zahlen, v = p.varianten;
   console.log(`\nSCHAUFENSTER (Budget ${z.budget} Varianten, Deckel je Kategorie ${z.katDeckel})`);
   console.log(`  gelesen ${alle.length} aktive Produkte · auf Google jetzt ${alle.filter(x => x.aufGoogle === true).length} · unklar ${p.unklar}`);
-  console.log(`  zulässig und erreichbar (auf Google, unklar oder im Manifest): Stufe 0 (bewährt: bestellt oder gut bewertet) ${z.produkte[0]} · Stufe 1 (Fortura/CH-Lager) ${z.produkte[1]} · Stufe 2 (Marge A/B) ${z.produkte[2]} · Stufe 3 (Rest) ${z.produkte[3]}`);
-  console.log(`  im Schaufenster: S0 ${z.drin[0]} / ${z.varianten[0]} Var. · S1 ${z.drin[1]} / ${z.varianten[1]} Var. · S2 ${z.drin[2]} / ${z.varianten[2]} Var. · S3 ${z.drin[3]} / ${z.varianten[3]} Var. · zusammen ${z.varianten.gesamt} Varianten`);
+  console.log(`  zulässig und erreichbar (auf Google, unklar oder im Manifest): Stufe 0 (bewährt: bestellt oder gut bewertet; oder Nachfrage/Anlass: Tag nachfrage-liebling oder google-behalten, davon ${z.nachfrage.produkte}) ${z.produkte[0]} · Stufe 1 (Fortura/CH-Lager) ${z.produkte[1]} · Stufe 2 (Marge A/B) ${z.produkte[2]} · Stufe 3 (Rest) ${z.produkte[3]}`);
+  console.log(`  im Schaufenster: S0 ${z.drin[0]} / ${z.varianten[0]} Var. (davon Nachfrage/Anlass ${z.nachfrage.drin} / ${z.nachfrage.varianten} Var. bei Obergrenze ${z.nachfrage.max}, darüber ${z.nachfrage.ueber}) · S1 ${z.drin[1]} / ${z.varianten[1]} Var. · S2 ${z.drin[2]} / ${z.varianten[2]} Var. · S3 ${z.drin[3]} / ${z.varianten[3]} Var. · zusammen ${z.varianten.gesamt} Varianten`);
   console.log(`  Varianten auf Google: jetzt ${v.vorher} → nach dem Lauf ${v.nachher} mit Aufnahmen, ${p.nurAbwahl} nur mit Abwahl (Zeitplan)   (Quote 150000, Budget ${z.budget})`);
   console.log(`  ABWÄHLEN ${p.abwaehlen.length} Produkte, Gründe ${JSON.stringify(p.gruende)}`);
-  console.log(`  AUFNEHMEN ${p.aufnehmen.length} Produkte (aus dem Manifest, passen wieder) · ZURÜCKSETZEN ${p.zuruecksetzen.length} (alles aus dem Manifest, ausser Sperr- und Negativ-Tag)`);
+  console.log(`  AUFNEHMEN ${p.aufnehmen.length} Produkte (aus dem Manifest, passen wieder; davon Nachfrage/Anlass ${p.aufnehmen.filter(x => x.nachfrage).length}) · ZURÜCKSETZEN ${p.zuruecksetzen.length} (alles aus dem Manifest, ausser Sperr- und Negativ-Tag)`);
   console.log(`  ausserhalb: ${p.ausserhalb.produkte} Produkte / ${p.ausserhalb.varianten} Varianten liegen nicht auf Google und stehen nicht im Manifest (zählen nicht ins Budget, das Werkzeug fügt sie nie hinzu)`);
   const proKat = {};
   for (const x of alle) if (p.drin.has(x.id) && x.aufGoogle === true) { const k = String(x.kategorie).split(' > ').slice(0, 2).join(' > '); proKat[k] = (proKat[k] || 0) + Number(x.varianten); }
   console.log('  grösste Kategorien im Schaufenster (Varianten): ' + Object.entries(proKat).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${k}=${n}`).join(' · '));
   const proben = (liste, n) => liste.filter((_, i) => i % Math.max(1, Math.floor(liste.length / n)) === 0).slice(0, n);
   console.log('  BLEIBEN (Beispiele je Stufe):');
-  for (const s of [0, 1, 2, 3]) for (const x of proben(alle.filter(a => p.drin.get(a.id) === s && a.aufGoogle === true), 4)) console.log(`    S${s} ${x.handle} · ${x.varianten} Var.`);
+  for (const s of [0, 1, 2, 3]) for (const x of proben(alle.filter(a => p.drin.get(a.id) === s && a.aufGoogle === true && !p.nachfrageDrin.has(a.id)), 4)) console.log(`    S${s} ${x.handle} · ${x.varianten} Var.`);
+  for (const x of proben(alle.filter(a => p.nachfrageDrin.has(a.id) && a.aufGoogle === true), 4)) console.log(`    S0 (Nachfrage/Anlass) ${x.handle} · ${x.varianten} Var.`);
   console.log('  GEHEN (Beispiele, über die Gründe verteilt):');
   const proGrund = {};
   for (const x of p.abwaehlen) (proGrund[x.grund] ||= []).push(x);
   for (const [g, l] of Object.entries(proGrund)) for (const x of proben(l, 3)) console.log(`    ${g} · ${x.handle} · ${x.varianten} Var.`);
+  for (const h of p.hinweise) console.log(`  HINWEIS ${h}`);
   if (p.fehler.length) console.log(`\nPLAN NICHT ERLAUBT: ${p.fehler.join(' | ')}`);
 }
 
