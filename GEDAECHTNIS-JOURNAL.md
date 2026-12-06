@@ -62,6 +62,23 @@
 
 
 
+## 🗂️ «mache alles autonom, workflow besser automatisieren, will keine details lesen» (Betreiber, 06.12.2026 ~14:30–15:30 UTC, Ultracode an): EINE Betreiber-Seite + tägliche Index-Runde ohne Workflow
+
+**Klasse:** Der Betreiber bekam bisher Listen, Anleitungen und Zahlen im Chat verstreut (71 offene «nur Betreiber»-Punkte im Workflow `wf_6e41ede8-734`, 10 Index-Runden einzeln per 12-Agenten-Workflow, ~3.7 Mio. Tokens je Runde).
+
+**GETAN**
+1. **Seite «Klickliste LuxeStyle»** (Artifact mit `db`, https://claude.ai/artifact/CuYactH1zoWnBhLJeajYYe, nur er): 25 Karten, nach Nutzen sortiert — «Heute» 9 (Groq «Developer» [Entscheid], Etsy CHF 1.26 bis 22.12., PR #3331 mergen, Index-Liste, Meta-Identität, Stunden-Routine einschalten, Kaufmessung als eigenes Pixel, YouTube-Aktion sekundär, 4 Geschenkkarten-Seiten beantragen), «Diese Woche» 15, «Später» 1 Sammelkarte (41 Punkte). Jede Karte: Warum (1–2 Sätze), Schritte mit Link/Menüpfad, Einfüge-Text, «danach prüfe ich». Haken/Antworten in Sammlung `klick`; gelesen mit `ArtifactData`. Funktionsprobe: Dokument schreiben/lesen/löschen ok; die Seite selbst mit Playwright gegen eine Attrappen-Datenbank (Karte aus `index/heute`, Haken schreibt `klick/index_<datum>`, nicht-https-Links fallen weg, 0 Fehler). Volltext aller Punkte: `dropship/BETREIBER-ANLEITUNG-0612.md`.
+2. **Tägliche Index-Runde ohne Workflow:** `tools/index_runde.py` (Klickliste + Ledger + Seiten-Dokument, idempotent, Selbsttest 9) + Skill `betreiber-seite` (Kandidaten aus `tools/index_probe.py --antraege` und neuen/geänderten Seiten, `inspect_urls` für ≤ 16, 10 wählen) + Routine `trig_01XDyghjogoXy7aZ5MvJri1m` Schritt 8 (einmal je UTC-Tag, erster Lauf nach 05:00 UTC). Die Seite liest die Liste aus `index/heute` — kein Neuveröffentlichen nötig; Haken beginnen jeden Tag neu.
+3. **Echte Befunde beim Bauen:** PR #3336 (Test-Zeitbombe) war überholt — main hat beide Tests inzwischen selbst auf relative Zukunftsdaten umgestellt (`tests` auf main grün); PR **geschlossen**. PR #3331 stand 54 Commits hinter main (deshalb `tests` rot): per `PUT …/update-branch` auf main gebracht (Merge-Commit, kein Force), CI läuft; `mergeable` war ohnehin true. Die Workflow-Anleitung «#3336 zuerst mergen» wäre ein toter Weg gewesen (`dirty`).
+4. Betreiber-Punkte-Inventar: 128 Punkte geprüft — 71 nur Betreiber (davon 8 obsolet/erledigt), 42 die Sitzung selbst kann («ich_jetzt»), 15 Termine. Die «ich_jetzt»-Liste ist NICHT abgearbeitet (Auszug: vier Uhren mit unbelegtem «wasserdicht» [UWG], zehn Preisfehler-Varianten, Karussell-Takt, Kollektionstitel «Luftreiniger & Klimageräte», Bankdaten im öffentlichen Repo, 18 Schreib-Skripte ohne Eimer-Etikette) — Reihenfolge nach Geld/Risiko in den nächsten Runden.
+
+**LEHREN**
+- Eine Anleitung aus einem Workflow ist eine Messung von GESTERN: vor dem Weitergeben den Zustand frisch lesen (PR #3336: `mergeable_state dirty`, main hatte den Fix längst).
+- Weniger Agenten sind oft das bessere Werkzeug: die tägliche Auswahl braucht keine Späher-Gruppe, sondern ein Skript für das Mechanische und eine Sitzung, die entscheidet — Workflows für Einmal-Inventare.
+- Eine Seite, die der Betreiber nur öffnet, hat jeden Tag dieselbe Adresse; die Inhalte kommen aus der Datenbank (Dokument `index/heute`), die Seite bleibt stabil.
+
+**OFFEN:** erste automatische Index-Runde beim Lauf 16:25 UTC bzw. morgen nach 05:00 UTC prüfen (läuft der Skill ohne Handarbeit durch?); PR #3331 nach grünem `tests` auf «Ready for review» setzen (Sitzung kann es per `…/ccr/ready_for_review`), den Merge macht der Betreiber.
+
 ## 🔑 «habe doch mehrere groq api» (Betreiber, 06.12.2026 ~14:00–15:30 UTC, Ultracode an): fünf Schlüssel = ZWEI Groq-Konten; mehrere Konten gegen die Limits verbietet die Groq-AUP → sauberer Weg ist der Tarif «Developer»; Konten-Karte + Statuswerkzeug gebaut
 
 **Klasse:** Der Betreiber nahm an, mehrere Schlüssel = mehrere Kontingente. Gemessen: nein — ein Limit gilt je ORGANISATION (= Groq-Konto) und Modell.

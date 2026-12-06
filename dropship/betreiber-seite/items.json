@@ -1,5 +1,5 @@
 {
- "stand": "06.12.2026 15:00 UTC",
+ "stand": "06.12.2026 15:05 UTC",
  "gruppen": [
   {
    "titel": "Heute",
@@ -81,11 +81,11 @@
      ]
     },
     {
-     "id": "index_runde_8",
-     "titel": "Google-Index: 10 Seiten beantragen (Runde 8)",
+     "id": "index_heute",
+     "titel": "Google-Index: Seiten beantragen (heute)",
      "dauer": "10 Min.",
      "art": "klick",
-     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis, die nächste Runde nimmt sie nicht noch einmal.",
+     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung täglich; die Haken beginnen jeden Tag neu.",
      "schritte": [
       "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
       "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
@@ -132,7 +132,8 @@
        "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=oMw732Muq5NUKrHuyJlPow&utm_medium=link&utm_source=api"
       }
      ],
-     "danach": "Nachmessung am 09.12. (Index-Status der zehn Seiten)."
+     "danach": "Nachmessung am 09.12. (Index-Status der zehn Seiten).",
+     "dynamisch": "index"
     },
     {
      "id": "meta_identitaet",

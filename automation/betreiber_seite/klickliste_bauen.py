@@ -5,6 +5,9 @@ items.json = {"stand": "06.12.2026 11:30 UTC", "gruppen": [{"titel": "...", "hin
 ITEM = {id, titel, warum, dauer, art: "klick"|"entscheid", schritte: [..], einfuege: [{label, text}], links: [{label, url}],
         vorschlag: "Text des Standardvorschlags" (nur bei entscheid), antworten: [{wert, label}] (nur bei entscheid), danach: "..."}
 Inline-Auszeichnung in Texten: **fett**, `code`, [Text](https://link)
+DYNAMISCHE KARTE: ein ITEM mit "dynamisch": "index" bekommt Titel, Text und Links aus dem db-Dokument index/heute
+({datum, runde, titel, warum, links:[{label,url}]}); die Haken-ID wird «index_<datum>», jeder Tag beginnt also ungehakt. Die Sitzung schreibt
+das Dokument täglich mit ArtifactData (Sammlung «index», doc_id «heute») — die Seite muss dafür NICHT neu veröffentlicht werden.
 """
 import json
 import sys
@@ -86,7 +89,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 (function(){
   var D = JSON.parse(document.getElementById('daten').textContent);
   var zustand = {};      // id -> {done, antwort, notiz, at}
-  var dbRef = null, lokal = false, dbEin = false;
+  var dbRef = null, lokal = false, dbEin = false, indexDoc = null;
   var offen = {};        // geöffnete Karten merken
   document.getElementById('stand').textContent = 'Stand ' + D.stand;
 
@@ -128,6 +131,18 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   function hinweis(t){ var h = document.getElementById('dbhinweis'); h.textContent = t; h.hidden = !t; }
 
   // ---- Zeichnen ----
+  // Dynamische Karte («index»): Inhalt aus dem db-Dokument index/heute; ohne Dokument gilt der feste Text aus den Daten
+  function wirksam(it){
+    if(it.dynamisch === 'index' && indexDoc && indexDoc.links && indexDoc.links.length){
+      var c = {}; for(var k in it) c[k] = it[k];
+      c.id = 'index_' + String(indexDoc.datum || 'heute').replace(/[^0-9A-Za-z_-]/g, '');
+      if(indexDoc.titel) c.titel = indexDoc.titel;
+      if(indexDoc.warum) c.warum = indexDoc.warum;
+      c.links = indexDoc.links.filter(function(l){ return l && typeof l.url === 'string' && /^https:\/\//.test(l.url); });
+      return c;
+    }
+    return it;
+  }
   function alleItems(){ var l = []; D.gruppen.forEach(function(g){ g.items.forEach(function(i){ l.push(i); }); }); return l; }
   function zeichnen(){
     var liste = document.getElementById('liste');
@@ -138,7 +153,8 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
       var sec = el('section', 'gruppe');
       sec.appendChild(el('h2', '', g.titel));
       if(g.hinweis) sec.appendChild(el('p', '', g.hinweis));
-      g.items.forEach(function(it){
+      g.items.forEach(function(it0){
+        var it = wirksam(it0);
         gesamt++;
         var z = zustand[it.id] || {};
         if(z.done) fertig++;
@@ -211,6 +227,10 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
     window.claude.use('db').then(function(db){
       if(!db){ clearTimeout(timer); hinweis('Gemeinsamer Speicher nicht verfügbar. Haken gelten nur auf diesem Gerät.'); return; }
       dbRef = db;
+      db.collection('index').onSnapshot(function(snap){
+        var neu = null; snap.docs.forEach(function(dd){ if(dd.id === 'heute') neu = dd.data(); });
+        indexDoc = neu; zeichnen();
+      }, function(){ /* ohne Index-Dokument gilt der feste Text */ });
       db.collection('klick').onSnapshot(function(snap){
         dbEin = true; clearTimeout(timer); hinweis('');
         var neu = {};
