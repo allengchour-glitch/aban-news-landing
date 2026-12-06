@@ -1,4 +1,4 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 11:23 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 12:23 UTC)
 
 Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 250 · **29 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 22, teilweise: 4, keine: 3; Preisspanne > 2×: 5) · 1 CJ-Variante: 220 · ohne Antwort: 1
 

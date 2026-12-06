@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 11:23 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 12:23 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 113 · **54 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 51, teilweise: 2, keine: 1; Preisspanne > 2×: 14) · 1 CJ-Variante: 59 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 108 · **49 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 2, keine: 1; Preisspanne > 2×: 13) · 1 CJ-Variante: 59 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -19,18 +19,15 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Marmor Badezimmer Aufbewahrungskit (`marmor-badezimmer-aufbewahrungskit-609800`) | 13 | 13 | 15.28–51.74 | 134.90 | Bubble Candle Holder, Cookie Plate, Cotton Swab Container, Goblet |
 | Schwangerschaftskissen in Schmetterlingsform (`schwangerschaftskissen-in-schmetterlingsform-b89a59`) | 13 | 13 | 3.02–3.1 | 20.90 | Camel, Grey crown, Pink, Red Stripe |
-| GaN Schnellladegerät mit Digitalanzeige (`gan-schnellladegerat-mit-digitalanzeige-611900`) | 12 | 12 | 3.34–3.42 | 16.90 | US-Black, US-White, US-Yellow, US-Silver Gray |
 | Magnetische Levitation Mondlampe (`magnetische-levitation-mondlampe-178688`) | 11 | 11 | 25.3–57.89 | 109.90 | Tricolor lighting-18cm-US, Tricolor lighting-18cm-EU, Tricolor lighting-18cm-UK, Tricolor lighting-18cm-AU |
 | U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`) | 11 | 11 | 5.77–5.77 | 21.90 | Royal blue, Orange, Light pink, Silver grey |
 | Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`) | 11 | 11 | 6.82–6.82 | 16.90 | A-40x40cm pillowcase plus pillow, B-40x40cm pillowcase plus pillow, C-40x40cm pillowcase plus pillow, D-40x40cm pillowcase plus pillow |
 | J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Campingmatratze (`campingmatratze-063788`) | 10 | 10 | 16.86–50.94 | 93.90 | 1p orange mat only, 2p blue with pillow, 1p orange pillow only, 1p blue pillow only |
 | Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`) | 10 | 10 | 0.44–4.92 | 16.90 | White 9pc, Blue, White 2pc, Blue 5pc |
-| Ladegerät-Set für 4- bzw. 8-Lithiumbatterien (`ladegerat-set-fur-4-bzw-8-lithiumbatterien-620000`) | 10 | 10 | 10.24–25.87 | 38.90 | 1 Style, 2 Style, 3 Style, 4 Style |
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
-| Maifan-Steinkochpfanne ohne Deckel (`maifan-steinkochpfanne-ohne-deckel-756288`) | 8 | 8 | 20.41–31.52 | 70.90 | 1style, 2style, 3style, 4style |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
@@ -47,7 +44,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elektrischer Zaunverstärker mit Doppelanzeige (`elektrischer-zaunverstarker-mit-doppelanzeige-100736`) | 4 | 4 | 73.9–158.59 | 231.90 | 10km, 20km, 30km, 40km |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
-| Babyfoodzubereiter Handgerät mit Mixbecher (`babyfoodzubereiter-handgerat-mit-mixbecher-cce55f`) | 3 | 3 | 15.34–15.34 | 40.90 | 4 in 1 home-EU, 4 in 1 home-US, 4 in 1 home-UK |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
@@ -58,5 +54,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
 | Smart Fingerprint Schloss mit Bluetooth (`smart-fingerprint-schloss-mit-bluetooth-294592`) | 2 | 2 | 18.28–20.07 | 33.90 | L3 fingerprint model, L3fingerprint Graffiti APP |
 | Gelbes Quietschspielzeug zum Kauen für kleine Hunde (`gelbes-quietschspielzeug-zum-kauen-fur-kleine-637900`) | 2 | 2 | 2.76–4.23 | 16.90 | Small Size, Large Size |
-| Vier-Slot Schnelllade-Dock für Nintendo Switch Joy-Con (`vier-slot-schnelllade-dock-fur-nintendo-switch-630000`) | 2 | 2 | 4.74–4.74 | 16.90 | Black And Red, Black And White |
 | Bambus-Dampfdämpfer aus Fichtenholz (`bambus-dampfdampfer-aus-fichtenholz-600000`) | 2 | 2 | 3.75–6.78 | 20.90 | 24cm-Set, 24cm-Single layer |

@@ -14289,3 +14289,18 @@ hunde-geschirr-mit-halfter-629300	2502070301521629800	16	6.80	ok	landeseite
 rechteckuhr-600100	2606230256591600700	7	6.28	ok	landeseite
 elektronisches-reinigungsei-f2d5e7	687006E2-7620-4621-B94C-E05452D56B98	7	8.46	ok	landeseite
 elektrisches-mitesser-entferner-gerat-081740	3CFD4530-046E-4297-BBBD-9AD1E11D840B	7	9.01	ok	landeseite
+mitesser-entferner-be343e	24213023-E84F-4A05-AFFB-4021EE9F0132	7	7.55	ok	landeseite
+ultraschall-gesichtreiniger-ee4744	4365C668-A1F8-488A-8580-C454A1FF787D	7	7.32	ok	landeseite
+porenreiniger-jm-101-ff1ff9	5194D4F2-6881-46AA-B3EA-4FD2E3E138A4	7	12.09	ok	landeseite
+ultraschall-gesichtsreiniger-mit-rotlicht-6e28e3	1641262567660195840	7	22.00	ok	landeseite
+ultraschall-schonheitsgerat-bdcdd5	EB2A4173-B99D-45BF-BA0E-7A58F647C1A0	7	7.92	ok	landeseite
+wasserdichter-silikon-facial-cleaner-mit-ultra-911e42	0FFF24B6-20ED-401D-8F85-AA06A701BCAA	7	8.46	ok	landeseite
+klassische-bluse-mit-spitzenbesatz-609800	2607130151591600300	16	7.80	ok	landeseite
+hanger-fur-pflanzen-602500	2607091312591603000	16	13.43	ok	landeseite
+regentonne-mit-sonnenblumenkopf-616700	2607130205391617300	16	4.48	ok	landeseite
+outdoor-sport-tasche-hiking-klettern-600000	2606220653471600700	16	8.35	ok	landeseite
+amerikanischer-adler-in-garten-610900	2607130711231611600	7	16.01	ok	landeseite
+stoffbettwasche-mit-stickerei-hautfreundlich-s-601100	2606240720201602200	16	18.40	ok	landeseite
+5-in-1-hunde-futterschale-anti-choke-anti-ruts-612300	2506090833411612600	16	11.64	ok	landeseite
+betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+langsam-futter-schussel-fur-hund-katze-610300	2506040401591610500	16	8.92	ok	landeseite
