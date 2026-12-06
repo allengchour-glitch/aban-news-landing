@@ -440,6 +440,54 @@ const manifest = () => parseManifest(existsSync(join(dir, 'manifest.jsonl')) ? r
   pruef('Plan ohne Manifest-Datei: Warnung', [r.code, /WARNUNG: Manifest .* fehlt/.test(r.aus)], [0, true]);
 }
 
+// 28) Stufe 0 «Nachfrage/Anlass» (04.12.2026): Produkte mit nachfrage-liebling oder google-behalten bleiben, auch mit Ausschlussfeld, und kommen aus dem Manifest zurück
+{
+  neu();
+  const w = welt();
+  const liebling = P({ ex: AUS, handle: 'liebling', tags: ['nachfrage-liebling'], varianten: 5 }), behalten = P({ ex: AUS, handle: 'behalten', tags: ['google-behalten'], varianten: 4 });
+  const sperre = P({ ex: AUS, handle: 'liebling-gesperrt', tags: ['nachfrage-liebling', 'adult-nicht-bewerben'] }), ohne = P({ ex: AUS, handle: 'ohne-tag', varianten: 4 });
+  w.produkte.push(liebling, behalten, sperre, ohne);
+  const pl = los(w, { PHASE: 'plan' });
+  pruef('Plan: Zeile «Nachfrage/Anlass» im Bericht (2 zulässig, 9 Varianten, Obergrenze 8000, davon 0 über der Grenze)', [pl.code, /Nachfrage\/Anlass: Tag nachfrage-liebling oder google-behalten, davon 2\)/.test(pl.aus), /davon Nachfrage\/Anlass 2 \/ 9 Var\. bei Obergrenze 8000, darüber 0\)/.test(pl.aus)], [0, true, true]);
+  pruef('Plan: Beispiele nennen die Nachfrage-Produkte, kein Hinweis auf die Obergrenze', [/S0 \(Nachfrage\/Anlass\) (liebling|behalten) /.test(pl.aus), /HINWEIS nachfrage-obergrenze/.test(pl.aus)], [true, false]);
+  const r = los(w, { PHASE: 'abwaehlen', LIVE: '1', MAX: 'alle' });
+  const weg = r.lies().produkte.filter(p => p.gp === false).map(p => p.handle);
+  pruef('abwaehlen: beide Nachfrage-Produkte bleiben; mit Sperrtag und ohne Tag gehen sie (300 + 2 = 302 gehen)', [r.code, weg.includes('liebling'), weg.includes('behalten'), weg.includes('liebling-gesperrt'), weg.includes('ohne-tag'), weg.length], [0, false, false, true, true, 302]);
+}
+{
+  // Rückkehr: erst ohne Tag abgewählt (Manifest), dann kommt das Tag dazu (der Schreiber): aufnehmen legt nur solche Produkte zurück, die jetzt passen
+  neu();
+  const w = welt();
+  const a = P({ ex: AUS, handle: 'kommt-zurueck', varianten: 6 }), b = P({ ex: AUS, handle: 'bleibt-draussen', varianten: 6 });
+  w.produkte.push(a, b);
+  const r = los(w, { PHASE: 'abwaehlen', LIVE: '1', MAX: 'alle' });
+  const z = r.lies();
+  pruef('Vorbereitung: beide sind abgewählt und stehen im Manifest', [z.produkte.find(p => p.id === a.id).gp, z.produkte.find(p => p.id === b.id).gp, manifest().ids.has(a.id), manifest().ids.has(b.id)], [false, false, true, true]);
+  z.produkte.find(p => p.id === a.id).tags = ['google-behalten'];   // der Schreiber setzt das Tag
+  writeFileSync(r.state, JSON.stringify(z));
+  const pl = los(z, { PHASE: 'plan', FAKE_STATE: r.state });
+  pruef('Plan nach dem Tag: AUFNEHMEN 1 Produkt, davon Nachfrage/Anlass 1', [pl.code, /AUFNEHMEN 1 Produkte \(aus dem Manifest, passen wieder; davon Nachfrage\/Anlass 1\)/.test(pl.aus)], [0, true]);
+  const ein = los(z, { PHASE: 'aufnehmen', LIVE: '1', MAX: 'alle', FAKE_STATE: r.state });
+  const nach = ein.lies();
+  pruef('aufnehmen: genau das Produkt mit Tag kommt zurück (Google-Kanal), das andere bleibt draussen; Manifest sagt «auf» für a',
+    [ein.code, nach.produkte.find(p => p.id === a.id).gp, nach.produkte.find(p => p.id === b.id).gp, nach.log.filter(l => l.art === 'publishablePublish').map(l => [l.id === a.id, l.pub === GOOGLE]), manifest().ids.has(a.id), manifest().ids.has(b.id)],
+    [0, true, false, [[true, true]], false, true]);
+  const wieder = los(nach, { PHASE: 'abwaehlen', LIVE: '1', MAX: 'alle', FAKE_STATE: r.state });
+  pruef('danach wählt der nächste Lauf das Produkt mit Tag NICHT wieder ab (Stufe 0)', [wieder.code, wieder.lies().produkte.find(p => p.id === a.id).gp], [0, true]);
+}
+{
+  // Obergrenze im Lauf: zu viele Varianten über Nachfrage-Tags: Hinweis im Bericht, der Plan bleibt erlaubt, das Überlaufende (mit Ausschlussfeld) geht
+  neu();
+  const w = welt();
+  const viel = Array.from({ length: 12 }, (_, i) => P({ ex: AUS, handle: `viel-${String(i).padStart(2, '0')}`, tags: ['google-behalten'], varianten: 1000 }));   // 12 000 Varianten, Obergrenze 8000: 8 passen, 4 nicht
+  w.produkte.push(...viel);
+  const pl = los(w, { PHASE: 'plan' });
+  pruef('Obergrenze: Hinweis «nachfrage-obergrenze: 4 Produkte (4000 Varianten)», Plan erlaubt (Exit 0)', [pl.code, /HINWEIS nachfrage-obergrenze: 4 Produkte \(4000 Varianten\)/.test(pl.aus)], [0, true]);
+  const r = los(w, { PHASE: 'abwaehlen', LIVE: '1', MAX: 'alle' });
+  const weg = r.lies().produkte.filter(p => p.gp === false && p.handle.startsWith('viel-')).map(p => p.handle).sort();
+  pruef('abwaehlen: die 8 mit den kleinsten Handles bleiben, die letzten 4 gehen', [r.code, weg], [0, ['viel-08', 'viel-09', 'viel-10', 'viel-11']]);
+}
+
 rmSync(dir, { recursive: true, force: true });
 console.log(`${ok} ok, ${fehler} Fehler`);
 process.exit(fehler ? 1 : 0);
