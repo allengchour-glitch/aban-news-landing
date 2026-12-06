@@ -3209,3 +3209,4 @@ gid://shopify/Product/16762256097671	keine-weiteren/w2	CJ-CJBHNSNS17474-Black-35
 gid://shopify/Product/16763757298055	keine-weiteren/w2	CJ-CJYE157775601AZ	2026-12-06T09:01:16.190Z
 gid://shopify/Product/16764233187719	keine-weiteren/w2	CJ-CJBHNSNS02646-Yellow-37	2026-12-06T09:01:32.482Z
 gid://shopify/Product/16765065527687	keine-weiteren/w2	CJ-CJWJYEYE00432-Bule-100cm	2026-12-06T09:01:50.265Z
+gid://shopify/Product/16765105471879	keine-weiteren/w2	CJ-CJYE120656701AZ	2026-12-06T09:02:08.430Z
