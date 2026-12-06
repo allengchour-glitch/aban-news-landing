@@ -62,6 +62,24 @@
 
 
 
+## 🗓️ «automatisch offene punkte abarbeiten bis keine mehr» (Betreiber, 06.12.2026 ~10:40–11:00 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde auch hier NICHT als Aufhebung des Sparmodus gelesen): jede wartende Aufgabe gegen die Erinnerungen gelegt, drei ohne Termin ergänzt, zwei erledigt
+
+**GEMESSEN**
+- `list_triggers`: die terminierten Punkte (Meta 07.12., Google-Uhren-Test 07.12., Briefkasten 07.12., #1033 / Merchant-Overlay / Index-Runde 7 / Pinterest 08.12., Shop-Autopilot / Kipptag / Freunde / Gratis-Plan 09.12., Campaign Autopilot 10.12., Klaviyo E1 11.12., Nachmessung 12.12., Groq 14.12., Mindestgewinn 15.12., Abschlussquote 17.12., ENDE der Uhren-Tests 19.12., Sicherung 20.12., Weihnachts-Banner 25.12., Valentinstag 28.12., Freunde-Bilanz 02.01.) haben alle eine Erinnerung. **Drei Aufgaben hatten keinen Termin:** #70 (17.12.), #81 (18.12.), #84 (19.12.) — sie standen nur in der Aufgabenliste der Sitzung.
+- **#89 war erledigt, bevor die Nachfrage fällig wurde:** LX1050 und LX1052 stehen bei CJ auf SHIPPED (Tracking EQKPT8613595547YQ / EQKPT8613614410YQ) und in Shopify auf FULFILLED; die für den 07.12. geplante zweite Nachfrage an CJ entfällt.
+- #69 Fortura: `webtransfer.fortura.ch` weiterhin HTTP 000 (3,5 s), `www.fortura.ch` 301 — die Ampel «FORTURA-ZUGANG» überwacht es täglich.
+- «Violettlicht» (die 27 Klassen-Produkte ohne Ozon-/UV-Wort): CJ-Datenblatt gelesen (nur lesend). «3-in-1 Luftbefeuchter mit Violettlicht-Desinfektion» = geschlossener Befeuchter mit «UV light anti-virus» (der Satz steht seit 05.12. nicht mehr im Shop-Text), «Multifunktionales Auto-Ladegerät mit Violettlicht» = nur eine violette Zierlampe → beide brauchen keinen Hinweis; Punkt geschlossen.
+- PR #3331 (Google-Schaufenster Nachfrage-Stufe) offen, Entwurf, «unstable»: Merge nur auf Betreiber-Wort. PR #1608 offen, «dirty» (Konflikte mit main, für den Dauerzweig erwartet). BESTELLUNGEN: 2 offen (#1053/#1054 bezahlt, CJ-Tracking da, 38–43 h) — normal. Aufseher-Zeilen mit ⚠️: nur «BOT STILL» (Server des Betreibers) und «REEL-VORRAT Lücke 1» (der Reel-Motor füllt es selbst).
+
+**GETAN**
+- Drei Erinnerungen mit vollem Rezept (`send_later`): `trig_014Uvbd8wbnJWMr7X3BnwQ3R` (17.12. 09:40 UTC, #70 FAQ-Blöcke → ChatGPT-Besuche, Basis aus `dropship/_chatgpt_kanal_verlauf.tsv`), `trig_01D4LwKU5KT27dtnuqRi323Z` (18.12. 09:50 UTC, #81 Klaviyo-Join, Rezept in `dropship/CHATGPT-KANAL.md`, Basis 8/15 = 53 %), `trig_01DU7BLY2urrz4eEhKYWGjDV` (19.12. 09:30 UTC, #84 die 85 Kollektionstexte per GSC, Basis 2'171 Impressionen / 41 Seiten / 1 Klick in 3 Monaten). Aufgabenliste nachgeführt (#69, #89 abgeschlossen; #70/#81/#84 mit Erinnerungs-ID).
+
+**LEHREN**
+1. **Eine Aufgabenliste ist kein Termin.** Nur Erinnerungen (Trigger) überleben einen Kontextverlust oder eine neue Sitzung; bei «offene Punkte abarbeiten» zuerst jede wartende Aufgabe gegen `list_triggers` legen (hier 3 von 15 ohne Termin).
+2. **Vor einer geplanten Nachfrage den Ist-Zustand messen:** die zweite CJ-Nachfrage für LX1050/LX1052 wäre überflüssig gewesen — beide waren seit Tagen versandt (`cj_order_status_3011.py <SD…>` + Shopify-Fulfillment).
+
+**OFFEN (nur der Betreiber, jeweils mit Standardvorschlag):** Meta-Identitätsprüfung (dann EIN Versuch, Erinnerung 07.12.), Klick für die Kaufmessung (#102: Kunden-Ereignis-Pixel oder App «Google & YouTube» neu verbinden), EK-Obergrenze der CJ-Ware (`dropship/PREIS-AUSREISSER.md`), PR #3331 mergen, Kollektionstitel «Luftreiniger & Klimageräte» (es gibt kein Klimagerät), Landeseiten-QA-Entscheide (#58, `dropship/LANDESEITEN-QA-0312.md`), Bild-Reels auf FB/IG ja/nein, Schlüssel `GEMINI_API_KEY_TEXT`, Server «BOT STILL», Keepalive-Routine `trig_01Uy3zVefXbzCZn9Dr2qvkwh` in claude.ai einschalten (der Berechtigungsfilter lehnte es ab). Alles Übrige läuft über Erinnerungen und Wächter.
+
 ## 🧯 «mache alles weiter» (Betreiber, 06.12.2026 ~09:45–10:45 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde weiter NICHT als Aufhebung des Sparmodus gelesen): Ozon-/UV-C-Geräte bekamen einen Sicherheitshinweis — 53 Produkte, 0 Fehler; danach ehrlicher SEO-Text für die Luftreiniger-Kollektion (Aufgabe #85 erledigt)
 
 **GEMESSEN** (Bericht `dropship/OZON-SICHERHEIT-0612.md`)
@@ -22744,3 +22762,7 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 ## 📚 Index-Archiv: Einzeile vom 05.12.2026 (📬 «zoho mail verbunden») — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
 
 - 2026-12-05 · 📬 **«zoho mail verbunden für info@luxestyle.ch» (Betreiber): Konnektor `mcp__Zoho_Mail__ZohoMCP_*` GEMESSEN verbunden (accountId `37018000000002002`): liest das Postfach, das Gmail nie sah (Posteingang 66, alle gelesen, nichts Neues seit 03.12.), sendet/antwortet ALS info@ (`send_mail`/`reply_to_mail`, `fromAddress`) — «Senden als» und IMAP-Sperre ÜBERHOLT, `zoho_mail.py` tot; Schreibtest Entwurf angelegt+gelöscht, Senden NICHT getestet; Regeln: Mail-Check zuerst Zoho, vor dem Senden Thread lesen, keine Kundendaten ins Repo; Microsoft-Ads-Sperre am 06.10. aufgehoben.** `GEDAECHTNIS-JOURNAL.md` 05.12. 📬
+
+## 📚 Index-Archiv: Einzeile vom 05.12.2026 (🟢 «alle verbunden», Google-Uhren-Test/Meta/Microsoft) — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
+
+- 2026-12-05 · 🟢 **«alle verbunden» (Betreiber): Google-Uhren-Test LIVE («Uhren-Test 1205» `24606001564`, 35 Artikel/20 Uhren, CHF 5/Tag, max CPC 0.30; Opus kennt kein Enddatum → Pause von Hand Sa 19.12., Erinnerungen 09./12./19./20.12.); Klick 1 per API unmöglich (Google-Typ); Meta: Kampagne + Anzeigengruppe PAUSIERT angelegt (Konto 1009159934884793, CHF 100), Anzeige wartet auf die Identitätsprüfung bei Meta (Betreiber; Zahlung/CHF 100 ist drin; `ADS-TESTS-0512.md` §10c–d); MESSLÜCKE: Google-Ads-«Kauf» feuerte nie (`last_tag_request` 1970), GA4 purchase 0/28 T → Wahrheit nur Shopify; Merchant-Kennung `shopify_ZZ_…`, Feed `CHF_99383214465`, ITEM_ID höchstens 50; Vorfall: Uhr mit STAR WARS/DISNEY-Aufdruck aus Kampagne+Kanal (DRAFT), `ads_bild_ocr.py` kennt Lizenzmarken (trenner-tolerant, 2× vergrössert; Sweep `bild_lizenz_sweep.py` über alle 2'936 Uhren: 7 gedraftet = 2 Nachbauten + 5 «SWISS»-Aufdruck, Tag `swiss-aufdruck`).** `GEDAECHTNIS-JOURNAL.md` 05.12. 🔎+🟢 · `dropship/ADS-TESTS-0512.md` §9 · **Gesamtdeckel aller drei bezahlten Tests CHF 270** (Google CHF 5/Tag höchstens CHF 70, Meta CHF 100, Microsoft = einbezahltes Guthaben; Betreiber 05.12.)
