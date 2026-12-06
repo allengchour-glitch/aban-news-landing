@@ -5,6 +5,9 @@ on:
     # - cron: '0 6 1 * *'   # am 1. jeden Monats, 06:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   report:
     name: Monats-Reports bauen

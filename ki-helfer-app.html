@@ -38,6 +38,7 @@
         <button type="button" data-ziel="offerte">Anfrage → Offerte</button>
         <button type="button" data-ziel="mail">E-Mail-Antwort</button>
         <button type="button" data-ziel="nachfassen">Offerte nachfassen</button>
+        <button type="button" data-ziel="zahlung">Zahlungserinnerung</button>
         <button type="button" data-ziel="einwand">Preis-Einwand</button>
         <button type="button" data-ziel="bewertung">Bewertungen</button>
         <button type="button" data-ziel="social">Social Media</button>
@@ -49,6 +50,7 @@
         <section data-bereich="start" class="kh-karte">
           <h1 style="font:700 26px var(--kh-display);margin:0 0 6px">Übersicht</h1>
           <p class="kh-hinweis">Paket <strong id="paket"></strong> · Abo <strong id="abo-status"></strong></p>
+          <p class="kh-hinweis" id="abo-hinweis" role="status" hidden></p>
           <p style="margin:14px 0 0">Entwürfe diesen Monat: <strong id="genutzt"></strong></p>
           <div class="kh-balken"><i id="balken" style="width:0"></i></div>
           <p id="profil-fehlt" class="kh-meld fehler" hidden>Fülle zuerst dein Firmenprofil aus, damit die Entwürfe zu deiner Firma passen.</p>
@@ -61,12 +63,12 @@
             </ol>
           </div>
           <div class="kh-raster" style="margin-top:16px">
-            <div class="kh-karte"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">🔁</span><h3>Nachfassen</h3><p>Offene Offerte einfügen, freundliche Nachfrage erhalten.</p></div>
-            <div class="kh-karte"><span class="kh-ico">💬</span><h3>Preis-Einwand</h3><p>Kundenaussage einfügen, sachliche Antwort erhalten (Pro).</p></div>
-            <div class="kh-karte"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></div>
-            <div class="kh-karte"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></div>
+            <a href="#" class="kh-karte" data-gehe="offerte" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">📄</span><h3>Offerte</h3><p>Anfrage einfügen, Offerte erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="mail" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">✉️</span><h3>E-Mail</h3><p>Kundenmail einfügen, Antwort erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="nachfassen" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">🔁</span><h3>Nachfassen</h3><p>Offene Offerte einfügen, freundliche Nachfrage erhalten.</p></a>
+            <a href="#" class="kh-karte" data-gehe="einwand" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">💬</span><h3>Preis-Einwand</h3><p>Kundenaussage einfügen, sachliche Antwort erhalten (Pro).</p></a>
+            <a href="#" class="kh-karte" data-gehe="bewertung" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">⭐</span><h3>Bewertung</h3><p>Bewertung einfügen, Antwort erhalten (Pro).</p></a>
+            <a href="#" class="kh-karte" data-gehe="social" style="text-decoration:none;color:inherit;display:block"><span class="kh-ico">📣</span><h3>Social Media</h3><p>Thema eingeben, drei Beiträge erhalten (Pro).</p></a>
           </div>
         </section>
 
@@ -81,13 +83,15 @@
           <form id="profil-form" class="kh-form" style="margin-top:14px">
             <label for="p-firma">Firmenname *<input id="p-firma" name="firma" maxlength="80" required></label>
             <label for="p-branche">Branche<input id="p-branche" name="branche" maxlength="60" placeholder="z. B. Malerbetrieb"></label>
-            <label for="p-ort">Ort<input id="p-ort" name="ort" maxlength="60"></label>
             <label for="p-ton">Ton<select id="p-ton" name="ton"><option value="freundlich und professionell, per Sie">Freundlich, per Sie</option><option value="locker und herzlich, per Du">Locker, per Du</option><option value="kurz und sachlich, per Sie">Kurz und sachlich</option><option value="herzlich und persönlich, per Sie">Herzlich, per Sie</option></select></label>
             <label class="voll" for="p-leist">Leistungen und Preise<textarea id="p-leist" name="leistungen" maxlength="3000" placeholder="z. B. Innenanstrich CHF 18 pro m²; Anfahrt in der Stadt gratis; Preise exkl. 8,1 % MWST"></textarea></label>
+            <details class="voll kh-mehr-felder"><summary class="kh-hinweis" style="cursor:pointer">Weitere Angaben (Ort, Öffnungszeiten, Sprache, Regeln, Grussformel)</summary><div class="kh-form" style="margin-top:12px">
+            <label for="p-ort">Ort<input id="p-ort" name="ort" maxlength="60"></label>
             <label for="p-zeiten">Öffnungszeiten<input id="p-zeiten" name="oeffnungszeiten" maxlength="300" placeholder="Mo bis Fr 8 bis 17 Uhr"></label>
             <label for="p-sprache">Sprache der Entwürfe<select id="p-sprache" name="sprache"><option value="de">Deutsch (Schweiz)</option><option value="fr">Französisch</option><option value="it">Italienisch</option><option value="en">Englisch</option></select></label>
             <label class="voll" for="p-regeln">Regeln (Gültigkeit Offerten, Termine, Zahlung)<textarea id="p-regeln" name="regeln" maxlength="1500" placeholder="z. B. Offerten gelten 30 Tage; Zahlung 30 Tage netto; Besichtigung gratis"></textarea></label>
             <label class="voll" for="p-gruss">Grussformel<input id="p-gruss" name="gruss" maxlength="200" placeholder="Freundliche Grüsse, Ihr Team der …"></label>
+            </div></details>
             <div class="voll"><button class="kh-btn" type="submit">Profil speichern</button><p id="profil-meld" class="kh-meld" role="status"></p></div>
           </form>
         </section>
@@ -97,6 +101,7 @@
             <button type="button" class="kh-tab" role="tab" data-aufgabe="offerte">Anfrage → Offerte</button>
             <button type="button" class="kh-tab" role="tab" data-aufgabe="mail">E-Mail-Antwort</button>
             <button type="button" class="kh-tab" role="tab" data-aufgabe="nachfassen">Nachfassen</button>
+            <button type="button" class="kh-tab" role="tab" data-aufgabe="zahlung">Zahlung</button>
             <button type="button" class="kh-tab" role="tab" data-aufgabe="einwand">Preis-Einwand</button>
             <button type="button" class="kh-tab" role="tab" data-aufgabe="bewertung">Bewertung</button>
             <button type="button" class="kh-tab" role="tab" data-aufgabe="social">Social Media</button>
@@ -119,9 +124,11 @@
             <button type="button" class="kh-chip" data-art="kuerzer">Kürzer</button>
             <button type="button" class="kh-chip" data-art="foermlicher">Förmlicher</button>
             <button type="button" class="kh-chip" data-art="herzlicher">Herzlicher</button>
-            <button type="button" class="kh-chip" data-art="fr">Französisch</button>
-            <button type="button" class="kh-chip" data-art="it">Italienisch</button>
-            <button type="button" class="kh-chip" data-art="en">Englisch</button>
+            <details style="display:inline-block"><summary class="kh-chip" style="cursor:pointer;display:inline-block">Übersetzen</summary>
+              <button type="button" class="kh-chip" data-art="fr">Französisch</button>
+              <button type="button" class="kh-chip" data-art="it">Italienisch</button>
+              <button type="button" class="kh-chip" data-art="en">Englisch</button>
+            </details>
             <button type="button" class="kh-btn sek klein" id="drucken">Als PDF / Drucken</button>
           </div>
           <p class="kh-hinweis kh-abstand-klein">Jede Überarbeitung zählt als ein Entwurf.</p>
@@ -153,6 +160,7 @@
           <div class="kh-raster" style="margin-top:12px">
             <div class="kh-karte"><h3>Abo verwalten</h3><p>Kündigen, Paket wechseln, Zahlungsmittel, Rechnungen herunterladen.</p><p style="margin-top:12px"><button id="portal" type="button" class="kh-btn">Kundenportal öffnen</button></p></div>
             <div class="kh-karte"><h3>Zugangsschlüssel</h3><p>Für die Anmeldung auf einem anderen Gerät.</p><p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="zeige-key" type="button" class="kh-btn sek klein">Anzeigen</button><button id="key-kopieren" type="button" class="kh-btn sek klein">Kopieren</button><button id="abmelden" type="button" class="kh-btn sek klein">Abmelden</button></p><p id="key-anzeige" class="kh-schluessel" hidden></p></div>
+            <div class="kh-karte"><h3>Wunsch oder Idee</h3><p>Was fehlt dir? Dein Text geht ohne Namen und E-Mail an unser Team. Bitte keine Personendaten eintragen.</p><p style="margin-top:12px"><textarea id="wunsch-text" rows="3" maxlength="800" aria-label="Dein Wunsch oder deine Idee" style="width:100%"></textarea></p><p style="margin-top:8px"><button id="wunsch-senden" type="button" class="kh-btn sek">Senden</button> <span id="wunsch-meld" role="status"></span></p></div>
             <div class="kh-karte"><h3>Daten löschen</h3><p>Löscht Profil, Konto und Zugang sofort. Das Abo kündigst du zuerst im Kundenportal.</p><p style="margin-top:12px"><button id="loeschen" type="button" class="kh-btn sek">Alle Daten löschen</button></p></div>
           </div>
           <p id="konto-meld" class="kh-meld" role="status"></p>

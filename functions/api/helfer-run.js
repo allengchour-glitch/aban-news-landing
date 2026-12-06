@@ -3,7 +3,7 @@ import { json, bereit, kontoAusSchluessel, kontoSchreiben, aboPruefen, aktiv, PL
 
 export async function onRequestPost({ request, env }) {
   if (!bereit(env) || !llmAvailable(env)) return json({ ok: false, fehler: "Der Dienst ist gerade nicht verfügbar." }, 503);
-  const k = await kontoAusSchluessel(env, request);
+  let k = await kontoAusSchluessel(env, request);
   if (!k) return json({ ok: false, fehler: "Zugang ungültig. Bitte «Zugang wiederherstellen» benutzen.", anmelden: true }, 401);
   let b; try { b = await request.json(); } catch { return json({ ok: false, fehler: "Ungültige Anfrage." }, 400); }
   const aufgabe = String(b && b.aufgabe || ""), text = String(b && b.text || "").trim();
@@ -12,7 +12,8 @@ export async function onRequestPost({ request, env }) {
   if (aufgabe === "ueberarbeiten" && !Object.hasOwn(UEBERARBEITEN, art)) return json({ ok: false, fehler: "Unbekannte Überarbeitung." }, 400);
   if (text.length < 10) return json({ ok: false, fehler: "Bitte etwas mehr Text eingeben (mindestens 10 Zeichen)." }, 400);
   if (text.length > 4000) return json({ ok: false, fehler: "Bitte höchstens 4000 Zeichen eingeben." }, 400);
-  await aboPruefen(env, k);
+  k = await aboPruefen(env, k);
+  if (!k) return json({ ok: false, fehler: "Zugang ungültig. Bitte «Zugang wiederherstellen» benutzen.", anmelden: true }, 401);
   if (!aktiv(k)) return json({ ok: false, fehler: "Dein Abo ist nicht aktiv. Unter «Abo verwalten» kannst du es wieder starten.", abo: true }, 402);
   const p = PLAENE[k.plan]; if (!p) return json({ ok: false, fehler: "Unbekanntes Paket." }, 402);
   if (!p.aufgaben.includes(aufgabe)) return json({ ok: false, fehler: `Diese Funktion ist im Paket ${p.name} nicht enthalten. Wechsel zu Pro unter «Abo verwalten».`, upgrade: true }, 403);

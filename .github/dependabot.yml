@@ -1,0 +1,27 @@
+# Komponenten-Pflege (Besitzer 06.12.2026, nach dem TikTok zu KI-gefundenen Sicherheitslücken):
+# wöchentlich Vorschläge für GitHub-Actions und die Entwicklungswerkzeuge in package.json.
+# Wenig Lärm: alles in einem gruppierten PR je Bereich, höchstens 3 offene PRs. Gemergt wird nur bei grüner CI.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Zurich"
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:30"
+      timezone: "Europe/Zurich"
+    open-pull-requests-limit: 3
+    groups:
+      dev-werkzeuge:
+        patterns: ["*"]

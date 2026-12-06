@@ -9,6 +9,9 @@ on:
       - 'jobs-radar/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Fetch jobs + generate board

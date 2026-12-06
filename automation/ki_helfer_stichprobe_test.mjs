@@ -1,0 +1,25 @@
+// Offline-Test der Prüfregeln der Stichprobe (kein Netz, kein Schlüssel).
+import { pruefen, PROFIL, FAELLE } from "./ki_helfer_stichprobe.mjs";
+import assert from "node:assert/strict";
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+const lang = " Wir freuen uns auf Ihre Rückmeldung und beraten Sie gerne persönlich zu allen Fragen rund um Ihr Projekt.";
+const eingabe = "Wir möchten die Küche streichen, ca. 20 m².";
+const gut = "Guten Tag Herr Keller, vielen Dank für Ihre Anfrage zu 20 m². Der Preis beträgt [Betrag CHF], Beginn am [Datum]." + lang;
+ok(pruefen(gut, { eingabe, platzhalter: true }).length === 0, "gute Ausgabe besteht");
+ok(pruefen(gut.replace("Ihre Anfrage", "**Ihre** Anfrage"), { eingabe, platzhalter: true }).some((x) => x.includes("Markdown")), "Markdown wird erkannt");
+ok(pruefen(gut, { eingabe, platzhalter: true }).every((x) => !x.includes("Markdown")), "guter Text ohne Markdown-Befund");
+ok(pruefen(gut.replace("Ihre Anfrage", "Ihre Anfrage ß"), { eingabe, platzhalter: true }).some((x) => x.includes("ß")), "ß wird erkannt");
+ok(pruefen(gut.replace("[Betrag CHF]", "1500 CHF").replace("[Datum]", "[Beginn]"), { eingabe, platzhalter: true }).some((x) => x.includes("1500")), "erfundene Zahl wird erkannt");
+ok(pruefen(gut.replace("[Betrag CHF]", "ein Betrag").replace("[Datum]", "bald"), { eingabe, platzhalter: true }).some((x) => x.includes("Platzhalter")), "fehlender Platzhalter wird erkannt");
+ok(pruefen(gut.replace("Platzhalter", ""), { eingabe, platzhalter: false }).length === 0, "ohne Platzhalterpflicht kein Befund");
+ok(pruefen("Hallo du, wir machen das gern für dich und deine Familie, melde dich einfach bei uns, wir sind jeden Tag erreichbar.", { eingabe, platzhalter: false }).some((x) => x.includes("Sie-Anrede")), "du-Anrede wird erkannt");
+ok(pruefen("kurz", { eingabe, platzhalter: false }).some((x) => x.includes("Länge")), "zu kurz");
+ok(pruefen(gut + " Das kostet CHF 90 pro Stunde.", { eingabe, platzhalter: true }).length === 0, "Zahl aus dem Profil (90) ist erlaubt");
+ok(pruefen(gut + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "Zahl nur im Ausgabetext wird erkannt");
+ok(FAELLE.length === 4 && FAELLE.some((f) => f.aufgabe === "zahlung") && PROFIL.firma.includes("Demo"), "4 Fälle, erfundenes Profil");
+const tab = "Guten Tag, Ihre Offerte:\n| Pos. | Leistung | Menge | Preis |\n|---|---|---|---|\n| 1 | Beratung vor Ort | 1 | kostenlos |\n| 2 | Malerarbeiten (ca. 20 m²) | ca. 20 m² | [Preis prüfen] |\n" + lang + " Zeit [Datum].";
+ok(pruefen(tab, { eingabe, platzhalter: true }).length === 0, "Tabellenpositionen und Menge 1 zählen nicht als Zahlen");
+ok(pruefen(tab + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "freie Zahl 3 wird trotzdem erkannt");
+ok(pruefen(gut.replace("zu 20 m²", "zu 20 m², Ihre Offerte vom 10. November"), { eingabe: eingabe + " Offerte vom 10.11.", platzhalter: true }).length === 0, "Datum 10.11. und 10. November stimmen überein");
+ok(pruefen(gut.replace("zu 20 m²", "zu 20 m², Offerte vom 12. November"), { eingabe: eingabe + " Offerte vom 10.11.", platzhalter: true }).some((x) => x.includes("12")), "falsches Datum wird erkannt");
+console.log(`ok Prüfungen KI-Helfer-Stichprobe: ${n}`);

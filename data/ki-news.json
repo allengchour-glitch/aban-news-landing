@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T05:09:45Z",
+ "stand": "2026-12-06T13:21:04Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,83 +18,83 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
-   "u": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-04T00:35:52Z",
-   "s": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
-   "sprache": "en"
+   "t": "heise+ | Cyber-Risiko Lieferkette: Pflichten und Absicherung im Überblick",
+   "u": "https://www.heise.de/hintergrund/Cyber-Risiko-Lieferkette-Pflichten-und-Absicherung-im-Ueberblick-11504503.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
+   "q": "heise",
+   "d": "2026-12-06T13:00:00Z",
+   "s": "KI-gestützte Cyberangriffe über Zulieferer setzen Unternehmen unter Zeitdruck: zahlreiche Melde- und Dokumentationspflichten greifen sofort.",
+   "sprache": "de"
   },
   {
-   "t": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
-   "u": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-04T00:14:12Z",
-   "s": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
-   "sprache": "en"
-  },
-  {
-   "t": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-   "u": "https://huggingface.co/blog/qwen4",
-   "q": "Hugging Face",
-   "d": "2026-12-04T00:00:00Z",
-   "s": "",
-   "sprache": "en"
-  },
-  {
-   "t": "Stummes Diktat für KI-Assistenten: Wie die Kopfhörer von Tacit Zunge und Kiefer abtasten",
-   "u": "https://t3n.de/news/tacit-kopfhoerer-lautlose-sprache-text-1776884/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Napoleon-Geheimcode geknackt: KI entschlüsselt verschollene Botschaft",
+   "u": "https://t3n.de/news/napoleon-brief-ki-entschluesselt-geheimcode-1766406/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-03T20:19:27Z",
-   "s": "Wer im Zug oder im Büro KI-Assistenten nutzt, muss bisher entweder langsam tippen oder vertrauliche Anweisungen laut vor anderen aussprechen. Neue Hardware aus Kalifornien soll diesen Zielkonflikt bei…",
+   "d": "2026-12-06T12:10:00Z",
+   "s": "Eine KI hat einen verschlüsselten Brief von Napoleon Bonaparte nach 217 Jahren geknackt. Ein Entwickler ließ GPT-6 Astra sechs Stunden lang rechnen. So ging das Model von OpenAI vor. weiterlesen auf t…",
    "sprache": "de"
   },
   {
-   "t": "Introducing mid-conversation instructions in the Gemini API",
-   "u": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-   "q": "Google AI",
-   "d": "2026-12-03T18:00:00Z",
-   "s": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
-   "sprache": "en"
-  },
-  {
-   "t": "Anzeige: Reverse Engineering mit KI: Software ohne Coding nachbauen",
-   "u": "https://www.golem.de/news/anzeige-reverse-engineering-mit-ki-software-ohne-coding-nachbauen-2612-215885.html",
+   "t": "Britischer Geheimdienst: MI6-Chefin warnt vor \"katastrophalen Risiken\" durch KI",
+   "u": "https://www.golem.de/news/britischer-geheimdienst-mi6-chefin-warnt-vor-katastrophalen-risiken-durch-ki-2612-216057.html",
    "q": "Golem",
-   "d": "2026-12-03T17:45:03Z",
-   "s": "Reverse Engineering mit KI ermöglicht den Nachbau von Softwarefunktionen ohne Programmierkenntnisse. Ein Workshop vermittelt die Methode anhand praktischer Beispiele. (Golem Karrierewelt, Programmiers…",
+   "d": "2026-12-06T11:47:01Z",
+   "s": "Die Chefin des britischen Geheimdienstes fordert Grenzen für die KI-Entwicklung und warnt vor \"kognitiver Kriegsführung\" Russlands. (KI, Cyberwar)",
    "sprache": "de"
   },
   {
-   "t": "KI-Rechenzentren in Deutschland: Greenpeace-Liste schreckt Betreiber auf",
-   "u": "https://www.heise.de/news/KI-Rechenzentren-in-Deutschland-Greenpeace-Liste-schreckt-Betreiber-auf-11548495.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "KI treibt Jobwandel: 89 Millionen Stellen mehr, aber große Weiterbildungslücke",
+   "u": "https://www.heise.de/news/KI-treibt-Jobwandel-89-Millionen-Stellen-mehr-aber-grosse-Weiterbildungsluecke-11550898.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
    "q": "heise",
-   "d": "2026-12-03T17:36:00Z",
-   "s": "Greenpeace bewertet 22 von 33 Projekten für KI-Rechenzentren als „mangelhaft“ oder „untragbar“. Branchenverbände halten dagegen, fordern aber auch Transparenz.",
+   "d": "2026-12-06T10:45:00Z",
+   "s": "Laut einer Studie des Weltwirtschaftsforums wälzt Künstliche Intelligenz den Arbeitsmarkt um. Doch jedem 7. Beschäftigten fehlt wohl die nötige Weiterbildung.",
    "sprache": "de"
   },
   {
-   "t": "The latest AI news we announced in November 2026",
-   "u": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
-   "q": "Google AI",
-   "d": "2026-12-03T17:00:00Z",
-   "s": "Here are Google’s latest AI updates from November 2026",
+   "t": "Minecraft-Experiment: Was passiert, wenn KI Bürokratie simuliert?",
+   "u": "https://t3n.de/news/ki-agenten-minecraft-buerokratie-experiment-1771070/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-06T10:45:00Z",
+   "s": "Zu viel Bürokratie? Damit haben nicht nur wir Menschen zu kämpfen, wie ein aktueller Versuch zeigt. weiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Kryptografie: Anthropic und OpenAI finden Lücken in Verschlüsselung",
+   "u": "https://www.golem.de/news/kryptografie-anthropic-und-openai-finden-luecken-in-verschluesselung-2612-216052.html",
+   "q": "Golem",
+   "d": "2026-12-05T22:09:01Z",
+   "s": "Anthropic und OpenAI haben bei Tests mit neuen KI-Modellen Schwachstellen in verbreiteter Kryptografie gefunden. (Verschlüsselung, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+   "u": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T20:22:40Z",
+   "s": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
    "sprache": "en"
   },
   {
-   "t": "Von Kindeswohlgefährdung bis Gefahrenlagen: KI darf in Bayern jetzt entscheiden",
-   "u": "https://www.heise.de/news/Bayern-erlaubt-KI-auch-fuer-Entscheidungen-wie-Kindeswohlgefaehrdung-11531630.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-03T16:19:00Z",
-   "s": "In Bayern darf KI künftig auch Entscheidungen in der Verwaltung treffen, bei denen es keine eindeutige Antwort gibt. Der Landtag hat das Gesetz verabschiedet.",
-   "sprache": "de"
+   "t": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+   "u": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T18:51:03Z",
+   "s": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+   "sprache": "en"
   },
   {
-   "t": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-   "u": "https://huggingface.co/blog/allenai/molmo3",
-   "q": "Hugging Face",
-   "d": "2026-12-03T15:55:32Z",
-   "s": "",
+   "t": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "u": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+   "q": "OpenAI",
+   "d": "2026-12-05T09:00:00Z",
+   "s": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+   "sprache": "en"
+  },
+  {
+   "t": "Expanding AI access for California’s public servants",
+   "u": "https://openai.com/index/expanding-ai-access-california-government",
+   "q": "OpenAI",
+   "d": "2026-12-04T16:00:00Z",
+   "s": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
    "sprache": "en"
   }
  ]

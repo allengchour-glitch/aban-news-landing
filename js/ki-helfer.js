@@ -12,6 +12,8 @@
       .then(function (r) { return r.json().catch(function () { return { ok: false, fehler: "Unerwartete Antwort (" + r.status + ")." }; }).then(function (j) { j._http = r.status; return j; }); })
       .catch(function () { return { ok: false, fehler: "Keine Verbindung. Bitte Internet prüfen und erneut versuchen." }; });
   }
+  // Entwürfe sind Klartext für E-Mails: Markdown-Zeichen, die das Modell trotz Anweisung schreibt, entfernen.
+  function klartext(t) { return String(t).replace(/\*\*|__/g, "").replace(/^[ \t]*#{1,6}[ \t]+/gm, ""); }
   function kopieren(text, knopf) {
     var fertig = function () { if (!knopf) return; var t = knopf.textContent; knopf.textContent = "Kopiert ✓"; setTimeout(function () { knopf.textContent = t; }, 1500); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, function () { alt(); });
@@ -23,6 +25,7 @@
     mail: ["Haben Sie am Samstag geöffnet? Und kann man bei Ihnen auch mit TWINT bezahlen?", "Ich habe vor zwei Wochen eine Anfrage geschickt und noch nichts gehört. Ist das noch aktuell?"],
     bewertung: ["⭐⭐⭐⭐⭐ Sehr sauber gearbeitet, pünktlich und freundlich. Gerne wieder!", "⭐⭐ Arbeit ok, aber zwei Tage später als abgemacht und niemand hat Bescheid gegeben."],
     nachfassen: ["Offerte vom 10. November an Familie Keller, Wohnzimmer streichen, CHF 1'240. Noch keine Antwort.", "Offerte für 6 Fensterrahmen an Herrn Meier geschickt, vor 2 Wochen."],
+    zahlung: ["Rechnung 2026-114 vom 3. November, CHF 1'240, fällig am 3. Dezember, noch nicht bezahlt.", "Zweite Erinnerung: Rechnung 2026-087 an Herrn Meier, CHF 380, die erste Erinnerung vor 10 Tagen blieb unbeantwortet."],
     einwand: ["Ihr seid 400 Franken teurer als die andere Offerte, die wir bekommen haben.", "Das ist uns zu teuer. Geht es nicht günstiger?"],
     social: ["Wir haben ab Montag eine neue Lehrtochter im Team", "Herbstaktion: Fensterläden auffrischen vor dem Winter"],
   };
@@ -72,21 +75,24 @@
     try { var c = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase(); for (var i = 0; i < BRANCHE_WORT.length; i++) if (BRANCHE_WORT[i][0].test(c)) return BRANCHE_WORT[i][1]; } catch (e) {}
     return "maler";
   }
-  var TITEL = { ueberarbeiten: "Überarbeitet", offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
-  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
+  var TITEL = { ueberarbeiten: "Überarbeitet", offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", zahlung: "Zahlungserinnerung", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
+  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", zahlung: "Rechnung oder Notiz (Nummer, Datum, Betrag, Fälligkeit)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
   function werkzeug(root, opt) {
+    var autoText = "";
     var aufgabe = opt.start || "offerte", laeuft = false, ergebnis = null;
     var tabs = $$(".kh-tab", root), feld = $("textarea", root), aus = $(".kh-ausgabe", root), los = $(".kh-los", root), kop = $(".kh-kopieren", root), m = $(".kh-meld", root), bsp = $(".kh-beispiele", root), lab = $(".kh-feldname", root);
     var nach = $("#nachbearbeiten", root), nachKnoepfe = $$("#nachbearbeiten [data-art]", root);
     var quelle = document.createElement("p"); quelle.className = "kh-hinweis kh-ergebnis-quelle"; quelle.hidden = true; aus.insertAdjacentElement("beforebegin", quelle);
     function nachZeigen() { if (nach) nach.hidden = !ergebnis; nachKnoepfe.forEach(function (b) { b.disabled = laeuft || !ergebnis; }); }
-    function zeigeErgebnis(text, a) { aus.classList.remove("leer"); aus.textContent = text; ergebnis = { text: aus.textContent, a: a }; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; nachZeigen(); }
+    function zeigeErgebnis(text, a) { text = klartext(text); var dc = $("#demo-cta"); if (dc) dc.hidden = false; aus.classList.remove("leer"); aus.textContent = text; ergebnis = { text: aus.textContent, a: a }; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; nachZeigen(); }
     function setze(a) {
       aufgabe = a; tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.aufgabe === a)); });
       if (lab) lab.textContent = EINGABE[a];
-      var quelle = opt.beispiele ? opt.beispiele() : BEISPIELE; bsp.innerHTML = ""; (quelle[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
+      var quelle = opt.beispiele ? opt.beispiele() : BEISPIELE; bsp.innerHTML = "";
+      // Demo auf der Angebotsseite: erstes Beispiel schon im Feld (nur wenn leer oder noch das zuletzt selbst gesetzte).
+      if (opt.vorbefuellen && quelle[a] && quelle[a][0] && (!feld.value.trim() || feld.value === autoText)) { feld.value = autoText = quelle[a][0]; } (quelle[a] || []).forEach(function (b, i) { var c = document.createElement("button"); c.type = "button"; c.className = "kh-chip"; c.textContent = "Beispiel " + (i + 1); c.onclick = function () { feld.value = b; feld.focus(); }; bsp.appendChild(c); });
       var gesperrt = opt.erlaubt && opt.erlaubt.indexOf(a) < 0;
       los.disabled = laeuft || !!gesperrt; meld(m, gesperrt ? "Im Paket Starter nicht enthalten. Unter «Abo verwalten» auf Pro wechseln." : "", gesperrt ? "fehler" : ""); nachZeigen();
     }
@@ -144,7 +150,7 @@
     el.forEach(function (x) { io.observe(x); });
   }
   function ctaLeiste() {
-    var l = $("#cta-leiste"), ziele = ["#preise", "#demo"].map(function (s) { return $(s); }).filter(Boolean); if (!l || !("IntersectionObserver" in window)) return;
+    var l = $("#cta-leiste"), ziele = ["#start", "#preise", "#demo"].map(function (s) { return $(s); }).filter(Boolean); if (!l || !("IntersectionObserver" in window)) return;
     var sichtbar = {}; var io = new IntersectionObserver(function (es) { es.forEach(function (e) { sichtbar[e.target.id] = e.isIntersecting; }); l.classList.toggle("weg", Object.keys(sichtbar).some(function (k) { return sichtbar[k]; })); });
     ziele.forEach(function (z) { io.observe(z); });
   }
@@ -155,7 +161,7 @@
     var d = $("#demo");
     if (d) {
       var br = brancheAusUrl();
-      var w = werkzeug(d, { pfad: "helfer-demo", extra: function () { return { branche: br }; }, beispiele: function () { return BRANCHEN[br].bsp || BEISPIELE; } });
+      var w = werkzeug(d, { pfad: "helfer-demo", vorbefuellen: true, extra: function () { return { branche: br }; }, beispiele: function () { return BRANCHEN[br].bsp || BEISPIELE; } });
       var leiste = $(".kh-branchen", d), liste = $(".kh-branchen-liste", d), unter = $("#demo-firma");
       var waehle = function (k) {
         br = k; if (unter) unter.textContent = "Mit unserer Beispielfirma «" + BRANCHEN[k].name + "». Dreimal pro Tag gratis, ohne Konto.";
@@ -267,7 +273,15 @@
       $("#paket").textContent = stand.planName; $("#genutzt").textContent = stand.genutzt + " von " + stand.limit;
       $("#balken").style.width = Math.min(100, Math.round(100 * stand.genutzt / stand.limit)) + "%";
       $("#abo-status").textContent = { trialing: "Testphase", active: "aktiv", past_due: "Zahlung offen", canceled: "gekündigt", unbekannt: "wird geprüft" }[stand.status] || stand.status;
-      knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
+      var hw = $("#abo-hinweis");
+      if (hw) {
+        var ht = "";
+        if (stand.status === "past_due") ht = "Deine letzte Zahlung ist noch offen. Unter «Abo verwalten» kannst du die Zahlungsart prüfen, damit der Zugang bleibt.";
+        else if (stand.limit && stand.genutzt >= stand.limit) ht = "Das Monatskontingent ist erreicht. Es setzt sich am Monatsersten zurück.";
+        else if (stand.limit && stand.genutzt >= Math.ceil(0.8 * stand.limit)) ht = "Du hast " + stand.genutzt + " von " + stand.limit + " Entwürfen diesen Monat genutzt. Am Monatsersten beginnt das Kontingent neu.";
+        hw.textContent = ht; hw.hidden = !ht;
+      }
+      knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "zahlung", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; if (profilFuellen) $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;
@@ -326,6 +340,13 @@
         meld($("#profil-meld"), offen ? "Gespeichert. Noch " + offen + " Platzhalter in [eckigen Klammern] offen: bitte durch deine Angaben ersetzen, sonst übernimmt der Helfer sie in Entwürfe." : "Gespeichert ✓", offen ? "fehler" : "gut");
       }).finally(function () { profilSpeichert = false; profilKnopf.disabled = false; });
     });
+    var wBtn = $("#wunsch-senden");
+    if (wBtn) wBtn.addEventListener("click", function () {
+      var feld = $("#wunsch-text"), m = $("#wunsch-meld"), txt = feld ? String(feld.value).trim() : "";
+      if (txt.length < 10) { meld(m, "Bitte etwas mehr schreiben.", "fehler"); return; }
+      wBtn.disabled = true;
+      api("helfer-wunsch", { text: txt }, key()).then(function (j) { wBtn.disabled = false; if (j.ok) { feld.value = ""; meld(m, "Danke, dein Wunsch ist angekommen.", "gut"); } else meld(m, j.fehler, "fehler"); });
+    });
     $("#portal").addEventListener("click", function () { var b = this; b.disabled = true; api("helfer-portal", {}, key()).then(function (j) { b.disabled = false; if (j.ok) location.href = j.url; else meld($("#konto-meld"), j.fehler, "fehler"); }); });
     $("#zeige-key").addEventListener("click", function () { $("#key-anzeige").hidden = false; $("#key-anzeige").textContent = key(); });
     $("#key-kopieren").addEventListener("click", function () { kopieren(key(), $("#key-kopieren")); });
@@ -370,7 +391,7 @@
     var loesch = $("#loeschen");
     loesch.addEventListener("click", function () {
       if (!loesch.dataset.sicher) { loesch.dataset.sicher = "1"; loesch.textContent = "Wirklich alles löschen? Nochmals tippen"; return; }
-      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), "Deine Daten sind gelöscht. Denk daran, das Abo im Kundenportal zu kündigen, falls noch nicht geschehen.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
+      api("helfer-loeschen", {}, key()).then(function (j) { if (j.ok) { speicher(KEY, null); speicher(VERLAUF, null); anmelden(); meld($("#anm-meld"), j.aboAktiv ? "Deine Daten sind gelöscht. Wichtig: Dein Abo läuft weiter und wird weiter abgerechnet, bis du es im Kundenportal kündigst." : "Deine Daten sind gelöscht.", "gut"); } else meld($("#konto-meld"), j.fehler, "fehler"); });
     });
     laden();
   }

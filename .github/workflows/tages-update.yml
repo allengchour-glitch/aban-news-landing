@@ -107,6 +107,14 @@ jobs:
           if [ -f data/ki-bot-schatten.json ]; then cp data/ki-bot-schatten.json data/ki-bot.json; fi
           python tools/trading/ki_bot/bot.py --lauf
           cp data/ki-bot.json data/ki-bot-schatten.json
+      - name: KI-Bots gegen passive Vergleichslinie (nur Protokoll, nur lesend)
+        if: always()
+        continue-on-error: true
+        env:
+          BERICHT_SENDEN: '1'   # sendet nur montags (siehe soll_senden); sonst nur Protokoll
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 automation/ki_bots_vergleich.py
       - name: Krypto-Pilot Schattenbuch (Spielgeld)
         if: always()
         run: python tools/trading/schatten/pilot_schatten.py --lauf
@@ -261,6 +269,44 @@ jobs:
     uses: ./.github/workflows/buero-tagespflege.yml
     with:
       melden: true
+      tests: 'nein'
     secrets:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       GOOGLE_SEARCH_CONSOLE_CREDENTIALS: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CREDENTIALS }}
+
+  # Meldet EINMAL, wenn einer der vier KI-Helfer-Jobs rot endet (auch wenn er vor dem Skript scheiterte,
+  # dann hätte dessen eigene Telegram-Meldung nie gesendet). Bei Erfolg bleibt es still.
+  ki-helfer-melden:
+    needs: [ki-helfer-waechter, ki-helfer-bericht, vorlagen-artikel, buero-zentrale]
+    if: always() && contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Telegram bei rotem KI-Helfer-Job
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then echo "Telegram nicht eingerichtet"; exit 0; fi
+          curl -sS -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=abannews: ein KI-Helfer-Job im Tages-Update ist rot. ${LAUF}" >/dev/null || echo "Telegram nicht erreichbar"
+
+  lauf-bilanz:
+    # Eine gesammelte Meldung am Tag, wenn ein Zeitplan-Workflow dauerhaft rot ist oder ausbleibt (nur lesend).
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/lauf_bilanz.py
+            .github/workflows
+      - name: Zeitplan-Workflows prüfen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 automation/lauf_bilanz.py

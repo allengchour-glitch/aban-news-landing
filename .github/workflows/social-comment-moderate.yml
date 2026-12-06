@@ -18,6 +18,9 @@ concurrency:
   group: social-comment-moderate
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   moderate:
     runs-on: ubuntu-latest

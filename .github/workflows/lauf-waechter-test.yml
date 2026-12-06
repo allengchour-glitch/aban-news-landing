@@ -1,0 +1,30 @@
+name: Lauf-Wächter Test
+
+# Prüft den Cloudflare-Worker, der das Ausbleiben des täglichen Sammellaufs meldet (keine Netzaufrufe, nur Attrappen).
+on:
+  push:
+    paths:
+      - 'workers/lauf-waechter/**'
+      - '.github/workflows/lauf-waechter-test.yml'
+  pull_request:
+    paths:
+      - 'workers/lauf-waechter/**'
+      - '.github/workflows/lauf-waechter-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: workers/lauf-waechter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lauf-Wächter Prüfungen
+        run: node workers/lauf-waechter/worker.test.mjs

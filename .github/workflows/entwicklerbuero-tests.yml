@@ -16,6 +16,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: entwicklerbuero-tests-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   pruefen:
     runs-on: ubuntu-latest

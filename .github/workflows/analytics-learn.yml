@@ -34,7 +34,9 @@ jobs:
         run: pip install --quiet yt-dlp
       - name: Analyse TikTok-Profil (best effort)
         continue-on-error: true
-        run: python3 tools/tiktok_analyze.py --user "${{ inputs.handle || '@luxestyle.ch' }}" --max 40 || echo "Analyse übersprungen (keine Daten)."
+        env:
+          HANDLE: ${{ inputs.handle || '@luxestyle.ch' }}
+        run: python3 tools/tiktok_analyze.py --user "$HANDLE" --max 40 || echo "Analyse übersprungen (keine Daten)."
       - name: Lernen → learned_pools.sh
         run: node automation/learn_from_analytics.mjs
       - name: Commit Reports + gelernte Pools

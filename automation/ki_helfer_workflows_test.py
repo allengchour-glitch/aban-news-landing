@@ -64,4 +64,27 @@ ok("MIN_ABSTAND_TAGE: ${{ inputs.abstand_ignorieren && '0' || '3' }}" in v, "vor
 ok(re.search(r"ki-helfer-waechter\.yml\n    with:\n      echt: true", tages) is not None, "tages-update: Wächter ohne echte Demo-Anfrage")
 # Der Deploy der Hauptseite hängt nicht mehr an der Büro-Zentrale (sie committet nichts: 4 blinde Deploys am Tag).
 ok("workflow_run" not in WF("cf-deploy-mainsite"), "cf-deploy-mainsite: workflow_run-Auslöser ist zurück")
+# Der Wächter-Job checkt nur eine feste Dateiliste aus: jede Datei, die dieser Test liest, muss darin stehen
+# (05.12.2026: cf-deploy-mainsite.yml fehlte, der Test brach im Wächter-Job ab, der Wächter lief gar nicht).
+def sparse_liste(text):
+    m = re.search(r"sparse-checkout: \|\n((?:            .*\n)+)", text)
+    return {z.strip() for z in m.group(1).splitlines()} if m else set()
+liste = sparse_liste(WF("ki-helfer-waechter"))
+gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + ["tages-update", "cf-deploy-mainsite"]}
+ok(gelesen <= liste, f"Sparse-Checkout des Wächters fehlt: {sorted(gelesen - liste)}")
+ok("automation/ki_helfer_workflows_test.py" in liste, "Sparse-Checkout des Wächters ohne diesen Test")
+# Ein roter KI-Helfer-Job muss gemeldet werden (auch wenn er vor dem Skript scheitert).
+m = re.search(r"^  ki-helfer-melden:\n((?:    .*\n|\n)+)", tages, re.M)
+ok(m is not None, "tages-update: Job ki-helfer-melden fehlt")
+if m:
+    b = m.group(1)
+    for n_ in NAMEN:
+        ok(n_ in b.split("steps:")[0], f"ki-helfer-melden: wartet nicht auf {n_}")
+    ok("contains(needs.*.result, 'failure')" in b, "ki-helfer-melden: läuft nicht bei Fehler")
+    ok("TELEGRAM_BOT_TOKEN" in b and "TELEGRAM_CHAT_ID" in b, "ki-helfer-melden: Telegram-Zugang fehlt")
+# Büro-Pflege im Tages-Update: Tests laufen schon bei jedem PR, der tägliche Aufruf überspringt sie, der Pflege-Schritt läuft trotzdem.
+bp = WF("buero-tagespflege")
+ok("tests: 'nein'" in tages.split("buero-pflege:")[1].split("\n\n")[0], "tages-update: buero-pflege ohne tests: false")
+ok("inputs.tests != 'nein'" in bp, "buero-tagespflege: tests-Job ist nicht abschaltbar")
+ok("needs.tests.result != 'failure'" in bp and "if: always()" in bp, "buero-tagespflege: pflege läuft nicht, wenn tests übersprungen wird")
 print(f"ok Prüfungen KI-Helfer-Workflows: {n}")

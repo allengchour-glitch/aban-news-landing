@@ -18,6 +18,13 @@ on:
         required: false
         default: '1'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: shop-guards-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   guards:
     runs-on: ubuntu-latest

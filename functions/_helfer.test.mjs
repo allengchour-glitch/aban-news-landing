@@ -9,18 +9,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const tmp = mkdtempSync(path.join(tmpdir(), 'helfer-'));
 const H = await import(pathToFileURL(path.join(here, '_helfer.mjs')).href);
 const lade = async (name) => { const src = readFileSync(path.join(here, 'api', name + '.js'), 'utf8').replace('"../_helfer.mjs"', JSON.stringify(pathToFileURL(path.join(here, '_helfer.mjs')).href)); const f = path.join(tmp, name + '.mjs'); writeFileSync(f, src); return import(pathToFileURL(f).href); };
-const [start, profil, run, portal, zugang, demo, loeschen, verlauf] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen', 'helfer-verlauf'].map(lade));
+const [start, profil, run, portal, zugang, demo, loeschen, verlauf, wunsch] = await Promise.all(['helfer-start', 'helfer-profil', 'helfer-run', 'helfer-portal', 'helfer-zugang', 'helfer-demo', 'helfer-loeschen', 'helfer-verlauf', 'helfer-wunsch'].map(lade));
 let checks = 0; const ok = (c, m) => { assert.ok(c, m); checks++; };
 
+ok(H.PLAENE.starter.aufgaben.includes('zahlung') && H.PLAENE.pro.aufgaben.includes('zahlung') && H.AUFGABEN.zahlung && /Keine Drohungen/.test(H.AUFGABEN.zahlung.anweisung) && H.AUFGABEN.zahlung.titel === 'Zahlungserinnerung' && /Platzhalter/.test(H.AUFGABEN.zahlung.anweisung), 'Zahlungserinnerung in beiden Paketen, ohne Drohungen, mit Platzhaltern');
 ok(H.PLAENE.starter.aufgaben.includes('nachfassen') && !H.PLAENE.starter.aufgaben.includes('einwand') && ['nachfassen', 'einwand'].every((x) => H.PLAENE.pro.aufgaben.includes(x) && H.AUFGABEN[x]), 'Pakete: Nachfassen in Starter, Einwand nur Pro');
 
 function kv() { const m = new Map(); return { m, get: async (k) => m.has(k) ? m.get(k) : null, put: async (k, v) => { m.set(k, String(v)); }, delete: async (k) => { m.delete(k); } }; }
 const jetzt = Math.floor(Date.now() / 1000);
-let stripe = {}; let llmCalls = []; let stripeCalls = []; let klaviyoCalls = [];
+let stripe = {}; let llmCalls = []; let stripeCalls = []; let klaviyoCalls = []; let telegramCalls = [];
 globalThis.fetch = async (url, o = {}) => {
   url = String(url);
   if (url.startsWith('https://api.anthropic.com/')) { const b = JSON.parse(o.body); llmCalls.push(b); return new Response(JSON.stringify({ content: [{ type: 'thinking', thinking: 'x' }, { type: 'text', text: 'ENTWURF: ' + b.messages[0].content.slice(0, 20) }], stop_reason: 'end_turn' }), { status: 200 }); }
-  if (url.startsWith('https://api.telegram.org/')) return new Response('{}');
+  if (url.startsWith('https://api.telegram.org/')) { telegramCalls.push(JSON.parse(o.body).text); return new Response('{}'); }
   if (url.startsWith('https://a.klaviyo.com/')) { klaviyoCalls.push({ url, o }); return new Response('', { status: 202 }); }
   assert.ok(url.startsWith('https://api.stripe.com/v1/'), url); assert.equal(o.headers.Authorization, 'Bearer sk_demo');
   const p = url.slice('https://api.stripe.com/v1'.length); stripeCalls.push((o.method || 'GET') + ' ' + p);
@@ -99,16 +100,37 @@ const a2 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a2.aboStand = Date.now(
 r = await call(run.onRequestPost, { aufgabe: 'social', text: 'Neues Ladenlokal ab Montag' }, { key: k2 }); ok(r.s === 200, 'Pro erlaubt Social');
 llmCalls.length = 0; r = await call(run.onRequestPost, { aufgabe: 'einwand', text: 'Ein anderer Betrieb ist 300 Franken billiger' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Preisnachlass nur anbieten, wenn die Regeln'), 'Pro erlaubt Preis-Einwand, Anweisung im Prompt');
 r = await call(run.onRequestPost, { aufgabe: 'nachfassen', text: 'Offerte an Familie Keller vom 10.11., CHF 1240' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Nachfass-Mail'), 'Pro erlaubt Nachfassen');
+llmCalls.length = 0; r = await call(run.onRequestPost, { aufgabe: 'zahlung', text: 'Rechnung 2026-114 vom 3. November, CHF 1240, fällig am 3. Dezember, noch nicht bezahlt.' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Zahlungserinnerung') && llmCalls.at(-1).messages[0].content.includes('Rechnung 2026-114'), 'Zahlungserinnerung läuft, Anweisung und Text im Auftrag');
 r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für Ihre Anfrage zur Offerte.' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Französische') && llmCalls.at(-1).messages[0].content.includes('danke für Ihre Anfrage'), 'Überarbeiten: Übersetzung');
 r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'kuerzer', text: 'Guten Tag, danke für Ihre Anfrage zur Offerte.' }, { key: k2 }); ok(r.s === 200 && llmCalls.at(-1).messages[0].content.includes('Kürze'), 'Überarbeiten: kürzer');
 r = await call(run.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'constructor', text: 'Guten Tag, danke für Ihre Anfrage.' }, { key: k2 }); ok(r.s === 400, 'Überarbeiten: unbekannte Art abgelehnt');
 r = await call(demo.onRequestPost, { aufgabe: 'ueberarbeiten', art: 'fr', text: 'Guten Tag, danke für die Anfrage.' }, { ip: '9.9.9.9' }); ok(r.s === 400, 'Demo: Überarbeiten nur für Kunden');
 ok(H.PLAENE.starter.aufgaben.includes('ueberarbeiten') && H.PLAENE.pro.aufgaben.includes('ueberarbeiten'), 'Überarbeiten in beiden Paketen');
 r = await call(profil.onRequestGet, null, { key: k2, method: 'GET' }); ok(r.j.plan === 'pro' && r.j.limit === 600, 'Plan nachgeführt');
+// Wunsch-Kanal: nur für Kunden, Text nur per Telegram (ohne Kundenangaben), nicht gespeichert, höchstens 3 am Tag
+telegramCalls.length = 0;
+r = await call(wunsch.onRequestPost, { text: 'Bitte mehr Vorlagen für Treuhänder' }, {}); ok(r.s === 401, 'Wunsch: ohne Zugang abgelehnt');
+r = await call(wunsch.onRequestPost, { text: 'kurz' }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu kurz');
+r = await call(wunsch.onRequestPost, { text: 'x'.repeat(801) }, { key: k2 }); ok(r.s === 400, 'Wunsch: zu lang');
+r = await call(wunsch.onRequestPost, { text: '  Bitte mehr Vorlagen   für Treuhänder  ' }, { key: k2 }); ok(r.s === 200 && r.j.ok, 'Wunsch: angenommen');
+ok(telegramCalls.length === 1 && telegramCalls[0].includes('Bitte mehr Vorlagen für Treuhänder') && telegramCalls[0].includes('Paket pro') && !telegramCalls[0].includes('cus_1') && !telegramCalls[0].includes('@'), 'Wunsch: Telegram mit Paket, ohne Kundenangaben');
+ok([...env.HELFER_KV.m.entries()].every(([k, v]) => !String(v).includes('Treuhänder')), 'Wunsch: Text nicht gespeichert');
+ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '1', 'Wunsch: Monatszähler');
+await call(wunsch.onRequestPost, { text: 'Zweiter Wunsch für die App' }, { key: k2 }); await call(wunsch.onRequestPost, { text: 'Dritter Wunsch für die App' }, { key: k2 });
+r = await call(wunsch.onRequestPost, { text: 'Vierter Wunsch für die App' }, { key: k2 }); ok(r.s === 429 && telegramCalls.length === 3, 'Wunsch: höchstens 3 am Tag'); ok(env.HELFER_KV.m.get('wuensche:' + H.monat()) === '3', 'Wunsch: Monatszähler zählt weiter (3)');
 // Kündigung sperrt
 stripe['/subscriptions/sub_1'] = [200, abo('canceled', 'ki_helfer_pro_monat')];
 const a3 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a3.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a3));
 r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 402 && r.j.abo, 'gekündigt sperrt');
+ok(telegramCalls.some(x => x.includes('auf canceled') && !x.includes('@')), 'Besitzer erfährt die Kündigung (ohne Namen)');
+// Zahlung offen: Zugang bleibt, Besitzer wird einmal informiert
+telegramCalls.length = 0;
+stripe['/subscriptions/sub_1'] = [200, abo('past_due', 'ki_helfer_pro_monat')];
+const a5 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a5.status = 'active'; a5.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a5));
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200, 'Zahlung offen: Zugang bleibt');
+ok(telegramCalls.length === 1 && telegramCalls[0].includes('auf past_due'), 'Zahlung offen: genau eine Meldung');
+const a6 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a6.aboStand = 0; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a6));
+r = await call(run.onRequestPost, { aufgabe: 'mail', text: 'Haben Sie am Samstag offen?' }, { key: k2 }); ok(r.s === 200 && telegramCalls.length === 1, 'Zahlung offen: keine zweite Meldung ohne Wechsel');
 // Stripe nicht erreichbar: letzter Stand gilt bis 24 h
 const a4 = JSON.parse(env.HELFER_KV.m.get('acc:cus_1')); a4.status = 'active'; a4.aboStand = Date.now() - 2 * 3600e3; env.HELFER_KV.m.set('acc:cus_1', JSON.stringify(a4));
 stripe['/subscriptions/sub_1'] = [500, {}];
@@ -231,7 +253,8 @@ ok(H.systemPrompt({ firma: 'A' }) === H.systemPrompt({ firma: 'A' }, []) && !H.s
 await call(verlauf.onRequestPost, { leeren: true }, { key: k3 });
 
 // --- Löschen
-r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht');
+telegramCalls.length = 0;
+r = await call(loeschen.onRequestPost, {}, { key: k3 }); ok(r.s === 200, 'gelöscht'); ok(r.j.aboAktiv === true && telegramCalls.some(x => x.includes('Abo läuft aber weiter')), 'Löschen bei laufendem Abo: Kunde und Besitzer wissen es');
 ok(!env.HELFER_KV.m.has('acc:cus_1') && ![...env.HELFER_KV.m.keys()].some(x => x.startsWith('tok:')), 'Konto und Schlüssel weg');
 ok(![...env.HELFER_KV.m.keys()].some(x => x.startsWith('verl:')), 'Löschen entfernt auch den Server-Verlauf');
 r = await call(profil.onRequestGet, null, { key: k3, method: 'GET' }); ok(r.s === 401, 'nach Löschen kein Zugang');
@@ -241,3 +264,5 @@ ok(H.planAusAbo(null) === null && H.planAusAbo(abo('active', 'ki_helfer_pro_mona
 ok(H.systemPrompt({ firma: 'A', sprache: 'fr' }).includes('Französisch'), 'Sprache');
 rmSync(tmp, { recursive: true, force: true });
 console.log(`ok Pruefungen KI-Helfer: ${checks}`);
+ok(H.systemPrompt({ firma: 'Muster AG' }).includes('Klartext ohne Markdown') && H.systemPrompt({ firma: 'Muster AG' }).includes('keine Sternchen'), 'Systemtext: Klartext ohne Markdown');
+ok(H.systemPrompt({ firma: 'Muster AG' }).includes('Platzhalter in eckigen Klammern') && H.systemPrompt({ firma: 'Muster AG' }).includes('«Sie»'), 'Systemtext: Platzhalter statt Raten und Sie-Anrede');

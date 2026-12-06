@@ -12,6 +12,9 @@ on:
       - 'data/tools.json'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Generate static site
