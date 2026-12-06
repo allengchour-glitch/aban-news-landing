@@ -31,7 +31,7 @@ function lauf(env, code, pre, opt = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json'), frei: path.join(dir, 'frei.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: p.frei }), ...env };      // ohneUmleitung: nur für den Attrappen-Schutz
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: p.frei }), GROQ_ORG_DATEI: path.join(p.dir || os.tmpdir(), 'karte.json'), GROQ_TMP_DIR: p.dir || os.tmpdir(), ...env };      // ohneUmleitung: nur für den Attrappen-Schutz
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });
   const alles = (r.stdout || '') + (r.stderr || '');
@@ -328,8 +328,9 @@ pruefe('leerer Schlüssel (nur Leerraum) zählt als nicht eingerichtet', lauf({ 
 {
   const t = lauf({ ...K5, ...FREI, ...DS }, `
 const rf = fs.readFileSync, schreib = [], lese = [];
-fs.writeFileSync = (p) => { schreib.push(String(p)); }; fs.renameSync = (a, b) => { schreib.push('mv ' + b); }; fs.unlinkSync = () => {};
-fs.readFileSync = (p, ...a) => { const s = String(p); if (/^\\/tmp\\/(groq_|gemini_frei)/.test(s)) { lese.push(s); throw new Error('ENOENT'); } return rf(p, ...a); };
+const karte = (p) => /karte\\.json/.test(String(p)), wf0 = fs.writeFileSync, rn0 = fs.renameSync, ul0 = fs.unlinkSync;      // die Konten-Karte liegt im Wegwerf-Ordner (K4, 06.12.): echt durchlassen, nicht mitzählen
+fs.writeFileSync = (p, ...a) => { if (karte(p)) return wf0(p, ...a); schreib.push(String(p)); }; fs.renameSync = (a, b) => { if (karte(b)) return rn0(a, b); schreib.push('mv ' + b); }; fs.unlinkSync = (p, ...a) => { if (karte(p)) return ul0(p, ...a); };
+fs.readFileSync = (p, ...a) => { const s = String(p); if (/^\\/tmp\\/(groq_|gemini_frei)/.test(s) && !karte(s)) { lese.push(s); throw new Error('ENOENT'); } return rf(p, ...a); };
 ` + KOPF + `
 fplan = () => TAGESFEHLER;
 await m.textErzeugen('x'); const n1 = calls.gem.length;

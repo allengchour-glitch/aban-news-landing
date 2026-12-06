@@ -20,11 +20,13 @@ WAS ES TUT (je Produkt): title, body_html, product_type, meta_title, meta_descri
   python3 automation/fr_uebersetzen.py --selbsttest
   python3 automation/fr_uebersetzen.py --zurueck
 """
+import io
 import json
 import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -108,6 +110,9 @@ def pruefe(feld, de, fr):
 
 # ---------- Groq ----------
 _PLATZ = re.compile(r"GROQ_API_KEY_?(\d*)")
+# 06.12.2026 (Gegenlesung SEC-7): nur echte Groq-Schlüssel (gsk_ + Buchstaben/Ziffern) — dieselbe Lesart wie GSK_RE in groq_text.mjs. Ein Einfüge-Fehler (Anführungszeichen, Zeilenumbruch, Kommentar, ein fremder Schlüssel)
+# kommt so gar nicht erst in die Kette und kostet keine 40 Wiederholungen.
+_GSK = re.compile(r"gsk_[A-Za-z0-9]+")
 
 
 def _platz_paare():
@@ -117,10 +122,10 @@ def _platz_paare():
     roh = []
     for n, v in os.environ.items():
         m = _PLATZ.fullmatch(n)
-        if m and v.strip().startswith("gsk_"):
+        if m and _GSK.fullmatch(v.strip()):
             roh.append((int(m.group(1) or 1), v.strip()))
     roh.sort()
-    for i, k in enumerate(k for k in re.split(r"[\s,;]+", os.environ.get("GROQ_API_KEYS_EXTRA", "")) if k.startswith("gsk_")):
+    for i, k in enumerate(k for k in re.split(r"[\s,;]+", os.environ.get("GROQ_API_KEYS_EXTRA", "")) if _GSK.fullmatch(k)):
         roh.append((21 + i, k))
     gesehen, aus = set(), []
     for platz, k in roh:
@@ -187,7 +192,15 @@ def groq(text, rueckmeldung=""):
             if e.code == 413:      # Anfrage zu gross für dieses Modell/Tier → nächste Kombination
                 _leer.add((m, i))
                 continue
+            if e.code in (401, 403):      # 06.12.2026 (Gegenlesung SEC-3): Schlüssel widerrufen/gesperrt → ALLE Modelle dieses Schlüssels aus der Kette, die gültigen dahinter werden gefragt (vorher: raise → der tote Schlüssel blieb kombis[0])
+                _leer.update((mm, i) for mm in MODELLE)
+                continue
             raise
+        except ValueError as e:      # ein Schlüssel, den die HTTP-Bibliothek schon lokal ablehnt (Zeilenumbruch, Nicht-Latin1): derselbe Schlüssel 40× mit 3 s Pause kostete 2 min je Aufruf. JSON-Fehler der Antwort sind etwas anderes.
+            if isinstance(e, json.JSONDecodeError):
+                time.sleep(3)
+            else:
+                _leer.update((mm, i) for mm in MODELLE)
         except Exception:  # noqa: BLE001
             time.sleep(3)
     raise RuntimeError("Groq erschöpft")
@@ -348,6 +361,65 @@ def selbsttest():
         gl("Schlüssel: Plätze 1, 2, Alias 3, 7, EXTRA-Liste einzeln; Fremdvariable und Duplikat nicht", _keys(), ["gsk_a", "gsk_b", "gsk_c", "gsk_g", "gsk_x", "gsk_y"])
         gl("Reserve: Alias GROQ_API_KEY_3 ist Platz 3", [_reserviert(q, i) for i in range(6)], [False, False, True, False, False, False])
         gl("Reserve ohne GROQ_RESERVE_SCHLUESSEL-Treffer: EXTRA-Schlüssel nie reserviert", _reserviert(q, 5), False)
+        # Gegenlesung SEC-7 (06.12.2026): Müll in den Zusatzplätzen und in EXTRA wird nicht zum Schlüssel (Anführungszeichen, Kommentar, Bindestrich, Zeilenumbruch im Wert)
+        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY")]:
+            os.environ.pop(k, None)
+        for k, v in (("GROQ_API_KEY", "gsk_a"), ("GROQ_API_KEY6", "nicht-ein-key"), ("GROQ_API_KEY7", 'gsk_q1"x'), ("GROQ_API_KEY8", "gsk_zeile\nzwei"),
+                     ("GROQ_API_KEYS_EXTRA", '"gsk_q2","gsk_q3" # kommentar, gsk_ok1 gsk_mit-strich')):
+            os.environ[k] = v
+        gl("Schlüssel: nur gsk_+Buchstaben/Ziffern (Platz 1 und gsk_ok1); Anführungszeichen, Kommentar, Strich, Zeilenumbruch fallen weg", _keys(), ["gsk_a", "gsk_ok1"])
+        # Gegenlesung SEC-3: tote Schlüssel (401/403, lokaler Header-Fehler) werden übersprungen, die gültigen dahinter gefragt; JSON-Fehler töten keinen Schlüssel
+        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY")]:
+            os.environ.pop(k, None)
+        for k, v in (("GROQ_API_KEY", "gsk_tot"), ("GROQ_API_KEY2", "gsk_gut")):
+            os.environ[k] = v
+        urlopen0, sleep0, leer0 = urllib.request.urlopen, time.sleep, set(_leer)
+        gefragt = []
+        schlafen = []
+        time.sleep = lambda s: schlafen.append(s)
+
+        def antwort(inhalt):
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": inhalt}}]}).encode())
+
+        def fake(plan):
+            def _f(req, timeout=0):
+                key = req.get_header("Authorization").replace("Bearer ", "")
+                gefragt.append(key)
+                r = plan(key, len(gefragt))
+                if isinstance(r, Exception):
+                    raise r
+                return r
+            return _f
+        try:
+            for code, wirft in ((401, None), (403, None), (None, ValueError("Invalid header value b'Bearer gsk_tot'"))):
+                _leer.clear(); gefragt.clear(); schlafen.clear()
+                if code:
+                    tot = urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(b'{"error":{"code":"invalid_api_key"}}'))
+                    urllib.request.urlopen = fake(lambda key, n, tot=tot: (tot if key == "gsk_tot" else antwort("Bonjour")))
+                else:
+                    urllib.request.urlopen = fake(lambda key, n, w=wirft: (w if key == "gsk_tot" else antwort("Bonjour")))
+                try:
+                    r = groq("hallo")
+                except Exception as e:  # noqa: BLE001
+                    r = "AUSNAHME " + type(e).__name__
+                gl(f"tot ({code or 'Header-Fehler'}): der gültige Schlüssel liefert, der tote wird genau einmal gefragt, kein Warten", [r, gefragt.count("gsk_tot"), gefragt.count("gsk_gut"), schlafen], ["Bonjour", 1, 1, []])
+            # JSON-Fehler der Antwort (ValueError-Unterklasse) ist KEIN toter Schlüssel: nach 3 s Pause wird derselbe Schlüssel erneut gefragt
+            _leer.clear(); gefragt.clear(); schlafen.clear()
+            urllib.request.urlopen = fake(lambda key, n: (io.BytesIO(b"{kaputt") if n == 1 else antwort("Bonjour")))
+            gl("JSON-Fehler: Pause 3 s, derselbe erste Schlüssel wird wieder gefragt und liefert", [groq("hallo"), gefragt[:2], schlafen], ["Bonjour", ["gsk_tot", "gsk_tot"], [3]])
+            # alle Schlüssel tot → klare Meldung statt Dauerschleife
+            _leer.clear(); gefragt.clear()
+            urllib.request.urlopen = fake(lambda key, n: urllib.error.HTTPError("u", 401, "x", {}, io.BytesIO(b"{}")))
+            try:
+                groq("hallo"); r = "keine Ausnahme"
+            except RuntimeError as e:
+                r = "erschöpft" in str(e)
+            except Exception as e:  # noqa: BLE001 — ein Absturz hier ist ein Befund des Tests, kein Abbruch
+                r = "AUSNAHME " + type(e).__name__
+            gl("alle Schlüssel tot: «erschöpft»-Meldung nach genau 2 Anfragen (je Schlüssel eine), keine 40 Wiederholungen", [r, len(gefragt)], [True, 2])
+        finally:
+            urllib.request.urlopen, time.sleep = urlopen0, sleep0
+            _leer.clear(); _leer.update(leer0)
     finally:
         for k in [k for k in os.environ if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"]:
             os.environ.pop(k, None)

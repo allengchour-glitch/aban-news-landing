@@ -30,6 +30,14 @@ const envKey = (n) => (process.env[n] || '').trim();
 const PLAETZE = [envKey('GROQ_API_KEY'), envKey('GROQ_API_KEY2'), envKey('GROQ_API_KEY3') || envKey('GROQ_API_KEY_3'), envKey('GROQ_API_KEY4'), envKey('GROQ_API_KEY5')];
 for (let n = 6; n <= 20; n++) PLAETZE.push(envKey('GROQ_API_KEY' + n) || envKey('GROQ_API_KEY_' + n));
 PLAETZE.push(...String(process.env.GROQ_API_KEYS_EXTRA || '').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean));
+// 06.12.2026 (Gegenlesung SEC-7): die Zusatzplätze 6–20 und die EXTRA-Liste nehmen nur echte Groq-Schlüssel (gsk_ + Buchstaben/Ziffern — dieselbe Lesart wie fr_uebersetzen.py). Ein Einfüge-Fehler (Anführungszeichen,
+// JSON-Liste, Kommentar, ein FREMDER Schlüssel in derselben Variable) ginge sonst als Bearer an api.groq.com und belegte Plätze, die je Aufruf drei Fehlversuche kosten. Platz 1–5 bleiben wie sie sind.
+// Platznummern 6–20 bleiben stehen (leer), die EXTRA-Liste rückt zusammen (Plätze 21 ff. zählen nur gültige Einträge — wie in Python).
+const GSK_RE = /^gsk_[A-Za-z0-9]+$/;
+{ let verworfen = 0;
+  for (let i = 5; i < 20; i++) if (PLAETZE[i] && !GSK_RE.test(PLAETZE[i])) { PLAETZE[i] = ''; verworfen++; }
+  for (const k of PLAETZE.splice(20)) { if (GSK_RE.test(k)) PLAETZE.push(k); else verworfen++; }
+  if (verworfen) console.warn(`  ⚠️ groq_text: ${verworfen} Zusatz-Token (GROQ_API_KEY6…20 / GROQ_API_KEYS_EXTRA) sind kein Groq-Schlüssel (gsk_…) und werden nicht gesendet`); }
 const KEYS = [...new Set(PLAETZE.filter(Boolean))];
 
 // 01.12.2026 VORRANG-RESERVE (Gegenstück zu zweitmodell.reserviert, 05.10.): qwen/qwen3.8-27b ist das BILDMODELL der Social-Jury und des
@@ -40,6 +48,10 @@ const KEYS = [...new Set(PLAETZE.filter(Boolean))];
 export const RESERVE_MODELL = (process.env.GROQ_MODELL_BILD || 'qwen/qwen3.8-27b').trim();
 const RESERVE_NR = Number(process.env.GROQ_RESERVE_SCHLUESSEL || 3);
 const RESERVE_KEY = (PLAETZE[RESERVE_NR - 1] || '').trim();
+// 06.12.2026 (Gegenlesung K5): ein AUSDRÜCKLICH gesetzter Reserve-Platz ohne Schlüssel (Tippfehler, Platz 7 bei fünf Schlüsseln) liess die Vorrang-Reserve STILL entfallen — qwen lief dann auf allen Schlüsseln, auch auf dem
+// der Social-Jury. Jetzt Warnung beim Laden und Flag für die Ampelzeile (groq_schluessel_status.mjs). Ohne die Variable bleibt Platz 3 die Vorgabe (fehlt er, ist das gewollt: ein Konto, keine Reserve).
+export const RESERVE_LEER = String(process.env.GROQ_RESERVE_SCHLUESSEL ?? '').trim() !== '' && !RESERVE_KEY;
+if (RESERVE_LEER) console.warn(`  ⚠️ groq_text: GROQ_RESERVE_SCHLUESSEL=${/^\d{1,3}$/.test(String(process.env.GROQ_RESERVE_SCHLUESSEL).trim()) ? String(process.env.GROQ_RESERVE_SCHLUESSEL).trim() : '(keine Zahl)'} zeigt auf keinen belegten Platz — die Vorrang-Reserve für das Bildmodell entfällt`);
 // true = dieses Modell auf diesem Schlüssel ist für Vorrang-Aufrufer reserviert und hier tabu (GROQ_VORRANG=1 hebt es für Vorrang-Läufe auf).
 export function reserviert(model, key) {
   return !!RESERVE_KEY && key === RESERVE_KEY && model === RESERVE_MODELL && process.env.GROQ_VORRANG !== '1';
@@ -170,7 +182,16 @@ const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»); P
 let vorgabeGilt = true;
 const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);   // Kennung für Beobachter/Ampel/Konten-Karte — nie der Schlüssel
 const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`») oder aus der Konten-Karte
-function orgVon(key) { return (vorgabeGilt && ORG_VORGABE.get(key)) || orgGelernt.get(key) || null; }
+function orgVon(key) {
+  const g = vorgabeGilt && ORG_VORGABE.get(key);
+  if (g) {
+    // Mitglied einer Vorgabe-Gruppe (gleiche Gruppe ⇔ gleiches Konto): kennt IRGENDEIN Mitglied seine echte Organisation, gilt sie für ALLE Mitglieder und für jeden Schlüssel derselben Organisation. Vorher bekam die
+    // Gruppe den Namen «g0», ein Zusatzschlüssel im selben Konto aber «org_…» — zwei Sperr- und Eimer-Schlüssel für EIN Limit (Gegenlesung K2, 06.12.2026: 8 statt 5 Anfragen je Tageslimit, Bulk-Reserve umgangen).
+    for (const [k2, g2] of ORG_VORGABE) if (g2 === g) { const o = orgGelernt.get(k2); if (o) return o; }
+    return g;
+  }
+  return orgGelernt.get(key) || null;
+}
 function orgGegenprobe(key) {
   const g = ORG_VORGABE.get(key); if (!vorgabeGilt || !g) return;
   const org = orgGelernt.get(key);
@@ -195,6 +216,22 @@ function orgLernen(key, org) {
   orgGegenprobe(key);
 }
 orgKarteLaden();
+// Ungültig/gesperrt (Gegenlesung K3/SEC-1, 06.12.2026): ein widerrufener oder gesperrter Schlüssel, dessen Konto schon in der Karte stand, blieb in der Ampel grün (die stündliche Probe fragt nur Schlüssel OHNE Konto). Jetzt
+// meldet die Kette 401 und «organization_restricted» je Schlüssel und Prozess einmal in die Karte; groq_schluessel_status.mjs macht daraus «⚠️ Platz n ungültig oder gesperrt» und prüft täglich alle Schlüssel neu.
+// Nur 401 — ein 403 kommt auch von vorgeschalteten Schutzdiensten («Verifying your connection», Task #47) und träfe sonst alle Schlüssel auf einmal.
+const ungueltigGemeldet = new Set();
+function ungueltigMelden(key) {
+  if (ungueltigGemeldet.has(key) || !schreibenErlaubt(process.env.GROQ_ORG_DATEI)) return;
+  ungueltigGemeldet.add(key);
+  try { karteMischen(ORG_KARTE_DATEI, { ungueltig: { [sid(key)]: Date.now() } }); } catch { /* die Karte ist Beiwerk */ }
+}
+const ausfallGemeldet = new Set();
+function ausfallMelden(status, code) {      // einmal je Prozess und Art, nie ein Schlüssel — damit ein dauerhafter Fehler im Importer-Log auffällt, statt still Punkte zu kosten
+  const k = status + '|' + code; if (ausfallGemeldet.has(k)) return; ausfallGemeldet.add(k);
+  console.warn(`  ⚠️ groq_text: HTTP ${status}${code ? ' ' + code : ''} — dauerhafter Fehler dieses Schlüssels oder Modells, zählt als Ausfall (Merker statt weiterer CJ-Abfragen)`);
+}
+// «Minutenlimit» heisst: Warten hilft. Ein 429 mit ANDEREM Text («spend limit», «exceeded», …) ist keins — Warten hilft nicht (Gegenlesung K1).
+export function minutenGrenze(text) { return /\bper (minute|second)\b|\b(TPM|RPM|TPS|RPS)\b/i.test(String(text || '')); }
 const tagBis = new Map(), minBis = new Map();    // `${modell}|${org}` → ms: Tageslimit bzw. Minutengrenze dieser Organisation erreicht
 const sperrKey = (model, key) => { const o = orgVon(key); return o ? model + '|' + o : null; };
 function tagGesperrt(model, key) { const k = sperrKey(model, key); return !!k && (tagBis.get(k) || 0) > Date.now(); }
@@ -258,7 +295,7 @@ function kontingentBeobachten(model, key, h) {
 // Jedes Paar (Modell, Schlüssel) am Tageslimit seiner Organisation oder an der Reserve → ein Text wäre vorhersehbar unmöglich
 function alleGesperrt() {
   let n = 0;
-  for (const { model } of GROQ_MODELLE) for (const key of schluesselFuer(model)) { n++; if (!tagGesperrt(model, key) && !reserveVoll(model, key)) return false; }
+  for (const { model } of GROQ_MODELLE) for (const key of schluesselFuer(model)) { n++; if (!tagGesperrt(model, key) && !reserveVoll(model, key) && !schluesselTot(key)) return false; }
   return n > 0;
 }
 // frei = ein Text ist zu erwarten. Nicht frei: Merker gesetzt (Tageslimit war leer, seither hat kein Ersatzanbieter geliefert) ODER vorausschauend alle Paare gesperrt
@@ -272,17 +309,28 @@ export function kontingentFrei() {
   if (alleGesperrt() && !(ersatzSeit && Date.now() - ersatzSeit < 1800e3)) return false;
   return true;
 }
+// 06.12.2026 (Gegenlesung K1): Fehlerantworten, die weder Erfolg noch erkanntes Limit noch bekannter Konto-Fehler sind (ein unbekannter Code einer gesperrten Organisation, ein künftiges «400 …»), lassen sich nicht an
+// ihrem Text als dauerhaft erkennen — aber an der WIEDERHOLUNG: scheitert ein Schlüssel bei DREI Produkten in Folge ausschliesslich so (kein einziger Erfolg dazwischen), gilt er für 10 min als ausgefallen
+// (übersprungen, zählt für den Merker) und wird danach wieder gefragt. Ein einzelnes Produkt mit schlechter Anfrage («400 bad prompt», jede Anfrage-Eigenheit) trägt höchstens einen Zähler bei und setzt keinen Merker.
+const UNKLAR_BIS_TOT = 3, TOT_SEK = 600;
+const folgeFehler = new Map(), totBis = new Map();     // Schlüssel → Anzahl Produkte in Folge mit nur ungeklärten Fehlern / Ende der Ausfall-Sperre (ms)
+const schluesselTot = (key) => (totBis.get(key) || 0) > Date.now();
+// Konto-Fehler, die nie vom Produkt abhängen: gesperrte Organisation, ungültiger Schlüssel, Modell weg/Nutzungsbedingungen, Guthaben/Spend-Limit
+const KONTO_CODE_RE = /organization_restricted|invalid_api_key|insufficient_quota|spend_limit|model_(decommissioned|not_found|terms_required|permission_blocked\w*)/i;
 export async function groqText(prompt, { temperature = 0.5, nachbesserung = false, runde = 0 } = {}) {
   let warte = 0;      // 26.11.2026: höchste retry-after-Angabe der MINUTEN-Grenzen dieser Runde (Sekunden); Tageslimits zählen hier nicht (Warten hilft nicht, 03.12.)
   let warteTag = 0;   // höchste retry-after der Tageslimits → Dauer des Merkers
-  let versuche = 0, tagesgrenze = 0, uebersprungenTag = 0, uebersprungenMinute = 0, ausfall = 0;
+  let versuche = 0, tagesgrenze = 0, uebersprungenTag = 0, uebersprungenMinute = 0, ausfall = 0, uebersprungenTot = 0;
+  const je = new Map();      // Schlüssel → { n: Versuche dieser Runde, u: davon ungeklärte Fehler }
   for (const { model, body } of GROQ_MODELLE) for (const key of schluesselFuer(model)) {
+    if (schluesselTot(key)) { uebersprungenTot++; continue; }
     // 03.12.2026: Tageslimit der Organisation schon bekannt oder Bulk-Reserve erreicht → gar nicht erst fragen; Minutengrenze der Organisation → bis retry-after meiden
     if (tagGesperrt(model, key) || reserveVoll(model, key)) { uebersprungenTag++; continue; }
     const mr = minutenRest(model, key);
     if (mr > 0) { uebersprungenMinute++; warte = Math.max(warte, Math.ceil(mr)); continue; }
+    const e = je.get(key) || { n: 0, u: 0 }; je.set(key, e);
     try {
-      versuche++;
+      versuche++; e.n++;
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
         body: JSON.stringify({ model, temperature, messages: [{ role: 'user', content: prompt }], ...body }) });
@@ -292,12 +340,27 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
         let text = ''; try { text = await r.text(); } catch {}
         const org = orgAusText(text); if (org) orgLernen(key, org);
         if (tageslimit(text)) { tagesgrenze++; warteTag = Math.max(warteTag, retry); sperren(tagBis, model, key, klemme(retry, SPERRE_TAG_SEK[0], SPERRE_TAG_SEK[1])); }
+        // 06.12.2026 (Gegenlesung K1): ein 429 mit Text, der weder Tages- noch Minutengrenze nennt («exceeded its spend limit», …), ist ein dauerhafter Fehler dieses Kontos — Warten hilft nicht, also Ausfall statt Minuten-Wartezeit.
+        // Ohne lesbaren Text (leer) bleibt es beim Minutenlimit (retry-after entscheidet).
+        else if (text.trim() && !minutenGrenze(text)) { ausfall++; ausfallMelden(429, 'ohne Limit-Text'); }
         else { warte = Math.max(warte, retry); sperren(minBis, model, key, Math.min(retry, SPERRE_MINUTE_MAX)); }
         continue;
       }
       // 03.12.2026 (Gegenlesung): kein Kontingent, sondern Ausfall — Schlüssel widerrufen (401/403), Modell weg (404 / «model_decommissioned»), Dienst gestört (5xx), Netz (Ausnahme)
-      if (r.status === 401 || r.status === 403 || r.status === 404 || r.status >= 500) { ausfall++; continue; }
-      const j = await r.json(); if (j.error) { if (/model_(decommissioned|not_found)/i.test(JSON.stringify(j.error))) ausfall++; continue; }
+      if (r.status === 401 || r.status === 403 || r.status === 404 || r.status >= 500) { if (r.status === 401) ungueltigMelden(key); ausfall++; continue; }
+      if (r.status === 413) continue;      // Anfrage zu gross für dieses Modell/Tier: gilt je Anfrage, kein Ausfall des Schlüssels
+      // 06.12.2026 (Gegenlesung K1/SEC-2): vorher eine WEISSE Liste — jeder andere Fehler (400 «organization_restricted» einer gesperrten Organisation, 402, 422, 498 …) zählte weder als Ausfall noch als Tageslimit, der Merker
+      // entstand nie, kontingentFrei() blieb true, und die Importer zahlten weiter CJ-Abfragen (10 Punkte) für Produkte ohne Text (die Klasse vom 03.12.: 332'260 Punkte/Tag). Jetzt: bekannte Konto-Fehler (KONTO_CODE_RE) = Ausfall
+      // sofort; jeder andere Fehler zählt je Schlüssel als «ungeklärt» (Folgezähler s. o.) — eine Anfrage-Eigenheit des Produkts («400 bad prompt») bleibt ohne Merker, eine Dauerstörung wird nach drei Produkten erkannt.
+      if (r.status < 200 || r.status >= 300) {
+        let t2 = ''; try { t2 = await r.text(); } catch {}
+        let jd = null; try { jd = t2 ? JSON.parse(t2) : await r.json(); } catch {}
+        const code = String(jd?.error?.code || (/"code"\s*:\s*"([a-z_]{3,40})"/i.exec(t2) || [])[1] || '').slice(0, 40);
+        if (KONTO_CODE_RE.test(code)) { if (/organization_restricted|invalid_api_key/i.test(code)) ungueltigMelden(key); ausfall++; ausfallMelden(r.status, code); }
+        else e.u++;
+        continue;
+      }
+      const j = await r.json(); if (j.error) { if (KONTO_CODE_RE.test(String(j.error.code || ''))) { ausfall++; ausfallMelden(r.status, String(j.error.code).slice(0, 40)); } else e.u++; continue; }
       const o = jsonAusText(j.choices?.[0]?.message?.content);
       if (o && o.title && o.html) {
         // 03.09.: Stichprobe 8 Neuimporte → 2 mit «sorgt für»/«hochwertig». Einmal nachbessern
@@ -308,16 +371,21 @@ export async function groqText(prompt, { temperature = 0.5, nachbesserung = fals
         const mangel = (x) => floskelZaehler(x.html) + (beginntMitDies(x.html) ? 1 : 0);
         if (!nachbesserung && mangel(o) >= 1 && nachbesserungOk(model, key)) {
           const o2 = await groqText(prompt + `\n\nACHTUNG: Der vorige Entwurf begann mit «Dieser/Diese/Dieses» oder enthielt verbotene Wendungen. Schreibe den Text neu: Satz 1 beginnt mit Anlass, Nutzen oder Material, OHNE: ${VERBOTEN.join(', ')}. Gleiche Fakten, gleiche Form.`, { temperature, nachbesserung: true });
-          if (o2 && mangel(o2) < mangel(o)) return o2;
+          if (o2 && mangel(o2) < mangel(o)) { folgeFehler.delete(key); return o2; }
         }
-        return o;
+        folgeFehler.delete(key); return o;
       }
     } catch { ausfall++; }
+  }
+  // 06.12.2026 (Gegenlesung K1): Folgezähler je Schlüssel — NUR Produkte, bei denen ALLE Antworten dieses Schlüssels ungeklärte Fehler waren (Erfolg setzt zurück, Limits/Konto-Fehler/Netz lassen den Zähler stehen).
+  for (const [k, e] of je) if (e.n > 0 && e.u === e.n) {
+    const f = (folgeFehler.get(k) || 0) + 1; folgeFehler.set(k, f);
+    if (f >= UNKLAR_BIS_TOT) { totBis.set(k, Date.now() + TOT_SEK * 1000); ausfallMelden('wiederholt', 'ungeklaert'); }
   }
   // 27.11.: alle Modelle × Schlüssel am Tageslimit — Warten hilft nicht. 03.12.: auch wenn ein Teil gar nicht erst gefragt wurde (Tageslimit der Organisation schon
   // bekannt / Reserve), solange keine Minutensperre im Spiel ist — und auch ohne einen einzigen echten Versuch.
   // 03.12.: ebenso, wenn der Rest AUSFIEL (Schlüssel/Modell/Dienst, s. o.) — dann gilt für reinen Ausfall der kurze Merker mit Verdopplung, bei Tageslimit im Spiel der Tageslimit-Merker.
-  if (versuche + uebersprungenTag > 0 && uebersprungenMinute === 0 && tagesgrenze + ausfall === versuche) { tpdMerken(warteTag, tagesgrenze === 0 && uebersprungenTag === 0); return null; }
+  if (versuche + uebersprungenTag + uebersprungenTot > 0 && uebersprungenMinute === 0 && tagesgrenze + ausfall === versuche) { tpdMerken(warteTag, tagesgrenze === 0 && uebersprungenTag === 0); return null; }
   // 26.11.2026: Waren ALLE Versuche gedrosselt (Minutengrenze), einmal warten und neu versuchen statt das Produkt zu verwerfen —
   // ein verworfenes Produkt hat seine CJ-Punkte schon gekostet und kommt später erneut (doppelte Punkte).
   if (warte && runde < 2) { await new Promise(res => setTimeout(res, Math.min(20, warte) * 1000)); return groqText(prompt, { temperature, nachbesserung, runde: runde + 1 }); }

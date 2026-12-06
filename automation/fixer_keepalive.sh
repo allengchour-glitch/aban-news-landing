@@ -1269,7 +1269,7 @@ while true; do
       # Produkten (Trefferchance auf ein sichtbares ~0,3 %); von 187 Produkten in den Startseiten-
       # Reihen hatten nur 23 eine Bewertung. bewertungen_prio.py baut die Arbeitsliste, der Ledger
       # des Importers macht sie über Container-Neustarts hinweg fortsetzbar.
-      ( cd "$REPO" && setsid sh -c 'python3 automation/bewertungen_prio.py >> "'"$RV2"'" 2>&1; . /tmp/judgeme.env; . /tmp/cj_creds.env 2>/dev/null; . /tmp/dienste.env 2>/dev/null; . /tmp/secrets_env.sh 2>/dev/null; export CJ_EMAIL="${CJ_EMAIL:-$(cat /tmp/cj_email 2>/dev/null)}" CJ_API_KEY="${CJ_API_KEY:-$(cat /tmp/cj_apikey 2>/dev/null)}"; P=dropship/_bewertungen_prio.txt; if [ -s "$P" ]; then ONLY="$(head -400 "$P" | paste -sd, -)" LIMIT=400 MIN_SCORE=1 PER=8 /opt/node22/bin/node automation/cj_reviews_import.mjs; else LIMIT=120 MIN_SCORE=1 PER=6 /opt/node22/bin/node automation/cj_reviews_import.mjs; fi' >> "$RV2" 2>&1 9>&- & )
+      ( cd "$REPO" && setsid bash -c 'python3 automation/bewertungen_prio.py >> "'"$RV2"'" 2>&1; . /tmp/judgeme.env; . /tmp/cj_creds.env 2>/dev/null; . /tmp/dienste.env 2>/dev/null; . /tmp/secrets_env.sh 2>/dev/null; export CJ_EMAIL="${CJ_EMAIL:-$(cat /tmp/cj_email 2>/dev/null)}" CJ_API_KEY="${CJ_API_KEY:-$(cat /tmp/cj_apikey 2>/dev/null)}"; P=dropship/_bewertungen_prio.txt; if [ -s "$P" ]; then ONLY="$(head -400 "$P" | paste -sd, -)" LIMIT=400 MIN_SCORE=1 PER=8 /opt/node22/bin/node automation/cj_reviews_import.mjs; else LIMIT=120 MIN_SCORE=1 PER=6 /opt/node22/bin/node automation/cj_reviews_import.mjs; fi' >> "$RV2" 2>&1 9>&- & )
       echo "$(date -u +%H:%M) cj-bewertungen gestartet"
     fi
   fi
@@ -1973,7 +1973,7 @@ fi
   fi
   # ── GROQ-VORSORGE (03.12.2026, Verbesserungsrunde): Groq stellt den Gratis-Tarif ab 14.12. auf 100 Anfragen/Tag und Modell um. Stündlich: Selbsttest der
   #    Tageslimit-/Reserve-Regeln in groq_text.mjs (RPD/TPD, Organisationen, Bulk-Reserve, Wächter in den Importern) und der Ampelzeile GROQ-KONTINGENT
-  #    (Attrappen, kein Modellaufruf, ~30 s: Limit-/Zusatz-/Gemini-gratis-/Reserve-Test + Ampel; seit 06.12.2026 auch Kimi-Deckel, Schlüssel/Konten-Karte, Zahlenwache, Statuswerkzeug, Kimi-/Queue-Ampel, FR-Übersetzer); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
+  #    (Attrappen, kein Modellaufruf, ~30 s: Limit-/Zusatz-/Gemini-gratis-/Reserve-Test + Ampel; seit 06.12.2026 auch Kimi-Deckel, Schlüssel/Konten-Karte, Zahlenwache, Statuswerkzeug, Kimi-/Queue-Ampel, FR-Übersetzer, Karten-Sperre, KI-Zählung, Tresor-Quoting); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
   #    Doku: dropship/GROQ-VORSORGE-2026-12-03.md. Alle Tests lenken die Merker-/Eimer-Dateien um — die echten /tmp-Dateien bleiben unberührt.
   if [ -f "$REPO/automation/groq_text_limit_test.mjs" ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/groq_limit_test.stamp 2>/dev/null || echo 0) )) -gt 3300 ] && touch /tmp/groq_limit_test.stamp; then
     ( cd "$REPO" && timeout 180 /opt/node22/bin/node automation/groq_text_limit_test.mjs >/tmp/groq_limit_test.log 2>&1 \
@@ -1987,8 +1987,11 @@ fi
         && timeout 60 /opt/node22/bin/node automation/groq_schluessel_status.mjs --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
         && timeout 60 python3 automation/kimi_text_ampel.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
         && timeout 60 python3 automation/queue_auffuellen.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
-        && timeout 60 python3 automation/fr_uebersetzen.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 ) \
-      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve/Kimi-Deckel/Zahlenwache/Konten-Karte der Textkette prüfen (/tmp/groq_limit_test.log)"
+        && timeout 60 python3 automation/fr_uebersetzen.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 90 /opt/node22/bin/node automation/groq_org_karte_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 30 bash automation/lib/ki_da_test.sh >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 30 python3 automation/tresor.py selbsttest >>/tmp/groq_limit_test.log 2>&1 ) \
+      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve/Kimi-Deckel/Zahlenwache/Konten-Karte (Sperre, Gültigkeit)/KI-Zählung/Tresor-Quoting der Textkette prüfen (/tmp/groq_limit_test.log)"
   fi
 # SUCHE-WACHE (05.10.2026, Bereich Suche, FIX-12H Punkt 11): misst täglich, ob die Shop-Vorschlagsliste die 26 volumenstärksten
 # Semrush-Begriffe trifft und ob oben Fremdware steht («schuhe» → Schulrucksäcke). Nur lesend (Storefront, kein Token), Ledger

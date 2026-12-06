@@ -62,7 +62,7 @@ function lauf(env, code, pre, opt = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json'), frei: path.join(dir, 'frei.json'), log: path.join(dir, 'kimi.tsv'), sperre: path.join(dir, 'kimi_sperre.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', KIMI_TMP_DIR: dir, ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: p.frei, KIMI_LOG_DATEI: p.log, KIMI_SPERRE_DATEI: p.sperre }), ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', KIMI_TMP_DIR: dir, GROQ_ORG_DATEI: path.join(dir, 'karte.json'), GROQ_TMP_DIR: dir, ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: p.frei, KIMI_LOG_DATEI: p.log, KIMI_SPERRE_DATEI: p.sperre }), ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });
   const alles = (r.stdout || '') + (r.stderr || '');

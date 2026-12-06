@@ -28,7 +28,7 @@ function pruefe(name, ist, soll) {
 }
 
 function lauf(env, code) {
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: path.join(TMP, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(TMP, 'kont.json'), ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', GROQ_TPD_DATEI: path.join(TMP, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(TMP, 'kont.json'), GROQ_ORG_DATEI: path.join(TMP, 'karte.json'), GROQ_TMP_DIR: TMP, ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\n${code}`],
     { env: e, encoding: 'utf8', timeout: 60000 });
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 300)); return null; }

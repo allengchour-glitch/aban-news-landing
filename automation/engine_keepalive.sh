@@ -204,8 +204,9 @@ env_datei /tmp/judgeme.env JUDGEME_PRIVATE_TOKEN JUDGEME_PUBLIC_TOKEN JUDGEME_SH
 [ "${SEC_GEHEILT:-0}" = 1 ] && python3 "$REPO/automation/secret_umgebung_wache.py" --heilen 2>&1 | head -8
 [ -n "${ZOHO_APP_PASSWORD:-}" ] && [ ! -s /tmp/zoho_app_pw ] && ( umask 077; printf '%s' "$ZOHO_APP_PASSWORD" > /tmp/zoho_app_pw )
 if [ ! -s /tmp/cj_token.json ] && [ -n "${CJ_EMAIL:-}" ] && [ -n "${CJ_API_KEY:-}" ]; then
-  ( umask 077; curl -s --max-time 40 -X POST https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken \
-      -H 'Content-Type: application/json' -d "{\"email\":\"$CJ_EMAIL\",\"password\":\"$CJ_API_KEY\"}" \
+  # 06.12.2026 (Gegenlesung SEC-8): das Passwort stand im curl-Argument (-d) und damit für die Dauer des Aufrufs in der Prozessliste (/proc/<pid>/cmdline). Jetzt geht der Body über stdin, gebaut aus der Umgebung (auch richtig JSON-quotiert).
+  ( umask 077; python3 -c 'import json,os;print(json.dumps({"email":os.environ["CJ_EMAIL"],"password":os.environ["CJ_API_KEY"]}))' | curl -s --max-time 40 -X POST https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken \
+      -H 'Content-Type: application/json' --data-binary @- \
     | python3 -c "import json,sys;d=json.load(sys.stdin);t=(d.get('data') or {}).get('accessToken');json.dump({'accessToken':t},open('/tmp/cj_token.json','w')) if t else print('CJ-Anmeldung aus Umgebung gescheitert:',d.get('message'))" ) \
     && [ -s /tmp/cj_token.json ] && echo "$(date -u +%H:%M) CJ-Token aus Umgebung geholt"
 fi
@@ -340,9 +341,12 @@ fi
 timeout 120 bash "$REPO/automation/platte_wartung.sh" 2>/dev/null || echo "PLATTE: unklar (platte_wartung.sh fehlgeschlagen oder > 120 s)"
 #    (Die Server-Geheimnisdatei /etc/luxe/secrets.env wird seit 13.10.2026 ganz oben geladen, vor den /tmp-Zugangsdateien.)
 #    Text-KI vorhanden? (für Grind/Such-Runner, Abschnitte 2/3) — früh berechnet, damit es auch im Vorrang-Fenster gilt.
-KI_DA=0
-for v in "${GROQ_API_KEY:-}" "${GROQ_API_KEY2:-}" "${GROQ_API_KEY3:-}" "${DEEPSEEK_API_KEY:-}" "${GEMINI_API_KEY:-}"; do [ -n "$v" ] && KI_DA=1; done
-[ -s /tmp/gemini_key ] && KI_DA=1
+# 06.12.2026 (Gegenlesung SEC-5): EINE Zählung für beide Stellen (automation/lib/ki_da.sh: jeder Groq-Platz, GROQ_API_KEYS_EXTRA, KIMI, DEEPSEEK, GEMINI, /tmp/gemini_key) — vorher zählte der Aufseher nur Plätze 1–3,
+# die Importer jeden Platz; fehlten 1–3, schaltete er den Grind ab, obwohl Text-KI da war. Fehlt die Bibliothek, gilt die alte Zählung (nie versehentlich «keine KI» → Grind aus).
+if ! . "$REPO/automation/lib/ki_da.sh" 2>/dev/null; then
+  ki_da() { local v; for v in "${GROQ_API_KEY:-}" "${GROQ_API_KEY2:-}" "${GROQ_API_KEY3:-}" "${DEEPSEEK_API_KEY:-}" "${GEMINI_API_KEY:-}"; do [ -n "$v" ] && return 0; done; [ -s /tmp/gemini_key ]; }
+fi
+KI_DA=0; ki_da && KI_DA=1
 #    Server ohne numpy/PIL (gemessen: reel_engine_runner «No module named 'numpy'», textbild_fix «No module named 'PIL'»):
 #    einmal täglich apt-Pakete nachziehen, nur auf dem Server (root), im Hintergrund, mit Zeitlimit.
 case "$(hostname)" in ubuntu-4gb-*)
@@ -512,9 +516,7 @@ case "$GRZ" in ''|*[!0-9]*) GRZ=4;; esac
 [ "$GRZ" -gt 4 ] && GRZ=4
 # 06.10.2026: ohne Text-KI-Schlüssel kein Grind auf DIESEM Rechner (Server: 3'903× skip(gemini), 0 angelegt, ~39'000 CJ-Punkte/Tag
 # verbrannt). Der Grind bleibt dort, wo Groq/Gemini/DeepSeek da sind (Cloud-Container); der Importer prüft es zusätzlich selbst.
-KI_DA=0
-for v in "${GROQ_API_KEY:-}" "${GROQ_API_KEY2:-}" "${GROQ_API_KEY3:-}" "${DEEPSEEK_API_KEY:-}" "${GEMINI_API_KEY:-}"; do [ -n "$v" ] && KI_DA=1; done
-[ -s /tmp/gemini_key ] && KI_DA=1
+KI_DA=0; ki_da && KI_DA=1      # (Funktion oben, automation/lib/ki_da.sh)
 if [ "$KI_DA" = 0 ] && [ "$GRZ" -gt 0 ]; then echo "GRIND AUS auf $(hostname): keine Text-KI-Schlüssel (sonst skip(gemini) nach bezahlter CJ-Abfrage)"; GRZ=0; fi
 RUNNERS=""; i=2; while [ "$i" -lt $((2+GRZ)) ]; do RUNNERS="$RUNNERS cj_runner$i"; i=$((i+1)); done
 # ueberzaehlige Runner beenden, wenn die Zahl gesenkt wurde

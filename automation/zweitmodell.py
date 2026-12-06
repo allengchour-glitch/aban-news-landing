@@ -171,7 +171,16 @@ def groq_schluessel():
 # leer, qwen auf allen drei Schlüsseln seit 04:20/10:33 aufgebraucht (Bildtausch, Kauderwelsch, Produkttexte) → die
 # Social-Jury lehnte jeden Post ab («⛔ Kein Post — Groq-Tageskontingent leer»), Bestell-Bildvergleich ebenso. Regel: das
 # Bildmodell auf dem Reserve-Schlüssel bekommen NUR Vorrang-Aufrufer (Posts, Bestellungen); Massenläufe nehmen 1+2.
-RESERVE_SCHLUESSEL = int(os.environ.get("GROQ_RESERVE_SCHLUESSEL", "3"))
+def _reserve_nr():
+    """06.12.2026 (Gegenlesung K5): ein Tippfehler in GROQ_RESERVE_SCHLUESSEL («x») warf beim IMPORT einen ValueError und legte jeden Aufrufer lahm; Node liest dieselbe Variable tolerant
+    (keine Reserve, Warnung in groq_text.mjs). Unlesbar = 0 = nie reserviert."""
+    try:
+        return int(str(os.environ.get("GROQ_RESERVE_SCHLUESSEL", "3")).strip() or "3")
+    except ValueError:
+        return 0
+
+
+RESERVE_SCHLUESSEL = _reserve_nr()
 VORRANG_SKRIPTE = {"gemini_jury.py", "cj_variante_bild.py"}
 
 

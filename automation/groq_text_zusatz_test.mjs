@@ -34,7 +34,7 @@ function lauf(env, code, pre) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(process.env.NODE_OPTIONS ? { NODE_OPTIONS: process.env.NODE_OPTIONS } : {}), GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: path.join(dir, 'frei.json'), ...env };
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(process.env.NODE_OPTIONS ? { NODE_OPTIONS: process.env.NODE_OPTIONS } : {}), GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont, GEMINI_FREI_DATEI: path.join(dir, 'frei.json'), GROQ_ORG_DATEI: path.join(dir, 'karte.json'), GROQ_TMP_DIR: dir, ...env };
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\nimport path from 'node:path';\n${code}`],
     { env: e, encoding: 'utf8', timeout: ZEITLIMIT });
   if (r.status !== 0) { n++; fehler++; gefehlt.push('Prozess#' + nr); console.log('FEHLER Prozess#' + nr + ':', (r.stderr || r.error || '').toString().slice(0, 300)); return { ...p, out: null }; }
@@ -157,9 +157,10 @@ plan = ${plan};
 await m.groqText('x');
 console.log(JSON.stringify({ ren, wr, pid: process.pid }));`;
   const a = (lauf(K5, code(`(model, key) => sperr('rpd', model, key)`)).out || {});
-  pruefe('[h24] Merker: Zwischendatei trägt die pid und wird umbenannt', [a.ren, a.wr], [[['tpd.json.' + a.pid, 'tpd.json']], ['tpd.json.' + a.pid]]);
+  const ohneKarte = (x) => (x || []).filter(e => !/^karte\.json/.test(Array.isArray(e) ? e[1] : e));      // die Konten-Karte (K4, Wegwerf-Ordner) hat eigene Zwischendateien
+  pruefe('[h24] Merker: Zwischendatei trägt die pid und wird umbenannt', [ohneKarte(a.ren), ohneKarte(a.wr)], [[['tpd.json.' + a.pid, 'tpd.json']], ['tpd.json.' + a.pid]]);
   const b = (lauf(K5, code(`() => ok(GUT, eimer(90))`)).out || {});
-  pruefe('[h94][h95] Kontingent: Zwischendatei trägt die pid, atomar umbenannt, nie direkt in die Zieldatei', [b.ren, b.wr], [[['kont.json.' + b.pid, 'kont.json']], ['kont.json.' + b.pid]]);
+  pruefe('[h94][h95] Kontingent: Zwischendatei trägt die pid, atomar umbenannt, nie direkt in die Zieldatei', [ohneKarte(b.ren), ohneKarte(b.wr)], [[['kont.json.' + b.pid, 'kont.json']], ['kont.json.' + b.pid]]);
 }
 {
   const t = lauf(K5, K + `
@@ -167,7 +168,7 @@ plan = (model, key) => sperr('rpd', model, key);
 await m.groqText('x');
 console.log(JSON.stringify({ dateien: fs.readdirSync(path.dirname(process.env.GROQ_TPD_DATEI)).sort() }));`,
     (p) => { fs.mkdirSync(p.tpd); fs.writeFileSync(path.join(p.tpd, 'x'), '1'); });      // Ziel ist ein gefülltes Verzeichnis → rename scheitert
-  pruefe('[h25] scheitert das Umbenennen, bleibt keine Zwischendatei liegen', (t.out || {}).dateien, ['tpd.json']);
+  pruefe('[h25] scheitert das Umbenennen, bleibt keine Zwischendatei liegen', ((t.out || {}).dateien || []).filter(f => !/^karte\.json/.test(f)), ['tpd.json']);
 }
 
 // ── Z7) Merker nur bei REINEM Tageslimit; nie ohne Schlüssel ────────────────────────────────────────────────────────────────────────────

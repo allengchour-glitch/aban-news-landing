@@ -21,8 +21,9 @@ der bereits Admin-Zugriff auf den Shop hat — der käme an dieselben Daten auch
   tresor.py loeschen <name>                           Eintrag entfernen
   tresor.py env    <name> <zieldatei>                 als `export KEY=WERT` schreiben (chmod 600)
   tresor.py liste                                     gespeicherte Namen zeigen (OHNE Werte)
+  tresor.py selbsttest                                Gegenprobe der Env-Datei (Quoting, bash UND sh; ohne Netz, ohne Tresor)
 """
-import json, os, subprocess, sys
+import json, os, shlex, subprocess, sys
 
 SHOP = "au3j0y-hq.myshopify.com"
 SHOP_GID = "gid://shopify/Shop/94368563585"
@@ -40,6 +41,51 @@ def token():
         print("kein Shopify-Token — Tresor nicht erreichbar", file=sys.stderr)
         sys.exit(1)
     return t
+
+
+def env_zeile(k, w):
+    """Eine Zeile `export K=<quotiert>` für die Env-Datei. 06.12.2026 (Gegenlesung SEC-6): shlex.quote statt roher Wert — ein Wert mit Komma/Leerzeichen behielt beim `source` nur den ersten Teil,
+    bei «;» oder «$(…)» wurde der Rest als Befehl ausgeführt (als root). shlex.quote benutzt nie $'…' (das dash falsch liest), die Datei ist für bash und sh gleich lesbar."""
+    return f"export {k}={shlex.quote(str(w))}\n"
+
+
+def _env_pruefen(schreiber):
+    """Schreibt Testwerte mit `schreiber(k, w)`, liest die Datei mit bash UND sh und meldet jede Abweichung (Wert falsch, Befehl ausgeführt). → Liste der Befunde (leer = sauber)."""
+    import tempfile
+    faelle = {"EINFACH": "abc123", "KOMMA": "gsk_a, gsk_b", "SEMI": "gsk_a;echo PWNED", "DOLLAR": "$(echo PWNED)", "BACKTICK": "`echo PWNED`", "ZEILE": "gsk_a\ngsk_b",
+              "TAB": "a\tb", "UMLAUT": "Grüezi", "ANFUEHRUNG": "it's \"x\"", "PROZENT": "100%s", "LEER": ""}
+    befunde = []
+    with tempfile.TemporaryDirectory() as d:
+        pfad = os.path.join(d, "t.env")
+        with open(pfad, "w") as f:
+            for k, w in faelle.items():
+                f.write(schreiber(k, w))
+        for shell in ("bash", "sh"):
+            for k, w in faelle.items():
+                r = subprocess.run([shell, "-c", f". '{pfad}' 2>/dev/null; printf %s \"${k}\""], capture_output=True, text=True)
+                if r.stdout != w:
+                    befunde.append(f"{shell}: {k} gelesen {r.stdout!r} ≠ {w!r}")
+            r = subprocess.run([shell, "-c", f". '{pfad}' 2>/dev/null; echo fertig"], capture_output=True, text=True)
+            if r.stdout != "fertig\n":
+                befunde.append(f"{shell}: Ausgabe nach dem Lesen {r.stdout!r} (ein Wert wurde als Befehl ausgeführt?)")
+    return befunde
+
+
+def selbsttest():
+    n = 0; f = []
+    gut = _env_pruefen(env_zeile)
+    n += 1
+    if gut:
+        f.append("env_zeile (shlex.quote) fehlerhaft: " + "; ".join(gut[:3]))
+    # Gegenprobe: der ALTE Schreiber (roher Wert) MUSS durchfallen — sonst sagt dieser Test nichts
+    alt = _env_pruefen(lambda k, w: f"export {k}={w}\n")
+    n += 1
+    if len(alt) < 4:
+        f.append(f"Gegenprobe: der alte rohe Schreiber fällt nicht durch ({len(alt)} Befunde) — die Prüfung ist zu schwach")
+    if f:
+        print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f)); return 1
+    print(f"SELBSTTEST OK (tresor env, {n} Prüfungen; alter Schreiber fiel mit {len(alt)} Befunden durch)")
+    return 0
 
 
 class TresorFehler(RuntimeError):
@@ -149,9 +195,13 @@ def main():
         fd = os.open(ziel, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             for k, w in daten.items():
-                f.write(f"export {k}={w}\n")
+                # 06.12.2026 (Gegenlesung SEC-6): shlex.quote — roh geschrieben behielt ein Wert mit Komma/Leerzeichen nur den ersten Teil, bei «;» oder «$(…)» wurde der Rest beim `source` als Befehl ausgeführt
+                f.write(env_zeile(k, w))
         print(f"{ziel} geschrieben ({len(daten)} Schlüssel, Rechte 600)")
         return 0
+
+    if befehl == "selbsttest":
+        return selbsttest()
 
     if befehl == "liste":
         d = gql('query($ns:String!){shop{metafields(first:25,namespace:$ns){nodes{key updatedAt}}}}',

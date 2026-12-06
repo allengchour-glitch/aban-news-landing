@@ -35,7 +35,7 @@ function lauf(env, code, pre, opt = {}) {
   const dir = path.join(TMP, 'f' + (++nr)); fs.mkdirSync(dir);
   const p = { dir, tpd: path.join(dir, 'tpd.json'), kont: path.join(dir, 'kont.json') };
   if (pre) pre(p);
-  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont }), ...env };      // ohneUmleitung: nur für den Attrappen-Schutz (3f), fs-Aufrufe werden dort aufgezeichnet
+  const e = { PATH: process.env.PATH || '', HOME: process.env.HOME || '', ...(opt.ohneUmleitung ? {} : { GROQ_TPD_DATEI: p.tpd, GROQ_KONTINGENT_DATEI: p.kont }), GROQ_ORG_DATEI: path.join(dir, 'karte.json'), GROQ_TMP_DIR: dir, ...env };      // K4 (06.12.): die Konten-Karte nie aus /tmp lesen — sonst hängt jeder Fall am Inhalt der ECHTEN Karte      // ohneUmleitung: nur für den Attrappen-Schutz (3f), fs-Aufrufe werden dort aufgezeichnet
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as m from ${JSON.stringify(MOD)};\nimport fs from 'node:fs';\n${code}`],
     { env: e, encoding: 'utf8', timeout: Number(process.env.GROQ_TEST_FALL_TIMEOUT_MS || 90000) });      // je Fall; die Mutationsprobe setzt weniger
   if (r.status !== 0) { n++; fehler++; console.log('FEHLER Prozess:', (r.stderr || r.error || '').toString().slice(0, 400)); return { ...p, out: null }; }
@@ -173,7 +173,7 @@ console.log(JSON.stringify({ a, b, c, dateien: fs.readdirSync(process.env.GROQ_T
   pruefe('erstmals: erste Marke = jetzt', a.erstmals === a.gesetzt, true);
   pruefe('erstmals: eine Stunde später unverändert (kein Bruch, Not hält an)', b.erstmals === a.erstmals && b.gesetzt - a.gesetzt >= 3590e3, true);
   pruefe('erstmals: nach Lücke > 2 h neu gezählt', c.erstmals === c.gesetzt && c.erstmals > b.erstmals, true);
-  pruefe('Merker atomar geschrieben: keine Zwischendatei bleibt liegen', o.dateien, ['tpd.json']);
+  pruefe('Merker atomar geschrieben: keine Zwischendatei bleibt liegen', (o.dateien || []).filter(f => !/^karte\.json/.test(f)), ['tpd.json']);      // karte.json = die Konten-Karte im Wegwerf-Ordner (K4)
 }
 {
   const t = lauf(K5, KOPF + `
@@ -338,11 +338,12 @@ console.log(JSON.stringify({ a: a.art, b: [b.art, b.stufe, (b.bis - b.gesetzt) /
 // (03.12.2026: Prüfläufe der Gegenleser mit Attrappe schrieben in /tmp/groq_tpd_leer.json und /tmp/groq_kontingent.json — «erstmals» 161 min voraus, Einträge «org_AAA», «lim 100».)
 // Die fs-Aufrufe werden im Kindprozess aufgezeichnet, NICHTS wird echt geschrieben — auch eine kaputte Fassung des Schutzes (Mutationsprobe) kann die echten Dateien nicht anfassen.
 const FS_AUFZEICHNEN = `
-const rf = fs.readFileSync, schreib = [], lese = [];
-fs.writeFileSync = (p) => { schreib.push(String(p)); };
-fs.renameSync = (a, b) => { schreib.push('mv ' + b); };
-fs.unlinkSync = () => {};
-fs.readFileSync = (p, ...a) => { const s = String(p); if (/^\\/tmp\\/(groq_|gemini_frei)/.test(s)) { lese.push(s); throw new Error('ENOENT'); } return rf(p, ...a); };
+const rf = fs.readFileSync, wf0 = fs.writeFileSync, rn0 = fs.renameSync, ul0 = fs.unlinkSync, schreib = [], lese = [];
+const karte = (p) => /karte\.json/.test(String(p));      // die Konten-Karte liegt im Wegwerf-Ordner (K4, 06.12.): echt durchlassen (samt Sperrdatei), nicht mitzählen — die Dateien dieses Tests sind Merker und Eimer
+fs.writeFileSync = (p, ...a) => { if (karte(p)) return wf0(p, ...a); schreib.push(String(p)); };
+fs.renameSync = (a, b) => { if (karte(b)) return rn0(a, b); schreib.push('mv ' + b); };
+fs.unlinkSync = (p, ...a) => { if (karte(p)) return ul0(p, ...a); };
+fs.readFileSync = (p, ...a) => { const s = String(p); if (/^\\/tmp\\/(groq_|gemini_frei)/.test(s) && !karte(s)) { lese.push(s); throw new Error('ENOENT'); } return rf(p, ...a); };
 `;
 {
   const t = lauf(K5, FS_AUFZEICHNEN + KOPF + `
