@@ -1,9 +1,13 @@
-# Auswahl nachrüsten — scharf 2026-12-05 23:45 UTC
+# Auswahl nachrüsten — scharf 2026-12-06 00:53 UTC
 
-umgebaut: 2 · MANUELL: 468 · Fehler: 0
+umgebaut: 6 · MANUELL: 472 · Fehler: 0
 
 ## MANUELL (Grund)
 
+- Verdunkelungsvorhang – 1-Panel (`verdunkelungsvorhang-1-panel-7e8ac6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schulterstützkissen für schwangere Frauen (`schulterstutzkissen-fur-schwangere-frauen-487232`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sportuhr mit Chronograph und wasserdichtem Edelstahlarmband (`sportuhr-mit-chronograph-und-wasserdichtem-ede-547d55`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sportliche Chronographen-Uhr mit Luminanz (`sportliche-chronographen-uhr-mit-luminanz-c1708d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Männliche wasserdichte Doppelkalender-Quarz-Uhr (`mannliche-wasserdichte-doppelkalender-quarz-uh-265088`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -330,7 +334,7 @@ umgebaut: 2 · MANUELL: 468 · Fehler: 0
 - Multikant-Stahlkombi-Ringset (`multikant-stahlkombi-ringset-633800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elegantes Langkleid Sommer (`elegantes-langkleid-sommer-636700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundemütze aus Wolle XS (`hundemutze-aus-wolle-xs-83786b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Faltbare Anti-Rutsch Yoga- und Fitnessmatte (`faltbare-anti-rutsch-yoga-und-fitnessmatte-612900`): Lesefehler: Zweitprüfer nicht erreichbar: Zweitprüfer-Antwort unvollständig (30 statt 31)
+- Faltbare Anti-Rutsch Yoga- und Fitnessmatte (`faltbare-anti-rutsch-yoga-und-fitnessmatte-612900`): Lesefehler: Zweitprüfer nicht erreichbar: Groq ohne Antwort — HTTPError: HTTP Error 429: Too Many Requests
 - Automatische Roll-Leine für Hunde (`automatische-roll-leine-fur-hunde-626300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetisches L-förmiges Ladekabel für diverse Geräte (`magnetisches-l-formiges-ladekabel-fur-diverse-947712`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Parfüm-Öl Middle East Dubai (`parfum-ol-middle-east-dubai-615900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
