@@ -14195,3 +14195,6 @@ edler-stahlring-624500	2606290534151625200	16	4.44	ok	landeseite
 mannliche-brusttasche-aus-vollkornleder-627100	2606290858291628600	16	10.24	ok	landeseite
 damen-franzosisch-vintage-blau-hemd-615100	2607141009381615700	16	8.73	ok	landeseite
 elegante-bluse-ohne-armel-636000	2607140832171636600	16	6.01	ok	landeseite
+geometrisches-katzenmuster-hoodie-damen-609500	2607140724271600100	16	10.85	ok	landeseite
+gestrickte-sheath-high-waist-rock-604400	2607140646501605000	16	11.61	ok	landeseite
+europaischer-holz-boot-obstteller-628900	2607140946541629500	16	21.52	ok	landeseite
