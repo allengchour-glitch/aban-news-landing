@@ -14565,3 +14565,4 @@ schutzhulle-fur-sonnenschirme-605500	2607150241531606200	16	5.85	ok	landeseite
 kinder-wanderschuhe-aus-baumwolle-290560	1462611077023010816	16	9.10	ok	landeseite
 kinder-winterstiefel-aus-baumwolle-962496	1462609617669459968	16	12.07	ok	landeseite
 koreanische-kinder-schuhe-leichte-anti-rutsch-451264	1461938112920948736	16	11.31	ok	landeseite
+elegantes-abendkleid-mit-schulter-slits-601400	2607150210261601900	16	11.61	ok	landeseite

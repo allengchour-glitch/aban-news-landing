@@ -1845,3 +1845,5 @@ gid://shopify/Product/15495232258433	ok	Ail Beauty Nagelfräser Akku-Betrieb
 gid://shopify/Product/16756981662087	ok	Magnetische Bausteine Set
 gid://shopify/Product/15411556614529	ok	Rugged Smartwatch X5 – 5 ATM Wasserdicht, GPS, Bluetooth-Calling
 gid://shopify/Product/15447913890177	ok	Smart-Brille mit 8MP Kamera
+gid://shopify/Product/15449124110721	ok	Silikon LED-Gesichtsmaske für Hautverjüngung
+gid://shopify/Product/15475225821569	ok	Solarbetriebene 4G Wildtierkamera
