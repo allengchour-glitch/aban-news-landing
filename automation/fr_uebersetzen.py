@@ -109,7 +109,6 @@ def pruefe(feld, de, fr):
 
 
 # ---------- Groq ----------
-_PLATZ = re.compile(r"GROQ_API_KEY_?(\d*)")
 # 06.12.2026 (Gegenlesung SEC-7): nur echte Groq-Schlüssel (gsk_ + Buchstaben/Ziffern) — dieselbe Lesart wie GSK_RE in groq_text.mjs. Ein Einfüge-Fehler (Anführungszeichen, Zeilenumbruch, Kommentar, ein fremder Schlüssel)
 # kommt so gar nicht erst in die Kette und kostet keine 40 Wiederholungen.
 _GSK = re.compile(r"gsk_[A-Za-z0-9]+")
@@ -119,12 +118,14 @@ def _platz_paare():
     """06.12.2026 (Betreiber «habe doch mehrere groq api»): [(Platz, Schlüssel)] aller Groq-Schlüssel in Platzreihenfolge — GROQ_API_KEY (1), …2 … …20, Alias GROQ_API_KEY_3,
     danach die Liste GROQ_API_KEYS_EXTRA (Komma/Semikolon/Leerzeichen, Plätze 21 ff.) wie in groq_text.mjs. Derselbe Schlüsseltext zählt einmal. Vorher ging jede Variable mit
     dem Präfix GROQ_API_KEY durch — die EXTRA-LISTE wäre als EIN Schlüssel (mit Kommas) in die Rotation gekommen."""
+    # Gegenlesung FR-40-VERSUCHE-VIELE-SCHLUESSEL (Nebenbefund): dieselben Namen wie groq_text.mjs — Plätze 1–20 (GROQ_API_KEY, …2 … …20; Alias GROQ_API_KEY_3 und GROQ_API_KEY_6 … _20), sonst nichts. Vorher nahm der Regex auch
+    # GROQ_API_KEY0, …1 und …21 ff. als Plätze (Platz 21 doppelt belegt, wenn EXTRA mitkam), die Node ignoriert.
     roh = []
-    for n, v in os.environ.items():
-        m = _PLATZ.fullmatch(n)
-        if m and _GSK.fullmatch(v.strip()):
-            roh.append((int(m.group(1) or 1), v.strip()))
-    roh.sort()
+    for platz in range(1, 21):
+        namen = ["GROQ_API_KEY" if platz == 1 else f"GROQ_API_KEY{platz}"] + ([f"GROQ_API_KEY_{platz}"] if platz == 3 or platz >= 6 else [])
+        v = next((os.environ[nm].strip() for nm in namen if os.environ.get(nm, "").strip()), "")
+        if v and _GSK.fullmatch(v):
+            roh.append((platz, v))
     for i, k in enumerate(k for k in re.split(r"[\s,;]+", os.environ.get("GROQ_API_KEYS_EXTRA", "")) if _GSK.fullmatch(k)):
         roh.append((21 + i, k))
     gesehen, aus = set(), []
@@ -163,7 +164,9 @@ def groq(text, rueckmeldung=""):
     if not keys:
         raise RuntimeError("kein GROQ_API_KEY")
     user = text if not rueckmeldung else f"{text}\n\n[Korrektur zur letzten Antwort: {rueckmeldung}]"
-    for versuch in range(40):
+    # Gegenlesung FR-40-VERSUCHE-VIELE-SCHLUESSEL: jede (Modell, Schlüssel)-Kombination kann einmal als «leer» ausscheiden, dazu Luft für Minutenlimits/5xx — die feste 40 war mit fünf Schlüsseln (15 Kombinationen) grosszügig,
+    # mit ≥ 20 Schlüsseln aber nach den ersten zwei Modellen verbraucht: qwen (hätte Kontingent) wurde nie gefragt, «Groq erschöpft».
+    for versuch in range(len(MODELLE) * len(keys) + 25):
         kombis = [(m, i) for m in MODELLE for i in range(len(keys)) if (m, i) not in _leer and not _reserviert(m, i)]
         if not kombis:
             raise RuntimeError("Groq-Tageskontingent aller Modelle/Schlüssel erschöpft")
@@ -337,10 +340,17 @@ def selbsttest():
     gl("Frist: ein Werktag im Original deckt nur EINEN «jours ouvrés»",
        any(x.startswith("Frist-Zusatz") for x in pruefe("body_html", "<p>10–20 Werktage, 30 Tage Rückgabe</p>", "<p>10–20 jours ouvrés, 30 jours ouvrés de retour</p>")), True)
     # Vorrang-Reserve (01.12.2026): qwen auf dem Reserve-Schlüssel (Nr. 3) ist für diesen Lauf tabu; gpt-oss dort und qwen auf den übrigen Schlüsseln nicht
-    alt = {k: v for k, v in os.environ.items() if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"}
+    # Gegenlesung FR-SELBSTTEST-RESERVE-UMGEBUNG: auch GROQ_RESERVE_SCHLUESSEL / GROQ_MODELL_BILD isolieren — zweitmodell liest sie beim Import; setzt der Betreiber den Reserve-Platz, stünde die stündliche Kette sonst dauerhaft auf «Selbsttest rot»
+    alt = {k: v for k, v in os.environ.items() if k.startswith("GROQ_API_KEY") or k in ("GROQ_VORRANG", "GROQ_RESERVE_SCHLUESSEL", "GROQ_MODELL_BILD")}
     for k in alt:
         os.environ.pop(k, None)
     q = "qwen/qwen3.8-27b"
+    try:
+        import zweitmodell as _zm
+        _zm_alt = (_zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD)
+        _zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD = 3, q       # die Vorgaben, auf die die Reserve-Fälle unten gebaut sind (zweitmodell hat die Umgebung beim Import schon gelesen)
+    except Exception:  # noqa: BLE001 — ohne zweitmodell gibt es keine Reserve-Aussage (siehe _reserviert), die Fälle unten stellen das fest
+        _zm = None
     try:
         for k, v in (("GROQ_API_KEY", "gsk_a"), ("GROQ_API_KEY2", "gsk_b"), ("GROQ_API_KEY3", "gsk_c"), ("GROQ_API_KEY4", "gsk_d"), ("GROQ_API_KEY5", "gsk_e")):
             os.environ[k] = v
@@ -417,13 +427,48 @@ def selbsttest():
             except Exception as e:  # noqa: BLE001 — ein Absturz hier ist ein Befund des Tests, kein Abbruch
                 r = "AUSNAHME " + type(e).__name__
             gl("alle Schlüssel tot: «erschöpft»-Meldung nach genau 2 Anfragen (je Schlüssel eine), keine 40 Wiederholungen", [r, len(gefragt)], [True, 2])
+            # Gegenlesung FR-40-VERSUCHE-VIELE-SCHLUESSEL: 25 Schlüssel, gpt-oss-120b/-20b am Tageslimit, qwen frei → qwen wird erreicht (vorher: nach 40 Versuchen «Groq erschöpft», qwen nie gefragt)
+            for k in [k for k in os.environ if k.startswith("GROQ_API_KEY")]:
+                os.environ.pop(k, None)
+            os.environ["GROQ_API_KEY"] = "gsk_k01"
+            for platz in range(2, 21):
+                os.environ[f"GROQ_API_KEY{platz}"] = f"gsk_k{platz:02d}"
+            os.environ["GROQ_API_KEYS_EXTRA"] = "gsk_e1 gsk_e2 gsk_e3 gsk_e4 gsk_e5"
+            tag = urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b'{"error":{"message":"Rate limit reached ... on tokens per day (TPD): Limit 200000"}}'))
+            modelle_gefragt = []
+
+            def viele(req, timeout=0):
+                modell = json.loads(req.data)["model"]
+                modelle_gefragt.append(modell)
+                if "gpt-oss" in modell:
+                    raise urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b'{"error":{"message":"Rate limit reached ... on tokens per day (TPD): Limit 200000"}}'))
+                return antwort("Bonjour")
+            urllib.request.urlopen = viele
+            _leer.clear()
+            try:
+                r = groq("hallo")
+            except Exception as e:  # noqa: BLE001
+                r = "AUSNAHME " + type(e).__name__ + ": " + str(e)[:40]
+            gl("25 Schlüssel, beide gpt-oss am Tageslimit: qwen wird erreicht (51 Anfragen = 2 Modelle × 25 Schlüssel + 1)", [r, len(modelle_gefragt), len(_keys())], ["Bonjour", 51, 25])
+            gl("Versuchsgrenze folgt Modellen × Schlüsseln (nicht fest 40)", [len(MODELLE) * len(_keys()) + 25 > 40, len(MODELLE) * 5 + 25], [True, 40])
+            # Plätze wie in Node: nur GROQ_API_KEY, …2 … …20 (+ Alias _3, _6 … _20); …0, …1, …21 und …_2/_4/_5 sind keine Plätze
+            for k in [k for k in os.environ if k.startswith("GROQ_API_KEY")]:
+                os.environ.pop(k, None)
+            for k, v in (("GROQ_API_KEY0", "gsk_n0"), ("GROQ_API_KEY1", "gsk_n1"), ("GROQ_API_KEY", "gsk_p1"), ("GROQ_API_KEY_2", "gsk_n2"), ("GROQ_API_KEY21", "gsk_n21"), ("GROQ_API_KEY22", "gsk_n22"),
+                         ("GROQ_API_KEY_4", "gsk_n4"), ("GROQ_API_KEY5", "gsk_p5"), ("GROQ_API_KEY_20", "gsk_p20"), ("GROQ_API_KEYS_EXTRA", "gsk_x1")):
+                os.environ[k] = v
+            gl("Plätze: 0, 1, 21, 22 und die Alias _2/_4 sind keine Plätze; 5, _20 und EXTRA (ab Platz 21) schon", [_platz_paare()], [[(1, "gsk_p1"), (5, "gsk_p5"), (20, "gsk_p20"), (21, "gsk_x1")]])
+            os.environ["GROQ_API_KEY3"], os.environ["GROQ_API_KEY_3"] = "gsk_r3", "gsk_a3"
+            gl("Platz 3: der reine Name gewinnt vor dem Alias GROQ_API_KEY_3 (wie envKey(…) || envKey(…) in Node)", [p for p in _platz_paare() if p[0] == 3], [[(3, "gsk_r3")]][0])
         finally:
             urllib.request.urlopen, time.sleep = urlopen0, sleep0
             _leer.clear(); _leer.update(leer0)
     finally:
-        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"]:
+        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY") or k in ("GROQ_VORRANG", "GROQ_RESERVE_SCHLUESSEL", "GROQ_MODELL_BILD")]:
             os.environ.pop(k, None)
         os.environ.update(alt)
+        if _zm is not None:
+            _zm.RESERVE_SCHLUESSEL, _zm.GROQ_BILD = _zm_alt
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1

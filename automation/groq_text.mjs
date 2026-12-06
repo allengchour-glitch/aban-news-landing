@@ -180,7 +180,7 @@ export function dauerSek(s) {
 const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»); Plätze über 5 nur, wenn GROQ_ORG_GRUPPEN sie nennt — sonst lernt der Code ihre Organisation aus dem ersten 429-Text
 (process.env.GROQ_ORG_GRUPPEN ?? '1,2,4,5|3').split('|').forEach((g, i) => g.split(',').map(s => Number(s.trim())).forEach(nr => { if (nr >= 1 && PLAETZE[nr - 1]) ORG_VORGABE.set(PLAETZE[nr - 1], 'g' + i); }));
 let vorgabeGilt = true;
-const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);   // Kennung für Beobachter/Ampel/Konten-Karte — nie der Schlüssel
+const sid = schluesselKennung;   // Kennung für Beobachter/Ampel/Konten-Karte — nie der Schlüssel. EINE Formel (Gegenlesung T1): das Statuswerkzeug schreibt mit schluesselKennung, diese Datei liest mit sid — zwei Kopien wären zwei Kennungen
 const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`») oder aus der Konten-Karte
 function orgVon(key) {
   const g = vorgabeGilt && ORG_VORGABE.get(key);
@@ -301,6 +301,13 @@ function alleGesperrt() {
 // frei = ein Text ist zu erwarten. Nicht frei: Merker gesetzt (Tageslimit war leer, seither hat kein Ersatzanbieter geliefert) ODER vorausschauend alle Paare gesperrt
 // (die CJ-Abfragen davor kosten Punkte; ohne diese Vorschau zahlte jeder Merker-Ablauf, ~48× am Tag, ein verworfenes Produkt). Hat ein Ersatzanbieter vor Kurzem
 // geliefert, ist die Sperre von Groq kein Hindernis.
+// 06.12.2026 (Gegenlesung KI-ZAEHLUNGEN-UNEINIG): EINE Antwort auf «gibt es überhaupt eine Text-KI?» — die Kette fragt sich selbst (gültig geformte Groq-Plätze, Kimi, DeepSeek, Gemini bezahlt/gratis/Datei). Vorher zählten Aufseher
+// (lib/ki_da.sh), Queue-Runner (cj_queue_runner.sh: zwingend Groq) und Importer (cj_category_fill.mjs: jede Variable mit Präfix GROQ_API_KEY, auch Müll; GEMINI_API_KEY_TEXT unbekannt) je anders — bei reinem Kimi-/DeepSeek-Betrieb starb der Queue-Runner
+// sofort und wurde alle 20 min neu gestartet, bei Müll in GROQ_API_KEYS_EXTRA sagten alle «da», während die Kette 0 Schlüssel hatte und die Importer weiter CJ-Abfragen (10 Punkte) für Produkte ohne Text zahlten.
+export function textKiDa() {
+  let datei = ''; try { datei = fs.readFileSync(process.env.KI_DA_GEMINI_DATEI || '/tmp/gemini_key', 'utf8').trim(); } catch { /* keine Datei */ }
+  return schluesselPlaetze().length > 0 || !!(KIMI_KEY || DS_KEY || GEMINI_KEY || GEMINI_FREI_KEY || datei);
+}
 export function kontingentFrei() {
   if (geminiFreiOffen()) return true;      // ein zweiter Gratis-Anbieter ist eingerichtet und heute nicht erschöpft → Groq allein entscheidet nicht
   if (kimiOffen()) return true;            // 06.12.2026: bezahlte letzte Reserve (Tagesdeckel + Boden) eingerichtet und heute nicht erschöpft → Groq allein entscheidet nicht

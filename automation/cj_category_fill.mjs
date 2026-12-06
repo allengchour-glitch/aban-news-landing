@@ -48,7 +48,7 @@ import { echoVomLieferanten } from './titel_sprache.mjs';
 import { technikWache } from './technik_plausibel.mjs';
 import { produktdetails } from './cj_specs.mjs';
 import { copyPrompt, messSicher, wirkSicher, wahlSicher, textPolieren, fallenSicher } from './cj_copy_prompt.mjs';
-import { textErzeugen, kontingentFrei } from './groq_text.mjs';
+import { textErzeugen, kontingentFrei, textKiDa } from './groq_text.mjs';
 const SHOP='au3j0y-hq.myshopify.com',API='2026-01';
 const CID=process.env.SHOPIFY_CLIENT_ID,CSEC=process.env.SHOPIFY_CLIENT_SECRET;
 const CJT=(process.env.CJ_TOKEN||'').trim();
@@ -57,7 +57,7 @@ const DRY=process.env.DRY==='1', CAP=parseInt(process.env.CAP||'40',10);
 // 06.10.2026 — KEIN TEXT, KEINE CJ-ABFRAGE. GEMESSEN (Auftrag server-runner-bilanz): auf dem Hetzner-Server ohne Groq/Gemini/
 // DeepSeek-Schlüssel endeten 3'903 Produkte in «skip(gemini)», 0 angelegt — jedes kostete vorher product/query (10 CJ-Punkte),
 // ~39'000 Punkte/Tag für nichts, ein Drittel des Kontotopfs. Ohne Text-KI wird hier sauber beendet, bevor CJ gefragt wird.
-{ const ki=[...Object.entries(process.env).filter(([n])=>/^GROQ_API_KEY/.test(n)).map(([,v])=>v),process.env.DEEPSEEK_API_KEY,process.env.KIMI_API_KEY,GK].some(k=>(k||'').trim());   // 06.12.2026: jeder Groq-Platz + Kimi zählt als Text-KI
+{ const ki=textKiDa();   // 06.12.2026: EINE Zählung mit Aufseher und Queue-Runner (groq_text.textKiDa: gültige Groq-Plätze, Kimi, DeepSeek, Gemini — Müll in GROQ_API_KEY* zählt nicht mehr)
   if(!ki && process.env.OHNE_KI_OK!=='1'){ console.log('⛔ KEINE TEXT-KI (GROQ_API_KEY*/GEMINI/DEEPSEEK fehlen) — kein Import, keine CJ-Punkte verbraucht'); process.exit(0); } }
 const LEDGER='dropship/cj_niche_done.txt';
 import { publishVerified as _publishVerified, PUBS, GOOGLE_PUB, pubsNurLaden } from './cj_publish.mjs';

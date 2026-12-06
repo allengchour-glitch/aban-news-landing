@@ -20,7 +20,7 @@ import fs from 'node:fs';
 export const ORG_RE = /^org_[A-Za-z0-9]{3,80}$/;
 const KENNUNG_RE = /^[0-9a-f]{6}$/;
 const leer = () => ({ orgs: {}, ungueltig: {}, geprueft: {}, gecheckt: {}, fehler: {}, stand: 0 });
-const grundSauber = (g) => String(g ?? '').replace(/[^\x20-\x7e]/g, '?').slice(0, 60);
+const grundSauber = (g) => String(g ?? '').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').slice(0, 60);   // Steuerzeichen/Zeilenumbrüche raus (Umlaute bleiben: «nicht verfügbar»)
 const fehlerOk = (e, jetzt) => !!e && typeof e === 'object' && Number.isInteger(e.n) && e.n >= 1 && e.n <= 9999 && Number.isFinite(e.t) && e.t > 0 && e.t <= jetzt + 60e3 && typeof e.grund === 'string';
 
 export function karteLesen(datei, jetzt = Date.now()) {

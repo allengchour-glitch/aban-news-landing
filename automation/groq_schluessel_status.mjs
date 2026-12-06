@@ -17,11 +17,17 @@
 //   node automation/groq_schluessel_status.mjs --probe [--alle]             Schlüssel ohne bekanntes Konto (--alle: jeden) abfragen, fällige Gültigkeiten prüfen und die Karte füllen
 //   node automation/groq_schluessel_status.mjs --selbsttest                 Gegenprobe (Exit 0 = alles grün)
 //   node automation/groq_schluessel_status.mjs --mutationen                 jede Schutzbedingung einzeln ausgebaut (Kopie in /tmp): der Selbsttest MUSS jedes Mal rot werden
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
 import { karteLesen, karteMischen, orgAusText } from './lib/groq_org_karte.mjs';
 
 export const PROBE_MODELL = (process.env.GROQ_PROBE_MODELL || 'openai/gpt-oss-safeguard-20b').trim();
 const PROBE_PAUSE_SEK = 3600;      // ein Schlüssel ohne Ergebnis wird höchstens stündlich neu gefragt (--probe-fehlende)
+export const PROBE_ZEIT_MS = 25000;   // EINE Zeitgrenze für beide Phasen (der Aufseher ruft mit `timeout 40` auf): danach keine neue Anfrage, der Rest bleibt für den nächsten Lauf
+export const FEHLER_AB = 3;           // ab so vielen Fehlversuchen der Konto-Probe in Folge meldet die Zeile «Konto-Probe ohne Ergebnis» (Gegenlesung W5)
+// Gegenlesung SYMLINK: Node löst import.meta.url auf den echten Pfad auf, process.argv[1] nicht — auf dem Hetzner-Server ist das Repo ein Symlink, und der Aufseher ruft mit dem Symlink-Pfad auf: das Werkzeug tat NICHTS (Exit 0, keine Zeile).
+const hauptDatei = () => { try { return pathToFileURL(realpathSync(process.argv[1])).href; } catch { return ''; } };
+const zeitFuer = (ende) => Math.min(20000, Math.max(3000, ende - Date.now() + 5000));   // Zeitgrenze je Anfrage: nie länger als 5 s über die Gesamtgrenze hinaus, nie weniger als 3 s
 const ZU_GROSS = 'wort '.repeat(14000);   // ≈ 20'000 Token — über dem Minutenlimit jedes Modells der Gratis-Stufe, aber unter dem Dateigrössen-Limit der Schnittstelle
 
 // ── reine Funktionen (ohne Umgebung und Netz; der Selbsttest läuft nur auf diesen) ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -30,7 +36,7 @@ export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null, je
   const eintraege = plaetze.map(({ platz, key }) => {
     const kennung = kennungVon(key);
     // «nichtAnwendbar»: die Probe wurde angenommen statt abgelehnt (Limit höher als die Probe — typisch ein bezahlter Tarif); geprueft liegt dann bewusst ~24 h in der Zukunft (keine stündliche Probe auf Kosten)
-    return { platz, kennung, org: karte.orgs[kennung] || null, ungueltig: kennung in karte.ungueltig, gruppe: gruppeVon(key), nichtAnwendbar: (karte.geprueft[kennung] || 0) > jetzt };
+    return { platz, kennung, org: karte.orgs[kennung] || null, ungueltig: kennung in karte.ungueltig, gruppe: gruppeVon(key), nichtAnwendbar: (karte.geprueft[kennung] || 0) > jetzt, fehler: karte.fehler?.[kennung] || null };
   });
   const konten = new Map();      // Organisation → Plätze
   for (const e of eintraege) if (e.org && !e.ungueltig) konten.set(e.org, [...(konten.get(e.org) || []), e.platz]);
@@ -42,10 +48,12 @@ export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null, je
     if (a.gruppe && b.gruppe && (a.gruppe === b.gruppe) !== (a.org === b.org)) { widerlegt = true; break; }
   }
   return { eintraege, konten: [...konten.values()], ungeprueft: eintraege.filter(e => !e.org && !e.ungueltig && !e.nichtAnwendbar).map(e => e.platz), ungueltig: eintraege.filter(e => e.ungueltig).map(e => e.platz),
-    nichtAnwendbar: eintraege.filter(e => !e.org && !e.ungueltig && e.nichtAnwendbar).map(e => e.platz), widerlegt };
+    nichtAnwendbar: eintraege.filter(e => !e.org && !e.ungueltig && e.nichtAnwendbar).map(e => e.platz), widerlegt,
+    // Konto-Probe ohne Aussage, mehrfach in Folge (Probe-Modell weg, 5xx, Netz): sonst bliebe die Zeile still «noch ungeprüft», während die Probe stündlich ins Leere läuft (Gegenlesung W5)
+    ohneErgebnis: eintraege.filter(e => !e.org && !e.ungueltig && !e.nichtAnwendbar && e.fehler && e.fehler.n >= FEHLER_AB).map(e => ({ platz: e.platz, n: e.fehler.n, grund: e.fehler.grund })) };
 }
 
-export function zeileAus(p, { reserveLeer = false, reserveNr = '' } = {}) {
+export function zeileAus(p, { reserveLeer = false, reserveNr = '', probeInKette = false } = {}) {
   if (!p.eintraege.length) return 'GROQ-SCHLÜSSEL: keiner gesetzt — die Textkette beginnt bei Gemini gratis/DeepSeek/Kimi';
   const n = p.eintraege.length, k = p.konten.length;
   let t = `${n} Schlüssel = ${k} ${k === 1 ? 'Konto' : 'Konten'}`;
@@ -58,15 +66,20 @@ export function zeileAus(p, { reserveLeer = false, reserveNr = '' } = {}) {
   else if (k > 1) teile.push('mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
   // Gegenlesung K5: ein ausdrücklich gesetzter Reserve-Platz ohne Schlüssel — die Vorrang-Reserve (qwen für die Bild-Jury) entfällt dann still
   if (reserveLeer) teile.push(`Reserve-Platz${reserveNr ? ' ' + reserveNr : ''} ohne Schlüssel — qwen läuft auf allen Schlüsseln, auch dem der Social-Jury (GROQ_RESERVE_SCHLUESSEL prüfen)`);
-  return (p.ungueltig.length || reserveLeer ? '⚠️ ' : '') + 'GROQ-SCHLÜSSEL: ' + teile.join(' · ');
+  // Gegenlesung W5/T3: eine tote Konto-Probe und ein Probe-Modell INNERHALB der Kette (dann kostet die «kostenlose» Probe Kontingent) sind Warnungen, kein Beiwerk
+  if (p.ohneErgebnis?.length) teile.push(`Konto-Probe ohne Ergebnis auf Platz ${p.ohneErgebnis.map(x => x.platz).join(',')} (${p.ohneErgebnis[0].grund}, ${p.ohneErgebnis[0].n}× in Folge) — GROQ_PROBE_MODELL prüfen`);
+  if (probeInKette) teile.push(`Probe-Modell ${PROBE_MODELL} liegt in der Kette — Konto-Probe aus (GROQ_PROBE_MODELL ändern)`);
+  const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length || probeInKette;
+  return (warnen ? '⚠️ ' : '') + 'GROQ-SCHLÜSSEL: ' + teile.join(' · ');
 }
 
-// Auswertung EINER Probe-Antwort: { status, text } → { org, ungueltig, fehler }. 413/429 mit Organisation im Text = gültiger Schlüssel; 401/403 = ungültig; alles andere = keine Aussage.
+// Auswertung EINER Probe-Antwort: { status, text } → { org, ungueltig, fehler }. 413/429 mit Organisation im Text = gültiger Schlüssel; 401 = ungültig; alles andere (auch 403: das kommt von vorgeschalteten Schutzdiensten, Task #47) = keine Aussage.
 const GESPERRT_RE = /organization_restricted|organization (has been|is) restricted|account (has been|is) (suspended|disabled|deactivated)/i;
 export function probeAuswerten(status, text) {
   const org = orgAusText(text);
   if ((status === 413 || status === 429) && org) return { org, ungueltig: false, fehler: null };
-  if (status === 401 || status === 403) return { org: null, ungueltig: true, fehler: null };
+  if (status === 401) return { org: null, ungueltig: true, fehler: null };
+  if (status === 403) return { org: null, ungueltig: false, fehler: 'HTTP 403 (Schutzdienst oder Modellsperre?) ohne Organisation' };      // Gegenlesung W2: ein Schutzdienst-403 darf nicht alle noch kontolosen Schlüssel auf einmal als ungültig markieren
   if (status === 400 && GESPERRT_RE.test(String(text || ''))) return { org: null, ungueltig: true, gesperrt: true, fehler: null };      // Gegenlesung SEC-1: eine gesperrte Organisation ist kein «ohne Organisation»
   if (status === 200) return { org: null, ungueltig: false, angenommen: true, fehler: 'Probe-Modell nahm die grosse Anfrage an (zählt Kontingent) — kein Ergebnis' };
   if (status === 404) return { org: null, ungueltig: false, fehler: `Probe-Modell ${PROBE_MODELL} nicht verfügbar` };
@@ -74,9 +87,13 @@ export function probeAuswerten(status, text) {
 }
 
 // Eine Probe gegen die Schnittstelle (fetchFn austauschbar). Wirft nie: Netzfehler werden zur «fehler»-Aussage.
-export async function probe(key, fetchFn = globalThis.fetch, modell = PROBE_MODELL) {
+// Schlüsselform VOR dem Senden (Gegenlesung W1): druckbares ASCII ohne Leerzeichen. Alles andere (Zeilenumbruch, typografische Anführungszeichen ’ “, Emoji — typische Einfügefehler aus Rich-Text) lehnt fetch schon LOKAL ab,
+// je nach Node-Version mit anderem Text («invalid header value», «Cannot convert argument to a ByteString»): lieber prüfen als Fehlertexte raten.
+export const schluesselFormatOk = (key) => /^[\x21-\x7e]+$/.test(String(key ?? ''));
+export async function probe(key, fetchFn = globalThis.fetch, modell = PROBE_MODELL, timeoutMs = 20000) {
+  if (!schluesselFormatOk(key)) return { org: null, ungueltig: true, lokal: true, fehler: null };
   try {
-    const r = await fetchFn('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(20000),
+    const r = await fetchFn('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(timeoutMs),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({ model: modell, messages: [{ role: 'user', content: ZU_GROSS }], max_tokens: 1, temperature: 0 }) });
     let text = ''; try { text = await r.text(); } catch { /* ohne Text keine Organisation */ }
@@ -85,7 +102,7 @@ export async function probe(key, fetchFn = globalThis.fetch, modell = PROBE_MODE
 }
 // Ein Schlüssel, den fetch schon LOKAL ablehnt (Zeilenumbruch, Steuerzeichen, Nicht-Latin1 — ein Einfüge-Fehler): TypeError «… is an invalid header value» (Node 22 setzt den ganzen Kopf in die Meldung, darum wird sie
 // nur ausgewertet, nie ausgegeben). Ein Netzfehler («fetch failed») ist etwas anderes.
-export function headerFehler(e) { return e instanceof TypeError && /\b(invalid|illegal)\b[^]{0,40}\bheader\b|\bheader\b[^]{0,40}\b(invalid|illegal)\b|Headers\.(append|set)/i.test(String(e?.message || '')); }
+export function headerFehler(e) { return e instanceof TypeError && /\b(invalid|illegal)\b[^]{0,40}\bheader\b|\bheader\b[^]{0,40}\b(invalid|illegal)\b|Headers\.(append|set)|ByteString/i.test(String(e?.message || '')); }
 
 // ── Gültigkeit (Gegenlesung SEC-1/K3): GET /models kostet kein Kontingent. 200 = gültig · 401 = ungültig · 400 «organization_restricted» = gesperrt · alles andere = keine Aussage (403 kommt auch von Schutzdiensten) ──────────────
 export const GUELTIG_URL = 'https://api.groq.com/openai/v1/models';
@@ -96,9 +113,10 @@ export function gueltigAuswerten(status, text = '') {
   if (status === 400 && GESPERRT_RE.test(String(text || ''))) return { ungueltig: true, gesperrt: true };
   return { fehler: `HTTP ${status}` };
 }
-export async function gueltigkeit(key, fetchFn = globalThis.fetch) {
+export async function gueltigkeit(key, fetchFn = globalThis.fetch, timeoutMs = 20000) {
+  if (!schluesselFormatOk(key)) return { ungueltig: true, lokal: true };
   try {
-    const r = await fetchFn(GUELTIG_URL, { method: 'GET', signal: AbortSignal.timeout(20000), headers: { Authorization: `Bearer ${key}` } });
+    const r = await fetchFn(GUELTIG_URL, { method: 'GET', signal: AbortSignal.timeout(timeoutMs), headers: { Authorization: `Bearer ${key}` } });
     let text = ''; try { text = await r.text(); } catch { /* ohne Text keine Sperr-Erkennung */ }
     return gueltigAuswerten(r.status, text);
   } catch (e) { return headerFehler(e) ? { ungueltig: true, lokal: true } : { fehler: 'Netz: ' + String(e?.name || e).slice(0, 40) }; }
@@ -113,12 +131,12 @@ export function gueltigFaellig(plan, karte, { alle = false, jetzt = Date.now() }
 }
 // Jedes Ergebnis wird SOFORT in die Karte geschrieben (der Aufseher ruft das mit `timeout 40` auf: würde erst am Ende gespeichert, ginge bei langsamer Schnittstelle jede Prüfung mit verloren und käme nie fertig),
 // und eine Zeitgrenze (maxMs, Vorgabe 25 s) lässt die übrigen Schlüssel für den nächsten Lauf stehen — mindestens ein Schlüssel je Lauf wird geprüft.
-export async function gueltigkeitPruefen({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch, jetzt = Date.now(), maxMs = 25000) {
-  const berichte = [], ende = Date.now() + maxMs;
+export async function gueltigkeitPruefen({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch, jetzt = Date.now(), maxMs = PROBE_ZEIT_MS, ende = Date.now() + maxMs) {
+  const berichte = [];
   for (const { platz, key } of plaetze) {
     if (!welche.includes(platz)) continue;
     if (berichte.length && Date.now() > ende) break;
-    const k = kennungVon(key), r = await gueltigkeit(key, fetchFn);
+    const k = kennungVon(key), r = await gueltigkeit(key, fetchFn, zeitFuer(ende));
     const aenderung = { ungueltig: {}, gueltig: [], gecheckt: {} };
     // keine Aussage (Netz, 5xx, 403): bald wieder fragen (in ~1 h), nicht erst morgen
     aenderung.gecheckt[k] = (r.gueltig || r.ungueltig) ? jetzt : jetzt - (GUELTIG_TAG_SEK - GUELTIG_UNGUELTIG_SEK) * 1000;
@@ -137,46 +155,57 @@ export function zuFragen(plan, karte, { alle = false, jetzt = Date.now() } = {})
 // ── Lauf (Umgebung: Schlüssel aus groq_text.mjs, Karte aus der Standarddatei) ─────────────────────────────────────────────────────────────────────────────────────────────
 async function umgebung() {
   const m = await import('./groq_text.mjs');
-  return { plaetze: m.schluesselPlaetze(), kennungVon: m.schluesselKennung, gruppeVon: m.vorgabeGruppe, kartenDatei: m.ORG_KARTE_DATEI, reserveLeer: m.RESERVE_LEER };
+  // Gegenlesung T3: liegt das Probe-Modell IN der Kette (oder ist es das Bildmodell), kostet die «kostenlose» Probe echtes Kontingent bzw. Geld → keine Konto-Probe, Warnung in der Zeile
+  const probeInKette = [...m.GROQ_MODELLE.map(x => x.model), m.RESERVE_MODELL].includes(PROBE_MODELL);
+  return { plaetze: m.schluesselPlaetze(), kennungVon: m.schluesselKennung, gruppeVon: m.vorgabeGruppe, kartenDatei: m.ORG_KARTE_DATEI, reserveLeer: m.RESERVE_LEER, probeInKette };
 }
 
-export async function fragenUndMerken({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch) {
-  const aenderung = { orgs: {}, ungueltig: {}, gueltig: [], geprueft: {} };
+// Jede Probe wird SOFORT in die Karte geschrieben (Gegenlesung W3/ENDSCHREIBEN): früher lag alles im Speicher und wurde nach der Schleife gespeichert — ein Abbruch durch `timeout 40` des Aufsehers oder eine nicht beschreibbare
+// Karte liess NICHTS stehen, und jeder Lauf wiederholte dieselben Proben (bei bezahltem Tarif je ~28'000 Token) — die Zusage «höchstens ~1× am Tag» galt nicht mehr. Dazu die gemeinsame Zeitgrenze und: lässt sich die Karte nicht
+// schreiben, folgt KEINE weitere Probe.
+export async function fragenUndMerken({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch, ende = Date.now() + PROBE_ZEIT_MS) {
   const berichte = [];
   for (const { platz, key } of plaetze) {
     if (!welche.includes(platz)) continue;
-    const k = kennungVon(key), r = await probe(key, fetchFn);
-    aenderung.geprueft[k] = r.angenommen ? Date.now() + 23 * 3600e3 : Date.now();   // angenommene Probe (zählt Kontingent/kostet): frühestens in ~24 h wieder
-    if (r.org) { aenderung.orgs[k] = r.org; aenderung.gueltig.push(k); }
-    else if (r.ungueltig) aenderung.ungueltig[k] = Date.now();
-    berichte.push({ platz, org: r.org ? r.org.slice(0, 8) + '…' + r.org.slice(-4) : null, ungueltig: r.ungueltig, fehler: r.fehler });
+    if (berichte.length > 0 && Date.now() > ende) break;      // Zeitgrenze: der Rest bleibt für den nächsten Lauf, mindestens eine Probe je Lauf
+    const k = kennungVon(key), r = await probe(key, fetchFn, PROBE_MODELL, zeitFuer(ende));
+    const jetzt = Date.now(), aenderung = { orgs: {}, ungueltig: {}, gueltig: [], geprueft: {}, fehler: {}, fehlerWeg: [] };
+    aenderung.geprueft[k] = r.angenommen ? jetzt + 23 * 3600e3 : jetzt;   // angenommene Probe (zählt Kontingent/kostet): frühestens in ~24 h wieder
+    if (r.org) { aenderung.orgs[k] = r.org; aenderung.gueltig.push(k); aenderung.fehlerWeg.push(k); }
+    else if (r.ungueltig) { aenderung.ungueltig[k] = jetzt; aenderung.fehlerWeg.push(k); }
+    else if (r.fehler && !r.angenommen) aenderung.fehler[k] = { n: (karteLesen(kartenDatei).fehler?.[k]?.n || 0) + 1, t: jetzt, grund: String(r.fehler).slice(0, 60) };
+    karteMischen(kartenDatei, aenderung);
+    const bericht = { platz, org: r.org ? r.org.slice(0, 8) + '…' + r.org.slice(-4) : null, ungueltig: r.ungueltig, fehler: r.fehler };
+    berichte.push(bericht);
+    if (karteLesen(kartenDatei).geprueft[k] !== aenderung.geprueft[k]) { bericht.kartenFehler = true; break; }
   }
-  karteMischen(kartenDatei, aenderung);
   return berichte;
 }
 
 async function main(argv) {
+  if (argv.includes('--ping')) { console.log('GROQ-STATUS-PING'); return; }      // nur für den Selbsttest: beweist, dass der Aufruf über einen Symlink-Pfad (Hetzner: repo → /opt/luxe-waechter/repo) wirklich läuft
   const env = await umgebung();
   const wollProbe = argv.includes('--probe') || argv.includes('--probe-fehlende');
+  const ende = Date.now() + PROBE_ZEIT_MS;      // EINE Zeitgrenze für beide Phasen (Gegenlesung W3)
   if (wollProbe) {
     const karte0 = karteLesen(env.kartenDatei);
     const plan0 = planBauen(env.plaetze, karte0, env.kennungVon, env.gruppeVon);
-    const welche = zuFragen(plan0, karte0, { alle: argv.includes('--alle') });
+    const welche = env.probeInKette ? [] : zuFragen(plan0, karte0, { alle: argv.includes('--alle') });
     if (welche.length) {
-      const b = await fragenUndMerken(env, welche);
-      if (argv.includes('--probe')) for (const x of b) console.log(`Platz ${x.platz}: ${x.org ? 'Konto ' + x.org : x.ungueltig ? 'UNGÜLTIG' : 'unklar — ' + x.fehler}`);
-    } else if (argv.includes('--probe')) console.log('nichts zu prüfen (alle Konten bekannt; --alle fragt jeden Schlüssel noch einmal)');
+      const b = await fragenUndMerken(env, welche, globalThis.fetch, ende);
+      if (argv.includes('--probe')) for (const x of b) console.log(`Platz ${x.platz}: ${x.org ? 'Konto ' + x.org : x.ungueltig ? 'UNGÜLTIG' : 'unklar — ' + x.fehler}${x.kartenFehler ? ' (Karte nicht beschreibbar — Rest übersprungen)' : ''}`);
+    } else if (argv.includes('--probe')) console.log(env.probeInKette ? `Probe-Modell ${PROBE_MODELL} liegt in der Kette — keine Konto-Probe (GROQ_PROBE_MODELL ändern)` : 'nichts zu prüfen (alle Konten bekannt; --alle fragt jeden Schlüssel noch einmal)');
     // Gültigkeit aller Schlüssel (täglich; als ungültig Markierte stündlich) — auf der Karte NACH der Konto-Probe
     const karte1 = karteLesen(env.kartenDatei);
     const faellig = gueltigFaellig(planBauen(env.plaetze, karte1, env.kennungVon, env.gruppeVon), karte1, { alle: argv.includes('--alle') });
     if (faellig.length) {
-      const g = await gueltigkeitPruefen(env, faellig);
+      const g = await gueltigkeitPruefen(env, faellig, globalThis.fetch, Date.now(), PROBE_ZEIT_MS, ende);
       if (argv.includes('--probe')) for (const x of g) console.log(`Platz ${x.platz}: ${x.gueltig ? 'gültig' : x.ungueltig ? (x.gesperrt ? 'GESPERRT' : x.lokal ? 'UNGÜLTIG (Format: fetch lehnt den Schlüssel schon lokal ab)' : 'UNGÜLTIG') : 'keine Aussage — ' + x.fehler}`);
     }
   }
   if (argv.includes('--zeile') || !wollProbe) {
     const karte = karteLesen(env.kartenDatei);
-    console.log(zeileAus(planBauen(env.plaetze, karte, env.kennungVon, env.gruppeVon), { reserveLeer: !!env.reserveLeer, reserveNr: String(process.env.GROQ_RESERVE_SCHLUESSEL || '').trim().replace(/[^0-9]/g, '').slice(0, 3) }));
+    console.log(zeileAus(planBauen(env.plaetze, karte, env.kennungVon, env.gruppeVon), { reserveLeer: !!env.reserveLeer, reserveNr: String(process.env.GROQ_RESERVE_SCHLUESSEL || '').trim().replace(/[^0-9]/g, '').slice(0, 3), probeInKette: !!env.probeInKette }));
   }
 }
 
@@ -184,6 +213,7 @@ async function main(argv) {
 async function selbsttest() {
   const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
   let n = 0, fehler = 0;
+  const lies = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };      // eine fehlende Datei ist ein Prüfungsfehler, kein Absturz
   const pruefe = (name, ist, soll) => { n++; if (JSON.stringify(ist) !== JSON.stringify(soll)) { fehler++; console.log(`FEHLER ${name}: ${JSON.stringify(ist)} ≠ ${JSON.stringify(soll)}`); } };
   const kv = (k) => 'id' + k;
   const G = { k1: 'g0', k2: 'g0', k3: 'g1', k4: 'g0', k5: 'g0' };
@@ -225,7 +255,6 @@ async function selbsttest() {
   pruefe('413 mit Organisation = gültig + Konto', probeAuswerten(413, org), { org: 'org_01abcXYZ', ungueltig: false, fehler: null });
   pruefe('429 (Tageslimit leer) mit Organisation = gültig + Konto', probeAuswerten(429, org).org, 'org_01abcXYZ');
   pruefe('401 = ungültig', probeAuswerten(401, '{"error":{"message":"Invalid API Key"}}'), { org: null, ungueltig: true, fehler: null });
-  pruefe('403 = ungültig', probeAuswerten(403, '').ungueltig, true);
   pruefe('200 = Probe unbrauchbar (zählt Kontingent), kein Konto — auch wenn der Text eine Organisation nennt', [probeAuswerten(200, '').org, probeAuswerten(200, org).org, /zählt Kontingent/.test(probeAuswerten(200, '').fehler), probeAuswerten(200, '').angenommen], [null, null, true, true]);
   pruefe('404 = Probe-Modell weg, Schlüssel nicht als ungültig gewertet', [probeAuswerten(404, '').ungueltig, /nicht verfügbar/.test(probeAuswerten(404, '').fehler)], [false, true]);
   pruefe('413 OHNE Organisation = keine Aussage', [probeAuswerten(413, 'Request too large').org, probeAuswerten(413, 'Request too large').fehler], [null, 'HTTP 413 ohne Organisation']);
@@ -278,7 +307,7 @@ async function selbsttest() {
   const sidEcht = (k) => crypto.createHash('sha1').update(String(k)).digest('hex').slice(0, 6);
   const plaetzeE = [{ platz: 1, key: 'kEIN' }, { platz: 2, key: 'kBAD' }, { platz: 3, key: 'kZWEI-GEHEIM' }];
   const b1 = await fragenUndMerken({ plaetze: plaetzeE, kennungVon: sidEcht, kartenDatei: datei }, [1, 2, 3], attrappe);
-  const kk = karteLesen(datei), roh = fs.readFileSync(datei, 'utf8');
+  const kk = karteLesen(datei), roh = lies(datei);
   pruefe('Lauf: Konten 1 und 3 gelernt, 2 ungültig', [kk.orgs[sidEcht('kEIN')], kk.orgs[sidEcht('kZWEI-GEHEIM')], sidEcht('kBAD') in kk.ungueltig, b1.map(x => x.platz)], ['org_EINS111', 'org_ZWEI222', true, [1, 2, 3]]);
   pruefe('Lauf: Datei und Bericht enthalten keinen Schlüsseltext', [/kEIN|kBAD|GEHEIM/.test(roh), /kEIN|kBAD|GEHEIM/.test(JSON.stringify(b1))], [false, false]);
   const gueltigAb = async () => ({ status: 413, text: async () => org });
@@ -304,7 +333,7 @@ async function selbsttest() {
   };
   const T0 = 90_000_000_000;
   const gb = await gueltigkeitPruefen({ plaetze: plG, kennungVon: sidG, kartenDatei: datei2 }, [1, 2, 3, 4, 5], attrG, T0);
-  const kG = karteLesen(datei2), rohG = fs.readFileSync(datei2, 'utf8');
+  const kG = karteLesen(datei2), rohG = lies(datei2);
   pruefe('Gültigkeit: kA (Konto bekannt) widerrufen → ungültig; kB war markiert, ist wieder gültig → geheilt; kC gesperrt → ungültig; kE lokal abgelehnt → ungültig', [sidG('kA-GEHEIM') in kG.ungueltig, sidG('kB-GEHEIM') in kG.ungueltig, sidG('kC-GEHEIM') in kG.ungueltig, sidG('kD-GEHEIM') in kG.ungueltig, sidG('kE-GEHEIM') in kG.ungueltig], [true, false, true, false, true]);
   pruefe('Gültigkeit: Berichte nennen gesperrt/lokal; 503 = keine Aussage', [gb[2].gesperrt, gb[4].lokal, gb[3].fehler, gb[3].ungueltig], [true, true, 'HTTP 503', false]);
   pruefe('Gültigkeit: gecheckt gesetzt — mit Aussage «jetzt», ohne Aussage (503) in ~1 h wieder fällig', [kG.gecheckt[sidG('kA-GEHEIM')], kG.gecheckt[sidG('kD-GEHEIM')] === T0 - 23 * 3600e3], [T0, true]);
@@ -320,6 +349,101 @@ async function selbsttest() {
   fs.rmSync(dir2, { recursive: true, force: true });
   fs.rmSync(dir, { recursive: true, force: true });
 
+  // ── Gegenlesung 06.12.2026 (Werkzeug und Tests, Verbraucher): Schlüsselform, Zeitgrenzen, Sofort-Schreiben, Fehlergedächtnis, Probe-Modell, Befehlszeile ───────────────────────────────────────
+  const { spawnSync } = await import('node:child_process');
+  const zaehler = () => { const c = { n: 0 }; return [c, async () => { c.n++; return { status: 200, text: async () => '{}' }; }]; };
+  // W1: Schlüsselform VOR dem Senden — nie ein Netzaufruf mit einem Schlüssel, den fetch lokal ablehnt (typografische Anführungszeichen, Zeilenumbruch, Emoji, Leerzeichen)
+  pruefe('schluesselFormatOk: gsk_… ja; Zeilenumbruch, ’, Emoji, Umlaut (Latin-1), Leerzeichen, leer, null nein', ['gsk_Abc123', 'kEIN', 'k\nx', 'k’x', 'k“x”', 'k😀', 'kä', 'a b', '', null].map(schluesselFormatOk), [true, true, false, false, false, false, false, false, false, false]);
+  const [cF, fetchF] = zaehler();
+  const fe1 = await probe('gsk_x’y', fetchF), fe2 = await gueltigkeit('gsk_x\nz', fetchF), fe3 = await probe('gsk_😀', fetchF);
+  pruefe('Format-Fehler: Probe und Gültigkeit = ungültig (lokal), KEIN Netzaufruf, kein Schlüsseltext im Ergebnis', [fe1.ungueltig, fe1.lokal, fe2.ungueltig, fe2.lokal, fe3.ungueltig, cF.n, JSON.stringify([fe1, fe2, fe3]).includes('gsk_')], [true, true, true, true, true, 0, false]);
+  pruefe('headerFehler: auch «Cannot convert argument to a ByteString …» (Node 22, Nicht-Latin1 im Schlüssel) wird erkannt', [headerFehler(new TypeError('Cannot convert argument to a ByteString because the character at index 7 has a value of 8217 which is greater than 255.')), headerFehler(new Error('ByteString'))], [true, false]);
+  // W2: 403 = keine Aussage
+  const p403 = probeAuswerten(403, 'request blocked: no rule allows host api.groq.com');
+  pruefe('403 in der Konto-Probe = keine Aussage (Schutzdienst), NICHT ungültig', [p403.ungueltig, p403.org, /403/.test(p403.fehler)], [false, null, true]);
+  // W3/ENDSCHREIBEN: jede Probe wird sofort geschrieben; Zeitgrenze; nicht beschreibbare Karte stoppt die (bei bezahltem Tarif kostenpflichtigen) Proben
+  const dirP = fs.mkdtempSync(path.join(os.tmpdir(), 'groq_status_probe_')), dateiP = path.join(dirP, 'karte.json');
+  const sidP = (k) => crypto.createHash('sha1').update(String(k)).digest('hex').slice(0, 6);
+  const plP = [{ platz: 1, key: 'kP1' }, { platz: 2, key: 'kP2' }, { platz: 3, key: 'kP3' }];
+  let schonDa = null;
+  const spy = async (url, opt) => {
+    const key = String(opt.headers.Authorization).replace('Bearer ', '');
+    if (key === 'kP2') schonDa = sidP('kP1') in karteLesen(dateiP).geprueft;      // beim Start der ZWEITEN Probe muss die erste schon in der Datei stehen
+    return { status: 413, text: async () => org.replace('org_01abcXYZ', 'org_' + key.toUpperCase()) };
+  };
+  await fragenUndMerken({ plaetze: plP, kennungVon: sidP, kartenDatei: dateiP }, [1, 2, 3], spy);
+  pruefe('Konto-Probe schreibt SOFORT je Probe (die Karte kennt Probe 1, wenn Probe 2 beginnt)', schonDa, true);
+  const dateiL = path.join(dirP, 'langsam.json'), langsamP = async () => { await new Promise(r => setTimeout(r, 40)); return { status: 413, text: async () => org }; };
+  const bl = await fragenUndMerken({ plaetze: plP, kennungVon: sidP, kartenDatei: dateiL }, [1, 2, 3], langsamP, Date.now() + 50);
+  pruefe('Konto-Probe mit Zeitgrenze: weniger als alle drei, mindestens eine, jeder Bericht steht in der Karte', [bl.length < 3, bl.length >= 1, Object.keys(karteLesen(dateiL).geprueft).length === bl.length], [true, true, true]);
+  const b0 = await fragenUndMerken({ plaetze: plP, kennungVon: sidP, kartenDatei: path.join(dirP, 'zu.json') }, [1, 2, 3], langsamP, Date.now() - 1000);
+  pruefe('Konto-Probe: Zeitgrenze schon überschritten → trotzdem EINE Probe', b0.length, 1);
+  const [cU, fetchU] = zaehler();
+  const bu = await fragenUndMerken({ plaetze: plP, kennungVon: sidP, kartenDatei: '/nicht_vorhanden/xyz/karte.json' }, [1, 2, 3], async (u, o) => { cU.n++; return { status: 200, text: async () => '{}' }; });
+  pruefe('Karte nicht beschreibbar: nach der ersten Probe KEINE weitere (bezahlter Tarif = Geld), Bericht trägt kartenFehler', [cU.n, bu.length, bu[0].kartenFehler === true], [1, 1, true]);
+  // W5/T4: Fehlergedächtnis — Fehlversuche zählen, ab FEHLER_AB meldet die Zeile; Erfolg streicht; angenommene Probe zählt nicht; eine Probe ohne Aussage setzt «geprueft» auf JETZT (nicht +23 h)
+  const dateiF = path.join(dirP, 'fehler.json'), plF = [{ platz: 1, key: 'kF1' }];
+  const modell404 = async () => ({ status: 404, text: async () => '{"error":{"code":"model_not_found"}}' });
+  for (let i = 1; i <= 3; i++) await fragenUndMerken({ plaetze: plF, kennungVon: sidP, kartenDatei: dateiF }, [1], modell404);
+  const kF = karteLesen(dateiF), pF = planBauen(plF, kF, sidP);
+  pruefe('Fehlergedächtnis: n zählt 1, 2, 3 hoch, Grund gemerkt, «geprueft» ≈ jetzt (nicht +23 h)', [kF.fehler[sidP('kF1')]?.n, /nicht verfügbar/.test(kF.fehler[sidP('kF1')]?.grund ?? ''), (kF.geprueft[sidP('kF1')] ?? Infinity) < Date.now() + 5000], [3, true, true]);
+  pruefe('Plan: ab 3 Fehlversuchen «ohneErgebnis» mit Platz, Zahl und Grund', pF.ohneErgebnis.map(x => [x.platz, x.n]), [[1, 3]]);
+  const zF = zeileAus(pF);
+  pruefe('Zeile: ⚠️ + «Konto-Probe ohne Ergebnis auf Platz 1 (… 3× in Folge) — GROQ_PROBE_MODELL prüfen»', [zF.startsWith('⚠️ GROQ-SCHLÜSSEL:'), zF.includes('Konto-Probe ohne Ergebnis auf Platz 1'), zF.includes('3× in Folge'), zF.includes('GROQ_PROBE_MODELL prüfen')], [true, true, true, true]);
+  const kF2 = { ...kF, fehler: { [sidP('kF1')]: { n: 2, t: Date.now(), grund: 'HTTP 503' } } };
+  pruefe('Plan: bei 2 Fehlversuchen noch keine Meldung (Schwelle FEHLER_AB = 3)', [planBauen(plF, kF2, sidP).ohneErgebnis, zeileAus(planBauen(plF, kF2, sidP)).startsWith('⚠️')], [[], false]);
+  await fragenUndMerken({ plaetze: plF, kennungVon: sidP, kartenDatei: dateiF }, [1], async () => ({ status: 413, text: async () => org }));
+  pruefe('Erfolg (Konto gelesen) streicht das Fehlergedächtnis', [sidP('kF1') in karteLesen(dateiF).fehler, karteLesen(dateiF).orgs[sidP('kF1')]], [false, 'org_01abcXYZ']);
+  const dateiA = path.join(dirP, 'angenommen.json');
+  await fragenUndMerken({ plaetze: plF, kennungVon: sidP, kartenDatei: dateiA }, [1], async () => ({ status: 200, text: async () => '{}' }));
+  pruefe('Angenommene Probe (bezahlter Tarif) zählt NICHT als Fehlversuch, «geprueft» bleibt ~23 h in der Zukunft', [sidP('kF1') in karteLesen(dateiA).fehler, (karteLesen(dateiA).geprueft[sidP('kF1')] ?? 0) > Date.now() + 22 * 3600e3], [false, true]);
+  const dateiN = path.join(dirP, 'netz.json');
+  await fragenUndMerken({ plaetze: plF, kennungVon: sidP, kartenDatei: dateiN }, [1], async () => { throw Object.assign(new Error('x'), { name: 'TypeError' }); });
+  const kN = karteLesen(dateiN);
+  pruefe('Netzfehler zählt als Fehlversuch (n = 1) und setzt «geprueft» auf JETZT — nicht «Konto nicht lesbar»', [kN.fehler[sidP('kF1')]?.n, (kN.geprueft[sidP('kF1')] ?? Infinity) < Date.now() + 5000, planBauen(plF, kN, sidP).nichtAnwendbar], [1, true, []]);
+  // T3: Probe-Modell ausserhalb der Kette; Zeitgrenzen je Anfrage greifen wirklich
+  const mT = await import('./groq_text.mjs');
+  pruefe('Probe-Modell liegt NICHT in der Kette und ist nicht das Bildmodell (sonst kostet die «kostenlose» Probe Kontingent)', [mT.GROQ_MODELLE.every(x => x.model !== PROBE_MODELL), PROBE_MODELL !== mT.RESERVE_MODELL], [true, true]);
+  const zIn = zeileAus(p({ idk1: A }, P5.slice(0, 1)), { probeInKette: true });
+  pruefe('Zeile: Probe-Modell in der Kette → ⚠️ und Hinweis', [zIn.startsWith('⚠️ GROQ-SCHLÜSSEL:'), zIn.includes('liegt in der Kette'), zIn.includes(PROBE_MODELL)], [true, true, true]);
+  const haengt = (url, opt) => new Promise((_, rej) => opt.signal.addEventListener('abort', () => rej(opt.signal.reason)));
+  const wache = (pr) => Promise.race([pr, new Promise(r => setTimeout(() => r('HÄNGT'), 3000))]);
+  const t0h = Date.now(), hp = await wache(probe('kHANG', haengt, PROBE_MODELL, 60)), hg = await wache(gueltigkeit('kHANG', haengt, 60));
+  pruefe('Zeitgrenze je Anfrage: eine hängende Schnittstelle bricht nach der Grenze ab (Probe und GET), «Netz: TimeoutError»', [hp.fehler, hg.fehler, Date.now() - t0h < 2500], ['Netz: TimeoutError', 'Netz: TimeoutError', true]);
+  fs.rmSync(dirP, { recursive: true, force: true });
+
+  // ── Befehlszeile Ende-zu-Ende (Gegenlesung T2): der EINZIGE Code, den der Aufseher ausführt (`--zeile --probe-fehlende`) — Kindprozess mit Attrappen-fetch (--import), ERFUNDENEN Schlüsseln und Wegwerf-Dateien ───────
+  const cliDir = fs.mkdtempSync(path.join(os.tmpdir(), 'groq_status_cli_')), fake = path.join(cliDir, 'fake_fetch.mjs'), flog = path.join(cliDir, 'fetch.log');
+  fs.writeFileSync(fake, [
+    "import fs from 'node:fs';",
+    "globalThis.fetch = async (url, opt = {}) => {",
+    "  const h = opt.headers || {}, body = opt.body ? JSON.parse(opt.body) : null, auth = String(h.Authorization || '');",
+    "  fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ url: String(url), method: opt.method || 'GET', auth: /^Bearer gsk_[a-z0-9]+$/.test(auth), mitSignal: !!opt.signal, modell: body ? body.model : null, max: body ? body.max_tokens : null, gross: !!body && body.messages[0].content.length > 50000 }) + '\\n');",
+    "  if (String(url).endsWith('/chat/completions')) return { status: 413, text: async () => 'Request too large for model `x` in organization `' + (auth.includes('aaaa') ? 'org_FAKEAAAA11' : 'org_FAKEBBBB22') + '` service tier `on_demand` on tokens per minute' };",
+    "  return { status: 200, text: async () => '{\"data\":[]}' };",
+    "};",
+  ].join('\n'));
+  const cliEnv = { PATH: process.env.PATH, HOME: cliDir, GROQ_API_KEY: 'gsk_aaaa111111', GROQ_API_KEY3: 'gsk_bbbb222222', GROQ_ORG_DATEI: path.join(cliDir, 'karte.json'), GROQ_TMP_DIR: cliDir, FAKE_LOG: flog,
+    GROQ_TPD_DATEI: path.join(cliDir, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(cliDir, 'kont.json'), GEMINI_FREI_DATEI: path.join(cliDir, 'frei.json'), KIMI_TMP_DIR: cliDir };
+  const selbst = fileURLToPath(import.meta.url);
+  const cli = (extraEnv, ...args) => spawnSync(process.execPath, ['--import', pathToFileURL(fake).href, selbst, ...args], { env: { ...cliEnv, ...extraEnv }, encoding: 'utf8', timeout: 30000 });
+  const lesen = () => lies(flog).trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const c1 = cli({}, '--zeile', '--probe-fehlende'), log1 = lesen(), posts = log1.filter(x => x.method === 'POST'), gets = log1.filter(x => x.method === 'GET');
+  pruefe('CLI: Exit 0, genau eine Zeile, zwei Konten (Plätze 1 | 3)', [c1.status, c1.stdout.trim().split('\n').length, c1.stdout.includes('2 Schlüssel = 2 Konten (Plätze 1 | 3)')], [0, 1, true]);
+  pruefe('CLI: zwei Konto-Proben (POST auf chat/completions, Probe-Modell, max_tokens 1, grosse Anfrage, Schlüssel nur im Kopf, mit Zeitgrenze)', [posts.length, posts.every(x => x.url === 'https://api.groq.com/openai/v1/chat/completions' && x.modell === PROBE_MODELL && x.max === 1 && x.gross && x.auth && x.mitSignal)], [2, true]);
+  pruefe('CLI: zwei Gültigkeitsprüfungen (GET genau auf GUELTIG_URL, ohne Body, mit Zeitgrenze)', [gets.length, gets.every(x => x.url === 'https://api.groq.com/openai/v1/models' && x.auth && x.mitSignal && x.modell === null)], [2, true]);
+  const kC = karteLesen(cliEnv.GROQ_ORG_DATEI);
+  pruefe('CLI: Karte gefüllt (beide Konten, beide Gültigkeitsprüfungen), kein Schlüssel in Datei und Ausgabe', [Object.values(kC.orgs).sort(), Object.keys(kC.gecheckt).length, /gsk_/.test(lies(cliEnv.GROQ_ORG_DATEI) + c1.stdout + c1.stderr)], [['org_FAKEAAAA11', 'org_FAKEBBBB22'], 2, false]);
+  const c2 = cli({}, '--zeile', '--probe-fehlende');
+  pruefe('CLI: zweiter Lauf danach fragt nichts mehr (Konten bekannt, Gültigkeit heute geprüft) und zeigt dieselbe Zeile', [c2.status, lesen().length, c2.stdout.trim() === c1.stdout.trim()], [0, 4, true]);
+  fs.rmSync(flog, { force: true }); fs.rmSync(cliEnv.GROQ_ORG_DATEI, { force: true });
+  const c3 = cli({ GROQ_PROBE_MODELL: 'openai/gpt-oss-20b' }, '--zeile', '--probe-fehlende');
+  pruefe('CLI: Probe-Modell in der Kette → keine Konto-Probe (kein POST), Zeile warnt, Exit 0', [c3.status, lesen().filter(x => x.method === 'POST').length, c3.stdout.startsWith('⚠️ GROQ-SCHLÜSSEL:'), c3.stdout.includes('liegt in der Kette')], [0, 0, true, true]);
+  const link = path.join(cliDir, 'repo_link'); fs.symlinkSync(path.dirname(selbst), link);
+  const cp = spawnSync(process.execPath, [path.join(link, path.basename(selbst)), '--ping'], { encoding: 'utf8', timeout: 20000 });
+  pruefe('CLI über Symlink-Pfad (Hetzner: Repo = Symlink): läuft wirklich — Exit 0 UND Ausgabe «GROQ-STATUS-PING»', [cp.status, cp.stdout.trim()], [0, 'GROQ-STATUS-PING']);
+  fs.rmSync(cliDir, { recursive: true, force: true });
+
   console.log(fehler ? `❌ ${fehler} von ${n} Prüfungen fehlgeschlagen` : `SELBSTTEST OK (groq_schluessel_status, ${n} Prüfungen)`);
   return fehler ? 1 : 0;
 }
@@ -330,40 +454,74 @@ const MUTATIONEN = [
   ['gesperrte Organisation (400) in der Konto-Probe nicht erkannt', "if (status === 400 && GESPERRT_RE.test(String(text || ''))) return { org: null, ungueltig: true, gesperrt: true, fehler: null };", ''],
   ['gesperrte Organisation (400) in der Gültigkeitsprüfung nicht erkannt', "if (status === 400 && GESPERRT_RE.test(String(text || ''))) return { ungueltig: true, gesperrt: true };", ''],
   ['lokaler Header-Fehler nicht erkannt', 'export function headerFehler(e) { return e instanceof TypeError &&', 'export function headerFehler(e) { return false &&'],
+  ['ByteString-Fehler (Node 22, Nicht-Latin1) nicht erkannt', '|Headers\\.(append|set)|ByteString/i', '|Headers\\.(append|set)/i'],
   ['Als ungültig Markierte werden nicht stündlich neu geprüft', 'return alter >= (e.kennung in karte.ungueltig ? GUELTIG_UNGUELTIG_SEK : GUELTIG_TAG_SEK);', 'return alter >= GUELTIG_TAG_SEK;'],
   ['tägliche Prüfung wird nie fällig', 'const GUELTIG_TAG_SEK = 86400, GUELTIG_UNGUELTIG_SEK = 3600;', 'const GUELTIG_TAG_SEK = 86400 * 3650, GUELTIG_UNGUELTIG_SEK = 3600;'],
   ['wieder gültiger Schlüssel wird nicht geheilt', 'if (r.gueltig) aenderung.gueltig.push(k); else if (r.ungueltig) aenderung.ungueltig[k] = jetzt;', 'if (r.ungueltig) aenderung.ungueltig[k] = jetzt;'],
   ['Zeitgrenze der Gültigkeitsprüfung fehlt', 'if (berichte.length && Date.now() > ende) break;', ''],
-  ['Zeitgrenze lässt keinen Schlüssel zu', 'if (berichte.length && Date.now() > ende) break;', 'if (Date.now() > ende) break;'],
+  ['Zeitgrenze der Gültigkeitsprüfung lässt keinen Schlüssel zu', 'if (berichte.length && Date.now() > ende) break;', 'if (Date.now() > ende) break;'],
   ['«keine Aussage» wird einen Tag lang nicht erneut gefragt', 'aenderung.gecheckt[k] = (r.gueltig || r.ungueltig) ? jetzt : jetzt - (GUELTIG_TAG_SEK - GUELTIG_UNGUELTIG_SEK) * 1000;', 'aenderung.gecheckt[k] = jetzt;'],
-  ['Reserve-Platz ohne Schlüssel ohne ⚠️', "return (p.ungueltig.length || reserveLeer ? '⚠️ ' : '')", "return (p.ungueltig.length ? '⚠️ ' : '')"],
   ['Reserve-Hinweis fehlt in der Zeile', 'if (reserveLeer) teile.push(', 'if (false) teile.push('],
-  ['ungültiger Schlüssel bekommt kein ⚠️', "return (p.ungueltig.length || reserveLeer ? '⚠️ ' : '')", "return (reserveLeer ? '⚠️ ' : '')"],
+  ['ungültiger Schlüssel bekommt kein ⚠️', 'const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length || probeInKette;', 'const warnen = reserveLeer || p.ohneErgebnis?.length || probeInKette;'],
+  ['Reserve-Platz ohne Schlüssel ohne ⚠️', 'const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length || probeInKette;', 'const warnen = p.ungueltig.length || p.ohneErgebnis?.length || probeInKette;'],
+  // ── Gegenlesung 06.12.2026 (Werkzeug und Tests, Verbraucher) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ['tote Konto-Probe bekommt kein ⚠️', 'const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length || probeInKette;', 'const warnen = p.ungueltig.length || reserveLeer || probeInKette;'],
+  ['Probe-Modell in der Kette bekommt kein ⚠️', 'const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length || probeInKette;', 'const warnen = p.ungueltig.length || reserveLeer || p.ohneErgebnis?.length;'],
+  ['tote Konto-Probe fehlt in der Zeile', 'if (p.ohneErgebnis?.length) teile.push(', 'if (false) teile.push('],
+  ['Probe-Modell in der Kette fehlt in der Zeile', 'if (probeInKette) teile.push(', 'if (false) teile.push('],
+  ['Fehlerschwelle 1 statt 3', 'export const FEHLER_AB = 3;', 'export const FEHLER_AB = 1;'],
+  ['Plan kennt das Fehlergedächtnis nicht', 'fehler: karte.fehler?.[kennung] || null };', 'fehler: null };'],
+  ['403 in der Konto-Probe gilt als ungültig', "if (status === 401) return { org: null, ungueltig: true, fehler: null };", "if (status === 401 || status === 403) return { org: null, ungueltig: true, fehler: null };"],
+  ['Schlüsselform wird in der Konto-Probe nicht geprüft', 'if (!schluesselFormatOk(key)) return { org: null, ungueltig: true, lokal: true, fehler: null };', ''],
+  ['Schlüsselform wird in der Gültigkeitsprüfung nicht geprüft', 'if (!schluesselFormatOk(key)) return { ungueltig: true, lokal: true };', ''],
+  ['Schlüsselform lässt Nicht-ASCII zu', "export const schluesselFormatOk = (key) => /^[\\x21-\\x7e]+$/.test(String(key ?? ''));", "export const schluesselFormatOk = (key) => /^[\\x21-\\xff]+$/.test(String(key ?? ''));"],
+  ['Zeitgrenze je Anfrage fehlt (Konto-Probe)', "method: 'POST', signal: AbortSignal.timeout(timeoutMs),", "method: 'POST',"],
+  ['Zeitgrenze je Anfrage fehlt (Gültigkeit)', "method: 'GET', signal: AbortSignal.timeout(timeoutMs),", "method: 'GET',"],
+  ['Zeitgrenze der Konto-Probe fehlt', 'if (berichte.length > 0 && Date.now() > ende) break;', ''],
+  ['Zeitgrenze der Konto-Probe lässt keine Probe zu', 'if (berichte.length > 0 && Date.now() > ende) break;', 'if (Date.now() > ende) break;'],
+  ['Karte wird nach jeder Probe NICHT geschrieben', 'karteMischen(kartenDatei, aenderung);\n    const bericht', 'const bericht'],
+  ['nicht beschreibbare Karte stoppt die Proben nicht', 'if (karteLesen(kartenDatei).geprueft[k] !== aenderung.geprueft[k]) { bericht.kartenFehler = true; break; }', ''],
+  ['angenommene Probe zählt als Fehlversuch', 'else if (r.fehler && !r.angenommen) aenderung.fehler[k]', 'else if (r.fehler) aenderung.fehler[k]'],
+  ['Fehlerzähler zählt nicht hoch', "n: (karteLesen(kartenDatei).fehler?.[k]?.n || 0) + 1,", "n: 1,"],
+  ['Erfolg streicht das Fehlergedächtnis nicht', 'aenderung.gueltig.push(k); aenderung.fehlerWeg.push(k); }', 'aenderung.gueltig.push(k); }'],
+  ['jede Probe setzt «geprueft» 23 h voraus', 'aenderung.geprueft[k] = r.angenommen ? jetzt + 23 * 3600e3 : jetzt;', 'aenderung.geprueft[k] = jetzt + 23 * 3600e3;'],
+  ['Probe-Modell liegt in der Kette', "export const PROBE_MODELL = (process.env.GROQ_PROBE_MODELL || 'openai/gpt-oss-safeguard-20b').trim();", "export const PROBE_MODELL = (process.env.GROQ_PROBE_MODELL || 'openai/gpt-oss-20b').trim();"],
+  ['Probe-Modell in der Kette wird nicht erkannt', "[...m.GROQ_MODELLE.map(x => x.model), m.RESERVE_MODELL].includes(PROBE_MODELL);", "[...m.GROQ_MODELLE.map(x => x.model), m.RESERVE_MODELL].includes('nie-' + PROBE_MODELL);"],
+  ['Befehlszeile: --probe-fehlende wird ignoriert', "const wollProbe = argv.includes('--probe') || argv.includes('--probe-fehlende');", "const wollProbe = argv.includes('--probe');"],
+  ['Befehlszeile: Gültigkeitsprüfung wird nicht ausgeführt', 'const g = await gueltigkeitPruefen(env, faellig, globalThis.fetch, Date.now(), PROBE_ZEIT_MS, ende);', 'const g = [];'],
+  ['Befehlszeile: Konto-Probe bei Probe-Modell in der Kette läuft trotzdem', 'const welche = env.probeInKette ? [] : zuFragen(', 'const welche = zuFragen('],
+  ['Gültigkeits-Adresse zeigt auf die Chat-Schnittstelle', "export const GUELTIG_URL = 'https://api.groq.com/openai/v1/models';", "export const GUELTIG_URL = 'https://api.groq.com/openai/v1/chat/completions';"],
+  ['Hauptprüfung ohne realpath (Symlink-Aufruf läuft nicht)', 'pathToFileURL(realpathSync(process.argv[1])).href', 'pathToFileURL(process.argv[1]).href'],
 ];
 async function mutationen() {
   const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url');
   const hier = path.dirname(fileURLToPath(import.meta.url)), gesamt = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8');
+  const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);
   // Nur der Code VOR dieser Probe wird verändert — die Ersetzungsstellen stehen sonst ein zweites Mal in der Liste oben, und ein Treffer dort täuschte «genau einmal» vor.
   const ende = gesamt.indexOf('// ── Mutationsprobe'), quelle = gesamt.slice(0, ende), rest = gesamt.slice(ende);
-  let erkannt = 0, ungueltig = 0;
+  let erkannt = 0, ungueltig = 0, soll = 0;
   for (const [name, von, nach] of MUTATIONEN) {
+    if (nur && !name.includes(nur)) continue;
+    soll++;
     const treffer = quelle.split(von).length - 1;
     if (treffer !== 1) { ungueltig++; console.log(`MUTATION UNGÜLTIG «${name}»: Anker kommt ${treffer}× vor`); continue; }
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'status_mut_'));
-    fs.symlinkSync(path.join(hier, 'lib'), path.join(dir, 'lib'));
+    // Die Kopie braucht ihre Nachbarn (groq_text.mjs, lib/, …) — die Befehlszeilen-Prüfungen des Selbsttests starten Kindprozesse aus dem Ordner der Kopie.
+    for (const f of fs.readdirSync(hier)) if (f !== 'groq_schluessel_status.mjs') { try { fs.symlinkSync(path.join(hier, f), path.join(dir, f)); } catch { /* Doppelgänger ignorieren */ } }
     const kopie = path.join(dir, 'groq_schluessel_status.mjs');
     fs.writeFileSync(kopie, quelle.replace(von, nach) + rest);
     // Eine Mutante, die nicht einmal kompiliert, wäre «rot» ohne etwas bewiesen zu haben: gilt als kaputte Probe, nicht als erkannt.
     if (spawnSync(process.execPath, ['--check', kopie], { encoding: 'utf8' }).status !== 0) { ungueltig++; console.log(`MUTATION UNGÜLTIG «${name}»: kompiliert nicht`); fs.rmSync(dir, { recursive: true, force: true }); continue; }
-    const r = spawnSync(process.execPath, [kopie, '--selbsttest'], { encoding: 'utf8', timeout: 60000 });
-    if (r.status === 1 && /Prüfungen fehlgeschlagen/.test(r.stdout || '')) erkannt++; else console.log(`MUTATION NICHT ERKANNT: ${name}`);
+    const r = spawnSync(process.execPath, [kopie, '--selbsttest'], { encoding: 'utf8', timeout: 120000 });
+    // rot (Exit 1 mit Prüfungs-Meldung) ODER hängt (Zeitüberschreitung) = die Probe hat die Mutante bemerkt
+    if (r.status !== 0) erkannt++; else console.log(`MUTATION NICHT ERKANNT: ${name}`);      // rot, Absturz oder Zeitüberschreitung = bemerkt (kaputte Mutanten sind oben per --check ausgeschlossen)
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  console.log(`Mutationsprobe: ${erkannt}/${MUTATIONEN.length} erkannt` + (ungueltig ? `, ${ungueltig} ungültig` : ''));
-  return erkannt === MUTATIONEN.length ? 0 : 1;
+  console.log(`Mutationsprobe: ${erkannt}/${soll} erkannt` + (ungueltig ? `, ${ungueltig} ungültig` : ''));
+  return erkannt === soll && !ungueltig ? 0 : 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === hauptDatei()) {
   const argv = process.argv.slice(2);
   if (argv.includes('--mutationen')) mutationen().then(c => process.exit(c));
   else if (argv.includes('--selbsttest')) selbsttest().then(c => process.exit(c));

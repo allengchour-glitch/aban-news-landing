@@ -24,7 +24,10 @@ set -a; source /tmp/dienste.env 2>/dev/null; set +a
 [ -z "$GEMINI_API_KEY" ] && export GEMINI_API_KEY=$(cat /tmp/gemini_key 2>/dev/null)
 # 03.12.2026: nicht nur Platz 1 prüfen — groq_text.mjs zählt die Plätze 1–5 selbst; ein leerer Platz 1 bei gesetzten Plätzen 2–5 liess den Aufseher diesen Runner dauernd neu starten.
 # 06.12.2026: jeder Groq-Platz zählt (6–20, GROQ_API_KEYS_EXTRA), nicht nur 1–5
-if ! env | grep -Eq '^GROQ_API_KEY[A-Z0-9_]*=.+'; then echo "GROQ_API_KEY fehlt (/tmp/dienste.env?) — Queue bleibt offen"; exit 3; fi
+# 06.12.2026 (Gegenlesung KI-ZAEHLUNGEN-UNEINIG): EINE Zählung mit Aufseher und Importer (lib/ki_da.sh → ki_da.mjs fragt die Textkette selbst). Vorher verlangte dieser Runner zwingend eine Groq-Variable und starb bei reinem
+# Kimi-/DeepSeek-/Gemini-Betrieb sofort (Exit 3) — der Aufseher startete ihn alle 20 min neu («Dauerläufer, der sofort stirbt, sieht aus wie einer, der läuft»).
+. automation/lib/ki_da.sh
+if ! ki_da; then echo "keine Text-KI (Groq/Kimi/DeepSeek/Gemini; /tmp/dienste.env?) — Queue bleibt offen"; exit 3; fi
 # 05.09.2026: Grind-Pause gilt auch fuer den Queue-Runner. engine_keepalive stoppte bei
 # dropship/_GRIND_PAUSE_BIS nur cj_runner2-5 — dieser Runner importierte weiter (20 Produkte
 # um 08:28 bei VOLLEM Datei-Speicher, je ~5 Bilder). Vor jedem Importer-Aufruf pruefen; ein

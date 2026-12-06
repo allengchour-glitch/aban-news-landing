@@ -56,8 +56,8 @@ const MUTATIONEN = [
   ['fehlerWeg streicht nicht', 'for (const s of fehlerWeg) if (s in a.fehler) { delete a.fehler[s]; neu = true; }', ''],
   ['Fehlerzähler 0 ist zulässig', 'Number.isInteger(e.n) && e.n >= 1 &&', 'Number.isInteger(e.n) &&'],
   ['Fehlerzeit aus der Zukunft ist zulässig', 'e.t > 0 && e.t <= jetzt + 60e3 && typeof e.grund', 'e.t > 0 && typeof e.grund'],
-  ['Fehlergrund wird nicht gesäubert', ".replace(/[^\\x20-\\x7e]/g, '?')", ''],
-  ['Fehlergrund wird nicht gekürzt', '.slice(0, 60);\nconst fehlerOk', ';\nconst fehlerOk'],
+  ['Fehlergrund wird nicht gesäubert', ".replace(/[\\u0000-\\u001f\\u007f-\\u009f]/g, ' ')", ''],
+  ['Fehlergrund wird nicht gekürzt', '.slice(0, 60);   // Steuerzeichen', ';   // Steuerzeichen'],
 ];
 async function mutationen() {
   const quelle = fs.readFileSync(LIB_ECHT, 'utf8'), nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);
@@ -158,7 +158,7 @@ if (process.argv.includes('--mutationen')) { fs.rmSync(TMP, { recursive: true, f
   pruefe('7 ungueltig: auch ein späterer Zeitstempel bleibt eine Markierung (sie wird stündlich neu geprüft)', Object.keys(k.ungueltig), ['aaaaaa']);
   pruefe('7 fehler: nur wohlgeformte Einträge (n ≥ 1 ganz, Zeit plausibel, Text, 6-stellige Kennung)', Object.keys(k.fehler).sort(), ['222222', '777777']);
   const g7 = k.fehler['777777']?.grund ?? '(fehlt)';
-  pruefe('7 fehler: Grund ohne Zeilenumbruch/Sonderzeichen und höchstens 60 Zeichen', [g7.includes('\n'), /[^\x20-\x7e]/.test(g7), g7.length], [false, false, 60]);
+  pruefe('7 fehler: Grund ohne Zeilenumbruch/Steuerzeichen (Umlaute bleiben) und höchstens 60 Zeichen', [g7.includes('\n'), /[\u0000-\u001f\u007f-\u009f]/.test(g7), g7.includes('ä'), g7.length], [false, false, true, 60]);
 }
 // 8) Fehlergedächtnis der Konto-Probe (Gegenlesung W5): setzen, gleiche Angabe schreibt nicht neu, hochzählen, streichen, Unsinn ignorieren
 {

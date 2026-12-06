@@ -47,6 +47,13 @@ if (process.argv.includes('--mutationen')) {
     ['tote Schlüssel zählen nicht zum Merker', 'if (versuche + uebersprungenTag + uebersprungenTot > 0 &&', 'if (versuche + uebersprungenTag > 0 &&'],
     ['tote Schlüssel fehlen in der Vorschau kontingentFrei()', '&& !reserveVoll(model, key) && !schluesselTot(key)) return false; }', '&& !reserveVoll(model, key)) return false; }'],
     ['Folgezähler zählt auch Konto-Fehler/Limits mit', 'if (e.n > 0 && e.u === e.n) {', 'if (e.n > 0) {'],
+    // Gegenlesung 06.12.2026 (Werkzeug und Tests): Kennungs-Formel, Plätze, Gruppen, 413, Kartenpfad
+    ['Kennung hat eine zweite Formel-Kopie (sid)', 'const sid = schluesselKennung;', "const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);"],
+    ['schluesselPlaetze ohne Entdopplung', 'if (k && !gesehen.has(k)) { gesehen.add(k); aus.push({ platz: i + 1, key: k }); }', 'if (k) { gesehen.add(k); aus.push({ platz: i + 1, key: k }); }'],
+    ['schluesselPlaetze zählt 0-basiert', 'aus.push({ platz: i + 1, key: k })', 'aus.push({ platz: i, key: k })'],
+    ['vorgabeGruppe liefert nie eine Gruppe', 'export const vorgabeGruppe = (key) => ORG_VORGABE.get(key) || null;', 'export const vorgabeGruppe = (key) => null;'],
+    ['413 zählt als ungeklärter Fehler', 'if (r.status === 413) continue;      // Anfrage zu gross', '      // Anfrage zu gross'],
+    ['Kartenpfad ohne GROQ_TMP_DIR', "(process.env.GROQ_TMP_DIR || '/tmp') + '/groq_org_karte.json'", "'/tmp/groq_org_karte.json'"],
   ];
   let erkannt = 0;
   const nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);
@@ -401,6 +408,30 @@ console.log(JSON.stringify({ leer: m.RESERVE_LEER, qwen: kurz(calls).filter(c =>
   pruefe('20 ohne die Variable und mit Schlüssel 3: keine Warnung', [/zeigt auf keinen belegten Platz/.test(o.stderr), o.out?.leer], [false, false]);
   const e = lauf({ GROQ_API_KEY: 'k1' }, KOPF + `console.log(JSON.stringify({ leer: m.RESERVE_LEER }));`);
   pruefe('20 ohne die Variable und ohne Schlüssel 3 (ein Konto): keine Warnung — das ist gewollt', [/zeigt auf keinen belegten Platz/.test(e.stderr), e.out?.leer], [false, false]);
+}
+
+// ── 21) Gegenlesung T1/T4: Plätze (1-basiert, entdoppelt, Zusatzplätze, EXTRA ab 21), Vorgabe-Gruppen und EINE Kennungs-Formel (das Statuswerkzeug schreibt mit schluesselKennung, groq_text liest mit sid) ───────────────
+{
+  const t = lauf({ GROQ_API_KEY: 'k1', GROQ_API_KEY2: 'k1', GROQ_API_KEY3: 'k3', GROQ_API_KEY6: 'gsk_k6', GROQ_API_KEYS_EXTRA: 'gsk_x1 gsk_x2' }, KOPF + `
+console.log(JSON.stringify({ plaetze: m.schluesselPlaetze().map(p => [p.platz, p.key]), kenn: m.schluesselKennung('k1'), g: ['k1', 'k3', 'gsk_k6', 'unbekannt'].map(k => m.vorgabeGruppe(k)) }));`);
+  pruefe('21 schluesselPlaetze: 1-basiert, derselbe Schlüssel nur einmal, Platz 6, EXTRA ab Platz 21', t.out?.plaetze, [[1, 'k1'], [3, 'k3'], [6, 'gsk_k6'], [21, 'gsk_x1'], [22, 'gsk_x2']]);
+  pruefe('21 schluesselKennung = unabhängig gerechnetes sha1-Kürzel (die Formel, mit der die Karte liest und das Statuswerkzeug schreibt)', t.out?.kenn, kennung('k1'));
+  pruefe('21 vorgabeGruppe: Platz 1 → g0, Platz 3 → g1, Zusatzplatz und Unbekannter → null', t.out?.g, ['g0', 'g1', null, null]);
+  pruefe('21 EINE Kennungs-Formel in groq_text.mjs (keine zweite Kopie neben schluesselKennung)', (fs.readFileSync(fileURLToPath(MOD), 'utf8').match(/createHash\('sha1'\)/g) || []).length, 1);
+}
+// ── 22) Gegenlesung T4: «413 Anfrage zu gross» gilt je Anfrage — viermal hintereinander auf allen Schlüsseln setzt weder Ausfall noch Merker (sonst pausieren die Importer und zahlen keine CJ-Abfragen mehr) ────────────
+{
+  const t = lauf({ ...K5 }, KOPF + `
+plan = () => ({ status: 413, hdr: {}, text: 'Request too large for model on tokens per minute (TPM): Limit 8000, Requested 20001, please reduce your message size' });
+const frei = [];
+for (let i = 0; i < 4; i++) { const r = await m.groqText('x'); frei.push([r === null, m.kontingentFrei()]); }
+console.log(JSON.stringify({ frei }));`);
+  pruefe('22 viermal 413 auf allen Schlüsseln: kein Text, aber kontingentFrei() bleibt jedes Mal wahr (kein Ausfall-Merker)', t.out?.frei, [[true, true], [true, true], [true, true], [true, true]]);
+}
+// ── 23) Gegenlesung T4: der Kartenpfad folgt GROQ_TMP_DIR (Schutz gegen Prüfläufe, die die ECHTE /tmp-Karte beschrieben — Vorfall 06.12.) ───────────────────────────────────────────────────────────────────────────
+{
+  const t = lauf({ ...K5, GROQ_ORG_DATEI: '' }, KOPF + `console.log(JSON.stringify({ ok: m.ORG_KARTE_DATEI === process.env.GROQ_TMP_DIR + '/groq_org_karte.json', echt: m.ORG_KARTE_DATEI === '/tmp/groq_org_karte.json' }));`);
+  pruefe('23 ohne GROQ_ORG_DATEI liegt die Karte in GROQ_TMP_DIR, nicht in der echten /tmp-Datei', [t.out?.ok, t.out?.echt], [true, false]);
 }
 
 console.log(fehler ? `❌ ${fehler} von ${n} Prüfungen fehlgeschlagen` : `✅ groq_text_schluessel: ${n}/${n} Prüfungen ok`);
