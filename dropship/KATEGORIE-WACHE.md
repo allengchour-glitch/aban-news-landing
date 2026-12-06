@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-06T09:45Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T10:20Z
 
-Aktive gescannt: 13 · ohne Kategorie: 13 · heute gesetzt: 9 (SCHARF, CAP 1500) · danach offen: 4 · Fehler: 0
+Aktive gescannt: 11 · ohne Kategorie: 11 · heute gesetzt: 7 (SCHARF, CAP 3000) · danach offen: 4 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -12,9 +12,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- t-shirt-kleid-aus-polyester-521861 · Damenmode → Apparel & Accessories > Clothing
-- bauchtasche-fur-balance-bikes-625200 · Aufbewahrung & Organizer → Luggage & Bags
-- gelbes-quietschspielzeug-zum-kauen-fur-kleine-637900 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
-- baby-casual-set-cardigan-und-shorts-578176 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- floral-spitzen-top-und-blumenhose-fur-madchen-38314e · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
+- sommerkleid-mit-blumenprint-und-ruschen-067136 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Dresses
+- split-top-kleid-mit-ruschen-und-schnurung-338368 · Damenmode → Apparel & Accessories > Clothing
+- baby-strickanzug-mit-blumenstreifen-langarmig-65fcc4 · Baby & Kinder → Baby & Toddler
+- ostrichleder-3-faches-brillen-case-mit-reissve-631400 · Aufbewahrung & Organizer → Electronics > Communications > Telephony > Mobile & Smart Phone Accessories > Mobile Phone Cases
+- canvas-sneaker-mit-atmungsaktivem-mesh-obermat-192896 · Herrenschuhe → Apparel & Accessories > Shoes
 
