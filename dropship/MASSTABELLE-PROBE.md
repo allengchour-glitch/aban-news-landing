@@ -1,4 +1,4 @@
-# Masstabellen bei CJ — Stichprobe 2026-12-05 00:29 UTC
+# Masstabellen bei CJ — Stichprobe 2026-12-06 00:10 UTC
 
 Werkzeug `automation/masstabelle_probe.py` (nur lesen). CJ-Mode mit Grössen-Option geprüft: **40** · mit Masstabelle (Bild in der CJ-Beschreibung, OCR): **13** · davon schon in unseren Produktbildern: **0**.
 
@@ -6,16 +6,16 @@ Entscheid danach: liegt der Anteil «Tabelle bei CJ, nicht bei uns» hoch, das T
 
 ## Mit Tabelle
 
-- `strapless-wickelkleid-aus-strick-622336` — Strapless Wickelkleid aus Strick · **fehlt bei uns** · https://cf.cjdropshipping.com/1622189617278.png
-- `einarmiges-strickkleid-mit-langen-armeln-100800` — Einarmiges Strickkleid mit langen Ärmeln · **fehlt bei uns** · https://cf.cjdropshipping.com/17213472/2407190835470326200.jpg
-- `leinenhose-damen-baumwoll-leinen-locker-atmungsaktiv-viele-farben` — Leinenhose Damen – Baumwoll-Leinen, locker & atmungsaktiv (viele Farben) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/30/08/27f4b91c-d017-4c05-96cb-6677f4cb0270_trans.jpeg
-- `herren-sommerhemd-monsieur-french-court-style-kurzarm` — Herren-Rüschenhemd «Monsieur» – French Court Style, Langarm · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/30/06/84ca62f7-c3d3-42ac-9ea2-48c0db50dfb8.jpg
+- `leinen-set-lino-weste-weite-hose` — Set «Lino» · Weste + Hose mit geradem Bein · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/08/05/aa4f23d8-ab12-4c7a-945d-59f11be4eefc.jpg?x-oss-process=image/quality,q_100
+- `long-blazer-milano-uni-ohne-knopfe-damen` — Long-Blazer «Milano» · uni, ohne Knöpfe (Damen) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/05/07/54ed122d-3c1b-4ee5-9a76-9e9ba6545183_trans.jpeg
+- `spaghetti-strap-kleid-mit-ruckenoffnung-und-au-529600` — Spaghetti-Strap-Kleid mit Rückenöffnung und Ausschnitt · **fehlt bei uns** · https://cf.cjdropshipping.com/17202240/2407060942110322300.jpg
+- `herren-sommerhemd-lido-stehkragen-kurzarm-leinen-look` — Herren-Sommerhemd «Lido» · Stehkragen, Kurzarm Leinen-Look · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/07/03/8d1661b7-5a01-4aa0-b778-747f5a64c58b_trans.jpeg
+- `ein-schulter-kleid-mit-pailletten-elastischer-534208` — Ein-Schulter-Kleid mit Pailletten, elastischer Taille · **fehlt bei uns** · https://cf.cjdropshipping.com/16994880/1722560623419723776.jpg
 - `floral-sommerkleid-capucine-puffarmel-leicht-luftig-damen` — Floral-Sommerkleid «Capucine» · Puffärmel, leicht & luftig (Damen) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/03/07/acf7bdb2-ff3c-41f4-a49f-24b4f84d9d16_trans.jpeg
-- `boho-resort-set-2-teilig-sommer-kollektion-2026-top-hose` — Boho Resort-Set · 2-teilig (Top & Hose) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/30/08/2b2113fa-677c-4b6d-bafc-710ebe4a9d58_trans.jpeg
-- `herren-henley-shirt-mit-langarm-622500` — Herren-Henley-Shirt mit Langarm · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/02/28/08/76b4cb57-aa82-4d50-a495-81c394f12272_trans.jpeg
-- `tassel-suspendierkleid-einfarbig-007040` — Tassel Suspendierkleid – einfarbig · **fehlt bei uns** · https://cf.cjdropshipping.com/17024256/1734804075939237888.jpg
-- `tragerkleid-einfarbig-niedriger-taillenb-957504` — Trägerkleid – einfarbig, niedriger Taillenb · **fehlt bei uns** · https://cf.cjdropshipping.com/17172864/2406020803540329700.jpg
-- `babykleid-aus-100-baumwolle-8ad3bf` — Babykleid aus 100 % Baumwolle · **fehlt bei uns** · https://cf.cjdropshipping.com/4bfb0f43-8a7a-4218-ab6a-b774d145e1e2.png
-- `schwarzes-satin-maxikleid-mit-ruckenausschnitt-654656` — Schwarzes Satin-Maxikleid mit Rückenausschnitt · **fehlt bei uns** · https://cf.cjdropshipping.com/1612854539824.png
-- `langarm-t-shirt-mit-henley-kragen-aus-baumwoll-601100` — Langarm-T-Shirt mit Henley-Kragen aus Baumwollmischung · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/06/14/08/d0ad58d5-75be-439d-baf0-a2001f44d297.jpg?x-oss-process=image/quality,q_100
-- `herren-hemd-mit-diagonalstreifen-609200` — Herren-Hemd mit Diagonalstreifen · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/04/04/03/4bce10c0-49ca-4434-a61c-3f7bf4edab51_trans.jpeg
+- `gruner-hahnentrittmuster-cardigan-639800` — Grüner Hahnentrittmuster Cardigan · **fehlt bei uns** · https://cf.cjdropshipping.com/quick/product/0dc3c44c-779c-4702-9cf2-c5892f74ad92.jpg
+- `rundhalsausschnitt-waffel-pullover-fur-herren-622500` — Rundhalsausschnitt Waffel-Pullover für Herren · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2025/08/14/12/a8ed380b-7a27-44d1-8111-c41961ec7887_trans.jpeg
+- `sommerliches-enges-armelloses-kleid-613120` — Sommerliches enges ärmelloses Kleid · **fehlt bei uns** · https://cf.cjdropshipping.com/17146944/2405030900360329500.jpg
+- `jumpsuit-mit-blazer-kragen-damen-chic-uni-sommer-2026` — Jumpsuit mit Blazer-Kragen · Damen, chic & uni · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/06/01/02/4a4e11cc-a7e2-4e88-bc8d-53db2212490e_trans.jpeg
+- `herren-business-poloshirt-gestrickte-ice-silk-kuhlend-m-3xl-2-farben` — Herren Business-Poloshirt – gestrickte Ice-Silk, kühlend (M–3XL, 2 Farben) · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/30/08/fcfe17fb-3137-4d34-98c1-71cbed3f597d.jpeg?x-oss-process=image/quality,q_100
+- `babykleid-aus-100-baumwolle-lange-armel-907904` — Babykleid aus 100 % Baumwolle, lange Ärmel · **fehlt bei uns** · https://cf.cjdropshipping.com/3490bb5b-b9e5-4256-92a5-d3e31bfef96b.png
+- `etuikleid-lumea-cut-out-sheath` — Etuikleid «Lumea» – Cut-Out Sheath · **fehlt bei uns** · https://oss-cf.cjdropshipping.com/product/2026/05/31/01/7b85e7b2-13ca-4fb6-bc65-e21512bbc602_trans.jpeg
