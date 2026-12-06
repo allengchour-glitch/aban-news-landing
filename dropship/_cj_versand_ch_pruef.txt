@@ -14949,3 +14949,12 @@ leichter-linen-blazer-fur-herren-612400	2606180253361613000	16	12.63	ok	landesei
 hochfunktionale-rfid-sicherheitsbrieftasche-fu-629100	2509181117391629400	16	5.72	ok	landeseite
 gurtel-schnalle-mit-leuchtschorpion-603100	2607160140581603900	16	5.73	ok	landeseite
 manner-geldborse-pu-twill-628100	2509181045161628400	16	5.89	ok	landeseite
+kurze-hangematte-629900	2607151219221621000	16	31.17	ok	landeseite
+einfache-handtasche-fur-herren-624900	2509171208021625100	16	6.96	ok	landeseite
+weite-outdoor-jacke-mit-hut-639100	2606140838121639900	16	13.56	ok	landeseite
+manner-geldborse-mit-mehreren-fachern-602000	2509100836201602300	16	8.68	ok	landeseite
+taktische-weste-fur-herren-625700	2606131211191626600	16	29.20	ok	landeseite
+herren-business-casual-klappentasche-601200	2509100714331601500	16	7.58	ok	landeseite
+einfache-denimjacke-605900	2606120340031606600	16	13.16	ok	landeseite
+mannlicher-leder-clutch-mit-zahlencode-schloss-617100	2508261016201617300	16	11.00	ok	landeseite
+punktierter-anzugjacke-fur-herren-615300	2606080545441615900	16	11.80	ok	landeseite
