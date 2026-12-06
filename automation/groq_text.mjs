@@ -17,8 +17,16 @@ import { floskelZaehler, VERBOTEN, beginntMitDies } from './cj_copy_prompt.mjs';
 import { erfundeneZahlen, quelleAusPrompt, zahlenHinweis } from './lib/zahlen_wache.mjs';
 // 26.11.2026: alle fünf Schlüssel (KEY4/KEY5 lagen ungenutzt im Env). Gemessen: je Schlüssel 8'000 Tokens/Minute und
 // ~1'000 Anfragen/Tag je Modell — 4 parallele Runner sprengten mit 3 Schlüsseln die Minutengrenze → «skip(gemini)», CJ-Punkte verloren.
-const KEYS = [...new Set([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
-  process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5].map(s => (s || '').trim()).filter(Boolean))];
+// 06.12.2026 MEHR SCHLÜSSEL (Betreiber «habe doch mehrere groq api»): Plätze 1–5 wie bisher (GROQ_API_KEY, …2, …3 [Alias GROQ_API_KEY_3], …4, …5), dazu GROQ_API_KEY6 … GROQ_API_KEY20
+// (der Platz ist die Zahl; Alias GROQ_API_KEY_6 …) und die Sammelvariable GROQ_API_KEYS_EXTRA (Schlüssel durch Komma, Semikolon, Leerzeichen oder Zeilenumbruch getrennt; Plätze 21, 22, …).
+// ⚠️ Ein Limit gilt je ORGANISATION (= Groq-Konto) und Modell, nicht je Schlüssel (GEMESSEN 06.12.: Schlüssel 1, 2, 4, 5 teilen EINEN Zähler, 3 ist die zweite Organisation) — nur Schlüssel
+// aus ANDEREN Groq-Konten bringen mehr Kontingent; weitere Schlüssel desselben Kontos kosten nur Anfragen. Die Organisation eines Zusatzschlüssels lernt der Code aus dem ersten 429-Text
+// (orgLernen: höchstens ein verlorener Versuch je Schlüssel, Modell und Prozess); GROQ_ORG_GRUPPEN («1,2,4,5|3|6|7,8», Zahlen = Plätze) sagt Gruppen vorab, auch für Plätze über 5.
+const envKey = (n) => (process.env[n] || '').trim();
+const PLAETZE = [envKey('GROQ_API_KEY'), envKey('GROQ_API_KEY2'), envKey('GROQ_API_KEY3') || envKey('GROQ_API_KEY_3'), envKey('GROQ_API_KEY4'), envKey('GROQ_API_KEY5')];
+for (let n = 6; n <= 20; n++) PLAETZE.push(envKey('GROQ_API_KEY' + n) || envKey('GROQ_API_KEY_' + n));
+PLAETZE.push(...String(process.env.GROQ_API_KEYS_EXTRA || '').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean));
+const KEYS = [...new Set(PLAETZE.filter(Boolean))];
 
 // 01.12.2026 VORRANG-RESERVE (Gegenstück zu zweitmodell.reserviert, 05.10.): qwen/qwen3.8-27b ist das BILDMODELL der Social-Jury und des
 // Bestell-Bildvergleichs (Python). Sein Tageskontingent (200'000 Tokens je Organisation) auf dem Reserve-Schlüssel (Standard Nr. 3 = eigene
@@ -27,8 +35,7 @@ const KEYS = [...new Set([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, p
 // (GEMESSEN 01.12. 20:20–21:02 UTC; Schlüssel 1+2+4+5 sind eine Organisation, 3 die zweite).
 export const RESERVE_MODELL = (process.env.GROQ_MODELL_BILD || 'qwen/qwen3.8-27b').trim();
 const RESERVE_NR = Number(process.env.GROQ_RESERVE_SCHLUESSEL || 3);
-const RESERVE_KEY = ([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
-  process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5][RESERVE_NR - 1] || '').trim();
+const RESERVE_KEY = (PLAETZE[RESERVE_NR - 1] || '').trim();
 // true = dieses Modell auf diesem Schlüssel ist für Vorrang-Aufrufer reserviert und hier tabu (GROQ_VORRANG=1 hebt es für Vorrang-Läufe auf).
 export function reserviert(model, key) {
   return !!RESERVE_KEY && key === RESERVE_KEY && model === RESERVE_MODELL && process.env.GROQ_VORRANG !== '1';
@@ -146,10 +153,8 @@ export function dauerSek(s) {
 // 3 = die zweite. Per GROQ_ORG_GRUPPEN überschreibbar («1,2,4,5|3»; leer = keine Vorgabe, dann gilt nur, was aus den 429-Texten gelernt wurde — jede neue
 // Prozess-Runde probiert dann einmal jeden Schlüssel). Nach einem Schlüsseltausch die Vorgabe prüfen: widerspricht ein 429-Text ihr (gleiche Gruppe, aber
 // verschiedene Organisation — oder umgekehrt), gilt sie für den Rest des Prozesses nicht mehr.
-const PLAETZE = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
-  process.env.GROQ_API_KEY4, process.env.GROQ_API_KEY5].map(s => (s || '').trim());
-const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»)
-(process.env.GROQ_ORG_GRUPPEN ?? '1,2,4,5|3').split('|').forEach((g, i) => g.split(',').map(s => Number(s.trim())).forEach(nr => { if (nr >= 1 && nr <= 5 && PLAETZE[nr - 1]) ORG_VORGABE.set(PLAETZE[nr - 1], 'g' + i); }));
+const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»); Plätze über 5 nur, wenn GROQ_ORG_GRUPPEN sie nennt — sonst lernt der Code ihre Organisation aus dem ersten 429-Text
+(process.env.GROQ_ORG_GRUPPEN ?? '1,2,4,5|3').split('|').forEach((g, i) => g.split(',').map(s => Number(s.trim())).forEach(nr => { if (nr >= 1 && PLAETZE[nr - 1]) ORG_VORGABE.set(PLAETZE[nr - 1], 'g' + i); }));
 let vorgabeGilt = true;
 const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`»)
 function orgVon(key) { return (vorgabeGilt && ORG_VORGABE.get(key)) || orgGelernt.get(key) || null; }
