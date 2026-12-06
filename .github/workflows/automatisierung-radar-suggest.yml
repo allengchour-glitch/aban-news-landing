@@ -10,6 +10,9 @@ on:
     # - cron: '23 5 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   suggest:
     name: Neue Tool-Kandidaten vorschlagen

@@ -8,6 +8,9 @@ on:
       - 'foerder-radar/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Generate funding directory

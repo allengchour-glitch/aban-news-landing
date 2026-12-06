@@ -20,6 +20,13 @@ on:
         required: false
         default: '1'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: bestseller-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

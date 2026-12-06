@@ -90,6 +90,8 @@ jobs:
 
       - name: Custom-Domain + DNS verknüpfen
         if: ${{ inputs.attach_domain }}
+        env:
+          RADAR: ${{ inputs.radar }}
         run: |
-          python3 tools/cf_pages_setup.py "${{ inputs.radar }}" \
+          python3 tools/cf_pages_setup.py "$RADAR" \
             --mode direct --no-project --no-deploy
