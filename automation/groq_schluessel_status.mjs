@@ -111,18 +111,21 @@ export function gueltigFaellig(plan, karte, { alle = false, jetzt = Date.now() }
     return alter >= (e.kennung in karte.ungueltig ? GUELTIG_UNGUELTIG_SEK : GUELTIG_TAG_SEK);
   }).map(e => e.platz);
 }
-export async function gueltigkeitPruefen({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch, jetzt = Date.now()) {
-  const aenderung = { ungueltig: {}, gueltig: [], gecheckt: {} };
-  const berichte = [];
+// Jedes Ergebnis wird SOFORT in die Karte geschrieben (der Aufseher ruft das mit `timeout 40` auf: würde erst am Ende gespeichert, ginge bei langsamer Schnittstelle jede Prüfung mit verloren und käme nie fertig),
+// und eine Zeitgrenze (maxMs, Vorgabe 25 s) lässt die übrigen Schlüssel für den nächsten Lauf stehen — mindestens ein Schlüssel je Lauf wird geprüft.
+export async function gueltigkeitPruefen({ plaetze, kennungVon, kartenDatei }, welche, fetchFn = globalThis.fetch, jetzt = Date.now(), maxMs = 25000) {
+  const berichte = [], ende = Date.now() + maxMs;
   for (const { platz, key } of plaetze) {
     if (!welche.includes(platz)) continue;
+    if (berichte.length && Date.now() > ende) break;
     const k = kennungVon(key), r = await gueltigkeit(key, fetchFn);
+    const aenderung = { ungueltig: {}, gueltig: [], gecheckt: {} };
     // keine Aussage (Netz, 5xx, 403): bald wieder fragen (in ~1 h), nicht erst morgen
     aenderung.gecheckt[k] = (r.gueltig || r.ungueltig) ? jetzt : jetzt - (GUELTIG_TAG_SEK - GUELTIG_UNGUELTIG_SEK) * 1000;
     if (r.gueltig) aenderung.gueltig.push(k); else if (r.ungueltig) aenderung.ungueltig[k] = jetzt;
+    karteMischen(kartenDatei, aenderung);
     berichte.push({ platz, gueltig: !!r.gueltig, ungueltig: !!r.ungueltig, gesperrt: !!r.gesperrt, lokal: !!r.lokal, fehler: r.fehler || null });
   }
-  if (berichte.length) karteMischen(kartenDatei, aenderung);
   return berichte;
 }
 
@@ -307,6 +310,13 @@ async function selbsttest() {
   pruefe('Gültigkeit: gecheckt gesetzt — mit Aussage «jetzt», ohne Aussage (503) in ~1 h wieder fällig', [kG.gecheckt[sidG('kA-GEHEIM')], kG.gecheckt[sidG('kD-GEHEIM')] === T0 - 23 * 3600e3], [T0, true]);
   pruefe('Gültigkeit: die Ampelzeile zeigt ⚠️ für die ungültigen Plätze 1, 3, 5 (Konto bleibt gezählt, wo bekannt)', zeileAus(planBauen(plG, kG, sidG)).startsWith('⚠️ GROQ-SCHLÜSSEL: Platz 1,3,5 ungültig oder gesperrt'), true);
   pruefe('Gültigkeit: kein Schlüsseltext in Datei oder Bericht', [/GEHEIM/.test(rohG), /GEHEIM|gsk_x/.test(JSON.stringify(gb))], [false, false]);
+  // Zeitgrenze: eine langsame Schnittstelle (40 ms je Schlüssel, Grenze 50 ms) prüft nicht alle fünf; was geprüft wurde, steht in der Karte, der Rest bleibt fällig; mindestens EIN Schlüssel je Lauf
+  const datei3 = path.join(dir2, 'karte3.json'), langsam = async () => { await new Promise(r => setTimeout(r, 40)); return { status: 200, text: async () => '{}' }; };
+  const gz = await gueltigkeitPruefen({ plaetze: plG, kennungVon: sidG, kartenDatei: datei3 }, [1, 2, 3, 4, 5], langsam, T0, 50);
+  const kz = karteLesen(datei3), geprueft = Object.keys(kz.gecheckt).length;
+  pruefe('Gültigkeit mit Zeitgrenze: weniger als alle fünf, mindestens einer, jeder Bericht steht in der Karte', [gz.length < 5, gz.length >= 1, geprueft === gz.length], [true, true, true]);
+  const g0 = await gueltigkeitPruefen({ plaetze: plG, kennungVon: sidG, kartenDatei: path.join(dir2, 'karte4.json') }, [1, 2], langsam, T0, -1000);
+  pruefe('Gültigkeit: Zeitgrenze schon überschritten → trotzdem EIN Schlüssel', g0.length, 1);
   fs.rmSync(dir2, { recursive: true, force: true });
   fs.rmSync(dir, { recursive: true, force: true });
 
@@ -323,6 +333,8 @@ const MUTATIONEN = [
   ['Als ungültig Markierte werden nicht stündlich neu geprüft', 'return alter >= (e.kennung in karte.ungueltig ? GUELTIG_UNGUELTIG_SEK : GUELTIG_TAG_SEK);', 'return alter >= GUELTIG_TAG_SEK;'],
   ['tägliche Prüfung wird nie fällig', 'const GUELTIG_TAG_SEK = 86400, GUELTIG_UNGUELTIG_SEK = 3600;', 'const GUELTIG_TAG_SEK = 86400 * 3650, GUELTIG_UNGUELTIG_SEK = 3600;'],
   ['wieder gültiger Schlüssel wird nicht geheilt', 'if (r.gueltig) aenderung.gueltig.push(k); else if (r.ungueltig) aenderung.ungueltig[k] = jetzt;', 'if (r.ungueltig) aenderung.ungueltig[k] = jetzt;'],
+  ['Zeitgrenze der Gültigkeitsprüfung fehlt', 'if (berichte.length && Date.now() > ende) break;', ''],
+  ['Zeitgrenze lässt keinen Schlüssel zu', 'if (berichte.length && Date.now() > ende) break;', 'if (Date.now() > ende) break;'],
   ['«keine Aussage» wird einen Tag lang nicht erneut gefragt', 'aenderung.gecheckt[k] = (r.gueltig || r.ungueltig) ? jetzt : jetzt - (GUELTIG_TAG_SEK - GUELTIG_UNGUELTIG_SEK) * 1000;', 'aenderung.gecheckt[k] = jetzt;'],
   ['Reserve-Platz ohne Schlüssel ohne ⚠️', "return (p.ungueltig.length || reserveLeer ? '⚠️ ' : '')", "return (p.ungueltig.length ? '⚠️ ' : '')"],
   ['Reserve-Hinweis fehlt in der Zeile', 'if (reserveLeer) teile.push(', 'if (false) teile.push('],
