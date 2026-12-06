@@ -96,3 +96,5 @@
 2026-12-06T22:40:53Z	up167min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-06T23:02:52Z	up189min	DAUERZUSTAND	min1971	med1986	max1996	von2000	frei	4Skripte	auswahl_nachruesten,cj_fulfill_runner,such_boost,website_hygiene_runner	aufseher
 2026-12-06T23:12:37Z	up199min	DAUERZUSTAND	min1974	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	--help
+2026-12-06T23:21:11Z	up208min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	3Skripte	cj_category_fill,cj_fulfill_runner,website_hygiene_runner	-
+2026-12-06T23:22:37Z	up209min	DAUERZUSTAND	min1827	med1999	max1999	von2000	frei	3Skripte	cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher

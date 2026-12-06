@@ -1,0 +1,13 @@
+{
+ "geschrieben_utc": "2026-12-06T23:20:49Z",
+ "sha256_de": "f41d0522caa69bca8b0a604e1056a5de7fbd540e9b45d4e8ca1554436e9fcef0",
+ "zeichen_de": 24277,
+ "rest_pruefsumme_gleich": true,
+ "byte_gleich_zum_plan": true,
+ "sha256_fr": "18e0e18e1bf98925e4ae1f4a56cf25bf2ba719974a2458052152f7c3ed2e8edc",
+ "zeichen_fr": 22856,
+ "fr_geschrieben_utc": "2026-12-06T23:22:28Z",
+ "fr_outdated": false,
+ "andere_policies_unveraendert": true,
+ "en_it_unveroeffentlicht_unberuehrt": true
+}

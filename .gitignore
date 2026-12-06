@@ -59,3 +59,6 @@ printful_key.txt
 # Lauf waeren das rund 1,7 GB im Jahr in einem oeffentlichen Repo. Die Slides sind die Quelle.
 social/tiktok/**/*.mp4
 dropship/pod/_DRUCK_1024/
+
+# Rechtstext-Sicherungen (06.12.2026): enthalten Kontaktdaten des Betreibers, der Rückweg steht in aenderung.diff
+dropship/alle-aufgaben-0612/datenschutz_kontaktabsatz/vorher*.html

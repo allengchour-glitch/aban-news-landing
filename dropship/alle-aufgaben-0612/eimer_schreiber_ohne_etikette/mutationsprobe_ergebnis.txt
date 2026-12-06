@@ -1,0 +1,17 @@
+BASIS (unveraenderte Kopie): Exit 0, 0 FEHL 
+TOT    M01 Etikette: Boden-Vergleich >= -> >: Exit 1, 3 FEHL-Zeilen 
+TOT    M02 Etikette: Deckel min -> max: Exit 1, 11 FEHL-Zeilen 
+TOT    M03 Etikette: Mindestwartezeit max -> min: Exit 1, 11 FEHL-Zeilen 
+TOT    M04 Etikette: rate<=0 -> rate<0 (Teilung durch 0): Exit 1, 0 FEHL-Zeilen ZeroDivisionError: float division by zero
+TOT    M05 Etikette: Nicht-dict-Schutz entfernt: Exit 1, 0 FEHL-Zeilen AttributeError: 'NoneType' object has no attribute 'get'
+TOT    M06 Etikette: Ziel 1000 -> 700: Exit 1, 9 FEHL-Zeilen 
+TOT    M07 snippet: nachlauf-Zeile entfernt: Exit 1, 6 FEHL-Zeilen 
+TOT    M08 snippet: nachlauf auch im THROTTLED-Zweig: Exit 1, 3 FEHL-Zeilen 
+TOT    M09 snippet: Rueckfall-Import wirft statt no-op: Exit 1, 2 FEHL-Zeilen 
+TOT    M10 ch_lager_profil.gql: nachlauf entfernt: Exit 1, 2 FEHL-Zeilen 
+TOT    M11 seo_autopilot.gql: nachlauf entfernt: Exit 1, 2 FEHL-Zeilen 
+TOT    M12 lux_assistent._gql: anderer Helfer: Exit 1, 3 FEHL-Zeilen 
+TOT    M13 headless_spiegel: eigener gql statt lux: Exit 1, 2 FEHL-Zeilen 
+TOT    M14 produkttyp_vereinheitlichen: anderer gql: Exit 1, 2 FEHL-Zeilen 
+
+MUTATIONSPROBE: 14 von 14 Mutanten erkannt

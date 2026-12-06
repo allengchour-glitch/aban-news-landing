@@ -102,6 +102,14 @@ def t_nachpruefung_schlaegt_aus(m):
     assert not m.pruefe_nachher(DE_ALT, DE_NEU.replace("Telefon: 000 000 00 00", "Telefon: 111 111 11 11"), r), "geänderte andere Telefonzeile übersehen"
 
 
+def t_befund(m):
+    assert m.befund(DE_ALT, FR_ALT) == ["DE: leere Angabe «unter ,»", "DE: Ort klein («3123 belp»)", "FR: leere Angabe «au ,»"], "alter Text muss alle drei Funde melden"
+    assert m.befund(DE_NEU, FR_NEU) == [], "behobener Text darf nichts melden"
+    ok_listen = KOPF + "<p>Wir geben Name, Lieferadresse, Telefonnummer, bestellte Artikel weiter. Kontakt unter dem Titel, siehe oben. Belp.</p>"
+    assert m.befund(ok_listen, "<p>Nous livrons au Liechtenstein, en Suisse.</p>") == [], "Köder: harmlose Kommas dürfen nicht anschlagen"
+    assert m.befund(None, None) == [], "fehlende Übersetzung ist kein Fund"
+
+
 def t_echt(m):
     pfad = os.environ.get("KS_ECHT") or os.path.join(HIER, "vorher.html")
     if not os.path.exists(pfad):
@@ -115,15 +123,17 @@ def t_echt(m):
 
 # ───────────────────────────── Schreibweg gegen Attrappen-Laden
 class Laden:
-    def __init__(self, de, fr=None, normal=None, dazwischen=False, fehler=False):
+    def __init__(self, de, fr=None, normal=None, dazwischen=False, fehler=False, normal_fr=None, dazwischen_fr=False):
         self.de, self.fr, self.normal, self.dazwischen, self.fehler = de, fr, normal, dazwischen, fehler
-        self.liest, self.schreibt = 0, []
+        self.normal_fr, self.dazwischen_fr = normal_fr, dazwischen_fr
+        self.liest, self.schreibt, self.schreibt_fr = 0, [], []
 
     def lesen(self):
         self.liest += 1
         de = self.de + "<!--fremd-->" if (self.dazwischen and self.liest >= 2) else self.de
+        fr = self.fr + "<!--fremd-->" if (self.dazwischen_fr and self.fr is not None and self.liest >= 2) else self.fr
         return {"city": "belp", "id": "gid://shopify/ShopPolicy/1", "de": de, "updatedAt": "t", "digest": sha(de), "quelle_gleich": True,
-                "fr": self.fr, "fr_outdated": False, "andere": {}}
+                "fr": fr, "fr_outdated": False, "andere": {}}
 
     def gql(self):
         def f(q, v=None):
@@ -134,16 +144,28 @@ class Laden:
                     return {"shopPolicyUpdate": {"shopPolicy": None, "userErrors": [{"field": ["body"], "code": "X", "message": "kaputt"}]}}
                 self.de = self.normal(body) if self.normal else body
                 return {"shopPolicyUpdate": {"shopPolicy": {}, "userErrors": []}}
+            if "translationsRegister" in q:
+                wert = v["t"][0]["value"]
+                self.schreibt_fr.append(wert)
+                self.fr = self.normal_fr(wert) if self.normal_fr else wert
+                return {"translationsRegister": {"translations": [], "userErrors": []}}
             raise AssertionError("unerwartete Anfrage " + q[:40])
         return f
 
 
-def schritt(m, laden, scharf=True, erwarte=None):
-    """Führt schritt_de gegen den Attrappen-Laden aus; Dateien nur im Wegwerf-Ordner. -> (Ausnahme|None, Ordnerinhalt)"""
+@contextlib.contextmanager
+def umgebung(m, laden):
+    """Netz und Dateiort des Werkzeugs durch Attrappe + Wegwerf-Ordner ersetzen."""
     with tempfile.TemporaryDirectory() as td:
         m.HIER = td
         m.lesen = laden.lesen
         m._gql = laden.gql
+        yield td
+
+
+def schritt(m, laden, scharf=True, erwarte=None):
+    """Führt schritt_de gegen den Attrappen-Laden aus; Dateien nur im Wegwerf-Ordner. -> (Ausnahme|None, Ordnerinhalt)"""
+    with umgebung(m, laden) as td:
         try:
             m.schritt_de(laden.lesen(), scharf, erwarte)
             ex = None
@@ -197,8 +219,56 @@ def s_schon_erledigt(m):
     assert ex is None and l.schreibt == []
 
 
+def f_glatt(m):
+    l = Laden(DE_NEU, fr=FR_ALT)
+    with umgebung(m, l) as td:
+        m.schritt_fr(l.lesen(), True, None)
+        assert l.fr == FR_NEU and len(l.schreibt_fr) == 1 and "vorher.fr.html" in os.listdir(td)
+    assert l.schreibt == [], "der FR-Schritt darf die deutsche Richtlinie nicht anfassen"
+
+
+def f_fremdschreiber(m):
+    l = Laden(DE_NEU, fr=FR_ALT, dazwischen_fr=True)
+    with umgebung(m, l):
+        erwarte_abbruch(m, m.schritt_fr, l.lesen(), True, None)
+    assert l.schreibt_fr == []
+
+
+def f_normalisierung_zurueck(m):
+    l = Laden(DE_NEU, fr=FR_ALT, normal_fr=lambda b: b.replace("Contact", "Kontakt"))
+    with umgebung(m, l):
+        erwarte_abbruch(m, m.schritt_fr, l.lesen(), True, None)
+    assert len(l.schreibt_fr) == 2 and l.schreibt_fr[1] == FR_ALT, "Sicherung muss als zweite Schreibung ankommen"
+
+
+def f_trocken(m):
+    l = Laden(DE_NEU, fr=FR_ALT)
+    with umgebung(m, l) as td:
+        m.schritt_fr(l.lesen(), False, None)
+        assert l.schreibt_fr == [] and os.listdir(td) == []
+
+
+def z_zurueck_glatt(m):
+    l = Laden(DE_ALT)
+    with umgebung(m, l):
+        m.schritt_de(l.lesen(), True, None)
+        assert l.de == DE_NEU
+        m.zurueck(False)
+        assert l.de == DE_ALT, "der Rückweg muss die Sicherung zurückspielen"
+
+
+def z_zurueck_fremd(m):
+    l = Laden(DE_ALT)
+    with umgebung(m, l):
+        m.schritt_de(l.lesen(), True, None)
+        l.de = DE_NEU + "<!--fremd-->"  # jemand anderes hat nach uns geschrieben
+        erwarte_abbruch(m, m.zurueck, False)
+    assert l.de.endswith("<!--fremd-->") and len(l.schreibt) == 1, "fremder Stand darf nicht überschrieben werden"
+
+
 TESTS = [t_positiv, t_idempotent, t_koeder_doppelt, t_koeder_fehlt, t_koeder_nummer_schon_da, t_koeder_alt_und_neu, t_teilzustand,
-         t_nachpruefung_schlaegt_aus, t_echt, s_glatt, s_trocken, s_normalisierung_zurueck, s_fremdschreiber, s_erwarte_sha, s_user_errors, s_schon_erledigt]
+         t_nachpruefung_schlaegt_aus, t_befund, t_echt, s_glatt, s_trocken, s_normalisierung_zurueck, s_fremdschreiber, s_erwarte_sha, s_user_errors, s_schon_erledigt,
+         f_glatt, f_fremdschreiber, f_normalisierung_zurueck, f_trocken, z_zurueck_glatt, z_zurueck_fremd]
 
 # (Name, alter Quelltext, neuer Quelltext) — jede Mutante entfernt EINE Schutzbedingung; mindestens ein Test muss ausschlagen
 MUTANTEN = [
@@ -214,6 +284,12 @@ MUTANTEN = [
      'pass\n        raise Abbruch("DE: Rücklesen weicht ab'),
     ("M10 Trockenlauf schreibt trotzdem", "    if not scharf:\n        print(\"DE: TROCKEN", "    if False:\n        print(\"DE: TROCKEN"),
     ("M11 erwartete Prüfsumme wird ignoriert", "if erwarte_sha and sha(z[\"de\"]) != erwarte_sha:", "if False:"),
+    ("M13 FR: Fremdschreiber-Kontrolle weg", 'if frisch["fr"] != z["fr"]:', "if False:"),
+    ("M14 FR: Rücklese-Abweichung ohne Folge", "    if not ok:\n        print(\"FR: ABWEICHUNG", "    if False:\n        print(\"FR: ABWEICHUNG"),
+    ("M15 FR: Trockenlauf schreibt trotzdem", "    if not scharf:\n        print(\"FR: TROCKEN", "    if False:\n        print(\"FR: TROCKEN"),
+    ("M16 Rückweg überschreibt fremden Stand", "if sha(z[\"de\"]) != erwartet:", "if False:"),
+    ("M17 Befund übersieht klein geschriebenes «belp»", 'r"3123 belp"', 'r"3123 belpX"'),
+    ("M18 Befund übersieht leere FR-Angabe", 'r"\\bau\\s*,"', 'r"\\bauX\\s*,"'),
     ("M12 userErrors werden ignoriert", "if r[\"userErrors\"]:\n        raise Abbruch(f\"DE: userErrors", "if False:\n        raise Abbruch(f\"DE: userErrors"),
 ]
 

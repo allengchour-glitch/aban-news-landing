@@ -15020,3 +15020,6 @@ holz-armbanduhr-classic-603100	2607151441481603800	7	6.28	ok	landeseite
 holz-quartz-armband-627100	2607151431331627700	7	6.64	ok	landeseite
 t84-holzquarz-armbanduhr-sportlich-dekorativ-625700	2607151428411626300	7	6.64	ok	landeseite
 holz-armbanduhr-quarz-dekoration-608900	2607151423091609600	7	6.64	ok	landeseite
+rotes-polka-punkt-kleid-637300	2607160331141638000	16	8.54	ok	landeseite
+holzzeigerstil-quarzuhr-armband-613500	2607151403111614200	7	5.66	ok	landeseite
+holzarbanduhr-sport-627100	2607151217461628000	7	6.64	ok	landeseite

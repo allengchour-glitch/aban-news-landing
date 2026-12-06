@@ -15,6 +15,7 @@ Jede «alt»-Zeichenfolge muss GENAU EINMAL vorkommen, sonst Abbruch (nichts ges
   python3 kontaktabsatz_streichen.py                 # Trockenlauf: zeigt Änderung + Prüfsummen, schreibt NICHTS
   python3 kontaktabsatz_streichen.py --scharf [--erwarte-sha <sha256 der DE-Fassung>] [--fr]
   python3 kontaktabsatz_streichen.py --zurueck [--fr] # Sicherung zurückspielen, nur wenn der Live-Text noch der geschriebene ist (Prüfsumme)
+  python3 kontaktabsatz_streichen.py --pruefen       # nur lesen, EINE Zeile «DATENSCHUTZ-KONTAKT: …» (Wächter; Exit 0 immer, bei Fehler «unklar»)
 
 Schreiben: Shopify-GraphQL shopPolicyUpdate (DE, Scope write_legal_policies) bzw. translationsRegister (FR); gql aus automation/kaufwille_zeile.py
 (Eimer-Etikette nach jeder Antwort). Sicherung: vorher.html / vorher.fr.html / vorher.meta.json (live gelesen, byte-genau, ohne Secrets).
@@ -23,6 +24,7 @@ import difflib
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
@@ -84,6 +86,19 @@ def pruefe_nachher(vorher, nachher, regeln):
     if len(nachher) - len(vorher) != delta:
         return False
     return rest_pruefsumme(vorher, regeln) == rest_pruefsumme(nachher, regeln)
+
+
+BEFUND_MUSTER = [
+    ("de", re.compile(r"unter\s*,"), "DE: leere Angabe «unter ,»"),
+    ("de", re.compile(r"3123 belp"), "DE: Ort klein («3123 belp»)"),
+    ("fr", re.compile(r"\bau\s*,"), "FR: leere Angabe «au ,»"),
+]
+
+
+def befund(de, fr):
+    """Reine Funktion, nur Lesen: Liste der Probleme im Kontaktsatz (leer = in Ordnung)."""
+    texte = {"de": de or "", "fr": fr or ""}
+    return [text for sprache, muster, text in BEFUND_MUSTER if muster.search(texte[sprache])]
 
 
 # ───────────────────────────── Shopify (nur hier Netz)
@@ -261,6 +276,15 @@ def main(argv):
     mit_fr = "--fr" in argv
     def opt(name):
         return argv[argv.index(name) + 1] if name in argv else None
+    if "--pruefen" in argv:
+        try:
+            z = lesen()
+            p = befund(z["de"], z["fr"])
+            print("DATENSCHUTZ-KONTAKT: " + ("ok (Kontaktsatz DE+FR ohne leere Angabe, «Belp» gross)" if not p else
+                  "⚠️ " + "; ".join(p) + " — Behebung: python3 dropship/alle-aufgaben-0612/datenschutz_kontaktabsatz/kontaktabsatz_streichen.py --scharf --fr"))
+        except Exception as e:  # noqa: BLE001  (Regel: bei Fehler «unklar», nie «ok»)
+            print(f"DATENSCHUTZ-KONTAKT: unklar ({type(e).__name__}: {str(e)[:80]})")
+        return 0
     try:
         if "--zurueck" in argv:
             zurueck(mit_fr)

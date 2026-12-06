@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from eimer_etikette import nachlauf, bilanz
 import pytesseract
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KANDIDATEN = os.environ.get("HEIL_KANDIDATEN", "").strip().lower()     # "" = Haut/Nagel + Google-Liste · "wearable"
@@ -135,12 +135,120 @@ def lies_roh(url):
     return re.sub(r"[^a-z]", "", t.lower())
 
 
-def treffer(woerter, roh=""):
+# ---------------------------------------------------------------------------------------------------------------
+# 06.12.2026 — MESS-/GESUNDHEITSVERSPRECHEN (Anlass, Stufen hart/weich und Lesart: siehe Kopf des Moduls)
+# ---------------------------------------------------------------------------------------------------------------
+MESS_TEILE_HART = [r"medical[\s-]+(?:level|grade|standard)", r"ecg", r"ekg", r"electrocardiogram",
+                   r"blood[\s-]+(?:pressure|sugar|glucose)", r"uric[\s-]+acid", r"mm[\s-]?hg"]   # mmHg = Blutdruck-Einheit
+MESS_TEILE_WEICH = [r"sp[o0][2z₂]", r"blood[\s-]+oxygen", r"oxygen[\s-]+saturation"]
+# Stämme für den Buchstabenbrei (zwischen den Wörtern steht ein Rauschzeichen oder gar nichts). Stamm → Anzeigename,
+# damit «medical level» und «medicallevel» im Ledger EIN Wort ergeben.
+STAMM_HART = {"medicallevel": "medical level", "medicalgrade": "medical grade", "medicalstandard": "medical standard",
+              "bloodpressure": "blood pressure", "bloodsugar": "blood sugar", "bloodglucose": "blood glucose",
+              "uricacid": "uric acid", "electrocardiogram": "electrocardiogram"}
+STAMM_WEICH = {"bloodoxygen": "blood oxygen", "oxygensaturation": "oxygen saturation"}
+# Paare: «Blood» steht in einer Blase, «pressure» in der Beschriftung daneben — die OCR liest kleine Blasen-Beschriftung oft
+# zerrissen («Blood» … «109/083» … «Pressure»; gemessen am Blutdruck-Bild des Smart-Armbands: «Blood pressure» wird nie als
+# Wortfolge gelesen). Beide Wörter in EINER Lesung = Treffer, aber unter eigenem Namen «blood+pressure», damit der Bericht
+# zeigt, dass es ein Paar-Treffer ist. Fehlalarm kostet nur eine Umsortierung, ein übersehenes Versprechen bleibt im Hauptbild.
+PAAR_HART = [("pressure", "blood+pressure"), ("sugar", "blood+sugar"), ("glucose", "blood+glucose")]
+PAAR_WEICH = [("oxyge", "blood+oxygen")]        # «oxyge» fängt das abgeschnittene «oxyge!» der kleinen Beschriftung
+# Weich = Wellness-Funktion (im TEXT erlaubt, `wearable_messversprechen.py`). Standard AN, wie beauftragt; =0 nimmt sie heraus.
+MESS_WEICH = os.environ.get("HEIL_MESS_WEICH", "1") != "0"
+WEICH_LABELS = {"spo2", "blood oxygen", "oxygen saturation", "blood+oxygen"}
+
+
+def _baue_mess(teile):
+    return re.compile(r"\b(?:" + "|".join(teile) + r")\b", re.I) if teile else None
+
+
+def _baue_stamm(stamm_label):
+    return re.compile("(" + "|".join(stamm_label) + ")", re.I) if stamm_label else None
+
+
+def konfiguriere_mess(weich):
+    """Baut die Mess-Muster neu (weich = SpO2/Blutsauerstoff zählen mit). Beim Import mit HEIL_MESS_WEICH; der Selbsttest ruft es auch."""
+    global MESS_WEICH, MESS, STAMM_LABEL, STAEMME_MESS
+    MESS_WEICH = bool(weich)
+    MESS = _baue_mess(MESS_TEILE_HART + (MESS_TEILE_WEICH if MESS_WEICH else []))
+    STAMM_LABEL = dict(STAMM_HART, **(STAMM_WEICH if MESS_WEICH else {}))
+    STAEMME_MESS = _baue_stamm(STAMM_LABEL)
+
+
+konfiguriere_mess(MESS_WEICH)
+
+
+def _label(s):
+    s = re.sub(r"[\s-]+", " ", s.lower()).strip()
+    return "spo2" if re.fullmatch(r"sp[o0][2z₂]", s) else s
+
+
+def minkanal(im):
+    """Minimum aus R/G/B. Weisse Schrift auf Orange/Rot (Banner in CJ-Bildern) hat in Graustufen kaum Kontrast
+    (255 gegen ~135), im MIN-Kanal 255 gegen 0–100; dunkle Schrift auf Hell bleibt dunkel. Transparenz kommt auf Weiss."""
+    if im.mode in ("RGBA", "LA", "P"):
+        rgba = im.convert("RGBA")
+        bg = Image.new("RGB", rgba.size, (255, 255, 255))
+        bg.paste(rgba, mask=rgba.split()[3])
+        im = bg
+    r, g, b = im.convert("RGB").split()
+    return ImageChops.darker(ImageChops.darker(r, g), b)
+
+
+def lies_mess_bytes(raw):
+    """MIN-Kanal-Lesung. None = nicht lesbar (≠ sauber)."""
+    if not raw:
+        return None
+    try:
+        b = kante(minkanal(Image.open(io.BytesIO(raw))), 1600)
+        lesungen = []
+        for cfg in ("--psm 11", ""):            # Streutext (liest die Banner) und Standard-Layout (liest Fliesstext)
+            d = pytesseract.image_to_data(b, output_type=pytesseract.Output.DICT, config=cfg, timeout=40)
+            toks = []
+            for w, k in zip(d["text"], d["conf"]):
+                try:
+                    if float(k) >= 60 and (w or "").strip():
+                        toks.append(w.strip())
+                except (TypeError, ValueError):
+                    pass
+            lesungen.append(toks)
+    except Exception:
+        return None
+    n = sum(1 for t in lesungen[0] if re.match(r"^[A-Za-zÄÖÜäöüß']{3,}$", t))
+    return {"n": n, "text": " ¦ ".join(" ".join(t) for t in lesungen)}
+
+
+def lies_mess(url):
+    """{"n": sicher gelesene Wörter (≥3 Buchstaben) der ersten Lesung, "text": alle Tokens beider Lesungen mit Konfidenz ≥60
+    — auch «SpO2», «Blood-oxygen», «109/083» —, getrennt durch « ¦ »}. None = Bild nicht lesbar."""
+    raw = subprocess.run(["curl", "-sL", "--max-time", "30", url + ("&" if "?" in url else "?") + "width=1600"],
+                         capture_output=True).stdout
+    return lies_mess_bytes(raw)
+
+
+def treffer(woerter, roh="", mess=None):
     t = " ".join(woerter).lower()
     m = set(x.lower() for x in MEDIZIN.findall(t))
     m |= set(x.lower() for x in STAEMME.findall(roh or ""))
     if re.search(r"\bbefore\b", t) and re.search(r"\bafter\b", t):
         m.add("before/after")
+    # 06.12.2026: Mess-/Gesundheitsversprechen — Wörter der alten Lesung UND Tokens der MIN-Kanal-Lesung (je Lesung getrennt,
+    # damit keine Wortfolge über die Lesungsgrenze «¦» hinweg entsteht). MEDIZIN/STAEMME oben bleiben auf der alten Lesung.
+    for teil in [t] + (((mess or {}).get("text") or "").lower().split(" ¦ ")):
+        if MESS is not None:
+            m |= {_label(x.group(0)) for x in MESS.finditer(teil)}
+        if STAEMME_MESS is not None:
+            m |= {STAMM_LABEL[x.lower()] for x in STAEMME_MESS.findall(re.sub(r"[^a-z]", "", teil))}
+        woerter_teil = set(re.findall(r"[a-z]+", teil))
+        if "blood" in woerter_teil:
+            for stich, label in PAAR_HART + (PAAR_WEICH if MESS_WEICH else []):
+                if any(x.startswith(stich) for x in woerter_teil):
+                    m.add(label)
+    if STAEMME_MESS is not None:
+        m |= {STAMM_LABEL[x.lower()] for x in STAEMME_MESS.findall(roh or "")}
+    for x in [x for x in m if x.startswith("blood+")]:        # Paar-Treffer nur, wenn die Wortfolge nicht ohnehin gefunden wurde
+        if x.replace("+", " ") in m:
+            m.discard(x)
     return sorted(m)
 
 
@@ -158,18 +266,29 @@ def pruefe(h, p):
     if w0 is None:
         return (h, "unlesbar", zeit), None
     r0 = lies_roh(bilder[0][1])
-    if not treffer(w0, r0):
+    m0 = lies_mess(bilder[0][1])
+    if m0 is None:                      # 06.12.: MIN-Lesung gescheitert — «nicht lesbar» ist nicht «sauber»
+        return (h, "unlesbar", zeit), None
+    gefunden = treffer(w0, r0, m0)
+    if not gefunden:
         return (h, "sauber", zeit), None
-    grund = ",".join(treffer(w0, r0))
-    ersatz = None
-    for mid, u in bilder[1:]:
+    grund = ",".join(gefunden)
+    info = f"Wörter {len(w0)}/{m0['n']} · Lesung: {m0['text'][:160]}"
+    ersatz, pos = None, None
+    for nr, (mid, u) in enumerate(bilder[1:], start=2):
         w = lies(u)
-        if w is not None and len(w) < WORTGRENZE and not treffer(w, lies_roh(u)):
-            ersatz = mid; break
+        if w is None or len(w) >= WORTGRENZE:
+            continue
+        m = lies_mess(u)                # 06.12.: auch die Wörter der MIN-Lesung zählen — weisse Schrift auf Farbe sieht `lies()` nicht
+        if m is None or m["n"] >= WORTGRENZE:
+            continue
+        if not treffer(w, lies_roh(u), m):
+            ersatz, pos = mid, nr
+            break
     if ersatz is None:
-        return (h, f"KEIN-ERSATZ:{grund}", zeit), (h, p["title"], grund, "KEIN-ERSATZ")
+        return (h, f"KEIN-ERSATZ:{grund}", zeit), (h, p["title"], grund, "KEIN-ERSATZ", info)
     if not SCHARF:
-        return None, (h, p["title"], grund, "DRY: würde Bild tauschen")
+        return None, (h, p["title"], grund, f"DRY: würde Bild {pos} nach vorn holen", info)
     r = gql("mutation($id:ID!,$m:[MoveInput!]!){ productReorderMedia(id:$id, moves:$m){ job{id} mediaUserErrors{message} } }",
             {"id": p["id"], "m": [{"id": ersatz, "newPosition": "0"}]})
     ue = r["data"]["productReorderMedia"]["mediaUserErrors"]
@@ -180,8 +299,31 @@ def pruefe(h, p):
                 ["data"]["product"] or {}).get("featuredMedia") or {}).get("id")
         if ist == ersatz:
             break
-    z = f"GETAUSCHT:{grund}" if (not ue and ist == ersatz) else f"FEHLER:{(ue or [{}])[0].get('message', 'rueckgelesen ' + str(ist))}"
-    return (h, z, zeit), (h, p["title"], grund, z)
+    ok = (not ue and ist == ersatz)
+    z = f"GETAUSCHT:{grund}" if ok else f"FEHLER:{(ue or [{}])[0].get('message', 'rueckgelesen ' + str(ist))}"
+    # 06.12.: Rückweg im Ledger (alt->neu): productReorderMedia(id=alt, newPosition 0) stellt den Zustand vor dem Tausch her
+    zeile = (h, z, zeit, f"{bilder[0][0]}->{ersatz}") if ok else (h, z, zeit)
+    return zeile, (h, p["title"], grund, z, info)
+
+
+def _suche_handles(q):
+    hs, cur = [], None
+    while True:
+        d = gql("query($c:String,$q:String){ products(first:250, after:$c, query:$q){ pageInfo{hasNextPage endCursor} nodes{handle} } }",
+                {"c": cur, "q": q})
+        pg = d["data"]["products"]
+        hs += [n["handle"] for n in pg["nodes"]]
+        if not pg["pageInfo"]["hasNextPage"]:
+            return hs
+        cur = pg["pageInfo"]["endCursor"]
+
+
+def _eindeutig(hs):
+    seen, out = set(), []
+    for h in hs:
+        if h not in seen:
+            seen.add(h); out.append(h)
+    return out
 
 
 def kandidaten():
@@ -191,29 +333,34 @@ def kandidaten():
         hs += s.get("handles", {}).get("Inappropriate image in", []) or s.get("handles", {}).get("Inappropriate image", [])
     except Exception:
         pass
-    cur = None
-    while True:
-        d = gql("query($c:String,$q:String){ products(first:250, after:$c, query:$q){ pageInfo{hasNextPage endCursor} nodes{handle} } }",
-                {"c": cur, "q": SUCHE})
-        pg = d["data"]["products"]
-        hs += [n["handle"] for n in pg["nodes"]]
-        if not pg["pageInfo"]["hasNextPage"]:
-            break
-        cur = pg["pageInfo"]["endCursor"]
-    seen, out = set(), []
-    for h in hs:
-        if h not in seen:
-            seen.add(h); out.append(h)
-    return out
+    hs += _suche_handles(SUCHE)
+    return _eindeutig(hs)
+
+
+# 06.12.2026: «alle aktiven Smartwatches, Armbänder und Fitness-Tracker». Gemessen 06.12.: Tag sort-fitness-tracker-smartbands = 237,
+# die Titelsuche bringt nur 2 weitere (239). Reine Armband-SCHMUCKstücke und Uhren ohne Smart-Funktion gehören nicht dazu.
+SUCHEN_WEARABLE = [
+    "status:active AND tag:sort-fitness-tracker-smartbands",
+    "status:active AND (title:smartwatch OR title:'smart watch' OR title:smartband OR title:'smart armband' OR "
+    "title:'smart ring' OR title:wearable OR title:tracker)",
+]
+
+
+def kandidaten_wearable():
+    hs = []
+    for q in SUCHEN_WEARABLE:
+        hs += _suche_handles(q)
+    return _eindeutig(hs)
 
 
 def main():
     if not TOK:
         print("kein Shop-Token → No-op"); return
     erledigt = set()
-    if os.path.exists(LEDGER):
+    if os.path.exists(LEDGER) and not HANDLES:        # HEIL_HANDLES = ausdrücklicher Auftrag: kein Ledger-Skip
         erledigt = {l.split("\t")[0] for l in open(LEDGER, encoding="utf-8") if l.strip()}
-    hs = [h for h in kandidaten() if h not in erledigt][:CAP]
+    quelle = _eindeutig(HANDLES) if HANDLES else (kandidaten_wearable() if _WEAR else kandidaten())
+    hs = [h for h in quelle if h not in erledigt][:CAP]
     print(f"Kandidaten offen: {len(hs)} (bereits geprüft {len(erledigt)})", flush=True)
     befunde = []
     for i in range(0, len(hs), 10):
@@ -232,14 +379,21 @@ def main():
                     lf.write("\t".join(zeile) + "\n")
         print(f"… {min(i + 10, len(hs))}/{len(hs)} · Befunde {len(befunde)}", flush=True)
     alle = [l.rstrip("\n").split("\t") for l in open(LEDGER, encoding="utf-8")] if os.path.exists(LEDGER) else []
+    labels = {}
+    for _, _, g, _, _ in befunde:
+        for x in g.split(","):
+            labels[x] = labels.get(x, 0) + 1
     with open(BERICHT, "w", encoding="utf-8") as f:
-        f.write(f"# Hauptbilder mit Krankheits-/Heilversprechen — Stand {datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC\n\n")
+        f.write(f"# {'Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern' if _WEAR else 'Hauptbilder mit Krankheits-/Heilversprechen'}"
+                f" — Stand {datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC\n\n")
         f.write(f"Geprüft (Ledger): {len(alle)} · getauscht: {sum(1 for a in alle if a[1].startswith('GETAUSCHT'))} · "
                 f"ohne sauberes Ersatzbild: {sum(1 for a in alle if a[1].startswith('KEIN-ERSATZ'))} · unlesbar: {sum(1 for a in alle if a[1]=='unlesbar')}\n\n")
-        f.write("## Befunde dieses Laufs\n\n" + "\n".join(f"- {h} · {t} · Wörter: {g} → {z}" for h, t, g, z in befunde) + "\n\n")
+        f.write(f"Dieser Lauf: {len(hs)} geprüft · {len(befunde)} Befunde · {'SCHARF' if SCHARF else 'DRY (nichts geschrieben)'}"
+                f" · Treffer je Wort: {json.dumps(labels, ensure_ascii=False, sort_keys=True)}\n\n")
+        f.write("## Befunde dieses Laufs\n\n" + "\n".join(f"- {h} · {t} · Wörter: {g} → {z} · {info}" for h, t, g, z, info in befunde) + "\n\n")
         f.write("## Ohne sauberes Ersatzbild (Betreiber-Entscheid: Bild ersetzen oder Produkt aus dem Verkauf)\n\n" +
                 "\n".join(f"- {a[0]} · {a[1]}" for a in alle if a[1].startswith("KEIN-ERSATZ")) + "\n")
-    print(f"FERTIG: {len(hs)} geprüft · Befunde {len(befunde)} · {'SCHARF' if SCHARF else 'DRY'} · {bilanz()}")
+    print(f"FERTIG: {len(hs)} geprüft · Befunde {len(befunde)} · {'SCHARF' if SCHARF else 'DRY'} · Wörter {json.dumps(labels, ensure_ascii=False, sort_keys=True)} · {bilanz()}")
 
 
 if __name__ == "__main__":

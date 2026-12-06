@@ -1,0 +1,18 @@
+{
+ "gelesen_utc": "2026-12-06T23:20:45Z",
+ "policy_id": "gid://shopify/ShopPolicy/50566037889",
+ "policy_updatedAt": "2026-12-02T23:48:05+01:00",
+ "sha256_de": "bc7be55932b7e309c32e87c011aa7f7adef1e04963c207de81b33b4b1320c2c3",
+ "zeichen_de": 24297,
+ "digest_de": "bc7be55932b7e309c32e87c011aa7f7adef1e04963c207de81b33b4b1320c2c3",
+ "sha256_fr": "833dba23562ab7c84cca42eca7936682d2479b3cae42b1505bfed82732fd6170",
+ "fr_outdated": false,
+ "andere_policies_sha256": {
+  "CONTACT_INFORMATION": "d67754b13f9ec3559945103fce38eae25130604617693cbd7f5bbfaf8abca3b3",
+  "LEGAL_NOTICE": "c3ea1f2138da9ef46471edfb18faf01030aa40fbf50d92a0c8ae8ee17b00abc4",
+  "REFUND_POLICY": "08d26b0298436a31b9a44033a457d0e0c470648335ddd9ca705cbe376496663d",
+  "SHIPPING_POLICY": "51986315e0b708e0799a02d33e4cd9306e9e64432f02ae16244d0857432c9515",
+  "TERMS_OF_SERVICE": "1e2ca36097e1f2386d450aafd79fc30777ab91365038fbf52236ead64ad0e864"
+ },
+ "billing_city": "belp"
+}

@@ -1,0 +1,19 @@
+skript	mutationsstellen_im_code	davon_in_schleife	etikette_vorher	beobachtete_last_je_lauf_(Log/Ledger 06.12.)	entscheid
+merchant_sperre_durchsetzen	2	2	keine	44 Lesungen, 0 Schreibungen (3 Läufe im Log 06.12.); Ledger gesamt 18 Zeilen seit 14.08.	KEINE ÄNDERUNG: Tageswächter, Schreibung nur bei Rückkehr in den Google-Kanal; Etikette würde ihn ausbremsen (er soll den Boden vorfinden)
+bestseller_rotation	1	0	keine	2 Aufrufe/Tag (1 Lesung + 1 collectionReorderProducts, 51 Produkte; Log 03.–06.12.)	KEINE ÄNDERUNG: kein Schleifen-Schreiber
+headless_spiegel	1	1	huelle:lux_assistent>ch_lager_profil	166–232 Produkte+Kollektionen je Tag (Ledger 02.–06.12.), 881 am 01.12.; 20er-Pakete, 3 Arbeiter	KEINE ÄNDERUNG: schreibt über lux_assistent._gql = ch_lager_profil.gql, das nach jeder Antwort nachlauf ruft (Test C, Mutante M10/M12/M13 erkannt)
+gruppenstempel_typ	1	1	huelle:produkttyp_vereinheitlichen>seo_autopilot	Aufseher ruft nur --selbsttest (Lesen); Schreiblauf 06.12. «Typ 0/0»; einmalig 883 am 09.10.	KEINE ÄNDERUNG: schreibt über produkttyp_vereinheitlichen.gql = seo_autopilot.gql mit nachlauf (Test C, Mutante M11/M14 erkannt)
+gender_aus_titel	1	1	keine	06.12. 10:42 «0 ergänzt, 0 Fehler»; Pakete zu 25 Feldern; Altwert-Ledger gesamt 74	KEINE ÄNDERUNG: 0 Schreibungen im Tageslauf
+cj_stecker_eu_setzen	4	4	keine	höchstens 8 je Lauf (Ledger 05.12.: 8; Log 23.11.: 8), CAP 60, CJ-Takt 1,8 s je Produkt (< 10 Punkte/s)	KEINE ÄNDERUNG: Last durch CJ-Takt und CAP begrenzt
+bild_quadrat_auffuellen	7	7	keine	06.12. 10:39: 0 aufgefüllt, 60 «nicht heilbar» (nur Lesen/HTTP); 369 Quittungen gesamt	KEINE ÄNDERUNG: CAP 60, Bildverarbeitung begrenzt das Tempo
+kosten_export_bauen	1	0	keine	1 bulkOperationRunQuery je Tag, ~3 Min, 684'974 Zeilen (Log 06.12.)	KEINE ÄNDERUNG: Bulk-Operation, kein Eimer-Schreiber
+aktiv_ohne_bild_wache	3	3	keine	Ledger dropship/_aktiv_ohne_bild.tsv fehlt = nie ein Fund geschrieben; Aufseher-Aufruf mit timeout 120	KEINE ÄNDERUNG: Schutz-Wächter, 0 Schreibungen
+bb_unrentabel_guard	2	2	keine	5 Läufe «0 aktive bb-versand-unrentabel-Artikel»	KEINE ÄNDERUNG: Schutz-Wächter, 0 Schreibungen
+medizin_zweck_guard	2	2	keine	06.12.: 695 aktive geprüft, 0 auf DRAFT; Ledger gesamt 21	KEINE ÄNDERUNG: Schutz-Wächter (Medizin), Schutzlogik nie anfassen
+medizinprodukte_guard	3	3	keine	Ledger gesamt 40 Zeilen seit Einführung; Log 06.12. 10:36	KEINE ÄNDERUNG: Schutz-Wächter (Medizin), Schutzlogik nie anfassen
+cj_ausgelistet_sichtbar	2	2	keine	06.12. 10:26: 110 CJ-Prüfungen, 1 DRAFT (2 Mutationen); Engpass ist der CJ-Punkte-Takt	KEINE ÄNDERUNG: Schreibung nur je Fund
+faq_preise_nachziehen	1	1	huelle:faq_preis_wache	06.12. 21:31: 78 geprüft, 7 collectionUpdate	KEINE ÄNDERUNG: 7 Schreibungen/Tag, Hülle faq_preis_wache
+farbcode_rein_melden	1	1	keine	06.12. 10:42: 0 markiert; Ledger gesamt 82; meldet nur (tagsAdd je Fund)	KEINE ÄNDERUNG: Melder, 0–wenige Schreibungen
+snippet_rankende_seiten	2	2	keine (vor Patch), direkt (jetzt)	250 productUpdate je Tag (Log: 4 Läufe in Folge «250 Snippet(s) gesetzt»); Kosten gemessen: Mutation 10 Punkte, Seiten-Abfrage 16 Punkte ⇒ ≈ 2'600 Punkte/Lauf, ≈ 14 Punkte/s bei 0,35 s Pause + Latenz	GEPATCHT: nachlauf nach jeder Antwort in gql (rein additiv, Rückfall-Import, Test B + Mutanten M07–M09 erkannt)
+tiktok_cowork_auftrag	2	0	keine	höchstens 3 Aufrufe je Lauf (stagedUploadsCreate, fileUpdate, Lesen)	KEINE ÄNDERUNG: kein Schleifen-Schreiber
+tresor	2	0	keine	1 metafieldsSet je `tresor.py env`-Aufruf	KEINE ÄNDERUNG: kein Schleifen-Schreiber
