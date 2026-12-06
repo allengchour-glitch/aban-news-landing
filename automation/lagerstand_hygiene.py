@@ -25,6 +25,7 @@ sys.path.insert(0, "/home/user/aban-news-landing/automation")
 sys.path.insert(0, os.path.join(os.getcwd(), "automation"))
 from klingenregel import ist_klinge, ist_handklinge  # noqa: E402
 from preis_verlustschutz import boden, netto_schlimmst, MAX_FAKTOR, M as PV_M  # noqa: E402
+from pod_lager_wache import printful_id, bewerte  # noqa: E402  (06.12.2026: ein Urteil für beide Wächter)
 
 TOK = open("/tmp/cj_shop_token.txt").read().strip()
 DRY = os.environ.get("DRY") == "1"
@@ -43,19 +44,23 @@ def ist_pod(p):
 
 def printful_lieferbar(vs):
     """Nur ganz gesperrte POD-Produkte entsperren, und nur wenn Printful jede Variante druckt.
-    Teil-Sperren bleiben unberührt (Lehre 11.08.: Printful 5XL nur US → DENY ist dort eine Aussage)."""
+    Teil-Sperren bleiben unberührt (Lehre 11.08.: Printful 5XL nur US → DENY ist dort eine Aussage).
+    06.12.2026: JEDE Printful-SKU-Form («9000001_…», «5599797_…», «LS518_…»; vorher nur «9000001_», alle anderen galten still als lieferbar) und das
+    REGIONSBEWUSSTE Urteil der POD-Lager-Wache statt des globalen Felds `in_stock` (das bei «stocked_on_demand» False und bei «nur US» True ist).
+    «ja» (EU lieferbar) und «ausserhalb» (nur US/CN gelistet — im Shop gewollt kaufbar) entsperren; «nein» und «unklar» nicht: dann bleibt es bei Fall A
+    (Entwurf) statt bei einem Verkauf auf Verdacht (Printful nimmt ein ganzes Produkt aus dem Programm, die Wache sperrt alle Varianten)."""
     key = os.environ.get("PRINTFUL_API_KEY")
     for v in vs:
-        m = re.match(r"^9000001_(\d+)$", v.get("sku") or "")
-        if not m:
+        if printful_id(v.get("sku")) is None:
             continue  # eigene Druckware (z. B. TRANSFER-A3 bei misterdtf.ch): kein Lager, kein Printful-Abgleich
         if not key:
             return False
         try:
-            req = urllib.request.Request(f"https://api.printful.com/products/variant/{m.group(1)}",
+            req = urllib.request.Request(f"https://api.printful.com/products/variant/{printful_id(v['sku'])}",
                                          headers={"Authorization": f"Bearer {key}", "User-Agent": "lx-hygiene"})
             vv = json.load(urllib.request.urlopen(req, timeout=20))["result"]["variant"]
-            if not vv.get("in_stock"):
+            eintrag = {"code": 200, "st": {a["region"]: a["status"] for a in vv.get("availability_status") or []}}
+            if bewerte(eintrag)[0] not in ("ja", "ausserhalb"):
                 return False
         except Exception:
             return False

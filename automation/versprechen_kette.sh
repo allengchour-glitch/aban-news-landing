@@ -32,4 +32,10 @@ grep -E '^PREIS-AUSREISSER|^HEILUNG|^DRAFT-AUSWAHL|SELBSTTEST FEHLER|^ABBRUCH|^P
 # Rückweg --zurueck; der zweite Lauf schreibt nichts (geprüft 06.12.). Neue Ware der Klasse bekommt den Hinweis hier; läuft unter dem Text-Schloss der anderen Text-Schreiber.
 schritt ozon_sich 1500 SCHARF=1 flock -w 600 /tmp/lock_produkttext.lock timeout 900 python3 automation/ozon_sicherheit_0612.py
 grep -E '^OZON-SICHERHEIT|SELBSTTEST FEHLER|^ABBRUCH' /tmp/_vk_ozon_sich.out 2>/dev/null | tail -3
+# 06.12.2026: POD-Lager-Wache (Druck auf Bestellung): Printful-Verfügbarkeit je Katalog-Variante gegen die Kaufbarkeit in Shopify. Anlass: «Unisex T-Shirt – Selbst gestalten» XS war bei Printful
+# in allen Regionen ausverkauft und in Shopify weiter kaufbar (CONTINUE). Regionsbewusst (EU/EU_LV/EU_ES = Schweiz), Wortschatz in_stock + stocked_on_demand, «nur US gelistet» wird nur gemeldet,
+# unklare Lage nie beschrieben, CAP/Anomalie-Abbruch, Zustand dropship/_pod_lager_zustand.json, Rückweg --zurueck. Selbsttest 65 Prüfungen + Mutationsprobe 7/7 (Kopfzeile pod_lager_wache.py).
+# ⚠️ Ans ENDE gehängt, weil diese Datei beim Einhängen schon lief (bash liest ein laufendes Skript fortlaufend: nichts VOR der aktuellen Zeile ändern).
+schritt pod_lager 1800 SCHARF=1 timeout 1800 python3 automation/pod_lager_wache.py
+grep -E '^POD-LAGER|SELBSTTEST FEHLER|^ABBRUCH|NICHT SPERRBAR|⚠️' /tmp/_vk_pod_lager.out 2>/dev/null | tail -4
 exit 0
