@@ -2035,3 +2035,15 @@ gid://shopify/Product/16613785665927	ok	Wifi-Kamera mit Cloud-Speicher
 gid://shopify/Product/16649554264455	ok	LED-Rucksack mit Fernbedienung für Sicherheit
 gid://shopify/Product/15450835845505	ok	Kabellose Hasenohren-Kopfhörer mit Lichteffekt
 gid://shopify/Product/15452708274561	ok	Multifunktionaler 3-in-1 Haartrockner
+gid://shopify/Product/15493500305793	ok	Magnetisches 15W Wireless Ladegerät für iPhone
+gid://shopify/Product/15493577736577	ok	Kabelloses Auto-Ladegerät
+gid://shopify/Product/15493929140609	ok	Magnetische Teetasse mit Sieb und Trageschlaufe
+gid://shopify/Product/15517321331073	ok	Bluetooth Wecker mit Lautsprecher
+gid://shopify/Product/15518516904321	ok	A1 Smartwatch mit Bluetooth und Kamera
+gid://shopify/Product/16655500935559	ok	Nachtsichtkamera für Wildverfolgung HD Infrared
+gid://shopify/Product/16732156232071	ok	Smartwatch mit Herzfrequenz- & Blutsauerstoffmessung
+gid://shopify/Product/15450167705985	ok	HD-Nachtfahrkamera
+gid://shopify/Product/15450852786561	ok	Kabellose Bluetooth-Kopfhörer mit Noise Cancelling
+gid://shopify/Product/15481713099137	nicht-versendbar	Oarmio Powerbank 20000 mAh
+gid://shopify/Product/15481775849857	nicht-versendbar	Magnetische Wireless Powerbank
+gid://shopify/Product/15481839780225	nicht-versendbar	PD66W Powerbank 20000 mAh mit Kabel
