@@ -1892,3 +1892,13 @@ gid://shopify/Product/15500259950977	ok	Baseus Swan 3-in-1 Wireless Ladestation
 gid://shopify/Product/15500438700417	ok	Luftkabel-Lader für Smartphone, Armband und Kopfhörer
 gid://shopify/Product/15480275108225	ok	C1S Tragbare Sportkamera 1080P HD
 gid://shopify/Product/15493367234945	ok	Outdoor Solar Powerbank für Mobiltelefone
+gid://shopify/Product/15449454674305	ok	Action-Kamera mit Anti-Shake
+gid://shopify/Product/15450857800065	ok	H88 4K Mini-Action-Kamera für Sport & Outdoor
+gid://shopify/Product/16613764006279	ok	Smartwatch mit Herzfrequenz, SpO₂, Schlaftracking
+gid://shopify/Product/16613835604359	ok	Kabellose Überwachungskamera
+gid://shopify/Product/15524899160449	ok	Flugcontroller F7 für Drohnen
+gid://shopify/Product/16612778738055	ok	GPS Sport-Smartwatch mit LCD-Display
+gid://shopify/Product/15509344977281	ok	NFC Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/15510309732737	ok	Kabellose 1080p Überwachungskamera
+gid://shopify/Product/15493870748033	ok	Smarter Zählring mit OLED-Display
+gid://shopify/Product/15495086571905	nicht-versendbar	V4 Drohne mit 4K Kamera
