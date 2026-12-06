@@ -653,3 +653,4 @@
 2026-12-06T09:41:06.259Z	luxe-epic-fantasy.wav	13.79	kinder	cjreel-CJNY120139801AZ	stimme:nein	fehler
 2026-12-06T09:44:13.558Z	luxe-epic-spielerisch.wav	31.66	kinder	cjreel-1422790855818874880	stimme:nein	anteil
 2026-12-06T09:45:51.224Z	luxe-epic-tech.wav	7.86	allgemein	cjreel-1730048981658513408	stimme:nein	anteil
+2026-12-06T10:25:14.000Z	luxe-epic-trailer.wav	7.82	mode	bildreel-armelloses-printkleid-mit-ruschen-hoher-taille-2ae168	stimme:nein	anteil	quelle:bild

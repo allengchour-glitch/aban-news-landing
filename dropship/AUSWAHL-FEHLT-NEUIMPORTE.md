@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 08:59 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 10:22 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 105 · **48 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 45, teilweise: 2, keine: 1; Preisspanne > 2×: 13) · 1 CJ-Variante: 57 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 107 · **49 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 46, teilweise: 2, keine: 1; Preisspanne > 2×: 13) · 1 CJ-Variante: 58 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -28,20 +28,21 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Papier-Kunst-Set mit 8 Farbverläufen (`papier-kunst-set-mit-8-farbverlaufen-4bf24c`) | 9 | 9 | 4.95–20.24 | 72.90 | C, A, B3SET, B2SET |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
-| Sofakissen mit Katzenmotiv aus Plüsch (`sofakissen-mit-katzenmotiv-aus-plusch-663232`) | 8 | 8 | 5.26–6.63 | 34.90 | White-70CMx60CM, White-80CMx70CM, Pink-70CMx60CM, Pink-80CMx70CM |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
+| Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`) | 6 | 6 | 2.72–2.72 | 16.90 | Dark Brown, Dark Brown Colored Dots, Pink, Pink Color Point |
 | LED-Skinenmaske mit 7 Farben (`led-skinenmaske-mit-7-farben-a2dbc8`) | 5 | 5 | 14.1–28.19 | 141.90 | AU Plug  2pcs, AU Plug, US Plug, EU Plug |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
+| Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
-| Kapuze-Reisekissen U-Form (`kapuze-reisekissen-u-form-98b633`) | 4 | 4 | 4.0–4.0 | 16.90 | Black-30x28x9cm, Grey-30x28x9cm, Blue-30x28x9cm, Red-30x28x9cm |
 | Elektrischer Zaunverstärker mit Doppelanzeige (`elektrischer-zaunverstarker-mit-doppelanzeige-100736`) | 4 | 4 | 73.9–158.59 | 231.90 | 10km, 20km, 30km, 40km |
+| Klappbare Rollen-Aufbewahrungsbox 40-50 L (`klappbare-rollen-aufbewahrungsbox-40-50-l-624900`) | 4 | 4 | 3.49–4.13 | 25.90 | Gray-S, Gray-L, Black-S, Black-L |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
@@ -53,4 +54,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
 | Smart Fingerprint Schloss mit Bluetooth (`smart-fingerprint-schloss-mit-bluetooth-294592`) | 2 | 2 | 18.28–20.07 | 33.90 | L3 fingerprint model, L3fingerprint Graffiti APP |
-| Mini-faltbare Drohne für Luftaufnahmen (`mini-faltbare-drohne-fur-luftaufnahmen-616400`) | 2 | 2 | 11.81–11.81 | 48.90 | Black-1 Battery-Retail Box Version, Gray-1 Battery-Retail Box Version |
+| Gelbes Quietschspielzeug zum Kauen für kleine Hunde (`gelbes-quietschspielzeug-zum-kauen-fur-kleine-637900`) | 2 | 2 | 2.76–4.23 | 16.90 | Small Size, Large Size |
