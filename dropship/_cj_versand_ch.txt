@@ -1913,3 +1913,13 @@ gid://shopify/Product/15455677743489	nicht-versendbar	X6 Aerial 4K Doppelkamera-
 gid://shopify/Product/15479485825409	ok	Smartwatch für Schlaf- und Gesundheitsmonitoring
 gid://shopify/Product/16741665341831	ok	LED-Nachtlicht Buchlampe mit USB-Ladefunktion
 gid://shopify/Product/16742282428807	ok	LED-Lichtband RGB 30 Stück/m 15W 12V
+gid://shopify/Product/16612790763911	ok	Smartwatch mit Bluetooth, NFC und Bewegungserkennung
+gid://shopify/Product/16652094505351	ok	Minimalistische LED-Schreibtischlampe mit Akku
+gid://shopify/Product/15516218524033	ok	Drohnen-Aufbewahrungstasche aus Oxford-Stoff
+gid://shopify/Product/15518595613057	ok	Smartwatch mit personalisierbarem Zifferblatt
+gid://shopify/Product/15522452701569	ok	Smartwatch mit Herz- und Körpertemperaturmessung
+gid://shopify/Product/15523922149761	ok	K52 Bluetooth Anruf Smartwatch Ultra-lange Standby
+gid://shopify/Product/15497453928833	nicht-versendbar	Mini Auto Starthilfe Powerbank
+gid://shopify/Product/15509345567105	ok	Smartwatch mit Bluetooth-Telefonie und Encoder
+gid://shopify/Product/15519837651329	ok	Smartwatch mit Herzfrequenz- und Sporttracking
+gid://shopify/Product/15522109555073	ok	WLAN 1080P Überwachungskamera mit 360° Panorama
