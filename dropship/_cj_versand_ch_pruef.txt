@@ -15040,3 +15040,10 @@ retro-kleid-mit-print-619300	2607160133431610000	16	9.29	ok	landeseite
 herren-holz-uhr-605300	2607151204371606000	7	6.64	ok	landeseite
 schwarzes-mini-kleid-mit-spitze-615300	2607160124531615900	16	10.39	ok	landeseite
 damen-v-ausschnitt-maxi-in-a-linie-611300	2607151427551612000	16	11.64	ok	landeseite
+asymmetrisches-v-ausschnitt-kleid-633500	2607151404381634300	16	10.85	ok	landeseite
+elegant-samt-langarmkleid-damen-622400	2607151400351623000	16	11.69	ok	landeseite
+elegante-damenrobe-mit-taillenweite-und-v-auss-621900	2607151347481622600	16	13.03	ok	landeseite
+farbblock-trim-longsleeve-kleid-619200	2607151307581619800	16	10.09	ok	landeseite
+v-ausschnitt-tailliertes-langarmkleid-damen-617300	2607151302291617900	16	15.03	ok	landeseite
+dreiviertelarmel-taille-betonendes-midi-abendk-601000	2607151258131601600	16	10.09	ok	landeseite
+kurzes-kleid-mit-patchwork-schleifenhals-629500	2607151242421620500	16	8.35	ok	landeseite

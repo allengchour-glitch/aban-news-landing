@@ -1,0 +1,17 @@
+GRUNDLINIE Skript-Selbsttest: rc=0 ✓ SELBSTTEST OK (19 Prüfungen)
+MUTANT Skript: Online Store in KANAELE: rc=1 erkannt ✓
+MUTANT Skript: Tag spielzeug-ch-front fehlt: rc=1 erkannt ✓
+MUTANT Skript: Fremd-Tag kostuem-accessoire mit entfernt: rc=1 erkannt ✓
+MUTANT Skript: Sicherung überschreibt: rc=1 erkannt ✓
+MUTANT Skript: Kanal-Name wird nicht geprüft: rc=1 erkannt ✓
+MUTANT Skript: Regel erkennt Frauenpuppe nicht: rc=1 erkannt ✓
+MUTANT Regeldatei ohne frauen/männer (Skript-Test): rc=1 erkannt ✓
+GRUNDLINIE kategorie_rein_2 Kanarien: rc=0 ✓ Selbsttest: 77/77 Kanarien richtig
+MUTANT kategorie_rein_2: kern_ban ohne Erwachsenen-Regel: rc=1 erkannt ✓
+MUTANT kategorie_rein_2: ban ohne Erwachsenen-Regel: rc=1 erkannt ✓
+GRUNDLINIE Importer-Test (beide forturaType): rc=0 ✓ SELBSTTEST OK (32 Prüfungen)
+MUTANT fortura_import.mjs: Früh-Rückgabe fehlt: rc=1 erkannt ✓
+MUTANT fortura_import_grouped.mjs: Früh-Rückgabe fehlt: rc=1 erkannt ✓
+MUTANT fortura_import.mjs: Regel hinter der Spielzeug-Regel (falsche Reihenfolge): rc=1 erkannt ✓
+MUTANT Regeldatei ohne frauen/männer (Importer-Test): rc=1 erkannt ✓
+MUTATIONSPROBE: 13/13 Mutanten erkannt — alle erkannt

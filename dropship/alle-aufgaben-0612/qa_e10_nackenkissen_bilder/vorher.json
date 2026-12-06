@@ -1,0 +1,268 @@
+{
+ "stand": "2026-12-06T23:35Z",
+ "hinweis": "Medien-Dateien liegen NICHT im Repo (Pfad je Medium), hier nur URL + sha256",
+ "produkte": [
+  {
+   "handle": "haltungskorrektur-fur-den-rucken-607000",
+   "id": "gid://shopify/Product/15503958737281",
+   "titel": "Haltungskorrektur für den Rücken",
+   "status": "ACTIVE",
+   "hauptbild": "gid://shopify/MediaImage/70583005544833",
+   "medien": [
+    {
+     "position": 0,
+     "id": "gid://shopify/MediaImage/70583005544833",
+     "alt": "Haltungskorrektur für den Rücken – Bild 9 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6c9bfa35-fa48-42ea-9549-4e6c5d8696dc.jpg?v=1787100058",
+     "breite": 1080,
+     "hoehe": 1080,
+     "sha256": "066498773c101894e66a4d6c57fd7e9a1fbced294dc0b18a8ec02b7c1e516852",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/607000/70583005544833.jpg"
+    },
+    {
+     "position": 1,
+     "id": "gid://shopify/MediaImage/70583005380993",
+     "alt": "Haltungskorrektur für den Rücken – Bild 4 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/caa66cf0-9fad-4b6a-b5b2-56825d38f2d3_trans.jpg?v=1787100057",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "cd9d6e34949bd89cbce084129da580b69663fda87a8f5eda9801b82936e2502f",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/607000/70583005380993.jpg"
+    },
+    {
+     "position": 2,
+     "id": "gid://shopify/MediaImage/70583005413761",
+     "alt": "Haltungskorrektur für den Rücken – Bild 5 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9bc762f0-0945-4317-8453-8526ca4b4529_fine.jpg?v=1787100057",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "1a93c1c742753a28c044cb29da857147d206b0922ff031b963d634b2f327f70e",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/607000/70583005413761.jpg"
+    },
+    {
+     "position": 3,
+     "id": "gid://shopify/MediaImage/70583005479297",
+     "alt": "Haltungskorrektur für den Rücken – Bild 7 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d70ae41e-292d-40ae-8a7f-37a27e634a22_trans.jpg?v=1787100057",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "18349765a42742d42a5e89b7d16ccd73ed297671fe41dfdeb04ffa968d862d9a",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/607000/70583005479297.jpg"
+    },
+    {
+     "position": 4,
+     "id": "gid://shopify/MediaImage/70583005512065",
+     "alt": "Haltungskorrektur für den Rücken – Bild 8 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/12fa6ee5-232d-4578-bd84-8da92ec7eb43_trans.jpg?v=1787100057",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "b982a416ab20886f5f0e6b0dbfc245630c72e2ffb39027c31cdfe038395dfb4d",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/607000/70583005512065.jpg"
+    }
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/67866223018375",
+     "titel": "Offene Schulter Korrektur Schwarz / S",
+     "bild": "gid://shopify/MediaImage/70583005479297"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223051143",
+     "titel": "Offene Schulter Korrektur Schwarz / M",
+     "bild": "gid://shopify/MediaImage/70583005479297"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223083911",
+     "titel": "Offene Schulter Korrektur Schwarz / L",
+     "bild": "gid://shopify/MediaImage/70583005479297"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223116679",
+     "titel": "Offene Schulter Korrektur Schwarz / XL",
+     "bild": "gid://shopify/MediaImage/70583005479297"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223149447",
+     "titel": "Offene Schulter Korrektur Schwarz / 2XL",
+     "bild": "gid://shopify/MediaImage/70583005479297"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223182215",
+     "titel": "Offene Schulter Korrektur Grau / S",
+     "bild": "gid://shopify/MediaImage/70583005380993"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223214983",
+     "titel": "Offene Schulter Korrektur Grau / M",
+     "bild": "gid://shopify/MediaImage/70583005380993"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223247751",
+     "titel": "Offene Schulter Korrektur Grau / L",
+     "bild": "gid://shopify/MediaImage/70583005380993"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223280519",
+     "titel": "Offene Schulter Korrektur Grau / XL",
+     "bild": "gid://shopify/MediaImage/70583005380993"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223313287",
+     "titel": "Offene Schulter Korrektur Grau / 2XL",
+     "bild": "gid://shopify/MediaImage/70583005380993"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223346055",
+     "titel": "Keel Atmungsaktiv Typ Schwarz / S",
+     "bild": "gid://shopify/MediaImage/70583005413761"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223378823",
+     "titel": "Keel Atmungsaktiv Typ Schwarz / M",
+     "bild": "gid://shopify/MediaImage/70583005413761"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223411591",
+     "titel": "Keel Atmungsaktiv Typ Schwarz / L",
+     "bild": "gid://shopify/MediaImage/70583005413761"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223444359",
+     "titel": "Keel Atmungsaktiv Typ Schwarz / XL",
+     "bild": "gid://shopify/MediaImage/70583005413761"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223477127",
+     "titel": "Keel Atmungsaktiv Typ Schwarz / 2XL",
+     "bild": "gid://shopify/MediaImage/70583005413761"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223509895",
+     "titel": "Keel Atmungsaktiv Typ Grau / S",
+     "bild": "gid://shopify/MediaImage/70583005512065"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223542663",
+     "titel": "Keel Atmungsaktiv Typ Grau / M",
+     "bild": "gid://shopify/MediaImage/70583005512065"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223575431",
+     "titel": "Keel Atmungsaktiv Typ Grau / L",
+     "bild": "gid://shopify/MediaImage/70583005512065"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223608199",
+     "titel": "Keel Atmungsaktiv Typ Grau / XL",
+     "bild": "gid://shopify/MediaImage/70583005512065"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/67866223640967",
+     "titel": "Keel Atmungsaktiv Typ Grau / 2XL",
+     "bild": "gid://shopify/MediaImage/70583005512065"
+    }
+   ],
+   "auftrag": {
+    "weg": "gid://shopify/MediaImage/70583005380993",
+    "ersatz": "gid://shopify/MediaImage/70583005544833",
+    "grund": "«Say goodbye to hunchback, suitable for both men and women.» (Ergebnisversprechen im Bild)"
+   }
+  },
+  {
+   "handle": "memory-foam-nackenkissen-schmetterlingsform-619900",
+   "id": "gid://shopify/Product/15524779327873",
+   "titel": "Memory Foam Nackenkissen Schmetterlingsform",
+   "status": "ACTIVE",
+   "hauptbild": "gid://shopify/MediaImage/70799445721473",
+   "medien": [
+    {
+     "position": 0,
+     "id": "gid://shopify/MediaImage/70799445721473",
+     "alt": "Memory Foam Nackenkissen Schmetterlingsform | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5f4cd1d3-af5e-40e5-b650-5b38968963c2.jpg?v=1788504451",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "86ecb43fa83c53c839a61ad0c945b71fb1b254adfda7878d43e539b1746a605b",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/619900/70799445721473.jpg"
+    },
+    {
+     "position": 1,
+     "id": "gid://shopify/MediaImage/70799445787009",
+     "alt": "Memory Foam Nackenkissen Schmetterlingsform – Bild 2 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6cb5a065-f634-4e42-958e-d8bc4d25ac37_trans.jpg?v=1788504453",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "ca3b5bf4bfb8579ba9955c91c64836572fc5a0435005104ccb860d9d24327563",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/619900/70799445787009.jpg"
+    },
+    {
+     "position": 2,
+     "id": "gid://shopify/MediaImage/70799445819777",
+     "alt": "Memory Foam Nackenkissen Schmetterlingsform – Bild 3 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9507a7c9-3fcd-4697-8192-a78cf66cd9d3.jpg?v=1788504452",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "439e0eb031065308dc1b9b62ce7592efd1a4feaee94c33e29876d2bffa8b57ef",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/619900/70799445819777.jpg"
+    },
+    {
+     "position": 3,
+     "id": "gid://shopify/MediaImage/70799445852545",
+     "alt": "Memory Foam Nackenkissen Schmetterlingsform – Bild 4 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9df9e9e8-0d83-4749-976b-984dbd844889.jpg?v=1788504453",
+     "breite": 790,
+     "hoehe": 1125,
+     "sha256": "dd7b85137a831767c60764e6f8f85717cb9a3e1961f09cae4daea671bef6866e",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/619900/70799445852545.jpg"
+    },
+    {
+     "position": 4,
+     "id": "gid://shopify/MediaImage/70799445885313",
+     "alt": "Memory Foam Nackenkissen Schmetterlingsform – Bild 5 | LuxeStyle",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b72f031c-3166-4af0-9fba-898e73660e5b.jpg?v=1788504452",
+     "breite": 800,
+     "hoehe": 800,
+     "sha256": "d18f9563416e43f77e6ddb755a45baf7f004919b2f9a802f9a8fd1b6990de156",
+     "datei": "/tmp/claude-0/sicherung-0612/qa_e10_nackenkissen_bilder/619900/70799445885313.jpg"
+    }
+   ],
+   "varianten": [
+    {
+     "id": "gid://shopify/ProductVariant/68193790558599",
+     "titel": "Kationischer Stoff Dunkelgrau / Rolle Und Pack",
+     "bild": "gid://shopify/MediaImage/70799445721473"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790591367",
+     "titel": "Kationischer Stoff Dunkelgrau / Gewöhnlicher Pack",
+     "bild": "gid://shopify/MediaImage/70799445721473"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790624135",
+     "titel": "Grau Und Weiss / Rolle Und Pack",
+     "bild": "gid://shopify/MediaImage/70799445885313"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790656903",
+     "titel": "Grau Und Weiss / Gewöhnlicher Pack",
+     "bild": "gid://shopify/MediaImage/70799445885313"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790689671",
+     "titel": "Kühlender Stoff Dunkelgrau / Rolle Und Pack",
+     "bild": "gid://shopify/MediaImage/70799445819777"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/68193790722439",
+     "titel": "Kühlender Stoff Dunkelgrau / Gewöhnlicher Pack",
+     "bild": "gid://shopify/MediaImage/70799445819777"
+    }
+   ],
+   "auftrag": {
+    "weg": "gid://shopify/MediaImage/70799445787009",
+    "ersatz": "",
+    "grund": "«Restores the cervical spine to the normal curve» + orange Wirbelsäulen-Grafik (Heilaussage im Bild)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "gesichert": "2026-12-06T23:37:24Z",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15469990314369",
+   "handle": "aufblasbare-frauenpuppe-fga91852",
+   "title": "Aufblasbare Frauenpuppe",
+   "status": "ACTIVE",
+   "typ": "Spielzeug & Spiele",
+   "vendor": "LuxeStyle",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0907",
+    "ch-lager",
+    "dropship",
+    "fortura",
+    "kat-kinder-baby",
+    "kostuem-accessoire",
+    "neu",
+    "profil-ch-lager",
+    "schweiz-versand",
+    "sort-kinder-baby",
+    "spielzeug-ch-front"
+   ],
+   "kollektionen": [
+    "bestseller-unter-50",
+    "blitzversand-schweiz",
+    "ft-kostuem-accessoire",
+    "neu",
+    "spielzeug-ch-lager",
+    "sub-baby-kids"
+   ],
+   "pubs": {
+    "gid://shopify/Publication/301970915713": {
+     "name": "Online Store",
+     "pub": true
+    },
+    "gid://shopify/Publication/301971014017": {
+     "name": "Shop",
+     "pub": true
+    },
+    "gid://shopify/Publication/302032716161": {
+     "name": "TikTok",
+     "pub": true
+    },
+    "gid://shopify/Publication/302566834561": {
+     "name": "Facebook & Instagram",
+     "pub": true
+    },
+    "gid://shopify/Publication/302994456961": {
+     "name": "Pinterest",
+     "pub": true
+    },
+    "gid://shopify/Publication/391625933191": {
+     "name": "Headless",
+     "pub": true
+    },
+    "gid://shopify/Publication/391626359175": {
+     "name": "Luxe Style Headless",
+     "pub": true
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/Product/15469998408065",
+   "handle": "aufblasbare-mannerpuppe-fga91851",
+   "title": "Aufblasbare Männerpuppe",
+   "status": "ACTIVE",
+   "typ": "Spielzeug & Spiele",
+   "vendor": "LuxeStyle",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0907",
+    "ch-lager",
+    "dropship",
+    "fortura",
+    "kat-kinder-baby",
+    "kostuem-accessoire",
+    "maennerpuppe",
+    "neu",
+    "profil-ch-lager",
+    "schweiz-versand",
+    "sort-kinder-baby",
+    "spielzeug-ch-front"
+   ],
+   "kollektionen": [
+    "bestseller-unter-50",
+    "blitzversand-schweiz",
+    "ft-kostuem-accessoire",
+    "neu",
+    "spielzeug-ch-lager",
+    "sub-baby-kids"
+   ],
+   "pubs": {
+    "gid://shopify/Publication/301970915713": {
+     "name": "Online Store",
+     "pub": true
+    },
+    "gid://shopify/Publication/301971014017": {
+     "name": "Shop",
+     "pub": true
+    },
+    "gid://shopify/Publication/302032716161": {
+     "name": "TikTok",
+     "pub": true
+    },
+    "gid://shopify/Publication/302566834561": {
+     "name": "Facebook & Instagram",
+     "pub": true
+    },
+    "gid://shopify/Publication/302994456961": {
+     "name": "Pinterest",
+     "pub": true
+    },
+    "gid://shopify/Publication/391625933191": {
+     "name": "Headless",
+     "pub": true
+    },
+    "gid://shopify/Publication/391626359175": {
+     "name": "Luxe Style Headless",
+     "pub": true
+    }
+   }
+  }
+ ]
+}
