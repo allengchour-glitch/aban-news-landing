@@ -6127,3 +6127,4 @@ portabler-isolierbecher-623700	gesetzt-3
 leichtes-reisegepack-605900	gesetzt-3
 winkel-spachtel-618400	gesetzt-3
 faltbare-kleiderschranke-627000	nicht-aktiv
+akazienholz-schneidbrett-604500	gesetzt-2

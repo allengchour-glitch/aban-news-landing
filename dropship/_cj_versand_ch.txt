@@ -1805,3 +1805,8 @@ gid://shopify/Product/15481691767169	ok	HD Mini-Beamer für Heimkino & Büro
 gid://shopify/Product/15495025525121	ok	Ladegerät für Elektrowerkzeug-Akku
 gid://shopify/Product/16741841535367	ok	Magnetisches Nachttischlicht mit dimmbarer LED
 gid://shopify/Product/15449129746817	ok	Anti-Shake Sportkamera Wasserdicht
+gid://shopify/Product/16766106829191	ok	Buddha Klangschale aus Kupfer
+gid://shopify/Product/15454105239937	ok	Falt-Helm für Scooter & Fahrrad
+gid://shopify/Product/15481680757121	ok	HD Heimkino-Projektor für Smart Home
+gid://shopify/Product/15499492032897	ok	Faltbares Solar-Ladegerät
+gid://shopify/Product/15523938337153	ok	Kabelloser tragbarer Projektor

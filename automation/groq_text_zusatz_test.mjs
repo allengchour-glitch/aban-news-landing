@@ -539,7 +539,7 @@ console.log(JSON.stringify({ r }));`);
 const quelle = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
 {
   const s = quelle('cj_sku_import.mjs');
-  const g = [...s.matchAll(/if \(!kontingentFrei\(\)\) \{([^}]*)\}/g)].map(x => x[1]);
+  const g = [...s.matchAll(/if \((?:!\w+(?:\([^)]*\))? && )?!kontingentFrei\(\)\) \{([^}]*)\}/g)].map(x => x[1]);      // 06.12.2026: Wächter mit vorgeschalteter Sitzungs-Text-Vorgabe (seit 04.12.)
   pruefe('[s5][s6][s8] cj_sku_import: beide Wächter brechen die Schleife ab (break)', [g.length, g.every(b => /\bbreak;/.test(b))], [2, true]);
   pruefe('[s7] cj_sku_import: der zweite Wächter markiert den Suchauftrag als «Texte fehlen» (bleibt offen)', /st\.textFehlt = true/.test(g[1] || ''), true);
 }

@@ -754,6 +754,8 @@ fi
 [ -f "$REPO_AUTO/social_vorlauf.py" ] && { timeout 30 python3 "$REPO_AUTO/social_vorlauf.py" --zeile 2>/dev/null || echo "VORLAUF: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: CJ-BESTANDSALTER — Alter der letzten GÜLTIGEN CJ-Bestandsprüfung je Risikogruppe (besuchte Seiten, bestellte Produkte, ganzer Katalog); ⚠️ bei zu altem Bestellten/Besuchten, ⏳ bei altem Stand (Wache cj_lager_alter_wache.py, Kette versprechen_kette.sh).
 [ -f "$REPO_AUTO/cj_lager_alter_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/cj_lager_alter_wache.py" --zeile 2>/dev/null || echo "CJ-BESTANDSALTER: unklar (Zeile nicht lesbar)"; }
+# 06.12.2026: KIMI-TEXT — bezahlte letzte Reserve der Textkette (groq_text.mjs: Groq → Gemini gratis → DeepSeek → Kimi k2.6 → Gemini bezahlt): Tagesstand gegen den Deckel (KIMI_TAG_MAX_USD, Vorgabe 1.00), Boden (KIMI_MIN_GUTHABEN_USD, Vorgabe 8), ⚠️ bei gesperrtem Schlüssel/Guthaben.
+[ -f "$REPO_AUTO/kimi_text_ampel.py" ] && { timeout 20 python3 "$REPO_AUTO/kimi_text_ampel.py" --zeile 2>/dev/null || echo "KIMI-TEXT: unklar (Zeile nicht lesbar)"; }
 # 18.10. (Prüfung): unter _SOCIAL_STOPP zieht der Prüfer die vorausgeplanten Posts zurück — der Autopilot startet unter Stopp nicht, also auch hier (idempotent, billig).
 [ -f "${REPO_AUTO%/automation}/dropship/_SOCIAL_STOPP" ] && [ -f "$REPO_AUTO/social_vorlauf.py" ] && { SCHARF=1 timeout 150 python3 "$REPO_AUTO/social_vorlauf.py" --pruefen 2>&1 | tail -3 || true; }
 # 18.10.2026: KOMMENTARE-WACHE — der Autopilot räumt alle 3 h auf (social-comment-reply.mjs, Stand /tmp/_kommentare_stand.json). Bericht nur bei

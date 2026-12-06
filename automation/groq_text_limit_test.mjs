@@ -586,7 +586,7 @@ const quelle = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
   const c = s.lastIndexOf('/product/list?'), d = s.indexOf('/product/query?pid=', c);
   pruefe('cj_sku_import prüft ein zweites Mal direkt vor der Detailabfrage (nach bis zu 5 Listenabrufen)', c > 0 && d > c && s.slice(c, d).includes('kontingentFrei()'), true);
   pruefe('cj_sku_import endet bei leerer KI mit Exit 3 (lebendiger Zweig, kein toter Code)', /if \(kiLeer\)\s*\{[^\n]*process\.exit\(3\)/.test(s), true);
-  pruefe('cj_sku_import setzt kiLeer nur über den Wächter (an beiden Stellen)', (s.match(/if \(!kontingentFrei\(\)\)\s*\{\s*kiLeer = true;/g) || []).length, 2);
+  pruefe('cj_sku_import setzt kiLeer nur über den Wächter (an beiden Stellen)', (s.match(/if \((?:!\w+(?:\([^)]*\))? && )?!kontingentFrei\(\)\)\s*\{\s*kiLeer = true;/g) || []).length, 2);      // 06.12.2026: seit dem 04.12. steht vor dem Wächter eine Sitzungs-Text-Vorgabe («!mitVorgabe && …», «!hatVorgabe(pid) && …»)
 }
 {
   const s = quelle('cj_trending_import.mjs');

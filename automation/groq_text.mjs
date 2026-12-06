@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { floskelZaehler, VERBOTEN, beginntMitDies } from './cj_copy_prompt.mjs';
+import { erfundeneZahlen, quelleAusPrompt, zahlenHinweis } from './lib/zahlen_wache.mjs';
 // 26.11.2026: alle fünf Schlüssel (KEY4/KEY5 lagen ungenutzt im Env). Gemessen: je Schlüssel 8'000 Tokens/Minute und
 // ~1'000 Anfragen/Tag je Modell — 4 parallele Runner sprengten mit 3 Schlüsseln die Minutengrenze → «skip(gemini)», CJ-Punkte verloren.
 const KEYS = [...new Set([process.env.GROQ_API_KEY, process.env.GROQ_API_KEY2, process.env.GROQ_API_KEY3 || process.env.GROQ_API_KEY_3,
@@ -232,6 +233,7 @@ function alleGesperrt() {
 // geliefert, ist die Sperre von Groq kein Hindernis.
 export function kontingentFrei() {
   if (geminiFreiOffen()) return true;      // ein zweiter Gratis-Anbieter ist eingerichtet und heute nicht erschöpft → Groq allein entscheidet nicht
+  if (kimiOffen()) return true;            // 06.12.2026: bezahlte letzte Reserve (Tagesdeckel + Boden) eingerichtet und heute nicht erschöpft → Groq allein entscheidet nicht
   let m = null; try { if (schreibenErlaubt(process.env.GROQ_TPD_DATEI)) m = JSON.parse(fs.readFileSync(TPD_DATEI, 'utf8')); } catch {}
   if (merkerAktiv(m) && !(ersatzSeit > (m.gesetzt || 0))) return false;
   if (alleGesperrt() && !(ersatzSeit && Date.now() - ersatzSeit < 1800e3)) return false;
@@ -325,6 +327,112 @@ function geminiFreiOffen() {
   let m = null; try { if (schreibenErlaubt(process.env.GEMINI_FREI_DATEI)) m = JSON.parse(fs.readFileSync(GEMINI_FREI_DATEI, 'utf8')); } catch {}
   return !merkerAktiv(m, jetzt);
 }
+
+// ── 06.12.2026 KIMI = bezahlte LETZTE Reserve (Betreiber «cj produkten farmen 2027») ─────────────────────────────────────────────────────────────────────────────
+// Anlass: Die Groq-Tageskontingente (200'000 Tokens je Modell und Organisation) waren am 06.12. gegen 13:00 UTC leer, DeepSeek 0.00, Gemini bezahlt «prepayment depleted», kein Gemini-Gratis-Schlüssel →
+// alle Runner standen auf «PAUSE: Text-KI-Tageslimit». Kimi k2.6 liefert OHNE Denkmodus (thinking disabled, Temperatur 0.6 — andere Werte lehnt die API ab; mit Denkmodus kommt nach 33–45 s leerer content)
+// gültiges JSON in ~6 s: Bake-off 06.12. 10/10 (Format, du-Form, keine Floskeln, kein «Dies…»). Preis (platform.kimi.ai/docs/pricing/chat, 06.12.): Eingabe 0.95 / gecacht 0.16 / Ausgabe 4.00 USD je Mio. Tokens
+// → ~USD 0.0015–0.003 je Produkt. Ein bezahlter Ersatz, der stumm übernimmt, verwandelt einen Ausfall in eine Rechnung (14.09., Gemini: neun Tage) — darum:
+//  • HARTER Tagesdeckel KIMI_TAG_MAX_USD (Vorgabe 1.00 ≈ 330–700 Produkte), gezählt aus KIMI_LOG_DATEI (eine Zeile je Aufruf, UTC-Tag; atomares Anhängen, 4 Prozesse teilen sie);
+//  • Boden KIMI_MIN_GUTHABEN_USD (Vorgabe 8): liegt das Guthaben (API, höchstens alle 10 min gelesen) darunter, schliesst die Stufe 1 h — der Rest gehört anderen Werkzeugen (Caption-Engine);
+//  • Schlüssel 401/403 → 2 h zu, Guthaben/Quota leer → 1 h zu, Störung/Netz → 10 min zu (KIMI_SPERRE_DATEI);
+//  • jedes Ergebnis trägt _modell='kimi' (der Importer druckt es), die Ampel meldet «KIMI-TEXT: heute $x von $y»;
+//  • erfundene Zahlen (CR2032-Fall, lib/zahlen_wache.mjs): EINE zweite Anfrage mit Hinweis, sonst verworfen — Kimi ergänzt gern «übliche» Angaben, die nicht in den Features stehen.
+// Ohne KIMI_API_KEY ist die Stufe unwirksam (Zustand wie zuvor). Bewusst OHNE Floskel-Nachbesserung (jede Anfrage kostet) — die Kette bessert danach nicht nach.
+const KIMI_KEY = (process.env.KIMI_API_KEY || '').trim();
+const KIMI_MODELL = (process.env.KIMI_TEXT_MODELL || 'kimi-k2.6').trim();
+const KIMI_PREIS = { ein: 0.95, cache: 0.16, aus: 4.0 };      // USD je Mio. Tokens
+const zahlEnv = (name, vorgabe) => { const r = process.env[name]; if (r == null || String(r).trim() === '') return vorgabe; const x = Number(r); return Number.isFinite(x) && x >= 0 ? x : vorgabe; };
+const KIMI_TAG_MAX = zahlEnv('KIMI_TAG_MAX_USD', 1.0);
+const KIMI_BODEN = zahlEnv('KIMI_MIN_GUTHABEN_USD', 8);
+const KIMI_TMP = process.env.KIMI_TMP_DIR || '/tmp';      // nur für den Selbsttest: der Standardpfad zeigt dann in einen Wegwerf-Ordner (die Mutationsprobe «Attrappen-Schutz weg» schrieb sonst in die ECHTEN Dateien, 06.12.)
+const KIMI_LOG = process.env.KIMI_LOG_DATEI || KIMI_TMP + '/kimi_text_log.tsv';
+const KIMI_SPERRE = process.env.KIMI_SPERRE_DATEI || KIMI_TMP + '/kimi_text_sperre.json';
+const KIMI_SPERRE_SEK = { schluessel: 7200, guthaben: 3600, boden: 3600, stoerung: 600 };
+const KIMI_SPERRE_MAX = 8 * 3600e3;
+// USD je Aufruf aus der Nutzungsangabe (usage.cached_tokens oder prompt_tokens_details.cached_tokens)
+export function kimiKosten(u) {
+  const ein = Number(u?.prompt_tokens) || 0, aus = Number(u?.completion_tokens) || 0;
+  const cache = Math.min(ein, Number(u?.cached_tokens ?? u?.prompt_tokens_details?.cached_tokens) || 0);
+  return ((ein - cache) * KIMI_PREIS.ein + cache * KIMI_PREIS.cache + aus * KIMI_PREIS.aus) / 1e6;
+}
+const kimiDateiOk = () => schreibenErlaubt(process.env.KIMI_LOG_DATEI);
+export function kimiHeute(jetzt = Date.now()) {
+  const tag = new Date(jetzt).toISOString().slice(0, 10);
+  let usd = 0, n = 0;
+  try { if (kimiDateiOk()) for (const z of fs.readFileSync(KIMI_LOG, 'utf8').split('\n')) { if (!z.startsWith(tag)) continue; const sp = z.split('\t'), x = Number(sp[1]); if (Number.isFinite(x)) { usd += x; if (sp[6] === 'ok') n++; } } } catch {}
+  return { usd, n, max: KIMI_TAG_MAX };
+}
+function kimiBuchen(jetzt, usd, u, was) {
+  if (!kimiDateiOk()) return;
+  try { fs.appendFileSync(KIMI_LOG, [new Date(jetzt).toISOString(), usd.toFixed(6), u?.prompt_tokens ?? '', u?.cached_tokens ?? u?.prompt_tokens_details?.cached_tokens ?? '', u?.completion_tokens ?? '', KIMI_MODELL, was].join('\t') + '\n'); } catch {}
+}
+function kimiDateiLesen() { try { return kimiDateiOk() ? (JSON.parse(fs.readFileSync(KIMI_SPERRE, 'utf8')) || {}) : {}; } catch { return {}; } }      // Sperre UND Guthaben-Zwischenspeicher teilen sich die Datei
+function kimiSperreLesen(jetzt = Date.now()) {
+  const m = kimiDateiLesen();
+  return (Number.isFinite(m.bis) && m.bis - jetzt <= KIMI_SPERRE_MAX && !(Number(m.gesetzt) > jetzt + 120e3)) ? m : null;      // unplausibel (Uhrsprung, fremder Schreiber) = keine Sperre
+}
+function kimiSperren(grund, sek = KIMI_SPERRE_SEK[grund] || 600, extra = {}) {
+  if (!kimiDateiOk()) return;
+  const jetzt = Date.now(), tmp = KIMI_SPERRE + '.' + process.pid;
+  let alt = {}; try { alt = JSON.parse(fs.readFileSync(KIMI_SPERRE, 'utf8')) || {}; } catch {}
+  try { fs.writeFileSync(tmp, JSON.stringify({ ...alt, bis: jetzt + sek * 1000, gesetzt: jetzt, grund, ...extra })); fs.renameSync(tmp, KIMI_SPERRE); }
+  catch { try { fs.unlinkSync(tmp); } catch {} }
+}
+// offen = Schlüssel da, nicht gesperrt, Tagesdeckel nicht erreicht. Synchron (kontingentFrei() ist es auch); der Boden wird vor dem Aufruf geprüft (kimiGuthabenOk).
+export function kimiOffen(jetzt = Date.now()) {
+  if (!KIMI_KEY || !kimiDateiOk()) return false;
+  const s = kimiSperreLesen(jetzt); if (s && s.bis > jetzt) return false;
+  return kimiHeute(jetzt).usd < KIMI_TAG_MAX;
+}
+async function kimiGuthabenOk() {
+  const jetzt = Date.now(), s = kimiDateiLesen();
+  let g = Number(s.guthaben); const gt = Number(s.guthabenT);
+  if (!(Number.isFinite(g) && Number.isFinite(gt) && jetzt - gt < 600e3 && gt <= jetzt + 60e3)) {
+    try {
+      const r = await fetch('https://api.moonshot.ai/v1/users/me/balance', { headers: { Authorization: `Bearer ${KIMI_KEY}` } });
+      const j = await r.json(); g = Number(j?.data?.available_balance);
+      if (Number.isFinite(g)) { try { const tmp = KIMI_SPERRE + '.' + process.pid; fs.writeFileSync(tmp, JSON.stringify({ ...(s || {}), guthaben: g, guthabenT: jetzt })); fs.renameSync(tmp, KIMI_SPERRE); } catch {} }
+    } catch { return true; }      // Netz-Blip: der Tagesdeckel schützt auch ohne Boden
+  }
+  if (Number.isFinite(g) && g < KIMI_BODEN) { kimiSperren('boden', undefined, { guthaben: g, guthabenT: jetzt }); return false; }
+  return true;
+}
+// Eine Anfrage → { o, usd } | { fehler }. Fehler sperren die Stufe (Schlüssel/Guthaben/Störung); «format» (kein JSON) nicht.
+async function kimiAnfrage(prompt) {
+  let r, text = '';
+  try {
+    r = await fetch('https://api.moonshot.ai/v1/chat/completions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${KIMI_KEY}` },
+      body: JSON.stringify({ model: KIMI_MODELL, temperature: 0.6, max_tokens: 1500, thinking: { type: 'disabled' }, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }) });
+    text = await r.text();
+  } catch { return { fehler: 'stoerung' }; }
+  let j = null; try { j = JSON.parse(text); } catch {}
+  if (r.status === 401 || r.status === 403) return { fehler: 'schluessel' };
+  if (r.status === 402 || (r.status === 429 && /quota|balance|suspend|insufficient|arrear/i.test(text))) return { fehler: 'guthaben' };
+  if (r.status === 429 || r.status >= 500 || !j) return { fehler: 'stoerung' };
+  const jetzt = Date.now(), usd = j.usage ? kimiKosten(j.usage) : 0;
+  if (j.usage) kimiBuchen(jetzt, usd, j.usage, 'ok');
+  if (j.error) return { fehler: /quota|balance|insufficient/i.test(JSON.stringify(j.error)) ? 'guthaben' : 'stoerung' };
+  const o = jsonAusText(j.choices?.[0]?.message?.content);
+  return o && o.title && o.html ? { o, usd } : { fehler: 'format', usd };
+}
+async function kimiText(prompt) {
+  if (!kimiOffen() || !(await kimiGuthabenOk())) return null;
+  const quelle = quelleAusPrompt(prompt);
+  let p = prompt;
+  for (let versuch = 0; versuch < 2; versuch++) {
+    if (versuch && !kimiOffen()) return null;
+    const a = await kimiAnfrage(p);
+    if (a.fehler === 'format') continue;
+    if (a.fehler) { kimiSperren(a.fehler); return null; }
+    const falsch = erfundeneZahlen(a.o, quelle);
+    if (!falsch.length) return a.o;
+    kimiBuchen(Date.now(), 0, null, 'erfundene-zahlen:' + falsch.join(','));
+    p = prompt + zahlenHinweis(falsch);
+  }
+  return null;      // auch die zweite Fassung erfindet Zahlen (oder kein JSON) → das Produkt wird verworfen, nicht mit einer unbelegten Angabe angelegt
+}
 let groqTotGemeldet = false;
 
 async function deepseekText(prompt) {
@@ -397,6 +505,7 @@ export async function textErzeugen(prompt) {
     if (f) { f._modell = 'gemini-gratis'; return f; }      // kein ersatzSeit: geminiFreiOffen() entscheidet in kontingentFrei() selbst, solange der Anbieter offen ist
   }
   const d = await mitNachbesserung(await deepseekText(prompt), prompt, deepseekText); if (d) { d._modell = 'deepseek'; ersatzSeit = Date.now(); return d; }
+  const k = await kimiText(prompt); if (k) { k._modell = 'kimi'; ersatzSeit = Date.now(); return k; }
   const m = await mitNachbesserung(await geminiText(prompt), prompt, geminiText); if (m) { m._modell = 'gemini'; ersatzSeit = Date.now(); return m; }
   return null;
 }

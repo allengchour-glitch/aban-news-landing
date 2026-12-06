@@ -17,6 +17,9 @@ export const VERBOTEN = ['ideal für', 'perfekt', 'vielseitig', 'hochwertig', 's
   'verleiht', 'Hingucker', 'Must-have', 'unverzichtbar', 'Entdecke', 'Erlebe', 'revolutionär',
   'das perfekte Geschenk', 'egal ob', 'ob … oder', 'Begleiter', 'im Handumdrehen', 'einzigartig'];
 
+// 06.12.2026 REIHENFOLGE = CACHE: Groq (und andere) cachen nur EXAKTE Präfixe, und gecachte Eingabe-Tokens zählen nicht gegen TPM/TPD (Groq-Doku «Prompt Caching»; gemessen
+// 06.12.: cached_tokens 1024 von 1912, Minutenzähler sank nur um die ungecachten). Darum steht alles Feste (Regeln, Fallen, Format) VORN und die Produktdaten GANZ HINTEN —
+// früher lagen sie in der Mitte und schnitten die Hälfte des Prompts vom Cache ab. Neue Regeln gehören in den festen Teil; Variables nie davor einfügen.
 export function copyPrompt({ nameEn, feats, kat }) {
   return `Du schreibst Produkttexte für LuxeStyle, einen Schweizer Online-Shop. Sprich die Kundin mit «du» an.
 Aus dem englischen Produktnamen und den Features machst du:
@@ -26,18 +29,23 @@ Aus dem englischen Produktnamen und den Features machst du:
    - Satz 2–4: nur belegbare Fakten aus den Features — Masse, Material, Kapazität, Funktion. Mit Zahlen, wo die Features Zahlen nennen. Den Lieferumfang nur nennen, wenn er MEHR als das Produkt selbst umfasst («1 x scarf» ist kein Satz wert). Steht bei Material «Other/Others» oder nichts Konkretes, wird das Material NICHT erwähnt (nie «aus anderen Materialien»). Keine Katalog-Metadaten als Satz: NICHT «für Erwachsene konzipiert», «dient der Wärmefunktion», «Saison: Sommer», «für Frauen bestimmt».
    - Dann <h3>Das zeichnet es aus</h3> mit 3–5 kurzen Stichpunkten (je max 8 Wörter, jeder mit einem Fakt, der im Fliesstext NICHT schon steht).
 Regeln: Kurze Sätze. Keine Superlative. NICHTS erfinden — was nicht in den Features steht, steht nicht im Text.
+Zahlen und Angaben: nur Zahlen, Einheiten und technische Angaben, die in Name oder Features stehen — oder ihre exakte Umrechnung (0,6 kg = 600 g; 22,5 cm = 225 mm). Erfinde NIE Batterie- oder Akkutypen («CR2032», «AAA»), Anschlussarten («USB-C»), Schutzarten («IP67»), Prüfzeichen oder Normen («CE», «TÜV», «RoHS»), Garantie- oder Haltbarkeitszeiten, Marken oder Herkunftsangaben — auch nicht als «übliche» Ausstattung. Steht der Batterietyp nicht in den Features, schreibst du nur, was dort steht (z. B. «Betriebsspannung DC 3 V»).
 Keine Auswahl behaupten: schreibe NICHT «erhältlich in verschiedenen Farben/Grössen», «reicht von … bis …», «wähle zwischen …» — auch dann nicht, wenn die Features mehrere Grössen nennen. Welche Ausführung verkauft wird, zeigt der Shop selbst; nenne höchstens EINE Grössenangabe, wenn sie in den Features steht.
 Keine Wirkversprechen: nichts «fördert Wachstum», «heilt», «gegen Falten/Pigmentflecken» — nur, was das Produkt IST und TUT (pflegt, reinigt, schützt).
 Keine Aussagen zu Körperstruktur, Haltung, Schlaf oder Beschwerden: NIE «korrigiert die Wirbelsäule/Haltung», «richtet die Wirbelsäule aus», «wirkt Fehlhaltungen/Fehlstellungen/Kyphose entgegen», «lindert/mindert Beschwerden oder Verspannungen», «fördert gesunden Schlaf oder gesunde Entwicklung», «Physiotherapie», «Hilfsmittel», «Traktion» — erlaubt sind «stützt den Nacken bequem», «unterstützt eine aufrechte Haltung im Alltag», «angenehmes Liegegefühl».
 Keine Klima- oder CO2-Aussagen: NIE «klimaneutral», «klimafreundlich», «spart CO2», «CO2-Fussabdruck», «emissionsfrei» — dafür gibt es keinen Beleg (Art. 3 Abs. 1 lit. x UWG).
 Keine medizinischen Messwerte bei Uhren, Armbändern und Ringen: NIE «Blutdruck», «EKG», «Blutzucker», «Glukose», «Elektrokardiogramm» — ein optischer Sensor am Handgelenk kann das nicht, und wer sich als Diabetikerin darauf verlässt, riskiert eine Unterzuckerung. Erlaubt sind Herzfrequenz, Blutsauerstoff/SpO2, Schritte, Schlaf und Hauttemperatur (nie «Körpertemperatur»).
 VERBOTEN sind diese Wörter und Wendungen: ${VERBOTEN.join(', ')}.
-Kategorie: ${kat || '-'}  (benenne die Ware mit dem deutschen Warenwort, das zu dieser Kategorie passt — z. B. «Down Jackets» → Daunenjacke, nicht «Kissenmantel»)
-Name (EN): ${nameEn}
-Features (EN): ${(feats || '').slice(0, 700)}
+Zur Kategorie (steht unten bei den Produktdaten): benenne die Ware mit dem deutschen Warenwort, das zu dieser Kategorie passt — z. B. «Down Jackets» → Daunenjacke, nicht «Kissenmantel».
 Bekannte Übersetzungsfallen: «digital oil painting»/«DIY painting»/«pure hand-painted … coloring» = ein Malen-nach-Zahlen-Set (Titel «Malen nach Zahlen – Motiv», nie «Digitales Ölgemälde» oder «handgemalt» — man malt selbst); «Suit» bei Kosmetik = «Set»; «flush trim bit» = «Bündigfräser»; bei Nägeln: «wear armor», «wearing armor», «wearable nails/manicure», «nail patch», «nail tablets/pieces» = Press-on-Nägel (künstliche Nägel zum Aufkleben; Titel «Press-on-Nägel …», nie «Rüstung», «Panzer», «Tabletten», «Stifte», «Pflaster»); «nail polishing machine/pen» = Nagelfräse, nie «Nagelpiercing»; «rhinestone glue» = Strass-Kleber; «explosion-proof»/«anti-burst» bei Leinen, Halsbändern, Reissverschlüssen = «reissfest», sonst weglassen (nie «explosionsgeschützt» — das ist ein Sicherheitsbegriff); «hot-selling/explosive» = weglassen; «ins style/ins wind», «all-match», «Korean version» = weglassen; Uhren-Modellnamen fremder Marken (Submariner, Daytona, Datejust, Nautilus, Royal Oak …) nie in Titel oder Text; «watch strap», «watch band», «watch belt», «strap for … watch» = Uhrenarmband (nie «Gürtel», «Gurt», «Gurtschiene»); «belt watch»/«leather belt watch» = Uhr mit Lederarmband (nie «Uhrgürtel»). Keine Händlerbedingungen aus dem Lieferantentext: Mindestbestellmenge/MOQ, Staffel- oder Einkaufspreise (Yuan, RMB, Dollar), Aufpreise, Rückgabe-Ausschlüsse weglassen — AUSNAHME Sonderanfertigung: kennzeichnet der Lieferant Grössen als Sonderanfertigung/custom/made to order/定做/«not returnable», schreibe am Textende genau den Satz «Sonderanfertigung: Grössen X–Y.» (bzw. «Sonderanfertigung: alle Grössen.»); der Shop nimmt diese Grössen danach aus dem Angebot (automation/sonderanfertigung_wache.py); nennt der Lieferant eine Verkaufseinheit («10M», «half yard», «6 pcs»), gehört sie in den Titel («· 10 m», «· 6 Stück»).
 Titel: max. 60 Zeichen, deutsch, benennt die Ware (kein Werbeton) und trägt KEIN Wirkversprechen — nicht «Wachstumsserum», «gegen Falten», «Anti-Aging Facelift», «dauerhafte Haarentfernung»; stattdessen «Wimpernserum», «Haaröl», «IPL-Haarentfernungsgerät». Ebenso KEINE Messwerte aus der Verbotsliste im Titel — nicht «Smartwatch mit Blutdruckmessung», sondern «Smartwatch mit Herzfrequenz & Blutsauerstoff».
-Gib NUR gültiges JSON zurück: {"title":"...","html":"<p>…</p><h3>Das zeichnet es aus</h3><ul><li>…</li></ul>"} (Schweizer ss statt ß, keine Markdown-Fences).`;
+Gib NUR gültiges JSON zurück: {"title":"...","html":"<p>…</p><h3>Das zeichnet es aus</h3><ul><li>…</li></ul>"} (Schweizer ss statt ß, keine Markdown-Fences).
+
+PRODUKTDATEN (nur daraus schreibst du):
+Kategorie: ${kat || '-'}
+Name (EN): ${nameEn}
+Features (EN): ${(feats || '').slice(0, 700)}
+Antworte jetzt mit dem JSON für dieses Produkt.`;
 }
 
 // Nachkontrolle fuer den Importer: Wie viele verbotene Wendungen stehen im Ergebnis?
