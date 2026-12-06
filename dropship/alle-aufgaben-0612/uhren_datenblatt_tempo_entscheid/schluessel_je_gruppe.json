@@ -1,0 +1,185 @@
+{
+ "Haushalt": {
+  "produkte": 264,
+  "schluessel": [
+   [
+    "material",
+    129
+   ],
+   [
+    "style",
+    127
+   ],
+   [
+    "color",
+    83
+   ],
+   [
+    "size",
+    66
+   ],
+   [
+    "category",
+    46
+   ],
+   [
+    "pattern",
+    45
+   ],
+   [
+    "dimensions",
+    36
+   ],
+   [
+    "voltage",
+    36
+   ],
+   [
+    "light color",
+    29
+   ],
+   [
+    "specifications",
+    29
+   ],
+   [
+    "colors",
+    29
+   ],
+   [
+    "shape",
+    26
+   ],
+   [
+    "power",
+    18
+   ],
+   [
+    "color classification",
+    18
+   ]
+  ]
+ },
+ "Schmuck": {
+  "produkte": 36,
+  "schluessel": [
+   [
+    "material",
+    30
+   ],
+   [
+    "style",
+    21
+   ],
+   [
+    "color",
+    13
+   ],
+   [
+    "colors",
+    13
+   ],
+   [
+    "size",
+    10
+   ],
+   [
+    "trendy element",
+    10
+   ],
+   [
+    "shape",
+    6
+   ],
+   [
+    "type",
+    6
+   ],
+   [
+    "design",
+    4
+   ],
+   [
+    "processing technique",
+    4
+   ],
+   [
+    "processing technology",
+    4
+   ],
+   [
+    "features",
+    3
+   ],
+   [
+    "colour",
+    3
+   ],
+   [
+    "target audience",
+    3
+   ]
+  ]
+ },
+ "Taschen": {
+  "produkte": 72,
+  "schluessel": [
+   [
+    "material",
+    56
+   ],
+   [
+    "style",
+    29
+   ],
+   [
+    "color",
+    28
+   ],
+   [
+    "capacity",
+    14
+   ],
+   [
+    "size",
+    14
+   ],
+   [
+    "pattern",
+    13
+   ],
+   [
+    "function",
+    13
+   ],
+   [
+    "colors",
+    10
+   ],
+   [
+    "lining texture",
+    8
+   ],
+   [
+    "applicable gender",
+    8
+   ],
+   [
+    "opening method",
+    7
+   ],
+   [
+    "fabric",
+    5
+   ],
+   [
+    "weight",
+    5
+   ],
+   [
+    "lining material",
+    4
+   ]
+  ]
+ }
+}

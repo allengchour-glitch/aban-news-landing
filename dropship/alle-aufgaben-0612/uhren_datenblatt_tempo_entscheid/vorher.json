@@ -1,0 +1,141 @@
+{
+ "id": "uhren_datenblatt_tempo_entscheid",
+ "zeitpunkt_utc": "2026-12-06T23:35Z",
+ "messgeraet": "python3 tools/cj_details_vergleich.py --abdeckung Uhren (gleicher Zähler wie 05.12.)",
+ "zaehler_uhren": {
+  "aktiv": 2968,
+  "ohne_block": 2153,
+  "ohne_block_prozent": 73,
+  "mit_block": 815,
+  "duenn_hoechstens_4_zeilen": 587,
+  "fremde_liste": 0,
+  "bezug_05_12_abends": {
+   "aktiv": 2958,
+   "ohne_block": 2158,
+   "mit_block": 800
+  }
+ },
+ "befund_widerlegt": "Auftragstext «rund 63 Uhren in einem Tag, bei diesem Tempo rund 33 Tage»: andere Zählung (Datenblock-Marker 864/2963). Mit dem Zähler vom 05.12. wuchs «mit Block» von 800 auf 815 in 28 h; Ledger-Zeilen zu Uhren mit gesetzt/upgrade 115 seit 05.12. 23:47 UTC unverändert (24 h: 0 Uhren)",
+ "tempo_nachtrag": {
+  "ledger_zeilen_05_12_19_28": 6049,
+  "ledger_zeilen_06_12_23_29": 6179,
+  "zuwachs_28h": 130,
+  "je_tag": 111,
+  "takt_aufrufe_06_12_gesamt": 21409,
+  "takt_aufrufe_cj_specs_backfill": 271,
+  "anteil_prozent": 1.27
+ },
+ "reihenfolge_prio_liste": {
+  "zeilen": 46514,
+  "mit_sitzungen_groesser_0": 90,
+  "davon_noch_offen": 0,
+  "offen_gesamt": 40339,
+  "uhren_unter_den_naechsten_400_offenen": 25,
+  "uhren_in_prio_liste": 2527,
+  "uhren_aktiv": 2968
+ },
+ "duenne_blocks_der_nicht_uhren": {
+  "gesetzt_gesamt": 3368,
+  "hoechstens_2_zeilen": 2230,
+  "mindestens_5_zeilen": 148
+ },
+ "signale_uhren_ohne_block": {
+  "bestellt_5": [
+   "smartwatch-fur-damen-mit-bluetooth-telefonie-645200",
+   "herren-quarzuhr-mit-stahlband-678080",
+   "mechanische-taschenuhr-im-antik-stil-610500",
+   "exquisite-herren-quarzuhr-604500",
+   "herrenuhr-mit-mondphase-434880"
+  ],
+  "gsc_100": 100,
+  "sitzungen_30t": 1,
+  "besuchte_seiten_26": 26
+ },
+ "material_metafeld_trockenlauf": {
+  "uhren_mit_block": 815,
+  "davon_mit_gehaeusematerial_zeile": 14,
+  "zaehlung": {
+   "Block ohne Gehäusematerial": 801,
+   "Metafeld leer, Gehäusematerial da": 5,
+   "passt": 2,
+   "Metafeld widerspricht": 3,
+   "Metafeld «Glas», Gehäuse anders": 4
+  },
+  "beispiele": {
+   "Metafeld leer, Gehäusematerial da": [
+    [
+     "armbanduhr-rettangolo-rechteckig-unisex",
+     "",
+     "Metall-Legierung"
+    ],
+    [
+     "herrenuhr-set-magnate-quarz-armband",
+     "",
+     "Metall-Legierung"
+    ],
+    [
+     "herren-armbanduhr-mit-quarzwerk-30-m-wasserdic-0a0583",
+     "",
+     "Metall-Legierung"
+    ]
+   ],
+   "passt": [
+    [
+     "holz-armbanduhr-sportlich-personalisiert-623700",
+     "Holz",
+     "Holz"
+    ],
+    [
+     "edle-quarzuhr-aus-edelstahl-eca88d",
+     "Legierung",
+     "Metall-Legierung"
+    ]
+   ],
+   "Metafeld widerspricht": [
+    [
+     "multifunktionaler-chronograph-sport-quarzuhr-026688",
+     "Edelstahl",
+     "Metall-Legierung"
+    ],
+    [
+     "herren-quarzuhr-mit-chronograph-und-kalender-712256",
+     "Edelstahl",
+     "Metall-Legierung"
+    ],
+    [
+     "sportuhr-mit-quarzwerk-56-mm-30-m-wasserdicht-804608",
+     "Kunststoff",
+     "Harz"
+    ]
+   ],
+   "Metafeld «Glas», Gehäuse anders": [
+    [
+     "personalisierte-quarzuhr-im-trend-design-febd59",
+     "Glas",
+     "Stahl"
+    ],
+    [
+     "armbanduhr-aus-holz-mit-chronograph-und-kalend-87818a",
+     "Glas",
+     "Holz"
+    ],
+    [
+     "sportliche-chronographen-uhr-mit-luminanz-c1708d",
+     "Glas",
+     "Metall-Legierung"
+    ]
+   ]
+  },
+  "metafeld_material_gesetzt_uhren": 1516,
+  "metafeld_leer": 1452,
+  "metafeld_glas": 709
+ },
+ "daemon": {
+  "pid": 25933,
+  "laufzeit_s": 12260,
+  "gestartet_ca": "2026-12-06T20:18Z",
+  "kommando": "node automation/cj_specs_backfill.mjs (LIMIT=400, SPECS_ANTEIL_S Standard 150)"
+ },
+ "shop_schreibungen_dieser_sitzung": 0,
+ "sicherung": "Voll-Export aller 2968 aktiven Uhren (Beschreibung, Metafeld material, Tags) nur lokal: /tmp/claude-0/sicherung-0612/uhren_datenblatt_tempo_entscheid/uhren_vorher_voll.json; die 122 Stufe-1-Produkte zusätzlich hier: vorher_stufe1_beschreibung.json"
+}
