@@ -2087,3 +2087,4 @@ gid://shopify/Product/15518549148033	ok	Smartwatch mit Fernbedienung für Sport 
 gid://shopify/Product/15518617338241	ok	Echtleder Armband für Smartwatch
 gid://shopify/Product/16612786241927	ok	Metallarmband für Smartwatch
 gid://shopify/Product/16612790501767	ok	Smartwatch-Armband aus Harz
+gid://shopify/Product/15433464217985	ok	RGB-Kopfhörerständer mit E-Sports-Rhythmusbeleuchtung
