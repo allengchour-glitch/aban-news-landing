@@ -16,6 +16,25 @@ Kandidaten: Google-Liste (dropship/_google_feedback_stand.json, Klasse «Inappro
 zu Haut/Nagel/Fuss-Themen (Shopify-Suche). Ledger dropship/_bild_heilversprechen.txt (handle, befund, zeit) —
 geprüfte Handles werden übersprungen. DRY (Standard) misst nur, SCHARF=1 schreibt. Bericht
 dropship/BILD-HEILVERSPRECHEN.md.
+
+NEU 06.12.2026 (Inventur «smart_armband_gesundheitsbild») — MESS-/GESUNDHEITSVERSPRECHEN AUF WEARABLE-BILDERN:
+Das Hauptbild des «Smart Armband mit Hauttemperaturmessung» trug «ECG and heart rate · Blood oxygen and body
+temperature · All accurate to medical level» — der TEXT-Wächter (`wearable_messversprechen.py`) hatte EKG/Blutdruck/
+Blutzucker aus Titel und Beschreibung längst gestrichen, das BILD sagte weiter das Gegenteil. Die Wörter standen nicht in
+MEDIZIN (nur Krankheit/Heilung), und — der eigentliche Fund — die alte Lesart sah sie gar nicht: `lies()` wandelt in
+Graustufen (`L`), und WEISSE Schrift auf orange-rotem Banner hat dort zu wenig Kontrast (gemessen: «standby health
+monitoring Samsung mobile phone same screen», die drei Versprechen fehlten). Der MIN-Kanal (Minimum aus R/G/B) liest sie
+vollständig. Darum jetzt: `lies_mess()` (MIN-Kanal, 1600 px, zwei Seitenlayouts) + Muster `MESS`:
+  hart  = medical level/grade/standard · ECG · EKG · electrocardiogram · blood pressure · blood sugar/glucose · uric acid
+          (dieselbe Liste wie KRITISCH im Text-Wächter: ein optischer Sensor am Handgelenk misst sie nicht)
+  weich = SpO2 · blood oxygen · oxygen saturation (Wellness-Funktion, im TEXT erlaubt — im Bild nur mit Auftrag zählt sie
+          mit; HEIL_MESS_WEICH=0 nimmt sie aus der Entscheidung, Standard = an wie beauftragt)
+Beide Lesarten ersetzen die alte NICHT: MEDIZIN/STAEMME arbeiten weiter auf `lies()`/`lies_roh()`.
+HEIL_KANDIDATEN=wearable → aktive Smartwatches/-bänder/Fitness-Tracker (Tag sort-fitness-tracker-smartbands + Titelsuche),
+                       eigenes Ledger dropship/_bild_heilversprechen_wearable.txt und Bericht ...-WEARABLE.md
+HEIL_HANDLES=h1,h2   → nur diese Produkte (kein Ledger-Skip) · HEIL_LEDGER=… / HEIL_BERICHT=… überschreiben die Pfade
+                       (alle Namen mit Präfix HEIL_ — der Aufseher-Lauf teilt sich die Umgebung mit vielen Skripten)
+Selbsttest + Mutationsprobe: python3 automation/bild_heilversprechen_test.py (kein Netz, schreibt nichts).
 """
 import datetime, io, json, os, re, subprocess, sys, time
 # 23.09.: Tesseract startet je Aufruf eigene OpenMP-Threads — vier parallele Aufrufe trieben die Last auf 16.
@@ -27,8 +46,13 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEDGER = os.path.join(ROOT, "dropship", "_bild_heilversprechen.txt")
-BERICHT = os.path.join(ROOT, "dropship", "BILD-HEILVERSPRECHEN.md")
+KANDIDATEN = os.environ.get("HEIL_KANDIDATEN", "").strip().lower()     # "" = Haut/Nagel + Google-Liste · "wearable"
+HANDLES = [h.strip() for h in os.environ.get("HEIL_HANDLES", "").split(",") if h.strip()]
+_WEAR = KANDIDATEN == "wearable"
+# 06.12.2026: Wearable-Läufe haben ein EIGENES Ledger — die 2'677 «sauber»-Urteile des Haut/Nagel-Laufs wurden ohne
+# Mess-Lesart gefällt und würden sonst jedes Wearable überspringen, das dort einmal stand.
+LEDGER = os.environ.get("HEIL_LEDGER") or os.path.join(ROOT, "dropship", "_bild_heilversprechen_wearable.txt" if _WEAR else "_bild_heilversprechen.txt")
+BERICHT = os.environ.get("HEIL_BERICHT") or os.path.join(ROOT, "dropship", "BILD-HEILVERSPRECHEN-WEARABLE.md" if _WEAR else "BILD-HEILVERSPRECHEN.md")
 STAND_GOOGLE = os.path.join(ROOT, "dropship", "_google_feedback_stand.json")
 SHOP = "au3j0y-hq.myshopify.com"
 TOK = (os.environ.get("SHOPIFY_ADMIN_TOKEN") or (open("/tmp/cj_shop_token.txt").read() if os.path.exists("/tmp/cj_shop_token.txt") else "")).strip()

@@ -60,7 +60,7 @@ PLAN = {
     },
     # Uhren: 1'153 von 2'974 (38 %) ohne Chip — meist unisex-Quarz-/Sport-/Armbanduhren ohne «Herren»/«Damen» im Titel. Vorhandene Fachkollektionen decken davon
     # ~250 (Holzuhren 72, Smartwatch-Armbänder 72, Smartwatches 46, Metallarmbänder 20, Fitness-Tracker 21 …); der grosse Rest braucht NEUE Kollektionen (Sport-, Quarz-,
-    # Taschenuhren) — siehe dropship/alle-aufgaben-0612/unterkategorien_6_hauptkategorien/BERICHT.md.
+    # Taschenuhren) — Messdaten vorher/nachher: dropship/alle-aufgaben-0612/unterkategorien_6_hauptkategorien/ (vorher_messung.json, nachher_messung.json).
     "Uhren": {
         "reihenfolge": [],
         "einhaengen": [

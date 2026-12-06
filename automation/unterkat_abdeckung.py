@@ -147,9 +147,22 @@ def mit_kindern(items):
     return out
 
 
-def zu_grob(je_kind, aktiv, hat_kinder):
-    """Rein: Unterkollektionen mit > GROSS_ANTEIL der Hauptkategorie, die selbst keine Unterpunkte haben (Blätter)."""
-    return sorted(k for k, n in je_kind.items() if aktiv and n / aktiv > GROSS_ANTEIL and k not in hat_kinder)
+def sammel_chips(items):
+    """Handles der Menüpunkte, deren Titel auf «(alle)» endet: bewusste Sammel-Chips («Küche & Kochen (alle)»). Sie sind per Absicht gross und gelten nicht als «zu grob».
+    06.12.2026: Küche meldete «zu grob: sub-kueche» (75 %), obwohl ohne diesen Chip 0 Produkte ohne Unterkollektion blieben — die 27 Fachkollektionen schneiden die
+    Kategorie längst; der Alarm war ein Messartefakt des Sammel-Chips (gemessen mit Lücke ohne den Chip: 0 von 1'420)."""
+    out = set()
+    for s in items or []:
+        h = handle_aus_url(s.get("url"))
+        if h and re.search(r"\(alle\)\s*$", s.get("title") or "", re.I):
+            out.add(h)
+        out |= sammel_chips(s.get("items"))
+    return out
+
+
+def zu_grob(je_kind, aktiv, hat_kinder, sammel=frozenset()):
+    """Rein: Unterkollektionen mit > GROSS_ANTEIL der Hauptkategorie, die selbst keine Unterpunkte haben (Blätter) und kein bewusster «(alle)»-Sammel-Chip sind."""
+    return sorted(k for k, n in je_kind.items() if aktiv and n / aktiv > GROSS_ANTEIL and k not in hat_kinder and k not in sammel)
 
 
 def menue_punkte(gql):
@@ -254,7 +267,7 @@ def messen(nur=None, gql=None):
             continue
         a = abdeckung(prod, kinder, h)
         a.update({"titel": it["title"], "handle": h, "kinder": kinder, "sekunden": round(time.time() - t, 1)})
-        a["gross"] = zu_grob(a["je_kind"], a["aktiv"], mit_kindern(it["items"]))
+        a["gross"] = zu_grob(a["je_kind"], a["aktiv"], mit_kindern(it["items"]), sammel_chips(it["items"]))
         a["kandidaten"] = kandidaten(gql, a, a["aktiv"]) if a["anteil_ohne"] >= SCHWELLE_ANTEIL and a["aktiv"] >= MIN_AKTIV else []
         a.pop("koll_alle", None)
         a["koll_ohne"] = dict(sorted(a["koll_ohne"].items(), key=lambda x: -x[1])[:40])
@@ -376,6 +389,12 @@ def selbsttest():
         if m.zu_grob({"x": 60, "y": 10, "z": 51}, 100, {"x"}) != ["z"] or m.zu_grob({"x": 60}, 100, set()) != ["x"] or m.zu_grob({"x": 50}, 100, set()) != [] \
                 or m.zu_grob({"x": 60}, 0, set()) != []:
             f.append("J zu grob: Blatt >50 % = Befund, Elternteil nicht, genau 50 % nicht, leere Kategorie nie")
+        sm = [{"title": "Küche (alle)", "url": "/collections/s1", "items": []}, {"title": "Grillen", "url": "/collections/g1", "items": [{"title": "Alles (ALLE) ", "url": "/collections/s2"}]},
+              {"title": "Alle Messer", "url": "/collections/s3", "items": []}, {"title": "Kochen (alle) Töpfe", "url": "/collections/s4"}]
+        if m.sammel_chips(sm) != {"s1", "s2"}:
+            f.append(f"M1 Sammel-Chips {m.sammel_chips(sm)} (soll s1, s2: Titel ENDET auf «(alle)», auch verschachtelt, Gross-/Kleinschreibung egal)")
+        if m.zu_grob({"s1": 75, "k": 60}, 100, set(), {"s1"}) != ["k"] or m.zu_grob({"s1": 75}, 100, set(), set()) != ["s1"] or m.zu_grob({"s1": 75}, 100, set()) != ["s1"]:
+            f.append("M2 Sammel-Chip darf nicht als zu grob gelten, ein gewöhnliches grosses Blatt (und ein Sammel-Chip ohne Erlaubnis) schon")
         import contextlib, io, tempfile
 
         def lies(pfad):
@@ -474,7 +493,9 @@ def selbsttest():
            ("Sammelgruppe nicht nach hinten", "return (" + "3, -g)", "return (1, -g)"),
            ("Kleinstgruppen vorn", "return (" + "2, -g)", "return (0, -g)"),
            ("Handle bleibt kodiert", "return urllib.parse." + "unquote(m.group(1)) if m else None", "return m.group(1) if m else None"),
-           ("Elternteil zählt als zu grob", "> GROSS_ANTEIL and k not " + "in hat_kinder)", "> GROSS_ANTEIL)"),
+           ("Elternteil zählt als zu grob", "> GROSS_ANTEIL and k not " + "in hat_kinder and k not " + "in sammel)", "> GROSS_ANTEIL and k not " + "in sammel)"),
+           ("Sammel-Chip zählt als zu grob", "and k not " + "in sammel)", "and True)"),
+           ("jeder Titel gilt als Sammel-Chip", "if h and re.search(r\"\\(alle\\)" + "\\s*$\", s.get(\"title\") or \"\", re.I):", "if h:"),
            ("jeder Handle gilt als Elternteil", "if h and (s.get(\"items\") " + "or []):", "if h:"),
            ("Lücken-Zähler zählt alle", "            ohne.append(p)\n            for k in p[\"kollektionen\"] - kinder - {eltern}:\n                k_ohne[k] += 1\n",
             "            ohne.append(p)\n"),
@@ -506,7 +527,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 12 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 14 Fälle, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 

@@ -42,6 +42,16 @@ Nutzung:  DRY=1 python3 automation/snippet_rankende_seiten.py
 """
 import html, json, os, re, sys, time, urllib.request
 
+# 06.12.2026 (Inventar «eimer_schreiber_ohne_etikette»): der Katalogmodus schreibt bis CAP=250 productUpdate je Tag in einer Schleife
+# (Log: 4 Tage in Folge «250 Snippet(s) gesetzt») — als einziger der 18 Kandidaten ohne Eimer-Boden. Rein additiv: nach jeder Antwort
+# den throttleStatus lesen und warten, wenn andere den Eimer unter den Boden gedrückt haben (eimer_etikette.py). Fehlt das Modul,
+# läuft der Schreiber wie bisher (die Etikette ist eine Höflichkeit gegenüber den anderen Läufern, kein Schutz dieses Skripts).
+try:
+    from eimer_etikette import nachlauf as _nachlauf
+except Exception:  # pragma: no cover
+    def _nachlauf(d):
+        return 0.0
+
 SHOP = os.environ.get('SHOPIFY_SHOP', 'au3j0y-hq.myshopify.com')
 TOKEN = (os.environ.get('SHOPIFY_ADMIN_TOKEN')
          or open('/tmp/cj_shop_token.txt').read().strip())
@@ -80,6 +90,7 @@ def gql(q, v=None):
                 time.sleep(2 + versuch)
                 continue
             print('GQL-FEHLER:', j['errors'], file=sys.stderr)
+        _nachlauf(j)   # Eimer-Etikette: erst NACH der Antwort (Schreibung ist durch), nie im Wiederhol-Zweig oben
         return j.get('data') or {}
     # ⚠️ 05.09.2026: Hier stand `return {}`. Faellt die Anmeldung aus (die Custom-App
     # war weg), kann der Aufrufer ein leeres Dict nicht von einer geglueckten Mutation

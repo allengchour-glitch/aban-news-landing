@@ -15019,3 +15019,4 @@ edler-geometrischer-ring-617100	2607151345451617800	16	4.50	ok	landeseite
 holz-armbanduhr-classic-603100	2607151441481603800	7	6.28	ok	landeseite
 holz-quartz-armband-627100	2607151431331627700	7	6.64	ok	landeseite
 t84-holzquarz-armbanduhr-sportlich-dekorativ-625700	2607151428411626300	7	6.64	ok	landeseite
+holz-armbanduhr-quarz-dekoration-608900	2607151423091609600	7	6.64	ok	landeseite
