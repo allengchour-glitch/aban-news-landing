@@ -4276,3 +4276,7 @@
 16766359437703	Farbe:2:2	2026-12-06	handnahmaschine-mit-zubehor-schwarz-871232
 16766359306631	Farbe:3:3	2026-12-06	wasserdichte-handyhalterung-fur-bad-und-kuche-230720
 16766358552967	stecker-eu	2026-12-06	kosmetik-kuhlschrank-mit-kuhl-und-warmefunktio-d52e6e
+16766844273031	Grösse:8:8	2026-12-06	doppelwandige-edelstahl-schussel-11-20-cm-673800
+16766841880967	Farbe:3:3	2026-12-06	gesichts-massager-mit-gyro-dumbbell-192888
+16766840701319	Farbe:2:2	2026-12-06	ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91
+16766840603015	Farbe:5:5	2026-12-06	navy-blue-thermo-lunch-tote-619800

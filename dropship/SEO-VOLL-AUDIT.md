@@ -1,10 +1,10 @@
-# SEO-Voll-Audit · 05.12.2026 20:12 UTC
+# SEO-Voll-Audit · 06.12.2026 20:16 UTC
 
-Aktive Produkte im Onlineshop: **58014** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **58270** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
-| titel_doppelt | 40 | 24-teiliges-make-up-pinselset-600200, smart-armband-mit-herzfrequenzmessung-798144, quarz-armbanduhr-mit-grossem-zifferblatt-559680, leichte-atmungsaktive-arbeitsschuhe-618500 |
+| titel_doppelt | 38 | 24-teiliges-make-up-pinselset-600200, smart-armband-mit-herzfrequenzmessung-798144, leichte-atmungsaktive-arbeitsschuhe-618500, smartwatch-mit-sauerstoffmessung-670464 |
 | meta_doppelt | 0 |  |
 | h1_im_text | 0 |  |
 | meta_leer | 0 |  |
@@ -18,7 +18,6 @@ Aktive Produkte im Onlineshop: **58014** · Prüfungen wie Semrush Site Audit, l
 - 3× «arbeitsschuhe mit stahlkappe | luxestyle ch»
 - 2× «24-teiliges make-up pinselset | luxestyle ch»
 - 2× «smart-armband mit herzfrequenzmessung | luxestyle ch»
-- 2× «quarz-armbanduhr mit grossem zifferblatt | luxestyle ch»
 - 2× «leichte, atmungsaktive arbeitsschuhe | luxestyle ch»
 - 2× «smartwatch mit sauerstoffmessung | luxestyle ch»
 - 2× «12-teiliges make-up pinselset | luxestyle ch»
@@ -29,5 +28,6 @@ Aktive Produkte im Onlineshop: **58014** · Prüfungen wie Semrush Site Audit, l
 - 2× «taktische brustweste mit taschen | luxestyle»
 - 2× «bambus- und leinen-herrenshirt | luxestyle ch»
 - 2× «sternenprojektor für kinderzimmer | luxestyle ch»
+- 2× «kabellose bluetooth-kopfhoerer | luxestyle ch»
 
 ## Grösste Meta-Gruppen

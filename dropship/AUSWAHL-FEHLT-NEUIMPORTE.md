@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 17:50 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 20:19 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-03` · gemessen 181 · **93 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 3, keine: 7; Preisspanne > 2×: 28) · 1 CJ-Variante: 88 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-03` · gemessen 200 · **101 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 88, teilweise: 4, keine: 9; Preisspanne > 2×: 29) · 1 CJ-Variante: 99 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -43,6 +43,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`) | 8 | 8 | 7.25–14.5 | 36.90 | Blue-USB, Pink-USB, Blue set-USB, Pink set-USB |
 | Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`) | 8 | 0 | 5.91–22.92 | 75.90 | Black-Folding-2pcs, Black-Telescopic-4pcs, Black-Telescopic-1pc, Black-Telescopic-3pcs |
 | Herren-Armbanduhr mit Quarzwerk, wasserdicht (`herren-armbanduhr-mit-quarzwerk-wasserdicht-997440`) | 8 | 8 | 24.89–24.89 | 35.90 | 5003G Steel Belt Book Black, 5003G Steel Belt Blue, 5003G Steel Belt Book White, 5003G Belt Book Black |
+| Fleece-gefülltes A-Line-T-Shirt-Set (`fleece-gefulltes-a-line-t-shirt-set-653700`) | 8 | 8 | 8.51–8.51 | 28.90 | Black-S-Conventional, Black-S-Fleece Lined, Black-M-Conventional, Black-M-Fleece Lined |
+| Doppelwandige Edelstahl-Schüssel 11-20 cm (`doppelwandige-edelstahl-schussel-11-20-cm-673800`) | 8 | 8 | 0.88–1.8 | 16.90 | 11.5x10.8x5.5cm, 12x11.3x6.1cm, 13x12.5x6.1cm, 14x13.3x7cm |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`) | 7 | 7 | 5.49–12.1 | 25.90 | Blue, Arc, Curved 3 teeth, Plane 3 teeth |
@@ -61,6 +63,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`) | 5 | 5 | 3.1–3.1 | 16.90 | 9.6x8.2x1.6CM-silvery, 9.6x8.2x1.6CM-blue, 9.6x8.2x1.6CM-Golden, 9.6x8.2x1.6CM-black |
 | Sofahusse elastisch · geometrisch · 90–140 cm (`sofahusse-elastisch-geometrisch-90-140-cm-981248`) | 5 | 5 | 5.62–15.63 | 42.90 | Spring-Single 90to140cm, Spring-Double 150to185cm, Spring-Three 190to230cm, Spring-Four people 235to300cm |
 | Armband mit Krone-Charme, verstellbar 16 cm (`armband-mit-krone-charme-verstellbar-16-cm-392000`) | 5 | 5 | 6.71–20.89 | 36.90 | Rose Gold, Silver, Black, Gold |
+| Navy Blue Thermo Lunch Tote (`navy-blue-thermo-lunch-tote-619800`) | 5 | 5 | 2.54–2.54 | 16.90 | Navy Blue, Pink, Black, Blue |
 | Magnetischer Werkzeughalter aus MDF (`magnetischer-werkzeughalter-aus-mdf-56ac9f`) | 4 | 4 | 5.21–15.5 | 104.90 | Black2pcs, Black3pcs, Snowflake point, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
@@ -74,6 +77,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Outdoor-Wasserfilter mit Ultrafiltration (`outdoor-wasserfilter-mit-ultrafiltration-31583b`) | 4 | 4 | 7.29–43.74 | 65.90 | Dark Blue + Light Blue, Dark Blue  Light Blue 3pcs, Dark Blue  Light Blue 6pcs, Dark blue + white |
 | Universal-Maulschlüssel 6 Zoll, 14-in-1 (`universal-maulschlussel-6-zoll-14-in-1-091299`) | 4 | 0 | 2.91–6.18 | 18.90 | 6 inch, 6 inch red black, 8 inch, 8 inch open |
 | Kosmetikspiegel mit LED und Vergrösserung (`kosmetikspiegel-mit-led-und-vergrosserung-624300`) | 4 | 4 | 7.99–9.03 | 24.90 | Black-10 Times, Black-20 Times, Black-30 Times, Black-40 Times |
+| LED Gesichtsmasken-Set mit Farblicht (`led-gesichtsmasken-set-mit-farblicht-278656`) | 4 | 4 | 10.49–11.29 | 34.90 | Gold-No box-USB, Gold-Tape box-USB, Rose Gold-No box-USB, Rose Gold-Tape box-USB |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -82,6 +86,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Spiralbohrer für Baumsaat – A3 Kohlenstoffstahl (`spiralbohrer-fur-baumsaat-a3-kohlenstoffstahl-423232`) | 3 | 3 | 1.65–2.4 | 18.90 | Hexagonal Diameter 8cm X30cm, Hexagon diameter 4x45cm, Hexagon diameter 5x22cm |
 | Kissenhülle aus Baumwolle · 35 x 50 cm (`kissenhulle-aus-baumwolle-35-x-50-cm-545728`) | 3 | 3 | 15.46–24.04 | 39.90 | Square pillow-45x45cm, Square pillow-55x55cm, Waist pillow-35x50cm |
 | Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`) | 3 | 3 | 9.93–22.14 | 31.90 | Silver-Couples, Silver-Male ring, Silver-Female  ring |
+| Barberschere 17,5 cm – Edelstahl, 62 HRC (`barberschere-17-5-cm-edelstahl-62-hrc-60163a`) | 3 | 0 | 5.96–11.92 | 30.90 | Flat shear, Two piece set, Dental scissors |
+| Gesichtsprimer für mattes Finish – 30 g (`gesichtsprimer-fur-mattes-finish-30-g-239471`) | 3 | 0 | 4.38–4.38 | 16.90 | Natural color, Light Green, Light Purple |
+| Gesichts-Massager mit Gyro-Dumbbell (`gesichts-massager-mit-gyro-dumbbell-192888`) | 3 | 3 | 6.65–6.65 | 16.90 | Pink, Gold, White |
 | Metallregal 2-Stöckig Silber/Weiss (`metallregal-2-stockig-silber-weiss-ac1fb5`) | 2 | 0 | 3.95–5.92 | 40.90 | 2 layer, 3 layer |
 | Elektronische Küchenlöffelwaage 500 g (`elektronische-kuchenloffelwaage-500-g-2081c0`) | 2 | 2 | 4.8–4.8 | 16.90 | 300g 0.1g, 500g 0.1g |
 | Futter-Sniffing-Matte für Hunde (`futter-sniffing-matte-fur-hunde-623800`) | 2 | 2 | 2.11–2.11 | 16.90 | Blue And Green Color Matching, Yellow blue rose red |
@@ -99,3 +106,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`) | 2 | 2 | 3.98–4.98 | 16.90 | Gold, A Gold |
 | Süsswasserperlen-Armband · 18 cm (`susswasserperlen-armband-18-cm-53d7bf`) | 2 | 0 | 16.86–16.86 | 26.90 | Single ring, Double Loop |
 | Paar-Ringe Dream Planet aus 925er Silber (`paar-ringe-dream-planet-aus-925er-silber-907840`) | 2 | 2 | 6.16–11.67 | 20.90 | Silver-Women's, Silver-MEN |
+| Ultraschall-Gesichtsreiniger mit negativem Ionen-Effekt (`ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91`) | 2 | 1 | 20.44–20.44 | 30.90 | Black, White |
