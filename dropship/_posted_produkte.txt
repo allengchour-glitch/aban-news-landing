@@ -798,3 +798,6 @@ slug:memory-baumwoll-kissen-mit-frosch-bezug
 pid:1384075557720952832
 pid:16764309864839
 slug:gesichtsmassagegerat-mit-negativ-und-positiv-i
+slug:bildreel-gepolsterter-baby-overall-mit-kapuze-cc058b
+pid:16763135066503
+slug:gepolsterter-baby-overall-mit-kapuze-cc058b

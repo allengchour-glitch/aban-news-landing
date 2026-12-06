@@ -380,8 +380,8 @@ while true; do
         SCHARF=1 lauf_mit_logstempel $MW 1800 bash automation/shopify_schranke.sh python3 automation/marke_als_ware.py" >> "$MW" 2>&1 9>&- & )
   fi
   # LIZENZ-BILD-WACHE (05.12.2026, Sweep über 2'936 Uhren-Hauptbilder: 2 Nachbauten «CHANFL»/«DIESEL DZ 7313» und 5 Uhren mit «SWISS MADE/BRAND/DESIGN»
-  # auf dem Zifferblatt chinesischer Ware; Journal 05.12. 🔎). Liest das Hauptbild NEUER Produkte der Risiko-Gruppen (Uhren, Taschen, Armbänder,
-  # Kinder/Spielzeug; Fortschritt in dropship/_bild_lizenz_sweep_done.txt, höchstens 1500 je Lauf, ein Arbeiter, nice). Treffer OHNE Urteil → Tag
+  # auf dem Zifferblatt chinesischer Ware; Journal 05.12. 🔎). Liest das Hauptbild NEUER Uhren (Zifferblatt-Schrift; Taschen/Armbänder/Kinder
+  # brachten 22 von 22 Fehlalarme und sind nicht dabei; Fortschritt in dropship/_bild_lizenz_sweep_done.txt, höchstens 1500 je Lauf, ein Arbeiter, nice). Treffer OHNE Urteil → Tag
   # `marken-pruefen` (raus aus Google; KEIN Draft — rund jeder zweite Treffer ist ein Fehltreffer, Urteil nur am Bild: dropship/_bild_lizenz_sweep_urteil.tsv).
   # Sperre /tmp/lock_bild_lizenz.lock gilt auch für den Durchlauf von Hand. Die Zeile erscheint nur bei ⚠️/unklar (ungesichtete Treffer melden sich weiter).
   LZB=/tmp/bild_lizenz_wache.log

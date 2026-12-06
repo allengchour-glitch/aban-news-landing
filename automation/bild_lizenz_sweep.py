@@ -12,9 +12,12 @@ Fortschritt → `dropship/_bild_lizenz_sweep_done.txt` (eine Produkt-ID je Zeile
   python3 automation/bild_lizenz_sweep.py --selbsttest
   OCR_ARBEITER=2 python3 automation/bild_lizenz_sweep.py --tags uhr,uhren,kategorie-uhr      # alle aktiven Uhren, Google-Kanal zuerst
   python3 automation/bild_lizenz_sweep.py --tags uhr --limit 40                              # Stichprobe
-  SCHARF=1 python3 automation/bild_lizenz_sweep.py --wache   # Aufseher (täglich): NEUE Hauptbilder der Risiko-Gruppen lesen; Treffer ohne Urteil → Tag `marken-pruefen`
+  SCHARF=1 python3 automation/bild_lizenz_sweep.py --wache   # Aufseher (täglich): NEUE Hauptbilder der Uhren lesen; Treffer ohne Urteil → Tag `marken-pruefen`
                                                              # (raus aus Google bis zur Sichtung; kein DRAFT, kein Urteil) + EINE Zeile «LIZENZ-BILD: …»
   python3 automation/bild_lizenz_sweep.py --offen            # Treffer, für die in _bild_lizenz_sweep_urteil.tsv noch kein Urteil steht
+  BOGEN_DIR=… python3 automation/bild_lizenz_sweep.py --bogen    # Kontaktbögen (8 je Blatt, Nummern-Liste im Terminal) der Treffer ohne Urteil — danach die Bögen ANSEHEN
+  [SCHARF=1] python3 automation/bild_lizenz_sweep.py --urteil ID,ID kein-treffer "Notiz"   # Urteilszeile je Produkt; bei kein-treffer + SCHARF=1: marken-pruefen runter,
+                                                             # marke-ok drauf. Nachbau/Aufdruck: erst `marke_als_ware.py --draften ID GRUND=…`, dann --urteil ID draft:GRUND "Notiz"
 Ergebnis 05.12.2026 (Uhren, 2'936 Bilder, 27 min): 18 Treffer, 9 davon Fehltreffer (Herstellermarken auf dem Zifferblatt, Rauschen) — darum immer am Bild
 urteilen; 2 Nachbauten (CHANFL/Kamelie, DIESEL DZ 7313) + 5 «SWISS MADE/BRAND/DESIGN» auf dem Zifferblatt → DRAFT (Journal 05.12. 🔎).
 Eingabe: /tmp/export.jsonl (`automation/hype_export_bauen.py`: id, title, status, tags, g = im Google-Kanal). Fehlt sie oder ist sie älter als
@@ -36,9 +39,9 @@ URTEIL = os.environ.get("URTEIL_DATEI", os.path.join(ROOT, "dropship", "_bild_li
 SCHARF = os.environ.get("SCHARF") == "1"
 # Wer eines dieser Tags trägt, hat ein Urteil oder ist schon in Prüfung: wird nicht noch einmal markiert.
 URTEIL_TAGS = {"marke-ok", "marke-faelschung", "lizenz-nicht-bewerben", "lizenz-risiko", "swiss-aufdruck", "marken-pruefen"}
-# Risiko-Gruppen der Wache (Uhren, Taschen, Armbänder, Kinder/Spielzeug); weitere Gruppen: Umgebungsvariable LIZENZ_TAGS (kommagetrennt).
-WACHE_TAGS = ("uhr,uhren,kategorie-uhr,kategorie-tasche,tasche,kat-taschen,taschen,rucksack,damen-taschen,"
-              "kategorie-armband,armband,sort-uhrenarmbaender,kat-kinder-baby,sort-kinder-baby,kinder,spielzeug,baby-kids,baby")
+# Gruppen der Wache: NUR Uhren. Dort stehen Marken-/Herkunftsschriften auf dem Produkt selbst (Zifferblatt). In Taschen (5'383 gelesen), Armbändern (1'117)
+# und Kinder/Spielzeug (5'211) waren am 05./06.12. 22 von 22 Treffer Fehlalarme (0 echte). Weitere Gruppen nur bewusst: Umgebungsvariable LIZENZ_TAGS.
+WACHE_TAGS = "uhr,uhren,kategorie-uhr,sort-uhrenarmbaender"
 
 
 def gql(q, v=None):
@@ -131,6 +134,39 @@ def offene_treffer(treffer_pfad=None, urteil_pfad=None):
         if g not in gesehen and g not in offen:
             offen.append(g)
     return offen
+
+
+def frei_geben(pid):
+    """Urteil «kein Treffer»: `marken-pruefen` runter (sonst bleibt das Produkt aus Google), `marke-ok` drauf (der nächste Lauf markiert nicht erneut)."""
+    try:
+        r1 = gql('mutation($id:ID!,$t:[String!]!){tagsRemove(id:$id,tags:$t){userErrors{message}}}', {"id": pid, "t": ["marken-pruefen"]})
+        r2 = gql('mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}', {"id": pid, "t": ["marke-ok"]})
+        f1 = ((r1.get("data", r1).get("tagsRemove") or {}).get("userErrors"))
+        f2 = ((r2.get("data", r2).get("tagsAdd") or {}).get("userErrors"))
+        return not (f1 or f2)
+    except Exception:
+        return False
+
+
+def urteil_schreiben(ids, urteil, notiz, scharf=None, freigeber=None, treffer_pfad=None, urteil_pfad=None):
+    """Hängt je Produkt EINE Zeile an die Urteilsdatei (Zeit, GID, Handle, Urteil, Notiz). Bei «kein-treffer» und SCHARF=1 zusätzlich frei_geben().
+    Fälschungen/Aufdrucke werden NICHT hier gedraftet, sondern mit `marke_als_ware.py --draften`; hier nur die Zeile («draft:…»)."""
+    scharf = SCHARF if scharf is None else scharf
+    freigeber = freigeber or frei_geben
+    handles = {}
+    for z in open(treffer_pfad or TREFFER, encoding="utf-8") if os.path.exists(treffer_pfad or TREFFER) else []:
+        t = z.rstrip("\n").split("\t")
+        if len(t) > 2:
+            handles[t[1]] = t[2]
+    zeilen, freigegeben = [], 0
+    for i in ids:
+        gid = i if i.startswith("gid://") else f"gid://shopify/Product/{i}"
+        if urteil == "kein-treffer" and scharf and freigeber(gid):
+            freigegeben += 1
+        zeilen.append("\t".join([time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), gid, handles.get(gid, "?"), urteil, notiz]))
+    with open(urteil_pfad or URTEIL, "a", encoding="utf-8") as f:
+        f.write("\n".join(zeilen) + "\n")
+    return len(zeilen), freigegeben
 
 
 def bogen_bauen(eintraege, ausgabe, pro_bogen=8, spalten=4):
@@ -309,7 +345,20 @@ def selbsttest():
     ok("Zeile: nichts gefunden, nichts offen → ok", wache_zeile(120, 0, 0, 0).startswith("LIZENZ-BILD: ok"))
     ok("Zeile: neue Treffer → ⚠️", wache_zeile(120, 2, 2, 2).startswith("⚠️ LIZENZ-BILD: 2 neue Treffer (2 → marken-pruefen"))
     ok("Zeile: alte ungesichtete Treffer allein melden sich weiter", wache_zeile(0, 0, 0, 3).startswith("⚠️ LIZENZ-BILD: 0 neue Treffer"))
-    ok("Wache-Gruppen: Uhren, Taschen, Armbänder, Kinder dabei", all(t in WACHE_TAGS.split(",") for t in ("uhr", "tasche", "kategorie-armband", "kat-kinder-baby")))
+    ok("Wache-Gruppen: nur Uhren (Taschen/Kinder erzeugten 22 von 22 Fehlalarme)", all(t in WACHE_TAGS.split(",") for t in ("uhr", "uhren", "kategorie-uhr")) and not ({"tasche", "kat-kinder-baby", "kategorie-armband"} & set(WACHE_TAGS.split(","))))
+    with tempfile.TemporaryDirectory() as tmp:       # Urteile: Zeile je Produkt; Freigabe (Tag-Tausch) nur bei kein-treffer UND scharf
+        tr, ur = os.path.join(tmp, "t.tsv"), os.path.join(tmp, "u.tsv")
+        open(tr, "w", encoding="utf-8").write("2026-12-06T00:00Z\tgid://shopify/Product/7\thandle-7\tgoogle\tnike\tTitel\tocr\t-\n")
+        aufrufe = []
+        n, fr = urteil_schreiben(["7"], "kein-treffer", "Rauschen", scharf=False, freigeber=lambda g: aufrufe.append(g) or True, treffer_pfad=tr, urteil_pfad=ur)
+        ok("Urteil: trocken schreibt die Zeile, gibt nichts frei", n == 1 and fr == 0 and not aufrufe)
+        n, fr = urteil_schreiben(["gid://shopify/Product/7"], "kein-treffer", "Rauschen", scharf=True, freigeber=lambda g: aufrufe.append(g) or True, treffer_pfad=tr, urteil_pfad=ur)
+        ok("Urteil: scharf + kein-treffer gibt genau einmal frei", n == 1 and fr == 1 and aufrufe == ["gid://shopify/Product/7"])
+        n, fr = urteil_schreiben(["7"], "draft:marke-faelschung", "Nachbau", scharf=True, freigeber=lambda g: aufrufe.append(g) or True, treffer_pfad=tr, urteil_pfad=ur)
+        ok("Urteil: «draft:…» gibt NIE frei (sonst fiele der Google-Ausschluss weg)", fr == 0 and len(aufrufe) == 1)
+        zeilen = open(ur, encoding="utf-8").read().splitlines()
+        ok("Urteil: drei Zeilen, Handle aus der Trefferdatei, Spalten stimmen", len(zeilen) == 3 and zeilen[0].split("\t")[2] == "handle-7" and zeilen[2].split("\t")[3] == "draft:marke-faelschung")
+        ok("Offen: nach dem Urteil nichts mehr offen", offene_treffer(tr, ur) == [])
     with tempfile.TemporaryDirectory() as tmp:       # Kontaktbögen: 9 Bilder → 2 Bögen (8 + 1), fehlendes Bild bleibt grau statt zu fehlen
         from PIL import Image
         ein = []
@@ -351,6 +400,11 @@ def main(a):
         for g in offen:
             print(g)
         print(f"{len(offen)} Treffer ohne Urteil")
+        return 0
+    if "--urteil" in a:    # --urteil ID,ID kein-treffer|andere-klasse|draft:marke-faelschung|draft:swiss-aufdruck "Notiz"  (bei kein-treffer + SCHARF=1: marken-pruefen runter, marke-ok drauf)
+        i = a.index("--urteil")
+        n, f = urteil_schreiben(a[i + 1].split(","), a[i + 2], a[i + 3] if len(a) > i + 3 else "")
+        print(f"{n} Urteil(e) geschrieben, {f} freigegeben (marke-ok)")
         return 0
     if "--bogen" in a:     # Kontaktbögen für alle Treffer ohne Urteil (Ausgabe: BOGEN_DIR oder /tmp/bild_lizenz_boegen); danach ANSEHEN und Urteile schreiben
         bogen_fuer_offene(os.environ.get("BOGEN_DIR"))
