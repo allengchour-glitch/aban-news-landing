@@ -1,0 +1,16 @@
+# Lauf-Wächter: meldet per Telegram, wenn der tägliche Sammellauf ausbleibt. Gratis (Cloudflare-Cron).
+# Deploy:  cd workers/lauf-waechter && npx wrangler deploy
+# Secrets: npx wrangler secret put TELEGRAM_BOT_TOKEN ; npx wrangler secret put TELEGRAM_CHAT_ID
+name = "aban-lauf-waechter"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+# täglich 12:41 UTC (der Sammellauf feuert 04:15 UTC, GitHub verspätet sich oft um Stunden)
+crons = ["41 12 * * *"]
+
+[vars]
+REPO = "allengchour-glitch/aban-news-landing"
+WORKFLOW = "tages-update.yml"
+MAX_ALTER_H = "30"
+MANUAL_ENABLED = "0"   # "1" erlaubt Abruf ?key=<TRIGGER_KEY> (nur Prüfung, kein Telegram)
