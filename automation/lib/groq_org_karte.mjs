@@ -6,8 +6,11 @@
 // von groq_schluessel_status.mjs OHNE Kontingent füllen (zu grosse Anfrage an ein Modell ausserhalb der Kette → 413 mit «in organization `org_…`», kein Anfrage-Zähler, GEMESSEN 06.12.).
 //
 // Inhalt: NUR Kennungen (sha1-Kürzel des Schlüssels, 6 Hex-Zeichen) und Organisations-IDs — nie ein Schlüssel. Format:
-//   { "orgs": { "<kennung>": "org_…" }, "ungueltig": { "<kennung>": <ms> }, "geprueft": { "<kennung>": <ms> }, "gecheckt": { "<kennung>": <ms> }, "stand": <ms> }
-//   (geprueft = letzte Konto-Probe [413], gecheckt = letzte GÜLTIGKEITS-Prüfung per GET /models — beides kostet kein Kontingent)
+//   { "orgs": { "<kennung>": "org_…" }, "ungueltig": { "<kennung>": <ms> }, "geprueft": { "<kennung>": <ms> }, "gecheckt": { "<kennung>": <ms> }, "fehler": { "<kennung>": { "n": <Anzahl>, "t": <ms>, "grund": "<kurzer Text>" } }, "stand": <ms> }
+//   (geprueft = letzte Konto-Probe [413], gecheckt = letzte GÜLTIGKEITS-Prüfung per GET /models — beides kostet kein Kontingent; fehler = Fehlversuche der Konto-Probe in Folge samt letztem Grund, damit eine
+//   still tote Probe [Probe-Modell weg, 5xx] in der Ampelzeile auftaucht statt stündlich ins Leere zu laufen — Gegenlesung W5)
+// Zeitstempel müssen plausibel sein (Gegenlesung W4): ein in die Zukunft datiertes «gecheckt» (Uhrsprung, Schreiber mit vorgestellter Uhr) machte die Gültigkeitsprüfung «nie fällig», ein künftiges «geprueft» sperrte die
+// Konto-Probe — «gecheckt» und «fehler» dürfen höchstens 1 Minute vorgehen, «geprueft» höchstens 24 h (die angenommene Probe setzt es bewusst ~23 h voraus).
 // Lesen ist fehlertolerant (kaputte Datei = leere Karte, unplausible Einträge fallen weg); Schreiben ist atomar (Temp-Datei + rename) und nur bei Änderung.
 // 06.12.2026 (Gegenlesung SEC-4/K6): Lesen-Ändern-Schreiben läuft unter einer Sperrdatei («<datei>.lock», exklusiv angelegt, nach 2 s als verwaist entfernt, höchstens 3 s Wartezeit — danach ohne Sperre weiter, die Karte ist
 // Beiwerk). Vorher überschrieben sich gleichzeitige Schreiber (24 Prozesse: 14 von 24 Einträgen blieben; 8 Prozesse über 20 Runden: 103 von 160 gingen verloren), jeder hielt seinen Eintrag danach für geschrieben und schrieb ihn nie
@@ -16,15 +19,19 @@ import fs from 'node:fs';
 
 export const ORG_RE = /^org_[A-Za-z0-9]{3,80}$/;
 const KENNUNG_RE = /^[0-9a-f]{6}$/;
-const leer = () => ({ orgs: {}, ungueltig: {}, geprueft: {}, gecheckt: {}, stand: 0 });
+const leer = () => ({ orgs: {}, ungueltig: {}, geprueft: {}, gecheckt: {}, fehler: {}, stand: 0 });
+const grundSauber = (g) => String(g ?? '').replace(/[^\x20-\x7e]/g, '?').slice(0, 60);
+const fehlerOk = (e, jetzt) => !!e && typeof e === 'object' && Number.isInteger(e.n) && e.n >= 1 && e.n <= 9999 && Number.isFinite(e.t) && e.t > 0 && e.t <= jetzt + 60e3 && typeof e.grund === 'string';
 
-export function karteLesen(datei) {
+export function karteLesen(datei, jetzt = Date.now()) {
   const a = leer();
   try {
     const k = JSON.parse(fs.readFileSync(datei, 'utf8'));
     if (!k || typeof k !== 'object') return a;
+    const grenze = { ungueltig: Infinity, geprueft: jetzt + 24 * 3600e3, gecheckt: jetzt + 60e3 };
     for (const [s, o] of Object.entries(k.orgs || {})) if (KENNUNG_RE.test(s) && ORG_RE.test(o)) a.orgs[s] = o;
-    for (const f of ['ungueltig', 'geprueft', 'gecheckt']) for (const [s, t] of Object.entries(k[f] || {})) if (KENNUNG_RE.test(s) && Number.isFinite(t) && t > 0) a[f][s] = t;
+    for (const f of ['ungueltig', 'geprueft', 'gecheckt']) for (const [s, t] of Object.entries(k[f] || {})) if (KENNUNG_RE.test(s) && Number.isFinite(t) && t > 0 && t <= grenze[f]) a[f][s] = t;
+    for (const [s, e] of Object.entries(k.fehler || {})) if (KENNUNG_RE.test(s) && fehlerOk(e, jetzt)) a.fehler[s] = { n: e.n, t: e.t, grund: grundSauber(e.grund) };
     a.stand = Number.isFinite(k.stand) ? k.stand : 0;
   } catch { /* fehlt oder kaputt: leere Karte */ }
   return a;
@@ -46,13 +53,13 @@ function sperreNehmen(datei) {
   }
 }
 
-// aenderung: { orgs: {kennung: org}, ungueltig: {kennung: ms}, gueltig: [kennung…] (streicht «ungueltig»), geprueft: {kennung: ms}, gecheckt: {kennung: ms} } — gibt die gemischte Karte zurück.
+// aenderung: { orgs: {kennung: org}, ungueltig: {kennung: ms}, gueltig: [kennung…] (streicht «ungueltig»), geprueft: {kennung: ms}, gecheckt: {kennung: ms}, fehler: {kennung: {n, t, grund}}, fehlerWeg: [kennung…] (streicht «fehler») } — gibt die gemischte Karte zurück.
 export function karteMischen(datei, aenderung = {}, jetzt = Date.now()) {
   const frei = sperreNehmen(datei);
   try { return karteMischenOhneSperre(datei, aenderung, jetzt); } finally { frei(); }
 }
 function karteMischenOhneSperre(datei, aenderung, jetzt) {
-  const { orgs = {}, ungueltig = {}, gueltig = [], geprueft = {}, gecheckt = {} } = aenderung;
+  const { orgs = {}, ungueltig = {}, gueltig = [], geprueft = {}, gecheckt = {}, fehler = {}, fehlerWeg = [] } = aenderung;
   const a = karteLesen(datei);
   let neu = false;
   for (const [s, o] of Object.entries(orgs)) if (KENNUNG_RE.test(s) && ORG_RE.test(o) && a.orgs[s] !== o) { a.orgs[s] = o; neu = true; }
@@ -60,6 +67,8 @@ function karteMischenOhneSperre(datei, aenderung, jetzt) {
   for (const s of gueltig) if (s in a.ungueltig) { delete a.ungueltig[s]; neu = true; }
   for (const [s, t] of Object.entries(geprueft)) if (KENNUNG_RE.test(s) && Number.isFinite(t) && a.geprueft[s] !== t) { a.geprueft[s] = t; neu = true; }
   for (const [s, t] of Object.entries(gecheckt)) if (KENNUNG_RE.test(s) && Number.isFinite(t) && a.gecheckt[s] !== t) { a.gecheckt[s] = t; neu = true; }
+  for (const [s, e] of Object.entries(fehler)) if (KENNUNG_RE.test(s) && fehlerOk(e, Date.now())) { const alt = a.fehler[s], neuer = { n: e.n, t: e.t, grund: grundSauber(e.grund) }; if (!alt || alt.n !== neuer.n || alt.t !== neuer.t || alt.grund !== neuer.grund) { a.fehler[s] = neuer; neu = true; } }
+  for (const s of fehlerWeg) if (s in a.fehler) { delete a.fehler[s]; neu = true; }
   if (!neu) return a;
   a.stand = jetzt;
   const tmp = datei + '.' + process.pid + '.' + Math.random().toString(36).slice(2, 10);

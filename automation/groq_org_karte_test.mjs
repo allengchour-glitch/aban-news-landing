@@ -48,6 +48,16 @@ const MUTATIONEN = [
   ['Sperre wird nach dem Schreiben nicht freigegeben', 'return () => { try { fs.unlinkSync(lock); } catch { /* schon weg */ } }; }', 'return () => {}; }'],
   ['gecheckt wird nicht gelesen', "for (const f of ['ungueltig', 'geprueft', 'gecheckt']) for", "for (const f of ['ungueltig', 'geprueft']) for"],
   ['gecheckt wird nicht gemischt', 'for (const [s, t] of Object.entries(gecheckt)) if (KENNUNG_RE.test(s) && Number.isFinite(t) && a.gecheckt[s] !== t) { a.gecheckt[s] = t; neu = true; }', ''],
+  // Gegenlesung W4/W5 (06.12.2026): plausible Zeitstempel und das Fehlergedächtnis der Konto-Probe
+  ['gecheckt aus der Zukunft wird übernommen', 'gecheckt: jetzt + 60e3 };', 'gecheckt: Infinity };'],
+  ['geprueft aus der fernen Zukunft wird übernommen', 'geprueft: jetzt + 24 * 3600e3,', 'geprueft: Infinity,'],
+  ['fehler wird nicht gelesen', 'Object.entries(k.fehler || {})', 'Object.entries({})'],
+  ['fehler wird nicht gemischt', 'for (const [s, e] of Object.entries(fehler)) if (KENNUNG_RE.test(s) && fehlerOk(e, Date.now())) {', 'for (const [s, e] of Object.entries({})) if (KENNUNG_RE.test(s) && fehlerOk(e, Date.now())) {'],
+  ['fehlerWeg streicht nicht', 'for (const s of fehlerWeg) if (s in a.fehler) { delete a.fehler[s]; neu = true; }', ''],
+  ['Fehlerzähler 0 ist zulässig', 'Number.isInteger(e.n) && e.n >= 1 &&', 'Number.isInteger(e.n) &&'],
+  ['Fehlerzeit aus der Zukunft ist zulässig', 'e.t > 0 && e.t <= jetzt + 60e3 && typeof e.grund', 'e.t > 0 && typeof e.grund'],
+  ['Fehlergrund wird nicht gesäubert', ".replace(/[^\\x20-\\x7e]/g, '?')", ''],
+  ['Fehlergrund wird nicht gekürzt', '.slice(0, 60);\nconst fehlerOk', ';\nconst fehlerOk'],
 ];
 async function mutationen() {
   const quelle = fs.readFileSync(LIB_ECHT, 'utf8'), nur = (process.argv.find(a => a.startsWith('--nur=')) || '').slice(6);
@@ -134,6 +144,31 @@ if (process.argv.includes('--mutationen')) { fs.rmSync(TMP, { recursive: true, f
   pruefe('6 gecheckt wird beim Lesen zurückgegeben, Stand gesetzt', [b.gecheckt, b.stand], [{ abcdef: 1234 }, 7000]);
   const c = lib.karteMischen(datei, { gecheckt: { abcdef: 1234 } }, 9000);
   pruefe('6 gleiche Angabe schreibt nicht neu (Stand bleibt 7000)', c.stand, 7000);
+}
+
+// 7) Plausible Zeitstempel (Gegenlesung W4): ein in die Zukunft datierter Wert darf die Prüfungen nicht lahmlegen
+{
+  const d = neuerOrdner(), datei = path.join(d, 'karte.json'), J = 1_000_000_000_000, H = 3600e3;
+  fs.writeFileSync(datei, JSON.stringify({ orgs: {}, ungueltig: { aaaaaa: J + 5 * H }, geprueft: { bbbbbb: J + 23 * H, cccccc: J + 25 * H, dddddd: J - H }, gecheckt: { eeeeee: J + 30e3, ffffff: J + 10 * 60e3, '111111': J - 1e3 },
+    fehler: { '222222': { n: 3, t: J - 1e3, grund: 'HTTP 404 Probe-Modell weg' }, '333333': { n: 0, t: J, grund: 'x' }, '444444': { n: 'x', t: J, grund: 'x' }, '555555': { n: 1, t: J + 10 * 60e3, grund: 'Zukunft' }, '666666': { n: 1, t: J, grund: 7 },
+      '777777': { n: 2, t: J, grund: 'Zeile1\nZeile2 \u00e4 ' + 'x'.repeat(80) }, '888888': 'kaputt', '99999': { n: 1, t: J, grund: 'zu kurze Kennung' } }, stand: 5 }));
+  const k = lib.karteLesen(datei, J);
+  pruefe('7 geprueft: +23 h bleibt (angenommene Probe), +25 h fällt weg, Vergangenheit bleibt', Object.keys(k.geprueft).sort(), ['bbbbbb', 'dddddd']);
+  pruefe('7 gecheckt: +30 s bleibt (Uhr-Toleranz), +10 min fällt weg, Vergangenheit bleibt', Object.keys(k.gecheckt).sort(), ['111111', 'eeeeee']);
+  pruefe('7 ungueltig: auch ein späterer Zeitstempel bleibt eine Markierung (sie wird stündlich neu geprüft)', Object.keys(k.ungueltig), ['aaaaaa']);
+  pruefe('7 fehler: nur wohlgeformte Einträge (n ≥ 1 ganz, Zeit plausibel, Text, 6-stellige Kennung)', Object.keys(k.fehler).sort(), ['222222', '777777']);
+  pruefe('7 fehler: Grund ohne Zeilenumbruch/Sonderzeichen und höchstens 60 Zeichen', [k.fehler['777777'].grund.includes('\n'), /[^\x20-\x7e]/.test(k.fehler['777777'].grund), k.fehler['777777'].grund.length], [false, false, 60]);
+}
+// 8) Fehlergedächtnis der Konto-Probe (Gegenlesung W5): setzen, gleiche Angabe schreibt nicht neu, hochzählen, streichen, Unsinn ignorieren
+{
+  const d = neuerOrdner(), datei = path.join(d, 'karte.json'), J = Date.now();
+  const a = lib.karteMischen(datei, { fehler: { abcdef: { n: 1, t: J, grund: 'HTTP 404' }, zz: { n: 1, t: J, grund: 'x' }, '123456': { n: 0, t: J, grund: 'x' } } }, 7000);
+  pruefe('8 gesetzt: nur der gültige Eintrag', a.fehler, { abcdef: { n: 1, t: J, grund: 'HTTP 404' } });
+  pruefe('8 gleiche Angabe schreibt nicht neu (Stand bleibt 7000)', lib.karteMischen(datei, { fehler: { abcdef: { n: 1, t: J, grund: 'HTTP 404' } } }, 9000).stand, 7000);
+  pruefe('8 hochgezählt: n = 2, Stand neu', [lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 404' } } }, 9500).fehler.abcdef.n, lib.karteLesen(datei).stand], [2, 9500]);
+  pruefe('8 anderer Grund bei gleichem n wird übernommen', lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 503' } } }, 9600).fehler.abcdef.grund, 'HTTP 503');
+  pruefe('8 gestrichen (fehlerWeg), danach nicht mehr in der Datei', [lib.karteMischen(datei, { fehlerWeg: ['abcdef'] }, 9700).fehler, lib.karteLesen(datei).fehler], [{}, {}]);
+  pruefe('8 Streichen eines unbekannten Eintrags schreibt nicht', lib.karteMischen(datei, { fehlerWeg: ['abcdef'] }, 9900).stand, 9700);
 }
 
 fs.rmSync(TMP, { recursive: true, force: true });
