@@ -237,3 +237,16 @@ section[id]{scroll-margin-top:76px}
   .kh-druckkopf{display:block;font:600 12pt Arial,sans-serif;border-bottom:1px solid #999;padding-bottom:8pt;margin-bottom:16pt}
   .kh-ausgabe{border:0;padding:0;font:11pt/1.5 Arial,sans-serif;white-space:pre-wrap}
 }
+
+/* Kaufweg: Preiszeile im Hero, Knopf nach der Demo, Werkzeuge am Handy kompakt */
+.kh-preiszeile{margin:10px 0 0;color:var(--kh-mute);font-size:15px}
+.kh-demo-cta{margin:14px 0 0}
+.kh-demo-cta[hidden]{display:none}
+@media (max-width:600px){
+  .kh-bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kh-bento>.kh-karte,.kh-bento>.kh-karte:nth-child(n){grid-column:span 1;padding:16px}
+  .kh-bento>.kh-karte.gross{padding:16px}
+  .kh-bento>.kh-karte.gross h3,.kh-bento>.kh-karte h3{font-size:16px}
+  .kh-bento>.kh-karte:not(:first-child) p{display:none}
+  .kh-bento>.kh-karte:first-child{grid-column:1/-1}
+}

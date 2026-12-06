@@ -10,6 +10,19 @@ const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung
   const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
   for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
   // Einfachere Oberfläche: Startkarten führen zur Aufgabe, seltene Profilfelder und Sprach-Chips liegen in <details>
+  { // Angebotsseite: kurzer Weg zum Bezahlen (Preise vor den Werkzeugen, Preiszeile, Knopf nach der Demo)
+    const land = readFileSync(new URL('../ki-helfer.html', import.meta.url), 'utf8');
+    const pos = (id) => land.indexOf('id="' + id + '"');
+    if (!(pos('demo') > 0 && pos('demo') < pos('preise') && pos('preise') < pos('werkzeuge') && pos('werkzeuge') < pos('faq'))) { console.error('Angebotsseite: Reihenfolge demo, preise, werkzeuge, faq verletzt'); process.exit(1); }
+    for (const plan of ['starter', 'pro']) if (!land.includes('data-plan="' + plan + '"')) { console.error('Angebotsseite ohne Bezahl-Knopf ' + plan); process.exit(1); }
+    if (!/class="kh-preiszeile">[^<]*CHF 29[^<]*14 Tage gratis[^<]*kündbar/.test(land)) { console.error('Angebotsseite ohne Preiszeile im Hero'); process.exit(1); }
+    if (!/id="demo-cta" hidden><a [^>]*href="#preise"/.test(land)) { console.error('Angebotsseite ohne versteckten Knopf nach der Demo'); process.exit(1); }
+    const ld = JSON.parse(land.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "FAQPage".*?)<\/script>/)[1]);
+    const faqHtml = (land.match(/<details><summary>/g) || []).length;
+    if (ld.mainEntity.length !== faqHtml) { console.error('FAQ: JSON-LD ' + ld.mainEntity.length + ' gegen HTML ' + faqHtml); process.exit(1); }
+    const js = readFileSync(new URL('../js/ki-helfer.js', import.meta.url), 'utf8');
+    if (!js.includes('$("#demo-cta")') || !js.includes('dc.hidden = false')) { console.error('Demo-Knopf wird im Skript nicht eingeblendet'); process.exit(1); }
+  }
   for (const t of ['offerte', 'mail', 'nachfassen', 'einwand', 'bewertung', 'social']) if (!new RegExp('<a [^>]*class="kh-karte"[^>]*data-gehe="' + t + '"').test(seite)) { console.error('Startkarte ohne Link zu ' + t); process.exit(1); }
   const mehr = (seite.match(/<details class="voll kh-mehr-felder">[\s\S]*?<\/details>/) || [''])[0];
   for (const f of ['p-ort', 'p-zeiten', 'p-sprache', 'p-regeln', 'p-gruss']) if (!mehr.includes('id="' + f + '"')) { console.error('Profilfeld ' + f + ' nicht unter «Weitere Angaben»'); process.exit(1); }
