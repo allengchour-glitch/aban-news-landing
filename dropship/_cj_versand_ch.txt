@@ -2135,3 +2135,14 @@ gid://shopify/Product/15493828247937	nicht-versendbar	Schimmelentferner-Spray
 gid://shopify/Product/15493835391361	ok	Magnetische Mini Wireless Ladestation
 gid://shopify/Product/15496409383297	ok	Magnetisches kabelloses Ladegerät mit Halterung
 gid://shopify/Product/15496607236481	ok	Kabelloses Ladegerät Thin Disc Leder Optik
+gid://shopify/Product/15500929630593	nicht-versendbar	Mini Powerbank mit Spiegel
+gid://shopify/Product/15500999491969	nicht-versendbar	USB-Akku für vielseitige Anwendungen
+gid://shopify/Product/15501679001985	ok	Weisser Magnet-Charger für Smartwatches
+gid://shopify/Product/16613763842439	ok	Smartwatch-Haarring-Loop-Set für Apple Watch
+gid://shopify/Product/16615783563655	ok	Magnetisches Uhrenarmband mit Farbverlauf
+gid://shopify/Product/15448943165825	ok	Fliegende Tier-Magnet-Stoffpuppe
+gid://shopify/Product/15449175982465	ok	Elektrischer Nasenhaartrimmer mit LED-Anzeige
+gid://shopify/Product/15449177620865	ok	LED-Schminkspiegel, wiederaufladbar & tragbar
+gid://shopify/Product/15480338547073	ok	Magnetisches Beauty-Licht fürs Smartphone
+gid://shopify/Product/15480339530113	ok	Magnetischer Handy-Ständer für den Schreibtisch
+gid://shopify/Product/15491394404737	ok	Fixierspray für natürlichen Glow
