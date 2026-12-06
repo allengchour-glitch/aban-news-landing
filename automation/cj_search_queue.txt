@@ -882,8 +882,8 @@
 #done search:ceramic candle holder set
 # 2026-12-05 PINTEREST-TRENDS-0512.md: Lücken gegen Pinterest Predicts 2026 (Treffer gegen Bild/Kategorie prüfen)
 #ohne-treffer 2026-12-05 search:wax seal stamp kit letter
-search:stationery letter writing paper set envelope
-search:art deco vase gold
-search:circus stripe home decor
-search:chunky gold statement necklace women
-search:ice blue glacier jewelry set
+#ohne-treffer 2026-12-06 search:stationery letter writing paper set envelope
+#ohne-treffer 2026-12-06 search:art deco vase gold
+#ohne-treffer 2026-12-06 search:circus stripe home decor
+#ohne-treffer 2026-12-06 search:chunky gold statement necklace women
+#ohne-treffer 2026-12-06 search:ice blue glacier jewelry set

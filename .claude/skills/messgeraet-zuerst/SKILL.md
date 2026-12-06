@@ -115,6 +115,8 @@ entscheidet («Binokular für Teleskop» für die Wortgrenze vor `okular`, «Mü
 Scharfschalten gegen den ganzen Titel-Korpus laufen lassen und die **neuen** Treffer lesen (Vergleich mit der heutigen Kategorie) — 57'435 Titel
 zeigten vier Fehlgriffe, die kein Einzelbeispiel gezeigt hätte.
 
+**Zweitmuster erben keinen Schutz (06.12.2026):** Hat ein Wächter dasselbe Ding in zwei Schreibweisen (Ziffern «1–2 Werktage», ausgeschrieben «ein bis zwei Tagen»), braucht JEDE Schreibweise ihren eigenen Kontext-Kanarienvogel mit dem echten Fehlfall. `kassen_lieferdatum_wache.py` meldete ⚠️ ZUSAGE CH-LAGER wegen des Gangreserve-Satzes im eigenen Uhren-Kollektionstext: nur das Ziffernmuster verlangte ein CH-Lager-Wort, das ausgeschriebene nicht. Texte, die wir selbst schreiben (Fachsprache: Gangreserve, Akkulaufzeit, Garantie), treffen sonst irgendwann die eigene Wache.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T16:49Z",
+ "stand": "2026-12-06T00:32Z",
  "datum_in_kasse": true,
  "bearbeitungszeit_tage": 1,
  "versand_werktage": [
@@ -67,7 +67,7 @@
    "profile": [
     "General profile"
    ],
-   "anzahl": 55877
+   "anzahl": 55929
   }
  },
  "ch_lager_im_asien_profil": false,
@@ -80,17 +80,9 @@
  },
  "zusage_ch_lager": {
   "soll": "2–3",
-  "treffer": 1,
-  "je_quelle": {
-   "Kollektion": 1
-  },
-  "liste": [
-   {
-    "quelle": "Kollektion",
-    "kennung": "chronographen-automatik",
-    "stelle": "ei vielen Automatikwerken liegt sie bei etwa ein bis zwei Tagen; steht eine Angabe beim Artikel, s"
-   }
-  ],
+  "treffer": 0,
+  "je_quelle": {},
+  "liste": [],
   "produkte": {
    "gelesen": 1596,
    "offen_vorher": 0,

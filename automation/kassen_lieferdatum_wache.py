@@ -178,8 +178,10 @@ ZUSAGE_RE = [
 ]
 
 
-# 5) ausgeschrieben (Sprechertext der Reels): «in ein bis zwei Werktagen»
-_ZWORT = re.compile(r'\bein(?:em)?\s+bis\s+zwei\s+(?:Werk)?[Tt]agen?\b(?!\s+länger)')
+# 5) ausgeschrieben (Sprechertext der Reels): «in ein bis zwei Werktagen». Mit «Werk» trifft es überall; nur «Tagen» (Gangreserve
+#    «liegt sie bei etwa ein bis zwei Tagen», Akku, Garantie) nur mit einem CH-Lager-Wort daneben — wie Muster 4. 06.12.2026: die
+#    Uhren-Kollektion chronographen-automatik (Gangreserve-Satz) löste ⚠️ ZUSAGE CH-LAGER aus, obwohl keine Lieferung gemeint war.
+_ZWORT = re.compile(r'\bein(?:em)?\s+bis\s+zwei\s+(Werk)?[Tt]agen?\b(?!\s+länger)')
 
 
 def zusage_soll(regel=None):
@@ -210,8 +212,11 @@ def zusage_treffer(text, soll=(2, 3)):
             gef.append((m.start(1), re.sub(r'\s+', ' ', t[max(0, m.start() - 45):m.end() + 35])))   # Ort der Zahl (dedupe)
     if soll[0] >= 2:
         for m in _ZWORT.finditer(t):
-            if not _ZNICHT.search(t[max(0, m.start() - 45):m.start()]):
-                gef.append((m.start(), re.sub(r'\s+', ' ', t[max(0, m.start() - 45):m.end() + 35])))
+            if _ZNICHT.search(t[max(0, m.start() - 45):m.start()]):
+                continue
+            if not m.group(1) and not _ZKONTEXT.search(t[max(0, m.start() - 80):m.end() + 60]):
+                continue                       # «ein bis zwei Tagen» ohne «Werk» und ohne CH-Lager-Wort = keine Lieferzusage
+            gef.append((m.start(), re.sub(r'\s+', ' ', t[max(0, m.start() - 45):m.end() + 35])))
     aus, gesehen = [], []
     for s, c in sorted(gef):
         if any(abs(s - x) < 6 for x in gesehen):
@@ -525,11 +530,16 @@ def selbsttest():
 ZUSAGE_KANARIEN_JA = ["1–2 Werktage ab Schweizer Lager", "1&ndash;2 Werktage", "<strong>1–2 Werktage</strong>", "in 1–2 Tagen",
                       "ab Schweizer Lager 1–2, sonst 10–20 Werktage", "Schnelle CH-Lieferung 1–2 Tage.", "je nach Artikel 1–2 bis 10–20 Werktage",
                       "(1–2 from our Swiss warehouse)", "1–2 jours depuis notre stock suisse", "1-2 business days from our Swiss warehouse",
-                      FORTURA_ALT, "aus dem Schweizer Lager in ein bis zwei Werktagen bei dir"]
+                      FORTURA_ALT, "aus dem Schweizer Lager in ein bis zwei Werktagen bei dir",
+                      # 06.12.2026: «Werk»-Form trifft auch ohne CH-Lager-Wort; die «Tage»-Form nur MIT CH-Lager-Wort (je ein Fall pro Schutzbedingung)
+                      "Lieferung in ein bis zwei Werktagen bei dir", "Schweizer Lager: in ein bis zwei Tagen bei dir"]
 ZUSAGE_KANARIEN_NEIN = ["2–3 Werktage", "Feiertage kann 1–2 Tage länger dauern", "Akkulaufzeit 1-2 Tage", "Kostüm Rentier 1-2 Jahre – schnelle CH-Lieferung",
                         "Tag 1-2: Versand ab Werk", "Wir bearbeiten deine Bestellung (1-2 Tage)", "10–20 Werktage", "Unterwäsche (plus 1-2 Reserve)",
                         "meist 2–3 Werktage ab Schweizer Lager", "Antwort in 1–2 Werktagen", fortura_neu((2, 3)),
-                        "Lieferantenlager und Druck auf Bestellung brauchen 1–3 Werktage, bis das Paket unterwegs ist"]
+                        "Lieferantenlager und Druck auf Bestellung brauchen 1–3 Werktage, bis das Paket unterwegs ist",
+                        # 06.12.2026, echter Fall (Uhren-Kollektionstext, automation/elektronik_seo_0512.py): Gangreserve ist keine Lieferzeit
+                        "<li><strong>Gangreserve:</strong> So heisst die Zeit, die eine aufgezogene Uhr ohne Tragen weiterläuft. Bei vielen "
+                        "Automatikwerken liegt sie bei etwa ein bis zwei Tagen; steht eine Angabe beim Artikel, stammt sie vom Lieferanten.</li>"]
 
 
 def zusage_selbsttest():
