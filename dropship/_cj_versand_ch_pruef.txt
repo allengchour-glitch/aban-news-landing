@@ -14429,3 +14429,17 @@ sommer-sonnenhut-608300	2607140338241609100	16	6.96	ok	landeseite
 trendige-allround-stecktasche-619400	2606110329021610000	16	7.43	ok	landeseite
 ohrhorer-etui-604600	2607140535061605300	16	4.87	ok	landeseite
 schmale-herrenhose-bequem-gerade-passform-mult-610100	2606171204401610700	16	11.64	ok	landeseite
+damen-sweatshirt-mit-schlaufe-und-aufschrift-613700	2606150747011614300	16	10.85	ok	landeseite
+damen-casual-hoodie-mit-reissverschluss-in-ein-630000	2606140638401630500	16	10.85	ok	landeseite
+casual-damen-loose-pulli-waffelmuster-605400	2606110825521606000	16	8.35	ok	landeseite
+graue-cropped-jeans-603800	2606161214241604400	16	12.76	ok	landeseite
+herren-retro-stretchhose-gerade-dunkelgrau-617100	2606150643461617800	16	11.00	ok	landeseite
+herrenhose-mit-geraden-schlitzen-slim-fit-lock-610300	2606121315381611400	16	11.64	ok	landeseite
+leichter-rucksack-608500	2606120530411609200	16	7.62	ok	landeseite
+europaischer-seidigweicher-4er-bettbezug-626500	2606060935061627100	11	34.29	ok	landeseite
+diy-armband-mit-kupfer-925-silber-anhangern-605900	2606090417421606600	16	4.36	ok	landeseite
+reiseglobus-armreif-aus-kupfer-mit-silberuberz-617600	2606080615591618100	16	4.36	ok	landeseite
+kunstlerische-anhanger-perlen-632600	2606060739081633200	16	4.36	ok	landeseite
+kuhldecke-fur-den-sommer-608600	2606060232011609300	16	7.62	ok	landeseite
+moderne-kissen-fur-bett-und-sofa-623400	2605130802331623900	16	7.99	ok	landeseite
+romper-pyjama-632100	2607141106121632701	16	6.27	ok	landeseite
