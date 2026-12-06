@@ -14364,3 +14364,16 @@ kinder-badeschuhe-rutschfest-607800	2606220926541608500	16	5.89	ok	landeseite
 wasserdichte-herren-fleecejacke-mit-abnehmbare-612500	2606300740411613200	11	41.06	ok	landeseite
 casual-karo-hemdjacke-625600	2606280122351626200	16	13.03	ok	landeseite
 cords-hemdjacke-fur-herren-633700	2606280117571634800	16	13.03	ok	landeseite
+fleckenjacke-aus-wolle-colorblock-635800	2606271531331636500	16	13.03	ok	landeseite
+wolljacke-fur-herren-mit-taschen-638400	2606271502501639000	16	13.03	ok	landeseite
+herren-lapel-reissverschluss-jacke-627200	2606271425131627800	16	11.64	ok	landeseite
+lederjacke-mit-fleece-futter-603000	2606270513251603600	16	15.83	ok	landeseite
+einfarbiges-weste-fur-herren-620400	2606261447481621000	16	7.80	ok	landeseite
+wolljacke-fur-herren-grau-slim-fit-605700	2606250527081606300	16	21.04	ok	landeseite
+leichte-linen-hoodie-fur-herren-600400	2606240521311601300	16	11.64	ok	landeseite
+leder-pelz-jacke-fur-herren-601300	2606230722441601900	16	24.99	ok	landeseite
+lassige-overalls-fur-herren-601100	2606220810551601800	16	13.69	ok	landeseite
+wasserdichter-rucksack-fur-unisex-603800	2606210807461604400	16	18.27	ok	landeseite
+casual-hohlkreuz-wasserdichte-manuelle-mechani-638100	2606230302501638800	16	6.90	ok	landeseite
+wassermelonnen-schmuck-611200	2607140541341612300	16	5.12	ok	landeseite
+ovale-ohrringe-630000	2607110656561630600	16	4.86	ok	landeseite
