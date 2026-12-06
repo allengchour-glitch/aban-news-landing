@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-06T11:02Z",
- "scharf": true,
+ "stand": "2026-12-06T23:45Z",
+ "scharf": false,
  "hinweise": [
   {
    "tag": "weihnachten",
@@ -163,14 +163,6 @@
  "metafeld_updated": "2026-12-05T16:15:45Z",
  "block_im_theme": true,
  "befunde": [],
- "zubehoer": {
-  "gesetzt": 0,
-  "entfernt": 0,
-  "soll": 352,
-  "ist_vorher": 352
- },
- "fanartikel_front": {
-  "gefunden": 0,
-  "entfernt": 0
- }
+ "zubehoer": null,
+ "fanartikel_front": null
 }

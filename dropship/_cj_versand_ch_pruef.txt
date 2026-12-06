@@ -15059,3 +15059,9 @@ edelstahl-pfanne-629200	2607151158201629900	16	25.78	ok	landeseite
 t95-holzarmbanduhr-neu-634600	2607160049161635300	7	6.28	ok	landeseite
 holzarmbanduhr-classic-analog-636400	2607151438551637100	7	6.28	ok	landeseite
 selbstbildschirm-mit-blitzlicht-603300	2607160248581604100	6	8.10	ok	landeseite
+hunde-taktik-halsband-aus-outdoor-nylon-617500	2512050654051617800	16	7.04	ok	landeseite
+klassische-holz-quarz-analoguhr-611700	2607151207201612200	7	6.64	ok	landeseite
+moderne-wanduhr-605700	2607160246521606500	7	16.12	ok	landeseite
+halsband-fur-mittelgrosse-hunde-616100	2512041240281616300	16	6.42	ok	landeseite
+glasnebelvermeidender-spray-623100	2607151240031623700	0	-	KEINE CH-Option → DRAFT	landeseite
+non-stick-bratpfanne-haushalt-ohne-beschichtun-618600	2607151221001619400	11	47.68	ok	landeseite

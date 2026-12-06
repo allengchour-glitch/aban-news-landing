@@ -20,6 +20,35 @@
    "nachher_sha": "826be33b9577d7bc629c5f7e9f6543c2b53e6d4f4a455877ce501728e7a94ae2",
    "zeit": "2026-12-06T23:44Z",
    "zurueck": false
+  },
+  "sections/lux-assistent.liquid": {
+   "vorher_md5": "a04c968edd507eaeb72c7207cefbe39b",
+   "nachher_md5": "18434533608f11d96da9e4b4f7cfe9f0",
+   "nachher_sha": "63e1ddb33ab19c32a203934b0a68f85ece9a1e5b0eb13963ee6091589459cda6",
+   "zeit": "2026-12-06T23:44Z",
+   "zurueck": false
+  }
+ },
+ "ziele": {
+  "versand-lieferung": {
+   "zeit": "2026-12-06T23:44Z",
+   "de_sha": "b03d5b867a5661e47a76e2ff7d79aab3763a4720e4f702ae023de5ac3038e646",
+   "zurueck": false
+  },
+  "faq": {
+   "zeit": "2026-12-06T23:45Z",
+   "de_sha": "90180d0c1c07fe5912988a677178adb429d6b95c7f065415e01598b5482bbae2",
+   "zurueck": false
+  },
+  "faq-versand-lieferung": {
+   "zeit": "2026-12-06T23:45Z",
+   "de_sha": "96e035d662448b5110372a3411493759a647d19b13f78f38a39443d4d572c615",
+   "zurueck": false
+  },
+  "selbst-gestalten": {
+   "zeit": "2026-12-06T23:45Z",
+   "de_sha": "61a4be246ef7053758b48852385f95995544fa73529e3b80ef75c6878026664f",
+   "zurueck": false
   }
  }
 }

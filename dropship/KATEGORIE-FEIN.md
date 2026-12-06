@@ -1,24 +1,53 @@
-# Feinkategorie (automatisch, 2026-12-06 22:50 UTC)
+# Feinkategorie (automatisch, 2026-12-06 23:46 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 37689 |
-| shopify-feiner | 16861 |
-| rueckfall-grob | 1322 |
-| anderer-zweig | 1300 |
-| kein-google | 1030 |
-| kreuz | 18 |
-| schon-im-ledger | 18 |
-| ohne-kategorie | 15 |
+| gleich | 37707 |
+| shopify-feiner | 16871 |
+| anderer-zweig | 1310 |
+| rueckfall-grob | 1307 |
+| kein-google | 1031 |
+| verfeinern | 84 |
+| ohne-kategorie | 31 |
+| kreuz | 16 |
+| schon-im-ledger | 13 |
 | titelprobe-nein | 13 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 84 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 28 → Clothing > Shirts & Tops
+- 10 → Clothing > Dresses
+- 6 → Clothing > Outerwear > Coats & Jackets
+- 3 → Decor > Throw Pillows
+- 3 → Electronics Accessories > Power > Power Adapters & Chargers
+- 3 → Pet Supplies > Dog Supplies
+- 3 → Toys > Dolls, Playsets & Toy Figures > Stuffed Animals
+- 3 → Jewelry > Rings
+- 3 → Kitchen & Dining > Kitchen Tools & Utensils
+- 2 → Kitchen & Dining > Tableware > Drinkware > Mugs
+- 2 → Lighting > Lamps
+- 1 → Kitchen & Dining > Tableware > Dinnerware > Bowls
+- 1 → Household Appliances > Climate Control Appliances > Fans
+- 1 → Electronics Accessories > Cables
+- 1 → Audio > Audio Components > Headphones & Headsets
+- 1 → Cameras & Optics
+- 1 → Kitchen & Dining > Kitchen Appliances > Food Mixers & Blenders
+- 1 → Decor > Slipcovers
+- 1 → Tools > Grinders
+- 1 → Tools > Screwdrivers
+- 1 → Decor > Artwork > Decorative Tapestries
+- 1 → Decor > Window Treatments > Curtains & Drapes
+- 1 → Kitchen & Dining > Kitchen Appliances
+- 1 → Clothing > Outfit Sets
+- 1 → Handbags, Wallets & Cases > Handbags
+- 1 → Kitchen & Dining > Cookware & Bakeware
+- 1 → Lighting > Lighting Fixtures > Wall Light Fixtures
+- 1 → Lighting > Lighting Fixtures > Ceiling Light Fixtures
+- 1 → Lighting > Night Lights & Ambient Lighting
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
