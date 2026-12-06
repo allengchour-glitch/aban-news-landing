@@ -1814,3 +1814,10 @@ gid://shopify/Product/15525265867137	ok	Smartuhr mit Multifunktionsarmband und K
 gid://shopify/Product/16639259509127	ok	Smartwatch für Outdoor und Tauchsport
 gid://shopify/Product/16732159410567	ok	Leinen-Türschlüssel mit Magnetverschluss
 gid://shopify/Product/15479634755969	nicht-versendbar	Starthilfe & Reifenfüller Powerbank
+gid://shopify/Product/15495193690497	ok	Edelstahl-Gehäuse für Smartwatch
+gid://shopify/Product/15496263860609	ok	Kabelloses Auto-Ladegerät für Mobiltelefone
+gid://shopify/Product/15520411156865	ok	Mini Heimprojektor für Kinder
+gid://shopify/Product/15524004594049	ok	Smartwatch P20 mit Gesundheitsfunktionen
+gid://shopify/Product/15524361372033	ok	Sport-Smartwatch mit Temperatur- und Pulsmessung
+gid://shopify/Product/15525513986433	ok	C80 Mini-Heimprojektor 720p
+gid://shopify/Product/16638820450695	ok	Smartwatch GPS Herzfrequenz Outdoor

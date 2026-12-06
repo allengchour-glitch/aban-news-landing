@@ -6128,3 +6128,4 @@ leichtes-reisegepack-605900	gesetzt-3
 winkel-spachtel-618400	gesetzt-3
 faltbare-kleiderschranke-627000	nicht-aktiv
 akazienholz-schneidbrett-604500	gesetzt-2
+wasserdichte-laptop-tasche-fur-business-reisen-632900	gesetzt-3
