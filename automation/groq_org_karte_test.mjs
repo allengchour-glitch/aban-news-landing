@@ -157,7 +157,8 @@ if (process.argv.includes('--mutationen')) { fs.rmSync(TMP, { recursive: true, f
   pruefe('7 gecheckt: +30 s bleibt (Uhr-Toleranz), +10 min fällt weg, Vergangenheit bleibt', Object.keys(k.gecheckt).sort(), ['111111', 'eeeeee']);
   pruefe('7 ungueltig: auch ein späterer Zeitstempel bleibt eine Markierung (sie wird stündlich neu geprüft)', Object.keys(k.ungueltig), ['aaaaaa']);
   pruefe('7 fehler: nur wohlgeformte Einträge (n ≥ 1 ganz, Zeit plausibel, Text, 6-stellige Kennung)', Object.keys(k.fehler).sort(), ['222222', '777777']);
-  pruefe('7 fehler: Grund ohne Zeilenumbruch/Sonderzeichen und höchstens 60 Zeichen', [k.fehler['777777'].grund.includes('\n'), /[^\x20-\x7e]/.test(k.fehler['777777'].grund), k.fehler['777777'].grund.length], [false, false, 60]);
+  const g7 = k.fehler['777777']?.grund ?? '(fehlt)';
+  pruefe('7 fehler: Grund ohne Zeilenumbruch/Sonderzeichen und höchstens 60 Zeichen', [g7.includes('\n'), /[^\x20-\x7e]/.test(g7), g7.length], [false, false, 60]);
 }
 // 8) Fehlergedächtnis der Konto-Probe (Gegenlesung W5): setzen, gleiche Angabe schreibt nicht neu, hochzählen, streichen, Unsinn ignorieren
 {
@@ -165,8 +166,8 @@ if (process.argv.includes('--mutationen')) { fs.rmSync(TMP, { recursive: true, f
   const a = lib.karteMischen(datei, { fehler: { abcdef: { n: 1, t: J, grund: 'HTTP 404' }, zz: { n: 1, t: J, grund: 'x' }, '123456': { n: 0, t: J, grund: 'x' } } }, 7000);
   pruefe('8 gesetzt: nur der gültige Eintrag', a.fehler, { abcdef: { n: 1, t: J, grund: 'HTTP 404' } });
   pruefe('8 gleiche Angabe schreibt nicht neu (Stand bleibt 7000)', lib.karteMischen(datei, { fehler: { abcdef: { n: 1, t: J, grund: 'HTTP 404' } } }, 9000).stand, 7000);
-  pruefe('8 hochgezählt: n = 2, Stand neu', [lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 404' } } }, 9500).fehler.abcdef.n, lib.karteLesen(datei).stand], [2, 9500]);
-  pruefe('8 anderer Grund bei gleichem n wird übernommen', lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 503' } } }, 9600).fehler.abcdef.grund, 'HTTP 503');
+  pruefe('8 hochgezählt: n = 2, Stand neu', [lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 404' } } }, 9500).fehler.abcdef?.n, lib.karteLesen(datei).stand], [2, 9500]);
+  pruefe('8 anderer Grund bei gleichem n wird übernommen', lib.karteMischen(datei, { fehler: { abcdef: { n: 2, t: J, grund: 'HTTP 503' } } }, 9600).fehler.abcdef?.grund, 'HTTP 503');
   pruefe('8 gestrichen (fehlerWeg), danach nicht mehr in der Datei', [lib.karteMischen(datei, { fehlerWeg: ['abcdef'] }, 9700).fehler, lib.karteLesen(datei).fehler], [{}, {}]);
   pruefe('8 Streichen eines unbekannten Eintrags schreibt nicht', lib.karteMischen(datei, { fehlerWeg: ['abcdef'] }, 9900).stand, 9700);
 }
