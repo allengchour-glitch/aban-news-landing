@@ -10501,3 +10501,9 @@ gid://shopify/Product/15489102938497	zugeordnet	5	Lockere Damen-Tunika
 gid://shopify/Product/15489103200641	zugeordnet	12	Rüschen-Kleid · Damen
 gid://shopify/Product/15489103528321	zugeordnet	16	Elegantes Abendkleid
 gid://shopify/Product/15489104347521	zugeordnet	25	Eleganter Patchwork-Rock mit Schleife
+gid://shopify/Product/15489104773505	zugeordnet	48	Samt-Pullover mit Kapuze und Kordelzug
+gid://shopify/Product/15489105133953	zugeordnet	15	Denim-Patchwork Rollkragen-Pullover im Lagenlook
+gid://shopify/Product/15489105428865	zugeordnet	3	Rollkragenpullover im Oversize-Look
+gid://shopify/Product/15489105953153	zugeordnet	2	Retro Strickpullover mit Reissverschluss
+gid://shopify/Product/15489325367681	zugeordnet	72	Herren Slimfit-Anzug
+gid://shopify/Product/15489325760897	bild-urls-tot

@@ -648,3 +648,4 @@
 2026-12-06T00:56:47.071Z	luxe-epic-warm.wav	28.8	home	cjreel-1386604649003487232	stimme:nein	fehler
 2026-12-06T01:16:43.782Z	luxe-epic-glamour.wav	13.09	schmuck	cjreel-1679772091010265088	stimme:nein	fehler
 2026-12-06T04:35:37.000Z	luxe-epic-elegant.wav	48.19	schmuck	bildreel-exquisite-herren-quarzuhr-604500	stimme:nein	fehler	quelle:bild
+2026-12-06T04:38:45.000Z	luxe-adventure-uplift.wav	34.53	kinder	bildreel-baby-kleid-mit-langen-armeln-baumwolle-52-66-c-8fc975	stimme:nein	anteil	quelle:bild
