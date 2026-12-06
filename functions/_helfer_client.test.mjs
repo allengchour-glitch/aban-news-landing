@@ -9,6 +9,14 @@ const tasks = ['offerte', 'mail', 'nachfassen', 'zahlung', 'einwand', 'bewertung
 { // Die echte App-Seite führt für jede Aufgabe Menüknopf und Reiter (der Rest des Tests baut sein eigenes DOM)
   const seite = readFileSync(new URL('../ki-helfer-app.html', import.meta.url), 'utf8');
   for (const t of tasks) if (!seite.includes('data-ziel="' + t + '"') || !seite.includes('data-aufgabe="' + t + '"')) { console.error('App-Seite ohne Menüknopf oder Reiter für ' + t); process.exit(1); }
+  // Einfachere Oberfläche: Startkarten führen zur Aufgabe, seltene Profilfelder und Sprach-Chips liegen in <details>
+  for (const t of ['offerte', 'mail', 'nachfassen', 'einwand', 'bewertung', 'social']) if (!new RegExp('<a [^>]*class="kh-karte"[^>]*data-gehe="' + t + '"').test(seite)) { console.error('Startkarte ohne Link zu ' + t); process.exit(1); }
+  const mehr = (seite.match(/<details class="voll kh-mehr-felder">[\s\S]*?<\/details>/) || [''])[0];
+  for (const f of ['p-ort', 'p-zeiten', 'p-sprache', 'p-regeln', 'p-gruss']) if (!mehr.includes('id="' + f + '"')) { console.error('Profilfeld ' + f + ' nicht unter «Weitere Angaben»'); process.exit(1); }
+  for (const f of ['p-firma', 'p-branche', 'p-ton', 'p-leist']) if (mehr.includes('id="' + f + '"') || !seite.includes('id="' + f + '"')) { console.error('Hauptfeld ' + f + ' falsch einsortiert'); process.exit(1); }
+  const ueb = (seite.match(/<summary class="kh-chip"[^>]*>Übersetzen<\/summary>[\s\S]*?<\/details>/) || [''])[0];
+  for (const a of ['fr', 'it', 'en']) if (!ueb.includes('data-art="' + a + '"')) { console.error('Sprach-Chip ' + a + ' nicht unter «Übersetzen»'); process.exit(1); }
+  for (const a of ['kuerzer', 'foermlicher', 'herzlicher']) if (ueb.includes('data-art="' + a + '"') || !seite.includes('data-art="' + a + '"')) { console.error('Chip ' + a + ' falsch einsortiert'); process.exit(1); }
 }
 const profile = { firma: 'Demo Schreinerei', branche: 'Schreinerei', ort: 'Demostadt',
   ton: 'freundlich und professionell, per Sie', leistungen: 'Montage nur nach bestätigter Offerte.',
