@@ -14922,3 +14922,15 @@ einfache-holzuhr-geschenk-fur-studenten-632900	2607151256131633600	7	6.28	ok	lan
 minimalistische-holzuhr-fur-damen-und-herren-630100	2607151247131630900	7	6.64	ok	landeseite
 starkenhimmel-wandlampe-609100	2607140117391609700	16	6.64	ok	landeseite
 vintage-nordischer-thors-hammer-anhanger-leder-625000	2607151307291625600	16	4.50	ok	landeseite
+mehrzweck-tennisball-aufbewahrungsbehalter-613700	2605170348221614300	7	33.17	ok	landeseite
+antibakterieller-ti-ebenholz-schneidbrett-614800	2607151201121616000	16	20.78	ok	landeseite
+marineblaues-a-linien-midikleid-mit-gurtel-637300	2607151407421637900	16	12.76	ok	landeseite
+faltbarer-quadcopter-mit-hinderniserkennung-un-356992	1717475956950048768	0	-	KEINE CH-Option → DRAFT	landeseite
+r08-classic-holzarmbanduhr-624200	2607151436261624900	7	6.64	ok	landeseite
+holzzeiger-quarzarmbanduhr-634000	2607151409041634700	7	6.64	ok	landeseite
+einfache-und-lassige-quarzarmbanduhr-aus-holz-620100	2607151029271620700	7	6.28	ok	landeseite
+lockere-dehnbare-sommer-maxi-rock-mit-falten-626600	2607160134171627400	16	10.24	ok	landeseite
+herren-kurzjeans-mit-doppelbund-628000	2605150828241628600	16	14.37	ok	landeseite
+herren-slim-fit-sakko-mit-plaidmuster-619200	2607160134111619900	16	20.38	ok	landeseite
+fleece-gefutterte-herrenjacke-612300	2606230137091612900	16	26.04	ok	landeseite
+multifunktionaler-reisepass-organizer-612900	2510171049051613100	16	6.17	ok	landeseite
