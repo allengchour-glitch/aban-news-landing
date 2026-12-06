@@ -83,7 +83,7 @@
     var nach = $("#nachbearbeiten", root), nachKnoepfe = $$("#nachbearbeiten [data-art]", root);
     var quelle = document.createElement("p"); quelle.className = "kh-hinweis kh-ergebnis-quelle"; quelle.hidden = true; aus.insertAdjacentElement("beforebegin", quelle);
     function nachZeigen() { if (nach) nach.hidden = !ergebnis; nachKnoepfe.forEach(function (b) { b.disabled = laeuft || !ergebnis; }); }
-    function zeigeErgebnis(text, a) { aus.classList.remove("leer"); aus.textContent = text; ergebnis = { text: aus.textContent, a: a }; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; nachZeigen(); }
+    function zeigeErgebnis(text, a) { var dc = $("#demo-cta"); if (dc) dc.hidden = false; aus.classList.remove("leer"); aus.textContent = text; ergebnis = { text: aus.textContent, a: a }; kop.hidden = false; quelle.textContent = "Entwurf für: " + (TITEL[a] || "unbekanntes Werkzeug"); quelle.hidden = false; nachZeigen(); }
     function setze(a) {
       aufgabe = a; tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.aufgabe === a)); });
       if (lab) lab.textContent = EINGABE[a];
