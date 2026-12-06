@@ -290,7 +290,9 @@ def ist_cj_sku(sku):
     («CJYDQXHB00011-BROWN-39», «CJJJJTJT22925»). Eine Bestellung mit so einer Zeile galt als «anderer Lieferant» und wurde
     übersprungen — der Kunde hätte bezahlt, bei CJ wäre nichts bestellt worden. Die Form prüft jetzt cj_sku.ist_cj_form()."""
     u = (sku or "").strip().upper()
-    return u.startswith("CJ-") or cj_sku.ist_cj_form(sku) or bool(zuordnung_vid(sku))
+    # 06.12.2026 (Lieferanten-Plan Rang 5): «CJY 104734501AZ» (6 aktive Produkte, u. a. die beworbene Leckmatte) — nur HIER als CJ angenommen: findet CJ die variantSku nicht, meldet vid_fuer() das LAUT («bei CJ nicht gefunden»)
+    # statt die bezahlte Bestellung als «anderer Lieferant» still zu überspringen.
+    return u.startswith("CJ-") or cj_sku.ist_cj_form(sku) or cj_sku.leerzeichen_form(sku) or bool(zuordnung_vid(sku))
 
 
 def vid_fuer(sku, variant_title):
@@ -863,6 +865,9 @@ def selbsttest():
          ZAHL, "CJBJPFMZ00313-S0482A813 STYLE-Q10PCS"),
         ("Fremd-SKU «fortura-1234» bleibt «anderer Lieferant»", SV, 1, [], None, None, OK200, False, None, "keine CJ-Artikel (anderer Lieferant)", None,
          "fortura-1234"),
+        # 06.12.2026 (Lieferanten-Plan Rang 5): Leerzeichen-Form der beworbenen Leckmatte → wird als CJ bestellt, nicht still übersprungen
+        ("Leerzeichen-Form «CJY 104734501AZ» (Leckmatte) ist CJ → angelegt", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD", "angelegt LX9001", ZAHL,
+         "CJY 104734501AZ"),
         # 04.12.2026 (#1053): Punkte-Topf leer bei der Variantensuche → nichts anlegen, NICHT «Variante nicht gefunden» melden (kein Push)
         ("CJ-Punkte knapp bei der Variantensuche → still auf den nächsten Lauf, Bestell-Vorrang EINMAL", SV, 1, [], None, None, OK200, False, None,
          "CJ-Punkte knapp (16900500)", None, "CJNS220155703CX", (None, PUNKTE_KNAPP), True),

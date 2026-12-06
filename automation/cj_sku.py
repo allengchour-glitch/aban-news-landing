@@ -43,6 +43,11 @@ _B = re.compile(r"^(CJ[A-Z]{2,8}\d{5,9})(?:-.*)?$", re.I | re.S)
 _C = re.compile(r"^(CJ[A-Z]{2}\d{7})(\d{4})$", re.I)
 # Weitester Rahmen (wie cj_real_luecke.cj_form): CJ + 2–8 Buchstaben + mind. 5 Ziffern
 _WEIT = re.compile(r"^CJ[A-Z]{2,8}\d{5,}", re.I)
+# Leerzeichen-Form (06.12.2026, Lieferanten-Plan Rang 5): «CJY 104734501AZ» — Buchstabenteil, LEERZEICHEN, Ziffern, Anhang. GEMESSEN am Export 06.12. 08:50: 6 aktive Produkte tragen sie (Leckmatte für Hunde & Katzen
+# — am 04.12. als Instagram-Karussell beworben —, Futterball, Krallenschutz, Futterschale, Zahnpflegeball, dazu der Trolley-Rucksack MIT «CJ-»-Präfix). Der Bestellmotor hielt eine Bestellung mit dieser SKU für «anderer Lieferant»
+# und übersprang sie ohne ein Wort (der Kunde hätte bezahlt, bei CJ wäre nichts bestellt worden). BEWUSST NICHT Teil von ist_cj_form(): die Lager-/Auslistungs-Wächter dürfen diese SKUs nicht auf Verdacht gegen CJ prüfen
+# (ein falsches «nicht gefunden» liesse sich als Auslistung lesen); nur der Bestellmotor nimmt sie an — dort wird eine unbekannte variantSku LAUT gemeldet statt still übersprungen.
+_LEER = re.compile(r"^CJ[A-Z]{1,8} \d{6,12}[A-Z]{0,3}$", re.I)
 
 
 def kern(sku):
@@ -77,6 +82,11 @@ def form(sku):
 
 def ist_cj_form(sku):
     return form(sku) is not None
+
+
+def leerzeichen_form(sku):
+    """True für «CJY 104734501AZ» (mit oder ohne «CJ-»-Präfix): echte CJ-Varianten-SKU mit Leerzeichen hinter dem Buchstabenteil. Nur für den Bestellmotor (siehe oben)."""
+    return bool(_LEER.match(kern(sku)))
 
 
 def stamm(sku):
@@ -170,6 +180,12 @@ def _selbsttest():
     ok("Form C: alte Formen behalten ihren Namen", (form("CJFZ101392201AZ"), form("CJJJJTJT22925")) == ("variante-a", "stamm"))
     ok("Form-Namen", (form("CJYDQXHB00011-BROWN-39"), form("CJJJJTJT22925"), form("CJLS291603531EV"), form("CJ-2608071241571604000"))
        == ("variante-b", "stamm", "variante-a", "pid-zahl"))
+    # Leerzeichen-Form (06.12.2026): erkannt NUR von leerzeichen_form, nie von ist_cj_form (Lager-/Auslistungs-Wächter bleiben unberührt)
+    for s in ("CJY 104734501AZ", "CJY 102445103CX", "cjy 104747601az", "CJ-CJY 104172601AZ", "CJY 104734501", " CJY 104734501AZ "):
+        ok(f"Leerzeichen-Form erkannt: {s!r}", leerzeichen_form(s))
+    for s in ("", None, "CJYD225829901AZ", "CJ-CJYD225829901AZ", "CJY  104734501AZ", "XCJY 104734501AZ", "CJY 1047", "CJY 104734501AZZZZ", "fortura-123 456", "CJ 123", "CJBJMRJF00040-EU plug"):
+        ok(f"Leerzeichen-Form verworfen: {s!r}", not leerzeichen_form(s))
+    ok("Anlass: ist_cj_form kennt die Leerzeichen-Form NICHT (bleibt so — die Wächter prüfen sie nicht auf Verdacht)", not ist_cj_form("CJY 104734501AZ") and not ist_cj_form("CJY 104734501AZ".upper()))
     # Gegenprobe Altregel: sie hätte genau die Hyphen-Formen verfehlt
     alt = re.compile(r"^CJ[A-Z]{2}\d{6,}")
     ok("Altregel verfehlt die Hyphen-Form (Anlass)", not alt.match("CJYDQXHB00011-BROWN-39") and not alt.match("CJJJJTJT22925"))
