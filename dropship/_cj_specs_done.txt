@@ -6107,3 +6107,5 @@ aufblasbare-badewanne-612600	nicht-aktiv
 retro-geschaftstasche-622000	gesetzt-1
 rucksack-mit-bluetooth-lautsprecher-621800	gesetzt-2
 pu-trolley-koffer-klein-gross-607900	gesetzt-1
+herren-rucksack-oxford-stoff-611100	gesetzt-3
+vielzweck-schneidbrett-mit-griff-624100	gesetzt-4

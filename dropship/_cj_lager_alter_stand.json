@@ -1,0 +1,33 @@
+{
+ "zeit": 1796560123.71779,
+ "ampel": "⚠️",
+ "gruende": [
+  "49 besuchte Produkte nie gültig geprüft",
+  "bestellt: 3 von 29 älter als 3 T"
+ ],
+ "besucht": {
+  "n": 1005,
+  "nie": 49,
+  "median_t": 1.1,
+  "p90_t": 2.0,
+  "ueber": 49,
+  "ueber_t": 7
+ },
+ "bestellt": {
+  "n": 29,
+  "nie": 0,
+  "median_t": 0.2,
+  "p90_t": 44.5,
+  "ueber": 3,
+  "ueber_t": 3
+ },
+ "alle": {
+  "n": 55979,
+  "nie": 21672,
+  "median_t": 46.7,
+  "p90_t": 48.6,
+  "ueber": 28194,
+  "ueber_t": 30
+ },
+ "pruefungen_7t": 4604
+}

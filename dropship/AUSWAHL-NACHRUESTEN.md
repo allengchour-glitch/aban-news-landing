@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-06 11:27 UTC
+# Auswahl nachrüsten — scharf 2026-12-06 12:27 UTC
 
-umgebaut: 5 · MANUELL: 456 · Fehler: 0
+umgebaut: 0 · MANUELL: 456 · Fehler: 0
 
 ## MANUELL (Grund)
 
