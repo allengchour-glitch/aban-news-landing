@@ -6125,3 +6125,5 @@ leder-rucksack-fur-business-alltag-623000	gesetzt-3
 leder-rucksack-mit-mehreren-taschen-621100	gesetzt-3
 portabler-isolierbecher-623700	gesetzt-3
 leichtes-reisegepack-605900	gesetzt-3
+winkel-spachtel-618400	gesetzt-3
+faltbare-kleiderschranke-627000	nicht-aktiv
