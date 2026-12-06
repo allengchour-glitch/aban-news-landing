@@ -14735,3 +14735,16 @@ kleine-leder-handytasche-183488	1602123348404875264	16	5.61	ok	landeseite
 retro-messenger-bag-aus-leder-632300	2511080639531632600	16	13.43	ok	landeseite
 multifunktionale-manner-gurteltasche-im-street-619500	2511020923241619700	16	9.29	ok	landeseite
 nylon-aufbewahrungstasche-617200	2510290924371617400	16	6.01	ok	landeseite
+business-crossbody-tasche-654800	2510260921201655000	16	18.27	ok	landeseite
+manner-brusttasche-outdoor-605000	2510241349431605200	16	8.17	ok	landeseite
+skull-crossbody-tasche-649300	2510240753571649500	16	23.54	ok	landeseite
+herren-lederbeinbeutel-604200	2510220107521604500	16	9.29	ok	landeseite
+sommer-bikini-anhanger-edelstahl-630600	2605270948031636600	16	4.69	ok	landeseite
+herren-tarnmuster-cargo-pants-606800	2503010632021607000	16	10.52	ok	landeseite
+silbernes-armband-mit-blauer-perle-630000	2605240910131630600	16	4.36	ok	landeseite
+cargohosen-im-camouflage-look-615000	2502250102311615200	16	7.43	ok	landeseite
+mannlicher-leder-messenger-beutel-644100	2510220105121644300	16	13.56	ok	landeseite
+retro-minirock-637200	2607150151281637800	16	8.73	ok	landeseite
+hochtaillierter-sportrock-630000	2607150141021630800	16	10.09	ok	landeseite
+yoga-hosen-623400	2605180634401624000	16	7.43	ok	landeseite
+portables-einzelturen-moskitonetz-fur-camping-624700	2605170249591625300	16	14.37	ok	landeseite
