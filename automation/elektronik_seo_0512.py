@@ -1347,6 +1347,33 @@ eintrag("hautpflege-skincare", "Hautpflege: Cremes, Masken, Pflege-Sets" + MARKE
 """)
 
 
+# ───────────────────────── Batch 8 (06.12.2026): Luftreiniger & Klimageräte (Task #85, zweite Hälfte) ─────────────────────────
+# ANLASS: Die Kollektion trug einen Kopf aus dem Altbestand («Für ein gesundes Raumklima … sorgen für frische, saubere Luft … HEPA-Filter gegen Staub & Pollen») und den SEO-Titel «… Klimageräte kaufen»;
+# GEMESSEN 06.12.: 55 aktive Produkte (Regel Tag sort-klima), davon rund die Hälfte Mini-Geräte (USB, Auto, Halskette, Ionisator), 9 Heizlüfter, 4 Entfeuchter, 3 Kühlschrank-Geräte,
+# KEIN Klimagerät und kein belegter HEPA-Filter im Titel. Der Text beschreibt, was im Regal steht, und verspricht keine Wirkung. Die Sicherheitshinweise der UV-C-/Gas-Geräte stehen seit
+# 06.12. auf den Produktseiten (automation/ozon_sicherheit_0612.py); die Wörter Ozon/Sterilisation/Desinfektion bleiben hier verboten (VERBOTEN), darum «Gasabgabe».
+LUFT_HANDLES = {"luftreiniger-klimageraete"}
+LUFT_VERBOTEN = re.compile(r"Allergi|Asthma|Pollen|Viren|Keim|Bakter|Schadstoff|Formaldehyd|Gesundheit|gesund|saubere Luft|frische Luft|reinigt die Luft|Wohlfühl|Raumklima", re.I)
+
+eintrag("luftreiniger-klimageraete", "Luftreiniger, Heizlüfter & Entfeuchter kaufen" + MARKE,
+        "Luftreiniger mit Filter oder Ionisator, Entfeuchter und Heizlüfter. Raumgrösse, Filter und Sicherheit im Überblick. " + GRATIS, """
+<h2>Luftreiniger, Entfeuchter und Heizlüfter: worauf es ankommt</h2>
+<ul>
+<li><strong>Filter oder Ionisator:</strong> Ein Gerät mit Filter saugt Raumluft an und führt sie durch HEPA- oder Aktivkohle-Filter. Ionisatoren, auch die kleinen Modelle als Halskette oder fürs Auto, haben keinen Filter und geben negative Ionen ab. Welche Technik ein Gerät nutzt, steht auf der Produktseite.</li>
+<li><strong>Raumgrösse:</strong> Die Flächenangabe des Herstellers ist ein Richtwert. Ein USB-Mini-Gerät wirkt nur in unmittelbarer Nähe und reinigt kein ganzes Wohnzimmer.</li>
+<li><strong>Filterwechsel:</strong> Filter nehmen Staub auf und müssen regelmässig gereinigt oder ersetzt werden. Ersatzfilter sind nur für das Gerät gedacht, das in der Artikelbezeichnung steht.</li>
+<li><strong>Lautstärke:</strong> Am Bett und am Schreibtisch zählen niedrige Geräuschwerte. Die Angabe in Dezibel steht auf der Produktseite, wenn der Hersteller sie nennt.</li>
+<li><strong>Entfeuchter:</strong> Kleine Entfeuchter sammeln das Wasser in einem Behälter, den du leeren musst. Das passt für Schrank, Bad oder Abstellraum, nicht für ein ganzes Haus.</li>
+<li><strong>Heizlüfter:</strong> Leistung in Watt und Flächenangabe zeigen, wie gross der Raum sein darf. Achte auf Überhitzungsschutz und Kippschutz und stecke Heizgeräte direkt in die Wandsteckdose, nicht in eine Mehrfachsteckdose.</li>
+</ul>
+<h3>Ersetzt ein Luftreiniger das Lüften?</h3>
+<p>Nein. Stosslüften tauscht die Raumluft vollständig aus, ein kleines Gerät verändert sie nur begrenzt. Plane ein Gerät als Ergänzung zum Lüften, nicht als Ersatz.</p>
+<h3>Was gilt bei Geräten mit UV-C-Licht oder Gasabgabe?</h3>
+<p>UV-C-Licht schädigt Augen und Haut, und Geräte, die Gase abgeben, reizen Atemwege und Augen. Bei solchen Geräten steht auf der Produktseite ein Sicherheitshinweis, soweit der Lieferant die Funktion angibt. Lies ihn vor dem ersten Einschalten, betreibe diese Geräte nur, wenn sich keine Menschen und keine Tiere im Raum befinden, und halte sie von Kindern fern. Duft und Feuchtigkeit findest du bei <a href="/collections/aroma-diffuser-duftlampen">Aroma-Diffusor und Duftlampen</a> und bei den <a href="/collections/luftbefeuchter-raumbefeuchter">Luftbefeuchtern</a>.</p>
+""", kopf_alt="<p>Für ein gesundes Raumklima: <strong>Luftreiniger, Luftbefeuchter, Luftentfeuchter</strong> und Klimageräte sorgen für frische, saubere Luft mit der richtigen Feuchtigkeit. HEPA-Filter gegen Staub &amp; Pollen, Aroma-Diffuser für Wohlfühl-Momente – leise und smart steuerbar.</p>",
+        kopf_neu="<p>Luftreiniger mit Filter oder Ionisator, kleine Luftentfeuchter und Heizlüfter für Zimmer, Schreibtisch und Auto.</p>")
+
+
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
@@ -1410,6 +1437,9 @@ def selbsttest():
             ok(f"{h}: keine Messer/Klingen im Küchentext (Klingen-Regel)", not re.search(r"\bMesser|Klinge|Cutter|Beil\b|scharf", alles, re.I))
         if h in WELLNESS_HANDLES:
             ok(f"{h}: kein Wellness-/Gesundheitsversprechen", not re.search(r"Entspann|beruhig|Gesundheit|Konzentration|Wohlbefinden|Einschlaf|Aromatherap", alles, re.I))
+        if h in LUFT_HANDLES:
+            ok(f"{h}: kein Gesundheits-/Wirkversprechen bei Luftreinigern ({LUFT_VERBOTEN.search(alles).group(0) if LUFT_VERBOTEN.search(alles) else ''})", not LUFT_VERBOTEN.search(alles))
+            ok(f"{h}: Sicherheitssatz zu UV-C und Gasabgabe steht im Text", "UV-C-Licht schädigt Augen und Haut" in p["html"] and "Sicherheitshinweis" in p["html"])
         for lh in re.findall(r'href="/collections/([a-z0-9\-]+)"', p["html"]):
             ok(f"{h}: Link-Handle «{lh}» nicht auf sich selbst", lh != h)
         ok(f"{h}: Links relativ", not re.search(r'href="https?:', p["html"]))
@@ -1420,6 +1450,10 @@ def selbsttest():
             # 06.12.2026 (Regel R6, kollektion_versprechen_s3.py): ein Gratis-/Versandfrei-Satz ohne Land ist für Liechtenstein falsch (immer CHF 14.90)
             ok(f"{h}: Meta nennt das Land beim Versandsatz", bool(re.search(r"\b(?:CH|Schweiz)\b", p["meta"][-60:])))
         ok(f"{h}: Kopf-Paar vollständig", bool(p["kopf_alt"]) == bool(p["kopf_neu"]))
+    # Köder aus dem Echtfall vom 06.12.: der alte Kopf der Luftreiniger-Seite MUSS an der Luft-Regel anschlagen (sonst prüft sie nichts)
+    alt_kopf = "<p>Für ein gesundes Raumklima: Luftreiniger sorgen für frische, saubere Luft. HEPA-Filter gegen Staub &amp; Pollen, Aroma-Diffuser für Wohlfühl-Momente.</p>"
+    ok("Luft-Regel schlägt am alten Kopftext an (Köder)", bool(LUFT_VERBOTEN.search(alt_kopf)))
+    ok("Luft-Regel lässt den ehrlichen Satz «Ergänzung zum Lüften» durch", not LUFT_VERBOTEN.search("Plane ein Gerät als Ergänzung zum Lüften, nicht als Ersatz."))
     # Sätze dürfen sich nicht seitenübergreifend wiederholen (Duplicate Content), ausser kurzen Standardsätzen
     sätze = {}
     for p in PLAN:

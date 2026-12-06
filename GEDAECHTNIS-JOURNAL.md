@@ -62,7 +62,7 @@
 
 
 
-## 🧯 «mache alles weiter» (Betreiber, 06.12.2026 ~09:45–10:45 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde weiter NICHT als Aufhebung des Sparmodus gelesen): Ozon-/UV-C-Geräte bekamen einen Sicherheitshinweis — 53 Produkte, 0 Fehler (Aufgabe #85, erste Hälfte)
+## 🧯 «mache alles weiter» (Betreiber, 06.12.2026 ~09:45–10:45 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde weiter NICHT als Aufhebung des Sparmodus gelesen): Ozon-/UV-C-Geräte bekamen einen Sicherheitshinweis — 53 Produkte, 0 Fehler; danach ehrlicher SEO-Text für die Luftreiniger-Kollektion (Aufgabe #85 erledigt)
 
 **GEMESSEN** (Bericht `dropship/OZON-SICHERHEIT-0612.md`)
 - 14 aktive Produkte nennen «Ozon», dazu UV-C-Geräte; **keines der 44 Klassen-Geräte trug einen Warnhinweis** (am Original gemessen: «Fallsicherheit», «Sicherheitsschalter» sind Funktionswörter). «Ozon-Maschine zur Luftreinigung» 5–58 g/h für 600–1300 m³, «Ozon Luftreiniger gegen Formaldehyd» 5–7 g/h.
@@ -77,7 +77,9 @@
 3. **Bei Ersatz-Tabellen ist «Stelle fehlt» nach einer ENTFERNUNG der Erfolg des Erstlaufs** (der Zweitlauf meldete für die gelöschte `<li>`-Zeile «STELLE FEHLT»): Zielzustand prüfen, nicht die Fundstelle; Köder aus dem Echtfall.
 4. **Die eigene Kopfzeile behauptete etwas Falsches** («nur zwei trugen schon einen Sicherheitshinweis»): am Original gemessen trug keines einen; die zwei Treffer waren Funktionswörter. Eine Zahl aus der eigenen Messung vor Ort gegenprüfen, bevor sie in ein Dokument wandert (Kopfzeile korrigiert).
 
-**OFFEN:** SEO-Text für `luftreiniger-klimageraete` (zweite Hälfte von #85); 27 Klassen-Produkte ohne Ozon-/UV-Wort (z. B. «Violettlicht-Desinfektion», CJ-Datenblatt); ob die neun Text-Fälle in die Kanal-Klasse gehören (Betreiber-Linie).
+5. **Ein Kollektionstitel, der ein Sortiment verspricht, das es nicht gibt, lockt die falsche Suche.** «Luftreiniger & Klimageräte»: gemessen 55 aktive Produkte (Titel nach Geräteart gezählt: 11 Ionen, 10 Auto, 9 Heiz, 5 USB, 4 Entfeuchter, 4 Halskette, 3 Kühlschrank, 0 Klimagerät); der alte Kopf versprach «gesundes Raumklima … saubere Luft … HEPA-Filter gegen Staub & Pollen», nichts davon belegt. Zweite Hälfte von #85 am 06.12. 10:39 UTC: Eintrag in `automation/elektronik_seo_0512.py` (277 Wörter, Titel 57, Meta 153, Selbsttest 1464 Prüfungen mit neuer Luft-Regel, Köder aus dem alten Kopftext und Mutationsprobe), rückgelesen, Zweitlauf still, Wache 85/85. Den Kollektionstitel (Navigation) fasst nur der Betreiber an.
+
+**OFFEN:** Kollektionstitel «… Klimageräte» (Betreiber); 27 Klassen-Produkte ohne Ozon-/UV-Wort (z. B. «Violettlicht-Desinfektion», CJ-Datenblatt); ob die neun Text-Fälle in die Kanal-Klasse gehören (Betreiber-Linie); Wirkung des Texts misst #84 am 19.12.
 
 ## 🏷️ Routine «Autonome Verbesserungsrunde» 06.12.2026 08:25 UTC (Sparmodus, solo; der «Ultracode»-Hinweis wurde wieder NICHT als Aufhebung des Sparmodus gelesen): Preis-Ausreisser — die obere Grenze einer CJ-Preisspanne macht aus einem Kissenbezug CHF 441.90
 

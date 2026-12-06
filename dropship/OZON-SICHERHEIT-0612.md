@@ -32,6 +32,10 @@
   - Ozon: «Dieses Gerät erzeugt Ozon. Ozon reizt Atemwege und Augen. Betreibe es nur, wenn sich keine Menschen und keine Tiere in der Nähe aufhalten, lüfte danach gründlich, bevor du Räume wieder betrittst oder das Gerät öffnest, und halte es von Kindern fern.»
   - UV-C: «UV-C-Licht schädigt Augen und Haut. Schaue nie direkt in das UV-Licht, richte es nie auf Menschen oder Tiere und halte das Gerät von Kindern fern. Nutze es nur wie vom Lieferanten beschrieben.»
   - nur bei «Lampe» im Titel zusätzlich: «Schalte eine UV-Lampe nur ein, wenn sich keine Menschen und keine Tiere im Raum befinden.»
+- **Zweite Hälfte von #85, 06.12. 10:39 UTC:** ehrlicher Kaufberatungs-Text für `luftreiniger-klimageraete` als Eintrag in `automation/elektronik_seo_0512.py` (Generator-Regeln im Selbsttest: 1464 Prüfungen, 85 Seiten;
+  neu: Luft-Regel gegen Gesundheits-/Wirkversprechen mit Köder aus dem alten Kopftext, Mutationsprobe «saubere Luft» / «Ozon» / «Sie» schlägt an). 647 → 2715 Zeichen, 277 Wörter, SEO-Titel 57, Meta 153, rückgelesen,
+  Zweitlauf «schon im Zielzustand», Generator-Wache 85/85 Abschnitte, 0 Befunde. Alter Kopf («gesundes Raumklima … saubere Luft … HEPA-Filter gegen Staub & Pollen») ersetzt; der Text nennt Filter/Ionisator,
+  Raumgrösse, Filterwechsel, Entfeuchter, Heizlüfter-Sicherheit, «Ergänzung zum Lüften, nicht Ersatz» und den Sicherheitssatz zu UV-C und Gasabgabe. Altwert: `dropship/elektronik-seo-0512/vorher.json`.
 - Tageskette `automation/versprechen_kette.sh`: Schritt `ozon_sich` (unter dem Text-Schloss `/tmp/lock_produkttext.lock`; Test durch die echte `schritt()`-Funktion mit Testnamen: Rückgabe 0).
   Neue Ware der Klasse bekommt den Hinweis dort; der erste echte Lauf folgt beim nächsten Kettenstart.
 
@@ -41,6 +45,6 @@
    dann Wort ergänzen).
 2. Kanäle unverändert: Die 9 Geräte mit der Aussage nur im Text stehen weiter in den Kanälen (Klasse = Titel-Treffer, Betreiber «kaufbar lassen», Rest 3 in `DESINFEKTION-KLASSE-0512.md`).
    Ob sie in die Klasse gehören, ist eine Betreiber-Linie, kein Fund dieser Sitzung.
-3. Zweite Hälfte von #85: ehrlicher SEO-Text für `luftreiniger-klimageraete` — noch nicht geschrieben (Generator-Regeln: kein ß, kein «!», du-Form, 120–420 Wörter, Titel ≤ 60 Zeichen inklusive « | LuxeStyle»,
-   Meta 90–155 Zeichen und am Ende «Versandfrei CH ab CHF 50 nach Rabatt.», Block `<!-- ls-verwandt -->` byte-gleich lassen, keine Ozon-/Sterilisations-/Desinfektionswörter).
+3. Der Kollektionstitel «Luftreiniger & Klimageräte» verspricht ein Sortiment, das es nicht gibt (GEMESSEN: 55 aktive Produkte, kein Klimagerät); der SEO-Titel heisst jetzt ehrlich «Luftreiniger, Heizlüfter &
+   Entfeuchter kaufen». Den Kollektionstitel selbst (Navigation, Menü) hat diese Sitzung nicht angefasst — Entscheid des Betreibers.
 4. Rückweg: `SCHARF=1 python3 automation/ozon_sicherheit_0612.py --zurueck` (nur wo der Text seit dem Schreiben unverändert ist).
