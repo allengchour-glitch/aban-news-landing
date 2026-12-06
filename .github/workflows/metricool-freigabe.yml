@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -67,7 +67,7 @@ jobs:
     timeout-minutes: 15
     steps:
       # Nur das Skript und die Freigabedatei holen (liegt sie nicht, ist das in Ordnung: dann Trockenlauf)
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -88,7 +88,7 @@ jobs:
           echo "Freigabe: live=$live"
       - name: Telegram-Meldestand lesen
         if: steps.frei.outputs.live == '1'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         continue-on-error: true
         with:
           path: .metricool-telegram-state.json
@@ -105,7 +105,7 @@ jobs:
         run: python3 automation/metricool_freigabe.py --status
       - name: Telegram-Meldestand sichern
         if: steps.frei.outputs.live == '1' && hashFiles('.metricool-telegram-state.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         continue-on-error: true
         with:
           path: .metricool-telegram-state.json

@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -36,7 +36,7 @@ jobs:
             /tools/buero/
             /tools/entwicklerbuero/
             /.github/workflows/
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Gehirne und Werkstatt gegenprüfen
@@ -54,7 +54,7 @@ jobs:
           python3 -B tools/entwicklerbuero/zentrale.py --pflege "$RUNNER_TEMP/pflege/pflege.json" --werkstatt "$RUNNER_TEMP/werkstatt/status.json" "$RUNNER_TEMP/zentrale"
           python3 -B tools/buero/make_buero.py "$RUNNER_TEMP/intern.json" --pflege-status "$RUNNER_TEMP/pflege/pflege.json" --werkstatt-status "$RUNNER_TEMP/werkstatt/status.json" --zentrale-status "$RUNNER_TEMP/zentrale/zentrale.json" > /dev/null
           python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"]); rows=json.loads((p/"intern.json").read_text()); (p/"zentrale/buero.json").write_text(json.dumps([r for r in rows if r["id"] in ("dev_bauen","dev_pruefen","dev_angebot")],ensure_ascii=False))'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: buero-zentrale-obsidian

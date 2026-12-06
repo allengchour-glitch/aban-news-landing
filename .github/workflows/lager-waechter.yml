@@ -41,7 +41,7 @@ jobs:
       EREIGNIS: ${{ github.event_name }}
       SCHREIBEN_EINGABE: ${{ inputs.schreiben }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           filter: blob:none
@@ -55,7 +55,7 @@ jobs:
             dropship/LAGER-WAECHTER-FREI.txt
             dropship/kategorie-schaufenster-pins.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -116,7 +116,7 @@ jobs:
 
       - name: Protokoll aufbewahren
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lager-waechter-protokoll
           path: |

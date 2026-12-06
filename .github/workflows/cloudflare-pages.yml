@@ -47,11 +47,11 @@ jobs:
     steps:
       - name: Checkout
         if: ${{ env.CF_API_TOKEN != '' && env.CF_ENABLED == 'true' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Deploy (wrangler pages deploy)
         if: ${{ env.CF_API_TOKEN != '' && env.CF_ENABLED == 'true' }}
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ env.CF_API_TOKEN }}
           accountId: ${{ env.CF_ACCOUNT_ID }}
