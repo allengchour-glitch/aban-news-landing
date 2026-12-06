@@ -1,18 +1,18 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-06 08:31 UTC, Stand 2026-12-06 09:48 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-06 08:31 UTC, Stand 2026-12-06 10:19 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **49'218**
-- Optionen mit englischen Werten (Kandidaten): 1'423
+- Produkte gesehen: **56'404**
+- Optionen mit englischen Werten (Kandidaten): 1'572
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 1
-- Werte mit unbekanntem Wort (unverändert): 4'107
+- Werte mit unbekanntem Wort (unverändert): 4'619
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kleidungsstueck-im-wert»: 31
+- übersprungen «kleidungsstueck-im-wert»: 37
 - übersprungen «kollision-nach-uebersetzung»: 30
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
@@ -31,6 +31,8 @@
 - `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Coat | Brown Cotton Coat Vest Coat
 - `16603338408327` [Farbe] **Slim-Fit Daunenjacke mit weisser Federfüllung** — pullover: Beige Hooded | Light Purple Hoodie | Schwarz, Kapuze | Marineblau, Kapuze | Rosenrot, Kapuze | Weiss, Kapuze | Bohnengrün, Kapuze
 - `16603765899655` [Farbe] **Baby Strick-Set mit Hose und Haarband · 3 Stück** — hose, pullover · Titel nennt Set: Cardigan Sweater | Knitted Pants | Haarband | Three Piece Set
+- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
+- `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -94,5 +96,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 152, `powder` 105, `french` 84, `core` 75, `size` 69, `elegant` 68, `high` 64, `one` 63, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 44, `chain` 40, `inner` 38, `(insole` 36, `color` 34, `×` 33, `lotus` 33, `avocado` 33, `space` 33, `tc` 31, `end` 31, `li` 31, `of` 30, `carbon` 30, `blossom` 29, `intergold` 28, `tea` 27, `opp` 27, `plush` 27, `star` 26, `gel` 26, `stickers` 26, `weiß` 25, `happy` 25, `basic` 25, `gun` 24, `two` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `love` 21, `inside` 21, `light` 20, `2er` 20, `no` 20, `deer` 20, `perforated` 20, `⟨satzbau:menge-vor-nomen⟩` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `cool` 19, `line` 19, `the` 19, `lamp` 19, `holder` 19
+`⟨satzbau:adjektiv-vor-nomen⟩` 164, `powder` 111, `inner` 92, `french` 84, `core` 81, `elegant` 74, `size` 70, `high` 70, `one` 63, `cherry` 57, `diamond` 52, `shell` 51, `four` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `lotus` 41, `chain` 40, `basic` 36, `(insole` 36, `color` 35, `weiß` 35, `avocado` 34, `carbon` 34, `×` 33, `end` 33, `space` 33, `tc` 31, `li` 31, `of` 30, `blossom` 29, `star` 28, `opp` 28, `intergold` 28, `tea` 27, `plush` 27, `light` 26, `gel` 26, `stickers` 26, `two` 25, `to` 25, `happy` 25, `gun` 24, `⟨satzbau:praeposition⟩` 24, `you` 24, `eyelashes` 23, `⟨satzbau:menge-vor-nomen⟩` 22, `crown` 22, `three` 21, `love` 21, `inside` 21, `2er` 20, `milk` 20, `no` 20, `deer` 20, `titanium` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20
 
