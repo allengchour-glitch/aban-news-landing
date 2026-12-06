@@ -14693,3 +14693,9 @@ armelloses-weitenfreundliches-leisure-dress-605900	2607150731241606600	16	8.54	o
 dunkelgruner-minirock-mit-falten-602400	2607150604461603000	16	10.09	ok	landeseite
 fahrrad-nachtlicht-mit-usb-ladung-f1c538	5772CB2C-72A4-4698-BE64-9EAB1CA15D51	7	5.28	ok	landeseite
 herren-kreuzbodybag-624100	2605200949111624800	16	7.62	ok	landeseite
+rucklich-furs-bike-0009d2	666CD4AF-442D-4B93-9F22-422E6AB231C7	7	6.64	ok	landeseite
+uni-rucksack-mit-viel-platz-608100	2605240344241608700	16	17.29	ok	landeseite
+damen-lace-top-herbst-elegant-und-luxurios-628100	2607150615121628600	16	8.73	ok	landeseite
+fahrrad-speichenlampe-mit-64-leds-9eabdd	2610211312491627600	7	8.61	ok	landeseite
+sport-top-mit-verstellbaren-tragern-621100	2607150614121622000	16	7.43	ok	landeseite
+wasserdichte-fahrradlampe-fur-nachtfahrten-a9004e	0F5CF3DD-F8AC-4B77-9D93-B7ABC9EFBBC1	7	15.77	ok	landeseite
