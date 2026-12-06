@@ -144,6 +144,16 @@ Ein Wächter, der auf den Status einer Fremdquelle hin SPERRT, braucht vorab zwe
 Entwurf zeigte «location could not be found», bevor ein Kunde betroffen war. Schreibpfade immer zuerst an Entwurfsprodukten UND gegen einen Nachbau mit Fehlereinspritzung prüfen (inkl. «Rückweg scheitert»).
 Zwei Wächter am selben Zustand rufen EINE Urteilsfunktion (`pod_lager_wache.bewerte`, auch von `lagerstand_hygiene` benutzt). Vollständig: `GEDAECHTNIS-JOURNAL.md` 06.12. 🧵.
 
+## Alter der letzten GÜLTIGEN Prüfung je Risikogruppe — und der globale Stopp-Schalter (06.12.2026)
+
+Ein Ledger mit 99'000 Zeilen sah gesund aus; **nur das Ergebnis «ok» ist eine Prüfung** («keine-cj-sku», «unklar», «netz» sind Versuche). Gemessen am CJ-Bestand: 21'672 von 55'979 aktiven
+Produkten nie gültig geprüft, 49 BESUCHTE Seiten (43 pid-Ware) seit der Kontosperre keine einzige. **Regel:** jede Prüfroutine bekommt ein Gerät, das das ALTER der letzten gültigen Prüfung je
+Risikogruppe (besucht / bestellt / Rest) misst (`automation/cj_lager_alter_wache.py`, Aufseher «CJ-BESTANDSALTER:»), nicht «Prüfungen je Tag». Zwei Fallen daraus: (1) ein **globaler Stopp-Schalter,
+den ein einzelner nicht erlaubter Eintrag setzt, sperrt alle dahinter aus** — der DRY-Lauf zeigte es nur in der Statistik (`pid-hauptkonto 0, pid-gestoppt 37`), nicht als Fehler: Statistik lesen,
+nicht nur «lief durch»; (2) eine **Arbeitsliste mit Timeout** muss die Risikogruppen VOR dem Rest führen (SKU und pid gemeinsam), sonst erreicht der Lauf die hintere Hälfte nie. Und: das Gerät,
+das auf «0 offen» läuft, zeigt den nächsten Restfall (hier eine unbekannte SKU-Form, `cj_sku.py` Form C) — den letzten Rest immer einzeln lesen, bevor man «Kapazität» sagt.
+Eine Stichprobe von 50 trägt keine Hochrechnung (1/50 = 0,35–10,5 %): beides sagen, «vorhanden» und «Grösse unbekannt». Vollständig: `GEDAECHTNIS-JOURNAL.md` 06.12. 🔬.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

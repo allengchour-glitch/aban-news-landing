@@ -21,6 +21,7 @@ Diese Datei hat KEINE Abhängigkeiten (nur `re`), damit jeder Verbraucher sie oh
                        CJLS291603531EV            → CJLS2916035      (Anhang = 2 Ziffern + 2 Buchstaben, Form A)
                        CJYDQXHB00011-BROWN-39     → CJYDQXHB00011    (Anhang hinter «-», Form B)
                        CJJJJTJT22925              → CJJJJTJT22925    (Stamm ohne Anhang)
+                       CJLT29620500001            → CJLT2962050      (Stamm 7 Ziffern + Index 4 Ziffern, Form C, 06.12.2026)
   variant_sku(sku)  die variantSku für product/query?variantSku=… (Präfix «CJ-» ab, sonst unverändert), oder None.
   form(sku)         Name der Form für Statistik/Meldung.
 
@@ -36,6 +37,10 @@ _PRAEFIX = re.compile(r"^CJ-", re.I)
 _A = re.compile(r"^(CJ[A-Z]{2,8}\d{5,9})(\d{2}[A-Z]{2})$", re.I)
 # Form B: Stamm (5–9 Ziffern) mit oder ohne «-Option», z. B. CJYDQXHB00011-BROWN-39 oder CJJJJTJT22925
 _B = re.compile(r"^(CJ[A-Z]{2,8}\d{5,9})(?:-.*)?$", re.I | re.S)
+# Form C (06.12.2026): Stamm (CJ + 2 Buchstaben + 7 Ziffern) + vierstelliger Varianten-Index OHNE Buchstaben, z. B. CJLT29620500001 → Stamm CJLT2962050.
+# GEMESSEN: product/query?productSku=CJLT2962050 → 88 Varianten, darunter CJLT29620500001; die ganze SKU sowie CJLT296205 / CJLT29620500 → «Product not found»;
+# zweiter Beleg CJZJ25718660002 → Stamm CJZJ2571866 (8 Varianten). Betrifft 56 aktive Produkte, die nie eine gültige Bestandsprüfung hatten (vorher Form «weit», kein Stamm).
+_C = re.compile(r"^(CJ[A-Z]{2}\d{7})(\d{4})$", re.I)
 # Weitester Rahmen (wie cj_real_luecke.cj_form): CJ + 2–8 Buchstaben + mind. 5 Ziffern
 _WEIT = re.compile(r"^CJ[A-Z]{2,8}\d{5,}", re.I)
 
@@ -60,6 +65,8 @@ def form(sku):
         return "pid-uuid"
     if _A.match(k):
         return "variante-a"
+    if _C.match(k):
+        return "variante-c"
     m = _B.match(k)
     if m:
         return "variante-b" if "-" in k[len(m.group(1)):] else "stamm"
@@ -79,6 +86,9 @@ def stamm(sku):
     m = _A.match(k)
     if m:
         return m.group(1).upper()
+    m = _C.match(k)
+    if m:
+        return m.group(1).upper()
     m = _B.match(k)
     if m:
         return m.group(1).upper()
@@ -87,7 +97,7 @@ def stamm(sku):
 
 def variant_sku(sku):
     """variantSku für CJ; None, wenn die SKU keine Varianten-/Stamm-Form ist (pid-Formen haben keine)."""
-    if form(sku) in ("variante-a", "variante-b", "stamm", "weit"):
+    if form(sku) in ("variante-a", "variante-b", "variante-c", "stamm", "weit"):
         return kern(sku)
     return None
 
@@ -137,7 +147,11 @@ def _selbsttest():
     # Stamm für product/query
     erwartet = {"CJLS291603531EV": "CJLS2916035", "CJ-CJLS291603531EV": "CJLS2916035", "CJYDQXHB00011-BROWN-39": "CJYDQXHB00011",
                 "CJJJJTJT22925": "CJJJJTJT22925", "CJXFLPJY00276-3": "CJXFLPJY00276", "cjyd225829901az": "CJYD2258299",
-                "CJBJMRJF00040-EU plug": "CJBJMRJF00040", "CJ-2608071241571604000": None, "fortura-1": None, "": None}
+                "CJBJMRJF00040-EU plug": "CJBJMRJF00040", "CJ-2608071241571604000": None, "fortura-1": None, "": None,
+                # Form C (06.12.2026, am echten Fall «Eleganter Jumpsuit»): Köder JA …
+                "CJLT29620500001": "CJLT2962050", "CJ-CJZJ25718660002": "CJZJ2571866", "cjlt29620500001": "CJLT2962050",
+                # … Köder NEIN: genau 11 Ziffern, sonst kein Stamm (10 und 12 Ziffern sind keine bekannte Form); die alten Formen bleiben, was sie waren
+                "CJLT2962050000": None, "CJLT296205000012": None, "CJFZ101392201AZ": "CJFZ1013922"}
     for s, soll in erwartet.items():
         ok(f"Stamm {s!r} → {soll!r}", stamm(s) == soll)
     ok("variant_sku behält Option und Leerzeichen", variant_sku("CJ-CJBJMRJF00040-EU plug") == "CJBJMRJF00040-EU plug")
@@ -151,6 +165,9 @@ def _selbsttest():
     ok("abfrage Leerzeichen bleibt erhalten", abfrage("CJBJMRJF00040-EU plug") == ("variantSku", "CJBJMRJF00040-EU plug"))
     ok("abfrage Stamm ohne Anhang = productSku", abfrage("CJJJJTJT22925") == ("productSku", "CJJJJTJT22925"))
     ok("abfrage Fremd-SKU = None", abfrage("fortura-123") is None and abfrage("") is None and abfrage(None) is None)
+    ok("Form C: Name, variant_sku, abfrage unverändert", (form("CJLT29620500001"), variant_sku("CJ-CJLT29620500001"), abfrage("CJLT29620500001"))
+       == ("variante-c", "CJLT29620500001", ("variantSku", "CJLT29620500001")))
+    ok("Form C: alte Formen behalten ihren Namen", (form("CJFZ101392201AZ"), form("CJJJJTJT22925")) == ("variante-a", "stamm"))
     ok("Form-Namen", (form("CJYDQXHB00011-BROWN-39"), form("CJJJJTJT22925"), form("CJLS291603531EV"), form("CJ-2608071241571604000"))
        == ("variante-b", "stamm", "variante-a", "pid-zahl"))
     # Gegenprobe Altregel: sie hätte genau die Hyphen-Formen verfehlt

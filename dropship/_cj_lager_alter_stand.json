@@ -1,12 +1,10 @@
 {
- "zeit": 1796560994.572456,
- "ampel": "⚠️",
- "gruende": [
-  "1 besuchte Produkte nie gültig geprüft"
- ],
+ "zeit": 1796561268.378095,
+ "ampel": "✓",
+ "gruende": [],
  "besucht": {
   "n": 1005,
-  "nie": 1,
+  "nie": 0,
   "median_t": 1.1,
   "p90_t": 2.0,
   "ueber": 27,
@@ -22,11 +20,11 @@
  },
  "alle": {
   "n": 55979,
-  "nie": 21473,
+  "nie": 21412,
   "median_t": 46.6,
   "p90_t": 48.6,
   "ueber": 28172,
   "ueber_t": 30
  },
- "pruefungen_7t": 4826
+ "pruefungen_7t": 4887
 }

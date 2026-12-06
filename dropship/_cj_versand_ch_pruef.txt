@@ -14339,3 +14339,6 @@ latein-tanzschuhe-fur-herren-668224	1506484669846663168	16	8.47	ok	landeseite
 transparente-kinderschuhe-352000	1504032606235668480	16	9.78	ok	landeseite
 kleine-teetray-fur-teezeremonie-624200	2505180137541624400	16	15.83	ok	landeseite
 kinder-schuhe-fur-jungen-und-madchen-725184	1503606656331165696	16	12.10	ok	landeseite
+handyhalter-fur-unterwegs-611100	2607140601011611900	16	6.17	ok	landeseite
+osmanthus-tee-set-mit-teestrainer-620000	2505171157161620300	16	8.17	ok	landeseite
+tee-tassenset-mit-4-tassen-606800	2505170938191607700	16	14.75	ok	landeseite
