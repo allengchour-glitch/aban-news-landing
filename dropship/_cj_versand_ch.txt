@@ -1795,3 +1795,6 @@ gid://shopify/Product/15480285299073	nicht-versendbar	Ersatzakku für DJI Phanto
 gid://shopify/Product/15481692258689	ok	HD Mini-Projektor für Zuhause
 gid://shopify/Product/15484700164481	ok	4G PTZ Überwachungskamera mit Solarpanel
 gid://shopify/Product/15493276631425	ok	Kabelloser Handstaubsauger mit Lithium-Akku
+gid://shopify/Product/15522211561857	ok	3D Holographischer LED-Projektor
+gid://shopify/Product/15523907207553	ok	Smartwatch mit Temperatur- und Herzfrequenzmessung
+gid://shopify/Product/16639248138631	ok	Rucksack für Digitalkameras
