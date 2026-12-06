@@ -38,4 +38,10 @@ grep -E '^OZON-SICHERHEIT|SELBSTTEST FEHLER|^ABBRUCH' /tmp/_vk_ozon_sich.out 2>/
 # ⚠️ Ans ENDE gehängt, weil diese Datei beim Einhängen schon lief (bash liest ein laufendes Skript fortlaufend: nichts VOR der aktuellen Zeile ändern).
 schritt pod_lager 1800 SCHARF=1 timeout 1800 python3 automation/pod_lager_wache.py
 grep -E '^POD-LAGER|SELBSTTEST FEHLER|^ABBRUCH|NICHT SPERRBAR|⚠️' /tmp/_vk_pod_lager.out 2>/dev/null | tail -4
+# 06.12.2026: CJ-Bestandsalter-Wache (misst das ALTER der letzten GÜLTIGEN CJ-Bestandsprüfung je Risikogruppe: besuchte Seiten, bestellte Produkte, ganzer Katalog). Anlass: die Zusatzkonten
+# sind seit 06.10. gesperrt, 8'213 pid-Produkte standen auf «keine-cj-sku», 49 BESUCHTE Seiten ohne eine einzige gültige Prüfung; der Median über den Katalog liegt bei ~48 Tagen, während
+# der Verkauf von einem Bestand lebt, der alle 7 Tage geprüft sein soll. Schreibt nichts in Shopify (nur dropship/_cj_lager_alter_stand.json + CJ-LAGER-ALTER.md); Selbsttest 3/3 Mutationen.
+# ⚠️ Ans ENDE gehängt (laufende bash-Datei: nichts vor der aktuellen Zeile ändern).
+schritt cj_lager_alter 600 timeout 600 python3 automation/cj_lager_alter_wache.py
+grep -E '^CJ-BESTANDSALTER|SELBSTTEST FEHLER|^ABBRUCH' /tmp/_vk_cj_lager_alter.out 2>/dev/null | tail -2
 exit 0

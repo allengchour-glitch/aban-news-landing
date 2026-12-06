@@ -14328,3 +14328,4 @@ jungen-lederpumps-273536	1543528702276022272	16	9.16	ok	landeseite
 kinder-strandsschuhe-mit-weichem-boden-191616	1530796703417380864	16	9.78	ok	landeseite
 salatdrainer-fur-obstsalate-617100	2606250904291617700	16	22.08	ok	landeseite
 jungen-sommer-sandalen-025344	1530795304726048768	16	9.78	ok	landeseite
+kratzfester-katzen-turm-627300	2411090459571627600	11	45.14	ok	landeseite

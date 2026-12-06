@@ -752,6 +752,8 @@ fi
 [ -f "$REPO_AUTO/publish_guard.mjs" ] && { env -u SHOPIFY_CLIENT_ID -u SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP=au3j0y-hq.myshopify.com SHOPIFY_ADMIN_TOKEN="$(cat /tmp/cj_shop_token.txt 2>/dev/null)" timeout 120 /opt/node22/bin/node "$REPO_AUTO/publish_guard.mjs" --zeile 2>/dev/null || echo "PUBLISH-GUARD: unklar (Wächter abgebrochen)"; }   # 19.10.: EINE Zeile, nur lesend (--zeile schreibt nie): fehlen Verkaufskanäle bei aktiven Produkten, die NICHT absichtlich gesperrt sind?
 # 18.10.2026: 7-Tage-Vorlauf (automation/social_vorlauf.py) — eine Zeile aus dem Plan; ⚠️ bei Lücken in den nächsten 12 h oder altem Stand.
 [ -f "$REPO_AUTO/social_vorlauf.py" ] && { timeout 30 python3 "$REPO_AUTO/social_vorlauf.py" --zeile 2>/dev/null || echo "VORLAUF: unklar (Zeile nicht lesbar)"; }
+# 06.12.2026: CJ-BESTANDSALTER — Alter der letzten GÜLTIGEN CJ-Bestandsprüfung je Risikogruppe (besuchte Seiten, bestellte Produkte, ganzer Katalog); ⚠️ bei zu altem Bestellten/Besuchten, ⏳ bei altem Stand (Wache cj_lager_alter_wache.py, Kette versprechen_kette.sh).
+[ -f "$REPO_AUTO/cj_lager_alter_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/cj_lager_alter_wache.py" --zeile 2>/dev/null || echo "CJ-BESTANDSALTER: unklar (Zeile nicht lesbar)"; }
 # 18.10. (Prüfung): unter _SOCIAL_STOPP zieht der Prüfer die vorausgeplanten Posts zurück — der Autopilot startet unter Stopp nicht, also auch hier (idempotent, billig).
 [ -f "${REPO_AUTO%/automation}/dropship/_SOCIAL_STOPP" ] && [ -f "$REPO_AUTO/social_vorlauf.py" ] && { SCHARF=1 timeout 150 python3 "$REPO_AUTO/social_vorlauf.py" --pruefen 2>&1 | tail -3 || true; }
 # 18.10.2026: KOMMENTARE-WACHE — der Autopilot räumt alle 3 h auf (social-comment-reply.mjs, Stand /tmp/_kommentare_stand.json). Bericht nur bei

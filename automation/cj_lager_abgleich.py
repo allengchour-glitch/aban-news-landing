@@ -58,6 +58,10 @@ PID_AN = os.environ.get("PID", "1") == "1"                       # PID=0: pid-Te
 CAP_PID = int(os.environ.get("CAP_PID", "300"))                  # pid-Produkte je Lauf (am Ende der Liste)
 PID_TAG = int(os.environ.get("PID_TAG", "600"))                  # pid-Abfragen je UTC-Tag (Zusatzkonten, Rest bleibt der SKU-Ware)
 RECHECK_PID_S = int(os.environ.get("RECHECK_PID_TAGE", "21")) * 86400
+# 06.12.2026: Die Zusatzkonten (CJ5602869 / CJ5603488) hat CJ am 06.10. gesperrt, ihre Schlüssel fehlen in der Umgebung — der pid-Weg meldete seither für JEDES pid-Produkt
+# «kein-konto» (GEMESSEN: 8'213 pid-Produkte «keine-cj-sku», 1'057 ohne Ledgerzeile, seit über 30 Tagen keine einzige pid-Prüfung; darunter 48 BESUCHTE Seiten). Besuchte pid-Ware
+# darf deshalb über das Hauptkonto laufen, klein gedeckelt (je Lauf PID_HAUPT_LAUF; besuchte Ware wiederholt sich nur alle 2 Tage ≈ 25 Abfragen/Tag ≈ 250 Punkte).
+PID_HAUPT_LAUF = int(os.environ.get("PID_HAUPT_LAUF", "120"))
 STREU_PID_TAGE = int(os.environ.get("STREU_PID_TAGE", "15"))
 ZUORDNUNG = os.path.join(REPO, "dropship", "_cj_varianten_zuordnung.tsv")
 _UUID = r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}"
@@ -75,6 +79,56 @@ def recheck_s(pid, besucht=False):
     if besucht:
         return BESUCHT_S
     return RECHECK_S + (zlib.crc32(str(pid).encode()) % max(1, STREU_TAGE)) * 86400
+
+
+def pid_haupt_erlaubt(handle, besucht, bisher, deckel):
+    """Darf diese pid-Ware (Zusatzkonten leer) ausnahmsweise über das Hauptkonto geprüft werden? Nur BESUCHTE Seiten und nur bis zum Deckel je Lauf."""
+    return bool(handle) and handle in besucht and bisher < deckel
+
+
+def gezielt(nur, P):
+    """06.12.2026: NUR_GIDS=gid,gid → gezielte Nachprüfung einzelner Produkte (Reihenfolge, ohne Doppelte, nur Produkte, die der Export kennt UND die Varianten haben).
+    Anlass: die Stichprobe fand ein bei CJ aus dem Regal genommenes Produkt (1602002), das im Shop weiter kaufbar war — es soll sofort mit derselben Entscheidung geprüft werden wie im Lauf."""
+    out = []
+    for g in nur or []:
+        g = (g or "").strip()
+        if g and g in P and P[g].get("v") and g not in out:
+            out.append(g)
+    return out
+
+
+def reihenfolge(a, b, handle_von, prio):
+    """06.12.2026: Arbeitsliste = SKU-Ware a + pid-Ware b. Besuchte/bestellte Produkte (Handle in prio) kommen VOR dem Rest — SKU und pid gemeinsam.
+    Vorher hing b hinter bis zu 4000 SKU-Produkten; der Lauf endet nach ≈ 1'900 Abfragen (timeout 3500 s bei 1,8 s Takt) und erreichte die pid-Ware nie
+    (Ampelzeile «heute 0/600»). Innerhalb jeder Gruppe bleibt die gelieferte Reihenfolge."""
+    pri = [x for x in list(a) + list(b) if handle_von(x) in prio]
+    sei = set(pri)
+    return [x for x in a if x in sei] + [x for x in b if x in sei] + [x for x in a if x not in sei] + [x for x in b if x not in sei]
+
+
+def prio_lesen(pfade):
+    """06.12.2026: Handles der Produkte, bei denen Kundinnen wirklich hinsehen oder kaufen — besuchte Seiten (_besuchte_seiten_geprueft.tsv) UND in den letzten 90 Tagen bestellte
+    Produkte (_bestellte_produkte.tsv, schreibt cj_lager_alter_wache.py). Je Zeile zählt Spalte 1; leere Zeilen und fehlende Dateien stören nicht.
+    Anlass: 3 von 29 bestellten Produkten waren 44–49 Tage ungeprüft (nicht besucht, also nicht in der Rangfolge)."""
+    out = set()
+    for pfad in pfade:
+        try:
+            for l in open(pfad, encoding="utf-8"):
+                h = l.split("\t")[0].strip()
+                if h:
+                    out.add(h)
+        except OSError:
+            pass
+    return out
+
+
+def _prio_probe():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.tsv"), os.path.join(d, "b.tsv")
+        open(a, "w", encoding="utf-8").write("kleid-a\tx\n\nschuh-b\n")
+        open(b, "w", encoding="utf-8").write("kissen-c\tgid://shopify/Product/1\n")
+        return prio_lesen([a, b, os.path.join(d, "fehlt.tsv")])
 
 
 def kern(sku):
@@ -441,11 +495,8 @@ def main():
     zuordnung = zuordnung_lesen()
     PIDS = {pid: x for pid, p in P.items() if (x := pid_des_produkts(p))}
     eigene_prod = {pid for pid, p in P.items() if any(v["id"] in eigene for v in p.get("v") or [])}
-    prio = set()   # besuchte Landeseiten zuerst (Liste der Lieferbarkeits-Wache), dann nie geprüft, dann älteste Prüfung
-    try:
-        prio = {l.split("\t")[0] for l in open(os.path.join(REPO, "dropship", "_besuchte_seiten_geprueft.tsv"), encoding="utf-8")}
-    except Exception:
-        pass
+    # besuchte Landeseiten (Liste der Lieferbarkeits-Wache) UND bestellte Produkte (cj_lager_alter_wache.py) zuerst, dann nie geprüft, dann älteste Prüfung
+    prio = prio_lesen([os.path.join(REPO, "dropship", "_besuchte_seiten_geprueft.tsv"), os.path.join(REPO, "dropship", "_bestellte_produkte.tsv")])
 
     def zeit(pid):          # «keine-cj-sku» von früher ist für pid-Ware keine Prüfung — und seit 20.10. auch nicht für SKU-Ware, die jetzt einen Stamm hat
         if status.get(pid) == "keine-cj-sku" and (pid in PIDS or neu_pruefbar(P[pid].get("v") or [])):
@@ -466,13 +517,19 @@ def main():
     pid_heute = max(pid_heute, pid_zaehlen(0))      # Ledger-Zeilen ODER echte Abfragen (Zähler), was grösser ist
     pid_rest = max(0, PID_TAG - pid_heute)
     b = sorted((x for x in faellig if x in PIDS and (PID_AN or x in eigene_prod)),
-               key=lambda x: (x not in eigene_prod, P[x].get("handle") not in prio, zeit(x)))[:min(CAP_PID, pid_rest)]
-    arbeit = a + b
+               key=lambda x: (P[x].get("handle") not in prio, x not in eigene_prod, zeit(x)))[:min(CAP_PID, pid_rest)]   # 06.12.: BESUCHT vor eigene DENY (nur besuchte dürfen über das Hauptkonto)
+    nur_env = os.environ.get("NUR_GIDS", "").strip()
+    if nur_env:                                   # gezielte Nachprüfung: nur diese Produkte, pid-Ware darf über das Hauptkonto
+        nur = gezielt(nur_env.split(","), P)
+        a = [g for g in nur if g not in PIDS]; b = [g for g in nur if g in PIDS]
+        prio = prio | {P[g].get("handle") for g in nur}
+    arbeit = reihenfolge(a, b, lambda x: P[x].get("handle"), prio)   # besuchte/bestellte zuerst, SKU und pid gemeinsam
     print(f"CJ-Ware aktiv {sum(1 for p in P.values() if not p.get('entwurf'))} (+{sum(1 for p in P.values() if p.get('entwurf'))} "
           f"Entwürfe mit eigener Sperre) · fällig {len(faellig)} · Lauf {len(a)} SKU (CAP {CAP}) + {len(b)} pid (CAP_PID {CAP_PID}, "
           f"heute {pid_heute}/{PID_TAG}) · pid-Ware {len(PIDS)} · eigene DENY {len(eigene)} · {'DRY' if DRY else 'SCHARF'}", flush=True)
     stat = collections.Counter(); bsp = []; geprueft_format = False; pid_format = None
     stopp = {"pid": False}                       # Kanarie/Bremse/Kontingent → keine weiteren pid-Abfragen in diesem Lauf
+    _HAUPT = {"n": 0}; _HLOCK = _thz.Lock()      # besuchte pid-Ware über das Hauptkonto (Zusatzkonten gesperrt), je Lauf gedeckelt
     if not DRY:                                  # verwaiste «geplant»-Zeilen: nie gesetzte Sperren aus «eigene» nehmen
         for gid, ids in verwaiste_plaene().items():
             frei = nie_gesperrt(w.gql, ids)
@@ -497,11 +554,22 @@ def main():
         if pid in PIDS:                              # pid-Ware: NUR Zusatzkonten, nie der Grind-Topf des Hauptkontos
             if stopp["pid"] or (not p_entwurf(pid) and pid_zaehlen(0) >= PID_TAG):
                 return pid, shop_v, None, "PID-STOPP"
-            pid_zaehlen(1)
             data, grund = zusatz_abfrage("pid=" + PIDS[pid])
-            if grund == "kein-konto":
-                return pid, shop_v, None, "PID-WARTET"
-            return pid, shop_v, data, grund
+            if grund != "kein-konto":
+                pid_zaehlen(1)                       # echte Zusatzkonto-Abfrage (06.12.: «kein-konto» ist keine Abfrage und zählt nicht)
+                return pid, shop_v, data, grund
+            with _HLOCK:
+                erlaubt = pid_haupt_erlaubt(P[pid].get("handle"), prio, _HAUPT["n"], PID_HAUPT_LAUF)
+                _HAUPT["n"] += int(erlaubt)
+            if not erlaubt:
+                return pid, shop_v, None, "PID-WARTET"                                              # nicht besucht / Deckel erreicht: wartet, kostet nichts
+            pid_zaehlen(1)
+            d = w.cj(f"/api2.0/v1/product/query?pid={PIDS[pid]}&features=enable_inventory")         # Hauptkonto, über den gemeinsamen cj_takt gedrosselt
+            msg = str(d.get("message") or "")
+            if "Insufficient API points" in msg or str(d.get("code")) == "16900500":
+                return pid, shop_v, None, "PUNKTE-LEER"
+            stat["pid-hauptkonto"] += 1
+            return pid, shop_v, (d.get("data") if isinstance(d.get("data"), dict) else {}), f"code {d.get('code')} {msg[:40]}"
         ps = next((produkt_sku(v["sku"]) for v in shop_v if produkt_sku(v["sku"])), None)
         if not ps:
             return pid, shop_v, None, "keine-cj-sku"
@@ -551,8 +619,7 @@ def main():
         q = "\tq:pid" if ist_pid else ""
         if grund == "PUNKTE-LEER":
             stat["punkte-leer"] += 1; print("  CJ-Punkte leer — sauberer Abbruch", flush=True); break
-        if grund == "PID-WARTET":
-            stopp["pid"] = True
+        if grund == "PID-WARTET":                    # 06.12.: KEIN globaler Stopp mehr — ein nicht besuchter Artikel vorn in der Liste sperrte sonst alle besuchten dahinter aus
             stat["pid-wartet-zusatzkonten-leer"] += 1; continue             # keine Zeile → nächster Lauf/Tag
         if grund == "PID-STOPP":
             stat["pid-gestoppt"] += 1; continue
@@ -659,6 +726,16 @@ def selbsttest():
         (produkt_sku("CJXFLPJY00276-3") == "CJXFLPJY00276", "Anhang eine Ziffer"),
         (produkt_sku("CJ-2608071241571604000") is None, "pid-Form hat keine productSku"),
         (neu_pruefbar([{"sku": "CJYDQXHB00011-BROWN-39"}, {"sku": "CJYDQXHB00011-BROWN-40"}]) is True, "alter Befund keine-cj-sku + neuer Stamm → sofort fällig"),
+        (pid_haupt_erlaubt("kleid-a", {"kleid-a"}, 0, 120) is True, "06.12.: besuchte pid-Ware darf über das Hauptkonto (unter dem Deckel)"),
+        (pid_haupt_erlaubt("kleid-a", {"kleid-a"}, 120, 120) is False, "pid-Hauptkonto: Deckel erreicht → nein"),
+        (pid_haupt_erlaubt("kleid-b", {"kleid-a"}, 0, 120) is False, "pid-Hauptkonto: NICHT besuchte pid-Ware bleibt beim alten Weg (Köder NEIN)"),
+        (pid_haupt_erlaubt(None, {"kleid-a"}, 0, 120) is False and pid_haupt_erlaubt("", set(), 0, 120) is False, "pid-Hauptkonto: ohne Handle nie"),
+        (reihenfolge(["s2", "s9", "s5", "s1"], ["p8", "p3"], {"s2": "hs2", "s9": "hs9", "s5": "hs5", "s1": "h1", "p8": "hp8", "p3": "h3"}.get, {"hs2", "hs9", "hs5", "hp8"})
+         == ["s2", "s9", "s5", "p8", "s1", "p3"], "Reihenfolge: besuchte/bestellte (SKU und pid) vor dem Rest, innen unverändert (weder sortiert noch gedreht)"),
+        (reihenfolge([], [], {}.get, set()) == [] and reihenfolge(["s1"], ["p1"], {}.get, set()) == ["s1", "p1"], "Reihenfolge: ohne prio bleibt es SKU, dann pid"),
+        (_prio_probe() == {"kleid-a", "schuh-b", "kissen-c"}, "prio: besuchte + bestellte Handles; leere Zeile und fehlende Datei stören nicht"),
+        (gezielt([" a", "b", "a", "zz", ""], {"a": {"v": [1]}, "b": {"v": [1]}, "c": {"v": []}}) == ["a", "b"], "gezielt: Reihenfolge, ohne Doppelte, Unbekannte raus"),
+        (gezielt(["c"], {"c": {"v": []}}) == [] and gezielt(None, {}) == [] and gezielt([], {"a": {"v": [1]}}) == [], "gezielt: ohne Varianten / ohne Eingabe → leer"),
         (neu_pruefbar([{"sku": "fortura-12345"}]) is False and neu_pruefbar([{"sku": ""}]) is False and neu_pruefbar([]) is False,
          "ohne CJ-Stamm bleibt der Befund (keine Endlosschleife)"),
         (entscheiden([{"id": "h1", "sku": "CJYDQXHB00011-BROWN-39", "kaufbar": True}, {"id": "h2", "sku": "CJYDQXHB00011-BROWN-40", "kaufbar": True}],
