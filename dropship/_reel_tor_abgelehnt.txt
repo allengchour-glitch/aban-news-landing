@@ -119,3 +119,4 @@ CJTZ296667701AZ	2026-12-06	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 1724327287497166848	2026-12-06	schnitt 3: UNGEEIGNET: keine Einstellung lang genug fuer den Hook
 1400636193590349824	2026-12-06	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.5 < 2.5) — Hook-Regel <= 1,3 s verletzt
 1402872138381266944	2026-12-06	BILDPREIS 71.90 ≠ Caption 21.90
+1719950597048242176	2026-12-06	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 31% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht))
