@@ -63,6 +63,9 @@ jobs:
       - name: KI-Bots-Vergleich prüfen
         run: python3 automation/ki_bots_vergleich_test.py
 
+      - name: Automations-Bilanz prüfen
+        run: python3 automation/lauf_bilanz_test.py
+
       - name: Geänderte HTML-Dateien bestimmen
         id: html
         run: |

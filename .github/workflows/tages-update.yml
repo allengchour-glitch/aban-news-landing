@@ -291,3 +291,21 @@ jobs:
           curl -sS -m 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=abannews: ein KI-Helfer-Job im Tages-Update ist rot. ${LAUF}" >/dev/null || echo "Telegram nicht erreichbar"
+
+  lauf-bilanz:
+    # Eine gesammelte Meldung am Tag, wenn ein Zeitplan-Workflow dauerhaft rot ist oder ausbleibt (nur lesend).
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation/lauf_bilanz.py
+            .github/workflows
+      - name: Zeitplan-Workflows prüfen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 automation/lauf_bilanz.py

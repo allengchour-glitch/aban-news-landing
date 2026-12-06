@@ -15,6 +15,7 @@ permissions:
 jobs:
   stats:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
