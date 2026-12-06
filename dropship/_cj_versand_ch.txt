@@ -1826,3 +1826,4 @@ gid://shopify/Product/15481081594241	ok	Magnetische Handy-Kamerahilfe MOCA ARCO
 gid://shopify/Product/15503115944321	nicht-versendbar	LED-Lichttherapie-Maske für zuhause
 gid://shopify/Product/15510323134849	ok	Smartwatch-Gehäuse aus Metall mit Kautschukarmband
 gid://shopify/Product/15520410796417	ok	Mini Beamer für Zuhause mit Bildschirm
+gid://shopify/Product/15521256898945	ok	Tragbarer 720p Smart Projektor für Zuhause
