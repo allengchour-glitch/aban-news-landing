@@ -14716,3 +14716,7 @@ grosses-leder-schulterbag-610500	2511080852341610700	16	11.95	ok	landeseite
 grosse-schultertasche-aus-leder-289152	1624951174883454976	16	11.69	ok	landeseite
 elegante-arbeitsbluse-fur-damen-639800	2606250732511631400	16	7.43	ok	landeseite
 leder-schultertasche-fur-herren-608000	2511080849531608200	16	16.09	ok	landeseite
+polyester-aufbewahrungstasche-460096	1623545337170374656	16	6.59	ok	landeseite
+elegante-damenbluse-624200	2606241255281625000	16	9.29	ok	landeseite
+retro-brusttasche-aus-echtem-leder-902144	1623561820566990848	16	17.02	ok	landeseite
+manner-leder-crossbody-rucksack-638600	2511080838571638800	16	14.50	ok	landeseite
