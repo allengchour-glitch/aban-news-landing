@@ -1947,3 +1947,15 @@ gid://shopify/Product/15481713131905	nicht-versendbar	Solar Powerbank, faltbar, 
 gid://shopify/Product/15483890106753	ok	Faltbares Drohnen-Set
 gid://shopify/Product/15523086434689	ok	Smartwatch & TWS Bluetooth Headset 2-in-1
 gid://shopify/Product/15523206594945	ok	Smartwatch mit Bluetooth-Telefonie & 1ATM Wasserschutz
+gid://shopify/Product/15455677284737	nicht-versendbar	Kamera-Drohne mit Fernbedienung
+gid://shopify/Product/15458981609857	nicht-versendbar	3-Kamera-Drone mit Hindernisvermeidung
+gid://shopify/Product/15460660085121	nicht-versendbar	Mini-Drohne mit Dual-Kamera und Fernsteuerung
+gid://shopify/Product/15509544468865	ok	Kameratasche aus wasserdichtem Nylon
+gid://shopify/Product/15510318547329	nicht-versendbar	Solar-Kurbelradio mit Powerbank
+gid://shopify/Product/15524697604481	ok	Kabelloser Bluetooth-Lautsprecher für draussen
+gid://shopify/Product/15524698849665	ok	Nacken- und Augenmassagegerät mit Vibration
+gid://shopify/Product/16604867559815	ok	Bluetooth Sport Smartwatch mit 1,85-Zoll-Display
+gid://shopify/Product/15449485771137	ok	Überwachungskamera mit Nachtsicht
+gid://shopify/Product/15450163904897	ok	5-Kamera-Fahrzeugrecorder
+gid://shopify/Product/15509520318849	nicht-versendbar	LED-Warnrucksack mit Fernbedienung
+gid://shopify/Product/15510925345153	ok	Multifunktions-Smartwatch für Herren
