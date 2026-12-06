@@ -2012,3 +2012,14 @@ gid://shopify/Product/15454508188033	ok	LED-Weste für Hunde
 gid://shopify/Product/15463670284673	ok	USB Aroma Diffusor mit 7 LED-Farben
 gid://shopify/Product/15479338566017	nicht-versendbar	LED-Arbeitslicht für Folienverklebung
 gid://shopify/Product/15495024083329	ok	Magnetische Aufhängungsuhr
+gid://shopify/Product/15495024902529	ok	Multifunktionales Auto-Ladegerät mit Violettlicht
+gid://shopify/Product/15524257169793	ok	Smartwatch mit Herzfrequenz& Schlaftracking
+gid://shopify/Product/15524700848513	ok	Multifunktionale Ladestation mit Lüfter für PS5
+gid://shopify/Product/15452707422593	ok	Kinder-Smartphone mit Kamera, Pinguin-Design Rosa
+gid://shopify/Product/15453769630081	ok	Weiche Magnet-Wimpern mit Herz-Form
+gid://shopify/Product/15500928385409	ok	Rapid Ladegerät
+gid://shopify/Product/15501884522881	ok	Ladegerät für drei Geräte
+gid://shopify/Product/15523222946177	ok	Smartwatch mit HD-Farbdisplay
+gid://shopify/Product/15523818930561	ok	USB Akku Mini Schleifstift Set mit Drehzahlregelung
+gid://shopify/Product/16732151382407	ok	Smartwatch mit Herzfrequenz, Blutsauerstoff & Körpertemperatur
+gid://shopify/Product/16732309520775	ok	LED Nachttischlampe mit Ladestation
