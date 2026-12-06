@@ -1902,3 +1902,14 @@ gid://shopify/Product/15509344977281	ok	NFC Smartwatch mit Bluetooth-Anruffunkti
 gid://shopify/Product/15510309732737	ok	Kabellose 1080p Überwachungskamera
 gid://shopify/Product/15493870748033	ok	Smarter Zählring mit OLED-Display
 gid://shopify/Product/15495086571905	nicht-versendbar	V4 Drohne mit 4K Kamera
+gid://shopify/Product/15496529183105	ok	X52 Wide Angle HD Kamera Drohne
+gid://shopify/Product/15500510790017	ok	Kabelloses Auto-Ladegerät für Honda CR-V
+gid://shopify/Product/15503957754241	ok	Astronaut Smartwatch mit Bluetooth & Touchscreen
+gid://shopify/Product/15493811536257	ok	Kabelloses Ladegerät mit Uhr, Nacht- und Tischlampe
+gid://shopify/Product/15493852332417	ok	10 ml Aroma-Öl für Luftbefeuchter
+gid://shopify/Product/15461840519553	ok	Magnetisches Spielzeug
+gid://shopify/Product/15479399055745	ok	Smarte Bluetooth-Kopfhörer mit Kamera
+gid://shopify/Product/15455677743489	nicht-versendbar	X6 Aerial 4K Doppelkamera-Drone Hindernisvermeidung
+gid://shopify/Product/15479485825409	ok	Smartwatch für Schlaf- und Gesundheitsmonitoring
+gid://shopify/Product/16741665341831	ok	LED-Nachtlicht Buchlampe mit USB-Ladefunktion
+gid://shopify/Product/16742282428807	ok	LED-Lichtband RGB 30 Stück/m 15W 12V
