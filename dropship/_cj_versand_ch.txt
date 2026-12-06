@@ -1979,3 +1979,12 @@ gid://shopify/Product/15495025885569	ok	Nagel Starter-Set mit UV/LED-Lampe
 gid://shopify/Product/15495091028353	ok	Teeggi T10 Mini-Drohne mit Kamera
 gid://shopify/Product/15497431253377	ok	Straffendes Körperöl-Set mit Massagegerät
 gid://shopify/Product/15497438069121	ok	Multifunktionale Kühl- und Ladestation
+gid://shopify/Product/15524696359297	ok	Runde Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/16613801886087	nicht-versendbar	Multifunktionales Datenkabel mit Powerbank
+gid://shopify/Product/15510316155265	ok	Magnetische Federstahlplatte für 3D-Drucker
+gid://shopify/Product/15510926623105	ok	Magnetische Reinigungsbürste für Aquarien
+gid://shopify/Product/16639259214215	ok	Smartwatch mit Bluetooth-Anruffunktion & Herzfrequenz
+gid://shopify/Product/16732279898503	ok	Warmweisses LED-Nachtlicht mit USB-Ladung
+gid://shopify/Product/15479516594561	nicht-versendbar	Kompakte 10000 mAh Powerbank mit integriertem Kabel
+gid://shopify/Product/15479637082497	nicht-versendbar	Solar Powerbank 30000 mAh
+gid://shopify/Product/15480143839617	ok	M2 Magnetisches Handy-Festplattengehäuse
