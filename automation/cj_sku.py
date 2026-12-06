@@ -89,6 +89,20 @@ def leerzeichen_form(sku):
     return bool(_LEER.match(kern(sku)))
 
 
+# Eigener Bestellweg (06.12.2026, Lieferanten-Plan Rang 5): Ware, um die sich ein ANDERER Automat kümmert als cj_order_engine.
+#   fortura-<ArtNr>            fortura_bestell_engine.py (XML an Fortura)
+#   <6–8 Ziffern>_<4–6 Ziffern>  Printful — «5599797_4012», Editor-Ware «9000001_10163»; die Shopify-App legt den Druckauftrag an
+#   GLOBAL-…                   Prodigi (prodigi_sync) — «GLOBAL-FAP-A3»
+# GEMESSEN 06.12. an den letzten 52 Bestellungen (64 Positionen): 49 CJ, 3 Printful, 2 Fortura, 10 «andere» (Mister-DTF-Transfer, Kristall-Set, BigBuy, WM-Trikot, SKU leer) —
+# jede davon lief über einen Menschen. Alles ausserhalb dieser drei Formen UND der CJ-Formen hat keinen Automaten: eine bezahlte Bestellung damit blieb liegen, bis jemand sie sah.
+_EIGENER_WEG = re.compile(r"^(?:fortura-\S+|\d{6,8}_\d{4,6}|GLOBAL-\S+)$", re.I)
+
+
+def eigener_weg(sku):
+    """True, wenn ein anderer Automat als der CJ-Bestellmotor diese Ware bestellt (Fortura, Printful, Prodigi). CJ selbst zählt NICHT dazu."""
+    return bool(_EIGENER_WEG.match((sku or "").strip()))
+
+
 def stamm(sku):
     k = kern(sku)
     if not k.upper().startswith("CJ"):
@@ -186,6 +200,13 @@ def _selbsttest():
     for s in ("", None, "CJYD225829901AZ", "CJ-CJYD225829901AZ", "CJY  104734501AZ", "XCJY 104734501AZ", "CJY 1047", "CJY 104734501AZZZZ", "fortura-123 456", "CJ 123", "CJBJMRJF00040-EU plug"):
         ok(f"Leerzeichen-Form verworfen: {s!r}", not leerzeichen_form(s))
     ok("Anlass: ist_cj_form kennt die Leerzeichen-Form NICHT (bleibt so — die Wächter prüfen sie nicht auf Verdacht)", not ist_cj_form("CJY 104734501AZ") and not ist_cj_form("CJY 104734501AZ".upper()))
+    # Eigener Bestellweg (06.12.2026): Köder JA = echte Formen der drei Automaten, Köder NEIN = die «anderen» der letzten 52 Bestellungen und die Handkuratierung
+    for s in ("fortura-1234", "FORTURA-8834-1", "5599797_4012", "9000001_10163", "GLOBAL-FAP-A4", "global-mug-11oz", " 5599797_4012 "):
+        ok(f"eigener Weg erkannt: {s!r}", eigener_weg(s))
+    for s in ("", None, "CJYD225829901AZ", "CJ-2608071241571604000", "CJY 104734501AZ", "SET-AURA-3", "LX-BUNDLE-ABC", "LX-23-KRISTALL-SET-3-TEILIG", "MUGSET-KINGQUEEN-11",
+              "SHIRT-KQ-KING-S", "LXSCH-GIFT-1", "200000182:193#Red", "BB-659558", "bb-S3414715", "TRANSFER-A3", "WM-TRIKOT-RO-XL", "9000001_4012_x", "LS_12", "fortura-",
+              "GLOBAL-", "12345_4012", "5599797_40", "X5599797_4012", "fortura- 12"):
+        ok(f"eigener Weg verworfen: {s!r}", not eigener_weg(s))
     # Gegenprobe Altregel: sie hätte genau die Hyphen-Formen verfehlt
     alt = re.compile(r"^CJ[A-Z]{2}\d{6,}")
     ok("Altregel verfehlt die Hyphen-Form (Anlass)", not alt.match("CJYDQXHB00011-BROWN-39") and not alt.match("CJJJJTJT22925"))

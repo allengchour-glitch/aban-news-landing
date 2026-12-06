@@ -204,7 +204,7 @@ def offene_bestellungen():
       id name createdAt totalPriceSet{shopMoney{amount}}
       shippingAddress{name address1 address2 city zip provinceCode province countryCodeV2 phone}
       customer{ defaultAddress{phone} phone }
-      lineItems(first:20){nodes{ title quantity sku variantTitle
+      lineItems(first:20){nodes{ title quantity sku variantTitle requiresShipping isGiftCard
         originalUnitPriceSet{shopMoney{amount}} }}
     }}}'''
     return ((gql(q).get("data") or {}).get("orders") or {}).get("nodes") or []
@@ -293,6 +293,22 @@ def ist_cj_sku(sku):
     # 06.12.2026 (Lieferanten-Plan Rang 5): «CJY 104734501AZ» (6 aktive Produkte, u. a. die beworbene Leckmatte) — nur HIER als CJ angenommen: findet CJ die variantSku nicht, meldet vid_fuer() das LAUT («bei CJ nicht gefunden»)
     # statt die bezahlte Bestellung als «anderer Lieferant» still zu überspringen.
     return u.startswith("CJ-") or cj_sku.ist_cj_form(sku) or cj_sku.leerzeichen_form(sku) or bool(zuordnung_vid(sku))
+
+
+# 06.12.2026 (Lieferanten-Plan Rang 5): bezahlte Ware OHNE Automaten wurde bisher nur mit «keine CJ-Artikel (anderer Lieferant)» übersprungen — eine Zeile im Log, niemand las sie.
+# GEMESSEN an den letzten 52 Bestellungen: 10 von 64 Positionen gehörten zu keinem Automaten (Mister-DTF-Transfer, WM-Trikot, BigBuy, Kristall-Set, SKU leer); alle liefen nur,
+# weil ein Mensch sie sah. Wer kümmert sich um fremde Ware, steht in cj_sku.eigener_weg() (Fortura, Printful, Prodigi). Für alles andere meldet der Motor nach OHNE_WEG_MIN Minuten LAUT.
+OHNE_WEG_MIN = float(os.environ.get("OHNE_WEG_MIN", "45"))
+
+
+def ohne_bestellweg(positionen):
+    """Positionen (Shopify-lineItems), um die sich KEIN Automat kümmert: weder CJ (dieser Motor) noch Fortura/Printful/Prodigi, und die Ware wird versendet
+    (Geschenkgutscheine und Ware ohne Versand zählen nicht). Jede Bedingung steht einzeln im Selbsttest."""
+    return [li for li in positionen
+            if not ist_cj_sku(li.get("sku"))
+            and not cj_sku.eigener_weg(li.get("sku"))
+            and li.get("requiresShipping", True)
+            and not li.get("isGiftCard")]
 
 
 def vid_fuer(sku, variant_title):
@@ -639,6 +655,20 @@ def main(host=None):
         ist_cj = ist_cj_sku   # 20.10.2026: modulweit, damit der Selbsttest dieselbe Prüfung ausführt wie die Bestellschleife
         items = [li for li in alle if ist_cj(li.get("sku"))]
         if not items:
+            ohne = ohne_bestellweg(alle)
+            if ohne:
+                # 06.12.2026 (Rang 5): kein Automat zuständig → nach OHNE_WEG_MIN Minuten LAUT melden (einmal je Bestellung, Schlüssel «<nr>-ohneweg»); davor nur warten,
+                # weil Printful/Fortura-Mischkörbe und frisch geänderte SKUs kurz brauchen können. Die Zeile beginnt mit «#nr:», damit die Ampel sie als Grund zeigt.
+                a = alter_min(o.get("createdAt"))
+                skus = ", ".join(sorted({(li.get("sku") or "").strip() or "ohne SKU" for li in ohne}))[:120]
+                if a is None or a >= OHNE_WEG_MIN:
+                    print(f"  {o['name']}: ⚠️ Ware ohne Bestellweg ({skus}) — von Hand bestellen oder erstatten", flush=True)
+                    melde(f"{o['name']}-ohneweg", f"⚠️ Bestellung {o['name']}: kein Bestellweg",
+                          f"Bezahlte Ware ({skus}) wird von keinem Automaten bestellt (nicht CJ, nicht Fortura, nicht Printful, nicht Prodigi) — bitte von Hand beim Lieferanten bestellen oder erstatten.",
+                          mit_link=False)
+                else:
+                    print(f"  {o['name']}: ⏳ Ware ohne Bestellweg ({skus}) — meldet sich nach {OHNE_WEG_MIN:.0f} min", flush=True)
+                continue
             print(f"  {o['name']}: keine CJ-Artikel (anderer Lieferant)", flush=True)
             continue
         if len(items) != len(alle):
@@ -838,6 +868,8 @@ def selbsttest():
     VERW = dict(ANDERER, orderStatus="TRASH")
     OK200 = None   # createOrderV2 → code 200 mit SDTEST<LX>
     ZAHL = ("bezahlen: nur SDTESTLX9001", True)
+    OHNEWEG = ("kein Bestellweg", False)   # 06.12.2026: Push OHNE Zahllink; der Text muss «nicht» enthalten (siehe push_ok unten)
+    STDF = [{"logisticName": "CJPacket", "logisticPrice": 6.0, "logisticAging": "6-10"}]
     faelle = [  # (Name, Host, Alter, Liste 1, 2, 3, createOrderV2-Antwort, soll angelegt, soll Ledger, Text im Log, soll Push)
         ("frisch, Cloud wartet",            CL, 5,   [],         None,                None,              OK200, False, None, "Cloud wartet 45 min", None),
         ("30 min alt, Cloud wartet noch",   CL, 30,  [],         None,                None,              OK200, False, None, "Cloud wartet 45 min", None),
@@ -868,6 +900,27 @@ def selbsttest():
         # 06.12.2026 (Lieferanten-Plan Rang 5): Leerzeichen-Form der beworbenen Leckmatte → wird als CJ bestellt, nicht still übersprungen
         ("Leerzeichen-Form «CJY 104734501AZ» (Leckmatte) ist CJ → angelegt", SV, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD", "angelegt LX9001", ZAHL,
          "CJY 104734501AZ"),
+        # 06.12.2026 (Rang 5): bezahlte Ware OHNE Automaten wurde still übersprungen → jetzt nach 45 min EINE Meldung (ohne Zahllink), davor nur «wartet»
+        ("Rang 5: «SET-AURA-3» ohne Automaten, 50 min alt → genau 1 Meldung, nichts angelegt", SV, 50, [], None, None, OK200, False, None,
+         "Ware ohne Bestellweg (SET-AURA-3)", OHNEWEG, "SET-AURA-3", None, False, STDF, False, {}),
+        ("Rang 5: dieselbe Ware erst 10 min alt → still, nur «meldet sich nach 45 min»", SV, 10, [], None, None, OK200, False, None,
+         "meldet sich nach 45 min", None, "SET-AURA-3", None, False, STDF, False, {}),
+        ("Rang 5: createdAt unlesbar → sofort gemeldet (ein unlesbares Alter ist kein Grund zu schweigen)", SV, None, [], None, None, OK200, False, None,
+         "Ware ohne Bestellweg (SET-AURA-3)", OHNEWEG, "SET-AURA-3", None, False, STDF, False, {}),
+        ("Rang 5: SKU leer → als «ohne SKU» gemeldet", SV, 50, [], None, None, OK200, False, None,
+         "Ware ohne Bestellweg (ohne SKU)", OHNEWEG, "", None, False, STDF, False, {}),
+        ("Rang 5: Fortura + SET-AURA-3 → gemeldet wird NUR das SET", SV, 50, [], None, None, OK200, False, None,
+         "Ware ohne Bestellweg (SET-AURA-3)", OHNEWEG, ["fortura-1234", "SET-AURA-3"], None, False, STDF, False, {}),
+        ("Rang 5: Printful «5599797_4012» bleibt still (eigener Weg)", SV, 50, [], None, None, OK200, False, None,
+         "keine CJ-Artikel (anderer Lieferant)", None, "5599797_4012", None, False, STDF, False, {}),
+        ("Rang 5: Editor-Ware «9000001_10163» bleibt still (eigener Weg)", SV, 50, [], None, None, OK200, False, None,
+         "keine CJ-Artikel (anderer Lieferant)", None, "9000001_10163", None, False, STDF, False, {}),
+        ("Rang 5: Prodigi «GLOBAL-FAP-A4» bleibt still (eigener Weg)", SV, 50, [], None, None, OK200, False, None,
+         "keine CJ-Artikel (anderer Lieferant)", None, "GLOBAL-FAP-A4", None, False, STDF, False, {}),
+        ("Rang 5: Ware ohne Versand (requiresShipping=false) bleibt still", SV, 50, [], None, None, OK200, False, None,
+         "keine CJ-Artikel (anderer Lieferant)", None, "GIFT-25", None, False, STDF, False, {"requiresShipping": False}),
+        ("Rang 5: Geschenkgutschein (isGiftCard) bleibt still", SV, 50, [], None, None, OK200, False, None,
+         "keine CJ-Artikel (anderer Lieferant)", None, "GIFT-50", None, False, STDF, False, {"isGiftCard": True}),
         # 04.12.2026 (#1053): Punkte-Topf leer bei der Variantensuche → nichts anlegen, NICHT «Variante nicht gefunden» melden (kein Push)
         ("CJ-Punkte knapp bei der Variantensuche → still auf den nächsten Lauf, Bestell-Vorrang EINMAL", SV, 1, [], None, None, OK200, False, None,
          "CJ-Punkte knapp (16900500)", None, "CJNS220155703CX", (None, PUNKTE_KNAPP), True),
@@ -877,6 +930,24 @@ def selbsttest():
          "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, False, None, True),
     ]
     fehler = selbsttest_cj_einmal() + selbsttest_punkte()
+    # 06.12.2026 (Rang 5): jede Bedingung von ohne_bestellweg() einzeln — die Bestellfälle unten fangen nur Körbe OHNE CJ-Position, die CJ-Bedingung braucht diesen Direktaufruf
+    pos = [{"sku": "CJYD225829901AZ"}, {"sku": "CJY 104734501AZ"}, {"sku": "fortura-1"}, {"sku": "5599797_4012"}, {"sku": "GLOBAL-FAP-A4"},
+           {"sku": "GIFT-25", "requiresShipping": False}, {"sku": "GIFT-50", "isGiftCard": True}, {"sku": "SET-AURA-3"}, {"sku": ""}, {"sku": None}, {"title": "ohne Schlüssel"}]
+    soll_ohne = ["SET-AURA-3", "", None, None]
+    ist_ohne = [li.get("sku") for li in ohne_bestellweg(pos)]
+    ok_ohne = ist_ohne == soll_ohne
+    fehler += not ok_ohne
+    print(f"  {'OK  ' if ok_ohne else 'FEHL'} ohne_bestellweg(): nur SET-AURA-3, leere und fehlende SKU bleiben übrig → {ist_ohne}")
+    # 06.12.2026 (Rang 5): die Bestell-Abfrage MUSS requiresShipping + isGiftCard liefern — fehlen sie, gälte jeder Gutschein als «ohne Bestellweg» (die Fälle unten füttern die Felder von Hand)
+    erfasst = []
+    g["gql"], alt_gql = (lambda q, v=None: erfasst.append(q) or {"data": {"orders": {"nodes": []}}}), g["gql"]
+    try:
+        alt["offene_bestellungen"]()
+    finally:
+        g["gql"] = alt_gql
+    ok_q = len(erfasst) == 1 and "requiresShipping" in erfasst[0] and "isGiftCard" in erfasst[0]
+    fehler += not ok_q
+    print(f"  {'OK  ' if ok_q else 'FEHL'} offene_bestellungen(): Abfrage nennt requiresShipping und isGiftCard")
     # 20.10.2026: Zeichensatz/Länge der variantSku (Form b)
     for sku, soll in (("CJYDQXHB00011-BROWN-39", True), ("CJBJPFMZ00313-S0482A813 STYLE-Q10PCS", True), ("CJJZGJSD00802-7.5X7.5CM-Q4PCS", True),
                       ("CJ" + "X" * 70, True), ("CJ" + "X" * 90, False), ("CJ;DROP", False), ("CJ/../x", False), ("ab", False)):
@@ -891,6 +962,8 @@ def selbsttest():
             fall_vorrang = fall[13] if len(fall) > 13 else False
             fall_fracht = fall[14] if len(fall) > 14 else [{"logisticName": "CJPacket", "logisticPrice": 6.0, "logisticAging": "6-10"}]
             fall_wiederholt = fall[15] if len(fall) > 15 else False
+            fall_li = fall[16] if len(fall) > 16 else {}                      # 06.12.2026 (Rang 5): zusätzliche Positionsfelder (requiresShipping, isGiftCard)
+            fall_skus = list(fall_sku) if isinstance(fall_sku, (list, tuple)) else [fall_sku]   # … und Körbe mit mehreren Positionen
             vorrang_aufrufe = []
             lesungen, angelegt, pushes = [liste1, liste2, liste3], [], []
 
@@ -912,12 +985,12 @@ def selbsttest():
                     return {"code": 200, "data": {"orderId": "SDTEST" + body["orderNumber"]}}
                 raise AssertionError("unerwarteter CJ-Aufruf im Selbsttest: " + path)
 
-            created = (jetzt - dt.timedelta(minutes=alter)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            created = None if alter is None else (jetzt - dt.timedelta(minutes=alter)).strftime("%Y-%m-%dT%H:%M:%SZ")   # alter=None: createdAt fehlt (Rang 5)
             bestellung = {"name": "#9001", "createdAt": created, "totalPriceSet": {"shopMoney": {"amount": "40.00"}},
                           "shippingAddress": {"name": "Test", "address1": "Weg 1", "city": "Bern", "zip": "3000",
                                               "countryCodeV2": "CH", "phone": "+41 79 000 00 00"},
-                          "customer": {}, "lineItems": {"nodes": [{"title": "T", "quantity": 1, "sku": fall_sku,
-                                                                    "variantTitle": None}]}}
+                          "customer": {}, "lineItems": {"nodes": [dict({"title": "T", "quantity": 1, "sku": sk, "variantTitle": None}, **fall_li)
+                                                                   for sk in fall_skus]}}
             ledger = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt"); ledger.close()
             g.update(cj=fake_cj, offene_bestellungen=lambda: [bestellung], token_pruefen=lambda: True,
                      vid_fuer=lambda sku, vt, _v=fall_vid: _v,
