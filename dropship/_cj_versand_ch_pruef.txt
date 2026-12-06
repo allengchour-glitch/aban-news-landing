@@ -14625,3 +14625,11 @@ herren-polo-mit-standkragen-und-kontrastfarben-632000	2606150254321632600	16	7.8
 edelstahl-trinkbecher-618300	2606130343111619300	16	13.43	ok	landeseite
 isolierter-edelstahl-autbecher-635100	2606121319031635900	16	8.84	ok	landeseite
 herren-polo-shirt-mit-kragen-kurzarmlig-casual-637000	2606150246041637800	16	7.80	ok	landeseite
+herren-weste-mit-grafik-t-shirt-601100	2606140915151601800	16	7.99	ok	landeseite
+gro-volumiger-teebecher-mit-tragriemen-614500	2606121313001615400	16	7.89	ok	landeseite
+kinder-wasserflasche-610000	2606121300391610800	16	7.53	ok	landeseite
+herren-polo-mit-waffel-webmuster-636700	2607150512521637300	16	9.29	ok	landeseite
+herren-kurzarm-basisschicht-shirt-einfarbig-sl-616100	2606140534361616700	16	7.99	ok	landeseite
+holzuhren-fur-manner-618200	2607150401251618800	7	6.64	ok	landeseite
+turschlie-er-feder-614200	2509110229541614400	16	9.94	ok	landeseite
+3d-blumen-damen-satin-kleid-623200	2607150615471623900	16	10.09	ok	landeseite

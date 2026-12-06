@@ -6141,3 +6141,5 @@ tier-voice-assistent-612900	gesetzt-3
 schwarzes-gothic-vestkleid-619200	hat-liste
 blumenprint-kleid-mit-puffarmeln-607200	hat-liste
 sommerneuankunft-rundhals-patchworkkleid-mit-l-622900	hat-liste
+kunstlerischer-brustbeutel-611500	gesetzt-1
+notfall-ladegerat-mit-radio-und-usb-601000	nicht-aktiv
