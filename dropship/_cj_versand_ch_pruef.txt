@@ -14958,3 +14958,5 @@ herren-business-casual-klappentasche-601200	2509100714331601500	16	7.58	ok	lande
 einfache-denimjacke-605900	2606120340031606600	16	13.16	ok	landeseite
 mannlicher-leder-clutch-mit-zahlencode-schloss-617100	2508261016201617300	16	11.00	ok	landeseite
 punktierter-anzugjacke-fur-herren-615300	2606080545441615900	16	11.80	ok	landeseite
+manner-leder-geldborse-mit-anti-diebstahl-funk-609600	2508111258131609800	16	6.48	ok	landeseite
+frische-erhaltende-lunchbox-mit-deckel-610600	2607151029291611400	16	8.26	ok	landeseite
