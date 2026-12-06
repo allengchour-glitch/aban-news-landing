@@ -14566,3 +14566,6 @@ kinder-wanderschuhe-aus-baumwolle-290560	1462611077023010816	16	9.10	ok	landesei
 kinder-winterstiefel-aus-baumwolle-962496	1462609617669459968	16	12.07	ok	landeseite
 koreanische-kinder-schuhe-leichte-anti-rutsch-451264	1461938112920948736	16	11.31	ok	landeseite
 elegantes-abendkleid-mit-schulter-slits-601400	2607150210261601900	16	11.61	ok	landeseite
+sternen-sneaker-fur-kleinkinder-181568	1460216310196736000	16	11.80	ok	landeseite
+klassische-gitarren-saiten-622900	2607140538011623600	16	5.32	ok	landeseite
+weiche-leder-cotton-boots-fur-kinder-524992	1459367692606771200	16	11.31	ok	landeseite

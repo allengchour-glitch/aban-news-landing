@@ -1847,3 +1847,7 @@ gid://shopify/Product/15411556614529	ok	Rugged Smartwatch X5 – 5 ATM Wasserdic
 gid://shopify/Product/15447913890177	ok	Smart-Brille mit 8MP Kamera
 gid://shopify/Product/15449124110721	ok	Silikon LED-Gesichtsmaske für Hautverjüngung
 gid://shopify/Product/15475225821569	ok	Solarbetriebene 4G Wildtierkamera
+gid://shopify/Product/15495136805249	ok	Futterautomat mit Kamera für Katzen, 6L
+gid://shopify/Product/15495142998401	ok	Schnellladegerät für Elektrowerkzeuge
+gid://shopify/Product/15501659865473	ok	Intelligente Futternapf-Kamera
+gid://shopify/Product/15509379711361	ok	Natur Jade Heizkissen für Nacken & Wirbelsäule

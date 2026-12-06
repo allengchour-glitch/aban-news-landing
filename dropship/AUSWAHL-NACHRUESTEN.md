@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-06 13:30 UTC
+# Auswahl nachrüsten — scharf 2026-12-06 14:36 UTC
 
-umgebaut: 4 · MANUELL: 462 · Fehler: 0
+umgebaut: 31 · MANUELL: 480 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -9,6 +9,24 @@ umgebaut: 4 · MANUELL: 462 · Fehler: 0
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Künstliche Nägel «Pure Hand Drawing» (`kunstliche-nagel-pure-hand-drawing-613300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Outdoor-Wasserfilter mit Ultrafiltration (`outdoor-wasserfilter-mit-ultrafiltration-31583b`): CJ-variantSku passt nicht zum Bestell-Automaten: 'CJJZGJSD00226-Dark Blue + Light Blue'
+- Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`): Farbe-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schwingständer mit Glasvase für Hydroponik (`schwingstander-mit-glasvase-fur-hydroponik-344768`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
+- Teekanne mit Magnetfilter und Holzgriff (`teekanne-mit-magnetfilter-und-holzgriff-612900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lockenstab mit Glättfunktion · 35 W (`lockenstab-mit-glattfunktion-35-w-630800`): Stecker-Teil nicht in jedem Schlüssel genau einmal
+- Plüsch-Weihnachtsbaumdecke · 78 cm (`plusch-weihnachtsbaumdecke-78-cm-628300`): Titel nennt nur «78 cm» (Grösse: ['78 cm', '90 cm', '122 cm', '180 cm']) → Titel prüfen (Mensch)
+- MagSafe-Ladeständer aus Aluminium, silber (`magsafe-ladestander-aus-aluminium-silber-725952`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Elektrische Gesichtsreinigungsbürste · 5 Stufen (`elektrische-gesichtsreinigungsburste-5-stufen-b65654`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Ultraschall-Gesichtsgerät mit Wärme- und Kühlfunktion (`ultraschall-gesichtsgerat-mit-warme-und-kuhlfu-cfc571`): Farbe-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Folierwerkzeug-Set für Auto-Wrapping, 21-teilig (`folierwerkzeug-set-fur-auto-wrapping-21-teilig-256128`): Titel verspricht «21-teilig», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
+- Gesichtspflegegerät mit Lichttherapie (`gesichtspflegegerat-mit-lichttherapie-dceb89`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Reflektierende Auto-Türaufkleber 10-teilig gross (`reflektierende-auto-turaufkleber-10-teilig-gro-095616`): Titel verspricht «10-teilig», CJ führt 3 Einzelvarianten → Titel prüfen (Mensch)
+- Autoschutzmatte für Türen · 66 × 56 cm (`autoschutzmatte-fur-turen-66-56-cm-154816`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aluminium-Business-Card-Holder Mini-Suitcase (`aluminium-business-card-holder-mini-suitcase-a54563`): Farbe-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Stiftetui Student – rechteckig, Canvas (`stiftetui-student-rechteckig-canvas-261376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundepullover in Lila mit Rollkragen (`hundepullover-in-lila-mit-rollkragen-684736`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
