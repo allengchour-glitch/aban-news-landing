@@ -59,6 +59,7 @@ Node ist **`/opt/node22/bin/node`**. Jedes Werkzeug hier hat `--selbsttest` mit 
 | Werkzeug | misst | Aufruf |
 |---|---|---|
 | `tools/zweites_gehirn.py` | **wer startet wen** (631 Skripte in `automation/`; verwaiste Wächter = Name sagt Wächter, niemand startet sie) und **die Lehren als ausführbare Regeln** (stille Null am Ende eines API-Helfers, verschluckter Grund, `pgrep -f`-Falle, Dauerläufer nur in /tmp, schweigend übersprungene Engine). `--wacht` läuft täglich im Aufseher und meldet **nur Neues gegen `dropship/_zweites_gehirn_basis.txt`** | `python3 tools/zweites_gehirn.py --selbsttest \| --inventar \| --regeln \| --wacht` |
+| `automation/karussell_takt_wache.py` + `automation/ig_karussell_exit_test.mjs` | **hält das Instagram-Karussell seinen Tagestakt?** (Zeile «KARUSSELL-TAKT:» in der Ampel: letzter `posted-ig…`-Post > 1,5 × `KARUSSELL_ABSTAND` → ⚠️) und **Poster-Ausgang**: wartendes Set = Exit 3 (Autopilot wiederholt in 2 h), nie Exit 0 (setzt die 24-h-Marke); Test lässt den Poster echt im Wegwerf-Ordner laufen | `python3 automation/karussell_takt_wache.py --test \| --mutationen \| --alle` · `node automation/ig_karussell_exit_test.mjs [--mutationen]` |
 
 ⚠️ **Neue Lehre = neue Regel.** Wer eine teuer gelernte Lektion ins Journal schreibt und sie
 mechanisch prüfen kann, trägt sie in `REGELN` ein — mit Köder UND echtem Fall. Eine Lehre, die

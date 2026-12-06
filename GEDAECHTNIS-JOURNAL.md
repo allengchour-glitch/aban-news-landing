@@ -62,6 +62,27 @@
 
 
 
+## 🎠 Karussell-Takt («ich_jetzt»-Inventar, 06.12.2026 ~15:00–16:00 UTC, Ultracode an): «Kein postbares Karussell» setzte mit Exit 0 die 24-h-Marke — 1 Karussell in 3,5 Tagen statt täglich
+
+**Klasse:** Ein Poster, der ein WARTENDES Set mit Exit 0 meldet, gibt dem Autopiloten die Tagesmarke ohne Post («nichts zu tun» ≠ «noch nicht»).
+
+**GEMESSEN**
+- Metricool-Planer 03.–06.12.: 1 Instagram-Karussell (04.12. 21:48 UTC). `social/ig_karussell.csv`: Posts an 9 von 14 Tagen seit 23.11., Abstände 49,5 / 48 / 30 / 48 h (ohne Post: 27.11., 29.11., 03.12., 05.12.). Soll: 1 je Tag (`KARUSSELL_ABSTAND` 86400).
+- Autopilot-Log 05.12. 21:51: «Warengruppe futter-haustier vor 24 h gepostet → bleibt ready; Smoothie-Mixer posted-dup-produkt; 2× Gemini-Jury jury-skip; Kein postbares Karussell.» → Poster Exit 0 → `social_autopilot.sh` `touch` der Marke `/tmp/_autopilot_letztes_karussell` (05.12. 21:53) → nächster Versuch erst 06.12. 21:53.
+- Trockenlauf 06.12. 15:00 (`DRY=1 WEG=metricool`): mit den 3 neuen Sets postet der nächste Versuch wieder («Gestreifter Retro-Pullover», Jury 8.83).
+
+**GEÄNDERT**
+- `ig_karussell_post.mjs`: `vormerken(grund)` setzt `wiederholen` in den drei WARTE-Zweigen (Warengruppen-Pause 72 h, Jury ohne Urteil, Bild-URL noch nicht abrufbar) → Exit 3 → der Autopilot setzt die Marke auf «22 hours ago» → Wiederholung in 2 h; die Ausgabe nennt den Grund («… (Warengruppen-Pause → Exit 3, Wiederholung in 2 h statt 24 h)»). Dauerhafte Gründe (Beleg fehlt, Produkt nicht aktiv, jury-skip, preis-veraltet, nichts bereit) bleiben Exit 0. Die Vorlauf-Auswertung (`social_vorlauf.py` `LEER_MUSTER`, rc 0 oder 3) liest beides als «leer» — Text «Kein postbares Karussell.» unverändert.
+- `social_autopilot.sh` NICHT angefasst (Bash hält die Schleife im Speicher): seine Zeile «Bilder noch nicht abrufbar — Wiederholung in 2 h» ist bei Pause/Jury ungenau, die Poster-Zeile davor nennt den echten Grund.
+
+**WÄCHTER (Klasse statt Einzelfix)**
+- `automation/karussell_takt_wache.py`: Zeile «KARUSSELL-TAKT:» in der stündlichen Ampel (`engine_keepalive.sh`), still im Takt, ⚠️ wenn der letzte `posted-ig…`-Post älter als 1,5 × `KARUSSELL_ABSTAND` (36 h) ist; Takt aus `autopilot_takt.vorgabe_sekunden` (keine vierte Abschrift). `--test` 28 Prüfungen, `--mutationen` 14/14 gefangen (eine Probe fiel zuerst durch: «Zukunft zählt als Alarm» — Fall «40 h in der Zukunft» ergänzt).
+- `automation/ig_karussell_exit_test.mjs`: der Poster läuft ECHT als Kindprozess im Wegwerf-Ordner (DRY, kein Netz, keine echten Dateien): Pause → Exit 3 mit Grund, Pause abgelaufen → 0, nichts bereit → 0; dazu Quellregel «jede Zeile mit → bleibt ready ruft `vormerken(`» (ein künftiger neuer Warte-Zweig ohne Vormerken lässt den Test rot werden). 14 Prüfungen, `--mutationen` 9/9. Beide laufen täglich als Kanarienvogel im Aufseher (wirkt nach dem nächsten Aufseher-Neustart).
+
+**REGEL (Exit-Code-Vertrag der Poster):** 0 = gepostet ODER dauerhaft nichts zu tun · 3 = später wieder versuchen (Autopilot: Marke 2 h vor Ablauf) · 1 = Fehler. Wer einen neuen Warte-Zweig baut, schreibt `vormerken('Grund')` mit.
+
+**NACHMESSUNG** 08.12. ~22:00 UTC: Metricool-Planer ≥ 1 Instagram-Karussell je Tag seit 06.12.; Zeile «KARUSSELL-TAKT» still.
+
 ## 🗂️ «mache alles autonom, workflow besser automatisieren, will keine details lesen» (Betreiber, 06.12.2026 ~14:30–15:30 UTC, Ultracode an): EINE Betreiber-Seite + tägliche Index-Runde ohne Workflow
 
 **Klasse:** Der Betreiber bekam bisher Listen, Anleitungen und Zahlen im Chat verstreut (71 offene «nur Betreiber»-Punkte im Workflow `wf_6e41ede8-734`, 10 Index-Runden einzeln per 12-Agenten-Workflow, ~3.7 Mio. Tokens je Runde).

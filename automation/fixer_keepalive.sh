@@ -1973,15 +1973,22 @@ fi
   fi
   # ── GROQ-VORSORGE (03.12.2026, Verbesserungsrunde): Groq stellt den Gratis-Tarif ab 14.12. auf 100 Anfragen/Tag und Modell um. Stündlich: Selbsttest der
   #    Tageslimit-/Reserve-Regeln in groq_text.mjs (RPD/TPD, Organisationen, Bulk-Reserve, Wächter in den Importern) und der Ampelzeile GROQ-KONTINGENT
-  #    (Attrappen, kein Modellaufruf, ~30 s: Limit-/Zusatz-/Gemini-gratis-/Reserve-Test + Ampel); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
+  #    (Attrappen, kein Modellaufruf, ~30 s: Limit-/Zusatz-/Gemini-gratis-/Reserve-Test + Ampel; seit 06.12.2026 auch Kimi-Deckel, Schlüssel/Konten-Karte, Zahlenwache, Statuswerkzeug, Kimi-/Queue-Ampel, FR-Übersetzer); meldet nur bei Fehler. Die Zeile «GROQ-KONTINGENT» selbst kommt aus betreiber_ampel.py.
   #    Doku: dropship/GROQ-VORSORGE-2026-12-03.md. Alle Tests lenken die Merker-/Eimer-Dateien um — die echten /tmp-Dateien bleiben unberührt.
   if [ -f "$REPO/automation/groq_text_limit_test.mjs" ] && [ $(( $(date +%s) - $(stat -c %Y /tmp/groq_limit_test.stamp 2>/dev/null || echo 0) )) -gt 3300 ] && touch /tmp/groq_limit_test.stamp; then
     ( cd "$REPO" && timeout 180 /opt/node22/bin/node automation/groq_text_limit_test.mjs >/tmp/groq_limit_test.log 2>&1 \
         && timeout 120 /opt/node22/bin/node automation/groq_text_zusatz_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
         && timeout 120 /opt/node22/bin/node automation/groq_text_gemini_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
         && timeout 120 /opt/node22/bin/node automation/groq_text_reserve_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
-        && timeout 60 python3 automation/test_groq_kontingent_ampel.py >>/tmp/groq_limit_test.log 2>&1 ) \
-      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve der Importer prüfen (/tmp/groq_limit_test.log)"
+        && timeout 60 python3 automation/test_groq_kontingent_ampel.py >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 120 /opt/node22/bin/node automation/groq_text_kimi_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 120 /opt/node22/bin/node automation/groq_text_schluessel_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 60 /opt/node22/bin/node automation/zahlen_wache_test.mjs >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 60 /opt/node22/bin/node automation/groq_schluessel_status.mjs --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 60 python3 automation/kimi_text_ampel.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 60 python3 automation/queue_auffuellen.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 \
+        && timeout 60 python3 automation/fr_uebersetzen.py --selbsttest >>/tmp/groq_limit_test.log 2>&1 ) \
+      || echo "⚠️ GROQ-VORSORGE: Selbsttest rot ($(tail -n 1 /tmp/groq_limit_test.log | cut -c1-120)) — Tageslimit-Erkennung/Ausfall-Merker/Reserve/Kimi-Deckel/Zahlenwache/Konten-Karte der Textkette prüfen (/tmp/groq_limit_test.log)"
   fi
 # SUCHE-WACHE (05.10.2026, Bereich Suche, FIX-12H Punkt 11): misst täglich, ob die Shop-Vorschlagsliste die 26 volumenstärksten
 # Semrush-Begriffe trifft und ob oben Fremdware steht («schuhe» → Schulrucksäcke). Nur lesend (Storefront, kein Token), Ledger
@@ -3085,6 +3092,20 @@ KLT=/tmp/test_klingen_tor.log
     fi
     if [ -s "$RKT" ] && tail -n 30 "$RKT" | grep -q "FEHLER\|GESCHEITERT"; then
       echo "⚠️ REEL-KADENZ: Kanarienvogel gefallen — tail -30 $RKT"
+    fi
+  fi
+
+  # 06.12.2026: KARUSSELL-TAKT-KANARIENVOGEL — die Wache (karussell_takt_wache.py: letzter Karussell-Post älter als 1,5 × KARUSSELL_ABSTAND) und der
+  # Poster-Ausgang (ig_karussell_exit_test.mjs: «Kein postbares Karussell» mit wartendem Set = Exit 3, nicht 0 — sonst setzt der Autopilot die 24-h-Marke
+  # und es gibt 1 Karussell in 3,5 Tagen). Täglich, rein lesend, ~5 s (der Poster läuft dabei im Wegwerf-Ordner, DRY, ohne Netz und ohne echte Dateien).
+  KTT=/tmp/test_karussell_takt.log
+  if [ -f "$REPO/automation/karussell_takt_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$KTT" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$KTT"; then
+      ( cd "$REPO" && { python3 automation/karussell_takt_wache.py --test && /opt/node22/bin/node automation/ig_karussell_exit_test.mjs; } >> "$KTT" 2>&1 || echo "$(date -u +%F' '%H:%M) KARUSSELL-TAKT FEHLER (Exit $?)" >> "$KTT" )
+    fi
+    if [ -s "$KTT" ] && tail -n 30 "$KTT" | grep -q "FEHLER\|GESCHEITERT"; then
+      echo "⚠️ KARUSSELL-TAKT: Kanarienvogel gefallen — tail -30 $KTT"
     fi
   fi
 

@@ -292,7 +292,12 @@ async function igLiveHas(caption) {
 }
 
 let cand = null, bilder = [], quellen = [], caption = '', handles = [], shopUrl = '';
-let nachgefragt = false, wiederholen = false;   // 02.12.2026: wiederholen = ein Set scheiterte nur an der noch nicht abrufbaren Bild-URL → Exit 3, kein 24-h-Stopp
+// 02.12.2026: wiederholen = ein Set scheiterte nur an der noch nicht abrufbaren Bild-URL → Exit 3, kein 24-h-Stopp.
+// 06.12.2026: dasselbe, wenn ein Set nur WARTET («bleibt ready»: Warengruppen-Pause 72 h, Jury ohne Urteil) — gemessen: 1 Karussell in 3,5 Tagen statt täglich,
+// weil «Kein postbares Karussell» mit Exit 0 die 24-h-Marke setzte (Autopilot 05.12. 21:53 → nächster Versuch erst 06.12. 21:53). `grund` nennt den Anlass im Log.
+let nachgefragt = false, wiederholen = false;
+const wiederholGruende = new Set();
+const vormerken = grund => { wiederholen = true; wiederholGruende.add(grund); };
 for (const r of bereit) {
   const slug = get(r, 'slug'), ordner = get(r, 'ordner'), n = parseInt(get(r, 'slides') || '0', 10);
   handles = get(r, 'produkte').split(/\s+/).filter(Boolean);
@@ -302,7 +307,7 @@ for (const r of bereit) {
   if (get(r, 'modus') === 'produkt' ? schon.length : schon.length * 2 > handles.length) { console.log(`   ⛔ Ware schon beworben (${schon.join(',')}) → posted-dup-produkt: ${slug}`); if (!DRY) { setzen(r, 'status', 'posted-dup-produkt'); writeLedger(); } continue; }
   // 23.09. Neunte Schicht: Set (Produkt UND Top, je Ware) derselben Warengruppe wie ein Post der letzten 72 h → warten (bleibt ready)
   { const fk = [...familienDesSets(r, caption, handles).values()].map(t => familieKuerzlich(t)).find(Boolean);
-    if (fk) { console.log(`   ⏸️ Warengruppe «${fk.familie}» vor ${fk.vorStunden} h gepostet → bleibt ready: ${slug}`); continue; } }
+    if (fk) { console.log(`   ⏸️ Warengruppe «${fk.familie}» vor ${fk.vorStunden} h gepostet → bleibt ready: ${slug}`); vormerken('Warengruppen-Pause'); continue; } }
   const modus = get(r, 'modus');
   if (!handles.length || (modus === 'produkt' && (handles.length !== 1 || handles[0] !== slug))) continue;
   const beleg = preisbeleg(ordner, n, handles);
@@ -345,7 +350,7 @@ for (const r of bereit) {
     }
     nachgefragt = true;
   }
-  if (!stand.urls) { console.log(`   ${slug}: ${stand.fehler} → Bilder übersprungen`); if (stand.nachPushPruefen) wiederholen = true; continue; }
+  if (!stand.urls) { console.log(`   ${slug}: ${stand.fehler} → Bilder übersprungen`); if (stand.nachPushPruefen) vormerken('Bild-URL noch nicht abrufbar'); continue; }
   quellen = stand.urls;
   // 30.09.2026 Betreiber «immer sie markieren und auch andere orte»: Model-Material nur mit @tatjanalarsinamoira (post_guard.modelSperre)
   { const ms = modelSperre(bilder, caption); if (ms) { console.log(`   ⛔ ${slug}: ${ms}`); continue; } }
@@ -355,11 +360,11 @@ for (const r of bereit) {
     const cover = fs.existsSync(lokal) && sha256(fs.readFileSync(lokal)) === beleg.slides[0] ? lokal : quellen[0];
     const j = juryPruefen(cover, caption, 'karussell');
     if (j.status === 4) { console.log(`   ⛔ ${slug}: Gemini-Jury ${j.info} → jury-skip`); if (!DRY) { setzen(r, 'status', 'jury-skip'); writeLedger(); } continue; }
-    if (j.status !== 0) { console.log(`   ⚠️ ${slug}: Gemini-Jury ohne Urteil (${j.info}) → bleibt ready`); continue; }
+    if (j.status !== 0) { console.log(`   ⚠️ ${slug}: Gemini-Jury ohne Urteil (${j.info}) → bleibt ready`); vormerken('Jury ohne Urteil'); continue; }
     console.log(`   ✅ Gemini-Jury: ${j.info}`); }
   cand = r; break;
 }
-if (!cand) { console.log('Kein postbares Karussell.' + (wiederholen ? ' (Bild-URL noch nicht abrufbar → Exit 3, Wiederholung in 2 h statt 24 h)' : '')); process.exit(wiederholen ? 3 : 0); }
+if (!cand) { console.log('Kein postbares Karussell.' + (wiederholen ? ` (${[...wiederholGruende].join(' + ')} → Exit 3, Wiederholung in 2 h statt 24 h)` : '')); process.exit(wiederholen ? 3 : 0); }
 console.log(`Karussell: ${get(cand, 'slug')} (${get(cand, 'modus')}, ${bilder.length} Slides)\n${caption.slice(0, 200)}…`);
 const fbCaption = mitFolgen(fbTextLib(caption, shopUrl, 'karussell'));   // 07.10. «fb zu wenig follower»
 if (DRY) {

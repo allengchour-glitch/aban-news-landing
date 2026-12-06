@@ -45,6 +45,17 @@ def vorgaben(pfad=AUTOPILOT):
     return aus
 
 
+def vorgabe_sekunden(name, pfad=AUTOPILOT):
+    """Sekunden aus EINER Vorgabe `NAME=${NAME:-123}` von social_autopilot.sh (None, wenn Datei/Zeile fehlt) — für Format-Takte ausserhalb der Reel-Kanäle
+    (06.12.2026: KARUSSELL_ABSTAND für karussell_takt_wache.py), ohne `NAMEN`/`takt_stunden()` der Reel-Kanäle zu verändern."""
+    try:
+        text = open(pfad, encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r"^%s=\$\{%s:-(\d+)\}" % (re.escape(name), re.escape(name)), text, re.M)
+    return int(m.group(1)) if m and int(m.group(1)) > 0 else None
+
+
 def takt_stunden(pfad=AUTOPILOT, env=None):
     """{kanal: Stunden}: ENV des Aufrufers > Vorgabe in der Datei > STANDARD_H."""
     env = os.environ if env is None else env
@@ -99,8 +110,16 @@ def test():
         r = os.path.join(d, "c.sh")
         open(r, "w").write("REEL_ABSTAND=${REEL_ABSTAND:-5400}\n")
         gleich("halbe Stunden bleiben genau", takt_stunden(r, {})["instagram"], 1.5)
+        s = os.path.join(d, "d.sh")
+        open(s, "w").write("KARUSSELL_ABSTAND=${KARUSSELL_ABSTAND:-86400}   # 24 h\n  # KARUSSELL_ABSTAND=${KARUSSELL_ABSTAND:-1}   (eingerückt = Kommentar)\nNULL_ABSTAND=${NULL_ABSTAND:-0}\n")
+        gleich("vorgabe_sekunden liest EINE Vorgabe", vorgabe_sekunden("KARUSSELL_ABSTAND", s), 86400)
+        gleich("vorgabe_sekunden: Null gilt nicht", vorgabe_sekunden("NULL_ABSTAND", s), None)
+        gleich("vorgabe_sekunden: fehlende Zeile", vorgabe_sekunden("GIBT_ES_NICHT", s), None)
+        gleich("vorgabe_sekunden: fehlende Datei", vorgabe_sekunden("KARUSSELL_ABSTAND", os.path.join(d, "nichts.sh")), None)
+        gleich("vorgabe_sekunden: Namen sind Literale (kein Regex-Treffer auf '.')", vorgabe_sekunden("KARUSSELL.ABSTAND", s), None)
     # die echte Datei muss alle drei Vorgaben tragen (sonst liest ein Umbau des Autopiloten still den Rückfall)
     gleich("echte Datei: alle drei Vorgaben", quelle(), "Datei")
+    gleich("echte Datei: KARUSSELL_ABSTAND vorhanden", bool(vorgabe_sekunden("KARUSSELL_ABSTAND")), True)
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 

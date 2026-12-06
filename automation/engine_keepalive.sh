@@ -833,6 +833,7 @@ python3 "$REPO_AUTO/nullrunden_wache.py" 2>/dev/null || true
 python3 "$REPO_AUTO/zustand_verklebt.py" 2>/dev/null || true
 python3 "$REPO_AUTO/reel_kadenz_wache.py" 2>/dev/null || true   # 28.09.: Reel-Kanal ausser Takt (still wenn ok)   # 28.09.: verklebte Einzelwert-Dateien (still bei 0)
 [ -f "$REPO_AUTO/reel_vorrat_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/reel_vorrat_wache.py" 2>/dev/null || echo "REEL-VORRAT: unklar (Wache abgebrochen)"; }   # 03.12.2026: Vorrat gegen Takt (ready, Lücke 12 h, Posts 24 h) — ⚠️ bei Lücke; REEL-KADENZ sieht nur das Alter des letzten Posts
+[ -f "$REPO_AUTO/karussell_takt_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/karussell_takt_wache.py" 2>/dev/null || echo "KARUSSELL-TAKT: unklar (Wache abgebrochen)"; }   # 06.12.2026: 1 Karussell/Tag — letzter Post älter als 1,5 × KARUSSELL_ABSTAND → ⚠️ (still, wenn im Takt); Ursache der Klasse: «Kein postbares Karussell» setzte mit Exit 0 die 24-h-Marke
 python3 "$REPO_AUTO/queue_schreiber_wache.py" --still 2>/dev/null || true   # 14.10.: Social-Queues — Roh-Schreiber, Reel-Waisen, verschwundene Zeilen (still wenn ok)
 python3 "$REPO_AUTO/queue_struktur_wache.py" --still 2>/dev/null || true   # 19.10.: Social-Queues innerlich heil? Kopf/Pflichtspalten, Feldzahl, Spalten-Shift, offene Anführungszeichen, ID, Status-/Plattform-Wortschatz (still wenn ok; Zeile «QUEUE-STRUKTUR: …» bei Befund/unklar)
 # 15.10.2026: cj_perpetual startet NUR autostart.sh (SessionStart-Hook). Hat die Secret-Wache oben ihn wegen des abgelehnten
