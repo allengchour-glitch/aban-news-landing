@@ -14753,3 +14753,5 @@ kleiner-schulter-rucksack-aus-rindleder-310784	1625736665580974080	16	11.64	ok	l
 herrenleder-umhangetasche-vintage-326272	1625411351030018048	16	11.64	ok	landeseite
 leder-messenger-tasche-991168	1624961676183351296	16	15.43	ok	landeseite
 retro-ritter-hosentaschenaccessoires-320256	1599217706212012032	16	5.47	ok	landeseite
+herren-retro-strickpullover-einfarbig-621500	2607150757251622400	16	11.98	ok	landeseite
+gestreifter-hemd-oberteil-herrenpullover-612600	2605280240311614500	16	14.37	ok	landeseite
