@@ -1,0 +1,28 @@
+# Sicherung der Einmal-Erinnerungen (send_later), Stand 06.12.2026 ~15:25 UTC — nur ID, Termin, Name, Quelle (KEINE Prompt-Texte: die stehen in der Quelle bzw. im Journal).
+# Zweck: Endet oder wird die Sitzung session_01MCYpvsTg9cwVa1SwQZ39f3 archiviert, schalten sich die an sie gebundenen Erinnerungen ab (Beleg: trig_01PqoKbR… «Slot-Kontrolle» auto_disabled_session_gone 10.11.).
+# Prüfung (Verbesserungsrunde/Sitzungsbeginn): list_triggers (enabled true, recurring false) zählen und gegen diese Liste legen; fehlt eine oder steht ended_reason auto_disabled_session_gone, mit send_later neu anlegen (Text aus Quelle) und dem Betreiber eine Zeile melden.
+# Diese Liste enthält die erste Seite von list_triggers (24 Einträge); weitere Einmal-Erinnerungen (Seite 2: 05.01./14.12./15.12./20.12. u. a.) beim nächsten Abgleich ergänzen.
+# ID	termin_utc	name	quelle
+trig_01JZEjAgrmYPpqLGseDbPNc8	2027-01-28T07:30:00Z	AHV-Aufstellung Einnahmen/Ausgaben ab 01.01.2027 (Abgabe bis Fr 29.01.)	inventar erinnerungen_abdeckung_geprueft / ahv_aufstellung_2027_nachliefern
+trig_019VQahr7GnQk5bvFbpFjG7F	2027-01-05T09:30:00Z	OpenSEO Audit-Crawler-Signatur erneuern (läuft 08.01.2027 ab)	CLAUDE.md OpenSEO-Zeile
+trig_01QR7peSb72q4gofyBaStfZU	2027-01-02T09:07:00Z	Freunde-Aktion: 30-Tage-Bilanz	dropship/freunde-0212/LIESMICH.md
+trig_01EXhX7wub6HL8AxgJX9bMmT	2026-12-28T09:20:00Z	Valentinstag-Paket bauen (Bestellschluss 11.01.)	dropship/gratis-kunden-0312/PLAN-skeptiker.json
+trig_01Gn1JajUFHCqPViciJYPQNz	2026-12-25T07:00:00Z	Weihnachts-Banner zurückbauen	automation/weihnachten_banner_0312.py
+trig_01Xs6S6httRFjA3o9dmidH4m	2026-12-24T08:15:00Z	Trustpilot-Einladungen prüfen (erste Bewertungsmails T+28)	Klaviyo-Flow RnTvsY, Journal 26.11.
+trig_019HqfrofFD7HZFCUMjAqZc5	2026-12-20T08:30:00Z	Sicherung: Google Uhren-Test wirklich pausiert? (20.12.)	dropship/ADS-TESTS-0512.md
+trig_0168qMNXZG7LrteuckVLZLdz	2026-12-19T08:00:00Z	ENDE Uhren-Tests: Google pausieren, alle drei messen	dropship/ADS-TESTS-0512.md
+trig_01DU7BLY2urrz4eEhKYWGjDV	2026-12-19T09:30:00Z	#84 Kollektionstexte (85 Seiten): Wirkung per Search Console messen	automation/elektronik_seo_0512.py
+trig_01D4LwKU5KT27dtnuqRi323Z	2026-12-18T09:50:00Z	#81 ChatGPT-Kasse: Klaviyo-Join wiederholen (18.12.)	dropship/CHATGPT-KANAL.md
+trig_014Uvbd8wbnJWMr7X3BnwQ3R	2026-12-17T09:40:00Z	#70 FAQ-Blöcke Runde 5/6: Wirkung auf ChatGPT-Besuche	dropship/_chatgpt_landeseiten.json
+trig_01YC4T1cLT8T6wZaCdDbToby	2026-12-17T09:07:00Z	Abschlussquote je echte Sitzung neu messen (17.12.)	Journal 03.12. 🕵️➕
+trig_01E9JbiqHoNftrpSzJPys8EB	2026-12-12T09:30:00Z	Nachmessung 12.12.: Besucher je Quelle nach den Google-/Uhren-Tests	dropship/google-ads-0512/
+trig_012JPApibHJk556P6a2Zgqti	2026-12-11T09:07:00Z	Klaviyo E1 Filter nachmessen	dropship/theme-reibung-0312/klaviyo-e1/
+trig_011HxVLoWZjhQ7pGfyVesE6K	2026-12-10T09:00:00Z	PR #3331 (Google-Schaufenster Nachfrage-Stufe) gemergt? Folgeschritte	Task #80
+trig_019x8cgjv8NJMVTdLksCnQ1r	2026-12-09T09:35:00Z	Gratis-Plan: R5-KERN bauen, Geschenkkarte/Winter messen	dropship/gratis-kunden-0312/
+trig_01SyvHTAkTYUUMdC3HtaCrrf	2026-12-09T09:10:00Z	Kipptag 09.12.: Google-Ads-Konto zurücklesen + Pyjama pausieren	dropship/GOOGLE-ADS-PAKET-0512.md
+trig_01DHVL54gtKesXBx2xsZaoM3	2026-12-08T09:20:00Z	Index-Runde 7 nachmessen 08.12.	dropship/_gsc_index_angefragt.tsv
+trig_019dNAxmvohE1BgEaEwpPZ3Z	2026-12-08T09:07:00Z	Merchant-Overlay nachmessen 08.12.	automation/google_feedback_wache.py
+trig_018XxsnTzhjJzdYmmZaRba4S	2026-12-08T08:47:00Z	Pinterest Predicts 2027 einarbeiten (08.12.)	automation/hype_kuratieren.py
+trig_0145xpmcC8H7MUScwJTRdfYF	2026-12-07T08:00:00Z	Meta-Anzeige: Identitätsprüfung nachsehen	dropship/meta-ads-0512/kampagne.json
+trig_013PtkCJKo8BHemJuW5f4h72	2026-12-07T09:00:00Z	Google-Uhren-Test: erster voller Tag	dropship/ADS-TESTS-0512.md
+trig_014ZcYYJsorq97eAgUcW3U1P	2026-12-07T01:40:00Z	CH-Linien-Lauf Klasse 0 (Powerbank/Akku/Drohne) nach Punkte-Reset	Aufgabe #113, automation/cj_risiko_klasse.py
