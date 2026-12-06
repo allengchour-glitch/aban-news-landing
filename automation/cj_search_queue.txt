@@ -888,19 +888,19 @@
 #ohne-treffer 2026-12-06 search:chunky gold statement necklace women
 #ohne-treffer 2026-12-06 search:ice blue glacier jewelry set
 # 2026-12-06 cj-queue-2027 (Workflow wf_7cfe7695-f89, 06.12.2026: 3 Späher Trends/Lücken/Saison + Kurator): 125 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:weekly planner notebook
-search:reusable silicone food bags
-search:budget planner binder envelopes
-search:waterproof ski gloves
-search:neck gaiter fleece
-search:ice cleats snow grips shoes
-search:fondue forks set
-search:car windshield snow cover
-search:merino ski socks
-search:window insulation film kit
-search:insulated food jar
-search:ramadan lantern decoration
-search:turkish tea glass set
+#done search:weekly planner notebook
+#ohne-treffer 2026-12-06 search:reusable silicone food bags
+#ohne-treffer 2026-12-06 search:budget planner binder envelopes
+#ohne-treffer 2026-12-06 search:waterproof ski gloves
+#done search:neck gaiter fleece
+#ohne-treffer 2026-12-06 search:ice cleats snow grips shoes
+#ohne-treffer 2026-12-06 search:fondue forks set
+#ohne-treffer 2026-12-06 search:car windshield snow cover
+#ohne-treffer 2026-12-06 search:merino ski socks
+#ohne-treffer 2026-12-06 search:window insulation film kit
+#done search:insulated food jar
+#done search:ramadan lantern decoration
+#ohne-treffer 2026-12-06 search:turkish tea glass set
 search:best friend necklace 2 pieces
 search:rose teddy bear gift box
 search:valentines day decoration heart garland
