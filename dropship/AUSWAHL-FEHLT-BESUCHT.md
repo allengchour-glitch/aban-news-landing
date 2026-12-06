@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 16:45 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 17:49 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 249 · **34 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 25, teilweise: 5, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 214 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 248 · **34 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 25, teilweise: 5, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 213 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 

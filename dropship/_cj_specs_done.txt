@@ -6137,3 +6137,7 @@ intelligente-pinzette-616300	gesetzt-2
 mini-elektro-kochtopf-605500	gesetzt-2
 casual-mesh-schuhe-338432	hat-liste
 v-ausschnitt-kleid-604900	hat-liste
+tier-voice-assistent-612900	gesetzt-3
+schwarzes-gothic-vestkleid-619200	hat-liste
+blumenprint-kleid-mit-puffarmeln-607200	hat-liste
+sommerneuankunft-rundhals-patchworkkleid-mit-l-622900	hat-liste

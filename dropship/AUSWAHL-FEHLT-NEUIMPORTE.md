@@ -1,4 +1,4 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 16:46 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-06 17:50 UTC)
 
 Suche: `status:active AND created_at:>=2026-12-03` · gemessen 181 · **93 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 83, teilweise: 3, keine: 7; Preisspanne > 2×: 28) · 1 CJ-Variante: 88 · ohne Antwort: 0
 
