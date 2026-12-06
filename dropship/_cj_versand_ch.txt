@@ -2077,3 +2077,13 @@ gid://shopify/Product/15510924820865	ok	Denim Chain Metallarmband für Smartwatc
 gid://shopify/Product/16741607113095	ok	LED-Feuerwerk-Lichtstreifen für Partys
 gid://shopify/Product/16742224691591	ok	LED-Flammenlicht im Kohle-Design
 gid://shopify/Product/15449427837313	ok	Vakuum-Cupping-Massagegerät für Körper & Haut
+gid://shopify/Product/15479416553857	ok	Streaming Line 18W Ladekabel für schnelles Laden
+gid://shopify/Product/15479485596033	ok	Smartwatch mit Gesundheits- und Fitnessfunktionen
+gid://shopify/Product/15493869863297	ok	GT20 Smartwatch mit Bluetooth-Telefonie & Gesundheitsmonitor
+gid://shopify/Product/15493870551425	ok	Ladestation für Haarschneidemaschinen
+gid://shopify/Product/15500988580225	ok	Wireless Ladestation
+gid://shopify/Product/15500989661569	ok	Magnetisches kabelloses Ladegerät fürs Auto
+gid://shopify/Product/15518549148033	ok	Smartwatch mit Fernbedienung für Sport & Kamera
+gid://shopify/Product/15518617338241	ok	Echtleder Armband für Smartwatch
+gid://shopify/Product/16612786241927	ok	Metallarmband für Smartwatch
+gid://shopify/Product/16612790501767	ok	Smartwatch-Armband aus Harz
