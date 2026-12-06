@@ -1999,3 +1999,6 @@ gid://shopify/Product/15499595186561	ok	3-Port Ladestation mit LED-Lampe
 gid://shopify/Product/15500486672769	ok	Elektrischer Rasierer
 gid://shopify/Product/16741398741383	ok	USB-LED-Lampe mit Touch-Steuerung
 gid://shopify/Product/16741632082311	ok	LED-Blumen-Nachtlicht im Blumentopf
+gid://shopify/Product/15479513416065	nicht-versendbar	Solar Powerbank Holzmaserung mit LED-Licht
+gid://shopify/Product/15479513809281	nicht-versendbar	Kabellose Powerbank mit Magnet und Ständer
+gid://shopify/Product/15479634362753	nicht-versendbar	Smart AA Ladegerät mit 8 Lithium-Akkus
