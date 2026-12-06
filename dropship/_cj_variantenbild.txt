@@ -10497,3 +10497,5 @@ gid://shopify/Product/15497455436161	zugeordnet	51	Prinzessinnen-Schuhe mit Perl
 gid://shopify/Product/15497455534465	zugeordnet	36	Freizeitschuhe High-Top für Jungen
 gid://shopify/Product/15497456222593	zugeordnet	30	Kinder Stiefeletten Kurz
 gid://shopify/Product/15497456386433	zugeordnet	30	Atmungsaktive Mesh-Kinderschuhe mit weicher Sohle
+gid://shopify/Product/15489102938497	zugeordnet	5	Lockere Damen-Tunika
+gid://shopify/Product/15489103200641	zugeordnet	12	Rüschen-Kleid · Damen
