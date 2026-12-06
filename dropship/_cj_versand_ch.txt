@@ -2089,3 +2089,13 @@ gid://shopify/Product/16612786241927	ok	Metallarmband für Smartwatch
 gid://shopify/Product/16612790501767	ok	Smartwatch-Armband aus Harz
 gid://shopify/Product/15433464217985	ok	RGB-Kopfhörerständer mit E-Sports-Rhythmusbeleuchtung
 gid://shopify/Product/15449481740673	ok	Elektrischer Rasierer mit Trimmer
+gid://shopify/Product/15454499963265	ok	Automatische Infrarot-LED-Streifenbeleuchtung
+gid://shopify/Product/15481712411009	nicht-versendbar	Mini Powerbank PD20W mit Kabel
+gid://shopify/Product/15481712771457	nicht-versendbar	Super Fast Charge Powerbank
+gid://shopify/Product/15481712836993	nicht-versendbar	Magnetischer Powerbank
+gid://shopify/Product/15495105773953	ok	Magnetische Schallzahnbürste mit USB-Ladung
+gid://shopify/Product/15495137362305	ok	Mini Handventilator mit Sprühbefeuchtung & Powerbank
+gid://shopify/Product/15503259468161	ok	Bluetooth-Lautsprecher mit Wecker und Radio
+gid://shopify/Product/15504081453441	ok	USB Fusselrasierer
+gid://shopify/Product/16638319853959	ok	Doppelspirale LED-Nachtlicht
+gid://shopify/Product/16638827561351	ok	Sternenhimmel-Projektor für Auto-Interieur
