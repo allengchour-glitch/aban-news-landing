@@ -168,6 +168,17 @@ bekommt von Anfang an eine Umlenkung des Standardpfads (`*_TMP_DIR`), nicht erst
 zuerst nach verschmutzten echten Dateien suchen (`ls -la` auf die Standardpfade), dann am Test zweifeln; (3) Mutationen an Bibliotheksdateien brauchen eine Kopie des Lib-Ordners (Dateien einzeln
 verlinken, nur die mutierte als Kopie) — sonst bleibt der Schutz in der Lib ungeprüft.
 
+## Fehlerbehandlung ist keine Weisse Liste; Schutzschichten einzeln beweisen (06.12.2026, Groq-Gegenlesung)
+
+- **«Erkannte Fehler zählen» lässt jeden künftigen Fehler still durch.** `groq_text.mjs` zählte nur 429-Tageslimit und 401/403/404/5xx als Ausfall; ein «400 organization_restricted» setzte nie einen Merker, und die Importer zahlten weiter
+  CJ-Punkte für Produkte ohne Text. Richtig: **alles ausser Erfolg und bekanntem Limit ist ein Fehler**, und Unbekanntes wird erst durch WIEDERHOLUNG (Folgezähler je Schlüssel, Erfolg setzt zurück) zur Dauerstörung.
+- **Eine Sperre/Frist wird VOR jedem Versuch geprüft**, nicht am Ende der Schleife: ein `continue` umging die Frist, der Test mit abgestelltem `unlinkSync` fand die Endlosschleife.
+- **Redundante Schutzschichten (Zufallsname UND exklusives Anlegen) verstecken sich gegenseitig vor der Mutationsprobe.** Jede einzeln testbar machen (Zufallszahl festnageln) und prüfen, WAS die Funktion leisten soll
+  (der Eintrag steht in der Datei), nicht nur ihren Rückgabewert.
+- **Ein Mutations-Läufer zählt Absturz und Hänger als «erkannt» — aber nur, wenn die Mutante kompiliert (`--check` zuerst), und er verändert nur den Code VOR seiner eigenen Liste.**
+- **Test-Hermetik gilt für jede Datei, die ein Modul beim LADEN liest** (Konten-Karte) — auch in den Fällen «ohne Umlenkung»; fs-Aufzeichnungen müssen die umgelenkte Datei durchlassen.
+- **Eine Ampel, die nie wieder fragt, bleibt grün** (Schlüssel mit bekanntem Konto wurde nie neu geprüft): sie misst täglich neu, was sie behauptet.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).
