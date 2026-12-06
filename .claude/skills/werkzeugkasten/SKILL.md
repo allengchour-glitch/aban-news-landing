@@ -80,6 +80,7 @@ Einzeiler-Köder liess die Regel dreimal «0» melden, während der Anlassfall i
 | `automation/groq_text.mjs` | EINE Kette für alle Importer: Groq (3 Modelle × 2 Organisationen, Eimer-Beobachter, Reserve für die Jury) → Gemini gratis (nur mit `GEMINI_API_KEY_TEXT`) → DeepSeek → **Kimi k2.6** (bezahlt, Tagesdeckel USD 1.00, Boden USD 8) → Gemini bezahlt; `_modell` im Ergebnis, `kontingentFrei()` vor jeder CJ-Abfrage | Tests: `node automation/groq_text_{limit,reserve,zusatz,gemini,kimi}_test.mjs` (+ `groq_text_kimi_test.mjs --mutationen`) |
 | `automation/lib/zahlen_wache.mjs` | erfundene Zahlen im KI-Text (Quelle = Name + Features aus dem Prompt, Zehnerpotenzen erlaubt) | `node automation/zahlen_wache_test.mjs [--mutationen]` |
 | `automation/kimi_text_ampel.py` | Tagesstand der Kimi-Ausgaben (Zeile «KIMI-TEXT:» im Aufseher) | `python3 automation/kimi_text_ampel.py --zeile \| --selbsttest` |
+| `automation/groq_schluessel_status.mjs` + `automation/lib/groq_org_karte.mjs` | wie viele Groq-KONTEN hinter den Schlüsseln stecken (413-Probe an `gpt-oss-safeguard-20b`, kostet kein Kontingent), ungültige Schlüssel, Konten-Karte `/tmp/groq_org_karte.json` (Zeile «GROQ-SCHLÜSSEL:» im Aufseher). ⚠️ Mehrere Konten gegen Limits verbietet die Groq-AUP — Ziel ist der Tarif «Developer», nie mehr Konten | `node automation/groq_schluessel_status.mjs --zeile \| --probe [--alle] \| --selbsttest` · `node automation/groq_text_schluessel_test.mjs [--mutationen]` |
 
 ## Recherche
 

@@ -2,7 +2,7 @@
 //   node automation/groq_text_schluessel_test.mjs                 (Exit 0 = ok, 1 = Fehler)
 //   node automation/groq_text_schluessel_test.mjs --mutationen    jede Schutzbedingung einzeln ausbauen (Kopie in /tmp mit Symlinks): der Test MUSS dann rot werden
 // Gemessen am 06.12.: fünf Schlüssel, aber nur ZWEI Groq-Organisationen (1, 2, 4, 5 teilen einen Zähler, 3 ist die zweite). Ein Limit gilt je Organisation — mehr Kontingent bringen nur Schlüssel aus
-// ANDEREN Konten. Geprüft wird: Plätze 6–20 (GROQ_API_KEY6 …, Alias GROQ_API_KEY_6 …) und GROQ_API_KEYS_EXTRA (Komma/Semikolon/Leerzeichen/Zeilen) werden benutzt, sobald die Organisationen davor am
+// ANDEREN Konten (⚠️ die Groq-AUP verbietet weitere Konten gegen die Limits — der Code kann es, die Sitzung lädt nicht dazu ein; sauber ist der Tarif «Developer»). Geprüft wird: Plätze 6–20 (GROQ_API_KEY6 …, Alias GROQ_API_KEY_6 …) und GROQ_API_KEYS_EXTRA (Komma/Semikolon/Leerzeichen/Zeilen) werden benutzt, sobald die Organisationen davor am
 // Limit sind; ihre Organisation lernt der Code aus dem ersten 429-Text (zwei Zusatzschlüssel desselben Kontos kosten nur einen Versuch je Modell); GROQ_ORG_GRUPPEN kennt Plätze über 5; der Reserve-Platz
 // (qwen für die Bild-Jury) ist wählbar; derselbe Schlüssel auf zwei Plätzen zählt einmal; Plätze über 20 gibt es nur über GROQ_API_KEYS_EXTRA; Schlüssel gelangen nie in die Ausgabe.
 // Jeder Fall läuft in einem eigenen Prozess mit sauberer Umgebung (Dateien in einem Wegwerf-Ordner), `fetch` ist eine Attrappe.

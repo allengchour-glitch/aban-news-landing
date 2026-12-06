@@ -162,6 +162,12 @@ Standardpfad per Umgebungsvariable in einen Wegwerf-Ordner (`KIMI_TMP_DIR`), auc
 `ls -la` auf die echten Dateien — sie dürfen nicht existieren. Dazu: ein Guthaben-Endpunkt, der hinkt, ist kein Kostenzähler (Ausgaben aus `usage` lokal summieren), und ein Test, der nur
 Muster im Quelltext prüft, wird still rot, wenn jemand den Code umformt — in eine regelmässig laufende Kette aufnehmen.
 
+**Zweiter Fall am selben Tag (Konten-Karte, `GROQ_TMP_DIR`):** die Mutation «Schreib-Schutz ausgebaut» schrieb Attrappen-Einträge (`k1`, `k3`) in die ECHTE `/tmp/groq_org_karte.json`; der
+nächste Mutationslauf blieb deshalb GRÜN, weil die Einträge schon dastanden und der Code nichts mehr schreiben musste — **ein Zustand von vorher ist keine Prüfung.** Folgen: (1) jede NEUE Datei
+bekommt von Anfang an eine Umlenkung des Standardpfads (`*_TMP_DIR`), nicht erst nach dem ersten Vorfall; (2) wenn eine Mutation, die vorher erkannt wurde, plötzlich «nicht erkannt» meldet,
+zuerst nach verschmutzten echten Dateien suchen (`ls -la` auf die Standardpfade), dann am Test zweifeln; (3) Mutationen an Bibliotheksdateien brauchen eine Kopie des Lib-Ordners (Dateien einzeln
+verlinken, nur die mutierte als Kopie) — sonst bleibt der Schutz in der Lib ungeprüft.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

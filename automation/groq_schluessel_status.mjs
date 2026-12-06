@@ -2,7 +2,9 @@
 // groq_schluessel_status.mjs — wie viele Groq-KONTEN stecken hinter den Schlüsseln? (06.12.2026, Betreiber «habe doch mehrere groq api»)
 //
 // Befund: Ein Limit gilt je ORGANISATION (= Groq-Konto) und Modell, nicht je Schlüssel. GEMESSEN 06.12.: fünf Schlüssel = zwei Konten (1, 2, 4, 5 teilen einen Zähler, 3 ist das zweite) —
-// mehr Kontingent bringen nur Schlüssel aus ANDEREN Konten. Dieses Werkzeug stellt das fest, OHNE Kontingent zu verbrauchen:
+// mehr Kontingent bringen nur Schlüssel aus ANDEREN Konten. ⚠️ ABER: Groqs Acceptable Use Policy (console.groq.com/docs/legal/ai-policy, 15.10.2025) verbietet, Limits «by registering multiple
+// accounts or orchestrating usage between multiple organizations» zu umgehen; das Services Agreement §7 erlaubt die Sperre OHNE Vorwarnung. Der saubere Weg zu mehr Kontingent ist der Tarif
+// «Developer» (keine Grundgebühr, Abrechnung nach Verbrauch, gpt-oss-120b 0.33/0.71 USD je Mio. Tokens — 3–6× billiger als Kimi k2.6). Dieses Werkzeug stellt die Konten fest, OHNE Kontingent zu verbrauchen:
 //   Eine zu grosse Anfrage an ein Modell ausserhalb der Kette (Vorgabe openai/gpt-oss-safeguard-20b) wird mit HTTP 413 abgelehnt — «Request too large … in organization `org_…`».
 //   Gemessen: die Antwort nennt die Organisation, der Anfragezähler (x-ratelimit-remaining-requests) bleibt bei zwei Proben gleich, das Modell kommt in der Kette nicht vor.
 // Die Organisationen landen in der Konten-Karte (lib/groq_org_karte.mjs; nur Kennungen, nie Schlüssel), die groq_text.mjs beim Start liest — jeder Runner kennt die Konten sofort, und eine
@@ -20,10 +22,11 @@ const ZU_GROSS = 'wort '.repeat(14000);   // ≈ 20'000 Token — über dem Minu
 
 // ── reine Funktionen (ohne Umgebung und Netz; der Selbsttest läuft nur auf diesen) ─────────────────────────────────────────────────────────────────────────────────────────────
 // plaetze: [{ platz, key }] · karte: karteLesen() · kennungVon(key) · gruppeVon(key) → Vorgabe-Gruppe oder null · gibt den Plan der Konten zurück
-export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null) {
+export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null, jetzt = Date.now()) {
   const eintraege = plaetze.map(({ platz, key }) => {
     const kennung = kennungVon(key);
-    return { platz, kennung, org: karte.orgs[kennung] || null, ungueltig: kennung in karte.ungueltig, gruppe: gruppeVon(key) };
+    // «nichtAnwendbar»: die Probe wurde angenommen statt abgelehnt (Limit höher als die Probe — typisch ein bezahlter Tarif); geprueft liegt dann bewusst ~24 h in der Zukunft (keine stündliche Probe auf Kosten)
+    return { platz, kennung, org: karte.orgs[kennung] || null, ungueltig: kennung in karte.ungueltig, gruppe: gruppeVon(key), nichtAnwendbar: (karte.geprueft[kennung] || 0) > jetzt };
   });
   const konten = new Map();      // Organisation → Plätze
   for (const e of eintraege) if (e.org && !e.ungueltig) konten.set(e.org, [...(konten.get(e.org) || []), e.platz]);
@@ -34,19 +37,21 @@ export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null) {
     const a = bekannt[i], b = bekannt[j];
     if (a.gruppe && b.gruppe && (a.gruppe === b.gruppe) !== (a.org === b.org)) { widerlegt = true; break; }
   }
-  return { eintraege, konten: [...konten.values()], ungeprueft: eintraege.filter(e => !e.org && !e.ungueltig).map(e => e.platz), ungueltig: eintraege.filter(e => e.ungueltig).map(e => e.platz), widerlegt };
+  return { eintraege, konten: [...konten.values()], ungeprueft: eintraege.filter(e => !e.org && !e.ungueltig && !e.nichtAnwendbar).map(e => e.platz), ungueltig: eintraege.filter(e => e.ungueltig).map(e => e.platz),
+    nichtAnwendbar: eintraege.filter(e => !e.org && !e.ungueltig && e.nichtAnwendbar).map(e => e.platz), widerlegt };
 }
 
 export function zeileAus(p) {
   if (!p.eintraege.length) return 'GROQ-SCHLÜSSEL: keiner gesetzt — die Textkette beginnt bei Gemini gratis/DeepSeek/Kimi';
   const n = p.eintraege.length, k = p.konten.length;
-  let t = `${n} ${n === 1 ? 'Schlüssel' : 'Schlüssel'} = ${k} ${k === 1 ? 'Konto' : 'Konten'}`;
+  let t = `${n} Schlüssel = ${k} ${k === 1 ? 'Konto' : 'Konten'}`;
   if (k) t += ` (Plätze ${p.konten.map(pl => pl.join(',')).join(' | ')})`;
   if (p.ungeprueft.length) t += ` + Platz ${p.ungeprueft.join(',')} noch ungeprüft`;
+  if (p.nichtAnwendbar.length) t += ` + Platz ${p.nichtAnwendbar.join(',')} Konto nicht lesbar (hohes Limit = bezahlter Tarif?)`;
   const teile = [t];
   if (p.ungueltig.length) teile.unshift(`Platz ${p.ungueltig.join(',')} ungültig (401/403) — Schlüssel ersetzen`);
   if (p.widerlegt) teile.push('Gruppen-Vorgabe widerlegt (die Karte gilt, der Code läuft ohne Vorgabe)');
-  else if (!p.ungueltig.length && !p.ungeprueft.length && n > k) teile.push('mehr Kontingent nur mit Schlüsseln aus anderen Konten');
+  else if (k > 1) teile.push('mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
   return (p.ungueltig.length ? '⚠️ ' : '') + 'GROQ-SCHLÜSSEL: ' + teile.join(' · ');
 }
 
@@ -55,7 +60,7 @@ export function probeAuswerten(status, text) {
   const org = orgAusText(text);
   if ((status === 413 || status === 429) && org) return { org, ungueltig: false, fehler: null };
   if (status === 401 || status === 403) return { org: null, ungueltig: true, fehler: null };
-  if (status === 200) return { org: null, ungueltig: false, fehler: 'Probe-Modell nahm die grosse Anfrage an (zählt Kontingent) — kein Ergebnis' };
+  if (status === 200) return { org: null, ungueltig: false, angenommen: true, fehler: 'Probe-Modell nahm die grosse Anfrage an (zählt Kontingent) — kein Ergebnis' };
   if (status === 404) return { org: null, ungueltig: false, fehler: `Probe-Modell ${PROBE_MODELL} nicht verfügbar` };
   return { org: null, ungueltig: false, fehler: `HTTP ${status} ohne Organisation` };
 }
@@ -88,7 +93,7 @@ export async function fragenUndMerken({ plaetze, kennungVon, kartenDatei }, welc
   for (const { platz, key } of plaetze) {
     if (!welche.includes(platz)) continue;
     const k = kennungVon(key), r = await probe(key, fetchFn);
-    aenderung.geprueft[k] = Date.now();
+    aenderung.geprueft[k] = r.angenommen ? Date.now() + 23 * 3600e3 : Date.now();   // angenommene Probe (zählt Kontingent/kostet): frühestens in ~24 h wieder
     if (r.org) { aenderung.orgs[k] = r.org; aenderung.gueltig.push(k); }
     else if (r.ungueltig) aenderung.ungueltig[k] = Date.now();
     berichte.push({ platz, org: r.org ? r.org.slice(0, 8) + '…' + r.org.slice(-4) : null, ungueltig: r.ungueltig, fehler: r.fehler });
@@ -129,15 +134,21 @@ async function selbsttest() {
   const p = (orgs, plaetze = P5, mehr = {}) => planBauen(plaetze, karte(orgs, mehr), kv, (k) => G[k] || null);
 
   // Plan und Zeile
-  pruefe('Zeile: fünf Schlüssel, zwei Konten', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A })), 'GROQ-SCHLÜSSEL: 5 Schlüssel = 2 Konten (Plätze 1,2,4,5 | 3) · mehr Kontingent nur mit Schlüsseln aus anderen Konten');
-  pruefe('Zeile: drei Konten durch Zusatzschlüssel 6', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A, idk6: C }, [...P5, { platz: 6, key: 'k6' }])), 'GROQ-SCHLÜSSEL: 6 Schlüssel = 3 Konten (Plätze 1,2,4,5 | 3 | 6) · mehr Kontingent nur mit Schlüsseln aus anderen Konten');
+  pruefe('Zeile: fünf Schlüssel, zwei Konten', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A })), 'GROQ-SCHLÜSSEL: 5 Schlüssel = 2 Konten (Plätze 1,2,4,5 | 3) · mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
+  pruefe('Zeile: drei Konten durch Zusatzschlüssel 6', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A, idk6: C }, [...P5, { platz: 6, key: 'k6' }])), 'GROQ-SCHLÜSSEL: 6 Schlüssel = 3 Konten (Plätze 1,2,4,5 | 3 | 6) · mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
   pruefe('Zeile: Karte leer → alles ungeprüft', zeileAus(p({})), 'GROQ-SCHLÜSSEL: 5 Schlüssel = 0 Konten + Platz 1,2,3,4,5 noch ungeprüft');
-  pruefe('Zeile: ein Platz ungeprüft', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A }, P5)), 'GROQ-SCHLÜSSEL: 5 Schlüssel = 2 Konten (Plätze 1,2,4 | 3) + Platz 5 noch ungeprüft');
+  pruefe('Zeile: ein Platz ungeprüft', zeileAus(p({ idk1: A, idk2: A, idk3: B, idk4: A }, P5)), 'GROQ-SCHLÜSSEL: 5 Schlüssel = 2 Konten (Plätze 1,2,4 | 3) + Platz 5 noch ungeprüft · mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
   const pu = p({ idk1: A, idk2: A, idk3: B, idk5: A }, P5, { ungueltig: { idk4: 1 } });
   pruefe('Zeile: ungültiger Schlüssel → ⚠️ und Ersatzhinweis, zählt nicht als Konto-Platz', zeileAus(pu).startsWith('⚠️ GROQ-SCHLÜSSEL: Platz 4 ungültig (401/403) — Schlüssel ersetzen · 5 Schlüssel = 2 Konten (Plätze 1,2,5 | 3)'), true);
   // Schlüssel, dessen Konto früher bekannt war und der inzwischen widerrufen ist (Konto noch in der Karte, aber «ungültig»): zählt nicht mehr zum Konto
   const pw = p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A }, P5, { ungueltig: { idk4: 1 } });
   pruefe('Widerrufener Schlüssel mit bekanntem Konto zählt nicht zu dessen Plätzen', [pw.konten, pw.ungueltig], [[[1, 2, 5], [3]], [4]]);
+  // Probe angenommen statt abgelehnt (bezahlter Tarif: das Limit liegt über der Probe): «geprueft» steht bewusst in der Zukunft → nicht «ungeprüft», nicht stündlich neu fragen
+  const fern = Date.now() + 20 * 3600e3;
+  const pa = p({ idk3: B }, P5, { geprueft: { idk1: fern, idk2: fern, idk4: fern, idk5: fern } });
+  pruefe('Angenommene Probe: Plätze 1,2,4,5 «Konto nicht lesbar», nicht «ungeprüft»', [pa.nichtAnwendbar, pa.ungeprueft], [[1, 2, 4, 5], []]);
+  pruefe('Zeile: nicht lesbare Konten genannt', zeileAus(pa).startsWith('GROQ-SCHLÜSSEL: 5 Schlüssel = 1 Konto (Plätze 3) + Platz 1,2,4,5 Konto nicht lesbar (hohes Limit = bezahlter Tarif?)'), true);
+  pruefe('zuFragen: angenommene Probe wird nicht stündlich wiederholt', zuFragen(pa, karte({ idk3: B }, { geprueft: { idk1: fern, idk2: fern, idk4: fern, idk5: fern } })), []);
   pruefe('Zeile: kein Schlüssel', zeileAus(planBauen([], leer, kv)).startsWith('GROQ-SCHLÜSSEL: keiner gesetzt'), true);
   pruefe('Zeile: ein einziger Schlüssel = 1 Konto (Einzahl)', zeileAus(planBauen([{ platz: 1, key: 'k1' }], karte({ idk1: A }), kv)), 'GROQ-SCHLÜSSEL: 1 Schlüssel = 1 Konto (Plätze 1)');
   // Widerlegte Vorgabe: Schlüssel 2 liegt in einem anderen Konto als 1 (Vorgabe sagt: gleiche Gruppe)
@@ -153,7 +164,7 @@ async function selbsttest() {
   pruefe('429 (Tageslimit leer) mit Organisation = gültig + Konto', probeAuswerten(429, org).org, 'org_01abcXYZ');
   pruefe('401 = ungültig', probeAuswerten(401, '{"error":{"message":"Invalid API Key"}}'), { org: null, ungueltig: true, fehler: null });
   pruefe('403 = ungültig', probeAuswerten(403, '').ungueltig, true);
-  pruefe('200 = Probe unbrauchbar (zählt Kontingent), kein Konto — auch wenn der Text eine Organisation nennt', [probeAuswerten(200, '').org, probeAuswerten(200, org).org, /zählt Kontingent/.test(probeAuswerten(200, '').fehler)], [null, null, true]);
+  pruefe('200 = Probe unbrauchbar (zählt Kontingent), kein Konto — auch wenn der Text eine Organisation nennt', [probeAuswerten(200, '').org, probeAuswerten(200, org).org, /zählt Kontingent/.test(probeAuswerten(200, '').fehler), probeAuswerten(200, '').angenommen], [null, null, true, true]);
   pruefe('404 = Probe-Modell weg, Schlüssel nicht als ungültig gewertet', [probeAuswerten(404, '').ungueltig, /nicht verfügbar/.test(probeAuswerten(404, '').fehler)], [false, true]);
   pruefe('413 OHNE Organisation = keine Aussage', [probeAuswerten(413, 'Request too large').org, probeAuswerten(413, 'Request too large').fehler], [null, 'HTTP 413 ohne Organisation']);
   pruefe('500 = keine Aussage, nicht ungültig', probeAuswerten(500, 'boom').ungueltig, false);
@@ -192,6 +203,10 @@ async function selbsttest() {
   await fragenUndMerken({ plaetze: [{ platz: 2, key: 'kBAD' }], kennungVon: sidEcht, kartenDatei: datei }, [2], gueltigAb);
   const k2 = karteLesen(datei);
   pruefe('Lauf: Schlüssel wieder gültig → «ungültig» gestrichen, Konto eingetragen', [sidEcht('kBAD') in k2.ungueltig, k2.orgs[sidEcht('kBAD')]], [false, 'org_01abcXYZ']);
+  const angenommen = async () => ({ status: 200, text: async () => '{"choices":[]}' });
+  await fragenUndMerken({ plaetze: [{ platz: 4, key: 'kBEZAHLT' }], kennungVon: sidEcht, kartenDatei: datei }, [4], angenommen);
+  const k3 = karteLesen(datei);
+  pruefe('Lauf: angenommene Probe → geprüft ≈ 23 h in der Zukunft, kein Konto, nicht ungültig', [k3.geprueft[sidEcht('kBEZAHLT')] > Date.now() + 22 * 3600e3, sidEcht('kBEZAHLT') in k3.orgs, sidEcht('kBEZAHLT') in k3.ungueltig], [true, false, false]);
   fs.rmSync(dir, { recursive: true, force: true });
 
   console.log(fehler ? `❌ ${fehler} von ${n} Prüfungen fehlgeschlagen` : `SELBSTTEST OK (groq_schluessel_status, ${n} Prüfungen)`);

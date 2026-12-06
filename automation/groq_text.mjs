@@ -21,7 +21,10 @@ import { karteLesen, karteMischen } from './lib/groq_org_karte.mjs';
 // 06.12.2026 MEHR SCHLÜSSEL (Betreiber «habe doch mehrere groq api»): Plätze 1–5 wie bisher (GROQ_API_KEY, …2, …3 [Alias GROQ_API_KEY_3], …4, …5), dazu GROQ_API_KEY6 … GROQ_API_KEY20
 // (der Platz ist die Zahl; Alias GROQ_API_KEY_6 …) und die Sammelvariable GROQ_API_KEYS_EXTRA (Schlüssel durch Komma, Semikolon, Leerzeichen oder Zeilenumbruch getrennt; Plätze 21, 22, …).
 // ⚠️ Ein Limit gilt je ORGANISATION (= Groq-Konto) und Modell, nicht je Schlüssel (GEMESSEN 06.12.: Schlüssel 1, 2, 4, 5 teilen EINEN Zähler, 3 ist die zweite Organisation) — nur Schlüssel
-// aus ANDEREN Groq-Konten bringen mehr Kontingent; weitere Schlüssel desselben Kontos kosten nur Anfragen. Die Organisation eines Zusatzschlüssels lernt der Code aus dem ersten 429-Text
+// aus ANDEREN Groq-Konten bringen mehr Kontingent; weitere Schlüssel desselben Kontos kosten nur Anfragen. ⚠️⚠️ Groqs Acceptable Use Policy (console.groq.com/docs/legal/ai-policy) verbietet,
+// Limits «by registering multiple accounts or orchestrating usage between multiple organizations» zu umgehen, und das Services Agreement §7 erlaubt die Sperre ohne Vorwarnung — NICHT dazu
+// einladen, weitere Konten anzulegen. Der saubere Weg ist der Tarif «Developer» (nach Verbrauch, keine Grundgebühr, Spend-Limit); die Plätze 6–20/EXTRA sind für Schlüssel innerhalb DERSELBEN
+// Organisation oder eines bezahlten Kontos gedacht. Die Organisation eines Zusatzschlüssels lernt der Code aus dem ersten 429-Text
 // (orgLernen: höchstens ein verlorener Versuch je Schlüssel, Modell und Prozess); GROQ_ORG_GRUPPEN («1,2,4,5|3|6|7,8», Zahlen = Plätze) sagt Gruppen vorab, auch für Plätze über 5.
 const envKey = (n) => (process.env[n] || '').trim();
 const PLAETZE = [envKey('GROQ_API_KEY'), envKey('GROQ_API_KEY2'), envKey('GROQ_API_KEY3') || envKey('GROQ_API_KEY_3'), envKey('GROQ_API_KEY4'), envKey('GROQ_API_KEY5')];
