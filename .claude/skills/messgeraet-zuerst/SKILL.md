@@ -136,6 +136,14 @@ Gesamtheit (14 Suchbegriffe, 665 Produkte) fand 9 weitere Geräte ohne Hinweis (
 Gegenfälle aus dem Bestand (Nagellampe, UV-Schutz, «Ozonmenge», «Ozonschicht», «beständig gegen UV-Desinfektion»); die Gegenfälle zeigte erst der Trockenlauf, darum die Liste der geplanten
 Änderungen vor dem Scharfschalten lesen. Bei Ersatz-Tabellen ist «Stelle fehlt» nach einer ENTFERNUNG der Erfolg des Erstlaufs: den Zielzustand prüfen, nicht die Fundstelle.
 
+## Wortschatz und Fremdbestand messen, bevor ein Wächter sperrt (06.12.2026)
+
+Ein Wächter, der auf den Status einer Fremdquelle hin SPERRT, braucht vorab zwei Messungen: (1) **alle vorkommenden Status-Werte der ganzen Grundgesamtheit** — bei Printful nicht nur `in_stock`, sondern auch
+`stocked_on_demand` (Druck auf Bestellung, immer lieferbar); das globale Feld `in_stock` ist dort False und bei «nur US» True, ein Wächter «nur `in_stock` zählt» hätte jede POD-Variante gesperrt. Unbekannter Status =
+«unklar» = nie schreiben. (2) **wer das Feld, das er schreiben will, selbst pflegt:** der Bestand der Printful-Varianten liegt an einem Fremdlager, das nur der Dienst beschreibt (Sync 9999/0) — der Schreibtest an einem
+Entwurf zeigte «location could not be found», bevor ein Kunde betroffen war. Schreibpfade immer zuerst an Entwurfsprodukten UND gegen einen Nachbau mit Fehlereinspritzung prüfen (inkl. «Rückweg scheitert»).
+Zwei Wächter am selben Zustand rufen EINE Urteilsfunktion (`pod_lager_wache.bewerte`, auch von `lagerstand_hygiene` benutzt). Vollständig: `GEDAECHTNIS-JOURNAL.md` 06.12. 🧵.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).
