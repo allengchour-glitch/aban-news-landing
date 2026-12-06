@@ -36,7 +36,7 @@ Ein Tor gilt nur, wenn Ausführung «erledigt» UND der unabhängige Prüfer «b
 - [ ] T11: Google-Ads-Ziel «YouTube channel subscriptions» ist nicht mehr primär, «Kauf» bleibt primär (zurückgelesen)
     PRUEFUNG: python3 -c "import json;x=json.load(open('dropship/alle-aufgaben-0612/eigene_ergebnisse.json')).get('youtube_ziel');print('TOR-OK' if x and x.get('status') in ('erledigt','belegt_abgelehnt') else 'OFFEN '+str(x and x.get('status')))"
     ERWARTET: TOR-OK
-- [ ] T12: Zoho sendet als info@luxestyle.ch (Selbstmail an dieselbe Adresse, im Gesendet-Ordner zurückgelesen)
+- [ ] T12: Zoho sendet als info@luxestyle.ch (echte Fortura-Mail, im Gesendet-Ordner zurückgelesen)
     PRUEFUNG: python3 -c "import json;x=json.load(open('dropship/alle-aufgaben-0612/eigene_ergebnisse.json')).get('zoho_selbsttest');print('TOR-OK' if x and x.get('status') in ('erledigt','belegt_abgelehnt') else 'OFFEN '+str(x and x.get('status')))"
     ERWARTET: TOR-OK
 - [ ] T13: Stunden-Routine (Keepalive) ist an oder die Ablehnung ist belegt

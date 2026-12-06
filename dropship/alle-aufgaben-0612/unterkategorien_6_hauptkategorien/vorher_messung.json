@@ -1,0 +1,678 @@
+{
+ "kategorien": {
+  "auto-kfz-zubehoer": {
+   "aktiv": 513,
+   "ohne": 140,
+   "anteil_ohne": 0.273,
+   "je_kind": {
+    "autowaesche-reinigung": 24,
+    "auto-aussen-dekor-licht": 20,
+    "autositzbezuege-auflagen": 31,
+    "auto-schluessel-etuis": 26,
+    "auto-diebstahlschutz-sicherheit": 11,
+    "auto-organizer-ablagen": 31,
+    "auto-karosserie-wetterschutz": 10,
+    "auto-kissen-stuetzen": 57,
+    "auto-diagnose-messgeraete": 5,
+    "autopflege-politur-lack": 15,
+    "auto-reparatur-karosseriewerkzeug": 2,
+    "motorrad-zubehoer-teile": 1,
+    "velo-radsport": 3,
+    "starthilfe-batterie-wandler": 5,
+    "auto-interieur-zierteile": 22,
+    "auto-duft-luft": 7,
+    "auto-komfort-reise": 5,
+    "lenkradbezuege": 74,
+    "motorrad-taschen-gepaeck": 1,
+    "auto-multimedia-navi": 8,
+    "dashcams-rueckfahrkameras": 12,
+    "auto-ladegeraete": 3
+   },
+   "woerter": [
+    [
+     "radsocken",
+     5
+    ],
+    [
+     "nackenkissen",
+     4
+    ],
+    [
+     "lordosenstütze",
+     4
+    ],
+    [
+     "lendenstütze",
+     4
+    ],
+    [
+     "schlüsselhülle",
+     4
+    ],
+    [
+     "memory",
+     3
+    ],
+    [
+     "sitzkissen",
+     3
+    ],
+    [
+     "alcantara",
+     3
+    ],
+    [
+     "rückenstütze",
+     2
+    ],
+    [
+     "streifen",
+     2
+    ],
+    [
+     "tragbarer",
+     2
+    ],
+    [
+     "babys",
+     2
+    ],
+    [
+     "waschbar",
+     2
+    ],
+    [
+     "memory-schaum",
+     2
+    ],
+    [
+     "nacken-",
+     2
+    ],
+    [
+     "kopfstütze",
+     2
+    ],
+    [
+     "kabelloser",
+     2
+    ],
+    [
+     "kindersitz",
+     2
+    ],
+    [
+     "kindersitze",
+     2
+    ],
+    [
+     "zuhause",
+     2
+    ],
+    [
+     "rückbank",
+     2
+    ],
+    [
+     "hochdruckreiniger-pistole",
+     2
+    ],
+    [
+     "tragbare",
+     2
+    ],
+    [
+     "hunde",
+     2
+    ],
+    [
+     "wasserdicht",
+     2
+    ]
+   ],
+   "koll_ohne": {
+    "auto-zubehoer": 140,
+    "auto-halterungen": 140,
+    "bestseller-unter-50": 123,
+    "neu-eingetroffen": 61,
+    "sub-baby-kids": 20,
+    "lendenstuetzen-rueckenkissen": 14,
+    "baby-ausstattung": 12,
+    "baby-kinderwagen-unterwegs": 12,
+    "kinderwagen-kindersitz-zubehoer": 11,
+    "sub-haustier": 8,
+    "tier-auto": 7,
+    "hochdruckreiniger-schaumkanonen": 7,
+    "gps-tracker-ortung": 7,
+    "haustier-hunde": 6,
+    "💎-premium-ab-chf-80": 5,
+    "accessoires": 5,
+    "socken-strumpfe": 5,
+    "ft-fanartikel": 5,
+    "blitzversand-schweiz": 5,
+    "neu": 5,
+    "elektronik-nach-anschluss": 4,
+    "handy-zubehoer": 3,
+    "baby-kleinkind": 3,
+    "bluetooth-geraete": 3,
+    "gadgets": 3,
+    "elektronik-gadgets": 3,
+    "trends-gadgets": 3,
+    "elektronik-technik": 3,
+    "elektronik-computer": 3,
+    "schluessel-taschenanhaenger": 2,
+    "schmuck-zubehoer-gruppe": 2,
+    "handwerkzeug": 2,
+    "wandbilder-poster": 2,
+    "baby-schlafen-kuscheln": 2,
+    "wohnen-aufbewahrung": 2,
+    "ordnung-aufbewahrung": 2,
+    "decken-plaids": 2,
+    "winter-kaelte": 2,
+    "beauty-tools": 2,
+    "sub-massage": 2
+   },
+   "titel": "Auto & Motorrad",
+   "handle": "auto-kfz-zubehoer",
+   "kinder": [
+    "lenkradbezuege",
+    "autositzbezuege-auflagen",
+    "auto-kissen-stuetzen",
+    "auto-organizer-ablagen",
+    "auto-interieur-zierteile",
+    "auto-duft-luft",
+    "auto-komfort-reise",
+    "auto-aussen-dekor-licht",
+    "auto-karosserie-wetterschutz",
+    "auto-schluessel-etuis",
+    "auto-diebstahlschutz-sicherheit",
+    "dashcams-rueckfahrkameras",
+    "auto-multimedia-navi",
+    "starthilfe-batterie-wandler",
+    "auto-diagnose-messgeraete",
+    "auto-ladegeraete",
+    "autowaesche-reinigung",
+    "autopflege-politur-lack",
+    "auto-reparatur-karosseriewerkzeug",
+    "reifen-luftpumpen",
+    "motorrad-taschen-gepaeck",
+    "motorrad-helme-bekleidung",
+    "motorrad-zubehoer-teile",
+    "e-scooter-e-bike-zubehoer",
+    "velo-radsport"
+   ],
+   "sekunden": 8.1,
+   "gross": [],
+   "kandidaten": []
+  },
+  "gaming": {
+   "aktiv": 374,
+   "ohne": 122,
+   "anteil_ohne": 0.326,
+   "je_kind": {
+    "gaming-controller": 147,
+    "konsolen-zubehoer": 134,
+    "retro-handheld": 29,
+    "pc-gaming": 17,
+    "trends-gadgets": 1
+   },
+   "woerter": [
+    [
+     "gamepad",
+     54
+    ],
+    [
+     "bluetooth",
+     20
+    ],
+    [
+     "wireless",
+     14
+    ],
+    [
+     "kabelloses",
+     12
+    ],
+    [
+     "bluetooth-gamepad",
+     9
+    ],
+    [
+     "vibration",
+     9
+    ],
+    [
+     "kabelloser",
+     8
+    ],
+    [
+     "android",
+     7
+    ],
+    [
+     "gaming",
+     7
+    ],
+    [
+     "mechanische",
+     6
+    ],
+    [
+     "smartphones",
+     6
+    ],
+    [
+     "switch",
+     6
+    ],
+    [
+     "tastatur",
+     5
+    ],
+    [
+     "mobile",
+     5
+    ],
+    [
+     "smartphone",
+     5
+    ],
+    [
+     "drahtloses",
+     4
+    ],
+    [
+     "handle",
+     4
+    ],
+    [
+     "tasten",
+     3
+    ],
+    [
+     "diverse",
+     3
+    ],
+    [
+     "universal",
+     3
+    ],
+    [
+     "joystick",
+     3
+    ],
+    [
+     "mobilgeräte",
+     2
+    ],
+    [
+     "type-c",
+     2
+    ],
+    [
+     "mobiles",
+     2
+    ],
+    [
+     "konsole",
+     2
+    ]
+   ],
+   "koll_ohne": {
+    "gaming-zubehor": 122,
+    "xbox": 117,
+    "pc-komponenten": 110,
+    "bestseller-unter-50": 105,
+    "gamepads-controller": 94,
+    "neu-eingetroffen": 73,
+    "elektronik-nach-anschluss": 60,
+    "controller-bluetooth-kabellos": 51,
+    "bluetooth-geraete": 50,
+    "controller-handy-mobile": 29,
+    "controller-konsole-pc": 22,
+    "usb-c-anschluss": 17,
+    "elektronik-technik": 12,
+    "💎-premium-ab-chf-80": 11,
+    "nintendo-switch": 10,
+    "tastatur-maus": 10,
+    "pc-homeoffice": 9,
+    "computer-zubehoer": 9,
+    "gaming-maeuse": 8,
+    "playstation": 7,
+    "tastaturen": 7,
+    "handy-zubehoer": 6,
+    "hype-2026": 5,
+    "tastenkappen": 4,
+    "tastaturen-sets": 4,
+    "geschenke-unter-30": 3,
+    "laptop-tablet-zubehoer": 3,
+    "tastaturen-kabellos": 3,
+    "spielzeug-fahrzeuge": 3,
+    "tastaturen-gaming": 3,
+    "computer-maeuse": 3,
+    "wlan-geraete": 3,
+    "mengenrabatt-ab-2-stueck": 2,
+    "mengenrabatt-ab-3-stueck": 2,
+    "maeuse-kabellos": 2,
+    "querbeet": 1,
+    "konsolen-zubehoer-ladestationen": 1,
+    "drohnen-zubehoer-fpv": 1,
+    "drohnen-zubehoer-dji": 1,
+    "aux-klinke-anschluss": 1
+   },
+   "titel": "Gaming & Gadgets",
+   "handle": "gaming",
+   "kinder": [
+    "gaming-controller",
+    "pc-gaming",
+    "retro-handheld",
+    "konsolen-zubehoer",
+    "trends-gadgets"
+   ],
+   "sekunden": 7.4,
+   "gross": [],
+   "kandidaten": [
+    {
+     "handle": "gamepads-controller",
+     "titel": "Gamepads & Controller",
+     "luecke": 94,
+     "gesamt": 193,
+     "im_eltern": 0.95
+    },
+    {
+     "handle": "controller-bluetooth-kabellos",
+     "titel": "Kabellos & Bluetooth",
+     "luecke": 51,
+     "gesamt": 109,
+     "im_eltern": 0.97
+    },
+    {
+     "handle": "controller-handy-mobile",
+     "titel": "Für Handy & Tablet",
+     "luecke": 29,
+     "gesamt": 63,
+     "im_eltern": 0.94
+    },
+    {
+     "handle": "controller-konsole-pc",
+     "titel": "Für PS, Xbox, Switch & PC",
+     "luecke": 22,
+     "gesamt": 46,
+     "im_eltern": 0.98
+    }
+   ]
+  },
+  "uhren": {
+   "aktiv": 2974,
+   "ohne": 1153,
+   "anteil_ohne": 0.388,
+   "je_kind": {
+    "uhren-herren": 916,
+    "uhrenarmbaender": 152,
+    "smartwatches-wearables": 607,
+    "uhren-damen": 128,
+    "chronographen-automatik": 152
+   },
+   "woerter": [
+    [
+     "quarzuhr",
+     159
+    ],
+    [
+     "armbanduhr",
+     118
+    ],
+    [
+     "sportuhr",
+     99
+    ],
+    [
+     "wasserdichte",
+     96
+    ],
+    [
+     "quarz-uhr",
+     48
+    ],
+    [
+     "mechanische",
+     43
+    ],
+    [
+     "lederarmband",
+     42
+    ],
+    [
+     "zifferblatt",
+     41
+    ],
+    [
+     "kalender",
+     40
+    ],
+    [
+     "wasserdicht",
+     37
+    ],
+    [
+     "quarz-armbanduhr",
+     33
+    ],
+    [
+     "armband",
+     29
+    ],
+    [
+     "business",
+     26
+    ],
+    [
+     "holzarmbanduhr",
+     26
+    ],
+    [
+     "taschenuhr",
+     24
+    ],
+    [
+     "watch",
+     23
+    ],
+    [
+     "sportliche",
+     22
+    ],
+    [
+     "edelstahl",
+     22
+    ],
+    [
+     "männer",
+     22
+    ],
+    [
+     "quarzwerk",
+     21
+    ],
+    [
+     "stahlband",
+     20
+    ],
+    [
+     "grossem",
+     20
+    ],
+    [
+     "männliche",
+     20
+    ],
+    [
+     "holz-armbanduhr",
+     19
+    ],
+    [
+     "kalenderfunktion",
+     17
+    ]
+   ],
+   "koll_ohne": {
+    "sub-uhren": 1137,
+    "bestseller-unter-50": 1024,
+    "herrenuhren-schmuck": 775,
+    "geschenke-unter-30": 595,
+    "neu-eingetroffen": 406,
+    "gadgets": 176,
+    "elektronik-gadgets": 176,
+    "elektronik-technik": 176,
+    "elektronik-computer": 176,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 78,
+    "uhrenarmbaender-smartwatch": 72,
+    "holzuhren": 72,
+    "lederwaren": 51,
+    "retro-vintage": 46,
+    "smartwatches": 46,
+    "💎-premium-ab-chf-80": 39,
+    "mengenrabatt-ab-2-stueck": 34,
+    "bluetooth-geraete": 34,
+    "elektronik-nach-anschluss": 34,
+    "fitness-tracker-smartbands": 21,
+    "armbaender-metall-edelstahl": 20,
+    "sub-baby-kids": 14,
+    "armbaender-leder": 14,
+    "wandern-trekking": 12,
+    "geschenke-unter-50-franken": 12,
+    "sets-bundles": 11,
+    "ersatzteile-zubehoer": 10,
+    "mengenrabatt-ab-3-stueck": 9,
+    "armbaender-silikon": 9,
+    "uhren-auswahl": 9,
+    "trends-gadgets": 8,
+    "smartwatches-anruf": 8,
+    "tracker-herzfrequenz": 8,
+    "premium-geschenke": 7,
+    "🎁-geschenke-bis-chf-30": 7,
+    "gravur-personalisiert": 7,
+    "nachhaltig-eco": 7,
+    "portemonnaie": 7,
+    "geschenke-fuer-ihn": 7,
+    "smartwatches-gps": 6
+   },
+   "titel": "Uhren",
+   "handle": "uhren",
+   "kinder": [
+    "smartwatches-wearables",
+    "uhren-herren",
+    "uhren-damen",
+    "uhrenarmbaender",
+    "chronographen-automatik"
+   ],
+   "sekunden": 39.0,
+   "gross": [],
+   "kandidaten": [
+    {
+     "handle": "uhrenarmbaender-smartwatch",
+     "titel": "Uhrenarmbänder & Smartwatch-Armbänder",
+     "luecke": 72,
+     "gesamt": 248,
+     "im_eltern": 0.97
+    },
+    {
+     "handle": "holzuhren",
+     "titel": "Holzuhren",
+     "luecke": 72,
+     "gesamt": 101,
+     "im_eltern": 0.98
+    },
+    {
+     "handle": "smartwatches",
+     "titel": "Smartwatches",
+     "luecke": 46,
+     "gesamt": 592,
+     "im_eltern": 0.98
+    },
+    {
+     "handle": "armbaender-metall-edelstahl",
+     "titel": "Metall- & Edelstahlarmbänder",
+     "luecke": 20,
+     "gesamt": 56,
+     "im_eltern": 0.96
+    }
+   ]
+  },
+  "kueche-kochen": {
+   "aktiv": 1420,
+   "ohne": 0,
+   "anteil_ohne": 0.0,
+   "je_kind": {
+    "sub-kueche": 1067,
+    "kuechenhelfer-vorrat": 701,
+    "siebe-muehlen-messhilfen": 80,
+    "kuechenwaagen-feinwaagen": 17,
+    "waagen": 17,
+    "vorratsdosen": 86,
+    "pfannen-woks": 109,
+    "kochen-grillen-backen": 341,
+    "schneiden-reiben-schaelen": 112,
+    "mixer-entsafter-zerkleinerer": 107,
+    "haushaltsgeraete": 74,
+    "kuechengeraete-alle": 378,
+    "backformen-backbleche": 83,
+    "wasserkocher-kaffeemaschinen": 76,
+    "schneidebretter-bretter": 87,
+    "kuechen-organizer": 156,
+    "messerschaerfer": 24,
+    "kuechengadgets": 77,
+    "toepfe-kochgeschirr-sets": 72,
+    "kochutensilien-sets": 86,
+    "reiskocher-dampfgarer": 30,
+    "kuechengeraete-weitere": 41,
+    "nudel-eis-snackmaschinen": 28,
+    "kuechenformen-tortendeko": 59,
+    "kuechengeraete-zubehoer": 22,
+    "grillpfannen-elektrogrills": 18,
+    "waffeleisen-sandwichmaker-toaster": 26,
+    "fritteusen-kochfelder-oefen": 24
+   },
+   "woerter": [],
+   "koll_ohne": {},
+   "titel": "Küche",
+   "handle": "kueche-kochen",
+   "kinder": [
+    "kochen-grillen-backen",
+    "pfannen-woks",
+    "toepfe-kochgeschirr-sets",
+    "backformen-backbleche",
+    "kuechenformen-tortendeko",
+    "grillpfannen-elektrogrills",
+    "sub-kueche",
+    "kuechenhelfer-vorrat",
+    "schneidebretter-bretter",
+    "schneiden-reiben-schaelen",
+    "kochutensilien-sets",
+    "siebe-muehlen-messhilfen",
+    "kuechengadgets",
+    "kuechen-organizer",
+    "vorratsdosen",
+    "kuechenwaagen-feinwaagen",
+    "waagen",
+    "kuechengeraete-alle",
+    "mixer-entsafter-zerkleinerer",
+    "wasserkocher-kaffeemaschinen",
+    "fritteusen-kochfelder-oefen",
+    "reiskocher-dampfgarer",
+    "waffeleisen-sandwichmaker-toaster",
+    "nudel-eis-snackmaschinen",
+    "kuechengeraete-weitere",
+    "kuechengeraete-zubehoer",
+    "messerschaerfer",
+    "haushaltsgeraete"
+   ],
+   "sekunden": 14.1,
+   "gross": [
+    "sub-kueche"
+   ],
+   "kandidaten": []
+  }
+ },
+ "gemessen": "2026-12-06T22:55:32Z"
+}

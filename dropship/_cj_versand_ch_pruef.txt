@@ -14960,3 +14960,9 @@ mannlicher-leder-clutch-mit-zahlencode-schloss-617100	2508261016201617300	16	11.
 punktierter-anzugjacke-fur-herren-615300	2606080545441615900	16	11.80	ok	landeseite
 manner-leder-geldborse-mit-anti-diebstahl-funk-609600	2508111258131609800	16	6.48	ok	landeseite
 frische-erhaltende-lunchbox-mit-deckel-610600	2607151029291611400	16	8.26	ok	landeseite
+titan-schneidebrett-mit-griff-611800	2607151124251612900	16	16.09	ok	landeseite
+retro-weste-fur-herren-600600	2606061102201601200	16	12.36	ok	landeseite
+dicker-kochtopf-fur-induktionsherde-631400	2607151048061632100	16	23.38	ok	landeseite
+herren-rfid-leder-geldborse-mit-anti-diebstahl-625300	2508110614371625600	16	6.01	ok	landeseite
+fahrzeug-tracker-604900	2607150908361605900	7	5.64	ok	landeseite
+winterjacke-im-chinesischen-retro-stil-637300	2606060616391638000	16	18.40	ok	landeseite

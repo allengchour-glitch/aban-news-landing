@@ -16,9 +16,17 @@
   "beleg": "Dependabot-PR #3358 (231 Dateien, Workflows) per PATCH state=closed geschlossen, Rückweg state=open"
  },
  "zoho_selbsttest": {
-  "status": "offen"
+  "status": "erledigt",
+  "zeit": "2026-12-06T22:54Z",
+  "beleg": "Echte Fortura-Mail (Punkt «fortura» + Bazar-Frage) über ZohoMail_reply_to_mail als info@luxestyle.ch gesendet, im Gesendet-Ordner zurückgelesen: Absender nur die Adresse, An rpapini@fortura.ch, Cc info@fortura.ch, Text wortgleich, kein Bounce bis 22:55 UTC. Zoho-ID 1796597657236001200. Wiedervorlage 09.12. 10:00 UTC (send_later)."
  },
  "klickliste": {
   "status": "offen"
+ },
+ "fortura_mail": {
+  "status": "erledigt",
+  "zeit": "2026-12-06T22:54:16Z",
+  "server_code": "000",
+  "neue_fortura_mail_seit_30_10": "automatische Rechnung 1051158 (02.11.), keine Frage"
  }
 }
