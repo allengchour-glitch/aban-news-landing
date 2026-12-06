@@ -14533,3 +14533,6 @@ wei-er-tierspitzen-mini-rock-638800	2606230121341639600	16	7.43	ok	landeseite
 isolierter-sportbecher-619000	2606130551321619700	16	11.31	ok	landeseite
 vintage-holzarmbanduhr-fur-junge-manner-618600	2607141502251619400	7	8.10	ok	landeseite
 herz-armketten-set-616700	2607150307171617300	16	4.58	ok	landeseite
+drohne-mit-3-kameras-und-optischer-flusssteuer-379520	1767126792407625728	0	-	KEINE CH-Option → DRAFT	landeseite
+kamera-drohne-mit-hindernisvermeidung-055360	1766700059019718656	0	-	KEINE CH-Option → DRAFT	landeseite
+kamera-drohne-mit-fernbedienung-478656	1752945681565753344	0	-	KEINE CH-Option → DRAFT	landeseite
