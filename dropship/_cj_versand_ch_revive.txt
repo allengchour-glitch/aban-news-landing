@@ -1070,3 +1070,8 @@
 15452707619201	keine-linie	e88pro-bildschirm-steuerung-doppelt-strom-837634
 15455004590465	keine-linie	drohne-mit-doppelkamera-435712
 15455004623233	keine-linie	s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408
+15455004688769	keine-linie	faltbare-hd-drohne-mit-hinderniserkennung-692992
+15455004787073	keine-linie	hd-quadcopter-mit-fernsteuerung-hindernisverme-355840
+15455004819841	keine-linie	flugroboter-mit-hindernisvermeidung-973632
+15455004852609	keine-linie	rollendes-kamera-drohne-fur-kinder-555712
+15455004918145	keine-linie	kinder-drohne-mit-doppelfoto-hochflug-712960
