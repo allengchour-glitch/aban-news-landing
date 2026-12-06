@@ -97,12 +97,15 @@ def modul_aus_quelle(quelle, name, pfad):
 
 
 def quelle_ohne(pfad, muster):
-    """Quelltext ohne GENAU eine Zeile, die muster trifft (sonst Abbruch: der Köder wäre sonst keiner)."""
+    """Quelltext ohne die EINE Zeile, die muster trifft. Mehr als eine Zeile → Abbruch (mehrdeutiger Köder). Fehlt die Zeile schon
+    (jemand hat die Etikette entfernt), kommt der Quelltext unverändert zurück — dann schlagen die Verhaltensprüfungen unten an,
+    nicht erst dieser Aufbau."""
     z = open(pfad, encoding="utf-8").read().split("\n")
     treffer = [i for i, t in enumerate(z) if re.search(muster, t)]
-    if len(treffer) != 1:
-        raise SystemExit(f"KÖDER-FEHLER: {len(treffer)} Zeilen für {muster!r} in {os.path.basename(pfad)} (erwartet genau 1)")
-    del z[treffer[0]]
+    if len(treffer) > 1:
+        raise SystemExit(f"KÖDER-FEHLER: {len(treffer)} Zeilen für {muster!r} in {os.path.basename(pfad)} (erwartet höchstens 1)")
+    if treffer:
+        del z[treffer[0]]
     return "\n".join(z)
 
 
@@ -156,6 +159,14 @@ try:
     r, s, n = lauf(neu.gql, [antwort(100, data=DATA)])
     pruefe("tiefer Eimer: Daten kommen unverändert zurück", r, DATA)
     pruefe("KÖDER snippet ohne nachlauf-Zeile: die Wartepflicht-Prüfung schlägt AUS (kein Schlaf)", lauf(ohne.gql, [antwort(100, data=DATA)])[1] == [9.0], False)
+    # Rückfall: fehlt das Modul eimer_etikette (z. B. in einer halben Kopie), läuft der Schreiber wie bisher — ohne Absturz, ohne Schlaf
+    echt_modul = sys.modules.get("eimer_etikette")
+    sys.modules["eimer_etikette"] = None                    # «import halted» → ImportError → no-op-Rückfall im Skript
+    try:
+        ruck = modul_aus_quelle(open(PFAD, encoding="utf-8").read(), "snippet_rueckfall", PFAD)
+    finally:
+        sys.modules["eimer_etikette"] = echt_modul
+    pruefe("Rückfall ohne eimer_etikette: kein Absturz, Daten unverändert, kein Schlaf", lauf(ruck.gql, [antwort(100, data=DATA)]), (DATA, [], 1))
     r, s, n = lauf(neu.gql, [antwort(0, errors=[{"message": "Throttled"}])] * 6)
     pruefe("dauerhaft gedrosselt: weiter lauter Abbruch (6 Versuche, kein Etikette-Schlaf)", (r, n, s), ("Ausnahme:RuntimeError", 6, [2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
     # die Fassung davor ist wirklich die Fassung davor (nur wenn die Sicherung im Repo liegt)
