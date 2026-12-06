@@ -2057,3 +2057,14 @@ gid://shopify/Product/15449129681281	ok	HD Mini Sportkamera
 gid://shopify/Product/15449401917825	ok	Kabelloses 6-in-1 Ladegerät
 gid://shopify/Product/15481692291457	ok	Sternenhimmel Projektor mit Musik und App
 gid://shopify/Product/15481712509313	nicht-versendbar	Ultradünne magnetische Powerbank mit Schnellladekabel
+gid://shopify/Product/15497454158209	ok	Greenlink USB-C Ladekabel für Android
+gid://shopify/Product/15497464480129	ok	Gesichts- und Hals-Massagegerät
+gid://shopify/Product/15497471787393	ok	Kabelloses Aluminium-Ladegerät
+gid://shopify/Product/15517321625985	ok	Mini-Stereo-Lautsprecher für Laptop & Desktop
+gid://shopify/Product/15517322183041	ok	Kabelloser Stereo-Lautsprecher Holzoptik
+gid://shopify/Product/16615782482311	ok	LED-Nachtlicht Highland Cow
+gid://shopify/Product/16615782908295	ok	LED-Lichtstreifen für TV-Hintergrundbeleuchtung
+gid://shopify/Product/15449129812353	ok	W02 Outdoor-Sportkamera 1080p
+gid://shopify/Product/15449427116417	ok	Ewige Rose mit LED-Licht
+gid://shopify/Product/15479398433153	ok	Externer Controller-Akku mit Schnellladefunktion
+gid://shopify/Product/15479421305217	ok	Retro Bluetooth-Lautsprecher mit Plattenspieler-Design
