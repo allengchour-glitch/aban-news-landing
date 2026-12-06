@@ -8,7 +8,7 @@ Arbeitsgebiet ist der **CJ-Dropship-Import für den Shopify-Shop LuxeStyle CH**.
 > `GEDAECHTNIS-JOURNAL.md`** — dort NEUE Lehren eintragen (oben), hier nur die Einzeile im Index unten.
 > Suche über alles: `python3 tools/gedaechtnis.py "stichwort"`. Parallel-Sessions: `SHARED-MEMORY.md`.
 
-## 📌 Aktueller Stand (22.10.2026, 18:00 UTC) — was JETZT gilt (ältere Zeilen tragen ihr eigenes Datum)
+## 📌 Aktueller Stand (06.12.2026, 23:30 UTC) — was JETZT gilt (ältere Zeilen tragen ihr eigenes Datum)
 - **▶️ GRIND AN, 4 Runner seit 24.11.2026 20:23 UTC (Betreiber «grinde mehr produkten»):** `_GRIND_RUNNER_ZAHL` = 4, `_GRIND_PAUSE_BIS` = 0. Engpass sind die CJ-Tagespunkte (~149k, Reset 00:00 UTC), nicht die Runner — am 24.11. war das Budget um ~20:00 leer (Import = 22 % der Aufrufe, Rest Wächter/Bestellungen/Kosten-Backfill). Gemessen: 430 neue Produkte am 23.11., 179 am 24.11.
 - **🛒 Google-Kanal gehört dem GMC-SCHAUFENSTER (27.11.2026):** Die Abwahlen der App autopilot2 kommen von Actions `gmc-schaufenster` (nur auf origin/main, täglich ~12–15 UTC per schedule; `automation/gmc_schaufenster.mjs`, Manifest `dropship/gmc_schaufenster_manifest.jsonl`). Budget 78'000 Varianten, Merchant-Quote 150'000; Betreiber-Freigaben 28.10. «aber zuerst merchant fix» + «dauerfreigabe ja». Doku `origin/main:dropship/GMC-SCHAUFENSTER-2810.md`. **NICHT zurückholen** — alle Rückholer (google_kanal_luecke, _schliessen, _nachziehen, gfeed_restore) fragen `google_sperrliste.schaufenster_filtern()` (fail-closed Exit 3, Deckel 300) und laufen im Aufseher nur noch als Trockenlauf; zurück nur über `PHASE=aufnehmen` des Schaufensters. Neuware legt `cj_publish.mjs` (PUBS) auf Google, das Schaufenster stutzt am selben Tag. Ampel «SCHAUFENSTER: …» (`schaufenster_ampel.py`). Code-Änderungen dort nur per PR nach main (Betreiber merged).
 - **🗣️ ANTWORTEN KURZ (Betreiber 24.11. «weniger details wie codex» — stand nur im Archiv und fehlte deshalb beim Sitzungsstart):** Meldung = Ergebnis + was ER tun muss, **höchstens 3 kurze Zeilen** (verschärft 06.12., wörtlich «mache alles autonom workflow besser automatisieren, will keine details lesen»), keine Herleitung, keine ID-/Zahlenkolonnen; Belege gehören ins Journal/den Bericht, nicht in den Chat. Gilt auch bei «Ultracode» und nach Workflows. **Was ohne ihn geht, macht die Sitzung und meldet es höchstens als EINEN Satz; Eingänge, bei denen er nichts tun muss (CJ-Mails, Wächter, Erinnerungen), werden gelesen, abgearbeitet und im Journal vermerkt, NICHT gemeldet.** Sein Schritt = Menüpfad/Link + Einfüge-Text in 2–3 Zeilen. Am 06.12. fragte er «warum kann das codex und du nicht» (Auslöser unklar).
@@ -19,7 +19,7 @@ Arbeitsgebiet ist der **CJ-Dropship-Import für den Shopify-Shop LuxeStyle CH**.
 - **💳 Zahllink-Dauerauftrag (Betreiber 11.10.):** Wartet eine CJ-Bestellung auf Zahlung, erstellt die Sitzung den Zahllink direkt und legt ihn vor — der Betreiber zahlt nur. Stand + Regel: `dropship/ZAHLUNG-LINKS-MERKEN.md`. 13.10.: LX1023/1025/1026 bezahlt (API UNSHIPPED), kein Zahllink offen.
 - **🗓️ 12-TAGE-PLAN «Webseite pimpen» ABGESCHLOSSEN 12.10.2026 (Bilanz `dropship/WEBSEITE-12-TAGE-BILANZ.md`, Messgerät `tools/webseite_bilanz.py`):** Nachfolger «Kauf-Strecke» 13.–24.10. (§6 im Bericht) — JEDE Verbesserungsrunde nimmt den Punkt des Tages daraus (messen → ändern → nachmessen → abhaken). Hausregeln gelten weiter.
 - **🔁 DAUERANWEISUNG 05.10. (Betreiber «merke alles für zukünftige selbständige verbesserung … da immer mehr produkten kommen»):** jede behobene Klasse = Regel + Wächter im Aufseher, der auch NEUE Importe erfasst; Betreiber-Befunde (Clarity, Audits) in `dropship/CLARITY-BEFUNDE-*.md` sammeln und Zeile für Zeile abarbeiten. Gratis-Werkzeuge seit 05.10.: Google Search Console + Bing Webmaster (verifiziert, Sitemaps eingereicht), Ahrefs Webmaster Tools; Semrush gekündigt (Daten `dropship/semrush/`).
-- **🚀 01.10.2026 ~16:20 UTC: GROW-PLAN AKTIV + GRIND WIEDER AN** (Betreiber: «cj runner go … grow plan aktiv, nutze aus und pimpe die webseite fülle die leeren kategorien und neuheiten von cj sachen mit allem drum und dran»). Gemessen `shop.plan.displayName` = «Shopify» (= Grow, 300 GB lt. Betreiber). `_GRIND_RUNNER_ZAHL` = 4, **seit 06.10. = 3** (Betreiber «ja ich will»: ein Runner weniger für den stündlichen Lagerabgleich — «STAND: 3 CJ-Runner» ist also richtig; der Routine-Text sagt noch 4), `_GRIND_PAUSE_BIS` = 0; Runner ruhen nur im Vorrang-Fenster **00:00–01:30 UTC** (seit 06.10.; vorher 16:00 — gemessen: Punkte-Reset 00:00 UTC, Topf um 16:00 leer; `cj_vorrang_fenster.sh`, Wache `cj_reset_wache.py`). Speicher-Löschen A/B GESTOPPT (Fertig-Marken; bis dahin 6'526 Lieferantenbilder / 1,41 GB gelöscht). GROW-Zähler in der Ampel aus (`dropship/_grow_aktiv.txt`). 32 CJ-Suchaufträge (Saison Halloween/Herbst/Weihnachten/Winter + dünne Kollektionen) in `automation/cj_search_queue.txt`. **Die Zeilen unten zu «Grind PAUSIERT» / «Speicher voll bis 21.10.» sind damit überholt.**
+- **🚀 01.10.2026 ~16:20 UTC: GROW-PLAN AKTIV + GRIND WIEDER AN** (Betreiber: «cj runner go … grow plan aktiv, nutze aus und pimpe die webseite fülle die leeren kategorien und neuheiten von cj sachen mit allem drum und dran»). Gemessen `shop.plan.displayName` = «Shopify» (= Grow, 300 GB lt. Betreiber). `_GRIND_RUNNER_ZAHL` = 4 (**seit 24.11. wieder 4**, gemessen 06.12.; vom 06.10. bis dahin 3), `_GRIND_PAUSE_BIS` = 0; Runner ruhen nur im Vorrang-Fenster **00:00–01:30 UTC** (seit 06.10.; vorher 16:00 — gemessen: Punkte-Reset 00:00 UTC, Topf um 16:00 leer; `cj_vorrang_fenster.sh`, Wache `cj_reset_wache.py`). Speicher-Löschen A/B GESTOPPT (Fertig-Marken; bis dahin 6'526 Lieferantenbilder / 1,41 GB gelöscht). GROW-Zähler in der Ampel aus (`dropship/_grow_aktiv.txt`). 32 CJ-Suchaufträge (Saison Halloween/Herbst/Weihnachten/Winter + dünne Kollektionen) in `automation/cj_search_queue.txt`. **Die Zeilen unten zu «Grind PAUSIERT» / «Speicher voll bis 21.10.» sind damit überholt.**
 - **🔪 KEINE KLINGEN MEHR IM VERKAUF (16.09.).** CJ schickte #1017 aus Shanghai zurück:
   verbotener Artikel, keine Linie CN→CH — auch nicht für Küchenmesser. **207 Klingen gedraftet**,
   davon 95 mit einem Lieferanten-Urteil vom 04.09., das nie vollstreckt wurde. Kunde voll
@@ -28,8 +28,8 @@ Arbeitsgebiet ist der **CJ-Dropship-Import für den Shopify-Shop LuxeStyle CH**.
   `automation/klinge_ch_wache.py` (Voll-Export, KEINE Titel-Suche). **`freightCalculate` = «ok»
   widerlegt eine Kategorie NICHT** — für #1017 gab es eine Versandoption, das Paket ging raus
   und kam zurück. ✅ CJ-Dispute **SH2609221642351280900** («Product Returned», USD 25.54) am 22.09.
-  16:42 UTC vom Betreiber im Portal eröffnet, Status Pending — an der CJ-API bestätigt, Ampel misst
-  `getDisputeList`; Wallet 0.00 bis zur Auszahlung.
+  eröffnet und **GELÖST** (06.12. gemessen: `_cj_dispute_stand.json` fertig:true, Status 600, Erstattung USD 25.54);
+  offen bleibt LX1021 SH2610301526061308500 (Status 100); die Ampel misst `getDisputeList`.
 - **💾 Dateispeicher: Betreiber-Entscheid 21.09. «grow plan, in einer monat machen, brauche zuerst kunde»** → Grow-Plan ~21.10.2026, bis dahin bleibt der Speicher voll (gewollt); Ampel informiert statt ruft, Routine erinnert am 21.10. Kurs bestätigt: **zuerst Kunden.** **Neu 23.09.: «wen noch 3 verkäufe dann upgrade ich grow 300 gb»** → Ampel zählt `GROW: n/3` (fremde Kunden-IDs, bezahlt, ab 23.09. 16:00 UTC, `dropship/_grow_bedingung.txt`); bei 3/3 dem Betreiber melden.
 - **🤖 Seit 22.09. 07:02 UTC: Routine «Autonome Verbesserungsrunde» `trig_01XDyghjogoXy7aZ5MvJri1m` (alle 4 h, :25) feuert in die Cloud-Session** — misst, behebt EINE Klasse, pusht, meldet 3 Zeilen. Betreiber: «automation ki selbstständig starten». Daneben nur Wächter (Keepalive stündlich `trig_01Uy3z…`, Bestellwächter 2 h, Lagebeurteilung 2×/Tag). ⚠️ Nicht abschalten; Einwände in SHARED-MEMORY.md. **⚠️ GEMESSEN 01.12.2026: beide Routinen (Verbesserungsrunde UND Keepalive `trig_01Uy3z…`) stehen auf `enabled:false` seit 26.10. 16:42:47 UTC (beide im selben Moment, Verursacher unbekannt — nicht diese Sitzung); 01.12. 22:07 UTC auf Betreiber «mach alles du»: **Verbesserungsrunde wieder AN** (nächster Lauf 00:25 UTC); die Aktivierung des **Keepalive lehnte der Berechtigungsfilter ab → bleibt AUS** (nicht umgangen; Betreiber kann es in claude.ai unter Routinen einschalten). Engines laufen über den Autostart-Hook weiter («STAND: 4 CJ-Runner, Aufseher=1»).**
 - **🇱🇮 Liechtenstein FREIGEGEBEN 09.10. 22:40 UTC (Betreiber «ändere per api»):** Markt «Switzerland» = [CH, LI], eigene Zone «Liechtenstein» CHF 14.90 ohne Gratisversand (Testkorb LI 1 Option, CH unverändert 2); CJ nach LI 4 Linien ab USD 13.89, 15–60 Tage (CH 16 ab 8.66, 7–10). `liechtenstein_raus` aus dem Aufseher genommen, `cj_order_engine` rechnet Fracht + Adresse mit dem Lieferland. ✅ 10.10.: Rechtstexte + 9 Seiten auf CH+LI (inkl. FAGG 14 T Rücktritt für LI), Lieferzeit je Tarif CH 10–20 / LI 15–45 T (API `unstable`), Wächter `liefergebiet_text_wache.py` + `versand_transit_wache.py`.
@@ -43,28 +43,8 @@ Arbeitsgebiet ist der **CJ-Dropship-Import für den Shopify-Shop LuxeStyle CH**.
 - **⛔ B2B bleibt AUS** (Betreiber 15.09.: «b2b sein lassen wen kosten»). Gemessen: 0 Firmen,
   0 B2B-Kataloge, Plan Basic. Ersatz = Seite «Firmen & Vereine» mit Anfrageformular.
 
-## 📌 Stand vom 15.09.2026 (gekürzt — Volltext: Journal «📚 Index-Archiv: Stand 15.09.2026»)
-- **BigBuy ist zu Ende** (Abo 15.09. ausgelaufen, 0 aktive mit BigBuy-Merkmal). **⛔ Cowork-Punkt «Versandschwelle 45 → 50» ZURÜCKGEZOGEN** (automatischer 10-%-Rabatt ab 2 Artikeln).
-- **✅ Die sendende Routine «Drafts schreiben» ist weg** (sagte am 15.09. #1017 eine Rückerstattung zu, gegen den Entscheid vom 11.09.). ⚠️ Die Lehre bleibt: **jeden Kundenentwurf VOR dem Senden gegen den frischen Thread lesen** — ein Automat kann in der Zwischenzeit etwas zugesagt haben, und eine Zusage im Thread bindet uns.
-- **~~#1017/#1018 fahren~~ — FALSCH:** alle sieben Stationen lagen in China («Schweizer Post» war das Feld `lastMileCarrier`); #1017 kam zurück und ist erstattet.
-
-## 📌 Stand vom 14.09.2026 (gekürzt — Volltext im Journal)
-- **Branch `claude/luxestyle-status-tztnn1`**, offener Draft-PR #1608 nach `main`.
-- **Container startet ~stündlich neu** → zuerst `uptime`; unter 10 Min: `bash automation/engine_keepalive.sh`.
-  Stunden-Routine `trig_01Uy3zVefXbzCZn9Dr2qvkwh` ist die oberste Schicht (feuert nur in eine RUHENDE Session).
-  ⚠️ Die PC-Session hat sie schon dreimal abgeschaltet — zu Sessionbeginn `list_triggers` prüfen.
-- **Umgebungsvariablen erreichen die laufende Session erst mit einem späteren Container-Neustart** (gemessen 23.09.: Metricool-Token nach dem 5. Neustart) → nach jedem Neustart `env | grep -c NAME` messen; bis dahin Schlüssel im Chat.
-  urllib gegen Groq braucht einen User-Agent, sonst 403.
-- **Grind PAUSIERT** (Betreiber 14.09.: «jetzt auf Verkauf optimieren»); Dateispeicher 105 von 100 GB.
-  **Kurs bis auf Widerruf: Conversion, nicht Menge.**
-- **Trichter:** ~1'300 Sitzungen/30 T (77 % mobil), 12 Warenkorb-Zulagen, 1 Abschluss — Engpass ist Verkehr.
-  Google-Gratis-Einträge sind der einzige Kanal mit Verkäufen.
-- **CJ-Guthaben immer $0** → jede Bestellung braucht den Betreiber-Klick in der CJ-Konsole.
-- **Nur-Betreiber-Klicks:** `dropship/COWORK-BEFEHL.md` (Punkt 0 CJ-Dispute ✅ 22.09. erledigt, Punkt 1 BigBuy EUR 1'000,
-  Punkte C–H vom 22.09.: Bankangaben auf main, Meta-Datenzugang 05.10., Absender-E-Mail, Google-Feed, BigBuy-Frage, Entscheide).
-- **Vor Theme-Reparaturen IMMER die Live-Datei holen** — `theme_backup/` ist Vergangenheit.
-- **Startseite:** 18 Reihen à 8 im Karussell, 8 Wechsel-Reihen drehen täglich durch 25 Kataloge
-  (`automation/homepage_katalog_rotation.py`). ⚠️ grid+carousel_on_mobile rendert DOPPELT.
+## 📌 Stände 14./15.09.2026 + «Keepalive ausgedünnt» 25.08.2026 — ins Journal verschoben (06.12.2026)
+VERBATIM im Journal «📚 Index-Archiv: Stand-Blöcke vom 14./15.09.2026 und Keepalive ausgedünnt». Noch gültig und hier übernommen: Umgebungsvariablen + Live-Datei vor Theme-Reparatur (Kernfakten unten). Weiter gültig aus dem 15.09.: BigBuy ist zu Ende, die sendende Routine «Drafts schreiben» ist weg, **jeden Kundenentwurf VOR dem Senden gegen den frischen Thread lesen**.
 
 ## 🔥 DAUERAUFTRAG: Hype-Produkte recherchieren und die Startseite frisch halten
 **User 2026-08-12, wörtlich:** «informiere dich immer über neuste hype produkte und so und mache
@@ -248,6 +228,8 @@ die KAUFEN.** Mehr Produkte sind dabei Mittel, nicht Selbstzweck. Bei jeder Drop
 
 ## Kernfakten (Details im Runbook)
 - Shop: **LuxeStyle** (luxestyle.ch), Zugriff über `mcp__…__*`-Shopify-Tools.
+- **Umgebungsvariablen erreichen die laufende Session erst mit einem späteren Container-Neustart** (gemessen 23.09.: Metricool-Token nach dem 5. Neustart) → nach jedem Neustart `env | grep -c NAME` messen; bis dahin Schlüssel im Chat. urllib gegen Groq braucht einen User-Agent, sonst 403.
+- **Vor Theme-Reparaturen IMMER die Live-Datei holen** (Admin-API `theme.files`; `theme_backup/` ist Vergangenheit, `theme_bash` liest einen älteren Schnappschuss).
 - **💳 Zahlarten (User bestätigt 2026-07-10): Klarna UND TWINT FUNKTIONIEREN im Checkout** (+ Karten/
   PayPal/Apple Pay) — Rechnungskauf-Hebel ist also SCHON aktiv; in Trust-Kommunikation prominent nutzen
   («Kauf auf Rechnung mit Klarna · TWINT»), NICHT neu einrichten.
@@ -376,7 +358,7 @@ reese_synth/drum_synth/fx_synth + mixdown-Sidechain + Master). Freigegeben: luxe
 ## 🎵 TikTok-Stand + Browser-Bedienung (2026-08-18)
 **API-Weg (in Arbeit):** App **«luxe»** (developers.tiktok.com/app/7648584035840903189) ist die richtige
 von 3 Apps — «LuxeStyle Poster» ist das KURZDRAMA-Portal (/portal/drama/, Unternehmensverifizierung),
-NICHT nutzen. Produktions-Client-Key `awhvghmn5q2oh91i`; App seit 18.08. **in Review** (Login Kit +
+NICHT nutzen. Produktions-Client-Key `awhvghmn5q2oh91i`; App **ABGELEHNT** (Journal 31.08. 📵: Absage grundsätzlich; früher «seit 18.08. in Review», die Schritte «Nach Freigabe …» gelten nicht) (Login Kit +
 Content Posting API, Scopes user.info.basic/video.upload/video.publish, Redirect Desktop
 `http://localhost:8723/callback`). Bis zur Freigabe gibt der Login `unauthorized_client` — NICHT
 weiter probieren, auf die Mail warten (send_later-Check 21.08. gesetzt). ⚠️ `/tmp/tt_creds.env`
@@ -423,12 +405,6 @@ Ledger verhindern jede Wiederholung (plattformübergreifend). 29 ready in reels_
   **sortOrder=CREATED_DESC** → neue CJ-Importe erscheinen automatisch oben. Bestseller/Premium bleiben BEST_SELLING.
 - **Google-Scorecard CH = «Great»** (GEMESSEN Mail 29.09.: Versandkosten/Rückgabefrist/Rückgabekosten «Exceptional», HD-Bilder «Good», Bilder/Angebot «Incomplete», Lieferzeit fehlt ganz; Mail 30.09. = Scorecard DEUTSCHLAND «Good», alle 6 «Incomplete» — DE ist noch Feed-Land, Shop liefert nur CH → Betreiber-Klick: DE aus Feed-Ländern entfernen); einzige Lücke «Images per offer» →
   Fortura-Bild-Backfill arbeitet sie ab. Alt-kuratierte 1-Bild-Produkte (~500, keine Lieferanten-Quelle) = Rest.
-
-## ⏱️ Keepalive ausgedünnt (User-Ja, 25.08.2026)
-Zwei Stunden-Routinen feuerten versetzt = Session-Wake alle ~20–40 Min. Die durable Routine
-(`trig_01DBs…`, 2 h) gibt es nicht mehr (22.10.: `get_trigger` «resource not found»); die Umgebungs-Routine
-`trig_01Uy3zVefXbzCZn9Dr2qvkwh` läuft stündlich — spart ~30 % Routine-Turns, das
-idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 
 ## 💾 Der Container stellt beim Restart einen ALTEN Snapshot her (2026-08-25, 2×)
 Zweimal binnen zwei Stunden: uptime wenige Minuten, /tmp-Skripte weg, Repo «behind 167»,
@@ -482,7 +458,7 @@ Tick-Bericht an den Betreiber, sobald sie ein ⚠️ trägt.
   ein «Senden als»-Alias in Gmail wäre die Dauerlösung (Betreiber-Klick, COWORK-AUFTRAEGE). ✅ ÜBERHOLT 05.12.: Zoho-Konnektor `mcp__Zoho_Mail__ZohoMCP_*` liest das Postfach und sendet ALS info@ (Mail-Check zuerst Zoho, vor dem Senden den Thread lesen; Journal 05.12. 📬).
   Eingehende Mails an info@luxestyle.ch landen bereits in diesem Postfach (Judge.me, Kooperationen).
 
-## ⚠️ CJ-Grind-Plateau (Kurzfassung — Volltext: Journal 2026-07-30 ⚠️; Grind seit 14.09. PAUSIERT)
+## ⚠️ CJ-Grind-Plateau (Kurzfassung — Volltext: Journal 2026-07-30 ⚠️; Grind läuft seit 24.11. wieder, 4 Runner)
 Flacher Ledger ist meist KEIN Token-/Punkte-Problem: «Rings: total 0» ist der EIGENE Import-Zähler (alles schon im Ledger). Ursachen und Fixes: **DEPTH-Reset** (Basis `15+ROUND*3`, ROUND persistent in `/tmp/cj_<runner>_round`, Seed 6, Wrap >25); **`countryCode=EU`-Filter gibt CJ-weit total 0** — WAREHOUSE leer lassen, Bestand je vid über `product/stock/queryByVid` ist trotzdem echt (DE-Lager gemessen); **Strafschlaf 120 s statt 1800**; Runner **gestaffelt** (3 s), nie gleichzeitig (OAuth/getAccessToken-Drossel); **alle 27 GROUPS** in jeder Rotation (9 fehlten). Seit 21.09. laufen alle CJ-Aufrufe über `cj_takt` (1,8 s Startabstand).
 
 ## 📚 Jüngste Lehren (Index — Volltext im Journal)

@@ -23115,3 +23115,35 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 ## 📚 Index-Archiv: Verschiebe-Liste der CLAUDE.md-Einzeilen (Stand 06.12.2026, aus CLAUDE.md verschoben am 06.12.2026 ~15:00 UTC, Index über 70 KB)
 
 … Alle älteren Einzeilen (14.09.–22.10.2026, rund 600; dazu die sechs ältesten vom 01.12.2026 und die 🧼-, 🗂️-, 🔫-, 🔭-, 🎃-, 🎞️-, 💰-, 🎁-, 📬-, 📈-, 🔍-, 🧮-, 🗜️-, 🖼️-, 📨-, 🧭-, 🎯- und 🪙-Zeile vom 02.12., verschoben 02.12.; dazu die 🎁-Zeile (02.12. 22 UTC), die 🪙-Zeile (03.12. 00:20), die 🔁-Zeile (03.12. 04:25), die 🚀-Zeile (03.12.) und die 🪛-Zeile (03.12. 05:36) und die 🔬-Zeile (03.12. ~12:00, QA mit Offen-Liste, jetzt in der 🇫🇷-Zeile) und die 🎞️-Zeile (03.12. Reel-Vorrat/Takt) und die 🖼️-Zeile (03.12. 12:25 Hauptbild-Textprüfung für neue Produkte) und die 🇫🇷-Zeile (03.12. 14:26 FR-Warenkorb + Schublade, QA-Offen-Liste) und die 🧭-Zeile (03.12. 15:00 ChatGPT-Kanal nachgemessen), dazu die 📨-Zeile (03.12. 15:05), die 🔌-Zeile (03.12. 16:26) die ❓-Zeile (03.12. 17:00 FAQ-Runde 6) und die 🤖-Zeile (03.12. 17:50 KI-Wissensbasis + Ask-Wächter), alle verschoben 03.12., dazu die 🎨-Zeile 03.12. 21:25 «Status + Theme-Korrektur» und die 🔒-Zeile 03.12. «Sperre-Drift» sowie die 🪣-Zeile 04.12. «Eimer-Sonde», die 🪫-Zeile 03.12. «Groq-Vorsorge» und die 🕵️-Zeile 03.12. «Besucher-Echtheit» sowie die 🔁-Zeile 04.12. «SEO-Autopilot-Wiederholschleife» die 🧲-Zeile 04.12. «kunde holen», die 🔎-Zeile 04.12. «GSC-Schnappschuss» und die 🌐-Zeile 04.12. «Schaufenster-Stufe Nachfrage» sowie die 🤖-Zeile 04.12. «ChatGPT grösste Quelle» und die 🧥-Zeile 04.12. «Streetwear-Regal/Pinterest» am 04.12., die 🛒-Zeile 04.12. «1053 / CJ-Punkte-Topf» am 05.12., die 💍-Zeile 04.12. «Silber-Sets / Echtsilber gesperrt» am 05.12., die 🔌-Zeile 04.12. «Elektronik nach Anschluss» sowie die 🎧-Zeile 04.12. «Bluetooth-Geräte mit MP3 / Importer-Sitzungstext», die 📈-Zeile 05.12. «Index-Runde 5/7» die 🖼️-Zeile 05.12. «Promotional overlay» und die 🔎-Zeile 05.12. «SEO Elektronik/Geräte, Batch 1–7» sowie die 🧴-Zeile 05.12. «Text-KI leer» und die 📣-Zeile 05.12. «google ads pimp» sowie die 🔎-Zeile 05.12. «cj details» am 05.12., die 💶-Zeile 05.12. «uhr ja / 100 fr» und die 🔵-Zeile 05.12. «microsoft / verbinden alles», dazu die 🧾-Zeile 05.12. «spocket pro abo?» und die 🧠-Zeile 05.12. «#memory», dazu die 📬-Zeile 05.12. «zoho mail verbunden» und die 🟢-Zeile 05.12. «alle verbunden» und die 🕰️-Zeile 06.12. «Wachen brauchen Kontext» und die 📺-Zeile 06.12. «TikTok claude ads» und die 🏷️-Zeile 06.12. «Preis-Ausreisser» und die 🧯-Zeile 06.12. «Ozon-/UV-C-Geräte», die 🗓️-Zeile «offene Punkte abarbeiten» und die 🧵-Zeile «Printful XS» sowie die 🔬-Zeile «CJ-Bestandsprüfung» und die 🧠-Zeile «cj produkten farmen 2027 / Kimi-Reserve» am 06.12.) stehen VERBATIM im Journal, Abschnitte «📚 Index-Archiv» am Dateiende (die bisherige Verschiebe-Liste ebenfalls dort, 26.11.2026); das ⛔-Verbot vom 06.10. bleibt hier. CLAUDE.md muss unter ~70 KB bleiben → beim Überschreiten die ältesten Einzeilen VERBATIM ins Journal «📚 Index-Archiv» verschieben. Alle älteren Abschnitte (rund 380): `GEDAECHTNIS-JOURNAL.md` (Inhaltsverzeichnis oben). Suche über alles: `python3 tools/gedaechtnis.py "stichwort"`.
+
+
+## 📚 Index-Archiv: Stand-Blöcke vom 14./15.09.2026 und «Keepalive ausgedünnt» vom 25.08.2026 (aus CLAUDE.md verschoben am 06.12.2026 ~23:30 UTC wegen der 70-KB-Grenze, VERBATIM)
+
+## 📌 Stand vom 15.09.2026 (gekürzt — Volltext: Journal «📚 Index-Archiv: Stand 15.09.2026»)
+- **BigBuy ist zu Ende** (Abo 15.09. ausgelaufen, 0 aktive mit BigBuy-Merkmal). **⛔ Cowork-Punkt «Versandschwelle 45 → 50» ZURÜCKGEZOGEN** (automatischer 10-%-Rabatt ab 2 Artikeln).
+- **✅ Die sendende Routine «Drafts schreiben» ist weg** (sagte am 15.09. #1017 eine Rückerstattung zu, gegen den Entscheid vom 11.09.). ⚠️ Die Lehre bleibt: **jeden Kundenentwurf VOR dem Senden gegen den frischen Thread lesen** — ein Automat kann in der Zwischenzeit etwas zugesagt haben, und eine Zusage im Thread bindet uns.
+- **~~#1017/#1018 fahren~~ — FALSCH:** alle sieben Stationen lagen in China («Schweizer Post» war das Feld `lastMileCarrier`); #1017 kam zurück und ist erstattet.
+
+## 📌 Stand vom 14.09.2026 (gekürzt — Volltext im Journal)
+- **Branch `claude/luxestyle-status-tztnn1`**, offener Draft-PR #1608 nach `main`.
+- **Container startet ~stündlich neu** → zuerst `uptime`; unter 10 Min: `bash automation/engine_keepalive.sh`.
+  Stunden-Routine `trig_01Uy3zVefXbzCZn9Dr2qvkwh` ist die oberste Schicht (feuert nur in eine RUHENDE Session).
+  ⚠️ Die PC-Session hat sie schon dreimal abgeschaltet — zu Sessionbeginn `list_triggers` prüfen.
+- **Umgebungsvariablen erreichen die laufende Session erst mit einem späteren Container-Neustart** (gemessen 23.09.: Metricool-Token nach dem 5. Neustart) → nach jedem Neustart `env | grep -c NAME` messen; bis dahin Schlüssel im Chat.
+  urllib gegen Groq braucht einen User-Agent, sonst 403.
+- **Grind PAUSIERT** (Betreiber 14.09.: «jetzt auf Verkauf optimieren»); Dateispeicher 105 von 100 GB.
+  **Kurs bis auf Widerruf: Conversion, nicht Menge.**
+- **Trichter:** ~1'300 Sitzungen/30 T (77 % mobil), 12 Warenkorb-Zulagen, 1 Abschluss — Engpass ist Verkehr.
+  Google-Gratis-Einträge sind der einzige Kanal mit Verkäufen.
+- **CJ-Guthaben immer $0** → jede Bestellung braucht den Betreiber-Klick in der CJ-Konsole.
+- **Nur-Betreiber-Klicks:** `dropship/COWORK-BEFEHL.md` (Punkt 0 CJ-Dispute ✅ 22.09. erledigt, Punkt 1 BigBuy EUR 1'000,
+  Punkte C–H vom 22.09.: Bankangaben auf main, Meta-Datenzugang 05.10., Absender-E-Mail, Google-Feed, BigBuy-Frage, Entscheide).
+- **Vor Theme-Reparaturen IMMER die Live-Datei holen** — `theme_backup/` ist Vergangenheit.
+- **Startseite:** 18 Reihen à 8 im Karussell, 8 Wechsel-Reihen drehen täglich durch 25 Kataloge
+  (`automation/homepage_katalog_rotation.py`). ⚠️ grid+carousel_on_mobile rendert DOPPELT.
+
+## ⏱️ Keepalive ausgedünnt (User-Ja, 25.08.2026)
+Zwei Stunden-Routinen feuerten versetzt = Session-Wake alle ~20–40 Min. Die durable Routine
+(`trig_01DBs…`, 2 h) gibt es nicht mehr (22.10.: `get_trigger` «resource not found»); die Umgebungs-Routine
+`trig_01Uy3zVefXbzCZn9Dr2qvkwh` läuft stündlich — spart ~30 % Routine-Turns, das
+idempotente `engine_keepalive.sh` deckt weiterhin alles ab.

@@ -1,5 +1,5 @@
 {
- "stand": "06.12.2026 17:30 UTC",
+ "stand": "06.12.2026 23:10 UTC",
  "gruppen": [
   {
    "titel": "Heute",
@@ -59,25 +59,6 @@
      ],
      "einfuege": [],
      "danach": "Sitzung: Gmail-Suche from:etsy.com seit 06.12. (Zahlungsbestätigung, keine neue «WICHTIG»-Mail); Betreiber sieht «Amount due 0»."
-    },
-    {
-     "id": "pr3331",
-     "titel": "Google-Schaufenster (PR #3331) mergen",
-     "warum": "Ändert nur Regeldatei, Tests und Doku; wirkt erst nach «aufnehmen» (bis 196 Randprodukte verlassen den Google-Kanal, 87 mit Besuchen kommen zurück). **Ich habe den Zweig auf den Stand von main gebracht, die Prüfung «tests» ist grün und der Entwurf ist freigegeben; PR #3336 habe ich geschlossen (main hat den Fehler selbst behoben).** Es fehlt nur dein Merge, Frist 27.12.",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "schritte": [
-      "https://github.com/allengchour-glitch/aban-news-landing/pull/3331 öffnen und ganz nach unten scrollen.",
-      "«Merge pull request» antippen, dann «Confirm merge». (Die drei roten «Workers Builds …» sind auch auf main rot und gehören nicht dazu.)"
-     ],
-     "einfuege": [],
-     "danach": "Ich prüfe, dass der PR gemergt ist, die Aktion gmc-schaufenster erfolgreich läuft (höchstens 78'000 Varianten) und messe am 17.12. die Besuche der zurückgeholten Produkte.",
-     "links": [
-      {
-       "label": "PR #3331",
-       "url": "https://github.com/allengchour-glitch/aban-news-landing/pull/3331"
-      }
-     ]
     },
     {
      "id": "index_heute",
@@ -195,22 +176,6 @@
       }
      ],
      "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
-    },
-    {
-     "id": "youtube_conversion_primaer",
-     "titel": "Google Ads: YouTube-Abos nicht als Kauf zählen",
-     "warum": "Eine Aktion steht noch auf «primär» und verfälscht die Berichte (Klick 1 war nur halb erledigt).",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am PC (am Handy: Browser-Menü «Desktop-Website») https://ads.google.com/aw/conversions?__c=7198263241 öffnen; öffnet sich das Konto nicht direkt: https://ads.google.com und das Konto 719-826-3241 wählen.",
-      "Linkes Menü «Ziele» (in der Hilfe «Zielvorhaben») -> «Conversions» -> «Zusammenfassung».",
-      "In der Tabelle das Ziel mit der Aktion «YouTube channel subscriptions» suchen und «Ziel bearbeiten» (bzw. die Aktion antippen und «Einstellungen bearbeiten») wählen.",
-      "Bei «Optimierung der Conversion-Aktion» (älter «Ziel- und Aktionsoptimierung») von «Primär» auf «Sekundär (nur beobachten)» stellen, danach «Fertig» und «Speichern».",
-      "Kontrolle: in der Zusammenfassung zeigt «YouTube channel subscriptions» in der Spalte «Primäre Aktion» «Nein», «Kauf» weiterhin «Ja». «YouTube follow-on views» ist schon sekundär: nichts tun."
-     ],
-     "einfuege": [],
-     "danach": "google_ads_query FROM conversion_action: include_in_conversions_metric = false für 7704161997, «Kauf» (7840141331) bleibt true."
     },
     {
      "id": "gsc_antrag_geschenkkarten",
