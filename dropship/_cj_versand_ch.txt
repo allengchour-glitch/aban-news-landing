@@ -1932,3 +1932,18 @@ gid://shopify/Product/15522451882369	ok	Wasserdichte Smartwatch mit Schlafüberw
 gid://shopify/Product/15478469394817	ok	Smartwatch mit 1.4 Zoll HD-Display und Herzfrequenz
 gid://shopify/Product/15479417667969	ok	105W Multifunktionales Magnetisches GaN Wireless Ladegerät
 gid://shopify/Product/15480826233217	ok	Oculus Quest 3 Kopfband mit 10000mAh Powerbank
+gid://shopify/Product/15481799704961	nicht-versendbar	Faltbares Solar Powerbank 20000 mAh
+gid://shopify/Product/15493870485889	nicht-versendbar	Smartwatch mit Bluetooth-Telefonie und Wireless Charging
+gid://shopify/Product/15496428290433	nicht-versendbar	4K Quadrocopter mit Dual-Kamera
+gid://shopify/Product/15523084304769	ok	Smartwatch mit Herzfrequenz
+gid://shopify/Product/15524004069761	ok	Personalisierbare Smartwatch
+gid://shopify/Product/15458985476481	nicht-versendbar	Intelligentes UAV mit 4K-Kamera
+gid://shopify/Product/15458986295681	ok	Mini-Drohne mit 4K-Kamera
+gid://shopify/Product/15470376583553	ok	Gesichtsdampfer Nano-Spray Hydrating Tool
+gid://shopify/Product/15523222782337	ok	Multifunktions-Smartwatch für Frauengesundheit
+gid://shopify/Product/15523223241089	ok	Vielseitige Smartwatch mit Touch-Display
+gid://shopify/Product/15480824037761	ok	Bluetooth Übersetzungs-Kopfhörer
+gid://shopify/Product/15481713131905	nicht-versendbar	Solar Powerbank, faltbar, 20000 mAh
+gid://shopify/Product/15483890106753	ok	Faltbares Drohnen-Set
+gid://shopify/Product/15523086434689	ok	Smartwatch & TWS Bluetooth Headset 2-in-1
+gid://shopify/Product/15523206594945	ok	Smartwatch mit Bluetooth-Telefonie & 1ATM Wasserschutz

@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-06T14:28Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-06T15:24Z
 
-Aktive gescannt: 128 · ohne Kategorie: 128 · heute gesetzt: 122 (SCHARF, CAP 1500) · danach offen: 6 · Fehler: 0
+Aktive gescannt: 84 · ohne Kategorie: 84 · heute gesetzt: 78 (SCHARF, CAP 1500) · danach offen: 6 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- stiftetui-student-rechteckig-canvas-261376 · Büro & Home Office → Office Supplies > Filing & Organization > Pen & Pencil Cases
-- plus-size-herren-t-shirt-mit-blumenprint-kurza-615600 · Herrenmode → Apparel & Accessories > Clothing
-- kabelloses-tastatur-maus-set-285440 · Büro & Home Office → Electronics > Electronics Accessories > Computer Components > Input Devices > Keyboard & Mouse Sets
-- kurzarmliges-baumwollhemd-mit-tasche-609300 · Herrenmode → Apparel & Accessories > Clothing
-- notizblock-set-mit-umschlag-und-kugelschreiber-fb76a2 · Büro & Home Office → Office Supplies > General Office Supplies > Paper Products > Notebooks & Notepads
+- pflanzenbindemaschine-fur-garten-eb1d09 · Werkzeug & Heimwerken → Hardware > Tools
+- wasserdichte-handyhalterung-fur-bad-und-kuche-230720 · Aufbewahrung & Organizer → Electronics
+- runder-eckziegel-entferner-fur-rasenmaher-32fa8a · Werkzeug & Heimwerken → Hardware > Tools
+- handnahmaschine-mit-zubehor-schwarz-871232 · Werkzeug & Heimwerken → Hardware > Tools
+- sofahusse-elastisch-geometrisch-90-140-cm-981248 · Wohnen & Deko → Home & Garden > Decor
 
