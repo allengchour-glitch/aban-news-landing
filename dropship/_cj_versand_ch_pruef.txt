@@ -14915,3 +14915,10 @@ holzuhr-r16-classic-613900	2607151026291614700	7	6.28	ok	landeseite
 holzuhr-s27-604200	2607151025041604800	7	6.28	ok	landeseite
 s19-holz-armbanduhr-615600	2607151023401616600	7	6.28	ok	landeseite
 herren-damenuhr-minimalistisch-retro-holz-616000	2607151314041616600	7	6.64	ok	landeseite
+9mm-mini-haarglatter-mit-zwei-thermostaten-612000	2503120353131612300	7	8.64	ok	landeseite
+mannerholzuhren-aus-bambus-und-rindsleder-628100	2607151308521628700	7	6.64	ok	landeseite
+holz-armbanduhr-business-flywheel-630000	2607151305531630800	7	5.73	ok	landeseite
+einfache-holzuhr-geschenk-fur-studenten-632900	2607151256131633600	7	6.28	ok	landeseite
+minimalistische-holzuhr-fur-damen-und-herren-630100	2607151247131630900	7	6.64	ok	landeseite
+starkenhimmel-wandlampe-609100	2607140117391609700	16	6.64	ok	landeseite
+vintage-nordischer-thors-hammer-anhanger-leder-625000	2607151307291625600	16	4.50	ok	landeseite
