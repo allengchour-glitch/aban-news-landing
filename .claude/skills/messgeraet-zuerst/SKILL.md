@@ -124,7 +124,7 @@ zeigten vier Fehlgriffe, die kein Einzelbeispiel gezeigt hätte.
 `cj_preis.mjs` preist die Standardvariante einer CJ-Preisspanne mit dem **Maximum** (Schutz vor Verlust bei der teuersten Variante). Ohne den Gegenfall im Messgerät
 wurde daraus ein Kissenbezug für CHF 441.90 in sieben Kanälen. Beim Bau der Wache `automation/preis_ausreisser_wache.py` gilt dasselbe wie bei jeder Regel mit mehreren
 Schutzbedingungen: **jede** Bedingung (Preisboden, Faktor, billigste Variante, Gruppengrösse 30/29, Absolutpreis, Ausnahmeart) bekommt einen Köder, in dem **nur sie** entscheidet,
-und die Mutationsprobe (Bedingung ausbauen → Köder kippt) ist Teil des Selbsttests (16/16). Und: **1 von 60 ist ein Verdacht, 40 von 58'086 ist das Mass** — erst die Grundgesamtheit
+und die Mutationsprobe (Bedingung ausbauen → Köder kippt) ist Teil des Selbsttests (21/21). Eine **Heilung** liest vor jedem Schreiben den Ist-Zustand frisch — erst der Lauf durch die echte Ketten-Funktion zeigte, dass sie auf dem 12-h-Export-Cache Gedraftetes blind ein zweites Mal angefasst hätte. Und: **1 von 60 ist ein Verdacht, 40 von 58'086 ist das Mass** — erst die Grundgesamtheit
 (ein Bulk-Export, ~100 s) sagte, dass die Klasse klein ist (0,07 %) und eine Wache mit enger Heilung genügt, kein Umbau des laufenden Importers. Eine **laufende bash-Datei** wird nie
 VOR ihrer aktuellen Zeile geändert (bash liest sie fortlaufend): neue Schritte ans Ende hängen, vor `exit 0`.
 

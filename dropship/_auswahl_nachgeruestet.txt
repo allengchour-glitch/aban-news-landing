@@ -4212,3 +4212,5 @@
 16765578543495	Grösse:2:2	2026-12-06	plusch-wandteppich-geometrisches-muster-53e2df
 16765578346887	Grösse:2:2	2026-12-06	plusch-wandteppich-geometrische-abstraktion-38aaef
 16765574775175	Modell:9:9	2026-12-06	geometrisches-kissen-45-45-cm-kernlos-533248
+16765841834375	Farbe:4+Grösse:2:8	2026-12-06	sofakissen-mit-katzenmotiv-aus-plusch-663232
+16765841604999	Farbe:4:4	2026-12-06	kapuze-reisekissen-u-form-98b633

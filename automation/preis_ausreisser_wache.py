@@ -121,6 +121,11 @@ def drafts_auswahl(funde, cap=CAP):
     return [x for x in funde if x["grund"].startswith("a") and x["auswahl_offen"] and x["varianten"] == 1][:cap]
 
 
+def heilbar_jetzt(z, tag_auswahl="auswahl-offen"):
+    """Reine Funktion auf dem FRISCH gelesenen Ist-Zustand {status, tags, anzahl}: DRAFT nur, wenn das Produkt noch ACTIVE, auswahl-offen und einvariantig ist."""
+    return z.get("status") == "ACTIVE" and tag_auswahl in (z.get("tags") or []) and z.get("anzahl") == 1
+
+
 def export(neu=False):
     """EIN Bulk-Export nach CACHE (Regeln: eigene Bulk-ID abfragen, atomar laden). True = Cache brauchbar."""
     if not neu and os.path.exists(CACHE) and time.time() - os.path.getmtime(CACHE) < CACHE_STUNDEN * 3600:
@@ -185,13 +190,21 @@ def heile(funde, scharf):
     """DRAFT + Tag für die enge Auswahl. Rücklesen je Produkt; ein Fehler bricht NICHT die Reihe ab, wird aber laut gezählt."""
     sel = drafts_auswahl(funde)
     print(f"DRAFT-AUSWAHL: {len(sel)} (Regel a · auswahl-offen · eine Variante · CAP {CAP}) · {'SCHARF' if scharf else 'TROCKEN'}", flush=True)
-    ok = fehler = 0
+    ok = fehler = uebersprungen = 0
     for x in sel:
         print(f"   {x['pmin']:8.2f} (EK {x['ek']}) {x['art'] or '—'} | {x['titel'][:70]} | {x['handle']}", flush=True)
         if not scharf:
             continue
         try:
             from kollektionstexte_nachbessern import gql
+            # IST-ZUSTAND FRISCH LESEN (06.12. 09:00, beim Einbau-Test gefunden): der Export-Cache gilt bis 12 h und zeigt Produkte noch als ACTIVE,
+            # die schon gedraftet — oder inzwischen mit echten Varianten wiederbelebt — wurden. Ohne diese Prüfung sperrt ein zweiter Lauf Wiederbelebtes blind.
+            b0 = gql('query($id: ID!){ product(id: $id){ status tags variantsCount { count } } }', {"id": x["id"]})["product"]
+            ist = {"status": (b0 or {}).get("status"), "tags": (b0 or {}).get("tags"), "anzahl": ((b0 or {}).get("variantsCount") or {}).get("count")}
+            if not heilbar_jetzt(ist):
+                uebersprungen += 1
+                print(f"   ↷ {x['handle']}: Ist-Zustand weicht ab (Status {ist['status']}, Varianten {ist['anzahl']}) — nichts geschrieben", flush=True)
+                continue
             r = gql('mutation($p: ProductUpdateInput!){ productUpdate(product: $p){ product{ id } userErrors{ message } } }',
                     {"p": {"id": x["id"], "status": "DRAFT"}})["productUpdate"]
             if r["userErrors"]:
@@ -208,7 +221,7 @@ def heile(funde, scharf):
             fehler += 1
             print(f"   ✗ {x['handle']}: {str(e)[:200]}", flush=True)
     if scharf:
-        print(f"HEILUNG: {ok} gedraftet (zurückgelesen), {fehler} Fehler", flush=True)
+        print(f"HEILUNG: {ok} gedraftet (zurückgelesen), {uebersprungen} übersprungen (Ist-Zustand), {fehler} Fehler", flush=True)
     return fehler == 0
 
 
@@ -271,6 +284,13 @@ def selbsttest():
     pruefe(regel.get("Grenze29-x0") == "b", f"29 Produkte → Regel b, ist {regel.get('Grenze29-x0')}")
     sel = {x["handle"] for x in drafts_auswahl(funde)}
     pruefe(sel == {"Deko-x0"}, f"Heilauswahl soll genau {{Deko-x0}} sein (a · auswahl-offen · 1 Variante), ist {sel}")
+    # Ist-Zustand vor dem Schreiben: jeder Gegenfall weicht vom Gutfall in GENAU einer Bedingung ab
+    gut = {"status": "ACTIVE", "tags": ["x", "auswahl-offen"], "anzahl": 1}
+    pruefe(heilbar_jetzt(gut) is True, "Ist-Zustand ACTIVE · auswahl-offen · 1 Variante soll heilbar sein")
+    pruefe(heilbar_jetzt({**gut, "status": "DRAFT"}) is False, "schon DRAFT darf nicht noch einmal angefasst werden")
+    pruefe(heilbar_jetzt({**gut, "tags": ["x"]}) is False, "ohne Tag auswahl-offen (z. B. Auswahl inzwischen gebaut) darf nicht gedraftet werden")
+    pruefe(heilbar_jetzt({**gut, "anzahl": 2}) is False, "zwei Varianten (Auswahl inzwischen gebaut) darf nicht gedraftet werden")
+    pruefe(heilbar_jetzt({"status": None, "tags": None, "anzahl": None}) is False, "Produkt nicht lesbar → nichts schreiben")
     # Mutationsprobe: jede ausgebaute Schutzbedingung MUSS einen Köder kippen
     for name, kw, kopf in [("min_preis=0", dict(min_preis=0.0), "Billig-x0"), ("faktor=1", dict(faktor=1.0), "Technik-x0"),
                            ("preis_wahl=max", dict(preis_wahl=max), "Deko-x1"), ("min_gruppe=1", dict(min_gruppe=1), "Klein10-x1"),

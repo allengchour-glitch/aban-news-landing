@@ -1,4 +1,4 @@
-# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-06T08:54:27Z
+# Preis-Ausreisser (aktive Produkte) — Stand 2026-12-06T09:00:44Z
 
 Aktiv gemessen: **58086** · Treffer nach Regel: **40** (davon neu in 24 h: 2, Tag auswahl-offen: 3).
 

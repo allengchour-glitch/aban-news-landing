@@ -3206,3 +3206,5 @@ gid://shopify/Product/16750949892487	schon-mehr-bilder/w2	CJBHNSNS16351-Grey-S	2
 gid://shopify/Product/15504149873025	keine-cj-ref/w2	CJYD233603802BY	2026-12-03T20:29:25.559Z
 gid://shopify/Product/16754738889095	keine-cj-ref/w2	CJZBNSSY00314-Purple	2026-12-03T20:29:25.813Z
 gid://shopify/Product/16762256097671	keine-weiteren/w2	CJ-CJBHNSNS17474-Black-35	2026-12-05T12:43:55.554Z
+gid://shopify/Product/16763757298055	keine-weiteren/w2	CJ-CJYE157775601AZ	2026-12-06T09:01:16.190Z
+gid://shopify/Product/16764233187719	keine-weiteren/w2	CJ-CJBHNSNS02646-Yellow-37	2026-12-06T09:01:32.482Z
