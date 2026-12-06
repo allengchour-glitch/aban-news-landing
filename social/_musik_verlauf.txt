@@ -651,3 +651,4 @@
 2026-12-06T04:38:45.000Z	luxe-adventure-uplift.wav	34.53	kinder	bildreel-baby-kleid-mit-langen-armeln-baumwolle-52-66-c-8fc975	stimme:nein	anteil	quelle:bild
 2026-12-06T06:51:58.000Z	luxe-epic-anime.wav	4.86	kinder	bildreel-baby-strickpullover-set-aus-95-baumwolle-182912	stimme:nein	fehler	quelle:bild
 2026-12-06T09:41:06.259Z	luxe-epic-fantasy.wav	13.79	kinder	cjreel-CJNY120139801AZ	stimme:nein	fehler
+2026-12-06T09:44:13.558Z	luxe-epic-spielerisch.wav	31.66	kinder	cjreel-1422790855818874880	stimme:nein	anteil
