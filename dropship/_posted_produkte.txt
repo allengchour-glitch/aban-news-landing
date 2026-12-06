@@ -804,3 +804,6 @@ slug:gepolsterter-baby-overall-mit-kapuze-cc058b
 slug:bildreel-kurzarm-baby-strampler-aus-baumwolle-d4769c
 pid:16763133526407
 slug:kurzarm-baby-strampler-aus-baumwolle-d4769c
+pid:1386604649003487232
+pid:16765574545799
+slug:schulterstutzkissen-fur-schwangere-frauen
