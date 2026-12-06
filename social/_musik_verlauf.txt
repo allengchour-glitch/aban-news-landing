@@ -661,3 +661,4 @@
 2026-12-06T18:40:21.368Z	luxe-epic-sport.wav	44.9	allgemein	cjreel-C8D77FFB-09D4-46E2-832E-23A9DB32FA8A	stimme:nein	anteil
 2026-12-06T20:13:07.910Z	luxe-epic-hero.wav	33.41	allgemein	cjreel-1515609140402597888	stimme:nein	fehler
 2026-12-06T20:15:06.638Z	luxe-epic-warm.wav	18.36	allgemein	cjreel-1539489956098486272	stimme:nein	anteil
+2026-12-06T20:35:54.661Z	luxe-epic-glamour.wav	1.98	allgemein	cjreel-1432527471097548800	stimme:nein	anteil
