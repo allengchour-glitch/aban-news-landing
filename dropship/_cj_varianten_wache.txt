@@ -13027,3 +13027,4 @@ gid://shopify/Product/15447935222145	1796552200	ok	6 Shop / 6 CJ / 0 fehlend / 0
 gid://shopify/Product/15447935385985	1796552200	ok	8 Shop / 8 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447935517057	1796552200	ok	8 Shop / 8 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447935648129	1796552200	ok	10 Shop / 10 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447935779201	1796552200	produkt-weg	gedraftet (CJ-CJWZ278253401AZ)
