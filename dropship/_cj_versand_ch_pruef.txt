@@ -14342,3 +14342,7 @@ kinder-schuhe-fur-jungen-und-madchen-725184	1503606656331165696	16	12.10	ok	land
 handyhalter-fur-unterwegs-611100	2607140601011611900	16	6.17	ok	landeseite
 osmanthus-tee-set-mit-teestrainer-620000	2505171157161620300	16	8.17	ok	landeseite
 tee-tassenset-mit-4-tassen-606800	2505170938191607700	16	14.75	ok	landeseite
+fliegende-schnurschuhe-fur-kinder-938944	1498234184978796544	16	12.10	ok	landeseite
+atmungsaktive-sneakers-fur-jungen-186944	1494514451360124928	16	11.31	ok	landeseite
+keramik-raucherofen-mit-handzeichnung-620200	2505160319071620400	16	8.92	ok	landeseite
+leuchtende-sommer-schuhe-fur-babys-832192	1493049990233329664	16	6.48	ok	landeseite
