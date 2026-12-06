@@ -14234,3 +14234,6 @@ bob-perucke-aus-echtem-haar-halbgenaht-kurz-gl-187136	1421041379710210048	16	8.3
 aufladbare-spruhfeuchtwasche-usb-portabel-784896	1420967579127779328	7	7.01	ok	landeseite
 smart-feuchtigkeitsregler-mit-app-500-ml-670144	1420674169133207552	16	13.82	ok	landeseite
 nano-feuchtigkeitsspray-portabel-378688	1419914311962333184	7	6.28	ok	landeseite
+farbblock-dress-600200	2607140757181600900	16	10.09	ok	landeseite
+herbst-winter-leopard-print-maxikleid-611200	2607140629171612300	16	10.85	ok	landeseite
+retro-vollleder-herren-rucksack-614000	2606270955561614600	16	24.86	ok	landeseite

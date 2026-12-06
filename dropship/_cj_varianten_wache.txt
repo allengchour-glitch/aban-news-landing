@@ -13107,3 +13107,10 @@ gid://shopify/Product/15447953932673	1796552200	ok	25 Shop / 25 CJ / 0 fehlend /
 gid://shopify/Product/15447954030977	1796552200	ok	9 Shop / 9 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447954227585	1796552200	ok	42 Shop / 42 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447954456961	1796552200	ok	25 Shop / 25 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447954620801	1796552200	ok	72 Shop / 72 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447954817409	1796552200	ok	64 Shop / 64 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447954981249	1796552200	ok	15 Shop / 15 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447955177857	1796552200	ok	7 Shop / 7 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447955341697	1796552200	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447955505537	1796552200	ok	28 Shop / 28 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447955636609	1796552200	ok	25 Shop / 25 CJ / 0 fehlend / 0 DENY
