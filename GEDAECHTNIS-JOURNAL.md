@@ -62,6 +62,20 @@
 
 
 
+## 🖼️ «weiter alles titelbild neu und besser machen» (Betreiber 06.12.2026 ~20:15 UTC, Ultracode an): Startseiten-Titelbild vorher gemessen, Prüfrahmen gebaut, drei Entwürfe im Workflow
+
+**Gegenstand:** Titelbild = Hero der Startseite (Live-Theme MAIN 214565814663 «LuxeStyle – Startseite 21.11.2026», Section `luxe_home` vom Typ `luxe-edit-home`; Einstellungen `hero_campaign_image` (PC-Standbild), `hero_campaign_mobile_image`, `hero_scroll_desktop_url`/`hero_scroll_mobile_url` (12-s-Karussell-Videos vom 29.11.), Texte `luxe_home.hero.*` in de/fr/en). Am 03.12. hatte ich «Titelbild NICHT neu» geraten (Startseite = 10 % der Einstiege, seit 30.10. keine Bestellung begann auf «/»); der Betreiber will es trotzdem neu und besser — Auftrag gilt, nicht neu verhandeln.
+
+**GEMESSEN VORHER (06.12. ~20:20 UTC, echter Browser `tools/browser.mjs` + Shopify `theme_screenshot`, 8 Bildschirmgrössen)**
+- **Handy, erster Besuch: Cookie-Banner (46 px) und untere Tab-Leiste (70 px) verdecken den Hauptknopf** — 390×844: Knopf y698–750, Banner y716–762 (34 von 52 px verdeckt); 360×640: Knopf y540–593 unter Banner (y512–558) und Leiste (y570–640); die Ankündigungsleiste ist am Handy 3–4 Zeilen hoch (Hero beginnt erst bei y222 bzw. 243).
+- **PC: LCP 4,7 s** (1440×900; das Video wird zuletzt gemalt und wird zum LCP-Element), Seitenlast 6,1 MB (Video 4 MB); Handy 2,2–2,7 MB, LCP 1,3–2,6 s; Handy-Video 360×640 wird auf 390–430 CSS-px hochgezogen (unscharf), Handy-Standbild wird mit `width=360` geliefert.
+- Inhalt: dunkles 3D-Karussell weisser Produktfotos in Rahmen, H1 liegt auf den Fotos, **kein Preis, kein Vertrauensanker, kein Erstbestell-Anreiz, Produkte nicht anklickbar**; og:image der Startseite = Logo-PNG (`layout/theme.liquid` Z. 128 + Fallback in `snippets/meta-tags.liquid`).
+- Eines der 9 fest gewählten Hero-Produkte (`nibosi-herrenuhr-…`) ist DRAFT (Uhren-Sweep), die übrigen 8 + 10 weitere sind ACTIVE und online.
+- Belegte Aussagen auf der Live-Seite (nur diese dürfen ins Titelbild): «Schweizer Shop · TWINT · Klarna (Rechnung) · 30 Tage Rückgabe (ausser selbst gestaltete Artikel)», «in der Schweiz gratis ab CHF 50 nach Rabatt», «–10 % auf deine erste Bestellung mit Code WELCOME10», «Geschenkkarte ab CHF 25 – kommt sofort», Zahlarten-Leiste im Fuss. **Lieferzeit (2–3 Werktage ab CH-Lager, sonst 7–20 Werktage) nicht ins Titelbild.**
+
+**GETAN bis hierher:** Sicherung aller anzufassenden Live-Dateien in `dropship/titelbild-neu-0612/vor/` (+ `SHA256-vor.txt`, Rückweg = per `themeFilesUpsert` zurückspielen); Prüfrahmen `shell.html` + `render.mjs` (bildet Ankündigung, Kopf, Suche, Cookie-Banner und Tab-Leiste in echter Höhe nach und meldet je Grösse Verdeckung, Überlauf, Tippflächen, KB, LCP, CLS — Gegenprobe: ein Hero in der Form des heutigen verdeckt bei 390×844 den Knopf, `⚠ KNOPF VERDECKT (4840px²)`); Entwurfs-Workflow `wf_f5e7cb5a-d50` (3 Gestalter: hell/dunkel/mobil-kompakt, danach 3 Urteile: Käuferin, Art Director, Technik+Wahrheit).
+**Lehre (Prüfrahmen):** `String.replace` auf einen Platzhalter, der auch in einem Kommentar des Rahmens steht, setzt den Entwurf in den falschen Teil (Seite zeigte den Rahmen-CSS als Text) — Platzhalter nur EINMAL im Rahmen, Zählprobe `grep -c`.
+
 ## 🔎 Routine «Autonome Verbesserungsrunde» 06.12.2026 ~17:00–18:00 UTC (Ultracode an): die Karte «groq_developer» versprach eine Nachprüfung, die die Ampelzeile nicht lieferte — Tarif je Konto aus den Kopfzeilen + Sofortmessung `--tarif-messen`
 
 **Klasse:** Betreiber-Haken ohne Nachprüfweg (Skill `betreiber-seite`, Schritt B: «den Haken selbst nachprüfen»). Die Karte sagte «die Ampel zeigt nach dem Upgrade den bezahlten Tarif (Probe angenommen)» — aber `groq_schluessel_status.mjs` fragt ein Konto, das die Karte schon kennt, NIE wieder (`zuFragen` nimmt nur Schlüssel ohne Konto): die Zeile wäre nach dem Upgrade Wort für Wort dieselbe geblieben, und die Sitzung hätte «grün» aus der Abwesenheit einer Änderung gelesen.
