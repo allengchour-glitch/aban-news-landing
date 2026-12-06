@@ -40,8 +40,10 @@
   "ohne_treffer": 4
  },
  "2026-12-06": {
-  "suchen": 11,
-  "irrelevant": 259,
-  "ohne_treffer": 5
+  "suchen": 13,
+  "irrelevant": 268,
+  "ohne_treffer": 5,
+  "relevant": 1,
+  "angelegt": 1
  }
 }
