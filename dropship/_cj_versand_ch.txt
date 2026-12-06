@@ -1959,3 +1959,7 @@ gid://shopify/Product/15449485771137	ok	Überwachungskamera mit Nachtsicht
 gid://shopify/Product/15450163904897	ok	5-Kamera-Fahrzeugrecorder
 gid://shopify/Product/15509520318849	nicht-versendbar	LED-Warnrucksack mit Fernbedienung
 gid://shopify/Product/15510925345153	ok	Multifunktions-Smartwatch für Herren
+gid://shopify/Product/15448825889153	nicht-versendbar	Desert Rose Parfüm Spray für Damen
+gid://shopify/Product/15449432621441	ok	Sternenprojektor für Kinderzimmer
+gid://shopify/Product/15502129955201	ok	Smart-Ladegerät mit LCD-Display
+gid://shopify/Product/15503133245825	ok	Kamera-Umhängetasche aus Canvas
