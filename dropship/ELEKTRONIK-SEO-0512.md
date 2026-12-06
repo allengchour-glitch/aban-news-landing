@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-06T10:39Z · 85/85 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-06T23:08Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -71,14 +71,14 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - kueche-kochen
 - hautpflege-skincare
 
-## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 44 Kandidaten
+## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 49 Kandidaten
 
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
-| 733 | 36 | `elektronik-kleinteile` | Elektronik > Elektronik-Kleinteile |
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
+| 546 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
 | 454 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 303 | 52 | `sub-aroma-diffuser` | Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser |
+| 303 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 175 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
 | 171 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
@@ -87,6 +87,7 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
 | 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
 | 79 | 16 | `reinigungsmittel-buersten-mopps` | Wohnen & Garten > Putzen & Haushalt |
+| 78 | 41 | `ventilatoren` | Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung |
 | 77 | 7 | `wasserkocher-kaffeemaschinen` | Küche > Küchengeräte > Wasserkocher & Kaffeemaschinen |
 | 74 | 16 | `ventilatoren-handventilatoren` | Wohnen & Garten > Raumluft & Klima > Ventilatoren & Handventilatoren |
 | 62 | 18 | `laptop-taschen-huellen` | Elektronik > PC & Computer > Laptop-Taschen & Hüllen |
@@ -94,8 +95,12 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 60 | 18 | `handyhalter-staender` | Elektronik > Handy & Laden > Handyhalter & Ständer |
 | 49 | 13 | `bueroelektronik` | Elektronik > Büro & Drucker > Büroelektronik |
 | 49 | 11 | `schreibwaren-stifte` | Elektronik > Büro & Drucker > Schreibwaren & Stifte |
+| 48 | 11 | `schaedlingsabwehr-insektenschutz` | Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen |
 | 44 | 15 | `audio-zubehoer-adapter` | Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter |
+| 42 | 12 | `wecker-radiowecker` | Elektronik > Smart Home & smarte Gadgets > Wecker |
 | 41 | 14 | `kuechengeraete-weitere` | Küche > Küchengeräte > Weitere Küchengeräte |
+| 37 | 12 | `festplattengehaeuse-docks` | Elektronik > PC & Computer > Festplattengehäuse & Docks |
+| 35 | 11 | `wanduhren-tischuhren` | Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren |
 | 31 | 19 | `kamerataschen-foto-zubehoer` | Elektronik > Kamera, Foto & Drohnen > Kamerataschen & Foto-Zubehör |
 | 29 | 7 | `smartwatch-zubehoer` | Elektronik > Smartwatches & Wearables > Smartwatch-Zubehör |
 | 28 | 15 | `vr-brillen-zubehoer` | Elektronik > Gaming & VR > VR-Zubehör |

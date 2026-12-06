@@ -1,7 +1,7 @@
 {
- "zeit": "2026-12-06T10:39Z",
- "plan": 85,
- "ok": 85,
+ "zeit": "2026-12-06T23:08Z",
+ "plan": 96,
+ "ok": 96,
  "befunde": [],
  "seo_abweichend": [
   "powerbanks",
@@ -70,16 +70,16 @@
  ],
  "duenn": [
   {
-   "handle": "elektronik-kleinteile",
-   "woerter": 36,
-   "produkte": 733,
-   "pfad": "Elektronik > Elektronik-Kleinteile"
-  },
-  {
    "handle": "laptop-business-rucksaecke",
    "woerter": 15,
    "produkte": 640,
    "pfad": "Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke"
+  },
+  {
+   "handle": "pc-komponenten",
+   "woerter": 36,
+   "produkte": 546,
+   "pfad": "Elektronik > PC & Computer > PC-Komponenten & Speicher"
   },
   {
    "handle": "drohnen-kameras",
@@ -91,7 +91,7 @@
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
    "produkte": 303,
-   "pfad": "Wohnen & Garten > Raumluft & Klima > Aroma & Diffuser"
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
    "handle": "gamepads-controller",
@@ -142,6 +142,12 @@
    "pfad": "Wohnen & Garten > Putzen & Haushalt"
   },
   {
+   "handle": "ventilatoren",
+   "woerter": 41,
+   "produkte": 78,
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Ventilatoren & Kühlung"
+  },
+  {
    "handle": "wasserkocher-kaffeemaschinen",
    "woerter": 7,
    "produkte": 77,
@@ -184,16 +190,40 @@
    "pfad": "Elektronik > Büro & Drucker > Schreibwaren & Stifte"
   },
   {
+   "handle": "schaedlingsabwehr-insektenschutz",
+   "woerter": 11,
+   "produkte": 48,
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Schädlingsabwehr & Insektenfallen"
+  },
+  {
    "handle": "audio-zubehoer-adapter",
    "woerter": 15,
    "produkte": 44,
    "pfad": "Elektronik > Kopfhörer & Audio > Audio-Zubehör & Adapter"
   },
   {
+   "handle": "wecker-radiowecker",
+   "woerter": 12,
+   "produkte": 42,
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wecker"
+  },
+  {
    "handle": "kuechengeraete-weitere",
    "woerter": 14,
    "produkte": 41,
    "pfad": "Küche > Küchengeräte > Weitere Küchengeräte"
+  },
+  {
+   "handle": "festplattengehaeuse-docks",
+   "woerter": 12,
+   "produkte": 37,
+   "pfad": "Elektronik > PC & Computer > Festplattengehäuse & Docks"
+  },
+  {
+   "handle": "wanduhren-tischuhren",
+   "woerter": 11,
+   "produkte": 35,
+   "pfad": "Elektronik > Smart Home & smarte Gadgets > Wanduhren & Tischuhren"
   },
   {
    "handle": "kamerataschen-foto-zubehoer",

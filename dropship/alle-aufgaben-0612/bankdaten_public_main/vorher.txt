@@ -1,0 +1,39 @@
+bankdaten_public_main - Vorher-Stand, gemessen 06.12.2026 ca. 22:45-23:15 UTC
+ABSICHTLICH OHNE BANKWERTE (das Repo ist oeffentlich). Den alten Wortlaut liefert Git, nicht diese Datei:
+
+  git show c9e94984b11bbf082bb39fb6103864734571a01d    # dropship/_status_cowork.md auf main VOR dem PR (Blob)
+  git show e7715726513d66a2d04c0e7cbef5773ed7ca151a    # dropship/STAND-ARCHIV.md  auf main VOR dem PR (Blob)
+
+main-Spitze beim Messen: 5989978669 (06.12.2026 21:50 UTC)
+
+BEFUND main
+  dropship/_status_cowork.md  Z.36   Bankinstitut + Kontoinhaber (seit 18.09. 20:46 UTC, Squash 178ddbf4e, PR #2521)
+  dropship/STAND-ARCHIV.md    Z.839  Kontoinhaber + Bankinstitut + vollstaendige GUELTIGE IBAN (Pruefziffer mod 97 stimmt)
+                                     im Satzteil nach «Konto aus der gesendeten Mail des Besitzers an BigBuy (11.09.):».
+                                     Datei kam mit PR #3123 (11.11.) auf main, der Inhalt ist aelter (Stand-Block 27./28.10.).
+  Repo-weit auf main: die Ziffernfolge der Kontonummer (beliebige Trenner) steht genau 1x (Z.839 oben);
+                      sonst nur zwei bekannte Beispiel-IBAN in Werkzeug-/Testseiten.
+  _status_cowork.md Z.30/31/43 nennen nur das WORT IBAN (ohne Wert) -> unveraendert.
+
+BEFUND Arbeitszweig (HEAD 8aca398740 == origin/claude/luxestyle-status-tztnn1)
+  _status_cowork.md ist seit 18.09. 19:50 UTC (Commit 5521d6ca8) ohne Bankwerte; die 6 Stichwortzeilen
+  (Z.38/39/51 = Wort IBAN ohne Wert, Z.44 = Platzhalter, Z.89/98 = Erklaer-/Regelzeilen) tragen keinen Wert.
+  STAND-ARCHIV.md existiert dort nicht. Repo-weit: 0 Treffer der Kontonummer-Ziffernfolge, nur das bekannte Beispiel-IBAN.
+  -> auf dem Arbeitszweig war nichts zu aendern.
+
+AENDERUNG (Entwurfs-PR gegen main)
+  PR #3371, Zweig claude/bankdaten-raus-0612, Commit 3b25c2eeeea2667e24f87fd7041da22103a2ee97, Basis 5989978669
+  2 Dateien, +2/-2 Zeilen, Zeilenzahl unveraendert (63 bzw. 2959). Ersetzt wurde je nur der Satzteil mit den Bankwerten
+  durch «[entfernt 06.12.2026]».
+  neue Blobs: 0153abdaa68a7c2e3e2dbd08dbf3fb4e3486d029 (Status) / 43d875ce9f3bd42ad2af0e3549a16d5c73babc59 (Archiv)
+  PR-Baum (3b25c2eeee) repo-weit: Kontonummer-Ziffernfolge 0, Institut 0, gueltige IBAN nur die 2 Beispiele.
+
+RUECKWEG
+  Nach dem Merge: git revert des Merge-/Squash-Commits (stellt beide Zeilen wieder her), oder die zwei alten Blobs oben ansehen.
+  Vor dem Merge: PR #3371 schliessen und den Zweig liegen lassen.
+
+PRUEFUNG NACH DEM MERGE (zeigt nie einen Wert; erwartet 0, vorher 1 je Datei)
+  gh api 'repos/allengchour-glitch/aban-news-landing/contents/dropship/_status_cowork.md?ref=main' --jq .content | base64 -d | grep -ciE 'account holder|bank (AG|SA)\b|\bCH[0-9]{2} ?[0-9]{4} ?[0-9]{4}'
+  gh api 'repos/allengchour-glitch/aban-news-landing/contents/dropship/STAND-ARCHIV.md?ref=main'   --jq .content | base64 -d | grep -ciE 'account holder|bank (AG|SA)\b|\bCH[0-9]{2} ?[0-9]{4} ?[0-9]{4}'
+  Hinweis: die grobe Zaehlung 'account holder|iban|bank' aus COWORK-BEFEHL Punkt C bleibt in _status_cowork.md bei 4 Zeilen
+  (nur das Wort IBAN/bank, ohne Wert) - sie ist zu grob; massgeblich ist die genaue Zaehlung oben.

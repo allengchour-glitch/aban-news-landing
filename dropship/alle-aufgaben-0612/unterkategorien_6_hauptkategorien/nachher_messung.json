@@ -378,7 +378,539 @@
    "sekunden": 6.9,
    "gross": [],
    "kandidaten": []
+  },
+  "uhren": {
+   "aktiv": 2974,
+   "ohne": 942,
+   "anteil_ohne": 0.317,
+   "je_kind": {
+    "uhren-herren": 916,
+    "uhrenarmbaender": 152,
+    "armbaender-leder": 52,
+    "uhrenarmbaender-smartwatch": 240,
+    "armbaender-apple-watch": 78,
+    "smartwatches": 579,
+    "smartwatches-wearables": 607,
+    "uhren-damen": 128,
+    "chronographen-automatik": 152,
+    "armbaender-silikon": 37,
+    "fitness-tracker-smartbands": 23,
+    "holzuhren": 99,
+    "armbaender-metall-edelstahl": 54
+   },
+   "woerter": [
+    [
+     "quarzuhr",
+     157
+    ],
+    [
+     "armbanduhr",
+     111
+    ],
+    [
+     "wasserdichte",
+     93
+    ],
+    [
+     "sportuhr",
+     81
+    ],
+    [
+     "quarz-uhr",
+     48
+    ],
+    [
+     "mechanische",
+     42
+    ],
+    [
+     "kalender",
+     40
+    ],
+    [
+     "zifferblatt",
+     37
+    ],
+    [
+     "wasserdicht",
+     36
+    ],
+    [
+     "quarz-armbanduhr",
+     33
+    ],
+    [
+     "lederarmband",
+     29
+    ],
+    [
+     "taschenuhr",
+     24
+    ],
+    [
+     "business",
+     23
+    ],
+    [
+     "sportliche",
+     21
+    ],
+    [
+     "stahlband",
+     20
+    ],
+    [
+     "armband",
+     19
+    ],
+    [
+     "männliche",
+     19
+    ],
+    [
+     "grossem",
+     18
+    ],
+    [
+     "männer",
+     18
+    ],
+    [
+     "leuchtzeigern",
+     17
+    ],
+    [
+     "edelstahl",
+     17
+    ],
+    [
+     "kalenderfunktion",
+     16
+    ],
+    [
+     "digitale",
+     15
+    ],
+    [
+     "quarzwerk",
+     15
+    ],
+    [
+     "business-armbanduhr",
+     14
+    ]
+   ],
+   "koll_ohne": {
+    "sub-uhren": 936,
+    "bestseller-unter-50": 850,
+    "herrenuhren-schmuck": 674,
+    "geschenke-unter-30": 551,
+    "neu-eingetroffen": 364,
+    "elektronik-technik": 98,
+    "gadgets": 98,
+    "elektronik-computer": 98,
+    "elektronik-gadgets": 98,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 47,
+    "retro-vintage": 44,
+    "lederwaren": 36,
+    "💎-premium-ab-chf-80": 29,
+    "sub-baby-kids": 13,
+    "geschenke-unter-50-franken": 12,
+    "sets-bundles": 11,
+    "wandern-trekking": 10,
+    "trends-gadgets": 7,
+    "geschenke-fuer-ihn": 7,
+    "portemonnaie": 7,
+    "gravur-personalisiert": 6,
+    "neu": 6,
+    "uhren-auswahl": 6,
+    "smartwatch-zubehoer": 5,
+    "mengenrabatt-ab-2-stueck": 5,
+    "premium-geschenke": 5,
+    "geschenke-unter-100-franken": 4,
+    "wanduhren": 4,
+    "handy-huellen": 4,
+    "sub-halsketten": 4,
+    "viral-hits": 4,
+    "trend-gadgets": 4,
+    "🎁-geschenke-bis-chf-30": 4,
+    "elektronik-nach-anschluss": 3,
+    "bluetooth-geraete": 3,
+    "solar-energie": 3,
+    "geschenke-fuer-sie": 3,
+    "sommer-2026": 2,
+    "sommer": 2,
+    "querbeet": 1
+   },
+   "titel": "Uhren",
+   "handle": "uhren",
+   "kinder": [
+    "smartwatches-wearables",
+    "smartwatches",
+    "fitness-tracker-smartbands",
+    "uhren-herren",
+    "uhren-damen",
+    "uhrenarmbaender",
+    "uhrenarmbaender-smartwatch",
+    "armbaender-apple-watch",
+    "armbaender-metall-edelstahl",
+    "armbaender-leder",
+    "armbaender-silikon",
+    "chronographen-automatik",
+    "holzuhren"
+   ],
+   "sekunden": 38.6,
+   "gross": [],
+   "kandidaten": []
+  },
+  "elektronik-technik": {
+   "aktiv": 4636,
+   "ohne": 942,
+   "anteil_ohne": 0.203,
+   "je_kind": {
+    "bluetooth-geraete": 756,
+    "elektronik-nach-anschluss": 1202,
+    "aux-klinke-anschluss": 51,
+    "tastaturen": 61,
+    "pc-komponenten": 329,
+    "wlan-geraete": 172,
+    "netzwerk-router": 25,
+    "fernbedienungen-universal": 40,
+    "handy-zubehoer": 547,
+    "drohnen-kameras": 227,
+    "kameradrohnen-quadrocopter": 72,
+    "kopfhoerer-ohrhoerer": 112,
+    "kopfhoerer-audio": 210,
+    "gaming-kopfhoerer-headsets": 15,
+    "mikrofone-zubehoer": 132,
+    "konsolen-zubehoer-ladestationen": 163,
+    "gaming": 113,
+    "elektronik-kleinteile": 671,
+    "alarm-sensoren-melder": 30,
+    "pc-bauteile": 19,
+    "usb-c-anschluss": 249,
+    "powerbanks": 153,
+    "nachtlichter-ambiente": 40,
+    "uhrenarmbaender-smartwatch": 201,
+    "smartwatches": 534,
+    "smartwatches-wearables": 759,
+    "usb-flash-sticks": 58,
+    "kabel-adapter": 55,
+    "ersatzteile-zubehoer": 82,
+    "kabellos-laden": 176,
+    "vr-brillen-zubehoer": 23,
+    "akku-ladegeraete": 22,
+    "ladegeraete-netzteile": 107,
+    "auto-ladegeraete": 74,
+    "smartwatch-zubehoer": 27,
+    "fitness-tracker-smartbands": 207,
+    "vr-brillen-headsets": 15,
+    "usb-hubs-docks": 28,
+    "hdmi-anschluss": 46,
+    "pc-homeoffice": 91,
+    "bluetooth-lautsprecher-boxen": 93,
+    "computer-maeuse": 37,
+    "ueberwachungskameras": 69,
+    "smart-home-gadgets": 67,
+    "gps-tracker-ortung": 14,
+    "tuerklingeln-tuerspione": 15,
+    "webcams-uebersetzer-rechner": 16,
+    "bueroelektronik": 24,
+    "kamerataschen-foto-zubehoer": 13,
+    "beamer-heimkino": 77,
+    "beamer-heimprojektoren": 73,
+    "ssd-festplatten": 15,
+    "speicherkarten-kartenleser": 19,
+    "festplattengehaeuse-docks": 35,
+    "wanduhren-tischuhren": 25,
+    "batterien-akkus": 33,
+    "buro-home-office": 30,
+    "audio-zubehoer-adapter": 26,
+    "radios-audioplayer-diktiergeraete": 20,
+    "solar-energie": 64,
+    "laptop-taschen-huellen": 3,
+    "laptop-tablet-staender": 15,
+    "wecker-radiowecker": 34,
+    "ventilatoren": 43,
+    "staubsauger-zubehoer": 36,
+    "handyhuellen-displayschutz": 2,
+    "sub-aroma-diffuser": 50,
+    "schloesser-safes": 12,
+    "luftbefeuchter-raumbefeuchter": 25,
+    "action-sport-wildkameras": 45,
+    "solar-panels-ladegeraete": 17,
+    "drohnen-zubehoer-fpv": 24,
+    "streaming-hdmi-adapter": 20,
+    "schaedlingsabwehr-insektenschutz": 33,
+    "drucker-scanner-bueromaschinen": 6,
+    "bluetooth-mp3-geraete": 15,
+    "luftreiniger-klimageraete": 35,
+    "funkgeraete-megaphone": 13,
+    "selfie-stative-foto": 22,
+    "spielkonsolen-retro-handhelds": 1,
+    "3d-drucker-zubehoer": 1,
+    "handyhalter-staender": 36,
+    "fernglaeser-nachtsicht": 10,
+    "gamepads-controller": 7,
+    "smarte-brillen-ki": 8,
+    "schreibwaren-stifte": 4,
+    "ladekabel-datenkabel": 25,
+    "schreibtischlampen": 2
+   },
+   "woerter": [
+    [
+     "elektrischer",
+     30
+    ],
+    [
+     "quarzuhr",
+     26
+    ],
+    [
+     "wasserdichte",
+     21
+    ],
+    [
+     "elektrische",
+     18
+    ],
+    [
+     "herrenuhr",
+     18
+    ],
+    [
+     "sportuhr",
+     15
+    ],
+    [
+     "intelligenter",
+     13
+    ],
+    [
+     "smart",
+     12
+    ],
+    [
+     "kabelloser",
+     12
+    ],
+    [
+     "edelstahl",
+     12
+    ],
+    [
+     "digitale",
+     11
+    ],
+    [
+     "automatischer",
+     11
+    ],
+    [
+     "wasserdicht",
+     11
+    ],
+    [
+     "smarter",
+     10
+    ],
+    [
+     "tragbarer",
+     10
+    ],
+    [
+     "kalender",
+     10
+    ],
+    [
+     "armbanduhr",
+     8
+    ],
+    [
+     "automatikuhr",
+     8
+    ],
+    [
+     "licht",
+     8
+    ],
+    [
+     "zifferblatt",
+     8
+    ],
+    [
+     "kabellose",
+     8
+    ],
+    [
+     "haarschneider",
+     8
+    ],
+    [
+     "zuhause",
+     8
+    ],
+    [
+     "outdoor",
+     7
+    ],
+    [
+     "mechanische",
+     7
+    ]
+   ],
+   "koll_ohne": {
+    "elektronik-computer": 941,
+    "elektronik-gadgets": 941,
+    "gadgets": 930,
+    "bestseller-unter-50": 770,
+    "trends-gadgets": 582,
+    "neu-eingetroffen": 360,
+    "sub-uhren": 186,
+    "uhren": 176,
+    "🎁-geschenke-bis-chf-30-alt-20261010": 166,
+    "herrenuhren-schmuck": 141,
+    "💎-premium-ab-chf-80": 71,
+    "uhren-herren": 69,
+    "kueche-kochen": 41,
+    "messwerkzeug": 39,
+    "sub-massage": 38,
+    "beauty-tools": 37,
+    "sub-baby-kids": 36,
+    "geschenke-unter-30": 29,
+    "spielzeug-fahrzeuge": 27,
+    "kuechengeraete-alle": 27,
+    "kuechenmaschinen-geraete": 27,
+    "herren-uhren": 26,
+    "handwerkzeug": 23,
+    "sanitaer-schrauben-beschlaege": 22,
+    "recovery": 22,
+    "mengenrabatt-ab-2-stueck": 21,
+    "beleuchtung-lampen": 21,
+    "sub-beleuchtung": 21,
+    "chronographen-automatik": 18,
+    "sub-haustier": 18,
+    "mundpflege": 17,
+    "geschenke-fuer-ihn": 17,
+    "desinfektion-reinigungsgeraete": 17,
+    "instrumenten-zubehoer": 14,
+    "haushaltsgeraete": 14,
+    "haarschneider-trimmer": 14,
+    "waesche-buegeln-fusselentferner": 14,
+    "geschenke-unter-50-franken": 14,
+    "kuechenhelfer-vorrat": 13,
+    "zahnpflege": 13
+   },
+   "titel": "Elektronik",
+   "handle": "elektronik-technik",
+   "kinder": [
+    "elektronik-technik",
+    "handy-zubehoer",
+    "powerbanks",
+    "ladegeraete-netzteile",
+    "kabellos-laden",
+    "auto-ladegeraete",
+    "ladekabel-datenkabel",
+    "handyhalter-staender",
+    "handyhuellen-displayschutz",
+    "selfie-stative-foto",
+    "kopfhoerer-audio",
+    "kopfhoerer-ohrhoerer",
+    "gaming-kopfhoerer-headsets",
+    "bluetooth-lautsprecher-boxen",
+    "mikrofone-zubehoer",
+    "radios-audioplayer-diktiergeraete",
+    "audio-zubehoer-adapter",
+    "funkgeraete-megaphone",
+    "elektronik-nach-anschluss",
+    "bluetooth-geraete",
+    "bluetooth-mp3-geraete",
+    "wlan-geraete",
+    "usb-c-anschluss",
+    "hdmi-anschluss",
+    "aux-klinke-anschluss",
+    "smartwatches-wearables",
+    "smartwatches",
+    "fitness-tracker-smartbands",
+    "uhrenarmbaender-smartwatch",
+    "smartwatch-zubehoer",
+    "smarte-brillen-ki",
+    "drohnen-kameras",
+    "kameradrohnen-quadrocopter",
+    "drohnen-zubehoer-fpv",
+    "action-sport-wildkameras",
+    "kamerataschen-foto-zubehoer",
+    "fernglaeser-nachtsicht",
+    "beamer-heimkino",
+    "beamer-heimprojektoren",
+    "streaming-hdmi-adapter",
+    "fernbedienungen-universal",
+    "gaming",
+    "gamepads-controller",
+    "spielkonsolen-retro-handhelds",
+    "konsolen-zubehoer-ladestationen",
+    "vr-brillen-zubehoer",
+    "vr-brillen-headsets",
+    "pc-homeoffice",
+    "tastaturen",
+    "computer-maeuse",
+    "usb-flash-sticks",
+    "ssd-festplatten",
+    "speicherkarten-kartenleser",
+    "laptop-tablet-staender",
+    "laptop-taschen-huellen",
+    "usb-hubs-docks",
+    "pc-bauteile",
+    "netzwerk-router",
+    "pc-komponenten",
+    "festplattengehaeuse-docks",
+    "buro-home-office",
+    "drucker-scanner-bueromaschinen",
+    "webcams-uebersetzer-rechner",
+    "buero-organizer-ablage",
+    "kalender-planer",
+    "schreibwaren-stifte",
+    "bueroelektronik",
+    "laptop-business-rucksaecke",
+    "aktentaschen-messenger",
+    "schreibtischlampen",
+    "ueberwachungskameras",
+    "tuerklingeln-tuerspione",
+    "alarm-sensoren-melder",
+    "schloesser-safes",
+    "gps-tracker-ortung",
+    "arbeitsschutz-masken",
+    "solar-energie",
+    "batterien-akkus",
+    "akku-ladegeraete",
+    "solar-panels-ladegeraete",
+    "smart-home-gadgets",
+    "ventilatoren",
+    "luftreiniger-klimageraete",
+    "luftbefeuchter-raumbefeuchter",
+    "sub-aroma-diffuser",
+    "staubsauger-zubehoer",
+    "schaedlingsabwehr-insektenschutz",
+    "wecker-radiowecker",
+    "wanduhren-tischuhren",
+    "nachtlichter-ambiente",
+    "3d-drucker-zubehoer",
+    "kabel-adapter",
+    "elektronik-kleinteile",
+    "ersatzteile-zubehoer"
+   ],
+   "sekunden": 58.8,
+   "gross": [],
+   "kandidaten": [
+    {
+     "handle": "desinfektion-reinigungsgeraete",
+     "titel": "Desinfektionsgeräte & Reinigungsgeräte",
+     "luecke": 17,
+     "gesamt": 20,
+     "im_eltern": 0.9
+    }
+   ]
   }
  },
- "gemessen": "2026-12-06T23:06:03Z"
+ "gemessen": "2026-12-06T23:07:57Z"
 }

@@ -678,5 +678,93 @@
    "title": "Luftreiniger, Luftbefeuchter & Klimageräte kaufen | LuxeStyle",
    "description": "Gesundes Raumklima: Luftreiniger mit HEPA-Filter, Luftbefeuchter, Luftentfeuchter & Klimageräte. Leise, smart & effizient. Schweizer Onlineshop."
   }
+ },
+ "hautpflege-tools": {
+  "id": "gid://shopify/Collection/687967371649",
+  "descriptionHtml": "<p>Entdecke bei LuxeStyle die innovative Welt der Hautpflege-Tools, die deine Beauty-Routine auf ein neues Level heben. Von effektiven Reinigungsgeräten bis hin zu revitalisierenden Massagetools findest du hier die perfekte Ergänzung für deine Gesichtscreme, Gesichtslotion oder dein Gesichtsserum. Vertraue auf LuxeStyle – wir bieten dir gratis Versand in der Schweiz ab CHF 50 und ein 30-tägiges Rückgaberecht.</p>",
+  "seo": {
+   "title": "Hautpflege-Tools kaufen | LuxeStyle Schweiz",
+   "description": "Hautpflege-Tools online kaufen bei LuxeStyle: grosse Auswahl, Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe, Lieferzeit auf jeder Produktseite."
+  }
+ },
+ "trends-gadgets": {
+  "id": "gid://shopify/Collection/688577577345",
+  "descriptionHtml": "<p>Hier findest du Trends und Gadgets aus verschiedenen Produktbereichen. Die Auswahl kann sich laufend verändern.</p><p>Prüfe Funktionen, Kompatibilität, Varianten und Verfügbarkeit direkt auf der jeweiligen Produktseite.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/elektronik-technik\">Technik &amp; Gaming</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Trends & Gadgets kaufen | LuxeStyle Schweiz",
+   "description": "Entdecke Trends & Gadgets für Zuhause und Alltag: Lichtideen, Technik und Accessoires. Vergleiche Ausführungen und Produktdetails bei LuxeStyle."
+  }
+ },
+ "viral-hits": {
+  "id": "gid://shopify/Collection/689746903425",
+  "descriptionHtml": "<p><strong>Was gerade läuft.</strong> Diese Reihe wird täglich neu kuratiert: Produkte, die im Netz gerade auffallen — vom Mini-Beamer über LED-Deko bis zu Beauty-Geräten. Keine Bestenliste, sondern das, was diese Woche interessant ist.</p><p>🇨🇭 Versand in der Schweiz CHF 7, gratis ab CHF 50 · 30 Tage Rückgabe · TWINT, Klarna &amp; Karten · –10 % mit Code WELCOME10</p>",
+  "seo": {
+   "title": "Viral-Hits & TikTok-Trends kaufen | LuxeStyle Schweiz",
+   "description": "Was gerade läuft. Diese Reihe wird täglich neu kuratiert: Produkte, die im Netz gerade auffallen — vom Mini-Beamer über LED-Deko bis zu Beauty-Geräten."
+  }
+ },
+ "spass-elektronik": {
+  "id": "gid://shopify/Collection/689776329089",
+  "descriptionHtml": "<p>Günstige Elektronik zum Spielen: RC-Autos, Helikopter, Mini-Drohnen, Robo-Pets, Bausteine und Retro-Konsolen. Gratis-Versand in der Schweiz ab CHF 50 – LuxeStyle Schweiz.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/collections/elektronik-audio\">Kopfhörer &amp; Lautsprecher</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "RC-Autos, Drohnen & Spass-Elektronik kaufen | LuxeStyle",
+   "description": "RC-Autos, Drohnen, Robo-Pets und Retro-Konsolen günstig online kaufen. Gratis-Versand in der Schweiz ab CHF 50."
+  }
+ },
+ "elektronik-kleinteile": {
+  "id": "gid://shopify/Collection/692605747585",
+  "descriptionHtml": "<p>Die kleinen Helfer, die immer fehlen, wenn man sie braucht: Ladegeräte und Ladestationen, Kabel und Adapter, Powerbanks, Batterien, Netzteile und Steckdosen-Zubehör. Täglich kommen Neuheiten dazu. Gratis-Versand in der Schweiz ab CHF 50 · 30 Tage Rückgabe.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/elektronik-technik\">Technik &amp; Gaming</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Elektronik-Zubehör & Kleinteile kaufen | LuxeStyle Schweiz",
+   "description": "Die kleinen Helfer, die immer fehlen: Ladegeräte und Ladestationen, Kabel und Adapter, Powerbanks, Batterien, Netzteile und Steckdosen-Zubehör."
+  }
+ },
+ "handy-laden": {
+  "id": "gid://shopify/Collection/689869947265",
+  "descriptionHtml": "<p>USB-C-Kabel, Schnellladegeräte, Ladestationen und Qi-Charger – alles zum Laden deines Handys. Jetzt entdecken bei LuxeStyle – deinem Schweizer Online-Shop. 🇨🇭</p>",
+  "seo": {
+   "title": "Ladegeräte, Ladekabel & Wireless Charger | LuxeStyle Schweiz",
+   "description": "USB-C-Kabel, Schnellladegeräte, Ladestationen und Qi-Charger – alles zum Laden deines Handys."
+  }
+ },
+ "elektronik-audio": {
+  "id": "gid://shopify/Collection/690802196865",
+  "descriptionHtml": "<p>🎧 Kopfhörer &amp; Lautsprecher bei LuxeStyle — kuratierte Auswahl, Schweizer Online-Shop.</p>",
+  "seo": {
+   "title": "Kopfhörer & Lautsprecher | LuxeStyle Schweiz",
+   "description": "In-Ear, Over-Ear und Bluetooth-Boxen – für unterwegs und daheim. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe."
+  }
+ },
+ "elektronik-laden": {
+  "id": "gid://shopify/Collection/690802262401",
+  "descriptionHtml": "<p>Hier findest du Ladegeräte, Powerbanks und Zubehör für verschiedene Geräte. Prüfe Anschluss, Ausgangsleistung, Steckertyp, Kapazität und Kompatibilität direkt auf der jeweiligen Produktseite.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/elektronik-technik\">Technik &amp; Gaming</a></p><!-- /ls-verwandt -->",
+  "seo": {
+   "title": "Ladegeräte & Powerbanks | LuxeStyle Schweiz",
+   "description": "Ladegeräte und Powerbanks entdecken. Anschluss, Leistung, Steckertyp, Kapazität und Kompatibilität direkt auf der Produktseite prüfen."
+  }
+ },
+ "hightech-gadgets": {
+  "id": "gid://shopify/Collection/689714200961",
+  "descriptionHtml": "<p>Die neueste Technik &amp; smarten Gadgets: Drohnen, Überwachungskameras, Saugroboter, VR-Brillen, Gimbals, Massagepistolen, E-Scooter-Zubehör &amp; mehr – Innovation zum fairen Preis.</p>",
+  "seo": {
+   "title": "Hightech & Gadgets kaufen | LuxeStyle Schweiz",
+   "description": "Neueste Technik & smarte Gadgets: Drohnen, Überwachungskameras, Saugroboter, VR-Brillen, Gimbals, Massagepistolen, E-Scooter-Zubehör & mehr."
+  }
+ },
+ "lampen-leuchten": {
+  "id": "gid://shopify/Collection/689722261889",
+  "descriptionHtml": "<p>Stimmungsvolles Licht für jedes Zuhause: Unsere <strong>Lampen &amp; Leuchten</strong> reichen von eleganten Tischlampen und Nachttischlampen über moderne Stehlampen und Wandlampen bis zu hellen Deckenleuchten. Warmes Ambiente, edle Materialien und clevere LED-Technik.</p><p>Gratis-Versand in der Schweiz ab CHF 50.</p>",
+  "seo": {
+   "title": "Lampen & Leuchten kaufen – Tischlampe, Stehlampe & Deckenleuchte",
+   "description": "Lampen & Leuchten für jedes Zuhause: Tischlampe, Stehlampe, Deckenleuchte, Wandlampe & Nachttischlampe. Warmes Licht, edles Design. Schweizer Onlineshop."
+  }
+ },
+ "kuechenmaschinen-geraete": {
+  "id": "gid://shopify/Collection/755391857031",
+  "descriptionHtml": "<p>Mixer, Entsafter, Reiskocher, Toaster, Grills und weitere elektrische Küchengeräte.</p>",
+  "seo": {
+   "title": "Küchenmaschinen & Elektrogeräte online kaufen | LuxeStyle CH",
+   "description": "Küchenmaschinen & Elektrogeräte: Mixer, Entsafter, Reiskocher, Toaster und Grills. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+  }
  }
 }
