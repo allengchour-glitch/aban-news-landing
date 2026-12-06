@@ -17,6 +17,10 @@ on:
       melden:
         type: boolean
         default: false
+      tests:
+        # Im Tages-Update false: dieselben Tests liefen schon bei jedem PR und Push.
+        type: boolean
+        default: true
     secrets:
       INDEXNOW_KEY:
         required: false
@@ -48,6 +52,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   tests:
+    if: inputs.tests != false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -61,7 +66,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -B -m unittest discover -s tools/buero -p 'test_*.py'
   pflege:
-    if: github.event_name != 'pull_request'
+    if: always() && github.event_name != 'pull_request' && needs.tests.result != 'failure' && needs.tests.result != 'cancelled'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 8

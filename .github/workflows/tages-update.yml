@@ -269,6 +269,7 @@ jobs:
     uses: ./.github/workflows/buero-tagespflege.yml
     with:
       melden: true
+      tests: false
     secrets:
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       GOOGLE_SEARCH_CONSOLE_CREDENTIALS: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CREDENTIALS }}
