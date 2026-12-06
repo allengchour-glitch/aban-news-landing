@@ -27,4 +27,9 @@ schritt dein_bezug 1500 SCHARF=1 timeout 1500 python3 automation/dein_bezug.py
 # ⚠️ Ans ENDE gehängt, weil diese Datei beim Einhängen schon lief (bash liest ein laufendes Skript fortlaufend: nichts VOR der aktuellen Zeile ändern).
 schritt preis_ausr 1800 SCHARF=1 timeout 1800 python3 automation/preis_ausreisser_wache.py --drafts
 grep -E '^PREIS-AUSREISSER|^HEILUNG|^DRAFT-AUSWAHL|SELBSTTEST FEHLER|^ABBRUCH|^PAUSE' /tmp/_vk_preis_ausr.out 2>/dev/null | tail -4
+# 06.12.2026: Sicherheitshinweis + letzte Wirkaussagen bei Ozon-/UV-C-Geräten (Klasse «google-kanal-desinfektion», 71 aktive Ziele; am 06.12. 44 geschrieben, 0 Fehler).
+# ozon_sicherheit_0612.py: Selbsttest-Tor (37/37), Hinweis mit Marke VOR dem Vertrauensblock (nie doppelt), Sicherung dropship/ozon-sicherheit-0612/vorher.json, Rücklesen,
+# Rückweg --zurueck; der zweite Lauf schreibt nichts (geprüft 06.12.). Neue Ware der Klasse bekommt den Hinweis hier; läuft unter dem Text-Schloss der anderen Text-Schreiber.
+schritt ozon_sich 1500 SCHARF=1 flock -w 600 /tmp/lock_produkttext.lock timeout 900 python3 automation/ozon_sicherheit_0612.py
+grep -E '^OZON-SICHERHEIT|SELBSTTEST FEHLER|^ABBRUCH' /tmp/_vk_ozon_sich.out 2>/dev/null | tail -3
 exit 0

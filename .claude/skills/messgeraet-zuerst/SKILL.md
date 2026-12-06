@@ -128,6 +128,14 @@ und die Mutationsprobe (Bedingung ausbauen → Köder kippt) ist Teil des Selbst
 (ein Bulk-Export, ~100 s) sagte, dass die Klasse klein ist (0,07 %) und eine Wache mit enger Heilung genügt, kein Umbau des laufenden Importers. Eine **laufende bash-Datei** wird nie
 VOR ihrer aktuellen Zeile geändert (bash liest sie fortlaufend): neue Schritte ans Ende hängen, vor `exit 0`.
 
+## Einen Schutzhinweis an der Gefahr festmachen, nicht am Kanal-Etikett (06.12.2026)
+
+Der Sicherheitshinweis für Ozon-/UV-C-Geräte (`automation/ozon_sicherheit_0612.py`) ging zuerst nur an die 71 Produkte mit dem Klassen-Tag `google-kanal-desinfektion`; die Gegenprobe über die
+Gesamtheit (14 Suchbegriffe, 665 Produkte) fand 9 weitere Geräte ohne Hinweis («UV-Sterilisation» nur im Text, Pinselbox mit Ozon, UV-Tasche für Babyflaschen). Das Kanal-Etikett beantwortet
+«was darf beworben werden» (Titel-Treffer, Betreiber-Linie), ein Hinweis beantwortet «was gefährdet die Käuferin» — die beiden Mengen sind nicht gleich. Der Zugang braucht eindeutige Wörter plus
+Gegenfälle aus dem Bestand (Nagellampe, UV-Schutz, «Ozonmenge», «Ozonschicht», «beständig gegen UV-Desinfektion»); die Gegenfälle zeigte erst der Trockenlauf, darum die Liste der geplanten
+Änderungen vor dem Scharfschalten lesen. Bei Ersatz-Tabellen ist «Stelle fehlt» nach einer ENTFERNUNG der Erfolg des Erstlaufs: den Zielzustand prüfen, nicht die Fundstelle.
+
 ## Werkzeug-Hinweise für dieses Repo
 
 - Node ist `/opt/node22/bin/node` (v22).

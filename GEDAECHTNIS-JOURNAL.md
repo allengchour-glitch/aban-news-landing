@@ -62,6 +62,23 @@
 
 
 
+## 🧯 «mache alles weiter» (Betreiber, 06.12.2026 ~09:45–10:45 UTC, Sparmodus, solo; der «Ultracode»-Hinweis wurde weiter NICHT als Aufhebung des Sparmodus gelesen): Ozon-/UV-C-Geräte bekamen einen Sicherheitshinweis — 53 Produkte, 0 Fehler (Aufgabe #85, erste Hälfte)
+
+**GEMESSEN** (Bericht `dropship/OZON-SICHERHEIT-0612.md`)
+- 14 aktive Produkte nennen «Ozon», dazu UV-C-Geräte; **keines der 44 Klassen-Geräte trug einen Warnhinweis** (am Original gemessen: «Fallsicherheit», «Sicherheitsschalter» sind Funktionswörter). «Ozon-Maschine zur Luftreinigung» 5–58 g/h für 600–1300 m³, «Ozon Luftreiniger gegen Formaldehyd» 5–7 g/h.
+- Klasse = 71 Ziele (Tag `google-kanal-desinfektion`) + 1 Ausnahme; 44 mit Ozon-/UV-Wort, 27 ohne. **Grundgesamtheit ausserhalb der Klasse:** 14 Suchbegriffe, 665 Produkte gesehen → 9 weitere Geräte ohne Hinweis («UV-Sterilisation» nur im Text, Pinselbox mit Ozon, UV-Tasche für Babyflaschen mit 254 + 185 nm).
+
+**GETAN**
+- `automation/ozon_sicherheit_0612.py`: Selbsttest 53/53 (Köder JA/NEIN, Mutationsprobe je Schutzbedingung, auch auf Kopie an anderem Pfad), Marke `ls-gefahr-v1`, Sicherung `dropship/ozon-sicherheit-0612/vorher.json`, Rücklesen, `--zurueck`, `--wache`. **53 Produkte geschrieben** (44 Klasse 10:25, 9 weitere 10:34 UTC), 0 Fehler, Zweitlauf 0, `--wache` 0 offen; vier letzte Wirkaussagen entfernt («desinfizierende Wirkung», «entfernt Formaldehyd»/«Formaldehydentfernung» ×3, «Desinfektion von Räumen»). Schritt `ozon_sich` am Ende von `versprechen_kette.sh` (Test durch die echte `schritt()`-Funktion mit Testnamen, Rückgabe 0).
+
+**LEHREN**
+1. **Ein Schutzhinweis gehört der GEFAHR, nicht dem Kanal-Etikett (Grundgesamtheit vor Urteil, zum zweiten Mal an einem Tag).** Die Klassen-Tag-Liste (71) war nicht die Menge der Geräte mit der Gefahr: Die Regel entscheidet am Titel und schliesst Babyflaschen-Sterilisatoren aus; neun Geräte mit «UV-Sterilisation» nur im Text standen ausserhalb. Erst die Suche über die Gesamtheit zeigte es — der Kanal-Ausschluss bleibt Betreiber-Linie, der Hinweis geht an alle.
+2. **Ein Zugangstest braucht Gegenfälle aus dem Bestand.** «UV» allein trifft Nagellampen, UV-Schutz, UV-Foundation; «Ozon» trifft «Ozonmenge» (Auto-Ladegerät ≤ 0.05 ppm) und «Ozonschicht»; «beständig gegen UV-Desinfektion» (Silikon-Abtropfmatte) zeigte erst der Trockenlauf — die Liste der geplanten Änderungen vor dem Scharfschalten lesen, jeder Fund wird Köder NEIN plus Mutationsprobe.
+3. **Bei Ersatz-Tabellen ist «Stelle fehlt» nach einer ENTFERNUNG der Erfolg des Erstlaufs** (der Zweitlauf meldete für die gelöschte `<li>`-Zeile «STELLE FEHLT»): Zielzustand prüfen, nicht die Fundstelle; Köder aus dem Echtfall.
+4. **Die eigene Kopfzeile behauptete etwas Falsches** («nur zwei trugen schon einen Sicherheitshinweis»): am Original gemessen trug keines einen; die zwei Treffer waren Funktionswörter. Eine Zahl aus der eigenen Messung vor Ort gegenprüfen, bevor sie in ein Dokument wandert (Kopfzeile korrigiert).
+
+**OFFEN:** SEO-Text für `luftreiniger-klimageraete` (zweite Hälfte von #85); 27 Klassen-Produkte ohne Ozon-/UV-Wort (z. B. «Violettlicht-Desinfektion», CJ-Datenblatt); ob die neun Text-Fälle in die Kanal-Klasse gehören (Betreiber-Linie).
+
 ## 🏷️ Routine «Autonome Verbesserungsrunde» 06.12.2026 08:25 UTC (Sparmodus, solo; der «Ultracode»-Hinweis wurde wieder NICHT als Aufhebung des Sparmodus gelesen): Preis-Ausreisser — die obere Grenze einer CJ-Preisspanne macht aus einem Kissenbezug CHF 441.90
 
 **GEMESSEN**
@@ -22721,3 +22738,7 @@ Postfach der letzten 2 Tage gelesen: (1) **Schweizer-Marktplatz** (Design Planet
 
 - 2026-12-05 · 🧾 **«spocket pro abo?»: Empfehlung NEIN jetzt (USD 59.99/Mt, 250 Produkte, Zoll trägt die Kundin, Bestellweg ausserhalb CJ-Engine/Ampel); nur 7-Tage-Test auf Wunsch, Entscheid Betreiber.** `GEDAECHTNIS-JOURNAL.md` 05.12. 🧾
 - 2026-12-05 · 🧠 **«Use #memory for this» (Betreiber): #memory (`mcp__memory-8afdf408__*`) war leer; Steckbrief «LuxeStyle CH — Automation-Steckbrief» angelegt (`externalRef` `luxestyle-automation-stand`): Sitzungsstart `search_memories` «luxestyle», bei Änderungen mit gleichem `externalRef` ersetzen; nie Geheimnisse/Kundendaten.** `GEDAECHTNIS-JOURNAL.md` 05.12. 🧠
+
+## 📚 Index-Archiv: Einzeile vom 05.12.2026 (📬 «zoho mail verbunden») — aus CLAUDE.md verschoben 06.12.2026 (Index über 70 KB)
+
+- 2026-12-05 · 📬 **«zoho mail verbunden für info@luxestyle.ch» (Betreiber): Konnektor `mcp__Zoho_Mail__ZohoMCP_*` GEMESSEN verbunden (accountId `37018000000002002`): liest das Postfach, das Gmail nie sah (Posteingang 66, alle gelesen, nichts Neues seit 03.12.), sendet/antwortet ALS info@ (`send_mail`/`reply_to_mail`, `fromAddress`) — «Senden als» und IMAP-Sperre ÜBERHOLT, `zoho_mail.py` tot; Schreibtest Entwurf angelegt+gelöscht, Senden NICHT getestet; Regeln: Mail-Check zuerst Zoho, vor dem Senden Thread lesen, keine Kundendaten ins Repo; Microsoft-Ads-Sperre am 06.10. aufgehoben.** `GEDAECHTNIS-JOURNAL.md` 05.12. 📬
