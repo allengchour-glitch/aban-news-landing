@@ -14082,3 +14082,8 @@ portabler-wasserkocher-629000	2607131223221620300	16	16.76	ok	landeseite
 tubular-haarwickler-5-in-1-mit-negativ-ionen-603100	2505171456151603600	7	21.08	ok	landeseite
 menstruationscup-fur-frauen-625600	2607131158551626100	16	5.32	ok	landeseite
 multifunktionaler-automatischer-wellenlockenst-626700	2505140230021627100	7	16.22	ok	landeseite
+anion-auto-lockenstab-mit-ionen-616000	2505141449241616300	7	14.97	ok	landeseite
+bambusfaser-bettwasche-607300	2607131133211607900	16	13.03	ok	landeseite
+automatischer-haarewickler-32mm-fur-faule-613800	2505080212421614200	7	11.92	ok	landeseite
+kabelloser-haarglatter-und-lockenwickler-627600	2504290130371628600	7	9.73	ok	landeseite
+portable-haarkrausler-612000	2504250535091612600	7	11.92	ok	landeseite
