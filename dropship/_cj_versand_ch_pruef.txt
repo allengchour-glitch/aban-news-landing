@@ -14748,3 +14748,8 @@ retro-minirock-637200	2607150151281637800	16	8.73	ok	landeseite
 hochtaillierter-sportrock-630000	2607150141021630800	16	10.09	ok	landeseite
 yoga-hosen-623400	2605180634401624000	16	7.43	ok	landeseite
 portables-einzelturen-moskitonetz-fur-camping-624700	2605170249591625300	16	14.37	ok	landeseite
+multifunktionaler-wasserdichter-picknick-teppi-611700	2605160854451612200	16	7.25	ok	landeseite
+kleiner-schulter-rucksack-aus-rindleder-310784	1625736665580974080	16	11.64	ok	landeseite
+herrenleder-umhangetasche-vintage-326272	1625411351030018048	16	11.64	ok	landeseite
+leder-messenger-tasche-991168	1624961676183351296	16	15.43	ok	landeseite
+retro-ritter-hosentaschenaccessoires-320256	1599217706212012032	16	5.47	ok	landeseite
