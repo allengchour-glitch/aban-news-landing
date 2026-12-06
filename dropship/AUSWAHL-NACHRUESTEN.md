@@ -1,11 +1,11 @@
-# Auswahl nachrüsten — scharf 2026-12-06 10:26 UTC
+# Auswahl nachrüsten — scharf 2026-12-06 11:27 UTC
 
-umgebaut: 1 · MANUELL: 456 · Fehler: 0
+umgebaut: 5 · MANUELL: 456 · Fehler: 0
 
 ## MANUELL (Grund)
 
+- Bambus-Dampfdämpfer aus Fichtenholz (`bambus-dampfdampfer-aus-fichtenholz-600000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gelbes Quietschspielzeug zum Kauen für kleine Hunde (`gelbes-quietschspielzeug-zum-kauen-fur-kleine-637900`): Titel nennt nur «Klein» (Grösse: ['Klein', 'Gross']) → Titel prüfen (Mensch)
 - Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elektrischer Zaunverstärker mit Doppelanzeige (`elektrischer-zaunverstarker-mit-doppelanzeige-100736`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
