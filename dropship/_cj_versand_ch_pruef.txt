@@ -14037,3 +14037,5 @@ zitrus-krauter-kerze-163266	-	-	-	unklar pid 1602002 Product has been removed fr
 4-in-1-messerscharfer-schwarz-ca325b	-	-	-	unklar pid 16900500 Insufficient API points. Used 	klinge
 4-in-1-messerscharfer-schwarz-ca325b	10EB6AEF-DCDA-4DC4-92EB-00FD0FC29751	16	9.57	ok	klinge
 aroma-diffuser-holzoptik-400ml-ultraschall-luftbefeuchter-mit-7-led-farben	-	-	-	unklar keine CJ-SKU	landeseite
+streifen-bluse-marbella-color-block-kurzarm	-	-	-	unklar keine CJ-SKU	landeseite
+spitzen-bluse-dentelle-v-ausschnitt-loose-fit	-	-	-	unklar keine CJ-SKU	landeseite
