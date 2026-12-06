@@ -1,0 +1,16 @@
+{
+ "eigene": {
+  "gid://shopify/ProductVariant/55777948008833": {
+   "grund": "Printful 5599797_9526 (Variante 9526, Bella+Canvas 3001 White XS): supplier_out_of_stock in allen Regionen, geprueft 06.12.2026",
+   "seit": "2026-12-06",
+   "sku": "5599797_9526",
+   "titel": "Unisex T-Shirt – Selbst gestalten",
+   "vorher": {
+    "policy": "CONTINUE",
+    "qty": 0,
+    "tracked": true
+   }
+  }
+ },
+ "serien": {}
+}
