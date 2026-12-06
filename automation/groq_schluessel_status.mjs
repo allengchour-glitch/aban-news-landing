@@ -15,11 +15,11 @@
 //
 //   node automation/groq_schluessel_status.mjs --zeile [--probe-fehlende]   eine Zeile für den Aufseher («GROQ-SCHLÜSSEL: …»); ohne Netz, ausser --probe-fehlende fragt neue Schlüssel und prüft fällige Gültigkeiten
 //   node automation/groq_schluessel_status.mjs --probe [--alle]             Schlüssel ohne bekanntes Konto (--alle: jeden) abfragen, fällige Gültigkeiten prüfen und die Karte füllen
-//   node automation/groq_schluessel_status.mjs --tarif-messen               Sofortmessung des Tarifs je Konto (eine Anfrage mit max_tokens 1 je Konto, liest nur x-ratelimit-limit-requests) — der Nachprüfweg für die Betreiber-Karte «groq_developer»
+//   node automation/groq_schluessel_status.mjs --tarif-messen               Sofortmessung des Tarifs je Konto (eine Anfrage mit max_tokens 1 je Konto, liest nur x-ratelimit-limit-requests, speichert in die Tarif-Datei) — der Nachprüfweg für die Betreiber-Karte «groq_developer»
 //   node automation/groq_schluessel_status.mjs --selbsttest                 Gegenprobe (Exit 0 = alles grün)
 //   node automation/groq_schluessel_status.mjs --mutationen                 jede Schutzbedingung einzeln ausgebaut (Kopie in /tmp): der Selbsttest MUSS jedes Mal rot werden
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { realpathSync, readFileSync } from 'node:fs';
+import { realpathSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { karteLesen, karteMischen, orgAusText } from './lib/groq_org_karte.mjs';
 
 export const PROBE_MODELL = (process.env.GROQ_PROBE_MODELL || 'openai/gpt-oss-safeguard-20b').trim();
@@ -28,9 +28,15 @@ export const PROBE_ZEIT_MS = 25000;   // EINE Zeitgrenze für beide Phasen (der 
 export const FEHLER_AB = 3;           // ab so vielen Fehlversuchen der Konto-Probe in Folge meldet die Zeile «Konto-Probe ohne Ergebnis» (Gegenlesung W5)
 // TARIF (Routine-Runde 06.12.2026): die Betreiber-Karte «groq_developer» verspricht «die Zeile zeigt nach dem Upgrade den bezahlten Tarif» — die Konto-Probe fragt ein bekanntes Konto aber nie wieder, die Zeile blieb nach dem
 // Upgrade unverändert (ein Haken ohne Nachprüfweg). Quelle ohne Netz und ohne Kosten: die Beobachtungsdatei von groq_text.mjs (Kopfzeile x-ratelimit-limit-requests = Anfragen je TAG, je Modell und Organisation; jeder echte Aufruf
-// der Importer, der Jury und der Übersetzer schreibt sie). GEMESSEN 06.12.: Gratis = 1'000 (ab 14.12.2026: 100), «Developer» = 500'000 Anfragen/Tag.
+// über groq_text.mjs schreibt sie — nur Aufrufe über die Kette, das Zweitkonto wird dadurch kaum aufgefrischt). GEMESSEN 06.12.: Gratis = 1'000 Anfragen/Tag (ab 14.12.2026 laut Groq-Mail 100); «Developer» = 500'000 steht NUR in der Groq-Doku —
+// ein Developer-Konto wurde hier nie beobachtet, die Schwelle 100'000 trennt beide mit grossem Abstand. Gegenlesung F1/T4: Konten OHNE frischen Eintrag (unter 24 h) misst der Aufseher selbst (eine Anfrage mit max_tokens 1) und legt das Ergebnis
+// in eine eigene kleine Tarif-Datei (nur Organisation, Limit, Zeit — nie ein Schlüssel); je Konto höchstens einmal je 24 h, ein Fehlversuch frühestens nach einer Stunde wieder.
 export const TARIF_BEZAHLT_AB = 100000;
 export const TARIF_ALTER_H = 48;      // eine ältere Beobachtung sagt nichts über den heutigen Tarif (groq_text.mjs verwirft selbst alles über 48 h)
+export const TARIF_FRISCH_H = 24;     // ein Konto mit einem Eintrag unter 24 h (Beobachtung oder Messung) wird nicht gemessen
+export const TARIF_PAUSE_SEK = 3600;  // ein fehlgeschlagener Messversuch wird frühestens nach einer Stunde wiederholt
+// Tarif-Datei (Messungen des Aufsehers): Organisation → { lim, t[, versucht] }; GROQ_TMP_DIR lenkt sie mit den anderen Dateien um (Selbsttest und Mutationsprobe schreiben nie in die echte /tmp-Datei)
+export const TARIF_DATEI = process.env.GROQ_TARIF_DATEI || (process.env.GROQ_TMP_DIR || '/tmp') + '/groq_tarif.json';
 // Gegenlesung SYMLINK: Node löst import.meta.url auf den echten Pfad auf, process.argv[1] nicht — auf dem Hetzner-Server ist das Repo ein Symlink, und der Aufseher ruft mit dem Symlink-Pfad auf: das Werkzeug tat NICHTS (Exit 0, keine Zeile).
 const hauptDatei = () => { try { return pathToFileURL(realpathSync(process.argv[1])).href; } catch { return ''; } };
 const zeitFuer = (ende) => Math.min(20000, Math.max(3000, ende - Date.now() + 5000));   // Zeitgrenze je Anfrage: nie länger als 5 s über die Gesamtgrenze hinaus, nie weniger als 3 s
@@ -62,17 +68,43 @@ export function planBauen(plaetze, karte, kennungVon, gruppeVon = () => null, je
 // ── Tarif je Konto aus den Kopfzeilen der Beobachtungsdatei (Konstanten oben) ───────────────────────────────────────────────────────────────────────────────────────────────
 // Nur Einträge mit ECHTER Organisations-ID (`modell|org:org_…`; die Vorgabe-Namen g0/g1 stammen aus der Zeit vor der Konten-Karte), nicht älter als TARIF_ALTER_H, nicht aus der Zukunft. Je Konto gilt der JÜNGSTE Eintrag
 // (nicht der höchste): ein Wechsel in beide Richtungen — Upgrade wie Rückstufung — zeigt sich sofort.
-export function tarifeAus(beob, jetzt = Date.now()) {
+export function tarifeAus(beob, jetzt = Date.now(), messungen = {}) {
   const aus = new Map();
-  for (const [k, v] of Object.entries(beob || {})) {
-    const m = /\|org:(org_[A-Za-z0-9]+)$/.exec(k), lim = Number(v?.lim), t = Number(v?.t);
-    if (!m || !(lim > 0) || !Number.isFinite(t) || t > jetzt + 60e3 || jetzt - t > TARIF_ALTER_H * 3600e3) continue;
-    const alt = aus.get(m[1]);
-    if (!alt || t > alt.t) aus.set(m[1], { lim, t, bezahlt: lim >= TARIF_BEZAHLT_AB });
-  }
+  const nehmen = (org, v) => {
+    const lim = Number(v?.lim), t = Number(v?.t);
+    if (!(lim > 0) || !Number.isFinite(t) || t > jetzt + 60e3 || jetzt - t > TARIF_ALTER_H * 3600e3) return;
+    const alt = aus.get(org);
+    if (!alt || t > alt.t) aus.set(org, { lim, t, bezahlt: lim >= TARIF_BEZAHLT_AB });
+  };
+  for (const [k, v] of Object.entries(beob || {})) { const m = /\|org:(org_[A-Za-z0-9]+)$/.exec(k); if (m) nehmen(m[1], v); }
+  // zweite Quelle (Gegenlesung F1): Messungen des Aufsehers, Schlüssel = Organisation; der jüngste Eintrag beider Quellen gilt
+  for (const [org, v] of Object.entries(messungen || {})) if (/^org_[A-Za-z0-9]+$/.test(org)) nehmen(org, v);
   return aus;
 }
 export function kontingentLesen(datei) { try { return JSON.parse(readFileSync(datei, 'utf8')) || {}; } catch { return {}; } }
+// Messergebnisse (Gegenlesung F1) in die Tarif-Datei: je Konto { lim, t } bei Erfolg, bei Fehlversuch bleibt der frühere Erfolg stehen und «versucht» kommt dazu; atomar (tmp + rename), mit den bisherigen Einträgen gemischt. true = geschrieben.
+export function tarifSpeichern(datei, berichte, jetzt = Date.now()) {
+  try {
+    const alt = kontingentLesen(datei), neu = { ...alt };
+    for (const b of berichte) {
+      if (!b.org) continue;
+      if (b.lim > 0) neu[b.org] = { lim: b.lim, t: jetzt };
+      else neu[b.org] = { ...(alt[b.org] || {}), versucht: jetzt };
+    }
+    const tmp = datei + '.tmp' + process.pid;
+    writeFileSync(tmp, JSON.stringify(neu)); renameSync(tmp, datei);
+    return true;
+  } catch { return false; }
+}
+// Konten, für die weder Beobachtung noch Messung unter TARIF_FRISCH_H vorliegt und deren letzter Messversuch länger als TARIF_PAUSE_SEK her ist (Reihenfolge wie plan.kontoOrgs)
+export function tarifFaellig(plan, tarife, messungen = {}, jetzt = Date.now()) {
+  return plan.kontoOrgs.filter(o => {
+    const e = tarife.get(o);
+    if (e && jetzt - e.t < TARIF_FRISCH_H * 3600e3) return false;
+    const v = Number(messungen?.[o]?.versucht);
+    return !(Number.isFinite(v) && jetzt - v < TARIF_PAUSE_SEK * 1000);
+  });
+}
 const mitHochkomma = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
 // «Plätze 1,2,4,5 Developer ✓ (500'000/Tag)» · «Platz 3 Gratis (1'000/Tag)» · ohne Wert: «Platz 3 <unbekannt>»
 const kontoTarifText = (plaetze, o, unbekannt) => `${plaetze.length > 1 ? 'Plätze' : 'Platz'} ${plaetze.join(',')} ` + (o ? `${o.bezahlt ? 'Developer ✓' : 'Gratis'} (${mitHochkomma(o.lim)}/Tag)` : unbekannt);
@@ -90,7 +122,7 @@ export function zeileAus(p, { reserveLeer = false, reserveNr = '', probeInKette 
   if (p.ungueltig.length) teile.unshift(`Platz ${p.ungueltig.join(',')} ungültig oder gesperrt — Schlüssel prüfen/ersetzen`);
   if (p.widerlegt) teile.push('Gruppen-Vorgabe widerlegt (die Karte gilt, der Code läuft ohne Vorgabe)');
   else if (k > 1) {
-    // Sind ALLE Konten im bezahlten Tarif, gibt es kein Gratis-Limit mehr zu umgehen: dann entfällt der Hinweis; ist nur ein Teil bezahlt, bleibt der Rest eine Entscheidung des Betreibers
+    // Sind ALLE Konten im bezahlten Tarif, gibt es nach unserer Annahme kein Gratis-Limit mehr zu umgehen (die AUP nennt «Limits» allgemein — das ist eine Annahme, kein Beleg): dann entfällt der Hinweis; ist nur ein Teil bezahlt, bleibt der Rest eine Entscheidung des Betreibers
     const bezahlt = p.kontoOrgs.filter(o => tarife?.get(o)?.bezahlt).length;
     if (bezahlt === 0) teile.push('mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');
     else if (bezahlt < k) teile.push('mehrere Konten gegen Limits verbietet die Groq-AUP — Konten ohne bezahlten Tarif: Betreiber-Entscheid');
@@ -184,10 +216,11 @@ export function zuFragen(plan, karte, { alle = false, jetzt = Date.now() } = {})
 }
 
 // ── Sofortmessung des Tarifs (--tarif-messen): je KONTO ein Schlüssel, EINE Anfrage mit max_tokens 1 an das erste Kettenmodell; gelesen wird nur die Kopfzeile x-ratelimit-limit-requests (die Anfrage zählt 1 vom Tageslimit,
-// im bezahlten Tarif Bruchteile eines Rappens). Schreibt nichts in die Karte oder die Beobachtungsdatei — die Zeile des Aufsehers folgt, sobald der nächste echte Aufruf die Beobachtungsdatei auffrischt.
-export async function tarifMessen({ plaetze, plan, modell }, fetchFn = globalThis.fetch, timeoutMs = 20000) {
+// im bezahlten Tarif Bruchteile eines Rappens). Schreibt nichts in die Karte oder die Beobachtungsdatei; das Ergebnis speichert der Aufrufer in die Tarif-Datei (tarifSpeichern), die die Zeile als zweite Quelle liest.
+export async function tarifMessen({ plaetze, plan, modell, nur = null }, fetchFn = globalThis.fetch, timeoutMs = 20000) {
   const berichte = [];
   for (let i = 0; i < plan.konten.length; i++) {
+    if (nur && !nur.includes(plan.kontoOrgs[i])) continue;      // nur die fälligen Konten (Aufseher); ohne Angabe alle (--tarif-messen)
     const pl = plan.konten[i], eintrag = plaetze.find(x => pl.includes(x.platz) && schluesselFormatOk(x.key));
     const b = { plaetze: pl, org: plan.kontoOrgs[i], lim: null, bezahlt: false, fehler: null };
     berichte.push(b);
@@ -209,7 +242,7 @@ async function umgebung() {
   // Gegenlesung T3: liegt das Probe-Modell IN der Kette (oder ist es das Bildmodell), kostet die «kostenlose» Probe echtes Kontingent bzw. Geld → keine Konto-Probe, Warnung in der Zeile
   const probeInKette = [...m.GROQ_MODELLE.map(x => x.model), m.RESERVE_MODELL].includes(PROBE_MODELL);
   return { plaetze: m.schluesselPlaetze(), kennungVon: m.schluesselKennung, gruppeVon: m.vorgabeGruppe, kartenDatei: m.ORG_KARTE_DATEI, reserveLeer: m.RESERVE_LEER, probeInKette,
-    kontingentDatei: m.KONTINGENT_DATEI, tarifModell: (process.env.GROQ_TARIF_MODELL || m.GROQ_MODELLE[0].model).trim() };
+    kontingentDatei: m.KONTINGENT_DATEI, tarifDatei: TARIF_DATEI, tarifModell: (process.env.GROQ_TARIF_MODELL || m.GROQ_MODELLE[0].model).trim() };
 }
 
 // Jede Probe wird SOFORT in die Karte geschrieben (Gegenlesung W3/ENDSCHREIBEN): früher lag alles im Speicher und wurde nach der Schleife gespeichert — ein Abbruch durch `timeout 40` des Aufsehers oder eine nicht beschreibbare
@@ -239,7 +272,10 @@ async function main(argv) {
   const env = await umgebung();
   if (argv.includes('--tarif-messen')) {      // Sofortmessung: ein Schlüssel je bekanntem Konto, nur die Kopfzeile wird gelesen (kein Schreiben); ohne bekannte Konten vorher --probe
     const karteT = karteLesen(env.kartenDatei);
-    console.log(tarifMessZeile(await tarifMessen({ plaetze: env.plaetze, plan: planBauen(env.plaetze, karteT, env.kennungVon, env.gruppeVon), modell: env.tarifModell })));
+    const berichte = await tarifMessen({ plaetze: env.plaetze, plan: planBauen(env.plaetze, karteT, env.kennungVon, env.gruppeVon), modell: env.tarifModell });
+    console.log(tarifMessZeile(berichte));
+    const gespeichert = tarifSpeichern(env.tarifDatei, berichte);
+    if (!gespeichert) console.error('Hinweis: Messung nicht gespeichert (Tarif-Datei nicht beschreibbar) — die Zeile des Aufsehers zeigt sie nicht');
     return;
   }
   const wollProbe = argv.includes('--probe') || argv.includes('--probe-fehlende');
@@ -259,11 +295,19 @@ async function main(argv) {
       const g = await gueltigkeitPruefen(env, faellig, globalThis.fetch, Date.now(), PROBE_ZEIT_MS, ende);
       if (argv.includes('--probe')) for (const x of g) console.log(`Platz ${x.platz}: ${x.gueltig ? 'gültig' : x.ungueltig ? (x.gesperrt ? 'GESPERRT' : x.lokal ? 'UNGÜLTIG (Format: fetch lehnt den Schlüssel schon lokal ab)' : 'UNGÜLTIG') : 'keine Aussage — ' + x.fehler}`);
     }
+    // Tarif (Gegenlesung F1/T4): Konten ohne frischen Eintrag (das Zweitkonto wird von den Importern kaum benutzt) misst der Aufseher selbst — höchstens einmal je 24 h, nur innerhalb der Zeitgrenze
+    const karteT = karteLesen(env.kartenDatei), planT = planBauen(env.plaetze, karteT, env.kennungVon, env.gruppeVon), messungen = kontingentLesen(env.tarifDatei);
+    const tarifDran = tarifFaellig(planT, tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), messungen), messungen);
+    if (tarifDran.length && Date.now() < ende) {
+      const bt = await tarifMessen({ plaetze: env.plaetze, plan: planT, modell: env.tarifModell, nur: tarifDran }, globalThis.fetch, zeitFuer(ende));
+      tarifSpeichern(env.tarifDatei, bt);
+      if (argv.includes('--probe')) console.log(tarifMessZeile(bt));
+    }
   }
   if (argv.includes('--zeile') || !wollProbe) {
     const karte = karteLesen(env.kartenDatei);
     console.log(zeileAus(planBauen(env.plaetze, karte, env.kennungVon, env.gruppeVon), { reserveLeer: !!env.reserveLeer, reserveNr: String(process.env.GROQ_RESERVE_SCHLUESSEL || '').trim().replace(/[^0-9]/g, '').slice(0, 3), probeInKette: !!env.probeInKette,
-      tarife: tarifeAus(kontingentLesen(env.kontingentDatei)) }));
+      tarife: tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), kontingentLesen(env.tarifDatei)) }));
   }
 }
 
@@ -278,7 +322,7 @@ async function selbsttest() {
   const P5 = [1, 2, 3, 4, 5].map(i => ({ platz: i, key: 'k' + i }));
   const leer = { orgs: {}, ungueltig: {}, geprueft: {}, stand: 0 };
   const karte = (orgs, mehr = {}) => ({ ...leer, orgs, ...mehr });
-  const A = 'org_AAAAAA', B = 'org_BBBBBB', C = 'org_CCCCCC';
+  const A = 'org_01jx9f4k2m7q8r3t5v6w0y1z2a', B = 'org_01k3a7b9c2d4e6f8g0h1j2k3m4', C = 'org_01m5c9d1e3f5g7h9j1k3m5n7p9';
   const p = (orgs, plaetze = P5, mehr = {}) => planBauen(plaetze, karte(orgs, mehr), kv, (k) => G[k] || null);
 
   // Plan und Zeile
@@ -311,16 +355,16 @@ async function selbsttest() {
   // ── Tarif aus den Kopfzeilen (Routine-Runde 06.12.2026): Beobachtungsdatei → Tarif je Konto → Zeile; Sofortmessung ───────────────────────────────────────────────────────────────
   const TJ = 1_800_000_000_000, ob = (lim, alterMin = 5) => ({ rest: lim - 5, lim, t: TJ - alterMin * 60e3 });
   const tfr = (beob) => [...tarifeAus(beob, TJ)].map(([o, v]) => [o, v.lim, v.bezahlt]);
-  pruefe('tarifeAus: Gratis (1000) je Konto aus dem jüngsten Eintrag', tfr({ 'openai/gpt-oss-20b|org:org_AAAAAA': ob(1000, 5), 'openai/gpt-oss-120b|org:org_AAAAAA': ob(1000, 30), 'openai/gpt-oss-20b|org:org_BBBBBB': ob(1000, 7) }), [['org_AAAAAA', 1000, false], ['org_BBBBBB', 1000, false]]);
-  pruefe('tarifeAus: Developer (500000) erkannt', tfr({ 'm|org:org_AAAAAA': ob(500000) }), [['org_AAAAAA', 500000, true]]);
-  pruefe('tarifeAus: Grenze — 100000 ist bezahlt, 99999 nicht', tfr({ 'm|org:org_AAAAAA': ob(100000), 'm|org:org_BBBBBB': ob(99999) }), [['org_AAAAAA', 100000, true], ['org_BBBBBB', 99999, false]]);
-  pruefe('tarifeAus: der JÜNGSTE Eintrag gilt — nicht der höchste, nicht der erste, nicht der älteste (Rückstufung zeigt sich sofort)', tfr({ 'a|org:org_AAAAAA': ob(500000, 180), 'b|org:org_AAAAAA': ob(1000, 1), 'c|org:org_AAAAAA': ob(500000, 90) }), [['org_AAAAAA', 1000, false]]);
-  pruefe('tarifeAus: der JÜNGSTE Eintrag gilt auch beim Upgrade, die Reihenfolge in der Datei ist egal', [tfr({ 'b|org:org_AAAAAA': ob(500000, 1), 'a|org:org_AAAAAA': ob(1000, 180) }), tfr({ 'a|org:org_AAAAAA': ob(1000, 180), 'b|org:org_AAAAAA': ob(500000, 1) })], [[['org_AAAAAA', 500000, true]], [['org_AAAAAA', 500000, true]]]);
-  pruefe('tarifeAus: Eintrag älter als 48 h zählt nicht, 47 h schon', tfr({ 'm|org:org_AAAAAA': ob(500000, 48 * 60 + 1), 'm|org:org_BBBBBB': ob(500000, 47 * 60) }), [['org_BBBBBB', 500000, true]]);
-  pruefe('tarifeAus: Eintrag aus der Zukunft (mehr als 1 min voraus) zählt nicht, 30 s voraus schon', tfr({ 'm|org:org_AAAAAA': ob(500000, -2), 'm|org:org_BBBBBB': ob(500000, -0.5) }), [['org_BBBBBB', 500000, true]]);
-  pruefe('tarifeAus: Vorgabe-Namen (g0), fremde Schlüsselformen, lim 0/negativ/Text und kaputte Einträge zählen nicht', tfr({ 'm|org:g0': ob(500000), 'm|grp:org_AAAAAA': ob(500000), org_AAAAAA: ob(500000), 'm|org:org_A': ob(0), 'm|org:org_B': ob(-5), 'm|org:org_C': { lim: 'x', t: TJ }, 'm|org:org_D': null, 'm|org:org_E': { lim: 1000 } }), []);
+  pruefe('tarifeAus: Gratis (1000) je Konto aus dem jüngsten Eintrag', tfr({ 'openai/gpt-oss-20b|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(1000, 5), 'openai/gpt-oss-120b|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(1000, 30), 'openai/gpt-oss-20b|org:org_01k3a7b9c2d4e6f8g0h1j2k3m4': ob(1000, 7) }), [['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 1000, false], ['org_01k3a7b9c2d4e6f8g0h1j2k3m4', 1000, false]]);
+  pruefe('tarifeAus: Developer (500000) erkannt', tfr({ 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000) }), [['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 500000, true]]);
+  pruefe('tarifeAus: Grenze — 100000 ist bezahlt, 99999 nicht', tfr({ 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(100000), 'm|org:org_01k3a7b9c2d4e6f8g0h1j2k3m4': ob(99999) }), [['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 100000, true], ['org_01k3a7b9c2d4e6f8g0h1j2k3m4', 99999, false]]);
+  pruefe('tarifeAus: der JÜNGSTE Eintrag gilt — nicht der höchste, nicht der erste, nicht der älteste (Rückstufung zeigt sich sofort)', tfr({ 'a|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, 180), 'b|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(1000, 1), 'c|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, 90) }), [['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 1000, false]]);
+  pruefe('tarifeAus: der JÜNGSTE Eintrag gilt auch beim Upgrade, die Reihenfolge in der Datei ist egal', [tfr({ 'b|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, 1), 'a|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(1000, 180) }), tfr({ 'a|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(1000, 180), 'b|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, 1) })], [[['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 500000, true]], [['org_01jx9f4k2m7q8r3t5v6w0y1z2a', 500000, true]]]);
+  pruefe('tarifeAus: Eintrag älter als 48 h zählt nicht, 47 h schon', tfr({ 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, 48 * 60 + 1), 'm|org:org_01k3a7b9c2d4e6f8g0h1j2k3m4': ob(500000, 47 * 60) }), [['org_01k3a7b9c2d4e6f8g0h1j2k3m4', 500000, true]]);
+  pruefe('tarifeAus: Eintrag aus der Zukunft (mehr als 1 min voraus) zählt nicht, 30 s voraus schon', tfr({ 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000, -2), 'm|org:org_01k3a7b9c2d4e6f8g0h1j2k3m4': ob(500000, -0.5) }), [['org_01k3a7b9c2d4e6f8g0h1j2k3m4', 500000, true]]);
+  pruefe('tarifeAus: Vorgabe-Namen (g0), fremde Schlüsselformen (Suffix, ohne «|», anderes Präfix), lim 0/negativ/Text und kaputte Einträge zählen nicht', tfr({ 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a|x': ob(500000), 'm-org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000), 'm|org:g0': ob(500000), 'm|grp:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(500000), org_01jx9f4k2m7q8r3t5v6w0y1z2a: ob(500000), 'm|org:org_A': ob(0), 'm|org:org_B': ob(-5), 'm|org:org_C': { lim: 'x', t: TJ }, 'm|org:org_D': null, 'm|org:org_E': { lim: 1000 } }), []);
   pruefe('tarifeAus: nichts/Unsinn → leere Tabelle, kein Absturz', [tarifeAus(null).size, tarifeAus(undefined).size, tarifeAus('x').size, tarifeAus([]).size], [0, 0, 0, 0]);
-  const p5 = p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A }), tf = (a, b) => tarifeAus({ ...(a ? { 'm|org:org_AAAAAA': ob(a) } : {}), ...(b ? { 'm|org:org_BBBBBB': ob(b) } : {}) }, TJ);
+  const p5 = p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A }), tf = (a, b) => tarifeAus({ ...(a ? { 'm|org:org_01jx9f4k2m7q8r3t5v6w0y1z2a': ob(a) } : {}), ...(b ? { 'm|org:org_01k3a7b9c2d4e6f8g0h1j2k3m4': ob(b) } : {}) }, TJ);
   pruefe('Plan: kontoOrgs läuft im Gleichschritt mit konten (auch bei drei Konten)', [p5.kontoOrgs, p5.konten, w.kontoOrgs, w.konten], [[A, B], [[1, 2, 4, 5], [3]], [A, C, B], [[1, 4, 5], [2], [3]]]);
   const kopf = 'GROQ-SCHLÜSSEL: 5 Schlüssel = 2 Konten (Plätze 1,2,4,5 | 3)';
   pruefe('Zeile mit Tarif: beide Gratis → Tarif je Konto, AUP-Hinweis mit Empfehlung «Developer»', zeileAus(p5, { tarife: tf(1000, 1000) }), `${kopf} · Tarif: Plätze 1,2,4,5 Gratis (1'000/Tag) | Platz 3 Gratis (1'000/Tag) · mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»`);
@@ -332,6 +376,31 @@ async function selbsttest() {
   pruefe('Zeile mit Tarif: ein Konto, Developer → Tarif, kein AUP-Hinweis', zeileAus(p1, { tarife: tf(500000, 0) }), "GROQ-SCHLÜSSEL: 1 Schlüssel = 1 Konto (Plätze 1) · Tarif: Platz 1 Developer ✓ (500'000/Tag)");
   pruefe('Zeile mit Tarif: Zahlenform — Tausendertrennung mit Hochkomma, kleine Zahlen ohne', ['100', '999', '1000', '14400', '1234567'].map(z => tarifTeil(p1, tf(Number(z), 0))), ["Tarif: Platz 1 Gratis (100/Tag)", "Tarif: Platz 1 Gratis (999/Tag)", "Tarif: Platz 1 Gratis (1'000/Tag)", "Tarif: Platz 1 Gratis (14'400/Tag)", "Tarif: Platz 1 Developer ✓ (1'234'567/Tag)"]);
   pruefe('Zeile mit Tarif: ohne bekanntes Konto kein Tarif-Teil; ohne Tarif-Angabe bleibt die alte Zeile unverändert', [zeileAus(p({}), { tarife: new Map() }), zeileAus(p5)], ['GROQ-SCHLÜSSEL: 5 Schlüssel = 0 Konten + Platz 1,2,3,4,5 noch ungeprüft', `${kopf} · mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»`]);
+  // Messdatei (Gegenlesung F1/T4): zweite Quelle neben der Beobachtungsdatei; der jüngste Eintrag beider Quellen gilt; Fälligkeit je Konto; Speichern
+  const ms = (o, lim, alterMin = 5, mehr = {}) => ({ [o]: { lim, t: TJ - alterMin * 60e3, ...mehr } });
+  const tfm = (beob, mess) => [...tarifeAus(beob, TJ, mess)].map(([o, v]) => [o, v.lim, v.bezahlt]);
+  pruefe('Messdatei: ein Konto, das die Beobachtung nicht kennt, bekommt seinen Tarif aus der Messung', tfm({ ['m|org:' + A]: ob(1000) }, ms(B, 500000)), [[A, 1000, false], [B, 500000, true]]);
+  pruefe('Messdatei: der JÜNGSTE Eintrag beider Quellen gilt — Messung neuer (Upgrade) wie Beobachtung neuer (Rückstufung)', [tfm({ ['m|org:' + A]: ob(1000, 600) }, ms(A, 500000, 5)), tfm({ ['m|org:' + A]: ob(1000, 5) }, ms(A, 500000, 600))], [[[A, 500000, true]], [[A, 1000, false]]]);
+  pruefe('Messdatei: älter als 48 h, Vorgabe-Name, nur «versucht» (kein lim), Unsinn zählen nicht', tfm({}, { ...ms(A, 500000, 48 * 60 + 1), ...ms('g0', 500000), [B]: { versucht: TJ }, x: 5, [C]: null }), []);
+  pruefe('Messdatei: nichts/Unsinn → kein Absturz, nur die Beobachtung zählt', [tarifeAus({ ['m|org:' + A]: ob(1000) }, TJ, null).size, tarifeAus({}, TJ, 'x').size, tarifeAus({}, TJ, []).size], [1, 0, 0]);
+  const planF = p({ idk1: A, idk2: A, idk3: B, idk4: A, idk5: A });
+  const fr = (beob, mess) => tarifFaellig(planF, tarifeAus(beob, TJ, mess), mess, TJ);
+  pruefe('tarifFaellig: beide Konten frisch (unter 24 h) → nichts fällig', fr({ ['m|org:' + A]: ob(1000, 60), ['m|org:' + B]: ob(1000, 23 * 60) }, {}), []);
+  pruefe('tarifFaellig: Konto ohne Eintrag fällig; Eintrag 25 h alt (noch gültig, aber nicht frisch) ebenfalls', [fr({ ['m|org:' + A]: ob(1000, 60) }, {}), fr({ ['m|org:' + A]: ob(1000, 60), ['m|org:' + B]: ob(1000, 25 * 60) }, {})], [[B], [B]]);
+  pruefe('tarifFaellig: eine frische MESSUNG zählt wie eine Beobachtung', fr({ ['m|org:' + A]: ob(1000, 60) }, ms(B, 1000, 60)), []);
+  pruefe('tarifFaellig: Fehlversuch vor 10 min → Pause (nicht fällig), vor 2 h → wieder fällig', [fr({ ['m|org:' + A]: ob(1000, 60) }, { [B]: { versucht: TJ - 10 * 60e3 } }), fr({ ['m|org:' + A]: ob(1000, 60) }, { [B]: { versucht: TJ - 2 * 3600e3 } })], [[], [B]]);
+  pruefe('tarifFaellig: Fehlversuch mit älterem Erfolg (über 24 h) = Pause, nicht frisch; Konto ohne Versuch bleibt fällig', fr({}, { [A]: { lim: 1000, t: TJ - 30 * 3600e3, versucht: TJ - 60e3 }, [B]: { lim: 1000, t: TJ - 30 * 3600e3 } }), [B]);
+  const dirTf = fs.mkdtempSync(path.join(os.tmpdir(), 'groq_tarif_test_')), tfDatei = path.join(dirTf, 'tarif.json');
+  const bT = [{ plaetze: [1, 2, 4, 5], org: A, lim: 500000, bezahlt: true, fehler: null }, { plaetze: [3], org: B, lim: null, bezahlt: false, fehler: 'HTTP 401 ohne Kopfzeile' }];
+  const okT = tarifSpeichern(tfDatei, bT, TJ), dT = JSON.parse(lies(tfDatei) || '{}');
+  pruefe('tarifSpeichern: Erfolg → { lim, t }, Fehlversuch → { versucht }, nur Organisation/Limit/Zeit (nie Plätze, Fehlertext oder Schlüssel), keine tmp-Reste', [okT, dT[A], dT[B], fs.readdirSync(dirTf), /Platz|gsk_|HTTP|fehler/.test(lies(tfDatei))], [true, { lim: 500000, t: TJ }, { versucht: TJ }, ['tarif.json'], false]);
+  tarifSpeichern(tfDatei, [{ plaetze: [3], org: B, lim: 1000, bezahlt: false, fehler: null }], TJ + 1000);
+  tarifSpeichern(tfDatei, [{ plaetze: [1], org: A, lim: null, bezahlt: false, fehler: 'Netz: TypeError' }], TJ + 2000);
+  const dT2 = JSON.parse(lies(tfDatei));
+  pruefe('tarifSpeichern: mischt mit dem Bestand (A bleibt beim Speichern von B), ein Fehlversuch löscht den früheren Erfolg nicht (nur «versucht»)', [dT2[B], dT2[A]], [{ lim: 1000, t: TJ + 1000 }, { lim: 500000, t: TJ, versucht: TJ + 2000 }]);
+  pruefe('tarifSpeichern: nicht beschreibbarer Ort → false, kein Absturz; Bericht ohne Organisation wird übersprungen', [tarifSpeichern('/nicht_vorhanden/xyz/tarif.json', bT, TJ), tarifSpeichern(tfDatei, [{ plaetze: [9], org: null, lim: 5, bezahlt: false, fehler: null }], TJ + 3000), Object.keys(JSON.parse(lies(tfDatei))).sort()], [false, true, [A, B].sort()]);
+  pruefe('Tarif-Datei → Zeile: was tarifSpeichern schreibt, liest tarifeAus als Tarif (A: der frühere Erfolg zählt trotz Fehlversuch)', [...tarifeAus({}, TJ + 2500, kontingentLesen(tfDatei))].map(([o, v]) => [o, v.lim, v.bezahlt]), [[A, 500000, true], [B, 1000, false]]);
+  fs.rmSync(dirTf, { recursive: true, force: true });
   // Sofortmessung (--tarif-messen): je Konto EIN Schlüssel (der erste brauchbare), eine kleine Anfrage, nur die Kopfzeile zählt
   const gemessen = [];
   const hdrFetch = (tabelle) => async (url, opt) => {
@@ -347,6 +416,10 @@ async function selbsttest() {
   pruefe('tarifMessen: ein Schlüssel je Konto (Plätze 1 und 3), Kettenmodell, max_tokens 1, kleine Anfrage, Schlüssel nur im Kopf, mit Zeitgrenze', [gemessen.map(g => g.key), gemessen.every(g => g.url === 'https://api.groq.com/openai/v1/chat/completions' && g.modell === 'openai/gpt-oss-20b' && g.max === 1 && g.klein && g.signal && !g.imBody)], [['kM1', 'kM3'], true]);
   pruefe('tarifMessen: Bericht je Konto mit Plätzen, Organisation, Limit, bezahlt', bm.map(b => [b.plaetze, b.org, b.lim, b.bezahlt, b.fehler]), [[[1, 2, 4, 5], A, 500000, true, null], [[3], B, 1000, false, null]]);
   pruefe('tarifMessZeile: beide Konten nebeneinander', tarifMessZeile(bm), "GROQ-TARIF (gemessen): Plätze 1,2,4,5 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)");
+  gemessen.length = 0;
+  const bnur = await tarifMessen({ plaetze: plM, plan: p5, modell: 'm', nur: [B] }, hdrFetch({ kM3: { h: lim(1000) } }));
+  pruefe('tarifMessen mit «nur»: nur das genannte Konto (Platz 3) wird gefragt, der Bericht enthält nur dieses', [gemessen.map(g => g.key), bnur.map(b => b.org)], [['kM3'], [B]]);
+  pruefe('tarifMessen mit leerem «nur» → keine Anfrage, leerer Bericht', [(await tarifMessen({ plaetze: plM, plan: p5, modell: 'm', nur: [] }, hdrFetch({}))).length, gemessen.length], [0, 1]);
   gemessen.length = 0;
   const bf = await tarifMessen({ plaetze: plM, plan: p5, modell: 'm' }, hdrFetch({ kM1: { status: 401 }, kM3: Object.assign(new TypeError('fetch failed'), {}) }));
   pruefe('tarifMessen: 401 ohne Kopfzeile und Netzfehler → «keine Messung» mit Grund, kein Absturz, kein Wert', [bf.map(b => [b.lim, b.bezahlt, b.fehler]), tarifMessZeile(bf)], [[[null, false, 'HTTP 401 ohne Kopfzeile'], [null, false, 'Netz: TypeError']], 'GROQ-TARIF (gemessen): Plätze 1,2,4,5 keine Messung (HTTP 401 ohne Kopfzeile) | Platz 3 keine Messung (Netz: TypeError)']);
@@ -439,7 +512,7 @@ async function selbsttest() {
   // Gültigkeit Ende-zu-Ende: ein widerrufener Schlüssel MIT bekanntem Konto wird gemeldet (vorher blieb die Zeile grün), ein wieder gültiger Schlüssel geheilt, ein Format-Fehler erkannt, Netzfehler fragen bald erneut
   const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'groq_gueltig_test_')), datei2 = path.join(dir2, 'karte.json');
   const sidG = (k) => crypto.createHash('sha1').update(String(k)).digest('hex').slice(0, 6);
-  karteMischen(datei2, { orgs: { [sidG('kA-GEHEIM')]: 'org_AAAAAA', [sidG('kB-GEHEIM')]: 'org_AAAAAA', [sidG('kC-GEHEIM')]: 'org_BBBBBB', [sidG('kD-GEHEIM')]: 'org_BBBBBB' }, ungueltig: { [sidG('kB-GEHEIM')]: 1 } });
+  karteMischen(datei2, { orgs: { [sidG('kA-GEHEIM')]: 'org_01jx9f4k2m7q8r3t5v6w0y1z2a', [sidG('kB-GEHEIM')]: 'org_01jx9f4k2m7q8r3t5v6w0y1z2a', [sidG('kC-GEHEIM')]: 'org_01k3a7b9c2d4e6f8g0h1j2k3m4', [sidG('kD-GEHEIM')]: 'org_01k3a7b9c2d4e6f8g0h1j2k3m4' }, ungueltig: { [sidG('kB-GEHEIM')]: 1 } });
   const plG = [{ platz: 1, key: 'kA-GEHEIM' }, { platz: 2, key: 'kB-GEHEIM' }, { platz: 3, key: 'kC-GEHEIM' }, { platz: 4, key: 'kD-GEHEIM' }, { platz: 5, key: 'kE-GEHEIM' }];
   const attrG = async (url, opt) => {
     const key = String(opt.headers.Authorization).replace('Bearer ', '');
@@ -538,35 +611,53 @@ async function selbsttest() {
     "  const h = opt.headers || {}, body = opt.body ? JSON.parse(opt.body) : null, auth = String(h.Authorization || '');",
     "  fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ url: String(url), method: opt.method || 'GET', auth: /^Bearer gsk_[a-z0-9]+$/.test(auth), mitSignal: !!opt.signal, modell: body ? body.model : null, max: body ? body.max_tokens : null, gross: !!body && body.messages[0].content.length > 50000 }) + '\\n');",
     "  if (String(url).endsWith('/chat/completions') && body && body.messages[0].content.length < 50) return { status: 200, headers: new Headers({ 'x-ratelimit-limit-requests': auth.includes('aaaa') ? '500000' : '1000' }), text: async () => '{}' };",
-    "  if (String(url).endsWith('/chat/completions')) return { status: 413, text: async () => 'Request too large for model `x` in organization `' + (auth.includes('aaaa') ? 'org_FAKEAAAA11' : 'org_FAKEBBBB22') + '` service tier `on_demand` on tokens per minute' };",
+    "  if (String(url).endsWith('/chat/completions')) return { status: 413, text: async () => 'Request too large for model `x` in organization `' + (auth.includes('aaaa') ? 'org_01q7r9s1t3u5v7w9x1y3z5a7b9' : 'org_01r8s0t2u4v6w8x0y2z4a6b8c0') + '` service tier `on_demand` on tokens per minute' };",
     "  return { status: 200, text: async () => '{\"data\":[]}' };",
     "};",
   ].join('\n'));
   const cliEnv = { PATH: process.env.PATH, HOME: cliDir, GROQ_API_KEY: 'gsk_aaaa111111', GROQ_API_KEY3: 'gsk_bbbb222222', GROQ_ORG_DATEI: path.join(cliDir, 'karte.json'), GROQ_TMP_DIR: cliDir, FAKE_LOG: flog,
-    GROQ_TPD_DATEI: path.join(cliDir, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(cliDir, 'kont.json'), GEMINI_FREI_DATEI: path.join(cliDir, 'frei.json'), KIMI_TMP_DIR: cliDir };
+    GROQ_TPD_DATEI: path.join(cliDir, 'tpd.json'), GROQ_KONTINGENT_DATEI: path.join(cliDir, 'kont.json'), GROQ_TARIF_DATEI: path.join(cliDir, 'tarif.json'), GEMINI_FREI_DATEI: path.join(cliDir, 'frei.json'), KIMI_TMP_DIR: cliDir };
   const selbst = fileURLToPath(import.meta.url);
   const cli = (extraEnv, ...args) => spawnSync(process.execPath, ['--import', pathToFileURL(fake).href, selbst, ...args], { env: { ...cliEnv, ...extraEnv }, encoding: 'utf8', timeout: 30000 });
   const lesen = () => lies(flog).trim().split('\n').filter(Boolean).map(l => JSON.parse(l));
   const c1 = cli({}, '--zeile', '--probe-fehlende'), log1 = lesen(), posts = log1.filter(x => x.method === 'POST'), gets = log1.filter(x => x.method === 'GET');
   pruefe('CLI: Exit 0, genau eine Zeile, zwei Konten (Plätze 1 | 3)', [c1.status, c1.stdout.trim().split('\n').length, c1.stdout.includes('2 Schlüssel = 2 Konten (Plätze 1 | 3)')], [0, 1, true]);
-  pruefe('CLI: zwei Konto-Proben (POST auf chat/completions, Probe-Modell, max_tokens 1, grosse Anfrage, Schlüssel nur im Kopf, mit Zeitgrenze)', [posts.length, posts.every(x => x.url === 'https://api.groq.com/openai/v1/chat/completions' && x.modell === PROBE_MODELL && x.max === 1 && x.gross && x.auth && x.mitSignal)], [2, true]);
+  const grosse = posts.filter(x => x.gross), kleine = posts.filter(x => !x.gross);
+  pruefe('CLI: zwei Konto-Proben (POST auf chat/completions, Probe-Modell, max_tokens 1, grosse Anfrage, Schlüssel nur im Kopf, mit Zeitgrenze)', [grosse.length, grosse.every(x => x.url === 'https://api.groq.com/openai/v1/chat/completions' && x.modell === PROBE_MODELL && x.max === 1 && x.gross && x.auth && x.mitSignal)], [2, true]);
+  pruefe('CLI Aufseher misst im selben Lauf den Tarif beider Konten (F1): zwei KLEINE Anfragen (Kettenmodell, max_tokens 1, Schlüssel nur im Kopf, mit Zeitgrenze) — insgesamt 4 POST, nicht mehr', [kleine.length, kleine.every(x => x.url === 'https://api.groq.com/openai/v1/chat/completions' && x.modell === mT.GROQ_MODELLE[0].model && x.max === 1 && x.auth && x.mitSignal), posts.length], [2, true, 4]);
   pruefe('CLI: zwei Gültigkeitsprüfungen (GET genau auf GUELTIG_URL, ohne Body, mit Zeitgrenze)', [gets.length, gets.every(x => x.url === 'https://api.groq.com/openai/v1/models' && x.auth && x.mitSignal && x.modell === null)], [2, true]);
   const kC = karteLesen(cliEnv.GROQ_ORG_DATEI);
-  pruefe('CLI: Karte gefüllt (beide Konten, beide Gültigkeitsprüfungen), kein Schlüssel in Datei und Ausgabe', [Object.values(kC.orgs).sort(), Object.keys(kC.gecheckt).length, /gsk_/.test(lies(cliEnv.GROQ_ORG_DATEI) + c1.stdout + c1.stderr)], [['org_FAKEAAAA11', 'org_FAKEBBBB22'], 2, false]);
+  pruefe('CLI: Karte gefüllt (beide Konten, beide Gültigkeitsprüfungen), kein Schlüssel in Datei und Ausgabe', [Object.values(kC.orgs).sort(), Object.keys(kC.gecheckt).length, /gsk_/.test(lies(cliEnv.GROQ_ORG_DATEI) + c1.stdout + c1.stderr)], [['org_01q7r9s1t3u5v7w9x1y3z5a7b9', 'org_01r8s0t2u4v6w8x0y2z4a6b8c0'], 2, false]);
   const c2 = cli({}, '--zeile', '--probe-fehlende');
-  pruefe('CLI: zweiter Lauf danach fragt nichts mehr (Konten bekannt, Gültigkeit heute geprüft) und zeigt dieselbe Zeile', [c2.status, lesen().length, c2.stdout.trim() === c1.stdout.trim()], [0, 4, true]);
+  pruefe('CLI: zweiter Lauf danach fragt nichts mehr (Konten bekannt, Gültigkeit heute geprüft) und zeigt dieselbe Zeile', [c2.status, lesen().length, c2.stdout.trim() === c1.stdout.trim()], [0, 6, true]);
   // Tarif Ende-zu-Ende (Routine-Runde 06.12.2026): Beobachtungsdatei (GROQ_KONTINGENT_DATEI) → Zeile; Sofortmessung --tarif-messen mit Attrappen-Kopfzeilen (Konto 1: 500000, Konto 3: 1000)
   const kontD = cliEnv.GROQ_KONTINGENT_DATEI, jetztC = Date.now();
+  const tarifVorAufseher = cli({}, '--zeile');    // die Messdatei aus dem Aufseher-Lauf (c1) trägt den Tarif schon: --zeile allein liest sie, ohne Netz
+  pruefe('CLI Tarif: die Tarif-Messdatei des Aufseher-Laufs (c1) zeigt den Tarif auch bei einem späteren --zeile ohne Beobachtungsdatei — ohne Netz', [tarifVorAufseher.status, tarifVorAufseher.stdout.includes("Tarif: Platz 1 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)"), lesen().length], [0, true, 6]);
+  fs.rmSync(cliEnv.GROQ_TARIF_DATEI, { force: true });
   const cT0 = cli({}, '--zeile');
-  pruefe('CLI Tarif: ohne Beobachtungsdatei «Tarif unbekannt» je Konto, Exit 0, eine Zeile, ohne Netz', [cT0.status, cT0.stdout.trim().split('\n').length, cT0.stdout.includes('Tarif: Platz 1 Tarif unbekannt (keine Beobachtung < 48 h) | Platz 3 Tarif unbekannt (keine Beobachtung < 48 h)'), lesen().length], [0, 1, true, 4]);
-  fs.writeFileSync(kontD, JSON.stringify({ 'm|org:org_FAKEAAAA11': { rest: 499000, lim: 500000, t: jetztC - 60e3 }, 'm|org:org_FAKEBBBB22': { rest: 990, lim: 1000, t: jetztC - 60e3 } }));
+  pruefe('CLI Tarif: ohne Beobachtungs- und ohne Messdatei «Tarif unbekannt» je Konto, Exit 0, eine Zeile, ohne Netz', [cT0.status, cT0.stdout.trim().split('\n').length, cT0.stdout.includes('Tarif: Platz 1 Tarif unbekannt (keine Beobachtung < 48 h) | Platz 3 Tarif unbekannt (keine Beobachtung < 48 h)'), lesen().length], [0, 1, true, 6]);
+  fs.writeFileSync(kontD, JSON.stringify({ 'm|org:org_01q7r9s1t3u5v7w9x1y3z5a7b9': { rest: 499000, lim: 500000, t: jetztC - 60e3 }, 'm|org:org_01r8s0t2u4v6w8x0y2z4a6b8c0': { rest: 990, lim: 1000, t: jetztC - 60e3 } }));
   const cT1 = cli({}, '--zeile');
   pruefe('CLI Tarif: die Datei aus GROQ_KONTINGENT_DATEI wird gelesen — Konto 1 Developer, Konto 3 Gratis, der Hinweis wechselt auf «Konten ohne bezahlten Tarif»', [cT1.status, cT1.stdout.includes("Tarif: Platz 1 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)"), cT1.stdout.includes('Konten ohne bezahlten Tarif: Betreiber-Entscheid')], [0, true, true]);
-  const nVor = lesen().length, cT2 = cli({}, '--tarif-messen'), logT = lesen().slice(nVor);
+  const karteVor = lies(cliEnv.GROQ_ORG_DATEI), nVor = lesen().length, cT2 = cli({}, '--tarif-messen'), logT = lesen().slice(nVor);
   pruefe('CLI --tarif-messen: Zeile mit beiden Konten, genau zwei Anfragen (POST, max_tokens 1, Kettenmodell, klein, mit Zeitgrenze, Schlüssel nur im Kopf), Exit 0', [cT2.status, cT2.stdout.trim(), logT.length, logT.every(x => x.method === 'POST' && x.max === 1 && !x.gross && x.auth && x.mitSignal && x.modell === mT.GROQ_MODELLE[0].model)], [0, "GROQ-TARIF (gemessen): Platz 1 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)", 2, true]);
   const nVor2 = lesen().length; cli({ GROQ_TARIF_MODELL: 'x/tarif-modell' }, '--tarif-messen');
   pruefe('CLI --tarif-messen: GROQ_TARIF_MODELL überschreibt das Kettenmodell', lesen().slice(nVor2).map(x => x.modell), ['x/tarif-modell', 'x/tarif-modell']);
-  pruefe('CLI --tarif-messen: schreibt weder Karte noch Beobachtungsdatei (nur Lesen der Kopfzeile)', [lies(kontD).includes('x/tarif-modell'), Object.keys(JSON.parse(lies(kontD))).length], [false, 2]);
+  const tdat = () => JSON.parse(lies(cliEnv.GROQ_TARIF_DATEI) || '{}');
+  pruefe('CLI --tarif-messen: schreibt weder Karte noch Beobachtungsdatei (nur Lesen der Kopfzeile); die Messung landet in der Tarif-Datei (beide Konten, nur Organisation/Limit/Zeit)', [lies(kontD).includes('x/tarif-modell'), Object.keys(JSON.parse(lies(kontD))).length, karteVor.length > 0 && lies(cliEnv.GROQ_ORG_DATEI) === karteVor, Object.keys(tdat()).sort(), Object.values(tdat()).map(v => v.lim), /gsk_|Platz/.test(lies(cliEnv.GROQ_TARIF_DATEI))], [false, 2, true, ['org_01q7r9s1t3u5v7w9x1y3z5a7b9', 'org_01r8s0t2u4v6w8x0y2z4a6b8c0'], [500000, 1000], false]);
+  // Gegenlesung F1/T4 + G2: der Aufseher-Aufruf misst Konten ohne frischen Tarif selbst — höchstens einmal je 24 h — und zeigt den Tarif mit; auch ohne Flags und hinter anderen Flags
+  fs.rmSync(cliEnv.GROQ_TARIF_DATEI, { force: true });
+  fs.writeFileSync(kontD, JSON.stringify({ ['m|org:org_01q7r9s1t3u5v7w9x1y3z5a7b9']: { rest: 499000, lim: 500000, t: jetztC - 60e3 } }));      // nur Konto 1 frisch beobachtet, Konto 3 nie
+  const nVor3 = lesen().length, cF1 = cli({}, '--zeile', '--probe-fehlende'), logF1 = lesen().slice(nVor3);
+  pruefe('CLI Aufseher (--zeile --probe-fehlende, Beobachtungsdatei vorhanden): Konto 3 ohne frischen Tarif wird gemessen — genau EINE kleine Anfrage, die Zeile zeigt «Platz 3 Gratis», die Tarif-Datei kennt nur Konto 3', [cF1.status, logF1.length, logF1.every(x => x.method === 'POST' && x.max === 1 && !x.gross && x.auth && x.mitSignal), cF1.stdout.includes("Tarif: Platz 1 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)"), Object.keys(tdat())], [0, 1, true, true, ['org_01r8s0t2u4v6w8x0y2z4a6b8c0']]);
+  const nVor4 = lesen().length, cF2 = cli({}, '--zeile', '--probe-fehlende');
+  pruefe('CLI Aufseher: der zweite Lauf misst nichts mehr (Messung frisch) und zeigt denselben Tarif', [cF2.status, lesen().length - nVor4, cF2.stdout.trim() === cF1.stdout.trim()], [0, 0, true]);
+  const cF3 = cli({}), cF4 = cli({}, '--alle', '--tarif-messen');
+  pruefe('CLI: ohne Flags dieselbe Zeile mit Tarif; --tarif-messen wirkt auch hinter anderen Flags', [cF3.stdout.includes("Tarif: Platz 1 Developer ✓ (500'000/Tag) | Platz 3 Gratis (1'000/Tag)"), cF4.stdout.startsWith('GROQ-TARIF (gemessen):')], [true, true]);
+  // Pfad der Tarif-Datei: GROQ_TARIF_DATEI gewinnt, sonst GROQ_TMP_DIR (so schreiben Selbsttest und Mutationsprobe nie in die echte /tmp-Datei), sonst /tmp — Kindprozess, es wird nur der Pfad gedruckt
+  const tdBlick = (e) => spawnSync(process.execPath, ['--input-type=module', '-e', `import { TARIF_DATEI } from ${JSON.stringify(pathToFileURL(selbst).href)}; console.log(TARIF_DATEI);`], { env: { PATH: process.env.PATH, ...e }, encoding: 'utf8', timeout: 20000 }).stdout.trim();
+  pruefe('Tarif-Datei: GROQ_TARIF_DATEI gewinnt, sonst GROQ_TMP_DIR + /groq_tarif.json, sonst /tmp/groq_tarif.json (es wird nichts geschrieben)', [tdBlick({ GROQ_TARIF_DATEI: '/wegwerf/a/b.json', GROQ_TMP_DIR: '/wegwerf/c' }), tdBlick({ GROQ_TMP_DIR: '/wegwerf/c' }), tdBlick({})], ['/wegwerf/a/b.json', '/wegwerf/c/groq_tarif.json', '/tmp/groq_tarif.json']);
   fs.rmSync(flog, { force: true }); fs.rmSync(cliEnv.GROQ_ORG_DATEI, { force: true });
   const c3 = cli({ GROQ_PROBE_MODELL: 'openai/gpt-oss-20b' }, '--zeile', '--probe-fehlende');
   pruefe('CLI: Probe-Modell in der Kette → keine Konto-Probe (kein POST), Zeile warnt, Exit 0', [c3.status, lesen().filter(x => x.method === 'POST').length, c3.stdout.startsWith('⚠️ GROQ-SCHLÜSSEL:'), c3.stdout.includes('liegt in der Kette')], [0, 0, true, true]);
@@ -626,9 +717,9 @@ const MUTATIONEN = [
   // ── Tarif aus den Kopfzeilen (Routine-Runde 06.12.2026) ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ['Tarif: Schwelle «bezahlt» zu niedrig (Gratis gälte als Developer)', 'export const TARIF_BEZAHLT_AB = 100000;', 'export const TARIF_BEZAHLT_AB = 1;'],
   ['Tarif: Schwelle «bezahlt» unerreichbar (Developer nie erkannt)', 'export const TARIF_BEZAHLT_AB = 100000;', 'export const TARIF_BEZAHLT_AB = 1e12;'],
-  ['Tarif: Grenzwert selbst gilt nicht als bezahlt (Beobachtung)', 'aus.set(m[1], { lim, t, bezahlt: lim >= TARIF_BEZAHLT_AB });', 'aus.set(m[1], { lim, t, bezahlt: lim > TARIF_BEZAHLT_AB });'],
+  ['Tarif: Grenzwert selbst gilt nicht als bezahlt (Beobachtung)', 'aus.set(org, { lim, t, bezahlt: lim >= TARIF_BEZAHLT_AB });', 'aus.set(org, { lim, t, bezahlt: lim > TARIF_BEZAHLT_AB });'],
   ['Tarif: Grenzwert selbst gilt nicht als bezahlt (Sofortmessung)', 'b.bezahlt = lim >= TARIF_BEZAHLT_AB;', 'b.bezahlt = lim > TARIF_BEZAHLT_AB;'],
-  ['Tarif: Beobachtung älter als 48 h zählt', '|| jetzt - t > TARIF_ALTER_H * 3600e3) continue;', ') continue;'],
+  ['Tarif: Beobachtung älter als 48 h zählt', '|| jetzt - t > TARIF_ALTER_H * 3600e3) return;', ') return;'],
   ['Tarif: Beobachtung aus der Zukunft zählt', '|| t > jetzt + 60e3 ', ''],
   ['Tarif: Vorgabe-Namen (g0) zählen als Konto', '/\\|org:(org_[A-Za-z0-9]+)$/.exec(k)', '/\\|org:([A-Za-z0-9_]+)$/.exec(k)'],
   ['Tarif: der ERSTE statt der jüngste Eintrag gilt', 'if (!alt || t > alt.t) aus.set(', 'if (!alt) aus.set('],
@@ -641,7 +732,7 @@ const MUTATIONEN = [
   ['Tarif: Empfehlung «Developer» fehlt, wenn kein Konto bezahlt ist', "if (bezahlt === 0) teile.push('mehrere Konten gegen Limits verbietet die Groq-AUP — sauber: Tarif «Developer»');", 'if (bezahlt === 0) { }'],
   ['Tarif: Konto-Zuordnung (kontoOrgs) vertauscht', 'kontoOrgs: [...konten.keys()],', 'kontoOrgs: [...konten.keys()].reverse(),'],
   ['Tarif: Zahlen ohne Tausendertrennung', '.replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\'")', ''],
-  ['Tarif: Befehlszeile liest die Beobachtungsdatei nicht', 'tarife: tarifeAus(kontingentLesen(env.kontingentDatei)) }));', 'tarife: tarifeAus({}) }));'],
+  ['Tarif: Befehlszeile liest die Beobachtungsdatei nicht', 'tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), kontingentLesen(env.tarifDatei))', 'tarifeAus({}, Date.now(), kontingentLesen(env.tarifDatei))'],
   ['Tarif: Befehlszeile ignoriert GROQ_KONTINGENT_DATEI', 'kontingentDatei: m.KONTINGENT_DATEI,', "kontingentDatei: '/tmp/groq_kontingent_nie_vorhanden.json',"],
   ['Sofortmessung: GROQ_TARIF_MODELL wird ignoriert', "tarifModell: (process.env.GROQ_TARIF_MODELL || m.GROQ_MODELLE[0].model).trim()", 'tarifModell: m.GROQ_MODELLE[0].model'],
   ['Sofortmessung: Anfrage ohne max_tokens 1', "content: 'ok' }], max_tokens: 1, temperature: 0 })", "content: 'ok' }], max_tokens: 100, temperature: 0 })"],
@@ -651,6 +742,42 @@ const MUTATIONEN = [
   ['Sofortmessung: Messung ohne Wert wird als Gratis ausgegeben', 'kontoTarifText(b.plaetze, b.lim ? b : null,', 'kontoTarifText(b.plaetze, b,'],
   ['Sofortmessung: Fehlergrund fehlt in der Zeile', '`keine Messung (${b.fehler})`', "'keine Messung'"],
   ['Sofortmessung: Befehl --tarif-messen fehlt', "if (argv.includes('--tarif-messen')) {", "if (false) {"],
+  // ── Gegenlesung F1/G1/G2/G7 (Tarif-Messdatei, Fälligkeit, Aufseher-Messung) ─────────────────────────────────────────────────────────────────────────────────────────────────
+  ["Tarif: Befehlszeile liest die Messdatei nicht", "tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), kontingentLesen(env.tarifDatei))", "tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), {})"],
+  ["Tarif: Befehlszeile zeigt mit --probe-fehlende keinen Tarif (R01)", "tarife: tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), kontingentLesen(env.tarifDatei))", "tarife: wollProbe ? null : tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), kontingentLesen(env.tarifDatei))"],
+  ["Befehlszeile: ohne Flags keine Zeile (G04)", "if (argv.includes('--zeile') || !wollProbe) {", "if (argv.includes('--zeile')) {"],
+  ["Tarif: Messdatei wird nicht gelesen", "Object.entries(messungen || {})", "Object.entries({})"],
+  ["Tarif: Messdatei akzeptiert Vorgabe-Namen als Konto", "if (/^org_[A-Za-z0-9]+$/.test(org)) nehmen(org, v);", "nehmen(org, v);"],
+  ["Tarif: Messdatei-Kennung nur Grossbuchstaben (echte IDs sind klein geschrieben)", "/^org_[A-Za-z0-9]+$/.test(org)", "/^org_[A-Z0-9]+$/.test(org)"],
+  ["Tarif: Eintrag ohne Limit (0/Text) zählt", "if (!(lim > 0) || !Number.isFinite(t)", "if (!Number.isFinite(t)"],
+  ["Tarif: Beobachtungs-Kennung nur Grossbuchstaben/Ziffern (G1)", "/\\|org:(org_[A-Za-z0-9]+)$/.exec(k)", "/\\|org:(org_[A-Z0-9]+)$/.exec(k)"],
+  ["Tarif: Beobachtungs-Kennung höchstens 12 Zeichen (G1: echte IDs haben 26)", "/\\|org:(org_[A-Za-z0-9]+)$/.exec(k)", "/\\|org:(org_[A-Za-z0-9]{1,12})$/.exec(k)"],
+  ["Tarif: Beobachtungs-Schlüssel nicht am Ende verankert (G1)", "/\\|org:(org_[A-Za-z0-9]+)$/.exec(k)", "/\\|org:(org_[A-Za-z0-9]+)/.exec(k)"],
+  ["Tarif: Beobachtungs-Schlüssel ohne «|» wird akzeptiert (G1)", "/\\|org:(org_[A-Za-z0-9]+)$/.exec(k)", "/org:(org_[A-Za-z0-9]+)$/.exec(k)"],
+  ["Tarif fällig: nie (der Aufseher misst nie)", "return plan.kontoOrgs.filter(o => {", "return [].filter(o => {"],
+  ["Tarif fällig: die Pause nach einem Fehlversuch wird ignoriert", "return !(Number.isFinite(v) && jetzt - v < TARIF_PAUSE_SEK * 1000);", "return true;"],
+  ["Tarif fällig: Pause nur 1 s statt 1 h", "export const TARIF_PAUSE_SEK = 3600;", "export const TARIF_PAUSE_SEK = 1;"],
+  ["Tarif fällig: «frisch» gilt 10× länger (240 h)", "if (e && jetzt - e.t < TARIF_FRISCH_H * 3600e3) return false;", "if (e && jetzt - e.t < TARIF_FRISCH_H * 10 * 3600e3) return false;"],
+  ["Tarif fällig: nie «frisch» (misst bei jedem Lauf)", "if (e && jetzt - e.t < TARIF_FRISCH_H * 3600e3) return false;", "if (false) return false;"],
+  ["Tarif speichern: schreibt nichts", "writeFileSync(tmp, JSON.stringify(neu)); renameSync(tmp, datei);", "/* nichts */"],
+  ["Tarif speichern: mischt nicht mit dem Bestand", "const alt = kontingentLesen(datei), neu = { ...alt };", "const alt = kontingentLesen(datei), neu = {};"],
+  ["Tarif speichern: ein Fehlversuch löscht den früheren Erfolg", "else neu[b.org] = { ...(alt[b.org] || {}), versucht: jetzt };", "else neu[b.org] = { versucht: jetzt };"],
+  ["Tarif speichern: ein Fehlversuch merkt sich nicht «versucht»", "else neu[b.org] = { ...(alt[b.org] || {}), versucht: jetzt };", "else neu[b.org] = { ...(alt[b.org] || {}) };"],
+  ["Tarif speichern: Erfolg ohne Zeitstempel", "if (b.lim > 0) neu[b.org] = { lim: b.lim, t: jetzt };", "if (b.lim > 0) neu[b.org] = { lim: b.lim };"],
+  ["Tarif speichern: Erfolg legt Plätze und Fehlertext mit ab", "if (b.lim > 0) neu[b.org] = { lim: b.lim, t: jetzt };", "if (b.lim > 0) neu[b.org] = { lim: b.lim, t: jetzt, plaetze: b.plaetze, fehler: b.fehler };"],
+  ["Tarif speichern: Bericht ohne Organisation wird als Eintrag geschrieben", "if (!b.org) continue;", ""],
+  ["Tarif speichern: Schreibfehler gilt als Erfolg", "} catch { return false; }", "} catch { return true; }"],
+  ["Sofortmessung: Konten-Filter «nur» wird ignoriert", "if (nur && !nur.includes(plan.kontoOrgs[i])) continue;", ""],
+  ["Sofortmessung: --tarif-messen speichert nicht in die Tarif-Datei", "const gespeichert = tarifSpeichern(env.tarifDatei, berichte);", "const gespeichert = true;"],
+  ["Sofortmessung: --tarif-messen schreibt die Karte (G7)", "const karteT = karteLesen(env.kartenDatei);", "const karteT = karteLesen(env.kartenDatei); karteMischen(env.kartenDatei, { orgs: {}, ungueltig: {}, gueltig: [], geprueft: { abcdef: 1 }, fehler: {}, fehlerWeg: [] });"],
+  ["Sofortmessung: --tarif-messen nur als erstes Argument (R04)", "if (argv.includes('--tarif-messen')) {", "if (argv[0] === '--tarif-messen') {"],
+  ["Aufseher: misst den Tarif nie", "if (tarifDran.length && Date.now() < ende) {", "if (false) {"],
+  ["Aufseher: Messung wird nicht gespeichert", "tarifSpeichern(env.tarifDatei, bt);", ""],
+  ["Aufseher: Fälligkeit wird ignoriert (misst jeden Lauf alle Konten)", "const tarifDran = tarifFaellig(planT, tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), messungen), messungen);", "const tarifDran = planT.kontoOrgs;"],
+  ["Aufseher: misst alle Konten statt nur der fälligen", "modell: env.tarifModell, nur: tarifDran }", "modell: env.tarifModell }"],
+  ["Aufseher: Beobachtungsdatei zählt bei der Fälligkeit nicht", "const tarifDran = tarifFaellig(planT, tarifeAus(kontingentLesen(env.kontingentDatei), Date.now(), messungen), messungen);", "const tarifDran = tarifFaellig(planT, tarifeAus({}, Date.now(), messungen), messungen);"],
+  ["Tarif-Datei: GROQ_TARIF_DATEI wird ignoriert", "process.env.GROQ_TARIF_DATEI || (process.env.GROQ_TMP_DIR || '/tmp') + '/groq_tarif.json'", "(process.env.GROQ_TMP_DIR || '/tmp') + '/groq_tarif.json'"],
+  ["Tarif-Datei: GROQ_TMP_DIR wird ignoriert", "(process.env.GROQ_TMP_DIR || '/tmp') + '/groq_tarif.json'", "'/tmp/groq_tarif.json'"],
 ];
 async function mutationen() {
   const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url');

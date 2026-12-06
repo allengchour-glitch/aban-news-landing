@@ -32,7 +32,7 @@ Der Betreiber klickt ~10 Adressen in der Search Console an («Indexierung beantr
 
 `ArtifactData list` auf Sammlung `klick`. Je Dokument mit `done: true` die Karte in `items.json` öffnen: das Feld **«danach»** sagt, wie du es selbst nachprüfst (messen, nicht glauben). Entscheide (`antwort`):
 
-- `groq_developer` = `ja` → SOFORT messen: `/opt/node22/bin/node automation/groq_schluessel_status.mjs --tarif-messen` (eine Anfrage je Konto, liest `x-ratelimit-limit-requests`: «Developer ✓ (500'000/Tag)» statt «Gratis (1'000/Tag)»); die Ampelzeile «GROQ-SCHLÜSSEL» zieht nach, sobald ein echter Aufruf die Beobachtungsdatei auffrischt (kann Stunden dauern, darum die Sofortmessung). Zeigt das Konto noch «Gratis», bleibt die Karte offen (auf der Karte «geprüft … noch nicht» ergänzen), Journal; `nein`/`spaeter` → nichts ändern, Kimi-Deckel beobachten.
+- `groq_developer` = `ja` → SOFORT messen: `/opt/node22/bin/node automation/groq_schluessel_status.mjs --tarif-messen` (eine Anfrage je Konto, liest `x-ratelimit-limit-requests`, speichert in die Tarif-Datei: «Developer ✓» — laut Groq-Doku 500'000/Tag, bei uns noch nie beobachtet, die Schwelle ist 100'000 — statt «Gratis» mit 1'000/Tag, ab 14.12. laut Groq-Mail 100/Tag); die Ampelzeile «GROQ-SCHLÜSSEL» zeigt die Sofortmessung beim nächsten Aufseher-Lauf, sonst misst der Aufseher Konten ohne frischen Tarif selbst einmal je 24 h. Zeigt das Konto noch «Gratis», bleibt die Karte offen (auf der Karte «geprüft … noch nicht» ergänzen), Journal; `nein`/`spaeter` → nichts ändern, Kimi-Deckel beobachten.
 - Eine Karte, deren Haken die Nachprüfung NICHT besteht, bleibt offen: auf der Karte eine kurze Zeile ergänzen («geprüft … noch nicht»), nie still abhaken.
 
 ## C. Neue Betreiber-Punkte und Aufräumen
