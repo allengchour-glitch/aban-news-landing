@@ -14208,3 +14208,5 @@ baumwoll-pullover-mit-batik-technik-602200	2607140846151602800	16	8.92	ok	landes
 kopfschutz-pad-mit-memory-schaum-605400	2607140714211605900	16	8.54	ok	landeseite
 solar-pflege-fur-vogel-637100	2607140649161637700	7	18.32	ok	landeseite
 halbzip-sweater-fur-herren-627100	2607140807091627700	16	9.29	ok	landeseite
+blauer-kaiserjasper-armband-604300	2607140642081605000	16	5.23	ok	landeseite
+sommer-top-mit-floralem-print-612400	2606300033381613100	16	7.43	ok	landeseite

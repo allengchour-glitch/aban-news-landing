@@ -6097,3 +6097,4 @@ bodenablauf-abdeckung-622500	gesetzt-2
 outdoor-stream-tracking-rucksack-mit-ipx7-wass-613400	gesetzt-1
 reisegepack-trolley-bag-621000	gesetzt-1
 badetuch-mit-integriertem-rucksack-605200	keine-fakten
+werkzeugtasche-abnehmbar-610200	gesetzt-1
