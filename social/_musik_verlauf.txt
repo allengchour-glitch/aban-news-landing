@@ -657,3 +657,4 @@
 2026-12-06T10:27:11.000Z	luxe-epic-winter.wav	28.84	mode	bildreel-sommerkleid-mit-blumenprint-und-ruschen-067136	stimme:nein	fehler	quelle:bild
 2026-12-06T17:13:28.961Z	luxe-orchestra.wav	21.88	schmuck	cjreel-1701865274279997440	stimme:nein	anteil
 2026-12-06T17:46:07.864Z	luxe-epic-herbst.wav	44.96	kueche	cjreel-1600698227555315712	stimme:nein	anteil
+2026-12-06T17:58:31.763Z	luxe-epic-hybrid.wav	22.62	allgemein	cjreel-071E161E-2CB2-43B0-9B02-1984CD2B3B9A	stimme:nein	fehler
