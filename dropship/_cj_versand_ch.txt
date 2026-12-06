@@ -2126,3 +2126,12 @@ gid://shopify/Product/15496516239745	ok	Schnellladegerät 15W
 gid://shopify/Product/15496611889537	ok	Velo-LED-Licht
 gid://shopify/Product/15506406834561	ok	Elektrischer Mini-Rasierer, wiederaufladbar
 gid://shopify/Product/16608629457287	ok	Elektrischer Haarschneider mit Akku
+gid://shopify/Product/15447568482689	ok	Universal-Abwurfmodul für Drohnen
+gid://shopify/Product/15447579263361	ok	Retro-Magnetarmband für Paare
+gid://shopify/Product/15453804855681	ok	Hochleistungs-Fahrradlicht mit digitalem Akku
+gid://shopify/Product/15453809344897	ok	LED-Scheinwerfer für E-Bikes
+gid://shopify/Product/15493499421057	nicht-versendbar	Mini-Uhr-Ladegerät
+gid://shopify/Product/15493828247937	nicht-versendbar	Schimmelentferner-Spray
+gid://shopify/Product/15493835391361	ok	Magnetische Mini Wireless Ladestation
+gid://shopify/Product/15496409383297	ok	Magnetisches kabelloses Ladegerät mit Halterung
+gid://shopify/Product/15496607236481	ok	Kabelloses Ladegerät Thin Disc Leder Optik
