@@ -13114,3 +13114,6 @@ gid://shopify/Product/15447955177857	1796552200	ok	7 Shop / 7 CJ / 0 fehlend / 0
 gid://shopify/Product/15447955341697	1796552200	ok	3 Shop / 3 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447955505537	1796552200	ok	28 Shop / 28 CJ / 0 fehlend / 0 DENY
 gid://shopify/Product/15447955636609	1796552200	ok	25 Shop / 25 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447955800449	1796552200	ok	97 Shop / 97 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447956324737	1796552200	ok	84 Shop / 84 CJ / 0 fehlend / 0 DENY
+gid://shopify/Product/15447956521345	1796552200	ok	60 Shop / 60 CJ / 0 fehlend / 0 DENY

@@ -14237,3 +14237,4 @@ nano-feuchtigkeitsspray-portabel-378688	1419914311962333184	7	6.28	ok	landeseite
 farbblock-dress-600200	2607140757181600900	16	10.09	ok	landeseite
 herbst-winter-leopard-print-maxikleid-611200	2607140629171612300	16	10.85	ok	landeseite
 retro-vollleder-herren-rucksack-614000	2606270955561614600	16	24.86	ok	landeseite
+damen-kurzarm-elegant-kleid-605400	2607140439061606000	16	9.10	ok	landeseite
