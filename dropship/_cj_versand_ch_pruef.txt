@@ -14319,3 +14319,12 @@ rote-madchenstiefel-901056	1582968024393592832	16	10.55	ok	landeseite
 kuschelkatzenbett-606900	2412070924321607100	16	18.00	ok	landeseite
 wasserdichte-kindermartinsschuhe-147904	1561286238580256768	16	12.10	ok	landeseite
 gelb-dinosaurier-katzenbett-604600	2412070853171604800	16	13.00	ok	landeseite
+universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+katzenbett-herbst-winter-624300	2412070845431624700	16	12.07	ok	landeseite
+aufbewahrungsregal-fur-kuche-und-haushalt-635600	2606210912401636300	16	27.48	ok	landeseite
+katzennest-fur-alle-jahreszeiten-604100	2412070835171604300	16	9.29	ok	landeseite
+gemusekutter-mit-7-mm-schneide-631200	2607090810241631900	16	15.70	ok	landeseite
+jungen-lederpumps-273536	1543528702276022272	16	9.16	ok	landeseite
+kinder-strandsschuhe-mit-weichem-boden-191616	1530796703417380864	16	9.78	ok	landeseite
+salatdrainer-fur-obstsalate-617100	2606250904291617700	16	22.08	ok	landeseite
+jungen-sommer-sandalen-025344	1530795304726048768	16	9.78	ok	landeseite

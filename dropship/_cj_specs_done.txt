@@ -6109,3 +6109,5 @@ rucksack-mit-bluetooth-lautsprecher-621800	gesetzt-2
 pu-trolley-koffer-klein-gross-607900	gesetzt-1
 herren-rucksack-oxford-stoff-611100	gesetzt-3
 vielzweck-schneidbrett-mit-griff-624100	gesetzt-4
+leichter-trekking-rucksack-634900	gesetzt-1
+dreistufiger-aufbewahrungswagen-639800	nicht-aktiv
