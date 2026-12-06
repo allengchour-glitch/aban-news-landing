@@ -2068,3 +2068,12 @@ gid://shopify/Product/15449129812353	ok	W02 Outdoor-Sportkamera 1080p
 gid://shopify/Product/15449427116417	ok	Ewige Rose mit LED-Licht
 gid://shopify/Product/15479398433153	ok	Externer Controller-Akku mit Schnellladefunktion
 gid://shopify/Product/15479421305217	ok	Retro Bluetooth-Lautsprecher mit Plattenspieler-Design
+gid://shopify/Product/15493854855553	nicht-versendbar	Mini Powerbank 10000 mAh
+gid://shopify/Product/15493865275777	ok	Fluoro-Kautschuk Armband für Smartwatches
+gid://shopify/Product/15506241716609	ok	Hundeleine mit LED-Licht, ausziehbar
+gid://shopify/Product/15506706104705	ok	Bluetooth Speaker & Kopfhörer Combo
+gid://shopify/Product/15510321693057	nicht-versendbar	Magnesiumöl Spray für den Körper
+gid://shopify/Product/15510924820865	ok	Denim Chain Metallarmband für Smartwatches
+gid://shopify/Product/16741607113095	ok	LED-Feuerwerk-Lichtstreifen für Partys
+gid://shopify/Product/16742224691591	ok	LED-Flammenlicht im Kohle-Design
+gid://shopify/Product/15449427837313	ok	Vakuum-Cupping-Massagegerät für Körper & Haut
