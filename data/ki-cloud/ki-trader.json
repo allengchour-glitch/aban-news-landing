@@ -612,6 +612,30 @@
     "btc": 45358.2890625,
     "eth": 1412.350341796875
    }
+  },
+  {
+   "stand": "2026-12-05",
+   "zeit": "2026-12-06T13:31:21+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 885,
+   "kosten_usd": 0.024392,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.05,
+    "begruendung": "Kapitulationsbild: -27,5 % in 7 Tagen, die letzten drei Tage -5 %, -14 % und -5 %. Der Kurs liegt 38 % unter dem 50-Tage-Schnitt, Angst&Gier steht bei 9, MVRV bei 0,83, das Funding ist leicht negativ. Statistisch ist das extrem überverkauft, eine Gegenbewegung ist wahrscheinlich. Der Trend ist aber klar abwärts und es gibt noch keinen Boden-Tag. Bei 75 % Jahresschwankung sind Tagesbewegungen von ±5 % normal. Deshalb nur ein Mini-Long als Rebound-Wette, kein Messerfangen.",
+    "sicherheit": 0.3
+   },
+   "eth": {
+    "position": 0.0,
+    "begruendung": "ETH ist schwächer als BTC: -60 % unter dem Jahreshoch, MVRV 0,69. Das Funding ist leicht positiv, die Shorts sind also nicht überfüllt, und es gibt weniger Squeeze-Potenzial. Überverkauft ja, aber ohne Stabilisierung kein Einstieg. Ich bleibe flach und spare Gebühren und Funding.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Beide Coins befinden sich im freien Fall mit Kapitulationssignalen. Die Bewertung spricht mittelfristig für Long, das Momentum dagegen. Für den Einstieg warte ich auf einen ersten stabilen Tag oder eine Erholung über rund 46'000 (BTC) bzw. 1'400 (ETH). Bis dahin nur Minimalposition bei BTC.",
+   "kurse": {
+    "btc": 43018.3359375,
+    "eth": 1327.8858642578125
+   }
   }
  ]
 }
