@@ -14244,3 +14244,11 @@ kapuzenpullover-621000	2606260821121621700	16	8.92	ok	landeseite
 2-in-1-umlege-handtuch-rucksack-610800	2606260708401611400	16	15.03	ok	landeseite
 retro-bootcut-hosen-mit-weiten-beinen-aus-hoch-618100	2606280507031618800	16	11.64	ok	landeseite
 robuster-hundeauslaufleine-fur-kleine-mittelgr-618200	2606260739051618900	16	9.29	ok	landeseite
+verstarkte-thermos-kanne-mit-glasfutter-und-gr-609700	2606271430521600400	16	12.28	ok	landeseite
+herren-casual-strickpullover-627200	2606290649381627800	16	7.43	ok	landeseite
+hohlarmbanduhr-611700	2606250739001612500	7	7.01	ok	landeseite
+herren-slim-fit-oberteil-608700	2606270857481609400	16	5.61	ok	landeseite
+herren-oberteil-kurzarm-stehkragen-622100	2606270626561622700	16	7.43	ok	landeseite
+herren-halbzip-t-shirt-fruhling-outdoor-casual-624300	2606261455211625000	16	8.35	ok	landeseite
+sportive-freizeithemd-624000	2606261108271624900	16	7.99	ok	landeseite
+usb-lichter-fur-herd-609900	2607141104011600600	0	-	KEINE CH-Option → DRAFT	landeseite

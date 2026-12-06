@@ -6102,3 +6102,5 @@ retro-reiseledertasche-614300	gesetzt-4
 bartpflege-set-600400	nicht-aktiv
 kleiner-reisekoffer-600100	nicht-aktiv
 atmungsaktiver-laptop-rucksack-600500	gesetzt-2
+einfarbiger-rucksack-fur-unisex-611100	gesetzt-1
+aufblasbare-badewanne-612600	nicht-aktiv
