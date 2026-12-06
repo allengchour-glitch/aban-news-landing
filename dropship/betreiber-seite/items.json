@@ -42,7 +42,7 @@
        "label": "Nein, bei Kimi bleiben"
       }
      ],
-     "danach": "Die Ampelzeile «GROQ-SCHLÜSSEL» nennt beim Konto «Developer ✓ (500'000/Tag)» statt «Gratis (1'000/Tag)»; nach deinem «Ja» messe ich es sofort selbst (Befehl `groq_schluessel_status.mjs --tarif-messen`). Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert."
+     "danach": "Die Ampelzeile «GROQ-SCHLÜSSEL» nennt beim Konto «Developer ✓» (Limit laut Groq-Doku 500'000/Tag, bei uns noch nie beobachtet) statt «Gratis» (heute 1'000/Tag, ab 14.12. laut Groq-Mail 100/Tag); nach deinem «Ja» messe ich es sofort selbst (Befehl `groq_schluessel_status.mjs --tarif-messen`), sonst misst es der Aufseher einmal am Tag selbst. Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert."
     },
     {
      "id": "etsy_zahlung_22_12",

@@ -25,7 +25,7 @@ Deine fünf Groq-Schlüssel sind nur **zwei Konten**. Mehrere Konten gegen die L
 Links: [Groq Abrechnung](https://console.groq.com/settings/billing) · [Groq Bedingungen (AUP)](https://console.groq.com/docs/legal/ai-policy)
 
 
-_Danach prüfe ich:_ Die Ampelzeile «GROQ-SCHLÜSSEL» nennt beim Konto «Developer ✓ (500'000/Tag)» statt «Gratis (1'000/Tag)»; nach deinem «Ja» messe ich es sofort selbst (Befehl `groq_schluessel_status.mjs --tarif-messen`). Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert.
+_Danach prüfe ich:_ Die Ampelzeile «GROQ-SCHLÜSSEL» nennt beim Konto «Developer ✓» (Limit laut Groq-Doku 500'000/Tag, bei uns noch nie beobachtet) statt «Gratis» (heute 1'000/Tag, ab 14.12. laut Groq-Mail 100/Tag); nach deinem «Ja» messe ich es sofort selbst (Befehl `groq_schluessel_status.mjs --tarif-messen`), sonst misst es der Aufseher einmal am Tag selbst. Das Zweitkonto (Schlüssel 3) lasse ich bis zu deiner Antwort unverändert.
 
 
 ### Etsy-Rechnung CHF 1.26 bezahlen _(ca. 2 Min.)_
