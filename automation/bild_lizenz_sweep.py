@@ -133,6 +133,68 @@ def offene_treffer(treffer_pfad=None, urteil_pfad=None):
     return offen
 
 
+def bogen_bauen(eintraege, ausgabe, pro_bogen=8, spalten=4):
+    """Kontaktbögen für die Sichtung: eintraege = [(nr, beschriftung, Bilddatei)], je Bogen `pro_bogen` Bilder in `spalten` Spalten.
+    Schreibt <ausgabe>/blatt1.jpg … und gibt die Pfade zurück. Ohne lesbares Bild bleibt die Zelle grau (nie still weglassen)."""
+    from PIL import Image, ImageDraw, ImageFont
+    os.makedirs(ausgabe, exist_ok=True)
+    f = None
+    for pf in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(pf):
+            f = ImageFont.truetype(pf, 24)
+            break
+    f = f or ImageFont.load_default()
+    breite, hoehe = 480, 520
+    pfade = []
+    for b, s in enumerate(range(0, len(eintraege), pro_bogen), 1):
+        teil = eintraege[s:s + pro_bogen]
+        zeilen_n = (len(teil) + spalten - 1) // spalten
+        blatt = Image.new("RGB", (spalten * breite, zeilen_n * hoehe), "white")
+        d = ImageDraw.Draw(blatt)
+        for k, (nr, text, bild) in enumerate(teil):
+            try:
+                t = Image.open(bild).convert("RGB")
+                t.thumbnail((breite - 10, hoehe - 50))
+            except Exception:
+                t = Image.new("RGB", (breite - 10, hoehe - 50), "grey")
+            x, y = (k % spalten) * breite + 5, (k // spalten) * hoehe + 40
+            blatt.paste(t, (x, y))
+            d.rectangle([x - 5, y - 40, x + breite - 10, y - 4], fill=(255, 235, 150))
+            d.text((x, y - 36), f"{nr}: {text}"[:34], fill="black", font=f)
+        p = os.path.join(ausgabe, f"blatt{b}.jpg")
+        blatt.save(p, quality=88)
+        pfade.append(p)
+    return pfade
+
+
+def bogen_fuer_offene(ausgabe=None, pro_bogen=8):
+    """Lädt die Hauptbilder aller Treffer ohne Urteil (Breite 640) und baut Kontaktbögen; druckt die Nummern-Liste (nr · GID · Handle · Marken)."""
+    ausgabe = ausgabe or os.path.join(tempfile.gettempdir(), "bild_lizenz_boegen")
+    os.makedirs(ausgabe, exist_ok=True)
+    offen = offene_treffer()
+    if not offen:
+        print("keine offenen Treffer")
+        return []
+    zeilen = {}
+    for z in open(TREFFER, encoding="utf-8"):
+        t = z.rstrip("\n").split("\t")
+        if len(t) > 6 and t[1] in offen:
+            zeilen[t[1]] = t
+    urls = bilder_laden(offen)
+    eintraege = []
+    for nr, g in enumerate(offen, 1):
+        t = zeilen.get(g, ["", g, "?", "-", "?"])
+        pfad = os.path.join(ausgabe, f"h{nr:02d}.jpg")
+        if g in urls:
+            u = urls[g][1]
+            subprocess.run(["curl", "-sS", "-m", "30", "-o", pfad, u + ("&" if "?" in u else "?") + "width=640"], check=False)
+        eintraege.append((nr, f"{t[4].strip()} {'G' if t[3] == 'google' else ''}", pfad))
+        print(f"{nr:2d} · {g.split('/')[-1]} · {t[2]} · {t[4].strip()} · {t[5][:50]}")
+    pfade = bogen_bauen(eintraege, ausgabe, pro_bogen)
+    print("Bögen:", " ".join(pfade))
+    return pfade
+
+
 def wache_zeile(gelesen, treffer, markiert, offen):
     """Rein: die EINE Zeile für den Aufseher. ⚠️ bei neuen oder noch ungesichteten Treffern, sonst «ok»."""
     if treffer or offen:
@@ -248,6 +310,18 @@ def selbsttest():
     ok("Zeile: neue Treffer → ⚠️", wache_zeile(120, 2, 2, 2).startswith("⚠️ LIZENZ-BILD: 2 neue Treffer (2 → marken-pruefen"))
     ok("Zeile: alte ungesichtete Treffer allein melden sich weiter", wache_zeile(0, 0, 0, 3).startswith("⚠️ LIZENZ-BILD: 0 neue Treffer"))
     ok("Wache-Gruppen: Uhren, Taschen, Armbänder, Kinder dabei", all(t in WACHE_TAGS.split(",") for t in ("uhr", "tasche", "kategorie-armband", "kat-kinder-baby")))
+    with tempfile.TemporaryDirectory() as tmp:       # Kontaktbögen: 9 Bilder → 2 Bögen (8 + 1), fehlendes Bild bleibt grau statt zu fehlen
+        from PIL import Image
+        ein = []
+        for n in range(1, 10):
+            p = os.path.join(tmp, f"b{n}.jpg")
+            if n != 5:
+                Image.new("RGB", (600, 600), (n * 20, 100, 150)).save(p)
+            ein.append((n, f"marke{n} G", p))
+        bg = bogen_bauen(ein, os.path.join(tmp, "aus"), 8, 4)
+        ok("Bögen: 9 Bilder ergeben 2 Bögen", len(bg) == 2 and all(os.path.exists(x) for x in bg))
+        g1 = Image.open(bg[0]).size
+        ok("Bögen: erster Bogen 4 Spalten × 2 Zeilen, zweiter 1 Zeile", g1 == (1920, 1040) and Image.open(bg[1]).size == (1920, 520))
     try:
         import ads_bild_ocr as O
         from PIL import Image, ImageDraw, ImageFont
@@ -277,6 +351,9 @@ def main(a):
         for g in offen:
             print(g)
         print(f"{len(offen)} Treffer ohne Urteil")
+        return 0
+    if "--bogen" in a:     # Kontaktbögen für alle Treffer ohne Urteil (Ausgabe: BOGEN_DIR oder /tmp/bild_lizenz_boegen); danach ANSEHEN und Urteile schreiben
+        bogen_fuer_offene(os.environ.get("BOGEN_DIR"))
         return 0
     if "--wache" in a:
         # Aufseher: nur NEUE Produkte (Fortschrittsdatei), höchstens LIZENZ_LIMIT je Lauf, ein Arbeiter (schont die gemeinsame CPU).
