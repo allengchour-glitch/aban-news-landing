@@ -14,7 +14,7 @@ ok(pruefen("Hallo du, wir machen das gern für dich und deine Familie, melde dic
 ok(pruefen("kurz", { eingabe, platzhalter: false }).some((x) => x.includes("Länge")), "zu kurz");
 ok(pruefen(gut + " Das kostet CHF 90 pro Stunde.", { eingabe, platzhalter: true }).length === 0, "Zahl aus dem Profil (90) ist erlaubt");
 ok(pruefen(gut + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "Zahl nur im Ausgabetext wird erkannt");
-ok(FAELLE.length === 3 && PROFIL.firma.includes("Demo"), "3 Fälle, erfundenes Profil");
+ok(FAELLE.length === 4 && FAELLE.some((f) => f.aufgabe === "zahlung") && PROFIL.firma.includes("Demo"), "4 Fälle, erfundenes Profil");
 const tab = "Guten Tag, Ihre Offerte:\n| Pos. | Leistung | Menge | Preis |\n|---|---|---|---|\n| 1 | Beratung vor Ort | 1 | kostenlos |\n| 2 | Malerarbeiten (ca. 20 m²) | ca. 20 m² | [Preis prüfen] |\n" + lang + " Zeit [Datum].";
 ok(pruefen(tab, { eingabe, platzhalter: true }).length === 0, "Tabellenpositionen und Menge 1 zählen nicht als Zahlen");
 ok(pruefen(tab + " Das dauert 3 Tage.", { eingabe, platzhalter: true }).some((x) => x.includes("3")), "freie Zahl 3 wird trotzdem erkannt");

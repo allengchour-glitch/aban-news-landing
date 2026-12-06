@@ -6,8 +6,8 @@
 import { llmComplete, llmAvailable } from "./_llm.mjs";
 
 export const PLAENE = {
-  starter: { name: "Starter", aufgaben: ["offerte", "mail", "nachfassen", "ueberarbeiten"], limit: 100 },
-  pro: { name: "Pro", aufgaben: ["offerte", "mail", "nachfassen", "einwand", "bewertung", "social", "ueberarbeiten"], limit: 600 },
+  starter: { name: "Starter", aufgaben: ["offerte", "mail", "nachfassen", "zahlung", "ueberarbeiten"], limit: 100 },
+  pro: { name: "Pro", aufgaben: ["offerte", "mail", "nachfassen", "zahlung", "einwand", "bewertung", "social", "ueberarbeiten"], limit: 600 },
 };
 export const LOOKUP = { ki_helfer_starter_monat: "starter", ki_helfer_pro_monat: "pro" };
 export const AKTIV = ["trialing", "active", "past_due"];
@@ -219,6 +219,10 @@ export const AUFGABEN = {
   nachfassen: {
     titel: "Offerte nachfassen",
     anweisung: "Schreibe eine kurze, freundliche Nachfass-Mail zu der folgenden Offerte oder Notiz. Ziel: nachfragen, ob die Offerte angekommen ist, ob Fragen offen sind, und einen einfachen nächsten Schritt anbieten (z. B. kurzer Anruf oder Termin). Kein Druck, keine künstliche Verknappung, keine erfundenen Rabatte oder Fristen. Nenne nur Angaben (Name, Datum, Betrag, Leistung), die in der Eingabe oder im Firmenprofil stehen; fehlt etwas Wichtiges, setze einen Platzhalter in eckigen Klammern. Höchstens 120 Wörter, mit Betreff.",
+  },
+  zahlung: {
+    titel: "Zahlungserinnerung",
+    anweisung: "Schreibe eine kurze, höfliche Zahlungserinnerung zu der folgenden Rechnung oder Notiz. Nenne nur Rechnungsnummer, Betrag, Rechnungsdatum und Fälligkeit, die im Text stehen; fehlt eine Angabe, setze einen klar markierten Platzhalter in eckigen Klammern, zum Beispiel [Rechnungsnummer], und erfinde nichts. Ton sachlich und wertschätzend, kein Vorwurf. Keine Drohungen, keine Mahngebühren, Verzugszinsen, Fristen mit Folgen oder Betreibungs- und Inkassoandrohungen, ausser das Firmenprofil nennt sie ausdrücklich. Steht im Text, dass es schon eine Erinnerung gab, schreibe die zweite Stufe: bestimmter, aber weiterhin höflich, mit der Bitte um Zahlung oder kurze Rückmeldung. Biete an, sich zu melden, falls die Zahlung bereits erfolgt ist oder Fragen offen sind. Aufbau: Betreff, Anrede, 3 bis 5 Sätze, Grussformel.",
   },
   einwand: {
     titel: "Antwort auf Preis-Einwand",

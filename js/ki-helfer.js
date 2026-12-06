@@ -23,6 +23,7 @@
     mail: ["Haben Sie am Samstag geöffnet? Und kann man bei Ihnen auch mit TWINT bezahlen?", "Ich habe vor zwei Wochen eine Anfrage geschickt und noch nichts gehört. Ist das noch aktuell?"],
     bewertung: ["⭐⭐⭐⭐⭐ Sehr sauber gearbeitet, pünktlich und freundlich. Gerne wieder!", "⭐⭐ Arbeit ok, aber zwei Tage später als abgemacht und niemand hat Bescheid gegeben."],
     nachfassen: ["Offerte vom 10. November an Familie Keller, Wohnzimmer streichen, CHF 1'240. Noch keine Antwort.", "Offerte für 6 Fensterrahmen an Herrn Meier geschickt, vor 2 Wochen."],
+    zahlung: ["Rechnung 2026-114 vom 3. November, CHF 1'240, fällig am 3. Dezember, noch nicht bezahlt.", "Zweite Erinnerung: Rechnung 2026-087 an Herrn Meier, CHF 380, die erste Erinnerung vor 10 Tagen blieb unbeantwortet."],
     einwand: ["Ihr seid 400 Franken teurer als die andere Offerte, die wir bekommen haben.", "Das ist uns zu teuer. Geht es nicht günstiger?"],
     social: ["Wir haben ab Montag eine neue Lehrtochter im Team", "Herbstaktion: Fensterläden auffrischen vor dem Winter"],
   };
@@ -72,8 +73,8 @@
     try { var c = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase(); for (var i = 0; i < BRANCHE_WORT.length; i++) if (BRANCHE_WORT[i][0].test(c)) return BRANCHE_WORT[i][1]; } catch (e) {}
     return "maler";
   }
-  var TITEL = { ueberarbeiten: "Überarbeitet", offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
-  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
+  var TITEL = { ueberarbeiten: "Überarbeitet", offerte: "Anfrage → Offerte", mail: "E-Mail-Antwort", nachfassen: "Offerte nachfassen", zahlung: "Zahlungserinnerung", einwand: "Antwort auf Preis-Einwand", bewertung: "Bewertung beantworten", social: "Social-Media-Beiträge" };
+  var EINGABE = { offerte: "Kundenanfrage einfügen", mail: "Kundenmail einfügen", nachfassen: "Offerte oder kurze Notiz (Kunde, Datum, Betrag)", zahlung: "Rechnung oder Notiz (Nummer, Datum, Betrag, Fälligkeit)", einwand: "Was der Kunde zum Preis sagt", bewertung: "Bewertung einfügen", social: "Thema oder Anlass" };
 
   // Werkzeug-Bereich (Demo und Arbeitsplatz teilen sich das)
   function werkzeug(root, opt) {
@@ -275,7 +276,7 @@
         else if (stand.limit && stand.genutzt >= Math.ceil(0.8 * stand.limit)) ht = "Du hast " + stand.genutzt + " von " + stand.limit + " Entwürfen diesen Monat genutzt. Am Monatsersten beginnt das Kontingent neu.";
         hw.textContent = ht; hw.hidden = !ht;
       }
-      knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
+      knoepfe.forEach(function (k) { if (["offerte", "mail", "nachfassen", "zahlung", "einwand", "bewertung", "social"].indexOf(k.dataset.ziel) >= 0) k.title = stand.aufgaben.indexOf(k.dataset.ziel) < 0 ? "Nur im Paket Pro" : ""; });
       wz.erlauben(stand.aufgaben);
       var p = stand.profil || {}; if (profilFuellen) $$("#profil-form [name]").forEach(function (el) { el.value = p[el.name] || (el.name === "sprache" ? "de" : ""); });
       $("#profil-fehlt").hidden = !!p.firma;

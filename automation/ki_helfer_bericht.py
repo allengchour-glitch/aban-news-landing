@@ -62,7 +62,7 @@ def demo_gestern(token, account, tag, get=_get):
         raise
 
 
-TITEL = {"offerte": "Offerte", "mail": "E-Mail", "nachfassen": "Nachfassen", "einwand": "Preis-Einwand", "bewertung": "Bewertung", "social": "Social Media", "ueberarbeiten": "Überarbeiten"}
+TITEL = {"offerte": "Offerte", "mail": "E-Mail", "nachfassen": "Nachfassen", "zahlung": "Zahlungserinnerung", "einwand": "Preis-Einwand", "bewertung": "Bewertung", "social": "Social Media", "ueberarbeiten": "Überarbeiten"}
 
 
 def stat_monat(token, account, monat, get=_get):
