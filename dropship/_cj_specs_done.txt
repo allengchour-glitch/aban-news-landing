@@ -6098,3 +6098,7 @@ outdoor-stream-tracking-rucksack-mit-ipx7-wass-613400	gesetzt-1
 reisegepack-trolley-bag-621000	gesetzt-1
 badetuch-mit-integriertem-rucksack-605200	keine-fakten
 werkzeugtasche-abnehmbar-610200	gesetzt-1
+retro-reiseledertasche-614300	gesetzt-4
+bartpflege-set-600400	nicht-aktiv
+kleiner-reisekoffer-600100	nicht-aktiv
+atmungsaktiver-laptop-rucksack-600500	gesetzt-2
