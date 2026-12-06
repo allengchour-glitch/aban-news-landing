@@ -1217,3 +1217,10 @@ gid://shopify/Product/15470013383041	reaktiviert	Engelsflügel Glam schwarz
 gid://shopify/Product/15470074593665	reaktiviert	Deko-Set Glitzer-Kronleuchter · 17-teilig
 gid://shopify/Product/15470078689665	reaktiviert	Spinnennetz weiss
 gid://shopify/Product/15450857210241	draft-ausverkauft	Nordische Fransen-Strickdecke · 130 × 170 cm
+gid://shopify/Product/15448933663105	draft-ausverkauft	Heissluftbürste 1.5 Zoll mit Volumenfunktion
+gid://shopify/Product/15508422394241	draft-ausverkauft	Haltungskorrektur Yoga-Rückenstab
+gid://shopify/Product/15509346648449	draft-ausverkauft	Automatisches Teleskop-Hundeseil
+gid://shopify/Product/15509380039041	draft-ausverkauft	Unifarbener Laptop-Rucksack
+gid://shopify/Product/15516219638145	draft-ausverkauft	USB-Heizkissen mit Graphen-Technologie
+gid://shopify/Product/15517553688961	draft-ausverkauft	Business Casual Rucksack mit grosser Kapazität
+gid://shopify/Product/15517654188417	draft-ausverkauft	Camping-Box aus Stoff mit zwei Fächern

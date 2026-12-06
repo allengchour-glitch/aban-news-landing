@@ -391,3 +391,5 @@
 2026-12-01	gid://shopify/Product/16750986789255	natel	Reisehandtasche mit ID- und Handyfach
 2026-12-04	gid://shopify/Product/16761111314823	finken	Pantoffeln aus Kunstleder mit Perlen
 2026-12-05	gid://shopify/Product/16763506164103	natel	Geldbörse mit Handyhülle
+2026-12-06	gid://shopify/Product/16766359306631	natel	Wasserdichte Handyhalterung für Bad und Küche
+2026-12-06	gid://shopify/Product/16766354194823	trottinett	Elektro-Scooter, klappbar, 4 Räder, 20 km/h
