@@ -14755,3 +14755,8 @@ leder-messenger-tasche-991168	1624961676183351296	16	15.43	ok	landeseite
 retro-ritter-hosentaschenaccessoires-320256	1599217706212012032	16	5.47	ok	landeseite
 herren-retro-strickpullover-einfarbig-621500	2607150757251622400	16	11.98	ok	landeseite
 gestreifter-hemd-oberteil-herrenpullover-612600	2605280240311614500	16	14.37	ok	landeseite
+bequemer-strickpullover-mit-halbzipfel-605400	2603180622571606100	16	13.69	ok	landeseite
+koreanischer-streifenpulli-herren-634700	2603180400571635100	16	11.64	ok	landeseite
+wandmontierter-seifenspender-mit-handdruck-aus-625600	2607150859501626300	16	14.65	ok	landeseite
+casual-sweatshirt-mit-kapuze-603200	2603171138011603600	16	10.70	ok	landeseite
+spiegelfach-aufbewahrungsregal-ohne-bohren-3-g-608300	2607150831281608900	16	9.84	ok	landeseite
