@@ -14692,3 +14692,4 @@ fahrradlampe-usb-ladbar-extrem-hell-wasserdicht-094464	1369181359851048960	7	10.
 armelloses-weitenfreundliches-leisure-dress-605900	2607150731241606600	16	8.54	ok	landeseite
 dunkelgruner-minirock-mit-falten-602400	2607150604461603000	16	10.09	ok	landeseite
 fahrrad-nachtlicht-mit-usb-ladung-f1c538	5772CB2C-72A4-4698-BE64-9EAB1CA15D51	7	5.28	ok	landeseite
+herren-kreuzbodybag-624100	2605200949111624800	16	7.62	ok	landeseite
