@@ -1969,3 +1969,13 @@ gid://shopify/Product/15517567943041	ok	M16Plus Smartwatch mit Gesundheitsmonito
 gid://shopify/Product/15521256604033	ok	Sternenlicht-Projektor für Schlafzimmer
 gid://shopify/Product/15522129084801	ok	ESM Beauty Augenmasken-Massagegerät
 gid://shopify/Product/15523199287681	ok	Smartwatch mit Anruffunktion
+gid://shopify/Product/15453778248065	ok	Memory Foam Heizkissen
+gid://shopify/Product/15454132208001	ok	Kinder-Lauflernschuhe mit LED-Licht
+gid://shopify/Product/15503303410049	nicht-versendbar	Fussmassagegerät mit Wärmetherapie
+gid://shopify/Product/15504139256193	ok	T18 Smartwatch mit Bluetooth-Anruffunktion
+gid://shopify/Product/16614831522183	ok	Magnetbausteine mit Farbfenstern
+gid://shopify/Product/16615782875527	ok	Smartwatch 5ATM wasserdicht mit Herzfrequenz & SpO2
+gid://shopify/Product/15495025885569	ok	Nagel Starter-Set mit UV/LED-Lampe
+gid://shopify/Product/15495091028353	ok	Teeggi T10 Mini-Drohne mit Kamera
+gid://shopify/Product/15497431253377	ok	Straffendes Körperöl-Set mit Massagegerät
+gid://shopify/Product/15497438069121	ok	Multifunktionale Kühl- und Ladestation
