@@ -6106,3 +6106,4 @@ einfarbiger-rucksack-fur-unisex-611100	gesetzt-1
 aufblasbare-badewanne-612600	nicht-aktiv
 retro-geschaftstasche-622000	gesetzt-1
 rucksack-mit-bluetooth-lautsprecher-621800	gesetzt-2
+pu-trolley-koffer-klein-gross-607900	gesetzt-1
