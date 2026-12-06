@@ -2154,3 +2154,10 @@ gid://shopify/Product/16612790600071	ok	Magnetisches Edelstahlarmband für Smart
 gid://shopify/Product/16613763776903	ok	Magnetisches Silikon-Loop-Uhrenarmband für Apple Watch
 gid://shopify/Product/16655504048519	ok	Lichtleiste für Motorradhelm – 2 AA Batterien
 gid://shopify/Product/16656510157191	ok	Magnetische Hartschale für Sammelkarten
+gid://shopify/Product/15451933573505	ok	Langanhaltender Parfum Balsam für Damen
+gid://shopify/Product/15468318359937	ok	Ladekabel mit automatischem Ladestopp (140W)
+gid://shopify/Product/15471974875521	ok	Magnetischer Kabelorganizer
+gid://shopify/Product/15482000212353	ok	Kabelgebundene In-Ear Kopfhörer aus Metall
+gid://shopify/Product/15482000900481	ok	In-Ear Kopfhörer mit Spiegel-Display
+gid://shopify/Product/15493854462337	ok	QC3.0 Schnellladegerät für Mobiltelefone
+gid://shopify/Product/15493860917633	ok	Magnetisiergerät
