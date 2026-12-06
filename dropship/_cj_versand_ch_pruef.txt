@@ -14054,3 +14054,9 @@ ring-astra-stern-mond-drehbar-verstellbar	-	-	-	unklar keine CJ-SKU	landeseite
 anime-figur-27bb4e	-	-	-	unklar keine CJ-SKU	landeseite
 bequeme-slip-on-sneaker-mit-paisley-print-293890	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
 trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	landeseite
+mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+sommerbluse-weiss-619100	2607131008401619700	16	7.80	ok	landeseite
+business-rucksack-fur-herren-mit-gro-er-kapazi-618200	2601080803461618400	16	21.57	ok	landeseite
+portabler-haarglatter-lockenstab-626000	2508230907001626300	7	8.83	ok	landeseite
+modischer-herren-rucksack-grosses-fassungsverm-604800	2512191208391605000	16	16.49	ok	landeseite
+strickpullover-mit-kragen-dunkelgrau-610100	2607140135201610900	16	11.61	ok	landeseite
