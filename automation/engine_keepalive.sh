@@ -186,7 +186,8 @@ env_datei() {   # env_datei <datei> VAR…   — schreibt nur, wenn die Datei fe
 }
 env_datei /tmp/secrets_env.sh SHOPIFY_CLIENT_ID SHOPIFY_CLIENT_SECRET SHOPIFY_SHOP
 env_datei /tmp/cj_creds.env CJ_EMAIL CJ_API_KEY
-env_datei /tmp/dienste.env GEMINI_API_KEY GROQ_API_KEY GROQ_API_KEY2 GROQ_API_KEY3 DEEPSEEK_API_KEY PRINTFUL_STORE_ID PRINTFUL_API_KEY KIMI_API_KEY KIMI_BASE
+# 06.12.2026: alle Groq-Plätze (1–5, 6–20, Alias GROQ_API_KEY_3, GROQ_API_KEYS_EXTRA) — vorher nur 1–3, Schlüssel 4–5 und Zusatzkonten kamen in einem frischen Container nie in die Datei
+env_datei /tmp/dienste.env GEMINI_API_KEY GROQ_API_KEY GROQ_API_KEY2 GROQ_API_KEY3 GROQ_API_KEY_3 GROQ_API_KEY4 GROQ_API_KEY5 GROQ_API_KEY{6..20} GROQ_API_KEYS_EXTRA DEEPSEEK_API_KEY PRINTFUL_STORE_ID PRINTFUL_API_KEY KIMI_API_KEY KIMI_BASE
 env_datei /tmp/judgeme.env JUDGEME_PRIVATE_TOKEN JUDGEME_PUBLIC_TOKEN JUDGEME_SHOP_DOMAIN
 # 14.10.2026: SHOPIFY_CLIENT_SECRET in der UMGEBUNG hatte 22 Zeichen zu viel (60 statt 38, Einfügefehler) → jeder Client-
 # Credentials-Grant HTTP 400 (alt_text_backfill 6'470× «DOCTYPE»; 110 Skripte lesen die Variable). /tmp/secrets_env.sh trägt den
@@ -758,6 +759,9 @@ fi
 [ -f "$REPO_AUTO/kimi_text_ampel.py" ] && { timeout 20 python3 "$REPO_AUTO/kimi_text_ampel.py" --zeile 2>/dev/null || echo "KIMI-TEXT: unklar (Zeile nicht lesbar)"; }
 # 06.12.2026: CJ-QUEUE — offene Suchaufträge in automation/cj_search_queue.txt; leer = die Runner fallen auf den blinden Kategorie-Fill zurück (Auffüllen: automation/queue_auffuellen.py, Workflow «cj-queue»).
 [ -f "$REPO_AUTO/queue_auffuellen.py" ] && { timeout 20 python3 "$REPO_AUTO/queue_auffuellen.py" --zeile 2>/dev/null || echo "CJ-QUEUE: unklar (Zeile nicht lesbar)"; }
+# 06.12.2026: GROQ-SCHLÜSSEL — wie viele Groq-KONTEN stecken hinter den Schlüsseln? Ein Limit gilt je Konto, nicht je Schlüssel (gemessen: fünf Schlüssel = zwei Konten); nur Schlüssel aus ANDEREN Konten bringen Kontingent.
+# --probe-fehlende fragt neue Schlüssel ohne Kontingent (zu grosse Anfrage an ein Modell ausserhalb der Kette → 413 mit Konto) höchstens stündlich je Schlüssel und füllt die Konten-Karte (/tmp/groq_org_karte.json), die jeder Runner beim Start liest; ⚠️ bei ungültigem Schlüssel.
+[ -f "$REPO_AUTO/groq_schluessel_status.mjs" ] && { timeout 40 /opt/node22/bin/node "$REPO_AUTO/groq_schluessel_status.mjs" --zeile --probe-fehlende 2>/dev/null || echo "GROQ-SCHLÜSSEL: unklar (Zeile nicht lesbar)"; }
 # 18.10. (Prüfung): unter _SOCIAL_STOPP zieht der Prüfer die vorausgeplanten Posts zurück — der Autopilot startet unter Stopp nicht, also auch hier (idempotent, billig).
 [ -f "${REPO_AUTO%/automation}/dropship/_SOCIAL_STOPP" ] && [ -f "$REPO_AUTO/social_vorlauf.py" ] && { SCHARF=1 timeout 150 python3 "$REPO_AUTO/social_vorlauf.py" --pruefen 2>&1 | tail -3 || true; }
 # 18.10.2026: KOMMENTARE-WACHE — der Autopilot räumt alle 3 h auf (social-comment-reply.mjs, Stand /tmp/_kommentare_stand.json). Bericht nur bei

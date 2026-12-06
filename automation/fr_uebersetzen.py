@@ -107,8 +107,31 @@ def pruefe(feld, de, fr):
 
 
 # ---------- Groq ----------
+_PLATZ = re.compile(r"GROQ_API_KEY_?(\d*)")
+
+
+def _platz_paare():
+    """06.12.2026 (Betreiber «habe doch mehrere groq api»): [(Platz, Schlüssel)] aller Groq-Schlüssel in Platzreihenfolge — GROQ_API_KEY (1), …2 … …20, Alias GROQ_API_KEY_3,
+    danach die Liste GROQ_API_KEYS_EXTRA (Komma/Semikolon/Leerzeichen, Plätze 21 ff.) wie in groq_text.mjs. Derselbe Schlüsseltext zählt einmal. Vorher ging jede Variable mit
+    dem Präfix GROQ_API_KEY durch — die EXTRA-LISTE wäre als EIN Schlüssel (mit Kommas) in die Rotation gekommen."""
+    roh = []
+    for n, v in os.environ.items():
+        m = _PLATZ.fullmatch(n)
+        if m and v.strip().startswith("gsk_"):
+            roh.append((int(m.group(1) or 1), v.strip()))
+    roh.sort()
+    for i, k in enumerate(k for k in re.split(r"[\s,;]+", os.environ.get("GROQ_API_KEYS_EXTRA", "")) if k.startswith("gsk_")):
+        roh.append((21 + i, k))
+    gesehen, aus = set(), []
+    for platz, k in roh:
+        if k not in gesehen:
+            gesehen.add(k)
+            aus.append((platz, k))
+    return aus
+
+
 def _keys():
-    return [v for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
+    return [k for _, k in _platz_paare()]
 
 
 def _reserviert(modell, i):
@@ -118,9 +141,8 @@ def _reserviert(modell, i):
     Ob Schlüssel i der Reserve-Schlüssel ist, entscheidet sein Env-Name (nicht die Position), damit fehlende Schlüssel nichts verschieben."""
     try:
         import zweitmodell as z
-        namen = [n for n, v in sorted(os.environ.items()) if n.startswith("GROQ_API_KEY") and v.startswith("gsk_")]
-        reserve = "GROQ_API_KEY" + ("" if z.RESERVE_SCHLUESSEL == 1 else str(z.RESERVE_SCHLUESSEL))
-        return modell == z.GROQ_BILD and 0 <= i < len(namen) and namen[i] == reserve and not z.vorrang()
+        paare = _platz_paare()
+        return modell == z.GROQ_BILD and 0 <= i < len(paare) and paare[i][0] == z.RESERVE_SCHLUESSEL and not z.vorrang()
     except Exception:  # noqa: BLE001 — ohne zweitmodell keine Reserve-Aussage: lieber übersetzen als blockieren
         return False
 
@@ -317,6 +339,15 @@ def selbsttest():
         os.environ.pop("GROQ_VORRANG")
         del os.environ["GROQ_API_KEY2"]      # fehlender Schlüssel verschiebt die Positionen: Schlüssel 3 steht dann an Index 1
         gl("Reserve folgt dem Namen, nicht der Position", [_reserviert(q, i) for i in range(4)], [False, True, False, False])
+        # Mehr Schlüssel (06.12.2026): Plätze 6–20, EXTRA-Liste, Alias, Fremdvariablen, Duplikate
+        for k in [k for k in os.environ if k.startswith("GROQ_API_KEY")]:
+            os.environ.pop(k, None)
+        for k, v in (("GROQ_API_KEY", "gsk_a"), ("GROQ_API_KEY2", "gsk_b"), ("GROQ_API_KEY_3", "gsk_c"), ("GROQ_API_KEY7", "gsk_g"), ("GROQ_API_KEY_BACKUP", "gsk_zz"),
+                     ("GROQ_API_KEY9", "gsk_a"), ("GROQ_API_KEYS_EXTRA", "gsk_x, gsk_y;gsk_g nichtgsk")):
+            os.environ[k] = v
+        gl("Schlüssel: Plätze 1, 2, Alias 3, 7, EXTRA-Liste einzeln; Fremdvariable und Duplikat nicht", _keys(), ["gsk_a", "gsk_b", "gsk_c", "gsk_g", "gsk_x", "gsk_y"])
+        gl("Reserve: Alias GROQ_API_KEY_3 ist Platz 3", [_reserviert(q, i) for i in range(6)], [False, False, True, False, False, False])
+        gl("Reserve ohne GROQ_RESERVE_SCHLUESSEL-Treffer: EXTRA-Schlüssel nie reserviert", _reserviert(q, 5), False)
     finally:
         for k in [k for k in os.environ if k.startswith("GROQ_API_KEY") or k == "GROQ_VORRANG"]:
             os.environ.pop(k, None)

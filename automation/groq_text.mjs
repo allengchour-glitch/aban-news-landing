@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { floskelZaehler, VERBOTEN, beginntMitDies } from './cj_copy_prompt.mjs';
 import { erfundeneZahlen, quelleAusPrompt, zahlenHinweis } from './lib/zahlen_wache.mjs';
+import { karteLesen, karteMischen } from './lib/groq_org_karte.mjs';
 // 26.11.2026: alle fünf Schlüssel (KEY4/KEY5 lagen ungenutzt im Env). Gemessen: je Schlüssel 8'000 Tokens/Minute und
 // ~1'000 Anfragen/Tag je Modell — 4 parallele Runner sprengten mit 3 Schlüsseln die Minutengrenze → «skip(gemini)», CJ-Punkte verloren.
 // 06.12.2026 MEHR SCHLÜSSEL (Betreiber «habe doch mehrere groq api»): Plätze 1–5 wie bisher (GROQ_API_KEY, …2, …3 [Alias GROQ_API_KEY_3], …4, …5), dazu GROQ_API_KEY6 … GROQ_API_KEY20
@@ -41,6 +42,14 @@ export function reserviert(model, key) {
   return !!RESERVE_KEY && key === RESERVE_KEY && model === RESERVE_MODELL && process.env.GROQ_VORRANG !== '1';
 }
 export function schluesselFuer(model, keys = KEYS) { return keys.filter(k => !reserviert(model, k)); }
+// Für groq_schluessel_status.mjs (06.12.2026): Plätze (1-basiert, Reihenfolge wie beim Fragen) und Kennungen. Die Schlüssel verlassen den Prozess nie; ausgegeben wird nur Platz + Kennung.
+export function schluesselPlaetze() {
+  const gesehen = new Set(), aus = [];
+  PLAETZE.forEach((k, i) => { if (k && !gesehen.has(k)) { gesehen.add(k); aus.push({ platz: i + 1, key: k }); } });
+  return aus;
+}
+export const schluesselKennung = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);
+export const vorgabeGruppe = (key) => ORG_VORGABE.get(key) || null;
 
 export const GROQ_MODELLE = [
   { model: 'openai/gpt-oss-20b', body: { reasoning_effort: 'low', max_tokens: 1500 } },
@@ -156,16 +165,33 @@ export function dauerSek(s) {
 const ORG_VORGABE = new Map();      // Schlüssel → Gruppe («g0», «g1»); Plätze über 5 nur, wenn GROQ_ORG_GRUPPEN sie nennt — sonst lernt der Code ihre Organisation aus dem ersten 429-Text
 (process.env.GROQ_ORG_GRUPPEN ?? '1,2,4,5|3').split('|').forEach((g, i) => g.split(',').map(s => Number(s.trim())).forEach(nr => { if (nr >= 1 && PLAETZE[nr - 1]) ORG_VORGABE.set(PLAETZE[nr - 1], 'g' + i); }));
 let vorgabeGilt = true;
-const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`»)
+const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);   // Kennung für Beobachter/Ampel/Konten-Karte — nie der Schlüssel
+const orgGelernt = new Map();       // Schlüssel → Organisation aus dem 429-Text («in organization `org_…`») oder aus der Konten-Karte
 function orgVon(key) { return (vorgabeGilt && ORG_VORGABE.get(key)) || orgGelernt.get(key) || null; }
-function orgLernen(key, org) {
-  orgGelernt.set(key, org);
+function orgGegenprobe(key) {
   const g = ORG_VORGABE.get(key); if (!vorgabeGilt || !g) return;
+  const org = orgGelernt.get(key);
   for (const [k2, o2] of orgGelernt) {      // Gegenprobe: gleiche Gruppe ⇔ gleiche Organisation
     const g2 = ORG_VORGABE.get(k2);
-    if (k2 !== key && g2 && (g2 === g) !== (o2 === org)) { vorgabeGilt = false; console.warn('  ⚠️ groq_text: Schlüssel-Gruppen (GROQ_ORG_GRUPPEN) widersprechen den 429-Texten — es gilt nur noch das Gelernte'); return; }
+    if (k2 !== key && g2 && (g2 === g) !== (o2 === org)) { vorgabeGilt = false; console.warn('  ⚠️ groq_text: Schlüssel-Gruppen (GROQ_ORG_GRUPPEN) widersprechen den 429-Texten bzw. der Konten-Karte — es gilt nur noch das Gelernte'); return; }
   }
 }
+// Konten-Karte (06.12.2026, lib/groq_org_karte.mjs): Schlüssel-Kennung → Organisation über Prozesse hinweg. Beim Laden gelesen (jeder Runner kennt die Konten sofort, auch widerlegte Vorgaben —
+// z. B. nach einem Schlüsseltausch — fallen so beim Start auf statt nie), beim Lernen ergänzt. Gefüllt auch von groq_schluessel_status.mjs (413-Probe ohne Kontingent). Nur Kennungen, nie Schlüssel.
+export const ORG_KARTE_DATEI = process.env.GROQ_ORG_DATEI || (process.env.GROQ_TMP_DIR || '/tmp') + '/groq_org_karte.json';   // GROQ_TMP_DIR: nur für Prüfläufe (eine Mutationsprobe schrieb sonst Attrappen-Einträge in die echte Datei)
+const kartenKennungen = new Set();      // schon in der Karte (spart das erneute Lesen je 429)
+function orgKarteLaden() {
+  if (!schreibenErlaubt(process.env.GROQ_ORG_DATEI)) return;
+  const karte = karteLesen(ORG_KARTE_DATEI);
+  for (const key of KEYS) { const o = karte.orgs[sid(key)]; if (o) { kartenKennungen.add(sid(key) + o); if (!orgGelernt.has(key)) orgGelernt.set(key, o); } }
+  for (const key of KEYS) if (orgGelernt.has(key)) orgGegenprobe(key);
+}
+function orgLernen(key, org) {
+  orgGelernt.set(key, org);
+  if (!kartenKennungen.has(sid(key) + org) && schreibenErlaubt(process.env.GROQ_ORG_DATEI)) { karteMischen(ORG_KARTE_DATEI, { orgs: { [sid(key)]: org } }); kartenKennungen.add(sid(key) + org); }
+  orgGegenprobe(key);
+}
+orgKarteLaden();
 const tagBis = new Map(), minBis = new Map();    // `${modell}|${org}` → ms: Tageslimit bzw. Minutengrenze dieser Organisation erreicht
 const sperrKey = (model, key) => { const o = orgVon(key); return o ? model + '|' + o : null; };
 function tagGesperrt(model, key) { const k = sperrKey(model, key); return !!k && (tagBis.get(k) || 0) > Date.now(); }
@@ -173,7 +199,6 @@ function minutenRest(model, key) { const k = sperrKey(model, key); return k ? Ma
 function sperren(map, model, key, sek) { const k = sperrKey(model, key); if (k) map.set(k, Math.max(map.get(k) || 0, Date.now() + sek * 1000)); }
 
 // ── Füllstand des Tages-Anfrageeimers (Beobachter) ───────────────────────────────────────────────────────────────────────────────────────────────
-const sid = (key) => crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 6);   // Kennung für Beobachter/Ampel — nie der Schlüssel
 const beobachtet = new Map();       // `${modell}|org:${org}` (Schlüssel einer Organisation teilen EINEN Eimer) bzw. `${modell}|${sid}` → { rest, lim, t, reset? }
 const bKey = (model, key) => { const o = orgVon(key); return model + '|' + (o ? 'org:' + o : sid(key)); };
 // Eimerstand jetzt (0..1). Gefüllt wird stetig: bis «reset» (Kopfzeile x-ratelimit-reset-requests = Zeit bis voll) linear, ohne sie lim Anfragen je 86'400 s.
