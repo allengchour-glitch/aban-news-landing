@@ -2105,3 +2105,7 @@ gid://shopify/Product/15455532843393	ok	Gesichtsspray mit Nano-Feuchtigkeit
 gid://shopify/Product/15455661228417	ok	Weiche Magnet-Wimpern
 gid://shopify/Product/15482001654145	ok	Gamepad Ladestation mit Lichteffekt für PS5
 gid://shopify/Product/15482002735489	ok	Ladestation für Gamepad
+gid://shopify/Product/15495408812417	ok	Controller mit Powerbank-Funktion
+gid://shopify/Product/15496264188289	ok	Kabelloses Ladegerät für Möbel, versteckt
+gid://shopify/Product/15500262146433	ok	Bluetooth Kopfhörer-Ladestation
+gid://shopify/Product/15500282659201	ok	Kabelloses Ladegerät für Smartphone, vertikal
