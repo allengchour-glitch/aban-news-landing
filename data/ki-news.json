@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T13:15:39Z",
+ "stand": "2026-12-06T13:21:04Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,68 +18,76 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "Stummes Diktieren: Kopfhörer lesen die Lippen",
-   "u": "https://www.golem.de/news/stummes-diktieren-kopfhoerer-lesen-die-lippen-2612-216045.html",
-   "q": "Golem",
-   "d": "2026-12-05T12:06:01Z",
-   "s": "Der Kopfhörer Tacit soll Lippen-, Zungen- und Kieferbewegungen in Text umwandeln. (Kopfhörer, KI)",
-   "sprache": "de"
-  },
-  {
-   "t": "\"Habit Hugging\": Warum 42 Prozent der Beschäftigten heimlich bei alten Tools bleiben",
-   "u": "https://t3n.de/news/habit-hugging-ki-tools-1775867/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-05T12:00:00Z",
-   "s": "KI soll die Produktivität massiv steigern. Aber die Einführung neuer Tools und Prozesse reicht allein nicht aus – denn oft halten Mitarbeiter:innen an ihren alten Gewohnheiten fest. Was steckt dahinte…",
-   "sprache": "de"
-  },
-  {
-   "t": "Wegen KI-Verdacht: Fast neun von zehn Arbeitgeber haben deshalb schon Bewerbungen abgelehnt",
-   "u": "https://t3n.de/news/wegen-ki-verdacht-fast-neun-von-zehn-arbeitgeber-haben-deshalb-schon-bewerbungen-abgelehnt-1777132/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
-   "q": "t3n",
-   "d": "2026-12-05T10:53:09Z",
-   "s": "Wenn es um KI geht, sind Bewerber:innen und Personalverantwortliche gleichermaßen skeptisch – und das zurecht. Daraus hat sich allerdings ein Teufelskreis entwickelt, der sich nur schwer überwinden lä…",
-   "sprache": "de"
-  },
-  {
-   "t": "KI vor Gericht und Sonys Echtheitszertifikat – Fotonews der Woche 49/26",
-   "u": "https://www.heise.de/news/KI-vor-Gericht-und-Sonys-Echtheitszertifikat-Fotonews-der-Woche-49-26-11549839.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "t": "heise+ | Cyber-Risiko Lieferkette: Pflichten und Absicherung im Überblick",
+   "u": "https://www.heise.de/hintergrund/Cyber-Risiko-Lieferkette-Pflichten-und-Absicherung-im-Ueberblick-11504503.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus",
    "q": "heise",
+   "d": "2026-12-06T13:00:00Z",
+   "s": "KI-gestützte Cyberangriffe über Zulieferer setzen Unternehmen unter Zeitdruck: zahlreiche Melde- und Dokumentationspflichten greifen sofort.",
+   "sprache": "de"
+  },
+  {
+   "t": "Napoleon-Geheimcode geknackt: KI entschlüsselt verschollene Botschaft",
+   "u": "https://t3n.de/news/napoleon-brief-ki-entschluesselt-geheimcode-1766406/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-06T12:10:00Z",
+   "s": "Eine KI hat einen verschlüsselten Brief von Napoleon Bonaparte nach 217 Jahren geknackt. Ein Entwickler ließ GPT-6 Astra sechs Stunden lang rechnen. So ging das Model von OpenAI vor. weiterlesen auf t…",
+   "sprache": "de"
+  },
+  {
+   "t": "Britischer Geheimdienst: MI6-Chefin warnt vor \"katastrophalen Risiken\" durch KI",
+   "u": "https://www.golem.de/news/britischer-geheimdienst-mi6-chefin-warnt-vor-katastrophalen-risiken-durch-ki-2612-216057.html",
+   "q": "Golem",
+   "d": "2026-12-06T11:47:01Z",
+   "s": "Die Chefin des britischen Geheimdienstes fordert Grenzen für die KI-Entwicklung und warnt vor \"kognitiver Kriegsführung\" Russlands. (KI, Cyberwar)",
+   "sprache": "de"
+  },
+  {
+   "t": "KI treibt Jobwandel: 89 Millionen Stellen mehr, aber große Weiterbildungslücke",
+   "u": "https://www.heise.de/news/KI-treibt-Jobwandel-89-Millionen-Stellen-mehr-aber-grosse-Weiterbildungsluecke-11550898.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-06T10:45:00Z",
+   "s": "Laut einer Studie des Weltwirtschaftsforums wälzt Künstliche Intelligenz den Arbeitsmarkt um. Doch jedem 7. Beschäftigten fehlt wohl die nötige Weiterbildung.",
+   "sprache": "de"
+  },
+  {
+   "t": "Minecraft-Experiment: Was passiert, wenn KI Bürokratie simuliert?",
+   "u": "https://t3n.de/news/ki-agenten-minecraft-buerokratie-experiment-1771070/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-06T10:45:00Z",
+   "s": "Zu viel Bürokratie? Damit haben nicht nur wir Menschen zu kämpfen, wie ein aktueller Versuch zeigt. weiterlesen auf t3n.de",
+   "sprache": "de"
+  },
+  {
+   "t": "Kryptografie: Anthropic und OpenAI finden Lücken in Verschlüsselung",
+   "u": "https://www.golem.de/news/kryptografie-anthropic-und-openai-finden-luecken-in-verschluesselung-2612-216052.html",
+   "q": "Golem",
+   "d": "2026-12-05T22:09:01Z",
+   "s": "Anthropic und OpenAI haben bei Tests mit neuen KI-Modellen Schwachstellen in verbreiteter Kryptografie gefunden. (Verschlüsselung, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+   "u": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T20:22:40Z",
+   "s": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
+   "sprache": "en"
+  },
+  {
+   "t": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+   "u": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-05T18:51:03Z",
+   "s": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+   "sprache": "en"
+  },
+  {
+   "t": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "u": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+   "q": "OpenAI",
    "d": "2026-12-05T09:00:00Z",
-   "s": "Deutsche Fotografen verklagen Stability AI, Sony will echte Fotos schützen, Fujifilm bringt die X-T6 und Nikon die Z70 mit 41 Megapixeln.",
-   "sprache": "de"
-  },
-  {
-   "t": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-   "u": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-05T01:29:08Z",
-   "s": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+   "s": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
    "sprache": "en"
-  },
-  {
-   "t": "OpenAI’s annualized revenue reportedly hovers at $50B",
-   "u": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-05T00:14:47Z",
-   "s": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
-   "sprache": "en"
-  },
-  {
-   "t": "Vögel beobachten vom Sofa: Die besten Futterhäuser & Nistkästen mit Kamera",
-   "u": "https://www.heise.de/bestenlisten/testsieger/voegel-beobachten-vom-sofa-die-besten-futterhaeuser-und-nistkaesten-mit-kamera/1zfv3b1?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-04T19:00:00Z",
-   "s": "Ein Vogelhaus oder Futterhaus mit Kamera bringt das Gartenleben live aufs Smartphone: mit Livestream, KI-Vogelerkennung oder zum Selberbauen.",
-   "sprache": "de"
-  },
-  {
-   "t": "Anzeige: Microsoft 365 Copilot sicher integrieren und administrieren",
-   "u": "https://www.golem.de/news/anzeige-microsoft-365-copilot-sicher-integrieren-und-administrieren-2612-215887.html",
-   "q": "Golem",
-   "d": "2026-12-04T17:45:02Z",
-   "s": "Microsoft 365 Copilot stellt IT-Administratoren vor neue technische und sicherheitsbezogene Aufgaben. Ein Online-Workshop vermittelt Grundlagen für den produktiven Betrieb. (Golem Karrierewelt, Server…",
-   "sprache": "de"
   },
   {
    "t": "Expanding AI access for California’s public servants",
@@ -87,14 +95,6 @@
    "q": "OpenAI",
    "d": "2026-12-04T16:00:00Z",
    "s": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
-   "sprache": "en"
-  },
-  {
-   "t": "Ash: a leading Physical AI model built for the edge",
-   "u": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-   "q": "Hugging Face",
-   "d": "2026-12-04T15:30:06Z",
-   "s": "",
    "sprache": "en"
   }
  ]
