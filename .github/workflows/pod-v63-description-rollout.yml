@@ -59,20 +59,20 @@ jobs:
             *) echo "Unzulässige Eingabekombination" >&2; exit 2 ;;
           esac
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Exakt den beim Dispatch aufgezeichneten Commit ausführen. So kann ein späterer
           # Push auf main zwischen Eingabeprüfung und Checkout den geprüften Code nicht ersetzen.
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Ursprüngliches Apply-Artefakt für Rollback laden
         if: ${{ inputs.operation == 'rollback' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pod-v63-rollout-${{ inputs.source_run_id }}
           path: ${{ runner.temp }}/pod-v63-source
@@ -105,7 +105,7 @@ jobs:
 
       - name: Plan, Sicherungen und Ledger hochladen
         if: ${{ always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pod-v63-rollout-${{ github.run_id }}
           path: ${{ runner.temp }}/pod-v63-run/
