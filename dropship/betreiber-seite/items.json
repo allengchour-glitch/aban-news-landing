@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 23:14 UTC",
+ "stand": "07.12.2026 23:20 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -21,21 +21,9 @@
    ]
   },
   {
-   "titel": "Danach (zusammen etwa 21 Minuten)",
+   "titel": "Danach (zusammen etwa 20 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
-    {
-     "id": "pr3371_merge",
-     "titel": "Bankdaten aus dem öffentlichen Repo nehmen",
-     "dauer": "30 Sek.",
-     "art": "klick",
-     "warum": "Eine IBAN stand öffentlich im Repo. Ein Klick ersetzt sie durch Platzhalter (von mir Zeile für Zeile geprüft). **Geprüft 07.12. 22:10 UTC: bei GitHub noch «Open», nicht gemergt. Dein Haken von 18:10 zählt deshalb noch nicht.**",
-     "schritte": [
-      "Diesen Link öffnen (bei GitHub angemeldet): [Pull Request 3371](https://github.com/allengchour-glitch/aban-news-landing/pull/3371)",
-      "Grünen Knopf «Merge pull request», dann «Confirm merge». Die roten «Workers Builds» sind egal."
-     ],
-     "danach": "Die Sitzung prüft bei GitHub, dass der Merge durch ist, und dass auf main keine Bankdaten mehr stehen."
-    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
@@ -103,21 +91,6 @@
    "titel": "Später: Klicks, wenn du Zeit hast",
    "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
    "items": [
-    {
-     "id": "keepalive_routine",
-     "titel": "Stunden-Routine wieder einschalten",
-     "warum": "Steht seit 26.10. auf AUS; sie startet tote Prozesse nach einem Neustart.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am Handy oder PC https://claude.ai/code/routines öffnen (mit dem Konto angemeldet, das die Routinen angelegt hat).",
-      "In der Liste die Routine «LuxeStyle Aufseher-Keepalive (stündlich) — Grind AN seit 01.10. (4 Runner, Grow aktiv)» antippen (steht auf pausiert/aus).",
-      "Oben auf der Detailseite den Ein/Aus-Schalter einschalten (laut Claude-Doku: «on/off switch at the top of the page to pause or resume the schedule»).",
-      "Prüfen: Die Seite zeigt wieder einen nächsten Lauf (Minute :07 der nächsten Stunde)."
-     ],
-     "einfuege": [],
-     "danach": "Sitzung: get_trigger trig_01Uy3zVefXbzCZn9Dr2qvkwh zeigt enabled true und next_run_at in der Zukunft; nach der nächsten vollen Stunde last_fired_at jünger als 26.10. (Commit-Autor luxe-keepalive im git log)."
-    },
     {
      "id": "trustpilot_land",
      "titel": "Trustpilot: Land auf «Switzerland» stellen",
