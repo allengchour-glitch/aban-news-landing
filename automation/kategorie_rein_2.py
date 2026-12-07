@@ -46,7 +46,10 @@ SHOP = "au3j0y-hq.myshopify.com"
 R = lambda s: re.compile(s, re.I)
 # 06.12.2026 (Landeseiten-QA E9): aufblasbare Frauen-/Männerpuppen (Scherzartikel für Erwachsene) gehören NICHT zu «Kinder & Baby». Typ «Spielzeug & Spiele» ist KERN, `puppe` steht in ECHT —
 # ohne diese Regel setzt der Tageslauf `kat-kinder-baby` binnen 24 h wieder. EINE Quelle mit den Fortura-Importern: automation/erwachsenen_puppe.regex
-ERWACHSENEN_PUPPE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "erwachsenen_puppe.regex"), encoding="utf-8").read().strip()
+# 07.12.2026 (Prüfer qa_e9): engine_keepalive spiegelt nur *.py nach /tmp — dort liegt die .regex-Datei NICHT; sie wird daher auch im Repo gesucht.
+_REGEX_PFADE = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "erwachsenen_puppe.regex"),
+                os.path.join(os.environ.get("REPO") or "/home/user/aban-news-landing", "automation", "erwachsenen_puppe.regex")]
+ERWACHSENEN_PUPPE = open(next(p for p in _REGEX_PFADE if os.path.exists(p)), encoding="utf-8").read().strip()
 TRENNER = R(r"\bmit\b|\binkl\.?\b|\binklusive\b|\bplus\b(?![-\s]?(size|grösse|grössen|größe))|\+")   # «und»/«&» NICHT: «Solar- und Kurbel-Powerbank» ist eine Powerbank
 
 # Typen, die in KEINE dieser Kategorien gehören, wenn nur der Titel trifft (Kleid «für Büro», Katzen-Ohrringe, Kinder-Kostüm

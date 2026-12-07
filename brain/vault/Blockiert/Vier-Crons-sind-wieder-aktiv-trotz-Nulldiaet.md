@@ -16,11 +16,11 @@ Gemessen 06.12.2026 23:55 UTC bis 07.12.2026 00:40 UTC mit `gh api 'repos/alleng
 | `shop-guards.yml` | 10 | 28.09. 14:40Z | 30.11. 19:47Z success |
 | `image-audit.yml` | 10 | 29.09. 10:50Z | 01.12. 22:58Z **failure** |
 
-Die Prognose von unten («in der Sekunde, in der die Sperre fällt, starten sie von selbst») ist eingetreten; die Zahl «0 aktive Crons» stimmt seit dem 24.09. nicht mehr — auf `origin/main` sind es **21 von 217** Workflow-Dateien. **Falle:** GitHub führt Zeitpläne nur vom Standardzweig `main` aus; der Messbefehl unten liefert im Arbeitsbaum des Sitzungszweigs `claude/luxestyle-status-tztnn1` weiterhin «4 von 167» (Nulldiät-Stand) — wer dort misst, glaubt «die vier feuern nicht». Richtig gelesen (`origin/main`, vorher `git fetch origin main`):
+Die Prognose von unten («in der Sekunde, in der die Sperre fällt, starten sie von selbst») ist eingetreten; die Zahl «0 aktive Crons» stimmt seit dem 24.09. nicht mehr — auf `origin/main` sind es **22 von 217** Workflow-Dateien. **Falle:** GitHub führt Zeitpläne nur vom Standardzweig `main` aus; der Messbefehl unten liefert im Arbeitsbaum des Sitzungszweigs `claude/luxestyle-status-tztnn1` weiterhin «4 von 167» (Nulldiät-Stand) — wer dort misst, glaubt «die vier feuern nicht». Richtig gelesen (`origin/main`, vorher `git fetch origin main`):
 
 ```bash
 for f in $(git ls-tree -r --name-only origin/main .github/workflows | grep -E '\.ya?ml$'); do
-  t=$(git show "origin/main:$f"); echo "$t" | grep -qE '^\s*schedule:\s*$' && echo "$t" | grep -qE '^\s*-\s*cron:' && echo "$f"
+  t=$(git show "origin/main:$f"); echo "$t" | grep -qE '^\s*schedule:' && echo "$t" | grep -qE '^\s*-\s*cron:' && echo "$f"
 done | wc -l      # 06.12.2026: 21
 ```
 
@@ -44,7 +44,7 @@ Messbefehl:
 
 ```bash
 for f in .github/workflows/*.yml; do
-  grep -qE "^\s*schedule:\s*$" "$f" && grep -qE "^\s*-\s*cron:" "$f" && echo "$f"
+  grep -qE "^\s*schedule:" "$f" && grep -qE "^\s*-\s*cron:" "$f" && echo "$f"
 done
 ```
 

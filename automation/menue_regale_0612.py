@@ -149,7 +149,7 @@ def main():
     for titel, handle in NEU:
         if handle in drin:
             print(f"  = «{titel}» steht schon im Menü"); continue
-        n, grund = pruefe_ziel(gql, handle)
+        n, grund = pruefe_ziel(gql, handle)[:2]   # 07.12.: pruefe_ziel liefert seit menue_unterkat_ordnen 3 Werte (n, grund, rid)
         if grund:
             print(f"  ⏭️ «{titel}» ({handle}): {grund} — nicht verlinkt"); continue
         if neu_einhaengen(items, ELTERN, titel, handle):

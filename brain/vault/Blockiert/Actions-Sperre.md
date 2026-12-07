@@ -9,7 +9,7 @@ gelernt: 2026-06-13
 
 Gemessen 06.12.2026 23:55 UTC bis 07.12.2026 00:40 UTC mit `gh api 'repos/allengchour-glitch/aban-news-landing/actions/runs?event=schedule&per_page=1'`: total_count 1'102, neuester Lauf «CJ-Rückmeldung (Sendungen → Shopify)» (`cj-tracking.yml`) am 06.12. 22:46:17Z, success. Die Sperre besteht nicht mehr; «nur der User» trifft nicht mehr zu, es gibt nichts zu entsperren.
 
-- Auf `origin/main` tragen **21 von 217** Workflow-Dateien einen aktiven `schedule:`-Block mit `cron:` (nicht 0; im Arbeitsbaum des Sitzungszweigs zeigt derselbe Messbefehl noch «4 von 167» — GitHub liest Zeitpläne nur von `main`). Mit Läufen belegt: `gmc-schaufenster` 38 (neuester 06.12. 13:54Z), `bestseller-refresh` 73, `shop-autopilot` 73, `shop-guards` 10, `image-audit` 10 — Einzelheiten in [[Vier-Crons-sind-wieder-aktiv-trotz-Nulldiaet]].
+- Auf `origin/main` tragen **22 von 217** Workflow-Dateien einen aktiven `schedule:`-Block mit `cron:` (nicht 0; im Arbeitsbaum des Sitzungszweigs zeigt derselbe Messbefehl noch «4 von 167» — GitHub liest Zeitpläne nur von `main`). Mit Läufen belegt: `gmc-schaufenster` 38 (neuester 06.12. 13:54Z), `bestseller-refresh` 73, `shop-autopilot` 73, `shop-guards` 10, `image-audit` 10 — Einzelheiten in [[Vier-Crons-sind-wieder-aktiv-trotz-Nulldiaet]].
 - Was weiter gilt: die Fair-Use-Vorsicht. Neue Zeitpläne nur einzeln und höchstens einmal pro Tag (CLAUDE.md: «Nulldiät bleibt»); sie betrifft NEUE Crons, nicht die 21 laufenden.
 - Die Ursache war die [[GitHub-Spam-Markierung]]; auch deren Folgen sind weg.
 
