@@ -826,3 +826,6 @@ slug:herren-armbanduhr-mit-quarzwerk-wasserdicht
 pid:1600698227555315712
 pid:16766351409543
 slug:verstellbarer-messbecher-mit-drehmechanismus
+name:doppelterdumplingformer
+pid:16766353277319
+slug:doppelter-dumpling-former-460-g
