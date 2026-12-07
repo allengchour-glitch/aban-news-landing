@@ -16995,3 +16995,10 @@ eva-soft-board-schaukel-fur-kinder-625500	2607252323101626200	1	39.59	ok	landese
 elektrischer-haarschneider-fur-glatzrasur-629500	2607251241001620300	7	10.27	ok	landeseite
 elektronisches-preisschild-mit-e-ink-display-635900	2607250841231636700	7	7.55	ok	landeseite
 klassische-tur-und-mobelgriffe-aus-messing-631300	2607250535021632000	16	6.96	ok	landeseite
+solar-bodenventilator-mit-starkem-luftstrom-635600	2607250518151636400	7	33.75	ok	landeseite
+faltbarer-camping-grill-fur-3-5-personen-610100	2607250506221610900	11	39.92	ok	landeseite
+lassiger-strickpullover-mit-rundhals-631300	2607251254511631900	16	10.85	ok	landeseite
+damen-strickshirt-mit-halbturtleneck-633600	2607251228401634600	16	10.85	ok	landeseite
+lassiger-strickmantel-mit-3d-effekt-633100	2607251201481633700	16	10.55	ok	landeseite
+strickpullover-fur-damen-603700	2607251153101604400	16	9.29	ok	landeseite
+gerippter-cardigan-mit-schalkragen-636700	2607251141321637300	16	9.94	ok	landeseite
