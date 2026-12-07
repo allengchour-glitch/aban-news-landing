@@ -331,7 +331,7 @@ smart-watch-ultra-dunn-mit-bluetooth-anruffunk-608800	sauber	2026-12-07T06:10Z
 smartwatch-mit-sprachassistent-offline-zahlung-602800	sauber	2026-12-07T06:10Z
 d11-smartwatch-mit-anruffunktion-621300	sauber	2026-12-07T06:10Z
 smartwatch-mit-gesundheits-monitoring-623100	sauber	2026-12-07T06:10Z
-outdoor-smartwatch-mit-gesundheitsfunktionen-600300	KEIN-ERSATZ:blood oxygen,blood pressure	2026-12-07T06:10Z
+outdoor-smartwatch-mit-gesundheitsfunktionen-600300	GETAUSCHT:manuell:blood oxygen,blood pressure	2026-12-07T06:23Z	gid://shopify/MediaImage/70344658977153->gid://shopify/MediaImage/70344659075457
 smartwatch-t17f-mit-herzfrequenz-und-schlafmon-612300	sauber	2026-12-07T06:10Z
 smartwatch-fur-senioren-mit-gps-600700	sauber	2026-12-07T06:10Z
 smartwatch-fur-senioren-mit-gps-und-video-606800	sauber	2026-12-07T06:10Z
@@ -762,7 +762,7 @@ smartwatch-fur-senioren-mit-gesundheitsfunktio-301824	sauber	2026-12-07T06:14Z
 smartwatch-mit-herzfrequenz-schlafanalyse-und-141568	sauber	2026-12-07T06:14Z
 bluetooth-smartwatch-fur-telefon-gesundheit-376128	sauber	2026-12-07T06:14Z
 amoled-smartwatch-mit-hd-display-941184	sauber	2026-12-07T06:14Z
-smartwatch-fur-sport-und-gesundheitsuberwachun-917696	KEIN-ERSATZ:blood pressure,blood sugar,ecg	2026-12-07T06:14Z
+smartwatch-fur-sport-und-gesundheitsuberwachun-917696	GETAUSCHT:manuell:ecg,blood pressure,blood sugar	2026-12-07T06:23Z	gid://shopify/MediaImage/77482439901575->gid://shopify/MediaImage/78014943789447
 smartwatch-mit-bluetooth-nfc-und-bewegungserke-822464	sauber	2026-12-07T06:14Z
 smartwatch-mit-edelstahlarmband-und-bluetooth-625536	sauber	2026-12-07T06:14Z
 smartwatch-mit-hd-bildschirm-und-offline-zahlu-881088	sauber	2026-12-07T06:14Z
@@ -947,3 +947,7 @@ smartwatch-mit-herzfrequenzmessung-herren-625000	GETAUSCHT:blood oxygen,blood pr
 fashion-sports-smartwatch-884032	GETAUSCHT:blood pressure,spo2	2026-12-07T06:22Z	gid://shopify/MediaImage/70633118007681->gid://shopify/MediaImage/70633117811073
 bluetooth-sport-smartwatch-mit-herzfrequenz-sp-339456	GETAUSCHT:blood oxygen,blood pressure,mmhg	2026-12-07T06:22Z	gid://shopify/MediaImage/77441908375943->gid://shopify/MediaImage/77441908277639
 smartwatch-mit-bluetooth-anruf-602700	GETAUSCHT:blood glucose,uric acid	2026-12-07T06:22Z	gid://shopify/MediaImage/77778045960583->gid://shopify/MediaImage/77778046026119
+multifunktions-smartwatch-fur-kinder-604700	GETAUSCHT:manuell:uric acid,blood glucose,blood lipids	2026-12-07T06:23Z	gid://shopify/MediaImage/70344858993025->gid://shopify/MediaImage/70344858894721
+smartwatch-p20-mit-gesundheitsfunktionen-587264	BELASSEN:blood pressure (Blutdruck-Uhr: alle 15 Bilder tragen die Aussage; Tags medizinprodukt-pruefen+nicht-bewerben, Sicht 07.12.)	2026-12-07T06:23Z
+gps-halsband-fur-haustiere-628200	BELASSEN:medical grade (Materialangabe am Haustier-Halsband, kein Messversprechen; Ersatzbild mit Kartenansicht wäre irreführender, Sicht 07.12.)	2026-12-07T06:23Z
+smart-gps-halsband-fur-haustiere-544128	BELASSEN:medical grade (Materialangabe am Haustier-Halsband, kein Messversprechen, Sicht 07.12.)	2026-12-07T06:23Z
