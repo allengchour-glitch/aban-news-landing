@@ -62,6 +62,31 @@ NEG = [
 ]
 
 
+# ---- Kategorie-Signal (Weg 2, 07.12. nachgezogen): die sort-Tags stammen aus der Google-/CJ-Kategorie «Batteries» (lib/kategorien.mjs). ----
+# Gemessen am selben Tag: der Titel-Scan allein fand 12 von ~23 echten Einzel-Akkus («Lithium-Zelle», «Lithium-Akkumulator 3500mAh», «Ersatzakku für Sony Kameras»,
+# «12V100Ah Lithium-Eisenphosphat-Akku» fehlen im Muster) — die Kategorie fand alle. Gleiche Frage wie der Importer-Weg «kategorie» in lib/akku_einzeln.mjs.
+BATT_TAGS = {"sort-batterien-akkus", "sort-akkus-18650-lithium"}
+ZUBEHOER_DE = re.compile(r"ladeger|lader\b|-lader|ladestation|ladeadapter|ladekabel|adapter|tester|prüfer|aufbewahr|\bbox\b|etui|hülle|halter|platine|charger|netzteil|balance", re.I)
+NICHT_LI_DE = re.compile(r"alkali|carbon|zink|nimh|ni-mh|knopfzelle|\b(?:cr|br|dl|lr|sr)\s?\d{3,4}\b", re.I)
+ZELLE_DE = re.compile(r"akku|akkumulator|zelle|lipo|lithium|li-?ion|lifepo4|eisenphosphat|18650|21700|16340", re.I)
+
+
+def kategorie_akku(p):
+    """CJ-Kategorie «Batteries» (Tag) + Zellen-Merkmal im Titel, kein Zubehoer, keine andere Chemie → Einzel-Akku."""
+    if not (set(p.get("tags") or []) & BATT_TAGS):
+        return False
+    t = p.get("title") or ""
+    return bool(ZELLE_DE.search(t)) and not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)
+
+
+def kategorie_unklar(p):
+    """Kategorie «Batteries», aber kein Zellen-Merkmal im Titel («Power-Plus-Batterie») — nur melden."""
+    if not (set(p.get("tags") or []) & BATT_TAGS):
+        return False
+    t = p.get("title") or ""
+    return not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t) and not ZELLE_DE.search(t)
+
+
 def verdaechtig_de(titel):
     t = titel or ""
     if any(r.search(t) for r in KIT_DE):
@@ -87,8 +112,8 @@ def aus_cj(p):
 
 
 def bewerte(produkte, bestaetigt, ausnahmen):
-    """(aktiv_bestaetigt, aktiv_mit_tag, neu_verdaechtig) — Zustand, nicht Absicht."""
-    aktiv_best, aktiv_tag, neu = [], [], []
+    """(aktiv_bestaetigt, aktiv_mit_tag, aktiv_kategorie, neu_verdaechtig) — Zustand, nicht Absicht."""
+    aktiv_best, aktiv_tag, aktiv_kat, neu = [], [], [], []
     for p in produkte:
         if p.get("status") != "ACTIVE":
             continue
@@ -97,16 +122,21 @@ def bewerte(produkte, bestaetigt, ausnahmen):
             aktiv_best.append(p)
         elif SPERR_TAG in (p.get("tags") or []):
             aktiv_tag.append(p)
-        elif h not in ausnahmen and aus_cj(p) and verdaechtig_de(p.get("title")):
+        elif h in ausnahmen or not aus_cj(p):
+            continue
+        elif kategorie_akku(p):
+            aktiv_kat.append(p)
+        elif verdaechtig_de(p.get("title")) or kategorie_unklar(p):
             neu.append(p)
-    return aktiv_best, aktiv_tag, neu
+    return aktiv_best, aktiv_tag, aktiv_kat, neu
 
 
-def bericht_text(datum, aktiv_best, aktiv_tag, neu, gedraftet=None):
+def bericht_text(datum, aktiv_best, aktiv_tag, aktiv_kat, neu, gedraftet=None):
     z = [f"# Einzel-Akku-Wache (UN3480) — Stand {datum}", "",
          f"- bestätigte Einzel-Akkus aktiv: **{len(aktiv_best)}**" + (f" → gedraftet: {gedraftet[0]}" if gedraftet else ""),
          f"- aktiv MIT Sperr-Tag `{SPERR_TAG}` (Ping-Pong): **{len(aktiv_tag)}**" + (f" → gedraftet: {gedraftet[1]}" if gedraftet else ""),
-         f"- neu verdächtig (nur Titel, nicht gemessen): **{len(neu)}**", ""]
+         f"- Kategorie «Batteries» + Zellen-Titel (nicht in der Liste): **{len(aktiv_kat)}**" + (f" → gedraftet: {gedraftet[2]}" if gedraftet else ""),
+         f"- neu verdächtig (Titel-Scan oder Kategorie ohne Zellen-Merkmal, nicht gemessen): **{len(neu)}**", ""]
     if neu:
         z += ["## Neu verdächtig — englischen CJ-Namen + Kategorie lesen, dann eintragen", "",
               "Einzel-Akku/Zellen-Set → `dropship/akku_einzeln_bestaetigt.txt`; Gerät/Ladegerät/anderes → `dropship/akku_einzeln_ausnahmen.txt` (je ein Handle pro Zeile, `# Grund`).", ""]
@@ -167,28 +197,30 @@ def main():
         best, ausn = lies_liste(BESTAETIGT), lies_liste(AUSNAHMEN)
         if not best:
             raise RuntimeError(f"Liste leer oder fehlt: {BESTAETIGT}")
-        aktiv_best, aktiv_tag, neu = bewerte(alle, best, ausn)
+        aktiv_best, aktiv_tag, aktiv_kat, neu = bewerte(alle, best, ausn)
     except Exception as e:  # eine Wache, die ihren Fehler verschweigt, meldet Ruhe
         print(f"AKKU-EINZELN: unklar — {type(e).__name__}: {e}")
         return 2
     gedraftet = None
-    if FIX and (aktiv_best or aktiv_tag):
+    if FIX and (aktiv_best or aktiv_tag or aktiv_kat):
         n1 = draften(aktiv_best, "Einzel-Akku bestaetigt (CJ-Name+Kategorie 07.12.2026)", k.gql, k._ruecklesen, k.verursacher)
         n2 = draften(aktiv_tag, "Ping-Pong: aktiv trotz Sperr-Tag", k.gql, k._ruecklesen, k.verursacher)
-        gedraftet = (n1, n2)
+        n3 = draften(aktiv_kat, "CJ-Kategorie Batteries (Tag) + Zellen-Titel", k.gql, k._ruecklesen, k.verursacher)
+        gedraftet = (n1, n2, n3)
         try:   # nach dem Vollstrecken den Zustand messen, nicht die Absicht
             c = k.gql('{productsCount(query:"status:active tag:%s"){count precision}}' % SPERR_TAG)["data"]["productsCount"]
             print(f"  MESSUNG status:active tag:{SPERR_TAG} = {c['count']} ({c['precision']})")
         except Exception as e:  # noqa: BLE001
             print(f"  MESSUNG unklar: {e}")
     try:
-        open(BERICHT, "w", encoding="utf-8").write(bericht_text(time.strftime("%d.%m.%Y %H:%M UTC", time.gmtime()), aktiv_best, aktiv_tag, neu, gedraftet))
+        open(BERICHT, "w", encoding="utf-8").write(bericht_text(time.strftime("%d.%m.%Y %H:%M UTC", time.gmtime()), aktiv_best, aktiv_tag, aktiv_kat, neu, gedraftet))
     except OSError as e:
         print(f"  Bericht nicht geschrieben: {e}")
-    print(f"AKKU-EINZELN: {len(aktiv_best)} bestätigte aktiv · {len(aktiv_tag)} aktiv mit Sperr-Tag · {len(neu)} neu verdächtig"
-          + ("" if FIX else " (nur gemessen — FIX=1 draftet)") + (f" · gedraftet {gedraftet[0]}+{gedraftet[1]}" if gedraftet else "")
+    offen = len(aktiv_best) + len(aktiv_tag) + len(aktiv_kat)
+    print(f"AKKU-EINZELN: {len(aktiv_best)} bestätigte aktiv · {len(aktiv_tag)} aktiv mit Sperr-Tag · {len(aktiv_kat)} Kategorie «Batteries» · {len(neu)} neu verdächtig"
+          + ("" if FIX else " (nur gemessen — FIX=1 draftet)") + (f" · gedraftet {gedraftet[0]}+{gedraftet[1]}+{gedraftet[2]}" if gedraftet else "")
           + ("  → dropship/AKKU-EINZELN.md" if neu else ""))
-    return 1 if (aktiv_best or aktiv_tag) and not (FIX and gedraftet and gedraftet[0] + gedraftet[1] == len(aktiv_best) + len(aktiv_tag)) else 0
+    return 1 if offen and not (FIX and gedraftet and sum(gedraftet) == offen) else 0
 
 
 # --------------------------------------------------------------------------------------------- Selbsttest
@@ -212,6 +244,20 @@ ECHTE_TITEL_NEIN = [   # Geraete mit Akku, Ladegeraete, Zubehoer, andere Chemie
     "Mini LED-Fotolicht mit Lithium-Akku", "Kabelloser Handstaubsauger mit Lithium-Akku", "3-in-1 Faltbare Mückenklatsche mit Lithium-Akku",
     "Kettensäge mit Lithiumbatterie", "Dreieckige Velotasche für E-Bike Akku", "Carbon-Batterien für Spielzeug · 60 Stück",
     "Elektrischer Krallenschleifer für Hund & Katze – leise, USB-Akku, mit LED", "Kabelloser Anionen-Glättkamm mit Akku", "Handstaubsauger mit Akku · kabellos, mit Blasfunktion",
+]
+
+
+KAT_JA = [   # aktive Einzel-Akkus mit Kategorie-Tag (07.12.2026), vom Titel-Scan NICHT gefunden
+    "GNB High Energy 550MAH 1S 3.8V LiPo Akku A30 Stecker", "High-Capacity Super-Fast Lade-Akku", "USB-Schnelllade-Lithium-Akku AA",
+    "Ersatzakku für Sony Kameras (NP-FM50)", "12V100Ah Lithium-Eisenphosphat-Akku", "Kompakter 12V LiFePO4 Akku mit hoher Kapazität",
+    "Lithium-Akkumulator 3500mAh", "Lithium-Akkumulator für Geräte", "Lithium-Zelle", "Wiederaufladbarer Lithium-Ersatzakku", "Hochleistungs-Lithium-Akku, wiederaufladbar",
+]
+KAT_NEIN = [   # mit Kategorie-Tag, aber Zubehoer/Lader/andere Chemie — je ein Titel, in dem NUR ein Wort entscheidet (Mutationsprobe)
+    "Lithium-Akkubatterie-Lader", "60W Lithium-Batterie-Ladestation mit 6A Ausgang", "Akku-Schutzplatine für Makita 18V", "Touchscreen Smart Electric Toy Balance Charger",
+    "Ladeadapter für Inst360 X4", "Batterie-Aufbewahrungsbox", "Batterietester mit Lagerbox & Kapazitätsprüfer", "10er-Pack LR1130 AG10 Alkaline Knopfzellen",
+    "Carbon-Batterien für Spielzeug · 60 Stück", "Power-Plus-Batterie", "CR2032 Lithium Knopfzelle 3V",
+    "Lithium-Akku Tester", "Lithium-Akku Aufbewahrung", "Lithium-Akku Schutzplatine", "Lithium-Akku Adapter", "Lithium-Akku Charger", "Lithium-Akku-Lader",
+    "Akku Alkaline 12er", "Akku Carbon 60 Stück", "Lithium Knopfzelle 3V", "Lithium-Zelle CR2032",
 ]
 
 
@@ -243,16 +289,29 @@ def selbsttest_von(quelltext=None):
     prod = [_p("b-aktiv"), _p("b-draft", "DRAFT"), _p("tag-aktiv", tags=[ns["SPERR_TAG"]]), _p("tag-draft", "DRAFT", tags=[ns["SPERR_TAG"]]),
             _p("ausn-aktiv", titel="Drohnen-Akku"), _p("neu-aktiv", titel="Drohnen-Akku"), _p("neu-fortura", titel="Drohnen-Akku", sku="fortura-123"),
             _p("neu-draft", "DRAFT", titel="Drohnen-Akku"), _p("harmlos", titel="Handstaubsauger mit Akku")]
-    a, t, n = bw(prod, best, ausn)
+    ka = ns["kategorie_akku"]
+    for t_ in KAT_JA:
+        gleich(f"Kategorie-Akku «{t_[:40]}»", ka(_p("k", tags=["sort-batterien-akkus"], titel=t_)), True)
+    for t_ in KAT_NEIN:
+        gleich(f"kein Kategorie-Akku «{t_[:40]}»", ka(_p("k", tags=["sort-akkus-18650-lithium"], titel=t_)), False)
+    gleich("Kategorie-Akku ohne Tag", ka(_p("k", titel="Lithium-Zelle")), False)
+    gleich("Kategorie unklar (Power-Plus-Batterie)", ns["kategorie_unklar"](_p("k", tags=["sort-batterien-akkus"], titel="Power-Plus-Batterie")), True)
+    gleich("Kategorie unklar nicht bei Zellen-Titel", ns["kategorie_unklar"](_p("k", tags=["sort-batterien-akkus"], titel="Lithium-Zelle")), False)
+    prod += [_p("kat-aktiv", tags=["sort-batterien-akkus"], titel="Lithium-Zelle"), _p("kat-fortura", tags=["sort-batterien-akkus"], titel="Lithium-Zelle", sku="fortura-9"),
+             _p("kat-draft", "DRAFT", tags=["sort-batterien-akkus"], titel="Lithium-Zelle"), _p("kat-unklar", tags=["sort-batterien-akkus"], titel="Power-Plus-Batterie"),
+             _p("kat-ausnahme", tags=["sort-batterien-akkus"], titel="Lithium-Zelle")]
+    ausn = ausn | {"kat-ausnahme"}
+    a, t, kk, n = bw(prod, best, ausn)
+    gleich("aktiv_kategorie (nicht Fortura, nicht DRAFT, nicht Ausnahme)", sorted(p["handle"] for p in kk), ["kat-aktiv"])
     gleich("aktiv_bestaetigt", sorted(p["handle"] for p in a), ["b-aktiv"])
     gleich("aktiv_mit_tag (Ping-Pong)", sorted(p["handle"] for p in t), ["tag-aktiv"])
-    gleich("neu_verdaechtig (nicht Ausnahme, nicht Fortura, nicht DRAFT)", sorted(p["handle"] for p in n), ["neu-aktiv"])
+    gleich("neu_verdaechtig (Titel-Scan + Kategorie ohne Zellen-Merkmal; nicht Ausnahme/Fortura/DRAFT)", sorted(p["handle"] for p in n), ["kat-unklar", "neu-aktiv"])
     with tempfile.TemporaryDirectory() as td:
         pf = os.path.join(td, "liste.txt")
         open(pf, "w", encoding="utf-8").write("# Kopf\nh1 # Grund\n\n  h2\n#h3\n")
         gleich("lies_liste (Kommentare)", sorted(lies(pf)), ["h1", "h2"])
         gleich("lies_liste (fehlende Datei)", lies(os.path.join(td, "gibt-es-nicht")), set())
-    txt = ns["bericht_text"]("01.01.2027", a, t, n)
+    txt = ns["bericht_text"]("01.01.2027", a, t, kk, n)
     gleich("Bericht nennt den Verdaechtigen", "neu-aktiv" in txt and "bestätigte Einzel-Akkus aktiv: **1**" in txt, True)
     # strukturell: kein Kindprozess moeglich (Selbst-Rekursion 07.12.2026) — weder Import noch Aufruf
     baum = ast.parse(ns.get("__quelle__") or (quelltext if quelltext is not None else open(os.path.abspath(__file__), encoding="utf-8").read()))
@@ -272,12 +331,19 @@ MUTANTEN = [   # (Name, alt, neu) — alt kommt genau einmal im Programmcode vor
     ("KIT_DE: Ladegeraet mit Zellen", 'rf"ladeger\\w*\\s+mit\\s+(?:\\d+\\s+)?{_LI}", re.I),', 'rf"ladegerX\\w*\\s+mit\\s+(?:\\d+\\s+)?{_LI}", re.I),'),
     ("bewerte: bestaetigte Handles", 'if h in bestaetigt:', 'if h in ():'),
     ("bewerte: Sperr-Tag aktiv (Ping-Pong)", 'elif SPERR_TAG in (p.get("tags") or []):', 'elif False:'),
-    ("bewerte: Ausnahmen", 'elif h not in ausnahmen and aus_cj(p)', 'elif aus_cj(p)'),
-    ("bewerte: nur CJ-Ware", 'and aus_cj(p) and verdaechtig_de', 'and verdaechtig_de'),
+    ("bewerte: Ausnahmen", 'elif h in ausnahmen or not aus_cj(p):', 'elif not aus_cj(p):'),
+    ("bewerte: nur CJ-Ware", 'elif h in ausnahmen or not aus_cj(p):', 'elif h in ausnahmen:'),
     ("bewerte: nur ACTIVE", 'if p.get("status") != "ACTIVE":', 'if False:'),
     ("lies_liste: Kommentare", 'h = z.split("#", 1)[0].strip().split()', 'h = z.strip().split()'),
     ("verdaechtig: Negativliste", "and not any(r.search(t) for r in NEG)", ""),
     ("POS: «Akku für»", 'rf"(?<![A-Za-zäöüÄÖÜ]){_B}\\s+für\\s", re.I),', 'rf"(?<![A-Za-zäöüÄÖÜ]){_B}\\s+fürX\\s", re.I),'),
+    ("Kategorie-Tags", '{"sort-batterien-akkus", "sort-akkus-18650-lithium"}', '{"sort-xbatterien-akkus", "sort-xakkus-18650-lithium"}'),
+    ("Zubehoer: Lader", 'r"ladeger|lader\\b|-lader|ladestation|ladeadapter', 'r"ladeger|laderX|-laderX|ladestation|ladeadapter'),
+    ("Zubehoer: Adapter", '|ladekabel|adapter|tester|prüfer|aufbewahr|\\bbox\\b|etui|hülle|halter|platine|charger|netzteil|balance"', '|ladekabel|adapterX|testerX|prüfer|aufbewahrX|\\bboxX\\b|etui|hülle|halter|platineX|chargerX|netzteil|balance"'),
+    ("andere Chemie: Alkaline/Carbon", 'r"alkali|carbon|zink|nimh|ni-mh|knopfzelle|', 'r"alkaliX|carbonX|zink|nimh|ni-mh|knopfzelle|'),
+    ("andere Chemie: Knopfzelle/CR-Code", '|knopfzelle|\\b(?:cr|br|dl|lr|sr)\\s?\\d{3,4}\\b", re.I)', '|knopfzelleX|\\b(?:crX|brX|dlX|lrX|srX)\\s?\\d{3,4}\\b", re.I)'),
+    ("Kategorie-Akku: Zellen-Merkmal", 'return bool(ZELLE_DE.search(t)) and not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)', 'return not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)'),
+    ("bewerte: Kategorie-Weg", 'elif kategorie_akku(p):', 'elif False:'),
     ("POS: Drohnen-Akku", '(?:drohnen|fpv|modell\\w*|', '(?:drohnenX|fpvX|modellX\\w*|'),
 ]
 
@@ -321,7 +387,7 @@ def selbsttest():
     f = selbsttest_von()
     for z in f:
         print("✗", z)
-    n = len(ECHTE_TITEL_JA) + len(ECHTE_TITEL_NEIN) + 6
+    n = len(ECHTE_TITEL_JA) + len(ECHTE_TITEL_NEIN) + len(KAT_JA) + len(KAT_NEIN) + 11
     print(f"{n - len(f)}/{n} Pruefungen ✓" if not f else f"{len(f)} FEHLER")
     return 1 if f else 0
 
