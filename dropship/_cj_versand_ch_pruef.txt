@@ -16793,3 +16793,5 @@ franzosisches-a-linien-kleid-mit-geometrischem-602700	2607250353581603400	16	11.
 perlenbesetztes-neckholder-kleid-618400	2607250350241619400	16	11.76	ok	landeseite
 damen-tragerloses-a-linien-kleid-mit-print-639200	2607241639591639900	16	9.29	ok	landeseite
 damen-bodycon-minikleid-mit-rollkragen-und-ruc-615300	2607241558051616000	16	9.29	ok	landeseite
+a-linien-mini-kleid-mit-puffarmeln-614200	2607241549451614800	16	10.85	ok	landeseite
+spitzenkleid-hollow-out-strap-631600	2607241525111632200	16	11.16	ok	landeseite
