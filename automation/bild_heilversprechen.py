@@ -34,6 +34,12 @@ HEIL_KANDIDATEN=wearable → aktive Smartwatches/-bänder/Fitness-Tracker (Tags 
                        eigenes Ledger dropship/_bild_heilversprechen_wearable.txt und Bericht ...-WEARABLE.md
 HEIL_HANDLES=h1,h2   → nur diese Produkte (kein Ledger-Skip) · HEIL_LEDGER=… / HEIL_BERICHT=… überschreiben die Pfade
                        (alle Namen mit Präfix HEIL_ — der Aufseher-Lauf teilt sich die Umgebung mit vielen Skripten)
+Ledger-Zustände (eine Zeile je Handle): sauber · GETAUSCHT:<grund> (+ alt->neu für den Rückweg) · KEIN-ERSATZ:<grund> (nur gemeldet) ·
+  BELASSEN:<grund> (von Hand gesichtet, kein Tausch nötig oder möglich) · unlesbar · nicht-aktiv · ohne-bild. Erster Wearable-Lauf 07.12.2026
+  (953 geprüft, 15 Treffer): 9 per Werkzeug getauscht, 3 von Hand gewählt (Muster dropship/bild-heilversprechen-wearable-0712/manuell_tausch.py —
+  die OCR liest kein Chinesisch und verwirft Ersatzbilder mit vielen Wörtern; ein Ersatzbild wird darum nie ungesichtet geschrieben), 3 belassen
+  (eine Blutdruck-Uhr mit Aussage auf allen 15 Bildern → Tags medizinprodukt-pruefen + nicht-bewerben, Werbekanäle weg, Shop bleibt; zwei Haustier-Halsbänder
+  mit «medical grade» als Materialangabe). Rückweg: Sicherung dropship/bild-heilversprechen-wearable-0712/sicherung_medienreihenfolge.json.
 Selbsttest + Mutationsprobe: python3 automation/bild_heilversprechen_test.py (kein Netz, schreibt nichts).
 """
 import datetime, io, json, os, re, subprocess, sys, time
@@ -375,6 +381,12 @@ def kandidaten_wearable():
     return hs
 
 
+def ledger_schreiben_erlaubt(handles, scharf):
+    """Eine DRY-Probe auf ausdrücklich genannte Handles (HEIL_HANDLES) merkt sich nichts: sie würde sonst die GETAUSCHT-Zeile (Rückweg alt->neu)
+    eines schon getauschten Handles mit «sauber» überlagern — so geschehen bei der Nachprobe am 07.12.2026 (12 Doppelzeilen, von Hand bereinigt)."""
+    return bool(scharf) or not handles
+
+
 def main():
     if not TOK:
         print("kein Shop-Token → No-op"); return
@@ -393,12 +405,12 @@ def main():
         d = gql(q)["data"]
         with ThreadPoolExecutor(max_workers=ARBEITER) as pool:
             ergebnisse = list(pool.map(lambda jh: pruefe(jh[1], d.get(f"p{jh[0]}")), enumerate(teil)))
-        with open(LEDGER, "a", encoding="utf-8") as lf:
-            for zeile, befund in ergebnisse:
-                if befund:
-                    befunde.append(befund)
-                if zeile:
-                    lf.write("\t".join(zeile) + "\n")
+        befunde += [befund for _, befund in ergebnisse if befund]
+        if ledger_schreiben_erlaubt(HANDLES, SCHARF):
+            with open(LEDGER, "a", encoding="utf-8") as lf:
+                for zeile, _ in ergebnisse:
+                    if zeile:
+                        lf.write("\t".join(zeile) + "\n")
         print(f"… {min(i + 10, len(hs))}/{len(hs)} · Befunde {len(befunde)}", flush=True)
     alle = [l.rstrip("\n").split("\t") for l in open(LEDGER, encoding="utf-8")] if os.path.exists(LEDGER) else []
     labels = {}
@@ -409,11 +421,13 @@ def main():
         f.write(f"# {'Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern' if _WEAR else 'Hauptbilder mit Krankheits-/Heilversprechen'}"
                 f" — Stand {datetime.datetime.utcnow():%Y-%m-%d %H:%M} UTC\n\n")
         f.write(f"Geprüft (Ledger): {len(alle)} · getauscht: {sum(1 for a in alle if a[1].startswith('GETAUSCHT'))} · "
-                f"ohne sauberes Ersatzbild: {sum(1 for a in alle if a[1].startswith('KEIN-ERSATZ'))} · unlesbar: {sum(1 for a in alle if a[1]=='unlesbar')}\n\n")
+                f"ohne sauberes Ersatzbild: {sum(1 for a in alle if a[1].startswith('KEIN-ERSATZ'))} · "
+                f"belassen (von Hand gesichtet): {sum(1 for a in alle if a[1].startswith('BELASSEN'))} · unlesbar: {sum(1 for a in alle if a[1]=='unlesbar')}\n\n")
         f.write(f"Dieser Lauf: {len(hs)} geprüft · {len(befunde)} Befunde · {'SCHARF' if SCHARF else 'DRY (nichts geschrieben)'}"
                 f" · Treffer je Wort: {json.dumps(labels, ensure_ascii=False, sort_keys=True)}\n\n")
         f.write("## Befunde dieses Laufs\n\n" + "\n".join(f"- {h} · {t} · Wörter: {g} → {z} · {info}" for h, t, g, z, info in befunde) + "\n\n")
-        f.write("## Ohne sauberes Ersatzbild (Betreiber-Entscheid: Bild ersetzen oder Produkt aus dem Verkauf)\n\n" +
+        f.write("## Ohne sauberes Ersatzbild (Sitzung sichtet die Galerie am Kontaktbogen: Bild von Hand wählen — Muster "
+                "dropship/bild-heilversprechen-wearable-0712/manuell_tausch.py — oder Werbekanäle sperren; kein Draft)\n\n" +
                 "\n".join(f"- {a[0]} · {a[1]}" for a in alle if a[1].startswith("KEIN-ERSATZ")) + "\n")
     print(f"FERTIG: {len(hs)} geprüft · Befunde {len(befunde)} · {'SCHARF' if SCHARF else 'DRY'} · Wörter {json.dumps(labels, ensure_ascii=False, sort_keys=True)} · {bilanz()}")
 

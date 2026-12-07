@@ -203,7 +203,8 @@ pruefe_ok(B.LEDGER.endswith(os.path.join("dropship", "_bild_heilversprechen.txt"
 @contextlib.contextmanager
 def zustand():
     """Sichert alles, was die Mutationen verändern, und stellt es beim Verlassen zurück."""
-    namen = ("MESS", "STAEMME_MESS", "STAMM_LABEL", "PAAR_HART", "PAAR_WEICH", "WORTGRENZE", "treffer", "lies_mess", "MESS_WEICH")
+    namen = ("MESS", "STAEMME_MESS", "STAMM_LABEL", "PAAR_HART", "PAAR_WEICH", "WORTGRENZE", "treffer", "lies_mess", "MESS_WEICH",
+             "WEARABLE_SOLL_ANTEIL", "ledger_schreiben_erlaubt")
     sicher = {k: getattr(B, k) for k in namen}
     try:
         yield
@@ -292,5 +293,25 @@ pruefe_ok(isinstance(_kand([f"h{i}" for i in range(900)], 1000), list), "Tor: 90
 pruefe_ok(_kand([f"h{i}" for i in range(239)], 1000) == ("EXIT", 3), "Tor: 239 von 1000 muss mit Exit 3 abbrechen")
 pruefe_ok(_kand([f"h{i}" for i in range(900)], None) == ("EXIT", 3), "Tor: unlesbare Sollzahl muss fail-closed abbrechen")
 pruefe_ok(len(_kand(["a", "b", "a", "c"] * 300, 3)) == 3, "Tor: doppelte Handles müssen vor der Zählung zusammenfallen")
+# Mutationsprobe zum Tor: ohne den Anteil-Schwellwert liesse es die halbe Liste durch (so lief die erste Fassung mit 239 von 1053)
+kippt("Tor gegen halbe Kandidatenliste", lambda: _kand([f"h{i}" for i in range(239)], 1000) == ("EXIT", 3),
+      mut(lambda: setattr(B, "WEARABLE_SOLL_ANTEIL", 0.0), lambda: _kand([f"h{i}" for i in range(239)], 1000) == ("EXIT", 3)))
 
+# ---------------------------------------------------------------------------------------------------------------- 6) Ledger-Schreibregel (07.12.2026)
+# Eine DRY-Probe auf ausdrücklichen Handles darf die GETAUSCHT-Zeile (Rückweg alt->neu) nicht mit «sauber» überlagern (Nachprobe 07.12.: 12 Doppelzeilen).
+pruefe_ok(B.ledger_schreiben_erlaubt([], False) is True, "Ledger: der normale DRY-Lauf (ohne HEIL_HANDLES) muss sich die geprüften Handles merken")
+pruefe_ok(B.ledger_schreiben_erlaubt([], True) is True, "Ledger: der normale SCHARF-Lauf muss schreiben")
+pruefe_ok(B.ledger_schreiben_erlaubt(["a"], True) is True, "Ledger: SCHARF auf ausdrücklichen Handles muss schreiben (GETAUSCHT alt->neu ist der Rückweg)")
+pruefe_ok(B.ledger_schreiben_erlaubt(["a"], False) is False, "Ledger: eine DRY-Probe auf ausdrücklichen Handles darf das Ledger nicht berühren")
+kippt("DRY-Probe auf HEIL_HANDLES schreibt nicht ins Ledger", lambda: B.ledger_schreiben_erlaubt(["a"], False) is False,
+      mut(lambda: setattr(B, "ledger_schreiben_erlaubt", lambda h, s: True), lambda: B.ledger_schreiben_erlaubt(["a"], False) is False))
+kippt("SCHARF auf HEIL_HANDLES schreibt ins Ledger", lambda: B.ledger_schreiben_erlaubt(["a"], True) is True,
+      mut(lambda: setattr(B, "ledger_schreiben_erlaubt", lambda h, s: not h), lambda: B.ledger_schreiben_erlaubt(["a"], True) is True))
+
+# Die Abschnitte 5 und 6 stehen NACH der ersten Fehlerprüfung oben — ohne diese zweite meldete der Test «OK», obwohl ihr Fehlschlag in FEHLER lag.
+if FEHLER:
+    print(f"FEHLER ({len(FEHLER)} von {N[0]} Prüfungen):")
+    for f in FEHLER:
+        print("  ✗", f)
+    sys.exit(1)
 print(f"OK — {N[0]} Prüfungen, Mutationsprobe bestanden{'' if ocr_lief else ' (OCR-Teil übersprungen)'}")
