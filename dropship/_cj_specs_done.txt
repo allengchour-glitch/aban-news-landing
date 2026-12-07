@@ -6317,3 +6317,4 @@ touchscreen-digitaluhr-mit-kalender-957888	gesetzt-6
 wasserdichte-sportuhr-mit-leuchtanzeige-216384	gesetzt-7
 holzarmbanduhr-mit-quarzwerk-953152	gesetzt-6
 z01-smartwatch-3833c9	gesetzt-3
+smartwatch-mit-bluetooth-kopfhorer-2-in-1-7fc390	gesetzt-4

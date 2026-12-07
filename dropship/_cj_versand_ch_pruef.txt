@@ -16535,3 +16535,9 @@ loose-fit-hemd-611000	2607231309221611700	16	7.28	ok	landeseite
 zweihundeleine-639900	2607240128201630600	16	10.67	ok	landeseite
 kapuzenkleid-mit-tasche-627900	2607240304541628700	16	10.24	ok	landeseite
 chiffon-kleid-634000	2607240301231634700	16	11.61	ok	landeseite
+elegantes-schnurkleid-mit-langen-armeln-629900	2607231116021620700	16	11.64	ok	landeseite
+elegantes-vintage-kleid-mit-langen-armeln-639700	2607231053491630500	16	8.54	ok	landeseite
+elegantes-langes-tragerkleid-mit-3d-blumen-605300	2607231049191606000	16	9.29	ok	landeseite
+paillettenbesetztes-minikleid-mit-langen-armel-625600	2607231047201626300	16	7.43	ok	landeseite
+sexy-tragerkleid-mit-strass-applikationen-635700	2607231030451636400	16	6.96	ok	landeseite
+heissstein-besticktes-puffarmel-maxikleid-627400	2607231018151628000	16	11.16	ok	landeseite
