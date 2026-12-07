@@ -1,4 +1,4 @@
-            {%- comment -%} LX-KAUFLEISTE-POD-0712 (07.12.2026): klebende Handy-Leiste fuer Produktseiten mit eigenem Gestalter. GEMESSEN 390x844: hier gab es keine klebende Leiste, der Kaufknopf-Ersatz oben lag bei 1218-1695 px, im ersten Bildschirm standen weder Preis noch Knopf. Die Leiste ist KEIN Kaufknopf (kein Warenkorb ohne Design): sie springt nur zum Gestalter, den Sprung uebernimmt der Klick-Handler unten (a[href="#lspod-start"]). Nur Produktseite, nur am Handy (bis 749 px), nicht bei gesperrter Personalisierung. Rueckweg: ZURUECK=1 LIVE=1 node dropship/pod-kaufleiste-0712/apply.mjs, oder diesen Block von der Marke bis /LX-KAUFLEISTE-POD-0712 loeschen. {%- endcomment -%}
+            {%- comment -%} LX-KAUFLEISTE-POD-0712 (07.12.2026): klebende Handy-Leiste fuer Produktseiten mit eigenem Gestalter. GEMESSEN 390x844: hier gab es keine klebende Leiste, der Kaufknopf-Ersatz oben lag bei 1218-1695 px, im ersten Bildschirm standen weder Preis noch Knopf. Die Leiste ist KEIN Kaufknopf (kein Warenkorb ohne Design): sie springt nur zum Gestalter, den Sprung uebernimmt der Klick-Handler unten (a[href="#lspod-start"]). Nur Produktseite, nur am Handy (bis 749 px), nicht bei gesperrter Personalisierung. Rueckweg: ZURUECK=1 LIVE=1 node dropship/pod-kaufleiste-0712/apply.mjs, oder diesen Block bis zur Schlussmarke am Ende loeschen. {%- endcomment -%}
             {%- if template.name == 'product' -%}
               {%- unless product.description contains 'data-lspod-blocked' -%}
                 <style id="lx-kaufleiste-pod-0712">
@@ -36,7 +36,7 @@
                 <!-- LX-KAUFLEISTE-POD-0712 -->
                 <div class="lspod-leiste" data-lspod-leiste data-product-id="{{ product.id }}">
                   <div class="lspod-leiste__preis" data-lspod-preis>
-                    {%- if product.selected_variant == blank and product.price_varies -%}
+                    {%- if product.selected_variant == nil and product.price_varies -%}
                       <span class="lspod-leiste__ab">
                         {%- if request.locale.iso_code == 'en' -%}
                           from
