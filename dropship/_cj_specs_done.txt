@@ -6236,3 +6236,5 @@ lose-sitzendes-streifen-kleid-622000	hat-liste
 wasserdichter-huftbeutel-grosser-kapazitat-601100	gesetzt-1
 barock-perlen-fur-schmuck-602700	gesetzt-2
 retro-sportstasche-620400	gesetzt-1
+tarot-vision-anhanger-620500	gesetzt-1
+leinen-bluse-kleid-mit-schlitz-610000	hat-liste
