@@ -16513,3 +16513,12 @@ off-shoulder-plisseekleid-mit-hoher-taille-622800	2607240158161623800	16	18.27	o
 stoppuhr-mit-grossem-display-und-zyklus-timer-639700	2607240309421639800	7	22.48	ok	landeseite
 elegantes-ruckenfreies-schlitzkleid-mit-strass-611800	2607231338271612500	16	8.92	ok	landeseite
 doppelkopf-gartenhacken-set-aus-stahl-638300	2607240236581639100	16	18.66	ok	landeseite
+off-shoulder-paillettenkleid-mit-fliessenden-b-630100	2607231330441630700	16	11.96	ok	landeseite
+3-teiliger-jater-mit-holzgriff-629800	2607240221541620500	16	12.50	ok	landeseite
+off-shoulder-midikleid-mit-ruschen-und-print-610700	2607231250341611500	16	11.00	ok	landeseite
+erfrischendes-mundwasser-fur-unterwegs-624000	2607240205201627700	0	-	KEINE CH-Option → DRAFT	landeseite
+armelloses-retro-ferienkleid-im-french-style-623000	2607231233471623800	16	9.29	ok	landeseite
+etuikleid-mit-ruschensaum-631900	2607231201521632600	16	7.80	ok	landeseite
+smartes-ohrenschmalz-entfernungsset-p3-622300	2607231232271623300	7	6.01	ok	landeseite
+warmes-fleece-pyjama-set-mit-kapuze-632900	2607231153461633500	16	12.36	ok	landeseite
+wireless-hdmi-transmitter-fur-tv-621600	2607231146041622301	7	8.64	ok	landeseite
