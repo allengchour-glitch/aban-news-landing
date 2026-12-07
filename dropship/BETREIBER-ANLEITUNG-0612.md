@@ -293,27 +293,16 @@ _Danach prüfe ich:_ Sitzung: OpenSEO inspect_urls nach 1–3 Tagen für dieselb
 ## Diese Woche
 
 
-### UID bei der Ausgleichskasse Bern anfragen (Gmail-Entwurf senden) _(ca. 5 Min.)_
+### Ausgleichskasse Bern: Antwort senden (Entwurf liegt bereit) _(ca. 5 Min.)_
 
-Vertrauen und TikTok-Verifizierung; Unterlagenfrist 31.01.2027.
+Die Kasse führt dich seit 10.06.2026 als Selbständigerwerbenden (Onlineshop und Handel) und verlangt bis 31.01.2027: Kundenquittungen, Belege über Auslagen, Lieferantenrechnungen, Werbematerial, eine Aufstellung der Einnahmen und Ausgaben vom 10.06. bis 31.12.2026 und eine ab 01.01.2027 (Brief vom 09.07.2026; Absender Team Region 3; Name, Adresse und AHV-Nummer gehören nicht ins Repo). Die erste Antwort (zwei Rückfragen: gilt dieselbe Anmeldung auch für die Webseite abannews, UID-Meldung ans BFS) steht als Gmail-Entwurf bereit, der Empfänger ist eingesetzt.
 
-1. Brief der Ausgleichskasse Bern vom 09.07.2026 hervorholen; Aktenzeichen/Kundennummer und Absender-Stelle notieren.
-2. In Gmail «Entwürfe» öffnen und den Entwurf «Frage zur Anmeldung als Selbständigerwerbender (zwei Online-Tätigkeiten)» antippen.
-3. [Vorname Nachname] und [Adresse] ersetzen; die Zeile «Hinweis (vor dem Senden löschen) …» ganz unten löschen; das Aktenzeichen aus dem Brief in die erste Zeile setzen. Hat die Ausgleichskasse dich schon angemeldet: «möchte mich anmelden» durch «habe Ihren Brief vom 09.07.2026 erhalten» ersetzen.
-4. Den Zusatzsatz aus dem Kasten unten ans Ende der Mail setzen (UID-Meldung ans BFS).
-5. Empfängeradresse von https://www.akbern.ch/de/AHV-21/Kontakt/Kontakt.html (Seite «Kontakt» der Ausgleichskasse Bern) übernehmen und senden.
-6. Verlangt die Ausgleichskasse das Formular: https://www.akbern.ch/de/Versicherungen/AHV-Beitrage/Selbstandigerwerbende/Selbstaendigerwerbende.html öffnen, ganz unten «318.146 – Antrag Selbständigerwerbende» ausfüllen und zurückschicken.
-7. Sobald die Ausgleichskasse die Anmeldung bestätigt: Bestätigung mit dem zweiten Text unten an uid@bfs.admin.ch senden (BFS-Empfehlung vom 30.11.; beschleunigt die Zuteilung). Die UID kommt per Brief.
+1. Gmail öffnen → «Entwürfe» → «Ihr Schreiben vom 09.07.2026 (Anmeldung Selbständigerwerbende) – Unterlagen und zwei Rückfragen» antippen.
+2. Unten Vorname Nachname, Adresse und AHV-Nummer aus dem Brief einsetzen, die Zeile «Hinweis (vor dem Senden löschen) …» löschen, senden.
+3. Im Januar legt die Sitzung die Belege-Mappe bereit (Aufstellung 2026 als Excel, Kundenquittungen, Lieferantenbelege, Werbematerial); der Betreiber hängt sie an eine Antwort an und sendet bis Freitag 29.01.2027 (der 31.01. ist ein Sonntag).
+4. Bestätigt die Kasse die UID-Meldung: Mail an uid@bfs.admin.ch, Betreff «Ticket 982485 – Anmeldebestätigung Ausgleichskasse», Text «Guten Tag, wie von Ihnen am 30.11. empfohlen, sende ich Ihnen die Anmeldebestätigung der Ausgleichskasse des Kantons Bern (Anhang). Bitte weisen Sie mir die UID zu. Freundliche Grüsse [Name]».
 
-```
-Zusatzsatz für die Ausgleichskasse: Bitte melden Sie meine Anmeldung auch dem Bundesamt für Statistik (UID-Register), damit mir die UID zugeteilt wird.
-
-Mail an das BFS (uid@bfs.admin.ch), Betreff: Ticket 982485 – Anmeldebestätigung Ausgleichskasse. Text: Guten Tag, wie von Ihnen am 30.11. empfohlen, sende ich Ihnen die Anmeldebestätigung der Ausgleichskasse des Kantons Bern (Anhang). Bitte weisen Sie mir die UID zu. Freundliche Grüsse [Name]
-```
-
-
-_Danach prüfe ich:_ Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf Antwort der Ausgleichskasse bzw. UID-Brief; Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID».
-
+_Danach prüfe ich:_ Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf die Antwort der Kasse; Erinnerungen 02.01.2027 (Belege-Mappe bauen) und 25.01.2027 (Januar-Aufstellung, Versand bis Fr 29.01.); Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID».
 
 ### Shop-Autopilot: Region auf «Schweiz» stellen _(ca. 3 Min.)_
 
@@ -369,7 +358,7 @@ GEMINI_TEXT_MODEL = gemini-3.5-flash-lite
 _Danach prüfe ich:_ Sitzung: env | grep -c GEMINI_API_KEY_TEXT = 1 (Wert nie anzeigen); Importer-Logs zeigen «Text via gemini-gratis»; /tmp/gemini_frei_leer.json fehlt oder trägt nur einen Tageslimit-Merker; node automation/groq_text_gemini_test.mjs grün; Ampel «GROQ-KONTINGENT» …
 
 
-### Landeseiten-QA: fünf Entscheide _(ca. 5 Min.)_
+### Landeseiten-QA: fünf Entscheide _(ca. 5 Min.)_ — Puppen bleiben, Rechtstexte ja, Theme-Satz ja, Elektronik-Filter «wenn sehr professionell, sonst selber» — DELEGIERT 07.12.2026 ~22:35 UTC (Betreiber «entscheide alles selber und mache alles selber fix sehr professionell alles»; Stand im Journal)
 
 Elf Punkte, davon fünf brauchen dein Wort.
 
@@ -434,29 +423,20 @@ Seit 67 Tagen «Vertrag offen», Guthaben 0.
 _Danach prüfe ich:_ advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag.
 
 
-### Hetzner-Agent «BOT STILL» seit 33 Tagen _(ca. 5 Min.)_
+### Hetzner-Agent «BOT STILL»: zwei Zeilen auf dem Server _(ca. 5 Min.)_
 
-Server prüfen und wiederbeleben (Agent ja, Wächter nein).
+Gemessen 07.12.2026: der Klon des Agenten (`/opt/luxe-agent/repo`) fehlte seit dem 03.11. (`luxe-auftrag: cd: … No such file or directory`); Platte 35 %, Schreibzugang zu GitHub ✅. `server/server-wiederbeleben.sh` legt den Klon jetzt selbst schlank an (`luxe-agent-schlank.sh`: depth 1, sparse, passender Chromium) und lässt den Wächter-Timer aus (Betreiber-Entscheid «Agent ja, Wächter nein»; bewusst an: `WAECHTER=1`).
 
-1. Warte, bis die Sitzung «Aufträge entschärft» meldet (Eintrag bot_quittungen_13_laufend). Sonst startet der Server sofort 110 Pinterest- und 13 Storefront-Aufträge auf einmal.
-2. Am PC (nicht am Handy, die Konsole braucht eine Tastatur) https://console.hetzner.com öffnen (ältere Notizen nennen console.hetzner.cloud) und anmelden (Code kommt per Mail).
-3. Das Projekt öffnen und die Server-Liste ansehen: Stehen «luxestyle» und «ubuntu-4gb-nbg1-1» noch dort mit Status «Running»? Im Konto-Menü bei Rechnungen/Zahlungen nachsehen, ob eine offene Rechnung oder Sperre gemeldet ist. Ergebnis in den Chat (Server da/weg, Rechnung offen ja/nein). Ist der Server weg: hier aufhören.
-4. Server anklicken → oben das Symbol «>_» (Console) öffnen → als «root» anmelden. Passwort unbekannt: im Server-Menü «Rescue» → «Root password» → «Reset root password»; das neue Passwort erscheint direkt in der Hetzner-Console (nicht in den Chat kopieren).
-5. Die erste Zeile des Textes unten eintippen (holt das Skript), dann die zweite (Probelauf, ändert nichts). Ausgabe lesen: Wie voll ist «/»? Welche Timer? Fehler?
-6. Zeigt der Probelauf keinen Abbruch: dritte Zeile eintippen (scharf). Das Skript schafft Platz, richtet den 10-Minuten-Notfall-Timer ein, schaltet die Timer an und wartet bis zu 150 Sekunden auf ein Ergebnis. Fehler «curl»: «https://» vor «raw» setzen und wiederholen.
-7. Danach die vierte Zeile eintippen: schaltet den Wächter-Timer wieder ab (das Skript schaltet alle drei Dienste an; der Wächter würde die knappen CJ-Tagespunkte doppelt verbrauchen).
-8. Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (server/token-setzen.sh).
+1. Server-Console (root) öffnen, die zwei Zeilen unten eingeben (Zeile 1 holt das Skript, Zeile 2 startet es).
+2. Bis zu 5 Minuten warten. Am Ende muss «✅ Timer des Agenten läuft» stehen.
+3. Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (`server/token-setzen.sh`).
 
 ```
-curl -fsSL -o /dev/shm/wb.sh raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh
-DRY=1 bash /dev/shm/wb.sh
+curl -fsSL -o /dev/shm/wb.sh "raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh?z=2"
 bash /dev/shm/wb.sh
-systemctl disable --now luxe-waechter.timer
 ```
 
-
-_Danach prüfe ich:_ In etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (git log --author=luxe-agent), auftraege/_puls.json letzter_lauf jünger als 2 h, erste Quittungen in auftraege/erledigt; Aufseher-Zeilen «BOT STILL» und «SERVER-PLATTE VOLL» verschwinden bzw. …
-
+_Danach prüfe ich:_ in etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (`git log --author=luxe-agent`), `auftraege/_puls.json` letzter_lauf jünger als 2 h, erste Quittungen in `auftraege/erledigt`; die Aufseher-Zeile «BOT STILL» verschwindet von selbst.
 
 ### Trustpilot: Land auf «Switzerland» stellen _(ca. 2 Min.)_
 
@@ -476,7 +456,7 @@ Hello, our business profile luxestyle.ch (claimed in November 2026) shows 'Unite
 _Danach prüfe ich:_ Sitzung: Firecrawl-Scrape von https://www.trustpilot.com/review/luxestyle.ch; «Contact info» zeigt Switzerland/Schweiz (kann einige Stunden dauern).
 
 
-### Sterne-Hinweis an importierten Bewertungen: ja/nein _(ca. 2 Min.)_
+### Sterne-Hinweis an importierten Bewertungen: ja/nein _(ca. 2 Min.)_ — DELEGIERT 07.12.2026 ~22:35 UTC (Betreiber «entscheide alles selber und mache alles selber fix sehr professionell alles»; Stand im Journal)
 
 Herkunftshinweis und aggregateRating für Google bis 10.
 
@@ -493,7 +473,7 @@ Sterne: Hinweis ja · aggregateRating aus ja · 1-3 Sterne wieder zeigen ja
 _Danach prüfe ich:_ Die Sitzung liest product-information.liquid und product.json über die Admin-API zurück (Marke für den Hinweis, 'if false and' in der aggregateRating-Zeile), prüft per WebFetch auf zwei Produktseiten, dass der Hinweis steht und das JSON-LD kein …
 
 
-### Kaufleiste am Handy: zweiter Tipp direkt in den Warenkorb? _(ca. 1 Min.)_
+### Kaufleiste am Handy: zweiter Tipp direkt in den Warenkorb? _(ca. 1 Min.)_ — ja — DELEGIERT 07.12.2026 ~22:35 UTC (Betreiber «entscheide alles selber und mache alles selber fix sehr professionell alles»; Stand im Journal)
 
 Entscheid ja/nein.
 
@@ -504,7 +484,7 @@ Entscheid ja/nein.
 _Danach prüfe ich:_ Die Sitzung liest die Datei zurück (Marke), prüft im Echtbrowser mit pruefen_live.mjs, dass Tipp 1 zur Auswahl springt und Tipp 2 den Warenkorb von 0 auf 1 setzt, und dass die Gewinnerseite und Editor-Produkte unverändert bleiben.
 
 
-### Startseite: Herrenuhr als zehnten Hero-Pin? _(ca. 1 Min.)_
+### Startseite: Herrenuhr als zehnten Hero-Pin? _(ca. 1 Min.)_ — ja — DELEGIERT 07.12.2026 ~22:35 UTC (Betreiber «entscheide alles selber und mache alles selber fix sehr professionell alles»; Stand im Journal)
 
 Platz 3 ist leer.
 
