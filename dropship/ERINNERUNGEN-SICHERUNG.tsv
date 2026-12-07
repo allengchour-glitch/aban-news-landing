@@ -42,3 +42,4 @@ trig_01JZEjAgrmYPpqLGseDbPNc8	einmal	2027-01-28T07:30:00Z	AHV-Aufstellung Einnah
 trig_01XDyghjogoXy7aZ5MvJri1m	cron	25 */4 * * *	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)	luxestyle-erinnerungen-sicherung-t8
 trig_018pcfjdDQdm33wLCx3yd1bq	cron	CRON_TZ=Europe/Zurich 42 7-22/3 * * *	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)	luxestyle-erinnerungen-sicherung-t7
 trig_019nMZrhD1AcCgEKYuUYGRGE	cron	17 5 11-15 11 *	Indexierungslinks Mi–So (täglich 06:17 Zürich)	luxestyle-erinnerungen-sicherung-t7
+trig_016XndxvJ5s9NXzPhRYd6iRF	once	2026-12-08T09:00:00Z	Fortura-Antwort im Zoho-Postfach prüfen (443 oder SFTP; Annahmeschluss 24.12.)	luxestyle-erinnerungen-sicherung-t7
