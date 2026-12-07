@@ -16557,3 +16557,4 @@ herren-umhangetasche-fur-pendler-611000	2607240236471612100	16	9.78	ok	landeseit
 high-waisted-wildleder-fransenrock-fur-damen-610400	2607240145081611100	16	10.39	ok	landeseite
 boho-maxirock-mit-print-635800	2607231008231636400	16	8.93	ok	landeseite
 damen-jumpsuit-denim-einzelschulter-weites-bei-600300	2607240250461601000	16	13.03	ok	landeseite
+herren-winter-stehkragen-pullover-mantel-624100	2607231133141624800	16	13.03	ok	landeseite

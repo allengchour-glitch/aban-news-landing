@@ -1,8 +1,8 @@
-# Einzel-Akku-Wache (UN3480) — Stand 07.12.2026 13:22 UTC
+# Einzel-Akku-Wache (UN3480) — Stand 07.12.2026 15:57 UTC
 
-- bestätigte Einzel-Akkus aktiv: **26** → gedraftet: 26
-- aktiv MIT Sperr-Tag `akku-einzeln-kein-ch-versand` (Ping-Pong): **0** → gedraftet: 0
-- Kategorie «Batteries» + Zellen-Titel (nicht in der Liste): **11** → gedraftet: 11
+- bestätigte Einzel-Akkus aktiv: **0**
+- aktiv MIT Sperr-Tag `akku-einzeln-kein-ch-versand` (Ping-Pong): **0**
+- Kategorie «Batteries» + Zellen-Titel (nicht in der Liste): **0**
 - neu verdächtig (Titel-Scan oder Kategorie ohne Zellen-Merkmal, nicht gemessen): **1**
 
 ## Neu verdächtig — englischen CJ-Namen + Kategorie lesen, dann eintragen
