@@ -1,12 +1,13 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 10:13 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 14:13 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 497 · **289 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 245, teilweise: 29, keine: 15; Preisspanne > 2×: 68) · 1 CJ-Variante: 208 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 531 · **309 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 262, teilweise: 32, keine: 15; Preisspanne > 2×: 68) · 1 CJ-Variante: 222 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
 | Produkt | CJ-Var. | Bilder da | CJ USD | Shop CHF | Beispiele |
 |---|---|---|---|---|---|
 | Katzenpullover für Britisch Kurzhaar · S–XXL (`katzenpullover-fur-britisch-kurzhaar-s-xxl-323584`) | 84 | 84 | 4.15–6.16 | 16.90 | 1 Style-XS, 1 Style-S, 1 Style-M, 1 Style-L |
+| Nylon-Gummi-Uhrenarmband mit Butterfly-Scharnier (`nylon-gummi-uhrenarmband-mit-butterfly-scharni-621400`) | 72 | 72 | 8.51–8.51 | 17.90 | Blue white line silver-19mm, Blue white line silver-20mm, Blue white line silver-21mm, Blue white line silver-22mm |
 | Winter-Haustierbett mit langem Fell (`winter-haustierbett-mit-langem-fell-604200`) | 60 | 60 | 5.06–19.97 | 95.90 | Light Brown-S, Light Brown-M, Light Brown-L, Light Brown-XL |
 | Hunderegenmantel mit Beinabdeckung, wasserdicht (`hunderegenmantel-mit-beinabdeckung-wasserdicht-610900`) | 56 | 56 | 11.28–26.04 | 39.90 | Star River-3XL, Star River-4XL, Star River-5XL, Star River-6XL |
 | Cardigan mit Reissverschluss – Street-Fashion-Look (`cardigan-mit-reissverschluss-street-fashion-lo-617601`) | 54 | 54 | 6.77–6.77 | 22.90 | Black-S, Black-M, Black-L, Black-XL |
@@ -107,6 +108,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Tarnmuster-Rucksack 20–35 l · Oxford-Gewebe (`tarnmuster-rucksack-20-35-l-oxford-gewebe-940864`) | 9 | 9 | 5.35–5.35 | 25.90 | Khaki, Black, Army Green, Camouflage |
 | Slim Kunstleder Geldbörse mit AirTag-Fach und RFID-Schutz (`slim-leder-geldborse-mit-airtag-fach-und-rfid-157056`) | 9 | 9 | 9.23–15.49 | 27.90 | Combine1, Combine2, Combine3, Combine4 |
 | Echtes Leder Clutch für Damen (`echtes-leder-clutch-fur-damen-bf54bd`) | 9 | 9 | 5.91–5.91 | 16.90 | Rose Red, Blue, Brown, Bean pink |
+| Wasserdichte Herren-Doppelkalender-Uhr mit Lichteffekt (`wasserdichte-herren-doppelkalender-uhr-mit-lic-152512`) | 9 | 7 | 5.03–7.46 | 16.90 | Golden And Blue Surface, Golden Black Noodles, Golden White Noodles, Golden Green Surface |
 | Lockenstab mit Glättfunktion · 35 W (`lockenstab-mit-glattfunktion-35-w-630800`) | 8 | 8 | 9.03–9.38 | 25.90 | Black-EU, Black-US, Black-AUS, Black-UK |
 | Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`) | 8 | 8 | 7.25–14.5 | 36.90 | Blue-USB, Pink-USB, Blue set-USB, Pink set-USB |
 | Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`) | 8 | 0 | 5.91–22.92 | 75.90 | Black-Folding-2pcs, Black-Telescopic-4pcs, Black-Telescopic-1pc, Black-Telescopic-3pcs |
@@ -139,6 +141,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sporttasche Nylon 20–35 l · 41 x 29 x 20 cm (`sporttasche-nylon-20-35-l-41-x-29-x-20-cm-6486c5`) | 7 | 3 | 5.46–5.93 | 27.90 | Red silver sequins-27Inch, Light pink sequins-27Inch, Black letters-27Inch, Dark pink sequins-27Inch |
 | Damen Geldbörse aus Leder (`damen-geldborse-aus-leder-7a5fa6`) | 7 | 7 | 8.96–8.96 | 18.90 | Pink, Green, Silver grey, black |
 | Portemonnaie aus Kaltblutleder – burgundy (`portemonnaie-aus-kaltblutleder-burgundy-295652`) | 7 | 7 | 5.64–5.64 | 16.90 | Wine red, Silver, Mei Zi, Black |
+| Flüssig-Concealer für makellose Haut (`flussig-concealer-fur-makellose-haut-753536`) | 7 | 7 | 3.99–3.99 | 16.90 | Concealer1, Concealer2, Concealer3, Concealer4 |
+| Männer Automatik-Armbanduhr mit Spiralkrone (`manner-automatik-armbanduhr-mit-spiralkrone-507328`) | 7 | 7 | 11.14–13.72 | 22.90 | A, B, C, D |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
 | Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`) | 6 | 6 | 2.72–2.72 | 16.90 | Dark Brown, Dark Brown Colored Dots, Pink, Pink Color Point |
 | Autoschutzmatte für Türen · 66 × 56 cm (`autoschutzmatte-fur-turen-66-56-cm-154816`) | 6 | 6 | 8.67–13.11 | 32.90 | Beige-Left, Beige-Right, Beige-Double, Black-Left |
@@ -184,7 +188,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsstrumpf-Geschenkbeutel (`weihnachtsstrumpf-geschenkbeutel-726912`) | 5 | 5 | 2.0–7.56 | 19.90 | Black and red grid bones, Linen bones, Black and red grid fish type, Linen fish type |
 | Multifunktions-Sportuhr mit Metallgehäuse (`multifunktions-sportuhr-mit-metallgehause-352768`) | 5 | 5 | 6.6–9.45 | 19.90 | White Steel Black Noodles, White Steel Blue Face, White Steel White Noodles, Black Steel Black Surface |
 | Türkranz Weihnachten · 1 Stück (`turkranz-weihnachten-1-stuck-610900`) | 5 | 5 | 2.37–3.02 | 16.90 | Three Summary Models, Three Big Knot, Three Flowers, Three White Fruit Models |
-| Halloween-Zaubertrank-Set mit Nebel und Licht (`halloween-zaubertrank-set-mit-nebel-und-licht-621300`) | 5 | 5 | 6.3–10.2 | 31.90 | Large Size-Black Witch Bowl, Medium-Black Witch Bowl, Small Size-Black Witch Bowl, Large Size-Half body skeleton |
 | Metall-Schlüsselanhänger mit Pfeifton (`metall-schlusselanhanger-mit-pfeifton-098304`) | 5 | 5 | 3.88–3.88 | 16.90 | Gold, Black, White, Electroplating silver |
 | Bewegliche Blumen-Bausatz mit Motor (`bewegliche-blumen-bausatz-mit-motor-658600`) | 5 | 5 | 20.83–36.28 | 65.90 | Blooming Garden, Electric flower pink, Pink tulips, Orange tulips |
 | Umhängetasche Nylon wasserdicht · 31 x 16 x 5 cm (`umhangetasche-nylon-wasserdicht-31-x-16-x-5-cm-355e82`) | 5 | 5 | 3.22–3.22 | 16.90 | Violet, Navy Blue, blue, black |
@@ -192,6 +195,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Baby-Nagelpflege-Set mit Thermometer · 10 Stück (`baby-nagelpflege-set-mit-thermometer-10-stuck-d2f19f`) | 5 | 5 | 3.3–3.4 | 16.90 | Yellow pink, Blue, Yellow blue, Pink |
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
+| USB-Erwärmtes Schal (`usb-erwarmtes-schal-605500`) | 5 | 5 | 9.03–9.03 | 29.90 | Khaki, Wine Red, Pink, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
@@ -226,7 +230,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kalligraphie-Übungsheft für Kinder, 4 Hefte (`kalligraphie-ubungsheft-fur-kinder-4-hefte-799360`) | 4 | 4 | 4.66–4.66 | 16.90 | 4Books A, Calligraphy pen, 4Books B, 4Books C |
 | Federmäppchen mit Tiermotiv, 1 Fach (`federmappchen-mit-tiermotiv-1-fach-600200`) | 4 | 4 | 2.28–2.28 | 16.90 | Spaceman, Spaceman Q Version, Dinosaur, Bear |
 | Weihnachtskugel Geschenkbox mit Lichter (`weihnachtskugel-geschenkbox-mit-lichter-031744`) | 4 | 4 | 2.02–2.02 | 16.90 | Red Gift Box For The Elderly, Red Gift Box Christmas Tree, Phone White Gift Box Snowman, Gift Box White Snowman |
-| Transparente 3D Plüsch-Puppen Aufbewahrungstasche – 2-Pack (`transparente-3d-plusch-puppen-aufbewahrungstas-624000`) | 4 | 4 | 2.94–11.11 | 37.90 | 2 Pack, 4 Pack, 6 Pack, 8 Pack |
+| Metall-Feuerzeug mit Windschutz – blaue Flamme (`metall-feuerzeug-mit-windschutz-blaue-flamme-698048`) | 4 | 4 | 6.47–6.47 | 16.90 | Silver, Black, Blue, Gold |
+| Make-up-Pinsel-Set mit Holzgriff (`make-up-pinsel-set-mit-holzgriff-2352cd`) | 4 | 4 | 2.55–2.61 | 16.90 | Black 32PCS, Black, Pink, Wood color |
+| Carbonfaser-Element Armbanduhr mit Kalender (`carbonfaser-element-armbanduhr-mit-kalender-890432`) | 4 | 4 | 4.47–4.47 | 16.90 | Plaid belt blue surface, Plaid belt red face, Nylon with blue surface, Nylon with red face |
+| Armbanduhr Herren Edelstahl grosser Zifferblatt Quartz (`armbanduhr-herren-edelstahl-grosser-zifferblat-601900`) | 4 | 4 | 5.79–6.62 | 16.90 | White Black, White Gold Blue, White Gold Green, Gold |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -257,6 +264,12 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Holz-Kopfhörer-Ständer 15 × 21 × 26 cm (`holz-kopfhorer-stander-15-21-26-cm-053504`) | 3 | 3 | 13.46–13.5 | 31.90 | White, Coffee, White B |
 | Stifteetui aus Oxford-Gewebe, wasserdicht (`stifteetui-aus-oxford-gewebe-wasserdicht-616800`) | 3 | 3 | 6.3–6.3 | 16.90 | Black, Olive, Matcha |
 | Elf-Stand für Garten- und Weihnachtsdeko (`elf-stand-fur-garten-und-weihnachtsdeko-be342d`) | 3 | 3 | 2.48–7.82 | 22.90 | White 2pc, Green, White |
+| Bildaufhängevorrichtung mit Messlineal (`bildaufhangevorrichtung-mit-messlineal-726387`) | 3 | 3 | 2.58–7.0 | 21.90 | 3pc, 2pc, 1pc |
+| Mini CNC Lasergravurmaschine 1000 mW (`mini-cnc-lasergravurmaschine-1000-mw-67eb1b`) | 3 | 3 | 60.83–112.5 | 178.90 | 3000mW, 500mW, 1000mW |
+| Hochdruck-Autowasserschlauch (`hochdruck-autowasserschlauch-b83437`) | 3 | 3 | 2.94–2.94 | 16.90 | Gold, Silver, Black |
+| Wasserdichtes Smart-Sportarmband (`wasserdichtes-smart-sportarmband-613900`) | 3 | 3 | 16.49–16.49 | 25.90 | Steel Belt Gold, Steel Band Rose Gold, Steel Belt Silver |
+| Bobo Bird Holz-Uhr mit 2 Zeitzonen (`bobo-bird-holz-uhr-mit-2-zeitzonen-2a1ab2`) | 3 | 3 | 22.69–22.69 | 32.90 | Blue, Red, Yellow |
+| Herrenuhr Tourbillon Automatik mit Mondphase (`herrenuhr-tourbillon-automatik-mit-mondphase-7de577`) | 3 | 3 | 13.97–16.7 | 25.90 | White, Red, Black |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
@@ -294,4 +307,11 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | HDMI-Wireless-Screen-Adapter · 5G (`hdmi-wireless-screen-adapter-5g-c7016d`) | 2 | 1 | 11.24–16.7 | 25.90 | 2.4G, 5G |
 | Pop-up-Buch 3D-Modell Sakura Town · 18,2 cm (`pop-up-buch-3d-modell-sakura-town-18-2-cm-605600`) | 2 | 2 | 15.42–15.42 | 40.90 | SL01A Dream Hunting Dunhuang, SL02A Sakura Town |
 | Silikon-Atmosphere Nachtlicht mit Blumen- und Hundemotiv (`silikon-atmosphere-nachtlicht-mit-blumen-und-h-797696`) | 2 | 2 | 5.24–5.77 | 16.90 | 1w-Racket Style, 1w-Remote Control Type |
-| Geometrische Wursthund-Aufbewahrung (`geometrische-wursthund-aufbewahrung-620400`) | 2 | 2 | 5.23–5.23 | 21.90 | Matte Black, Matte White |
+| Gartengeräte-Set mit Schaufel, Kelle, Schere, Rechen (`gartengerate-set-mit-schaufel-kelle-schere-rec-92e160`) | 2 | 1 | 5.0–5.8 | 25.90 | Purple, Green |
+| Poliermaschine für Holz, Metall und Edelstahl (`poliermaschine-fur-holz-metall-und-edelstahl-70911c`) | 2 | 1 | 29.25–29.25 | 73.90 | M14, M10 |
+| Reise-Flaschen-Set 4-in-1, ABS/PC (`reise-flaschen-set-4-in-1-abs-pc-521728`) | 2 | 2 | 5.24–5.24 | 16.90 | 4 and 1 ash, 4 and 1 powder |
+| Werkzeug Aufbewahrungsboard aus ABS – Aufhängesystem (`werkzeug-aufbewahrungsboard-aus-abs-aufhangesy-581056`) | 2 | 2 | 4.18–5.58 | 39.90 | A, B |
+| CmaaDu 4-Farben Highlighter-Lidschatten-Rouge (`cmaadu-4-farben-highlighter-lidschatten-rouge-665280`) | 2 | 2 | 2.28–2.28 | 16.90 | 01color, 02color |
+| Handschrauberset aus Kohlenstoffstahl (`handschrauberset-aus-kohlenstoffstahl-602500`) | 2 | 2 | 0.8–0.8 | 16.90 | 6308A, 6308B |
+| Kleines Foto-Equipment (`kleines-foto-equipment-890afd`) | 2 | 2 | 3.82–5.8 | 21.90 | Single LED, 2LED |
+| Automatik-Armbanduhr für Herren (`automatik-armbanduhr-fur-herren-891a96`) | 2 | 2 | 20.3–20.3 | 30.90 | 2, 1 |
