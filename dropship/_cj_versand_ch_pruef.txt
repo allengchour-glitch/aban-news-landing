@@ -17351,3 +17351,19 @@ diy-katzenohren-haarreif-und-katzenschwanz-set-607200	2607280116081608100	16	5.3
 4l-trinkbrunnen-fur-haustiere-634800	2607280105451635900	7	19.56	ok	landeseite
 fledermausarmel-kleid-mit-geometrie-print-608600	2607280353571609300	16	9.47	ok	landeseite
 midi-freizeitkleid-mit-mandarin-kragen-603400	2607280219531604100	16	10.85	ok	landeseite
+neckholder-kleid-mit-polka-dots-627300	2607280212581628000	16	9.47	ok	landeseite
+leder-portemonnaie-mit-rfid-schutz-614800	2605040907151615200	16	6.48	ok	landeseite
+midikleid-mit-mesh-und-schleifendetail-602200	2607280201251602900	16	9.78	ok	landeseite
+polka-dot-patchwork-minikleid-635700	2607280120411636700	16	6.33	ok	landeseite
+elegantes-a-linien-kleid-mit-spitze-und-ausges-613000	2607271434191613700	16	11.96	ok	landeseite
+gepunktetes-mini-kleid-mit-v-ausschnitt-617300	2607271242141618000	16	7.25	ok	landeseite
+elegantes-color-block-a-linien-kleid-fur-damen-638400	2607271215241639100	16	9.63	ok	landeseite
+minikleid-mit-spitze-und-farbblock-design-634900	2607271146211635600	16	7.30	ok	landeseite
+solar-notfallradio-mit-kurbel-und-akku-615500	2607271014421616900	0	-	KEINE CH-Option → DRAFT	landeseite
+elegantes-tailliertes-kleid-mit-spitze-632100	2607271111581632600	16	13.43	ok	landeseite
+industrieller-retro-kronleuchter-schwarz-604200	2607271013521604900	16	28.07	ok	landeseite
+tragerloses-a-linien-kleid-mit-netz-patchwork-611700	2607271029111612500	16	10.09	ok	landeseite
+tea-set-playset-baby-kitchen-toy-606700	2607271003491607500	16	13.03	ok	landeseite
+color-block-strickkleid-gestreift-616600	2607270922551619600	16	8.35	ok	landeseite
+elektrische-mucken-und-insektenfalle-616600	2607271000551612500	7	11.52	ok	landeseite
+vintage-maxi-kleid-mit-taillengurtel-612600	2607270914051614000	16	8.54	ok	landeseite
