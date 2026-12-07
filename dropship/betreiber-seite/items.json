@@ -1,37 +1,10 @@
 {
- "stand": "07.12.2026 10:10 UTC",
+ "stand": "07.12.2026 10:18 UTC",
  "gruppen": [
   {
    "titel": "Heute",
-   "hinweis": "Die drei Schritte mit dem grössten Kundennutzen, ehrlich eingeordnet: zusammen höchstens etwa ein halber Kunde pro Woche, der Verkehr ist der Engpass. Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
+   "hinweis": "Zwei Schritte mit Kundennutzen (zusammen höchstens etwa ein halber Kunde pro Woche; der Verkehr ist der Engpass) und ein Tipp, den ich selbst nicht darf. Das Uhren-Gebot habe ich auf 0.55 gesetzt. Die Pyjama-Kampagne pausiere ich am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt». Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
    "items": [
-    {
-     "id": "uhren_gebot",
-     "titel": "Google-Uhren-Test: Gebot anheben oder beenden",
-     "warum": "Der Test steht nach 35 Stunden bei **26 Impressionen, 0 Klicks und CHF 0** Ausgaben: Das Gebot von CHF 0.30 gewinnt kaum Auktionen (die Pyjama-Kampagne zahlt 0.50 und verliert trotzdem über die Hälfte). So sagt der Test nichts. Das ist die offene Entscheidung vom 05.12., keine neue Idee.",
-     "dauer": "1 Min.",
-     "art": "entscheid",
-     "vorschlag": "Ja: Gebot auf CHF 0.55 anheben. Budget CHF 5 pro Tag, höchstens CHF 70 gesamt, Stopp bei CHF 30 ohne Warenkorb und das Ende am 19.12. bleiben. Ehrlich gerechnet sind das bis zum 19.12. nur 4 bis 15 Klicks (rund CHF 2 bis 8). Ein Kauf wäre Glück; es geht um einen ersten Messwert. Bis Sa 12.12. sollen es mindestens 100 Impressionen und 3 Klicks sein, sonst pausiere ich die Kampagne.",
-     "schritte": [
-      "Unten eine Antwort antippen. Mehr ist nicht zu tun; die Sitzung ändert das Gebot und liest es zurück.",
-      "Die Pyjama-Kampagne pausiere ich wie am 05.12. beschlossen am Mi 09.12. (bis 06.12. CHF 16.84 ausgegeben, 0 Käufe). Sie bleibt, wenn du «Pyjama bleibt» in den Chat schreibst."
-     ],
-     "antworten": [
-      {
-       "wert": "ja",
-       "label": "Uhren 0.55 ja"
-      },
-      {
-       "wert": "aus",
-       "label": "Uhren aus (Test beenden)"
-      },
-      {
-       "wert": "spaeter",
-       "label": "Später"
-      }
-     ],
-     "danach": "Sitzung: Kampagne «Uhren-Test 1205» (24606001564) per Opus Growth zurücklesen (Gebot 0.55, Budget 5.00, ENABLED), Nachmessung 09.12. und Sa 12.12. (Klicktor: mindestens 100 Impressionen und 3 Klicks, sonst pausieren); bei «aus» pausieren und zurücklesen."
-    },
     {
      "id": "autopilot_screenshot",
      "titel": "Shop-Autopilot: Region «Schweiz» und Screenshot der ganzen Seite",
@@ -81,6 +54,20 @@
       }
      ],
      "danach": "Betreiber-Wort oder Status-Screenshot; danach list_meta_ads zeigt in Gruppe 120254915757720202 die neue Anzeige (nach dem Einschalten ACTIVE), preview_meta_ad rendert sie, meta_campaign_insights (heute) zeigt nach 2-3 h Impressionen > 0, …"
+    },
+    {
+     "id": "pr3371_bankdaten",
+     "titel": "Bankangaben aus dem öffentlichen Repo nehmen (PR #3371 mergen)",
+     "warum": "In zwei öffentlichen Statusdateien standen Bankname und Kontoinhaber, seit 27.10. auch eine IBAN; dazu der volle Name einer Kundin in drei Dateien. Der Merge ersetzt das durch Platzhalter (4 Dateien, 9 Zeilen). Ich habe ihn Zeile für Zeile geprüft und bereitgestellt; das Zusammenführen darf ich nicht selbst (der Berechtigungsfilter verweigert es).",
+     "dauer": "30 Sek.",
+     "art": "klick",
+     "schritte": [
+      "Am PC oder Handy https://github.com/allengchour-glitch/aban-news-landing/pull/3371 öffnen (angemeldet als allengchour-glitch).",
+      "Grünen Knopf «Merge pull request», dann «Confirm merge» antippen. Der PR ist schon kein Entwurf mehr; die drei roten «Workers Builds» sind auch auf main rot und egal.",
+      "Freiwillig: bei deiner Bank nach einer Lastschriftsperre für das Konto fragen, weil die IBAN seit 27.10. öffentlich lesbar war. Die alte Fassung bleibt in der Git-Historie sichtbar; sie zu löschen wäre ein grosser Eingriff (Standard: nein, nur auf dein «Historie ja»)."
+     ],
+     "einfuege": [],
+     "danach": "Sitzung: gh api repos/allengchour-glitch/aban-news-landing/pulls/3371 zeigt merged true; die zwei Prüfbefehle aus dropship/alle-aufgaben-0612/bankdaten_public_main/vorher.txt liefern auf origin/main 0 Treffer; COWORK-BEFEHL.md Punkt C wird als erledigt markiert; die Wache «oeffentliche-iban» (zweites Gehirn) meldet täglich NEU, bis origin/main sauber ist, und danach nichts mehr."
     }
    ]
   },
@@ -88,20 +75,6 @@
    "titel": "Diese Woche",
    "hinweis": "Wichtig, aber nicht eilig.",
    "items": [
-    {
-     "id": "pr3371_bankdaten",
-     "titel": "Bankangaben aus dem öffentlichen Repo nehmen (PR #3371 mergen)",
-     "warum": "In zwei öffentlichen Statusdateien standen Bankname und Kontoinhaber, seit 27.10. auch eine IBAN; dazu der volle Name einer Kundin in drei Dateien. Der Merge ersetzt das durch Platzhalter (4 Dateien, 9 Zeilen).",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am PC oder Handy https://github.com/allengchour-glitch/aban-news-landing/pull/3371 öffnen (mit dem GitHub-Konto allengchour-glitch angemeldet).",
-      "Ganz nach unten scrollen, «Ready for review» antippen (macht aus dem Entwurf einen normalen PR), dann «Merge pull request» und «Confirm merge». Die drei roten «Workers Builds» sind auch auf main rot und egal.",
-      "Freiwillig: bei deiner Bank nach einer Lastschriftsperre für das Konto fragen, weil die IBAN seit 27.10. öffentlich lesbar war. Die alte Fassung bleibt in der Git-Historie sichtbar; sie zu löschen wäre ein grosser Eingriff (Standard: nein, nur auf dein «Historie ja»)."
-     ],
-     "einfuege": [],
-     "danach": "Sitzung: gh api repos/allengchour-glitch/aban-news-landing/pulls/3371 zeigt merged true; die zwei Prüfbefehle aus dropship/alle-aufgaben-0612/bankdaten_public_main/vorher.txt liefern auf origin/main 0 Treffer; COWORK-BEFEHL.md Punkt C wird als erledigt markiert; die Wache «oeffentliche-iban» (zweites Gehirn) meldet täglich NEU, bis origin/main sauber ist, und danach nichts mehr."
-    },
     {
      "id": "microsoft_konto",
      "titel": "Microsoft Ads: das bezahlte Konto G107RP8C verbinden",
@@ -570,25 +543,6 @@
      ],
      "einfuege": [],
      "danach": "Die Sitzung liest die Screenshots (Schalter Tipping aus, Marketing opt-in ohne Region) und prüft mit WebFetch auf /cart und per Admin-API paymentSettings, dass keine Zahlart verloren ging; die Schalter selbst sind per API nicht lesbar."
-    },
-    {
-     "id": "google_enddatum",
-     "titel": "Google-Uhren-Test: Enddatum 19.12. eintragen (Sicherheitsnetz)",
-     "warum": "Der Stopp der Kampagne hängt an zwei Erinnerungen derselben Sitzung (19. und 20.12.). Mit einem Enddatum in Google Ads hört sie auch dann auf, wenn die Sitzung ausfällt (CHF 5 pro Tag).",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Google Ads öffnen und die Kampagne «Uhren-Test 1205» anklicken.",
-      "Links «Einstellungen» → «Start- und Enddatum» → Enddatum 19.12.2026 → «Speichern». Sonst nichts ändern."
-     ],
-     "einfuege": [],
-     "links": [
-      {
-       "label": "Google Ads: Kampagnen",
-       "url": "https://ads.google.com/aw/campaigns"
-      }
-     ],
-     "danach": "Sitzung: liest die Kampagne per Opus Growth zurück und streicht die Karte; die Erinnerungen vom 19. und 20.12. bleiben als zweite Absicherung stehen."
     }
    ]
   },

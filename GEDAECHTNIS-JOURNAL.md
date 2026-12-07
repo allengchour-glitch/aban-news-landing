@@ -62,6 +62,13 @@
 
 
 
+## 📈 «mach alles selber» (Betreiber 07.12.2026 ~10:10 UTC, Antwort auf die Drei-Punkte-Liste): Google-Uhren-Gebot 0.55 gesetzt; PR #3371 bereit, aber der Merge war der Sitzung verwehrt
+
+- **Getan und zurückgelesen:** Gebot der Uhren-Anzeigen von 0.30 auf 0.55 (Anzeigengruppe + 35 Artikelgruppen), Budget CHF 5, Deckel CHF 70, Tor Sa 12.12. (≥ 100 Impressionen und ≥ 3 Klicks, sonst Pause). Vorher/Nachher und Rückweg: `dropship/ADS-TESTS-0512.md` §13. Der Betreiber hatte die Suchpartner am 06.12. selbst per App eingeschaltet (Änderungsprotokoll) — unberührt.
+- **PR #3371** (Bankangaben und Kundinnen-Name durch Platzhalter, 4 Dateien, +9/−9): Wort-für-Wort-Vergleich der geänderten Stellen (keine IBAN in den neuen Zeilen, 8× Kundinnen-Name raus), Prüfungen grün (die drei «Workers Builds» sind auch auf main rot), von Entwurf auf «Ready for review» gestellt. **Den Merge verweigerte der Berechtigungsfilter** («Destructive or Unwanted Actions») — nicht umgangen. Lehre: «mach alles selber» auf eine Drei-Punkte-Liste deckt Änderungen innerhalb eines freigegebenen Tests (Deckel unverändert), nicht Schreibzugriffe auf `main`; der Betreiber tippt «Merge pull request» (Karte `pr3371_bankdaten`, ohne den Schritt «Ready for review»).
+- **Nicht erledigbar ohne ihn (bleibt auf der Liste):** Meta-Ausweisprüfung, Autopilot-Region + Screenshot, Microsoft-Verbindungslink, ntfy-Abo. **Bewusst nicht entschieden** (Katalog-, Rechts- oder Sternefolgen; Standard «Schweigen = nichts ändern» steht auf den Karten): Puppen/Rechtstexte/Theme-Satz, Sterne-Hinweis, Personalisierungsware, EK-Deckel.
+- **Karten entfernt:** `uhren_gebot` (erledigt), `google_enddatum` (durch die Erinnerungen 19./20.12. gedeckt).
+
 ## 🌪️ Zwischenfall 07.12.2026 ~09:50 UTC: ~900 parallele Test-Prozesse legten den Container lahm (Load 186, 14,7 von 16 GB belegt, cgroup-OOM)
 
 - **Befund (gemessen):** Der Ausführer der Uhren-Härtung (Workflow, `zusatzmutanten.py`-Hilfsskript im Scratchpad plus Mutationsproben) startete Testläufe in Mengen: 899 `python3 -I …/kontrolle/uhren_specs_vorn.py --selbsttest`-Prozesse, orphaned (ppid 1), 4–5 Minuten alt. Die Produktions-Engines (Aufseher, CJ-Runner, `cj_fulfill_runner.sh`, Social-Autopilot, Autocommitter) überlebten; der OOM-Killer traf nur die Test-Prozesse. Gemerkt hat es erst ein `Killed` bei einem eigenen Python-Aufruf (Journal-Schwärzung), der Journal-Inhalt blieb unversehrt (Grösse und `git diff` gegen HEAD gleich).
@@ -23262,3 +23269,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🗂️ «mache alles autonom … will keine details lesen» (Betreiber-Seite)) — aus CLAUDE.md verschoben 07.12.2026 (Index über 70 KB, Platz für die Kunden-Hebel-, Push- und Uhren-Zeilen)
 
 - 2026-12-06 · 🗂️ **«mache alles autonom … will keine details lesen»: EINE Betreiber-Seite (Artifact mit Datenbank, 25 Karten «Heute/Diese Woche/Später», Haken in Sammlung `klick`, Index-Liste täglich aus `index/heute`) + `tools/index_runde.py` + Skill `betreiber-seite` + Routine-Schritt 8 statt 12-Agenten-Workflow je Index-Runde (~3.7 Mio. Tokens). Lehren: eine Workflow-Anleitung ist eine Messung von gestern (PR #3336 `dirty`, main hatte den Fix schon → geschlossen; #3331 per update-branch auf main); das «ich_jetzt»-Inventar (42 Punkte) ist NICHT abgearbeitet.** `GEDAECHTNIS-JOURNAL.md` 06.12. 🗂️
+
+## 📚 Index-Archiv: Einzeile vom 06.12.2026 (🎠 «Karussell-Takt») — aus CLAUDE.md verschoben 07.12.2026 (Index über 70 KB, Platz für die Google-Uhren-Zeile)
+
+- 2026-12-06 · 🎠 **Karussell-Takt: «Kein postbares Karussell» (Warengruppen-Pause, Jury ohne Urteil) endete mit Exit 0 → der Autopilot setzte die 24-h-Marke → 1 Karussell in 3,5 Tagen. Poster-Vertrag: 0 = gepostet/dauerhaft nichts, 3 = später (2 h), 1 = Fehler; `vormerken(grund)` in jedem Warte-Zweig. Wache `karussell_takt_wache.py` (Zeile «KARUSSELL-TAKT:», 36 h), Test `ig_karussell_exit_test.mjs` (Poster echt im Wegwerf-Ordner, 9/9 Mutationen); Nachmessung 08.12.** `GEDAECHTNIS-JOURNAL.md` 06.12. 🎠
