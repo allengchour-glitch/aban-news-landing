@@ -15771,3 +15771,18 @@ stofftissuebox-tierform-639500	2607200857041630300	16	7.15	ok	landeseite
 fatima-nachtlicht-aus-holz-622100	2607200823581622800	16	13.69	ok	landeseite
 usb-heizmatte-fur-haustiere-639100	2607200816321639800	7	10.27	ok	landeseite
 stoff-tissuebox-aus-leinen-624900	2607200816011625900	16	7.43	ok	landeseite
+vintage-loose-fit-denim-shorts-fur-herren-627000	2607200818511627700	16	11.61	ok	landeseite
+rosenstrauss-engel-geschenk-ewig-haltbar-630100	2607200806171631100	0	-	KEINE CH-Option → DRAFT	landeseite
+bienenwachs-brotbeutel-leinen-baumwolle-637800	2607200707341638600	16	7.43	ok	landeseite
+leichtes-sommer-top-601900	2607201038501602600	16	8.35	ok	landeseite
+leinen-kissenbezug-mit-bindebandern-632500	2607200848381633800	16	8.54	ok	landeseite
+leinen-kissenbezug-im-nordic-stil-635900	2607200828291636600	16	7.99	ok	landeseite
+alarm-bremsscheibenschloss-fur-motorrader-e-bi-639400	2607200643301635400	16	9.63	ok	landeseite
+elektrischer-rasierer-fur-nass-und-trockenrasu-616200	2607200632431617300	7	7.55	ok	landeseite
+faltbare-aufbewahrungsbox-fur-bettwasche-4er-s-626800	2607200943491627800	16	30.82	ok	landeseite
+strandkleid-mit-v-ausschnitt-und-fledermausarm-616200	2607201005281616900	16	9.47	ok	landeseite
+kapuzen-sweatshirt-mit-v-ausschnitt-und-spitze-635900	2607200807421636800	16	8.17	ok	landeseite
+v-ausschnitt-strick-cardigan-fur-herbst-und-wi-637500	2607200755541638200	16	10.95	ok	landeseite
+boho-midi-rock-mit-fransen-604400	2607200939581605700	16	10.76	ok	landeseite
+giesskanne-mit-langem-ausguss-1-5l-634700	2607201111401635300	16	16.89	ok	landeseite
+moskitonetz-furs-bett-636400	2607201011251637000	16	29.32	ok	landeseite
