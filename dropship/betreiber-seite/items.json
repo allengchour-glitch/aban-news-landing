@@ -1,10 +1,24 @@
 {
- "stand": "06.12.2026 23:10 UTC",
+ "stand": "07.12.2026 06:00 UTC",
  "gruppen": [
   {
    "titel": "Heute",
    "hinweis": "Nach Nutzen sortiert.",
    "items": [
+    {
+     "id": "pr3371_bankdaten",
+     "titel": "Bankangaben aus dem öffentlichen Repo nehmen (PR #3371 mergen)",
+     "warum": "In zwei öffentlichen Statusdateien standen Bankname und Kontoinhaber, seit 27.10. auch eine IBAN. Der Merge ersetzt die zwei Zeilen durch Platzhalter.",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am PC oder Handy https://github.com/allengchour-glitch/aban-news-landing/pull/3371 öffnen (mit dem GitHub-Konto allengchour-glitch angemeldet).",
+      "Ganz nach unten scrollen, «Ready for review» antippen (macht aus dem Entwurf einen normalen PR), dann «Merge pull request» und «Confirm merge». Die drei roten «Workers Builds» sind auch auf main rot und egal.",
+      "Freiwillig: bei deiner Bank nach einer Lastschriftsperre für das Konto fragen, weil die IBAN seit 27.10. öffentlich lesbar war. Die alte Fassung bleibt in der Git-Historie sichtbar; sie zu löschen wäre ein grosser Eingriff (Standard: nein, nur auf dein «Historie ja»)."
+     ],
+     "einfuege": [],
+     "danach": "Sitzung: gh api repos/allengchour-glitch/aban-news-landing/pulls/3371 zeigt merged true; die zwei Prüfbefehle aus dropship/alle-aufgaben-0612/bankdaten_public_main/vorher.txt liefern auf origin/main 0 Treffer; COWORK-BEFEHL.md Punkt C wird als erledigt markiert."
+    },
     {
      "id": "groq_developer",
      "titel": "Groq auf «Developer» stellen (Text-KI für den Import)",
@@ -205,6 +219,26 @@
    "hinweis": "Wichtig, aber nicht eilig.",
    "items": [
     {
+     "id": "fragen_0712",
+     "titel": "Vier Ja/Nein-Fragen aus der Aufräum-Runde",
+     "warum": "Je ein Wort im Chat. Schweigst du, ändert sich nichts.",
+     "dauer": "1 Min.",
+     "art": "entscheid",
+     "schritte": [
+      "Puppen: zwei aufblasbare Puppen (Linie «Scherz & Sexy & Derbes») sind aus allen Kinder-Bereichen und Werbekanälen genommen, aber im Shop noch kaufbar. «Puppen behalten» (Standard) lässt sie so, «Puppen raus» setzt beide auf Entwurf.",
+      "Rechtstexte: In den Seiten «AGB» und «AGB LuxeStyle» (je 1 Satz) und der Versandrichtlinie steht für Druckware noch «7–14 Werktage», die Kasse zeigt je nach Druckprofil auch 10–20. «ja Rechtstexte» ändert den Satz auf «7–14 oder 10–20 Werktage, je nach Druckpartner».",
+      "Französisches Menü: Der Satz «Alles in … ansehen →» steht im Theme fest auf Deutsch (19× auf /fr/). «Theme-Satz ja» lässt die Sitzung ihn per Live-Datei mit Sicherung auf Französisch umschalten.",
+      "Elektronik: Shopify-eigene Filter. «Elektronik-Filter ja» heisst, du fügst in Shopify-Admin → Apps → Search & Discovery zusätzlich Farbe, Grösse oder Produkttyp als Filter hinzu (kein Muss)."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen (nur die Wörter stehen lassen, bei denen du «ja» meinst)",
+       "text": "Puppen behalten · ja Rechtstexte · Theme-Satz ja"
+      }
+     ],
+     "danach": "Sitzung: AGB-Seiten und Versandrichtlinie zeigen den neuen Satz (Admin-API pages / shop.shopPolicies); snippets/mega-menu-list.liquid trägt die Sprachweiche; bei «Puppen raus» beide Produkte DRAFT."
+    },
+    {
      "id": "ausgleichskasse_uid",
      "titel": "UID bei der Ausgleichskasse Bern anfragen (Gmail-Entwurf senden)",
      "warum": "Vertrauen und TikTok-Verifizierung; Unterlagenfrist 31.01.2027.",
@@ -315,14 +349,14 @@
     {
      "id": "ek_deckel",
      "titel": "Einkaufspreis-Obergrenze für CJ-Ware",
-     "warum": "40 Preis-Ausreisser, davon zehn Preisfehler.",
+     "warum": "Von den zehn Preisfehlern sind 26 Varianten schon korrigiert; vier Sperrgut-Produkte warten auf deine Antwort.",
      "dauer": "3 Min.",
      "art": "klick",
      "schritte": [
       "Entscheide, ob es eine Obergrenze für den Einkaufspreis geben soll (Einstand inklusive Fracht, je Variante). Grund: CJ verlangt bei teurer Ware Vorauszahlung, und jede Bestellung braucht ohnehin deinen Klick in der CJ-Konsole.",
       "Standardvorschlag: JA, CHF 150, nur für CJ-Ware (Schweizer Lager bleibt unberührt). Zahlen: 40 Treffer, 30 gingen neu in den Entwurf, 5 blieben aktiv (alle unter CHF 150), 3 sind schon Entwurf, 2 Schweizer-Lager-Artikel bleiben. Bei CHF 250 wären es nur 12 Treffer, bei CHF 400 nur 6.",
       "Antworte der Sitzung im Chat mit einem dieser Sätze: «EK-Deckel 150 ja», «EK-Deckel 250 ja» oder «EK-Deckel nein» (den ersten kannst du unten kopieren).",
-      "Mehr ist nicht zu tun: Die Sitzung repariert zuerst die 10 Preisfehler, zeigt dir dann die Liste der Entwürfe und schreibt erst nach Sicherung."
+      "Mehr ist nicht zu tun: Mit «EK-Deckel 150 ja» setzt die Sitzung auch die vier Sperrgut-Produkte um (Holz-Fotorahmen: Preise nach Formel senken; Dumbbell, Zement-Hantel, Kettlebell: Entwurf, nichts gelöscht), zeigt dir dann die Liste der Entwürfe und schreibt erst nach Sicherung. Bei «EK-Deckel nein» bleibt es, wie es ist."
      ],
      "einfuege": [],
      "danach": "Nach dem Lauf liest die Sitzung PREIS-AUSREISSER.md neu (aktive Treffer sinken von 37 auf höchstens 7), zählt productsCount(query: tag:ek-deckel-0612 AND status:draft) = 30 und liest 5 Stichproben zurück (Status DRAFT, Tag gesetzt, Ledger-Eintrag)."
@@ -367,12 +401,11 @@
     },
     {
      "id": "bot_still",
-     "titel": "Hetzner-Agent «BOT STILL» seit 33 Tagen",
-     "warum": "Server prüfen und wiederbeleben (Agent ja, Wächter nein).",
+     "titel": "Hetzner-Agent «BOT STILL» seit 34 Tagen",
+     "warum": "Server prüfen und wiederbeleben (Agent ja, Wächter nein). Die alten Aufträge sind schon entschärft: 125 verworfen, nur 11 vom 06.12. warten.",
      "dauer": "5 Min.",
      "art": "klick",
      "schritte": [
-      "Warte, bis die Sitzung «Aufträge entschärft» meldet (Eintrag bot_quittungen_13_laufend). Sonst startet der Server sofort 110 Pinterest- und 13 Storefront-Aufträge auf einmal.",
       "Am PC (nicht am Handy, die Konsole braucht eine Tastatur) https://console.hetzner.com öffnen (ältere Notizen nennen console.hetzner.cloud) und anmelden (Code kommt per Mail).",
       "Das Projekt öffnen und die Server-Liste ansehen: Stehen «luxestyle» und «ubuntu-4gb-nbg1-1» noch dort mit Status «Running»? Im Konto-Menü bei Rechnungen/Zahlungen nachsehen, ob eine offene Rechnung oder Sperre gemeldet ist. Ergebnis in den Chat (Server da/weg, Rechnung offen ja/nein). Ist der Server weg: hier aufhören.",
       "Server anklicken → oben das Symbol «>_» (Console) öffnen → als «root» anmelden. Passwort unbekannt: im Server-Menü «Rescue» → «Root password» → «Reset root password»; das neue Passwort erscheint direkt in der Hetzner-Console (nicht in den Chat kopieren).",
@@ -501,7 +534,7 @@
    "items": [
     {
      "id": "spaeter",
-     "titel": "Alles Weitere (41 Punkte, ohne Zeitdruck)",
+     "titel": "Alles Weitere (42 Punkte, ohne Zeitdruck)",
      "dauer": "nach Lust",
      "art": "klick",
      "warum": "Nichts davon eilt. Ich erinnere rechtzeitig; die ausführlichen Schritte stehen in `dropship/BETREIBER-ANLEITUNG-0612.md`.",
@@ -546,7 +579,8 @@
       "ChatGPT: Testkauf in der ChatGPT-App (optional) und Business-Profil beanspruchen (optional)",
       "COWORK-BEFEHL Punkte C-H (22.09.): E Absender-E-Mail offen, F und H3 erledigt, H4 Entscheid, C/D/G überholt oder nicht gemessen",
       "Datenschutzerklärung nennt laufende Dienste nicht (Judge.me, Klaviyo, Clarity, TikTok-Pixel, UpPromote) und hat 25 ß",
-      "Mobilnummer des Betreibers steht in 6 Rechtstexten, die Kontaktseite sagt «keine Telefon-Hotline»"
+      "Mobilnummer des Betreibers steht in 6 Rechtstexten, die Kontaktseite sagt «keine Telefon-Hotline»",
+      "Shopify-Admin → Einstellungen → Allgemein → Rechnungsadresse: Stadt «belp» auf «Belp» ändern (2 Minuten, rein optisch; die API kann diese Adresse nicht ändern)"
      ]
     }
    ]
