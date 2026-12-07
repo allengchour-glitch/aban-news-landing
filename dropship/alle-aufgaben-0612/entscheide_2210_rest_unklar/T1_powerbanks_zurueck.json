@@ -1,0 +1,20 @@
+[
+ {
+  "resourceId": "gid://shopify/Collection/756130283911",
+  "handle": "c:powerbanks",
+  "keys": [
+   "meta_title",
+   "meta_description",
+   "body_html"
+  ]
+ },
+ {
+  "resourceId": "gid://shopify/Collection/756130349447",
+  "handle": "c:powerbanks-solar",
+  "keys": [
+   "meta_title",
+   "meta_description",
+   "body_html"
+  ]
+ }
+]

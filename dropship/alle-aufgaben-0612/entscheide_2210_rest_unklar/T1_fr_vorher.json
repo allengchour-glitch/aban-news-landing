@@ -1,0 +1,150 @@
+{
+ "gemessen_utc": "2026-12-07T00:26Z",
+ "plan": [
+  {
+   "resourceId": "gid://shopify/Menu/375282762119",
+   "de": "Nach Anschluss",
+   "digest": "d4b111addfbb4c0ce409d366573814d58f904f04995eb444dbe017d038ce4c58",
+   "fr_neu": "Par connectique",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "MENU"
+  },
+  {
+   "resourceId": "gid://shopify/Menu/375565189511",
+   "de": "Smartwatches & Wearables",
+   "digest": "fa1481f3858b246c6474ca0f3afd6f851a119df7a19e3f5a93661754b4046f39",
+   "fr_neu": "Montres connectées & wearables",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "MENU"
+  },
+  {
+   "resourceId": "gid://shopify/Menu/375565222279",
+   "de": "Uhrenarmbänder & Smartwatch-Armbänder",
+   "digest": "56faad65e82f893a389e8a87697ce4288a69ecf891759da861da70f45b4aa4cb",
+   "fr_neu": "Bracelets de montre & bracelets de montre connectée",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "MENU"
+  },
+  {
+   "resourceId": "gid://shopify/Menu/375565255047",
+   "de": "Smart Home & smarte Gadgets",
+   "digest": "e8f5354cd70ef13765c9d127c50353aa8f85d1bf8488d912d7b55f0db024d4a4",
+   "fr_neu": "Maison connectée & gadgets intelligents",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "MENU"
+  },
+  {
+   "resourceId": "gid://shopify/Menu/375565287815",
+   "de": "Controller & Gamepads",
+   "digest": "b18ea0d5c510682a4416e3a1c98ac953ffaf586ff565cc02d251c84f36528095",
+   "fr_neu": "Manettes & gamepads",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "MENU"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1486633959815",
+   "de": "Luftreiniger, Heizlüfter & Entfeuchter",
+   "digest": "e71c364acb69b5e14dd070064e1e5375f39afd9eeb3a7471fd8e85ce0ea0a89d",
+   "fr_neu": "Purificateurs d'air, radiateurs soufflants & déshumidificateurs",
+   "fr_alt": "Purificateurs d'air & climatiseurs",
+   "art": "veraltet",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499097596295",
+   "de": "Silberfarbene Sets",
+   "digest": "fe573ff81e9e21f0ef4538898824804f706cc3d8ce5bf4444531853ef9f0db1f",
+   "fr_neu": "Sets argentés",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103297927",
+   "de": "Nach Anschluss",
+   "digest": "d4b111addfbb4c0ce409d366573814d58f904f04995eb444dbe017d038ce4c58",
+   "fr_neu": "Par connectique",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103330695",
+   "de": "Bluetooth",
+   "digest": "8bb29098b369bfcd0069eedd3e4606959b4fb1e567bbb632a58a77205036f3be",
+   "fr_neu": "Bluetooth",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103363463",
+   "de": "WLAN & WiFi",
+   "digest": "a04d0e2330517e9336826327b972f0c3e081f7e1d73939adaa91818dc52fb074",
+   "fr_neu": "Wi-Fi",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103396231",
+   "de": "USB-C",
+   "digest": "7a58f0ac83741f046c17669e73879abff8a3f4e1ac1ff9d42cf027c456eb1f3a",
+   "fr_neu": "USB-C",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103428999",
+   "de": "HDMI",
+   "digest": "282111ff22464e823cb9db2bf58c66740faee582408a3fc8cfd8b641f8c67c6f",
+   "fr_neu": "HDMI",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499103461767",
+   "de": "AUX & Klinke (3,5 mm)",
+   "digest": "73b9e7f6331ff54c7faaa13adb837e82dbd6b7e82d7139aee25bfb58ee343f4f",
+   "fr_neu": "AUX & prise jack (3,5 mm)",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499111489927",
+   "de": "Bluetooth + MP3",
+   "digest": "18d25ed9dd96629fe0aa2abaff66bbb431e5e718d5df40d710b39c59b5160cd1",
+   "fr_neu": "Bluetooth + MP3",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499678769543",
+   "de": "Streetwear & Grafik-Looks",
+   "digest": "aec497327d957a7e39ec8f24accb9426e0009b2d3382c88406723f5eb2916c9f",
+   "fr_neu": "Streetwear & looks graphiques",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  },
+  {
+   "resourceId": "gid://shopify/Link/1499678802311",
+   "de": "Glamour & Glitzer",
+   "digest": "d50f6a1a33976dbaf3217b69ae8afb9a289244f63bad6c87fcda6d8932548ea1",
+   "fr_neu": "Glamour & paillettes",
+   "fr_alt": null,
+   "art": "fehlt",
+   "typ": "LINK"
+  }
+ ],
+ "fremd": []
+}
