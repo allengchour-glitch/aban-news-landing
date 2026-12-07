@@ -1,28 +1,19 @@
 {
- "stand": "07.12.2026 10:18 UTC",
+ "stand": "07.12.2026 17:59 UTC",
  "gruppen": [
   {
    "titel": "Heute",
-   "hinweis": "Zwei Schritte mit Kundennutzen (zusammen höchstens etwa ein halber Kunde pro Woche; der Verkehr ist der Engpass) und ein Tipp, den ich selbst nicht darf. Das Uhren-Gebot habe ich auf 0.55 gesetzt. Die Pyjama-Kampagne pausiere ich am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt». Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
+   "hinweis": "Der Autopilot steht jetzt auf «Schweiz» (danke, Screenshot 07.12.). Offen sind ein Blick auf seinen unteren Teil, die Meta-Identität (zusammen höchstens etwa ein halber Kunde pro Woche; der Verkehr ist der Engpass) und ein Tipp, den ich selbst nicht darf. Das Uhren-Gebot habe ich auf 0.55 gesetzt. Die Pyjama-Kampagne pausiere ich am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt». Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
    "items": [
     {
      "id": "autopilot_screenshot",
-     "titel": "Shop-Autopilot: Region «Schweiz» und Screenshot der ganzen Seite",
-     "warum": "Der Autopilot zahlt nur pro Kunde (bisher 6 Kunden für CHF 41.91) und ist der einzige Kanal, der je Kunde statt je Klick abrechnet. Seit dem 01.12. kam kein Kunde mehr; bei etwa 1.4 Kunden pro Woche ist das noch kein Beweis. Die Admin-API zeigt mir seinen Stand nicht: ohne deinen Screenshot kann ich am 09.12. nichts messen und nicht sehen, ob er ungefragt Rabatte oder Mails startet.",
-     "dauer": "3 Min.",
+     "titel": "Shop-Autopilot: den unteren Teil der Seite zeigen",
+     "warum": "Region «Schweiz», CAC 12 und Ziel-ROAS 3 sehe ich auf deinem Screenshot, danke. Weil die Stufe «Volle Autonomie» heisst, muss ich noch sehen, was weiter unten steht (Ausstehende Aktionen, Aktivität): die Admin-API zeigt mir den Autopiloten nicht, und ich will ausschliessen, dass er ungefragt Produkttexte, Rabatte oder Mails ändert.",
+     "dauer": "1 Min.",
      "art": "klick",
      "schritte": [
-      "https://admin.shopify.com/store/au3j0y-hq öffnen → linkes Menü «Growth» → «Autopilot».",
-      "Steht bei den Regionen «Alle Regionen»: «Bearbeiten» → **Schweiz** (Liechtenstein dazu, falls wählbar) → «Speichern». Steht dort schon «Schweiz», nichts ändern.",
-      "CAC (12) und Ziel-ROAS (3) **nicht ändern** und den Vorschlag «CAC 16» **nicht annehmen**: bei 16 verliert jeder Kunde im Schnitt rund CHF 1.80, bei 14 bleibt er bei null.",
-      "In «Pending actions» nichts blind genehmigen, die SEO-Aktion («Produkt-SEO verbessern») nicht. Steht dort eine Autonomie-Stufe wie «Volle Autonomie», lieber die Stufe wählen, bei der du Mails und Rabatte vorher freigibst.",
-      "Einen Screenshot der ganzen Seite (Guardrails, Pending actions, Aktivität, Budget) schicken."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Autopilot angeschaut am <TT.MM.>: Region = <Schweiz / Alle Regionen>, Screenshot folgt"
-      }
+      "Die Autopilot-Seite wie vorhin öffnen (Shopify-App oder https://admin.shopify.com/store/au3j0y-hq → «Growth» → «Autopilot»).",
+      "Ganz nach unten scrollen und einen Screenshot von dem Teil unter «Verbundene Kanäle» schicken (Ausstehende Aktionen, Aktivität). Nichts antippen, nichts genehmigen."
      ],
      "links": [
       {
@@ -30,7 +21,7 @@
        "url": "https://admin.shopify.com/store/au3j0y-hq"
       }
      ],
-     "danach": "Screenshot der ganzen Seite (die Admin-API liest den Autopiloten nicht); 09.12. Nachmessung Kanal «Shop» (ShopifyQL shop_campaign_insights), 14.12. Zwischenstand, 21.12. Entscheid. Gezählt werden nur behaltene Kunden seit der Änderung und die Ausgabe je Kunde; wegen 0 oder 1 Kunde steigt das CAC nicht. In jeder Runde neue Rabattcodes und Shop-Kanal-Bestellungen mit Rabatt prüfen; bei Rabatt über 15 % oder einer nicht bestellten Mailtaktik melde ich «Pause activities»."
+     "danach": "Ich lese den Screenshot. Steht dort eine erledigte oder wartende Aktion «Produkt-SEO verbessern» oder eine Mail- oder Rabatt-Aktion, melde ich dir einen einzigen Schritt (Stufe auf «vorher fragen» stellen); sonst bleibt alles, wie es ist. Nachmessung 09.12. (Erinnerung): Kanal «Shop» in ShopifyQL shop_campaign_insights (Basis 07.12.: 4 Kunden und CHF 33.50 Ausgaben seit 20.11., kein Kunde seit 01.12.) und neue Rabattcodes (Basis: der jüngste Code ist FREUND5 vom 02.12., unserer; bei Rabatt über 15 % oder einer nicht bestellten Mailtaktik melde ich «Pause activities»)."
     },
     {
      "id": "meta_identitaet",

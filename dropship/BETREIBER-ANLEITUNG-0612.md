@@ -556,6 +556,8 @@ _Danach prüfe ich:_ Die Sitzung liest die Screenshots (Schalter Tipping aus, Ma
 
 ### Shop-Autopilot: Region «Alle Regionen» statt Schweiz (Screenshot 05.12.) und ausstehende SEO-Aktion «Produkt-SEO verbessern» nicht blind genehmigen (fasst … (`autopilot_region_und_seo_aktion`)
 
+> **Stand 07.12.2026 ~17:55 UTC:** Region «Schweiz» ist gesetzt (Betreiber-Screenshot, Stufe «Volle Autonomie», CAC 12, ROAS 3, Budget CHF 162/CHF 0). Offen: der untere Teil der Seite (Ausstehende Aktionen, Aktivität) als zweiter Screenshot; Karte `autopilot_screenshot` der Klickliste.
+
 Termin: 2026-12-09 (09:07 UTC, Erinnerung trig_01Y7my7jdSo4Rs8gDhx2jvKr)
 
 1. Shopify-Admin öffnen: https://admin.shopify.com/store/au3j0y-hq (am Handy: Shopify-App). Erwartet: Admin-Startseite von LuxeStyle.
