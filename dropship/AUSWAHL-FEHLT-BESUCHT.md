@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 10:13 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 12:42 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 229 · **33 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 24, teilweise: 5, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 196 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 228 · **32 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 23, teilweise: 5, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 196 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -37,5 +37,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Glättbürste mit Dampf-Sprühfunktion (`glattburste-mit-dampf-spruhfunktion-e765b5`) | 3 | 3 | 15.49–15.49 | 29.90 | UK plug, US plug, EU plug |
 | Elektrischer Gemüseschneider Multifunktional – Schneiden, Reiben & Hobeln (`elektrischer-gemuseschneider-multifunktional-schneiden-reiben-hobeln`) | 2 | 0 | 11.87–12.44 | 74.90 | White with adapter-220V US, Green-USB |
 | Powerbank 10000 mAh mit Digitalanzeige (`powerbank-10000-mah-mit-digitalanzeige-af8566`) | 2 | 2 | 6.1–18.34 | 43.90 | Set, Black |
-| LED Lichtervorhang «Santa Claus» (`led-lichtervorhang-santa-claus-637700`) | 2 | 2 | 4.57–4.57 | 19.90 | Warm White-US-Father Christmas, Warm White-EU-Father Christmas |
 | RGB Computer-Mikrofon für Live-Calls und Gaming (`rgb-computer-mikrofon-fur-live-calls-und-gamin-322368`) | 2 | 2 | 5.79–7.58 | 14.90 | Black-Blu ray, Black-Colorful |
