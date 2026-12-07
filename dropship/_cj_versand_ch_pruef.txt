@@ -16033,3 +16033,6 @@ kausichere-hundeball-637500	2607211022051639100	7	8.10	ok	landeseite
 yoga-rock-mit-taschen-620400	2607211020421621300	16	7.43	ok	landeseite
 wasserdichter-outdoor-jacket-632700	2607220012081635600	16	14.90	ok	landeseite
 resin-dekoration-611300	2607211233581612600	16	8.92	ok	landeseite
+selbstgemachter-armband-kit-625300	2607211229041626400	16	5.32	ok	landeseite
+stofftaschentuchhalter-626000	2607211221451626600	16	8.35	ok	landeseite
+fadenrollenstander-635100	2607211207341636300	16	5.77	ok	landeseite
