@@ -25205,3 +25205,7 @@ gid://shopify/Product/16767444353415	Farbe	gid://shopify/ProductOptionValue/6008
 gid://shopify/Product/16767445467527	Farbe	gid://shopify/ProductOptionValue/60084687700359	Golden	Gold	2026-12-07T06:43Z
 gid://shopify/Product/16767619137927	Farbe	gid://shopify/ProductOptionValue/60085223096711	White-100	Weiss-100	2026-12-07T06:43Z
 gid://shopify/Product/16767619137927	Farbe	gid://shopify/ProductOptionValue/60085223195015	Grey-100	Grau-100	2026-12-07T06:43Z
+gid://shopify/Product/16767619236231	Farbe	gid://shopify/ProductOptionValue/60085226242439	Ink Green	Tintengrün	2026-12-07T06:43Z
+gid://shopify/Product/16767619334535	Farbe	gid://shopify/ProductOptionValue/60085228437895	White-100	Weiss-100	2026-12-07T06:43Z
+gid://shopify/Product/16767619334535	Farbe	gid://shopify/ProductOptionValue/60085228470663	White-110	Weiss-110	2026-12-07T06:43Z
+gid://shopify/Product/16767619334535	Farbe	gid://shopify/ProductOptionValue/60085228503431	White-120	Weiss-120	2026-12-07T06:43Z
