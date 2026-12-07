@@ -15250,3 +15250,10 @@ retro-fischschwanz-kleid-624900	2607161447151625500	16	8.08	ok	landeseite
 seidiges-spitzenkleid-601200	2607161351231601900	16	6.33	ok	landeseite
 sommerkleid-mit-druck-620700	2607161222441621400	16	12.07	ok	landeseite
 lace-rock-schurze-619000	2607161017081619800	16	9.29	ok	landeseite
+elegantes-ruschenkleid-609700	2607160943161600400	16	11.46	ok	landeseite
+elektrische-lunchbox-608300	2607161311441609400	7	24.08	ok	landeseite
+blumenkleid-mit-bauchfreihaltung-629900	2607160930121621400	16	8.08	ok	landeseite
+edelstahltopf-609100	2607151154571609800	16	28.95	ok	landeseite
+fischereischrank-606300	2607160942331607100	16	9.04	ok	landeseite
+ruschen-hemd-635800	2607161648201636500	16	6.96	ok	landeseite
+nachtlicht-aus-holz-und-resin-600200	2607160941041600900	16	15.43	ok	landeseite
