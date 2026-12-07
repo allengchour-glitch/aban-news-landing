@@ -572,3 +572,5 @@ gid://shopify/Product/16767344017799	Weiss
 gid://shopify/Product/16767400903047	Violett
 gid://shopify/Product/16767407456647	Mehrfarbig
 gid://shopify/Product/16767473844615	Schwarz
+gid://shopify/Product/16768256246151	Schwarz
+gid://shopify/Product/16768259391879	Schwarz

@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-07T12:32Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-07T13:32Z
 
-Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 22 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
+Aktive gescannt: 48 · ohne Kategorie: 48 · heute gesetzt: 26 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- stroller-haken-360-mit-velcro-2-stuck-d8124c · Werkzeug & Heimwerken → Hardware > Tools
-- aluminium-gartenwerkzeug-set-023680 · Werkzeug & Heimwerken → Hardware > Tools
-- gartengerate-set-mit-schaufel-kelle-schere-rec-92e160 · Werkzeug & Heimwerken → Hardware > Tools
-- metall-feuerzeug-mit-windschutz-blaue-flamme-698048 · Werkzeug & Heimwerken → Hardware > Tools
-- led-styling-zange-57ccec · Werkzeug & Heimwerken → Hardware > Tools
+- edelstahl-fleischaufschneider-mit-injektor-500c94 · Werkzeug & Heimwerken → Hardware > Tools
+- cmaadu-4-farben-highlighter-lidschatten-rouge-665280 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- aprikosenfarbene-spitze-high-heels-182272 · Damenschuhe → Apparel & Accessories > Shoes
+- handschrauberset-aus-kohlenstoffstahl-602500 · Werkzeug & Heimwerken → Hardware > Tools
+- usb-erwarmtes-schal-605500 · Elektronik → Electronics
 
