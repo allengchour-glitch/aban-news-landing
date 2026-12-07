@@ -135,6 +135,23 @@ def stops_aus_liquid(liquid):
     return [s for s in m.group(1).split(",") if s]
 
 
+def rot_max_aus_liquid(liquid):
+    """Höchstzahl wechselnder Karten der Trend-Reihe (`lx_rot_taken < N` in der Liquid). None = nicht gefunden."""
+    m = re.search(r"lx_rot_taken < (\d+)", liquid or "")
+    return int(m.group(1)) if m else None
+
+
+def grenze_hinweis(n_pins, rot_max, grenze=20):
+    """Shopify: `all_products` kennt höchstens 20 verschiedene Handles je Seite (shopify.dev, Liquid-Objekt all_products). Pins + wechselnde Karten über der Grenze →
+    die Karte über der Grenze erscheint doppelt (GEMESSEN 07.12.2026: 9 Pins + 12 = 21 Handles → 21. Karte = Dublette der 20.). → Text oder ''."""
+    if rot_max is None:
+        return "Höchstzahl der wechselnden Karten in der Liquid nicht lesbar — Grenze von 20 Handles je Seite ungeprüft"
+    if n_pins + rot_max > grenze:
+        return (f"{n_pins} Pins + bis zu {rot_max} wechselnde Karten = {n_pins + rot_max} Handles; Shopify erlaubt für `all_products` nur {grenze} verschiedene je Seite → "
+                f"die {grenze + 1}. Karte der Reihe erscheint als Dublette der {grenze}. (Abhilfe in sections/luxe-edit-home.liquid: Schleife nach {grenze} Abfragen abbrechen)")
+    return ""
+
+
 def karte_gezeigt(p, stops, gepinnt=True):
     """Bildet die Bedingungen der Liquid-Schleife nach. → (ok, Grund). `rueckhol` sperrt Pins NICHT (LX-HERO-PINS-2911)."""
     if p.get("status") != "ACTIVE":
@@ -429,6 +446,9 @@ def messen():
     zeilen, ok = status_liste(gql, handles, stops)
     print("\n".join(zeilen))
     print(f"→ {sum(1 for z in zeilen if '✓' in z)} von {len(handles)} Handles werden als Karte gezeigt")
+    hin = grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
+    if hin:
+        print("⚠️ " + hin)
     best, hs = kandidaten_lesen(gql)
     erg = pruefen_kandidaten(gql, stops, best, hs)
     print(f"\nUhren mit mindestens einer Bestellung: {len(hs)}")
@@ -508,6 +528,9 @@ def pruefen():
     print("\n".join(zeilen))
     platz_ok = len(handles) == 9 and handles[PLATZ] == neu
     print(f"Platz {PLATZ + 1} = {handles[PLATZ] if len(handles) > PLATZ else '—'} → {'✓' if platz_ok else '✗ erwartet ' + neu}; {len(handles)} Handles; alle gezeigt: {'✓' if alle_ok else '✗'}")
+    hin = grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
+    if hin:
+        print("⚠️ Hinweis (ändert den Exit-Code nicht): " + hin)
     return 0 if (alle_ok and platz_ok) else 1
 
 
@@ -716,6 +739,12 @@ def selbsttest(leise=False):
          {"name": "#4", "cancelledAt": None, "test": False, "lineItems": {"nodes": [{"product": {"id": "A"}}, {"product": {"id": "A"}}]}}]
     z = bestell_zaehler(o)
     ok(z == {"A": ["#1", "#4"]}, f"Bestellungen: storniert/Test zählen nicht, gelöschtes Produkt stört nicht, Doppelposition einmal ({z})")
+    # --- 20-Handles-Grenze von all_products
+    ok(rot_max_aus_liquid("{% if lx_rot_taken < 12 and lx_rot_ok != blank %}") == 12 and rot_max_aus_liquid("nichts") is None, "Höchstzahl wechselnder Karten aus der Liquid gelesen")
+    g = grenze_hinweis(9, 12)
+    ok("21 Handles" in g and "20 verschiedene" in g and "21. Karte" in g, f"9 Pins + 12 wechselnde: Hinweis auf die Grenze ({g})")
+    ok(grenze_hinweis(8, 12) == "" and grenze_hinweis(9, 11) == "", "bis 20 Handles kein Hinweis")
+    ok(grenze_hinweis(9, None) != "", "Höchstzahl unbekannt → Hinweis statt Schweigen")
     # --- Liquid
     ok(stops_aus_liquid("{% assign lx_trend_stops = 'a,b-c,rueckhol' | split: ',' %}") == ["a", "b-c", "rueckhol"], "Stopp-Tags aus der Liquid gelesen")
     wirft(lambda: stops_aus_liquid("nichts"), "nicht gefunden", "fehlende Stopp-Liste → Fehler statt Raten")
