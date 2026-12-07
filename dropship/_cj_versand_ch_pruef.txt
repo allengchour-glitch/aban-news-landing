@@ -15923,3 +15923,5 @@ elegantes-samtkleid-mit-v-ausschnitt-627800	2607210553441628500	16	11.61	ok	land
 elegantes-tragerkleid-mit-seitenschlitz-628500	2607210545441629000	16	10.55	ok	landeseite
 elegantes-hemdkleid-mit-seitenschlitz-632400	2607210532381633100	16	9.29	ok	landeseite
 herren-fleecejacke-mit-stehkragen-und-reissver-621500	2607210540271622200	16	14.05	ok	landeseite
+madchen-babyschuhe-mit-weicher-sohle-416960	1735999172836331520	16	9.78	ok	landeseite
+madchen-lederimitat-schuhe-mit-klettverschluss-012928	1728954087363842048	16	9.78	ok	landeseite
