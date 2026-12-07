@@ -2,7 +2,7 @@
 """Baut die Betreiber-Klickliste (HTML-Seite) aus items.json. Aufruf: python3 klickliste_bauen.py items.json ausgabe.html
 
 items.json = {"stand": "06.12.2026 11:30 UTC", "gruppen": [{"titel": "...", "hinweis": "...", "items": [ITEM, ...]}]}
-ITEM = {id, titel, warum, dauer, art: "klick"|"entscheid", schritte: [..], einfuege: [{label, text}], links: [{label, url}],
+ITEM = {id, titel, warum, dauer, art: "klick"|"entscheid"|"info" (info = nur lesen, ohne Haken, zählt nicht), liste: [..] (unnummerierte Punkte), schritte: [..], einfuege: [{label, text}], links: [{label, url}],
         vorschlag: "Text des Standardvorschlags" (nur bei entscheid), antworten: [{wert, label}] (nur bei entscheid), danach: "..."}
 Inline-Auszeichnung in Texten: **fett**, `code`, [Text](https://link)
 DYNAMISCHE KARTE: ein ITEM mit "dynamisch": "index" bekommt Titel, Text und Links aus dem db-Dokument index/heute
@@ -48,6 +48,7 @@ h1{font-family:var(--font-head);font-size:1.7rem;line-height:1.15;margin:0 0 6px
 .karte>summary::-webkit-details-marker{display:none}
 .punkt{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-size:.8rem;line-height:1}
 .karte.fertig .punkt{background:var(--ok);border-color:var(--ok);color:#fff}
+.punkt.info{border-color:var(--muted);color:var(--muted);font-weight:600;font-size:.85rem}
 .kopf{min-width:0;flex:1}
 .kopf strong{display:block;font-weight:600;overflow-wrap:anywhere}
 .kopf small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
@@ -56,6 +57,8 @@ h1{font-family:var(--font-head);font-size:1.7rem;line-height:1.15;margin:0 0 6px
 .inhalt p{margin:0 0 10px}
 .inhalt h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px;font-weight:600}
 ol.schritte{margin:0 0 6px;padding-left:20px}
+ul.liste{margin:0 0 10px;padding-left:20px}
+ul.liste li{margin:0 0 6px}
 ol.schritte li{margin:0 0 8px;padding-left:2px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 a{color:var(--focus);overflow-wrap:anywhere}
@@ -80,7 +83,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   <h1>Klickliste LuxeStyle</h1>
   <p class="stand" id="stand"></p>
   <div class="fortschritt"><div class="balken"><i id="balken"></i></div><b id="zaehler">0 von 0</b></div>
-  <p class="intro">Hier steht nur, was du selbst tun musst; alles andere arbeite ich ab. Tippe einen Punkt an, folge den Schritten und setze danach den Haken. Ich sehe Haken und Antworten und prüfe jeden Punkt selbst nach.</p>
+  <p class="intro">Nur was du selbst tun musst. Der oberste offene Punkt ist schon aufgeklappt: Schritte machen, «Erledigt» tippen, der nächste öffnet sich.</p>
   <div class="fehler" id="dbhinweis" hidden></div>
   <div id="liste"></div>
 </div>
@@ -120,6 +123,7 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
   // ---- Speicher: db (gemeinsam, ich lese mit) oder lokal ----
   function speichern(id, teil){
     var alt = zustand[id] || {};
+    if(teil && teil.done === true) offen[id] = false;
     var neu = {}; for(var k in alt) neu[k] = alt[k]; for(var k2 in teil) neu[k2] = teil[k2];
     neu.at = new Date().toISOString();
     zustand[id] = neu; zeichnen();
@@ -148,30 +152,34 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
     var liste = document.getElementById('liste');
     var scrollY = window.scrollY;
     liste.textContent = '';
-    var fertig = 0, gesamt = 0;
+    var fertig = 0, gesamt = 0, ersteOffen = null;
     D.gruppen.forEach(function(g){
       var sec = el('section', 'gruppe');
       sec.appendChild(el('h2', '', g.titel));
       if(g.hinweis) sec.appendChild(el('p', '', g.hinweis));
       g.items.forEach(function(it0){
         var it = wirksam(it0);
-        gesamt++;
+        var info = it.art === 'info';
+        if(!info) gesamt++;
         var z = zustand[it.id] || {};
-        if(z.done) fertig++;
+        if(z.done && !info) fertig++;
+        var istErste = !ersteOffen && !info && !z.done;
+        if(istErste) ersteOffen = it.id;
         var d = el('details', 'karte' + (z.done ? ' fertig' : ''));
         d.dataset.id = it.id;
-        if(offen[it.id]) d.open = true;
+        if(offen[it.id] === undefined ? istErste : offen[it.id]) d.open = true;
         d.addEventListener('toggle', function(){ offen[it.id] = d.open; });
         var s = el('summary');
-        var punkt = el('span', 'punkt', z.done ? '✓' : ''); s.appendChild(punkt);
+        var punkt = el('span', info ? 'punkt info' : 'punkt', info ? 'i' : (z.done ? '✓' : '')); s.appendChild(punkt);
         var kopf = el('span', 'kopf'); kopf.appendChild(el('strong', '', it.titel));
         var meta = [];
         if(it.dauer) meta.push('ca. ' + it.dauer);
-        meta.push(it.art === 'entscheid' ? 'Entscheid' : 'Klickfolge');
+        meta.push(info ? 'zur Info' : (it.art === 'entscheid' ? 'Entscheid' : 'Klickfolge'));
         if(z.done && z.antwort) meta.push('Antwort: ' + z.antwort);
         kopf.appendChild(el('small', '', meta.join(' · '))); s.appendChild(kopf); d.appendChild(s);
         var inh = el('div', 'inhalt');
         if(it.warum){ var p = el('p'); p.appendChild(inline(it.warum)); inh.appendChild(p); }
+        if(it.liste && it.liste.length){ var ul0 = el('ul', 'liste'); it.liste.forEach(function(t){ var li0 = el('li'); li0.appendChild(inline(t)); ul0.appendChild(li0); }); inh.appendChild(ul0); }
         if(it.vorschlag){ var v = el('div', 'vorschlag'); var vp = el('p'); vp.appendChild(inline('**Mein Vorschlag:** ' + it.vorschlag)); v.appendChild(vp); inh.appendChild(v); }
         if(it.schritte && it.schritte.length){
           inh.appendChild(el('h3', '', 'Schritte'));
@@ -200,7 +208,8 @@ button.gewaehlt{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
         }
         if(it.danach){ inh.appendChild(el('h3', '', 'Danach prüfe ich')); var dp = el('p'); dp.appendChild(inline(it.danach)); inh.appendChild(dp); }
         var fuss = el('div', 'fuss');
-        if(it.art !== 'entscheid'){
+        if(info){ /* Info-Karte: kein Haken */ }
+        else if(it.art !== 'entscheid'){
           var hb = el('button', z.done ? '' : 'haupt', z.done ? 'Wieder öffnen' : 'Erledigt'); hb.type = 'button';
           hb.addEventListener('click', function(){ speichern(it.id, {done: !z.done}); });
           fuss.appendChild(hb);

@@ -17056,3 +17056,7 @@ kindersitz-fur-velos-mit-armlehne-und-schutzbu-628200	2607260650501628900	11	53.
 wasserdichter-atmungsaktiver-schonbezug-613600	2606280701391614300	16	14.37	ok	landeseite
 kuschelige-coral-fleece-decke-614700	2606180947411615400	16	11.92	ok	landeseite
 faux-fur-decke-im-tie-dye-look-627100	2606170200091627800	16	25.12	ok	landeseite
+elegantes-strandkleid-627500	2607260856341628100	16	7.43	ok	landeseite
+sommer-nachtwear-632600	2607260844591633300	16	9.29	ok	landeseite
+leichter-sonnenschutz-cardigan-629900	2607260843321620600	16	8.17	ok	landeseite
+v-ausschnitt-bluse-mit-polka-dots-632600	2607260828401633300	16	7.43	ok	landeseite

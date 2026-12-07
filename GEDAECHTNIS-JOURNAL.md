@@ -62,6 +62,13 @@
 
 
 
+## 🧹 Klickliste vereinfacht (Betreiber «klickliste aktualisieren, machs einfacher für mich», 07.12.2026 ~19:15 UTC): 24 Karten → 7, Version 14
+
+- **Was:** Seite = «Jetzt» (1 Punkt: Meta), «Danach» (4: PR #3371 mergen, Judge.me, ntfy, Kasse), «Bis 14.12.» (Groq «Developer»), «Später» (1 Info-Karte mit Liste: Etsy 22.12., Trustpilot, Stunden-Routine, Kaufmessung, Index (freiwillig), UID, Gemini, Entscheide mit Standard «bleibt wie jetzt», Ruhendes, Pyjama-Pause 09.12., «Sitzung nie archivieren»). Die 24-Karten-Fassung steht im Git-Stand `105b3621ed` (`git show 105b3621ed:dropship/betreiber-seite/items.json`); die Volltexte aller Punkte bleiben in `dropship/BETREIBER-ANLEITUNG-0612.md`.
+- **Bauer (`automation/betreiber_seite/klickliste_bauen.py`):** neue Kartenart `info` (ohne Haken, zählt nicht), Feld `liste`, der oberste offene Punkt klappt von selbst auf, ein erledigter schliesst sich; headless mit Playwright geprüft (0 Seitenfehler, kein Querlauf bei 390 px, nach «Erledigt» öffnet nur die nächste Karte).
+- **Regeln (Skill `betreiber-seite`, Abschnitt C):** höchstens 1 Punkt in «Jetzt», 4 in «Danach», je Karte ≤ 3 Schritte; Entscheide mit «Schweigen = bleibt» nur als Zeile unter «Später»; die tägliche Index-Runde (A) läuft nur noch auf Zuruf.
+- **Lehre:** Ein Betreiber, der «keine Details» will, braucht keine Vollständigkeit auf der Seite, sondern EINEN nächsten Schritt; Vollständigkeit gehört in die Anleitung und in die Erinnerungen der Sitzung.
+
 ## 🔷 Microsoft-Ads: bezahltes Konto G107RP8C verbunden, Uhren-Suchkampagne dort LIVE (Betreiber «microsoft verbunden», 07.12.2026 ~19:05 UTC)
 
 - **Weg (Lehre):** der Opus-Link (Microsoft-OAuth) verbindet die Konten des Logins, mit dem man ZULASSEN tippt. Zweimal (Browser-Standardlogin, dann das private Microsoft-Konto des Betreibers) zeigte die «Alles bereit»-Seite nur 188430232 (= G1203U3V, PENDING, kein Guthaben). Erst der Login mit der Shop-Adresse (an sie gingen Beleg und Autopilot-Verknüpfung) sah **G107RP8C**. Die Lösung stand im Postfach (Zoho, Absender `adctr@microsoft.com`): Beleg 06.12. «Konto G107RP8C, Karte MC 3807, CHF 100, Kunde 254952321» und «Shopify Autopilot fordert Verknüpfung mit Standard-Zugriff für das Manager-Konto J1070073ZA (LuxeStyle)» vom 07.09. → bei Konto-Verwechslungen ZUERST die Microsoft-Mails lesen (Kundennummer im Link `cid=`), dann raten.

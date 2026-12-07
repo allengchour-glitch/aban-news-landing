@@ -1,6 +1,6 @@
 ---
 name: betreiber-seite
-description: Einmal je UTC-Tag (erster Lauf der Verbesserungsrunde nach 05:00 UTC) und immer, wenn der Betreiber Index-Links will, einen Haken oder eine Antwort auf der Seite gegeben hat oder etwas nur er tun kann - die EINE Betreiber-Seite «Klickliste LuxeStyle» (Artifact mit Datenbank) pflegen: Index-Runde des Tages bauen, Haken lesen und nachprüfen, neue Betreiber-Punkte eintragen. Nicht für Aufgaben, die die Sitzung selbst erledigen kann.
+description: Immer wenn der Betreiber Index-Links will, einen Haken oder eine Antwort auf der Seite gegeben hat oder etwas nur er tun kann - die EINE Betreiber-Seite «Klickliste LuxeStyle» (Artifact mit Datenbank) pflegen: Haken lesen und nachprüfen, neue Betreiber-Punkte eintragen, die Seite einfach halten (Jetzt/Danach/Später); Index-Runde nur auf Zuruf. Nicht für Aufgaben, die die Sitzung selbst erledigen kann.
 ---
 
 # Betreiber-Seite pflegen — eine Seite, täglich frisch, keine Details im Chat
@@ -11,7 +11,9 @@ description: Einmal je UTC-Tag (erster Lauf der Verbesserungsrunde nach 05:00 UT
 - **Seite:** https://claude.ai/artifact/CuYactH1zoWnBhLJeajYYe (privat, `db`-Fähigkeit). Daten `dropship/betreiber-seite/items.json`, Bau `automation/betreiber_seite/klickliste_bauen.py`, Erklärung `dropship/betreiber-seite/LIESMICH.md`, Volltext aller offenen Punkte `dropship/BETREIBER-ANLEITUNG-0612.md`.
 - **Datenbank der Seite:** Sammlung `klick` (ein Dokument je Punkt-ID: `{done, antwort, at}`), Sammlung `index` (Dokument `heute`: die Index-Liste des Tages). Lesen/Schreiben mit `ArtifactData` (per ToolSearch laden).
 
-## A. Index-Runde des Tages (einmal je UTC-Tag, ~15 Min., 0 Credits)
+## A. Index-Runde (NUR auf Zuruf des Betreibers, ~15 Min., 0 Credits)
+
+> **Seit 07.12.2026 ~19:15 UTC nicht mehr täglich** (Betreiber «klickliste aktualisieren, machs einfacher für mich»): Die Seite zeigt die Index-Karte nicht mehr; sie steht nur als freiwillige Zeile unter «Später». Die Runde unten läuft nur, wenn er Index-Links verlangt; dann eine Karte mit `"dynamisch": "index"` in «Jetzt» einfügen (Format wie früher) und das Dokument `index/heute` schreiben.
 
 Der Betreiber klickt ~10 Adressen in der Search Console an («Indexierung beantragen» geht nur eingeloggt, ohne Schnittstelle). Du wählst sie.
 
@@ -36,6 +38,8 @@ Der Betreiber klickt ~10 Adressen in der Search Console an («Indexierung beantr
 - Eine Karte, deren Haken die Nachprüfung NICHT besteht, bleibt offen: auf der Karte eine kurze Zeile ergänzen («geprüft … noch nicht»), nie still abhaken.
 
 ## C. Neue Betreiber-Punkte und Aufräumen
+
+**Aufbau der Seite (seit 07.12.2026, EINFACH halten):** Gruppen «Jetzt» (genau EIN Punkt, der dringendste), «Danach» (höchstens 4 kurze Klicks), «Bis <Datum>» (nur Punkte mit echter Frist) und «Später» (EINE Info-Karte `"art": "info"` mit `"liste": [...]`, je Punkt eine Zeile, ohne Haken). Je Karte höchstens 3 Schritte, Sätze kurz, Adressen als `einfuege`-Block (Kopieren-Knopf), kein Fachwort ohne Not. Der oberste offene Punkt klappt von selbst auf, ein erledigter schliesst sich. Ein neuer Betreiber-Punkt kommt zuerst als Zeile unter «Später»; er rückt nach «Danach»/«Jetzt», wenn er dran ist. Entscheide, bei denen «Schweigen = bleibt wie jetzt» gilt, stehen NUR in der Später-Liste, nie als eigene Karte. Beim Entfernen erledigter Karten nichts still streichen, was der Betreiber nicht abgehakt hat: es wandert in die Später-Liste.
 
 - Entsteht ein Punkt, den nur der Betreiber tun kann (Login, Klick, Zahlung, Entscheid): Karte in `items.json` mit **Titel (kurz), «warum» (1–2 Sätze), Dauer, Schritte (Link/Menüpfad), Einfüge-Text, «danach»**. Gruppen: «Heute» (nach Nutzen sortiert, höchstens ~9), «Diese Woche», «Später» (eine Sammelkarte).
 - Erledigte und nachgeprüfte Karten aus `items.json` nehmen. Dann: `python3 automation/betreiber_seite/klickliste_bauen.py dropship/betreiber-seite/items.json /tmp/klickliste.html` und mit dem Artifact-Werkzeug **dieselbe Datei erneut veröffentlichen** (`url` der Seite, wenn die Datei aus einer anderen Sitzung stammt; `capabilities` nicht ändern — `{"db":{}}` bleibt).
