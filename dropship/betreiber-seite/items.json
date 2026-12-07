@@ -1,9 +1,92 @@
 {
- "stand": "07.12.2026 06:15 UTC",
+ "stand": "07.12.2026 10:10 UTC",
  "gruppen": [
   {
    "titel": "Heute",
-   "hinweis": "Nach Nutzen sortiert. Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
+   "hinweis": "Die drei Schritte mit dem grössten Kundennutzen, ehrlich eingeordnet: zusammen höchstens etwa ein halber Kunde pro Woche, der Verkehr ist der Engpass. Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
+   "items": [
+    {
+     "id": "uhren_gebot",
+     "titel": "Google-Uhren-Test: Gebot anheben oder beenden",
+     "warum": "Der Test steht nach 35 Stunden bei **26 Impressionen, 0 Klicks und CHF 0** Ausgaben: Das Gebot von CHF 0.30 gewinnt kaum Auktionen (die Pyjama-Kampagne zahlt 0.50 und verliert trotzdem über die Hälfte). So sagt der Test nichts. Das ist die offene Entscheidung vom 05.12., keine neue Idee.",
+     "dauer": "1 Min.",
+     "art": "entscheid",
+     "vorschlag": "Ja: Gebot auf CHF 0.55 anheben. Budget CHF 5 pro Tag, höchstens CHF 70 gesamt, Stopp bei CHF 30 ohne Warenkorb und das Ende am 19.12. bleiben. Ehrlich gerechnet sind das bis zum 19.12. nur 4 bis 15 Klicks (rund CHF 2 bis 8). Ein Kauf wäre Glück; es geht um einen ersten Messwert. Bis Sa 12.12. sollen es mindestens 100 Impressionen und 3 Klicks sein, sonst pausiere ich die Kampagne.",
+     "schritte": [
+      "Unten eine Antwort antippen. Mehr ist nicht zu tun; die Sitzung ändert das Gebot und liest es zurück.",
+      "Die Pyjama-Kampagne pausiere ich wie am 05.12. beschlossen am Mi 09.12. (bis 06.12. CHF 16.84 ausgegeben, 0 Käufe). Sie bleibt, wenn du «Pyjama bleibt» in den Chat schreibst."
+     ],
+     "antworten": [
+      {
+       "wert": "ja",
+       "label": "Uhren 0.55 ja"
+      },
+      {
+       "wert": "aus",
+       "label": "Uhren aus (Test beenden)"
+      },
+      {
+       "wert": "spaeter",
+       "label": "Später"
+      }
+     ],
+     "danach": "Sitzung: Kampagne «Uhren-Test 1205» (24606001564) per Opus Growth zurücklesen (Gebot 0.55, Budget 5.00, ENABLED), Nachmessung 09.12. und Sa 12.12. (Klicktor: mindestens 100 Impressionen und 3 Klicks, sonst pausieren); bei «aus» pausieren und zurücklesen."
+    },
+    {
+     "id": "autopilot_screenshot",
+     "titel": "Shop-Autopilot: Region «Schweiz» und Screenshot der ganzen Seite",
+     "warum": "Der Autopilot zahlt nur pro Kunde (bisher 6 Kunden für CHF 41.91) und ist der einzige Kanal, der je Kunde statt je Klick abrechnet. Seit dem 01.12. kam kein Kunde mehr; bei etwa 1.4 Kunden pro Woche ist das noch kein Beweis. Die Admin-API zeigt mir seinen Stand nicht: ohne deinen Screenshot kann ich am 09.12. nichts messen und nicht sehen, ob er ungefragt Rabatte oder Mails startet.",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "schritte": [
+      "https://admin.shopify.com/store/au3j0y-hq öffnen → linkes Menü «Growth» → «Autopilot».",
+      "Steht bei den Regionen «Alle Regionen»: «Bearbeiten» → **Schweiz** (Liechtenstein dazu, falls wählbar) → «Speichern». Steht dort schon «Schweiz», nichts ändern.",
+      "CAC (12) und Ziel-ROAS (3) **nicht ändern** und den Vorschlag «CAC 16» **nicht annehmen**: bei 16 verliert jeder Kunde im Schnitt rund CHF 1.80, bei 14 bleibt er bei null.",
+      "In «Pending actions» nichts blind genehmigen, die SEO-Aktion («Produkt-SEO verbessern») nicht. Steht dort eine Autonomie-Stufe wie «Volle Autonomie», lieber die Stufe wählen, bei der du Mails und Rabatte vorher freigibst.",
+      "Einen Screenshot der ganzen Seite (Guardrails, Pending actions, Aktivität, Budget) schicken."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Autopilot angeschaut am <TT.MM.>: Region = <Schweiz / Alle Regionen>, Screenshot folgt"
+      }
+     ],
+     "links": [
+      {
+       "label": "Shopify-Admin",
+       "url": "https://admin.shopify.com/store/au3j0y-hq"
+      }
+     ],
+     "danach": "Screenshot der ganzen Seite (die Admin-API liest den Autopiloten nicht); 09.12. Nachmessung Kanal «Shop» (ShopifyQL shop_campaign_insights), 14.12. Zwischenstand, 21.12. Entscheid. Gezählt werden nur behaltene Kunden seit der Änderung und die Ausgabe je Kunde; wegen 0 oder 1 Kunde steigt das CAC nicht. In jeder Runde neue Rabattcodes und Shop-Kanal-Bestellungen mit Rabatt prüfen; bei Rabatt über 15 % oder einer nicht bestellten Mailtaktik melde ich «Pause activities»."
+    },
+    {
+     "id": "meta_identitaet",
+     "titel": "Meta: Identitätsprüfung des Werbekontos",
+     "warum": "Ohne die Prüfung liefert keine Meta-Anzeige aus (Werbetest CHF 100, **Konto 1009159934884793**, Zeitzone Berlin; es gibt ein zweites Konto gleichen Namens, 2753403131698821, das nicht gemeint ist). Bitte bis **Mi 09.12.** bestätigen; ohne Freischaltung bis Fr 11.12. beende ich den Test. Es ist eine erste Messung kalten Verkehrs, kein Kundenhebel: Erfolgsmass sind Sitzungen und Warenkörbe je Franken.",
+     "dauer": "10 Min.",
+     "art": "klick",
+     "schritte": [
+      "Am Handy im Browser mit dem Facebook-Login anmelden, dem das Werbekonto «Luxestyle.ch» (1009159934884793) gehört, dann öffnen: https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio . Erwartet: Seite «Autorisierungen und Verifizierungen». Wirkt sie abgeschnitten: Browser-Menü «Desktop-Website» oder PC nehmen (Meta verlangt die Verifizierung teils am Computer).",
+      "Das Werbekonto «Luxestyle.ch» wählen und den Status lesen: «Wird überprüft», «Verifizierung erfolgreich», «Weitere Informationen erforderlich», «Verifizierung nicht erfolgreich» oder nur die Schaltfläche «Verifizierung starten».",
+      "«Wird überprüft»: nichts tun, nichts nochmals einreichen. Meta aktualisiert normalerweise innerhalb von 2 Werktagen (spätestens Di 08.12.). Weiter mit Schritt 6.",
+      "Nur «Verifizierung starten»: antippen, «Dich selbst verifizieren» wählen (Einzelunternehmen ohne Handelsregister = Person), Land «Schweiz», Ausweisart wählen, Ausweisfoto hochladen, «Senden». Name/Adresse müssen genau zum Ausweis passen. Captcha oder Code per SMS/Anruf ausführen, falls verlangt. «Eine Organisation verifizieren» nur, wenn Firmenunterlagen vorliegen.",
+      "«Weitere Informationen erforderlich» oder «nicht erfolgreich»: die Erklärung im Status lesen, das Problem beheben (meist Name/Adresse passen nicht zum Ausweis, Foto unleserlich) und neu einreichen; dieselben Angaben unverändert nochmals zu senden ändert meist nichts. Hilfe: https://www.facebook.com/business/help/1002318563746662/",
+      "Der Sitzung schreiben: «Meta verifiziert» (Status «Verifizierung erfolgreich») oder den Status-Wortlaut mit Einreichdatum bzw. Screenshot. Die Sitzung macht dann genau einen Anzeigen-Versuch.",
+      "Alternativer Einstieg nur am Computer: Werbeanzeigenmanager -> Werbeeinstellungen -> «Verifizierungen und Werbetransparenz»: https://adsmanager.facebook.com/adsmanager/manage/advertising_settings/beneficiary_payer"
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Meta verifiziert   (oder: Meta Status: <Wortlaut>, eingereicht am <TT.MM.>)"
+      }
+     ],
+     "danach": "Betreiber-Wort oder Status-Screenshot; danach list_meta_ads zeigt in Gruppe 120254915757720202 die neue Anzeige (nach dem Einschalten ACTIVE), preview_meta_ad rendert sie, meta_campaign_insights (heute) zeigt nach 2-3 h Impressionen > 0, …"
+    }
+   ]
+  },
+  {
+   "titel": "Diese Woche",
+   "hinweis": "Wichtig, aber nicht eilig.",
    "items": [
     {
      "id": "pr3371_bankdaten",
@@ -18,6 +101,58 @@
      ],
      "einfuege": [],
      "danach": "Sitzung: gh api repos/allengchour-glitch/aban-news-landing/pulls/3371 zeigt merged true; die zwei Prüfbefehle aus dropship/alle-aufgaben-0612/bankdaten_public_main/vorher.txt liefern auf origin/main 0 Treffer; COWORK-BEFEHL.md Punkt C wird als erledigt markiert; die Wache «oeffentliche-iban» (zweites Gehirn) meldet täglich NEU, bis origin/main sauber ist, und danach nichts mehr."
+    },
+    {
+     "id": "microsoft_konto",
+     "titel": "Microsoft Ads: das bezahlte Konto G107RP8C verbinden",
+     "warum": "Die CHF 100 vom 06.12. liegen auf dem Konto **G107RP8C**. Unsere zwei Uhren-Kampagnen stehen im Konto G1203U3V ohne Guthaben (Status «Pending») und liefern deshalb nicht aus. Nichts nachladen.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Den Microsoft-Link aus dem Chat vom 07.12. öffnen (gilt nur einmal; ist er abgelaufen, der Sitzung «neuer Microsoft-Link» schreiben).",
+      "Mit dem Login anmelden, mit dem du auf ads.microsoft.com arbeitest (laut Journal vom 26.11. das Google-Konto), und das Konto «LuxeStyle» **G107RP8C** zulassen.",
+      "Der Sitzung «Microsoft verbunden» schreiben."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Microsoft verbunden"
+      }
+     ],
+     "danach": "list_microsoft_accounts (all_accessible) zeigt G107RP8C; die Sitzung legt die zwei Uhren-Kampagnen dort neu an (pausiert, zurücklesen, einschalten) und pausiert die in G1203U3V; Messung Sa 12.12."
+    },
+    {
+     "id": "ntfy_abo",
+     "titel": "Handy-Push für Bestellungen: ntfy abonnieren",
+     "warum": "Der Bestell-Push fehlte seit dem 24.10. (der alte Server ist tot). Mit dem neuen Thema kommt jede Bestellung mit Betrag und Zahlweg sofort aufs Handy.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "App «ntfy» installieren (App Store oder Google Play).",
+      "«+» → «Thema abonnieren» → das Thema aus dem Chat vom 07.12. eintragen (steht bewusst nicht hier, das Repo ist öffentlich); der Server «ntfy.sh» bleibt.",
+      "Benachrichtigungen erlauben. Thema verloren: der Sitzung «ntfy-Thema» schreiben."
+     ],
+     "einfuege": [],
+     "danach": "Die Ampelzeile «PUSH-KANAL» meldet «ok»; die nächste Bestellung zeigt ihren Zahl-Push auf dem Handy."
+    },
+    {
+     "id": "trustpilot_adresse",
+     "titel": "Trustpilot: Einladungs-Adresse erneuern",
+     "warum": "Die Adresse, über die Trustpilot Bewertungseinladungen verschickt, stand 11 Tage in einer öffentlichen Datei. Sie ist dort jetzt entfernt, aber in der Git-Geschichte lesbar. Wer sie kennt, könnte Einladungen in deinem Namen auslösen und dein Monatskontingent (50) verbrauchen.",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "schritte": [
+      "Trustpilot Business öffnen → Einladungen → «Automatischer Feedback-Dienst» (Einladung per BCC) und dort eine **neue** Adresse erzeugen, falls die Seite das anbietet.",
+      "Die neue Adresse **nicht** ins Repo oder in eine Datei schreiben, nur der Sitzung im Chat geben. Gibt es keinen Knopf zum Erneuern: der Sitzung «Trustpilot Adresse» schreiben, dann suchen wir den Weg (z. B. Trustpilot-Support).",
+      "Die Sitzung trägt sie im Klaviyo-Flow «Review Request T+28d» ein und liest sie zurück."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen",
+       "text": "Trustpilot neue Adresse: <Adresse>"
+      }
+     ],
+     "danach": "Klaviyo: get_flow_action der Mail-Aktion zeigt die neue BCC-Adresse; die alte steht nirgends mehr im Repo (git grep)."
     },
     {
      "id": "groq_developer",
@@ -130,29 +265,6 @@
      "dynamisch": "index"
     },
     {
-     "id": "meta_identitaet",
-     "titel": "Meta: Identitätsprüfung des Werbekontos",
-     "warum": "Ohne sie liefert keine Meta-Anzeige aus (Werbetest CHF 100, Konto 1009159934884793).",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am Handy im Browser mit dem Facebook-Login anmelden, dem das Werbekonto «Luxestyle.ch» (1009159934884793) gehört, dann öffnen: https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio . Erwartet: Seite «Autorisierungen und Verifizierungen». Wirkt sie abgeschnitten: Browser-Menü «Desktop-Website» oder PC nehmen (Meta verlangt die Verifizierung teils am Computer).",
-      "Das Werbekonto «Luxestyle.ch» wählen und den Status lesen: «Wird überprüft», «Verifizierung erfolgreich», «Weitere Informationen erforderlich», «Verifizierung nicht erfolgreich» oder nur die Schaltfläche «Verifizierung starten».",
-      "«Wird überprüft»: nichts tun, nichts nochmals einreichen. Meta aktualisiert normalerweise innerhalb von 2 Werktagen (spätestens Di 08.12.). Weiter mit Schritt 6.",
-      "Nur «Verifizierung starten»: antippen, «Dich selbst verifizieren» wählen (Einzelunternehmen ohne Handelsregister = Person), Land «Schweiz», Ausweisart wählen, Ausweisfoto hochladen, «Senden». Name/Adresse müssen genau zum Ausweis passen. Captcha oder Code per SMS/Anruf ausführen, falls verlangt. «Eine Organisation verifizieren» nur, wenn Firmenunterlagen vorliegen.",
-      "«Weitere Informationen erforderlich» oder «nicht erfolgreich»: die Erklärung im Status lesen, das Problem beheben (meist Name/Adresse passen nicht zum Ausweis, Foto unleserlich) und neu einreichen; dieselben Angaben unverändert nochmals zu senden ändert meist nichts. Hilfe: https://www.facebook.com/business/help/1002318563746662/",
-      "Der Sitzung schreiben: «Meta verifiziert» (Status «Verifizierung erfolgreich») oder den Status-Wortlaut mit Einreichdatum bzw. Screenshot. Die Sitzung macht dann genau einen Anzeigen-Versuch.",
-      "Alternativer Einstieg nur am Computer: Werbeanzeigenmanager -> Werbeeinstellungen -> «Verifizierungen und Werbetransparenz»: https://adsmanager.facebook.com/adsmanager/manage/advertising_settings/beneficiary_payer"
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Meta verifiziert   (oder: Meta Status: <Wortlaut>, eingereicht am <TT.MM.>)"
-      }
-     ],
-     "danach": "Betreiber-Wort oder Status-Screenshot; danach list_meta_ads zeigt in Gruppe 120254915757720202 die neue Anzeige (nach dem Einschalten ACTIVE), preview_meta_ad rendert sie, meta_campaign_insights (heute) zeigt nach 2-3 h Impressionen > 0, …"
-    },
-    {
      "id": "keepalive_routine",
      "titel": "Stunden-Routine wieder einschalten",
      "warum": "Steht seit 26.10. auf AUS; sie startet tote Prozesse nach einem Neustart.",
@@ -211,13 +323,7 @@
       }
      ],
      "danach": "Sitzung: OpenSEO inspect_urls nach 1–3 Tagen für dieselben 4 URLs (coverageState wechselt von «Gefunden – zurzeit nicht indexiert»/«URL ist Google nicht bekannt» auf indexiert); die 4 URLs werden in dropship/_gsc_index_angefragt.tsv eingetragen; Erinnerung …"
-    }
-   ]
-  },
-  {
-   "titel": "Diese Woche",
-   "hinweis": "Wichtig, aber nicht eilig.",
-   "items": [
+    },
     {
      "id": "fragen_0712",
      "titel": "Vier Ja/Nein-Fragen aus der Aufräum-Runde",
@@ -260,46 +366,6 @@
       }
      ],
      "danach": "Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf Antwort der Ausgleichskasse bzw. UID-Brief; Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID»."
-    },
-    {
-     "id": "autopilot_region_schweiz",
-     "titel": "Shop-Autopilot: Region auf «Schweiz» stellen",
-     "warum": "Steht auf «Alle Regionen»; Messung am 09.12.",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "schritte": [
-      "https://admin.shopify.com/store/au3j0y-hq öffnen -> linkes Menü «Growth» -> «Autopilot».",
-      "Abschnitt «Guardrails»: Zeile Regionen (Target regions) lesen.",
-      "Steht «Alle Regionen»: «Edit» -> «Schweiz» (Liechtenstein dazu, falls wählbar) -> «Save». Erwartet: die Zeile zeigt danach «Schweiz». Steht schon «Schweiz»: nichts ändern.",
-      "Screenshot der Guardrails-Zeile an die Sitzung."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Autopilot Region = <Schweiz / Schweiz + Liechtenstein / Alle Regionen>"
-      }
-     ],
-     "danach": "Betreiber-Screenshot der Guardrails (Admin-API liefert den Autopiloten nicht); 09.12. Nachmessung Kanal «Shop»."
-    },
-    {
-     "id": "autopilot_region_cac",
-     "titel": "Shop-Autopilot: CAC-Vorschlag beantworten",
-     "warum": "Vorschlag 12 → 16 (Zielbestellwert 35) wartet auf Antwort.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur nach einem Ja: https://admin.shopify.com/store/au3j0y-hq öffnen -> «Growth» -> «Autopilot».",
-      "Abschnitt «Guardrails» -> «Edit».",
-      "CAC von 12.00 auf 16.00 und Ziel-ROAS von 3x auf 2.2 setzen (hat die Seite ein Feld für den Zielbestellwert: 35), «Save». Erwartet: die Zeile zeigt die neuen Werte; laufende Kampagnen bleiben, neue Taktiken nutzen sie.",
-      "Screenshot der Guardrails an die Sitzung; die Sitzung wendet die Stopp-Regel bei der Nachmessung an."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Autopilot gesetzt am <TT.MM.>: CAC = 16.00, Ziel-ROAS = 2.2"
-      }
-     ],
-     "danach": "Screenshot der Guardrails; 3 und 7 Tage später ShopifyQL sales_channel «Shop» (Bestellungen, Umsatz) und Ausgaben/ROAS aus dem Autopilot-Screenshot; Stopp-Regel anwenden."
     },
     {
      "id": "gemini_key",
@@ -360,28 +426,6 @@
      ],
      "einfuege": [],
      "danach": "Nach dem Lauf liest die Sitzung PREIS-AUSREISSER.md neu (aktive Treffer sinken von 37 auf höchstens 7), zählt productsCount(query: tag:ek-deckel-0612 AND status:draft) = 30 und liest 5 Stichproben zurück (Status DRAFT, Tag gesetzt, Ledger-Eintrag)."
-    },
-    {
-     "id": "microsoft_pending",
-     "titel": "Microsoft-Ads-Konto steht auf «Pending»",
-     "warum": "CHF 100 einbezahlt, Kampagnen laufen noch nicht; Messung 12.12.",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am PC (am Handy: Browser-Menü «Desktop-Website») https://ads.microsoft.com öffnen, mit dem Microsoft-Login des Werbekontos anmelden, oben im Konto-Wähler «LuxeStyle» (G1203U3V) wählen. Erwartet: Startseite mit einem Hinweisbanner zum Kontostatus; Wortlaut notieren oder Screenshot.",
-      "Linkes Menü: auf «Billing» zeigen und «Payment methods» wählen. Erwartet: mindestens eine Zahlungsmethode mit Markierung «Primary». Fehlt jede: «Add card» -> Land der Rechnungsadresse -> Kartennummer, Ablaufdatum, Sicherheitscode, Name, Adresse -> «Save» (erste Karte wird automatisch primär).",
-      "Im Menü «Billing» die Seite mit Guthaben/Zahlungsverlauf öffnen (je nach Ansicht «Billing summary», «Payment history» oder «Add funds»): Sind die CHF 100 verbucht oder noch unterwegs? Zahlart und Datum notieren.",
-      "Sind Zahlungsmethode und Guthaben in Ordnung und das Konto bleibt über 10 Minuten danach «Pending»: Microsoft-Support kontaktieren (Hilfe-Symbol «?» oben rechts, oder https://go.microsoft.com/fwlink?LinkId=398371) und schreiben: Account G1203U3V (customer 254980113) stays Pending although payment method and CHF 100 funds are in place, please activate.",
-      "Optional: linkes Menü «Settings» -> «Account verifications»: steht dort «Not verified» oder «Action required» (nur bei ausgewählten Werbetreibenden vorhanden), dem Hinweis folgen und den Wortlaut melden.",
-      "Der Sitzung die Ergebnisse von Schritt 1-3 schreiben (Text unten ausfüllen)."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Microsoft Konto G1203U3V: Banner = <Wortlaut>; Zahlungsmethode = <Karte / PayPal / Überweisung / keine>; Einzahlung CHF 100 am <TT.MM.> = <verbucht / unterwegs / nicht sichtbar>; Status jetzt = <Pending / Active>"
-      }
-     ],
-     "danach": "list_microsoft_accounts zeigt status ACTIVE (lifecycle Active); 1-2 h später microsoft_performance_report (heute) mit Zeilen > 0; Shopify-Messung Sa 12.12. und Sa 19.12. (Task 101)."
     },
     {
      "id": "tiktok_neukonto_vertrag",

@@ -16054,3 +16054,6 @@ herren-langarmshirt-slim-fit-casual-633200	2607211757101633900	16	9.10	ok	landes
 schmuckring-mit-totenkopf-616100	2607211150381616800	16	5.12	ok	landeseite
 vintager-ring-639400	2607211122511630100	16	4.50	ok	landeseite
 samtkleid-mit-schleife-und-hohem-kragen-635700	2607220139231636400	16	11.64	ok	landeseite
+sequins-bodycon-kleid-612900	2607220020051613900	16	11.16	ok	landeseite
+pailletten-kleid-mit-neckholder-und-quasten-636900	2607211419261637500	16	10.09	ok	landeseite
+armelloses-v-neck-maxikleid-fur-damen-615600	2607211340151616200	16	10.32	ok	landeseite
