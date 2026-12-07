@@ -1415,5 +1415,57 @@
    "velolichter-ruecklichter",
    "velolichter-usb"
   ]
+ },
+ "basis_07_12": {
+  "stand": "2026-12-07 ~19:00 UTC, vor dem ersten Schreiben",
+  "fenster_bis": "2026-12-07",
+  "behandelt_alle_21T": {
+   "kollektionen": 80,
+   "sitzungen": 15,
+   "warenkoerbe": 0,
+   "kollektionen_mit_besuch": 13
+  },
+  "kontrolle_alle_21T": {
+   "kollektionen": 86,
+   "sitzungen": 14,
+   "warenkoerbe": 1,
+   "kollektionen_mit_besuch": 11
+  },
+  "behandelt_chatgpt_21T": {
+   "kollektionen": 80,
+   "sitzungen": 11,
+   "warenkoerbe": 0,
+   "kollektionen_mit_besuch": 10
+  },
+  "kontrolle_chatgpt_21T": {
+   "kollektionen": 86,
+   "sitzungen": 10,
+   "warenkoerbe": 1,
+   "kollektionen_mit_besuch": 9
+  },
+  "behandelt_alle_60T": {
+   "kollektionen": 80,
+   "sitzungen": 30,
+   "warenkoerbe": 0,
+   "kollektionen_mit_besuch": 23
+  },
+  "kontrolle_alle_60T": {
+   "kollektionen": 86,
+   "sitzungen": 30,
+   "warenkoerbe": 1,
+   "kollektionen_mit_besuch": 23
+  },
+  "behandelt_chatgpt_60T": {
+   "kollektionen": 80,
+   "sitzungen": 19,
+   "warenkoerbe": 0,
+   "kollektionen_mit_besuch": 15
+  },
+  "kontrolle_chatgpt_60T": {
+   "kollektionen": 86,
+   "sitzungen": 18,
+   "warenkoerbe": 1,
+   "kollektionen_mit_besuch": 16
+  }
  }
 }
