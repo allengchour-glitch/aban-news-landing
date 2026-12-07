@@ -540,6 +540,24 @@ def selbsttest():
         ok(verlauf_lesen(p) == [("2026-12-06", 2968, 2153), ("2026-12-07", 2988, 2131)] and open(p, encoding="utf-8").read().count("\n2026-12-07\t") == 1,
            "Datei-Weg: anlegen, fortschreiben, derselbe Tag ersetzt — eine Zeile je Tag")
         ok(not [f for f in os.listdir(td) if f.startswith(".vorn_")] and verlauf_lesen(os.path.join(td, "fehlt.tsv")) == [], "atomar (kein Zwischenfile bleibt liegen); fehlende Datei = leerer Verlauf")
+        vor_a, ersetzen = open(p, "rb").read(), os.replace
+
+        def scheitert(*_a, **_k):
+            raise OSError("Probe: Ersetzen scheitert")
+        os.replace = scheitert
+        try:
+            try:
+                verlauf_schreiben(p, "2026-12-08", 2990, 2110, 880)
+            except OSError:
+                pass
+        finally:
+            os.replace = ersetzen
+        ok(open(p, "rb").read() == vor_a and not [f for f in os.listdir(td) if f.startswith(".vorn_")],
+           "atomar: scheitert das Ersetzen, bleibt die alte Datei unverändert und kein Zwischenfile liegt herum (kein halb geschriebener Verlauf)")
+    ok(_tag("2026-12-07") == D(2026, 12, 7) and _tag("20261207") is None and _tag("2026-12-07x") is None and _tag("2026-13-01") is None and _tag("") is None and _tag(None) is None,
+       "Datum nur als JJJJ-MM-TT (20261207, Zusätze, Monat 13, leer, None → None)")
+    ok(_ganz("12") == 12 and _ganz(" 7 ") == 7 and _ganz(3.0) == 3 and _ganz("") is None and _ganz(None) is None and _ganz("1.5") is None and _ganz(True) is None and _ganz(float("nan")) is None,
+       "Zahl aus einem Verlaufsfeld: leer, None, Buchstaben, Dezimal-Text, Wahrheitswert, NaN → None")
     print("Schalter und Pfad:")
     ok(not schreiben_erlaubt({}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "0"}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": ""}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "true"})
        and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "2"}) and schreiben_erlaubt({"VERLAUF_SCHREIBEN": "1"}), "geschrieben wird NUR bei VERLAUF_SCHREIBEN=1 (nicht gesetzt, 0, leer, true, 2 → nein)")
@@ -595,6 +613,46 @@ MUTATIONEN = [
     ("Kollektionsseiten zählen als Produkt", 'PRODUKT_RE = re.compile(r"/products/([^/?#]+)")', 'PRODUKT_RE = re.compile(r"/(?:products|collections)/([^/?#]+)")'),
     ("GSC-Zeilen desselben Handles werden nicht addiert", "a[0] += int(r.get(\"impressions\") or 0)\n        a[1] += int(r.get(\"clicks\") or 0)", "a[0] = int(r.get(\"impressions\") or 0)\n        a[1] = int(r.get(\"clicks\") or 0)"),
     ("Fremdprodukte in Bestellungen zählen", "if h in uhren:\n                n[h]", "if True:\n                n[h]"),
+    # ---- Tempo-Wächter (07.12.2026): je Schutzbedingung der neuen Funktionen mindestens ein Mutant
+    ("Tempo: Vorzeichen der Steigung gedreht", "pro_tag = (alt[1] - ohne) / alt[0] if alt else None", "pro_tag = (ohne - alt[1]) / alt[0] if alt else None"),
+    ("Tempo: nötig = Überschuss durch (Resttage + 1)", "noetig = ueberschuss / rest\n", "noetig = ueberschuss / (rest + 1)\n"),
+    ("Tempo: nötig = Überschuss MAL Resttage", "noetig = ueberschuss / rest\n", "noetig = ueberschuss * rest\n"),
+    ("Tempo: Gleichstand mit dem nötigen Tempo gilt als zu langsam", "elif pro_tag >= noetig:", "elif pro_tag > noetig:"),
+    ("Tempo: Schwelle im_plan/zu_langsam umgedreht", "elif pro_tag >= noetig:", "elif pro_tag <= noetig:"),
+    ("Tempo: Fenster schliesst den 7. Tag aus", "if 1 <= alter <= TEMPO_FENSTER and", "if 1 <= alter < TEMPO_FENSTER and"),
+    ("Tempo: Fenster 8 statt 7 Tage", "TEMPO_FENSTER = 7              #", "TEMPO_FENSTER = 8              #"),
+    ("Tempo: Fenster nur 3 Tage", "TEMPO_FENSTER = 7              #", "TEMPO_FENSTER = 3              #"),
+    ("Tempo: jüngster statt ältester Messpunkt", "(alt is None or alter > alt[0])", "(alt is None or alter < alt[0])"),
+    ("Tempo: ein Eintrag von heute zählt als Messpunkt", "if 1 <= alter <= TEMPO_FENSTER and", "if 0 <= alter <= TEMPO_FENSTER and"),
+    ("Tempo: Einträge aus der Zukunft zählen", "if 1 <= alter <= TEMPO_FENSTER and", "if alter <= TEMPO_FENSTER and"),
+    ("Tempo: Gleichstand mit dem Ziel gilt nicht als erreicht", "if ueberschuss <= 0:", "if ueberschuss < 0:"),
+    ("Tempo: am Ziel-Tag selbst wird noch durch 0 Resttage geteilt", "elif rest <= 0:\n        status", "elif rest < 0:\n        status"),
+    ("Tempo: Stillstand (±0) gilt als Fortschritt", "elif pro_tag <= 0:", "elif pro_tag < 0:"),
+    ("Tempo: Prognose rundet ab statt auf", "math.ceil(ueberschuss / pro_tag)", "math.floor(ueberschuss / pro_tag)"),
+    ("Tempo: leeres «ohne» im Verlauf wird nicht übersprungen", "if d is None or o is None:\n            continue", "if d is None:\n            continue"),
+    ("Tempo: Zielzahl aus «ohne» statt «gesamt»", "ueberschuss = ohne - ziel_prozent * gesamt / 100.0", "ueberschuss = ohne - ziel_prozent * ohne / 100.0"),
+    ("Datum: auch andere ISO-Formen (20261207) gelten", 'if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):\n        return None', "if False:\n        return None"),
+    ("Zahl: ein Wahrheitswert zählt als 1", "    if isinstance(x, bool):\n        return None\n", "    if False:\n        return None\n"),
+    ("Warnzeile: kein_fortschritt ohne ⚠️", 'if t["status"] in ("zu_langsam", "kein_fortschritt"):', 'if t["status"] in ("zu_langsam",):'),
+    ("Warnzeile: zu_langsam ohne ⚠️", 'if t["status"] in ("zu_langsam", "kein_fortschritt"):', 'if t["status"] in ("kein_fortschritt",):'),
+    ("Warnzeile: ohne Handlungshinweis", '+ " — " + TEMPO_HINWEIS', '+ ""'),
+    ("Warnzeile: Präfix ohne ⚠️", 'TEMPO_WARN = "⚠️ TEMPO: "', 'TEMPO_WARN = "TEMPO: "'),
+    ("Verlauf lesen: leeres «ohne» wird mitgenommen", "or _ganz(f[2]) is None:\n            continue\n        aus.append", "or False:\n            continue\n        aus.append"),
+    ("Verlauf lesen: Kurzzeile (< 3 Felder) bricht das Lesen", "if len(f) < 3 or _tag(f[0]) is None or _ganz(f[2]) is None:", "if _tag(f[0]) is None or _ganz(f[2]) is None:"),
+    ("Verlauf schreiben: derselbe Tag ersetzt nicht", "    daten[datum] = neue_zeile\n", "    daten.setdefault(datum, neue_zeile)\n"),
+    ("Verlauf schreiben: nicht nach Datum sortiert", "[daten[k] for k in sorted(daten)]", "[daten[k] for k in daten]"),
+    ("Verlauf schreiben: Kopf steht doppelt", "            if z.strip() != VERLAUF_KOPF:\n                kopf.append(z)", "            kopf.append(z)"),
+    ("Verlauf schreiben: fremde Kommentare werden gestrichen", "                kopf.append(z)\n            continue", "                pass\n            continue"),
+    ("Verlauf schreiben: unlesbare Zeilen werden still gestrichen", "            fremd.append(z)\n", "            pass\n"),
+    ("Verlauf schreiben: nicht atomar (direkt in die Datei)", "schreiben_atomar(pfad, verlauf_text(alt, verlauf_zeile(datum, gesamt, ohne, mit, gesetzt, offen)))", "open(pfad, \"w\", encoding=\"utf-8\").write(verlauf_text(alt, verlauf_zeile(datum, gesamt, ohne, mit, gesetzt, offen)))"),
+    ("Schalter: schreibt auch ohne VERLAUF_SCHREIBEN=1", 'return e.get("VERLAUF_SCHREIBEN") == "1"', 'return e.get("VERLAUF_SCHREIBEN") != "0"'),
+    ("Schalter: jeder nicht leere Wert (auch «0») schaltet ein", 'return e.get("VERLAUF_SCHREIBEN") == "1"', 'return bool(e.get("VERLAUF_SCHREIBEN"))'),
+    ("Pfad: UHREN_VERLAUF_DATEI wird ignoriert", 'return e.get("UHREN_VERLAUF_DATEI") or VERLAUF', "return VERLAUF"),
+    ("Zeilen: der Schreibschalter wird ignoriert (schreibt immer)", "    if schreiben:\n        try:", "    if True:\n        try:"),
+    ("Zeilen: ein Schreibfehler bleibt ohne Exit 1", "            rc = 1\n    return zeilen, rc", "            rc = 0\n    return zeilen, rc"),
+    ("Zeilen: die Tempo-Zeile fehlt", 'zeilen.append(tempo_zeile(tempo(verlauf_lesen(verlauf_datei), n, zz["ohne"], heute)))', "pass"),
+    ("Verdrahtung: main schreibt immer", "time.gmtime()), schreiben_erlaubt())", "time.gmtime()), True)"),
+    ("Verdrahtung: main ignoriert die Pfad-Umlenkung", "lauf_fortschritt(uhren, VORN, LEDGER, verlauf_pfad(),", "lauf_fortschritt(uhren, VORN, LEDGER, VERLAUF,"),
 ]
 
 
@@ -602,26 +660,45 @@ def mutation():
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
     code = quelle.split("\nMUTATIONEN = [")[0]   # die Muster stehen auch in dieser Liste selbst — gezählt und ersetzt wird nur im Code davor
     erkannt, ueber = 0, []
+
+    def selbsttest_von(pfad, env):
+        try:
+            return subprocess.run([sys.executable, "-I", pfad, "--selbsttest"], capture_output=True, text=True, env=env, timeout=180).returncode
+        except subprocess.TimeoutExpired:
+            return 124   # ein Mutant, der den Selbsttest hängen lässt, ist ebenfalls entdeckt
+
     with tempfile.TemporaryDirectory() as td:
+        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"))   # selbst ein Mutant erreicht die echte Verlaufsdatei nicht
+        env.pop("VERLAUF_SCHREIBEN", None)
+        os.makedirs(os.path.join(td, "kontrolle"))
+        kontrolle = os.path.join(td, "kontrolle", "uhren_specs_vorn.py")   # die UNMUTIERTE Kopie an einem anderen Pfad: besteht sie nicht, zählt kein «erkannt»
+        open(kontrolle, "w", encoding="utf-8").write(quelle)
+        if selbsttest_von(kontrolle, env) != 0:
+            print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos, kein Mutant wird gezählt")
+            return 1
         for name, alt, neu in MUTATIONEN:
             n = code.count(alt)
             if n != 1:
                 ueber.append(f"{name}: Muster steht {n}× (muss genau 1× stehen)")
                 continue
+            mutiert = quelle.replace(alt, neu, 1)
+            try:
+                compile(mutiert, "<mutant>", "exec")
+            except SyntaxError as e:
+                ueber.append(f"{name}: Mutant ist kein gültiger Python-Code ({e.msg}) — das wäre kein echtes «erkannt»")
+                continue
             kopie = os.path.join(td, "uhren_specs_vorn_mut.py")
-            open(kopie, "w", encoding="utf-8").write(quelle.replace(alt, neu, 1))
-            r = subprocess.run([sys.executable, "-I", kopie, "--selbsttest"], capture_output=True, text=True)
-            if r.returncode != 0:
+            open(kopie, "w", encoding="utf-8").write(mutiert)
+            if selbsttest_von(kopie, env) != 0:
                 erkannt += 1
                 print("  ✓ erkannt:", name)
             else:
                 ueber.append(name + " (Selbsttest blieb grün)")
                 print("  ✗ ÜBERLEBT:", name)
-        g = subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--selbsttest"], capture_output=True, text=True).returncode == 0
-    print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Quelle {'grün' if g else 'ROT (Probe wertlos)'}")
+    print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün")
     if ueber:
         print("ÜBERLEBT:\n  " + "\n  ".join(ueber))
-    return 1 if ueber or not g else 0
+    return 1 if ueber else 0
 
 
 # ----------------------------------------------------------------------------- Lesen (Shopify + Dateien)
