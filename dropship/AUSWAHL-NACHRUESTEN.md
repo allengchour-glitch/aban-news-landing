@@ -1,11 +1,15 @@
-# Auswahl nachrüsten — scharf 2026-12-07 06:58 UTC
+# Auswahl nachrüsten — scharf 2026-12-07 08:11 UTC
 
-umgebaut: 7 · MANUELL: 668 · Fehler: 0
+umgebaut: 3 · MANUELL: 672 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Seifenblumenstrauss – Rose im Geschenkkarton (`seifenblumenstrauss-rose-im-geschenkkarton-484032`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtsüberraschungs-Set mit Geschenkbox (`weihnachtsuberraschungs-set-mit-geschenkbox-697984`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Elf-Stand für Garten- und Weihnachtsdeko (`elf-stand-fur-garten-und-weihnachtsdeko-be342d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtskugel Geschenkbox mit Lichter (`weihnachtskugel-geschenkbox-mit-lichter-031744`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Damen Geldbörse aus Leder (`damen-geldborse-aus-leder-7a5fa6`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Echtes Leder Clutch für Damen (`echtes-leder-clutch-fur-damen-bf54bd`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Leder-Kartenhalter mit Reissverschluss (`leder-kartenhalter-mit-reissverschluss-622300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
