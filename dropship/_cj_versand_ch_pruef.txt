@@ -16470,3 +16470,13 @@ baby-nest-mit-neigung-622900	2607230329261623600	7	49.12	ok	landeseite
 multifunktionsspiegel-622000	2607230317111622600	7	12.09	ok	landeseite
 obst-nackchen-608400	2607230850161609000	16	4.50	ok	landeseite
 schmuckkasten-mit-led-licht-610100	2607230315531610800	7	6.33	ok	landeseite
+blumen-ohrclip-629200	2607231111401629800	16	4.40	ok	landeseite
+wasserdichter-camping-teppich-604400	2607230257371605200	1	36.29	ok	landeseite
+goldplattierte-ohrringe-609300	2607231110581600000	16	4.63	ok	landeseite
+unregelmassige-ohrringe-616500	2607230959451618000	16	4.47	ok	landeseite
+korallen-fischli-muschel-ohrringe-611000	2607230936351611700	16	4.48	ok	landeseite
+goldene-dreifach-creolen-aus-edelstahl-623600	2607230920091625200	16	4.69	ok	landeseite
+vergoldete-edelstahl-ohrringe-im-old-money-sti-621200	2607230843111621900	16	4.40	ok	landeseite
+elegantes-off-shoulder-gabardine-maxikleid-614700	2607231348191615400	16	11.96	ok	landeseite
+tragerkleid-mit-blumenprint-624900	2607231343551625500	16	8.92	ok	landeseite
+lebkuchenhaus-kette-626000	2607231208491626700	16	4.40	ok	landeseite
