@@ -16036,3 +16036,16 @@ resin-dekoration-611300	2607211233581612600	16	8.92	ok	landeseite
 selbstgemachter-armband-kit-625300	2607211229041626400	16	5.32	ok	landeseite
 stofftaschentuchhalter-626000	2607211221451626600	16	8.35	ok	landeseite
 fadenrollenstander-635100	2607211207341636300	16	5.77	ok	landeseite
+isolierte-herrenjacke-621600	2607211353471622400	16	9.29	ok	landeseite
+cocktail-shaker-set-618400	2607211037261619100	16	21.96	ok	landeseite
+herren-laufjacke-612100	2607210906511612800	16	7.43	ok	landeseite
+tenniszaun-organizer-619300	2607211023381610100	16	7.92	ok	landeseite
+retro-karrierejacke-632000	2607210822141632700	16	10.85	ok	landeseite
+striped-crew-neck-pullover-605200	2607211531091606900	16	11.61	ok	landeseite
+cotton-bettwasche-set-610800	2607210947441611500	11	44.15	ok	landeseite
+loose-fit-cardigan-621100	2607211341581621800	16	8.93	ok	landeseite
+suesser-aufbewahrungsbox-621200	2607210935421621900	16	9.29	ok	landeseite
+retro-sweater-639000	2607210911101639600	16	11.61	ok	landeseite
+led-spotlight-610300	2607210901201611400	7	9.55	ok	landeseite
+solar-gartenlichterkette-635200	2607210947131635800	7	8.28	ok	landeseite
+rundhalsausschnitt-kleid-618300	2607220052061610000	16	9.63	ok	landeseite
