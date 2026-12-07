@@ -1,6 +1,6 @@
-# Füllmenge fehlt — Stand 2026-12-06 10:36 UTC
+# Füllmenge fehlt — Stand 2026-12-07 06:46 UTC
 
-Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 139 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
+Werkzeug `automation/fuellmenge_nachtragen.py` · Kandidaten: 144 aktive Kosmetik-Flüssigprodukte ohne ml-Angabe · diesmal geschrieben: 0 · Text-Sperre belegt: 0
 
 Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sichten»: Bild ansehen, dann `{handle: "30 ml"}` in `dropship/_fuellmenge_gesichtet.json` eintragen.
 
@@ -10,6 +10,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [WNP 3 Hyaluronsäure Serum Ultra-Hydrating Vials](https://luxestyle.ch/products/wnp-3-hyaluronsaure-serum-ultra-hydrating-vial-606800) | 5 ml | Vorschlag — sichten | 5 @ 46e26515-4ba9-48b0-b1b2-2c6424632e9e_trans.jpg |
 | [Straffendes Serum & Feuchtigkeitscreme Set](https://luxestyle.ch/products/straffendes-serum-feuchtigkeitscreme-set-604900) | 30 ml | Vorschlag — sichten | 30 30 1.01 1.01 @ 29d78e6d-757f-4af4-8197-e50df6680ff2.jpg |
 | [Retinol-Creme für feuchtigkeitsspendende Pflege](https://luxestyle.ch/products/retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27) | 50 ml | Vorschlag — sichten | 50 @ 859901046406.jpg |
+| [Mitesser-Set mit Nasenliquid und Serum](https://luxestyle.ch/products/mitesser-set-mit-nasenliquid-und-serum-4e553a) | 17 ml | Vorschlag — sichten | 17 0.6 @ 3717136623255.jpg |
 | [DR Reismilch Gesichtsreiniger](https://luxestyle.ch/products/dr-reismilch-gesichtsreiniger-919106) | — | nichts lesbar |  |
 | [DR Reis Milch Gesichtswasser](https://luxestyle.ch/products/dr-reis-milch-gesichtswasser-405762) | — | nichts lesbar |  |
 | [2-in-1 Lipgloss & Lippenöl](https://luxestyle.ch/products/2-in-1-lipgloss-lippenol-610300) | — | nichts lesbar |  |
@@ -145,3 +146,7 @@ Sicher = ml und fl oz auf demselben Bild passen rechnerisch. «Vorschlag — sic
 | [Flüssige Foundation mit Concealer und Öl-Kontrolle](https://luxestyle.ch/products/flussige-foundation-mit-concealer-und-ol-kontr-640000) | — | nichts lesbar |  |
 | [Bartpflege-Set mit Öl, Balsam und Zubehör](https://luxestyle.ch/products/bartpflege-set-mit-ol-balsam-und-zubehor-261568) | — | nichts lesbar |  |
 | [Elektrischer Gesichtsreiniger gegen Mitesser](https://luxestyle.ch/products/elektrischer-gesichtsreiniger-gegen-mitesser-c40c7a) | — | nichts lesbar |  |
+| [Hautpflege-Serum Dunkles Bier](https://luxestyle.ch/products/hautpflege-serum-dunkles-bier-98fae7) | — | nichts lesbar |  |
+| [Männerbalancierende Feuchtigkeitscreme](https://luxestyle.ch/products/mannerbalancierende-feuchtigkeitscreme-099ad4) | — | nichts lesbar |  |
+| [Ultraschall-Gesichtsreiniger mit negativem Ionen-Effekt](https://luxestyle.ch/products/ultraschall-gesichtsreiniger-mit-negativem-ion-1dad91) | — | nichts lesbar |  |
+| [Augenbrauencreme · 6 Farbtöne](https://luxestyle.ch/products/augenbrauencreme-6-farbtone-200384) | — | nichts lesbar |  |

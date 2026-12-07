@@ -15630,3 +15630,13 @@ karottenmuster-jacket-603100	2607190214531603700	16	10.85	ok	landeseite
 fu-badewanne-mit-massage-620900	2607190145271622600	3	63.09	ok	landeseite
 kuehlkopfband-631300	2607190120401632000	16	12.50	ok	landeseite
 lockere-herren-hemd-606500	2607190222431607100	16	13.03	ok	landeseite
+rauchmaschine-set-631000	2607190559261631700	7	13.55	ok	landeseite
+lederfarbe-balsam-607400	2607181204341608000	3	7.90	ok	landeseite
+doppelwandiger-brotbeutel-627700	2607190313301628400	16	8.40	ok	landeseite
+holz-futterstation-608100	2607190735121608800	16	18.66	ok	landeseite
+magnetisches-spielzeug-615500	2607190246161616100	6	10.27	ok	landeseite
+sternenohrringe-637700	2607190621421638300	16	4.36	ok	landeseite
+pineapple-bun-kopfkissen-614100	2607190513021614800	16	19.32	ok	landeseite
+retro-kopftuch-635900	2607190647491636700	16	5.47	ok	landeseite
+tastatur-keycaps-633200	2607190626281634000	16	11.46	ok	landeseite
+bauch-massager-631600	2607190607381632200	7	13.55	ok	landeseite
