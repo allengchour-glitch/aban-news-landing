@@ -1,0 +1,88 @@
+# 00 · Synthese — Kunden-Hebel-Lauf 07.12.2026
+
+Stand 07.12.2026 ca. 09:30–10:40 UTC, **nur gelesen**. Grundlage: die acht Berichte `01_trichter` … `08_sortiment` (Google-Nachlauf = `03_google`), die Nachträge der Orchestrierung
+(Fortura, Meta-Identität, «Betreiber liest höchstens drei Zeilen», PageSpeed 429, Rizinus-Regel) und eigene Nachmessungen (Abschnitt 3). Im Shop, Theme, Klaviyo, in Werbekonten, Metricool
+und Merchant Center wurde nichts geändert; einzige Schreibstelle ist diese Datei. Das Repo ist öffentlich: keine Namen, Adressen, Zugänge; Kunden nur als Zahl.
+Marken: **GEMESSEN** = heute selbst abgefragt, **RECHNUNG** = aus gemessenen Zahlen, **SETZUNG** = Annahme.
+
+## 1. Kurzfassung
+
+1. **Der Engpass ist der Verkehr.** GEMESSEN (ShopifyQL, nur echte Besucher, 07.12. ~09:30 UTC): 30 T 1'327 Sitzungen → 75 Warenkörbe → 40 Kassen → 11 Käufe (0,83 %); 7 T 350/19/13/4. Heute 08:37 UTC kam #1055 (14 Bestellungen seit 15.11., 2 voll erstattet).
+2. **Alle Gratis-Hebel der Spähtrupps zusammen: höchstens +0,3 bis +0,8 Kunden/Woche**, die meisten ≤ 0,1. Sie sind unten gestrichen, zusammengefasst oder als «Schutz/Vorarbeit» gekennzeichnet.
+3. **Gekaufte Klicks kaufen hier nicht.** GEMESSEN (CH, 180 T): TikTok-Anzeigen 624 Sitzungen → 4 Warenkörbe, 0 Käufe (obere 95-%-Grenze der Kaufquote 0,48 %); Google-Anzeigen 57 Sitzungen → 0 Käufe; Google-Gratis-Einträge 129 → 4 Käufe (3,1 %). Ein zusätzlicher Kunde kostet netto etwa CHF 22–95 (Google Shopping) bzw. 30–330 (Meta, wahrscheinlich ≈ 100). Der einzige Kanal, der je Kunde statt je Klick bezahlt, ist die Shop-Kampagne; ihr Break-even liegt bei CAC ≈ 14 (nicht 16).
+4. **Ehrliche Summe:** +0,5 bis +2,0 Kunden/Woche (Mitte ≈ +1,2) solange die vorbezahlten Tests laufen (bis ≈ 16.–19.12.), danach +0,3 bis +0,5; ohne Klick-Budget +0,3 bis +0,8. Heute ≈ 3 Bestellungen/Woche.
+5. **Vier Korrekturen an den Spähtrupps** (Abschnitt 4): Rizinus-Massnahmen widersprechen der Betreiber-Linie; «CAC 6.99 gemessen» ist nicht der Preis bei CAC 16; «1'807 Fasnacht-Produkte» sind 909 aktive; trichter-1 (ChatGPT-Kasse prüfen) hat der Betreiber am 26.11. schon erledigt.
+
+## 2. Rangliste (höchstens acht Sitzungs-Massnahmen; Formel: Kunden/Woche × Sicherheit ÷ Sitzungs-Stunden)
+
+| Rang | Massnahme | wer | Kunden/Woche (Mitte) | Sicherheit | h | Score |
+|---:|---|---|---|---|---:|---:|
+| 1 | Google-Uhren-Test: Gebot 0.30 → 0.55 oder beenden; Pyjama am 09.12. pausieren | beide | +0,2…+0,9 (0,5), nur bis das Restguthaben (~CHF 40) leer ist | 0,25 | 0,4 | 0,31 |
+| 2 | Shop-Kampagne (Autopilot): Region Schweiz, CAC 14, ROAS 2.4, 14 Tage messen | beide | +0,2…+0,6 (0,4) | 0,25 | 0,5 | 0,20 |
+| 3 | Meta-Test CHF 100 freischalten (Identität), Karussell aus verkauften Produkten | beide | +0,3…+1,0 in ~1 Woche (0,5) | 0,25 | 1,5 | 0,08 |
+| 4 | Lieferzusage nach Messung + Fortura-Mailweg (Schutz) | sitzung | +0,05…+0,15 | 0,5 | 2,0 | 0,03 |
+| 5 | Google-Gratis-Kanal absichern + LED-Leuchte zurück + Wächter | sitzung | +0,03…+0,1 | 0,5 | 2,5 | 0,01 |
+| 6 | Klaviyo: Erstattete aus der Bewertungsbitte, Puls-Wächter (Beweise vor 24.12.) | sitzung | 0…+0,05 | 0,5 | 1,5 | 0,01 |
+| 7 | Fasnacht + Valentinstag: Seiten, FAQ, Anlass-Fenster (Vorarbeit mit Fenster) | sitzung | 0 bis Januar, danach ≈ +0,1 (≈ 0,5 Kunden bis 10.02.) | 0,3 | 7,5 | 0,00 |
+
+Die Reihenfolge folgt der Formel (Kunden je Sitzungs-Stunde), nicht dem Geld: je Kunde gerechnet ist die Shop-Kampagne die billigere Quelle (netto ≈ 0 statt −22…−95, Abschnitt 5); wer auf den Preis schaut, stellt Rang 2 vor Rang 1. Rang 1 bis 3 sind die drei Betreiber-Schritte (Abschnitt 3), Rang 4 bis 7 macht die Sitzung allein.
+
+## 3. Drei Betreiber-Schritte (nach erwarteten Kunden je Minute seiner Zeit; drei Zeilen reichen)
+
+1. **«Uhren 0.55 ja»** oder **«Uhren aus»** — ein Satz im Chat (0,5 Min.). Gebot CHF 0.30 → 0.55, Budget CHF 5/Tag, Stopp-Regeln bleiben; ohne Wort bleibt der Test bei 26 Impressionen in 35 Stunden und sagt nichts. Erwartung 0,5 Kunden für ≈ CHF 35 (nur Restguthaben).
+2. **Autopilot (3 Min.)**: https://admin.shopify.com/store/au3j0y-hq → «Growth» → «Autopilot» → Guardrails → «Bearbeiten»: Region **Schweiz**, CAC **14.00**, Ziel-ROAS **2.4**, Rest unverändert, «Speichern»; in «Pending actions» die SEO-Aktion NICHT genehmigen. Antwort: `Autopilot gesetzt am <TT.MM.>: Region Schweiz, CAC 14.00, ROAS 2.4` + Screenshot.
+3. **Meta-Identität (10 Min.)**: https://business.facebook.com/business-support-home → «Identität bestätigen» (Werbekonto «Luxestyle.ch»), absenden (Meta prüft bis 2 Werktage), danach im Chat `Meta verifiziert`. Erwartung nur ≈ 0,5 Kunden für die ohnehin eingezahlten CHF 100 (Kaltverkehr, Abschnitt 4).
+
+## 4. Nachgemessen (selbst, 07.12.) und Korrekturen
+
+| Aussage der Spähtrupps | Ergebnis |
+|---|---|
+| Trichter 30 T 1'318/74/39/10, 7 T 341/18/12/3; letzte Bestellung 04.12. | Bestätigt, aktueller: 7 T 350/19/13/4, 14 T 685/36/22/5, 28 T 1'243/69/38/9, 30 T 1'327/75/40/11. **Letzte Bestellung ist #1055 (07.12. 08:37 UTC).** |
+| Shop-Kampagne 90 T: CHF 41.91, 6 Kunden, ROAS 4,92, CAC 6,99 | Bestätigt (`shop_campaign_insights`). **Korrektur:** Tagesreihe 07.11. 4.21 · 11.11. 4.21 · 25.11. 9.50 · 26./27./30.11. je 8.00 = je Kunde genau das gesetzte CAC. 6,99 ist ein Mischwert; bei CAC 14/16 kostet jeder Kunde 14/16. Alle 6 Shop-App-Bestellungen (#1037, #1040, #1047–#1050) sind diese Kunden (Tag und Betrag je Zeile gleich); #1047 erstattet → 5 behalten, CHF 8.38 je behaltenem. Seit 01.12. 0. |
+| Break-even bei CAC 16 (Gewinn CHF 16.24 je Bestellung) | **Teilweise:** je Bestellung aus unitCost (inkl. Fracht, konservativ), echten Zahlgebühren und Versandertrag: die 6 Kampagnenkunden Σ CHF 85.23 vor CAC (Ø 14.2; 5 behaltene Ø 18.64, kleinster 12.63, 1 erstattet −7.98). Break-even-CAC ≈ 14: bei CAC 12 +2.2, 14 ≈ 0, 16 −1.8 je Kunde. |
+| Höheres CAC bringt mehr Reichweite | **Unsicher:** `SHOP-APP-KAMPAGNE-2611.md` (02.12.): Guardrails gelten laut Shopify-Hilfe nur für künftige Taktiken. Bei CAC 12 (seit 02.12.) 0 Kunden in 5–7 Tagen, bei CAC 8 vorher 4 in 6 Tagen (Black Week). Region stand am 05.12. auf «Alle Regionen» (Karte offen). |
+| Meta-Test: Rizinus kauft 2,6 %, Uhren 0,78 % → 2–15 Kunden | **Widerlegt für Kaltverkehr:** TikTok-Anzeigen CH 624 Sitzungen → 4 Warenkörbe (0,64 %), 3 Kassen, 0 Käufe; Google cpc 57 → 2 Warenkörbe, 0 Käufe; Meta Juni 68 Klicks → 0 Käufe. CHF 100 ≈ 190–480 Klicks × 0–0,48 % → 0–2,3, erwartet 0,4–1,0. |
+| Rizinus kauft 5,2 % | Bestätigt: 30 T 59/7/4/3, 90 T 74 Sitzungen → 4 Käufe (5,4 %, Wilson ≈ 2–13 %). Aber letzte Rizinus-Bestellung #1045 (24.11.), seit 30.11. 18 Sitzungen ohne Kauf. **Der Betreiber hat Rizinus am 29.11. aus dem Hero gestrichen** (`hero-produkte-2911/LIESMICH.md`; Journal 02.12.: «nicht anschieben»; Nachtrag 07.12. (5)). → sortiment-1, suche-5, Meta-auf-Rizinus entfallen. |
+| Google-Suchanzeige auf Rizinus rechnet sich | **Nein:** Keyword Planner CH/de: «rizinusöl wickel» 720 (Okt), Sprung von 20–70 auf 1'000 im Juli; Gebot oben CHF 0.43–1.33, Ø-CPC 1.59; «… kaufen» 0.62–1.71. Break-even-Klickpreis ≈ 0.26–0.52. |
+| Ratgeber-Produktkarte +0,13…0,26 Kunden/Woche | **Zu hoch:** Rizinus-Ratgeber DE 33 + FR 12 Sitzungen/30 T, 0 Warenkörbe; Seitentyp «Blog Article» 61 → 0. Annahme 25–50 % Durchklick unrealistisch; mit 3–10 % 0,01–0,05/Woche (Journal 04.12.: schon bei < 0,1 verworfen). |
+| Fasnacht: 1'807 Kostüme, 1'673 ab CH-Lager, 83'670 Suchen Jan+Feb | **Korrektur:** `kostueme-fasnacht` = 909 ACTIVE + 898 DRAFT; `kostueme-ch-lager` 912 ACTIVE (761 DRAFT); `ft-damenkostuem` 155, `ft-kinderkostuem` 169 aktiv; Text 55/70/53/66 Wörter ✓. GSC 3 Mt.: 71 Impr./0 Klicks/Pos 43.5 bzw. 16/0/52.4. Nachfrage ✓ (10 Begriffe Jan+Feb 76'620 ohne Kopfbegriff; fasnachtskostüme 27'100 + 18'100). Wahrscheinlichstes Szenario: Seiten bleiben über Position 35 → Erwartung ≈ 0,5 Kunden bis 10.02. (Spähtrupp: 2–4); Google braucht für Neues ~60 Tage. |
+| Google-Gratis-Kanal wächst 3→5→13→20 Sitzungen/Woche | Bestätigt (`sag_organic`, 09.11./16.11./23.11./30.11.; Woche 30.11.: 2 Warenkörbe, 1 Kauf); Merchant 7 T 34 Klicks/1'393 Impr./1 Conv., 30 T 59/1'601/1, Rizinus 21 von 59 Klicks. Kaufquote 1,9 % (13 Wochen) bis 3,1 % (180 T). |
+| Meta: Gruppe ACTIVE ohne Anzeige, Konto leer | Bestätigt: Konto ACTIVE, Limit CHF 100, ausgegeben 0; Gruppe «Neukunden CH 25-60» ACTIVE, Lebensdauerbudget CHF 100, 06.12. 08:00 – 16.12. 23:59; keine Anzeige. Identitätsprüfung nicht erneut versucht (Journal: nicht wiederholen). |
+| Google Ads: CHF 29.35 ausgegeben, Uhren-Test 25 Impressionen | Bestätigt: Konto 28.35 (bis 06.12.), 58 Klicks, 0 Conv.; Uhren-Test 25 Impr./0 Klicks/CHF 0.00 nach 34 h; Pyjama 34 Klicks, CPC 0.50, Ende 24.12. Restguthaben ≈ CHF 40 (Rechnung). |
+| Mindestgewinn-Lauf erklärt die Stille | **Nein:** Preise der Gewinner = Bestellpreise (Quarzuhr 28.90–30.90, Taschenuhr 21.90–23.90, Exquisite 23.90–25.90, Mondphase 25.90–26.90, Rizinus 16.90–22.90). |
+| Betreiber hakt kaum etwas ab | Bestätigt: Klickliste `klick` = 1 Eintrag (`pr3331`), `antwort` leer → höchstens drei Wörter/Zeilen. |
+| trichter-1 «ChatGPT-Kasse am iPhone prüfen» | **Schon erledigt:** `KUNDEN-WEGE-2611.md` («1 geht», TWINT und Apple Pay kehren zur Kasse zurück); Klaviyo-Join 8/15 (53 %). Nachmessung 18.12. (#81) steht. |
+| CJ am selben Tag bezahlen (saison-6) | **Sackgasse:** Journal 27.11.: Zahlung kein Engpass (22 von 25 LX-Aufträgen ≤ 1 h), Engpass ist die CJ-Lagerzeit. |
+| Fortura: Server ersetzt, nur SFTP, Bestellung per Mail | **Nicht selbst nachgemessen** (Quelle: Nachtrag der Orchestrierung 07.12. 08:45 UTC). Repo: `_fortura_bestellungen.tsv` nur #1027 (storniert) und #1031 (erfüllt, 5 Werktage + DPD). |
+
+## 5. Preis des Wachstums (RECHNUNG; Gewinn je Bestellung ≈ CHF 15,5 für Web-Bestellungen seit 24.11., Break-even-Klickpreis = Kaufquote × 15,5)
+
+| Kanal | Preis je Klick/Kunde | Kaufquote (Basis) | Kosten je Kunde | netto je Kunde |
+|---|---|---|---:|---:|
+| Shop-Kampagne | CAC 12–14 je Kunde | n/a (zahlt nur bei Erfolg) | 12–14 | +2,2…0 |
+| Google Shopping Uhren | CPC 0.55 | 0,5–1,5 % (Gratis 3,1 %; bezahlt 0 von 57) | 37–110 | −22…−95 |
+| Meta (Link-Klicks) | CPC 0.21–0.52 | 0,15–0,48 % (TikTok-Anzeigen 0 von 624) | 44–350 | −30…−330 |
+| Microsoft | CPC 0.40 | Bing 34 Sitzungen, 0 Warenkörbe | unbestimmt | Konto «Pending» |
+
+Heutige Gesamtquote 0,83 % → ein Klick darf höchstens CHF 0,13 kosten.
+
+## 6. Verworfen (mit Grund)
+
+- **ChatGPT-Kasse prüfen (trichter-1), Kassen-Rauschen aus (Trinkgeld/USDC), Abbruch-Mail umbauen:** schon getestet bzw. Nutzen nicht messbar; alle Kassen-/E-Mail-Hebel zusammen ≤ +0,4/Woche.
+- **Rizinus anschieben** (Ratgeber-Karte, Meta, Google-Suche): Betreiber-Linie, Wirkung ≈ 0,03/Woche bzw. unrentabel (Abschnitt 4).
+- **Weihnachtsware/CH-Lager-Rest/Kostüme auf Google, Kategorie-Deckel 15 → 20 %:** 0,0024 Klicks je Produkt und Monat; Hausregel Kostüme; CJ-Ware kommt nach dem Kipptag nicht mehr.
+- **Social-Aufräumpunkte** (Pinterest-Auto-Publish aus, TikTok-Business-Konto, Lernschleife, FB-Kommentar): 0 Käufe in 4'286 Sitzungen/180 T, zusammen ≈ 0,1 Kunden/Monat; nur als Aufräumen, nicht als Betreiber-Schritt der Top 3.
+- **Klaviyo-Kampagne an 18, Nachhol-Mails, Warenkorb-/Browse-/Win-Back-Flows:** 0 Klicks bei 34 Kampagnen-Mails, 0 Empfänger/Ereignisse, Kundenmail braucht Betreiber-Wort.
+- **Saison-2/3/4** (Gewinner in Geschenk-Kollektionen, CH-Lager-Kern, Silvester füllen): 46 Saison-/Geschenk-/Lager-Seiten = 125 Sitzungen/30 T, 0 Käufe; «Geschenke für Ihn» 1 Sitzung/90 T; CJ kommt für Silvester nicht mehr.
+- **Versand streichen/Schwelle senken/Aufstock-Bündel:** −0,11 (Median-Stückgewinn 6.89 gegen CHF 7 Versand).
+- **Klick-Budgets erhöhen, Microsoft aktivieren, TikTok-Ads-Vertrag, Kaufmessung-Pixel:** Abschnitt 5; Pixel bringt +0 Kunden.
+- **Rizinus-Muster auf 8–10 weitere Produkte (sortiment-3):** Wirkung frühestens Woche 6, Übertragbarkeit unbelegt; nach den Messungen 19.12./Januar neu bewerten.
+- **Index-Runde 10 (4 Geschenk-Seiten), Kaufleiste «zweiter Tipp», Hero-Platz 3:** Wirkung nicht belegt (≤ 0,05/Woche), je 1–10 Min.; Standardvorschlag der offenen Karten bleibt; nicht in den Top 3.
+
+## 7. Termine und Messplan
+
+09.12. 09:07 UTC Autopilot nachmessen (`trig_01Y7my7jdSo4Rs8gDhx2jvKr`) + Pyjama pausieren + Kipptag · 12.12. Google-/Microsoft-Messung · 14.12. Autopilot-Zwischenmessung, Mo 14.12. 12:00 letzter CH-Lager-Bestelltag (erst nach Fortura-Antwort festschreiben) · 16.12. Meta-Gruppe endet · 17.12./18.12./19.12. bestehende Nachmessungen (#70, #81, #84) · 21.12. Autopilot-Entscheid (14 Tage) · 23./24.12. erste Bewertungsbitten T+28 · Fasnacht-Seiten: GSC 21.12., 04.01., 18.01., 01.02.
+
+## 8. Grenzen
+
+n ist klein (11 Käufe/30 T, 6 Kampagnenkunden, 3 Rizinus-Käufe); jede Kundenzahl hier ist eine Richtung mit Spanne, kein Versprechen. Der Autopilot ist über die API nicht lesbar (Screenshot des Betreibers nötig). Fortura-Stand und Merchant-Gesamtzahlen nicht selbst gemessen. Meta-Identität nicht erneut versucht.
