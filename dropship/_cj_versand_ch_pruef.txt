@@ -16131,3 +16131,9 @@ v-ausschnitt-color-block-streifen-pullover-623900	2607220537261624700	16	11.64	o
 sofa-uberwurf-unregelmassig-geformt-630300	2607220528461631000	16	17.29	ok	landeseite
 strick-hoodie-mit-knopfen-623900	2607220327511625400	16	11.64	ok	landeseite
 zweifacher-handrasenmaher-609000	2607220521111609700	1	85.61	ok	landeseite
+kurzer-cardigan-mit-3d-schleife-625400	2607220047091626000	16	9.63	ok	landeseite
+farb-und-formen-lernspiel-aus-holz-620700	2607220510031621400	16	9.29	ok	landeseite
+gruner-strick-cardigan-mit-blumenmuster-627400	2607220036231628100	16	8.35	ok	landeseite
+sommerdecke-aus-baumwollgaze-mit-sojafasern-614300	2607220439361614900	16	21.30	ok	landeseite
+elegantes-a-linien-hemdblusenkleid-mit-karomus-637500	2607220656461638200	16	9.29	ok	landeseite
+eleganter-strickpullover-fur-damen-615800	2607211301471616600	16	7.30	ok	landeseite
