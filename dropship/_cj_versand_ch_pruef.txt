@@ -16788,3 +16788,8 @@ denim-minirock-mit-asymmetrischem-saum-618200	2607250001571619000	16	9.29	ok	lan
 high-waist-bodycon-jupe-mit-stufen-608900	2607241243431609500	16	8.35	ok	landeseite
 cardigan-mit-3-4-armeln-weite-hosen-634700	2607100630591635600	16	11.96	ok	landeseite
 perlenarmband-621000	2607241551471621600	16	4.50	ok	landeseite
+titan-ohrringe-630200	2607241050051631000	16	4.81	ok	landeseite
+franzosisches-a-linien-kleid-mit-geometrischem-602700	2607250353581603400	16	11.61	ok	landeseite
+perlenbesetztes-neckholder-kleid-618400	2607250350241619400	16	11.76	ok	landeseite
+damen-tragerloses-a-linien-kleid-mit-print-639200	2607241639591639900	16	9.29	ok	landeseite
+damen-bodycon-minikleid-mit-rollkragen-und-ruc-615300	2607241558051616000	16	9.29	ok	landeseite

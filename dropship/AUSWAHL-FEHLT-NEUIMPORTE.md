@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 16:18 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 17:26 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 518 · **296 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 251, teilweise: 30, keine: 15; Preisspanne > 2×: 67) · 1 CJ-Variante: 222 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 515 · **293 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 248, teilweise: 30, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 222 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -134,7 +134,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Gefalteter Aufbewahrungskorb aus Polyester (`gefalteter-aufbewahrungskorb-aus-polyester-661200`) | 7 | 7 | 3.86–3.86 | 16.90 | Storage Basket 6110-33x27x26cm, Storage Basket 6111-33x27x26cm, Storage Basket 6112-33x27x26cm, Storage Basket 6113-33x27x26cm |
 | Augenbrauencreme · 6 Farbtöne (`augenbrauencreme-6-farbtone-200384`) | 7 | 7 | 3.23–3.23 | 16.90 | 01Blonde, 02Taupe, 03Soft Brown, 04Auburn |
 | Schwimmnudel aus Schaumstoff · 150 cm (`schwimmnudel-aus-schaumstoff-150-cm-633200`) | 7 | 7 | 0.6–0.93 | 16.90 | Blue 75 Cm, Red 75 Cm, Red 150 Cm, Yellow 150 Cm |
-| Charms Armband 925er Sterlingsilber (`charms-armband-925er-sterlingsilber-195520`) | 7 | 7 | 5.16–11.82 | 20.90 | Silver, Silver With packaging, Set, Set1 |
 | Camping-Kochset aus Aluminium · Topf, Pfanne, Besteck (`camping-kochset-aus-aluminium-topf-pfanne-best-de1e61`) | 7 | 7 | 3.97–14.4 | 42.90 | Green pot, Green A Set, Green B Set, Green kettle |
 | Kerzenständer aus Eisen mit Glasvase (`kerzenstander-aus-eisen-mit-glasvase-216384`) | 7 | 7 | 4.66–8.55 | 32.90 | 1A, 2A, 3A, 4A |
 | Hundepullover mit Tiger-Muster (`hundepullover-mit-tiger-muster-529600`) | 7 | 7 | 5.82–10.39 | 22.90 | Fruit green-Pet XS, Fruit green-Pet S, Fruit green-Pet M, Fruit green-Pet L |
@@ -237,7 +236,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Teekanne mit Magnetfilter und Holzgriff (`teekanne-mit-magnetfilter-und-holzgriff-612900`) | 3 | 3 | 16.09–17.74 | 41.90 | FY520, FY720, SET |
 | Spiralbohrer für Baumsaat – A3 Kohlenstoffstahl (`spiralbohrer-fur-baumsaat-a3-kohlenstoffstahl-423232`) | 3 | 3 | 1.65–2.4 | 18.90 | Hexagonal Diameter 8cm X30cm, Hexagon diameter 4x45cm, Hexagon diameter 5x22cm |
 | Kissenhülle aus Baumwolle · 35 x 50 cm (`kissenhulle-aus-baumwolle-35-x-50-cm-545728`) | 3 | 3 | 15.46–24.04 | 39.90 | Square pillow-45x45cm, Square pillow-55x55cm, Waist pillow-35x50cm |
-| Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`) | 3 | 3 | 9.93–22.14 | 31.90 | Silver-Couples, Silver-Male ring, Silver-Female  ring |
 | Barberschere 17,5 cm – Edelstahl, 62 HRC (`barberschere-17-5-cm-edelstahl-62-hrc-60163a`) | 3 | 0 | 5.96–11.92 | 30.90 | Flat shear, Two piece set, Dental scissors |
 | Gesichtsprimer für mattes Finish – 30 g (`gesichtsprimer-fur-mattes-finish-30-g-239471`) | 3 | 0 | 4.38–4.38 | 16.90 | Natural color, Light Green, Light Purple |
 | Silikon-Mushroom-Eiswürfelform – leicht lösbar (`silikon-mushroom-eiswurfelform-leicht-losbar-440320`) | 3 | 3 | 2.09–2.09 | 16.90 | Grey, Yellow, Baby blue |
@@ -274,7 +272,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | MagSafe-Ladeständer aus Aluminium, silber (`magsafe-ladestander-aus-aluminium-silber-725952`) | 2 | 2 | 3.23–3.23 | 16.90 | 1silver, 2silver |
 | Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`) | 2 | 2 | 3.98–4.98 | 16.90 | Gold, A Gold |
 | Süsswasserperlen-Armband · 18 cm (`susswasserperlen-armband-18-cm-53d7bf`) | 2 | 0 | 16.86–16.86 | 26.90 | Single ring, Double Loop |
-| Paar-Ringe Dream Planet aus 925er Silber (`paar-ringe-dream-planet-aus-925er-silber-907840`) | 2 | 2 | 6.16–11.67 | 20.90 | Silver-Women's, Silver-MEN |
 | Küchenhacker aus 4116 Molybdän-Vanadium-Stahl (`kuchenhacker-aus-4116-molybdan-vanadium-stahl-694036`) | 2 | 2 | 9.48–10.87 | 28.90 | Knife, Knife + sharpener |
 | LED-Tannenzweig-Arrangement · mit Batteriebox (`led-tannenzweig-arrangement-mit-batteriebox-609100`) | 2 | 2 | 3.95–4.83 | 16.90 | No Flower Pot-Pine Branch Flower Arrangement, With A Flower Pot-Pine Branch Flower Arrangement |
 | Lächelnde Katze Weihnachtskranz – roter Dekorationskranz (`lachelnde-katze-weihnachtskranz-roter-dekorati-656400`) | 2 | 2 | 3.16–6.25 | 20.90 | Redbird Garland-20cm Without Light, Cat Flower Crown-40cm Without Light |
