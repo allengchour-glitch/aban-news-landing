@@ -1,6 +1,6 @@
 # Kollektionstexte bewerben nicht kaufbare Ware
 
-Stand: 06.12.2026 12:41 UTC · MELDET NUR, ein Kollektionstext ist eine redaktionelle Entscheidung.
+Stand: 07.12.2026 13:50 UTC · MELDET NUR, ein Kollektionstext ist eine redaktionelle Entscheidung.
 
 | Kollektion | beworbener Name | Treffer im Katalog |
 |---|---|---:|

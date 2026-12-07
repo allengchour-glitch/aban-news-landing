@@ -135,3 +135,4 @@
 2026-12-07T12:47:25Z	up21min	anlaufend	min15	med35	max72	von2000	TIEF	4Skripte	auswahl_nachruesten,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
 2026-12-07T13:08:24Z	up42min	DAUERZUSTAND	min75	med125	max202	von2000	TIEF	4Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-07T13:29:49Z	up64min	DAUERZUSTAND	min91	med97	max304	von2000	TIEF	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
+2026-12-07T13:49:54Z	up84min	DAUERZUSTAND	min1933	med1980	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher

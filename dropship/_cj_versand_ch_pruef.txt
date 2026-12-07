@@ -16254,3 +16254,17 @@ reisetasche-aus-rindsleder-gross-628900	2408020951231629100	16	24.20	ok	landesei
 lassiger-hoodie-mit-reissverschluss-620400	2607220931531621300	16	11.64	ok	landeseite
 faltbarer-reisekoffer-20-zoll-621500	2407280754491621700	11	41.62	ok	landeseite
 samt-hoodie-mit-langen-armeln-615000	2607220858321615900	16	10.85	ok	landeseite
+mobelroller-fur-schwere-objekte-600000	2607220910011600900	16	22.06	ok	landeseite
+multifunktionaler-decken-und-wandreiniger-614200	2607220908441615200	16	12.07	ok	landeseite
+gothic-ripped-pullover-fur-damen-602400	2607221101551603100	16	10.39	ok	landeseite
+elegantes-a-linien-kleid-fur-damen-610500	2607230054131611200	16	11.25	ok	landeseite
+vintage-pullover-mit-jacquard-strick-627900	2607221012431628600	16	11.64	ok	landeseite
+elegantes-strickkleid-mit-ruschensaum-615600	2607230049271616300	16	11.80	ok	landeseite
+hooded-cardigan-aus-strick-611900	2607220941191612500	16	10.85	ok	landeseite
+gerippter-v-pullover-mit-turn-down-kragen-611400	2607220931421612100	16	10.85	ok	landeseite
+strickpullover-im-color-blocking-design-621700	2607220909131622500	16	11.64	ok	landeseite
+herren-strick-shirt-kurzarm-slim-fit-619800	2607221542021610500	16	7.62	ok	landeseite
+herren-kurzarmhemd-mit-knopfen-unifarben-617300	2607221218571618700	16	7.25	ok	landeseite
+chenille-kissenhulle-mit-3d-kleinwurfelmuster-603400	2607220939201604600	16	6.47	ok	landeseite
+herren-kurzarmhemd-gestreift-aus-maulbeerseide-612400	2607220936561615400	16	7.62	ok	landeseite
+fusskettchen-set-mit-farbverlauf-perlen-631800	2607220928571632400	16	5.50	ok	landeseite
