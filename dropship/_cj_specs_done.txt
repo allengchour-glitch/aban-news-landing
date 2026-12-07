@@ -6197,3 +6197,5 @@ leuchtende-buchstaben-schuhe-616500	hat-liste
 grosse-aufbewahrungsbox-fur-kleidung-623500	hat-liste
 herzformige-blatt-halskette-aus-edelstahl-626000	gesetzt-2
 herzformige-bluten-halskette-611100	gesetzt-3
+mattrzen-stopper-604800	gesetzt-2
+prinzessinnen-schuhe-mit-weicher-sohle-und-vel-621300	hat-liste

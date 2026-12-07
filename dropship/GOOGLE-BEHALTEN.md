@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-06 21:39 UTC
+# Google behalten — Stand 2026-12-07 00:32 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**200 Produkte sollen das Tag tragen** (Google-Besuch 200, Anlass 0) · neu 200 · weg 0 · nicht getaggt wegen Hausregel/Status 29 · Rückkehr offen (nicht auf Google, im Manifest): 91 · geschrieben
+**197 Produkte sollen das Tag tragen** (Google-Besuch 197, Anlass 0) · neu 0 · weg 0 · nicht getaggt wegen Hausregel/Status 30 · Rückkehr offen (nicht auf Google, im Manifest): 2 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -13,6 +13,7 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `fajas-colombianas-postpartum-shapewear-889346`: nicht aktiv
 - `faltbares-36w-solarpanel-fur-outdoor-626600`: nicht aktiv
 - `fitness-smart-armband-mit-schrittzahler-und-le-623600`: Hausregel: Tag «auto-entwurf-0926»
+- `holiday-roaming-eau-de-parfum-blumig-fruchtig-977793`: nicht aktiv
 - `kabelloser-spliss-trimmer-fur-langes-haar-353346`: nicht aktiv
 - `kinder-elektro-gabelstapler-fga41606`: nicht aktiv
 - `kostum-hosenanzug-fgss3865`: Hausregel: Tag «kostuem»
@@ -42,64 +43,6 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 
 ## Rückkehr offen (Handstart «aufnehmen» im Workflow «Google-Schaufenster»)
 
-- `2-teilige-mesh-bluse-resille-langarm-mit-hollow-out`
-- `3d-muster-hoodie-fur-herren-624800`
-- `abendkleid-aurora-satin-spaghettitrager-schlitz`
-- `abendkleid-sirene-high-slit-meerjungfrau-mit-schleppe`
-- `augenbrauen-stempel-kit-wasserfest-naturlich-546ee8`
-- `auto-schiebedach-ablaufreiniger-614500`
 - `automatischer-lockenstab-mit-infrarot-technolo-092096`
-- `baby-lauflernschuhe-mit-streifen-35f5fd`
-- `blutstillendes-pulver-fur-hunde-und-katzenkral-613600`
-- `bugelfreies-langarm-polohemd-fur-herren-604700`
-- `buro-nickerchen-kissen-fur-den-schreibtisch-635600`
-- `dekorative-bucherregal-laternenlampe-607700`
-- `dr-japanische-sakura-creme-178242`
-- `elastisches-seidenhemd-fur-herren-langarmlig-619500`
-- `elegantes-figurbetontes-abendkleid-mit-schlitz-601200`
-- `englische-madchenlederschuhe-mit-weichsohle-605700`
-- `ferngesteuerte-infrarot-wurst-223168`
-- `fledermaus-lampe-631400`
-- `gaming-controller-mit-rgb-beleuchtung-604800`
-- `geflochtene-haremshose-herren-trendig-615700`
-- `geflochtener-kissenbezug-aus-baumwoll-leinen-ec3af1`
-- `gymnastikschuhe-fur-damen-601200`
-- `haarbursten-tasche-610700`
-- `halsband-mit-glocke-und-blumen-design-050368`
-- `handgemachte-press-on-nagel-im-gothic-stil-637800`
-- `handy-schutzfolie-mit-anime-stickern-968512`
-- `herren-clutch-aus-vollleder-634000`
-- `herren-hemd-mit-blumenprint-und-kurzarm-632200`
-- `herren-leinenhose-lino-locker-atmungsaktiv`
-- `herren-lumberjack-hosen-605700`
-- `herren-sneaker-korean-style-atmungsaktiv-961984`
-- `herren-weste-mit-drachen-skala-muster-609600`
-- `herrenuhr-mit-ewigem-kalender-und-mondphase-654976`
-- `herzschlag-kissen-fur-hund-katze-600500`
-- `ice-out-bling-diamond-luxusuhr-fur-herren-791936`
-- `intelligenter-futterautomat-mit-keramiknapf-200640`
-- `kariertes-familien-pyjama-set-mit-hirschgeweih-616100`
-- `keilabsatz-sandalen-mit-fischmaul-zehenpartie-611300`
-- `kinder-basketballschuhe-mit-drehverschluss-602600`
-- `koreanische-campus-laufschuhe-e17e6f`
-- `koreanischer-slim-anzug-973760`
-- `kupfer-lowe-dekoration-623200`
-- `kupferarmreif-mit-bunten-zirkonia-einlagen-614900`
-- `kuscheldecke-mit-halloween-print-611200`
-- `lauflern-socken-mit-grip-288576`
-- `led-lichtervorhang-santa-claus-637700`
 - `led-wasserwellen-projektionsleuchte-677504`
-- `lederjacke-im-korean-style-fur-herren-636600`
-- `leinen-set-lino-weste-weite-hose`
-- `leinenhemd-fur-herren-im-chinesischen-stil-624000`
-- `lenkrad-aufsatz-fur-ps5-controller-610500`
-- `leoparden-volantkleid-fur-den-sommer-462400`
-- `leuchtendes-diamond-painting-fur-erwachsene-557376`
-- `loungewear-pyjama-set-fur-die-ganze-familie-603800`
-- `manner-geldborse-mit-tri-fold-design-607600`
-- `marathon-carbon-racing-laufschuhe-609500`
-- `mattes-portugiesisches-besteck-set-24-teilig-059968`
-- `maxi-kleid-aria-langarm-tailliert-mit-gurtel`
-- `mesh-haartrockenhaube-fur-locken-627900`
-- `nagelverlangerungs-gel-set-198336`
 
