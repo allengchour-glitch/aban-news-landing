@@ -393,3 +393,8 @@
 2026-12-05	gid://shopify/Product/16763506164103	natel	Geldbörse mit Handyhülle
 2026-12-06	gid://shopify/Product/16766359306631	natel	Wasserdichte Handyhalterung für Bad und Küche
 2026-12-06	gid://shopify/Product/16766354194823	trottinett	Elektro-Scooter, klappbar, 4 Räder, 20 km/h
+2026-12-07	gid://shopify/Product/16767158550919	natel	Handytasche mit Schloss und Schultergurt
+2026-12-07	gid://shopify/Product/16767158878599	natel	Handytasche aus Schafleder mit Rautenstickerei
+2026-12-07	gid://shopify/Product/16767238570375	natel	Lange Leder-Handytasche mit Reissverschluss
+2026-12-07	gid://shopify/Product/16767470076295	natel	Einhand-Tastatur mit Maus und Handyhalter
+2026-12-07	gid://shopify/Product/16767473779079	finken	Hausschuhe mit Kuh-Motiv, flauschig

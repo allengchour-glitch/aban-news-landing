@@ -15442,3 +15442,8 @@ rosa-blumen-mesh-kleid-638100	2607170440041639400	16	9.29	ok	landeseite
 ohne-trager-sequins-camisole-damenoberteil-607300	2607170436031608100	16	6.80	ok	landeseite
 mesh-fischschwanz-rock-damen-625900	2607170411181626600	16	7.43	ok	landeseite
 damen-transparent-top-mit-print-tragern-636600	2607170403091637700	16	5.74	ok	landeseite
+midi-kleid-mit-floralem-print-611900	2607170401141612800	16	10.48	ok	landeseite
+wei-er-mini-rock-mit-spitze-casual-damenlook-639800	2607170347221630500	16	6.80	ok	landeseite
+damen-wei-es-leinenhemd-im-franzosischen-stil-609200	2607170753451600000	16	9.29	ok	landeseite
+leinen-bequem-pass-damenbluse-622400	2607170730291623000	16	9.29	ok	landeseite
+damenlangarmshirt-615500	2607170618571616200	16	9.29	ok	landeseite

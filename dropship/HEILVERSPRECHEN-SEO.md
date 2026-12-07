@@ -1,12 +1,14 @@
-# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-06 08:58 UTC
+# Heilversprechen in SEO-Feldern und Handles — Stand 2026-12-07 05:10 UTC
 
-Geprüft: 58078 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
+Geprüft: 58895 aktive Produkte · SEO bereinigt: 0 · Fehler: 0
 
 ## Offen (Produkttitel selbst noch mit Muster → Hauptwache/Ersatztabelle)
 
 - `physiotherapie-kissen-fur-die-halswirbelsaule-818449` — SEO-Titel: Physiotherapie-Kissen für die Halswirbelsäule | LuxeStyle CH
 - `lehrmodell-rheumatischer-handflachenlasionen-602900` — SEO-Titel: Lehrmodell rheumatischer Handflächenläsionen | LuxeStyle CH
 - `beauty-instrument-zur-akne-marken-reparatur-563136` — SEO-Titel: Beauty-Instrument zur Akne-Marken-Reparatur | LuxeStyle CH
+- `akne-reinigungsgerat-ultraschall-214272` — SEO-Titel: Akne-Reinigungsgerät Ultraschall | LuxeStyle CH
+- `akne-lichttherapiegerat-kabellos-mit-ladestati-f9752b` — SEO-Titel: Akne-Lichttherapiegerät kabellos mit Ladestation | LuxeStyle CH
 - `waschbare-inkontinenz-pads-fur-senioren-630800` — SEO-Titel: Waschbare Inkontinenz-Pads für Senioren | LuxeStyle CH
 
 ## Handles mit Krankheitswort (4) — Umbenennen nur mit 301, Betreiber-/Sichtprüfung

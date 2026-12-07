@@ -1224,3 +1224,5 @@ gid://shopify/Product/15509380039041	draft-ausverkauft	Unifarbener Laptop-Rucksa
 gid://shopify/Product/15516219638145	draft-ausverkauft	USB-Heizkissen mit Graphen-Technologie
 gid://shopify/Product/15517553688961	draft-ausverkauft	Business Casual Rucksack mit grosser Kapazität
 gid://shopify/Product/15517654188417	draft-ausverkauft	Camping-Box aus Stoff mit zwei Fächern
+gid://shopify/Product/15522152087937	draft-ausverkauft	Freizeit-Rucksack für Damen aus Oxford-Stoff
+gid://shopify/Product/15522451095937	draft-ausverkauft	Smartwatch mit Bluetooth-Telefonie & AMOLED-Display
