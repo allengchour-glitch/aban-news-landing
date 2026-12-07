@@ -15496,3 +15496,9 @@ blaue-perlenkette-635900	2607171336381636500	16	4.60	ok	landeseite
 mini-drohne-901888	1464809900256399360	7	11.46	ok	landeseite
 buntstein-halsband-632300	2607171333441632900	16	4.63	ok	landeseite
 sternen-halskette-626200	2607171330341626900	16	4.89	ok	landeseite
+exotisches-kupfer-schmuckset-mit-tier-motiven-603900	2607171325171604600	16	4.66	ok	landeseite
+e58-faltbare-wifi-drohne-mit-fernsteuerung-685056	1446351337263599616	0	-	KEINE CH-Option → DRAFT	landeseite
+halskette-armband-set-sterne-mond-605000	2607171321241605600	16	4.73	ok	landeseite
+mini-drohne-mit-led-kamera-309568	1440559799417835520	7	10.77	ok	landeseite
+clavicle-chain-armband-und-halskette-set-616000	2607171311151616600	16	4.83	ok	landeseite
+quadrocopter-mit-hd-kamera-und-gestensteuerung-548096	1435881811891851264	7	14.25	ok	landeseite
