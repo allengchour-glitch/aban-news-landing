@@ -1218,3 +1218,23 @@
 16765479911815	kein-stecker-merkmal	2026-12-06	Nadelspindler für Nähmaschinen
 16766003478919	kein-stecker-merkmal	2026-12-06	Ladegerät-Set für 4- bzw. 8-Lithiumbatterien
 16766003970439	unklar-eu-vorhanden:EU/UK/US	2026-12-06	GaN Schnellladegerät mit Digitalanzeige
+16766004199815	kein-stecker-merkmal	2026-12-07	Intelligenter Schnelllade-Adapter mit Voll-Ladungserkennung
+16766343283079	kein-stecker-merkmal	2026-12-07	Hautpflege-Stift mit LCD-Display und Ladestation
+16766345609607	unklar-eu-vorhanden:EU/UK/US	2026-12-07	Haartrockner mit Ionen-Funktion und Klappgriff
+16766345904519	kein-stecker-merkmal	2026-12-07	MagSafe-Ladeständer aus Aluminium, silber
+16766350066055	mehrere-varianten	2026-12-07	Lockenstab mit Ionenfunktion · 30 W
+16766350164359	unklar-eu-vorhanden:AU/EU/UK/US	2026-12-07	Lockenstab mit Glättfunktion · 35 W
+16766350393735	mehrere-varianten	2026-12-07	Mini-Glätteisen kabellos, Glätten & Locken
+16766353867143	kein-stecker-merkmal	2026-12-07	Thermage-Farblicht-Beauty-Gerät mit IPL & Vibration
+16766359437703	mehrere-varianten	2026-12-07	Handnähmaschine mit Zubehör · schwarz
+16767272124807	eu-variante-belegt	2026-12-07	IPL-Haarentfernungsgerät mit 5 Stufen
+16767308562823	kein-stecker-merkmal	2026-12-07	Akne-Lichttherapiegerät kabellos mit Ladestation
+16767317770631	nur-eu-version	2026-12-07	Elektrische Nähmaschine für den Tisch · 12 Sticharten
+16767356010887	mehrere-varianten	2026-12-07	USB-Kaffeemaschine mit Mahlwerk, 220 ml
+16767377604999	mehrere-varianten	2026-12-07	IPL-Haarentfernungsgerät für den ganzen Körper
+16767448580487	kein-stecker-merkmal	2026-12-07	Holz-Multiplikationstisch zum Lernen
+16767468405127	kein-stecker-merkmal	2026-12-07	Elektrischer Mini-Entsafter · USB-magnetisch · 350 ml
+16767469355399	kein-stecker-merkmal	2026-12-07	Magnetisches Wireless-Ladegerät für Smartwatch
+16767469486471	mehrere-varianten	2026-12-07	USB-Ladegerät 12–24 V für Auto & Boot
+16767469650311	draft-kein-eu-stecker:US	2026-12-07	Heizlüfter mit beweglichem Kopf, weiss
+16767501042055	kein-stecker-merkmal	2026-12-07	HDMI-Wireless-Screen-Adapter · 5G

@@ -126,3 +126,4 @@ CJDK296672101AZ	2026-12-07	schnitt 3: UNGEEIGNET: nur 5.0 s sauberes Material (<
 1576449715112259584	2026-12-07	schnitt 4: PRUEFUNG: Loop-Naht 4.92 > 1,3 x Referenz 0.93
 1719592671573970944	2026-12-07	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: 5 lateinische Woerter (bottom, charging, english, menu, this); Schwarzbild)
 A5095992-16BF-483E-A374-2CDCF4EE9291	2026-12-07	schnitt 3: UNGEEIGNET: kein sauberes Material (Fremdtext: Textzeilen in 60% der Bilder ohne lesbares Latein (Verdacht chinesische/fremde Schrift — OCR liest Szenentext nicht); kein nutzbarer Rest (Uebergang/Standbild/Wisch/Intro))
+1722888488040800256	2026-12-07	schnitt 4: PRUEFUNG: erster Schnitt unsichtbar (Staerke 1.6 < 2.5) — Hook-Regel <= 1,3 s verletzt

@@ -1,3 +1,15 @@
+# Netzstecker unklar — Stand 2026-12-07
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16766345609607` Haartrockner mit Ionen-Funktion und Klappgriff — CJ EU/UK/US · unsere SKU `CJ-1401809125272326144` · EU-SKU `CJJY116320210JQ`
+- `16766350164359` Lockenstab mit Glättfunktion · 35 W — CJ AU/EU/UK/US · unsere SKU `CJ-2612021117051630800` · EU-SKU `CJYD377224405EV`
+
+## Auf DRAFT (keine EU-Version bei CJ)
+
+- `16767469650311` Heizlüfter mit beweglichem Kopf, weiss — nur US
+
+---
 # Netzstecker unklar — Stand 2026-12-06
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -50,6 +62,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 

@@ -1,6 +1,6 @@
 # Rankende Seiten, die es nicht mehr zu kaufen gibt
 
-> **Stand: 06.12.2026 10:40 UTC.** An einem Katalog, an dem taeglich Waechter arbeiten, altert
+> **Stand: 07.12.2026 12:43 UTC.** An einem Katalog, an dem taeglich Waechter arbeiten, altert
 > diese Liste in Stunden. Vor jeder Reparatur den Status am OBJEKT nachmessen.
 
 Automatisch erzeugt von `automation/tote_rankings.py`. Google schickt Besucher
@@ -25,6 +25,10 @@ Gesichtsmassagegerät  ·  **~210 Suchen/Monat** betroffen
 ## /products/automatik-huhnerfutterer-rattenfest-4-port-gro-531522  — **DRAFT**
 Automatischer Hühner-Futterautomat · rattensicher, 4 Öffnungen  ·  **~170 Suchen/Monat** betroffen
 - «futterautomat für hühner» — Position 43, 170/Monat
+
+## /products/mini-drohne-mit-dual-kamera-und-fernsteuerung-649344  — **DRAFT**
+Mini-Drohne mit Dual-Kamera und Fernsteuerung  ·  **~140 Suchen/Monat** betroffen
+- «mini drohne mit kamera» — Position 50, 140/Monat
 
 ## /products/holz-kleiderstander-617200  — **DRAFT**
 Holz-Kleiderständer  ·  **~140 Suchen/Monat** betroffen

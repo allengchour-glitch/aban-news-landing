@@ -1,10 +1,10 @@
-# Weiterleitungen ins Leere — Stand 2026-12-06 10:51 UTC (FIX, Lauf 2026-12-06T1051)
+# Weiterleitungen ins Leere — Stand 2026-12-07 12:46 UTC (FIX, Lauf 2026-12-07T1242)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
 - Weiterleitungen gesamt: 1962
-- Ziel lebt: 1926 · zwei Sprünge (Kette): 0 · ins Leere: 2 (2 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
-- Dieser Lauf: gedreht 0 · angelegt 0 · offen 2 · Fehler 0
+- Ziel lebt: 1925 · zwei Sprünge (Kette): 0 · ins Leere: 3 (3 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Dieser Lauf: gedreht 1 · angelegt 1 · offen 2 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 
 ## Offen (Mensch entscheidet)
@@ -13,6 +13,14 @@ Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Reg
 |---|---:|---|
 | /products/kostum-hexe-magie-fgssck4194 | 1 | kein eindeutiges Ziel |
 | /products/y2hdmax-retro-gaming-konsole-3b78d0 | 1 | kein eindeutiges Ziel |
+
+## Neu angelegt (totes Ziel → Ersatz)
+
+- /products/s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408 → /collections/elektronik-technik (Kategorie aus Produkt)
+
+## Gedreht
+
+- /products/4k-drohne-mit-3-seitiger-hindernisvermeidung-929408 : /products/s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408 → /collections/elektronik-technik (Kategorie aus Produkt)
 
 ## Set/Stück/«mit X» fehlt im Ziel — melden, nicht drehen (automation/bestandteil_regel.py)
 

@@ -28,3 +28,4 @@ gid://shopify/Product/16615393460615	Fensterputzroboter mit geplanter Route
 gid://shopify/Product/16615822098823	Dreidimensionales Holz-Puzzle mit Musik
 gid://shopify/Product/16651340087687	Rollenpapier-Handwerkzeug
 gid://shopify/Product/15503127413121	Elektrischer Messerschärfer mit Diamant + Harz
+gid://shopify/Product/16766364877191	Paar-Ringe Dream Planet aus 925er Silber

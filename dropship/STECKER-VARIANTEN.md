@@ -1,4 +1,4 @@
-# Netzstecker je Variante — Stand 2026-12-06
+# Netzstecker je Variante — Stand 2026-12-07
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
@@ -11,7 +11,6 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 |---|---|---|---|---|
 | `15447865491841` Xingrui Digital-Schnellladegerät Schwarz | ok-gesperrt | 1 | KR:1 | 0 |
 | `15447878762881` Babyphone mit HD-Kamera und App-Zugriff | ok-gesperrt | 1 | AU:1 | 0 |
-| `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
 | `15496359838081` Olayks Mini-Bratpfanne für Zuhause | ok-gesperrt | 1 | CN:1 | 0 |
 | `15496405451137` Automatischer Lockenstab mit Keramik-Rollaufsatz | ok-gesperrt | 9 | UK:4,US:9 | 0 |
 | `15496530723201` TYME 3-in-1 Spray-Glätteisen & Lockenstab | ok-gesperrt | 1 | US:1 | 1 |
@@ -88,4 +87,5 @@ Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). 
 | `15495136215425` WLAN-Überwachungskamera für Zuhause | ok-gesperrt | 1 | US:1 | 2 |
 | `15495190348161` Elektrischer Glättbürste mit LED-Display | ok-gesperrt | 1 | AU:1,US:1 | 1 |
 | `15495214072193` Dual-Port USB-C Schnellladeadapter 20W | ok-gesperrt | 1 | AU:1,UK:1,US:1 | 0 |
+| `15495319388545` Haar-Volumen-Heizclip | ok-gesperrt | 2 | CN:2 | 0 |
 | `15495321584001` Smart Travel Charger mit Schnellladefunktion | reiseadapter-ausgenommen | 2 | AU:2,UK:2,US:2 | 2 |
