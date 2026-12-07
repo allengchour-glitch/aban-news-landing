@@ -1,8 +1,9 @@
 // Prüft die klebende Handy-Leiste LX-KAUFLEISTE-POD-0712 am LIVE-Shop im echten Browser (390×844; ein Desktop-Lauf 1440×900).
 //   node dropship/pod-kaufleiste-0712/pruefen_live.mjs [/products/<handle> …]    (Vorgabe: die vier Selbstgestalten-Seiten + Gegenproben)
-// Je Seite: (1) Marke im ausgelieferten HTML? (2) Leiste sichtbar, fixed, z-index 3, Knopf antippbar (elementFromPoint), nichts liegt über dem Inhalt der Leiste
+// Je Seite: (1) Marke im ausgelieferten HTML? (2) Leiste sichtbar, fixed, z-index 4, Knopf antippbar (elementFromPoint), nichts liegt über dem Inhalt der Leiste
 // (3) Kollision mit Hilfe-Knopf #luxas / Cookie-Banner / Wunschlisten-Hinweis gemessen (4) Gestalter im Bild → Leiste weg, dahinter wieder da, Seitenende → weg
 // (5) Tipp auf den Knopf springt zum Gestalter. Gegenproben: normale Produktseite (keine Leiste, Theme-Leiste wie bisher), gesperrte Personalisierung (keine Leiste), Desktop (keine Leiste).
+// FEINSCAN=erste (Vorgabe) | alle | aus: Feinscan alle 20 px auf der ersten / allen Seiten (je ≈ 60 s).
 // Bot-Schutz des Shops: ≥ 10 s Abstand zwischen Seitenaufrufen; bei 429/403 100 s Pause und ein zweiter Versuch. Legt nichts in den Warenkorb.
 // Hinweis: von der Cloud-IP kommt die öffentliche Seite teils aus einem älteren Zwischenspeicher. Fehlt die Marke, steht in der Ausgabe «MARKE FEHLT» —
 // dann mit ?preview_theme_id=<MAIN> oder WebFetch gegenprüfen, nicht auf die Layoutzahlen vertrauen.
@@ -42,6 +43,27 @@ const messen = (p) => p.evaluate(() => {
 });
 const z = (s) => JSON.stringify(s);
 
+// Feinscan: alle 20 px durch die Seite; an jeder Stelle, an der die Leiste sichtbar ist, darf über ihr (ausser dem Hilfe-Knopf) nichts anderes liegen.
+// Anlass 07.12.2026: bei z-index 3 lag der Merken-Knopf (.lux-wish--pdp, z-index 3, im Dokument später) über der Leiste und nahm Tipps weg; ein grober Durchlauf (alle 350 px) fand das nicht.
+// Ohne Übergangsanimationen (reducedMotion), sonst zeigt das Ein-/Ausblenden kurz fremde Elemente.
+const feinscan = (p, schritt = 20) => p.evaluate(async (schritt) => {
+  const bar = document.querySelector('.lspod-leiste'); const hoehe = document.documentElement.scrollHeight;
+  const beschr = (e) => { const s = getComputedStyle(e); return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + ` [${s.position} z=${s.zIndex}]`; };
+  let sichtbar = 0, versteckt = 0; const schlecht = new Map();
+  for (let y = 0; y < hoehe; y += schritt) {
+    window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 90));
+    const cs = getComputedStyle(bar); if (cs.display === 'none' || cs.visibility === 'hidden') { versteckt++; continue; }
+    sichtbar++; const b = bar.getBoundingClientRect();
+    for (const x of [10, 40, 80, 130, 200, 260, 310]) for (const f of [0.1, 0.4, 0.75, 0.95]) {
+      const e0 = document.elementsFromPoint(x, b.top + b.height * f)[0]; if (!e0 || e0.closest('.lspod-leiste') || e0.closest('#luxas')) continue;
+      const k = beschr(e0); const w = schlecht.get(k) || { treffer: 0, ersteScrollY: Math.round(scrollY) }; w.treffer++; schlecht.set(k, w);
+    }
+  }
+  window.scrollTo(0, 0);
+  return { hoehe, sichtbar, versteckt, schlecht: [...schlecht.entries()].map(([element, v]) => ({ element, ...v })) };
+}, schritt);
+const FEIN = process.env.FEINSCAN || 'erste';   // erste | alle | aus
+
 const befunde = []; const ok = (name, b, detail = '') => { if (!b) befunde.push(`${name}${detail ? ' — ' + detail : ''}`); return b; };
 const browser = await starte();
 try {
@@ -70,7 +92,7 @@ try {
     if (!ok(`${ziel.pfad}: Marke im ausgelieferten HTML`, a.marke, 'MARKE FEHLT (Zwischenspeicher? mit ?preview_theme_id oder WebFetch gegenprüfen)')) { await ctx.close(); continue; }
     ok(`${ziel.pfad}: Leiste da`, a.hatLeiste);
     ok(`${ziel.pfad}: Leiste sichtbar im ersten Bildschirm, am unteren Rand`, a.sicht === 'flex/visible' && a.bar && a.bar.b === 844 && a.bar.y > 700, z(a.bar));
-    ok(`${ziel.pfad}: fixed, z-index 3`, a.pos === 'fixed' && a.z === '3', `${a.pos}/${a.z}`);
+    ok(`${ziel.pfad}: fixed, z-index 4 (über den Merken-Knöpfen 3, unter dem Hilfe-Knopf 5)`, a.pos === 'fixed' && a.z === '4', `${a.pos}/${a.z}`);
     ok(`${ziel.pfad}: Preis steht in der Leiste`, /CHF\s?\d/.test(a.preis || ''), a.preis);
     ok(`${ziel.pfad}: Knopf antippbar (liegt oben)`, a.knopfTreffer === 'leiste', a.knopfTreffer);
     ok(`${ziel.pfad}: Preis liegt oben`, a.preisTreffer === 'leiste', a.preisTreffer);
@@ -99,6 +121,13 @@ try {
     const e = await p.evaluate(() => { const d = document.getElementById('lspod-start') || document.querySelector('.lspod-designer-v6'); return { top: d ? Math.round(d.getBoundingClientRect().top) : null, hash: location.hash }; });
     console.log('  E nach Tipp ' + z(e));
     ok(`${ziel.pfad}: Tipp springt zum Gestalter (Oberkante im Bild)`, e.top !== null && e.top >= -40 && e.top < 400, z(e));
+    if (FEIN === 'alle' || (FEIN === 'erste' && ziel === liste[0])) {
+      await p.emulateMedia({ reducedMotion: 'reduce' }); await p.waitForTimeout(300);
+      await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); } window.scrollTo(0, 0); });
+      await p.waitForTimeout(1200);
+      const f = await feinscan(p); console.log('  F Feinscan alle 20 px ' + z(f));
+      ok(`${ziel.pfad}: Feinscan — nichts Fremdes über der sichtbaren Leiste`, f.schlecht.length === 0 && f.sichtbar > 20, z(f.schlecht) + ' sichtbar=' + f.sichtbar);
+    }
     if (p.__fehler.length) console.log('  Seitenfehler: ' + p.__fehler.join(' | '));
     ok(`${ziel.pfad}: keine JavaScript-Fehler der Seite`, p.__fehler.length === 0, p.__fehler.join(' | '));
     await ctx.close();

@@ -211,7 +211,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (alt === sich) soll = alt;
       else if (alt === einfuegen(sich)) soll = sich;                                   // Normalfall: Live = Sicherung + Block → Sicherung exakt
       else if (process.env.SICHERUNG_ERZWINGEN === '1') { soll = sich; hinweis = 'Live wich von «Sicherung + Block» ab; SICHERUNG_ERZWINGEN=1: ganze Sicherung eingespielt (spätere Fremdänderungen gehen verloren)'; }
-      else { soll = entfernen(alt); hinweis = 'Live wich von «Sicherung + Block» ab (andere Änderungen seit dem Einbau): nur der Block wurde entfernt, die Datei ist NICHT byte-gleich der Sicherung'; }
+      else {
+        soll = entfernen(alt);   // Blocktext weicht vom heutigen block.liquid ab (ältere Fassung) oder die Datei wurde seither anderweitig geändert: nur die Marken-Region wird entfernt
+        hinweis = soll === sich ? 'Block über die Marken-Region entfernt (Blocktext war eine ältere Fassung); das Ergebnis ist byte-gleich der Sicherung'
+          : 'Live wich von «Sicherung + Block» ab (andere Änderungen seit dem Einbau): nur der Block wurde entfernt, die Datei ist NICHT byte-gleich der Sicherung';
+      }
     }
   } catch (e) { console.error('[' + (rueck ? 'zurueck' : 'einbauen') + '] ' + e.message); fertig(5, { fehler: e.message }); }
   if (hinweis) console.log('HINWEIS ' + hinweis);
