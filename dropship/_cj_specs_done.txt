@@ -6251,3 +6251,5 @@ herren-gurteltasche-aus-erstem-leder-robust-un-614100	gesetzt-3
 halbkorper-modell-aus-leinen-612300	nicht-aktiv
 chiffon-kleid-mit-3d-effekt-627200	hat-liste
 oktopus-kleiderstander-601000	hat-liste
+tagliche-freizeittasche-fur-damen-herren-618700	gesetzt-3
+elegantes-langkleid-mit-blumenmuster-636500	hat-liste
