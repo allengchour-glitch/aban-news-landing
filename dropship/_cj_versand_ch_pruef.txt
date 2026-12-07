@@ -17331,3 +17331,7 @@ gerader-jeanshosen-615300	2607270757341617900	16	11.38	ok	landeseite
 schlanke-denim-shorts-605300	2607011042231605800	16	10.62	ok	landeseite
 weite-damen-hosen-617500	2607010602201618200	16	12.23	ok	landeseite
 retro-bikerhosen-621000	2607010315151621700	16	14.90	ok	landeseite
+elegante-damen-jeans-602100	2606301207391602700	16	13.69	ok	landeseite
+hohe-taille-jeans-626800	2606210714021627600	16	11.16	ok	landeseite
+foto-projektionsanhanger-634700	2607270918041635300	16	4.42	ok	landeseite
+herren-strickpullover-615800	2607270912571616500	16	20.38	ok	landeseite
