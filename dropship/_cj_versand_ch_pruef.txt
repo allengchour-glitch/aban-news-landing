@@ -15972,3 +15972,7 @@ spitzenkleid-mit-krawattenhals-614600	2607210743571615800	16	9.29	ok	landeseite
 rot-weiss-kariertes-armelloses-damenkleid-626600	2607210718131627500	16	9.29	ok	landeseite
 strickpullover-mit-v-ausschnitt-624800	2607210748531625400	16	9.29	ok	landeseite
 high-waist-minirock-mit-spitze-611600	2607210741581612200	16	7.43	ok	landeseite
+sportlicher-sommerrock-fur-damen-629100	2607210728211620000	16	7.43	ok	landeseite
+futterautomat-fur-katzen-aus-weizenstroh-607500	2607210649321608100	16	18.93	ok	landeseite
+herren-kapuzenjacke-im-retro-stil-637500	2607210557331638200	16	11.61	ok	landeseite
+bento-box-im-japanischen-stil-630500	2607210847541631100	16	10.77	ok	landeseite
