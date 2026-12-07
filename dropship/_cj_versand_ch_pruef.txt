@@ -15559,3 +15559,7 @@ cardigan-aus-kunstwolle-628800	2607171454371629400	16	11.34	ok	landeseite
 geripptes-langarmshirt-fur-damen-604700	2607171447491605400	16	8.35	ok	landeseite
 herren-camisole-unterhemd-slim-fit-612600	2607170836501613300	16	6.01	ok	landeseite
 retro-blumenkleid-624800	2607180407261625400	16	10.85	ok	landeseite
+bedrucktes-mini-kleid-mit-langen-armeln-614500	2607180333371615200	16	11.64	ok	landeseite
+elegantes-strickkleid-mit-perlen-details-633200	2607180231581633800	16	14.37	ok	landeseite
+tang-anzug-top-mit-3d-digitaldruck-607300	2607180352001608300	16	7.43	ok	landeseite
+damen-strickpullover-mit-farbblock-muster-623400	2607180534041624000	16	10.85	ok	landeseite
