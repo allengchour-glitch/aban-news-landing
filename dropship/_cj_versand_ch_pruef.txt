@@ -15563,3 +15563,13 @@ bedrucktes-mini-kleid-mit-langen-armeln-614500	2607180333371615200	16	11.64	ok	l
 elegantes-strickkleid-mit-perlen-details-633200	2607180231581633800	16	14.37	ok	landeseite
 tang-anzug-top-mit-3d-digitaldruck-607300	2607180352001608300	16	7.43	ok	landeseite
 damen-strickpullover-mit-farbblock-muster-623400	2607180534041624000	16	10.85	ok	landeseite
+v-neck-strick-cardigan-mit-knopfleiste-614100	2607180033451615500	16	11.64	ok	landeseite
+cooler-ripped-denim-jupe-mit-fransen-627700	2607180457491628300	16	10.24	ok	landeseite
+midi-rock-mit-stickerei-und-elastikbund-617500	2607171338181618100	16	10.09	ok	landeseite
+handtuchtasche-aus-bio-baumwolle-602800	2607180352041604300	16	7.80	ok	landeseite
+kabel-organizer-fur-den-schreibtisch-6er-pack-630000	2607180310051630800	16	4.71	ok	landeseite
+isolierbecher-mit-temperaturanzeige-605700	2607170702011606300	7	10.27	ok	landeseite
+vintage-freizeitjacke-fur-herren-617200	2607180321281617800	16	14.37	ok	landeseite
+retro-taoist-robe-zen-jacke-fur-herren-611400	2607180318271612000	16	10.09	ok	landeseite
+retro-shirt-mit-dreiviertelarmeln-fur-herren-639000	2607180306031639800	16	13.03	ok	landeseite
+vintage-loose-fit-jacke-mit-3-4-armeln-611600	2607180300411612900	16	10.85	ok	landeseite
