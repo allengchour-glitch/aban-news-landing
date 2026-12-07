@@ -19,8 +19,9 @@ Auswertungsarten (Spalte «art»):
   exit     Exit 0 = ok, alles andere ⚠️
   puppen   Exit 0 = ok, 1 = «nur die Kollektion hinkt» (ok, Smart-Kollektionen brauchen Minuten), 2 = ⚠️
   zeile    die Ausgabe trägt «<NAME>: ok» und weder ⚠️ noch «unklar»
-  info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 ODER wenn die Ausgabe eine Zeile mit «⚠️ TEMPO» trägt (uhren_specs_vorn.py: zu langsam,
-           kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
+  info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 (Fehler, Schreibfehler des Verlaufs, unplausible Messung: Exit 1 und letzte Zeile «⚠️ TEMPO: Messung unplausibel …»)
+           ODER wenn die Ausgabe — in IRGENDEINER Zeile, hinter ihr steht bei VERLAUF_SCHREIBEN=1 noch die Quittung «Verlauf: …» — eine Zeile mit «⚠️ TEMPO» trägt
+           (uhren_specs_vorn.py: zu langsam, kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
@@ -263,6 +264,11 @@ def selbsttest():
     gleich("lauf: ein ⚠️ und ein fehlendes Werkzeug → Exit 1, beide mit ⚠️ und gezählt, «1 von 3 in Ordnung»",
            lauf_probe([("GUT", ["python3", werkzeug], "exit", "x"), ("SCHLECHT", ["python3", werkzeug], "exit", "x"), ("FEHLT", ["python3", os.path.join("tools", "gibt_es_nicht_xyz.py")], "exit", "x")]),
            (1, ["✅ GUT: alles gut", "⚠️ SCHLECHT: Befund", "⚠️ FEHLT: Werkzeug fehlt (tools/gibt_es_nicht_xyz.py)", "TÄGLICHE PRÜFUNGEN: 1 von 3 in Ordnung"]))
+    # jedes der beiden Ereignisse einzeln: im gemischten Fall oben hielte das eine den Exit-Code auf 1, wenn das andere nicht mitgezählt würde
+    gleich("lauf: NUR ein ⚠️-Ergebnis → Exit 1, «1 von 2 in Ordnung»", lauf_probe([("GUT", ["python3", werkzeug], "exit", "x"), ("SCHLECHT", ["python3", werkzeug], "exit", "x")]),
+           (1, ["✅ GUT: alles gut", "⚠️ SCHLECHT: Befund", "TÄGLICHE PRÜFUNGEN: 1 von 2 in Ordnung"]))
+    gleich("lauf: NUR ein fehlendes Werkzeug → Exit 1, «1 von 2 in Ordnung»", lauf_probe([("GUT", ["python3", werkzeug], "exit", "x"), ("FEHLT", ["python3", os.path.join("tools", "gibt_es_nicht_xyz.py")], "exit", "x")]),
+           (1, ["✅ GUT: alles gut", "⚠️ FEHLT: Werkzeug fehlt (tools/gibt_es_nicht_xyz.py)", "TÄGLICHE PRÜFUNGEN: 1 von 2 in Ordnung"]))
     gleich("lauf: der Probelauf hat PRUEFUNGEN und _start zurückgesetzt", (PRUEFUNGEN is pr0, _start is st0), (True, True))
     # Umgebung der Uhren-Prüfung: sie (und nur sie) bekommt den Schreibschalter des Verlaufs
     gleich("UMGEBUNG: UHREN-DATENBLATT setzt genau VERLAUF_SCHREIBEN=1", UMGEBUNG.get("UHREN-DATENBLATT"), {"VERLAUF_SCHREIBEN": "1"})
@@ -290,7 +296,7 @@ def selbsttest():
 
 REPO_ZEILE = "REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))"
 
-MUTATIONEN = [   # (Name, Muster im Code vor dieser Liste — muss genau 1× stehen, Ersatz)
+MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss genau 1× im PROGRAMMCODE stehen (nicht in selbsttest(), mutation(), MUTATIONEN); mit Ziel-Funktion muss es vollständig in ihr liegen
     ("⚠️-Erkennung für «⚠️ TEMPO» entfernt (Auftrag: der Selbsttest muss fallen)", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', "warn = []"),
     ("Erkennung sucht «Tempo» statt «TEMPO»", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', 'warn = [z for z in zeilen if "⚠️ Tempo" in z]'),
     ("Erkennung ohne Variationsselektor (U+FE0F) — der Erzeuger schreibt ihn mit", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', 'warn = [z for z in zeilen if "\\u26a0 TEMPO" in z]'),
@@ -314,15 +320,40 @@ MUTATIONEN = [   # (Name, Muster im Code vor dieser Liste — muss genau 1× ste
 ]
 
 
+def _bereiche(quelle):
+    """Für die Mutationsprobe: (gesperrt, funktionen) — beides Zeichenbereiche [von, bis) im Quelltext.
+    gesperrt: selbsttest(), mutation() und MUTATIONEN. Dort stehen die erwarteten Texte und die Muster selbst; ein Treffer dort wäre «ich habe den Test selbst kaputt gemacht», kein Mutant.
+    funktionen: alle Funktionen der obersten Ebene (Name → Bereich), damit jeder Mutant Zeile und Funktion nennt und ein Ziel-Feld prüfbar ist."""
+    anfang, summe = [], 0
+    for z in quelle.split("\n"):
+        anfang.append(summe)
+        summe += len(z) + 1
+    anfang.append(summe)
+    gesperrt, funktionen = [], {}
+    for k in ast.parse(quelle).body:
+        von, bis = anfang[k.lineno - 1], anfang[k.end_lineno]
+        if isinstance(k, ast.FunctionDef):
+            funktionen[k.name] = (von, bis)
+            if k.name in ("selbsttest", "mutation"):
+                gesperrt.append((von, bis))
+        elif isinstance(k, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "MUTATIONEN" for t in k.targets):
+            gesperrt.append((von, bis))
+    return gesperrt, funktionen
+
+
 def mutation():
-    """Mutationsprobe: jede Schutzbedingung der Uhren-Tempo-Auswertung wird in einer KOPIE an einem anderen Pfad gebrochen; der Selbsttest der Kopie muss fallen.
-    Die unmutierte Kopie (ebenfalls anderer Pfad, REPO auf das echte Repo gesetzt) muss ihn bestehen — sonst zählt kein «erkannt». Kein Netz, schreibt nichts im Repo."""
+    """Mutationsprobe: jede Schutzbedingung der Uhren-Tempo-Auswertung und von lauf() wird in einer KOPIE an einem anderen Pfad gebrochen; der Selbsttest der Kopie muss fallen.
+    Jedes Muster muss genau 1× im PROGRAMMCODE stehen und wird genau dort ersetzt (Härtung 07.12.2026: bisher wurde die erste Fundstelle der ganzen Datei ersetzt, auch im Test-Text); die Ausgabe nennt
+    Zeile und Funktion, ein Ziel-Feld prüft sie. Die unmutierte Kopie (ebenfalls anderer Pfad, REPO auf das echte Repo gesetzt) muss den Selbsttest bestehen — sonst zählt kein «erkannt». Kein Netz, schreibt nichts im Repo."""
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
-    code = quelle.split("\nMUTATIONEN = [")[0]
     if sum(1 for z in quelle.splitlines() if z == REPO_ZEILE) != 1:
         print("MUTATIONSPROBE ROT: die Zeile «REPO = …» steht nicht genau 1× als eigene Zeile — die Kopie fände das Repo nicht")
         return 1
     basis = quelle.replace("\n" + REPO_ZEILE + "\n", "\nREPO = " + repr(REPO) + "\n", 1)   # die Kopie liegt woanders, ihr REPO muss trotzdem das echte Repo sein
+    if "\r" in basis:
+        print("MUTATIONSPROBE ROT: der Quelltext enthält CR-Zeilenenden — die Zeilen- und Bereichsrechnung wäre verschoben, kein Mutant wird gezählt")
+        return 1
+    gesperrt, funktionen = _bereiche(basis)
     erkannt, ueber = 0, []
 
     def selbsttest_von(pfad, env):
@@ -331,7 +362,6 @@ def mutation():
         except subprocess.TimeoutExpired:
             return 124
 
-    import tempfile
     with tempfile.TemporaryDirectory() as td:
         env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"))
         env.pop("VERLAUF_SCHREIBEN", None)
@@ -341,12 +371,21 @@ def mutation():
         if selbsttest_von(kontrolle, env) != 0:
             print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos, kein Mutant wird gezählt")
             return 1
-        for name, alt, neu in MUTATIONEN:
-            n = code.count(alt)
-            if n != 1:
-                ueber.append(f"{name}: Muster steht {n}× (muss genau 1× stehen)")
+        for eintrag in MUTATIONEN:
+            name, alt, neu = eintrag[:3]
+            ziel = eintrag[3] if len(eintrag) > 3 else None
+            treffer = [m.start() for m in re.finditer(re.escape(alt), basis) if not any(v < m.end() and m.start() < b for v, b in gesperrt)]
+            if len(treffer) != 1:
+                ueber.append(f"{name}: Muster steht {len(treffer)}× im Programmcode (muss genau 1× stehen; selbsttest(), mutation() und MUTATIONEN zählen nicht)")
                 continue
-            mutiert = basis.replace(alt, neu, 1)
+            pos = treffer[0]
+            zeile = basis.count("\n", 0, pos) + 1
+            wo = next((f for f, (v, b) in funktionen.items() if v <= pos < b), None)
+            ort = f"Zeile {zeile}, {wo + '()' if wo else 'Modulebene'}"
+            if ziel and (ziel not in funktionen or not (funktionen[ziel][0] <= pos and pos + len(alt) <= funktionen[ziel][1])):
+                ueber.append(f"{name}: das Muster liegt nicht in {ziel}() ({ort}) — der Mutant träfe die falsche Stelle")
+                continue
+            mutiert = basis[:pos] + neu + basis[pos + len(alt):]   # genau dort ersetzt, wo gezählt wurde
             try:
                 compile(mutiert, "<mutant>", "exec")
             except SyntaxError as e:
@@ -356,10 +395,10 @@ def mutation():
             open(kopie, "w", encoding="utf-8").write(mutiert)
             if selbsttest_von(kopie, env) != 0:
                 erkannt += 1
-                print("  ✓ erkannt:", name)
+                print(f"  ✓ erkannt: {name}  [{ort}]")
             else:
-                ueber.append(name + " (Selbsttest blieb grün)")
-                print("  ✗ ÜBERLEBT:", name)
+                ueber.append(f"{name} (Selbsttest blieb grün) [{ort}]")
+                print(f"  ✗ ÜBERLEBT: {name}  [{ort}]")
     print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün")
     if ueber:
         print("ÜBERLEBT:\n  " + "\n  ".join(ueber))

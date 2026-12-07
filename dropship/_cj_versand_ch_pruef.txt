@@ -16027,3 +16027,9 @@ sportbeutel-603000	2607211014131603900	16	10.39	ok	landeseite
 loose-fit-damen-shirt-636000	2607211815131636700	16	7.28	ok	landeseite
 haarglatter-lockenstab-633100	2607210952361634300	7	12.89	ok	landeseite
 hoher-rock-609800	2607211334591600600	16	7.99	ok	landeseite
+sommerkleid-mit-blumenmuster-616800	2607211240271618801	16	9.29	ok	landeseite
+goldene-a-linie-rock-632300	2607211049591633000	16	8.35	ok	landeseite
+kausichere-hundeball-637500	2607211022051639100	7	8.10	ok	landeseite
+yoga-rock-mit-taschen-620400	2607211020421621300	16	7.43	ok	landeseite
+wasserdichter-outdoor-jacket-632700	2607220012081635600	16	14.90	ok	landeseite
+resin-dekoration-611300	2607211233581612600	16	8.92	ok	landeseite
