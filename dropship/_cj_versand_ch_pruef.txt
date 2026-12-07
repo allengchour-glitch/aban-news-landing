@@ -15612,3 +15612,6 @@ armband-sun-aus-vergoldetem-edelstahl-638100	2607180909301638800	16	4.89	ok	land
 leder-business-commuter-umhangetasche-630200	2510211401271630400	16	13.63	ok	landeseite
 usb-mini-tischventilator-600400	2607180932561601100	7	13.85	ok	landeseite
 crazy-horse-leder-retro-umhangetasche-630400	2510211317451630600	16	7.99	ok	landeseite
+faltbarer-outdoor-stuhl-mit-netzruckenlehne-617100	2607180906091617800	11	54.79	ok	landeseite
+umhangetasche-aus-rindsleder-im-retro-stil-657000	2510211308221657200	16	19.06	ok	landeseite
+retro-umhangetasche-aus-rindsleder-634700	2510211258481635000	16	8.08	ok	landeseite

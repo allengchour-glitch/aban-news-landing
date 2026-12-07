@@ -2176,3 +2176,5 @@ gid://shopify/Product/15508461977985	ok	Mavic 2 Zoom Pro PTZ Schwenkarm
 gid://shopify/Product/15492098752897	ok	Kabellose elektrische Gartenschere mit Akku
 gid://shopify/Product/15523841999233	ok	DJI Avata Wasserfeste Box mit atmungsaktivem Material
 gid://shopify/Product/16613849497991	ok	12V Starthilfe Power Bank 500A
+gid://shopify/Product/15504172384641	nicht-versendbar	AE21 Racing Quadcopter mit 8K Dual-Kamera
+gid://shopify/Product/15496390050177	ok	HD 4K Quadcopter mit Dual-Kamera
