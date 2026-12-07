@@ -1,0 +1,57 @@
+# Messauszug list_triggers 06.12.2026 ~23:55 UTC (4 Seiten, 55 Einträge, has_more=false) — ohne Prompt-Texte. Spalten: id, enabled, run_once_at oder cron_expression, ended_reason, persistent_session_id, name.
+# Gelesen von: python3 tools/erinnerungen_vergleich.py --pruefen <diese Datei> --jetzt 2026-12-06T23:55:00Z
+trig_014ZcYYJsorq97eAgUcW3U1P	true	2026-12-07T01:40:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	CH-Linien-Lauf Klasse 0 (Powerbank/Akku/Drohne) nach…
+trig_0145xpmcC8H7MUScwJTRdfYF	true	2026-12-07T08:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Meta-Anzeige: Identitätsprüfung nachsehen
+trig_01Y2rfW9NTbb5f5vseKwKKVL	true	2026-12-07T08:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Lieferanten-Briefkasten (Connectrade/Shopcom)
+trig_013PtkCJKo8BHemJuW5f4h72	true	2026-12-07T09:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Google-Uhren-Test: erster voller Tag
+trig_01UCAykD4BLrKH17mUQiFtW6	true	2026-12-08T08:37:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	#1033 Sticker nachfassen (Printful, 08.12.)
+trig_018XxsnTzhjJzdYmmZaRba4S	true	2026-12-08T08:47:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Pinterest Predicts 2027 einarbeiten (08.12.)
+trig_019dNAxmvohE1BgEaEwpPZ3Z	true	2026-12-08T09:07:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Merchant-Overlay nachmessen 08.12.
+trig_01DHVL54gtKesXBx2xsZaoM3	true	2026-12-08T09:20:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Index-Runde 7 nachmessen 08.12.
+trig_01Y7my7jdSo4Rs8gDhx2jvKr	true	2026-12-09T09:07:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Nachmessung Shop-Autopilot (Kanal Shop, Rabatte, ROAS)
+trig_01SyvHTAkTYUUMdC3HtaCrrf	true	2026-12-09T09:10:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Kipptag 09.12.: Google-Ads-Konto zurücklesen + Pyjama…
+trig_01EKsRtzsNVGcuZBYUdTjtBu	true	2026-12-09T09:20:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Freunde-Aktion: erste Woche messen
+trig_019x8cgjv8NJMVTdLksCnQ1r	true	2026-12-09T09:35:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Gratis-Plan: R5-KERN bauen, Geschenkkarte/Winter messen
+trig_01T3gViB4xYe8UL1szseCBjg	true	2026-12-09T10:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Fortura-Antwort prüfen (Server, Bazar-Frage) 09.12.
+trig_019NYGwoPeB6GjncbWkM97k8	true	2026-12-10T08:17:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Campaign Autopilot nachmessen
+trig_011HxVLoWZjhQ7pGfyVesE6K	true	2026-12-10T09:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	PR #3331 (Google-Schaufenster Nachfrage-Stufe) gemergt?…
+trig_012JPApibHJk556P6a2Zgqti	true	2026-12-11T09:07:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Klaviyo E1 Filter nachmessen
+trig_01E9JbiqHoNftrpSzJPys8EB	true	2026-12-12T09:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Nachmessung 12.12.: Besucher je Quelle nach den…
+trig_018i8qXNBm9dHJQG6pAmcGUV	true	2026-12-14T09:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Groq-Tarifwechsel 14.12. prüfen
+trig_01N4fHhDTHr37EYE38JTWkL6	true	2026-12-15T07:23:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Mindestgewinn Wirkung messen
+trig_01YC4T1cLT8T6wZaCdDbToby	true	2026-12-17T09:07:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Abschlussquote je echte Sitzung neu messen (17.12.)
+trig_014Uvbd8wbnJWMr7X3BnwQ3R	true	2026-12-17T09:40:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	#70 FAQ-Blöcke Runde 5/6: Wirkung auf ChatGPT-Besuche…
+trig_01AhJaMxEy5dtZ5W4xoG5Cwj	true	2026-12-17T10:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Nachmessung Google-Schaufenster Stufe Nachfrage/Anlass
+trig_01D4LwKU5KT27dtnuqRi323Z	true	2026-12-18T09:50:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	#81 ChatGPT-Kasse: Klaviyo-Join wiederholen (18.12.)
+trig_0168qMNXZG7LrteuckVLZLdz	true	2026-12-19T08:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	ENDE Uhren-Tests: Google pausieren, alle drei messen…
+trig_01DU7BLY2urrz4eEhKYWGjDV	true	2026-12-19T09:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	#84 Kollektionstexte (85 Seiten): Wirkung per Search…
+trig_019HqfrofFD7HZFCUMjAqZc5	true	2026-12-20T08:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Sicherung: Google Uhren-Test wirklich pausiert? (20.12.)
+trig_01Xs6S6httRFjA3o9dmidH4m	true	2026-12-24T08:15:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Trustpilot-Einladungen prüfen (erste Bewertungsmails T+28)
+trig_01Gn1JajUFHCqPViciJYPQNz	true	2026-12-25T07:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Weihnachts-Banner zurückbauen
+trig_01EXhX7wub6HL8AxgJX9bMmT	true	2026-12-28T09:20:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Valentinstag-Paket bauen (Bestellschluss 11.01.)
+trig_01QR7peSb72q4gofyBaStfZU	true	2027-01-02T09:07:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Freunde-Aktion: 30-Tage-Bilanz
+trig_01DnHNMuifxrfXSJ1AEzSmGg	true	2027-01-05T07:43:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	AHV-Unterlagen bis 31.01.2027 vorbereiten
+trig_019VQahr7GnQk5bvFbpFjG7F	true	2027-01-05T09:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	OpenSEO Audit-Crawler-Signatur erneuern (läuft 08.01.2027…
+trig_01JZEjAgrmYPpqLGseDbPNc8	true	2027-01-28T07:30:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	AHV-Aufstellung Einnahmen/Ausgaben ab 01.01.2027 (Abgabe…
+trig_01XDyghjogoXy7aZ5MvJri1m	true	25 */4 * * *		session_01MCYpvsTg9cwVa1SwQZ39f3	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)
+trig_018pcfjdDQdm33wLCx3yd1bq	true	CRON_TZ=Europe/Zurich 42 7-22/3 * * *		session_01MCYpvsTg9cwVa1SwQZ39f3	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)
+trig_019nMZrhD1AcCgEKYuUYGRGE	true	17 5 11-15 11 *		session_01MCYpvsTg9cwVa1SwQZ39f3	Indexierungslinks Mi–So (täglich 06:17 Zürich)
+trig_0178HsPYpwvGhAUp8NZeyBkQ	false	13 8 * * *		session_01MCYpvsTg9cwVa1SwQZ39f3	Verfügbares zuerst täglich bis Fasnacht
+trig_014Jo16tokZP9MiCTeoH41SS	false	CRON_TZ=Europe/Zurich 50 9 * * *		session_01MCYpvsTg9cwVa1SwQZ39f3	Google-Index-Liste täglich (bis alles drin)
+trig_013ZFovS6XmScLdgafwChzyb	false	2026-10-06T07:40:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Semrush Positions-Tracking täglich
+trig_01DXWkv64bGu99SKH8dxJtxG	false	2026-10-09T06:45:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Semrush kündigen (letzte Erinnerung)
+trig_01MN3e4NbqNHWM53tMnx4AkY	false	2026-10-08T07:45:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	Semrush kündigen (Erinnerung 1)
+trig_01Bw9814DapArUNYB5CXsdfs	false	2026-09-12T07:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	#1017/#1018: Zwischenstand messen + Kunde #1018 informieren (zugesagt)
+trig_019kwKtWr3wr76eTiZXbTfeh	false	2026-09-08T08:00:00Z		session_01MCYpvsTg9cwVa1SwQZ39f3	BigBuy-Erinnerung ALT (ersetzt durch präzisere vom 04.09.)
+trig_01Uy3zVefXbzCZn9Dr2qvkwh	false	7 * * * *		session_01MCYpvsTg9cwVa1SwQZ39f3	LuxeStyle Aufseher-Keepalive (stündlich) — Grind AN seit 01.10. (4 Runner, Grow aktiv)
+trig_0111wEXMJw4N3ZWyiWskPt5F	true	CRON_TZ=Europe/Zurich 16 7 * * *			KI-Büro auffrischen (täglich 07:16)
+trig_014aHh82mkc8RPpV1bQ3Qvzd	true	CRON_TZ=Europe/Zurich 43 3 * * 1			Krypto-Wochenroutine
+trig_01V6qnrrKBSNQEzHzGc64VDp	true	CRON_TZ=Europe/Zurich 23 6 * * 1			Mengenrabatt wöchentlich messen
+trig_014AWnT1TSnjdfVuQ9wJdyqw	true	CRON_TZ=Europe/Zurich 37 5 * * *			Auswahl-Lauf täglich prüfen
+trig_01WN8eRRFJ5q4qEegtgoQTzg	true	CRON_TZ=Europe/Zurich 20 8,18 * * *			LuxeStyle: Bestellwächter (08:20 und 18:20, meldet neue Bestellungen mit Lieferbarkeits-Check)
+trig_017r619TeGtaS9Rsjjw24E96	true	CRON_TZ=Europe/Zurich 33 7 * * *			LuxeStyle: Lagebeurteilung 07:30 (liest Shop, schreibt nur ihren Zustandsspeicher)
+trig_01TNbAtSUBCbnVU1e9mJSWJX	false	17 */3 * * *			Papierbot-Dashboard füllen
+trig_01Nh1UG6XtUEHUBPo6Ex5iGW	false	CRON_TZ=Europe/Zurich 36 16 * * 0			LuxeStyle Wochenplanung
+trig_01UPPTTeHsi79qE2fkFqvRzJ	false	CRON_TZ=Europe/Zurich 45 10,18 * * *			LuxeStyle Tageskontrolle
+trig_01PqoKbRJ4idaMNabnPDrQy6	false	2026-11-10T09:30:00Z	auto_disabled_session_gone		LuxeStyle Slot-Kontrolle 10:30
+trig_01SNsxGjVGtr1coaRyLA9Gca	false	13 */4 * * *			LuxeStyle: Wache cloud-tztnn1 (alle 4 h, liest, meldet, tagt nur gemessen)
