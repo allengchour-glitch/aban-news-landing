@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-07 06:21 UTC, Stand 2026-12-07 06:36 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-07 06:21 UTC, Stand 2026-12-07 06:37 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **42'620**
-- Optionen mit englischen Werten (Kandidaten): 1'271
+- Produkte gesehen: **44'427**
+- Optionen mit englischen Werten (Kandidaten): 1'310
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'728
+- Werte mit unbekanntem Wort (unverändert): 3'832
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
 - übersprungen «kollision-nach-uebersetzung»: 30
-- übersprungen «kleidungsstueck-im-wert»: 26
+- übersprungen «kleidungsstueck-im-wert»: 27
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -92,5 +92,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 128, `powder` 102, `french` 84, `core` 70, `size` 63, `elegant` 62, `one` 59, `high` 54, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 43, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `li` 31, `carbon` 29, `blossom` 28, `avocado` 28, `end` 28, `intergold` 28, `opp` 27, `of` 27, `plush` 26, `gel` 26, `stickers` 26, `tea` 25, `happy` 25, `two` 24, `basic` 24, `you` 24, `×` 23, `eyelashes` 23, `lotus` 22, `weiß` 22, `⟨satzbau:praeposition⟩` 21, `love` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `⟨satzbau:nomen-vor-farbe⟩` 18, `color` 18, `full` 18
+`⟨satzbau:adjektiv-vor-nomen⟩` 128, `powder` 103, `french` 84, `core` 70, `elegant` 65, `size` 63, `one` 60, `high` 54, `cherry` 53, `shell` 51, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 44, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `li` 31, `of` 29, `carbon` 29, `blossom` 28, `avocado` 28, `end` 28, `intergold` 28, `opp` 27, `tea` 26, `plush` 26, `gel` 26, `stickers` 26, `×` 25, `lotus` 25, `happy` 25, `two` 24, `weiß` 24, `basic` 24, `you` 24, `eyelashes` 23, `⟨satzbau:praeposition⟩` 21, `love` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `the` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `⟨satzbau:nomen-vor-farbe⟩` 18, `color` 18
 

@@ -15615,3 +15615,5 @@ crazy-horse-leder-retro-umhangetasche-630400	2510211317451630600	16	7.99	ok	land
 faltbarer-outdoor-stuhl-mit-netzruckenlehne-617100	2607180906091617800	11	54.79	ok	landeseite
 umhangetasche-aus-rindsleder-im-retro-stil-657000	2510211308221657200	16	19.06	ok	landeseite
 retro-umhangetasche-aus-rindsleder-634700	2510211258481635000	16	8.08	ok	landeseite
+vielseitiger-rollwagen-mit-auszugen-606500	2607180601421607100	16	20.42	ok	landeseite
+business-schultertasche-aus-leder-648400	2510211221371648700	16	13.69	ok	landeseite
