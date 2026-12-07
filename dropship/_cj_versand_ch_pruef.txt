@@ -16571,3 +16571,5 @@ titan-ofenform-fur-fisch-2700-ml-622800	2607240550411623400	16	11.72	ok	landesei
 langes-damenkleid-mit-schmeichelhaftem-schnitt-627000	2607240542111627800	16	9.29	ok	landeseite
 damen-pullover-cardigan-618400	2607240518491619000	16	9.29	ok	landeseite
 eleganter-high-waist-bleistiftrock-aus-pu-lede-635700	2607240529511636400	16	9.23	ok	landeseite
+bicolor-herz-halskette-mit-anhanger-619100	2607240613571619700	7	7.64	ok	landeseite
+gestreifte-stretch-hose-mit-weitem-bein-633900	2607240538341634600	16	8.35	ok	landeseite
