@@ -16550,3 +16550,10 @@ retro-minikleid-mit-print-600900	2607230953071602100	16	7.12	ok	landeseite
 armelloses-midikleid-mit-quasten-637000	2607230943461637800	16	7.43	ok	landeseite
 off-shoulder-bandeau-kleid-mit-blumenprint-630700	2607230932531633700	16	9.78	ok	landeseite
 elegantes-v-ausschnitt-strickkleid-in-rot-626000	2607230910311627500	16	12.07	ok	landeseite
+elegantes-tailliertes-midi-kleid-mit-schlitz-619400	2607230843231610400	16	7.43	ok	landeseite
+elegantes-etuikleid-mit-spitzenruschen-610200	2607230726481610900	16	12.10	ok	landeseite
+v-ausschnitt-strick-top-mit-puffarmeln-639900	2607231011441630500	16	8.17	ok	landeseite
+herren-umhangetasche-fur-pendler-611000	2607240236471612100	16	9.78	ok	landeseite
+high-waisted-wildleder-fransenrock-fur-damen-610400	2607240145081611100	16	10.39	ok	landeseite
+boho-maxirock-mit-print-635800	2607231008231636400	16	8.93	ok	landeseite
+damen-jumpsuit-denim-einzelschulter-weites-bei-600300	2607240250461601000	16	13.03	ok	landeseite
