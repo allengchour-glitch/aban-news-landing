@@ -73,6 +73,9 @@ MARKEN = [
     ("snippets/lx-intro-kuerzen.liquid", "truncatewords", "Baustein der Einleitungs-Kürzung vorhanden — automation/kollektion_intro_0312.py"),
     # 03.12.2026 abends Design-Politur (Auftrag «Theme-Korrektur»): eine Zeile im global gerenderten Snippet, Rückweg ZURUECK=1 LIVE=1
     ("snippets/lx-ankuendigung-stabil.liquid", "lx-schrift-erben", "Knöpfe, Felder und Auswahllisten erben die Seitenschrift statt Arial (Suche, Merkliste-Herz, Judge.me-Fenster) — dropship/design-politur-0312/apply.mjs"),
+    # 07.12.2026 Hero-Pin Platz 3 (Betreiber «entscheide alles selber»): ohne den Liquid-Block zeigt die Startseite keine der 9 Hero-Pins; Platz 3 trägt die Herren-Quarzuhr
+    ("sections/luxe-edit-home.liquid", "LX-HERO-PINS-2911", "Block der Hero-Pins: stellt home_hero_products vor die wechselnden Trend-Karten (29.11.2026, dropship/hero-produkte-2911/LIESMICH.md)"),
+    ("templates/index.json", "exquisite-herren-quarzuhr-604500", "Hero-Pin Platz 3 der Startseite = Herren-Quarzuhr (07.12.2026, automation/hero_herrenuhr_0712.py; Rückweg --zurueck). Wird der Pin bewusst gewechselt: diese Zeile anpassen"),
 ]
 
 
