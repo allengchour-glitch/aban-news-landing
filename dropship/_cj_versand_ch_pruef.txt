@@ -17008,3 +17008,6 @@ kurzes-ballkleid-mit-spitze-600100	2607250811141601100	16	7.43	ok	landeseite
 personlicher-steinring-600800	2607260356151601700	16	4.40	ok	landeseite
 elegantes-v-ausschnitt-kleid-622500	2607260454581623100	16	18.27	ok	landeseite
 gestreiftes-midikleid-fur-damen-637800	2607260345361638900	16	7.62	ok	landeseite
+uv-schutz-sommerkleid-mit-taillenbetonung-634900	2607260104261635600	16	15.56	ok	landeseite
+distressed-washed-denim-jeans-615500	2607260123351616300	16	13.03	ok	landeseite
+retro-distressed-bootcut-jeans-mit-invertierte-605300	2607030257211605900	16	17.02	ok	landeseite
