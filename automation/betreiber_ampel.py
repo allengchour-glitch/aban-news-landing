@@ -1894,6 +1894,10 @@ def zugang_weg():
             " — Secrets als Umgebungsvariablen setzen (SHOPIFY_CLIENT_ID/_SECRET) oder Schluessel im Chat geben")
 
 
+GEMINI_LEER_MARKE = os.environ.get("KI_GEMINI_LEER") or "/tmp/gemini_leer"
+OPENAI_LEER_MARKE = os.environ.get("KI_OPENAI_LEER") or "/tmp/openai_leer"
+
+
 def ki_guthaben():
     """04.10.2026: Gemini antwortete 402 (seit 21:53), OpenAI «no credits remaining» (seit 20:11) — alles, was auf zwei
     Prüfmodelle baut (Kauderwelsch-, Titel-Bild-, Google-Fein-Wache, Bildtausch, SEO-Faktenprüfung), läuft dann nur über
@@ -1904,7 +1908,7 @@ def ki_guthaben():
     # ein leeres OpenAI-API-Konto ist dann GEWOLLT und kein Aufladegrund. Die Marke dropship/_openai_ohne_api.txt nimmt OpenAI aus dem Ruf; die
     # Zweitprüfer-Wachen laufen weiter über Groq/Gemini (zweitmodell.py setzt /tmp/openai_leer bei jedem 429, ein Versuch je 6 h).
     ohne_api = os.path.exists(os.path.join(REPO, "dropship", "_openai_ohne_api.txt"))
-    for name, pfad in (("Gemini", "/tmp/gemini_leer"), ("OpenAI", "/tmp/openai_leer")):
+    for name, pfad in (("Gemini", GEMINI_LEER_MARKE), ("OpenAI", OPENAI_LEER_MARKE)):
         if name == "OpenAI" and ohne_api:
             continue
         try:
@@ -1915,7 +1919,15 @@ def ki_guthaben():
             leer.append(f"{name} seit {time.strftime('%d.%m. %H:%M', time.gmtime(os.path.getmtime(pfad)))} UTC")
     if not leer:
         return None
-    return "KI-Guthaben leer: " + " + ".join(leer) + " → Zweitprüfer-Wachen pausieren/laufen auf Groq (aufladen)"
+    text = "KI-Guthaben leer: " + " + ".join(leer) + " → Zweitprüfer-Wachen pausieren/laufen auf Groq (aufladen)"
+    # 07.12.2026: Die Social-Bildjury (gemini_jury.py) fragt zuerst den Gratis-Schlüssel GEMINI_API_KEY_TEXT. Ohne ihn steht bei leerem bezahltem
+    # Gemini alles still (IG 27 h ohne Post): die Zeile nennt den kostenlosen Weg; mit ihm sagt sie, dass die Bildprüfung läuft.
+    if any(x.startswith("Gemini") for x in leer):
+        if (os.environ.get("GEMINI_API_KEY_TEXT") or "").strip():
+            text += " · Social-Bildprüfung läuft über den Gratis-Schlüssel GEMINI_API_KEY_TEXT"
+        else:
+            text += " · Social-Posts stehen: kostenlos lösbar mit dem Gratis-Schlüssel GEMINI_API_KEY_TEXT (Karte «Gratis-Schlüssel von Google» auf der Klickliste)"
+    return text
 
 
 def codex_github(jetzt=None, stand_pfad="/tmp/_codex_github_stand.json"):

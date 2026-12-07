@@ -10,6 +10,7 @@ MISST (nur lesen): Apps mit Handle + Rechte-Hash + kritischen Rechten · veröff
 Script-Tags, Versanddienste (Zahl) · Kassen-Einstellungen (Pflicht-Login, Wallets, SMS-Häkchen, Preise inkl. MwSt).
 BASIS: dropship/_kasse_konfig_stand.json (Erststand = Messung 02.12.2026). Abweichung → «⚠️ …»; Quittung = `--quittieren` (übernimmt den heutigen Stand).
 Zeile: «KASSE-KONFIG: ok (34 Apps · 0 Funktionen · 0 Zahl-/Versand-Anpassungen · Kasse 02.11. · Login-Pflicht aus)». Rückweg: Datei und Aufseher-Block löschen.
+⚠️ 07.12.2026: «Kasse <Datum>» (checkoutProfiles.updatedAt) ist NICHT der Zeitpunkt, an dem die Seite «Einstellungen → Checkout» gespeichert wurde: Opt-in und Trinkgeld waren live, der Zeitstempel blieb 02.11. Beweis für Kassen-Einstellungen ist nur die Live-Kasse (`/opt/node22/bin/node tools/kaufweg_handy.mjs --aus /tmp/kaufweg_kasse`, Schritt 7 + schritt-7-voll.png).
 Aufruf: python3 automation/kasse_konfig_wache.py [--selbsttest] [--quittieren]
 """
 import hashlib, json, os, sys, time
