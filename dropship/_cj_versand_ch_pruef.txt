@@ -17060,3 +17060,15 @@ elegantes-strandkleid-627500	2607260856341628100	16	7.43	ok	landeseite
 sommer-nachtwear-632600	2607260844591633300	16	9.29	ok	landeseite
 leichter-sonnenschutz-cardigan-629900	2607260843321620600	16	8.17	ok	landeseite
 v-ausschnitt-bluse-mit-polka-dots-632600	2607260828401633300	16	7.43	ok	landeseite
+off-shoulder-rollkragenpullover-aus-wolle-636500	2607260629151637100	16	9.29	ok	landeseite
+wollstrick-cardigan-mit-rundhals-goldknopfen-623700	2607260818501624400	16	10.85	ok	landeseite
+damen-langarmhemd-mit-umlegekragen-grosse-gros-639100	2607260917581639700	16	8.54	ok	landeseite
+herren-kapuzenjacke-aus-waffelstrick-609200	2607260112271609800	16	11.61	ok	landeseite
+langarm-cardigan-633200	2607260234431633800	16	11.92	ok	landeseite
+herren-strickpullover-im-high-street-stil-616800	2607251401161617900	16	10.85	ok	landeseite
+herren-strickpullover-loose-fit-622100	2606161308561624000	16	11.46	ok	landeseite
+vintage-t-shirt-mit-print-und-waschung-601200	2607251305521602100	16	8.92	ok	landeseite
+retro-t-shirt-fur-herren-mit-geraden-schultern-622500	2607260845051623300	16	10.85	ok	landeseite
+polo-shirt-mit-feuchtigkeitstransport-636800	2607260623091637400	16	8.35	ok	landeseite
+herren-strickweste-mit-rautenmuster-635800	2607260147541636500	16	9.47	ok	landeseite
+polo-shirt-mit-henley-kragen-fur-herren-629200	2607101344371620300	16	8.17	ok	landeseite
