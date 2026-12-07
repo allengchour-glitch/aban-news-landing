@@ -1,0 +1,42 @@
+{
+ "handle": "smart-armband-mit-hauttemperaturmessung-613800",
+ "id": "gid://shopify/Product/15454180049281",
+ "hauptbild": "gid://shopify/MediaImage/69932980470145",
+ "medien": [
+  {
+   "id": "gid://shopify/MediaImage/69932980470145",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans.jpg?v=1783904780",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/69932980404609",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b828a7d4-af22-4dad-80ad-2b3777fdfda2_fine.jpg?v=1783904779",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/69932980437377",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5abaed92-274c-44a5-94bb-46daa9dda538_trans.jpg?v=1783904780",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/69932980502913",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans.jpg?v=1783904779",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/69932980535681",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01ee0ec9-a293-4d52-8ee2-3657d98b0fef_trans.jpg?v=1783904780",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/77452075532679",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/45b9485c-26b7-4b0a-b007-079dc3e5ddf2_trans_e4afdd69-987d-439e-92f5-2e6e880affc2.jpg?v=1791161932",
+   "typ": "IMAGE"
+  },
+  {
+   "id": "gid://shopify/MediaImage/77452075565447",
+   "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/621af9f3-72d4-4e07-b131-1507c2f33ac7_trans_a32e4e62-1732-40bd-ac67-9ec379d9a36c.jpg?v=1791161932",
+   "typ": "IMAGE"
+  }
+ ]
+}

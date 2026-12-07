@@ -15603,3 +15603,12 @@ herren-umhangetasche-aus-leder-616800	2511080823201617000	16	12.76	ok	landeseite
 asymmetrischer-midi-rock-aus-woll-mix-605100	2607180906571605700	16	9.29	ok	landeseite
 leder-crossbody-tasche-611000	2511080803211611200	16	13.43	ok	landeseite
 passport-crossbody-bag-3-facher-601600	2510220827531601900	16	11.32	ok	landeseite
+schulter-crossbody-bag-mit-textur-613800	2510220338311614100	16	11.64	ok	landeseite
+umhangetasche-vintage-crazy-horse-leder-602400	2510220111301602600	16	15.43	ok	landeseite
+crazy-horse-leder-vintage-handtasche-603100	2510211438571603300	16	9.63	ok	landeseite
+multifunktionale-umhangetasche-aus-leder-617100	2510211413301617300	16	12.36	ok	landeseite
+wc-burste-mit-keramikhalter-610400	2607180701501611500	16	14.63	ok	landeseite
+armband-sun-aus-vergoldetem-edelstahl-638100	2607180909301638800	16	4.89	ok	landeseite
+leder-business-commuter-umhangetasche-630200	2510211401271630400	16	13.63	ok	landeseite
+usb-mini-tischventilator-600400	2607180932561601100	7	13.85	ok	landeseite
+crazy-horse-leder-retro-umhangetasche-630400	2510211317451630600	16	7.99	ok	landeseite
