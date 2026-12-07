@@ -16057,3 +16057,16 @@ samtkleid-mit-schleife-und-hohem-kragen-635700	2607220139231636400	16	11.64	ok	l
 sequins-bodycon-kleid-612900	2607220020051613900	16	11.16	ok	landeseite
 pailletten-kleid-mit-neckholder-und-quasten-636900	2607211419261637500	16	10.09	ok	landeseite
 armelloses-v-neck-maxikleid-fur-damen-615600	2607211340151616200	16	10.32	ok	landeseite
+damen-off-shoulder-spitzenkleid-mit-print-629400	2607211333071620100	16	9.29	ok	landeseite
+etuikleid-mit-u-ausschnitt-und-langen-armeln-623600	2607211312421624400	16	9.10	ok	landeseite
+armelloses-leinenkleid-mit-rundhals-628300	2607211303261628900	16	9.29	ok	landeseite
+einfarbiges-v-ausschnitt-maxikleid-fur-damen-616200	2607211232061616900	16	11.76	ok	landeseite
+chices-v-ausschnitt-ruschenkleid-mit-schnurung-622300	2607211228451623100	16	10.62	ok	landeseite
+elegantes-halterneck-maxikleid-aus-mesh-622100	2607211103541622900	16	9.78	ok	landeseite
+bedrucktes-a-linien-plus-size-kleid-612700	2607211056371613300	16	9.29	ok	landeseite
+pailletten-mesh-maxikleid-mit-ruschen-639900	2607211045101630500	16	9.47	ok	landeseite
+pailletten-minikleid-mit-v-ausschnitt-asymmetr-632100	2607211037461632700	16	9.29	ok	landeseite
+s68-mini-drohne-mit-4k-dual-kamera-220928	1441361369562746880	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-ring-edelstahl-schlange-612500	2607211418181613200	-	-	unklar 1602001 Product not found: Product not rest=71	landeseite
+gps-drohne-mit-dual-kamera-321088	1398241674630664192	7	16.09	ok	landeseite
+gps-drohne-mit-4k-hd-kamera-und-burstenlosem-m-056128	1358000424484999168	7	8.64	ok	landeseite

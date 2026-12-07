@@ -430235,3 +430235,10 @@
 68428057117063	heben	17.90	18.90	14.31	2026-12-07	nagel-extension-kleber-set-15-g-29686d
 68428056494471	heben	28.90	31.90	25.17	2026-12-07	tragbarer-mixer-fur-smoothies-380-ml-251008
 68428056560007	heben	28.90	31.90	25.17	2026-12-07	tragbarer-mixer-fur-smoothies-380-ml-251008
+68428674302343	heben	21.90	22.90	17.50	2026-12-07	adventskalender-katze-aus-acryl-countdown-604400
+68429903200647	heben	16.90	18.90	15.05	2026-12-07	hundelatzchen-weihnachtspattern-moose-064320
+68429903430023	heben	16.90	18.90	15.05	2026-12-07	hundelatzchen-weihnachtspattern-moose-064320
+68429903659399	heben	16.90	18.90	15.05	2026-12-07	hundelatzchen-weihnachtspattern-moose-064320
+68429903888775	heben	16.90	18.90	15.05	2026-12-07	hundelatzchen-weihnachtspattern-moose-064320
+68429896286599	heben	16.90	17.90	13.99	2026-12-07	haustierpullover-warm-weinrot-off-white-805696
+68429896384903	heben	16.90	17.90	13.99	2026-12-07	haustierpullover-warm-weinrot-off-white-805696

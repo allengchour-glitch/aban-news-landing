@@ -1,4 +1,4 @@
-# EK-Lücke CJ — scharf 2026-10-23 04:27 UTC
+# EK-Lücke CJ — scharf 2026-12-07 10:02 UTC
 
 Kandidaten: 3 ganz ohne EK, 0 teils · nach Nachtrag mit EK: 0 · CJ ausgelistet (1602002) → DRAFT: **0** · kein Urteil: 3
 
@@ -7,6 +7,6 @@ Kandidaten: 3 ganz ohne EK, 0 teils · nach Nachtrag mit EK: 0 · CJ ausgelistet
 
 | kein Urteil | Grund |
 |---|---|
-| `dusch-organizer-set-aqua-5-teilig-edelstahl-ohne-bohren-🚿` | keine CJ-Referenz |
+| `dusch-organizer-set-aqua-5-teilig-edelstahl-ohne-bohren` | keine CJ-Referenz |
 | `5-core-megaphon-50w-bluetooth-akku-1000m-reich-365954` | CJ 1602003 Variant has been removed from shelves, vid: 203889 |
 | `trolley-rucksack-fur-haustiere-mit-sichtfenste-868992` | keine CJ-Referenz |
