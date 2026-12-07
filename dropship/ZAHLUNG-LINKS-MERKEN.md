@@ -80,3 +80,12 @@
   nicht von Hand ein zweites #1028 anlegen (sonst doppelte Lieferung).
 - Ursache nicht behebbar von hier: die Zuordnung Shopify-Variante → CJ-Produkt liegt in der CJ-App (Store-Mapping). Der Automat nimmt die
   SKU aus dem Shopify-Artikel und ist deshalb von der Fehlzuordnung nicht betroffen.
+
+## 07.12.2026 16:05 UTC: Shopify #1056 → CJ LX1056 wartet auf Zahlung (Betreiber «1056»)
+- Shopify #1056 (15:53 UTC): bezahlt CHF 79.80, Schweiz, 2 × «Faltbare Katzenhängematte mit Saugnäpfen» (SKU CJYD321170710JQ + CJYD321170712LO).
+- Von Hand angestossen (`cj_order_engine.py`, Hetzner-Server tot, daher ohne Cloud-Wartezeit): angelegt **LX1056 = SD2612071559190661200**
+  (orderId 2612071559190669200), Ware $13.54 + CJPacket Ordinary VIP $37.82 = **$51.36**, Marge CHF 36.03, 7–10 Tage. Die Fracht ist hoch, weil
+  2 × 1150 g sperrig (450×320×60 mm): billigste von 11 Optionen (nächste CJPacket EQ Ordinary $38.80, EQ Sensitive $39.31, DHL $84.60), alle im Lieferversprechen.
+- `cj_zahlung_offen.py`: «1 zu bezahlen ($51.36): LX1056 · Guthaben $9.08». Ledger 1 Eintrag (kein Doppel).
+- Zahllink: https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5 — **nur LX1056 / SD2612071559190661200 über $51.36** bezahlen;
+  die leere Hülle «#1056» (DP2612071553240658200, ohne Betrag) nie.
