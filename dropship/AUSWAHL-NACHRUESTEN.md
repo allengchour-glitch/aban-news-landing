@@ -1,12 +1,17 @@
-# Auswahl nachrüsten — scharf 2026-12-07 22:05 UTC
+# Auswahl nachrüsten — scharf 2026-12-07 23:08 UTC
 
-umgebaut: 7 · MANUELL: 683 · Fehler: 0
+umgebaut: 3 · MANUELL: 688 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Aquarellstift-Set Grundschule inkl. Malbuch (`aquarellstift-set-grundschule-inkl-malbuch-278a85`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Acryl-Holz-Schreibtisch-Aufbewahrungsschrank (`acryl-holz-schreibtisch-aufbewahrungsschrank-607616`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kabelloses 2,4 GHz Tastatur-Maus-Set (`kabelloses-2-4-ghz-tastatur-maus-set-807296`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gelstift-Set 10 Stück – Büro & Schule (`gelstift-set-10-stuck-buro-schule-583360`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Laptop-Case für MacBook Air 13 M2 – Hartschalen-Hülle (`laptop-case-fur-macbook-air-13-m2-hartschalen-890816`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Teddy Weihnachts-Pullover für Hund & Katze – Schneeflocke (`teddy-weihnachts-pullover-fur-hund-katze-schne-590592`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sommer-Polsterweste für Hunde (`sommer-polsterweste-fur-hunde-016640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Crossbody Rucksack 600D Nylon, 530 g, 30×22×13 cm (`crossbody-rucksack-600d-nylon-530-g-30-22-13-c-364352`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge

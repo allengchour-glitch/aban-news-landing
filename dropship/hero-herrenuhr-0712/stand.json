@@ -1,0 +1,15 @@
+{
+ "zeit": "2026-12-07T23:08Z",
+ "theme_id": "gid://shopify/OnlineStoreTheme/214565814663",
+ "theme_name": "LuxeStyle – Startseite 21.11.2026",
+ "datei": "templates/index.json",
+ "platz": 3,
+ "handle_alt": "nibosi-herrenuhr-wasserdicht-kalender-quarz-867614",
+ "handle_neu": "exquisite-herren-quarzuhr-604500",
+ "vorher_sha256": "bc1be3eee8728412c8a285808691fa6468ba42d3169af1a9ea9f0948a546fe27",
+ "vorher_md5": "268b286f8e1ffc4819eeaa8b4b149a49",
+ "nachher_sha256": "3fc5e4b7d2b294e2cd5316c7f27828e716fa2d1352fc2aafec38655cde81dc82",
+ "nachher_md5": "ac3d61f4ffa4a1ce7421052ee1a63e16",
+ "sicherung": "dropship/hero-herrenuhr-0712/sicherung/templates__index.json.vor-herrenuhr-0712",
+ "zurueckgelesen_identisch": true
+}
