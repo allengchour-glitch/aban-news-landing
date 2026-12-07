@@ -16227,3 +16227,15 @@ hangende-dekoration-ballerina-612400	2607221256451613000	16	11.42	ok	landeseite
 waffle-strick-kurzarmhemd-business-casual-628500	2606111300481629200	16	9.29	ok	landeseite
 kurzarm-business-freizeit-hemd-fur-herren-636200	2606100956311637000	16	8.35	ok	landeseite
 herren-sommer-rundhals-t-shirt-616600	2606100740461617300	16	8.35	ok	landeseite
+herren-kurzarm-t-shirt-locker-geschnitten-636300	2606091010541637100	16	7.43	ok	landeseite
+herren-jacquard-polo-shirt-mit-reverskragen-618000	2606091007021618600	16	9.10	ok	landeseite
+herren-langarmshirt-gerippt-635900	2606090943281636600	16	9.47	ok	landeseite
+tencel-leinen-hemd-fur-herren-637600	2606031111461638300	16	8.35	ok	landeseite
+herzformiger-zirkonring-617900	2607220909531618700	16	4.40	ok	landeseite
+seidenschal-halskette-625300	2607222354171626000	16	4.42	ok	landeseite
+goldener-halsketten-schmuck-632700	2607221217151633300	16	4.69	ok	landeseite
+titan-schmuckkette-616400	2607220904241617100	16	7.99	ok	landeseite
+2in1-haarentferner-615800	2607230129461616700	3	11.53	ok	landeseite
+goldene-quadrat-ohrringe-629900	2607221127371620501	16	4.47	ok	landeseite
+lederbrustbeutel-647000	2510211349011647200	16	9.47	ok	landeseite
+faltbares-fahrrad-pannier-620300	2410120909471620400	16	7.28	ok	landeseite
