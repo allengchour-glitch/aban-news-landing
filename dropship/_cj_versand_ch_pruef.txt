@@ -15725,3 +15725,16 @@ kurzarm-fitness-shirt-mit-kragen-628500	2607200555291629200	16	7.43	ok	landeseit
 bienenwachs-haarentfernungs-wachsgerat-tragbar-621100	2607200353381621700	3	14.65	ok	landeseite
 kabellose-hd-kamera-mit-fernbedienung-638800	2607200350371630200	7	5.38	ok	landeseite
 sleeless-kleid-624900	2607200621581627500	16	9.29	ok	landeseite
+figurbetontes-a-linien-maxikleid-mit-v-ausschn-613900	2607200619551614600	16	9.29	ok	landeseite
+minimalistisches-one-shoulder-abendkleid-626500	2607200610021627600	16	15.03	ok	landeseite
+v-ausschnitt-freizeitkleid-kurzarm-620400	2607200609541621300	16	7.99	ok	landeseite
+gesichts-und-nackenpflegegerat-mit-vibrationsm-623900	2607200712061624600	3	6.03	ok	landeseite
+elegantes-halterneck-kleid-mit-3d-muster-634600	2607200549511635400	16	9.29	ok	landeseite
+enganliegendes-strickkleid-mit-rollkragen-618500	2607200530131619200	16	12.63	ok	landeseite
+strandkleid-mit-schnurung-und-print-636200	2607200257081636900	16	9.29	ok	landeseite
+figurbetonter-freizeit-cardigan-mit-reissversc-638600	2607200207351639700	16	10.85	ok	landeseite
+elegante-gelbe-keramikvase-624600	2607200627201626100	9	76.58	ok	landeseite
+gestreifter-pullover-im-casual-loose-fit-627800	2607200636171628700	16	10.70	ok	landeseite
+global-locator-ultra-dunner-anti-verlust-alarm-625700	2607200550201626600	7	5.19	ok	landeseite
+freizeit-pullover-mit-rundhals-und-langen-arme-611500	2607200628511612300	16	10.39	ok	landeseite
+hunde-winterjacke-aus-wolle-006528	1742805774872612864	16	5.89	ok	landeseite
