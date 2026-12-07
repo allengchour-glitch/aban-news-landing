@@ -17139,3 +17139,12 @@ asymmetrischer-plaid-rock-637100	2607261203591637700	16	8.35	ok	landeseite
 retro-midi-rock-625300	2607261200481625900	16	10.09	ok	landeseite
 rosen-pendelanhanger-635000	2607260940541635700	16	4.47	ok	landeseite
 kurzjacke-army-green-602400	2607260959581603200	16	18.27	ok	landeseite
+warmeleitpaste-629500	2607261008441620200	3	10.54	ok	landeseite
+retro-hoodie-jacket-625400	2607260858281626100	16	14.37	ok	landeseite
+hooded-cardigan-639100	2607251208461630300	16	10.85	ok	landeseite
+langarm-poloshirt-633300	2607261030511633900	16	8.17	ok	landeseite
+schwarzes-strickoberteil-606400	2606230005041607100	16	13.03	ok	landeseite
+herren-lumberjack-hosen-605700	2607261026071606400	16	13.03	ok	landeseite
+grau-weiss-karo-jacke-600400	2607270215461601200	16	11.16	ok	landeseite
+herren-langarm-unterhemd-607300	2607270220341608100	16	8.73	ok	landeseite
+schwarze-tropfenohrringe-605500	2607270139171606400	16	4.60	ok	landeseite
