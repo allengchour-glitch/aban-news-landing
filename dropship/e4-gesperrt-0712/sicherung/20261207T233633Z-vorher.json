@@ -1,0 +1,169 @@
+{
+ "zeit": "2026-12-07T23:36:33.774162+00:00",
+ "nach": "/collections/selbst-gestalten",
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/15422849188225",
+   "handle": "dad-cap-selbst-gestalten",
+   "titel": "Dad-Cap – Selbst gestalten",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "bild-ok",
+    "editor-gesperrt-nicht-live",
+    "mengenrabatt-a",
+    "printful_personalized_product",
+    "sg-bekleidung",
+    "sort-damen-kopfbedeckung",
+    "sort-damen-kopfbedeckung-caps",
+    "sort-herren-kopfbedeckung",
+    "sort-herren-kopfbedeckung-caps",
+    "wunschdesign"
+   ],
+   "kanaele_vorher": [
+    {
+     "id": "gid://shopify/Publication/301970915713",
+     "titel": "Channel Catalog 301970915713 for Online Store"
+    }
+   ],
+   "varianten_vorher": [
+    {
+     "id": "gid://shopify/ProductVariant/55778063843713",
+     "sku": "8279135_7853",
+     "kaufbar": true,
+     "policy": "CONTINUE"
+    }
+   ],
+   "weiterleitungen_vorher": []
+  },
+  {
+   "id": "gid://shopify/Product/15423895830913",
+   "handle": "buegeltransfer-selbst-gestalten",
+   "titel": "Bügeltransfer – selbst gestalten",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "basteln",
+    "bild-ok",
+    "buegeltransfer",
+    "bügelbild",
+    "custom",
+    "diy",
+    "selbst-gestalten",
+    "sg-accessoires"
+   ],
+   "kanaele_vorher": [
+    {
+     "id": "gid://shopify/Publication/301970915713",
+     "titel": "Channel Catalog 301970915713 for Online Store"
+    },
+    {
+     "id": "gid://shopify/Publication/301971014017",
+     "titel": "Channel Catalog 301971014017 for Shop"
+    },
+    {
+     "id": "gid://shopify/Publication/302032716161",
+     "titel": "Channel Catalog 302032716161 for TikTok"
+    },
+    {
+     "id": "gid://shopify/Publication/302566834561",
+     "titel": "Channel Catalog 302566834561 for Facebook & Instagram"
+    },
+    {
+     "id": "gid://shopify/Publication/302994456961",
+     "titel": "Channel Catalog 302994456961 for Pinterest"
+    },
+    {
+     "id": "gid://shopify/Publication/305570283905",
+     "titel": "Channel Catalog 305570283905 for Inbox"
+    },
+    {
+     "id": "gid://shopify/Publication/302872297857",
+     "titel": "Channel Catalog 302872297857 for Google & YouTube"
+    },
+    {
+     "id": "gid://shopify/Publication/391626359175",
+     "titel": "Channel Catalog 391626359175 for Luxe Style Headless"
+    }
+   ],
+   "varianten_vorher": [
+    {
+     "id": "gid://shopify/ProductVariant/55784678654337",
+     "sku": "TRANSFER-A3",
+     "kaufbar": true,
+     "policy": "CONTINUE"
+    }
+   ],
+   "weiterleitungen_vorher": []
+  },
+  {
+   "id": "gid://shopify/Product/15427217195393",
+   "handle": "magnet-zum-selbstgestalten",
+   "titel": "Magnet zum Selbstgestalten – derzeit nicht bestellbar",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "bild-ok",
+    "magnet",
+    "pod-magnet",
+    "printful_personalized_product",
+    "selbst-gestalten",
+    "sg-wohnen",
+    "sort-deko-objekte-accessoires",
+    "wunschdesign"
+   ],
+   "kanaele_vorher": [
+    {
+     "id": "gid://shopify/Publication/301970915713",
+     "titel": "Channel Catalog 301970915713 for Online Store"
+    },
+    {
+     "id": "gid://shopify/Publication/301971014017",
+     "titel": "Channel Catalog 301971014017 for Shop"
+    },
+    {
+     "id": "gid://shopify/Publication/302032716161",
+     "titel": "Channel Catalog 302032716161 for TikTok"
+    },
+    {
+     "id": "gid://shopify/Publication/302566834561",
+     "titel": "Channel Catalog 302566834561 for Facebook & Instagram"
+    },
+    {
+     "id": "gid://shopify/Publication/302994456961",
+     "titel": "Channel Catalog 302994456961 for Pinterest"
+    },
+    {
+     "id": "gid://shopify/Publication/305570283905",
+     "titel": "Channel Catalog 305570283905 for Inbox"
+    },
+    {
+     "id": "gid://shopify/Publication/302872297857",
+     "titel": "Channel Catalog 302872297857 for Google & YouTube"
+    },
+    {
+     "id": "gid://shopify/Publication/391626359175",
+     "titel": "Channel Catalog 391626359175 for Luxe Style Headless"
+    }
+   ],
+   "varianten_vorher": [
+    {
+     "id": "gid://shopify/ProductVariant/55791941812609",
+     "sku": "9000001_16366",
+     "kaufbar": true,
+     "policy": "CONTINUE"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55791941845377",
+     "sku": "9000001_16367",
+     "kaufbar": true,
+     "policy": "CONTINUE"
+    },
+    {
+     "id": "gid://shopify/ProductVariant/55791941878145",
+     "sku": "9000001_16465",
+     "kaufbar": true,
+     "policy": "CONTINUE"
+    }
+   ],
+   "weiterleitungen_vorher": []
+  }
+ ]
+}

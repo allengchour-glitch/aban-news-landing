@@ -17472,3 +17472,6 @@ vintage-deko-objekt-chang-an-lampe-611800	2607280601301612400	16	16.09	ok	landes
 auslaufsicherer-trinkbecher-fur-kinder-mit-gew-625400	2606280606551626200	16	7.99	ok	landeseite
 nachttischleuchte-mit-holzmaserung-639200	2607280544551639900	16	8.35	ok	landeseite
 elektrischer-kaffeebecher-mit-400-ml-kapazitat-639300	2606280248381639800	6	11.23	ok	landeseite
+spitzenbesetztes-armelloses-top-629000	2607031416321629600	16	7.28	ok	landeseite
+handy-stativ-bruchsicher-aus-kunststoff-628400	2607280535521629100	16	6.17	ok	landeseite
+tragbarer-entsafter-fur-babynahrung-608500	2606260238191609100	7	12.89	ok	landeseite

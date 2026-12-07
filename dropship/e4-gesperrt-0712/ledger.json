@@ -1,0 +1,23 @@
+{
+ "gid://shopify/Product/15422849188225": {
+  "handle": "dad-cap-selbst-gestalten",
+  "status_vorher": "ACTIVE",
+  "redirect_id": "gid://shopify/UrlRedirect/2160816652679",
+  "redirect_war_da": false,
+  "zeit": "2026-12-07T23:36:33.774729+00:00"
+ },
+ "gid://shopify/Product/15423895830913": {
+  "handle": "buegeltransfer-selbst-gestalten",
+  "status_vorher": "ACTIVE",
+  "redirect_id": "gid://shopify/UrlRedirect/2160816685447",
+  "redirect_war_da": false,
+  "zeit": "2026-12-07T23:36:35.208194+00:00"
+ },
+ "gid://shopify/Product/15427217195393": {
+  "handle": "magnet-zum-selbstgestalten",
+  "status_vorher": "ACTIVE",
+  "redirect_id": "gid://shopify/UrlRedirect/2160816718215",
+  "redirect_war_da": false,
+  "zeit": "2026-12-07T23:36:37.217857+00:00"
+ }
+}
