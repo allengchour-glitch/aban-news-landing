@@ -15750,3 +15750,9 @@ nano-ionen-gesichtsbedampfer-213824	1393145366169391104	16	19.98	ok	landeseite
 luftbefeuchter-fur-zuhause-und-unterwegs-436288	1393115964291289088	16	9.29	ok	landeseite
 automatischer-schnur-knotter-fur-angelschnure-629300	2607200652261620200	7	6.35	ok	landeseite
 taesano-ultraschall-luftbefeuchter-mit-uv-lich-570880	1392392438206828544	7	12.09	ok	landeseite
+usb-aroma-diffusor-mit-7-led-farben-371456	1392309297987325952	16	11.31	ok	landeseite
+mini-aroma-diffuser-luftbefeuchter-fur-zuhause-493824	1392319512157753344	7	28.84	ok	landeseite
+automatischer-aroma-luftbefeuchter-475200	1387373385440432128	3	40.40	ok	landeseite
+kleiner-nachtlicht-luftbefeuchter-mit-spray-046592	1386494075284361216	16	7.99	ok	landeseite
+v-face-lifting-gerat-mit-mikrostrom-licht-113088	1385041768176816128	7	12.46	ok	landeseite
+ultraschall-hautschaufel-reinigungsgerat-630144	1384328123709001728	7	8.83	ok	landeseite
