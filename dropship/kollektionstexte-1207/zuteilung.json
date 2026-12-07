@@ -1375,7 +1375,7 @@
   }
  },
  "ausgeschlossen_nach_sichtung": {
-  "zeit": "2026-12-07 ~18:30 UTC, VOR dem ersten Schreiben",
+  "zeit": "2026-12-07 ~16:35 UTC, VOR dem ersten Schreiben",
   "grund": "Risikoklassen: Klingen/Schneiden (Klingenregel 16.09.), Schutz-/Sicherheits-/Gesundheitsaussagen (Arbeitsschutz, Rückenstützen, Schlafkissen, Babynahrung, Hygiene, Schädlingsabwehr), Akku/Beleuchtung/Strassenverkehr, Marken (Konsolen), Spielzeug, Feuer/Kochen im Freien, Aroma, Edelstein-Echtheit (Moissanit), weniger als 8 aktive Mitglieder",
   "behandelt": [
    "arbeitsschutz-masken",
@@ -1417,7 +1417,7 @@
   ]
  },
  "basis_07_12": {
-  "stand": "2026-12-07 ~19:00 UTC, vor dem ersten Schreiben",
+  "stand": "2026-12-07 ~16:37 UTC, vor dem ersten Schreiben",
   "fenster_bis": "2026-12-07",
   "behandelt_alle_21T": {
    "kollektionen": 80,

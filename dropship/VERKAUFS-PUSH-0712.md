@@ -1,11 +1,11 @@
 # Verkaufs-Push 07.12.2026 — woher die Käufe kommen und was ihn wirklich anschiebt
 
-Anlass: Betreiber nach LX1056 «push mehr verkäufe». Stand 07.12.2026 ~17:00 UTC, **nur gemessen und gelesen** (im Shop, in Werbekonten und in Klaviyo wurde nichts geändert).
+Anlass: Betreiber nach LX1056 «push mehr verkäufe». Stand 07.12.2026 ~16:25 UTC, **nur gemessen und gelesen** (im Shop, in Werbekonten und in Klaviyo wurde nichts geändert).
 Das Repo ist öffentlich: keine Namen, Adressen, Zugänge; Kunden nur als Bestellnummer. Marken: **GEMESSEN** = heute selbst abgefragt, **RECHNUNG**, **DRITTQUELLE** = nicht selbst belegt.
 
 ## 1. Kurzfassung
 
-1. **Der Engpass bleibt der Verkehr** (30 T echte Besucher 1'327 → 75 Warenkörbe → 40 Kassen → 11 Käufe). Wochenreihe echter Besucher seit 31.08.: 275 · 270 · 198 · 66 · 413 · 175 · 151 · 231 · 266 · 317 · 323 · 235 · 335 · 340; Käufe je Woche 0–5. Heute (07.12., bis 16:40 UTC) 31 Sitzungen, 4 Warenkörbe, 2 Käufe (#1055, #1056).
+1. **Der Engpass bleibt der Verkehr** (30 T echte Besucher 1'327 → 75 Warenkörbe → 40 Kassen → 11 Käufe). Wochenreihe echter Besucher seit 31.08.: 275 · 270 · 198 · 66 · 413 · 175 · 151 · 231 · 266 · 317 · 323 · 235 · 335 · 340; Käufe je Woche 0–5. Heute (07.12., bis ~16:15 UTC) 31 Sitzungen, 4 Warenkörbe, 2 Käufe (#1055, #1056).
 2. **Die Quellen der 17 Bestellungen seit 10.11.** (GEMESSEN, `customerJourneySummary`; Shop-App-Bestellungen tragen keine Journey-Daten): Shop-App/Autopilot 5 · ChatGPT 4 · direkt ohne Referrer 4 · Google Gratis-Einträge (`utm google/product_sync/sag_organic`) 2 · Google-Suche ohne Anzeige 2. **Keine Bestellung ist TikTok, Instagram, Pinterest, YouTube oder einer bezahlten Google-/Meta-Anzeige zugeordnet** (die 4 «direkt»-Bestellungen tragen keinen Referrer und könnten auch aus In-App-Browsern stammen — nicht belegbar).
 3. **Die Gewinner sind Gebrauchs- und Wohlfühlware um CHF 22–40** (Nackenkissen, Massagekissen, Katzenhängematte, Herrenuhren, Jacke, Polygel-Set) — nichts, was ein Video «verkauft».
 4. **Alles, was die Sitzung allein tun kann, läuft schon automatisch** (Abschnitt 4). Was noch Kunden bringt, braucht den Betreiber: Autopilot (3 Min.) und Meta-Identität (10 Min.), beide auf der Klickliste «Heute».
@@ -38,8 +38,8 @@ ChatGPT: 7,1 % Warenkorb, aber nur 5 Käufe aus 47 Warenkörben (11 %; leere Que
 - Gewinner-Vorrang: `nachfrage_liebling.py` (Tag `nachfrage-liebling` ab 2 Warenkörben in 90 T) und `kunden-liebling` (schon gekauft) ziehen Bild, Reel, Pinterest, Story, IndexNow vor.
 - **IndexNow ist gesättigt:** 68'990 Adressen im Ledger, Lauf alle 6 h (`indexnow_melden.py`). Neue Meldungen bringen nichts mehr.
 - Klaviyo live: Welcome Series (12 Empfänger, 1 Bestellung über CHF 79.02, Betrag gleich #1052), Post-Purchase (11 Empfänger, 0 Unzustellbare), Abandoned Checkout 1 Std, Warenkorb-Erinnerung 4 Std. **Es gibt keine Klaviyo-Formulare** (`get_forms` leer); woher die Anmeldungen kommen, ist nicht geprüft.
-- Google Ads (Konto 7198263241): Weihnachtspyjamas 31 Klicks in 7 Tagen, 0 Käufe, CHF 2.50/Tag, Ende 24.12. (Kipptag 09.12.); **Uhren-Test 1205 (Gebot seit heute 0.55): bis 16:40 UTC 52 Einblendungen und 1 Klick (CHF 0.31), gestern 25 Einblendungen am ganzen Tag**; Klicktor Sa 12.12. (≥ 100 Einblendungen, ≥ 3 Klicks).
-- Bestell-Ampel 17:00 UTC: #1053–#1056 bezahlt, alle mit Sendungsnummer.
+- Google Ads (Konto 7198263241): Weihnachtspyjamas 31 Klicks in 7 Tagen, 0 Käufe, CHF 2.50/Tag, Ende 24.12. (Kipptag 09.12.); **Uhren-Test 1205 (Gebot seit heute 0.55): bis ~16:15 UTC 52 Einblendungen und 1 Klick (CHF 0.31), gestern 25 Einblendungen am ganzen Tag**; Klicktor Sa 12.12. (≥ 100 Einblendungen, ≥ 3 Klicks).
+- Bestell-Ampel ~16:15 UTC: #1053–#1056 bezahlt, alle mit Sendungsnummer.
 
 ## 5. Sackgassen heute (mit Grund)
 

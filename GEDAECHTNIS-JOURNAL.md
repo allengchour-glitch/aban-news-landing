@@ -62,13 +62,13 @@
 
 
 
-## 📈 «push mehr verkäufe» (Betreiber 07.12.2026 ~16:30 UTC, nach LX1056): gemessen, woher die Käufe kommen — kein Hebel, den die Sitzung allein ziehen könnte, ist noch offen
+## 📈 «push mehr verkäufe» (Betreiber 07.12.2026 ~16:12 UTC, nach LX1056): gemessen, woher die Käufe kommen — kein Hebel, den die Sitzung allein ziehen könnte, ist noch offen
 
 - **Gemessen (Bericht `dropship/VERKAUFS-PUSH-0712.md`):** die 17 Bestellungen seit 10.11. kamen von Shop-App/Autopilot 5, ChatGPT 4, direkt ohne Referrer 4, Google-Gratis-Einträge 2, Google-Suche 2; **keine** aus TikTok, Instagram, Pinterest, YouTube oder bezahlter Anzeige zugeordnet (social 21 Sitzungen in 30 T, 0 Warenkörbe). Gewinnerware = Wohlfühl-/Gebrauchsware um CHF 22–40 (Nacken-, Massagekissen, Katzenhängematte, Herrenuhren). 3 von 17 scheiterten an CJ-Ware/-Listung (2 voll, 1 teilweise erstattet).
 - **Neu belegt:** Klaviyo «Abandoned Checkout · 1 Std»: 20 Empfänger in 90 T, **7 unzustellbar (35 %)**, 0 Klicks, 0 Käufe; Post-Purchase 0 Unzustellbare. Hypothese (nicht belegt): ein Teil der ChatGPT-«Kassen» sind keine Kundinnen, die Kassen-Lücke wäre dann teils Rauschen. Prüfen 18.12. (#81). Keine Klaviyo-Formulare vorhanden (`get_forms` leer).
 - **Sackgassen (nicht wiederholen):** IndexNow ist gesättigt (68'990 Adressen im Ledger); Gewinner-Vorrang läuft schon (`nachfrage_liebling.py`/`kunden-liebling`); «Agentic Storefronts»/ChatGPT-Checkout setzt laut Drittquellen Verkauf in die USA voraus (Markt CH + LI → nein); Zustell-Melder DELIVERED bleibt AUS (Tor 27.11.); 782 von 1'006 Kollektionen ≥ 15 Produkte haben unter 80 Wörter Text — erst nach der GSC-Messung 19.12. (#84) entscheiden, ob die Texte geschrieben werden.
 - **Fallen:** ShopifyQL-Filter für echte Besucher heisst `human_or_bot_session = 'human'` (`human_or_automated_label` gibt «Column Not Found»); `customerJourneySummary.momentsCount` braucht `{ count }`; `publishedOnCurrentPublication` scheitert mit dem App-Token, `publishedOnPublication(publicationId: "gid://shopify/Publication/301970915713")` geht; `referrer_source` zählt Bots mit (2'250 «direkt» in einer Woche).
-- **Uhren-Test 1205:** seit dem Gebot 0.55 heute bis 16:40 UTC 52 Einblendungen und 1 Klick (CHF 0.31), gestern 25 Einblendungen am ganzen Tag (Google Ads, GEMESSEN). Klicktor Sa 12.12.
+- **Uhren-Test 1205:** seit dem Gebot 0.55 heute bis ~16:15 UTC 52 Einblendungen und 1 Klick (CHF 0.31), gestern 25 Einblendungen am ganzen Tag (Google Ads, GEMESSEN). Klicktor Sa 12.12.
 - **Betreiber-Schritte (unverändert die zwei grössten):** Autopilot-Karte (3 Min.) und Meta-Identität (10 Min.) auf der Klickliste «Heute».
 
 ## 🧾 «1056» (Betreiber 07.12.2026 ~16:00 UTC): #1056 in 6 Minuten bei CJ angelegt (LX1056, $51.36), Zahlung wartet — der Handlauf lief mit einer alten Engine-Kopie und schrieb ins falsche Ledger

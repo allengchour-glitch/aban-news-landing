@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """kollektionstexte_1207.py — Kaufberatung + SEO-Titel/-Meta für dünne Kollektionen als ZUFALLSVERSUCH (07.12.2026, Betreiber «push mehr verkäufe» / «weiter»).
 
-ANLASS (GEMESSEN 07.12. 17:30 UTC, `dropship/VERKAUFS-PUSH-0712.md`, Nachtrag): von 1'549 veröffentlichten Kollektionen mit ≥ 15 Produkten tragen 1'270 weniger als
+ANLASS (GEMESSEN 07.12. ~16:25 UTC, `dropship/VERKAUFS-PUSH-0712.md`, Nachtrag): von 1'549 veröffentlichten Kollektionen mit ≥ 15 Produkten tragen 1'270 weniger als
 80 Wörter Text. ChatGPT-Sitzungen je Kollektion in 60 Tagen: 0.16 (< 80 Wörter) · 0.58 (80–199) · 1.81 (≥ 200); Warenkorb-Quote 3.3 % · 7.5 % · 12.2 %. ABER: die langen Texte
 stehen auf den wichtigsten Seiten (Auswahlverzerrung) — ob Text Besuche BRINGT, ist offen. Darum KEIN Massenlauf, sondern ein Versuch:
   · Auswahl: 507 geeignete dünne Kollektionen (≥ 20 Produkte, < 80 Wörter, sichere Warengruppen), getrennt nach «besucht (60 T)» und «nicht besucht»,
