@@ -16211,3 +16211,19 @@ herren-waffelpique-langarmshirt-638700	2607220756591639500	16	7.28	ok	landeseite
 casual-rundhals-shirt-fur-herren-623400	2607220631291624200	16	9.10	ok	landeseite
 wasserdichte-magnet-zahnburste-629000	2607220831591629700	6	8.37	ok	landeseite
 universal-huft-etui-fur-outdoor-637700	2607220724081638800	16	6.80	ok	landeseite
+motorrad-handschutz-mit-weissem-licht-universa-608500	2607220656071609100	16	13.76	ok	landeseite
+aquarium-olfilm-entferner-ein-und-auslass-set-636000	2607220549411636600	16	8.83	ok	landeseite
+spieluhr-ballerina-schwan-aus-holz-634000	2607220319011634900	16	12.01	ok	landeseite
+tofu-katzenstreu-mit-farbwechsel-und-geruchsko-621100	2607220311301623500	0	-	KEINE CH-Option → DRAFT	landeseite
+moderner-ethanol-tischkamin-aus-metall-631100	2607220257441631900	16	24.59	ok	landeseite
+kompakte-magnetische-powerbank-637700	2607220252551638400	0	-	KEINE CH-Option → DRAFT	landeseite
+aroma-duschkopf-mit-filter-632400	2607220238121634700	3	8.87	ok	landeseite
+kabelloses-haarglatter-614100	2607220753071614900	7	8.46	ok	landeseite
+kabelloser-2-in-1-ionen-haarglatter-617000	2607220438231617800	7	9.79	ok	landeseite
+herren-thermo-slim-fit-pullover-611100	2607220751021611800	16	11.64	ok	landeseite
+wasserdichte-solar-lichterkette-mit-automatik-621600	2607221030481622300	7	17.85	ok	landeseite
+herren-outdoor-jacke-unifarben-lockere-passfor-607200	2607220903401608000	16	10.85	ok	landeseite
+hangende-dekoration-ballerina-612400	2607221256451613000	16	11.42	ok	landeseite
+waffle-strick-kurzarmhemd-business-casual-628500	2606111300481629200	16	9.29	ok	landeseite
+kurzarm-business-freizeit-hemd-fur-herren-636200	2606100956311637000	16	8.35	ok	landeseite
+herren-sommer-rundhals-t-shirt-616600	2606100740461617300	16	8.35	ok	landeseite
