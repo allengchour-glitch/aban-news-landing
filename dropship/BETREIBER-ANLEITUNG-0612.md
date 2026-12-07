@@ -389,7 +389,8 @@ QA-Entscheide: 1 ja · 2 A · 3 nein · 4 ja · 8 ja
 _Danach prüfe ich:_ Die Sitzung liest nach der Umsetzung zurück: E1 Hinweis und aggregateRating-Zeile im Live-Theme (Admin-API theme.files) und den Stand der 1–3-Sterne; E2 productsCount(tag:personalisierung-ohne-upload-0312 AND status:active) gleich 0; E4 beide Seiten DRAFT und …
 
 
-### Einkaufspreis-Obergrenze für CJ-Ware _(ca. 3 Min.)_
+### Einkaufspreis-Obergrenze für CJ-Ware — ENTSCHIEDEN 07.12.2026 ~22:30 UTC: «EK-Deckel nein» (Betreiber: «egal habe KK die ich immer zahlen kann»; kein Deckel, nichts ändert sich, die vier Sperrgut-Produkte bleiben)
+_(Karte von der Klickliste genommen; die folgenden Schritte sind erledigt/hinfällig.)_
 
 40 Preis-Ausreisser, davon zehn Preisfehler.
 

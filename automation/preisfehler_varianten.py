@@ -17,7 +17,7 @@ WAS DAS WERKZEUG TUT (je Produkt LIVE gelesen, der Export entscheidet nichts all
   * NUR SENKEN, und nur Varianten mit Preis > SCHWELLE (3,0) × EK. Nie anheben.
   * AUSGENOMMEN (mit Grund im Bericht, nichts geschrieben):
       - Sperrgut-Klasse (Weisung der Hauptsitzung 06.12.): Titel mit Hantel/Dumbbell/Kettlebell/Fotorahmen, oder Versandgewicht > 10 kg —
-        dort ist die Frachtformel (nur bis 1,25 kg gemessen) nicht belastbar und der EK-Deckel (Betreiber-Entscheid) steht noch aus;
+        dort ist die Frachtformel (nur bis 1,25 kg gemessen) nicht belastbar und der EK-Deckel ist entschieden (07.12.2026: KEIN Deckel, «egal habe KK die ich immer zahlen kann»), die Sperrgut-Klasse bleibt aber ausgenommen;
       - Teile-/Zubehör-Verdacht: Variante < 10 % des Gewichts UND < 20 % des EK der schwersten/teuersten Variante desselben Produkts
         (Kettensäge: «Kette» 70 g, «Zubehör» 86 g neben der Säge mit 1'495 g) — ein Teil zum Säge-Titel für CHF 16.90 wäre ein Lockvogel;
       - Streichpreis gesetzt, EK fehlt, Produkt nicht ACTIVE, Editor/POD.

@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 22:24 UTC",
+ "stand": "07.12.2026 22:31 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -230,21 +230,6 @@
       }
      ],
      "danach": "Die Sitzung liest nach der Umsetzung zurück: E1 Hinweis und aggregateRating-Zeile im Live-Theme (Admin-API theme.files) und den Stand der 1–3-Sterne; E2 productsCount(tag:personalisierung-ohne-upload-0312 AND status:active) gleich 0; E4 beide Seiten DRAFT und …"
-    },
-    {
-     "id": "ek_deckel",
-     "titel": "Einkaufspreis-Obergrenze für CJ-Ware",
-     "warum": "Von den zehn Preisfehlern sind 26 Varianten schon korrigiert; vier Sperrgut-Produkte warten auf deine Antwort.",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "schritte": [
-      "Entscheide, ob es eine Obergrenze für den Einkaufspreis geben soll (Einstand inklusive Fracht, je Variante). Grund: CJ verlangt bei teurer Ware Vorauszahlung, und jede Bestellung braucht ohnehin deinen Klick in der CJ-Konsole.",
-      "Standardvorschlag: JA, CHF 150, nur für CJ-Ware (Schweizer Lager bleibt unberührt). Zahlen: 40 Treffer, 30 gingen neu in den Entwurf, 5 blieben aktiv (alle unter CHF 150), 3 sind schon Entwurf, 2 Schweizer-Lager-Artikel bleiben. Bei CHF 250 wären es nur 12 Treffer, bei CHF 400 nur 6.",
-      "Antworte der Sitzung im Chat mit einem dieser Sätze: «EK-Deckel 150 ja», «EK-Deckel 250 ja» oder «EK-Deckel nein» (den ersten kannst du unten kopieren).",
-      "Mehr ist nicht zu tun: Mit «EK-Deckel 150 ja» setzt die Sitzung auch die vier Sperrgut-Produkte um (Holz-Fotorahmen: Preise nach Formel senken; Dumbbell, Zement-Hantel, Kettlebell: Entwurf, nichts gelöscht), zeigt dir dann die Liste der Entwürfe und schreibt erst nach Sicherung. Bei «EK-Deckel nein» bleibt es, wie es ist."
-     ],
-     "einfuege": [],
-     "danach": "Nach dem Lauf liest die Sitzung PREIS-AUSREISSER.md neu (aktive Treffer sinken von 37 auf höchstens 7), zählt productsCount(query: tag:ek-deckel-0612 AND status:draft) = 30 und liest 5 Stichproben zurück (Status DRAFT, Tag gesetzt, Ledger-Eintrag)."
     },
     {
      "id": "sterne_hinweis_entscheid",

@@ -12,6 +12,7 @@ GEMESSEN AM GANZEN BESTAND (06.12. 08:50, 58'086 aktive): 40 Treffer der Regel u
 Die übrigen 37 sind überwiegend echt teure Nischenware (Hanteln, Werkzeuge, 2-kW-Standheizung, 10-TB-Festplatte) — Messwerte, KEIN Urteil: ein
 Produkt mit Einstand bis CHF 3'041 verlangt von der Betreiberin eine Vorauszahlung bei CJ (Guthaben immer 0) — ob ein EK-Deckel gelten soll, ist
 ihre Entscheidung (Bericht dropship/PREIS-AUSREISSER.md, Frage in der Routine-Meldung).
+ENTSCHIEDEN 07.12.2026: KEIN EK-Deckel (Betreiber «egal habe KK die ich immer zahlen kann»); die Wache misst weiter, die Frage wird nicht mehr gestellt.
 
 Diese Wache misst am aktiven Bestand (EIN Bulk-Export, ohne Eimer-Kosten) und schreibt Bericht + Zustand. HEILUNG (`--drafts`, nur mit SCHARF=1) ist
 bewusst eng: DRAFT NUR für Treffer der Regel (a) mit Tag `auswahl-offen` UND genau einer Variante — dort ist weder Variante noch Preis belastbar, und
