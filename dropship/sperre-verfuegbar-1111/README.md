@@ -1,5 +1,7 @@
 # Gesperrte «Selbst gestalten»-Produkte: auch serverseitig nicht kaufbar (11.11.2026)
 
+> **Nachtrag 07.12.2026 (E4, Betreiber «entscheide alles selber»):** Die DENY-Sperre dieses Ordners war nicht mehr wirksam (gemessen: alle 5 Varianten `availableForSale = true`, Policy `CONTINUE`, Produkt-JSON `available: true`). Die drei Produkte stehen jetzt auf **DRAFT** mit **301 auf `/collections/selbst-gestalten`** (`automation/gesperrt_entwurf_0712.py`, Sicherung und Ledger in `dropship/e4-gesperrt-0712/`). `sperr_verfuegbar.mjs PRUEFEN` zählt einen Entwurf nicht mehr als «kaufbar» (der Bestand bleibt `true`, der Shop liefert 404). **Zur Freigabe der Gestaltung ZUERST** `SCHARF=1 python3 automation/gesperrt_entwurf_0712.py --zurueck` (Produkt wieder ACTIVE, Weiterleitung weg), **dann** die Rücknahme unten und der Editor-Rollout.
+
 **Stand: LIVE seit 11.11.2026, 09:06 UTC (Magnet, Bügeltransfer) und 09:12 UTC (Dad-Cap), auf zwei ausdrückliche Antworten des Besitzers.** Der erste Live-Versuch wurde von der Berechtigungsprüfung der Sitzung abgelehnt und nicht umgangen; nach der gezielten Frage («Ja, nicht kaufbar stellen») lief derselbe Befehl.
 
 ## Ergebnis des Live-Laufs (GEMESSEN)

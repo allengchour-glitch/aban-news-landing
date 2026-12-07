@@ -98,11 +98,14 @@ const ist = await lesen();
 if (PRUEFEN) {
   let offen = 0;
   for (const p of ist) for (const v of p.varianten) {
-    const kaufbarTrotzSperre = p.gesperrt && v.kaufbar;
+    // 07.12.2026 (E4, dropship/e4-gesperrt-0712): ein ENTWURF ist im Shop nicht kaufbar (Produkt-JSON 404, die Variante lässt sich nicht in den Warenkorb legen);
+    // `availableForSale` meint nur den Bestand und bleibt bei einem Entwurf «true» — ohne diese Zeile meldete der Wächter jeden gedrafteten Sperr-Artikel weiter als Lücke.
+    const aktiv = p.status === 'ACTIVE';
+    const kaufbarTrotzSperre = p.gesperrt && v.kaufbar && aktiv;
     const bekannt = kaufbarTrotzSperre && BEKANNT.has(p.handle);
     const schlecht = kaufbarTrotzSperre && !bekannt;
     if (schlecht) offen++;
-    console.log(`${schlecht ? 'KAUFBAR TROTZ SPERRE' : bekannt ? 'bekannte Lücke (zählt nicht)' : 'ok'} ${p.handle} | ${v.titel} | sperre=${p.gesperrt} ${zeile(v)}`);
+    console.log(`${schlecht ? 'KAUFBAR TROTZ SPERRE' : bekannt ? 'bekannte Lücke (zählt nicht)' : aktiv ? 'ok' : 'ok (Entwurf, nicht kaufbar)'} ${p.handle} | ${v.titel} | sperre=${p.gesperrt} ${zeile(v)}`);
   }
   console.log(offen ? `${offen} Variante(n) gesperrter Produkte sind kaufbar.` : 'Kein gesperrtes Produkt ist kaufbar.');
   process.exit(offen ? 2 : 0);
