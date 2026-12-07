@@ -16873,3 +16873,4 @@ herren-hoodie-im-used-look-633500	2607021254151634200	16	16.36	ok	landeseite
 sommerkleid-mit-asymmetrie-607500	2607250828291608200	16	10.55	ok	landeseite
 loose-fit-herren-jeans-im-american-style-611400	2607040035491612000	16	12.36	ok	landeseite
 herren-rucksack-603000	2607010223041603600	7	51.97	ok	landeseite
+bein-trainingsschelle-633300	2607010104101633900	16	15.56	ok	landeseite
