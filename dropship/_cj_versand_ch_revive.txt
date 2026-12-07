@@ -1078,3 +1078,16 @@
 15455373001089	keine-linie	usb-lichter-fur-herd-609900
 15455516033409	keine-linie	bentonit-katzenstreu-622400
 15455617188225	keine-linie	farbenfroher-foldedrohne-637800
+15455676137857	keine-linie	drohne-mit-3-kameras-und-optischer-flusssteuer-379520
+15455676727681	keine-linie	kamera-drohne-mit-hindernisvermeidung-055360
+15455677284737	keine-linie	kamera-drohne-mit-fernbedienung-478656
+15455677514113	keine-linie	8k-aufklarungsdrohne-mit-fernsteuerung-799872
+15455677743489	keine-linie	x6-aerial-4k-doppelkamera-drone-hindernisverme-690688
+15455678071169	keine-linie	drohne-hd-fur-luftaufnahmen-776960
+15455678366081	keine-linie	drohne-mit-3-kameras-flugstabilitat-935616
+15455678988673	keine-linie	lern-und-spa-drohne-200000
+15455679545729	keine-linie	4k-hd-quadrocopter-fur-luftaufnahmen-957376
+15455680168321	keine-linie	kamera-helikopter-fur-luftaufnahmen-220608
+15455682789761	keine-linie	schutzabdeckung-fur-avata360-objektive-617100
+15458651898241	keine-linie	faltbarer-quadcopter-mit-hinderniserkennung-un-356992
+15458757050753	keine-linie	glasnebelvermeidender-spray-623100

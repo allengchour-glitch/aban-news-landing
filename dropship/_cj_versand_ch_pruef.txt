@@ -15437,3 +15437,8 @@ chic-boho-blumenkleid-628200	2607170827401628900	16	9.29	ok	landeseite
 midi-kleid-mit-taille-definierendem-armelschli-623100	2607170701181623900	16	10.39	ok	landeseite
 beige-pullover-mit-kreuz-detail-619400	2607170903091610200	16	7.32	ok	landeseite
 eng-anliegender-rollkragenpullover-613800	2607170831291614500	16	11.96	ok	landeseite
+mehrfarbiger-spitzenrock-614400	2607170443111615400	16	6.96	ok	landeseite
+rosa-blumen-mesh-kleid-638100	2607170440041639400	16	9.29	ok	landeseite
+ohne-trager-sequins-camisole-damenoberteil-607300	2607170436031608100	16	6.80	ok	landeseite
+mesh-fischschwanz-rock-damen-625900	2607170411181626600	16	7.43	ok	landeseite
+damen-transparent-top-mit-print-tragern-636600	2607170403091637700	16	5.74	ok	landeseite
