@@ -16183,3 +16183,6 @@ ocean-series-halskette-608300	2607220733021609400	16	4.78	ok	landeseite
 outdoor-cargo-hose-fur-herren-630900	2607211503241631500	16	11.00	ok	landeseite
 langan-modal-langarmshirt-fur-herren-629300	2607220803091629900	16	9.29	ok	landeseite
 schmuck-halskette-mit-muscheln-617600	2607220847241618200	16	5.50	ok	landeseite
+leopard-druck-kleid-612000	2607220920451612601	16	7.80	ok	landeseite
+verstellbares-ruschen-tragerkleid-mit-taschen-627700	2607220840191628700	16	9.38	ok	landeseite
+strick-top-mit-spaghettitragern-633600	2607220837211634500	16	8.54	ok	landeseite

@@ -1014,17 +1014,17 @@
 #done search:manual coffee grinder hand crank
 #ohne-treffer 2026-12-07 search:gift wrapping paper roll
 # 2026-12-07 queue_auffuellen.py: 124 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:automatic mechanical watch men
-search:skeleton watch men
-search:watch strap silicone quick release
-search:watch repair tool kit
-search:wooden watch men
-search:leather watch strap
-search:watch winder box
-search:dress watch men classic
-search:ladies bracelet watch
-search:pocket watch vintage
-search:sport watch men analog
+#done search:automatic mechanical watch men
+#ohne-treffer 2026-12-07 search:skeleton watch men
+#ohne-treffer 2026-12-07 search:watch strap silicone quick release
+#ohne-treffer 2026-12-07 search:watch repair tool kit
+#ohne-treffer 2026-12-07 search:wooden watch men
+#done search:leather watch strap
+#ohne-treffer 2026-12-07 search:watch winder box
+#ohne-treffer 2026-12-07 search:dress watch men classic
+#ohne-treffer 2026-12-07 search:ladies bracelet watch
+#ohne-treffer 2026-12-07 search:pocket watch vintage
+#ohne-treffer 2026-12-07 search:sport watch men analog
 search:new year party glasses 2027
 search:confetti cannon party popper
 search:disco ball light party
