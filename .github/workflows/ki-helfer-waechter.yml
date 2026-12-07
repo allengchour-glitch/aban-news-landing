@@ -43,6 +43,7 @@ jobs:
             .github/workflows/vorlagen-artikel.yml
             .github/workflows/buero-zentrale.yml
             .github/workflows/cf-deploy-mainsite.yml
+            .github/workflows/buero-tagespflege.yml
             .github/workflows/tages-update.yml
           sparse-checkout-cone-mode: false
       - name: Tests
