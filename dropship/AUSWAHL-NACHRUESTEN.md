@@ -1,11 +1,14 @@
-# Auswahl nachrüsten — scharf 2026-12-07 08:11 UTC
+# Auswahl nachrüsten — scharf 2026-12-07 09:16 UTC
 
-umgebaut: 3 · MANUELL: 672 · Fehler: 0
+umgebaut: 12 · MANUELL: 675 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Mini-Handgürteltasche mit Karten- und Münzfach (`mini-handgurteltasche-mit-karten-und-munzfach-896320`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Portemonnaie aus Kaltblutleder – burgundy (`portemonnaie-aus-kaltblutleder-burgundy-295652`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weibliches Lederportemonnaie Lang und Einfach (`weibliches-lederportemonnaie-lang-und-einfach-723456`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Seifenblumenstrauss – Rose im Geschenkkarton (`seifenblumenstrauss-rose-im-geschenkkarton-484032`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachtsüberraschungs-Set mit Geschenkbox (`weihnachtsuberraschungs-set-mit-geschenkbox-697984`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elf-Stand für Garten- und Weihnachtsdeko (`elf-stand-fur-garten-und-weihnachtsdeko-be342d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -538,7 +541,7 @@ umgebaut: 3 · MANUELL: 672 · Fehler: 0
 - Multikant-Stahlkombi-Ringset (`multikant-stahlkombi-ringset-633800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Elegantes Langkleid Sommer (`elegantes-langkleid-sommer-636700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Hundemütze aus Wolle XS (`hundemutze-aus-wolle-xs-83786b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Faltbare Anti-Rutsch Yoga- und Fitnessmatte (`faltbare-anti-rutsch-yoga-und-fitnessmatte-612900`): Lesefehler: Zweitprüfer nicht erreichbar: Groq ohne Antwort — HTTPError: HTTP Error 429: Too Many Requests
+- Faltbare Anti-Rutsch Yoga- und Fitnessmatte (`faltbare-anti-rutsch-yoga-und-fitnessmatte-612900`): Lesefehler: Zweitprüfer nicht erreichbar: Zweitprüfer-Antwort unvollständig (30 statt 31)
 - Automatische Roll-Leine für Hunde (`automatische-roll-leine-fur-hunde-626300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetisches L-förmiges Ladekabel für diverse Geräte (`magnetisches-l-formiges-ladekabel-fur-diverse-947712`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Parfüm-Öl Middle East Dubai (`parfum-ol-middle-east-dubai-615900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
