@@ -15316,3 +15316,5 @@ kuhlender-usb-towerlufter-mit-feuchtigkeitsfun-611700	2607170228321612400	7	20.0
 asymmetrisches-kleid-mit-schal-detail-624200	2607161335351625000	16	7.62	ok	landeseite
 elegantes-midi-kleid-mit-pleuron-601000	2607161332011601800	16	8.92	ok	landeseite
 outdoor-fitness-elbogenschiene-atmungsaktiv-ho-630500	2607161214251631100	16	5.54	ok	landeseite
+florales-kleid-mit-off-shoulder-611100	2607161327411611800	16	7.80	ok	landeseite
+eleganter-figurbetonender-blumenprint-oberteil-637900	2607161308421638500	16	6.33	ok	landeseite
