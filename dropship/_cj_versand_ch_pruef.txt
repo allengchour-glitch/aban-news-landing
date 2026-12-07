@@ -16445,3 +16445,16 @@ schwarz-weiss-cartoon-vorhang-619000	2410220352071619100	16	8.54	ok	landeseite
 boho-tullvorhang-615100	2410201151221615300	16	7.72	ok	landeseite
 samtstoff-stoff-629801	2607230957331620800	16	20.91	ok	landeseite
 boser-auge-halskette-624400	2607231357401625100	16	4.57	ok	landeseite
+bunt-schimmerndes-halsband-621500	2607231242221622200	16	4.44	ok	landeseite
+weiter-sweater-623500	2607230818211624100	16	13.03	ok	landeseite
+rundhals-pullover-633300	2607230613021635000	16	9.29	ok	landeseite
+asymmetrischer-karo-rock-619200	2607231039181619800	16	12.23	ok	landeseite
+elastischer-hochtaillenrock-611700	2607230959141612800	16	7.43	ok	landeseite
+diamant-kettenarmband-631500	2607230843581632800	16	4.57	ok	landeseite
+blaue-chenille-vorhange-613800	2607230246131614500	16	17.02	ok	landeseite
+zylindrische-halskette-608900	2607231119131609600	16	4.55	ok	landeseite
+tropfenformiger-diamant-halsketten-schmuck-633500	2607231049591634100	16	4.40	ok	landeseite
+herz-schluesselanhanger-614200	2607231040311615400	16	4.48	ok	landeseite
+apfel-halskette-629200	2607230957051620000	16	4.55	ok	landeseite
+anti-rutsch-matte-622300	2607231241581623000	16	9.29	ok	landeseite
+trockenblumen-halskette-636600	2607230940251637400	16	4.71	ok	landeseite
