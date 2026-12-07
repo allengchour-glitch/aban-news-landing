@@ -15896,3 +15896,4 @@ casual-hemd-mit-stehkragen-634300	2607210357561635000	16	9.10	ok	landeseite
 linnen-bluse-schwarz-625600	2607210307481626300	16	8.35	ok	landeseite
 herren-jacquard-pullover-langarm-629800	2607210519471620400	16	10.18	ok	landeseite
 kupferarmband-fur-herren-mit-magnetverschluss-613400	2607210602151614000	7	6.11	ok	landeseite
+kupfer-armband-mit-negativen-ionen-627400	-	-	-	unklar sku 0 	landeseite
