@@ -88,13 +88,13 @@ def back(n,ow,oh,z): lx,t,w,h=P(n); return detail_fix(n,lx+w//2,t+h//2,ow,oh,z)
 detB=[(chest('B1','ROBIN',918,640,1.8),'Brustlogo mit Name (Robin)'),(chest('B3','ALEX',918,640,1.8),'Brustlogo mit Name (Alex)'),(back('B2f',918,640,1.4),'Rückenlogo')]
 tabB=tabelle(W4,'Variante B · Hoodie klassisch · Kosten für 2 Stück',[('2 × Hoodie Grösse L, je CHF 38.90','CHF 77.80',False),('Gestaltung und Druckdaten','CHF 60.00',False),('Versand Schweiz, A-Post','CHF 7.00',False),('Total','CHF 144.80',True)],
   ['Material: 50 % Baumwolle, 50 % Polyester, vorgeschrumpft, klassischer Schnitt, weiches Airjet-Garn; doppelt genähter Kragen, Schultern, Armausschnitte, Bündchen und Saum.','Direktdruck auf Brust und Rücken; die Muster Ihrer Vorlage gibt es bei dieser Variante nicht.']+NOTIZ)
-sB=sheet('B',['B1','B2f','B3','B4'],[('ROBIN','VORNE'),('ROBIN','HINTEN'),('ALEX','VORNE'),('ALEX','HINTEN')],detB,'Variante B · klassisch · 2 Hoodies, Grösse L','Schwarzer Hoodie · Brust links: Logo mit Name (Robin / Alex) · Rücken: Logo gross · Vorschau für Tanja Keller',tabB)
+sB=sheet('B',['B1','B2f','B3','B4'],[('ROBIN','VORNE'),('ROBIN','HINTEN'),('ALEX','VORNE'),('ALEX','HINTEN')],detB,'Variante B · klassisch · 2 Hoodies, Grösse L','Schwarzer Hoodie · Brust links: Logo mit Name (Robin / Alex) · Rücken: Logo gross · Vorschau für Kundin',tabB)
 sB.save(O+'druckvorschau-B-klassisch-hires.png')
 # ---- A ----
 detA=[(chest('A1','ROBIN',681,560,1.35),'Brustlogo mit Name (Robin)'),(chest('A3f','ALEX',681,560,1.35),'Brustlogo mit Name (Alex)'),(back('A2',681,560,1.05),'Rückenlogo'),
       (Image.open(D+'A1.png').convert('RGB').crop((1175,770,1856,1330)).resize((681,560)),'Ärmel mit Muster')]
 tabA=tabelle(W4,'Variante A · Allover-Hoodie · Kosten für 2 Stück',[('2 × Allover-Hoodie Grösse L, je CHF 84.90','CHF 169.80',False),('Gestaltung und Druckdaten','CHF 120.00',False),('Versand Schweiz, A-Post','CHF 7.00',False),('Total','CHF 296.80',True)],
   ['Material: je nach Fertigungsstandort 96 % recycelter Polyester / 4 % Elastan (USA/Mexiko) bzw. 95 % / 5 % (Lettland); ca. 308 g/m², innen gebürstetes Fleece, doppellagige Kapuze.','Allover-Sublimationsdruck: Das Muster kann bis an die Nähte reichen. Die Vorschau zeigt das Muster Ihrer Vorlage (diagonale rote Pinselstriche, silbergraue Tannen); Details legen wir vor dem Druck mit Ihnen fest.']+NOTIZ)
-sA=sheet('A',['A1','A2','A3f','A4f'],[('ROBIN','VORNE'),('ROBIN','HINTEN'),('ALEX','VORNE'),('ALEX','HINTEN')],detA,'Variante A · Allover · 2 Hoodies, Grösse L','Schwarz mit rot-silbernem Muster wie in Ihrer Vorlage · Logo und Name · Vorschau für Tanja Keller',tabA)
+sA=sheet('A',['A1','A2','A3f','A4f'],[('ROBIN','VORNE'),('ROBIN','HINTEN'),('ALEX','VORNE'),('ALEX','HINTEN')],detA,'Variante A · Allover · 2 Hoodies, Grösse L','Schwarz mit rot-silbernem Muster wie in Ihrer Vorlage · Logo und Name · Vorschau für Kundin',tabA)
 sA.save(O+'druckvorschau-A-allover-hires.png')
 print(sB.size,sA.size)
