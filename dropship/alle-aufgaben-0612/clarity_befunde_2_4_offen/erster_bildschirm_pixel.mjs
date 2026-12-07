@@ -1,14 +1,15 @@
 // erster_bildschirm_pixel.mjs — Clarity-Befunde 2 und 4 messen (06.12.2026, Auftrag clarity_befunde_2_4_offen).
 //
 // ZWEI FRAGEN, EIN SEITENAUFRUF (390 x 844, iPhone-Kennung, tools/browser.mjs, nichts wird gekauft):
-//   (4) Preis + Kaufknopf im ERSTEN Bildschirm?  Pixelmessung bei scrollY = 0: Oberkante/Unterkante von Preis, Kaufknopf im
-//       Seitenfluss, fest stehender Kaufleiste (.sticky-add-to-cart__bar) und den Versand-/Lieferzeilen.
+//   (4) Preis + Kaufknopf im ERSTEN Bildschirm?  Pixelmessung bei scrollY = 0: Kaufleiste (.sticky-add-to-cart__bar) mit ihrem Preis
+//       und Knopf (Oberkante/Unterkante, Beschriftung sichtbar oder nur Symbol), Kaufknopf im Seitenfluss, Versand-/Lieferzeilen.
+//       Der Preis im Seitenfluss wird per Bildschirmfoto gesichtet (--bild ORDNER), nicht per Skript gesucht.
 //   (2) «Doppelter Pixel»? Jede Anfrage an Pixel-Dienste wird mitgeschrieben und gezaehlt (Facebook: Bibliothek, Konfiguration,
 //       PageView-Signale, Pixel-IDs). Beacons werden NICHT an die Dienste gesendet, sondern mit einem leeren Treffer beantwortet
 //       (kein Eintrag in Facebook/TikTok/Google/Shopify-Analytics durch die Messung, und kein Wiederholen der Bibliothek,
 //       weil sie «Erfolg» sieht).
 //
-//   /opt/node22/bin/node erster_bildschirm_pixel.mjs URL [URL ...]      → JSON auf stdout
+//   /opt/node22/bin/node erster_bildschirm_pixel.mjs [--bild ORDNER] URL [URL ...]      → JSON auf stdout (+ seite-N.png je URL)
 //   /opt/node22/bin/node erster_bildschirm_pixel.mjs --selbsttest       → Zaehl-Logik mit Koedern
 //
 // Die Zaehl-Logik (`zaehlePixel`) ist eine reine Funktion, damit der Selbsttest sie ohne Browser pruefen kann. Gegenprobe im
@@ -94,7 +95,7 @@ function selbsttest() {
   return fehler.length === 0;
 }
 
-async function messe(browser, url) {
+async function messe(browser, url, bildOrdner = null, nr = 0) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: IPHONE });
   const anfragen = [];
   ctx.on('request', (r) => anfragen.push(r.url()));
@@ -118,22 +119,8 @@ async function messe(browser, url) {
         imErstenBildschirm: r.bottom > 0 && r.top < vh, ganzSichtbar: r.top >= 0 && r.bottom <= vh }; };
     const leiste = document.querySelector('.sticky-add-to-cart__bar');
     const inLeiste = (e) => leiste && leiste.contains(e);
-    // Preis = erstes sichtbares BLATT-Element mit «CHF 12.90» ausserhalb der Kaufleiste, der Karten und der Empfehlungen
-    // (über die Textknoten gesucht: das Preis-Element kann ein verstecktes Beschriftungs-Kind haben und ist dann kein «Blatt»)
-    // Rechteck des TEXTES (Range), nicht des Elements: ein Preis-Element mit display:contents hat selbst kein Rechteck
-    const preisTexte = [];
-    for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), kn = { n: w.nextNode() }; kn.n; kn.n = w.nextNode()) {
-      const t = (kn.n.nodeValue || '').replace(/\s+/g, ' ').trim();
-      if (t.length > 20 || !/^CHF ?[\d'.,]+$/.test(t)) continue;
-      const e = kn.n.parentElement;
-      if (!e || inLeiste(e) || e.closest('[class*="card"], [class*="recommend"], [class*="related"], footer')) continue;
-      const rg = document.createRange(); rg.selectNodeContents(kn.n);
-      const rc = rg.getBoundingClientRect(); const cs = getComputedStyle(e);
-      if (rc.width <= 0 || rc.height <= 0 || cs.visibility === 'hidden' || cs.opacity === '0') continue;
-      preisTexte.push({ e, rc, t });
-    }
-    preisTexte.sort((a, b) => a.rc.top - b.rc.top);
-    const preis = preisTexte[0] ? { getBoundingClientRect: () => preisTexte[0].rc, innerText: preisTexte[0].t } : null;
+    // Inline-Preis: bewusst NICHT automatisch gesucht (drei Finder-Versuche fanden nie ein Element, das Markup ist unklar) —
+    // dafür gibt es das Bildschirmfoto (--bild ORDNER); der Preis der Kaufleiste wird gemessen (kaufleistePreis).
     const knopf = [...document.querySelectorAll('button[name="add"], button[type="submit"]')]
       .find((e) => sichtbar(e) && !inLeiste(e) && /warenkorb|in den korb|kaufen|jetzt/i.test(e.textContent));
     // Knopf der Leiste: Rechteck + ob die Beschriftung sichtbar ist (Label breiter als 20 px) oder nur das Symbol
@@ -146,23 +133,28 @@ async function messe(browser, url) {
       .filter(sichtbar).map((e) => box(e)).filter((b) => b && b.imErstenBildschirm).slice(0, 4);
     const h1 = document.querySelector('h1');
     return { viewportHoehe: vh, scrollY: scrollY, titel: h1 ? h1.innerText.trim().slice(0, 80) : document.title.slice(0, 80),
-      preis: box(preis), kaufknopf: box(knopf), kaufleiste: box(leiste), kaufleisteKnopf: box(leisteKnopf),
+      kaufknopf: box(knopf), kaufleiste: box(leiste), kaufleisteKnopf: box(leisteKnopf),
       kaufleisteBeschriftungSichtbar: leisteLabel ? leisteLabel.getBoundingClientRect().width > 20 : null,
       kaufleistePreis: leiste ? ((leiste.innerText || '').match(/CHF\s*[\d'.,]+/) || [null])[0] : null, versand, overlay };
   });
+  let bild = null;
+  if (bildOrdner) { bild = `${bildOrdner}/seite-${nr}.png`; await p.screenshot({ path: bild, fullPage: false }); }
   const z = zaehlePixel(anfragen);
-  return { url, http: resp ? resp.status() : null, ladeMs: Date.now() - t0, anfragenGesamt: anfragen.length, lage, pixel: z };
+  return { url, bild, http: resp ? resp.status() : null, ladeMs: Date.now() - t0, anfragenGesamt: anfragen.length, lage, pixel: z };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2);
+  let args = process.argv.slice(2);
+  const bi = args.indexOf('--bild'); let bildOrdner = null;
+  if (bi >= 0) { bildOrdner = args[bi + 1]; args = args.filter((_, i) => i !== bi && i !== bi + 1); }
   if (args.includes('--selbsttest')) process.exit(selbsttest() ? 0 : 1);
   const { starte } = await import('/home/user/aban-news-landing/tools/browser.mjs');
   const browser = await starte();
   const ergebnis = [];
   try {
+    let nr = 0;
     for (const u of args) {
-      try { ergebnis.push(await messe(browser, u)); }
+      try { ergebnis.push(await messe(browser, u, bildOrdner, ++nr)); }
       catch (e) { ergebnis.push({ url: u, fehler: String(e).slice(0, 200) }); }
     }
   } finally { await browser.close(); }

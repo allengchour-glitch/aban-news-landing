@@ -37,3 +37,4 @@ Quelle: `automation/besuchte_seiten_lieferbar.py`. DRAFT erst nach zwei unabhän
 | `seiden-satin-haarhaube-fur-die-nacht-205378` | ⏳ erstes NEIN (2026-12-05) — Draft beim nächsten NEIN (≥ 12 h später) | vom Lieferanten ausgelistet | `CJ-1989262418879205378` |
 | `seiden-satin-haarhaube-fur-die-nacht-205378` | ✅ DRAFT gesetzt 2026-12-06 (zweites NEIN) | vom Lieferanten ausgelistet | `CJ-1989262418879205378` |
 | `holiday-roaming-eau-de-parfum-blumig-fruchtig-977793` | ⏳ erstes NEIN (2026-12-06) — Draft beim nächsten NEIN (≥ 12 h später) | KEINE Versandoption (Gewicht 250.0 g) · 2. Messung bestaetigt | `CJ-2066413762498977793` |
+| `holiday-roaming-eau-de-parfum-blumig-fruchtig-977793` | ✅ DRAFT gesetzt 2026-12-07 (zweites NEIN) | KEINE Versandoption (Gewicht 250.0 g) · 2. Messung bestaetigt | `CJ-2066413762498977793` |

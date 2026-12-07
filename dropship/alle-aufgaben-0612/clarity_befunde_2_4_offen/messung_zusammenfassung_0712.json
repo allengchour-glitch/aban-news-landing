@@ -1,0 +1,404 @@
+{
+ "stand": "2026-12-07T00:30Z",
+ "auftrag": "clarity_befunde_2_4_offen",
+ "hinweis": "Labormessung aus der Cloud (Chromium, 390x844, DPR 2, ueber Agent-Proxy): Zeiten nur als Tendenz, KB und Zaehlungen exakt. Beacons wurden nicht gesendet (Antwort 1x1-GIF).",
+ "werkzeug": "dropship/alle-aufgaben-0612/clarity_befunde_2_4_offen/erster_bildschirm_pixel.mjs (+ automation/mobil_tempo_messen.mjs fuer die Tempo-Werte)",
+ "seiten_erster_bildschirm_und_pixel": [
+  {
+   "seite": "/products/kristallspitzen-set-8-teilig-holzbox",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 29.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": false,
+   "kaufknopf_im_seitenfluss_top_px": 1218,
+   "versandzeile_erste_top_px": 775,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    752,
+    844
+   ],
+   "kaufleiste_preis": "CHF 17.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": false,
+   "kaufknopf_im_seitenfluss_top_px": 1864,
+   "versandzeile_erste_top_px": 1376,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/thermo-strumpfhose-mit-fleece-futter-065536",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 17.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1366,
+   "versandzeile_erste_top_px": 923,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/musik-player-ee1d09",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 21.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1396,
+   "versandzeile_erste_top_px": 953,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/flower-knows-unicorn-relief-puder-blush-203584",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 35.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1521,
+   "versandzeile_erste_top_px": 1077,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/wasserdichter-smartphone-halter-fur-badezimmer-648600",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 17.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1421,
+   "versandzeile_erste_top_px": 978,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/warmes-fleece-pyjama-set-mit-kapuze-632900",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 26.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1729,
+   "versandzeile_erste_top_px": 1077,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "GT-WVRZQPLZ"
+   ]
+  },
+  {
+   "seite": "/products/augenmassagegerat-mit-warme-musik-bluetooth-faltbar-gegen-mude-augen",
+   "http": 200,
+   "kaufleiste_oben_unten_px": [
+    776,
+    844
+   ],
+   "kaufleiste_preis": "CHF 44.90",
+   "kaufleiste_knopf_ganz_sichtbar": true,
+   "kaufleiste_beschriftung_sichtbar": true,
+   "kaufknopf_im_seitenfluss_top_px": 1500,
+   "versandzeile_erste_top_px": 1057,
+   "facebook_fbevents_js": 1,
+   "facebook_pixel_ids": [
+    "1676528663551701"
+   ],
+   "facebook_pageview_je_id": {
+    "1676528663551701": 1
+   },
+   "facebook_doppelt": false,
+   "tiktok_pixelcodes": [
+    "D8EQE4JC77UAEKHUJCM0"
+   ],
+   "gtag_skripte": [
+    "AW-18174567886",
+    "GT-WVRZQPLZ",
+    "AW-18174567886"
+   ]
+  }
+ ],
+ "tempo_kristall_set": {
+  "http": 200,
+  "lcp_ms": 1580,
+  "lcp_element": "IMG.product-media__image",
+  "lcp_fetchpriority": "high",
+  "cls": 0.001,
+  "scrollWidth": 390,
+  "load_ms": 6257,
+  "dcl_ms": 2407,
+  "html_uebertragen_KB": 163,
+  "html_entpackt_KB": 1053,
+  "uebertragen_gesamt_KB": 2156,
+  "js_KB": 776,
+  "skripte": 141,
+  "dom_knoten": 7864
+ },
+ "tempo_augenmassagegeraet": {
+  "http": 200,
+  "lcp_ms": 1124,
+  "lcp_element": "IMG.product-media__image",
+  "lcp_fetchpriority": "high",
+  "cls": 0.011,
+  "scrollWidth": 390,
+  "load_ms": 3927,
+  "dcl_ms": 1630,
+  "html_uebertragen_KB": 165,
+  "html_entpackt_KB": 1067,
+  "uebertragen_gesamt_KB": 2117,
+  "js_KB": 776,
+  "skripte": 143,
+  "dom_knoten": 7928
+ },
+ "web_pixel_liste_live_html": {
+  "anzahl": 13,
+  "eintraege": [
+   {
+    "id": "6296928647",
+    "apiClientId": 43899617281,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "domain"
+    ]
+   },
+   {
+    "id": "2822898049",
+    "apiClientId": 123074,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "accountID",
+     "webPixelConfig"
+    ]
+   },
+   {
+    "id": "2777219457",
+    "apiClientId": 6641085,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "description",
+     "shopId"
+    ]
+   },
+   {
+    "id": "2774696321",
+    "apiClientId": 4383523,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "pixelCode"
+    ]
+   },
+   {
+    "id": "2744844673",
+    "apiClientId": 240074326017,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "projectId"
+    ]
+   },
+   {
+    "id": "2703786369",
+    "apiClientId": 156624,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "baseURL",
+     "storeIdentity"
+    ]
+   },
+   {
+    "id": "2686583169",
+    "apiClientId": 2773553,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "env",
+     "metaData",
+     "shopId"
+    ]
+   },
+   {
+    "id": "2680455553",
+    "apiClientId": 2329312,
+    "kontext": "OPEN",
+    "konfigfelder": [
+     "pixel_id",
+     "pixel_type"
+    ]
+   },
+   {
+    "id": "2677145985",
+    "apiClientId": 3009811,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "tagID"
+    ]
+   },
+   {
+    "id": "2674033025",
+    "apiClientId": 683015,
+    "kontext": "STRICT",
+    "konfigfelder": [
+     "webPixelName"
+    ]
+   },
+   {
+    "id": "2671706497",
+    "apiClientId": 1780363,
+    "kontext": "OPEN",
+    "konfigfelder": [
+     "config"
+    ]
+   },
+   {
+    "id": "shopify-app-pixel",
+    "apiClientId": "shopify-pixel",
+    "kontext": "STRICT",
+    "konfigfelder": []
+   },
+   {
+    "id": "shopify-custom-pixel",
+    "apiClientId": "shopify-pixel",
+    "kontext": "LAX",
+    "konfigfelder": []
+   }
+  ],
+  "facebook_eintraege": 1
+ },
+ "live_theme": {
+  "theme": "214565814663 (MAIN, «Startseite 21.11.2026»)",
+  "datei": "assets/sticky-add-to-cart.js",
+  "bytes": 15673,
+  "zuletzt_geaendert_utc": "2026-12-04T00:41:32Z",
+  "marker": {
+   "LX-KAUFLEISTE-0312": 4,
+   "lxZurAuswahl": 2,
+   "earlyMobile": 6
+  }
+ },
+ "pagespeed_api": {
+  "http": 429,
+  "grund": "Queries per day (geteiltes Kontingent ohne Schluessel); Reset 00:00 Pacific = 08:00 UTC"
+ },
+ "openseo": {
+  "credits": 1,
+  "letzter_lighthouse_lauf": "2026-10-13",
+  "ergebnis": "alle Seiten ohne Werte (DataForSEO-Timeout bzw. NOT_HTML)"
+ }
+}
