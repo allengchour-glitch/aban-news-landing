@@ -62,6 +62,14 @@
 
 
 
+## 🔔 ntfy-Abo und Kasse-Schalter Schritt für Schritt mit Screenshots (07.12.2026 ~20:00–20:05 UTC), Klickliste Version 15
+
+- **ntfy:** Der Betreiber hatte als Thema «luxestyle» eingetippt und «Anderen Server verwenden» angehakt gelassen. Antwort im Chat: das Zufalls-Thema aus `/tmp/ntfy_topic` (steht nur im Chat, nie im Repo), Haken weg, «ABONNIEREN». Test über den echten Sender `python3 automation/betreiber_push.py --test` = «zugestellt» (ntfy.sh nahm ihn an; die App holt zwischengespeicherte Nachrichten beim Abonnieren selbst).
+- **Kasse («wo»):** deutsche Namen aus `help.shopify.com/de/manual/checkout-settings/checkout-form-options` und `…/tips` (Mobil-Schritte): Einstellungen → «Checkout»; Abschnitt «Marketing-Opt-in» → «E-Mail» → «Von dir ausgewählte Regionen» (keine auswählen); Abschnitt «Trinkgeld» → «Trinkgeldoptionen beim Checkout anzeigen» abwählen. Die Seite beginnt mit «Konfiguration», «Kundenkontaktmethode»; die beiden Abschnitte liegen weiter unten (scrollen).
+- **Judge.me:** das Menü ist deutsch («Bewertungen», «Analysen», «Einstellungen», «Ressourcen»); die Namen der Unterseiten sind NICHT belegt (kein deutsches Hilfecenter gefunden) → Karte nennt sie mit «(englisch: …)» und bittet um einen Screenshot.
+- **PR #3371:** Haken des Betreibers 18:10 UTC, GitHub 20:00 UTC weiter «open» (`mergeable: true`, «unstable» nur wegen der roten Workers Builds) → Vermerk auf der Karte («Geprüft … noch nicht gemergt»); sein Haken bleibt seine Quittung, ich ändere ihn nicht.
+- **Lehre:** Der Betreiber nutzt alle Apps auf Deutsch; Anleitungen mit englischen Menünamen kosten ihn Runden. Deutsche Namen aus dem deutschen Hilfecenter holen; wo unbelegt, «(englisch: …)» dazu und Screenshot erbitten. Und: wo ein Geheimnis eingetragen werden soll, tippt er Naheliegendes («luxestyle») — die Karte sagt «aus dem Chat», die Sitzung nennt das Zufalls-Thema. Skill `betreiber-seite`, Abschnitt C, trägt die Regel.
+
 ## 🧹 Klickliste vereinfacht (Betreiber «klickliste aktualisieren, machs einfacher für mich», 07.12.2026 ~19:15 UTC): 24 Karten → 7, Version 14
 
 - **Was:** Seite = «Jetzt» (1 Punkt: Meta), «Danach» (4: PR #3371 mergen, Judge.me, ntfy, Kasse), «Bis 14.12.» (Groq «Developer»), «Später» (1 Info-Karte mit Liste: Etsy 22.12., Trustpilot, Stunden-Routine, Kaufmessung, Index (freiwillig), UID, Gemini, Entscheide mit Standard «bleibt wie jetzt», Ruhendes, Pyjama-Pause 09.12., «Sitzung nie archivieren»). Die 24-Karten-Fassung steht im Git-Stand `105b3621ed` (`git show 105b3621ed:dropship/betreiber-seite/items.json`); die Volltexte aller Punkte bleiben in `dropship/BETREIBER-ANLEITUNG-0612.md`.

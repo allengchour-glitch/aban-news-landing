@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 19:11 UTC",
+ "stand": "07.12.2026 20:04 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -35,7 +35,7 @@
      "titel": "Bankdaten aus dem öffentlichen Repo nehmen",
      "dauer": "30 Sek.",
      "art": "klick",
-     "warum": "Eine IBAN stand öffentlich im Repo. Ein Klick ersetzt sie durch Platzhalter (von mir Zeile für Zeile geprüft).",
+     "warum": "Eine IBAN stand öffentlich im Repo. Ein Klick ersetzt sie durch Platzhalter (von mir Zeile für Zeile geprüft). **Geprüft 07.12. 20:00 UTC: bei GitHub noch «offen», nicht gemergt – bitte «Merge pull request» und dann «Confirm merge» tippen.**",
      "schritte": [
       "Diesen Link öffnen (bei GitHub angemeldet): [Pull Request 3371](https://github.com/allengchour-glitch/aban-news-landing/pull/3371)",
       "Grünen Knopf «Merge pull request», dann «Confirm merge». Die roten «Workers Builds» sind egal."
@@ -49,14 +49,14 @@
      "art": "klick",
      "warum": "Nur 2 echte Bewertungen bei 36 Käufern. Mehr Bewertungen heissen mehr Vertrauen.",
      "schritte": [
-      "Judge.me öffnen → «Reviews» → «Review requests» → Reiter «Sent». Steht dort schon etwas, nichts ändern.",
-      "Nur wenn «Sent» leer ist: «Settings» → «Request scheduling» → «Timing» → «Domestic orders» → «Send requests for domestic orders» einschalten, Auslöser «Fulfilled», 21 «Days», «Save».",
+      "Judge.me öffnen (bei dir deutsch): «Bewertungen» → Bereich für Bewertungsanfragen → Reiter «Gesendet» (englisch: Reviews → Review requests → Sent). Steht dort schon etwas, nichts ändern.",
+      "Nur wenn «Gesendet» leer ist: «Einstellungen» → Zeitplan der Anfragen (englisch: Request scheduling → Timing) → «Inlandsbestellungen» → Anfragen einschalten, Auslöser «Erfüllt», 21 Tage, «Speichern». Findest du eine Stelle nicht: Screenshot der Seite an die Sitzung, ich nenne dir den genauen Namen.",
       "Der Sitzung kurz sagen, was du gesehen oder umgestellt hast."
      ],
      "einfuege": [
       {
        "label": "Zum Einfügen",
-       "text": "Judge.me Anfragen: Sent-Reiter hat ... Einträge, erste am ..."
+       "text": "Judge.me Anfragen: Reiter «Gesendet» hat ... Einträge, erste am ..."
       }
      ],
      "danach": "Datum in dropship/_judgeme_anfrage_an.txt, echte_bewertungen_wache.py zeigt faellig_nach_anfrage über 0."
@@ -69,10 +69,10 @@
      "warum": "Seit 24.10. kam kein Bestell-Push mehr. Mit der App «ntfy» steht jede Bestellung samt Betrag sofort auf dem Handy.",
      "schritte": [
       "App «ntfy» installieren (App Store oder Google Play).",
-      "«+» → «Thema abonnieren» → das Thema eintragen, das dir die Sitzung im Chat schickt (aus Sicherheitsgründen steht es nicht hier); Server «ntfy.sh» lassen.",
+      "«+» → «Thema abonnieren» → das Thema aus dem Chat der Sitzung einfügen (lang drücken, Kopieren; nicht selbst ausdenken, «luxestyle» kann jeder erraten und mitlesen). **Haken bei «Anderen Server verwenden» entfernen** (dann gilt ntfy.sh), «ABONNIEREN».",
       "Benachrichtigungen erlauben."
      ],
-     "danach": "Die Ampelzeile «PUSH-KANAL» meldet «ok»; die nächste Bestellung zeigt ihren Zahl-Push auf dem Handy."
+     "danach": "Die Sitzung hat am 07.12. abends einen Test-Push geschickt (von ntfy.sh angenommen); kommt er an, ist es fertig. Die Ampelzeile «PUSH-KANAL» meldet «ok»; die nächste Bestellung zeigt ihren Zahl-Push auf dem Handy."
     },
     {
      "id": "shopify_kasse_einstellungen",
@@ -81,9 +81,9 @@
      "art": "klick",
      "warum": "Kleine Einstellungen, die den Kauf einfacher machen.",
      "schritte": [
-      "Shopify-App → Menü → Einstellungen → Kasse. Bei «Tipping» den Schalter «Show tipping options at checkout» ausschalten → «Save».",
-      "Gleiche Seite, «Marketing opt-in»: bei «Email» die Region-Auswahl öffnen und **keine** Region wählen → «Save» (dann ist das Häkchen nie vorausgewählt).",
-      "Einstellungen → Zahlungen → Shopify Payments → «Manage» → «More actions» → «Manage payment methods»: «USDC» ausschalten. Fehlt der Eintrag: nichts tun.",
+      "Shopify-App → Menü (☰) → «Einstellungen» → «Checkout» (Abschnitt «Shop-Einstellungen»), dann auf der Seite nach unten: Abschnitt **«Marketing-Opt-in»** → «E-Mail» → «Von dir ausgewählte Regionen» wählen und **keine** Region auswählen (dann ist das Häkchen nie vorausgewählt).",
+      "Weiter unten Abschnitt **«Trinkgeld»**: «Trinkgeldoptionen beim Checkout anzeigen» **abwählen**. Dann oben «Speichern» oder ✓.",
+      "Einstellungen → Zahlungen → Shopify Payments → «Verwalten» → «Weitere Aktionen» → «Zahlungsmethoden verwalten»: «USDC» ausschalten (fehlt der Eintrag: nichts tun). Zum Schluss Screenshot der Seite «Checkout» an die Sitzung.",
       "Screenshot der Seite «Kasse» an die Sitzung schicken."
      ],
      "danach": "Die Sitzung liest den Screenshot und prüft, dass keine Zahlart verloren ging."

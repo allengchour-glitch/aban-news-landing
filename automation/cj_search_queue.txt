@@ -1025,10 +1025,10 @@
 #ohne-treffer 2026-12-07 search:ladies bracelet watch
 #ohne-treffer 2026-12-07 search:pocket watch vintage
 #ohne-treffer 2026-12-07 search:sport watch men analog
-search:new year party glasses 2027
-search:confetti cannon party popper
-search:disco ball light party
-search:party tableware set gold
+#ohne-treffer 2026-12-07 search:new year party glasses 2027
+#ohne-treffer 2026-12-07 search:confetti cannon party popper
+#ohne-treffer 2026-12-07 search:disco ball light party
+#ohne-treffer 2026-12-07 search:party tableware set gold
 search:champagne flutes glass set
 search:glitter hair accessories party
 search:photo booth props party
