@@ -15535,3 +15535,9 @@ farbgetreue-titan-stahl-zirkon-halskette-627500	2607180020141628200	16	4.29	ok	l
 enges-sommerkleid-mit-spaghettitragern-und-eck-631100	2607171034381631700	16	8.63	ok	landeseite
 sommerliches-schlitz-slipdress-im-french-stil-631600	2607171029571632800	16	7.28	ok	landeseite
 automatische-roll-hundeleine-mit-kotbeutelhalt-627100	2607171042441627700	16	7.43	ok	landeseite
+bedrucktes-maxikleid-mit-kapuze-606400	2607171006221607200	16	9.63	ok	landeseite
+plissiertes-batwing-maxikleid-mit-asymmetrisch-631200	2607170934581631900	16	9.29	ok	landeseite
+blumen-frucht-print-bademantel-626300	2607170904111627000	16	17.82	ok	landeseite
+3d-gravity-schlafmaske-638100	2607180210591638700	16	7.80	ok	landeseite
+franzosisches-v-neck-shirt-mit-raffung-605900	2607180222211606800	16	6.48	ok	landeseite
+sterilisations-mini-stick-620000	2607180138331620700	7	7.01	ok	landeseite
