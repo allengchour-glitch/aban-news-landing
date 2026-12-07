@@ -114,15 +114,20 @@ async function messe(browser, url) {
     const vh = innerHeight;
     const sichtbar = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
     const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom), text: (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), text: (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 140),
         imErstenBildschirm: r.bottom > 0 && r.top < vh, ganzSichtbar: r.top >= 0 && r.bottom <= vh }; };
     const leiste = document.querySelector('.sticky-add-to-cart__bar');
     const inLeiste = (e) => leiste && leiste.contains(e);
-    const preis = [...document.querySelectorAll('product-price, .price, [class*="price"]')]
-      .find((e) => sichtbar(e) && /CHF/.test(e.innerText) && !inLeiste(e) && !e.closest('[class*="product-card"], [class*="card"], [class*="recommend"]'));
+    // Preis = erstes sichtbares BLATT-Element mit «CHF 12.90» ausserhalb der Kaufleiste, der Karten und der Empfehlungen
+    const preis = [...document.querySelectorAll('body *')]
+      .filter((e) => e.children.length === 0 && sichtbar(e) && /^\s*CHF\s*[\d'.,]+\s*$/.test(e.textContent || '') && !inLeiste(e)
+        && !e.closest('[class*="card"], [class*="recommend"], [class*="related"], footer'))
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
     const knopf = [...document.querySelectorAll('button[name="add"], button[type="submit"]')]
-      .find((e) => sichtbar(e) && !inLeiste(e) && /warenkorb|in den korb|kaufen|jetzt/i.test(e.innerText));
-    const leisteKnopf = leiste ? [...leiste.querySelectorAll('button, a')].find((e) => sichtbar(e) && /warenkorb|kaufen|jetzt|auswahl|wählen|waehlen/i.test(e.innerText)) : null;
+      .find((e) => sichtbar(e) && !inLeiste(e) && /warenkorb|in den korb|kaufen|jetzt/i.test(e.textContent));
+    // Knopf der Leiste: Rechteck + ob die Beschriftung sichtbar ist (Label breiter als 20 px) oder nur das Symbol
+    const leisteKnopf = leiste ? leiste.querySelector('.sticky-add-to-cart__button') : null;
+    const leisteLabel = leisteKnopf ? leisteKnopf.querySelector('.add-to-cart-text__content') : null;
     const versand = [...document.querySelectorAll('p, li, div, span, summary')]
       .filter((e) => sichtbar(e) && !inLeiste(e) && e.children.length <= 3 && /versand|lieferung|lieferzeit|direktversand|rückgabe|rueckgabe/i.test(e.innerText) && e.innerText.length < 200)
       .map((e) => ({ ...box(e), y: Math.round(e.getBoundingClientRect().top + scrollY) })).sort((a, b) => a.y - b.y).slice(0, 5);
@@ -130,7 +135,9 @@ async function messe(browser, url) {
       .filter(sichtbar).map((e) => box(e)).filter((b) => b && b.imErstenBildschirm).slice(0, 4);
     const h1 = document.querySelector('h1');
     return { viewportHoehe: vh, scrollY: scrollY, titel: h1 ? h1.innerText.trim().slice(0, 80) : document.title.slice(0, 80),
-      preis: box(preis), kaufknopf: box(knopf), kaufleiste: box(leiste), kaufleisteKnopf: box(leisteKnopf), versand, overlay };
+      preis: box(preis), kaufknopf: box(knopf), kaufleiste: box(leiste), kaufleisteKnopf: box(leisteKnopf),
+      kaufleisteBeschriftungSichtbar: leisteLabel ? leisteLabel.getBoundingClientRect().width > 20 : null,
+      kaufleistePreis: leiste ? ((leiste.innerText || '').match(/CHF\s*[\d'.,]+/) || [null])[0] : null, versand, overlay };
   });
   const z = zaehlePixel(anfragen);
   return { url, http: resp ? resp.status() : null, ladeMs: Date.now() - t0, anfragenGesamt: anfragen.length, lage, pixel: z };

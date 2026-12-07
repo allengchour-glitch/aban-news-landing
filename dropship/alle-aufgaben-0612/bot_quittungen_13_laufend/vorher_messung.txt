@@ -1,0 +1,21 @@
+MESSUNG VORHER (UTC 2026-12-07 00:04 ) — auftraege/ im Arbeitsbaum, unverändert gegenüber HEAD
+erledigt mit stand «laufend»: 13
+   anmeldungen-2026-10-24.json
+   server-zustand-2026-10-24.json
+   server-zustand-2026-10-25.json
+   server-zustand-2026-10-26.json
+   storefront-2026-10-23.json
+   storefront-2026-10-24.json
+   storefront-2026-10-25.json
+   storefront-2026-10-26.json
+   storefront-2026-10-28.json
+   storefront-2026-10-29.json
+   storefront-2026-10-31.json
+   storefront-2026-11-02.json
+   storefront-2026-11-03.json
+offen gesamt: 123 = Pins 110 + Storefront 13
+offene Pins je Tag: {'2026-11-23': 10, '2026-11-24': 10, '2026-11-25': 10, '2026-11-27': 10, '2026-11-29': 10, '2026-12-01': 10, '2026-12-02': 10, '2026-12-03': 10, '2026-12-04': 10, '2026-12-05': 10, '2026-12-06': 10}
+offene Storefront-Tage: ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']
+auftraege/_puls.json: {"letzter_lauf": "2026-11-03T00:11:04.570Z", "token_ablauf": "keiner", "zustand": "arbeitet", "offene_auftraege": 2, "laeufe_seit_push": 0, "zuletzt_gepusht": "2026-11-03T00:11:04.570Z"}
+Ampel puls_zeile(): ⚠️ BOT STILL seit 815.9 h, 34.0 Tage (letzter Lauf 03.11. 00:11 UTC) — kein Browser-Auftrag wird mehr erledigt. Auf dem Server: sy
+Ampel haengende_auftraege(): ⚠️ BOT-AUFTRAG HAENGT: 13 Quittung(en) stehen auf «laufend» — anmeldungen-2026-10-24.json (325 h, Dateizeit), server-zustand-2026-10-24.json (325 h, Dateizeit), server-zustand-2026-10-25.json (325 h, Dateizeit) und 10 weitere. Der Lauf ist mittendrin gestorben; der Puls sieht das nicht.

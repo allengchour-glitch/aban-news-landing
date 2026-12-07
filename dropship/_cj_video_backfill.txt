@@ -3074,3 +3074,5 @@ gid://shopify/Product/15448607195521	kein-video-beim-lieferanten
 gid://shopify/Product/15448607326593	kein-video-beim-lieferanten
 gid://shopify/Product/15448607392129	kein-video-beim-lieferanten
 gid://shopify/Product/16744971272583	ok-lokal
+gid://shopify/Product/16615664451975	ok	Bausteine für Kindergärten
+gid://shopify/Product/16744241070471	ok	Weihnachtsbaum-Spielzeug mit Spiegel und LED-Licht
