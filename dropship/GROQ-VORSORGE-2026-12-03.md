@@ -55,3 +55,10 @@ Importer-Logs auf `PAUSE: Text-KI`, `skip(gemini)`, Warnzeile der Schlüssel-Gru
 (alle hermetisch: Attrappe für `fetch`, Merker-/Eimer-Dateien im Wegwerf-Ordner; `GROQ_TEXT_MOD=<Pfad>` prüft eine andere Fassung — Mutationsprobe).
 **Falle:** ein Probelauf mit Attrappe, der `groq_text.mjs` ohne `GROQ_TPD_DATEI`/`GROQ_KONTINGENT_DATEI`/`GEMINI_FREI_DATEI` lädt, schreibt in die ECHTEN /tmp-Dateien (03.12. 20:08: Merker mit «erstmals»
 161 min in der Zukunft, Eimer-Einträge «org_AAA»/«lim 100») — Prüfskripte immer mit umgelenkten Dateien starten.
+
+## Nachtrag 07.12.2026 ~20:35 UTC: Groq sperrt das «Developer»-Upgrade (Betreiber-Screenshot)
+
+- **Befund:** `console.groq.com/settings/billing/plans` zeigt «Free» als aktuellen Tarif und bei «Developer» den Hinweis «Developer tier upgrades are temporarily unavailable due to high demand. We apologize for the inconvenience.» Der Weg «Developer» (Kreditkarte, Spend-Limit) ist damit vorerst zu; ob und wann Groq ihn öffnet, ist offen. Probieren kann nur der Betreiber (Anmeldung nötig).
+- **Folge:** Plan B gilt, er ist gebaut: Groq-Gratis-Limits (ab 14.12. 100 Anfragen/Tag je Modell und Organisation; Simulation ≈ 900 Texte am ersten Tag, danach ≈ 21 je Stunde, also ≈ 400–500 am Tag, genug für den Takt der CJ-Tagespunkte). Mehr Reserve nur über den Gemini-Gratis-Schlüssel (Schritt 1 oben).
+- **Gemessen 07.12. 20:36 UTC (nur Namen, nie Werte):** in der Umgebung fehlt `GEMINI_API_KEY_TEXT`, also ist die Gemini-Gratis-Stufe unwirksam; vorhanden sind `GEMINI_API_KEY` (Prepaid-Projekt, 402), `KIMI_API_KEY`, `DEEPSEEK_API_KEY` (ohne Guthaben) und die fünf Groq-Schlüssel (zwei Konten, beide Gratis, `groq_schluessel_status.mjs`).
+- **Klickliste:** die Karte «Groq auf Developer stellen» ist entfernt, in der Später-Liste steht eine Zeile «Text-KI ab 14.12.» (nichts zu tun; Gemini-Gratis optional). Die Prüfung am 14.12. (Erinnerung `trig_018i8qXNBm9dHJQG6pAmcGUV`) bleibt unverändert.

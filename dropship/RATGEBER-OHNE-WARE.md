@@ -52,7 +52,6 @@ Das ist nicht nur eine Lücke, sondern eine Falschaussage: ein Artikel mit Namen
 | [Reise-Gadgets & Packliste: clever unterwegs](/blogs/ratgeber/reise-gadgets-packliste-clever-unterwegs) | 0 |
 | [Camping-Ausrüstung für Einsteiger: die Basics](/blogs/ratgeber/camping-ausrustung-fur-einsteiger-die-basics) | 0 |
 | [Ventilator oder Klimagerät? Cool durch den Sommer](/blogs/ratgeber/ventilator-oder-klimagerat-cool-durch-den-sommer) | 0 |
-| [Luftreiniger-Ratgeber: bessere Raumluft für Allergiker](/blogs/ratgeber/luftreiniger-ratgeber-bessere-raumluft-fur-allergiker) | 0 |
 | [Drohnen-Ratgeber: Kameradrohne für Einsteiger wählen](/blogs/ratgeber/drohnen-ratgeber-kameradrohne-fur-einsteiger-wahlen) | 0 |
 | [Beamer fürs Heimkino: Auflösung, Helligkeit & Anschluss](/blogs/ratgeber/beamer-furs-heimkino-auflosung-helligkeit-anschluss) | 0 |
 | [LED- & Stimmungslicht: das richtige Licht für dein Zuhause](/blogs/ratgeber/led-stimmungslicht-das-richtige-licht-fur-dein-zuhause) | 0 |

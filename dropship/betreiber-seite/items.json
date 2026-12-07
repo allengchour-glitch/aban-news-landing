@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 20:25 UTC",
+ "stand": "07.12.2026 20:36 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -50,7 +50,7 @@
      "warum": "Seit 24.10. kam kein Bestell-Push mehr. Mit der App «ntfy» steht jede Bestellung samt Betrag sofort auf dem Handy.",
      "schritte": [
       "App «ntfy» installieren (App Store oder Google Play).",
-      "«+» → «Thema abonnieren» → das Thema aus dem Chat der Sitzung einfügen (lang drücken, Kopieren; nicht selbst ausdenken, «luxestyle» kann jeder erraten und mitlesen). **Haken bei «Anderen Server verwenden» entfernen** (dann gilt ntfy.sh), «ABONNIEREN».",
+      "«+» → «Thema abonnieren» → das Thema aus der LETZTEN Nachricht der Sitzung im Chat einfügen (lang drücken, Kopieren; nicht selbst ausdenken, «luxestyle» kann jeder erraten und mitlesen). **Haken bei «Anderen Server verwenden» entfernen** (dann gilt ntfy.sh), «ABONNIEREN».",
       "Benachrichtigungen erlauben."
      ],
      "danach": "Die Sitzung hat am 07.12. abends einen Test-Push geschickt (von ntfy.sh angenommen); kommt er an, ist es fertig. Die Ampelzeile «PUSH-KANAL» meldet «ok»; die nächste Bestellung zeigt ihren Zahl-Push auf dem Handy."
@@ -66,51 +66,7 @@
       "Oben in der Leiste «Nicht gespeicherte Änderungen» auf **«Speichern»** tippen (damit gilt auch dein «Trinkgeld abgewählt»). Die Leiste muss danach verschwinden.",
       "USDC steht schon auf «Deaktiviert» ✓. Zum Schluss Screenshot der Seite «Checkout» (Abschnitte «Trinkgeld» und «Marketing-Opt-in») an die Sitzung."
      ],
-     "danach": "Geprüft 07.12. 20:25 UTC: Apple Pay, Google Pay, Shop Pay und PayPal sind noch da, USDC ist «Deaktiviert». Offen: Speichern und die Vorauswahl. Die Sitzung liest den neuen Screenshot."
-    }
-   ]
-  },
-  {
-   "titel": "Bis 14.12.",
-   "hinweis": "",
-   "items": [
-    {
-     "id": "groq_developer",
-     "titel": "Groq auf «Developer» stellen",
-     "dauer": "3 Min.",
-     "art": "entscheid",
-     "warum": "Groq streicht am **14.12.** das Gratis-Kontingent (nur noch 100 Anfragen pro Tag). Ohne Umstellung stockt die Text-KI für neue Produkte. «Developer» hat keine Grundgebühr, du zahlst nur Verbrauch (etwa CHF 0.001 pro Produkt).",
-     "vorschlag": "Ja, auf «Developer» stellen und ein Monatslimit von 20 USD setzen.",
-     "schritte": [
-      "Groq-Abrechnung öffnen (Konto mit den Schlüsseln 1, 2, 4 und 5) → «Upgrade» → Zahlungsmittel eintragen.",
-      "Unter «Settings → Limits» ein Spend Limit von 20 USD pro Monat setzen.",
-      "Unten «Ja, umstellen» antippen."
-     ],
-     "links": [
-      {
-       "label": "Groq Abrechnung",
-       "url": "https://console.groq.com/settings/billing"
-      },
-      {
-       "label": "Groq Bedingungen (AUP)",
-       "url": "https://console.groq.com/docs/legal/ai-policy"
-      }
-     ],
-     "antworten": [
-      {
-       "wert": "ja",
-       "label": "Ja, umstellen"
-      },
-      {
-       "wert": "spaeter",
-       "label": "Später"
-      },
-      {
-       "wert": "nein",
-       "label": "Nein, bei Kimi bleiben"
-      }
-     ],
-     "danach": "Die Sitzung misst selbst, ob das Konto «Developer» zeigt (höhere Limits); das Zweitkonto lasse ich bis zu deiner Antwort unverändert."
+     "danach": "Geprüft 07.12. 20:30 UTC: Apple Pay, Google Pay, Shop Pay und PayPal sind noch da, USDC ist «Deaktiviert»; Opt-in steht auf «Keine ausgewählt», aber «Speichern» war noch offen, und das Trinkgeld habe ich noch nicht gesehen. Die Sitzung liest den neuen Screenshot."
     }
    ]
   },
@@ -129,7 +85,7 @@
       "**Kaufmessung:** eigenes Pixel einfügen (10 Min.)",
       "**Google-Index:** Link-Liste und 4 Geschenkkarten-Seiten beantragen (freiwillig)",
       "**UID** bei der Ausgleichskasse Bern anfragen (Gmail-Entwurf senden, Frist 31.01.2027)",
-      "**Gemini-Schlüssel** (nur, falls du bei Groq nicht aufrüstest)",
+      "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt («temporarily unavailable due to high demand»). Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Mehr Reserve (optional, 5 Min.): Gemini-Gratis-Schlüssel, Anleitung `dropship/GROQ-VORSORGE-2026-12-03.md`, Schritt 1",
       "**Entscheide mit Standard «bleibt wie jetzt»** (Schweigen genügt): Landeseiten-QA (5), Einkaufspreis-Obergrenze für CJ-Ware, Sterne-Hinweis an Bewertungen, Kaufleiste zweiter Tipp, Herrenuhr als zehnter Hero-Pin, vier Ja/Nein-Fragen",
       "**Ruhen:** TikTok-Werbekonto-Vertrag, Hetzner-Agent «BOT STILL»",
       "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
