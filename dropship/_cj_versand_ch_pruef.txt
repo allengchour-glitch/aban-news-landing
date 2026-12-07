@@ -16114,3 +16114,6 @@ retro-umhangetasche-fur-herren-627200	2607220630381628100	16	9.58	ok	landeseite
 denim-kleid-blau-635000	2607220652131635700	16	10.09	ok	landeseite
 gepunktetes-a-linien-kleid-mit-schnurung-604500	2607220620561605300	16	8.92	ok	landeseite
 figurbetonendes-patchwork-midikleid-im-audrey-628900	2607220534221620000	16	9.47	ok	landeseite
+einfarbiges-langarm-kleid-620300	2607220448501621000	16	10.85	ok	landeseite
+elegantes-strandkleid-mit-hakel-details-600600	2607220442501601700	16	9.29	ok	landeseite
+hip-hop-ring-mit-zirkonia-636100	2607220643451636900	16	4.73	ok	landeseite
