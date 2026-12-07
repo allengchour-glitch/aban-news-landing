@@ -17002,3 +17002,9 @@ damen-strickshirt-mit-halbturtleneck-633600	2607251228401634600	16	10.85	ok	land
 lassiger-strickmantel-mit-3d-effekt-633100	2607251201481633700	16	10.55	ok	landeseite
 strickpullover-fur-damen-603700	2607251153101604400	16	9.29	ok	landeseite
 gerippter-cardigan-mit-schalkragen-636700	2607251141321637300	16	9.94	ok	landeseite
+minimalistischer-damen-hoodie-mit-letter-print-626500	2607251112041627300	16	10.62	ok	landeseite
+blumiger-chiffon-rock-fur-junge-frauen-623900	2607250829401624900	16	7.99	ok	landeseite
+kurzes-ballkleid-mit-spitze-600100	2607250811141601100	16	7.43	ok	landeseite
+personlicher-steinring-600800	2607260356151601700	16	4.40	ok	landeseite
+elegantes-v-ausschnitt-kleid-622500	2607260454581623100	16	18.27	ok	landeseite
+gestreiftes-midikleid-fur-damen-637800	2607260345361638900	16	7.62	ok	landeseite
