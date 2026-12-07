@@ -1048,3 +1048,5 @@
 2026-12-07T05:09:41Z	gid://shopify/Product/16767314887047	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	holz-feuerzeug-fur-kerosin-53-x-50-x-20-mm-642816
 2026-12-07T06:25:03Z	gid://shopify/Product/15524004594049	medizinprodukt-pruefen, nicht-bewerben	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	smartwatch-p20-mit-gesundheitsfunktionen-587264
 2026-12-07T13:26:21Z	gid://shopify/Product/16768090145159	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	metall-feuerzeug-mit-windschutz-blaue-flamme-698048
+2026-12-07T21:38:55Z	gid://shopify/Product/16767500419463	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	kupferfeuerzeug-mit-stahl-innenleben-848640
+2026-12-07T21:38:57Z	gid://shopify/Product/16768090145159	smoke-zubehoer	Google & YouTube+TikTok+Facebook & Instagram+Pinterest	metall-feuerzeug-mit-windschutz-blaue-flamme-698048

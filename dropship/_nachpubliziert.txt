@@ -497,3 +497,5 @@ gid://shopify/Product/16750866858375	kapuzen-babykombi-aus-baumwolle-3ee294	Kapu
 gid://shopify/Product/16751072412039	plusch-baby-strampler-mit-langen-armeln-cc652b	Plüsch Baby Strampler mit langen Ärmeln
 gid://shopify/Product/16751422538119	gestrickter-hasen-schlafsack-95b200	Gestrickter Hasen-Schlafsack
 gid://shopify/Product/16752058368391	babykleidungs-set-mit-kuh-print-langarm-shorts-849728	Babykleidungs-Set mit Kuh-Print, Langarm & Shorts
+gid://shopify/Product/16768860684679	baby-bodysuit-fruhjahr-herbst-einteilige-baumw-289856	Baby Bodysuit Frühjahr & Herbst, einteilige Baumwoll-Body
+gid://shopify/Product/16768860717447	bucket-bag-herbst-winter-21x17x10-cm-285312	Bucket Bag Herbst/Winter – 21x17x10 cm
