@@ -16669,3 +16669,4 @@ gestreiftes-kurzarm-shirt-mit-stickerei-627400	2607241132281628100	16	7.99	ok	la
 multifunktionale-umhangetasche-627300	2607241218051627900	16	8.08	ok	landeseite
 v-ausschnitt-langarm-bluse-628500	2607240957481629100	16	8.17	ok	landeseite
 geruschtes-langarm-shirt-mit-rundhals-603700	2607240937101604300	16	7.15	ok	landeseite
+lassiges-rundhals-shirt-mit-dreiviertelarm-620600	2607240929431621700	16	6.80	ok	landeseite
