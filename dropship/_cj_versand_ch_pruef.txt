@@ -17490,3 +17490,4 @@ mixer-paddel-ersatz-617600	2607110142081618200	16	8.92	ok	landeseite
 getreide-vorratsbox-mit-6-fachern-drehbar-637500	2606050819081638100	11	87.40	ok	landeseite
 noctilucent-3d-digital-print-street-motorrad-t-619800	2607280701251610700	16	11.16	ok	landeseite
 herren-cord-hemd-mit-stehkragen-kurzarm-618200	2607280243351619200	16	8.35	ok	landeseite
+kurzes-kleid-mit-spitze-und-rundhals-628800	2607280745451629600	16	10.85	ok	landeseite
