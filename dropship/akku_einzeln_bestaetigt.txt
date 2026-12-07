@@ -15,3 +15,16 @@ hochleistungs-akku-fur-modellflugzeuge-850mah-606100       # 850mAh 4S 15.2V 120
 hochleistungs-lithium-ionen-akku-fur-staubsaug-617400      # High-rate Power Batteries For Vacuum Cleaner Accessories · Batteries
 nanohawk-435hv-1s-300mah-lipo-akku-604600                  # Nanohawk … 1S 300mAh 80C Lipo Battery · Batteries
 elite-wireless-controller-akku-mit-schnelllade-623300      # Elite Wireless Gaming Controller … External Battery · Charger (wie die gedrafteten PS5-Controller-Akkus)
+# — zweite Welle 07.12.2026 (Titel-Scan der Wache fand 12 weitere; 10 per CJ-Name + Kategorie bestaetigt, 1 «Product not found» bei CJ, 1 offen → unten) —
+gnb-720mah-1s-3-8v-hv-tinyhawk-s-ii-lipo-akku-611800       # High Energy GNB 720MAH 1S … Lithium Battery · Batteries
+gnb-high-energy-380mah-2s-90c-hv-lipo-akku-629400          # GNB High Energy 380mAh 2s … Lithium Polymer Battery · Batteries
+recycling-kamera-akku-4800-mah-614600                      # Recycling Camera Battery 4800 Capacity · Batteries
+soft-elastic-air-toy-gun-lithium-akku-033344               # Children's Soft Elastic Air Toy Gun Lithium Battery · Batteries
+graphen-drohnen-lithium-akku-14-8v-1000mah-466432          # Graphene Drone Lithium Battery · Home Electronic Accessories
+kamera-akku-fur-fm50-fm30-fm55h-452672                     # FM50 FM30 FM55H Camera Battery · Batteries
+wdxor-laptop-akku-fur-diverse-fuel-inspiron-mo-168896      # … WDXOR Laptop Batteries · Batteries
+wiederaufladbare-1-5v-lithium-batterie-typ-aa-149184       # No 5 Rechargeable 1.5V Lithium Battery · Batteries (wie die gedrafteten AA-Lithium-Akkus)
+galaxy-chick-x100xbox-controller-akku-pack-276416         # Galaxy Chick X100Xbox Controller Lithium Battery Pack · Batteries
+magnet-akku-fur-oculus-quest-3-3s-638300                   # Magnetic Attachable Battery Accessory … Oculus Quest 3 · Batteries
+twisted-36v-4-4ah-lithium-akku-fur-fahrzeuge-dca9ce        # CJ: «Product not found» (1602001) — nicht mehr lieferbar; Titel = Lithium-Akku
+# OFFEN bis nach dem Punkte-Reset 00:00 UTC (CJ-Messung steht aus): hochleistungs-lithium-akku-wiederaufladbar-626600 (CJYD231072901AZ)
