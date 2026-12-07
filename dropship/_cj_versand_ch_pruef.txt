@@ -16659,3 +16659,13 @@ hundemantel-aus-baumwolle-2b1ae6	01198A69-132B-4ADF-B5C7-40277AA7D921	16	7.62	ok
 hunde-reissverschlussjacke-mit-integriertem-ge-c89c18	0677B4B9-E19B-434A-A93E-3D5EEDB77C1A	16	8.73	ok	landeseite
 hundekleidung-mit-wollmutze-e5ea2e	28803FED-ACC0-46FC-A11C-0204849B2F58	16	11.46	ok	landeseite
 winter-hundejacke-mit-kapuze-c9f62a	2C240F6F-477F-4FFE-BAA2-54E1401634F2	16	9.29	ok	landeseite
+warme-wasserdichte-winterjacke-fur-kleine-hund-ebd8a9	09C8406C-1982-4FA0-BAEF-440E25466D83	16	7.23	ok	landeseite
+newspaper-baumwoll-kleid-fur-haustiere-56a2e4	14E1C7EE-F0EA-410D-A764-A6A2F0A94713	16	6.25	ok	landeseite
+winter-weste-fur-hunde-und-katzen-d31d68	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+naturduftperlen-armband-617200	2607241148001618100	16	4.60	ok	landeseite
+makeup-set-621400	2607240949511622800	3	7.62	ok	landeseite
+digitale-herren-sportuhr-601200	2607241237551601900	7	9.55	ok	landeseite
+gestreiftes-kurzarm-shirt-mit-stickerei-627400	2607241132281628100	16	7.99	ok	landeseite
+multifunktionale-umhangetasche-627300	2607241218051627900	16	8.08	ok	landeseite
+v-ausschnitt-langarm-bluse-628500	2607240957481629100	16	8.17	ok	landeseite
+geruschtes-langarm-shirt-mit-rundhals-603700	2607240937101604300	16	7.15	ok	landeseite
