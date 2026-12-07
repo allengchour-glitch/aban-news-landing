@@ -1,6 +1,6 @@
-# Social-Lernen — Stand 2026-12-06 23:14 UTC
+# Social-Lernen — Stand 2026-12-07 05:20 UTC
 
-Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pinterest 467 · Facebook-Reels 105 · YouTube 94 → **723 Inhalte**; 3 zu junge Posts nicht gezählt.
+Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pinterest 468 · Facebook-Reels 105 · YouTube 94 → **723 Inhalte**; 9 zu junge Posts nicht gezählt.
 
 **So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +5 als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + 3)): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×1.68. **n** = Inhalte. **Belastbar erst ab n ≥ 3** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.
 
@@ -10,16 +10,16 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| beauty | 29 | 1.35 | 1.21 | ja |
-| gadget | 48 | 1.26 | 1.03 | ja |
-| mode | 120 | 1.22 | 1.00 | ja |
-| kinder | 31 | 1.22 | 1.00 | ja |
+| beauty | 29 | 1.38 | 1.21 | ja |
+| gadget | 48 | 1.26 | 1.02 | ja |
+| mode | 120 | 1.22 | 1.01 | ja |
+| kinder | 31 | 1.21 | 1.00 | ja |
 | haustier | 59 | 1.18 | 1.01 | ja |
-| fitness | 21 | 1.11 | 1.05 | ja |
+| fitness | 21 | 1.10 | 1.05 | ja |
 | allgemein | 170 | 1.04 | 1.00 | ja |
-| kueche | 52 | 1.02 | 1.00 | ja |
-| home | 160 | 0.98 | 0.98 | ja |
-| schmuck | 33 | 0.96 | 1.00 | ja |
+| kueche | 52 | 1.02 | 0.99 | ja |
+| home | 160 | 0.97 | 0.98 | ja |
+| schmuck | 33 | 0.95 | 1.00 | ja |
 
 ### Hooks
 
@@ -29,7 +29,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | Kennst du das schon? | 4 | 1.33 | 1.42 | ja |
 | Für die Katze, die alles darf | 3 | 1.31 | 1.58 | ja |
 | Neu bei LuxeStyle | 11 | 1.21 | 1.09 | ja |
-| Dein Zuhause, gemütlicher | 6 | 1.16 | 1.05 | ja |
+| Dein Zuhause, gemütlicher | 6 | 1.16 | 1.04 | ja |
 | Licht an, Stimmung an | 4 | 1.15 | 0.97 | ja |
 | Wusstest du das schon? | 25 | 1.14 | 1.00 | ja |
 | Das eine Teil fürs Wohnzimmer | 3 | 1.12 | 1.00 | ja |
@@ -37,7 +37,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | Dein 2-Minuten-Ritual | 3 | 1.01 | 1.02 | ja |
 | Das fehlt in jeder Küche | 3 | 1.00 | 1.00 | ja |
 | Warum hat das niemand früher gebaut? | 6 | 0.99 | 1.00 | ja |
-| Dein neues Lieblingsteil? | 3 | 0.97 | 0.96 | ja |
+| Dein neues Lieblingsteil? | 3 | 0.97 | 0.95 | ja |
 | Küche, aber einfacher | 3 | 0.92 | 0.84 | ja |
 | Das trägt jetzt jeder | 3 | 0.91 | 1.00 | ja |
 | Genau das hat gefehlt | 4 | 0.87 | 0.77 | ja |
@@ -47,21 +47,21 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | pinterest 21–24 | 39 | 1.79 | 2.70 | ja |
-| facebook 21–24 | 10 | 1.78 | 1.66 | ja |
-| pinterest 03–06 | 129 | 1.46 | 1.20 | ja |
-| facebook 09–12 | 27 | 1.46 | 1.20 | ja |
-| facebook 18–21 | 35 | 1.37 | 1.47 | ja |
+| facebook 21–24 | 10 | 1.77 | 1.60 | ja |
+| pinterest 03–06 | 129 | 1.47 | 1.20 | ja |
+| facebook 09–12 | 27 | 1.44 | 1.10 | ja |
+| facebook 18–21 | 35 | 1.35 | 1.47 | ja |
+| tiktok 21–24 | 19 | 1.31 | 1.00 | ja |
 | instagram 12–15 | 34 | 1.27 | 1.19 | ja |
-| tiktok 21–24 | 19 | 1.26 | 1.00 | ja |
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 54 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 16 | 1.21 | 0.94 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
+| pinterest 15–18 | 16 | 1.19 | 0.94 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
 | youtube 15–18 | 34 | 1.05 | 1.22 | ja |
-| pinterest 06–09 | 191 | 1.04 | 0.92 | ja |
+| pinterest 06–09 | 192 | 1.04 | 0.91 | ja |
 | tiktok 06–09 | 24 | 1.04 | 1.01 | ja |
 | instagram 18–21 | 55 | 1.02 | 1.05 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.06 | ja |
@@ -72,12 +72,12 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | instagram 06–09 | 29 | 0.96 | 0.89 | ja |
 | instagram 03–06 | 18 | 0.95 | 0.93 | ja |
 | instagram 21–24 | 38 | 0.94 | 0.92 | ja |
-| tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
+| tiktok 12–15 | 22 | 0.92 | 1.01 | ja |
 | pinterest 00–03 | 13 | 0.92 | 0.78 | ja |
 | tiktok 09–12 | 34 | 0.92 | 1.00 | ja |
 | tiktok 18–21 | 62 | 0.91 | 0.99 | ja |
 | youtube 21–24 | 10 | 0.87 | 0.85 | ja |
-| facebook 06–09 | 8 | 0.85 | 0.85 | ja |
+| facebook 06–09 | 8 | 0.84 | 0.84 | ja |
 | facebook 15–18 | 9 | 0.80 | 0.63 | ja |
 | youtube 06–09 | 11 | 0.80 | 0.60 | ja |
 | facebook 00–03 | 4 | 0.75 | 0.62 | ja |
@@ -87,56 +87,56 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| #techschweiz | 32 | 1.67 | 1.16 | ja |
+| #techschweiz | 32 | 1.66 | 1.13 | ja |
 | #abendkleid | 4 | 1.51 | 2.24 | ja |
 | #haarspange | 3 | 1.50 | 1.38 | ja |
 | #keks | 3 | 1.50 | 1.38 | ja |
-| #technik | 33 | 1.48 | 1.09 | ja |
+| #technik | 33 | 1.47 | 1.09 | ja |
 | #kochenmitliebe | 10 | 1.46 | 1.32 | ja |
 | #luftbefeuchter | 8 | 1.37 | 1.63 | ja |
-| #gadgets | 41 | 1.36 | 1.09 | ja |
+| #gadgets | 41 | 1.35 | 1.09 | ja |
 | #hundeliebe | 12 | 1.35 | 1.00 | ja |
 | #wichtelgeschenk | 7 | 1.35 | 1.31 | ja |
 | #ootd | 20 | 1.34 | 1.10 | ja |
 | #rucksack | 4 | 1.33 | 1.09 | ja |
-| #haustiere | 35 | 1.30 | 1.01 | ja |
 | #outdoor | 4 | 1.30 | 1.14 | ja |
-| #küchengadget | 5 | 1.29 | 1.20 | ja |
-| #knoblauch | 5 | 1.29 | 1.20 | ja |
-| #pflege | 18 | 1.27 | 1.10 | ja |
+| #haustiere | 35 | 1.30 | 1.00 | ja |
+| #küchengadget | 5 | 1.28 | 1.20 | ja |
+| #knoblauch | 5 | 1.28 | 1.20 | ja |
+| #pflege | 18 | 1.26 | 1.08 | ja |
 | #tierliebe | 38 | 1.26 | 1.01 | ja |
 | #nachtlicht | 9 | 1.25 | 1.05 | ja |
 | #christbaumdecke | 3 | 1.24 | 1.80 | ja |
-| #accessoires | 10 | 1.23 | 1.10 | ja |
+| #accessoires | 10 | 1.24 | 1.10 | ja |
 | #wasserwellenlampe | 4 | 1.22 | 1.17 | ja |
 | #kleiderliebe | 3 | 1.22 | 1.14 | ja |
-| #wohnideen | 28 | 1.22 | 1.19 | ja |
+| #wohnideen | 28 | 1.21 | 1.18 | ja |
 | #stimmungslicht | 11 | 1.21 | 1.00 | ja |
 | #wohnaccessoires | 4 | 1.21 | 1.24 | ja |
 | #bruder | 3 | 1.21 | 1.09 | ja |
 | #traktor | 3 | 1.21 | 1.09 | ja |
+| #weihnachtsbaum | 4 | 1.21 | 1.34 | ja |
 | #fundstück | 119 | 1.20 | 1.00 | ja |
 | #fashionschweiz | 54 | 1.20 | 1.00 | ja |
-| #weihnachtsbaum | 4 | 1.20 | 1.34 | ja |
 | #zirkonia | 4 | 1.20 | 1.24 | ja |
-| #swissstyle | 167 | 1.19 | 1.00 | ja |
 | #lautsprecher | 10 | 1.19 | 1.26 | ja |
 | #ledlicht | 10 | 1.19 | 1.26 | ja |
+| #swissstyle | 168 | 1.19 | 1.00 | ja |
 | #smartwatch | 4 | 1.18 | 1.17 | ja |
-| #shoppingschweiz | 113 | 1.17 | 1.00 | ja |
-| #onlineshopping | 123 | 1.15 | 1.00 | ja |
-| #katze | 10 | 1.15 | 1.06 | ja |
+| #shoppingschweiz | 113 | 1.18 | 1.00 | ja |
+| #onlineshopping | 123 | 1.16 | 1.00 | ja |
+| #gemuesehobel | 5 | 1.15 | 1.40 | ja |
+| #kuechenhelfer | 5 | 1.15 | 1.40 | ja |
 | #küchenhelfer | 22 | 1.15 | 1.01 | ja |
-| #gemuesehobel | 5 | 1.14 | 1.40 | ja |
-| #kuechenhelfer | 5 | 1.14 | 1.40 | ja |
 | #sneaker | 4 | 1.14 | 1.38 | ja |
-| #haustier | 56 | 1.13 | 1.00 | ja |
-| #lederarmband | 7 | 1.13 | 1.19 | ja |
-| #hufeisenarmband | 7 | 1.13 | 1.19 | ja |
-| #alltag | 121 | 1.13 | 1.00 | ja |
-| #zuhause | 58 | 1.13 | 1.00 | ja |
+| #lederarmband | 7 | 1.14 | 1.19 | ja |
+| #hufeisenarmband | 7 | 1.14 | 1.19 | ja |
+| #katze | 10 | 1.14 | 0.99 | ja |
+| #halloweenparty | 4 | 1.13 | 1.31 | ja |
+| #haustier | 56 | 1.12 | 1.00 | ja |
+| #zuhause | 58 | 1.12 | 1.00 | ja |
 | #homedecor | 51 | 1.12 | 1.00 | ja |
-| #zürich | 177 | 1.12 | 1.00 | ja |
+| #alltag | 121 | 1.12 | 1.00 | ja |
 
 ### Musik
 
@@ -146,17 +146,17 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | luxe-orchestra.wav | 17 | 1.05 | 0.99 | ja |
 | luxe-epic-hybrid.wav | 3 | 1.00 | 1.01 | ja |
 | luxe-epic-fantasy.wav | 10 | 0.99 | 0.99 | ja |
-| luxe-epic-winter.wav | 5 | 0.98 | 0.98 | ja |
+| luxe-epic-winter.wav | 5 | 0.98 | 0.97 | ja |
 | luxe-adventure-uplift.wav | 18 | 0.97 | 1.00 | ja |
 | luxe-epic-anime.wav | 18 | 0.90 | 0.99 | ja |
-| luxe-epic-hero.wav | 11 | 0.81 | 1.00 | ja |
+| luxe-epic-hero.wav | 11 | 0.86 | 1.00 | ja |
 | luxe-epic-trailer.wav | 5 | 0.78 | 0.99 | ja |
 
 ### Stimme
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| ohne Stimme | 69 | 0.96 | 0.99 | ja |
+| ohne Stimme | 69 | 0.97 | 1.00 | ja |
 | mit Stimme | 38 | 0.86 | 0.99 | ja |
 
 ## Alle Werte mit n (vorläufige eingeschlossen)
@@ -165,41 +165,41 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| beauty | 29 | 1.35 | 1.21 | ja |
-| gadget | 48 | 1.26 | 1.03 | ja |
-| mode | 120 | 1.22 | 1.00 | ja |
-| kinder | 31 | 1.22 | 1.00 | ja |
+| beauty | 29 | 1.38 | 1.21 | ja |
+| gadget | 48 | 1.26 | 1.02 | ja |
+| mode | 120 | 1.22 | 1.01 | ja |
+| kinder | 31 | 1.21 | 1.00 | ja |
 | haustier | 59 | 1.18 | 1.01 | ja |
-| fitness | 21 | 1.11 | 1.05 | ja |
+| fitness | 21 | 1.10 | 1.05 | ja |
 | allgemein | 170 | 1.04 | 1.00 | ja |
-| kueche | 52 | 1.02 | 1.00 | ja |
-| home | 160 | 0.98 | 0.98 | ja |
-| schmuck | 33 | 0.96 | 1.00 | ja |
+| kueche | 52 | 1.02 | 0.99 | ja |
+| home | 160 | 0.97 | 0.98 | ja |
+| schmuck | 33 | 0.95 | 1.00 | ja |
 
 ### Zeitfenster (Schweizer Zeit, je Kanal)
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | pinterest 21–24 | 39 | 1.79 | 2.70 | ja |
-| facebook 21–24 | 10 | 1.78 | 1.66 | ja |
-| pinterest 03–06 | 129 | 1.46 | 1.20 | ja |
-| facebook 09–12 | 27 | 1.46 | 1.20 | ja |
-| facebook 18–21 | 35 | 1.37 | 1.47 | ja |
+| facebook 21–24 | 10 | 1.77 | 1.60 | ja |
+| pinterest 03–06 | 129 | 1.47 | 1.20 | ja |
+| facebook 09–12 | 27 | 1.44 | 1.10 | ja |
+| facebook 18–21 | 35 | 1.35 | 1.47 | ja |
+| tiktok 21–24 | 19 | 1.31 | 1.00 | ja |
 | instagram 12–15 | 34 | 1.27 | 1.19 | ja |
-| tiktok 21–24 | 19 | 1.26 | 1.00 | ja |
 | pinterest 09–12 | 7 | 1.26 | 1.33 | ja |
 | youtube 18–21 | 10 | 1.25 | 1.06 | ja |
 | pinterest 18–21 | 54 | 1.24 | 1.00 | ja |
-| pinterest 15–18 | 16 | 1.21 | 0.94 | ja |
 | youtube 09–12 | 17 | 1.20 | 1.10 | ja |
+| pinterest 15–18 | 16 | 1.19 | 0.94 | ja |
 | youtube 03–06 | 4 | 1.17 | 1.46 | ja |
 | instagram 00–03 | 18 | 1.05 | 1.16 | ja |
 | youtube 15–18 | 34 | 1.05 | 1.22 | ja |
-| pinterest 06–09 | 191 | 1.04 | 0.92 | ja |
+| pinterest 06–09 | 192 | 1.04 | 0.91 | ja |
 | tiktok 06–09 | 24 | 1.04 | 1.01 | ja |
 | instagram 18–21 | 55 | 1.02 | 1.05 | ja |
 | tiktok 15–18 | 4 | 1.01 | 1.06 | ja |
-| tiktok 00–03 | 1 | 1.00 | 1.01 | vorläufig |
+| tiktok 00–03 | 1 | 1.00 | 1.02 | vorläufig |
 | instagram 15–18 | 43 | 1.00 | 0.95 | ja |
 | instagram 09–12 | 45 | 1.00 | 0.97 | ja |
 | facebook 12–15 | 10 | 0.99 | 1.34 | ja |
@@ -207,12 +207,12 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | instagram 06–09 | 29 | 0.96 | 0.89 | ja |
 | instagram 03–06 | 18 | 0.95 | 0.93 | ja |
 | instagram 21–24 | 38 | 0.94 | 0.92 | ja |
-| tiktok 12–15 | 22 | 0.92 | 1.00 | ja |
+| tiktok 12–15 | 22 | 0.92 | 1.01 | ja |
 | pinterest 00–03 | 13 | 0.92 | 0.78 | ja |
 | tiktok 09–12 | 34 | 0.92 | 1.00 | ja |
 | tiktok 18–21 | 62 | 0.91 | 0.99 | ja |
 | youtube 21–24 | 10 | 0.87 | 0.85 | ja |
-| facebook 06–09 | 8 | 0.85 | 0.85 | ja |
+| facebook 06–09 | 8 | 0.84 | 0.84 | ja |
 | facebook 15–18 | 9 | 0.80 | 0.63 | ja |
 | youtube 06–09 | 11 | 0.80 | 0.60 | ja |
 | facebook 03–06 | 2 | 0.77 | 0.52 | vorläufig |
@@ -228,44 +228,44 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 |---|---:|---:|---:|---|
 | Endlich Ruhe beim Gassi? | 8 | 1.49 | 2.51 | ja |
 | Das Gadget, das alle wollen | 1 | 1.35 | 3.35 | vorläufig |
-| Dreifach-Ladegerät | 1 | 1.35 | 3.34 | vorläufig |
+| Dreifach-Ladegerät | 1 | 1.34 | 3.23 | vorläufig |
 | Kennst du das schon? | 4 | 1.33 | 1.42 | ja |
 | Für die Katze, die alles darf | 3 | 1.31 | 1.58 | ja |
-| Dumpling-Maschine | 1 | 1.30 | 2.85 | vorläufig |
+| Dumpling-Maschine | 1 | 1.29 | 2.78 | vorläufig |
 | Lenkrad-Tisch | 1 | 1.24 | 2.38 | vorläufig |
-| Gemüsebrett mit Sieb | 1 | 1.23 | 2.31 | vorläufig |
-| Charger Nachtlicht | 1 | 1.23 | 2.30 | vorläufig |
+| Gemüsebrett mit Sieb | 1 | 1.23 | 2.27 | vorläufig |
+| Charger Nachtlicht | 1 | 1.23 | 2.25 | vorläufig |
 | Neu bei LuxeStyle | 11 | 1.21 | 1.09 | ja |
-| LED-Velo-Blinklicht | 1 | 1.20 | 2.11 | vorläufig |
-| Waben Katzenstreu-Matte | 1 | 1.20 | 2.05 | vorläufig |
+| LED-Velo-Blinklicht | 1 | 1.20 | 2.10 | vorläufig |
+| Wasser, das zu schweben scheint. Beim Anti-Gravitations-Duft | 1 | 1.20 | 2.05 | vorläufig |
 
 ### Musik und Stimme
 
-107 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (664 Verlaufszeilen).
+107 Inhalte mit Musik aus `social/_musik_verlauf.txt` verknüpft (668 Verlaufszeilen).
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | luxe-epic-elegant.wav | 9 | 1.05 | 1.04 | ja |
 | luxe-orchestra.wav | 17 | 1.05 | 0.99 | ja |
 | luxe-hype-pro.mp3 | 1 | 1.00 | 1.01 | vorläufig |
-| luxe-epic-hybrid.wav | 3 | 1.00 | 1.01 | ja |
 | luxe-epic-glamour.wav | 2 | 1.00 | 1.00 | vorläufig |
+| luxe-epic-hybrid.wav | 3 | 1.00 | 1.01 | ja |
 | luxe-epic-spielerisch.wav | 2 | 1.00 | 0.99 | vorläufig |
-| luxe-epic-fantasy.wav | 10 | 0.99 | 0.99 | ja |
 | luxe-epic-herbst.wav | 2 | 0.99 | 0.98 | vorläufig |
-| luxe-epic-winter.wav | 5 | 0.98 | 0.98 | ja |
+| luxe-epic-fantasy.wav | 10 | 0.99 | 0.99 | ja |
+| luxe-epic-winter.wav | 5 | 0.98 | 0.97 | ja |
 | luxe-epic-sport.wav | 1 | 0.98 | 0.92 | vorläufig |
-| luxe-epic-tech.wav | 1 | 0.98 | 0.92 | vorläufig |
+| luxe-epic-tech.wav | 1 | 0.98 | 0.91 | vorläufig |
 | luxe-adventure-uplift.wav | 18 | 0.97 | 1.00 | ja |
 | luxe-house2.wav | 1 | 0.95 | 0.81 | vorläufig |
 | luxe-epic-anime.wav | 18 | 0.90 | 0.99 | ja |
-| luxe-epic-hero.wav | 11 | 0.81 | 1.00 | ja |
+| luxe-epic-hero.wav | 11 | 0.86 | 1.00 | ja |
 | luxe-epic-trailer.wav | 5 | 0.78 | 0.99 | ja |
 | luxe-epic-warm.wav | 1 | 0.59 | 0.13 | vorläufig |
 
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
-| ohne Stimme | 69 | 0.96 | 0.99 | ja |
+| ohne Stimme | 69 | 0.97 | 1.00 | ja |
 | mit Stimme | 38 | 0.86 | 0.99 | ja |
 
 ### Quelle: Bild- gegen Video-Reel (A/B-Test R2)
@@ -273,7 +273,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | Wert | n | Gewicht | Median rel | belastbar |
 |---|---:|---:|---:|---|
 | video | 249 | 1.06 | 1.00 | ja |
-| bild | 39 | 0.94 | 0.98 | ja |
+| bild | 39 | 0.93 | 0.98 | ja |
 
 | Kanal Quelle (Posts ≥ 48 h) | n | Median-Score | Median-Views |
 |---|---:|---:|---:|
@@ -281,7 +281,7 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | facebook video | 73 | 11 | 11 |
 | instagram bild | 10 | 19.2 | 21 |
 | instagram video | 70 | 42.6 | 40 |
-| tiktok bild | 18 | 240 | 239 |
+| tiktok bild | 18 | 240 | 239.5 |
 | tiktok video | 92 | 278 | 277 |
 | youtube bild | 7 | 41 | 40 |
 | youtube video | 62 | 156 | 154.5 |
@@ -296,21 +296,21 @@ Gelesen (letzte 90 Tage, Posts ab 24 h Alter): Instagram 280 · TikTok 166 · Pi
 | tiktok reel | 166 | 268 |
 | facebook reel | 105 | 13 |
 | youtube reel | 94 | 97.5 |
+| pinterest pin-video | 99 | 2 |
 | pinterest pin | 369 | 3 |
-| pinterest pin-video | 98 | 2 |
 
 ## Stärkste 5 (gegen den eigenen Kanal-Median)
-- ×8.00 (Score 26627, Median 278) · tiktok reel · Leicht wie Sommer, gemacht für den Herbst 🍂 Leinen-Set «Provence» – H · https://www.tiktok.com/@luxestyle.ch/video/7691437492066733344
-- ×8.00 (Score 28893, Median 278) · tiktok reel · Welche Farbe wäre deine? 💙🖤❤️💚 Abendkleid «Aurora» aus Satin mit Sc · https://www.tiktok.com/@luxestyle.ch/video/7691432399791476000
-- ×8.00 (Score 39369, Median 278) · tiktok reel · Der grosse Auftritt ✨ Abendkleid «Sirène» mit Schleppe – CHF 49.90 · 2 · https://www.tiktok.com/@luxestyle.ch/video/7691427221021527329
-- ×8.00 (Score 150, Median 14) · facebook reel · Dumpling-Maschine 👀 · https://www.facebook.com/reel/1868604404277345/
-- ×8.00 (Score 183, Median 14) · facebook reel · Latex Maske Schweinekopf · https://www.facebook.com/reel/1108590102215564/
+- ×8.00 (Score 26628, Median 279) · tiktok reel · Leicht wie Sommer, gemacht für den Herbst 🍂 Leinen-Set «Provence» – H · https://www.tiktok.com/@luxestyle.ch/video/7691437492066733344
+- ×8.00 (Score 28895, Median 279) · tiktok reel · Welche Farbe wäre deine? 💙🖤❤️💚 Abendkleid «Aurora» aus Satin mit Sc · https://www.tiktok.com/@luxestyle.ch/video/7691432399791476000
+- ×8.00 (Score 39370, Median 279) · tiktok reel · Der grosse Auftritt ✨ Abendkleid «Sirène» mit Schleppe – CHF 49.90 · 2 · https://www.tiktok.com/@luxestyle.ch/video/7691427221021527329
+- ×8.00 (Score 183, Median 15) · facebook reel · Latex Maske Schweinekopf · https://www.facebook.com/reel/1108590102215564/
+- ×8.00 (Score 236, Median 16) · facebook reel · Lenkrad-Tisch 👀 · https://www.facebook.com/reel/2423587991713335/
 
 ## Schwächste 5
 - ×0.13 (Score 10, Median 158) · youtube reel · mw4 kampagne · https://www.youtube.com/watch?v=bCz_bdEu0XE
 - ×0.13 (Score 3, Median 153) · youtube reel · Handyhalter mit Schwanenhals #Shorts · https://www.youtube.com/watch?v=lcFYLCMBgNs
 - ×0.13 (Score 12, Median 153) · youtube reel · Reisetasche mit grossem Volumen #Shorts · https://www.youtube.com/watch?v=P8RgKFhCzxY
 - ×0.13 (Score 4, Median 72) · youtube reel · Wasser, das zu schweben scheint | LuxeStyle #Shorts · https://www.youtube.com/watch?v=b6dRizv39RE
-- ×0.13 (Score 1, Median 49) · facebook reel · Fitness Leggings 👀 · https://www.facebook.com/reel/3021707761505821/
+- ×0.13 (Score 1, Median 50) · facebook reel · Fitness Leggings 👀 · https://www.facebook.com/reel/3021707761505821/
 
 Score: Instagram = Reichweite + 3·Likes + 5·Kommentare + 5·Speichern + 5·Teilen + 0,2·Views; TikTok = Views + 3·Likes + 5·Kommentare + 5·Teilen; Pinterest = Impressionen + 5·Merken + 3·Pin-Klicks + 10·ausgehende Klicks. Gewichte stehen in `social/_lernen.json` (jedes mit n).

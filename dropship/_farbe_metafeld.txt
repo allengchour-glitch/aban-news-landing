@@ -565,3 +565,10 @@ gid://shopify/Product/16765190013319	Blau
 gid://shopify/Product/16766073340295	Mehrfarbig
 gid://shopify/Product/16766364877191	Silber
 gid://shopify/Product/16766366220679	Silber
+gid://shopify/Product/16767163924871	Schwarz
+gid://shopify/Product/16767232377223	Braun
+gid://shopify/Product/16767252431239	Schwarz
+gid://shopify/Product/16767344017799	Weiss
+gid://shopify/Product/16767400903047	Violett
+gid://shopify/Product/16767407456647	Mehrfarbig
+gid://shopify/Product/16767473844615	Schwarz
