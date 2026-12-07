@@ -48,7 +48,7 @@ Der Betreiber klickt ~10 Adressen in der Search Console an («Indexierung beantr
 
 ## Meldung an den Betreiber
 
-**Höchstens 3 kurze Zeilen:** was ER tun muss (Link zur Seite genügt), was heute neu ist (z. B. «Index-Liste von heute steht oben»), nichts über Herleitung. Eingänge, bei denen er nichts tun muss, werden gelesen, abgearbeitet und im Journal vermerkt — nicht gemeldet.
+**Höchstens 3 kurze Zeilen:** was ER tun muss (Link zur Seite genügt), was heute neu ist (z. B. «Index-Liste von heute steht oben»), nichts über Herleitung. Eingänge, bei denen er nichts tun muss, werden gelesen, abgearbeitet und im Journal vermerkt — nicht gemeldet. **Was er zum Handeln braucht (Thema, Link, Einfüge-Text, nächster Schritt) steht in der LETZTEN Nachricht der Runde, nie nur im Zwischentext** (07.12.: das ntfy-Thema stand nur im Zwischentext, er fragte zweimal «welche thema»).
 
 ## Fallen (teuer gelernt)
 
