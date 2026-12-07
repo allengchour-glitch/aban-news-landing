@@ -1,0 +1,3 @@
+# Von Hand gepflegt: Judge.me-Bewertungen, die jemand ABSICHTLICH (z. B. im Judge.me-Admin) ausblendet, obwohl sie automation/sterne_zeigen_0712.py gezeigt hat.
+# Eine ID je Zeile, Rest der Zeile = Grund. Dann meldet `python3 automation/sterne_zeigen_0712.py --pruefen` sie nicht als «erneut ausgeblendet».
+# Beispiel:   1349467828 beleidigt den Hersteller (Betreiber 08.12.)
