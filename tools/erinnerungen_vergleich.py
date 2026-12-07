@@ -15,7 +15,8 @@ Aufruf:
       has_more=false) eine Zeile, Tab-getrennt:
         id <TAB> enabled (true|false) <TAB> run_once_at ODER cron_expression <TAB> ended_reason <TAB> persistent_session_id <TAB> name
       Zeilen mit # und leere Zeilen zählen nicht. Nicht gebundene Einträge (persistent_session_id leer) gehören mit hinein, stören aber nicht.
-      Gefeuerte Einmal-Erinnerungen verschwinden aus list_triggers (include_completed false): ein fehlender Eintrag NACH seinem Termin gilt als gefeuert.
+      Gefeuerte Einmal-Erinnerungen verschwinden aus list_triggers (include_completed false): ein fehlender Eintrag NACH seinem Termin gilt als gefeuert;
+      ist er sichtbar (get_trigger), steht dort enabled=false und ended_reason=run_once_fired — auch das gilt als gefeuert, jede andere Abschaltung als Befund.
 Exit: 0 alles da · 1 Befund (der Text sagt, was zu tun ist) · 2 Eingabefehler (leerer Auszug, kaputte Zeile, Sicherung unlesbar) — nie «alles gut» bei Unklarem."""
 import argparse
 import datetime as dt
@@ -31,6 +32,7 @@ SITZUNG_RE = re.compile(r"^session_[0-9A-Za-z]{24}$")
 ZEIT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 NOTIZ = "luxestyle-erinnerungen-sicherung"
 UEBERFAELLIG_STUNDEN = 6
+GEFEUERT = "run_once_fired"  # ended_reason einer gefeuerten Einmal-Erinnerung (gemessen 07.12.2026 am CH-Linien-Lauf trig_014ZcYYJ…, last_fired_at 01:40:27Z)
 MAX_ZEILEN = 6
 
 
@@ -131,10 +133,10 @@ def vergleiche(soll, snap, jetzt):
             continue
         benutzt.add(e["id"])
         if not e["enabled"]:
-            if e["ended"] or not faellig:
-                r["aus"].append((z, e))
-            else:
+            if e["ended"] == GEFEUERT:
                 r["gefeuert"].append(z)
+            else:
+                r["aus"].append((z, e))
             continue
         if e["sitzung"] != sitz:
             r["ungebunden"].append((z, e))
@@ -199,14 +201,14 @@ def erwartet(soll, jetzt):
     cron = [x for x in z if x["typ"] == "cron"]
     offen = sorted((x for x in einmal if zeit(x["termin"]) > jetzt), key=lambda x: x["termin"])
     spanne = f" ({offen[0]['termin']} bis {offen[-1]['termin']})" if offen else ""
-    out = [f"ERINNERUNGEN-SICHERUNG: {len(offen)} offene Einmal-Erinnerungen{spanne} + {len(cron)} Routinen, gebunden an {soll['sitzung']} ({len(einmal) - len(offen)} Termine schon vorbei)."]
+    out = [f"ERINNERUNGEN-SICHERUNG: {len(offen)} offene Einmal-Erinnerungen{spanne} + {len(cron)} Routinen, gebunden an {soll['sitzung']} ({len(einmal) - len(offen)} Termin(e) schon vorbei)."]
     if not offen:
         out.append("Keine offenen Einmal-Erinnerungen mehr: die abgelaufenen Zeilen dürfen aus der Sicherung gestrichen werden (Notiz-Teile mitpflegen).")
     proben = []
     if offen:
         proben.append(f"{offen[-1]['id']} (spätester Termin {offen[-1]['termin']})")
     if cron:
-        proben.append(f"{cron[0]['id']} ({cron[0]['name'][:40]})")
+        proben.append(f"{cron[0]['id']} ({cron[0]['name'].split(' (')[0]})")
     if proben:
         out.append("Billige Probe, je ein get_trigger: " + " und ".join(proben) + f". Erwartet: enabled=true, ended_reason leer, persistent_session_id={soll['sitzung']}.")
     out.append(f"Weicht eine Probe ab (enabled=false, ended_reason auto_disabled_session_gone, andere oder leere Sitzung): Voll-Abgleich (list_triggers bis has_more=false, je Eintrag eine Tab-Zeile, dann --pruefen DATEI), danach neu anlegen — Anleitung und Prompt-Texte in #memory {NOTIZ}.")

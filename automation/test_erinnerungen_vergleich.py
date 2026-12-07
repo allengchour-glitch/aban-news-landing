@@ -1,7 +1,8 @@
 """Gegenprobe für tools/erinnerungen_vergleich.py (reminder_session_bindung, 06.12.2026).
 Köder, die ausschlagen MÜSSEN (fehlende, abgeschaltete, an eine andere Sitzung gebundene, ID-abweichende, überfällige, neue ungesicherte Einträge, Sitzungsende mit
 allen gekippt), Rauschen, das schweigen MUSS (fremde und abgeschaltete Einträge, gefeuerte Termine, Zustellfenster), Eingabefehler (Exit 2, nie «alles gut»),
-Aufbau der echten Sicherung und eine Mutationsprobe: 14 absichtlich kaputt gemachte Fassungen des Werkzeugs müssen alle an mindestens einem Fall scheitern.
+Aufbau der echten Sicherung und eine Mutationsprobe: 15 absichtlich kaputt gemachte Fassungen des Werkzeugs müssen alle an mindestens einem Fall scheitern.
+Der Fall «gefeuert und sichtbar» stammt aus einer Messung: am 07.12.2026 01:40:27Z feuerte die Erinnerung trig_014ZcYYJ…, get_trigger zeigte danach enabled=false, ended_reason=run_once_fired.
 Aufruf: python3 automation/test_erinnerungen_vergleich.py   (Exit 0 = alles grün). Schreibt nur in Wegwerf-Ordner, nie in echte Dateien, fasst keine Plattform an."""
 import contextlib
 import importlib.util
@@ -151,6 +152,11 @@ def faelle(m, still=False):
     rc, out, _ = lauf(m, T, snap_text(aendere(live(), A1, enabled="false", ended="auto_disabled_session_gone", sitzung="")), jetzt="2026-12-07T05:00:00Z")
     pruefe("KÖDER Termin vorbei, aber tot abgeschaltet (nicht gefeuert): Exit 1, BEFUND AUS, nicht als gefeuert versteckt", rc == 1 and "BEFUND AUS (1)" in out, (rc, out))
 
+    rc, out, _ = lauf(m, T, snap_text(aendere(live(), A1, enabled="false", ended="run_once_fired")), jetzt="2026-12-07T05:00:00Z")
+    pruefe("gefeuert und sichtbar (enabled=false, run_once_fired, gemessen 07.12.): kein Befund, zählt als gefeuert", rc == 0 and "1 schon gefeuert" in out and "3 von 3" in out and "BEFUND" not in out, (rc, out))
+    rc, out, _ = lauf(m, T, snap_text(aendere(live(), A1, enabled="false", ended="")), jetzt="2026-12-07T05:00:00Z")
+    pruefe("KÖDER Termin vorbei, abgeschaltet ohne Grund (nicht gefeuert): Exit 1, BEFUND AUS, nicht still als gefeuert verbucht", rc == 1 and "BEFUND AUS (1)" in out, (rc, out))
+
     rc, out, _ = lauf(m, T, "", )
     pruefe("Eingabefehler leerer Auszug: Exit 2", rc == 2, (rc, out))
     rc, out, err = lauf(m, T, "\t".join(live()[0][:5]) + "\n")
@@ -203,7 +209,8 @@ MUTANTEN = [
     ("M8 leerer Auszug wird zugelassen", "if not eintraege:", "if False:"),
     ("M9 Mailadressen-Wache aus", 'if "@" in roh:', "if False:"),
     ("M10 nichts ist je fällig", 'faellig = z["typ"] == "einmal" and zeit(z["termin"]) <= jetzt', "faellig = False"),
-    ("M11 tot abgeschaltete gelten nach dem Termin als gefeuert", 'if e["ended"] or not faellig:', "if not faellig:"),
+    ("M11 jede ended_reason gilt als gefeuert (auto_disabled_session_gone versteckt)", 'if e["ended"] == GEFEUERT:', 'if e["ended"]:'),
+    ("M15 sichtbare gefeuerte Erinnerungen werden als AUS gemeldet", 'GEFEUERT = "run_once_fired"', 'GEFEUERT = "nie"'),
     ("M12 doppelte ID in der Sicherung erlaubt", "if i in ids:", "if False:"),
     ("M13 SITZUNG-Zeile nicht verlangt", "if not SITZUNG_RE.match(sitzung):", "if False:"),
     ("M14 Überfälligkeit nie gemeldet", '"ueberfaellig" if std > UEBERFAELLIG_STUNDEN else "wartet"', '"wartet"'),
