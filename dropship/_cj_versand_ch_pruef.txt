@@ -15120,3 +15120,13 @@ herren-weste-mit-drachen-skala-muster-609600	2607160711131600200	16	9.29	ok	land
 elegantes-kleid-mit-herz-muster-623300	2607160907371624700	16	8.35	ok	landeseite
 schlankmachendes-urlaubsgewand-mit-mittelhuft-622300	2607160902511628500	16	7.89	ok	landeseite
 elegante-einfarbige-urlaubsdress-629900	2607160223211620500	16	9.29	ok	landeseite
+herren-langarmhemd-mit-kragenknopf-629500	2607160909331620400	16	7.12	ok	landeseite
+herren-langarm-button-down-hemd-615300	2607160905011616100	16	7.25	ok	landeseite
+cartoons-herren-shirt-623400	2607160819271624000	16	10.09	ok	landeseite
+babys-decke-aus-acryl-unisex-631400	2605300652591632000	16	8.17	ok	landeseite
+herren-jacquard-plaid-polo-shirt-weit-geschnit-608600	2607160713421609500	16	8.84	ok	landeseite
+lockere-strickweste-casual-vielseitig-603300	2607160919021603900	16	8.83	ok	landeseite
+katzenmuster-bettwasche-601300	2605110313041601900	16	9.29	ok	landeseite
+dickgewebte-vier-lagen-jacquard-decke-mit-fran-614800	2605091256361615500	16	19.59	ok	landeseite
+koreanischer-blumenkissenbezug-aus-baumwollgaz-638200	2605090534221639100	16	7.43	ok	landeseite
+vierer-deckenbezug-set-160x210-cm-613000	2605070213381613600	16	18.40	ok	landeseite
