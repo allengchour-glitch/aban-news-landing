@@ -32,6 +32,7 @@ MARKEN = [
     ("assets/sticky-add-to-cart.js", "lxZurAuswahl", "Tipp auf «Auswählen» scrollt zur Variantenwahl statt zum Kaufknopf-Block (04.12.2026, dropship/theme-reibung-0312/apply.mjs PUNKT=auswahl; Rückweg ZURUECK=1 LIVE=1)"),
     ("layout/theme.liquid", "LX-COOKIE-OBEN-CART-0312", "Warenkorbseite am Handy: Cookie-Banner oben statt über «Zur Kasse» (04.12.2026, dropship/theme-reibung-0312/apply.mjs PUNKT=banner; Rückweg ZURUECK=1 LIVE=1)"),
     ("layout/theme.liquid", "LX-FR-COOKIE-0312", "Cookie-Banner auf /fr/ französisch (03.12.2026, automation/fr_cookie_0312.py; Rückweg --zurueck)"),
+    ("snippets/mega-menu-list.liquid", "LX-FR-MEGAMENUE-0712", "Mega-Menü «Alles ansehen» auf /fr/ französisch, Deutsch byte-gleich (07.12.2026, automation/theme_satz_fr_0712.py; Rückweg --zurueck)"),
     # 03.12.2026 Top-Landeseiten-QA (dropship/LANDESEITEN-QA-0312.md) — jede Änderung mit Skript, Sicherung und --zurueck
     ("layout/theme.liquid", "LX-GRID5-KOPF-0312", "5-Spalten-Regel des Desktop-Rasters im Kopf; ohne sie springt das Raster (CLS 0,3) — automation/grid5_kopf_0312.py"),
     ("layout/theme.liquid", "LX-KLEINKRAM-0312", "Lieferdatum ohne Umbruch + Filtername «Kategorie» gross — automation/kleinkram_css_0312.py"),

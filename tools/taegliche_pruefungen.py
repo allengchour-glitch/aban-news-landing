@@ -46,6 +46,12 @@ PRUEFUNGEN = [
     ("UHREN-DATENBLATT", ["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),
     # DRY ist der Standard des Werkzeugs; es schreibt nur Ledgerzeilen. Ein Treffer bleibt ⚠️, bis er gesichtet und per SCHARF/von Hand erledigt ist.
     ("WEARABLE-BILDER", ["python3", "automation/bild_heilversprechen.py"], "heil", "bild_heilversprechen.py"),
+    # 07.12.2026: Druck-Lieferzeit in Rechtstexten und Seiten («7–14 oder 10–20 Werktage», Betreiber «ja Rechtstexte») und der französische Mega-Menü-Satz (Marke LX-FR-MEGAMENUE-0712) — nur lesen.
+    ("DRUCK-LIEFERZEIT", ["python3", "automation/druck_lieferzeit_0712.py", "--pruefen"], "exit", "--pruefen"),
+    ("FR-MEGAMENUE", ["python3", "automation/theme_satz_fr_0712.py", "--pruefen"], "exit", "--pruefen"),
+    # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
+    ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
+    ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
