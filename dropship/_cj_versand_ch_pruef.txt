@@ -16877,3 +16877,6 @@ bein-trainingsschelle-633300	2607010104101633900	16	15.56	ok	landeseite
 stylishe-cargo-jeans-fur-herren-632300	2607040032061632800	16	12.36	ok	landeseite
 business-commuter-rucksack-gross-vielseitig-609100	2607010204211609700	11	46.27	ok	landeseite
 freizeit-jeans-fur-herren-634300	2607040028311635000	16	11.64	ok	landeseite
+vintage-patchwork-jeans-fur-herren-618600	2607020547541619200	16	14.37	ok	landeseite
+slim-fit-jeans-fur-herren-in-verschiedenen-far-609700	2607010537511600200	16	12.63	ok	landeseite
+automatischer-katzen-teaser-mit-seil-620000	2607010705191620900	16	11.00	ok	landeseite
