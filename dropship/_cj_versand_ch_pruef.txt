@@ -15288,3 +15288,7 @@ hundeharnisch-mit-leine-614800	2408230229441614900	16	9.29	ok	landeseite
 hundegurt-mit-led-nachtlicht-625900	2408210616001626100	16	6.64	ok	landeseite
 taktische-brustschlaufe-fur-arbeitshunde-611000	2408210606441611400	16	9.68	ok	landeseite
 hundegurt-mit-sicherheitsverschluss-fur-outdoo-607600	2408201302031607800	16	8.73	ok	landeseite
+multicolor-jeans-620100	2607161446411620800	16	13.56	ok	landeseite
+halsband-mit-traktionsgurt-fur-hunde-603400	2408100812091603700	16	8.95	ok	landeseite
+herren-langarm-polo-shirt-mit-knopfleiste-617700	2607161439061618400	16	11.00	ok	landeseite
+herren-slim-fit-tanktop-mit-streifen-610800	2607161712211611500	16	7.15	ok	landeseite
