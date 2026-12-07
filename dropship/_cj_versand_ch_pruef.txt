@@ -17381,3 +17381,13 @@ wasserdichte-quarzuhr-mit-leuchtzifferblatt-605900	2604180820031606500	7	6.82	ok
 pbt-keycaps-retro-pflaumenbluten-design-605600	2604150418271606100	16	9.29	ok	landeseite
 skelett-automatik-uhr-im-tonneau-gehause-624400	2604150245561624900	16	6.64	ok	landeseite
 leichte-atmungsaktive-sonnenmaske-634500	2604170033211635100	16	5.17	ok	landeseite
+kurzer-schmal-geschnittener-damen-mantel-mit-r-633400	2607280127231634500	16	10.09	ok	landeseite
+damen-langarmshirt-mit-blumenprint-608100	2607271427251608800	16	7.25	ok	landeseite
+elegante-a-linien-bluse-mit-spitze-und-blumenm-635100	2607271359431635800	16	7.25	ok	landeseite
+kapuzenpullover-aus-fleece-fur-damen-637500	2607280131161638200	16	10.24	ok	landeseite
+gemustertes-rundhals-sweatshirt-fur-damen-627900	2607270900531628700	16	8.54	ok	landeseite
+vintage-strickweste-im-franzosischen-stil-634000	2607280347391634800	16	9.29	ok	landeseite
+color-block-langarm-pullover-fur-damen-617700	2607280319091618400	16	10.94	ok	landeseite
+lockerer-langarm-pullover-mit-rundhals-und-hak-639600	2607280151121630200	16	7.43	ok	landeseite
+kurzer-strickpullover-mit-schleife-636200	2607271416411636900	16	8.73	ok	landeseite
+gestreifter-strickpullover-mit-langen-armeln-618500	2607271411171619400	16	9.94	ok	landeseite

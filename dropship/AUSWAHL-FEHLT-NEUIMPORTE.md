@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 22:00 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 23:03 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 527 · **303 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 258, teilweise: 30, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 224 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 532 · **304 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 257, teilweise: 31, keine: 16; Preisspanne > 2×: 67) · 1 CJ-Variante: 228 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -43,6 +43,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Langer Regenponcho für E-Bike-Fahrer (`langer-regenponcho-fur-e-bike-fahrer-614500`) | 20 | 20 | 3.77–5.64 | 30.90 | Light Khaki-M, Light Khaki-L, Light Khaki-XL, Light Khaki-XXL |
 | Wanddeko mit künstlichen Blumen (`wanddeko-mit-kunstlichen-blumen-b01395`) | 20 | 20 | 3.44–10.22 | 23.90 | Q4-Q3 pcs, Q6-Q3 pcs, Q2-Q3 pcs, Q17-Q1 pcs |
 | Katzen-Trinkbrunnen mit Umwälzung (`katzen-trinkbrunnen-mit-umwalzung-551680`) | 20 | 20 | 4.7–13.93 | 31.90 | Black Plug Electricity-American Standard, Black Plug Electricity-European Standard, Black Plug Electricity-Australian Standard, Black Plug Electricity-Korean Standard |
+| Laptop-Case für MacBook Air 13 M2 – Hartschalen-Hülle (`laptop-case-fur-macbook-air-13-m2-hartschalen-890816`) | 20 | 20 | 18.08–18.08 | 27.90 | Black-Macbook Air11, Black-Macbook12, Black-Macbook old Air13, Black-Macbook Touch ID Air13 |
 | Yogamatte mit TPE und Positionslinien · 183 cm (`yogamatte-mit-tpe-und-positionslinien-183-cm-0442e2`) | 19 | 16 | 7.29–33.33 | 83.90 | Dark purple, Bamboo cyan set, Dark purple set, Lake Blue set |
 | U-Form-Mütze für Schwangere 70x130 cm (`u-form-mutze-fur-schwangere-70x130-cm-353728`) | 18 | 18 | 5.24–7.85 | 39.90 | Purple-70x130cm, Blue Rabbit-70x130cm, Grey and Navy-70x130cm, White-70x130cm |
 | Mehrzweck-Obst- und Gemüseaufschneider mit Drainage (`mehrzweck-obst-und-gemuseaufschneider-mit-drai-225792`) | 18 | 18 | 5.03–18.17 | 40.90 | Pink eight piece set-Tableware, Sky blue eight piece set-Tableware, Grey eight piece set-Tableware, Dark blue nine piece set-Tableware |
@@ -57,8 +58,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Seitliches Schwangerschaftskissen mit Blattmuster (`seitliches-schwangerschaftskissen-mit-blattmus-135232`) | 16 | 16 | 4.53–8.89 | 50.90 | Blue elk-Conventional, Pink elk-Conventional, Fontaine White Deer-Conventional, Waged inside green-Conventional |
 | Hundegeschirr-Set mit Leine, Tarnmuster (`hundegeschirr-set-mit-leine-tarnmuster-222208`) | 16 | 16 | 3.37–3.47 | 16.90 | Blue camouflage fourpiece se-S, Blue camouflage fourpiece se-M, Blue camouflage fourpiece se-L, Blue camouflage fourpiece se-XL |
 | Baby-Daunenanzug mit Kapuze (`baby-daunenanzug-mit-kapuze-432576`) | 16 | 16 | 21.36–21.36 | 41.90 | Yellow-90cm, Yellow-100cm, Yellow-110cm, Yellow-120cm |
-| Hundemantel Sweet Button in Pink, Gelb, Blau (`hundemantel-sweet-button-in-pink-gelb-blau-295424`) | 15 | 15 | 3.99–3.99 | 16.90 | Pink-XS, Pink-S, Pink-M, Pink-L |
-| Hundewinterpullover Rollkragen (`hundewinterpullover-rollkragen-111296`) | 15 | 15 | 2.7–2.7 | 16.90 | Red wine-S, Red wine-M, Red wine-L, Red wine-XL |
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Nachtlicht Cartoon Babyzimmer (`nachtlicht-cartoon-babyzimmer-a45769`) | 14 | 14 | 3.96–3.96 | 21.90 | Yellow rabbit-US, Beer-EU, Pink rabbit-EU, Panda-US |
 | Hundepullover mit Kapuze, Schneeflockenmuster (`hundepullover-mit-kapuze-schneeflockenmuster-089344`) | 14 | 14 | 4.39–4.39 | 16.90 | Khaki-XS, Khaki-S, Khaki-M, Khaki-L |
@@ -105,8 +104,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Canvas-Reisetasche mit Tragegriff (`canvas-reisetasche-mit-tragegriff-657024`) | 10 | 10 | 6.77–9.53 | 36.90 | Big black, Big blue, Big brown, Big coffee |
 | Steampunk Damen Long Wallet (`steampunk-damen-long-wallet-b5cbb0`) | 10 | 10 | 5.59–12.95 | 26.90 | FWT008BN, FWT003BN set, FWT003BN, FWT005BN |
 | Mini-Handgürteltasche mit Karten- und Münzfach (`mini-handgurteltasche-mit-karten-und-munzfach-896320`) | 10 | 10 | 3.35–3.35 | 16.90 | White Mint Green-Below 20L, Beige Pink-Below 20L, Light Purple Cloud Purple-Below 20L, Brown Beige-Below 20L |
-| Hundemantel Kurzstrick in Aprikose (`hundemantel-kurzstrick-in-aprikose-492032`) | 10 | 10 | 4.65–4.81 | 16.90 | AD Apricot-XS, AD Apricot-S, AD Apricot-M, AD Apricot-L |
-| Hundestrickpullover rot-weiss (`hundestrickpullover-rot-weiss-878848`) | 10 | 10 | 3.1–4.08 | 16.90 | Red-XS, Red-S, Red-M, Red-L |
+| Gelstift-Set 10 Stück – Büro & Schule (`gelstift-set-10-stuck-buro-schule-583360`) | 10 | 10 | 9.12–9.12 | 17.90 | Black-0.38mm-10PCS, Black-0.5mm-10PCS, Black rod black-0.38mm-10PCS, Black rod black-0.5mm-10PCS |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
 | Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`) | 9 | 0 | 3.9–6.79 | 38.90 | I, E, G, H |
@@ -177,8 +175,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Faltbare Reisetasche · 56 × 33 × 32 cm (`faltbare-reisetasche-56-33-32-cm-577856`) | 6 | 5 | 12.94–25.88 | 83.90 | Black-56cm×33cm×32cm, Brown-56cm×33cm×32cm, Dark Brown-56cm×33cm×32cm, Gray-56cm×33cm×32cm |
 | Weibliches Lederportemonnaie Lang und Einfach (`weibliches-lederportemonnaie-lang-und-einfach-723456`) | 6 | 6 | 3.99–3.99 | 16.90 | Blue, Black, Apricot, Pink |
 | Sommer-Polsterweste für Hunde (`sommer-polsterweste-fur-hunde-016640`) | 6 | 6 | 2.98–3.83 | 16.90 | Transformation Fun-S, Transformation Fun-M, Transformation Fun-L, Plaid Contrast Color-S |
-| Hundemantel aus Wolle – Freizeit-Stil (`hundemantel-aus-wolle-freizeit-stil-507776`) | 6 | 6 | 6.63–6.63 | 16.90 | Double F-XS, Double F-S, Double F-M, Double F-L |
-| Hundestrickpullover für Herbst & Winter – grün (`hundestrickpullover-fur-herbst-winter-grun-881408`) | 6 | 6 | 6.56–6.56 | 16.90 | Green-XS, Green-S, Green-M, Green-L |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -202,7 +198,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
 | Crossbody Rucksack 600D Nylon, 530 g, 30×22×13 cm (`crossbody-rucksack-600d-nylon-530-g-30-22-13-c-364352`) | 5 | 5 | 7.91–7.91 | 24.90 | Black, Scorpio, Green, Grey |
-| Katzen- und Welpenpullover Regenbogen-Design (`katzen-und-welpenpullover-regenbogen-design-177856`) | 5 | 5 | 6.83–6.83 | 17.90 | Dark Blue-S, Dark Blue-M, Dark Blue-L, Dark Blue-XL |
+| Metall-Schlüsselanhänger (`metall-schlusselanhanger-09d4f6`) | 5 | 5 | 17.8–17.8 | 26.90 | Grey, Pink, Silver, Black |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
@@ -239,6 +235,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtskugel Geschenkbox mit Lichter (`weihnachtskugel-geschenkbox-mit-lichter-031744`) | 4 | 4 | 2.02–2.02 | 16.90 | Red Gift Box For The Elderly, Red Gift Box Christmas Tree, Phone White Gift Box Snowman, Gift Box White Snowman |
 | Make-up-Pinsel-Set mit Holzgriff (`make-up-pinsel-set-mit-holzgriff-2352cd`) | 4 | 4 | 2.55–2.61 | 16.90 | Black 32PCS, Black, Pink, Wood color |
 | Carbonfaser-Element Armbanduhr mit Kalender (`carbonfaser-element-armbanduhr-mit-kalender-890432`) | 4 | 4 | 4.47–4.47 | 16.90 | Plaid belt blue surface, Plaid belt red face, Nylon with blue surface, Nylon with red face |
+| Kabelloses 2,4 GHz Tastatur-Maus-Set (`kabelloses-2-4-ghz-tastatur-maus-set-807296`) | 4 | 4 | 7.78–11.11 | 24.90 | Silver-Only keyboard, Silver-Keyboard mouse set, Black-Only keyboard, Black-Keyboard mouse set |
+| Aquarellstift-Set Grundschule inkl. Malbuch (`aquarellstift-set-grundschule-inkl-malbuch-278a85`) | 4 | 1 | 6.61–15.66 | 43.90 | 72 colors, 100 colors, 48 colors, 60 colors |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -270,6 +268,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Elf-Stand für Garten- und Weihnachtsdeko (`elf-stand-fur-garten-und-weihnachtsdeko-be342d`) | 3 | 3 | 2.48–7.82 | 22.90 | White 2pc, Green, White |
 | Mini CNC Lasergravurmaschine 1000 mW (`mini-cnc-lasergravurmaschine-1000-mw-67eb1b`) | 3 | 3 | 60.83–112.5 | 178.90 | 3000mW, 500mW, 1000mW |
 | Wasserdichtes Smart-Sportarmband (`wasserdichtes-smart-sportarmband-613900`) | 3 | 3 | 16.49–16.49 | 25.90 | Steel Belt Gold, Steel Band Rose Gold, Steel Belt Silver |
+| Acryl-Holz-Schreibtisch-Aufbewahrungsschrank (`acryl-holz-schreibtisch-aufbewahrungsschrank-607616`) | 3 | 3 | 19.94–41.78 | 72.90 | Set Rack Drawer Not Included, Set Rack, Set Rack Drawer Style |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
@@ -309,3 +308,5 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Reise-Flaschen-Set 4-in-1, ABS/PC (`reise-flaschen-set-4-in-1-abs-pc-521728`) | 2 | 2 | 5.24–5.24 | 16.90 | 4 and 1 ash, 4 and 1 powder |
 | CmaaDu 4-Farben Highlighter-Lidschatten-Rouge (`cmaadu-4-farben-highlighter-lidschatten-rouge-665280`) | 2 | 2 | 2.28–2.28 | 16.90 | 01color, 02color |
 | Kleines Foto-Equipment (`kleines-foto-equipment-890afd`) | 2 | 2 | 3.82–5.8 | 21.90 | Single LED, 2LED |
+| Buchständer aus Eisen – 14×20,5×10,5 cm (`buchstander-aus-eisen-14-20-5-10-5-cm-7509c6`) | 2 | 0 | 3.81–3.81 | 24.90 | Blue, Yellow |
+| Elektrischer Bleistiftspitzer – Studentenset (`elektrischer-bleistiftspitzer-studentenset-977600`) | 2 | 2 | 7.57–7.57 | 31.90 | Pink, Blue |
