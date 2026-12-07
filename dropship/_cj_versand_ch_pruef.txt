@@ -15283,3 +15283,8 @@ elegantes-maxi-kleid-mit-tragern-626300	2607160937461626900	16	8.73	ok	landeseit
 katzen-zugseil-brustgurt-mit-reflektor-622100	2409121253501622300	16	6.33	ok	landeseite
 mehrzweck-rucksack-fur-hunde-603900	2408242249431604200	16	11.64	ok	landeseite
 einfarbiges-v-ausschnitt-ruckenfreies-spitzend-608600	2607160931371609500	16	9.38	ok	landeseite
+elegantes-tragerkleid-in-einfarbig-622500	2607160925201623300	16	11.38	ok	landeseite
+hundeharnisch-mit-leine-614800	2408230229441614900	16	9.29	ok	landeseite
+hundegurt-mit-led-nachtlicht-625900	2408210616001626100	16	6.64	ok	landeseite
+taktische-brustschlaufe-fur-arbeitshunde-611000	2408210606441611400	16	9.68	ok	landeseite
+hundegurt-mit-sicherheitsverschluss-fur-outdoo-607600	2408201302031607800	16	8.73	ok	landeseite
