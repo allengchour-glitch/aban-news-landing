@@ -15372,3 +15372,6 @@ foto-rahmen-set-601300	2607170717041602100	3	15.29	ok	landeseite
 plusch-sesselkissen-60x225-cm-633900	2607170511471634600	16	30.25	ok	landeseite
 elegantes-kleid-mit-schulterfreiheit-619600	2607170704421610300	16	10.29	ok	landeseite
 v-ausschnitt-3-4-armel-midi-kleid-mit-tasseln-612300	2607170630321612900	16	9.01	ok	landeseite
+farbkasten-armelloses-franzosisch-chic-damenkl-616200	2607170619281616800	16	11.64	ok	landeseite
+armloses-lang-damenkleid-609000	2607170611481600900	16	10.55	ok	landeseite
+blumenmuster-damen-tragerkleid-629100	2607161515311629700	16	9.29	ok	landeseite

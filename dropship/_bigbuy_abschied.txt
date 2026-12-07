@@ -307,3 +307,7 @@ gid://shopify/Product/16750382645639	120 farbige Buntstifte aus Rosewood
 gid://shopify/Product/16750780449159	Multifunktionale Messenger-Geldbörse mit Verschluss
 gid://shopify/Product/16750780711303	Crossbody Schultertasche mit Schleife
 gid://shopify/Product/16765578150279	Badewannen-Kopfkissen SPA Eule
+gid://shopify/Product/16766895358343	Käsereibe aus Edelstahl
+gid://shopify/Product/16767257969031	EMS-Augenmassagegerät mit LED-Licht und Wärmefunktion
+gid://shopify/Product/16767497109895	Elektrischer Bleistiftspitzer mit Lithiumbatterie
+gid://shopify/Product/16767501500807	Sensorenset für Arduino mit 37 Modulen
