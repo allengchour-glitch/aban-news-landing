@@ -62,6 +62,12 @@
 
 
 
+## 🌪️ Zwischenfall 07.12.2026 ~09:50 UTC: ~900 parallele Test-Prozesse legten den Container lahm (Load 186, 14,7 von 16 GB belegt, cgroup-OOM)
+
+- **Befund (gemessen):** Der Ausführer der Uhren-Härtung (Workflow, `zusatzmutanten.py`-Hilfsskript im Scratchpad plus Mutationsproben) startete Testläufe in Mengen: 899 `python3 -I …/kontrolle/uhren_specs_vorn.py --selbsttest`-Prozesse, orphaned (ppid 1), 4–5 Minuten alt. Die Produktions-Engines (Aufseher, CJ-Runner, `cj_fulfill_runner.sh`, Social-Autopilot, Autocommitter) überlebten; der OOM-Killer traf nur die Test-Prozesse. Gemerkt hat es erst ein `Killed` bei einem eigenen Python-Aufruf (Journal-Schwärzung), der Journal-Inhalt blieb unversehrt (Grösse und `git diff` gegen HEAD gleich).
+- **Getan:** `pkill -9 -f kontrolle/uhren_specs_vorn.py` (eigener Bash-Aufruf), Workflow gestoppt, Zustand der Engines geprüft; die heutigen Tests laufen sauber und schnell (Uhren-Selbsttest 0,1 s mit 114 Haken, Mutation 83/83 in 6 s, `taegliche_pruefungen` 77 + 19/19, `push_kanal_wache` 65 + 38/38; danach 0 Rest-Prozesse).
+- **Regel (jetzt im Prüfer-Workflow `pruefer_0712.js`):** Tests, Mutationen und Schleifen laufen nacheinander, mit `nice -n 15` und `timeout`; vor einer Probe mit vielen Prozessen `uptime` lesen (Load über 8 → melden statt starten); nach dem Lauf `ps` auf Rest-Prozesse prüfen. Ein Ausführer, der «free -m» lesen muss, hat die Grenze schon überschritten. **Eine Messung wird nicht zur Last:** Hilfsskripte mit Parallelität (Pool, `&`, xargs -P) gehören nie in einen Workflow auf der Produktionsmaschine.
+
 ## 💶 Microsoft-Ads: zwei Konten «LuxeStyle» — die CHF 100 liegen auf G107RP8C, unsere Kampagnen standen in G1203U3V ohne Guthaben (Betreiber-Screenshot ChatGPT 07.12.2026 10:23)
 
 - **Befund (gemessen):** Beleg im Postfach (06.12. 19:24 UTC): CHF 100,00 auf **G107RP8C**; die Opus-Verbindung sieht nur **G1203U3V** (PENDING, Lifetime 0 Impressionen). Zwei Uhren-Kampagnen (Suche CHF 7/Tag, Shopping CHF 5/Tag) liefen zwei Tage ins Leere. Der Betreiber merkte es über ChatGPT; ich hatte «Pending» als «Einzahlung noch nicht verbucht» gelesen und den Kontovergleich nie gemacht.
@@ -77,7 +83,11 @@
 - **Offen (nächste Runde, nach dem Uhren-Workflow, der `fixer_keepalive.sh` ändert):** Wächter «PUSH-KANAL» im Aufseher (Thema vorhanden? letzte Zustellung?), Inventar aller Push-Texte der fünf Aufrufer (`cj_order_engine`, `cj_fulfill_engine`, `cj_zahlung_offen`, `paket_waechter`, `handy_bot`) auf Namen/Adressen, Kanarienvogel «Thema fehlt» mit Mutationsprobe.
 - **Lehre:** Ein Ausweichkanal, der still auf «nur Log» zurückfällt, ist kein Kanal. Wer eine Meldung «an den Betreiber» baut, baut den Wächter «kommt sie an?» im selben Arbeitsgang; sonst merkt es erst der Betreiber an der ausbleibenden Nachricht.
 
-## 🧭 Kunden-Hebel-Lauf 07.12.2026 (Workflow wf_d1d84891-8c1, 8 Spähtrupps nur lesend → Synthese → 2 Skeptiker): Zwischenstand und vier Fallen
+## 🧭 Kunden-Hebel-Lauf 07.12.2026 (8 Spähtrupps nur lesend → Synthese → 2 Skeptiker): ENDSTAND und fünf Fallen
+
+**ENDSTAND 07.12. ~11:15 UTC (`dropship/kunden-0712/00_synthese.md` samt §9 «Nach den Skeptikern»):** Der Engpass ist der Verkehr (30 T: ~1'300 Sitzungen → 11 Käufe, 0,83 %); alle Gratis-Hebel zusammen +0,1…+1,6 Kunden/Woche (Mitte ≈ 0,5), ohne Betreiber-Antworten nur 0,1–0,3. Die zwei Skeptiker (Regeln/Sicherheit, Beleg/Wirkung) liessen von sieben Massnahmen 2 stehen (Uhren-Gebot als Ein-Wort-Entscheid, Meta-Test mit Auflagen) und korrigierten vier: Autopilot (EINE Karte, nur Region «Schweiz» + Screenshot, CAC 12/ROAS 3 bleiben, Vorschlag 16 nicht annehmen; «je Kunde genau das gesetzte CAC» ist durch die Tagesreihe widerlegt, Leitplanken gelten laut Shopify nur für künftige Taktiken), Lieferzusage (keine neue Zahl/kein Datum, Kipptag bleibt Mi 09.12., der Rückbau am 15.12. würde «meist in 2–3 Werktagen» zurückbringen, Fortura-Plan B bis Fr 11.12.), Google-Gratis-Schutz (entfällt: 0,01 Kunden/Woche, LED-Leuchte läuft über #86) und Klaviyo (Erstattete NICHT ausnehmen: Betreiber-Stand 26.11. «nicht selektiv»); Fasnacht/Valentinstag auf nach den Messungen 19.12. verschoben. Ergebnis für den Betreiber: die Klickliste «Heute» hat genau drei Karten (Uhren-Wort, Autopilot-Screenshot, Meta-Identität), Meldung im Chat drei Zeilen.
+
+**Fünfte Falle (07.12.): Die Skeptiker fanden, was die Spähtrupps nicht sahen** — eine Trustpilot-Einladungsadresse (BCC-Schlüssel der Bewertungsbitte) stand seit dem 26.11. im öffentlichen Journal (jetzt geschwärzt, Rotation = Karte «trustpilot_adresse»; in der Git-Geschichte bleibt sie lesbar). Regel: Adressen und Schlüssel gehören nie ins Journal; `git grep` auf `@invite.trustpilot.com` ist der Kanarienvogel.
 
 **Stand 08:20 UTC (sechs von acht Berichten, `dropship/kunden-0712/01…07_*.md`):** Der Engpass ist der Verkehr, nicht die Kasse. 30 T: 1'318 echte Sitzungen, 10 Käufe (0,76 %). Alle 26 Web-Bestellungen seit 01.10. hatten als Erstkontakt ChatGPT 9, Google 9, direkt 8 — **Social 0** (0 Käufe in 4'286 Sitzungen / 180 T; 468 Pins = 2 Klicks). Kasse: 36 Kassen-Sitzungen/28 T, davon 33–56 % ohne je eine E-Mail zu tippen; wer sie tippt, kauft zu 45–53 %. Rückholung (Klaviyo-Abbruch-Flow) 0 von 8. Alle Kassen-/E-Mail-Hebel zusammen ≤ +0,4 Käufe/Woche. Einziger bezahlter Kanal mit gemessen positiver Rechnung: **Shop-Kampagne** (90 T: CHF 41.91 → 6 Kunden, CAC 6.99, ROAS 4.92; seit 30.11. keine) — Hebel = Betreiber-Klick (Autopilot → Guardrails: CAC 16 + Ziel-ROAS 2.2; von mir am 07.12. gegengemessen, Zahlen stimmen). Sitzungs-Hebel mit Zeitfenster: Fasnacht (Suchvolumen CH Jan+Feb 83'670; Seiten haben 40–70 Wörter Text, Position 42–47) — Erwartung Median ~2 Kunden bis 10.02., Nutzen fällt ab ~10.01.
 
@@ -962,7 +972,7 @@ Messung `dropship/GOOGLE-FEEDBACK.md` 29.11. 17:53: 33 Free-Listings-Blocker, al
   `cj_trending_import` (Perpetual) sortierte schon nach listedNum.
 
 ## 2026-11-26 22:30 · ⭐ Trustpilot-Einladungen LIVE (nicht selektiv) + Datenschutz
-- AFS-Adresse `luxestyle.ch+a0cc73ef58@invite.trustpilot.com` (Konto aktiv, Gratisplan, «Quick set-up").
+- AFS-Adresse `<AFS-Adresse, bewusst nicht im öffentlichen Repo>` (Konto aktiv, Gratisplan, «Quick set-up").
 - **Klaviyo RnTvsY, Aktion 107500830 «Review Request T+28d» (live):** `bcc_email` = AFS-Adresse, **Smart Sending AUS** (sonst Vorauswahl),
   keine Zusatzfilter. Damit lädt Trustpilot jeden Besteller ca. 28 Tage nach der Bestellung ein, also nach der Lieferung (CH 10–20 Werktage).
   Lücke: Wer sich vom Marketing abgemeldet hat, bekommt die Klaviyo-Mail nicht und damit auch keine Einladung. Das ist keine Auswahl nach Erfahrung.
