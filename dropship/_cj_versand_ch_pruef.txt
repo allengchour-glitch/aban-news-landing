@@ -17496,3 +17496,6 @@ a-linien-strickkleid-mit-kapuze-612900	2607280710431613500	16	10.09	ok	landeseit
 mid-sleeve-kleid-im-vintage-stil-628900	2607280700541629500	16	11.64	ok	landeseite
 satin-kissenbezug-in-verschiedenen-farben-622200	2607280327481624400	16	7.28	ok	landeseite
 damen-sommer-baumwoll-seidenkleid-615100	2607280611101616300	16	10.09	ok	landeseite
+kleid-mit-schleifengurtel-und-a-linie-622000	2607280606531623100	16	7.80	ok	landeseite
+chiffon-cardigan-mit-bindegurtel-624600	2607280606301625200	16	12.36	ok	landeseite
+herren-langarmshirt-mit-reverskragen-606800	2604120254561607100	16	12.23	ok	landeseite
