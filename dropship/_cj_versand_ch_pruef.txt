@@ -16942,3 +16942,15 @@ gestreiftes-leinen-patchwork-slipdress-612700	2607251422081613400	16	10.39	ok	la
 retro-kleid-mit-blumenprint-und-neckholder-639200	2607251418111639900	16	12.07	ok	landeseite
 blumenkleid-mit-volants-639000	2607251346391639600	16	11.64	ok	landeseite
 besticktes-sommerkleid-616300	2607251321401617100	16	12.36	ok	landeseite
+elegantes-sommer-maxikleid-mit-ruschensaum-618100	2607250848351611400	16	11.64	ok	landeseite
+sommerliches-a-linien-kleid-mit-print-626700	2607250819001627400	16	9.29	ok	landeseite
+geschenkbox-fur-brautjungfern-635300	2607250727131636000	0	-	KEINE CH-Option → DRAFT	landeseite
+faltenrock-mit-integrierten-brustpolstern-618600	2607250817101615800	16	9.41	ok	landeseite
+vintage-a-linien-kleid-mit-schmetterlingsdruck-637500	2607250747001638300	16	11.76	ok	landeseite
+pneumatischer-kugelkafig-expander-617500	2607260029341618100	11	42.04	ok	landeseite
+mini-kleid-one-shoulder-613000	2607250741541614300	16	7.25	ok	landeseite
+a-frame-anhangerkupplung-im-us-stil-608300	2607260023141609100	11	62.48	ok	landeseite
+elegantes-langarm-shirt-mit-patchwork-625100	2607251440141625800	16	7.28	ok	landeseite
+luftbefeuchter-fur-terrarien-3-5l-603800	2607260013021605000	16	26.17	ok	landeseite
+damen-neckholder-top-mit-polka-dots-601300	2607250836441602000	16	5.74	ok	landeseite
+sternenhimmel-katzenbett-612900	2605130151491613700	16	27.65	ok	landeseite
