@@ -15292,3 +15292,4 @@ multicolor-jeans-620100	2607161446411620800	16	13.56	ok	landeseite
 halsband-mit-traktionsgurt-fur-hunde-603400	2408100812091603700	16	8.95	ok	landeseite
 herren-langarm-polo-shirt-mit-knopfleiste-617700	2607161439061618400	16	11.00	ok	landeseite
 herren-slim-fit-tanktop-mit-streifen-610800	2607161712211611500	16	7.15	ok	landeseite
+bobo-bird-holzarmbanduhr-t34-herren-621200	2607161002101622100	7	6.28	ok	landeseite
