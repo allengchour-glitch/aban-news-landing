@@ -151,3 +151,4 @@
 2026-12-07T18:16:02Z	up127min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-07T18:35:09Z	up146min	DAUERZUSTAND	min1999	med1999	max1999	von2000	frei	2Skripte	cj_fulfill_runner,website_hygiene_runner	aufseher
 2026-12-07T19:01:10Z	up172min	DAUERZUSTAND	min1989	med1999	max1999	von2000	frei	3Skripte	cj_fulfill_runner,such_boost,website_hygiene_runner	aufseher
+2026-12-07T19:45:22Z	up2min	NEUSTART-STOSS	min40	med41	max76	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,fortura_image_backfill,website_hygiene_runner	aufseher
