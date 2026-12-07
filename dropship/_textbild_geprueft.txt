@@ -71284,3 +71284,5 @@ gid://shopify/Product/16767501009287	gid://shopify/MediaImage/78391901487495
 gid://shopify/Product/16767501042055	gid://shopify/MediaImage/78391903682951
 gid://shopify/Product/16767501205895	gid://shopify/MediaImage/78391912006023
 gid://shopify/Product/16767501271431	gid://shopify/MediaImage/78391917904263
+gid://shopify/Product/15443496960385	gid://shopify/MediaImage/69816380162433	pingpong-bremse
+gid://shopify/Product/15448875172225	gid://shopify/MediaImage/69861770101121
