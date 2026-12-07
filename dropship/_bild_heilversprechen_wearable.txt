@@ -938,3 +938,12 @@ smartwatch-okmat-mk16-mit-fitnessfunktionen-5cdbce	sauber	2026-12-07T06:16Z
 smartwatch-mit-touchscreen-gesundheits-schlafd-1caa09	sauber	2026-12-07T06:16Z
 smartwatch-mit-touchscreen-edelstahlarmband-386944	sauber	2026-12-07T06:16Z
 magnetisches-wireless-ladegerat-fur-smartwatch-31a79c	sauber	2026-12-07T06:16Z
+w8-smart-armband	GETAUSCHT:ecg	2026-12-07T06:22Z	gid://shopify/MediaImage/70586318324097->gid://shopify/MediaImage/70586317406593
+smartwatch-pulsefit-fitness-anrufe-611100	GETAUSCHT:blood oxygen,blood pressure,spo2	2026-12-07T06:22Z	gid://shopify/MediaImage/69816380359041->gid://shopify/MediaImage/69816380162433
+fitness-smartwatch-mit-herzfrequenz-tracking-bernstein-editi-625700	GETAUSCHT:blood glucose,blood oxygen,blood pressure	2026-12-07T06:22Z	gid://shopify/MediaImage/69861770068353->gid://shopify/MediaImage/69861770101121
+smarte-gesundheits-uhr-609900	GETAUSCHT:blood pressure,blood sugar,uric acid	2026-12-07T06:22Z	gid://shopify/MediaImage/70344661959041->gid://shopify/MediaImage/70344662352257
+smartwatch-mit-amoled-display-nfc-622300	GETAUSCHT:blood oxygen	2026-12-07T06:22Z	gid://shopify/MediaImage/70347754340737->gid://shopify/MediaImage/70347754144129
+smartwatch-mit-herzfrequenzmessung-herren-625000	GETAUSCHT:blood oxygen,blood pressure	2026-12-07T06:22Z	gid://shopify/MediaImage/70477295354241->gid://shopify/MediaImage/70477295452545
+fashion-sports-smartwatch-884032	GETAUSCHT:blood pressure,spo2	2026-12-07T06:22Z	gid://shopify/MediaImage/70633118007681->gid://shopify/MediaImage/70633117811073
+bluetooth-sport-smartwatch-mit-herzfrequenz-sp-339456	GETAUSCHT:blood oxygen,blood pressure,mmhg	2026-12-07T06:22Z	gid://shopify/MediaImage/77441908375943->gid://shopify/MediaImage/77441908277639
+smartwatch-mit-bluetooth-anruf-602700	GETAUSCHT:blood glucose,uric acid	2026-12-07T06:22Z	gid://shopify/MediaImage/77778045960583->gid://shopify/MediaImage/77778046026119

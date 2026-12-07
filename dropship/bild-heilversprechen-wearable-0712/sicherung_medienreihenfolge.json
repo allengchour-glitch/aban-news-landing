@@ -1,0 +1,1076 @@
+{
+ "stand": "2026-12-07T06:21Z",
+ "zweck": "Medienreihenfolge VOR dem Hauptbild-Tausch (Rückweg: productReorderMedia je Produkt in dieser Reihenfolge)",
+ "produkte": {
+  "w8-smart-armband": {
+   "id": "gid://shopify/Product/15504149578113",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "sort-fitness-tracker-smartbands",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70586318324097",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70586318324097",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6247936550.jpg?v=1787120482"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70586317406593",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2086594416257.jpg?v=1787120483"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70586318225793",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2007898659339.jpg?v=1795639483"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70586318258561",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1226230233612.jpg?v=1787120483"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70586318291329",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1938646089675.jpg?v=1787120483"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77862390333831",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/538329919016.jpg?v=1795639484"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77862390366599",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/774005573301.jpg?v=1795639484"
+    }
+   ]
+  },
+  "smartwatch-pulsefit-fitness-anrufe-611100": {
+   "id": "gid://shopify/Product/15443496960385",
+   "status": "ACTIVE",
+   "tags": [
+    "bewertet-live-1710",
+    "cj-real",
+    "dropship",
+    "fitness",
+    "gadget",
+    "gadgets",
+    "sort-smartwatches",
+    "sort-smartwatches-anruf",
+    "tech",
+    "trend",
+    "uhr",
+    "uhren",
+    "vr-ai-neu"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/69816380359041",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/69816380359041",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d83a7af0-214d-47e0-b898-aedffbc07739.jpg?v=1782880727"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380162433",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/74e34e2b-3737-4c0c-b0a9-5df7531e894c.jpg?v=1782880726"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380195201",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b3bc3ee6-ea77-4530-a8ab-2e4287b47dfa.jpg?v=1782880726"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380227969",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/87aaa2f4-b0f7-4797-9cc1-252211aa95c1.jpg?v=1782880727"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380260737",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7aa7aa54-1962-4dc8-9ad8-638c3903a3e9.jpg?v=1782880727"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380293505",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/383ff573-a455-4f17-b997-c08d4796fcbb.jpg?v=1782880727"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380326273",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/379c9cde-27e3-4259-aeba-142978822d84.jpg?v=1782880726"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69816380391809",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a9f6f090-7545-45ec-87d6-fcc334a6b819.jpg?v=1782880727"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235652481",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/379c9cde-27e3-4259-aeba-142978822d84_7648da25-88ae-41be-b89a-d842dd0f4f27.jpg?v=1795628194"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235685249",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/74e34e2b-3737-4c0c-b0a9-5df7531e894c_2c2e2c44-238a-444b-82bd-5b1b4a49ca3e.jpg?v=1795628206"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70534235718017",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7aa7aa54-1962-4dc8-9ad8-638c3903a3e9_457239ed-cc7b-4e46-91e2-2731f4cf6963.jpg?v=1795628208"
+    }
+   ]
+  },
+  "fitness-smartwatch-mit-herzfrequenz-tracking-bernstein-editi-625700": {
+   "id": "gid://shopify/Product/15448875172225",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "rueckhol-0907",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "uhren"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/69861770068353",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/69861770068353",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ab4d2a9e-b50b-4f44-979f-3fd4579a7185.jpg?v=1783190075"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69861770101121",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a437cfb3-859b-41e6-8501-d9904d8324da.jpg?v=1783190075"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69861770133889",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8857dcfb-6084-44e1-bdc5-614f3f1b1aaf.jpg?v=1783190075"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69861770166657",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8bdad418-fc3c-448a-bc15-2bfadf4b6e8b_trans.jpg?v=1783190075"
+    },
+    {
+     "id": "gid://shopify/MediaImage/69861770232193",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/46e88d49-bc3f-42eb-98bf-852ef34e6c62_trans.jpg?v=1783190075"
+    }
+   ]
+  },
+  "smarte-gesundheits-uhr-609900": {
+   "id": "gid://shopify/Product/15479468654977",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "sort-smartwatches",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70344661959041",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70344661959041",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/081afee1-bcd3-4a6c-bc85-53a5a481631b_trans.jpg?v=1785471056"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344662286721",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7f544e00-1a92-4d42-a9d0-bd17f8c65b0d_trans.jpg?v=1785471057"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344662352257",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94fc7b6a-58eb-47eb-beda-941b5e362dd2_trans.jpg?v=1785471057"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344662385025",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d3e96a02-d911-4a8c-97db-2f38d70d5240_trans.jpg?v=1785471057"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344662417793",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e665cf5a-ea25-4eb2-bd22-01182b5be249_trans.jpg?v=1785471056"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344662450561",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e6e62770-f68c-4e5b-a3ac-b61dfedff3d1_trans.jpg?v=1785471057"
+    }
+   ]
+  },
+  "smartwatch-mit-amoled-display-nfc-622300": {
+   "id": "gid://shopify/Product/15480167858561",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70347754340737",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70347754340737",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/84be374b-9382-4505-8a5c-320c2e8e16da_fine.jpg?v=1785489154"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754144129",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0add9741-769c-47d0-9e91-9329f4e27bf0.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754275201",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/77f8e700-e093-47bd-bfcc-6d77b69aabb9.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754307969",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/36251f88-f616-4ac9-9bbf-b8b06ca4c450.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754373505",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/81dea498-4615-4903-9bba-637e0e59ee3a.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754406273",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/11fe2bf5-8461-403c-bead-b8c95947d3c1.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754439041",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fdc7b598-4cb3-4dad-8dd4-d055149acdca.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754471809",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f30bd135-c9b2-4b2f-98d8-efec53f22a81.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70347754504577",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/eb3b74df-36ec-4c5d-9d93-34a5ae25b7e3.jpg?v=1785489155"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77862437421447",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fdc7b598-4cb3-4dad-8dd4-d055149acdca_d935667b-dd0d-4e0f-a6e3-5da899fc61c1.jpg?v=1793240035"
+    }
+   ]
+  },
+  "smartwatch-mit-herzfrequenzmessung-herren-625000": {
+   "id": "gid://shopify/Product/15493830181249",
+   "status": "ACTIVE",
+   "tags": [
+    "accessoire",
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "geschenk",
+    "geschenkidee",
+    "geschenkideen",
+    "herren",
+    "kategorie-uhr",
+    "neuheit",
+    "rueckhol-0907",
+    "sort-smartwatches",
+    "uhren",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70477295354241",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70477295354241",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5ddb3c46-a3d4-4e0c-996e-30126bf16447.jpg?v=1786414368"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295387009",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e13623b4-3b20-47fc-9cd9-a0ce4fe7f220.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295419777",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7a56ff62-8693-4b15-896d-59569919a080.jpg?v=1786414368"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295452545",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4386c546-3b08-4ba3-841e-d35c1fa9c59f_fine.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295485313",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2aceae89-36ad-459d-b9dc-2fd9e4b07de9.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295518081",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/084f6a59-3a64-4f0d-a943-0a179ec2597a.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295550849",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/843fb72b-d276-44f9-9659-830c38a3283d.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295583617",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/32add68b-b199-44e9-965c-eb1134d3b4e7_fine.jpg?v=1786414368"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295616385",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5d1a30c8-539d-4c48-abac-5a8e874789a4.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295649153",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/50db2c77-2b65-4273-a267-b77b9a636a63.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295681921",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dee91c00-2306-4808-b158-0af1a88cd9ab.jpg?v=1786414368"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295714689",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/12673ee1-7295-4f72-9686-4195a99cd146.jpg?v=1786414369"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295747457",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3a40d922-05e5-4355-8cf3-23ec1592f6b9.jpg?v=1786414368"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70477295780225",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cdedec26-d152-41f9-9dbf-26674e95b90f.jpg?v=1786414368"
+    }
+   ]
+  },
+  "fashion-sports-smartwatch-884032": {
+   "id": "gid://shopify/Product/15510322938241",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70633118007681",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70633118007681",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/44cea378-29e2-4761-ab09-b4f375cbbdf0.jpg?v=1787449948"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633117811073",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e33be4f5-1f66-474c-a481-f1981c825fcf.jpg?v=1787449948"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633117942145",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/735bb699-4c79-4380-b244-457113fdfdbd.jpg?v=1787449949"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633117974913",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c2586dfc-e634-44ae-bfea-180fc8908ca1.jpg?v=1787449948"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633118040449",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/683667b8-34a5-4707-bb40-d770b2eb75b4.jpg?v=1787449949"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633118073217",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/78d4efe1-8570-463c-bd0d-595a2beaf1b2.jpg?v=1787449949"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70633118105985",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0e7d4dd7-9192-4b78-a2df-cc6352b38877.jpg?v=1787449949"
+    }
+   ]
+  },
+  "bluetooth-sport-smartwatch-mit-herzfrequenz-sp-339456": {
+   "id": "gid://shopify/Product/16604867559815",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "neuheit",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/77441908375943",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/77441908375943",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4d6f1196-4bfa-40a2-9172-961dbe87933c.jpg?v=1790987864"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908277639",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9c7b5c10-fb54-4c35-9164-b88a45d97171.jpg?v=1790987864"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908179335",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/41ff43fe-ed8e-492b-afa3-cd7fe8dc41d9.jpg?v=1790987864"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908310407",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2bf0b4ed-ad14-412d-8396-74e29e356b12.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908343175",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4f5d0c4e-1d0f-4b32-88e9-f4592fc3d48d.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908408711",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9a4a2447-b614-4cda-80ab-05daaa15d70f.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908441479",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/db0b1352-1eb9-4e7c-99bf-8081e8c28d4d.jpg?v=1790987864"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908474247",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d5c237f8-c6de-41e2-9f42-fb0cc6846e63.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908507015",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/dcd5893b-5de2-4458-9c14-307579658306.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908539783",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5d78a3bf-8575-48b5-9b71-78ab3ca5d79c.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908572551",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c97f685a-9a8f-422c-8a08-fd9e8a09806b.jpg?v=1790987865"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77441908605319",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ff2d9c84-415e-41f5-b861-0b73ebc137d1.jpg?v=1790987865"
+    }
+   ]
+  },
+  "smartwatch-mit-bluetooth-anruf-602700": {
+   "id": "gid://shopify/Product/16652108398983",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "neuheit",
+    "sort-smartwatches",
+    "sort-smartwatches-anruf",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/77778045960583",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/77778045960583",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d5cb0d16-ad75-4405-b182-ddb921407b82_fine.jpg?v=1792376184"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778045698439",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6b3fd93b-9588-4b7e-884e-3c6428095605_fine.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778045895047",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e53a35bc-dd16-4308-9131-19c95be9f2bb_fine.jpg?v=1792376184"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778045927815",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/58aa45b4-685d-4143-b2cd-fe8aaaa47be8_fine.jpg?v=1792376184"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778045993351",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/238cb3dd-80c3-47b0-a963-65da7db7c060_fine.jpg?v=1792376184"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046026119",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/12a34143-0682-4a56-93f3-0a77d0351da6.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046058887",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a3e214f5-58ce-4863-8c71-013b435632a1.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046091655",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f0c1f80b-12c6-4291-80ba-4a3f0d4fd041.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046124423",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/83b816a5-3f19-4405-a59f-547ec863b241_fine.jpg?v=1792376185"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046157191",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5f2873cb-eee0-4942-9a17-68d3ecacfa20.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046189959",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1d7bfa01-7fc3-4890-80a3-f88e5842b77c.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046222727",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/55661c77-dc8c-40d1-9ba7-e97d9239676f.jpg?v=1792376183"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77778046255495",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/81b83b89-55b8-442e-b01c-db375fb4db6c.jpg?v=1792376183"
+    }
+   ]
+  },
+  "multifunktions-smartwatch-fur-kinder-604700": {
+   "id": "gid://shopify/Product/15479485333889",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kat-kinder-baby",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "sort-kinder-baby",
+    "sort-smartwatches",
+    "sort-smartwatches-kinder",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70344858993025",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70344858993025",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5812ea66-d21b-4578-8538-dae83a7ebcf3_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344858829185",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bfcaa34f-cc01-4c76-bbff-616bad28f4b2_trans.jpg?v=1785474453"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344858894721",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/55f031b1-7d44-4172-bb92-1e4df748a046_trans.jpg?v=1785474455"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344858927489",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6049806b-627b-4e48-abe3-e9eacb9f5aaf_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344858960257",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3792cf47-68f1-410d-b266-29bd6f1f61b7_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859025793",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/647cfccf-7863-4064-9bcd-0548c0c0b41e_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859058561",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fcf1df28-7384-4623-bb01-bfd028ff89fd_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859091329",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/09527a18-91cc-4980-8f14-9ee6930f57b1_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859124097",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/0208b799-2c31-427f-ae02-3432f804ecf2_trans.jpg?v=1785474454"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859156865",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/91a5d3ec-b143-4bce-8b25-6a7ad5e8c730.jpg?v=1785474453"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344859189633",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4090f6f2-d909-49a9-b850-c9f5a85460e8_trans.jpg?v=1785474454"
+    }
+   ]
+  },
+  "outdoor-smartwatch-mit-gesundheitsfunktionen-600300": {
+   "id": "gid://shopify/Product/15479468294529",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "rueckhol-0907",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70344658977153",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70344658977153",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d8a67140-7e34-406f-b6cf-fc715c103c99.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659009921",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c4ccde40-c798-42c8-a3cb-cd6b0fc2d26f.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659042689",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/235f3ea6-57bc-4810-800a-1cf073792d0c.jpg?v=1795639071"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659075457",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6aad355c-2eed-4386-8b14-6d8c56758879.jpg?v=1785471029"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659108225",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/7256f588-b7ba-4eea-bee8-ba29842c1c44.jpg?v=1795639073"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659140993",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8f487fb6-7859-4330-a473-45332bf17399.jpg?v=1785471029"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659173761",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/94134706-a6b6-4150-bff1-078b1e78b113.jpg?v=1785471029"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659206529",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/1e03e26e-8e75-4acf-9c43-3a8b3f840098.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659239297",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c1aecf9d-5ac3-4eec-a15c-b77a3d4cfda2_fine.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659272065",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f2d3177a-107b-45d7-9f6c-fc5ab614da62.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659304833",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d620f4c4-5ab1-4d1a-9edc-6c9a46ca9a3c.jpg?v=1795639071"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659337601",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/6b927f2e-ddac-4a81-bfe2-38f4c52d1c94.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70344659370369",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/704137f5-f435-449e-a609-a810d93f9ab8.jpg?v=1785471028"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77830317703559",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f2d3177a-107b-45d7-9f6c-fc5ab614da62.png?v=1792983944"
+    }
+   ]
+  },
+  "smartwatch-fur-sport-und-gesundheitsuberwachun-917696": {
+   "id": "gid://shopify/Product/16612790731143",
+   "status": "ACTIVE",
+   "tags": [
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "neuheit",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/77482439901575",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/77482439901575",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/151e0c5f-dc6a-48fc-80bc-1bd683be4128.jpg?v=1791526445"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77482439967111",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/876ac9d7-6f8d-466f-89d7-c596286fbe7e.jpg?v=1791526445"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77482439999879",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/67992a01-a861-4bf0-958e-0687cbdf8480.jpg?v=1791526445"
+    },
+    {
+     "id": "gid://shopify/MediaImage/78014943789447",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/hf_20261111_194603_67a77e3c-baf5-4a98-b56c-f04728943221.png?v=1794427520"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77482440065415",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/fa816c99-5b1c-4c0a-b84e-400f9cb6d1a0.jpg?v=1791526445"
+    },
+    {
+     "id": "gid://shopify/MediaImage/77482440098183",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/8ffdd5e7-9a66-4d3f-8032-c6ccc65d8c5d.jpg?v=1791526445"
+    }
+   ]
+  },
+  "smartwatch-p20-mit-gesundheitsfunktionen-587264": {
+   "id": "gid://shopify/Product/15524004594049",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "geschenkidee",
+    "geschenkideen",
+    "geschenkwelt-ihn",
+    "kategorie-uhr",
+    "menue-kern-0906",
+    "sort-smartwatches",
+    "such-smartband",
+    "tech"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70772874838401",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70772874838401",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/c4e2e034-1026-4d0f-bc84-032a0f2e3226.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772874871169",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b593e29f-e5ea-4f53-8c62-1cbdf3801635.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772874903937",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a934f260-9849-4a0f-b9f6-36282a0f7283.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772874936705",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/d29f9ed9-5a6a-477b-876b-ea8eb8ffa225.jpg?v=1788417947"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875002241",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9f01d5ee-5142-4d64-b295-91c5605195f9.jpg?v=1788417947"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875035009",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/19ebf670-f673-40df-8dc1-f04b4f1a0064.jpg?v=1788417947"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875100545",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01cb00cd-cf7a-460a-9c5e-50cc7f30c8d3.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875133313",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/ec886841-8f4c-4a91-923b-e65d987bff91.jpg?v=1788417947"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875166081",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9f4e6eef-3ca7-40dc-b554-5ce35cf0880b.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875198849",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/f997b4d8-9d1e-4223-946d-4e3ae48d05dd.jpg?v=1788417947"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875231617",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2bcfc0b9-5d93-4f45-8967-b4984bae2e5d.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875264385",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a618705a-7dd8-4d0c-867d-5165eb054afb.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875329921",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e46f0733-f6ea-44f6-aac3-021284ee64a1.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875362689",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/81f73ae7-de09-44bb-b294-d20123dbae1a.jpg?v=1788417946"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70772875395457",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/4a20c13b-a65e-4fbb-af2d-e17e21c3d787.jpg?v=1788417947"
+    }
+   ]
+  },
+  "gps-halsband-fur-haustiere-628200": {
+   "id": "gid://shopify/Product/15496389099905",
+   "status": "ACTIVE",
+   "tags": [
+    "anschluss-bluetooth",
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gps-ehrlich-0212",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "kat-hunde",
+    "kat-katzen",
+    "katze",
+    "netz-geprueft",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-tier-technik",
+    "sort-tier-tracker",
+    "such-gps-tracker",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70510801879425",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70510801879425",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/01887ed2-60d5-4e2d-9575-d29ee75e82f8_trans.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510801846657",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/78e31150-0e18-4f71-8dc9-165ff1635e17_trans.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510801912193",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/18088c41-0cc6-4539-beab-e1400942b320_trans.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510801944961",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/3431b0d1-034b-4c49-9119-1f1d24b0a670.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510801977729",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5db6631c-5c9e-4f64-8d3b-7b65bf51cbce.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510802010497",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/014eb3bc-e285-4282-bd4b-6fe9a7f44d93.jpg?v=1786594412"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70510802043265",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/cc7fccd3-2ea1-42ba-b237-a8ef5b5ef796.jpg?v=1786594412"
+    }
+   ]
+  },
+  "smart-gps-halsband-fur-haustiere-544128": {
+   "id": "gid://shopify/Product/15496705835393",
+   "status": "ACTIVE",
+   "tags": [
+    "bild-ok",
+    "bildmass-ok-0906",
+    "cj-real",
+    "dropship",
+    "gps-ehrlich-0212",
+    "haustier",
+    "hund",
+    "kat-haustier",
+    "katze",
+    "marken-pruefen",
+    "netz-geprueft",
+    "neuheit",
+    "pet",
+    "sort-haustier",
+    "sort-tier-technik",
+    "sort-tier-tracker",
+    "such-gps-tracker",
+    "varianten-nachgezogen-1025"
+   ],
+   "hauptbild": "gid://shopify/MediaImage/70513750606209",
+   "medien": [
+    {
+     "id": "gid://shopify/MediaImage/70513750606209",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/9ee400e9-446c-4c64-ab15-ed5395be2596.jpg?v=1786612840"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750475137",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/b21bc848-7747-485b-bd64-81726e7d3dfa.jpg?v=1786612839"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750507905",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/50d02df1-b54a-48e1-96f5-c15cff1af9e8.jpg?v=1786612840"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750540673",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/5c82191a-a7a8-4ca1-ad8c-62c7bdfcbfcf.jpg?v=1786612840"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750573441",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/e0165256-23e0-4b9c-88ad-9f190e1d3782.jpg?v=1786612839"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750638977",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/a93aad4b-a297-4f20-8a5d-1411aef27658.jpg?v=1786612840"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750671745",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/314ca965-79c0-4a80-bae3-bc4c350f5034.jpg?v=1786612840"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750704513",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/2b6b1f64-a599-46fc-a8d2-17f54be9017d.jpg?v=1786612839"
+    },
+    {
+     "id": "gid://shopify/MediaImage/70513750737281",
+     "typ": "IMAGE",
+     "url": "https://cdn.shopify.com/s/files/1/0943/6856/3585/files/bf1e632d-4267-4eaf-8bf4-8daa4e162ebc.jpg?v=1786612839"
+    }
+   ]
+  }
+ }
+}

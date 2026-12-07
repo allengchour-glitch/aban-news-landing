@@ -1,0 +1,28 @@
+# Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern — Stand 2026-12-07 06:16 UTC
+
+Geprüft (Ledger): 940 · getauscht: 0 · ohne sauberes Ersatzbild: 2 · unlesbar: 0
+
+Dieser Lauf: 953 geprüft · 15 Befunde · DRY (nichts geschrieben) · Treffer je Wort: {"blood glucose": 2, "blood oxygen": 6, "blood pressure": 9, "blood sugar": 2, "ecg": 2, "medical grade": 2, "mmhg": 1, "spo2": 2, "uric acid": 3}
+
+## Befunde dieses Laufs
+
+- w8-smart-armband · W8 Smart-Armband · Wörter: ecg → DRY: würde Bild 2 nach vorn holen · Wörter 5/6 · Lesung: ECG on Th ECG+PPG Specializing in health sense and electricity Ad ¦ ECG+PPG Specializing in health sense and electricity
+- smartwatch-pulsefit-fitness-anrufe-611100 · Smartwatch «PulseFit» · Fitness & Anrufe · Wörter: blood oxygen,blood pressure,spo2 → DRY: würde Bild 2 nach vorn holen · Wörter 32/43 · Lesung: Smart Health Bracelet (Basic Version) A New Choice for Fashion, Sports and Health Specially for Remote Health Monitoring System Free SDK Supported 24/7 Auto Hea
+- fitness-smartwatch-mit-herzfrequenz-tracking-bernstein-editi-625700 · Fitness-Smartwatch mit Herzfrequenz-Tracking · Bernstein-Edition · Wörter: blood glucose,blood oxygen,blood pressure → DRY: würde Bild 2 nach vorn holen · Wörter 35/35 · Lesung: Non-invasive blood glucose monitoring technology Dynamic blood glucose trend Lifetime fre assessment service fee 87645 24-hour heart rate monitoring 1% mai Pres
+- outdoor-smartwatch-mit-gesundheitsfunktionen-600300 · Outdoor Smartwatch mit Gesundheitsfunktionen · Wörter: blood oxygen,blood pressure → KEIN-ERSATZ · Wörter 18/18 · Lesung: NO SCREEN SMART WATCH Heart rate Blood oxygen 127+ sports modes Blood Pressure — Sleep Monitoring | Menstrual period GPS Running trajectory ¦ NO SCREEN SMART WA
+- smarte-gesundheits-uhr-609900 · Smarte Gesundheits-Uhr · Wörter: blood pressure,blood sugar,uric acid → DRY: würde Bild 3 nach vorn holen · Wörter 41/6 · Lesung: -24 93 Uric acid and blood Ii id 102 testing 04 JAN-05 Friday 14 98% ¦ Non-invasive, needle-free blood sugar measurement All-day blood pressure monitoring 24-ho
+- multifunktions-smartwatch-fur-kinder-604700 · Multifunktions-Smartwatch für Kinder · Wörter: uric acid → DRY: würde Bild 10 nach vorn holen · Wörter 2/0 · Lesung: 218 3.28 ¦ 
+- smartwatch-mit-amoled-display-nfc-622300 · Smartwatch mit AMOLED-Display & NFC · Wörter: blood oxygen → DRY: würde Bild 2 nach vorn holen · Wörter 23/23 · Lesung: SMART WATCH Large screen smart sports watch AMOLED screen | Always-on screen with low power consumption | Heart rate and blood oxygen | Bluetooth calling | NFC 
+- smartwatch-mit-herzfrequenzmessung-herren-625000 · Smartwatch mit Herzfrequenzmessung · Herren · Wörter: blood oxygen,blood pressure → DRY: würde Bild 4 nach vorn holen · Wörter 27/30 · Lesung: Wireless US Heart rate monitoring | 18 Blood pressure monitoring SS 30 Oz Blood oxygen monitoring *This app is not a medical device. Data obtained during the us
+- fashion-sports-smartwatch-884032 · Fashion Sports Smartwatch · Wörter: blood pressure,spo2 → DRY: würde Bild 2 nach vorn holen · Wörter 25/26 · Lesung: Timeset Music control manually 24h HR Multi-sport monitoring Reject call Blood pressure © MON AM Notifications Fitness tracker 40 07645 0323 Keal 05.03 KM Sp02 
+- smartwatch-p20-mit-gesundheitsfunktionen-587264 · Smartwatch P20 mit Gesundheitsfunktionen · Wörter: blood pressure → DRY: würde Bild 7 nach vorn holen · Wörter 22/29 · Lesung: Air pump Multi-sports mode pressure Burn calories Support Multi-sports modes, record your time and heart rate during exercise,Calorie and other data, scientific
+- bluetooth-sport-smartwatch-mit-herzfrequenz-sp-339456 · Bluetooth Sport Smartwatch mit 1,85-Zoll-Display · Wörter: blood oxygen,blood pressure,mmhg → DRY: würde Bild 2 nach vorn holen · Wörter 16/12 · Lesung: Heart Rate 0830 08:30 08:30 120 102 90 mmHg 96% FS sep Max Min Max Min 09-130 60-86 99 96 124 78 ‘Normal Weekly trend Aerobic Weekly | | ¦ 0830 120 @ wm / Max i
+- smartwatch-fur-sport-und-gesundheitsuberwachun-917696 · Smartwatch für Sport und Alltag, 1,32-Zoll-Display · Wörter: blood pressure,blood sugar,ecg → KEIN-ERSATZ · Wörter 10/10 · Lesung: Heart rate ECG+PPG| Body Temperature Blood lipids Blood pressure Blood sugar ¦ Heart rate ECG+PPG| Body Temperature | Blood lipids Blood pressure sugar
+- smartwatch-mit-bluetooth-anruf-602700 · Smartwatch mit Bluetooth-Anruf · Wörter: blood glucose,uric acid → DRY: würde Bild 6 nach vorn holen · Wörter 3/11 · Lesung: Your wrist-based health assistan One-click mini-health checkup Physiotherapy-assisted sleep 0349 / Blood glucose and uric acid monitoring 30 ¦ Your wrist-based 
+- gps-halsband-fur-haustiere-628200 · Bluetooth-Tracker-Halsband für Katzen und Welpen (ohne GPS) · Wörter: medical grade → DRY: würde Bild 2 nach vorn holen · Wörter 0/62 · Lesung: Anti-asphyxiation safety buckle Easy to put on and take off, light and does not squeeze the neck 01 When the collar is subjected to an external force exceeding 
+- smart-gps-halsband-fur-haustiere-544128 · Tracker für Haustiere · Apple «Wo ist?» (ohne GPS) · Wörter: medical grade → DRY: würde Bild 5 nach vorn holen · Wörter 0/52 · Lesung: -asphyxiation safety buckle Easy to put on and take off, light o1 andnot tight When the collar is subjected to an external force of more than 5KG It will automa
+
+## Ohne sauberes Ersatzbild (Betreiber-Entscheid: Bild ersetzen oder Produkt aus dem Verkauf)
+
+- outdoor-smartwatch-mit-gesundheitsfunktionen-600300 · KEIN-ERSATZ:blood oxygen,blood pressure
+- smartwatch-fur-sport-und-gesundheitsuberwachun-917696 · KEIN-ERSATZ:blood pressure,blood sugar,ecg
