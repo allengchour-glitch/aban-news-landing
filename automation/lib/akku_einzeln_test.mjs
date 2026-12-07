@@ -29,10 +29,13 @@ const GRENZ = new Map([
   ['Heating Pad Rechargeable Battery 7.4V 4000mAh Pack Hand Warmer', false],                   // Heizkissen (Gerät) in einer Akku-Kategorie
   ['Electric Hand Warmer Rechargeable 2000mAh Double-Sided Heating Pocket Warmer USB Reusable Winter Handwarmer Gift for Men Women', true],   // in «Batteries» einsortiert: Kategorie schlägt Name (viele Handwärmer sind zugleich Powerbanks)
   ['Heated Gloves Winter Warm Electric Heating Gloves 3.7V 2200mAh Rechargeable Lithium Battery Touchscreen Skiing Cycling Waterproof', true],   // dito
-  ['LP-E8', false],                                                                              // nackter Kameraakku-Code OHNE Kategorie: kein Signal im Namen → frei (mit Kategorie «Batteries» gesperrt)
+  ['LP-E8|', false],                                                                              // nackter Kameraakku-Code OHNE Kategorie: kein Signal im Namen → frei (mit Kategorie «Batteries» gesperrt)
+  ['CR123A', true],                                                                              // wie 24.11. entschieden: CR123A (1,5 g Lithium, RCR123A wiederaufladbar) ist ein Zellcode → gesperrt
+  ['CR123A 3V Lithium Battery for Camera Flashlight Alarm 4 Pcs', true],                        // dito
   ['Aspirateur à main sans fil batterie rechargeable 120W', true],                              // fremdsprachiger Gerätetext mit Batteriewort als Kopf: gesperrt (kostet nur einen seltenen Artikel)
 ]);
-const ALLE = [...orig.FAELLE.map(([n, c, s]) => [n, c, s, 'Kern']), ...GROSS.map(([n, c, s, q]) => [n, c, GRENZ.has(n) ? GRENZ.get(n) : s, q])];
+const gz = (n, c, s) => (GRENZ.has(n + '|' + c) ? GRENZ.get(n + '|' + c) : GRENZ.has(n) ? GRENZ.get(n) : s);   // Schlüssel «Name|Kategorie» gilt nur für diese Kategorie, «Name» für alle
+const ALLE = [...orig.FAELLE.map(([n, c, s]) => [n, c, s, 'Kern']), ...GROSS.map(([n, c, s, q]) => [n, c, gz(n, c, s), q])];
 
 const MUTANTEN = [
   ["NORM: Akzente (Batería)", ".normalize('NFD')", ""],
@@ -55,7 +58,7 @@ const MUTANTEN = [
   ["MIT: included", "const MIT = /\\b(?:with|w\\/|includ\\w*)\\b", "const MIT = /\\b(?:with|w\\/|includX\\w*)\\b"],
   ["MIT: not included ist kein Gerät", "(?<!not\\s(?:includ\\w*))", ""],
   ["MIT: «with 2 Batteries» ist kein Gerät", "(?!\\s*(?:\\d+|one|two|three|four|five|six|pair)\\s*(?:x|pcs?|pieces?|packs?)?\\s+(?:[a-z0-9-]+\\s+){0,3}batter)(?<!not", "(?<!not"],
-  ["MIT: built-in", "|\\b(?:built[\\s-]?in|powered|operated)\\b[^,.;]{0,30}", "|\\b(?:builtX[\\s-]?in|poweredX|operatedX)\\b[^,.;]{0,30}"],
+  ["MIT: built-in", "|\\b(?:built[\\s-]?in|powered|operated)\\b(?:[^,.;]|(?<=\\d)\\.(?=\\d)){0,30}", "|\\b(?:builtX[\\s-]?in|poweredX|operatedX)\\b(?:[^,.;]|(?<=\\d)\\.(?=\\d)){0,30}"],
   ["MIT: Battery Management (with)", "checker))|\\b(?:built[\\s-]?in|powered", "checkerX))|\\b(?:built[\\s-]?in|powered"],
   ["MIT: Battery Management (built-in)", "checker))|\\bbatter(?:y|ies)[\\s-]+(?:powered", "checkerX))|\\bbatter(?:y|ies)[\\s-]+(?:powered"],
   ["MIT: battery powered", "|\\bbatter(?:y|ies)[\\s-]+(?:powered|operated|driven)\\b/i;", "|\\bbatter(?:y|ies)[\\s-]+(?:poweredX|operatedX|drivenX)\\b/i;"],
@@ -100,11 +103,11 @@ const MUTANTEN = [
   ["Vorspann: Zubehör-/Besitzer-Wort im Vorspann (Tool, Cart, Controller)", "if (t.length > 4) return false;", "if (t.length > 4 || t.some((w) => BATT_KOPF.test(w) || ZUBEHOER.has(w))) return false;"],
   ["Vorspann «Compatible <Marke> …» ohne with/for", "nm = nm.replace(/^(?:compatible|suitable|applicable)\\s+(?=\\S)/i, '');", ""],
   ["Akku vorn: «Built-in» davor ist ein Gerät", "if (z.alle.slice(0, bi).some((t) => /^built-?in$/.test(t))) return false;", ""],
-  ["S2: langer Gerätetext (≥ 5 Fremdwörter)", ".length >= 5 && !vorBatt.some((t) => ERSATZ.has(t))) return true;", ".length >= 5000 && !vorBatt.some((t) => ERSATZ.has(t))) return true;"],
+  ["S2: Gerätetext (≥ 4 Fremdwörter)", ".length >= 4 && !vorBatt.some((t) => ERSATZ.has(t))) return true;", ".length >= 5000 && !vorBatt.some((t) => ERSATZ.has(t))) return true;"],
   ["S2: langer Gerätetext, aber nicht bei Ersatz-Wort", "&& !vorBatt.some((t) => ERSATZ.has(t))) return true;", ") return true;"],
   ["Block vor Batteriewort: Modellnummern sind durchlässig", "|| istSpec(davor[a - 1]) || ERSATZ.has(davor[a - 1])", "|| ERSATZ.has(davor[a - 1])"],
   ["Block vor Batteriewort: Ersatz-Wort ist durchlässig", "|| istSpec(davor[a - 1]) || ERSATZ.has(davor[a - 1])", "|| istSpec(davor[a - 1])"],
-  ["NORM: Zahl direkt vor dem Batteriewort (26650Battery)", ".replace(/(\\d(?:mah|ah|wh|kwh|v)?)(?=(?:batter|akku|accu|cell)[a-z]*)/gi, '$1 ')", ""],
+  ["NORM: Zahl direkt vor dem Batteriewort (26650Battery)", ".replace(/(\\d(?:mah|ah|wh|kwh|v)?)(?=(?:batter|akku|accu|cell|power\\s?bank|rechargeable|lithium|li-?ion|lipo|coin|button|charger|holder|case|box|adapter|adaptor|tester|cable|dock|bag|cover|strap)[a-z]*)/gi, '$1 ')", ""],
   ["NORM: Spannung direkt vor Kapazität (3.7V5000mAh)", ".replace(/(\\d)(v)(?=\\d)/gi, '$1$2 ')", ""],
   ["NORM: Kapazität direkt vor Zahl (5000mAh3.7V)", ".replace(/(\\d\\s*(?:mah|ah|wh|kwh))(?=\\d)/gi, '$1 ')", ""],
   ["NORM: «Protected PCB» ist Zellmerkmal", ".replace(/\\bprotected\\s+(?:pcb|pcm|bms)\\b/gi, 'protected')", ""],
@@ -113,6 +116,22 @@ const MUTANTEN = [
   ["Stromquelle: verneinte Teile («Power Bank Not Included») zählen nicht", ".filter((t, k) => k === 0 || !/\\b(?:not|no|without|excluding|excluded|excludes)\\b/i.test(t))", ""],
   ["Kategorie-Weg: Name nur aus Codes/Angaben", " || z.alle.every(istQual) ? 'kategorie' : null;", " ? 'kategorie' : null;"],
   ["NORM: Kameraakku-Typ (EN-EL15) bleibt ein Code", "CODE1.test(x) ? x : ", ""],
+  ["Kategorie: bis zu zwei Wörter vor «Batteries» (Mobile Phone Batteries)", "(?:[\\w&-]+\\s+){0,2}(?:batteries|battery packs?|power banks?)", "(?:[\\w&-]+\\s+)?(?:batteries|battery packs?|power banks?)"],
+  ["NORM: Kameraakku-Typ mit längerem Suffix (EB-BG950ABE)", "/^[a-z]{1,4}-[a-z]{0,4}\\d+[a-z0-9]{0,6}$/i", "/^[a-z]{1,3}-[a-z]{0,3}\\d+[a-z]{0,2}$/i"],
+  ["Stromquelle: Jump-Starter auch ohne mAh", "/\\bjump\\s+starters?\\b/i", "/\\bjump\\s+starter\\b.*\\d\\s*mah\\b/i"],
+  ["Stromquelle: Energiespeicher mit Ah", "/\\benergy\\s+storage\\b.*\\d\\s*(?:ah|wh|kwh)\\b|", "/\\benergy\\s+storage\\b.*\\d\\s*(?:wh|kwh)\\b|"],
+  ["Stromquelle-Zubehör: Klemmen/Kabel-Wörter", "new Set(['clamp', 'clamps', 'jumper', 'jumpers', 'leads', 'cable', 'cables',", "new Set(['cable', 'cables',"],
+  ["Mobile Power Supply: Zubehör-Kopf ohne Leistung ist frei", "(MOBILE_POWER.test(nm) && !(ACC_QUELLE.has(h) && !/\\b\\d{3,}\\s*(?:w|wh|kwh|mah|ah)\\b/i.test(nm)))", "MOBILE_POWER.test(nm)"],
+  ["Mobile Power Supply: Leistung im Namen macht es zur Stromquelle", "&& !/\\b\\d{3,}\\s*(?:w|wh|kwh|mah|ah)\\b/i.test(nm)))", "))"],
+  ["Vorspann: Preis/Angebot-Wörter", "const PROMO = new Set(['price', 'prices', 'deal', 'deals', 'clearance', 'stock', 'direct', 'coupon', 'arrival', 'arrivals', 'launch', 'promo', 'hot',", "const PROMO = new Set(['hot',"],
+  ["Nicht-Lithium: Typcodes 6F22/LR6/R03", "|6f22|6lr61|lr6|lr03|lr14|lr20|r6p|r03|r14|r20|", "|"],
+  ["MIT: Dezimalpunkt in der Lücke (with 3.7V … Battery)", "(?<!not\\s(?:includ\\w*))(?:[^,.;]|(?<=\\d)\\.(?=\\d)){0,30}", "(?<!not\\s(?:includ\\w*))[^,.;]{0,30}"],
+  ["MIT: Dezimalpunkt in der Lücke (built-in 3.7V … Battery)", "\\b(?:built[\\s-]?in|powered|operated)\\b(?:[^,.;]|(?<=\\d)\\.(?=\\d)){0,30}", "\\b(?:built[\\s-]?in|powered|operated)\\b[^,.;]{0,30}"],
+  ["Name nur aus Chemie/Typcode (ML1220, LIR2450)", "  if (!h && (LI.test(nm) || /\\b(?:ml|vl)[\\s-]?\\d{3,4}\\b/i.test(nm))) return 'leer';", ""],
+  ["NORM: Zahl direkt vor «Powerbank»", "|power\\s?bank|rechargeable|", "|powerXbank|rechargeable|"],
+  ["NORM: Zahl direkt vor Zubehör-Wort (18650Charger)", "|charger|holder|case|box|adapter|adaptor|tester|cable|dock|bag|cover|strap)", "|chargerX|holderX|caseX|boxX|adapterX|adaptorX|testerX|cableX|dockX|bagX|coverX|strapX)"],
+  ["NORM: Zahl direkt vor Chemie-Wort (2032Rechargeable)", "|rechargeable|lithium|li-?ion|lipo|coin|button|", "|rechargeableX|lithiumX|li-?ionX|lipoX|coinX|buttonX|"],
+  ["NORM: Spannung direkt vor Zellcode (3.6VLIR2032)", ".replace(/(\\dv)(?=(?:lir|ml|vl|cr|br)\\d)/gi, '$1 ')", ""],
   ["Stromquelle: Kapazität hinter with/for zählt", "const qm = QUELLE.map((r) => r.exec(segK)).find(Boolean);", "const qm = QUELLE.map((r) => r.exec(z.seg)).find(Boolean);"],
   ["Vorspann: nur Marke/Werbung/Menge", "if (!t.every((w) => istSpec(w) || istTail(w) || PROMO.has(w) || IMMER_AKKU.has(w) || ERSATZ.has(w))) return false;", ""],
   ["Vorspann: dahinter steckt der Akku", "return u.some((w) => BATT_KOPF.test(w)) || ZELLCODE.test(b) || KAPAZITAET.test(b);", "return true;"],
@@ -153,19 +172,19 @@ const MUTANTEN = [
   ["Quelle: Power Pack/Source/Supply", "/\\bpower\\s+(?:pack|source|supply)\\b", "/\\bpowerX\\s+(?:pack|source|supply)\\b"],
   ["Quelle: Charging/Energy Bank", "/\\b(?:charging|energy|backup)\\s+bank\\b/i,", "/\\b(?:chargingX|energyX|backupX)\\s+bank\\b/i,"],
   ["Quelle: Solar Generator", "/\\bsolar\\s+generator\\b/i,", "/\\bsolarX\\s+generator\\b/i,"],
-  ["Quelle: Jump Starter", "/\\bjump\\s+starter\\b", "/\\bjumpX\\s+starter\\b"],
+  ["Quelle: Jump Starter", "/\\bjump\\s+starters?\\b/i", "/\\bjumpX\\s+starters?\\b/i"],
   ["Quelle: USV", "/\\bups\\b.*\\d\\s*mah\\b/i,", "/\\bupsX\\b.*\\d\\s*mah\\b/i,"],
   ["Quelle: Charging Treasure", "/\\bcharging\\s+treasure\\b/i,", "/\\bchargingX\\s+treasure\\b/i,"],
   ["Quelle: Portable Charger mit Kapazität", "/\\bportable\\s+(?:power|charger)\\b", "/\\bportableX\\s+(?:power|charger)\\b"],
-  ["Quelle: Energy Storage kWh", "/\\benergy\\s+storage\\b.*\\d\\s*(?:wh|kwh)\\b", "/\\benergyX\\s+storage\\b.*\\d\\s*(?:wh|kwh)\\b"],
+  ["Quelle: Energy Storage kWh", "/\\benergy\\s+storage\\b.*\\d\\s*(?:ah|wh|kwh)\\b", "/\\benergyX\\s+storage\\b.*\\d\\s*(?:ah|wh|kwh)\\b"],
   ["Quelle: Steckdosenleiste/Spielzeug", "const NICHT_QUELLE = /\\b(?:desktop|hydro|science|experiment|educational|surge|strip|extension|turbine|toy)\\b", "const NICHT_QUELLE = /\\b(?:desktopX|hydroX|scienceX|experimentX|educationalX|surgeX|stripX|extensionX|turbineX|toyX)\\b"],
   ["Quelle: Zubehör-Kopf ohne Kapazität", "const zubehoer = (ACC_QUELLE.has(h) ||", "const zubehoer = (false ||"],
   ["Quelle: Zubehör hinter dem Begriff", "|| (nach.length && ACC_QUELLE.has(nach[0]))) && !KAPAZITAET.test(nm);", ") && !KAPAZITAET.test(nm);"],
   ["Quelle: Kapazität schlägt Zubehörwort", "ACC_QUELLE.has(nach[0]))) && !KAPAZITAET.test(nm);", "ACC_QUELLE.has(nach[0])));"],
-  ["Quelle: Mobile Power Supply ist Powerbank", "if (!zubehoer || MOBILE_POWER.test(nm)) return 'klasse';", "if (!zubehoer) return 'klasse';"],
+  ["Quelle: Mobile Power Supply ist Powerbank", "if (!zubehoer || (MOBILE_POWER.test(nm) && !(ACC_QUELLE.has(h) && !/\\b\\d{3,}\\s*(?:w|wh|kwh|mah|ah)\\b/i.test(nm)))) return 'klasse';", "if (!zubehoer) return 'klasse';"],
   ["Kategorie «Batteries» erkennen", "(?:batteries|battery packs?|power banks?)\\s*$/i;", "(?:batterie|battery packs?|power banks?)\\s*$/i;"],
   ["Kategorie «Battery Packs/Power Banks»", "(?:batteries|battery packs?|power banks?)\\s*$/i;", "(?:batteries)\\s*$/i;"],
-  ["Kategorie mit Präfix (Camera Batteries)", "\\s*(?:[\\w&-]+\\s+)?(?:batteries", "\\s*(?:batteries"],
+  ["Kategorie mit Präfix (Camera Batteries)", "\\s*(?:[\\w&-]+\\s+){0,2}(?:batteries", "\\s*(?:batteries"],
   ["Name fehlt + Kategorie Batteries", "if (!nm) return KAT_BATT.test(cat) ? 'kategorie' : null;", "if (!nm) return null;"],
   ["Kategorie-Weg: Nicht-Lithium", "  if (KAT_BATT.test(cat)) {\n    if (nichtLi) return null;", "  if (KAT_BATT.test(cat)) {\n    if (false) return null;"],
   ["Kategorie-Weg: Akku vorn", "if (akkuVorn(z, nm)) return 'kategorie';", ""],
