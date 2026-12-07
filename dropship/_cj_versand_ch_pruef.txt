@@ -16306,3 +16306,12 @@ sleeveless-a-linie-kleid-610100	2607221118231610700	16	9.29	ok	landeseite
 geblumtes-a-linien-stretch-kleid-mit-v-ausschn-621500	2607221106501622100	16	8.35	ok	landeseite
 personalisierbarer-geburtsstein-ring-633800	2607230215431634600	16	4.50	ok	landeseite
 universal-geruchsdichter-ablaufschlauch-624100	2607230212031626000	16	9.14	ok	landeseite
+lammfell-kissenbezug-aus-kunstfell-637500	2607230425251638200	16	8.35	ok	landeseite
+transparenter-regenschirm-mit-farbverlauf-603500	2607230356161605400	1	16.97	ok	landeseite
+bluetooth-steuermodul-635300	2607230507241636100	7	6.91	ok	landeseite
+damenkleid-mit-lotusarmeln-613900	2607230424141614500	16	6.96	ok	landeseite
+jeanskleid-im-hepburn-stil-604700	2607230410261605300	16	13.03	ok	landeseite
+armelloses-abendkleid-mit-blumenprint-634000	2607230357301634700	16	11.00	ok	landeseite
+damen-langarm-kleid-mit-metallic-streifen-638600	2607230356311639400	16	8.35	ok	landeseite
+beiges-u-boot-ausschnitt-maxi-kleid-635100	2607230338461635800	16	12.10	ok	landeseite
+elegantes-plisseekleid-mit-tiefem-v-ausschnitt-629600	2607230336371620500	16	11.64	ok	landeseite
