@@ -16960,3 +16960,13 @@ abnehmbarer-neunreihen-kamm-614400	2607251300521615000	16	6.47	ok	landeseite
 kapuzen-sweatshirt-mit-stickerei-611600	2607251347331612200	16	11.64	ok	landeseite
 atmungsaktives-sitzkissen-aus-memory-schaum-634000	2607250954561634700	16	11.64	ok	landeseite
 kapuzen-sweatshirt-aus-frottee-mit-reissversch-632300	2607030341291633000	16	11.64	ok	landeseite
+aromatherapie-diffusor-aus-keramik-633100	2607250935551633700	16	14.75	ok	landeseite
+marmor-weihrauchhalter-mit-kupfereinsatz-636900	2607250932191637500	16	16.09	ok	landeseite
+3-in-1-saugroboter-fur-alle-boden-630200	2607250816311631300	3	35.46	ok	landeseite
+3-in-1-mini-wachswarmer-fur-haarentfernung-633600	2607250713551634400	3	17.04	ok	landeseite
+kontrastfarbener-strickpullover-mit-kordelzug-611400	2607251438431612300	16	11.31	ok	landeseite
+v-ausschnitt-strickpullover-fur-damen-615400	2607251408411616100	16	11.64	ok	landeseite
+pullover-sweater-mit-taschen-lassig-stilvoll-611700	2607251406311612800	16	11.31	ok	landeseite
+rollkragen-strickpullover-fur-damen-602200	2607251352421602900	16	11.64	ok	landeseite
+strickpullover-mit-schmetterlingsmuster-632300	2607251338551633000	16	9.62	ok	landeseite
+uv-schutz-sommerkleid-fur-damen-635700	2607260051591636600	16	14.22	ok	landeseite
