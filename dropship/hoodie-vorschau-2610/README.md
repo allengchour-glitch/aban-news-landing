@@ -1,4 +1,4 @@
-# Hoodie-Druckvorschau mit Gemini (Tanja Keller / Wikingsbrothers, 26.10.2026)
+# Hoodie-Druckvorschau mit Gemini (Kundin / Wikingsbrothers, 26.10.2026)
 
 Rezept für «echte Fotos statt Skizze». Die Skripte sind Referenz (feste Pfade nach /tmp und ins Scratchpad, KEINE Kundendaten im Repo: Kundenvorlage, Logo und Bögen liegen nur ausserhalb).
 

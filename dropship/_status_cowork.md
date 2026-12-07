@@ -33,7 +33,7 @@ Four payout requests were confirmed by your system. None was ever paid:
 I have sent five emails to customers@bigbuy.eu since 7 September. The only replies were the automated message asking me to open a ticket. This is that ticket.
 
 Please:
-1. Pay out EUR 1,000.00 to the corrected IBAN on record (21 characters, Valiant Bank AG, Bern, account holder Allen Chour). The bank details are already stored on the request of 8 September, 20:12 UTC.
+1. Pay out EUR 1,000.00 to the corrected IBAN on record (21 characters, [entfernt 06.12.2026]). The bank details are already stored on the request of 8 September, 20:12 UTC.
 2. Confirm in writing what happened to the requests of 15 July and 16 August - returned to the wallet, still pending, or paid to another account.
 3. Explain record 18138523 (Ingreso en monedero, EUR 1,000, 07/07/2026, Pendiente de pago). I have not cancelled it and will not cancel it without your explanation.
 4. My subscription ended on 15 September 2026. Please confirm in writing that the wallet balance is unaffected by the account closure, and how it will be paid out now.
