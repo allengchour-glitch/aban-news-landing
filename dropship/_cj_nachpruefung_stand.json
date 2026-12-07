@@ -1,11 +1,11 @@
 {
-"a_gesamt": 855,
-"a_offen": 0,
-"a_voll": "2026-12-07T02:37:12Z",
-"b_abgedeckt": 5914,
+"a_gesamt": 870,
+"a_offen": 30,
+"a_voll": "2026-12-07T02:38:54Z",
+"b_abgedeckt": 5932,
 "cj_aktiv": 55868,
 "eimer": "",
-"stand": "2026-12-07T02:37:12Z",
+"stand": "2026-12-07T02:43:56Z",
 "tag": "2026-12-07",
-"ziel": 1155
+"ziel": 1170
 }
