@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 23:20 UTC",
+ "stand": "07.12.2026 23:50 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -83,7 +83,7 @@
        "text": "Betreff: Ticket 982485 – Anmeldebestätigung Ausgleichskasse\n\nGuten Tag, wie von Ihnen am 30.11. empfohlen, sende ich Ihnen die Anmeldebestätigung der Ausgleichskasse des Kantons Bern (Anhang). Bitte weisen Sie mir die UID zu. Freundliche Grüsse [Name]"
       }
      ],
-     "danach": "Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf die Antwort der Kasse; Erinnerungen 02.01.2027 (Belege-Mappe bauen) und 25.01.2027 (Januar-Aufstellung, Versand bis Fr 29.01.); Werkzeug tools/ak_bern_aufstellung.py (Excel nie ins Repo); Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID»."
+     "danach": "Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf die Antwort der Kasse; Erinnerungen 02.01.2027 (Belege-Mappe bauen) und 25.01.2027 (Januar-Aufstellung, Versand bis Fr 29.01.); Werkzeug tools/ak_bern_aufstellung.py (Excel nie ins Repo); Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID». Pinterest-Werbung wartet auf diese UID (das Anzeigenkonto verlangt sie)."
     }
    ]
   },
@@ -154,6 +154,24 @@
       }
      ],
      "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
+    },
+    {
+     "id": "microsoft_begruendung",
+     "titel": "Microsoft: Begründungstext (nur falls das Formular danach fragt)",
+     "warum": "Microsoft zeigt ein rotes Banner und das Formular «Überprüfung der Finanzdienstleistungen im Vereinigten Königreich» (UK FCA). Das gilt für Werber mit Finanzprodukten, nicht für einen Schweizer Onlineshop; unsere Anzeigen laufen in der Schweiz (gemessen 07.12.). Verlangt Microsoft trotzdem eine Begründung, ist dieser Text wahr und reicht.",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "schritte": [
+      "Nur wenn Microsoft ein Textfeld für die Begründung oder Unternehmensbeschreibung zeigt: den Text unten einfügen und absenden.",
+      "Verlangt das Formular eine FCA-Nummer oder Dokumente: aufhören und im Chat «FCA-Nummer verlangt» schreiben. Nichts erfinden."
+     ],
+     "einfuege": [
+      {
+       "label": "Zum Einfügen (englisch)",
+       "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
+      }
+     ],
+     "danach": "Sitzung: misst am Sa 12.12. und Sa 19.12. die Microsoft-Kampagne (Einblendungen, Klicks, Warenkörbe) und liest den Kontostatus auf neue Meldungen."
     }
    ]
   },
@@ -209,11 +227,13 @@
      "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber.",
      "liste": [
       "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
-      "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Nie** das Formular «Überprüfung der Finanzdienstleistungen im Vereinigten Königreich» (UK FCA) ausfüllen: das ist für Werber mit Finanzprodukten, nicht für uns (Falschangaben gefährden das Konto).",
+      "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
       "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
       "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt. Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
       "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
-      "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen."
+      "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
+      "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
+      "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen."
      ]
     }
    ]
