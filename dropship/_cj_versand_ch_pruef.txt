@@ -15163,3 +15163,12 @@ langer-tankrock-605400	2607151019391606100	16	7.43	ok	landeseite
 mini-drohne-mit-4k-kamera-034304	1552488037265977344	7	13.45	ok	landeseite
 warmes-halbhochausschn-strickkleid-629400	2607151016011620100	16	13.03	ok	landeseite
 baby-laufschuhe-605400	2412061154531605600	16	9.29	ok	landeseite
+elegantes-schlankheitskleid-mit-langarm-609900	2607151012011600600	16	8.17	ok	landeseite
+propeller-schutzring-anti-kollision-fur-royal-474176	1520002812229464064	16	8.73	ok	landeseite
+kleines-a-linien-kleid-mit-buchstabenmuster-611600	2607150956031612400	16	8.92	ok	landeseite
+weiche-indoor-schuhe-fur-kleinkinder-601100	2411280847341601300	16	11.80	ok	landeseite
+8k-drohne-fur-profi-aufnahmen-880960	1519975296378875904	7	22.17	ok	landeseite
+tiedye-kleid-mit-lockerem-sitz-612400	2607150936131613000	16	10.09	ok	landeseite
+su-e-lauflernschuhe-fur-babys-606700	2411250618001606900	16	10.85	ok	landeseite
+kinder-kuschelschuhe-mit-anti-kick-technik-612400	2411230830091613000	16	12.10	ok	landeseite
+6-kanal-fernsteuerung-mit-3d-6g-modus-016512	1497902488341319680	7	23.29	ok	landeseite
