@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-07T09:25Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-07T10:22Z
 
-Aktive gescannt: 35 · ohne Kategorie: 35 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
+Aktive gescannt: 23 · ohne Kategorie: 23 · heute gesetzt: 1 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,5 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weibliches-lederportemonnaie-lang-und-einfach-723456 · Taschen → Luggage & Bags
-- portemonnaie-aus-kaltblutleder-burgundy-295652 · Taschen → Luggage & Bags
-- long-wallet-mit-schublade-und-zipperschloss-6c74a2 · Taschen → Luggage & Bags
-- handtasche-mit-reissverschluss-19-10-2-cm-880192 · Taschen → Luggage & Bags
-- sheepskin-kartenhalter-im-karomuster-366400 · Taschen → Luggage & Bags
+- einfarbiges-kurzarmhemd-in-army-green-623600 · Herrenmode → Apparel & Accessories > Clothing
 
