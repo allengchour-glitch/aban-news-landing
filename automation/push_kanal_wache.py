@@ -132,7 +132,6 @@ def pruefe(thema_fn=None, http_fn=None, ledger=None, jetzt=None, warte=None):
     """Die EINE Zeile. Sendet nichts. Alle Abhängigkeiten sind ersetzbar (Selbsttest): Thema-Quelle, Netz, Ledger-Pfad, Uhr, Pause."""
     thema_fn = thema_fn or thema_lesen
     http_fn = http_fn or holen
-    ledger = ledger or ledger_pfad()
     jetzt = jetzt or datetime.datetime.now(datetime.timezone.utc)
     warte = warte or time.sleep
     try:
@@ -154,7 +153,7 @@ def pruefe(thema_fn=None, http_fn=None, ledger=None, jetzt=None, warte=None):
     if status != 200:
         grund = bereinigt(grund or (f"HTTP {status}" if status else "keine Antwort"), thema)
         return f"⚠️ PUSH-KANAL: ntfy.sh nicht erreichbar ({grund}, {VERSUCHE} Versuche) — Bestell-Pushes kommen so nicht an"
-    neueste, zukunft = letzte_zustellung(ledger, jetzt)
+    neueste, zukunft = letzte_zustellung(ledger or ledger_pfad(), jetzt)
     if neueste is None:
         teil = "letzte Zustellung noch keine"
     else:
@@ -276,12 +275,13 @@ KOEDER_QUELLE = '''
 def melde(*a, **k):
     pass
 
-def lauf(o, sa, cust, text):
+def lauf(o, sa, cust, text, daten):
     melde("k1", "Titel", f"Bestellung {o['name']} CHF {o['betrag']}")
     melde("k2", "Titel", f"Kunde {sa.get('name')} Tel {cust['phone']}")
     bp.senden(None, f"Hallo {o['shippingAddress']['name']}", "x")
     senden("k4", "Titel", text)
     _push("k5", "Titel", "Nur Text")
+    melde("k6", "Titel", f"Nr {daten.get('email')}")
 '''
 
 
@@ -500,15 +500,16 @@ def _pruefungen(m, tmp, e2e=False):
             and "\n" not in m.bereinigt("a\nb") and len(m.bereinigt("x" * 500)) <= 60 and m.bereinigt(None) == "")
         # ── Inventar-Scanner (Köder-Quelle)
         st = m.aufrufstellen(KOEDER_QUELLE)
-        chk("Inventar: 5 Aufrufstellen (melde, melde, bp.senden, senden, _push), die Funktionsdefinition zählt nicht", [s["name"] for s in st] == ["melde", "melde", "senden", "senden", "_push"])
+        chk("Inventar: 6 Aufrufstellen (melde, melde, bp.senden, senden, _push, melde), die Funktionsdefinition zählt nicht", [s["name"] for s in st] == ["melde", "melde", "senden", "senden", "_push", "melde"])
         chk("Inventar: Köder mit Kundenname/Telefon schlägt an (sa, cust, phone)", st and st[1]["person"] == ["cust", "phone", "sa"])
         chk("Inventar: Köder über Lieferadresse (bp.senden) schlägt an", len(st) > 2 and st[2]["person"] == ["shippingaddress"])
-        chk("Inventar: saubere Aufrufe (Bestellnummer, Betrag, Nur Text) schlagen NICHT an", len(st) == 5 and st[0]["person"] == [] and st[4]["person"] == [])
-        chk("Inventar: Text als Variable ist «nicht auflösbar», f-Strings nicht", len(st) == 5 and [s["unaufloesbar"] for s in st] == [False, False, False, True, False])
+        chk("Inventar: Köder über .get('email') auf fremdem Wörterbuch schlägt an", len(st) == 6 and st[5]["person"] == ["email"])
+        chk("Inventar: saubere Aufrufe (Bestellnummer, Betrag, Nur Text) schlagen NICHT an", len(st) == 6 and st[0]["person"] == [] and st[4]["person"] == [] and st[3]["person"] == [])
+        chk("Inventar: Text als Variable ist «nicht auflösbar», f-Strings nicht", len(st) == 6 and [s["unaufloesbar"] for s in st] == [False, False, False, True, False, False])
         puf = io.StringIO()
         kp = datei("koeder_aufrufer.py", KOEDER_QUELLE)
         rc_inv = m.inventar([kp], out=puf)
-        chk("Inventar: Exit 3 bei Personen-Platzhalter, Zählzeile stimmt", rc_inv == 3 and "FUNDSTELLEN: 5 in 1 Dateien · Personen-Platzhalter: 2 · Text nicht statisch auflösbar: 1" in puf.getvalue())
+        chk("Inventar: Exit 3 bei Personen-Platzhalter, Zählzeile stimmt", rc_inv == 3 and "FUNDSTELLEN: 6 in 1 Dateien · Personen-Platzhalter: 3 · Text nicht statisch auflösbar: 1" in puf.getvalue())
         puf = io.StringIO()
         rc_inv = m.inventar([os.path.join(tmp, "fehlt.py")], out=puf)
         chk("Inventar: fehlende Datei → «NICHT LESBAR», Exit 2", rc_inv == 2 and "NICHT LESBAR" in puf.getvalue())
@@ -570,7 +571,7 @@ MUTANTEN = [
     ("sendet (POST statt GET)", "headers={\"User-Agent\": \"luxestyle-push-kanal-wache\"}, method=\"GET\")", "headers={\"User-Agent\": \"luxestyle-push-kanal-wache\"}, data=b\"x\", method=\"POST\")"),
     ("ruft senden() auf", "    if not thema:\n        return ZEILE_KEIN_THEMA\n", "    import betreiber_push as _b\n    _b.senden(\"x\", \"t\", \"t\")\n    if not thema:\n        return ZEILE_KEIN_THEMA\n"),
     ("Themen-Quelle fest verdrahtet", "    return betreiber_push.thema()\n", "    return \"FESTES-THEMA\"\n"),
-    ("schreibt ins Ledger", "    neueste, zukunft = letzte_zustellung(ledger, jetzt)\n", "    open(ledger, \"a\").write(\"x\\t2026-12-07T00:00Z\\n\")\n    neueste, zukunft = letzte_zustellung(ledger, jetzt)\n"),
+    ("schreibt ins Ledger", "    neueste, zukunft = letzte_zustellung(ledger or ledger_pfad(), jetzt)\n", "    open(ledger or ledger_pfad(), \"a\").write(\"x\\t2026-12-07T00:00Z\\n\")\n    neueste, zukunft = letzte_zustellung(ledger or ledger_pfad(), jetzt)\n"),
     ("Netz-Ausnahme nicht abgefangen", "        except Exception as e:\n            status, grund = None, type(e).__name__\n", "        except KeyError as e:\n            status, grund = None, type(e).__name__\n"),
     ("Themen-Quelle-Ausnahme nicht abgefangen", "    except Exception as e:\n        return f\"⚠️ PUSH-KANAL: unklar (Themen-Quelle", "    except KeyError as e:\n        return f\"⚠️ PUSH-KANAL: unklar (Themen-Quelle"),
     ("Fehlertext statt Klassenname (Leck im unklar-Satz)", "nicht lesbar: {type(e).__name__})", "nicht lesbar: {e})"),
@@ -583,6 +584,14 @@ MUTANTEN = [
     ("bereinigt() kürzt nicht", "    return t[:GRUND_MAX]\n", "    return t\n"),
     ("holen() gibt den Fehlertext statt des Klassennamens aus", "        return None, f\"URLError/{type(e.reason).__name__}\"\n", "        return None, f\"URLError/{e.reason}\"\n"),
     ("Standard-Ledger ist ein zweites, falsch getipptes", "    return betreiber_push.LEDGER\n", "    return os.path.join(REPO, \"dropship\", \"_push_ledger.txt\")\n"),
+    ("Ziel-URL zeigt auf ein Unterthema", "NTFY_URL = \"https://ntfy.sh/\"\n", "NTFY_URL = \"https://ntfy.sh/health\"\n"),
+    ("fehlendes Ledger lässt den Wächter abstürzen", "    except OSError:\n        return None, 0\n", "    except KeyError:\n        return None, 0\n"),
+    ("Ledger mit Binärmüll lässt den Wächter abstürzen (errors=replace weg)", "with open(pfad, encoding=\"utf-8\", errors=\"replace\") as f:", "with open(pfad, encoding=\"utf-8\") as f:"),
+    ("ungültiges Datum (Monat 13) lässt den Wächter abstürzen", "                except ValueError:\n                    continue\n", "                except KeyError:\n                    continue\n"),
+    ("«vor 1 Tag» steht immer im Plural", "{'Tag' if tage == 1 else 'Tagen'}", "{'Tagen'}"),
+    ("Inventar: Text als Variable gilt als auflösbar", "\"unaufloesbar\": isinstance(text, (ast.Name, ast.Call, ast.Attribute, ast.Subscript)),", "\"unaufloesbar\": False,"),
+    ("Inventar: Schlüssel in obj['key'] nicht gelesen", "        elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):\n            t.add(n.slice.value.lower())\n", ""),
+    ("Inventar: .get('key') nicht gelesen", "        elif (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == \"get\" and n.args\n              and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str)):\n            t.add(n.args[0].value.lower())\n", ""),
     ("Inventar: Personen-Erkennung aus", "person = sorted(set().union(*(_tokens(a) for a in args)) & PERSON_TOKENS) if args else []", "person = []"),
     ("Inventar: Aufrufe über Attribute (bp.senden) nicht gezählt", "    if isinstance(f, ast.Attribute):\n        return f.attr\n", "    if isinstance(f, ast.Attribute):\n        return None\n"),
     ("Inventar: _push nicht gezählt", "SENDE_NAMEN = (\"melde\", \"_push\", \"senden\")", "SENDE_NAMEN = (\"melde\", \"senden\")"),

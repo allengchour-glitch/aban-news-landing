@@ -19,20 +19,15 @@ Auswertungsarten (Spalte «art»):
   exit     Exit 0 = ok, alles andere ⚠️
   puppen   Exit 0 = ok, 1 = «nur die Kollektion hinkt» (ok, Smart-Kollektionen brauchen Minuten), 2 = ⚠️
   zeile    die Ausgabe trägt «<NAME>: ok» und weder ⚠️ noch «unklar»
-  info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 (Fehler, Schreibfehler des Verlaufs, unplausible Messung: Exit 1 und letzte Zeile «⚠️ TEMPO: Messung unplausibel …»)
-           ODER wenn die Ausgabe — in IRGENDEINER Zeile, hinter ihr steht bei VERLAUF_SCHREIBEN=1 noch die Quittung «Verlauf: …» — eine Zeile mit «⚠️ TEMPO» trägt
-           (uhren_specs_vorn.py: zu langsam, kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
+  info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 ODER wenn die Ausgabe eine Zeile mit «⚠️ TEMPO» trägt (uhren_specs_vorn.py: zu langsam,
+           kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
-import ast
-import contextlib
-import io
 import os
 import re
 import subprocess
 import sys
-import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE = "/opt/node22/bin/node"
@@ -68,7 +63,9 @@ def letzte_zeile(out, n=170):
 
 
 def bewerte(name, art, rc, out):
-    """(ok, text) — rein, ohne Prozess. ok False = ⚠️."""
+    """(ok, text) — rein, ohne Prozess. ok False = ⚠️.
+    Art «info» (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 (Fehler, Schreibfehler des Verlaufs, unplausible Messung: Exit 1, letzte Zeile «⚠️ TEMPO: Messung unplausibel …») ODER wenn IRGENDEINE Zeile «⚠️ TEMPO» trägt
+    (bei VERLAUF_SCHREIBEN=1 steht hinter der Warnzeile noch die Quittung «Verlauf: …»: nicht nur die letzte Zeile prüfen). ✅: die Zahl und, falls vorhanden, die «Tempo:»-Zeile."""
     if rc is None:
         return False, "Zeitüberschreitung"
     if art == "exit":
@@ -146,6 +143,9 @@ def _lade_uhren_modul():
 
 
 def selbsttest():
+    import contextlib
+    import io
+    import tempfile
     fehler = []
     zaehler = [0]
 
@@ -324,6 +324,7 @@ def _bereiche(quelle):
     """Für die Mutationsprobe: (gesperrt, funktionen) — beides Zeichenbereiche [von, bis) im Quelltext.
     gesperrt: selbsttest(), mutation() und MUTATIONEN. Dort stehen die erwarteten Texte und die Muster selbst; ein Treffer dort wäre «ich habe den Test selbst kaputt gemacht», kein Mutant.
     funktionen: alle Funktionen der obersten Ebene (Name → Bereich), damit jeder Mutant Zeile und Funktion nennt und ein Ziel-Feld prüfbar ist."""
+    import ast
     anfang, summe = [], 0
     for z in quelle.split("\n"):
         anfang.append(summe)
@@ -353,6 +354,7 @@ def mutation():
     if "\r" in basis:
         print("MUTATIONSPROBE ROT: der Quelltext enthält CR-Zeilenenden — die Zeilen- und Bereichsrechnung wäre verschoben, kein Mutant wird gezählt")
         return 1
+    import tempfile
     gesperrt, funktionen = _bereiche(basis)
     erkannt, ueber = 0, []
 

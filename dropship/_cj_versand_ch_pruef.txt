@@ -16049,3 +16049,8 @@ retro-sweater-639000	2607210911101639600	16	11.61	ok	landeseite
 led-spotlight-610300	2607210901201611400	7	9.55	ok	landeseite
 solar-gartenlichterkette-635200	2607210947131635800	7	8.28	ok	landeseite
 rundhalsausschnitt-kleid-618300	2607220052061610000	16	9.63	ok	landeseite
+polo-shirt-mit-digitaldruck-622800	2607210938211623800	16	7.28	ok	landeseite
+herren-langarmshirt-slim-fit-casual-633200	2607211757101633900	16	9.10	ok	landeseite
+schmuckring-mit-totenkopf-616100	2607211150381616800	16	5.12	ok	landeseite
+vintager-ring-639400	2607211122511630100	16	4.50	ok	landeseite
+samtkleid-mit-schleife-und-hohem-kragen-635700	2607220139231636400	16	11.64	ok	landeseite

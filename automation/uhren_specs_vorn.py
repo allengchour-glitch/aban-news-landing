@@ -554,6 +554,9 @@ def selbsttest():
     ok(t["status"] == "im_plan" and t["pro_tag"] == 10.0 and t["noetig_pro_tag"] == 9.0, f"tempo (i) 7-Tage-Fenster: Messpunkt ist 03.12. (7 Tage, (760−690)/7 = 10/Tag); der 8 Tage alte und der jüngere zählen nicht ({t['pro_tag']})")
     ok(T(list(reversed(VF)), 690, "2026-12-10") == t, "tempo (i) unabhängig von der Reihenfolge der Einträge")
     ok(T(V6 + [("2026-12-10", 1000, 999)], 680, "2026-12-10") == T(V6, 680, "2026-12-10"), "tempo (i) ein zusätzlicher Eintrag von heute ändert nichts (heute gilt der frische Wert)")
+    # Die Zahlen des Prüfberichts (3 Uhren, davon 2 ohne Block; Verlauf 06.12. gesamt 10, ohne 8; heute 07.12.): EIGENE Handrechnung — ohne 2 − 60 % von 3 (1.8) = 0.2 zu viel; 13 Resttage → 0.0154 = «0.02»/Tag;
+    # 8 → 2 ohne Block in 1 Tag = 6/Tag; 0.2 / 6 → aufgerundet 1 Tag → 08.12. (tempo() braucht gesamt NICHT aus dem Verlauf: die 10 dort hat nur die Plausibilitätsprüfung im Blick, und die schlägt hier an — siehe unten)
+    ok(tempo([("2026-12-06", 10, 8)], 3, 2, "2026-12-07")["text"] == "Tempo: −6/Tag (nötig −0.02/Tag) → Ziel 60 % voraussichtlich am 08.12. — IM PLAN", "tempo mit den Zahlen des Prüfberichts (3 Uhren, Verlauf 10/8) = «−6/Tag (nötig −0.02/Tag) … 08.12. — IM PLAN» (Handrechnung)")
     v = list(V6)
     T(v, 680, "2026-12-10")
     ok(v == V6, "tempo ändert seine Eingabe nicht")
