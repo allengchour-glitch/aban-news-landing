@@ -3900,6 +3900,17 @@ JSON
       [ "${NEUE:-0}" -gt 0 ] && { echo "$(date -u +%H:%M) ⚠️ ZWEITES GEHIRN: $NEUE neue Regelverstoesse seit der Grundlinie"; grep "NEU \[" "$ZG" | head -5; }
     fi
   fi
+  # TÄGLICHE PRÜFUNGEN (07.12.2026, Aufgaben-Wellen): die fünf Nur-lesen-Prüfmodi (Article-JSON-LD, Datenschutz-Kontaktsatz, Puppen/Kinderkanäle,
+  # Importer-Preisspanne, Uhren-Datenblatt) in EINEM Werkzeug. Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst — ohne diesen Block
+  # startete sie niemand («wer startet DICH?»). Schreibt nichts; ≈ 30 s; meldet nur Zeilen, die mit ⚠️ beginnen.
+  TP=/tmp/taegliche_pruefungen.log
+  if [ -f "$REPO/tools/taegliche_pruefungen.py" ]; then
+    if [ $(( $(date +%s) - $(stat -c %Y "$TP" 2>/dev/null || echo 0) )) -gt 86400 ]; then
+      touch "$TP"   # Anspruch VOR dem Start (Lehre 21.09.)
+      ( cd "$REPO" && timeout 900 python3 tools/taegliche_pruefungen.py > "$TP" 2>&1 )
+      grep -q "^⚠️" "$TP" && { echo "$(date -u +%H:%M) ⚠️ TÄGLICHE PRÜFUNGEN:"; grep "^⚠️" "$TP" | head -5; }
+    fi
+  fi
 
   # VERSANDAUSSAGEN-LIVE-KONTROLLE alle 3 Tage: Am 17.08. standen 4'356 Produkte WIEDER mit
   # dem alten EU/USA-Block da, obwohl sie im Ledger als erledigt geführt waren (Zombie-

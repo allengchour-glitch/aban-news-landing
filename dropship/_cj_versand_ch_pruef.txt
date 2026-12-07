@@ -15541,3 +15541,16 @@ blumen-frucht-print-bademantel-626300	2607170904111627000	16	17.82	ok	landeseite
 3d-gravity-schlafmaske-638100	2607180210591638700	16	7.80	ok	landeseite
 franzosisches-v-neck-shirt-mit-raffung-605900	2607180222211606800	16	6.48	ok	landeseite
 sterilisations-mini-stick-620000	2607180138331620700	7	7.01	ok	landeseite
+lassiges-patchwork-longshirt-im-afrika-stil-617400	2607180128351618100	16	7.62	ok	landeseite
+mobiler-4g-lte-router-mit-akku-616500	2607180115091617100	7	6.82	ok	landeseite
+langarm-shirt-mit-schlitz-baumwoll-mix-633400	2607171439041634200	16	7.43	ok	landeseite
+handlicher-spray-ventilator-606500	2607180051471607200	7	7.01	ok	landeseite
+leichte-bluse-mit-spitze-und-bindedetail-616800	2607171332121617500	16	6.33	ok	landeseite
+armelloses-jeanshemd-mit-knotenfront-607200	2607171310081607900	16	10.09	ok	landeseite
+modisches-mittellang-kleid-620600	2607171150451621300	16	7.15	ok	landeseite
+langarm-shirt-mit-karo-muster-616200	2607171230511616900	16	6.48	ok	landeseite
+strick-cardigan-mit-herzmotiv-612000	2607180031051612900	16	11.64	ok	landeseite
+rundhals-pullover-mit-farbblock-design-623100	2607171513261623700	16	11.64	ok	landeseite
+kuscheliger-strickpullover-mit-reverskragen-614500	2607171508151615200	16	11.61	ok	landeseite
+vielseitiger-langarm-strickpullover-mit-rippen-630700	2607171503331631500	16	10.85	ok	landeseite
+strick-cardigan-mit-knopfen-610600	2607171500571611200	16	9.29	ok	landeseite

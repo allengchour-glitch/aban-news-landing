@@ -30,7 +30,7 @@ vollständig. Darum jetzt: `lies_mess()` (MIN-Kanal, 1600 px, zwei Seitenlayouts
   weich = SpO2 · blood oxygen · oxygen saturation (Wellness-Funktion, im TEXT erlaubt — im Bild nur mit Auftrag zählt sie
           mit; HEIL_MESS_WEICH=0 nimmt sie aus der Entscheidung, Standard = an wie beauftragt)
 Beide Lesarten ersetzen die alte NICHT: MEDIZIN/STAEMME arbeiten weiter auf `lies()`/`lies_roh()`.
-HEIL_KANDIDATEN=wearable → aktive Smartwatches/-bänder/Fitness-Tracker (Tag sort-fitness-tracker-smartbands + Titelsuche),
+HEIL_KANDIDATEN=wearable → aktive Smartwatches/-bänder/Fitness-Tracker (Tags sort-fitness-tracker-smartbands, sort-smartwatches + Titelsuche mit *; 953 am 07.12.; Tor gegen die Kollektion smartwatches-wearables, Exit 3),
                        eigenes Ledger dropship/_bild_heilversprechen_wearable.txt und Bericht ...-WEARABLE.md
 HEIL_HANDLES=h1,h2   → nur diese Produkte (kein Ledger-Skip) · HEIL_LEDGER=… / HEIL_BERICHT=… überschreiben die Pfade
                        (alle Namen mit Präfix HEIL_ — der Aufseher-Lauf teilt sich die Umgebung mit vielen Skripten)
@@ -337,20 +337,42 @@ def kandidaten():
     return _eindeutig(hs)
 
 
-# 06.12.2026: «alle aktiven Smartwatches, Armbänder und Fitness-Tracker». Gemessen 06.12.: Tag sort-fitness-tracker-smartbands = 237,
-# die Titelsuche bringt nur 2 weitere (239). Reine Armband-SCHMUCKstücke und Uhren ohne Smart-Funktion gehören nicht dazu.
+# 06.12.2026: «alle aktiven Smartwatches, Armbänder und Fitness-Tracker». Reine Armband-SCHMUCKstücke und Uhren ohne Smart-Funktion gehören nicht dazu.
+# 07.12.2026 (Prüfer Welle 1): die erste Fassung meldete «alle 239» — falsch. `title:smartwatch` OHNE Platzhalter findet nur Titel mit dem Einzelwort
+# (2 statt ~600), und der Tag sort-smartwatches (588) fehlte. Gemessen 07.12.: Tags + Titel mit `*` = 953 Kandidaten (vorher 239).
+# TOR (Regel fertig-beweisen: Kandidatenzahl gegen eine unabhängige Zahl): die Liste muss mindestens WEARABLE_SOLL_ANTEIL der Titel-Kollektion
+# «smartwatches-wearables» umfassen, sonst Exit 3 — nie «alle» sagen bei einer halben Liste.
 SUCHEN_WEARABLE = [
     "status:active AND tag:sort-fitness-tracker-smartbands",
-    "status:active AND (title:smartwatch OR title:'smart watch' OR title:smartband OR title:'smart armband' OR "
-    "title:'smart ring' OR title:wearable OR title:tracker)",
+    "status:active AND tag:sort-smartwatches",
+    "status:active AND tag:sort-smartwatches-kinder",
+    "status:active AND (title:smartwatch* OR title:'smart watch*' OR title:smartband* OR title:'smart armband*' OR "
+    "title:'smart ring*' OR title:wearable* OR title:tracker*)",
 ]
+WEARABLE_SAMMLUNG = "smartwatches-wearables"
+WEARABLE_SOLL_ANTEIL = 0.8
+
+
+def wearable_soll():
+    """productsCount der unabhängigen Titel-Kollektion; None = nicht lesbar (dann bricht das Tor ab, fail-closed)."""
+    try:
+        r = gql('query($h:String!){collectionByHandle(handle:$h){productsCount{count}}}', {"h": WEARABLE_SAMMLUNG})
+        return int(r["data"]["collectionByHandle"]["productsCount"]["count"])
+    except Exception:
+        return None
 
 
 def kandidaten_wearable():
     hs = []
     for q in SUCHEN_WEARABLE:
         hs += _suche_handles(q)
-    return _eindeutig(hs)
+    hs = _eindeutig(hs)
+    soll = wearable_soll()
+    print(f"Wearable-Kandidaten: {len(hs)} · Sollzahl aus Kollektion {WEARABLE_SAMMLUNG}: {soll}", flush=True)
+    if soll is None or len(hs) < WEARABLE_SOLL_ANTEIL * soll:
+        print(f"⛔ Kandidatenliste unvollständig ({len(hs)} von {soll}) — Abbruch, nichts geprüft (Exit 3)", flush=True)
+        sys.exit(3)
+    return hs
 
 
 def main():

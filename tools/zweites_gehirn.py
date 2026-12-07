@@ -499,6 +499,11 @@ def daten_befunde(dateien):
         for zeile, z in iban_treffer(t):
             raus.append(("oeffentliche-iban", rel, zeile, _iban_maske(z)))
     try:
+        # origin/main frisch halten (sonst misst die Wache nach dem Merge von PR #3371 weiter den alten Stand); schlägt der Abruf fehl, zählt der letzte bekannte Stand
+        subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "main"], capture_output=True, timeout=120)
+    except Exception:
+        pass
+    try:
         g = subprocess.run(["git", "-C", str(REPO), "grep", "-I", "-n", "-E", IBAN_VORFILTER, "origin/main"], capture_output=True, timeout=180)
         for pf, zeile, maske in gitgrep_iban_befunde(g.stdout.decode("utf-8", "replace")):
             raus.append(("oeffentliche-iban", pf, zeile, maske))

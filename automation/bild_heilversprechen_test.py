@@ -269,4 +269,28 @@ if FEHLER:
     for f in FEHLER:
         print("  ✗", f)
     sys.exit(1)
+# ---------------------------------------------------------------------------------------------------------------- 5) Wearable-Kandidaten (07.12.2026)
+# Prüfer Welle 1: «alle 239» war falsch (≥ 903). Die Suchen brauchen den Platzhalter und den Tag sort-smartwatches; das Tor bricht bei halber Liste ab.
+pruefe_ok(any("tag:sort-smartwatches " in q + " " or q.endswith("tag:sort-smartwatches") for q in B.SUCHEN_WEARABLE), "Wearable-Suche: Tag sort-smartwatches fehlt")
+pruefe_ok(all(("title:" not in q) or ("title:smartwatch*" in q) for q in B.SUCHEN_WEARABLE), "Wearable-Suche: title:smartwatch ohne Platzhalter")
+
+
+def _kand(handles, soll):
+    alt = (B._suche_handles, B.wearable_soll)
+    B._suche_handles = lambda q: list(handles)
+    B.wearable_soll = lambda: soll
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return B.kandidaten_wearable()
+    except SystemExit as e:
+        return ("EXIT", e.code)
+    finally:
+        B._suche_handles, B.wearable_soll = alt
+
+
+pruefe_ok(isinstance(_kand([f"h{i}" for i in range(900)], 1000), list), "Tor: 900 von 1000 muss durchgehen")
+pruefe_ok(_kand([f"h{i}" for i in range(239)], 1000) == ("EXIT", 3), "Tor: 239 von 1000 muss mit Exit 3 abbrechen")
+pruefe_ok(_kand([f"h{i}" for i in range(900)], None) == ("EXIT", 3), "Tor: unlesbare Sollzahl muss fail-closed abbrechen")
+pruefe_ok(len(_kand(["a", "b", "a", "c"] * 300, 3)) == 3, "Tor: doppelte Handles müssen vor der Zählung zusammenfallen")
+
 print(f"OK — {N[0]} Prüfungen, Mutationsprobe bestanden{'' if ocr_lief else ' (OCR-Teil übersprungen)'}")
