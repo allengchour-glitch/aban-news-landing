@@ -312,9 +312,10 @@ def zaehlfeld(api, q):
         return None, f"Fehler: {str(e)[:60]}"
 
 
-def messen(api, wiederholen=1, pause=8.0):
+def messen(api, wiederholen=1, pause=8.0, erwartet_gesamt=None):
     """Zählt den Tag mit ZWEI Geräten (Listenabfrage = eigene Zählung, Zählfeld) und je einer Gegenprobe (Unsinn-Tag muss 0 liefern; Draft-Menge als Positivkontrolle).
-    Shopifys Suchindex hinkt Schreibvorgängen Sekunden hinterher: bei aktiven Treffern bis zu `wiederholen`-mal erneut lesen."""
+    Shopifys Suchindex hinkt Schreibvorgängen Sekunden hinterher (gemessen 07.12.: direkt nach 206 Schreibvorgängen zeigte die Liste 220 statt 221): darum bis zu `wiederholen`-mal erneut
+    lesen, solange noch aktive Treffer stehen ODER (mit `erwartet_gesamt`) weniger Produkte mit dem Tag gelistet sind als geschrieben wurden."""
     m = {}
     for versuch in range(max(1, wiederholen)):
         m = {
@@ -326,7 +327,7 @@ def messen(api, wiederholen=1, pause=8.0):
             "feld_aktiv": zaehlfeld(api, f"tag:{TAG} AND status:active"),
             "feld_unsinn": zaehlfeld(api, f"tag:{UNSINN_TAG} AND status:active"),
         }
-        if m["tag_aktiv"] == 0 or versuch == wiederholen - 1:
+        if (m["tag_aktiv"] == 0 and (erwartet_gesamt is None or m["tag_gesamt"] >= erwartet_gesamt)) or versuch == wiederholen - 1:
             break
         time.sleep(pause)
     m["gueltig"] = (m["unsinn_liste"] == 0 and m["unsinn_aktiv"] == 0 and m["feld_unsinn"][0] in (0, None) and m["tag_gesamt"] > 0 and m["tag_gesamt"] == m["tag_aktiv"] + m["tag_entwurf"])
@@ -499,12 +500,13 @@ def zusammenfassung(erg, erg_ok, erg_offen, mit_liste=False, log=print):
 class Nachbau:
     """Mini-Shop im Speicher mit den Abfragen/Mutationen dieses Skripts. fehler = {'tagsAdd': {2}, 'productUpdate': {3}} → der n-te Aufruf liefert userErrors; protokoll = Reihenfolge der Aufrufe."""
 
-    def __init__(self, produkte, fehler=None, nach_ruecklesen_status=None):
+    def __init__(self, produkte, fehler=None, nach_ruecklesen_status=None, verzug=0):
         self.p = {x["id"]: dict(x) for x in produkte}
         self.fehler = fehler or {}
         self.zaehler = {}
         self.protokoll = []
         self.verfaelscht = nach_ruecklesen_status or {}
+        self.verzug = verzug   # so viele Mal liefert die Tag-Gesamtliste ein Produkt zu wenig (Suchindex hinkt)
 
     def _fehl(self, name):
         self.zaehler[name] = self.zaehler.get(name, 0) + 1
@@ -558,6 +560,9 @@ class Nachbau:
             if st and x["status"].lower() != st.group(1).lower():
                 continue
             aus.append(x)
+        if self.verzug > 0 and q.strip() == f"tag:{TAG}" and aus:
+            self.verzug -= 1
+            return aus[:-1]
         return aus
 
 
@@ -661,6 +666,11 @@ def selbsttest():
         gleich("Sicherung trägt Status vorher ACTIVE und alte Tags", (sj["produkte"][0]["status_vorher"], sj["produkte"][0]["tags_vorher"]), ("ACTIVE", ["cj-real", "schmuck"]))
         m = messen(shop, wiederholen=1)
         gleich("Messung: aktiv 0, Entwurf 4, Gerät gültig", (m["tag_aktiv"], m["tag_entwurf"], m["gueltig"]), (0, 4, True))
+        # Index-Verzug: die Gesamtliste hinkt einmal um ein Produkt; mit erwartet_gesamt wird nachgelesen, ohne nicht
+        lag = Nachbau([dict(x) for x in shop.p.values()], verzug=1)
+        gleich("Messung ohne Erwartung übernimmt die zu kleine Liste", messen(lag, wiederholen=3, pause=0)["tag_gesamt"], 3)
+        lag2 = Nachbau([dict(x) for x in shop.p.values()], verzug=1)
+        gleich("Messung mit Erwartung liest bei Index-Verzug nach (4 statt 3)", messen(lag2, wiederholen=3, pause=0, erwartet_gesamt=4)["tag_gesamt"], 4)
         # Rückweg
         rc2, fert = zurueck(shop, scharf=True, ordner=tmp, log=lambda *a: None, pause=0)
         gleich("Rückweg: rc 0, 4 zurück", (rc2, len(fert)), (0, 4))
@@ -775,7 +785,7 @@ def main(argv):
     rc, ids = schreiben(api, zu)
     ok, abw = ruecklesen(api, ids)
     print(("RÜCKGELESEN ✓ " if ok else "⚠️ RÜCKLESEN ABWEICHEND ") + f"{len(ids)} Produkte per nodes(ids:) (DRAFT + Tag)" + ("" if ok else f": {abw[:6]}"))
-    nachher = messen(api, wiederholen=8)
+    nachher = messen(api, wiederholen=8, erwartet_gesamt=vorher["tag_gesamt"] + len(ids))
     print("NACHHER: " + messzeile(nachher))
     belassen = [{"handle": p["handle"], "titel": p["title"], "grund": g} for p, g in erg["belassen"]]
     fremd = [{"handle": p["handle"], "titel": p["title"], "grund": g} for p, g in erg["fremd"]]
