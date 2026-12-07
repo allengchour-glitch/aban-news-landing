@@ -6235,3 +6235,4 @@ streifen-kleid-mit-spitze-630400	hat-liste
 lose-sitzendes-streifen-kleid-622000	hat-liste
 wasserdichter-huftbeutel-grosser-kapazitat-601100	gesetzt-1
 barock-perlen-fur-schmuck-602700	gesetzt-2
+retro-sportstasche-620400	gesetzt-1
