@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-07T02:46Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-07T03:43Z
 
-Aktive gescannt: 254 · ohne Kategorie: 254 · heute gesetzt: 236 (SCHARF, CAP 1500) · danach offen: 18 · Fehler: 0
+Aktive gescannt: 199 · ohne Kategorie: 199 · heute gesetzt: 180 (SCHARF, CAP 1500) · danach offen: 19 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -8,14 +8,14 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
 - Trend-Produkt: 10
-- Büro & Home Office: 5
+- Büro & Home Office: 6
 - Baby & Kinder: 3
 
 ## Beispiele (heute gesetzt)
 
-- mitesser-set-mit-nasenliquid-und-serum-4e553a · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- gesichtsdampfer-mit-3-stufen-60-ml-003264 · Hautpflege → Health & Beauty > Personal Care > Cosmetics > Skin Care
-- tragerloses-satinkleid-mit-plissee-rock-596736 · Damenmode → Apparel & Accessories > Clothing
-- kleid-mit-afrikanischem-print-694016 · Damenmode → Apparel & Accessories > Clothing
-- champagner-color-abendkleid-794624 · Damenmode → Apparel & Accessories > Clothing
+- herren-sneaker-aus-mesh-mit-pu-sohle-b54ab3 · Herrenschuhe → Apparel & Accessories > Shoes
+- schlusselanhanger-mit-perlen-und-anhanger-925440 · Schmuck → Apparel & Accessories > Jewelry
+- mini-action-cam-mit-bildstabilisierung-4k-618400 · Elektronik → Electronics
+- katzen-trinkbrunnen-mit-umwalzung-551680 · Haustierbedarf → Animals & Pet Supplies > Pet Supplies
+- sneaker-mit-flachem-absatz-und-schnurung-729728 · Herrenschuhe → Apparel & Accessories > Shoes
 
