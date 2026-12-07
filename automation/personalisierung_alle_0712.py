@@ -121,7 +121,7 @@ def pool_grund(p, aus=()):
     tags = set(p.get("tags") or [])
     if "cj-real" not in tags and "kein-cj" not in aus:
         return "kein CJ-Import"
-    if (tags & POD_TAGS or any(t.startswith("pod-") for t in tags)) and "pod" not in aus:
+    if (tags & POD_TAGS or any(t.startswith("pod-") for t in tags) or re.search(r"selbst ?gestalt", p.get("productType") or "", re.I)) and "pod" not in aus:
         return "Editor/POD-Produkt"
     return None
 
@@ -168,6 +168,14 @@ def klartext(h):
     return re.sub(r"\s+", " ", htmlmod.unescape(h)).strip()
 
 
+SG_KOLLEKTION = re.compile(r"^(?:sg-|selbst-gestalten|✏️-selbst-gestalten)")
+
+
+def in_selbst_gestalten(f):
+    """Handles der «Selbst gestalten»-Kollektionen (sg-*, selbst-gestalten*), in denen das frische Produkt liegt."""
+    return [c.get("handle") for c in ((f.get("collections") or {}).get("nodes") or []) if SG_KOLLEKTION.match(c.get("handle") or "")]
+
+
 def editor_produkt(beschr, sku=""):
     """True, wenn Beschreibung oder erste SKU auf ein Editor-/POD-Produkt deuten («Selbst gestalten» ist heilig)."""
     return any(m in (beschr or "") for m in EDITOR_MARKER) or str(sku or "").startswith("9000001_")
@@ -186,7 +194,7 @@ def api_standard():
 Q_SCAN = '''query($c:String){ products(first:250, after:$c, query:"status:active"){ pageInfo{hasNextPage endCursor}
   nodes{ id handle title status tags vendor productType options{ name values } } } }'''
 Q_NODES = '''query($i:[ID!]!){ nodes(ids:$i){ ... on Product{ id handle title status tags vendor productType descriptionHtml
-  options{ name values } variants(first:1){ nodes{ sku } } } } }'''
+  options{ name values } variants(first:1){ nodes{ sku } } collections(first:40){ nodes{ handle } } } } }'''
 Q_HANDLE = 'query($h:String!){ productByHandle(handle:$h){ id handle title status tags vendor productType descriptionHtml options{ name values } variants(first:1){ nodes{ sku } } } }'
 Q_LISTE = 'query($q:String!,$c:String){ products(first:250, after:$c, query:$q){ pageInfo{hasNextPage endCursor} nodes{ id handle status } } }'
 Q_ZAEHL = 'query($q:String){ productsCount(query:$q){ count precision } }'
@@ -267,6 +275,10 @@ def prufen_vor_schreiben(frisch, kandidaten, aus=()):
         sku = ((f.get("variants") or {}).get("nodes") or [{}])[0].get("sku", "")
         if editor_produkt(f.get("descriptionHtml"), sku) or (set(f.get("tags") or []) & POD_TAGS):
             print(f"⛔ ABBRUCH: {f['handle']} ist ein Editor-/POD-Produkt (Selbst gestalten) — nichts geschrieben.")
+            raise SystemExit(2)
+        sg = in_selbst_gestalten(f)
+        if sg:
+            print(f"⛔ ABBRUCH: {f['handle']} liegt in der Kollektion «Selbst gestalten» ({', '.join(sg[:3])}) — nichts geschrieben.")
             raise SystemExit(2)
         v, g = urteil(f, aus)
         if v == "ergaenzung":
@@ -350,6 +362,16 @@ def _json_schreiben(pfad, obj, exklusiv=False):
     os.replace(tmp, pfad)
 
 
+def freier_pfad(pfad):
+    """Hängt -2, -3 … an, wenn die Datei schon existiert: eine Sicherung wird nie überschrieben, auch nicht bei zwei Läufen in derselben Sekunde."""
+    wurzel, endung = os.path.splitext(pfad)
+    kandidat, i = pfad, 1
+    while os.path.exists(kandidat):
+        i += 1
+        kandidat = f"{wurzel}-{i}{endung}"
+    return kandidat
+
+
 def fehler_text(r, feld):
     return ((r or {}).get(feld) or {}).get("userErrors") or []
 
@@ -358,7 +380,7 @@ def schreiben(api, zu, ordner=None, log=print, pause=0.25):
     """Sicherung → je Produkt Tag, dann DRAFT → Ledger. → (rc, geschrieben_ids). Bei jedem userError: Produkt bleibt wie es ist bzw. nur mit Tag, rc=2."""
     ordner = ordner or ORDNER
     stempel = jetzt().strftime("%Y%m%dT%H%M%SZ")
-    sich = os.path.join(ordner, "sicherung", f"{stempel}-vorher.json")
+    sich = freier_pfad(os.path.join(ordner, "sicherung", f"{stempel}-vorher.json"))
     _json_schreiben(sich, {"zeit": jetzt().isoformat(), "tag": TAG, "anzahl": len(zu), "produkte": [
         {"id": p["id"], "handle": p["handle"], "titel": p["title"], "status_vorher": p["status"], "tags_vorher": list(p.get("tags") or []), "grund": g} for p, g in zu]}, exklusiv=True)
     log(f"  Sicherung: {os.path.relpath(sich, REPO) if sich.startswith(REPO) else sich} ({len(zu)} Produkte)")
@@ -494,6 +516,7 @@ class Nachbau:
             x["status"] = self.verfaelscht[pid]
         x["descriptionHtml"] = x.get("descriptionHtml", "")
         x["variants"] = {"nodes": [{"sku": x.get("sku", "CJ-X")}]}
+        x["collections"] = {"nodes": [{"handle": h} for h in x.get("kollektionen", [])]}
         return x
 
     def __call__(self, q, v=None):
@@ -679,6 +702,17 @@ def selbsttest():
             gleich("Editor-Produkt unter den Kandidaten bricht ab", "kein Abbruch", "SystemExit")
         except SystemExit as e:
             gleich("Editor-Produkt unter den Kandidaten bricht ab (Exit 2)", e.code, 2)
+        # Kollektion «Selbst gestalten» bricht ebenfalls ab (auch ohne Editor-Marker und ohne POD-Tag)
+        frisch_sg = {ps2[2]["id"]: dict(ps2[2], descriptionHtml="<p>x</p>", variants={"nodes": [{"sku": "CJ-1"}]}, collections={"nodes": [{"handle": "sg-alle"}]})}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                prufen_vor_schreiben(frisch_sg, [(ps2[2], "personalisiert")])
+            gleich("Kollektion «Selbst gestalten» bricht ab", "kein Abbruch", "SystemExit")
+        except SystemExit as e:
+            gleich("Kollektion «Selbst gestalten» bricht ab (Exit 2)", e.code, 2)
+        gleich("normale Kollektionen sind kein Selbst-gestalten", in_selbst_gestalten({"collections": {"nodes": [{"handle": "personalisierte-ringe"}, {"handle": "bestseller-unter-50"}]}}), [])
+        gleich("sg-/selbst-gestalten-Kollektionen werden erkannt", in_selbst_gestalten({"collections": {"nodes": [{"handle": "sg-wohnen"}, {"handle": "selbst-gestalten-1"}, {"handle": "✏️-selbst-gestalten"}]}}), ["sg-wohnen", "selbst-gestalten-1", "✏️-selbst-gestalten"])
+        gleich("productType «Selbst gestaltet» ist Editor/POD (Pool-Schutz)", urteil(_p("pt", "Personalisiertes Kissen", productType="Selbst gestaltet"))[0:2], ("aussen", "Editor/POD-Produkt"))
         # Frisch anders beurteilt (inzwischen Entwurf) wird übersprungen
         frisch_d = {ps2[1]["id"]: dict(ps2[1], status="DRAFT", descriptionHtml="", variants={"nodes": [{"sku": "CJ-1"}]})}
         gleich("inzwischen Entwurf → übersprungen", prufen_vor_schreiben(frisch_d, [(ps2[1], "personalisiert")])[0], [])

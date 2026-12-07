@@ -846,3 +846,6 @@ slug:weihnachtsstrumpf-set-3-teilig-santa-schneeman
 pid:1716694561910697984
 pid:16767735202183
 slug:weihnachtsuberraschungs-set-mit-geschenkbox
+name:lederkartenhaltermitreissverschluss
+pid:16767653020039
+slug:leder-kartenhalter-mit-reissverschluss
