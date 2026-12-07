@@ -16579,3 +16579,4 @@ gestreiftes-strandkleid-601100	2607240549001604000	16	6.97	ok	landeseite
 v-ausschnitt-stricktop-mit-spitzen-panel-635600	2607240513101636300	16	10.09	ok	landeseite
 halskette-geschenkbox-retro-zu-offnen-628000	2607231232551628600	16	4.50	ok	landeseite
 halskette-mit-achat-anhanger-zirkonia-625100	2607221342151625800	16	4.50	ok	landeseite
+einschnitt-kleid-637600	2607240625151638200	16	9.29	ok	landeseite
