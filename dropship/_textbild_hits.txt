@@ -19843,3 +19843,16 @@ gid://shopify/Product/15480167858561	55->2	Smartwatch mit AMOLED-Display & NFC
 gid://shopify/Product/15504149578113	10->2	W8 Smart-Armband
 gid://shopify/Product/15510322938241	28->2	Fashion Sports Smartwatch
 gid://shopify/Product/16604867559815	35->2	Bluetooth Sport Smartwatch mit 1,85-Zoll-Display
+gid://shopify/Product/16767278678407	24->0	Elektrischer Aromatherapie-Brenner mit Kamm · USB
+gid://shopify/Product/16767372329351	14->1	Dekobild Katze, Aluminiumrahmen, 30–50 cm
+gid://shopify/Product/16767432556935	22->2	Hundehalsband mit AirTag-Schutzhülle
+gid://shopify/Product/16767437144455	77->3	Hundejacke mit Rollkragen, winddicht
+gid://shopify/Product/16767501762951	65->0	Stifteetui aus Oxford-Gewebe, wasserdicht
+gid://shopify/Product/16767522177415	24->0	Handtasche mit Reissverschluss, Karten- und Geldfach
+gid://shopify/Product/16767575654791	79->0	Moderne Glas Nachttischlampe – Bronze
+gid://shopify/Product/16767619137927	29->1	Fleece-Strampler für Babys
+gid://shopify/Product/16767619236231	15->0	Kinder-Trikot mit Dreieck-Print, langärmlig
+gid://shopify/Product/16767619334535	90->0	Leopard-Print Rüschen-Set für Mädchen, langärmlig
+gid://shopify/Product/16767652495751	66->0	Handgemachte Baumwoll-Tassel-Tasche
+gid://shopify/Product/16767653020039	15->0	Leder-Kartenhalter mit Reissverschluss
+gid://shopify/Product/16767734284679	12->0	Roter Weihnachtsmann-Hut mit Musik
