@@ -15554,3 +15554,8 @@ rundhals-pullover-mit-farbblock-design-623100	2607171513261623700	16	11.64	ok	la
 kuscheliger-strickpullover-mit-reverskragen-614500	2607171508151615200	16	11.61	ok	landeseite
 vielseitiger-langarm-strickpullover-mit-rippen-630700	2607171503331631500	16	10.85	ok	landeseite
 strick-cardigan-mit-knopfen-610600	2607171500571611200	16	9.29	ok	landeseite
+damen-rollkragenpullover-eleganter-strick-637700	2607171457411638300	16	7.43	ok	landeseite
+cardigan-aus-kunstwolle-628800	2607171454371629400	16	11.34	ok	landeseite
+geripptes-langarmshirt-fur-damen-604700	2607171447491605400	16	8.35	ok	landeseite
+herren-camisole-unterhemd-slim-fit-612600	2607170836501613300	16	6.01	ok	landeseite
+retro-blumenkleid-624800	2607180407261625400	16	10.85	ok	landeseite
