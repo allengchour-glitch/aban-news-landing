@@ -15223,3 +15223,11 @@ stickerei-telefonnummer-tierhalsband-607700	2510260243271607900	16	5.08	ok	lande
 v-ausschnitt-t-shirt-605000	2607160744431605600	16	7.43	ok	landeseite
 holz-box-mit-kupfer-duftstabchenhaltern-607200	2607160849041608200	16	8.54	ok	landeseite
 lammwoll-pulli-set-625500	2607160540081626200	16	20.70	ok	landeseite
+damen-sonnenschutz-trenchcoat-626300	2607130403171627000	16	8.35	ok	landeseite
+herren-kurzarm-casual-shirt-sommer-sandgewasch-638300	2607160654081639000	16	9.29	ok	landeseite
+klassische-corduroy-tasche-624000	2607160709141625300	16	7.43	ok	landeseite
+kuhler-luftbefeuchter-602900	2607150946381604400	3	37.88	ok	landeseite
+striped-hoodie-623100	2605140915311623600	16	8.35	ok	landeseite
+herren-kurzarm-shirt-im-american-stil-617400	2607160414231618200	16	8.35	ok	landeseite
+ergonomisches-lendenpolster-602500	2508250737131602700	16	24.78	ok	landeseite
+amerikanisches-ruckenkissen-mit-lws-unterstutz-619800	2508220921251610100	16	14.37	ok	landeseite
