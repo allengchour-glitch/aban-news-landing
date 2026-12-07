@@ -49,6 +49,9 @@ PRUEFUNGEN = [
     # 07.12.2026: Druck-Lieferzeit in Rechtstexten und Seiten («7–14 oder 10–20 Werktage», Betreiber «ja Rechtstexte») und der französische Mega-Menü-Satz (Marke LX-FR-MEGAMENUE-0712) — nur lesen.
     ("DRUCK-LIEFERZEIT", ["python3", "automation/druck_lieferzeit_0712.py", "--pruefen"], "exit", "--pruefen"),
     ("FR-MEGAMENUE", ["python3", "automation/theme_satz_fr_0712.py", "--pruefen"], "exit", "--pruefen"),
+    # 07.12.2026 Sterne-Paket V1 (Betreiber «ja ja ja»): aggregateRating aus + Herkunftshinweis (Exit 3 = ≥ 10 echte Käuferbewertungen, aggregateRating darf wieder an) und die wieder gezeigten 1–3★ (⚠️, wenn jemand sie erneut ausblendet) — nur lesen.
+    ("STERNE-THEME", ["python3", "automation/sterne_theme_0712.py", "--pruefen"], "exit", "--pruefen"),
+    ("STERNE-ZEIGEN", ["python3", "automation/sterne_zeigen_0712.py", "--pruefen"], "exit", "--pruefen"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),

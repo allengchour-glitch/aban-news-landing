@@ -17,13 +17,13 @@ CJ-Konto und kein Rechnungsdokument von CJ. Dazu druckt es Auszüge aus Zahlungs
 NICHTS wird geschätzt: Was die Quelle nicht liefert, bleibt leer («–»); stimmt eine Summe nicht, bricht das Werkzeug ab (`pruefen`).
 
 AUFRUF
-  python3 tools/ak_bern_cj_belege.py --abrufen "LX1034=SD…,1020=DP…" --roh ROHDIR            # holt getOrderDetail (zählt jeden HTTP-Aufruf, Obergrenze 20)
-  python3 tools/ak_bern_cj_belege.py --bauen --roh ROHDIR --schluessel LX1034,1020 --ausgabe DIR --stand 07.12.2026 \
+  python3 tools/ak_bern_cj_belege.py --abrufen "LX9001=SD…,9002=DP…" --roh ROHDIR            # holt getOrderDetail (zählt jeden HTTP-Aufruf, Obergrenze 20)
+  python3 tools/ak_bern_cj_belege.py --bauen --roh ROHDIR --schluessel LX9001,9002 --ausgabe DIR --stand 07.12.2026 \
         --besteller "LuxeStyle CH · Strasse Nr. · PLZ Ort · info@…" [--liste liste.json] [--shopify shopify.json] [--mails mails.json] [--zusatz zusatz.json]
   python3 tools/ak_bern_cj_belege.py --selbsttest
 
 ROHDIR enthält detail_<SCHLÜSSEL>.json (Antwort von shopping/order/getOrderDetail). --liste: Antwort von shopping/order/list (nur für die SKU je Position).
---shopify: {"#1034": {"lines": [{"title","variantTitle","sku","qty"}]}} (Artikelbezeichnungen aus der Shopify-Bestellung, ohne Kundendaten).
+--shopify: {"#9001": {"lines": [{"title","variantTitle","sku","qty"}]}} (Artikelbezeichnungen aus der Shopify-Bestellung, ohne Kundendaten).
 --mails: [{"datei","titel","absender","datum_utc","betreff","text","zuordnung":[…],"hinweise":[…],"index":{…}}]  --zusatz: weitere Index-Zeilen (Originale).
 """
 import argparse
@@ -88,7 +88,7 @@ def datum_iso(s):
 
 
 def shop_nr(d):
-    """Shopify-Nummer NUR per Muster aus dem Bemerkungsfeld («Shopify #1034») oder aus einer Auftragsnummer «#1020»; der übrige Freitext wird verworfen."""
+    """Shopify-Nummer NUR per Muster aus dem Bemerkungsfeld («Shopify #9001») oder aus einer Auftragsnummer «#9002»; der übrige Freitext wird verworfen."""
     m = re.search(r"Shopify\s*#\s*(\d{3,6})\b", str(d.get("remark") or ""))
     if m:
         return "#" + m.group(1)
@@ -183,28 +183,32 @@ def pruefen(b):
 
 # ---------------------------------------------------------------------------------------------------------------- HTML
 CSS = """
-@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+@page { size: A4; margin: 12mm 14mm 12mm 14mm; }
 * { box-sizing: border-box; }
-body { font-family: "Liberation Sans","DejaVu Sans",Arial,sans-serif; font-size: 10pt; color: #111; line-height: 1.35; margin: 0; }
-h1 { font-size: 17pt; margin: 0 0 1mm; }
-h2 { font-size: 11pt; margin: 5mm 0 1.5mm; border-bottom: 0.5mm solid #333; padding-bottom: 0.6mm; }
-.sub { color: #444; margin: 0 0 4mm; font-size: 10.5pt; }
-.hinweis { border: 0.3mm solid #777; background: #f2f2f2; padding: 2.6mm 3.4mm; margin: 0 0 3mm; font-size: 9.4pt; }
-table { border-collapse: collapse; width: 100%; }
-td, th { padding: 1.3mm 1.8mm; vertical-align: top; }
-.kv td { border-bottom: 0.25mm solid #d6d6d6; }
-.kv td:first-child { width: 58mm; color: #444; }
-.pos th { text-align: left; background: #e8e8e8; border-bottom: 0.4mm solid #555; font-size: 8.8pt; }
-.pos td { border-bottom: 0.25mm solid #d6d6d6; font-size: 9.2pt; }
+body { font-family: "Liberation Sans","DejaVu Sans",Arial,sans-serif; font-size: 9.6pt; color: #111; line-height: 1.32; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 0.8mm; }
+h2 { font-size: 10.5pt; margin: 4mm 0 1.2mm; border-bottom: 0.45mm solid #333; padding-bottom: 0.5mm; }
+.sub { color: #444; margin: 0 0 3mm; font-size: 10pt; }
+.hinweis { border: 0.3mm solid #777; background: #f2f2f2; padding: 2.2mm 3mm; margin: 0 0 2mm; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+td, th { padding: 1.1mm 1.6mm; vertical-align: top; overflow-wrap: anywhere; }
+tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+.kv td, .kv2 td { border-bottom: 0.25mm solid #d6d6d6; }
+.kv td.l, .kv2 td:first-child { color: #444; font-size: 8.6pt; }
+.kv2 td:first-child { width: 58mm; }
+.pos th { text-align: left; background: #e8e8e8; border-bottom: 0.4mm solid #555; font-size: 8.4pt; }
+.pos td { border-bottom: 0.25mm solid #d6d6d6; font-size: 9pt; }
 .r { text-align: right; white-space: nowrap; }
-.mono { font-family: "DejaVu Sans Mono","Liberation Mono",monospace; font-size: 8pt; word-break: break-all; color: #333; }
-.sum { width: 90mm; margin-left: auto; margin-top: 2mm; }
-.sum td { padding: 1mm 1.8mm; }
+.mono { font-family: "DejaVu Sans Mono","Liberation Mono",monospace; font-size: 7.2pt; word-break: break-all; color: #333; }
+.sum { width: 92mm; margin-left: auto; margin-top: 1.5mm; }
+.sum td { padding: 0.9mm 1.6mm; }
+.sum td:first-child { width: 72mm; }
 .sum tr.total td { font-weight: bold; border-top: 0.5mm solid #222; }
-.fuss { font-size: 8.4pt; color: #333; margin-top: 3mm; }
-.fuss li { margin-bottom: 0.8mm; }
-.text { border: 0.3mm solid #aaa; padding: 3mm 4mm; white-space: pre-wrap; font-size: 9.6pt; background: #fff; }
-.klein { font-size: 8.4pt; color: #444; }
+.fuss { font-size: 8.2pt; color: #333; margin: 2.5mm 0 0; padding-left: 5mm; }
+.fuss li { margin-bottom: 0.6mm; }
+.text { border: 0.3mm solid #aaa; padding: 3mm 4mm; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 9.4pt; background: #fff; }
+.klein { font-size: 8pt; color: #444; }
 """
 
 
@@ -214,26 +218,24 @@ def seite(titel, inhalt):
 
 
 def beleg_html(b, stand, besteller):
-    kv = [
-        ("Auftragsnummer bei CJ (orderNum)", b["auftrag"]),
-        ("Shopify-Bestellung", b["shop_nr"] or "–"),
-        ("CJ-Auftragscode (cjOrderCode)", b["cj_code"] or "–"),
-        ("CJ-Auftrags-ID (cjOrderId)", b["cj_order_id"] or "–"),
-        ("Auftrags-ID Schnittstelle (orderId)", b["order_id"] or "–"),
-        ("Auftrag angelegt", zeit(b["angelegt"])),
-        ("Bezahlt (Zahlungsdatum laut CJ)", zeit(b["bezahlt"])),
-        ("Warenausgang laut CJ", zeit(b["warenausgang"])),
-        ("Status laut CJ", b["status"] + (" (" + STATUS_TEXT[b["status"]] + ")" if b["status"] in STATUS_TEXT else "") +
-         ("; isComplete = " + str(b["komplett"]) if b["komplett"] is not None else "")),
-        ("Versandart", b["versandart"] or "–"),
-        ("Versand ab / Lager", (b["von"] or "–") + " / " + (b["lager"] or "–")),
-        ("Lieferland (Code)", b["land"] or "–"),
-    ]
-    kvh = "".join("<tr><td>" + esc(k) + "</td><td>" + esc(v) + "</td></tr>" for k, v in kv)
+    def z1(l, v):
+        return '<tr><td class="l">' + esc(l) + '</td><td colspan="3">' + esc(v) + "</td></tr>"
+
+    def z2(l1, v1, l2, v2):
+        return '<tr><td class="l">' + esc(l1) + "</td><td>" + esc(v1) + '</td><td class="l">' + esc(l2) + "</td><td>" + esc(v2) + "</td></tr>"
+    status = b["status"] + (" (" + STATUS_TEXT[b["status"]] + ")" if b["status"] in STATUS_TEXT else "") + \
+        (" · isComplete = " + str(b["komplett"]) if b["komplett"] is not None else "")
+    kv = (z1("Besteller", besteller) + z1("Lieferant", "CJ Dropshipping (cjdropshipping.com)") +
+          z2("Auftragsnummer (orderNum)", b["auftrag"], "Shopify-Bestellung", b["shop_nr"] or "–") +
+          z2("CJ-Auftragscode (cjOrderCode)", b["cj_code"] or "–", "CJ-Auftrags-ID (cjOrderId)", b["cj_order_id"] or "–") +
+          z2("Auftrags-ID Schnittstelle (orderId)", b["order_id"] or "–", "Lieferland (Code)", b["land"] or "–") +
+          z2("Auftrag angelegt", zeit(b["angelegt"]), "Bezahlt (Zahlungsdatum laut CJ)", zeit(b["bezahlt"])) +
+          z2("Warenausgang laut CJ", zeit(b["warenausgang"]), "Versandart", b["versandart"] or "–") +
+          z2("Versand ab / Lager", (b["von"] or "–") + " / " + (b["lager"] or "–"), "Status laut CJ", status))
     zeilen = []
     for i, p in enumerate(b["positionen"], 1):
         name = esc(p["bezeichnung"]) if p["bezeichnung"] else '<span class="klein">Bezeichnung nicht ermittelt</span>'
-        ids = ('<div>' + esc(p["sku"]) + "</div>" if p["sku"] else '<div class="klein">SKU nicht in den Auftragsdaten</div>') + \
+        ids = ("<div>" + esc(p["sku"]) + "</div>" if p["sku"] else '<div class="klein">SKU nicht in den Auftragsdaten</div>') + \
               '<div class="mono">vid ' + esc(p["vid"]) + "</div>"
         zeilen.append("<tr><td>" + str(i) + "</td><td>" + name + "</td><td>" + esc(p["variante"] or "–") + "</td><td>" + ids +
                       '</td><td class="r">' + str(p["menge"]) + '</td><td class="r">' + fmt(p["preis"]) + '</td><td class="r">' +
@@ -246,12 +248,13 @@ def beleg_html(b, stand, besteller):
               '<tr class="total"><td>Auftragsbetrag (orderAmount), USD</td><td class="r">' + fmt(b["total"]) + "</td></tr></table>")
     arten = {}
     for p in b["positionen"]:
-        arten[p["zuordnung"] or "ohne"] = arten.get(p["zuordnung"] or "ohne", 0) + 1
-    zu = ", ".join(f"{n}× {a if a != 'ohne' else 'ohne Zuordnung'}" for a, n in sorted(arten.items()))
+        k = p["zuordnung"] or "ohne Zuordnung"
+        arten[k] = arten.get(k, 0) + 1
+    zu = ", ".join(f"{n}× {a}" for a, n in sorted(arten.items()))
     fuss = [
         "Datum und Uhrzeit sind UTC, wie im CJ-System gespeichert. Alle Beträge sind in USD, der Währung der CJ-Aufträge.",
-        "Die Auftragsdaten von CJ nennen je Position nur die Variant-ID (vid), den Preis und die Menge. Artikelbezeichnung und Variante stammen aus der "
-        "Shopify-Bestellung " + esc(b["shop_nr"] or "") + " (Zuordnung: " + esc(zu) + ").",
+        "Die Auftragsdaten von CJ nennen je Position nur Variant-ID (vid), Preis und Menge. Artikelbezeichnung und Variante stammen aus der Shopify-Bestellung "
+        + (b["shop_nr"] or "–") + " (Zuordnung: " + zu + ").",
         "Erstattungen und Reklamationen (Disputes) bei CJ sind in diesem Beleg nicht berücksichtigt.",
         "Dieser Beleg enthält keine Angaben zur Empfängerin oder zum Empfänger der Ware (Name, Adresse, Telefon, E-Mail).",
         "Quelle: CJ-Dropshipping-Schnittstelle, Abfrage shopping/order/getOrderDetail (nur Lesen); die Daten wurden nicht verändert.",
@@ -262,15 +265,14 @@ def beleg_html(b, stand, besteller):
         " · Bezahlt am " + esc(zeit(b["bezahlt"])) + "</p>"
         '<div class="hinweis"><b>Auszug aus dem CJ-Dropshipping-Konto, erstellt am ' + esc(stand) + " aus den Auftragsdaten (API).</b> "
         "Dies ist kein von CJ ausgestelltes Rechnungsdokument, sondern eine Zusammenstellung der im CJ-Konto gespeicherten Auftragsdaten.</div>"
-        "<h2>Beteiligte</h2>"
-        '<table class="kv"><tr><td>Besteller</td><td>' + esc(besteller) + "</td></tr>"
-        "<tr><td>Lieferant</td><td>CJ Dropshipping (cjdropshipping.com)</td></tr></table>"
         "<h2>Auftragsdaten</h2>"
-        '<table class="kv">' + kvh + "</table>"
+        '<table class="kv"><colgroup><col style="width:38mm"><col style="width:53mm"><col style="width:38mm"><col style="width:53mm"></colgroup>' + kv + "</table>"
         "<h2>Positionen</h2>"
-        '<table class="pos"><tr><th>Pos.</th><th>Artikel (laut Shopify-Bestellung)</th><th>Variante (Shop)</th><th>CJ-SKU / Variant-ID</th>'
-        '<th class="r">Menge</th><th class="r">Preis USD</th><th class="r">Summe USD</th></tr>' + "".join(zeilen) + "</table>" + summen +
-        '<ul class="fuss">' + "".join("<li>" + (f if f.startswith("Die Auftragsdaten") else esc(f)) + "</li>" for f in fuss) + "</ul>"
+        '<table class="pos"><colgroup><col style="width:10mm"><col style="width:51mm"><col style="width:29mm"><col style="width:43mm">'
+        '<col style="width:12mm"><col style="width:17mm"><col style="width:20mm"></colgroup>'
+        '<thead><tr><th>Pos.</th><th>Artikel (laut Shopify-Bestellung)</th><th>Variante (Shop)</th><th>CJ-SKU / Variant-ID</th>'
+        '<th class="r">Menge</th><th class="r">Preis<br>USD</th><th class="r">Summe<br>USD</th></tr></thead><tbody>' + "".join(zeilen) + "</tbody></table>" + summen +
+        '<ul class="fuss">' + "".join("<li>" + esc(f) + "</li>" for f in fuss) + "</ul>"
     )
     return seite("CJ-Auftragsbeleg " + b["auftrag"], inhalt)
 
@@ -287,7 +289,7 @@ def schwaerzen(text):
 
 
 def mail_html(m, stand):
-    kv = [("Absender", schwaerzen(m.get("absender"))), ("Datum (UTC)", zeit(m.get("datum_utc"))), ("Betreff", schwaerzen(m.get("betreff"))),
+    kv = [("Absender", schwaerzen(m.get("absender"))), ("Datum", zeit(m.get("datum_utc"))), ("Betreff", schwaerzen(m.get("betreff"))),
           ("Empfänger", "[geschwärzt]")]
     kvh = "".join("<tr><td>" + esc(k) + "</td><td>" + esc(v) + "</td></tr>" for k, v in kv)
     zu = "".join("<li>" + esc(schwaerzen(z)) + "</li>" for z in (m.get("zuordnung") or []))
@@ -295,9 +297,10 @@ def mail_html(m, stand):
     inhalt = (
         "<h1>" + esc(m.get("titel") or "E-Mail-Auszug") + "</h1>"
         '<p class="sub">Auszug aus einer E-Mail im Posteingang (nur gelesen, nichts verändert)</p>'
-        '<div class="hinweis"><b>Auszug, gedruckt am ' + esc(stand) + ".</b> Der Text der E-Mail ist übernommen; Name und E-Mail-Adresse der "
-        "Empfängerin oder des Empfängers sowie Endziffern von Zahlungskarten sind geschwärzt. Werbe- und Fusszeilen wurden weggelassen.</div>"
-        '<table class="kv">' + kvh + "</table><h2>Text der E-Mail</h2>"
+        '<div class="hinweis"><b>Auszug, gedruckt am ' + esc(stand) + ".</b> Der Inhalt der E-Mail ist übernommen (Tabellenzeilen als «Bezeichnung: Wert» "
+        "geschrieben, Symbole weggelassen, Links als Text ausgeschrieben). Name und E-Mail-Adresse der Empfängerin oder des Empfängers sowie Endziffern "
+        "von Zahlungskarten sind geschwärzt. Werbe- und Fusszeilen wurden weggelassen.</div>"
+        '<table class="kv2">' + kvh + "</table><h2>Text der E-Mail</h2>"
         '<div class="text">' + esc(schwaerzen(m.get("text"))) + "</div>" +
         ("<h2>Zuordnung zu den Auftragsdaten</h2><ul class='fuss'>" + zu + "</ul>" if zu else "") +
         ("<h2>Hinweise</h2><ul class='fuss'>" + hi + "</ul>" if hi else "")
@@ -521,8 +524,8 @@ def selbsttest():
     except ValueError:
         pruefe("kaputtes Datum wird abgelehnt", True)
     pruefe("Datum: UTC-Anzeige", zeit("2026-11-04 16:11:47") == "04.11.2026 16:11:47 UTC")
-    pruefe("Shopify-Nummer aus «#1020»", shop_nr({"orderNum": "#1020", "remark": None}) == "#1020" and shop_nr({"orderNum": "LX1", "remark": "irgendwas"}) is None)
-    pruefe("Dateiname", dateiname({"auftrag": "#1020"}) == "CJ-Auftragsbeleg_1020.pdf" and dateiname({"auftrag": "LX1034"}) == "CJ-Auftragsbeleg_LX1034.pdf")
+    pruefe("Shopify-Nummer aus «#9002»", shop_nr({"orderNum": "#9002", "remark": None}) == "#9002" and shop_nr({"orderNum": "LX1", "remark": "irgendwas"}) is None)
+    pruefe("Dateiname", dateiname({"auftrag": "#9002"}) == "CJ-Auftragsbeleg_9002.pdf" and dateiname({"auftrag": "LX9001"}) == "CJ-Auftragsbeleg_LX9001.pdf")
     # Schwärzen
     s = schwaerzen("Dear Erika Testfrau,\nmail erika@example.com or support@cjdropshipping.com\nMASTERCARD ····1234 / Mastercard - 5678 / Visa 4242 / ····9999")
     pruefe("Schwärzen: Name, Adresse, Karte weg", all(x not in s for x in ("Erika", "erika@example.com", "1234", "5678", "4242", "9999")), s)
