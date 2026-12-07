@@ -16393,3 +16393,8 @@ elegantes-kleid-mit-kapuze-631300	2607230934101632000	16	8.54	ok	landeseite
 kurzes-kleid-623000	2607230833481626800	16	10.09	ok	landeseite
 elegantes-v-neck-langarm-kleid-mit-gurtel-602400	2607230820031603100	16	11.00	ok	landeseite
 elegantes-langes-tragerkleid-mit-spitze-632900	2607230739101633500	16	10.55	ok	landeseite
+elegantes-tragerloses-etuikleid-mit-strass-633000	2607230730521633700	16	11.61	ok	landeseite
+stern-anhanger-halskette-621600	2607230852441622500	16	4.50	ok	landeseite
+tragetasche-fur-reisebett-606300	2607231008021607300	16	28.57	ok	landeseite
+halskette-gemutliche-geschenkbox-mit-schleife-638500	2607230821311639100	16	4.40	ok	landeseite
+blue-eyed-pearl-ohrringe-aus-edelstahl-628000	2607230827391629100	16	4.69	ok	landeseite

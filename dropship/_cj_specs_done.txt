@@ -6306,3 +6306,4 @@ gts8-smartwatch-mit-bluetooth-625900	gesetzt-4
 multifunktionssportuhr-631100	gesetzt-5
 magnetisches-milanaise-armband-fur-smartwatche-624400	gesetzt-1
 herren-automatikuhr-mit-skelett-zifferblatt-621700	gesetzt-3
+smartwatch-mit-bluetooth-telefonie-und-touchsc-164672	gesetzt-2
