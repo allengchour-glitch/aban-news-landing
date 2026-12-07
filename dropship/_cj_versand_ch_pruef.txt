@@ -15925,3 +15925,12 @@ elegantes-hemdkleid-mit-seitenschlitz-632400	2607210532381633100	16	9.29	ok	land
 herren-fleecejacke-mit-stehkragen-und-reissver-621500	2607210540271622200	16	14.05	ok	landeseite
 madchen-babyschuhe-mit-weicher-sohle-416960	1735999172836331520	16	9.78	ok	landeseite
 madchen-lederimitat-schuhe-mit-klettverschluss-012928	1728954087363842048	16	9.78	ok	landeseite
+madchen-prinzessin-leder-ballerinas-mit-klettv-927552	1728951067901173760	16	9.47	ok	landeseite
+gestreifte-winterstiefel-fur-kinder-mit-klettv-704960	1728705823070756864	16	10.85	ok	landeseite
+warme-winter-hausschuhe-fur-kinder-788096	1728066825512034304	16	10.55	ok	landeseite
+atmungsaktive-mesh-schuhe-fur-madchen-144576	1725817521284059136	16	11.16	ok	landeseite
+geburtsstein-halskette-633400	2607210639081634200	16	4.40	ok	landeseite
+feuchtigkeitsmaske-636100	2607210628431636700	3	13.26	ok	landeseite
+sommerliches-armelloses-print-kleid-623100	2607210642281623700	16	9.47	ok	landeseite
+elegantes-midi-kleid-mit-puffarmeln-622100	2607210618591622700	16	9.29	ok	landeseite
+loungedress-plus-size-aus-baumwolle-633400	2607210354591634100	16	9.29	ok	landeseite

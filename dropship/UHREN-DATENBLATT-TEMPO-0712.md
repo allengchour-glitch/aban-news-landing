@@ -19,6 +19,7 @@ Wert, nie die Datei). `nötig` = (ohne − 60 % von gesamt) ÷ Resttage bis 20.1
 Ziel nicht erreicht → `zu_langsam` mit «Ziel verfehlt». Ein einziger Messpunkt → «Verlauf zu kurz (1 Messpunkt) — ab morgen».
 **Unschärfe der ersten Tage:** der Nachtrag liest die Vorrang-Liste erst seit 07.12. ~06:00 UTC; die Zeile vom 07.12. (−20/Tag) misst nur einen Teil des
 Tagesfensters. Ein ⚠️ in den ersten Tagen heisst «prüfen», nicht «kaputt»; belastbar wird die Zahl, wenn das 7-Tage-Fenster voll ist (ab ca. 13.12.).
+**Näherungen:** `gesamt` gilt als konstant (neue Uhren kommen mit Block, die Rechnung ist eher vorsichtig); Gleichstand mit 60 % zählt als erreicht; nach dem 20.12. meldet der Wächter täglich «Ziel verfehlt», bis das Ziel erreicht ist oder `ZIEL_DATUM`/`ZIEL_PROZENT` in `automation/uhren_specs_vorn.py` neu gesetzt werden.
 **«Vorrang aktiv ja/nein»:** keine eigene Zeile; die Spalten `vorrang_gesetzt`/`vorrang_offen` im Verlauf zeigen es — steigt `vorrang_gesetzt` von Tag zu Tag, arbeitet der Nachtrag die Liste ab.
 
 ## Befehle
@@ -28,7 +29,7 @@ python3 automation/uhren_specs_vorn.py --fortschritt                       # nur
 VERLAUF_SCHREIBEN=1 python3 automation/uhren_specs_vorn.py --fortschritt   # zusätzlich die Zeile des UTC-Tages (der Tagesblock setzt das)
 UHREN_VERLAUF_DATEI=/pfad/probe.tsv …                                      # Verlaufsdatei umlenken (Proben)
 python3 automation/uhren_specs_vorn.py --selbsttest                        # offline, mit Ködern (Fälle a–i, Datei-/Schalter-/Verdrahtungstests)
-python3 automation/uhren_specs_vorn.py --mutation                          # Mutationsprobe: Kopie an anderem Pfad zuerst grün, dann 54 Mutanten
+python3 automation/uhren_specs_vorn.py --mutation                          # Mutationsprobe: Kopie an anderem Pfad zuerst grün, dann 55 Mutanten
 python3 tools/taegliche_pruefungen.py --selbsttest | --mutation            # Auswertung «⚠️ TEMPO», Umgebung, Kreuzprobe mit dem echten Erzeuger
 ```
 
@@ -42,4 +43,4 @@ python3 tools/taegliche_pruefungen.py --selbsttest | --mutation            # Aus
 
 - Echtlauf 09:01 UTC: 2988 aktive Uhren, ohne Block 2133 (71.4 %), mit Block 855, Vorrang gesetzt 19, offen 2127 → `⚠️ TEMPO: −20/Tag (nötig −26/Tag) → Ziel 60 % voraussichtlich am 25.12. — ZU LANGSAM`.
 - Verlaufsdatei: Kopf + Anfangszeile 06.12. (`2968 · 2153 · 815`, Vorrang-Felder leer) + die eine Zeile des Echtlaufs.
-- Selbsttest `uhren_specs_vorn.py` ALLES OK · Mutationsprobe 54 von 54 (39 neu) · `taegliche_pruefungen.py` Selbsttest 63 Prüfungen, Mutationsprobe 11 von 11.
+- Selbsttest `uhren_specs_vorn.py` ALLES OK · Mutationsprobe 55 von 55 (40 neu) · `taegliche_pruefungen.py` Selbsttest 63 Prüfungen, Mutationsprobe 11 von 11.
