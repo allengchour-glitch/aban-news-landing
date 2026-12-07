@@ -6253,3 +6253,6 @@ chiffon-kleid-mit-3d-effekt-627200	hat-liste
 oktopus-kleiderstander-601000	hat-liste
 tagliche-freizeittasche-fur-damen-herren-618700	gesetzt-3
 elegantes-langkleid-mit-blumenmuster-636500	hat-liste
+mittelalterliche-gurteltasche-620800	gesetzt-2
+eisen-wandhalterung-fur-jacken-627400	hat-liste
+prinzessinnen-schuhe-mit-schleife-601200	hat-liste
