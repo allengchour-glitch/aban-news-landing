@@ -2170,3 +2170,9 @@ gid://shopify/Product/15500984844673	ok	T100 Kabelloses Ladegerät mit Ständer
 gid://shopify/Product/15500999197057	nicht-versendbar	DIY Powerbank für 2x 18650 Akkus
 gid://shopify/Product/15451639251329	ok	FPV-Monitor 4,3 Zoll mit DVR
 gid://shopify/Product/15454351720833	ok	Mittelrahmen-Abdeckung für DJI Mavic Air 2
+gid://shopify/Product/15447565304193	nicht-versendbar	Quadrocopter mit Hindernisvermeidung
+gid://shopify/Product/15479338664321	ok	Touchscreen Smart Electric Toy Balance Charger
+gid://shopify/Product/15508461977985	ok	Mavic 2 Zoom Pro PTZ Schwenkarm
+gid://shopify/Product/15492098752897	ok	Kabellose elektrische Gartenschere mit Akku
+gid://shopify/Product/15523841999233	ok	DJI Avata Wasserfeste Box mit atmungsaktivem Material
+gid://shopify/Product/16613849497991	ok	12V Starthilfe Power Bank 500A

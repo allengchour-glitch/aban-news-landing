@@ -1864,3 +1864,16 @@ gid://shopify/Product/16764853682567	a	toddler
 gid://shopify/Product/16764975874439	a	toddler
 gid://shopify/Product/16765964845447	a	toddler
 gid://shopify/Product/16765965042055	a	toddler
+gid://shopify/Product/16767202492807	w	Kleinteile	Steampunk-Gitarren-Puzzle 1000 Teile
+gid://shopify/Product/16767445303687	w	Kleinteile	Holz-Kugelbahn mit Kugeln zum Bauen
+gid://shopify/Product/16767446286727	w	Kleinteile	Bausteine-Set Stargate Command · 0,1 kg
+gid://shopify/Product/16767458705799	w	Kleinteile	Auto-Modell-Bausatz · 298 Teile
+gid://shopify/Product/16767460180359	w	Kleinteile	Rennauto-Bausatz mit kleinen Bausteinen
+gid://shopify/Product/16767462146439	w	Kleinteile	Bausatz Auto · 255 Klemmbausteine
+gid://shopify/Product/16765981524359	a	toddler
+gid://shopify/Product/16766350623111	a	toddler
+gid://shopify/Product/16766357766535	a	toddler
+gid://shopify/Product/16766364975495	a	toddler
+gid://shopify/Product/16766859411847	a	toddler
+gid://shopify/Product/16766860099975	a	toddler
+gid://shopify/Product/16766862328199	a	toddler

@@ -28,5 +28,48 @@
   "zeit": "2026-12-06T22:54:16Z",
   "server_code": "000",
   "neue_fortura_mail_seit_30_10": "automatische Rechnung 1051158 (02.11.), keine Frage"
+ },
+ "menue_eintraege_regale": {
+  "status": "erledigt",
+  "zeit": "2026-12-06T15:23Z",
+  "beleg": "menue_regale_0612.py lief scharf (Sicherung dropship/menu_backup_2026-12-06_1523_vor_regale_0612.json); 07.12. 05:47 UTC nachgemessen: beide Regale im Hauptmenü (Trockenlauf: «steht schon im Menü»), Menü 810 Einträge; FR-Menütitel «Streetwear & looks graphiques» / «Glamour & paillettes» outdated=false."
+ },
+ "kollektionstitel": {
+  "status": "erledigt",
+  "zeit": "2026-12-06T15:23Z",
+  "beleg": "Kollektion luftreiniger-klimageraete heisst jetzt «Luftreiniger, Heizlüfter & Entfeuchter», FR «Purificateurs d'air, radiateurs soufflants & déshumidificateurs» outdated=false (gemessen 07.12. 05:47 UTC); beide Menüeinträge (zwei Link-Ressourcen) tragen denselben Titel mit FR."
+ },
+ "uhren_wasserdicht_vier": {
+  "status": "erledigt",
+  "beleg": "Gemessen 07.12. 05:47 UTC: alle vier Uhren ACTIVE, im Titel kein «wasserdicht», im Text 0 Treffer für wasserdicht/wasserfest/waterproof/Spritzwasser (Handles wasserdichte-herren-automaticuhr-…-619500, herren-sport-quarzuhr-wasserdicht-779072, herrenuhr-automatic-606600, trendy-automatikuhr-…-620100). Handles bleiben (URL)."
+ },
+ "claude_md_routinen_veraltet": {
+  "status": "erledigt",
+  "zeit": "2026-12-07T05:48Z",
+  "beleg": "CLAUDE.md: Dispute/TikTok/Runner-Zeilen schon berichtigt (0 Treffer «Status Pending»; 68'176 B < 70 KB); SHARED-MEMORY.md Z.8/10/134 tragen «ÜBERHOLT 06.12.»; Routine trig_01XDyghjogoXy7aZ5MvJri1m: Prompt ersetzt (Schritt 2 → FOLGEAUFGABEN.md, Bild-Queue/Kadenz-Sätze berichtigt), enabled true, nächster Lauf 08:25 UTC; Vorher-Text dropship/alle-aufgaben-0612/routine_prompt_vor_0712.txt, Nachher routine_prompt_nach_0712.txt. Die 6 Erinnerungen mit dem Wort SPARMODUS bleiben unverändert (CLAUDE.md sagt: überholt)."
+ },
+ "memory_steckbrief_veraltet": {
+  "status": "erledigt",
+  "beleg": "Steckbrief luxestyle-automation-stand ersetzt (alter Text verbatim in dropship/alle-aufgaben-0612/memory_steckbrief/vorher_0612_0057.txt), zurückgelesen."
+ },
+ "karussell_takt_neu": {
+  "status": "erledigt",
+  "beleg": "Task #112: Poster-Vertrag 0/1/3, Wache karussell_takt_wache.py, Test ig_karussell_exit_test.mjs (9/9 Mutationen); Nachmessung 08.12."
+ },
+ "pr_halde_76_offen": {
+  "status": "zurueckgestellt",
+  "beleg": "Nicht ausgeführt: 43 Schliessungen mit Kommentar lösen bis zu ~86 GitHub-Benachrichtigungen an den Betreiber aus («zu viele mails», Task #20), der Nutzen ist nur Ordnung. Liste und Schritte stehen im Inventar; nur auf sein Ja («PR-Halde aufräumen»)."
+ },
+ "gratis_ab_50": {
+  "status": "zurueckgestellt",
+  "beleg": "Nicht ausgeführt: CLAUDE.md verlangt für den Sammel-Lauf «nur auf Anweisung»; die Mengenrabatt-Falle ist seit 27.10. entschärft (nur Ware mit Tag mengenrabatt-a/-b)."
+ },
+ "messhinweis_theme_bash": {
+  "status": "erledigt",
+  "beleg": "Regel steht in CLAUDE.md (Kernfakten: Vor Theme-Reparaturen IMMER die Live-Datei holen, theme_bash liest einen älteren Schnappschuss) und im Journal 06.12. 🖼️."
+ },
+ "erinnerungen_abdeckung_geprueft": {
+  "status": "offen",
+  "beleg": "Drei Erinnerungen (AHV 28.01.2027, Trustpilot 24.12., Folgeschritte #3331 10.12.) werden nach dem Ende des Agenten reminder_session_bindung angelegt (er schreibt dieselbe Sicherungsliste)."
  }
 }
