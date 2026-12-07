@@ -15375,3 +15375,11 @@ v-ausschnitt-3-4-armel-midi-kleid-mit-tasseln-612300	2607170630321612900	16	9.01
 farbkasten-armelloses-franzosisch-chic-damenkl-616200	2607170619281616800	16	11.64	ok	landeseite
 armloses-lang-damenkleid-609000	2607170611481600900	16	10.55	ok	landeseite
 blumenmuster-damen-tragerkleid-629100	2607161515311629700	16	9.29	ok	landeseite
+damen-atmungsaktives-3-4-arm-shirt-mit-mansche-616500	2607170651521617400	16	6.48	ok	landeseite
+damen-langarmkleid-aus-polyester-608800	2607170602461609400	16	9.29	ok	landeseite
+lassige-jacquard-kimono-jacke-621500	2607170516001622100	16	11.96	ok	landeseite
+damen-v-neck-langarmshirt-mit-doppel-hemdblend-621000	2607170357481621700	16	7.62	ok	landeseite
+damen-gedrucktes-hemd-616000	2607170315481618700	16	7.43	ok	landeseite
+herren-slim-fit-lederjacke-fur-fruhling-und-he-612700	2607161541331613400	16	18.40	ok	landeseite
+mercerisierte-baumwolle-dunn-unisex-top-626800	2607170648581628700	16	7.43	ok	landeseite
+herren-jacquard-hemd-leinen-cotton-630100	2607170356201630800	16	7.43	ok	landeseite
