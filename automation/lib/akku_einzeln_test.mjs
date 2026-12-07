@@ -32,6 +32,7 @@ const GRENZ = new Map([
   ['LP-E8|', false],                                                                              // nackter Kameraakku-Code OHNE Kategorie: kein Signal im Namen → frei (mit Kategorie «Batteries» gesperrt)
   ['CR123A', true],                                                                              // wie 24.11. entschieden: CR123A (1,5 g Lithium, RCR123A wiederaufladbar) ist ein Zellcode → gesperrt
   ['CR123A 3V Lithium Battery for Camera Flashlight Alarm 4 Pcs', true],                        // dito
+  ['CR123A 3V Lithium Battery 1500mAh Non-rechargeable Primary Cell CR17345 for Arlo Camera Flashlight Door Window Sensor Smoke Detector Photo Camera Wholesale 2pcs 4pcs', true],   // dito (1,5 g Lithium)
   ['Aspirateur à main sans fil batterie rechargeable 120W', true],                              // fremdsprachiger Gerätetext mit Batteriewort als Kopf: gesperrt (kostet nur einen seltenen Artikel)
 ]);
 const gz = (n, c, s) => (GRENZ.has(n + '|' + c) ? GRENZ.get(n + '|' + c) : GRENZ.has(n) ? GRENZ.get(n) : s);   // Schlüssel «Name|Kategorie» gilt nur für diese Kategorie, «Name» für alle
@@ -46,11 +47,11 @@ const MUTANTEN = [
   ["Knopfzelle CR/BR/DL", "\\b(?:cr|br|dl)[\\s-]?\\d{4}\\b", "\\b(?:zz)[\\s-]?\\d{4}\\b"],
   ["Knopfzelle LR/SR/AG", "\\b(?:lr|sr|ag)[\\s-]?\\d{2,4}[a-z]{0,2}\\b", "\\b(?:zz)[\\s-]?\\d{2,4}[a-z]{0,2}\\b"],
   ["Knopfzelle button/coin", "\\b(?:button|coin)\\s+(?:cells?|batter(?:y|ies))\\b", "\\b(?:buttonX|coinX)\\s+(?:cells?|batter(?:y|ies))\\b"],
-  ["LIR/ML/VL bleibt gesperrt", "\\b(?:lir|ml|vl)[\\s-]?\\d{3,4}\\b|\\brechargeable\\b", "\\b(?:zzz)[\\s-]?\\d{3,4}\\b|\\brechargeable\\b"],
-  ["Knopfzelle wiederaufladbar bleibt gesperrt", "|\\brechargeable\\b|\\bli-?ion\\b|\\bpolymer\\b|", "|\\brechargeableX\\b|\\bli-?ionX\\b|\\bpolymerX\\b|"],
+  ["LIR/ML/VL bleibt gesperrt", "\\b(?:lir|ml|vl)[\\s-]?\\d{3,4}\\b|(?<!\\bnon[\\s-]?)", "\\b(?:zzz)[\\s-]?\\d{3,4}\\b|(?<!\\bnon[\\s-]?)"],
+  ["Knopfzelle wiederaufladbar bleibt gesperrt", "|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)\\brechargeable\\b|\\bli-?ion\\b|\\bpolymer\\b|", "|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)\\brechargeableX\\b|\\bli-?ionX\\b|\\bpolymerX\\b|"],
   ["Knopfzelle 3,6/3,7 V bleibt gesperrt", "\\b3\\.[67]\\d?\\s*v\\b/i;   // wiederaufladbar", "\\b3\\.[67]X\\d?\\s*v\\b/i;   // wiederaufladbar"],
   ["Watch Battery (Knopf)", "const KNOPF_UHR = /\\bwatch\\s+batter", "const KNOPF_UHR = /\\bwatchX\\s+batter"],
-  ["Uhrenakku: Polymer/rechargeable", "const UHR_AKKU = /polymer|rechargeable|", "const UHR_AKKU = /polymerX|rechargeableX|"],
+  ["Uhrenakku: Polymer/rechargeable", "const UHR_AKKU = /polymer|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)rechargeable|", "const UHR_AKKU = /polymerX|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)rechargeableX|"],
   ["Uhrenakku: Smart Watch", "|\\bsmart\\s*(?:watch|band)|", "|\\bsmartX\\s*(?:watch|band)|"],
   ["Uhrenakku: 3,5–4,9 V", "\\b[34]\\.[5-9]\\d?\\s*v\\b|\\b\\d{3,}", "\\b[34]X\\.[5-9]\\d?\\s*v\\b|\\b\\d{3,}"],
   ["Uhrenakku: mAh", "\\b\\d{3,}\\s*mah\\b/i;   // «Smart Watch Battery", "\\b\\d{3,}\\s*mahX\\b/i;   // «Smart Watch Battery"],
@@ -132,6 +133,8 @@ const MUTANTEN = [
   ["NORM: Zahl direkt vor Zubehör-Wort (18650Charger)", "|charger|holder|case|box|adapter|adaptor|tester|cable|dock|bag|cover|strap)", "|chargerX|holderX|caseX|boxX|adapterX|adaptorX|testerX|cableX|dockX|bagX|coverX|strapX)"],
   ["NORM: Zahl direkt vor Chemie-Wort (2032Rechargeable)", "|rechargeable|lithium|li-?ion|lipo|coin|button|", "|rechargeableX|lithiumX|li-?ionX|lipoX|coinX|buttonX|"],
   ["NORM: Spannung direkt vor Zellcode (3.6VLIR2032)", ".replace(/(\\dv)(?=(?:lir|ml|vl|cr|br)\\d)/gi, '$1 ')", ""],
+  ["Knopfzelle: «Non-rechargeable» ist nicht wiederaufladbar", "|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)\\brechargeable\\b|\\bli-?ion\\b", "|\\brechargeable\\b|\\bli-?ion\\b"],
+  ["Uhrenakku: «Non-rechargeable» ist nicht wiederaufladbar", "/polymer|(?<!\\bnon[\\s-]?)(?<!\\bnot\\s)rechargeable|", "/polymer|rechargeable|"],
   ["Stromquelle: Kapazität hinter with/for zählt", "const qm = QUELLE.map((r) => r.exec(segK)).find(Boolean);", "const qm = QUELLE.map((r) => r.exec(z.seg)).find(Boolean);"],
   ["Vorspann: nur Marke/Werbung/Menge", "if (!t.every((w) => istSpec(w) || istTail(w) || PROMO.has(w) || IMMER_AKKU.has(w) || ERSATZ.has(w))) return false;", ""],
   ["Vorspann: dahinter steckt der Akku", "return u.some((w) => BATT_KOPF.test(w)) || ZELLCODE.test(b) || KAPAZITAET.test(b);", "return true;"],
