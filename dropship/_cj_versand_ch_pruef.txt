@@ -16083,3 +16083,13 @@ goldenes-satin-kleid-mit-v-ausschnitt-632300	2607220206141633300	16	9.29	ok	land
 elegantes-armelloses-a-linien-kleid-633400	2607220120361636800	16	8.73	ok	landeseite
 wickelkleid-mit-puffarmeln-und-taillengurtel-620800	2607211345231621500	16	8.63	ok	landeseite
 baby-winterstiefel-mit-fleecefutter-634900	2607220153311635700	16	12.10	ok	landeseite
+elegantes-armelloses-v-neck-kleid-634800	2607211340021635800	16	9.29	ok	landeseite
+langes-v-ausschnitt-baumwollkleid-613500	2607211253351614100	16	10.85	ok	landeseite
+enges-etuikleid-mit-doppelreissverschluss-619300	2607211033311619900	16	9.63	ok	landeseite
+ruckenfreies-maxi-kleid-mit-schlitz-635600	2607210957581636200	16	9.29	ok	landeseite
+gesichtsmaske-mit-photon-technologie-639400	2607210916501630000	7	18.17	ok	landeseite
+herren-langarmshirt-614500	2607211518531615200	16	8.92	ok	landeseite
+doppeltes-kosmetikspiegel-600900	2607220355581601900	7	22.97	ok	landeseite
+lederarmband-mit-amethyst-619300	2607220324561610100	16	5.47	ok	landeseite
+federschmuck-ohrringe-626700	2607220310381627600	16	4.50	ok	landeseite
+karohemd-im-amerikanischen-stil-613600	2607220257061614400	16	9.29	ok	landeseite

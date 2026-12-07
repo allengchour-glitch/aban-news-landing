@@ -4486,3 +4486,6 @@
 16767758074247	Grösse:5:5	2026-12-07	netzrot-fellpullover-fur-hund-und-katze-295872
 16767758041479	Grösse:4:4	2026-12-07	winterpullover-fur-hund-braun-706240
 16767757975943	Farbe:4+Grösse:7:28	2026-12-07	hundelatzchen-weihnachtspattern-moose-064320
+15484627419521	stecker-eu	2026-12-07	led-lichtervorhang-santa-claus-637700
+16767930106247	Menge:4:4	2026-12-07	transparente-3d-plusch-puppen-aufbewahrungstas-624000
+16767929254279	Farbe:2:2	2026-12-07	geometrische-wursthund-aufbewahrung-620400
