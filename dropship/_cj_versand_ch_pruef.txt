@@ -16939,3 +16939,6 @@ elegantes-chiffon-kleid-mit-polka-dots-638200	2607251427571638800	16	9.29	ok	lan
 off-shoulder-polka-dot-midi-kleid-mit-patchwor-601300	2607251425591602000	16	12.07	ok	landeseite
 profi-haarglatter-fur-schonendes-styling-604400	2605121102581604900	16	12.50	ok	landeseite
 gestreiftes-leinen-patchwork-slipdress-612700	2607251422081613400	16	10.39	ok	landeseite
+retro-kleid-mit-blumenprint-und-neckholder-639200	2607251418111639900	16	12.07	ok	landeseite
+blumenkleid-mit-volants-639000	2607251346391639600	16	11.64	ok	landeseite
+besticktes-sommerkleid-616300	2607251321401617100	16	12.36	ok	landeseite
