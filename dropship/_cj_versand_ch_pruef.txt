@@ -15194,3 +15194,4 @@ linnen-henley-shirt-603500	2607160718301604200	16	6.40	ok	landeseite
 grosse-reise-tasche-mit-nass-trockentrennung-627100	2411080549011627300	16	18.09	ok	landeseite
 print-loose-fit-shortsleeve-t-shirt-fur-paare-624400	2607160919371625300	16	7.43	ok	landeseite
 universal-kuchenmaschinen-und-mikrowellen-orga-614900	2607160913331615800	11	54.02	ok	landeseite
+herren-shortsleeve-t-shirt-lassig-bequem-624200	2607160859391625600	16	7.43	ok	landeseite
