@@ -17507,3 +17507,6 @@ elegantes-armelloses-midi-kleid-615400	2607270912341616500	16	7.15	ok	landeseite
 glasbecher-fur-buro-und-zuhause-639800	2607280732201630700	16	11.61	ok	landeseite
 v-ausschnitt-maxikleid-mit-spitze-604200	2607270911361605000	16	9.29	ok	landeseite
 elegantes-figurbetontes-mini-kleid-638800	2607270759381639400	16	7.80	ok	landeseite
+bluse-mit-blumenmuster-und-reverskragen-629600	2607280535241620700	16	7.43	ok	landeseite
+damen-hoodie-slim-fit-rundhals-einfarbig-634800	2607280700381636400	16	8.45	ok	landeseite
+retro-worker-jacke-fur-herren-625900	2607060538351626700	16	18.27	ok	landeseite

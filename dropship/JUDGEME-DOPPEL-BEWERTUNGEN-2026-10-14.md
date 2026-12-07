@@ -80,6 +80,9 @@
 - **Nebenbefund für den Betreiber: 2'904 Bewertungen sind ausgeblendet (`curated=spam`), 2'895 davon mit 1–3★, 2'842 vom
   24.09. (Nachhol-Lauf).**
   - Veröffentlicht sind nur 295 Bewertungen mit 1–3★, gegenüber 11'218 mit 4–5★. Das ist eine Rosinenauswahl.
-  - Ursache vermutlich die Judge.me-Einstellung «nur 4–5★ automatisch veröffentlichen». Nicht geprüft, Entscheid Betreiber.
+  - ~~Ursache vermutlich die Judge.me-Einstellung «nur 4–5★ automatisch veröffentlichen». Nicht geprüft, Entscheid Betreiber.~~
+    **⚠️ WIDERLEGT 07.12.2026:** Es war keine Einstellung, sondern das Skript `judgeme_hide_lowstar.py` einer anderen Sitzung (Branch `origin/claude/luxstyle-ads-search-5i68xa`, 01.10.2026,
+    Regel «nur ≥ 4 Sterne», `PUT curated=spam`, Ledger 2'889 IDs). Auf Betreiber-Entscheid vom 07.12. («1-3 Sterne wieder zeigen ja») wieder gezeigt: `automation/sterne_zeigen_0712.py`,
+    Ledger/Sicherung/Ausnahmen unter `dropship/sterne-0712/`, Rückweg `SCHARF=1 python3 automation/sterne_zeigen_0712.py --zurueck`.
   - Zusammen mit dem offenen Bewertungs-Stopp vom 12.10. gehört das in denselben Entscheid.
 - `bewertungen_nachholen.sh` sucht «^Fertig», der Importer schreibt seit 08.10. «FERTIG:». Das ist harmlos, solange der Stopp gilt.
