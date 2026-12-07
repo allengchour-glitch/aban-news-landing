@@ -16522,3 +16522,16 @@ etuikleid-mit-ruschensaum-631900	2607231201521632600	16	7.80	ok	landeseite
 smartes-ohrenschmalz-entfernungsset-p3-622300	2607231232271623300	7	6.01	ok	landeseite
 warmes-fleece-pyjama-set-mit-kapuze-632900	2607231153461633500	16	12.36	ok	landeseite
 wireless-hdmi-transmitter-fur-tv-621600	2607231146041622301	7	8.64	ok	landeseite
+gestreiftes-strickkleid-mit-halbem-rollkragen-613300	2607231148041613900	16	10.85	ok	landeseite
+kinderwagen-ventilator-mit-schwenkkopf-604900	2607231142071605700	7	24.41	ok	landeseite
+langes-damenkleid-mit-farbigem-print-634600	2607231135541635300	16	9.29	ok	landeseite
+elegantes-a-linien-midikleid-mit-puffarmeln-611800	2607231133581612500	16	13.69	ok	landeseite
+elegantes-a-linien-kleid-mit-broschen-gurtel-636000	2607231130401636600	16	13.03	ok	landeseite
+elegantes-tragerloses-satin-abendkleid-630300	2607231129451631000	16	10.09	ok	landeseite
+armelloses-ruckenfreies-kleid-mit-bindeband-621700	2607231129041622300	16	7.43	ok	landeseite
+elegantes-sommerkleid-mit-blumenmuster-639700	2607231123541630300	16	12.23	ok	landeseite
+elegantes-a-linien-abendkleid-mit-volants-629700	2607231118211620500	16	12.50	ok	landeseite
+loose-fit-hemd-611000	2607231309221611700	16	7.28	ok	landeseite
+zweihundeleine-639900	2607240128201630600	16	10.67	ok	landeseite
+kapuzenkleid-mit-tasche-627900	2607240304541628700	16	10.24	ok	landeseite
+chiffon-kleid-634000	2607240301231634700	16	11.61	ok	landeseite
