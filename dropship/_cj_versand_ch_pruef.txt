@@ -16975,3 +16975,6 @@ damen-strickpullover-mit-blumenmuster-614000	2607251305501615600	16	8.73	ok	land
 mini-saugnapf-halterung-furs-autodach-632600	2607260018021634600	16	14.75	ok	landeseite
 elegantes-mini-kleid-mit-v-ausschnitt-637500	2607252052071638100	16	11.92	ok	landeseite
 damen-retro-kleid-mit-print-und-schmaler-passf-616200	2607251239491619000	16	8.35	ok	landeseite
+herren-jacke-aus-kunstfell-mit-reverskragen-616900	2607251328421618300	16	17.95	ok	landeseite
+automatischer-lockenstab-fur-unterwegs-601500	2605110153331602000	7	15.39	ok	landeseite
+vintage-retro-freizeitjacke-fur-herren-617100	2607251253021617800	16	12.63	ok	landeseite
