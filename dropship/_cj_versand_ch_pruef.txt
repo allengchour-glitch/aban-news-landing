@@ -17320,3 +17320,12 @@ bequeme-herrenhosen-628900	2605200529371629500	16	7.62	ok	landeseite
 schwarzes-kariertes-kissenbezug-606200	2605190355091606800	16	6.96	ok	landeseite
 herrenquarzuhren-606700	2605130621161607200	7	13.55	ok	landeseite
 leder-clutch-617200	2605141053331617700	16	9.29	ok	landeseite
+edler-handtuchring-604900	2607120649571605400	16	6.71	ok	landeseite
+taktiles-burstchen-609700	2607110332121600500	16	5.77	ok	landeseite
+toilettenpapierhalter-615200	2607051001571615900	16	7.99	ok	landeseite
+ai-selfie-stick-mit-3-achsen-gimbal-625400	2605091226471626000	7	16.41	ok	landeseite
+wc-abfalleimer-mit-burstenkopfen-5l-634800	2607010215511635400	16	37.29	ok	landeseite
+schmuckperlen-aus-kupfer-619500	2606060746121610200	16	4.36	ok	landeseite
+4-lagiger-baumwollbadetuch-612000	2605080122211612600	16	9.63	ok	landeseite
+gerader-jeanshosen-615300	2607270757341617900	16	11.38	ok	landeseite
+schlanke-denim-shorts-605300	2607011042231605800	16	10.62	ok	landeseite

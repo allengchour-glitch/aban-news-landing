@@ -840,3 +840,9 @@ pid:16766359404935
 slug:runder-eckziegel-entferner-fur-rasenmaher-32fa8a
 pid:16615804109191
 slug:cardigan-mit-leopardenmuster
+name:weihnachtsstrumpfset3teilig
+pid:16766106927495
+slug:weihnachtsstrumpf-set-3-teilig-santa-schneeman
+pid:1716694561910697984
+pid:16767735202183
+slug:weihnachtsuberraschungs-set-mit-geschenkbox
