@@ -1,0 +1,17 @@
+# Einzel-Akkus (UN3480) / Zellen-Sets, deren englischer CJ-Name + CJ-Kategorie am 07.12.2026 von Hand gemessen wurden (product/query).
+# Aktiv → DRAFT + Tag akku-einzeln-kein-ch-versand (automation/akku_einzeln_wache.py, FIX=1). Rueckweg: dropship/AKKU-EINZELN-0712.md
+2er-pack-18650-li-ion-akkus-3000mah-143681                 # 2Pcs Battery … Li-ion 18650 Batteries · Batteries
+4er-set-18650-li-ion-akkus-3000mah-007233                  # 4Pcs Battery … Li-ion 18650 Batteries · Batteries
+4er-pack-16340-li-ion-akkus-mit-usb-ladegerat-188994       # 4 Pack 16340 RCR123A … Battery USB Battery Charger · Batteries (Zellen im Set)
+4er-pack-cr123a-li-ion-akkus-mit-usb-ladegerat-259265      # dto.
+wiederaufladbare-cr123a-li-ion-akkus-mit-usb-l-054209      # 1300 MAh 16340 CR123A … Li-ion Battery USB Battery Charger · Batteries
+9v-multimeter-li-ion-akku-wiederaufladbar-602000           # 9V Multimeter Rechargeable Lithium-ion Battery · Batteries
+akku-ladegerat-mit-2-li-ion-akkus-3-7v-3000mah-131970      # Battery Charger With 18650 Li-ion Batteries · Batteries (Set mit 2 Zellen)
+batterie-fur-gopro-12-11-10-9-kompakt-kaltbest-613100      # Battery for GoPro Hero 12 11 10 … Charger Kit · Batteries (heute importiert)
+drohnen-akku-609500                                        # Drone Battery · Batteries
+fpv-softbag-lithium-akku-fur-crossing-machine-614600       # FPV Soft Bag … Lithium Battery · Batteries
+gnb-650mah-3s-11-1v-80c-lipo-akku-608100                   # GNB 650mAh 3s 11.1V 80C … FPV Lithium Battery · Batteries
+hochleistungs-akku-fur-modellflugzeuge-850mah-606100       # 850mAh 4S 15.2V 120C … Model Airplane Battery · Batteries
+hochleistungs-lithium-ionen-akku-fur-staubsaug-617400      # High-rate Power Batteries For Vacuum Cleaner Accessories · Batteries
+nanohawk-435hv-1s-300mah-lipo-akku-604600                  # Nanohawk … 1S 300mAh 80C Lipo Battery · Batteries
+elite-wireless-controller-akku-mit-schnelllade-623300      # Elite Wireless Gaming Controller … External Battery · Charger (wie die gedrafteten PS5-Controller-Akkus)

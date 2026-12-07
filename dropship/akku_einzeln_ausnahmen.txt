@@ -1,0 +1,10 @@
+# Handles, die der Titel-Scan der Einzel-Akku-Wache als verdaechtig meldet, die aber KEIN UN3480-Einzelakku sind (Geraet, Ladegeraet, andere Chemie, Knopfzelle).
+# Gemessen am 07.12.2026 an CJ-Name + CJ-Kategorie; je Zeile ein Handle, Grund hinter '#'.
+dayi-lithium-batterie-dieselpumpe-625200                   # Compact And Portable Dayi Lithium Battery · Home Office Storage — Dieselpumpe, Akku-Kit optional
+usb-li-ion-ladegerat-fur-3-7v-akkus-089794                 # Li-ion Battery Charger … USB Charger · Batteries — reines Ladegeraet (Varianten 1pack/2pack = Ladegeraete)
+lithium-akku-ladegerat-611200                              # 42V 2A Lithium Battery Charger · Charger
+drohnen-akku-ladegerat-mit-usb-adapter-612400              # Drone Battery Charger … · Charger
+cr2032-lithium-knopfzelle-3v-381698                        # 5-50x CR2032 … Button Cell · Batteries — Lithium-Metall-Knopfzelle, nicht UN3480
+9v-alkaline-batterien-12er-pack-086402                     # 9V Alkaline Batteries — Alkaline, kein Lithium
+wiederaufladbares-batterie-set-nr-5-nr-7-626900            # No 5 No 7 Rechargeable Battery Set — NiMH, kein Lithium
+akku-adapter-fur-dyson-staubsauger-631600                  # Tool Battery Vacuum Cleaner Tool · Home Office Storage — Adapter
