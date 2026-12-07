@@ -15934,3 +15934,11 @@ feuchtigkeitsmaske-636100	2607210628431636700	3	13.26	ok	landeseite
 sommerliches-armelloses-print-kleid-623100	2607210642281623700	16	9.47	ok	landeseite
 elegantes-midi-kleid-mit-puffarmeln-622100	2607210618591622700	16	9.29	ok	landeseite
 loungedress-plus-size-aus-baumwolle-633400	2607210354591634100	16	9.29	ok	landeseite
+bedrucktes-plisseekleid-mit-v-ausschnitt-605800	2607210354321606500	16	9.47	ok	landeseite
+pailletten-minikleid-mit-fransenkragen-636800	2607210111011637500	16	7.99	ok	landeseite
+hoodie-im-casual-look-630600	2607210357131631300	16	11.64	ok	landeseite
+leckschale-fur-hunde-aus-silikon-638100	2607210138261638800	16	15.70	ok	landeseite
+puffy-bloom-minirock-fur-damen-627100	2607210713291627700	16	8.35	ok	landeseite
+kurzer-a-linien-minirock-im-western-stil-625500	2607210237471626200	16	7.99	ok	landeseite
+gestreifte-freizeithose-mit-weitem-bein-622200	2607210731511622900	16	8.73	ok	landeseite
+reha-geschirr-fur-hunde-636300	2607210612291637100	16	9.63	ok	landeseite

@@ -36,7 +36,7 @@ python3 tools/taegliche_pruefungen.py --selbsttest | --mutation            # Aus
 ## Rückweg
 
 - Nichts mehr schreiben: `VERLAUF_SCHREIBEN` aus `UMGEBUNG` in `tools/taegliche_pruefungen.py` nehmen (oder einfach nie setzen) — `--fortschritt` bleibt eine reine Lesung.
-- Aufseher-Zeile entfernen: die zwei Zeilen `UD=$(grep -m1 "^✅ UHREN-DATENBLATT" …)` und `[ -n "$UD" ] && echo … 📊 …` im Tagesblock löschen.
+- Aufseher-Zeile entfernen: die zwei Zeilen `UD=$(grep -m1 "UHREN-DATENBLATT" "$TP" …)` und `case "$UD" in "✅ "*) echo … 📊 … ;; esac` im Tagesblock löschen.
 - Verlaufsdatei löschen: dann meldet `--fortschritt` «Verlauf zu kurz» (kein Fehler). Gesamt: `git revert` der drei geänderten Dateien.
 
 ## Belege 07.12.2026
