@@ -1926,7 +1926,8 @@ def ki_guthaben():
         if (os.environ.get("GEMINI_API_KEY_TEXT") or "").strip():
             text += " · Social-Bildprüfung läuft über den Gratis-Schlüssel GEMINI_API_KEY_TEXT"
         else:
-            text += " · Social-Posts stehen: kostenlos lösbar mit dem Gratis-Schlüssel GEMINI_API_KEY_TEXT (Karte «Gratis-Schlüssel von Google» auf der Klickliste)"
+            text += (" · Social-Posts stehen: kostenlos lösbar mit dem Gratis-Schlüssel GEMINI_API_KEY_TEXT (Karte «Gratis-Schlüssel von Google» auf der Klickliste); "
+                     "bis dahin urteilt die Sitzung: python3 automation/jury_sitzung.py --liste")
     return text
 
 
