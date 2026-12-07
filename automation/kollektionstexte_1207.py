@@ -6,7 +6,8 @@ ANLASS (GEMESSEN 07.12. ~16:25 UTC, `dropship/VERKAUFS-PUSH-0712.md`, Nachtrag):
 80 Wörter Text. ChatGPT-Sitzungen je Kollektion in 60 Tagen: 0.16 (< 80 Wörter) · 0.58 (80–199) · 1.81 (≥ 200); Warenkorb-Quote 3.3 % · 7.5 % · 12.2 %. ABER: die langen Texte
 stehen auf den wichtigsten Seiten (Auswahlverzerrung) — ob Text Besuche BRINGT, ist offen. Darum KEIN Massenlauf, sondern ein Versuch:
   · Auswahl: 507 geeignete dünne Kollektionen (≥ 20 Produkte, < 80 Wörter, sichere Warengruppen), getrennt nach «besucht (60 T)» und «nicht besucht»,
-    mit festem Zufallskern (seed 1207) je zur Hälfte BEHANDELT (100) und KONTROLLE (100). Zuteilung: dropship/kollektionstexte-1207/zuteilung.json (VOR dem ersten Schreiben).
+    mit festem Zufallskern (seed 1207) 200 gezogen, je zur Hälfte BEHANDELT und KONTROLLE; nach dem Ausschluss riskanter Warengruppen (VOR dem ersten Schreiben, beidseitig)
+    bleiben BEHANDELT 80 und KONTROLLE 86. Zuteilung: dropship/kollektionstexte-1207/zuteilung.json.
   · Die Kontrolle bleibt bis zur Messung (~21.12.) unberührt und bekommt DANACH den Text (kein Entzug).
   · Messung: Sitzungen/Warenkörbe je Kollektion, ChatGPT und alle Quellen, 21 Tage vor gegen 21 Tage nach dem Schreiben, behandelt gegen Kontrolle (`--messen`).
 
