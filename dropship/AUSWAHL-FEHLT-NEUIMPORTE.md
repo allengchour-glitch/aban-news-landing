@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 05:46 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 06:50 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 502 · **295 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 249, teilweise: 31, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 207 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 495 · **287 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 241, teilweise: 31, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 208 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -29,7 +29,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Damen-Sweatshirt für Hundebesitzerinnen (`damen-sweatshirt-fur-hundebesitzerinnen-643648`) | 32 | 32 | 9.49–23.04 | 46.90 | Pink-S, Pink-M, Pink-L, Pink-XL |
 | Katzenpullover aus Polyester, Grösse XS–XL (`katzenpullover-aus-polyester-grosse-xs-xl-915328`) | 30 | 30 | 2.01–5.02 | 16.90 | Red jacquard sweater-XS, Red jacquard sweater-S, Red jacquard sweater-M, Red jacquard sweater-L |
 | Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`) | 29 | 29 | 2.27–6.48 | 16.90 | Green-L, Green-S, Grey-XS, Green-XXL |
-| Doppelstöckiges Federmäppchen aus Kunststoff (`doppelstockiges-federmappchen-aus-kunststoff-811584`) | 29 | 20 | 3.6–3.6 | 16.90 | 1Type, 2Type, 3Type, 4Type |
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Dampf-Gellack-Entfernungsgerät · 16 cm (`dampf-gellack-entfernungsgerat-16-cm-2fddd8`) | 28 | 22 | 13.33–28.67 | 67.90 | Black EU And Silver, White set EU, Black set AU, White EU And AU |
 | Bären-Schlüsselanhänger mit Strass · 13 cm (`baren-schlusselanhanger-mit-strass-13-cm-403840`) | 27 | 20 | 2.82–3.44 | 16.90 | Sapphire blue, Pure pink, Pastel, Sauce purple |
@@ -69,6 +68,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`) | 13 | 13 | 3.5–3.5 | 16.90 | 10, 6, 17, 4 |
 | Schlüsselanhänger Zylinder mit Kristallen (`schlusselanhanger-zylinder-mit-kristallen-680896`) | 13 | 13 | 2.42–2.42 | 16.90 | Cylinder Lvzuan, Cylinder White Diamond, Cylinder Blue Diamond, Cylinder Yellow Diamond |
 | Hausschuhe mit Kuh-Motiv, flauschig (`hausschuhe-mit-kuh-motiv-flauschig-106304`) | 13 | 13 | 3.69–3.69 | 17.90 | White-36to37, White-38to39, White-40to41, White-42to43 |
+| Leder-Kartenhalter mit Reissverschluss (`leder-kartenhalter-mit-reissverschluss-622300`) | 13 | 13 | 3.35–3.35 | 16.90 | Denim Blue, Rose Red, Black, Bean Flour |
 | Stiftetui Student – rechteckig, Canvas (`stiftetui-student-rechteckig-canvas-261376`) | 12 | 12 | 5.25–5.41 | 16.90 | Light Yellow, Light Blue, Khaki, Navy |
 | Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`) | 12 | 12 | 8.43–8.87 | 28.90 | Brown-US, Brown-EU, Brown-UK, Green-US |
 | Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`) | 12 | 12 | 12.22–15.68 | 37.90 | AU-Red, EU-Red, UK-Red, US-Red |
@@ -97,11 +97,13 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Damentasche aus PU-Leder · 30 × 21 × 13 cm (`damentasche-aus-pu-leder-30-21-13-cm-611400`) | 10 | 10 | 4.04–4.04 | 25.90 | Li Pattern Beige-30x21x13, Panda Coffee-30x21x13, Black-30x21x13, Beige-30x21x13 |
 | 4-in-1 Flüssig-Foundation 30 g (`4-in-1-flussig-foundation-30-g-621900`) | 10 | 10 | 2.42–7.56 | 20.90 | 30g, New 30g, 30g set, New 30g set1 |
 | Canvas-Reisetasche mit Tragegriff (`canvas-reisetasche-mit-tragegriff-657024`) | 10 | 10 | 6.77–9.53 | 36.90 | Big black, Big blue, Big brown, Big coffee |
+| Steampunk Damen Long Wallet (`steampunk-damen-long-wallet-b5cbb0`) | 10 | 10 | 5.59–12.95 | 26.90 | FWT008BN, FWT003BN set, FWT003BN, FWT005BN |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
 | Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`) | 9 | 0 | 3.9–6.79 | 38.90 | I, E, G, H |
 | Tarnmuster-Rucksack 20–35 l · Oxford-Gewebe (`tarnmuster-rucksack-20-35-l-oxford-gewebe-940864`) | 9 | 9 | 5.35–5.35 | 25.90 | Khaki, Black, Army Green, Camouflage |
 | Slim Kunstleder Geldbörse mit AirTag-Fach und RFID-Schutz (`slim-leder-geldborse-mit-airtag-fach-und-rfid-157056`) | 9 | 9 | 9.23–15.49 | 27.90 | Combine1, Combine2, Combine3, Combine4 |
+| Echtes Leder Clutch für Damen (`echtes-leder-clutch-fur-damen-bf54bd`) | 9 | 9 | 5.91–5.91 | 16.90 | Rose Red, Blue, Brown, Bean pink |
 | Lockenstab mit Glättfunktion · 35 W (`lockenstab-mit-glattfunktion-35-w-630800`) | 8 | 8 | 9.03–9.38 | 25.90 | Black-EU, Black-US, Black-AUS, Black-UK |
 | Elektrische Silikon-Flaschenbürste mit Akku (`elektrische-silikon-flaschenburste-mit-akku-597888`) | 8 | 8 | 7.25–14.5 | 36.90 | Blue-USB, Pink-USB, Blue set-USB, Pink set-USB |
 | Teleskop-Gehstock mit Sitzfunktion und Klappgriff (`teleskop-gehstock-mit-sitzfunktion-und-klappgr-2b3b9a`) | 8 | 0 | 5.91–22.92 | 75.90 | Black-Folding-2pcs, Black-Telescopic-4pcs, Black-Telescopic-1pc, Black-Telescopic-3pcs |
@@ -118,7 +120,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Yoga-Rad für Rücken und Dehnübungen (`yoga-rad-fur-rucken-und-dehnubungen-263616`) | 8 | 8 | 8.39–8.39 | 42.90 | Outer Purple Inside Blue, Outer Pink Inside Blue, Outer Green Inside Pink, Outer Blue Inside Blue |
 | Holz-Wecker mit digitaler Temperatur- und Feuchtigkeitsanzeige (`holz-wecker-mit-digitaler-temperatur-und-feuch-604800`) | 8 | 8 | 4.86–13.55 | 24.90 | Black, Dark Brown, White, Beige |
 | Freizeitrucksack für Outdoor · 45 l · 900D Oxford (`freizeitrucksack-fur-outdoor-45-l-900d-oxford-dd9cc5`) | 8 | 8 | 7.26–20.83 | 54.90 | Blue, Blue 2, Dark blue, Gray |
-| Portemonnaie mit Reissverschluss kontrastierendem Farbdesign (`portemonnaie-mit-reissverschluss-kontrastieren-840000`) | 8 | 8 | 4.53–4.53 | 16.90 | Black, Pink, White, Khaki |
+| Pull-Belt Damenportemonnaie – 18×9,5×2,5 cm (`pull-belt-damenportemonnaie-18-9-5-2-5-cm-232128`) | 8 | 8 | 8.96–8.96 | 17.90 | Black, Golden Brown Brick Red, Smoke Blue Golden Brown, Red Wine Red |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`) | 7 | 7 | 5.49–12.1 | 25.90 | Blue, Arc, Curved 3 teeth, Plane 3 teeth |
@@ -132,7 +134,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Kerzenständer aus Eisen mit Glasvase (`kerzenstander-aus-eisen-mit-glasvase-216384`) | 7 | 7 | 4.66–8.55 | 32.90 | 1A, 2A, 3A, 4A |
 | Hundepullover mit Tiger-Muster (`hundepullover-mit-tiger-muster-529600`) | 7 | 7 | 5.82–10.39 | 22.90 | Fruit green-Pet XS, Fruit green-Pet S, Fruit green-Pet M, Fruit green-Pet L |
 | Sporttasche Nylon 20–35 l · 41 x 29 x 20 cm (`sporttasche-nylon-20-35-l-41-x-29-x-20-cm-6486c5`) | 7 | 3 | 5.46–5.93 | 27.90 | Red silver sequins-27Inch, Light pink sequins-27Inch, Black letters-27Inch, Dark pink sequins-27Inch |
-| Wochenplaner 2026–2027 · Englisch · Faux-Leder (`wochenplaner-2026-2027-englisch-faux-leder-627200`) | 7 | 7 | 2.19–2.19 | 16.90 | A5-Light Green, A5-Brown, A5-Haze Blue, A5-Gray |
+| Damen Geldbörse aus Leder (`damen-geldborse-aus-leder-7a5fa6`) | 7 | 7 | 8.96–8.96 | 18.90 | Pink, Green, Silver grey, black |
 | Foraging-Matte mit Blumen für kleine Tiere (`foraging-matte-mit-blumen-fur-kleine-tiere-603400`) | 6 | 6 | 2.72–2.72 | 16.90 | Green, Gray, Macarons, Blue And Purple |
 | Bauchtasche für Balance Bikes (`bauchtasche-fur-balance-bikes-625200`) | 6 | 6 | 2.72–2.72 | 16.90 | Dark Brown, Dark Brown Colored Dots, Pink, Pink Color Point |
 | Autoschutzmatte für Türen · 66 × 56 cm (`autoschutzmatte-fur-turen-66-56-cm-154816`) | 6 | 6 | 8.67–13.11 | 32.90 | Beige-Left, Beige-Right, Beige-Double, Black-Left |
@@ -162,8 +164,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Fahrrad-Satteltasche für Kamera · 20 l · wasserdicht (`fahrrad-satteltasche-fur-kamera-20-l-wasserdic-155648`) | 6 | 6 | 7.49–7.49 | 28.90 | Khaki-30x30x16cm, Desert Digital-30x30x16cm, City Digital-30x30x16cm, Jungle Digital-30x30x16cm |
 | Yoga-Sporttasche, 39 × 19 × 23 cm (`yoga-sporttasche-39-19-23-cm-083520`) | 6 | 6 | 7.32–7.32 | 23.90 | Red, Green, Blue, Gray |
 | Faltbare Reisetasche · 56 × 33 × 32 cm (`faltbare-reisetasche-56-33-32-cm-577856`) | 6 | 5 | 12.94–25.88 | 83.90 | Black-56cm×33cm×32cm, Brown-56cm×33cm×32cm, Dark Brown-56cm×33cm×32cm, Gray-56cm×33cm×32cm |
-| Notizbuch mit Schloss · 50 Blatt (`notizbuch-mit-schloss-50-blatt-761728`) | 6 | 6 | 3.95–4.06 | 16.90 | Black, Dark blue, Coffee, Pink |
-| Weibliches Wallet Simple Clutch (`weibliches-wallet-simple-clutch-905280`) | 6 | 6 | 3.97–3.97 | 16.90 | Green, Black, Pink, Blue |
+| Veganes Damen-Faux-Leather-Portemonnaie (`veganes-damen-faux-leather-portemonnaie-00705b`) | 6 | 6 | 3.64–3.64 | 16.90 | Green, Gray, Blue, Black |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -186,11 +187,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Digitale Personenwaage mit LCD-Display (`digitale-personenwaage-mit-lcd-display-5c2be6`) | 5 | 5 | 5.15–6.12 | 39.90 | Rose gold-USB charging, Gentleman black-Battery, Romantic powder-Battery, Pink-USB charging |
 | Baby-Nagelpflege-Set mit Thermometer · 10 Stück (`baby-nagelpflege-set-mit-thermometer-10-stuck-d2f19f`) | 5 | 5 | 3.3–3.4 | 16.90 | Yellow pink, Blue, Yellow blue, Pink |
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
-| Adventskalender Katze aus Acryl, Countdown (`adventskalender-katze-aus-acryl-countdown-604400`) | 5 | 5 | 5.89–11.8 | 21.90 | B, A, C, D |
-| Wasserdichter Schulrucksack für Primarschüler (`wasserdichter-schulrucksack-fur-primarschuler-629500`) | 5 | 5 | 8.29–8.29 | 31.90 | Pink, Purple, Dark Blue, Navy Blue |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
-| Umhängetasche im Retro-Look (`umhangetasche-im-retro-look-91cac5`) | 5 | 3 | 6.16–6.16 | 28.90 | Red, Blue, Beige, Brown |
-| Kurz und schlichte Damen-Geldbörse mit Reissverschluss (`kurz-und-schlichte-damen-geldborse-mit-reissve-800704`) | 5 | 5 | 3.85–3.85 | 16.90 | Black, Blue, Khaki, Pink |
+| Mini-Double-Zipper-Münzbeutel (`mini-double-zipper-munzbeutel-047808`) | 5 | 5 | 3.72–3.72 | 16.90 | Wine Red, Black, Purple, Dark Green |
+| Weibliches Kurzhandtaschen-Wallet mit vielen Kartenfächern (`weibliches-kurzhandtaschen-wallet-mit-vielen-k-103744`) | 5 | 5 | 3.83–3.83 | 16.90 | Red, Black, Light Blue, Light Gold |
+| Kurzes Portemonnaie aus Rindleder (`kurzes-portemonnaie-aus-rindleder-571520`) | 5 | 3 | 9.95–9.95 | 18.90 | Yellow, Red, Purple, Green |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
@@ -224,8 +224,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Magnetisches Wireless-Ladegerät für Smartwatch (`magnetisches-wireless-ladegerat-fur-smartwatch-31a79c`) | 4 | 4 | 6.48–6.82 | 16.90 | Type C-White, USB A-Blue, Type C-Blue, USB A-White |
 | Kalligraphie-Übungsheft für Kinder, 4 Hefte (`kalligraphie-ubungsheft-fur-kinder-4-hefte-799360`) | 4 | 4 | 4.66–4.66 | 16.90 | 4Books A, Calligraphy pen, 4Books B, 4Books C |
 | Federmäppchen mit Tiermotiv, 1 Fach (`federmappchen-mit-tiermotiv-1-fach-600200`) | 4 | 4 | 2.28–2.28 | 16.90 | Spaceman, Spaceman Q Version, Dinosaur, Bear |
-| Handtasche mit Reissverschluss, Karten- und Geldfach (`handtasche-mit-reissverschluss-karten-und-geld-277888`) | 4 | 4 | 6.38–6.38 | 16.90 | Black, Khaki, Reddish brown, Dark brown |
-| Moderne Glas Nachttischlampe – Bronze (`moderne-glas-nachttischlampe-bronze-692096`) | 4 | 4 | 51.93–51.93 | 200.90 | Gold-US, Gold-EU, Gold-UK, Gold-AU |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -253,13 +251,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Mini-Action-Cam mit Bildstabilisierung, 4K (`mini-action-cam-mit-bildstabilisierung-4k-618400`) | 3 | 3 | 19.97–49.48 | 67.90 | 4KA2, 4K, 2k |
 | Futter- und Wasserspender für Katze und H (`futter-und-wasserspender-fur-katze-und-h-156992`) | 3 | 3 | 3.27–5.61 | 51.90 | Suit, Feeder, Water Fountain |
 | Maniküre-Set, 15-teilig, schwarzer Edelstahl (`manikure-set-15-teilig-schwarzer-edelstahl-53fbfb`) | 3 | 3 | 4.42–4.42 | 16.90 | Red, Yellow, Orange |
-| Gaming-Maus mit RGB-Beleuchtung, kabelgebunden (`gaming-maus-mit-rgb-beleuchtung-kabelgebunden-500096`) | 3 | 3 | 5.78–5.78 | 16.90 | White, Black, Orange |
 | Holz-Kopfhörer-Ständer 15 × 21 × 26 cm (`holz-kopfhorer-stander-15-21-26-cm-053504`) | 3 | 3 | 13.46–13.5 | 31.90 | White, Coffee, White B |
-| Notizbuch gegen Aufschieberitis (`notizbuch-gegen-aufschieberitis-650000`) | 3 | 3 | 2.11–2.11 | 16.90 | A1, A2, A3 |
 | Stifteetui aus Oxford-Gewebe, wasserdicht (`stifteetui-aus-oxford-gewebe-wasserdicht-616800`) | 3 | 3 | 6.3–6.3 | 16.90 | Black, Olive, Matcha |
-| Kleine Umhängetasche mit Uhr-Design (`kleine-umhangetasche-mit-uhr-design-bf549c`) | 3 | 3 | 4.37–5.13 | 16.90 | Pink, Black, Grey |
-| Long Rindsleder-Wallet mit Blumenprägung (`long-rindsleder-wallet-mit-blumenpragung-741056`) | 3 | 3 | 13.42–13.42 | 23.90 | Retro Brown, Retro Black, Retro Coffee |
-| Echtleder Coin Purse mit Katzenprägung (`echtleder-coin-purse-mit-katzenpragung-541184`) | 3 | 3 | 13.44–13.44 | 23.90 | Dark Brown, Gray, Brown |
+| Retro Rub Farbiges Skeleton-Skin Damen-Reissverschluss-Portemonnaie (`retro-rub-farbiges-skeleton-skin-damen-reissve-053632`) | 3 | 3 | 10.52–10.52 | 22.90 | Vintage Coffee, Vintage Brown, Vintage Black |
+| Vintage Damen Geldbörse aus Rindsleder (`vintage-damen-geldborse-aus-rindsleder-4fc8b1`) | 3 | 1 | 9.62–9.62 | 19.90 | Red Brown, Brown, Red |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
@@ -293,11 +288,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Einhand-Tastatur mit Maus und Handyhalter (`einhand-tastatur-mit-maus-und-handyhalter-be7b37`) | 2 | 0 | 4.82–14.48 | 28.90 | Black-Suit, Black-Keyboard |
 | Wabi-sabi-Style Carbonisierte Distressed Fruchtschale (`wabi-sabi-style-carbonisierte-distressed-fruch-609700`) | 2 | 2 | 17.01–17.01 | 48.90 | Old Color, Black |
 | Vertikale 2,4-GHz-Funkmaus (`vertikale-2-4-ghz-funkmaus-5f44df`) | 2 | 1 | 5.06–6.85 | 16.90 | Black Charge, Black battery |
-| Leichte kabelgebundene Gaming-Maus mit Wabenstruktur (`leichte-kabelgebundene-gaming-maus-mit-wabenst-d2874b`) | 2 | 2 | 18.24–18.24 | 28.90 | White, Black |
-| Funkmaus kabellos 2,4 GHz mit 4 Tasten (`funkmaus-kabellos-2-4-ghz-mit-4-tasten-731328`) | 2 | 2 | 3.49–3.49 | 16.90 | Black, Silver grey |
-| Gaming-Tastatur mit Maus, bunte Beleuchtung (`gaming-tastatur-mit-maus-bunte-beleuchtung-917184`) | 2 | 2 | 4.12–4.77 | 25.90 | D620 set, S620 set |
 | Vertikale ergonomische Maus mit Kabel (`vertikale-ergonomische-maus-mit-kabel-117184`) | 2 | 2 | 8.52–9.37 | 19.90 | Black-wired, Black-wireless |
 | HDMI-Wireless-Screen-Adapter · 5G (`hdmi-wireless-screen-adapter-5g-c7016d`) | 2 | 1 | 11.24–16.7 | 25.90 | 2.4G, 5G |
-| Verstellbare Sitzposition-Hilfe für den Schreibtisch (`verstellbare-sitzposition-hilfe-fur-den-schrei-628200`) | 2 | 2 | 9.95–9.95 | 36.90 | Blue, Pink |
 | Pop-up-Buch 3D-Modell Sakura Town · 18,2 cm (`pop-up-buch-3d-modell-sakura-town-18-2-cm-605600`) | 2 | 2 | 15.42–15.42 | 40.90 | SL01A Dream Hunting Dunhuang, SL02A Sakura Town |
 | Silikon-Atmosphere Nachtlicht mit Blumen- und Hundemotiv (`silikon-atmosphere-nachtlicht-mit-blumen-und-h-797696`) | 2 | 2 | 5.24–5.77 | 16.90 | 1w-Racket Style, 1w-Remote Control Type |
+| Handgemachte Baumwoll-Tassel-Tasche (`handgemachte-baumwoll-tassel-tasche-63839a`) | 2 | 2 | 3.69–3.69 | 16.90 | Khaki, White |

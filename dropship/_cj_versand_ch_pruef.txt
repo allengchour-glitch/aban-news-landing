@@ -15640,3 +15640,11 @@ pineapple-bun-kopfkissen-614100	2607190513021614800	16	19.32	ok	landeseite
 retro-kopftuch-635900	2607190647491636700	16	5.47	ok	landeseite
 tastatur-keycaps-633200	2607190626281634000	16	11.46	ok	landeseite
 bauch-massager-631600	2607190607381632200	7	13.55	ok	landeseite
+led-tischlampe-625100	2607190832351626300	7	44.76	ok	landeseite
+teleobjektiv-set-626300	2508290950231626500	16	6.01	ok	landeseite
+lauflernschuhe-mit-led-licht-610000	2412210242201610700	7	12.64	ok	landeseite
+frohliche-kinder-regenstiefel-627900	2410121253401628100	16	10.55	ok	landeseite
+regenstiefel-fur-kinder-mit-tier-motiven-608800	2410121248131609100	16	13.43	ok	landeseite
+warme-britische-kinder-stiefeletten-mit-fleece-627700	2410080409131627900	16	7.89	ok	landeseite
+niedliche-anti-rutsch-kinder-regenstiefel-625900	2410010850131626200	16	8.92	ok	landeseite
+baby-lauflernschuhe-mit-klettverschluss-608200	2409280511551608400	16	8.35	ok	landeseite
