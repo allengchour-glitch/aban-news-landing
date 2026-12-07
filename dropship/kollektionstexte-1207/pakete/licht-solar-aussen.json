@@ -1,0 +1,130 @@
+{
+ "handle": "licht-solar-aussen",
+ "titel": "Solarleuchten & Aussenleuchten",
+ "aktiv_gelesen": 52,
+ "produkte_gesamt_laut_shop": 126,
+ "beschreibung_alt_html": "<p>Solar &amp; Aussenbeleuchtung für Garten &amp; Balkon.</p>",
+ "seo_alt": {
+  "title": "Solar- & Aussenleuchten für Garten und Balkon | LuxeStyle Schweiz",
+  "description": "Solarlampen, Wegleuchten und Lichterketten fürs Aussen – ohne Kabel, ohne Stromkosten. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe."
+ },
+ "mitglieder_titel": [
+  "Solar-Schneeflocken-Gartenleuchte mit Erdspiess",
+  "Solar-Licht für Garten und Innenhof",
+  "Wasserbehälter 20 L – Solar-Bademischung",
+  "Solar-Licht für Camping – faltbare, wasserdichte Laterne",
+  "Solar-Tischlampe für Aussenbereiche",
+  "Solar-Wandlampe mit Bewegungssensor",
+  "Solar Gartenleuchte zum Aufhängen",
+  "Solar-Glaskugel-Gartendekoration",
+  "5-in-1 tragbares Solar-Notfallradio",
+  "Solar-Multifunktionsradio mit Handkurbel",
+  "Weihnachts-Solar-Lampe für den Garten",
+  "Weihnachtsdeko: Solar-Weihnachtsmann-Lampe",
+  "Solar-Gartenlampe Ente",
+  "Solarlampe im Eisblock-Design für den Aussenbereich",
+  "Solar-Handkurbelradio 10000 mAh Notfall-Ladegerät & Leselicht",
+  "Herrenuhr mit Solar-Quarzwerk",
+  "Solar-Rucksack für Sport und Outdoor (10L)",
+  "Solar-Alarm mit Infrarot-Sensor",
+  "Solar-Lüfterkappe mit LED und Akku",
+  "Mobiles Solar-Panel zum Laden (7W)",
+  "Leuchtendes Hundehalsband mit Solar- und USB-Ladefunktion",
+  "Solar-Strassenleuchte mit Farbwarnlicht",
+  "Faltbares 20W Solar-Ladegerät mit Dual-USB",
+  "Solar-Gartenleuchte mit warmweissem Licht",
+  "Solar-Charging-Rucksack",
+  "Solarlampe mit LED-Beleuchtung",
+  "Solar-Ladegerät für den Campingausflug",
+  "Solar-Ladepanel",
+  "Faltbares Solar-Ladegerät",
+  "Solar-Ladegerät für Handy & Tablet",
+  "Wasserdichte Solar-Sportuhr mit langer Ausdauer",
+  "Solar-Überwachungskamera-Attrappe mit Licht",
+  "Solar-Laderegler für Strassenlampen",
+  "Elegante Herrenuhr mit Solar-Quarzwerk",
+  "Solar-Rucksack mit Ladefunktion",
+  "Faltbares 10W Solar-Ladegerät",
+  "Solar-Ladegerät für Handy und Tablet",
+  "Solar-Überwachungskamera V360Pro Outdoor Nachtsicht",
+  "Solar-Klemmlampe",
+  "Wasserdichte Outdoor-Solarlampe · Solar oder Batterie"
+ ],
+ "beleg_woerter": [
+  "solar-ladegerät (6×)",
+  "wasserdichte (5×)",
+  "outdoor (3×)",
+  "solar- (3×)",
+  "faltbares (3×)"
+ ],
+ "tags_haeufig": [
+  "elektronik (21×)",
+  "gadget (21×)",
+  "tech (21×)",
+  "wohnen (18×)",
+  "beleuchtung (13×)",
+  "lampe (12×)",
+  "trend (12×)",
+  "dekoration (11×)",
+  "geschenk (7×)",
+  "licht (7×)",
+  "accessoire (7×)",
+  "aufbewahrung (7×)",
+  "haushalt (7×)",
+  "organizer (7×)"
+ ],
+ "typen": [
+  "Elektronik (14×)",
+  "Beleuchtung (10×)",
+  "Gadget (7×)",
+  "Aufbewahrung & Organizer (7×)",
+  "Partydeko & Ballone (4×)",
+  "Taschen (4×)"
+ ],
+ "optionen": [
+  "Farbe (21×)",
+  "Modell (5×)",
+  "Menge (2×)",
+  "Leistung (2×)",
+  "Ausführung (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  112.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "auto-aussen-dekor-licht",
+   "titel": "Aufkleber, Folien & Beleuchtung"
+  },
+  {
+   "handle": "kameras-aussen-solar",
+   "titel": "Aussen- & Solarkameras"
+  },
+  {
+   "handle": "licht-nachtlicht-projektor",
+   "titel": "Nachtlicht & Projektoren"
+  },
+  {
+   "handle": "licht-tischlampe",
+   "titel": "Tischlampen & Schreibtischlampen"
+  },
+  {
+   "handle": "solar-energie",
+   "titel": "Solar & Outdoor-Energie"
+  },
+  {
+   "handle": "licht-decken-steh",
+   "titel": "Stehlampen & Deckenlampen"
+  },
+  {
+   "handle": "licht-led-strip",
+   "titel": "LED-Strips & Lichterketten"
+  },
+  {
+   "handle": "camping-licht-outdoor",
+   "titel": "Outdoor-Licht & Tools"
+  }
+ ],
+ "gruppe": "behandelt"
+}

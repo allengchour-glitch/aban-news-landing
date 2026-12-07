@@ -1,0 +1,132 @@
+{
+ "handle": "geometrischer-schmuck",
+ "titel": "Geometrischer Schmuck",
+ "aktiv_gelesen": 57,
+ "produkte_gesamt_laut_shop": 67,
+ "beschreibung_alt_html": "<p>Schmuck mit geometrischen Formen, darunter Ringe, Ketten, Armbänder und Ohrringe.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schmuck-stil-gruppe\">Stile</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Geometrischer Schmuck online kaufen | LuxeStyle CH",
+  "description": "Geometrischer Schmuck online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Geometrische Halskette im Sweet-Cool-Stil",
+  "Geometrischer Ring mit Zirkonia",
+  "Minimalistische geometrische Ohrstecker aus Edelstahl",
+  "Brosche mit Geometrie-Totem",
+  "Minimalistischer Ring aus Silber mit geometrischer Form",
+  "Geometrisches Ring-Set für Frauen",
+  "Zirkonia-Ring schmal mit geometrischem Design",
+  "Geometrisches Schneeflocken-Armband",
+  "Brosche mit Steinbesatz in geometrischer Form",
+  "Armband mit geometrischem Zirkonia-Quadrat",
+  "Herren-Lederarmband mit geometrischem Muster",
+  "Geometrische Metall-Disc Layered Halskette",
+  "Buntes Armband im geometrischen Design",
+  "Armreif mit geometrischen Zirkonia-Akzenten",
+  "Geometrisches Armband mit farbigen Natursteinen",
+  "Handgemachtes Lederarmband mit Herz- und Geometrie-Elementen",
+  "Armband Naturstein, handgemacht, Herz & Geometrie",
+  "Geometrischer Edelstahlring mit Textur",
+  "Geometrisches Titanstahl-Armband mit Zirkonia",
+  "Vielseitiges Armband im geometrischen Stil",
+  "Geometrischer Zirkonia-Ring für Frauen",
+  "Personalisiertes geometrisches Armband für Damen",
+  "Geometrisches Kettchen in Edelstahl",
+  "Geometrisches Lederarmband",
+  "Geburtsstein-Armband – Geometrischer Würfel",
+  "Geometrisches Armband mit Strass-Schloss",
+  "Geometrische Edelstahl-Ohrringe für Damen",
+  "Geometrischer Blatt-Ring für Damen",
+  "Offener Ring – Geometrisch & Chic",
+  "Geometrischer Kunstharz-Ring",
+  "Geometrische Quadrat Pailletten Halskette",
+  "Geometrischer Geburtsstein-Ring",
+  "Damenring mit Zirkonia, Geometrisch",
+  "Titan-Stahl Ohrringe «Geometrische Muster»",
+  "Geometrisches Kupfer-Armband für Herren",
+  "Geometrischer Edelstahlring im French-Stil",
+  "Eleganter Ring mit geometrischem Design",
+  "Exzentrisch Geometrischer Damenring",
+  "Edler geometrischer Ring",
+  "Geometrischer Ring"
+ ],
+ "beleg_woerter": [
+  "geometrischer (17×)",
+  "geometrische (13×)",
+  "geometrisches (10×)",
+  "armband (8×)",
+  "geometrischem (7×)",
+  "ring (6×)",
+  "zirkonia (5×)",
+  "halskette (4×)",
+  "design (4×)",
+  "geometrischen (4×)",
+  "ohrstecker (3×)",
+  "edelstahl (3×)"
+ ],
+ "tags_haeufig": [
+  "schmuck (57×)",
+  "geschenk (56×)",
+  "damen (55×)",
+  "ring (9×)",
+  "kette (8×)",
+  "ketten (8×)",
+  "geschenkwelt-unter30 (8×)",
+  "armband (4×)",
+  "geschenkwelt-sie (3×)",
+  "geschenkwelt-preishits (3×)",
+  "accessoire (2×)",
+  "geschenkidee (2×)",
+  "geschenkideen (2×)",
+  "geschenkwelt-alle (2×)"
+ ],
+ "typen": [
+  "Schmuck (57×)"
+ ],
+ "optionen": [
+  "Farbe (22×)",
+  "Grösse (13×)",
+  "Ausführung (9×)",
+  "Modell (8×)",
+  "Material (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  71.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "schmuck",
+   "titel": "Schmuck"
+  },
+  {
+   "handle": "schmuck-motiv-gruppe",
+   "titel": "Schmuck nach Motiv"
+  },
+  {
+   "handle": "schmuck-stil-gruppe",
+   "titel": "Schmuck nach Stil"
+  },
+  {
+   "handle": "schmuck-zubehoer-gruppe",
+   "titel": "Zubehör & Aufbewahrung"
+  },
+  {
+   "handle": "vintage-retro-schmuck",
+   "titel": "Vintageschmuck & Retro-Schmuck"
+  },
+  {
+   "handle": "herz-schmuck",
+   "titel": "Herz-Schmuck"
+  },
+  {
+   "handle": "schmuck-sets-gruppe",
+   "titel": "Sets, Broschen & Körperschmuck"
+  },
+  {
+   "handle": "wasserfester-schmuck",
+   "titel": "Wasserfester Schmuck"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

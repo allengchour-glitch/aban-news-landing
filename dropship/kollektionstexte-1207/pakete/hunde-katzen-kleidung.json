@@ -1,0 +1,131 @@
+{
+ "handle": "hunde-katzen-kleidung",
+ "titel": "Hunde- & Katzenkleidung",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 370,
+ "beschreibung_alt_html": "<p>Mäntel, Pullover, Regenjacken und Kostüme für Hunde und Katzen — warm, wasserdicht oder zum Feiern.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-haustier\">Haustiere</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Hunde- & Katzenkleidung online kaufen | LuxeStyle CH",
+  "description": "Hunde- & Katzenkleidung: Mäntel, Pullover, Regenjacken und Kostüme. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Herbst-Winter-Haustier-Cotton-Westen",
+  "Hundeweste",
+  "Hundepullover mit Bärenmotiv",
+  "Winter-Hundemantel mit Karomuster und Reissverschluss",
+  "Tiger Kostüm für Golden Retriever",
+  "Hundestrickpullover Set in Blau/Weiss",
+  "Hundebauch-Wrap Jacke",
+  "Warme, wasserdichte Winterjacke für kleine Hunde",
+  "Hunde Lederjacke mit Adler-Stickerei",
+  "Hundepullover im Sport-Design",
+  "Reflektierende Haustierjacke",
+  "Hundekleidung mit Blumenmuster",
+  "Wasserdichte Hunde-Regenjacke",
+  "Winter-Weste für Hunde und Katzen",
+  "Warme Winterjacke für Hunde",
+  "Roter Weihnachtspullover für Hunde",
+  "Hunde Pullover Zweiteiler Baumwolle Fleece",
+  "Wollmütze für Hunde mit Bommel, rot",
+  "Warmes Sweater für haarlose Katzen",
+  "Elch-Themen-Weste für Haustiere",
+  "Hundepullover gestreift für Frühling und Herbst",
+  "Dünne Fleece Jacke für haarlose Katzen",
+  "Teddy-Hundejacke für Herbst und Winter",
+  "Baumwollweste für Hunde, Grösse S bis 5XL",
+  "Haustier Sweater Prinzessinrock aus Wolle",
+  "Verstellbare, rutschfeste Hunde-Outdoorschuhe",
+  "Warmpullover für Haustiere",
+  "Tierrettungsweste",
+  "Reflektierende Plaid-Weste für Hunde",
+  "Wintermantel für Sphynx-Katzen, extradicke Lammwolle mit Fleece-Futter",
+  "Winter Haustierjacke in Kaschmir-Optik",
+  "Zeitungsdruck Baumwoll-Kleid für Haustiere",
+  "Polarfleece-Pullover für grosse Hunde",
+  "Hundepullover aus Wolle in Gelb, Grössen S bis XXL",
+  "Kleiner Hund Zwei-Beine-Kostüm",
+  "Flauschiger Pullover für Hunde und Katzen",
+  "Welpen Pullover Herbst & Winter",
+  "Bondi Blue Katzenpullover für Katzen",
+  "Hundewinterpullover gross 4XL-7XL",
+  "Bichon Pomeranian Teddy Schnauzer Pullover braun"
+ ],
+ "beleg_woerter": [
+  "hunde (16×)",
+  "hundepullover (8×)",
+  "herbst (7×)",
+  "winter (7×)",
+  "katzen (6×)",
+  "pullover (4×)",
+  "haustiere (4×)",
+  "wolle (3×)",
+  "hund (3×)"
+ ],
+ "tags_haeufig": [
+  "haustier (58×)",
+  "hund (58×)",
+  "pet (58×)",
+  "pullover (21×)",
+  "sub-tierkleidung (16×)",
+  "winter-kaelte (15×)",
+  "jacke (9×)",
+  "sub-hund (8×)",
+  "weste (4×)",
+  "sub-katze (4×)",
+  "mantel (3×)",
+  "maentel (2×)",
+  "decke (1×)",
+  "aufbewahrung (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (58×)",
+  "Aufbewahrung & Organizer (1×)",
+  "Spielzeug & Spiele (1×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (43×)",
+  "Ausführung (1×)",
+  "Modell (1×)",
+  "Motiv (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  34.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "haustier-hunde",
+   "titel": "Hunde"
+  },
+  {
+   "handle": "haustier-katzen",
+   "titel": "Katzen"
+  },
+  {
+   "handle": "tier-leinen-kleidung",
+   "titel": "Leinen, Geschirre & Tierkleidung"
+  },
+  {
+   "handle": "tier-halsbaender-katzen",
+   "titel": "Katzenhalsbänder"
+  },
+  {
+   "handle": "tier-betten-katzen",
+   "titel": "Betten & Nester für Katzen"
+  },
+  {
+   "handle": "trinkbrunnen-katzen",
+   "titel": "Trinkbrunnen für Katzen & Hunde"
+  },
+  {
+   "handle": "tier-geschirre-katzen",
+   "titel": "Katzengeschirre"
+  },
+  {
+   "handle": "tier-betten-hunde",
+   "titel": "Betten & Matten für Hunde"
+  }
+ ],
+ "gruppe": "behandelt"
+}

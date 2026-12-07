@@ -1,0 +1,107 @@
+{
+ "handle": "kuechengeraete-zubehoer",
+ "titel": "Zubehör für Küchengeräte",
+ "aktiv_gelesen": 22,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Zubehör für Küchengeräte aus unserem Sortiment.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/kuechengeraete-alle\">Küchengeräte</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Zubehör für Küchengeräte online kaufen | LuxeStyle CH",
+  "description": "Zubehör für Küchengeräte online kaufen. Zubehör für Küchengeräte aus unserem Sortiment. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Ölfilter aus Edelstahl für Fritteusen",
+  "Ozon-Luftreiniger für Kühlschrank",
+  "Kochfeld-Feuerabdeckung aus Kupfer",
+  "Grillrost für Air Fryer, rechteckig, 8 Quarts",
+  "Nudelständer klappbar, drehbar",
+  "Staubschutzhülle für Küchengeräte",
+  "Silikon-Topfuntersetzer für Heissluftfritteusen",
+  "4er-Set Silikon-Backformen für Heissluftfritteusen",
+  "Multifunktionales Ofengitter aus Edelstahl",
+  "Silikon-Topf für Heissluftfritteusen",
+  "Geschirrspüler-Zubehörkorb",
+  "Hitzebeständige Silikonform für Heissluftfritteusen",
+  "Silikon-Abdichtung für Spülmaschine",
+  "Dishwasher-Beistellkorb",
+  "Silikon-Mikrowellendeckel",
+  "Ölfilter für Kupfer-Chips und Frittierkorb",
+  "Silikon-Einsatz mit Deckel für Mixer",
+  "Yunmi Kühlschrank Geruchsfilter Kräuter",
+  "Kühlschrank Deodorant Sterilisator",
+  "Ofen- und Herdknopf-Ersatzteil",
+  "Mixer-Paddel-Ersatz",
+  "Mikrowellen-Sandwich-Maker"
+ ],
+ "beleg_woerter": [
+  "heissluftfritteusen (4×)",
+  "kühlschrank (3×)",
+  "ölfilter (2×)",
+  "edelstahl (2×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (18×)",
+  "kochen (14×)",
+  "kueche (14×)",
+  "aufbewahrung (4×)",
+  "organizer (4×)",
+  "wohnen (4×)",
+  "korb (3×)",
+  "heilversprechen-risiko (2×)",
+  "elektronik (2×)",
+  "gadget (2×)",
+  "kuehlschrank (2×)",
+  "tech (2×)",
+  "trend (2×)",
+  "geschenkidee (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (16×)",
+  "Aufbewahrung & Organizer (4×)",
+  "Gadget (2×)"
+ ],
+ "optionen": [
+  "Farbe (7×)",
+  "Ausführung (2×)",
+  "Modell (2×)",
+  "Grösse (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  39.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "auto-zubehoer",
+   "titel": "Auto-Zubehör"
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "titel": "Auto & KFZ-Zubehör"
+  },
+  {
+   "handle": "handy-zubehoer",
+   "titel": "Handy-Zubehör"
+  },
+  {
+   "handle": "kuechengeraete-alle",
+   "titel": "Küchengeräte"
+  },
+  {
+   "handle": "computer-zubehoer",
+   "titel": "Computer & Zubehör"
+  },
+  {
+   "handle": "schmuck-zubehoer-gruppe",
+   "titel": "Zubehör & Aufbewahrung"
+  },
+  {
+   "handle": "konsolen-zubehoer",
+   "titel": "Konsolen & Zubehör"
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "titel": "Ersatzteile & Zubehör"
+  }
+ ],
+ "gruppe": "behandelt"
+}

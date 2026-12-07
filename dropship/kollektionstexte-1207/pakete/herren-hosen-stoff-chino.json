@@ -1,0 +1,103 @@
+{
+ "handle": "herren-hosen-stoff-chino",
+ "titel": "Chinohosen & Stoffhosen",
+ "aktiv_gelesen": 21,
+ "produkte_gesamt_laut_shop": 21,
+ "beschreibung_alt_html": "<p>Chino- &amp; Stoffhosen aus unserer Auswahl «Hosen» für Herren.</p>",
+ "seo_alt": {
+  "title": "Chino- & Stoffhosen online kaufen | LuxeStyle CH",
+  "description": "Chino- & Stoffhosen für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Weite Anzughose",
+  "Kord-Hose mit schmalem Schnitt und leichtem Schlag",
+  "Business Stretch Freizeithose für Herren",
+  "Vintage Relaxed-Fit Stoffhose für Herren",
+  "Schmale Herrenhosen",
+  "Business-Casual Stretch-Hose",
+  "Lockere Hongkong-Style Gerade Chinos",
+  "Schmale Herrenhose, bequem, gerade Passform, multifunktional",
+  "Retro-Chino Fünfstern",
+  "Herren-Anzughose mit Kniebund",
+  "Retro-Herren-Trouser",
+  "Einheitliche Herren-Trousers",
+  "Herren-Trouser mit 3D-Tasche",
+  "Cordschnurhosen für Herren, plus Grösse",
+  "Business-Hose für Herren",
+  "Schmale Arbeitshosen",
+  "Weite Cordhose für Herren",
+  "Herren Anzughose Straight Fit",
+  "Freizeit-Sweatpants für Herren mit Kordelzug",
+  "Herren Leinen-Hose «Lino» · Straight-Leg",
+  "Herren-Leinenhose «Lino» – locker & atmungsaktiv"
+ ],
+ "beleg_woerter": [
+  "schmale (3×)",
+  "anzughose (2×)",
+  "weite (2×)",
+  "gerade (2×)",
+  "lino (2×)"
+ ],
+ "tags_haeufig": [
+  "herren (20×)",
+  "mode (19×)",
+  "hose (11×)",
+  "hosen (11×)",
+  "herren-mode (5×)",
+  "sommer-2026 (2×)",
+  "fitness (1×)",
+  "outdoor (1×)",
+  "sport (1×)",
+  "fuenfstern (1×)",
+  "groesse (1×)",
+  "vegan (1×)"
+ ],
+ "typen": [
+  "Herrenmode (19×)",
+  "Sport & Outdoor (1×)",
+  "Hose (1×)"
+ ],
+ "optionen": [
+  "Grösse (20×)",
+  "Farbe (16×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  20.9,
+  39.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "damen-hosen-stoff",
+   "titel": "Stoffhosen & Business-Hosen"
+  },
+  {
+   "handle": "damen-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "herren-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "damen-hosen-weit",
+   "titel": "Weite Hosen & Culottes"
+  },
+  {
+   "handle": "herren-sneaker-canvas-stoff",
+   "titel": "Canvasschuhe & Stoffschuhe"
+  },
+  {
+   "handle": "herren-hosen-freizeit",
+   "titel": "Freizeithosen"
+  },
+  {
+   "handle": "herren-hosen-cargo",
+   "titel": "Cargohosen"
+  },
+  {
+   "handle": "kinder-oberteile-kleider-hosen",
+   "titel": "Oberteile, Kleider, Hosen & Jacken"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

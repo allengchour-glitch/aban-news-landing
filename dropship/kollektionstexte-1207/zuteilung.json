@@ -1,0 +1,1419 @@
+{
+ "erstellt": "2026-12-07",
+ "seed": 1207,
+ "regel": "zufällig, getrennt nach besucht/unbesucht (60 T), je Hälfte behandelt/Kontrolle; Kontrolle bekommt erst nach der Messung (~21.12.) Text",
+ "behandelt": [
+  "blumen-schmetterlingsschmuck",
+  "blumen-schmetterlingsschmuck-ohrringe",
+  "campingmoebel-haengematten",
+  "choker-layering-ketten",
+  "damen-bademode-bikini",
+  "damen-blusen",
+  "damen-blusen-bluse",
+  "damen-blusen-hemden",
+  "damen-geldboersen",
+  "damen-hosen",
+  "damen-jacken-cape",
+  "damen-jeans-gerade",
+  "damen-jeans-highwaist",
+  "damen-kleider-aline",
+  "damen-kleider-business",
+  "damen-kleider-figurbetont",
+  "damen-kleider-freizeit",
+  "damen-kleider-spitze",
+  "damen-pullover-v",
+  "damen-sandalen",
+  "damen-sandalen-flach",
+  "damen-schals-tuecher-wolle-kaschmir",
+  "damen-shorts-jeans",
+  "damen-sportschuhe-laufschuhe",
+  "damen-strickjacken-cardigan",
+  "damen-strickjacken-kapuze",
+  "damen-tops-schulterfrei",
+  "damen-tops-spitze",
+  "damen-umhaengetaschen-schultertaschen",
+  "deko-objekte-accessoires",
+  "edelstahl-titanarmbaender",
+  "edelstahl-titanarmbaender-zirkonia",
+  "edelstahl-titanringe",
+  "herren-aktentaschen",
+  "herren-hemden-kariert",
+  "herren-hemden-leinen",
+  "herren-hosen-arbeit",
+  "herren-hosen-cargo",
+  "herren-hosen-outdoor",
+  "herren-jacken-hemdjacke",
+  "herren-jacken-uebergang",
+  "herren-jeans-straight",
+  "herren-shorts",
+  "herren-sneaker",
+  "herren-sneaker-high-top",
+  "herren-wanderschuhe",
+  "herren-winterschuhe",
+  "herrenarmbaender",
+  "herz-schmuck",
+  "hunde-katzen-kleidung",
+  "hundebetten",
+  "ketten-mit-anhaenger",
+  "ketten-mit-anhaenger-herz",
+  "kuechengeraete-zubehoer",
+  "laptop-reise",
+  "leder-reise",
+  "lederarmbaender-stahl",
+  "minimalistischer-schmuck",
+  "minimalistischer-schmuck-ringe",
+  "naehen-sticken-stricken",
+  "portemonnaies-geldboersen",
+  "reise-rucksaecke",
+  "reise-rucksaecke-outdoor",
+  "schlagsport-tischtennis-tennis",
+  "shorts-bermudas",
+  "sneaker-sportschuhe",
+  "tier-betten-hunde",
+  "tier-betten-katzen",
+  "tier-erhoehte-naepfe",
+  "tier-halsbaender-katzen",
+  "tier-halsband-leine-sets",
+  "tier-leinen-doppel",
+  "tischdecken-schuerzen",
+  "toepfe-kochgeschirr-sets",
+  "trinkflaschen-thermosflaschen",
+  "tueren-fenster-moebelbeschlaege",
+  "vergoldete-armbaender",
+  "vintage-retro-schmuck-stahl",
+  "wander-wasserdicht",
+  "wandteppiche-wandbehaenge"
+ ],
+ "kontrolle": [
+  "angeln",
+  "angeln-angelzubehoer",
+  "armbaender-metall-edelstahl",
+  "ballsportschuhe",
+  "bettwaesche-satin-baumwolle",
+  "blumen-schmetterlingsschmuck-armbaender",
+  "canvas-vintage-rucksaecke",
+  "damen-geldboersen-leder",
+  "damen-hausschuhe",
+  "damen-hoodies-kapuzenpullover",
+  "damen-hoodies-oversize",
+  "damen-hosen-stoff",
+  "damen-jacken-maentel-maentel",
+  "damen-jeans-weit",
+  "damen-keilsandalen",
+  "damen-keilsandalen-keil",
+  "damen-keilsandalen-plateau",
+  "damen-kleider-jeans",
+  "damen-kleider-midi",
+  "damen-kleider-mini",
+  "damen-kleider-samt",
+  "damen-kleider-strick",
+  "damen-kleider-traeger",
+  "damen-kopfbedeckung-caps",
+  "damen-nachtwaesche-nachthemd",
+  "damen-reisetaschen",
+  "damen-sport-leggings",
+  "damen-stiefel",
+  "damen-stiefel-hohe-stiefel",
+  "damen-umhaengetaschen",
+  "damen-wanderschuhe",
+  "garn-wolle-nadeln",
+  "geometrischer-schmuck",
+  "handarbeit-stickerei",
+  "handtuecher-baumwolle",
+  "haustier-katzen",
+  "herren-businessschuhe-derby-oxford",
+  "herren-handtaschen",
+  "herren-hemden-hawaii-strand",
+  "herren-hemden-kurzarm",
+  "herren-hemden-langarm",
+  "herren-hosen-stoff-chino",
+  "herren-jacken-maentel-lang",
+  "herren-pullover",
+  "herren-sportschuhe",
+  "herren-sportschuhe-training-fitness",
+  "herren-umhaengetaschen",
+  "herz-schmuck-ringe",
+  "kerzen-seifenformen",
+  "kissenbezuege",
+  "kochen-backen",
+  "kochutensilien-holz",
+  "korea-frankreich-oldmoney-schmuck",
+  "laptop-leder",
+  "laptop-taschen-huellen",
+  "lenkradbezuege",
+  "minimalistischer-schmuck-armbaender",
+  "moebel-hocker-tische",
+  "ohrhaenger-tropfenohrringe",
+  "punk-gothic-schmuck-armbaender",
+  "regale-holz-bambus",
+  "regale-wandregale",
+  "rucksaecke-motorrad",
+  "schluessel-taschenanhaenger",
+  "socken-strumpfe",
+  "stoffe-baumwolle-twill",
+  "teller-schalen-geschirrsets",
+  "teppiche-fussmatten",
+  "thermobecher-isoliert",
+  "tier-futterautomaten-smart",
+  "tier-geschirre-katzen",
+  "tier-kratzmoebel",
+  "tier-leinen-roll",
+  "tier-naepfe-doppel",
+  "tier-naepfe-fuettern",
+  "tier-schmuck",
+  "tischdecken-schuerzen-schuerzen",
+  "toepfe-pfannen-backen",
+  "trinkflaschen-strohhalm-tee",
+  "verstellbare-offene-ringe",
+  "wandbilder-uf-leinwand",
+  "wandbilder-uf-poster",
+  "wasserdichte-rucksaecke",
+  "wasserkocher-kaffee-zubehoer",
+  "wd-reise",
+  "zirkonia-strass-ohrringe"
+ ],
+ "basis": {
+  "damen-blusen-bluse": {
+   "n": 323,
+   "w": 17,
+   "s60": 1,
+   "g60": 0
+  },
+  "ketten-mit-anhaenger": {
+   "n": 142,
+   "w": 18,
+   "s60": 1,
+   "g60": 1
+  },
+  "shorts-bermudas": {
+   "n": 349,
+   "w": 32,
+   "s60": 1,
+   "g60": 1
+  },
+  "choker-layering-ketten": {
+   "n": 22,
+   "w": 12,
+   "s60": 1,
+   "g60": 0
+  },
+  "hunde-katzen-kleidung": {
+   "n": 370,
+   "w": 18,
+   "s60": 1,
+   "g60": 0
+  },
+  "herz-schmuck": {
+   "n": 158,
+   "w": 17,
+   "s60": 1,
+   "g60": 1
+  },
+  "blumen-schmetterlingsschmuck": {
+   "n": 164,
+   "w": 14,
+   "s60": 2,
+   "g60": 1
+  },
+  "tueren-fenster-moebelbeschlaege": {
+   "n": 26,
+   "w": 16,
+   "s60": 1,
+   "g60": 1
+  },
+  "vergoldete-armbaender": {
+   "n": 52,
+   "w": 16,
+   "s60": 1,
+   "g60": 1
+  },
+  "herrenarmbaender": {
+   "n": 46,
+   "w": 12,
+   "s60": 2,
+   "g60": 2
+  },
+  "wandteppiche-wandbehaenge": {
+   "n": 81,
+   "w": 24,
+   "s60": 3,
+   "g60": 1
+  },
+  "edelstahl-titanringe": {
+   "n": 67,
+   "w": 16,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-blusen": {
+   "n": 392,
+   "w": 76,
+   "s60": 2,
+   "g60": 2
+  },
+  "herren-hosen-cargo": {
+   "n": 38,
+   "w": 26,
+   "s60": 1,
+   "g60": 0
+  },
+  "trinkflaschen-thermosflaschen": {
+   "n": 85,
+   "w": 26,
+   "s60": 1,
+   "g60": 1
+  },
+  "hundebetten": {
+   "n": 69,
+   "w": 57,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-geldboersen": {
+   "n": 115,
+   "w": 21,
+   "s60": 1,
+   "g60": 0
+  },
+  "damen-jacken-cape": {
+   "n": 21,
+   "w": 16,
+   "s60": 1,
+   "g60": 0
+  },
+  "campingmoebel-haengematten": {
+   "n": 37,
+   "w": 20,
+   "s60": 1,
+   "g60": 0
+  },
+  "herren-jeans-straight": {
+   "n": 30,
+   "w": 7,
+   "s60": 2,
+   "g60": 2
+  },
+  "moissanit-ringe": {
+   "n": 56,
+   "w": 11,
+   "s60": 3,
+   "g60": 3
+  },
+  "auto-kissen-stuetzen": {
+   "n": 60,
+   "w": 27,
+   "s60": 1,
+   "g60": 1
+  },
+  "herren-winterschuhe": {
+   "n": 57,
+   "w": 23,
+   "s60": 1,
+   "g60": 0
+  },
+  "damen-kleider-figurbetont": {
+   "n": 224,
+   "w": 12,
+   "s60": 2,
+   "g60": 2
+  },
+  "herren-hemden-kariert": {
+   "n": 79,
+   "w": 9,
+   "s60": 1,
+   "g60": 1
+  },
+  "licht-decken-steh": {
+   "n": 70,
+   "w": 30,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-aline": {
+   "n": 324,
+   "w": 14,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-sneaker": {
+   "n": 613,
+   "w": 32,
+   "s60": 0,
+   "g60": 0
+  },
+  "arbeitsschutz-masken": {
+   "n": 22,
+   "w": 19,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-pullover-v": {
+   "n": 43,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-umhaengetaschen-schultertaschen": {
+   "n": 136,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-sneaker-high-top": {
+   "n": 24,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "portemonnaies-geldboersen": {
+   "n": 177,
+   "w": 19,
+   "s60": 0,
+   "g60": 0
+  },
+  "kopfkissen-seitenschlaefer": {
+   "n": 41,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "flaschen-waermer-beikost": {
+   "n": 20,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "auto-reparatur-karosseriewerkzeug": {
+   "n": 25,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "laptop-reise": {
+   "n": 114,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-halsband-leine-sets": {
+   "n": 276,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "reise-rucksaecke-outdoor": {
+   "n": 45,
+   "w": 5,
+   "s60": 0,
+   "g60": 0
+  },
+  "naehen-sticken-stricken": {
+   "n": 243,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "vintage-retro-schmuck-stahl": {
+   "n": 24,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-tops-schulterfrei": {
+   "n": 27,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-sandalen-flach": {
+   "n": 67,
+   "w": 8,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-shorts": {
+   "n": 22,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "taktische-tarn-rucksaecke": {
+   "n": 102,
+   "w": 16,
+   "s60": 0,
+   "g60": 0
+  },
+  "blumen-schmetterlingsschmuck-ohrringe": {
+   "n": 35,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-betten-katzen": {
+   "n": 35,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "bastelwerkzeug-schneiden-kleben": {
+   "n": 26,
+   "w": 15,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-business": {
+   "n": 96,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-leinen-doppel": {
+   "n": 27,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-aktentaschen": {
+   "n": 367,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-sandalen": {
+   "n": 1044,
+   "w": 32,
+   "s60": 0,
+   "g60": 0
+  },
+  "reise-rucksaecke": {
+   "n": 227,
+   "w": 13,
+   "s60": 0,
+   "g60": 0
+  },
+  "schneiden-gemuesehobel": {
+   "n": 63,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "minimalistischer-schmuck": {
+   "n": 73,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-schals-tuecher-wolle-kaschmir": {
+   "n": 84,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "licht-solar-aussen": {
+   "n": 126,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-strickjacken-kapuze": {
+   "n": 24,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "konsolen-huellen-taschen": {
+   "n": 33,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-sportschuhe-laufschuhe": {
+   "n": 43,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "tischdecken-schuerzen": {
+   "n": 47,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-blusen-hemden": {
+   "n": 483,
+   "w": 29,
+   "s60": 0,
+   "g60": 0
+  },
+  "ketten-mit-anhaenger-herz": {
+   "n": 22,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "deko-objekte-accessoires": {
+   "n": 86,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hemden-leinen": {
+   "n": 112,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "leder-reise": {
+   "n": 37,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-tops-spitze": {
+   "n": 57,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-hosen": {
+   "n": 217,
+   "w": 15,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-wanderschuhe": {
+   "n": 125,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-jeans-gerade": {
+   "n": 53,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-strickjacken-cardigan": {
+   "n": 187,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "schlagsport-tischtennis-tennis": {
+   "n": 40,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "taschenlampen-kopflampen": {
+   "n": 31,
+   "w": 22,
+   "s60": 0,
+   "g60": 0
+  },
+  "sneaker-sportschuhe": {
+   "n": 724,
+   "w": 27,
+   "s60": 0,
+   "g60": 0
+  },
+  "edelstahl-titanarmbaender-zirkonia": {
+   "n": 28,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-freizeit": {
+   "n": 164,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-jeans-highwaist": {
+   "n": 48,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "aroma-diffuser-flamme-licht": {
+   "n": 24,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "grills-zubehoer": {
+   "n": 32,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "besteck-essstaebchen": {
+   "n": 46,
+   "w": 19,
+   "s60": 0,
+   "g60": 0
+  },
+  "auto-kissen-nacken": {
+   "n": 23,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-halsbaender-katzen": {
+   "n": 42,
+   "w": 5,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-spitze": {
+   "n": 201,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "toepfe-kochgeschirr-sets": {
+   "n": 78,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "camping-geschirr-kochsets": {
+   "n": 44,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "edelstahl-titanarmbaender": {
+   "n": 198,
+   "w": 14,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-jacken-uebergang": {
+   "n": 64,
+   "w": 14,
+   "s60": 0,
+   "g60": 0
+  },
+  "wander-wasserdicht": {
+   "n": 51,
+   "w": 8,
+   "s60": 0,
+   "g60": 0
+  },
+  "bausteine-blumen-deko": {
+   "n": 77,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-betten-hunde": {
+   "n": 23,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-toilette-hygiene": {
+   "n": 20,
+   "w": 16,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-bademode-bikini": {
+   "n": 40,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-shorts-jeans": {
+   "n": 27,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hosen-arbeit": {
+   "n": 23,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-erhoehte-naepfe": {
+   "n": 60,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hosen-outdoor": {
+   "n": 33,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "kuechengeraete-zubehoer": {
+   "n": 23,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "lederarmbaender-stahl": {
+   "n": 25,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-jacken-hemdjacke": {
+   "n": 37,
+   "w": 16,
+   "s60": 0,
+   "g60": 0
+  },
+  "minimalistischer-schmuck-ringe": {
+   "n": 22,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "silberarmbaender": {
+   "n": 89,
+   "w": 8,
+   "s60": 5,
+   "g60": 5
+  },
+  "damen-umhaengetaschen": {
+   "n": 457,
+   "w": 24,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-kleider-samt": {
+   "n": 106,
+   "w": 12,
+   "s60": 2,
+   "g60": 1
+  },
+  "garn-wolle-nadeln": {
+   "n": 28,
+   "w": 19,
+   "s60": 1,
+   "g60": 1
+  },
+  "silberketten": {
+   "n": 47,
+   "w": 8,
+   "s60": 1,
+   "g60": 1
+  },
+  "moebel-hocker-tische": {
+   "n": 26,
+   "w": 22,
+   "s60": 1,
+   "g60": 1
+  },
+  "ohrhaenger-tropfenohrringe": {
+   "n": 37,
+   "w": 12,
+   "s60": 1,
+   "g60": 0
+  },
+  "rucksaecke-motorrad": {
+   "n": 31,
+   "w": 15,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-jacken-maentel-maentel": {
+   "n": 176,
+   "w": 14,
+   "s60": 4,
+   "g60": 0
+  },
+  "schluessel-taschenanhaenger": {
+   "n": 26,
+   "w": 17,
+   "s60": 1,
+   "g60": 1
+  },
+  "kerzen-seifenformen": {
+   "n": 21,
+   "w": 15,
+   "s60": 4,
+   "g60": 3
+  },
+  "herren-pullover": {
+   "n": 602,
+   "w": 33,
+   "s60": 1,
+   "g60": 0
+  },
+  "damen-kleider-jeans": {
+   "n": 56,
+   "w": 12,
+   "s60": 1,
+   "g60": 0
+  },
+  "lenkradbezuege": {
+   "n": 74,
+   "w": 23,
+   "s60": 1,
+   "g60": 1
+  },
+  "teppiche-fussmatten": {
+   "n": 54,
+   "w": 17,
+   "s60": 1,
+   "g60": 1
+  },
+  "canvas-vintage-rucksaecke": {
+   "n": 265,
+   "w": 20,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-geldboersen-leder": {
+   "n": 64,
+   "w": 9,
+   "s60": 1,
+   "g60": 0
+  },
+  "herren-jacken-maentel-lang": {
+   "n": 32,
+   "w": 16,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-kleider-strick": {
+   "n": 167,
+   "w": 12,
+   "s60": 1,
+   "g60": 0
+  },
+  "blumen-schmetterlingsschmuck-armbaender": {
+   "n": 34,
+   "w": 9,
+   "s60": 1,
+   "g60": 1
+  },
+  "tier-kratzmoebel": {
+   "n": 86,
+   "w": 16,
+   "s60": 1,
+   "g60": 1
+  },
+  "kissenbezuege": {
+   "n": 542,
+   "w": 25,
+   "s60": 1,
+   "g60": 0
+  },
+  "verstellbare-offene-ringe": {
+   "n": 64,
+   "w": 14,
+   "s60": 1,
+   "g60": 1
+  },
+  "teller-schalen-geschirrsets": {
+   "n": 186,
+   "w": 19,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-hosen-stoff": {
+   "n": 26,
+   "w": 9,
+   "s60": 1,
+   "g60": 1
+  },
+  "damen-kleider-mini": {
+   "n": 245,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "armbaender-metall-edelstahl": {
+   "n": 56,
+   "w": 14,
+   "s60": 0,
+   "g60": 0
+  },
+  "tischdecken-schuerzen-schuerzen": {
+   "n": 21,
+   "w": 8,
+   "s60": 0,
+   "g60": 0
+  },
+  "thermobecher-isoliert": {
+   "n": 48,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "wd-reise": {
+   "n": 22,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "lendenstuetzen-rueckenkissen": {
+   "n": 28,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "wandbilder-uf-leinwand": {
+   "n": 43,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "velolichter-reflektoren": {
+   "n": 179,
+   "w": 22,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-keilsandalen-plateau": {
+   "n": 159,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-nachtwaesche-nachthemd": {
+   "n": 24,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "ballsportschuhe": {
+   "n": 31,
+   "w": 17,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-hoodies-kapuzenpullover": {
+   "n": 89,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hemden-hawaii-strand": {
+   "n": 45,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-jeans-weit": {
+   "n": 64,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "wandbilder-uf-poster": {
+   "n": 23,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-stiefel": {
+   "n": 225,
+   "w": 30,
+   "s60": 0,
+   "g60": 0
+  },
+  "zirkonia-strass-ohrringe": {
+   "n": 40,
+   "w": 14,
+   "s60": 0,
+   "g60": 0
+  },
+  "fahrrad-auto-werkzeug": {
+   "n": 45,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "punk-gothic-schmuck-armbaender": {
+   "n": 20,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "velolichter-frontlichter": {
+   "n": 39,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-naepfe-fuettern": {
+   "n": 348,
+   "w": 15,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-schmuck": {
+   "n": 86,
+   "w": 13,
+   "s60": 0,
+   "g60": 0
+  },
+  "velolichter-ruecklichter": {
+   "n": 71,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "trinkflaschen-strohhalm-tee": {
+   "n": 22,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-keilsandalen-keil": {
+   "n": 161,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "camping-sub": {
+   "n": 234,
+   "w": 64,
+   "s60": 0,
+   "g60": 0
+  },
+  "laptop-taschen-huellen": {
+   "n": 62,
+   "w": 23,
+   "s60": 0,
+   "g60": 0
+  },
+  "haustier-katzen": {
+   "n": 887,
+   "w": 46,
+   "s60": 0,
+   "g60": 0
+  },
+  "wasserdichte-rucksaecke": {
+   "n": 264,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "velolichter-usb": {
+   "n": 54,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "schaedlingsabwehr-insektenschutz": {
+   "n": 48,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-traeger": {
+   "n": 395,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "wasserkocher-kaffee-zubehoer": {
+   "n": 30,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "regale-wandregale": {
+   "n": 74,
+   "w": 17,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-sport-leggings": {
+   "n": 103,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "geometrischer-schmuck": {
+   "n": 67,
+   "w": 13,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-umhaengetaschen": {
+   "n": 730,
+   "w": 24,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-keilsandalen": {
+   "n": 301,
+   "w": 18,
+   "s60": 0,
+   "g60": 0
+  },
+  "toepfe-pfannen-backen": {
+   "n": 323,
+   "w": 13,
+   "s60": 0,
+   "g60": 0
+  },
+  "handarbeit-stickerei": {
+   "n": 30,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-reisetaschen": {
+   "n": 182,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-leinen-roll": {
+   "n": 92,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hosen-stoff-chino": {
+   "n": 21,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hemden-kurzarm": {
+   "n": 202,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-handtaschen": {
+   "n": 62,
+   "w": 23,
+   "s60": 0,
+   "g60": 0
+  },
+  "deckenleuchten": {
+   "n": 31,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-sportschuhe-training-fitness": {
+   "n": 30,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "herz-schmuck-ringe": {
+   "n": 23,
+   "w": 5,
+   "s60": 0,
+   "g60": 0
+  },
+  "regale-holz-bambus": {
+   "n": 21,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-naepfe-doppel": {
+   "n": 52,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-hemden-langarm": {
+   "n": 260,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kleider-midi": {
+   "n": 331,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "schaedlinge-fallen-lampen": {
+   "n": 23,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-stiefel-hohe-stiefel": {
+   "n": 35,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "stoffe-baumwolle-twill": {
+   "n": 80,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "handtuecher-baumwolle": {
+   "n": 21,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "bettwaesche-satin-baumwolle": {
+   "n": 32,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "laptop-leder": {
+   "n": 64,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-businessschuhe-derby-oxford": {
+   "n": 36,
+   "w": 11,
+   "s60": 0,
+   "g60": 0
+  },
+  "angeln-angelzubehoer": {
+   "n": 41,
+   "w": 20,
+   "s60": 0,
+   "g60": 0
+  },
+  "kochen-backen": {
+   "n": 433,
+   "w": 40,
+   "s60": 0,
+   "g60": 0
+  },
+  "garten-leuchten": {
+   "n": 59,
+   "w": 53,
+   "s60": 0,
+   "g60": 0
+  },
+  "herren-sportschuhe": {
+   "n": 314,
+   "w": 29,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-kopfbedeckung-caps": {
+   "n": 49,
+   "w": 12,
+   "s60": 0,
+   "g60": 0
+  },
+  "puppen-spielfiguren": {
+   "n": 352,
+   "w": 13,
+   "s60": 0,
+   "g60": 0
+  },
+  "minimalistischer-schmuck-armbaender": {
+   "n": 32,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "kochutensilien-holz": {
+   "n": 23,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-geschirre-katzen": {
+   "n": 23,
+   "w": 7,
+   "s60": 0,
+   "g60": 0
+  },
+  "socken-strumpfe": {
+   "n": 60,
+   "w": 51,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-wanderschuhe": {
+   "n": 46,
+   "w": 21,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-hoodies-oversize": {
+   "n": 30,
+   "w": 9,
+   "s60": 0,
+   "g60": 0
+  },
+  "korea-frankreich-oldmoney-schmuck": {
+   "n": 39,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "tier-futterautomaten-smart": {
+   "n": 25,
+   "w": 10,
+   "s60": 0,
+   "g60": 0
+  },
+  "damen-hausschuhe": {
+   "n": 20,
+   "w": 19,
+   "s60": 0,
+   "g60": 0
+  },
+  "angeln": {
+   "n": 37,
+   "w": 37,
+   "s60": 0,
+   "g60": 0
+  }
+ },
+ "ausgeschlossen_nach_sichtung": {
+  "zeit": "2026-12-07 ~18:30 UTC, VOR dem ersten Schreiben",
+  "grund": "Risikoklassen: Klingen/Schneiden (Klingenregel 16.09.), Schutz-/Sicherheits-/Gesundheitsaussagen (Arbeitsschutz, Rückenstützen, Schlafkissen, Babynahrung, Hygiene, Schädlingsabwehr), Akku/Beleuchtung/Strassenverkehr, Marken (Konsolen), Spielzeug, Feuer/Kochen im Freien, Aroma, Edelstein-Echtheit (Moissanit), weniger als 8 aktive Mitglieder",
+  "behandelt": [
+   "arbeitsschutz-masken",
+   "aroma-diffuser-flamme-licht",
+   "auto-kissen-nacken",
+   "auto-kissen-stuetzen",
+   "auto-reparatur-karosseriewerkzeug",
+   "bastelwerkzeug-schneiden-kleben",
+   "bausteine-blumen-deko",
+   "besteck-essstaebchen",
+   "camping-geschirr-kochsets",
+   "flaschen-waermer-beikost",
+   "grills-zubehoer",
+   "konsolen-huellen-taschen",
+   "kopfkissen-seitenschlaefer",
+   "licht-decken-steh",
+   "licht-solar-aussen",
+   "moissanit-ringe",
+   "schneiden-gemuesehobel",
+   "taktische-tarn-rucksaecke",
+   "taschenlampen-kopflampen",
+   "tier-toilette-hygiene"
+  ],
+  "kontrolle": [
+   "camping-sub",
+   "deckenleuchten",
+   "fahrrad-auto-werkzeug",
+   "garten-leuchten",
+   "lendenstuetzen-rueckenkissen",
+   "puppen-spielfiguren",
+   "schaedlinge-fallen-lampen",
+   "schaedlingsabwehr-insektenschutz",
+   "silberarmbaender",
+   "silberketten",
+   "velolichter-frontlichter",
+   "velolichter-reflektoren",
+   "velolichter-ruecklichter",
+   "velolichter-usb"
+  ]
+ }
+}

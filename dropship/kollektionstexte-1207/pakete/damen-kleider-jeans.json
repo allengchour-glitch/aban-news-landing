@@ -1,0 +1,130 @@
+{
+ "handle": "damen-kleider-jeans",
+ "titel": "Jeanskleider & Denimkleider",
+ "aktiv_gelesen": 56,
+ "produkte_gesamt_laut_shop": 56,
+ "beschreibung_alt_html": "<p>Jeans- &amp; Denimkleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Jeans- & Denimkleider online kaufen | LuxeStyle CH",
+  "description": "Jeans- & Denimkleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Jeanskleid mit Reverskragen und kurzen Ärmeln",
+  "A-Linien Denim-Kleid mit Patchwork-Details",
+  "Jeanskleid mit Taschen",
+  "Denimkleid im Loose Fit mit langen Ärmeln",
+  "Ärmelloses Jeanskleid",
+  "Französisches Puffärmel-Denim-Kleid",
+  "Ärmelloses Denim-Midi-Kleid",
+  "Asymmetrisches Denim-Kleid in Blau",
+  "A-Linien-Kleid mit Bogenknopf, Denimblau",
+  "Jeanskleid mit langen Ärmeln in Dunkelblau",
+  "Ärmelloses Jeanskleid für Damen",
+  "Ärmelloses Jeans-Minikleid im Hemd-Stil",
+  "Jeanskleid mit V-Ausschnitt und Spitze",
+  "Ärmelloses Casual Denim-Kleid",
+  "Off-Shoulder Jeanskleid mit Mesh-Details",
+  "Jeanskleid mit Reverskragen und Rüschensaum",
+  "Boho Patchwork Tüll Maxikleid im Jeans-Look",
+  "Chic Off-Shoulder Jeans-Maxikleid mit Schlitz",
+  "Denim Hemdblusenkleid im Casual-Look",
+  "Off-Shoulder Jeans-Minikleid für Damen",
+  "Denim Bandeau-Kleid mit Reissverschluss",
+  "Graues Denim-Kleid mit Fledermausärmeln",
+  "Figurbetonendes Denim-Midikleid mit kurzen Ärmeln",
+  "Trägerloses Jeanskleid mit V-Ausschnitt & Bindedetail",
+  "Retro Jeans-Trägerkleid",
+  "Elegantes Denim-Kleid für den Sommer",
+  "Jeans-Trägerkleid für Damen",
+  "Denimkleid mit Schnürung und hoher Taille",
+  "Retro Denim V-Ausschnitt Rüschenkleid",
+  "Elegantes Denim-Kleid mit V-Ausschnitt",
+  "Vintage Style Jeanskleid mit V-Ausschnitt",
+  "Elegantes Jeanskleid mit Cardigan-Design",
+  "Ärmelloses Jeanskleid mit Rundhals",
+  "Denim Patchwork Plissiertes Langarm-Kleid",
+  "Lässiges Sommer-Jeanskleid für Damen",
+  "Retro-Denimkleid im A-Linien-Schnitt",
+  "Off-Shoulder Denimkleid",
+  "Vielseitiges Denim Etuikleid mit A-Linie",
+  "Ärmelloses Slim-Fit Jeanskleid",
+  "Western Denim Suede Quasten Slim-Fit Langarmkleid"
+ ],
+ "beleg_woerter": [
+  "jeanskleid (20×)",
+  "denim-kleid (10×)",
+  "ärmeln (7×)",
+  "ärmelloses (7×)",
+  "denim (6×)",
+  "v-ausschnitt (5×)",
+  "kurzen (4×)",
+  "off-shoulder (4×)",
+  "retro (4×)",
+  "elegantes (4×)",
+  "reverskragen (3×)",
+  "langen (3×)",
+  "denimkleid (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (56×)",
+  "mode (54×)",
+  "kleid (39×)",
+  "kleider (39×)",
+  "jeanskleid (21×)",
+  "aermeln (3×)",
+  "trend (2×)",
+  "video-hit (2×)",
+  "viral (2×)",
+  "Wallet (2×)",
+  "aermelloses (2×)",
+  "laessiges (2×)",
+  "rock (1×)",
+  "blusenkleid (1×)"
+ ],
+ "typen": [
+  "Damenmode (56×)"
+ ],
+ "optionen": [
+  "Grösse (55×)",
+  "Farbe (25×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  21.9,
+  56.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "jeans-denim",
+   "titel": "Jeans & Denim"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

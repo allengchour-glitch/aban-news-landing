@@ -1,0 +1,113 @@
+{
+ "handle": "fahrrad-auto-werkzeug",
+ "titel": "Fahrradwerkzeug & Autowerkzeug",
+ "aktiv_gelesen": 45,
+ "produkte_gesamt_laut_shop": 45,
+ "beschreibung_alt_html": "<p>Werkzeug für Fahrrad und Auto: Kettenwerkzeug, Reifenheber, Spezialschlüssel und Reparatursets.</p>",
+ "seo_alt": {
+  "title": "Fahrrad- & Autowerkzeug online kaufen | LuxeStyle CH",
+  "description": "Fahrrad- & Autowerkzeug: Kettenwerkzeug, Reifenheber und Spezialschlüssel. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Ultra-Light Nylon Fahrradpedale",
+  "Ventileinsatz-Werkzeug für Tubeless-Reifen",
+  "Stahl-Haken und Hebel für Dellenreparatur",
+  "Kettennieter für Fahrradketten",
+  "Fahrrad-Kassette für Mountainbike",
+  "21-teiliges Bremsen-Werkzeugset für Autoreparatur",
+  "Fahrrad-Schaltauge für Mountain- & Rennräder",
+  "Fahrradreparaturset",
+  "Kantenpressen zur Reparatur von Karosseriefalten",
+  "Ventileinsatz-Werkzeug für Auto-Klimaanlage 1/4''",
+  "Aluminium-Reifenreparatur-Werkzeug",
+  "Kurbelabzieher für Fahrrad",
+  "Faltbares Velo-Kettenschloss",
+  "Schaum-Sprühpistole für Autowäsche",
+  "Carbon-Leder-Sattel für Renn- & Mountainbikes",
+  "Wandhalterung für Fahrräder",
+  "LED-Nebelscheinwerfer H7 Gold/Weiss/Eisblau",
+  "Vollcarbon-Sattelstütze für Mountain- und Rennvelos",
+  "Fahrrad-Schnellspanner für Achsnabe",
+  "PDR Werkzeug-Set: 3 Haken-Stangen für Türen",
+  "Scheiben-Demontagewerkzeug für Fahrzeuge",
+  "Motorrad Kettennieter",
+  "Ventil-Einstellwerkzeug für Motorräder",
+  "Klimaanlagen Öl- und Farbstoff-Injektor 30ml",
+  "Multifunktionaler Fahrrad-Innensechskantschlüssel",
+  "Motorrad-Lagerentferner-Set",
+  "Kettennieter für Velo und Motorrad",
+  "Schwungrad-Haltewerkzeug für Roller",
+  "Motor Reparatur Werkzeug-Set für Land Rover",
+  "Bike-Griff aus Aluminiumlegierung",
+  "Kettentrieb-Werkzeugset für Mercedes-Benz-Motoren",
+  "Kurbelarm-Werkzeug für Mountainbikes",
+  "Handbremsen- und Gangschloss aus Edelstahl",
+  "Ventilkern-Montagewerkzeug für Reifen",
+  "Kabelbinder- und Kettenzange für Veloreparaturen",
+  "Auto-Waschbürste mit 4-teiligem Stiel",
+  "Elektronische Fahrradglocke",
+  "Tragbares Velo-Scheibenbremsenschloss",
+  "Notfall-Reifendichtmittel für Velos",
+  "Mountainbike Lenkerschrauben-Set"
+ ],
+ "beleg_woerter": [
+  "kettennieter (3×)"
+ ],
+ "tags_haeufig": [
+  "heimwerken (45×)",
+  "werkzeug (45×)",
+  "zange (2×)",
+  "buerste (1×)",
+  "waschbuerste (1×)",
+  "oeffnen (1×)"
+ ],
+ "typen": [
+  "Werkzeug & Heimwerken (45×)"
+ ],
+ "optionen": [
+  "Farbe (11×)",
+  "Modell (4×)",
+  "Abmessung (1×)",
+  "Menge (1×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  200.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "werkzeug-maschinen",
+   "titel": "🔧 Werkzeug & Maschinen"
+  },
+  {
+   "handle": "auto-zubehoer",
+   "titel": "Auto-Zubehör"
+  },
+  {
+   "handle": "auto-halterungen",
+   "titel": "Auto-Halterungen"
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "titel": "Auto & KFZ-Zubehör"
+  },
+  {
+   "handle": "auto-handy",
+   "titel": "Auto & Handy"
+  },
+  {
+   "handle": "auto-ladegeraete",
+   "titel": "Auto-Ladegeräte"
+  },
+  {
+   "handle": "auto-kissen-stuetzen",
+   "titel": "Auto-Sitzkissen, Nacken- & Lendenstützen"
+  },
+  {
+   "handle": "auto-organizer-ablagen",
+   "titel": "Auto-Organizer & Ablagen"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

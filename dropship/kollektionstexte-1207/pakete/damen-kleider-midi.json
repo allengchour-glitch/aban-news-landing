@@ -1,0 +1,125 @@
+{
+ "handle": "damen-kleider-midi",
+ "titel": "Midikleider",
+ "aktiv_gelesen": 59,
+ "produkte_gesamt_laut_shop": 331,
+ "beschreibung_alt_html": "<p>Midikleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Midikleider online kaufen | LuxeStyle CH",
+  "description": "Midikleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "V-Ausschnitt 3/4-Ärmel Midi-Kleid mit Tasseln und asymmetrischem Rückenteil",
+  "Midikleid mit Zopfmuster und Blumenprint",
+  "Asymmetrisches Midikleid",
+  "Einfarbiges Midikleid mit Schlitz, schmaler Schnitt",
+  "Strickkleid knielang mit langen Ärmeln",
+  "Shirt Dress in Navy – Mid-Length, 100 % Polyester",
+  "Langärmliges Bodycon-Midi-Kleid mit Tiermuster",
+  "Ärmelloses Midikleid mit Taillenschnürung",
+  "Polka-Print Midikleid in Grün",
+  "Midi-Kleid mit 3D-Blumenprint",
+  "Mittelhohes, langärmliges Patchwork-Midikleid",
+  "V-Ausschnitt Midi-Kleid mit Puffärmel, schwarz",
+  "Midi-Kleid mit hoher Taille",
+  "Midi-Kleid mit Farbblock und Taillengürtel",
+  "Rückenfreies Bodycon-Midi-Kleid mit Muster",
+  "Schwarzes Midikleid mit Dreiviertelärmeln",
+  "Rüschen-V-Ausschnitt Midi-Kleid mit Seitenschlitz",
+  "Ärmelloses Denim-Midi-Kleid",
+  "Ärmeloses V-Neck Kleid mit Rüschen, Midilänge",
+  "Ärmelloses Neckholder-Kleid mit Volants",
+  "Damen Midi-Kleid im Retro-Stil",
+  "Damen Midikleid schulterfrei mit Pailletten und Rüschen",
+  "Elegantes Color-Block Midikleid mit Volantsaum",
+  "Elegantes A-Linien Midikleid mit Riemchendesign",
+  "Figurbetontes Midi-Kleid mit V-Ausschnitt",
+  "Patchwork Midikleid für Damen",
+  "Patchwork A-Linien Midikleid mit langen Ärmeln",
+  "Sommerliches Midikleid im koreanischen Stil",
+  "Vielseitiges Midi-Kleid aus Baumwoll-Leinenmix",
+  "Bedrucktes Midikleid mit weitem Faltenrock",
+  "Elegantes Popeline Midi-Kleid für Damen",
+  "Elegantes Trägerloses Midikleid",
+  "Chiffon Midi-Kleid mit Carmenausschnitt & ausgestellten Ärmeln",
+  "A-Linien Midikleid mit Blumenprint",
+  "Ärmelloses Midikleid für Damen",
+  "Midi-Kleid mit Blumenprint & Seitenschlitz",
+  "Ärmelloses Bodycon-Midikleid mit hohem Taillenschnitt",
+  "Elegantes Business-Midikleid mit Rüschenärmeln",
+  "Elegantes A-Linien Midikleid mit Gürtel",
+  "Gelbes Midikleid mit Rosenmuster und Puffärmeln"
+ ],
+ "beleg_woerter": [
+  "midikleid (26×)",
+  "midi-kleid (22×)",
+  "elegantes (9×)",
+  "ärmelloses (7×)",
+  "a-linien (7×)",
+  "v-ausschnitt (6×)",
+  "blumenprint (3×)",
+  "schlitz (3×)",
+  "ärmeln (3×)",
+  "rüschen (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (59×)",
+  "mode (59×)",
+  "kleid (31×)",
+  "kleider (31×)",
+  "aermel (1×)",
+  "ruecke (1×)",
+  "auto-entwurf-0926 (1×)",
+  "fokus-damenmode (1×)",
+  "gfeed-anstupsen-260929 (1×)",
+  "rock (1×)",
+  "guertel (1×)"
+ ],
+ "typen": [
+  "Damenmode (59×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (33×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  49.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-mini",
+   "titel": "Minikleider"
+  },
+  {
+   "handle": "damen-kleider-schulterfrei",
+   "titel": "Schulterfreie Kleider"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

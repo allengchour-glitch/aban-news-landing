@@ -1,0 +1,127 @@
+{
+ "handle": "tier-halsband-leine-sets",
+ "titel": "Halsband-, Geschirrsets & Leinen-Sets",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 276,
+ "beschreibung_alt_html": "<p>Sets aus Halsband oder Geschirr mit passender Leine für Hunde und Katzen.</p>",
+ "seo_alt": {
+  "title": "Halsband-, Geschirr- & Leinen-Sets online kaufen",
+  "description": "Halsband-, Geschirr- & Leinen-Sets online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Hunde-Brustgeschirr mit Leine, atmungsaktiv",
+  "Doppelleine mit Halsband für zwei Hunde",
+  "Hundegeschirr & Leine mit Ausbruchschutz",
+  "Plüsch-Hundegeschirr mit Leine",
+  "Hunde- und Katzen-Geschirr mit Leine",
+  "Hundegeschirr und Leine aus Baumwolle",
+  "Katzengeschirr mit Leine im Brit-Stil",
+  "Hundegeschirr mit reflektierender Leine",
+  "Hundegeschirr mit Leine Blumendekor",
+  "Denim-Geschirr mit Leine für Hunde",
+  "Halsband & Leine Set mit Spitze & Schleife",
+  "Hundegeschirr mit Engelsflügeln und Leine",
+  "Nylon Hundegeschirr mit Leine – Pfotenabdruck",
+  "Hundeleine mit Halsband – Oxford-Stoff, atmungsaktiv",
+  "Brustgeschirr mit Leine, schwarz-rot Camouflage",
+  "Katzen-Hals- und Brustgeschirr mit Zugseil",
+  "Hundeharnisch mit Leine 1,5 m",
+  "Hundehalsband mit Brustgurt und Leine",
+  "Hundelaufhalfter mit Leine",
+  "Brustgeschirr mit Leine für Hunde",
+  "Hundegeschirr mit Leine – Grösse S–XL, blau / grün",
+  "Reflektierendes Katzen-Geschirr mit Leine",
+  "Nylon-Halsband und Leine Set – geometrisches Design",
+  "Hundeharnisch mit Zugseil",
+  "Körperhalsband mit Leine (75-105 cm / 120-150 cm)",
+  "Mehrfarbiger Hundehalsband mit Zugseil",
+  "Atmungsaktiver Reflektierender Brusthalsband mit Zugseil",
+  "Hundeharnisch mit Zugseil – rosa/ grau/ himmelblau",
+  "Halsband und Leine – Polyester, einfarbig",
+  "Halsband mit Zugseil für Hunde",
+  "Katzengeschirr mit Leine – reissfest & reflektierend",
+  "Hundegeschirr mit Leine, reflektierend",
+  "Reissfestes Hundegeschirr mit Leine",
+  "Hundegeschirr mit reissfester Leine",
+  "Leichte Hundeleine mit Brustgeschirr",
+  "Taktisches Hundegeschirr mit Multifunktionsleine",
+  "Hundehalsband und Leine Set",
+  "Hundeleine mit Geschirr und Flügeln",
+  "Halsband und Leine für Hunde mit Blumenmuster",
+  "Hundehalsband mit Leine für das Training"
+ ],
+ "beleg_woerter": [
+  "leine (45×)",
+  "hundegeschirr (16×)",
+  "brustgeschirr (10×)",
+  "halsband (9×)",
+  "hunde (7×)",
+  "zugseil (7×)",
+  "hundeleine (5×)",
+  "hundehalsband (5×)",
+  "hunde-brustgeschirr (3×)",
+  "katzengeschirr (3×)",
+  "schleife (3×)",
+  "hundeharnisch (3×)",
+  "reflektierendes (3×)"
+ ],
+ "tags_haeufig": [
+  "haustier (60×)",
+  "hund (60×)",
+  "pet (60×)",
+  "sub-hund (2×)",
+  "sub-tierkleidung (2×)",
+  "menue-kern-0906 (1×)",
+  "gfeed-anstupsen-261003 (1×)",
+  "gfeed-anstupsen-261011 (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (60×)"
+ ],
+ "optionen": [
+  "Grösse (47×)",
+  "Farbe (44×)",
+  "Länge (5×)",
+  "Modell (2×)",
+  "Menge (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  55.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-sets-halsband",
+   "titel": "Halsband mit Leine"
+  },
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  },
+  {
+   "handle": "tier-halsbaender",
+   "titel": "Halsbänder"
+  },
+  {
+   "handle": "tier-naepfe-fuettern",
+   "titel": "Näpfe & Füttern"
+  },
+  {
+   "handle": "tier-leinen-kleidung",
+   "titel": "Leinen, Geschirre & Tierkleidung"
+  },
+  {
+   "handle": "tier-geschirre",
+   "titel": "Geschirre & Brustgurte"
+  },
+  {
+   "handle": "tier-katzenspielzeug",
+   "titel": "Katzenspielzeug"
+  },
+  {
+   "handle": "tier-pullover",
+   "titel": "Pullover, Strick & Hoodies"
+  }
+ ],
+ "gruppe": "behandelt"
+}

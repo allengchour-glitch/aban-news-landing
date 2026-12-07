@@ -1,0 +1,104 @@
+{
+ "handle": "herz-schmuck-ringe",
+ "titel": "Herz-Ringe",
+ "aktiv_gelesen": 16,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Herz-Ringe aus unserer Auswahl «Herz-Schmuck».</p>",
+ "seo_alt": {
+  "title": "Herz-Ringe online kaufen | LuxeStyle CH",
+  "description": "Herz-Ringe online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Verstellbarer Ring mit Zirkonia-Herz",
+  "Herzring mit Moissanit und Zirkonia",
+  "Hao Stone Herzring für Damen",
+  "Herzförmiger Edelstahlring mit verstellbarer Öffnung",
+  "Verstellbarer Ballon Herz Donut Perlen Ring",
+  "Oversized Herzring aus Keramik und Titanstahl",
+  "Herzförmiger Eleganter Edelstahl-Ring",
+  "Herzring aus Titanstahl mit Zirkonia",
+  "Herzförmiger Zirkonring",
+  "Offener Damenring mit Herz-Design",
+  "Herz-Ring · Damen",
+  "Verstellbarer Herz-Pfeil Zirkon-Ring",
+  "Herz-Ring-Set, verstellbar",
+  "Partner-Ring-Set «Sword of Love» · Herz & Schwert (2 Ringe)",
+  "Stapelring-Set Gold · Mix (Herz & Welle)",
+  "Herz-Ring Roségold · Zirkonia verziert"
+ ],
+ "beleg_woerter": [
+  "verstellbarer (4×)",
+  "herzring (4×)",
+  "zirkonia (3×)",
+  "herzförmiger (3×)",
+  "herz (3×)",
+  "ring (2×)",
+  "titanstahl (2×)",
+  "herz-ring (2×)",
+  "gold (2×)"
+ ],
+ "tags_haeufig": [
+  "damen (15×)",
+  "schmuck (15×)",
+  "geschenk (13×)",
+  "ring (10×)",
+  "herzfoermiger (2×)",
+  "accessoire (2×)",
+  "desc-voll (2×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "paar (1×)",
+  "partner (1×)",
+  "schweiz (1×)",
+  "set (1×)"
+ ],
+ "typen": [
+  "Schmuck (13×)",
+  "Ring (3×)"
+ ],
+ "optionen": [
+  "Farbe (10×)",
+  "Grösse (5×)",
+  "Ausführung (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  36.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herz-schmuck",
+   "titel": "Herz-Schmuck"
+  },
+  {
+   "handle": "herz-schmuck-armbaender",
+   "titel": "Herz-Armbänder & -Armreifen"
+  },
+  {
+   "handle": "herz-schmuck-zirkonia",
+   "titel": "Herz mit Zirkonia & Strass"
+  },
+  {
+   "handle": "vintage-retro-schmuck-ringe",
+   "titel": "Vintage-Ringe"
+  },
+  {
+   "handle": "herz-schmuck-ketten",
+   "titel": "Herz-Ketten & Anhänger"
+  },
+  {
+   "handle": "herz-schmuck-stahl",
+   "titel": "Herz aus Edelstahl & Titan"
+  },
+  {
+   "handle": "minimalistischer-schmuck-ringe",
+   "titel": "Minimalistische Ringe"
+  },
+  {
+   "handle": "schmuck",
+   "titel": "Schmuck"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

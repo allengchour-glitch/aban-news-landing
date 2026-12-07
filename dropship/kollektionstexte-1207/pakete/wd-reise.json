@@ -1,0 +1,100 @@
+{
+ "handle": "wd-reise",
+ "titel": "Wasserdichte Rucksäcke für Reisen",
+ "aktiv_gelesen": 22,
+ "produkte_gesamt_laut_shop": 22,
+ "beschreibung_alt_html": "<p>Wasserdichte Rucksäcke für Reisen aus unserer Auswahl «Wasserdichte Rucksäcke».</p>",
+ "seo_alt": {
+  "title": "Wasserdichte Rucksäcke für Reisen online kaufen",
+  "description": "Wasserdichte Rucksäcke für Reisen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Grosses Outdoor-Reise-Nylon-Rucksack, wasserdicht",
+  "Grosser wasserdichter Reisereiter-Rucksack",
+  "Grosses, leichtes, wasserdichtes Reiserucksack",
+  "Grosses wasserfestes Reisetaschen-Backpack",
+  "Herren-Rucksack für Geschäftsreisen – wasserdicht",
+  "Wasserfester Rucksack für Geschäftsreisen",
+  "Wasserdichter Reiserucksack für Herren",
+  "Wasserdichter Outdoor-Reiserucksack 20-35 L",
+  "Schwarzer Outdoor-Reiserucksack, wasserdicht",
+  "Mehrzweck-Wasserfester Reiseregenrucksack",
+  "Wasserdichter Outdoor-Rucksack für Reisen & Sport",
+  "Wasserdichter Herren-Reiserucksack, gross",
+  "Staubdichter, faltbarer Reise-Rucksack – wasserfest",
+  "Wasserdichter, skalierbarer Reise-Rucksack",
+  "Wasserdichter Business-Rucksack für Reisen",
+  "Wasserdichter Rucksack für Businessreisen",
+  "Wasserdichter Reise-Rucksack MAH",
+  "Wasserdichter Oxford Travel Rucksack",
+  "Wasserdichter Laptop-Rucksack für Alltag & Reise",
+  "Wasserdichter Reise-Rucksack für Herren",
+  "60L Wasserdichter Wander- und Reise-Rucksack",
+  "Business Travel Rucksack – 19 Zoll, wasserdicht"
+ ],
+ "beleg_woerter": [
+  "wasserdichter (13×)",
+  "reise-rucksack (5×)",
+  "wasserdicht (4×)",
+  "rucksack (4×)",
+  "grosses (3×)",
+  "reiserucksack (2×)",
+  "geschäftsreisen (2×)",
+  "outdoor-reiserucksack (2×)",
+  "reisen (2×)",
+  "travel (2×)"
+ ],
+ "tags_haeufig": [
+  "accessoire (22×)",
+  "tasche (22×)",
+  "rucksack (6×)",
+  "taschen (1×)",
+  "gmc-sync-1511 (1×)"
+ ],
+ "typen": [
+  "Taschen (22×)"
+ ],
+ "optionen": [
+  "Farbe (14×)",
+  "Modell (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  87.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-reise",
+   "titel": "Reise & Outdoor"
+  },
+  {
+   "handle": "reise-gadgets",
+   "titel": "Reise-Gadgets & Organizer"
+  },
+  {
+   "handle": "reise-rucksaecke",
+   "titel": "Reiserucksäcke"
+  },
+  {
+   "handle": "laptop-reise",
+   "titel": "Laptop-Rucksäcke für Geschäftsreisen"
+  },
+  {
+   "handle": "reise-rucksaecke-outdoor",
+   "titel": "Outdoor-Reiserucksäcke"
+  },
+  {
+   "handle": "leder-reise",
+   "titel": "Leder-Reiserucksäcke"
+  },
+  {
+   "handle": "canvas-reise",
+   "titel": "Canvas-Reiserucksäcke"
+  },
+  {
+   "handle": "reise-canvas",
+   "titel": "Canvasreiserucksäcke & Retro-Reiserucksäcke"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

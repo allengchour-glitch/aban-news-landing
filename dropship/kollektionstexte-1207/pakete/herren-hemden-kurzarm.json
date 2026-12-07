@@ -1,0 +1,125 @@
+{
+ "handle": "herren-hemden-kurzarm",
+ "titel": "Kurzarmhemden",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 202,
+ "beschreibung_alt_html": "<p>Kurzarmhemden aus unserer Auswahl «Hemden» für Herren.</p>",
+ "seo_alt": {
+  "title": "Kurzarmhemden online kaufen | LuxeStyle CH",
+  "description": "Kurzarmhemden für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Kurzärmeliges Arbeitshemd mit Print",
+  "Kurzärmliges Strickhemd mit Streifen",
+  "Stretch Shirt mit Kurzärmel und Kragen",
+  "Kurzarmhemd mit Digitaldruck",
+  "Bambusfaser Business Hemd Kurzarm",
+  "Hemd mit 3D-Digitaldruck und Kurzarm",
+  "Lockereres Kurzarmhemd für Herren",
+  "Herren-Kurzarmshirt mit kubanischem Revers",
+  "Kurzärmliges Bedrucktes Herrenhemd mit Kragen",
+  "Kurzarmhemd mit schmalen Streifen",
+  "Gestreiftes Slim-Fit Kurzarmhemd",
+  "Gestreiftes Kurzarmhemd für Freizeit",
+  "Kurzarmhemd im japanischen Retro-Karo",
+  "Plus-Size Hemd mit Druck, locker, kurzärmlig",
+  "Bedrucktes kurzärmliges Herrenhemd",
+  "Kurzarm-Hemd mit Farb-Muster und Kragen",
+  "Herren Kurzarmhemd mit Streifen",
+  "Herren Baumwollhemd Kurzarm",
+  "Herren Hemd Kurzarm Strick Raute",
+  "Herren Kurzarmhemd mit Stehkragen",
+  "Kurzarmhemd aus Eisseide",
+  "Gestreiftes Kurzarmhemd",
+  "Digital bedrucktes Kurzarmhemd",
+  "Kurzarmhemd mit Hohlsaum für Herren",
+  "Loose gestreiftes Halbarmhemd",
+  "Kurzarmhemd mit Streifen und Digitaldruck",
+  "Herren Kurzarmhemd mit Digitaldruck",
+  "Herren Kurzarmhemd mit Reverskragen",
+  "Kurzarm-Shirt mit Knopfleiste",
+  "Kurzarmhemd mit Metallschnalle",
+  "Bedrucktes Kurzarm-Hemd mit kubanischem Kragen",
+  "Kurzarmhemd aus Baumwolle mit Stickerei",
+  "Lässiges Kurzarmhemd für Herren mit Metalldetails",
+  "Herren Kurzarmhemd aus Baumwolle",
+  "Herren Hemd Kurzarm Hawaii-Stil",
+  "Halbarmhemd Jagd-Anzug",
+  "Kurzarmhemd mit Streifenmuster",
+  "Wasserdichtes Kurzarmhemd mit Kuba-Kragen",
+  "Kurzarmhemd mit Blumenmuster",
+  "3D Digital Animal Style Kurzarmhemd"
+ ],
+ "beleg_woerter": [
+  "kurzarmhemd (36×)",
+  "kurzarm (9×)",
+  "hemd (6×)",
+  "baumwolle (5×)",
+  "streifen (4×)",
+  "kragen (4×)",
+  "bedrucktes (4×)",
+  "gestreiftes (4×)",
+  "kurzärmliges (3×)",
+  "digitaldruck (3×)"
+ ],
+ "tags_haeufig": [
+  "herren (60×)",
+  "mode (60×)",
+  "hemd (49×)",
+  "look-streetwear (6×)",
+  "start-geprueft-0412 (6×)",
+  "shirt (1×)",
+  "gfeed-anstupsen-261010 (1×)",
+  "gfeed-nachpruefen-2909b (1×)",
+  "tasche (1×)",
+  "taschen (1×)",
+  "gfeed-anstupsen-261012 (1×)"
+ ],
+ "typen": [
+  "Herrenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (41×)",
+  "Ausführung (8×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  57.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-hemden",
+   "titel": "Hemden"
+  },
+  {
+   "handle": "damen-blusen-hemden",
+   "titel": "Blusen & Hemden"
+  },
+  {
+   "handle": "herren-hemden-langarm",
+   "titel": "Langarmhemden"
+  },
+  {
+   "handle": "herren-hemden-freizeit",
+   "titel": "Freizeithemden"
+  },
+  {
+   "handle": "herren-t-shirts-kurzarm",
+   "titel": "Kurzarm"
+  },
+  {
+   "handle": "herren-hemden-leinen",
+   "titel": "Leinenhemden"
+  },
+  {
+   "handle": "herren-hemden-kariert",
+   "titel": "Karo & Flanell"
+  },
+  {
+   "handle": "herren-hemden-business",
+   "titel": "Business-Hemden"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

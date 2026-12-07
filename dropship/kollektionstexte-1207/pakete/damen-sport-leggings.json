@@ -1,0 +1,131 @@
+{
+ "handle": "damen-sport-leggings",
+ "titel": "Sport-Leggings",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 103,
+ "beschreibung_alt_html": "<p>Sport-Leggings aus unserer Auswahl «Sportbekleidung» für Damen.</p>",
+ "seo_alt": {
+  "title": "Sport-Leggings online kaufen | LuxeStyle CH",
+  "description": "Sport-Leggings für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Capri-Leggings für Sport und Fitness",
+  "Thermal-Leggings mit Wärme-Funktion",
+  "Po-lift Leggings für Damen",
+  "Outdoor Sport-Leggings für Damen",
+  "Damen Outdoor Sport Leggings – Blickdicht",
+  "High Waist Shaping Leggings",
+  "Leggings in Kaschmir-Optik für Herbst & Winter",
+  "Atmungsaktive Sport-Leggings mit Knopf-Taschen",
+  "Outdoor-Leggings · Damen",
+  "Nahtlose Workout Leggings mit Shaping-Effekt",
+  "Damen Leggings Hochtaillierte Dick Klassische",
+  "Hohe Elasthaltung Leggings",
+  "Warme Fleece-Leggings",
+  "Elastische High-Waist-Leggings mit Reissverschluss-Tasche",
+  "Velvet-Rauchrohr-Leggings",
+  "Dünne, durchsichtige Leggings",
+  "Hochtaillierte Fitness-Leggings",
+  "Gedruckte Leggings für Herbst und Winter",
+  "High-Waist Leggings, schlank machend",
+  "3D digital gedruckte slim Fit Leggings",
+  "Dick gefütterte Yoga-Leggings",
+  "Fitness Leggings mit Po-Push-up Effekt",
+  "Nahtlose Yoga Leggings für Damen",
+  "Warme Leggings für den Winter",
+  "Schwarze Slim-Fit Leggings für Damen",
+  "Sport-Leggings für Damen",
+  "Karierte Colorblock Leggings für Damen",
+  "High-Waist Leggings mit Leopardenmuster",
+  "Stylische Capri Leggings für Damen",
+  "High-Waist Leggings mit Po-Lifting-Effekt",
+  "High-Waist Thermo-Leggings mit Push-Up Effekt",
+  "High-Waist Fitness Leggings mit Po-Push-up",
+  "High-Waist Capri Leggings für Damen",
+  "Thermo-Leggings mit Kaschmir-Effekt",
+  "Vier-Jahreszeiten-Sport-Leggings mit Print",
+  "Gepunktete Yoga-Tights für Damen",
+  "High-Waist Shaping Leggings",
+  "High-Waist Leopard Leggings",
+  "Po-lift Leggings mit Mesh & Taschen",
+  "Mesh-Panel Sport Leggings für Damen"
+ ],
+ "beleg_woerter": [
+  "leggings (43×)",
+  "high-waist (14×)",
+  "yoga (7×)",
+  "fitness (5×)",
+  "sport (4×)",
+  "taschen (4×)",
+  "sport-leggings (3×)",
+  "outdoor (3×)",
+  "herbst (3×)",
+  "winter (3×)",
+  "capri (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (55×)",
+  "mode (55×)",
+  "fitness (10×)",
+  "trend (4×)",
+  "video-hit (4×)",
+  "viral (4×)",
+  "winter-kaelte (3×)",
+  "gefuetterte (2×)",
+  "outdoor (1×)",
+  "sport (1×)",
+  "duenne (1×)",
+  "nicht-google-bewerben (1×)",
+  "gfeed-anstupsen-261004 (1×)",
+  "bauchstuetze (1×)"
+ ],
+ "typen": [
+  "Damenmode (57×)",
+  "Mode (2×)",
+  "Sport & Outdoor (1×)"
+ ],
+ "optionen": [
+  "Grösse (55×)",
+  "Farbe (47×)",
+  "Ausführung (4×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  33.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sport-outdoor",
+   "titel": "Sport & Outdoor"
+  },
+  {
+   "handle": "rucksaecke-sport",
+   "titel": "Sportrucksäcke & Wanderrucksäcke"
+  },
+  {
+   "handle": "leggings",
+   "titel": "Leggings & Tights"
+  },
+  {
+   "handle": "freizeit-sport",
+   "titel": "Sportrucksäcke"
+  },
+  {
+   "handle": "action-sport-wildkameras",
+   "titel": "Action-, Sport- & Wildkameras"
+  },
+  {
+   "handle": "damen-sandalen-sport-outdoor",
+   "titel": "Sportsandalen & Outdoor-Sandalen"
+  },
+  {
+   "handle": "damen-sport-yogahosen",
+   "titel": "Yogahosen"
+  },
+  {
+   "handle": "kameras-action-sport",
+   "titel": "Action- & Sportkameras"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

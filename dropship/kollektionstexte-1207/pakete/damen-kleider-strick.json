@@ -1,0 +1,124 @@
+{
+ "handle": "damen-kleider-strick",
+ "titel": "Strickkleider & Winterkleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 167,
+ "beschreibung_alt_html": "<p>Strick- &amp; Winterkleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Strick- & Winterkleider online kaufen | LuxeStyle CH",
+  "description": "Strick- & Winterkleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Figurbetontes Strickkleid mit Rückenausschnitt",
+  "Leoparden-Strickkleid mit langen Ärmeln",
+  "Strickkleid mit Rundhals und Regenbogenstreifen",
+  "Pullover-Kleid mit V-Ausschnitt und Puffärmel",
+  "Weites Strickkleid mit Quasten",
+  "Strickkleid knielang mit langen Ärmeln",
+  "Herbst-Winter A-Linien Kleid mit Druck",
+  "Weihnachts-Strickkleid mit langen Ärmeln",
+  "Off-Shoulder V-Ausschnitt Strickkleid Mini",
+  "Retro Strickkleid mit Streifen",
+  "Französisches Strickkleid",
+  "Strickkleid mit langen Ärmeln",
+  "Strickkleid mit Rollkragen für Damen",
+  "Langärmliges Rollkragenkleid mit A-Linien-Rock",
+  "A-Linien-Kleid mit Rollkragen und langen Ärmeln",
+  "V-Ausschnitt Off-Shoulder-Strickkleid",
+  "Schulterfreies Strickkleid gestreift",
+  "Elegantes Rollkragen-Kleid mit langen Ärmeln",
+  "Off-Shoulder Strickkleid in Orange",
+  "Patchwork-Mini-Kleid mit Rollkragen",
+  "Tailliertes Strickkleid mit V-Ausschnitt",
+  "Leoparden-Print Strickkleid",
+  "A-Line Pullover-Kleid in Rot oder Schwarz",
+  "Geripptes Strickkleid im französischen Stil",
+  "Figurbetontes Strickkleid im Lagenlook",
+  "Ärmelloses Strickkleid mit Taschen",
+  "Elegantes schwarzes Strick-Maxikleid mit Fischschwanz",
+  "Kapuzen-Sweatshirt-Kleid mit Gürtel",
+  "Ärmelloses Bodycon Rollkragen Maxikleid",
+  "Trägerloses Strickkleid mit figurbetontem Schnitt",
+  "Kapuzenkleid mit Spitzen-Einsatz",
+  "Elegantes A-Linien Strickkleid mit 3/4-Ärmeln",
+  "Elegantes V-Neck Strickkleid mit Wickelfront",
+  "Kapuzenkleid mit V-Ausschnitt",
+  "Damen Strickkleid mit Kontraststreifen",
+  "Ärmelloses Strickkleid im Etui-Stil",
+  "Color-Blocked Strickkleid für Damen",
+  "Ärmelloses V-Neck Strickkleid",
+  "Strick-Slipdress mit Taschen",
+  "Elegantes Off-Shoulder Strickkleid mit Blumenprint"
+ ],
+ "beleg_woerter": [
+  "strickkleid (40×)",
+  "elegantes (14×)",
+  "ärmeln (9×)",
+  "v-ausschnitt (9×)",
+  "langen (7×)",
+  "rollkragen (6×)",
+  "ärmelloses (5×)",
+  "off-shoulder (4×)",
+  "figurbetontes (3×)",
+  "rundhals (3×)",
+  "a-linien (3×)",
+  "v-neck (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (51×)",
+  "kleider (51×)",
+  "fokus-damenmode (3×)",
+  "winter-kaelte (2×)",
+  "rueckenausschnitt (1×)",
+  "shirt (1×)",
+  "guertel (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (47×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  68.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-strick-pullover",
+   "titel": "Damen-Strick & Pullover"
+  },
+  {
+   "handle": "herren-pullover-strick",
+   "titel": "Pullover & Strick"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

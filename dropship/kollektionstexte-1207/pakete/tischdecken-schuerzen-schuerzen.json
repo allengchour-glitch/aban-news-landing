@@ -1,0 +1,82 @@
+{
+ "handle": "tischdecken-schuerzen-schuerzen",
+ "titel": "Schürzen",
+ "aktiv_gelesen": 21,
+ "produkte_gesamt_laut_shop": 21,
+ "beschreibung_alt_html": "<p>Schürzen aus unserer Auswahl «Tischdecken, Platzsets &amp; Schürzen».</p>",
+ "seo_alt": {
+  "title": "Schürzen online kaufen | LuxeStyle CH",
+  "description": "Schürzen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Schürze wasser- und ölabweisend",
+  "Atmungsaktive Arbeitsschürze für Herren",
+  "Küchenschürze aus Baumwolle",
+  "Baumwoll-Schürze aus Denim-Canvas",
+  "Schürze für Küche, Haushalt und Blumenladen",
+  "Halbschürze für Service und Küche",
+  "Jeansschürze für die Küche",
+  "Kochschürze aus Baumwolle – japanischer Stil",
+  "Gartenschürze aus Baumwolle und Leinen",
+  "Schürze für Küche, Restaurant & Salon",
+  "Langschürze mit abstraktem Druck",
+  "Hochschürze in Leichtgelb",
+  "Canvas Schürze für Küche, Backen und Zeichnen",
+  "Handwerker-Schürze aus Canvas mit Tasche",
+  "Kuechen-Schurze",
+  "Denim Schürze für Küche und Gastronomie",
+  "Gärtnerschürze mit grossen Taschen",
+  "Japanische Schürze, wasserabweisend",
+  "Blumen Schürze im Prinzessinnen-Stil",
+  "Künstlerische Schürze aus Baumwolle",
+  "Schürze mit Blumenmuster im französischen Stil"
+ ],
+ "beleg_woerter": [
+  "schürze (9×)",
+  "küche (6×)",
+  "baumwolle (4×)",
+  "stil (2×)",
+  "canvas (2×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (17×)",
+  "aufbewahrung (11×)",
+  "organizer (11×)",
+  "wohnen (11×)",
+  "schuerze (7×)",
+  "kochen (6×)",
+  "kueche (6×)",
+  "damen (4×)",
+  "mode (4×)",
+  "menue-kern-0906 (1×)",
+  "gaertnerschuerze (1×)",
+  "farbcode-optionswert-pruefen (1×)",
+  "kuenstlerische (1×)",
+  "franzoesischen (1×)"
+ ],
+ "typen": [
+  "Aufbewahrung & Organizer (11×)",
+  "Küche & Bar (6×)",
+  "Damenmode (4×)"
+ ],
+ "optionen": [
+  "Farbe (19×)",
+  "Grösse (3×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  28.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tischdecken-schuerzen",
+   "titel": "Tischdecken, Platzsets & Schürzen"
+  },
+  {
+   "handle": "tischdecken-schuerzen-tischdecken-laeufer",
+   "titel": "Tischdecken & Läufer"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

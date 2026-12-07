@@ -1,0 +1,124 @@
+{
+ "handle": "reise-rucksaecke",
+ "titel": "Reiserucksäcke",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 227,
+ "beschreibung_alt_html": "<p>Rucksäcke für Reisen und Kurzreisen, auch mit Schuhfach oder Nass-/Trockenfach.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/rucksaecke\">Rucksäcke</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Reiserucksäcke online kaufen | LuxeStyle CH",
+  "description": "Reiserucksäcke online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Stylischer Reisebackpack",
+  "Reise-Rucksack für Herren",
+  "Herren Rucksack für Reise und Outdoor",
+  "Outdoor Rucksack für Sport & Reisen",
+  "Unisex-Reiserucksack für Jugendliche, 30x19x46 cm",
+  "Reise-Rucksack aus PU-Leder",
+  "Reiserucksack aus PU-Leder",
+  "Rolltop-Rucksack in Schwarz oder Braun",
+  "Leinen-Canvas Reiserucksack mit Magnetverschluss",
+  "Grosses Outdoor-Reiserucksack",
+  "Reiserucksack mit Trennung",
+  "Reiserucksack Herren PU-Leder 28x8x18 cm",
+  "Grosses Outdoor-Reise-Nylon-Rucksack, wasserdicht",
+  "Anti-Diebstahl-Lade-Reiserucksack",
+  "Reiserucksack Herren 20L",
+  "Grosses Retro-Leder-Reiserucksack für Herren",
+  "Männer Reisetasche Tragbarer Rucksack",
+  "Beetle Travel Outdoor Rucksack 36-55 L",
+  "Leinen Freizeit-Sport-Reiserucksack",
+  "Reiserucksack grosse Kapazität Outdoor",
+  "Grosses Reise-Backpack mit Doppelriemen",
+  "Kurzstrecken-Reise-Rucksack Herren",
+  "Grosser wasserdichter Reisereiter-Rucksack",
+  "Grosser Allzweck-Reiserucksack mit Luftpolster",
+  "Rucksack Männer Grosses Fassungsvermögen Reise",
+  "Nylon-Rucksack für Outdoor-Reisen",
+  "Wasserabweisender Reiserrucksack",
+  "Backpack Fashion Travel Männer Lederrucksack",
+  "Grosser Sportrucksack für Training und Reise",
+  "Grosses, leichtes, wasserdichtes Reiserucksack",
+  "Reiserucksack mit Schuhfach 45 L",
+  "Grosses wasserfestes Reisetaschen-Backpack",
+  "Schwarzer Herren-Reiserucksack",
+  "Grosser Reiserucksack mit grossem Fassungsvermögen",
+  "Rucksack Freizeit-Reise mit grosser Kapazität",
+  "Ultraleichter Outdoor-Reiserucksack 20-35 L",
+  "Ultraleichter Outdoor-Reisrucksack 20 l",
+  "Männlicher Reiserucksack mit grosser Kapazität",
+  "Leichtgewichtiger Outdoor-Reiserucksack 25 L",
+  "Männlicher Rucksack 20-35L für Reisen"
+ ],
+ "beleg_woerter": [
+  "reiserucksack (16×)",
+  "grosser (9×)",
+  "rucksack (8×)",
+  "grosses (8×)",
+  "outdoor-reiserucksack (7×)",
+  "reise-rucksack (5×)",
+  "outdoor (4×)",
+  "20-35 (4×)",
+  "reise (3×)",
+  "pu-leder (3×)",
+  "kapazität (3×)",
+  "wasserdichter (3×)",
+  "männlicher (3×)"
+ ],
+ "tags_haeufig": [
+  "accessoire (60×)",
+  "tasche (60×)",
+  "rucksack (39×)",
+  "taschen (2×)",
+  "geschenkwelt-ihn (1×)"
+ ],
+ "typen": [
+  "Taschen (60×)"
+ ],
+ "optionen": [
+  "Farbe (44×)",
+  "Grösse (2×)",
+  "Modell (2×)",
+  "Ausführung (1×)",
+  "Variante (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  98.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "reise-rucksaecke-outdoor",
+   "titel": "Outdoor-Reiserucksäcke"
+  },
+  {
+   "handle": "rucksaecke",
+   "titel": "Rucksäcke"
+  },
+  {
+   "handle": "sub-reise",
+   "titel": "Reise & Outdoor"
+  },
+  {
+   "handle": "rucksaecke-material-gruppe",
+   "titel": "Rucksäcke nach Material & Ausstattung"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "titel": "Laptop-Rucksäcke & Business-Rucksäcke"
+  },
+  {
+   "handle": "reise-gadgets",
+   "titel": "Reise-Gadgets & Organizer"
+  },
+  {
+   "handle": "leder-kunstleder-rucksaecke",
+   "titel": "Lederrucksäcke & Kunstleder-Rucksäcke"
+  },
+  {
+   "handle": "wander-outdoor-rucksaecke",
+   "titel": "Wanderrucksäcke & Outdoor-Rucksäcke"
+  }
+ ],
+ "gruppe": "behandelt"
+}

@@ -1,0 +1,110 @@
+{
+ "handle": "tier-betten-hunde",
+ "titel": "Betten & Matten für Hunde",
+ "aktiv_gelesen": 23,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Betten &amp; Matten für Hunde aus unserer Auswahl «Betten, Matten &amp; Decken».</p>",
+ "seo_alt": {
+  "title": "Betten & Matten für Hunde online kaufen | LuxeStyle CH",
+  "description": "Betten & Matten für Hunde online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Neuer japanischer Hundekorb mit Neigungsfunktion",
+  "Blattförmiges Hundebett",
+  "Kreative quadratische Hundematte",
+  "Teddy Hundebett für kleine Hunde",
+  "Grosses Outdoor-Hundebett für alle Jahreszeiten",
+  "Hunde-Wippliege für kleine bis mittelgrosse Hunde",
+  "Hundebett-Set \"Simple Bear\"",
+  "Hundebett für alle Jahreszeiten",
+  "Hundebett Oxford-Stoff Trampolin Grau",
+  "Hunde-Schaukelstuhl für unterwegs",
+  "Hundematte wasserdicht, abnehmbar & waschbar",
+  "Hundebett «Four Seasons» – Gemütlich & Waschbar",
+  "Hundesofa Queen Bed für Mensch und Tier",
+  "Kühlmatte für Hunde",
+  "Hundematte mit Motiv",
+  "Universal Hundebett",
+  "Erhöhtes, faltbares Hundebett in fünf Farben",
+  "Einweg-Bettwäsche für Hunde",
+  "Hundeschutzmatte",
+  "Beruhigendes Hundebett für Sofa, wasserdicht",
+  "Hundebett Sofa",
+  "Hundebett Warmer Schlafsack",
+  "Reha-Sofa-Kissen für gelähmte Hunde"
+ ],
+ "beleg_woerter": [
+  "hundebett (10×)",
+  "hunde (5×)",
+  "hundematte (3×)",
+  "kleine (2×)",
+  "jahreszeiten (2×)",
+  "alle (2×)",
+  "waschbar (2×)",
+  "wasserdicht (2×)",
+  "sofa (2×)"
+ ],
+ "tags_haeufig": [
+  "haustier (19×)",
+  "hund (18×)",
+  "pet (18×)",
+  "matte (6×)",
+  "sub-hund (6×)",
+  "trend (5×)",
+  "video-hit (5×)",
+  "viral (5×)",
+  "korb (1×)",
+  "blattfoermiges (1×)",
+  "stuhl (1×)",
+  "gemuetlich (1×)",
+  "kuehlmatte (1×)",
+  "bettwaesche (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (23×)"
+ ],
+ "optionen": [
+  "Farbe (18×)",
+  "Grösse (12×)",
+  "Ausführung (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  285.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-betten-koerbe",
+   "titel": "Betten, Matten & Decken"
+  },
+  {
+   "handle": "tier-betten-katzen",
+   "titel": "Betten & Nester für Katzen"
+  },
+  {
+   "handle": "tier-betten-matten",
+   "titel": "Matten, Decken & Kissen"
+  },
+  {
+   "handle": "haustier-hunde",
+   "titel": "Hunde"
+  },
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  },
+  {
+   "handle": "tier-halsbaender",
+   "titel": "Halsbänder"
+  },
+  {
+   "handle": "hunde-katzen-kleidung",
+   "titel": "Hunde- & Katzenkleidung"
+  },
+  {
+   "handle": "tier-naepfe-fuettern",
+   "titel": "Näpfe & Füttern"
+  }
+ ],
+ "gruppe": "behandelt"
+}

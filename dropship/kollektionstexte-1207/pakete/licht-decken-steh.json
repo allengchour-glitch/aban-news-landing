@@ -1,0 +1,130 @@
+{
+ "handle": "licht-decken-steh",
+ "titel": "Stehlampen & Deckenlampen",
+ "aktiv_gelesen": 39,
+ "produkte_gesamt_laut_shop": 70,
+ "beschreibung_alt_html": "<p>Steh- und Deckenlampen, die deinen Raum ins richtige Licht rücken – vom sanften Ambiente bis zur hellen Grundbeleuchtung. Schweizer Online-Shop, Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.</p>",
+ "seo_alt": {
+  "title": "Steh- & Deckenlampen kaufen | LuxeStyle Schweiz",
+  "description": "Steh- & Deckenlampen für jeden Raum · Gratis-Versand in der Schweiz ab CHF 50 · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna & TWINT."
+ },
+ "mitglieder_titel": [
+  "Grosse Deckenlampe – schlicht & modern",
+  "Eisen-Mond-Pendelleuchte",
+  "RGB-Stehlampe mit Fernbedienung und Musikmodus",
+  "RGB Stoffrunder Stehlampe mit App-Steuerung",
+  "Kinderzimmer Deckenleuchte mit LED-Rücklicht",
+  "Pendelleuchte Linear Spotlight",
+  "Mid-Century Modern Deckenleuchte Creme",
+  "Deckenleuchte Minimalistisch Nordisch Warmweiss",
+  "Kristall-Sandgeätzte Pendelleuchte im Mid-Century-Stil",
+  "Handgefertigte Rattan Stehlampe für Wohnzimmer",
+  "Kreative Untertassen-Deckenleuchte für das Schlafzimmer",
+  "Einzelne Pendelleuchte für das Bett",
+  "Pendelleuchte Modern Minimalist für Flur",
+  "Deckenleuchte aus Eisen für Lernräume",
+  "Minimalistische Retro-Pendelleuchte",
+  "Deckenlampe aus Kupfer mit Sternenmotiv",
+  "Hängelampe Schlafzimmer – Modern & Minimalistisch",
+  "Deckenleuchte im Wabi-Sabi-Stil",
+  "Minimalistische Pendelleuchte – Nordisches Design",
+  "LED-Pendelleuchte für Schlafzimmer",
+  "Transluzente Nachttischpendelleuchte mit Marmoroptik",
+  "Korbgeflecht-Hängelampe für Esszimmer – Wisteria oder Kaffee",
+  "Nordische Deckenlampe für Flur",
+  "Walnussfarbene Deckenlampe für Eingangsbereich",
+  "Ultradünne LED-Deckenleuchte, rund",
+  "LED-Deckenlampe E27, superhell",
+  "LED Deckenleuchte",
+  "Runde Glas-Pendelleuchte \"Cream Wind\"",
+  "Memphis Glas-Hängelampe",
+  "Mid-Century Deckenleuchte für Wohn- & Schlafzimmer",
+  "Deckenleuchte Flur Modern",
+  "Dekorative Stehlampe aus Gusseisen",
+  "Nordische Deckenleuchte für Kinderzimmer",
+  "Macaron-farbene Deckenleuchte",
+  "Iridescent RGB Stehleuchte mit Mikrofon",
+  "Wabi-Sabi Pendelleuchte Cremeweiss",
+  "Französisch-stil Deckenleuchte mit Sand-Textur & Wellenrand",
+  "Stille Deckenlampe mit Holzfurnier für Esszimmer und Schlafzimmer",
+  "Minimalistische Nachttisch-Pendelleuchte"
+ ],
+ "beleg_woerter": [
+  "deckenleuchte (11×)",
+  "pendelleuchte (6×)",
+  "modern (5×)",
+  "deckenlampe (5×)",
+  "schlafzimmer (5×)",
+  "stehlampe (3×)",
+  "flur (3×)",
+  "minimalistische (3×)"
+ ],
+ "tags_haeufig": [
+  "beleuchtung (39×)",
+  "wohnen (36×)",
+  "lampe (28×)",
+  "deckenlampe (26×)",
+  "leuchte (26×)",
+  "dekoration (24×)",
+  "licht (24×)",
+  "haushalt (12×)",
+  "aufbewahrung (11×)",
+  "organizer (11×)",
+  "elektronik (2×)",
+  "gadget (2×)",
+  "tech (2×)",
+  "trend (2×)"
+ ],
+ "typen": [
+  "Beleuchtung (25×)",
+  "Aufbewahrung & Organizer (11×)",
+  "Gadget (2×)",
+  "Sport & Outdoor (1×)"
+ ],
+ "optionen": [
+  "Farbe (21×)",
+  "Grösse (5×)",
+  "Modell (4×)",
+  "Farbe 2 (4×)",
+  "Ausführung (3×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  259.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "licht-nachtlicht-projektor",
+   "titel": "Nachtlicht & Projektoren"
+  },
+  {
+   "handle": "licht-tischlampe",
+   "titel": "Tischlampen & Schreibtischlampen"
+  },
+  {
+   "handle": "licht-solar-aussen",
+   "titel": "Solarleuchten & Aussenleuchten"
+  },
+  {
+   "handle": "decken-plaids",
+   "titel": "Decken & Plaids"
+  },
+  {
+   "handle": "licht-led-strip",
+   "titel": "LED-Strips & Lichterketten"
+  },
+  {
+   "handle": "decken-kuscheldecken",
+   "titel": "Kuscheldecken & Plüschdecken"
+  },
+  {
+   "handle": "camping-licht-outdoor",
+   "titel": "Outdoor-Licht & Tools"
+  },
+  {
+   "handle": "luftbefeuchter-licht",
+   "titel": "Mit Nachtlicht"
+  }
+ ],
+ "gruppe": "behandelt"
+}

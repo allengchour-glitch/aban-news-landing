@@ -1,0 +1,108 @@
+{
+ "handle": "auto-reparatur-karosseriewerkzeug",
+ "titel": "Karosserie-, Motorwerkzeug & Spezialwerkzeug",
+ "aktiv_gelesen": 24,
+ "produkte_gesamt_laut_shop": 25,
+ "beschreibung_alt_html": "<p>Karosserie-, Motor- &amp; Spezialwerkzeug aus unserem Sortiment.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/autowaesche-reinigung\">Pflege &amp; Werkzeug</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Karosserie-, Motor- & Spezialwerkzeug online kaufen",
+  "description": "Karosserie-, Motor- & Spezialwerkzeug online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Stahl-Haken und Hebel für Dellenreparatur",
+  "21-teiliges Bremsen-Werkzeugset für Autoreparatur",
+  "Gummihammer für die Autoreparatur",
+  "Ölfilterschlüssel mit 3 Backen",
+  "Stossstangen-Reparaturmaschine",
+  "Fahrzeug-Umhüllungswerkzeugkasten",
+  "Kantenpressen zur Reparatur von Karosseriefalten",
+  "Ventileinsatz-Werkzeug für Auto-Klimaanlage 1/4''",
+  "Auto Handkurbel-Wagenheber",
+  "PDR Werkzeug-Set: 3 Haken-Stangen für Türen",
+  "Scheiben-Demontagewerkzeug für Fahrzeuge",
+  "Klimaanlagen Öl- und Farbstoff-Injektor 30ml",
+  "Schwungrad-Haltewerkzeug für Roller",
+  "Motor Reparatur Werkzeug-Set für Land Rover",
+  "Kettentrieb-Werkzeugset für Mercedes-Benz-Motoren",
+  "Stahlband-Ölfilterschlüssel",
+  "Stossstangen Reparatur-Set",
+  "Alufelgen Reparatur-Kit",
+  "Rohrschellen-Set für Kfz-Reparaturen, 7-teilig",
+  "Spezialwerkzeug-Set für Motor-Timing (22-teilig)",
+  "44-teiliges Kühlerdruckprüfgerät",
+  "Pneumatischer Saugbeulenzieher für Blechreparatur",
+  "Karosserie-Zangen-Set für Ausbesserungen",
+  "Muttern-Set für Auto-Reparaturen"
+ ],
+ "beleg_woerter": [
+  "autoreparatur (2×)",
+  "reparatur (2×)",
+  "werkzeug-set (2×)"
+ ],
+ "tags_haeufig": [
+  "heimwerken (16×)",
+  "werkzeug (16×)",
+  "aufbewahrung (5×)",
+  "haushalt (5×)",
+  "organizer (5×)",
+  "wohnen (5×)",
+  "auto (2×)",
+  "auto-zubehoer (2×)",
+  "kfz (2×)",
+  "hammer (1×)",
+  "elektronik (1×)",
+  "gadget (1×)",
+  "tech (1×)",
+  "kuehlerdruckpruefgeraet (1×)"
+ ],
+ "typen": [
+  "Werkzeug & Heimwerken (16×)",
+  "Aufbewahrung & Organizer (5×)",
+  "Auto-Zubehör (2×)",
+  "Elektronik (1×)"
+ ],
+ "optionen": [
+  "Modell (5×)",
+  "Farbe (1×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  200.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "auto-zubehoer",
+   "titel": "Auto-Zubehör"
+  },
+  {
+   "handle": "auto-halterungen",
+   "titel": "Auto-Halterungen"
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "titel": "Auto & KFZ-Zubehör"
+  },
+  {
+   "handle": "auto-handy",
+   "titel": "Auto & Handy"
+  },
+  {
+   "handle": "auto-ladegeraete",
+   "titel": "Auto-Ladegeräte"
+  },
+  {
+   "handle": "auto-kissen-stuetzen",
+   "titel": "Auto-Sitzkissen, Nacken- & Lendenstützen"
+  },
+  {
+   "handle": "auto-organizer-ablagen",
+   "titel": "Auto-Organizer & Ablagen"
+  },
+  {
+   "handle": "fahrrad-auto-werkzeug",
+   "titel": "Fahrradwerkzeug & Autowerkzeug"
+  }
+ ],
+ "gruppe": "behandelt"
+}

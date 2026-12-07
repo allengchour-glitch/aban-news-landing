@@ -1,0 +1,104 @@
+{
+ "handle": "regale-holz-bambus",
+ "titel": "Holz & Bambus",
+ "aktiv_gelesen": 21,
+ "produkte_gesamt_laut_shop": 21,
+ "beschreibung_alt_html": "<p>Holz &amp; Bambus aus unserer Auswahl «Regale &amp; Wandregale».</p>",
+ "seo_alt": {
+  "title": "Regale aus Holz & Bambus online kaufen | LuxeStyle CH",
+  "description": "Regale aus Holz und Bambus online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Wandregal aus Holz, 40×15×3 cm, braun",
+  "Holz-Klappregal mit Rollen",
+  "Eierregal aus Massivholz für den Schreibtisch",
+  "Retro Mehrschichtiges Holzregal",
+  "Wandregal Holz & Eisen",
+  "Mehrstöckiges Holzregal für Küche & Haushalt",
+  "Rundes Wandregal aus Holz und Eisen",
+  "Ausziehbares Holz-Eisen-Regal",
+  "Weinregal aus Massivholz zur Selbstmontage",
+  "Wandregal-Set aus Holz, 2-teilig",
+  "Wandregal für Küche – 3-lagig, Holz/Bambus",
+  "Stilvolles Holzregal für dein Zuhause",
+  "Mehrstufiges Weinregal aus Holz",
+  "Holz-Hakenregal",
+  "Weinregal aus Bambus",
+  "Dekoratives Holzregal mit Eisenrahmen",
+  "Holzregal mit 4 Ebenen",
+  "Stufenregal aus Massivholz mit 3, 6 oder 9 Fächern",
+  "Holzregal mit Doppelbecherhalter",
+  "2er-Set Küchenregale aus Massivholz",
+  "Wandregal aus Paulowniaholz"
+ ],
+ "beleg_woerter": [
+  "holz (6×)",
+  "holzregal (6×)",
+  "wandregal (5×)",
+  "massivholz (4×)",
+  "weinregal (3×)",
+  "eisen (2×)",
+  "küche (2×)",
+  "bambus (2×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (20×)",
+  "regal (20×)",
+  "aufbewahrung (18×)",
+  "organizer (18×)",
+  "wohnen (18×)",
+  "kueche (3×)",
+  "kochen (2×)",
+  "kuechenregale (1×)"
+ ],
+ "typen": [
+  "Aufbewahrung & Organizer (18×)",
+  "Küche & Bar (2×)",
+  "Werkzeug & Heimwerken (1×)"
+ ],
+ "optionen": [
+  "Farbe (4×)",
+  "Ausführung (4×)",
+  "Modell (1×)",
+  "Form (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  204.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "schneidebretter-holz-bambus",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "puzzles-3d-holz",
+   "titel": "Puzzles: 3D, Holz & Knobeln"
+  },
+  {
+   "handle": "regale-wandregale",
+   "titel": "Regale & Wandregale"
+  },
+  {
+   "handle": "puzzles-holz",
+   "titel": "Holzpuzzles"
+  },
+  {
+   "handle": "bausteine-holz-magnet-gross",
+   "titel": "Bauklötze, Magnet- & Grossbausteine"
+  },
+  {
+   "handle": "servierplatten-holz",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "kochutensilien-holz",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "regale-wandregale-wand",
+   "titel": "Wandregale"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

@@ -1,0 +1,110 @@
+{
+ "handle": "wasserkocher-kaffee-zubehoer",
+ "titel": "Kaffee-Zubehör & Filter",
+ "aktiv_gelesen": 30,
+ "produkte_gesamt_laut_shop": 30,
+ "beschreibung_alt_html": "<p>Kaffee-Zubehör &amp; Filter aus unserer Auswahl «Wasserkocher, Kaffeemaschinen &amp; Mühlen».</p>",
+ "seo_alt": {
+  "title": "Kaffee-Zubehör & Filter online kaufen | LuxeStyle CH",
+  "description": "Kaffee-Zubehör & Filter online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Kaffeebereiter mit Filter und Glaskanne",
+  "Edelstahl-Kapselfilter mit quadratischem Loch",
+  "Halbautomatischer Milchschäumer für Kaffeemaschine",
+  "Kaffeefilter aus Edelstahl, handgefertigt",
+  "Wiederbefüllbare Kaffeekapsel aus Edelstahl mit Löffel und Bürste",
+  "Elektrischer Milchschäumer mit USB-Ladefunktion",
+  "Kaffee-Set mit Filter und Glaskanne",
+  "Nadel-Kaffeeverteiler",
+  "Kaffeekapsel-Filter aus Edelstahl",
+  "Tamper für gleichmässige Kaffee-Extraktion",
+  "Tamper-Basis aus Edelstahl mit Holzgriff 58mm",
+  "Wiederverwendbarer Kaffeekapsel-Filter",
+  "Kaffeefilter aus Edelstahl",
+  "Espresso Kaffeeverteiler aus Edelstahl",
+  "Kabelloser Milchaufschäumer & Handmixer",
+  "Tamper aus Walnussholz und Edelstahl",
+  "Wiederverwendbare Nescafé Kapsel aus Edelstahl",
+  "Wiederbefüllbare Kaffeekapsel für Dolce Gusto",
+  "Bodenloser Siebträger 58mm",
+  "Wiederverwendbare Kaffeekapseln, 3er-Set",
+  "V60 Cross Star Filterbecher aus Resin",
+  "Elektrischer Milchschäumer für kalten und warmen Milchschaum",
+  "Dampfdüse für Kaffeemaschine",
+  "Kaffee-Verteiler mit Nadeln und Basis",
+  "Kaffeetamper 58mm Aluminiumlegierung",
+  "Magnetischer Kaffeepulver-Verteiler",
+  "Kaffee-Maschine Portafilter-Griffe",
+  "Kaffeetamper Edelstahl",
+  "Walnut-Tamper-Aufbewahrung",
+  "Verstellbarer Nadel-Kaffeeverteiler"
+ ],
+ "beleg_woerter": [
+  "edelstahl (9×)",
+  "milchschäumer (3×)",
+  "58mm (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (30×)",
+  "kochen (26×)",
+  "kueche (26×)",
+  "aufbewahrung (4×)",
+  "organizer (4×)",
+  "wohnen (4×)",
+  "becher (1×)",
+  "tassen-becher (1×)",
+  "milchschaeumer (1×)",
+  "dampfduese (1×)",
+  "gmc-sync-1511 (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (26×)",
+  "Aufbewahrung & Organizer (4×)"
+ ],
+ "optionen": [
+  "Farbe (14×)",
+  "Modell (7×)",
+  "Ausführung (2×)",
+  "Grösse (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  125.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "wasserkocher-kaffee-wasserkocher",
+   "titel": "Wasserkocher & Warmhalten"
+  },
+  {
+   "handle": "wasserkocher-kaffee-muehlen",
+   "titel": "Kaffeemühlen"
+  },
+  {
+   "handle": "auto-zubehoer",
+   "titel": "Auto-Zubehör"
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "titel": "Auto & KFZ-Zubehör"
+  },
+  {
+   "handle": "handy-zubehoer",
+   "titel": "Handy-Zubehör"
+  },
+  {
+   "handle": "kaffee-tee-trinken",
+   "titel": "Kaffee, Tee & Trinken"
+  },
+  {
+   "handle": "computer-zubehoer",
+   "titel": "Computer & Zubehör"
+  },
+  {
+   "handle": "schmuck-zubehoer-gruppe",
+   "titel": "Zubehör & Aufbewahrung"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

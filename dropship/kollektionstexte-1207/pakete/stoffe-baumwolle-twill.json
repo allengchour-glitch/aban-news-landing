@@ -1,0 +1,110 @@
+{
+ "handle": "stoffe-baumwolle-twill",
+ "titel": "Baumwoll- & Twillstoffe",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 80,
+ "beschreibung_alt_html": "<p>Baumwoll- &amp; Twillstoffe aus unserer Auswahl «Stoffe &amp; Meterware».</p>",
+ "seo_alt": {
+  "title": "Baumwoll- & Twillstoffe online kaufen | LuxeStyle CH",
+  "description": "Baumwoll- & Twillstoffe online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Baumwollstoff Musselin 100 % 140 × 45 cm",
+  "Dinosaurier Baumwoll-Leinwandstoff · 110 × 45 cm",
+  "Sevenberry Vintage Teddybär Baumwollstoff",
+  "Baumwollstoff mit Cartoon-Autos und Häusern",
+  "Bio-Baumwollstoff mit Ozean-Motiven",
+  "Märchenhafter Baumwollstoff für DIY-Projekte",
+  "Retro Baumwollstoff mit Spielzeug-Print",
+  "Niedlicher Tier-Print dünner Baumwollstoff",
+  "Baumwollstoff Kirschblüten-Kimono im China-Stil",
+  "Tupfen Baumwoll-Twill (10m)",
+  "Baumwollstoff mit Cartoon-Motiven für Kinder",
+  "Mädchenkleiderstoff aus Langstapelbaumwolle",
+  "Baumwollstoff mit Mohnblumenmuster",
+  "Vintage Blues Musselin-Stoff",
+  "Retro Baumwollstoff im Nordic Style",
+  "Blau-weisser Liberty Baumwollstoff mit Blumenmuster",
+  "CIARA Liberty Popeline Baumwollstoff, lila Blumen · 80 Stück",
+  "Baumwollstoff Wild Berry Wine Red",
+  "Bedruckter Baumwollstoff für Kleider & Kissen",
+  "Kaschmir-Baumwollstoff mit Blumenprint",
+  "Baumwoll-Stoff für Kleider & Heimtextilien · 10 m",
+  "Baumwoll-Twill 'Häschen' Stoff",
+  "Baumwollstoff mit Cartoon Eichhörnchen & Hirsch",
+  "Baumwoll-Twill-Stoff für Kinderbettwäsche · 10 m",
+  "Baumwoll-Twill: Diagonal-Gitter mit Rosen",
+  "Bedruckter Baumwoll-Twill mit Cartoon-Motiven",
+  "Bedruckter Baumwollstoff mit Pflanzenmuster",
+  "Baumwollstoff «Sommerhase»",
+  "Dünner Baumwollstoff mit Pflanzen- und Blumenmuster",
+  "Baumwollstoff mit Cartoon-Print für Kinder",
+  "Baumwollstoff mit Figuren-Muster",
+  "Twill-Gewebe aus gefärbtem Polyester",
+  "Bedruckter Leinen-Baumwollstoff (10m)",
+  "Dicker Baumwollstoff mit süssem Katzenmuster",
+  "Klassischer Western-Denim aus Baumwolle",
+  "Baumwollstoff mit Cartoon-Print, 45x110cm",
+  "Leinen-Baumwollstoff für Vorhänge und Kissen",
+  "Bedruckter Kapok-Baumwoll-Leinenstoff",
+  "Bubble-Baumwollstoff mit Pflanzenmuster",
+  "DIY-Baumwollstoff mit Tiermuster"
+ ],
+ "beleg_woerter": [
+  "baumwollstoff (37×)",
+  "baumwoll-twill (5×)",
+  "bedruckter (5×)",
+  "stoff (4×)",
+  "dünner (3×)",
+  "liberty (3×)",
+  "blumenmuster (3×)",
+  "blumen (3×)",
+  "baumwolle (3×)"
+ ],
+ "tags_haeufig": [
+  "basteln (60×)",
+  "diy (60×)",
+  "handarbeit (60×)",
+  "hobby (60×)",
+  "kreativ (60×)",
+  "geschenkidee (2×)",
+  "geschenkideen (2×)",
+  "geschenkwelt-alle (1×)",
+  "geschenkwelt-kinder (1×)",
+  "geschenkwelt-unter50 (1×)",
+  "geschenkwelt-hochzeit (1×)",
+  "gmc-sync-1511 (1×)"
+ ],
+ "typen": [
+  "Basteln & DIY (60×)"
+ ],
+ "optionen": [
+  "Farbe (28×)",
+  "Modell (8×)",
+  "Abmessung (1×)",
+  "Typ (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  103.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "stoffe-meterware",
+   "titel": "Stoffe & Meterware"
+  },
+  {
+   "handle": "stoffe-bedruckt-muster",
+   "titel": "Bedruckte & gemusterte Stoffe"
+  },
+  {
+   "handle": "bettwaesche-satin-baumwolle",
+   "titel": "Satin, Seide & Baumwolle"
+  },
+  {
+   "handle": "handtuecher-baumwolle",
+   "titel": "Baumwolle"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

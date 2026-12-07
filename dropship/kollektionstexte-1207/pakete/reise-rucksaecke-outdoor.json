@@ -1,0 +1,125 @@
+{
+ "handle": "reise-rucksaecke-outdoor",
+ "titel": "Outdoor-Reiserucksäcke",
+ "aktiv_gelesen": 45,
+ "produkte_gesamt_laut_shop": 45,
+ "beschreibung_alt_html": "<p>Outdoor-Reiserucksäcke aus unserer Auswahl «Reiserucksäcke».</p>",
+ "seo_alt": {
+  "title": "Outdoor-Reiserucksäcke online kaufen | LuxeStyle CH",
+  "description": "Outdoor-Reiserucksäcke online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Grosses Outdoor-Reiserucksack",
+  "Grosses Outdoor-Reise-Nylon-Rucksack, wasserdicht",
+  "Beetle Travel Outdoor Rucksack 36-55 L",
+  "Reiserucksack grosse Kapazität Outdoor",
+  "Nylon-Rucksack für Outdoor-Reisen",
+  "Ultraleichter Outdoor-Reiserucksack 20-35 L",
+  "Ultraleichter Outdoor-Reisrucksack 20 l",
+  "Leichtgewichtiger Outdoor-Reiserucksack 25 L",
+  "Wasserdichter Outdoor-Reiserucksack 20-35 L",
+  "Schwarzer Outdoor-Reiserucksack, wasserdicht",
+  "Leichter faltbarer Outdoor-Reiserucksack, gross",
+  "Outdoor-Reiserucksack",
+  "Reise- und Outdoor-Rucksack",
+  "Sport-Rucksack für Outdoor und Reisen",
+  "60 L Outdoor-Reiserucksack",
+  "Outdoor-Reiserucksack 50 L",
+  "Rucksack für Outdoor und Reisen",
+  "Outdoor-Reiserucksack mit grossem Fassungsvermögen",
+  "Grosser Outdoor-Reiserucksack 60 L",
+  "Outdoor Rucksack für Reisen und Freizeit",
+  "Grosser Outdoor-Reiserucksack mit viel Stauraum",
+  "Outdoor-Reiserucksack für den Alltag",
+  "Wasserdichter Outdoor-Rucksack für Reisen & Sport",
+  "Vintage Canvas Rucksack für Outdoor & Reisen",
+  "Outdoor Reise-Rucksack, gross",
+  "Canvas Rucksack Oil Wax Outdoor Travel",
+  "Freizeit-Rucksack für Outdoor und Reisen",
+  "Outdoor-Rucksack für Kurzreisen",
+  "Grosser Outdoor-Reiserucksack für Herren",
+  "Retro Outdoor Reise-Rucksack für Herren",
+  "Leichter Outdoor Rucksack für Alltag & Reise",
+  "Outdoor Reise-Rucksack",
+  "Outdoor Rucksack für Alltag und Reisen",
+  "Grosser Outdoor-Rucksack für Reise & Freizeit",
+  "Faltbarer Reise- und Outdoor-Rucksack",
+  "Grosse Outdoor-Reise-Rucksack 20-35 L",
+  "Grosser Outdoor-Reiserucksack",
+  "USB Lade-Rucksack für Outdoor & Reise",
+  "Reise-Rucksack Outdoor",
+  "Outing Travel Outdoor Rucksack mit USB-Ladefunktion"
+ ],
+ "beleg_woerter": [
+  "outdoor (20×)",
+  "outdoor-reiserucksack (16×)",
+  "rucksack (10×)",
+  "reisen (9×)",
+  "outdoor-rucksack (5×)",
+  "grosser (5×)",
+  "reise-rucksack (5×)",
+  "reise (4×)",
+  "travel (3×)",
+  "20-35 (3×)",
+  "faltbarer (3×)",
+  "alltag (3×)"
+ ],
+ "tags_haeufig": [
+  "accessoire (41×)",
+  "tasche (41×)",
+  "rucksack (18×)",
+  "fitness (4×)",
+  "outdoor (4×)",
+  "sport (4×)"
+ ],
+ "typen": [
+  "Taschen (41×)",
+  "Sport & Outdoor (4×)"
+ ],
+ "optionen": [
+  "Farbe (37×)",
+  "Modell (1×)",
+  "Ausführung (1×)",
+  "Stil (1×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  87.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "wander-outdoor-rucksaecke",
+   "titel": "Wanderrucksäcke & Outdoor-Rucksäcke"
+  },
+  {
+   "handle": "reise-rucksaecke",
+   "titel": "Reiserucksäcke"
+  },
+  {
+   "handle": "sport-outdoor",
+   "titel": "Sport & Outdoor"
+  },
+  {
+   "handle": "outdoor-garten",
+   "titel": "Outdoor & Garten"
+  },
+  {
+   "handle": "rucksaecke",
+   "titel": "Rucksäcke"
+  },
+  {
+   "handle": "sub-reise",
+   "titel": "Reise & Outdoor"
+  },
+  {
+   "handle": "rucksaecke-material-gruppe",
+   "titel": "Rucksäcke nach Material & Ausstattung"
+  },
+  {
+   "handle": "camping-outdoor",
+   "titel": "Camping & Outdoor"
+  }
+ ],
+ "gruppe": "behandelt"
+}

@@ -1,0 +1,129 @@
+{
+ "handle": "sneaker-sportschuhe",
+ "titel": "Sneaker & Sportschuhe",
+ "aktiv_gelesen": 58,
+ "produkte_gesamt_laut_shop": 724,
+ "beschreibung_alt_html": "<p>Sneaker, Lauf- und Wanderschuhe für Training, Trail und Alltag. Leicht, bequem, fair im Preis. Gratis-Versand in der Schweiz ab CHF 50.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/products/ballettschuhe-aus-leder-622800\">Ballettschuhe</a></p><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schuhe\">Schuhe</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Sneaker & Sportschuhe kaufen | LuxeStyle Schweiz",
+  "description": "Sneaker und Sportschuhe online: Laufschuhe, Wanderschuhe, Basketball- und Skate-Schuhe. Gratis-Versand in der Schweiz ab CHF 50."
+ },
+ "mitglieder_titel": [
+  "Atmungsaktive Laufschuhe für Herren",
+  "Nach-Training-Fussabdeckung",
+  "Ballettschuhe aus Vollleder",
+  "Frauen-Leder-Casual-Sneaker Weiss",
+  "Weite Walking-Schuhe mit weicher Sohle",
+  "Atmungsaktive Mesh-Sneaker für Herren",
+  "Rollschuhe mit doppelter Rollenreihe, verstellbar",
+  "Outdoor-Wanderschuhe mit Fünf-Finger-Design",
+  "Professionelle Leichtathletik-Schuhe für Schule und Wettkampf",
+  "Bequeme Sneaker mit atmungsaktivem Mesh-Obermaterial",
+  "Herren High-Top Freizeit-Sneaker mit dicker Sohle",
+  "Herren Plus-Size Outdoor-Climbing-Boots",
+  "Dünne Schnürschuhe für Outdoor-Sport, niedriger Schaft, schwarz",
+  "Trendy Knob Sneaker",
+  "Radsport-Schuhe",
+  "Sportliche Herren-Sneaker mit Drehverschluss",
+  "Damen Mode-Casual Retro-Sneaker",
+  "Wasserdichte Schuhauskleidung",
+  "Casual Damen Sneaker mit Plattform",
+  "Herren Arbeitsschuhe mit atm. Mesh & Stahlkappe",
+  "Atmungsaktive Mesh-Laufschuhe für Kinder",
+  "Arbeitsschuhe mit Drehverschluss",
+  "Dämpfende Laufschuhe mit Rebound-Effekt",
+  "Weisse Leinen-Sneaker mit Streifen",
+  "Sportliche Casual-Schuhe mit dicker Sohle",
+  "Casual Low-top Schuhe",
+  "Wasserdichte Fahrradschuh-Abdeckungen",
+  "Herren Sneaker Atmungsaktiv Outdoor Wandern",
+  "Damen Strick-Sneaker mit Keilabsatz",
+  "Leichtes Laufschuh-Modell",
+  "Atmungsaktive Mesh-Sneaker im Candy-Look",
+  "Atmungsaktive Anti-Rutsch Mama-Schuhe",
+  "Herren Laufschuhe",
+  "Vintage-Sneaker mit Rundkappe",
+  "Wärmende Kunstleder-Sneaker",
+  "Atmungsaktiver Leichter Outdoor-Schuh",
+  "Leichte Outdoor Wanderschuhe mit breiter Zehenbox",
+  "Modische Plateau-Sneaker",
+  "Baby Jungen Kinderschuhe mit weicher Sohle, rutschfest",
+  "Atmungsaktive Freizeit-Sneakers mit dicker Sohle"
+ ],
+ "beleg_woerter": [
+  "atmungsaktive (9×)",
+  "sohle (6×)",
+  "sneaker (6×)",
+  "casual (5×)",
+  "laufschuhe (4×)",
+  "mesh-sneaker (4×)",
+  "dicker (4×)",
+  "freizeit-sneaker (3×)",
+  "sportliche (3×)",
+  "mesh (3×)",
+  "arbeitsschuhe (3×)",
+  "atmungsaktiv (3×)"
+ ],
+ "tags_haeufig": [
+  "schuhe (58×)",
+  "sneaker (58×)",
+  "sport (58×)",
+  "sportschuhe (58×)",
+  "schuh (22×)",
+  "menue-kern-0906 (2×)",
+  "fussabdeckung (1×)",
+  "fuenf (1×)",
+  "duenne (1×)",
+  "titel-englisch-uebersetzen (1×)",
+  "daempfende (1×)",
+  "waermende (1×)",
+  "gfeed-anstupsen-261006 (1×)",
+  "gfeed-anstupsen-261010 (1×)"
+ ],
+ "typen": [
+  "Sportschuhe (58×)"
+ ],
+ "optionen": [
+  "Grösse (54×)",
+  "Farbe (50×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  20.9,
+  128.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "schuhe-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "herren-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "herren-sportschuhe",
+   "titel": "Sport-, Laufschuhe & Tanzschuhe"
+  },
+  {
+   "handle": "kinder-sneaker",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "damen-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-mesh-atmungsaktiv",
+   "titel": "Mesh- & Atmungsaktive Sneaker"
+  },
+  {
+   "handle": "allround-sportschuhe",
+   "titel": "Sportschuhe für Alltag & Freizeit"
+  },
+  {
+   "handle": "damen-sportschuhe",
+   "titel": "Sport-, Laufschuhe & Tanzschuhe"
+  }
+ ],
+ "gruppe": "behandelt"
+}

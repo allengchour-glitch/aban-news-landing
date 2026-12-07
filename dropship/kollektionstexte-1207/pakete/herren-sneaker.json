@@ -1,0 +1,134 @@
+{
+ "handle": "herren-sneaker",
+ "titel": "Sneaker",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 613,
+ "beschreibung_alt_html": "<p>Sneaker als Low-Top-, High-Top-, Plateau-, Canvas- und Slip-on-Modelle. Die Unterkategorien High-Top-Sneaker, Low-Top-Sneaker, Plateau- &amp; Chunky-Sneaker, Canvas- &amp; Stoffschuhe, Slip-on-Sneaker, Leder-Sneaker und Mesh- &amp; Atmungsaktive Sneaker grenzen die Auswahl ein.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/herren-schuhe\">Schuhe</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Sneaker für Herren online kaufen | LuxeStyle CH",
+  "description": "Sneaker für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Weitgeschnittene Frühlings-/Herbst-Sneaker",
+  "Atmungsaktive Mesh-Sneaker für Herren",
+  "Bequeme Sneaker mit atmungsaktivem Mesh-Obermaterial",
+  "Herren High-Top Freizeit-Sneaker mit dicker Sohle",
+  "Trendy Knob Sneaker",
+  "Sportliche Herren-Sneaker mit Drehverschluss",
+  "Trendige Canvas-Schuhe mit Wildleder-Details",
+  "Weisse Leinen-Sneaker mit Streifen",
+  "Herren Low-Top Leder-Sneaker",
+  "Herren Sneaker Atmungsaktiv Outdoor Wandern",
+  "Atmungsaktive Mesh-Sneaker im Candy-Look",
+  "Vintage-Sneaker mit Rundkappe",
+  "Wärmende Kunstleder-Sneaker",
+  "Canvas Sneaker für Alltag – atmungsaktiv",
+  "Männer Sneaker mit Fleece-Futter und dicker Sohle",
+  "Herren-Sneaker für Alltag und Freizeit",
+  "Leichter Sneaker mit atmungsaktivem Mesh-Obermaterial",
+  "Kunstleder Sneaker mit atmungsaktivem Obermaterial",
+  "Herren-Sneaker zum Hineinschlüpfen",
+  "Herren-Sneaker aus Vollnarbenleder",
+  "Herren-Sneaker – Atmungsaktiv und Rutschfest",
+  "Atmungsaktiver Herren-Sneaker Ultra-Soft",
+  "Herren-Sneaker für Herbst und Winter",
+  "Breite Herrensneaker",
+  "Sneaker mit mittlerer Plateausohle und Mesh-Obermaterial",
+  "Low-Top Herren Sneaker aus synthetischem Kunstleder",
+  "Plus-Size Ledersneaker für Herren mit dicker Sohle",
+  "Atmungsaktive Herren-Sneaker zum Schnüren",
+  "Herren-Sneaker mit Tarnmuster",
+  "Herren-Sneaker aus Kunstleder mit Schnürung",
+  "Herren-Sneaker aus Leder und Mesh",
+  "Herren-Sneaker mit Farbblock und Netzstoff",
+  "Sneaker Herren Low-Top, flach, einfarbig",
+  "Sportliche Herren-Sneaker aus Mesh",
+  "Leder-Sneaker mit flacher Sohle",
+  "Herren-Sneaker aus Echtleder mit dicker Sohle",
+  "Herren-Sneaker aus Schweins-Kunstleder",
+  "High-Top Herren Sneaker",
+  "Atmungsaktive Sneaker mit rutschfester Sohle",
+  "Low-Top Sneaker mit Plattform, Mesh-Futter"
+ ],
+ "beleg_woerter": [
+  "sneaker (23×)",
+  "herren-sneaker (19×)",
+  "atmungsaktive (7×)",
+  "sohle (7×)",
+  "low-top (5×)",
+  "mesh-sneaker (4×)",
+  "dicker (4×)",
+  "atmungsaktiv (4×)",
+  "mesh (4×)",
+  "leder (4×)",
+  "atmungsaktivem (3×)",
+  "mesh-obermaterial (3×)",
+  "alltag (3×)",
+  "leichter (3×)",
+  "kunstleder (3×)"
+ ],
+ "tags_haeufig": [
+  "schuhe (59×)",
+  "herren (49×)",
+  "herrenschuhe (49×)",
+  "mode (49×)",
+  "sneaker (10×)",
+  "sport (10×)",
+  "sportschuhe (10×)",
+  "fruehlings (1×)",
+  "titel-englisch-uebersetzen (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "waermende (1×)",
+  "winter-kaelte (1×)"
+ ],
+ "typen": [
+  "Herrenschuhe (49×)",
+  "Sportschuhe (10×)",
+  "Schuhe (1×)"
+ ],
+ "optionen": [
+  "Farbe (60×)",
+  "Grösse (56×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  69.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "schuhe-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "sneaker-sportschuhe",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "kinder-sneaker",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "damen-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-mesh-atmungsaktiv",
+   "titel": "Mesh- & Atmungsaktive Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-plateau-chunky",
+   "titel": "Plateausneaker & Chunky-Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-leder-sneaker",
+   "titel": "Leder-Sneaker"
+  },
+  {
+   "handle": "damen-sneaker-plateau-chunky",
+   "titel": "Plateausneaker & Chunky-Sneaker"
+  }
+ ],
+ "gruppe": "behandelt"
+}

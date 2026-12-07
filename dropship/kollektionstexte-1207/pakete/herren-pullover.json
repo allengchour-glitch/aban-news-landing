@@ -1,0 +1,130 @@
+{
+ "handle": "herren-pullover",
+ "titel": "Herren-Pullover & Strick",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 602,
+ "beschreibung_alt_html": "<p>Strickpullover, Sweatshirts und Cardigans für ihn – vom klassischen Rundhals bis zum Half-Zip. Aus Baumwolle &amp; feinem Strick, für jeden Tag. Versandkostenfrei in der Schweiz ab CHF 50.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/jacken-outdoor\">Herbst &amp; Übergang</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Pullover Herren: Strickpullover & Cardigans | LuxeStyle",
+  "description": "Pullover Herren: Strickpullover mit Rundhals oder V-Hals, Half-Zip-Pullover, Strick-Cardigans und Strickwesten. Bezahlen mit TWINT oder Klarna."
+ },
+ "mitglieder_titel": [
+  "Locker sitzender Rundhals-Pullover",
+  "Herren-Strickjacke mit Reissverschluss, grau",
+  "Herren locker sitzender Rundhals-Pullover",
+  "Lockerer Pullover mit Rundhalsausschnitt",
+  "Poloshirt mit Rundhalsausschnitt, gestrickter Pullover",
+  "Herren-Fleece-Pullover",
+  "Langarm-Pullover aus Baumwolle",
+  "Lässiger Halbzip-Pullover mit Waffelstruktur",
+  "Business-Pullover Slim Fit, langärmlig",
+  "Männlicher Pullover mit Rundhalsausschnitt",
+  "Gestreiftes Kurzarm-Hemd",
+  "Kurzärmliges Strickhemd mit Streifen",
+  "Jacquard-Strickpullover ohne Ärmel – Business Casual",
+  "Herrenhemd mit Knopfleiste aus Polyester",
+  "Fleece-gefülltes Langarm-Strickshirt mit Kragen",
+  "Bean Paste Grüner Corduroy Langarm-Pullover",
+  "Strickjacke mit 3D-Effekt",
+  "Herren-Sweatshirt mit Rundhals und Digitaldruck",
+  "Locker geschnittenes Strick-Oberteil für Herren",
+  "Klassisches Strickhemd mit Karomuster",
+  "Herren Henley-Langarmshirt mit Waffelstruktur",
+  "Kaschmir-Pullover für Herren",
+  "Strick-Langarmshirt aus reiner Baumwolle",
+  "Zweifarbiger Baumwoll-Pullover für Herren",
+  "Pullover aus reiner Baumwolle",
+  "Lässiges Langarm-Strickshirt",
+  "Herren Strick-Cardigan aus Wolle für Herbst und Winter",
+  "Herren Business Pullover mit Stehkragen",
+  "Cardigan mit kontrastierendem Farbkontrast",
+  "Herren-Sweatshirt mit Stehkragen und Aufsatztasche",
+  "Langarmpullover mit V-Ausschnitt",
+  "Einfarbiges Herrenpullover-Shirt",
+  "Zerknittertes Pullover Leinenhemd",
+  "Relaxed Fit Pullover für Männer in 100% Polyester",
+  "Langarmpullover mit Rundhalsausschnitt",
+  "Pullover mit Reissverschluss, locker, lange Ärmel",
+  "Langes Pullover Herren in Rot, Grün, Khaki",
+  "Männer-Streifenpullover mit 3D-Ärmeln",
+  "Schlanker Kurzarm-Waffel-Cardigan für Herren",
+  "Strickjacke mit Reissverschluss für Herren"
+ ],
+ "beleg_woerter": [
+  "pullover (14×)",
+  "reissverschluss (6×)",
+  "stehkragen (5×)",
+  "locker (4×)",
+  "rundhalsausschnitt (4×)",
+  "baumwolle (3×)",
+  "polyester (3×)",
+  "herren-sweatshirt (3×)",
+  "langarmpullover (3×)",
+  "v-ausschnitt (3×)",
+  "cord-pullover (3×)",
+  "strickpullover (3×)"
+ ],
+ "tags_haeufig": [
+  "herren (59×)",
+  "mode (59×)",
+  "herbst (41×)",
+  "winter (41×)",
+  "shirt (11×)",
+  "pullover (10×)",
+  "hemd (4×)",
+  "jacke (3×)",
+  "fitness (1×)",
+  "outdoor (1×)",
+  "sport (1×)",
+  "winter-kaelte (1×)",
+  "taschen (1×)"
+ ],
+ "typen": [
+  "Herrenmode (59×)",
+  "Sport & Outdoor (1×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (51×)",
+  "Ausführung (5×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  40.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "damen-strick-pullover",
+   "titel": "Damen-Strick & Pullover"
+  },
+  {
+   "handle": "herren-pullover-strick",
+   "titel": "Pullover & Strick"
+  },
+  {
+   "handle": "damen-pullover",
+   "titel": "Pullover & Strick"
+  },
+  {
+   "handle": "tier-pullover",
+   "titel": "Pullover, Strick & Hoodies"
+  },
+  {
+   "handle": "damen-pullover-strick",
+   "titel": "Strickpullover"
+  },
+  {
+   "handle": "herren-pullover-cardigans",
+   "titel": "Cardigans & Strickjacken"
+  },
+  {
+   "handle": "herren-pullover-strickpullover",
+   "titel": "Strickpullover"
+  },
+  {
+   "handle": "damen-pullover-rundhals",
+   "titel": "Rundhalspullover"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

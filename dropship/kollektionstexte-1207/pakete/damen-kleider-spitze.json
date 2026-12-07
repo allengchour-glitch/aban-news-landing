@@ -1,0 +1,125 @@
+{
+ "handle": "damen-kleider-spitze",
+ "titel": "Spitzenkleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 201,
+ "beschreibung_alt_html": "<p>Spitzenkleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Spitzenkleider online kaufen | LuxeStyle CH",
+  "description": "Spitzenkleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Satin-Kleid mit Spitzenbesatz und asymmetrischem Saum",
+  "Minikleid mit Lochmuster und Spitze",
+  "Schwarzes schulterfreies Spitzen-Korsett-Kleid",
+  "Langärmliges Spitzenkleid mit Rüschen",
+  "Schwarzes Maxi-Kleid mit Spitze",
+  "Elegantes Kleid mit Spitze und ausgestellten Ärmeln",
+  "Schwarzes Samtkleid mit hoher Taille und Spitzeneinlage",
+  "Ärmelloses Kleid mit Schleife und Spitze",
+  "Kurzes Halterneck-Kleid mit Spitze",
+  "Plus-Size Spitzen-Chiffon-Kleid, lang, ärmellos",
+  "Damenkleid mit Print und Spitzenbesatz",
+  "Damenkleid mit Spitze und Rüschen",
+  "Damen Gothic Off-Shoulder Spitzenkleid",
+  "Boho-Kleid mit Spitze und Glockenärmeln",
+  "A-Linien-Kleid mit V-Ausschnitt und Spitze",
+  "Schlankes Spitzenkleid mit hoher Taille",
+  "A-Linien-Kleid mit Spitzenoptik",
+  "Braunes Spitzen-V-Neck-Maxi-Kleid",
+  "Damenkleid mit Leopardenmuster und Spitze",
+  "Damen-Kleid mit Spitzen-Einsätzen",
+  "Damen Spitzenkleid Langarm Off-Shoulder",
+  "Damen-Spitzenkleid mit Trägern",
+  "Retro Off-White Minikleid mit Spitze und Schnürung",
+  "Lässiges Kurzarm-Kleid mit Spitzenbesatz",
+  "Jeanskleid mit V-Ausschnitt und Spitze",
+  "A-Linien Kleid mit Spitze und Rüschen",
+  "Elegantes Chiffonkleid mit Spitze",
+  "Damen Spitzenkleid Langarm – Slim-Fit",
+  "Modisches Spitzen-Camisole Kleid mit Schlitz",
+  "Spitzen Bodycon Kleid mit Schlitz",
+  "V-Ausschnitt Spitzenkleid",
+  "Elegantes Spitzenkleid für Damen",
+  "Elegantes V-Neck Spitzenkleid für Frühling/Sommer",
+  "Spitzenbesetztes Satin-Slipdress",
+  "Elegantes Midi-Kleid mit Mesh & Spitze",
+  "Kapuzenkleid mit Spitzen-Einsatz",
+  "Romantisches Blumenkleid mit Spitze",
+  "Ärmelloses Maxi-Kleid aus Spitze mit V-Ausschnitt",
+  "Spitzenbesetztes Minikleid im Lagenlook",
+  "Elegantes Maxi-Spitzenkleid mit V-Ausschnitt"
+ ],
+ "beleg_woerter": [
+  "spitze (27×)",
+  "elegantes (11×)",
+  "spitzenkleid (10×)",
+  "v-ausschnitt (8×)",
+  "kleid (7×)",
+  "spitzenbesatz (4×)",
+  "minikleid (3×)",
+  "schwarzes (3×)",
+  "rüschen (3×)",
+  "maxi-kleid (3×)",
+  "ärmeln (3×)",
+  "taille (3×)",
+  "hoher (3×)",
+  "ärmelloses (3×)",
+  "kurzes (3×)",
+  "damenkleid (3×)",
+  "schlitz (3×)",
+  "spitzenbesetztes (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (32×)",
+  "kleider (32×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (25×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  55.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-mini",
+   "titel": "Minikleider"
+  }
+ ],
+ "gruppe": "behandelt"
+}

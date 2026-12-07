@@ -1,0 +1,111 @@
+{
+ "handle": "herren-hosen-outdoor",
+ "titel": "Outdoor-Hosen",
+ "aktiv_gelesen": 33,
+ "produkte_gesamt_laut_shop": 33,
+ "beschreibung_alt_html": "<p>Outdoor-Hosen aus unserer Auswahl «Hosen» für Herren.</p>",
+ "seo_alt": {
+  "title": "Outdoor-Hosen online kaufen | LuxeStyle CH",
+  "description": "Outdoor-Hosen für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Herren Cargo-Hose «Trail» · Multi-Pocket Outdoor",
+  "Harlan Camouflage-Hose für Herren",
+  "Wasserdichte Herren-Arbeitshose mit Fleecefutter",
+  "Outdoor-Freizeit-Pants für Herren",
+  "Outdoor Loose Straight-Leg Multi-Pocket Freizeithose",
+  "Camo Ankle-Tied Freizeithose für Herren",
+  "Outdoor Cargo Hose für Herren",
+  "Camo-Pantalons mit mehreren Taschen",
+  "Retro-Camouflage-Hose Herren",
+  "Cargohosen im Camouflage-Look",
+  "Herren-Tarnmuster-Cargo-Pants",
+  "Paratrooperhose Wasserdicht Outdoor – Casual & Arbeit",
+  "Camo-Trainingshose für Herren",
+  "Leichte Outdoor-Hose für Herren",
+  "Neue verstärkte wasserdichte Skihose Herren",
+  "Herren-Cargo-Hosen für Outdoor",
+  "Herren Kletter- und Camp-Camouflagehose",
+  "Outdoor-Hosen für Herren, weich und atmungsaktiv",
+  "Wind- und wasserdichte Arbeitshosen",
+  "Warme Trekkinghose mit Fleece",
+  "Wasserdichte Outdoor-Hose für Herren",
+  "Herren-Outdoor-Workpants",
+  "Camo-Hosen für Herren, retro-stylish",
+  "Winddichte slim-fit Kunstlederhose Herren",
+  "Retro Camouflage Arbeitshose Herren",
+  "Camo Cargo Hosen",
+  "Winddichter PU-Hose für Motorrad & Outdoor",
+  "Wasserdichte dehnbare Outdoor-Hose für Wandern mit Taschen",
+  "Camo-Hosen, robust, lose Passform",
+  "Wasserdichte Trekkinghose für Herren",
+  "Outdoor-Workpants für Herren",
+  "Wind- und wasserdichte Outdoor-Hose für Damen und Herren",
+  "Unisex-Schneehose für Wintersport"
+ ],
+ "beleg_woerter": [
+  "wasserdichte (7×)",
+  "outdoor (6×)",
+  "outdoor-hose (4×)"
+ ],
+ "tags_haeufig": [
+  "herren (32×)",
+  "mode (32×)",
+  "hose (14×)",
+  "hosen (14×)",
+  "damen (2×)",
+  "herren-mode (1×)",
+  "sommer-2026 (1×)",
+  "verstaerkte (1×)",
+  "winter-kaelte (1×)"
+ ],
+ "typen": [
+  "Herrenmode (30×)",
+  "Damenmode (2×)",
+  "Hose (1×)"
+ ],
+ "optionen": [
+  "Grösse (31×)",
+  "Farbe (21×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  20.9,
+  98.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sport-outdoor",
+   "titel": "Sport & Outdoor"
+  },
+  {
+   "handle": "outdoor-garten",
+   "titel": "Outdoor & Garten"
+  },
+  {
+   "handle": "camping-outdoor",
+   "titel": "Camping & Outdoor"
+  },
+  {
+   "handle": "jacken-outdoor",
+   "titel": "Jacken & Outdoor-Mode"
+  },
+  {
+   "handle": "wander-outdoor-rucksaecke",
+   "titel": "Wanderrucksäcke & Outdoor-Rucksäcke"
+  },
+  {
+   "handle": "damen-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "herren-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "damen-hosen-weit",
+   "titel": "Weite Hosen & Culottes"
+  }
+ ],
+ "gruppe": "behandelt"
+}

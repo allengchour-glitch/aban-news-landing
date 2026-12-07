@@ -1,0 +1,107 @@
+{
+ "handle": "herren-sneaker-high-top",
+ "titel": "High-Top-Sneaker",
+ "aktiv_gelesen": 24,
+ "produkte_gesamt_laut_shop": 24,
+ "beschreibung_alt_html": "<p>High-Top-Sneaker aus unserer Auswahl «Sneaker» für Herren.</p>",
+ "seo_alt": {
+  "title": "High-Top-Sneaker online kaufen | LuxeStyle CH",
+  "description": "High-Top-Sneaker für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "High-Top Herren Sneaker",
+  "High-Top Sneaker mit Tiermuster",
+  "High-Top Sneaker mit Baumwoll-Polster und Samt",
+  "Fleecegefütterte wasserdichte High-Top Sneaker",
+  "High-Top Freizeitsneaker für Herren",
+  "High-Top Board Sneaker mit Plattformabsatz",
+  "Atmungsaktive High-Top-Sneaker für Herren",
+  "Atmungsaktive High-Top Sneaker für Teens und Herren",
+  "Herren High-top Sneaker für Herbst und Freizeit",
+  "Winter High-Top Leder-Sneaker mit Plateau",
+  "Sportliche High-Top Sneaker für Herren",
+  "Herren High-Top Sneaker im Korea-Stil",
+  "Leder-Sneaker Herren, knöchelhoch",
+  "Fashion High-top Unisex Plateau-Sneakers",
+  "Herren High-Top Slip-On Sneaker",
+  "Atmungsaktive Chunky High-top Sneaker",
+  "Herren High-Top Freizeit-Sneaker mit dicker Sohle",
+  "High-top Sneaker mit Schlangenmuster",
+  "Herren High-Top Sneaker",
+  "LED-High-Top-Sneaker mit Licht",
+  "High-top Sneaker für Jungen & Herren – Trendig & bequem",
+  "Trendiger High-Top Sneaker mit Plateausohle",
+  "Frosted Personality Youth High-Top Sneaker",
+  "High-Top Sneaker mit dicker Sohle"
+ ],
+ "beleg_woerter": [
+  "high-top (21×)",
+  "sneaker (17×)",
+  "atmungsaktive (3×)",
+  "leder-sneaker (2×)",
+  "sohle (2×)",
+  "dicker (2×)"
+ ],
+ "tags_haeufig": [
+  "schuhe (23×)",
+  "herren (17×)",
+  "herrenschuhe (17×)",
+  "mode (17×)",
+  "sneaker (6×)",
+  "sport (6×)",
+  "sportschuhe (6×)",
+  "schuh (1×)",
+  "winter-kaelte (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)"
+ ],
+ "typen": [
+  "Herrenschuhe (17×)",
+  "Sportschuhe (6×)",
+  "Schuhe (1×)"
+ ],
+ "optionen": [
+  "Grösse (24×)",
+  "Farbe (23×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  20.9,
+  58.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "schuhe-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "sneaker-sportschuhe",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "herren-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "kinder-sneaker",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "damen-sneaker",
+   "titel": "Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-mesh-atmungsaktiv",
+   "titel": "Mesh- & Atmungsaktive Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-plateau-chunky",
+   "titel": "Plateausneaker & Chunky-Sneaker"
+  },
+  {
+   "handle": "herren-sneaker-leder-sneaker",
+   "titel": "Leder-Sneaker"
+  }
+ ],
+ "gruppe": "behandelt"
+}

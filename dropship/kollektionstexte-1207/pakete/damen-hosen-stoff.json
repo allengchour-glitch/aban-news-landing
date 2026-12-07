@@ -1,0 +1,124 @@
+{
+ "handle": "damen-hosen-stoff",
+ "titel": "Stoffhosen & Business-Hosen",
+ "aktiv_gelesen": 26,
+ "produkte_gesamt_laut_shop": 26,
+ "beschreibung_alt_html": "<p>Stoff- &amp; Business-Hosen aus unserer Auswahl «Hosen» für Damen.</p>",
+ "seo_alt": {
+  "title": "Stoff- & Business-Hosen online kaufen | LuxeStyle CH",
+  "description": "Stoff- & Business-Hosen für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Weite Anzughose",
+  "Elegante Langarm-Hose",
+  "Elegante Bootcut Sweatpants mit Kordelzug",
+  "High Waist Business Hose für Damen",
+  "Stoffhosen aus Baumwolle",
+  "Elegante Straight Flare Hose mit hoher Taille",
+  "Loose Fit Stoffhose mit Taschen",
+  "Elegante weite Hose mit ausgestelltem Bein",
+  "Loose Fit High Waist Stoffhose",
+  "Elegante High-Waist Wide-Leg Hose für Damen",
+  "High-Waist Wide Leg Stoffhose – Grau",
+  "Elegante Palazzo Hose mit weitem Bein",
+  "Elegante High Waist Hose mit weitem Bein",
+  "High-Waist Loose Fit Stoffhose",
+  "High-Waist Wide Leg Stoffhose",
+  "High-Waist Wide-Leg Anzughose",
+  "High-Waist Hose im eleganten, minimalistischen Stil",
+  "Elegante High-Waist Hose mit geradem Bein",
+  "Elegante, figurbetonte Fingerless-Hose",
+  "Elegante High-Waist Business-Hose mit Knopfdetails",
+  "Elegante Flared Pants mit Schlangenprint",
+  "High-Waist Business Freizeithose für Damen",
+  "Elegante High-Waist Cropped Hose mit Spitze",
+  "Elegante High-Waist Stoffhose",
+  "Wide-Leg-Hose · Damen, fliessend & locker (Elegant 2026)",
+  "Wide-Leg-Hose «Largo» – gerades Bein, elegant"
+ ],
+ "beleg_woerter": [
+  "elegante (13×)",
+  "high-waist (11×)",
+  "hose (9×)",
+  "stoffhose (6×)",
+  "bein (5×)",
+  "waist (3×)",
+  "high (3×)",
+  "fit (3×)",
+  "loose (3×)",
+  "anzughose (2×)",
+  "weite (2×)",
+  "business (2×)",
+  "wide-leg (2×)",
+  "wide (2×)",
+  "leg (2×)",
+  "weitem (2×)",
+  "wide-leg-hose (2×)",
+  "elegant (2×)"
+ ],
+ "tags_haeufig": [
+  "damen (25×)",
+  "mode (23×)",
+  "hose (10×)",
+  "hosen (10×)",
+  "damen-mode (2×)",
+  "fitness (1×)",
+  "outdoor (1×)",
+  "sport (1×)",
+  "menue-kern-0906 (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "sommer-2026 (1×)"
+ ],
+ "typen": [
+  "Damenmode (24×)",
+  "Sport & Outdoor (1×)",
+  "Mode (1×)"
+ ],
+ "optionen": [
+  "Grösse (25×)",
+  "Farbe (19×)",
+  "Ausführung (1×)",
+  "Variante (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  39.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-hosen-stoff-chino",
+   "titel": "Chinohosen & Stoffhosen"
+  },
+  {
+   "handle": "damen-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "herren-hosen",
+   "titel": "Hosen"
+  },
+  {
+   "handle": "damen-hosen-weit",
+   "titel": "Weite Hosen & Culottes"
+  },
+  {
+   "handle": "herren-sneaker-canvas-stoff",
+   "titel": "Canvasschuhe & Stoffschuhe"
+  },
+  {
+   "handle": "herren-hosen-freizeit",
+   "titel": "Freizeithosen"
+  },
+  {
+   "handle": "herren-hosen-cargo",
+   "titel": "Cargohosen"
+  },
+  {
+   "handle": "kinder-oberteile-kleider-hosen",
+   "titel": "Oberteile, Kleider, Hosen & Jacken"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

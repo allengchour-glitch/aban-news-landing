@@ -1,0 +1,126 @@
+{
+ "handle": "tier-schmuck",
+ "titel": "Tier-Schmuck",
+ "aktiv_gelesen": 53,
+ "produkte_gesamt_laut_shop": 86,
+ "beschreibung_alt_html": "<p>Schmuck mit Tiermotiven: Katze, Pferd, Schlange, Drache, Eule und weitere.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schmuck-motiv-gruppe\">Motive</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Tier-Schmuck online kaufen | LuxeStyle CH",
+  "description": "Tier-Schmuck online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Verstellbarer Schlangenring mit Zirkonia",
+  "Vintage Herren-Armband mit Leopardenkopf",
+  "Leopardprint-Brosche aus Kupfer",
+  "Tigerstreifen-Perlenarmband aus Lao Shan Tan",
+  "Ring mit Elefanten-Design",
+  "Armband mit Elefant und Quaste",
+  "Achat Elefanten-Halskette",
+  "Halskette mit Elefanten-Anhänger aus Naturstein",
+  "Brosche mit Pfauenfeder-Schwanz und Kristallen",
+  "Titanstahl-Ring mit Leopardenmuster",
+  "Halskette mit Pferde-Anhänger aus Edelstahl",
+  "Pferdebrosche aus Kupfer",
+  "Leopardenbrosche in Purpur & Silber mit Kristall",
+  "Brosche mit Pferde-Design",
+  "Schwarzes Lederarmband mit Wolf-Design",
+  "Schleifen-Brosche mit Hasenohren, Rosa oder Blau",
+  "Brosche mit Mikro-Pave-Glanz – Vogel",
+  "Schlangenmuster-Armband mit Nieten",
+  "Schlangen-Armband",
+  "Verstellbares Wickelarmband mit Schlangenmuster",
+  "Drachenkopf-Armband im Retro-Stil",
+  "Wikinger Wolfsarmband",
+  "Vergoldetes Messingarmband mit Pferdemotiv",
+  "Lederarmband mit Löwenkopf für Herren",
+  "Vintage Leopard-Print Armband, vergoldeter Edelstahl",
+  "Retro Fisch-Print Armband-Set (6-teilig)",
+  "Retro Armreif mit Drachenmuster",
+  "Herren Ring aus Edelstahl mit Schlangen-Design",
+  "Farbenfroher Seepferdchen-Ring",
+  "Leopard Armreif mit Strasssteinen für Damen",
+  "Bienen-Armband mit Zirkonia und Öl-Tropfen",
+  "Armband mit Leoparden-Print",
+  "Pferde-Jahr-Ring mit Imitationsjade",
+  "Schlangenring aus Edelstahl mit Premium-Gefühl",
+  "Armband mit Seestern- und Muschel-Elementen",
+  "Citrin Armband mit Fuchs-Design",
+  "Retro Drachen Totem Lederarmband",
+  "Wolfskopf-Lederarmband",
+  "Tiger-Leopard Armband aus Edelstahl und Leder",
+  "Armband Drache Pi Xiu Leopard-Muster"
+ ],
+ "beleg_woerter": [
+  "armband (10×)",
+  "edelstahl (5×)",
+  "retro (4×)",
+  "brosche (3×)",
+  "lederarmband (3×)",
+  "armreif (3×)"
+ ],
+ "tags_haeufig": [
+  "geschenk (52×)",
+  "schmuck (51×)",
+  "damen (45×)",
+  "armband (10×)",
+  "accessoire (7×)",
+  "geschenkwelt-unter30 (6×)",
+  "ring (3×)",
+  "kette (3×)",
+  "ketten (3×)",
+  "wasserfest (3×)",
+  "herren (2×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)"
+ ],
+ "typen": [
+  "Schmuck (53×)"
+ ],
+ "optionen": [
+  "Farbe (26×)",
+  "Grösse (9×)",
+  "Ausführung (8×)",
+  "Modell (2×)",
+  "Typ (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  43.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-schmuck-armbaender",
+   "titel": "Tier-Armbänder & -Armreifen"
+  },
+  {
+   "handle": "schmuck",
+   "titel": "Schmuck"
+  },
+  {
+   "handle": "schmuck-motiv-gruppe",
+   "titel": "Schmuck nach Motiv"
+  },
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  },
+  {
+   "handle": "tier-halsbaender",
+   "titel": "Halsbänder"
+  },
+  {
+   "handle": "schmuck-stil-gruppe",
+   "titel": "Schmuck nach Stil"
+  },
+  {
+   "handle": "tier-naepfe-fuettern",
+   "titel": "Näpfe & Füttern"
+  },
+  {
+   "handle": "tier-leinen-kleidung",
+   "titel": "Leinen, Geschirre & Tierkleidung"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

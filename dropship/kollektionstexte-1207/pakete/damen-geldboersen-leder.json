@@ -1,0 +1,130 @@
+{
+ "handle": "damen-geldboersen-leder",
+ "titel": "Leder-Geldbörsen",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 64,
+ "beschreibung_alt_html": "<p>Leder-Geldbörsen aus unserer Auswahl «Geldbörsen &amp; Portemonnaies» für Damen.</p>",
+ "seo_alt": {
+  "title": "Leder-Geldbörsen für Damen online kaufen | LuxeStyle CH",
+  "description": "Leder-Geldbörsen für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Leder-Geldklammer mit Magnet",
+  "Retro Mini-Portemonnaie aus Vollnarbenleder",
+  "Rote Ledergeldbörse mit Krokodilmuster",
+  "Orange Long Wallet aus PU-Leder",
+  "Echtes Leder Portemonnaie für Damen",
+  "Geldbörse mit mehreren Kartenfächern aus Leder",
+  "Lederportemonnaie aus Rindsleder – Blumenprägung",
+  "Geldbörse Rindsleder mit Blumenmuster",
+  "Mini-Geldbörse aus echtem Leder",
+  "Leder Geldbörse Long Rising Sun",
+  "Leder-Geldbörse mit Krokodilmuster",
+  "Damen-Lederportemonnaie mit Doppelkordel",
+  "Kleinere PU Leder Geldbörse mit Münzfach",
+  "Retro Mini-Portemonnaie aus Leder",
+  "Portemonnaie aus Rindsleder",
+  "Portemonnaie mit Reissverschluss aus Rindsleder",
+  "Leder Portemonnaie mit Schnalle",
+  "Grosses Lederportemonnaie mit Diebstahlschutz",
+  "Multifunktionale Kopflayer-Geldbörse aus Rindsleder",
+  "Gepersonalisiertes Lederportemonnaie mittellang",
+  "Weiche Lederbörse mit Urban Minimalismus",
+  "Mini-Portemonnaie aus echtem Leder",
+  "Rindsleder-Portemonnaie mit Blumenprägung",
+  "Floral-Print Geldbörse aus Vollnarbenleder",
+  "Leder-Geldbörse mit Blumenmuster und Reissverschluss",
+  "Lange Rindsleder-Geldbörse",
+  "Gepflegte Leder Geldbörse mit Blumenprägung",
+  "Grosses Leder-Geldbörse mit Tiermuster",
+  "Vollnarbige Leder Geldbörse mit Blumenfutter",
+  "Leder-Geldbörse mit Reissverschluss und Blumenfutter",
+  "Vintage-gestanzte Gemüsegerbte Leder-Geldbörse",
+  "Kurzgeldbörse aus Vollnarben-Rindsleder",
+  "Leder-Portemonnaie mit Quaste und RFID-Schutz",
+  "Damen Portemonnaie aus Leder mit Quaste",
+  "Leder-Portemonnaie mit Flechtmuster",
+  "Minimalistische Leder-Münztasche mit drei Reissverschlüssen",
+  "Mini-Portemonnaie aus Vollnarbenleder",
+  "Portemonnaie aus Leder mit Federmuster",
+  "Lange Geldbörse aus geprägtem Leder",
+  "Lange Damen-Geldbörse aus Vollnarbenleder"
+ ],
+ "beleg_woerter": [
+  "leder (18×)",
+  "portemonnaie (13×)",
+  "geldbörse (11×)",
+  "vollnarbenleder (6×)",
+  "rindsleder (6×)",
+  "leder-geldbörse (6×)",
+  "lange (5×)",
+  "mini-portemonnaie (4×)",
+  "reissverschluss (4×)",
+  "kartenfächern (3×)",
+  "lederportemonnaie (3×)",
+  "blumenprägung (3×)",
+  "grosses (3×)",
+  "echtleder (3×)"
+ ],
+ "tags_haeufig": [
+  "accessoire (60×)",
+  "tasche (60×)",
+  "damen-taschen (41×)",
+  "geschenkwelt-ihn (20×)",
+  "geschenkwelt-alle (17×)",
+  "geschenkwelt-unter50 (16×)",
+  "geschenkidee (8×)",
+  "geschenkideen (8×)",
+  "geschenkwelt-preishits (7×)",
+  "geldboerse (6×)",
+  "portemonnaie (5×)",
+  "taschen (5×)",
+  "kartenfaechern (2×)",
+  "praegung (1×)"
+ ],
+ "typen": [
+  "Taschen (60×)"
+ ],
+ "optionen": [
+  "Farbe (52×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  38.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-geldboersen-leder",
+   "titel": "Leder-Geldbörsen"
+  },
+  {
+   "handle": "leder-kunstleder-rucksaecke",
+   "titel": "Lederrucksäcke & Kunstleder-Rucksäcke"
+  },
+  {
+   "handle": "leder-echt",
+   "titel": "Echtleder-Rucksäcke (Rindsleder, Crazy Horse)"
+  },
+  {
+   "handle": "herren-umhaengetaschen-leder",
+   "titel": "Leder-Umhängetaschen"
+  },
+  {
+   "handle": "portemonnaies-geldboersen",
+   "titel": "Portemonnaies & Geldbörsen"
+  },
+  {
+   "handle": "herren-geldboersen",
+   "titel": "Geldbörsen & Portemonnaies"
+  },
+  {
+   "handle": "damen-geldboersen",
+   "titel": "Geldbörsen & Portemonnaies"
+  },
+  {
+   "handle": "damen-umhaengetaschen-leder",
+   "titel": "Leder-Umhängetaschen"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

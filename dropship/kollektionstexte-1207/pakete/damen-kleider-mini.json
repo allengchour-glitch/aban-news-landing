@@ -1,0 +1,129 @@
+{
+ "handle": "damen-kleider-mini",
+ "titel": "Minikleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 245,
+ "beschreibung_alt_html": "<p>Minikleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Minikleider online kaufen | LuxeStyle CH",
+  "description": "Minikleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Mini-Kleid mit Rüschen · Spaghetti-Träger, elastisch",
+  "Boho Halter Minikleid mit Rüschen und A-Linie",
+  "Minikleid mit Lochmuster und Spitze",
+  "Patchwork Mini-Kleid mit V-Ausschnitt",
+  "Mini-Patchwork-Kleid mit Rundhalsausschnitt",
+  "Minikleid mit hohem Bund und A-Linie",
+  "Ärmelloses Minikleid mit Leopardenmuster",
+  "Leoparden-Minikleid mit langen Ärmeln",
+  "Off-Shoulder V-Ausschnitt Strickkleid Mini",
+  "Gestreiftes Mini-Kleid mit hohem Taillenschnitt",
+  "Kurzes Halterneck-Kleid mit Spitze",
+  "Trägerloses Minikleid mit Raffung",
+  "Minikleid mit Pelzkragen",
+  "Pinkes Bodycon Mini Kleid mit Patchwork",
+  "Cherry Blossom Pink A-Linien Minikleid",
+  "Patchwork-Mini-Kleid mit Rollkragen",
+  "Damen Off-Shoulder Langarm-Minikleid",
+  "Minikleid mit Pailletten",
+  "Geblümtes A-Linien-Minikleid mit Tüllstickerei",
+  "Damen-Minikleid im Retro-Western-Stil",
+  "Gestreiftes ärmelloses Mini-Kleid mit V-Ausschnitt",
+  "Retro Off-White Minikleid mit Spitze und Schnürung",
+  "Elegantes geblümtes Minikleid im französischen Stil",
+  "Ärmelloses gestuftes Chiffon-Minikleid",
+  "Ärmelloses Jeans-Minikleid im Hemd-Stil",
+  "Geblümtes V-Neck Minikleid im französischen Stil",
+  "Plissiertes Mini-Kleid mit V-Ausschnitt",
+  "Einfarbiges kurzes Kleid mit Feder-Details",
+  "Florales V-Ausschnitt Minikleid",
+  "Bodycon Retro Mini-Kleid mit Fransen",
+  "Neckholder-Minikleid Rot",
+  "Gerüschtes Mini-Trägerkleid mit hoher Elastizität",
+  "Ärmelloses Mini-Kleid im Retro-Stil",
+  "Neckholder-Minikleid mit Rückenschnürung",
+  "Ärmelloses Neckholder Bodycon Minikleid",
+  "Geblümtes Mini-Kleid mit Puffärmeln",
+  "Trägerloses Mini-Kleid mit Print",
+  "Minikleid mit Reverskragen und langen Ärmeln",
+  "Kurzes A-Linien-Kleid mit Herzprint",
+  "Leinen Mini-Kleid mit Bindegürtel"
+ ],
+ "beleg_woerter": [
+  "minikleid (20×)",
+  "mini-kleid (14×)",
+  "kurzes (10×)",
+  "ärmelloses (9×)",
+  "v-ausschnitt (6×)",
+  "spitze (4×)",
+  "off-shoulder (4×)",
+  "trägerloses (4×)",
+  "bodycon (4×)",
+  "kleid (4×)",
+  "geblümtes (4×)",
+  "rüschen (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (59×)",
+  "mode (58×)",
+  "kleid (36×)",
+  "kleider (35×)",
+  "rueschen (2×)",
+  "rock (2×)",
+  "damen-mode (1×)",
+  "sommer-2026 (1×)",
+  "traeger (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "jeanskleid (1×)",
+  "guertel (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (29×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  47.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-schulterfrei",
+   "titel": "Schulterfreie Kleider"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

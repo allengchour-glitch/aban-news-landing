@@ -1,0 +1,125 @@
+{
+ "handle": "regale-wandregale",
+ "titel": "Regale & Wandregale",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 74,
+ "beschreibung_alt_html": "<p>Wandregale, Standregale, Eckregale, Bücherregale, Badregale und Küchenregale aus Holz, Metall und Acryl.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/koerbe-behaelter\">Aufbewahrung &amp; Möbel</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Regale & Wandregale online kaufen | LuxeStyle CH",
+  "description": "Regale & Wandregale online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Dekoratives Holzregal mit Eisenrahmen",
+  "Wandmontiertes Küchenregal",
+  "Wolkenförmiges Eckregal für das Bad",
+  "Bücherregal Metall für Schreibtisch",
+  "Wandregal aus Holz, 40×15×3 cm, braun",
+  "Holz-Klappregal mit Rollen",
+  "Ablageregal mit Becherhalter für den Tisch",
+  "5-stöckiges Küchenregal für schmale Nischen",
+  "Badezimmerregal aus Acryl",
+  "Ausziehbares Küchenregal",
+  "Faltbares Mehrzweck-Gewürzregal",
+  "Ablageregal mit Fächern",
+  "Wandregal aus Fichte für Bücher und Kosmetik",
+  "Multifunktionales Küchen-Hängeregal",
+  "Badregal Rattan-Optik, 2-stufig, verschiebbar",
+  "Spiegelkasten-Seitenregal, 3er- oder 4er-Set",
+  "Badezimmer Rollregal – 2 Ablagen",
+  "Eierregal aus Massivholz für den Schreibtisch",
+  "Retro Mehrschichtiges Holzregal",
+  "Wandregal Holz & Eisen",
+  "Multifunktionales Küchenregal",
+  "Mehrstöckiges Holzregal für Küche & Haushalt",
+  "Multifunktionales 3-Lagen Küchenregal",
+  "Ausziehregal für Eckschrank",
+  "Wandregal für Küche und Haushalt",
+  "Bohemian Wandregal für Kerzen",
+  "Wandregal für Bad & Küche, 2 Etagen",
+  "Edelstahl-Ablageregal, matt",
+  "Personalisierbares Edelstahl-Regal",
+  "Doppelstöckiges Kosmetikregal",
+  "Wandregal für Wein und Aufbewahrung",
+  "Rundes Wandregal aus Holz und Eisen",
+  "Ablageregal für Bad und Küche",
+  "Ausziehbares Holz-Eisen-Regal",
+  "Ausziehbares Badregal ohne Bohren",
+  "Weinregal aus Massivholz zur Selbstmontage",
+  "Badregal aus Edelstahl",
+  "Wandregal-Set aus Holz, 2-teilig",
+  "5-Schicht-Regal",
+  "Büro-Shelf"
+ ],
+ "beleg_woerter": [
+  "wandregal (12×)",
+  "küche (7×)",
+  "küchenregal (6×)",
+  "holz (6×)",
+  "holzregal (5×)",
+  "badregal (5×)",
+  "ablageregal (4×)",
+  "multifunktionales (4×)",
+  "wandmontiertes (3×)",
+  "bad (3×)",
+  "badezimmerregal (3×)",
+  "ausziehbares (3×)",
+  "massivholz (3×)",
+  "haushalt (3×)",
+  "weinregal (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (57×)",
+  "aufbewahrung (54×)",
+  "organizer (54×)",
+  "regal (54×)",
+  "wohnen (54×)",
+  "kueche (5×)",
+  "kochen (3×)",
+  "geschenkidee (2×)",
+  "geschenkideen (2×)",
+  "geschenkwelt-alle (1×)",
+  "geschenkwelt-sie (1×)",
+  "geschenkwelt-unter30 (1×)",
+  "geschenkwelt-unter50 (1×)",
+  "kuechenregal (1×)"
+ ],
+ "typen": [
+  "Aufbewahrung & Organizer (54×)",
+  "Werkzeug & Heimwerken (3×)",
+  "Küche & Bar (3×)"
+ ],
+ "optionen": [
+  "Farbe (30×)",
+  "Ausführung (12×)",
+  "Grösse (5×)",
+  "Modell (4×)",
+  "Variante (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  204.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "regale-wandregale-wand",
+   "titel": "Wandregale"
+  },
+  {
+   "handle": "regale-holz-bambus",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "wandregale",
+   "titel": "Wandregale"
+  },
+  {
+   "handle": "regale-kuechenregale",
+   "titel": "Küche & Gewürze"
+  },
+  {
+   "handle": "regale-badregale",
+   "titel": "Bad & Kosmetik"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

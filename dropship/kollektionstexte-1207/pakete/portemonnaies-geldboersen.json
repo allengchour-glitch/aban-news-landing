@@ -1,0 +1,124 @@
+{
+ "handle": "portemonnaies-geldboersen",
+ "titel": "Portemonnaies & Geldbörsen",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 177,
+ "beschreibung_alt_html": "<p>Portemonnaies, Geldbörsen, Münzbörsen und Clutches für Damen und Herren — aus Leder, Kunstleder und Carbon, mit RFID-Schutz oder AirTag-Fach.</p>",
+ "seo_alt": {
+  "title": "Portemonnaies & Geldbörsen online kaufen | LuxeStyle CH",
+  "description": "Portemonnaies & Geldbörsen für Damen und Herren aus Leder und Kunstleder. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Business-Geldbeutel mit Quarzuhr Set",
+  "Herren Brieftasche aus Vollnarbenleder mit RFID-Schutz",
+  "AirTag-Portemonnaie mit RFID-Schutz",
+  "Horizontales Portemonnaie aus Rindsleder",
+  "Ledergeldbeutel",
+  "Kurze Ledergeldbörse für Sie & Ihn",
+  "Jeans-Geldbörse faltbar blau grau",
+  "Leder-Geldklammer mit Magnet",
+  "Retro Mini-Portemonnaie aus Vollnarbenleder",
+  "Schlichte einfarbige Damen-Geldbörse",
+  "RFID-geschützte Reisepasshülle & Geldbörse",
+  "Rote Ledergeldbörse mit Krokodilmuster",
+  "Orange Long Wallet aus PU-Leder",
+  "Echtes Leder Portemonnaie für Damen",
+  "Geldbörse mit mehreren Kartenfächern aus Leder",
+  "Lederportemonnaie aus Rindsleder – Blumenprägung",
+  "RFID-Blockierendes Damenportemonnaie",
+  "Kurzes Damen Portemonnaie",
+  "Geldbörse Rindsleder mit Blumenmuster",
+  "Mini-Geldbörse aus echtem Leder",
+  "Leder Geldbörse Long Rising Sun",
+  "Clutch-Geldbörse mit Reissverschluss",
+  "Genuine Leder Clutch Wallet Retro Gelb",
+  "Portemonnaie mit Schnalle",
+  "Geschenkset: Uhr, Sonnenbrille, Portemonnaie, Schlüsselanhänger",
+  "Portemonnaie mit Reissverschluss",
+  "Geschenkset: Uhr, Portemonnaie und Brille",
+  "Portemonnaie mit Leopardenmuster",
+  "Portemonnaie mit Reissverschluss und Kartenfächern",
+  "Lange Damen-Geldbörse mit Doppelreissverschluss",
+  "Kurzes Damen-Portemonnaie mit Litschi-Muster",
+  "Damen-Portemonnaie mit Reissverschluss",
+  "Streifen-Canvas Geldbörse mit RFID-Schutz",
+  "Leder-Geldbörse mit Krokodilmuster",
+  "Damen-Lederportemonnaie mit Doppelkordel",
+  "Portemonnaie Damen – Schwarzes PU-Leather",
+  "Retro Clip Mehrzweck-Faltgeldbörse",
+  "Portemonnaie mit Reissverschluss & Anti-Diebstahl",
+  "Kleinere PU Leder Geldbörse mit Münzfach",
+  "Anti-Diebstahl Portemonnaie"
+ ],
+ "beleg_woerter": [
+  "portemonnaie (17×)",
+  "leder (9×)",
+  "rindsleder (6×)",
+  "geldbörse (6×)",
+  "reissverschluss (6×)",
+  "retro (4×)",
+  "rfid-schutz (3×)",
+  "mini-portemonnaie (3×)",
+  "lederportemonnaie (3×)",
+  "damen-portemonnaie (3×)"
+ ],
+ "tags_haeufig": [
+  "accessoire (59×)",
+  "tasche (59×)",
+  "damen-taschen (52×)",
+  "geschenkwelt-ihn (8×)",
+  "portemonnaie (7×)",
+  "geschenkwelt-alle (6×)",
+  "geschenkwelt-unter50 (5×)",
+  "geschenkwelt-preishits (4×)",
+  "geldboerse (3×)",
+  "uhr (1×)",
+  "taschen (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)"
+ ],
+ "typen": [
+  "Taschen (60×)"
+ ],
+ "optionen": [
+  "Farbe (51×)",
+  "Ausführung (1×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  38.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-geldboersen",
+   "titel": "Geldbörsen & Portemonnaies"
+  },
+  {
+   "handle": "damen-geldboersen",
+   "titel": "Geldbörsen & Portemonnaies"
+  },
+  {
+   "handle": "herren-geldboersen-leder",
+   "titel": "Leder-Geldbörsen"
+  },
+  {
+   "handle": "damen-geldboersen-leder",
+   "titel": "Leder-Geldbörsen"
+  },
+  {
+   "handle": "damen-geldboersen-kurz",
+   "titel": "Kurze Geldbörsen"
+  },
+  {
+   "handle": "damen-geldboersen-langborsen",
+   "titel": "Lange Geldbörsen"
+  },
+  {
+   "handle": "herren-geldboersen-kurz",
+   "titel": "Kurze Geldbörsen"
+  }
+ ],
+ "gruppe": "behandelt"
+}

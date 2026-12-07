@@ -1,0 +1,112 @@
+{
+ "handle": "velolichter-usb",
+ "titel": "USB-aufladbar",
+ "aktiv_gelesen": 54,
+ "produkte_gesamt_laut_shop": 54,
+ "beschreibung_alt_html": "<p>USB-aufladbar aus unserer Auswahl «Velolichter &amp; Reflektoren».</p>",
+ "seo_alt": {
+  "title": "USB-aufladbar online kaufen | LuxeStyle CH",
+  "description": "USB-aufladbar online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Intelligentes Fahrradlicht mit USB-Ladefunktion",
+  "USB Rücklicht Rot-Blau für Mountainbikes",
+  "Wasserdichte Velo-Beleuchtung mit USB",
+  "USB Lade-Rücklicht für Velo",
+  "Intelligentes USB-Velo-Frontlicht mit Sensor",
+  "USB-Rücklicht mit Fernbedienung",
+  "USB-Fahrradlampe für Nachtfahrten",
+  "USB-Fahrradblinker mit Fernbedienung",
+  "USB Velo-Lampe mit OLED-Display, superhell",
+  "USB-Fahrradlicht Set",
+  "Wiederaufladbarer Velo-Scheinwerfer BC01-600",
+  "ROCKBROS Velo Frontlicht USB-Ladefunktion",
+  "USB-Fahrradlicht-Set mit 350 Lumen",
+  "Intelligentes USB-Rücklicht mit Alarm",
+  "F3 USB Velo-Scheinwerfer mit 3 T6 LEDs",
+  "USB-Velo-Rücklicht mit 6 Modi",
+  "USB-Fahrradlicht mit 3 LEDs",
+  "Machfally USB Sensor-Bremslicht für Velos",
+  "USB Velo Frontlicht",
+  "Machfally USB-Fahrradlicht mit StVZO-Zulassung",
+  "USB-Licht für sicheres Radfahren",
+  "Fahrrad-Nachtlicht mit USB-Ladung",
+  "Fahrradlampe USB-ladbar · extrem hell, wasserdicht",
+  "Vorderlicht für Nachtfahrten, USB-Ladung, 200m Reichweite",
+  "Regenfeste MTB-Lampe mit Hupe, aufladbar",
+  "Starke USB-Aussenbeleuchtung fürs Mountainbike",
+  "Bike-Rücklicht mit Sensor, Anti-Diebstahl, USB",
+  "Fahrrad-Frontlicht mit USB-Ladung",
+  "Fahrrad-Scheinwerfer mit USB-Ladung",
+  "Fahrradlicht-Set mit USB-Ladung",
+  "Fahrrad-Rücklicht mit USB-Ladung",
+  "USB-Fahrrad-Rücklicht mit Leuchtmodi",
+  "USB-Taillight für Helm und Sattel",
+  "Hochleistungs-Fahrradlicht mit digitalem Akku",
+  "USB-Rücklicht für Velos",
+  "Aluminium Fahrradlicht mit USB-Aufladung",
+  "Rücklicht mit Fernbedienung, Hupe & USB",
+  "USB-Rücklicht mit digitaler Anzeige",
+  "USB-Ladefähiges Rücklicht mit Blinker & Hupe",
+  "USB Velo Rücklicht mit Bremsfunktion"
+ ],
+ "beleg_woerter": [
+  "usb (10×)",
+  "usb-ladung (6×)",
+  "hupe (6×)",
+  "usb-ladefunktion (5×)",
+  "velo (5×)",
+  "usb-rücklicht (5×)",
+  "usb-fahrradlicht (5×)",
+  "intelligentes (4×)",
+  "rücklicht (4×)",
+  "fernbedienung (3×)",
+  "nachtfahrten (3×)",
+  "velo-scheinwerfer (3×)",
+  "leds (3×)",
+  "velos (3×)"
+ ],
+ "tags_haeufig": [
+  "fitness (53×)",
+  "outdoor (53×)",
+  "sport (53×)",
+  "ruecklicht (17×)",
+  "lampe (3×)",
+  "geschenkidee (1×)",
+  "geschenkideen (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "ladefaehiges (1×)",
+  "leuchte (1×)",
+  "rueckleuchte (1×)"
+ ],
+ "typen": [
+  "Sport & Outdoor (53×)",
+  "Elektronik (1×)"
+ ],
+ "optionen": [
+  "Farbe (20×)",
+  "Modell (9×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  110.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "velolichter-reflektoren",
+   "titel": "Velolichter & Reflektoren"
+  },
+  {
+   "handle": "velolichter-ruecklichter",
+   "titel": "Rücklichter"
+  },
+  {
+   "handle": "velolichter-frontlichter",
+   "titel": "Frontlichter & Scheinwerfer"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

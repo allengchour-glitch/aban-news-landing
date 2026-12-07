@@ -1,0 +1,91 @@
+{
+ "handle": "camping-sub",
+ "titel": "Camping",
+ "aktiv_gelesen": 10,
+ "produkte_gesamt_laut_shop": 234,
+ "beschreibung_alt_html": "<p>Entdecke unsere umfassende Camping &amp; Outdoor Kollektion bei LuxeStyle, die alles für dein nächstes Abenteuer bereithält – von bequemen Polster-Klappstühlen und robusten Zelten bis hin zu praktischen Gift Boxes für Outdoor-Liebhaber. Ob für entspannte Stunden im Grünen oder den Familienausflug, unsere sorgfältig ausgewählten Produkte garantieren Komfort und Funktionalität. Profitiere bei deiner Bestellung von unserem Gratis-Versand in der Schweiz ab CHF 50 und einem 30-Tage-Rückgaberecht.</p>",
+ "seo_alt": {
+  "title": "Camping kaufen | LuxeStyle Schweiz",
+  "description": "Camping online kaufen bei LuxeStyle: grosse Auswahl, Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe, Lieferzeit auf jeder Produktseite."
+ },
+ "mitglieder_titel": [
+  "Kabelloser Edelstahl-Bürstenkopf zum Grillreinigen",
+  "Einpersonen-Schlafpad",
+  "Faltzelt für 3-4 Personen",
+  "Holzofen für Zelte aus Edelstahl, mit Kaminrohren",
+  "Wetterfestes Zelt",
+  "Falttisch",
+  "Fischerschirm",
+  "Antihaft Sandwich-Toaster für Herd & Camping",
+  "Tragbarer Gasbrenner für Outdoor & Camping",
+  "Antihaft-Camping-Kochset mit Pfanne"
+ ],
+ "beleg_woerter": [
+  "camping (2×)"
+ ],
+ "tags_haeufig": [
+  "camping (10×)",
+  "outdoor (10×)",
+  "sport (6×)",
+  "geschenkidee (3×)",
+  "geschenkideen (3×)",
+  "geschenkwelt-ihn (3×)",
+  "haushalt (3×)",
+  "kochen (3×)",
+  "kueche (3×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)",
+  "zelt (1×)",
+  "gmc-sync-1511 (1×)"
+ ],
+ "typen": [
+  "Sport & Outdoor (6×)",
+  "Küche & Bar (3×)",
+  "Haushalt & Wohnen (1×)"
+ ],
+ "optionen": [
+  "Farbe (4×)",
+  "Ausführung (2×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  25.9,
+  99.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "camping-outdoor",
+   "titel": "Camping & Outdoor"
+  },
+  {
+   "handle": "camping-schlafen",
+   "titel": "Zelte & Schlafsäcke"
+  },
+  {
+   "handle": "camping-kueche",
+   "titel": "Camping-Küche"
+  },
+  {
+   "handle": "camping-geschirr-kochsets",
+   "titel": "Camping-Geschirr, Kochsets & Grills"
+  },
+  {
+   "handle": "camping-kocher-gaskocher",
+   "titel": "Campingkocher & Gaskocher"
+  },
+  {
+   "handle": "camping-licht-outdoor",
+   "titel": "Outdoor-Licht & Tools"
+  },
+  {
+   "handle": "camping-licht-zubehoer",
+   "titel": "Camping-Licht, Duschen & Zubehör"
+  },
+  {
+   "handle": "haengematten-camping",
+   "titel": "Hängematten"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

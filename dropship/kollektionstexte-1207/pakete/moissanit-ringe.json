@@ -1,0 +1,89 @@
+{
+ "handle": "moissanit-ringe",
+ "titel": "Moissanit-Ringe",
+ "aktiv_gelesen": 8,
+ "produkte_gesamt_laut_shop": 56,
+ "beschreibung_alt_html": "<p>Ringe mit Moissanit, als Solitär oder mit Halo.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/sub-ringe\">Ringe</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Moissanit-Ringe online kaufen | LuxeStyle CH",
+  "description": "Moissanit-Ringe online kaufen. Ringe mit Moissanit, als Solitär oder mit Halo. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Moissanit-Ring mit offener Ringschiene",
+  "Schneeflocken-Ring mit Moissanit",
+  "Schlichter Moissanit-Ring mit Rundschliff",
+  "3-Karat Moissanit-Ring mit Diamantfassung",
+  "Herzring mit Moissanit und Zirkonia",
+  "Vergoldeter Moissanit-Ring",
+  "Ring im Kronen-Design mit Moissanit",
+  "Moissanit Ring · Damen"
+ ],
+ "beleg_woerter": [
+  "moissanit-ring (4×)",
+  "moissanit (4×)",
+  "ring (2×)"
+ ],
+ "tags_haeufig": [
+  "damen (8×)",
+  "geschenk (8×)",
+  "schmuck (8×)",
+  "ring (1×)",
+  "geschenkidee (1×)",
+  "geschenkideen (1×)",
+  "geschenkwelt-alle (1×)",
+  "geschenkwelt-preishits (1×)",
+  "geschenkwelt-sie (1×)",
+  "geschenkwelt-unter30 (1×)",
+  "geschenkwelt-unter100 (1×)",
+  "geschenkwelt-unter50 (1×)"
+ ],
+ "typen": [
+  "Schmuck (8×)"
+ ],
+ "optionen": [
+  "Grösse (6×)",
+  "Modell (2×)",
+  "Farbe (2×)",
+  "Ausführung (1×)",
+  "Material (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  22.9,
+  77.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-ringe",
+   "titel": "Ringe"
+  },
+  {
+   "handle": "moissanit",
+   "titel": "Moissanit-Schmuck — die clevere Diamant-Alternative"
+  },
+  {
+   "handle": "edelstein-geburtsstein-ringe",
+   "titel": "Edelsteinringe & Geburtsstein-Ringe"
+  },
+  {
+   "handle": "verstellbare-offene-ringe",
+   "titel": "Verstellbare & offene Ringe"
+  },
+  {
+   "handle": "zirkonia-moissanit-ketten",
+   "titel": "Zirkoniaketten & Moissanit-Ketten"
+  },
+  {
+   "handle": "vintage-retro-schmuck-ringe",
+   "titel": "Vintage-Ringe"
+  },
+  {
+   "handle": "blumen-schmetterlingsschmuck-ringe",
+   "titel": "Blumen- & Schmetterlingsringe"
+  },
+  {
+   "handle": "herz-schmuck-ringe",
+   "titel": "Herz-Ringe"
+  }
+ ],
+ "gruppe": "behandelt"
+}

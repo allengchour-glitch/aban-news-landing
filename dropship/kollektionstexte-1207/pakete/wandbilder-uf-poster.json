@@ -1,0 +1,96 @@
+{
+ "handle": "wandbilder-uf-poster",
+ "titel": "Poster & Kunstdrucke",
+ "aktiv_gelesen": 23,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Poster &amp; Kunstdrucke aus unserer Auswahl «Wandbilder &amp; Wanddeko».</p>",
+ "seo_alt": {
+  "title": "Poster & Kunstdrucke online kaufen | LuxeStyle CH",
+  "description": "Poster & Kunstdrucke online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Leinwand-Poster ohne Rahmen, modern",
+  "Tiger-Kunstdruck auf Leinwand",
+  "Schweiz-Poster «Bergsee»",
+  "Schweiz-Poster «Grüezi»",
+  "Schweiz-Poster «Gondelbahn»",
+  "Schweiz-Poster «Fondue»",
+  "Schweiz-Poster «Edelweiss-Muster»",
+  "Schweiz-Poster «Edelweiss»",
+  "Schweiz-Poster «Schweizer Kuh»",
+  "Schweiz-Poster «Chalet»",
+  "Schweiz-Poster «Alpen-Panorama»",
+  "Schweiz-Poster «Matterhorn»",
+  "Poster zum Selbstgestalten",
+  "Schweiz-Poster «Matterhorn» · Sonnenuntergang-Kunstdruck",
+  "Schweiz-Poster «Alpsee» · See-Spiegelung-Kunstdruck",
+  "Schweiz-Poster «Alpenkuh» · Kunstdruck mit Blumenkranz",
+  "Schweiz-Poster «Edelweiss & Enzian» · Art-Nouveau-Druck",
+  "Schweiz-Poster «Chalet» · Winter-Berg-Kunstdruck",
+  "Schweiz-Poster «Fondue» · Retro-Küchen-Kunstdruck",
+  "Schweiz-Poster «Edelweiss» · Botanischer Kunstdruck",
+  "Schweiz-Poster «Alpen-Panorama» · Berg-Kunstdruck",
+  "Schweiz-Poster «Bähnli» · Vintage Travel-Kunstdruck",
+  "Schweiz-Poster «Grüezi» – Mundart-Kunstdruck"
+ ],
+ "beleg_woerter": [
+  "schweiz-poster (20×)",
+  "edelweiss (3×)",
+  "grüezi (2×)",
+  "fondue (2×)",
+  "chalet (2×)",
+  "alpen-panorama (2×)",
+  "matterhorn (2×)",
+  "kunstdruck (2×)"
+ ],
+ "tags_haeufig": [
+  "poster (12×)",
+  "schweiz-edition (11×)",
+  "fertig-poster (10×)",
+  "prodigi_personalized_product (10×)",
+  "wohnen-dekoration (10×)",
+  "diy (2×)",
+  "handarbeit (2×)",
+  "hobby (2×)",
+  "kreativ (2×)",
+  "grueezi (2×)",
+  "pod-poster (1×)",
+  "printful_personalized_product (1×)",
+  "selbst-gestalten (1×)",
+  "sg-wohnen (1×)"
+ ],
+ "typen": [
+  "Poster (12×)",
+  "Poster & Prints (9×)",
+  "Basteln & DIY (2×)"
+ ],
+ "optionen": [
+  "Grösse (11×)",
+  "Modell (1×)",
+  "Abmessung (1×)",
+  "Material (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  26.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "wandbilder-poster",
+   "titel": "Wandbilder & Poster"
+  },
+  {
+   "handle": "wandbilder-wanddeko",
+   "titel": "Wandbilder & Wanddeko"
+  },
+  {
+   "handle": "wandbilder-uf-leinwand",
+   "titel": "Leinwandbilder & Gemälde"
+  },
+  {
+   "handle": "wandbilder-uf-metall",
+   "titel": "Metall-Wanddeko"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

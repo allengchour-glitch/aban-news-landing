@@ -1,0 +1,131 @@
+{
+ "handle": "toepfe-pfannen-backen",
+ "titel": "Töpfe, Pfannen & Backen",
+ "aktiv_gelesen": 59,
+ "produkte_gesamt_laut_shop": 323,
+ "beschreibung_alt_html": "<p>Töpfe, Pfannen, Woks, Backformen und Backbleche — Kochgeschirr und Backzubehör für die Küche.</p>",
+ "seo_alt": {
+  "title": "Töpfe, Pfannen & Backen online kaufen | LuxeStyle CH",
+  "description": "Töpfe, Pfannen & Backen: Kochgeschirr, Backformen und Backzubehör. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Edelstahl Antihaft-Bratpfanne",
+  "Silikonform «Kleiner Baum»",
+  "Zwei-Geschmacks Hot Pot, 32cm, mit Glasdeckel",
+  "Edelstahl-Bratpfanne mit Schrägrand",
+  "Faltbare Outdoor-Bratpfanne mit Holzgriff",
+  "Maifan Stein Omelettpfanne mit 4 Mulden",
+  "Edelstahl Backform für gedämpfte Kuchen",
+  "Edelstahl-Topf-Set mit Alkoholkocher",
+  "Antihaft-Pfanne für Crêpes und Pancakes",
+  "Knochenbackform, 23.5 cm",
+  "Haus-Silikon-Backform 26,5 × 26,5 × 6 cm",
+  "Runde Silikonform für Kuchen und Mousse",
+  "Camping-Topfset aus harteloxiertem Aluminium",
+  "Silikon-Backform für Früchte",
+  "3er-Set runde Backformen",
+  "Mini-Eisenpfanne ohne Beschichtung",
+  "Vierloch-Bratpfanne aus Aluminiumlegierung",
+  "Aluminium Antihaft-Doppelbratpfanne",
+  "Silikonform für Mousse (3er-Set)",
+  "Backmatte aus Glasfaser und Silikon",
+  "Silikonform Rose für Fondant und Kuchen",
+  "Bratpfanne aus 316 Edelstahl, unbeschichtet",
+  "Antihaft-Fischblech mit Grillgitter",
+  "Sandwichpfanne",
+  "Camping Kochset – 3-teilig, leicht",
+  "Bratpfanne aus Edelstahl",
+  "Titanium-Topf 16 cm – Antihaft-Kochgeschirr",
+  "Haushaltspfanne mit Antihaft-Beschichtung",
+  "Winddichte Backplatte mit Antihaftbeschichtung",
+  "Kupfer-Induktions-Kochtopf",
+  "Silikonform für Schmuckanhänger",
+  "Lila Sandblumen-Topf aus Keramik",
+  "Keramik Mini-Bonsai Schreibtisch-Topf",
+  "Backform aus Edelstahl – quadratisch, tiefer Schnitt",
+  "Nichthaftende Bratpfanne mit gebogener Handhabung",
+  "Keramik-Bratpfanne mit Antihaftbeschichtung",
+  "Quadratische Antihaft-Bratpfanne",
+  "Antihaft-Bratpfanne mit Wabenstruktur und Deckel",
+  "Backform-Set für Tortendekoration",
+  "Camping Kochset mit Topf und Deckel"
+ ],
+ "beleg_woerter": [
+  "edelstahl (6×)",
+  "silikonform (6×)",
+  "kuchen (4×)",
+  "aluminium (4×)",
+  "antihaft-bratpfanne (3×)",
+  "backform (3×)",
+  "silikon (3×)",
+  "bratpfanne (3×)",
+  "camping (3×)",
+  "antihaftbeschichtung (3×)",
+  "keramik (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (51×)",
+  "kueche (42×)",
+  "kochen (35×)",
+  "pfanne (19×)",
+  "wohnen (16×)",
+  "aufbewahrung (9×)",
+  "organizer (9×)",
+  "geschenkwelt-ihn (4×)",
+  "topf (3×)",
+  "matte (1×)",
+  "geschenkidee (1×)",
+  "geschenkideen (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (43×)",
+  "Aufbewahrung & Organizer (9×)",
+  "Haushalt & Wohnen (7×)"
+ ],
+ "optionen": [
+  "Farbe (14×)",
+  "Ausführung (10×)",
+  "Grösse (7×)",
+  "Modell (5×)",
+  "Abmessung (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  181.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "pfannen-toepfe",
+   "titel": "Pfannen & Töpfe"
+  },
+  {
+   "handle": "kochen-backen",
+   "titel": "Kochen & Backen"
+  },
+  {
+   "handle": "kochen-grillen-backen",
+   "titel": "Kochen, Grillen & Backen"
+  },
+  {
+   "handle": "pfannen-woks",
+   "titel": "Pfannen & Woks"
+  },
+  {
+   "handle": "pfannen-woks-bratpfannen",
+   "titel": "Bratpfannen"
+  },
+  {
+   "handle": "toepfe-kochgeschirr-sets",
+   "titel": "Töpfe & Kochgeschirr-Sets"
+  },
+  {
+   "handle": "pfannen-woks-antihaft",
+   "titel": "Antihaft"
+  },
+  {
+   "handle": "toepfe-kochgeschirr-suppentoepfe",
+   "titel": "Koch- & Suppentöpfe"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

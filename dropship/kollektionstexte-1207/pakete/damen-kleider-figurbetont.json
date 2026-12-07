@@ -1,0 +1,128 @@
+{
+ "handle": "damen-kleider-figurbetont",
+ "titel": "Figurbetonte & Etuikleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 224,
+ "beschreibung_alt_html": "<p>Figurbetonte &amp; Etuikleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Figurbetonte & Etuikleider online kaufen | LuxeStyle CH",
+  "description": "Figurbetonte & Etuikleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Figurbetontes Strickkleid mit Rückenausschnitt",
+  "Tailliertes Bodycon-Kleid mit Knöpfen",
+  "Leoparden-Bodycon-Kleid mit Trägern",
+  "Bodycon Kleid mit Rückenausschnitt und Schlitz",
+  "Weisses Bodycon-Kleid mit V-Ausschnitt",
+  "Langärmliges Bodycon-Midi-Kleid mit Tiermuster",
+  "Damen Bodycon Tank-Kleid mit Print",
+  "Bodycon Longsleeve-Kleid in Schwarz",
+  "Damen-Bodycon-Kleid mit Rundhals und Trompetenärmeln",
+  "Lila Bodycon-Kleid mit hohem Taillenschnitt",
+  "Etuikleid mit Hahnentrittmuster und Gürtel",
+  "Gestreiftes Bleistiftkleid mit langen Ärmeln",
+  "Etuikleid mit langen Ärmeln",
+  "Rückenfreies Bodycon-Midi-Kleid mit Muster",
+  "Schwarzes Bodycon-Kleid mit Schulterfrei und Schleife",
+  "Lila Bodycon Kleid mit Puffärmel und Rüschensaum",
+  "Silbernes Bodycon-Kleid mit langen Ärmeln",
+  "Off-Shoulder Langärmliges Bodycon Kleid",
+  "Bodycon Turtleneck-Sweater-Kleid in Weiss",
+  "Pinkes Bodycon Mini Kleid mit Patchwork",
+  "Langärmliges Bodycon-Kleid mit V-Ausschnitt, Kragen und Reissverschluss",
+  "Elegantes, figurbetontes Etuikleid mit Langarm",
+  "Figurbetontes Polka-Dot Kleid mit Taillengürtel",
+  "Etuikleid im Retro-Stil",
+  "Elegantes V-Neck Bodycon Kleid mit Puffärmeln",
+  "Figurbetontes Strickkleid im Lagenlook",
+  "Figurbetontes Midi-Kleid mit V-Ausschnitt",
+  "Tiefer V-Ausschnitt, ärmelloses, rückenfreies Bodycon-Kleid",
+  "Figurbetontes Vintage Maxikleid im Ethno-Stil",
+  "Figurbetontes Strandkleid mit V-Ausschnitt",
+  "Gepunktetes Etuikleid mit Spaghettiträgern",
+  "Bodycon Retro Mini-Kleid mit Fransen",
+  "Etuikleid mit V-Ausschnitt & Bindegürtel",
+  "Elegantes, figurbetontes Damen-Kleid",
+  "Figurbetontes langes Blumenkleid mit weiten Ärmeln",
+  "Elegantes ärmelloses Etuikleid",
+  "Figurbetontes A-Linien-Kleid mit Schnürung",
+  "Ärmelloses Bodycon Rollkragen Maxikleid",
+  "Ärmelloses Neckholder Bodycon Minikleid",
+  "Ärmelloses Bodycon-Midikleid mit hohem Taillenschnitt"
+ ],
+ "beleg_woerter": [
+  "bodycon (15×)",
+  "etuikleid (15×)",
+  "figurbetontes (14×)",
+  "elegantes (10×)",
+  "bodycon-kleid (9×)",
+  "kleid (8×)",
+  "v-ausschnitt (7×)",
+  "ärmelloses (7×)",
+  "schlitz (5×)",
+  "ärmeln (5×)",
+  "strickkleid (4×)",
+  "langen (4×)",
+  "off-shoulder (4×)",
+  "rückenausschnitt (3×)",
+  "langärmliges (3×)",
+  "rückenfreies (3×)",
+  "trägerloses (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (32×)",
+  "kleider (32×)",
+  "guertel (3×)",
+  "rueckenausschnitt (1×)",
+  "gfeed-anstupsen-261006 (1×)",
+  "gfeed-nachpruefen-2909b (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (37×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  37.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-mini",
+   "titel": "Minikleider"
+  }
+ ],
+ "gruppe": "behandelt"
+}

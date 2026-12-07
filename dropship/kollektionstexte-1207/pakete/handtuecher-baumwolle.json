@@ -1,0 +1,90 @@
+{
+ "handle": "handtuecher-baumwolle",
+ "titel": "Baumwolle",
+ "aktiv_gelesen": 21,
+ "produkte_gesamt_laut_shop": 21,
+ "beschreibung_alt_html": "<p>Baumwolle aus unserer Auswahl «Handtücher &amp; Badetücher».</p>",
+ "seo_alt": {
+  "title": "Baumwolle online kaufen | LuxeStyle CH",
+  "description": "Baumwolle online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Saugstarkes Langstapel-Baumwoll Handtuch-Set",
+  "Baumwoll-Badetuch mit Stickerei, Geschenkbox",
+  "Retro Color-Block Badetuch aus Baumwolle",
+  "Hochwertiges Baumwollhandtuch",
+  "Baumwoll-Wabenhandtuch, 70 x 140 cm",
+  "Extra-dickes Baumwoll-Badetuch, saugstark",
+  "4-lagiger Baumwollbadetuch",
+  "Saugfähiges Baumwoll-Gauze Badetuch · 90 × 180 cm",
+  "6er-Set Badetücher 100% Baumwolle",
+  "Weiches Baumwollhandtuch-Set",
+  "Bunte Streifen-Badetücher aus Baumwolle",
+  "10-teiliges Badset aus Baumwolle",
+  "Baumwoll-Gesichtstuch",
+  "Vierlagiges Baumwoll-Handtuch mit Blumenmuster",
+  "6-teiliges Badtuch-Set aus Baumwolle",
+  "Drei-Pack reine Baumwollhandtücher",
+  "Grosses Badetuch aus Baumwolle",
+  "Baumwoll-Handtuch, schnell trocknend · 80 × 160 cm",
+  "Baby-Badetuch aus reiner Baumwolle",
+  "Dickes, übergrosses Badetuch aus Baumwolle",
+  "Baumwoll-Handtuch-Set · 70 × 140 cm"
+ ],
+ "beleg_woerter": [
+  "baumwolle (8×)",
+  "badetuch (4×)",
+  "baumwoll-badetuch (2×)",
+  "140 (2×)",
+  "baumwoll-handtuch (2×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (20×)",
+  "wohnen (20×)",
+  "dekoration (14×)",
+  "aufbewahrung (6×)",
+  "organizer (6×)",
+  "handtuch (3×)",
+  "badetuecher (2×)",
+  "saugfaehiges (1×)",
+  "baumwollhandtuecher (1×)",
+  "uebergrosses (1×)",
+  "trend (1×)",
+  "video-hit (1×)",
+  "viral (1×)"
+ ],
+ "typen": [
+  "Wohnen & Deko (14×)",
+  "Aufbewahrung & Organizer (6×)",
+  "Heimtextilien (1×)"
+ ],
+ "optionen": [
+  "Farbe (18×)",
+  "Modell (2×)",
+  "Ausführung (1×)",
+  "Abmessung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  56.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "stoffe-baumwolle-twill",
+   "titel": "Baumwoll- & Twillstoffe"
+  },
+  {
+   "handle": "handtuecher-badetuecher",
+   "titel": "Handtücher & Badetücher"
+  },
+  {
+   "handle": "bettwaesche-satin-baumwolle",
+   "titel": "Satin, Seide & Baumwolle"
+  },
+  {
+   "handle": "handtuecher-bade-strand",
+   "titel": "Bade- & Strandtücher"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

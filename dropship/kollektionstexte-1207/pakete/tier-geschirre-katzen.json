@@ -1,0 +1,102 @@
+{
+ "handle": "tier-geschirre-katzen",
+ "titel": "Katzengeschirre",
+ "aktiv_gelesen": 23,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Katzengeschirre aus unserer Auswahl «Geschirre &amp; Brustgurte».</p>",
+ "seo_alt": {
+  "title": "Katzengeschirre online kaufen | LuxeStyle CH",
+  "description": "Katzengeschirre online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Katzengeschirr im Westen-Stil",
+  "Trittbann mit Brustgurt für Katzen",
+  "Anti-Rutsch Katzengeschirr",
+  "Sandwich-Katzenharnisch für Spaziergänge",
+  "Reflektierendes Geschirr für Hunde und Katzen",
+  "Verstellbares Brustgeschirr für Katzen und Kaninchen",
+  "Katzengeschirr mit Reflektor",
+  "Brustgeschirr für Hunde und Katzen",
+  "Niedliches Hasen-Geschirrset für Katzen",
+  "Katzengeschirr «Going Out For A Cat Walk»",
+  "Komfort Geschirr für Katzen und Hunde",
+  "Handgefertigtes Geschirrset für Katzen und Hunde",
+  "Gstältli-Set für Katzen und Hunde",
+  "Ausbruchsicheres Geschirr für Katzen",
+  "Hunde- und Katzen-Geschirr im Prinzessinnen-Stil",
+  "PU-Leder Brustgeschirr-Set mit Strass für Hunde & Katzen",
+  "Buntes Leder-Geschirr für Katzen",
+  "Atmungsaktives Anti-Verlust Geschirr für Hunde & Katzen",
+  "Hunde- und Katzen-Brustgurt mit Rucksack",
+  "Komfortables, reflektierendes Geschirrset für Katzen",
+  "Macaron H-Geschirrset für Katzen & Hunde",
+  "Katzengeschirr-Set · ausbruchsicher",
+  "Hundekatzen Brustgeschirr für Ausflüge"
+ ],
+ "beleg_woerter": [
+  "katzen (14×)",
+  "hunde (8×)",
+  "katzengeschirr (4×)",
+  "geschirr (4×)",
+  "brustgeschirr (3×)",
+  "reflektierendes (2×)",
+  "geschirrset (2×)",
+  "hunde- (2×)"
+ ],
+ "tags_haeufig": [
+  "haustier (23×)",
+  "hund (23×)",
+  "pet (23×)",
+  "sub-katze (2×)",
+  "sub-tierkleidung (2×)",
+  "ausfluege (1×)",
+  "sub-hund (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (23×)"
+ ],
+ "optionen": [
+  "Farbe (21×)",
+  "Grösse (18×)",
+  "Modell (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  44.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-geschirre",
+   "titel": "Geschirre & Brustgurte"
+  },
+  {
+   "handle": "tier-geschirre-reflektierend",
+   "titel": "Reflektierende & Leucht-Geschirre"
+  },
+  {
+   "handle": "tier-halsbaender-katzen",
+   "titel": "Katzenhalsbänder"
+  },
+  {
+   "handle": "tier-betten-katzen",
+   "titel": "Betten & Nester für Katzen"
+  },
+  {
+   "handle": "tier-geschirre-outdoor",
+   "titel": "Outdoor- & taktische Geschirre"
+  },
+  {
+   "handle": "tier-pullover-katzen",
+   "titel": "Katzenpullover"
+  },
+  {
+   "handle": "haustier-katzen",
+   "titel": "Katzen"
+  },
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

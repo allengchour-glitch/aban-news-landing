@@ -1,0 +1,125 @@
+{
+ "handle": "damen-kleider-samt",
+ "titel": "Samtkleider & Paillettenkleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 106,
+ "beschreibung_alt_html": "<p>Samt- &amp; Paillettenkleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Samt- & Paillettenkleider online kaufen | LuxeStyle CH",
+  "description": "Samt- & Paillettenkleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Samtkleid mit Glockenärmeln und Stickerei",
+  "Samtkleid mit Stehkragen und hohem Schlitz",
+  "Samtkleid mit Knopfleiste und langen Ärmeln",
+  "Elegantes Samtblusen-Kleid mit Laternenärmel",
+  "Samtkleid mit Rundhals und langen Ärmeln",
+  "Glitzerndes Strappy-Kleid in Hellgrün",
+  "Weisses Samt-Kleid mit langen Ärmeln",
+  "Langes Abendkleid mit Pailletten",
+  "Samtkleid mit Laternenärmeln",
+  "Schwarzes Samtkleid mit hoher Taille und Spitzeneinlage",
+  "Bauchfreies V-Ausschnitt-Strap-Glitzerkleid",
+  "Samtkleid mit Stehkragen und V-Ausschnitt",
+  "Samtkleid für Damen",
+  "Samtkleid mit V-Ausschnitt und langen Ärmeln",
+  "Samt-Trägerkleid mit offener Rückenpartie",
+  "Pailletten-Abendkleid mit V-Ausschnitt",
+  "Damenkleid aus Samt mit V-Ausschnitt",
+  "Formelles Paillettenkleid mit Doppel-V-Halsausschnitt",
+  "Pinkes Off-Shoulder-Kleid mit Glitzer",
+  "Minikleid mit Pailletten",
+  "V-Ausschnitt Tüll-Glitzerkleid mit Stickerei",
+  "Damen Pailletten Bandeau-Kleid",
+  "Glitzer-Mesh-Kleid mit grosser Schleife",
+  "Damen Midikleid schulterfrei mit Pailletten und Rüschen",
+  "Pailletten-Abendkleid mit Bootausschnitt",
+  "Elegantes Pailletten-Abendkleid mit Schlitz",
+  "Kurzes Samtkleid mit Schnürung am Rücken",
+  "Samtkleid mit Spitze und hoher Taille",
+  "Paillettenkleid mit V-Ausschnitt",
+  "Pailletten-Minikleid mit Off-Shoulder-Design",
+  "Trägerloses Pailletten-Satin Meerjungfrauen-Abendkleid",
+  "Elegantes Samt-Abendkleid für Damen",
+  "Elegantes Samtkleid mit Print",
+  "Strickkleid mit Rundhals und Metallic-Faden",
+  "Off-Shoulder Samtkleid mit Schnürung",
+  "Pailletten-Bustier Maxi-Abendkleid mit Blumen",
+  "Samt Camisole Slip Dress mit Spitze",
+  "Gold Samt Prinzesskleid mit Reissverschluss-Details",
+  "Pailletten-Fransen-Minikleid im Spice Girls Stil",
+  "Pailletten-Spaghettiträgerkleid für Damen"
+ ],
+ "beleg_woerter": [
+  "samtkleid (16×)",
+  "ärmeln (10×)",
+  "pailletten (10×)",
+  "v-ausschnitt (9×)",
+  "langen (8×)",
+  "elegantes (6×)",
+  "samt (5×)",
+  "spitze (4×)",
+  "rundhals (3×)",
+  "schwarzes (3×)",
+  "pailletten-abendkleid (3×)",
+  "paillettenkleid (3×)",
+  "minikleid (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (46×)",
+  "kleider (46×)",
+  "glockenaermeln (1×)",
+  "gfeed-anstupsen-261011 (1×)",
+  "fokus-damenmode (1×)",
+  "laternenaermeln (1×)",
+  "aermeln (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (42×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  73.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-mini",
+   "titel": "Minikleider"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

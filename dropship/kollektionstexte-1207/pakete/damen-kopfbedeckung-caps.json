@@ -1,0 +1,134 @@
+{
+ "handle": "damen-kopfbedeckung-caps",
+ "titel": "Caps & Kappen",
+ "aktiv_gelesen": 49,
+ "produkte_gesamt_laut_shop": 49,
+ "beschreibung_alt_html": "<p>Caps &amp; Kappen aus unserer Auswahl «Mützen, Hüte &amp; Caps» für Damen.</p>",
+ "seo_alt": {
+  "title": "Caps & Kappen für Damen online kaufen | LuxeStyle CH",
+  "description": "Caps & Kappen für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Solar-Lüfterkappe mit LED und Akku",
+  "Retro Baseball Cap",
+  "Atmungsaktive Outdoor-Schutzkappe",
+  "Tiger Baseball Cap für Damen und Herren",
+  "Golf Baseball Cap Baumwolle",
+  "Golf Par Tee Baseball Cap",
+  "Lustiges Dinosaurier Baseball Cap für Damen",
+  "Baseball Cap mit Kreuz und US-Flagge",
+  "Baseball Cap im Retro-Graffiti-Look",
+  "Baseball Cap für Pferdeliebhaber",
+  "Baseball Cap für Damen und Herren",
+  "Gestrickte Baseballkappe mit Ohrenriemen",
+  "Verwaschene Baseball-Cap für Damen",
+  "Baseball Cap mit Sonnenschutz für Kinder und Damen",
+  "Unisex Sommer-Kappe mit UV-Schutz",
+  "PU-Leder Newsboy Cap mit Totenkopf-Nieten",
+  "Retro Baseball Cap für Frühling & Sommer",
+  "Besticktes Baseball Cap für Damen",
+  "Octagonal Newsboy Mütze im Korean-Japanese Style",
+  "Baseball Cap mit Stickerei und Distressed-Look",
+  "Unisex Baseball Cap mit Lüftungslöchern",
+  "Unisex-Baseballcap mit Leopardenmuster",
+  "Distressed NYC Patchwork Baseball Cap",
+  "Baseball Cap – Sonnenschutz mit Stil",
+  "PU-Leder Newsboy-Mütze mit Ketten-Details",
+  "PU-Leder Schirmmütze im Retro-Stil",
+  "Unisex Baseball Cap – Atmungsaktiv & Leicht",
+  "Quilted Leopard Print Baseball Cap",
+  "Baseball Cap mit Stern-Stickerei",
+  "Knights Cap Strohhut",
+  "Baseball Cap mit Spitze & Schmetterling",
+  "Blumen-Snapback-Cap im Vintage-Stil",
+  "Baseball-Cap «Paris» · Schwarz, Stickerei",
+  "Baseball-Cap «Wellness» · Rot, Stickerei",
+  "Denim-Cap «Bleu» · Washed Hellblau",
+  "Baseball-Cap «Classic» · Rot, Baumwolle",
+  "Baseball-Cap «L.A.» · Hellblau",
+  "5-Panel Cap «Sprint» · Nylon Schwarz",
+  "Vintage-Cap «Tuesday» · Washed Grau",
+  "Baseball-Cap «Mama» · Mintgrün"
+ ],
+ "beleg_woerter": [
+  "cap (23×)",
+  "baseball (20×)",
+  "baseball-cap (10×)",
+  "washed (7×)",
+  "retro (3×)",
+  "baumwolle (3×)",
+  "pu-leder (3×)",
+  "stickerei (3×)",
+  "schwarz (3×)",
+  "vintage-cap (3×)",
+  "vintage (3×)"
+ ],
+ "tags_haeufig": [
+  "Hut (39×)",
+  "damen (33×)",
+  "mode (32×)",
+  "accessoires (19×)",
+  "cap (12×)",
+  "huete (10×)",
+  "unisex (8×)",
+  "muetze (4×)",
+  "sommer-2026 (3×)",
+  "herren (2×)",
+  "titel-englisch-uebersetzen (2×)",
+  "hut (2×)",
+  "anschluss-bluetooth (1×)",
+  "trend (1×)"
+ ],
+ "typen": [
+  "Damenmode (28×)",
+  "Hüte & Caps (11×)",
+  "Accessoires (8×)",
+  "Sport & Outdoor (1×)",
+  "Kinder (1×)"
+ ],
+ "optionen": [
+  "Farbe (45×)",
+  "Grösse (2×)",
+  "Leistung (1×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  14.9,
+  45.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-kopfbedeckung-caps",
+   "titel": "Caps & Kappen"
+  },
+  {
+   "handle": "caps-huete",
+   "titel": "Caps & Hüte"
+  },
+  {
+   "handle": "damen-kopfbedeckung",
+   "titel": "Mützen, Hüte & Caps"
+  },
+  {
+   "handle": "herren-kopfbedeckung",
+   "titel": "Mützen, Hüte & Caps"
+  },
+  {
+   "handle": "damen-kopfbedeckung-muetzen",
+   "titel": "Mützen & Beanies"
+  },
+  {
+   "handle": "damen-kopfbedeckung-huete",
+   "titel": "Hüte"
+  },
+  {
+   "handle": "herren-kopfbedeckung-huete",
+   "titel": "Hüte"
+  },
+  {
+   "handle": "herren-kopfbedeckung-muetzen",
+   "titel": "Mützen & Beanies"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

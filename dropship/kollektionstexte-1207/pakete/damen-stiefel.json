@@ -1,0 +1,133 @@
+{
+ "handle": "damen-stiefel",
+ "titel": "Stiefel & Stiefeletten",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 225,
+ "beschreibung_alt_html": "<p>Stiefel, Stiefeletten, Ankle Boots, Chelsea Boots und Overknees. Die Unterkategorien Stiefeletten &amp; Ankle Boots, Hohe Stiefel &amp; Overknees und Cowboy-, Worker- &amp; Bikerstiefel grenzen die Auswahl ein.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-schuhe\">Schuhe</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Stiefel & Stiefeletten für Damen online kaufen",
+  "description": "Stiefel & Stiefeletten für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Worker-Boots im Punk-Stil",
+  "Flache Schnürstiefel aus Wildleder",
+  "Mid-Calf Wedge Stiefeletten",
+  "Schwarze Retro-Boots für Herbst",
+  "Weibliche High-Top-Stiefel mit Blockabsatz",
+  "Weite-Absatz-Stiefel mit Stiletto-Absatz",
+  "Stiefel mit Seitenschlitz, niedriger Absatz, mid-calf",
+  "Vintage-Flip-Flop-Stiefel mit breitem Absatz",
+  "Stiefelett Sandalen mit Fischgrät-Muster",
+  "Stiletto-Stiefel mit spitzer Zehe",
+  "Damen Stiefel mit eckiger Zehenpartie",
+  "Schwarze High-Heel-Boots mit Rückenschnalle",
+  "Schwarze Stiefeletten mit Wild-Kunstleder-Oberfläche",
+  "Wedge-Stiefel mit Fellbesatz",
+  "Retro Slip-On Ankle-Boots in drei Farben",
+  "Damen-Stiefeletten mit Blockabsatz",
+  "Damen Stiefel aus Wildleder mit hohem Schaft",
+  "Bestickte Stiefeletten mit Blockabsatz",
+  "Stiefeletten mit hohem Absatz",
+  "Vintage Western Cowboystiefel in Kaffee",
+  "Schwarze Over-the-Knee Stiefel mit Rundzehen",
+  "Over-the-Knee Stiefel mit Mesh-Ausschnitt",
+  "Lederstiefel mit spitzem Zeh und mittlerem Absatz",
+  "Damen Sandalenstiefeletten mit Reissverschluss",
+  "Halbhohe Stiefel mit Schnallenriemen",
+  "Boots mit weicher Gummisohle, schwarze Goldakzente",
+  "Wadenhohe Lederstiefel mit Schnallen-Design",
+  "Ankle Boots mit 10 cm Plattform-Absatz",
+  "Transparente Stiefel mit Streifen, flache Spitze",
+  "Casual Muffin Stiefel mit dicker Sohle",
+  "Plateaustiefel aus schwarzem Leder",
+  "Overknee-Stiefel mit Chunky-Absatz",
+  "Samtgefütterte Mid-Calf Lederboots",
+  "Chunky-Heel Ankle Boots mit spitzer Zehe",
+  "Damen-Stiefel mit Reissverschluss und Blockabsatz",
+  "Klassische Reiterstiefel für Damen",
+  "Jazz Stiefel mit Stilettoabsatz",
+  "Vintage Leder-Boots mit Chunky-Sohle",
+  "Chunky-Heel Leder-Boots mit Karree-Spitze",
+  "Overknee-Stiefel mit hohem Chunky-Absatz"
+ ],
+ "beleg_woerter": [
+  "stiefel (11×)",
+  "boots (10×)",
+  "absatz (6×)",
+  "stiefeletten (5×)",
+  "schwarze (5×)",
+  "ankle (5×)",
+  "overknee-stiefel (5×)",
+  "wildleder (4×)",
+  "mid-calf (4×)",
+  "blockabsatz (4×)",
+  "hohem (4×)",
+  "chunky-absatz (4×)",
+  "vintage (3×)",
+  "chunky-heel (3×)"
+ ],
+ "tags_haeufig": [
+  "schuhe (60×)",
+  "damen (57×)",
+  "mode (55×)",
+  "damenschuhe (54×)",
+  "stiefel (6×)",
+  "trend (3×)",
+  "video-hit (3×)",
+  "viral (3×)",
+  "sneaker (2×)",
+  "sport (2×)",
+  "sportschuhe (2×)",
+  "menue-kern-0906 (1×)",
+  "winter-kaelte (1×)",
+  "herren (1×)"
+ ],
+ "typen": [
+  "Damenschuhe (56×)",
+  "Schuhe (2×)",
+  "Sportschuhe (2×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (50×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  21.9,
+  72.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-stiefel-boots",
+   "titel": "Stiefel & Boots"
+  },
+  {
+   "handle": "herren-stiefel",
+   "titel": "Stiefel & Stiefeletten"
+  },
+  {
+   "handle": "kinder-stiefel",
+   "titel": "Stiefel & Winterschuhe"
+  },
+  {
+   "handle": "herren-stiefel-cowboy-worker",
+   "titel": "Cowboy-, Worker- & Bikerstiefel"
+  },
+  {
+   "handle": "damen-stiefel-stiefeletten",
+   "titel": "Stiefeletten & Ankle Boots"
+  },
+  {
+   "handle": "damen-stiefel-hohe-stiefel",
+   "titel": "Hohe Stiefel & Overknees"
+  },
+  {
+   "handle": "damen-stiefel-cowboy-worker",
+   "titel": "Cowboy-, Worker- & Bikerstiefel"
+  },
+  {
+   "handle": "herren-stiefel-stiefeletten",
+   "titel": "Stiefeletten & Ankle Boots"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

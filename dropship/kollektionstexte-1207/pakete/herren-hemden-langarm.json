@@ -1,0 +1,129 @@
+{
+ "handle": "herren-hemden-langarm",
+ "titel": "Langarmhemden",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 260,
+ "beschreibung_alt_html": "<p>Langarmhemden aus unserer Auswahl «Hemden» für Herren.</p>",
+ "seo_alt": {
+  "title": "Langarmhemden online kaufen | LuxeStyle CH",
+  "description": "Langarmhemden für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Dehnbares, faltenfreies Langarm-Arbeitshemd",
+  "Herren Langarmhemd Oversize",
+  "Langärmliges Herren-Mandarin-Kragen-Shirt",
+  "Longsleeve Hemd mit Bronzierung, schwarz/weiss",
+  "Langarm-Business-Hemd – natürliche Farbe",
+  "Langarm-Button-Shirt mit Streifen",
+  "Bügelfreies Langarmhemd für Herren",
+  "Herren-Langarmhemd mit Weihnachtsbaum-Muster",
+  "Kaschmirplaid Langarmhemd für Herren",
+  "Leinenhemd Langarm Einfarbig",
+  "Langarm-Shirt mit Revers für Herren",
+  "Langarm-Hemd Corduroy in Braun, Grau, Lake Blue",
+  "Retro Langarmshirt mit Stehkragen",
+  "Leinen-Langarmshirt mit Stehkragen und Knöpfen",
+  "Herren Langarmshirt mit vier Knöpfen",
+  "Langarmhemd mit durchgehendem Muster",
+  "Langärmliges Hemd mit Kragen für Herren",
+  "Cord-Langarmhemd für Herren",
+  "Gestreiftes langärmeliges Leinenshirt mit Kragen",
+  "Weites Leinenhemd für Herren – Langarm",
+  "Stehkragen-Langarmshirt mit Streifen",
+  "Herren Langarmshirt Stehkragen",
+  "Herren Langarmhemd mit Streifen und Palmenmuster",
+  "Herren Langarmshirt mit Knopfleiste und Druck",
+  "Herren Langarmshirt mit Polokragen und Ellbogenbesatz",
+  "Jacquard Rippstrick Stehkragen Langarmshirt Herren",
+  "Herren-Langarmshirt mit halber Knopfleiste",
+  "Herren Langarmshirt mit Stehkragen und Reissverschlusstasche",
+  "Herren Langarmshirt mit Revers und Knopfleiste",
+  "Langarmhemd aus Lyocell und Leinen",
+  "Herren Langarm Cordhemd",
+  "Herren Langarmhemd mit Karomuster",
+  "Herren Langarmhemd mit schräger Knopfleiste",
+  "Gestreiftes Langarmshirt mit Knopfleiste",
+  "Herren Hemd Langarm Freizeit",
+  "Baumwollhemd gestreift Langarm",
+  "Herren Hemd Langarm",
+  "Elastisches Seidenhemd für Herren, langärmlig",
+  "Hemd Langarm Kariert Rotbraun",
+  "Freizeit Hemd Langarm mit 3D-Blumenmuster"
+ ],
+ "beleg_woerter": [
+  "langarmhemd (19×)",
+  "langarm (10×)",
+  "langarmshirt (9×)",
+  "hemd (7×)",
+  "streifen (5×)",
+  "stehkragen (5×)",
+  "knopfleiste (5×)",
+  "langärmliges (3×)",
+  "herren-langarmhemd (3×)",
+  "revers (3×)"
+ ],
+ "tags_haeufig": [
+  "mode (60×)",
+  "herren (59×)",
+  "hemd (34×)",
+  "shirt (13×)",
+  "herbst (11×)",
+  "winter (11×)",
+  "menue-kern-0906 (3×)",
+  "look-streetwear (2×)",
+  "start-geprueft-0412 (2×)",
+  "farbcode-optionswert-pruefen (1×)",
+  "pullover (1×)",
+  "tasche (1×)",
+  "taschen (1×)",
+  "gfeed-nachpruefen-2909 (1×)"
+ ],
+ "typen": [
+  "Herrenmode (59×)",
+  "Damenmode (1×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (49×)",
+  "Ausführung (8×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  58.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-hemden",
+   "titel": "Hemden"
+  },
+  {
+   "handle": "damen-blusen-hemden",
+   "titel": "Blusen & Hemden"
+  },
+  {
+   "handle": "damen-t-shirts-langarm",
+   "titel": "Langarmshirts"
+  },
+  {
+   "handle": "herren-t-shirts-langarm",
+   "titel": "Langarm"
+  },
+  {
+   "handle": "herren-hemden-kurzarm",
+   "titel": "Kurzarmhemden"
+  },
+  {
+   "handle": "damen-kleider-langarm",
+   "titel": "Langarmkleider"
+  },
+  {
+   "handle": "herren-hemden-freizeit",
+   "titel": "Freizeithemden"
+  },
+  {
+   "handle": "herren-hemden-leinen",
+   "titel": "Leinenhemden"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

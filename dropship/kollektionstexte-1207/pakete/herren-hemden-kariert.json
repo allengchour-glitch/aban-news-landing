@@ -1,0 +1,134 @@
+{
+ "handle": "herren-hemden-kariert",
+ "titel": "Karo & Flanell",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 79,
+ "beschreibung_alt_html": "<p>Karo &amp; Flanell aus unserer Auswahl «Hemden» für Herren.</p>",
+ "seo_alt": {
+  "title": "Karo & Flanell online kaufen | LuxeStyle CH",
+  "description": "Karo & Flanell für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Retro-Lange Ärmel-Karo-Hemd",
+  "Plaid Shirt in Pfauenblau",
+  "Karo-Oxford-Hemd für Herren",
+  "Männliches Flanell-Chevron-Hemd",
+  "Herren Hemd mit Revers und Karomuster",
+  "Männer Shirt mit kariertem Muster",
+  "Klassisches Strickhemd mit Karomuster",
+  "Jeanshemd mit Karomuster",
+  "Kariertes Hemd mit Stehkragen",
+  "Leinenhemd mit Karomuster",
+  "Grünes Retro-Kariertes Overshirt für Herren",
+  "Kurzarmhemd im japanischen Retro-Karo",
+  "Jacquard Karohemd für Herren – klassisches Casual-Shirt",
+  "Herren Langarmhemd mit Karomuster",
+  "Hemd Langarm Kariert Rotbraun",
+  "Herren Flanellhemd Kariert",
+  "Herren Langarm-Freizeithemd im Karo-Look",
+  "Kariertes Flanellhemd mit Kapuze für Herren",
+  "Slim Fit Hemd für Herren mit Karomuster",
+  "Lässiges Flanellhemd für Herren im Karomuster",
+  "Herren Hemd Langarm Kariert Regular Fit",
+  "Kariertes Langarmhemd aus Baumwolle für Herren",
+  "Herren Business Hemd Langarm Kariert",
+  "Herren Hemd Slim Fit Business Kariert",
+  "Locker geschnittenes Langarmhemd mit Retro-Plaid",
+  "Herren Hemd mit Stickerei und Karomuster",
+  "Kurzarmhemd Gelb Kariert mit Stickerei",
+  "Kariertes Flanellhemd mit Kapuze",
+  "Kariertes Fleecehemd für Herren",
+  "Bügelfreies Langarmhemd für Herren im Karodesign",
+  "Herren Flanellhemd Langarm Regular Fit",
+  "Herren Winterhemd kariert, fleecegefüttert",
+  "Freizeit-Strickhemd mit Jacquard-Karomuster für Herren",
+  "Kurzarm-Freizeithemd mit Kapuze und Karomuster",
+  "Kariertes Freizeithemd mit langen Ärmeln",
+  "Herren Langarmhemd mit Kontrastnaht und Karomuster",
+  "Oxford Flanell Hemd mit Fleece-Futter",
+  "Kariertes Flanellhemd für Herren",
+  "Herren Hemd Kariert für Sommer und Herbst",
+  "Freizeit Hemd Langarm Kariert Baumwolle Slim Fit"
+ ],
+ "beleg_woerter": [
+  "hemd (15×)",
+  "karomuster (14×)",
+  "kariertes (11×)",
+  "kariert (11×)",
+  "langarmhemd (10×)",
+  "langarm (7×)",
+  "flanellhemd (7×)",
+  "fit (7×)",
+  "slim (4×)",
+  "baumwolle (4×)",
+  "kurzarmhemd (3×)",
+  "kapuze (3×)",
+  "langen (3×)",
+  "ärmeln (3×)",
+  "loose-fit (3×)"
+ ],
+ "tags_haeufig": [
+  "mode (60×)",
+  "herren (59×)",
+  "hemd (34×)",
+  "look-streetwear (4×)",
+  "start-geprueft-0412 (4×)",
+  "shirt (2×)",
+  "gfeed-nachpruefen-2909 (2×)",
+  "herbst (1×)",
+  "winter (1×)",
+  "damen (1×)",
+  "gfeed-anstupsen-261012 (1×)",
+  "menue-kern-0906 (1×)",
+  "winter-kaelte (1×)",
+  "gfeed-anstupsen-261006 (1×)"
+ ],
+ "typen": [
+  "Herrenmode (59×)",
+  "Damenmode (1×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (33×)",
+  "Ausführung (11×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  17.9,
+  39.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herren-hemden",
+   "titel": "Hemden"
+  },
+  {
+   "handle": "damen-blusen-hemden",
+   "titel": "Blusen & Hemden"
+  },
+  {
+   "handle": "herren-hemden-langarm",
+   "titel": "Langarmhemden"
+  },
+  {
+   "handle": "herren-hemden-kurzarm",
+   "titel": "Kurzarmhemden"
+  },
+  {
+   "handle": "herren-hemden-freizeit",
+   "titel": "Freizeithemden"
+  },
+  {
+   "handle": "herren-hemden-leinen",
+   "titel": "Leinenhemden"
+  },
+  {
+   "handle": "herren-hemden-business",
+   "titel": "Business-Hemden"
+  },
+  {
+   "handle": "herren-hemden-hawaii-strand",
+   "titel": "Hawaii- & Strandhemden"
+  }
+ ],
+ "gruppe": "behandelt"
+}

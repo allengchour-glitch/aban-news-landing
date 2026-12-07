@@ -1,0 +1,107 @@
+{
+ "handle": "kochen-backen",
+ "titel": "Kochen & Backen",
+ "aktiv_gelesen": 55,
+ "produkte_gesamt_laut_shop": 433,
+ "beschreibung_alt_html": "<p>Alles zum Kochen und Backen an einem Ort: hochwertige <strong>Bratpfannen</strong>, <strong>Kochtöpfe</strong>, <strong>Backformen</strong>, <strong>Schneidebretter</strong>, <strong>Messerhalter</strong> und <strong>Messerschärfer</strong>. Ausgesucht für Schweizer Küchen – günstig sortiert, damit du schnell das passende Werkzeug findest.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt\"><strong>Passend dazu:</strong> <a href=\"/collections/geschirr-servieren\">Geschirr &amp; Servieren</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Kochen & Backen – Pfannen, Töpfe, Backformen & Messer | LuxeStyle",
+  "description": "Bratpfannen, Kochtöpfe, Backformen, Schneidebretter & Messerhalter für die Schweizer Küche. Jetzt entdecken bei LuxeStyle – Lieferung in die ganze Schweiz."
+ },
+ "mitglieder_titel": [
+  "Holz-Schneidebrett 40 x 30 cm",
+  "Multifunktionaler elektrischer Kochtopf 600 W",
+  "Abfluss-Schneidebrett für die Spüle",
+  "Schneidebrett mit Saftrinne aus Holz",
+  "28 cm Edelstahl Bratpfanne – unbeschichtet",
+  "Mehrschichtiger Kochtopf 26 cm aus Edelstahl",
+  "Holzschneidebrett Acacia Mangium",
+  "Schwarzwalnuss-Holz Schneidebrett mit Griff",
+  "Schleifstein-Set für Küchenmesser",
+  "Titan-Beschichtete Bratpfanne 28 cm, gold",
+  "Bratpfanne aus Edelstahl",
+  "Kupfer-Induktions-Kochtopf",
+  "Backform aus Edelstahl – quadratisch, tiefer Schnitt",
+  "Nichthaftende Bratpfanne mit gebogener Handhabung",
+  "Keramik-Bratpfanne mit Antihaftbeschichtung",
+  "Abtropfkorb mit Schneidebrett",
+  "Schwarzes Katzen-Buchstaben-Schneidebrett, wandmontiert",
+  "Quadratische Antihaft-Bratpfanne",
+  "Antihaft-Bratpfanne mit Wabenstruktur und Deckel",
+  "Backform-Set für Tortendekoration",
+  "Holzschneidebrett mit Blumenrand-Handle",
+  "Messerhalter mit Schneidebrett",
+  "Emery Küchenmesser-Schärfer 12 Zoll",
+  "Stahl-Bratpfanne 28 cm, antihaft, einzeln Boden",
+  "Transparente Küchen-Schneidebrett aus Acryl",
+  "Alkoholbetriebener Kochtopf aus Kohlenstoffstahl",
+  "Elektrischer Kochtopf für 1–2 Personen",
+  "Mondkuchen-Füllmaschine und Backform",
+  "Grosses Schneidebrett aus Holz",
+  "Rundes Schneidebrett aus Bambus",
+  "Messer- und Schneidebrettständer aus Holz",
+  "Edelstahl Besteckset für Kinder mit Schneidebrett",
+  "Bratpfanne aus 316 Edelstahl, unbeschichtet",
+  "Silikon Backform liegende Kuh",
+  "Silikon-Backform 8-teilige Weihnachtsbaum-Form",
+  "Haus-Silikon-Backform 26,5 × 26,5 × 6 cm",
+  "Silikon-Backform für Früchte",
+  "Akazienholz-Schneidebrett-Set",
+  "Aluminium Sandwich-Backform mit Antihaft",
+  "Schwarze Waffel-Backform mit Antihaft"
+ ],
+ "beleg_woerter": [
+  "backform (9×)",
+  "schneidebrett (7×)",
+  "edelstahl (7×)",
+  "bratpfanne (6×)",
+  "kochtopf (4×)",
+  "antihaft (4×)",
+  "holz (3×)",
+  "antihaft-bratpfanne (3×)",
+  "runde (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (52×)",
+  "kueche (38×)",
+  "wohnen (30×)",
+  "kochen (22×)",
+  "aufbewahrung (14×)",
+  "organizer (14×)",
+  "pfanne (11×)",
+  "topf (4×)",
+  "stecker-eu-sku (1×)",
+  "korb (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (25×)",
+  "Haushalt & Wohnen (16×)",
+  "Aufbewahrung & Organizer (14×)"
+ ],
+ "optionen": [
+  "Farbe (16×)",
+  "Ausführung (8×)",
+  "Modell (8×)",
+  "Grösse (6×)",
+  "Abmessung (4×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  181.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "kochen-grillen-backen",
+   "titel": "Kochen, Grillen & Backen"
+  },
+  {
+   "handle": "kueche-kochen",
+   "titel": "Küchenbedarf & Kochzubehör"
+  },
+  {
+   "handle": "toepfe-pfannen-backen",
+   "titel": "Töpfe, Pfannen & Backen"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

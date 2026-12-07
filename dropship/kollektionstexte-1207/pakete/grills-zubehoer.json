@@ -1,0 +1,116 @@
+{
+ "handle": "grills-zubehoer",
+ "titel": "Grillzubehör & Besteck",
+ "aktiv_gelesen": 32,
+ "produkte_gesamt_laut_shop": 32,
+ "beschreibung_alt_html": "<p>Grillzubehör &amp; Besteck aus unserer Auswahl «Grills &amp; Grillzubehör».</p>",
+ "seo_alt": {
+  "title": "Grillzubehör & Besteck online kaufen | LuxeStyle CH",
+  "description": "Grillzubehör & Besteck online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Bluetooth Grillthermometer-Fühler",
+  "Abdeckung für Outdoor-Grill",
+  "Lustige Grillschürze für Männer",
+  "Runde Feuerschalen-Abdeckung",
+  "38-Stück BBQ-Werkzeug-Set mit Holzgriff",
+  "Hähnchenständer aus Stahl für Grill",
+  "5-in-1 Grillwerkzeug",
+  "Kabelloser Edelstahl-Bürstenkopf zum Grillreinigen",
+  "Camping Grillzange mit Wender",
+  "Faltbares Lagerfeuer- und Grillrost",
+  "Faltbares Digital-Thermometer für Grill & Küche",
+  "BBQ Grillbesteck-Set für Camping & Outdoor",
+  "Edelstahl-Grillrost für Barbecue-Grill",
+  "Praktisches Grillgebläse",
+  "Spiessli-Maker für 49 Grillspiessli",
+  "BBQ-Set für Outdoor-Picknicks · 7-teilig",
+  "Silikon Grill- und Servierzange",
+  "Runder BBQ-Rauchgenerator aus Edelstahl (15 cm)",
+  "Edelstahl-Zange für Grill und Küche",
+  "Drehbarer Grillkorb für Ofen und BBQ",
+  "Stahl-Grillwerkzeug-Set",
+  "WLAN-BBQ-Temperaturmessgerät",
+  "Outdoor-Grillrost aus Aluminiumlegierung",
+  "Kabelloses Bluetooth Grill-Thermometer",
+  "Edelstahl Grillzange für Buffet",
+  "Bambus-Grillspiessli, 800 Stück",
+  "Rollender Grillkorb aus Metall",
+  "Grillabdeckung aus Oxford-Gewebe",
+  "Rollender Grillkorb-Set aus Edelstahl",
+  "Elektrische Grillbürste mit LED-Licht",
+  "Grill-Fettauffangschale für Char-Broil",
+  "Faltbare elektrische Grillbürste"
+ ],
+ "beleg_woerter": [
+  "grill (3×)",
+  "edelstahl (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (29×)",
+  "kueche (22×)",
+  "kochen (20×)",
+  "geschenkwelt-ihn (17×)",
+  "geschenkidee (15×)",
+  "geschenkideen (15×)",
+  "wohnen (9×)",
+  "aufbewahrung (7×)",
+  "organizer (7×)",
+  "anschluss-bluetooth (3×)",
+  "trend (3×)",
+  "zange (3×)",
+  "korb (3×)",
+  "outdoor (2×)"
+ ],
+ "typen": [
+  "Küche & Bar (20×)",
+  "Aufbewahrung & Organizer (7×)",
+  "Haushalt & Wohnen (4×)",
+  "Elektronik (1×)"
+ ],
+ "optionen": [
+  "Farbe (7×)",
+  "Modell (4×)",
+  "Ausführung (3×)",
+  "Grösse (3×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  193.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "auto-zubehoer",
+   "titel": "Auto-Zubehör"
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "titel": "Auto & KFZ-Zubehör"
+  },
+  {
+   "handle": "handy-zubehoer",
+   "titel": "Handy-Zubehör"
+  },
+  {
+   "handle": "computer-zubehoer",
+   "titel": "Computer & Zubehör"
+  },
+  {
+   "handle": "schmuck-zubehoer-gruppe",
+   "titel": "Zubehör & Aufbewahrung"
+  },
+  {
+   "handle": "konsolen-zubehoer",
+   "titel": "Konsolen & Zubehör"
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "titel": "Ersatzteile & Zubehör"
+  },
+  {
+   "handle": "konsolen-zubehoer-ladestationen",
+   "titel": "Konsolen-Zubehör & Ladestationen"
+  }
+ ],
+ "gruppe": "behandelt"
+}

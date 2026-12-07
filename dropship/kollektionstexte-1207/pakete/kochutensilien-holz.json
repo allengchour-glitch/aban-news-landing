@@ -1,0 +1,109 @@
+{
+ "handle": "kochutensilien-holz",
+ "titel": "Holz & Bambus",
+ "aktiv_gelesen": 23,
+ "produkte_gesamt_laut_shop": 23,
+ "beschreibung_alt_html": "<p>Holz &amp; Bambus aus unserer Auswahl «Kochlöffel, Zangen &amp; Utensilien-Sets».</p>",
+ "seo_alt": {
+  "title": "Kochutensilien mit Holz online kaufen | LuxeStyle CH",
+  "description": "Kochutensilien mit Holz online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Spatel aus Akazienholz",
+  "Küchenhelfer-Set Teakholz",
+  "Küchenhelfer aus Holz – 7-teiliges Set",
+  "5-teiliges Küchenhelfer-Set aus Akazienholz",
+  "Silikon-Kochschaufel mit Holzgriff",
+  "Silikon-Kochspatel mit Holzgriff",
+  "Antihaft-Silikon-Spatel-Set mit Holzgriff",
+  "Teak Küchenutensilien 10er-Set",
+  "44-teiliges Küchenhelfer-Set mit Holzgriff",
+  "Farbverlauf Kochlöffel-Set aus Holz",
+  "48-Pin Steak-Zartmacher",
+  "Kochlöffel-Set aus Holz, 5-teilig",
+  "Spatel aus Buchenholz",
+  "Fünfteiliges Saucen-Spatelset aus Teakholz",
+  "12-teiliges Küchenhelfer-Set mit Holzgriffen",
+  "11-teiliges Silikon-Küchenhelfer-Set mit Holzgriffen",
+  "Buntes Silikon Küchenhelfer-Set mit Holzgriff · 7-teilig",
+  "Silikon Küchenhelfer-Set mit Holzgriff · 9-teilig",
+  "Silikon-Küchenhelfer-Set mit Holzgriff (12-teilig)",
+  "Silikonspatel mit Holzgriff",
+  "12-teiliges Küchenhelfer-Set mit Behälter in 9 Farben",
+  "10-teiliges Holz Küchenhelfer-Set",
+  "Holz-Löffel-Set aus Olivenholz"
+ ],
+ "beleg_woerter": [
+  "küchenhelfer-set (8×)",
+  "holzgriff (8×)",
+  "holz (4×)",
+  "akazienholz (2×)",
+  "spatel (2×)",
+  "teakholz (2×)",
+  "kochlöffel-set (2×)",
+  "12-teiliges (2×)",
+  "holzgriffen (2×)",
+  "silikon-küchenhelfer-set (2×)",
+  "silikon (2×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (23×)",
+  "kochen (20×)",
+  "kueche (20×)",
+  "kuechenhelfer (5×)",
+  "aufbewahrung (3×)",
+  "organizer (3×)",
+  "wohnen (3×)",
+  "loeffel (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (20×)",
+  "Aufbewahrung & Organizer (3×)"
+ ],
+ "optionen": [
+  "Farbe (7×)",
+  "Grösse (5×)",
+  "Modell (4×)",
+  "Modell 2 (1×)",
+  "Menge (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  63.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "kochutensilien-sets",
+   "titel": "Kochlöffel, Zangen & Utensilien-Sets"
+  },
+  {
+   "handle": "puzzles-3d-holz",
+   "titel": "Puzzles: 3D, Holz & Knobeln"
+  },
+  {
+   "handle": "puzzles-holz",
+   "titel": "Holzpuzzles"
+  },
+  {
+   "handle": "schneidebretter-holz-bambus",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "bausteine-holz-magnet-gross",
+   "titel": "Bauklötze, Magnet- & Grossbausteine"
+  },
+  {
+   "handle": "kochutensilien-silikon",
+   "titel": "Silikon-Sets"
+  },
+  {
+   "handle": "servierplatten-holz",
+   "titel": "Holz & Bambus"
+  },
+  {
+   "handle": "aroma-diffuser-holz",
+   "titel": "Holzoptik"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

@@ -1,0 +1,114 @@
+{
+ "handle": "teller-schalen-geschirrsets",
+ "titel": "Teller, Schalen & Geschirrsets",
+ "aktiv_gelesen": 59,
+ "produkte_gesamt_laut_shop": 186,
+ "beschreibung_alt_html": "<p>Speisetteller, Suppenteller, Schalen, Schüsseln und komplette Geschirrsets aus Keramik, Porzellan, Glas und Bambus.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/geschirr-besteck-tisch\">Geschirr, Besteck &amp; Tisch</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Teller, Schalen & Geschirrsets online kaufen | LuxeStyle CH",
+  "description": "Teller, Schalen & Geschirrsets online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Keramik-Schale mit Holzdeckel",
+  "Quadratische Backschale mit Deckel und zwei Griffen",
+  "Keramik-Teller in unregelmässiger Form",
+  "Keramik-Essteller im nordischen Stil",
+  "Hitzebeständige Glas-Schüssel mit Pflanzenmuster",
+  "Weisse Fruchtschale aus Resin",
+  "Keramik Matcha Schale mit Zitronenpresse",
+  "Keramikschale mit Beerenmuster",
+  "Cartoon Keramik-Schüssel- und Teller-Set",
+  "Runde Teeschale mit Rundauslauf – Matcha-Serie",
+  "4-teiliges Geschirr-Set aus Bambusfaser",
+  "Runder Keramikteller für den Haushalt",
+  "Goldene Aufstellplatte aus Edelstahl",
+  "Nordisches Keramik-Geschirrset für 2 Personen",
+  "Kupferschale handgehämmert, 13 cm",
+  "Porzellanteller 8 Zoll mit West-Highland-Terrier-Motiv",
+  "Keramikteller mit Saucenmulde, grau gesprenkelt",
+  "Jakobsmuschel mit Perle in Geschenkbox",
+  "Drehbare Keramik-Abtropfschale für Obst",
+  "Keramikteller im nordischen Stil",
+  "Porzellanplatte 7\" japanischer Stil",
+  "Porzellanplatte 31 cm rund – Streifen & Wellen",
+  "Nordische Porzellan-Platte in Rechteckform",
+  "Porzellanplatte mit Unterglas-Design 21,5 cm",
+  "Nussschale aus Bambus",
+  "Quadratischer Teller aus Keramik",
+  "Japanische Keramikplatte rechteckig",
+  "Tiefe Obstschale aus Akazienholz",
+  "9 Zoll Suppenschale",
+  "Keramikschale mit Craquelé-Glasur",
+  "Grau-weisser Chrysanthemen-Essteller",
+  "Frucht- und Dessertschale aus Porzellan",
+  "Japanische Keramik-Sushiteller, 28 cm",
+  "Holzschale für Früchte und Süssigkeiten",
+  "Retro Keramik Schale auf Fuss",
+  "Bambus-Stil Keramikschale in Regenhut-Form",
+  "Keramik-Gewürzschale mit Griff und Pad",
+  "Straw hat bowl – Peacock Blue",
+  "Japanische Dinnerplatte Huaishi – 9 Zoll Keramik",
+  "Blumige Porzellan-Dish für Dim Sum"
+ ],
+ "beleg_woerter": [
+  "japanische (8×)",
+  "zoll (7×)",
+  "keramik (6×)",
+  "keramikschale (5×)",
+  "teller (5×)",
+  "stil (4×)",
+  "keramikteller (4×)",
+  "keramikplatte (4×)",
+  "schale (3×)",
+  "porzellanplatte (3×)"
+ ],
+ "tags_haeufig": [
+  "haushalt (58×)",
+  "kueche (37×)",
+  "wohnen (33×)",
+  "kochen (24×)",
+  "aufbewahrung (21×)",
+  "organizer (21×)",
+  "buero (1×)",
+  "geschenkwelt-sets (1×)",
+  "homeoffice (1×)",
+  "schreibwaren (1×)",
+  "schule (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (25×)",
+  "Aufbewahrung & Organizer (21×)",
+  "Haushalt & Wohnen (12×)",
+  "Büro & Home Office (1×)"
+ ],
+ "optionen": [
+  "Farbe (27×)",
+  "Grösse (8×)",
+  "Modell (4×)",
+  "Ausführung (4×)",
+  "Motiv (2×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  22.9,
+  125.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "teller-schalen-schalen",
+   "titel": "Schalen & Schüsseln"
+  },
+  {
+   "handle": "teller-schalen-teller",
+   "titel": "Teller"
+  },
+  {
+   "handle": "teller-schalen-sets",
+   "titel": "Geschirrsets"
+  },
+  {
+   "handle": "geschirr-teller",
+   "titel": "Geschirr & Teller"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

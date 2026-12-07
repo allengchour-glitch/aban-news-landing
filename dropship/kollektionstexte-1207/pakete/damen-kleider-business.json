@@ -1,0 +1,127 @@
+{
+ "handle": "damen-kleider-business",
+ "titel": "Business-Kleider & Etuikleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 96,
+ "beschreibung_alt_html": "<p>Business- &amp; Etuikleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Business- & Etuikleider online kaufen | LuxeStyle CH",
+  "description": "Business- & Etuikleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Etuikleid mit Hahnentrittmuster und Gürtel",
+  "Gestreiftes Bleistiftkleid mit langen Ärmeln",
+  "Etuikleid mit langen Ärmeln",
+  "Elegantes, figurbetontes Etuikleid mit Langarm",
+  "Etuikleid im Retro-Stil",
+  "Gepunktetes Etuikleid mit Spaghettiträgern",
+  "Etuikleid mit V-Ausschnitt & Bindegürtel",
+  "Elegantes ärmelloses Etuikleid",
+  "Elegantes Business-Midikleid mit Rüschenärmeln",
+  "Elegantes Etuikleid mit Schlitz und Flared Sleeves",
+  "Bodycon Etuikleid mit V-Ausschnitt",
+  "Etuikleid ärmellos mit Schnürung",
+  "Elegantes Color-Block Etuikleid",
+  "Etuikleid mit Neckholder und Taillengürtel",
+  "Ärmelloses Strickkleid im Etui-Stil",
+  "Elegantes Business-Midikleid mit 3/4-Ärmeln",
+  "Elegantes Etuikleid mit Mesh-Einsatz",
+  "Damen Off-Shoulder Etuikleid mit Blumenprint",
+  "Trägerloses Off-Shoulder Etuikleid",
+  "Gestreiftes Etuikleid mit Kordelzug",
+  "Etuikleid mit hohem Bund und Cut-Outs",
+  "Elegantes figurbetontes Etuikleid",
+  "Etuikleid Slim-Fit Abendkleid",
+  "Gepunktetes Etuikleid mit Rundhals und Langarm",
+  "Elegantes gestreiftes Etuikleid mit schmaler Taille",
+  "Minikleid im Etui-Stil",
+  "Ärmelloses Etuikleid aus Leinen",
+  "Elegantes ärmelloses Etuikleid mit V-Ausschnitt",
+  "Etuikleid mit Schlitz für den Abend",
+  "Elegantes Halterneck Etuikleid",
+  "Etuikleid für Damen mit Reissverschluss",
+  "Business-Westenkleid für Damen",
+  "Elegantes Business-Kleid mit 3/4-Ärmeln",
+  "Etuikleid mit One-Shoulder-Träger und Spitze",
+  "Ärmelloses Midikleid für Sommer & Büro",
+  "Etuikleid mit Quasten und Cut-Outs",
+  "Elegantes Etui-Kleid mit eckigem Ausschnitt",
+  "Elegantes, figurbetontes Etuikleid mit hoher Taille",
+  "Elegantes Etuikleid mit Knopfleiste",
+  "Einfarbiges Etuikleid mit kurzen Ärmeln"
+ ],
+ "beleg_woerter": [
+  "etuikleid (48×)",
+  "elegantes (23×)",
+  "ärmelloses (8×)",
+  "ärmeln (5×)",
+  "v-ausschnitt (5×)",
+  "etui-kleid (4×)",
+  "gürtel (3×)",
+  "langen (3×)",
+  "gestreiftes (3×)",
+  "figurbetontes (3×)",
+  "schlitz (3×)",
+  "4-ärmeln (3×)",
+  "off-shoulder (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (55×)",
+  "kleider (55×)",
+  "guertel (4×)",
+  "aermeln (3×)",
+  "aermelloses (3×)",
+  "gfeed-anstupsen-261006 (1×)",
+  "plisseaermeln (1×)",
+  "rueschen (1×)",
+  "schnuerung (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (59×)",
+  "Farbe (40×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  70.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "titel": "Laptop-Rucksäcke & Business-Rucksäcke"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  }
+ ],
+ "gruppe": "behandelt"
+}

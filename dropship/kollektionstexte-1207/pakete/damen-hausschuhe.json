@@ -1,0 +1,85 @@
+{
+ "handle": "damen-hausschuhe",
+ "titel": "Hausschuhe & Pantoffeln",
+ "aktiv_gelesen": 19,
+ "produkte_gesamt_laut_shop": 20,
+ "beschreibung_alt_html": "<p>Hausschuhe, Pantoffeln und Slipper für drinnen. Ähnliche Artikel stehen unter «Sport-, Lauf- &amp; Tanzschuhe» und «Sneaker».</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-schuhe\">Schuhe</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Hausschuhe & Pantoffeln für Damen online kaufen",
+  "description": "Hausschuhe & Pantoffeln für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Winter-Hausschuhe aus Baumwolle",
+  "Plüsch-Pantoffeln",
+  "Winter Hai-Slippers – Flauschige Hausschuhe",
+  "Weihnachtliche Hausschuhe",
+  "Setzzehen-Flachpantoffeln für Damen",
+  "Weiche Plüsch-Hausschuhe mit Hundemotiv, rutschfest",
+  "Damen Plattform-Pantoffeln, rutschfest, atmungsaktiv",
+  "Warme Winter Hausschuhe für Damen",
+  "Warme Nylon-Samt Hausschuhe",
+  "Romantische Hausschuhe",
+  "Warme Baumwoll-Hausschuhe für Damen",
+  "Minimalistische Baumwoll-Slipper für Damen",
+  "Weihnachtspantoffeln aus Flanell",
+  "Stoff-Hausschuhe mit Schleife und weicher Sohle",
+  "Leichte Anti-Rutsch Hausschuhe für Paare",
+  "Hai-Pantinen mit Abfluss",
+  "Paarweise Hausschuhe",
+  "Shark-Cartoon-Slipper, weich & rutschsicher",
+  "Kinder- und Erwachsenen-Hausschuhe mit Tiermotiven"
+ ],
+ "beleg_woerter": [
+  "hausschuhe (7×)",
+  "warme (3×)",
+  "winter (2×)",
+  "rutschfest (2×)"
+ ],
+ "tags_haeufig": [
+  "finken (14×)",
+  "schuh (12×)",
+  "damen (11×)",
+  "schuhe (11×)",
+  "trend (9×)",
+  "video-hit (9×)",
+  "viral (9×)",
+  "mode (9×)",
+  "damenschuhe (8×)",
+  "geschenkwelt-sie (3×)",
+  "winter-kaelte (3×)",
+  "weihnachten (2×)",
+  "geschenkidee (2×)",
+  "geschenkideen (2×)"
+ ],
+ "typen": [
+  "Schuhe (8×)",
+  "Damenschuhe (8×)",
+  "Mode (1×)",
+  "Kinderschuhe (1×)",
+  "Kinder (1×)"
+ ],
+ "optionen": [
+  "Farbe (17×)",
+  "Grösse (9×)",
+  "Modell (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  28.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-hausschuhe",
+   "titel": "Hausschuhe & Slipper"
+  },
+  {
+   "handle": "kinder-hausschuhe",
+   "titel": "Hausschuhe & Pantoffeln"
+  },
+  {
+   "handle": "herren-hausschuhe",
+   "titel": "Hausschuhe & Pantoffeln"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

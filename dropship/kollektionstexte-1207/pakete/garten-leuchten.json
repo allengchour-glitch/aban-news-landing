@@ -1,0 +1,102 @@
+{
+ "handle": "garten-leuchten",
+ "titel": "Gartenleuchten & Solar",
+ "aktiv_gelesen": 12,
+ "produkte_gesamt_laut_shop": 59,
+ "beschreibung_alt_html": "<p>Solar-Leuchten für Garten und Balkon: Solar-Lichterketten für Terrasse und Baum, Gartenleuchten aus Aluminium mit warmweissem Licht und wasserdichte Aussenlampen – laden sich tagsüber selbst auf und brauchen keine Steckdose.</p><p>🚚 Lieferzeit auf jeder Produktseite · Gratis-Versand in der Schweiz ab CHF 50 · ↩️ 30 Tage Rückgabe · –10 % mit Code WELCOME10</p><!--gd2-->",
+ "seo_alt": {
+  "title": "Gartenleuchten & Solar kaufen – Solarlampen & Wegeleuchten",
+  "description": "Gartenleuchten & Solar bei LuxeStyle: Solarlampen, Wegeleuchten, Lichterketten & Strahler – wetterfest & energiesparend. Gratis-Versand CH ab CHF 50."
+ },
+ "mitglieder_titel": [
+  "Solar-Schneeflocken-Gartenleuchte mit Erdspiess",
+  "Solarlicht-Sensorleuchte für Aussenbereich",
+  "Solar Gartenleuchte zum Aufhängen",
+  "Weihnachts-Solar-Lampe für den Garten",
+  "Solar-Gartenlampe Ente",
+  "Solarlampe im Eisblock-Design für den Aussenbereich",
+  "Solar-Gartenleuchte mit warmweissem Licht",
+  "Solarlampe mit LED-Beleuchtung",
+  "Wasserdichte Outdoor-Solarlampe · Solar oder Batterie",
+  "Wasserdichte Solar-Lichterkette mit Automatik",
+  "Solar-Gartenleuchte «Lumio» · Aluminium, automatisch ☀️",
+  "LED Solar-Lichterkette XL – 8 Leuchtmodi, wetterfest für Garten & Balkon"
+ ],
+ "beleg_woerter": [
+  "aussenbereich (2×)",
+  "solar (2×)",
+  "garten (2×)",
+  "solarlampe (2×)",
+  "solar-gartenleuchte (2×)",
+  "wasserdichte (2×)",
+  "solar-lichterkette (2×)"
+ ],
+ "tags_haeufig": [
+  "beleuchtung (10×)",
+  "wohnen (8×)",
+  "dekoration (6×)",
+  "lampe (6×)",
+  "leuchte (4×)",
+  "licht (4×)",
+  "trend (4×)",
+  "geschenk (2×)",
+  "party (2×)",
+  "partydeko (2×)",
+  "weihnachten (2×)",
+  "elektronik (2×)",
+  "gadget (2×)",
+  "tech (2×)"
+ ],
+ "typen": [
+  "Beleuchtung (6×)",
+  "Partydeko & Ballone (2×)",
+  "Gadget (2×)",
+  "Aufbewahrung & Organizer (1×)",
+  "Garten & Pflanzen (1×)"
+ ],
+ "optionen": [
+  "Farbe (3×)",
+  "Modell (2×)",
+  "Ausführung (1×)",
+  "Grösse (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  112.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "outdoor-garten",
+   "titel": "Outdoor & Garten"
+  },
+  {
+   "handle": "lampen-leuchten",
+   "titel": "Lampen & Leuchten"
+  },
+  {
+   "handle": "garten-balkon",
+   "titel": "Garten & Balkon"
+  },
+  {
+   "handle": "garten-pflanzgefaesse",
+   "titel": "Pflanzgefässe & Töpfe"
+  },
+  {
+   "handle": "tier-halsbaender-leuchten",
+   "titel": "Leucht- & reflektierende Halsbänder"
+  },
+  {
+   "handle": "garten-deko-outdoor",
+   "titel": "Gartendeko"
+  },
+  {
+   "handle": "garten-werkzeug-pflege",
+   "titel": "Garten-Werkzeug & Pflege"
+  },
+  {
+   "handle": "garten-aussenleuchten",
+   "titel": "Gartenleuchten & Aussenleuchten"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

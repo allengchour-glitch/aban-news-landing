@@ -1,0 +1,110 @@
+{
+ "handle": "herren-sportschuhe-training-fitness",
+ "titel": "Trainingsschuhe & Fitnessschuhe",
+ "aktiv_gelesen": 30,
+ "produkte_gesamt_laut_shop": 30,
+ "beschreibung_alt_html": "<p>Trainings- &amp; Fitnessschuhe aus unserer Auswahl «Sport-, Lauf- &amp; Tanzschuhe» für Herren.</p>",
+ "seo_alt": {
+  "title": "Trainings- & Fitnessschuhe für Herren online kaufen",
+  "description": "Trainings- & Fitnessschuhe für Herren online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Herren-Fitnessschuhe in Weiss oder Schwarz",
+  "Atmungsaktive Barfussschuhe für Fitness & Yoga",
+  "Flyknit Trainingsschuhe für Herren",
+  "Atmungsaktiver, rutschfester Golf-Trainingstisch",
+  "Wrestling-Trainingsschuhe",
+  "Trainingsschuhe für Herren",
+  "Boxschuh für Training und Wettkampf",
+  "Unisex Tischtennis-Trainingsschuh",
+  "Praktische Trainings-High-Top Sportschuhe",
+  "Fussballschuhe «Training Special»",
+  "Atmungsaktive Fitnessschuhe zum Reinschlüpfen",
+  "Robuste Non-Slip Sneaker für Training und Alltag",
+  "Fast Drainage Outdoor-Fitnessschuhe",
+  "Komfortbare Fitness-Sneaker",
+  "Fitnessschuhe für Indoor",
+  "Leichtes Trainings-Sneaker",
+  "Trainingschuhe mit Lederuntergrund",
+  "ML Barefoot Indoor Trainingsschuhe",
+  "Wrestling- & Boxschuhe für Indoor-Training",
+  "Unisex Trainings-Sneaker aus Mesh",
+  "Kampfsport-Trainingsschuhe für Damen und Herren",
+  "Weit geschnittene Trainingsschuhe mit weicher Sohle",
+  "Fitness-Schuhe mit Grip",
+  "Fitness-Laufschuhe für Outdoor-Aktivitäten",
+  "Unisex Fitnessschuhe Atmungsaktiv Rutschfest",
+  "Trainings- & Fitness-Schuhe",
+  "Atmungsaktive Trainingsschuhe für Herren",
+  "MD Trainingsschuh mit Stossdämpfung",
+  "Grosse Outdoor-Trainingsschuhe",
+  "Herren Trainingsschuhe «Forza» · Gym & Weightlifting"
+ ],
+ "beleg_woerter": [
+  "trainingsschuhe (6×)",
+  "atmungsaktive (3×)",
+  "training (3×)",
+  "fitnessschuhe (3×)"
+ ],
+ "tags_haeufig": [
+  "schuhe (30×)",
+  "schuh (23×)",
+  "herren (20×)",
+  "herrenschuhe (19×)",
+  "mode (19×)",
+  "sneaker (10×)",
+  "sport (10×)",
+  "sportschuhe (10×)",
+  "menue-kern-0906 (2×)",
+  "aktivitaeten (1×)",
+  "stossdaempfung (1×)",
+  "sommer-2026 (1×)"
+ ],
+ "typen": [
+  "Herrenschuhe (20×)",
+  "Sportschuhe (10×)"
+ ],
+ "optionen": [
+  "Grösse (26×)",
+  "Farbe (24×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  66.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "damen-sportschuhe-training-fitness",
+   "titel": "Trainingsschuhe & Fitnessschuhe"
+  },
+  {
+   "handle": "fitness-training",
+   "titel": "Sport, Fitness & Outdoor"
+  },
+  {
+   "handle": "sneaker-sportschuhe",
+   "titel": "Sneaker & Sportschuhe"
+  },
+  {
+   "handle": "sub-yoga-fitness",
+   "titel": "Yoga & Fitness"
+  },
+  {
+   "handle": "herren-sportschuhe",
+   "titel": "Sport-, Laufschuhe & Tanzschuhe"
+  },
+  {
+   "handle": "fitness-tracker-smartbands",
+   "titel": "Fitness-Tracker, Smartbands & Smart Rings"
+  },
+  {
+   "handle": "allround-sportschuhe",
+   "titel": "Sportschuhe für Alltag & Freizeit"
+  },
+  {
+   "handle": "fitness-geraete",
+   "titel": "Fitness-Geräte & Home-Gym"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

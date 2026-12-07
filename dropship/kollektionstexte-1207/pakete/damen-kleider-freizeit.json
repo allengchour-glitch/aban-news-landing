@@ -1,0 +1,130 @@
+{
+ "handle": "damen-kleider-freizeit",
+ "titel": "Freizeitkleider & Hemdblusenkleider",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 164,
+ "beschreibung_alt_html": "<p>Freizeit- &amp; Hemdblusenkleider aus unserer Auswahl «Kleider» für Damen.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/damen-kleider\">Kleider</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Freizeit- & Hemdblusenkleider online kaufen | LuxeStyle CH",
+  "description": "Freizeit- & Hemdblusenkleider für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Gestricktes Kleid für den Alltag",
+  "Damenkleid für Alltag",
+  "Kleid für den Alltag",
+  "Bodycon Turtleneck-Sweater-Kleid in Weiss",
+  "Langarm Casual Kleid mit A-Linienrock",
+  "Sweatshirt-Kleid mit Leopardenmuster, Langarm und Reissverschluss",
+  "Polo-Shirtkleid mit A-Linie",
+  "Ärmelloses Casual V-Neck Leinenkleid",
+  "Off-Shoulder Hemdblusenkleid für Damen",
+  "Elegantes Casual-Kleid aus Baumwolle",
+  "Retro-Print Slim-Fit Freizeitkleid",
+  "Bequemes Casual-Kleid mit asymmetrischem Schnitt",
+  "Sommerliches Freizeitkleid mit Taschen",
+  "Ärmelloses Jeans-Minikleid im Hemd-Stil",
+  "Lässiges Langarm-Hemdblusenkleid für Damen",
+  "Ärmelloses A-Linien Hemdblusenkleid mit Taillengürtel",
+  "Kapuzen-Sweatshirt-Kleid mit Gürtel",
+  "Ärmelloses Casual A-Linien Maxikleid mit 3D-Effekt",
+  "Leinen-Baumwoll-Kleid mit Hemdkragen",
+  "Langärmliges Freizeitkleid mit Taschen",
+  "Elegantes Freizeitkleid für Damen",
+  "Elegantes ärmelloses Schnürkleid für Freizeit & Ferien",
+  "Ärmelloses Casual-Kleid mit Taschen",
+  "Freizeitkleid mit Rüschen",
+  "Ärmelloses Casual-Kleid aus Eisseiden-Crêpe",
+  "Zweiteiliges Sweater-Cape Kleid-Set",
+  "Ärmelloses Casual-Kleid mit Digitaldruck",
+  "Casual Damen-Midi-Kleid mit Rundhals",
+  "Ärmelloses Casual Denim-Kleid",
+  "Ausgeschnittenes Casual-Kleid mit Spaghettiträgern",
+  "Langes Freizeitkleid mit Schnürung und Blumenmuster",
+  "Popeline Hemdblusenkleid mit Gürtel",
+  "Baumwoll-Leinen Casual-Kleid mit Schleife",
+  "Elegantes Hemdblusenkleid mit Knopfleiste",
+  "Bedrucktes Casual Hemdblusenkleid für Damen",
+  "Retro Casual Kleid mit Fledermausärmeln",
+  "Casual V-Neck Kleid mit Digitaldruck",
+  "Langarm A-Linien Blusenkleid mit Schlitzkragen",
+  "Plissiertes Freizeitkleid mit Revers",
+  "Elegantes Plissee-Hemdkleid mit kurzen Ärmeln"
+ ],
+ "beleg_woerter": [
+  "casual (14×)",
+  "ärmelloses (12×)",
+  "freizeitkleid (10×)",
+  "casual-kleid (9×)",
+  "kleid (7×)",
+  "hemdblusenkleid (7×)",
+  "elegantes (5×)",
+  "a-linien (5×)",
+  "alltag (3×)",
+  "langarm (3×)",
+  "taschen (3×)",
+  "langarm-hemdblusenkleid (3×)",
+  "rundhals (3×)",
+  "bedrucktes (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "kleid (36×)",
+  "kleider (36×)",
+  "blusenkleid (14×)",
+  "shirt (2×)",
+  "jeanskleid (2×)",
+  "guertel (2×)",
+  "rock (1×)",
+  "menue-kern-0906 (1×)",
+  "gfeed-anstupsen-261006 (1×)",
+  "gfeed-nachpruefen-2909 (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (48×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  16.9,
+  38.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider",
+   "titel": "Kleider"
+  },
+  {
+   "handle": "damen-kleider-maxi",
+   "titel": "Maxikleider"
+  },
+  {
+   "handle": "damen-kleider-traeger",
+   "titel": "Trägerkleider & Neckholderkleider"
+  },
+  {
+   "handle": "damen-kleider-midi",
+   "titel": "Midikleider"
+  },
+  {
+   "handle": "damen-kleider-aline",
+   "titel": "A-Linien-Kleider"
+  },
+  {
+   "handle": "damen-kleider-blumen",
+   "titel": "Blumenkleider"
+  },
+  {
+   "handle": "damen-kleider-mini",
+   "titel": "Minikleider"
+  }
+ ],
+ "gruppe": "behandelt"
+}

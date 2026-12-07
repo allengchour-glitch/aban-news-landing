@@ -1,0 +1,104 @@
+{
+ "handle": "trinkflaschen-strohhalm-tee",
+ "titel": "Mit Strohhalm oder Teesieb",
+ "aktiv_gelesen": 22,
+ "produkte_gesamt_laut_shop": 22,
+ "beschreibung_alt_html": "<p>Mit Strohhalm oder Teesieb aus unserer Auswahl «Trinkflaschen &amp; Thermosflaschen».</p>",
+ "seo_alt": {
+  "title": "Mit Strohhalm oder Teesieb online kaufen | LuxeStyle CH",
+  "description": "Mit Strohhalm oder Teesieb online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Trinkflasche mit Strohhalm und Henkel",
+  "Trinkflasche mit Strohhalm und Tragegurt",
+  "Trinkflasche mit Strohhalm 720 ml",
+  "Edelstahl-Trinkflasche mit Teesieb",
+  "Trinkflasche mit Magnetgriff und Strohhalm",
+  "Doppelwandige Isolierflasche mit Teefilter",
+  "Grosse Isolierflasche mit Strohhalm und Henkel",
+  "Fuguang Trinkflasche mit Strohhalm",
+  "Grosse Trinkflasche mit Strohhalm für Sport & Fitness",
+  "Grosse Trinkflasche mit Strohhalm",
+  "Auto-Trinkflasche mit Strohhalm, 316er Edelstahl · 820 ml",
+  "Titan-Trinkflasche mit Strohhalm, 660 ml",
+  "Sportglasflasche mit Teesieb, 600ml · 580 ml",
+  "Isolierte Wasserflasche mit Strohhalm",
+  "Frucht-Infuser Wasserflasche 1000ml",
+  "Doppelwandige Teeflasche mit Sieb",
+  "Edelstahl-Trinkflasche 600 ml mit Strohhalm · 316er Stahl",
+  "Edelstahl-Wasserflasche mit Strohhalm",
+  "Grosskapazitäts-Wasserflasche mit Strohhalm",
+  "Trinkflasche mit Tee-Einsatz",
+  "Isolierte Trinkflasche mit Strohhalm",
+  "Edelstahl Trinkflasche mit Strohhalm – Selbst gestalten"
+ ],
+ "beleg_woerter": [
+  "strohhalm (16×)",
+  "trinkflasche (10×)",
+  "grosse (3×)",
+  "henkel (2×)",
+  "edelstahl-trinkflasche (2×)",
+  "teesieb (2×)",
+  "doppelwandige (2×)",
+  "isolierflasche (2×)",
+  "edelstahl (2×)",
+  "316er (2×)",
+  "wasserflasche (2×)",
+  "isolierte (2×)"
+ ],
+ "tags_haeufig": [
+  "flasche (22×)",
+  "haushalt (19×)",
+  "kueche (19×)",
+  "kochen (15×)",
+  "wohnen (4×)",
+  "geschenkidee (3×)",
+  "geschenkideen (3×)",
+  "geschenkwelt-unter30 (2×)",
+  "trend (2×)",
+  "video-hit (2×)",
+  "viral (2×)",
+  "masse-ergaenzt-1610 (1×)",
+  "grosskapazitaets (1×)",
+  "printful_personalized_product (1×)"
+ ],
+ "typen": [
+  "Küche & Bar (17×)",
+  "Haushalt & Wohnen (4×)",
+  "Tassen & Becher (1×)"
+ ],
+ "optionen": [
+  "Farbe (15×)",
+  "Inhalt (5×)",
+  "Modell (3×)",
+  "Ausführung (2×)",
+  "Material (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  93.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "sub-trinkflaschen",
+   "titel": "Trinkflaschen & Thermo"
+  },
+  {
+   "handle": "trinkflaschen-thermosflaschen",
+   "titel": "Trinkflaschen & Thermosflaschen"
+  },
+  {
+   "handle": "trinkflaschen-thermos",
+   "titel": "Thermos- & Isolierflaschen"
+  },
+  {
+   "handle": "trinkflaschen-sport",
+   "titel": "Sport & Outdoor"
+  },
+  {
+   "handle": "thermobecher-strohhalm",
+   "titel": "Becher mit Strohhalm"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

@@ -1,0 +1,115 @@
+{
+ "handle": "tier-futterautomaten-smart",
+ "titel": "Mit App oder Kamera",
+ "aktiv_gelesen": 25,
+ "produkte_gesamt_laut_shop": 25,
+ "beschreibung_alt_html": "<p>Mit App oder Kamera aus unserer Auswahl «Futterautomaten &amp; Futterspender».</p>",
+ "seo_alt": {
+  "title": "Mit App oder Kamera online kaufen | LuxeStyle CH",
+  "description": "Mit App oder Kamera online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Smarter Futterautomat mit Kamera",
+  "Intelligenter automatischer Katzen- und Hundefutterspender mit Kamera",
+  "Verstellbare Haustierkamera mit automatischer Futterstation",
+  "Intelligenter Haustierfütterer mit Kamera",
+  "Automatischer Futterspender WLAN",
+  "Intelligenter Futterautomat",
+  "Intelligenter Futterautomat für Haustiere",
+  "Automatischer Futterautomat mit WiFi für Haustiere",
+  "Intelligenter Futterautomat mit Keramiknapf",
+  "Intelligenter 6L Futterautomat für Haustiere",
+  "Futterautomat mit Kamera für Hunde und Katzen",
+  "Smarter Futterautomat mit Timer und App",
+  "Intelligenter Futterautomat mit Video",
+  "Smarter 2L Futterautomat für Haustiere",
+  "Smarter Katzenfutterautomat mit Bewegungssensor",
+  "Futterautomat mit Kamera für Katzen, 6L",
+  "Smarter Futterspender 3L für Haustiere",
+  "Automatischer WIFI Futternapf für Haustiere",
+  "Smart APP Automatischer Pet Futterautomat",
+  "Intelligente Tierfernfütterung mit HD-Kamera",
+  "Intelligenter Futtermatcher für Hunde und Katzen",
+  "Intelligenter Futtermanger für Haustiere",
+  "Intelligenter Futtermanger",
+  "Smarter 5L Futterautomat mit App-Steuerung",
+  "Smarte Futterbox mit automatischem Deckel"
+ ],
+ "beleg_woerter": [
+  "futterautomat (13×)",
+  "intelligenter (10×)",
+  "haustiere (7×)",
+  "smarter (6×)",
+  "automatischer (6×)",
+  "kamera (5×)",
+  "katzen (3×)",
+  "futterspender (2×)",
+  "wifi (2×)",
+  "hunde (2×)",
+  "app (2×)",
+  "futtermanger (2×)"
+ ],
+ "tags_haeufig": [
+  "haustier (25×)",
+  "hund (25×)",
+  "pet (25×)",
+  "anschluss-wlan (10×)",
+  "sub-futter (8×)",
+  "menue-kern-0906 (2×)",
+  "kamera (1×)",
+  "stecker-bereinigt-2510 (1×)",
+  "anschluss-bluetooth (1×)",
+  "tierfernfuetterung (1×)",
+  "sub-hund (1×)",
+  "sub-katze (1×)",
+  "menue-rueckhol-0907 (1×)",
+  "sub-tiertransport (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (25×)"
+ ],
+ "optionen": [
+  "Farbe (7×)",
+  "Ausführung (7×)",
+  "Modell (4×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  32.9,
+  129.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-futterautomaten",
+   "titel": "Futterautomaten & Futterspender"
+  },
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  },
+  {
+   "handle": "tier-halsbaender",
+   "titel": "Halsbänder"
+  },
+  {
+   "handle": "tier-naepfe-fuettern",
+   "titel": "Näpfe & Füttern"
+  },
+  {
+   "handle": "tier-leinen-kleidung",
+   "titel": "Leinen, Geschirre & Tierkleidung"
+  },
+  {
+   "handle": "tier-halsband-leine-sets",
+   "titel": "Halsband-, Geschirrsets & Leinen-Sets"
+  },
+  {
+   "handle": "tier-geschirre",
+   "titel": "Geschirre & Brustgurte"
+  },
+  {
+   "handle": "tier-katzenspielzeug",
+   "titel": "Katzenspielzeug"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

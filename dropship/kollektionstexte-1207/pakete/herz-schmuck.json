@@ -1,0 +1,130 @@
+{
+ "handle": "herz-schmuck",
+ "titel": "Herz-Schmuck",
+ "aktiv_gelesen": 45,
+ "produkte_gesamt_laut_shop": 158,
+ "beschreibung_alt_html": "<p>Schmuck mit Herz: Ketten, Armbänder, Ringe und Ohrringe, zum Beispiel als Geschenk zum Valentinstag.</p>\n<!-- ls-verwandt --><p class=\"ls-verwandt-eltern\">Zur Übersicht: <a href=\"/collections/schmuck-motiv-gruppe\">Motive</a></p><!-- /ls-verwandt -->",
+ "seo_alt": {
+  "title": "Herz-Schmuck online kaufen | LuxeStyle CH",
+  "description": "Herz-Schmuck online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Herz-Bär Seidenanhänger",
+  "Cupid Herz Engel Flügel Halskette mit Zirkonia",
+  "Herzfotoanhänger",
+  "Herzanhänger Kette",
+  "Herzfoto-Armband mit Geburtsstein",
+  "Verstellbarer Ring mit Zirkonia-Herz",
+  "Herz-Anhänger-Halskette mit handgemachter Kette",
+  "Herzanhänger-Halskette aus Edelstahl",
+  "Halskette Herzform mit mehreren Anhängern",
+  "Herzförmige Halskette mit mehreren Anhängern",
+  "Herzförmige Rot-Agate-Brosche",
+  "Edelstahl-Herzschmuckarmband",
+  "Personalisiertes Herz-Armband für Damen",
+  "Geflochtenes Herz-Armband mit bunten Steinen",
+  "Kupferarmband mit Herz für Damen",
+  "Herzförmiges Armband mit Rain Flower Steinperlen",
+  "Doppellagiges Armband mit Herzanhänger",
+  "Herzarmband mit Strass und Emaille",
+  "Herz-Quasten-Armband",
+  "Kupferarmband mit Zirkonia-Herzblumen-Schmetterling",
+  "Vergoldetes Herzarmband für Damen",
+  "Armband mit Erdbeerquarz-Herzen",
+  "Sonnenblumen-Herz-Sutra Armreif (offen)",
+  "Champagner-Gold Armband mit grünem Herz",
+  "Herz-Armband aus synthetischem Opal",
+  "Herzarmband mit Zirkonia-Steinen",
+  "Armband «Hohles Herz» mit Zirkonia · Gravur für die Herzensschwester",
+  "Herzring mit Moissanit und Zirkonia",
+  "Hao Stone Herzring für Damen",
+  "Titan-Armband mit unregelmässigem Herz-Design",
+  "Ombre Herz-Armband mit Silber-Akzenten",
+  "Elegantes Zirkonia-Armband mit Herz-Design",
+  "Zirkon Blumen-Herz Armband für Damen",
+  "Handgemachtes Lederarmband mit Herz- und Geometrie-Elementen",
+  "Armband Naturstein, handgemacht, Herz & Geometrie",
+  "Magnetisches Kupferarmband mit Herz-Design",
+  "Kupfer-Armreif mit Herz & Magnetverschluss",
+  "Kupfer Zirkon Herz Unendlichkeits Armband",
+  "Charity Armband mit Zirkonia, Herz & Kette",
+  "Herzförmiges Armband aus Titanstahl mit Strasssteinen"
+ ],
+ "beleg_woerter": [
+  "armband (12×)",
+  "herz (8×)",
+  "zirkonia (4×)",
+  "herz-armband (4×)",
+  "halskette (3×)",
+  "kette (3×)",
+  "kupferarmband (3×)",
+  "herzarmband (3×)",
+  "herz-design (3×)",
+  "zirkon (3×)"
+ ],
+ "tags_haeufig": [
+  "geschenk (42×)",
+  "schmuck (42×)",
+  "damen (41×)",
+  "armband (9×)",
+  "kette (5×)",
+  "ketten (5×)",
+  "geschenkidee (5×)",
+  "geschenkideen (5×)",
+  "geschenkwelt-unter30 (5×)",
+  "anhaenger (4×)",
+  "look-glamour (4×)",
+  "start-geprueft-0512 (4×)",
+  "trend (3×)",
+  "video-hit (3×)"
+ ],
+ "typen": [
+  "Schmuck (45×)"
+ ],
+ "optionen": [
+  "Farbe (16×)",
+  "Modell (8×)",
+  "Ausführung (4×)",
+  "Grösse (3×)",
+  "Menge (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  15.9,
+  33.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "herz-schmuck-armbaender",
+   "titel": "Herz-Armbänder & -Armreifen"
+  },
+  {
+   "handle": "herz-schmuck-zirkonia",
+   "titel": "Herz mit Zirkonia & Strass"
+  },
+  {
+   "handle": "herz-schmuck-ketten",
+   "titel": "Herz-Ketten & Anhänger"
+  },
+  {
+   "handle": "herz-schmuck-ringe",
+   "titel": "Herz-Ringe"
+  },
+  {
+   "handle": "herz-schmuck-stahl",
+   "titel": "Herz aus Edelstahl & Titan"
+  },
+  {
+   "handle": "schmuck",
+   "titel": "Schmuck"
+  },
+  {
+   "handle": "schmuck-motiv-gruppe",
+   "titel": "Schmuck nach Motiv"
+  },
+  {
+   "handle": "schmuck-stil-gruppe",
+   "titel": "Schmuck nach Stil"
+  }
+ ],
+ "gruppe": "behandelt"
+}

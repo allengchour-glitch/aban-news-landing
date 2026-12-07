@@ -1,0 +1,132 @@
+{
+ "handle": "damen-jeans-weit",
+ "titel": "Weite Jeans & Wide Leg",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 64,
+ "beschreibung_alt_html": "<p>Weite Jeans &amp; Wide Leg aus unserer Auswahl «Jeans» für Damen.</p>",
+ "seo_alt": {
+  "title": "Weite Jeans & Wide Leg online kaufen | LuxeStyle CH",
+  "description": "Weite Jeans & Wide Leg für Damen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Street-Style Loose Straight-Leg Jeans",
+  "Loose-fit Fransen-Jeans für Damen",
+  "High-Waist Jeans mit weitem Bein & Print",
+  "Retro Loose-Fit Wide-Leg Denim Jeans für Damen",
+  "Denim Hose mit weitem Bein",
+  "Wideside Denim Jeans Unisex",
+  "Bedruckte Denim-Hose mit weitem Bein",
+  "Weit geschnittene High-Waist Jeans",
+  "Retro Tie-Dye Jeans mit weitem Bein",
+  "Jeans mit Blumenstickerei und weitem Bein",
+  "Patchwork Wide-leg Jeans im Vintage-Look",
+  "High-Waist Wide-Leg Jeans für Damen",
+  "Vintage Wide-Leg Jeans für grosse Grössen",
+  "Weite Damen-Jeans mit Rüschensaum",
+  "Loose Fit Cropped Jeans im Korean Style",
+  "Blaue Damen-Jeans, gerader weiter Schnitt, Vintage-Look",
+  "Loose-Fit High-Waist Jeans",
+  "Retro-Bootcut-Hosen mit weiten Beinen aus hochwertiger Denim",
+  "Stretch-Jeans, cropped, mittlere Weite",
+  "Bequeme, weiter Jeans",
+  "Tief sitzende Weitbein-Jeans, leicht ausgestellt, nicht eng",
+  "Lockere Weitbein-Jeans",
+  "Weite Jeans für Damen",
+  "Elegante, weite Jeans",
+  "Hochtaillierte Weitbeine Damen Jeans mit Spitzenpaneelen",
+  "Weite Damen-Jeans",
+  "Stretch-Jeans mit weiter Passform",
+  "Gerade geschnittene, loose Jeans",
+  "Weite Damenjeans mit Stickerei",
+  "Weite Damenjeans, gerades Bein",
+  "Weite Jeans in Hellblau",
+  "Retro Pfirsichform Nostalgische Weitbein-Jeans Damen",
+  "Weite Damenjeans in Uni-Farben",
+  "Damen Flared Wide-Leg Jeans",
+  "Sterndruck-Weitenbein-Jeans, hochtailliert",
+  "Weite Denim Jeans mit Rohschnitt",
+  "Retro Star-Print Jeans mit weitem Bein",
+  "High-Waist Jeans mit weitem Bein",
+  "Figurformende Stretchy Jeans mit weitem Bein",
+  "Retro Cropped Wide Leg Jeans"
+ ],
+ "beleg_woerter": [
+  "jeans (42×)",
+  "bein (13×)",
+  "wide-leg (13×)",
+  "weitem (12×)",
+  "high-waist (11×)",
+  "weite (11×)",
+  "loose-fit (10×)",
+  "denim (8×)",
+  "retro (8×)",
+  "loose (5×)",
+  "vintage (4×)",
+  "cropped (4×)",
+  "straight-leg (3×)",
+  "damen-jeans (3×)",
+  "weiter (3×)",
+  "weitbein-jeans (3×)",
+  "damenjeans (3×)"
+ ],
+ "tags_haeufig": [
+  "damen (60×)",
+  "mode (60×)",
+  "titel-englisch-uebersetzen (2×)",
+  "groessen (1×)",
+  "rueschensaum (1×)",
+  "buero (1×)",
+  "hose (1×)",
+  "hosen (1×)",
+  "perlen (1×)",
+  "schmuck (1×)",
+  "gfeed-anstupsen-261018 (1×)"
+ ],
+ "typen": [
+  "Damenmode (60×)"
+ ],
+ "optionen": [
+  "Grösse (60×)",
+  "Farbe (28×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  19.9,
+  61.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "jeans-denim",
+   "titel": "Jeans & Denim"
+  },
+  {
+   "handle": "damen-jeans",
+   "titel": "Jeans"
+  },
+  {
+   "handle": "herren-jeans",
+   "titel": "Herren-Jeans"
+  },
+  {
+   "handle": "damen-hosen-weit",
+   "titel": "Weite Hosen & Culottes"
+  },
+  {
+   "handle": "damen-kleider-jeans",
+   "titel": "Jeanskleider & Denimkleider"
+  },
+  {
+   "handle": "damen-jeans-gerade",
+   "titel": "Straight-Leg-Jeans"
+  },
+  {
+   "handle": "herren-jacken-jeans",
+   "titel": "Jeansjacken"
+  },
+  {
+   "handle": "damen-jeans-highwaist",
+   "titel": "High-Waist-Jeans"
+  }
+ ],
+ "gruppe": "kontrolle"
+}

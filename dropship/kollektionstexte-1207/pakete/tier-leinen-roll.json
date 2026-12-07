@@ -1,0 +1,130 @@
+{
+ "handle": "tier-leinen-roll",
+ "titel": "Roll- & ausziehbare Leinen",
+ "aktiv_gelesen": 60,
+ "produkte_gesamt_laut_shop": 92,
+ "beschreibung_alt_html": "<p>Roll- &amp; ausziehbare Leinen aus unserer Auswahl «Hundeleinen &amp; Katzenleinen».</p>",
+ "seo_alt": {
+  "title": "Roll- & ausziehbare Leinen online kaufen | LuxeStyle CH",
+  "description": "Roll- & ausziehbare Leinen online kaufen. Lieferung in die Schweiz, Gratis-Versand ab CHF 50 nach Rabatt."
+ },
+ "mitglieder_titel": [
+  "Automatischer ausziehbarer Hundeleine mit Knochenprint",
+  "Retractable Hundeleine mit LED-Leuchte",
+  "Hundeleine mit automatischem Rückzug",
+  "Automatische Teleskop-Hundeleine",
+  "Hundeleine Okinawa, elastisch und ausziehbar",
+  "Automatisches Hunde-Rollseil mit Licht",
+  "Hundeleine mit Licht und automatischem Zug",
+  "Automatisches Hunde-Rollseil",
+  "Automatische, einziehbare Leine (3m)",
+  "Automatisches Hunde-Rollseil mit Abfallbeutelspender",
+  "Autom. einziehbare Leine für Hunde & Katzen",
+  "Automatisches Teleskop-Hundeleine",
+  "Automatische Hundeleine mit Rückzugsfunktion",
+  "5M Roll-Leine für Hunde bis 40kg",
+  "Automatisches, einziehbares Hundeseil",
+  "Automatische LED-Hundeleine für Nachtsicherheit",
+  "Automatisches Teleskop-Zugseil – 5 m, 40 kg Tragkraft",
+  "Automatisches LED-Hundeseil, ausziehbar",
+  "Roll-Leine mit Licht für Hunde",
+  "2-farbige, automatische Roll-Hundeleine",
+  "Pure Color reissfeste, einziehbare Hundeleine",
+  "Automatisches, reflektierendes Hunde-Rollseil",
+  "Flexi FUN Haustier-Rollleine 5m",
+  "Hundeleine automatisch ausziehbar – Sport Edition",
+  "Automatische Teleskop-Hundeleine, 3m",
+  "Automatisches 2m Hunde-Rollseil",
+  "Hunde-Rollleine mit Nachtlicht",
+  "Automatische Roll-Leine für Hunde und Katzen",
+  "UFO 2 AIR Hundeleine, einziehbar",
+  "Automatisches Haustier-Rollseil mit Licht & Beutel",
+  "Hundeleine Teleskop Doppelfarbig",
+  "Roll-Leine für Hunde",
+  "Roll-Leine mit Licht und Beutelspender",
+  "Strassbesetzte, automatische Rollleine",
+  "Automatisches Einziehbares Haustier-Leinenset",
+  "Hundeleine mit Licht, automatisch einziehbar",
+  "Reflektierende, ausziehbare Hundeleine",
+  "Multifunktionale LED-Rollleine für kleine Hunde & Katzen",
+  "Automatische Roll-Leine für Hunde, Orange",
+  "Automatisches, einziehbares Haustier-Seil"
+ ],
+ "beleg_woerter": [
+  "hundeleine (19×)",
+  "automatisches (14×)",
+  "automatische (13×)",
+  "licht (9×)",
+  "hunde (9×)",
+  "ausziehbar (7×)",
+  "einziehbare (7×)",
+  "roll-leine (6×)",
+  "hunde-rollseil (5×)",
+  "leine (5×)",
+  "einziehbares (5×)",
+  "automatisch (4×)",
+  "teleskop-hundeleine (3×)",
+  "katzen (3×)",
+  "roll-hundeleine (3×)",
+  "hunde-rollleine (3×)",
+  "einziehbar (3×)",
+  "reflektierende (3×)",
+  "ausziehbare (3×)"
+ ],
+ "tags_haeufig": [
+  "haustier (60×)",
+  "hund (60×)",
+  "pet (60×)",
+  "menue-kern-0906 (1×)",
+  "lampe (1×)"
+ ],
+ "typen": [
+  "Haustierbedarf (60×)"
+ ],
+ "optionen": [
+  "Farbe (53×)",
+  "Grösse (14×)",
+  "Länge (5×)",
+  "Modell (4×)",
+  "Ausführung (1×)"
+ ],
+ "preis_min_max_chf_nur_zur_einordnung": [
+  18.9,
+  53.9
+ ],
+ "verwandte_kollektionen": [
+  {
+   "handle": "tier-leinen",
+   "titel": "Hundeleinen & Katzenleinen"
+  },
+  {
+   "handle": "tier-leinen-kleidung",
+   "titel": "Leinen, Geschirre & Tierkleidung"
+  },
+  {
+   "handle": "tier-leinen-reflektierend",
+   "titel": "Reflektierende & Leucht-Leinen"
+  },
+  {
+   "handle": "tier-leinen-leder",
+   "titel": "Lederleinen"
+  },
+  {
+   "handle": "tier-leinen-doppel",
+   "titel": "Doppelleinen"
+  },
+  {
+   "handle": "tier-halsbaender",
+   "titel": "Halsbänder"
+  },
+  {
+   "handle": "tier-naepfe-fuettern",
+   "titel": "Näpfe & Füttern"
+  },
+  {
+   "handle": "tier-halsband-leine-sets",
+   "titel": "Halsband-, Geschirrsets & Leinen-Sets"
+  }
+ ],
+ "gruppe": "kontrolle"
+}
