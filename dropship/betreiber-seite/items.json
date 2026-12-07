@@ -81,12 +81,11 @@
      "art": "klick",
      "warum": "Kleine Einstellungen, die den Kauf einfacher machen.",
      "schritte": [
-      "Shopify-App → Menü (☰) → «Einstellungen» → «Checkout» (Abschnitt «Shop-Einstellungen»), dann auf der Seite nach unten: Abschnitt **«Marketing-Opt-in»** → «E-Mail» → «Von dir ausgewählte Regionen» wählen und **keine** Region auswählen (dann ist das Häkchen nie vorausgewählt).",
-      "Weiter unten Abschnitt **«Trinkgeld»**: «Trinkgeldoptionen beim Checkout anzeigen» **abwählen**. Dann oben «Speichern» oder ✓.",
-      "Einstellungen → Zahlungen → Shopify Payments → «Verwalten» → «Weitere Aktionen» → «Zahlungsmethoden verwalten»: «USDC» ausschalten (fehlt der Eintrag: nichts tun). Zum Schluss Screenshot der Seite «Checkout» an die Sitzung.",
-      "Screenshot der Seite «Kasse» an die Sitzung schicken."
+      "Einstellungen → «Checkout» → nach unten zu **«Marketing-Opt-in»**: bei «E-Mail» die Karte «Kontrollkästchen in bestimmten Regionen vorauswählen» (steht auf «Schweiz und Liechtenstein») antippen und beide Regionen **abwählen**, sodass keine übrig bleibt (dann ist das Häkchen nie vorausgewählt).",
+      "Oben in der Leiste «Nicht gespeicherte Änderungen» auf **«Speichern»** tippen (damit gilt auch dein «Trinkgeld abgewählt»). Die Leiste muss danach verschwinden.",
+      "USDC steht schon auf «Deaktiviert» ✓. Zum Schluss Screenshot der Seite «Checkout» (Abschnitte «Trinkgeld» und «Marketing-Opt-in») an die Sitzung."
      ],
-     "danach": "Die Sitzung liest den Screenshot und prüft, dass keine Zahlart verloren ging."
+     "danach": "Geprüft 07.12. 20:25 UTC: Apple Pay, Google Pay, Shop Pay und PayPal sind noch da, USDC ist «Deaktiviert». Offen: Speichern und die Vorauswahl. Die Sitzung liest den neuen Screenshot."
     }
    ]
   },

@@ -1,6 +1,6 @@
-# SEO-Voll-Audit · 06.12.2026 20:16 UTC
+# SEO-Voll-Audit · 07.12.2026 20:22 UTC
 
-Aktive Produkte im Onlineshop: **58270** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **59001** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
@@ -10,7 +10,7 @@ Aktive Produkte im Onlineshop: **58270** · Prüfungen wie Semrush Site Audit, l
 | meta_leer | 0 |  |
 | titel_lang | 0 |  |
 | meta_lang | 0 |  |
-| text_duenn | 49 | eliza-circle-frosch-halskrause-fur-hunde-004288, hopfenfilter-aus-edelstahl-9f9627, manueller-eisraspler-fur-zuhause-621600, kuhlbeutel-fur-rotwein-631000 |
+| text_duenn | 44 | manueller-eisraspler-fur-zuhause-621600, stilvoller-tragbarer-zigarrenaschenbecher-au-618100, retro-zigarettenetui-metall-kartenhalter-616900, shisha-kopf-zubehor-612000 |
 | alt_leer | 0 |  |
 
 ## Grösste Titel-Gruppen
