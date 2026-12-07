@@ -1029,8 +1029,8 @@
 #ohne-treffer 2026-12-07 search:confetti cannon party popper
 #ohne-treffer 2026-12-07 search:disco ball light party
 #ohne-treffer 2026-12-07 search:party tableware set gold
-search:champagne flutes glass set
-search:glitter hair accessories party
+#ohne-treffer 2026-12-07 search:champagne flutes glass set
+#ohne-treffer 2026-12-07 search:glitter hair accessories party
 search:photo booth props party
 search:led balloon lights
 search:sequin cocktail dress women

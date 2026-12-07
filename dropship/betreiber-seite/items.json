@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 20:04 UTC",
+ "stand": "07.12.2026 20:25 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "titel": "Danach (zusammen etwa 12 Minuten)",
+   "titel": "Danach (zusammen etwa 8 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
     {
@@ -41,25 +41,6 @@
       "Grünen Knopf «Merge pull request», dann «Confirm merge». Die roten «Workers Builds» sind egal."
      ],
      "danach": "Die Sitzung prüft, dass der Merge durch ist und auf main keine Bankdaten mehr stehen."
-    },
-    {
-     "id": "judgeme_anfrage_nach_lieferung",
-     "titel": "Judge.me: Bewertungsanfrage nach Lieferung",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "Nur 2 echte Bewertungen bei 36 Käufern. Mehr Bewertungen heissen mehr Vertrauen.",
-     "schritte": [
-      "Judge.me öffnen (bei dir deutsch): «Bewertungen» → Bereich für Bewertungsanfragen → Reiter «Gesendet» (englisch: Reviews → Review requests → Sent). Steht dort schon etwas, nichts ändern.",
-      "Nur wenn «Gesendet» leer ist: «Einstellungen» → Zeitplan der Anfragen (englisch: Request scheduling → Timing) → «Inlandsbestellungen» → Anfragen einschalten, Auslöser «Erfüllt», 21 Tage, «Speichern». Findest du eine Stelle nicht: Screenshot der Seite an die Sitzung, ich nenne dir den genauen Namen.",
-      "Der Sitzung kurz sagen, was du gesehen oder umgestellt hast."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Judge.me Anfragen: Reiter «Gesendet» hat ... Einträge, erste am ..."
-      }
-     ],
-     "danach": "Datum in dropship/_judgeme_anfrage_an.txt, echte_bewertungen_wache.py zeigt faellig_nach_anfrage über 0."
     },
     {
      "id": "ntfy_abo",
@@ -143,7 +124,6 @@
      "art": "info",
      "warum": "Nichts davon eilt. Die Sitzung holt jeweils einen Punkt nach oben, wenn er dran ist. Alle Schritte stehen in `dropship/BETREIBER-ANLEITUNG-0612.md`.",
      "liste": [
-      "**Etsy-Rechnung** CHF 1.26 bezahlen (Frist 22.12.)",
       "**Trustpilot:** Land auf «Switzerland» stellen und neue Einladungs-Adresse erzeugen (7 Min.)",
       "**Stunden-Routine** wieder einschalten (claude.ai → Routinen, 2 Min.)",
       "**Kaufmessung:** eigenes Pixel einfügen (10 Min.)",

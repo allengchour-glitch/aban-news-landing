@@ -514,7 +514,9 @@ Platz 3 ist leer.
 _Danach prüfe ich:_ Die Sitzung liest templates/index.json über die Admin-API zurück (9 Handles, alle ACTIVE) und prüft per WebFetch, dass die Reihe 'Trends entdecken' 9 Karten inklusive Uhr zeigt.
 
 
-### Judge.me: Bewertungsanfrage nach Lieferung einschalten _(ca. 3 Min.)_
+### Judge.me: Bewertungsanfrage nach Lieferung einschalten — ✅ ERLEDIGT 07.12.2026 (die Anfragen liefen schon)
+
+**Stand 07.12.2026 (Betreiber-Screenshot der Judge.me-Übersicht, deutsche Oberfläche):** «Gesendet» 27 (+575 % ggü. Vorperiode; 27 mit gelieferten, 0 mit nicht gelieferten E-Mails), «Ausstehend» 9 (0 wartet auf Planung, 9 geplant), «Nicht gesendet» 3 (3 übersprungen, 0 fehlgeschlagen). Es war nichts umzustellen; die Antwortquote ist klein (2 echte Bewertungen bei 27+ Anfragen). `dropship/_judgeme_anfrage_an.txt` trägt ein Schätzdatum (untere Schranke), damit die Ampel «ECHTE BEWERTUNGEN» nicht mehr «noch nicht bestätigt» meldet. Die Schritte darunter bleiben als Nachschlagewerk (Menü bei ihm deutsch: «Bewertungen», «Analysen», «Einstellungen», «Ressourcen»).
 
 Nur 2 echte Bewertungen von 36 Käufern.
 
