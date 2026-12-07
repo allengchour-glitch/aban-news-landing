@@ -222,7 +222,7 @@ def tempo(verlauf, gesamt, ohne, heute, ziel_prozent=ZIEL_PROZENT, ziel_datum=ZI
     → {'status': erreicht | im_plan | zu_langsam | kein_fortschritt | zu_kurz,
        'pro_tag': Uhren ohne Block, die je Tag wegfallen (positiv = besser); None bei 'zu_kurz',
        'noetig_pro_tag': max(0, ohne − Ziel) / Resttage; 0.0 bei 'erreicht' (Gleichstand mit dem Ziel zählt als erreicht); None, wenn das Ziel-Datum heute oder vorbei ist,
-       'prognose': date, an dem das Ziel bei gleichem Tempo erreicht wird (None ohne Fortschritt oder bei 'erreicht'),
+       'prognose': Datum 'JJJJ-MM-TT' (String wie die Eingaben, JSON-tauglich), an dem das Ziel bei gleichem Tempo erreicht wird (None ohne Fortschritt oder bei 'erreicht'),
        'text': eine Zeile «Tempo: …»}   (Warnzeile mit ⚠️ und Hinweis: tempo_zeile)"""
     d_heute, d_ziel = _tag(heute), _tag(ziel_datum)
     if d_heute is None or d_ziel is None:
@@ -273,7 +273,7 @@ def tempo(verlauf, gesamt, ohne, heute, ziel_prozent=ZIEL_PROZENT, ziel_datum=ZI
     else:
         text = (f"Tempo: {_vz(pro_tag)}/Tag (nötig −{_zahl(noetig)}/Tag) → Ziel {zp} % voraussichtlich am {_dm(prognose, d_heute)}"
                 f" — {'IM PLAN' if status == 'im_plan' else 'ZU LANGSAM'}")
-    return {"status": status, "pro_tag": pro_tag, "noetig_pro_tag": noetig, "prognose": prognose, "text": text}
+    return {"status": status, "pro_tag": pro_tag, "noetig_pro_tag": noetig, "prognose": prognose.isoformat() if prognose else None, "text": text}
 
 
 def tempo_zeile(t):
@@ -448,14 +448,14 @@ def selbsttest():
     V6 = [("2026-12-06", 1000, 720)]                     # Messpunkt vom 06.12.: 720 ohne Block
     print("Tempo (rein):")
     t = T(V6, 680, "2026-12-10")
-    ok(t["status"] == "im_plan" and t["pro_tag"] == 10.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == D(2026, 12, 18),
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 10.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == "2026-12-18",
        f"tempo (a) im Plan: 40 Uhren in 4 Tagen = 10/Tag, nötig 80 in 10 Tagen = 8/Tag, Ziel am 18.12. ({t['status']}, {t['pro_tag']}, {t['noetig_pro_tag']}, {t['prognose']})")
     ok(t["text"] == "Tempo: −10/Tag (nötig −8/Tag) → Ziel 60 % voraussichtlich am 18.12. — IM PLAN", "tempo (a) Text: " + t["text"])
     t = T(V6, 685, "2026-12-10")
-    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.75 and t["noetig_pro_tag"] == 8.5 and t["prognose"] == D(2026, 12, 20),
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.75 and t["noetig_pro_tag"] == 8.5 and t["prognose"] == "2026-12-20",
        f"tempo (a2) im Plan, Prognose rundet AUF (85 / 8.75 = 9.7 Tage → 10): {t['prognose']}")
     t = T(V6, 700, "2026-12-10")
-    ok(t["status"] == "zu_langsam" and t["pro_tag"] == 5.0 and t["noetig_pro_tag"] == 10.0 and t["prognose"] == D(2026, 12, 30) and t["prognose"] > D(2026, 12, 20),
+    ok(t["status"] == "zu_langsam" and t["pro_tag"] == 5.0 and t["noetig_pro_tag"] == 10.0 and t["prognose"] == "2026-12-30" and t["prognose"] > "2026-12-20",
        f"tempo (b) zu langsam: 5/Tag statt 10/Tag, Prognose 30.12. liegt nach dem Ziel-Datum ({t['status']}, {t['prognose']})")
     ok(t["text"] == "Tempo: −5/Tag (nötig −10/Tag) → Ziel 60 % voraussichtlich am 30.12. — ZU LANGSAM", "tempo (b) Text: " + t["text"])
     t = T(V6, 730, "2026-12-10")
@@ -490,10 +490,10 @@ def selbsttest():
     t = T(V6, 650, "2026-12-20")
     ok(t["status"] == "zu_langsam" and "Ziel verfehlt" in t["text"], "tempo (g) am Ziel-Tag selbst und nicht erreicht: keine Division durch 0 Resttage, «Ziel verfehlt»")
     t = T([("2026-12-17", 1000, 700)], 650, "2026-12-21")
-    ok(t["status"] == "zu_langsam" and t["prognose"] == D(2026, 12, 25) and t["text"].endswith("— Ziel verfehlt · bei gleichem Tempo am 25.12."), "tempo (g) mit Tempo: «… bei gleichem Tempo am 25.12.»: " + t["text"])
+    ok(t["status"] == "zu_langsam" and t["prognose"] == "2026-12-25" and t["text"].endswith("— Ziel verfehlt · bei gleichem Tempo am 25.12."), "tempo (g) mit Tempo: «… bei gleichem Tempo am 25.12.»: " + t["text"])
     ok(T([], 650, "2026-12-21")["status"] == "zu_langsam", "tempo (g) Ziel verfehlt gilt auch ohne Verlauf (nicht «zu kurz»)")
     t = T([("2026-12-05", 1000, 720)], 680, "2026-12-10")
-    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == D(2026, 12, 20),
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == "2026-12-20",
        f"tempo (h) Randfall: Tempo genau gleich dem nötigen (8/Tag) → im Plan, Ziel am Ziel-Tag ({t['status']})")
     t = T([("2026-12-05", 1000, 719)], 680, "2026-12-10")
     ok(t["status"] == "zu_langsam" and abs(t["pro_tag"] - 7.8) < 1e-9, f"tempo (h) Gegenprobe: 7.8/Tag statt 8/Tag → zu langsam ({t['status']})")
@@ -505,6 +505,7 @@ def selbsttest():
     v = list(V6)
     T(v, 680, "2026-12-10")
     ok(v == V6, "tempo ändert seine Eingabe nicht")
+    ok(all(json.loads(json.dumps(x)) == x for x in (T(V6, 680, "2026-12-10"), T([], 700, "2026-12-10"), T([], 590, "2026-12-10"))), "tempo-Ergebnis ist JSON-tauglich (prognose als Datums-String)")
     try:
         tempo([], 1000, 700, "kein-datum")
         ok(False, "tempo: unlesbares Datum muss ValueError werfen")

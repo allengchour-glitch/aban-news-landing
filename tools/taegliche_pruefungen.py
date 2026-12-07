@@ -6,17 +6,21 @@ WARUM: Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst 
 (Article-JSON-LD, Datenschutz-Kontaktsatz, Puppen/Kinderkanäle, Importer-Preisspanne, Uhren-Datenblatt) — keiner stand in einer Startliste
 («wer startet DICH?», Lehre 19.08.). Dieser Lauf startet sie, wertet nur Exit-Code und Schlusszeile aus und druckt EINE Zeile je Prüfung.
 Er schreibt nichts in den Shop (jede Prüfung ist ein Lesemodus; der Selbsttest prüft, dass der Befehl den Lesemodus nennt und das Werkzeug existiert).
-Einzige Schreibstelle: WEARABLE-BILDER legt neue Handles als Zeilen in dropship/_bild_heilversprechen_wearable.txt ab (Repo-Datei, DRY-Modus des Werkzeugs);
-dafür bekommt jede Prüfung eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_* aus dem Aufseher fliegen raus, sonst schriebe ein vergessener Schalter).
+Einzige Schreibstellen (beide Repo-Dateien, nie der Shop): WEARABLE-BILDER legt neue Handles als Zeilen in dropship/_bild_heilversprechen_wearable.txt ab
+(DRY-Modus des Werkzeugs); UHREN-DATENBLATT schreibt EINE Tageszeile in dropship/_uhren_datenblatt_verlauf.tsv — nur weil dieser Lauf der Prüfung
+VERLAUF_SCHREIBEN=1 mitgibt (`UMGEBUNG`), ein Handaufruf von uhren_specs_vorn.py schreibt nichts.
+Jede Prüfung bekommt eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_* aus dem Aufseher fliegen raus, sonst schriebe ein vergessener Schalter).
 
   python3 tools/taegliche_pruefungen.py              alle Prüfungen (≈ 1 min); Exit 1, wenn eine Zeile mit ⚠️ beginnt
   python3 tools/taegliche_pruefungen.py --selbsttest Gegenprobe (kein Netz, schreibt nichts)
+  python3 tools/taegliche_pruefungen.py --mutation   Mutationsprobe des Selbsttests (Kopien an einem anderen Pfad, kein Netz, schreibt nichts)
 
 Auswertungsarten (Spalte «art»):
   exit     Exit 0 = ok, alles andere ⚠️
   puppen   Exit 0 = ok, 1 = «nur die Kollektion hinkt» (ok, Smart-Kollektionen brauchen Minuten), 2 = ⚠️
   zeile    die Ausgabe trägt «<NAME>: ok» und weder ⚠️ noch «unklar»
-  info     nur eine Kennzahl (Uhren-Datenblatt), ⚠️ nur bei Exit ≠ 0
+  info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 ODER wenn die Ausgabe eine Zeile mit «⚠️ TEMPO» trägt (uhren_specs_vorn.py: zu langsam,
+           kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
@@ -38,7 +42,8 @@ PRUEFUNGEN = [
     # DRY ist der Standard des Werkzeugs; es schreibt nur Ledgerzeilen. Ein Treffer bleibt ⚠️, bis er gesichtet und per SCHARF/von Hand erledigt ist.
     ("WEARABLE-BILDER", ["python3", "automation/bild_heilversprechen.py"], "heil", "bild_heilversprechen.py"),
 ]
-UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"}}
+UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"},
+            "UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}   # nur dieser Lauf schreibt die Tageszeile des Uhren-Verlaufs; ein Handaufruf von --fortschritt schreibt nichts
 ZEIT = 300  # Sekunden je Prüfung
 ZEIT_JE = {"WEARABLE-BILDER": 600}  # Tesseract liest je neuem Handle bis zu mehrere Bilder
 SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP")  # + alles mit Präfix HEIL_
@@ -77,8 +82,13 @@ def bewerte(name, art, rc, out):
     if art == "info":
         if rc != 0:
             return False, letzte_zeile(out)
-        erste = [z.strip() for z in (out or "").splitlines() if z.strip()]
-        return True, (erste[0] if erste else "(keine Ausgabe)")[:200]
+        zeilen = [z.strip() for z in (out or "").splitlines() if z.strip()]
+        erste = (zeilen[0] if zeilen else "(keine Ausgabe)")[:200]
+        warn = [z for z in zeilen if "⚠️ TEMPO" in z]       # Tempo-Wächter (automation/uhren_specs_vorn.py): zu langsam / kein Fortschritt / Ziel verfehlt
+        if warn:
+            return False, erste + " · " + warn[0][:260]
+        tempo = [z for z in zeilen if z.startswith("Tempo:")]
+        return True, erste + (" · " + tempo[0][:200] if tempo else "")
     if art == "heil":
         fertig = [z.strip() for z in (out or "").splitlines() if z.strip().startswith("FERTIG:")]
         if rc != 0:
@@ -119,6 +129,15 @@ def lauf():
         schlecht += 0 if ok else 1
     print(f"TÄGLICHE PRÜFUNGEN: {len(PRUEFUNGEN) - schlecht} von {len(PRUEFUNGEN)} in Ordnung")
     return 1 if schlecht else 0
+
+
+def _lade_uhren_modul():
+    """Lädt automation/uhren_specs_vorn.py als Modul (nur Definitionen, kein Netz, keine Datei) für die Kreuzprobe im Selbsttest."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("uhren_specs_vorn_kreuzprobe", os.path.join(REPO, "automation", "uhren_specs_vorn.py"))
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul
 
 
 def selbsttest():
@@ -179,6 +198,38 @@ def selbsttest():
             else:
                 os.environ[k] = v
     gleich("Startweg: Probe-Prozess sieht kein SCHARF/HEIL_HANDLES, aber HEIL_KANDIDATEN", (rc, out.strip()), (0, "- - wearable"))
+    # Uhren-Datenblatt-Tempo (07.12.2026, Folgeaufgabe 3): «⚠️ TEMPO» in der Ausgabe macht aus ✅ ein ⚠️ — sonst druckt der Aufseher es nie (er druckt nur ⚠️-Zeilen)
+    z1 = "Faktenblock «Uhren» (aktiv): 2988 Produkte · ohne Block 2133 (71.4 %) · mit Block 855 · fremde Liste 0   [Ziel: unter 60 % bis 20.12.2026; Ausgang 06.12.: 2153 von 2968 = 72.5 %]"
+    tw = "⚠️ TEMPO: −20/Tag (nötig −26/Tag) → Ziel 60 % voraussichtlich am 25.12. — ZU LANGSAM — Vorrang-Liste und SPECS_ANTEIL_S prüfen (automation/cj_specs_backfill.mjs, dropship/_cj_specs_vorn.txt)"
+    tk = "Tempo: Verlauf zu kurz (1 Messpunkt) — ab morgen"
+    gleich("info mit ⚠️ TEMPO → ⚠️", bewerte("U", "info", 0, z1 + "\nVorrang-Liste: 2146 Handles\nStichprobe: x\n" + tw + "\n")[0], False)
+    gleich("info ohne ⚠️ TEMPO (Zeile «Tempo: …») → ✅", bewerte("U", "info", 0, z1 + "\n" + tk + "\n")[0], True)
+    gleich("info ohne Tempo-Zeile (Ausgabe wie vor dem Wächter) → ✅", bewerte("U", "info", 0, z1 + "\n")[0], True)
+    gleich("info ohne Tempo-Zeile: Text unverändert die erste Zeile", bewerte("U", "info", 0, z1 + "\n")[1], z1)
+    gleich("info ✅ zeigt Zahl UND Tempo-Zeile (eine Zeile im Aufseher)", bewerte("U", "info", 0, z1 + "\n" + tk + "\n")[1], z1 + " · " + tk)
+    gleich("info ⚠️ zeigt Zahl UND die Warnzeile mit Handlungshinweis", bewerte("U", "info", 0, z1 + "\n" + tw + "\n")[1], z1 + " · " + tw)
+    gleich("info ⚠️-Text ohne Zeilenumbruch", "\n" in bewerte("U", "info", 0, z1 + "\n" + tw + "\n")[1], False)
+    gleich("info Exit ≠ 0 trotz Tempo-Zeile → ⚠️ mit der letzten Zeile", bewerte("U", "info", 1, z1 + "\n" + tk + "\n⚠️ Verlauf NICHT geschrieben: OSError\n"), (False, "⚠️ Verlauf NICHT geschrieben: OSError"))
+    uhr = _lade_uhren_modul()   # Kreuzprobe mit dem ECHTEN Erzeuger: ändert jemand dort das Präfix, schlägt es hier an (der Aufseher meldet nur ⚠️-Zeilen)
+    v6 = [("2026-12-06", 1000, 720)]
+    kreuz = {"zu langsam": (uhr.tempo(v6, 1000, 700, "2026-12-10"), False), "kein Fortschritt": (uhr.tempo(v6, 1000, 730, "2026-12-10"), False),
+             "Ziel verfehlt": (uhr.tempo([], 1000, 650, "2026-12-21"), False), "im Plan": (uhr.tempo(v6, 1000, 680, "2026-12-10"), True),
+             "Verlauf zu kurz": (uhr.tempo([], 1000, 700, "2026-12-10"), True), "erreicht": (uhr.tempo([], 1000, 590, "2026-12-10"), True)}
+    for was, (t, soll) in kreuz.items():
+        gleich(f"Kreuzprobe mit uhren_specs_vorn.tempo_zeile: {was} ({t['status']}) → {'✅' if soll else '⚠️'}", bewerte("U", "info", 0, z1 + "\n" + uhr.tempo_zeile(t) + "\n")[0], soll)
+    # Umgebung der Uhren-Prüfung: sie (und nur sie) bekommt den Schreibschalter des Verlaufs
+    gleich("UMGEBUNG: UHREN-DATENBLATT setzt genau VERLAUF_SCHREIBEN=1", UMGEBUNG.get("UHREN-DATENBLATT"), {"VERLAUF_SCHREIBEN": "1"})
+    gleich("umgebung: UHREN-DATENBLATT bekommt VERLAUF_SCHREIBEN=1", umgebung("UHREN-DATENBLATT", roh).get("VERLAUF_SCHREIBEN"), "1")
+    gleich("umgebung: ein vom Aufseher geerbtes VERLAUF_SCHREIBEN=0 wird für die Uhren-Prüfung überschrieben", umgebung("UHREN-DATENBLATT", {"VERLAUF_SCHREIBEN": "0"}).get("VERLAUF_SCHREIBEN"), "1")
+    gleich("umgebung: keine andere Prüfung bekommt VERLAUF_SCHREIBEN", [n for n, *_ in PRUEFUNGEN if n != "UHREN-DATENBLATT" and "VERLAUF_SCHREIBEN" in umgebung(n, roh)], [])
+    probe2 = ["python3", "-c", "import os; print(os.environ.get('VERLAUF_SCHREIBEN', '-'))"]
+    alt2 = os.environ.pop("VERLAUF_SCHREIBEN", None)
+    try:
+        r_uhr, r_andere = _start("UHREN-DATENBLATT", probe2), _start("ARTICLE-LD", probe2)
+    finally:
+        if alt2 is not None:
+            os.environ["VERLAUF_SCHREIBEN"] = alt2
+    gleich("Startweg: der Probe-Prozess der Uhren-Prüfung sieht VERLAUF_SCHREIBEN=1, der einer anderen nicht", (r_uhr[1].strip(), r_andere[1].strip()), ("1", "-"))
     # Jede Prüfung nennt ihren Lesemodus und das Werkzeug liegt im Repo (Umbenennung würde sonst still alles abschalten)
     for name, cmd, art, modus in PRUEFUNGEN:
         gleich(f"{name}: Lesemodus «{modus}» im Befehl", any(modus in teil for teil in cmd), True)
@@ -190,10 +241,81 @@ def selbsttest():
     return 0
 
 
+REPO_ZEILE = "REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))"
+
+MUTATIONEN = [   # (Name, Muster im Code vor dieser Liste — muss genau 1× stehen, Ersatz)
+    ("⚠️-Erkennung für «⚠️ TEMPO» entfernt (Auftrag: der Selbsttest muss fallen)", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', "warn = []"),
+    ("Erkennung sucht «Tempo» statt «TEMPO»", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', 'warn = [z for z in zeilen if "⚠️ Tempo" in z]'),
+    ("Erkennung ohne Variationsselektor (U+FE0F) — der Erzeuger schreibt ihn mit", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', 'warn = [z for z in zeilen if "\\u26a0 TEMPO" in z]'),
+    ("Warnzeile macht das Ergebnis nicht ⚠️", 'return False, erste + " · " + warn[0][:260]', 'return True, erste + " · " + warn[0][:260]'),
+    ("Warnzeile fehlt im Text der Aufseher-Zeile", 'return False, erste + " · " + warn[0][:260]', "return False, erste"),
+    ("✅-Text trägt die Tempo-Zeile nicht", 'return True, erste + (" · " + tempo[0][:200] if tempo else "")', "return True, erste"),
+    ("Exit ≠ 0 der Uhren-Prüfung bleibt ✅", 'if art == "info":\n        if rc != 0:\n            return False, letzte_zeile(out)', 'if art == "info":\n        if rc != 0:\n            return True, letzte_zeile(out)'),
+    ("UHREN-DATENBLATT bekommt keinen Schreibschalter", '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}', '"UHREN-DATENBLATT": {}}'),
+    ("Schreibschalter der Uhren-Prüfung steht auf 0", '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}', '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "0"}}'),
+    ("jede Prüfung bekommt die Werte ALLER Einträge", "env.update(UMGEBUNG.get(name, {}))", "env.update({k: v for d in UMGEBUNG.values() for k, v in d.items()})"),
+    ("Startweg ignoriert umgebung()", "env=umgebung(name, dict(os.environ)))", "env=dict(os.environ))"),
+]
+
+
+def mutation():
+    """Mutationsprobe: jede Schutzbedingung der Uhren-Tempo-Auswertung wird in einer KOPIE an einem anderen Pfad gebrochen; der Selbsttest der Kopie muss fallen.
+    Die unmutierte Kopie (ebenfalls anderer Pfad, REPO auf das echte Repo gesetzt) muss ihn bestehen — sonst zählt kein «erkannt». Kein Netz, schreibt nichts im Repo."""
+    quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
+    code = quelle.split("\nMUTATIONEN = [")[0]
+    if sum(1 for z in quelle.splitlines() if z == REPO_ZEILE) != 1:
+        print("MUTATIONSPROBE ROT: die Zeile «REPO = …» steht nicht genau 1× als eigene Zeile — die Kopie fände das Repo nicht")
+        return 1
+    basis = quelle.replace("\n" + REPO_ZEILE + "\n", "\nREPO = " + repr(REPO) + "\n", 1)   # die Kopie liegt woanders, ihr REPO muss trotzdem das echte Repo sein
+    erkannt, ueber = 0, []
+
+    def selbsttest_von(pfad, env):
+        try:
+            return subprocess.run([sys.executable, "-I", pfad, "--selbsttest"], capture_output=True, text=True, env=env, timeout=180).returncode
+        except subprocess.TimeoutExpired:
+            return 124
+
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"))
+        env.pop("VERLAUF_SCHREIBEN", None)
+        os.makedirs(os.path.join(td, "kontrolle"))
+        kontrolle = os.path.join(td, "kontrolle", "taegliche_pruefungen.py")
+        open(kontrolle, "w", encoding="utf-8").write(basis)
+        if selbsttest_von(kontrolle, env) != 0:
+            print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos, kein Mutant wird gezählt")
+            return 1
+        for name, alt, neu in MUTATIONEN:
+            n = code.count(alt)
+            if n != 1:
+                ueber.append(f"{name}: Muster steht {n}× (muss genau 1× stehen)")
+                continue
+            mutiert = basis.replace(alt, neu, 1)
+            try:
+                compile(mutiert, "<mutant>", "exec")
+            except SyntaxError as e:
+                ueber.append(f"{name}: Mutant ist kein gültiger Python-Code ({e.msg})")
+                continue
+            kopie = os.path.join(td, "taegliche_pruefungen_mut.py")
+            open(kopie, "w", encoding="utf-8").write(mutiert)
+            if selbsttest_von(kopie, env) != 0:
+                erkannt += 1
+                print("  ✓ erkannt:", name)
+            else:
+                ueber.append(name + " (Selbsttest blieb grün)")
+                print("  ✗ ÜBERLEBT:", name)
+    print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün")
+    if ueber:
+        print("ÜBERLEBT:\n  " + "\n  ".join(ueber))
+    return 1 if ueber else 0
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--selbsttest"]:
         sys.exit(selbsttest())
+    if a == ["--mutation"]:
+        sys.exit(mutation())
     if a:
         print("Unbekanntes Argument — nichts gestartet.", file=sys.stderr)
         sys.exit(2)

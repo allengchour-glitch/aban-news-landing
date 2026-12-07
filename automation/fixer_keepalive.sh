@@ -3909,6 +3909,12 @@ JSON
       touch "$TP"   # Anspruch VOR dem Start (Lehre 21.09.)
       ( cd "$REPO" && timeout 900 python3 tools/taegliche_pruefungen.py > "$TP" 2>&1 )
       grep -q "^⚠️" "$TP" && { echo "$(date -u +%H:%M) ⚠️ TÄGLICHE PRÜFUNGEN:"; grep "^⚠️" "$TP" | head -5; }
+      # 07.12.2026 (uhren-tempo, Folgeaufgabe 3 «mach du alle aufgaben für mich»): EINE Zeile je Tag mit der Uhren-Datenblatt-Zahl und dem Tempo — dieser Block druckt
+      # sonst nur ⚠️-Zeilen, darum blieb die Zahl («ohne Block … %», Ziel unter 60 % bis 20.12.2026) unsichtbar. Nur die ✅-Zeile: eine ⚠️-Zeile (zu langsam) steht
+      # schon im Block darüber und käme sonst doppelt. ⚠️ Bash liest diese Schleife aus dem Speicher — die Zeile wirkt erst nach einem NEUSTART des Aufsehers.
+      # Rückweg: diese zwei Zeilen löschen (und VERLAUF_SCHREIBEN aus UMGEBUNG in tools/taegliche_pruefungen.py nehmen, wenn nichts mehr geschrieben werden soll).
+      UD=$(grep -m1 "^✅ UHREN-DATENBLATT" "$TP" 2>/dev/null)
+      [ -n "$UD" ] && echo "$(date -u +%H:%M) 📊 ${UD#✅ }"
     fi
   fi
 

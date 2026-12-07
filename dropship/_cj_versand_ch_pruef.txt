@@ -15917,3 +15917,9 @@ trolley-rucksack-fur-haustiere-mit-sichtfenste-868992	-	-	-	unklar keine CJ-SKU	
 mikrofaser-reinigungstucher-set-637600	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 betttucher-set-615200	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 universal-hundebett-628900	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+metal-letter-weste-625900	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+kupfer-armband-mit-negativen-ionen-627400	2607210557261628100	7	6.72	ok	landeseite
+elegantes-samtkleid-mit-v-ausschnitt-627800	2607210553441628500	16	11.61	ok	landeseite
+elegantes-tragerkleid-mit-seitenschlitz-628500	2607210545441629000	16	10.55	ok	landeseite
+elegantes-hemdkleid-mit-seitenschlitz-632400	2607210532381633100	16	9.29	ok	landeseite
+herren-fleecejacke-mit-stehkragen-und-reissver-621500	2607210540271622200	16	14.05	ok	landeseite
