@@ -24,10 +24,14 @@ Auswertungsarten (Spalte «art»):
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
+import ast
+import contextlib
+import io
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE = "/opt/node22/bin/node"
@@ -217,6 +221,49 @@ def selbsttest():
              "Verlauf zu kurz": (uhr.tempo([], 1000, 700, "2026-12-10"), True), "erreicht": (uhr.tempo([], 1000, 590, "2026-12-10"), True)}
     for was, (t, soll) in kreuz.items():
         gleich(f"Kreuzprobe mit uhren_specs_vorn.tempo_zeile: {was} ({t['status']}) → {'✅' if soll else '⚠️'}", bewerte("U", "info", 0, z1 + "\n" + uhr.tempo_zeile(t) + "\n")[0], soll)
+    # Härtung 07.12.2026 (Prüfbericht Mangel 1). Die Art des Eintrags: «exit» oder «zeile» würden ⚠️ TEMPO überhören — bisher las kein Test PRUEFUNGEN auf die Art, die bewerte()-Fälle oben rufen «info» von Hand
+    gleich("UHREN-DATENBLATT hat die Art «info» (nur die erkennt ⚠️ TEMPO)", [p[2] for p in PRUEFUNGEN if p[0] == "UHREN-DATENBLATT"], ["info"])
+    # ⚠️ TEMPO VOR einer angehängten Quittungszeile: so druckt der echte Lauf mit VERLAUF_SCHREIBEN=1 («Verlauf: Zeile … geschrieben» kommt zuletzt). bewerte muss ALLE Zeilen prüfen, nicht nur die letzte.
+    qz = "Verlauf: Zeile für 2026-12-07 geschrieben (_uhren_datenblatt_verlauf.tsv)"
+    gleich("info: ⚠️ TEMPO vor der Quittungszeile → ⚠️ (alle Zeilen, nicht nur die letzte)", bewerte("U", "info", 0, z1 + "\n" + tw + "\n" + qz + "\n")[0], False)
+    gleich("info: ⚠️ TEMPO vor der Quittungszeile → der Text zeigt Zahl und Warnzeile, nicht die Quittung", bewerte("U", "info", 0, z1 + "\n" + tw + "\n" + qz + "\n")[1], z1 + " · " + tw)
+    gleich("info: «Tempo: …» vor der Quittungszeile bleibt ✅ und zeigt die Tempo-Zeile", bewerte("U", "info", 0, z1 + "\n" + tk + "\n" + qz + "\n"), (True, z1 + " · " + tk))
+    # Plausibilität (Mangel 2): Exit 1 mit der Warnzeile als LETZTER Zeile — der Aufseher zeigt sie
+    tu = "⚠️ TEMPO: Messung unplausibel (0 aktive Uhren, zuletzt 2988) — nichts geschrieben"
+    gleich("info: unplausible Messung (Exit 1) → ⚠️ mit genau der Warnzeile", bewerte("U", "info", 1, z1 + "\nVorrang-Liste: 2146 Handles\n" + tu + "\n"), (False, tu))
+    # Kreuzprobe mit dem ECHTEN Erzeuger so, wie der Aufseher ihn sieht: (1) zu langsam MIT Schreibschalter — die Warnzeile steht VOR der Quittung; (2) leere Messung
+    with tempfile.TemporaryDirectory() as td:
+        vf = os.path.join(td, "verlauf.tsv")
+        uhr.verlauf_schreiben(vf, "2026-12-06", 1000, 720, 280)
+        block = '<div class="ls-produktdetails"><ul><li>x</li></ul></div>'
+        u715 = [{"handle": f"u{i}", "created": "2026-08-01", "html": "<p>x</p>" if i < 715 else block} for i in range(1000)]   # 1000 Uhren, 715 ohne Block: 5/Tag bei nötigen 8.8/Tag
+        zl, rc = uhr.lauf_fortschritt(u715, os.path.join(td, "fehlt1.txt"), os.path.join(td, "fehlt2.txt"), vf, "2026-12-07", True)
+        gleich("Kreuzprobe Erzeuger (zu langsam, schreibt): Exit 0, ⚠️ TEMPO steht VOR der Quittungszeile «Verlauf: …»", (rc, zl[-2].startswith("⚠️ TEMPO: "), zl[-1].startswith("Verlauf: Zeile für 2026-12-07 geschrieben")), (0, True, True))
+        gleich("Kreuzprobe Erzeuger (zu langsam, schreibt): bewerte macht daraus ⚠️", bewerte("U", "info", rc, "\n".join(zl) + "\n")[0], False)
+        zu, rcu = uhr.lauf_fortschritt([], os.path.join(td, "fehlt1.txt"), os.path.join(td, "fehlt2.txt"), vf, "2026-12-07", True)
+        gleich("Kreuzprobe Erzeuger (leere Messung): Exit 1 und letzte Zeile «⚠️ TEMPO: Messung unplausibel …»", (rcu, zu[-1].startswith("⚠️ TEMPO: Messung unplausibel (0 aktive Uhren, zuletzt 1000)")), (1, True))
+        gleich("Kreuzprobe Erzeuger (leere Messung): bewerte macht daraus ⚠️ mit genau dieser Zeile", bewerte("U", "info", rcu, "\n".join(zu) + "\n"), (False, zu[-1]))
+    # lauf(): ✅/⚠️-Druck, Zählung und Exit-Code (Mangel 1: bisher ungetestet — «immer ✅», «immer Exit 0» und «zählt nichts» liefen unbemerkt durch). PRUEFUNGEN und _start werden für den Aufruf ersetzt: es startet nichts.
+    werkzeug = os.path.join("tools", "taegliche_pruefungen.py")   # dieses Skript liegt im Repo; lauf() prüft nur, ob das Werkzeug da ist — gestartet wird der Ersatz
+    antworten = {"GUT": (0, "alles gut\n"), "GUT2": (0, "auch gut\n"), "SCHLECHT": (1, "Befund\n")}
+
+    def lauf_probe(eintraege):
+        g = globals()
+        alt_pr, alt_st, puffer = g["PRUEFUNGEN"], g["_start"], io.StringIO()
+        try:
+            g["PRUEFUNGEN"], g["_start"] = eintraege, lambda name, cmd: antworten[name]
+            with contextlib.redirect_stdout(puffer):
+                rc = lauf()
+        finally:
+            g["PRUEFUNGEN"], g["_start"] = alt_pr, alt_st
+        return rc, puffer.getvalue().splitlines()
+    pr0, st0 = PRUEFUNGEN, _start
+    gleich("lauf: nur Gutes → Exit 0, zwei ✅-Zeilen, «2 von 2 in Ordnung»", lauf_probe([("GUT", ["python3", werkzeug], "exit", "x"), ("GUT2", ["python3", werkzeug], "exit", "x")]),
+           (0, ["✅ GUT: alles gut", "✅ GUT2: auch gut", "TÄGLICHE PRÜFUNGEN: 2 von 2 in Ordnung"]))
+    gleich("lauf: ein ⚠️ und ein fehlendes Werkzeug → Exit 1, beide mit ⚠️ und gezählt, «1 von 3 in Ordnung»",
+           lauf_probe([("GUT", ["python3", werkzeug], "exit", "x"), ("SCHLECHT", ["python3", werkzeug], "exit", "x"), ("FEHLT", ["python3", os.path.join("tools", "gibt_es_nicht_xyz.py")], "exit", "x")]),
+           (1, ["✅ GUT: alles gut", "⚠️ SCHLECHT: Befund", "⚠️ FEHLT: Werkzeug fehlt (tools/gibt_es_nicht_xyz.py)", "TÄGLICHE PRÜFUNGEN: 1 von 3 in Ordnung"]))
+    gleich("lauf: der Probelauf hat PRUEFUNGEN und _start zurückgesetzt", (PRUEFUNGEN is pr0, _start is st0), (True, True))
     # Umgebung der Uhren-Prüfung: sie (und nur sie) bekommt den Schreibschalter des Verlaufs
     gleich("UMGEBUNG: UHREN-DATENBLATT setzt genau VERLAUF_SCHREIBEN=1", UMGEBUNG.get("UHREN-DATENBLATT"), {"VERLAUF_SCHREIBEN": "1"})
     gleich("umgebung: UHREN-DATENBLATT bekommt VERLAUF_SCHREIBEN=1", umgebung("UHREN-DATENBLATT", roh).get("VERLAUF_SCHREIBEN"), "1")
@@ -255,6 +302,15 @@ MUTATIONEN = [   # (Name, Muster im Code vor dieser Liste — muss genau 1× ste
     ("Schreibschalter der Uhren-Prüfung steht auf 0", '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}', '"UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "0"}}'),
     ("jede Prüfung bekommt die Werte ALLER Einträge", "env.update(UMGEBUNG.get(name, {}))", "env.update({k: v for d in UMGEBUNG.values() for k, v in d.items()})"),
     ("Startweg ignoriert umgebung()", "env=umgebung(name, dict(os.environ)))", "env=dict(os.environ))"),
+    # ---- Härtung 07.12.2026 (Prüfbericht Mangel 1): die überlebenden Mutanten der Tagesprüfungen. Das vierte Feld nennt die Funktion, in der das Muster liegen MUSS (leer = Modulebene).
+    ("Art des Eintrags UHREN-DATENBLATT «exit» (⚠️ TEMPO würde überhört)", '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),', '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "exit", "--fortschritt"),'),
+    ("Art des Eintrags UHREN-DATENBLATT «zeile» (⚠️ TEMPO würde überhört)", '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),', '["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "zeile", "--fortschritt"),'),
+    ("Erkennung prüft nur die LETZTE Ausgabezeile auf ⚠️ TEMPO (hinter ihr steht die Quittungszeile)", 'warn = [z for z in zeilen if "⚠️ TEMPO" in z]', 'warn = [z for z in zeilen[-1:] if "⚠️ TEMPO" in z]', "bewerte"),
+    ("lauf(): die Zeile trägt immer ✅", """print(f"{'✅' if ok else '⚠️'} {name}: {text}")""", """print(f"{'✅'} {name}: {text}")""", "lauf"),
+    ("lauf(): der Exit-Code ist immer 0", "    return 1 if schlecht else 0\n", "    return 0\n", "lauf"),
+    ("lauf(): ein ⚠️-Ergebnis wird nicht mitgezählt", "        schlecht += 0 if ok else 1\n", "        schlecht += 0\n", "lauf"),
+    ("lauf(): ein fehlendes Werkzeug wird nicht mitgezählt", "            schlecht += 1\n            continue\n", "            continue\n", "lauf"),
+    ("lauf(): die Zusammenfassung zählt alle als in Ordnung", "{len(PRUEFUNGEN) - schlecht} von", "{len(PRUEFUNGEN)} von", "lauf"),
 ]
 
 

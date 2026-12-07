@@ -877,9 +877,37 @@ MUTATIONEN = [
 ]
 
 
+def _bereiche(quelle):
+    """Für die Mutationsprobe: (gesperrt, funktionen) — beides Zeichenbereiche [von, bis) im Quelltext.
+    gesperrt: selbsttest(), mutation() und MUTATIONEN. Dort stehen die erwarteten Texte und die Muster selbst; ein Treffer dort wäre «ich habe den Test selbst kaputt gemacht», kein Mutant
+    (so trafen die zwei Verdrahtungs-Mutanten bis zur Härtung 07.12.2026 den Test-Text statt main(): gezählt wurde nur VOR MUTATIONEN, ersetzt aber die erste Fundstelle der ganzen Datei).
+    funktionen: alle Funktionen der obersten Ebene (Name → Bereich), damit jeder Mutant Zeile und Funktion nennt und ein Ziel-Feld prüfbar ist."""
+    anfang, summe = [], 0
+    for z in quelle.split("\n"):
+        anfang.append(summe)
+        summe += len(z) + 1
+    anfang.append(summe)
+    gesperrt, funktionen = [], {}
+    for k in ast.parse(quelle).body:
+        von, bis = anfang[k.lineno - 1], anfang[k.end_lineno]
+        if isinstance(k, ast.FunctionDef):
+            funktionen[k.name] = (von, bis)
+            if k.name in ("selbsttest", "mutation"):
+                gesperrt.append((von, bis))
+        elif isinstance(k, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "MUTATIONEN" for t in k.targets):
+            gesperrt.append((von, bis))
+    return gesperrt, funktionen
+
+
 def mutation():
+    """Mutationsprobe des Selbsttests. Jedes Muster muss genau 1× im PROGRAMMCODE stehen (nicht in selbsttest(), mutation(), MUTATIONEN) und wird genau dort ersetzt; die Ausgabe nennt Zeile und
+    Funktion. Nennt ein Mutant im vierten Feld eine Ziel-Funktion, muss das Muster vollständig in ihr liegen (sonst ist der Mutant ungültig, nicht «erkannt»).
+    Die UNMUTIERTE Kopie an einem anderen Pfad muss den Selbsttest bestehen, sonst zählt kein «erkannt»."""
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
-    code = quelle.split("\nMUTATIONEN = [")[0]   # die Muster stehen auch in dieser Liste selbst — gezählt und ersetzt wird nur im Code davor
+    if "\r" in quelle:
+        print("MUTATIONSPROBE ROT: der Quelltext enthält CR-Zeilenenden — die Zeilen- und Bereichsrechnung wäre verschoben, kein Mutant wird gezählt")
+        return 1
+    gesperrt, funktionen = _bereiche(quelle)
     erkannt, ueber = 0, []
 
     def selbsttest_von(pfad, env):
@@ -897,12 +925,21 @@ def mutation():
         if selbsttest_von(kontrolle, env) != 0:
             print("KONTROLLE ROT: die unveränderte Kopie an einem anderen Pfad besteht den Selbsttest nicht — Probe wertlos, kein Mutant wird gezählt")
             return 1
-        for name, alt, neu in MUTATIONEN:
-            n = code.count(alt)
-            if n != 1:
-                ueber.append(f"{name}: Muster steht {n}× (muss genau 1× stehen)")
+        for eintrag in MUTATIONEN:
+            name, alt, neu = eintrag[:3]
+            ziel = eintrag[3] if len(eintrag) > 3 else None
+            treffer = [m.start() for m in re.finditer(re.escape(alt), quelle) if not any(v < m.end() and m.start() < b for v, b in gesperrt)]
+            if len(treffer) != 1:
+                ueber.append(f"{name}: Muster steht {len(treffer)}× im Programmcode (muss genau 1× stehen; selbsttest(), mutation() und MUTATIONEN zählen nicht)")
                 continue
-            mutiert = quelle.replace(alt, neu, 1)
+            pos = treffer[0]
+            zeile = quelle.count("\n", 0, pos) + 1
+            wo = next((f for f, (v, b) in funktionen.items() if v <= pos < b), None)
+            ort = f"Zeile {zeile}, {wo + '()' if wo else 'Modulebene'}"
+            if ziel and (ziel not in funktionen or not (funktionen[ziel][0] <= pos and pos + len(alt) <= funktionen[ziel][1])):
+                ueber.append(f"{name}: das Muster liegt nicht in {ziel}() ({ort}) — der Mutant träfe die falsche Stelle")
+                continue
+            mutiert = quelle[:pos] + neu + quelle[pos + len(alt):]   # genau dort ersetzt, wo gezählt wurde
             try:
                 compile(mutiert, "<mutant>", "exec")
             except SyntaxError as e:
@@ -912,10 +949,10 @@ def mutation():
             open(kopie, "w", encoding="utf-8").write(mutiert)
             if selbsttest_von(kopie, env) != 0:
                 erkannt += 1
-                print("  ✓ erkannt:", name)
+                print(f"  ✓ erkannt: {name}  [{ort}]")
             else:
-                ueber.append(name + " (Selbsttest blieb grün)")
-                print("  ✗ ÜBERLEBT:", name)
+                ueber.append(f"{name} (Selbsttest blieb grün) [{ort}]")
+                print(f"  ✗ ÜBERLEBT: {name}  [{ort}]")
     print(f"\nMUTATIONSPROBE: {erkannt} von {len(MUTATIONEN)} erkannt · unveränderte Kopie an anderem Pfad grün")
     if ueber:
         print("ÜBERLEBT:\n  " + "\n  ".join(ueber))

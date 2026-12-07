@@ -16021,3 +16021,9 @@ blumenkleid-mit-herzen-611400	2607211056051612000	16	10.55	ok	landeseite
 gerade-herrenhosen-626200	2607210906511626900	16	15.56	ok	landeseite
 herren-jogger-637500	2607210858111638100	16	9.29	ok	landeseite
 freizeit-shirt-mit-letter-print-634600	2607210839281635400	16	9.63	ok	landeseite
+elegantes-mididress-631600	2607211328591632200	16	10.01	ok	landeseite
+leopard-kopf-ring-631900	2607211010531632500	16	4.60	ok	landeseite
+sportbeutel-603000	2607211014131603900	16	10.39	ok	landeseite
+loose-fit-damen-shirt-636000	2607211815131636700	16	7.28	ok	landeseite
+haarglatter-lockenstab-633100	2607210952361634300	7	12.89	ok	landeseite
+hoher-rock-609800	2607211334591600600	16	7.99	ok	landeseite
