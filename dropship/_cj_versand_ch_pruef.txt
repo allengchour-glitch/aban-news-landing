@@ -16436,3 +16436,12 @@ wollpluschvorhang-609800	2411240952551600000	16	22.22	ok	landeseite
 elastische-stoffhuelle-627900	2411120350391628100	16	9.78	ok	landeseite
 cotton-bettbezug-614900	2411120341101615300	16	7.28	ok	landeseite
 einfache-gardine-616100	2411101253221616300	16	10.14	ok	landeseite
+halbschatten-vorhang-625400	2411080726491625600	16	28.80	ok	landeseite
+einfarbiges-glasgitter-vorhang-602900	2411050546331603100	16	9.29	ok	landeseite
+duschvorhang-polyester-621800	2411020546141622000	16	9.94	ok	landeseite
+luxus-vorhang-613500	2410250949201614800	16	14.90	ok	landeseite
+tv-staubabdeckung-601200	2410240823191601400	16	7.43	ok	landeseite
+schwarz-weiss-cartoon-vorhang-619000	2410220352071619100	16	8.54	ok	landeseite
+boho-tullvorhang-615100	2410201151221615300	16	7.72	ok	landeseite
+samtstoff-stoff-629801	2607230957331620800	16	20.91	ok	landeseite
+boser-auge-halskette-624400	2607231357401625100	16	4.57	ok	landeseite
