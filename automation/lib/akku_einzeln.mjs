@@ -99,6 +99,12 @@ export const FAELLE = [
   ['Battery Tester For Lithium Cells', 'Consumer Electronics > Accessories & Parts > Batteries', false],
   ['Battery Holder For Lithium Cells', 'Consumer Electronics > Accessories & Parts > Batteries', false],
   ['CR2032 3V Lithium Battery', 'Consumer Electronics > Accessories & Parts > Batteries', false],
+  // Regression: echte Namen, die die alte Regel in den Importer-Läufen übersprungen hat (Runner-Logs 07.12.2026, auf 60 Zeichen gekürzt wie im Log) — müssen gesperrt bleiben
+  ['10Pcs 18650 Lithium Battery 3.7V Rechargerable Li-ion 3000mA', '', true], ['12V 100Ah Deep Cycle LiFePO4 Battery BMS Lithium Iron Phosph', '', true],
+  ['18650 Pointed Lithium Battery For Strong Light Flashlights', '', true], ['21v Lithium Battery Wireless Electric Car Small Polishing Ma', '', true],
+  ['Electric Hand Drill Battery For Electric Tools', '', true], ['E88 E99 Replacement Battery - 3 Pcs', '', true], ['Lithium battery 3.7V 2600 capacity', '', true],
+  ['4pcs 18650 Lithium Batteries 3.7V Li-ion Rechargeable Batter', '', true], ['Portable Power Station T101, 99Wh 150W Lithium Battery Backu', '', true],
+  ['24V 100Ah LiFePO4 Lithium Battery Rechargeable Battery 50A B', '', true], ['20000mAh Portable External Battery Pack Power Bank, 90W PD U', '', true],
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
