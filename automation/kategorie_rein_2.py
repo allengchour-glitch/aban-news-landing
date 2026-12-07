@@ -44,6 +44,9 @@ SCHARF = os.environ.get("SCHARF") == "1"
 STICHPROBE = int(os.environ.get("STICHPROBE", "10"))
 SHOP = "au3j0y-hq.myshopify.com"
 R = lambda s: re.compile(s, re.I)
+# 06.12.2026 (Landeseiten-QA E9): aufblasbare Frauen-/Männerpuppen (Scherzartikel für Erwachsene) gehören NICHT zu «Kinder & Baby». Typ «Spielzeug & Spiele» ist KERN, `puppe` steht in ECHT —
+# ohne diese Regel setzt der Tageslauf `kat-kinder-baby` binnen 24 h wieder. EINE Quelle mit den Fortura-Importern: automation/erwachsenen_puppe.regex
+ERWACHSENEN_PUPPE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "erwachsenen_puppe.regex"), encoding="utf-8").read().strip()
 TRENNER = R(r"\bmit\b|\binkl\.?\b|\binklusive\b|\bplus\b(?![-\s]?(size|grösse|grössen|größe))|\+")   # «und»/«&» NICHT: «Solar- und Kurbel-Powerbank» ist eine Powerbank
 
 # Typen, die in KEINE dieser Kategorien gehören, wenn nur der Titel trifft (Kleid «für Büro», Katzen-Ohrringe, Kinder-Kostüm
@@ -105,7 +108,7 @@ CFG = {
                r"windel|stillkissen|wickel|buggy|laufgitter|krabbel|schulkind|teenager|kita\b|schulanfang|bausatz|bauklötze|bauklotz|"
                r"holzpuzzle|puzzle|modellbau|flugball|plüsch|kuschel.{0,6}(kinder|baby)|brettspiel|kartenspiel|spielfigur|spielset|spielmatte|holzmodell|"
                r"flugzeugmodell|automodell|modellauto|zusammenbau|bauset|steckbaustein|klemmbaustein|baukasten|bworld|\bbruder\b"),
-        ban=R(r"babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
+        ban=R(ERWACHSENEN_PUPPE + "|" + r"babyliss|babydoll|baby.?(blau|blue|pink|rosa)|kinderwunsch|erotik|\bsex|vibrator|dessous|schaufensterpuppe|"
               r"puppenkopf|übungskopf|frisierkopf|hunde(spielzeug|leine|halsband|geschirr|bett|napf|futter|mantel|kleidung|pullover|"
               r"jacke|regenmantel|box|kissen|decke|ball)|katzen(spielzeug|angel|minze|klo|toilette|brunnen|baum|kratz|futter|napf|"
               r"höhle|bett|tunnel|streu|ball)|für (hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze|kleine hunde|"
@@ -113,7 +116,7 @@ CFG = {
               r"katzenspielzeuge|intelligente katzen|interaktives katzen|raucher|zigarette|\bvape|"
               r"junge (männer|frauen|leute|erwachsene|damen|herren|haut|mütter|eltern)|mädchenhaft|für erwachsene\b(?!.*kinder)|"
               r"puppenkragen|\bstoff\b|baumwollstoff|kleiderstoff|meterware|\bjunges\b|\bjunger\b|ihr junges|mädchenherz"),
-        kern_ban=R(r"für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
+        kern_ban=R(ERWACHSENEN_PUPPE + "|" + r"für (ruhige )?(hunde|katzen|haustiere|welpen|hund und katze|hund & katze|hund|katze)|haustier|welpe|\bpets?\b|hunde-?spielzeug|"
                    r"katzen-?spielzeug|kauspielzeug|katzenangel|schnüffel|quietsch|katzenhängematte|hunde-?plüschtier|hunde-?nächte|katzen-?plüschkissen"),
         kern={"Kinderschuhe", "Spielzeug & Spiele", "Baby & Kinder", "Kinder", "Spielzeug"},
         kern_tag=("spielzeug", {"Spass-Elektronik", "Gadget", "Elektronik", "Basteln & DIY"}),   # Bausteine, RC, Roboter: Tag + Typ = Spielzeug
@@ -252,6 +255,18 @@ CFG = {
 
 # 13.10.2026 (K1): Kanarien — (Titel, Typ, Tags, gehört?). --selbsttest prüft sie VOR jedem Lauf.
 KANARIEN = {
+    # 06.12.2026 (E9): Erwachsenen-Puppen raus (Typ Spielzeug = KERN → kern_ban; anderer Typ → ban), normale Puppen/Spielwaren BLEIBEN drin (Gegenprobe)
+    "sub-baby-kids": [
+        ("Aufblasbare Frauenpuppe", "Spielzeug & Spiele", [], False),
+        ("Aufblasbare Männerpuppe", "Spielzeug & Spiele", ["kat-kinder-baby"], False),
+        ("Aufblasbare Männerpuppe", "Kostüme & Verkleidung", [], False),
+        ("Aufblasbare Frauenpuppe", "Baby & Kinder", [], False),
+        ("Stoffpuppe 30 cm", "Spielzeug & Spiele", [], True),
+        ("Gruselpuppe 50 cm weiss", "Spielzeug & Spiele", [], True),
+        ("Puppenhaus Sofa für Kinder", "Spielzeug & Spiele", [], True),
+        ("Weiche Puppe für Kinder", "Kostüme & Verkleidung", [], True),
+        ("Baby Puppe mit Schlafsack", "Baby & Kinder", [], True),
+    ],
     "damen-jacken-maentel": [
         ("Langer Steppmantel für Damen", "Damenmode", [], True),
         ("Kaschmir-Mantel mit Kapuze", "Damenmode", [], True),

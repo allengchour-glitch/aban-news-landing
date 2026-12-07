@@ -145,7 +145,14 @@ def befunde(eintrag, heute):
     if best and werktage(best.date(), heute.date()) > FRIST_WT:
         out.append("FRIST")
     letzte = zeit_aus(eintrag.get("letzte_zeit"))
-    if letzte and (heute - letzte).days >= STILL_TAGE:
+    # 07.12.2026 (Routine-Runde, GEMESSEN an #1050): «Shipping Label Created» steht schon am Bestelltag im Tracking (30.11. 20:50), CJ übergab das Paket
+    # aber erst am 05.12. 15:59 (= Versanddatum der Sendung). Der Zähler lief ab dem Label: nach 6 Tagen «STILLSTAND», obwohl das Paket erst 1,4 Tage
+    # unterwegs war (einziger STILLSTAND der Ampel = Fehlalarm; Entwurf an CJ + Kunde hätten ein Paket betroffen, das gar nicht stand).
+    # Ein Paket kann erst NACH der Übergabe stehen bleiben: gezählt wird ab dem SPÄTEREN von letztem Ereignis und Versand. «Nie losgefahren» (CJ
+    # übergibt tagelang nicht) bleibt Sache von versand_stillstand.py.
+    versandt = zeit_aus(eintrag.get("versandt"))
+    ab = versandt if (letzte and versandt and versandt > letzte) else letzte
+    if ab and (heute - ab).days >= STILL_TAGE:
         out.append("STILLSTAND")
     return out
 
@@ -339,8 +346,10 @@ def ampel():
 
 def selbsttest():
     f = []
+    zaehler = [0]      # 07.12.2026: die Zahl in der Schlussmeldung war fest «26» und wuchs nicht mit den Prüfungen
 
     def gl(n, ist, soll):
+        zaehler[0] += 1
         if ist != soll:
             f.append(f"{n}: {ist!r} ≠ {soll!r}")
     gl("Werktage Mo→Mo", werktage(dt.date(2026, 11, 23), dt.date(2026, 11, 30)), 5)
@@ -358,6 +367,19 @@ def selbsttest():
     gl("Frist > 21 WT", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-29T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST"])
     gl("beides", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-10T00:00Z", "bestellt": "2026-10-20T00:00:00Z"}, h), ["FRIST", "STILLSTAND"])
     gl("ungeprüfte Altsendung → kein Befund", befunde({"bestellt": "2026-09-01T00:00:00Z", "versandt": "2026-09-05T00:00:00Z"}, h), [])
+    # 07.12.2026: der Stillstand zählt ab dem SPÄTEREN von letztem Ereignis und Versand (Label am Bestelltag, Übergabe Tage später)
+    gl("Label alt, aber gestern versandt → kein Stillstand", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "versandt": "2026-11-29T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
+    gl("Label alt, Versand ebenfalls 7 T her → Stillstand", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "versandt": "2026-11-23T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("Ereignis NACH dem Versand zählt weiter", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-23T10:00Z", "versandt": "2026-11-21T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("echter Fall #1050 (Label 30.11., versandt 05.12., heute 07.12.) → kein Stillstand",
+       befunde({"geprueft": "2026-12-06T12:34Z", "letzte_zeit": "2026-11-30T20:50Z", "versandt": "2026-12-05T15:59:25Z", "bestellt": "2026-11-30T10:56:49Z"},
+               dt.datetime(2026, 12, 7, 0, 40, tzinfo=dt.timezone.utc)), [])
+    gl("Versanddatum fehlt → wie bisher (Stillstand)", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("frisches Ereignis NACH altem Versand → kein Stillstand (gezählt wird das spätere)", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-28T00:00Z", "versandt": "2026-11-21T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
+    gl("Grenze: Ereignis genau 6 Tage her → Stillstand", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-24T12:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("Grenze: Ereignis 5 Tage her → nichts", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-25T12:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
+    gl("Grenze: Versand genau 6 Tage her (Label älter) → Stillstand", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "versandt": "2026-11-24T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), ["STILLSTAND"])
+    gl("Grenze: Versand 5 Tage her (Label älter) → nichts", befunde({"geprueft": "2026-11-30T00:00Z", "letzte_zeit": "2026-11-22T00:00Z", "versandt": "2026-11-25T12:00:00Z", "bestellt": "2026-11-20T00:00:00Z"}, h), [])
     gl("Zukunft gekappt", route_zeit({"acceptTime": "2099-01-01 00:00:00"}) <= jetzt(), True)
     gl("ohne Daten → kein Befund", befunde({"bestellt": "2026-11-20T00:00:00Z"}, h), [])
     gl("Frist aus Notiz ~", bearbeitet_bis("27.11.2026: … Bis ~04.12. weder da noch bewegt → Betreiber", h), "2026-12-04")
@@ -375,7 +397,7 @@ def selbsttest():
     if f:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(f))
         return 1
-    print("SELBSTTEST OK (26 Prüfungen)")
+    print(f"SELBSTTEST OK ({zaehler[0]} Prüfungen)")
     return 0
 
 

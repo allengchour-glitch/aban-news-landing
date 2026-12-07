@@ -17,6 +17,9 @@ zurückdreht (nicht das Ledger vom 01.12.): `dropship/alle-aufgaben-0612/qa_e5_f
   python3 automation/fr_sie_form_kollektionen_0612.py --pruefen         nur lesen: Du-Formen, outdated, Deutsch-Reste je Kollektion
   python3 automation/fr_sie_form_kollektionen_0612.py --zurueck         stellt die Vorher-Werte aus dem Ledger wieder her
   python3 automation/fr_sie_form_kollektionen_0612.py --selbsttest      Köder (ohne Netz)
+SCHRITT 2 (FR-Startseite = Theme-Zeichenketten luxe_home.*, 40 Schlüssel in locales/fr.json):
+  python3 automation/fr_sie_form_kollektionen_0612.py --home [--text]   Trockenlauf     | --home-live  schreibt, liest zurück
+  python3 automation/fr_sie_form_kollektionen_0612.py --home-pruefen    nur lesen (API + Locale-Datei) | --home-zurueck  stellt die Altwerte aus ledger_home.jsonl wieder her
 """
 import json
 import os
@@ -39,9 +42,10 @@ H30 = "\U0001F381-geschenke-bis-chf-30"
 _DU_PRON = re.compile(r"\b(?:tu|toi|te|ta|tes|tien(?:s|ne|nes)?)\b|\bt[’']", re.I)
 _TON = re.compile(r"\bton\b", re.I)
 _TON_NOMEN = re.compile(r"(?:\ben|\bun|\ble|\bau|\bdu|\bce|\bmême|\bdans le)\s+$", re.I)      # «en ton argenté» = Farbton, kein Possessivum
-# Nur Imperative/Formen, die kein Hauptwort sind (nicht «commande», «offre», «garde», «reste», «mesure», «annonce», «compare»…: «À partir d’une commande» ist Sie-Form)
-_DU_VERB = re.compile(r"\b(?:découvre|decouvre|pense|regarde|vérifie|verifie|choisis|commence|cherche|consulte|prends|ajoute|trouve|profite|contacte|"
-                      r"prépare|essaie|vois|peux|veux|achète|retourne|clique)\b", re.I)
+# Imperative der 2. Person Singular. Eindeutige Formen (kein Hauptwort, keine 3. Person) zählen überall; mehrdeutige auf -e (gleich wie 1./3. Person: «la création commence», «se trouve», «on vous contacte»)
+# zählen nur am Satz-/Satzteilanfang (nach Satzzeichen, «et», «ou»), wo ein Imperativ steht.
+_DU_VERB = re.compile(r"\b(?:découvre|decouvre|choisis|prends|consulte|regarde|vérifie|verifie|pense|vois|peux|veux)\b", re.I)
+_DU_VERB_ANFANG = re.compile(r"(?:^|[.!?:;,]\s+|\bet\s+|\bou\s+)(?:trouve|cherche|commence|contacte|ajoute|profite|prépare|essaie|retourne|clique|achète|compare|mesure|garde|laisse)\b", re.I)
 
 
 def sichtbar(html):
@@ -53,6 +57,7 @@ def du_formen(html):
     t = sichtbar(html or "")
     treffer = [m.group(0) for m in _DU_PRON.finditer(t)]
     treffer += [m.group(0) for m in _DU_VERB.finditer(t)]
+    treffer += [m.group(0).strip(" .!?:;,") for m in _DU_VERB_ANFANG.finditer(t)]
     for m in _TON.finditer(t):
         if not _TON_NOMEN.search(t[:m.start()]):
             treffer.append(m.group(0))
@@ -125,6 +130,208 @@ KOLLEKTIONEN = {
 }
 
 
+# ---------- Schritt 2: FR-Startseite = Theme-Zeichenketten `luxe_home.*` (locales/fr.json, 40 Schlüssel) ----------
+# GEMESSEN 06.12.: die FR-Startseite hat KEINEN fest verdrahteten französischen Text (sections/luxe-edit-home.liquid und templates/index.json: 0 Zeilen mit Du-Formen);
+# alles kommt über `{{ 'luxe_home.…' | t }}` aus `locales/fr.json` des Live-Themes (214565814663). Dieselben 40 Zeichenketten stehen in der Datei UND in der Übersetzungs-Ressource
+# OnlineStoreThemeLocaleContent (translationsRegister schreibt in die Locale-Datei — wie fr_zoll_text_0312.py); so wird NICHT die ganze 38-KB-Datei überschrieben, nur 40 Schlüssel mit Digest,
+# Altwert im Ledger. Fail-closed je Schlüssel: deutscher Quelltext muss dem erwarteten gleichen, der französische Altwert muss noch Du-Formen tragen (sonst hat ihn jemand geändert).
+RID_THEME = "gid://shopify/OnlineStoreThemeLocaleContent/214565814663"
+THEME_ID = "gid://shopify/OnlineStoreTheme/214565814663"
+LEDGER_HOME = os.path.join(ORDNER, "ledger_home.jsonl")
+VORHER_HOME = os.path.join(ORDNER, "vorher_home.json")
+
+HOME = {   # Schlüssel → (erwarteter deutscher Quelltext, neuer französischer Text in Sie-Form)
+    'luxe_home.extra.eyebrow': ('Auswahl für deinen Alltag',
+        'Une sélection pour votre quotidien'),
+    'luxe_home.extra.jewellery_intro': ('Neue Akzente für deinen persönlichen Stil.',
+        'De nouveaux détails pour votre style.'),
+    'luxe_home.extra.home_heading': ('Für dein Zuhause',
+        'Pour votre maison'),
+    'luxe_home.extra.home_intro': ('Entdecke besondere Details für deine Räume.',
+        'Des détails singuliers pour votre intérieur.'),
+    'luxe_home.extra.season_intro': ('Entdecke unsere Winterauswahl und sammle Ideen für Weihnachten.',
+        'Découvrez notre sélection hivernale et trouvez de l’inspiration pour Noël.'),
+    'luxe_home.extra.gifts_heading': ('Geschenkideen für deine Liebsten',
+        'Idées cadeaux pour vos proches'),
+    'luxe_home.extra.beauty_intro': ('Pinsel, Spiegel, Haar-Styling und Nageldesign für deine Beauty-Routine.',
+        'Pinceaux, miroirs, coiffure et nail art pour votre routine beauté.'),
+    'luxe_home.discovery.eyebrow': ('Neue Ideen für deinen Alltag',
+        'De nouvelles idées pour votre quotidien'),
+    'luxe_home.discovery.jewellery': ('Schmuckstücke für deinen persönlichen Stil.',
+        'Des bijoux pour votre style.'),
+    'luxe_home.discovery.home': ('Neue Akzente für deinen Lieblingsort.',
+        'De nouveaux détails pour votre lieu préféré.'),
+    'luxe_home.budget.heading': ('Finde deine nächste Entdeckung',
+        'Trouvez votre prochaine découverte'),
+    'luxe_home.budget.medium_note': ('Ideen für dich und andere',
+        'Des idées pour vous et pour les autres'),
+    'luxe_home.help.intro': ('Finde die passende Auswahl und die Informationen zu deiner Bestellung.',
+        'Trouvez les options qui vous conviennent et les informations sur votre commande.'),
+    'luxe_home.help.answer_options': ('Die verfügbaren Ausführungen und Angaben findest du auf der jeweiligen Produktseite. Fehlt eine Information, kontaktiere uns vor deiner Bestellung.',
+        'Les options disponibles et les détails figurent sur la page de chaque produit. Si une information manque, contactez-nous avant de commander.'),
+    'luxe_home.help.answer_delivery': ('Lies die aktuellen Informationen auf den folgenden Seiten, bevor du bestellst.',
+        'Consultez les informations actuelles sur les pages suivantes avant de commander.'),
+    'luxe_home.choices.intro': ('Deine Gestaltung beginnt mit dem passenden Produkt. Entdecke T-Shirts, Hoodies, Tassen und mehr.',
+        'Votre création commence par le bon produit. Découvrez des t-shirts, des sweats à capuche, des tasses et bien plus.'),
+    'luxe_home.hero.description': ('Mode, Wohnen, Geschenke und mehr. Entdecke deine nächste Lieblingsidee.',
+        'Mode, maison, cadeaux et bien plus. Découvrez votre prochain coup de cœur.'),
+    'luxe_home.hero.code_text': ('auf deine erste Bestellung mit Code',
+        'sur votre première commande avec le code'),
+    'luxe_home.sch_nes_f_r_deinen_alltag_14a23': ('Schönes für deinen Alltag',
+        'De belles idées pour votre quotidien'),
+    'luxe_home.dein_raum_4d8b3': ('Dein Raum.',
+        'Votre espace.'),
+    'luxe_home.dein_84624': ('Dein',
+        'Votre'),
+    'luxe_home.manchmal_beginnt_etwas_besondere_c2d36': ('Manchmal beginnt etwas Besonderes mit einem kleinen Detail. Entdecke den Sternenlicht-Projektor bei LuxeStyle.',
+        'Parfois, un petit détail suffit à créer un moment particulier. Découvrez le projecteur de ciel étoilé chez LuxeStyle.'),
+    'luxe_home.oder_finde_deine_einkaufswelt_e4733': ('Oder finde deine Einkaufswelt',
+        'Ou trouvez votre univers'),
+    'luxe_home.das_detail_f_r_dein_zuhause_8ab47': ('Das Detail für dein Zuhause',
+        'Le détail pour votre maison'),
+    'luxe_home.deine_einkaufswelten_8c136': ('Deine Einkaufswelten',
+        'Vos univers'),
+    'luxe_home.was_passt_zu_dir_8d3c4': ('Was passt zu dir?',
+        'Qu’est-ce qui vous correspond ?'),
+    'luxe_home.ideen_f_r_dein_zuhause_58dba': ('Ideen für dein Zuhause',
+        'Des idées pour votre maison'),
+    'luxe_home.ganz_dein_stil_dc520': ('Ganz dein Stil.',
+        'Tout à fait votre style.'),
+    'luxe_home.f_r_dein_zuhause_3aea6': ('Für dein Zuhause',
+        'Pour votre maison'),
+    'luxe_home.du_8f547': ('du.',
+        'vous.'),
+    'luxe_home.entdecke_das_blumenkleid_mit_sch_43f24': ('Entdecke das Blumenkleid mit Schnürung. Die passende Grösse und alle Produktangaben findest du direkt beim Artikel.',
+        'Découvrez la robe à fleurs et à laçage. Vous trouverez la taille qui vous convient et toutes les informations directement sur la page du produit.'),
+    'luxe_home.f_r_dich_9f11f': ('für dich.',
+        'pour vous.'),
+    'luxe_home.eine_idee_f_r_einen_lieben_mensc_976d1': ('Eine Idee für einen lieben Menschen. Ein neues Detail für zuhause. Finde deinen nächsten kleinen Lieblingsmoment.',
+        'Une idée pour une personne qui compte. Un nouveau détail pour la maison. Trouvez votre prochain petit moment préféré.'),
+    'luxe_home.sch_nes_f_r_deinen_alltag_ecdb9': ('Schönes für deinen Alltag.',
+        'De belles idées pour votre quotidien.'),
+    'luxe_home.was_suchst_du_672c5': ('Was suchst du?',
+        'Que cherchez-vous ?'),
+    'luxe_home.design.eyebrow': ('Deine Idee. Deine Auswahl.',
+        'Votre idée. Votre choix.'),
+    'luxe_home.design.heading': ('Mach es persönlich.',
+        'Créez à votre image.'),
+    'luxe_home.design.description': ('T-Shirts, Hoodies, Tassen und mehr: Entdecke die Produkte und ihre Farben, Grössen und Ausführungen an einem Ort.',
+        'T-shirts, sweats à capuche, tasses et bien plus : découvrez les produits, les couleurs, les tailles et les options au même endroit.'),
+    'luxe_home.more.eyebrow': ('Neue Ideen für deinen Alltag',
+        'De nouvelles idées pour votre quotidien'),
+    'luxe_home.more.intro': ('Für unterwegs, für deine Routine oder für deinen Hund. Entdecke weitere Produkte und ihre Auswahl.',
+        'Pour vos sorties, votre routine ou votre chien. Découvrez d’autres produits et leurs options.'),
+}
+
+
+def home_lesen():
+    gql = f._gql()
+    d = gql('query($i:ID!){ translatableResource(resourceId:$i){ translatableContent{ key value digest } translations(locale:"fr"){ key value outdated } } }', {"i": RID_THEME})["translatableResource"]
+    return {"id": RID_THEME, "handle": "theme-locale:214565814663", "options": [], "translations": d["translations"],
+            "_tc": {x["key"]: x for x in d["translatableContent"]}}
+
+
+def pruefe_kurz(de, fr):
+    """Kurze Oberflächen-Texte: wie f.pruefe(), aber ohne Längenverhältnis («Deine Einkaufswelten» → «Vos univers» ist ×0.55) und mit Du-Formen-Prüfung."""
+    b = [x for x in f.pruefe("title", de, fr) if not x.startswith("Länge")]
+    if du_formen(fr):
+        b.append(f"Du-Formen {sorted(set(du_formen(fr)))}")
+    return b
+
+
+def home_plan(p):
+    """→ (fr-Dict der zu schreibenden Schlüssel, [Meldungen]) — fail-closed je Schlüssel."""
+    tr = {x["key"]: x for x in p["translations"]}
+    fr, meld = {}, []
+    for k, (de, neu) in HOME.items():
+        live_de = (p["_tc"].get(k) or {}).get("value")
+        if live_de != de:
+            meld.append(f"{k}: deutscher Quelltext weicht ab ({str(live_de)[:50]!r}) — übersprungen")
+            continue
+        alt = tr.get(k)
+        if alt and alt["value"] == neu and not alt["outdated"]:
+            continue
+        if alt and not du_formen(alt["value"]) and not alt["outdated"]:
+            meld.append(f"{k}: französischer Altwert hat keine Du-Formen mehr und ist nicht {neu!r} (jemand hat ihn geändert) — übersprungen")
+            continue
+        b = pruefe_kurz(de, neu)
+        if b:
+            meld.append(f"{k}: neuer Text fällt durch {b} — übersprungen")
+            continue
+        fr[k] = neu
+    return fr, meld
+
+
+def home_pruefen():
+    """Nur lesen: API-Werte UND Locale-Datei des Live-Themes. → Anzahl Befunde"""
+    p = home_lesen()
+    tr = {x["key"]: x for x in p["translations"]}
+    schlecht = 0
+    for k, (de, neu) in HOME.items():
+        x = tr.get(k)
+        if not x or x["value"] != neu or x["outdated"]:
+            schlecht += 1
+            print("⚠️ API:", k, (x or {}).get("value"), (x or {}).get("outdated"))
+    rest = [k for k, x in tr.items() if k.startswith("luxe_home.") and du_formen(x["value"])]
+    print(f"API: {len(HOME) - schlecht}/{len(HOME)} Schlüssel wie geplant · luxe_home.* mit Du-Formen übrig: {len(rest)} {rest[:5]}")
+    schlecht += len(rest)
+    d = f._gql()('query($t:ID!){theme(id:$t){files(filenames:["locales/fr.json"], first:1){nodes{body{... on OnlineStoreThemeFileBodyText{content}}}}}}', {"t": THEME_ID})["theme"]["files"]["nodes"]
+    datei = json.loads(re.sub(r"^/\*.*?\*/", "", d[0]["body"]["content"], flags=re.S))
+    flach = {}
+
+    def geh(o, pf=""):
+        if isinstance(o, dict):
+            for kk, vv in o.items():
+                geh(vv, pf + "." + kk if pf else kk)
+        elif isinstance(o, str):
+            flach[pf] = o
+    geh(datei)
+    abw = [k for k, (de, neu) in HOME.items() if flach.get(k) != neu]
+    du = [k for k, v in flach.items() if du_formen(v)]
+    print(f"locales/fr.json: {len(flach)} Zeichenketten · Abweichung vom Plan {len(abw)} {abw[:3]} · mit Du-Formen {len(du)} {du[:3]}")
+    return schlecht + len(abw) + len(du)
+
+
+def home_main(a):
+    f.LEDGER = LEDGER_HOME
+    if "--home-zurueck" in a:
+        f.zurueck()
+        return 0
+    if "--home-pruefen" in a:
+        n = home_pruefen()
+        print(f"FERTIG: {n} Befunde")
+        return 1 if n else 0
+    live = "--home-live" in a
+    p = home_lesen()
+    fr, meld = home_plan(p)
+    for x in meld:
+        print("⚠️", x)
+    tr = {x["key"]: x for x in p["translations"]}
+    if "--text" in a:
+        for k, v in fr.items():
+            print(f"  {k}\n     alt: {(tr.get(k) or {}).get('value')!r}\n     neu: {v!r}")
+    if live and fr:
+        os.makedirs(ORDNER, exist_ok=True)
+        if not os.path.exists(VORHER_HOME):
+            with open(VORHER_HOME, "w", encoding="utf-8") as fh:
+                json.dump({k: {"fr": (tr.get(k) or {}).get("value"), "outdated": (tr.get(k) or {}).get("outdated"), "de": p["_tc"][k]["value"], "digest": p["_tc"][k]["digest"]} for k in HOME if k in p["_tc"]},
+                          fh, ensure_ascii=False, indent=1)
+            print("Vorher-Stand gesichert:", os.path.relpath(VORHER_HOME, REPO))
+        try:
+            n = f.registrieren(p, fr, True)
+        except RuntimeError as e:
+            # GEMESSEN 06.12.: bei Theme-Zeichenketten hinkt die API-Sicht (translatableResource) 1–2 Minuten hinterher — registrieren() meldet dann «Rücklesen weicht ab» für ALLE Schlüssel,
+            # obwohl die Locale-Datei schon stimmt und das Ledger (Altwerte) geschrieben ist. Die Wahrheit ist die Datei: --home-pruefen liest API UND locales/fr.json.
+            if "Rücklesen weicht ab" not in str(e):
+                raise
+            print("⚠️ API-Rücklesen hinkt (eventuell konsistent) — bitte in 1–2 Minuten: python3 automation/fr_sie_form_kollektionen_0612.py --home-pruefen")
+            return 3
+        print(f"geschrieben+zurückgelesen {n} Zeichenketten (OnlineStoreThemeLocaleContent {RID_THEME.rsplit('/', 1)[1]})")
+    else:
+        print(f"{'nichts zu tun' if not fr else 'geprüft (trocken)'}: {len(fr)} von {len(HOME)} Schlüsseln würden geschrieben" + (f", {len(meld)} Meldungen" if meld else ""))
+    return 2 if meld and not fr and not live else 0
+
+
 def bauen(qu, spez):
     """Aus dem heutigen deutschen body_html entsteht der französische: jedes Textstück muss GENAU EINMAL vorkommen."""
     body = qu["body_html"]
@@ -172,6 +379,8 @@ def main():
     a = sys.argv[1:]
     if "--selbsttest" in a:
         return selbsttest()
+    if any(x.startswith("--home") for x in a):
+        return home_main(a)
     if "--zurueck" in a:
         f.zurueck()
         return 0
@@ -239,6 +448,8 @@ def selbsttest():
     gl("Köder -tu (cherches-tu)", [x.lower() for x in du_formen("<p>Pour qui cherches-tu un cadeau ?</p>")], ["tu"])
     gl("Köder t’ (Elision)", du_formen("<p>Je t’invite</p>"), ["t’"])
     gl("Köder Meta «tes proches / ton budget»", sorted(x.lower() for x in du_formen("Idées cadeaux pour tes proches, selon ton budget")), ["tes", "ton"])
+    gl("Köder: Imperativ am Satzanfang «Trouve» / nach Komma «contacte-nous»", sorted(x.lower() for x in du_formen("<p>Trouve la taille. Si une information manque, contacte-nous.</p>")), ["contacte", "trouve"])
+    gl("Köder: 3. Person «création commence», «se trouve», «on vous contacte» schlägt NICHT an", du_formen("<p>Votre création commence ici. Le point se trouve à 5 km. On vous contacte.</p>"), [])
     gl("Köder: «commande» (Hauptwort) schlägt NICHT an", du_formen("<p>À partir d’une commande de CHF 50, la livraison est gratuite.</p>"), [])
     # Sie-Form und Farbton dürfen NICHT anschlagen
     gl("Sie-Form sauber", du_formen("<p>Choisissez pour qui vous cherchez. Vérifiez le prix, vous pouvez personnaliser votre motif.</p>"), [])
@@ -252,6 +463,23 @@ def selbsttest():
         for de, fr in spez["ersetze"]:
             gl(f"{h[:26]} Stück ohne Du-Formen: {fr[:30]!r}", du_formen(fr), [])
             gl(f"{h[:26]} Stück ohne «ß»: {fr[:30]!r}", "ß" in fr, False)
+    # Schritt 2: Tabelle der Startseiten-Zeichenketten — alle neuen Texte sauber, alle Quelltexte deutsch geprüft, Plan fail-closed
+    gl("HOME: 40 Schlüssel", len(HOME), 40)
+    gl("HOME: alle neuen Texte ohne Du-Formen und ohne Prüfbefund", [k for k, (de, neu) in HOME.items() if pruefe_kurz(de, neu)], [])
+    p_test = {"translations": [{"key": k, "value": "Pour ta maison", "outdated": False} for k in HOME], "_tc": {k: {"value": de, "digest": "d"} for k, (de, neu) in HOME.items()}}
+    fr_t, meld_t = home_plan(p_test)
+    gl("HOME-Plan: alle 40 mit Du-Altwert werden geplant", (len(fr_t), len(meld_t)), (40, 0))
+    p_test["_tc"]["luxe_home.hero.code_text"]["value"] = "etwas anderes"
+    fr_t, meld_t = home_plan(p_test)
+    gl("HOME-Plan: geänderter deutscher Quelltext → dieser Schlüssel übersprungen", (len(fr_t), len(meld_t)), (39, 1))
+    p_test["translations"][0]["value"] = "Une sélection pour votre quotidien (von jemandem geändert, kein Du)"
+    fr_t, meld_t = home_plan(p_test)
+    gl("HOME-Plan: Altwert ohne Du-Formen (fremd geändert) → übersprungen", (len(fr_t), len(meld_t)), (38, 2))
+    p_test["translations"] = [{"key": k, "value": neu, "outdated": False} for k, (de, neu) in HOME.items()]
+    p_test["_tc"]["luxe_home.hero.code_text"]["value"] = HOME["luxe_home.hero.code_text"][0]
+    gl("HOME-Plan: bereits erledigt → nichts zu tun (idempotent)", home_plan(p_test), ({}, []))
+    gl("HOME: pruefe_kurz schlägt bei Du-Form an", bool(pruefe_kurz("Für dein Zuhause", "Pour ta maison")), True)
+    gl("HOME: pruefe_kurz schlägt bei deutschem Rest an", bool(pruefe_kurz("Für dein Zuhause und mehr", "Pour votre maison und der Rest mit nicht")), True)
     # bauen() ist fail-closed: ein Textstück, das nicht im Deutschen steht, bricht ab
     try:
         bauen({"body_html": "<p>Hallo</p>"}, {"ersetze": [("Gar nicht da", "x")]})

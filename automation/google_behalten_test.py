@@ -161,6 +161,20 @@ def main():
     pruef("Regel: Tag nur in einem Kommentar", g.regel_aus_text("// 'google-behalten'\nexport const NACHFRAGE_TAGS = [];"), False)
     pruef("Regel: leerer Text / None", [g.regel_aus_text(""), g.regel_aus_text(None)], [False, False])
 
+    # --- Argumente (07.12.2026): ein erfundener Schalter (`--ampel`, `--help`) startete früher den SCHARFEN Lauf
+    pruef("Argumente: keine oder nur --selbsttest = nichts Fremdes", [g.fremde_argumente(["x.py"]), g.fremde_argumente(["x.py", "--selbsttest"])], [[], []])
+    pruef("Argumente: --ampel, --help, -h und ein Tippfehler sind fremd", g.fremde_argumente(["x.py", "--ampel", "--help", "-h", "--selbstest"]), ["--ampel", "--help", "-h", "--selbstest"])
+    pruef("Argumente: neben dem erlaubten zählt nur das fremde", g.fremde_argumente(["x.py", "--selbsttest", "--dry"]), ["--dry"])
+    import subprocess  # noqa: PLC0415
+    # ⚠️ Der Test darf selbst NIE scharf laufen, auch wenn die Prüfung kaputt ist (die Mutationsprobe vom 07.12. startete sonst den echten Lauf):
+    # DRY=1 + Wegwerf-Dateien für Bericht und Stand — im Fehlerfall wird nur gelesen, nichts geschrieben.
+    with tempfile.TemporaryDirectory() as _t:
+        _lauf = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_behalten.py"), "--ampel"],
+                               capture_output=True, text=True, timeout=120,
+                               env={**os.environ, "DRY": "1", "BERICHT": os.path.join(_t, "bericht.md"), "STAND": os.path.join(_t, "stand.json")})
+    pruef("Argumente (echter Start): `--ampel` endet mit Exit 2, sagt «NICHTS geschrieben» und startet nicht (kein «START»)",
+          [_lauf.returncode, "NICHTS geschrieben" in _lauf.stderr, "START" in _lauf.stdout], [2, True, False])
+
     # --- Ampelzeile (schaufenster_ampel.behalten_zeile)
     import schaufenster_ampel as am
     with tempfile.TemporaryDirectory() as t:

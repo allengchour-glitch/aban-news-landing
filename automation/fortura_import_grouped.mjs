@@ -12,8 +12,13 @@
 import fs from 'node:fs';
 import { catTags } from './cat_tags.mjs';
 import { fortCatTags } from './fortura_cat.mjs';
+// 06.12.2026 (Landeseiten-QA E9): aufblasbare Frauen-/Männerpuppen (Scherzartikel für Erwachsene, Fortura/Widmann «Scherz & Sexy & Derbes») sind KEIN Kinderspielzeug —
+// `puppe\b` unten typisierte sie als «Spielzeug & Spiele» und brachte sie damit in «Kinder & Baby», «Spielzeug ab CH-Lager» und die Kinder-Kanäle. EINE Quelle: automation/erwachsenen_puppe.regex
+// (auch kategorie_rein_2.py, shop_kanal_luecke.mjs, kinder_erwachsenenpuppen_0612.py); Test: node automation/test_erwachsenen_puppe.mjs
+const ERWACHSENEN_PUPPE = new RegExp(fs.readFileSync(new URL('./erwachsenen_puppe.regex', import.meta.url), 'utf8').trim(), 'i');
 function forturaType(t){
   const tl=(t||'').toLowerCase();
+  if(ERWACHSENEN_PUPPE.test(tl))return 'Kostüme & Verkleidung';   // gleicher Rückfall wie am Ende dieser Funktion (kein Spielzeug, kein Kinder-Kanal)
   if(/luftballon|ballon(?!.*[aä]rmel)|girlande|konfetti|wimpel|partydeko|party-?set|tischdeko|servietten|pi[nñ]ata|folienballon|deko\b|banner\b|tischdecke|strohhalm/.test(tl))return 'Partydeko & Ballone';
   if(/spielzeug|puzzle|pl[üu]sch|kuscheltier|puppe\b|schwimmbrille|taucherbrille|wasserpistole|seifenblasen|kreisel|bausteine|knete|springseil|kartenspiel/.test(tl))return 'Spielzeug & Spiele';
   if(/badeset|schaumbad|badesalz|badebombe|seife\b|duschgel|bodylotion|pflegeset|kosmetikset/.test(tl))return 'Beauty & Pflege';

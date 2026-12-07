@@ -492,7 +492,19 @@ def selbsttest():
     return google_behalten_test.main()
 
 
+def fremde_argumente(argv):
+    """Alles ausser `--selbsttest`. 07.12.2026 (Routine-Runde, GEMESSEN): die Schalter dieses Skripts sind Umgebungsvariablen (DRY=1);
+    ein Argument wie `--ampel` oder `--help` war deshalb KEIN Trockenlauf, sondern startete den scharfen Lauf (zweimal in einer Minute,
+    3 Tags entfernt — die Wirkung des Tageslaufs, aber ungewollt). Ein fremdes Argument bricht jetzt ab, bevor etwas geschrieben wird."""
+    return [a for a in argv[1:] if a != "--selbsttest"]
+
+
 if __name__ == "__main__":
+    _fremd = fremde_argumente(sys.argv)
+    if _fremd:
+        print(f"google_behalten: unbekannte Argumente {_fremd} — Schalter sind Umgebungsvariablen (DRY=1 = Trockenlauf), erlaubt ist nur --selbsttest. "
+              "NICHTS geschrieben.", file=sys.stderr)
+        sys.exit(2)
     if "--selbsttest" in sys.argv:
         sys.exit(selbsttest())
     try:

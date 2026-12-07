@@ -3,6 +3,8 @@
   "skript": "anmeldungen_pruefen.mjs",
   "id": "anmeldungen-2026-10-24",
   "warum": "Von sechs Diensten ist nach der Statuspruefung vom 18.09. genau EINER echt angemeldet (Pinterest 200; Shopify 403, BigBuy 403, CJ 404, TikTok nein, Google unmoeglich). Laeuft diese eine Anmeldung ab, wird JEDER Browser-Auftrag still wertlos — und niemand merkt es, weil eine abgelaufene Sitzung aussieht wie eine normale Seite. Woechentlich, rein lesend. Meldet sich die Lage, wird die Landkarte in dropship/HETZNER-SERVER.md nachgezogen. [wiederkehrend, alle 7 Tag(e)]",
-  "stand": "laufend",
-  "hinweis": "Vor der Ausfuehrung gesichert. Steht hier spaeter immer noch \"laufend\", ist der Lauf mittendrin gestorben — dann VON HAND pruefen, was passiert ist, und den Auftrag nicht einfach wiederholen."
+  "stand": "verworfen",
+  "hinweis": "Vor der Ausfuehrung gesichert. Steht hier spaeter immer noch \"laufend\", ist der Lauf mittendrin gestorben — dann VON HAND pruefen, was passiert ist, und den Auftrag nicht einfach wiederholen. ⇒ Server seit 03.11. still; am 07.12. von der Sitzung verworfen. Rein lesende Reihe — nichts nachzuholen, sie wird neu angelegt, sobald der Agent wieder läuft.",
+  "verworfen": "2026-12-07T00:05:20Z",
+  "grund": "Server seit 03.11. still; am 07.12. von der Sitzung verworfen. Rein lesende Reihe — nichts nachzuholen, sie wird neu angelegt, sobald der Agent wieder läuft."
 }

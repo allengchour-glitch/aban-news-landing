@@ -52,6 +52,41 @@ const obereGrenze = w => {
   return teile.length ? Math.max(...teile) : 0;
 };
 
+// ⚠️ 07.12.2026 — PREIS-AUSREISSER AN DER QUELLE (Auftrag preis_ausreisser_importer_filter).
+// `obereGrenze()` oben preist eine Spanne mit der OBEREN Zahl; die Gruppenfilter der Importer lasen aber nur die UNTERE
+// («3.2 -- 390» zählte als 3.2). Solange die Auswahl-Pipeline das Produkt nicht in echte Varianten zerlegt (sie baut nur bis
+// Spreizung 2×, sonst MANUELL), trägt die EINE Standardvariante den Höchstpreis: «Kissenbezug» CHF 441.90 bei EK 322 (der
+// Nachbar 21.90), «Drehfutter» CHF 4'245.90 — im Shop, im Google-Feed, in jeder Kollektion.
+// GEMESSEN 07.12.: 115 von 10'430 Produkten mit offener Auswahl hatten eine CJ-Spreizung ≥ 5× (97 davon unter CHF 100 Shoppreis,
+// also ausserhalb der Wache preis_ausreisser_wache.py). Von den 3'538 Neuimporten der letzten 14 Tage trifft der Filter 26 (0,73 %,
+// ~1,9/Tag, alle mit offener Auswahl). Echte Variantenprodukte (2'770 der 3'538) zeigen im Shop nur selten eine weite Spreizung: 21 mit
+// ≥ 2×, 5 mit ≥ 3×, keines mit ≥ 5× (nur 2 der 21 liegen am Preisboden 16.90, der die Spreizung drückt) — der Filter kostet also
+// höchstens einzelne Variantenprodukte. cj_sku_import hat seinen eigenen Deckel (MAXCHF 200); cj_gaps_import preist mit dem BILLIGSTEN
+// Variantenpreis und hat einen Kostendeckel: beide brauchen den Filter nicht.
+// `spannenFaktor` liest dieselben Zahlen wie `obereGrenze` (gleicher Trenner, gleiches parseFloat): obere / untere Zahl der
+// Spanne, 0 wenn es keine Spanne ist («12.5», «», null, eine Zahl). Eine Null als untere Zahl zählt nicht (Preise sind > 0).
+export const spannenFaktor = w => {
+  if (typeof w === 'number') return 0;   // eine einzelne Zahl ist nie eine Spanne (und «1e-7» soll nicht am «-» zerfallen)
+  const t = ('' + w).split(/[-–—]/).map(x => parseFloat(x)).filter(x => !isNaN(x) && x > 0);
+  return t.length > 1 ? Math.max(...t) / Math.min(...t) : 0;
+};
+// SPANNE_MAX (Umgebungsvariable) = Faktor, ab dem ein Importer die Ware überspringt. Standard 5. «0» schaltet den Filter AUS
+// (nur ausdrücklich); leer oder unlesbar («abc», «-3») fällt auf den Standard zurück — ein Tippfehler darf den Schutz nicht still
+// abschalten.
+export const SPANNE_MAX_STANDARD = 5;
+export const spannenMax = (roh = process.env.SPANNE_MAX) => {
+  const s = ('' + (roh ?? '')).trim();
+  if (s === '') return SPANNE_MAX_STANDARD;
+  const v = Number(s);
+  return Number.isFinite(v) && v >= 0 ? v : SPANNE_MAX_STANDARD;
+};
+export const SPANNE_MAX = spannenMax();
+// EINE Entscheidung für alle Importer: gibt den Faktor zurück, wenn die Spanne zu weit ist (wahr), sonst 0 (falsch).
+export const spanneZuWeit = (w, max = SPANNE_MAX) => {
+  const f = spannenFaktor(w);
+  return max > 0 && f >= max ? f : 0;
+};
+
 // 24.11.2026 — VERSANDGEWICHT STATT NETTOGEWICHT. CJ liefert drei Gewichte: productWeight (Ware ohne Verpackung),
 // packingWeight und variantWeight (das, wonach CJ die Fracht berechnet). Bestellung #1046 (Mini-Projektor): productWeight
 // 100 g, packingWeight = variantWeight = 629 g; gerechnet wurde mit 100 g → Fracht CHF 5.03 statt ~11.4, Preis 31.90 statt

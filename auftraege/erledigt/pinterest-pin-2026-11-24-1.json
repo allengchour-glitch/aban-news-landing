@@ -1,0 +1,9 @@
+{
+  "typ": "skript",
+  "skript": "pinterest_pin_erstellen.mjs",
+  "id": "pinterest-pin-2026-11-24-1",
+  "warum": "Täglicher Pin-Plan (Betreiber 22.09.: mehr Besucher; Pinterest nicht unter dem Social-Stopp). Genau EIN Pin aus auftraege/pinterest_pins_queue.tsv, Quittung vor Nebenwirkung (Pinnwand vorher/nachher). 1 von 10 heute.",
+  "stand": "verworfen",
+  "verworfen": "2026-12-07T00:05:20Z",
+  "grund": "Veralteter Tagesauftrag (nie geclaimt, es wurde KEIN Pin gesetzt): Server seit 03.11. still; am 07.12. von der Sitzung verworfen. Bei Wiederanlauf wären sonst 100 Tages-Pins als Stoss gelaufen. Die Queue-Einträge bleiben unberührt, der nächste Tagesplan legt frische Aufträge an."
+}

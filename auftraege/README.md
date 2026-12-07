@@ -68,6 +68,7 @@ scipy/av/ffmpeg, Stash-Zahl, Platte, `/tmp`, RAM, Swap — jeder spätere Schrit
 | `umgeleitet` | **angekommen ist etwas anderes** — Einwilligungswand, Bot-Wand, fremder Gastgeber |
 | `fehler` | alles andere, mit Grund |
 | `laufend` | **mittendrin gestorben** — von Hand prüfen, NICHT einfach wiederholen |
+| `verworfen` | **nie (zu Ende) ausgeführt und bewusst aus dem Kasten genommen** (Server still, Auftrag veraltet; Beleg 20.10. und 07.12.2026). Trägt `verworfen` (Zeit) und `grund`; eine verworfene Pin-Quittung hat kein `ergebnis`, die Queue-Einträge bleiben also frei. Gemacht von `automation/auftraege_stau_entschaerfen.py` (Sperre: nur bei stillem Puls; Sicherung + `--zurueck`) — ein Mensch oder eine Sitzung, nie der Runner |
 
 `nicht-angemeldet` ist ein eigener Stand, weil sonst der gefährlichste Fall still wäre: ein
 Merchant-Auftrag liefert sonst einen hübschen Screenshot **der Login-Maske**, und die

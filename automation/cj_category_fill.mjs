@@ -73,7 +73,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // Boden von preis_verlustschutz — die 04.10. in cj_preis.mjs eingebaute Korrektur (bodenVerlustschutz, aufNeunzig)
 // kam hier nie an. Jetzt gilt EINE Quelle: cj_preis.mjs (wie cj_sku_import.mjs seit dem 27.08.).
 // Signaturen identisch: chf(usd, grams) → String .90 · kosten(usd, grams) → String · gewicht(grams) → {measurement} | {}.
-import { chf, kosten, gewicht, versandGewicht } from './cj_preis.mjs';
+import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.mjs';   // 07.12.2026: spanneZuWeit = Preis-Ausreisser-Filter (SPANNE_MAX, Standard 5, 0 = aus)
 
 // ── Fashion-Modus (Zalando-Stil): CJ-Varianten "Farbe-Grösse" → Shopify Farbe+Grösse-Optionen ──
 // Farbtabelle liegt seit 21.08.2026 in automation/farben_de.mjs — es gab drei
@@ -741,6 +741,10 @@ for(const [cat,label] of grp.cats){
    if(akkuEinzeln(nm)){console.log(`  ⛔ Einzel-Akku (kein CH-Versand) übersprungen: ${nm.slice(0,60)}`);continue;}
    if(waffenNachbildung(nm)){console.log(`  ⛔ Schusswaffen-Nachbildung übersprungen: ${nm.slice(0,60)}`);continue;}
    const pr=parseFloat((''+p.sellPrice).split('--')[0])||0; if(pr<grp.minP||pr>grp.maxP)continue;
+   // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): das Fenster oben liest nur die UNTERE Zahl, chf() preist mit der OBEREN
+   // («3.2 -- 390» → Standardvariante CHF 500). Ab Faktor SPANNE_MAX (Standard 5; SPANNE_MAX=0 = aus) gar nicht erst anlegen — vor product/query,
+   // also ohne CJ-Punkte. Gemessen: 0,73 % der Neuimporte (~1,9/Tag), Zahlen und Kosten in cj_preis.mjs.
+   { const sp=spanneZuWeit(p.sellPrice); if(sp){console.log('  skip(preisspanne)',sp.toFixed(1)+'x',nm.slice(0,40));continue;} }
    // GEWICHTSDECKEL (14.09.2026): die Fracht CN→CH hängt am Gewicht (3.84+16.42·kg), schwere Ware
    // verliert im Rabattkorb Geld (Messung 03.09.: 781 von 811 Verlustfällen >712 g). Gruppen mit
    // maxG (Gramm) überspringen Ware darüber. CJ nennt Gewichte auch als SPANNE «350-512» → OBERE

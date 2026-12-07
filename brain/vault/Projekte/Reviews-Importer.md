@@ -1,10 +1,24 @@
 ---
-tags: [projekt, conversion, bereit]
+tags: [projekt, conversion, gestoppt, erledigt]
 quelle: CLAUDE.md
 gelernt: 2026-09-07
-status: wartet-auf-token
+status: gestoppt
 ---
 # Reviews-Importer — der billigste Conversion-Hebel
+
+**GESTOPPT — Gegenmessung 06.12.: Token da, Import per Betreiber-Stopp A (20.10.) aus.**
+
+Gemessen 06.12.2026 23:55 UTC bis 07.12.2026 00:40 UTC:
+
+1. `JUDGEME_PRIVATE_TOKEN` ist in der Umgebung gesetzt; der Importer hat bis zum Stopp 351 Produkte und 1'848 Posts nach Judge.me geschrieben (`dropship/_bewertungen_stopp.txt`).
+2. Stopp-Datei `dropship/_bewertungen_stopp.txt` (12.10.; Betreiber-Entscheid «A» vom 20.10.: Bewertungen kommen nur von echten Käufer:innen des Shops — der Import stellte Lieferanten-Kommentare als «Käufer:in beim Lieferanten» mit Platzhalter-Adresse ein, siehe [[Fake-Reviews]]).
+3. PR #3289 «Bewertungs-Import: Betreiber-Stopp … auch auf main» ist am 30.11.2026 07:22:42 UTC gemergt; `origin/main:automation/cj_reviews_import.mjs` beendet sich bei vorhandener Stopp-Datei mit Exit 0 (Zeilen 54–60), und die Datei steht auf main.
+4. `cj-reviews.yml` läuft planmässig weiter (74 Läufe, die acht jüngsten success, der neueste 06.12. 20:58Z). Der Regelbetrieb bricht bei leerem Token mit Exit 1 ab — der Token ist also auch in den Actions-Secrets gesetzt — und schreibt wegen des Stopps nichts.
+5. Judge.me-Wache (`dropship/JUDGEME-WACHE.md`, 06.12. 10:51 UTC): NACH-STOPP 119 veröffentlicht, 1'191 ausgeblendet, 0 neu seit der letzten Messung («Altbestand sichtbar» — Ausblenden entscheidet der Betreiber).
+
+**Nicht scharf stellen.** Der Satz «Zum Scharfstellen fehlen nur Zugangsdaten» weiter unten ist überholt; den Stopp aufzuheben (Datei löschen) ist ausschliesslich Sache des Betreibers.
+
+## Stand 07.09.2026 (Historie — überholt)
 
 **518 von 529 cj-real-Produkten (98 %) haben keine Sterne und keine Reviews** (gemessen vom
 `conversion_radar`, 27.06.). Sterne sind der stärkste bekannte Conversion-Hebel, den man ohne

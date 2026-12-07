@@ -13,12 +13,17 @@ import { spawnSync } from 'node:child_process';
 import { produktdetails, specZeilen, blockZeilen, upgradeErlaubt, zusammenfuehren, blockHtml } from './cj_specs.mjs';
 import { takt as cjTakt } from './cj_takt.mjs';
 import { gesperrt as werbetestGesperrt, HINWEIS as WERBETEST_HINWEIS } from './lib/werbetest_sperre.mjs';
+import { reihenfolge, vornOffen } from './lib/specs_reihenfolge.mjs';
 
 const SHOP = 'au3j0y-hq.myshopify.com';
 const TOK = (fs.existsSync('/tmp/cj_shop_token.txt') ? fs.readFileSync('/tmp/cj_shop_token.txt', 'utf8') : '').trim();
 const CJT = (() => { try { return JSON.parse(fs.readFileSync('/tmp/cj_token.json', 'utf8')).accessToken; } catch { return ''; } })();
 const PRIO = 'dropship/_cj_specs_prio.txt';
 const LEDGER = 'dropship/_cj_specs_done.txt';
+// 07.12.2026 (Auftrag uhren_datenblatt_tempo_entscheid): Handles in dropship/_cj_specs_vorn.txt (Erzeuger automation/uhren_specs_vorn.py: Uhren ohne Block, zuerst die mit Bestellung/Besuchen)
+// kommen VOR der Prio-Liste dran — gleiche Slots (SPECS_ANTEIL_S unverändert), gleiche Punkte. VORN=0 schaltet es ab (alte Reihenfolge).
+const VORN = 'dropship/_cj_specs_vorn.txt';
+const VORN_AN = process.env.VORN !== '0';
 const DRY = process.env.DRY === '1';
 const LIMIT = parseInt(process.env.LIMIT || process.env.CAP || '40', 10);
 // 05.12.2026 (Betreiber «cj details in unseren shop auch gleich oder besser»): HANDLES=a,b,c arbeitet genau diese Produkte ab (am Ledger und an der Prio-Liste
@@ -103,7 +108,9 @@ async function main() {
   if (!TOK || !CJT) { console.log('PAUSE (Token fehlt)'); return; }
   if (!fs.existsSync(PRIO)) { console.log('FERTIG: keine Prioritätsliste'); return; }
   const done = new Set(fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, 'utf8').split('\n').map(l => l.split('\t')[0]).filter(Boolean) : []);
-  const offen = fs.readFileSync(PRIO, 'utf8').split('\n').map(l => l.trim().split('\t')[0]).filter(h => h && !h.startsWith('#') && !done.has(h));
+  const vornText = VORN_AN && fs.existsSync(VORN) ? fs.readFileSync(VORN, 'utf8') : '';
+  const offen = reihenfolge({ vornText, prioText: fs.readFileSync(PRIO, 'utf8'), done });
+  if (vornText && !HANDLES.length) console.log(`Reihenfolge: ${vornOffen(vornText, done)} Handles aus ${VORN} zuerst, danach die Prio-Liste (${offen.length} offen gesamt)`);
   // 13.10.2026 Werbetest A: beworbene Produkte bis Testende nicht schreiben (dropship/_werbetest_sperre.txt). KEINE Quittung —
   // sie bleiben in der Prio-Liste und kommen nach dem Ende der Sperre von selbst dran (Silberarmband stand auf Pos. 499).
   const handles = (HANDLES.length ? HANDLES : offen).filter(h => { if (!werbetestGesperrt(h)) return true; console.log(`  ${WERBETEST_HINWEIS} ${h}`); return false; });

@@ -47,10 +47,13 @@ const POD_TAG = /^(?:printful.*|pod|selbst-gestalten|shirt-zum-selbstgestalten|w
 export const istEditorPod = p => /luxe-studio/i.test(p.templateSuffix || '') || (p.tags || []).some(t => POD_TAG.test(String(t).trim()));
 // Zusatzregeln NUR für diesen Nachzieher (strenger als publish_guard; ein Fehltreffer heisst nur «nicht nachgezogen»).
 const ZUSATZ_TAGS = new Set(['ueberwachungstechnik', 'verdeckte-ueberwachung', 'raucher', 'smoke-zubehoer', '18plus', 'erotik', 'medizinprodukt-pruefen']);
+// 06.12.2026 (E9): Erwachsenen-Puppen nie in die Shop-App nachziehen (Betreiber-Auftrag «aus der Shop-App depublizieren»; sonst machte ein scharfer Lauf es rückgängig). EINE Quelle: erwachsenen_puppe.regex
+const ERWACHSENEN_PUPPE = new RegExp(fs.readFileSync(path.join(HIER, 'erwachsenen_puppe.regex'), 'utf8').trim(), 'i');
 const ZUSATZ_TITEL = [
   ['titel:ueberwachung', /\b(?:mini[- ]?kamera|spy|spionage|versteckte\s+kamera|hidden\s+camera|abhör|wanze)/i],
   ['titel:tabak', /\b(?:shisha|hookah|wasserpfeife|tabak|zigarette|e-?zig|vape|bong|grinder|rauchen|raucher)/i],
   ['titel:erotik', /\b(?:erotik|erotisch|sex(?:spielzeug|toy|y\s+dessous)?\b|vibrator|dildo|bdsm|fetisch)/i],
+  ['titel:erwachsenenpuppe', ERWACHSENEN_PUPPE],
 ];
 export function zusatzGruende(p, text = '') {
   const g = [];

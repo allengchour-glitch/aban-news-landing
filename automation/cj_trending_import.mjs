@@ -40,7 +40,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // $9.49 · $15.77 · $19.35 (Orders #1011, LX1013, LX1015) — die Fracht hängt am Gewicht.
 // Dazu trug er noch den Aufschlag `landed+5`, der am 20.08. als 2 Franken UNTER den Kosten
 // nachgewiesen wurde. Beides kommt jetzt aus cj_preis.mjs.
-import { chf, kosten, gewicht, versandGewicht } from './cj_preis.mjs';
+import { chf, kosten, gewicht, versandGewicht, spanneZuWeit } from './cj_preis.mjs';   // 07.12.2026: spanneZuWeit = Preis-Ausreisser-Filter (SPANNE_MAX, Standard 5, 0 = aus)
 
 // ── Fashion-Modus (Zalando-Stil): CJ-Varianten "Farbe-Grösse" → Shopify Farbe+Grösse-Optionen ──
 // Farbtabelle liegt seit 21.08.2026 in automation/farben_de.mjs — es gab drei
@@ -264,6 +264,9 @@ for(let page=PSTART;page<PSTART+PAGES;page++){
   const nm=p.productNameEn||'';
   if(!nm||done.has(String(p.pid))||BAN.test(nm)||akkuEinzeln(nm))continue;
   const _pp=(''+p.sellPrice).split('--'); const _lo=parseFloat(_pp[0])||0, _hi=parseFloat(_pp[1]||_pp[0])||_lo; if(_hi<1.5||_lo>90)continue;
+  // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): _hi/_lo sieht nur «a -- b» — «4.41-12.22» (ein Bindestrich) bliebe _hi=_lo. Darum die gemeinsame
+  // Entscheidung aus cj_preis.mjs (beide Schreibweisen). chf() preist mit der OBEREN Zahl; ab Faktor SPANNE_MAX (Standard 5; 0 = aus) nicht anlegen.
+  { const sp=spanneZuWeit(p.sellPrice); if(sp){console.log('  skip(preisspanne)',sp.toFixed(1)+'x',nm.slice(0,40));continue;} }
   cand.push(p);
  }
  fs.writeFileSync(CURF,String(page+1));

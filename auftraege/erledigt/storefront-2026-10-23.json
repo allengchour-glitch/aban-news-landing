@@ -3,6 +3,8 @@
   "typ": "skript",
   "skript": "storefront_wahrheit.mjs",
   "warum": "Taegliche Pruefung der oeffentlichen Seite von einer ECHTEN Besucher-IP. Von unserer eigenen IP ist sie nicht pruefbar (Bot-Cache, 19.08. gemessen). Handy-Breite, weil 77 % des Verkehrs Handy ist.",
-  "stand": "laufend",
-  "hinweis": "Vor der Ausfuehrung gesichert. Steht hier spaeter immer noch \"laufend\", ist der Lauf mittendrin gestorben — dann VON HAND pruefen, was passiert ist, und den Auftrag nicht einfach wiederholen."
+  "stand": "verworfen",
+  "hinweis": "Vor der Ausfuehrung gesichert. Steht hier spaeter immer noch \"laufend\", ist der Lauf mittendrin gestorben — dann VON HAND pruefen, was passiert ist, und den Auftrag nicht einfach wiederholen. ⇒ Server seit 03.11. still; am 07.12. von der Sitzung verworfen. Rein lesende Reihe — nichts nachzuholen, sie wird neu angelegt, sobald der Agent wieder läuft.",
+  "verworfen": "2026-12-07T00:05:20Z",
+  "grund": "Server seit 03.11. still; am 07.12. von der Sitzung verworfen. Rein lesende Reihe — nichts nachzuholen, sie wird neu angelegt, sobald der Agent wieder läuft."
 }

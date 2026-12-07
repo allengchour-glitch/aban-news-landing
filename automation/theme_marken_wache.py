@@ -52,6 +52,11 @@ MARKEN = [
     ("templates/product.json", "LX-FR-ANLASS-0312", "Gelber Weihnachts-Kasten (lux_anlass_hinweis) auf /fr französisch, deutsche Ausgabe unverändert — automation/fr_anlass_hinweis_0312.py"),
     ("templates/product.lxszene.json", "LX-FR-ANLASS-0312", "Gelber Weihnachts-Kasten (lux_anlass_hinweis) auf /fr französisch, deutsche Ausgabe unverändert — automation/fr_anlass_hinweis_0312.py"),
     ("templates/product.viele-varianten.json", "LX-FR-ANLASS-0312", "Gelber Weihnachts-Kasten (lux_anlass_hinweis) auf /fr französisch, deutsche Ausgabe unverändert — automation/fr_anlass_hinweis_0312.py"),
+    # 06.12.2026 Landeseiten-QA E6 (automation/druck_lieferzeit_0612.py, Rückweg --zurueck): Druck-Variante des gelben Weihnachtshinweises + ehrliche Druck-Lieferzeit im Hilfe-Assistenten
+    ("templates/product.json", "LX-DRUCK-WEIHNACHT-0612", "Druck-Variante des gelben Weihnachtshinweises (Druck auf Bestellung, ohne «Direktversand aus Asien») — automation/druck_lieferzeit_0612.py"),
+    ("templates/product.lxszene.json", "LX-DRUCK-WEIHNACHT-0612", "Druck-Variante des gelben Weihnachtshinweises (Druck auf Bestellung, ohne «Direktversand aus Asien») — automation/druck_lieferzeit_0612.py"),
+    ("templates/product.viele-varianten.json", "LX-DRUCK-WEIHNACHT-0612", "Druck-Variante des gelben Weihnachtshinweises (Druck auf Bestellung, ohne «Direktversand aus Asien») — automation/druck_lieferzeit_0612.py"),
+    ("sections/lux-assistent.liquid", "7–14 Werktage oder 10–20 Werktage, je nach Druckpartner", "Hilfe-Assistent nennt für Druck-Ware beide Spannen statt pauschal 7–14 Werktage (E6) — automation/druck_lieferzeit_0612.py"),
     ("templates/cart.json", "LX-FR-WARENKORB-0312", "Vertrauenszeilen im Warenkorb (lux_cart_trust) auf /fr französisch, deutsche Ausgabe unverändert — automation/fr_warenkorb_0312.py"),
     ("snippets/cart-summary.liquid", "LX-FR-WARENKORB-0312", "Versandzeile unter der Summe (.lux-gratisversand) auf /fr französisch — automation/fr_warenkorb_0312.py"),
     ("layout/theme.liquid", "LX-FR-WARENKORB-0312", "Gratis-Versand-Balken (.luxe-ship-bar) auf /fr französisch (Beobachter-Skript nur auf /fr) — automation/fr_warenkorb_0312.py"),
