@@ -115,12 +115,13 @@ python3 tools/taegliche_pruefungen.py --selbsttest | --mutation       # Auswertu
 Preise CHF 27.90 / 22.90 / 39.90 / 28.90, Knopf 168 × 44 px, Marke im HTML; Gegenprobe Langmantel: Theme-Leiste `stuck=true`, keine `.lspod-leiste`. **Gegenprobe am echten Shop (22:25 UTC, Exit 1):**
 `/products/magnet-zum-selbstgestalten` (gesperrt) und die normale Langmantel-Seite als «Selbstgestalten-Seite» angegeben melden beide `NICHT … Leiste fehlt`, die erste mit dem Zusatz «gesperrt,
 data-lspod-blocked»; die Gegenprobe selbst bleibt ok.
+**Über den echten Startweg der Tagesprüfungen** (`_start()` + `bewerte()` aus `tools/taegliche_pruefungen.py`, nur dieser Eintrag, 22:36 UTC, Exit 0, 43 s): `✅ POD-KAUFLEISTE: 4 von 4 Selbstgestalten-Seiten mit Leiste im Bild (Preis + Knopf), Gegenprobe ok (schwarzer-langmantel-mit-fellkragen-602100: Theme-Leiste stuck=true, keine .lspod-leiste)`. Die Umgebung des Aufsehers trägt dieselben Proxy-Variablen wie diese Sitzung (nur Namen geprüft).
 
 **Tests (alle ohne Netz, schreiben nichts im Repo):**
-- `node tools/pod_kaufleiste_wache.mjs --selbsttest` — SELBSTTEST_ERGEBNIS
-- derselbe Selbsttest an einer **Kopie in einem anderen Pfad** (samt `browser.mjs`, Arbeitsverzeichnis `/`): KOPIE_ERGEBNIS
-- Mutationsprobe `mutation_wache.mjs`: MUTATION_ERGEBNIS
-- `python3 tools/taegliche_pruefungen.py --selbsttest` — TAEGLICH_ERGEBNIS (vorher 79 Prüfungen und 19 Mutanten): Art `wache` mit allen Schutzbedingungen einzeln, Kreuzprobe mit dem echten Erzeuger
+- `node tools/pod_kaufleiste_wache.mjs --selbsttest` — **116 Prüfungen, alle grün** (reine Funktionen · 25 Leisten-Seiten · 5 Normalseiten · 15 Ende-zu-Ende-Szenarien gegen einen lokalen Server: alles gut, Seite ohne Leiste, 404, 429 bleibt, 429 nur einmal, Umleitung, gesperrte Seite, Ausweichseite der Gegenprobe, durchgeschlagene Leiste, keine Gegenprobe, leere Liste, Zeitbudget leer, blindes / taubes Gerät, blinde Gegenprobe)
+- derselbe Selbsttest an einer **Kopie in einem anderen Pfad** (samt `browser.mjs`, Arbeitsverzeichnis `/`): **116 Prüfungen grün**, Exit 0 (die Kopie ist nur `pod_kaufleiste_wache.mjs` + `browser.mjs` in einem Wegwerf-Ordner; die Prüfung der echten `seiten.txt` entfällt dort, weil sie fehlt, und sagt das)
+- Mutationsprobe `mutation_wache.mjs`: **39 von 39 Mutanten erkannt** (je eine Schutzbedingung ausgebaut: display/visibility/Deckkraft/Vorfahr, Bildanteil und seine Schwelle, Preis leer/0, Knopf fehlt/zu klein/ohne Text/falsches oder fehlendes Sprungziel/verdeckt, doppelte Leiste, «keine Leiste = sichtbar», Normalseiten-Bedingungen, Schlusszeile und Ausstiegscode, Eichprobe, Gegenprobe, 404, zweiter Versuch, Zeitbudget, Stabilität über zwei Messungen, Adressliste, Aufruf), die unveränderte Kopie an anderem Pfad zuerst grün; ≈ 5 min
+- `python3 tools/taegliche_pruefungen.py --selbsttest` — **105 Prüfungen** und Mutationsprobe **31 von 31** (vorher 79 Prüfungen und 19 Mutanten; ein Mutant — «Meldung nimmt die letzte statt der ersten ⚠️-Zeile» — überlebte zuerst und bekam seinen Test): Art `wache` mit allen Schutzbedingungen einzeln, Kreuzprobe mit dem echten Erzeuger
   (`--formatprobe`: ändert jemand dort das Präfix oder den Ausstiegscode, schlägt es hier an), Zeitgrenze, Umgebung.
 
 **Grenzen:** nur Chromium mit Handy-Emulation (kein WebKit/Firefox, keine echten iOS-/Android-Geräte, keine Safari-Werkzeugleiste, kein TikTok-In-App-Browser); EN/IT sind unveröffentlicht

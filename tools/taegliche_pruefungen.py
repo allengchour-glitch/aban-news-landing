@@ -10,6 +10,8 @@ Einzige Schreibstellen (beide Repo-Dateien, nie der Shop): WEARABLE-BILDER legt 
 (DRY-Modus des Werkzeugs); UHREN-DATENBLATT schreibt EINE Tageszeile in dropship/_uhren_datenblatt_verlauf.tsv — nur weil dieser Lauf der Prüfung
 VERLAUF_SCHREIBEN=1 mitgibt (`UMGEBUNG`), ein Handaufruf von uhren_specs_vorn.py schreibt nichts.
 Jede Prüfung bekommt eine bereinigte Umgebung (`umgebung()`: SCHARF/LIVE/HEIL_* aus dem Aufseher fliegen raus, sonst schriebe ein vergessener Schalter).
+Dazu (07.12.2026, Folgeaufgabe 4): POD-KAUFLEISTE — Browser-Messung der klebenden Handy-Leiste auf den vier Selbstgestalten-Seiten (tools/pod_kaufleiste_wache.mjs, Bericht
+dropship/POD-KAUFLEISTE-0712.md): öffnet 5 Seiten des Live-Shops im 10-s-Takt (≈ 1 min), schreibt weder Datei noch Shop; Eichprobe und Gegenprobe sind im Werkzeug eingebaut.
 
   python3 tools/taegliche_pruefungen.py              alle Prüfungen (≈ 1 min); Exit 1, wenn eine Zeile mit ⚠️ beginnt
   python3 tools/taegliche_pruefungen.py --selbsttest Gegenprobe (kein Netz, schreibt nichts)
@@ -21,6 +23,8 @@ Auswertungsarten (Spalte «art»):
   zeile    die Ausgabe trägt «<NAME>: ok» und weder ⚠️ noch «unklar»
   info     Kennzahl + Tempo (Uhren-Datenblatt): ⚠️ bei Exit ≠ 0 ODER wenn die Ausgabe eine Zeile mit «⚠️ TEMPO» trägt (uhren_specs_vorn.py: zu langsam,
            kein Fortschritt, Ziel verfehlt); die Zeile des Aufsehers zeigt dann Zahl UND Tempo, bei ✅ die Zahl und (falls vorhanden) die «Tempo:»-Zeile
+  wache    Browser-Wächter mit eigener Schlusszeile (POD-KAUFLEISTE): ok = Exit 0 UND keine Zeile, die mit ⚠️ beginnt (Exit 0 ohne Ausgabe = still); ⚠️ sonst, mit der
+           ersten ⚠️-Zeile des Werkzeugs OHNE das doppelte Präfix «⚠️ NAME:» als Meldung (Absturz ohne eigene ⚠️-Zeile: die letzte Zeile)
   heil     Wearable-Hauptbilder: Exit 0 UND eine «FERTIG: … Befunde 0»-Zeile = ok; Befunde > 0, Exit ≠ 0 (3 = Kandidatenliste unvollständig)
            oder keine FERTIG-Zeile («kein Shop-Token → No-op» ist KEIN Befund «sauber») = ⚠️
 """
@@ -42,11 +46,15 @@ PRUEFUNGEN = [
     ("UHREN-DATENBLATT", ["python3", "automation/uhren_specs_vorn.py", "--fortschritt"], "info", "--fortschritt"),
     # DRY ist der Standard des Werkzeugs; es schreibt nur Ledgerzeilen. Ein Treffer bleibt ⚠️, bis er gesichtet und per SCHARF/von Hand erledigt ist.
     ("WEARABLE-BILDER", ["python3", "automation/bild_heilversprechen.py"], "heil", "bild_heilversprechen.py"),
+    # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
+    ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]
 UMGEBUNG = {"WEARABLE-BILDER": {"HEIL_KANDIDATEN": "wearable"},
             "UHREN-DATENBLATT": {"VERLAUF_SCHREIBEN": "1"}}   # nur dieser Lauf schreibt die Tageszeile des Uhren-Verlaufs; ein Handaufruf von --fortschritt schreibt nichts
 ZEIT = 300  # Sekunden je Prüfung
-ZEIT_JE = {"WEARABLE-BILDER": 600}  # Tesseract liest je neuem Handle bis zu mehrere Bilder
+ZEIT_JE = {"WEARABLE-BILDER": 600,  # Tesseract liest je neuem Handle bis zu mehrere Bilder
+           "POD-KAUFLEISTE": 600}   # 5 Seiten im 10-s-Takt ≈ 1 min; das Werkzeug hat ein eigenes Zeitbudget von 420 s und eine Wache bei 540 s, diese Grenze kommt danach
+WARN = "\u26a0\ufe0f"  # «⚠️» MIT Variationsselektor U+FE0F — so beginnen die Zeilen, die der Aufseher druckt (Selbsttest prüft die Bytes)
 SCHALTER_RAUS = ("SCHARF", "LIVE", "DRY", "CAP")  # + alles mit Präfix HEIL_
 
 
@@ -61,6 +69,11 @@ def umgebung(name, basis):
 def letzte_zeile(out, n=170):
     zeilen = [z.strip() for z in (out or "").splitlines() if z.strip()]
     return (zeilen[-1] if zeilen else "(keine Ausgabe)")[:n]
+
+
+def _ohne_praefix(name, text):
+    """Rein: nimmt ein führendes «⚠️ NAME:» bzw. «NAME:» weg. Die Zeile des Aufsehers beginnt selbst mit «⚠️ NAME:», sonst stünde der Name doppelt dort."""
+    return re.sub(r"^(?:" + WARN + r"\s*)?" + re.escape(name) + r":\s*", "", text or "", count=1)
 
 
 def bewerte(name, art, rc, out):
@@ -92,6 +105,12 @@ def bewerte(name, art, rc, out):
             return False, erste + " · " + warn[0][:260]
         tempo = [z for z in zeilen if z.startswith("Tempo:")]
         return True, erste + (" · " + tempo[0][:200] if tempo else "")
+    if art == "wache":
+        zeilen = [z.strip() for z in (out or "").splitlines() if z.strip()]
+        warn = [z for z in zeilen if z.startswith(WARN)]       # JEDE Zeile zählt: das Werkzeug druckt die ⚠️-Schlusszeile zuletzt, ein Nachtrag dahinter darf sie nicht verstecken
+        if rc == 0 and not warn:
+            return True, (_ohne_praefix(name, zeilen[-1])[:300] if zeilen else "still (der Wächter schweigt, wenn nichts zu melden ist)")
+        return False, _ohne_praefix(name, warn[0] if warn else (zeilen[-1] if zeilen else "(keine Ausgabe)"))[:400]
     if art == "heil":
         fertig = [z.strip() for z in (out or "").splitlines() if z.strip().startswith("FERTIG:")]
         if rc != 0:
@@ -288,6 +307,52 @@ def selbsttest():
     for name, cmd, art, modus in PRUEFUNGEN:
         gleich(f"{name}: Lesemodus «{modus}» im Befehl", any(modus in teil for teil in cmd), True)
         gleich(f"{name}: Werkzeug vorhanden ({cmd[1]})", os.path.exists(os.path.join(REPO, cmd[1])), True)
+    # POD-KAUFLEISTE (07.12.2026, Folgeaufgabe 4): Browser-Wächter tools/pod_kaufleiste_wache.mjs, Art «wache». Jede Schutzbedingung hat einen Fall, in dem NUR sie entscheidet.
+    gleich("WARN trägt den Variationsselektor U+FE0F (so beginnen die Zeilen des Aufsehers und des Werkzeugs)", WARN.encode("utf-8"), b"\xe2\x9a\xa0\xef\xb8\x8f")
+    pod = [p for p in PRUEFUNGEN if p[0] == "POD-KAUFLEISTE"]
+    gleich("POD-KAUFLEISTE steht genau einmal in PRUEFUNGEN", len(pod), 1)
+    gleich("POD-KAUFLEISTE: Art «wache» (nur sie erkennt eine ⚠️-Zeile bei Exit 0 und druckt den Namen nicht doppelt)", pod[0][2] if pod else None, "wache")
+    gleich("POD-KAUFLEISTE: der Befehl ist Node + Werkzeug ohne Argumente (Live-Prüfung der Liste; kein Schreibschalter)", pod[0][1] if pod else None, [NODE, "tools/pod_kaufleiste_wache.mjs"])
+    gleich("POD-KAUFLEISTE: Zeitgrenze mindestens 600 s (das Werkzeug hat 420 s Budget und eine eigene Wache bei 540 s)", ZEIT_JE.get("POD-KAUFLEISTE", ZEIT) >= 600, True)
+    gleich("POD-KAUFLEISTE: ein geerbter Schreibschalter des Aufsehers erreicht das Werkzeug nicht", [k for k in ("SCHARF", "LIVE", "DRY", "CAP", "HEIL_X") if k in umgebung("POD-KAUFLEISTE", {"SCHARF": "1", "LIVE": "1", "DRY": "1", "CAP": "5", "HEIL_X": "1", "PATH": "/usr/bin"})], [])
+    pod_gut = ("SICHTBAR leiste y=787..844 preis=CHF 27.90 knopf=168x44px marke=ja https://luxestyle.ch/products/a\n"
+               "GEGENPROBE ok       Theme-Leiste stuck=true, keine .lspod-leiste https://luxestyle.ch/products/n\n"
+               "POD-KAUFLEISTE: 4 von 4 Selbstgestalten-Seiten mit Leiste im Bild (Preis + Knopf), Gegenprobe ok (n: Theme-Leiste stuck=true, keine .lspod-leiste)\n")
+    pod_schlecht = ("SICHTBAR leiste y=787..844 preis=CHF 27.90 knopf=168x44px marke=ja https://luxestyle.ch/products/a\n"
+                    "NICHT    Leiste fehlt (Marke fehlt) https://luxestyle.ch/products/b\n"
+                    f"{WARN} POD-KAUFLEISTE: 3 von 4 Selbstgestalten-Seiten mit Leiste im Bild — b: Leiste fehlt (Marke fehlt) · Gegenprobe ok → dropship/POD-KAUFLEISTE-0712.md\n")
+    gleich("wache: Exit 0, Schlusszeile ohne ⚠️ → ✅, Text ohne den doppelten Namen", bewerte("POD-KAUFLEISTE", "wache", 0, pod_gut),
+           (True, "4 von 4 Selbstgestalten-Seiten mit Leiste im Bild (Preis + Knopf), Gegenprobe ok (n: Theme-Leiste stuck=true, keine .lspod-leiste)"))
+    gleich("wache: Exit 1 mit ⚠️-Schlusszeile → ⚠️, Text ohne das doppelte «⚠️ POD-KAUFLEISTE:»", bewerte("POD-KAUFLEISTE", "wache", 1, pod_schlecht),
+           (False, "3 von 4 Selbstgestalten-Seiten mit Leiste im Bild — b: Leiste fehlt (Marke fehlt) · Gegenprobe ok → dropship/POD-KAUFLEISTE-0712.md"))
+    gleich("wache: Exit 0, aber eine ⚠️-Zeile in der Ausgabe → ⚠️ (der Widerspruch gilt nie als sauber)", bewerte("POD-KAUFLEISTE", "wache", 0, pod_schlecht)[0], False)
+    gleich("wache: die ⚠️-Zeile MITTEN in der Ausgabe zählt (nicht nur die letzte), die Meldung ist genau sie",
+           bewerte("POD-KAUFLEISTE", "wache", 1, f"{WARN} POD-KAUFLEISTE: Befund A\nNachtrag dahinter\n"), (False, "Befund A"))
+    gleich("wache: zwei ⚠️-Zeilen → die Meldung ist die ERSTE (so steht es im Kopf der Datei)",
+           bewerte("POD-KAUFLEISTE", "wache", 1, f"{WARN} POD-KAUFLEISTE: Befund A\n{WARN} POD-KAUFLEISTE: Befund B\n"), (False, "Befund A"))
+    gleich("wache: Exit 0 mit ⚠️-Zeile mitten in der Ausgabe → ⚠️", bewerte("POD-KAUFLEISTE", "wache", 0, f"{WARN} POD-KAUFLEISTE: Befund A\nNachtrag dahinter\n")[0], False)
+    gleich("wache: Exit 1 ohne eigene ⚠️-Zeile (Absturz) → ⚠️ mit der letzten Zeile", bewerte("POD-KAUFLEISTE", "wache", 1, "TypeError: x is not a function\n    at foo (bar.mjs:1:1)\n"), (False, "at foo (bar.mjs:1:1)"))
+    gleich("wache: Exit 13 (Node: offener Top-Level-await, Gerät hing) ohne Ausgabe → ⚠️", bewerte("POD-KAUFLEISTE", "wache", 13, "")[0], False)
+    gleich("wache: Exit 0 ohne Ausgabe → ✅ und sagt «still»", (bewerte("POD-KAUFLEISTE", "wache", 0, "")[0], bewerte("POD-KAUFLEISTE", "wache", 0, "")[1].startswith("still")), (True, True))
+    gleich("wache: Zeitüberschreitung → ⚠️", bewerte("POD-KAUFLEISTE", "wache", None, "")[0], False)
+    gleich("wache: eine ⚠️-Zeile mit anderem Namen wird nicht zerschnitten", bewerte("X", "wache", 1, f"{WARN} ANDERES: Befund\n")[1], f"{WARN} ANDERES: Befund")
+    gleich("_ohne_praefix: «⚠️ NAME: …» und «NAME: …» verlieren das Präfix, alles andere bleibt", [_ohne_praefix("N", f"{WARN} N: a"), _ohne_praefix("N", "N: a"), _ohne_praefix("N", "a N: b"), _ohne_praefix("N", "")], ["a", "a", "a N: b", ""])
+    # Kreuzprobe mit dem ECHTEN Erzeuger: tools/pod_kaufleiste_wache.mjs --formatprobe druckt Beispielausgaben aus seinen echten Formatierfunktionen (kein Browser, kein Netz, startet nichts weiter);
+    # ändert jemand dort das Präfix oder den Ausstiegscode, schlägt es hier an. Der Start läuft über _start() (bereinigte Umgebung wie im Tageslauf).
+    rc_f, out_f = _start("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs", "--formatprobe"])
+    try:
+        import json
+        fp = json.loads(out_f)
+    except ValueError:
+        fp = {"gut": {"rc": -1, "out": out_f}, "schlecht": {"rc": -1, "out": out_f}}
+    gleich("Kreuzprobe Erzeuger: --formatprobe liefert Exit 0 und Beispiele «gut»/«schlecht»", (rc_f, sorted(fp)), (0, ["gut", "schlecht"]))
+    gleich("Kreuzprobe Erzeuger «gut»: der Erzeuger sagt Exit 0 und bewerte() macht ✅ daraus", (fp["gut"]["rc"], bewerte("POD-KAUFLEISTE", "wache", fp["gut"]["rc"], fp["gut"]["out"])[0]), (0, True))
+    gleich("Kreuzprobe Erzeuger «gut»: der Text beginnt mit der Zahl, nicht mit dem Namen", bewerte("POD-KAUFLEISTE", "wache", fp["gut"]["rc"], fp["gut"]["out"])[1].startswith("4 von 4 Selbstgestalten-Seiten"), True)
+    ks = bewerte("POD-KAUFLEISTE", "wache", fp["schlecht"]["rc"], fp["schlecht"]["out"])
+    gleich("Kreuzprobe Erzeuger «schlecht»: Exit 1 und bewerte() macht ⚠️ daraus", (fp["schlecht"]["rc"], ks[0]), (1, False))
+    gleich("Kreuzprobe Erzeuger «schlecht»: die Meldung nennt Zahl und die betroffenen Seiten, ohne doppelten Namen",
+           (ks[1].startswith("2 von 4 Selbstgestalten-Seiten"), "tasse-zum-selbstgestalten: Leiste fehlt" in ks[1], "spiral-notizbuch-selbst-gestalten: unklar" in ks[1], "Gegenprobe:" in ks[1], ks[1].count("POD-KAUFLEISTE:")), (True, True, True, True, 0))
+    gleich("Kreuzprobe Erzeuger «schlecht»: die ⚠️-Zeile ist die LETZTE Zeile der Ausgabe (der Aufseher druckt sie)", fp["schlecht"]["out"].rstrip("\n").splitlines()[-1].startswith(WARN + " POD-KAUFLEISTE:"), True)
     # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
     import ast
     q = open(os.path.abspath(__file__), encoding="utf-8").read()
@@ -329,6 +394,19 @@ MUTATIONEN = [   # (Name, Muster, Ersatz[, Ziel-Funktion]) — das Muster muss g
     ("lauf(): ein ⚠️-Ergebnis wird nicht mitgezählt", "        schlecht += 0 if ok else 1\n", "        schlecht += 0\n", "lauf"),
     ("lauf(): ein fehlendes Werkzeug wird nicht mitgezählt", "            schlecht += 1\n            continue\n", "            continue\n", "lauf"),
     ("lauf(): die Zusammenfassung zählt alle als in Ordnung", "{len(PRUEFUNGEN) - schlecht} von", "{len(PRUEFUNGEN)} von", "lauf"),
+    # ---- POD-KAUFLEISTE (07.12.2026): jede Schutzbedingung der Art «wache» einzeln
+    ("wache: eine ⚠️-Zeile bei Exit 0 wird überhört", "        if rc == 0 and not warn:\n", "        if rc == 0:\n", "bewerte"),
+    ("wache: nur die LETZTE Ausgabezeile wird auf ⚠️ geprüft", "warn = [z for z in zeilen if z.startswith(WARN)]", "warn = [z for z in zeilen[-1:] if z.startswith(WARN)]", "bewerte"),
+    ("wache: ein Absturz ohne ⚠️-Zeile bleibt ✅", "        return False, _ohne_praefix(name, warn[0] if warn else", "        return True, _ohne_praefix(name, warn[0] if warn else", "bewerte"),
+    ("wache: die Meldung nimmt die letzte statt der ersten ⚠️-Zeile", "warn[0] if warn else (zeilen[-1]", "warn[-1] if warn else (zeilen[-1]", "bewerte"),
+    ("wache: der Erfolgstext trägt den Namen doppelt", "return True, (_ohne_praefix(name, zeilen[-1])[:300] if zeilen", "return True, (zeilen[-1][:300] if zeilen", "bewerte"),
+    ("wache: leere Ausgabe bei Exit 0 meldet nicht «still»", "else \"still (der Wächter schweigt, wenn nichts zu melden ist)\")", "else \"\")", "bewerte"),
+    ("_ohne_praefix schneidet nichts ab (die ⚠️-Zeile trüge den Namen doppelt)", 'return re.sub(r"^(?:" + WARN + r"\s*)?" + re.escape(name) + r":\s*", "", text or "", count=1)', 'return text or ""', "_ohne_praefix"),
+    ("_ohne_praefix schneidet den Namen auch mitten im Text ab", 'return re.sub(r"^(?:" + WARN + r"\s*)?" + re.escape(name) + r":\s*", "", text or "", count=1)', 'return re.sub(r"(?:" + WARN + r"\s*)?" + re.escape(name) + r":\s*", "", text or "")', "_ohne_praefix"),
+    ("POD-KAUFLEISTE hat die Art «exit» (⚠️-Zeile bei Exit 0 überhört, Name doppelt)", '[NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),', '[NODE, "tools/pod_kaufleiste_wache.mjs"], "exit", "pod_kaufleiste_wache.mjs"),'),
+    ("POD-KAUFLEISTE hat die Art «zeile» (verlangt eine «NAME: ok»-Zeile, die das Werkzeug nicht druckt)", '[NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),', '[NODE, "tools/pod_kaufleiste_wache.mjs"], "zeile", "pod_kaufleiste_wache.mjs"),'),
+    ("POD-KAUFLEISTE bekommt eine zu kurze Zeitgrenze", '"POD-KAUFLEISTE": 600}', '"POD-KAUFLEISTE": 60}'),
+    ("WARN verliert den Variationsselektor", 'WARN = "\\u26a0\\ufe0f"', 'WARN = "\\u26a0"'),
 ]
 
 

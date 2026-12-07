@@ -17329,3 +17329,5 @@ schmuckperlen-aus-kupfer-619500	2606060746121610200	16	4.36	ok	landeseite
 4-lagiger-baumwollbadetuch-612000	2605080122211612600	16	9.63	ok	landeseite
 gerader-jeanshosen-615300	2607270757341617900	16	11.38	ok	landeseite
 schlanke-denim-shorts-605300	2607011042231605800	16	10.62	ok	landeseite
+weite-damen-hosen-617500	2607010602201618200	16	12.23	ok	landeseite
+retro-bikerhosen-621000	2607010315151621700	16	14.90	ok	landeseite
