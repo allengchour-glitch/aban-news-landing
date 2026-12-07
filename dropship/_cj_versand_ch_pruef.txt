@@ -16914,3 +16914,13 @@ hoodie-632600	2606210746061633600	16	11.64	ok	landeseite
 saugfahiges-baumwoll-gauze-badetuch-601400	2606200751511602100	16	11.96	ok	landeseite
 herren-relaxed-fit-straight-leg-freizeithose-612600	2606200926441613300	16	11.16	ok	landeseite
 kunstliche-kamelien-633800	2606160658421634400	16	9.10	ok	landeseite
+flache-sneaker-612000	2606130202091612900	16	10.55	ok	landeseite
+outdoor-smartwatch-621300	2606110233091621900	6	8.28	ok	landeseite
+kauspielball-632200	2606060401171632900	16	9.29	ok	landeseite
+tierfell-teppich-630400	2606040940031631100	16	18.88	ok	landeseite
+externes-mikrofon-634200	2605270320501636600	16	14.37	ok	landeseite
+weites-hemd-mit-knopfen-629600	2607091250381620500	16	8.35	ok	landeseite
+patchwork-oberteil-639700	2607090217331630400	16	7.99	ok	landeseite
+bluse-mit-3d-druck-612900	2607080635121613900	16	7.12	ok	landeseite
+seiden-hemd-mit-schleife-634200	2607080052271634800	16	5.89	ok	landeseite
+kaschmirbluse-mit-3d-effekt-613400	2607080020091614800	16	7.43	ok	landeseite
