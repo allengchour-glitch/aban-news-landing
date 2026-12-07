@@ -19840,3 +19840,6 @@ gid://shopify/Product/16767500583303	15->0	Doppelstöckiges Federmäppchen aus K
 gid://shopify/Product/16767501009287	34->3	Kinder-Maltafel zum Abwischen mit 12 Stiften
 gid://shopify/Product/16767501271431	18->0	Wand-Aromazerstäuber für Zuhause und Büro
 gid://shopify/Product/15480167858561	55->2	Smartwatch mit AMOLED-Display & NFC
+gid://shopify/Product/15504149578113	10->2	W8 Smart-Armband
+gid://shopify/Product/15510322938241	28->2	Fashion Sports Smartwatch
+gid://shopify/Product/16604867559815	35->2	Bluetooth Sport Smartwatch mit 1,85-Zoll-Display
