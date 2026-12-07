@@ -1,0 +1,13 @@
+{
+ "punkt": "T10 Redirect /h (Sauber-Bilanz 22.10.)",
+ "gemessen_utc": "2026-12-07T00:19Z",
+ "redirect_id": "gid://shopify/UrlRedirect/2057161015687",
+ "path": "/h",
+ "ziel_vorher": "https://raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh",
+ "ziel_nachher_geplant": "https://raw.githubusercontent.com/allengchour-glitch/aban-news-landing/d7615370d8c204d5d6cbc42dc8d54784fd467761/server/server-wiederbeleben.sh",
+ "beleg_sha": "git log -1 --format=%H -- server/server-wiederbeleben.sh = d7615370d8c204d5d6cbc42dc8d54784fd467761 (21.10.2026 06:04 UTC), enthalten in origin/claude/luxestyle-status-tztnn1",
+ "beleg_inhalt": "Branch-URL und SHA-URL liefern beide HTTP 200, 19186 Byte, sha256 de665ff2516c7704ae7423d537e69cb7b44e11c5cff5dcefcc322084b3ef6027 (= Datei im Repo) - der feste Stand ist also byte-gleich zum heutigen Branch-Stand",
+ "geheimnisse_im_skript": "0 Treffer (ghp_/github_pat_/sk-/shpat_/shpss_/AKIA/xox mit Mindestlaenge)",
+ "bot_puls": "auftraege/_puls.json letzter_lauf 2026-11-03T00:11:04Z (auch auf origin) = 34 Tage alt -> Server NICHT geheilt, Redirect wird NICHT geloescht",
+ "rueckweg": "urlRedirectUpdate id=redirect_id urlRedirect={target: ziel_vorher}"
+}
