@@ -15686,3 +15686,17 @@ einfacher-unifarbener-jupe-fur-damen-622400	2607200158291623700	16	9.47	ok	lande
 weisser-high-end-leinenrock-fur-damen-631000	2607200148131631600	16	9.63	ok	landeseite
 sommerliches-dunnes-midikleid-fur-damen-632000	2607200145311632700	16	9.29	ok	landeseite
 leinenrock-mit-seitenschlitz-639800	2607200142231630600	16	10.09	ok	landeseite
+retro-leinenkleid-fur-damen-609000	2607200136461609600	16	9.29	ok	landeseite
+leinen-a-linien-midi-rock-mit-gurtel-606000	2607200132411606700	16	9.29	ok	landeseite
+business-casual-hemd-gestreift-aus-baumwolle-639600	2607200208431630500	16	8.17	ok	landeseite
+automatischer-schwenkventilator-fur-kinderwage-638500	2607200318571639100	7	13.46	ok	landeseite
+sommerkleid-mit-langen-armeln-622500	2607200304261623200	16	11.46	ok	landeseite
+led-gesichtsmaske-601900	2607200132461602600	7	19.77	ok	landeseite
+casual-sports-rock-635900	2607200217581636600	16	6.96	ok	landeseite
+elegantes-off-shoulder-chiffon-kleid-mit-schnu-632800	2607200155241633600	16	9.29	ok	landeseite
+elegantes-armelloses-tank-kleid-636600	2607200137171637300	16	9.47	ok	landeseite
+kurzer-cardigan-mit-bolero-stil-615900	2607190519221616600	16	7.28	ok	landeseite
+trendiges-langarmshirt-mit-kreuzmuster-634400	2607200136101635000	16	7.43	ok	landeseite
+grosser-automatischer-allwetter-regenschirm-601700	2607200157101602400	1	17.36	ok	landeseite
+runde-silikon-platzsets-3er-set-615300	2607200148451616000	16	9.10	ok	landeseite
+diy-3d-wanduhr-aus-acryl-verschiedene-grossen-638700	2607200144221639500	16	9.63	ok	landeseite
