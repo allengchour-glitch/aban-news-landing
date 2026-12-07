@@ -5,7 +5,7 @@
 //   sections/product-information.liquid lässt die Theme-Leiste für diese Produkte bewusst weg (sie wäre ein zweiter Kaufknopf OHNE Design).
 // ÄNDERUNG (nur Zweig lspod_designzwang == '1', alles andere bleibt byte-gleich): direkt nach dem schliessenden </div> von .lspod-designzwang kommt der Block aus block.liquid
 //   (Marke LX-KAUFLEISTE-POD-0712): <div class="lspod-leiste"> mit Preis links und «🎨 Jetzt gestalten» rechts (Link auf #lspod-start, den Sprung macht der vorhandene Klick-Handler), CSS nur am Handy
-//   (≤ 749 px, fixed, z-index 3), Skript: Leiste weg, solange Gestalter oder Fusszeile im Bild sind; über dem Cookie-Banner, wenn er steht; Preis folgt dem Variantenwechsel. KEIN Warenkorb-Knopf.
+//   (≤ 749 px, fixed, z-index 4: über den Merken-Knöpfen (3), unter dem Hilfe-Knopf (5)), Skript: Leiste weg, solange Gestalter oder Fusszeile im Bild sind; über dem Cookie-Banner, wenn er steht; Preis folgt dem Variantenwechsel. KEIN Warenkorb-Knopf.
 //   Nicht bei gesperrter Personalisierung (data-lspod-blocked) und nicht ausserhalb der Produktseite.
 //
 //   node dropship/pod-kaufleiste-0712/apply.mjs                       Trockenlauf (Vorgabe): Diff, Prüfsummen, Prüfungen — schreibt NICHTS
@@ -14,6 +14,7 @@
 //   ZURUECK=1 LIVE=1 node dropship/pod-kaufleiste-0712/apply.mjs      spielt die Sicherung wieder ein und liest zurück (hat sich die Datei seither anderweitig geändert: nur der Block wird entfernt;
 //                                                                      SICHERUNG_ERZWINGEN=1 spielt trotzdem die ganze Sicherung ein)
 //   node dropship/pod-kaufleiste-0712/apply.mjs --selbsttest          ohne Netz: Anker, Rundlauf, Klammern, Gegenproben (SPIEGEL=<lokale Kopie der Live-Datei> oder sicherung/…vor-0712)
+// Block später geändert (Marke steht schon, aber anderer Text): erst ZURUECK=1 LIVE=1 (Sicherung zurück, Rücklesen), dann LIVE=1 mit dem neuen block.liquid.
 // Letzte Zeile jeder Ausführung: «RESULT {json}». Ausstiegscodes: 0 ok · 2 Aufruf · 3 userErrors beim Schreiben · 4 kein Token · 5 Anker/Zustand passt nicht (nichts geschrieben) · 6 Rücklesen abweichend (Rückstellung versucht) · 8 Theme ist nicht MAIN.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 
@@ -82,7 +83,8 @@ export function pruefeBlock(block = BLOCK) {
   const erlaubt = ['{{ product.id }}', '{{ product.price | money }}', '{{ product.selected_or_first_available_variant.price | money }}'];
   for (const a of ausgaben) if (!erlaubt.includes(a)) f.push('unerwartete Liquid-Ausgabe ' + a);
   if (/z-index:\s*20\b/.test(block)) f.push('z-index 20 ist die Schubladen-Ebene');
-  if (!/z-index:\s*3;/.test(block)) f.push('z-index 3 fehlt');
+  if (!/z-index:\s*4;/.test(block)) f.push('z-index 4 fehlt (3 liegt unter den Merken-Knöpfen, 5 über dem Hilfe-Knopf)');
+  if (/z-index:\s*(?:[5-9]|1\d)\b/.test(block.replace(/\/\*[\s\S]*?\*\//g, ''))) f.push('z-index über 4 würde den Hilfe-Knopf (5) oder die Kopfzeile (8) überdecken');
   if (/add-to-cart|cart\/add|\.js\b.*fetch\(|XMLHttpRequest|fetch\(/.test(block)) f.push('Block enthält Warenkorb- oder Netzwerk-Aufruf');
   return f;
 }

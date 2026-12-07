@@ -2,12 +2,12 @@
             {%- if template.name == 'product' -%}
               {%- unless product.description contains 'data-lspod-blocked' -%}
                 <style id="lx-kaufleiste-pod-0712">
-                  /* LX-KAUFLEISTE-POD-0712: z-index 3 liegt UNTER Menue und Schubladen (nie 20 = Schubladen-Ebene). Rechts 66 px frei: Platz fuer den Hilfe-Knopf #luxas (48 px breit, 10 px vom Rand), sonst deckt er den Knopf. */
+                  /* LX-KAUFLEISTE-POD-0712: z-index 4 liegt UNTER Hilfe-Knopf #luxas (5), Kopfzeile (8), Menue und Schubladen (ab 10, nie 20) und UEBER den Merken-Knoepfen .lux-wish (z-index 3, im Dokument spaeter: bei 3 lagen sie ueber der Leiste und nahmen Tipps weg, GEMESSEN 07.12.). Rechts 66 px frei: Platz fuer den Hilfe-Knopf (48 px breit, 10 px vom Rand), sonst deckt er den Knopf. */
                   .lspod-leiste { display: none; }
                   @media (max-width: 749px) {
                     .lspod-leiste {
                       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-                      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+                      position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
                       box-sizing: border-box; margin: 0;
                       padding: 6px 66px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
                       background: var(--color-background); color: var(--color-foreground);
