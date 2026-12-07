@@ -16982,3 +16982,16 @@ porenreiniger-und-gesichtsreiniger-639900	2605070904061630400	3	11.46	ok	landese
 leichte-uv-schutz-jacke-fur-herren-612200	2607251203531613100	16	10.09	ok	landeseite
 uv-schutzjacke-aus-eisseide-fur-herren-632800	2607251137381633400	16	6.80	ok	landeseite
 halskette-mit-anhanger-aus-edelstahl-630600	2607251214171631500	16	5.49	ok	landeseite
+lassige-pu-lederjacke-fur-herren-613900	2607250849551616100	16	22.22	ok	landeseite
+herren-color-block-hoodie-631100	2607250824131631800	16	11.76	ok	landeseite
+leichte-vielseitige-herrenjacke-mit-kapuze-618100	2607260027091618600	16	9.29	ok	landeseite
+schnurlos-ortungssystem-633900	2607252338311634600	7	5.28	ok	landeseite
+koreanisches-strickoberteil-603600	2607260225521604300	16	9.29	ok	landeseite
+wandbehang-mit-bergnebel-muster-619900	2605070547551610800	16	6.01	ok	landeseite
+elegantes-stricktop-fur-damen-613100	2607251538051614000	16	10.85	ok	landeseite
+vielseitiger-damen-pullover-mit-rundhals-606400	2607251329441607100	16	9.25	ok	landeseite
+doppel-port-luftkompressor-602300	2607260008411602900	16	18.66	ok	landeseite
+eva-soft-board-schaukel-fur-kinder-625500	2607252323101626200	1	39.59	ok	landeseite
+elektrischer-haarschneider-fur-glatzrasur-629500	2607251241001620300	7	10.27	ok	landeseite
+elektronisches-preisschild-mit-e-ink-display-635900	2607250841231636700	7	7.55	ok	landeseite
+klassische-tur-und-mobelgriffe-aus-messing-631300	2607250535021632000	16	6.96	ok	landeseite
