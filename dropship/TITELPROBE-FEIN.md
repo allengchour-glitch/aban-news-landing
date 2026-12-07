@@ -1,9 +1,7 @@
-# Titelprobe-Fein — Stand 2026-12-06 12:46 UTC
+# Titelprobe-Fein — Stand 2026-12-07 13:19 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 2 · gesetzt 2 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
 
-- 1 → Earrings
-- 1 → Bracelets
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
@@ -29,6 +27,7 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 2 · gese
 - Einseitige Schulter, Meerjungfrau-Schnitt  [G: Dresses]
 - Einseitiger Rüschensprunganzug  [G: Jumpsuits & Rompers]
 - Einteiliger Rückenfreier Sommeranzug  [G: Jumpsuits & Rompers]
+- Knöchelgerissene Kurzbeine für Damen  [G: Pants]
 - Türkisfarbener Boho-Handgelenk-Band  [G: Bracelets]
 - Langtrench mit Slim-Fit  [G: Coats & Jackets]
 - Mittellanger Damen-Trench mit Taschen  [G: Coats & Jackets]
@@ -51,7 +50,6 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 2 · gese
 - Personalisiertes Fotolicht mit Musik  [G: Necklaces]
 - RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
 - Eisen-Mond-Pendelleuchte  [G: Necklaces]
-- Knöchelgerissene Kurzbeine für Damen  [G: Pants]
 - Einseitige Schulter, Midi-Länge  [G: Dresses]
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
 - Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]

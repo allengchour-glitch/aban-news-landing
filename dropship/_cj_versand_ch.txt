@@ -2178,3 +2178,8 @@ gid://shopify/Product/15523841999233	ok	DJI Avata Wasserfeste Box mit atmungsakt
 gid://shopify/Product/16613849497991	ok	12V Starthilfe Power Bank 500A
 gid://shopify/Product/15504172384641	nicht-versendbar	AE21 Racing Quadcopter mit 8K Dual-Kamera
 gid://shopify/Product/15496390050177	ok	HD 4K Quadcopter mit Dual-Kamera
+gid://shopify/Product/15497456812417	ok	Quadrocopter mit HD-Kamera für Kinder
+gid://shopify/Product/15500073599361	nicht-versendbar	11100mAh Auto Starthilfe Powerbank PS01
+gid://shopify/Product/15510310650241	ok	Mini-Luftpumpe mit Akku
+gid://shopify/Product/15497379021185	ok	Fotorucksack wasserdicht für SLR/Drohne
+gid://shopify/Product/15497454551425	nicht-versendbar	12V100Ah Lithium-Eisenphosphat-Akku
