@@ -26,8 +26,14 @@ WAS ES TUT (nie löschen, nie veröffentlichen ausser im Rückweg):
   SCHARF=1 python3 automation/personalisierung_alle_0712.py         # Sicherung, Tag + DRAFT, Rücklesen, Tag-Messung
   SCHARF=1 python3 automation/personalisierung_alle_0712.py --zurueck   # Status wie vorher (ACTIVE), Tag weg — nur die Produkte DIESES Laufs (ledger.json)
   python3 automation/personalisierung_alle_0712.py --pruefen        # eine Zeile «PERSONALISIERUNG-ALLE: …» (nur lesen, Exit 1 bei aktiven Treffern)
+  SCHARF=1 python3 automation/personalisierung_alle_0712.py --nachlauf   # Wächter-Betrieb: NEUE Treffer (Neuimporte «Personalisierte …») draften, ohne Zahlen-Band, aber Deckel 40 je Lauf (ohne SCHARF: Exit 1 bei Treffern)
   python3 automation/personalisierung_alle_0712.py --messen         # nur die Tag-Messung mit Gegenproben
   python3 automation/personalisierung_alle_0712.py --selbsttest     # ohne Netz: Prüfköder, Mutationsprobe je Schutz, Nachbau-Shop mit Fehlereinspritzung
+
+STAND (LIVE 07.12.2026, 23:27–23:35 UTC): Scan 59'031 aktive Produkte → 206 Kandidaten (193 Titel + 13 Text-Ergänzung, Erwartung ≈ 206), 13 belassen, 0 Ergänzungen ohne Beleg, 0 fremde Treffer. 206/206 geschrieben
+(Tag + DRAFT) und per `nodes(ids:)` zurückgelesen. Tag-Messung vorher: 15 = aktiv 0 + Entwurf 15; nachher: 221 = aktiv 0 + Entwurf 221 (Listenabfrage; Zählfeld aktiv 0 EXACT; Gegenprobe Unsinn-Tag Liste 0, Zählfeld 0).
+Direkt nach dem Schreiben zeigte die Liste einmal 220 statt 221 (Suchindex hinkt) — darum liest `messen(erwartet_gesamt=…)` nach. `title:personalis*` aktiv: nachher 6 (genau die belassenen). pod_editor_qa.mjs vorher UND nachher: 15 Editor-Produkte
+(14 mit V6), 0 Befunde. Kollektionen danach (aktiv gelistet): personalisierte-armbaender 14, -ringe 3, -ketten 14, schmuck-personalisiert-gruppe 31, gravur-personalisiert 49 — Kollektionstitel/Menü «Gravur & Namen» bleiben ein eigener Schritt.
 
 Dateien: dropship/e2-personalisierung-0712/ (sicherung/<Zeit>-vorher.json, ledger.json, belassen.json). Umlenkung für Tests: E2_ORDNER=<Wegwerf-Ordner>.
 Rückweg ohne Skript: je Produkt der Sicherung `productUpdate(status: ACTIVE)` und `tagsRemove(personalisierung-ohne-upload-0312)`; die 15 Produkte vom 03.12. NICHT zurückholen (sie gehören zu `personalisierung_ohne_feld_0312.py`).
@@ -52,6 +58,7 @@ ORDNER = os.environ.get("E2_ORDNER") or os.path.join(REPO, "dropship", "e2-perso
 GRENZE_UNTEN, GRENZE_OBEN, ERWARTET = 150, 260, 206      # Abbruch ausserhalb des Bandes (Auftrag 07.12.)
 MIN_SCAN = int(os.environ.get("E2_MIN_SCAN", "40000"))    # aktiver Katalog ≈ 58'900; weniger = Scan unvollständig, nichts schreiben
 UNSINN_TAG = "zzz-gibt-es-nicht-0712"                     # Gegenprobe: muss 0 liefern
+NACHLAUF_MAX = 40                                         # Wächter-Betrieb (--nachlauf): mehr neue Treffer je Lauf = Regel oder Katalog stimmt nicht → nichts schreiben
 
 # ── Titel-Versprechen ──────────────────────────────────────────────────────────────────────────────────────────────────────
 # Jede Regel einzeln benannt (Mutationsprobe im Selbsttest). Was KEIN Versprechen ist (Köder aus dem Bestand): «Glückwunschkarte» (wunsch ohne Wortgrenze), «Gravierte Quarzuhr»
@@ -183,6 +190,11 @@ def editor_produkt(beschr, sku=""):
 
 def band_ok(n):
     return GRENZE_UNTEN <= n <= GRENZE_OBEN
+
+
+def nachlauf_deckel_ok(n):
+    """Wächter-Betrieb: wenige neue Treffer sind der Normalfall; mehr als NACHLAUF_MAX heisst, dass etwas nicht stimmt."""
+    return n <= NACHLAUF_MAX
 
 
 # ── Shopify-Zugriff (gemeinsamer gql-Helfer mit Eimer-Etikette) ───────────────────────────────────────────────────────────
@@ -645,6 +657,7 @@ def selbsttest():
         fehler.append("cj_versand_ch_revive.py nicht lesbar")
     # 7) Zahlen-Tor
     gleich("Band: 149 raus, 150 rein, 206 rein, 260 rein, 261 raus", [band_ok(x) for x in (149, 150, 206, 260, 261)], [False, True, True, True, False])
+    gleich("Nachlauf-Deckel: 0, 1, 40 ok — 41 nicht", [nachlauf_deckel_ok(x) for x in (0, 1, 40, 41)], [True, True, True, False])
     # 8) Klartext
     gleich("Klartext entfernt Skript, Kommentar, Tags", klartext("<p>a</p><script>x()</script><!-- c --><b>b&amp;c</b>"), "a b&c")
     # 9) Schreibpfad gegen den Nachbau-Shop (hermetisch: Wegwerf-Ordner, echter Ordner bleibt unberührt)
@@ -766,6 +779,30 @@ def main(argv):
         n = len(erg["draft"]) + len(erg_ok)
         print(f"PERSONALISIERUNG-ALLE: " + ("keine aktiven Treffer (Titel-Versprechen ohne Eingabefeld sind aus dem Verkauf)" if not n else f"{n} aktive Treffer, z. B. " + ", ".join(p["handle"][:36] for p, _ in (erg["draft"] + erg_ok)[:5])))
         return 1 if n else 0
+    if "--nachlauf" in argv:
+        kand = erg["draft"] + erg_ok
+        if not kand:
+            print("PERSONALISIERUNG-ALLE: Nachlauf — keine neuen aktiven Treffer")
+            return 0
+        if not nachlauf_deckel_ok(len(kand)):
+            print(f"⛔ Nachlauf: {len(kand)} neue Treffer sind mehr als der Deckel {NACHLAUF_MAX} — nichts geschrieben (Regel oder Katalog prüfen).")
+            return 3
+        print(f"Nachlauf: {len(kand)} neue Treffer: " + ", ".join(p["handle"][:40] for p, _ in kand[:8]))
+        if not scharf:
+            print("TROCKEN — SCHARF=1 schreibt")
+            return 1
+        frisch = frisch_lesen(api, [p["id"] for p, _ in kand])
+        zu, uebersprungen = prufen_vor_schreiben(frisch, kand)
+        if not zu:
+            print("Nachlauf: nach der Frischprüfung nichts zu schreiben" + (": " + ", ".join(f"{h} ({w})" for h, w in uebersprungen[:6]) if uebersprungen else ""))
+            return 0
+        vorher = messen(api)
+        rc, ids = schreiben(api, zu)
+        ok, abw = ruecklesen(api, ids)
+        print(("RÜCKGELESEN ✓ " if ok else "⚠️ RÜCKLESEN ABWEICHEND ") + f"{len(ids)} Produkte per nodes(ids:) (DRAFT + Tag)" + ("" if ok else f": {abw[:6]}"))
+        nachher = messen(api, wiederholen=8, erwartet_gesamt=vorher["tag_gesamt"] + len(ids))
+        print("NACHHER: " + messzeile(nachher))
+        return rc or (0 if ok and nachher["tag_aktiv"] == 0 and nachher["gueltig"] else 2)
     n = zusammenfassung(erg, erg_ok, erg_offen, mit_liste="--liste" in argv)
     if not band_ok(n):
         print(f"⛔ ABBRUCH: {n} Kandidaten liegen ausserhalb des Bandes {GRENZE_UNTEN}–{GRENZE_OBEN} (Erwartung ≈ {ERWARTET}). Nichts geschrieben.")

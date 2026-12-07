@@ -25,6 +25,11 @@ WAS ES TUT (je Produkt, nur solange der Sperrkasten in der Beschreibung steht �
   python3 automation/gesperrt_entwurf_0712.py --pruefen        # eine Zeile «GESPERRT-ENTWURF: …» (nur lesen; Exit 1, wenn ein gesperrtes Produkt wieder aktiv oder ohne Weiterleitung ist)
   python3 automation/gesperrt_entwurf_0712.py --selbsttest     # ohne Netz: Plan-Fälle, Nachbau-Shop mit Fehlereinspritzung
 
+STAND (LIVE 07.12.2026, 23:36 UTC): alle drei auf DRAFT, drei Weiterleitungen (/products/<handle> → /collections/selbst-gestalten) angelegt und per `urlRedirects` zurückgelesen, Gegenprobe (Pfad, den es nicht gibt) 0.
+Kundensicht (WebFetch): alle drei Adressen zeigen die Kollektionsseite «Selbst gestalten – personalisierte Geschenke Schweiz», `/fr/products/magnet-zum-selbstgestalten` die französische («Cadeaux à personnaliser …»);
+`/products/buegeltransfer-selbst-gestalten.js` vorher Produkt-JSON mit `available: true`, nachher HTTP 404. «Selbst gestalten» listet aktiv 16 statt 18 Produkte (Magnet und Dad-Cap raus). pod_editor_qa.mjs vorher/nachher 15 (14 V6), 0 Befunde.
+Wächter `sperr_verfuegbar.mjs` zählt einen Entwurf nicht mehr als kaufbar (siehe Nachtrag in dropship/sperre-verfuegbar-1111/README.md).
+
 WICHTIG für die Freigabe der Gestaltung: ZUERST `SCHARF=1 … --zurueck` (Produkt wieder ACTIVE, Weiterleitung weg), DANN die Rücknahme aus dropship/sperre-verfuegbar-1111/README.md und der Editor-Rollout (das
 Rollout-Werkzeug erwartet Status ACTIVE). Dateien: dropship/e4-gesperrt-0712/ (sicherung/, ledger.json). Umlenkung für Tests: E4_ORDNER=<Wegwerf-Ordner>.
 """

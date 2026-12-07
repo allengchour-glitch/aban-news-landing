@@ -76,6 +76,13 @@ MARKEN = [
     # 07.12.2026 Hero-Pin Platz 3 (Betreiber «entscheide alles selber»): ohne den Liquid-Block zeigt die Startseite keine der 9 Hero-Pins; Platz 3 trägt die Herren-Quarzuhr
     ("sections/luxe-edit-home.liquid", "LX-HERO-PINS-2911", "Block der Hero-Pins: stellt home_hero_products vor die wechselnden Trend-Karten (29.11.2026, dropship/hero-produkte-2911/LIESMICH.md)"),
     ("templates/index.json", "exquisite-herren-quarzuhr-604500", "Hero-Pin Platz 3 der Startseite = Herren-Quarzuhr (07.12.2026, automation/hero_herrenuhr_0712.py; Rückweg --zurueck). Wird der Pin bewusst gewechselt: diese Zeile anpassen"),
+    # 07.12.2026 Sterne-Paket V1 (Betreiber «entscheide alles selber»; automation/sterne_theme_0712.py, Rückweg --zurueck): aggregateRating AUS (< 10 echte Käuferbewertungen) + Herkunftshinweis an den Sternen
+    ("sections/product-information.liquid", "LX-STERNE-0712", "Marke des Kommentars über der aggregateRating-Zeile des Product-JSON-LD (07.12.2026, automation/sterne_theme_0712.py)"),
+    ("sections/product-information.liquid", "if false and luxe_rc > 0 and luxe_r.rating", "aggregateRating im Product-JSON-LD ist AUSGESCHALTET (nicht nur der Kommentar): Google bekommt keine Sterne aus importierten Lieferanten-Bewertungen, bis ≥ 10 echte Käuferbewertungen da sind; Einschalten nur mit «false and » streichen (sterne_theme_0712.py --pruefen meldet ab 10)"),
+    ("templates/product.json", "LX-STERNE-0712", "Herkunftshinweis «Bewertungen überwiegend aus dem Katalog unseres Lieferanten …» an den Sternen und über dem Judge.me-Widget, nur bei Bewertungen (07.12.2026, automation/sterne_theme_0712.py; Rückweg --zurueck)"),
+    ("templates/product.lxszene.json", "LX-STERNE-0712", "Herkunftshinweis an den Sternen und über dem Judge.me-Widget auf der Selbst-gestalten-Vorlage (07.12.2026, automation/sterne_theme_0712.py; Rückweg --zurueck)"),
+    ("templates/product.viele-varianten.json", "LX-STERNE-0712", "Herkunftshinweis an den Sternen und über dem Judge.me-Widget auf der Viele-Varianten-Vorlage (07.12.2026, automation/sterne_theme_0712.py; Rückweg --zurueck)"),
+    ("templates/product.json", "lx-sterne-herkunft", "der Hinweis-Absatz selbst (CSS-Klasse), nicht nur der Kommentar — Wortlaut «überwiegend aus dem Katalog unseres Lieferanten» (07.12.2026)"),
 ]
 
 
