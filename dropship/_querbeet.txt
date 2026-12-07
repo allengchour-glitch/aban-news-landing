@@ -256,3 +256,13 @@ gid://shopify/Product/16764021080455	2026-12-06	Haustierwelt
 gid://shopify/Product/16763678392711	2026-12-06	Kinder & Baby
 gid://shopify/Product/16766349902215	2026-12-06	Spielzeug & Plüsch
 gid://shopify/Product/16613823578503	2026-12-06	Auto & KFZ-Zubehör
+gid://shopify/Product/16767454478727	2026-12-07	Damen-Mode
+gid://shopify/Product/16767300927879	2026-12-07	Herren-Mode
+gid://shopify/Product/16767354732935	2026-12-07	Uhren
+gid://shopify/Product/16767473713543	2026-12-07	Beauty & Pflege
+gid://shopify/Product/16767370396039	2026-12-07	Wohnen & Dekoration
+gid://shopify/Product/16767380980103	2026-12-07	Küche & Kochen
+gid://shopify/Product/16767469093255	2026-12-07	Elektronik & Technik
+gid://shopify/Product/16766345871751	2026-12-07	Kinder & Baby
+gid://shopify/Product/16767460180359	2026-12-07	Spielzeug & Plüsch
+gid://shopify/Product/16767349490055	2026-12-07	Sport, Fitness & Outdoor
