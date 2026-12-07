@@ -17494,3 +17494,5 @@ kurzes-kleid-mit-spitze-und-rundhals-628800	2607280745451629600	16	10.85	ok	land
 ruckenfreies-maxikleid-mit-unregelmassigem-sau-609700	2607280724101600800	16	9.63	ok	landeseite
 a-linien-strickkleid-mit-kapuze-612900	2607280710431613500	16	10.09	ok	landeseite
 mid-sleeve-kleid-im-vintage-stil-628900	2607280700541629500	16	11.64	ok	landeseite
+satin-kissenbezug-in-verschiedenen-farben-622200	2607280327481624400	16	7.28	ok	landeseite
+damen-sommer-baumwoll-seidenkleid-615100	2607280611101616300	16	10.09	ok	landeseite
