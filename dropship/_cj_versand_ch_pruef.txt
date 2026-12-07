@@ -15801,3 +15801,15 @@ thermal-sportjacke-633800	2605270318121634300	16	10.39	ok	landeseite
 tarnweste-set-631300	2605220421401631800	16	13.82	ok	landeseite
 reissfeste-outdoor-hundeleine-reflektierend-606400	2511210614041606600	16	7.08	ok	landeseite
 automatische-einziehbare-haustierleine-606700	2511190457531606900	16	9.10	ok	landeseite
+brustgeschirr-mit-leine-fur-katzen-620900	2508100924361621200	16	5.66	ok	landeseite
+hundetraining-leine-verschiedene-langen-607300	2508070815421607500	16	6.48	ok	landeseite
+tragbares-hunde-brustgeschirr-mit-leine-602400	2507270542311602700	16	6.33	ok	landeseite
+macaron-silikon-hundeleine-wasserfest-620900	2507150736251621200	16	6.01	ok	landeseite
+hundeleine-fur-spaziergange-und-training-622000	2506290338451622200	16	7.62	ok	landeseite
+hundehalterseil-601900	2506240624431602100	16	5.77	ok	landeseite
+soft-mesh-leine-fur-haustiere-616200	2506120247351616400	16	5.89	ok	landeseite
+lederhalsband-set-fur-kleine-haustiere-613100	2505260226101613300	16	5.73	ok	landeseite
+doppelkopf-hundegeschirr-620200	2505250300571620400	16	13.43	ok	landeseite
+hundehalsband-mit-leine-626100	2505230809421626300	16	7.77	ok	landeseite
+reflektierender-windbreaker-fur-hunde-676928	1466310603386785792	16	7.28	ok	landeseite
+hundejacke-aus-polyester-fur-emotionalen-komfo-241664	1448923893195739136	16	6.33	ok	landeseite

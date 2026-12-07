@@ -19839,3 +19839,4 @@ gid://shopify/Product/16767500386695	54->1	Holz-Kopfhörer-Ständer 15 × 21 × 
 gid://shopify/Product/16767500583303	15->0	Doppelstöckiges Federmäppchen aus Kunststoff
 gid://shopify/Product/16767501009287	34->3	Kinder-Maltafel zum Abwischen mit 12 Stiften
 gid://shopify/Product/16767501271431	18->0	Wand-Aromazerstäuber für Zuhause und Büro
+gid://shopify/Product/15480167858561	55->2	Smartwatch mit AMOLED-Display & NFC

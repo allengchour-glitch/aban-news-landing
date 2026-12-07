@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 06:50 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 07:55 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 495 · **287 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 241, teilweise: 31, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 208 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 495 · **287 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 243, teilweise: 29, keine: 15; Preisspanne > 2×: 69) · 1 CJ-Variante: 208 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -69,6 +69,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Schlüsselanhänger Zylinder mit Kristallen (`schlusselanhanger-zylinder-mit-kristallen-680896`) | 13 | 13 | 2.42–2.42 | 16.90 | Cylinder Lvzuan, Cylinder White Diamond, Cylinder Blue Diamond, Cylinder Yellow Diamond |
 | Hausschuhe mit Kuh-Motiv, flauschig (`hausschuhe-mit-kuh-motiv-flauschig-106304`) | 13 | 13 | 3.69–3.69 | 17.90 | White-36to37, White-38to39, White-40to41, White-42to43 |
 | Leder-Kartenhalter mit Reissverschluss (`leder-kartenhalter-mit-reissverschluss-622300`) | 13 | 13 | 3.35–3.35 | 16.90 | Denim Blue, Rose Red, Black, Bean Flour |
+| Weihnachtsüberraschungs-Set mit Geschenkbox (`weihnachtsuberraschungs-set-mit-geschenkbox-697984`) | 13 | 13 | 2.77–7.56 | 24.90 | Cinnabar Red-10 Bounce Boxes, Cinnabar Red-12 Bounce Boxes, Cinnabar Red-16 Bounce Boxes, Olive Green-10 Bounce Boxes |
 | Stiftetui Student – rechteckig, Canvas (`stiftetui-student-rechteckig-canvas-261376`) | 12 | 12 | 5.25–5.41 | 16.90 | Light Yellow, Light Blue, Khaki, Navy |
 | Haartrockner mit Ionen-Funktion und Klappgriff (`haartrockner-mit-ionen-funktion-und-klappgriff-326144`) | 12 | 12 | 8.43–8.87 | 28.90 | Brown-US, Brown-EU, Brown-UK, Green-US |
 | Hochfrequenz-Stab für Gesichtspflege · 22 cm (`hochfrequenz-stab-fur-gesichtspflege-22-cm-cfd6fb`) | 12 | 12 | 12.22–15.68 | 37.90 | AU-Red, EU-Red, UK-Red, US-Red |
@@ -88,6 +89,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Glocke aus Perlmuttpapier für Weihnachtsbaum (`glocke-aus-perlmuttpapier-fur-weihnachtsbaum-5f8829`) | 11 | 11 | 2.35–7.42 | 16.90 | Bell D red, BellsA, BellsH, BellsG |
 | Hundejacke mit Kapuze, Baumwolle (`hundejacke-mit-kapuze-baumwolle-a892c0`) | 11 | 0 | 2.57–2.57 | 16.90 | French fries grey-M, Popcorn grey-S, Popcorn grey-M, French fries grey-L |
 | Mini-Coin-Purse aus Echtleder – 10x10 cm (`mini-coin-purse-aus-echtleder-10x10-cm-934208`) | 11 | 8 | 4.08–4.08 | 16.90 | Wine Red, Elephant Gray, Green, Black |
+| Seifenblumenstrauss – Rose im Geschenkkarton (`seifenblumenstrauss-rose-im-geschenkkarton-484032`) | 11 | 11 | 7.42–7.42 | 25.90 | Champagne, Big red, Pink, Light Pink |
 | J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Campingmatratze (`campingmatratze-063788`) | 10 | 10 | 16.86–50.94 | 93.90 | 1p orange mat only, 2p blue with pillow, 1p orange pillow only, 1p blue pillow only |
 | Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`) | 10 | 10 | 0.44–4.92 | 16.90 | White 9pc, Blue, White 2pc, Blue 5pc |
@@ -164,7 +166,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Fahrrad-Satteltasche für Kamera · 20 l · wasserdicht (`fahrrad-satteltasche-fur-kamera-20-l-wasserdic-155648`) | 6 | 6 | 7.49–7.49 | 28.90 | Khaki-30x30x16cm, Desert Digital-30x30x16cm, City Digital-30x30x16cm, Jungle Digital-30x30x16cm |
 | Yoga-Sporttasche, 39 × 19 × 23 cm (`yoga-sporttasche-39-19-23-cm-083520`) | 6 | 6 | 7.32–7.32 | 23.90 | Red, Green, Blue, Gray |
 | Faltbare Reisetasche · 56 × 33 × 32 cm (`faltbare-reisetasche-56-33-32-cm-577856`) | 6 | 5 | 12.94–25.88 | 83.90 | Black-56cm×33cm×32cm, Brown-56cm×33cm×32cm, Dark Brown-56cm×33cm×32cm, Gray-56cm×33cm×32cm |
-| Veganes Damen-Faux-Leather-Portemonnaie (`veganes-damen-faux-leather-portemonnaie-00705b`) | 6 | 6 | 3.64–3.64 | 16.90 | Green, Gray, Blue, Black |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -188,9 +189,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Baby-Nagelpflege-Set mit Thermometer · 10 Stück (`baby-nagelpflege-set-mit-thermometer-10-stuck-d2f19f`) | 5 | 5 | 3.3–3.4 | 16.90 | Yellow pink, Blue, Yellow blue, Pink |
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
-| Mini-Double-Zipper-Münzbeutel (`mini-double-zipper-munzbeutel-047808`) | 5 | 5 | 3.72–3.72 | 16.90 | Wine Red, Black, Purple, Dark Green |
-| Weibliches Kurzhandtaschen-Wallet mit vielen Kartenfächern (`weibliches-kurzhandtaschen-wallet-mit-vielen-k-103744`) | 5 | 5 | 3.83–3.83 | 16.90 | Red, Black, Light Blue, Light Gold |
-| Kurzes Portemonnaie aus Rindleder (`kurzes-portemonnaie-aus-rindleder-571520`) | 5 | 3 | 9.95–9.95 | 18.90 | Yellow, Red, Purple, Green |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
@@ -224,6 +222,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Magnetisches Wireless-Ladegerät für Smartwatch (`magnetisches-wireless-ladegerat-fur-smartwatch-31a79c`) | 4 | 4 | 6.48–6.82 | 16.90 | Type C-White, USB A-Blue, Type C-Blue, USB A-White |
 | Kalligraphie-Übungsheft für Kinder, 4 Hefte (`kalligraphie-ubungsheft-fur-kinder-4-hefte-799360`) | 4 | 4 | 4.66–4.66 | 16.90 | 4Books A, Calligraphy pen, 4Books B, 4Books C |
 | Federmäppchen mit Tiermotiv, 1 Fach (`federmappchen-mit-tiermotiv-1-fach-600200`) | 4 | 4 | 2.28–2.28 | 16.90 | Spaceman, Spaceman Q Version, Dinosaur, Bear |
+| Weihnachtskugel Geschenkbox mit Lichter (`weihnachtskugel-geschenkbox-mit-lichter-031744`) | 4 | 4 | 2.02–2.02 | 16.90 | Red Gift Box For The Elderly, Red Gift Box Christmas Tree, Phone White Gift Box Snowman, Gift Box White Snowman |
+| Roter Weihnachtsmann-Hut mit Musik (`roter-weihnachtsmann-hut-mit-musik-292952`) | 4 | 4 | 2.57–5.38 | 16.90 | Style5, Style1, Style3, Style2 |
+| Weihnachts-Hundematte – rote Stoffmatte (`weihnachts-hundematte-rote-stoffmatte-1a5a74`) | 4 | 4 | 2.39–4.79 | 24.90 | XL, S, L, M |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -253,8 +254,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Maniküre-Set, 15-teilig, schwarzer Edelstahl (`manikure-set-15-teilig-schwarzer-edelstahl-53fbfb`) | 3 | 3 | 4.42–4.42 | 16.90 | Red, Yellow, Orange |
 | Holz-Kopfhörer-Ständer 15 × 21 × 26 cm (`holz-kopfhorer-stander-15-21-26-cm-053504`) | 3 | 3 | 13.46–13.5 | 31.90 | White, Coffee, White B |
 | Stifteetui aus Oxford-Gewebe, wasserdicht (`stifteetui-aus-oxford-gewebe-wasserdicht-616800`) | 3 | 3 | 6.3–6.3 | 16.90 | Black, Olive, Matcha |
-| Retro Rub Farbiges Skeleton-Skin Damen-Reissverschluss-Portemonnaie (`retro-rub-farbiges-skeleton-skin-damen-reissve-053632`) | 3 | 3 | 10.52–10.52 | 22.90 | Vintage Coffee, Vintage Brown, Vintage Black |
-| Vintage Damen Geldbörse aus Rindsleder (`vintage-damen-geldborse-aus-rindsleder-4fc8b1`) | 3 | 1 | 9.62–9.62 | 19.90 | Red Brown, Brown, Red |
+| Elf-Stand für Garten- und Weihnachtsdeko (`elf-stand-fur-garten-und-weihnachtsdeko-be342d`) | 3 | 3 | 2.48–7.82 | 22.90 | White 2pc, Green, White |
 | Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
@@ -292,4 +292,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | HDMI-Wireless-Screen-Adapter · 5G (`hdmi-wireless-screen-adapter-5g-c7016d`) | 2 | 1 | 11.24–16.7 | 25.90 | 2.4G, 5G |
 | Pop-up-Buch 3D-Modell Sakura Town · 18,2 cm (`pop-up-buch-3d-modell-sakura-town-18-2-cm-605600`) | 2 | 2 | 15.42–15.42 | 40.90 | SL01A Dream Hunting Dunhuang, SL02A Sakura Town |
 | Silikon-Atmosphere Nachtlicht mit Blumen- und Hundemotiv (`silikon-atmosphere-nachtlicht-mit-blumen-und-h-797696`) | 2 | 2 | 5.24–5.77 | 16.90 | 1w-Racket Style, 1w-Remote Control Type |
-| Handgemachte Baumwoll-Tassel-Tasche (`handgemachte-baumwoll-tassel-tasche-63839a`) | 2 | 2 | 3.69–3.69 | 16.90 | Khaki, White |
+| Kleiner Weihnachtstischbaum 45 cm / 60 cm rot-weiss (`kleiner-weihnachtstischbaum-45-cm-60-cm-rot-we-619300`) | 2 | 2 | 4.69–6.38 | 24.90 | 45cm Red White, 60cm Red White |

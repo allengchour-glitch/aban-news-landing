@@ -4471,3 +4471,6 @@
 16767652495751	Farbe:2:2	2026-12-07	handgemachte-baumwoll-tassel-tasche-63839a
 16767651840391	Farbe:6:6	2026-12-07	veganes-damen-faux-leather-portemonnaie-00705b
 16767591842183	Farbe:5:5	2026-12-07	mini-double-zipper-munzbeutel-047808
+16767734874503	Grösse:2:2	2026-12-07	kleiner-weihnachtstischbaum-45-cm-60-cm-rot-we-619300
+16767734645127	Grösse:4:4	2026-12-07	weihnachts-hundematte-rote-stoffmatte-1a5a74
+16767734284679	Modell:4:4	2026-12-07	roter-weihnachtsmann-hut-mit-musik-292952
