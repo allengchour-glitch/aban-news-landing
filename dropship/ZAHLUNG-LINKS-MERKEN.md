@@ -89,3 +89,7 @@
 - `cj_zahlung_offen.py`: «1 zu bezahlen ($51.36): LX1056 · Guthaben $9.08». Ledger 1 Eintrag (kein Doppel).
 - Zahllink: https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5 — **nur LX1056 / SD2612071559190661200 über $51.36** bezahlen;
   die leere Hülle «#1056» (DP2612071553240658200, ohne Betrag) nie.
+
+## 07.12.2026 16:09 UTC: LX1056 bezahlt (Betreiber «bezahlt», ~10 Minuten nach Anlage)
+- An der CJ-API bestätigt: LX1056 (SD2612071559190661200) **CREATED → UNSHIPPED**, Linie CJPacket Ordinary VIP, `cj_zahlung_offen.py`: «nichts offen». **Kein Zahllink offen.**
+- Die Sendungsnummer holt der Abgleich (alle 2 h) und schreibt sie an Shopify #1056 zurück; die leere Hülle «#1056» (DP2612071553240658200) bleibt unbezahlt und harmlos.
