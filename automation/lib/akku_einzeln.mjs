@@ -26,13 +26,15 @@
 //   gesperrt (zu mehrdeutig für eine Freigabe); «Battery Module 4S», «Battery Case Pack 18650» und ein Heizkissen in «Battery Pack» = frei (mehrdeutig, kein Zellcode/Ah).
 const TXT = (s) => (typeof s === 'string' ? s : Array.isArray(s) ? s.filter((x) => typeof x === 'string').join(' ') : '');   // Zahl/Objekt/null = kein lesbarer Name (Kategorie entscheidet), nie «[object Object]» als Name
 const NORM0 = (s) => TXT(s).replace(/[™®©\u200b-\u200d\u2060\ufeff\u00ad]/g, '').normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f\u007f_]+/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-')
-  .replace(/(batter\w*?)(?=\d)/gi, '$1 ').replace(/\s+/g, ' ').trim();
-const NORM = (s) => { const x = NORM0(s); return /\s/.test(x) ? x : x.replace(/[-]+/g, ' ').trim(); };   // «Lithium-Ion-Battery-3.7V-2000mAh» (ohne Leerzeichen) heisst «Lithium Ion Battery 3.7V 2000mAh»
+  .replace(/(batter\w*?)(?=\d)/gi, '$1 ').replace(/(\d(?:mah|ah|wh|kwh|v)?)(?=(?:batter|akku|accu|cell)[a-z]*)/gi, '$1 ').replace(/(\d)(v)(?=\d)/gi, '$1$2 ').replace(/(\d\s*(?:mah|ah|wh|kwh))(?=\d)/gi, '$1 ')
+  .replace(/\bprotected\s+(?:pcb|pcm|bms)\b/gi, 'protected').replace(/\s+/g, ' ').trim();   // «26650Battery 3.7V5000mAh», «Protected PCB» (Schutzschaltung in der Zelle, kein Zubehör)
+const CODE1 = /^[a-z]{1,3}-[a-z]{0,3}\d+[a-z]{0,2}$/i;   // Kameraakku-Typ «EN-EL15», «NP-FW50», «LP-E8», «BP-511A»: ein Code, keine Wortkette
+const NORM = (s) => { const x = NORM0(s); return /\s/.test(x) ? x : CODE1.test(x) ? x : x.replace(/[-]+/g, ' ').trim(); };   // «Lithium-Ion-Battery-3.7V-2000mAh» (ohne Leerzeichen) heisst «Lithium Ion Battery 3.7V 2000mAh»
 
 const ZELLCODE_QUELLE = String.raw`(?:(?<![a-z0-9])[a-z]{0,4}(?:18650|21700|26650|16340|14500|18350|18500|14650)[a-z]{0,2}(?![0-9])|\b(?:rcr123a|cr123a?)\b)`;
 const ZELLCODE = new RegExp(ZELLCODE_QUELLE, 'i');
 const LI = new RegExp(String.raw`\b(?:lithium|litio|li-?ion|li-?po(?:lymer)?|lipo|lifepo4|lir\d{3,4}\w?|nmc|lfp|lco|nca|ncm|lmo|lto)\b|\bion\s+batter|${ZELLCODE_QUELLE}`, 'i');
-const NICHT_LI = /\b(?:alkaline|alkalin|zinc|carbon(?!\s*fib)|ni-?mh|ni-?cd|nickel(?!\s*plated)|lead[\s-]?acid|agm|silver\s+oxide|aaa?a?)\b|\bno\.?\s*[57]\b|(?<![\d.])9\s?v\b/i;
+const NICHT_LI = /\b(?:alkaline|alkalin|zinc|carbon(?!\s*fib)|ni-?mh|ni-?cd|nickel(?!\s*plated)|lead[\s-]?acid|agm|silver\s+oxide|maintenance[\s-]?free|mantenimiento|plomo|aaa?a?)\b|\bno\.?\s*[57]\b|(?<![\d.])9\s?v\b/i;
 const KNOPF = /\b(?:cr|br|dl)[\s-]?\d{4}\b|\b(?:lr|sr|ag)[\s-]?\d{2,4}[a-z]{0,2}\b|\b(?:button|coin)\s+(?:cells?|batter(?:y|ies))\b/i;   // Lithium-Metall/Silberoxid-Knopfzellen: nicht UN3480
 const KNOPF_AKKU = /\b(?:lir|ml|vl)[\s-]?\d{3,4}\b|\brechargeable\b|\bli-?ion\b|\bpolymer\b|\b3\.[67]\d?\s*v\b/i;   // wiederaufladbar (3,6/3,7 V, Li-ion, Polymer) = UN3480: nicht ausgenommen
 const KNOPF_UHR = /\bwatch\s+batter(?:y|ies)\b/i;
@@ -109,6 +111,7 @@ const IMMER_AKKU = new Set(['accessories', 'accessory', 'parts', 'part', 'fpv', 
 const ERSATZ = new Set(['replacement', 'spare', 'backup', 'external', 'internal', 'genuine', 'original', 'oem', 'universal']);
 const istSpec = (t) => SPEC.test(t);
 const istRausch = (t) => RAUSCH.has(t);
+const istQual = (t) => istSpec(t) || istTail(t) || istRausch(t) || PROMO.has(t) || IMMER_AKKU.has(t) || ERSATZ.has(t);   // Qualifier/Angabe, kein eigenes Produktwort
 
 function tokens(s) { return s.replace(/,(?!\d)|(?<!\d),/g, ' ').split(/\s+/).flatMap((w) => (/\d/.test(w) ? [w] : w.split('/'))).map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, '').toLowerCase()).filter(Boolean); }
 // Vorspann: ein kurzer Satzteil VOR einem Satzzeichen, der nur Marke/Werbung/Menge/Chemie nennt («DJI | …», «Hot Sale: …», «(2 Pack) …», «Li-ion & LiPo …»), nie ein Gerät
@@ -118,7 +121,7 @@ function istVorspann(a, b) {
   if (t.length > 4) return false;
   if (!t.every((w) => istSpec(w) || istTail(w) || PROMO.has(w) || IMMER_AKKU.has(w) || ERSATZ.has(w))) return false;
   const u = tokens(b);
-  return u.some((w) => BATT_KOPF.test(w)) || ZELLCODE.test(b) || KAPAZITAET.test(b) || QUELLE.some((r) => r.test(b));
+  return u.some((w) => BATT_KOPF.test(w)) || ZELLCODE.test(b) || KAPAZITAET.test(b);
 }
 function zerlege(nm) {
   const ersatzVorn = /^(?:replacement|replace|spare|original|genuine|oem)\s+(?:with|for)\s+/i.test(nm);
@@ -140,7 +143,8 @@ function zerlege(nm) {
     if (STECKER.has(l) && kern.length > 1 && (istSpec(kern[kern.length - 2]) || kern[kern.length - 2].length <= 3)) { kern.pop(); kern.pop(); continue; }   // «Battery T Plug», «JST Connector»: Steckertyp, nicht Zubehör
     break;
   }
-  return { seg, alle, kern, h: kern[kern.length - 1] || '', ersatzVorn, rest };
+  const segAlle = teile.slice(i).map((t) => { const k = t.search(WORT); return k === -1 ? t : t.slice(0, k); }).filter((t, k) => k === 0 || !/\b(?:not|no|without|excluding|excluded|excludes)\b/i.test(t)).join(' ; ');   // alle gleichrangigen Teile («Jump Starter & Power Bank – 12V 20000mAh»), je Teil vor seinem for/with
+  return { seg, alle, kern, h: kern[kern.length - 1] || '', ersatzVorn, rest, segAlle };
 }
 // Das Produkt IST ein Akku, wenn das Batteriewort vorn steht («Hoverboard Battery 36V 4.4Ah … Bluetooth», «Replacement Battery iPhone 12 3687mAh», «Smart Watch Battery 3.7V»):
 // davor nur Qualifier oder ein zusammenhängender Nennwort-Block (höchstens 2 Wörter) DIREKT vor dem Batteriewort; dahinter Zubehör → Zubehör, nur Rauschen/Marken → Akku, sonst nur mit
@@ -182,7 +186,7 @@ function geraetBeschreibung(kernWorte, nm, z) {
 }
 function davorOk(z, idx) {   // vor dem Batterie-/Ladegerätwort stehen nur Qualifier oder ein Nennwort-Block (≤ 2 fremde Wörter) DIREKT davor, höchstens gefolgt von Besitzer-Wörtern («Electric Bike Battery», «Camera Battery Charger Kit»), kein Gerät («Electric Screwdriver Set Battery …»)
   const davor = z.alle.slice(0, idx);
-  const qual = (t) => istSpec(t) || istTail(t) || istRausch(t) || PROMO.has(t) || IMMER_AKKU.has(t) || ERSATZ.has(t);
+  const qual = istQual;
   const fremd = davor.map((t, i) => (qual(t) ? -1 : i)).filter((i) => i >= 0);
   if (!fremd.length) return true;
   let a = idx;                                   // maximaler Block direkt vor dem Wort aus «fremd oder Besitzer-Wort»
@@ -228,10 +232,10 @@ export const akkuGrund = (nm0, cat0 = '') => {
   if (HUELLE.test(z.seg) && /\b(?:[1-9]\d{3,}|\d{2,}\.\d+k?)\s*mah\b/i.test(nm) && !/\b(?:box|shell|waterproof|hard)\b/i.test(z.seg)) return 'klasse';
   if (/\bbatter(?:y|ies)\s+belt\b/i.test(z.seg) && !kern.some((w) => istZub(w) && w !== 'belt')) return 'klasse';
   // Stromquelle (Powerbank/-station …) als Produkt: Ausnahme nur Zubehör direkt hinter dem Begriff (ohne Kapazität im Namen) — NICHT die «with … battery»-Ausnahme
-  const segK = z.rest ? z.seg + ' ' + (z.rest.match(/\b\d+(?:[.,]\d+)?\s*(?:mah|ah|wh|kwh)\b/gi) || []).join(' ') : z.seg;   // «Mini UPS 12V … with Built-in 8800mAh Battery»: die Kapazität hinter «with» gehört zur Stromquelle
+  const segK = z.rest ? z.segAlle + ' ' + (z.rest.match(/\b\d+(?:[.,]\d+)?\s*(?:mah|ah|wh|kwh)\b/gi) || []).join(' ') : z.segAlle;   // «Mini UPS 12V … with Built-in 8800mAh Battery»: die Kapazität hinter «with» gehört zur Stromquelle
   const qm = QUELLE.map((r) => r.exec(segK)).find(Boolean);
   if (qm && !NICHT_QUELLE.test(z.seg)) {
-    const nach = tokens(z.seg.slice(qm.index + qm[0].length)).filter((t) => !(istSpec(t) || istTail(t) || istRausch(t) || t === 'storage' || t === 'data' || t === 'replacement'));
+    const nach = tokens(segK.slice(qm.index + qm[0].length)).filter((t) => !(istSpec(t) || istTail(t) || istRausch(t) || t === 'storage' || t === 'data' || t === 'replacement'));
     const zubehoer = (ACC_QUELLE.has(h) || (nach.length && ACC_QUELLE.has(nach[0]))) && !KAPAZITAET.test(nm);
     if (!zubehoer || MOBILE_POWER.test(nm)) return 'klasse';
   }
@@ -240,7 +244,7 @@ export const akkuGrund = (nm0, cat0 = '') => {
     if (akkuVorn(z, nm)) return 'kategorie';                          // Batteriewort vorn (mit Kapazität/Ersatz-Wort, ohne Zubehör direkt dahinter): auch «… with Built-in Battery Cells» oder «… 13Ah Hailong Case» bleiben Akkus
     if (MIT_TEXT(nm)) return null;
     if (!batt && zubIrgendwo) return null;
-    return z.alle.some((t) => BATT_KOPF.test(t)) || LI.test(nm) || KAPAZITAET.test(nm) || z.alle.some((t) => IMMER_AKKU.has(t) || ERSATZ.has(t)) ? 'kategorie' : null;
+    return z.alle.some((t) => BATT_KOPF.test(t)) || LI.test(nm) || KAPAZITAET.test(nm) || z.alle.some((t) => IMMER_AKKU.has(t) || ERSATZ.has(t)) || z.alle.every(istQual) ? 'kategorie' : null;   // letzter Zweig: ein Name nur aus Codes/Angaben («EN-EL15», «NP-BX1») in «Batteries» ist ein Akku-Angebot
   }
   if (nichtLi) return null;
   if (akkuVorn(z, nm)) return 'kopf';
