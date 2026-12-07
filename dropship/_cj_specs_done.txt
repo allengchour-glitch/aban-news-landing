@@ -6355,3 +6355,4 @@ smart-armband-mit-bluetooth-temperaturmessung-335488	gesetzt-3
 manner-armbanduhr-mit-leuchtfunktion-618900	gesetzt-5
 multifunktions-elektronische-herrenuhr-621800	gesetzt-4
 wasserdichtes-kalender-armband-621600	gesetzt-5
+herrenuhr-automatisch-mechanisch-629600	gesetzt-5
