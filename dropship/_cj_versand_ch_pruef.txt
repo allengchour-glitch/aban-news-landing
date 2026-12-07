@@ -15353,3 +15353,16 @@ herren-langarm-shirt-business-casual-mehrfarbi-630100	2607161404431630800	16	8.3
 sommerhemd-herren-kurzarm-casual-634500	2607170141041635600	16	7.17	ok	landeseite
 herren-pullover-614800	2607170742241615500	16	10.01	ok	landeseite
 langarm-hemd-mit-streifen-633800	2607170355411634900	16	9.29	ok	landeseite
+polka-dot-armreif-624400	2607170519291625000	16	5.12	ok	landeseite
+vintage-ginkgo-blatt-armband-621100	2607170514571621800	16	4.63	ok	landeseite
+glattes-minimalist-armband-damen-624300	2607170511521624900	16	4.83	ok	landeseite
+goldene-kreuzkette-634200	2607170253041634900	16	4.36	ok	landeseite
+kniebandage-fur-hunde-627700	2410070237171628200	16	5.61	ok	landeseite
+su-er-rosa-hundegurt-mit-goldknopf-und-herzket-615600	2409250633591615800	16	6.72	ok	landeseite
+hundekatzen-brustgeschirr-fur-ausfluge-611100	2409160751171611300	16	5.74	ok	landeseite
+hundehilfsmittel-fur-hinterbeinverletzungen-616600	2408171607241616800	16	7.80	ok	landeseite
+rehabilitations-brustgeschirr-fur-hunde-602000	2408171003131602200	16	16.23	ok	landeseite
+anti-loss-vest-style-hundeleine-619700	2408120130271610900	16	5.58	ok	landeseite
+robuster-brustgurt-fur-haustier-600100	2408080503591600300	16	6.17	ok	landeseite
+hundetragetuch-601000	2407210928321601100	16	7.74	ok	landeseite
+hundeleine-mit-ruckenreflektor-619900	2407171001371610100	16	7.12	ok	landeseite
