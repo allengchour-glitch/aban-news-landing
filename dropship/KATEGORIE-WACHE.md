@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-07T16:22Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-07T17:19Z
 
-Aktive gescannt: 38 · ohne Kategorie: 38 · heute gesetzt: 16 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
+Aktive gescannt: 34 · ohne Kategorie: 34 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- lady-dress-damen-kleid-de1250 · Damenmode → Apparel & Accessories > Clothing
-- blumenprint-armellose-a-linien-midi-kleid-627500 · Damenmode → Apparel & Accessories > Clothing
-- halter-backless-kleid-in-einfarbigem-design-623500 · Damenmode → Apparel & Accessories > Clothing
-- damenkleid-mit-schmaler-taille-und-kordel-779456 · Damenmode → Apparel & Accessories > Clothing
-- schwarzes-armelloses-mini-kleid-mit-ruschensau-171584 · Damenmode → Apparel & Accessories > Clothing
+- buckle-punkt-sandalen-fur-damen-268544 · Damenschuhe → Apparel & Accessories > Shoes
+- pumps-mit-7-5-cm-absatz-a9a0e5 · Damenschuhe → Apparel & Accessories > Shoes
+- sandalen-mit-ruckreissverschluss-pu-obermateri-511168 · Damenschuhe → Apparel & Accessories > Shoes
+- handgefertigte-flache-sandalen-aus-denim-08ea26 · Damenschuhe → Apparel & Accessories > Shoes
+- pu-sandalen-fur-damen-grun-schwarz-off-white-r-0323e2 · Damenschuhe → Apparel & Accessories > Shoes
 
