@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             automation/merchant_bildprobleme.py
             dropship/gmc_schaufenster_manifest.jsonl
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install --quiet google-auth requests
@@ -34,7 +34,7 @@ jobs:
           # Ein Push prüft nur die Datenquellen (kurz); der volle Lesedurchgang braucht einen Handstart mit modus=bilder.
           MODUS: ${{ github.event_name == 'workflow_dispatch' && inputs.modus || 'quellen' }}
         run: python3 automation/merchant_bildprobleme.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: bildprobleme

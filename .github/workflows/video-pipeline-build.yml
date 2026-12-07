@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Install deps (Pillow + ffmpeg)
@@ -40,7 +40,7 @@ jobs:
           echo "Fertige Reels:"
           find ausgabe -name 'reel.mp4' | sort
       - name: Upload reels + clip packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aban-reels-fertig
           path: video-pipeline/ausgabe
