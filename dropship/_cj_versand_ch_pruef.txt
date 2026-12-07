@@ -15350,3 +15350,5 @@ halbgeoffnete-bluse-mit-knopfen-638300	2607161527521632900	16	8.45	ok	landeseite
 maxi-rock-mit-elastischem-bund-fur-urlaubs-str-613300	2607170130351613900	16	9.47	ok	landeseite
 faltenrock-kleid-lang-633500	2607170537431634400	16	10.85	ok	landeseite
 herren-langarm-shirt-business-casual-mehrfarbi-630100	2607161404431630800	16	8.35	ok	landeseite
+sommerhemd-herren-kurzarm-casual-634500	2607170141041635600	16	7.17	ok	landeseite
+herren-pullover-614800	2607170742241615500	16	10.01	ok	landeseite
