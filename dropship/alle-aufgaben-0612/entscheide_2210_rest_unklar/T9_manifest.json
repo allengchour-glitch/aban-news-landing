@@ -1,0 +1,232 @@
+[
+ {
+  "handle": "sommerkleider-2026-die-schonsten-trends-worauf-du-beim-kauf-achtest",
+  "id": "gid://shopify/Article/1001935438209",
+  "status": "ok",
+  "bytes_vorher": 8343,
+  "bytes_nachher": 7974,
+  "sha_vorher": "7aa6a6d3bf4c6a3227f1ea969c04fbceca7df8929a4d973d080dac9db0aa6d25",
+  "sha_nachher": "777c2453b097344b681d07c5416efee2f9549c1c7cbed54e95fefd4df0891c53",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "edelstahlschmuck-vs-silber-was-ist-besser-fur-alltag-allergiker",
+  "id": "gid://shopify/Article/1001935470977",
+  "status": "ok",
+  "bytes_vorher": 9778,
+  "bytes_nachher": 9424,
+  "sha_vorher": "5ef97bc10c8deddbe89cd6bd48aee9933c6cac98abb20c1096df553395260218",
+  "sha_nachher": "ca11031f965d3f2bf07b18cbbe856fba46e5073bbdcb1eb894e06add7f096efc",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "damenuhr-kaufen-der-guide-fur-stil-grosse-uhrwerk",
+  "id": "gid://shopify/Article/1001935503745",
+  "status": "ok",
+  "bytes_vorher": 8788,
+  "bytes_nachher": 8451,
+  "sha_vorher": "218ae94494d8d1ad7e457ac864c7411382d21295b4b357829757e0882b86ef31",
+  "sha_nachher": "2fa96c5c889806a2a39cdbece63d3adc3a8a6f66379a6331c5977b3e04b8c9c0",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "sonnenbrille-nach-gesichtsform-so-findest-du-dein-modell",
+  "id": "gid://shopify/Article/1001935536513",
+  "status": "ok",
+  "bytes_vorher": 8671,
+  "bytes_nachher": 8322,
+  "sha_vorher": "905900eab2d875ce41f6cbf07de0454bc11998cf1ca80be6a2289db2ece525d8",
+  "sha_nachher": "5da9f0c373787a5025e4b2cf479bd46524a0c10d58f7e07ab8bd9acf79ff9dbb",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "parfum-guide-schweiz-dufttyp-finden-richtig-auftragen",
+  "id": "gid://shopify/Article/1001935569281",
+  "status": "ok",
+  "bytes_vorher": 9106,
+  "bytes_nachher": 8757,
+  "sha_vorher": "497ddeaa282d6a9a704d59b183e434fedaa56f04cd5bf9eb36b0a6ae0f93a39b",
+  "sha_nachher": "517f5d85af5dac488b5f7f1ff58ab642f25130c7110013de22e7fab8710d9f9b",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "hautpflege-routine-2026-die-richtige-reihenfolge-schritt-fur-schritt",
+  "id": "gid://shopify/Article/1001935602049",
+  "status": "ok",
+  "bytes_vorher": 9393,
+  "bytes_nachher": 9029,
+  "sha_vorher": "755241674f746a867a3b622e926bec7bdc3a6669843dc90f857c22f8a1990281",
+  "sha_nachher": "874cfdf8c8a9139a161b284f932ffb233b7d294b47f20eb8cc6629ad8d8b676e",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "handtasche-fur-jeden-anlass-der-komplette-taschen-ratgeber",
+  "id": "gid://shopify/Article/1001935634817",
+  "status": "ok",
+  "bytes_vorher": 9987,
+  "bytes_nachher": 9630,
+  "sha_vorher": "f9610fa08467632e1cf092c9c130cd105c05b9be09c945b6b5428ebde619848f",
+  "sha_nachher": "c8e8d5df12d474379f070a886ab219d70c0ed97d7996f5fb7af57cbd8a311008",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "smartwatch-kaufen-2026-welche-passt-zu-deinem-alltag",
+  "id": "gid://shopify/Article/1001935667585",
+  "status": "ok",
+  "bytes_vorher": 7551,
+  "bytes_nachher": 7198,
+  "sha_vorher": "e32e6811629340ecde28d161dc26bf1dd89e23960cef7efa889aa9cc8f7eeb73",
+  "sha_nachher": "91881dbc69f3f41addfa85f255d538df4f71259a7dafb1aa936fcf65f210883a",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "kopfhorer-kaufberatung-2026-in-ear-over-ear-oder-anc",
+  "id": "gid://shopify/Article/1001935700353",
+  "status": "ok",
+  "bytes_vorher": 8929,
+  "bytes_nachher": 8575,
+  "sha_vorher": "4a7dbff29bce4e546adb8d936aa78d4e60bb7f48c49771e3ab2c1839caf44ae3",
+  "sha_nachher": "74496ab8f5b96d6a4e36b7cc067e4eb03eeac846e9a8f68853a7a9eeb2727253",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "herrenmode-basics-2026-die-kleidungsstucke-fur-jeden-look",
+  "id": "gid://shopify/Article/1001935733121",
+  "status": "ok",
+  "bytes_vorher": 9233,
+  "bytes_nachher": 8884,
+  "sha_vorher": "781e9ad3980557e250cba564241fac615023c3a6f6435f14a49ff242103e322f",
+  "sha_nachher": "b0614da60d62e6ac16594d16abe52bb1ccbc2cb1153e8aab4f1c60ba43288f71",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "hundezubehor-guide-die-richtige-grundausstattung-fur-deinen-hund",
+  "id": "gid://shopify/Article/1001935765889",
+  "status": "ok",
+  "bytes_vorher": 8121,
+  "bytes_nachher": 7763,
+  "sha_vorher": "8b61809bd94202435f60b1acc5d2c538acbff182e4cab9878726d69ebed40a77",
+  "sha_nachher": "f2994a4a08a676a1f80c746480fb047144c1273b6fc345e6036abc077085be55",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "katzen-glucklich-halten-zubehor-spiel-wohlfuhl-tipps",
+  "id": "gid://shopify/Article/1001935798657",
+  "status": "ok",
+  "bytes_vorher": 9258,
+  "bytes_nachher": 8909,
+  "sha_vorher": "b68868452dd11399ba3dbc140bb5d18d99365c269d9273a5f75a7a4d8b4cdde1",
+  "sha_nachher": "0d16d4bb79f0ecb9267831073d05b0c0c14f2dec937e6934170dd6d8e17d849c",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "beauty-gerate-fur-zuhause-ipl-gua-sha-gesichtsroller-im-uberblick",
+  "id": "gid://shopify/Article/1001935831425",
+  "status": "ok",
+  "bytes_vorher": 8022,
+  "bytes_nachher": 7661,
+  "sha_vorher": "01f6feb5affa9dbd87e552b50990972fe8479e6d84b36a0bfda4c2275e94d59b",
+  "sha_nachher": "751f1cd531c555ef87c030e9382c1afd55b59a4a8673e533a3487c76b9314565",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "ringgrosse-bestimmen-den-perfekten-ring-finden",
+  "id": "gid://shopify/Article/1001935864193",
+  "status": "ok",
+  "bytes_vorher": 8405,
+  "bytes_nachher": 8073,
+  "sha_vorher": "dbd6a54bb3c057807887d1653f4ad1af258b7613c331b87a413a7dee3129ecd5",
+  "sha_nachher": "b464b190729cfdc06f5309fa69415c890ef03350d4bb007b7fa92fb4312900be",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "halskette-richtig-wahlen-lange-material-stil-kombinieren",
+  "id": "gid://shopify/Article/1001935896961",
+  "status": "ok",
+  "bytes_vorher": 10530,
+  "bytes_nachher": 10180,
+  "sha_vorher": "4c3b6c1ffea31696005b99286ce9ef9806f0119ea910576b176dd6afaff30aa7",
+  "sha_nachher": "0ce4a12a059ea74121c16a9f5ac21b04d7232e1b6fb72d6b7b21a05583462260",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "sneaker-guide-2026-der-richtige-schuh-fur-jeden-anlass",
+  "id": "gid://shopify/Article/1001935929729",
+  "status": "ok",
+  "bytes_vorher": 7603,
+  "bytes_nachher": 7262,
+  "sha_vorher": "8acee00401157d8c2ec5a647fc671cccbe21c87acb9456cd8666b497b8ce37ab",
+  "sha_nachher": "a478da83ec97aebf2977536f3e85359c9b31b66a78d9304577d4b210b82ff6c2",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "wohnaccessoires-deko-so-schaffst-du-ein-gemutliches-zuhause",
+  "id": "gid://shopify/Article/1001935962497",
+  "status": "ok",
+  "bytes_vorher": 7213,
+  "bytes_nachher": 6859,
+  "sha_vorher": "1c3e2b1f379d00e07efcd446ba166805b4b8f99740077fd26cf1f56bc9d36789",
+  "sha_nachher": "235bccae2136dd4b402c3e0bed3a4e089df04ee8e654e338f5534d4fc649846c",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "geschenkideen-2026-die-passende-idee-fur-jeden-anlass-finden",
+  "id": "gid://shopify/Article/1001935995265",
+  "status": "ok",
+  "bytes_vorher": 7748,
+  "bytes_nachher": 7399,
+  "sha_vorher": "42c22a7d335d65b4233445845ab0e9a2221d591265d4c1e5a7f9fa783971ffe7",
+  "sha_nachher": "a6f72c1607ac7b278c2942710345693d3a9095c71118b75751ee73a630e3fe4e",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "rucksack-fur-alltag-uni-reise-der-grosse-rucksack-guide",
+  "id": "gid://shopify/Article/1001936028033",
+  "status": "ok",
+  "bytes_vorher": 9212,
+  "bytes_nachher": 8864,
+  "sha_vorher": "5b5a6ac69831457257d4fd4c8567c58ec2d3af307c86d89a6c98e9fe8c0d6c91",
+  "sha_nachher": "0098ad981399cebce3a50264677f1592e390ff76bf725cfddd481e24626251bd",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "ohrringe-guide-stecker-creolen-hanger-fur-jeden-typ",
+  "id": "gid://shopify/Article/1001936060801",
+  "status": "ok",
+  "bytes_vorher": 8386,
+  "bytes_nachher": 8044,
+  "sha_vorher": "2cb873e8629e388a7628be8f993bb3a109435374e750490429c9cda0d2a98a1b",
+  "sha_nachher": "c76c93ff3a3a7e3885d3cdd5e4c14e8b402df771adf3e78571066ed3e7579717",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "winter-warme-zuhause-heizdecke-kuscheldecke-co-richtig-wahlen",
+  "id": "gid://shopify/Article/1001936093569",
+  "status": "ok",
+  "bytes_vorher": 8528,
+  "bytes_nachher": 8168,
+  "sha_vorher": "19e182d810b596eeeae0b08a305e702350a50edce16859e6c8420181bfdefc3a",
+  "sha_nachher": "5e4925994fef7c3eef01f2049dcec1c86fbb205935424a1d88123181ae6ba07e",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "gaming-setup-fur-einsteiger-die-richtige-grundausstattung",
+  "id": "gid://shopify/Article/1001936126337",
+  "status": "ok",
+  "bytes_vorher": 9211,
+  "bytes_nachher": 8868,
+  "sha_vorher": "60a8120c3b0eabcde2875ca13f7123afba2ca9c14eb308c2753927240d68400c",
+  "sha_nachher": "60204f55dc8255bd0b34f30f288f2daa783b72b5ee4e7ea9fe55c773c36ebff2",
+  "bloecke_nachher": 1
+ },
+ {
+  "handle": "herrenuhr-guide-welcher-uhrentyp-passt-zu-deinem-stil",
+  "id": "gid://shopify/Article/1001936159105",
+  "status": "ok",
+  "bytes_vorher": 9960,
+  "bytes_nachher": 9614,
+  "sha_vorher": "39cef79f616450a0ce925521ca2a031e4f5585f152c66fef78dd4afe37399b35",
+  "sha_nachher": "7a707a0292f6bede8f8af6bb0291e55ee1ca6839a2b59f3f8fa07e5029f4044b",
+  "bloecke_nachher": 1
+ }
+]

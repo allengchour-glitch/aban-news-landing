@@ -1,0 +1,23 @@
+Auftrag preis_ausreisser_importer_filter — NACHHER-Stand (07.12.2026 ~00:30 UTC; nichts committet, nichts gepusht, kein Runner angefasst, keine CJ-Aufrufe, keine Shop-Schreibung)
+
+Geändert (git diff --stat): automation/cj_preis.mjs +35 | automation/cj_category_fill.mjs +5/-1 | automation/cj_trending_import.mjs +4/-1 | NEU automation/cj_preis_spanne_test.mjs
+  cj_preis.mjs: neu exportiert spannenFaktor, spannenMax, SPANNE_MAX, SPANNE_MAX_STANDARD, spanneZuWeit (EINE Entscheidung für alle Importer; bestehende Exporte unverändert)
+  Filter: Faktor obere/untere Zahl der CJ-Spanne >= SPANNE_MAX (Standard 5; SPANNE_MAX=0 = aus; leer/unlesbar = 5) -> «skip(preisspanne) <Faktor>x <Titel>», VOR product/query (0 CJ-Punkte).
+
+Prüfungen:
+  node --check: cj_preis.mjs, cj_category_fill.mjs, cj_trending_import.mjs, cj_preis_spanne_test.mjs -> OK
+  node automation/cj_preis_spanne_test.mjs -> Funktion+Umgebung 31/31 · Verdrahtung (mit Ködern) 6/6 · Link Import=Export 20/20 Namen in 5 Dateien · Mutationsprobe 9/9 Mutanten erkannt · Exit 0
+  Auftrags-Köder: spannenFaktor('3.2 -- 390')=121.875 · ('4.41-12.22')=2.77 · ('12.5')=0 · ('')=0 · SPANNE_MAX=0 -> nichts übersprungen · SPANNE_MAX=2 -> '4.41-12.22' übersprungen (im Kindprozess mit echter Umgebungsvariable)
+  Preisformeln alt (git HEAD) gegen neu: 623 Vergleiche (chf, kosten, fracht, gewicht, versandGewicht, bodenVerlustschutz, mit Spannen/Zahlen/Müll) -> 0 Abweichungen
+  Trockenlauf OHNE CJ: die ECHTEN Filterzeilen beider Importer (aus dem Quelltext geschnitten) über 4'000 echte Spannen der Auswahl-Datei (abwechselnd «a -- b» und «a-b»):
+     cj_category_fill: 34 übersprungen (soll 34), 3'966 durchgelassen, 0 mit Faktor >=5 durchgerutscht
+     cj_trending_import: ohne Filter kämen 3'939 durch das Preisfenster, mit Filter 3'911 (28 Zeilen «skip(preisspanne)»), 0 mit Faktor >=5 durchgerutscht
+  (Kein DRY-Lauf der Importer selbst: er ruft CJ product/list + product/query — der Auftrag verbietet CJ-Aufrufe.)
+
+Unverändert bestätigt: die drei gedrafteten Produkte bleiben DRAFT (siehe vorher.txt Punkt 4), keine Varianten gebaut, nicht wiederbelebt.
+
+Rückweg:
+  Vor dem Commit:  git checkout -- automation/cj_preis.mjs automation/cj_category_fill.mjs automation/cj_trending_import.mjs && rm automation/cj_preis_spanne_test.mjs
+  Nach dem Commit: git revert <Commit>
+  Ohne Code:       SPANNE_MAX=0 in der Umgebung des Runner-Starts (cj_runner_template.sh liest /tmp/dienste.env beim Start; /tmp geht bei einem Wipe verloren)
+Nachweis (nach 01:30 UTC, wenn die Runner wieder laufen): grep -c 'skip(preisspanne)' /tmp/cj_runner*.log  -> grösser 0; am Folgetag in dropship/PREIS-AUSREISSER.md «neu in 24 h» und kein NEUES Produkt mit Tag auswahl-offen und CJ-Spreizung >= 5x aus cj_category_fill/cj_trending_import.

@@ -1,0 +1,25 @@
+Auftrag preis_ausreisser_importer_filter — VORHER-Stand (gemessen 07.12.2026 00:10-00:20 UTC, vor der Änderung; keine Secrets, keine Kundendaten)
+
+1. Code (grep über das Repo): spannenFaktor / SPANNE_MAX / skip(preisspanne) -> 0 Treffer im Code, der Filter war nicht gebaut.
+   automation/cj_category_fill.mjs:743  const pr=parseFloat((''+p.sellPrice).split('--')[0])||0; if(pr<grp.minP||pr>grp.maxP)continue;   (nur die UNTERE Zahl)
+   automation/cj_trending_import.mjs:266  _pp=(''+p.sellPrice).split('--'); _lo/_hi ...; if(_hi<1.5||_lo>90)continue;   (kein Faktor; «4.41-12.22» mit EINEM Bindestrich bleibt _hi=_lo)
+   automation/cj_preis.mjs obereGrenze(): chf()/kosten() preisen eine Spanne mit der OBEREN Zahl.
+   cj_sku_import.mjs: eigener Deckel MAXCHF 200 (Zeile 444); cj_gaps_import.mjs: preist mit dem billigsten Variantenpreis + Kostendeckel -> beide nicht betroffen.
+
+2. Bestand (dropship/_auswahl_fehlt.jsonl, 10'448 Zeilen, 10'430 mit CJ-Preisspanne):
+   CJ-Spreizung >=2x: 801 | >=5x: 115 | >=8x: 46 | >=10x: 34 | >=20x: 11 | >=50x: 5 | >=5x und Shoppreis < CHF 100: 97
+   (Auftrag von heute früh: >=5x = 110 von 10'271 — gleiche Grössenordnung, Datei ist inzwischen gewachsen.)
+
+3. Neuimporte der letzten 14 Tage (angelegt seit 22.11., Bulk-Export /tmp/preis_export.jsonl Stand 06.12. 23:03Z, 58'344 Produkte):
+   3'538 Neuimporte: 2'770 mit >=2 Varianten, 768 mit 1 Variante, 296 mit Tag auswahl-offen.
+   In der Auswahl-Datei: 1'622 -> CJ-Spreizung >=2x: 167 | >=5x: 26 (0,73 % aller Neuimporte, ~1,9/Tag) | >=8x: 11 | >=10x: 7 | >=20x: 2; 24 der 26 unter CHF 100 Shoppreis.
+   Variantenprodukte, Shop-Preisspreizung: >=1.5x: 68 | >=2x: 21 | >=3x: 5 | >=5x: 0 (davon 2 der 21 am Preisboden <= 16.90).
+   Beispiele der 26: Pflanzenbindemaschine 90.9x (CJ 0.22-20.0, Shoppreis 72.90) · Stahlcup-Waschgerät 66.2x (0.46-30.43, 61.90) · Aquarellstifte 17.5x (2.31-40.54, 79.90).
+
+4. Die drei von der Wache gedrafteten Produkte (Ledger dropship/_preis_ausreisser_drafts.tsv, 06.12. 08:54-08:55Z), Shopify-Leseabfrage 07.12. ~00:18Z:
+   gid://shopify/Product/16609740358023 Drehfutter       DRAFT, 1 Variante, 4245.90, Tags auswahl-offen + preis-ausreisser-auto
+   gid://shopify/Product/16765781311879 Kissenbezug      DRAFT, 1 Variante,  441.90, Tags auswahl-offen + preis-ausreisser-auto
+   gid://shopify/Product/16750992458119 Uhrenbeweger     DRAFT, 1 Variante,  411.90, Tags auswahl-offen + preis-ausreisser-auto
+
+5. Runner: letzte Zeilen der Category-Runner 00:10-00:11Z («FERTIG: 12 Taschen.»), danach Vorrang-Fenster nach dem Punkte-Reset 00:00 UTC; es lebt KEIN cj_category_fill-/cj_trending_import-Prozess;
+   _GRIND_PAUSE_BIS=0, _GRIND_RUNNER_ZAHL=4 (Grind AN, die Runner starten nach dem Fenster neu und lesen die Dateien frisch).
