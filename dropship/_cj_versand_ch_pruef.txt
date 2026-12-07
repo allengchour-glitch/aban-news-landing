@@ -16356,3 +16356,16 @@ spitzen-midirock-mit-a-linie-613800	2607230744481614400	16	7.12	ok	landeseite
 a-linien-minirock-mit-schleife-628500	2607230740531629400	16	6.30	ok	landeseite
 36-klang-klangspiel-mit-stander-624800	2607230534361625400	1	42.89	ok	landeseite
 off-shoulder-tassel-kleid-mit-asymmetrischem-s-609300	2607230723081600100	16	10.39	ok	landeseite
+geblumter-high-waist-rock-fur-damen-639000	2607230735561639700	16	7.80	ok	landeseite
+abendkleid-mit-schlitz-und-hot-stone-details-636300	2607221551401636900	16	9.47	ok	landeseite
+asymmetrischer-jupe-mit-quasten-628000	2607230712321628700	16	9.29	ok	landeseite
+elegantes-chiffon-tragerkleid-mit-tie-dye-620800	2607221344491621500	16	6.80	ok	landeseite
+kurzer-faltenrock-fur-damen-620000	2607230709251621000	16	9.29	ok	landeseite
+susses-polka-dot-neckholder-kleid-mit-schleife-638400	2607221341071639000	16	7.80	ok	landeseite
+slim-fit-harem-jeans-fur-damen-617800	2607230331121618400	16	9.63	ok	landeseite
+lassiges-jeanskleid-mit-langen-armeln-637900	2607221237571638600	16	11.76	ok	landeseite
+high-waist-jeans-mit-ausgestelltem-bein-639500	2607221202241630300	16	10.09	ok	landeseite
+sternenarmband-mit-zirkonia-pave-606000	2607230833311608700	16	4.37	ok	landeseite
+retro-herrenuhr-mit-pragung-und-krallendesign-631400	2607220701231632800	7	7.61	ok	landeseite
+plissierter-strickrock-mit-hoher-taille-632700	2607230806211633400	16	11.76	ok	landeseite
+elastischer-kofferschutz-mit-tiermotiven-625000	2407230506111625200	16	8.35	ok	landeseite
