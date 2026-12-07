@@ -15352,3 +15352,4 @@ faltenrock-kleid-lang-633500	2607170537431634400	16	10.85	ok	landeseite
 herren-langarm-shirt-business-casual-mehrfarbi-630100	2607161404431630800	16	8.35	ok	landeseite
 sommerhemd-herren-kurzarm-casual-634500	2607170141041635600	16	7.17	ok	landeseite
 herren-pullover-614800	2607170742241615500	16	10.01	ok	landeseite
+langarm-hemd-mit-streifen-633800	2607170355411634900	16	9.29	ok	landeseite
