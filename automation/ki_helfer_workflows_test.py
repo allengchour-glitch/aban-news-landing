@@ -70,7 +70,10 @@ def sparse_liste(text):
     m = re.search(r"sparse-checkout: \|\n((?:            .*\n)+)", text)
     return {z.strip() for z in m.group(1).splitlines()} if m else set()
 liste = sparse_liste(WF("ki-helfer-waechter"))
-gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + ["tages-update", "cf-deploy-mainsite"]}
+# Die gelesenen Dateien kommen aus dem Quelltext dieses Tests (jeder WF("...")-Aufruf), nicht aus einer Handliste:
+# am 07.12.2026 fehlte buero-tagespflege.yml, weil sie nur im Test, nicht in der Liste stand (Wächter rot).
+_quelle = open(__file__, encoding="utf-8").read()
+gelesen = {f".github/workflows/{n_}.yml" for n_ in NAMEN + re.findall(r'WF\("([\w-]+)"\)', _quelle)}
 ok(gelesen <= liste, f"Sparse-Checkout des Wächters fehlt: {sorted(gelesen - liste)}")
 ok("automation/ki_helfer_workflows_test.py" in liste, "Sparse-Checkout des Wächters ohne diesen Test")
 # Ein roter KI-Helfer-Job muss gemeldet werden (auch wenn er vor dem Skript scheitert).
