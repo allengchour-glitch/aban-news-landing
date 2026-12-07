@@ -16165,3 +16165,14 @@ retro-polka-dot-trager-top-rock-636600	2607210830431637200	16	9.47	ok	landeseite
 bestickter-midirock-mit-spitze-und-blumenmuste-610800	2607211220531611500	16	8.92	ok	landeseite
 damen-minirock-mit-hoher-taille-629600	2607211136101620500	-	-	unklar 1602001 Product not found: Product not rest=111	landeseite
 midilanger-faltenrock-mit-blumenmuster-610300	2607211128491611000	-	-	unklar 1602001 Product not found: Product not rest=51	landeseite
+eleganter-a-linien-karorock-629900	2607210942401621300	16	9.29	ok	landeseite
+herren-langarm-shirt-jacke-mit-kapuze-620300	2607220522511621400	16	9.29	ok	landeseite
+retro-color-block-hose-mit-streifen-und-binded-604200	2607220528191604900	16	6.17	ok	landeseite
+retro-plaid-kurzarmhemd-fur-herren-624900	2607220451021625600	16	7.43	ok	landeseite
+wind-wasserdichte-outdoor-jacke-fur-herren-620200	2607211821281620800	16	13.03	ok	landeseite
+bequeme-capri-jeans-im-casual-look-626300	2607220115351627000	16	13.03	ok	landeseite
+wasserdichte-outdoor-softshelljacke-fur-herren-638600	2607211809371639300	16	16.76	ok	landeseite
+loose-fit-cropped-jeans-im-korean-style-630200	2607210933151635300	16	11.61	ok	landeseite
+multifunktionaler-3-in-1-outdoor-regenmantel-629200	2607211312211620500	16	8.73	ok	landeseite
+kaffeebraune-make-up-pinsel-614200	2607220335191614900	16	7.62	ok	landeseite
+locker-sitzendes-a-linien-kleid-626100	2607220726271626700	16	9.29	ok	landeseite
