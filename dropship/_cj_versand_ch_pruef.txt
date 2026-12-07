@@ -15277,3 +15277,9 @@ haustier-brustgeschirr-outdoor-619700	2410290900571610100	16	7.43	ok	landeseite
 damen-v-ausschnitt-langarm-weit-schnitt-kleid-627600	2607161428361628300	16	9.63	ok	landeseite
 sicherer-brustgurt-fur-mittelgro-e-und-gro-e-h-602600	2410260337391602800	16	7.53	ok	landeseite
 einfarbiger-eleganter-damenkleid-fischschwanz-606900	2607161329001607500	16	11.40	ok	landeseite
+reflektierendes-halsband-fur-haustiere-621100	2410090926361621300	16	6.01	ok	landeseite
+leopard-muster-strap-dress-622900	2607160949541623600	16	9.63	ok	landeseite
+elegantes-maxi-kleid-mit-tragern-626300	2607160937461626900	16	8.73	ok	landeseite
+katzen-zugseil-brustgurt-mit-reflektor-622100	2409121253501622300	16	6.33	ok	landeseite
+mehrzweck-rucksack-fur-hunde-603900	2408242249431604200	16	11.64	ok	landeseite
+einfarbiges-v-ausschnitt-ruckenfreies-spitzend-608600	2607160931371609500	16	9.38	ok	landeseite
