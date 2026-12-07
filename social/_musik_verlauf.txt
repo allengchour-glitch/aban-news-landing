@@ -668,3 +668,4 @@
 2026-12-07T03:56:33.000Z	luxe-epic-tech.wav	42.7	gadget	bildreel-tastatur-maus-set-usb-kabelgebunden-rosa-302464	stimme:nein	anteil	quelle:bild
 2026-12-07T08:50:39.812Z	luxe-epic-fantasy.wav	34.48	kinder	cjreel-1427143330956972032	stimme:nein	fehler
 2026-12-07T08:58:23.263Z	luxe-epic-spielerisch.wav	22.29	allgemein	cjreel-2406140545321622300	stimme:nein	fehler
+2026-12-07T08:59:31.877Z	luxe-epic-trailer.wav	40.73	gadget	cjreel-20BEA1DB-D29F-432B-8FF4-B0138D31A79C	stimme:nein	anteil
