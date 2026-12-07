@@ -1,28 +1,10 @@
 {
- "stand": "07.12.2026 17:59 UTC",
+ "stand": "07.12.2026 18:10 UTC",
  "gruppen": [
   {
    "titel": "Heute",
-   "hinweis": "Der Autopilot steht jetzt auf «Schweiz» (danke, Screenshot 07.12.). Offen sind ein Blick auf seinen unteren Teil, die Meta-Identität (zusammen höchstens etwa ein halber Kunde pro Woche; der Verkehr ist der Engpass) und ein Tipp, den ich selbst nicht darf. Das Uhren-Gebot habe ich auf 0.55 gesetzt. Die Pyjama-Kampagne pausiere ich am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt». Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
+   "hinweis": "Der Autopilot ist erledigt: Region «Schweiz», ganze Seite gesehen (07.12.), danke. Offen sind die Meta-Identität (höchstens etwa ein halber Kunde pro Woche; der Verkehr ist der Engpass) und ein Tipp, den ich selbst nicht darf. Das Uhren-Gebot habe ich auf 0.55 gesetzt. Die Pyjama-Kampagne pausiere ich am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt». Bitte die Sitzung «Luxestyle status» nie archivieren oder löschen: an ihr hängen 36 Erinnerungen und Routinen (sonst schalten sie sich ab).",
    "items": [
-    {
-     "id": "autopilot_screenshot",
-     "titel": "Shop-Autopilot: den unteren Teil der Seite zeigen",
-     "warum": "Region «Schweiz», CAC 12 und Ziel-ROAS 3 sehe ich auf deinem Screenshot, danke. Weil die Stufe «Volle Autonomie» heisst, muss ich noch sehen, was weiter unten steht (Ausstehende Aktionen, Aktivität): die Admin-API zeigt mir den Autopiloten nicht, und ich will ausschliessen, dass er ungefragt Produkttexte, Rabatte oder Mails ändert.",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "schritte": [
-      "Die Autopilot-Seite wie vorhin öffnen (Shopify-App oder https://admin.shopify.com/store/au3j0y-hq → «Growth» → «Autopilot»).",
-      "Ganz nach unten scrollen und einen Screenshot von dem Teil unter «Verbundene Kanäle» schicken (Ausstehende Aktionen, Aktivität). Nichts antippen, nichts genehmigen."
-     ],
-     "links": [
-      {
-       "label": "Shopify-Admin",
-       "url": "https://admin.shopify.com/store/au3j0y-hq"
-      }
-     ],
-     "danach": "Ich lese den Screenshot. Steht dort eine erledigte oder wartende Aktion «Produkt-SEO verbessern» oder eine Mail- oder Rabatt-Aktion, melde ich dir einen einzigen Schritt (Stufe auf «vorher fragen» stellen); sonst bleibt alles, wie es ist. Nachmessung 09.12. (Erinnerung): Kanal «Shop» in ShopifyQL shop_campaign_insights (Basis 07.12.: 4 Kunden und CHF 33.50 Ausgaben seit 20.11., kein Kunde seit 01.12.) und neue Rabattcodes (Basis: der jüngste Code ist FREUND5 vom 02.12., unserer; bei Rabatt über 15 % oder einer nicht bestellten Mailtaktik melde ich «Pause activities»)."
-    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: Identitätsprüfung des Werbekontos",
@@ -30,7 +12,7 @@
      "dauer": "10 Min.",
      "art": "klick",
      "schritte": [
-      "Am Handy im Browser mit dem Facebook-Login anmelden, dem das Werbekonto «Luxestyle.ch» (1009159934884793) gehört, dann öffnen: https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio . Erwartet: Seite «Autorisierungen und Verifizierungen». Wirkt sie abgeschnitten: Browser-Menü «Desktop-Website» oder PC nehmen (Meta verlangt die Verifizierung teils am Computer).",
+      "Die Meta-App hat diesen Punkt nicht (ihre «Einstellungen» zeigen nur Business-Portfolio und Seite). Öffne **Brave**, füge diese Adresse selbst in die Adresszeile ein (nicht antippen: sonst springt die Meta-App auf) und tippe im Brave-Menü ⋮ auf «Desktop-Website»: https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio . Melde dich mit dem Facebook-Login an, dem das Werbekonto «Luxestyle.ch» (1009159934884793) gehört (derselbe wie in der Meta-App). Erwartet: Seite «Autorisierungen und Verifizierungen». Wirkt sie abgeschnitten: PC nehmen (Meta verlangt die Verifizierung teils am Computer).",
       "Das Werbekonto «Luxestyle.ch» wählen und den Status lesen: «Wird überprüft», «Verifizierung erfolgreich», «Weitere Informationen erforderlich», «Verifizierung nicht erfolgreich» oder nur die Schaltfläche «Verifizierung starten».",
       "«Wird überprüft»: nichts tun, nichts nochmals einreichen. Meta aktualisiert normalerweise innerhalb von 2 Werktagen (spätestens Di 08.12.). Weiter mit Schritt 6.",
       "Nur «Verifizierung starten»: antippen, «Dich selbst verifizieren» wählen (Einzelunternehmen ohne Handelsregister = Person), Land «Schweiz», Ausweisart wählen, Ausweisfoto hochladen, «Senden». Name/Adresse müssen genau zum Ausweis passen. Captcha oder Code per SMS/Anruf ausführen, falls verlangt. «Eine Organisation verifizieren» nur, wenn Firmenunterlagen vorliegen.",
