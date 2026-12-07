@@ -3902,7 +3902,7 @@ JSON
   fi
   # TÄGLICHE PRÜFUNGEN (07.12.2026, Aufgaben-Wellen): die fünf Nur-lesen-Prüfmodi (Article-JSON-LD, Datenschutz-Kontaktsatz, Puppen/Kinderkanäle,
   # Importer-Preisspanne, Uhren-Datenblatt) in EINEM Werkzeug. Jede behobene Klasse braucht einen Wächter, der auch NEUE Daten erfasst — ohne diesen Block
-  # startete sie niemand («wer startet DICH?»). Schreibt nichts; ≈ 30 s; meldet nur Zeilen, die mit ⚠️ beginnen.
+  # startete sie niemand («wer startet DICH?»). Schreibt nichts im Shop (Repo: nur die Tageszeile des Uhren-Verlaufs); ≈ 30 s; meldet Zeilen, die mit ⚠️ beginnen, und EINE 📊-Zeile (Uhren-Datenblatt).
   TP=/tmp/taegliche_pruefungen.log
   if [ -f "$REPO/tools/taegliche_pruefungen.py" ]; then
     if [ $(( $(date +%s) - $(stat -c %Y "$TP" 2>/dev/null || echo 0) )) -gt 86400 ]; then
@@ -3912,9 +3912,9 @@ JSON
       # 07.12.2026 (uhren-tempo, Folgeaufgabe 3 «mach du alle aufgaben für mich»): EINE Zeile je Tag mit der Uhren-Datenblatt-Zahl und dem Tempo — dieser Block druckt
       # sonst nur ⚠️-Zeilen, darum blieb die Zahl («ohne Block … %», Ziel unter 60 % bis 20.12.2026) unsichtbar. Nur die ✅-Zeile: eine ⚠️-Zeile (zu langsam) steht
       # schon im Block darüber und käme sonst doppelt. ⚠️ Bash liest diese Schleife aus dem Speicher — die Zeile wirkt erst nach einem NEUSTART des Aufsehers.
-      # Rückweg: diese zwei Zeilen löschen (und VERLAUF_SCHREIBEN aus UMGEBUNG in tools/taegliche_pruefungen.py nehmen, wenn nichts mehr geschrieben werden soll).
-      UD=$(grep -m1 "^✅ UHREN-DATENBLATT" "$TP" 2>/dev/null)
-      [ -n "$UD" ] && echo "$(date -u +%H:%M) 📊 ${UD#✅ }"
+      # Rückweg: diese zwei Zeilen (UD=… und case …) löschen; soll auch nichts mehr geschrieben werden: VERLAUF_SCHREIBEN aus UMGEBUNG in tools/taegliche_pruefungen.py nehmen.
+      UD=$(grep -m1 "UHREN-DATENBLATT" "$TP" 2>/dev/null)
+      case "$UD" in "✅ "*) echo "$(date -u +%H:%M) 📊 ${UD#✅ }" ;; esac
     fi
   fi
 

@@ -15971,3 +15971,4 @@ armelloses-leinen-top-fur-herren-630500	2607210707121631300	16	6.56	ok	landeseit
 spitzenkleid-mit-krawattenhals-614600	2607210743571615800	16	9.29	ok	landeseite
 rot-weiss-kariertes-armelloses-damenkleid-626600	2607210718131627500	16	9.29	ok	landeseite
 strickpullover-mit-v-ausschnitt-624800	2607210748531625400	16	9.29	ok	landeseite
+high-waist-minirock-mit-spitze-611600	2607210741581612200	16	7.43	ok	landeseite

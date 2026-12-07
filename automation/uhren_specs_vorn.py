@@ -257,7 +257,9 @@ def tempo(verlauf, gesamt, ohne, heute, ziel_prozent=ZIEL_PROZENT, ziel_datum=ZI
         else:
             status = "zu_langsam"
     if ueberschuss > 0 and pro_tag is not None and pro_tag > 0:
-        prognose = d_heute + datetime.timedelta(days=math.ceil(ueberschuss / pro_tag))
+        tage = math.ceil(ueberschuss / pro_tag)
+        if tage <= 3650:                                   # darüber (10 Jahre) ist es praktisch kein Fortschritt — und date liefe irgendwann über (OverflowError im Wächter wäre ein stiller Ausfall)
+            prognose = d_heute + datetime.timedelta(days=tage)
     zp = f"{ziel_prozent:g}"
     proz = 100.0 * ohne / gesamt if gesamt else 0.0
     if status == "erreicht":
@@ -271,7 +273,8 @@ def tempo(verlauf, gesamt, ohne, heute, ziel_prozent=ZIEL_PROZENT, ziel_datum=ZI
     elif status == "kein_fortschritt":
         text = f"Tempo: kein Fortschritt ({_vz(pro_tag)}/Tag, nötig −{_zahl(noetig)}/Tag) — KEIN FORTSCHRITT"
     else:
-        text = (f"Tempo: {_vz(pro_tag)}/Tag (nötig −{_zahl(noetig)}/Tag) → Ziel {zp} % voraussichtlich am {_dm(prognose, d_heute)}"
+        wann = f"am {_dm(prognose, d_heute)}" if prognose else "erst in über 10 Jahren"
+        text = (f"Tempo: {_vz(pro_tag)}/Tag (nötig −{_zahl(noetig)}/Tag) → Ziel {zp} % voraussichtlich {wann}"
                 f" — {'IM PLAN' if status == 'im_plan' else 'ZU LANGSAM'}")
     return {"status": status, "pro_tag": pro_tag, "noetig_pro_tag": noetig, "prognose": prognose.isoformat() if prognose else None, "text": text}
 
@@ -470,6 +473,9 @@ def selbsttest():
     ok(T([("2026-12-10", 1000, 690)], 700, "2026-12-10")["status"] == "zu_kurz", "tempo (d) ein Eintrag von HEUTE zählt nicht als zweiter Messpunkt (heute gilt der frische Wert)")
     ok(T([("2026-12-02", 1000, 800)], 700, "2026-12-10")["status"] == "zu_kurz", "tempo (d) einziger Eintrag 8 Tage alt liegt ausserhalb des 7-Tage-Fensters → zu_kurz")
     ok(T(V6 + [("2026-12-12", 1000, 100)], 680, "2026-12-10") == T(V6, 680, "2026-12-10"), "tempo (d) Einträge aus der Zukunft (Uhrenfehler) werden ignoriert")
+    t = T([("2026-12-09", 1000, 701)], 700.9999999999, "2026-12-10")
+    ok(t["status"] == "zu_langsam" and 0 < t["pro_tag"] < 1e-9 and t["prognose"] is None and t["text"].endswith("voraussichtlich erst in über 10 Jahren — ZU LANGSAM"),
+       "tempo: winziger Fortschritt (Float-Rauschen im heutigen Wert) → zu_langsam, «erst in über 10 Jahren», kein Datumsüberlauf: " + t["text"])
     t = T([], 590, "2026-12-10")
     ok(t["status"] == "erreicht" and t["noetig_pro_tag"] == 0.0 and t["prognose"] is None and t["text"].endswith("— ERREICHT"), f"tempo (e) erreicht (590 < 600): {t['text']}")
     ok(T([], 600, "2026-12-10")["status"] == "erreicht", "tempo (e) genau 60.0 % zählt als erreicht (Gleichstand; Ziel «60 %»)")
@@ -630,6 +636,7 @@ MUTATIONEN = [
     ("Tempo: am Ziel-Tag selbst wird noch durch 0 Resttage geteilt", "elif rest <= 0:\n        status", "elif rest < 0:\n        status"),
     ("Tempo: Stillstand (±0) gilt als Fortschritt", "elif pro_tag <= 0:", "elif pro_tag < 0:"),
     ("Tempo: Prognose rundet ab statt auf", "math.ceil(ueberschuss / pro_tag)", "math.floor(ueberschuss / pro_tag)"),
+    ("Tempo: keine Obergrenze für die Prognose (Datumsüberlauf)", "        if tage <= 3650:", "        if True:"),
     ("Tempo: leeres «ohne» im Verlauf wird nicht übersprungen", "if d is None or o is None:\n            continue", "if d is None:\n            continue"),
     ("Tempo: Zielzahl aus «ohne» statt «gesamt»", "ueberschuss = ohne - ziel_prozent * gesamt / 100.0", "ueberschuss = ohne - ziel_prozent * ohne / 100.0"),
     ("Datum: auch andere ISO-Formen (20261207) gelten", 'if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):\n        return None', "if False:\n        return None"),

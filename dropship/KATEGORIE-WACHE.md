@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-07T08:29Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-07T09:25Z
 
-Aktive gescannt: 34 · ohne Kategorie: 34 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
+Aktive gescannt: 35 · ohne Kategorie: 35 · heute gesetzt: 13 (SCHARF, CAP 1500) · danach offen: 22 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- weihnachtskugel-geschenkbox-mit-lichter-031744 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- elf-stand-fur-garten-und-weihnachtsdeko-be342d · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- roter-weihnachtsmann-hut-mit-musik-292952 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- weihnachts-hundematte-rote-stoffmatte-1a5a74 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
-- kleiner-weihnachtstischbaum-45-cm-60-cm-rot-we-619300 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- weibliches-lederportemonnaie-lang-und-einfach-723456 · Taschen → Luggage & Bags
+- portemonnaie-aus-kaltblutleder-burgundy-295652 · Taschen → Luggage & Bags
+- long-wallet-mit-schublade-und-zipperschloss-6c74a2 · Taschen → Luggage & Bags
+- handtasche-mit-reissverschluss-19-10-2-cm-880192 · Taschen → Luggage & Bags
+- sheepskin-kartenhalter-im-karomuster-366400 · Taschen → Luggage & Bags
 

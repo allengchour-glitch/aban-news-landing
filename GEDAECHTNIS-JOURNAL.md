@@ -62,6 +62,12 @@
 
 
 
+## 💶 Microsoft-Ads: zwei Konten «LuxeStyle» — die CHF 100 liegen auf G107RP8C, unsere Kampagnen standen in G1203U3V ohne Guthaben (Betreiber-Screenshot ChatGPT 07.12.2026 10:23)
+
+- **Befund (gemessen):** Beleg im Postfach (06.12. 19:24 UTC): CHF 100,00 auf **G107RP8C**; die Opus-Verbindung sieht nur **G1203U3V** (PENDING, Lifetime 0 Impressionen). Zwei Uhren-Kampagnen (Suche CHF 7/Tag, Shopping CHF 5/Tag) liefen zwei Tage ins Leere. Der Betreiber merkte es über ChatGPT; ich hatte «Pending» als «Einzahlung noch nicht verbucht» gelesen und den Kontovergleich nie gemacht.
+- **Lehre:** Kontonummer der EINZAHLUNG (Beleg) gegen Kontonummer der VERBINDUNG halten, bevor etwas aufgebaut wird; «Pending» ist ein Hinweis, keine Diagnose. Mehrere gleichnamige Konten (hier «LuxeStyle» ×2, Login Google-Konto vs. Opus-Login) sind die Regel, nicht die Ausnahme.
+- **Weg:** Betreiber erneuert die Opus-Verbindung (ein Link) und lässt G107RP8C zu; danach Kampagnen dort neu anlegen, die alten pausieren. Einmal-Links gehören nie ins öffentliche Repo.
+
 ## 🔔 «1055 push» (Betreiber 07.12.2026 ~08:50 UTC): Bestellung #1055 war in 12 Minuten bei CJ angelegt, aber der Handy-Push fehlt seit 24.10. — Thema neu, Betreiber abonniert
 
 - **Befund (gemessen):** #1055 (CHF 29.90, 1 × Massagekissen Dunkelgrau, Erstbestellung, Schweiz) kam 08:37 UTC; `cj_fulfill_runner.sh` legte sie 08:49:06 bei CJ an (USD 13.52 = Ware 2.97 + CJPacket 10.55; Variante `CJYD273771401AZ` = vid 2601210635481620400 per `queryByVid` gegengelesen, Adresse CH, Menge 1). Zahlen kann nur der Betreiber (CJ nimmt Guthaben erst ab USD 2000, Guthaben 9.08).
