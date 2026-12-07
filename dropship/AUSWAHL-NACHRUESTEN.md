@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-07 17:31 UTC
+# Auswahl nachrüsten — scharf 2026-12-07 18:33 UTC
 
-umgebaut: 0 · MANUELL: 683 · Fehler: 0
+umgebaut: 0 · MANUELL: 680 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -136,7 +136,6 @@ umgebaut: 0 · MANUELL: 683 · Fehler: 0
 - Dekokissen mit Schleife · 30 x 45 cm oder 45 x 45 cm (`dekokissen-mit-schleife-30-x-45-cm-oder-45-x-4-592512`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Handkurbel-Kaffeemühle für Zuhause (`handkurbel-kaffeemuhle-fur-zuhause-672700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Seitliches Schwangerschaftskissen mit Blattmuster (`seitliches-schwangerschaftskissen-mit-blattmus-135232`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Charms Armband 925er Sterlingsilber (`charms-armband-925er-sterlingsilber-195520`): nicht mehr aktiv
 - Männerarmband 3 Reihen Drahtkette Gold/Silber (`mannerarmband-3-reihen-drahtkette-gold-silber-ccb601`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Digitale Küchenwaage · 10 kg (`digitale-kuchenwaage-10-kg-b024a1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Messerblock für die Wand oder den Tisch (`messerblock-fur-die-wand-oder-den-tisch-724032`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -207,8 +206,6 @@ umgebaut: 0 · MANUELL: 683 · Fehler: 0
 - Automatikuhr mit Datumsanzeige und Sichtboden (`automatikuhr-mit-datumsanzeige-und-sichtboden-df7ac2`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Ausziehbare Küchenarmatur für Kochfeld (`ausziehbare-kuchenarmatur-fur-kochfeld-408960`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Automatik-Armbanduhr mit Skelett-Zifferblatt (`automatik-armbanduhr-mit-skelett-zifferblatt-804160`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Paar-Ring aus 925er Silber mit Zirkonia (`paar-ring-aus-925er-silber-mit-zirkonia-2e80bf`): nicht mehr aktiv
-- Paar-Ringe Dream Planet aus 925er Silber (`paar-ringe-dream-planet-aus-925er-silber-907840`): nicht mehr aktiv
 - Kissenhülle aus Baumwolle · 35 x 50 cm (`kissenhulle-aus-baumwolle-35-x-50-cm-545728`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Süsswasserperlen-Armband · 18 cm (`susswasserperlen-armband-18-cm-53d7bf`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Tree of Life Charmsarmband aus Kunststoff (`tree-of-life-charmsarmband-aus-kunststoff-2359f3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
