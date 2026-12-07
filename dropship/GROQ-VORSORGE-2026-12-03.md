@@ -62,3 +62,8 @@ Importer-Logs auf `PAUSE: Text-KI`, `skip(gemini)`, Warnzeile der Schlüssel-Gru
 - **Folge:** Plan B gilt, er ist gebaut: Groq-Gratis-Limits (ab 14.12. 100 Anfragen/Tag je Modell und Organisation; Simulation ≈ 900 Texte am ersten Tag, danach ≈ 21 je Stunde, also ≈ 400–500 am Tag, genug für den Takt der CJ-Tagespunkte). Mehr Reserve nur über den Gemini-Gratis-Schlüssel (Schritt 1 oben).
 - **Gemessen 07.12. 20:36 UTC (nur Namen, nie Werte):** in der Umgebung fehlt `GEMINI_API_KEY_TEXT`, also ist die Gemini-Gratis-Stufe unwirksam; vorhanden sind `GEMINI_API_KEY` (Prepaid-Projekt, 402), `KIMI_API_KEY`, `DEEPSEEK_API_KEY` (ohne Guthaben) und die fünf Groq-Schlüssel (zwei Konten, beide Gratis, `groq_schluessel_status.mjs`).
 - **Klickliste:** die Karte «Groq auf Developer stellen» ist entfernt, in der Später-Liste steht eine Zeile «Text-KI ab 14.12.» (nichts zu tun; Gemini-Gratis optional). Die Prüfung am 14.12. (Erinnerung `trig_018i8qXNBm9dHJQG6pAmcGUV`) bleibt unverändert.
+
+## Nachtrag 07.12. 22:20 UTC: Der Gratis-Schlüssel ist jetzt auch der Erste der Social-Jury
+`automation/gemini_jury.py` fragt zuerst `GEMINI_API_KEY_TEXT` (Gratis-Projekt), dann den bezahlten `GEMINI_API_KEY`, dann den Zweitprüfer (ChatGPT, Groq).
+Gleicher Schlüssel wie Schritt 1 oben (Text-Kette `automation/groq_text.mjs`): ein Eintrag der Umgebungsvariablen löst beides. Test:
+`python3 automation/gemini_jury_frei_test.py` (Exit 0); Betreiber-Karte «Gratis-Schlüssel von Google» auf der Klickliste.

@@ -17263,3 +17263,15 @@ tailliertes-langarm-shirt-mit-v-ausschnitt-622100	2607270356541622800	16	7.99	ok
 strapless-vest-639100	2607270311011639800	16	7.28	ok	landeseite
 dreieck-armbanduhr-618700	2606200852491619700	7	7.28	ok	landeseite
 corduroy-hoodie-639100	2607110250571639900	16	10.85	ok	landeseite
+kapuzen-sweatshirt-635300	2607090943021636400	16	9.63	ok	landeseite
+retro-streetwear-hoodie-615500	2606300736061616300	16	10.85	ok	landeseite
+bohemian-hangematte-mit-quasten-603600	2606301412321604200	11	39.22	ok	landeseite
+doppel-hangematte-639000	2606301403091639800	11	34.29	ok	landeseite
+strick-hoodie-mit-geometrie-und-streifenmuster-609300	2604271317521609800	16	10.85	ok	landeseite
+kissen-libelle-bambus-im-china-stil-615500	2606210200041616200	16	7.43	ok	landeseite
+jacquard-zierkissen-mit-geometrie-muster-628400	2605171459451629100	16	11.61	ok	landeseite
+kissenbezug-warm-green-living-room-609000	2605171455081609500	16	11.16	ok	landeseite
+blaues-tufted-jacquard-kissen-631200	2605171448361631900	16	9.29	ok	landeseite
+hoodie-fur-herren-620500	2606210824281621100	16	11.64	ok	landeseite
+mori-stil-nordic-sofakissen-grun-612300	2605151412381612900	16	9.29	ok	landeseite
+kissenhulle-im-modernen-chinesischen-stil-625500	2605141023371626000	16	7.43	ok	landeseite

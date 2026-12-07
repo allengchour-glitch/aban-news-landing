@@ -1,48 +1,48 @@
 {
  "datum": "2026-12-07",
- "runde": "Index-Runde 9",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 9)",
+ "runde": "Index-Runde 9 (aktualisiert)",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 9 (aktualisiert))",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Geschenkideen 2026 (Ratgeber)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=EPmK_Tz7IzsMiI657fMljw&utm_medium=link&utm_source=api"
+   "label": "1. Geschenkkarte (sofort per E-Mail)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fc2Crmszbl9ZVKHiOv9gww&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Last-Minute-Geschenkideen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=U1otD5_BiJHQ63pARLliKQ&utm_medium=link&utm_source=api"
+   "label": "2. Geschenke-Übersicht",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RmDhgWQGEESC5VJC_RR6UQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Warm durch den Winter",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=xV7gPfMKinZ__BYU5lf2xA&utm_medium=link&utm_source=api"
+   "label": "3. Geschenkideen unter CHF 30",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=o9rwDA2CX-Vvkdc8VPgabQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Heizdecke & Kuscheldecke (Ratgeber)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=SFmPqKAK41KE2xx-ZBwO9A&utm_medium=link&utm_source=api"
+   "label": "4. Geschenkideen 2026 (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KVrFfq72XUlVbq7D21JISg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Herren-Jacken",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=m4lpZ4Euv1teWrZ_d2n75w&utm_medium=link&utm_source=api"
+   "label": "5. Last-Minute-Geschenkideen",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=cuMxIJEab7bEWC7qZdxqHQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Smartwatches",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=DJ3dK6ZTaeDK07dX98_zdw&utm_medium=link&utm_source=api"
+   "label": "6. Warm durch den Winter",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RN7JVMoXRsj-6YI-RwBSGQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Smartwatch-Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KSJFTwBO2BbqgImxEUwJeA&utm_medium=link&utm_source=api"
+   "label": "7. Heizdecke & Kuscheldecke (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Bj0IDlcahRWOvECdzjILPA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Kopfhörer-Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=yJREUwvd-LAvR4YG0DLSyQ&utm_medium=link&utm_source=api"
+   "label": "8. Herren-Jacken",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=rE2dht7py7EOqz7rEkjHVA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Handy laden: Ladegeräte & Kabel",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=d6M_oyu_CHyPlNgqNnadnQ&utm_medium=link&utm_source=api"
+   "label": "9. Smartwatches",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=kQgd3RyLjokkslSrQIVRkA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Hautpflege-Tools",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=dnV0_Rt9dz-u0qNt7avIVw&utm_medium=link&utm_source=api"
+   "label": "10. Smartwatch-Ratgeber",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KbAiFUeC5lwWTKLaY3_Fqw&utm_medium=link&utm_source=api"
   }
  ]
 }

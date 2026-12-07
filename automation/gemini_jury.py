@@ -80,7 +80,7 @@ def kontingent_leer():
     ks = z.groq_schluessel()
     groq = bool(ks) and all(z.groq_leer(i + 1, [z.GROQ_BILD]) for i in range(len(ks)))
     openai = z.openai_leer() or not z.openai_schluessel()
-    return z.gemini_leer() and openai and groq
+    return gemini_kontingent_leer(z) and openai and groq
 
 
 def frueheres_urteil(quelle):
@@ -122,6 +122,49 @@ def schluessel():
         m = re.search(r"GEMINI_API_KEY=['\"]?([^\s'\"]+)", open("/tmp/dienste.env").read())
         k = m.group(1) if m else ""
     return k
+
+
+# 07.12.2026 (Betreiber: Gemini-Guthaben leer, Social-Prüfung blockiert alle Posts): ZWEI Gemini-Schlüssel. Zuerst der GRATIS-Schlüssel
+# GEMINI_API_KEY_TEXT (Google-AI-Studio-Projekt OHNE Abrechnung, Tageslimit rund 250 Anfragen), dann der bezahlte GEMINI_API_KEY (Prepaid, 402
+# wenn leer), dann wie bisher der Zweitprüfer (ChatGPT, dann Groq). Tageslimit des Gratis-Schlüssels (429 «PerDay») sperrt ihn 6 h (Marke).
+# schluessel() bleibt der bezahlte: andere Skripte (titel_bild_wache, google_bild_tausch, cj_variante_bild …) importieren ihn und sollen dem
+# Jury-Kontingent keine Anfragen wegnehmen.
+FREI_MARKE = os.environ.get("JURY_FREI_MARKE") or "/tmp/gemini_text_leer"
+FREI_GUELTIG_S = 6 * 3600
+
+
+def _schluessel_aus(name):
+    k = os.environ.get(name, "").strip()
+    if not k and os.path.exists("/tmp/dienste.env"):
+        m = re.search(r"(?m)^\s*(?:export\s+)?" + re.escape(name) + r"=['\"]?([^\s'\"]+)", open("/tmp/dienste.env").read())
+        k = m.group(1) if m else ""
+    return k
+
+
+def frei_schluessel():
+    """GEMINI_API_KEY_TEXT: Gratis-Schlüssel (neues Projekt ohne Abrechnung). Leer = keiner eingerichtet."""
+    return _schluessel_aus("GEMINI_API_KEY_TEXT")
+
+
+def frei_leer():
+    try:
+        return time.time() - os.path.getmtime(FREI_MARKE) < FREI_GUELTIG_S
+    except OSError:
+        return False
+
+
+def frei_markieren(grund):
+    try:
+        open(FREI_MARKE, "w").write(time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()) + " " + str(grund)[:200] + "\n")
+    except OSError:
+        pass
+
+
+def gemini_kontingent_leer(z):
+    """Kein Gemini-Schlüssel frei: Gratis-Schlüssel fehlt oder ist heute leer UND der bezahlte ist als leer gemerkt (z = zweitmodell)."""
+    frei_moeglich = bool(frei_schluessel()) and not frei_leer()
+    bezahlt_moeglich = bool(schluessel()) and not z.gemini_leer()
+    return not frei_moeglich and not bezahlt_moeglich
 
 
 def lokal(q):
@@ -203,7 +246,8 @@ class GeminiSperre(RuntimeError):
 
 
 def fragen(jpgs, caption, typ, ist_video):
-    """Frage Gemini; bei HTTP 402 fallback zu Groq über zweitmodell.chat_json."""
+    """Frage Gemini: zuerst der Gratis-Schlüssel (GEMINI_API_KEY_TEXT, wenn da und heute nicht leer), dann der bezahlte (GEMINI_API_KEY).
+    Sind alle versuchten Schlüssel leer (402 bzw. Tageslimit 429 «PerDay») oder keiner da, fragt es wie bisher den Zweitprüfer (ChatGPT, dann Groq)."""
     import urllib.error
     info = ("Du siehst 4 Standbilder aus dem Video (0,3 s, 1,2 s, Mitte, Ende)." if ist_video and len(jpgs) > 1
             else "Du siehst das Bild des Posts.")
@@ -211,30 +255,50 @@ def fragen(jpgs, caption, typ, ist_video):
     teile += [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in jpgs]
     body = {"contents": [{"parts": teile}],
             "generationConfig": {"temperature": 0.1, "response_mime_type": "application/json"}}
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELL}:generateContent?key={schluessel()}"
+    folge = []
+    fk = frei_schluessel()
+    if fk and not frei_leer():
+        folge.append(("frei", fk))
+    bk = schluessel()
+    if bk:
+        folge.append(("bezahlt", bk))
     letzter = ""
-    for a in range(3):
-        try:
-            r = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-            j = json.load(urllib.request.urlopen(r, timeout=120))
-            sperre = (j.get("promptFeedback") or {}).get("blockReason")
-            if sperre and not j.get("candidates"):
-                raise GeminiSperre(sperre)
-            txt = j["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
-        except GeminiSperre:
-            raise                                  # gleiche Anfrage = gleiche Sperre: nicht wiederholen
-        except urllib.error.HTTPError as e:
-            if e.code == 402:
-                # Gemini HTTP 402: Payment Required — Fallback zu Groq
-                import zweitmodell
-                zweitmodell.handle_gemini_402(f"HTTP {e.code} von Gemini")
-                return fragen_gpt(jpgs, caption, typ, ist_video)
-            letzter = f"HTTP {e.code}: {e.read()[:150].decode('utf-8', 'replace')}"
-            time.sleep(4 * (a + 1))
-        except Exception as e:
-            letzter = f"{type(e).__name__}: {str(e)[:150]}"
-            time.sleep(4 * (a + 1))
+    alle_leer = True
+    for art, key in folge:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELL}:generateContent?key={key}"
+        leer = False
+        for a in range(3):
+            try:
+                r = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                j = json.load(urllib.request.urlopen(r, timeout=120))
+                sperre = (j.get("promptFeedback") or {}).get("blockReason")
+                if sperre and not j.get("candidates"):
+                    raise GeminiSperre(sperre)
+                txt = j["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+            except GeminiSperre:
+                raise                                  # gleiche Anfrage = gleiche Sperre: nicht wiederholen
+            except urllib.error.HTTPError as e:
+                text = e.read()[:400].decode("utf-8", "replace")
+                tageslimit = e.code == 429 and re.search(r"per ?day|daily", text, re.I) is not None
+                if e.code == 402 or tageslimit:
+                    letzter = f"HTTP {e.code} von Gemini ({art}er Schlüssel)"
+                    if art == "frei":
+                        frei_markieren(letzter)
+                    leer = True
+                    break                              # dieser Schlüssel ist leer: nächster Schlüssel
+                letzter = f"HTTP {e.code}: {text[:150]}"
+                time.sleep(4 * (a + 1))
+            except Exception as e:
+                letzter = f"{type(e).__name__}: {str(e)[:150]}"
+                time.sleep(4 * (a + 1))
+        if not leer:
+            alle_leer = False
+    if alle_leer:
+        # Gemini HTTP 402 / Tageslimit / kein Schlüssel — Fallback zu Zweitprüfer (ChatGPT, dann Groq)
+        import zweitmodell
+        zweitmodell.handle_gemini_402(letzter or "kein Gemini-Schlüssel frei")
+        return fragen_gpt(jpgs, caption, typ, ist_video)
     raise RuntimeError("Gemini ohne Antwort — " + letzter)
 
 
@@ -294,7 +358,7 @@ def main():
         v = frueheres_urteil(a.quelle)
         print(json.dumps(v or {"ok": None, "grund": "kein früheres ok-Urteil zu " + _basename(a.quelle)}, ensure_ascii=False))
         sys.exit(0 if v else 2)
-    if not schluessel():
+    if not (schluessel() or frei_schluessel()):
         print(json.dumps({"ok": None, "grund": "GEMINI_API_KEY fehlt"})); sys.exit(2)
     try:
         pfad = lokal(a.quelle)

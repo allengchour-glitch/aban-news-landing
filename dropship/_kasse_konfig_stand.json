@@ -304,6 +304,7 @@
     "read_discounts",
     "read_files",
     "read_fulfillments",
+    "read_market_metafields",
     "read_markets",
     "read_orders",
     "read_pixels",
@@ -315,12 +316,13 @@
     "write_content",
     "write_customers",
     "write_files",
+    "write_market_metafields",
     "write_pixels",
     "write_products"
    ],
-   "hash": "69d2a75a68ed",
+   "hash": "ebf7f0448886",
    "kritisch": [],
-   "scopes": 21,
+   "scopes": 23,
    "titel": "Chatty: AI Chatbot & Live Chat"
   },
   "avalara-avatax-1": {

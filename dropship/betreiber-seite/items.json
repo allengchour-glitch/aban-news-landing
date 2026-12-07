@@ -1,13 +1,56 @@
 {
- "stand": "07.12.2026 20:36 UTC",
+ "stand": "07.12.2026 22:25 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
    "hinweis": "Nur dieser eine Schritt. Alles andere eilt nicht.",
    "items": [
     {
+     "id": "index_heute",
+     "dynamisch": "index",
+     "titel": "Google-Index: Seiten beantragen (heute)",
+     "dauer": "10 Min.",
+     "art": "klick",
+     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
+     "schritte": [
+      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
+      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+     ],
+     "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+    }
+   ]
+  },
+  {
+   "titel": "Danach (zusammen etwa 20 Minuten)",
+   "hinweis": "Einer nach dem anderen.",
+   "items": [
+    {
+     "id": "pr3371_merge",
+     "titel": "Bankdaten aus dem öffentlichen Repo nehmen",
+     "dauer": "30 Sek.",
+     "art": "klick",
+     "warum": "Eine IBAN stand öffentlich im Repo. Ein Klick ersetzt sie durch Platzhalter (von mir Zeile für Zeile geprüft). **Geprüft 07.12. 22:10 UTC: bei GitHub noch «Open», nicht gemergt. Dein Haken von 18:10 zählt deshalb noch nicht.**",
+     "schritte": [
+      "Diesen Link öffnen (bei GitHub angemeldet): [Pull Request 3371](https://github.com/allengchour-glitch/aban-news-landing/pull/3371)",
+      "Grünen Knopf «Merge pull request», dann «Confirm merge». Die roten «Workers Builds» sind egal."
+     ],
+     "danach": "Die Sitzung prüft bei GitHub, dass der Merge durch ist, und dass auf main keine Bankdaten mehr stehen."
+    },
+    {
+     "id": "shopify_kasse_speichern",
+     "titel": "Shopify-Kasse: «Speichern» tippen",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "warum": "Trinkgeld aus und kein vorausgewähltes Newsletter-Häkchen. **Geprüft 07.12. 22:10 UTC: noch nichts gespeichert (die Kasse wurde zuletzt am 02.11. geändert). Dein Haken von 20:21 zählt deshalb noch nicht.**",
+     "schritte": [
+      "Einstellungen → «Checkout» öffnen. Steht oben «Nicht gespeicherte Änderungen»: **«Speichern»** tippen. Fehlt die Leiste (Änderungen verloren): bei «Marketing-Opt-in» → «E-Mail» → «Kontrollkästchen in bestimmten Regionen vorauswählen» beide Regionen abwählen, bei «Trinkgeld» das Häkchen bei «Trinkgeldoptionen beim Checkout anzeigen» entfernen, dann **«Speichern»**.",
+      "Screenshot der Seite «Checkout» (Abschnitte «Trinkgeld» und «Marketing-Opt-in») an die Sitzung."
+     ],
+     "danach": "Die Sitzung liest die Kassen-Konfiguration: der Zeitstempel «Kasse» muss von 02.11. auf heute springen; Apple Pay, Google Pay, Shop Pay und PayPal müssen bleiben, USDC bleibt «Deaktiviert»."
+    },
+    {
      "id": "meta_identitaet",
-     "titel": "Meta: Verifizierung abschicken",
+     "titel": "Meta: Verifizierung abschicken (Frist Mi 09.12.)",
      "dauer": "10 Min.",
      "art": "klick",
      "warum": "Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.**",
@@ -23,50 +66,25 @@
       }
      ],
      "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
-    }
-   ]
-  },
-  {
-   "titel": "Danach (zusammen etwa 8 Minuten)",
-   "hinweis": "Einer nach dem anderen.",
-   "items": [
-    {
-     "id": "pr3371_bankdaten",
-     "titel": "Bankdaten aus dem öffentlichen Repo nehmen",
-     "dauer": "30 Sek.",
-     "art": "klick",
-     "warum": "Eine IBAN stand öffentlich im Repo. Ein Klick ersetzt sie durch Platzhalter (von mir Zeile für Zeile geprüft). **Geprüft 07.12. 20:00 UTC: bei GitHub noch «offen», nicht gemergt – bitte «Merge pull request» und dann «Confirm merge» tippen.**",
-     "schritte": [
-      "Diesen Link öffnen (bei GitHub angemeldet): [Pull Request 3371](https://github.com/allengchour-glitch/aban-news-landing/pull/3371)",
-      "Grünen Knopf «Merge pull request», dann «Confirm merge». Die roten «Workers Builds» sind egal."
-     ],
-     "danach": "Die Sitzung prüft, dass der Merge durch ist und auf main keine Bankdaten mehr stehen."
     },
     {
-     "id": "ntfy_abo",
-     "titel": "Handy-Push für Bestellungen",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "warum": "Seit 24.10. kam kein Bestell-Push mehr. Mit der App «ntfy» steht jede Bestellung samt Betrag sofort auf dem Handy.",
-     "schritte": [
-      "App «ntfy» installieren (App Store oder Google Play).",
-      "«+» → «Thema abonnieren» → das Thema aus der LETZTEN Nachricht der Sitzung im Chat einfügen (lang drücken, Kopieren; nicht selbst ausdenken, «luxestyle» kann jeder erraten und mitlesen). **Haken bei «Anderen Server verwenden» entfernen** (dann gilt ntfy.sh), «ABONNIEREN».",
-      "Benachrichtigungen erlauben."
-     ],
-     "danach": "Die Sitzung hat am 07.12. abends einen Test-Push geschickt (von ntfy.sh angenommen); kommt er an, ist es fertig. Die Ampelzeile «PUSH-KANAL» meldet «ok»; die nächste Bestellung zeigt ihren Zahl-Push auf dem Handy."
-    },
-    {
-     "id": "shopify_kasse_einstellungen",
-     "titel": "Shopify-Kasse: drei Schalter",
+     "id": "gemini_gratis_schluessel",
+     "titel": "Gratis-Schlüssel von Google: Social-Posts laufen wieder",
      "dauer": "5 Min.",
      "art": "klick",
-     "warum": "Kleine Einstellungen, die den Kauf einfacher machen.",
+     "warum": "Seit heute Nachmittag kommt nichts mehr auf Instagram, Facebook und TikTok: die Bildprüfung vor jedem Post hat kein Gemini-Guthaben und kein Gratis-Limit mehr. Ein **kostenloser** Google-Schlüssel (ohne Zahlungsdaten) behebt das und gibt der Text-KI ab 14.12. zusätzlich Reserve.",
      "schritte": [
-      "Einstellungen → «Checkout» → nach unten zu **«Marketing-Opt-in»**: bei «E-Mail» die Karte «Kontrollkästchen in bestimmten Regionen vorauswählen» (steht auf «Schweiz und Liechtenstein») antippen und beide Regionen **abwählen**, sodass keine übrig bleibt (dann ist das Häkchen nie vorausgewählt).",
-      "Oben in der Leiste «Nicht gespeicherte Änderungen» auf **«Speichern»** tippen (damit gilt auch dein «Trinkgeld abgewählt»). Die Leiste muss danach verschwinden.",
-      "USDC steht schon auf «Deaktiviert» ✓. Zum Schluss Screenshot der Seite «Checkout» (Abschnitte «Trinkgeld» und «Marketing-Opt-in») an die Sitzung."
+      "aistudio.google.com/apikey öffnen, mit einem Google-Konto anmelden → «Create API key» (deutsch: «API-Schlüssel erstellen») → die Variante **«in new project»** («in neuem Projekt»). **Keine Zahlungsdaten eingeben.** Schlüssel kopieren. Findest du die Knöpfe nicht: Screenshot schicken.",
+      "claude.ai/code öffnen → in der Titelleiste dieser Sitzung das Menü der Umgebung → «Edit» («Bearbeiten») → bei den **Umgebungsvariablen** eine Zeile ergänzen: Name wie unten, Wert = der Schlüssel → speichern.",
+      "«Gemini drin» in den Chat schreiben."
      ],
-     "danach": "Geprüft 07.12. 20:30 UTC: Apple Pay, Google Pay, Shop Pay und PayPal sind noch da, USDC ist «Deaktiviert»; Opt-in steht auf «Keine ausgewählt», aber «Speichern» war noch offen, und das Trinkgeld habe ich noch nicht gesehen. Die Sitzung liest den neuen Screenshot."
+     "einfuege": [
+      {
+       "label": "Name der Variablen (genau so)",
+       "text": "GEMINI_API_KEY_TEXT"
+      }
+     ],
+     "danach": "Die Sitzung prüft nach dem nächsten Neustart der Maschine, ob die Variable da ist (nur den Namen, nie den Wert), und dass das nächste Reel wieder ein Urteil bekommt. Der Schlüssel steht nie in der Sitzung oder im Repo."
     }
    ]
   },
@@ -83,9 +101,9 @@
       "**Trustpilot:** Land auf «Switzerland» stellen und neue Einladungs-Adresse erzeugen (7 Min.)",
       "**Stunden-Routine** wieder einschalten (claude.ai → Routinen, 2 Min.)",
       "**Kaufmessung:** eigenes Pixel einfügen (10 Min.)",
-      "**Google-Index:** Link-Liste und 4 Geschenkkarten-Seiten beantragen (freiwillig)",
+      "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
       "**UID** bei der Ausgleichskasse Bern anfragen (Gmail-Entwurf senden, Frist 31.01.2027)",
-      "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt («temporarily unavailable due to high demand»). Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Mehr Reserve (optional, 5 Min.): Gemini-Gratis-Schlüssel, Anleitung `dropship/GROQ-VORSORGE-2026-12-03.md`, Schritt 1",
+      "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt («temporarily unavailable due to high demand»). Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
       "**Entscheide mit Standard «bleibt wie jetzt»** (Schweigen genügt): Landeseiten-QA (5), Einkaufspreis-Obergrenze für CJ-Ware, Sterne-Hinweis an Bewertungen, Kaufleiste zweiter Tipp, Herrenuhr als zehnter Hero-Pin, vier Ja/Nein-Fragen",
       "**Ruhen:** TikTok-Werbekonto-Vertrag, Hetzner-Agent «BOT STILL»",
       "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
