@@ -16808,3 +16808,20 @@ diy-fadenbild-vogelnest-639200	2607050857351639900	16	17.02	ok	landeseite
 locker-geschnittenes-v-neck-top-mit-spitze-634600	2607250333281635300	16	10.39	ok	landeseite
 nahtlose-workout-leggings-mit-shaping-effekt-601100	2607050904261601700	16	8.35	ok	landeseite
 herren-rollkragenpullover-aus-baumwollmischung-606000	2607070731311606600	16	15.03	ok	landeseite
+herren-t-shirt-baumwolle-american-style-619200	2607250346291610100	16	7.28	ok	landeseite
+latex-matratze-639600	2607250633011630200	1	176.34	ok	landeseite
+langarm-kleid-mit-hohem-schlitz-605400	2607250553101606100	16	12.07	ok	landeseite
+freizeit-sweatshirt-mit-kapuze-620800	2607240925051625100	16	9.29	ok	landeseite
+faltbare-outdoor-hangematte-mit-quasten-624700	2607040747031626100	16	25.25	ok	landeseite
+weite-stretch-jeans-mit-rissen-fur-herren-632000	2607041011371632600	16	14.37	ok	landeseite
+hohe-casual-jeans-608600	2607041006531609200	16	12.36	ok	landeseite
+faltbarer-kleiderstander-fur-kinder-617900	2607250744251618600	1	42.17	ok	landeseite
+faltbarer-metall-kartenhalter-aus-aluminium-611300	2607250713021612500	16	5.78	ok	landeseite
+tengu-damonenmaske-dekoration-617700	2607250219341618800	16	18.12	ok	landeseite
+diy-makramee-wandteppich-im-boheme-stil-631500	2607040550341632200	16	9.10	ok	landeseite
+kapuzenkleid-mit-langen-armeln-613500	-	-	-	unklar sku 1602002 Product has been removed from 	landeseite
+handgewobener-baumwoll-wandteppich-609100	2607040544301600400	16	19.98	ok	landeseite
+samt-top-mit-peter-pan-kragen-605100	2607250640201606500	16	10.85	ok	landeseite
+einfarbiges-langarm-shirt-mit-v-ausschnitt-fur-630300	2607250631531630900	16	10.09	ok	landeseite
+samt-langarmshirt-fur-damen-617400	2607250612311611800	16	9.29	ok	landeseite
+pailletten-bauchtanz-jupe-634900	2607250620441635700	16	6.80	ok	landeseite
