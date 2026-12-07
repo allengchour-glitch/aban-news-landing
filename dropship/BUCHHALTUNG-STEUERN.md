@@ -51,6 +51,15 @@ Reihenfolge, alles lesend ausser der Ablage; Werkzeug ist **`tools/ak_bern_aufst
    - Termine aus der Kalender-Tabelle in den nächsten 60 Tagen; fehlende Belege (Zahl der Zeilen «Beleg fehlt»).
 6. **Meldung höchstens 2 Zeilen** an den Betreiber: Ergebnis (Einnahmen/Ausgaben/Ergebnis seit Jahresbeginn) nur wenn er fragt; sonst nur, **was er tun muss** (Auszug in `Eingang` legen, Beleg nachreichen, Frist). Betreiber-Karte in der Klickliste nur, wenn eine Handlung offen bleibt. Eine Zeile ins Journal.
 
+## Ausgleichskasse: fertiger Entwurf und Nachlieferung (Betreiber 07.12.2026: «exel tabelle schon einreichen», «ich will nur bestätigen oder senden»)
+
+Regel (Skill `fertiger-entwurf`): Die Sitzung bereitet ALLES vor; der Betreiber schreibt nur «senden» (dann `send_message` mit der `draftId`) oder tippt in Gmail auf «Senden». Gesendet wird nie ohne sein Wort.
+
+- **Erstentwurf (08.12.2026):** Gmail-Entwurf an `tr3@akbern.ch` (Team Region 3), Bezug «Brief vom 09.07.2026», fertig mit Name, Adresse und AHV-Nummer (**nur im Entwurf**, nie im Repo), Mail im Menschen-Ton ohne abannews, Hinweis auf die Einordnung als Nebenerwerb, Bitte um UID-Meldung und Anmeldebestätigung (BFS-Ticket 982485), Anhänge: Aufstellung als Excel (Stand heute), Auswahl Kundenquittungen, Lieferantenbelege (CJ), Belege über Auslagen (Shopify, Hetzner, Anthropic, Netlify, Zoho, TikTok …), Werbematerial.
+- **Nachlieferung Januar** (Erinnerungen 02.01. «Belege-Mappe bauen», 05.01., 25.01., 28.01.): vollständige Aufstellung 10.06.–31.12.2026 und die Aufstellung ab 01.01.2027 (Stand Ende Januar) mit `tools/ak_bern_aufstellung.py`, fehlende Belege aus Postfach und Drive «Eingang»; dazu ein **zweiter FERTIGER Entwurf** als Antwort in derselben Konversation, Push, Meldung höchstens 3 Zeilen («Entwurf fertig, schreib «senden»»). Letzter Versandtag **Fr 29.01.2027**.
+- **Antwort der Kasse** (Zoho zuerst, dann Gmail): lesen, Antwortentwurf fertig machen (gleiche Regeln); sobald die Kasse die Anmeldebestätigung schickt, geht sie als fertiger Entwurf an `uid@bfs.admin.ch` («Ticket 982485 – Anmeldebestätigung Ausgleichskasse»). Die UID kommt dann per Brief vom BFS; erst dann Pinterest-Anzeigenkonto (verlangt eine UID).
+- **Nicht erwähnen:** abannews; keine Berufsbezeichnung; keine Beträge oder Gewinn-/Verlust-Behauptungen ausserhalb der Aufstellung.
+
 ## Was nur der Betreiber liefert
 
 - **Einmal im Monat (5 Minuten):** Kreditkarten- und Bankauszug des Vormonats sowie PDF-Rechnungen, die nicht per Mail kamen, in den Drive-Ordner `Eingang` legen (Handy: Drive-App → Ordner → «+» → «Hochladen»). Ohne Auszug bleibt «nur aus dem Auszug bekannt» (z. B. Karten-Abos) als leere Zeile stehen.
