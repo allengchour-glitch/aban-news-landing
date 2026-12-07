@@ -1,6 +1,6 @@
-# Auswahl nachrüsten — scharf 2026-12-07 14:19 UTC
+# Auswahl nachrüsten — scharf 2026-12-07 15:21 UTC
 
-umgebaut: 13 · MANUELL: 684 · Fehler: 0
+umgebaut: 0 · MANUELL: 683 · Fehler: 0
 
 ## MANUELL (Grund)
 
@@ -13,7 +13,6 @@ umgebaut: 13 · MANUELL: 684 · Fehler: 0
 - Make-up-Pinsel-Set mit Holzgriff (`make-up-pinsel-set-mit-holzgriff-2352cd`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kleines Foto-Equipment (`kleines-foto-equipment-890afd`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Flüssig-Concealer für makellose Haut (`flussig-concealer-fur-makellose-haut-753536`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- CmaaDu 4-Farben Highlighter-Lidschatten-Rouge (`cmaadu-4-farben-highlighter-lidschatten-rouge-665280`): Titel verspricht «4-Farben», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
 - Nylon-Gummi-Uhrenarmband mit Butterfly-Scharnier (`nylon-gummi-uhrenarmband-mit-butterfly-scharni-621400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Mini CNC Lasergravurmaschine 1000 mW (`mini-cnc-lasergravurmaschine-1000-mw-67eb1b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Reise-Flaschen-Set 4-in-1, ABS/PC (`reise-flaschen-set-4-in-1-abs-pc-521728`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
