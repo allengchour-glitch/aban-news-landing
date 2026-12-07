@@ -16117,3 +16117,5 @@ figurbetonendes-patchwork-midikleid-im-audrey-628900	2607220534221620000	16	9.47
 einfarbiges-langarm-kleid-620300	2607220448501621000	16	10.85	ok	landeseite
 elegantes-strandkleid-mit-hakel-details-600600	2607220442501601700	16	9.29	ok	landeseite
 hip-hop-ring-mit-zirkonia-636100	2607220643451636900	16	4.73	ok	landeseite
+kurzes-damenkleid-mit-kapuze-strass-632800	2607220330331633900	16	10.09	ok	landeseite
+verstellbarer-offener-goldring-mit-katzen-desi-636700	2607220643031637500	16	4.34	ok	landeseite

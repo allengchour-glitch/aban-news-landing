@@ -1013,3 +1013,128 @@
 #ohne-treffer 2026-12-07 search:linen table runner boho
 #done search:manual coffee grinder hand crank
 #ohne-treffer 2026-12-07 search:gift wrapping paper roll
+# 2026-12-07 queue_auffuellen.py: 124 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
+search:automatic mechanical watch men
+search:skeleton watch men
+search:watch strap silicone quick release
+search:watch repair tool kit
+search:wooden watch men
+search:leather watch strap
+search:watch winder box
+search:dress watch men classic
+search:ladies bracelet watch
+search:pocket watch vintage
+search:sport watch men analog
+search:new year party glasses 2027
+search:confetti cannon party popper
+search:disco ball light party
+search:party tableware set gold
+search:champagne flutes glass set
+search:glitter hair accessories party
+search:photo booth props party
+search:led balloon lights
+search:sequin cocktail dress women
+search:party hat sparkle
+search:couple matching bracelets
+search:heart pendant necklace
+search:love heart night light
+search:couple keychain set
+search:heart shaped jewelry box
+search:heart earrings stud
+search:rose gold necklace heart
+search:couple mugs ceramic set
+search:photo frame heart wooden
+search:led rose flower lamp
+search:romantic candle holder set
+search:infinity bracelet silver
+search:thermal gloves touchscreen winter
+search:knitted beanie winter unisex
+search:wool scarf women winter
+search:winter slippers women plush
+search:neck warmer fleece tube
+search:thermal socks men
+search:hot water bottle cover knitted
+search:faux fur vest women
+search:wool blanket throw soft
+search:ear muffs winter warm
+search:dog snood warm
+search:cat cave bed felt
+search:dog boots paw protector
+search:dog harness no pull
+search:cat scratching post
+search:dog puzzle toy
+search:dog raincoat reflective
+search:pet blanket fleece
+search:dog travel bowl foldable
+search:silicone baking mat
+search:glass food storage containers set
+search:cheese board set
+search:wooden spoon set
+search:ice cube tray silicone
+search:pasta drying rack
+search:oven mitts silicone
+search:vegetable chopper manual
+search:egg slicer stainless
+search:car seat gap filler
+search:car trunk organizer
+search:windshield snow cover
+search:car phone holder vent
+search:car cleaning brush set
+search:steering wheel cover
+search:car door edge protector
+search:car seat back organizer
+search:ice scraper car
+search:car floor mats universal
+search:car sun shade
+search:car air vent organizer
+search:cargo pants men
+search:turtleneck sweater women
+search:thermal long sleeve shirt
+search:flannel pajama set
+search:fleece bathrobe
+search:graphic tee oversized
+search:knit cardigan women
+search:fleece jacket men
+search:push up board
+search:exercise ball with pump
+search:ankle wrist weights
+search:yoga block set
+search:stretching strap
+search:closet organizer hanging shelves
+search:drawer dividers organizer
+search:under bed storage box
+search:spice rack organizer cabinet
+search:desk organizer wooden
+search:bathroom corner shelf
+search:fridge organizer bins
+search:vacuum storage bags clothes
+search:over door hooks rack
+search:magnetic phone holder car
+search:phone tripod stand flexible
+search:usb c hub multiport
+search:laptop sleeve 14 inch
+search:screen cleaning kit
+search:cable organizer clips
+search:ring light phone clip
+search:usb c cable braided
+search:desk lamp led usb
+search:large mouse pad desk
+search:laptop stand aluminum
+search:webcam cover slider
+search:pearl stud earrings
+search:minimalist ring set
+search:small hoop earrings
+search:hair claw clips set
+search:leather wallet men slim
+search:crossbody bag women small
+search:watch box organizer
+search:leather bracelet braided men
+search:fairy string lights
+search:faux plant pot
+search:velvet cushion cover
+search:glass vase
+search:photo wall collage frames
+search:silent wall clock
+search:round wall mirror
+search:table runner linen
+search:tabletop led lamp
