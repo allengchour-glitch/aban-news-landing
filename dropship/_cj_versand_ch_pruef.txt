@@ -16268,3 +16268,19 @@ herren-kurzarmhemd-mit-knopfen-unifarben-617300	2607221218571618700	16	7.25	ok	l
 chenille-kissenhulle-mit-3d-kleinwurfelmuster-603400	2607220939201604600	16	6.47	ok	landeseite
 herren-kurzarmhemd-gestreift-aus-maulbeerseide-612400	2607220936561615400	16	7.62	ok	landeseite
 fusskettchen-set-mit-farbverlauf-perlen-631800	2607220928571632400	16	5.50	ok	landeseite
+herren-fleece-gefutterte-strickjacke-603700	2607221604041604500	16	10.70	ok	landeseite
+ladekabel-mit-automatischem-ladestopp-140w-638700	2607220918551639500	7	5.55	ok	landeseite
+herren-rollkragenpullover-gestrickt-621000	2607221536011621700	16	9.29	ok	landeseite
+auto-innenraum-deko-600300	2607220755101601000	16	9.29	ok	landeseite
+sleeveless-vest-mit-polster-630900	2607230230361631500	16	7.28	ok	landeseite
+elegantes-langarm-oberteil-634600	2607230147461635200	16	8.54	ok	landeseite
+sequins-shirt-621500	2607230111151622100	16	7.43	ok	landeseite
+kuscheliger-strickpullover-mit-v-ausschnitt-622900	2607230223451623900	16	9.29	ok	landeseite
+gestreifter-strick-cardigan-mit-knopfleiste-628200	2607221209001628800	16	12.10	ok	landeseite
+lange-yoga-und-laufhose-mit-seitenfachern-622300	2607230051211623100	16	7.43	ok	landeseite
+asymmetrische-halskette-mit-gliedern-620000	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+bohemian-armband-und-halsketten-set-623700	2607221235071624500	16	4.66	ok	landeseite
+3d-druck-freizeitshirt-kurzarm-619900	2607230110261611200	16	8.35	ok	landeseite
+halskette-mit-frucht-oder-muschel-anhanger-607200	2607221227301607800	16	4.92	ok	landeseite
+paraffinwachs-blocke-fur-hand-und-fussbader-639700	2607230242441630400	3	18.52	ok	landeseite
+muschel-halskette-aus-edelstahl-606800	2607221148351607500	16	4.48	ok	landeseite
