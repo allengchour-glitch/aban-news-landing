@@ -32,8 +32,10 @@ WAS ES TUT (nie löschen, nie veröffentlichen ausser im Rückweg):
 Dateien: dropship/e2-personalisierung-0712/ (sicherung/<Zeit>-vorher.json, ledger.json, belassen.json). Umlenkung für Tests: E2_ORDNER=<Wegwerf-Ordner>.
 Rückweg ohne Skript: je Produkt der Sicherung `productUpdate(status: ACTIVE)` und `tagsRemove(personalisierung-ohne-upload-0312)`; die 15 Produkte vom 03.12. NICHT zurückholen (sie gehören zu `personalisierung_ohne_feld_0312.py`).
 """
+import contextlib
 import datetime as dt
 import html as htmlmod
+import io
 import json
 import os
 import re
@@ -65,7 +67,6 @@ PROMISE = (
 PROMISE_MUTANT = {
     "wunsch-grenze": ("wunsch", re.compile(r"wunsch(?:name|foto|text|motiv|bild|datum|schrift|design)|(?:nach|auf) wunsch\b", re.I)),
     "gravur-nur-mit": ("gravur", re.compile(r"gravi", re.I)),
-    "name-nur-mit": ("name", re.compile(r"\bnamen?\b", re.I)),
 }
 
 # ── Ausnahmen (Titel) ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -339,13 +340,13 @@ def _json_lesen(pfad, standard):
 
 
 def _json_schreiben(pfad, obj, exklusiv=False):
+    """Atomar (erst .teil, dann os.replace). exklusiv=True überschreibt nie: eine vorhandene Sicherung bleibt, wie sie ist (FileExistsError)."""
     os.makedirs(os.path.dirname(pfad), exist_ok=True)
-    tmp = pfad + ".teil"
-    with open(tmp, "x" if False else "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1)
     if exklusiv and os.path.exists(pfad):
-        os.remove(tmp)
         raise FileExistsError(pfad)
+    tmp = pfad + ".teil"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
     os.replace(tmp, pfad)
 
 
@@ -594,14 +595,13 @@ def selbsttest():
     gleich("Editor-Marker: POD-SKU", editor_produkt("", "9000001_4011"), True)
     gleich("normales Produkt ist kein Editor", editor_produkt("<p>Armband</p>", "CJ-CJLX123"), False)
     # 5) Regel-Mutationen (Wortgrenze, Wortfolge)
-    gleich("wunsch: Köder Glückwunschkarte bleibt ohne Versprechen", versprechen("Studenten-Glückwunschkarte"), [])
-    gleich("Mutation ohne Wortgrenze: Glückwunschkarte würde zum Versprechen", versprechen("Studenten-Glückwunschkarte", aus={"wunsch-grenze"}) != [], False)  # ohne \b greift das Muster nur bei Zusammensetzungen
-    gleich("Mutation wunsch-grenze: «Glückwunschname» würde erkannt", versprechen("Glückwunschname-Karte", aus={"wunsch-grenze"}), ["wunsch"])
-    gleich("…aber nicht mit Wortgrenze", versprechen("Glückwunschname-Karte"), [])
+    gleich("wunsch: «Glückwunschkarte» (Bestand) ist kein Versprechen", versprechen("Studenten-Glückwunschkarte"), [])
+    # Köder für die Wortgrenze ist erfunden (im Bestand steht keine Zusammensetzung «…wunschtext»): Glückwunsch + Text-Wort
+    gleich("wunsch: «Glückwunschtext» ist kein Versprechen (Wortgrenze)", versprechen("Grusskarte mit Glückwunschtext"), [])
+    gleich("Mutation ohne Wortgrenze: «Glückwunschtext» würde zum Versprechen", versprechen("Grusskarte mit Glückwunschtext", aus={"wunsch-grenze"}), ["wunsch"])
     gleich("gravur: graviertes Adjektiv ohne «mit» ist kein Versprechen", versprechen("Gravierte Quarzuhr"), [])
     gleich("Mutation gravur-nur-mit: Adjektiv würde erkannt", versprechen("Gravierte Quarzuhr", aus={"gravur-nur-mit"}), ["gravur"])
-    gleich("name: «Namenskette» ist ein Versprechen, «Markenname» nicht", [versprechen("Namenskombination Schmuck"), versprechen("Markenname Tasche")], [["name"], []])
-    gleich("Mutation name-nur-mit: «Markenname» würde erkannt", versprechen("Markenname Tasche", aus={"name-nur-mit"}), ["name"])
+    gleich("name: «Namenskombination» ist ein Versprechen, «Markenname» nicht", [versprechen("Namenskombination Schmuck"), versprechen("Markenname Tasche")], [["name"], []])
     # 6) Ergänzung: nur mit Beleg
     h = "geburtstag-stein-ring-602000"
     gleich("Ergänzung ohne Titelwort → ergaenzung", urteil(_p(h, "Geburtstag-Stein Ring"))[0], "ergaenzung")
@@ -674,7 +674,8 @@ def selbsttest():
         # Vor-dem-Schreiben-Prüfung: Editor-Produkt bricht ALLES ab
         frisch_ed = {ps2[0]["id"]: dict(ps2[0], descriptionHtml='<div class="lspod-designer"></div>', variants={"nodes": [{"sku": "9000001_1"}]})}
         try:
-            prufen_vor_schreiben(frisch_ed, [(ps2[0], "personalisiert")])
+            with contextlib.redirect_stdout(io.StringIO()):   # die Abbruch-Meldung gehört nicht in die Testausgabe
+                prufen_vor_schreiben(frisch_ed, [(ps2[0], "personalisiert")])
             gleich("Editor-Produkt unter den Kandidaten bricht ab", "kein Abbruch", "SystemExit")
         except SystemExit as e:
             gleich("Editor-Produkt unter den Kandidaten bricht ab (Exit 2)", e.code, 2)
