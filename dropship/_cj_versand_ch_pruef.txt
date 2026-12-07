@@ -15345,3 +15345,8 @@ gestreifter-pullover-weste-633000	2607170228491633600	16	8.35	ok	landeseite
 damen-cardigan-langarm-einfarbig-624400	2607170209051625000	16	8.54	ok	landeseite
 casual-hosen-mit-zipper-design-624400	2502050637491624700	16	11.64	ok	landeseite
 leichtes-v-ausschnitt-top-636201	2607170204311636900	16	8.17	ok	landeseite
+ruckenfreier-gestreifter-color-block-langarmst-635600	2607170153291636300	16	8.73	ok	landeseite
+halbgeoffnete-bluse-mit-knopfen-638300	2607161527521632900	16	8.45	ok	landeseite
+maxi-rock-mit-elastischem-bund-fur-urlaubs-str-613300	2607170130351613900	16	9.47	ok	landeseite
+faltenrock-kleid-lang-633500	2607170537431634400	16	10.85	ok	landeseite
+herren-langarm-shirt-business-casual-mehrfarbi-630100	2607161404431630800	16	8.35	ok	landeseite
