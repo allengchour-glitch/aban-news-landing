@@ -14,10 +14,10 @@
     "qa:html": "html-validate \"*.html\""
   },
   "devDependencies": {
-    "html-validate": "^9.7.1",
-    "prettier": "^3.6.2",
-    "playwright": "^1.56.0",
-    "lighthouse": "^12.8.2"
+    "html-validate": "^11.25.0",
+    "prettier": "^3.10.2",
+    "playwright": "^1.65.2",
+    "lighthouse": "^13.7.0"
   },
   "comment": "WICHTIG: NIE 'prettier --write' ueber ki-fuer-*.html laufen lassen — aendert Whitespace in JSON-LD/FAQ und bricht die zeichengenaue FAQ-Paritaet. Formatierung nur check-only auf Nicht-Hub-Seiten."
 }
