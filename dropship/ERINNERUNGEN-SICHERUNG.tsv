@@ -4,6 +4,7 @@
 # Inhalt: NUR ID, Typ, Termin (UTC bzw. Cron), Name wie in list_triggers und die Fundstelle des Prompt-Volltextes. KEINE Prompt-Texte (öffentliches Repo, die Prompts tragen Konto-IDs): sie stehen in privaten #memory-Notizen — externalRef luxestyle-erinnerungen-sicherung = Index + Wiederherstellungs-Anleitung, die Prompts in luxestyle-erinnerungen-sicherung-t1 bis -t8 (Spalte prompt_in).
 # Prüfen: python3 tools/erinnerungen_vergleich.py --erwartet (billige Probe, 2× get_trigger)  ·  Voll-Abgleich: list_triggers, je Eintrag eine Tab-Zeile, dann --pruefen DATEI (Format im Kopf des Werkzeugs).
 # Pflege: JEDE neue Erinnerung sofort als Zeile eintragen und ihren Prompt an die passende #memory-Notiz anhängen. Gefeuerte Zeilen dürfen stehen bleiben (das Werkzeug zählt sie als «gefeuert»). Nach dem Neuanlegen ändern sich die IDs: Spalte id und die Zeile SITZUNG nachziehen.
+# ID-Prüfung 06./07.12.2026: alle 36 IDs doppelt belegt (23 = zweite, unabhängige Handabschrift vom 06.12. 15:22 / Commit 1e4770be22, 13 per get_trigger gegengelesen: Name, Termin, enabled, persistent_session_id). Ältere Fassung dieser Datei: dropship/alle-aufgaben-0612/reminder_session_bindung/vorher_ERINNERUNGEN-SICHERUNG.tsv.
 # id	typ	termin_utc	name	prompt_in
 trig_014ZcYYJsorq97eAgUcW3U1P	einmal	2026-12-07T01:40:00Z	CH-Linien-Lauf Klasse 0 (Powerbank/Akku/Drohne) nach…	luxestyle-erinnerungen-sicherung-t1
 trig_0145xpmcC8H7MUScwJTRdfYF	einmal	2026-12-07T08:00:00Z	Meta-Anzeige: Identitätsprüfung nachsehen	luxestyle-erinnerungen-sicherung-t1
