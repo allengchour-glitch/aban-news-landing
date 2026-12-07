@@ -119,10 +119,21 @@ async function messe(browser, url) {
     const leiste = document.querySelector('.sticky-add-to-cart__bar');
     const inLeiste = (e) => leiste && leiste.contains(e);
     // Preis = erstes sichtbares BLATT-Element mit «CHF 12.90» ausserhalb der Kaufleiste, der Karten und der Empfehlungen
-    const preis = [...document.querySelectorAll('body *')]
-      .filter((e) => e.children.length === 0 && sichtbar(e) && /^\s*CHF\s*[\d'.,]+\s*$/.test(e.textContent || '') && !inLeiste(e)
-        && !e.closest('[class*="card"], [class*="recommend"], [class*="related"], footer'))
-      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+    // (über die Textknoten gesucht: das Preis-Element kann ein verstecktes Beschriftungs-Kind haben und ist dann kein «Blatt»)
+    // Rechteck des TEXTES (Range), nicht des Elements: ein Preis-Element mit display:contents hat selbst kein Rechteck
+    const preisTexte = [];
+    for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), kn = { n: w.nextNode() }; kn.n; kn.n = w.nextNode()) {
+      const t = (kn.n.nodeValue || '').replace(/\s+/g, ' ').trim();
+      if (t.length > 20 || !/^CHF ?[\d'.,]+$/.test(t)) continue;
+      const e = kn.n.parentElement;
+      if (!e || inLeiste(e) || e.closest('[class*="card"], [class*="recommend"], [class*="related"], footer')) continue;
+      const rg = document.createRange(); rg.selectNodeContents(kn.n);
+      const rc = rg.getBoundingClientRect(); const cs = getComputedStyle(e);
+      if (rc.width <= 0 || rc.height <= 0 || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      preisTexte.push({ e, rc, t });
+    }
+    preisTexte.sort((a, b) => a.rc.top - b.rc.top);
+    const preis = preisTexte[0] ? { getBoundingClientRect: () => preisTexte[0].rc, innerText: preisTexte[0].t } : null;
     const knopf = [...document.querySelectorAll('button[name="add"], button[type="submit"]')]
       .find((e) => sichtbar(e) && !inLeiste(e) && /warenkorb|in den korb|kaufen|jetzt/i.test(e.textContent));
     // Knopf der Leiste: Rechteck + ob die Beschriftung sichtbar ist (Label breiter als 20 px) oder nur das Symbol

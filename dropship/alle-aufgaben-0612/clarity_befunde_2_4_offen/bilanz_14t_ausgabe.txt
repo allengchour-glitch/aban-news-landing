@@ -1,0 +1,28 @@
+Fenster: vorher 2026-11-09..2026-11-22 · nachher 2026-11-23..2026-12-06 (UTC, Enden eingeschlossen)
+1) Trichter menschlicher Sitzungen je Zeitfenster
+   Fenster                     Sitz.  Korb  Kasse  Kauf  Korb-%  Kasse-%  Kauf-%  Startseite
+   vorher 09.11.–22.11. (14 T)    558    33     16     4    5.9 %    2.9 %    0.7 %      53
+   nachher 23.11.–06.12. (14 T)    675    34     20     4    5.0 %    3.0 %    0.6 %      57
+
+2) Bestellungen (ohne Test/Storno; Erstattung und eigene Kunden getrennt)
+   vorher 09.11.–22.11.   Käufe   5 · CHF 184.92 · erstattet 0 · eigene 0
+   nachher 23.11.–06.12.  Käufe   8 · CHF 300.32 · erstattet 0 · eigene 0
+   Einzelliste (Nummer, Tag UTC, CHF, Einstufung, Konto mit mehreren Bestellungen):
+    #1040  2026-11-11  CHF   59.90  kauf      PAID               vorher
+    #1041  2026-11-11  CHF   23.90  kauf      PAID               vorher
+    #1042  2026-11-17  CHF   30.42  kauf      PARTIALLY_REFUNDED vorher
+    #1043  2026-11-19  CHF   22.90  kauf      PAID               vorher
+    #1044  2026-11-19  CHF   47.80  kauf      PAID               vorher
+    #1045  2026-11-24  CHF   23.90  kauf      PAID               nachher
+    #1046  2026-11-24  CHF    0.00  test      REFUNDED           nachher
+    #1047  2026-11-25  CHF    0.00  test      REFUNDED           nachher
+    #1048  2026-11-26  CHF   35.90  kauf      PAID               nachher
+    #1049  2026-11-27  CHF   34.90  kauf      PAID               nachher
+    #1050  2026-11-30  CHF   28.90  kauf      PAID               nachher
+    #1051  2026-11-30  CHF   33.90  kauf      PAID               nachher
+    #1052  2026-11-30  CHF   79.02  kauf      PAID               nachher
+    #1053  2026-12-04  CHF   30.90  kauf      PAID               nachher
+    #1054  2026-12-04  CHF   32.90  kauf      PAID               nachher
+
+3) Bewertungen auf den 29 meistbesuchten Produktseiten (7 T bis heute)
+   Seiten geprüft 29 · mit Bewertung 4  (Ausgangsmessung 01.10.: 29 · 2; 20.10.: 29 · 3)

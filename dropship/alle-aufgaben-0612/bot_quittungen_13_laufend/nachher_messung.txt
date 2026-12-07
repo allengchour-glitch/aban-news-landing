@@ -1,0 +1,15 @@
+MESSUNG NACHHER (UTC 2026-12-07 00:08)
+laufend in erledigt: 0   (Nachweis 1: soll 0 sein)
+offen: 11   (Nachweis 2: soll <= 11) = 10 Pins vom 06.12. + 1 Storefront vom 06.12.
+erledigt nach stand: {'ok': 322, 'verworfen': 145, 'abgebrochen-nachgetragen': 2, 'fehler': 19, 'abgebrochen': 7, 'abgebrochen-unklar': 40, None: 3, 'abgebrochen-server': 2, 'nicht-angemeldet': 1, 'umgeleitet': 1} | verworfen vorher 20 (20.10.-Beleg) -> jetzt 145 (+125)
+--- Aufseher-Ampel:
+haengende_auftraege(): None (Nachweis 3: kein «BOT-AUFTRAG HAENGT» mehr)
+puls_zeile(): ⚠️ BOT STILL seit 816.0 h, 34.0 Tage (letzter Lauf 03.11. 00:11 UTC) — kein Browser-Auftrag wird meh ... (bleibt: das ist die echte Ursache, Punkt bot_still)
+--- Schliesser Trockenlauf: FERTIG: 0 würden geschlossen, 0 bleiben gemeldet
+--- Selbsttests:
+SELBSTTEST OK: Fälle 1–9 (Köder, Sperre, Konflikt, Rückweg byteidentisch), 12/12 Mutanten erkannt
+PLANER-TEST OK: Gegenprobe (lebend plant), Sperre (4 stille + 4 unklare Pulse), alte Ausstiege, Konstante, 9/9 Mutanten erkannt
+SELBSTTEST OK: 9 Fälle, 5/5 Mutanten erkannt, 14 Wartungsaktionen (8 lesend)
+--- Stau-Skript Trockenlauf jetzt (BIS=2026-12-05): FERTIG (Trockenlauf): 0 Quittungen laufend→verworfen · 0 offene Aufträge → erledigt/verworfen · 11 bleiben unberührt (pinterest-pin-2026-12-06-1, pinterest-pin-2026-12-06-10, pinterest-pin-2026-12-06-2, pinterest-pin-2026-12-06-3, pinterest-pin-2026-12-06-4, pinterest-pin-2026-12-06-5 …)
+--- Planer im Sandkasten (echter Puls + echte Queue): Hetzner-Agent still seit 34.0 Tagen — keine Pin-Aufträge geplant (kein Stau), 0 Dateien angelegt
+--- Rückweg am echten Bestand geprüft: --zurueck stellte 13 Quittungen + 112 Aufträge her, git status auftraege danach LEER (= byteidentisch zu HEAD); danach erneut angewendet.

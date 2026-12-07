@@ -1,0 +1,359 @@
+# Vorher-Stand (Sicherung 06.12.2026 23:55 UTC) fuer vault_blockiert_notizen_veraltet
+# Rueckweg: vor dem Commit  git checkout -- brain/vault   danach  git revert <commit>   (Index: python3 tools/vault.py bauen)
+# Jede Datei steht unveraendert zwischen den Markern; sha256 ueber den Dateiinhalt (UTF-8).
+
+=== DATEI brain/vault/Blockiert/Actions-Sperre.md sha256=fe57366ff693a21738a278f943818bdd2b9bd2dbb36852e990eb2b43bdea35c9 Zeichen=1300 ===
+---
+tags: [blockiert, ci, nur-user]
+quelle: CLAUDE.md
+gelernt: 2026-06-13
+---
+# GitHub Actions ist kontoweit gesperrt
+
+> ⚠️ **TEILWEISE WIDERLEGT am 2026-09-12.** `push`- und `pull_request`-Workflows laufen wieder,
+> gemessen an echten Laeufen auf PR #2514 (Voice Linter 90 s bis `success`, Quality Check 110 s).
+> `schedule` und `workflow_dispatch` sind **nicht** geprueft. Details und Zahlen:
+> [[Actions-Sperre-gilt-nicht-mehr-fuer-push-und-pull-request]]. Der Rest dieser Notiz
+> beschreibt den Stand von 2026-06-13 und die Fair-Use-Vorsicht, die weiter gilt.
+
+Grund war Fair-Use: **158 Workflows, rund 60 Crons**. Die Sperre ist eine Folge der
+[[GitHub-Spam-Markierung]].
+
+## Cron-Nulldiät
+
+Auf `main` sind **alle `schedule:`-Blöcke auskommentiert** (0 aktive Crons), `workflow_dispatch`
+bleibt überall manuell startbar.
+
+**Regel: Crons nicht massenhaft reaktivieren** — sonst erneute Sperre. Nur einzeln, höchstens
+einmal pro Tag, und erst wenn Actions stabil zurück ist.
+
+## Was trotzdem autonom geht
+
+1. **Shopify-Arbeit** vollständig über die Shopify-Werkzeuge — kein Actions nötig. Das ist der
+   einzige echte autonome Hebel am Shop.
+2. **PRs mergen** per GitHub-API `merge_pull_request`.
+3. **Cron-Ersatz auf GitLab-CI:** siehe [[GitLab-Ersatz]].
+
+Verwandt: [[Workflow-Name-Doppelpunkt]]
+=== ENDE brain/vault/Blockiert/Actions-Sperre.md ===
+
+=== DATEI brain/vault/Blockiert/Dateispeicher-Deckel.md sha256=14956a28778b64923d9dbae4a5bdf5cc20e8637d5e6f692a2e7ab802b6090f6c Zeichen=1835 ===
+---
+tags: [blockiert, speicher, betreiber-entscheid]
+quelle: CLAUDE.md 04.09./08.09./09.09., Upload-Probe 14.09. 06:55 UTC
+gelernt: 2026-09-14
+---
+# Dateispeicher-Deckel — Google-Drive hilft nicht, nur Plan oder Katalog
+
+Betreiberfrage 14.09.: «Dateispeicher von Google nehmen oder Upgrade?»
+
+## Gemessen (14.09.)
+- Plan: **Basic** (`shop.plan.displayName`).
+- Upload-Probe (25-Byte-Textdatei, volle Kette): `stagedUploadsCreate` ok → Upload HTTP 201 →
+  `fileCreate` `UPLOADED` → 25 s später am Knoten **FAILED · FILE_STORAGE_LIMIT_EXCEEDED**.
+  Der Deckel ist seit dem 01.09. ununterbrochen erreicht; 2,07 GB Aufräumen (04.09.) haben nichts geändert.
+- Was den Platz frisst (Messung 09.09.): Produktmedien ~66 GB (Ø 1,3 MB je aktivem Produkt, ~52'000 aktiv),
+  Entwürfe ~10,5 GB, Dateien-Bibliothek 0,6 GB, Videos 0,36 GB. **Jede 10'000 Produkte kosten ~13 GB.**
+
+## Warum Google-Drive das Problem NICHT löst
+Shopify liefert Produktbilder aus dem **eigenen CDN**. Ein Bild auf Drive ist kein Produktmedium;
+wer es importiert, braucht denselben Shopify-Platz. Drive berührt damit 99 % des Problems nicht.
+Es löst genau EINE Sache: den Transport der TikTok-Queue zum PC (liegt seit 09.09. dort).
+
+## Die zwei echten Wege
+1. **Plan-Upgrade** — Shopify gibt die GB-Grenze in KEINER API aus; die Zahl je Plan steht nur auf der
+   Preisseite und gehört dort gelesen, nicht aus dem Gedächtnis genommen (Korrektur 04.09.: «Basic = 100 GB»
+   war unbelegt). Kosten laufend, sofort wirksam.
+2. **Katalog verkleinern** — Entwürfe MIT Medien löschen (nicht nur entbildern). ~10,5 GB möglich, davon nur
+   ~0,3 GB beweisbar sicher; `duplikat-auto-draft` (3,5–6 GB) braucht den Bild-Hash-Beweis gegen einen
+   aktiven Zwilling. Aufräumen ist Aufschub: der Grind legt ~0,25–1 GB/Tag nach.
+
+Verwandt: [[Drei-User-Klicks]] · [[Masse-ist-kein-Hebel]]
+=== ENDE brain/vault/Blockiert/Dateispeicher-Deckel.md ===
+
+=== DATEI brain/vault/Blockiert/Drei-User-Klicks.md sha256=59c5f4c4c11176b2c901b10aa468d7e3214d9a2e9e5d11f8811e178ef2772ab2 Zeichen=907 ===
+---
+tags: [blockiert, nur-user, conversion]
+quelle: CLAUDE.md, dropship/USER-CHECKLISTE.md
+---
+# Die drei User-Klicks
+
+Nach [[Masse-ist-kein-Hebel]] sind das die einzigen verbleibenden echten Hebel am Shop — und
+keiner davon geht autonom:
+
+1. **AGB-Domain-Fix**
+2. **TikTok-Pixel** — nur `D8EKVR3C77U6KT5BTBD0` verwenden (das Shopify-verbundene);
+   `D8EQE4` und `D85BAG` ignorieren.
+3. **Conversion-Kampagne mit Budget** — Ziel „Complete Payment", CH/Frauen/18–34/DE+FR,
+   erst 20 CHF/Tag testen.
+
+Weitere Nur-User-Punkte, die sich angesammelt haben:
+
+- [[GitHub-Spam-Markierung]] — Einspruch bei support.github.com
+- [[Live-Deploy]] — PAT in `/etc/abannews/deploy.env`
+- **Klaviyo-Sync ist kaputt** (zeigt 0 Orders trotz 2 bezahlter) → App neu verbinden
+- [[Reviews-Importer]] — `JUDGEME_PRIVATE_TOKEN` setzen
+- [[Archiv-Bulk-Loeschung]] — Admin-Bulk-Löschung
+
+Vollständig: `dropship/USER-CHECKLISTE.md`
+=== ENDE brain/vault/Blockiert/Drei-User-Klicks.md ===
+
+=== DATEI brain/vault/Blockiert/GitHub-Spam-Markierung.md sha256=59d7e759fdd3531ebe971f39b09158af03bf78c8d4257e67a333eba7530f3a9f Zeichen=1623 ===
+---
+tags: [blockiert, github, nur-user]
+quelle: CLAUDE.md
+gelernt: 2026-08-30
+---
+# Das GitHub-Konto ist als Spam markiert
+
+GitHubs eigene Meldung aus der Search-API: `Validation Failed: User flagged as spammy`.
+
+Damit ist belegt, dass drei Dinge, die monatelang als getrennte Rätsel im Gedächtnis standen,
+**ein** Problem sind:
+
+1. „Actions has been disabled for this user" — siehe [[Actions-Sperre]]
+2. die harten API-Rate-Limits
+3. dass Repo **und** Benutzerprofil für alle ausser dem Besitzer **404** liefern
+
+Markierte Konten werden öffentlich unsichtbar geschaltet. Das Repo ist weiterhin als *public*
+angelegt und existiert.
+
+## Konsequenzen für jede Session
+
+- **Ein 404 auf dieses Repo ist kein Beweis, dass es fehlt.** Erst anmelden, dann urteilen.
+  Authentifizierter REST-Zugriff funktioniert vollständig (`list_branches`, `pull_request_read`,
+  `push`, `merge_pull_request`). Benutzer existiert, ID 284760098.
+- **Nur GraphQL ist gedrosselt.** Draft-PR auf „ready for review" setzen klemmt deshalb. Dann
+  weiterarbeiten, Commits sammeln sich im selben PR, später ein Merge. Nicht hämmern.
+- Ein zweiter PR für dasselbe head nach base geht nicht.
+- **Ein anonymer Gegentest aus der Cloud-Session ist wertlos** — der Agent-Proxy liefert selbst
+  403/404.
+- PC- und Terminal-Claude brauchen `gh auth login`, danach klonen und pushen sie normal.
+
+## Nur der User kann das lösen
+
+Einspruch bei **support.github.com/contact**, Konto-Wiederherstellung beantragen
+(„account flagged as spam, request reinstatement"). Es löst sich nicht von selbst.
+
+Verwandt: [[Live-Deploy]] · [[Actions-Sperre]] · [[Stale-Ref-Falle]]
+=== ENDE brain/vault/Blockiert/GitHub-Spam-Markierung.md ===
+
+=== DATEI brain/vault/Blockiert/GitLab-Ersatz.md sha256=45b0d5a8c7a318a3afbd726bfb825760424b46193757435fdfc1a9b688b0ea03 Zeichen=819 ===
+---
+tags: [referenz, ci]
+quelle: SHARED-MEMORY.md
+gelernt: 2026-06-27
+---
+# GitLab-CI als Cron-Ersatz
+
+Weil [[Actions-Sperre]] gilt, laufen alle Automationen auf GitLab-CI, Projekt `aban-ci`
+(`gitlab.com/allengchour/aban-ci`), Schedule `7 8 * * *` (täglich 08:07 Europe/Zurich).
+
+## Ergebnis-Branches — nie `main`
+
+| Branch | Inhalt |
+|---|---|
+| `brain/youtube` | `automation/SECOND-BRAIN.md` — gelernte Trends, Hashtags, Hooks |
+| `brain/intel` | Produkt-Ideen, Caption-Vorschläge, Tages-Digest, Conversion-Radar, Merchant-Feed |
+| `brain/auto` | Seiten-Selbstverbesserung abannews |
+
+⚠️ `brain/intel` liefert seit 27.06. nichts — GitLab prüfen.
+
+Langsame Jobs (`aban-upload`, `pinterest`) laufen **nur manuell**, nicht im Schedule
+(Minuten-Budget).
+
+Doku: `docs/GITLAB-SETUP.md`, `automation/autopilot/AUTOPILOT.md`
+=== ENDE brain/vault/Blockiert/GitLab-Ersatz.md ===
+
+=== DATEI brain/vault/Blockiert/Live-Deploy.md sha256=df045362305575be516686d59e54505015363f75a8228bac18a830cb4d1e184a Zeichen=932 ===
+---
+tags: [blockiert, deploy, nur-user]
+quelle: CLAUDE.md
+gelernt: 2026-08-29
+---
+# Der Live-Deploy von abannews.com steht
+
+**Seit 29.08.2026 ~03:00 UTC.** abannews.com zeigt den Stand von Commit `9394a0e`. Alles danach
+— rund 90 Merges, die Chat-Entfernung, die Suche, das Fahrmodell, das dichtere Produktraster —
+ist **nicht live**.
+
+Ursache ist dieselbe [[GitHub-Spam-Markierung]]: der Hetzner-Poller
+(`server/auto-deploy.sh`, Timer alle 3 min) fetcht **anonym** per HTTPS und bekommt 404.
+
+## Fix — nur der User
+
+Fine-grained PAT (Contents: read) als `GITHUB_TOKEN` in `/etc/abannews/deploy.env` legen, dann
+`bash /opt/abannews/server/auto-deploy.sh`. Anleitung: `server/README.md`.
+
+## Nicht erneut Stunden verbrennen
+
+Cloud-Sessions haben keine Cloudflare- oder Server-Zugänge. Kontrolle, ob es wieder läuft:
+
+```bash
+curl -sL https://abannews.com/traumhaus.html | grep -c carStandT   # > 0 = live
+```
+
+Verwandt: [[abannews]]
+=== ENDE brain/vault/Blockiert/Live-Deploy.md ===
+
+=== DATEI brain/vault/Blockiert/Markt--und-Kassenkonfiguration-aendert-nur-der-Betreiber.md sha256=515d3b33c897459c98b6447e1db908d64a511bb76c3a395680706676fcb08735 Zeichen=867 ===
+---
+tags: [blockiert, nur-user]
+quelle: Journal 2026-09-19 · 🇱🇮 Die Änderung ist nicht durchgegangen
+gelernt: 2026-09-22
+---
+# Markt- und Kassenkonfiguration ändert nur der Betreiber
+
+Der Shop verspricht in 13 sichtbaren Texten Lieferung nach Liechtenstein; gemessen mit cartCreate @inContext(country: LI): CH 2 Versandoptionen, LI 0 (CH-Kanarienvogel lief zuerst). marketUpdate mit regions [CH, LI] wurde von der Sicherungsschicht als «Modify Shared Resources» abgelehnt — dasselbe über ein anderes Werkzeug zu tun wäre eine Umgehung. Weg: COWORK-BEFEHL Punkt 5 mit Admin-Links und der Warnung, dass die Länderliste ERSETZT wird, Alternative «LI streichen». Die Wache liechtenstein_gesperrt() prüft den Zustand (Marktregionen), nicht eine Quittungsdatei, und schweigt bei kaputter Abfrage — nichts gemessen heisst nicht alles gut.
+
+Verwandt: [[Hypothese-mit-Datum]]
+=== ENDE brain/vault/Blockiert/Markt--und-Kassenkonfiguration-aendert-nur-der-Betreiber.md ===
+
+=== DATEI brain/vault/Blockiert/Tages-Waechter-laufen-nur-wenn-die-Session-wach-ist-der-Server-wartet-.md sha256=16d135a212935b01579f51c6971447d551f1623c533e69c655e7364ba5cee08c Zeichen=1093 ===
+---
+tags: [blockiert, nur-user]
+quelle: Journal 2026-09-21 · 🖥️; 💾 Betreiber-Entscheid Grow-Plan
+gelernt: 2026-09-22
+---
+# Tages-Wächter laufen nur, wenn die Session wach ist — der Server wartet auf Geheimnisse
+
+Der Container wird angehalten, sobald die Session ruht; alle Tages-Wächter und Reiniger laufen damit nur in Session-Arbeitszeit, und der grösste Hebel für «schneller automation» liegt nicht im Code. Paket gebaut: server/luxe-waechter-setup.sh (eigener Klon, feste Pfade nachgebildet — 26× Repo-Pfad, 33× /opt/node22, 260× /tmp-Geheimnisse —, Geheimnis-Lader, systemd alle 10 min). Was fehlt, kann nur der Betreiber: die Geheimnisse auf den Hetzner-Server legen (COWORK Punkt 7); die Ampel-Zeile verschwindet mit dem ersten luxe-waechter-Commit. Details dropship/HETZNER-SERVER.md. Ebenso Betreiber-Sache mit Frist: Dateispeicher voll bis zum Grow-Plan ~21.10. (_dateispeicher_entscheid.txt) — ein Entscheid mit Ablaufdatum ist eine Quittung, die abläuft und dann von selbst wieder ruft; bis dahin scheitern 5 Uploader in den Startlisten gewollt.
+
+Verwandt: [[Hypothese-mit-Datum]]
+=== ENDE brain/vault/Blockiert/Tages-Waechter-laufen-nur-wenn-die-Session-wach-ist-der-Server-wartet-.md ===
+
+=== DATEI brain/vault/Blockiert/Theme-veroeffentlichen-geht-doch---per-Theme-Access-Token.md sha256=ebb7aa1a3628f11d99b7d1330f9f200c74b2312e449c5ba7e69416163a01bc41 Zeichen=1155 ===
+---
+tags: [blockiert, nur-user]
+quelle: dropship/LERNEN-SHOPIFY-CLAUDE-2026-09-13.md
+gelernt: 2026-09-13
+---
+# Theme veroeffentlichen geht doch - per Theme-Access-Token
+
+Das Gedaechtnis sagte: Theme veroeffentlichen kann nur der User, weil der Shopify-MCP Schreibzugriff aufs aktive Theme und themePublish sperrt. Es gibt einen zweiten Weg: die Shopify CLI mit SHOPIFY_CLI_THEME_TOKEN (Passwort aus der kostenlosen App Theme Access, Scope write_themes) und SHOPIFY_FLAG_STORE. Ablauf: shopify theme list --json, shopify theme pull --live --nodelete als Sicherung, shopify theme push --theme ID --only templates/index.json, dann shopify theme publish --theme ID --force. publish kann keinen lokalen Code veroeffentlichen, nur ein bereits gepushtes Theme promovieren. --allow-live schreibt direkt ins aktive Theme und bleibt bewusst ungenutzt. GEMESSEN: shopify CLI ist im Container nicht installiert, aber npm view @shopify/cli version liefert 4.8.0, der Weg ist also nicht durch die Umgebung blockiert. Es fehlt allein das Token, das nur der User erzeugen kann - danach kann jede Session Themes selbst veroeffentlichen.
+
+Verwandt: [[Hypothese-mit-Datum]]
+=== ENDE brain/vault/Blockiert/Theme-veroeffentlichen-geht-doch---per-Theme-Access-Token.md ===
+
+=== DATEI brain/vault/Blockiert/TikTok-Ads-steht-auf-connectincomplete.md sha256=bad8561d7285c8f8e9879f7fcc62c9b5415f712d9602dbcdf637d931cfd47986 Zeichen=1414 ===
+---
+tags: [blockiert, nur-user]
+quelle: Session
+gelernt: 2026-09-27
+---
+# TikTok Ads steht auf connect_incomplete
+
+GEMESSEN 2026-09-27 ueber ListConnectors: das Konto hat vier Konnektoren - Google Drive (verbunden), Shopify (verbunden), Google Calendar (nicht verbunden) und TikTok Ads mit installState connect_incomplete, also angefangen und nicht fertig verbunden. Das Gedaechtnis fuehrt 'TikTok-Pixel + Conversion-Kampagne' seit dem 13.06. als einen der drei User-Klicks. Ob das dieselbe Baustelle ist, ist NICHT geprueft - aber nachsehen lohnt, weil dort echtes Werbegeld haengt. Nur der User kann eine Konnektor-Verbindung abschliessen.
+
+Verwandt: [[Hypothese-mit-Datum]]
+
+## Nachtrag 2026-10-01 (GEMESSEN)
+Betreiber verband den Konnektor am 30.09. (ListConnectors: connected). In der neuen Session: `auth_advertiser_get` = leere Liste,
+`bc_get` = 0 Business Center, `user_info_get` = «Luxestylech329» (core_user_id 7654698230689793044, angelegt ~23.06.2026),
+`campaign_get` auf das bekannte Werbekonto 7646349875793182738 = Code 40001 «No permission to operate advertiser».
+Verbunden ist also ein TikTok-for-Business-Login OHNE Zugriff auf «LuxeStyle CH Ads» (BC 7640770639476817938).
+Weg: Konnektor trennen und mit dem BC-Admin-Login neu verbinden und im Zustimmungsschritt das Werbekonto ankreuzen —
+oder im Business Center den Nutzer Luxestylech329 als Mitglied mit Zugriff auf das Werbekonto hinzufügen.
+=== ENDE brain/vault/Blockiert/TikTok-Ads-steht-auf-connectincomplete.md ===
+
+=== DATEI brain/vault/Blockiert/Vier-Crons-sind-wieder-aktiv-trotz-Nulldiaet.md sha256=74a214b8bda6a8ee71933efe9aa328e1151b608e402e5421ab760c3e61a9c28e Zeichen=1394 ===
+---
+tags: [blockiert, nur-user]
+quelle: Session 2026-09-12, Messung an .github/workflows/
+gelernt: 2026-09-12
+---
+# Vier Crons sind wieder aktiv trotz Nulldiaet
+
+Das Gedaechtnis sagt seit 2026-06-13 (Cron-Nulldiaet, PR #828): **„ALLE ~60 `schedule:`-Blöcke
+auskommentiert, 0 aktive Crons"**. Gemessen am 2026-09-12 stimmt das nicht mehr.
+
+Von 167 Workflow-Dateien haben **vier** einen aktiven `schedule:`-Block mit `cron:`:
+
+| Workflow | Cron |
+|---|---|
+| `bestseller-refresh.yml` | `0 6 * * *` (taeglich) |
+| `shop-autopilot.yml` | `45 6 * * *` (taeglich) |
+| `image-audit.yml` | `30 4 * * 2` (Di) |
+| `shop-guards.yml` | `0 7 * * 1` (Mo) |
+
+Messbefehl:
+
+```bash
+for f in .github/workflows/*.yml; do
+  grep -qE "^\s*schedule:\s*$" "$f" && grep -qE "^\s*-\s*cron:" "$f" && echo "$f"
+done
+```
+
+**Warum das zaehlt:** die Fair-Use-Sperre kam von zu vielen Laeufen. Solange Actions gesperrt ist,
+laufen diese vier nicht — aber **in der Sekunde, in der die Sperre faellt, starten sie von selbst**.
+Zwei davon taeglich. Wer dann noch weitere reaktiviert, geht von einer falschen Basis (0) aus.
+
+**Bewusst nicht geaendert:** die vier gehoeren zum Shop-Autopilot und koennen absichtlich so
+stehen. Das zu entscheiden ist Sache des Users beziehungsweise der Dropship-Session, nicht eines
+Nebenbefunds. Festgehalten, damit die Zahl „0" nicht weiter als Tatsache gilt.
+
+Verwandt: [[Hypothese-mit-Datum]]
+=== ENDE brain/vault/Blockiert/Vier-Crons-sind-wieder-aktiv-trotz-Nulldiaet.md ===
+
+=== DATEI brain/vault/Projekte/Reviews-Importer.md sha256=a68dc8cc6b3212ba6030dd2b31434bdec1fcc0c462d76671fa4eb8b8b2cff426 Zeichen=1713 ===
+---
+tags: [projekt, conversion, bereit]
+quelle: CLAUDE.md
+gelernt: 2026-09-07
+status: wartet-auf-token
+---
+# Reviews-Importer — der billigste Conversion-Hebel
+
+**518 von 529 cj-real-Produkten (98 %) haben keine Sterne und keine Reviews** (gemessen vom
+`conversion_radar`, 27.06.). Sterne sind der stärkste bekannte Conversion-Hebel, den man ohne
+Werbebudget bewegen kann.
+
+## Das Werkzeug ist fertig und der Bug ist gefunden
+
+`automation/cj_reviews_import.mjs` zieht echte CJ-`productComments` (≥ 4★), übersetzt per Gemini
+ins Deutsche und reicht sie an Judge.me durch. Idempotent, Ledger `dropship/cj_reviews_done.txt`.
+
+Der Importer war lange **kaputt** und hat eine falsche Naturkonstante ins Gedächtnis geschrieben —
+die ganze Geschichte steht in [[Hypothese-mit-Datum]]. Behoben: beim Token-Holen sendet er jetzt
+`password` (mit `apiKey` als Fallback), Token verifiziert, 566 Zeichen.
+
+## Weitere Fixes im selben Durchgang
+
+- Shopify-**Cursor-Pagination** statt hartem `first:LIMIT`
+- Defaults `LIMIT` 25 → **250**, `PER` 6 → **8**
+- Nicht-CJ-SKUs (`bb-`, `pf-`, `pod-`) werden übersprungen, spart CJ-Quota
+
+## Warum die Reviews gut sind
+
+Echte Käufer-Kommentare mit `score`, `commentDate`, `countryCode` und **Foto-URLs**
+(`commentUrls`). Foto-Reviews konvertieren etwa doppelt so gut; der Importer reicht sie durch.
+
+## Zum Scharfstellen fehlen nur Zugangsdaten
+
+`JUDGEME_PRIVATE_TOKEN` (Judge.me → Settings → API), dazu
+`SHOPIFY_CLIENT_ID`/`SHOPIFY_CLIENT_SECRET`/`SHOPIFY_SHOP`, `CJ_EMAIL`/`CJ_API_KEY`,
+optional `GEMINI_API_KEY`.
+
+Lauf: erst `DRY_RUN=1`, dann scharf. `QUERY` gegebenenfalls auf den grossen Katalog weiten statt
+nur `tag:cj-real`.
+
+Grenzen: [[Fake-Reviews]] · [[CJ-AliExpress-Quell-ID]]
+=== ENDE brain/vault/Projekte/Reviews-Importer.md ===
+
+=== DATEI brain/vault/Sackgassen/Archiv-Bulk-Loeschung.md sha256=ac59d9a6721084872ded64d701194df71d1c006afd895e3a98063ceec5c4b7bd Zeichen=488 ===
+---
+tags: [sackgasse, shopify]
+quelle: CLAUDE.md
+gelernt: 2026-06-02
+status: nur-user
+---
+# Sackgasse — archivierte Produkte per API löschen
+
+Der Archiv-Backlog (rund 4381 Produkte, **nicht** kundenseitig sichtbar) lässt sich **nicht** per
+API löschen: `bulkOperationRunMutation` wird von einem Sicherheitslayer blockiert.
+
+Weg, der funktioniert, dauert zwei Minuten und braucht den User:
+Admin → Produkte → Filter „Archiviert" → alle auswählen → löschen.
+
+Verwandt: [[Drei-User-Klicks]]
+=== ENDE brain/vault/Sackgassen/Archiv-Bulk-Loeschung.md ===
