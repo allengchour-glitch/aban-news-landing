@@ -666,3 +666,4 @@
 2026-12-07T03:15:17.103Z	luxe-epic-anime.wav	18.73	gadget	cjreel-1407593066453405696	stimme:nein	anteil
 2026-12-07T03:54:42.111Z	luxe-adventure-uplift.wav	45.12	kueche	cjreel-1704051618070667264	stimme:nein	anteil
 2026-12-07T03:56:33.000Z	luxe-epic-tech.wav	42.7	gadget	bildreel-tastatur-maus-set-usb-kabelgebunden-rosa-302464	stimme:nein	anteil	quelle:bild
+2026-12-07T08:50:39.812Z	luxe-epic-fantasy.wav	34.48	kinder	cjreel-1427143330956972032	stimme:nein	fehler
