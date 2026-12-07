@@ -16745,3 +16745,15 @@ strapless-a-linie-kleid-625500	2607241420431626100	16	7.10	ok	landeseite
 gelbes-blumenkleid-630000	2607241405111631100	16	11.64	ok	landeseite
 eleganter-a-linien-midi-rock-mit-schlitz-617500	2607241401501618300	16	10.85	ok	landeseite
 elegantes-spitzenkleid-mit-spaghettitragern-602500	2607241357071603400	16	9.47	ok	landeseite
+off-shoulder-kleid-mit-geradem-schnitt-616900	2607241349381618000	16	11.64	ok	landeseite
+elegantes-puffarmel-maxikleid-zum-schnuren-634000	2607241309111637200	16	10.93	ok	landeseite
+langarm-kleid-mit-druck-610000	2607241253031610700	16	11.80	ok	landeseite
+elegantes-tailliertes-bodycon-kleid-mit-falten-619400	2607241244561610000	16	9.63	ok	landeseite
+langes-v-ausschnitt-kleid-mit-twist-detail-620400	2607241200141621200	16	12.76	ok	landeseite
+taillenbetontes-a-linien-kleid-605500	2607241155481606200	16	10.85	ok	landeseite
+strickkleid-mit-spitze-und-blumenmuster-605800	2607241155161606500	16	11.64	ok	landeseite
+armelloses-v-neck-3d-kleid-fur-damen-616500	2607241137201617200	16	8.92	ok	landeseite
+midi-kleid-mit-ruschensaum-im-pastoral-stil-630900	2607241113531631500	16	10.85	ok	landeseite
+elegantes-figurbetontes-sommerkleid-mit-schlit-626800	2607241109461627700	16	8.92	ok	landeseite
+grunes-neckholder-kleid-mit-ruckenausschnitt-614300	2607241105081615400	16	8.35	ok	landeseite
+armelloses-v-ausschnitt-kleid-mit-stufenrock-631700	2607241104211632500	16	10.55	ok	landeseite
