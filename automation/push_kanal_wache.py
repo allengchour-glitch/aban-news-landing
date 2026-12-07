@@ -36,9 +36,11 @@ import io
 import os
 import re
 import socket
+import signal
 import subprocess
 import sys
 import tempfile
+import types
 import time
 import urllib.error
 import urllib.request
@@ -300,6 +302,22 @@ class _Antwort:
         return self.status
 
 
+def _prozess(cmd, env, timeout):
+    """Kindprozess in EIGENER Prozessgruppe: bei Zeitüberschreitung stirbt die ganze Gruppe (subprocess.run(timeout=…) tötet nur das direkte Kind, Enkel bleiben als Waisen stehen — Zwischenfall 07.12.2026).
+    → Objekt mit returncode/stdout/stderr (Zeitüberschreitung: returncode 124)."""
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", start_new_session=True)
+    try:
+        o, e = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        o, e = p.communicate()
+        return types.SimpleNamespace(returncode=124, stdout=o or "", stderr=e or "")
+    return types.SimpleNamespace(returncode=p.returncode, stdout=o, stderr=e)
+
+
 def _pruefungen(m, tmp, e2e=False):
     """Alle Prüfungen gegen das Modul m (das echte ODER ein Mutant) → [(Name, bestanden)]. Offline: Netz, Thema und Ledger sind ersetzt; nichts wird gesendet."""
     res = []
@@ -385,6 +403,11 @@ def _pruefungen(m, tmp, e2e=False):
     gesendet = []
     gesehen = []
     alt = (bp.senden, bp.thema, urllib.request.urlopen, sys.dont_write_bytecode, bp.LEDGER)
+    alt_test = (m.selbsttest, m.mutation, m.inventar)
+
+    def _sperre(*_a, **_k):   # Zwischenfall 07.12.2026: eine falsche Weiche in main() darf hier weder selbsttest() noch mutation() erreichen (Selbst-Rekursion) — die Prüfung scheitert stattdessen
+        raise AssertionError("main() hat selbsttest()/mutation() erreicht, wo nur die Prüfung laufen darf")
+    m.selbsttest = m.mutation = _sperre
     bp.senden = lambda *a, **k: gesendet.append((a, k)) or True
     bp.thema = lambda: T
     bp.LEDGER = L_sekunden          # «das Ledger des Schreibers» für die Standard-Pfad-Prüfung (nie das echte)
@@ -456,11 +479,11 @@ def _pruefungen(m, tmp, e2e=False):
         rc, z, o, p = zeile(lambda: T, http_fest(200), ledger=L_bin)
         chk("(c) Ledger mit Binärmüll: kein Absturz, gültige Zeile gilt", z == OK + "letzte Zustellung 01.12.2026 10:00 UTC (vor 6 Tagen)")
         alt_env = os.environ.get("PUSH_KANAL_LEDGER")
-        os.environ["PUSH_KANAL_LEDGER"] = L_sekunden
+        os.environ["PUSH_KANAL_LEDGER"] = L_ok      # NICHT dieselbe Datei wie der Standardpfad (bp.LEDGER = L_sekunden, 06.12.): sonst bliebe die Prüfung auch grün, wenn die Variable ignoriert wird
         try:
             buf = io.StringIO()
             m.main([], out=buf, thema_fn=lambda: T, http_fn=http_fest(200), jetzt=jetzt, warte=nop)
-            chk("(c) Ledger-Pfad per Umgebungsvariable PUSH_KANAL_LEDGER ersetzbar", "06.12.2026 08:54" in buf.getvalue())
+            chk("(c) Ledger-Pfad per Umgebungsvariable PUSH_KANAL_LEDGER ersetzbar", "07.12.2026 08:54" in buf.getvalue() and "06.12.2026" not in buf.getvalue())
             ausgaben.append(buf.getvalue())
         finally:
             if alt_env is None:
@@ -477,6 +500,18 @@ def _pruefungen(m, tmp, e2e=False):
         finally:
             if alt_env is not None:
                 os.environ["PUSH_KANAL_LEDGER"] = alt_env
+        # ── Weichen von main(): jede Schalterstellung ruft GENAU ihre Funktion (Prüfung 2, 07.12., Mangel 3) — mit Attrappen, ohne Prozess
+        m.selbsttest, m.mutation, m.inventar = (lambda: 11), (lambda: 12), (lambda: 13)
+        try:
+            chk("main(['--selbsttest']) ruft selbsttest() und gibt dessen Rückgabe weiter", m.main(["--selbsttest"]) == 11)
+            chk("main(['--mutation']) ruft mutation() und gibt dessen Rückgabe weiter", m.main(["--mutation"]) == 12)
+            chk("main(['--inventar']) ruft inventar() und gibt dessen Rückgabe weiter (und --inventar ist ein bekannter Schalter)", m.main(["--inventar"]) == 13)
+            buf = io.StringIO()
+            rc = m.main([], out=buf, thema_fn=lambda: T, http_fn=http_fest(200), jetzt=jetzt, warte=nop, ledger=L_ok)
+            chk("main([]) ruft keine der drei Funktionen, sondern die Prüfung: Exit 0 und genau eine Zeile", rc == 0 and buf.getvalue().count("\n") == 1)
+        finally:
+            m.selbsttest = m.mutation = _sperre
+            m.inventar = alt_test[2]
         # ── Argumente: Fremdes wird abgelehnt (Lehre 07.12.: erfundene Schalter)
         rc, o, e = lauf(["--erfunden"])
         chk("fremdes Argument: Exit 2, nichts auf stdout", rc == 2 and o == "" and "abgelehnt" in e)
@@ -525,21 +560,33 @@ def _pruefungen(m, tmp, e2e=False):
             s.close()
             proxy = f"http://127.0.0.1:{port}"
             env = {"PATH": os.environ.get("PATH", ""), "NTFY_TOPIC": T, "HTTPS_PROXY": proxy, "https_proxy": proxy, "NO_PROXY": "", "no_proxy": "",
-                   "PUSH_KANAL_LEDGER": L_ok, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8",
+                   "PUSH_KANAL_LEDGER": L_ok, "PUSH_KANAL_TESTEBENE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8",
                    "PYTHONPATH": HIER}      # HIER = Ordner des ECHTEN Skripts: auch eine Kopie an anderem Pfad findet dort betreiber_push
             t0 = time.time()
-            r = subprocess.run([sys.executable, m.__file__], env=env, capture_output=True, text=True, encoding="utf-8", timeout=90)
+            r = _prozess([sys.executable, m.__file__], env, 90)
             chk("Prozess: Exit 0, genau eine Zeile «nicht erreichbar» (toter Proxy, offline)", r.returncode == 0 and r.stdout.count("\n") == 1
                 and r.stdout.startswith("⚠️ PUSH-KANAL: ntfy.sh nicht erreichbar (URLError/") and time.time() - t0 < 60)
             chk("Prozess: Köder-Thema weder in stdout noch in stderr", T not in r.stdout and T not in r.stderr)
-            r = subprocess.run([sys.executable, m.__file__, "--erfunden"], env=env, capture_output=True, text=True, encoding="utf-8", timeout=30)
+            r = _prozess([sys.executable, m.__file__, "--erfunden"], env, 30)
             chk("Prozess: erfundener Schalter → Exit 2, stdout leer", r.returncode == 2 and r.stdout == "")
     finally:
         bp.senden, bp.thema, urllib.request.urlopen, sys.dont_write_bytecode, bp.LEDGER = alt
+        m.selbsttest, m.mutation, m.inventar = alt_test
     return res
 
 
+def _verschachtelt(was):
+    """Zwischenfall 07.12.2026 (Selbst-Rekursion): ein Test startet nie einen Test. Die Kinder der Prozess-Tests bekommen PUSH_KANAL_TESTEBENE; kippt in einer Kopie die Weiche in main(), lehnen
+    selbsttest() und mutation() hier ab, statt neue Prozesse zu starten."""
+    if os.environ.get("PUSH_KANAL_TESTEBENE"):
+        print(f"{was} ABGELEHNT: verschachtelter Aufruf (PUSH_KANAL_TESTEBENE ist gesetzt) — nichts gestartet", file=sys.stderr)
+        return True
+    return False
+
+
 def selbsttest():
+    if _verschachtelt("SELBSTTEST"):
+        return 2
     modul = sys.modules[__name__]
     with tempfile.TemporaryDirectory(prefix="push_kanal_test_") as tmp:
         try:
@@ -564,6 +611,11 @@ MUTANTEN = [
     ("Exit-Code 1 bei Warnung", "    out.write(zeile + \"\\n\")\n    return 0\n", "    out.write(zeile + \"\\n\")\n    return 1 if \"⚠️\" in zeile else 0\n"),
     ("Ausgabe zweizeilig", "    out.write(zeile + \"\\n\")\n    return 0\n", "    out.write(zeile + \"\\n\" + zeile + \"\\n\")\n    return 0\n"),
     ("nur 1 Versuch", "VERSUCHE = 2 ", "VERSUCHE = 1 "),
+    ("Weiche: --selbsttest liefert Exit 0 ohne eine Prüfung", '    if "--selbsttest" in argv:\n        return selbsttest()\n', '    if "--selbsttest" in argv:\n        return 0\n'),
+    ("Weiche: --inventar liefert Exit 0 ohne Inventar", '    if "--inventar" in argv:\n        return inventar()\n', '    if "--inventar" in argv:\n        return 0\n'),
+    ("Weiche: --mutation wird bei jedem Aufruf OHNE Schalter ausgelöst (Selbst-Rekursion)", '    if "--mutation" in argv:\n        return mutation()\n', '    if "--mutation" not in argv:\n        return mutation()\n'),
+    ("Weiche: --selbsttest wird bei jedem Aufruf OHNE Schalter ausgelöst (Selbst-Rekursion)", '    if "--selbsttest" in argv:\n        return selbsttest()\n', '    if "--selbsttest" not in argv:\n        return selbsttest()\n'),
+    ("--inventar steht nicht unter den bekannten Schaltern", 'BEKANNT = ("--selbsttest", "--mutation", "--inventar", "--help", "-h")', 'BEKANNT = ("--selbsttest", "--mutation", "--help", "-h")'),
     ("Timeout 60 s statt 10 s", "TIMEOUT_S = 10 ", "TIMEOUT_S = 60 "),
     ("Zukunft wird nicht ignoriert", "                if ts > jetzt + datetime.timedelta(seconds=ZUKUNFT_S):\n", "                if False:\n"),
     ("Grund nicht bereinigt (Thema im Fehlertext)", "grund = bereinigt(grund or (f\"HTTP {status}\" if status else \"keine Antwort\"), thema)", "grund = grund or (f\"HTTP {status}\" if status else \"keine Antwort\")"),
@@ -611,6 +663,8 @@ def _lade(pfad, name):
 
 
 def mutation():
+    if _verschachtelt("MUTATION"):
+        return 2
     pfad = os.path.abspath(__file__)
     with open(pfad, encoding="utf-8") as f:
         quelle = f.read()

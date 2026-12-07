@@ -29,7 +29,7 @@ python3 automation/uhren_specs_vorn.py --fortschritt                       # nur
 VERLAUF_SCHREIBEN=1 python3 automation/uhren_specs_vorn.py --fortschritt   # zusätzlich die Zeile des UTC-Tages (der Tagesblock setzt das)
 UHREN_VERLAUF_DATEI=/pfad/probe.tsv …                                      # Verlaufsdatei umlenken (Proben)
 python3 automation/uhren_specs_vorn.py --selbsttest                        # offline, mit Ködern (Fälle a–i, Datei-/Schalter-/Verdrahtungstests)
-python3 automation/uhren_specs_vorn.py --mutation                          # Mutationsprobe: Kopie an anderem Pfad zuerst grün, dann 55 Mutanten
+python3 automation/uhren_specs_vorn.py --mutation                          # Mutationsprobe: Kopie an anderem Pfad zuerst grün, dann 86 Mutanten
 python3 tools/taegliche_pruefungen.py --selbsttest | --mutation            # Auswertung «⚠️ TEMPO», Umgebung, Kreuzprobe mit dem echten Erzeuger
 ```
 
@@ -44,3 +44,12 @@ python3 tools/taegliche_pruefungen.py --selbsttest | --mutation            # Aus
 - Echtlauf 09:01 UTC: 2988 aktive Uhren, ohne Block 2133 (71.4 %), mit Block 855, Vorrang gesetzt 19, offen 2127 → `⚠️ TEMPO: −20/Tag (nötig −26/Tag) → Ziel 60 % voraussichtlich am 25.12. — ZU LANGSAM`.
 - Verlaufsdatei: Kopf + Anfangszeile 06.12. (`2968 · 2153 · 815`, Vorrang-Felder leer) + die eine Zeile des Echtlaufs.
 - Selbsttest `uhren_specs_vorn.py` ALLES OK · Mutationsprobe 55 von 55 (40 neu) · `taegliche_pruefungen.py` Selbsttest 63 Prüfungen, Mutationsprobe 11 von 11.
+
+## Härtung 07.12.2026 (nach dem unabhängigen Prüfbericht `dropship/kunden-0712/pruefung_uhren-tempo.md` und der zweiten Prüfung `pruefung2_uhren-haertung.md`)
+
+- **Plausibilitätsregel:** meldet Shopify 0 aktive Uhren oder weniger als die Hälfte des letzten Verlaufswerts «gesamt» (Einträge aus der Zukunft zählen nicht, genau die Hälfte ist noch plausibel), rechnet `--fortschritt` NICHT («0 Uhren» wäre sonst «Ziel erreicht»), schreibt NICHTS in die Verlaufsdatei und meldet als letzte Zeile `⚠️ TEMPO: Messung unplausibel (n aktive Uhren, zuletzt g) — nichts geschrieben` mit Exit 1; `tools/taegliche_pruefungen.py` macht daraus ⚠️. **Folge:** hält ein echter Einbruch an (z. B. nach massenhaftem Entwerfen), bleibt die Warnung täglich bestehen, bis die letzte Zeile in `dropship/_uhren_datenblatt_verlauf.tsv` (Rechte 600, getrackt) von Hand durch den neuen Wert ersetzt ist.
+- **Selbsttest/Mutationsprobe:** Selbsttest 117 Haken (vorher 63/114), Mutationsprobe 86 von 86 (die zwei Weichen-Mutanten und der «heute»-Mutant der zweiten Prüfung eingeschlossen), `taegliche_pruefungen.py` 79 Prüfungen und 19 von 19. Die Verdrahtungs-Mutanten treffen belegt `main()`.
+- **Rekursionssperre (Mangel 1 der zweiten Prüfung, ECHTE Ursache des Zwischenfalls 07.12. ~09:50 UTC):** ein Hilfsskript mutierte die Weiche in `main()` zu `if "--mutation" not in a:`; der neue Test `main(['--fortschritt'])` im Selbsttest lenkte damit in `mutation()`, die Mutantendatei startete sich selbst mit `--selbsttest` — eine Kette ohne Ende (1429 Prozesse in 6 Minuten, `subprocess.run(timeout=…)` tötet nur das direkte Kind). Jetzt: (a) `main_offline` ersetzt `selbsttest`/`mutation` durch eine Sperre, die den Mutanten als FEHLER scheitern lässt, ohne einen Prozess zu starten; (b) `mutation()` lehnt ab, wenn `UHREN_MUTATION_EBENE` gesetzt ist (Exit 2), und gibt sie allen Kindern mit; (c) Kinder laufen in eigener Prozessgruppe (`start_new_session`) und sterben bei Zeitüberschreitung mit `os.killpg`; (d) ein statischer Test prüft, dass die Sperre VOR dem ersten `Popen` steht. Dasselbe in `tools/taegliche_pruefungen.py` (`TAEGLICH_MUTATION_EBENE`) und `automation/push_kanal_wache.py` (`PUSH_KANAL_TESTEBENE`).
+- **Test «heute» an der Aufrufstelle (Mangel 5):** ein Zukunftseintrag (20.12., gesamt 5000) verschiebt die Schwelle durch `lauf_fortschritt` hindurch nicht (8 Uhren gegen 12 vom 30.11.: rechnet und schreibt).
+- **Rückweg:** beide Dateien zusammen `git checkout 33fc6abb58 -- automation/uhren_specs_vorn.py tools/taegliche_pruefungen.py`; nur die Regel entschärfen: `PLAUSIBEL_ANTEIL = 0.0`. Die Verlaufsdatei blieb bitgleich (Prüfsumme `b2a72cc15bff1608…`).
+

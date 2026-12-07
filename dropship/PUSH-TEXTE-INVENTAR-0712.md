@@ -28,7 +28,7 @@ Stand: 07.12.2026 09:50 UTC, gelesen aus dem Arbeitsbaum (`automation/*.py`, nic
 | **zusammen** | **18** | **18** |
 
 `grep`: `grep -n -E "(^|[^A-Za-z0-9_])(melde|_push|senden)\(" <Datei> | grep -v -E "^[0-9]+:\s*def "`. Andere Sender im Repo gibt es nicht
-(`grep -rIl -E "ntfy|betreiber_push"` über `*.py/*.sh/*.mjs/*.js/*.yml`: nur diese fünf, `betreiber_push.py` selbst und `fixer_keepalive.sh`, der `handy_bot.py` startet).
+(`grep -rIl -E "ntfy|betreiber_push"` über `*.py/*.sh/*.mjs/*.js/*.yml`: nur diese fünf, `betreiber_push.py` selbst und `fixer_keepalive.sh`, der `handy_bot.py` startet; seit 07.12. nennen auch `engine_keepalive.sh` und `push_kanal_wache.py` «ntfy» — beide SENDEN nichts, die Wache fragt nur `GET https://ntfy.sh/`).
 
 ## Wie ein Text entsteht
 
@@ -41,7 +41,7 @@ Der Schlüssel steht **nur im Ledger** `dropship/_betreiber_push.txt` (öffentli
 `<Bestellnr>` = `o['name']` (Shopify-Bestellname, z. B. «#1055»; **nicht** der Kundenname — der stünde in `sa.get('name')`/`shippingAddress`, kommt in keinem Push-Text vor).
 Link = CJ-Zahlliste (`https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5`), wenn nicht anders vermerkt.
 
-| Z. | Schlüssel | Titel | Text | Personendaten |
+| Z. | Schlüssel | Titel | Text | interpoliert Kundenname/Adresse/E-Mail/Telefon |
 |---:|---|---|---|---|
 | 647 | `<Bestellnr>-tel` | `⚠️ Bestellung <Bestellnr>: Telefonnummer fehlt` | `CJ nimmt die Bestellung ohne Telefonnummer nicht an — bitte in Shopify ergänzen.` | **nein** — «Telefonnummer» ist nur das Wort; weder die Nummer der Kundschaft noch die Händler-Rückfallnummer steht im Text |
 | 665 | `<Bestellnr>-ohneweg` | `⚠️ Bestellung <Bestellnr>: kein Bestellweg` | `Bezahlte Ware (<SKU-Liste, höchstens 120 Zeichen>) wird von keinem Automaten bestellt (nicht CJ, nicht Fortura, nicht Printful, nicht Prodigi) — bitte von Hand beim Lieferanten bestellen oder erstatten.` (kein Link) | **nein** — SKU = Warenkennung |
@@ -56,7 +56,7 @@ Link = CJ-Zahlliste (`https://cjdropshipping.com/mine/dropshipping/orderList?ord
 
 ## cj_fulfill_engine.py — `melde(schluessel, titel, text)` → `_push(…, klick=None, tags="warning")` (Z.41–47)
 
-| Z. | Schlüssel | Titel | Text | Personendaten |
+| Z. | Schlüssel | Titel | Text | interpoliert Kundenname/Adresse/E-Mail/Telefon |
 |---:|---|---|---|---|
 | 345 | `<Bestellnr>-cj-<CJ-Status>` | `⚠️ Bestellung <Bestellnr>: CJ-Auftrag <CJ-Status>` | `LX<Nr> steht bei CJ auf <CJ-Status>, die bezahlte Bestellung <Bestellnr> ist in Shopify noch offen. ` + bei TRASH/CANCELLED: `Der Auftrag wird nie versandt — bitte bei CJ neu anlegen oder die Kundin erstatten.` — bei CLOSED: `CJ hat ihn abgeschlossen, die Versandmeldung an die Kundin fehlt — Tracking bei CJ nachsehen und in Shopify von Hand erfüllen (nichts wurde automatisch erfüllt).` | **nein** — `<Bestellnr>` ist der Schlüssel aus Ledger/CJ-Liste, `<CJ-Status>` ein Statuswort |
 
@@ -64,14 +64,14 @@ Link = CJ-Zahlliste (`https://cjdropshipping.com/mine/dropshipping/orderList?ord
 
 Alle Felder stammen aus der CJ-Auftragsliste und sind **unsere eigenen** Kennungen (`orderNum`, `orderAmount`, `createDate`, `orderId`); die Adress-/Kundenfelder der Liste werden nicht gelesen.
 
-| Z. | Schlüssel | Titel | Text | Personendaten |
+| Z. | Schlüssel | Titel | Text | interpoliert Kundenname/Adresse/E-Mail/Telefon |
 |---:|---|---|---|---|
 | 247 | `<LX-Nr>-erinnerung-<JJJJ-MM-TT>` | `💳 Noch unbezahlt: <LX-Nr> · $<Betrag USD>` | `Liegt seit <Anlagedatum> im CJ-Warenkorb. Tippen → CJ → Bestellungen → <LX-Nr> → Pay.` und bei Doppel-Aufträgen ` ⚠️ <LX-Nr>: <n> Aufträge bei CJ — NUR diesen (<Stamm>, orderId <Id>) bezahlen, die anderen nie.` (Link CJ-Zahlliste, Prio `default`) | **nein** |
 | 253 | `<LX-Nr>-doppelt-<CJ-orderId>` | `⛔ DOPPELT bei CJ: <LX-Nr> — NICHT bezahlen` | `Auftrag <CJ-orderId> ($<Betrag USD>, <Anlagedatum>): <Grund>. In der CJ-Konsole löschen.` mit `<Grund>` = `<LX-Nr> ist schon bezahlt (<Stamm>)` oder `zweiter Auftrag für <LX-Nr> (<Stamm>) — bezahlt wird nur <Stamm>` (kein Link, Tag `warning`) | **nein** |
 
 ## paket_waechter.py — `senden(…)` in `melden()` (Z.312–318)
 
-| Z. | Schlüssel | Titel | Text | Personendaten |
+| Z. | Schlüssel | Titel | Text | interpoliert Kundenname/Adresse/E-Mail/Telefon |
 |---:|---|---|---|---|
 | 315 | `paket-<Sendungsnr>-<Befund>` | `Paket <Bestellnr>: <Befund>` | `<Bestellnr> (<Sendungsnr>): <befund in Kleinschrift>. Entwürfe: dropship/paket-waechter/<Bestellnr ohne #>/ — Dispute nur du im CJ-Portal.` | **nein** — `<Befund>` ist `FRIST` oder `STILLSTAND`. Die Sendungsnummer ist keine der vier gefragten Angaben, liegt aber ausserhalb der engen Liste (siehe «Felder») |
 
@@ -79,7 +79,7 @@ Alle Felder stammen aus der CJ-Auftragsliste und sind **unsere eigenen** Kennung
 
 Hier ist der **Text eine Variable** (`text`), zusammengesetzt aus den Ausgaben anderer Skripte. Der Scanner nennt beide Stellen «nicht statisch auflösbar»; darum **unklar**, auch wo der Zulieferer gelesen wurde.
 
-| Z. | Schlüssel | Titel | Text | Personendaten |
+| Z. | Schlüssel | Titel | Text | interpoliert Kundenname/Adresse/E-Mail/Telefon |
 |---:|---|---|---|---|
 | 155 | keiner (`None`: Antworten werden nicht dedupliziert, Prio `default`, Tag `robot`) | `LuxeStyle-Bot: <erste 30 Zeichen der Befehlsnachricht>` | `<Antwort>` = je nach Befehl: `status` → vier Skriptausgaben (s. u.) + `CJ-BESTAND: <Zahl> importiert` + `SOCIAL …`; `bestellungen` → `bestell_ampel.py`; `umsatz` → `UMSATZ (bezahlt) heute: <n> / CHF <x> · gestern … · 7 Tage …`; `social` → `SOCIAL heute: <n> Planungen …`; sonst die Hilfezeile | **unklar** — Titel = Echo dessen, was auf das Befehls-Thema geschrieben wird (vom Betreiber, aber fremdbestimmbar); Text siehe Zulieferer |
 | 174 | `tagesbericht-<JJJJ-MM-TT>` (bei `--jetzt` keiner), Prio `default`, Tag `sunrise` | `LuxeStyle: Tagesbericht` | `<UMSATZ-Zeile>` · `<bestell_ampel>` · `<cj_zahlung_offen>` · `<SOCIAL-Zeile>` · `<betreiber_ampel oder «BETREIBER: nichts offen»>` · `Antworte mit «status», «umsatz» oder «hilfe» auf dem Befehls-Thema.` (je eine Zeile) | **unklar** — Zulieferer s. u. |

@@ -38,8 +38,8 @@ Echtlauf am 07.12.2026 (Vormittag UTC): `PUSH-KANAL: ok · Thema vorhanden, ntfy
 
 ```
 python3 automation/push_kanal_wache.py               # die Zeile (Aufseher ruft genau das auf)
-python3 automation/push_kanal_wache.py --selbsttest  # offline, 64 Prüfungen: Netz, Thema und Ledger sind ersetzt, Köder-Thema darf nirgends erscheinen
-python3 automation/push_kanal_wache.py --mutation    # 30 Mutanten gegen Kopien an anderem Pfad; die unmutierte Kopie muss 64/64 grün sein
+python3 automation/push_kanal_wache.py --selbsttest  # offline, 69 Prüfungen: Netz, Thema und Ledger sind ersetzt, Köder-Thema darf nirgends erscheinen
+python3 automation/push_kanal_wache.py --mutation    # 43 Mutanten gegen Kopien an anderem Pfad; die unmutierte Kopie muss 69/69 grün sein
 python3 automation/push_kanal_wache.py --inventar    # Aufrufstellen der Push-Texte zählen (siehe dropship/PUSH-TEXTE-INVENTAR-0712.md)
 ```
 
@@ -58,11 +58,11 @@ Bewusst **ohne** `[ -f … ] &&` davor: fehlt die Datei, steht «unklar», nicht
 
 ## Tests (gemessen 07.12.2026)
 
-- `--selbsttest`: **64 Prüfungen, Exit 0.** Fälle (a) leer/Leerraum/None (kein Netzzugriff), (b) 503/204/301/404/500, Ausnahme im Netz, Fehlergrund mit Köder-Thema/Zeilenumbruch/200 Zeichen, (b→c) erster Versuch scheitert,
+- `--selbsttest`: **69 Prüfungen, Exit 0.** Fälle (a) leer/Leerraum/None (kein Netzzugriff), (b) 503/204/301/404/500, Ausnahme im Netz, Fehlergrund mit Köder-Thema/Zeilenumbruch/200 Zeichen, (b→c) erster Versuch scheitert,
   (c) Ledger: gleicher Tag, 3 Tage, 1 Tag, leer, fehlt, kaputte Zeilen, Ordner statt Datei, nur Zukunft, gültig + Zukunft, +5 min (Uhrenabweichung), Sekunden, Thema als Schlüssel, Binärmüll, Umgebungsvariable, Standardpfad = Pfad des Schreibers;
   Echtweg gegen gefälschtes `urlopen` (genau 1 Anfrage, GET, ohne Body, `https://ntfy.sh/`, Timeout 10, Thema nicht in der Anfrage), `senden()` nie aufgerufen, Ledger nach allen Läufen unverändert,
   **Köder-Thema steht in keiner Ausgabe** (mehr als 20 Läufe), Prozess-Test gegen toten Proxy (offline) mit Köder im Umgebungsthema, erfundener Schalter → Exit 2, Inventar-Scanner mit Köder-Quelle.
-- `--mutation`: **30/30 Mutanten erkannt, unmutierte Kopie an anderem Pfad 64/64 grün.** Mutanten: Themenprüfung entfernt, Thema in der ok-Zeile, Erreichbarkeitsprüfung entfernt, Datumsvorzeichen, Exit-Code, zweizeilige Ausgabe, 1 statt 2 Versuche,
+- `--mutation`: **43/43 Mutanten erkannt, unmutierte Kopie an anderem Pfad 69/69 grün.** Mutanten: Themenprüfung entfernt, Thema in der ok-Zeile, Erreichbarkeitsprüfung entfernt, Datumsvorzeichen, Exit-Code, zweizeilige Ausgabe, 1 statt 2 Versuche,
   Timeout 60 s, Zukunft nicht ignoriert, Toleranz 0, keine Pause, Grund nicht bereinigt, Thema in `bereinigt()` nicht entfernt, Umbrüche/Länge nicht bereinigt, ältestes statt neuestes Datum, `max(0, …)` weg, POST statt GET, `senden()` aufgerufen,
   Themenquelle fest verdrahtet, schreibt ins Ledger, Netz-/Themen-Ausnahme nicht abgefangen, Fehlertext statt Klassenname (zwei Stellen), fremde Argumente nicht abgelehnt, falsches Standard-Ledger, Inventar-Scanner (Personen-Erkennung aus, `bp.senden`/`_push` nicht gezählt).
   Jeder Anker steht im Produktivteil **genau einmal** (sonst bricht die Probe ab: fail-closed).
@@ -72,6 +72,15 @@ Bewusst **ohne** `[ -f … ] &&` davor: fehlt die Datei, steht «unklar», nicht
 
 ## Rückweg
 
-1. Die beiden Zeilen «PUSH-KANAL» (Kommentar + `PK_ZEILE=…`) in `automation/engine_keepalive.sh` löschen (vor dem Commit genügt `git checkout -- automation/engine_keepalive.sh`, falls dort sonst nichts Neues steht).
+1. Die beiden Zeilen «PUSH-KANAL» (Kommentar + `PK_ZEILE=…`) in `automation/engine_keepalive.sh` löschen (seit dem Commit «Workflow-Zwischenstand: Push-Kanal-Wächter …» steht der Block im Repo: `sed -i '768,769d' automation/engine_keepalive.sh`, danach `bash -n` und die Zeilennummern vorher mit `grep -n PUSH-KANAL` prüfen).
 2. `automation/push_kanal_wache.py` entfernen (Dateien dieses Auftrags: diese Notiz und `dropship/PUSH-TEXTE-INVENTAR-0712.md` dürfen bleiben).
 3. Nichts im Shop, in Klaviyo, in ntfy oder im Thema wurde verändert; es gibt nichts zurückzusetzen.
+
+## Härtung 07.12.2026 (zweite unabhängige Prüfung `dropship/kunden-0712/pruefung2_push-kanal-waechter.md`: «Mangel», alle vier mittleren Punkte behoben)
+
+- **Zahlen der Notiz** auf den gemessenen Stand: `--selbsttest` 69 Prüfungen, `--mutation` 43 von 43 (die unmutierte Kopie 69/69 grün).
+- **Leere Prüfung behoben:** die Umgebungsvariable `PUSH_KANAL_LEDGER` zeigt im Test auf eine ANDERE Datei (`ok.txt`, Eintrag 07.12.) als der Standardpfad (`sekunden.txt`, 06.12.); ignorierte der Wächter die Variable, schlüge der Test jetzt an.
+- **Weichen von `main()` geprüft:** mit Attrappen für `selbsttest`/`mutation`/`inventar` (kein Prozess): jeder Schalter ruft genau seine Funktion, `--inventar` ist ein bekannter Schalter, `main([])` ruft keine der drei; dazu fünf neue Mutanten (`--selbsttest`/`--inventar` liefern Exit 0 ohne Arbeit, beide Weichen invertiert, `--inventar` nicht in `BEKANNT`).
+- **Rekursionssperre (Klasse des Zwischenfalls):** `selbsttest()` und `mutation()` lehnen mit Exit 2 ab, wenn `PUSH_KANAL_TESTEBENE` gesetzt ist; die Kinder der Prozess-Tests bekommen sie mit und laufen in eigener Prozessgruppe (`_prozess`: `start_new_session`, bei Zeitüberschreitung `os.killpg`); während aller Prüfungen sind `selbsttest`/`mutation` durch eine Sperre ersetzt, sodass eine invertierte Weiche als Ausnahme scheitert, nicht als Prozesskette.
+- **Offen (niedrig):** keine Altersschwelle (ein «ok» erscheint auch bei «vor 44 Tagen»; sinnvoll erst mit einer belastbaren Tagesreihe `tagesbericht-…`, dann ⚠️ ab 3 Tagen). Vorbestehend und nicht angefasst (Geldpfad): ein Klartext-Standardwert `FALLBACK_TEL` in `automation/cj_order_engine.py` — gehört zur Karte «Mobilnummer in Rechtstexten», Standard: Wert in eine Umgebungsvariable verlegen.
+

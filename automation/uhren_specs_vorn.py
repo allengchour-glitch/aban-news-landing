@@ -30,7 +30,7 @@ PLAUSIBILITÄT (Härtung 07.12.2026, Prüfbericht Mangel 2): eine Messung mit 0 
 «gesamt» ist unklar, nie «0 Uhren ohne Block = Ziel erreicht». `--fortschritt` druckt dann «⚠️ TEMPO: Messung unplausibel (n aktive Uhren, zuletzt g) — nichts geschrieben», schreibt
 NICHTS in den Verlauf und endet mit Exit 1 (der Aufseher meldet ⚠️). Hält der Einbruch an (echtes Massen-Entwerfen), bleibt die Sperre, bis die Verlaufsdatei von Hand bereinigt ist.
 """
-import ast, contextlib, datetime, hashlib, io, json, math, os, re, subprocess, sys, tempfile, time
+import ast, contextlib, datetime, hashlib, io, json, math, os, re, signal, subprocess, sys, tempfile, time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
@@ -731,14 +731,17 @@ def selbsttest():
         lade_uhren (liefert `uhren`), lade_signale/lade_bestellt (werfen: --fortschritt darf sie nicht laden), VORN, LEDGER, VERLAUF (Köderpfad: schriebe main trotz Umlenkung in die Standarddatei,
         läge die Zeile dort), time.gmtime und die zwei Umgebungsvariablen ersetzt und danach IMMER zurückgesetzt. → (Rückgabe von main, Ausgabezeilen)."""
         g = globals()
-        namen = ("lade_uhren", "lade_signale", "lade_bestellt", "VORN", "LEDGER", "VERLAUF")
+        namen = ("lade_uhren", "lade_signale", "lade_bestellt", "selbsttest", "mutation", "VORN", "LEDGER", "VERLAUF")
         schalter = ("UHREN_VERLAUF_DATEI", "VERLAUF_SCHREIBEN")
         alt_g, alt_env, alt_gm, puffer = {k: g[k] for k in namen}, {k: os.environ.get(k) for k in schalter}, time.gmtime, io.StringIO()
 
         def verboten(*_a, **_k):
             raise AssertionError("--fortschritt darf weder Signale noch Bestellungen laden")
+
+        def rekursion(*_a, **_k):   # Zwischenfall 07.12.2026: eine Weiche in main(), die --fortschritt in selbsttest()/mutation() lenkt, startete über die Mutationsprobe endlos neue Prozesse
+            raise AssertionError("--fortschritt darf weder selbsttest() noch mutation() starten (Selbst-Rekursion: so entstanden am 07.12.2026 ~1400 Prozesse)")
         try:
-            g.update(lade_uhren=lambda: uhren, lade_signale=verboten, lade_bestellt=verboten, VORN=vorn_p, LEDGER=led_p, VERLAUF=koeder_p)
+            g.update(lade_uhren=lambda: uhren, lade_signale=verboten, lade_bestellt=verboten, selbsttest=rekursion, mutation=rekursion, VORN=vorn_p, LEDGER=led_p, VERLAUF=koeder_p)
             for k in schalter:
                 os.environ.pop(k, None)
             os.environ.update(umg)
@@ -756,7 +759,7 @@ def selbsttest():
                 else:
                     os.environ[k] = v
         return rc, puffer.getvalue().splitlines()
-    orig = (lade_uhren, lade_signale, lade_bestellt, VORN, LEDGER, VERLAUF, time.gmtime, os.environ.get("UHREN_VERLAUF_DATEI"), os.environ.get("VERLAUF_SCHREIBEN"))
+    orig = (lade_uhren, lade_signale, lade_bestellt, selbsttest, mutation, VORN, LEDGER, VERLAUF, time.gmtime, os.environ.get("UHREN_VERLAUF_DATEI"), os.environ.get("VERLAUF_SCHREIBEN"))
     with tempfile.TemporaryDirectory() as td:
         vorn, led, probe = (os.path.join(td, n) for n in ("vorn.txt", "led.txt", "probe.tsv"))
         koeder = os.path.join(td, "koeder", "echt.tsv")   # steht für die Standarddatei VERLAUF — wird nie angelegt, wenn main die Umlenkung beachtet
@@ -780,8 +783,25 @@ def selbsttest():
         rc, z = main_offline(["--fortschritt"], [], {"UHREN_VERLAUF_DATEI": probe, "VERLAUF_SCHREIBEN": "1"}, vorn, led, koeder)
         ok(rc == 1 and z[-1] == "⚠️ TEMPO: Messung unplausibel (0 aktive Uhren, zuletzt 8) — nichts geschrieben" and open(probe, "rb").read() == vor_p and not os.path.exists(koeder),
            "Köder uhren=[] durch main() hindurch: Exit 1, letzte Zeile «⚠️ TEMPO: Messung unplausibel (0 aktive Uhren, zuletzt 8) — nichts geschrieben», Verlauf bitgleich")
-    ok((lade_uhren, lade_signale, lade_bestellt, VORN, LEDGER, VERLAUF, time.gmtime, os.environ.get("UHREN_VERLAUF_DATEI"), os.environ.get("VERLAUF_SCHREIBEN")) == orig,
+        # Prüfung 2 (07.12., Mangel 5): die Aufrufstelle von `heute` in lauf_fortschritt — ein Eintrag aus der Zukunft (Uhrenfehler) darf die Plausibilitätsschwelle nicht bestimmen
+        probe2 = os.path.join(td, "probe2.tsv")
+        P2 = VK + "\n2026-11-30\t12\t11\t1\t\t\n2026-12-20\t5000\t4000\t1000\t\t\n"
+        open(probe2, "w", encoding="utf-8").write(P2)
+        z2, rc2 = lauf_fortschritt(UB, vorn, led, probe2, "2026-12-01", True)
+        ok(rc2 == 0 and z2[-1].startswith("Verlauf: Zeile für 2026-12-01 geschrieben") and not any(x.startswith(TEMPO_WARN) for x in z2) and open(probe2, encoding="utf-8").read() == VK + "\n2026-11-30\t12\t11\t1\t\t\n2026-12-01\t8\t5\t3\t1\t2\n2026-12-20\t5000\t4000\t1000\t\t\n",
+           "lauf_fortschritt: ein Zukunftseintrag (20.12., gesamt 5000) im Verlauf verschiebt die Plausibilitätsschwelle nicht — 8 Uhren gegen den Vorwert 12 vom 30.11. rechnen und schreiben")
+    ok((lade_uhren, lade_signale, lade_bestellt, selbsttest, mutation, VORN, LEDGER, VERLAUF, time.gmtime, os.environ.get("UHREN_VERLAUF_DATEI"), os.environ.get("VERLAUF_SCHREIBEN")) == orig,
        "der main()-Probelauf hat alles zurückgesetzt (Funktionen, Pfade, Uhr, Umgebungsvariablen)")
+    # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation() — fehlte die Sperre, startete genau dieser Test die Kette
+    q = open(os.path.abspath(__file__), encoding="utf-8").read()
+    fm = next(n for n in ast.parse(q).body if isinstance(n, ast.FunctionDef) and n.name == "mutation")
+    erste = [n for n in fm.body if not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))][0]   # die erste Anweisung nach dem Docstring
+    segm = ast.get_source_segment(q, fm)
+    ok(isinstance(erste, ast.If) and "UHREN_MUTATION_EBENE" in ast.dump(erste.test) and any(isinstance(b, ast.Return) and isinstance(b.value, ast.Constant) and b.value.value == 2 for b in erste.body)
+       and segm.index("UHREN_MUTATION_EBENE") < segm.index("subprocess.Popen"),
+       "mutation() beginnt mit der Rekursionssperre (UHREN_MUTATION_EBENE gesetzt → Exit 2), bevor ein Prozess gestartet wird")
+    ok('UHREN_MUTATION_EBENE="1"' in segm and "start_new_session=True" in segm and "os.killpg" in segm,
+       "mutation() gibt den Kindern die Sperre mit und startet sie in eigener Prozessgruppe, die bei Zeitüberschreitung stirbt")
     real_nachher = hashlib.sha256(open(VERLAUF, "rb").read()).hexdigest() if os.path.exists(VERLAUF) else None
     ok(real_vorher == real_nachher, "der Selbsttest hat die echte Verlaufsdatei nicht berührt")
     print(f"uhren_specs_vorn selbsttest: {'ALLES OK' if not fehler else str(len(fehler)) + ' FEHLER'}")
@@ -845,6 +865,9 @@ MUTATIONEN = [
     ("Zeilen: die Tempo-Zeile fehlt", 'zeilen.append(tempo_zeile(tempo(verlauf_lesen(verlauf_datei), n, zz["ohne"], heute)))', "pass"),
     # ---- Verdrahtung in main() (Härtung 07.12.2026): das vierte Feld nennt die Funktion, in der das Muster liegen MUSS — die Probe bricht ab, wenn es woanders (z. B. im Test-Text) läge.
     #      Bis dahin ersetzten die zwei ersten Mutanten die erste Fundstelle der DATEI und trafen den erwarteten Text im Selbsttest, nicht main().
+    ("Weiche: --fortschritt landet in mutation() (Selbst-Rekursion, Zwischenfall 07.12.2026)", '    if "--mutation" in a:\n        return mutation()', '    if "--mutation" not in a:\n        return mutation()', "main"),
+    ("Weiche: --fortschritt landet in selbsttest() (Selbst-Rekursion)", '    if "--selbsttest" in a:\n        return selbsttest()', '    if "--selbsttest" not in a:\n        return selbsttest()', "main"),
+    ("Plausibilität: «heute» fehlt an der Aufrufstelle (ein Zukunftseintrag bestimmt die Schwelle)", "messung_plausibel(verlauf_lesen(verlauf_datei), n, heute)", 'messung_plausibel(verlauf_lesen(verlauf_datei), n, "2999-01-01")', "lauf_fortschritt"),
     ("Verdrahtung: main schreibt immer", "time.gmtime()), schreiben_erlaubt())", "time.gmtime()), True)", "main"),
     ("Verdrahtung: main ignoriert die Pfad-Umlenkung", "lauf_fortschritt(uhren, VORN, LEDGER, verlauf_pfad(),", "lauf_fortschritt(uhren, VORN, LEDGER, VERLAUF,", "main"),
     ("Verdrahtung: main nimmt die lokale statt der UTC-Uhr", 'time.strftime("%Y-%m-%d", time.gmtime()), schreiben_erlaubt())', 'time.strftime("%Y-%m-%d", time.localtime()), schreiben_erlaubt())', "main"),
@@ -906,6 +929,9 @@ def mutation():
     """Mutationsprobe des Selbsttests. Jedes Muster muss genau 1× im PROGRAMMCODE stehen (nicht in selbsttest(), mutation(), MUTATIONEN) und wird genau dort ersetzt; die Ausgabe nennt Zeile und
     Funktion. Nennt ein Mutant im vierten Feld eine Ziel-Funktion, muss das Muster vollständig in ihr liegen (sonst ist der Mutant ungültig, nicht «erkannt»).
     Die UNMUTIERTE Kopie an einem anderen Pfad muss den Selbsttest bestehen, sonst zählt kein «erkannt»."""
+    if os.environ.get("UHREN_MUTATION_EBENE"):   # Zwischenfall 07.12.2026: eine Mutationsprobe startet NIE eine Mutationsprobe (die Kette wuchs ohne Ende, ~1400 Prozesse in 6 Minuten)
+        print("MUTATIONSPROBE ABGELEHNT: verschachtelter Aufruf (UHREN_MUTATION_EBENE ist gesetzt) — nichts gestartet")
+        return 2
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
     if "\r" in quelle:
         print("MUTATIONSPROBE ROT: der Quelltext enthält CR-Zeilenenden — die Zeilen- und Bereichsrechnung wäre verschoben, kein Mutant wird gezählt")
@@ -914,13 +940,18 @@ def mutation():
     erkannt, ueber = 0, []
 
     def selbsttest_von(pfad, env):
+        # eigene Prozessgruppe: bei Zeitüberschreitung stirbt die ganze Gruppe, nicht nur das direkte Kind (subprocess.run(timeout=…) liess Enkel als Waisen stehen)
+        p = subprocess.Popen([sys.executable, "-I", pfad, "--selbsttest"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, start_new_session=True)
         try:
-            return subprocess.run([sys.executable, "-I", pfad, "--selbsttest"], capture_output=True, text=True, env=env, timeout=180).returncode
+            return p.wait(timeout=180)
         except subprocess.TimeoutExpired:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
             return 124   # ein Mutant, der den Selbsttest hängen lässt, ist ebenfalls entdeckt
 
     with tempfile.TemporaryDirectory() as td:
-        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"))   # selbst ein Mutant erreicht die echte Verlaufsdatei nicht
+        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"), UHREN_MUTATION_EBENE="1")   # selbst ein Mutant erreicht die echte Verlaufsdatei nicht; die Kinder dürfen keine Mutationsprobe starten
         env.pop("VERLAUF_SCHREIBEN", None)
         os.makedirs(os.path.join(td, "kontrolle"))
         kontrolle = os.path.join(td, "kontrolle", "uhren_specs_vorn.py")   # die UNMUTIERTE Kopie an einem anderen Pfad: besteht sie nicht, zählt kein «erkannt»

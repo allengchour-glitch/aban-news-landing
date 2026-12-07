@@ -26,6 +26,7 @@ Auswertungsarten (Spalte «art»):
 """
 import os
 import re
+import signal
 import subprocess
 import sys
 
@@ -287,6 +288,17 @@ def selbsttest():
     for name, cmd, art, modus in PRUEFUNGEN:
         gleich(f"{name}: Lesemodus «{modus}» im Befehl", any(modus in teil for teil in cmd), True)
         gleich(f"{name}: Werkzeug vorhanden ({cmd[1]})", os.path.exists(os.path.join(REPO, cmd[1])), True)
+    # Rekursionssperre (Zwischenfall 07.12.2026): statisch geprüft, NICHT durch einen Aufruf von mutation()
+    import ast
+    q = open(os.path.abspath(__file__), encoding="utf-8").read()
+    fm = next(n for n in ast.parse(q).body if isinstance(n, ast.FunctionDef) and n.name == "mutation")
+    erste = [n for n in fm.body if not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))][0]
+    segm = ast.get_source_segment(q, fm)
+    gleich("mutation() beginnt mit der Rekursionssperre (TAEGLICH_MUTATION_EBENE gesetzt → Exit 2), bevor ein Prozess startet",
+           (isinstance(erste, ast.If) and "TAEGLICH_MUTATION_EBENE" in ast.dump(erste.test) and any(isinstance(b, ast.Return) and isinstance(b.value, ast.Constant) and b.value.value == 2 for b in erste.body)
+            and segm.index("TAEGLICH_MUTATION_EBENE") < segm.index("subprocess.Popen")), True)
+    gleich("mutation() gibt den Kindern die Sperre mit und startet sie in eigener Prozessgruppe, die bei Zeitüberschreitung stirbt",
+           ('TAEGLICH_MUTATION_EBENE="1"' in segm and "start_new_session=True" in segm and "os.killpg" in segm), True)
     if fehler:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(fehler))
         return 1
@@ -346,6 +358,9 @@ def mutation():
     """Mutationsprobe: jede Schutzbedingung der Uhren-Tempo-Auswertung und von lauf() wird in einer KOPIE an einem anderen Pfad gebrochen; der Selbsttest der Kopie muss fallen.
     Jedes Muster muss genau 1× im PROGRAMMCODE stehen und wird genau dort ersetzt (Härtung 07.12.2026: bisher wurde die erste Fundstelle der ganzen Datei ersetzt, auch im Test-Text); die Ausgabe nennt
     Zeile und Funktion, ein Ziel-Feld prüft sie. Die unmutierte Kopie (ebenfalls anderer Pfad, REPO auf das echte Repo gesetzt) muss den Selbsttest bestehen — sonst zählt kein «erkannt». Kein Netz, schreibt nichts im Repo."""
+    if os.environ.get("TAEGLICH_MUTATION_EBENE"):   # Zwischenfall 07.12.2026: eine Mutationsprobe startet NIE eine Mutationsprobe
+        print("MUTATIONSPROBE ABGELEHNT: verschachtelter Aufruf (TAEGLICH_MUTATION_EBENE ist gesetzt) — nichts gestartet")
+        return 2
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
     if sum(1 for z in quelle.splitlines() if z == REPO_ZEILE) != 1:
         print("MUTATIONSPROBE ROT: die Zeile «REPO = …» steht nicht genau 1× als eigene Zeile — die Kopie fände das Repo nicht")
@@ -359,13 +374,20 @@ def mutation():
     erkannt, ueber = 0, []
 
     def selbsttest_von(pfad, env):
+        # eigene Prozessgruppe: bei Zeitüberschreitung stirbt die ganze Gruppe, nicht nur das direkte Kind
+        p = subprocess.Popen([sys.executable, "-I", pfad, "--selbsttest"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, start_new_session=True)
         try:
-            return subprocess.run([sys.executable, "-I", pfad, "--selbsttest"], capture_output=True, text=True, env=env, timeout=180).returncode
+            return p.wait(timeout=180)
         except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+            p.wait()
             return 124
 
     with tempfile.TemporaryDirectory() as td:
-        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"))
+        env = dict(os.environ, UHREN_VERLAUF_DATEI=os.path.join(td, "verlauf_probe.tsv"), TAEGLICH_MUTATION_EBENE="1")
         env.pop("VERLAUF_SCHREIBEN", None)
         os.makedirs(os.path.join(td, "kontrolle"))
         kontrolle = os.path.join(td, "kontrolle", "taegliche_pruefungen.py")
