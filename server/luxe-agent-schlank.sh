@@ -58,7 +58,13 @@ git -C "$APP_DIR" sparse-checkout set --cone server auftraege automation/browser
 git -C "$APP_DIR" checkout --quiet "$BRANCH"
 chmod 700 "$APP_DIR"
 if [ -d /opt/luxe-agent/node_modules.keep ]; then mv /opt/luxe-agent/node_modules.keep "$APP_DIR/node_modules"
-else (cd "$APP_DIR" && PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npm install --no-save playwright@1 >/dev/null 2>&1); fi
+else
+  # 07.12.2026: ohne node_modules (Klon fehlte) holt «playwright@1» die NEUESTE 1.x — deren Chromium-Stand kann vom vorhandenen
+  # (/opt/pw-browsers/chromium-12xx) abweichen. Darum danach den passenden Browser nachladen (nur Download, keine System-Pakete).
+  (cd "$APP_DIR" && PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npm install --no-save playwright@1 >/dev/null 2>&1) \
+    && (cd "$APP_DIR" && PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npx --yes playwright install chromium 2>&1 | tail -2) \
+    || echo "⚠️ Playwright/Chromium nicht installiert — Aufträge mit Browser scheitern, der Puls geht trotzdem."
+fi
 du -sh "$APP_DIR/.git" "$APP_DIR" 2>/dev/null
 
 log "4) Starter auf flachen Abruf umstellen"

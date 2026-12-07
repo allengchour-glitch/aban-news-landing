@@ -45,6 +45,10 @@ exec 9>/run/luxe-wiederbeleben.lock; flock -n 9 || { echo "läuft schon (anderer
 DRY="${DRY:-0}"
 RAW=https://raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1
 UNITS="luxe-agent luxe-waechter abannews-deploy"
+# Betreiber 07.12.2026 («Agent ja, Wächter nein»): der Wächter würde die knappen CJ-Tagespunkte doppelt verbrauchen. Er bleibt
+# AUS, auch wenn dieses Skript wiederholt läuft (früher musste man ihn nach jedem Lauf von Hand abschalten). Bewusst an: WAECHTER=1.
+WAECHTER="${WAECHTER:-0}"
+[ "$WAECHTER" = 1 ] || UNITS="luxe-agent abannews-deploy"
 log() { printf '\n\033[1;36m▶ %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33m⚠️  %s\033[0m\n' "$*"; }
 run() { if [ "$DRY" = 1 ]; then echo "[DRY] $*"; else "$@" </dev/null; fi; }
@@ -168,9 +172,16 @@ if [ -d "$APP/.git" ]; then
   if ! git -C "$APP" status --porcelain >/dev/null 2>&1 || [ "$SPACE_ERR" = 1 ]; then
     warn "Agent-Klon beschädigt oder Platte war voll — schlank neu aufsetzen (luxe-agent-schlank.sh)"
     if [ "$DRY" = 1 ]; then echo "[DRY] curl -fsSL $RAW/server/luxe-agent-schlank.sh | bash"
-    else curl -fsSL "$RAW/server/luxe-agent-schlank.sh" -o "$TMPD/luxe-agent-schlank.sh" && timeout 1800 bash "$TMPD/luxe-agent-schlank.sh" </dev/null || warn "luxe-agent-schlank.sh endete mit Fehler"; fi
+    else curl -fsSL "$RAW/server/luxe-agent-schlank.sh?z=$(date +%s)" -o "$TMPD/luxe-agent-schlank.sh" && timeout 1800 bash "$TMPD/luxe-agent-schlank.sh" </dev/null || warn "luxe-agent-schlank.sh endete mit Fehler"; fi
   else echo "Agent-Klon in Ordnung."; fi
-else echo "(kein Agent-Klon unter $APP — Einrichtung: server/luxe-agent-setup.sh)"; fi
+else
+  # 07.12.2026: der Bot war seit 03.11. still, weil der Klon FEHLTE (luxe-auftrag: «cd: /opt/luxe-agent/repo: No such file»).
+  # Früher stand hier nur ein Hinweis auf luxe-agent-setup.sh (voller Klon, >5 GB Historie = die Platte voll); jetzt wird er
+  # gleich schlank (depth 1, sparse) angelegt — der Betreiber muss nur dieses Skript erneut starten.
+  warn "kein Agent-Klon unter $APP — schlank neu anlegen (luxe-agent-schlank.sh)"
+  if [ "$DRY" = 1 ]; then echo "[DRY] curl -fsSL $RAW/server/luxe-agent-schlank.sh | bash"
+  else curl -fsSL "$RAW/server/luxe-agent-schlank.sh?z=$(date +%s)" -o "$TMPD/luxe-agent-schlank.sh" && timeout 1800 bash "$TMPD/luxe-agent-schlank.sh" </dev/null || warn "luxe-agent-schlank.sh endete mit Fehler"; fi
+fi
 
 log "4) Wiederbeleben"
 if have_sd; then
@@ -182,7 +193,13 @@ if have_sd; then
       run systemctl restart "$u.timer" || true
     else echo "(Einheit $u.timer gibt es auf diesem Server nicht)"; fi
   done
-  for u in luxe-agent luxe-waechter; do systemctl cat "$u.service" >/dev/null 2>&1 && run systemctl start --no-block "$u.service"; done
+  if [ "$WAECHTER" != 1 ] && systemctl cat luxe-waechter.timer >/dev/null 2>&1; then
+    run systemctl reset-failed luxe-waechter.service luxe-waechter.timer 2>/dev/null || true
+    run systemctl disable --now luxe-waechter.timer >/dev/null 2>&1 || true
+    echo "Wächter-Timer bleibt AUS (Betreiber-Entscheid 07.12.; bewusst an: WAECHTER=1)"
+  fi
+  STARTE="luxe-agent"; [ "$WAECHTER" = 1 ] && STARTE="luxe-agent luxe-waechter"
+  for u in $STARTE; do systemctl cat "$u.service" >/dev/null 2>&1 && run systemctl start --no-block "$u.service"; done
   if [ "$DRY" != 1 ]; then
     echo "warte bis zu 150 s auf einen ersten Lauf …"
     for _ in $(seq 1 30); do
@@ -213,8 +230,8 @@ fi
 log "Ergebnis"
 echo "Platte «/»: ${VOR:-?} % → $(pcent) %"
 if have_sd; then
-  if systemctl is-active --quiet luxe-agent.timer && systemctl is-active --quiet luxe-waechter.timer; then
-    echo "✅ Timer des Agenten und des Wächters laufen. In ~10 Minuten sollte im Repo ein Commit «Bot-Puls» (luxe-agent) erscheinen."
+  if systemctl is-active --quiet luxe-agent.timer && { [ "$WAECHTER" != 1 ] || systemctl is-active --quiet luxe-waechter.timer; }; then
+    echo "✅ Timer des Agenten läuft (Wächter bewusst aus). In ~10 Minuten sollte im Repo ein Commit «Bot-Puls» (luxe-agent) erscheinen."
     echo "   Bleibt er aus: journalctl -u luxe-agent.service -n 50 --no-pager  — und die letzten Zeilen schicken."
   else
     warn "Mindestens ein Timer läuft nicht — die Zeilen unter «Stand» und «Bericht» schicken."
