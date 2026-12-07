@@ -1,52 +1,84 @@
 {
- "stand": "2026-12-06T17:41Z",
- "gescannt": 58245,
- "seiten": 233,
+ "stand": "2026-12-07T13:47Z",
+ "gescannt": 58935,
+ "seiten": 236,
  "vollstaendig": true,
- "blocker": 7,
+ "blocker": 33,
  "klassen": {
+  "Image processing or experiencing delays": 24,
+  "Restricted adult content": 3,
   "Promotional overlay on image": 2,
-  "Image processing or experiencing delays": 2,
-  "Restricted adult content": 1,
   "Adult-oriented content": 1,
-  "Item pending processing": 1
+  "Item pending processing": 1,
+  "Unable to show image": 1,
+  "Image not processed": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 4819,
+ "anzeigen_meldungen": 5329,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
    "rucksack-manner-56-75l-mit-anti-diebstahl-und-600300"
   ],
   "Image processing or experiencing delays": [
+   "augenbrauen-stempel-kit-wasserfest-naturlich-546ee8",
+   "lauflern-socken-mit-grip-288576",
+   "retro-tang-hemd-im-chinesischen-stil-616000",
+   "herren-weste-mit-drachen-skala-muster-609600",
+   "zweiteiler-ruschen-top-langer-rock-622800",
    "silberne-hochzeitsmandeln-fga26417",
-   "gestreiftes-kurzarm-shirt-aus-polyester-616000"
+   "thermohose-mit-knieschutz-618600",
+   "herren-lumberjack-hosen-605700",
+   "koreanische-campus-laufschuhe-e17e6f",
+   "warme-wasserdichte-high-top-winterschuhe-fur-d-825024",
+   "lederjacke-im-korean-style-fur-herren-636600",
+   "herren-sneaker-korean-style-atmungsaktiv-961984",
+   "leinenhemd-fur-herren-im-chinesischen-stil-624000",
+   "wasserdichte-warm-gefutterte-sneaker-611900",
+   "winter-sneaker-fur-herren-warm-gefuttert-602700",
+   "herzring-mit-moissanit-und-zirkonia-621500",
+   "elastisches-seidenhemd-fur-herren-langarmlig-619500",
+   "schmaler-damengurt-aus-echthaut-mit-herz-glitz-611000",
+   "schwarzes-lederarmband-mit-wolf-design-602800",
+   "gummischlauch-mit-zink-alloy-duse-362e71",
+   "outdoor-mountaineering-rucksack-50l-fur-manner-f6915f",
+   "canvas-rucksack-retro-trend-college-style-273280",
+   "kurze-kapuzenjacke-mit-fellkragen-626300",
+   "gefutterte-jacke-mit-farbblocken-639300"
   ],
   "Restricted adult content": [
-   "bauch-und-busen-shaper-294336"
+   "bauch-und-busen-shaper-294336",
+   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
+   "massageol-fur-intimpflege-44-6-g-865216"
   ],
   "Adult-oriented content": [
    "porenreiniger-mit-vakuum-saugfunktion-5236f9"
   ],
   "Item pending processing": [
    "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
+  ],
+  "Unable to show image": [
+   "ps4-pro-aufkleber-fur-die-konsole-331520"
+  ],
+  "Image not processed": [
+   "armband-mit-kristall-und-perle-925760"
   ]
  },
  "andere_apps": {
   "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 2
  },
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 753,
+  "Missing shipping info in some countries [LI]": 739,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 71,
-  "Personalized advertising: legal restrictions": 9,
-  "Personalized advertising: Identity and belief": 3,
-  "Personalized advertising: Sexual interests": 1
+  "Personalized advertising: personal hardships": 76,
+  "Personalized advertising: legal restrictions": 16,
+  "Personalized advertising: Sexual interests": 3,
+  "Personalized advertising: Identity and belief": 3
  },
  "ziel_leer": {
-  "Restricted adult content": 1,
+  "Restricted adult content": 3,
   "Adult-oriented content": 1
  },
  "lieferlaender": [
@@ -123,23 +155,37 @@
    "smartwatch-mit-herzfrequenz-messung-612900",
    "u-form-schwangerschaftsschlafkissen-e880a0",
    "multifunktionales-schwangerschaftskissen-aus-r-999552",
+   "stillkissen-u-form-56x65-cm-964288",
    "schwangerschafts-kissen-fur-die-taille-809884",
    "u-form-mutze-fur-schwangere-70x130-cm-353728",
-   "u-formiges-schwangerschaftskissen-taillenstutz-204416"
-  ],
-  "Personalized advertising: Sexual interests": [
-   "bauch-und-busen-shaper-294336"
+   "schwangerschaftskissen-in-schmetterlingsform-b89a59",
+   "u-formiges-schwangerschaftskissen-taillenstutz-204416",
+   "massageol-fur-intimpflege-44-6-g-865216",
+   "elektrisches-microneedling-gerat-fur-die-hautp-649536",
+   "seitliches-schwangerschaftskissen-mit-blattmus-135232"
   ],
   "Personalized advertising: legal restrictions": [
+   "thermohose-mit-knieschutz-618600",
+   "lederjacke-im-korean-style-fur-herren-636600",
    "kuhlrucksack-fur-wein-und-bier-16l-175104",
+   "leinenhemd-fur-herren-im-chinesischen-stil-624000",
    "ultraleichter-wasserdichter-faltrucksack-0ae55d",
    "hopfenfilter-aus-edelstahl-9f9627",
    "alkoholmeter-set-fur-selbstgebranntes-002496",
    "kaffeemuhlen-reinigungsburste-aus-aluminiumleg-634500",
    "edelstahl-ruhrspaten-fur-maische-und-wurze-168000",
    "rotierender-kristall-glas-wein-entkorker-1000-607700",
+   "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
-   "kosmetiktasche-mit-verstellbaren-fachern-744512"
+   "kosmetiktasche-mit-verstellbaren-fachern-744512",
+   "paillettenabendkleid-lang-fur-damen-455232",
+   "champagner-color-abendkleid-794624",
+   "handkurbel-kaffeemuhle-fur-zuhause-672700"
+  ],
+  "Personalized advertising: Sexual interests": [
+   "bauch-und-busen-shaper-294336",
+   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
+   "massageol-fur-intimpflege-44-6-g-865216"
   ],
   "Personalized advertising: Identity and belief": [
    "sakyamuni-buddha-statue-dekoration-b981c3",
@@ -148,7 +194,7 @@
   ]
  },
  "wartet": {
-  "Image under review": 26,
+  "Image under review": 30,
   "Title under review": 2
  },
  "handles_wartet": {
@@ -166,6 +212,7 @@
    "externes-usb-3-0-dvd-laufwerk-929152",
    "holzkorb-fur-fruchte-und-gemuse-609800",
    "catnip-ball-beissfestes-katzenspielzeug-202880",
+   "bluetooth-wireless-game-controller-823936",
    "lederrucksack-crazy-horse-im-retro-stil-959488",
    "seiden-kissenbezug-doppelseitig-600400",
    "elektrischer-rasierer-264576",
@@ -178,7 +225,10 @@
    "rucksack-fur-15-laptop-canvas-farben-kaffee-sc-1478b5",
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
    "retro-led-lampe-mit-usb-ladefunktion-004416",
-   "armbanduhr-480bb6"
+   "armbanduhr-480bb6",
+   "kleid-mit-perlenbesatz-und-chiffon-cape-armeln-629900",
+   "grosse-leder-handtasche-mit-rfid-schutz-416960",
+   "messengerbag-im-ethno-stil-canvas-f384ef"
   ],
   "Title under review": [
    "sketch-marker-set-mit-80-farben-feine-pinselsp-109568",
@@ -186,7 +236,7 @@
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 292
+  "Inappropriate image": 302
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -214,6 +264,7 @@
    "uv-schutz-gesichtsmaske-mit-ohrenschlaufen-606900",
    "unisex-wind-und-staubschutz-gesichtsmaske-401536",
    "vintage-sonnenbrille-mit-quadratischem-rahmen-634100",
+   "lolita-stirnband-mit-hexenhut-und-rosen-636900",
    "spitzen-neckholder-top-mit-integrierten-pads-632800",
    "strick-top-mit-eckigem-ausschnitt-und-volantsa-603500",
    "satin-camisole-mit-neckholder-622900",
@@ -223,6 +274,7 @@
    "v-ausschnitt-kirschen-print-pyjama-jumpsuit-609100",
    "eleganter-jumpsuit-mit-cut-outs-615900",
    "chic-halter-top-shorts-mit-spitze-630000",
+   "winter-leggings-mit-pfirsichpo-effekt-622400",
    "gestreifte-slimming-leggings-mit-kordelzug-610400",
    "atmungsaktive-kompressions-yogahose-mit-shapin-624900",
    "nachthemd-602300",
@@ -248,7 +300,6 @@
    "kleiner-outdoor-lufter-fur-camping-619400",
    "portabler-gaskocher-fur-outdoor-629800",
    "sportlicher-jumpsuit-mit-formeffekt-600200",
-   "taille-rucksack-set-627500",
    "leder-taille-bag-601700",
    "ultrasonische-portabler-zahnersatzreiniger-624400",
    "camping-rucksack-camouflage-639200",
@@ -270,6 +321,7 @@
    "gruselpuppe-50-cm-weiss-fga910036",
    "pluschtier-hute-fur-haustiere-634600",
    "kerzenhalter-aus-schmiedeeisen-im-retro-stil-603400",
+   "kuscheldecke-mit-halloween-print-611200",
    "handlicher-gasbrenner-fur-kuche-und-grill-618700",
    "wasserfarben-set-601600",
    "mahjong-spielset-aus-acryl-611400",
@@ -300,7 +352,6 @@
    "taktischer-outdoor-rucksack-wasserdicht-166144",
    "elektrischer-wein-dekanter-mit-sensor-172800",
    "bluetooth-gaming-pistole-fur-shooter-cfa637",
-   "canvas-rucksack-mit-totenkopf-print-068416",
    "led-teelichter-flackernd-batteriebetrieben-594688",
    "gamepad-tasten-fur-dein-smartphone-551ec7",
    "4-in-1-bauchtrainer-mit-rebound-funktion-620600",
@@ -360,6 +411,7 @@
    "leichte-outdoor-trainingsweste-608000",
    "bauchmuskel-stimulationsgurtel-684224",
    "massage-twisting-disk-fur-fitness-und-gewichts-253056",
+   "wasserdichte-warm-gefutterte-sneaker-611900",
    "tarnfarbener-20l-outdoor-rucksack-605500",
    "tpe-yogamatte-mit-haltungslinien-296448",
    "smartes-ems-muskelstimulationsgerat-fur-zuhaus-714240",
@@ -392,6 +444,7 @@
    "metall-wanddekoration-fur-wohnraume-659700",
    "multifunktions-entsaftermixer-618368",
    "auto-motor-start-und-innenreinigungspistole-635200",
+   "ghost-magic-book-nachtlicht-623900",
    "jack-o-lantern-licht-mit-projektion-609700",
    "nordische-minimallampen-design-fur-innen-und-a-636800",
    "glitzer-mesh-kleid-mit-grosser-schleife-629100",
@@ -467,7 +520,6 @@
    "pvc-neon-led-board-fur-kaffee-werbung-610600",
    "glas-nachtlicht-mit-led-sternlicht-617400",
    "verstellbare-nachttischlampe-aus-bambus-und-ho-607200",
-   "metallbasierte-aromatherapie-wachslampe-610600",
    "aroma-diffusor-fur-zuhause-0c5516",
    "avocado-mini-spruhbefeuchter-mit-nachtlicht-391296",
    "led-rotlicht-gesichtsmasken-gerat-fur-zu-hause-601600",
@@ -481,19 +533,27 @@
    "solarlicht-sensorleuchte-fur-aussenbereich-503872",
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
    "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
-   "led-beauty-maske-7-farb-lichtgerat-657472"
+   "aufladbarer-vibrierender-gesichts-massage-boar-1a5b4e",
+   "kinder-thermounterwasche-set-mit-kapuze-armell-750336",
+   "hundewinterpullover-warm-dick-331648",
+   "ps4-pro-aufkleber-fur-die-konsole-331520",
+   "3d-aufkleber-fur-heckscheibe-horror-perspektiv-6a5049",
+   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
+   "herren-cordhemd-mit-fleece-futter-621000",
+   "massageol-fur-intimpflege-44-6-g-865216",
+   "bedrucktes-freizeithemd-locker-geschnitten-626100"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 58245,
-  "leer": 52606,
-  "leer_prozent": 90.3,
-  "frisch_24h": 282,
-  "frisch_72h": 823,
-  "juengste": "2026-12-06T17:41:18Z"
+  "gescannt": 58935,
+  "leer": 52798,
+  "leer_prozent": 89.6,
+  "frisch_24h": 724,
+  "frisch_72h": 1217,
+  "juengste": "2026-12-07T13:47:19Z"
  },
- "dauer_s": 281,
- "wartet_summe": 28,
+ "dauer_s": 291,
+ "wartet_summe": 32,
  "wartet_ueber_tage": 14,
  "wartet_ueber": 0,
  "wartet_aeltestes": "2026-11-23"
