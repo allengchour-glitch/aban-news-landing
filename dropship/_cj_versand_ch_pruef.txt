@@ -15463,3 +15463,10 @@ plastik-mullbehalter-mit-babyverschluss-610200	2607170320211611200	16	41.75	ok	l
 holz-armbanduhr-bobo-bird-g19-637600	2607170329331638500	7	6.28	ok	landeseite
 sonnenschutzplane-617000	2607170145441618400	16	11.76	ok	landeseite
 sofa-kissen-625400	2607170141391626100	16	9.86	ok	landeseite
+weisser-pullover-614600	2606300904351615300	16	7.43	ok	landeseite
+patchwork-faux-sweater-607100	2606250216101607700	16	10.24	ok	landeseite
+farbblock-sweater-605000	2606250214101605700	16	10.55	ok	landeseite
+korean-style-cardigan-611700	2606250151391612300	16	9.29	ok	landeseite
+farbblock-strickcardigan-624800	2606241404111625400	16	10.55	ok	landeseite
+kabelmuster-pullover-630200	2606241247471630800	16	10.85	ok	landeseite
+sommerkleid-mit-halterneck-610500	2607171141061611100	16	8.45	ok	landeseite
