@@ -2185,3 +2185,5 @@ gid://shopify/Product/15497379021185	ok	Fotorucksack wasserdicht für SLR/Drohne
 gid://shopify/Product/15497454551425	nicht-versendbar	12V100Ah Lithium-Eisenphosphat-Akku
 gid://shopify/Product/15454057202049	ok	Kabelloser USB-Haarglätter mit Akku
 gid://shopify/Product/15502251753857	ok	Smarte Outdoor-Kamera mit Akku
+gid://shopify/Product/15509985493377	ok	Mini-Akku-Kettensäge für präzise Schnitte
+gid://shopify/Product/15510912434561	ok	Mini Akku-Kettensäge 4 Zoll
