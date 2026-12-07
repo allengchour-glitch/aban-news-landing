@@ -1,0 +1,135 @@
+            {%- comment -%} LX-KAUFLEISTE-POD-0712 (07.12.2026): klebende Handy-Leiste fuer Produktseiten mit eigenem Gestalter. GEMESSEN 390x844: hier gab es keine klebende Leiste, der Kaufknopf-Ersatz oben lag bei 1218-1695 px, im ersten Bildschirm standen weder Preis noch Knopf. Die Leiste ist KEIN Kaufknopf (kein Warenkorb ohne Design): sie springt nur zum Gestalter, den Sprung uebernimmt der Klick-Handler unten (a[href="#lspod-start"]). Nur Produktseite, nur am Handy (bis 749 px), nicht bei gesperrter Personalisierung. Rueckweg: ZURUECK=1 LIVE=1 node dropship/pod-kaufleiste-0712/apply.mjs, oder diesen Block von der Marke bis /LX-KAUFLEISTE-POD-0712 loeschen. {%- endcomment -%}
+            {%- if template.name == 'product' -%}
+              {%- unless product.description contains 'data-lspod-blocked' -%}
+                <style id="lx-kaufleiste-pod-0712">
+                  /* LX-KAUFLEISTE-POD-0712: z-index 3 liegt UNTER Menue und Schubladen (nie 20 = Schubladen-Ebene). Rechts 66 px frei: Platz fuer den Hilfe-Knopf #luxas (48 px breit, 10 px vom Rand), sonst deckt er den Knopf. */
+                  .lspod-leiste { display: none; }
+                  @media (max-width: 749px) {
+                    .lspod-leiste {
+                      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+                      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+                      box-sizing: border-box; margin: 0;
+                      padding: 6px 66px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
+                      background: var(--color-background); color: var(--color-foreground);
+                      border-top: 1px solid rgb(var(--color-foreground-rgb, 44 44 44) / 0.14);
+                      box-shadow: 0 -4px 14px rgb(var(--color-foreground-rgb, 44 44 44) / 0.08);
+                    }
+                    .lspod-leiste__preis { display: flex; flex-direction: column; justify-content: center; min-width: 0; line-height: 1.15; white-space: nowrap; }
+                    .lspod-leiste__ab { font-size: 11px; opacity: 0.7; }
+                    .lspod-leiste__betrag { font-size: 17px; font-weight: 600; }
+                    .lspod-leiste .lspod-leiste__button { flex: 0 0 auto; width: auto; min-height: 44px; margin: 0; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; }
+                  }
+                  @media (max-width: 339px) {
+                    .lspod-leiste__betrag { font-size: 15px; }
+                    .lspod-leiste .lspod-leiste__button { padding: 0 12px; font-size: 14px; }
+                  }
+                  /* Cookie-Banner steht gerade unten: die Leiste sitzt darueber (Hoehe misst das Skript). Gestalter oder Fusszeile im Bild: Leiste weg. */
+                  html[data-lspod-hoch] .lspod-leiste { bottom: var(--lspod-unten, 0px); padding-bottom: 6px; }
+                  html[data-lspod-aus] .lspod-leiste { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(100%); }
+                  html:has(dialog[open]) .lspod-leiste, html:has(.menu-drawer-container[open]) .lspod-leiste, html:has(.menu-drawer[open]) .lspod-leiste { display: none !important; }
+                  @media (prefers-reduced-motion: no-preference) {
+                    .lspod-leiste { transition: transform 0.2s ease, opacity 0.2s ease, bottom 0.2s ease, visibility 0s linear 0s; }
+                    html[data-lspod-aus] .lspod-leiste { transition: transform 0.2s ease, opacity 0.2s ease, bottom 0.2s ease, visibility 0s linear 0.2s; }
+                  }
+                  @media print { .lspod-leiste { display: none !important; } }
+                </style>
+                <!-- LX-KAUFLEISTE-POD-0712 -->
+                <div class="lspod-leiste" data-lspod-leiste data-product-id="{{ product.id }}">
+                  <div class="lspod-leiste__preis" data-lspod-preis>
+                    {%- if product.selected_variant == blank and product.price_varies -%}
+                      <span class="lspod-leiste__ab">
+                        {%- if request.locale.iso_code == 'en' -%}
+                          from
+                        {%- elsif request.locale.iso_code == 'fr' -%}
+                          dès
+                        {%- else -%}
+                          ab
+                        {%- endif -%}
+                      </span>
+                      <span class="lspod-leiste__betrag">{{ product.price | money }}</span>
+                    {%- else -%}
+                      <span class="lspod-leiste__betrag">{{ product.selected_or_first_available_variant.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                  <a class="button lspod-leiste__button" href="#lspod-start">
+                    {%- if request.locale.iso_code == 'en' -%}
+                      🎨 Design now
+                    {%- elsif request.locale.iso_code == 'fr' -%}
+                      🎨 Personnaliser
+                    {%- else -%}
+                      🎨 Jetzt gestalten
+                    {%- endif -%}
+                  </a>
+                </div>
+                <script>
+                  /* LX-KAUFLEISTE-POD-0712: blendet die Leiste aus, solange der Gestalter oder die Fusszeile im Bild ist (damit sie dessen Warenkorb-Knopf nicht verdeckt), setzt sie ueber den Cookie-Banner und haelt den Preis bei Variantenwechsel aktuell. Der Sprung selbst ist der Klick-Handler unten; keine Netzwerkaufrufe; alles in try/catch, fehlt ein Element, passiert nichts. */
+                  (function () {
+                    if (window.__lxKaufleistePod0712) return;
+                    window.__lxKaufleistePod0712 = 1;
+                    var html = document.documentElement, io = null, drin = new Map(), kein = false;
+                    function bereit(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+                    function setzeAus() {
+                      var a = kein;
+                      drin.forEach(function (v) { if (v) a = true; });
+                      if (a) html.setAttribute('data-lspod-aus', ''); else html.removeAttribute('data-lspod-aus');
+                    }
+                    function ziele(endgueltig) {
+                      try {
+                        var d = [].slice.call(document.querySelectorAll('#lspod-start, .lspod-designer-v6, .lspod-designer'));
+                        if (!d.length && !endgueltig) return;
+                        kein = !d.length;
+                        if (io) { io.disconnect(); io = null; }
+                        drin = new Map();
+                        if ('IntersectionObserver' in window) {
+                          var fuss = document.querySelector('footer') || document.querySelector('[class*="footer-group"]');
+                          if (fuss) d.push(fuss);
+                          io = new IntersectionObserver(function (es) {
+                            es.forEach(function (e) { drin.set(e.target, e.isIntersecting); });
+                            setzeAus();
+                          });
+                          d.forEach(function (e) { drin.set(e, false); io.observe(e); });
+                        }
+                        setzeAus();
+                      } catch (x) {}
+                    }
+                    function hoch() {
+                      var unten = 0;
+                      try {
+                        var b = document.getElementById('lx-cookie-banner');
+                        if (b) {
+                          var s = getComputedStyle(b);
+                          if (s.display !== 'none' && s.visibility !== 'hidden') {
+                            var r = b.getBoundingClientRect();
+                            if (r.height > 0 && r.top > window.innerHeight / 2) unten = Math.max(0, Math.round(window.innerHeight - r.top));
+                          }
+                        }
+                      } catch (x) {}
+                      if (unten > 0) { html.style.setProperty('--lspod-unten', unten + 'px'); html.setAttribute('data-lspod-hoch', ''); }
+                      else { html.style.removeProperty('--lspod-unten'); html.removeAttribute('data-lspod-hoch'); }
+                    }
+                    bereit(function () {
+                      ziele(false);
+                      hoch();
+                      try {
+                        var banner = document.getElementById('lx-cookie-banner');
+                        if (banner && 'MutationObserver' in window) new MutationObserver(hoch).observe(banner, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+                      } catch (x) {}
+                    });
+                    window.addEventListener('load', function () { ziele(true); hoch(); });
+                    window.addEventListener('resize', hoch);
+                    document.addEventListener('variant:update', function (e) {
+                      try {
+                        var leiste = document.querySelector('[data-lspod-leiste]');
+                        var neu = e.detail && e.detail.data && e.detail.data.html;
+                        if (!leiste || !neu || !neu.querySelector) return;
+                        if (String(e.detail.data.productId) !== String(leiste.getAttribute('data-product-id'))) return;
+                        var von = neu.querySelector('[data-lspod-preis]'), nach = leiste.querySelector('[data-lspod-preis]');
+                        if (von && nach) nach.innerHTML = von.innerHTML;
+                      } catch (x) {}
+                      ziele(true);
+                    });
+                  })();
+                </script>
+              {%- endunless -%}
+            {%- endif -%}
+            {%- comment -%} /LX-KAUFLEISTE-POD-0712 {%- endcomment -%}
