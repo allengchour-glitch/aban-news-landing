@@ -4502,3 +4502,5 @@
 16768091292039	Modell:2:2	2026-12-07	poliermaschine-fur-holz-metall-und-edelstahl-70911c
 16768090145159	Farbe:4:4	2026-12-07	metall-feuerzeug-mit-windschutz-blaue-flamme-698048
 16768089981319	Farbe:2:2	2026-12-07	gartengerate-set-mit-schaufel-kelle-schere-rec-92e160
+16768860717447	Farbe:4:4	2026-12-07	bucket-bag-herbst-winter-21x17x10-cm-285312
+16768854622599	stecker-eu	2026-12-07	rf-beautygerat-hot-maggie-warmebehandlung-15f4ce

@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 18:28 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 20:43 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 515 · **293 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 248, teilweise: 30, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 222 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-04` · gemessen 520 · **296 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 251, teilweise: 30, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 224 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -193,6 +193,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Baby-Nagelpflege-Set mit Thermometer · 10 Stück (`baby-nagelpflege-set-mit-thermometer-10-stuck-d2f19f`) | 5 | 5 | 3.3–3.4 | 16.90 | Yellow pink, Blue, Yellow blue, Pink |
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
+| Crossbody Rucksack 600D Nylon, 530 g, 30×22×13 cm (`crossbody-rucksack-600d-nylon-530-g-30-22-13-c-364352`) | 5 | 5 | 7.91–7.91 | 24.90 | Black, Scorpio, Green, Grey |
 | Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
@@ -229,6 +230,8 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtskugel Geschenkbox mit Lichter (`weihnachtskugel-geschenkbox-mit-lichter-031744`) | 4 | 4 | 2.02–2.02 | 16.90 | Red Gift Box For The Elderly, Red Gift Box Christmas Tree, Phone White Gift Box Snowman, Gift Box White Snowman |
 | Make-up-Pinsel-Set mit Holzgriff (`make-up-pinsel-set-mit-holzgriff-2352cd`) | 4 | 4 | 2.55–2.61 | 16.90 | Black 32PCS, Black, Pink, Wood color |
 | Carbonfaser-Element Armbanduhr mit Kalender (`carbonfaser-element-armbanduhr-mit-kalender-890432`) | 4 | 4 | 4.47–4.47 | 16.90 | Plaid belt blue surface, Plaid belt red face, Nylon with blue surface, Nylon with red face |
+| RF-Beautygerät Hot Maggie – Wärmebehandlung (`rf-beautygerat-hot-maggie-warmebehandlung-15f4ce`) | 4 | 4 | 23.86–24.7 | 43.90 | EU, US, AU, UK |
+| Bucket Bag Herbst/Winter – 21x17x10 cm (`bucket-bag-herbst-winter-21x17x10-cm-285312`) | 4 | 4 | 5.41–5.41 | 18.90 | Khaki, Beige, Black, Coffee |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
