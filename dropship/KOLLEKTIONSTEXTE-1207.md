@@ -29,8 +29,8 @@ Anlass: Betreiber «push mehr verkäufe» / «weiter» (07.12.2026 ~16:30 UTC). 
 ## 4. Ablauf und Stand
 
 1. Texte geschrieben (80) und von mir geprüft: erledigt 07.12.
-2. Unabhängige Prüfung der Texte: läuft (Verwerfen oder Verbessern je Text).
-3. Schreiben: `SCHARF=1 python3 automation/kollektionstexte_1207.py` (nur Gruppe «behandelt», liest jede Kollektion zurück und stellt bei Abweichung die Altwerte wieder her; Altwerte nie überschrieben in `kollektionstexte-1207/vorher.json`); danach IndexNow für die geänderten Adressen (`indexnow_liste.txt`). **Go-live: siehe Journal 07.12. (Abschnitt «Kollektionstexte»).**
+2. Unabhängige Prüfung der Texte: erledigt 07.12. (10 Prüfer; alle 80 Texte verbessert, keiner verworfen; danach `--pruefen` 80/80 ohne Fund, `--duplikate` 0 Paare).
+3. Schreiben: `SCHARF=1 python3 automation/kollektionstexte_1207.py` (nur Gruppe «behandelt», liest jede Kollektion zurück und stellt bei Abweichung die Altwerte wieder her; Altwerte nie überschrieben in `kollektionstexte-1207/vorher.json`); danach IndexNow für die geänderten Adressen (`indexnow_liste.txt`). **Go-live 07.12.2026 19:00–19:02 UTC: 80 geschrieben, 0 Fehler, jede Kollektion zurückgelesen; `--wache` 80/80 heil; IndexNow 80 Adressen (HTTP 200).** Messungen als Erinnerung in der Sitzung «Luxestyle status»: 21.12. 09:30 UTC und 28.12. 09:30 UTC (die Sitzung darf nicht archiviert werden).
 4. Täglich lesend: `python3 automation/kollektionstexte_1207.py --wache` (Abschnitt da, Schutzblöcke heil).
 5. **Rückweg:** `SCHARF=1 python3 automation/kollektionstexte_1207.py --zurueck` stellt alle behandelten Kollektionen auf die Altwerte.
 

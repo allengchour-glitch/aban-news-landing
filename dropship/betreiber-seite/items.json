@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 18:10 UTC",
+ "stand": "07.12.2026 19:08 UTC",
  "gruppen": [
   {
    "titel": "Heute",
@@ -48,25 +48,6 @@
    "titel": "Diese Woche",
    "hinweis": "Wichtig, aber nicht eilig.",
    "items": [
-    {
-     "id": "microsoft_konto",
-     "titel": "Microsoft Ads: das bezahlte Konto G107RP8C verbinden",
-     "warum": "Die CHF 100 vom 06.12. liegen auf dem Konto **G107RP8C**. Unsere zwei Uhren-Kampagnen stehen im Konto G1203U3V ohne Guthaben (Status «Pending») und liefern deshalb nicht aus. Nichts nachladen.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Den Microsoft-Link aus dem Chat vom 07.12. öffnen (gilt nur einmal; ist er abgelaufen, der Sitzung «neuer Microsoft-Link» schreiben).",
-      "Mit dem Login anmelden, mit dem du auf ads.microsoft.com arbeitest (laut Journal vom 26.11. das Google-Konto), und das Konto «LuxeStyle» **G107RP8C** zulassen.",
-      "Der Sitzung «Microsoft verbunden» schreiben."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Microsoft verbunden"
-      }
-     ],
-     "danach": "list_microsoft_accounts (all_accessible) zeigt G107RP8C; die Sitzung legt die zwei Uhren-Kampagnen dort neu an (pausiert, zurücklesen, einschalten) und pausiert die in G1203U3V; Messung Sa 12.12."
-    },
     {
      "id": "ntfy_abo",
      "titel": "Handy-Push für Bestellungen: ntfy abonnieren",
