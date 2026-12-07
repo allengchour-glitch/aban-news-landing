@@ -764,6 +764,7 @@ for(const [cat,label] of grp.cats){
      const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
      d=dj.data||{}; imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
      if(imgs.length<grp.minImg)continue;
+     if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage (die Liste kann kürzer sein)
    }
    const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
    // 04.10.2026: CJ-Kategorie mitgeben — der Texter sieht kein Bild; «Down Jackets» verhindert «Kissenmantel» (Sichtprüfung 1'645 Neuimporte: 221 falsche Warenwörter).

@@ -282,6 +282,7 @@ for(const p of cand){
  const dj=await cj(`/product/query?pid=${p.pid}`); await sleep(CJSLEEP);
  const d=dj.data||{}; const imgs=((d.productImageSet)||[]).filter(u=>/^https/.test(u)).slice(0,20);
  if(imgs.length<2){continue;}
+ if(akkuEinzeln(d.productNameEn||nm,d.categoryName||p.categoryName||'')){console.log(`  ⛔ Einzel-Akku (Detail) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: Gegenprüfung mit Name und Kategorie der Detailabfrage
  const feats=(d.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  if(VIDEO_ONLY&&!(d.productVideo&&/^https/.test(d.productVideo))){continue;} // ohne Video überspringen
  let g=await gemini(nm,feats,'Trend-Produkt (viral)'); await sleep(GSLEEP);

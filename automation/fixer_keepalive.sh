@@ -2865,7 +2865,8 @@ fi
   AKW=/tmp/akku_einzeln_wache.log
   if [ -f "$REPO/automation/akku_einzeln_wache.py" ]; then
     ALTER=$(( $(date +%s) - $(stat -c %Y "$AKW" 2>/dev/null || echo 0) ))
-    if { [ "$ALTER" -gt 86400 ] || absturz_nachholen "$AKW" || still_gestorben "$AKW"; } && flock -n /tmp/lock_klinge_ch.lock true; then
+    # flock-Probe ZUERST: absturz_nachholen() zählt einen Versuch hoch — bei besetztem Schloss ginge er verloren (Prüfung 07.12.2026)
+    if flock -n /tmp/lock_klinge_ch.lock true && { [ "$ALTER" -gt 86400 ] || absturz_nachholen "$AKW" || still_gestorben "$AKW"; }; then
       AKW_VORIG=$(letzter_lauf "$AKW")
       touch "$AKW"
       ( cd "$REPO" && setsid bash -c \
@@ -2875,8 +2876,8 @@ fi
         echo "$(date -u +%H:%M) ⚠️ Einzel-Akku-Wache: letzter Lauf unklar ($AKW)"
       elif printf '%s\n' "$AKW_VORIG" | grep -q "AKKU-EINZELN:"; then
         AKW_Z=$(printf '%s\n' "$AKW_VORIG" | grep "AKKU-EINZELN:" | tail -n 1)
-        # still, solange nichts offen ist: nur melden, wenn Verdächtige warten oder etwas aktiv trotz Sperr-Tag war
-        if ! printf '%s\n' "$AKW_Z" | grep -q "· 0 aktiv mit Sperr-Tag · 0 neu verdächtig"; then echo "$(date -u +%H:%M) $AKW_Z"; fi
+        # still, solange nichts offen und nichts unklar ist (maschinenlesbar: OFFEN=n UNKLAR=n am Zeilenanfang); die alte Zeichenkette passte nie (die Kategorie-Zahl stand dazwischen)
+        if ! printf '%s\n' "$AKW_Z" | grep -q "OFFEN=0 UNKLAR=0 "; then echo "$(date -u +%H:%M) $AKW_Z"; fi
       fi
     fi
   fi

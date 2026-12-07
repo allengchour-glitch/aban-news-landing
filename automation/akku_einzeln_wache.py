@@ -25,6 +25,8 @@ Lauf:  python3 automation/akku_einzeln_wache.py            # messen und melden
        python3 automation/akku_einzeln_wache.py --selbsttest | --mutation    (kein Netz, kein Kindprozess)
 """
 import ast
+import contextlib
+import io
 import json
 import os
 import re
@@ -40,6 +42,7 @@ BERICHT = os.path.join(REPO, "dropship", "AKKU-EINZELN.md")
 LEDGER = os.path.join(REPO, "dropship", "_akku_einzeln_ledger.tsv")
 SICHERUNG = os.path.join(REPO, "dropship", "akku-einzeln-0712", "vorher.jsonl")
 FIX = os.environ.get("FIX") == "1"
+DECKEL = 40   # mehr Kategorie-Treffer auf einmal sind kein Einzel-Akku-Befund, sondern ein Tag-/Kategorie-Fehler: melden, nie in Serie draften
 
 # ---- deutscher Titel: klingt das wie ein Einzel-Akku? (nur zum MELDEN; Praezision vor Vollstaendigkeit) ----
 _B = r"(?:akkus?|akkupacks?|akku-?pakete?|batterie|batterien)"
@@ -66,8 +69,9 @@ NEG = [
 # Gemessen am selben Tag: der Titel-Scan allein fand 12 von ~23 echten Einzel-Akkus («Lithium-Zelle», «Lithium-Akkumulator 3500mAh», «Ersatzakku für Sony Kameras»,
 # «12V100Ah Lithium-Eisenphosphat-Akku» fehlen im Muster) — die Kategorie fand alle. Gleiche Frage wie der Importer-Weg «kategorie» in lib/akku_einzeln.mjs.
 BATT_TAGS = {"sort-batterien-akkus", "sort-akkus-18650-lithium"}
-ZUBEHOER_DE = re.compile(r"ladeger|lader\b|-lader|ladestation|ladeadapter|ladekabel|adapter|tester|prüfer|aufbewahr|\bbox\b|etui|hülle|halter|platine|charger|netzteil|balance", re.I)
+ZUBEHOER_DE = re.compile(r"ladeger|lader\b|-lader|ladestation|ladeadapter|ladekabel|adapter|tester|prüfer|aufbewahr|\bbox\b|etui|hülle|halter|platine|charger|netzteil|balance|powerbank", re.I)
 NICHT_LI_DE = re.compile(r"alkali|carbon|zink|nimh|ni-mh|knopfzelle|\b(?:cr|br|dl|lr|sr)\s?\d{3,4}\b", re.I)
+GERAET_MIT_AKKU_DE = re.compile("|".join(r.pattern for r in (NEG[1], NEG[2])), re.I)   # «Handstaubsauger mit Lithium-Akku»: Geraet, auch wenn CJ es in «Batteries» ablegt (gleiche Muster wie NEG)
 ZELLE_DE = re.compile(r"akku|akkumulator|zelle|lipo|lithium|li-?ion|lifepo4|eisenphosphat|18650|21700|16340", re.I)
 
 
@@ -76,7 +80,7 @@ def kategorie_akku(p):
     if not (set(p.get("tags") or []) & BATT_TAGS):
         return False
     t = p.get("title") or ""
-    return bool(ZELLE_DE.search(t)) and not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)
+    return bool(ZELLE_DE.search(t)) and not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t) and not GERAET_MIT_AKKU_DE.search(t)
 
 
 def kategorie_unklar(p):
@@ -99,7 +103,7 @@ def lies_liste(pfad):
     if not os.path.exists(pfad):
         return set()
     out = set()
-    for z in open(pfad, encoding="utf-8"):
+    for z in open(pfad, encoding="utf-8-sig"):   # utf-8-sig: ein Byte-Order-Mark vor dem ersten Handle machte ihn unlesbar
         h = z.split("#", 1)[0].strip().split()
         if h:
             out.add(h[0])
@@ -163,29 +167,65 @@ def sicherung_schreiben(p):
                             "tags": p.get("tags") or []}, ensure_ascii=False) + "\n")
 
 
+def im_ledger(handle):
+    if not os.path.exists(LEDGER):
+        return False
+    return any(z.split("\t")[1:2] == [handle] for z in open(LEDGER, encoding="utf-8"))
+
+
+def ledger_zeile(handle, grund, wer):
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{handle}\tDRAFT\t{grund}\t{wer}\n")
+
+
 def draften(produkte, grund, gql, ruecklesen, verursacher):
-    """ACTIVE → DRAFT (nur der Status!) + tagsAdd, Zustand ruecklesen (nie productUpdate(tags): ersetzt alle Tags)."""
+    """Tag ZUERST, dann ACTIVE → DRAFT (nur der Status!), Zustand ruecklesen (nie productUpdate(tags): ersetzt alle Tags).
+    Reihenfolge: bricht der Lauf nach dem Tag ab, steht ein AKTIVES Produkt MIT Tag da — der naechste Lauf draftet es (Ping-Pong-Weg). Umgekehrt
+    laege ein DRAFT OHNE Tag da, und die Rueckholer (die nur den Tag lesen) duerften es wieder aktivieren."""
     ok = 0
     m = "mutation($id:ID!){productUpdate(input:{id:$id,status:DRAFT}){product{handle status} userErrors{message}}}"
     for p in produkte:
         st0, tags0 = ruecklesen(p["id"])           # der Export ist bis 2 h alt: LIVE nachsehen, nichts doppelt schreiben (ein abgebrochener Lauf setzt hier fort)
         if st0 == "DRAFT" and SPERR_TAG in tags0:
             ok += 1
+            if not im_ledger(p["handle"]):          # ein Lauf davor kam bis zum Status, aber nicht bis zum Ledger
+                ledger_zeile(p["handle"], grund, "bereits DRAFT (Lauf davor abgebrochen)")
             print(f"  = schon gedraftet: {p['handle'][:55]}")
             continue
-        sicherung_schreiben(p)                     # VOR der Aenderung: Rueckweg = productUpdate(ACTIVE) + tagsRemove
+        sicherung_schreiben(p)                     # VOR der Aenderung: Rueckweg = productUpdate(ACTIVE) + tagsRemove + Handle in akku_einzeln_ausnahmen.txt
         wer = verursacher(p["id"]) if SPERR_TAG in (p.get("tags") or []) else "Import/Bestand"
-        r = (gql(m, {"id": p["id"]}).get("data") or {}).get("productUpdate") or {}
         gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}", {"id": p["id"], "t": [SPERR_TAG]})
+        r = (gql(m, {"id": p["id"]}).get("data") or {}).get("productUpdate") or {}
         st, tags = ruecklesen(p["id"])
         if st == "DRAFT" and SPERR_TAG in tags:
             ok += 1
-            with open(LEDGER, "a", encoding="utf-8") as f:
-                f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\t{p['handle']}\tDRAFT\t{grund}\t{wer}\n")
+            ledger_zeile(p["handle"], grund, wer)
             print(f"  ⛔ gedraftet: {p['handle'][:55]} — {wer}")
         else:
             print(f"  ⚠️ nicht gedraftet: {p['handle']} status={st} {r.get('userErrors')}")
     return ok
+
+
+def deckeln(aktiv_kat, neu):
+    """Mehr als DECKEL Kategorie-Treffer auf einmal: nicht draften, unter «neu verdaechtig» melden. Rueckgabe (aktiv_kat, neu, ueber)."""
+    if len(aktiv_kat) > DECKEL:
+        return [], list(neu) + list(aktiv_kat), len(aktiv_kat)
+    return aktiv_kat, neu, 0
+
+
+def ohne_tag(produkte, bestaetigt, ausnahmen):
+    """DRAFT-Ware aus der Bestaetigt-Liste OHNE Sperr-Tag: die Rueckholer lesen NUR den Tag und duerften sie wieder aktivieren."""
+    return [p for p in produkte if p.get("status") == "DRAFT" and p.get("handle") in bestaetigt and p.get("handle") not in ausnahmen
+            and SPERR_TAG not in (p.get("tags") or [])]
+
+
+def heilen(produkte, gql):
+    n = 0
+    for p in produkte:
+        gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}", {"id": p["id"], "t": [SPERR_TAG]})
+        print(f"  🩹 Sperr-Tag nachgetragen: {p['handle'][:55]}")
+        n += 1
+    return n
 
 
 def main():
@@ -198,10 +238,18 @@ def main():
         if not best:
             raise RuntimeError(f"Liste leer oder fehlt: {BESTAETIGT}")
         aktiv_best, aktiv_tag, aktiv_kat, neu = bewerte(alle, best, ausn)
+        kein_tag = ohne_tag(alle, best, ausn)
     except Exception as e:  # eine Wache, die ihren Fehler verschweigt, meldet Ruhe
         print(f"AKKU-EINZELN: unklar — {type(e).__name__}: {e}")
         return 2
+    aktiv_kat, neu, ueber = deckeln(aktiv_kat, neu)      # Serien-Treffer sind ein Tag-/Kategorie-Fehler, kein Einzel-Akku-Befund → nur melden
     gedraftet = None
+    geheilt = 0
+    if FIX and kein_tag:
+        try:
+            geheilt = heilen(kein_tag, k.gql)
+        except Exception as e:  # noqa: BLE001 — Heilen darf das Draften nicht verhindern
+            print(f"  Heilen unklar: {type(e).__name__}: {e}")
     if FIX and (aktiv_best or aktiv_tag or aktiv_kat):
         n1 = draften(aktiv_best, "Einzel-Akku bestaetigt (CJ-Name+Kategorie 07.12.2026)", k.gql, k._ruecklesen, k.verursacher)
         n2 = draften(aktiv_tag, "Ping-Pong: aktiv trotz Sperr-Tag", k.gql, k._ruecklesen, k.verursacher)
@@ -217,9 +265,10 @@ def main():
     except OSError as e:
         print(f"  Bericht nicht geschrieben: {e}")
     offen = len(aktiv_best) + len(aktiv_tag) + len(aktiv_kat)
-    print(f"AKKU-EINZELN: {len(aktiv_best)} bestätigte aktiv · {len(aktiv_tag)} aktiv mit Sperr-Tag · {len(aktiv_kat)} Kategorie «Batteries» · {len(neu)} neu verdächtig"
+    print(f"AKKU-EINZELN: OFFEN={offen} UNKLAR={len(neu)} OHNE_TAG={len(kein_tag) - geheilt} · {len(aktiv_best)} bestätigte aktiv · {len(aktiv_tag)} aktiv mit Sperr-Tag · {len(aktiv_kat)} Kategorie «Batteries» · {len(neu)} neu verdächtig"
           + ("" if FIX else " (nur gemessen — FIX=1 draftet)") + (f" · gedraftet {gedraftet[0]}+{gedraftet[1]}+{gedraftet[2]}" if gedraftet else "")
-          + ("  → dropship/AKKU-EINZELN.md" if neu else ""))
+          + (f" · ⚠️ {ueber} Kategorie-Treffer über dem Deckel {DECKEL} — NICHT gedraftet, Tags/Kategorie prüfen" if ueber else "")
+          + (f" · 🩹 {geheilt} Sperr-Tag(s) nachgetragen" if geheilt else "") + ("  → dropship/AKKU-EINZELN.md" if neu else ""))
     return 1 if offen and not (FIX and gedraftet and sum(gedraftet) == offen) else 0
 
 
@@ -253,12 +302,32 @@ KAT_JA = [   # aktive Einzel-Akkus mit Kategorie-Tag (07.12.2026), vom Titel-Sca
     "Lithium-Akkumulator 3500mAh", "Lithium-Akkumulator für Geräte", "Lithium-Zelle", "Wiederaufladbarer Lithium-Ersatzakku", "Hochleistungs-Lithium-Akku, wiederaufladbar",
 ]
 KAT_NEIN = [   # mit Kategorie-Tag, aber Zubehoer/Lader/andere Chemie — je ein Titel, in dem NUR ein Wort entscheidet (Mutationsprobe)
+    "Kabelloser Handstaubsauger mit Lithium-Akku", "Taschenlampe mit Lithium-Akkubetrieb", "Powerbank 10000mAh Lithium",
     "Lithium-Akkubatterie-Lader", "60W Lithium-Batterie-Ladestation mit 6A Ausgang", "Akku-Schutzplatine für Makita 18V", "Touchscreen Smart Electric Toy Balance Charger",
     "Ladeadapter für Inst360 X4", "Batterie-Aufbewahrungsbox", "Batterietester mit Lagerbox & Kapazitätsprüfer", "10er-Pack LR1130 AG10 Alkaline Knopfzellen",
     "Carbon-Batterien für Spielzeug · 60 Stück", "Power-Plus-Batterie", "CR2032 Lithium Knopfzelle 3V",
     "Lithium-Akku Tester", "Lithium-Akku Aufbewahrung", "Lithium-Akku Schutzplatine", "Lithium-Akku Adapter", "Lithium-Akku Charger", "Lithium-Akku-Lader",
     "Akku Alkaline 12er", "Akku Carbon 60 Stück", "Lithium Knopfzelle 3V", "Lithium-Zelle CR2032",
 ]
+
+
+def _fake_shopify():
+    """Attrappe fuer gql/ruecklesen: zustand[id] = [status, tags], log = Reihenfolge der Schreibaufrufe (kein Netz)."""
+    zustand, log = {}, []
+
+    def gql(q, v=None):
+        v = v or {}
+        if "tagsAdd" in q:
+            log.append("tag")
+            zustand[v["id"]][1] = list(zustand[v["id"]][1]) + list(v["t"])
+        elif "productUpdate" in q:
+            log.append("status")
+            zustand[v["id"]][0] = "DRAFT"
+        return {"data": {"productUpdate": {"userErrors": []}}}
+
+    def ruecklesen(i):
+        return tuple(zustand[i])
+    return zustand, log, gql, ruecklesen
 
 
 def _p(h, status="ACTIVE", tags=(), titel="x", sku="CJ-1"):
@@ -311,6 +380,35 @@ def selbsttest_von(quelltext=None):
         open(pf, "w", encoding="utf-8").write("# Kopf\nh1 # Grund\n\n  h2\n#h3\n")
         gleich("lies_liste (Kommentare)", sorted(lies(pf)), ["h1", "h2"])
         gleich("lies_liste (fehlende Datei)", lies(os.path.join(td, "gibt-es-nicht")), set())
+    with tempfile.TemporaryDirectory() as td:
+        pf = os.path.join(td, "bom.txt")
+        open(pf, "wb").write("\ufeffh1\nh2\n".encode("utf-8"))
+        gleich("lies_liste (Byte-Order-Mark)", sorted(lies(pf)), ["h1", "h2"])
+        alt_l, alt_s = ns["LEDGER"], ns["SICHERUNG"]
+        ns["LEDGER"], ns["SICHERUNG"] = os.path.join(td, "ledger.tsv"), os.path.join(td, "s", "vorher.jsonl")
+        try:
+            zu, log, gq, rl = _fake_shopify()
+            pp = _p("d-1")
+            zu[pp["id"]] = ["ACTIVE", []]
+            with contextlib.redirect_stdout(io.StringIO()):
+                n1 = ns["draften"]([pp], "Grund", gq, rl, lambda i: "Test")
+            gleich("draften: Tag VOR dem Status", log, ["tag", "status"])
+            gleich("draften: Ergebnis", (n1, zu[pp["id"]][0], ns["SPERR_TAG"] in zu[pp["id"]][1]), (1, "DRAFT", True))
+            gleich("draften: eine Ledger-Zeile", len(open(ns["LEDGER"], encoding="utf-8").read().splitlines()), 1)
+            os.remove(ns["LEDGER"])                 # Lauf davor kam bis zum Status, aber nicht bis zum Ledger → Zeile beim Fortsetzen, genau einmal
+            log.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                ns["draften"]([pp], "Grund", gq, rl, lambda i: "Test")
+                ns["draften"]([pp], "Grund", gq, rl, lambda i: "Test")
+            gleich("draften: fortsetzen schreibt nichts neu", log, [])
+            gleich("draften: Ledger beim Fortsetzen genau einmal", len(open(ns["LEDGER"], encoding="utf-8").read().splitlines()), 1)
+        finally:
+            ns["LEDGER"], ns["SICHERUNG"] = alt_l, alt_s
+    ohne = ns["ohne_tag"]([_p("o-1", "DRAFT"), _p("o-2", "DRAFT", tags=[ns["SPERR_TAG"]]), _p("o-3", "ACTIVE"), _p("o-4", "DRAFT"), _p("x-5", "DRAFT")], {"o-1", "o-2", "o-3", "o-4"}, {"o-4"})
+    gleich("ohne_tag: DRAFT, in der Liste, kein Tag, keine Ausnahme", [p["handle"] for p in ohne], ["o-1"])
+    gleich("deckeln: 40 Treffer sind erlaubt", ns["deckeln"]([_p(f"k{i}") for i in range(40)], [_p("n")])[2], 0)
+    kk2, nn2, ue = ns["deckeln"]([_p(f"k{i}") for i in range(41)], [_p("n")])
+    gleich("deckeln: 41 Treffer nur melden", (len(kk2), len(nn2), ue), (0, 42, 41))
     txt = ns["bericht_text"]("01.01.2027", a, t, kk, n)
     gleich("Bericht nennt den Verdaechtigen", "neu-aktiv" in txt and "bestätigte Einzel-Akkus aktiv: **1**" in txt, True)
     # strukturell: kein Kindprozess moeglich (Selbst-Rekursion 07.12.2026) — weder Import noch Aufruf
@@ -339,12 +437,25 @@ MUTANTEN = [   # (Name, alt, neu) — alt kommt genau einmal im Programmcode vor
     ("POS: «Akku für»", 'rf"(?<![A-Za-zäöüÄÖÜ]){_B}\\s+für\\s", re.I),', 'rf"(?<![A-Za-zäöüÄÖÜ]){_B}\\s+fürX\\s", re.I),'),
     ("Kategorie-Tags", '{"sort-batterien-akkus", "sort-akkus-18650-lithium"}', '{"sort-xbatterien-akkus", "sort-xakkus-18650-lithium"}'),
     ("Zubehoer: Lader", 'r"ladeger|lader\\b|-lader|ladestation|ladeadapter', 'r"ladeger|laderX|-laderX|ladestation|ladeadapter'),
-    ("Zubehoer: Adapter", '|ladekabel|adapter|tester|prüfer|aufbewahr|\\bbox\\b|etui|hülle|halter|platine|charger|netzteil|balance"', '|ladekabel|adapterX|testerX|prüfer|aufbewahrX|\\bboxX\\b|etui|hülle|halter|platineX|chargerX|netzteil|balance"'),
+    ("Zubehoer: Adapter", '|ladekabel|adapter|tester|prüfer|aufbewahr|\\bbox\\b|etui|hülle|halter|platine|charger|netzteil|balance|powerbank"', '|ladekabel|adapterX|testerX|prüfer|aufbewahrX|\\bboxX\\b|etui|hülle|halter|platineX|chargerX|netzteil|balance|powerbank"'),
     ("andere Chemie: Alkaline/Carbon", 'r"alkali|carbon|zink|nimh|ni-mh|knopfzelle|', 'r"alkaliX|carbonX|zink|nimh|ni-mh|knopfzelle|'),
     ("andere Chemie: Knopfzelle/CR-Code", '|knopfzelle|\\b(?:cr|br|dl|lr|sr)\\s?\\d{3,4}\\b", re.I)', '|knopfzelleX|\\b(?:crX|brX|dlX|lrX|srX)\\s?\\d{3,4}\\b", re.I)'),
     ("Kategorie-Akku: Zellen-Merkmal", 'return bool(ZELLE_DE.search(t)) and not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)', 'return not ZUBEHOER_DE.search(t) and not NICHT_LI_DE.search(t)'),
     ("bewerte: Kategorie-Weg", 'elif kategorie_akku(p):', 'elif False:'),
     ("POS: Drohnen-Akku", '(?:drohnen|fpv|modell\\w*|', '(?:drohnenX|fpvX|modellX\\w*|'),
+    ("lies_liste: Byte-Order-Mark", 'open(pfad, encoding="utf-8-sig")', 'open(pfad, encoding="utf-8")'),
+    ("draften: Tag VOR dem Status", '        gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}", {"id": p["id"], "t": [SPERR_TAG]})\n        r = (gql(m, {"id": p["id"]}).get("data") or {}).get("productUpdate") or {}\n',
+     '        r = (gql(m, {"id": p["id"]}).get("data") or {}).get("productUpdate") or {}\n        gql("mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}", {"id": p["id"], "t": [SPERR_TAG]})\n'),
+    ("draften: Ledger beim Fortsetzen", 'if not im_ledger(p["handle"]):', 'if False:'),
+    ("draften: Ledger-Zeile nach dem Draften", '            ledger_zeile(p["handle"], grund, wer)\n            print(f"  ⛔ gedraftet', '            print(f"  ⛔ gedraftet'),
+    ("ohne_tag: nur DRAFT", 'p.get("status") == "DRAFT" and p.get("handle") in bestaetigt', 'p.get("handle") in bestaetigt'),
+    ("ohne_tag: nur Liste", 'p.get("status") == "DRAFT" and p.get("handle") in bestaetigt', 'p.get("status") == "DRAFT"'),
+    ("ohne_tag: Ausnahmen", ' and p.get("handle") not in ausnahmen\n', '\n'),
+    ("ohne_tag: Tag fehlt", 'and SPERR_TAG not in (p.get("tags") or [])]', ']'),
+    ("Kategorie-Akku: Geraet mit Akku", ' and not GERAET_MIT_AKKU_DE.search(t)', ''),
+    ("Zubehoer: Powerbank", '|balance|powerbank", re.I)', '|balance|powerbankX", re.I)'),
+    ("Deckel: Schwelle", 'if len(aktiv_kat) > DECKEL:', 'if False:'),
+    ("Deckel: Wert", 'DECKEL = 40 ', 'DECKEL = 4000 '),
 ]
 
 
@@ -387,7 +498,7 @@ def selbsttest():
     f = selbsttest_von()
     for z in f:
         print("✗", z)
-    n = len(ECHTE_TITEL_JA) + len(ECHTE_TITEL_NEIN) + len(KAT_JA) + len(KAT_NEIN) + 11
+    n = len(ECHTE_TITEL_JA) + len(ECHTE_TITEL_NEIN) + len(KAT_JA) + len(KAT_NEIN) + 22
     print(f"{n - len(f)}/{n} Pruefungen ✓" if not f else f"{len(f)} FEHLER")
     return 1 if f else 0
 
