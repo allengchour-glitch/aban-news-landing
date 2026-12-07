@@ -16300,3 +16300,9 @@ gestricktes-kurzarmshirt-fur-herren-634400	2607221511241635200	16	7.62	ok	landes
 herren-strick-t-shirt-kurzarm-slim-fit-614000	2607221304431614700	16	7.71	ok	landeseite
 herren-slim-fit-hemd-leicht-629400	2607230309261620100	16	8.35	ok	landeseite
 geburtsstein-ring-624700	2607230219541625300	16	4.29	ok	landeseite
+leichtes-denim-kleid-635800	2607230401351636600	16	13.03	ok	landeseite
+kapuzenlangarmkleid-621300	2607230400011622000	16	10.09	ok	landeseite
+sleeveless-a-linie-kleid-610100	2607221118231610700	16	9.29	ok	landeseite
+geblumtes-a-linien-stretch-kleid-mit-v-ausschn-621500	2607221106501622100	16	8.35	ok	landeseite
+personalisierbarer-geburtsstein-ring-633800	2607230215431634600	16	4.50	ok	landeseite
+universal-geruchsdichter-ablaufschlauch-624100	2607230212031626000	16	9.14	ok	landeseite

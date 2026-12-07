@@ -24,6 +24,7 @@
  * Fehlt ein Pflicht-Secret → sauberer No-Op (exit 0). Keine Secrets im Log.
  */
 import https from 'node:https';
+import { akkuEinzeln } from '../automation/lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand; dieser nur von Hand gestartete Importer kannte die Regel nicht
 
 const { CJ_EMAIL, CJ_API_KEY, SHOPIFY_SHOP, SHOPIFY_ADMIN_TOKEN, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, GEMINI_API_KEY } = process.env;
 let SHOP_TOKEN = SHOPIFY_ADMIN_TOKEN || '';  // wird ggf. per Client-Credentials befüllt
@@ -222,6 +223,7 @@ async function geminiEnrich(name, rawDesc) {
       if (!d) continue;
       const name = (d.productNameEn || kw);
       if (BAD.test(name.toLowerCase())) continue;
+      if (akkuEinzeln(name, d.categoryName || p.categoryName || '')) continue;   // 07.12.2026
 
       // Varianten + Bilder
       let vars = parseVariants(d);
