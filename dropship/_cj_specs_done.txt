@@ -6348,3 +6348,4 @@ smartwatch-mit-bluetooth-anruf-gesundheits-tra-601300	gesetzt-3
 smartwatch-mit-kamera-und-telefonfunktion-619500	gesetzt-3
 dawn-white-smartwatch-mit-puls-und-blutsauerst-600400	gesetzt-5
 smartwatch-fur-kinder-mit-gps-und-kamera-636300	gesetzt-5
+quarz-herrenuhr-mit-saphirglas-und-kalender-334208	gesetzt-7
