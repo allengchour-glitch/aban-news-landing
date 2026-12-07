@@ -670,3 +670,4 @@
 2026-12-07T08:58:23.263Z	luxe-epic-spielerisch.wav	22.29	allgemein	cjreel-2406140545321622300	stimme:nein	fehler
 2026-12-07T08:59:31.877Z	luxe-epic-trailer.wav	40.73	gadget	cjreel-20BEA1DB-D29F-432B-8FF4-B0138D31A79C	stimme:nein	anteil
 2026-12-07T12:35:34.881Z	luxe-epic-winter.wav	18.25	mode	cjreel-1777635666675896320	stimme:nein	anteil
+2026-12-07T12:40:24.861Z	luxe-epic-warm.wav	7.93	haustier	cjreel-1780847732496797696	stimme:nein	anteil
