@@ -15092,3 +15092,4 @@ tassel-rock-mit-leichter-dehnbarkeit-638800	2606230118221639400	16	7.43	ok	lande
 eleganter-herrenarmreif-mit-zirkonia-604500	2607160722451605200	16	4.47	ok	landeseite
 herren-slim-fit-blazer-im-koreanischen-stil-604900	2607160707121606000	16	12.10	ok	landeseite
 unisex-skull-hoodie-628600	2607160410301629300	16	10.85	ok	landeseite
+3d-gedruckter-herren-hoodie-602700	2605151010461603200	16	8.54	ok	landeseite
