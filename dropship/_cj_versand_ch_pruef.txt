@@ -15202,3 +15202,10 @@ weiches-hundehalsband-aus-pu-625200	2511280140591625400	16	5.47	ok	landeseite
 sommer-t-shirt-kurzarm-gewaschen-abgenutzt-620700	2607160851541621300	16	7.43	ok	landeseite
 bodenmatte-mit-rutschfestem-griff-637700	2605200800571638200	16	8.17	ok	landeseite
 herren-t-shirt-kurzarmlig-rundhals-613300	2607160839371614000	16	7.62	ok	landeseite
+intelligente-abfallbox-mit-induktion-638400	2605130840171638900	3	57.87	ok	landeseite
+leichter-reisebeutel-298048	1785362214203961344	16	19.32	ok	landeseite
+smart-gps-haustier-tracker-633100	2511260628541633300	7	6.94	ok	landeseite
+baby-badewanne-mit-rutschfester-oberflache-624100	2605100208011624600	7	28.52	ok	landeseite
+nine-grid-print-kurzarm-t-shirt-herren-621900	2607160814491622700	16	8.54	ok	landeseite
+verloren-tracker-fur-hunde-604800	2511251020541605000	7	6.28	ok	landeseite
+herren-tie-dye-hemd-622100	2607160725501622800	16	7.28	ok	landeseite
