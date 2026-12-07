@@ -404,6 +404,109 @@ def r_kontingent_wortlaut(dateien):
     return treffer
 
 
+# ── 07.12.2026 (Welle 1, bankdaten_public_main): Bankdaten im ÖFFENTLICHEN Repo ───────────────────
+# Befund: auf main stand seit 27.10. eine gültige IBAN (40 Tage), das Inventar hatte «kein gültiger IBAN»
+# gemeldet, weil es das STICHWORT zählte. Gemessen wird der WERT (Länge je Land + Prüfsumme mod 97).
+# Gemeldet wird nie der Wert selbst, nur Land, Länge und eine 6-stellige Kennung (sha1).
+IBAN_LAENGE = {"CH": 21, "LI": 21, "DE": 22, "AT": 20, "FR": 27, "IT": 27, "ES": 24, "NL": 18, "BE": 16, "GB": 22, "LU": 20}
+IBAN_KAND = re.compile(r"\b[A-Z]{2}\d{2}(?:[ .\-]?[0-9A-Z]{4}){3,7}(?:[ .\-]?[0-9A-Z]{1,4})?\b")
+# In Normen, Rechnern und Vorlagen weltweit gedruckte BEISPIEL-IBAN (öffentlich bekannt, kein Konto): erlaubt.
+IBAN_BEISPIELE = {
+    "CH9300762011623852957", "CH5604835012345678009", "DE89370400440532013000", "GB29NWBK60161331926819",
+    "GB82WEST12345698765432", "AT611904300234573201", "FR1420041010050500013M02606", "IT60X0542811101000000123456",
+    "LI21088100002324013AA", "ES9121000418450200051332", "NL91ABNA0417164300", "BE68539007547034", "LU280019400644750000",
+    "CH4431999123000889012",   # SIX-Beispiel der QR-Rechnung (tools/test_qr_rechnung.mjs)
+}
+# Vorfilter für `git grep` (ERE, grob): nur Zeilen, die überhaupt nach einer IBAN aussehen können.
+IBAN_VORFILTER = r"[A-Z]{2}[0-9]{2}[ .-]?[0-9A-Z]{4}[ .-]?[0-9A-Z]{4}[ .-]?[0-9A-Z]{4}"
+
+
+def _iban_norm(s):
+    return re.sub(r"[ .\-]", "", s).upper()
+
+
+def iban_gueltig(s):
+    """True nur bei bekanntem Land, passender Länge und Prüfsumme mod 97 (Zufallstreffer: 1 von 97, danach Länge+Land)."""
+    z = _iban_norm(s)
+    if not re.fullmatch(r"[A-Z]{2}\d{2}[0-9A-Z]{11,30}", z) or IBAN_LAENGE.get(z[:2]) != len(z):
+        return False
+    return int("".join(str(int(c, 36)) for c in z[4:] + z[:4])) % 97 == 1
+
+
+def iban_bauen(land, bban):
+    """Baut eine gültige IBAN aus Land + BBAN (für Köder im Selbsttest — so steht nie ein echter Wert im Quelltext)."""
+    pz = 98 - int("".join(str(int(c, 36)) for c in bban + land + "00")) % 97
+    return f"{land}{pz:02d}{bban}"
+
+
+def iban_treffer(text):
+    """[(zeilennummer, norm)] aller gültigen IBAN im Text, die KEINE öffentlichen Beispiele sind."""
+    raus = []
+    for i, zeile in enumerate(text.split("\n"), 1):
+        for m in IBAN_KAND.finditer(zeile[:6000]):
+            z = _iban_norm(m.group(0))
+            if iban_gueltig(z) and z not in IBAN_BEISPIELE:
+                raus.append((i, z))
+    return raus
+
+
+def _iban_maske(z):
+    import hashlib
+    return f"gültige {z[:2]}-IBAN ({len(z)} Zeichen, Kennung {hashlib.sha1(z.encode()).hexdigest()[:6]}, Wert nicht gedruckt)"
+
+
+def r_oeffentliche_iban(dateien):
+    treffer = []
+    for p, t in dateien.items():
+        for zeile, z in iban_treffer(t):
+            treffer.append((p, zeile, _iban_maske(z)))
+    return treffer
+
+
+def gitgrep_iban_befunde(ausgabe, praefix="origin/main:"):
+    """Wertet `git grep -I -n -E <IBAN_VORFILTER> origin/main` aus: [(pfad, zeile, maske)] (rein, testbar)."""
+    raus = []
+    for roh in ausgabe.split("\n"):
+        if not roh.startswith(praefix):
+            continue
+        rest = roh[len(praefix):]
+        teile = rest.split(":", 2)
+        if len(teile) < 3 or not teile[1].isdigit():
+            continue
+        for _z, z in iban_treffer(teile[2]):
+            raus.append((praefix + teile[0], int(teile[1]), _iban_maske(z)))
+    return raus
+
+
+def daten_befunde(dateien):
+    """Zusätzlich zu den Regeln über `dateien` (nur sh/md/py/mjs/js/json/yml): ALLE verfolgten Textdateien des Arbeitsbaums
+    und der Stand auf origin/main. Gibt [(name, pfad, zeile, text)] zurück; fehlt Git oder origin/main, wird still übersprungen."""
+    import subprocess
+    raus = []
+    bekannt = {str(p.relative_to(REPO)) for p in dateien}
+    BIN = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".mp4", ".mp3", ".wav", ".pdf", ".zip", ".gz", ".woff", ".woff2", ".bin", ".xlsx")
+    try:
+        ls = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace").split("\0")
+    except Exception:
+        ls = []
+    for rel in ls:
+        if not rel or rel in bekannt or rel.lower().endswith(BIN):
+            continue
+        try:
+            t = (REPO / rel).read_text(errors="replace")
+        except OSError:
+            continue
+        for zeile, z in iban_treffer(t):
+            raus.append(("oeffentliche-iban", rel, zeile, _iban_maske(z)))
+    try:
+        g = subprocess.run(["git", "-C", str(REPO), "grep", "-I", "-n", "-E", IBAN_VORFILTER, "origin/main"], capture_output=True, timeout=180)
+        for pf, zeile, maske in gitgrep_iban_befunde(g.stdout.decode("utf-8", "replace")):
+            raus.append(("oeffentliche-iban", pf, zeile, maske))
+    except Exception:
+        pass
+    return raus
+
+
 REGELN = [
     ("stille-null", r_stille_null, "17.09.2026"),
     ("grund-verschluckt", r_grund_verschluckt, "17.09.2026"),
@@ -418,6 +521,7 @@ REGELN = [
     ("fremder-bulk", r_fremder_bulk, "07.10.2026"),
     ("fortura-total", r_fortura_total, "20.10.2026"),
     ("eigene-cj-sku-regel", r_eigene_cj_sku_regel, "05.12.2026"),
+    ("oeffentliche-iban", r_oeffentliche_iban, "07.12.2026"),
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -453,6 +557,8 @@ KOEDER = {
     "fortura-total": ("automation/koeder_ft.mjs", "const COL = { stock: ['Lagerbestand Total'] };\nconst i = header.indexOf('Lagerbestand Total');\n"),
     # Der ECHTE Fall aus cj_specs_backfill.mjs (bis 05.12.): eigene Regex, Optionsanhang unbekannt.
     "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
+    # Der ECHTE Fall (STAND-ARCHIV.md Z.839 auf main, 27.10.–07.12.): Inhaber, Institut und eine GÜLTIGE IBAN in einer Zeile (Wert hier gebaut, nicht der echte).
+    "oeffentliche-iban": ("dropship/koeder_bank.md", "Konto: " + iban_bauen("CH", "00230230123456789")[:4] + " " + iban_bauen("CH", "00230230123456789")[4:8] + " " + iban_bauen("CH", "00230230123456789")[8:] + " (Inhaber …)\n"),
 }
 # Echte Faelle, die NICHT gemeldet werden duerfen — sonst meldet die Regel Gesundes krank.
 ECHT = {
@@ -485,6 +591,9 @@ ECHT = {
     # Echt: dieselbe Regex, aber die gemeinsame Quelle ist eingebunden (heutige Fassung von cj_specs_backfill.mjs).
     "eigene-cj-sku-regel": ("automation/koeder_sku.mjs", "// Optionsanhang kennt nur cj_sku.abfrage\nconst q = spawnSync('python3', ['-c', 'import cj_sku; cj_sku.abfrage(1)']);\n"
                             "const mVar = s.match(/^(?:CJ-)?(CJ[A-Z]{2}[0-9A-Z]{6,})$/i);\nawait cj(`product/variant/query?productSku=${mVar[1]}`);\n"),
+    # Echt: das Wort IBAN ohne Wert, eine Zahl mit falscher Prüfsumme und eine öffentliche Beispiel-IBAN (Normenseite) dürfen nicht melden.
+    "oeffentliche-iban": ("dropship/koeder_bank.md", "IBAN: im Zahlungsfeld eintragen\nFalsch: " + iban_bauen("CH", "00230230123456789")[:-1] + "0\nBeispiel: " + iban_bauen("CH", "00762011623852957") + "\n"
+                          "Zu lang: " + iban_bauen("CH", "002302301234567890") + "\nUnbekanntes Land: " + iban_bauen("XX", "00230230123456789") + "\n"),
 }
 
 
@@ -501,7 +610,24 @@ def selbsttest():
             if gefunden != muss_finden:
                 fehler.append(f"{name}: {richtung}-Fall "
                               + ("NICHT gefangen" if muss_finden else "faelschlich gemeldet"))
-    print(f"Regeln: {len(REGELN)} · Pruefungen: {len(REGELN) * 2}")
+    # git-grep-Auswertung (origin/main): Köder = Zeile mit gültiger IBAN, Echt = Beispiel-IBAN, falsche Prüfsumme, nur das Wort.
+    _gut = iban_bauen("CH", "00230230123456789")
+    _bsp = iban_bauen("CH", "00762011623852957")
+    _roh = (f"origin/main:dropship/a.md:7:Konto {_gut} (Inhaber)\n"
+            f"origin/main:dropship/b.md:3:Beispiel {_bsp}\n"
+            f"origin/main:dropship/c.md:9:Falsch {_gut[:-1]}0\n"
+            f"origin/main:dropship/d.md:2:IBAN im Feld eintragen\n"
+            "origin/test:dropship/e.md:5:" + _gut + "\n")      # gleich lang wie das Präfix, aber ein anderer Stand: darf nicht zählen
+    _erg = gitgrep_iban_befunde(_roh)
+    if [(a, b) for a, b, _m in _erg] != [("origin/main:dropship/a.md", 7)]:
+        fehler.append(f"git-grep-Auswertung: erwartet nur a.md:7, bekam {[(a, b) for a, b, _m in _erg]}")
+    if any(_gut in m or _gut[4:] in m for _a, _b, m in _erg):
+        fehler.append("git-grep-Auswertung: der IBAN-Wert steht im Befundtext (darf nie gedruckt werden)")
+    if sum(1 for _ in iban_treffer(f"{_gut[:4]} {_gut[4:8]} {_gut[8:12]} {_gut[12:16]} {_gut[16:20]} {_gut[20:]}")) != 1:
+        fehler.append("IBAN mit Leerzeichen-Gruppen nicht erkannt")
+    if not all(iban_gueltig(b) for b in IBAN_BEISPIELE):
+        fehler.append("IBAN_BEISPIELE enthaelt einen Wert mit falscher Pruefsumme (Tippfehler)")
+    print(f"Regeln: {len(REGELN)} · Pruefungen: {len(REGELN) * 2 + 4}")
     if fehler:
         for f in fehler:
             print("  ❌", f)
@@ -530,6 +656,14 @@ def regeln_laufen(still=False):
             print(f"      {p.relative_to(REPO)}:{zeile}  {text}")
         if len(t) > 8:
             print(f"      … und {len(t) - 8} weitere")
+    daten = daten_befunde(dateien)
+    gesamt += len(daten)
+    if daten:
+        print(f"⚠️  {'oeffentliche-iban (alle Dateitypen + origin/main)':24} {len(daten)}  (Lehre 07.12.2026)")
+        for _n, pf, zeile, text in sorted(daten)[:8]:
+            print(f"      {pf}:{zeile}  {text}")
+    else:
+        print(f"✅ {'oeffentliche-iban (+Dateitypen, origin/main)':24} 0")
     print(f"\nBEFUNDE: {gesamt}")
     return 1 if gesamt else 0
 
@@ -542,6 +676,8 @@ def _alle_befunde(dateien):
     for name, regel, _d in REGELN:
         for pf, zeile, text in regel(dateien):
             raus.append(f"{name}\t{pf.relative_to(REPO)}\t{text[:80]}")
+    for name, pf, _zeile, text in daten_befunde(dateien):      # 07.12.2026: alle Dateitypen + Stand auf origin/main
+        raus.append(f"{name}\t{pf}\t{text[:80]}")
     return sorted(set(raus))          # ohne Zeilennummer: Verschieben ist kein neuer Befund
 
 
