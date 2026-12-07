@@ -19731,3 +19731,85 @@ gid://shopify/Product/16767314887047	76->0	Holz-Feuerzeug für Kerosin · 53 x 5
 gid://shopify/Product/16767316132231	8->1	Popcorn-Maschine für Zuhause, mini
 gid://shopify/Product/16767317180807	10->0	Hochfrequenz-Elektrotherapiegerät · 6-teilig
 gid://shopify/Product/16767317868935	27->1	Küchenzange mit Schaufel und Spatel · 3-in-1
+gid://shopify/Product/16767328780679	30->2	Männerarmband 3 Reihen Drahtkette Gold/Silber
+gid://shopify/Product/16767332516231	26->3	Lederarmband für Herren
+gid://shopify/Product/16767333532039	8->0	Handkurbel-Kaffeemühle für Zuhause
+gid://shopify/Product/16767333630343	10->1	Cord-Sitzkissen gepolstert 58 × 58 cm
+gid://shopify/Product/16767339561351	63->0	Nackenmassagekissen mit Wärmefunktion
+gid://shopify/Product/16767343362439	13->0	Fahrrad-Blinker-Rücklicht mit Fernbedienung
+gid://shopify/Product/16767345820039	8->0	Kissenhülle mit Stickerei · 45 x 45 cm
+gid://shopify/Product/16767346901383	61->0	Kissenhülle aus Baumwolle mit Stickerei
+gid://shopify/Product/16767348375943	46->0	Verstellbare Hantel mit Metallgewichten
+gid://shopify/Product/16767349490055	16->0	Yogamatte mit TPE und Positionslinien · 183 cm
+gid://shopify/Product/16767349883271	13->0	Rosa Tannenbaum mit Farbverlauf, 60 cm
+gid://shopify/Product/16767351095687	10->2	Glocke aus Perlmuttpapier für Weihnachtsbaum
+gid://shopify/Product/16767352832391	48->1	Multifunktions-Sportuhr mit Metallgehäuse
+gid://shopify/Product/16767354732935	23->3	Quarzuhr mit Leuchtzeigern · 43 mm
+gid://shopify/Product/16767356010887	21->0	USB-Kaffeemaschine mit Mahlwerk, 220 ml
+gid://shopify/Product/16767359484295	35->0	Solar-Schneeflocken-Gartenleuchte mit Erdspiess
+gid://shopify/Product/16767362335111	14->0	Christbaumspitze mit LED-Sternprojektor
+gid://shopify/Product/16767365677447	48->0	Gusseiserne Grillpfanne beidseitig verwendbar · 42,5 cm
+gid://shopify/Product/16767367512455	12->0	Wanduhr mit Notenschlüssel und Klaviertasten
+gid://shopify/Product/16767368954247	60->0	Wanduhr aus Holz, r, 15 Zoll
+gid://shopify/Product/16767370068359	11->0	Messerschärfer mit 4 Schleifsteinen · 871 g
+gid://shopify/Product/16767370101127	13->0	Sandale mit Plateau und Blockabsatz · über 8 cm
+gid://shopify/Product/16767372591495	30->0	Pumps aus Lackleder mit Schnalle und Cut-outs
+gid://shopify/Product/16767373279623	66->0	Handgewebte Makramee-Wandbehang-Deko
+gid://shopify/Product/16767374754183	61->0	Autositzbezug für Haustiere
+gid://shopify/Product/16767375999367	50->3	Kerzenständer aus Eisen mit Glasvase
+gid://shopify/Product/16767376392583	22->0	USB-Tassenwärmer mit 3 Temperaturstufen
+gid://shopify/Product/16767377080711	99->1	Lederetui für Werkzeug
+gid://shopify/Product/16767377604999	27->0	IPL-Haarentfernungsgerät für den ganzen Körper
+gid://shopify/Product/16767377998215	8->1	Magnetischer Selbstrührender Kaffeebecher
+gid://shopify/Product/16767378391431	20->0	Leicht luxuriöser bronzefarbener Kissenbezug
+gid://shopify/Product/16767378850183	18->0	LED-Lichterkette Kirschblüten für Innen · 220 V
+gid://shopify/Product/16767380619655	33->0	Metall-Ketten-Weinregal zum Aufhängen
+gid://shopify/Product/16767382421895	41->1	Künstliche Blumen im Topf · 1 Stück
+gid://shopify/Product/16767385207175	148->1	Seifenblumen-Hund mit Rosen · 40 cm
+gid://shopify/Product/16767386911111	28->3	Stiefelette aus Rindsleder mit Reissverschluss
+gid://shopify/Product/16767389794695	40->0	Kissen Sandwich-Keks, Ø 35 cm
+gid://shopify/Product/16767391302023	8->2	Schneemann-Brosche mit Perle und Emaille
+gid://shopify/Product/16767395430791	23->0	Brosche Weizenähre, gold oder silber
+gid://shopify/Product/16767398216071	27->3	Sneaker aus Superfaser und Mesh
+gid://shopify/Product/16767399068039	12->0	Tulpen-Brosche mit Kristallen, 6,5 cm
+gid://shopify/Product/16767400444295	63->1	3D-Projektionsspielzeug Eichhörnchen für Hunde
+gid://shopify/Product/16767403327879	9->1	Herren-Sneaker aus Sonnenschirmstoff · flach
+gid://shopify/Product/16767404605831	11->0	Herren-Armbanduhr aus Holz mit Quarzwerk
+gid://shopify/Product/16767405261191	44->0	Brosche Pferd mit Kristallen, 1,6 cm
+gid://shopify/Product/16767407030663	76->0	Herren-Loafer aus Leder mit Horsebit
+gid://shopify/Product/16767408800135	11->0	Smartwatch mit Touchscreen, Gesundheits- & Schlafdaten
+gid://shopify/Product/16767413485959	28->0	Mini-Action-Cam mit Bildstabilisierung, 4K
+gid://shopify/Product/16767415845255	52->3	Schlüsselanhänger aus Kunstleder, 10er-Set
+gid://shopify/Product/16767416041863	15->2	Schlüsselanhänger Gürtel · 9,7 cm
+gid://shopify/Product/16767426691463	31->0	Schlüsselanhänger Messing Tieranhänger
+gid://shopify/Product/16767427838343	92->3	Hundemantel, wattiert, Winter
+gid://shopify/Product/16767431967111	10->2	Hundeweste mit USB-Heizung
+gid://shopify/Product/16767432556935	22->2	Hundehalsband mit AirTag-Schutzhülle
+gid://shopify/Product/16767434621319	107->0	Hundejacke mit Heizung und USB-Anschluss
+gid://shopify/Product/16767435571591	72->0	Hundemantel für kalte Tage, mittelschwer
+gid://shopify/Product/16767437144455	77->3	Hundejacke mit Rollkragen, winddicht
+gid://shopify/Product/16767438717319	13->0	Katzenpullover aus Polyester, Grösse XS–XL
+gid://shopify/Product/16767439077767	9->0	Haustier-Brustgeschirr mit Leine
+gid://shopify/Product/16767439896967	9->0	Sandale mit Klettverschluss für Kleinkinder
+gid://shopify/Product/16767440781703	44->0	Lauflernschuhe mit weicher Baumwollsohle
+gid://shopify/Product/16767443042695	51->1	Hundegeschirr aus Oxford · Brustgurt mit Leine
+gid://shopify/Product/16767444025735	8->0	Kinderslipper mit Tiermotiv
+gid://shopify/Product/16767444418951	19->0	Strickpullover für Hunde und Katzen, XS–XL
+gid://shopify/Product/16767445303687	16->0	Holz-Kugelbahn mit Kugeln zum Bauen
+gid://shopify/Product/16767445401991	157->0	Hundepullover, zweibeinig, Baumwolle
+gid://shopify/Product/16767453397383	96->1	Penguin Tower - Balancierspiel für Kinder
+gid://shopify/Product/16767454478727	10->2	Paillettenkleid mit Trägern und Rückenausschnitt
+gid://shopify/Product/16767458705799	8->1	Auto-Modell-Bausatz · 298 Teile
+gid://shopify/Product/16767458869639	25->0	Halloween-Pullover für Hunde · S/M/L
+gid://shopify/Product/16767461032327	128->1	Hundepullover aus Fleece · 4 Grössen
+gid://shopify/Product/16767461556615	33->3	Tierische Relief-Bauklötze · 38 Teile
+gid://shopify/Product/16767462572423	54->2	Kapuzenpullover für Hunde · XS–FB
+gid://shopify/Product/16767463293319	83->0	Hundekapuzenpullover aus Baumwolle
+gid://shopify/Product/16767464079751	94->0	Haustierpullover · Grösse XS–XXL
+gid://shopify/Product/16767468306823	37->0	Fahrrad-Lenkertasche mit EVA-Hartschale
+gid://shopify/Product/16767468339591	13->2	Yoga-Rad für Rücken und Dehnübungen
+gid://shopify/Product/16767468372359	85->0	Brusttasche mit USB-Ladefunktion
+gid://shopify/Product/16767468601735	75->0	Herren-Umhängetasche aus Leder, 2 Grössen
+gid://shopify/Product/16767468700039	24->0	Gürteltasche aus Rindsleder · 15 × 5 × 13 cm
+gid://shopify/Product/16767468732807	47->0	Drahtloser Signal-Detektor mit Alarm
+gid://shopify/Product/16767468863879	35->0	Holz-Wecker mit digitaler Temperatur- und Feuchtigkeitsanzei
