@@ -262,7 +262,7 @@ for(let page=PSTART;page<PSTART+PAGES;page++){
  lastPage=page;
  for(const p of list){
   const nm=p.productNameEn||'';
-  if(!nm||done.has(String(p.pid))||BAN.test(nm)||akkuEinzeln(nm))continue;
+  if(!nm||done.has(String(p.pid))||BAN.test(nm)||akkuEinzeln(nm,p.categoryName||''))continue;   // 07.12.2026: mit CJ-Kategorie
   const _pp=(''+p.sellPrice).split('--'); const _lo=parseFloat(_pp[0])||0, _hi=parseFloat(_pp[1]||_pp[0])||_lo; if(_hi<1.5||_lo>90)continue;
   // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): _hi/_lo sieht nur «a -- b» — «4.41-12.22» (ein Bindestrich) bliebe _hi=_lo. Darum die gemeinsame
   // Entscheidung aus cj_preis.mjs (beide Schreibweisen). chf() preist mit der OBEREN Zahl; ab Faktor SPANNE_MAX (Standard 5; 0 = aus) nicht anlegen.

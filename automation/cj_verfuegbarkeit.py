@@ -326,7 +326,7 @@ def rueckholen(pfad):
         # RISIKO-Tags (23.09.2026, Gegenpruefung): ein Draft mit Grund-Tag ist fuer JEDEN Rueckholer gesperrt —
         # Verlustartikel, Schutzausruestung ohne Norm, Stecker, CH-Versand. Nur der Schreiber des Grundes hebt ihn.
         risiko = {"verlust-auto-draft", "marge-verlust-draft", "schutz-norm-unklar", "stecker-unpassend-ch",
-                  "cj-keine-ch-versandoption", "cj-nicht-versendbar-ch", "handklinge-kein-ch-versand",
+                  "cj-keine-ch-versandoption", "cj-nicht-versendbar-ch", "handklinge-kein-ch-versand", "akku-einzeln-kein-ch-versand",   # 07.12.2026: Einzel-Akku-Urteil
                   "heilversprechen-draft", "nicht-lieferbar-ch", "ausverkauft-lieferant",
                   "adult-auto-draft", "arzneimittel-ohne-zulassung", "fremdmarke-bild", "bild-passt-nicht", "medizinprodukt-pruefen"} & set(p.get("tags") or [])
         if risiko:

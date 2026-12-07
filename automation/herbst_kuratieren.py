@@ -263,7 +263,7 @@ AKKU = re.compile(r"USB|Akku|wiederaufladbar|Batterie|kabellos", re.I)
 SPERR_TAGS = {"bild-zu-klein", "medizinprodukt-pruefen", "18plus", "raucher", "waffengesetz-verboten",
               "nicht-bewerben", "nicht-live-moebel-sperrig", "niedrig-bewertet-nicht-bewerben", "nur-onlineshop",
               "duplikat-auto-draft", "hype-bild-schwach", "stecker-unklar", "titel-englisch-uebersetzen",
-              "handklinge-kein-ch-versand", "cj-keine-ch-versandoption", "nicht-lieferbar-ch",
+              "handklinge-kein-ch-versand", "akku-einzeln-kein-ch-versand", "cj-keine-ch-versandoption", "nicht-lieferbar-ch",
               "ausverkauft-lieferant", "keine-lieferanten-ref", "arzneimittel-ohne-zulassung", "adult-auto-draft"}
 if gs is not None:
     SPERR_TAGS |= set(gs.AUSSCHLUSS_TAGS)

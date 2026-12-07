@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { nachlauf } from './eimer_etikette.mjs';   // 02.10.: Eimer-Boden für Massen-Schreiber
 import { istKlinge, istHandklinge } from './klingenregel.mjs';
+import { akkuGrund } from './lib/akku_einzeln.mjs';   // 07.12.2026: Einzel-Akkus (UN3480) = kein CH-Versand — dieser Importer kannte die Regel bisher gar nicht
 import { nurAltnetz, DRAFT_TAG as MOBILFUNK_TAG } from './mobilfunk.mjs';   // 10.10.2026: nur 2G/3G = in CH ohne Netz
 import { schonBeansprucht } from './cj_claim.mjs';
 import { catTags, saisonTags, DESINFEKTION_TAGS } from './cat_tags.mjs';
@@ -369,6 +370,8 @@ for (let ji = 0; ji < JOBS.length; ji++) {
         // 03.12.2026 (Landeseiten-QA B04): DIY_PRODUCT = CJ-Personalisierungsware (customizationVersion, Foto/Name/Gravur der Kundin). Der Shop hat keinen Eingabeweg und
         // cj_order_engine gibt keinen Kundenwunsch an CJ weiter → gar nicht erst importieren (alle 16 DIY-Einträge im CJ-Cache waren Personalisierungsware; Grind v2 auf main sperrt dieselbe Klasse).
         if (pt && pt !== 'ORDINARY_PRODUCT') { continue; }
+        // 07.12.2026: Einzel-Akku (Kategorie «Batteries» oder Name) schon an der Liste, vor der Detailabfrage (spart 10 CJ-Punkte); gemessen: der GoPro-Akku mit «Charger Kit» ging am selben Tag aktiv ins Sortiment.
+        { const ag = akkuGrund(cand.productNameEn || '', cand.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(cand.productNameEn || '').slice(0, 70)}`); continue; } }
         st.n++;   // relevant UND einzeln lieferbar — schon importiert zählt mit (der Begriff ist dann abgedeckt)
         if (!done.has(String(cand.pid)) && !versucht.has(String(cand.pid))) st.kand.push(String(cand.pid));
       }
@@ -385,6 +388,7 @@ for (let ji = 0; ji < JOBS.length; ji++) {
   if (!hatVorgabe(pid) && !kontingentFrei()) { kiLeer = true; if (st) st.textFehlt = true; console.log('PAUSE: Text-KI leer — keine CJ-Detailabfrage'); break; }
   const dj = await cj(`/product/query?pid=${pid}`); await sleep(1300);
   const d = dj.data || {};
+  { const ag = akkuGrund(d.productNameEn || '', d.categoryName || ''); if (ag) { console.log(`  ⛔ Einzel-Akku (${ag}) übersprungen: ${String(d.productNameEn || '').slice(0, 70)}`); continue; } }   // 07.12.2026: Gegenprüfung mit der Detail-Kategorie (Einzelaufträge «pid:» kommen ohne Listeneintrag)
   const imgs = (d.productImageSet || []).filter(u => /^https/.test(u)).slice(0, 20);
   if (imgs.length < 2) { console.log('✗ zu wenig Bilder:', item); continue; }
   const feats = (d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

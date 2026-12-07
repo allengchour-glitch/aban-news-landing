@@ -2859,6 +2859,27 @@ fi
       fi
     fi
   fi
+  # 07.12.2026: Einzel-Akku-Wache (UN3480, Regel lib/akku_einzeln.mjs). Gemessen: 26 aktive Einzel-Akkus trotz der Regel vom 24.11. (die Regel griff nur bei Namen, die mit dem Lithium-Wort beginnen,
+  # und cj_sku_import kannte sie nicht). Täglich: bestätigte Handles + «aktiv trotz Sperr-Tag» (Ping-Pong) draften (FIX=1), neue Titel-Verdächtige nur MELDEN (dropship/AKKU-EINZELN.md).
+  # Kein Kindprozess im Skript; nach dem Klingen-Lauf (gleicher Voll-Export, 2 h Zwischenspeicher) und nie neben ihm (flock-Probe), sonst kollidieren zwei Bulk-Exporte.
+  AKW=/tmp/akku_einzeln_wache.log
+  if [ -f "$REPO/automation/akku_einzeln_wache.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$AKW" 2>/dev/null || echo 0) ))
+    if { [ "$ALTER" -gt 86400 ] || absturz_nachholen "$AKW" || still_gestorben "$AKW"; } && flock -n /tmp/lock_klinge_ch.lock true; then
+      AKW_VORIG=$(letzter_lauf "$AKW")
+      touch "$AKW"
+      ( cd "$REPO" && setsid bash -c \
+          "exec 9>/tmp/lock_akku_einzeln.lock; flock -n 9 || exit 0; exec >> \"$AKW\" 2>&1; \
+           FIX=1 exec python3 automation/akku_einzeln_wache.py" 9>&- & )
+      if [ -s "$AKW" ] && printf '%s\n' "$AKW_VORIG" | grep -q "Traceback\|Error:\|unklar"; then
+        echo "$(date -u +%H:%M) ⚠️ Einzel-Akku-Wache: letzter Lauf unklar ($AKW)"
+      elif printf '%s\n' "$AKW_VORIG" | grep -q "AKKU-EINZELN:"; then
+        AKW_Z=$(printf '%s\n' "$AKW_VORIG" | grep "AKKU-EINZELN:" | tail -n 1)
+        # still, solange nichts offen ist: nur melden, wenn Verdächtige warten oder etwas aktiv trotz Sperr-Tag war
+        if ! printf '%s\n' "$AKW_Z" | grep -q "· 0 aktiv mit Sperr-Tag · 0 neu verdächtig"; then echo "$(date -u +%H:%M) $AKW_Z"; fi
+      fi
+    fi
+  fi
   # 30.11.2026: Saisonware mit hartem Datum (Adventskalender, CJ-Direktversand 10–20 WT) täglich aus dem Verkauf, solange die Lieferfrist den Anlass verfehlt.
   # Betreiber bestätigte die Klasse («Ja, alle 21 auf DRAFT»); Obergrenze 40/Lauf, Manifest dropship/saison-ware/manifest.jsonl, Rückweg --zurueck advent.
   SWW=/tmp/saison_ware_wache.log

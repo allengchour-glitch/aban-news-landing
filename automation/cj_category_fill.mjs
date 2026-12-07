@@ -738,7 +738,7 @@ for(const [cat,label] of grp.cats){
    if(total>=CAP)break;
    const nm=p.productNameEn||''; if(!nm||done.has(String(p.pid))||(grp.ban&&grp.ban.test(nm)))continue;
    if(laserVerboten(nm)){console.log(`  ⛔ Laserpointer (V-NISSG) übersprungen: ${nm.slice(0,60)}`);continue;}
-   if(akkuEinzeln(nm)){console.log(`  ⛔ Einzel-Akku (kein CH-Versand) übersprungen: ${nm.slice(0,60)}`);continue;}
+   if(akkuEinzeln(nm,p.categoryName||'')){console.log(`  ⛔ Einzel-Akku (kein CH-Versand) übersprungen: ${nm.slice(0,60)}`);continue;}   // 07.12.2026: mit CJ-Kategorie («Batteries») — der Namens-Anker allein liess 15 von 15 durch
    if(waffenNachbildung(nm)){console.log(`  ⛔ Schusswaffen-Nachbildung übersprungen: ${nm.slice(0,60)}`);continue;}
    const pr=parseFloat((''+p.sellPrice).split('--')[0])||0; if(pr<grp.minP||pr>grp.maxP)continue;
    // PREIS-SPANNE (07.12.2026, Auftrag preis_ausreisser_importer_filter): das Fenster oben liest nur die UNTERE Zahl, chf() preist mit der OBEREN
