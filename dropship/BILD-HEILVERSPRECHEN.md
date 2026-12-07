@@ -1,12 +1,14 @@
-# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-06 12:51 UTC
+# Hauptbilder mit Krankheits-/Heilversprechen — Stand 2026-12-07 08:55 UTC
 
-Geprüft (Ledger): 2711 · getauscht: 4 · ohne sauberes Ersatzbild: 5 · unlesbar: 13
+Geprüft (Ledger): 2758 · getauscht: 4 · ohne sauberes Ersatzbild: 5 · belassen (von Hand gesichtet): 0 · unlesbar: 13
+
+Dieser Lauf: 47 geprüft · 0 Befunde · SCHARF · Treffer je Wort: {}
 
 ## Befunde dieses Laufs
 
 
 
-## Ohne sauberes Ersatzbild (Betreiber-Entscheid: Bild ersetzen oder Produkt aus dem Verkauf)
+## Ohne sauberes Ersatzbild (Sitzung sichtet die Galerie am Kontaktbogen: Bild von Hand wählen — Muster dropship/bild-heilversprechen-wearable-0712/manuell_tausch.py — oder Werbekanäle sperren; kein Draft)
 
 - eelhoe-hand-und-fusspflegespray-548930 · KEIN-ERSATZ:soriasis
 - kopfhaut-beruhigungscreme-842882 · KEIN-ERSATZ:dermatit,psoriasis,soriasis

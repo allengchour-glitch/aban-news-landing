@@ -13,12 +13,21 @@ Lauf mit UPGRADE=1), Uhren mit fremder Liste, schon im Ledger quittierte Handles
 
     python3 automation/uhren_specs_vorn.py                 Trockenlauf: Zahlen, schreibt NICHTS
     python3 automation/uhren_specs_vorn.py --schreiben     schreibt dropship/_cj_specs_vorn.txt (atomar)
+    python3 automation/uhren_specs_vorn.py --fortschritt   Zähler + Stand der Vorrang-Liste + Stichprobe + Tempo-Zeile (nur Lesen)
     python3 automation/uhren_specs_vorn.py --selbsttest    offline, mit Ködern
     python3 automation/uhren_specs_vorn.py --mutation      Mutationsprobe des Selbsttests
 Liest nur Shopify (Uhren, Bestellpositionen ohne Kundendaten) und Dateien im Repo; KEIN CJ-Aufruf, keine Schreibung im Shop.
 Rückweg: Umgebung des Nachtrags VORN=0 oder die Datei löschen.
+
+TEMPO-WÄCHTER (07.12.2026, Folgeaufgabe 3 aus «mach du alle aufgaben für mich»): Ziel = «Uhren ohne Faktenblock unter 60 % bis 20.12.2026». Die Zahl stand täglich im
+Log von tools/taegliche_pruefungen.py, aber niemand sah, ob das Tempo reicht (nötig ~26 Blöcke/Tag, geschrieben ~18–20). `tempo()` rechnet es aus einem
+Tagesverlauf (dropship/_uhren_datenblatt_verlauf.tsv); `--fortschritt` druckt es als 4. Zeile («Tempo: …», bei zu langsam «⚠️ TEMPO: …» + Handlungshinweis).
+    VERLAUF_SCHREIBEN=1 python3 automation/uhren_specs_vorn.py --fortschritt   schreibt ZUSÄTZLICH die Zeile des UTC-Tages (der Tagesblock des Aufsehers setzt das;
+                                                                               ohne die Variable schreibt --fortschritt NICHTS)
+    UHREN_VERLAUF_DATEI=/pfad.tsv                                              lenkt die Verlaufsdatei um (Tests, Proben)
+Rückweg Tempo: VERLAUF_SCHREIBEN weglassen (dann wird nichts geschrieben); die Datei darf bleiben oder gelöscht werden (dann «Verlauf zu kurz»).
 """
-import json, os, re, subprocess, sys, tempfile, time
+import datetime, hashlib, json, math, os, re, subprocess, sys, tempfile, time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HIER)
@@ -29,6 +38,13 @@ GSC = os.path.join(ROOT, "dropship", "_gsc_seiten.json")
 LANDE = os.path.join(ROOT, "dropship", "_chatgpt_landeseiten.json")
 BESUCHT = os.path.join(ROOT, "dropship", "_besuchte_seiten_geprueft.tsv")
 BEST_TAGE = int(os.environ.get("BESTELL_TAGE", "100"))
+VERLAUF = os.path.join(ROOT, "dropship", "_uhren_datenblatt_verlauf.tsv")   # Tagesverlauf für den Tempo-Wächter (umlenkbar: UHREN_VERLAUF_DATEI)
+VERLAUF_KOPF = "# datum\tgesamt\tohne\tmit\tvorrang_gesetzt\tvorrang_offen"
+ZIEL_PROZENT = 60.0            # Ziel (Betreiber-Auftrag 06.12.): Uhren OHNE Faktenblock unter 60 % …
+ZIEL_DATUM = "2026-12-20"      # … bis zu diesem Tag
+TEMPO_FENSTER = 7              # Tage: der Tempo-Wächter rechnet vom ältesten Messpunkt der letzten 7 Tage bis heute
+TEMPO_WARN = "⚠️ TEMPO: "      # Präfix der Warnzeile — tools/taegliche_pruefungen.py erkennt «⚠️ TEMPO» (der Selbsttest dort liest diese Zeile aus tempo_zeile())
+TEMPO_HINWEIS = "Vorrang-Liste und SPECS_ANTEIL_S prüfen (automation/cj_specs_backfill.mjs, dropship/_cj_specs_vorn.txt)"
 
 BLOCK_RE = re.compile(r'<div class="ls-produktdetails">[\s\S]*?</div>')                 # gleiche Erkennung wie tools/cj_details_vergleich.py
 FREMD_RE = re.compile(r'<h4>Details</h4>|class="(?:ls-feed-details|gmc-details)"')
@@ -153,6 +169,224 @@ def fortschritt(paare, ledger):
     return z
 
 
+# ----------------------------------------------------------------------------- Tempo-Wächter (rein, ohne Netz)
+def _tag(s):
+    """'JJJJ-MM-TT' → date; alles andere → None."""
+    s = str(s).strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return None
+    try:
+        return datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def _ganz(x):
+    """Zahl aus einem Verlaufsfeld; leer oder unlesbar → None (ein leeres Feld bricht nichts)."""
+    if isinstance(x, bool):
+        return None
+    try:
+        return int(x) if isinstance(x, (int, float)) else int(str(x).strip())
+    except (ValueError, OverflowError):
+        return None
+
+
+def _zahl(x):
+    """Betrag für die Textzeile: ab 10 ganz, darunter eine Nachkommastelle (5.0 → «5»), unter 0.1 zwei."""
+    x = abs(x)
+    if x >= 10:
+        return f"{x:.0f}"
+    s = f"{x:.1f}" if x >= 0.1 else f"{x:.2f}"
+    return s[:-2] if s.endswith(".0") else s
+
+
+def _vz(x):
+    """Änderung der Uhren ohne Block je Tag mit Vorzeichen: fällt die Zahl, steht «−» (so liest sich -22/Tag als «22 weniger»)."""
+    if x > 0:
+        return "−" + _zahl(x)
+    if x < 0:
+        return "+" + _zahl(x)
+    return "±0"
+
+
+def _dm(d, bezug):
+    """Datum für die Zeile: «24.12.», mit Jahr nur wenn es nicht das des Bezugstags ist."""
+    return d.strftime("%d.%m.") if d.year == bezug.year else d.strftime("%d.%m.%Y")
+
+
+def tempo(verlauf, gesamt, ohne, heute, ziel_prozent=ZIEL_PROZENT, ziel_datum=ZIEL_DATUM):
+    """Rein (kein Netz, keine Datei): schafft der Nachtrag «Uhren OHNE Faktenblock unter ziel_prozent % bis ziel_datum»?
+    verlauf: [(datum 'JJJJ-MM-TT', gesamt, ohne)] (Felder dürfen None sein); heute: 'JJJJ-MM-TT'; gesamt/ohne: die Zahlen von HEUTE.
+    Messpunkte: der älteste Verlaufseintrag der letzten 7 Tage (Alter 1…7 Tage) und heute mit den übergebenen Zahlen. Ein Eintrag von heute (Alter 0)
+    und Zukünftiges zählen nicht — heute gilt der frische Wert, nie die Datei.
+    → {'status': erreicht | im_plan | zu_langsam | kein_fortschritt | zu_kurz,
+       'pro_tag': Uhren ohne Block, die je Tag wegfallen (positiv = besser); None bei 'zu_kurz',
+       'noetig_pro_tag': max(0, ohne − Ziel) / Resttage; 0.0 bei 'erreicht' (Gleichstand mit dem Ziel zählt als erreicht); None, wenn das Ziel-Datum heute oder vorbei ist,
+       'prognose': date, an dem das Ziel bei gleichem Tempo erreicht wird (None ohne Fortschritt oder bei 'erreicht'),
+       'text': eine Zeile «Tempo: …»}   (Warnzeile mit ⚠️ und Hinweis: tempo_zeile)"""
+    d_heute, d_ziel = _tag(heute), _tag(ziel_datum)
+    if d_heute is None or d_ziel is None:
+        raise ValueError(f"Datum unlesbar: heute={heute!r} ziel_datum={ziel_datum!r}")
+    ueberschuss = ohne - ziel_prozent * gesamt / 100.0     # so viele Uhren ohne Block müssen noch wegfallen
+    rest = (d_ziel - d_heute).days
+    alt = None                                             # ältester Messpunkt der letzten 7 Tage: (Alter in Tagen, ohne)
+    for e in verlauf or []:
+        try:
+            d, o = _tag(e[0]), _ganz(e[2])
+        except (TypeError, IndexError):
+            continue
+        if d is None or o is None:
+            continue
+        alter = (d_heute - d).days
+        if 1 <= alter <= TEMPO_FENSTER and (alt is None or alter > alt[0]):
+            alt = (alter, o)
+    pro_tag = (alt[1] - ohne) / alt[0] if alt else None
+    noetig = prognose = None
+    if ueberschuss <= 0:
+        status, noetig = "erreicht", 0.0
+    elif rest <= 0:
+        status = "zu_langsam"                              # Ziel-Datum ist da (oder vorbei) und das Ziel nicht erreicht
+    else:
+        noetig = ueberschuss / rest
+        if alt is None:
+            status = "zu_kurz"
+        elif pro_tag <= 0:
+            status = "kein_fortschritt"
+        elif pro_tag >= noetig:
+            status = "im_plan"
+        else:
+            status = "zu_langsam"
+    if ueberschuss > 0 and pro_tag is not None and pro_tag > 0:
+        prognose = d_heute + datetime.timedelta(days=math.ceil(ueberschuss / pro_tag))
+    zp = f"{ziel_prozent:g}"
+    proz = 100.0 * ohne / gesamt if gesamt else 0.0
+    if status == "erreicht":
+        text = f"Tempo: Ziel erreicht (ohne Block {proz:.1f} %, Ziel {zp} %) — ERREICHT"
+    elif status == "zu_kurz":
+        text = "Tempo: Verlauf zu kurz (1 Messpunkt) — ab morgen"
+    elif rest <= 0:
+        text = f"Tempo: Ziel {zp} % bis {_dm(d_ziel, d_heute)} nicht erreicht (ohne Block {proz:.1f} %) — Ziel verfehlt"
+        if prognose:
+            text += f" · bei gleichem Tempo am {_dm(prognose, d_heute)}"
+    elif status == "kein_fortschritt":
+        text = f"Tempo: kein Fortschritt ({_vz(pro_tag)}/Tag, nötig −{_zahl(noetig)}/Tag) — KEIN FORTSCHRITT"
+    else:
+        text = (f"Tempo: {_vz(pro_tag)}/Tag (nötig −{_zahl(noetig)}/Tag) → Ziel {zp} % voraussichtlich am {_dm(prognose, d_heute)}"
+                f" — {'IM PLAN' if status == 'im_plan' else 'ZU LANGSAM'}")
+    return {"status": status, "pro_tag": pro_tag, "noetig_pro_tag": noetig, "prognose": prognose, "text": text}
+
+
+def tempo_zeile(t):
+    """Ausgabezeile zu tempo(): «Tempo: …»; bei 'zu_langsam' und 'kein_fortschritt' «⚠️ TEMPO: …» plus Handlungshinweis (der Aufseher meldet nur ⚠️-Zeilen)."""
+    s = t["text"]
+    if t["status"] in ("zu_langsam", "kein_fortschritt"):
+        return TEMPO_WARN + (s[len("Tempo: "):] if s.startswith("Tempo: ") else s) + " — " + TEMPO_HINWEIS
+    return s
+
+
+# ----------------------------------------------------------------------------- Verlaufsdatei (Text rein, Datei atomar)
+def verlauf_parsen(text):
+    """Dateitext → [(datum, gesamt, ohne)] (rein). Kopf-/Kommentarzeilen, Leerzeilen und Unlesbares fallen weg; leere Felder (die Anfangszeile hat leere
+    vorrang_*-Spalten) brechen nichts; eine Zeile ohne lesbares «ohne» zählt nicht (gesamt darf fehlen: tempo() braucht es aus der Datei nicht)."""
+    aus = []
+    for z in (text or "").splitlines():
+        if not z.strip() or z.lstrip().startswith("#"):
+            continue
+        f = z.split("\t")
+        if len(f) < 3 or _tag(f[0]) is None or _ganz(f[2]) is None:
+            continue
+        aus.append((f[0].strip(), _ganz(f[1]), _ganz(f[2])))
+    return aus
+
+
+def verlauf_zeile(datum, gesamt, ohne, mit, gesetzt=None, offen=None):
+    """Eine Datenzeile (6 Spalten, None → leeres Feld)."""
+    return "\t".join("" if w is None else str(w) for w in (datum, gesamt, ohne, mit, gesetzt, offen))
+
+
+def verlauf_text(alt, neue_zeile):
+    """Rein: neue Datenzeile in den alten Dateitext einfügen. Je Datum EINE Zeile (derselbe Tag ersetzt, spätere Dubletten gewinnen), nach Datum
+    sortiert; der Kopf steht genau einmal oben; fremde Kommentarzeilen und unlesbare Zeilen bleiben unverändert erhalten (nichts wird still gestrichen)."""
+    datum = neue_zeile.split("\t")[0]
+    kopf, fremd, daten = [], [], {}
+    for z in (alt or "").splitlines():
+        if not z.strip():
+            continue
+        if z.lstrip().startswith("#"):
+            if z.strip() != VERLAUF_KOPF:
+                kopf.append(z)
+            continue
+        f = z.split("\t")
+        if len(f) < 3 or _tag(f[0]) is None:
+            fremd.append(z)
+        else:
+            daten[f[0].strip()] = z
+    daten[datum] = neue_zeile
+    return "\n".join([VERLAUF_KOPF] + kopf + fremd + [daten[k] for k in sorted(daten)]) + "\n"
+
+
+def verlauf_lesen(pfad):
+    """[(datum, gesamt, ohne)] aus der Datei; fehlt sie, ist der Verlauf leer (der erste Lauf legt sie an)."""
+    if not os.path.exists(pfad):
+        return []
+    with open(pfad, encoding="utf-8") as f:
+        return verlauf_parsen(f.read())
+
+
+def verlauf_schreiben(pfad, datum, gesamt, ohne, mit, gesetzt=None, offen=None):
+    """Tageszeile fortschreiben (atomar wie schreiben_atomar: Zwischendatei im selben Ordner, dann os.replace)."""
+    alt = open(pfad, encoding="utf-8").read() if os.path.exists(pfad) else ""
+    schreiben_atomar(pfad, verlauf_text(alt, verlauf_zeile(datum, gesamt, ohne, mit, gesetzt, offen)))
+
+
+def verlauf_pfad(env=None):
+    """Pfad der Verlaufsdatei: UHREN_VERLAUF_DATEI (Tests, Proben) oder dropship/_uhren_datenblatt_verlauf.tsv."""
+    e = os.environ if env is None else env
+    return e.get("UHREN_VERLAUF_DATEI") or VERLAUF
+
+
+def schreiben_erlaubt(env=None):
+    """NUR VERLAUF_SCHREIBEN=1 erlaubt das Fortschreiben; ohne, mit 0, leer oder «true» schreibt --fortschritt nichts (Handaufrufe sind reine Lesungen)."""
+    e = os.environ if env is None else env
+    return e.get("VERLAUF_SCHREIBEN") == "1"
+
+
+def lauf_fortschritt(uhren, vorn_pfad, ledger_pfad, verlauf_datei, heute, schreiben):
+    """Alle Zeilen von --fortschritt (ohne Netz): Zähler, Stand der Vorrang-Liste, Stichprobe, Tempo; bei schreiben=True zusätzlich die Tageszeile in
+    verlauf_datei fortschreiben (Rückmeldung als letzte Zeile). → (Zeilen, Exit-Code); Exit 1, wenn das Schreiben scheitert (der Aufseher meldet es dann ⚠️).
+    uhren: [{'handle','created','html'}]; vorn_pfad/ledger_pfad: Vorrang-Liste und Ledger des Nachtrags (fehlt die Vorrang-Liste: eine Hinweiszeile)."""
+    n = len(uhren)
+    zz = {"block": 0, "fremd": 0, "ohne": 0}
+    for u in uhren:
+        zz[zustand(u["html"])] += 1
+    ziel_de = _tag(ZIEL_DATUM).strftime("%d.%m.%Y")
+    zeilen = [f"Faktenblock «Uhren» (aktiv): {n} Produkte · ohne Block {zz['ohne']} ({100 * zz['ohne'] / max(1, n):.1f} %) · mit Block {zz['block']} · fremde Liste {zz['fremd']}   "
+              f"[Ziel: unter {ZIEL_PROZENT:g} % bis {ziel_de}; Ausgang 06.12.: 2153 von 2968 = 72.5 %]"]
+    gesetzt = offen = None
+    if os.path.exists(vorn_pfad):
+        vp = [tuple((z.rstrip("\n").split("\t") + [""])[:2]) for z in open(vorn_pfad, encoding="utf-8") if z.strip() and not z.startswith("#")]
+        led = [tuple((z.rstrip("\n").split("\t") + [""])[:2]) for z in open(ledger_pfad, encoding="utf-8") if z.strip()] if os.path.exists(ledger_pfad) else []
+        f = fortschritt(vp, led)
+        gesetzt, offen = f["gesetzt"], f["offen"]
+        zeilen.append(f"Vorrang-Liste: {f['gesamt']} Handles · gesetzt {f['gesetzt']} · schon eine Liste {f['hat_liste']} · ohne belegte Fakten {f['ohne_fakten']} · bei CJ ausgelistet {f['ausgelistet']} · sonst quittiert {f['sonst_quittiert']} · offen {f['offen']} (Stufe 1 offen: {f['stufe1_offen']})")
+        vh = {h for h, _ in vp}   # Stichprobe nur aus den Handles der Vorrang-Liste (sonst läse sie alte Blöcke vom 05.12.)
+        gs = {h for h, e in led if h in vh and re.match(r"(gesetzt|upgrade)-", e)}
+        probe = [u for u in uhren if u["handle"] in gs and zustand(u["html"]) == "block"][:5]
+        zeilen.append("Stichprobe (bis 5 gesetzte, live gelesen): " + (", ".join(f"{u['handle']}: {len(re.findall('<li>', BLOCK_RE.search(u['html']).group(0)))} Zeilen" for u in probe) or "noch keine"))
+    else:
+        zeilen.append("keine Vorrang-Liste (dropship/_cj_specs_vorn.txt fehlt)")
+    zeilen.append(tempo_zeile(tempo(verlauf_lesen(verlauf_datei), n, zz["ohne"], heute)))
+    rc = 0
+    if schreiben:
+        try:
+            verlauf_schreiben(verlauf_datei, heute, n, zz["ohne"], zz["block"], gesetzt, offen)
+            zeilen.append(f"Verlauf: Zeile für {heute} geschrieben ({os.path.basename(verlauf_datei)})")
+        except Exception as e:
+            zeilen.append(f"⚠️ Verlauf NICHT geschrieben: {type(e).__name__}: {e}")
+            rc = 1
+    return zeilen, rc
+
+
 # ----------------------------------------------------------------------------- Selbsttest (offline)
 def selbsttest():
     fehler = []
@@ -206,6 +440,141 @@ def selbsttest():
     ok(fz == {"gesamt": 7, "gesetzt": 2, "hat_liste": 0, "ohne_fakten": 1, "ausgelistet": 1, "sonst_quittiert": 1, "offen": 2, "stufe1_offen": 1},
        "Fortschritt: letzte Ledger-Zeile gilt (a: hat-liste → gesetzt), upgrade zählt als gesetzt, Ledger-Zeilen fremder Handles zählen nicht, Stufe-1-offen getrennt: " + str(fz))
     ok(fortschritt([], ll)["gesamt"] == 0 and fortschritt(pp, [])["offen"] == 7 and fortschritt(pp, [])["stufe1_offen"] == 3, "leere Liste / leeres Ledger: alles offen, 3 davon Stufe 1")
+
+    # ---- Tempo-Wächter (07.12.2026). Rechenbasis der Fälle: 1000 Uhren, Ziel 60 % = 600, Ziel-Datum 20.12. (Standard) — runde Zahlen, damit Gleichstände exakt sind
+    D = datetime.date
+    real_vorher = hashlib.sha256(open(VERLAUF, "rb").read()).hexdigest() if os.path.exists(VERLAUF) else None   # der Selbsttest darf die echte Verlaufsdatei nie berühren
+    T = lambda v, o, h, **kw: tempo(v, 1000, o, h, **kw)
+    V6 = [("2026-12-06", 1000, 720)]                     # Messpunkt vom 06.12.: 720 ohne Block
+    print("Tempo (rein):")
+    t = T(V6, 680, "2026-12-10")
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 10.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == D(2026, 12, 18),
+       f"tempo (a) im Plan: 40 Uhren in 4 Tagen = 10/Tag, nötig 80 in 10 Tagen = 8/Tag, Ziel am 18.12. ({t['status']}, {t['pro_tag']}, {t['noetig_pro_tag']}, {t['prognose']})")
+    ok(t["text"] == "Tempo: −10/Tag (nötig −8/Tag) → Ziel 60 % voraussichtlich am 18.12. — IM PLAN", "tempo (a) Text: " + t["text"])
+    t = T(V6, 685, "2026-12-10")
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.75 and t["noetig_pro_tag"] == 8.5 and t["prognose"] == D(2026, 12, 20),
+       f"tempo (a2) im Plan, Prognose rundet AUF (85 / 8.75 = 9.7 Tage → 10): {t['prognose']}")
+    t = T(V6, 700, "2026-12-10")
+    ok(t["status"] == "zu_langsam" and t["pro_tag"] == 5.0 and t["noetig_pro_tag"] == 10.0 and t["prognose"] == D(2026, 12, 30) and t["prognose"] > D(2026, 12, 20),
+       f"tempo (b) zu langsam: 5/Tag statt 10/Tag, Prognose 30.12. liegt nach dem Ziel-Datum ({t['status']}, {t['prognose']})")
+    ok(t["text"] == "Tempo: −5/Tag (nötig −10/Tag) → Ziel 60 % voraussichtlich am 30.12. — ZU LANGSAM", "tempo (b) Text: " + t["text"])
+    t = T(V6, 730, "2026-12-10")
+    ok(t["status"] == "kein_fortschritt" and t["pro_tag"] == -2.5 and t["noetig_pro_tag"] == 13.0 and t["prognose"] is None,
+       f"tempo (c) steigend: +2.5/Tag, nötig 13/Tag, keine Prognose ({t['status']}, {t['pro_tag']}, {t['prognose']})")
+    ok(t["text"] == "Tempo: kein Fortschritt (+2.5/Tag, nötig −13/Tag) — KEIN FORTSCHRITT", "tempo (c) Text: " + t["text"])
+    t = T(V6, 720, "2026-12-10")
+    ok(t["status"] == "kein_fortschritt" and t["pro_tag"] == 0.0 and t["prognose"] is None, f"tempo (c) Stillstand (±0) ist ebenfalls kein Fortschritt ({t['status']})")
+    t = T([], 700, "2026-12-10")
+    ok(t["status"] == "zu_kurz" and t["pro_tag"] is None and t["prognose"] is None and t["noetig_pro_tag"] == 10.0 and t["text"] == "Tempo: Verlauf zu kurz (1 Messpunkt) — ab morgen",
+       f"tempo (d) ein Messpunkt (leerer Verlauf): zu_kurz, Text «{t['text']}»")
+    ok(T([("2026-12-10", 1000, 690)], 700, "2026-12-10")["status"] == "zu_kurz", "tempo (d) ein Eintrag von HEUTE zählt nicht als zweiter Messpunkt (heute gilt der frische Wert)")
+    ok(T([("2026-12-02", 1000, 800)], 700, "2026-12-10")["status"] == "zu_kurz", "tempo (d) einziger Eintrag 8 Tage alt liegt ausserhalb des 7-Tage-Fensters → zu_kurz")
+    ok(T(V6 + [("2026-12-12", 1000, 100)], 680, "2026-12-10") == T(V6, 680, "2026-12-10"), "tempo (d) Einträge aus der Zukunft (Uhrenfehler) werden ignoriert")
+    t = T([], 590, "2026-12-10")
+    ok(t["status"] == "erreicht" and t["noetig_pro_tag"] == 0.0 and t["prognose"] is None and t["text"].endswith("— ERREICHT"), f"tempo (e) erreicht (590 < 600): {t['text']}")
+    ok(T([], 600, "2026-12-10")["status"] == "erreicht", "tempo (e) genau 60.0 % zählt als erreicht (Gleichstand; Ziel «60 %»)")
+    ok(T([], 601, "2026-12-10")["status"] == "zu_kurz", "tempo (e) 60.1 % ist noch nicht erreicht (Gegenprobe zur Grenze)")
+    ok(T(V6, 590, "2026-12-25")["status"] == "erreicht", "tempo (e) nach dem Ziel-Datum erreicht bleibt erreicht (nicht «Ziel verfehlt»)")
+    DATEI = (VERLAUF_KOPF + "\n2026-12-06\t2968\t2153\t815\t\t\n2026-12-07\t\t2133\t\t\t\n2026-12-08\t2990\t\t\t\t\n2026-12-09\t5\n2026-12-09\tx\ty\n"
+             "<<<<<<< HEAD\n\n# Kommentar\n2026-12-10\t2990\t2100\n")
+    vp = verlauf_parsen(DATEI)
+    ok(vp == [("2026-12-06", 2968, 2153), ("2026-12-07", None, 2133), ("2026-12-10", 2990, 2100)],
+       "tempo (f) leere Felder: Anfangszeile mit leeren vorrang-Spalten und leerem gesamt gelesen, leeres «ohne», Kurzzeile, Buchstaben, Konfliktmarke und Kommentar übersprungen: " + str(vp))
+    t = tempo(vp, 2990, 2050, "2026-12-11")
+    ok(t["status"] == "zu_langsam" and abs(t["pro_tag"] - 20.6) < 1e-9, f"tempo (f) aus der gelesenen Datei: Messpunkt 06.12. (5 Tage) → 20.6/Tag ({t['status']}, {t['pro_tag']})")
+    ok(tempo([("2026-12-06", 1000, None), ("2026-12-07", 1000, ""), ("kein-datum", 1, 1), (), None], 1000, 700, "2026-12-10")["status"] == "zu_kurz",
+       "tempo (f) leere/kaputte Einträge direkt im Verlauf: kein Absturz, nur zu_kurz")
+    t = T(V6, 650, "2026-12-21")
+    ok(t["status"] == "zu_langsam" and t["noetig_pro_tag"] is None and t["text"] == "Tempo: Ziel 60 % bis 20.12. nicht erreicht (ohne Block 65.0 %) — Ziel verfehlt",
+       f"tempo (g) Ziel-Datum überschritten, nicht erreicht → zu_langsam, «Ziel verfehlt»: {t['text']}")
+    t = T(V6, 650, "2026-12-20")
+    ok(t["status"] == "zu_langsam" and "Ziel verfehlt" in t["text"], "tempo (g) am Ziel-Tag selbst und nicht erreicht: keine Division durch 0 Resttage, «Ziel verfehlt»")
+    t = T([("2026-12-17", 1000, 700)], 650, "2026-12-21")
+    ok(t["status"] == "zu_langsam" and t["prognose"] == D(2026, 12, 25) and t["text"].endswith("— Ziel verfehlt · bei gleichem Tempo am 25.12."), "tempo (g) mit Tempo: «… bei gleichem Tempo am 25.12.»: " + t["text"])
+    ok(T([], 650, "2026-12-21")["status"] == "zu_langsam", "tempo (g) Ziel verfehlt gilt auch ohne Verlauf (nicht «zu kurz»)")
+    t = T([("2026-12-05", 1000, 720)], 680, "2026-12-10")
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 8.0 and t["noetig_pro_tag"] == 8.0 and t["prognose"] == D(2026, 12, 20),
+       f"tempo (h) Randfall: Tempo genau gleich dem nötigen (8/Tag) → im Plan, Ziel am Ziel-Tag ({t['status']})")
+    t = T([("2026-12-05", 1000, 719)], 680, "2026-12-10")
+    ok(t["status"] == "zu_langsam" and abs(t["pro_tag"] - 7.8) < 1e-9, f"tempo (h) Gegenprobe: 7.8/Tag statt 8/Tag → zu langsam ({t['status']})")
+    VF = [("2026-12-02", 1000, 800), ("2026-12-03", 1000, 760), ("2026-12-07", 1000, 700)]
+    t = T(VF, 690, "2026-12-10")
+    ok(t["status"] == "im_plan" and t["pro_tag"] == 10.0 and t["noetig_pro_tag"] == 9.0, f"tempo (i) 7-Tage-Fenster: Messpunkt ist 03.12. (7 Tage, (760−690)/7 = 10/Tag); der 8 Tage alte und der jüngere zählen nicht ({t['pro_tag']})")
+    ok(T(list(reversed(VF)), 690, "2026-12-10") == t, "tempo (i) unabhängig von der Reihenfolge der Einträge")
+    ok(T(V6 + [("2026-12-10", 1000, 999)], 680, "2026-12-10") == T(V6, 680, "2026-12-10"), "tempo (i) ein zusätzlicher Eintrag von heute ändert nichts (heute gilt der frische Wert)")
+    v = list(V6)
+    T(v, 680, "2026-12-10")
+    ok(v == V6, "tempo ändert seine Eingabe nicht")
+    try:
+        tempo([], 1000, 700, "kein-datum")
+        ok(False, "tempo: unlesbares Datum muss ValueError werfen")
+    except ValueError:
+        ok(True, "tempo: unlesbares Datum → ValueError (kein stilles «zu kurz»)")
+    ok(_vz(21.86) == "−22" and _vz(-3) == "+3" and _vz(0) == "±0" and _vz(7.8) == "−7.8" and _zahl(5.0) == "5" and _zahl(0.04) == "0.04" and _dm(D(2027, 1, 3), D(2026, 12, 28)) == "03.01.2027" and _dm(D(2026, 12, 24), D(2026, 12, 7)) == "24.12.",
+       "Zahlen-/Datumsformat: −22 / +3 / ±0 / −7.8 / 5 / 0.04, Jahr nur bei Jahreswechsel")
+    print("Tempo-Zeile:")
+    zl = tempo_zeile(T(V6, 700, "2026-12-10"))
+    ok(zl == "⚠️ TEMPO: −5/Tag (nötig −10/Tag) → Ziel 60 % voraussichtlich am 30.12. — ZU LANGSAM — " + TEMPO_HINWEIS and "\n" not in zl and zl.startswith(TEMPO_WARN), "zu_langsam → «⚠️ TEMPO: …» + Handlungshinweis, eine Zeile")
+    ok(tempo_zeile(T(V6, 730, "2026-12-10")).startswith("⚠️ TEMPO: kein Fortschritt") and tempo_zeile(T(V6, 730, "2026-12-10")).endswith(TEMPO_HINWEIS), "kein_fortschritt → ebenfalls ⚠️ mit Hinweis")
+    ok(tempo_zeile(T([], 650, "2026-12-21")).startswith("⚠️ TEMPO: Ziel 60 %") and "Ziel verfehlt" in tempo_zeile(T([], 650, "2026-12-21")), "Ziel verfehlt → ⚠️")
+    ok(all("⚠️" not in tempo_zeile(x) and tempo_zeile(x).startswith("Tempo: ") and TEMPO_HINWEIS not in tempo_zeile(x) for x in (T(V6, 680, "2026-12-10"), T([], 700, "2026-12-10"), T([], 590, "2026-12-10"))),
+       "im_plan / zu_kurz / erreicht → «Tempo: …» ohne ⚠️ und ohne Hinweis")
+    print("Verlaufsdatei:")
+    t1 = verlauf_text("", verlauf_zeile("2026-12-06", 2968, 2153, 815))
+    ok(t1 == VERLAUF_KOPF + "\n2026-12-06\t2968\t2153\t815\t\t\n", "Anfangszeile vom 06.12.: Kopf + 6 Spalten, die letzten beiden leer")
+    ok(verlauf_parsen(t1) == [("2026-12-06", 2968, 2153)], "die Anfangszeile wird gelesen (leere Spalten brechen nichts)")
+    t2 = verlauf_text(t1, verlauf_zeile("2026-12-07", 2988, 2133, 855, 19, 2127))
+    ok(t2.splitlines()[2] == "2026-12-07\t2988\t2133\t855\t19\t2127" and len(t2.splitlines()) == 3, "zweiter Tag wird angehängt")
+    t3 = verlauf_text(t2, verlauf_zeile("2026-12-07", 2988, 2100, 888, 50, 2096))
+    ok(len(t3.splitlines()) == 3 and t3.splitlines()[2] == "2026-12-07\t2988\t2100\t888\t50\t2096", "derselbe Tag ersetzt die Zeile (je Tag höchstens eine)")
+    t4 = verlauf_text(t3, verlauf_zeile("2026-12-05", 2950, 2160, 790))
+    ok([z.split("\t")[0] for z in t4.splitlines()[1:]] == ["2026-12-05", "2026-12-06", "2026-12-07"], "nach Datum sortiert, auch wenn ein früherer Tag später kommt")
+    t5 = verlauf_text("# eigener Kommentar\nmurks\n" + t4, verlauf_zeile("2026-12-08", 1, 1, 0))
+    ok(t5.count(VERLAUF_KOPF) == 1 and t5.splitlines()[0] == VERLAUF_KOPF and "# eigener Kommentar" in t5 and "\nmurks\n" in t5, "Kopf genau einmal oben; fremde Kommentare und unlesbare Zeilen bleiben erhalten (nichts wird still gestrichen)")
+    ok(verlauf_text(t5, verlauf_zeile("2026-12-08", 1, 1, 0)) == t5, "dieselbe Zeile noch einmal → Datei bitgleich (idempotent)")
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "v.tsv")
+        verlauf_schreiben(p, "2026-12-06", 2968, 2153, 815)
+        verlauf_schreiben(p, "2026-12-07", 2988, 2133, 855, 19, 2127)
+        verlauf_schreiben(p, "2026-12-07", 2988, 2131, 857, 21, 2125)
+        ok(verlauf_lesen(p) == [("2026-12-06", 2968, 2153), ("2026-12-07", 2988, 2131)] and open(p, encoding="utf-8").read().count("\n2026-12-07\t") == 1,
+           "Datei-Weg: anlegen, fortschreiben, derselbe Tag ersetzt — eine Zeile je Tag")
+        ok(not [f for f in os.listdir(td) if f.startswith(".vorn_")] and verlauf_lesen(os.path.join(td, "fehlt.tsv")) == [], "atomar (kein Zwischenfile bleibt liegen); fehlende Datei = leerer Verlauf")
+    print("Schalter und Pfad:")
+    ok(not schreiben_erlaubt({}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "0"}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": ""}) and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "true"})
+       and not schreiben_erlaubt({"VERLAUF_SCHREIBEN": "2"}) and schreiben_erlaubt({"VERLAUF_SCHREIBEN": "1"}), "geschrieben wird NUR bei VERLAUF_SCHREIBEN=1 (nicht gesetzt, 0, leer, true, 2 → nein)")
+    ok(verlauf_pfad({}) == VERLAUF and verlauf_pfad({"UHREN_VERLAUF_DATEI": ""}) == VERLAUF and verlauf_pfad({"UHREN_VERLAUF_DATEI": "/x/y.tsv"}) == "/x/y.tsv"
+       and VERLAUF.endswith(os.path.join("dropship", "_uhren_datenblatt_verlauf.tsv")), "Pfad: Standard dropship/_uhren_datenblatt_verlauf.tsv, UHREN_VERLAUF_DATEI lenkt um")
+    print("Fortschritt-Zeilen (lauf_fortschritt, offline):")
+    with tempfile.TemporaryDirectory() as td:
+        vorn, led, vf = (os.path.join(td, n) for n in ("vorn.txt", "led.txt", "verlauf.tsv"))
+        open(vorn, "w", encoding="utf-8").write("# kopf\nh1\tuhr-1-bestellt\nh2\tuhr-2\n")
+        open(led, "w", encoding="utf-8").write("h1\tgesetzt-8\n")
+        open(vf, "w", encoding="utf-8").write(VERLAUF_KOPF + "\n2026-12-06\t10\t8\t2\t\t\n")
+        U3 = [{"handle": "h1", "created": "2026-08-01", "html": BL}, {"handle": "h2", "created": "2026-08-02", "html": "<p>x</p>"}, {"handle": "h3", "created": "2026-08-03", "html": "<p>y</p>"}]
+        vor = open(vf, "rb").read()
+        zl4, rc = lauf_fortschritt(U3, vorn, led, vf, "2026-12-07", False)
+        ok(rc == 0 and len(zl4) == 4 and zl4[0].startswith("Faktenblock «Uhren» (aktiv): 3 Produkte · ohne Block 2 (66.7 %) · mit Block 1 · fremde Liste 0   [Ziel: unter 60 % bis 20.12.2026;")
+           and zl4[1].startswith("Vorrang-Liste: 2 Handles · gesetzt 1") and zl4[2] == "Stichprobe (bis 5 gesetzte, live gelesen): h1: 1 Zeilen" and zl4[3].startswith("Tempo: "),
+           "Zeilen: Zähler, Vorrang-Liste, Stichprobe, dann als 4. Zeile «Tempo: …»")
+        ok(open(vf, "rb").read() == vor and len(os.listdir(td)) == 3, "ohne Schreibschalter bleibt die Verlaufsdatei bitgleich und es entsteht keine Zwischendatei (schreibt NICHTS)")
+        zl5, rc = lauf_fortschritt(U3, vorn, led, vf, "2026-12-07", True)
+        ok(rc == 0 and len(zl5) == 5 and zl5[:4] == zl4 and zl5[4] == "Verlauf: Zeile für 2026-12-07 geschrieben (verlauf.tsv)", "mit Schreibschalter: dieselben 4 Zeilen + eine Quittung")
+        ok(open(vf, encoding="utf-8").read() == VERLAUF_KOPF + "\n2026-12-06\t10\t8\t2\t\t\n2026-12-07\t3\t2\t1\t1\t1\n", "geschriebene Zeile: Datum, gesamt 3, ohne 2, mit 1, Vorrang gesetzt 1 / offen 1")
+        lauf_fortschritt(U3, vorn, led, vf, "2026-12-07", True)
+        ok(open(vf, encoding="utf-8").read().count("2026-12-07\t") == 1, "zweiter Lauf am selben Tag ersetzt die Zeile (eine je Tag)")
+        vf2 = os.path.join(td, "v2.tsv")
+        zl3, rc = lauf_fortschritt(U3, os.path.join(td, "fehlt.txt"), led, vf2, "2026-12-07", True)
+        ok(len(zl3) == 4 and zl3[1] == "keine Vorrang-Liste (dropship/_cj_specs_vorn.txt fehlt)" and zl3[2].startswith("Tempo: Verlauf zu kurz")
+           and open(vf2, encoding="utf-8").read().splitlines()[1] == "2026-12-07\t3\t2\t1\t\t", "ohne Vorrang-Liste: Hinweiszeile, Tempo folgt, Vorrang-Spalten bleiben leer")
+        zl6, rc = lauf_fortschritt(U3, vorn, led, os.path.join(td, "gibtsnicht", "v.tsv"), "2026-12-07", True)
+        ok(rc == 1 and zl6[-1].startswith("⚠️ Verlauf NICHT geschrieben: "), "Schreibfehler → Exit 1 und eine laute Zeile (der Aufseher meldet sie ⚠️), kein stilles Scheitern")
+    import inspect
+    q = inspect.getsource(main)
+    ok('lauf_fortschritt(uhren, VORN, LEDGER, verlauf_pfad(), time.strftime("%Y-%m-%d", time.gmtime()), schreiben_erlaubt())' in q and q.index("lauf_fortschritt(") < q.index("lade_signale("),
+       "Verdrahtung: main() ruft --fortschritt mit verlauf_pfad() und schreiben_erlaubt() (kein festes True), ohne vorher Signale/Bestellungen zu laden")
+    real_nachher = hashlib.sha256(open(VERLAUF, "rb").read()).hexdigest() if os.path.exists(VERLAUF) else None
+    ok(real_vorher == real_nachher, "der Selbsttest hat die echte Verlaufsdatei nicht berührt")
     print(f"uhren_specs_vorn selbsttest: {'ALLES OK' if not fehler else str(len(fehler)) + ' FEHLER'}")
     return 0 if not fehler else 1
 
@@ -305,25 +674,12 @@ def main(a):
     if "--mutation" in a:
         return mutation()
     uhren = lade_uhren()
+    if "--fortschritt" in a:   # Zähler (Ziel Auftrag: «ohne Block» unter 60 % bis 20.12.2026) + Stand der Vorrang-Liste + Stichprobe + Tempo; braucht weder Signale noch Bestellungen
+        zeilen, rc = lauf_fortschritt(uhren, VORN, LEDGER, verlauf_pfad(), time.strftime("%Y-%m-%d", time.gmtime()), schreiben_erlaubt())
+        print("\n".join(zeilen))
+        return rc
     sig = lade_signale({u["handle"] for u in uhren})
     quittiert = {z.split("\t")[0] for z in open(LEDGER, encoding="utf-8") if z.strip()} if os.path.exists(LEDGER) else set()
-    if "--fortschritt" in a:   # wöchentlicher Zähler (Ziel Auftrag: «ohne Block» unter 60 % bis 20.12.2026) + Stand der Vorrang-Liste + Stichprobe zum Zurücklesen
-        n = len(uhren); zz = {"block": 0, "fremd": 0, "ohne": 0}
-        for u in uhren:
-            zz[zustand(u["html"])] += 1
-        print(f"Faktenblock «Uhren» (aktiv): {n} Produkte · ohne Block {zz['ohne']} ({100 * zz['ohne'] / max(1, n):.1f} %) · mit Block {zz['block']} · fremde Liste {zz['fremd']}   [Ziel: unter 60 % bis 20.12.2026; Ausgang 06.12.: 2153 von 2968 = 72.5 %]")
-        if os.path.exists(VORN):
-            vp = [tuple((z.rstrip("\n").split("\t") + [""])[:2]) for z in open(VORN, encoding="utf-8") if z.strip() and not z.startswith("#")]
-            led = [tuple((z.rstrip("\n").split("\t") + [""])[:2]) for z in open(LEDGER, encoding="utf-8") if z.strip()] if os.path.exists(LEDGER) else []
-            f = fortschritt(vp, led)
-            print(f"Vorrang-Liste: {f['gesamt']} Handles · gesetzt {f['gesetzt']} · schon eine Liste {f['hat_liste']} · ohne belegte Fakten {f['ohne_fakten']} · bei CJ ausgelistet {f['ausgelistet']} · sonst quittiert {f['sonst_quittiert']} · offen {f['offen']} (Stufe 1 offen: {f['stufe1_offen']})")
-            vh = {h for h, _ in vp}   # Stichprobe nur aus den Handles der Vorrang-Liste (sonst läse sie alte Blöcke vom 05.12.)
-            gs = {h for h, e in led if h in vh and re.match(r"(gesetzt|upgrade)-", e)}
-            probe = [u for u in uhren if u["handle"] in gs and zustand(u["html"]) == "block"][:5]
-            print("Stichprobe (bis 5 gesetzte, live gelesen): " + (", ".join(f"{u['handle']}: {len(re.findall('<li>', BLOCK_RE.search(u['html']).group(0)))} Zeilen" for u in probe) or "noch keine"))
-        else:
-            print("keine Vorrang-Liste (dropship/_cj_specs_vorn.txt fehlt)")
-        return 0
     prio ={z.split("\t")[0].strip() for z in open(PRIO, encoding="utf-8") if z.strip() and not z.startswith("#")} if os.path.exists(PRIO) else set()
     z = {"aktiv": len(uhren), "block": 0, "fremd": 0, "ohne": 0}
     for u in uhren:
