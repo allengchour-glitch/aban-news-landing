@@ -15852,3 +15852,6 @@ bluse-mit-blumenmuster-632900	2607210119161633600	16	6.64	ok	landeseite
 langarmshirt-mit-uv-schutz-fur-damen-606000	2607201329201607000	16	7.43	ok	landeseite
 ohrhanger-wassertropfen-mit-glitzersteinen-616100	2607210224141616700	16	4.42	ok	landeseite
 elegantes-armelloses-damen-shirt-624700	2607201007261625500	16	7.69	ok	landeseite
+one-shoulder-spitzen-top-mit-cut-out-615800	2607200949521616600	16	5.89	ok	landeseite
+damen-spitzen-minirock-603600	2607201518071604900	16	6.80	ok	landeseite
+kurzes-leinen-baumwoll-cardigan-kleid-628900	2607200825331629700	16	7.99	ok	landeseite
