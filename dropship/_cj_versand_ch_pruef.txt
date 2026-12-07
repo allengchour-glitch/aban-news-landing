@@ -17072,3 +17072,4 @@ retro-t-shirt-fur-herren-mit-geraden-schultern-622500	2607260845051623300	16	10.
 polo-shirt-mit-feuchtigkeitstransport-636800	2607260623091637400	16	8.35	ok	landeseite
 herren-strickweste-mit-rautenmuster-635800	2607260147541636500	16	9.47	ok	landeseite
 polo-shirt-mit-henley-kragen-fur-herren-629200	2607101344371620300	16	8.17	ok	landeseite
+herren-sport-casual-t-shirt-mit-reverskragen-605500	2607100016061606100	16	8.54	ok	landeseite
