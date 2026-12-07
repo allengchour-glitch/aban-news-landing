@@ -15140,3 +15140,17 @@ kinder-badetuch-aus-baumwolle-632100	2604280401031632700	16	8.35	ok	landeseite
 hundeleine-mit-griff-638200	2510291008221638500	16	7.62	ok	landeseite
 doppelte-halskette-mit-seilset-fur-katzen-hund-649300	2510171256261649500	16	5.78	ok	landeseite
 schones-hundehalter-seil-mullbehalter-set-645000	2510161252201645300	16	5.80	ok	landeseite
+valentinstag-liebesgriff-fur-haustiere-604700	2510160545271604900	16	5.47	ok	landeseite
+zweifach-hundeleine-mit-sicherheitsseil-628300	2509170210341628500	16	10.55	ok	landeseite
+4-achsen-drohne-894976	1721896248510255104	0	-	KEINE CH-Option → DRAFT	landeseite
+outdoor-drohne-981760	1716268083976867840	0	-	KEINE CH-Option → DRAFT	landeseite
+v88-4k-dual-kamera-uav-308032	1714916699750805504	0	-	KEINE CH-Option → DRAFT	landeseite
+4k-hd-drohne-mit-doppelkamera-hinderniserkennu-805248	1713436563222302720	0	-	KEINE CH-Option → DRAFT	landeseite
+falt-drone-8k-mit-hindernisvermeidung-004928	1663020813542502400	0	-	KEINE CH-Option → DRAFT	landeseite
+falt-quadrocopter-fur-4k-fotografie-476928	1646821549468557312	0	-	KEINE CH-Option → DRAFT	landeseite
+falt-quadrocopter-mit-hinderniserkennung-und-d-883904	1635193582883713024	0	-	KEINE CH-Option → DRAFT	landeseite
+velociraptor-110x-3-zoll-modell-2mm-arm-tpu-ko-995008	1628950342241103872	16	5.74	ok	landeseite
+faltbare-4k-drone-mit-hinderniserkennung-956800	1627241342038454272	0	-	KEINE CH-Option → DRAFT	landeseite
+trendiges-slim-fit-kleid-damen-618700	2607160908101619400	16	8.54	ok	landeseite
+hindernisvermeidender-drohne-mit-4k-dualkamera-643264	1611907066405335040	0	-	KEINE CH-Option → DRAFT	landeseite
+hd-himmel-fotografie-uav-mit-hindernisvermeidu-251264	1603579153083805696	0	-	KEINE CH-Option → DRAFT	landeseite
