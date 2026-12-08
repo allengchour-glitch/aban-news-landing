@@ -18,7 +18,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const LABEL = process.env.LABEL || 'probe';
-const FR = process.env.SPRACHE === 'fr';   // SPRACHE=fr: dieselben Szenarien auf /fr/ (Optionswerte dort französisch übersetzt, Übersetzungen per Admin-API gelesen 08.12.)
+const FR = process.env.SPRACHE === 'fr';   // SPRACHE=fr: dieselben Szenarien auf /fr/ im Browser mit locale fr-CH (Optionswerte dort französisch übersetzt, per Admin-API gelesen 08.12.)
 const PFAD = (FR ? '/fr' : '') + '/products/rizinusol-wickel-wiederverwendbar-bauch-nacken';
 const UEBERSETZT = { 'Schwarz': 'Noir', 'Bauchwickel · Knöpfe': 'Enveloppement abdominal · Boutons', 'Bauchwickel · Klett': 'Enveloppement abdominal · Velcros', 'Bauchwickel · Gummiband': 'Enveloppement abdominal · Élastique', 'Set Bauch + Nacken · Knöpfe': 'Set ventre + cou · Boutons' };
 const wort = (w) => (FR && UEBERSETZT[w]) || w;
@@ -79,7 +79,7 @@ async function nachTipp(p, tipp) {
 }
 
 async function szenario(browser, name, schritte, extra) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ...(FR ? { locale: 'fr-CH' } : {}) });   // fr-CH: mit dem Standard en-US leitet der Shop /fr/ auf die deutsche Seite um (gemessen 08.12.)
   if (OHNE_BLOCK) await ctx.addInitScript(() => { window.lxRz0712 = true; });   // Block-Skript beendet sich sofort (erste Zeile: if (window.lxRz0712) return;)
   const p = await ctx.newPage(); const jsFehler = []; p.on('pageerror', (e) => jsFehler.push(String(e).slice(0, 160)));
   let status = null;

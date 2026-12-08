@@ -17703,3 +17703,13 @@ huftige-hosenkette-mit-diebstahlschutz-623400	2607290357271624100	16	6.79	ok	lan
 faltbarer-einkaufstrolley-aus-aluminium-602800	2607290334191603500	11	53.11	ok	landeseite
 kimono-puppe-fur-sushi-restaurant-deko-635200	2607290235281635800	16	7.43	ok	landeseite
 handhobel-fur-kanten-und-fasen-628900	2607290156331629600	11	38.52	ok	landeseite
+deckenleuchte-flur-modern-601500	2607290146581602800	16	15.43	ok	landeseite
+leistungsstarker-hand-haartrockner-613700	2607290116011614800	7	8.10	ok	landeseite
+ahornblatt-kissenbezug-mit-rillenstoff-609100	2607290240191609900	16	7.43	ok	landeseite
+geometrischer-kissenbezug-mit-stickerei-607400	2607290232411608100	16	7.25	ok	landeseite
+jacquard-kissenbezug-mit-stickerei-629200	2607290151271620000	16	7.04	ok	landeseite
+10-farben-lippenstift-602600	2607130247351603300	3	6.07	ok	landeseite
+vollautomatisches-campingzelt-fur-2-personen-637400	2605060825291638400	1	29.91	ok	landeseite
+wasserfarben-set-601600	2607290714481602300	3	14.50	ok	landeseite
+elektrisches-porenreinigungsgerat-edccb7	98B442D6-ABB9-4382-9265-2217DA3333B2	7	10.27	ok	landeseite
+tropfenformiger-zirkonring-605200	2607290815111606000	16	4.34	ok	landeseite

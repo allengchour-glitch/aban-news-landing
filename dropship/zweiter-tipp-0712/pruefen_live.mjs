@@ -18,6 +18,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const LABEL = process.env.LABEL || 'probe';
 const ABSTAND = Number(process.env.ABSTAND || 14) * 1000;
+const LOCALE = process.env.LOCALE || '';   // LOCALE=fr-CH für /fr/-Seiten (mit dem Standard en-US leitet der Shop /fr/ auf die deutsche Seite um, gemessen 08.12.)
 const STANDARD = [
   { pfad: '/products/led-wasserwellen-projektionsleuchte-677504', art: 'hoch' },
   { pfad: '/products/halskette-rosee-kristall-tropfen-silber', art: 'hoch' },
@@ -65,7 +66,7 @@ const warenkorb = (p) => p.evaluate(() => fetch('/cart.js').then((r) => r.json()
 async function seite(browser, ziel) {
   const z = { pfad: ziel.pfad, art: ziel.art };
   for (let versuch = 1; versuch <= 2; versuch++) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ...(LOCALE ? { locale: LOCALE } : {}) });
     const p = await ctx.newPage(); const fehler = []; p.on('pageerror', (e) => fehler.push(String(e).slice(0, 200)));
     if (process.env.JS_DATEI) {   // Vorabtest: die geänderte Datei nur diesem Browser ausliefern
       const neu = fs.readFileSync(process.env.JS_DATEI, 'utf8');
@@ -140,7 +141,7 @@ async function seite(browser, ziel) {
 async function eigeneWahl(browser, ziel) {
   const z = { pfad: ziel.pfad, art: ziel.art, szenario: 'eigene Wahl nach Tipp 1' };
   for (let versuch = 1; versuch <= 2; versuch++) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ...(LOCALE ? { locale: LOCALE } : {}) });
     const p = await ctx.newPage(); const fehler = []; p.on('pageerror', (e) => fehler.push(String(e).slice(0, 200)));
     if (process.env.JS_DATEI) {
       const neu = fs.readFileSync(process.env.JS_DATEI, 'utf8');

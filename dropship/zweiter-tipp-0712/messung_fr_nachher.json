@@ -1,0 +1,252 @@
+{
+ "label": "fr_nachher",
+ "zeit": "2026-12-08T02:57:42.937Z",
+ "jsDatei": null,
+ "seiten": [
+  {
+   "pfad": "/fr/products/led-wasserwellen-projektionsleuchte-677504",
+   "art": "frei",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 197,
+     "w": 69,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 1201,
+     "hoehe": 720,
+     "sichtbarPx": 0
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfBox": {
+     "x": 151,
+     "w": 229,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 69,
+     "r": 139
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockNachTipp1": true,
+   "breiten": {
+    "320": {
+     "knopfBox": {
+      "x": 91,
+      "w": 219,
+      "h": 52,
+      "r": 310
+     },
+     "preisBox": {
+      "x": 10,
+      "w": 69,
+      "r": 79
+     },
+     "breite": 320,
+     "fensterBreite": 320,
+     "leiste": {
+      "stuck": "true",
+      "y": 692,
+      "h": 68,
+      "unten": 760
+     },
+     "zeile1": "In den Warenkorb",
+     "zeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+     "ueberlappt": false,
+     "knopfRechtsBuendig": true
+    },
+    "360": {
+     "knopfBox": {
+      "x": 151,
+      "w": 199,
+      "h": 52,
+      "r": 350
+     },
+     "preisBox": {
+      "x": 70,
+      "w": 69,
+      "r": 139
+     },
+     "breite": 360,
+     "fensterBreite": 360,
+     "leiste": {
+      "stuck": "true",
+      "y": 692,
+      "h": 68,
+      "unten": 760
+     },
+     "zeile1": "In den Warenkorb",
+     "zeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+     "ueberlappt": false,
+     "knopfRechtsBuendig": true
+    }
+   },
+   "leisteNachTipp1Steht": true,
+   "nachTipp2": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfBox": {
+     "x": 151,
+     "w": 229,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 69,
+     "r": 139
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 52,
+     "hoehe": 720,
+     "sichtbarPx": 713
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp2": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+      "id": 55889781162369,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  }
+ ],
+ "eigeneWahl": [],
+ "urteil": [
+  {
+   "name": "led-wasserwellen-p: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 1129, Warenkorb 0"
+  },
+  {
+   "name": "led-wasserwellen-p: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext",
+   "ok": true,
+   "was": "bereit true · «In den Warenkorb» / «3W-16 Farben, Stecker quadratisch, 1 Stück» · Ausführung «3W-16 Farben, Stecker quadratisch, 1 Stück»"
+  },
+  {
+   "name": "led-wasserwellen-p: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)",
+   "ok": true,
+   "was": "Warenkorb 1 [{\"titel\":\"3W-16 Farben, Stecker quadratisch, 1 Stück\",\"id\":55889781162369,\"menge\":1}]"
+  },
+  {
+   "name": "led-wasserwellen-p: bei 360 und 320 px Knopf rechts bündig, keine Überlappung, kein Querscrollen",
+   "ok": true,
+   "was": "{\"320\":{\"buendig\":true,\"ueberlappt\":false,\"breite\":320},\"360\":{\"buendig\":true,\"ueberlappt\":false,\"breite\":360}}"
+  },
+  {
+   "name": "led-wasserwellen-p: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 true"
+  },
+  {
+   "name": "led-wasserwellen-p: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  }
+ ]
+}
