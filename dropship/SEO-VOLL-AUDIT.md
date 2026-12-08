@@ -1,6 +1,6 @@
-# SEO-Voll-Audit · 07.12.2026 20:22 UTC
+# SEO-Voll-Audit · 08.12.2026 21:08 UTC
 
-Aktive Produkte im Onlineshop: **59001** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
+Aktive Produkte im Onlineshop: **59496** · Prüfungen wie Semrush Site Audit, lokal gerechnet.
 
 | Klasse | Produkte | Beispiele |
 |---|---:|---|
@@ -21,10 +21,10 @@ Aktive Produkte im Onlineshop: **59001** · Prüfungen wie Semrush Site Audit, l
 - 2× «leichte, atmungsaktive arbeitsschuhe | luxestyle ch»
 - 2× «smartwatch mit sauerstoffmessung | luxestyle ch»
 - 2× «12-teiliges make-up pinselset | luxestyle ch»
-- 2× «reise-rucksack für herren | luxestyle ch»
 - 2× «smartwatch mit herzfrequenzmessung | luxestyle ch»
 - 2× «smart-armband für temperaturmessung | luxestyle ch»
 - 2× «wasserdichtes smart-armband | luxestyle ch»
+- 2× «reise-rucksack für herren | luxestyle ch»
 - 2× «taktische brustweste mit taschen | luxestyle»
 - 2× «bambus- und leinen-herrenshirt | luxestyle ch»
 - 2× «sternenprojektor für kinderzimmer | luxestyle ch»
