@@ -18235,3 +18235,4 @@ bluetooth-stereo-lautsprecher-634900	2607270524391635500	7	10.71	ok	landeseite
 modische-sandalen-fur-herren-610100	2607170504001610800	16	12.10	ok	landeseite
 268w-gan-multiport-ladegerat-652600	2510300752001653000	7	10.80	ok	landeseite
 smarte-bluetooth-kopfhorer-mit-kamera-637800	2607280706541638600	7	9.23	ok	landeseite
+bequeme-strand-und-freizeitsandalen-fur-herren-619400	2607170359341610500	16	11.31	ok	landeseite
