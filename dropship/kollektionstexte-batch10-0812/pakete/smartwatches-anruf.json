@@ -245,6 +245,14 @@
  ],
  "verwandte_kollektionen": [
   {
+   "handle": "uhren",
+   "titel": "Uhren"
+  },
+  {
+   "handle": "uhren-herren",
+   "titel": "Herrenuhren"
+  },
+  {
    "handle": "smartwatches",
    "titel": "Smartwatches"
   },
@@ -253,12 +261,8 @@
    "titel": "Coole Gadgets"
   },
   {
-   "handle": "uhren",
-   "titel": "Uhren"
-  },
-  {
-   "handle": "uhren-herren",
-   "titel": "Herrenuhren"
+   "handle": "schmuck-uhren",
+   "titel": "Schmuck & Uhren"
   },
   {
    "handle": "uhren-damen",
@@ -271,10 +275,6 @@
   {
    "handle": "elektronik-nach-anschluss",
    "titel": "Elektronik nach Anschluss"
-  },
-  {
-   "handle": "bluetooth-geraete",
-   "titel": "Bluetooth-Geräte"
   }
  ],
  "gruppe": "batch10"

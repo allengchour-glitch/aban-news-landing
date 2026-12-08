@@ -257,12 +257,16 @@
    "titel": "Controller & Gamepads"
   },
   {
-   "handle": "trends-gadgets",
-   "titel": "Trends & Gadgets"
-  },
-  {
    "handle": "pc-gaming",
    "titel": "PC-Gaming"
+  },
+  {
+   "handle": "gaming-zubehor",
+   "titel": "Gaming-Zubehör"
+  },
+  {
+   "handle": "trends-gadgets",
+   "titel": "Trends & Gadgets"
   },
   {
    "handle": "retro-handheld",
@@ -273,12 +277,8 @@
    "titel": "Konsolen-Zubehör & Ladestationen"
   },
   {
-   "handle": "gaming-zubehor",
-   "titel": "Gaming-Zubehör"
-  },
-  {
-   "handle": "gaming-maeuse",
-   "titel": "Gaming-Mäuse"
+   "handle": "elektronik-technik",
+   "titel": "Elektronik & Technik"
   }
  ],
  "gruppe": "batch10"

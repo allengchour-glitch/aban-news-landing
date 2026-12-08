@@ -319,6 +319,39 @@
   19.9,
   221.9
  ],
- "verwandte_kollektionen": [],
+ "verwandte_kollektionen": [
+  {
+   "handle": "elektronik-technik",
+   "titel": "Elektronik & Technik"
+  },
+  {
+   "handle": "sub-taschen",
+   "titel": "Taschen & Rucksäcke"
+  },
+  {
+   "handle": "herren-weitere-taschen",
+   "titel": "Weitere Taschen & Rucksäcke"
+  },
+  {
+   "handle": "damen-weitere-taschen",
+   "titel": "Weitere Taschen & Rucksäcke"
+  },
+  {
+   "handle": "elektronik-nach-anschluss",
+   "titel": "Elektronik nach Anschluss"
+  },
+  {
+   "handle": "spass-elektronik",
+   "titel": "Spass-Elektronik & RC"
+  },
+  {
+   "handle": "startseite-pool-herrenmode",
+   "titel": "Startseite Pool Herrenmode"
+  },
+  {
+   "handle": "uhren",
+   "titel": "Uhren"
+  }
+ ],
  "gruppe": "batch10"
 }
