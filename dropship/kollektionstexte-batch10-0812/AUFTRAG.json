@@ -1,7 +1,25 @@
 {
- "erstellt": "2026-12-08T01:40Z",
+ "erstellt": "2026-12-08T02:07Z",
  "werkzeug": "automation/kollektionstexte_batch10_0812.py --auftrag-bauen",
  "folgeaufgabe": "dropship/alle-aufgaben-0612/FOLGEAUFGABEN.md Punkt 6",
+ "text_format": {
+  "datei": "texte/<handle>.json",
+  "felder": {
+   "handle": "wie in handles",
+   "abschnitt_html": "<h2>…</h2> + Stichpunkte + 1–3 <h3>-Fragen",
+   "seo_title": "höchstens 60 Zeichen, endet auf « | LuxeStyle»",
+   "seo_meta": "90–155 Zeichen, endet auf «Versandfrei CH ab CHF 50 nach Rabatt.»"
+  }
+ },
+ "regeln": [
+  "Form: nur h2/h3/p/ul/li/strong/em/a ohne Attribute (a nur mit href), ausgeglichen; genau ein H2 am Anfang, 1–3 H3; 120–260 Wörter; du-Form, kein ß, kein «!», keine Emojis.",
+  "Verboten (Tore aus 1207): Hype-/Qualitätswörter, Zusagen (Preis, Lieferung, Rückgabe, Rabatt, Lager, Schweiz/Swiss, Stückzahlen), Heil-/Gesundheits-/Sicherheits-/Prüfzeichen-Aussagen, Marken, Risikowörter (Klinge, Waffe …).",
+  "Beleg: Material-/Merkmalswörter nur, wenn sie in ≥ 2 aktiven Titeln oder Tags stehen — siehe belegwoerter_zugelassen je Handle (1207-Liste und Elektronik-Zusatz: GPS, NFC, WLAN, 4K, HDMI, OLED, IP67 …). Fakten sonst nur aus den Titeln und Tags im Paket.",
+  "Links: höchstens 3, nur /collections/<handle> aus der Liste «nachbarn» des Handles (oder eine andere veröffentlichte Kollektion mit ≥ 15 Produkten); NIE auf die eigene Seite, NIE auf Kollektionen des Zufallsversuchs 1207 (86 Kontrolle, 80 behandelt), nie auf Hilfs-Kollektionen (startseite-pool-, mengenrabatt-).",
+  "Je Warengruppe zusätzliche Verbotslisten (gate_gruppen je Handle); neu-eingetroffen: keine Aussage zu Häufigkeit oder Aktualität (täglich, laufend, aktuell, frisch, neueste, brandneu …), kein «kuratiert»/«beliebt».",
+  "Nichts wiederholen: die Texte werden gegen die 80 Texte von 1207 und die von elektronik_seo_0512 auf gleiche 5-Wort-Folgen geprüft (--duplikate); namentlich genannte Produktnamen in «» müssen ein aktives Produkt tragen (kollektionstexte_wahrheit.py).",
+  "Prüfen: python3 automation/kollektionstexte_batch10_0812.py --pruefen (ohne Netz), danach --duplikate. Den Kopftext und alle Schutzblöcke fasst das Verfahren nicht an."
+ ],
  "handles": [
   "neu-eingetroffen",
   "konsolen-zubehoer",
@@ -33,7 +51,7 @@
  "je_handle": {
   "neu-eingetroffen": {
    "titel": "Neuheiten 2026",
-   "produkte": 27593,
+   "produkte": 27624,
    "sortierung": "MANUAL",
    "regel": {
     "appliedDisjunctively": false,
@@ -55,7 +73,7 @@
     "faq": false,
     "ls_verwandt": false
    },
-   "kopf_hinweis": "Kopf trägt Zusage «Frisch», Zusage/Preis/Land «Gratis» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
+   "kopf_hinweis": "Kopf trägt Häufigkeits-/Aktualitätszusage «frisch», «laufend»; Zusage/Preis/Land «gratis», «versand», «schweiz», «chf» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
    "gate_gruppen": [
     "frische"
    ],
@@ -63,12 +81,12 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 250 Mitgliedern"
      ],
      "punkte": 133.6,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "sub-taschen",
@@ -121,24 +139,14 @@
      "aktiv": 403
     },
     {
-     "handle": "startseite-pool-herrenmode",
-     "titel": "Startseite Pool Herrenmode",
-     "produkte": 20,
-     "grund": [
-      "Produkttyp «Herrenmode» ≈ Handle-Stichwort «herrenmode»: 20 von 250 Mitgliedern"
-     ],
-     "punkte": 132.0,
-     "aktiv": 20
-    },
-    {
      "handle": "uhren",
      "titel": "Uhren",
-     "produkte": 4312,
+     "produkte": 4319,
      "grund": [
       "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 18 von 250 Mitgliedern"
      ],
      "punkte": 128.8,
-     "aktiv": 2997
+     "aktiv": 3004
     },
     {
      "handle": "schmuck-uhren",
@@ -153,32 +161,42 @@
     {
      "handle": "uhren-herren",
      "titel": "Herrenuhren",
-     "produkte": 1451,
+     "produkte": 1452,
      "grund": [
       "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 18 von 250 Mitgliedern"
      ],
      "punkte": 128.8,
-     "aktiv": 922
-    },
-    {
-     "handle": "startseite-pool-damenmode",
-     "titel": "Startseite Pool Damenmode",
-     "produkte": 20,
-     "grund": [
-      "Produkttyp «Damenmode» ≈ Handle-Stichwort «damenmode»: 17 von 250 Mitgliedern"
-     ],
-     "punkte": 127.2,
-     "aktiv": 20
+     "aktiv": 923
     },
     {
      "handle": "sub-kueche",
      "titel": "Küche & Kochen",
-     "produkte": 4092,
+     "produkte": 4108,
      "grund": [
       "Produkttyp «Küche & Bar» ≈ Handle-Stichwort «kueche»: 16 von 250 Mitgliedern"
      ],
      "punkte": 125.6,
-     "aktiv": 2247
+     "aktiv": 2263
+    },
+    {
+     "handle": "kueche-kochen",
+     "titel": "Küchenbedarf & Kochzubehör",
+     "produkte": 1456,
+     "grund": [
+      "Produkttyp «Küche & Bar» ≈ Handle-Stichwort «kueche»: 16 von 250 Mitgliedern"
+     ],
+     "punkte": 125.6,
+     "aktiv": 1418
+    },
+    {
+     "handle": "sub-beleuchtung",
+     "titel": "Beleuchtung",
+     "produkte": 1024,
+     "grund": [
+      "Produkttyp «Beleuchtung» ≈ Handle-Stichwort «beleuchtung»: 16 von 250 Mitgliedern"
+     ],
+     "punkte": 125.6,
+     "aktiv": 789
     },
     {
      "handle": "hype-jetzt",
@@ -193,12 +211,12 @@
     {
      "handle": "trends-gadgets",
      "titel": "Trends & Gadgets",
-     "produkte": 4244,
+     "produkte": 4251,
      "grund": [
       "redaktionell: Schwester-Seite der Startseite"
      ],
      "punkte": 0,
-     "aktiv": 2768
+     "aktiv": 2776
     }
    ],
    "belegwoerter_zugelassen": {
@@ -246,8 +264,10 @@
     "Beschreibe die Seite als Sammlung der als «Neuheit» markierten Artikel aus vielen Bereichen (Typen siehe Paket), nicht als Liste des Neuesten. Hilfe zum Finden: Filter, Suche, Rubriken (Nachbarn).",
     "Kollektionstitel «Neuheiten 2026» veraltet am 01.01.2027: keine Jahreszahl im SEO-Titel/-Meta (kein Tor, aber sie wäre in drei Wochen falsch)."
    ],
-   "aktiv": 23801,
-   "entwurf_anteil": 0.14
+   "aktiv": 23858,
+   "entwurf_anteil": 0.14,
+   "paket": "pakete/neu-eingetroffen.json",
+   "text_ziel": "texte/neu-eingetroffen.json"
   },
   "konsolen-zubehoer": {
    "titel": "Konsolen & Zubehör",
@@ -317,21 +337,21 @@
      "titel": "Gaming-Zubehör",
      "produkte": 739,
      "grund": [
-      "Tag «gaming»: 268 von 176 Mitgliedern",
+      "Tag «gaming»: 134 von 176 Mitgliedern",
       "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 134 von 176 Mitgliedern"
      ],
-     "punkte": 1061.4,
+     "punkte": 833.0,
      "aktiv": 374
     },
     {
      "handle": "trends-gadgets",
      "titel": "Trends & Gadgets",
-     "produkte": 4244,
+     "produkte": 4251,
      "grund": [
       "Menü: Geschwister (Eintrag «Lifestyle & Trends»)"
      ],
      "punkte": 800.0,
-     "aktiv": 2768
+     "aktiv": 2776
     },
     {
      "handle": "retro-handheld",
@@ -357,13 +377,13 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Tag «sort-konsolen-zubehoer-ladestationen»: 123 von 176 Mitgliedern",
       "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 176 Mitgliedern"
      ],
      "punkte": 557.4,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "gaming-maeuse",
@@ -413,7 +433,9 @@
     "konsolen-zubehoer-ladestationen teilt die meisten Mitglieder: dieser Abschnitt = Überblick (Konsolen/Handhelds, Controller, Hüllen, Adapter); Laden, Kühlen, Netzteile gehören dorthin. --duplikate prüft."
    ],
    "aktiv": 176,
-   "entwurf_anteil": 0.03
+   "entwurf_anteil": 0.03,
+   "paket": "pakete/konsolen-zubehoer.json",
+   "text_ziel": "texte/konsolen-zubehoer.json"
   },
   "smartwatches-anruf": {
    "titel": "Mit Anruffunktion",
@@ -447,24 +469,24 @@
     {
      "handle": "uhren",
      "titel": "Uhren",
-     "produkte": 4312,
+     "produkte": 4319,
      "grund": [
       "Produkttyp «Uhren»: 167 von 175 Mitgliedern",
       "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 167 von 175 Mitgliedern"
      ],
      "punkte": 963.4,
-     "aktiv": 2997
+     "aktiv": 3004
     },
     {
      "handle": "uhren-herren",
      "titel": "Herrenuhren",
-     "produkte": 1451,
+     "produkte": 1452,
      "grund": [
       "Produkttyp «Uhren»: 167 von 175 Mitgliedern",
       "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 167 von 175 Mitgliedern"
      ],
      "punkte": 963.4,
-     "aktiv": 922
+     "aktiv": 923
     },
     {
      "handle": "smartwatches",
@@ -480,12 +502,12 @@
     {
      "handle": "gadgets",
      "titel": "Coole Gadgets",
-     "produkte": 6152,
+     "produkte": 6163,
      "grund": [
       "Tag «gadget»: 166 von 175 Mitgliedern"
      ],
      "punkte": 484.6,
-     "aktiv": 4449
+     "aktiv": 4464
     },
     {
      "handle": "schmuck-uhren",
@@ -510,12 +532,12 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Tag «elektronik»: 160 von 175 Mitgliedern"
      ],
      "punkte": 474.3,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "elektronik-nach-anschluss",
@@ -550,12 +572,12 @@
     {
      "handle": "smartwatches-wearables",
      "titel": "Smartwatches & Wearables",
-     "produkte": 1059,
+     "produkte": 1063,
      "grund": [
       "Handle teilt das Stichwort «smartwatches»"
      ],
      "punkte": 300.0,
-     "aktiv": 813
+     "aktiv": 817
     },
     {
      "handle": "smartwatches-gps",
@@ -580,7 +602,9 @@
     "Unter den Mitgliedern auch Kinder- und Senioren-Telefonuhren mit Ortung: keine Sicherheits-/Schutzversprechen. Messwerte nur als Richtwerte für den Alltag (Tor wearable: kein Blutdruck, EKG, Diagnose)."
    ],
    "aktiv": 175,
-   "entwurf_anteil": 0.01
+   "entwurf_anteil": 0.01,
+   "paket": "pakete/smartwatches-anruf.json",
+   "text_ziel": "texte/smartwatches-anruf.json"
   },
   "konsolen-zubehoer-ladestationen": {
    "titel": "Konsolen-Zubehör & Ladestationen",
@@ -626,14 +650,14 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Tag «sort-konsolen-zubehoer-ladestationen»: 161 von 161 Mitgliedern",
       "Tag «elektronik»: 60 von 161 Mitgliedern",
       "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 50 von 161 Mitgliedern"
      ],
      "punkte": 1036.0,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "konsolen-ladestationen",
@@ -646,17 +670,6 @@
      ],
      "punkte": 900.6,
      "aktiv": 54
-    },
-    {
-     "handle": "gaming-zubehor",
-     "titel": "Gaming-Zubehör",
-     "produkte": 739,
-     "grund": [
-      "Tag «gaming»: 188 von 161 Mitgliedern",
-      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 94 von 161 Mitgliedern"
-     ],
-     "punkte": 883.9,
-     "aktiv": 374
     },
     {
      "handle": "gamepads-controller",
@@ -710,6 +723,17 @@
      "aktiv": 176
     },
     {
+     "handle": "gaming-zubehor",
+     "titel": "Gaming-Zubehör",
+     "produkte": 739,
+     "grund": [
+      "Tag «gaming»: 94 von 161 Mitgliedern",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 94 von 161 Mitgliedern"
+     ],
+     "punkte": 708.7,
+     "aktiv": 374
+    },
+    {
      "handle": "gaming-controller",
      "titel": "Controller & Gamepads",
      "produkte": 226,
@@ -746,7 +770,9 @@
     "Plattform- und Markennamen sind verboten (siehe konsolen-zubehoer). Schwerpunkt dieses Abschnitts: Laden, Ladestationen, Kühlung, Netzteile — nicht der Gesamtüberblick (der gehört zu konsolen-zubehoer)."
    ],
    "aktiv": 161,
-   "entwurf_anteil": 0.02
+   "entwurf_anteil": 0.02,
+   "paket": "pakete/konsolen-zubehoer-ladestationen.json",
+   "text_ziel": "texte/konsolen-zubehoer-ladestationen.json"
   },
   "usb-lade-rucksaecke": {
    "titel": "Rucksäcke mit Ladefunktion",
@@ -919,7 +945,9 @@
     "Der USB-Anschluss am Rucksack leitet in der Regel Strom einer eigenen Powerbank nach aussen; ob eine Powerbank dabei ist, steht nirgends belegt: keine Aussage zu Akku/Powerbank im Lieferumfang (Tor rucksack)."
    ],
    "aktiv": 139,
-   "entwurf_anteil": 0.0
+   "entwurf_anteil": 0.0,
+   "paket": "pakete/usb-lade-rucksaecke.json",
+   "text_ziel": "texte/usb-lade-rucksaecke.json"
   },
   "tisch-nachttischlampen": {
    "titel": "Tischlampen & Stehlampen",
@@ -960,7 +988,7 @@
       "Produkttyp «Beleuchtung» ≈ Handle-Stichwort «beleuchtung»: 68 von 107 Mitgliedern"
      ],
      "punkte": 1815.0,
-     "aktiv": 788
+     "aktiv": 789
     },
     {
      "handle": "nachttischlampen",
@@ -1016,12 +1044,12 @@
     {
      "handle": "wohnen-dekoration",
      "titel": "Wohnen & Dekoration",
-     "produkte": 5217,
+     "produkte": 5232,
      "grund": [
       "Tag «wohnen»: 73 von 107 Mitgliedern"
      ],
      "punkte": 404.7,
-     "aktiv": 3483
+     "aktiv": 3498
     },
     {
      "handle": "geschirr-tisch",
@@ -1093,7 +1121,9 @@
     "Die Hub-Seite lampen-leuchten hat schon eine Kaufberatung (elektronik_seo_0512) und verlinkt hierher: keine Sätze übernehmen. Lampen-Tor aus 0512: keine Augen-, Schlaf-, Entspannungs- oder Gesundheitsaussagen."
    ],
    "aktiv": 107,
-   "entwurf_anteil": 0.03
+   "entwurf_anteil": 0.03,
+   "paket": "pakete/tisch-nachttischlampen.json",
+   "text_ziel": "texte/tisch-nachttischlampen.json"
   },
   "elektronik-handy": {
    "titel": "Handy-Zubehör",
@@ -1139,7 +1169,7 @@
     "faq": false,
     "ls_verwandt": false
    },
-   "kopf_hinweis": "Kopf trägt Hype-Wort «kuratiert», Emoji «📱», Zusage/Preis/Land «Schweiz» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
+   "kopf_hinweis": "Kopf trägt Hype-Wort «kuratiert»; Emoji «📱»; Zusage/Preis/Land «schweiz» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
    "gate_gruppen": [
     "handy"
    ],
@@ -1147,14 +1177,14 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Handle teilt das Stichwort «elektronik»",
       "Tag «elektronik»: 26 von 58 Mitgliedern",
       "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 27 von 58 Mitgliedern"
      ],
      "punkte": 920.7,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "handy-zubehoer",
@@ -1236,12 +1266,12 @@
     {
      "handle": "gadgets",
      "titel": "Coole Gadgets",
-     "produkte": 6152,
+     "produkte": 6163,
      "grund": [
       "Tag «gadget»: 30 von 58 Mitgliedern"
      ],
      "punkte": 355.2,
-     "aktiv": 4449
+     "aktiv": 4464
     },
     {
      "handle": "elektronik-kleinteile",
@@ -1261,7 +1291,7 @@
       "Handle teilt das Stichwort «elektronik»"
      ],
      "punkte": 300.0,
-     "aktiv": 221
+     "aktiv": 225
     },
     {
      "handle": "elektronik-laden",
@@ -1287,7 +1317,9 @@
     "Nachbarn handyhalter-staender und handy-zubehoer (Hub, hat schon Text in elektronik_seo_0512): keine Sätze übernehmen, --duplikate prüft."
    ],
    "aktiv": 58,
-   "entwurf_anteil": 0.43
+   "entwurf_anteil": 0.43,
+   "paket": "pakete/elektronik-handy.json",
+   "text_ziel": "texte/elektronik-handy.json"
   },
   "drohnen-mit-kamera-4k": {
    "titel": "Drohnen mit Kamera",
@@ -1355,13 +1387,13 @@
     {
      "handle": "elektronik-technik",
      "titel": "Elektronik & Technik",
-     "produkte": 6380,
+     "produkte": 6391,
      "grund": [
       "Tag «elektronik»: 39 von 59 Mitgliedern",
       "Produkttyp «Spass-Elektronik» ≈ Handle-Stichwort «elektronik»: 18 von 59 Mitgliedern"
      ],
      "punkte": 620.3,
-     "aktiv": 4611
+     "aktiv": 4626
     },
     {
      "handle": "kameradrohnen-quadrocopter",
@@ -1386,22 +1418,22 @@
     {
      "handle": "gadgets",
      "titel": "Coole Gadgets",
-     "produkte": 6152,
+     "produkte": 6163,
      "grund": [
       "Tag «gadget»: 39 von 59 Mitgliedern"
      ],
      "punkte": 398.3,
-     "aktiv": 4449
+     "aktiv": 4464
     },
     {
      "handle": "trends-gadgets",
      "titel": "Trends & Gadgets",
-     "produkte": 4244,
+     "produkte": 4251,
      "grund": [
       "Tag «trend»: 38 von 59 Mitgliedern"
      ],
      "punkte": 393.2,
-     "aktiv": 2768
+     "aktiv": 2776
     },
     {
      "handle": "sub-baby-kids",
@@ -1457,7 +1489,9 @@
     "Registrierungs-/Betriebsregeln nur allgemein erwähnen und auf die Drohnen-Rubrik verweisen (keine Rechtsauskunft). Keine Kinder-/Sicherheits-/Prüfzeichen-Aussagen (SPIEL-Liste aus 0512)."
    ],
    "aktiv": 59,
-   "entwurf_anteil": 0.37
+   "entwurf_anteil": 0.37,
+   "paket": "pakete/drohnen-mit-kamera-4k.json",
+   "text_ziel": "texte/drohnen-mit-kamera-4k.json"
   },
   "nagellampen-fraeser": {
    "titel": "Nagellampen & Nagelfräser",
@@ -1491,14 +1525,14 @@
     {
      "handle": "naegel-manikuere",
      "titel": "Nägel & Maniküre",
-     "produkte": 1181,
+     "produkte": 1182,
      "grund": [
       "Menü: übergeordnet (Eintrag «Nägel & Maniküre»)",
       "Tag «nagel»: 85 von 88 Mitgliedern",
       "Tag «naegel»: 87 von 88 Mitgliedern"
      ],
      "punkte": 1986.4,
-     "aktiv": 1030
+     "aktiv": 1035
     },
     {
      "handle": "kunstnaegel-press-on",
@@ -1564,12 +1598,12 @@
     {
      "handle": "beauty-pflege",
      "titel": "Beauty & Pflege",
-     "produkte": 7219,
+     "produkte": 7220,
      "grund": [
       "Tag «beauty»: 87 von 88 Mitgliedern"
      ],
      "punkte": 496.6,
-     "aktiv": 4248
+     "aktiv": 4253
     },
     {
      "handle": "hautpflege-skincare",
@@ -1594,12 +1628,12 @@
     {
      "handle": "beauty-selfcare",
      "titel": "Beauty & Self-Care",
-     "produkte": 5143,
+     "produkte": 5144,
      "grund": [
       "Produkttyp «Nageldesign»: 87 von 88 Mitgliedern"
      ],
      "punkte": 495.5,
-     "aktiv": 3486
+     "aktiv": 3491
     },
     {
      "handle": "nagelfraeser-polierer",
@@ -1622,7 +1656,9 @@
     "Mehrere Titel sagen «Lichttherapie» (Gesundheitswort, im Tor verboten): nicht übernehmen. UV-/LED-Lampen nur als Geräte zum Aushärten von Gel-Lack beschreiben; Fräser und Polierer sind elektrische Nagelgeräte (keine Klingen)."
    ],
    "aktiv": 88,
-   "entwurf_anteil": 0.01
+   "entwurf_anteil": 0.01,
+   "paket": "pakete/nagellampen-fraeser.json",
+   "text_ziel": "texte/nagellampen-fraeser.json"
   }
  }
 }

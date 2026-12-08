@@ -11,14 +11,19 @@
 - UNBELEGT: `:49-51` «Bedeutung unbelegt → nur zählen, nicht umdeuten»; `GEDAECHTNIS-JOURNAL.md:3569-3573` «Was [] bei Google bedeutet, ist nirgends dokumentiert»; `GOOGLE-FEEDBACK.md:27`. Dieselbe leere Liste tragen «Personalized advertising» (nur Targeting) und «Inappropriate image» (Demand Gen, `:53-58`, Journal `:2082-2092`): «[]» allein beweist nicht «alle Ziele gesperrt».
 - Darum trägt die Tabelle die Entscheidung; `ziel_leer` ist ein zusätzliches Tor, das nur verengt. Googles eigene Richtlinienklassen trifft schon die Hausregel «aus dem Google-Kanal, Shop bleibt» (`merchant_issue_fix.py:3-11, 27-32`; Präzedenz Journal 29.11. «merchant fix», 22 Fälle). Offen: Status je Ziel im Merchant Center (Betreiber).
 
-## Regel
-`Restricted adult content` → `google-gesperrt-adult` · `Adult-oriented content` → `google-gesperrt-adult` · `Illegal drugs` → `google-gesperrt-cbd` (Googles Schreibweise, exakt: «restricted adult content» ist UNZUGEORDNET, nicht getaggt). Genommen werden nur Handles, deren ALLE Meldungen der Klasse « in []» tragen (`ziel_leer == klassen`); gemischte Klassen und Klassen weder in der Tabelle noch in `BEKANNT_HARMLOS` zählt das Skript als UNZUGEORDNET und schreibt nichts.
+## Regel (Tabelle `URTEIL_TAG`)
+| Googles Klasse (exakt) | Tag |
+|---|---|
+| `Restricted adult content` · `Adult-oriented content` | `google-gesperrt-adult` |
+| `Illegal drugs` | `google-gesperrt-cbd` |
+
+Namen EXAKT, nicht normalisiert: die Wache leitet sie aus Googles Meldungstext ab; eine andere Schreibweise («restricted adult content») ist eine unbekannte Meldung und wird als UNZUGEORDNET gemeldet statt erraten. Genommen werden nur Handles, deren ALLE Meldungen der Klasse « in []» tragen (`ziel_leer == klassen`; bei gemischten Klassen sind die Handles nicht zuordenbar). Klassen weder in der Tabelle noch in `BEKANNT_HARMLOS` (je Eintrag begründet) zählt das Skript als UNZUGEORDNET und schreibt nichts.
 
 ## Tore (Exit 3, Grund auf der Konsole, nichts geschrieben)
 Stand-Datei fehlt/kaputt · `vollstaendig` nicht `true` · `stand` fehlt, falsches Format, älter als 36 h oder in der Zukunft · `handles[Klasse]` kürzer als `klassen[Klasse]` · Handle-Format ungültig · Stand widersprüchlich · mehr als 30 Urteile je Lauf (Deckel gegen Massenereignisse, `GUT_MAX` hebt ihn bewusst an) · Ledger unlesbar · kein Token · Shopify beim Lesen nicht erreichbar. Schreiben nur mit `SCHARF=1`; vorher live lesen (`productByHandle`, `publishedOnPublication`); vorhandenes Tag wird nicht erneut geschrieben; danach Rücklesen (sonst Exit 2 mit Handle).
 
 ## Wirkung
-- Aufseher (Block hinter GOOGLE-BILDTAUSCH in `fixer_keepalive.sh`, wirkt ab dem nächsten Neustart): alle 6 h, `SCHARF=1`; die Schlusszeile `GOOGLE-URTEILE: <n> Urteile ohne Ziel · <m> getaggt · <k> schon getaggt · <i> noch im Kanal · <u> unzugeordnet · Stand <Zeit>` kommt in den Tick-Bericht; Exit ≠ 0, fehlende Schlusszeile und u > 0 als ⚠️-Zeile.
+- Aufseher (Block hinter GOOGLE-BILDTAUSCH in `fixer_keepalive.sh`, auf Schleifenebene = bei jedem Tick im Weg, wirkt ab dem nächsten Neustart): alle 6 h, `SCHARF=1`; die Schlusszeile `GOOGLE-URTEILE: <n> Urteile ohne Ziel · <m> getaggt · <k> schon getaggt · <i> noch im Kanal · <u> unzugeordnet · Stand <Zeit>` kommt in den Tick-Bericht; Exit ≠ 0, fehlende Schlusszeile und u > 0 als ⚠️-Zeile MIT Grund (Exit 3: Verweigerungsgrund, Exit 2: das Handle, Exit 124: Zeitüberschreitung). Fehlendes Skript = `fehlt()` einmal, fehlendes Token = Exit 3 des Skripts; der Aufseher läuft weiter (Selbsttest Gruppe B: Block-Text unter bash gegen gestellte Skripte, V6: Schleifenebene).
 - Danach nimmt `google_sperrtags_durchsetzen.py` (Reiniger-Takt 4 h) die Träger aus dem Kanal: `suchtags()` kennt `-adult`/`-cbd` (`:68-71`), `kandidaten()` findet sie, `ausschluss_tag`/`tag_gesperrt` (`google_sperrliste.py:105`, `:248`) sperren sie für alle Python-Publizierer; im Selbsttest mit gestellten Daten belegt.
 - Lücke, nur per PR auf `main` zu schliessen: das Schaufenster erkennt Sperrtags nur nach `SPERR_MUSTER` (`origin/main:automation/lib/kanal_sperren.mjs:32`); `adult` trifft `-adult`, `-cbd` und `-notlage` nicht (heute 0 Urteile «Illegal drugs»).
 
@@ -26,7 +31,7 @@ Stand-Datei fehlt/kaputt · `vollstaendig` nicht `true` · `stand` fehlt, falsch
 `dropship/_google_urteil_tags.tsv`, nur anhängen: Zeit UTC, Handle, Produkt-ID, Klasse, Tag, Aktion (`getaggt|schon|fehlt|zurueck`), im Kanal vorher (0/1); «schon»/«fehlt» nur beim Wechsel. `SCHARF=1 python3 automation/google_urteil_tags.py --zurueck` entfernt per `tagsRemove` nur Tags mit letzter Ledger-Aktion `getaggt` (ohne `SCHARF` Trockenlauf), setzt nichts in den Kanal zurück (die Rückholer laufen seit 27.11. nur trocken, das Schaufenster nimmt nur Eigenes auf: zurück nur von Hand per `publishablePublish`); ein bleibendes Urteil taggt der nächste Lauf wieder. Das Tag bleibt auch, wenn Google ein Urteil später aufhebt: Freigabe ist eine Entscheidung, kein Automatismus.
 
 ## Prüfbefehle
-`python3 automation/google_urteil_tags.py` (Trockenlauf live: vier Handles mit Klasse, Tag, Aktion, Kanalstatus) · `… --selbsttest` (Attrappen, Mutationsprobe, kein Netz, ~2 s; als GOOGLE-URTEILE-TEST in `tools/taegliche_pruefungen.py`) · `bash -n automation/fixer_keepalive.sh`.
+`python3 automation/google_urteil_tags.py` (Trockenlauf live: vier Handles mit Klasse, Tag, Aktion, Kanalstatus) · `… --selbsttest` (Attrappen, Mutationsprobe 56 Mutanten, kein Netz, ~3 s; Wegwerf-Verzeichnisse in `/dev/shm`, weil Löschen auf dem Wirts-Dateisystem 0,1 s kostet; als GOOGLE-URTEILE-TEST in `tools/taegliche_pruefungen.py`) · `bash -n automation/fixer_keepalive.sh`.
 
 ## Bewusst NICHT durchgesetzt (je ein Kanarienvogel im Selbsttest)
 - «Personalized advertising: …» (76/16/3/3): nur Targeting, Gratis-Einträge laufen weiter (`google_feedback_wache.py:48`, Journal 08.10. `:3556-3573`); `merchant_issue_fix.RICHTLINIE` kennt sie, die Tabelle hier bewusst nicht.

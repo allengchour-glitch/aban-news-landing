@@ -244,10 +244,6 @@
    "titel": "Ladestationen & Netzteile"
   },
   {
-   "handle": "gaming-zubehor",
-   "titel": "Gaming-Zubehör"
-  },
-  {
    "handle": "gamepads-controller",
    "titel": "Gamepads & Controller"
   },
@@ -262,6 +258,10 @@
   {
    "handle": "vr-brillen-headsets",
    "titel": "VR-Brillen & Headsets"
+  },
+  {
+   "handle": "konsolen-zubehoer",
+   "titel": "Konsolen & Zubehör"
   }
  ],
  "gruppe": "batch10"

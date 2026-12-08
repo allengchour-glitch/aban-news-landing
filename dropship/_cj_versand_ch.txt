@@ -2187,3 +2187,7 @@ gid://shopify/Product/15454057202049	ok	Kabelloser USB-Haarglätter mit Akku
 gid://shopify/Product/15502251753857	ok	Smarte Outdoor-Kamera mit Akku
 gid://shopify/Product/15509985493377	ok	Mini-Akku-Kettensäge für präzise Schnitte
 gid://shopify/Product/15510912434561	ok	Mini Akku-Kettensäge 4 Zoll
+gid://shopify/Product/16769321959815	ok	Bluetooth-Lautsprecher mit Akku · 210 mm
+gid://shopify/Product/15448847778177	nicht-versendbar	Magnetische Wireless Power Bank für Gaming
+gid://shopify/Product/15504765092225	nicht-versendbar	Gelbe Auto-Notstart-Powerbank
+gid://shopify/Product/15509985788289	ok	Intelligente Akku-Klebemaschine
