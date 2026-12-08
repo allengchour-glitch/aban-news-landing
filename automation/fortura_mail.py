@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """fortura_mail.py — Fortura-Bestellungen per Mail: Auftrag bauen, prüfen, quittieren (08.12.2026, Teil A1 der Mail-Automatik).
 
+⏸ RUHT seit 08.12.2026 ~15:00 UTC (Betreiber: «fortuna push nur, sonst drosseln mit allem»): ungeprüft (die Prüfer-Runde wurde abgebrochen) und von NICHTS aufgerufen — weder Engine noch
+Aufseher noch Tagesregister. Fortura = nur Handy-Push der Engine (meldungen_pruefen); die Sitzung sendet keine Fortura-Mails von sich aus. Nicht einhängen, keine Aufträge anlegen, keine Mails
+daraus senden, bevor der Betreiber es ausdrücklich will; dann zuerst unabhängige Prüfung (Journal 08.12. 🪙, Aufgabe «Fortura-Mail-Automatik»).
+
 Betreiber 08.12.2026: «fortuna selbstständig automation machen auch mail senden». Vertrag: dropship/FORTURA-MAIL-SPEC-0812.md, Ablauf der Sitzung: dropship/FORTURA-MAIL-AUTOMATIK.md.
 
 WARUM DIE SITZUNG SENDET: SMTP/IMAP aus der Sandbox gehen nicht (Proxy setzt nach «200 Connection Established» zurück, gemessen 08.12.) — der Gmail-Konnektor (ALS info@luxestyle.ch) gibt es nur in

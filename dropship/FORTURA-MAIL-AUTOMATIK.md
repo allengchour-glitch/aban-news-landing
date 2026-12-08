@@ -1,5 +1,7 @@
 # FORTURA-MAIL-AUTOMATIK — so sendet die Sitzung die Fortura-Mails (Playbook für die Routinen, 08.12.2026)
 
+> ⏸ **RUHT seit 08.12.2026 ~15:00 UTC** (Betreiber: «fortuna push nur, sonst drosseln mit allem»). Dieses Playbook ist NICHT in Kraft: `automation/fortura_mail.py` ist ungeprüft und von nichts aufgerufen; die Sitzung sendet keine Fortura-Mails von sich aus. Fortura meldet sich nur per Handy-Push der Engine. Erst auf ausdrückliches Wort des Betreibers prüfen und einhängen.
+
 Betreiber 08.12.2026: «fortuna selbstständig automation machen auch mail senden». Vertrag: `dropship/FORTURA-MAIL-SPEC-0812.md`. Bau und Zahlen: `dropship/automation-verbessern-0812/FORTURA-MAIL-BAU-0812.md`.
 Dieses Blatt enthält **keine Personendaten** und darf es nie bekommen (das Repo ist öffentlich).
 

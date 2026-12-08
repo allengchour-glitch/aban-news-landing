@@ -1,5 +1,5 @@
 {
-  "stand": "08.12.2026 12:35 UTC",
+  "stand": "08.12.2026 17:05 UTC",
   "gruppen": [
     {
       "titel": "Jetzt",
@@ -68,6 +68,29 @@
       "titel": "Später: Klicks, wenn du Zeit hast",
       "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
       "items": [
+        {
+          "id": "fortura_probe",
+          "titel": "Fortura: eine Probebestellung (Mo 14. bis Mi 16.12.)",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "warum": "Wie lange Fortura von der Bestellung bis zur Haustür braucht, habe ich erst einmal gesehen (#1031: Datei 27.10., Lieferschein 30.10., geliefert 03.11.). Mit einer Bestellung von dir messe ich alle Schritte (Datei bei Fortura, Lieferschein, Sendungsnummer, Zustellung) und sage dir vor Weihnachten, bis wann Kundinnen noch bestellen können. Die Ware kommt zu dir: CHF 25.90, Versand gratis. **Erst ab Montag 14.12.**, vorher bitte nichts bestellen.",
+          "schritte": [
+            "Am Handy im Browser den ersten Link unten öffnen (kopieren und in die Adresszeile einfügen). Steht dort «ausverkauft», nimm den zweiten Link.",
+            "In den Warenkorb, zur Kasse. **Deine eigene Adresse** eintragen, genau wie sie ist; hat Strasse oder Ort einen Umlaut (ä, ö, ü), ist es der bessere Test. Bezahlen wie jede Kundin (TWINT oder Karte).",
+            "Im Chat «Probebestellung gemacht» schreiben. Mehr ist nicht zu tun."
+          ],
+          "einfuege": [
+            {
+              "label": "Link 1: Plüsch Hummel 17 cm (CHF 25.90)",
+              "text": "https://luxestyle.ch/products/plusch-hummel-17-cm-fga17761"
+            },
+            {
+              "label": "Link 2, falls Link 1 ausverkauft ist: Fischerhut Plüsch Leopard (CHF 23.90)",
+              "text": "https://luxestyle.ch/products/fischerhut-aus-plusch-leopard-fgabo44766"
+            }
+          ],
+          "danach": "Ich sehe die Bestellung beim nächsten Lauf, prüfe die Datei bei Fortura, den Lieferschein und die Zustellung und melde das Ergebnis in einer Zeile. Die Bestellung zählt nicht als Kundin."
+        },
         {
           "id": "trustpilot_adresse",
           "titel": "Trustpilot: Einladungs-Adresse erneuern",
@@ -220,6 +243,7 @@
           "art": "info",
           "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber.",
           "liste": [
+            "**Fortura läuft von selbst:** Bestellungen gehen als Datei an Fortura, ich sende keine Fortura-Mails mehr von mir aus. Dein Handy meldet sich nur bei «Fortura #…: hängt», «kein Lieferschein», «nicht lagernd» oder «Zugang»; ich lese es beim nächsten Lauf und lege dir bei Bedarf einen fertigen Mail-Entwurf hin, den du nur sendest.",
             "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
             "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
             "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
@@ -227,7 +251,8 @@
             "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
             "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
             "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
-            "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen."
+            "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen.",
+            "**Sparmodus seit 08.12.:** Ich arbeite mit wenig Aufwand (keine grossen Prüfläufe, Kontrollen seltener). Aufheben: schreib «Drossel aus»."
           ]
         }
       ]

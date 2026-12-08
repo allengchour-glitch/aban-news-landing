@@ -921,6 +921,9 @@ def selbsttest():
     FEED_MIN_ZEILEN = 1               # Test-Feeds sind winzig; die Plausibilitätsfälle (P6) setzen die Schwelle selbst
     alt = (LEDGER, PAKETE, SCHALTER, gql, frischer_feed, fx.FEED, fx.anmelden, fx.abmelden, fx.liste, fx.herunterladen, fx.hochladen, fx._curl, sys.argv)
     alt2 = (STEMPEL, PUSH, NOTIFY, fx.ordner_geaendert, sys.modules.get('betreiber_push'), os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN'))
+    # 08.12.2026: der Selbsttest prüft den ECHTEN senden()-Pfad in einer Wegwerf-Kopie gegen Attrappen (kein Netz, PUSH_ORT leer, Merker «echter_push») und sichert sich damit selbst;
+    # ein von aussen gesetztes LUXE_KEIN_PUSH (Bauer-Aufträge, Betreiber-Schutz) macht sonst sechs F1-Fälle rot = Fehlalarm. Darum für die Dauer des Tests weg, danach zurück.
+    kein_push_vorher = os.environ.pop('LUXE_KEIN_PUSH', None)
     import fortura_zugang as _fz_t
     alt3 = (PUSH_BEFEHL, PUSH_ORT, fx.ZEIT_PUSH, fx.ZEIT_ENGINE, _fz_t.LOGIN_MARKE, fx._zugang, list(PUSH_WARTE), dict(PUSH_STAND))
     td = tempfile.mkdtemp(prefix='fbe_test_')
@@ -2480,6 +2483,8 @@ def _test_urlopen(req, timeout=0):
             os.environ.pop('FORTURA_UPLOAD_WIEDERHOLEN', None)
         else:
             os.environ['FORTURA_UPLOAD_WIEDERHOLEN'] = wdh_vorher
+        if kein_push_vorher is not None:
+            os.environ['LUXE_KEIN_PUSH'] = kein_push_vorher
         shutil.rmtree(td, ignore_errors=True)
         FEED_MIN_ZEILEN, FEED_MAX_ALTER_H = feed_alt
         HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT = hier_alt, frisch_alt, timeout_alt

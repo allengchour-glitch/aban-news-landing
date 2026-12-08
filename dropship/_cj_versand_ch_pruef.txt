@@ -19270,3 +19270,16 @@ baseballjacke-mit-drachen-stickerei-634700	-	-	-	unklar sku 1602002 Product has 
 mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
 4-in-1-usb-kartenleser-fur-sd-tf-karten-8aaa10	0DD572A2-244B-4818-B33D-0BB81F01B85F	16	5.23	ok	landeseite
+handgefertigte-casual-low-top-slip-on-sneakers-603500	2606280824001604200	16	12.10	ok	landeseite
+sport-smartwatch-mit-bluetooth-anruffunktion-623700	2410230951351623900	6	7.82	ok	landeseite
+3d-bambuskohle-sitzkissen-fur-das-auto-15e7d0	11757C0A-0CF3-4ED7-A4B5-8DCDA136417F	16	13.18	ok	landeseite
+leichte-canvas-sommer-pantoletten-fur-herren-603100	2606280551331603700	16	12.07	ok	landeseite
+beheizbares-autositzkissen-12v-5b8cd9	AFDFF9B5-FCDF-4CEC-AE1C-9639025FDE93	7	12.64	ok	landeseite
+3-in-1-wecker-mit-licht-und-bluetooth-speaker-607100	2410200741511607300	7	10.83	ok	landeseite
+herren-slip-on-sneaker-allrounder-620300	2606270946491621000	16	12.63	ok	landeseite
+multifunktionale-digitale-wanduhr-608100	2410180812511608300	7	15.59	ok	landeseite
+externe-ssd-256-512gb-usb3-0-fur-notebooks-des-e571d7	960D7ECF-D73F-4C57-A483-1D5A1351B0EE	16	5.39	ok	landeseite
+ultraschall-fett-weg-armband-aus-silikon-607800	2410140820491608000	7	5.55	ok	landeseite
+retro-sandalen-mit-offener-zehenpartie-638700	2606260753021639400	16	9.47	ok	landeseite
+smartwatch-mit-gesundheits-und-anruffunktion-628600	2604130710151629100	7	8.46	ok	landeseite
+kunstliche-nagel-mandelform-silver-stars-627700	2607040532411628400	0	-	KEINE CH-Option → DRAFT	landeseite
