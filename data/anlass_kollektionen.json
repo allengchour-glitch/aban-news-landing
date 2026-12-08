@@ -5,7 +5,13 @@
   "langsam": 12,
   "zusage_langsam_max": 21
  },
- "_lieferung_quelle": "schnell = Schweizer Lager, nur mit Versandprofil «CH-Lager» — Kasse: P1D + 1–2 Werktage, 12-Uhr-Schluss → 4 WT (seit 13.10.2026 17:00; davor P3D → 6 WT, und vorher 2 WT aus dem Produkttext «1–2 Werktage», die Kasse rechnet aber die Bearbeitung mit). langsam = Direktversand CJ, KALIBRIERT 12.10. an der Wirklichkeit statt an der Zusage: CJ-Linie «CJPacket EQ Sensitive» 6–10 Tage (CJ-Angabe, #1025), Bearbeitung Median 2 / max 5 WT (kassen_lieferdatum_wache), gemessene Zustellungen 10–16 Kalendertage (n = 6, Gegenprüfung Workflow 12.10.) → 12 WT ≈ 16 KT. Erste Fassung (23 WT = Obergrenze der Zusage) stellte Halloween 4 Tage zu früh um. 29.11.2026: 6 WT = gemessen an #1031 (Fortura, XML 27.10. 22:56 UTC → Lieferschein 811113 am 03.11. = 5 WT, + 1 WT DPD), n = 1; die bisherigen 4 WT (Kassenangabe) waren nicht belegt. Gegenprobe 29.11.: Zustellung nicht gemessen (nur bis Fulfillment) → 7 WT = vorsichtige Annahme mit Puffer, KEIN Messwert und nicht die Kassenzusage (die Kasse sagt für CH-Lager höchstens 4 WT zu: P1D + 1–2 Tage Transit; #1031 brauchte 5 WT bis zum Fulfillment). Weihnachten bis Di 15.12.; DPD CH stellt laut ihrer Seite (29.11.) auch am 24.12. zu. Zeigt eine echte Zustellung (dropship/_fortura_probe_ok.json) mehr oder weniger, hier anpassen.",
+ "_lieferung_quelle": "schnell = Schweizer Lager, nur mit Versandprofil «CH-Lager» — Kasse: P1D + 1–2 Werktage, 12-Uhr-Schluss → 4 WT (seit 13.10.2026 17:00; davor P3D → 6 WT, und vorher 2 WT aus dem Produkttext «1–2 Werktage», die Kasse rechnet aber die Bearbeitung mit). langsam = Direktversand CJ, KALIBRIERT 12.10. an der Wirklichkeit statt an der Zusage: CJ-Linie «CJPacket EQ Sensitive» 6–10 Tage (CJ-Angabe, #1025), Bearbeitung Median 2 / max 5 WT (kassen_lieferdatum_wache), gemessene Zustellungen 10–16 Kalendertage (n = 6, Gegenprüfung Workflow 12.10.) → 12 WT ≈ 16 KT. Erste Fassung (23 WT = Obergrenze der Zusage) stellte Halloween 4 Tage zu früh um. 29.11.2026: 6 WT = gemessen an #1031 (Fortura, XML 27.10. 22:56 UTC → Lieferschein 811113 am 03.11. = 5 WT, + 1 WT DPD), n = 1; die bisherigen 4 WT (Kassenangabe) waren nicht belegt. Gegenprobe 29.11.: Zustellung nicht gemessen (nur bis Fulfillment) → 7 WT = vorsichtige Annahme mit Puffer, KEIN Messwert und nicht die Kassenzusage (die Kasse sagt für CH-Lager höchstens 4 WT zu: P1D + 1–2 Tage Transit; #1031 brauchte 5 WT bis zum Fulfillment). Weihnachten bis Di 15.12.; DPD CH stellt laut ihrer Seite (29.11.) auch am 24.12. zu. Zeigt eine echte Zustellung (dropship/_fortura_probe_ok.json) mehr oder weniger, hier anpassen. 08.12.2026: Fortura schriftlich (Mail vom 07.12. 09:02 UTC): Eingang bis Mi 23.12. 12 Uhr = am selben Tag verpackt und versendet, DPD stellt am 24.12. zu; Empfehlung für die Kundenzusage «22.12. bestellt – 24.12. geliefert» → «schnell_bis_zusage» (nur für Weihnachten; die allgemeine Annahme 7 WT bleibt, bis Fortura die Frist auch für XML-Dateien im Ordner ORDERS bestätigt hat: Rückfrage vom 08.12., Antwort offen).",
+ "schnell_bis_zusage": {
+  "2026-12-24": {
+   "bis": "2026-12-22",
+   "quelle": "Fortura-Geschäftsleitung per Mail 07.12.2026 09:02 UTC (Thread «Bestellungen per Datei – LuxeStyle», Kundennr. 544341): Bestellungen mit Eingang bis 23.12. 12 Uhr werden am gleichen Tag verpackt und versendet, DPD stellt am 24.12. zu; empfohlene Zusage an Kunden: 22.12. bestellt – 24.12. geliefert. Gilt für Mail-Bestellungen; für XML-Dateien offen (Rückfrage 08.12.). Das Datum erscheint für Kunden erst, wenn dropship/_fortura_probe_ok.json ok:true trägt."
+  }
+ },
  "kaufbar_dauerhaft": [
   "blitzversand-schweiz"
  ],
@@ -57,6 +63,16 @@
     "weihnachten-2026"
    ],
    "_link_27_11": "Stufe 3 CH-Lager seit 27.11. (Betreiber «2 ja»): spielzeug-ch-lager 468 Produkte, die ersten 12 alle mit profil-ch-lager (Kasse 1–2 T) → Asien-Weihnachtsartikel verlinken zuerst dorthin.",
+   "band": {
+    "block": "ls_announce_xmas",
+    "text": "🎄 Geschenke ab Schweizer Lager – das Lieferdatum siehst du auf der Produktseite und in der Kasse",
+    "text_datum": "🎄 Geschenke ab Schweizer Lager: bis {schnell_bis_text} bestellt, vor Weihnachten da",
+    "link": "/collections/spielzeug-ch-lager",
+    "danach": {
+     "text": "🎄 Noch ein Geschenk gesucht? Die Geschenkkarte (ab CHF 25) kommt sofort per E-Mail",
+     "link": "/products/luxestyle-gutschein"
+    }
+   },
    "satz": {
     "kollektionen": [
      "spielzeug-ch-lager",

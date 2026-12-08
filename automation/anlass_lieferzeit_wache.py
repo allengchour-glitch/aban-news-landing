@@ -99,11 +99,33 @@ def datum_text(d):
     return f"{WOCHENTAG[d.weekday()]}, {d.day}. {MONAT[d.month - 1]}"
 
 
-def hinweis_fenster(datum, wt):
-    """→ dict mit ab / kipptag / schnell_bis (date) für einen Anlass, aus der Kalibrierung in data/anlass_kollektionen.json."""
-    return {"ab": erster_tag_zu_spaet(datum, wt["zusage_langsam_max"]),
-            "kipptag": erster_tag_zu_spaet(datum, wt["langsam"]),
-            "schnell_bis": erster_tag_zu_spaet(datum, wt["schnell"]) - dt.timedelta(days=1)}
+def hinweis_fenster(datum, wt, fest=None):
+    """→ dict mit ab / kipptag / schnell_bis (date) für einen Anlass, aus der Kalibrierung in data/anlass_kollektionen.json.
+    fest (08.12.2026): schriftliche Zusage des Lieferanten (z. B. Fortura: «22.12. bestellt – 24.12. geliefert») als letzter Bestelltag der schnellen Ware; ersetzt NUR schnell_bis
+    (ab/kipptag gehören der langsamen Ware und bleiben), gilt nur als echtes Datum VOR dem Anlass — alles andere wird ignoriert (dann rechnet die Kalibrierung wie bisher, die vorsichtigere
+    Fassung). Mit gültiger Zusage trägt das Ergebnis zusätzlich den Schlüssel schnell_bis_fest=True; ohne Zusage bleibt es bei den drei Schlüsseln."""
+    f = {"ab": erster_tag_zu_spaet(datum, wt["zusage_langsam_max"]),
+         "kipptag": erster_tag_zu_spaet(datum, wt["langsam"]),
+         "schnell_bis": erster_tag_zu_spaet(datum, wt["schnell"]) - dt.timedelta(days=1)}
+    if isinstance(fest, dt.date) and not isinstance(fest, dt.datetime) and fest < datum:
+        f["schnell_bis"], f["schnell_bis_fest"] = fest, True
+    return f
+
+
+def zusage_bis(tab, datum):
+    """→ (date | None, Fehltext | None): letzter Bestelltag der schnellen Ware laut Lieferanten-Zusage für den Anlass mit diesem Datum
+    (data/anlass_kollektionen.json → «schnell_bis_zusage»: {"JJJJ-MM-TT des Anlasses": {"bis": "JJJJ-MM-TT", "quelle": "…"}}). Keine Zusage → (None, None);
+    ein Eintrag, der kein Datum vor dem Anlass ergibt → (None, Fehltext): die Wache rechnet dann vorsichtig wie bisher UND meldet den Eintrag als Befund."""
+    z = (tab.get("schnell_bis_zusage") or {}).get(datum.isoformat())
+    if z is None:
+        return None, None
+    try:
+        d = dt.date.fromisoformat(str(z["bis"]))
+    except (KeyError, TypeError, ValueError):
+        return None, f"schnell_bis_zusage[{datum.isoformat()}] hat kein gültiges «bis» (JJJJ-MM-TT)"
+    if d >= datum:
+        return None, f"schnell_bis_zusage[{datum.isoformat()}]: «bis» {d} liegt nicht vor dem Anlass {datum}"
+    return d, None
 
 
 def hinweis_eintrag(a, datum, f, link, link_texte=None, mit=False):
@@ -420,6 +442,19 @@ def ledger_zeile(pfad, schluessel, art, *felder):
                            *[str(x).replace("\t", " ").replace("\n", " ") for x in felder]]) + "\n")
 
 
+def band_soll(cfg, eintrag, im_endspurt, offen):
+    """→ (text, link) oder None (nichts zu setzen). Im Endspurt der Soll-Text (mit Datum nur durch das Tor); danach (08.12.2026) der Text «danach» aus der Config,
+    falls vorhanden — sonst der gemerkte Alt-Stand aus dem Ledger. Ohne gemerkten Alt-Stand (offen=None) gibt es nach dem Endspurt nichts zurückzusetzen."""
+    if im_endspurt:
+        return (text_soll(cfg, eintrag), cfg["link"])
+    if offen is None:
+        return None
+    d = cfg.get("danach")
+    if d and d.get("text"):
+        return (d["text"], d.get("link", ""))
+    return (offen[0], offen[1] if len(offen) > 1 else "")
+
+
 def band_abgleich(gql, a, fen, eintrag, heute):
     """→ (ok, info). Im Endspurt Soll-Text+Link im Block, danach den alten Stand aus dem Ledger zurück."""
     cfg = a.get("band")
@@ -436,7 +471,7 @@ def band_abgleich(gql, a, fen, eintrag, heute):
     schl = f"{a['handle']}:{cfg['block']}"
     offen = ledger_offen(LEDGER_BAND, schl)
     if endspurt(fen, heute):
-        soll = (text_soll(cfg, eintrag), cfg["link"])
+        soll = band_soll(cfg, eintrag, True, offen)
         if ist == soll:
             return True, "Band gesetzt"
         if not SCHARF:
@@ -447,7 +482,7 @@ def band_abgleich(gql, a, fen, eintrag, heute):
     else:
         if offen is None:
             return True, "Band nicht im Endspurt"
-        soll = (offen[0], offen[1] if len(offen) > 1 else "")
+        soll = band_soll(cfg, eintrag, False, offen)
         if not SCHARF:
             return False, "Band nach dem Endspurt noch nicht zurück — SCHARF=1 setzt zurück"
     st["text"], st["link"] = soll
@@ -563,6 +598,12 @@ def front_abgleich(gql):
     return len(ids), n
 
 
+def ist_schnell_zu_spaet(heute, fen, frist_schnell, datum):
+    """True, wenn auch die schnelle Ware (Schweizer Lager) nicht mehr rechtzeitig kommt. 08.12.2026: mit Lieferanten-Zusage (fen["schnell_bis_fest"]) zählt ihr Datum
+    (heute nach dem letzten Bestelltag), sonst die Kalibrierung (heute + schnell WT liegt nach dem Anlass)."""
+    return (heute > fen["schnell_bis"]) if fen.get("schnell_bis_fest") else (frist_schnell > datum)
+
+
 def main(nur_hinweis=False):
     gql = _gql()
     tab = json.load(open(TABELLE, encoding="utf-8"))
@@ -579,7 +620,11 @@ def main(nur_hinweis=False):
     for a in tab["anlaesse"]:
         datum = dt.date.fromisoformat(a["datum"])
         frist_schnell = plus_werktage(heute, wt["schnell"])
-        fen = hinweis_fenster(datum, wt)
+        fest, fest_fehler = zusage_bis(tab, datum)
+        if fest_fehler:
+            befunde_anlass.append(f"{a['handle']}: {fest_fehler}")
+        fen = hinweis_fenster(datum, wt, fest)
+        schnell_zu_spaet = ist_schnell_zu_spaet(heute, fen, frist_schnell, datum)
         c, prods = laden(a["handle"])
         if not c:
             zahl["fehlt"] += 1; zeilen.append(f"| {a['handle']} | — | Kollektion fehlt | — |"); continue
@@ -614,7 +659,7 @@ def main(nur_hinweis=False):
                           f"{plus_werktage(heute, wt['zusage_langsam_max'])}; Hinweis/Sortierung ab {fen['ab']}) | {c['sortOrder']} |")
             continue
         if not nur_hinweis:
-            if frist_schnell > datum:
+            if schnell_zu_spaet:
                 zahl["zu_spaet_alles"] += 1
                 zeilen.append(f"| {a['handle']} | {a['datum']} | auch Schweizer Lager zu spät — nichts umgestellt | {c['sortOrder']} |")
             else:
@@ -796,9 +841,41 @@ def _lade_kaufbar():
     return [p[5] for p in prods]
 
 
+def _band_proben():
+    """Selbsttest-Helfer (08.12.2026): band_soll() mit einem Wegwerf-Tor statt dropship/_fortura_probe_ok.json (die echte Datei wird nie gelesen oder geschrieben).
+    → (Endspurt ohne Tor, Endspurt mit Tor, danach mit «danach», danach ohne «danach», danach ohne gemerkten Alt-Stand, Tor ok:false)."""
+    import tempfile
+    global PROBE_TOR
+    cfg = {"text": "T ohne Datum", "text_datum": "T bis {schnell_bis_text}", "link": "/c"}
+    ein = {"schnell_bis_text": "Di, 22. Dez."}
+    alt = ("ALT", "/alt")
+    mit_danach = dict(cfg, danach={"text": "DANACH", "link": "/d"})
+    ordner = tempfile.mkdtemp(prefix="anlass_tor_")
+    tor = os.path.join(ordner, "tor.json")
+    gemerkt = PROBE_TOR
+    try:
+        PROBE_TOR = tor                                   # Datei fehlt → Tor zu
+        a = band_soll(cfg, ein, True, None)
+        open(tor, "w", encoding="utf-8").write('{"ok": true}')
+        b = band_soll(cfg, ein, True, None)
+        c = band_soll(mit_danach, ein, False, alt)
+        d = band_soll(cfg, ein, False, alt)
+        e = band_soll(mit_danach, ein, False, None)
+        open(tor, "w", encoding="utf-8").write('{"ok": false}')
+        g = band_soll(cfg, ein, True, None)
+    finally:
+        PROBE_TOR = gemerkt
+        try:
+            os.remove(tor); os.rmdir(ordner)
+        except OSError:
+            pass
+    return a, b, c, d, e, g
+
+
 def selbsttest():
     f = 0
     mo = dt.date(2026, 10, 12)  # Montag
+    WT7 = {"schnell": 7, "langsam": 12, "zusage_langsam_max": 21}   # Kalibrierung vom 29.11.2026 (vorsichtige Annahme, kein Messwert)
     pruef = [
         (plus_werktage(mo, 2), dt.date(2026, 10, 14), "2 WT ab Mo = Mi"),
         (plus_werktage(mo, 5), dt.date(2026, 10, 19), "5 WT ab Mo = nächster Mo"),
@@ -873,6 +950,39 @@ def selbsttest():
         (hinweis_eintrag({"hinweis_tag": "halloween", "anlass": "Halloween"}, dt.date(2026, 10, 31),
                          hinweis_fenster(dt.date(2026, 10, 31), {"schnell": 4, "langsam": 12, "zusage_langsam_max": 21}),
                          "halloween")["kipptag"], "20261015", "Metafeld: Kipptag als Zahl JJJJMMTT"),
+        # 08.12.2026 Lieferanten-Zusage (Fortura: «22.12. bestellt – 24.12. geliefert»)
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7)["schnell_bis"], dt.date(2026, 12, 15), "Weihnachten ohne Zusage: Lager bis Di 15.12. (7 WT, vorsichtige Annahme)"),
+        (sorted(hinweis_fenster(dt.date(2026, 12, 24), WT7)), ["ab", "kipptag", "schnell_bis"], "ohne Zusage genau drei Schlüssel (kein schnell_bis_fest)"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22))["schnell_bis"], dt.date(2026, 12, 22), "mit Zusage: Lager bis Di 22.12."),
+        ({k: v for k, v in hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)).items() if k not in ("schnell_bis", "schnell_bis_fest")},
+         {k: v for k, v in hinweis_fenster(dt.date(2026, 12, 24), WT7).items() if k != "schnell_bis"}, "Zusage ändert ab und kipptag nicht (die gehören der langsamen Ware)"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)).get("schnell_bis_fest"), True, "mit Zusage trägt das Fenster schnell_bis_fest"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 24))["schnell_bis"], dt.date(2026, 12, 15), "Zusage am Anlasstag selbst wird ignoriert"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 30))["schnell_bis"], dt.date(2026, 12, 15), "Zusage NACH dem Anlass wird ignoriert"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, "2026-12-22")["schnell_bis"], dt.date(2026, 12, 15), "Zusage als Text (kein Datum) wird ignoriert"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.datetime(2026, 12, 22, 9, 0))["schnell_bis"], dt.date(2026, 12, 15), "Zusage als datetime wird ignoriert"),
+        (hinweis_fenster(dt.date(2026, 12, 24), WT7, None).get("schnell_bis_fest"), None, "ohne Zusage kein schnell_bis_fest"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {"bis": "2026-12-22", "quelle": "x"}}}, dt.date(2026, 12, 24)), (dt.date(2026, 12, 22), None), "zusage_bis: gültiger Eintrag"),
+        (zusage_bis({}, dt.date(2026, 12, 24)), (None, None), "zusage_bis: keine Zusage = kein Fehler"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-25": {"bis": "2026-12-22"}}}, dt.date(2026, 12, 24)), (None, None), "zusage_bis: Eintrag eines anderen Anlasses zählt nicht"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {"bis": "kaputt"}}}, dt.date(2026, 12, 24))[0], None, "zusage_bis: ungültiges Datum → keine Zusage"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {"bis": "kaputt"}}}, dt.date(2026, 12, 24))[1] is not None, True, "zusage_bis: ungültiges Datum → Befundtext"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {}}}, dt.date(2026, 12, 24))[1] is not None, True, "zusage_bis: Eintrag ohne «bis» → Befundtext"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {"bis": "2026-12-24"}}}, dt.date(2026, 12, 24))[0], None, "zusage_bis: «bis» = Anlasstag → keine Zusage"),
+        (zusage_bis({"schnell_bis_zusage": {"2026-12-24": {"bis": "2026-12-24"}}}, dt.date(2026, 12, 24))[1] is not None, True, "zusage_bis: «bis» = Anlasstag → Befundtext"),
+        (endspurt(hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)), dt.date(2026, 12, 22)), True, "Endspurt mit Zusage: Di 22.12. noch drin"),
+        (endspurt(hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)), dt.date(2026, 12, 23)), False, "Endspurt mit Zusage: Mi 23.12. vorbei"),
+        (endspurt(hinweis_fenster(dt.date(2026, 12, 24), WT7), dt.date(2026, 12, 16)), False, "Endspurt ohne Zusage: Mi 16.12. vorbei (Altverhalten)"),
+        (ist_schnell_zu_spaet(dt.date(2026, 12, 22), hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)), plus_werktage(dt.date(2026, 12, 22), 7), dt.date(2026, 12, 24)),
+         False, "zu spät? mit Zusage: Di 22.12. noch rechtzeitig (die 7-WT-Rechnung allein würde «zu spät» sagen)"),
+        (ist_schnell_zu_spaet(dt.date(2026, 12, 23), hinweis_fenster(dt.date(2026, 12, 24), WT7, dt.date(2026, 12, 22)), plus_werktage(dt.date(2026, 12, 23), 7), dt.date(2026, 12, 24)),
+         True, "zu spät? mit Zusage: Mi 23.12. zu spät"),
+        (ist_schnell_zu_spaet(dt.date(2026, 12, 15), hinweis_fenster(dt.date(2026, 12, 24), WT7), plus_werktage(dt.date(2026, 12, 15), 7), dt.date(2026, 12, 24)),
+         False, "zu spät? ohne Zusage: Di 15.12. noch rechtzeitig (Altverhalten)"),
+        (ist_schnell_zu_spaet(dt.date(2026, 12, 16), hinweis_fenster(dt.date(2026, 12, 24), WT7), plus_werktage(dt.date(2026, 12, 16), 7), dt.date(2026, 12, 24)),
+         True, "zu spät? ohne Zusage: Mi 16.12. zu spät (Altverhalten)"),
+        (_band_proben(), (("T ohne Datum", "/c"), ("T bis Di, 22. Dez.", "/c"), ("DANACH", "/d"), ("ALT", "/alt"), None, ("T ohne Datum", "/c")),
+         "band_soll: Datum nur mit offenem Tor (ok:true); danach «danach» aus der Config, sonst Alt-Stand; ohne Alt-Stand nichts; Tor ok:false bleibt zu"),
     ]
     for ist, soll, name in pruef:
         ok = ist == soll
