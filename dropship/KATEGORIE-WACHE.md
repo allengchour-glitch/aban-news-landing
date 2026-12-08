@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T03:46Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T04:42Z
 
-Aktive gescannt: 217 · ohne Kategorie: 217 · heute gesetzt: 184 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 47 · ohne Kategorie: 47 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kleines-damen-portemonnaie-mit-munzfach-275904 · Taschen → Luggage & Bags
-- acryl-kosmetikbox-mit-deckel-und-drehbarem-sti-618500 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
-- fitness-ring-fur-ganzkorpertraining-cff014 · Sport & Outdoor → Sporting Goods
-- damen-messengerbag-aus-leder-mit-innentasche-0feddf · Taschen → Luggage & Bags
-- wandhalterung-fur-toilettenpapier-ohne-bohren-639100 · Aufbewahrung & Organizer → Hardware > Tools
+- abaya-kimono-mit-langen-puffarmel-036800 · Damenmode → Apparel & Accessories > Clothing
+- weihnachtselfen-kleid-fur-damen-629300 · Damenmode → Apparel & Accessories > Clothing
+- langrock-mit-punkten-aus-polyester-997120 · Damenmode → Apparel & Accessories > Clothing
+- bodycon-partykleid-mit-ruckenteil-spaghettitra-186240 · Damenmode → Apparel & Accessories > Clothing
+- lange-armel-t-shirt-mit-tasche-lockerer-schnit-611500 · Herrenmode → Apparel & Accessories > Clothing
 

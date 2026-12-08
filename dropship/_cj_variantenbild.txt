@@ -10706,3 +10706,8 @@ gid://shopify/Product/15492030038401	zugeordnet	42	Niche Stiletto-heel Sandalen
 gid://shopify/Product/15492030071169	zugeordnet	98	Modische offene Pantoletten mit hohem Absatz
 gid://shopify/Product/15492030136705	zugeordnet	24	Mary Jane Plateau-Wedge mit verstecktem Absatz
 gid://shopify/Product/15492030169473	zugeordnet	28	Retro-Freizeitsneaker für Frühling und Herbst
+gid://shopify/Product/15497456845185	zugeordnet	30	LED Leucht-Sneaker für Kinder
+gid://shopify/Product/15497456976257	zugeordnet	26	Warme, wasserdichte Winterstiefel für Damen
+gid://shopify/Product/15497457369473	zugeordnet	24	Atmungsaktiver Mesh-Sneaker "Flame"
+gid://shopify/Product/15497457500545	zugeordnet	24	Charming Kinder-Sportschuhe
+gid://shopify/Product/15497457598849	zugeordnet	24	Herren Sportschuhe Atmungsaktiv Sommer
