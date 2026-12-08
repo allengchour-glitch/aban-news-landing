@@ -1,4 +1,4 @@
-# GPS-Titel-Wache — Stand 07.12.2026 20:24 UTC
+# GPS-Titel-Wache — Stand 08.12.2026 21:10 UTC
 
 GPS-TITEL: 0 falsch · 0 Elektroreiz · 0 prüfen · 22 unbelegt (von 36 GPS-Titeln im Haustier-/Tracker-Umfang; 10 ehrlich, 4 mit Mobilfunk-Beleg)
 
