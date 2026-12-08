@@ -1,7 +1,8 @@
 // Selbsttest + Mutationsprobe für die Caption-Regeln (08.12.2026, Verbesserung C1 «Reel-Captions»).
 //   node automation/lib/reel_captions_test.mjs              → Tests gegen reel-category.mjs und hashtags.mjs NEBEN dieser Datei (Kopie an anderem Pfad geht)
-//   node automation/lib/reel_captions_test.mjs --mutation   → Mutationsprobe: jede Schutzbedingung wird einzeln in einer Kopie ausgebaut, mindestens ein Test muss rot werden
-// Exit 0 = grün, 1 = Test rot / Mutant überlebt. Keine festen Pfade, keine Netz- und Shopify-Zugriffe, liest nur die beiden Nachbardateien.
+//   node automation/lib/reel_captions_test.mjs --mutation   → Mutationsprobe: jede Schutzbedingung wird einzeln in einer Kopie ausgebaut, mindestens eine TEST-AUSSAGE muss rot werden
+//        (als getötet zählt nur «reel_captions_test: n/m grün — k ROT:» mit Exit 1; Absturz und Syntaxfehler des Mutanten zählen NICHT als Schutz und lassen die Probe scheitern)
+// Exit 0 = grün, 1 = Test rot / Mutant überlebt / Mutant stürzt ab. Keine festen Pfade, keine Netz- und Shopify-Zugriffe, liest nur die beiden Nachbardateien.
 // Jeder Fall hat einen KÖDER (muss NICHT in die falsche Gruppe) und einen ECHTEN FALL (Titel aus den 49 Reel-Posts 01.–08.12. oder dem Shop-Export 08.12., 59'000 Titel).
 // Datum immer als Parameter (nie die Systemuhr): Kipptag 09.12.2026 = Direktware kommt nicht mehr zu Weihnachten (automation/anlass_lieferzeit_wache.py).
 import fs from 'node:fs';
@@ -12,6 +13,34 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SELBST = fileURLToPath(import.meta.url);
+
+// ── Schlusszeile des Tests und Einstufung EINES Mutationslaufs (rein, ohne Prozess) ───────────────────────────────────────────────────
+// Die Schlusszeile ist die EINZIGE Quelle der Einstufung: tests() druckt sie mit schlusszeile(), stufe() liest sie mit SCHLUSS (TEIL 3 prüft, dass beide zusammenpassen).
+//   getoetet  = Exit 1 UND «reel_captions_test: n/m grün — k ROT:» mit k ≥ 1 und n + k = m: eine TEST-AUSSAGE ist rot geworden = Beleg für den Schutz.
+//   ueberlebt = Exit 0 UND «n/m grün» mit n = m > 0: kein Test hat den Eingriff bemerkt = Lücke.
+//   syntax    = Exit ≠ 0 OHNE Schlusszeile und ein SyntaxError auf stderr: der Mutant ist gar nicht ladbar, geprüft hat ihn kein Test.
+//   absturz   = alles andere ohne Beleg (TypeError, Zeitüberschreitung, Exit 0 ohne Schlusszeile, Schlusszeile passt nicht zum Exit-Code).
+// Nur «getoetet» ist ein Beleg. «syntax» und «absturz» zählen NICHT als Schutz (Prüfer C1 Mangel 2: Mutant «Nicht-Date erlaubt» galt als getötet, weil das Skript
+// mit einem TypeError abstürzte, nicht weil eine Aussage rot wurde) und lassen die Probe scheitern: ein Eingriff, der das Skript zerstört, gehört als Test-Aussage gefasst.
+const schlusszeile = (n, rot) => `reel_captions_test: ${n - rot}/${n} grün${rot ? ` — ${rot} ROT:` : ''}`;
+const SCHLUSS = /^reel_captions_test: (\d+)\/(\d+) grün(?: — (\d+) ROT:)?$/m;
+function stufe(r) {
+  const out = String(r.stdout || ''), err = String(r.stderr || '');
+  const m = SCHLUSS.exec(out);
+  if (m) {
+    const gruen = Number(m[1]), alle = Number(m[2]), rot = m[3] === undefined ? 0 : Number(m[3]);
+    if (alle > 0 && gruen + rot === alle) {   // nur eine in sich stimmige Schlusszeile mit mindestens einem gelaufenen Test ist ein Beleg
+      if (r.status === 1 && rot >= 1) return { art: 'getoetet', text: m[0] };
+      if (r.status === 0 && rot === 0) return { art: 'ueberlebt', text: m[0] };
+    }
+    return { art: 'absturz', text: `Schlusszeile «${m[0]}» passt nicht zu Exit ${r.status}` };
+  }
+  const fehler = /^\w*Error\b[^\n]*/m.exec(err);   // erste Fehlerzeile: «TypeError: …», «SyntaxError: …»
+  const text = r.error ? String(r.error.code || r.error.message)
+    : fehler ? fehler[0].slice(0, 120)
+    : `Exit ${r.status}${r.signal ? ` (${r.signal})` : ''} ohne Schlusszeile`;
+  return { art: /^SyntaxError\b/m.test(err) ? 'syntax' : 'absturz', text };
+}
 
 async function tests() {
   const rc = await import(pathToFileURL(path.join(HIER, 'reel-category.mjs')).href);
@@ -49,6 +78,23 @@ async function tests() {
   ist('Crossbody Bag Mini', 'tasche');
   ist('Aufbewahrungstasche mit Reissverschluss', 'tasche');
   ist('Mini-Handgürteltasche mit Karten- und Münzfach', 'tasche');   // ECHTER FALL (Planer YouTube 08.12.): bleibt Tasche
+  // Teilbedingungen der Mehrzahl-Bereinigung (reel-category.mjs Zeile 23: «(?<![\p{L}-])taschen(?![\p{L}])(?!-?\s?set)»); Prüfer C1 Mangel 1: die Mutanten «Bindestrich» und «Lookahead»
+  // blieben 240/240 grün. Je Bedingung ein Fall, in dem NUR sie entscheidet. ECHTE TITEL aus dem Shop-Export 07.12. (59'000 Titel); alle liefern mit dem Stand VOR C1 und mit dem heutigen
+  // Code dasselbe: festgeschrieben wird der Status quo, kein Lob der Zuordnung.
+  // (a) Bindestrich im Lookbehind: «X-Taschen» ist ein Bindestrich-Kompositum mit «Taschen» als Kopf (Leder-/Reise-/Seiten-Taschen), keine «mit Taschen»-Mehrzahl → bleibt Tasche.
+  //     Ohne den Bindestrich fielen diese drei auf 'allgemein' (im Shop wechseln 15 Titel: 6 Taschen schlechter, 9 besser: Kleidung «mit Knopf-/Patch-Taschen», 1 Taschenbuch). Bekannte Grenze,
+  //     hier bewusst NICHT festgeschrieben: diese Kleidung bleibt aus demselben Grund Tasche (Prüfer C1 Mangel 4, spätere Runde).
+  ist('Grosses Leder-Taschen für unterwegs', 'tasche');
+  ist('Grosses Reise-Taschen', 'tasche');
+  ist('Punk Motorrad-Seiten-Taschen', 'tasche');
+  // (b) Lookahead hinter «taschen»: nur das FREISTEHENDE Wort «Taschen» wird bereinigt, nicht gelistete Komposita bleiben wie vor C1 Tasche. Bewusster Rest und KEINE Aussage über die Ware
+  //     (ein Taschenradio ist keine Tasche): ohne den Lookahead wechseln genau 6 Shop-Titel (Taschenradio, -multimeter, -loch-Klemme, 2× Taschenschal, «im Taschenformat»), alle von tasche weg.
+  //     Wer «radio», «multimeter» oder «loch» in die Liste der Komposita (KEINE_TASCHE_TEILE[0]) aufnimmt, ändert die betroffene Zeile hier mit.
+  ist('Taschenradio mit Uhr und Stereo-Sound', 'tasche');
+  ist('Digitales Taschenmultimeter UT123', 'tasche');
+  ist('Taschenloch-Klemme aus Legierung (Pocket-Hole-Zwinge)', 'tasche');
+  // (c) Set-Ausnahme mit Leerzeichen: «Taschen Set» bleibt wie «Taschen-Set» (oben) Tasche. Ohne das «\s?» wird «Taschen» hier wie «mit Taschen» gestrichen (im Shop 1 Titel).
+  ist('RFID-Blocker Taschen Set 5 Stück', 'tasche');
 
   // ── TEIL 1b: Brieftasche, Kartenhalter & Co. → accessoire ────────────────────────────────────────────────────────
   ist('Leder-Kartenhalter mit Reissverschluss', 'accessoire');         // ECHTER FALL (YouTube 458605642: war home → #zuhause #homedecor)
@@ -151,7 +197,9 @@ async function tests() {
   pruef('Bezug 31.12. ohne Lager = gesperrt', bez('2026-12-31T23:59:59Z', false) === false);
   pruef('Bezug 01.01.2027 ohne Lager = erlaubt (Anlass vorbei, alte Regel)', bez('2027-01-01T00:00:00Z', false) === true);
   pruef('Bezug ohne lesbares Datum = gesperrt (fail-closed)', hs.weihnachtsBezugOk(new Date('kein datum'), true) === false);
-  pruef('Bezug ohne Date-Objekt = gesperrt (fail-closed)', hs.weihnachtsBezugOk('2026-12-12', true) === false);
+  // Als AUSSAGE gefasst (Prüfer C1 Mangel 2): ohne Date-Objekt muss false KOMMEN, ein Wurf (TypeError im Mutanten «Nicht-Date erlaubt») ist eine rote Aussage, kein Absturz des Tests.
+  { let r; try { r = hs.weihnachtsBezugOk('2026-12-12', true); } catch (e) { r = `wirft ${e.name}`; }
+    pruef('Bezug ohne Date-Objekt = gesperrt (fail-closed), ohne Wurf', r === false, `war ${r}`); }
   pruef('Bezug: Lager muss GENAU true sein (Wahrheitswert-Köder «ja»)', hs.weihnachtsBezugOk(D('2026-12-12T08:00:00Z'), 'ja') === false);
   // Welche Tags zählen als Weihnachts-/Geschenk-Tag.
   for (const t of ['#weihnachtsgeschenk', '#weihnachten', '#weihnachtsdeko', '#adventszeit', '#geschenkidee']) pruef(`Weihnachts-Tag ${t}`, hs.istWeihnachtsTag(t) === true);
@@ -190,7 +238,22 @@ async function tests() {
   // Andere Saison bleibt: Halloween am 12.12. wie bisher.
   pruef('Halloween-Ware 12.12.: Saison-Tags bleiben', tags('Halloween Kürbis Deko Set', '2026-12-12T08:00:00Z').some(t => /halloween|gruselig/.test(t)));
 
-  console.log(`reel_captions_test: ${n - rot.length}/${n} grün${rot.length ? ` — ${rot.length} ROT:` : ''}`);
+  // ── TEIL 3: Einstufung der Mutationsprobe (reine Funktion stufe(), gefälschte Läufe; Prüfer C1 Mangel 2) ──────────────────────────────────
+  // Die Schlusszeilen werden mit schlusszeile() gebaut, also derselben Funktion, mit der dieser Test seine echte Schlusszeile druckt: weicht SCHLUSS davon ab, wird hier etwas rot.
+  const lauf = (status, stdout = '', stderr = '') => ({ status, stdout, stderr });
+  const art = r => stufe(r).art;
+  pruef('Einstufung: rote Schlusszeile + Exit 1 = getötet', art(lauf(1, `${schlusszeile(240, 2)}\n  ROT: a\n  ROT: b\n`)) === 'getoetet');
+  pruef('Einstufung: grüne Schlusszeile + Exit 0 = überlebt', art(lauf(0, `${schlusszeile(240, 0)}\n`)) === 'ueberlebt');
+  pruef('Einstufung: TypeError ohne Schlusszeile = Absturz, NICHT getötet', art(lauf(1, '', 'file:///x/hashtags.mjs:5\n\nTypeError: datum.getTime is not a function\n    at weihnachtsBezugOk\n')) === 'absturz');
+  pruef('Einstufung: SyntaxError ohne Schlusszeile = eigene Stufe Syntaxfehler, NICHT getötet', art(lauf(1, '', 'file:///x/reel-category.mjs:23\n  oops\n\nSyntaxError: Invalid regular expression: /(/u: Unterminated group\n')) === 'syntax');
+  pruef('Einstufung: Zeitüberschreitung (kein Exit-Code) = Absturz', art({ status: null, signal: 'SIGTERM', stdout: '', stderr: '', error: Object.assign(new Error('spawnSync node ETIMEDOUT'), { code: 'ETIMEDOUT' }) }) === 'absturz');
+  pruef('Einstufung: Exit 0 ohne Schlusszeile ist NICHT «überlebt» (unklar = Absturz)', art(lauf(0)) === 'absturz');
+  pruef('Einstufung: rote Schlusszeile bei Exit 0 = unklar (Absturz), nicht getötet', art(lauf(0, `${schlusszeile(240, 2)}\n`)) === 'absturz');
+  pruef('Einstufung: grüne Schlusszeile bei Exit 1 = unklar (Absturz), nicht überlebt', art(lauf(1, `${schlusszeile(240, 0)}\n`)) === 'absturz');
+  pruef('Einstufung: Zählung ohne Zusammenhang (n + k ≠ m) = unklar (Absturz), nicht getötet', art(lauf(1, 'reel_captions_test: 100/240 grün — 2 ROT:\n')) === 'absturz');
+  pruef('Einstufung: «0/0 grün» (kein Test gelaufen) ist NICHT «überlebt» (unklar = Absturz)', art(lauf(0, `${schlusszeile(0, 0)}\n`)) === 'absturz');
+
+  console.log(schlusszeile(n, rot.length));
   for (const r of rot) console.log('  ROT:', r);
   process.exit(rot.length ? 1 : 0);
 }
@@ -268,6 +331,18 @@ const MUTANTEN = [
   ['hashtags.mjs', 'Weihnacht: Tag-Muster ohne «geschenk»', '/^#(?:weihnacht|advent|geschenk)/i', '/^#(?:weihnacht|advent)/i'],
   ['hashtags.mjs', 'Weihnacht: Tag-Muster ohne «weihnacht»', '/^#(?:weihnacht|advent|geschenk)/i', '/^#(?:advent|geschenk)/i'],
   ['hashtags.mjs', 'Weihnacht: Tag-Muster ohne «advent»', '/^#(?:weihnacht|advent|geschenk)/i', '/^#(?:weihnacht|geschenk)/i'],
+  // Nachtrag 08.12. (Prüfer C1 Mangel 1): die Teilbedingungen von reel-category.mjs Zeile 23 «(?<![\p{L}-])taschen(?![\p{L}])(?!-?\s?set)» einzeln (hinten angehängt: die Nummern #1–#68 bleiben stehen).
+  ['reel-category.mjs', 'Tasche: Bindestrich im Lookbehind (Leder-Taschen) aus', '(?<![\\\\p{L}-])', '(?<![\\\\p{L}])'],
+  ['reel-category.mjs', 'Tasche: Lookahead hinter «taschen» (Taschenradio) aus', 'taschen(?![\\\\p{L}])(?!-?', 'taschen(?!-?'],
+  ['reel-category.mjs', 'Tasche: Set-Ausnahme ohne Leerzeichen («Taschen Set») aus', '(?!-?\\\\s?set)', '(?!-?set)'],
+];
+
+// Eichung der Einstufung (läuft vor den Mutanten, durch den ECHTEN Weg: Kopie → Prozess → stufe()): ein Syntaxfehler, ein Absturz und ein wirkungsloser Eingriff müssen als das erkannt werden,
+// was sie sind. Sonst wäre «0 überlebt, 0 Abstürze» keine Aussage. Angehängt wird an die KOPIE von hashtags.mjs; die echte Datei wird nie angefasst.
+const EICHUNG = [
+  ['syntax', 'Syntaxfehler (offene Klammer)', '\nexport const eichung = ((;\n'],
+  ['absturz', 'Absturz beim Laden (TypeError)', '\nnull.eichung;\n'],
+  ['ueberlebt', 'wirkungsloser Eingriff (nur ein Kommentar)', '\n// Eichung: ohne Wirkung\n'],
 ];
 
 function mutationsprobe() {
@@ -279,21 +354,31 @@ function mutationsprobe() {
     fs.copyFileSync(SELBST, path.join(dir, 'reel_captions_test.mjs'));
     return path.join(tmp, name);
   };
-  let lebt = 0, getoetet = 0, fehlerDef = 0;
-  const grund = bau('grundlauf'); const g = lauf(grund);
-  console.log(`Grundlauf (unverändert, Kopie): ${g.status === 0 ? 'grün' : 'ROT — ' + (g.stdout || g.stderr).split('\n').slice(0, 4).join(' | ')}`);
-  if (g.status !== 0) { fs.rmSync(tmp, { recursive: true, force: true }); process.exit(1); }
+  const aus = (code) => { fs.rmSync(tmp, { recursive: true, force: true }); process.exit(code); };
+  const grund = bau('grundlauf'); const g = lauf(grund); const gs = stufe(g);
+  console.log(`Grundlauf (unverändert, Kopie): ${gs.art === 'ueberlebt' ? 'grün' : `ROT (${gs.art}) — ${(g.stdout || g.stderr || '').split('\n').slice(0, 4).join(' | ')}`}`);
+  if (gs.art !== 'ueberlebt') aus(1);
+  let eichFalsch = 0;
+  for (const [erwartet, name, anhang] of EICHUNG) {
+    const dir = bau('eichung_' + erwartet); fs.appendFileSync(path.join(dir, 'automation', 'lib', 'hashtags.mjs'), anhang);
+    const s = stufe(lauf(dir));
+    if (s.art !== erwartet) { eichFalsch++; console.log(`  EICHUNG FALSCH  ${name}: erwartet «${erwartet}», eingestuft als «${s.art}» (${s.text})`); }
+  }
+  console.log(`Eichung der Einstufung: ${EICHUNG.length - eichFalsch}/${EICHUNG.length} richtig (Syntaxfehler, Absturz, wirkungsloser Eingriff)`);
+  if (eichFalsch) aus(1);
+  const z = { getoetet: 0, ueberlebt: 0, absturz: 0, syntax: 0 }; let fehlerDef = 0;
+  const MARKE = { getoetet: 'getötet      ', ueberlebt: 'ÜBERLEBT     ', absturz: 'ABSTURZ      ', syntax: 'SYNTAXFEHLER ' };
   MUTANTEN.forEach(([datei, name, suche, ersatz], i) => {
     const dir = bau('m' + i); const pf = path.join(dir, 'automation', 'lib', datei);
     const src = fs.readFileSync(pf, 'utf8'); const treffer = src.split(suche).length - 1;
-    if (treffer !== 1) { fehlerDef++; console.log(`  DEFEKT  #${i + 1} ${name}: «suche» kommt ${treffer}× vor (muss 1× sein)`); return; }
+    if (treffer !== 1) { fehlerDef++; console.log(`  DEFEKT       #${i + 1} ${name}: «suche» kommt ${treffer}× vor (muss 1× sein)`); return; }
     fs.writeFileSync(pf, src.replace(suche, () => ersatz));
-    const r = lauf(dir); const letzte = (r.stdout || '').split('\n').filter(Boolean)[0] || (r.stderr || '').split('\n')[0];
-    if (r.status === 0) { lebt++; console.log(`  ÜBERLEBT #${i + 1} ${name}`); } else { getoetet++; console.log(`  getötet  #${i + 1} ${name}  (${letzte.slice(0, 70)})`); }
+    const s = stufe(lauf(dir)); z[s.art]++;
+    console.log(`  ${MARKE[s.art]}#${i + 1} ${name}${s.art === 'ueberlebt' ? '' : `  (${s.text.slice(0, 90)})`}${s.art === 'absturz' || s.art === 'syntax' ? '  — zählt NICHT als Schutz' : ''}`);
   });
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(`Mutationsprobe: ${getoetet}/${MUTANTEN.length} getötet, ${lebt} überlebt, ${fehlerDef} mit defekter Definition`);
-  process.exit(lebt || fehlerDef ? 1 : 0);
+  console.log(`Mutationsprobe: ${z.getoetet}/${MUTANTEN.length} getötet (rote Test-Aussage), ${z.ueberlebt} überlebt, ${z.absturz} Abstürze, ${z.syntax} Syntaxfehler (beide zählen nicht als Schutz), ${fehlerDef} mit defekter Definition`);
+  process.exit(z.ueberlebt || z.absturz || z.syntax || fehlerDef ? 1 : 0);
 }
 
 if (process.argv.includes('--mutation')) mutationsprobe(); else await tests();

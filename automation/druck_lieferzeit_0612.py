@@ -16,7 +16,9 @@ WAS ES TUT (Standard: «7–14 oder 10–20 Werktage, je nach Druckpartner; gena
     25.12./01.01. zählen nicht): Hinweis nur, solange das SPÄTESTE Datum nach dem Anlass liegt; liegt schon das FRÜHESTE danach, heisst es «Kommt erst nach …». Die bestehende deutsche Ausgabe
     für alle anderen Ware bleibt Byte für Byte gleich (Ruby-Liquid-Test), die französische Fassung steckt im Text selbst (die Kette fr_anlass_hinweis_0312 bleibt unverändert).
  2. Hilfe-Assistent (sections/lux-assistent.liquid + Repo-Quelle automation/theme/lux-assistent.liquid): zwei Sätze «7–14 Werktage» → «7–14 Werktage oder 10–20 Werktage, je nach Druckpartner …»
-    (die Wendung «7–14 Werktage» bleibt wörtlich stehen: lux_assistent.FAKTEN prüft sie gegen die Versandrichtlinie).
+    (Begründung, Stand 08.12.2026: lux_assistent.FAKTEN prüft die DOPPELANGABE «7–14 oder 10–20 Werktage» gegen die Versandrichtlinie und gegen beide Antworten des Assistenten —
+    «Lieferzeit»: «7–14 Werktage oder 10–20 Werktage», «Personalisiert»: «7–14 oder 10–20 Werktagen»; bis 07.12. prüfte FAKTEN nur die Einzelwendung «7–14 Werktage».
+    Der erste Satz behält «7–14 Werktage» wörtlich, weil sie Teil dieser Doppelangabe ist.)
  3. Seiten + Kollektion (DE und FR): feste Satzpaare, je Paar genau die erwartete Zahl an Fundstellen, sonst Abbruch VOR dem ersten Schreiben.
 NICHT angefasst (Rechtstext / eigene Schreiber, siehe Ergebnis): AGB-Seiten und Versandrichtlinie («bei Druck auf Bestellung 7–14 Werktage»), die ~500 Produkt-Beschreibungen mit dem Kopfblock
 «📦 Lieferzeit Schweiz: 7–14 Werktage» (JSON-LD-description; Schreiber versand_jenachland.py / versandaussagen_wahrheit.py halten den Satz täglich fest) und das Metafeld custom.lieferzeit.
@@ -489,7 +491,7 @@ def selbsttest():
         gleich("ALT trägt die Zahl: " + a[:30], ("7–14" in a or "7 à 14" in a), True)
         gleich("NEU enthält kein ß: " + b[:30], "ß" in b, False)
     gleich("Assistent: keine Hochkommas im NEU-Satz (JS-String)", any("'" in b.replace("LI('", "").replace("')", "") for _, b, _ in ASSISTENT_PAARE), False)
-    gleich("Assistent: Wendung «7–14 Werktage» bleibt für lux_assistent.FAKTEN", "7–14 Werktage" in ASSISTENT_PAARE[0][1], True)
+    gleich("Assistent: Satz 1 behält «7–14 Werktage» (Teil der Doppelangabe «7–14 Werktage oder 10–20 Werktage», die lux_assistent.FAKTEN prüft)", "7–14 Werktage" in ASSISTENT_PAARE[0][1], True)
     gleich("FR ohne «tu»/«ton»", any(re.search(r"\b(tu|ton|ta|tes)\b", b) for z in ZIELE for (_, b, _) in z["fr"]), False)
     gleich("«je nach Druckpartner» in jedem DE-Satz", all("je nach Druckpartner" in b for z in ZIELE for (_, b, _) in z["de"]), True)
     gleich("BLOCK: Marke genau einmal", BLOCK.count(MARKE), 1)

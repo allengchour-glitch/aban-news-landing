@@ -18988,3 +18988,12 @@ power-bank-mit-schnellladung-integriertem-kabe-601500	2602090642331601800	7	10.2
 overknee-stiefel-mit-chunky-heel-und-reissvers-613100	2607011140341613800	16	17.69	ok	landeseite
 niche-leder-overknee-stiefel-mit-schnalle-618700	2607010751061619900	16	14.63	ok	landeseite
 klassische-eisenbahn-mit-licht-musik-603700	2410050735391604000	7	27.76	ok	landeseite
+wasserdichte-solar-powerbank-mit-wireless-char-623500	2602041125441623900	0	-	KEINE CH-Option → DRAFT	landeseite
+retro-vielseitige-spitze-stiefeletten-632000	2606290930461632700	16	15.43	ok	landeseite
+solar-powerbank-20-000-mah-626300	2602030922231627000	0	-	KEINE CH-Option → DRAFT	landeseite
+damen-stiefel-mit-hohem-chunky-absatz-614400	2606231359031615200	16	21.30	ok	landeseite
+intelligenter-roboter-hund-mit-fernsteuerung-628000	2408180911011628300	7	18.01	ok	landeseite
+faltbare-solar-powerbank-mit-wireless-charging-602900	2601301150201603200	0	-	KEINE CH-Option → DRAFT	landeseite
+zebra-lilie-handgeschnitztes-nageldesign-602200	2505210805321602600	3	4.76	ok	landeseite
+high-top-denim-boots-mit-blockabsatz-617100	2606230351241617700	16	12.50	ok	landeseite
+ferngesteuertes-krokodilkopf-boot-625000	2407040759581625200	7	36.86	ok	landeseite

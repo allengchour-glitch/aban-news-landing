@@ -26,6 +26,12 @@ Rauschen des Aufsehers, obwohl die Routine einen Kanal ohne Post seit mehr als d
 Zeile ein Präfix nach dem SCHLIMMSTEN Kanal: «⚠️ » = ein Kanal noch nie gepostet oder älter als WARN_FAKTOR (2) × Takt; «ℹ️ » = nur über der Schwelle (1,5 × Takt bzw. Vorlauf-Schwelle), höchstens
 2 × Takt. Die Schwelle selbst (FAKTOR 1,5, Vorlauf-Toleranz) bleibt unverändert, geplante Nachtlücken des Vorlauf-Plans bleiben still, `befunde()` liefert weiter dieselben Texte.
 Gegenprobe: `--test` Fall 27–36 (Köder: im Takt / 1,5–2 × Takt / genau 2 × / geplante Lücke; echter Fall: 26 h bei Takt 8 h) und die Mutationsprobe automation/aufseher_wahrheit_0812.py.
+
+08.12.2026 (Prüfer-Mängel 3–5 zu C3a, Phase-2-Folgepunkt «Test-Lücken»): (3) Fall 16/17 geben librosa_da=True mit — der Eigentest hing am Container (ohne librosa lieferte nachschub_diagnose nicht mehr
+genau «ready 2», `--test` scheiterte); Beleg: aufseher_wahrheit_0812.py führt ihn zusätzlich mit einer find_spec-Attrappe («librosa nicht installiert») aus. (4) Fall 37: Zeitstempel NICHT leer, aber
+unlesbar («kaputt») = «nie» mit Alarm, kein Absturz und kein Schweigen (Mutanten K11/K12). (5) Fall 38: trägt der Nachschub-Teil selbst ein Warnzeichen (Netz-Stand fehlt/zu alt/ohne Lernstand), steht
+vorn «⚠️ » statt «ℹ️ » (kadenz_zeile; eine stille Zeile bleibt still). Fall 39–41 laufen über den ECHTEN Aufrufweg (das Skript als Prozess in einem Wegwerf-Baum, wie engine_keepalive.sh es startet; Fall 41 hält den Nachschub-Teil der echten Zeile fest: Vorrat · Netz-Stand · Logs-Hinweis).
+Schwellen, Takt und alle übrigen Ausgabetexte bleiben unverändert.
 """
 import csv, datetime, json, os, re, sys, urllib.parse, urllib.request
 
@@ -204,16 +210,19 @@ LOGS_HINWEIS = " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autop
 
 def kadenz_zeile(rows, jetzt, alle=False, termine=None, plan=None, nachschub=None):
     """Die ganze Ausgabezeile des Aufsehers oder "" (still, wenn alle Kanäle im Takt sind). `nachschub` = Text hinter « → Nachschub: » (None = live messen:
-    Reel-Motor-Log, Bild-Reel-Netz-Stand); mit alle=True entfällt der Nachschub."""
+    Reel-Motor-Log, Bild-Reel-Netz-Stand); mit alle=True entfällt der Nachschub. 08.12.2026 (Prüfer-Mangel 5): trägt der Nachschub-Teil selbst ein Warnzeichen
+    (z. B. «⚠️ Bild-Reel-Netz-Stand fehlt»), steht vorn mindestens «⚠️ » — nie «ℹ️» vorn und «⚠️» mitten in derselben Zeile; eine stille Zeile bleibt still."""
     st = befunde_stufen(rows, jetzt, alle, termine, plan)
     if not st:
         return ""
-    kopf = praefix(s for _, s in st) + "REEL-KADENZ: " + " · ".join(text for text, _ in st)
+    stufen, kopf = [s for _, s in st], "REEL-KADENZ: " + " · ".join(text for text, _ in st)
     if alle:
-        return kopf
+        return praefix(stufen) + kopf
     if nachschub is None:
         nachschub = nachschub_diagnose(rows) + " · " + bild_netze_zeile() + LOGS_HINWEIS
-    return kopf + " → Nachschub: " + nachschub
+    if "\u26a0" in nachschub:       # U+26A0 ohne Variantenselektor (als Escape geschrieben): trifft «⚠️» wie «⚠»
+        stufen.append("warn")
+    return praefix(stufen) + kopf + " → Nachschub: " + nachschub
 
 
 BILD_NETZE = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
@@ -364,8 +373,9 @@ def test():
     d20 = nachschub_diagnose([{"status": "ready"}], logr, librosa_da=False)
     ok &= d20.startswith("ready 1") and "librosa FEHLT" in d20 and "Schnitt-FEHLER" not in d20                           # Fall 20: Gegenwart gemessen, nicht Log-Archäologie
     os.unlink(logr)
-    ok &= nachschub_diagnose([{"status": "ready"}, {"status": "ready"}], "/nicht/da.log") == "ready 2"                # Fall 16: kein Log → nur der Vorrat
-    ok &= nachschub_diagnose([], logp.replace(".log", ".gibtsnicht")) == "ready 0"                                      # Fall 17: leerer Vorrat, nichts gescheitert
+    # Fall 16/17: librosa_da=True — «nur der Vorrat» gilt in einem Container MIT librosa; ohne das Paket stünde «librosa FEHLT …» in der Zeile (Prüfer-Mangel 3, 08.12.2026)
+    ok &= nachschub_diagnose([{"status": "ready"}, {"status": "ready"}], "/nicht/da.log", librosa_da=True) == "ready 2"                # Fall 16: kein Log → nur der Vorrat
+    ok &= nachschub_diagnose([], logp.replace(".log", ".gibtsnicht"), librosa_da=True) == "ready 0"                                      # Fall 17: leerer Vorrat, nichts gescheitert
     with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False, encoding="utf-8") as tf2:
         tf2.write("   ⛔ schnitt Exit 3: UNGEEIGNET: nur 4.2 s sauberes Material (< 6 s)\n" * 2)
         logq = tf2.name
@@ -390,6 +400,17 @@ def test():
     ok &= bild_netze_zeile(_stand("kaputt.json", "kein-objekt"), _jetzt).startswith("⚠️")                              # Fall 26: kaputter Inhalt kein Absturz
     # --- 08.12.2026 (Befund AR-06): Warnzeichen nach Schweregrad (Fall 27–36). Takt wie LIVE (IG/FB 12 h, TikTok 6 h, YouTube 8 h; die Tabelle oben trägt den Teststand 8/8/12) — danach zurückgestellt.
     _kan = dict(KANAELE)
+    neu = []                    # (Name, Ergebnis) der Fälle 37–41 (Prüfer-Mängel 4 + 5, 08.12.2026): ein gescheiterter Fall wird beim Namen genannt
+
+    def pruefe(name, bedingung):
+        neu.append((name, bool(bedingung)))
+
+    def sicher(f):
+        """Ein Absturz zählt als gescheiterter Fall (rot = eine Prüfung schlägt an), er bricht nicht den ganzen Test ab."""
+        try:
+            return f()
+        except Exception as e:
+            return f"ABSTURZ {type(e).__name__}: {e}"
     try:
         for _k, _t in (("IG/FB", 12), ("TikTok", 6), ("YouTube", 8)):
             KANAELE[_k] = (KANAELE[_k][0], _t)
@@ -430,9 +451,63 @@ def test():
         ok &= zl([], plan=plan_t) == "" and not zl([], alle=True, plan=plan_t).startswith((WARN_Z, INFO_Z)) and "YouTube 17.0 h" in zl([], alle=True, plan=plan_t)
         # Fall 36: befunde() liefert weiter nur die Texte (Rückwärtsverträglichkeit für Aufrufer und die Fälle 1–26)
         ok &= befunde(lage(26.0), J, False, {}, None) == ["YouTube 26.0 h (Takt 8 h)"]
+        # Fall 37 (Prüfer-Mangel 4): Zeitstempel NICHT leer, aber unlesbar («kaputt») → wie «nie gepostet»: Alarm, kein Absturz, kein Schweigen; die anderen Kanäle (IG/FB 5 h, TikTok 2 h) bleiben still
+        kaputt = {"status": "posted-youtube", "posted_at": "kaputt", "post_url": "x:https://example.invalid/p"}
+        pruefe("37a unlesbarer Zeitstempel = «nie» mit ⚠️", sicher(lambda: zl(lage(None) + [kaputt])) == WARN_Z + "YouTube nie → Nachschub: N")
+        # Fall 37b (Köder): ein LESBARER Zeitstempel mit Millisekunden (so schreiben die Poster: new Date().toISOString()) ist kein «nie»; --alle zeigt das gelesene Alter
+        ms = dict(post("posted-youtube", 1.0), posted_at=(J - datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S.123Z"))
+        pruefe("37b Köder: Zeitstempel mit Millisekunden ist lesbar", sicher(lambda: zl(lage(None) + [ms], alle=True))
+               == "REEL-KADENZ: IG/FB 5.0 h (Takt 12 h) · TikTok 2.0 h (Takt 6 h) · YouTube 1.0 h (Takt 8 h)")
+        # Fall 38 (Prüfer-Mangel 5): trägt der Nachschub-Teil selbst ein Warnzeichen (Netz-Stand fehlt), steht vorn «⚠️» — nie «ℹ️» vorn und «⚠️» mitten in derselben Zeile
+        netz_fehlt = "ready 3 · ⚠️ Bild-Reel-Netz-Stand fehlt oder unlesbar — Poster nehmen Bild-Reels auf keinem Netz"
+
+        def zln(rows, nachschub):
+            return kadenz_zeile(rows, J, False, {}, None, nachschub=nachschub)
+        pruefe("38a Hinweisstufe + Warnzeichen im Nachschub = ⚠️", zln(lage(13.0), netz_fehlt) == WARN_Z + "YouTube 13.0 h (Takt 8 h) → Nachschub: " + netz_fehlt)
+        pruefe("38b Alarm bleibt Alarm", zln(lage(26.0), netz_fehlt) == WARN_Z + "YouTube 26.0 h (Takt 8 h) → Nachschub: " + netz_fehlt)
+        sauber = "ready 3 · Bild-Reels auf allen Netzen erlaubt"
+        pruefe("38c Köder: Nachschub ohne Warnzeichen lässt den Hinweis stehen", zln(lage(13.0), sauber) == INFO_Z + "YouTube 13.0 h (Takt 8 h) → Nachschub: " + sauber)
+        pruefe("38d Köder: im Takt bleibt die Zeile still, auch bei fehlendem Netz-Stand", zln(lage(9.0), netz_fehlt) == "")
     finally:
         KANAELE.clear(); KANAELE.update(_kan)
+    # --- Fall 39–41: der ECHTE Aufrufweg. Das Skript läuft als Prozess, so wie engine_keepalive.sh es startet (`python3 automation/reel_kadenz_wache.py`), in einem Wegwerf-Baum: REPO leitet sich
+    # aus dem Skriptpfad ab, die Queue ist <Baum>/automation/reels_seed.csv; kein Token, kein Netz, kein Vorlauf-Plan, KEINE Netz-Stand-Datei (der Nachschub trägt also «⚠️ Bild-Reel-Netz-Stand fehlt»);
+    # der Takt ist die Tabelle oben (der Baum kennt kein autopilot_takt). Ein Absturz des Prozesses = Exit ≠ 0 = gescheiterter Fall.
+    def lauf(zeilen):
+        """(Exit, Ausgabe); zeilen = [(Status, posted_at)]."""
+        import shutil
+        import subprocess
+        wurzel = tempfile.mkdtemp(prefix="kadenz_lauf_")
+        try:
+            auto = os.path.join(wurzel, "automation")
+            os.makedirs(auto)
+            skript = os.path.join(auto, "reel_kadenz_wache.py")
+            shutil.copy2(os.path.abspath(__file__), skript)
+            with open(os.path.join(auto, "reels_seed.csv"), "w", encoding="utf-8") as f:
+                f.write("id,status,posted_at,post_url\n" + "".join(f"{i},{s},{t},x:https://example.invalid/p\n" for i, (s, t) in enumerate(zeilen)))
+            r = subprocess.run([sys.executable, "-I", skript], capture_output=True, text=True, encoding="utf-8", timeout=60, stdin=subprocess.DEVNULL,
+                               env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": wurzel, "LANG": "C.UTF-8"})
+            return r.returncode, r.stdout
+        except Exception as e:
+            return None, f"ABSTURZ {type(e).__name__}: {e}"
+        finally:
+            shutil.rmtree(wurzel, ignore_errors=True)
+    jetzt = datetime.datetime.now(datetime.timezone.utc)
+
+    def vor(h):
+        return (jetzt - datetime.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rc39, out39 = lauf([("posted-ig-fb", vor(1)), ("posted-tiktok", vor(1)), ("posted-youtube", "kaputt")])
+    pruefe("39 echter Lauf: unlesbarer Zeitstempel → ⚠️ «nie»", rc39 == 0 and out39.startswith("⚠️ REEL-KADENZ: YouTube nie → Nachschub: "))
+    t_yt = KANAELE["YouTube"][1]
+    h_yt = 1.75 * t_yt                                            # zwischen 1,5 × und 2 × Takt = Hinweisstufe
+    rc40, out40 = lauf([("posted-ig-fb", vor(1)), ("posted-tiktok", vor(1)), ("posted-youtube", vor(h_yt))])
+    pruefe("40 echter Lauf: Hinweisstufe + fehlender Netz-Stand = ⚠️", rc40 == 0 and out40.startswith(f"⚠️ REEL-KADENZ: YouTube {h_yt:.1f} h (Takt {t_yt} h) → Nachschub: "))
+    pruefe("41 echter Lauf: Nachschub-Teil = Vorrat · Netz-Stand · Logs-Hinweis, in dieser Reihenfolge",
+           rc40 == 0 and re.search(" → Nachschub: ready 0 · .*Bild-Reel-Netz-Stand.*" + re.escape(LOGS_HINWEIS) + r"\s*$", out40, re.S) is not None)
+    ok &= all(b for _, b in neu)
     print("TEST", "BESTANDEN" if ok else "GESCHEITERT", b2, b3, b4, b5, "| plan:", b6, b6b, b7, b8, b9)
+    if not all(b for _, b in neu):
+        print("  gescheiterte Fälle (37–41):", "; ".join(n for n, b in neu if not b))
     return 0 if ok else 1
 
 
