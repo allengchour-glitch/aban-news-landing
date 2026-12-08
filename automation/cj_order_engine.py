@@ -30,6 +30,10 @@ createOrderV2 wird NIE wiederholt, wenn die Antwort verloren geht (cj(..., einma
 «nicht bezahlen, bis cj_zahlung_offen geprueft hat». Nach der Anlage liest der Automat die CJ-Liste nochmals: liegen
 fuer LX<nr> zwei verschiedene Auftraege (cjOrderId-Staemme), geht statt des Zahl-Pushes eine ⛔-Warnung OHNE Link raus.
 `--selbsttest` prueft das ohne einen einzigen echten CJ- oder Shopify-Aufruf.
+
+08.12.2026 (Betreiber «1057 push»): Die Cloud-Wartezeit gilt nur noch, wenn der Server LEBT — d. h. wenn in den letzten SERVER_LEBT_STUNDEN (12) ein Commit
+der Server-Kennungen luxe-waechter/luxe-agent im Repo steht (letzter: 16.10./03.11., seitdem schrieb nur die Cloud). Sonst legt die Cloud eine frische Bestellung im
+nächsten 5-Minuten-Lauf an statt erst nach 10 min (#1057: Bestellung 09:19, Push 09:32). Im Zweifel (git-Fehler, flacher Klon, SERVER_LEBT=1) wird gewartet wie bisher.
 """
 import json, subprocess, time, os, re, sys, socket
 import datetime as dt
@@ -77,6 +81,37 @@ CLOUD_WARTE_MIN = float(os.environ.get("CLOUD_WARTE_MIN", "45"))
 # Muss groesser sein als Cloud-Wartezeit + Server-Zyklus + git-Verzug (45 + 20 + ~10–20) → 90 (13.10.2026, vorher 60).
 LEDGER_NACHZUG_MIN = float(os.environ.get("LEDGER_NACHZUG_MIN", "90"))
 
+# 08.12.2026 (Betreiber «1057 push»): Die Cloud wartete 10 min auf einen Server, der seit Wochen nichts mehr anlegt. Gemessen: das Ledger schrieben seit
+# dem 24.10. nur «Claude»; der letzte Commit der Server-Kennungen luxe-waechter (CJ-Ledger auto) ist vom 16.10., der letzte von luxe-agent vom 03.11.
+# #1057 (09:19:22) legte die Cloud erst um 09:32 an — der Push kam 13 min nach der Bestellung. Jetzt gilt der Server nur dann als lebendig (= Cloud wartet
+# CLOUD_WARTE_MIN), wenn in den letzten SERVER_LEBT_STUNDEN ein Commit von luxe-waechter/luxe-agent im Repo steht. Im Zweifel (git-Fehler, flacher Klon,
+# SERVER_LEBT=1) gilt er als lebendig = wie bisher warten. Der zweite Blick in die CJ-Liste vor createOrderV2 und die Doppel-Warnung danach bleiben.
+SERVER_LEBT_STUNDEN = float(os.environ.get("SERVER_LEBT_STUNDEN", "12"))
+SERVER_AUTOREN = ("luxe-waechter", "luxe-agent")
+REPO_WURZEL = os.environ.get("REPO", "/home/user/aban-news-landing")
+
+
+def _git_autoren(stunden):
+    """Autorennamen aller Commits der letzten `stunden`; wirft bei jedem Zweifel (flacher Klon, git-Fehler)."""
+    flach = subprocess.run(["git", "-C", REPO_WURZEL, "rev-parse", "--is-shallow-repository"],
+                           capture_output=True, text=True, timeout=20, check=True).stdout.strip()
+    if flach != "false":
+        raise RuntimeError("flacher Klon — die Server-Commits könnten fehlen")
+    out = subprocess.run(["git", "-C", REPO_WURZEL, "log", f"--since={int(stunden * 60)} minutes ago", "--format=%an"],
+                         capture_output=True, text=True, timeout=30, check=True).stdout
+    return out.splitlines()
+
+
+def server_lebt(stunden=None, autoren=None):
+    """True = der Hetzner-Server könnte noch anlegen (die Cloud wartet dann). False NUR mit Beleg: im Fenster kein Commit einer Server-Kennung."""
+    if os.environ.get("SERVER_LEBT") == "1":
+        return True
+    try:
+        namen = (autoren or _git_autoren)(SERVER_LEBT_STUNDEN if stunden is None else stunden)
+    except Exception:
+        return True                       # im Zweifel warten wie bisher
+    return any(n.strip().lower() in SERVER_AUTOREN for n in namen)
+
 
 def ist_server(host=None):
     """Hetzner-Server = Hostname ubuntu-4gb-* (wie engine_keepalive.sh); alles andere ist die Cloud."""
@@ -94,9 +129,9 @@ def alter_min(created_at, jetzt=None):
     return ((jetzt or dt.datetime.now(dt.timezone.utc)) - t).total_seconds() / 60
 
 
-def cloud_wartet(o, server, jetzt=None):
-    """'' = dieser Rechner darf anlegen; sonst der Grund, warum die Cloud (noch) nicht anlegt."""
-    if server or CLOUD_WARTE_MIN <= 0:
+def cloud_wartet(o, server, jetzt=None, server_tot=False):
+    """'' = dieser Rechner darf anlegen; sonst der Grund, warum die Cloud (noch) nicht anlegt. server_tot: kein Server-Commit im Fenster (08.12.2026)."""
+    if server or CLOUD_WARTE_MIN <= 0 or server_tot:
         return ""
     a = alter_min(o.get("createdAt"), jetzt)
     if a is None:
@@ -598,6 +633,7 @@ def main(host=None):
     if not token_pruefen():
         return
     server = ist_server(host)      # 13.10.2026: Server legt sofort an, Cloud erst nach CLOUD_WARTE_MIN
+    server_tot = (not server) and (not server_lebt())     # 08.12.2026: kein Server-Commit im Fenster → die Cloud legt sofort an
     done = {}
     if os.path.exists(LEDGER):
         for l in open(LEDGER):
@@ -608,7 +644,7 @@ def main(host=None):
     f = open(LEDGER, "a")
     bestellungen = offene_bestellungen()
     print(f"offene bezahlte Bestellungen: {len(bestellungen)} | schon angelegt: {len(done)} | DRY={DRY} | "
-          f"Rechner: {'Server (legt sofort an)' if server else f'Cloud (wartet {CLOUD_WARTE_MIN:.0f} min)'}", flush=True)
+          f"Rechner: {'Server (legt sofort an)' if server else ('Cloud (Server seit ' + format(SERVER_LEBT_STUNDEN, '.0f') + ' h ohne Commit — legt sofort an)' if server_tot else f'Cloud (wartet {CLOUD_WARTE_MIN:.0f} min)')}", flush=True)
 
     punkte_gesehen = False        # 04.12.2026 (#1053): Punkte-Topf leer bei einer wartenden Bestellung → Bestell-Vorrang nach der Schleife
     for o in bestellungen:
@@ -625,7 +661,7 @@ def main(host=None):
             print(f"  {o['name']}: ⏭️ LX{nr} liegt bereits bei CJ — kein Doppel-Anlegen", flush=True)
             f.write(f"{o['name']}\t(bereits-bei-cj)\tLX{nr}\n"); f.flush()
             continue
-        warte = cloud_wartet(o, server)
+        warte = cloud_wartet(o, server, server_tot=server_tot)
         if warte:
             # 13.10.2026 (Hetzner-Plan Schritt 3): VOR Varianten-/Frachtabfragen — eine wartende Bestellung kostet keine CJ-Punkte.
             print(f"  {o['name']}: ⏳ {warte}", flush=True)
@@ -858,7 +894,7 @@ def selbsttest():
     Antwort von createOrderV2 → angelegt ja/nein, Ledger-Zeile, Text im Log, Push (Titel-Teil, mit Zahllink ja/nein)."""
     import tempfile, io, contextlib
     g = globals()
-    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen")}
+    alt = {k: g[k] for k in ("cj", "offene_bestellungen", "vid_fuer", "fracht", "token_pruefen", "LEDGER", "DRY", "_push", "vorrang_und_wiederholen", "server_lebt")}
     jetzt = dt.datetime.now(dt.timezone.utc)
     SV, CL = "ubuntu-4gb-nbg1-1", "vm"
     EIGEN = {"orderNum": "LX9001", "cjOrderId": "SDTESTLX9001", "orderId": "SDTESTLX9001", "orderStatus": "UNPAID"}
@@ -927,6 +963,17 @@ def selbsttest():
          "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, True, None),
         ("Punkte knapp, aber Wiederholungslauf (CJ_VORRANG_WIEDERHOLT) → KEIN Vorrang (keine Schleife)", SV, 1, [], None, None, OK200, False, None,
          "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, False, None, True),
+        # 08.12.2026 (#1057): kein Server-Commit im Fenster → die Cloud legt eine FRISCHE Bestellung sofort an (vorher: 13 min bis zum Push)
+        ("Server TOT: 1 min alte Bestellung → die Cloud legt sofort an", CL, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
+         "Server seit 12 h ohne Commit — legt sofort an", ZAHL, "CJ-1234567890123", None, False, STDF, False, {}, False),
+        ("Server TOT, createdAt unlesbar → die Cloud legt trotzdem an (kein Warten auf einen toten Rechner)", CL, None, [], ["LX1000"], ["LX1000", EIGEN], OK200,
+         True, "SD", "angelegt LX9001", ZAHL, "CJ-1234567890123", None, False, STDF, False, {}, False),
+        ("Server TOT, aber LX liegt schon bei CJ (zweiter Blick bleibt) → kein Doppel", CL, 1, ["LX9001"], None, None, OK200, False, None,
+         "Ledger-Zeile kommt", None, "CJ-1234567890123", None, False, STDF, False, {}, False),
+        ("Server TOT, LX taucht vor der Anlage auf (zweiter Blick bleibt) → nicht anlegen", CL, 1, [], ["LX1000", "LX9001"], None, OK200, False, None,
+         "anderer Rechner war schneller", None, "CJ-1234567890123", None, False, STDF, False, {}, False),
+        ("Server LEBT: 1 min alte Bestellung → die Cloud wartet weiter (wie bisher)", CL, 1, [], None, None, OK200, False, None,
+         "Cloud wartet 45 min", None, "CJ-1234567890123", None, False, STDF, False, {}, True),
     ]
     fehler = selbsttest_cj_einmal() + selbsttest_punkte()
     # 06.12.2026 (Rang 5): jede Bedingung von ohne_bestellweg() einzeln — die Bestellfälle unten fangen nur Körbe OHNE CJ-Position, die CJ-Bedingung braucht diesen Direktaufruf
@@ -947,6 +994,79 @@ def selbsttest():
     ok_q = len(erfasst) == 1 and "requiresShipping" in erfasst[0] and "isGiftCard" in erfasst[0]
     fehler += not ok_q
     print(f"  {'OK  ' if ok_q else 'FEHL'} offene_bestellungen(): Abfrage nennt requiresShipping und isGiftCard")
+    # 08.12.2026: server_lebt() einzeln — jeder Zweig mit eigenem Fall; «False» nur mit Beleg
+    def _wirft(_h):
+        raise RuntimeError("git kaputt")
+    for name, argumente, soll in (
+            ("nur Cloud-Autoren im Fenster → Server tot", dict(autoren=lambda h: ["Claude", "luxe-keepalive", "claude"]), False),
+            ("leeres Fenster → Server tot", dict(autoren=lambda h: []), False),
+            ("luxe-waechter im Fenster → lebt", dict(autoren=lambda h: ["Claude", "luxe-waechter"]), True),
+            ("luxe-agent im Fenster → lebt", dict(autoren=lambda h: ["luxe-agent"]), True),
+            ("Schreibweise «Luxe-Waechter » → lebt", dict(autoren=lambda h: [" Luxe-Waechter "]), True),
+            ("Betreiber-Commits zählen NICHT als Server", dict(autoren=lambda h: ["alleng chour", "allengchour-glitch", "GitHub"]), False),
+            ("git wirft → im Zweifel lebt (wie bisher warten)", dict(autoren=_wirft), True)):
+        ist = server_lebt(**argumente)
+        ok = ist is soll
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): {name} → {ist}")
+    os.environ["SERVER_LEBT"] = "1"
+    try:
+        ok = server_lebt(autoren=lambda h: []) is True
+    finally:
+        os.environ.pop("SERVER_LEBT", None)
+    fehler += not ok
+    print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): SERVER_LEBT=1 erzwingt «lebt»")
+    gesehen_h = []
+    server_lebt(autoren=lambda h: gesehen_h.append(h) or [])
+    ok = gesehen_h == [SERVER_LEBT_STUNDEN]
+    fehler += not ok
+    print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): Fenster = SERVER_LEBT_STUNDEN ({SERVER_LEBT_STUNDEN:.0f} h) → {gesehen_h}")
+    # echte git-Abfrage auf diesem Klon: darf nicht abstürzen, liefert ein bool
+    ok = isinstance(server_lebt(), bool)
+    fehler += not ok
+    print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): echte Abfrage liefert bool")
+    # _git_autoren gegen ein ECHTES Wegwerf-Repo: das Zeitfenster zählt (alter Server-Commit fällt heraus), ein flacher Klon wirft
+    import shutil
+    wd = tempfile.mkdtemp(prefix="srvlebt_")
+    try:
+        def gt(*a, cwd=None, env=None):
+            return subprocess.run(["git", *a], cwd=cwd or wd + "/voll", capture_output=True, text=True, check=True, env=dict(os.environ, **(env or {})))
+        os.makedirs(wd + "/voll")
+        gt("init", "-q")
+        for datei, name, alter_h in (("a", "luxe-waechter", 72), ("b", "Claude", 0)):
+            open(wd + "/voll/" + datei, "w").write(datei)
+            gt("add", datei)
+            t = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=alter_h)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+            gt("-c", "user.name=" + name, "-c", "user.email=x@x.x", "commit", "-q", "-m", datei, "--date", t,
+               env={"GIT_COMMITTER_DATE": t})
+        alt_wurzel = g["REPO_WURZEL"]
+        g["REPO_WURZEL"] = wd + "/voll"
+        try:
+            namen = _git_autoren(12)
+            ok = namen == ["Claude"] and server_lebt() is False
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): 72 h alter luxe-waechter-Commit liegt ausserhalb des 12-h-Fensters → {namen}, server_lebt()=False")
+            namen72 = _git_autoren(96)
+            ok = sorted(namen72) == ["Claude", "luxe-waechter"]
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): im 96-h-Fenster steht er drin → {sorted(namen72)}")
+            subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + wd + "/voll", wd + "/flach"], capture_output=True, check=True)
+            g["REPO_WURZEL"] = wd + "/flach"
+            try:
+                _git_autoren(12)
+                ok = False
+            except RuntimeError:
+                ok = server_lebt() is True      # flacher Klon → Beleg fehlt → «lebt» (warten wie bisher)
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): flacher Klon wirft → server_lebt()=True")
+            g["REPO_WURZEL"] = wd + "/nichtda"
+            ok = server_lebt() is True          # kein Repo → git-Fehler → «lebt»
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): kein Repo am Pfad → True (im Zweifel warten)")
+        finally:
+            g["REPO_WURZEL"] = alt_wurzel
+    finally:
+        shutil.rmtree(wd, ignore_errors=True)
     # 20.10.2026: Zeichensatz/Länge der variantSku (Form b)
     for sku, soll in (("CJYDQXHB00011-BROWN-39", True), ("CJBJPFMZ00313-S0482A813 STYLE-Q10PCS", True), ("CJJZGJSD00802-7.5X7.5CM-Q4PCS", True),
                       ("CJ" + "X" * 70, True), ("CJ" + "X" * 90, False), ("CJ;DROP", False), ("CJ/../x", False), ("ab", False)):
@@ -962,6 +1082,7 @@ def selbsttest():
             fall_fracht = fall[14] if len(fall) > 14 else [{"logisticName": "CJPacket", "logisticPrice": 6.0, "logisticAging": "6-10"}]
             fall_wiederholt = fall[15] if len(fall) > 15 else False
             fall_li = fall[16] if len(fall) > 16 else {}                      # 06.12.2026 (Rang 5): zusätzliche Positionsfelder (requiresShipping, isGiftCard)
+            fall_server_lebt = fall[17] if len(fall) > 17 else True           # 08.12.2026: Vorgabe «Server lebt» → die Cloud wartet wie in allen älteren Fällen
             fall_skus = list(fall_sku) if isinstance(fall_sku, (list, tuple)) else [fall_sku]   # … und Körbe mit mehreren Positionen
             vorrang_aufrufe = []
             lesungen, angelegt, pushes = [liste1, liste2, liste3], [], []
@@ -995,6 +1116,7 @@ def selbsttest():
                      vid_fuer=lambda sku, vt, _v=fall_vid: _v,
                      fracht=lambda p, land="CH", _f=fall_fracht: _f,
                      vorrang_und_wiederholen=lambda: vorrang_aufrufe.append(1) or True,
+                     server_lebt=lambda _l=fall_server_lebt: _l,
                      LEDGER=ledger.name, DRY=False,
                      _push=lambda schl, titel, text, klick=None, **kw: pushes.append((titel, text, klick)))
             log = io.StringIO()
