@@ -18649,3 +18649,23 @@ floating-jade-schwarz-weisse-halo-farbung-601100	2406110656001601300	3	5.52	ok	l
 plateau-sandalen-im-color-block-design-614800	2607300633131615400	16	14.09	ok	landeseite
 h20-smartwatch-fur-damen-mit-hd-bluetooth-anru-606500	2504230219071606800	7	7.92	ok	landeseite
 vintage-sandalen-mit-spitzer-zehenpartie-619800	2607300507231611800	16	11.31	ok	landeseite
+nageltips-612600	2406100811421613000	0	-	KEINE CH-Option → DRAFT	landeseite
+britische-freizeitschuhe-aus-schweinsleder-mit-622800	2606110535171623400	16	21.30	ok	landeseite
+elegante-leder-pumps-mit-chunky-heel-635900	2607290815041636800	16	18.66	ok	landeseite
+smartwatch-mit-silikonarmband-614200	2504181008311614400	7	7.73	ok	landeseite
+handgemachte-mandel-french-manikure-613000	2406100808111613300	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-high-top-fashion-ankle-boots-aus-leder-622700	2606100839591623300	16	19.98	ok	landeseite
+mary-jane-flats-aus-spaltleder-601500	2607290159291602200	16	21.30	ok	landeseite
+multifunktionale-smartwatch-mit-grossem-displa-629300	2504010239261629500	6	9.19	ok	landeseite
+blaue-handgemachte-nagel-zum-aufkleben-629700	2406100802391629900	0	-	KEINE CH-Option → DRAFT	landeseite
+freizeitschuhe-aus-leder-mit-muster-626400	2605170449461627000	16	17.95	ok	landeseite
+minimalistische-peep-toe-sandalen-mit-metallsc-636800	2607280941141637400	16	9.78	ok	landeseite
+sport-smartwatch-mit-blutsauerstoffmessung-612500	2503260612591612800	7	6.28	ok	landeseite
+mandel-french-manicure-set-626000	2406100758081626300	0	-	KEINE CH-Option → DRAFT	landeseite
+damen-sandalen-mit-riemchen-und-lochmuster-620600	2607280937441621200	16	14.50	ok	landeseite
+legere-cross-strap-leder-sandalen-fur-herren-614400	2607100233331615000	16	13.43	ok	landeseite
+french-retro-farbverlauf-nagelsticker-625500	2406070836171625700	0	-	KEINE CH-Option → DRAFT	landeseite
+4g-all-netcom-kinder-smartwatch-605900	2503260121171606100	7	7.73	ok	landeseite
+atmungsaktive-open-toe-sandalen-fur-damen-632700	2607280740171633800	16	15.22	ok	landeseite
+herren-kork-sandalen-mit-kreuzriemen-609800	2606250628291600400	16	11.96	ok	landeseite
+rosafarbene-diamant-kunstnagel-340288	1795027617331032064	0	-	KEINE CH-Option → DRAFT	landeseite
