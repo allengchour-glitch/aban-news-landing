@@ -17622,3 +17622,4 @@ business-rucksack-premium-wasserdicht-633800	2607282358061634400	16	14.50	ok	lan
 solar-ultraschall-tier-und-nagerschreck-630600	2607281108261632100	7	12.09	ok	landeseite
 herren-kurzarmhemd-einfarbig-slim-fit-623800	2607281645331624600	16	7.25	ok	landeseite
 herren-stretchhemd-mit-karo-und-streifenmuster-634800	2607281227221631000	16	7.43	ok	landeseite
+kinder-badetuch-aus-reiner-baumwolle-638900	2607290226481639500	16	9.19	ok	landeseite
