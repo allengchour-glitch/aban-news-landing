@@ -19015,3 +19015,10 @@ klassisches-jurassic-dinosaurier-modell-831296	1734834816362745856	16	11.16	ok	l
 magnetische-kabellose-auto-ladestation-623500	2606290929161624200	6	8.28	ok	landeseite
 smartwatch-mit-farbdisplay-herzfrequenz-415872	1405842903816867840	7	7.11	ok	landeseite
 faltbarer-kabelloser-ladestander-fur-smartphon-612500	2606250859171613100	7	8.55	ok	landeseite
+elektrische-blasen-ente-fur-badespass-760512	1722499108235120640	7	12.50	ok	landeseite
+rc-offroad-fahrzeug-fur-kinder-578752	1721072033250938880	7	13.37	ok	landeseite
+faltbarer-handyhalter-mit-vielseitiger-befesti-601900	2606180535581602500	16	14.50	ok	landeseite
+rc-offroad-drift-buggy-mit-allradantrieb-815360	1705053827679924224	7	27.76	ok	landeseite
+taktisches-outdoor-stativ-faltbar-v8-611100	2606170823451611800	13	11.61	ok	landeseite
+externes-ssd-gehause-nvme-ngff-dual-protokoll-602100	2409210621241602300	7	5.55	ok	landeseite
+kabelloses-ladegerat-aus-bambus-und-holz-633000	2606130646441633600	7	11.18	ok	landeseite
