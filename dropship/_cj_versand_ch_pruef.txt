@@ -18864,3 +18864,5 @@ leder-sneaker-mit-seitenreissverschluss-630000	2607120610571630700	16	12.10	ok	l
 usb-feuerzeug-armbanduhr-aus-metall-621000	2503030958481621200	0	-	KEINE CH-Option → DRAFT	landeseite
 smartwatch-mit-amoled-display-nfc-622300	2502270802401622600	6	8.46	ok	landeseite
 freizeit-sneaker-fur-herren-mit-plateau-615500	2607120510281616800	16	13.43	ok	landeseite
+smartwatch-gold-edition-mit-herzfrequenzmessun-620600	2502270241321620800	7	8.46	ok	landeseite
+outdoor-derby-halbschuhe-im-chinesischen-stil-626800	2607120321421627500	16	23.93	ok	landeseite
