@@ -62,3 +62,5 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 08.12.2026 05:55 UTC: zwei neue Einmal-Erinnerungen (Prompts in der privaten Notiz luxestyle-erinnerungen-sicherung-t11, Nachtrag 05:55).
 
 # Nachtrag 08.12.2026 06:40 UTC: neue Einmal-Erinnerung trig_012rzr2Q… (09.12. 09:05 UTC, Hub Elektronik nachmessen; Prompt in der privaten Notiz luxestyle-erinnerungen-sicherung-t11, Nachtrag 06:40).
+
+# Nachtrag 08.12.2026 12:17 UTC: neue Einmal-Erinnerung trig_01RRYnFXcrAVwbJwBkfZkyrf (09.12. 06:30 UTC, Fortura #1059: gesendet? Antwort? VE-Frage). Der Prompt steht vollständig im Auslöser selbst (get_trigger); Wiederherstellung: dort nachlesen oder aus diesem Absatz neu anlegen — Mail gesendet 08.12. 12:28 UTC, Gmail-Thread 1a255947a9ef29e8, Ledger `bestellt`.
