@@ -18287,3 +18287,12 @@ gaming-headset-mit-gerauschunterdruckung-620300	2606300658041621000	7	20.88	ok	l
 kabelgebundenes-mikrofon-fur-live-streaming-650600	2510230900491650800	16	11.64	ok	landeseite
 sicherheitsschuhe-static-stich-aufprallschutz-631500	2607250120131632200	16	22.61	ok	landeseite
 creative-gaming-headset-mit-beleuchtung-619900	2606290100451610600	16	11.64	ok	landeseite
+usb-kondensator-mikrofon-fur-computer-602300	2510120503261602500	16	9.63	ok	landeseite
+2d-anime-elf-ohrhaken-bluetooth-kopfhorer-600500	2606250718111601200	7	8.63	ok	landeseite
+drahtloses-konversionsmikrofon-630800	2510060201291631000	7	8.46	ok	landeseite
+hoehenverstaerkte-sneaker-614600	2607231323361615400	16	16.09	ok	landeseite
+kabelloses-nagel-lichttherapiegerat-08ee9c	B79DC4D5-1C9C-471A-A4D6-552F520FE0BB	16	18.66	ok	landeseite
+hochdruck-autowaschpistole-mit-schaumlanze-619800	2504200129381610000	16	19.98	ok	landeseite
+smartwatch-gt-mit-gesundheitsfunktionen-616500	2511260907201618200	7	7.01	ok	landeseite
+80w-uv-led-nagellampe-fur-gel-nagel-e624fb	7C2E3C69-A144-47E2-A817-9683D7F7EB1C	16	16.36	ok	landeseite
+kabellose-lithium-ionen-auto-waschpistole-608200	2504110859241608500	7	31.76	ok	landeseite
