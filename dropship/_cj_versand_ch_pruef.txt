@@ -19190,3 +19190,5 @@ lenkradhulle-aus-kunstleder-613800	-	-	-	unklar pid 0 	landeseite
 lenkradbezug-aus-jacquard-stoff-604900	-	-	-	unklar sku 0 	landeseite
 kabelloses-bluetooth-mikrofon-mit-halleffekt-703168	-	-	-	unklar sku 0 	landeseite
 lenkradbezug-aus-lammfell-604100	-	-	-	unklar sku 0 	landeseite
+usb-c-lavaliermikrofon-mit-tpc-chip-267712	-	-	-	unklar pid 0 	landeseite
+20-000mah-solar-powerbank-mit-wireless-chargin-638600	-	-	-	unklar pid 0 	landeseite
