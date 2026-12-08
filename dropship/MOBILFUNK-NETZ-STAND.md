@@ -424,3 +424,9 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
+
+## Lauf 2026-12-08 00:11 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
