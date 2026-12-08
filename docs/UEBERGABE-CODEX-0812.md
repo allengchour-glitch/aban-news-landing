@@ -47,6 +47,7 @@ Die Claude-Sitzung «Luxestyle status» lebt weiter und hängt an rund 40 Erinne
 
 | Wann | Was | Wer |
 |---|---|---|
+| 09.12. 13:30 | #1060: CJ-Antwort (Gmail-Thread `1a25774d67975b38`) lesen; ohne Antwort oder bei «nein» den Betreiber an die Kundenmail erinnern (fertiger Gmail-Entwurf `r-3246252710607490862`, Betreiber 08.12.: «morgen nachmittag den kunden mail schicken … falls kein antwort»). Senden nur auf sein «senden», nie aus der Routine; Erinnerung `trig_01L9fywUb5eJh6LC8gFQZD2Q` | K (Gmail) + B |
 | 09.12. 06:30 | Fortura #1059: Antwort auf die Bestell-Mail? Ledger prüfen, **nichts neu bestellen** | K |
 | 09.12. Frist | Meta-Identitätsprüfung (Klickliste «Jetzt/Danach»), sonst Test beenden Fr 11.12. | B |
 | 09.12. 09:00–10:00 | Fortura-Antworten (XML-Frist, Server/Bazar), Elektronik-Hub nachmessen (Filter «UND, 12 Bedingungen», unter 5'000), Campaign Autopilot nachmessen (Basis 07.12.: Region Schweiz, CAC 12, ROAS 3, «Volle Autonomie», Budget CHF 162, 0 ausgegeben; 4 Kunden/CHF 33.50 seit 20.11., 0 seit 01.12.; Rabattcode FREUND5 vom 02.12. ist unser), Freunde-Aktion Woche 1 (`FREUNDE:`-Ampelzeile, 0/30), Gratis-Plan/Geschenkkarte messen | K / C |
