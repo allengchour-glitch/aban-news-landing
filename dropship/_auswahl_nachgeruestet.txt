@@ -4623,3 +4623,5 @@
 16769369473415	Modell:6:6	2026-12-08	bausatz-auto-aus-kunststoffbausteinen-100-200-90f8c0
 16769368523143	Farbe:3:3	2026-12-08	lederarmband-mit-schnalle-und-fenrir-motiv-821568
 16769368260999	Typ:2:2	2026-12-08	wandregal-aus-paulowniaholz-zum-aufhangen-670700
+16769676607879	Farbe:2:2	2026-12-08	digitale-messbecher-waage-mit-lcd-display-73fc10
+16769674576263	Farbe:4:4	2026-12-08	smartwatch-mit-schrittzahler-und-bluetooth-140032
