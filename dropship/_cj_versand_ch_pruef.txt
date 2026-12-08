@@ -18322,3 +18322,7 @@ super-fast-charging-set-mit-100w-dual-port-616300	2508160939561616500	16	6.33	ok
 high-top-sneaker-mit-schlangenmuster-630600	2607170953191631400	16	17.42	ok	landeseite
 smartwatch-mit-kamera-und-telefonfunktion-619500	2511181112291619700	7	8.46	ok	landeseite
 kabelloses-3-in-1-ladegerat-mit-bluetooth-616600	2508120815021616900	7	17.69	ok	landeseite
+herren-canvas-loafer-washed-denim-631800	2607170911401632500	16	16.09	ok	landeseite
+rutschfester-parkstopper-fur-autoreifen-4er-se-557184	1752227453457666048	16	10.85	ok	landeseite
+smartwatch-t98-mit-bluetooth-anruf-und-gesundh-620500	2511180658471620700	7	6.64	ok	landeseite
+tragbares-kabelloses-google-watch-ladegerat-609800	2508090848151600000	6	5.19	ok	landeseite
