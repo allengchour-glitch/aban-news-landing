@@ -1,0 +1,1063 @@
+{
+ "label": "probe",
+ "zeit": "2026-12-08T02:41:51.715Z",
+ "jsDatei": "sticky-neu.js",
+ "seiten": [
+  {
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "art": "frei",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 197,
+     "w": 69,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 1201,
+     "hoehe": 720,
+     "sichtbarPx": 0
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfBox": {
+     "x": 151,
+     "w": 229,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 69,
+     "r": 139
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockNachTipp1": true,
+   "leisteNachTipp1Steht": true,
+   "nachTipp2": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfBox": {
+     "x": 151,
+     "w": 229,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 69,
+     "r": 139
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp2": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+      "id": 55889781162369,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  },
+  {
+   "pfad": "/products/halskette-rosee-kristall-tropfen-silber",
+   "art": "frei",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 194,
+     "w": 71,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "Roségold K5 Blauopal",
+    "preisInLeiste": "CHF 29.90",
+    "gewaehlt": [
+     "Roségold K5 Blauopal"
+    ],
+    "auswahl": {
+     "oben": 1476,
+     "hoehe": 0,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 1073,
+     "hoehe": 363,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 1404,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68,
+     "unten": 952
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Roségold K5 Blauopal",
+    "knopfAria": "In den Warenkorb legen: Roségold K5 Blauopal",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Roségold K5 Blauopal",
+    "preisInLeiste": "CHF 29.90",
+    "gewaehlt": [
+     "Roségold K5 Blauopal"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 0,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": -331,
+     "hoehe": 363,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": true,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockNachTipp1": true,
+   "leisteNachTipp1Steht": false,
+   "nachHochscrollen": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Roségold K5 Blauopal",
+    "knopfAria": "In den Warenkorb legen: Roségold K5 Blauopal",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Roségold K5 Blauopal",
+    "preisInLeiste": "CHF 29.90",
+    "gewaehlt": [
+     "Roségold K5 Blauopal"
+    ],
+    "auswahl": {
+     "oben": 1476,
+     "hoehe": 0,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 1073,
+     "hoehe": 363,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachHochscrollen": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachHochscrollenSteht": true,
+   "nachTippHoch": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Roségold K5 Blauopal",
+    "knopfAria": "In den Warenkorb legen: Roségold K5 Blauopal",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Roségold K5 Blauopal",
+    "preisInLeiste": "CHF 29.90",
+    "gewaehlt": [
+     "Roségold K5 Blauopal"
+    ],
+    "auswahl": {
+     "oben": 1476,
+     "hoehe": 0,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 1073,
+     "hoehe": 363,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTippHoch": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "Roségold K5 Blauopal",
+      "id": 67801509167495,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  },
+  {
+   "pfad": "/products/cardigan-mit-kapuze-und-vier-knopfen-638100",
+   "art": "frei",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 194,
+     "w": 71,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 770,
+     "hoehe": 221,
+     "sichtbarPx": 6
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68,
+     "unten": 952
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Schwarz / S",
+    "knopfAria": "In den Warenkorb legen: Schwarz / S",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "bildwahl": {
+     "oben": -189,
+     "hoehe": 221,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockNachTipp1": true,
+   "leisteNachTipp1Steht": false,
+   "nachHochscrollen": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Schwarz / S",
+    "knopfAria": "In den Warenkorb legen: Schwarz / S",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 770,
+     "hoehe": 221,
+     "sichtbarPx": 6
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachHochscrollen": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachHochscrollenSteht": true,
+   "nachTippHoch": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Schwarz / S",
+    "knopfAria": "In den Warenkorb legen: Schwarz / S",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 770,
+     "hoehe": 221,
+     "sichtbarPx": 6
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTippHoch": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "Schwarz / S",
+      "id": 55914279403905,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  }
+ ],
+ "eigeneWahl": [
+  {
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "art": "frei",
+   "szenario": "eigene Wahl nach Tipp 1",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 197,
+     "w": 69,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 1201,
+     "hoehe": 720,
+     "sichtbarPx": 0
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "nachTipp1": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfBox": {
+     "x": 151,
+     "w": 229,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 69,
+     "r": 139
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "wahl": {
+    "wert": "3W-16 Farben, Stecker Krone, 1 Stück",
+    "variantId": "55889781227905"
+   },
+   "nachWahl": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "In den Warenkorb legen",
+    "knopfZeile1": "",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 328,
+     "w": 52,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 250,
+     "w": 68,
+     "r": 318
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker Krone, 1 Stück",
+    "preisInLeiste": "CHF 18.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker Krone, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "bildwahl": null,
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachWahl": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachWahlSteht": true,
+   "einlegenUeber": "Leiste",
+   "warenkorbNachEinlegen": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "3W-16 Farben, Stecker Krone, 1 Stück",
+      "id": 55889781227905,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  },
+  {
+   "pfad": "/products/cardigan-mit-kapuze-und-vier-knopfen-638100",
+   "art": "frei",
+   "szenario": "eigene Wahl nach Tipp 1",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 194,
+     "w": 71,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "bildwahl": {
+     "oben": 770,
+     "hoehe": 221,
+     "sichtbarPx": 6
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "nachTipp1": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68,
+     "unten": 952
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": "true",
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "In den Warenkorb",
+    "knopfZeile2": "Schwarz / S",
+    "knopfAria": "In den Warenkorb legen: Schwarz / S",
+    "knopfBox": {
+     "x": 153,
+     "w": 227,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 70,
+     "w": 71,
+     "r": 141
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "bildwahl": {
+     "oben": -189,
+     "hoehe": 221,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "wahl": {
+    "wert": "M",
+    "variantId": "55914279436673"
+   },
+   "nachWahl": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68,
+     "unten": 952
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "false",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "In den Warenkorb legen",
+    "knopfZeile1": "",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 328,
+     "w": 52,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 247,
+     "w": 71,
+     "r": 318
+    },
+    "ausfuehrungInLeiste": "Schwarz / M",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "M"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "bildwahl": {
+     "oben": -189,
+     "hoehe": 221,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachWahl": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachWahlSteht": false,
+   "einlegenUeber": "Hauptknopf (Leiste stand nicht)",
+   "warenkorbNachEinlegen": {
+    "stueck": 1,
+    "zeilen": [
+     {
+      "titel": "Schwarz / M",
+      "id": 55914279436673,
+      "menge": 1
+     }
+    ]
+   },
+   "warenkorbGeleert": 0,
+   "jsFehler": []
+  }
+ ],
+ "urteil": [
+  {
+   "name": "led-wasserwellen-p: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 1129, Warenkorb 0"
+  },
+  {
+   "name": "led-wasserwellen-p: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext",
+   "ok": true,
+   "was": "bereit true · «In den Warenkorb» / «3W-16 Farben, Stecker quadratisch, 1 Stück» · Ausführung «3W-16 Farben, Stecker quadratisch, 1 Stück»"
+  },
+  {
+   "name": "led-wasserwellen-p: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)",
+   "ok": true,
+   "was": "Warenkorb 1 [{\"titel\":\"3W-16 Farben, Stecker quadratisch, 1 Stück\",\"id\":55889781162369,\"menge\":1}]"
+  },
+  {
+   "name": "led-wasserwellen-p: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 true"
+  },
+  {
+   "name": "led-wasserwellen-p: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  },
+  {
+   "name": "halskette-rosee-kr: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 1404, Warenkorb 0"
+  },
+  {
+   "name": "halskette-rosee-kr: Leiste trat nach Tipp 1 ab (Hauptknopf im Bild) und kommt beim Hochscrollen zurück mit «In den Warenkorb» + Ausführung; Tipp legt ein (0 → 1)",
+   "ok": true,
+   "was": "Leiste true, bereit true, «In den Warenkorb» / «Roségold K5 Blauopal», Warenkorb 1"
+  },
+  {
+   "name": "halskette-rosee-kr: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 true"
+  },
+  {
+   "name": "halskette-rosee-kr: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  },
+  {
+   "name": "cardigan-mit-kapuz: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 959, Warenkorb 0"
+  },
+  {
+   "name": "cardigan-mit-kapuz: Leiste trat nach Tipp 1 ab (Hauptknopf im Bild) und kommt beim Hochscrollen zurück mit «In den Warenkorb» + Ausführung; Tipp legt ein (0 → 1)",
+   "ok": true,
+   "was": "Leiste true, bereit true, «In den Warenkorb» / «Schwarz / S», Warenkorb 1"
+  },
+  {
+   "name": "cardigan-mit-kapuz: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 true"
+  },
+  {
+   "name": "cardigan-mit-kapuz: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: nach eigener Wahl kein Zustand «bereit», die gewählte Ausführung steht in der Leiste",
+   "ok": true,
+   "was": "bereit null · Leiste «3W-16 Farben, Stecker Krone, 1 Stück» · gewählt «3W-16 Farben, Stecker Krone, 1 Stück»"
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: ein Tipp legt GENAU die gewählte Ausführung ein (0 → 1)",
+   "ok": true,
+   "was": "über Leiste: [{\"titel\":\"3W-16 Farben, Stecker Krone, 1 Stück\",\"id\":55889781227905,\"menge\":1}]"
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: Test-Warenkorb wieder leer",
+   "ok": true,
+   "was": "0"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: nach eigener Wahl kein Zustand «bereit», die gewählte Ausführung steht in der Leiste",
+   "ok": true,
+   "was": "bereit null · Leiste «Schwarz / M» · gewählt «M»"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: ein Tipp legt GENAU die gewählte Ausführung ein (0 → 1)",
+   "ok": true,
+   "was": "über Hauptknopf (Leiste stand nicht): [{\"titel\":\"Schwarz / M\",\"id\":55914279436673,\"menge\":1}]"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: Test-Warenkorb wieder leer",
+   "ok": true,
+   "was": "0"
+  }
+ ]
+}

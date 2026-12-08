@@ -598,5 +598,97 @@
    "warenkorbGeleert": 0,
    "jsFehler": []
   }
+ ],
+ "urteil": [
+  {
+   "name": "led-wasserwellen-p: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 1129, Warenkorb 0"
+  },
+  {
+   "name": "led-wasserwellen-p: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext",
+   "ok": false,
+   "was": "bereit null · «Auswählen» / «» · Ausführung «3W-16 Farben, Stecker quadratisch, 1 Stück»"
+  },
+  {
+   "name": "led-wasserwellen-p: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)",
+   "ok": false,
+   "was": "Warenkorb 0 []"
+  },
+  {
+   "name": "led-wasserwellen-p: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 undefined"
+  },
+  {
+   "name": "led-wasserwellen-p: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  },
+  {
+   "name": "halskette-rosee-kr: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
+   "ok": true,
+   "was": "scrollY 0 → 1404, Warenkorb 0"
+  },
+  {
+   "name": "halskette-rosee-kr: Leiste trat nach Tipp 1 ab (Hauptknopf im Bild) und kommt beim Hochscrollen zurück mit «In den Warenkorb» + Ausführung; Tipp legt ein (0 → 1)",
+   "ok": false,
+   "was": "kein Hochscrollen gemessen"
+  },
+  {
+   "name": "halskette-rosee-kr: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden",
+   "ok": true,
+   "was": "beim Laden false, nach Tipp 1 undefined"
+  },
+  {
+   "name": "halskette-rosee-kr: keine JS-Fehler der Seite",
+   "ok": true,
+   "was": ""
+  },
+  {
+   "name": "cardigan-mit-kapuz: Seite messbar",
+   "ok": false,
+   "was": "HTTP 429"
+  },
+  {
+   "name": "rizinusol-wickel-w: Seite messbar",
+   "ok": false,
+   "was": "HTTP 429"
+  },
+  {
+   "name": "shirt-zum-selbstge: Seite messbar",
+   "ok": false,
+   "was": "HTTP 429"
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: nach eigener Wahl kein Zustand «bereit», die gewählte Ausführung steht in der Leiste",
+   "ok": true,
+   "was": "bereit null · Leiste «3W-16 Farben, Stecker Krone, 1 Stück» · gewählt «3W-16 Farben, Stecker Krone, 1 Stück»"
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: ein Tipp legt GENAU die gewählte Ausführung ein (0 → 1)",
+   "ok": true,
+   "was": "über Leiste: [{\"titel\":\"3W-16 Farben, Stecker Krone, 1 Stück\",\"id\":55889781227905,\"menge\":1}]"
+  },
+  {
+   "name": "eigene Wahl led-wasserwellen-p: Test-Warenkorb wieder leer",
+   "ok": true,
+   "was": "0"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: nach eigener Wahl kein Zustand «bereit», die gewählte Ausführung steht in der Leiste",
+   "ok": true,
+   "was": "bereit null · Leiste «Schwarz / M» · gewählt «M»"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: ein Tipp legt GENAU die gewählte Ausführung ein (0 → 1)",
+   "ok": true,
+   "was": "über Hauptknopf (Leiste stand nicht): [{\"titel\":\"Schwarz / M\",\"id\":55914279436673,\"menge\":1}]"
+  },
+  {
+   "name": "eigene Wahl cardigan-mit-kapuz: Test-Warenkorb wieder leer",
+   "ok": true,
+   "was": "0"
+  }
  ]
 }

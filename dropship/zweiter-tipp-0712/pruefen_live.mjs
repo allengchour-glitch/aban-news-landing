@@ -10,7 +10,7 @@
 //   3 nur nach Tipp 1: Leiste bei 360 und 320 px Breite (Knopf rechts bündig, nichts quer). Der Test-Warenkorb wird nach jeder Seite wieder geleert.
 // Bot-Schutz des Shops: ≥ 10 s zwischen Seitenaufrufen, bei 429/403 100 s Pause und ein zweiter Versuch (die Test-IP wird mit anderen Wächtern geteilt: 429 kommt auch bei wenigen Aufrufen vor).
 // Ergänzt 08.12.2026 (Sitzung nach dem Neustart): + Seite «pod» (Selbstgestalten-Shirt: POD-Leiste da, keine Theme-Leiste, kein Stil-Block) · + Pfad «Hochscrollen» bei kurzer Auswahl (die Leiste kommt zurück, Tipp 2 legt ein)
-//   · + Szenario «eigene Wahl» (Tipp 1 → selbst eine andere Ausführung wählen → normaler Knopf, EIN Tipp legt GENAU diese ein; Regressionsprobe der Leiste vom 03.12.) · EIGENE_WAHL=1 auch für freie Seiten
+//   · + Szenario «eigene Wahl» (Tipp 1 → selbst eine andere Ausführung wählen → normaler Knopf, EIN Tipp legt GENAU diese ein; Regressionsprobe der Leiste vom 03.12.) · EIGENE_WAHL=1 (alle) oder EIGENE_WAHL=led,cardigan (nur Adressen mit diesen Teilen) auch für freie Seiten
 //   · am Ende «URTEIL»: grün/rot je Erwartung, Ausstieg 1 bei rot (auf dem ALTEN Code muss es rot sein = Mutationsprobe) · URTEIL_AUS=<messung_….json> urteilt nur über eine vorhandene Messdatei (keine Messung)
 import { starte } from '../../tools/browser.mjs';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -201,7 +201,7 @@ if (!AUS) {
   try {
     let erste = true;
     for (const ziel of SEITEN) { if (!erste) await warte(ABSTAND); erste = false; ergebnis.seiten.push(await seite(browser, ziel)); }
-    const wahlSeiten = SEITEN.filter((s, i, a) => (s.art === 'hoch' && a.findIndex((x) => x.art === 'hoch') === i) || s.art === 'kurz' || (s.art === 'frei' && process.env.EIGENE_WAHL === '1'));
+    const wahlSeiten = SEITEN.filter((s, i, a) => (s.art === 'hoch' && a.findIndex((x) => x.art === 'hoch') === i) || s.art === 'kurz' || (s.art === 'frei' && !!process.env.EIGENE_WAHL && (process.env.EIGENE_WAHL === '1' || process.env.EIGENE_WAHL.split(',').some((x) => s.pfad.includes(x)))));
     for (const ziel of wahlSeiten) { await warte(ABSTAND); ergebnis.eigeneWahl.push(await eigeneWahl(browser, ziel)); }
   } finally { await browser.close(); }
   fs.writeFileSync(AUSGABE, JSON.stringify(ergebnis, null, 1));
@@ -230,13 +230,15 @@ for (const s of ergebnis.eigeneWahl) {
 
 // ───────────── URTEIL (grün = das gewollte Verhalten; auf dem alten Code muss die Mutationsprobe rot werden) ─────────────
 const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const INFOS = [];
 const U = []; const ok = (name, b, was) => U.push({ name, ok: !!b, was: was === undefined ? undefined : String(was).slice(0, 160) });
 for (const s of ergebnis.seiten) {
   const n = kurz(s.pfad);
   if (!s.start) { ok(`${n}: Seite messbar`, false, s.fehler || `HTTP ${s.status}`); continue; }
   const titel = norm(s.start.ausfuehrungInLeiste);
   if (s.art === 'hoch' || s.art === 'kurz' || s.art === 'frei') {
-    ok(`${n}: Tipp 1 springt zur Auswahl und legt nichts ein`, s.nachTipp1.auswahl && s.nachTipp1.auswahl.sichtbarPx > 0 && s.warenkorbNachTipp1.stueck === 0, `Auswahl ${s.nachTipp1.auswahl?.sichtbarPx}/${s.nachTipp1.auswahl?.hoehe} px, Warenkorb ${s.warenkorbNachTipp1.stueck}`);
+    ok(`${n}: Tipp 1 springt (die Seite scrollt) und legt nichts ein`, s.nachTipp1.scrollY > s.start.scrollY + 100 && s.warenkorbNachTipp1.stueck === 0, `scrollY ${s.start.scrollY} → ${s.nachTipp1.scrollY}, Warenkorb ${s.warenkorbNachTipp1.stueck}`);
+    INFOS.push(`${n}: nach Tipp 1 im Bild — Wähler ${s.nachTipp1.auswahl ? s.nachTipp1.auswahl.sichtbarPx + '/' + s.nachTipp1.auswahl.hoehe : '–'} px · Bild-Knöpfe ${s.nachTipp1.bildwahl ? s.nachTipp1.bildwahl.sichtbarPx + '/' + s.nachTipp1.bildwahl.hoehe : '–'} px (Sprungziel ist Verhalten der Leiste vom 03.12., unverändert)`);
     if (s.leisteNachTipp1Steht) {   // die Leiste bleibt stehen (hohe Auswahl): Tipp 2 direkt auf ihr
       ok(`${n}: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext`, s.nachTipp1.host?.bereit === 'true' && /In den Warenkorb|Ajouter au panier/.test(s.nachTipp1.knopfZeile1) && norm(s.nachTipp1.knopfZeile2) === titel && !!s.nachTipp1.knopfAria, `bereit ${s.nachTipp1.host?.bereit} · «${s.nachTipp1.knopfZeile1}» / «${s.nachTipp1.knopfZeile2}» · Ausführung «${titel}»`);
       ok(`${n}: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)`, s.warenkorbNachTipp2 && s.warenkorbNachTipp2.stueck === 1 && s.warenkorbNachTipp2.zeilen.length === 1 && norm(s.warenkorbNachTipp2.zeilen[0].titel) === titel, s.warenkorbNachTipp2 ? `Warenkorb ${s.warenkorbNachTipp2.stueck} ${JSON.stringify(s.warenkorbNachTipp2.zeilen)}` : 'kein Tipp 2');
@@ -263,5 +265,6 @@ for (const s of ergebnis.seiten) if (s.warenkorbGeleert !== undefined && s.waren
 const rot = U.filter((u) => !u.ok);
 console.log(`\nURTEIL ${ergebnis.label}${process.env.JS_DATEI ? ' (Datei ' + path.basename(process.env.JS_DATEI) + ')' : ''}: ${U.length - rot.length} von ${U.length} Erwartungen erfüllt`);
 for (const u of U) console.log(`  ${u.ok ? 'GRÜN' : 'ROT '} ${u.name}${u.ok ? '' : ' — ' + (u.was ?? '')}`);
+for (const i of INFOS) console.log('  INFO ' + i);
 ergebnis.urteil = U; fs.writeFileSync(AUSGABE, JSON.stringify(ergebnis, null, 1));
 process.exitCode = rot.length ? 1 : 0;
