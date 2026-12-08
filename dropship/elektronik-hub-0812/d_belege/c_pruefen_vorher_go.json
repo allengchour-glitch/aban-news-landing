@@ -1,0 +1,80 @@
+{
+ "modus": "vorher",
+ "gruende": [],
+ "kennzahlen": {
+  "stand_export": "2026-12-08T05:44:22Z",
+  "export_vollstaendig": true,
+  "hub_aktiv_vorher": 4644,
+  "admin_aktiv": 4644,
+  "storefront": 4644,
+  "kalibrierung_abweichung": 0,
+  "kalibrierung_menge_diff": 0,
+  "sichtbar_nachher": 3425,
+  "faellt_raus": 1219,
+  "waisen_teilbaum": 0,
+  "waisen_beispiele": [],
+  "kern_summe_prozent": 81,
+  "kern_beispiele_prozent": {
+   "kopfhoerer-ohrhoerer": 80,
+   "ladegeraete-netzteile": 95,
+   "tastaturen": 52,
+   "bluetooth-lautsprecher-boxen": 91,
+   "beamer-heimprojektoren": 99
+  },
+  "kern_je_kategorie": {
+   "powerbanks": [
+    151,
+    148
+   ],
+   "ladegeraete-netzteile": [
+    107,
+    102
+   ],
+   "kabellos-laden": [
+    176,
+    165
+   ],
+   "ladekabel-datenkabel": [
+    25,
+    20
+   ],
+   "tastaturen": [
+    61,
+    32
+   ],
+   "computer-maeuse": [
+    37,
+    24
+   ],
+   "kopfhoerer-ohrhoerer": [
+    111,
+    89
+   ],
+   "bluetooth-lautsprecher-boxen": [
+    93,
+    85
+   ],
+   "beamer-heimprojektoren": [
+    73,
+    72
+   ],
+   "fernbedienungen-universal": [
+    40,
+    39
+   ],
+   "smart-home-geraete": [
+    25,
+    24
+   ],
+   "konsolen-zubehoer-ladestationen": [
+    161,
+    60
+   ]
+  },
+  "regel_live_gleich_alt": true,
+  "regel_live_gleich_ziel": false,
+  "hub_updatedAt": "2026-12-08T04:05:19Z",
+  "neue_7_tage_im_rest": 74
+ },
+ "zeit": "2026-12-08T05:45Z"
+}

@@ -1,0 +1,7 @@
+Kinder vorher/nachher: 94 94 · Menüpunkte 95 95
+nur in einer Menge: []
+Regel/Sortierung/Titel geändert: ['elektronik-technik']
+updatedAt geändert (Kinder): ['elektronik-technik']
+Admin-Zähler anders (alle Status): 1 {'elektronik-technik': (6418, 5107)}
+Hub vorher: ODER 13 Regeln, Admin alle Status 6418 updatedAt 2026-12-08T04:05:19Z
+Hub nachher: UND 12 Regeln, Admin alle Status 5107 updatedAt 2026-12-08T05:48:56Z

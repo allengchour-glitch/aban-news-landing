@@ -1,0 +1,52 @@
+{
+ "geprueft_um": "2026-12-08T05:51Z",
+ "export_vor_schnitt": "2026-12-08T05:44:22Z",
+ "alt_hub_export": 4644,
+ "neu_hub_live": 3425,
+ "fall_menge": 1219,
+ "neu_seit_export": 0,
+ "im_neuen_hub_aber_nicht_im_alten": 0,
+ "alt_nicht_mehr_im_hub_live": 1219,
+ "kinder_gelesen": 93,
+ "kinder_mitglieder_vereinigung": 6194,
+ "waisen": 0,
+ "waisen_ids": [],
+ "fall_in_familien_kindern": 1019,
+ "fall_nur_in_anderen_kindern": 200,
+ "fall_je_kind_top": [
+  [
+   "smartwatches-wearables",
+   778
+  ],
+  [
+   "smartwatches",
+   533
+  ],
+  [
+   "elektronik-nach-anschluss",
+   469
+  ],
+  [
+   "bluetooth-geraete",
+   444
+  ],
+  [
+   "fitness-tracker-smartbands",
+   207
+  ],
+  [
+   "uhrenarmbaender-smartwatch",
+   200
+  ],
+  [
+   "gaming",
+   111
+  ],
+  [
+   "konsolen-zubehoer-ladestationen",
+   101
+  ]
+ ],
+ "dauer_s": 49,
+ "waisen_titel": []
+}

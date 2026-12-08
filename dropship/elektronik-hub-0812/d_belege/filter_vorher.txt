@@ -1,0 +1,99 @@
+Kollektion | sichtbare Produkte | Filter (Werte je Filter)
+elektronik-technik                     4688 | Verfügbarkeit 2 · Preis 1 · Produkttyp 17 · Farbe 19 · Grösse 97 · kategorie 100
+elektronik-nach-anschluss              1609 | Verfügbarkeit 2 · Preis 1 · Produkttyp 30 · Farbe 19 · Grösse 17 · kategorie 100
+bluetooth-geraete                      1033 | Verfügbarkeit 2 · Preis 1 · Produkttyp 30 · Farbe 19 · Grösse 13 · kategorie 100
+smartwatches-wearables                  821 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 18 · Grösse 36 · kategorie 11
+elektronik-kleinteile                   699 | Verfügbarkeit 2 · Preis 1 · Produkttyp 11 · Farbe 17 · Grösse 5 · kategorie 45
+handy-zubehoer                          647 | Verfügbarkeit 2 · Preis 1 · Produkttyp 12 · Farbe 18 · Grösse 4 · kategorie 57
+laptop-business-rucksaecke              636 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 15 · Grösse 24 · kategorie 4
+smartwatches                            589 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 14 · Grösse 8 · kategorie 3
+pc-komponenten                          543 | Verfügbarkeit 2 · Preis 1 · Produkttyp 9 · Farbe 19 · Grösse 5 · kategorie 33
+gaming                                  375 | Verfügbarkeit 2 · Preis 1 · Produkttyp 1 · Farbe 19 · Grösse 2 · kategorie 23
+sub-aroma-diffuser                      305 | Verfügbarkeit 2 · Preis 1 · Produkttyp 16 · Farbe 18 · Grösse 5 · kategorie 27
+usb-c-anschluss                         295 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 18 · Grösse 2 · kategorie 55
+drohnen-kameras                         271 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 13 · kategorie 27
+wlan-geraete                            257 | Verfügbarkeit 2 · Preis 1 · Produkttyp 17 · Farbe 12 · Grösse 1 · kategorie 65
+uhrenarmbaender-smartwatch              246 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 19 · Grösse 60 · kategorie 2
+kopfhoerer-audio                        237 | Verfügbarkeit 2 · Preis 1 · Produkttyp 7 · Farbe 18 · Grösse 2 · kategorie 12
+fitness-tracker-smartbands              237 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 17 · Grösse 23 · kategorie 8
+buro-home-office                        230 | Verfügbarkeit 2 · Preis 1 · Produkttyp 13 · Farbe 18 · Grösse 12 · kategorie 62
+gamepads-controller                     193 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 19 · kategorie 5
+kabellos-laden                          177 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 16 · kategorie 5
+pc-homeoffice                           168 | Verfügbarkeit 2 · Preis 1 · Produkttyp 13 · Farbe 17 · Grösse 8 · kategorie 29
+konsolen-zubehoer-ladestationen         164 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 13 · Grösse 2 · kategorie 8
+luftbefeuchter-raumbefeuchter           161 | Verfügbarkeit 2 · Preis 1 · Produkttyp 9 · Farbe 17 · kategorie 2
+powerbanks                              151 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 13 · kategorie 4
+aktentaschen-messenger                  148 | Verfügbarkeit 2 · Preis 1 · Produkttyp 1 · Farbe 16 · Grösse 20 · kategorie 6
+nachtlichter-ambiente                   143 | Verfügbarkeit 2 · Preis 1 · Produkttyp 11 · Farbe 15 · Grösse 8 · kategorie 2
+solar-energie                           140 | Verfügbarkeit 2 · Preis 1 · Produkttyp 16 · Farbe 12 · Grösse 10 · kategorie 38
+mikrofone-zubehoer                      132 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 14 · kategorie 1
+ladegeraete-netzteile                   115 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 11 · kategorie 4
+kopfhoerer-ohrhoerer                    111 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 18 · kategorie 4
+ersatzteile-zubehoer                    106 | Verfügbarkeit 2 · Preis 1 · Produkttyp 12 · Farbe 18 · Grösse 25 · kategorie 19
+kameradrohnen-quadrocopter              104 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 11 · kategorie 3
+bluetooth-lautsprecher-boxen             93 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 17 · Grösse 2 · kategorie 2
+beamer-heimkino                          92 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 6 · kategorie 4
+beamer-heimprojektoren                   80 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 5 · kategorie 2
+smart-home-gadgets                       80 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 6 · Grösse 21 · kategorie 18
+hdmi-anschluss                           76 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 7 · Grösse 1 · kategorie 17
+auto-ladegeraete                         75 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 10 · kategorie 7
+ueberwachungskameras                     75 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 3 · kategorie 1
+ventilatoren                             75 | Verfügbarkeit 2 · Preis 1 · Produkttyp 10 · Farbe 15 · Grösse 5 · kategorie 12
+laptop-taschen-huellen                   62 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 14 · Grösse 26 · kategorie 8
+handyhalter-staender                     61 | Verfügbarkeit 2 · Preis 1 · Produkttyp 9 · Farbe 16 · kategorie 5
+aux-klinke-anschluss                     61 | Verfügbarkeit 2 · Preis 1 · Produkttyp 7 · Farbe 14 · kategorie 23
+tastaturen                               61 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 15 · kategorie 6
+kabel-adapter                            59 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 12 · kategorie 16
+usb-flash-sticks                         57 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 15 · kategorie 1
+luftreiniger-klimageraete                55 | Verfügbarkeit 2 · Preis 1 · Produkttyp 9 · Farbe 14 · kategorie 7
+action-sport-wildkameras                 51 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 12 · kategorie 5
+schreibwaren-stifte                      49 | Verfügbarkeit 2 · Preis 1 · Produkttyp 11 · Farbe 15 · kategorie 18
+staubsauger-zubehoer                     49 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 12 · kategorie 3
+schaedlingsabwehr-insektenschutz         48 | Verfügbarkeit 2 · Preis 1 · Produkttyp 8 · Farbe 9 · kategorie 6
+bueroelektronik                          46 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 10 · kategorie 9
+audio-zubehoer-adapter                   43 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 11 · kategorie 5
+wecker-radiowecker                       43 | Verfügbarkeit 2 · Preis 1 · Produkttyp 7 · Farbe 12 · kategorie 2
+fernbedienungen-universal                40 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 7 · kategorie 2
+buero-organizer-ablage                   38 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 13 · Grösse 3 · kategorie 9
+computer-maeuse                          37 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 9 · kategorie 3
+festplattengehaeuse-docks                37 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 9 · kategorie 3
+drohnen-zubehoer-fpv                     36 | Verfügbarkeit 2 · Preis 1 · Produkttyp 7 · Farbe 5 · kategorie 10
+alarm-sensoren-melder                    36 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 7 · kategorie 5
+spielkonsolen-retro-handhelds            35 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 11 · kategorie 2
+wanduhren-tischuhren                     34 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 14 · Grösse 5 · kategorie 3
+usb-hubs-docks                           31 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 5 · Grösse 2 · kategorie 6
+selfie-stative-foto                      30 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 11 · kategorie 5
+smartwatch-zubehoer                      29 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 14 · Grösse 5 · kategorie 5
+kamerataschen-foto-zubehoer              29 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 10 · Grösse 2 · kategorie 4
+netzwerk-router                          28 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 3 · kategorie 11
+vr-brillen-zubehoer                      27 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 4 · kategorie 11
+gps-tracker-ortung                       27 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 11 · kategorie 3
+schloesser-safes                         26 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 10 · kategorie 2
+ladekabel-datenkabel                     25 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 8 · kategorie 2
+radios-audioplayer-diktiergeraete        25 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 7 · kategorie 5
+streaming-hdmi-adapter                   25 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 3 · Grösse 1 · kategorie 5
+gaming-kopfhoerer-headsets               24 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 10 · kategorie 3
+kalender-planer                          24 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 13 · kategorie 3
+webcams-uebersetzer-rechner              23 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 3 · kategorie 4
+3d-drucker-zubehoer                      23 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 14 · kategorie 3
+arbeitsschutz-masken                     22 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 4 · Grösse 4 · kategorie 4
+laptop-tablet-staender                   21 | Verfügbarkeit 2 · Preis 1 · Produkttyp 6 · Farbe 8 · kategorie 5
+pc-bauteile                              21 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 5 · kategorie 6
+drucker-scanner-bueromaschinen           21 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 10 · kategorie 6
+tuerklingeln-tuerspione                  21 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 5 · kategorie 3
+handyhuellen-displayschutz               20 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 15 · kategorie 2
+speicherkarten-kartenleser               20 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 5 · kategorie 2
+solar-panels-ladegeraete                 20 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 1 · kategorie 5
+bluetooth-mp3-geraete                    19 | Verfügbarkeit 2 · Preis 1 · Produkttyp 5 · Farbe 11 · kategorie 8
+vr-brillen-headsets                      18 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 2 · kategorie 5
+akku-ladegeraete                         18 | Verfügbarkeit 2 · Preis 1 · Produkttyp 1 · Farbe 2 · kategorie 3
+fernglaeser-nachtsicht                   16 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 3 · kategorie 5
+ssd-festplatten                          16 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 4 · kategorie 1
+funkgeraete-megaphone                    14 | Verfügbarkeit 2 · Preis 1 · Produkttyp 3 · Farbe 10 · kategorie 1
+schreibtischlampen                       13 | Verfügbarkeit 2 · Preis 1 · Produkttyp 4 · Farbe 6 · kategorie 4
+batterien-akkus                          13 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 2 · Grösse 2 · kategorie 4
+smarte-brillen-ki                        11 | Verfügbarkeit 2 · Preis 1 · Produkttyp 2 · Farbe 11 · kategorie 2
+
+Reihenfolge der Filter auf elektronik-technik: Verfügbarkeit › Preis › Produkttyp › Farbe › Grösse › kategorie
+Empfehlung 08.12.2026 (Kategorie › Preis › Farbe › Grösse › Produkttyp › Verfügbarkeit): noch nicht umgestellt (Betreiber-Klick, optional)
+geschrieben: /tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/c0812/d0812/filter_vorher.json
