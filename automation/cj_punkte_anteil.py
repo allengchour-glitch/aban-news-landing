@@ -25,7 +25,8 @@ und der Berichte einzeln mutiert; jeder Mutant muss durch eine PRÜFUNG rot werd
 der Runner kommen aus `date +%T`, die «===»- und «###»-Marker aus `date -u`).
 GRENZE (gemessen 03.–08.12. aus Takt-Protokollen + Runner-Logs): Aufrufe gegen den leeren Eimer kosten 0, stehen aber mit vollem Preis in der Tabelle — ebenso die Sondenschleife des Sweeps
 (gratis Sonde alle 15 s, solange der Eimer unter 90 Punkten liegt). Darum ist die Tabelle im NACHFLUSS eine OBERGRENZE: ×1,2–2,2 gegen den Zähler-Zuwachs bei gleichem Fenster
-(03.12. ×1,16 · 05.12. ×1,24 · 07.12. ×1,29 · 08.12. ×1,6 · 06.12. ×2,16); im Topf liegt sie −8 % bis +9 % neben dem Zähler am Schnitt. Auch das Gewicht 6,67 gilt nur bei vollem Eimer:
+(03.12. ×1,16 · 05.12. ×1,24 · 07.12. ×1,29 · 08.12. ×1,6 · 06.12. ×2,16); im Topf liegt sie −8 % bis +9 % neben dem Zähler am Schnitt. Die Tagessumme kann deshalb die Kapazität 2×Total übersteigen (06.12. 230'938, 07.12. 202'586 gegen 187'722):
+sie ist eine Obergrenze, nicht der Verbrauch. Auch das Gewicht 6,67 gilt nur bei vollem Eimer:
 08.12. bis 11:00 kamen im Topf 707 Sweep-Aufrufe auf 257 Ledger-Zeilen (2,75 je Zeile = 7,3 Punkte je Aufruf), im Nachfluss 3'463 auf 805 (4,3 je Zeile = 4,65 Punkte; Ledger-Zeilen aus dem
 Git-Verlauf von dropship/_cj_versand_ch_pruef.txt, ±5 min). Für den NACHFLUSS gilt daher der Zähler-Zuwachs; die Anteile der Tabelle sind dort verzerrt (Sweep: Tabelle 23'087 = 80 % des
 Zuwachses, nach Handle-Zählung 16'080 = 55 %). Die Gegenprobe steht im --bericht («Sweep-Gegenprobe»): Handles ≈ Sweep-Aufrufe mit Abstand < 14 s ÷ 3, × 20 Punkte — im Nachfluss 804 gegen

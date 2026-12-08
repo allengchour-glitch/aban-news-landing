@@ -29,9 +29,12 @@
  *         als 100 Aufrufen haben einen Variationskoeffizienten von 0,08 — sie tragen kein Signal, also lernte die Schleife aus Zufall (drei
  *         Posts vom 30.09. mit 26–39 Tsd. Aufrufen bei nur 1,0–1,1 s Sehdauer galten als ×8). Was variiert, ist die mittlere Sehdauer
  *         (Variationskoeffizient 0,53; die Videolänge trennt die Posts nach Sehdauer, Permutationstest p 0,03, nach Aufrufen nicht, p 0,90).
- *         Jeder Beitrag mit Sehdauer trägt jetzt `halt`: TikTok Metricool `averageTimeWatched` (Sekunden mit Dezimalen), sonst
- *         totalTimeWatched/viewCount = TKPO14/TKPO07 — NICHT TKPO15, die Kennzahl ist abgerundet ganzzahlig und machte aus «Ø 1,95 s» ein
- *         «Ø 1,6 s, 64 % höchstens 1 s»; dazu Komplett-Sehrate (nur im Bericht, Einheit unklar: REST 0,0562 = MCP 5,6E-4) und Dauer.
+ *         Jeder Beitrag mit Sehdauer trägt jetzt `halt`: TikTok Metricool `averageTimeWatched` (Sekunden mit Dezimalen). Ersatz nur, wenn dieses
+ *         Feld bei KEINEM TikTok-Post des Laufs da ist (Feld umbenannt): totalTimeWatched/viewCount, ≈ TKPO14/TKPO07, aber NICHT gleich — gemessen
+ *         08.12. an den 75 Posts 08.11.–07.12. liegt das Verhältnis zum Hauptfeld bei 0,965–1,361 (Ø 1,06 = im Mittel +6 %, bis +36 %; bei den 69 Posts
+ *         mit ≥ 100 Aufrufen 0,989–1,129). Beide Quellen werden darum nie in einer Messlatte gemischt: fehlt das Hauptfeld nur bei einzelnen Posts,
+ *         lernen diese aus den Aufrufen. NICHT TKPO15 — die Kennzahl ist abgerundet ganzzahlig und machte aus «Ø 1,95 s» ein «Ø 1,6 s, 64 % höchstens
+ *         1 s»; dazu Komplett-Sehrate (nur im Bericht, Einheit unklar: REST 0,0562 = MCP 5,6E-4) und Dauer.
  *         Instagram: averageWatchTime, reelsSkipRate; Facebook: postVideoAvgTimeWatchedSeconds; YouTube-Shorts: averageViewDuration.
  *         Der TikTok-Lernwert ln(rel) kommt, wo `halt` vorliegt (≥ 100 Aufrufe), aus der Sehdauer im Verhältnis zum Median der TikTok-Posts
  *         gleicher Art (Video/Foto, ±21 Tage); sonst unverändert aus den Aufrufen (ein auf 14 Aufrufe gedrosselter Post bleibt ein
@@ -44,6 +47,8 @@
  *         von selbst wieder. Die Pins bleiben im Betrieb (Betreiber 01.12.), nur ihre Gewichte zählen nicht.
  *      c) Neu: `laenge` (TikTok-Dauer-Klassen), `hook_typ` (frage / du-ansprache / zahl / aussage), `halt` (je Kanal), `lernbasis`.
  *         Alle alten Schlüssel und Eintragsfelder bleiben (nur additiv). Test: automation/social_lernen_halt_test.mjs (+ --mutationen).
+ *      d) Wächter (Nachbesserung 08.12.): fällt die Sehdauer aus (Metricool-Felder geändert, Quelle gestört), lernt TikTok still wieder aus den flachen
+ *         Aufrufen — automation/social_lernen_halt_wache.py (Aufseher, stündlich) liest social/_lernen.json und meldet es als «⚠️ SOCIAL-LERNEN».
  * Score (unverändert): Reichweite + 3·Likes + 5·Kommentare + 5·Speichern + 5·Teilen + 0,2·Views (IG);
  *   TikTok: Views + 3·Likes + 5·Kommentare + 5·Teilen; Pinterest: Impressionen + 5·Merken + 3·Pin-Klicks + 10·Ausgehende Klicks.
  *
@@ -92,12 +97,14 @@ const spearman = (x, y) => {
 const endlich = x => (typeof x === 'number' && Number.isFinite(x)) ? x : null;
 // Halte-Kennzahl eines Beitrags (nur Videos). sek = mittlere Sehdauer in Sekunden MIT Dezimalen. Fehlt etwas Brauchbares → null (nie raten).
 // ok = genug Aufrufe, damit der Mittelwert mehr als Zufall ist (TikTok normal ~230 Aufrufe; 12–14 = gedrosselt, dann gilt der Aufrufe-Wert).
-function haltVon(kanal, p) {
+// rueckfall (nur TikTok): totalTimeWatched/viewCount statt des Hauptfelds averageTimeWatched — NUR wenn das Hauptfeld bei keinem Post des Laufs da ist
+// (≈, nicht gleich: im Mittel +6 %, bis +36 %; nie in einer Messlatte mischen). Vorgabe false = nie raten.
+function haltVon(kanal, p, rueckfall = false) {
   let sek = null, dauer = null, aufrufe = null, komplett = null, skip = null;
   if (kanal === 'tiktok') {
     aufrufe = endlich(p.viewCount); dauer = endlich(p.duration); sek = endlich(p.averageTimeWatched); komplett = endlich(p.fullVideoWatchedRate);
     const gesamt = endlich(p.totalTimeWatched);
-    if (!(sek > 0) && gesamt !== null && aufrufe > 0) sek = gesamt / aufrufe;     // TKPO14 / TKPO07 (TKPO15 ist abgerundet ganzzahlig)
+    if (!(sek > 0) && rueckfall && gesamt !== null && aufrufe > 0) sek = gesamt / aufrufe;     // ≈ TKPO14 / TKPO07 (TKPO15 ist abgerundet ganzzahlig)
   } else if (kanal === 'instagram') {
     aufrufe = endlich(p.views); dauer = endlich(p.durationSeconds); sek = endlich(p.averageWatchTime); skip = endlich(p.reelsSkipRate);
   } else if (kanal === 'facebook') {
@@ -252,12 +259,15 @@ if (MC) {
     }
     quellen.fehler.push(`Metricool ${netz}: nicht erreichbar`); return [];
   }
-  for (const p of await mc('tiktok')) {
+  const tiktokPosts = await mc('tiktok');
+  // Hauptfeld averageTimeWatched bei mindestens einem Post des Laufs da? Nur wenn bei KEINEM, gilt der Ersatz totalTimeWatched/viewCount (nie mischen).
+  const tiktokHauptfeld = tiktokPosts.some(p => Date.parse(p.createTime) >= AB && endlich(p.averageTimeWatched) > 0);
+  for (const p of tiktokPosts) {
     const t = Date.parse(p.createTime); if (!t || t < AB) continue;
     const views = Number(p.viewCount || 0), likes = Number(p.likeCount || 0), comments = Number(p.commentCount || 0), shares = Number(p.shareCount || 0);
     obs.push({ kanal: 'tiktok', format: 'reel', t, caption: p.videoDescription || p.title || '', reach: Number(p.reach || 0), likes, comments, saved: 0, shares, views,
       score: views + 3 * likes + 5 * comments + 5 * shares, url: `https://www.tiktok.com/@luxestyle.ch/video/${p.videoId}`, reelId: reelVon.get('tt:' + p.videoId) || null,
-      halt: haltVon('tiktok', p), typ: String(p.type || 'video').toLowerCase() });
+      halt: haltVon('tiktok', p, !tiktokHauptfeld), typ: String(p.type || 'video').toLowerCase() });
     quellen.tiktok++;
   }
   // Metricool-Zeit {dateTime, timezone:"Europe/Madrid"} → ms (Madrid = Zürich-Zeitzone; Offset über Intl, Sommer-/Winterzeit)
@@ -477,7 +487,7 @@ const ergebnis = {
   musik_verlauf: { zeilen: verlaufZeilen, verknuepfte_inhalte: musikVerknuepft },
   quellen_fehler: quellen.fehler,
   hooks, hooks_detail: hooksDetail, themen, zeitfenster, formate: formatTabelle, musik, stimme, hashtags, quelle, quelle_je_kanal: quelleJeKanal,
-  halt: { quelle: 'Metricool analytics/posts/tiktok (averageTimeWatched, fullVideoWatchedRate, totalTimeWatched, duration), reels/instagram (averageWatchTime, reelsSkipRate), reels/facebook (postVideoAvgTimeWatchedSeconds), posts/youtube (averageViewDuration)',
+  halt: { quelle: 'Metricool analytics/posts/tiktok (averageTimeWatched; ersatzweise totalTimeWatched/viewCount ≈ +6 % im Mittel, nur wenn das Hauptfeld im ganzen Lauf fehlt; fullVideoWatchedRate, duration), reels/instagram (averageWatchTime, reelsSkipRate), reels/facebook (postVideoAvgTimeWatchedSeconds), posts/youtube (averageViewDuration)',
     lernwert: 'TikTok: Sehdauer (Sekunden mit Dezimalen) im Verhältnis zum Median der TikTok-Posts gleicher Art; Instagram/Facebook/YouTube: Score wie bisher, Sehdauer nur hier ausgewiesen',
     je_kanal: haltJeKanal },
   laenge, hook_typ: hookTyp, lernbasis,
