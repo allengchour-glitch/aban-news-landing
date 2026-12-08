@@ -11,6 +11,7 @@
 // Bot-Schutz des Shops: ≥ 10 s zwischen Seitenaufrufen, bei 429/403 100 s Pause und ein zweiter Versuch (die Test-IP wird mit anderen Wächtern geteilt: 429 kommt auch bei wenigen Aufrufen vor).
 // Ergänzt 08.12.2026 (Sitzung nach dem Neustart): + Seite «pod» (Selbstgestalten-Shirt: POD-Leiste da, keine Theme-Leiste, kein Stil-Block) · + Pfad «Hochscrollen» bei kurzer Auswahl (die Leiste kommt zurück, Tipp 2 legt ein)
 //   · + Szenario «eigene Wahl» (Tipp 1 → selbst eine andere Ausführung wählen → normaler Knopf, EIN Tipp legt GENAU diese ein; Regressionsprobe der Leiste vom 03.12.) · EIGENE_WAHL=1 (alle) oder EIGENE_WAHL=led,cardigan (nur Adressen mit diesen Teilen) auch für freie Seiten
+//   · LOCALE=fr-CH für /fr/-Seiten (Standard-Browser en-US wird vom Shop von /fr/ auf die deutsche Seite umgeleitet: damit ist auch die alte «der Prüfer Layout sah /fr deutsch»-Beobachtung erklärt)
 //   · am Ende «URTEIL»: grün/rot je Erwartung, Ausstieg 1 bei rot (auf dem ALTEN Code muss es rot sein = Mutationsprobe) · URTEIL_AUS=<messung_….json> urteilt nur über eine vorhandene Messdatei (keine Messung)
 import { starte } from '../../tools/browser.mjs';
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -49,7 +50,7 @@ const lesen = (p) => p.evaluate(() => {
   return {
     scrollY: Math.round(scrollY),
     leiste: { stuck: bar?.dataset.stuck ?? null, y: bb ? Math.round(bb.top) : null, h: bb ? Math.round(bb.height) : null, unten: bb ? Math.round(bb.bottom) : null },
-    host: host ? { leiste: host.dataset.lxLeiste, waehlen: host.dataset.lxWaehlen ?? null, bereit: host.dataset.lxBereit ?? null, verfuegbar: host.dataset.variantAvailable } : null,
+    host: host ? { leiste: host.dataset.lxLeiste, waehlen: host.dataset.lxWaehlen ?? null, bereit: host.dataset.lxBereit ?? null, verfuegbar: host.dataset.variantAvailable, variantId: host.dataset.currentVariantId ?? null } : null,
     knopfText: T(knopf), knopfZeile1: pseudo('::before'), knopfZeile2: pseudo('::after'), knopfAria: knopf ? knopf.getAttribute('aria-label') : null,
     knopfBox: k2 ? { x: Math.round(k2.x), w: Math.round(k2.width), h: Math.round(k2.height), r: Math.round(k2.right) } : null,
     preisBox: pr ? { x: Math.round(pr.x), w: Math.round(pr.width), r: Math.round(pr.right) } : null,
@@ -233,6 +234,8 @@ for (const s of ergebnis.eigeneWahl) {
 
 // ───────────── URTEIL (grün = das gewollte Verhalten; auf dem alten Code muss die Mutationsprobe rot werden) ─────────────
 const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+// dieselbe Ausführung? Mit der Varianten-ID der Leiste (sprachunabhängig: /cart.js nennt den Titel immer deutsch), sonst über den Titel
+const gleiche = (zeile, s) => !!zeile && (s.start.host?.variantId ? String(zeile.id) === String(s.start.host.variantId) : norm(zeile.titel) === norm(s.start.ausfuehrungInLeiste));
 const INFOS = [];
 const U = []; const ok = (name, b, was) => U.push({ name, ok: !!b, was: was === undefined ? undefined : String(was).slice(0, 160) });
 for (const s of ergebnis.seiten) {
@@ -244,10 +247,10 @@ for (const s of ergebnis.seiten) {
     INFOS.push(`${n}: nach Tipp 1 im Bild — Wähler ${s.nachTipp1.auswahl ? s.nachTipp1.auswahl.sichtbarPx + '/' + s.nachTipp1.auswahl.hoehe : '–'} px · Bild-Knöpfe ${s.nachTipp1.bildwahl ? s.nachTipp1.bildwahl.sichtbarPx + '/' + s.nachTipp1.bildwahl.hoehe : '–'} px (Sprungziel ist Verhalten der Leiste vom 03.12., unverändert)`);
     if (s.leisteNachTipp1Steht) {   // die Leiste bleibt stehen (hohe Auswahl): Tipp 2 direkt auf ihr
       ok(`${n}: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext`, s.nachTipp1.host?.bereit === 'true' && /In den Warenkorb|Ajouter au panier/.test(s.nachTipp1.knopfZeile1) && norm(s.nachTipp1.knopfZeile2) === titel && !!s.nachTipp1.knopfAria, `bereit ${s.nachTipp1.host?.bereit} · «${s.nachTipp1.knopfZeile1}» / «${s.nachTipp1.knopfZeile2}» · Ausführung «${titel}»`);
-      ok(`${n}: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)`, s.warenkorbNachTipp2 && s.warenkorbNachTipp2.stueck === 1 && s.warenkorbNachTipp2.zeilen.length === 1 && norm(s.warenkorbNachTipp2.zeilen[0].titel) === titel, s.warenkorbNachTipp2 ? `Warenkorb ${s.warenkorbNachTipp2.stueck} ${JSON.stringify(s.warenkorbNachTipp2.zeilen)}` : 'kein Tipp 2');
+      ok(`${n}: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)`, s.warenkorbNachTipp2 && s.warenkorbNachTipp2.stueck === 1 && s.warenkorbNachTipp2.zeilen.length === 1 && gleiche(s.warenkorbNachTipp2.zeilen[0], s), s.warenkorbNachTipp2 ? `Warenkorb ${s.warenkorbNachTipp2.stueck} ${JSON.stringify(s.warenkorbNachTipp2.zeilen)}` : 'kein Tipp 2');
       if (s.breiten) ok(`${n}: bei 360 und 320 px Knopf rechts bündig, keine Überlappung, kein Querscrollen`, Object.values(s.breiten).every((b) => b.knopfRechtsBuendig && !b.ueberlappt && b.breite <= b.fensterBreite), JSON.stringify(Object.fromEntries(Object.entries(s.breiten).map(([w, b]) => [w, { buendig: b.knopfRechtsBuendig, ueberlappt: b.ueberlappt, breite: b.breite }]))));
     } else {   // der Hauptknopf der Seite kam ins Bild, die Leiste trat ab: nach dem Hochscrollen kommt sie zurück
-      ok(`${n}: Leiste trat nach Tipp 1 ab (Hauptknopf im Bild) und kommt beim Hochscrollen zurück mit «In den Warenkorb» + Ausführung; Tipp legt ein (0 → 1)`, s.leisteNachHochscrollenSteht && s.nachHochscrollen?.host?.bereit === 'true' && /In den Warenkorb|Ajouter au panier/.test(s.nachHochscrollen?.knopfZeile1 || '') && norm(s.nachHochscrollen?.knopfZeile2) === titel && s.warenkorbNachTippHoch && s.warenkorbNachTippHoch.stueck === 1 && norm(s.warenkorbNachTippHoch.zeilen[0]?.titel) === titel, s.nachHochscrollen ? `Leiste ${s.leisteNachHochscrollenSteht}, bereit ${s.nachHochscrollen.host?.bereit}, «${s.nachHochscrollen.knopfZeile1}» / «${s.nachHochscrollen.knopfZeile2}», Warenkorb ${s.warenkorbNachTippHoch?.stueck}` : 'kein Hochscrollen gemessen');
+      ok(`${n}: Leiste trat nach Tipp 1 ab (Hauptknopf im Bild) und kommt beim Hochscrollen zurück mit «In den Warenkorb» + Ausführung; Tipp legt ein (0 → 1)`, s.leisteNachHochscrollenSteht && s.nachHochscrollen?.host?.bereit === 'true' && /In den Warenkorb|Ajouter au panier/.test(s.nachHochscrollen?.knopfZeile1 || '') && norm(s.nachHochscrollen?.knopfZeile2) === titel && s.warenkorbNachTippHoch && s.warenkorbNachTippHoch.stueck === 1 && gleiche(s.warenkorbNachTippHoch.zeilen[0], s), s.nachHochscrollen ? `Leiste ${s.leisteNachHochscrollenSteht}, bereit ${s.nachHochscrollen.host?.bereit}, «${s.nachHochscrollen.knopfZeile1}» / «${s.nachHochscrollen.knopfZeile2}», Warenkorb ${s.warenkorbNachTippHoch?.stueck}` : 'kein Hochscrollen gemessen');
     }
     ok(`${n}: Stil-Block entsteht erst nach Tipp 1, nicht beim Laden`, s.stilBlockDa === false && (s.nachTipp1.host?.bereit !== 'true' || s.stilBlockNachTipp1 === true), `beim Laden ${s.stilBlockDa}, nach Tipp 1 ${s.stilBlockNachTipp1}`);
   } else if (s.art === 'kontrolle') {

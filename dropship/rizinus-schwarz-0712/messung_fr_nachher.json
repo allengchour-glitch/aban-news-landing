@@ -1,0 +1,67 @@
+{
+ "label": "fr_nachher",
+ "zeit": "2026-12-08T03:02:31.696Z",
+ "einspielen": false,
+ "ohneBlock": false,
+ "seite": "/fr/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+ "szenarien": [
+  {
+   "name": "A",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Noir",
+      "Enveloppement abdominal · Velcros"
+     ],
+     "variantParam": "66048961905031",
+     "hauptKnopf": {
+      "text": "Ajouter au panier",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Enveloppement d'huile de ricin réutilisable · Ventre & Cou Noir / Enveloppement abdominal · Velcros CHF 16.90 Ajouter au panier",
+     "formId": "66048961905031",
+     "gruenZeile": null,
+     "hinweis": "« Noir » n’existe pas avec « Enveloppement abdominal · Boutons ». Nous avons choisi « Enveloppement abdominal · Velcros » pour vous.",
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Enveloppement abdominal · Boutons",
+      "Enveloppement abdominal · Élastique"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Kaki",
+     "Enveloppement abdominal · Boutons"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "Ajouter au panier",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Enveloppement d'huile de ricin réutilisable · Ventre & Cou Kaki / Enveloppement abdominal · Boutons CHF 17.90 Ajouter au panier",
+    "formId": "66048961347975",
+    "gruenZeile": null,
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Noir"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "jsFehler": []
+  }
+ ]
+}

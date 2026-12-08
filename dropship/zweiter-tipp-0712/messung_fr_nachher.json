@@ -1,6 +1,6 @@
 {
  "label": "fr_nachher",
- "zeit": "2026-12-08T02:57:42.937Z",
+ "zeit": "2026-12-08T03:04:13.428Z",
  "jsDatei": null,
  "seiten": [
   {
@@ -19,31 +19,32 @@
      "leiste": "an",
      "waehlen": "true",
      "bereit": null,
-     "verfuegbar": "true"
+     "verfuegbar": "true",
+     "variantId": "55889781162369"
     },
     "knopfText": "",
-    "knopfZeile1": "Auswählen",
+    "knopfZeile1": "Choisir",
     "knopfZeile2": "",
     "knopfAria": null,
     "knopfBox": {
-     "x": 275,
-     "w": 105,
+     "x": 303,
+     "w": 77,
      "h": 52,
      "r": 380
     },
     "preisBox": {
-     "x": 197,
+     "x": 225,
      "w": 69,
-     "r": 265
+     "r": 293
     },
-    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "ausfuehrungInLeiste": "3W-16 couleurs, prise carrée, 1 pièce",
     "preisInLeiste": "CHF 21.90",
     "gewaehlt": [
-     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+     "3W-16 couleurs, prise carrée, 1 pièce"
     ],
     "auswahl": {
-     "oben": 1201,
-     "hoehe": 720,
+     "oben": 1222,
+     "hoehe": 740,
      "sichtbarPx": 0
     },
     "bildwahl": null,
@@ -57,7 +58,7 @@
    },
    "stilBlockDa": false,
    "nachTipp1": {
-    "scrollY": 1129,
+    "scrollY": 1150,
     "leiste": {
      "stuck": "true",
      "y": 776,
@@ -68,12 +69,13 @@
      "leiste": "an",
      "waehlen": "false",
      "bereit": "true",
-     "verfuegbar": "true"
+     "verfuegbar": "true",
+     "variantId": "55889781162369"
     },
     "knopfText": "",
-    "knopfZeile1": "In den Warenkorb",
-    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
-    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfZeile1": "Ajouter au panier",
+    "knopfZeile2": "3W-16 couleurs, prise carrée, 1 pièce",
+    "knopfAria": "Ajouter au panier: 3W-16 couleurs, prise carrée, 1 pièce",
     "knopfBox": {
      "x": 151,
      "w": 229,
@@ -85,14 +87,14 @@
      "w": 69,
      "r": 139
     },
-    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "ausfuehrungInLeiste": "3W-16 couleurs, prise carrée, 1 pièce",
     "preisInLeiste": "CHF 21.90",
     "gewaehlt": [
-     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+     "3W-16 couleurs, prise carrée, 1 pièce"
     ],
     "auswahl": {
      "oben": 72,
-     "hoehe": 720,
+     "hoehe": 740,
      "sichtbarPx": 704
     },
     "bildwahl": null,
@@ -126,8 +128,8 @@
       "h": 68,
       "unten": 760
      },
-     "zeile1": "In den Warenkorb",
-     "zeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+     "zeile1": "Ajouter au panier",
+     "zeile2": "3W-16 couleurs, prise carrée, 1 pièce",
      "ueberlappt": false,
      "knopfRechtsBuendig": true
     },
@@ -151,8 +153,8 @@
       "h": 68,
       "unten": 760
      },
-     "zeile1": "In den Warenkorb",
-     "zeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+     "zeile1": "Ajouter au panier",
+     "zeile2": "3W-16 couleurs, prise carrée, 1 pièce",
      "ueberlappt": false,
      "knopfRechtsBuendig": true
     }
@@ -170,12 +172,13 @@
      "leiste": "an",
      "waehlen": "false",
      "bereit": "true",
-     "verfuegbar": "true"
+     "verfuegbar": "true",
+     "variantId": "55889781162369"
     },
     "knopfText": "",
-    "knopfZeile1": "In den Warenkorb",
-    "knopfZeile2": "3W-16 Farben, Stecker quadratisch, 1 Stück",
-    "knopfAria": "In den Warenkorb legen: 3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "knopfZeile1": "Ajouter au panier",
+    "knopfZeile2": "3W-16 couleurs, prise carrée, 1 pièce",
+    "knopfAria": "Ajouter au panier: 3W-16 couleurs, prise carrée, 1 pièce",
     "knopfBox": {
      "x": 151,
      "w": 229,
@@ -187,15 +190,15 @@
      "w": 69,
      "r": 139
     },
-    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "ausfuehrungInLeiste": "3W-16 couleurs, prise carrée, 1 pièce",
     "preisInLeiste": "CHF 21.90",
     "gewaehlt": [
-     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+     "3W-16 couleurs, prise carrée, 1 pièce"
     ],
     "auswahl": {
      "oben": 52,
-     "hoehe": 720,
-     "sichtbarPx": 713
+     "hoehe": 740,
+     "sichtbarPx": 717
     },
     "bildwahl": null,
     "hauptKnopfImBild": false,
@@ -221,12 +224,12 @@
   {
    "name": "led-wasserwellen-p: Tipp 1 springt (die Seite scrollt) und legt nichts ein",
    "ok": true,
-   "was": "scrollY 0 → 1129, Warenkorb 0"
+   "was": "scrollY 0 → 1150, Warenkorb 0"
   },
   {
    "name": "led-wasserwellen-p: nach Tipp 1 zeigt die Leiste «In den Warenkorb» + die Ausführung im Knopftext",
    "ok": true,
-   "was": "bereit true · «In den Warenkorb» / «3W-16 Farben, Stecker quadratisch, 1 Stück» · Ausführung «3W-16 Farben, Stecker quadratisch, 1 Stück»"
+   "was": "bereit true · «Ajouter au panier» / «3W-16 couleurs, prise carrée, 1 pièce» · Ausführung «3W-16 couleurs, prise carrée, 1 pièce»"
   },
   {
    "name": "led-wasserwellen-p: Tipp 2 legt die angezeigte Ausführung ein (Warenkorb 0 → 1)",
