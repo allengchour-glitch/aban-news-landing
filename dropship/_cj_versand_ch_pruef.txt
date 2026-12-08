@@ -18410,3 +18410,11 @@ herren-sandale-606400	2606210826491607100	16	11.92	ok	landeseite
 spielcontroller-schutzbox-299136	1619608467503853568	16	6.01	ok	landeseite
 ps5-controller-silikon-schutzhulle-mit-stick-c-175168	1619606280346284032	16	5.47	ok	landeseite
 uv-led-mini-nagellampe-fur-gel-manikure-623600	2607150529491624900	0	-	KEINE CH-Option → DRAFT	landeseite
+controller-silikonhulle-spray-soldier-3-114496	1619592912826806272	16	6.80	ok	landeseite
+handgemachte-wiederverwendbare-nagel-kurz-rund-631500	2607150344461632100	16	4.92	ok	landeseite
+handgemachte-wiederverwendbare-nagel-607300	2607140850531607900	3	5.14	ok	landeseite
+schutzhulle-fur-gaming-zubehor-584000	1619578492499275776	11	76.43	ok	landeseite
+handgemachte-kunstnagel-mittel-lang-624900	2607140840191625600	3	5.14	ok	landeseite
+gaming-controller-staubschutzhulle-mit-stick-c-667648	1619255572568748032	16	5.47	ok	landeseite
+transparente-kuhle-handgemachte-nagel-635400	2607140836461636100	3	5.14	ok	landeseite
+red-bat-wireless-bluetooth-gaming-controller-185984	1615535466906923008	7	11.75	ok	landeseite
