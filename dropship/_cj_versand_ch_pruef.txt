@@ -18376,3 +18376,7 @@ cdc68d-dual-ladegerat-fur-totalstation-akkus-622100	2506270144331622300	16	11.64
 kabelloses-lavalier-mikrofon-mit-magnetclip-622500	2505050337111622700	7	7.19	ok	landeseite
 herren-sandalen-mit-geschlossener-zehenpartie-624700	2507310638151625300	16	15.30	ok	landeseite
 auto-ladegerat-quick-charge-stecker-624900	2506261031301625100	7	6.10	ok	landeseite
+drahtloses-kragenclip-mikrofon-h65-628000	2504210432331628600	7	6.64	ok	landeseite
+herren-strandsandalen-aus-leder-608700	2507300936031608900	16	13.82	ok	landeseite
+gan-ladegerat-fur-schnelles-aufladen-610600	2506210813401610900	16	5.85	ok	landeseite
+karaoke-live-usb-mikrofon-fur-desktop-620900	2504210422221621600	7	7.92	ok	landeseite
