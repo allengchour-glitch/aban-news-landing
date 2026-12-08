@@ -4700,3 +4700,4 @@
 16770827452807	Farbe:3:3	2026-12-08	herzschmuck-aus-stahl-damenarmband-afe8a8
 16770827059591	Stil:4:4+ki	2026-12-08	perlenarmband-14-k-gold-397696
 16770826273159	Material:4+Grösse:2:8+ki	2026-12-08	hip-hop-stil-schmuckarmband-fur-manner-4c4c9c
+16771695411591	Farbe:3:3	2026-12-08	farbenfrohes-canvas-faltkorbchen-fur-nadelwerk-639800

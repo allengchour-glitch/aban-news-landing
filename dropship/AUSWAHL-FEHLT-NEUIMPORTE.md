@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 14:42 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 16:10 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 832 · **472 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 403, teilweise: 43, keine: 26; Preisspanne > 2×: 94) · 1 CJ-Variante: 360 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 838 · **477 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 407, teilweise: 44, keine: 26; Preisspanne > 2×: 94) · 1 CJ-Variante: 361 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -41,6 +41,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Corduroy Sofabezug – Katzenfest – inkl. passender Kissenhülle (`corduroy-sofabezug-katzenfest-inkl-passender-k-603200`) | 30 | 30 | 6.94–13.72 | 59.90 | Beige-Single Seat, Beige-Double Seat, Beige-Three seat, Beige-Four seat |
 | Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`) | 29 | 29 | 2.27–6.48 | 16.90 | Green-L, Green-S, Grey-XS, Green-XXL |
 | Hundegeschirr aus Netzstoff mit Reflektoren (`hundegeschirr-aus-netzstoff-mit-reflektoren-840448`) | 29 | 29 | 3.75–4.51 | 16.90 | Cyan-S, Cyan-M, Cyan-L, Cyan-XL |
+| Wollschal Herbst/Winter (`wollschal-herbst-winter-612400`) | 29 | 16 | 5.27–5.27 | 16.90 | 01 Pink And Gray Plaid-180X30cm, 02 Pink And Blue Plaid-180X30cm, 03 Red And Blue Plaid-180X30cm, 04 Red Plaid-180X30cm |
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Dampf-Gellack-Entfernungsgerät · 16 cm (`dampf-gellack-entfernungsgerat-16-cm-2fddd8`) | 28 | 22 | 13.33–28.67 | 67.90 | Black EU And Silver, White set EU, Black set AU, White EU And AU |
 | Quadratischer Bilderrahmen aus Glas, handgefertigt (`quadratischer-bilderrahmen-aus-glas-handgefert-614800`) | 28 | 28 | 0.65–1.99 | 18.90 | Walnut Color-Square 4inch, Walnut Color-Square 5inch, Walnut Color-Square 6inch, Walnut Color-Square 7inch |
@@ -298,6 +299,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Dekorblende für Mittelkonsole (`dekorblende-fur-mittelkonsole-178112`) | 5 | 5 | 18.14–22.31 | 41.90 | 1style, 2style, 3style, 4style |
 | Kleine Pilz-Wandlampe Retro-Design (`kleine-pilz-wandlampe-retro-design-428992`) | 5 | 5 | 35.19–35.19 | 72.90 | Dark wire-Wiring, Plug open wire-EU, Plug open wire-US, Plug open wire-UK |
 | Canvas Stiftetasche mit Reissverschluss (`canvas-stiftetasche-mit-reissverschluss-8631c4`) | 5 | 5 | 3.13–4.12 | 16.90 | Coffee cat, Sky blue, Pink, Gray |
+| Makeup Brush Set mit 14 Pinsel (`makeup-brush-set-mit-14-pinsel-656100`) | 5 | 5 | 4.39–4.39 | 16.90 | Coffee Brown, Rose Red, Black, Brown Tricolor Fur |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
@@ -357,6 +359,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtskugel mit Schneeflocke (`weihnachtskugel-mit-schneeflocke-645504`) | 4 | 4 | 2.28–2.28 | 16.90 | Old Man, Snowman, Christmas Tree, Elk |
 | Heisskompressen-Gerät zur Mitesser-Entfernung (`heisskompressen-gerat-zur-mitesser-entfernung-811840`) | 4 | 4 | 7.99–7.99 | 25.90 | White-Chinese Version, White-English version, Green-Chinese Version, Green-English version |
 | Feuchtigkeitsspendende Lotion – 2-teiliger Set (`feuchtigkeitsspendende-lotion-2-teiliger-set-478976`) | 4 | 4 | 5.47–11.91 | 35.90 | Moisturizing Water, Moisturizer, Water And Lotion Set, Facial Masks Set |
+| Personalisierte Holz Aufbewahrungs-Displaybox (`personalisierte-holz-aufbewahrungs-displaybox-635200`) | 4 | 4 | 2.09–2.76 | 16.90 | Starfish-As Shown In The Figure, Turtle-As Shown In The Figure, Turtle 2-As Shown In The Figure, Shell-As Shown In The Figure |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -410,6 +413,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nordic Modern Vertical Schlafzimmer Nachttischlampe (`nordic-modern-vertical-schlafzimmer-nachttisch-192768`) | 3 | 3 | 46.94–65.15 | 123.90 | Right angle table lamp, Cone table lamp, Exclamation mark table lamp |
 | LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`) | 3 | 3 | 16.7–20.1 | 39.90 | 100 Programmable, 300 Programmable, 500 Programmable |
 | Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`) | 3 | 0 | 2.23–2.23 | 16.90 | Snow, Xmas, Noel |
+| Farbenfrohes Canvas-Faltkörbchen für Nadelwerkzeug (`farbenfrohes-canvas-faltkorbchen-fur-nadelwerk-639800`) | 3 | 3 | 3.6–3.7 | 16.90 | Red, Green, Purple |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
@@ -478,3 +482,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sternenhimmel-Projektor · 29 cm (`sternenhimmel-projektor-29-cm-ef9320`) | 2 | 2 | 3.68–4.13 | 16.90 | Black-USB, New Talent does not rotate-USB |
 | Weihnachtsdeko Anhänger Donut-Glas (`weihnachtsdeko-anhanger-donut-glas-0f132b`) | 2 | 2 | 2.59–2.59 | 16.90 | Donuts, Wine bottle |
 | Leuchtende Weihnachtsstrümpfe – 47×30 cm (`leuchtende-weihnachtsstrumpfe-47-30-cm-976640`) | 2 | 2 | 2.02–2.02 | 16.90 | Santa Claus, Snowman |
+| Wok aus Gusseisen mit Antihaft-Beschichtung (`wok-aus-gusseisen-mit-antihaft-beschichtung-691584`) | 2 | 2 | 9.05–10.7 | 82.90 | Black-32cm-Pot only, Black-32cm-Pot with a glass cover |

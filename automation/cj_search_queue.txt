@@ -1139,10 +1139,10 @@
 #done search:table runner linen
 #done search:tabletop led lamp
 # 2026-12-08 queue_auffuellen.py: 10 neue Suchbegriffe (Frist zuerst, dann Priorität; Treffer gegen Bild/Kategorie prüfen — Relevanz-Tor des Importers entscheidet)
-search:plaid pleated mini skirt
-search:tartan wool scarf
-search:plaid flannel shirt jacket
-search:waist chain body jewelry
+#ohne-treffer 2026-12-08 search:plaid pleated mini skirt
+#done search:tartan wool scarf
+#ohne-treffer 2026-12-08 search:plaid flannel shirt jacket
+#ohne-treffer 2026-12-08 search:waist chain body jewelry
 search:hotel style pillow
 search:hotel style bedding set
 search:matching pajama set couples
