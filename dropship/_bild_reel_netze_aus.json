@@ -1,10 +1,12 @@
 {
- "zeit": "2026-12-07T20:39:53Z",
+ "zeit": "2026-12-08T05:45:14Z",
  "lernen_gelesen": true,
  "aus": [
-  "instagram"
+  "instagram",
+  "youtube"
  ],
  "gruende": {
+  "youtube": "Bild-Median 54 < 0.7 × Video-Median 147 (n 11/63)",
   "instagram": "Bild-Median 19.2 < 0.7 × Video-Median 45.6 (n 10/71)"
  },
  "regel": "Bild-Median < 0.7 × Video-Median je Kanal, je ≥ 10 Posts (social/_lernen.json quelle_je_kanal)"

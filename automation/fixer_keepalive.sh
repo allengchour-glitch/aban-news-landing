@@ -2150,6 +2150,27 @@ fi
       echo "$(date -u +%H:%M) $(grep '^BLOG-PREISE:' "$BPA" | tail -n 1)"
     fi
   fi
+  # 08.12.2026 TOTE EINTRÄGE IM BLOCK «Passend dazu im Shop» (automation/ratgeber_toter_eintrag_0812.py): der SEO-Autopilot frischt `<!-- lx-produkte -->` nur alle 30 Tage auf; ein gedrafteter Artikel
+  # liess den Link bis dahin ins Leere laufen (GEMESSEN 08.12.: 6 tote Produkte in 5 Artikeln, die Ampel «RATGEBER-LINKS» sah 2 davon erst am nächsten Abend). Täglich: jedes Produkt in den Blöcken am
+  # Ursprung prüfen, tote Einträge streichen (kein lebender Eintrag übrig → ganzer Block weg, wie der Autopilot selbst). Beweis (alter Text minus genau die Einträge), Sicherung, Rücklesen, Blog-Lock
+  # /tmp/lock_blog_preise.lock (das Werkzeug nimmt ihn selbst; Exit 75 = Lock 5 min belegt → Tor wieder offen). Fliesstext-Links fasst es NIE an. Rückweg: --zurueck.
+  RTE=/tmp/ratgeber_toter_eintrag.log
+  if [ -f "$REPO/automation/ratgeber_toter_eintrag_0812.py" ]; then
+    ALTER=$(( $(date +%s) - $(stat -c %Y "$RTE" 2>/dev/null || echo 0) ))
+    if [ "$ALTER" -gt 86400 ] || absturz_nachholen "$RTE"; then
+      touch "$RTE"
+      ( cd "$REPO" && setsid bash -c \
+          "exec >> \"$RTE\" 2>&1; echo \"START \$(date -u +%FT%TZ) (Aufseher)\"; \
+           SCHARF=1 lauf_mit_logstempel \"$RTE\" 1800 bash automation/shopify_schranke.sh python3 automation/ratgeber_toter_eintrag_0812.py" 9>&- & )
+    fi
+    if [ -s "$RTE" ] && tail -n 3 "$RTE" | grep -q "Traceback\\|RATGEBER-TOTER-EINTRAG: unklar"; then
+      echo "$(date -u +%H:%M) ⚠️ Ratgeber tote Block-Einträge: letzter Lauf unklar ($RTE)"
+    elif [ -s "$RTE" ]; then
+      Z=$(grep '^RATGEBER-TOTER-EINTRAG:' "$RTE" | tail -n 1)
+      if [ -n "$Z" ] && ! echo "$Z" | grep -q '^RATGEBER-TOTER-EINTRAG: nichts zu tun$'; then echo "$(date -u +%H:%M) $Z"; fi
+      echo "$Z" | grep -q 'Handarbeit' && echo "$(date -u +%H:%M) ⚠️ Ratgeber-Block: Artikel brauchen Handarbeit (python3 automation/ratgeber_toter_eintrag_0812.py zeigt sie)"
+    fi
+  fi
 # INTERNE-LINKS (05.10.2026, Semrush-Umsetzung 2): ls-verwandt-Blöcke in 149 Kollektionstexten — Ziele müssen kaufbar bleiben.
 # Wöchentlich (Montag, einmal über Stempel): prüfen, dann idempotent ergänzen (nur fehlende Blöcke neuer Kollektionen). Rückweg: --zurueck.
 ILW=/tmp/interne_links_$(date -u +%G-%V).stamp
