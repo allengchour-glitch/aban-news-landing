@@ -1,8 +1,8 @@
-# Google behalten — Stand 2026-12-07 20:54 UTC
+# Google behalten — Stand 2026-12-08 16:59 UTC
 
 Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», PR #3331). Skript `automation/google_behalten.py`, Quelle: ShopifyQL (120 Tage, nur Menschen) und `dropship/google_anlaesse.json`.
 
-**201 Produkte sollen das Tag tragen** (Google-Besuch 201, Anlass 0) · neu 4 · weg 0 · nicht getaggt wegen Hausregel/Status 30 · Rückkehr offen (nicht auf Google, im Manifest): 3 · geschrieben
+**201 Produkte sollen das Tag tragen** (Google-Besuch 201, Anlass 0) · neu 4 · weg 4 · nicht getaggt wegen Hausregel/Status 33 · Rückkehr offen (nicht auf Google, im Manifest): 7 · geschrieben
 
 ## Nicht getaggt (Hausregel oder Status)
 
@@ -26,6 +26,9 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 - `morgenstern-71-cm-fgabo73235`: nicht aktiv
 - `ozon-desinfektionsgerat-fur-den-haushalt-4b3520`: Hausregel: Tag «google-kanal-desinfektion»
 - `paul-hewitt-armband-r-23m-s0397548`: nicht aktiv
+- `personalisierbare-kopfhorer-a8ab40`: nicht aktiv
+- `personalisierte-quarzuhr-im-trend-design-febd59`: nicht aktiv
+- `personalisiertes-hundespielzeug-613700`: nicht aktiv
 - `pgm-golfschlager-holz-fur-damen-und-herren-604000`: nicht aktiv
 - `pilzsammel-taschen-set-421313`: nicht aktiv
 - `rizinusol-wickel-set-mit-bio-ol-323457`: nicht aktiv
@@ -44,6 +47,10 @@ Tag `google-behalten` für das Google-Schaufenster (Stufe «Nachfrage/Anlass», 
 ## Rückkehr offen (Handstart «aufnehmen» im Workflow «Google-Schaufenster»)
 
 - `automatischer-lockenstab-mit-infrarot-technolo-092096`
+- `einfache-rechteckige-armbanduhr-fur-herren-6ccbde`
 - `elastischer-sitzkissenbezug-fur-stuhle-und-sof-603500`
+- `elektrischer-make-up-pinselreiniger-550912`
+- `kabelloser-mini-entsafter-fur-fruchte-gemuse-545600`
 - `led-wasserwellen-projektionsleuchte-677504`
+- `unifarbener-hoodie-mit-doppelter-kapuze-636000`
 
