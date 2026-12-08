@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 01:05 UTC",
+ "stand": "08.12.2026 04:15 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -141,6 +141,44 @@
       }
      ],
      "danach": "Sitzung: misst am Sa 12.12. und Sa 19.12. die Microsoft-Kampagne (Einblendungen, Klicks, Warenkörbe) und liest den Kontostatus auf neue Meldungen."
+    },
+    {
+     "id": "filter_reihenfolge",
+     "titel": "Elektronik-Filter: Reihenfolge ordnen",
+     "dauer": "2 Min.",
+     "art": "klick",
+     "warum": "Die Filter laufen schon auf allen 94 Elektronik-Seiten. «Kategorie» trennt viel (Smartwatches 738, Netzteile 684, Kopfhörer 127), «Produkttyp» fast nichts. In dieser Reihenfolge findet man schneller. Nichts geht kaputt, wenn du es lässt; Search & Discovery lässt sich nicht per Schnittstelle einstellen.",
+     "schritte": [
+      "Shopify-Admin → Apps → «Search & Discovery» → «Filter» (Direktlink in der Zeile unten).",
+      "Die Zeilen am Griff links in diese Reihenfolge ziehen: 1 Kategorie, 2 Preis, 3 Farbe, 4 Grösse, 5 Produkttyp, 6 Verfügbarkeit. Darunter unverändert «Art der Rock-/Kleidlänge» und «Ärmellängentyp».",
+      "Nichts umbenennen und nichts löschen (die französischen Namen hängen am deutschen Wortlaut). Oben rechts «Speichern»."
+     ],
+     "einfuege": [
+      {
+       "label": "Direktlink zur App",
+       "text": "https://admin.shopify.com/store/au3j0y-hq/apps/search-and-discovery"
+      }
+     ],
+     "danach": "Sitzung: python3 tools/elektronik_filter_wache.py --messen — die Zeile «Reihenfolge … Empfehlung 08.12.2026 … ERFÜLLT» muss erscheinen."
+    },
+    {
+     "id": "farbfeld_support",
+     "titel": "Shopify-Support: Farbfilter für Uhren freischalten",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "Der Farbfilter kennt rund 2'300 Uhren und Smartwatches nicht (auf den Smartwatch-Seiten nur etwa jede fünfte), weil Shopifys Kategorieliste für das Farbfeld veraltet ist. Weder die Sitzung (ACCESS_DENIED) noch du im Admin kannst sie ändern, nur Shopify. Ob und wann Shopify antwortet, ist offen.",
+     "schritte": [
+      "Shopify-Admin → oben rechts das Hilfe-Symbol (?) → «Support kontaktieren» (Chat).",
+      "Den englischen Text unten einfügen und senden.",
+      "Die Antwort von Shopify der Sitzung weitergeben."
+     ],
+     "einfuege": [
+      {
+       "label": "Text für den Shopify-Support",
+       "text": "Hello, our store au3j0y-hq.myshopify.com uses the standard category metafield Color (namespace shopify, key color-pattern, owner type product). Its category list (constraints) does not contain the product categories Watches (aa-6-11) and Smart Watches (aa-6-12), although the current Shopify Standard Product Taxonomy lists the attribute Color for both. Setting the metafield on products in these categories fails with 'Owner subtype does not match the metafield definition's constraints', so about 2,300 products never appear in the storefront Color filter. Updating the constraints through the Admin API is denied for this definition (ACCESS_DENIED). Please refresh the category list of this definition to match the current taxonomy, at least for aa-6-11 and aa-6-12. Thank you."
+      }
+     ],
+     "danach": "Sitzung: nach dem nächsten Tageslauf von farbmuster_filter steht in /tmp/farbmuster_filter.log bei «Kategorien in der Feld-Bedingung» eine Zahl über 10'927; dann füllt der Lauf die Farbfelder selbst, und die Farb-Anzahl auf /collections/smartwatches-wearables wird nachgemessen."
     }
    ]
   },

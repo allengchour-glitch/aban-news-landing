@@ -1,0 +1,38 @@
+{
+ "zeit": "2026-12-08T04:05:16.975184+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 2,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16769093501319",
+   "handle": "personalisierbare-quarz-uhr-mit-gravur-auswahl-330176",
+   "titel": "Personalisierbare Quarz-Uhr mit Gravur – Auswahl aus 10 Holzarten",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "dropship",
+    "elektronik",
+    "gadget",
+    "kategorie-uhr",
+    "neuheit",
+    "tech"
+   ],
+   "grund": "personalisiert+gravur"
+  },
+  {
+   "id": "gid://shopify/Product/16769381958023",
+   "handle": "ring-aus-925er-silber-mit-herz-gravur-c48ecb",
+   "titel": "Ring aus 925er Silber mit Herz-Gravur",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "cj-real",
+    "damen",
+    "dropship",
+    "geschenk",
+    "neuheit",
+    "schmuck"
+   ],
+   "grund": "gravur"
+  }
+ ]
+}

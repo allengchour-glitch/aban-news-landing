@@ -1990,6 +1990,42 @@ fi
       fi
     fi
   fi
+  # ── Personalisierungsware ohne Eingabefeld (E2, Betreiber 07.12.2026 «entscheide alles selber», Option A) + die drei gesperrten «Selbst gestalten»-Produkte (E4) — Wächter für NEUWARE.
+  #    BEFUND 08.12.: der DIY-Filter der Importer fängt «Personalisierte …» / «… mit Gravur» mit CJ-Typ ORDINARY nicht; nach dem Voll-Lauf (206 + 3 Produkte, 07.12. 23:27) kamen binnen Stunden
+  #    wieder drei neue (Quarz-Uhr mit Gravur, Silberring mit Herz-Gravur …). Der Nachlauf liest alle aktiven Produkte (≈ 200 s) und nimmt NEUE Treffer als DRAFT mit Tag
+  #    personalisierung-ohne-upload-0312 (nie löschen, Deckel 40 je Lauf, Editor/POD-Schutz, Sicherung dropship/e2-personalisierung-0712/sicherung/, Rücklesen per nodes(ids:)); Rückweg
+  #    SCHARF=1 python3 automation/personalisierung_alle_0712.py --zurueck. Takt 20 h (Log-Alter), touch VOR dem Lauf. Dazu ein reiner Lese-Lauf von gesperrt_entwurf_0712.py --pruefen
+  #    (Exit 1: eines der drei gesperrten Selbst-gestalten-Produkte ist wieder aktiv oder ohne Weiterleitung). Fehler und fehlende Schlusszeile kommen als ⚠️-Zeile, nie still.
+  PEL=/tmp/personalisierung_nachlauf.log
+  if ! fehlt "$REPO/automation/personalisierung_alle_0712.py"; then
+    PEALTER=$(( $(date +%s) - $(stat -c %Y "$PEL" 2>/dev/null || echo 0) ))
+    if [ "$PEALTER" -gt 72000 ]; then
+      touch "$PEL"   # VOR dem Lauf: kein Doppelstart, auch wenn der Lauf lange dauert oder der Container neu startet
+      PEN=$(wc -l < "$PEL" 2>/dev/null || echo 0)
+      ( cd "$REPO" && SCHARF=1 timeout 900 python3 automation/personalisierung_alle_0712.py --nachlauf >> "$PEL" 2>&1 )
+      PERC=$?
+      PEA=$(tail -n +$((PEN + 1)) "$PEL" 2>/dev/null)
+      if [ "$PERC" -eq 0 ]; then
+        PEK=$(printf '%s\n' "$PEA" | grep -a -E '^(PERSONALISIERUNG-ALLE: Nachlauf|Nachlauf: )' | tail -n 1 | cut -c1-200)
+        echo "PERSONALISIERUNG-NACHLAUF ✓: ${PEK:-Lauf ohne Schlusszeile, Exit 0}"
+      else
+        PEG=$(printf '%s\n' "$PEA" | grep -a -E '⛔|⚠️|RÜCKLESEN' | tail -n 1 | cut -c1-240)
+        [ -n "$PEG" ] || PEG=$(printf '%s\n' "$PEA" | grep -a -v '^[[:space:]]*$' | tail -n 1 | cut -c1-240)
+        [ "$PERC" -eq 124 ] && PEG="Zeitüberschreitung nach 900 s"
+        echo "⚠️ PERSONALISIERUNG-NACHLAUF: Exit $PERC — $PEG (Log $PEL)"
+      fi
+      if ! fehlt "$REPO/automation/gesperrt_entwurf_0712.py"; then
+        GEO=$( cd "$REPO" && timeout 120 python3 automation/gesperrt_entwurf_0712.py --pruefen 2>&1 )
+        GERC=$?
+        GEZ=$(printf '%s\n' "$GEO" | grep -a '^GESPERRT-ENTWURF: ' | tail -n 1)
+        if [ "$GERC" -ne 0 ] || [ -z "$GEZ" ]; then
+          echo "⚠️ GESPERRT-ENTWURF: Exit $GERC${GEZ:+ — $GEZ}"
+        else
+          echo "$GEZ"
+        fi
+      fi
+    fi
+  fi
   # ── Jury-Kontingent (05.10.2026, neu, z. B. direkt nach der REEL-KADENZ-Zeile): sagt in jedem Tick, ob alle Bild-Jurys leer sind
   #    (Gemini 402, OpenAI leer, Groq-Bildmodell qwen/qwen3.8-27b auf jedem Schlüssel gemerkt) und ob der Rückfall auf frühere ok-Urteile trägt.
   #    Kein Aufruf eines Modells, nur Marken + Jury-Cache; Prüferbefund Plan 23: «kein Urteil» blockierte IG/FB-Reels 16 Ticks lang unsichtbar.
