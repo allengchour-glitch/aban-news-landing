@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 09:16 UTC",
+ "stand": "08.12.2026 09:21 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -63,8 +63,8 @@
      "art": "klick",
      "warum": "**Die Frist ist heute abgelaufen.** Der Kunde hat auf meine Nachfrage vom 01.12. nicht geantwortet (Gmail und Zoho geprüft, 08.12. 08:40 UTC), und die Sendung (Lettische Post, versandt 03.11.) zeigt seit über fünf Wochen keine einzige Meldung. Du hattest entschieden: melden nur, wenn sich der Kunde nicht meldet. Dem Kunden sage ich nichts zu, bis Printful geantwortet hat.",
      "schritte": [
-      "Printful-Dashboard öffnen → Orders → Bestellung **183834327**.",
-      "Dort «Hilfe» bzw. «Paket nicht angekommen» wählen (oder den Support-Chat öffnen) und den Text unten einfügen. Der Betreff steht in der ersten Zeile.",
+      "Printful-App öffnen → Orders → die Bestellung **PF183834327** (31. Oktober 2026, $19.71) antippen. (Am Computer: Dashboard → Orders → dieselbe Bestellung.)",
+      "In der Bestellung **«Report a problem»** antippen (Dashboard: Schaltfläche «Report problem»), den Grund «Paket nicht angekommen» bzw. den ähnlichsten wählen und den Text unten einfügen. Geht das nicht: in der App Profil-Symbol → «Chat support» und den Text dort einfügen.",
       "Absenden. Mehr ist nicht zu tun."
      ],
      "einfuege": [
