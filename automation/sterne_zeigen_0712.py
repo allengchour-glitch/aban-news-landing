@@ -8,7 +8,9 @@ WO UND WIE SIE AUSGEBLENDET WURDEN (gemessen 07.12.2026, nur lesend):
     importierten 1–3★ aus. Ihr Ledger `dropship/judgeme_hidden_lowstar.txt` (2'889 IDs) liegt VERBATIM unter dropship/sterne-0712/sicherung/judgeme_hidden_lowstar.txt.
   · Messung heute: 3'196 Bewertungen mit 1–3★ (1'473/488/1'235), 2'895 ausgeblendet (curated spam), 301 sichtbar. Die 2'889 Ledger-IDs sind alle noch ausgeblendet: 2'865 CJ-Importe
     (source web, Absender `cj-import+…@luxestyle.ch`, alle Namen maskiert, IDs 1315877312…1360518744 < Stopp-Grenze 1374773944, angelegt 31.08.–01.10.) + 24 AliExpress-Importe (source aliexpress).
-  · Keine Theme- und keine Judge.me-Widget-Einstellung blendet 1–3★ aus (Theme-Scan: nichts; die Zeile «vermutlich Judge.me-Einstellung» in JUDGEME-DOPPEL-BEWERTUNGEN-2026-10-14.md ist damit widerlegt).
+  · Keine Theme- und keine Judge.me-Einstellung blendet 1–3★ aus: Theme-Scan (318 Dateien + 242 Assets/Config/Locales) findet keinen Filter nach Sternen; eine echte Kundenbewertung mit 1★ (23.10., Quelle
+    new-rre-flow) ist veröffentlicht, Judge.me veröffentlicht 1–3★ also von selbst; nach dem Zeigen erscheinen sie im Widget (Live-Screenshot 07.12.). Die Zeile «vermutlich Judge.me-Einstellung» in
+    JUDGEME-DOPPEL-BEWERTUNGEN-2026-10-14.md ist damit widerlegt (dort korrigiert).
 
 WAS ES TUT: genau das Rückgängig — `PUT {"curated":"ok"}` je ID (Rückweg `--zurueck`: `curated=spam` für genau die IDs dieses Skripts), NIE löschen. Es bleiben AUSGEBLENDET (Gründe, sternunabhängig):
   · aliexpress  — Quelle `aliexpress` (übernommene Fremdbewertung zu anderer Ware, seit 19.10. harte Regel von judgeme_fake_wache.py): 24 der 2'889
@@ -16,8 +18,17 @@ WAS ES TUT: genau das Rückgängig — `PUT {"curated":"ok"}` je ID (Rückweg `-
                   ausblenden würde, wird gar nicht erst gezeigt
   · plattform   — der Text nennt CJ, AliExpress, Amazon, Temu …: Lieferanten-Leck bzw. Werbung für die Konkurrenz auf unserer Produktseite («kaufe lieber bei Amazon»)
   · beschuldigung — der Text beschimpft oder beschuldigt Verkäufer/Firma (Betrüger, Betrug, Abzocke, Lügner, Scheiss…): Beschwerden über Dritte, keine Produktbewertungen; Rufschaden für den Shop
-  Alle vier Regeln gelten unabhängig von den Sternen; `ALLE=1` zeigt auch `kopie`/`plattform`/`beschuldigung` (aliexpress und echte Kundenbewertungen NIE). Die Liste der bewusst Ausgeblendeten:
-  dropship/sterne-0712/bleibt_ausgeblendet.tsv. Echte Kundenbewertungen (kein Importer-Absender) werden nie angefasst.
+  · bild        — ein Foto der Bewertung zeigt Personendaten Dritter (Versandetikett mit Name, Telefon, Adresse; Bestell-/Chat-Screenshot) oder Marktplatz-Oberflächen: Liste bild_ausnahmen.tsv (nur IDs +
+                  Grund, gepflegt aus OCR + Sichtprüfung der 879 Bilder; NIE die Texte). Gilt auch mit ALLE=1. Bereits gezeigte Treffer werden vom Skript wieder ausgeblendet («Rückzug»).
+  Die ersten vier Regeln gelten unabhängig von den Sternen; `ALLE=1` zeigt auch `kopie`/`plattform`/`beschuldigung` (aliexpress und echte Kundenbewertungen NIE). Die Liste der bewusst Ausgeblendeten:
+  dropship/sterne-0712/bleibt_ausgeblendet.tsv (Regel-Liste) und dropship/sterne-0712/bewusst_ausgeblendet.txt (von Hand: eine ID je Zeile + Grund — für alles, was jemand später im Judge.me-Admin
+  absichtlich ausblendet; `--pruefen` meldet diese IDs dann nicht als «erneut ausgeblendet»). Echte Kundenbewertungen (kein Importer-Absender) werden nie angefasst.
+
+GEMESSEN BEIM ZEIGEN (07.12.2026, nach den ersten ~1'100 von 2'740): Der erste Lauf zeigte Bewertungen, deren FOTO ein Versandetikett mit Name, Telefon und Adresse einer Dritten Person trug (Belgien,
+  Spanien). Sofort angehalten, die Bewertung wieder ausgeblendet und alle 879 Bilder der 495 Bewertungen mit Foto per OCR (tesseract, 1 Thread je Prozess: OMP_THREAD_LIMIT=1, sonst 25 s je Bild) UND Sichtprüfung
+  am Kontaktbogen geprüft: 24 Bewertungen mit Etikett/Dokument (6, davon 4 mit Name + Anschrift/Telefon) oder Marktplatz-/Chat-/Tracking-Screenshot (18) → bild_ausnahmen.tsv. Text-Prüfung (Adressen, Telefon,
+  Mail, Links, IBAN) der Bewertungstexte: 0 Treffer. LEHRE: Bewertungsfotos importierter Bewertungen sind Träger von Personendaten Dritter; vor dem Zeigen einer Charge die FOTOS prüfen, nicht nur die Texte.
+  Dieselbe Klasse steckt vermutlich in den schon sichtbaren 4–5★ mit Foto (nicht gemessen) → Werkzeug automation/bewertungsbilder_scan_0712.py.
 
 SCHUTZ: Trockenlauf ist der Standard; jede ID wird aus einer FRISCHEN Gesamtlesung (alle 1–3★) entschieden, nicht aus der alten Liste (muss noch `curated=spam`, veröffentlicht=false, Importer-Absender sein);
 Sicherung des Vorher-Zustands (ohne Texte und Adressen) in dropship/sterne-0712/sicherung/vorher_ausgeblendet.tsv VOR dem ersten Schreiben; Kanarienvogel: die ERSTE Freigabe wird zurückgelesen, ist sie nicht
@@ -52,6 +63,8 @@ URSPRUNG = os.path.join(DIR, "sicherung", "judgeme_hidden_lowstar.txt")
 VORHER = os.path.join(DIR, "sicherung", "vorher_ausgeblendet.tsv")
 LEDGER = os.path.join(DIR, "sichtbar_gemacht.tsv")
 BLEIBT = os.path.join(DIR, "bleibt_ausgeblendet.tsv")
+BILD_DATEI = os.path.join(DIR, "bild_ausnahmen.tsv")           # IDs (+ Grund) von Bewertungen, deren FOTO Personendaten oder Marktplatz-Screenshots zeigt; nur IDs, nie Texte
+MANUELL = os.path.join(DIR, "bewusst_ausgeblendet.txt")      # von Hand: eine ID je Zeile, Rest der Zeile = Grund (z. B. nach einem Ausblenden im Judge.me-Admin); --pruefen meldet sie nicht
 DOPPEL_LEDGER = os.path.join(REPO, "dropship", "_judgeme_doppel.tsv")
 STOPP_ID = 1374773944            # dropship/_bewertungen_stopp.txt: Importer-Bewertungen darüber sind NACH-STOPP (nie anfassen, andere Regel)
 SHOP = "au3j0y-hq.myshopify.com"
@@ -78,7 +91,7 @@ def beschuldigt(text):
     return False
 
 
-def grund_bleibt(r, kopien, alle=False):
+def grund_bleibt(r, kopien, alle=False, bild=frozenset()):
     """→ None (zeigen) oder Kurzgrund, warum die ausgeblendete Bewertung AUSGEBLENDET BLEIBT."""
     if (r.get("source") or "").lower() == "aliexpress":
         return "aliexpress"
@@ -86,6 +99,8 @@ def grund_bleibt(r, kopien, alle=False):
         return "kein-import"              # echte Kundenbewertung: nie anfassen
     if int(r["id"]) > STOPP_ID:
         return "nach-stopp"               # eigene Regel (judgeme_fake_wache.py / judgeme_nach_stopp_ausblenden.py)
+    if r["id"] in bild:
+        return "bild"                     # Foto mit Personendaten (Versandetikett: Name, Telefon, Adresse) oder Marktplatz-/Chat-Screenshot: auch mit ALLE=1 NIE zeigen
     if alle:
         return None
     if r["id"] in kopien:
@@ -98,19 +113,23 @@ def grund_bleibt(r, kopien, alle=False):
     return None
 
 
-def plan(entries, ursprung, kopien, alle=False):
-    """Reine Funktion. → {'zeigen': [ids], 'bleibt': {id: grund}, 'schon': [ids], 'fehlt': [ids], 'anders': {id: curated}}"""
-    erg = {"zeigen": [], "bleibt": {}, "schon": [], "fehlt": [], "anders": {}}
+def plan(entries, ursprung, kopien, alle=False, bild=frozenset()):
+    """Reine Funktion. → {'zeigen': [ids], 'bleibt': {id: grund}, 'schon': [ids], 'fehlt': [ids], 'anders': {id: curated}, 'rueckzug': [ids]}
+    rueckzug = Ledger-IDs, die schon sichtbar sind, aber wegen ihres Fotos (bild) wieder ausgeblendet werden müssen."""
+    erg = {"zeigen": [], "bleibt": {}, "schon": [], "fehlt": [], "anders": {}, "rueckzug": []}
     for i in sorted(ursprung):
         r = entries.get(i)
         if r is None:
             erg["fehlt"].append(i)
         elif r.get("published") and r.get("curated") in (None, "ok"):
-            erg["schon"].append(i)
+            if i in bild and (r.get("import") and r.get("source") != "aliexpress"):
+                erg["rueckzug"].append(i)
+            else:
+                erg["schon"].append(i)
         elif r.get("curated") != "spam":
             erg["anders"][i] = r.get("curated")
         else:
-            g = grund_bleibt(r, kopien, alle)
+            g = grund_bleibt(r, kopien, alle, bild)
             if g:
                 erg["bleibt"][i] = g
             else:
@@ -225,6 +244,19 @@ def gezeigte_ids(pfad=LEDGER):
     return ids
 
 
+def lade_bild_ausnahmen(pfad=None):
+    """IDs der Bewertungen mit problematischem Foto (Datei BILD_DATEI: id<TAB>Grund). → {id: Grund}"""
+    ids = {}
+    try:
+        for z in open(pfad or BILD_DATEI, encoding="utf-8"):
+            f = z.rstrip("\n").split("\t")
+            if f and f[0].strip().isdigit():
+                ids[int(f[0])] = f[1].strip() if len(f) > 1 else "bild"
+    except OSError:
+        pass
+    return ids
+
+
 def lade_ursprung():
     ids = set()
     for z in open(URSPRUNG, encoding="utf-8"):
@@ -247,15 +279,18 @@ def doppel_ausgeblendet():
     return ids
 
 
-def bleibt_ids():
+def bleibt_ids(pfade=None):
+    """IDs, die bewusst ausgeblendet bleiben: die Regel-Liste dieses Skripts (TSV) + die von Hand gepflegte Liste (eine ID je Zeile, Rest = Grund)."""
     ids = {}
-    try:
-        for z in open(BLEIBT, encoding="utf-8"):
-            f = z.rstrip("\n").split("\t")
-            if f and f[0].isdigit():
-                ids[int(f[0])] = f[1] if len(f) > 1 else ""
-    except OSError:
-        pass
+    for pfad in (pfade or (BLEIBT, MANUELL)):
+        try:
+            for z in open(pfad, encoding="utf-8"):
+                z = z.rstrip("\n")
+                f = z.split("\t") if "\t" in z else z.strip().split(None, 1)       # TSV: Spalte 2 = Grund; Handliste: Rest der Zeile = Grund
+                if f and f[0].strip().isdigit():
+                    ids[int(f[0])] = f[1].strip() if len(f) > 1 else ""
+        except OSError:
+            pass
     return ids
 
 
@@ -264,7 +299,7 @@ def zusammenfassung(p, entries):
     sterne = collections.Counter(entries[i]["rating"] for i in p["zeigen"])
     prod = len({entries[i]["pext"] for i in p["zeigen"]})
     return (f"zeigen {len(p['zeigen'])} (Sterne {dict(sorted(sterne.items()))}, {prod} Produkte) · bleiben ausgeblendet {len(p['bleibt'])} {dict(z)} · "
-            f"schon sichtbar {len(p['schon'])} · anders {len(p['anders'])} · nicht gefunden {len(p['fehlt'])}")
+            f"schon sichtbar {len(p['schon'])} · wieder auszublenden (Foto) {len(p['rueckzug'])} · anders {len(p['anders'])} · nicht gefunden {len(p['fehlt'])}")
 
 
 def lauf(scharf, alle, maximum):
@@ -281,7 +316,8 @@ def lauf(scharf, alle, maximum):
     kandidaten = {i for i in ursprung if i in entries and entries[i]["import"] and entries[i]["source"] != "aliexpress" and not entries[i]["published"] and entries[i].get("curated") == "spam"}
     frei = w.lade_freigabe()
     kopien = set() if alle else kopien_unter(entries, kandidaten, lambda pext: __import__("judgeme_nachlese_0312").lese_produkt(env, int(pext)), frei)
-    p = plan(entries, ursprung, kopien, alle)
+    bild = lade_bild_ausnahmen()
+    p = plan(entries, ursprung, kopien, alle, bild)
     print(f"1–3★ gelesen: {len(entries)} (ausgeblendet {sum(1 for r in entries.values() if not r['published'])}) · Ledger der anderen Sitzung: {len(ursprung)} IDs")
     print(zusammenfassung(p, entries))
     if p["anders"]:
@@ -299,8 +335,13 @@ def lauf(scharf, alle, maximum):
                     f.write(f"{i}\t{r['rating']}\t{r['pext']}\t{str(r['t'])[:19]}\t{int(bool(r['published']))}\t{r.get('curated')}\t{r['source']}\t{int(r['hat_bild'])}\n")
     with open(BLEIBT, "w", encoding="utf-8") as f:
         f.write("# Bewusst AUSGEBLENDET gebliebene Bewertungen der Ledger-IDs (sternunabhängige Regeln, siehe sterne_zeigen_0712.py). Spalten: id\tGrund\tSterne\tProdukt\n")
-        for i, g in sorted(p["bleibt"].items()):
+        for i, g in sorted({**p["bleibt"], **{j: "bild" for j in p["rueckzug"]}}.items()):
             f.write(f"{i}\t{g}\t{entries[i]['rating']}\t{entries[i]['pext']}\n")
+    for rid in p["rueckzug"]:                                          # zuerst: was wegen des Fotos nie hätte sichtbar sein dürfen, wieder ausblenden
+        res = put(env, rid, "spam")
+        ledger(rid, zeit(), "verstecken", "put-ok" if res == "ok" else res)
+        print(f"Rückzug {rid} (Foto): {res}", flush=True)
+        time.sleep(PAUSE_PUT)
     ziel = p["zeigen"][:maximum] if maximum else p["zeigen"]
     zaehl = {"ok": 0, "fehler": 0}
     folge = 0
@@ -398,7 +439,7 @@ def pruefen():
     if not gezeigt:
         print("STERNE-ZEIGEN: noch nicht ausgeführt (Ledger leer) — SCHARF=1 python3 automation/sterne_zeigen_0712.py")
         return 0
-    bleibt = bleibt_ids()
+    bleibt = {**bleibt_ids(), **lade_bild_ausnahmen()}
     doppel = doppel_ausgeblendet()
     versteckt = [i for i in gezeigt if i in nach and not nach[i]["published"] and i not in doppel and i not in bleibt]
     weg = [i for i in gezeigt if i not in nach]
@@ -471,6 +512,8 @@ def selbsttest():
     gleich("ID über der Stopp-Grenze → nach-stopp (auch mit ALLE=1)", grund_bleibt(r(STOPP_ID + 1), set(), alle=True), "nach-stopp")
     gleich("Kopie bleibt aus", grund_bleibt(r(5), {5}), "kopie")
     gleich("ALLE=1 zeigt auch Kopie/Plattform/Beschuldigung", [grund_bleibt(r(5), {5}, alle=True), grund_bleibt(r(6, "Betrüger bei CJ"), set(), alle=True)], [None, None])
+    gleich("Foto-Ausnahme bleibt IMMER aus (auch mit ALLE=1)", [grund_bleibt(r(9), set(), bild={9}), grund_bleibt(r(9), set(), alle=True, bild={9})], ["bild", "bild"])
+    gleich("Foto-Ausnahme: andere IDs unberührt", grund_bleibt(r(10), set(), bild={9}), None)
     gleich("Rang: aliexpress vor plattform", grund_bleibt(r(1, "bei AliExpress", source="aliexpress"), set()), "aliexpress")
     # Plan
     ent = {1: r(1), 2: r(2, "Betrug!"), 3: r(3, source="aliexpress"), 4: r(4, pub=True, cur="ok"), 5: r(5, cur="not-yet"), 6: r(6, imp=False), 8: r(8)}
@@ -479,6 +522,11 @@ def selbsttest():
     gleich("Plan: bleibt", p["bleibt"], {2: "beschuldigung", 3: "aliexpress", 6: "kein-import", 8: "kopie"})
     gleich("Plan: schon sichtbar / anders / fehlt", (p["schon"], p["anders"], p["fehlt"]), ([4], {5: "not-yet"}, [7]))
     gleich("Plan ALLE=1: nur Kopie/Beschuldigung werden frei", plan(ent, {1, 2, 3, 6, 8}, {8}, alle=True)["zeigen"], [1, 2, 8])
+    # Foto-Rückzug: eine schon sichtbare Ledger-ID mit Foto-Ausnahme muss wieder aus; ohne Ausnahme bleibt sie «schon sichtbar»; eine echte Kundenbewertung wird nie zurückgezogen
+    ent3 = {1: r(1, pub=True, cur="ok"), 2: r(2, pub=True, cur="ok"), 3: r(3), 4: r(4, pub=True, cur="ok", imp=False)}
+    p3 = plan(ent3, {1, 2, 3, 4}, set(), bild={1, 3, 4})
+    gleich("Rückzug: sichtbare Foto-Ausnahme (Importer) wird zurückgezogen, echte Kundin nie", p3["rueckzug"], [1])
+    gleich("Rückzug: übrige", (p3["schon"], p3["bleibt"], p3["zeigen"]), ([2, 4], {3: "bild"}, []))
     # Kopien-Erkennung (dieselbe Regel wie der Wächter): zwei Läufe mit gleichem Text und gleichen Sternen → der spätere ist Kopie
     lauf1 = [r(10, "Das Gehäuse ist viel zu klein, passt nicht.", 1, t="2026-09-24T10:00:00+00:00", pext=9), r(11, "Der Akku hält nur eine Stunde durch.", 2, t="2026-09-24T10:00:01+00:00", pext=9)]
     lauf2 = [r(20, "Das Gehäuse ist viel zu klein, es passt nicht.", 1, t="2026-09-25T10:00:00+00:00", pext=9), r(21, "Der Akku hält nur eine Stunde lang.", 2, t="2026-09-25T10:00:01+00:00", pext=9)]
@@ -494,6 +542,16 @@ def selbsttest():
     erg = gezeigte_ids(f.name)
     os.unlink(f.name)
     gleich("Ledger-Parser: gezeigte IDs", erg, [11, 13])
+    with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f1, tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f2:
+        f1.write("# Kopf\n21\tplattform\t1\t99\n22\tkopie\t2\t99\n")
+        f2.write("# von Hand\n23 im Admin ausgeblendet\n24\n")
+    gleich("Listen: Regel-TSV + Handliste", bleibt_ids((f1.name, f2.name)), {21: "plattform", 22: "kopie", 23: "im Admin ausgeblendet", 24: ""})
+    os.unlink(f1.name)
+    os.unlink(f2.name)
+    with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as fb:
+        fb.write("# Kopf\n31\tbild:etikett\n32\n abc\t x\n")
+    gleich("Foto-Liste: id<TAB>Grund, Kopf und Müll ignoriert", lade_bild_ausnahmen(fb.name), {31: "bild:etikett", 32: "bild"})
+    os.unlink(fb.name)
     # Ursprung (Sicherung der anderen Sitzung) liegt im Repo
     if os.path.exists(URSPRUNG):
         u = lade_ursprung()
