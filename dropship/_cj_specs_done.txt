@@ -6450,3 +6450,6 @@ smartwatch-mit-herz-und-korpertemperaturmessun-611600	gesetzt-3
 smartwatch-mit-bluetooth-telefonie-amoled-disp-604800	nicht-aktiv
 herren-quarzuhr-mit-holzarmband-362b07	gesetzt-6
 herren-automatikuhr-mit-romischen-ziffern-183679	gesetzt-7
+wasserdichte-multifunktions-herrenuhr-45102b	gesetzt-7
+wish-sportuhr-fur-herren-wasserdicht-d295f5	gesetzt-8
+quarz-paaruhr-mit-kalender-und-leuchtzeigern-692885	gesetzt-12
