@@ -18142,3 +18142,15 @@ universelle-auto-vordersitzbezuge-607400	2607300754361608000	16	31.17	ok	landese
 leuchtendes-sportarmband-632900	2607281209071635500	7	5.92	ok	landeseite
 intelligenter-roboterhund-8-rad-stunt-auto-614800	2411100313181615000	7	20.56	ok	landeseite
 sos-armband-fur-senioren-mit-standortfunktion-617600	2606070706381618400	7	7.86	ok	landeseite
+atmungsaktives-3d-sitzkissen-mit-wabennetz-600600	2605121009401601200	16	11.64	ok	landeseite
+roboter-hund-mit-licht-musik-ferngesteuert-620500	2411091408121620700	7	17.69	ok	landeseite
+kuhlendes-sitzkissen-fur-den-sommer-605200	2605091031061605700	7	13.21	ok	landeseite
+full-hd-heimprojektor-mit-screen-casting-626900	2607231055391629300	7	17.36	ok	landeseite
+tanzender-kaktus-mit-tier-design-627600	2410120738471627700	7	9.55	ok	landeseite
+rc-stunt-panzer-mit-wasserbomben-funktion-627600	2409220151011627800	7	16.89	ok	landeseite
+outdoor-sandalen-fur-herren-mit-klettverschlus-618400	2607290900301612900	16	15.43	ok	landeseite
+rc-mechanischer-hund-katze-2-in-1-bausatz-628600	2409130332191628800	7	9.01	ok	landeseite
+outdoor-casual-sports-strandschuhe-fur-herren-628500	2607241123211629100	16	12.23	ok	landeseite
+weisse-sneaker-630300	2607291001291631100	16	16.89	ok	landeseite
+smartwatch-fur-sport-alltag-637300	2607290440121638000	7	6.64	ok	landeseite
+ford-f-150-mittelkonsolen-armlehnenmatte-637600	2604260745481638200	16	11.88	ok	landeseite
