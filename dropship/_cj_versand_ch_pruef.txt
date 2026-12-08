@@ -18809,3 +18809,8 @@ magnetisches-usb-c-auf-magsafe-3-ladekabel-613200	2510060730231613400	7	6.01	ok	
 schlusseletui-aus-sandelholz-e7d2b3	3F92955D-3564-4C46-A21D-DAA740C6AAD0	16	5.89	ok	landeseite
 herren-leder-sandalen-mit-weicher-sohle-610400	2505150927121611800	16	14.75	ok	landeseite
 lii-s12-universal-ladegerat-mit-12-schachten-629700	2509240255501620400	16	18.66	ok	landeseite
+herren-sandalen-aus-rindsleder-623300	2504270730481623600	16	11.80	ok	landeseite
+kohlefaser-schutzhulle-fur-autoschlussel-298e5c	28D276DE-70A5-4533-AEB2-7BF3CA0FE993	16	6.96	ok	landeseite
+660w-gallium-nitride-multiport-ladegerat-614700	2509151113221614900	16	10.55	ok	landeseite
+leder-etui-fur-autoschlussel-40ab22	4F628F05-DE76-4B2F-BDBD-BE34AF166962	16	5.85	ok	landeseite
+faltbares-3-in-1-wireless-ladegerat-602300	2509120342351602500	7	8.46	ok	landeseite

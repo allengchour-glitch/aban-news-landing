@@ -1,4 +1,4 @@
-# Netzstecker je Variante — Stand 2026-12-07
+# Netzstecker je Variante — Stand 2026-12-08
 
 Waechter `automation/cj_stecker_pruefen.py --varianten` (taeglich im Aufseher). Klasse: aktive Produkte mit ≥ 2 Varianten, von denen mindestens eine einen fremden Stecker (US/UK/AU/CN/JP …) traegt.
 
