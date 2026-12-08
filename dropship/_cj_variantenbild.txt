@@ -10585,3 +10585,5 @@ gid://shopify/Product/15490098594177	zugeordnet	16	Stiletto-Sandalen mit spitzer
 gid://shopify/Product/15490098659713	zugeordnet	18	Faltbare High Heels aus Schafsleder
 gid://shopify/Product/15490129985921	zugeordnet	24	Casual Hemdenjacke
 gid://shopify/Product/15490130149761	zugeordnet	72	Herren Kurzarmhemd mit Print
+gid://shopify/Product/15490130313601	zugeordnet	10	Leinen T-Shirt · Herren
+gid://shopify/Product/15490130542977	zugeordnet	35	Kariertes Langarmhemd im Loose Fit
