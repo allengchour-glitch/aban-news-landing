@@ -1,32 +1,45 @@
-# Feinkategorie (automatisch, 2026-12-08 00:54 UTC)
+# Feinkategorie (automatisch, 2026-12-08 01:55 UTC)
 
 Werkzeug `automation/kategorie_fein.py` — Regel im Kopf der Datei. SCHARF.
 
 | Zustand | Produkte |
 |---|---:|
-| gleich | 37979 |
-| shopify-feiner | 17092 |
-| anderer-zweig | 1427 |
-| rueckfall-grob | 1385 |
-| kein-google | 1038 |
-| ohne-kategorie | 31 |
-| kreuz | 17 |
-| schon-im-ledger | 17 |
-| titelprobe-nein | 13 |
+| gleich | 37999 |
+| shopify-feiner | 17058 |
+| anderer-zweig | 1439 |
+| rueckfall-grob | 1295 |
+| kein-google | 1043 |
+| ohne-kategorie | 48 |
+| verfeinern | 28 |
+| kreuz | 14 |
+| titelprobe-nein | 14 |
+| schon-im-ledger | 13 |
 | keine-zuordnung | 1 |
-| verfeinern | 0 |
-| **geschrieben** | 0 (Fehler 0) |
+| **geschrieben** | 28 (Fehler 0) |
 
 ## Ziele (dieser Lauf)
 
+- 6 → Clothing > Shirts & Tops
+- 5 → Jewelry > Necklaces
+- 3 → Jewelry > Bracelets
+- 3 → Clothing > Outerwear > Coats & Jackets
+- 2 → Clothing > Dresses
+- 2 → Jewelry > Earrings
+- 1 → Backpacks
+- 1 → Handbags, Wallets & Cases > Handbags
+- 1 → Clothing > Underwear & Socks
+- 1 → Linens & Bedding > Bedding > Blankets
+- 1 → Toys > Dolls, Playsets & Toy Figures > Stuffed Animals
+- 1 → Clothing > Sleepwear & Loungewear
+- 1 → Exercise & Fitness
 
 ## Titelprobe hat abgelehnt (bleibt grob)
 
 - 4 × Dresses
 - 3 × Activewear
+- 2 × Necklaces
 - 2 × Bracelets
 - 1 × Pants
-- 1 × Necklaces
 - 1 × Shorts
 - 1 × Skirts
   - «Damen- und Kind-Freizeitanzug mit Print» → Activewear

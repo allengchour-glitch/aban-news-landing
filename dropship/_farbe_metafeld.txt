@@ -574,3 +574,7 @@ gid://shopify/Product/16767407456647	Mehrfarbig
 gid://shopify/Product/16767473844615	Schwarz
 gid://shopify/Product/16768256246151	Schwarz
 gid://shopify/Product/16768259391879	Schwarz
+gid://shopify/Product/16769022329223	Khaki
+gid://shopify/Product/16769073054087	Weiss
+gid://shopify/Product/16769093304711	Schwarz
+gid://shopify/Product/16769292042631	Gold
