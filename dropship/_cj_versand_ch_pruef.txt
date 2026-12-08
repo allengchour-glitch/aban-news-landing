@@ -17598,3 +17598,4 @@ gro-e-lederhandtasche-602400	2506060130301602700	16	10.09	ok	landeseite
 bridal-schmuckset-610700	2607281239371611300	16	6.01	ok	landeseite
 tigers-eye-halskette-611100	2607280755371612000	16	4.71	ok	landeseite
 wasserreiniger-flasche-613500	2607280931401614200	16	6.30	ok	landeseite
+sommerjacke-613000	2607290030271614000	16	7.25	ok	landeseite
