@@ -18395,3 +18395,18 @@ drahtloses-kragen-mikrofon-set-mit-ladebox-611800	2412110658531612100	6	7.01	ok	
 kabelloses-ansteckmikrofon-1-zu-1-oder-1-zu-2-619800	2412010339301610000	7	6.55	ok	landeseite
 overknee-stiefel-mit-plateau-627700	2607300709371628300	16	15.43	ok	landeseite
 spitze-pumps-mit-stilettoabsatz-und-schleife-617300	2607300621031618900	16	12.10	ok	landeseite
+mini-karaoke-mikrofon-mit-wireless-speaker-609700	2411050942331609900	7	12.83	ok	landeseite
+spitze-high-heel-sandalen-im-elfen-look-629700	2607290957331620400	16	10.77	ok	landeseite
+vhf-funkmikrofon-set-fur-karaoke-628700	2411040850061628900	7	21.21	ok	landeseite
+sexy-quasten-ultra-high-heels-618900	2607290921431619600	16	16.36	ok	landeseite
+retro-bluetooth-lautsprecher-mit-plattenspiele-613800	2411010713141614000	7	11.73	ok	landeseite
+retro-sandalen-mit-blockabsatz-604800	2607290748171605800	16	12.76	ok	landeseite
+drahtloses-fm-buhnenmikrofon-2er-set-606500	2410300628361607300	3	36.74	ok	landeseite
+sommer-sandalen-mit-spitzer-zehenpartie-626800	2607290428081627700	16	9.47	ok	landeseite
+magnetisches-kabelloses-ladegerat-mit-dual-coi-619500	2607291251021610200	0	-	KEINE CH-Option → DRAFT	landeseite
+gewobene-peep-toe-sandalen-mit-hohem-absatz-603500	2607280447571604200	16	11.80	ok	landeseite
+ultradunne-magnetische-powerbank-635300	2607210935261635900	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-sandale-606400	2606210826491607100	16	11.92	ok	landeseite
+spielcontroller-schutzbox-299136	1619608467503853568	16	6.01	ok	landeseite
+ps5-controller-silikon-schutzhulle-mit-stick-c-175168	1619606280346284032	16	5.47	ok	landeseite
+uv-led-mini-nagellampe-fur-gel-manikure-623600	2607150529491624900	0	-	KEINE CH-Option → DRAFT	landeseite
