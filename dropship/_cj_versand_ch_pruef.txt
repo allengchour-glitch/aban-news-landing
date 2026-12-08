@@ -18937,3 +18937,13 @@ multifunktionaler-auto-eiskratzer-00b5bf	1105274E-91EA-4C96-A0C3-094E03F02B59	16
 ankle-boots-mit-metallschnalle-624800	2511240204061625000	16	15.16	ok	landeseite
 hochdruckreiniger-schaumkanone-aus-messing-fe6db5	14F27CA9-EFBE-430E-9D9B-714BE92038FA	16	7.28	ok	landeseite
 schwarze-leder-high-top-martin-boots-633000	2511211052271633200	16	15.96	ok	landeseite
+atemaktiver-gurt-fur-schwangerschaft-633728	1387622273372000256	16	8.92	ok	landeseite
+kabelloser-kamera-dolly-ee64a2	41EA7664-7A39-497E-9D3B-3580C870A232	7	14.16	ok	landeseite
+mini-wasserschlauch-set-fur-die-autowasche-27dfbe	2E990B18-BFD7-4CB8-8F46-25A606100C78	11	42.32	ok	landeseite
+warme-outdoor-fleece-winterstiefel-638000	2511200707031638200	16	13.69	ok	landeseite
+tragbare-kindersitzunterlage-fur-0-12-jahre-301248	1382680068215672832	16	11.16	ok	landeseite
+wasserdichte-action-kamera-1080p-sj4000-cd1878	5CF6B839-7A3D-4613-AFE2-EAA5ECDB9A09	7	12.28	ok	landeseite
+mid-calf-boots-mit-schnalle-und-blockabsatz-638400	2511200306381638600	16	15.43	ok	landeseite
+aufblasbare-auto-matratze-fur-rucksitz-584640	1382139579997491200	11	38.79	ok	landeseite
+hd-action-sportkamera-1080p-wasserdicht-641be6	01BE774E-1ED0-4FDE-AB35-64FBDEFE821B	7	9.54	ok	landeseite
+autoclean-kabelloser-handstaubsauger-de8c92	009E93C6-E9F6-4A57-9D91-7578F93E7476	16	13.45	ok	landeseite
