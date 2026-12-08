@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T15:08:39Z",
+ "stand": "2026-12-08T15:27:27Z",
  "quellen": [
   "OpenAI",
   "Google AI",
@@ -18,84 +18,84 @@
  "fenster_h": 72,
  "items": [
   {
-   "t": "40C3-Fahrplan online: Über 200 Vorträge vom WLAN-Treiber bis zur Stickerei",
-   "u": "https://www.heise.de/news/40C3-Fahrplan-online-Ueber-200-Vortraege-vom-WLAN-Treiber-bis-zur-Stickerei-11551969.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-07T14:15:00Z",
-   "s": "Der CCC hat den Fahrplan für den 40C3 veröffentlicht. An vier Tagen gibt es Vorträge von KI-Kritik bis Funkhacking. Tickets gibt es nochmals am 8. Dezember.",
-   "sprache": "de"
-  },
-  {
-   "t": "Tesla, SpaceX call off merger over disagreements on valuation",
-   "u": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+   "t": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+   "u": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
    "q": "TechCrunch AI",
-   "d": "2026-12-07T14:09:15Z",
-   "s": "Tesla said it is also dissolving its special committee that was formed to handle the merger.",
+   "d": "2026-12-08T15:01:22Z",
+   "s": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
    "sprache": "en"
   },
   {
-   "t": "Cohere updates its open-source transcription model, launches a nano version",
-   "u": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
-   "q": "TechCrunch AI",
-   "d": "2026-12-07T14:00:00Z",
-   "s": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation",
-   "sprache": "en"
-  },
-  {
-   "t": "KI-Update kompakt: dots im Test, Kryptografie, OpenAI vs. Apple, Samsung Heavy",
-   "u": "https://www.heise.de/news/KI-Update-kompakt-dots-im-Test-Kryptografie-OpenAI-vs-Apple-Samsung-Heavy-11547356.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-   "q": "heise",
-   "d": "2026-12-07T14:00:00Z",
-   "s": "Das „KI-Update“ liefert drei mal pro Woche eine Zusammenfassung der wichtigsten KI-Entwicklungen.",
-   "sprache": "de"
-  },
-  {
-   "t": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
-   "u": "https://www.technologyreview.com/2026/12/07/1151275/the-download-openai-chief-scientist-ai-slowdown/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-07T13:10:00Z",
-   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. OpenAI’s chief scientist: “We must establish a stopping point”…",
-   "sprache": "en"
-  },
-  {
-   "t": "KI & Kryptografie: Mögliche Verschlüsselungskrise – was Nutzer jetzt tun sollten",
-   "u": "https://netzpolitik.org/2026/ki-kryptografie-moegliche-verschluesselungskrise-was-nutzer-jetzt-tun-sollten/",
-   "q": "netzpolitik.org",
-   "d": "2026-12-07T12:09:19Z",
-   "s": "Die Gefahr für Verschlüsselung ist derzeit groß, aber es gibt Werkzeuge. (Symbolbild) – Gemeinfrei-ähnlich freigegeben durch unsplash.com: Anton SavinovSeit Tagen ist davon die Rede, dass Verschlüssel…",
-   "sprache": "de"
-  },
-  {
-   "t": "Anzeige: Echo-Lautsprecher gibt es erneut zum Black-Friday-Tiefstpreis",
-   "u": "https://www.golem.de/news/anzeige-echo-lautsprecher-gibt-es-erneut-zum-black-friday-tiefstpreis-2612-216082.html",
-   "q": "Golem",
-   "d": "2026-12-07T11:32:01Z",
-   "s": "Die meisten aktuellen Echo-Lautsprecher gibt es wieder zum Amazon-Tiefstpreis. Alle neuen Echo-Lautsprecher bieten den Zugriff auf die neue KI-Version Alexa+. (Echo Dot, Amazon)",
-   "sprache": "de"
-  },
-  {
-   "t": "Werbung bleibt erlaubt: Youtube streicht Tantiemen für KI-generierte Musik",
-   "u": "https://www.golem.de/news/werbung-bleibt-erlaubt-youtube-streicht-tantiemen-fuer-ki-generierte-musik-2612-216080.html",
-   "q": "Golem",
-   "d": "2026-12-07T11:28:02Z",
-   "s": "Sollte sich ein KI-Titel in der Zukunft als Erfolg erweisen, behält sich Youtube eine erneute Änderung der Tantiemenregeln vor. (KI, Youtube)",
-   "sprache": "de"
-  },
-  {
-   "t": "OpenAI’s chief scientist: “We must establish a stopping point”",
-   "u": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
-   "q": "MIT Tech Review",
-   "d": "2026-12-07T11:21:08Z",
-   "s": "Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he sounds more worried about the future than he did the time before. “The scenario I am most concerned about is that we will enter an arm…",
-   "sprache": "en"
-  },
-  {
-   "t": "KI-Controlling richtig angehen: Warum Token-Kosten nicht der wichtigste Faktor sein sollte",
-   "u": "https://t3n.de/news/ki-controlling-token-kosten-wichtig-1774325/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "t": "Alexa für Shopping ausprobiert: Wie gut ist Amazons neuer KI-Einkaufsberater?",
+   "u": "https://t3n.de/news/alexa-fuer-shopping-ausprobiert-wie-gut-ist-amazons-neuer-ki-einkaufsberater-1777356/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
    "q": "t3n",
-   "d": "2026-12-07T11:05:27Z",
-   "s": "Unternehmen klagen über explodierende KI-Kosten. Transparenz ist wichtig, aber schwierig zu erreichen: Entscheidend ist nicht, was ein Token kostet, sondern wasweiterlesen auf t3n.de",
+   "d": "2026-12-08T14:00:27Z",
+   "s": "Amazon kennt die Einkaufsgewohnheiten seiner Kund:innen wie kaum ein anderes Unternehmen. Mit Alexa für Shopping will der Onlinehändler dieses Wissen jetzt für weiterlesen auf t3n.de",
    "sprache": "de"
+  },
+  {
+   "t": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
+   "u": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+   "q": "TechCrunch AI",
+   "d": "2026-12-08T14:00:00Z",
+   "s": "Bites is focused on disrupting the online food ordering and delivery market by connecting consumers directly with restaurants through its app and AI assistants like ChatGPT, rather than relying on thi…",
+   "sprache": "en"
+  },
+  {
+   "t": "Angriff auf Nestlé: Zwei Erpresserbanden reklamieren Datenklau",
+   "u": "https://www.heise.de/news/Angriff-auf-Nestle-Zwei-Erpresserbanden-reklamieren-Datenklau-11553317.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-08T13:49:00Z",
+   "s": "Die relativ neuen Gruppen Emperador und Cabal haben offenbar Zugangsdaten und weitere Informationen abgezogen; womöglich mit KI-Hilfe.",
+   "sprache": "de"
+  },
+  {
+   "t": "WhatsApp soll Betrugsversuche per KI direkt auf dem Smartphone erkennen",
+   "u": "https://www.heise.de/news/WhatsApp-soll-Betrugsversuche-per-KI-direkt-auf-dem-Smartphone-erkennen-11553353.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+   "q": "heise",
+   "d": "2026-12-08T13:48:00Z",
+   "s": "WhatsApp soll Betrugsversuche mithilfe eines KI-Modells erkennen. Die Nachrichtenanalyse erfolgt laut dem Unternehmen ausschließlich auf dem Smartphone.",
+   "sprache": "de"
+  },
+  {
+   "t": "Ubisoft: Rayman-Entwickler verstecken Protest gegen KI im Spiel",
+   "u": "https://www.golem.de/news/ubisoft-rayman-entwickler-verstecken-protest-gegen-ki-im-spiel-2612-216135.html",
+   "q": "Golem",
+   "d": "2026-12-08T13:35:02Z",
+   "s": "Mit einem Cheatcode lässt sich in Rayman Legends Retold eine ungewöhnliche Sprachnachricht freischalten. (Rayman, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "The Download: The retro tech revival and AI’s communication problem",
+   "u": "https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/",
+   "q": "MIT Tech Review",
+   "d": "2026-12-08T13:10:00Z",
+   "s": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. Why nostalgia and retro tech went mainstream this year Engagin…",
+   "sprache": "en"
+  },
+  {
+   "t": "Sans AI: Diese Schriftart sollen KI-Tools nicht lesen können – das steckt dahinter",
+   "u": "https://t3n.de/news/sans-ai-schriftart-ki-tools-1777461/?utm_source=rss&utm_medium=newsFeed&utm_campaign=newsFeed",
+   "q": "t3n",
+   "d": "2026-12-08T13:00:01Z",
+   "s": "Australische Forscher:innen und Marketing-Profis haben gemeinsam mit zwei finnischen Designern eine Schriftart entwickelt, die KI-Tools vom Auslesen von Texten abhalten soll. Sans AI wirkt aber nicht …",
+   "sprache": "de"
+  },
+  {
+   "t": "(g+) KI in der IT-Ausbildung: Wie Ausbilder KI nutzen, ohne das Lernen zu verlernen",
+   "u": "https://www.golem.de/news/ki-in-der-it-ausbildung-wie-ausbilder-ki-nutzen-ohne-das-lernen-zu-verlernen-2612-216129.html",
+   "q": "Golem",
+   "d": "2026-12-08T12:30:02Z",
+   "s": "Wie lässt sich KI als Lernhilfe nutzen, ohne Wissenslücken zu fördern? Ein IT-Trainer gibt Ausbildern und Lehrkräften Empfehlungen aus der Praxis. Ein Ratgebertext von Frank Hofmann (Ausbildung, KI)",
+   "sprache": "de"
+  },
+  {
+   "t": "Millennium expands access to OpenAI models and expertise",
+   "u": "https://openai.com/index/millennium-expands-openai-access",
+   "q": "OpenAI",
+   "d": "2026-12-08T05:00:00Z",
+   "s": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+   "sprache": "en"
   }
  ]
 }
