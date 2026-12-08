@@ -19005,3 +19005,13 @@ magnetische-teleskop-halterung-mit-airbag-607300	2607060637271608100	16	5.12	ok	
 magnetische-handyhalterung-mit-stativ-633900	2607060344091634600	7	11.83	ok	landeseite
 faltbares-tablet-kissen-fur-gemutlichen-komfor-616700	2607010748121617500	16	10.77	ok	landeseite
 faltbarer-laptop-stander-mit-kuhlfunktion-610300	2606301240531610900	16	18.27	ok	landeseite
+magnetische-kabellose-handyhalterung-furs-auto-633700	2606291058311634300	7	7.10	ok	landeseite
+magnetischer-handyhalter-aus-aluminiumlegierun-614700	2606291003071615300	7	5.64	ok	landeseite
+linienfolger-roboter-spielzeug-539520	1759137839553454080	7	12.09	ok	landeseite
+smartphone-halterung-furs-auto-magnetisch-608800	2606290944241609400	7	7.36	ok	landeseite
+rc-drift-sportwagen-ferngesteuert-1-18-997696	1737026050795769856	7	16.57	ok	landeseite
+magnetischer-handy-stander-fur-den-schreibtisc-624600	2606290940101625300	7	5.29	ok	landeseite
+klassisches-jurassic-dinosaurier-modell-831296	1734834816362745856	16	11.16	ok	landeseite
+magnetische-kabellose-auto-ladestation-623500	2606290929161624200	6	8.28	ok	landeseite
+smartwatch-mit-farbdisplay-herzfrequenz-415872	1405842903816867840	7	7.11	ok	landeseite
+faltbarer-kabelloser-ladestander-fur-smartphon-612500	2606250859171613100	7	8.55	ok	landeseite
