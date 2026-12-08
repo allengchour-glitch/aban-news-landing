@@ -19192,3 +19192,4 @@ kabelloses-bluetooth-mikrofon-mit-halleffekt-703168	-	-	-	unklar sku 0 	landesei
 lenkradbezug-aus-lammfell-604100	-	-	-	unklar sku 0 	landeseite
 usb-c-lavaliermikrofon-mit-tpc-chip-267712	-	-	-	unklar pid 0 	landeseite
 20-000mah-solar-powerbank-mit-wireless-chargin-638600	-	-	-	unklar pid 0 	landeseite
+kabelloses-moving-coil-mikrofon-set-933760	-	-	-	unklar pid 0 	landeseite
