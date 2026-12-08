@@ -2,7 +2,7 @@
 //   LABEL=vorher node dropship/rizinus-schwarz-0712/pruefen_live.mjs      schreibt dropship/rizinus-schwarz-0712/messung_vorher.json
 //   LABEL=nachher node dropship/rizinus-schwarz-0712/pruefen_live.mjs     schreibt …/messung_nachher.json (legt in Szenario K einen Test-Warenkorb an und leert ihn wieder)
 //   EINSPIELEN=1 LABEL=probe OUT_DIR=<ordner> node …                      spielt das Skript aus block.liquid NUR in die geladene Seite (kein Schreiben im Shop) = Vorabtest
-//   BILD_DIR=<ordner>                                                      speichert je Szenario einen Bildschirmfoto (Vorgabe: keins)
+//   BILD_DIR=<ordner>                                                      speichert je Szenario ein Bildschirmfoto der Auswahl (Vorgabe: keins) · NUR=A,C  nur diese Szenarien
 // Szenarien (jeweils frische Seite, ≥ 10 s Abstand wegen Bot-Schutz; bei 429/403 100 s Pause):
 //   A  Start → Tipp auf «Schwarz» (Bild-Knopf der Farbwahl)              [der gemeldete Fehler]
 //   B  «Bauchwickel · Gummiband» gewählt → Tipp auf «Schwarz»             [zweiter Weg zum selben Fehler]
@@ -26,7 +26,7 @@ async function einspielen(p) {
   const block = fs.readFileSync(path.join(hier, 'block.liquid'), 'utf8');
   const m = block.match(/<script data-lx-rz-skript>([\s\S]*?)<\/script>/); if (!m) throw new Error('Skript im Block nicht gefunden');
   const daten = await p.evaluate(() => fetch(location.pathname + '.js').then((r) => r.json()).then((j) => ({
-    werte: j.options.map((o) => o.values), v: j.variants.map((v) => ({ id: v.id, o: v.options, a: v.available })) })));
+    id: j.id, werte: j.options.map((o) => o.values), v: j.variants.map((v) => ({ id: v.id, o: v.options, a: v.available })) })));
   await p.evaluate((d) => { const s = document.createElement('script'); s.type = 'application/json'; s.setAttribute('data-lx-rz-varianten', ''); s.textContent = JSON.stringify(d); document.body.appendChild(s); }, daten);
   await p.addScriptTag({ content: m[1] });
 }
@@ -92,6 +92,7 @@ async function szenario(browser, name, schritte, extra) {
   }
   if (extra) out.extra = await extra(p);
   out.jsFehler = jsFehler;
+  if (process.env.BILD_DIR) await p.evaluate(() => { const v = document.querySelector('variant-picker'); if (v) window.scrollTo(0, v.getBoundingClientRect().top + scrollY - 230); }).then(() => p.waitForTimeout(700)).catch(() => {});
   if (process.env.BILD_DIR) await p.screenshot({ path: path.join(process.env.BILD_DIR, `rizinus_${LABEL}_${name}.png`) }).catch(() => {});
   await ctx.close();
   return out;
@@ -107,7 +108,9 @@ try {
     ['D', [['Tipp Set Knöpfe', (p) => tippAusf(p, 'Set Bauch + Nacken · Knöpfe')], ['Tipp Schwarz', (p) => tippFarbe(p, 'Schwarz')]]],
   ];
   let erste = true;
+  const nur = (process.env.NUR || '').split(',').filter(Boolean);   // NUR=A,C → nur diese Szenarien
   for (const [name, schritte] of plan) {
+    if (nur.length && !nur.includes(name)) continue;
     if (!erste) await warte(10000); erste = false;
     ergebnis.szenarien.push(await szenario(browser, name, schritte));
   }

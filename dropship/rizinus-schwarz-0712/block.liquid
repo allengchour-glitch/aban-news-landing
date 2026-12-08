@@ -44,6 +44,8 @@
   function wahl(p) { var a = [], r = alle(p); for (var i = 0; i < r.length; i++) { if (r[i].checked) a[gruppe(r[i])] = r[i].value; } return a; }
   function finde(p, g, wert) { var r = alle(p); for (var i = 0; i < r.length; i++) { if (gruppe(r[i]) === g && r[i].value === wert) return r[i]; } return null; }
   function bisher(p, g, nicht) { var r = alle(p); for (var i = 0; i < r.length; i++) { if (gruppe(r[i]) === g && r[i] !== nicht && r[i].getAttribute('data-current-checked') === 'true') return r[i]; } return null; }
+  /* Wahl setzen und dem Theme melden wie ein Tipp. Kein click(): ein Klick auf einen Knopf, dessen Klick gerade laeuft (die Farbwahl der Seite ruft click() auf), wird vom Browser verworfen. */
+  function schalte(r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
   function haupt() { return document.querySelector('variant-picker[data-product-id="' + daten.id + '"]'); }
 
   /* Hinweis direkt unter der Auswahl: erst sichtbar, wenn das Skript wirklich umgeschaltet hat (die Seite sieht sonst genauso aus wie vorher) */
@@ -94,9 +96,9 @@
     beschaeftigt = true;
     try {
       r.checked = false; vorher.checked = true;                       /* Zustand wie vor dem Tipp */
-      for (var s = 0; s < schritte.length; s++) schritte[s].click();  /* zuerst die andere Option auf einen passenden Wert */
+      for (var s = 0; s < schritte.length; s++) schalte(schritte[s]); /* zuerst die andere Option auf einen passenden Wert */
       r.setAttribute('data-variant-id', String(ziel.id));             /* die Adresszeile bekommt ?variant= */
-      r.click();                                                      /* dann der eigentliche Tipp: jetzt eine gueltige Kombination */
+      schalte(r);                                                     /* dann der eigentliche Tipp: jetzt eine gueltige Kombination */
     } finally { beschaeftigt = false; }
     hinweis(satz(r.value, geaendert.map(function (g) { return g.alt; }).join(' / '), geaendert.map(function (g) { return g.neu; }).join(' / ')));
   }, true);
