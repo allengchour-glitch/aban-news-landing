@@ -18342,3 +18342,12 @@ kt80-smartwatch-mit-hd-display-bluetooth-anruf-646700	2511020352461646900	7	7.01
 pd-fast-charger-mit-5-oder-6-usb-anschlussen-617900	2507300334401618400	16	7.99	ok	landeseite
 hochdruckreiniger-spruhpistole-2200psi-573504	1418753668223733760	16	25.91	ok	landeseite
 weit-geschnittene-trainingsschuhe-mit-weicher-635000	2607160813121635700	16	20.12	ok	landeseite
+800w-gallium-nitride-pd-tischladegerat-626300	2507300211431626600	7	12.64	ok	landeseite
+rotierende-waschburste-fur-die-autoreinigung-991616	1414091889619111936	16	24.86	ok	landeseite
+barfussschuhe-zero-compression-casual-624800	2607160751221625500	16	18.66	ok	landeseite
+mini-magnetic-mobile-wireless-power-supply-610600	2507250830191610900	0	-	KEINE CH-Option → DRAFT	landeseite
+mjjc-schaumkanone-mit-quick-connector-337536	1409320692637372416	16	11.88	ok	landeseite
+vintage-outdoor-freizeitschuh-609400	2607160732281600100	16	14.50	ok	landeseite
+tragbarer-12v-starthilfe-powerbank-603700	2507240547331603900	0	-	KEINE CH-Option → DRAFT	landeseite
+hochdruck-schaumkanone-750ml-283136	1400756045676154880	16	9.29	ok	landeseite
+kabelloses-lavalier-mikrofon-mit-rauschunterdr-633100	2606251141381633900	7	6.41	ok	landeseite
