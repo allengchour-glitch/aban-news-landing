@@ -850,3 +850,6 @@ name:lederkartenhaltermitreissverschluss
 pid:16767653020039
 slug:leder-kartenhalter-mit-reissverschluss
 slug:luvo-schleckmatte-fur-hunde-94ebc1
+slug:cjreel-cjjs291668701az
+pid:15448650842497
+slug:high-waist-button-fly-jogger-pants-mit-taschen
