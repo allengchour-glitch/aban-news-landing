@@ -1850,7 +1850,7 @@ def faelle(m):
 def echt_faelle(m):
     """Zusätzlich NUR für das echte Modul: main() Ende zu Ende und die Verdrahtung."""
     c = Pruefer()
-    for gruppe in (gruppe_aufrufe, gruppe_verdrahtung, gruppe_block):
+    for gruppe in (gruppe_aufrufe, gruppe_kette, gruppe_verdrahtung, gruppe_block):
         try:
             gruppe(m, c)
         except Exception as e:  # noqa: BLE001
