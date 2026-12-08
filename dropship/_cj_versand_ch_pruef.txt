@@ -17872,3 +17872,6 @@ pullover-mit-herz-und-pfoten-print-636500	2606240701261637200	16	10.09	ok	landes
 cat-claw-langarmshirt-fur-damen-614600	2606230432131615300	16	10.09	ok	landeseite
 kapuzenpullover-mit-3-4-armeln-627300	2606222322541628000	16	7.53	ok	landeseite
 mini-schmuckkasten-617100	2607300035421618000	16	5.47	ok	landeseite
+kompakte-schmuckbox-mit-spiegel-602500	2607030742591603300	16	7.25	ok	landeseite
+isolierte-crossbody-hulle-fur-trinkflaschen-601400	2606100604111602300	16	7.43	ok	landeseite
+samt-schmucktablett-olivgrun-627400	2606030645101629600	16	11.50	ok	landeseite

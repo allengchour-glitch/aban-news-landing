@@ -136,6 +136,24 @@
      134
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Apparel & Accessories > Jewelry > Watches",
+     959
+    ],
+    [
+     "Electronics > Electronics Accessories > Power",
+     726
+    ],
+    [
+     "Electronics > Audio > Audio Components",
+     349
+    ],
+    [
+     "Electronics > Electronics Accessories > Computer Components",
+     252
+    ]
+   ],
    "entfernen": {
     "bleibt": 1060,
     "faellt_raus": 3584,
@@ -189,6 +207,12 @@
      3
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Power",
+     151
+    ]
+   ],
    "entfernen": {
     "bleibt": 4641,
     "faellt_raus": 3,
@@ -240,6 +264,16 @@
     [
      "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
      5
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Power",
+     106
+    ],
+    [
+     "Electronics > Electronics Accessories > Adapters",
+     1
     ]
    ],
    "entfernen": {
@@ -297,6 +331,12 @@
     [
      "Electronics > Electronics Accessories > Power > Power Adapters & Chargers",
      11
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Power",
+     176
     ]
    ],
    "entfernen": {
@@ -358,6 +398,12 @@
     [
      "Electronics > Electronics Accessories > Cables > System & Power Cables",
      5
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Cables",
+     25
     ]
    ],
    "entfernen": {
@@ -437,6 +483,20 @@
      1
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Computer Components",
+     59
+    ],
+    [
+     "Electronics > Electronics Accessories > Remote Controls",
+     1
+    ],
+    [
+     "Electronics > Electronics Accessories > Cables",
+     1
+    ]
+   ],
    "entfernen": {
     "bleibt": 4615,
     "faellt_raus": 29,
@@ -496,6 +556,20 @@
     [
      "Electronics > Electronics Accessories > Computer Components > Input Devices > Mice & Trackballs",
      12
+    ],
+    [
+     "Office Supplies",
+     1
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Computer Components",
+     35
+    ],
+    [
+     "Electronics > Electronics Accessories > Cables",
+     1
     ],
     [
      "Office Supplies",
@@ -571,6 +645,12 @@
      4
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Audio > Audio Components",
+     111
+    ]
+   ],
    "entfernen": {
     "bleibt": 4622,
     "faellt_raus": 22,
@@ -632,6 +712,12 @@
      8
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Audio > Audio Components",
+     93
+    ]
+   ],
    "entfernen": {
     "bleibt": 4636,
     "faellt_raus": 8,
@@ -681,6 +767,12 @@
      1
     ]
    ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Video > Projectors",
+     73
+    ]
+   ],
    "entfernen": {
     "bleibt": 4643,
     "faellt_raus": 1,
@@ -728,6 +820,12 @@
     [
      "Electronics > Electronics Accessories > Remote Controls",
      1
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Electronics Accessories > Remote Controls",
+     40
     ]
    ],
    "entfernen": {
@@ -789,6 +887,24 @@
     [
      "Hardware > Power & Electrical Supplies > Electrical Motors",
      1
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Hardware > Power & Electrical Supplies > Electrical Switches",
+     11
+    ],
+    [
+     "Hardware > Heating, Ventilation & Air Conditioning > HVAC Controls",
+     5
+    ],
+    [
+     "Home & Garden > Decor > Window Treatment Accessories",
+     4
+    ],
+    [
+     "Electronics > Networking > Bridges & Routers",
+     3
     ]
    ],
    "entfernen": {
@@ -878,6 +994,24 @@
     [
      "Electronics > Electronics Accessories > Computer Components > Input Device Accessories > Game Controller Accessories",
      5
+    ]
+   ],
+   "google_kategorie_mitglieder_ebene3_top": [
+    [
+     "Electronics > Video Game Console Accessories > Home Game Console Accessories",
+     71
+    ],
+    [
+     "Electronics > Electronics Accessories > Power",
+     32
+    ],
+    [
+     "Electronics > Video Game Console Accessories",
+     29
+    ],
+    [
+     "Electronics > Video Game Console Accessories > Portable Game Console Accessories",
+     23
     ]
    ],
    "entfernen": {
@@ -2872,15 +3006,7 @@
   ],
   "neu_7_tage_top_tags": [
    [
-    "cj-real",
-    94
-   ],
-   [
-    "gadget",
-    94
-   ],
-   [
-    "elektronik",
+    "tech",
     94
    ],
    [
@@ -2888,11 +3014,19 @@
     94
    ],
    [
-    "dropship",
+    "elektronik",
     94
    ],
    [
-    "tech",
+    "gadget",
+    94
+   ],
+   [
+    "cj-real",
+    94
+   ],
+   [
+    "dropship",
     94
    ],
    [
@@ -2928,6 +3062,90 @@
     4
    ]
   ],
+  "neu_7_tage_google_kategorie_top": [
+   [
+    "Electronics",
+    42
+   ],
+   [
+    "Jewelry > Watches",
+    31
+   ],
+   [
+    "Power > Power Adapters & Chargers",
+    7
+   ],
+   [
+    "Video > Projectors",
+    2
+   ],
+   [
+    "Input Devices > Keyboards",
+    2
+   ],
+   [
+    "Electronics Accessories > Remote Controls",
+    1
+   ],
+   [
+    "Toys > Remote Control Toys",
+    1
+   ],
+   [
+    "Climate Control Appliances > Fans",
+    1
+   ],
+   [
+    "Electronics Accessories > Cables",
+    1
+   ],
+   [
+    "Headphones & Headsets > Headphones",
+    1
+   ],
+   [
+    "Hair Care > Hair Styling Tools",
+    1
+   ],
+   [
+    "Cameras > Webcams",
+    1
+   ]
+  ],
+  "neu_7_tage_in_kollektionen_top": [
+   [
+    "smartwatches-wearables",
+    20
+   ],
+   [
+    "elektronik-nach-anschluss",
+    8
+   ],
+   [
+    "beamer-heimkino",
+    6
+   ],
+   [
+    "bluetooth-geraete",
+    5
+   ],
+   [
+    "drohnen-kameras",
+    5
+   ],
+   [
+    "handy-zubehoer",
+    4
+   ],
+   [
+    "usb-c-anschluss",
+    2
+   ],
+   [
+    "wlan-geraete",
+    1
+   ]
+  ],
   "neu_7_tage_in_keiner_anderen_teilbaum_kollektion": 55,
   "neu_7_tage_im_smartwatch_teilbaum": 20,
   "neu_pro_stunde_letzte_30h": [
@@ -2960,6 +3178,60 @@
     4
    ]
   ],
+  "neu_pro_stunde_und_typ_letzte_30h": {
+   "07.12. 02": {
+    "Uhren": 8,
+    "Elektronik": 4
+   },
+   "07.12. 03": {
+    "Elektronik": 10,
+    "Uhren": 1
+   },
+   "08.12. 00": {
+    "Uhren": 6,
+    "Elektronik": 5
+   },
+   "08.12. 01": {
+    "Uhren": 9,
+    "Elektronik": 5
+   },
+   "08.12. 02": {
+    "Elektronik": 15
+   },
+   "08.12. 03": {
+    "Uhren": 7,
+    "Elektronik": 4
+   },
+   "07.12. 12": {
+    "Elektronik": 4
+   }
+  },
+  "erste_und_letzte_anlage_heute": [
+   "2026-12-08T00:10:16Z",
+   "2026-12-08T03:27:08Z"
+  ],
+  "anlage_je_tag_nach_typ_7_tage": {
+   "2026-12-01": {},
+   "2026-12-02": {},
+   "2026-12-03": {},
+   "2026-12-04": {
+    "Elektronik": 1
+   },
+   "2026-12-05": {
+    "Elektronik": 2
+   },
+   "2026-12-06": {
+    "Elektronik": 13
+   },
+   "2026-12-07": {
+    "Uhren": 9,
+    "Elektronik": 18
+   },
+   "2026-12-08": {
+    "Uhren": 22,
+    "Elektronik": 29
+   }
+  },
   "shopweit_neu_je_tag_status": {
    "2026-12-01": {
     "ACTIVE": 287,
