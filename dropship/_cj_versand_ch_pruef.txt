@@ -18973,3 +18973,18 @@ intelligenter-roboterhund-mit-fernbedienung-779008	1731910592761442304	7	26.27	o
 mini-hd-heimprojektor-yg300-618800	2407180756241619200	16	13.03	ok	landeseite
 herren-skaterschuh-aus-rindsleder-601700	2503080932371601900	16	16.09	ok	landeseite
 atmungsaktive-freizeit-lederschuhe-fur-herren-629200	2502270231431629400	16	17.29	ok	landeseite
+magnetische-kabellose-powerbank-20w-620300	2604080836391620700	0	-	KEINE CH-Option → DRAFT	landeseite
+plateau-mary-jane-high-heels-617000	2607310632591617900	16	13.43	ok	landeseite
+mini-power-bank-20000-mah-633700	2603190900511634200	0	-	KEINE CH-Option → DRAFT	landeseite
+ultradunne-magnetische-wireless-power-bank-609200	2603140256011609500	0	-	KEINE CH-Option → DRAFT	landeseite
+peep-toe-plateau-sandalen-aus-echtleder-622700	2607070114571623600	16	21.30	ok	landeseite
+atmungsaktive-canvas-boots-mit-dicker-sohle-614200	2607040740561615100	16	14.75	ok	landeseite
+powerbank-20000-mah-120w-4-anschlusse-639700	2602180430591630000	0	-	KEINE CH-Option → DRAFT	landeseite
+gefutterte-casual-boots-fur-damen-610800	2607040604481611500	16	13.43	ok	landeseite
+mini-powerbank-mit-digitalanzeige-20000-mah-639700	2602120728141630000	0	-	KEINE CH-Option → DRAFT	landeseite
+wind-denim-mid-calf-boots-mit-spitzer-zehe-622700	2607030907491623600	16	12.10	ok	landeseite
+keil-zehentrenner-mit-hohenlift-637800	2607020831501638500	16	14.75	ok	landeseite
+power-bank-mit-schnellladung-integriertem-kabe-601500	2602090642331601800	7	10.27	ok	landeseite
+overknee-stiefel-mit-chunky-heel-und-reissvers-613100	2607011140341613800	16	17.69	ok	landeseite
+niche-leder-overknee-stiefel-mit-schnalle-618700	2607010751061619900	16	14.63	ok	landeseite
+klassische-eisenbahn-mit-licht-musik-603700	2410050735391604000	7	27.76	ok	landeseite
