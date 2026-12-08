@@ -6438,3 +6438,4 @@ smartwatch-mit-bluetooth-anruf-diamant-optik-625900	gesetzt-3
 smartwatch-mit-herzfrequenz-628400	gesetzt-2
 smartwatch-mit-herzfrequenz-616500	gesetzt-2
 d8pro-smartwatch-tws-headset-2-in-1-623000	gesetzt-3
+svj-watch-rays-g25-wheel-stereo-hohlblatt-610800	gesetzt-4
