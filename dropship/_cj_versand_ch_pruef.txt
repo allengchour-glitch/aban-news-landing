@@ -18576,3 +18576,16 @@ m99-smartwatch-mit-grossem-amoled-display-629200	2507280714291629500	7	8.64	ok	l
 montessori-puzzle-pinyin-silbenstruktur-636200	2606031114551636800	11	34.29	ok	landeseite
 keilsandalen-mit-klettverschluss-627700	2607110932381628300	16	11.61	ok	landeseite
 iwatchs10-silikonarmband-mit-litschi-muster-607300	2507080345341608000	16	5.15	ok	landeseite
+mobile-ssd-ultra-dunn-771456	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+spitzen-slipper-mit-schleife-und-keilabsatz-620000	2607100700271620800	16	7.99	ok	landeseite
+intelligente-outdoor-sportuhr-mit-gps-614100	2507040736061614400	7	7.73	ok	landeseite
+holz-angelspiel-fur-kinder-608700	2606030913551609500	7	14.97	ok	landeseite
+x99-computer-motherboard-ddr4-server-547584	1605491499511328768	7	16.09	ok	landeseite
+halb-slipper-fur-damen-mit-geschlossener-zehen-602600	2607081005121603300	16	12.10	ok	landeseite
+fliegender-mecha-zhuque-zhang-bausteine-623000	2605270606431623500	16	27.56	ok	landeseite
+retro-sandalen-mit-flachem-absatz-615100	2607080559251615800	16	12.76	ok	landeseite
+m-2-nvme-ssd-gehause-usb-3-1-gen2-663616	1549587785080909824	16	6.17	ok	landeseite
+breaking-bad-rv-bausteine-fur-kinder-616100	2605240706081616600	16	11.31	ok	landeseite
+tf-card-32-gb-fur-handy-kamera-recorder-634600	2510240738511634800	16	4.21	ok	landeseite
+mini-msata-ssd-512-gb-fur-computer-303808	1463006415516995584	7	5.19	ok	landeseite
+diy-roboter-bausatz-fur-kinder-635800	2605130139311636300	16	15.16	ok	landeseite
