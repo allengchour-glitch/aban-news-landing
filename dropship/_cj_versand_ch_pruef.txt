@@ -19184,3 +19184,9 @@ usb-stick-menschliche-organe-309952	-	-	-	unklar pid 0 	landeseite
 mobile-ssd-fur-direkte-smartphone-verbindung-602100	-	-	-	unklar sku 0 	landeseite
 sicherheits-hammer-ladegerat-mit-usb-092032	-	-	-	unklar sku 0 	landeseite
 nagel-set-thigh-coarse-hair-bow-258880	-	-	-	unklar pid 0 	landeseite
+usb-stick-im-schoggi-design-603072	-	-	-	unklar sku 0 	landeseite
+kondensator-mikrofon-616200	-	-	-	unklar pid 0 	landeseite
+lenkradhulle-aus-kunstleder-613800	-	-	-	unklar pid 0 	landeseite
+lenkradbezug-aus-jacquard-stoff-604900	-	-	-	unklar sku 0 	landeseite
+kabelloses-bluetooth-mikrofon-mit-halleffekt-703168	-	-	-	unklar sku 0 	landeseite
+lenkradbezug-aus-lammfell-604100	-	-	-	unklar sku 0 	landeseite
