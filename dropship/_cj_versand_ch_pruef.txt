@@ -18460,3 +18460,6 @@ alleyway-street-view-bausteine-modell-613900	2607090816441614500	16	28.14	ok	lan
 personality-wild-suit-british-plus-size-shoes-620700	2607091250251621300	16	21.30	ok	landeseite
 perforierte-leder-sandalen-mit-riemchen-625900	2607240852441629300	16	13.69	ok	landeseite
 retro-leder-halbschuhe-fur-herren-608500	2607091233501609100	16	14.09	ok	landeseite
+high-heel-sandalen-mit-passender-handtasche-632200	2607240815511632800	16	22.61	ok	landeseite
+elegante-offene-sandalen-mit-schnalle-618400	2607240720591619000	16	16.09	ok	landeseite
+vintage-leder-slipper-fur-herren-604500	2606220825461605200	16	14.63	ok	landeseite

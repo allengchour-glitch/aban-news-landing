@@ -87,6 +87,10 @@ PRUEFUNGEN = [
     # 08.12.2026 C4 (Jury-Brücke, automation/jury_bruecke_wache.py, im stündlichen Keepalive): hermetischer Selbsttest am Original UND an einer Kopie (anderer Pfad) + Mutationsprobe (30 Mutanten);
     # nichts Echtes gelesen oder geschrieben, nur ein lokaler Wegwerf-Server für den curl-Weg (ca. 10 s).
     ("JURY-BRUECKE-TEST", ["python3", "automation/test_jury_bruecke_wache.py"], "exit", "test_jury_bruecke_wache.py"),
+    # 08.12.2026: Bestell-Automat (Cloud legt bei totem Server sofort an, zweiter Blick/Doppel-Schutz bleiben) und Fortura-Zugang (nur ein angenommenes Passwort wird geschrieben) —
+    # beide Selbsttests ohne Netz zu Fremdsystemen (Attrappen, lokaler Server auf 127.0.0.1), schreiben nur Wegwerf-Dateien.
+    ("BESTELL-AUTOMAT-TEST", ["python3", "automation/cj_order_engine.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("FORTURA-ZUGANG-TEST", ["python3", "automation/fortura_zugang.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),

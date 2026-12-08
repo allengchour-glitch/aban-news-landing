@@ -31,7 +31,7 @@ createOrderV2 wird NIE wiederholt, wenn die Antwort verloren geht (cj(..., einma
 fuer LX<nr> zwei verschiedene Auftraege (cjOrderId-Staemme), geht statt des Zahl-Pushes eine ⛔-Warnung OHNE Link raus.
 `--selbsttest` prueft das ohne einen einzigen echten CJ- oder Shopify-Aufruf.
 
-08.12.2026 (Betreiber «1057 push»): Die Cloud-Wartezeit gilt nur noch, wenn der Server LEBT — d. h. wenn in den letzten SERVER_LEBT_STUNDEN (12) ein Commit
+08.12.2026 (Betreiber «1057 push»): Die Cloud-Wartezeit gilt nur noch, wenn der Server LEBT — d. h. wenn in den letzten SERVER_LEBT_STUNDEN (6) ein Commit
 der Server-Kennungen luxe-waechter/luxe-agent im Repo steht (letzter: 16.10./03.11., seitdem schrieb nur die Cloud). Sonst legt die Cloud eine frische Bestellung im
 nächsten 5-Minuten-Lauf an statt erst nach 10 min (#1057: Bestellung 09:19, Push 09:32). Im Zweifel (git-Fehler, flacher Klon, SERVER_LEBT=1) wird gewartet wie bisher.
 """
@@ -84,21 +84,37 @@ LEDGER_NACHZUG_MIN = float(os.environ.get("LEDGER_NACHZUG_MIN", "90"))
 # 08.12.2026 (Betreiber «1057 push»): Die Cloud wartete 10 min auf einen Server, der seit Wochen nichts mehr anlegt. Gemessen: das Ledger schrieben seit
 # dem 24.10. nur «Claude»; der letzte Commit der Server-Kennungen luxe-waechter (CJ-Ledger auto) ist vom 16.10., der letzte von luxe-agent vom 03.11.
 # #1057 (09:19:22) legte die Cloud erst um 09:32 an — der Push kam 13 min nach der Bestellung. Jetzt gilt der Server nur dann als lebendig (= Cloud wartet
-# CLOUD_WARTE_MIN), wenn in den letzten SERVER_LEBT_STUNDEN ein Commit von luxe-waechter/luxe-agent im Repo steht. Im Zweifel (git-Fehler, flacher Klon,
+# CLOUD_WARTE_MIN), wenn in den letzten SERVER_LEBT_STUNDEN (6) ein Commit von luxe-waechter/luxe-agent im Repo steht. Im Zweifel (git-Fehler, flacher Klon,
 # SERVER_LEBT=1) gilt er als lebendig = wie bisher warten. Der zweite Blick in die CJ-Liste vor createOrderV2 und die Doppel-Warnung danach bleiben.
-SERVER_LEBT_STUNDEN = float(os.environ.get("SERVER_LEBT_STUNDEN", "12"))
+# Fenster 6 h: ein lebender Server committet im Takt von Minuten bis Stunden (13.–16.10.: 160–236 Commits/Tag); der flache Klon muss ausserdem lückenlos sein
+# (jüngste Grenze älter als Fenster + 1 h, siehe _git_autoren). Mit 12 h hätte die Grenze vom 07.12. 22:26 bis 11:26 UTC alles auf «lebt» gehalten.
+SERVER_LEBT_STUNDEN = float(os.environ.get("SERVER_LEBT_STUNDEN", "6"))
 SERVER_AUTOREN = ("luxe-waechter", "luxe-agent")
 REPO_WURZEL = os.environ.get("REPO", "/home/user/aban-news-landing")
 
 
+def _grenzen_ok(grenz_zeiten, stunden, jetzt=None):
+    """True = das Fenster der letzten `stunden` ist lückenlos: jede Grenze des flachen Klons ist älter als Fenster + 1 h (eine Grenze im Fenster
+    oder knapp davor heisst: Commits davor fehlen womöglich). Leere oder riesige Grenzliste = nicht belegbar = False."""
+    if not grenz_zeiten or len(grenz_zeiten) > 500:
+        return False
+    return max(grenz_zeiten) <= (jetzt if jetzt is not None else time.time()) - stunden * 3600 - 3600
+
+
 def _git_autoren(stunden):
-    """Autorennamen aller Commits der letzten `stunden`; wirft bei jedem Zweifel (flacher Klon, git-Fehler)."""
-    flach = subprocess.run(["git", "-C", REPO_WURZEL, "rev-parse", "--is-shallow-repository"],
-                           capture_output=True, text=True, timeout=20, check=True).stdout.strip()
-    if flach != "false":
-        raise RuntimeError("flacher Klon — die Server-Commits könnten fehlen")
-    out = subprocess.run(["git", "-C", REPO_WURZEL, "log", f"--since={int(stunden * 60)} minutes ago", "--format=%an"],
-                         capture_output=True, text=True, timeout=30, check=True).stdout
+    """Autorennamen aller Commits der letzten `stunden`; wirft bei jedem Zweifel (git-Fehler, Fenster nicht lückenlos).
+    Flacher Klon (hier der Normalfall: 57 Grenz-Commits vom 05./06.12.): die Commits NEUER als alle Grenzen sind vollständig — siehe _grenzen_ok."""
+    def git(*a):
+        return subprocess.run(["git", "-C", REPO_WURZEL, *a], capture_output=True, text=True, timeout=30, check=True).stdout
+    if git("rev-parse", "--is-shallow-repository").strip() != "false":
+        try:
+            grenzen = open(os.path.join(git("rev-parse", "--absolute-git-dir").strip(), "shallow")).read().split()
+        except OSError:
+            raise RuntimeError("flacher Klon ohne lesbare Grenzliste")
+        zeiten = [int(t) for t in git("log", "--no-walk=unsorted", "--format=%ct", *grenzen).split()] if 0 < len(grenzen) <= 500 else []
+        if not _grenzen_ok(zeiten, stunden):
+            raise RuntimeError("flacher Klon: Grenze im Fenster oder Liste unbrauchbar — Server-Commits könnten fehlen")
+    out = git("log", f"--since={int(stunden * 60)} minutes ago", "--format=%an")
     return out.splitlines()
 
 
@@ -965,7 +981,7 @@ def selbsttest():
          "CJ-Punkte knapp (16900500)", None, "CJ-1234567890123", None, False, None, True),
         # 08.12.2026 (#1057): kein Server-Commit im Fenster → die Cloud legt eine FRISCHE Bestellung sofort an (vorher: 13 min bis zum Push)
         ("Server TOT: 1 min alte Bestellung → die Cloud legt sofort an", CL, 1, [], ["LX1000"], ["LX1000", EIGEN], OK200, True, "SD",
-         "Server seit 12 h ohne Commit — legt sofort an", ZAHL, "CJ-1234567890123", None, False, STDF, False, {}, False),
+         f"Server seit {SERVER_LEBT_STUNDEN:.0f} h ohne Commit — legt sofort an", ZAHL, "CJ-1234567890123", None, False, STDF, False, {}, False),
         ("Server TOT, createdAt unlesbar → die Cloud legt trotzdem an (kein Warten auf einen toten Rechner)", CL, None, [], ["LX1000"], ["LX1000", EIGEN], OK200,
          True, "SD", "angelegt LX9001", ZAHL, "CJ-1234567890123", None, False, STDF, False, {}, False),
         ("Server TOT, aber LX liegt schon bei CJ (zweiter Blick bleibt) → kein Doppel", CL, 1, ["LX9001"], None, None, OK200, False, None,
@@ -1021,6 +1037,17 @@ def selbsttest():
     ok = gesehen_h == [SERVER_LEBT_STUNDEN]
     fehler += not ok
     print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): Fenster = SERVER_LEBT_STUNDEN ({SERVER_LEBT_STUNDEN:.0f} h) → {gesehen_h}")
+    # _grenzen_ok(): Fenster 6 h, Marge 1 h → Grenze muss älter als 7 h sein
+    jt = 1_800_000_000
+    for name, zeiten, soll in (("Grenze 30 min alt (im Fenster)", [jt - 1800], False), ("Grenze 6,5 h alt (Fenster + 0,5 h) → Marge verletzt", [jt - int(6.5 * 3600)], False),
+                               ("Grenze genau 7 h alt → gerade noch lückenlos", [jt - 7 * 3600], True), ("Grenze 8 h alt", [jt - 8 * 3600], True),
+                               ("mehrere Grenzen: eine davon im Fenster → False", [jt - 40 * 3600, jt - 2 * 3600], False),
+                               ("mehrere Grenzen, alle alt → True", [jt - 40 * 3600, jt - 9 * 3600], True),
+                               ("leere Liste → nicht belegbar", [], False), ("501 Grenzen → nicht belegbar", [jt - 99 * 3600] * 501, False)):
+        ist = _grenzen_ok(zeiten, 6, jetzt=jt)
+        ok = ist is soll
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} _grenzen_ok(): {name} → {ist}")
     # echte git-Abfrage auf diesem Klon: darf nicht abstürzen, liefert ein bool
     ok = isinstance(server_lebt(), bool)
     fehler += not ok
@@ -1033,7 +1060,7 @@ def selbsttest():
             return subprocess.run(["git", *a], cwd=cwd or wd + "/voll", capture_output=True, text=True, check=True, env=dict(os.environ, **(env or {})))
         os.makedirs(wd + "/voll")
         gt("init", "-q")
-        for datei, name, alter_h in (("a", "luxe-waechter", 72), ("b", "Claude", 0)):
+        for datei, name, alter_h in (("r", "Wurzel", 200), ("a", "luxe-waechter", 72), ("b", "Claude", 0)):
             open(wd + "/voll/" + datei, "w").write(datei)
             gt("add", datei)
             t = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=alter_h)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
@@ -1056,9 +1083,30 @@ def selbsttest():
                 _git_autoren(12)
                 ok = False
             except RuntimeError:
-                ok = server_lebt() is True      # flacher Klon → Beleg fehlt → «lebt» (warten wie bisher)
+                ok = server_lebt() is True      # Grenze (jüngster Commit) im Fenster → Beleg fehlt → «lebt» (warten wie bisher)
             fehler += not ok
-            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): flacher Klon wirft → server_lebt()=True")
+            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): flacher Klon, Grenze im Fenster → wirft → server_lebt()=True")
+            # Commit c «jetzt» + Klon mit Tiefe 3 (c, b, a): Grenze = a, 72 h alt (ausserhalb Fenster + 1 h) → Fenster vollständig → kein Server-Commit → False
+            open(wd + "/voll/c", "w").write("c")
+            gt("add", "c")
+            t = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+            gt("-c", "user.name=Claude", "-c", "user.email=x@x.x", "commit", "-q", "-m", "c", "--date", t, env={"GIT_COMMITTER_DATE": t})
+            subprocess.run(["git", "clone", "-q", "--depth", "3", "file://" + wd + "/voll", wd + "/flach2"], capture_output=True, check=True)
+            g["REPO_WURZEL"] = wd + "/flach2"
+            namen2 = _git_autoren(12)
+            ok = sorted(set(namen2)) == ["Claude"] and server_lebt() is False
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} _git_autoren(): flacher Klon mit alter Grenze (72 h) → Fenster vollständig → {sorted(set(namen2))}, server_lebt()=False")
+            # …und ein neuer Server-Commit d in der flachen Spitze (Tiefe 4: d, c, b, a; Grenze a 72 h alt) zählt als lebendig
+            open(wd + "/voll/d", "w").write("d")
+            gt("add", "d")
+            gt("-c", "user.name=luxe-waechter", "-c", "user.email=x@x.x", "commit", "-q", "-m", "d", "--date", t, env={"GIT_COMMITTER_DATE": t})
+            subprocess.run(["git", "clone", "-q", "--depth", "4", "file://" + wd + "/voll", wd + "/flach3"], capture_output=True, check=True)
+            g["REPO_WURZEL"] = wd + "/flach3"
+            namen3 = _git_autoren(12)
+            ok = "luxe-waechter" in namen3 and server_lebt() is True
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} server_lebt(): flacher Klon (Grenze 72 h alt) + neuer luxe-waechter-Commit → {sorted(set(namen3))}, True")
             g["REPO_WURZEL"] = wd + "/nichtda"
             ok = server_lebt() is True          # kein Repo → git-Fehler → «lebt»
             fehler += not ok
