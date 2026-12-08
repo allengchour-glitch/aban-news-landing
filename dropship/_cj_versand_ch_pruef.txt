@@ -17870,3 +17870,5 @@ multifunktionssportuhr-631100	2604130056231631500	7	6.46	ok	landeseite
 weite-damen-hoodie-630000	2607292339131630700	16	10.09	ok	landeseite
 pullover-mit-herz-und-pfoten-print-636500	2606240701261637200	16	10.09	ok	landeseite
 cat-claw-langarmshirt-fur-damen-614600	2606230432131615300	16	10.09	ok	landeseite
+kapuzenpullover-mit-3-4-armeln-627300	2606222322541628000	16	7.53	ok	landeseite
+mini-schmuckkasten-617100	2607300035421618000	16	5.47	ok	landeseite

@@ -1658,7 +1658,8 @@
    "Retro Tischuhr – verschiedene Stile",
    "Stoppuhr für Sport und Training"
   ],
-  "definition": "klassisch = Produkttyp «Uhren», in KEINER Kollektion des Smartwatch-Teilbaums (smartwatches-wearables, smartwatches, fitness-tracker-smartbands, uhrenarmbaender-smartwatch, smartwatch-zubehoer, smarte-brillen-ki), Titel ohne Smart-/Fitness-/Tracker-/Bluetooth-/Pulsmerkmal und kein Uhren-Zubehör (Armband, Gehäuse …)."
+  "definition": "klassisch = Produkttyp «Uhren», in KEINER Kollektion des Smartwatch-Teilbaums (smartwatches-wearables, smartwatches, fitness-tracker-smartbands, uhrenarmbaender-smartwatch, smartwatch-zubehoer, smarte-brillen-ki), Titel ohne Smart-/Fitness-/Tracker-/Bluetooth-/Pulsmerkmal und kein Uhren-Zubehör (Armband, Gehäuse …).",
+  "klassisch_nach_wortliste_des_importers": 171
  },
  "familien": [
   {
@@ -2871,19 +2872,11 @@
   ],
   "neu_7_tage_top_tags": [
    [
-    "gadget",
-    94
-   ],
-   [
-    "dropship",
-    94
-   ],
-   [
-    "tech",
-    94
-   ],
-   [
     "cj-real",
+    94
+   ],
+   [
+    "gadget",
     94
    ],
    [
@@ -2892,6 +2885,14 @@
    ],
    [
     "neuheit",
+    94
+   ],
+   [
+    "dropship",
+    94
+   ],
+   [
+    "tech",
     94
    ],
    [
@@ -2923,7 +2924,7 @@
     5
    ],
    [
-    "kat-handy",
+    "kat-laden",
     4
    ]
   ],

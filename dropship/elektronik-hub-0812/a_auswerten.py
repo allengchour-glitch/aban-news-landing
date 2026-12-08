@@ -292,6 +292,11 @@ def haupt():
                        "uhrenarmbaender-smartwatch, smartwatch-zubehoer, smarte-brillen-ki), Titel ohne Smart-/Fitness-/Tracker-/Bluetooth-/Pulsmerkmal und kein Uhren-Zubehör (Armband, Gehäuse …)."),
     }
     smart_kl = [p for p in kl_streng]  # alle Typ-Uhren ausserhalb des Smartwatch-Teilbaums
+    try:   # zweite Zählung mit der Smart-Wortliste des Importers (automation/data/gruppenstempel_typ.json): kein Smartwatch-Teilbaum UND Titel ohne smart_wort
+        rx_imp = re.compile(lade(os.path.join(os.path.dirname(os.path.dirname(HIER)), "automation", "data", "gruppenstempel_typ.json"))["smart_wort"], re.I)
+        out["uhren"]["klassisch_nach_wortliste_des_importers"] = sum(1 for p in kl_streng if not rx_imp.search(p["title"]))
+    except Exception as e:   # Wortliste nicht lesbar: nur die eigene Zählung
+        out["uhren"]["klassisch_nach_wortliste_des_importers"] = None
 
     # ── Smartwatch-Familie + Menü-Familien ──
     fam = collections.OrderedDict()
