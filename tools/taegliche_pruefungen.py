@@ -81,6 +81,15 @@ PRUEFUNGEN = [
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
+    # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
+    # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
+    ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),
+    ("REEL-CAPTIONS-MUTATION", [NODE, "automation/lib/reel_captions_test.mjs", "--mutation"], "exit", "_test.mjs"),
+    # 08.12.2026 C2-pin-reserviert: der Pin-Poster pinnt keine Ware, die in automation/reels_seed.csv als Reel/Short steht (ready/pending/posting/posted). Hermetischer Test
+    # (Poster läuft echt im Wegwerf-Ordner, Shopify gefälscht, 55 Prüfungen, ca. 2 s) und das Messgerät «dieselbe Ware in mehr als einem Eintrag» (Pins, Reel-Queue, Medien-Ledger,
+    # 7 Tage), das nur Fälle NACH der Reparatur zählt (der Einzelfall vom 03./04.12. bleibt bis ca. 10.12. im Fenster).
+    ("PIN-RESERVIERT-TEST", [NODE, "automation/pin_reserviert_test.mjs"], "exit", "_test.mjs"),
+    ("PIN-DOPPEL", [NODE, "automation/pin_doppel_zaehlen.mjs", "--pruefen", "--nach", "2026-12-08T08:10:00Z"], "wache", "--pruefen"),
     # Browser-Messung am Live-Shop (Chromium, Handy 390×844), steht zuletzt: die teure, netzabhängige Prüfung läuft nach den billigen. Eichprobe und Gegenprobe sind im Werkzeug.
     ("POD-KAUFLEISTE", [NODE, "tools/pod_kaufleiste_wache.mjs"], "wache", "pod_kaufleiste_wache.mjs"),
 ]

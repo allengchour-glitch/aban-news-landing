@@ -18257,3 +18257,6 @@ herren-sneaker-mit-unsichtbarer-fersenerhohung-614700	2607231330061615400	16	16.
 ki-sprachubersetzer-kopfhorer-634900	2607170402161635800	7	7.19	ok	landeseite
 over-ear-bluetooth-kopfhorer-mit-anc-639600	2607150135381630300	7	14.01	ok	landeseite
 sportlich-elegante-sneaker-mit-diskreter-erhoh-627100	2607231203471627800	16	17.42	ok	landeseite
+butterfly-bluetooth-earphones-617900	2607140906511619000	7	7.01	ok	landeseite
+bluetooth-earphones-sport-non-in-ear-612700	2607140244581613300	7	6.38	ok	landeseite
+sommer-mesh-freizeitschuhe-mit-hohenerhohung-633600	2607230837141634200	16	18.53	ok	landeseite
