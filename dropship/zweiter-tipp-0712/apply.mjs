@@ -52,6 +52,7 @@ const ALT1 = `  /* LX-KAUFLEISTE-0312: hat die Besucherin selbst eine Ausfuehrun
 `;
 const NEU1 = ALT1 + `  /* ${MARKE}: der erste Tipp (Sprung zur Auswahl) ist erfolgt; der naechste legt die angezeigte Ausfuehrung ein. */
   #lxBereit = false;
+  #lxBereitSeit = 0;
 `;
 const ALT2 = `    super.connectedCallback();
 
@@ -67,15 +68,21 @@ const ALT3 = `    if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaeh
       return;
     }
 `;
-const NEU3 = `    // ${MARKE}: Tipp 1 springt zur Auswahl und merkt es sich, Tipp 2 legt die angezeigte Ausfuehrung ein.
-    // Nur Seiten mit data-lx-leiste='an'; die Rizinus-Seite ('aus') springt wie bisher.
-    if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt && !(this.dataset.lxLeiste === 'an' && this.#lxBereit)) {
-      this.#lxZurAuswahl();
-      if (this.dataset.lxLeiste === 'an') {
-        this.#lxBereit = true;
-        this.#lxLabel();
+const NEU3 = `    // ${MARKE}: Tipp 1 springt zur Auswahl und merkt es sich, Tipp 2 legt die angezeigte Ausfuehrung ein
+    // (ein Doppeltipp innerhalb von 0,7 s zaehlt nicht als Tipp 2). Nur Seiten mit data-lx-leiste='an'; die Rizinus-Seite ('aus') springt wie bisher.
+    if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt) {
+      if (this.dataset.lxLeiste !== 'an') {
+        this.#lxZurAuswahl();
+        return;
       }
-      return;
+      if (!this.#lxBereit) {
+        this.#lxZurAuswahl();
+        this.#lxBereit = true;
+        this.#lxBereitSeit = Date.now();
+        this.#lxLabel();
+        return;
+      }
+      if (Date.now() - this.#lxBereitSeit < 700) return;
     }
 `;
 const ALT4 = `  #lxLabel() {
@@ -187,8 +194,9 @@ function selbsttest() {
   pruefe('Rundlauf: entfernen(einfuegen(x)) === x', entfernen(neu) === basis);
   pruefe('Idempotenz: einfuegen(einfuegen(x)) === einfuegen(x)', einfuegen(neu) === neu);
   pruefe('Alle Marken der Vorlage bleiben (LX-KAUFLEISTE-0312, lxZurAuswahl, earlyMobile, #lxGewaehlt)', ['LX-KAUFLEISTE-0312', 'lxZurAuswahl', 'earlyMobile', '#lxGewaehlt'].every((m) => neu.includes(m)));
-  pruefe('Rizinus-Schutz: nur bei data-lx-leiste === \'an\' wird gemerkt oder beschriftet', neu.includes("this.dataset.lxLeiste === 'an' && this.#lxBereit") && /if \(this\.dataset\.lxLeiste === 'an'\) \{\s*this\.#lxBereit = true;/.test(neu) && neu.includes("if (this.dataset.lxLeiste !== 'an') return;\n    const offen"));
-  pruefe('Tipp 2 fällt durch zum bisherigen Einlegen (puppet-Klick bleibt nach der Bedingung)', neu.indexOf("!(this.dataset.lxLeiste === 'an' && this.#lxBereit)") < neu.indexOf("this.#targetAddToCartButton.dataset.puppet = 'true'"));
+  pruefe("Rizinus-Schutz: bei data-lx-leiste !== 'an' springt der Tipp wie bisher und merkt nichts", neu.includes("if (this.dataset.lxLeiste !== 'an') {\n        this.#lxZurAuswahl();\n        return;\n      }\n      if (!this.#lxBereit) {") && neu.includes("if (this.dataset.lxLeiste !== 'an') return;\n    const offen"));
+  pruefe('Tipp 2 fällt durch zum bisherigen Einlegen (der puppet-Klick steht hinter der Bedingung)', neu.indexOf('if (Date.now() - this.#lxBereitSeit < 700) return;') > 0 && neu.indexOf('if (Date.now() - this.#lxBereitSeit < 700) return;') < neu.indexOf("this.#targetAddToCartButton.dataset.puppet = 'true'"));
+  pruefe('Doppeltipp-Sperre 700 ms steht hinter Tipp 1 und vor dem Einlegen', neu.includes('this.#lxBereitSeit = Date.now();') && neu.includes('< 700) return;'));
   pruefe('CSS steht als ein JSON-Literal im Soll (keine Zeilenumbrüche im String), nur Handy-Abfrage', neu.includes('stil.textContent = ' + JSON.stringify(CSS) + ';') && CSS.includes('@media screen and (max-width: 749px)') && !CSS.includes('@media screen and (min-width'));
   pruefe('Alle CSS-Regeln tragen den Selektor von «bereit» (kein Durchschlagen auf andere Zustände)', CSS.split('\n').filter((l) => /^\s{2}.*\{/.test(l) && !/^\s{2}:lang/.test(l)).every((l) => l.includes("[data-lx-bereit='true']")) && CSS.includes(":lang(fr) " + SEL));
   pruefe('Ausser den fünf Änderungen ist nichts verändert', AENDERUNGEN.reduce((t, [, von, n]) => t.replace(n, () => von), neu) === basis);

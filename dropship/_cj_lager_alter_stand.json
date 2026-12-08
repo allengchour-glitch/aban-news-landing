@@ -1,30 +1,32 @@
 {
- "zeit": 1796620530.246772,
- "ampel": "✓",
- "gruende": [],
+ "zeit": 1796693601.1407485,
+ "ampel": "⚠️",
+ "gruende": [
+  "8 besuchte Produkte nie gültig geprüft"
+ ],
  "besucht": {
-  "n": 1005,
-  "nie": 0,
-  "median_t": 0.7,
-  "p90_t": 1.8,
-  "ueber": 0,
+  "n": 1020,
+  "nie": 8,
+  "median_t": 1.5,
+  "p90_t": 1.7,
+  "ueber": 4,
   "ueber_t": 7
  },
  "bestellt": {
-  "n": 28,
+  "n": 29,
   "nie": 0,
-  "median_t": 0.9,
-  "p90_t": 1.8,
+  "median_t": 1.7,
+  "p90_t": 1.7,
   "ueber": 0,
   "ueber_t": 3
  },
  "alle": {
-  "n": 55979,
-  "nie": 19252,
-  "median_t": 47.2,
-  "p90_t": 49.3,
-  "ueber": 28145,
+  "n": 56788,
+  "nie": 19370,
+  "median_t": 48.0,
+  "p90_t": 50.2,
+  "ueber": 28102,
   "ueber_t": 30
  },
- "pruefungen_7t": 7284
+ "pruefungen_7t": 8079
 }

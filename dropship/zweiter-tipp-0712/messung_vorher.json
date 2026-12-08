@@ -1,0 +1,275 @@
+{
+ "label": "vorher",
+ "zeit": "2026-12-08T01:24:22.254Z",
+ "jsDatei": null,
+ "seiten": [
+  {
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "art": "hoch",
+   "status": 429
+  },
+  {
+   "pfad": "/products/halskette-rosee-kristall-tropfen-silber",
+   "art": "hoch",
+   "status": 429
+  },
+  {
+   "pfad": "/products/cardigan-mit-kapuze-und-vier-knopfen-638100",
+   "art": "kurz",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 194,
+     "w": 71,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68,
+     "unten": 952
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfZeile1": "Auswählen",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "preisBox": {
+     "x": 194,
+     "w": 71,
+     "r": 265
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachTipp1Steht": false,
+   "warenkorbGeleert": -1,
+   "jsFehler": []
+  },
+  {
+   "pfad": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+   "art": "kontrolle",
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 752,
+     "h": 92,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "aus",
+     "waehlen": null,
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "In den Warenkorb legen",
+    "knopfZeile1": "",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 327,
+     "w": 52,
+     "h": 52,
+     "r": 379
+    },
+    "preisBox": {
+     "x": 246,
+     "w": 66,
+     "r": 312
+    },
+    "ausfuehrungInLeiste": "Khaki / Bauchwickel · Knöpfe",
+    "preisInLeiste": "CHF 17.90",
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "auswahl": {
+     "oben": 961,
+     "hoehe": 383,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "stilBlockDa": false,
+   "nachTipp1": {
+    "scrollY": 889,
+    "leiste": {
+     "stuck": "true",
+     "y": 752,
+     "h": 92,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "aus",
+     "waehlen": null,
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "In den Warenkorb legen",
+    "knopfZeile1": "",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 327,
+     "w": 52,
+     "h": 52,
+     "r": 379
+    },
+    "preisBox": {
+     "x": 246,
+     "w": 66,
+     "r": 312
+    },
+    "ausfuehrungInLeiste": "Khaki / Bauchwickel · Knöpfe",
+    "preisInLeiste": "CHF 17.90",
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 383,
+     "sichtbarPx": 383
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachTipp1Steht": true,
+   "nachTipp2": {
+    "scrollY": 889,
+    "leiste": {
+     "stuck": "true",
+     "y": 752,
+     "h": 92,
+     "unten": 844
+    },
+    "host": {
+     "leiste": "aus",
+     "waehlen": null,
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "In den Warenkorb legen",
+    "knopfZeile1": "",
+    "knopfZeile2": "",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 327,
+     "w": 52,
+     "h": 52,
+     "r": 379
+    },
+    "preisBox": {
+     "x": 246,
+     "w": 66,
+     "r": 312
+    },
+    "ausfuehrungInLeiste": "Khaki / Bauchwickel · Knöpfe",
+    "preisInLeiste": "CHF 17.90",
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 383,
+     "sichtbarPx": 383
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390,
+    "fensterBreite": 390
+   },
+   "warenkorbNachTipp2": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "warenkorbGeleert": -1,
+   "jsFehler": []
+  }
+ ]
+}

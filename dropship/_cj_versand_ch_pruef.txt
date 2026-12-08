@@ -17636,3 +17636,9 @@ wasserdichter-fahrradtasche-625400	2607290333451626300	16	6.51	ok	landeseite
 kapuzenpulli-langarm-631100	2607281252061631800	16	11.69	ok	landeseite
 erweiterbare-reisetasche-mit-kompression-609600	2606020914171600200	16	25.65	ok	landeseite
 bauchtrainer-fur-frauen-632500	2605271035481633100	16	7.13	ok	landeseite
+business-laptop-rucksack-mit-viel-stauraum-629300	2604102351431629700	16	24.06	ok	landeseite
+retro-pullover-fur-damen-603100	2607290236321603900	16	10.55	ok	landeseite
+strickpullover-mit-diagonalen-knopfen-637600	2607290209251638600	16	11.64	ok	landeseite
+quadratischer-kissenbezug-mit-ruschen-604500	2607290211371605400	16	6.80	ok	landeseite
+multifunktionaler-metall-kartenhalter-mit-rfid-638700	2607290542261639400	16	6.27	ok	landeseite
+hollow-out-strickweste-mit-wellenmuster-616000	2607281201371616600	16	7.99	ok	landeseite
