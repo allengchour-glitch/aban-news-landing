@@ -1,0 +1,139 @@
+{
+ "stand": "2026-12-08T00:26Z",
+ "befund": "Die Bedingungsliste des Farbfelds shopify.color-pattern (10'927 Kategorien) ist gegenüber Shopifys Taxonomie veraltet: diese Kategorien haben laut Taxonomie das Merkmal «Color», stehen aber nicht in der Liste. Produkte darin können das Farbfeld nicht tragen (metafieldsSet wird abgelehnt), erscheinen also nicht im Storefront-Filter «Farbe».",
+ "quelle": "Admin-API metafieldDefinition(shopify.color-pattern).constraints gegen taxonomy-Knoten (nodes(ids) → attributes); Produkte mit erkannter Farbe aus /tmp/farbmuster_export.jsonl und automation/farbmuster_filter.grundfarben",
+ "kategorien_mit_color_laut_taxonomie_aber_nicht_in_liste": [
+  {
+   "kategorie": "aa-6-11",
+   "name": "Apparel & Accessories > Jewelry > Watches",
+   "produkte_mit_erkannter_farbe": 1621
+  },
+  {
+   "kategorie": "aa-6-12",
+   "name": "Apparel & Accessories > Jewelry > Smart Watches",
+   "produkte_mit_erkannter_farbe": 667
+  },
+  {
+   "kategorie": "hg-3-64",
+   "name": "Home & Garden > Decor > Throw Pillows",
+   "produkte_mit_erkannter_farbe": 478
+  },
+  {
+   "kategorie": "hg-15-1-9",
+   "name": "Home & Garden > Linens & Bedding > Bedding > Pillows",
+   "produkte_mit_erkannter_farbe": 73
+  },
+  {
+   "kategorie": "hg-3-15",
+   "name": "Home & Garden > Decor > Chair & Sofa Cushions",
+   "produkte_mit_erkannter_farbe": 65
+  },
+  {
+   "kategorie": "hg-3-5",
+   "name": "Home & Garden > Decor > Backrest Pillows",
+   "produkte_mit_erkannter_farbe": 36
+  },
+  {
+   "kategorie": "hg-16",
+   "name": "Home & Garden > Parasols & Rain Umbrellas",
+   "produkte_mit_erkannter_farbe": 13
+  },
+  {
+   "kategorie": "hg-3-26",
+   "name": "Home & Garden > Decor > Door Mats",
+   "produkte_mit_erkannter_farbe": 8
+  },
+  {
+   "kategorie": "sg-4-1-3-5",
+   "name": "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Diving & Snorkeling > Diving & Snorkeling Masks",
+   "produkte_mit_erkannter_farbe": 3
+  },
+  {
+   "kategorie": "os-11-11-7-3",
+   "name": "Office Supplies > Office Instruments > Writing & Drawing Instruments > Pens & Pencils > Pens",
+   "produkte_mit_erkannter_farbe": 3
+  },
+  {
+   "kategorie": "sg-4-4-2-13",
+   "name": "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Parts > Bicycle Saddles",
+   "produkte_mit_erkannter_farbe": 3
+  },
+  {
+   "kategorie": "ha-8-3-3",
+   "name": "Hardware > Heating, Ventilation & Air Conditioning > HVAC Controls > Thermostats",
+   "produkte_mit_erkannter_farbe": 3
+  },
+  {
+   "kategorie": "fr-24-1-2",
+   "name": "Furniture > Tables > Accent Tables > End Tables",
+   "produkte_mit_erkannter_farbe": 2
+  },
+  {
+   "kategorie": "ha-15-20-1",
+   "name": "Hardware > Tools > Hammers > Manual Hammers",
+   "produkte_mit_erkannter_farbe": 2
+  },
+  {
+   "kategorie": "hb-1-8-4",
+   "name": "Health & Beauty > Health Care > First Aid > First Aid Kits",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "ha-15-55",
+   "name": "Hardware > Tools > Putty Knives & Scrapers",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "fr-24-6",
+   "name": "Furniture > Tables > Nightstands",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "sg-4-12-5",
+   "name": "Sporting Goods > Outdoor Recreation > Inline & Roller Skating > Roller Skates",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "sg-4-17-2-3",
+   "name": "Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding > Ski & Snowboard Goggles",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "ha-15-36-1",
+   "name": "Hardware > Tools > Measuring Tools & Sensors > Air Quality Meters",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "hg-12-1-7-9",
+   "name": "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Pruning Shears",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "ae-3-3-5",
+   "name": "Arts & Entertainment > Party & Celebration > Special Effects > Special Effects Lighting",
+   "produkte_mit_erkannter_farbe": 1
+  },
+  {
+   "kategorie": "ha-15-11-5",
+   "name": "Hardware > Tools > Cutters > Pipe Cutters",
+   "produkte_mit_erkannter_farbe": 1
+  }
+ ],
+ "produkte_betroffen_summe": 2986,
+ "weitere_kategorien_ohne_color_in_taxonomie": {
+  "kategorien": 128,
+  "produkte": 813,
+  "hinweis": "zu Recht ohne Farbfeld"
+ },
+ "reparatur_per_api": "geprüft 08.12.2026 00:25 UTC: metafieldDefinitionUpdate(constraintsUpdates create aa-6-12, aa-6-11) → ACCESS_DENIED (Namensraum shopify; der App-Zugang darf diese Standard-Definition nicht ändern). Nichts geschrieben, Liste danach unverändert (10'927).",
+ "wirkung_auf_elektronik_hub_aktiv": {
+  "smart_watches": {
+   "mit_farb_option_ohne_farbfeld": 578,
+   "gesamt_im_hub": 738
+  },
+  "watches": {
+   "mit_farb_option_ohne_farbfeld": 140,
+   "gesamt_im_hub": 190
+  }
+ }
+}
