@@ -430,3 +430,11 @@
 | Urteil | Beleg | Produkt |
 |---|---|---|
 | unklar | CJ nicht erreicht | [LEMFO Y99 Kinder Smartwatch mit 4G & GPS](https://luxestyle.ch/products/lemfo-y99-kinder-smartwatch-mit-4g-gps-323584) |
+
+## Lauf 2026-12-08 02:02 UTC
+
+| Urteil | Beleg | Produkt |
+|---|---|---|
+| bluetooth | Bluetooth | [Smartwatch Männer Herzfrequenz Schlaf Tracker](https://luxestyle.ch/products/smartwatch-manner-herzfrequenz-schlaf-tracker-426368) |
+| unklar |  | [Kinder-Smartwatch mit Telefonfunktion, 1,3 Zoll](https://luxestyle.ch/products/kinder-smartwatch-mit-telefonfunktion-1-3-zoll-f77bd5) |
+| unklar |  | [Smartwatch für Kinder mit Ortungsfunktion](https://luxestyle.ch/products/smartwatch-fur-kinder-mit-ortungsfunktion-930624) |

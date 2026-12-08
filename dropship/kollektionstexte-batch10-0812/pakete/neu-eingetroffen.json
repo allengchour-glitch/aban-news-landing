@@ -2,7 +2,7 @@
  "handle": "neu-eingetroffen",
  "titel": "Neuheiten 2026",
  "aktiv_gelesen": 250,
- "produkte_gesamt_laut_shop": 27593,
+ "produkte_gesamt_laut_shop": 27624,
  "beschreibung_alt_html": "<p>Frisch im Sortiment: Hier findest du Neuheiten von Mode und Schmuck über Gadgets bis Home &amp; Living. Neue Artikel kommen laufend dazu. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.</p>",
  "seo_alt": {
   "title": "Neuheiten 2026 kaufen | LuxeStyle Schweiz",
@@ -345,12 +345,12 @@
    "titel": "Spass-Elektronik & RC"
   },
   {
-   "handle": "startseite-pool-herrenmode",
-   "titel": "Startseite Pool Herrenmode"
-  },
-  {
    "handle": "uhren",
    "titel": "Uhren"
+  },
+  {
+   "handle": "schmuck-uhren",
+   "titel": "Schmuck & Uhren"
   }
  ],
  "gruppe": "batch10"
