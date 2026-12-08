@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 08:45 UTC",
+ "stand": "08.12.2026 09:09 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -61,11 +61,11 @@
      "titel": "Gemini: 5 Dollar Guthaben laden (Reels prüfen)",
      "dauer": "3 Min.",
      "art": "klick",
-     "warum": "**Geprüft 08.12. 07:50 UTC:** beide Gemini-Schlüssel antworten «Your prepayment credits are depleted» (HTTP 402). Auch der neue Schlüssel von gestern Abend liegt in einem Projekt mit Prepaid-Abrechnung, nicht im Gratis-Tarif. Ohne Guthaben prüft die Bild-Jury nichts: Instagram stand 33 Stunden, YouTube 22 Stunden ohne Reel. Bis es geladen ist, urteile ich selbst über die wartenden Reels (das geht, kostet aber jede Runde Zeit). Ein Urteil kostet nur etwa einen halben Rappen, 5 Dollar reichen für Monate.",
+     "warum": "**Geprüft 08.12. 09:10 UTC:** beide Gemini-Schlüssel antworten «Your prepayment credits are depleted» (HTTP 402). Dein Screenshot zeigt es: beide Schlüssel (…e5Ug von gestern Abend und …5u4A vom 08.11.) liegen im Projekt «Luxestyle» auf demselben «Mein Rechnungskonto» (Preisstufe 2). **Das Guthaben gilt fürs ganze Rechnungskonto, nicht pro Projekt** (Google-Doku: sinkt das Guthaben auf 0, stehen alle Schlüssel aller verknüpften Projekte still) — es ist also egal, welche Zeile du antippst. Ohne Guthaben prüft die Bild-Jury nichts: Instagram stand 33 Stunden, YouTube 22 Stunden ohne Reel. Bis es geladen ist, urteile ich selbst über die wartenden Reels (das geht, kostet aber jede Runde Zeit). Ein Urteil kostet nur etwa einen halben Rappen, 5 Dollar reichen für Monate.",
      "schritte": [
-      "Brave öffnen: https://aistudio.google.com/projects (mit dem Google-Konto, mit dem du den Schlüssel erstellt hast).",
-      "Das Projekt des Schlüssels wählen → Abrechnung («Billing») → «Guthaben hinzufügen» (Prepaid) → 5 Dollar.",
-      "Mehr ist nicht zu tun: die Sitzung testet den Schlüssel selbst."
+      "Brave öffnen: https://aistudio.google.com/billing (alternativ auf der Seite «API-Schlüssel» das Dollar-Zeichen rechts in einer Zeile antippen). Google-Konto wie bisher.",
+      "«Guthaben kaufen» («Buy credits») → 5 Dollar (Mindestbetrag) → bezahlen.",
+      "Mehr ist nicht zu tun: die Sitzung testet beide Schlüssel selbst."
      ],
      "einfuege": [],
      "danach": "Die Sitzung schickt eine Testanfrage; bei HTTP 200 löscht sie die Sperrmarken, und die Jury läuft wieder über Gemini."
