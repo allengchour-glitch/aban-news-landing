@@ -865,3 +865,6 @@ slug:seifenblumenstrauss-rose-im-geschenkkarton
 name:klebebheinlagenmitpushupeffekt
 pid:16769311768967
 slug:klebe-bh-einlagen-mit-push-up-effekt
+name:mundduscheelektrisch3modikabellos
+pid:16769679491463
+slug:munddusche-elektrisch-3-modi-kabellos
