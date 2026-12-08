@@ -2,7 +2,7 @@
  "handle": "elektronik-handy",
  "titel": "Handy-Zubehör",
  "aktiv_gelesen": 58,
- "produkte_gesamt_laut_shop": 100,
+ "produkte_gesamt_laut_shop": 101,
  "beschreibung_alt_html": "<p>📱 Handy-Zubehör bei LuxeStyle — kuratierte Auswahl, Schweizer Online-Shop.</p>",
  "seo_alt": {
   "title": "Handy-Zubehör | LuxeStyle",
@@ -117,24 +117,16 @@
  ],
  "verwandte_kollektionen": [
   {
+   "handle": "elektronik-technik",
+   "titel": "Elektronik & Technik"
+  },
+  {
    "handle": "handy-zubehoer",
    "titel": "Handy-Zubehör"
   },
   {
    "handle": "handy-halterungen",
    "titel": "Halterungen & MagSafe"
-  },
-  {
-   "handle": "elektronik-technik",
-   "titel": "Elektronik & Technik"
-  },
-  {
-   "handle": "handyhalter-staender",
-   "titel": "Handyhalter & Ständer"
-  },
-  {
-   "handle": "gadgets",
-   "titel": "Coole Gadgets"
   },
   {
    "handle": "elektronik-nach-anschluss",
@@ -145,8 +137,16 @@
    "titel": "Spass-Elektronik & RC"
   },
   {
-   "handle": "elektronik-kleinteile",
-   "titel": "Elektronik-Zubehör & Kleinteile"
+   "handle": "handy-laden",
+   "titel": "Ladegeräte & Kabel"
+  },
+  {
+   "handle": "auto-handy",
+   "titel": "Auto & Handy"
+  },
+  {
+   "handle": "handyhalter-staender",
+   "titel": "Handyhalter & Ständer"
   }
  ],
  "gruppe": "batch10"

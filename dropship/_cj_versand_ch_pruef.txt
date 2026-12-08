@@ -17648,3 +17648,5 @@ leopard-print-kissenbezug-baumwoll-leinen-615800	2607290202561616800	16	6.96	ok	
 elegantes-fishtail-midikleid-626300	2607281035561627000	16	7.80	ok	landeseite
 multifunktionaler-freihand-reinigungshelfer-607500	2607290514081608600	16	11.59	ok	landeseite
 gps-tracker-fur-katzen-und-hunde-637800	2607290217381638500	7	7.55	ok	landeseite
+hundefuhrleine-mit-elastischem-bauchgurt-627300	2604250831471627800	16	7.12	ok	landeseite
+titan-besteck-set-3-in-1-grau-630000	2607280956521630900	16	5.06	ok	landeseite

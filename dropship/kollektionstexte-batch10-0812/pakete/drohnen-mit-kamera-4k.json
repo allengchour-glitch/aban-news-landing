@@ -126,8 +126,16 @@
    "titel": "Drohnen & FPV"
   },
   {
+   "handle": "spass-elektronik",
+   "titel": "Spass-Elektronik & RC"
+  },
+  {
    "handle": "drohnen-mini-faltbar",
    "titel": "Minidrohnen & Falt-Drohnen"
+  },
+  {
+   "handle": "elektronik-technik",
+   "titel": "Elektronik & Technik"
   },
   {
    "handle": "kameradrohnen-quadrocopter",
@@ -138,20 +146,12 @@
    "titel": "Fahrzeuge & RC"
   },
   {
-   "handle": "elektronik-technik",
-   "titel": "Elektronik & Technik"
-  },
-  {
    "handle": "gadgets",
    "titel": "Coole Gadgets"
   },
   {
    "handle": "trends-gadgets",
    "titel": "Trends & Gadgets"
-  },
-  {
-   "handle": "sub-baby-kids",
-   "titel": "Kinder & Baby"
   }
  ],
  "gruppe": "batch10"

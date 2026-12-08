@@ -210,14 +210,6 @@
    "titel": "Lederrucksäcke & Kunstleder-Rucksäcke"
   },
   {
-   "handle": "rucksaecke",
-   "titel": "Rucksäcke"
-  },
-  {
-   "handle": "laptop-business-rucksaecke",
-   "titel": "Laptop-Rucksäcke & Business-Rucksäcke"
-  },
-  {
    "handle": "sub-taschen",
    "titel": "Taschen & Rucksäcke"
   },
@@ -228,6 +220,14 @@
   {
    "handle": "damen-weitere-taschen",
    "titel": "Weitere Taschen & Rucksäcke"
+  },
+  {
+   "handle": "rucksaecke",
+   "titel": "Rucksäcke"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "titel": "Laptop-Rucksäcke & Business-Rucksäcke"
   },
   {
    "handle": "laptop-mit-usb",

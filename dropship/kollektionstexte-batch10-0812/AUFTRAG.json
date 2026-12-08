@@ -1,0 +1,1628 @@
+{
+ "erstellt": "2026-12-08T01:40Z",
+ "werkzeug": "automation/kollektionstexte_batch10_0812.py --auftrag-bauen",
+ "folgeaufgabe": "dropship/alle-aufgaben-0612/FOLGEAUFGABEN.md Punkt 6",
+ "handles": [
+  "neu-eingetroffen",
+  "konsolen-zubehoer",
+  "smartwatches-anruf",
+  "konsolen-zubehoer-ladestationen",
+  "usb-lade-rucksaecke",
+  "tisch-nachttischlampen",
+  "elektronik-handy",
+  "drohnen-mit-kamera-4k",
+  "nagellampen-fraeser"
+ ],
+ "entfernt": [],
+ "abweichungen_zur_folgeaufgabe": [
+  "elektronik-handy: Folgeaufgabe 99, Shop zählt 101 (productsCount)",
+  "elektronik-handy: nur 58 aktiv (Folgeaufgabe 99, der Rest ist DRAFT)",
+  "drohnen-mit-kamera-4k: nur 59 aktiv (Folgeaufgabe 93, der Rest ist DRAFT)"
+ ],
+ "stichprobe": {
+  "max_aktiv": 250,
+  "max_titel": 250,
+  "hinweis": "1207: 60/40; hier alle aktiven Mitglieder bis 250 (Format gleich, Belegprüfung nur mit mehr Titeln)"
+ },
+ "gesperrte_link_ziele": {
+  "kontrolle_1207": 86,
+  "behandelt_1207": 80,
+  "quelle": "dropship/kollektionstexte-1207/zuteilung.json",
+  "behandelte_erlaubt": false
+ },
+ "je_handle": {
+  "neu-eingetroffen": {
+   "titel": "Neuheiten 2026",
+   "produkte": 27593,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "neuheit"
+     }
+    ]
+   },
+   "aktiv_gelesen": 250,
+   "kopf_woerter": 32,
+   "kopf_html": "<p>Frisch im Sortiment: Hier findest du Neuheiten von Mode und Schmuck über Gadgets bis Home &amp; Living. Neue Artikel kommen laufend dazu. Gratis-Versand in der Schweiz ab CHF 50, 30 Tage Rückgabe.</p>",
+   "schutzbloecke": {
+    "vorhanden": false,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": false
+   },
+   "kopf_hinweis": "Kopf trägt Zusage «Frisch», Zusage/Preis/Land «Gratis» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
+   "gate_gruppen": [
+    "frische"
+   ],
+   "nachbarn": [
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 4611
+    },
+    {
+     "handle": "sub-taschen",
+     "titel": "Taschen & Rucksäcke",
+     "produkte": 3960,
+     "grund": [
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 3912
+    },
+    {
+     "handle": "herren-weitere-taschen",
+     "titel": "Weitere Taschen & Rucksäcke",
+     "produkte": 2171,
+     "grund": [
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 2162
+    },
+    {
+     "handle": "damen-weitere-taschen",
+     "titel": "Weitere Taschen & Rucksäcke",
+     "produkte": 1841,
+     "grund": [
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 1829
+    },
+    {
+     "handle": "elektronik-nach-anschluss",
+     "titel": "Elektronik nach Anschluss",
+     "produkte": 1583,
+     "grund": [
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 1574
+    },
+    {
+     "handle": "spass-elektronik",
+     "titel": "Spass-Elektronik & RC",
+     "produkte": 744,
+     "grund": [
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 250 Mitgliedern"
+     ],
+     "punkte": 133.6,
+     "aktiv": 403
+    },
+    {
+     "handle": "startseite-pool-herrenmode",
+     "titel": "Startseite Pool Herrenmode",
+     "produkte": 20,
+     "grund": [
+      "Produkttyp «Herrenmode» ≈ Handle-Stichwort «herrenmode»: 20 von 250 Mitgliedern"
+     ],
+     "punkte": 132.0,
+     "aktiv": 20
+    },
+    {
+     "handle": "uhren",
+     "titel": "Uhren",
+     "produkte": 4312,
+     "grund": [
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 18 von 250 Mitgliedern"
+     ],
+     "punkte": 128.8,
+     "aktiv": 2997
+    },
+    {
+     "handle": "schmuck-uhren",
+     "titel": "Schmuck & Uhren",
+     "produkte": 3798,
+     "grund": [
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 18 von 250 Mitgliedern"
+     ],
+     "punkte": 128.8,
+     "aktiv": 2242
+    },
+    {
+     "handle": "uhren-herren",
+     "titel": "Herrenuhren",
+     "produkte": 1451,
+     "grund": [
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 18 von 250 Mitgliedern"
+     ],
+     "punkte": 128.8,
+     "aktiv": 922
+    },
+    {
+     "handle": "startseite-pool-damenmode",
+     "titel": "Startseite Pool Damenmode",
+     "produkte": 20,
+     "grund": [
+      "Produkttyp «Damenmode» ≈ Handle-Stichwort «damenmode»: 17 von 250 Mitgliedern"
+     ],
+     "punkte": 127.2,
+     "aktiv": 20
+    },
+    {
+     "handle": "sub-kueche",
+     "titel": "Küche & Kochen",
+     "produkte": 4092,
+     "grund": [
+      "Produkttyp «Küche & Bar» ≈ Handle-Stichwort «kueche»: 16 von 250 Mitgliedern"
+     ],
+     "punkte": 125.6,
+     "aktiv": 2247
+    },
+    {
+     "handle": "hype-jetzt",
+     "titel": "🔥 Gerade im Trend",
+     "produkte": 65,
+     "grund": [
+      "redaktionell: Schwester-Seite der Startseite"
+     ],
+     "punkte": 0,
+     "aktiv": 65
+    },
+    {
+     "handle": "trends-gadgets",
+     "titel": "Trends & Gadgets",
+     "produkte": 4244,
+     "grund": [
+      "redaktionell: Schwester-Seite der Startseite"
+     ],
+     "punkte": 0,
+     "aktiv": 2768
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "led": 14,
+    "edelstahl": 9,
+    "usb": 9,
+    "leder": 8,
+    "retro": 6,
+    "wasserdicht": 6,
+    "baumwolle": 5,
+    "bluetooth": 4,
+    "glas": 4,
+    "holz": 4,
+    "magnet": 4,
+    "plüsch": 4,
+    "silikon": 4,
+    "slim": 4,
+    "strick": 4,
+    "aluminium": 3,
+    "kristall": 3,
+    "mesh": 3,
+    "stahl": 3,
+    "atmungsaktiv": 2,
+    "canvas": 2,
+    "denim": 2,
+    "faltbar": 2,
+    "fleece": 2,
+    "gürtel": 2,
+    "kapuze": 2,
+    "keramik": 2,
+    "kupfer": 2,
+    "leinen": 2,
+    "pu-": 2,
+    "reissverschluss": 2,
+    "rgb": 2,
+    "samt": 2,
+    "spitze": 2,
+    "strass": 2,
+    "vakuum": 2,
+    "vintage": 2
+   },
+   "hinweise": [
+    "Smart-Regel: Tag «neuheit». Die CJ-Importer setzen ihn bei jedem Import und entfernen ihn nie: die Seite sammelt alles, was seit Mitte August als Neuheit hereinkam (Zahlen: produkte/aktiv).",
+    "Reihenfolge MANUAL: vorn 24 Karten, die automation/neuheiten_rotation.py einmal täglich je Warenwelt nach vorn holt (nur wenn der Aufseher läuft), dahinter Anlegereihenfolge. Nichts davon ist zugesagt: keine Häufigkeits- oder Aktualitätsaussage (Tor frische), nichts über «neueste» oder «frisch».",
+    "Beschreibe die Seite als Sammlung der als «Neuheit» markierten Artikel aus vielen Bereichen (Typen siehe Paket), nicht als Liste des Neuesten. Hilfe zum Finden: Filter, Suche, Rubriken (Nachbarn).",
+    "Kollektionstitel «Neuheiten 2026» veraltet am 01.01.2027: keine Jahreszahl im SEO-Titel/-Meta (kein Tor, aber sie wäre in drei Wochen falsch)."
+   ],
+   "aktiv": 23801,
+   "entwurf_anteil": 0.14
+  },
+  "konsolen-zubehoer": {
+   "titel": "Konsolen & Zubehör",
+   "produkte": 182,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-konsolen"
+     }
+    ]
+   },
+   "aktiv_gelesen": 176,
+   "kopf_woerter": 10,
+   "kopf_html": "<p>Spielkonsolen, Handhelds und Zubehör: Ständer, Ladestationen, Hüllen, Controller-Aufsätze und Ersatzteile.</p>\n",
+   "schutzbloecke": {
+    "vorhanden": true,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": true
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "konsole"
+   ],
+   "nachbarn": [
+    {
+     "handle": "gaming",
+     "titel": "Gaming",
+     "produkte": 739,
+     "grund": [
+      "Menü: übergeordnet (Eintrag «Gaming & Gadgets»)",
+      "Tag «gaming»: 134 von 176 Mitgliedern",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 134 von 176 Mitgliedern"
+     ],
+     "punkte": 1833.0,
+     "aktiv": 374
+    },
+    {
+     "handle": "gaming-controller",
+     "titel": "Controller & Gamepads",
+     "produkte": 226,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Controller & Gamepads»)",
+      "Tag «gaming»: 134 von 176 Mitgliedern"
+     ],
+     "punkte": 1228.4,
+     "aktiv": 147
+    },
+    {
+     "handle": "pc-gaming",
+     "titel": "PC-Gaming",
+     "produkte": 287,
+     "grund": [
+      "Menü: Geschwister (Eintrag «PC-Gaming»)",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 134 von 176 Mitgliedern"
+     ],
+     "punkte": 1204.5,
+     "aktiv": 138
+    },
+    {
+     "handle": "gaming-zubehor",
+     "titel": "Gaming-Zubehör",
+     "produkte": 739,
+     "grund": [
+      "Tag «gaming»: 268 von 176 Mitgliedern",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 134 von 176 Mitgliedern"
+     ],
+     "punkte": 1061.4,
+     "aktiv": 374
+    },
+    {
+     "handle": "trends-gadgets",
+     "titel": "Trends & Gadgets",
+     "produkte": 4244,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Lifestyle & Trends»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 2768
+    },
+    {
+     "handle": "retro-handheld",
+     "titel": "Retro & Handheld-Gaming",
+     "produkte": 70,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Retro & Handheld-Gaming»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 56
+    },
+    {
+     "handle": "konsolen-zubehoer-ladestationen",
+     "titel": "Konsolen-Zubehör & Ladestationen",
+     "produkte": 165,
+     "grund": [
+      "Handle teilt das Stichwort «konsolen»",
+      "Tag «sort-konsolen-zubehoer-ladestationen»: 123 von 176 Mitgliedern"
+     ],
+     "punkte": 709.7,
+     "aktiv": 161
+    },
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Tag «sort-konsolen-zubehoer-ladestationen»: 123 von 176 Mitgliedern",
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 21 von 176 Mitgliedern"
+     ],
+     "punkte": 557.4,
+     "aktiv": 4611
+    },
+    {
+     "handle": "gaming-maeuse",
+     "titel": "Gaming-Mäuse",
+     "produkte": 108,
+     "grund": [
+      "Tag «gaming»: 134 von 176 Mitgliedern"
+     ],
+     "punkte": 428.4,
+     "aktiv": 17
+    },
+    {
+     "handle": "xbox",
+     "titel": "Xbox",
+     "produkte": 439,
+     "grund": [
+      "Tag «xbox»: 131 von 176 Mitgliedern"
+     ],
+     "punkte": 423.3,
+     "aktiv": 373
+    },
+    {
+     "handle": "konsolen-ladestationen",
+     "titel": "Ladestationen & Netzteile",
+     "produkte": 58,
+     "grund": [
+      "Handle teilt das Stichwort «konsolen»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 54
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "hdmi": 17,
+    "retro": 15,
+    "bluetooth": 12,
+    "silikon": 6,
+    "led": 5,
+    "akku": 3,
+    "oled": 3,
+    "slim": 3,
+    "usb": 3,
+    "rgb": 2
+   },
+   "hinweise": [
+    "Plattform- und Markennamen (Nintendo, Switch, PS4/PS5, Xbox, Steam Deck, Joy-Con …) sind verboten, auch wenn sie in den Titeln stehen (Tor Marke aus 1207 + konsole): sage «Konsole», «Handheld», «Controller» und verweise auf die Angabe im Titel.",
+    "konsolen-zubehoer-ladestationen teilt die meisten Mitglieder: dieser Abschnitt = Überblick (Konsolen/Handhelds, Controller, Hüllen, Adapter); Laden, Kühlen, Netzteile gehören dorthin. --duplikate prüft."
+   ],
+   "aktiv": 176,
+   "entwurf_anteil": 0.03
+  },
+  "smartwatches-anruf": {
+   "titel": "Mit Anruffunktion",
+   "produkte": 177,
+   "sortierung": "BEST_SELLING",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-smartwatches-anruf"
+     }
+    ]
+   },
+   "aktiv_gelesen": 175,
+   "kopf_woerter": 6,
+   "kopf_html": "<p>Mit Anruffunktion aus unserer Auswahl «Smartwatches».</p>",
+   "schutzbloecke": {
+    "vorhanden": false,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": false
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "wearable"
+   ],
+   "nachbarn": [
+    {
+     "handle": "uhren",
+     "titel": "Uhren",
+     "produkte": 4312,
+     "grund": [
+      "Produkttyp «Uhren»: 167 von 175 Mitgliedern",
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 167 von 175 Mitgliedern"
+     ],
+     "punkte": 963.4,
+     "aktiv": 2997
+    },
+    {
+     "handle": "uhren-herren",
+     "titel": "Herrenuhren",
+     "produkte": 1451,
+     "grund": [
+      "Produkttyp «Uhren»: 167 von 175 Mitgliedern",
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 167 von 175 Mitgliedern"
+     ],
+     "punkte": 963.4,
+     "aktiv": 922
+    },
+    {
+     "handle": "smartwatches",
+     "titel": "Smartwatches",
+     "produkte": 592,
+     "grund": [
+      "Handle teilt das Stichwort «smartwatches»",
+      "Tag «sort-smartwatches»: 175 von 175 Mitgliedern"
+     ],
+     "punkte": 800.0,
+     "aktiv": 588
+    },
+    {
+     "handle": "gadgets",
+     "titel": "Coole Gadgets",
+     "produkte": 6152,
+     "grund": [
+      "Tag «gadget»: 166 von 175 Mitgliedern"
+     ],
+     "punkte": 484.6,
+     "aktiv": 4449
+    },
+    {
+     "handle": "schmuck-uhren",
+     "titel": "Schmuck & Uhren",
+     "produkte": 3798,
+     "grund": [
+      "Produkttyp «Uhren» ≈ Handle-Stichwort «uhren»: 167 von 175 Mitgliedern"
+     ],
+     "punkte": 481.7,
+     "aktiv": 2242
+    },
+    {
+     "handle": "uhren-damen",
+     "titel": "Damenuhren",
+     "produkte": 502,
+     "grund": [
+      "Produkttyp «Uhren»: 167 von 175 Mitgliedern"
+     ],
+     "punkte": 481.7,
+     "aktiv": 127
+    },
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Tag «elektronik»: 160 von 175 Mitgliedern"
+     ],
+     "punkte": 474.3,
+     "aktiv": 4611
+    },
+    {
+     "handle": "elektronik-nach-anschluss",
+     "titel": "Elektronik nach Anschluss",
+     "produkte": 1583,
+     "grund": [
+      "Tag «anschluss-bluetooth»: 146 von 175 Mitgliedern"
+     ],
+     "punkte": 450.3,
+     "aktiv": 1574
+    },
+    {
+     "handle": "bluetooth-geraete",
+     "titel": "Bluetooth-Geräte",
+     "produkte": 1011,
+     "grund": [
+      "Tag «anschluss-bluetooth»: 146 von 175 Mitgliedern"
+     ],
+     "punkte": 450.3,
+     "aktiv": 1009
+    },
+    {
+     "handle": "bluetooth-mp3-geraete",
+     "titel": "Bluetooth-Geräte mit MP3-Wiedergabe",
+     "produkte": 19,
+     "grund": [
+      "Tag «anschluss-bluetooth»: 146 von 175 Mitgliedern"
+     ],
+     "punkte": 450.3,
+     "aktiv": 19
+    },
+    {
+     "handle": "smartwatches-wearables",
+     "titel": "Smartwatches & Wearables",
+     "produkte": 1059,
+     "grund": [
+      "Handle teilt das Stichwort «smartwatches»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 813
+    },
+    {
+     "handle": "smartwatches-gps",
+     "titel": "Mit GPS",
+     "produkte": 40,
+     "grund": [
+      "Handle teilt das Stichwort «smartwatches»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 39
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "bluetooth": 130,
+    "4g": 15,
+    "gps": 15,
+    "nfc": 9,
+    "silikon": 2
+   },
+   "hinweise": [
+    "Die Eltern-Seite smartwatches hat schon eine Kaufberatung (elektronik_seo_0512): keine Sätze übernehmen, der Abschnitt gilt der Anruffunktion (Bluetooth-Telefonie, Lautsprecher/Mikrofon, Kopplung, Android/iOS). --duplikate prüft gegen 0512.",
+    "Unter den Mitgliedern auch Kinder- und Senioren-Telefonuhren mit Ortung: keine Sicherheits-/Schutzversprechen. Messwerte nur als Richtwerte für den Alltag (Tor wearable: kein Blutdruck, EKG, Diagnose)."
+   ],
+   "aktiv": 175,
+   "entwurf_anteil": 0.01
+  },
+  "konsolen-zubehoer-ladestationen": {
+   "titel": "Konsolen-Zubehör & Ladestationen",
+   "produkte": 165,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-konsolen-zubehoer-ladestationen"
+     }
+    ]
+   },
+   "aktiv_gelesen": 161,
+   "kopf_woerter": 11,
+   "kopf_html": "<p>Hüllen, Ladestationen, Netzteile, Kühler, Skins und Ersatzteile für Spielkonsolen und Controller.</p>\n",
+   "schutzbloecke": {
+    "vorhanden": true,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": true
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "konsole"
+   ],
+   "nachbarn": [
+    {
+     "handle": "gaming",
+     "titel": "Gaming",
+     "produkte": 739,
+     "grund": [
+      "Menü: übergeordnet (Eintrag «Gaming & VR»)",
+      "Tag «gaming»: 94 von 161 Mitgliedern",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 94 von 161 Mitgliedern"
+     ],
+     "punkte": 1708.7,
+     "aktiv": 374
+    },
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Tag «sort-konsolen-zubehoer-ladestationen»: 161 von 161 Mitgliedern",
+      "Tag «elektronik»: 60 von 161 Mitgliedern",
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 50 von 161 Mitgliedern"
+     ],
+     "punkte": 1036.0,
+     "aktiv": 4611
+    },
+    {
+     "handle": "konsolen-ladestationen",
+     "titel": "Ladestationen & Netzteile",
+     "produkte": 58,
+     "grund": [
+      "Handle teilt das Stichwort «konsolen»",
+      "Handle teilt das Stichwort «ladestationen»",
+      "Tag «sort-konsolen-ladestationen»: 54 von 161 Mitgliedern"
+     ],
+     "punkte": 900.6,
+     "aktiv": 54
+    },
+    {
+     "handle": "gaming-zubehor",
+     "titel": "Gaming-Zubehör",
+     "produkte": 739,
+     "grund": [
+      "Tag «gaming»: 188 von 161 Mitgliedern",
+      "Produkttyp «Gaming-Zubehör» ≈ Handle-Stichwort «gaming»: 94 von 161 Mitgliedern"
+     ],
+     "punkte": 883.9,
+     "aktiv": 374
+    },
+    {
+     "handle": "gamepads-controller",
+     "titel": "Gamepads & Controller",
+     "produkte": 193,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Gamepads & Controller»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 193
+    },
+    {
+     "handle": "spielkonsolen-retro-handhelds",
+     "titel": "Spielkonsolen & Retro-Handhelds",
+     "produkte": 37,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Konsolen & Retro-Handhelds»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 34
+    },
+    {
+     "handle": "vr-brillen-zubehoer",
+     "titel": "VR-Brillen & VR-Zubehör",
+     "produkte": 28,
+     "grund": [
+      "Menü: Geschwister (Eintrag «VR-Zubehör»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 27
+    },
+    {
+     "handle": "vr-brillen-headsets",
+     "titel": "VR-Brillen & Headsets",
+     "produkte": 18,
+     "grund": [
+      "Menü: Geschwister (Eintrag «VR-Brillen & Headsets»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 18
+    },
+    {
+     "handle": "konsolen-zubehoer",
+     "titel": "Konsolen & Zubehör",
+     "produkte": 182,
+     "grund": [
+      "Handle teilt das Stichwort «konsolen»",
+      "Tag «sort-konsolen»: 123 von 161 Mitgliedern"
+     ],
+     "punkte": 729.2,
+     "aktiv": 176
+    },
+    {
+     "handle": "gaming-controller",
+     "titel": "Controller & Gamepads",
+     "produkte": 226,
+     "grund": [
+      "Tag «gaming»: 94 von 161 Mitgliedern"
+     ],
+     "punkte": 375.2,
+     "aktiv": 147
+    },
+    {
+     "handle": "gaming-maeuse",
+     "titel": "Gaming-Mäuse",
+     "produkte": 108,
+     "grund": [
+      "Tag «gaming»: 94 von 161 Mitgliedern"
+     ],
+     "punkte": 375.2,
+     "aktiv": 17
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "bluetooth": 9,
+    "akku": 5,
+    "led": 5,
+    "rgb": 5,
+    "silikon": 4,
+    "oled": 3,
+    "slim": 3,
+    "usb": 3,
+    "hdmi": 2,
+    "retro": 2
+   },
+   "hinweise": [
+    "Plattform- und Markennamen sind verboten (siehe konsolen-zubehoer). Schwerpunkt dieses Abschnitts: Laden, Ladestationen, Kühlung, Netzteile — nicht der Gesamtüberblick (der gehört zu konsolen-zubehoer)."
+   ],
+   "aktiv": 161,
+   "entwurf_anteil": 0.02
+  },
+  "usb-lade-rucksaecke": {
+   "titel": "Rucksäcke mit Ladefunktion",
+   "produkte": 139,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-usb-lade-rucksaecke"
+     }
+    ]
+   },
+   "aktiv_gelesen": 139,
+   "kopf_woerter": 11,
+   "kopf_html": "<p>Rucksäcke mit USB-Anschluss, Ladefunktion oder Solarpanel, vom Business- bis zum Schulrucksack.</p>\n",
+   "schutzbloecke": {
+    "vorhanden": true,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": true
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "rucksack"
+   ],
+   "nachbarn": [
+    {
+     "handle": "rucksaecke-material-gruppe",
+     "titel": "Rucksäcke nach Material & Ausstattung",
+     "produkte": 844,
+     "grund": [
+      "Menü: übergeordnet (Eintrag «Material & Ausstattung»)",
+      "Handle teilt das Stichwort «rucksaecke»",
+      "Tag «sort-usb-lade-rucksaecke»: 139 von 139 Mitgliedern"
+     ],
+     "punkte": 1800.0,
+     "aktiv": 842
+    },
+    {
+     "handle": "leder-kunstleder-rucksaecke",
+     "titel": "Lederrucksäcke & Kunstleder-Rucksäcke",
+     "produkte": 291,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Leder- & Kunstleder-Rucksäcke»)",
+      "Handle teilt das Stichwort «rucksaecke»"
+     ],
+     "punkte": 1100.0,
+     "aktiv": 290
+    },
+    {
+     "handle": "sub-taschen",
+     "titel": "Taschen & Rucksäcke",
+     "produkte": 3960,
+     "grund": [
+      "Tag «kat-taschen»: 132 von 139 Mitgliedern",
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 137 von 139 Mitgliedern"
+     ],
+     "punkte": 979.1,
+     "aktiv": 3912
+    },
+    {
+     "handle": "herren-weitere-taschen",
+     "titel": "Weitere Taschen & Rucksäcke",
+     "produkte": 2171,
+     "grund": [
+      "Tag «sort-herren-weitere-taschen»: 114 von 139 Mitgliedern",
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 137 von 139 Mitgliedern"
+     ],
+     "punkte": 940.3,
+     "aktiv": 2162
+    },
+    {
+     "handle": "damen-weitere-taschen",
+     "titel": "Weitere Taschen & Rucksäcke",
+     "produkte": 1841,
+     "grund": [
+      "Tag «sort-damen-weitere-taschen»: 99 von 139 Mitgliedern",
+      "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 137 von 139 Mitgliedern"
+     ],
+     "punkte": 907.9,
+     "aktiv": 1829
+    },
+    {
+     "handle": "rucksaecke",
+     "titel": "Rucksäcke",
+     "produkte": 2484,
+     "grund": [
+      "Handle teilt das Stichwort «rucksaecke»",
+      "Tag «sort-rucksaecke»: 139 von 139 Mitgliedern"
+     ],
+     "punkte": 800.0,
+     "aktiv": 2469
+    },
+    {
+     "handle": "laptop-business-rucksaecke",
+     "titel": "Laptop-Rucksäcke & Business-Rucksäcke",
+     "produkte": 640,
+     "grund": [
+      "Handle teilt das Stichwort «rucksaecke»",
+      "Tag «sort-laptop-business-rucksaecke»: 59 von 139 Mitgliedern"
+     ],
+     "punkte": 627.3,
+     "aktiv": 636
+    },
+    {
+     "handle": "laptop-mit-usb",
+     "titel": "Laptop-Rucksäcke mit USB-Anschluss",
+     "produkte": 58,
+     "grund": [
+      "Tag «sort-laptop-mit-usb»: 58 von 139 Mitgliedern"
+     ],
+     "punkte": 325.2,
+     "aktiv": 58
+    },
+    {
+     "handle": "usb-business",
+     "titel": "USB-Rucksäcke für Business & Laptop",
+     "produkte": 57,
+     "grund": [
+      "Tag «sort-usb-business»: 57 von 139 Mitgliedern"
+     ],
+     "punkte": 323.0,
+     "aktiv": 57
+    },
+    {
+     "handle": "wander-outdoor-rucksaecke",
+     "titel": "Wanderrucksäcke & Outdoor-Rucksäcke",
+     "produkte": 276,
+     "grund": [
+      "Handle teilt das Stichwort «rucksaecke»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 276
+    },
+    {
+     "handle": "rucksaecke-sport",
+     "titel": "Sportrucksäcke & Wanderrucksäcke",
+     "produkte": 219,
+     "grund": [
+      "Handle teilt das Stichwort «rucksaecke»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 197
+    },
+    {
+     "handle": "rucksaecke-laptop",
+     "titel": "Laptop-Rucksäcke & Business-Rucksäcke",
+     "produkte": 200,
+     "grund": [
+      "Handle teilt das Stichwort «rucksaecke»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 184
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "usb": 125,
+    "wasserdicht": 15,
+    "solar": 9,
+    "canvas": 4,
+    "led": 4,
+    "leder": 4,
+    "nylon": 3
+   },
+   "hinweise": [
+    "Der USB-Anschluss am Rucksack leitet in der Regel Strom einer eigenen Powerbank nach aussen; ob eine Powerbank dabei ist, steht nirgends belegt: keine Aussage zu Akku/Powerbank im Lieferumfang (Tor rucksack)."
+   ],
+   "aktiv": 139,
+   "entwurf_anteil": 0.0
+  },
+  "tisch-nachttischlampen": {
+   "titel": "Tischlampen & Stehlampen",
+   "produkte": 110,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-lampen"
+     }
+    ]
+   },
+   "aktiv_gelesen": 107,
+   "kopf_woerter": 10,
+   "kopf_html": "<p>Dekorative Tischlampen, Stehleuchten und Akku-Lampen für Wohnzimmer, Regal und Kommode.</p>\n",
+   "schutzbloecke": {
+    "vorhanden": true,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": true
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "licht"
+   ],
+   "nachbarn": [
+    {
+     "handle": "sub-beleuchtung",
+     "titel": "Beleuchtung",
+     "produkte": 1024,
+     "grund": [
+      "Menü: übergeordnet (Eintrag «Beleuchtung»)",
+      "Tag «beleuchtung»: 93 von 107 Mitgliedern",
+      "Produkttyp «Beleuchtung» ≈ Handle-Stichwort «beleuchtung»: 68 von 107 Mitgliedern"
+     ],
+     "punkte": 1815.0,
+     "aktiv": 788
+    },
+    {
+     "handle": "nachttischlampen",
+     "titel": "Nachttischlampen",
+     "produkte": 34,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nachttischlampen»)",
+      "Handle teilt das Stichwort «nachttischlampen»"
+     ],
+     "punkte": 1100.0,
+     "aktiv": 34
+    },
+    {
+     "handle": "nachtlichter-ambiente",
+     "titel": "Nachtlichter & Ambiente-Licht",
+     "produkte": 143,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nachtlichter & Ambiente-Licht»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 140
+    },
+    {
+     "handle": "wandleuchten",
+     "titel": "Wandleuchten",
+     "produkte": 65,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Wandleuchten»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 65
+    },
+    {
+     "handle": "deckenleuchten",
+     "titel": "Deckenleuchten & Pendelleuchten",
+     "produkte": 31,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Decken- & Pendelleuchten»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 31
+    },
+    {
+     "handle": "led-streifen-lichterketten",
+     "titel": "LED-Streifen & Lichterketten",
+     "produkte": 18,
+     "grund": [
+      "Menü: Geschwister (Eintrag «LED-Streifen & Lichterketten»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 18
+    },
+    {
+     "handle": "wohnen-dekoration",
+     "titel": "Wohnen & Dekoration",
+     "produkte": 5217,
+     "grund": [
+      "Tag «wohnen»: 73 von 107 Mitgliedern"
+     ],
+     "punkte": 404.7,
+     "aktiv": 3483
+    },
+    {
+     "handle": "geschirr-tisch",
+     "titel": "Geschirr & Tisch",
+     "produkte": 841,
+     "grund": [
+      "Handle teilt das Stichwort «tisch»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 834
+    },
+    {
+     "handle": "geschirr-besteck-tisch",
+     "titel": "Geschirr, Besteck & Tisch",
+     "produkte": 433,
+     "grund": [
+      "Handle teilt das Stichwort «tisch»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 429
+    },
+    {
+     "handle": "ventilatoren-tisch-usb",
+     "titel": "Tischventilatoren & USB-Ventilatoren",
+     "produkte": 20,
+     "grund": [
+      "Handle teilt das Stichwort «tisch»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 20
+    },
+    {
+     "handle": "handyhalter-tisch",
+     "titel": "Ständer, faltbar & verstellbar",
+     "produkte": 19,
+     "grund": [
+      "Handle teilt das Stichwort «tisch»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 19
+    },
+    {
+     "handle": "aufbewahrung-sub",
+     "titel": "Aufbewahrung",
+     "produkte": 3426,
+     "grund": [
+      "Produkttyp «Aufbewahrung & Organizer» ≈ Handle-Stichwort «aufbewahrung»: 15 von 107 Mitgliedern"
+     ],
+     "punkte": 156.1,
+     "aktiv": 2566
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "led": 25,
+    "usb": 10,
+    "solar": 6,
+    "dimmbar": 5,
+    "akku": 4,
+    "kristall": 4,
+    "minimalistisch": 4,
+    "retro": 3,
+    "holz": 2,
+    "magnet": 2,
+    "rgb": 2,
+    "verstellbar": 2,
+    "vintage": 2
+   },
+   "hinweise": [
+    "Die Hub-Seite lampen-leuchten hat schon eine Kaufberatung (elektronik_seo_0512) und verlinkt hierher: keine Sätze übernehmen. Lampen-Tor aus 0512: keine Augen-, Schlaf-, Entspannungs- oder Gesundheitsaussagen."
+   ],
+   "aktiv": 107,
+   "entwurf_anteil": 0.03
+  },
+  "elektronik-handy": {
+   "titel": "Handy-Zubehör",
+   "produkte": 101,
+   "sortierung": "BEST_SELLING",
+   "regel": {
+    "appliedDisjunctively": true,
+    "rules": [
+     {
+      "column": "TITLE",
+      "relation": "CONTAINS",
+      "condition": "Handyhülle"
+     },
+     {
+      "column": "TITLE",
+      "relation": "CONTAINS",
+      "condition": "Handy-Hülle"
+     },
+     {
+      "column": "TITLE",
+      "relation": "CONTAINS",
+      "condition": "Panzerglas"
+     },
+     {
+      "column": "TITLE",
+      "relation": "CONTAINS",
+      "condition": "Handyhalter"
+     },
+     {
+      "column": "TITLE",
+      "relation": "CONTAINS",
+      "condition": "Handy-Halter"
+     }
+    ]
+   },
+   "aktiv_gelesen": 58,
+   "kopf_woerter": 9,
+   "kopf_html": "<p>📱 Handy-Zubehör bei LuxeStyle — kuratierte Auswahl, Schweizer Online-Shop.</p>",
+   "schutzbloecke": {
+    "vorhanden": false,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": false
+   },
+   "kopf_hinweis": "Kopf trägt Hype-Wort «kuratiert», Emoji «📱», Zusage/Preis/Land «Schweiz» — bleibt unverändert (Kopfersatz ist nicht Teil dieses Verfahrens)",
+   "gate_gruppen": [
+    "handy"
+   ],
+   "nachbarn": [
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»",
+      "Tag «elektronik»: 26 von 58 Mitgliedern",
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 27 von 58 Mitgliedern"
+     ],
+     "punkte": 920.7,
+     "aktiv": 4611
+    },
+    {
+     "handle": "handy-zubehoer",
+     "titel": "Handy-Zubehör",
+     "produkte": 693,
+     "grund": [
+      "Handle teilt das Stichwort «handy»",
+      "Tag «kat-handy»: 45 von 58 Mitgliedern",
+      "Produkttyp «Handy-Zubehör» ≈ Handle-Stichwort «handy»: 5 von 58 Mitgliedern"
+     ],
+     "punkte": 867.2,
+     "aktiv": 642
+    },
+    {
+     "handle": "handy-halterungen",
+     "titel": "Halterungen & MagSafe",
+     "produkte": 74,
+     "grund": [
+      "Handle teilt das Stichwort «handy»",
+      "Tag «sort-handy-halterungen»: 40 von 58 Mitgliedern"
+     ],
+     "punkte": 706.9,
+     "aktiv": 74
+    },
+    {
+     "handle": "elektronik-nach-anschluss",
+     "titel": "Elektronik nach Anschluss",
+     "produkte": 1583,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»",
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 27 von 58 Mitgliedern"
+     ],
+     "punkte": 586.2,
+     "aktiv": 1574
+    },
+    {
+     "handle": "spass-elektronik",
+     "titel": "Spass-Elektronik & RC",
+     "produkte": 744,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»",
+      "Produkttyp «Elektronik» ≈ Handle-Stichwort «elektronik»: 27 von 58 Mitgliedern"
+     ],
+     "punkte": 586.2,
+     "aktiv": 403
+    },
+    {
+     "handle": "handy-laden",
+     "titel": "Ladegeräte & Kabel",
+     "produkte": 708,
+     "grund": [
+      "Handle teilt das Stichwort «handy»",
+      "Produkttyp «Handy-Zubehör» ≈ Handle-Stichwort «handy»: 5 von 58 Mitgliedern"
+     ],
+     "punkte": 434.5,
+     "aktiv": 422
+    },
+    {
+     "handle": "auto-handy",
+     "titel": "Auto & Handy",
+     "produkte": 80,
+     "grund": [
+      "Handle teilt das Stichwort «handy»",
+      "Produkttyp «Handy-Zubehör» ≈ Handle-Stichwort «handy»: 5 von 58 Mitgliedern"
+     ],
+     "punkte": 434.5,
+     "aktiv": 56
+    },
+    {
+     "handle": "handyhalter-staender",
+     "titel": "Handyhalter & Ständer",
+     "produkte": 60,
+     "grund": [
+      "Tag «sort-handyhalter-staender»: 32 von 58 Mitgliedern"
+     ],
+     "punkte": 365.5,
+     "aktiv": 60
+    },
+    {
+     "handle": "gadgets",
+     "titel": "Coole Gadgets",
+     "produkte": 6152,
+     "grund": [
+      "Tag «gadget»: 30 von 58 Mitgliedern"
+     ],
+     "punkte": 355.2,
+     "aktiv": 4449
+    },
+    {
+     "handle": "elektronik-kleinteile",
+     "titel": "Elektronik-Zubehör & Kleinteile",
+     "produkte": 733,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 689
+    },
+    {
+     "handle": "elektronik-audio",
+     "titel": "Kopfhörer & Lautsprecher",
+     "produkte": 636,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 221
+    },
+    {
+     "handle": "elektronik-laden",
+     "titel": "Ladegeräte & Powerbanks",
+     "produkte": 603,
+     "grund": [
+      "Handle teilt das Stichwort «elektronik»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 555
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "magnet": 18,
+    "faltbar": 3,
+    "aluminium": 2,
+    "led": 2,
+    "plüsch": 2,
+    "powerbank": 2
+   },
+   "hinweise": [
+    "Die Regel greift Titel (Handyhülle, Handy-Hülle, Panzerglas, Handyhalter, Handy-Halter): rund vier Fünftel der aktiven Mitglieder sind Halter und Hüllen, der Rest Nebenartikel mit Halterung (Yogamatte, Tastatur …). Schreibe über Halter und Hüllen; Hüllen passen nur zum genauen Modell.",
+    "Nachbarn handyhalter-staender und handy-zubehoer (Hub, hat schon Text in elektronik_seo_0512): keine Sätze übernehmen, --duplikate prüft."
+   ],
+   "aktiv": 58,
+   "entwurf_anteil": 0.43
+  },
+  "drohnen-mit-kamera-4k": {
+   "titel": "Drohnen mit Kamera",
+   "produkte": 93,
+   "sortierung": "BEST_SELLING",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-drohnen-mit-kamera-4k"
+     }
+    ]
+   },
+   "aktiv_gelesen": 59,
+   "kopf_woerter": 7,
+   "kopf_html": "<p>Drohnen mit Kamera aus unserer Auswahl «Drohnen».</p>",
+   "schutzbloecke": {
+    "vorhanden": false,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": false
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "drohne"
+   ],
+   "nachbarn": [
+    {
+     "handle": "drohnen-fpv",
+     "titel": "Drohnen & FPV",
+     "produkte": 157,
+     "grund": [
+      "Handle teilt das Stichwort «drohnen»",
+      "Tag «sort-drohnen-fpv»: 52 von 59 Mitgliedern"
+     ],
+     "punkte": 764.4,
+     "aktiv": 113
+    },
+    {
+     "handle": "spass-elektronik",
+     "titel": "Spass-Elektronik & RC",
+     "produkte": 744,
+     "grund": [
+      "Tag «rc»: 19 von 59 Mitgliedern",
+      "Produkttyp «Spass-Elektronik» ≈ Handle-Stichwort «elektronik»: 18 von 59 Mitgliedern",
+      "Produkttyp «Spass-Elektronik» ≈ Handle-Stichwort «spass»: 18 von 59 Mitgliedern"
+     ],
+     "punkte": 740.7,
+     "aktiv": 403
+    },
+    {
+     "handle": "drohnen-mini-faltbar",
+     "titel": "Minidrohnen & Falt-Drohnen",
+     "produkte": 65,
+     "grund": [
+      "Handle teilt das Stichwort «drohnen»",
+      "Tag «sort-drohnen-mini-faltbar»: 29 von 59 Mitgliedern"
+     ],
+     "punkte": 647.5,
+     "aktiv": 53
+    },
+    {
+     "handle": "elektronik-technik",
+     "titel": "Elektronik & Technik",
+     "produkte": 6380,
+     "grund": [
+      "Tag «elektronik»: 39 von 59 Mitgliedern",
+      "Produkttyp «Spass-Elektronik» ≈ Handle-Stichwort «elektronik»: 18 von 59 Mitgliedern"
+     ],
+     "punkte": 620.3,
+     "aktiv": 4611
+    },
+    {
+     "handle": "kameradrohnen-quadrocopter",
+     "titel": "Drohnen",
+     "produkte": 153,
+     "grund": [
+      "Tag «sort-kameradrohnen-quadrocopter»: 59 von 59 Mitgliedern"
+     ],
+     "punkte": 500.0,
+     "aktiv": 104
+    },
+    {
+     "handle": "spielzeug-fahrzeuge",
+     "titel": "Fahrzeuge & RC",
+     "produkte": 645,
+     "grund": [
+      "Tag «sort-spielfahrzeuge»: 58 von 59 Mitgliedern"
+     ],
+     "punkte": 494.9,
+     "aktiv": 577
+    },
+    {
+     "handle": "gadgets",
+     "titel": "Coole Gadgets",
+     "produkte": 6152,
+     "grund": [
+      "Tag «gadget»: 39 von 59 Mitgliedern"
+     ],
+     "punkte": 398.3,
+     "aktiv": 4449
+    },
+    {
+     "handle": "trends-gadgets",
+     "titel": "Trends & Gadgets",
+     "produkte": 4244,
+     "grund": [
+      "Tag «trend»: 38 von 59 Mitgliedern"
+     ],
+     "punkte": 393.2,
+     "aktiv": 2768
+    },
+    {
+     "handle": "sub-baby-kids",
+     "titel": "Kinder & Baby",
+     "produkte": 3720,
+     "grund": [
+      "Tag «kat-kinder-baby»: 22 von 59 Mitgliedern"
+     ],
+     "punkte": 311.9,
+     "aktiv": 3478
+    },
+    {
+     "handle": "drohnen-kameras",
+     "titel": "Drohnen & Kameras",
+     "produkte": 458,
+     "grund": [
+      "Handle teilt das Stichwort «drohnen»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 268
+    },
+    {
+     "handle": "drohnen-zubehoer-fpv",
+     "titel": "Drohnen-Zubehör & FPV-Teile",
+     "produkte": 47,
+     "grund": [
+      "Handle teilt das Stichwort «drohnen»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 36
+    },
+    {
+     "handle": "foto-drohnen-rucksaecke",
+     "titel": "Fotorucksäcke & Drohnenrucksäcke",
+     "produkte": 33,
+     "grund": [
+      "Handle teilt das Stichwort «drohnen»"
+     ],
+     "punkte": 300.0,
+     "aktiv": 33
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "4k": 18,
+    "faltbar": 12,
+    "gps": 4,
+    "wlan": 4,
+    "8k": 2,
+    "hindernis": 2
+   },
+   "hinweise": [
+    "Rund ein Drittel der Mitglieder ist DRAFT (CH-Linien-Prüfung der Risikoklasse Drohne/Akku läuft): die Auswahl verändert sich noch. «4K» steht in vielen Titeln als Angabe des Lieferanten: nur als Angabe, nie als belegte Auflösung («echte 4K» ist verboten).",
+    "Registrierungs-/Betriebsregeln nur allgemein erwähnen und auf die Drohnen-Rubrik verweisen (keine Rechtsauskunft). Keine Kinder-/Sicherheits-/Prüfzeichen-Aussagen (SPIEL-Liste aus 0512)."
+   ],
+   "aktiv": 59,
+   "entwurf_anteil": 0.37
+  },
+  "nagellampen-fraeser": {
+   "titel": "Nagellampen & Nagelfräser",
+   "produkte": 89,
+   "sortierung": "MANUAL",
+   "regel": {
+    "appliedDisjunctively": false,
+    "rules": [
+     {
+      "column": "TAG",
+      "relation": "EQUALS",
+      "condition": "sort-nagellampen-fraeser"
+     }
+    ]
+   },
+   "aktiv_gelesen": 88,
+   "kopf_woerter": 12,
+   "kopf_html": "<p>UV- und LED-Nagellampen zum Aushärten von Gel-Lack sowie elektrische Nagelfräser und Polierer.</p>\n",
+   "schutzbloecke": {
+    "vorhanden": true,
+    "lieferzeit_zeile": false,
+    "gd2": false,
+    "faq": false,
+    "ls_verwandt": true
+   },
+   "kopf_hinweis": null,
+   "gate_gruppen": [
+    "nagel"
+   ],
+   "nachbarn": [
+    {
+     "handle": "naegel-manikuere",
+     "titel": "Nägel & Maniküre",
+     "produkte": 1181,
+     "grund": [
+      "Menü: übergeordnet (Eintrag «Nägel & Maniküre»)",
+      "Tag «nagel»: 85 von 88 Mitgliedern",
+      "Tag «naegel»: 87 von 88 Mitgliedern"
+     ],
+     "punkte": 1986.4,
+     "aktiv": 1030
+    },
+    {
+     "handle": "kunstnaegel-press-on",
+     "titel": "Kunstnägel & Press-on",
+     "produkte": 590,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Kunstnägel & Press-on»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 588
+    },
+    {
+     "handle": "nagelsticker-nail-art",
+     "titel": "Nagelsticker & Nail Art",
+     "produkte": 126,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nagelsticker & Nail Art»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 125
+    },
+    {
+     "handle": "nagelpflege-werkzeuge",
+     "titel": "Nagelpflege & Maniküre-Zubehör",
+     "produkte": 80,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nagelpflege & Maniküre-Zubehör»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 80
+    },
+    {
+     "handle": "nagellack-gel-lack",
+     "titel": "Nagellack & Gel-Lack",
+     "produkte": 74,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nagellack & Gel-Lack»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 74
+    },
+    {
+     "handle": "nagelverlaengerung-gel",
+     "titel": "Nagelverlängerung & Modellage",
+     "produkte": 41,
+     "grund": [
+      "Menü: Geschwister (Eintrag «Nagelverlängerung & Modellage»)"
+     ],
+     "punkte": 800.0,
+     "aktiv": 41
+    },
+    {
+     "handle": "nagellampen-uv-led",
+     "titel": "UV-/LED-Nagellampen",
+     "produkte": 55,
+     "grund": [
+      "Handle teilt das Stichwort «nagellampen»",
+      "Tag «sort-nagellampen-uv-led»: 54 von 88 Mitgliedern"
+     ],
+     "punkte": 684.1,
+     "aktiv": 54
+    },
+    {
+     "handle": "beauty-pflege",
+     "titel": "Beauty & Pflege",
+     "produkte": 7219,
+     "grund": [
+      "Tag «beauty»: 87 von 88 Mitgliedern"
+     ],
+     "punkte": 496.6,
+     "aktiv": 4248
+    },
+    {
+     "handle": "hautpflege-skincare",
+     "titel": "Hautpflege & Skincare",
+     "produkte": 1410,
+     "grund": [
+      "Tag «beauty»: 87 von 88 Mitgliedern"
+     ],
+     "punkte": 496.6,
+     "aktiv": 662
+    },
+    {
+     "handle": "wellness-beauty-tools",
+     "titel": "Wellness & Beauty-Tools",
+     "produkte": 59,
+     "grund": [
+      "Tag «beauty»: 87 von 88 Mitgliedern"
+     ],
+     "punkte": 496.6,
+     "aktiv": 18
+    },
+    {
+     "handle": "beauty-selfcare",
+     "titel": "Beauty & Self-Care",
+     "produkte": 5143,
+     "grund": [
+      "Produkttyp «Nageldesign»: 87 von 88 Mitgliedern"
+     ],
+     "punkte": 495.5,
+     "aktiv": 3486
+    },
+    {
+     "handle": "nagelfraeser-polierer",
+     "titel": "Nagelfräser & Polierer",
+     "produkte": 33,
+     "grund": [
+      "Tag «sort-nagelfraeser-polierer»: 33 von 88 Mitgliedern"
+     ],
+     "punkte": 312.5,
+     "aktiv": 33
+    }
+   ],
+   "belegwoerter_zugelassen": {
+    "led": 25,
+    "akku": 3,
+    "keramik": 3,
+    "usb": 3
+   },
+   "hinweise": [
+    "Mehrere Titel sagen «Lichttherapie» (Gesundheitswort, im Tor verboten): nicht übernehmen. UV-/LED-Lampen nur als Geräte zum Aushärten von Gel-Lack beschreiben; Fräser und Polierer sind elektrische Nagelgeräte (keine Klingen)."
+   ],
+   "aktiv": 88,
+   "entwurf_anteil": 0.01
+  }
+ }
+}

@@ -236,12 +236,16 @@
    "titel": "Gaming"
   },
   {
+   "handle": "elektronik-technik",
+   "titel": "Elektronik & Technik"
+  },
+  {
    "handle": "konsolen-ladestationen",
    "titel": "Ladestationen & Netzteile"
   },
   {
-   "handle": "elektronik-technik",
-   "titel": "Elektronik & Technik"
+   "handle": "gaming-zubehor",
+   "titel": "Gaming-Zubehör"
   },
   {
    "handle": "gamepads-controller",
@@ -258,10 +262,6 @@
   {
    "handle": "vr-brillen-headsets",
    "titel": "VR-Brillen & Headsets"
-  },
-  {
-   "handle": "konsolen-zubehoer",
-   "titel": "Konsolen & Zubehör"
   }
  ],
  "gruppe": "batch10"
