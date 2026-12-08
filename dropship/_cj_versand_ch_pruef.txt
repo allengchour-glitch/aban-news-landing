@@ -17875,3 +17875,6 @@ mini-schmuckkasten-617100	2607300035421618000	16	5.47	ok	landeseite
 kompakte-schmuckbox-mit-spiegel-602500	2607030742591603300	16	7.25	ok	landeseite
 isolierte-crossbody-hulle-fur-trinkflaschen-601400	2606100604111602300	16	7.43	ok	landeseite
 samt-schmucktablett-olivgrun-627400	2606030645101629600	16	11.50	ok	landeseite
+tragbarer-holz-abfallsackhalter-629000	2606020829431620700	16	24.30	ok	landeseite
+tragbarer-abfallbeutelhalter-aus-holz-624400	2606020825381626400	16	12.90	ok	landeseite
+kofferraum-organizer-faltbar-wasserdicht-620900	2606010723171611300	16	23.75	ok	landeseite

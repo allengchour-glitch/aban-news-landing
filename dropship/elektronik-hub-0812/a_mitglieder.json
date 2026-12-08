@@ -3006,11 +3006,15 @@
   ],
   "neu_7_tage_top_tags": [
    [
+    "neuheit",
+    94
+   ],
+   [
     "tech",
     94
    ],
    [
-    "neuheit",
+    "cj-real",
     94
    ],
    [
@@ -3019,10 +3023,6 @@
    ],
    [
     "gadget",
-    94
-   ],
-   [
-    "cj-real",
     94
    ],
    [
@@ -3058,7 +3058,7 @@
     5
    ],
    [
-    "kat-laden",
+    "kat-handy",
     4
    ]
   ],
@@ -7159,14 +7159,14 @@
   }
  },
  "top8": [
-  "Familie «Nach Anschluss» ausklammern: −1'336 → bleibt 3'308, 0 Waisen; UND-Umbau-Nebenwirkung +133 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 6 NICHT-Bedingungen; 5000 in 30.8 T (24-h-Tempo)",
-  "Familie «Smartwatches & Wearables» ausklammern: −1'220 → bleibt 3'424, 0 Waisen; UND-Umbau-Nebenwirkung +201 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 11 NICHT-Bedingungen; 5000 in 37.5 T (24-h-Tempo)",
-  "Kombi: Smartwatches-Familie + Nach Anschluss ausklammern: −1'965 → bleibt 2'679, 0 Waisen; UND-Umbau-Nebenwirkung +133 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 17 NICHT-Bedingungen; 5000 in 55.3 T (24-h-Tempo)",
-  "Kollektion elektronik-kleinteile ausklammern: −821 → bleibt 3'823, 0 Waisen; UND-Umbau-Nebenwirkung +158 ohne Tag elektronik (1 Waise); Weg: UND-Satz + NICHT-Bedingungen von elektronik-kleinteile; 5000 in 21.4 T (24-h-Tempo)",
-  "Produkttyp Uhren ausklammern: −1'169 → bleibt 3'475, 185 Waisen im Teilbaum (Hauptmenü 0); UND-Umbau-Nebenwirkung +201 ohne Tag elektronik (1 Waise); Weg: UND-Satz + Typ ≠ Uhren; 5000 in 46.2 T (24-h-Tempo)",
-  "Produkttyp Gadget ausklammern: −1'462 → bleibt 3'182, 447 Waisen im Teilbaum (Hauptmenü 1); UND-Umbau-Nebenwirkung +192 ohne Tag elektronik (1 Waise); Weg: UND-Satz + Typ ≠ Gadget; 5000 in 33.1 T (24-h-Tempo)",
-  "Regel «elektronik» entfernen (ODER-Satz bleibt): −3'584 → bleibt 1'060; 973 Waisen im Teilbaum (Hauptmenü 83) — jede Teilmenge, die den Hub auf höchstens 4'000 bringt, enthält diese Regel",
-  "alle 12 sort-Regeln entfernen: −201 → bleibt 4'443, 1 Waise (smart-home-geraete; ohne diese Regel −199, 0 Waisen) — reicht allein nie"
+  "Familie «Nach Anschluss»: Hub −1'336 → bleibt 3'308 (die Gruppe selbst −1'203, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 6 NICHT-Bedingungen; 5'000 bei 30,8 Tagen (24-h-Tempo)",
+  "Familie «Smartwatches & Wearables»: Hub −1'220 → bleibt 3'424 (die Gruppe selbst −1'019, dazu 201 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 11 NICHT-Bedingungen; 5'000 bei 37,5 Tagen (24-h-Tempo)",
+  "Kombi: Smartwatches-Familie + Nach Anschluss: Hub −1'965 → bleibt 2'679 (die Gruppe selbst −1'832, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 17 NICHT-Bedingungen; 5'000 bei 55,3 Tagen (24-h-Tempo)",
+  "Kollektion elektronik-kleinteile: Hub −821 → bleibt 3'823 (die Gruppe selbst −663, dazu 158 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + NICHT-Bedingungen von elektronik-kleinteile; 5'000 bei 21,4 Tagen (24-h-Tempo)",
+  "Produkttyp Uhren: Hub −1'169 → bleibt 3'475 (die Gruppe selbst −968, dazu 201 ohne Tag elektronik durch den UND-Umbau); 185 Waisen im Teilbaum Elektronik / 0 im Hauptmenü; Weg: UND-Satz + Typ ≠ Uhren; 5'000 bei 46,2 Tagen (24-h-Tempo)",
+  "Produkttyp Gadget: Hub −1'462 → bleibt 3'182 (die Gruppe selbst −1'270, dazu 192 ohne Tag elektronik durch den UND-Umbau); 447 Waisen im Teilbaum Elektronik / 1 im Hauptmenü; Weg: UND-Satz + Typ ≠ Gadget; 5'000 bei 33,1 Tagen (24-h-Tempo)",
+  "Regel «elektronik» entfernen (ODER-Satz bleibt, Hub = nur die 12 sort-Regeln): Hub −3'584 → bleibt 1'060; 973 Waisen im Teilbaum Elektronik / 83 im Hauptmenü — jede der 4'095 Regel-Teilmengen, die den Hub auf höchstens 4'000 bringt, enthält diese Regel",
+  "alle 12 sort-Regeln entfernen (Hub = nur Tag elektronik): Hub −201 → bleibt 4'443; 1 Waise (sort-smart-home-geraete; ohne diese Regel −199, 0 Waisen) — reicht allein nie"
  ],
  "waisen_analyse": {
   "teilbaum": 979,

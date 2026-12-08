@@ -498,18 +498,22 @@ def haupt():
     def kd(name):
         return next(d for d in kandidaten if d["gruppe"] == name)
 
-    def zeile(d, warum=""):
+    def dez(x):
+        return "–" if x is None else str(x).replace(".", ",")
+
+    def zeile(d):
         u, i = d["und_umbau"], d["isoliert"]
-        w = "0 Waisen" if i["waisen_teilbaum"] == 0 else f"{i['waisen_teilbaum']} Waisen im Teilbaum (Hauptmenü {i['waisen_hauptmenue']})"
-        return (f"{d['gruppe']} ausklammern: −{z(u['faellt_raus'])} → bleibt {z(u['bleibt'])}, {w}"
-                f"; UND-Umbau-Nebenwirkung +{z(u['faellt_raus'] - i['faellt_raus'])} ohne Tag elektronik (1 Waise); Weg: {d['wie']}; 5000 in {u['projektion']['tage_bei_24h']} T (24-h-Tempo)")
+        w = "0 Waisen" if i["waisen_teilbaum"] == 0 else f"{i['waisen_teilbaum']} Waisen im Teilbaum Elektronik / {i['waisen_hauptmenue']} im Hauptmenü"
+        t24 = u["projektion"]["tage_bei_24h"]
+        return (f"{d['gruppe']}: Hub −{z(u['faellt_raus'])} → bleibt {z(u['bleibt'])} (die Gruppe selbst −{z(i['faellt_raus'])}, dazu {z(u['faellt_raus'] - i['faellt_raus'])} ohne Tag elektronik durch den UND-Umbau); "
+                f"{w}; Weg: {d['wie']}; 5'000 bei {dez(t24)} Tagen (24-h-Tempo)")
     kz = {r["entfernt"][0]: r for r in singles if len(r["entfernt"]) == 1}
     el = kz["elektronik"]
     sort12 = next(k for k in kombi if k["entfernt"] == "alle 12 sort-Regeln")
     top = [zeile(kd("Familie «Nach Anschluss»")), zeile(kd("Familie «Smartwatches & Wearables»")), zeile(kd("Kombi: Smartwatches-Familie + Nach Anschluss")),
            zeile(kd("Kollektion elektronik-kleinteile")), zeile(kd("Produkttyp Uhren")), zeile(kd("Produkttyp Gadget"))]
-    top.append(f"Regel «elektronik» entfernen (ODER-Satz bleibt): −{z(el['faellt_raus'])} → bleibt {z(el['bleibt'])}; {el['waisen_teilbaum']} Waisen im Teilbaum (Hauptmenü {el['waisen_hauptmenue']}) — jede Teilmenge, die den Hub auf höchstens 4'000 bringt, enthält diese Regel")
-    top.append(f"alle 12 sort-Regeln entfernen: −{z(sort12['faellt_raus'])} → bleibt {z(sort12['bleibt'])}, {sort12['waisen_teilbaum']} Waise (smart-home-geraete; ohne diese Regel −{z(out['szenarien_regeln']['beste_ohne_waisen_teilbaum']['faellt_raus'])}, 0 Waisen) — reicht allein nie")
+    top.append(f"Regel «elektronik» entfernen (ODER-Satz bleibt, Hub = nur die 12 sort-Regeln): Hub −{z(el['faellt_raus'])} → bleibt {z(el['bleibt'])}; {el['waisen_teilbaum']} Waisen im Teilbaum Elektronik / {el['waisen_hauptmenue']} im Hauptmenü — jede der {z(out['szenarien_regeln']['teilmengen_mit_bleibt_höchstens_4000_und_mindestens_1'])} Regel-Teilmengen, die den Hub auf höchstens 4'000 bringt, enthält diese Regel")
+    top.append(f"alle 12 sort-Regeln entfernen (Hub = nur Tag elektronik): Hub −{z(sort12['faellt_raus'])} → bleibt {z(sort12['bleibt'])}; {sort12['waisen_teilbaum']} Waise (sort-smart-home-geraete; ohne diese Regel −{z(out['szenarien_regeln']['beste_ohne_waisen_teilbaum']['faellt_raus'])}, 0 Waisen) — reicht allein nie")
     out["top8"] = top
 
     # ── Waisen: wer sind sie ──
