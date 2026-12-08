@@ -42,9 +42,28 @@ const WEIHNACHT = /weihnacht|advent|christmas|xmas|nikolaus|tannenbaum|rentier|s
 const ENTDECKUNG = ['#shoppingschweiz', '#zürich', '#swissstyle', '#schweiz'];
 const STOP = /^#(fyp|foryou|foryoupage|viral|trending|reels|explore)$/i;
 
-function anlass(titel, datum) {
+// 08.12.2026 (Captions-Messung C1): Weihnachts-Bezug an die Lieferfähigkeit koppeln. Gemessen 08.12. an den 49 Reel-Posts seit 01.12. (reels_seed.csv, Caption +
+// Hashtags): 9 mit Weihnachts-Wort, 18 mit Geschenk-Wort, 0 mit Lieferzeit in der Caption; die 20 geprüften Produkte (Späher) = CJ-Direktware ohne Tag
+// profil-ch-lager. Direktversand rechnet mit 12 Werktagen (data/anlass_kollektionen.json, kalibriert), Weihnachten ist Do 24.12. → Kipptag Mi 09.12.2026 (automation/anlass_lieferzeit_wache.py,
+// Selbsttest «Weihnachten: Kipptag Mi 09.12.»); Ware ab Schweizer Lager (7 WT) schafft es bis Di 15.12. («schnell_bis», dropship/ANLASS-LIEFERZEIT.md).
+// Ab dem Kipptag stehen Weihnachts-/Geschenk-Tags nur noch bei Ware ab Schweizer Lager (chLager) und nur bis 15.12.; danach bei nichts mehr — bis zum Anlass-Ende,
+// dann gilt wieder die alte Regel. hashtagSet bekommt nur den Titel, nicht die Shopify-Tags → chLager ist standardmässig false = Weihnachts-Tags für ALLE weg
+// (fail-closed); ein Aufrufer, der das Tag kennt, übergibt chLager: true. Jahres-Konstanten: für Weihnachten 2027 neu setzen (oder an die Tabelle koppeln).
+const WEIHNACHT_KIPPTAG = Date.UTC(2026, 11, 9);       // Mi 09.12.2026
+const WEIHNACHT_SCHNELL_BIS = Date.UTC(2026, 11, 15);  // Di 15.12.2026, letzter Bestelltag für Ware ab Schweizer Lager
+const WEIHNACHT_ENDE = Date.UTC(2027, 0, 1);           // Anlass vorbei → alte Regel
+const WEIHNACHTS_TAG = /^#(?:weihnacht|advent|geschenk)/i;   // Weihnachts-/Geschenk-Tags: #weihnachtsgeschenk, #weihnachten, #weihnachtsdeko, #adventszeit, #geschenkidee
+export const istWeihnachtsTag = x => WEIHNACHTS_TAG.test(x);
+export function weihnachtsBezugOk(datum, chLager = false) {
+  if (!(datum instanceof Date) || Number.isNaN(datum.getTime())) return false;   // kein lesbares Datum → fail-closed: kein Weihnachts-Bezug
+  const d = Date.UTC(datum.getUTCFullYear(), datum.getUTCMonth(), datum.getUTCDate());
+  if (d < WEIHNACHT_KIPPTAG || d >= WEIHNACHT_ENDE) return true;                  // vor dem Kipptag oder nach dem Anlass: unverändert
+  return chLager === true && d <= WEIHNACHT_SCHNELL_BIS;
+}
+
+function anlass(titel, datum, weihnachtOk = true) {
   const m = datum.getUTCMonth() + 1, d = datum.getUTCDate();
-  if ((m === 11 || (m === 12 && d <= 23)) && /schmuck|kette|armband|ohrring|ring|uhr|parfum|beauty|set|geschenk|plüsch|spielzeug|gadget/i.test(titel))
+  if (weihnachtOk && (m === 11 || (m === 12 && d <= 23)) && /schmuck|kette|armband|ohrring|ring|uhr|parfum|beauty|set|geschenk|plüsch|spielzeug|gadget/i.test(titel))
     return '#weihnachtsgeschenk';
   if ((m === 9 || m === 10 || m === 11) && /strick|pullover|mantel|jacke|\bschal\b|mütze|cardigan|stiefel|\bboots\b|hoodie/i.test(titel))
     return '#herbstmode';
@@ -72,19 +91,23 @@ function wahl(kandidaten, n, salz) {
 }
 
 // plattform: instagram | facebook | tiktok | youtube → Array mit höchstens 5 Tags (YouTube: #shorts vorne).
-export function hashtagSet(titel, { plattform = 'instagram', datum = new Date() } = {}) {
+export function hashtagSet(titel, { plattform = 'instagram', datum = new Date(), chLager = false } = {}) {
   const t = String(titel || '');
-  const saison = HALLOWEEN.test(t) ? 'halloween' : WEIHNACHT.test(t) ? 'weihnacht' : null;   // Saisonware: Saison-Pool
+  const xmas = weihnachtsBezugOk(datum, chLager);   // false ab Kipptag für Ware ohne Schweizer Lager (siehe oben)
+  const ok = x => xmas || !WEIHNACHTS_TAG.test(x);   // Weihnachts-/Geschenk-Tags nur, wo die Lieferung zu Weihnachten stimmt
+  const saison = HALLOWEEN.test(t) ? 'halloween' : (WEIHNACHT.test(t) && xmas) ? 'weihnacht' : null;   // Saisonware: Saison-Pool
   const kat = saison || catKey(t);
-  const pool = (SAISON[kat] || POOL[kat] || POOL.allgemein).filter(x => !NUR_WENN[x] || NUR_WENN[x].test(t));
-  const a = saison ? null : anlass(t, datum);
+  const pool = (SAISON[kat] || POOL[kat] || POOL.allgemein).filter(x => (!NUR_WENN[x] || NUR_WENN[x].test(t)) && ok(x));
+  const a = saison ? null : anlass(t, datum, xmas);
   const ware = wahl(pool, a ? 2 : 3, t);
   // Schweiz-Platz: meist der gemessen beste, jeder dritte Titel den zweitbesten (sonst lernt die Tabelle nichts Neues).
   const orte = [...ENTDECKUNG].sort((x, y) => gw(y) - gw(x));
   const ort = orte[hash(t) % 3 === 0 ? 1 : 0];
   const set = [...new Set(['#luxestyle', ort, ...ware, ...(a ? [a] : [])])].filter(x => x && !STOP.test(x));
   // Kleiner Pool (Bedingungen strichen Kandidaten) → mit allgemeinen Entdeckungs-Tags auf 5 auffüllen.
-  for (const x of [...pool, orte[ort === orte[0] ? 1 : 0], '#onlineshopping', '#geschenkidee']) { if (set.length >= 5) break; if (!set.includes(x)) set.push(x); }
+  // 08.12.2026: «#geschenkidee» aus dieser Auffüll-Liste genommen (Geschenk-Tag; der Pfad war nie erreichbar — 0 von 59'000 Shop-Titeln kamen unter 5 Tags,
+  // der Pool hat immer ≥ 2 Tags + Entdeckungs-Tag), damit hier kein Weihnachts-/Geschenk-Tag an der Sperre vorbei hereinkommt.
+  for (const x of [...pool, orte[ort === orte[0] ? 1 : 0], '#onlineshopping']) { if (set.length >= 5) break; if (!set.includes(x)) set.push(x); }
   // YouTube zeigt die ersten 3 Tags über dem Titel → #shorts + Ware vorne.
   if (plattform === 'youtube') return [...new Set(['#shorts', ...set.filter(x => x !== '#luxestyle' && x !== ort).slice(0, 2), ort, '#luxestyle'])].slice(0, 5);
   return set.slice(0, 5);
