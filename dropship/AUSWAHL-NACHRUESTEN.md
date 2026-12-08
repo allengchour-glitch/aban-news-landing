@@ -1,12 +1,60 @@
-# Auswahl nachrüsten — scharf 2026-12-08 02:46 UTC
+# Auswahl nachrüsten — scharf 2026-12-08 04:12 UTC
 
-umgebaut: 70 · MANUELL: 744 · Fehler: 0
+umgebaut: 39 · MANUELL: 782 · Fehler: 0
 
 ## MANUELL (Grund)
 
 - 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gewichtssack für Krafttraining · 10 kg (`gewichtssack-fur-krafttraining-10-kg-841344`): Titel nennt nur «10 kg» (Gewicht: ['10 kg', '15 kg', '20 kg', '25 kg']) → Titel prüfen (Mensch)
+- Acryl-Kosmetikbox mit Deckel und drehbarem Stifthalter (`acryl-kosmetikbox-mit-deckel-und-drehbarem-sti-618500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fahrrad-Rücklicht mit Laser-Projektion (`fahrrad-rucklicht-mit-laser-projektion-611200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bambustablett für Teetassen und Geschirr (`bambustablett-fur-teetassen-und-geschirr-618300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schlüsseletui aus echtem Leder, Katzendesign (`schlusseletui-aus-echtem-leder-katzendesign-776320`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Vorhang mit Blumenherz-Muster, blickdicht (`vorhang-mit-blumenherz-muster-blickdicht-772288`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kristall-Feuerzeughalter mit Diamantmuster (`kristall-feuerzeughalter-mit-diamantmuster-608201`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fahrrad-Projektionslicht mit Flügel-Motiv (`fahrrad-projektionslicht-mit-flugel-motiv-600300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schultertasche mit Retro-Look (`schultertasche-mit-retro-look-d9a8df`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sofakissen Stern & Mond (`sofakissen-stern-mond-a9433b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Fahrrad-Rücklicht mit Bremsinduktion (`fahrrad-rucklicht-mit-bremsinduktion-634900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kissenhülle 3D-Optik, 45 x 45 cm (`kissenhulle-3d-optik-45-x-45-cm-232128`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Industrielle Acryl-Tischlampe mit Druckschalter (`industrielle-acryl-tischlampe-mit-druckschalte-623800`): kein EU-Stecker bei CJ
+- Stillkissen in U-Form (`stillkissen-in-u-form-205120`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Schlafbrille im Geschenkset · 1 Set (`schlafbrille-im-geschenkset-1-set-612500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kissenbezug mit Sonnenblumen-Stickerei · 40 cm (`kissenbezug-mit-sonnenblumen-stickerei-40-cm-801024`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Faltbare Bluetooth-Maus mit 2,4 GHz & 1600 dpi (`faltbare-bluetooth-maus-mit-2-4-ghz-1600-dpi-329152`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Kopfkissen aus Baumwolle mit Federn (`kopfkissen-aus-baumwolle-mit-federn-315840`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Leichte feuchtigkeitsspendende CC-Cream mit Schwamm-Applikator (`leichte-feuchtigkeitsspendende-cc-cream-mit-sc-164032`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Elektrisches Massagekissen mit USB-Anschluss (`elektrisches-massagekissen-mit-usb-anschluss-603100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Elektrischer Mitesserentferner mit Vakuum (`elektrischer-mitesserentferner-mit-vakuum-6f1238`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Heissbügeleisen für Hautmodell 100–220 °C (`heissbugeleisen-fur-hautmodell-100-220-c-617000`): Titel nennt nur «Modell 1» (Modell: ['Modell 1', 'Modell 2', 'Modell 3']) → Titel prüfen (Mensch)
+- Tischläufer mit Taschen und Quasten (`tischlaufer-mit-taschen-und-quasten-678600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Gesichtspflegegerät mit Mikrostrom (`gesichtspflegegerat-mit-mikrostrom-6fafd3`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Tastatur- und Maus-Set N518, kabelgebunden (`tastatur-und-maus-set-n518-kabelgebunden-44874b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Automatikuhr mit Lederarmband, 30 m wasserdicht (`automatikuhr-mit-lederarmband-30-m-wasserdicht-26701c`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Tischset aus Leinen-Mischgewebe, 30 x 45 cm (`tischset-aus-leinen-mischgewebe-30-x-45-cm-648700`): Titel verspricht «30 x», CJ führt 4 Einzelvarianten → Titel prüfen (Mensch)
+- Armbanduhr mit Edelstahlarmband, 25 mm (`armbanduhr-mit-edelstahlarmband-25-mm-6faf2b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Digitaler Wecker mit Spiegeloberfläche und Temperaturanzeige (`digitaler-wecker-mit-spiegeloberflache-und-tem-665700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Massagegerät mit LCD-Display und 24 Köpfen (`massagegerat-mit-lcd-display-und-24-kopfen-630800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Herren-Armbanduhr mit Lederarmband, 7 mm flach (`herren-armbanduhr-mit-lederarmband-7-mm-flach-085824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Drohne mit FPV-Bildübertragung und Fernsteuerung (`drohne-mit-fpv-bildubertragung-und-fernsteueru-619000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Herren-Armbanduhr, 44 mm, wasserdicht 30 m (`herren-armbanduhr-44-mm-wasserdicht-30-m-036672`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Lippenstift-Set Color Matte, 6 Stück (`lippenstift-set-color-matte-6-stuck-070400`): Titel verspricht «6 Stück», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
+- Holzuhr mit Zeiger- und Zahlenanzeige (`holzuhr-mit-zeiger-und-zahlenanzeige-535872`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Sportuhr mit Stahlarmband, Chronograph (`sportuhr-mit-stahlarmband-chronograph-2ef137`): CJ-variantSku passt nicht zum Bestell-Automaten: 'CJZBNSSY00279-Red + watch box'
+- Armbanduhr mit Leuchtziffern & Datumsanzeige (`armbanduhr-mit-leuchtziffern-datumsanzeige-345856`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- All-in-one Rouge- und Lidschattenpalette (`all-in-one-rouge-und-lidschattenpalette-715968`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Ring 2 Karat Gold/Platin/rosa Gold (`ring-2-karat-gold-platin-rosa-gold-507712`): Modell-Auswahl, aber Variantenbilder nicht unterscheidbar
+- Ring aus 925er Silber mit Herz-Gravur (`ring-aus-925er-silber-mit-herz-gravur-c48ecb`): nicht mehr aktiv
+- Doppelter Make-up-Pinsel · Puderpinsel & Rougepinsel (`doppelter-make-up-pinsel-puderpinsel-rougepins-613700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Bettwäsche-Set aus Mink-Velours, Herbst/Winter (`bettwasche-set-aus-mink-velours-herbst-winter-604100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Ring mit Perlen- und Zirkon-Akzenten (`ring-mit-perlen-und-zirkon-akzenten-e6ef7d`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Make-up-Pinselset mit Tasche, 17-teilig (`make-up-pinselset-mit-tasche-17-teilig-619700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Armband mit mattierten Steinen und geflochtener Kordel (`armband-mit-mattierten-steinen-und-geflochtene-504256`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Press-on-Nägel lila Glitzer, handgefertigt (`press-on-nagel-lila-glitzer-handgefertigt-472576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Faltbarer 2-in-1-Ring-Armband mit Strass (`faltbarer-2-in-1-ring-armband-mit-strass-c53b5f`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- 3D-Holzpuzzle · 283 x 100 x 338 mm (`3d-holzpuzzle-283-x-100-x-338-mm-ef57d4`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Reisetasche aus Oxford-Gewebe mit Schultergurt (`reisetasche-aus-oxford-gewebe-mit-schultergurt-2e9997`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Armreif mit natürlichem Edelstein (`armreif-mit-naturlichem-edelstein-481216`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Press-on-Nägel Star Girl · 10 Stück (`press-on-nagel-star-girl-10-stuck-160576`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -15,25 +63,17 @@ umgebaut: 70 · MANUELL: 744 · Fehler: 0
 - 3D-Holzpuzzle mit Spieluhr · 165 Teile (`3d-holzpuzzle-mit-spieluhr-165-teile-b7dc86`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Haarspange Candy-Hawthorn-Design (`haarspange-candy-hawthorn-design-601800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Magnetisches Holzpuzzle mit Malschablonen (`magnetisches-holzpuzzle-mit-malschablonen-b15e88`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Nagelpflege-Set 18-teilig (`nagelpflege-set-18-teilig-363776`): Titel verspricht «18-teilig», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
 - Holzbausteine mit Magneten für Kinder (`holzbausteine-mit-magneten-fur-kinder-844352`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Doppelschirm für zwei Personen, 76 cm (`doppelschirm-fur-zwei-personen-76-cm-4bd1aa`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Ratschen-Schraubendreher-Set 42-teilig (`ratschen-schraubendreher-set-42-teilig-609000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Trekkingstock aus Aluminium mit Gummigriff, 82,9 cm (`trekkingstock-aus-aluminium-mit-gummigriff-82-236416`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Geflochtenes Schnellladekabel 1-3 m (`geflochtenes-schnellladekabel-1-3-m-676800`): Titel nennt nur «3 m» (Länge: ['1 m', '1.5 m', '2 m', '3 m']) → Titel prüfen (Mensch)
 - Maniküre-Set Edelstahl 12-teilig Blumenmotiv (`manikure-set-edelstahl-12-teilig-blumenmotiv-f620f1`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Umhängetasche aus Leder · 30 x 23 x 7 cm (`umhangetasche-aus-leder-30-x-23-x-7-cm-699e3b`): Titel verspricht «30 x», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
 - Umhängetasche für Reisen · Polyester · unter 20 l (`umhangetasche-fur-reisen-polyester-unter-20-l-023b74`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Press-on-Nägel extra lang nude glänzend · 24 Stück (`press-on-nagel-extra-lang-nude-glanzend-24-stu-a0e466`): Titel verspricht «24 Stück», CJ führt 3 Einzelvarianten → Titel prüfen (Mensch)
-- Tire-Reparatur-Set 8-Stück für Auto und Motorrad · 8 Stück (`tire-reparatur-set-8-stuck-fur-auto-und-motorr-f9bc66`): Titel verspricht «8-Stück», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
-- Nagelpflegeset · 7-teilig (`nagelpflegeset-7-teilig-fedad1`): Titel verspricht «7-teilig», CJ führt 3 Einzelvarianten → Titel prüfen (Mensch)
 - 2er-Set Desktop-Lautsprecher · schwarz (`2er-set-desktop-lautsprecher-schwarz-4ec5dd`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Gesichtshaarentferner mit Feder (`gesichtshaarentferner-mit-feder-234112`): Preisspreizung > 4× (0.26–1.09)
 - Nageldesign-Kleber-Set, 15 ml, 3 Farben (`nageldesign-kleber-set-15-ml-3-farben-f30e7e`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Multifunktionshammer mit Zange und Säge (`multifunktionshammer-mit-zange-und-sage-a26343`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Automatischer Schaumseifenspender mit Sensor (`automatischer-schaumseifenspender-mit-sensor-999680`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Klebe-BH-Einlagen mit Push-up-Effekt (`klebe-bh-einlagen-mit-push-up-effekt-623900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Filmscanner für 35-mm-Filme mit 2,4-Zoll-Display (`filmscanner-fur-35-mm-filme-mit-2-4-zoll-displ-1d9803`): Stecker-Teil nicht in jedem Schlüssel genau einmal
 - Vase mit Goldauflage, Keramik, 1 Stück (`vase-mit-goldauflage-keramik-1-stuck-284800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Sportuhr mit digitalem Display · 50 m wasserdicht (`sportuhr-mit-digitalem-display-50-m-wasserdich-181376`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Keramik-Doppelvase · 1 Set (`keramik-doppelvase-1-set-945600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -49,7 +89,6 @@ umgebaut: 70 · MANUELL: 744 · Fehler: 0
 - Auto-Fussmatten-Set, Samt mit Strass, rutschfest (`auto-fussmatten-set-samt-mit-strass-rutschfest-632600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Kinderhänger mit Knoten – Kleiner Aufhänger (`kinderhanger-mit-knoten-kleiner-aufhanger-648000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Gemüseschneider mit Wechselklingen (`gemuseschneider-mit-wechselklingen-624000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Hitzebeständiges Silikon-Spateln-Set, 5-teilig (`hitzebestandiges-silikon-spateln-set-5-teilig-626600`): Titel verspricht «5-teilig», CJ führt 2 Einzelvarianten → Titel prüfen (Mensch)
 - Hundepullover aus Fleece mit Sternmütze (`hundepullover-aus-fleece-mit-sternmutze-630500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Silikon-Untersetzer rund · 3 Stück (`silikon-untersetzer-rund-3-stuck-657400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Warme Hundeweste mit Fleece-Futter (`warme-hundeweste-mit-fleece-futter-602500`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -59,7 +98,6 @@ umgebaut: 70 · MANUELL: 744 · Fehler: 0
 - Faux-Fellkragen-Jacke mit 3D-Muster (`faux-fellkragen-jacke-mit-3d-muster-606600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Plüsch-Pantoffel mit Schmetterling (`plusch-pantoffel-mit-schmetterling-627300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Quadratischer Bilderrahmen aus Glas, handgefertigt (`quadratischer-bilderrahmen-aus-glas-handgefert-614800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kerzenhalter aus Glas · 6 Stück (`kerzenhalter-aus-glas-6-stuck-665100`): Titel verspricht «6 Stück», CJ führt 3 Einzelvarianten → Titel prüfen (Mensch)
 - Solar-Hausnummernleuchte mit Erdspiess · 5 W (`solar-hausnummernleuchte-mit-erdspiess-5-w-663800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Solar-LED-Lichterkette marokkanisch, wasserdicht (`solar-led-lichterkette-marokkanisch-wasserdich-652100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED-Lichttherapiegerät für Gesicht und Körper (`led-lichttherapiegerat-fur-gesicht-und-korper-641900`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -636,7 +674,7 @@ umgebaut: 70 · MANUELL: 744 · Fehler: 0
 - Super-schnelle Mini Power Bank (`super-schnelle-mini-power-bank-639200`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Lenkradbezug aus Leder (`lenkradbezug-aus-leder-602800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Duftkerze im Aluminiumgehäuse (`duftkerze-im-aluminiumgehause-601100`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Duftkerze im Aluminiumgehäuse (`duftkerze-im-aluminiumgehause-601100`): nicht mehr aktiv
 - Kissenbezug im französischen Stil mit Rüschen (`kissenbezug-im-franzosischen-stil-mit-ruschen-637600`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Haarpflege-Spray (`haarpflege-spray-607400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
