@@ -18775,3 +18775,4 @@ power-bank-fur-heizkleidung-616000	2412191006471616300	0	-	KEINE CH-Option → D
 schlusselmappchen-mit-strass-und-rosen-337792	1412962431742906368	16	4.92	ok	landeseite
 kabelloses-teleskop-gamepad-fur-mobile-konsole-291584	1601488254610714624	7	9.04	ok	landeseite
 herren-leder-sandalen-mit-dicker-sohle-604100	2604071016471604600	16	13.43	ok	landeseite
+tpu-silikon-schlusselhulle-fur-bmw-296128	1408714335106240512	16	5.85	ok	landeseite

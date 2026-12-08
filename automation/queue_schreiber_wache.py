@@ -92,6 +92,8 @@ AUSNAHMEN = {
     "automation/engine_keepalive.sh": "startet repo_vorspulen.sh (eigene Klasse)",
     "automation/fixer_keepalive.sh": "Startliste (startet Schreiber, schreibt selbst keine Queue)",
     "automation/social_autopilot.sh": "Startliste (startet Poster, schreibt selbst keine Queue)",
+    "automation/social_lernen_halt_test.mjs": "Test: schreibt die Queue nur als Wegwerf-Abbild in ein mkdtemp-Verzeichnis (Attrappen-Repo slh_repo_), nie die echte automation/reels_seed.csv (08.12.2026)",
+    "tools/taegliche_pruefungen.py": "nennt reels_seed.csv nur im Kommentar eines Prüfplan-Eintrags (Pin-Poster-Test); die rohen open(…, w) schreiben Wegwerf-Kopien der eigenen Prüfdatei im Mutationslauf (tempfile), nie eine Queue (08.12.2026)",
 }
 ORDNER = ["automation", "tools", "dropship/ads"]
 ENDUNGEN = (".py", ".mjs", ".js", ".sh")
