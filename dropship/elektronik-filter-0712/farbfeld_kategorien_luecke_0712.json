@@ -135,5 +135,20 @@
    "mit_farb_option_ohne_farbfeld": 140,
    "gesamt_im_hub": 190
   }
+ },
+ "gegenprobe_metafieldsSet": {
+  "stand": "2026-12-08 ~00:40 UTC",
+  "ergebnis": "abgelehnt, nichts geschrieben",
+  "faelle": [
+   {
+    "kategorie": "aa-6-12 Smart Watches",
+    "produkt": "Entwurf 15479485038977"
+   },
+   {
+    "kategorie": "aa-6-11 Watches",
+    "produkt": "Entwurf 16615810367879"
+   }
+  ],
+  "meldung": "Owner subtype does not match the metafield definition's constraints. (code INVALID_VALUE)"
  }
 }
