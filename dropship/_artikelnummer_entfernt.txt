@@ -29,3 +29,6 @@ gid://shopify/Product/16615822098823	Dreidimensionales Holz-Puzzle mit Musik
 gid://shopify/Product/16651340087687	Rollenpapier-Handwerkzeug
 gid://shopify/Product/15503127413121	Elektrischer Messerschärfer mit Diamant + Harz
 gid://shopify/Product/16766364877191	Paar-Ringe Dream Planet aus 925er Silber
+gid://shopify/Product/16769353908615	Reisetasche aus Rindsleder · 20–35 l
+gid://shopify/Product/16769402634631	Multifunktionales Gesichtspflegegerät
+gid://shopify/Product/16770791014791	Silikonform für Seife

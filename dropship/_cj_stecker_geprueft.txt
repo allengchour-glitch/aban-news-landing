@@ -1238,3 +1238,8 @@
 16767469486471	mehrere-varianten	2026-12-07	USB-Ladegerät 12–24 V für Auto & Boot
 16767469650311	draft-kein-eu-stecker:US	2026-12-07	Heizlüfter mit beweglichem Kopf, weiss
 16767501042055	kein-stecker-merkmal	2026-12-07	HDMI-Wireless-Screen-Adapter · 5G
+16769331396999	eu-variante-belegt	2026-12-08	Nageltrockner mit UV-Licht und Heizlüfter
+16769401520519	nur-eu-version	2026-12-08	Heissbügeleisen für Hautmodell 100–220 °C
+16769489994119	unklar-eu-vorhanden:EU/UK/US	2026-12-08	Heissluftfritteuse mit Touchscreen · 4,5 l
+16769528201607	eu-variante-belegt	2026-12-08	Mini-Haarglättbürste mit Keramikheizplatte
+16769626177927	unklar-eu-vorhanden:EU/UK/US	2026-12-08	Mini-Waffeleisen für Bubble Waffles

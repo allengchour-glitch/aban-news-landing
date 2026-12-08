@@ -37,8 +37,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in zwei Grössen…»
 - `15479378051457` · Lenkradbezug aus Leder
   - «…Erhältlich in verschiedenen Farbkombinationen…»
-- `15481775849857` · Magnetische Wireless Powerbank
-  - «…Erhältlich in den Farben…»
 - `15481800262017` · Bluetooth-Maske mit integrierten Kopfhörern
   - «…Erhältlich in verschiedenen Farben…»
 - `15481817727361` · Handgemachte, abnehmbare Kunstnägel (Kurz)
@@ -203,3 +201,15 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Grössen: 45x45 cm und …»
 - `16761827459463` · Cardigan mit Reissverschluss – Street-Fashion-Look
   - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
+- `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
+  - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
+- `16767433572743` · Hundeheizjacke mit USB-Anschluss · Polyester
+  - «…Farben: Azurblau und …»
+- `16767445401991` · Hundepullover, zweibeinig, Baumwolle
+  - «…Farben: Lotus-Rosa, Beige,…»
+- `16767462572423` · Kapuzenpullover für Hunde · XS–FB
+  - «…Farben: schwarz oder …»
+- `16767470141831` · Faltbare Reisetasche · 56 × 33 × 32 cm
+  - «…Farben: braun, schwarz, grau, dunkelbraun,…»
+- `16767473648007` · Leichte Plateau-Sneaker, atmungsaktiv
+  - «…Farben: Moonlight, Grau, Schwarz Produktdetails Masse: 39, 40, 41, 42,…»

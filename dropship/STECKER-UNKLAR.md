@@ -1,3 +1,11 @@
+# Netzstecker unklar — Stand 2026-12-08
+
+CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
+
+- `16769489994119` Heissluftfritteuse mit Touchscreen · 4,5 l — CJ EU/UK/US · unsere SKU `CJ-1368480169492353024` · EU-SKU `CJCF103366108HS`
+- `16769626177927` Mini-Waffeleisen für Bubble Waffles — CJ EU/UK/US · unsere SKU `CJ-1382589325581094912` · EU-SKU `CJCJ108135704DW`
+
+---
 # Netzstecker unklar — Stand 2026-12-07
 
 CJ fuehrt diese Geraete in mehreren Steckerversionen; unser Shop hat EINE Variante, deren SKU nicht die EU-Version ist. Welche Version CJ schickt, ist damit nicht belegt. Entscheidung: Variante auf die EU-SKU umstellen (Betreiber) oder DRAFT.
@@ -62,6 +70,7 @@ Ledger `dropship/_cj_stecker_eu_varianten.txt`):
 Preise: heutiger Preis für alle Varianten bis 15 % über der günstigsten EU-Variante, teurere proportional
 (auf .90), nie darunter. Lager wie zuvor (CJ-Ware, keine Bestandsführung). Bilder je Farbe kommen nach dem
 Grow-Plan (~21.10., Dateispeicher). Jede Variante wurde nach dem Schreiben am Objekt zurückgelesen.
+
 
 
 
