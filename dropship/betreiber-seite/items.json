@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 00:50 UTC",
+ "stand": "08.12.2026 01:05 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -42,7 +42,7 @@
      "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
      "dauer": "10 Min.",
      "art": "klick",
-     "warum": "Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.** **Nicht «Organisation» wählen:** die verlangt Firmenpapiere (Handelsregister, Geschäftskonto), die es bei dir nicht gibt. «Dich selbst» braucht nur dein Ausweisfoto; danach kann dein Name als Werbetreibender in der Anzeigeninfo stehen.",
+     "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht durch.** Meta meldet «Identitätsprüfung ausstehend» und lässt keine Anzeige anlegen (ein Versuch, kein zweiter). Entweder prüft Meta noch (kann bis zu 2 Tage dauern) oder die Einreichung kam nicht an: schick bitte einen Screenshot vom Status. Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.** **Nicht «Organisation» wählen:** die verlangt Firmenpapiere (Handelsregister, Geschäftskonto), die es bei dir nicht gibt. «Dich selbst» braucht nur dein Ausweisfoto; danach kann dein Name als Werbetreibender in der Anzeigeninfo stehen.",
      "schritte": [
       "Brave öffnen. Die Adresse unten mit «Kopieren» holen und **selbst in die Adresszeile einfügen** (nicht antippen, sonst springt die Meta-App auf). Brave-Menü ⋮ → «Desktop-Website».",
       "Steht schon das Fenster «Lade Dokumente hoch …» offen: **«Zurück»**. Dann **«Dich selbst verifizieren»** wählen (nicht «Organisation») → Land Schweiz → Ausweisart → Foto (scharf, ganz im Bild, kein Screenshot) → «Senden».",
@@ -61,7 +61,7 @@
      "titel": "Gratis-Schlüssel von Google: Social-Posts laufen wieder",
      "dauer": "5 Min.",
      "art": "klick",
-     "warum": "Seit heute Nachmittag kommt nichts mehr auf Instagram, Facebook und TikTok: die Bildprüfung vor jedem Post hat kein Gemini-Guthaben und kein Gratis-Limit mehr. Ein **kostenloser** Google-Schlüssel (ohne Zahlungsdaten) behebt das und gibt der Text-KI ab 14.12. zusätzlich Reserve.",
+     "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht sichtbar.** Die Maschine läuft seit 07.12. 20:14, dein Haken kam um 22:33; die Variable erscheint erst nach dem nächsten Neustart der Maschine. Ich prüfe sie dann selbst, du musst nichts tun. Seit heute Nachmittag kommt nichts mehr auf Instagram, Facebook und TikTok: die Bildprüfung vor jedem Post hat kein Gemini-Guthaben und kein Gratis-Limit mehr. Ein **kostenloser** Google-Schlüssel (ohne Zahlungsdaten) behebt das und gibt der Text-KI ab 14.12. zusätzlich Reserve.",
      "schritte": [
       "aistudio.google.com/apikey öffnen, mit einem Google-Konto anmelden → «Create API key» (deutsch: «API-Schlüssel erstellen») → die Variante **«in new project»** («in neuem Projekt»). **Keine Zahlungsdaten eingeben.** Schlüssel kopieren. Findest du die Knöpfe nicht: Screenshot schicken.",
       "claude.ai/code öffnen → in der Titelleiste dieser Sitzung das Menü der Umgebung → «Edit» («Bearbeiten») → bei den **Umgebungsvariablen** eine Zeile ergänzen: Name wie unten, Wert = der Schlüssel → speichern.",
@@ -81,27 +81,6 @@
    "titel": "Später: Klicks, wenn du Zeit hast",
    "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
    "items": [
-    {
-     "id": "trustpilot_land",
-     "titel": "Trustpilot: Land auf «Switzerland» stellen",
-     "warum": "Steht auf «United States».",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Am PC oder Handy https://business.trustpilot.com öffnen und mit dem Konto anmelden, das das Profil beansprucht hat. (Im Papierkorb lag am 25.11. die Mail «Activate your Trustpilot account»; falls das Konto nie aktiviert wurde, zuerst aktivieren.)",
-      "Einstellungen → «Public profile settings» → «Profile page» (Direktlink: https://businessapp.b2b.trustpilot.com/company-settings).",
-      "Den Bereich mit den Kontaktdaten («Contact info») aufklappen und das Land bzw. den Markt auf «Switzerland» stellen.",
-      "«Save and publish» antippen.",
-      "Gibt es dort kein änderbares Länderfeld: den Text unten an den Trustpilot-Support schicken (https://help.trustpilot.com → «Contact us»)."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Hello, our business profile luxestyle.ch (claimed in November 2026) shows 'United States' under Contact info. The business is run in Switzerland (Belp, canton of Bern) and sells to Switzerland and Liechtenstein only. Please change the listed country/market of the profile to Switzerland. Thank you."
-      }
-     ],
-     "danach": "Sitzung: Firecrawl-Scrape von https://www.trustpilot.com/review/luxestyle.ch; «Contact info» zeigt Switzerland/Schweiz (kann einige Stunden dauern)."
-    },
     {
      "id": "trustpilot_adresse",
      "titel": "Trustpilot: Einladungs-Adresse erneuern",
@@ -188,7 +167,7 @@
     {
      "id": "bot_still",
      "titel": "Hetzner-Agent «BOT STILL»: zwei Zeilen auf dem Server",
-     "warum": "Der Klon des Agenten fehlte seit 03.11.; das Skript legt ihn jetzt selbst an und lässt den Wächter aus (Agent ja, Wächter nein).",
+     "warum": "**Geprüft 08.12. 01:05 UTC: noch kein Lebenszeichen.** Der letzte «Bot-Puls» des Servers ist vom 03.11. Stand am Ende der Console «✅ Timer des Agenten läuft»? Wenn nicht: die letzten 10 Zeilen in den Chat (keine Token). Der Klon des Agenten fehlte seit 03.11.; das Skript legt ihn jetzt selbst an und lässt den Wächter aus (Agent ja, Wächter nein).",
      "dauer": "5 Min.",
      "art": "klick",
      "schritte": [
