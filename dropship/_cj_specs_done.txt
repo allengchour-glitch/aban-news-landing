@@ -6446,3 +6446,6 @@ smartwatch-mit-anruffunktion-gesundheits-track-604800	gesetzt-3
 multifunktionale-smartwatch-sandelholz-600200	gesetzt-4
 smartwatch-602200	gesetzt-4
 smartwatch-mit-bluetooth-anrufen-621800	gesetzt-2
+smartwatch-mit-herz-und-korpertemperaturmessun-611600	gesetzt-3
+smartwatch-mit-bluetooth-telefonie-amoled-disp-604800	nicht-aktiv
+herren-quarzuhr-mit-holzarmband-362b07	gesetzt-6
