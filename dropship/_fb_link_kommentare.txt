@@ -10,3 +10,7 @@
 2026-09-23T18:02:53.621Z	2235749107209202	schon-vorhanden	
 2026-09-23T20:10:18.665Z	1049840534888592_122140105137350792	122140105137350792_1977543132942127	https://luxestyle.ch/products/ems-mikrostrom-massagegerat-626800?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
 2026-09-25T16:33:29.568Z	1049840534888592_122140802589350792	122140802589350792_3080687775656564	https://luxestyle.ch/products/gua-sha-set-jade-massage-tool-rosehip-ol?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
+2026-12-08T15:06:58.072Z	1049840534888592_122158684635350792	122158684635350792_1689447426193828	https://luxestyle.ch/products/reiseadapter-mit-usb-und-universalsteckdose-30c345?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
+2026-12-08T15:07:12.204Z	1049840534888592_122158597479350792	122158597479350792_984654337774282	https://luxestyle.ch/products/weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
+2026-12-08T15:07:26.432Z	1049840534888592_122158335921350792	122158335921350792_1839942403960097	https://luxestyle.ch/products/bausteine-fur-kindergarten-874880?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
+2026-12-08T15:07:40.657Z	1049840534888592_122158227969350792	122158227969350792_1154098953891344	https://luxestyle.ch/products/schulterstutzkissen-fur-schwangere-frauen-487232?utm_source=facebook&utm_medium=social&utm_campaign=link_kommentar
