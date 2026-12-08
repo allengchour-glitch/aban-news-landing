@@ -10690,3 +10690,16 @@ gid://shopify/Product/15492005527937	zugeordnet	30	Hoodie mit Stehkragen & halbe
 gid://shopify/Product/15492005691777	zugeordnet	20	Cropped Hoodie mit langen Ärmeln
 gid://shopify/Product/15492005724545	zugeordnet	11	Strick-Cardigan mit Reissverschluss
 gid://shopify/Product/15492005790081	zugeordnet	16	Vielseitiger Rundhals-Strickpullover für Damen
+gid://shopify/Product/15492005822849	zugeordnet	20	Pullover Sweater im Color-Block-Design
+gid://shopify/Product/15492005953921	zugeordnet	20	Strickpullover Rundhals Loose-Fit Damen
+gid://shopify/Product/15492006019457	zugeordnet	20	Strickpullover im Oversize-Look
+gid://shopify/Product/15492006052225	zugeordnet	16	Damen Rollkragen Strickpullover
+gid://shopify/Product/15492006314369	zugeordnet	36	Gestreiftes Kapuzenhemd für Herren
+gid://shopify/Product/15492018078081	zugeordnet	12	Fleecejacke mit Reverskragen
+gid://shopify/Product/15492018209153	zugeordnet	8	Cardigan Sweatshirt für schmale Figuren
+gid://shopify/Product/15492018438529	zugeordnet	30	Kord-Jacke für Herren
+gid://shopify/Product/15492018569601	zugeordnet	18	Retro Jacquard Denim Jeans für Herren
+gid://shopify/Product/15492018635137	zugeordnet	18	Herren Jeans, Relaxed Fit, Straight Leg
+gid://shopify/Product/15492029940097	zugeordnet	39	Plateau-Sandalen mit Chunky-Absatz
+gid://shopify/Product/15492029972865	zugeordnet	56	Elegante High-Heel-Sandalen
+gid://shopify/Product/15492030038401	zugeordnet	42	Niche Stiletto-heel Sandalen

@@ -5,7 +5,8 @@
 AUSGANG (GEMESSEN 08.12.2026 ~03:45 UTC, rawHtml der Startseite über Firecrawl, `maxAge: 0`): 21 Karten `lx-trend-card`, 20 verschiedene Handles — die 21. Karte
 («Abendkleid Sirène») ist eine Dublette der 20. Ursache: Shopifys Liquid-Objekt `all_products` kennt je Seite höchstens 20 verschiedene Handles (shopify.dev); die Reihe fragt
 9 Hero-Pins (Betreiber 29.11., Einstellung `home_hero_products`) + bis zu 12 wechselnde Karten = 21 Handles ab (vorher war ein Pin ein Draft und rendert nichts → 20).
-Die anderen Reihen der Seite (`lx-edit-product-card` 72, `lx-more-card` 10, `lxh-karte` 4) haben keine Dubletten: sie nutzen Sammlungsobjekte, nicht `all_products`.
+Die anderen Reihen der Seite (14 × 4 + 2 × 8 Karten `lx-edit-product-card`, ebenfalls `all_products`, aber in kurzen Schleifen; `lx-more-card` 10, `lxh-karte` 4) zeigen alle erwarteten Karten
+ohne Dublette: gemessen trifft die Grenze nur die EINE Schleife mit 21 Abfragen (die 21. Abfrage liefert die 20. noch einmal; die id-Prüfung der Trend-Reihe lässt sie durch).
 
 FIX (eine Zeile + eine Marke) in `sections/luxe-edit-home.liquid` des Live-Themes:
   {% for lx_trend_handle in lx_trend_handles %}   →   {% for lx_trend_handle in lx_trend_handles limit: 20 %}
