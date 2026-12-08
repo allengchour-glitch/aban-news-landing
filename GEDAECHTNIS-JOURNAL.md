@@ -62,6 +62,20 @@
 
 
 
+## 🔧 Phase 2 «automation verfeinern und verb. auch bei socialmedia» (Betreiber 08.12.2026): 7 Verbesserungen je Bauer + unabhängiger Prüfer (Workflow `wf_1791d2f8-a2e`, 25 Agenten, ~4,9 h) — gebaut, geprüft, committet; Bericht `dropship/automation-verbessern-0812/BAU-ERGEBNIS-0812.md`
+
+**Ablauf:** Phase 1 (Späher + Kritiker) → Rangliste `KRITIK-RANGLISTE.md`; Phase 2 = je Item Bauer → Prüfer → bei Beanstandung Nachbesserer + Zweitprüfer → am Ende ein Gesamtprüfer (alle Selbsttests selbst gelaufen, Pfad-Probe an Kopie, Syntax 39 Dateien, Geheimnis-Scan 0 Treffer, Social-Regeln eingehalten: keine Bild-Beiträge, Pins bleiben).
+1. **C1 Reel-Captions** (`lib/reel-category.mjs`, `lib/hashtags.mjs`): Taschen-Regel mit Wortgrenze («Hose mit Taschen» ≠ Tasche, Kartenhalter/Brieftasche = accessoire, Photonen-Maske = beauty), Weihnachts-Tags ab 09.12. nur mit CH-Lager; 240/240, Mutanten 68/68. Grenze: `hashtagSet` rechnet mit Systemzeit und kein Aufrufer übergibt `chLager` → ab 09.12. verlieren auch CH-Lager-Waren (1'596 Titel) die Weihnachts-Tags.
+2. **C2 Pin-reserviert** (`metricool_pinterest_pin.mjs`): kein Pin für Ware, die in `reels_seed.csv` ready/pending/posting*/posted* steht (fail-closed); 70 Prüfungen, Mutanten 50/50, Doppel-Zähler 1 → 0.
+3. **C3a Aufseher-Wahrheit:** `reel_kadenz_wache` ⚠️ ab doppeltem Takt, `reel_vorrat_wache` kein ✓ unter 60 %, `lux_assistent` erwartet «7–14 oder 10–20 Werktage» (`--wache` 12:46 UTC: 0 Befunde); 24/24 Mutanten.
+4. **C3b Ampel-Delta** (`betreiber_ampel.py`, `/tmp/_ampel_gesehen.json`): Dauerposten höchstens 1× je 24 h voll, neue/gekippte sofort; BRAUCHT-DICH-Zeile 3'468 B → ~233 B; 237 Prüfungen, Mutanten 58/58; `--alle` zeigt alles.
+5. **C4 Jury-Brücke** (`jury_bruecke_wache.py`, nur lesen): meldet «API leer + Reels ohne Sitzungs-Urteil»; Mutanten 40/40.
+6. **C5 Lernschleife** (`social_lernen.mjs`): TikTok lernt aus der Sehdauer statt aus Aufrufen (167 von 172 Posts, Variationskoeffizient 0,71 statt 0,08), Pinterest (Median-Score 2 < 20) nur noch Rauschkanal; Test 251, Mutanten 83/83; Wache `social_lernen_halt_wache.py` (38 + 30/30) **noch nicht eingehängt** (erst nach dem ersten echten Lauf des geänderten `social_lernen.mjs`, Autopilot ~13:00 UTC, und nach Ende des Fortura-Workflows wegen `engine_keepalive.sh`).
+7. **C6 CJ-Punkte-Messgerät** (`cj_punkte_anteil.py`, nur messen): Sweep-Gewicht 6,67, Gratis-Sonde 0, Topf und Nachfluss getrennt; Tabelle +9 % gegen den CJ-Zähler (vorher +21 %); 56 Prüfungen, Mutanten 58/58.
+**Register:** 4 weitere Tests in `tools/taegliche_pruefungen.py` (AMPEL-DELTA, SOCIAL-LERNEN-HALT ×3, CJ-PUNKTE) → 173 Prüfungen.
+**Offen (Aufgabe #152):** die Zweitprüfer von C4/C5/C6 meldeten je zwei «wichtige» TEST-Lücken (Verdrahtung `standard_eingaben`/`main()`/`standard_logs()` und «jüngstes API-Urteil», Median gegen Mittelwert, Wartschleifen-Sonden) — der Code ist heute richtig; dazu C1-Lookbehind/Lookahead und der librosa-Eigentest von C3a.
+**Lehren:** (a) Ein Fehler in der LETZTEN Pipeline-Stufe des Workflow-Skripts («bau is not defined», Variable ausserhalb ihres Bereichs) verlor die gesammelten Rückgaben je Item, die Arbeit blieb heil und die Rohergebnisse stehen im `journal.jsonl` — Schlussstufen ohne Variablen aus früheren Stufen schreiben, Rückgaben je Stufe sammeln. (b) Erst- und Zweitprüfer finden dieselbe Lückenklasse («der Draht vom Aufrufer zur Funktion ist nicht getestet»): künftig im Bauerauftrag einen Verdrahtungstest je Wächter VERLANGEN. (c) Neue Tests gehören im selben Arbeitsgang ins Tagesregister (der Gesamtprüfer fand vier fehlende).
+
 ## 📦 #1059 Fortura «Draculagebiss · 10 Stück»: der Automat sendet bei Packungseinheit > 1 mit Absicht kein XML → fertiger Bestell-Entwurf; Fund «Hausnummer in Adresszeile 2» (08.12.2026 ~12:08–12:35 UTC)
 
 **Auslöser:** Keepalive 12:08 «⚠️ FORTURA: #1059 XML NICHT gesendet (Artikel 59774 hat VE 10 — QUANTITY Stück oder VE?)». Bestellung 13:04 CH, CHF 20.90, bezahlt, 1 × «Draculagebiss · 10 Stück» (sku `fortura-59774`), Ledger `dropship/_fortura_bestellungen.tsv` Zeile 1059 = «bereit».
@@ -23560,3 +23574,7 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 08.12.2026 (🧩 «entscheide alles selber» ausgeführt) — aus CLAUDE.md verschoben 08.12.2026 (Index nahe 70 KB, Platz für die 🎄-Zeile «Weihnachts-Lieferzeit-Wache»)
 
 - 2026-12-08 · 🧩 **«entscheide alles selber» ausgeführt (Workflow wf_8268392c-f53, je Bauer + Prüfer, kein Rückbau): Hero-Uhr Platz 3; 206 + 3 Personalisierungs-/Sperr-Produkte auf DRAFT (Nachlauf für Neuimporte `personalisierung_alle_0712.py --nachlauf`); Sterne-Paket V1 (Hinweis DE/FR, aggregateRating aus, 2'716 1–3★ wieder sichtbar, 173 + 13 Foto-Bewertungen aus); Grössenwerte mm normiert; Kaufleiste «zweiter Tipp» + Rizinus-Fix. Lehren: ein «vermutlich Einstellung» war ein Fremdskript; Bewertungsfotos tragen Personendaten Dritter; nie Daten aus echten Etiketten in Testfixturen (Telefonnummer 3 h im öffentlichen Verlauf); Hub `/collections/elektronik-technik` wächst 11/h, ab 5'000 Produkten keine Filter.** `GEDAECHTNIS-JOURNAL.md` 08.12. 🧩
+
+## 📚 Index-Archiv: Einzeile vom 08.12.2026 (📈 «Index-Runde 7 nachgemessen») — aus CLAUDE.md verschoben 08.12.2026 (Index nahe 70 KB, Platz für die 🔧-Zeile «Phase 2 automation verfeinern»)
+
+- 2026-12-08 · 📈 **Index-Runde 7 nachgemessen (`inspect_urls`): 9 von 10 beantragten Seiten «Submitted and indexed», Crawl rund 1,5 h nach dem Antrag; die 2 Kontrollen ohne Antrag weiter «Discovered» (kleine Zahl); bisher 19 Impressionen/0 Klicks; `streaming-hdmi-adapter` «unknown» → in der nächsten Runde erneut anbieten.** `GEDAECHTNIS-JOURNAL.md` 08.12. 📈
