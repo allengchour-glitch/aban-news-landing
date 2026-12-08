@@ -19197,3 +19197,5 @@ sportlicher-lenkradbezug-aus-karbonfaser-621600	-	-	-	unklar sku 0 	landeseite
 magnetische-wireless-power-bank-fur-smartwatch-636100	-	-	-	unklar pid 0 	landeseite
 pd-140w-laptop-power-bank-25000-mah-626500	-	-	-	unklar pid 0 	landeseite
 supernieren-richtmikrofon-798656	-	-	-	unklar sku 0 	landeseite
+ultradunne-powerbank-mit-farbdisplay-magsafe-609700	-	-	-	unklar pid 0 	landeseite
+multifunktionales-mikrofon-mit-rauschunterdruc-882944	-	-	-	unklar sku 0 	landeseite
