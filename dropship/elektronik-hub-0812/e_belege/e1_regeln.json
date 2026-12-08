@@ -1,0 +1,94 @@
+{
+ "gelesen_utc": "2026-12-08T06:09:39Z",
+ "hub": {
+  "id": "gid://shopify/Collection/689681006977",
+  "handle": "elektronik-technik",
+  "sortOrder": "MANUAL",
+  "updatedAt": "2026-12-08T05:48:56Z"
+ },
+ "live_regel": {
+  "und": true,
+  "anzahl": 12,
+  "regeln": [
+   [
+    "TAG",
+    "EQUALS",
+    "elektronik"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-fitness-tracker-smartbands"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartebrillen"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartwatch-zubehoer"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartwatches"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-uhrenarmbaender-smartwatch"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "such-smartband"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitness-tracker"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitnessarmband"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitnessuhr"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "smart-band"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "smartwatch"
+   ]
+  ]
+ },
+ "live_gleich_plan_ziel": true,
+ "live_basis_ist_tag_elektronik": true,
+ "live_ausgeschlossen_nur_NOT": true,
+ "live_ausgeschlossen_anzahl": 11,
+ "plan_alt_gleich_original_13_tags": true,
+ "sicherung_vorher_gleich_original": true,
+ "sicherung_alt_schluessel": [
+  "elektronik-technik@2026-12-08T05:48"
+ ],
+ "sicherung_alt_gleich_original": {
+  "elektronik-technik@2026-12-08T05:48": true
+ },
+ "sicherung_vorher_updatedAt": "2026-12-08T04:05:19Z",
+ "sicherung_vorher_aktiv_alle": [
+  4644,
+  6418
+ ],
+ "diff_live_minus_ziel": [],
+ "diff_ziel_minus_live": []
+}
