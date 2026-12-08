@@ -1,12 +1,12 @@
 {
- "stand": "2026-12-08T00:54Z",
- "gescannt": 71,
- "ohne_kategorie_vorher": 71,
- "gesetzt": 45,
- "ohne_kategorie_nachher": 26,
+ "stand": "2026-12-08T01:51Z",
+ "gescannt": 67,
+ "ohne_kategorie_vorher": 67,
+ "gesetzt": 37,
+ "ohne_kategorie_nachher": 30,
  "fehler": 0,
  "unbekannte_typen": {
-  "Trend-Produkt": 13,
+  "Trend-Produkt": 17,
   "Büro & Home Office": 9,
   "Baby & Kinder": 4
  },

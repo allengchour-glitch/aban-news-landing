@@ -678,3 +678,4 @@
 2026-12-07T19:45:55.334Z	luxe-epic-hero.wav	5.72	allgemein	cjreel-1716694561910697984	stimme:nein	fehler
 2026-12-07T19:57:41.260Z	luxe-epic-glamour.wav	48.65	mode	cjreel-1650732825131364352	stimme:nein	anteil
 2026-12-08T01:49:28.440Z	luxe-epic-elegant.wav	38.1	mode	cjreel-CJJS291668701AZ	stimme:nein	fehler
+2026-12-08T01:51:52.957Z	luxe-epic-anime.wav	4.86	mode	cjreel-CJYD296027301AZ	stimme:nein	anteil
