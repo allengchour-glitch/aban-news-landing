@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 08:10 UTC",
+ "stand": "08.12.2026 08:45 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -69,6 +69,25 @@
      ],
      "einfuege": [],
      "danach": "Die Sitzung schickt eine Testanfrage; bei HTTP 200 löscht sie die Sperrmarken, und die Jury läuft wieder über Gemini."
+    },
+    {
+     "id": "printful_1033",
+     "titel": "Printful: Paket #1033 melden (Text fertig)",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "**Die Frist ist heute abgelaufen.** Der Kunde hat auf meine Nachfrage vom 01.12. nicht geantwortet (Gmail und Zoho geprüft, 08.12. 08:40 UTC), und die Sendung (Lettische Post, versandt 03.11.) zeigt seit über fünf Wochen keine einzige Meldung. Du hattest entschieden: melden nur, wenn sich der Kunde nicht meldet. Dem Kunden sage ich nichts zu, bis Printful geantwortet hat.",
+     "schritte": [
+      "Printful-Dashboard öffnen → Orders → Bestellung **183834327**.",
+      "Dort «Hilfe» bzw. «Paket nicht angekommen» wählen (oder den Support-Chat öffnen) und den Text unten einfügen. Der Betreff steht in der ersten Zeile.",
+      "Absenden. Mehr ist nicht zu tun."
+     ],
+     "einfuege": [
+      {
+       "label": "Text für Printful (Betreff + Nachricht)",
+       "text": "Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV\n\nHello Printful support,\n\norder #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.\n\nPlease (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.\n\nThank you."
+      }
+     ],
+     "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
     }
    ]
   },

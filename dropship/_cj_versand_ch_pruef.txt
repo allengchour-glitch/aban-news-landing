@@ -18284,3 +18284,6 @@ drahtloses-ansteckmikrofon-fur-mobilgerate-621600	2511100131181621900	7	5.73	ok	
 kabelloses-omnidirektionales-konferenzmikrofon-622500	2511070858031622700	7	11.18	ok	landeseite
 unisex-flyknit-sneakers-mit-weicher-sohle-619800	2607200346541611100	16	12.76	ok	landeseite
 gaming-headset-mit-gerauschunterdruckung-620300	2606300658041621000	7	20.88	ok	landeseite
+kabelgebundenes-mikrofon-fur-live-streaming-650600	2510230900491650800	16	11.64	ok	landeseite
+sicherheitsschuhe-static-stich-aufprallschutz-631500	2607250120131632200	16	22.61	ok	landeseite
+creative-gaming-headset-mit-beleuchtung-619900	2606290100451610600	16	11.64	ok	landeseite
