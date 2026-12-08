@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 09:09 UTC",
+ "stand": "08.12.2026 09:16 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -21,7 +21,7 @@
    ]
   },
   {
-   "titel": "Danach (zusammen etwa 12 Minuten)",
+   "titel": "Danach (zusammen etwa 19 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
     {
@@ -57,20 +57,6 @@
      "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
     },
     {
-     "id": "gemini_guthaben",
-     "titel": "Gemini: 5 Dollar Guthaben laden (Reels prüfen)",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "**Geprüft 08.12. 09:10 UTC:** beide Gemini-Schlüssel antworten «Your prepayment credits are depleted» (HTTP 402). Dein Screenshot zeigt es: beide Schlüssel (…e5Ug von gestern Abend und …5u4A vom 08.11.) liegen im Projekt «Luxestyle» auf demselben «Mein Rechnungskonto» (Preisstufe 2). **Das Guthaben gilt fürs ganze Rechnungskonto, nicht pro Projekt** (Google-Doku: sinkt das Guthaben auf 0, stehen alle Schlüssel aller verknüpften Projekte still) — es ist also egal, welche Zeile du antippst. Ohne Guthaben prüft die Bild-Jury nichts: Instagram stand 33 Stunden, YouTube 22 Stunden ohne Reel. Bis es geladen ist, urteile ich selbst über die wartenden Reels (das geht, kostet aber jede Runde Zeit). Ein Urteil kostet nur etwa einen halben Rappen, 5 Dollar reichen für Monate.",
-     "schritte": [
-      "Brave öffnen: https://aistudio.google.com/billing (alternativ auf der Seite «API-Schlüssel» das Dollar-Zeichen rechts in einer Zeile antippen). Google-Konto wie bisher.",
-      "«Guthaben kaufen» («Buy credits») → 5 Dollar (Mindestbetrag) → bezahlen.",
-      "Mehr ist nicht zu tun: die Sitzung testet beide Schlüssel selbst."
-     ],
-     "einfuege": [],
-     "danach": "Die Sitzung schickt eine Testanfrage; bei HTTP 200 löscht sie die Sperrmarken, und die Jury läuft wieder über Gemini."
-    },
-    {
      "id": "printful_1033",
      "titel": "Printful: Paket #1033 melden (Text fertig)",
      "dauer": "3 Min.",
@@ -88,6 +74,21 @@
       }
      ],
      "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
+    },
+    {
+     "id": "fortura_passwort",
+     "titel": "Fortura: neues Passwort dauerhaft hinterlegen",
+     "dauer": "5 Min.",
+     "art": "klick",
+     "warum": "Fortura hat den Server nach dem Angriff neu aufgesetzt. Der Zugang läuft seit heute 09:04 UTC wieder (Test: Feed mit 20'979 Zeilen geladen, Bestell-Ordner lesbar und beschreibbar). Das neue Passwort liegt aber nur in einer Datei, die bei jeder Maschinen-Löschung verschwindet; die Variable FORTURA_FTP_PW in den Claude-Einstellungen trägt noch das alte. Ohne sie stehen Feed, Bestand und Bestellungen bei der nächsten Löschung wieder still. Fortura bittet ausserdem, die Mail mit den Zugangsdaten danach zu löschen.",
+     "schritte": [
+      "Postfach info@luxestyle.ch öffnen: Mail von Fortura (Herr Papini) vom 07.12. um 09:16 Uhr, Betreff «AW: AW: AW: Bestellungen per Datei – LuxeStyle (Kundennr. 544341)». Darin stehen Benutzername und neues Passwort.",
+      "Claude → Einstellungen der Umgebung → Umgebungsvariablen: FORTURA_FTP_PW durch das neue Passwort ersetzen (FORTURA_FTP_USER nur ändern, wenn in der Mail ein anderer Benutzername steht).",
+      "GitHub → Repository aban-news-landing → Settings → Secrets and variables → Actions → FORTURA_FTP_PW → «Update secret» → neues Passwort einfügen.",
+      "Danach die Mail mit den Zugangsdaten löschen (Wunsch von Fortura)."
+     ],
+     "einfuege": [],
+     "danach": "Nach dem nächsten Maschinen-Neustart zählt die Sitzung die Variable (ohne den Wert zu zeigen), lädt den Feed und setzt die Ampel «FORTURA-BESTAND» auf grün."
     }
    ]
   },

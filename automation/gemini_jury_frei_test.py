@@ -134,6 +134,17 @@ prueft("5 Ergebnis", erg, ZWEIT); prueft("5 Schlüsselfolge", aufr, ["BEZ"]); pr
 # 6 Minutenlimit ist KEIN Tageslimit: 3 Versuche am Gratis-Schlüssel, dann bezahlter, keine Marke
 erg, aufr, marke, zw = lauf({"FREI": MINUTE, "BEZ": "ok"}, frei="FREI")
 prueft("6 Ergebnis", erg, URTEIL); prueft("6 Schlüsselfolge", aufr, ["FREI", "FREI", "FREI", "BEZ"]); prueft("6 Marke", marke, False)
+# 11 (08.12.2026) HTTP 404 «no longer available to new users» am Gratis-Schlüssel: kein Tageslimit, aber unbrauchbar → EIN Versuch, Marke, nächster Schlüssel
+NEU404 = (404, '{"error":{"code":404,"message":"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite"}}')
+erg, aufr, marke, zw = lauf({"FREI": NEU404, "BEZ": "ok"}, frei="FREI")
+prueft("11a Ergebnis", erg, URTEIL); prueft("11a Schlüsselfolge (ein Versuch am 404-Schlüssel)", aufr, ["FREI", "BEZ"]); prueft("11a Marke", marke, True); prueft("11a Zweitprüfer", zw, {"402": 0, "gpt": 0})
+erg, aufr, marke, zw = lauf({"FREI": NEU404, "BEZ": PAY}, frei="FREI")
+prueft("11b 404 + bezahlt leer → Zweitprüfer", erg, ZWEIT); prueft("11b Schlüsselfolge", aufr, ["FREI", "BEZ"]); prueft("11b Zweitprüfer", zw, {"402": 1, "gpt": 1})
+erg, aufr, marke, zw = lauf({"FREI": NEU404, "BEZ": (500, "kaputt")}, frei="FREI")
+prueft("11c 404 + bezahlt echter Fehler 500 → KEIN Zweitprüfer (Fehler bleibt sichtbar)", str(erg).startswith("RuntimeError"), True)
+prueft("11c Schlüsselfolge (500 wird 3× versucht)", aufr, ["FREI", "BEZ", "BEZ", "BEZ"]); prueft("11c Zweitprüfer", zw, {"402": 0, "gpt": 0})
+erg, aufr, marke, zw = lauf({"FREI": "ok", "BEZ": NEU404}, frei="FREI")
+prueft("11d 404 nur am BEZAHLTEN Schlüssel ändert nichts, solange der Gratis-Schlüssel antwortet", (erg, aufr), (URTEIL, ["FREI"]))
 # 7 Wahrheitstafel «Gemini-Kontingent leer»
 prueft("7a Gratis da, nicht leer", kontingent("F", "B", False, True), False)
 prueft("7b Gratis da aber leer, bezahlt leer", kontingent("F", "B", True, True), True)

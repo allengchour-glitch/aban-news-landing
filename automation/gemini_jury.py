@@ -287,6 +287,15 @@ def fragen(jpgs, caption, typ, ist_video):
                         frei_markieren(letzter)
                     leer = True
                     break                              # dieser Schlüssel ist leer: nächster Schlüssel
+                if e.code == 404 and art == "frei":
+                    # 08.12.2026: Der am 07.12. angelegte Schlüssel GEMINI_API_KEY_TEXT liegt im SELBEN Projekt/Rechnungskonto wie der bezahlte (gemessen am Betreiber-Screenshot
+                    # der API-Schlüssel-Seite) und bekommt von Google für gemini-2.5-flash «This model … is no longer available to new users» (HTTP 404; der ältere Schlüssel
+                    # vom 08.11. darf es noch). Ein 404 ist kein Tageslimit — ohne diesen Zweig: 3 Versuche + 24 s Schlaf je Urteil, und das 404 zählte nicht als «leer»,
+                    # sodass bei leerem bezahltem Schlüssel statt des Zweitprüfers «Gemini ohne Antwort» kam. Jetzt wie «leer»: Marke (6 h), nächster Schlüssel.
+                    letzter = f"HTTP 404 von Gemini (freier Schlüssel: Modell {MODELL} für diesen Schlüssel nicht verfügbar)"
+                    frei_markieren(letzter)
+                    leer = True
+                    break
                 letzter = f"HTTP {e.code}: {text[:150]}"
                 time.sleep(4 * (a + 1))
             except Exception as e:
