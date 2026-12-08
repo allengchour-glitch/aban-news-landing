@@ -1,6 +1,6 @@
 # Kollektionstexte bewerben nicht kaufbare Ware
 
-Stand: 07.12.2026 13:50 UTC · MELDET NUR, ein Kollektionstext ist eine redaktionelle Entscheidung.
+Stand: 08.12.2026 13:55 UTC · MELDET NUR, ein Kollektionstext ist eine redaktionelle Entscheidung.
 
 | Kollektion | beworbener Name | Treffer im Katalog |
 |---|---|---:|
@@ -17,6 +17,7 @@ Stand: 07.12.2026 13:50 UTC · MELDET NUR, ein Kollektionstext ist eine redaktio
 | `herren-hosen-outdoor` (Outdoor-Hosen) | «Hosen» | 3, alle DRAFT |
 | `herren-hosen-stoff-chino` (Chinohosen & Stoffhosen) | «Hosen» | 3, alle DRAFT |
 | `herren-handschuhe` (Handschuhe) | «Sonnenbrillen» | 14, alle DRAFT |
+| `vintage-retro-schmuck-stahl` (Vintage aus Edelstahl & Titan) | «Pflege» | 3, alle DRAFT |
 | `kabellos-laden-mehrfach` (Mehrfach-Lader (2-in-1 bis 6-in-1)) | «Kabelloses Laden» | 1, alle DRAFT |
 | `kabellos-laden-kompakt` (Ladepads & kompakte Lader) | «Kabelloses Laden» | 1, alle DRAFT |
 | `kabellos-laden-staender` (Ladeständer & Halterungen) | «Kabelloses Laden» | 1, alle DRAFT |
