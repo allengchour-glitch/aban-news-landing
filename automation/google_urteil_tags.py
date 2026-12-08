@@ -709,6 +709,7 @@ def patcht(m, **ersatz):
 
 class FalscheZeit:
     """time-Ersatz: sleep merkt sich nur (schläft nie); alles andere wie das echte Modul."""
+    _echt = time   # das echte Modul, zur Definitionszeit gegriffen: patcht ein Test das Modul SELBST (time=FalscheZeit()), überdeckt der Name «time» sonst diese Ausweichstelle (Rekursion)
 
     def __init__(self):
         self.geschlafen = []
@@ -717,7 +718,7 @@ class FalscheZeit:
         self.geschlafen.append(s)
 
     def __getattr__(self, name):
-        return getattr(time, name)
+        return getattr(FalscheZeit._echt, name)
 
 
 class AttrappeShop:
@@ -1660,6 +1661,14 @@ def gruppe_kette(m, c):
     Belegt, was die Teilproben nur einzeln zeigen: erst ALLE Handles lesen, dann schreiben; genau ein tagsAdd je Produkt mit genau dem einen Tag; Token-Kopfzeile; Rücklesen aus der
     Antwort; Ledger; Exit 0 — und der Trockenlauf schickt nur Leseanfragen. Schlafen ist abgeschaltet (FalscheZeit), damit ein Fehler den Test nicht in Wartezeiten zieht."""
     srv, gesehen, antworten = http_server()
+    try:
+        kette_proben(m, c, srv, gesehen, antworten)
+    finally:
+        gesehen[:] = []    # der Server ist für den ganzen Selbsttest EINER: gruppe_http setzt eine leere Antwortschlange voraus, auch wenn diese Gruppe mittendrin abstürzt
+        antworten[:] = []
+
+
+def kette_proben(m, c, srv, gesehen, antworten):
     token = "probe-token-0123456789abcdef"
     url = f"http://127.0.0.1:{srv.server_address[1]}/admin/api/2026-01/graphql.json"
 

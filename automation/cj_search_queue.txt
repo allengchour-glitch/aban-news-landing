@@ -1116,12 +1116,12 @@
 #done search:screen cleaning kit
 #ohne-treffer 2026-12-08 search:cable organizer clips
 #ohne-treffer 2026-12-08 search:ring light phone clip
-search:usb c cable braided
+#done search:usb c cable braided
 #done search:desk lamp led usb
 #ohne-treffer 2026-12-08 search:large mouse pad desk
-search:laptop stand aluminum
-search:webcam cover slider
-search:pearl stud earrings
+#ohne-treffer 2026-12-08 search:laptop stand aluminum
+#ohne-treffer 2026-12-08 search:webcam cover slider
+#done search:pearl stud earrings
 search:minimalist ring set
 search:small hoop earrings
 search:hair claw clips set

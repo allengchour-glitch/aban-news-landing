@@ -170,3 +170,4 @@
 2026-12-08T01:13:50Z	up299min	DAUERZUSTAND	min70	med118	max146	von2000	TIEF	6Skripte	auswahl_nachruesten,cj_ausgelistet_sichtbar,cj_fulfill_runner,cj_sku_import,textbild_fix,website_hygiene_runner	aufseher
 2026-12-08T01:34:27Z	up320min	DAUERZUSTAND	min1996	med1999	max1999	von2000	frei	6Skripte	cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_sku_import,cj_verfuegbarkeit,website_hygiene_runner	aufseher
 2026-12-08T01:55:58Z	up14min	NEUSTART-STOSS	min1922	med1925	max1999	von2000	frei	5Skripte	cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_video_reel_engine,website_hygiene_runner	aufseher
+2026-12-08T02:16:50Z	up7min	NEUSTART-STOSS	min1245	med1286	max1361	von2000	frei	7Skripte	cj_ausgelistet_sichtbar,cj_category_fill,cj_fulfill_runner,cj_sku_import,cj_video_reel_engine,such_boost,website_hygiene_runner	aufseher
