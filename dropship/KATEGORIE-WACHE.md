@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T04:42Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T05:38Z
 
-Aktive gescannt: 47 · ohne Kategorie: 47 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 44 · ohne Kategorie: 44 · heute gesetzt: 11 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- abaya-kimono-mit-langen-puffarmel-036800 · Damenmode → Apparel & Accessories > Clothing
-- weihnachtselfen-kleid-fur-damen-629300 · Damenmode → Apparel & Accessories > Clothing
-- langrock-mit-punkten-aus-polyester-997120 · Damenmode → Apparel & Accessories > Clothing
-- bodycon-partykleid-mit-ruckenteil-spaghettitra-186240 · Damenmode → Apparel & Accessories > Clothing
-- lange-armel-t-shirt-mit-tasche-lockerer-schnit-611500 · Herrenmode → Apparel & Accessories > Clothing
+- babyfutterungslicht-warmweisses-nachtlicht-4f365b · Beleuchtung → Home & Garden > Lighting
+- nordic-modern-vertical-schlafzimmer-nachttisch-192768 · Beleuchtung → Home & Garden > Lighting
+- glasmagie-plasma-lampe-12-v-3c26e5 · Beleuchtung → Home & Garden > Lighting
+- 3d-touch-led-tischlampe-mit-farbwechsel-03a19b · Beleuchtung → Home & Garden > Lighting
+- kleine-kristallsalzlampe-mit-usb-strom-6efdae · Beleuchtung → Home & Garden > Lighting
 
