@@ -93,3 +93,12 @@
 ## 07.12.2026 16:09 UTC: LX1056 bezahlt (Betreiber «bezahlt», ~10 Minuten nach Anlage)
 - An der CJ-API bestätigt: LX1056 (SD2612071559190661200) **CREATED → UNSHIPPED**, Linie CJPacket Ordinary VIP, `cj_zahlung_offen.py`: «nichts offen». **Kein Zahllink offen.**
 - Die Sendungsnummer holt der Abgleich (alle 2 h) und schreibt sie an Shopify #1056 zurück; die leere Hülle «#1056» (DP2612071553240658200) bleibt unbezahlt und harmlos.
+
+## 08.12.2026 09:32 UTC: Shopify #1057 → CJ LX1057 wartet auf Zahlung (Betreiber «1057 push»)
+- Shopify #1057 (09:19 UTC): bezahlt CHF 24.90, Schweiz, 1 × «Wasserdichter Smartphone-Halter für Badezimmer» (SKU CJYD257838801AZ).
+- Automat (cj_fulfill_runner 09:32, Cloud-Wartezeit 10 min eingehalten): angelegt **LX1057 = SD2612080932390650500**, Ware $2.02 + CJPacket YT Ordinary $8.65
+  = **$10.67**, Marge CHF 15.81, 9–10 Tage. Keine Kunden-Telefonnummer → Händler-Nummer als Kontakt. Ledger 1 Eintrag (kein Doppel), Push `LX1057-angelegt` 09:32Z raus.
+- `cj_zahlung_offen.py`: «1 zu bezahlen ($10.67): LX1057 · Guthaben $9.08» → der Betreiber zahlt ($1.59 über dem Guthaben).
+- Zahllink: https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5 — **nur LX1057 / SD2612080932390650500 über $10.67** bezahlen; die leere Hülle «#1057»
+  (DP…, ohne Betrag) und die Hülle #1028 ($19.84) nie.
+- Gleich danach kam **#1058** (09:27 UTC, CHF 73.80, Schneidebrett aus Teakholz + Edelstahl-Bratpfanne); der Automat legt es nach der 10-Minuten-Wartezeit an (~09:38).

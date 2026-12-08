@@ -167,9 +167,18 @@ fi
 # Claude-Einstellungen hinterlegt, aber vier Skripte (Feed, Bestand, Aufseher, Ampel) lesen nur
 # /tmp/fortura_env.sh — nach jedem frischen Container meldete die Ampel «FORTURA-ZUGANG WEG», obwohl er da war.
 # Werte werden nie ausgegeben; %q quotiert Sonderzeichen im Passwort.
+# 08.12.2026 (Betreiber «fortuna passwort behalten»): Fortura hat nach dem Angriff ein NEUES Passwort per Mail geschickt (die Mail bleibt als
+# Archiv im Postfach); die Umgebungsvariable trägt noch das ALTE. Dieser Block schrieb es früher blind in die Datei — danach scheiterten Feed,
+# Bestand und Bestellungen still. Jetzt meldet sich fortura_zugang.py zuerst bei Fortura an und schreibt NUR ein angenommenes Passwort; sonst steht
+# hier eine ⚠️-Zeile mit dem Weg zurück (dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md), und mit demselben Passwort gibt es nie einen zweiten
+# Fehlversuch (die Synology sperrt unsere IP sonst, Code 407).
 if [ -n "${FORTURA_FTP_USER:-}" ] && [ -n "${FORTURA_FTP_PW:-}" ] && [ ! -s /tmp/fortura_env.sh ]; then
-  ( umask 077; printf 'export FORTURA_FTP_USER=%q\nexport FORTURA_FTP_PW=%q\n' "$FORTURA_FTP_USER" "$FORTURA_FTP_PW" > /tmp/fortura_env.sh )
-  echo "$(date -u +%H:%M) Fortura-Zugang aus Umgebungsvariablen bereitgestellt"
+  if [ -f "$REPO_AUTO/fortura_zugang.py" ]; then
+    timeout 120 python3 "$REPO_AUTO/fortura_zugang.py" --aus-umgebung || true
+  else
+    ( umask 077; printf 'export FORTURA_FTP_USER=%q\nexport FORTURA_FTP_PW=%q\n' "$FORTURA_FTP_USER" "$FORTURA_FTP_PW" > /tmp/fortura_env.sh )
+    echo "$(date -u +%H:%M) Fortura-Zugang aus Umgebungsvariablen bereitgestellt (ungeprüft)"
+  fi
 fi
 # 28.09.2026: Leert der Hetzner-Server auftraege/offen/, hält git beim Merge das für eine VERZEICHNIS-UMBENENNUNG (offen → erledigt)
 # und verschiebt neue Aufträge still nach erledigt/ (gemessen 19:15: 4 Screenshot-Aufträge; der Push brach nur zufällig am Konflikt ab).

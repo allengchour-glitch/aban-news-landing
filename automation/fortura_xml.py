@@ -94,10 +94,12 @@ def gegen_template(xml_text):
 
 # ── SYNO.FileStation ────────────────────────────────────────────────────────────────────────────────────────────────────
 def _zugang():
-    if not os.path.exists('/tmp/fortura_env.sh'):
-        raise RuntimeError('FORTURA-ZUGANG WEG (/tmp/fortura_env.sh fehlt)')
-    env = dict(re.findall(r'export (\w+)=["\']?([^"\'\n]*)', open('/tmp/fortura_env.sh').read()))
-    return env['FORTURA_FTP_USER'], env['FORTURA_FTP_PW']
+    # 08.12.2026: EIN Leser für den Zugang (automation/fortura_zugang.py, shlex statt Regex): ein Passwort mit « ! $ ' » kam mit der
+    # alten Regex samt Rückstrichen an und wurde von Fortura abgelehnt. «Datei fehlt» nennt dort auch den Weg zur Wiederherstellung.
+    if HIER not in sys.path:
+        sys.path.insert(0, HIER)
+    import fortura_zugang
+    return fortura_zugang.lesen()
 
 
 def _curl(args, timeout=120, roh=False):
@@ -402,6 +404,23 @@ def selbsttest():
         assert ve_aus_feed(['93583', '59774', '42156', '11111'], tf.name) == {'93583': 1, '59774': 10, '42156': 1}
     finally:
         os.unlink(tf.name)
+    n += 3
+    # 08.12.2026: _zugang liest über fortura_zugang (shlex) — Sonderzeichen-Passwort kommt unverändert an, fehlende Datei nennt den Weg
+    import fortura_zugang as _fz
+    _alt = _fz.PFAD
+    with tempfile.TemporaryDirectory() as _td:
+        _fz.PFAD = os.path.join(_td, 'env.sh')
+        try:
+            try:
+                _zugang()
+                raise AssertionError('fehlende Zugangsdatei nicht gemeldet')
+            except RuntimeError as e:
+                assert 'FORTURA-ZUGANG WEG' in str(e) and 'WIEDERHERSTELLEN' in str(e), e
+            _pw = 'x!y$z ' + "'" + 'q"'
+            _fz.schreiben('544341', _pw)
+            assert _zugang() == ('544341', _pw), 'Sonderzeichen-Passwort verändert'
+        finally:
+            _fz.PFAD = _alt
     n += 3
     print(f'Selbsttest {n}/{n}')
 
