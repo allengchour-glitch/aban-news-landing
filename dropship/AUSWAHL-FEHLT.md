@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 23:02 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 00:06 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 183 · **121 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 96, teilweise: 23, keine: 2; Preisspanne > 2×: 16) · 1 CJ-Variante: 61 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 182 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 95, teilweise: 23, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 61 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -71,7 +71,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Pet Sweater mit Retro-Pleats in Kontrastfarben (`pet-sweater-mit-retro-pleats-in-kontrastfarben-726336`) | 12 | 12 | 3.16–4.21 | 16.90 | Color Contrast Check-S, Color Contrast Check-M, Color Contrast Check-L, Color Contrast Check-XL |
 | Hundepullover, zweibeinig, Baumwolle (`hundepullover-zweibeinig-baumwolle-533120`) | 12 | 12 | 2.83–2.83 | 16.90 | Lotus color-S, Lotus color-M, Lotus color-L, Lotus color-XL |
 | Sturmfeuerzeug mit Power-Display und Puncher (`sturmfeuerzeug-mit-power-display-und-puncher-605700`) | 10 | 10 | 6.38–6.38 | 19.90 | HB198 Blue, HB198 Black Brushed, HB198 Flame Red, HB198 Orange |
-| Hundehalsband mit Gravur und Zugfunktion (`hundehalsband-mit-gravur-und-zugfunktion-063168`) | 10 | 10 | 2.38–5.82 | 16.90 | Pink graffiti-L, Pink graffiti-M, Pink graffiti-S, Pink graffiti-XL |
 | Floral Lederkartenbeutel (`floral-lederkartenbeutel-616000`) | 10 | 10 | 2.99–2.99 | 16.90 | 1 Light Pink, 2 Rose Red, 3 Deep Pink, 4 Yellow |
 | Windspiel Kolibri für Garten & Balkon (`windspiel-kolibri-fur-garten-balkon-630300`) | 9 | 9 | 3.46–3.46 | 15.90 | Hummingbird Style A-17x30cm, Hummingbird Style B-17x30cm, Gold Wing Finch-17x30cm, Robin-17x30cm |
 | Nagel-Set "Thigh Coarse Hair Bow" (`nagel-set-thigh-coarse-hair-bow-258880`) | 9 | 9 | 2.42–2.42 | 15.90 | Prolate Ellipse-XS, Prolate Ellipse-S, Prolate Ellipse-M, Long T-XS |

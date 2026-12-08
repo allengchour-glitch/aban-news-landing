@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-07 23:03 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 00:06 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-04` · gemessen 532 · **304 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 257, teilweise: 31, keine: 16; Preisspanne > 2×: 67) · 1 CJ-Variante: 228 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 507 · **294 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 248, teilweise: 31, keine: 15; Preisspanne > 2×: 65) · 1 CJ-Variante: 213 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -10,17 +10,14 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nylon-Gummi-Uhrenarmband mit Butterfly-Scharnier (`nylon-gummi-uhrenarmband-mit-butterfly-scharni-621400`) | 72 | 72 | 8.51–8.51 | 17.90 | Blue white line silver-19mm, Blue white line silver-20mm, Blue white line silver-21mm, Blue white line silver-22mm |
 | Winter-Haustierbett mit langem Fell (`winter-haustierbett-mit-langem-fell-604200`) | 60 | 60 | 5.06–19.97 | 95.90 | Light Brown-S, Light Brown-M, Light Brown-L, Light Brown-XL |
 | Hunderegenmantel mit Beinabdeckung, wasserdicht (`hunderegenmantel-mit-beinabdeckung-wasserdicht-610900`) | 56 | 56 | 11.28–26.04 | 39.90 | Star River-3XL, Star River-4XL, Star River-5XL, Star River-6XL |
-| Cardigan mit Reissverschluss – Street-Fashion-Look (`cardigan-mit-reissverschluss-street-fashion-lo-617601`) | 54 | 54 | 6.77–6.77 | 22.90 | Black-S, Black-M, Black-L, Black-XL |
 | Schlüsselanhänger aus Kunstleder, 10er-Set (`schlusselanhanger-aus-kunstleder-10er-set-617800`) | 52 | 7 | 3.52–3.52 | 16.90 | Style 1, Style 2, Style 3, Style 4 |
 | Holzbuchstaben-Pendellampe mit LED (`holzbuchstaben-pendellampe-mit-led-791616`) | 52 | 40 | 6.37–7.23 | 22.90 | A-190, A-290, B-190, B-290 |
 | Kissenbezug 50 × 50 cm grau (`kissenbezug-50-50-cm-grau-849280`) | 50 | 50 | 2.98–7.57 | 21.90 | Earthy yellow-30x50cmpillow, Earthy yellow-30x50cmpillowcase, Earthy yellow-45x45cmpillow, Earthy yellow-45x45cmpillowcase |
 | Dekobild Katze, Aluminiumrahmen, 30–50 cm (`dekobild-katze-aluminiumrahmen-30-50-cm-613100`) | 48 | 48 | 2.99–8.79 | 68.90 | A Cat Fat Home-30cm Embossed Film Black Frame, A Cat Fat Home-30cm Embossed Film Gold Frame, A Cat Fat Home-30cm Crystal Porcelain Black, A Cat Fat Home-30cm Crystal Porcelain Gold |
 | Futterautomat für Katzen & Hunde · 6 L (`futterautomat-fur-katzen-hunde-6-l-473664`) | 45 | 45 | 32.51–60.13 | 115.90 | White-Key version-US, White-Key version-EU, White-Key version-UK, White-App version-US |
 | Kinder-Maltafel zum Abwischen mit 12 Stiften (`kinder-maltafel-zum-abwischen-mit-12-stiften-972032`) | 41 | 18 | 2.15–2.3 | 16.90 | 7, 12, 17, 32 |
-| Männer-Fleece-Halbbereiz-Strick mit Rollkragen (`manner-fleece-halbbereiz-strick-mit-rollkragen-636300`) | 40 | 40 | 13.78–13.78 | 29.90 | Army Green-M, Army Green-L, Army Green-XL, Army Green-S |
 | Sportwasserflasche mit auslaufsicherem Verschluss (`sportwasserflasche-mit-auslaufsicherem-verschl-506112`) | 40 | 40 | 5.16–8.34 | 20.90 | Vibrant Orange-350ml, Vibrant Orange-500ml, Vibrant Orange-650ml, Vibrant Orange-800ml |
 | Rennauto-Bausatz mit kleinen Bausteinen (`rennauto-bausatz-mit-kleinen-bausteinen-938688`) | 37 | 17 | 3.19–13.44 | 24.90 | M1001, M1013, M1014, M1017 |
-| Warmes Hundesweatshirt für grosse Hunde (`warmes-hundesweatshirt-fur-grosse-hunde-697280`) | 36 | 36 | 3.4–6.76 | 17.90 | Red and black grid-XS, Red and black grid-S, Red and black grid-M, Red and black grid-L |
 | Mini tragbare Nachfüllflasche für Parfüm (`mini-tragbare-nachfullflasche-fur-parfum-672800`) | 36 | 19 | 3.48–6.96 | 16.90 | Blue 5ml-6PCS, Blue 5ml-8PCS, Blue 5ml-10PCS, Blue 5ml-12PCS |
 | Leicht luxuriöser bronzefarbener Kissenbezug (`leicht-luxurioser-bronzefarbener-kissenbezug-80209d`) | 36 | 19 | 2.41–4.89 | 25.90 | 7 Style, 10 Style, 1 Style SET, 2 Style SET |
 | Hundepullover aus Fleece · 4 Grössen (`hundepullover-aus-fleece-4-grossen-d3c8e8`) | 36 | 36 | 2.28–2.28 | 16.90 | S-Pink, L-Brown, XL-Mars Green, S-Purple |
@@ -33,8 +30,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Dampf-Gellack-Entfernungsgerät · 16 cm (`dampf-gellack-entfernungsgerat-16-cm-2fddd8`) | 28 | 22 | 13.33–28.67 | 67.90 | Black EU And Silver, White set EU, Black set AU, White EU And AU |
 | Bären-Schlüsselanhänger mit Strass · 13 cm (`baren-schlusselanhanger-mit-strass-13-cm-403840`) | 27 | 20 | 2.82–3.44 | 16.90 | Sapphire blue, Pure pink, Pastel, Sauce purple |
-| Hundepullover mit Holzknopf und Schleife (`hundepullover-mit-holzknopf-und-schleife-348928`) | 25 | 25 | 3.42–3.88 | 16.90 | U-XS, U-S, U-M, U-L |
-| Hundemütze aus gestricktem Herzgarn (`hundemutze-aus-gestricktem-herzgarn-798336`) | 24 | 24 | 2.7–2.93 | 16.90 | Red Bear-XS, Red Bear-S, Red Bear-M, Red Bear-L |
 | Dekokissen mit Schleife · 30 x 45 cm oder 45 x 45 cm (`dekokissen-mit-schleife-30-x-45-cm-oder-45-x-4-592512`) | 24 | 24 | 4.03–11.65 | 27.90 | Yellow-With core-30x45cm, Yellow-With core-45x45cm, Yellow-Without core-30x45cm, Yellow-Without core-45x45cm |
 | Hundehalsband mit AirTag-Schutzhülle (`hundehalsband-mit-airtag-schutzhulle-609300`) | 24 | 24 | 13.23–22.5 | 37.90 | Pink Set-S, Pink Set-M, Pink Set-L, Brown Set-S |
 | Universal Presswasserhahn-Sprayer 360° drehbar (`universal-presswasserhahn-sprayer-360-drehbar-962368`) | 21 | 11 | 3.09–10.56 | 23.90 | Yellow-A-1PC, Yellow-B-1PC, Yellow-C-1PC, Yellow-D-1PC |
@@ -198,8 +193,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Geschenkpapier Weihnachten wasserdicht · 5 Designs (`geschenkpapier-weihnachten-wasserdicht-5-desig-7d37c8`) | 5 | 1 | 3.01–13.8 | 22.90 | Green-3 Style, Green-2style, Green-5 Style, Green-1 style |
 | Grosses Damenportemonnaie mit Schnalle, 3-fach (`grosses-damenportemonnaie-mit-schnalle-3-fach-ca0b36`) | 5 | 5 | 3.68–3.79 | 16.90 | Green, Blue, Black, Violet |
 | Crossbody Rucksack 600D Nylon, 530 g, 30×22×13 cm (`crossbody-rucksack-600d-nylon-530-g-30-22-13-c-364352`) | 5 | 5 | 7.91–7.91 | 24.90 | Black, Scorpio, Green, Grey |
-| Metall-Schlüsselanhänger (`metall-schlusselanhanger-09d4f6`) | 5 | 5 | 17.8–17.8 | 26.90 | Grey, Pink, Silver, Black |
-| Weihnachtsstiefel mit grossem Innenraum (`weihnachtsstiefel-mit-grossem-innenraum-6b99bb`) | 4 | 4 | 2.33–6.99 | 19.90 | Snowman, Old man, Elk, Set1 |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
@@ -269,7 +262,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Mini CNC Lasergravurmaschine 1000 mW (`mini-cnc-lasergravurmaschine-1000-mw-67eb1b`) | 3 | 3 | 60.83–112.5 | 178.90 | 3000mW, 500mW, 1000mW |
 | Wasserdichtes Smart-Sportarmband (`wasserdichtes-smart-sportarmband-613900`) | 3 | 3 | 16.49–16.49 | 25.90 | Steel Belt Gold, Steel Band Rose Gold, Steel Belt Silver |
 | Acryl-Holz-Schreibtisch-Aufbewahrungsschrank (`acryl-holz-schreibtisch-aufbewahrungsschrank-607616`) | 3 | 3 | 19.94–41.78 | 72.90 | Set Rack Drawer Not Included, Set Rack, Set Rack Drawer Style |
-| Retinol-Creme für feuchtigkeitsspendende Pflege (`retinol-creme-fur-feuchtigkeitsspendende-pfleg-babc27`) | 2 | 2 | 3.88–11.63 | 28.90 | Set, Black |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
@@ -308,5 +300,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Reise-Flaschen-Set 4-in-1, ABS/PC (`reise-flaschen-set-4-in-1-abs-pc-521728`) | 2 | 2 | 5.24–5.24 | 16.90 | 4 and 1 ash, 4 and 1 powder |
 | CmaaDu 4-Farben Highlighter-Lidschatten-Rouge (`cmaadu-4-farben-highlighter-lidschatten-rouge-665280`) | 2 | 2 | 2.28–2.28 | 16.90 | 01color, 02color |
 | Kleines Foto-Equipment (`kleines-foto-equipment-890afd`) | 2 | 2 | 3.82–5.8 | 21.90 | Single LED, 2LED |
-| Buchständer aus Eisen – 14×20,5×10,5 cm (`buchstander-aus-eisen-14-20-5-10-5-cm-7509c6`) | 2 | 0 | 3.81–3.81 | 24.90 | Blue, Yellow |
-| Elektrischer Bleistiftspitzer – Studentenset (`elektrischer-bleistiftspitzer-studentenset-977600`) | 2 | 2 | 7.57–7.57 | 31.90 | Pink, Blue |

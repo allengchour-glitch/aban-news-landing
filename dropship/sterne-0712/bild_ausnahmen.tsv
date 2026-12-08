@@ -1,0 +1,26 @@
+# Bewertungen, deren FOTO Personendaten Dritter (Versandetikett mit Name/Telefon/Adresse, Dokument) oder Marktplatz-/Chat-/Tracking-Screenshots zeigt: bleiben ausgeblendet, auch mit ALLE=1.
+# Gepflegt aus OCR (tesseract, 879 Bilder) + Sichtprüfung aller Bilder am Kontaktbogen, 07.12.2026. Nur IDs und Gründe; NIE die erkannten Texte. Spalten: id<TAB>Grund
+1349462428	bild:etikett-oder-dokument
+1349464580	bild:screenshot-marktplatz
+1349471475	bild:screenshot-marktplatz
+1349477071	bild:etikett-oder-dokument
+1349478782	bild:screenshot-marktplatz
+1349488462	bild:screenshot-marktplatz
+1349668702	bild:screenshot-marktplatz
+1349734309	bild:screenshot-marktplatz
+1349735395	bild:etikett-oder-dokument
+1349777366	bild:screenshot-marktplatz
+1349777374	bild:screenshot-marktplatz
+1349777386	bild:screenshot-marktplatz
+1349780314	bild:screenshot-marktplatz
+1349824074	bild:screenshot-marktplatz
+1349866218	bild:etikett-oder-dokument
+1349894820	bild:screenshot-marktplatz
+1349940761	bild:screenshot-marktplatz
+1349992295	bild:screenshot-marktplatz
+1350188456	bild:screenshot-marktplatz
+1350215959	bild:screenshot-marktplatz
+1350280980	bild:etikett-oder-dokument
+1350330183	bild:etikett-oder-dokument
+1350333327	bild:screenshot-marktplatz
+1350618790	bild:screenshot-marktplatz
