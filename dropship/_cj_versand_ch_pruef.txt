@@ -17614,3 +17614,11 @@ doppelkopf-acrylmarker-fur-kinder-620900	2607290014451621500	16	14.63	ok	landese
 corduroy-jacke-fur-herren-600600	2607282345471601300	16	12.36	ok	landeseite
 taktische-arbeitsjacke-mit-langen-armeln-631700	2607281319101632300	16	11.16	ok	landeseite
 corduroy-hoodie-mit-stehkragen-und-aufgesetzte-606100	2607281626071606800	16	10.85	ok	landeseite
+cardigan-hoodie-mit-stehkragen-603600	2607280944341604200	16	13.03	ok	landeseite
+strap-flared-denim-jeans-fur-herren-606900	2607290057141607600	16	11.64	ok	landeseite
+ice-silk-hemd-fur-herren-635200	2607290203591635900	16	7.80	ok	landeseite
+loose-fit-kurzarm-t-shirt-fur-herren-624000	2607282353371624600	16	7.43	ok	landeseite
+business-rucksack-premium-wasserdicht-633800	2607282358061634400	16	14.50	ok	landeseite
+solar-ultraschall-tier-und-nagerschreck-630600	2607281108261632100	7	12.09	ok	landeseite
+herren-kurzarmhemd-einfarbig-slim-fit-623800	2607281645331624600	16	7.25	ok	landeseite
+herren-stretchhemd-mit-karo-und-streifenmuster-634800	2607281227221631000	16	7.43	ok	landeseite

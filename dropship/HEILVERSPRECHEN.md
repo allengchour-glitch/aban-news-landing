@@ -1,14 +1,12 @@
-# Heilversprechen in Produkttexten — Stand 2026-12-07T05:09:16Z
+# Heilversprechen in Produkttexten — Stand 2026-12-08T01:14:41Z
 
-Geprüft: 2619 (Filter: `status:active updated_at:>2026-12-06T08:55:26Z`) · entschärft: 0 · offen: 7 · Schreibfehler: 0
+Geprüft: 3284 (Filter: `status:active updated_at:>2026-12-07T05:09:16Z`) · entschärft: 0 · offen: 6 · Schreibfehler: 0
 
 Offen = Muster getroffen, aber keine geprüfte Ersatzphrase. Satz lesen, Ersatz in `ERSATZ` eintragen, nächster Lauf schreibt.
 
 - **Elektrischer Gesichtsreiniger gegen Mitesser** (`elektrischer-gesichtsreiniger-gegen-mitesser-c40c7a`)
   - …rie und bietet eine gründliche Reinigung, die besonders bei Akne und Pickelhaut wirkt. Es unterstützt die Haut bei der Reduk…
   - …ern. Das zeichnet es aus Wiederaufladbar Geeignet für Akne‑Behandlung Fördert Hautrevitalisierung Reduziert Hyperp…
-- **J-förmiges Schwangerschaftskissen aus Baumwolle** (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`)
-  - …cm oder 105 x 75 cm. Eine Reissverschlussöffnung ermöglicht das Abnehmen der Hülle zur Wäsche. Das zeichnet es aus J-förmige Uma…
 - **Ultraschall-Gesichtsgerät mit Wärme- und Kühlfunktion** (`ultraschall-gesichtsgerat-mit-warme-und-kuhlfu-cfc571`)
   - …mit Wärme und Kälte. Die Heizfunktion öffnet die Poren und fördert die Durchblutung. Die Kühlfunktion zieht die Poren zusammen und unterstützt…
 - **Beard Pflege-Set für Männer** (`beard-pflege-set-fur-manner-ae8935`)
