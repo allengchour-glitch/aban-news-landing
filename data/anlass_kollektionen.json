@@ -9,9 +9,12 @@
  "schnell_bis_zusage": {
   "2026-12-24": {
    "bis": "2026-12-22",
-   "quelle": "Fortura-Geschäftsleitung per Mail 07.12.2026 09:02 UTC (Thread «Bestellungen per Datei – LuxeStyle», Kundennr. 544341): Bestellungen mit Eingang bis 23.12. 12 Uhr werden am gleichen Tag verpackt und versendet, DPD stellt am 24.12. zu; empfohlene Zusage an Kunden: 22.12. bestellt – 24.12. geliefert. Gilt für Mail-Bestellungen; für XML-Dateien offen (Rückfrage 08.12.). Das Datum erscheint für Kunden erst, wenn dropship/_fortura_probe_ok.json ok:true trägt."
+   "frei": false,
+   "quelle": "Fortura-Geschäftsleitung per Mail 07.12.2026 09:02 UTC (Thread «Bestellungen per Datei – LuxeStyle»): Bestellungen mit Eingang bis 23.12. 12 Uhr werden am gleichen Tag verpackt und versendet, DPD stellt am 24.12. zu; empfohlene Zusage an Kunden: 22.12. bestellt – 24.12. geliefert. Gilt für Mail-Bestellungen; für XML-Dateien offen (Rückfrage 08.12.). WIRKUNG erst mit frei=true (setzt nur die Sitzung, nach Fortura-Bestätigung der XML-Frist; Vorgabe false). Auch dann geht die Zusage nie weiter, als die Kasse sie trägt: schnell_bis = min(Zusage, Kassen-Tag) — für das Lieferdatum 24.12. ist der Kassen-Tag Mo 21.12. vor 12 Uhr (Kasse: Di 22.12. 10 Uhr zeigt 24.–28.12., 16 Uhr 28.–29.12.), der Text nennt darum Mo 21.12., 12 Uhr. Das Datum der Zusage (22.12.) bleibt hier nur dokumentiert."
   }
  },
+ "hinweisbox_datum": false,
+ "_hinweisbox_datum": "hinweisbox_datum (08.12.2026): Das Datum in der gelben Hinweisbox der Produktseite («Rechtzeitig vor Weihnachten: … bestellt bis …», Block lux_anlass_hinweis in templates/product*.json) braucht ZUSÄTZLICH zu einer Freigabe dieses Feld. Ihr Liquid-Text hat keinen Platz für «(CH)» und «12 Uhr», und die FR-Kette LX-FR-ANLASS-0312 ersetzt feste Wortgruppen; ohne Theme-Änderung (nicht Teil der Wache) bliebe ein Datum dort für Liechtenstein und nach 12 Uhr irreführend. Bis dahin false: die Box zeigt nie ein Datum.",
  "kaufbar_dauerhaft": [
   "blitzversand-schweiz"
  ],
@@ -29,7 +32,7 @@
    "band": {
     "block": "ls_announce_4",
     "text": "🎃 Halloween-Kostüme ab Schweizer Lager – das Lieferdatum siehst du in der Kasse",
-    "text_datum": "🎃 Halloween-Kostüme ab Schweizer Lager: bis {schnell_bis_text} bestellt, in der Schweiz vor Halloween da",
+    "text_datum": "🎃 Kostüme ab Schweizer Lager (CH): bis {schnell_bis_text}, {schluss_text} bestellt – laut Kasse bis {kassen_bis_text} bei dir",
     "link": "/collections/halloween"
    },
    "satz": {
@@ -38,7 +41,7 @@
      "kostueme-ch-lager"
     ],
     "text": "🎃 Für Halloween: Kostüme ab Schweizer Lager kommen in der Schweiz am schnellsten an – das genaue Lieferdatum siehst du auf jeder Produktseite und in der Kasse.",
-    "text_datum": "🎃 Für Halloween: Bis {schnell_bis_text} bestellt, kommen Kostüme ab Schweizer Lager in der Schweiz vor Halloween an – das genaue Datum zeigt die Kasse.",
+    "text_datum": "🎃 Für Halloween: Bis {schnell_bis_text}, {schluss_text} bestellt, kommen Kostüme ab Schweizer Lager laut Kasse in der Schweiz bis {kassen_bis_text} an.",
     "ersetzt": "<p>⏱️ Last-Minute\\?.*?</p>"
    }
   },
@@ -65,12 +68,18 @@
    "_link_27_11": "Stufe 3 CH-Lager seit 27.11. (Betreiber «2 ja»): spielzeug-ch-lager 468 Produkte, die ersten 12 alle mit profil-ch-lager (Kasse 1–2 T) → Asien-Weihnachtsartikel verlinken zuerst dorthin.",
    "band": {
     "block": "ls_announce_xmas",
-    "text": "🎄 Geschenke ab Schweizer Lager – das Lieferdatum siehst du auf der Produktseite und in der Kasse",
-    "text_datum": "🎄 Geschenke ab Schweizer Lager: bis {schnell_bis_text} bestellt, vor Weihnachten da",
+    "text": "🎄 Plüsch & Spielzeug ab Schweizer Lager – das Lieferdatum siehst du auf der Produktseite und in der Kasse",
+    "text_datum": "🎄 Ab Schweizer Lager (CH): bis {schnell_bis_text}, {schluss_text} bestellt – laut Kasse bis {kassen_bis_text} bei dir",
+    "text_fr": "🎄 Peluches et jouets depuis l’entrepôt suisse – la date de livraison s’affiche sur la fiche produit et à la caisse",
+    "text_datum_fr": "🎄 Depuis l’entrepôt suisse (CH) : commandé jusqu’au {schnell_bis_text_fr} à {schluss_text_fr}, chez vous d’ici le {kassen_bis_text_fr} selon la caisse",
     "link": "/collections/spielzeug-ch-lager",
     "danach": {
-     "text": "🎄 Noch ein Geschenk gesucht? Die Geschenkkarte (ab CHF 25) kommt sofort per E-Mail",
-     "link": "/products/luxestyle-gutschein"
+     "text": "🎄 Frohe Festtage! Plüsch & Spielzeug ab Schweizer Lager – das Lieferdatum zeigt die Kasse",
+     "link": "/collections/spielzeug-ch-lager"
+    },
+    "danach_fr": {
+     "text": "🎄 Joyeuses fêtes ! Peluches et jouets depuis l’entrepôt suisse – la date de livraison s’affiche à la caisse",
+     "link": "/fr/collections/spielzeug-ch-lager"
     }
    },
    "satz": {
@@ -79,7 +88,7 @@
      "weihnachten-2026"
     ],
     "text": "🎄 Für Weihnachten: <a href=\"/collections/spielzeug-ch-lager\">Spielzeug ab Schweizer Lager</a> kommt in der Schweiz am schnellsten an – das genaue Lieferdatum siehst du auf jeder Produktseite und in der Kasse. Ware im Direktversand aus Asien kommt nicht sicher vor Weihnachten an.",
-    "text_datum": "🎄 Für Weihnachten: Bis {schnell_bis_text} bestellt, kommt <a href=\"/collections/spielzeug-ch-lager\">Spielzeug ab Schweizer Lager</a> in der Schweiz vor Weihnachten an – das genaue Datum zeigt die Kasse."
+    "text_datum": "🎄 Für Weihnachten: Bis {schnell_bis_text}, {schluss_text} bestellt, kommt <a href=\"/collections/spielzeug-ch-lager\">Spielzeug ab Schweizer Lager</a> laut Kasse in der Schweiz bis {kassen_bis_text} an. Ware im Direktversand aus Asien kommt nicht sicher vor Weihnachten an."
    }
   },
   {
@@ -190,12 +199,13 @@
  "_zusage_quelle": "zusage_langsam_max = obere Grenze dessen, was die KASSE für Direktversand zeigt: P1D Bearbeitung + 19 WT Transit (versand_transit_wache, CJ 9–19) + 1 WT nach 12 Uhr = 21 WT. Ab dem Tag, an dem heute + 21 WT nach dem Anlass liegt, zeigt die Kasse ein Datum nach dem Anlass → Hinweis «nicht garantiert» an + Kollektion sortiert schnelle Ware nach oben (13.10.2026, Kauf-Strecke Klasse 3).",
  "_kostuem_zuerst": "kostuem_zuerst (14.10.2026): innerhalb der schnellen Ware ganze Kostüme (Titel Kostüm + Auswahl Grösse, gemischt Kinder/Damen/Herren) vor Einheitsgrössen-Kostümen vor Zubehör vor Deko/Blut/Spielzeug (anlass_lieferzeit_wache.kostuem_klasse).",
  "_hinweis": "hinweis_tag: Produkte mit diesem Tag OHNE Tag «profil-ch-lager» bekommen auf der Produktseite den Block lux_anlass_hinweis (templates/product.json). Daten im Shop-Metafeld luxe.anlass_hinweis (JSON, schreibt die Wache; ausserhalb des Fensters gelöscht). link_kandidaten: Kollektionen, auf die «Rechtzeitig: … ab Schweizer Lager →» zeigen darf — nur wenn ihre obersten 12 aktiven Artikel alle im Profil «CH-Lager» liegen (sonst nächster Kandidat, sonst kein Link).",
- "_band_satz": "band/satz (14.10.2026): im Endspurt [Hinweis ab, schnell_bis] setzt anlass_lieferzeit_wache den Bandblock (Text+Link) und einen markierten Absatz <p data-lux-anlass=…> in die Kollektionen; danach kommt der alte Stand aus dropship/_anlass_band.tsv / _anlass_satz.tsv zurück. text_datum ({schnell_bis_text}) erst, wenn dropship/_fortura_probe_ok.json {\"ok\": true} trägt (erste echte Fortura-Bestellung zugestellt); bis dahin text ohne Datum.",
+ "_band_satz": "band/satz (14.10.2026, 08.12.2026 überarbeitet): im Endspurt [Hinweis ab, schnell_bis] setzt anlass_lieferzeit_wache den Bandblock (Text+Link) und einen markierten Absatz <p data-lux-anlass=…> in die Kollektionen; danach kommt bei «danach» (Text+Link) dieser Text, sonst der alte Stand aus dropship/_anlass_band.tsv / _anlass_satz.tsv zurück. text_datum steht nur mit FREIGABE (Zusage mit frei=true ODER Tor dropship/_fortura_probe_ok.json {\"ok\": true}); Platzhalter {schnell_bis_text} (letzter Bestelltag), {schluss_text} (Bestellschluss), {kassen_bis_text} (Ende des Kassen-Fensters) und die _fr-Fassungen kommen aus anlass_lieferzeit_wache.text_felder() — nie von Hand. Jeder Datumstext nennt «(CH)»/«in der Schweiz» (Liechtenstein), den Bestellschluss und «laut Kasse». text_fr / text_datum_fr / danach_fr: die französische Fassung, die die Wache nach jedem Schreiben registriert (frischer Digest, Rücklesen); ohne text_fr pflegt sie für den Block keine Übersetzung.",
  "link_texte": {
   "spielzeug-ch-lager": "Spielzeug ab Schweizer Lager",
   "blitzversand-highlights": "Taschen & Halsketten ab Schweizer Lager",
   "weihnachten-2026": "Weihnachtsgeschenke",
   "halloween": "Halloween-Ware ab Schweizer Lager",
   "kostueme-ch-lager": "Kostüme ab Schweizer Lager"
- }
+ },
+ "_kasse_regel": "Kassen-Regel (08.12.2026) für Ware im Profil «CH-Lager»: Bearbeitung 1 Werktag + Transit 1–2 Werktage (Gesamt 2–3), Bestellschluss 12 Uhr Schweizer Zeit (ab 12 Uhr und am Sa/So zählt der nächste Werktag), gezählt Mo–Fr ohne 25.12. und 1.1. QUELLE: Live-Theme templates/product.json, Block lux_delivery (Marken LUX-KASSENDATUM, LX-FEIERTAGE-0312), gleiche Rechnung in templates/cart.json; Nachbildung anlass_lieferzeit_wache.kassen_fenster(), geprüft gegen die ECHTE Liquid-Rechnung (test_anlass_kasse.py --live). Beispiele: Mo 21.12. vor 12 Uhr → 23.–24.12.; Di 22.12. 10 Uhr → 24.–28.12.; Di 22.12. 16 Uhr → 28.–29.12."
 }

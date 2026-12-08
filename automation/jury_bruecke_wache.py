@@ -33,9 +33,14 @@ Wächter auch nicht. Karussell- und Pin-Urteile (Typ bild/karussell) zählt er n
 auch nicht — er zählt nur, was der Poster ohne API sicher findet. Eine Stufe, die ohne Marke ausfällt (Schlüssel ungültig), sieht er nicht. Schreibt der Textpfad (zweitmodell.groq_json mit dem Bildmodell als Ausweichmodell)
 eine Groq-Marke auch für das Bildmodell, zählt sie wie eine echte — im Zweifel Alarm (gemessen 08.12. 07:55Z: Schlüssel 3, Tageslimit des TEXT-Modells).
 Die Strenge «JEDER Groq-Schlüssel gemerkt» spiegelt kontingent_leer(); wer früher warnen will, tauscht in stufen_pruefen() all() gegen any() (mehr Fehlalarme).
+Sammelvideos (id «montage-…», Datei social/montage_proben/): der Poster hasht die LOKALE Datei (post_guard.montageQuelle), jury_sitzung.quelle_fuer() kennt nur social/reels/ —
+die Wache lädt dann die URL und hasht deren Bytes. Weichen sie von der lokalen Datei ab (Stand des Branches), stimmt der Schlüssel nicht (die Wache meldet «ohne Urteil», ein Urteil der
+Sitzung fände der Poster nicht); ist die URL nicht lesbar, steht das Reel unter «nicht prüfbar». Gemessen 08.12.2026: 0 ready-Montagen (2 Montage-Zeilen, beide posted-youtube); dieselbe Lücke hat jury_sitzung.py.
 
-WER STARTET IHN: der Aufseher (automation/fixer_keepalive.sh), einmal je Tick, direkt nach dem Block JURY-KONTINGENT. Der Selbsttest samt Mutationsprobe läuft
-täglich über tools/taegliche_pruefungen.py (Zeile JURY-BRUECKE-TEST → automation/test_jury_bruecke_wache.py).
+WER STARTET IHN: automation/engine_keepalive.sh (eine Zeile `jury_bruecke_wache.py` hinter reel_vorrat_wache, `timeout 90`; bei Absturz oder Zeitüberschreitung druckt sie selbst
+«⚠️ JURY-BRÜCKE: unklar»). Dieses Skript ruft die stündliche Keepalive-Routine auf (Zeile erscheint in deren Meldung) und alle 20 min der Aufseher (Ausgabe dann in
+/tmp/engine_keepalive_vom_aufseher.log); fixer_keepalive.sh selbst enthält keinen Aufruf der Wache. Der Selbsttest samt Mutationsprobe läuft täglich über
+tools/taegliche_pruefungen.py (Zeile JURY-BRUECKE-TEST → automation/test_jury_bruecke_wache.py).
 
   python3 automation/jury_bruecke_wache.py              # still oder EINE Zeile
   python3 automation/jury_bruecke_wache.py --erklaere   # zeigt je Stufe und je Reel, warum (liest alles, auch bei lebender API)
@@ -450,6 +455,16 @@ def selbsttest():
     e = welt([(1, "ready", None)], marken={"frei": None, "bezahlt": None, "groq": []}, schluessel={"frei": False, "bezahlt": False, "groq": 0})
     b = z_von(e)
     pruefe("K gar keine Schlüssel → leer, Zeile ohne Zeitangabe", (b["api_leer"], "(Schlüssel fehlen)" in (b["zeile"] or "")), (True, True))
+    # K (Nachbesserung 08.12.): keine Schlüssel und keine frischen Marken (neu = None), aber ein API-Urteil im Jury-Cache — der Vergleich «t_api > neu + …» stürzte mit TypeError ab
+    # (main() hätte «unklar» gedruckt statt der Zeile); ein Absturz wird hier als benannter Fehler gemeldet, nicht als blosser Traceback
+    e = welt([(1, "ready", None)], marken={"frei": None, "bezahlt": None, "groq": []}, schluessel={"frei": False, "bezahlt": False, "groq": 0}, api_urteile=[150])
+    try:
+        b = z_von(e)
+    except Exception as ex:  # noqa: BLE001 — ein Absturz ist hier der Befund, nicht der Abbruch des Selbsttests
+        fehler.append(f"K ohne Schlüssel und Marken, aber mit API-Urteil im Cache: Ausnahme {type(ex).__name__}: {ex}")
+        b = {"api_leer": None, "erholt": None, "zeile": None}
+    pruefe("K ohne Schlüssel/Marken, API-Urteil im Cache → kein Absturz, API leer, nicht «erholt»", (b["api_leer"], b["erholt"]), (True, False))
+    pruefe("K … die Zeile sagt «seit» = jüngstes API-Urteil (05:50Z)", "seit 05:50 UTC" in (b["zeile"] or ""), True)
     # L — Erholt-Regel: API-Urteil deutlich NACH der jüngsten Marke (jüngste Marke 0,4 h = 24 min vor 08:20 → 07:56)
     e = welt([(1, "ready", None)], api_urteile=[2])  # 08:18 = 22 min nach der Marke
     b = z_von(e)
@@ -504,6 +519,17 @@ def selbsttest():
     pruefe("P Marken: frei/bezahlt/Groq-Bild", (se["marken"]["frei"][0].endswith("gemini_text_leer") or bool(os.environ.get("JURY_FREI_MARKE")), se["marken"]["bezahlt"][0].endswith("gemini_leer"),
                                                     se["marken"]["groq_modell"] == z.GROQ_BILD, se["marken"]["frei"][1] == 6 * 3600, se["marken"]["bezahlt"][1] == 6 * 3600), (True,) * 5)
     pruefe("P Groq-Marken tragen die Nummer des Schlüssels", [p for p, _ in se["marken"]["groq"]], [f"/tmp/groq_leer_{n}" for n in range(1, se["schluessel"]["groq"] + 1)])
+    # P (Nachbesserung 08.12.): dieselbe Verdrahtung mit DREI Groq-Schlüsseln — Attrappen ohne Token-Gestalt, unabhängig davon, was die Umgebung trägt. Ohne Schlüssel in der
+    # Umgebung liefen die Groq-Prüfungen oben leer (k = 0), und die Gültigkeit der Groq-Marken (6 h) stand in keinem Test.
+    alt_gs = z.groq_schluessel
+    z.groq_schluessel = lambda: ["a", "b", "c"]
+    try:
+        se3 = standard_eingaben(JETZT)
+    finally:
+        z.groq_schluessel = alt_gs
+    pruefe("P Groq mit drei Schlüsseln: Schlüsselzahl 3 und drei Marken mit den Nummern 1–3 (zweitmodell._groq_leer_marke)",
+           (se3["schluessel"]["groq"], [p for p, _ in se3["marken"]["groq"]]), (3, [z._groq_leer_marke(n) for n in (1, 2, 3)]))
+    pruefe("P Groq mit drei Schlüsseln: jede Marke gilt 6 h wie die übrigen Stufen (nicht 20 min wie beim Vorrang-Poster)", [gu for _, gu in se3["marken"]["groq"]], [6 * 3600] * 3)
     # R — CLI-Vertrag von main(): genau eine Zeile oder nichts, Exit 0; ein Lauf, der nicht lesen kann, meldet «unklar» statt zu schweigen
     def cli(eingaben, argv=()):
         alt_std = globals()["standard_eingaben"]
@@ -532,13 +558,60 @@ def selbsttest():
     pruefe("R --erklaere druckt die Begründung mehrzeilig", (rc, len(out.splitlines()) > 5, "Stufe gemini_frei" in out), (0, True, True))
     rc, out = cli(welt([(1, "ready", "ok")]), ["--unbekannt"])
     pruefe("R unbekannte Option: Exit 2 und keine Zeile auf stdout", (rc, out), (2, ""))
-    # T — der echte Download-Weg (curl gegen einen lokalen Wegwerf-Server, kein Internet): gutes Video, zu kleine Datei, HTTP-404-Seite MIT Rumpf, file://-URL, Zeitbudget
+    # S (Nachbesserung 08.12.) — Randfälle: Marke aus der Zukunft (Uhrabweichung); Reel, dessen Quelle sich nicht lesen lässt
+    e = welt([(1, "ready", None)], marken={"frei": -2.0, "bezahlt": -2.0, "groq": [-2.0, -2.0, -2.0]})  # Alter -2 h = mtime 2 h NACH «jetzt»
+    b = z_von(e)
+    pruefe("S Marken aus der Zukunft (+2 h) gelten wie bei der Jury (jetzt − mtime < 6 h) → alle Stufen leer, Zeile", (b["api_leer"], b["zeile"] is not None), (True, True))
+    e = welt([(1, "ready", None), (2, "ready", "ok")])
+    rows = list(csv.reader(open(e["csv"], encoding="utf-8")))
+    rows[1][2] = "social/reels/gibt_es_nicht_c4.mp4"  # relativer Pfad, den es nicht gibt (keine URL, keine lokale Datei): open() scheitert
+    with open(e["csv"], "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    b = z_von(e)
+    pruefe("S Reel mit nicht vorhandenem relativem Pfad → «nicht prüfbar», nicht «ohne Urteil»; das zweite Reel zählt weiter", (b["unpruefbar"], b["ohne"], b["gueltig"]), (1, 0, 1))
+    # T (Nachbesserung 08.12., Zeitbudget ohne Warten): Attrappen-Uhr und Attrappen-curl, der Server hängt — jeder Aufruf bekommt höchstens den Rest des Budgets, und der Lauf
+    # wird nie länger aufgehalten als das Budget (Zusage «Lauf unter 60 s», Aufseher: timeout 90). Die Uhr steht still, solange nichts sie vorstellt: Messung ohne Zufall.
+    uhr, frist_je_aufruf = [1000.0], []
+    alt_curl, alt_uhr = globals()["holen_curl"], time.monotonic
+
+    def curl_haengt(url, frist=DL_FRIST_S):  # ein hängender Server verbraucht seine ganze Frist und liefert nichts
+        frist_je_aufruf.append(float(frist))
+        uhr[0] += frist
+        return None
+
+    def mit_uhr(urls, budget=None, frist=None):
+        uhr[0] = 1000.0
+        frist_je_aufruf.clear()
+        holen = holen_mit_budget() if budget is None else holen_mit_budget(budget, frist)  # ohne Angaben: die Vorgaben des Aufsehers (DL_BUDGET_S, DL_FRIST_S)
+        for u in urls:
+            holen(u)
+        return list(frist_je_aufruf), uhr[0] - 1000.0
+
+    globals()["holen_curl"], time.monotonic = curl_haengt, lambda: uhr[0]
+    try:
+        klein_verlauf, klein_gesamt = mit_uhr("abcd", budget=30, frist=20)
+        std_verlauf, std_gesamt = mit_uhr([f"u{i}" for i in range(10)])
+    finally:
+        globals()["holen_curl"], time.monotonic = alt_curl, alt_uhr
+    pruefe("T Budget 30 s, Frist 20 s, hängender Server: 1. Aufruf 20 s, 2. nur noch der Rest (10 s), danach kein Aufruf mehr", klein_verlauf, [20.0, 10.0])
+    pruefe("T … und zusammen höchstens das Budget", klein_gesamt <= 30, True)
+    pruefe("T Vorgaben des Aufsehers: 10 Videos, hängender Server → der Lauf wird höchstens 45 s aufgehalten", std_gesamt <= 45, True)
+    pruefe("T … und kein Aufruf bekommt mehr als DL_FRIST_S", all(f <= DL_FRIST_S for f in std_verlauf), True)
+    pruefe("T Grenzen der Zusage: DL_BUDGET_S ≤ 45 s und DL_FRIST_S ≤ DL_BUDGET_S", (DL_BUDGET_S <= 45, DL_FRIST_S <= DL_BUDGET_S), (True, True))
+
+    # T — der echte Download-Weg (curl gegen einen lokalen Wegwerf-Server, kein Internet): gutes Video, zu kleine Datei, HTTP-404-Seite MIT Rumpf, file://-URL, Zeitbudget,
+    # Grössengrenze (--max-filesize) und träger Server (--max-time)
     class Antwort(http.server.BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802
             if self.path == "/ok.mp4":
                 code, rumpf = 200, b"V" * 5000
+            elif self.path == "/mittel.mp4":
+                code, rumpf = 200, b"V" * 2500
             elif self.path == "/klein.mp4":
                 code, rumpf = 200, b"V" * 500
+            elif self.path == "/traege.mp4":
+                time.sleep(4)  # ein träger Server: curl muss nach seiner Frist aufgeben (die Antwort käme erst nach 4 s)
+                code, rumpf = 200, b"V" * 5000
             else:
                 code, rumpf = 404, b"<html>" + b"nicht gefunden " * 300 + b"</html>"
             self.send_response(code)
@@ -549,7 +622,11 @@ def selbsttest():
         def log_message(self, *a):
             pass
 
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Antwort)
+    class Wegwerf(http.server.ThreadingHTTPServer):
+        def handle_error(self, request, client_address):  # curl bricht beim trägen Server ab: die gekappte Verbindung ist gewollt, kein Traceback auf stderr
+            pass
+
+    server = Wegwerf(("127.0.0.1", 0), Antwort)
     threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
     basis = f"http://127.0.0.1:{server.server_address[1]}"
     alt_np = {k: os.environ.get(k) for k in ("NO_PROXY", "no_proxy")}
@@ -563,6 +640,18 @@ def selbsttest():
         pruefe("T file://-URL wird abgelehnt (nur http/https)", holen_curl("file://" + datei, 10), None)
         pruefe("T Zeitbudget verbraucht → None, ohne es zu versuchen", holen_mit_budget(budget=0)(basis + "/ok.mp4"), None)
         pruefe("T Zeitbudget da → lädt", holen_mit_budget(budget=30)(basis + "/ok.mp4"), b"V" * 5000)
+        alt_max = globals()["DL_MAX_BYTES"]
+        globals()["DL_MAX_BYTES"] = 3000  # Obergrenze für den Test klein gesetzt: 2500 Bytes passen, 5000 sind zu gross (curl --max-filesize)
+        try:
+            pruefe("T Datei unter der Grössengrenze (2500 von höchstens 3000 Bytes) wird geladen — Bytes", len(holen_curl(basis + "/mittel.mp4", 10) or b""), 2500)
+            pruefe("T Datei über der Grössengrenze (5000 von höchstens 3000 Bytes) wird abgelehnt — Bytes", len(holen_curl(basis + "/ok.mp4", 10) or b""), 0)
+        finally:
+            globals()["DL_MAX_BYTES"] = alt_max
+        if os.environ.get("JURY_BRUECKE_OHNE_ECHTZEIT") != "1":  # nur die Mutationsprobe spart sich diese Sekunde (bei Mutanten, die sie nicht braucht); jeder andere Lauf misst sie
+            t0 = time.monotonic()
+            roh = holen_curl(basis + "/traege.mp4", 1)
+            dauer = time.monotonic() - t0
+            pruefe("T träger Server (Antwort erst nach 4 s) bei Frist 1 s → aufgegeben statt abgewartet (curl --max-time) — Bytes, unter 3 s", (len(roh or b""), dauer < 3.0), (0, True))
     finally:
         server.shutdown()
         server.server_close()
@@ -576,7 +665,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLER (jury_bruecke_wache):\n  " + "\n  ".join(fehler))
         return 1
-    print("SELBSTTEST OK (jury_bruecke_wache: Echtfälle 07:50Z und 08:20Z, Köder lebende API / Puffergrenze / Ready-Filter / Grenzband / Caption / Download / Signatur-Cache / Groq-Schlüssel / Erholt-Regel)")
+    print("SELBSTTEST OK (jury_bruecke_wache: Echtfälle 07:50Z und 08:20Z, Köder lebende API / Puffergrenze / Ready-Filter / Grenzband / Caption / Download / Signatur-Cache / Groq-Schlüssel / Erholt-Regel / Groq-Verdrahtung / Download-Grenzen und Zeitbudget / Zukunfts-Marke)")
     return 0
 
 

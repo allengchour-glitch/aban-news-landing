@@ -10,8 +10,17 @@
  * Attrappen-Queue), Shopify wird per lib/fake_fetch_preload.mjs gefälscht (kein echtes Netz, env nur mit PATH), NUR_LISTE=50 → nur die Kandidatenliste,
  * nichts wird geplant. Die echten Ledger und Queues werden nie berührt. Dazu das Messgerät automation/pin_doppel_zaehlen.mjs (Eichprobe: Köder + echter Fall).
  *
+ * PRÜFUMGEBUNG (Nachbesserung 08.12. nach der unabhängigen Prüfung): Der Poster liest den Metricool-Token ersatzweise aus /tmp/metricool.env. Läge die Datei auf dem
+ * Rechner, fragte er Metricool (der Fake weist es ab, aber 4 Prüfungen würden rot — gemessen mit einer Attrappe). Darum: (1) der Kindprozess bekommt die Datei per
+ * Preload MIT Attrappen-Token VORGESPIELT (in /tmp wird nichts geschrieben — dort liegt im Betrieb der echte Token), (2) die Poster-KOPIE liest stattdessen einen leeren Pfad im
+ * Wegwerf-Ordner (die Austausch-Stelle muss genau 1× im Poster stehen, sonst «KAPUTT»), (3) der Test beweist beides: ohne Austausch fragt der Poster Metricool (Köder wirkt),
+ * mit Austausch geht jeder Netzaufruf nur an Shopify. Alle Läufe laufen unter dem Köder — das Ergebnis hängt nicht davon ab, was auf dem Rechner liegt.
+ *
+ * ZWEITPRÜFUNG vor dem Pin: die Queue-Änderung zwischen erstem und zweitem Lesen kommt aus einer Attrappe der OCR-Prüfung (automation/bildtext_pruefen.py im Wegwerf-Ordner;
+ * der Poster ruft sie je Rohbild-Kandidat VOR der Jury auf) — der Poster selbst bleibt unverändert.
+ *
  *   node automation/pin_reserviert_test.mjs               → Test (Exit 1 bei Fehler)
- *   node automation/pin_reserviert_test.mjs --mutationen  → jede Schutzbedingung einzeln ausgebaut (Poster und Messgerät); der Test MUSS jedes Mal rot werden
+ *   node automation/pin_reserviert_test.mjs --mutationen  → jede Schutzbedingung einzeln ausgebaut (Poster, Messgerät, Prüfumgebung); der Test MUSS jedes Mal rot werden
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -27,6 +36,15 @@ const ECHTES_ZAEHLGERAET = path.join(HIER, 'pin_doppel_zaehlen.mjs');
 const SHOP = 'au3j0y-hq.myshopify.com';
 const WARN = '⚠️';
 const GRUND = 'Ware als Reel/Short vorgemerkt oder gepostet (reels_seed.csv)';
+const TOKEN_PFAD = '/tmp/metricool.env';                                  // hier liest der Poster (tokenLesen) den Metricool-Token, wenn METRICOOL_USER_TOKEN fehlt
+const KOEDER_TOKEN = ['attrappe', 'kein', 'echter', 'token'].join('-');   // aus Teilen gebaut: nie ein Token-Muster im Repo
+// Preload für den Kindprozess: tut so, als läge TOKEN_PFAD mit einem Token auf dem Rechner (nur im Kindprozess, auf der Platte entsteht nichts)
+const KOEDER_HOOK = [
+  "import fs from 'node:fs';",
+  `const PFAD = ${JSON.stringify(TOKEN_PFAD)}, INHALT = ${JSON.stringify('METRICOOL_USER_TOKEN=' + KOEDER_TOKEN + '\n')};`,
+  'const echt = fs.readFileSync;',
+  'fs.readFileSync = function (p, ...a) { return String(p) === PFAD ? INHALT : echt.call(this, p, ...a); };',
+].join('\n') + '\n';
 
 // ------------------------------------------------------------------------------------------------ Attrappen
 const KOPF = ['id', 'scheduled_date', 'video_url', 'caption', 'hashtags', 'platforms', 'status', 'posted_at', 'post_url'];
@@ -53,9 +71,14 @@ const H = {
   S: 'gartenlampe-solar-bewegungsmelder-999999',              // gleicher Name wie B, andere Nummer → produktKey-Gleichheit
   K: 'ring-100200',                                           // Slug «ring» < 6 Zeichen → produktKey leer, nur der nackte Handle greift
   FREI1: 'wandregal-eiche-schwebend-100009', FREI2: 'trinkflasche-edelstahl-750ml-100010',
+  // Nachbesserung (Prüfer, Mangel 3): die zwei Schutzbedingungen, die kein Fall abdeckte, und die Klein-Schreibung der Zeilen-ID
+  Z1: 'doppel-link-ware-eins-100011', Z2: 'doppel-link-ware-zwei-100012',   // EINE Caption mit ZWEI Produktlinks (in der echten Queue: promo-hoodie-herbst-a) — beide Waren sind belegt
+  N1: 'skip-mit-posted-100013',                               // Status «skip-posted-x»: «posted» steht nur in der Mitte → belegt nichts (Anker ^ im Statusfilter)
+  N2: 'skip-mit-ready-100014',                                // Status «jury-skip-ready»: «ready» steht am Ende → belegt nichts
+  U: 'grossbuchstaben-id-ware-100015',                        // Zeilen-ID «Bildreel-<handle>» mit grossem B: die ID wird klein gelesen
 };
 const G_ID = '15449432916353';
-const ALLE = [H.FALL, H.B, H.C, H.D, H.D2, H.E, H.F, H.G, H.Hh, H.S, H.K, H.FREI1, H.FREI2];
+const ALLE = [H.FALL, H.B, H.C, H.D, H.D2, H.E, H.F, H.G, H.Hh, H.S, H.K, H.FREI1, H.FREI2, H.Z1, H.Z2, H.N1, H.N2, H.U];
 const knoten = (liste = ALLE) => liste.map((h, i) => produkt(h, h === H.G ? G_ID : String(15440000000001 + i)));
 const REIHEN = [
   zeile(`bildreel-${H.FALL}`, 'ready', mitLink(H.FALL)),
@@ -70,37 +93,64 @@ const REIHEN = [
   zeile('cjreel-6666666666666666666', ' Posted-TikTok ', `Ring-Reel https://luxestyle.ch/products/${H.K}?utm_source=x)`),   // Grossschreibung, Leerzeichen, Link endet an «?»
   zeile('montage-ohne-produkt', 'ready', 'Sammelvideo ohne Produktlink'),                                                    // belegt kein Produkt, darf nichts kaputt machen
   zeile('cjreel-7777777777777777777', 'dup-produkt-skip', mitLink(H.FREI1)),                                                 // Skip belegt nichts
+  // Nachbesserung (Prüfer, Mangel 3) — hinten angehängt, damit die Zeilen-Nummern oben stehen bleiben
+  zeile('cjreel-8888888888888888888', 'posted-youtube', `Zwei Waren in einem Video: https://luxestyle.ch/products/${H.Z1} und https://luxestyle.ch/products/${H.Z2}`, '2026-12-04T10:00:00.000Z'),   // 12: beide Links belegen
+  zeile('cjreel-9999999999999999999', 'skip-posted-x', mitLink(H.N1)),                                                       // 13: «posted» in der Mitte → kein Beleg
+  zeile('cjreel-1010101010101010101', 'jury-skip-ready', mitLink(H.N2)),                                                     // 14: «ready» am Ende → kein Beleg
+  zeile(`Bildreel-${H.U}`, 'ready', 'Titel Grossbuchstaben-ID, ohne Link'),                                                  // 15: ID mit grossem B → belegt trotzdem
 ];
+// Start-Queue der Zweitprüfung: nur ein Skip-Eintrag (belegt nichts, der Kopf zählt) plus die Zeilen, die «inzwischen» dazukommen
+const mitReel = (...zeilen) => csv([zeile('cjreel-4444444444444444444', 'jury-skip', mitLink(H.E)), ...zeilen]);
 
-/** Attrappen-Repo + echter Lauf des Posters (Pfad `poster`) → {rc, handles, err}. csvText === null: keine Queue-Datei. */
-function laufe(poster, { csvText, nodes = knoten(), env = {} }) {
+/** Attrappen-Repo + echter Lauf des Posters (Pfad `poster`) → {rc, handles, out, err, aufrufe, hosts, gemerkt}. csvText === null: keine Queue-Datei.
+ *  ohnePatch / ohneKoeder: nur für die Eichprobe und die Prüfstand-Mutanten (siehe «PRÜFUMGEBUNG» oben). dateien: {relativer Pfad: Text} zusätzlich ins Wegwerf-Repo;
+ *  merken: relative Pfade, deren Vorhandensein nach dem Lauf gemeldet wird (gemerkt). */
+function laufeRoh(poster, { csvText, nodes = knoten(), env = {}, ohnePatch = false, ohneKoeder = false, dateien = {}, merken = [] }) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pin_res_'));
   try {
     fs.mkdirSync(path.join(d, 'automation', 'lib'), { recursive: true });
     fs.mkdirSync(path.join(d, 'dropship'), { recursive: true });
-    fs.copyFileSync(poster, path.join(d, 'automation', 'metricool_pinterest_pin.mjs'));
+    // Poster-Kopie: der Token-Pfad zeigt auf eine NICHT vorhandene Datei im Wegwerf-Ordner — nie auf eine Datei des Rechners.
+    let quelle = fs.readFileSync(poster, 'utf8');
+    if (!ohnePatch) {
+      const anzahl = quelle.split(`'${TOKEN_PFAD}'`).length - 1;
+      if (anzahl !== 1) throw new Error(`KAPUTT: «${TOKEN_PFAD}» steht ${anzahl}× im Poster (muss genau 1× stehen — sonst biegt die Prüfumgebung den Token-Pfad nicht um und der Test hängt vom Rechner ab)`);
+      quelle = quelle.replace(`'${TOKEN_PFAD}'`, () => `'${path.join(d, 'metricool.env.nicht-vorhanden')}'`);
+    }
+    fs.writeFileSync(path.join(d, 'automation', 'metricool_pinterest_pin.mjs'), quelle);
     fs.copyFileSync(path.join(HIER, 'post_guard.mjs'), path.join(d, 'automation', 'post_guard.mjs'));
     for (const f of ['publish_at.mjs', 'queue_csv.mjs']) fs.copyFileSync(path.join(HIER, 'lib', f), path.join(d, 'automation', 'lib', f));
     if (csvText !== null) fs.writeFileSync(path.join(d, 'automation', 'reels_seed.csv'), csvText);
+    for (const [rel, inhalt] of Object.entries(dateien)) { fs.mkdirSync(path.dirname(path.join(d, rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), inhalt); }
+    const koeder = {};
+    if (!ohneKoeder) { const hook = path.join(d, 'koeder_hook.mjs'); fs.writeFileSync(hook, KOEDER_HOOK); koeder.NODE_OPTIONS = `--import=${pathToFileURL(hook).href}`; }
     const szenario = { hosts: [SHOP], routes: [{ name: 'kollektion', match: { method: 'POST', host: SHOP, pathRegex: 'graphql\\.json$', queryRegex: 'collectionByHandle' },
       respond: { json: { data: { collectionByHandle: { products: { nodes } } } } } }] };
     const r = fakeLauf({ dir: d, skript: path.join(d, 'automation', 'metricool_pinterest_pin.mjs'), szenario,
-      env: { NUR_LISTE: '50', GRUENDE: '1', NUR_QUELLE: 'hype-jetzt', SHOPIFY_ADMIN_TOKEN: 'attrappe', QUEUE_CSV_STABIL_MS: '30', QUEUE_CSV_LESEN_MAX_MS: '600', ...env } });
-    return { rc: r.status, handles: r.stdout.split('\n').map(s => s.trim()).filter(Boolean), out: r.stdout, err: r.stderr, aufrufe: r.aufrufe.length };
+      env: { NUR_LISTE: '50', GRUENDE: '1', NUR_QUELLE: 'hype-jetzt', SHOPIFY_ADMIN_TOKEN: 'attrappe', QUEUE_CSV_STABIL_MS: '30', QUEUE_CSV_LESEN_MAX_MS: '600', ...koeder, ...env } });
+    return { rc: r.status, handles: r.stdout.split('\n').map(s => s.trim()).filter(Boolean), out: r.stdout, err: r.stderr, aufrufe: r.aufrufe.length,
+      hosts: r.aufrufe.map(a => a.host), gemerkt: Object.fromEntries(merken.map(m => [m, fs.existsSync(path.join(d, m))])) };
   } finally { fs.rmSync(d, { recursive: true, force: true }); }
 }
 
 // ------------------------------------------------------------------------------------------------ Test des Posters
-function pruefenPoster(poster) {
+function pruefenPoster(poster, opt = {}) {   // opt = Prüfstand-Mutation ({ohnePatch}/{ohneKoeder}), wirkt auf JEDEN Lauf; leer im echten Test
   const fehler = []; let n = 0;
   const gleich = (name, ist, soll) => { n++; if (JSON.stringify(ist) !== JSON.stringify(soll)) fehler.push(`${name}: ${JSON.stringify(ist)} ≠ ${JSON.stringify(soll)}`); };
   const sortiert = a => [...a].sort();
+  const laufe = (p, o) => laufeRoh(p, { ...o, ...opt });
+
+  // 0. Prüfumgebung (siehe Kopfkommentar): der Köder muss WIRKEN, sonst beweist «grün» nichts — OHNE den Pfad-Austausch liest der Poster die vorgespielte
+  //    /tmp/metricool.env und fragt Metricool (der Fake weist den Host ab; hier zählt nur, DASS er fragt). Der Hauptlauf unten beweist das Gegenstück.
+  const k0 = laufeRoh(poster, { csvText: csv(REIHEN), ohnePatch: true, ohneKoeder: opt.ohneKoeder });
+  gleich('Köder wirkt: OHNE Pfad-Austausch fragt der Poster Metricool (vorgespielte /tmp/metricool.env wird gelesen)', k0.hosts.includes('app.metricool.com'), true);
 
   // 1. Hauptlauf: jede belegende Zeile sperrt GENAU ihre Ware, frei bleibt alles andere
   const a = laufe(poster, { csvText: csv(REIHEN) });
   gleich('Hauptlauf: Exit 0 (nur Kandidatenliste)', a.rc, 0);
   gleich('Hauptlauf: Shopify-Abfrage kam an (Attrappe, kein anderes Netz)', a.aufrufe, 1);
-  gleich('Hauptlauf: gelistet wird nur freie Ware (E jury-skip, F archived, FREI1 dup-skip, FREI2 ohne Zeile)', sortiert(a.handles), sortiert([H.E, H.F, H.FREI1, H.FREI2]));
+  gleich('Hauptlauf: alle Netzaufrufe gehen an Shopify (kein Metricool, obwohl /tmp/metricool.env vorgespielt wird)', a.hosts, [SHOP]);
+  gleich('Hauptlauf: gelistet wird nur freie Ware (E jury-skip, F archived, FREI1 dup-skip, FREI2 ohne Zeile, N1 skip-posted-x, N2 jury-skip-ready)', sortiert(a.handles), sortiert([H.E, H.F, H.FREI1, H.FREI2, H.N1, H.N2]));
   gleich('Fall (ready, bildreel-Zeile): gesperrt', a.handles.includes(H.FALL), false);
   gleich('Status posted-youtube, nur Link: gesperrt', a.handles.includes(H.B), false);
   gleich('Status pending: gesperrt', a.handles.includes(H.C), false);
@@ -114,7 +164,12 @@ function pruefenPoster(poster) {
   gleich('Gegenprobe archived-deadurl: NICHT gesperrt', a.handles.includes(H.F), true);
   gleich('Gegenprobe dup-produkt-skip: NICHT gesperrt', a.handles.includes(H.FREI1), true);
   gleich('Gegenprobe ohne Queue-Zeile: NICHT gesperrt', a.handles.includes(H.FREI2), true);
-  gleich('Grund steht im Log (GRUENDE=1): 9 × «…vorgemerkt oder gepostet»', new RegExp(`abgelehnt\\s+9 × hype-jetzt: ${GRUND.replace(/[()/]/g, '\\$&')}`).test(a.err), true);
+  gleich('Caption mit ZWEI Produktlinks: der erste Link sperrt seine Ware', a.handles.includes(H.Z1), false);
+  gleich('Caption mit ZWEI Produktlinks: der ZWEITE Link sperrt seine Ware (nicht nur der erste)', a.handles.includes(H.Z2), false);
+  gleich('Zeilen-ID «Bildreel-<handle>» (grosses B): gesperrt, die ID wird klein gelesen', a.handles.includes(H.U), false);
+  gleich('Gegenprobe Status «skip-posted-x» («posted» nur in der Mitte): NICHT gesperrt (Anker ^)', a.handles.includes(H.N1), true);
+  gleich('Gegenprobe Status «jury-skip-ready» («ready» am Ende): NICHT gesperrt (Anker ^)', a.handles.includes(H.N2), true);
+  gleich('Grund steht im Log (GRUENDE=1): 12 × «…vorgemerkt oder gepostet»', new RegExp(`abgelehnt\\s+12 × hype-jetzt: ${GRUND.replace(/[()/]/g, '\\$&')}`).test(a.err), true);
 
   // 2. Echter Fall als Wiederholung des 03.12.: Queue-Stand «ready», Shopify liefert den Handle + eine freie Ware → der Pin darf den Fall nicht wählen
   const b = laufe(poster, { csvText: csv([zeile(`bildreel-${H.FALL}`, 'ready', mitLink(H.FALL))]), nodes: knoten([H.FALL, H.FREI2]) });
@@ -128,10 +183,11 @@ function pruefenPoster(poster) {
   gleich('Volllauf (Trockenmodus): Exit 0 und «würde jetzt pinnen»', [v.rc, /\[DRY\] würde jetzt pinnen\./.test(v.out)], [0, true]);
   gleich('Volllauf: gepinnt würde die freie Ware (nicht der Fall mit Reel)', /^Pin: trinkflasche edelstahl 750ml$/m.test(v.out) && !/weisser kapuzen shearling mantel/.test(v.out), true);
   gleich('Volllauf: das Log nennt die Reel-Queue mit Zahlen (1 von 1 Zeilen)', /Reel-Queue automation\/reels_seed\.csv: 1 von 1 Zeilen belegen Ware \(1 Handles, 1 Schlüssel\)/.test(v.out), true);
+  gleich('Volllauf: die Zweitprüfung vor dem Pin lief und fand die freie Ware frei (Log)', /Reel-Queue vor dem Pin erneut gelesen: trinkflasche-edelstahl-750ml-100010 frei \(1 von 1 Zeilen belegen Ware\)/.test(v.out), true);
 
   // 3. Keine Überblockade: nur Zeilen, die nichts belegen → alles wird gelistet
-  const c = laufe(poster, { csvText: csv(REIHEN.filter((_, i) => [5, 6, 10, 11].includes(i))) });
-  gleich('nur jury-skip/archived/montage-ohne-Link/dup-skip in der Queue: alle 13 Waren gelistet', sortiert(c.handles), sortiert(ALLE));
+  const c = laufe(poster, { csvText: csv(REIHEN.filter((_, i) => [5, 6, 10, 11, 13, 14].includes(i))) });
+  gleich(`nur jury-skip/archived/montage-ohne-Link/dup-skip/skip-posted-x/jury-skip-ready in der Queue: alle ${ALLE.length} Waren gelistet`, sortiert(c.handles), sortiert(ALLE));
   gleich('… und kein Grund «Reel» im Log', /Reel\/Short vorgemerkt/.test(c.err), false);
 
   // 4. Fail-closed: Queue nicht lesbar → kein Pin, Exit 1, nichts gelistet
@@ -151,6 +207,39 @@ function pruefenPoster(poster) {
   gleich('Queue ohne Spalte caption: Exit 1, keine Kandidaten', [f6.rc, f6.handles.length], [1, 0]);
   const f4 = laufe(poster, { csvText: csv(REIHEN) + 'halbe-zeile,2026-12-08,https://cdn.example/x.mp4,"Titel ohne Ende' });
   gleich('Queue halb geschrieben (offenes Feld): Exit 1, keine Kandidaten', [f4.rc, f4.handles.length], [1, 0]);
+
+  // 5. ZWEITE Prüfung direkt vor dem Pin (Mangel 4 der Prüfung): die Queue ändert sich ZWISCHEN erstem und zweitem Lesen. Volllauf im Trockenmodus (Jury aus), der Poster ruft je
+  //    Rohbild-Kandidat die OCR-Prüfung `python3 automation/bildtext_pruefen.py` auf (VOR der Jury) — im Wegwerf-Ordner steht dort eine Attrappe, die die Queue ändert (oder nicht).
+  //    Start-Queue: nur ein Skip-Eintrag (nichts belegt, der Kopf zählt). Die Attrappe legt einen Ordner «hook_lief» an: so ist belegt, dass der Poster sie wirklich aufgerufen hat.
+  const START = mitReel();
+  const KOPIE = "shutil.copyfile('automation/queue_nachher.csv', 'automation/reels_seed.csv')";
+  const ocrAttrappe = aenderung => `import os, shutil\n${aenderung}\nos.makedirs('automation/hook_lief', exist_ok=True)\nprint(0)\n`;
+  const zweit = (aenderung, nachher, waren = [H.FREI2]) => laufe(poster, { csvText: START, nodes: knoten(waren), env: { NUR_LISTE: '', DRY: '1', JURY: '0' },
+    dateien: { 'automation/bildtext_pruefen.py': ocrAttrappe(aenderung), ...(nachher === undefined ? {} : { 'automation/queue_nachher.csv': nachher }) }, merken: ['automation/hook_lief'] });
+  const lief = r => r.gemerkt['automation/hook_lief'];
+  const pinnt = r => /\[DRY\] würde jetzt pinnen\./.test(r.out);
+  const kopfAusgabe = r => /^Pin: /m.test(r.out);
+  const z0 = zweit('pass');
+  gleich('Zweitprüfung, Queue bleibt unverändert (Köder): Attrappe lief, Exit 0, Pin würde gesetzt, Log nennt die zweite Prüfung',
+    [lief(z0), z0.rc, pinnt(z0), /Reel-Queue vor dem Pin erneut gelesen: trinkflasche-edelstahl-750ml-100010 frei \(0 von 1 Zeilen belegen Ware\)/.test(z0.out)], [true, 0, true, true]);
+  const z1 = zweit(KOPIE, mitReel(zeile(`bildreel-${H.FREI2}`, 'ready', mitLink(H.FREI2))));
+  gleich('Zweitprüfung: Reel für die GEWÄHLTE Ware erscheint nach dem ersten Lesen (Link in der Caption): Exit 3, kein Pin, Meldung',
+    [lief(z1), z1.rc, pinnt(z1), kopfAusgabe(z1), /trinkflasche-edelstahl-750ml-100010: inzwischen als Reel\/Short vorgemerkt/.test(z1.out)], [true, 3, false, false, true]);
+  const z2 = zweit(KOPIE, mitReel(zeile(`bildreel-${H.FREI1}`, 'ready', mitLink(H.FREI1))));
+  gleich('Zweitprüfung, Köder: Reel für eine ANDERE Ware erscheint → die gewählte Ware wird weiter gepinnt (keine Überblockade)',
+    [lief(z2), z2.rc, pinnt(z2), /erneut gelesen: trinkflasche-edelstahl-750ml-100010 frei \(1 von 2 Zeilen belegen Ware\)/.test(z2.out)], [true, 0, true, true]);
+  const z3 = zweit(KOPIE, mitReel(zeile(`bildreel-${H.FREI2}`, 'ready', mitLink(H.FREI2))) + 'halbe-zeile,2026-12-08,https://cdn.example/x.mp4,"Titel ohne Ende');
+  gleich('Zweitprüfung fail-closed: Queue beim zweiten Lesen halb geschrieben: Exit 1, kein Pin, Meldung «vor dem Pin nicht lesbar»',
+    [lief(z3), z3.rc, pinnt(z3), kopfAusgabe(z3), /Reel-Queue vor dem Pin nicht lesbar/.test(z3.err)], [true, 1, false, false, true]);
+  const z4 = zweit("os.remove('automation/reels_seed.csv')");
+  gleich('Zweitprüfung fail-closed: Queue verschwindet zwischen den Lesungen: Exit 1, kein Pin, Meldung «vor dem Pin nicht lesbar»',
+    [lief(z4), z4.rc, pinnt(z4), /Reel-Queue vor dem Pin nicht lesbar/.test(z4.err)], [true, 1, false, true]);
+  const z5 = zweit(KOPIE, mitReel(zeile(`cjreel-${G_ID}`, 'ready', 'Titel Lunchbox, ohne Link')), [H.G]);
+  gleich('Zweitprüfung: v1-Reel cjreel-<Shopify-ID> ohne Link erscheint nach dem ersten Lesen: Exit 3 über die Shopify-ID der gewählten Ware',
+    [lief(z5), z5.rc, pinnt(z5)], [true, 3, false]);
+  const z6 = zweit(KOPIE, mitReel(zeile('cjreel-6666666666666666666', 'posted-tiktok', `Ring-Reel https://luxestyle.ch/products/${H.K}?utm_source=x)`, '2026-12-04T10:00:00.000Z')), [H.K]);
+  gleich('Zweitprüfung: kurzer Handle (kein produktKey) erscheint nach dem ersten Lesen: Exit 3 über den nackten Handle',
+    [lief(z6), z6.rc, pinnt(z6)], [true, 3, false]);
   return { fehler, n };
 }
 
@@ -229,8 +318,27 @@ const POSTER_MUT = [
   ['Kopfprüfung ohne Spalte status', '|| iSt < 0 ||', '||'],
   ['Kopfprüfung ohne Spalte caption', '|| iCap < 0) throw', ') throw'],
   ['Caption nicht klein gelesen (Link in Grossschreibung)', "String(r[iCap] ?? '').toLowerCase().matchAll(", "String(r[iCap] ?? '').matchAll("],
-  ['fail-closed fehlt: unlesbare Queue → Poster macht mit leerer Belegung weiter', 'Pin ↔ Reel).`); process.exit(1); }', 'Pin ↔ Reel).`); REEL = { handles: new Set(), schluessel: new Set(), zeilen: 0, gesamt: 0 }; }'],
-  ['fail-closed mit Exit 0 statt 1 (Autopilot setzt die 48-h-Marke)', 'Pin ↔ Reel).`); process.exit(1); }', 'Pin ↔ Reel).`); process.exit(0); }'],
+  ['fail-closed fehlt: unlesbare Queue → Poster macht mit leerer Belegung weiter', 'Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }', 'Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); REEL = { handles: new Set(), schluessel: new Set(), zeilen: 0, gesamt: 0 }; }'],
+  ['fail-closed mit Exit 0 statt 1 (Autopilot setzt die 48-h-Marke)', 'Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }', 'Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(0); }'],
+  // Nachbesserung (Prüfer, Mangel 3): die zwei Schutzbedingungen ohne Fall und die Klein-Schreibung der ID
+  ['Statusfilter ohne Anker ^ («skip-posted-x», «jury-skip-ready» belegten dann)', 'const REEL_BELEGT = /^(?:ready|pending|posting|posted)/;', 'const REEL_BELEGT = /(?:ready|pending|posting|posted)/;'],
+  ['nur der ERSTE /products/-Link einer Caption zählt', 'matchAll(/\\/products\\/([a-z0-9-]+)/g)].map(m => m[1]);', 'matchAll(/\\/products\\/([a-z0-9-]+)/g)].map(m => m[1]).slice(0, 1);'],
+  ['Zeilen-ID nicht klein gelesen («Bildreel-<handle>»)', "const id = String(r[iId] ?? '').trim().toLowerCase();", "const id = String(r[iId] ?? '').trim();"],
+  // Nachbesserung (Prüfer, Mangel 4): die Zweitprüfung direkt vor dem Pin
+  ['Zweitprüfung liest nicht neu (nimmt den alten Stand)', 'REEL2 = reelBelegung();', 'REEL2 = REEL;'],
+  ['Zweitprüfung: Ausschluss fehlt (Bedingung immer falsch)', "if (reelBelegt(kandidat.handle, String(kandidat.id).split('/').pop(), REEL2)) {", 'if (false) {'],
+  ['Zweitprüfung: falscher Handle', 'if (reelBelegt(kandidat.handle, String(kandidat.id)', "if (reelBelegt('x', String(kandidat.id)"],
+  ['Zweitprüfung: Shopify-ID der Ware nicht übergeben', "String(kandidat.id).split('/').pop(), REEL2)", "'0', REEL2)"],
+  ['Zweitprüfung: belegt endet mit Exit 0 statt 3 (Autopilot setzt die 48-h-Marke)', 'zweite Prüfung vor dem Pin) → kein Pin, neuer Versuch später.`); process.exit(3); }', 'zweite Prüfung vor dem Pin) → kein Pin, neuer Versuch später.`); process.exit(0); }'],
+  ['Zweitprüfung fail-closed fehlt: unlesbare Queue → weiter mit leerer Belegung', 'Reel-Queue vor dem Pin nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }', 'Reel-Queue vor dem Pin nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); REEL2 = { handles: new Set(), schluessel: new Set(), zeilen: 0, gesamt: 0 }; }'],
+  ['Zweitprüfung fail-closed mit Exit 0 statt 1', 'Reel-Queue vor dem Pin nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }', 'Reel-Queue vor dem Pin nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(0); }'],
+  ['reelBelegt prüft die mitgegebene Belegung nicht (Handles: immer der Stand vom Start)', 'return R.handles.has(h) ||', 'return REEL.handles.has(h) ||'],
+  ['reelBelegt prüft die mitgegebene Belegung nicht (Schlüssel: immer der Stand vom Start)', 'k && R.schluessel.has(k)', 'k && REEL.schluessel.has(k)'],
+];
+// Prüfstand-Mutanten: nicht der Poster, sondern die Prüfumgebung wird beschädigt — der Test muss auch dann rot werden
+const PRUEFSTAND_MUT = [
+  ['Pfad-Austausch fehlt: die Poster-Kopie liest die vorgespielte /tmp/metricool.env (= der Zustand, den der Prüfer mit einer Attrappe gemessen hat)', { ohnePatch: true }],
+  ['Köder fehlt: /tmp/metricool.env wird nicht vorgespielt (der Hermetik-Beweis wäre wertlos)', { ohneKoeder: true }],
 ];
 const ZAEHLER_MUT = [
   ['Statusfilter fehlt (jede Zeile zählt)', 'if (!/^(?:ready|pending|posting|posted)/.test(st)) continue;', 'if (false) continue;'],
@@ -262,20 +370,32 @@ async function mutationen() {
         if (anzahl !== 1) { ungefangen.push(`${art}: ${name}: Ersetzungsstelle kommt ${anzahl}× vor (muss genau 1× stehen — die Probe ist selbst kaputt)`); console.log(`  KAPUTT     ${art}: ${name}`); continue; }
         const kopie = path.join(wegwerf, 'automation', datei);
         fs.writeFileSync(kopie, orig.replace(alt, () => neu));
-        const { fehler } = await pruefer(kopie);
+        let fehler;
+        try { ({ fehler } = await pruefer(kopie)); }
+        catch (e) { ungefangen.push(`${art}: ${name}: Prüfer abgestürzt (${String(e.message || e).slice(0, 120)})`); console.log(`  KAPUTT     ${art}: ${name}`); continue; }
         console.log((fehler.length ? '  gefangen   ' : '  UNGEFANGEN ') + `${art}: ${name}` + (fehler.length ? `  (${fehler[0].slice(0, 90)})` : ''));
         if (!fehler.length) ungefangen.push(`${art}: ${name}`);
       }
     };
     await durch('Poster', POSTER_MUT, origP, 'metricool_pinterest_pin.mjs', async k => pruefenPoster(k));
     await durch('Messgerät', ZAEHLER_MUT, origZ, 'pin_doppel_zaehlen.mjs', pruefenZaehler);
+    for (const [name, opt] of PRUEFSTAND_MUT) {   // der ECHTE Poster, aber die Prüfumgebung beschädigt
+      gesamt++;
+      let fehler;
+      try { ({ fehler } = pruefenPoster(ECHTER_POSTER, opt)); }
+      catch (e) { ungefangen.push(`Prüfstand: ${name}: Prüfer abgestürzt (${String(e.message || e).slice(0, 120)})`); console.log(`  KAPUTT     Prüfstand: ${name}`); continue; }
+      console.log((fehler.length ? '  gefangen   ' : '  UNGEFANGEN ') + `Prüfstand: ${name}` + (fehler.length ? `  (${fehler.length} Prüfungen rot, z. B. ${fehler[0].slice(0, 80)})` : ''));
+      if (!fehler.length) ungefangen.push(`Prüfstand: ${name}`);
+    }
     console.log(`MUTATIONEN: ${gesamt - ungefangen.length}/${gesamt} gefangen` + (ungefangen.length ? ' — UNGEFANGEN/KAPUTT: ' + ungefangen.join('; ') : ''));
     return ungefangen.length ? 1 : 0;
   } finally { fs.rmSync(wegwerf, { recursive: true, force: true }); }
 }
 
 if (process.argv.includes('--mutationen')) process.exit(await mutationen());
-const p = pruefenPoster(ECHTER_POSTER), z = await pruefenZaehler(ECHTES_ZAEHLGERAET);
+let p, z;
+try { p = pruefenPoster(ECHTER_POSTER); z = await pruefenZaehler(ECHTES_ZAEHLGERAET); }
+catch (e) { console.log(`TEST KAPUTT (die Prüfung selbst ist nicht lauffähig): ${String(e.message || e)}`); process.exit(1); }
 const fehler = [...p.fehler.map(f => 'Poster: ' + f), ...z.fehler.map(f => 'Messgerät: ' + f)], n = p.n + z.n;
 console.log(fehler.length ? `TEST FEHLER (${n} Prüfungen):\n  ` + fehler.join('\n  ') : `TEST BESTANDEN (${n} Prüfungen: Poster ${p.n}, Messgerät ${z.n})`);
 process.exit(fehler.length ? 1 : 0);

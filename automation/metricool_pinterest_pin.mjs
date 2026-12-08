@@ -10,7 +10,7 @@
  * Neu, Saison), ≥2 Bilder, ab CHF 19, ohne Sperr-Tag, ohne Heilversprechen-Wort, noch nie gepinnt
  * (Ledger dropship/_pinterest_pins.txt) und Hauptbild noch nirgends gepostet (post_guard seen()).
  * Seit 08.12.2026 (C2): Ware, die als Reel/Short in der Queue steht (automation/reels_seed.csv, Status ready/pending/posting/posted), wird nie gepinnt —
- * Block «Verbesserung C2-pin-reserviert» unten; Test + Mutationsprobe: automation/pin_reserviert_test.mjs (Messgerät: automation/pin_doppel_zaehlen.mjs).
+ * Block «Verbesserung C2-pin-reserviert» unten (Prüfung beim Start und nochmals direkt vor dem Pin); Test + Mutationsprobe: automation/pin_reserviert_test.mjs (Messgerät: automation/pin_doppel_zaehlen.mjs).
  * Board nach Warengruppe (Titel/Typ), Fallback «Geschenkideen Schweiz». Link mit UTM, damit Shopify
  * die Besuche Pinterest/Metricool zuordnet.
  * ENV: METRICOOL_USER_TOKEN (oder /tmp/metricool.env) · DRY=1 · VORLAUF_MIN (10)
@@ -228,9 +228,9 @@ let REEL;
 try { REEL = reelBelegung(); }
 catch (e) { console.error(`⛔ Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }
 log(`Reel-Queue ${REEL_QUEUE}: ${REEL.zeilen} von ${REEL.gesamt} Zeilen belegen Ware (${REEL.handles.size} Handles, ${REEL.schluessel.size} Schlüssel).`);
-const reelBelegt = (handle, id) => {
+const reelBelegt = (handle, id, R = REEL) => {   // R = Belegung, gegen die geprüft wird (Standard: der Stand vom Start; die Zweitprüfung vor dem Pin gibt ihren frisch gelesenen mit)
   const h = String(handle || '').toLowerCase();
-  return REEL.handles.has(h) || [produktKey('', h), produktKey('', 'x-' + id)].some(k => k && REEL.schluessel.has(k));
+  return R.handles.has(h) || [produktKey('', h), produktKey('', 'x-' + id)].some(k => k && R.schluessel.has(k));
 };
 const text = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -334,6 +334,19 @@ for (const k of kandidaten) {   // 23.09. 22:58: Text-Hauptbild nie als Rohbild 
 // 12.10.2026: Exit 3 statt 0 — «kein Kandidat» ist KEIN Erfolg. Mit 0 setzte social_autopilot.sh die 48-h-Marke und der
 // Kanal stand still, ohne dass ein Log «fehlgeschlagen» sagte (Ampel: «still: Pinterest, letzter vor 67 h»).
 if (!kandidat) { console.log(`Kein Pin-Kandidat (${kandidaten.length} geprüft, alle abgelehnt; Quellen: ${QUELLEN.join(', ')}).`); process.exit(3); }
+
+// ---- 08.12.2026 (C2, Nachbesserung nach der unabhängigen Prüfung): ZWEITE Prüfung der Reel-Queue direkt vor dem Pin ---------------------------------
+// Die Queue wird oben EINMAL gelesen; OCR und Gemini-Jury je Kandidat dauern bis zu mehreren Minuten — in dieser Zeit kann für DIESELBE Ware ein Reel gebaut
+// (oder von einem Poster belegt) worden sein. Darum für den gewählten Kandidaten noch einmal lesen. Bewusst VOR dem Lock und auch im Trockenlauf: der Reel-Bau
+// (cj_video_reel_engine.mjs, bild_reel_auswahl.py) schreibt die Queue ohne den Post-Lock — der Lock würde sie nicht schützen —, das Restfenster danach ist nur noch
+// Board-Abruf + Normalisieren + Planen (Sekunden), und der Trockenlauf prüft dieselbe Zeile wie der echte Lauf. Wie beim ersten Lesen nur ein Ausschluss: nicht
+// lesbar → Exit 1 (kein Pin); belegt → Exit 3 (social_autopilot.sh: neuer Versuch in 2 h — dann steht die Ware beim ersten Lesen schon auf der Liste).
+// Test + Mutanten: automation/pin_reserviert_test.mjs.
+let REEL2;
+try { REEL2 = reelBelegung(); }
+catch (e) { console.error(`⛔ Reel-Queue vor dem Pin nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }
+if (reelBelegt(kandidat.handle, String(kandidat.id).split('/').pop(), REEL2)) { console.log(`⛔ ${kandidat.handle}: inzwischen als Reel/Short vorgemerkt (Reel-Queue, zweite Prüfung vor dem Pin) → kein Pin, neuer Versuch später.`); process.exit(3); }
+log(`   ✅ Reel-Queue vor dem Pin erneut gelesen: ${kandidat.handle} frei (${REEL2.zeilen} von ${REEL2.gesamt} Zeilen belegen Ware).`);
 
 const suchtext = `${kandidat.title} ${kandidat.productType}`;
 // 04.12.2026 (Betreiber «printerest top sachen in shop»): Ware aus dem Streetwear-Regal (Sammlung streetwear-grafik) bekommt ein eigenes

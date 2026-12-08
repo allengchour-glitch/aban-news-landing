@@ -9,6 +9,10 @@ Grund in der Grund-Datei steht — und dass weder das Passwort noch eine Sitzung
 Aufruf:   python3 automation/fortura_fetch_feed_test.py
 Mutation: FORTURA_SKRIPT=<geänderte Kopie> python3 automation/fortura_fetch_feed_test.py   (muss dann FEHLSCHLAGEN)
 Berührt NIE /tmp/fortura_env.sh, /tmp/fortura_feed.csv, /tmp/fortura_struktur.xlsx oder das echte Netz (Proxy-Variablen leer).
+
+08.12.2026 (Prüfer F7): Das Passwort darf NIE in der Kommandozeile eines Prozesses stehen (`ps`, /proc/<pid>/cmdline). Fall 10: eine curl-Attrappe im PATH zeichnet die ARGUMENTLISTE
+jedes curl-Aufrufs des Skripts auf und reicht dann an das echte curl weiter; der Attrappen-Server auf 127.0.0.1 prüft Konto UND Passwort (ein verstümmeltes Passwort = Login abgelehnt,
+Exit 1) — die Rundreise mit Sonderzeichen ( ! $ ' " \\ # & ; ` % Umlaute € Zeilenumbruch ) beweist, dass die Maskierung für die curl-Konfiguration stimmt.
 """
 import http.server
 import json
@@ -17,8 +21,10 @@ import socket
 import struct
 import subprocess
 import sys
+import shlex
 import tempfile
 import threading
+import urllib.parse
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SKRIPT = os.environ.get("FORTURA_SKRIPT") or os.path.join(HIER, "fortura_fetch_feed.sh")
@@ -45,6 +51,8 @@ def freier_port():
 
 class Attrappe(http.server.BaseHTTPRequestHandler):
     modus = "ok"          # ok | html | abgelehnt400 | abgelehnt407 | ohnesid | klein
+    erwartet = None       # (Konto, Passwort), wenn der Server beides prüfen soll (Fall 10); sonst wird jedes Login angenommen
+    gesehen = []          # (Konto, Passwort) der Login-Anfragen
     def log_message(self, *a):
         pass
 
@@ -62,6 +70,10 @@ class Attrappe(http.server.BaseHTTPRequestHandler):
         if "method=login" not in body:
             return self._senden(404, "{}")
         m = type(self).modus
+        form = urllib.parse.parse_qs(body, keep_blank_values=True)
+        type(self).gesehen.append(((form.get("account") or [None])[0], (form.get("passwd") or [None])[0]))
+        if type(self).erwartet is not None and type(self).gesehen[-1] != type(self).erwartet:
+            return self._senden(200, json.dumps({"success": False, "error": {"code": 400}}))
         if m == "html":
             return self._senden(503, "<html><body>Wartungsarbeiten bis morgen   früh</body></html>", "text/html")
         if m == "abgelehnt400":
@@ -109,6 +121,13 @@ def reset_listener():
                 c, _ = s.accept()
             except (socket.timeout, OSError):
                 continue
+            # Erst die ersten Bytes (ClientHello) abwarten, DANN zurücksetzen: Ein Reset schon beim Verbindungsaufbau meldet curl unter Last
+            # als «Port zu» (Exit 7) statt als TLS-Reset (Exit 35) — der Fall war so nur zufällig reproduzierbar (Mutationsprobe 08.12., 6 Läufe parallel).
+            try:
+                c.settimeout(3)
+                c.recv(1)
+            except OSError:
+                pass
             c.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
             c.close()
     threading.Thread(target=lauf, daemon=True).start()
@@ -132,6 +151,54 @@ def lauf(basis, env_inhalt="export FORTURA_FTP_USER=testuser\nexport FORTURA_FTP
     pruefe("Passwort nie in Ausgabe/Grund", PW not in sicht, repr(sicht[:120]))
     pruefe("Sitzungs-ID nie in Ausgabe/Grund", SID not in sicht, repr(sicht[:120]))
     return r.returncode, g, zeilen, r
+
+
+def sonder_passwort():
+    """Fall 10 (08.12.2026, Prüfer F7)."""
+    pw_teile = ["Ab", "!c", "$d", " 'e", '"f', "\\g", "#h", "&i", ";j", "`k", "%l", "ä", "ö", "€", " \n", "x\ry"]
+    pw = "".join(pw_teile)
+    konto = "5" + "4" + "0001"
+    tmp = tempfile.mkdtemp(prefix="fortura_test_sonder_")
+    echtes_curl = subprocess.run(["bash", "-c", "command -v curl"], capture_output=True, text=True).stdout.strip()
+    shim = os.path.join(tmp, "bin")
+    os.makedirs(shim)
+    argv_log = os.path.join(tmp, "argv.log")
+    with open(os.path.join(shim, "curl"), "w") as f:
+        f.write('#!/bin/bash\n'
+                'for a in "$@"; do printf \'%s\\x1f\' "$a" >> "$FORTURA_ARGV_LOG"; done; printf \'\\x1e\\n\' >> "$FORTURA_ARGV_LOG"\n'
+                f'exec {shlex.quote(echtes_curl)} "$@"\n')
+    os.chmod(os.path.join(shim, "curl"), 0o755)
+    srv, port = server_starten()
+    Attrappe.modus = "ok"
+    Attrappe.erwartet = (konto, pw)
+    Attrappe.gesehen = []
+    try:
+        envd = os.path.join(tmp, "env.sh")
+        with open(envd, "w") as f:
+            f.write(f"export FORTURA_FTP_USER={shlex.quote(konto)}\nexport FORTURA_FTP_PW={shlex.quote(pw)}\n")
+        env = {k: v for k, v in os.environ.items() if "proxy" not in k.lower()}
+        env.update({"FORTURA_ENV": envd, "FORTURA_BASIS": f"http://127.0.0.1:{port}", "FORTURA_GRUND": os.path.join(tmp, "grund.txt"),
+                    "FORTURA_STRUKTUR": os.path.join(tmp, "struktur.xlsx"), "NO_PROXY": "*", "no_proxy": "*",
+                    "PATH": shim + os.pathsep + env.get("PATH", "/usr/bin:/bin"), "FORTURA_ARGV_LOG": argv_log})
+        out = os.path.join(tmp, "feed.csv")
+        r = subprocess.run(["bash", SKRIPT, out], env=env, capture_output=True, text=True, timeout=150)
+        pruefe("10 Rundreise mit Sonderzeichen-Passwort: Server bekommt Konto und Passwort BUCHSTABENGENAU (Exit 0)", r.returncode == 0 and Attrappe.gesehen[:1] == [(konto, pw)],
+               f"rc={r.returncode} gesehen={[(a, (p or '')[:3] + '…') for a, p in Attrappe.gesehen]} {r.stderr[:120]!r}")
+        log = open(argv_log, encoding="utf-8", errors="replace").read() if os.path.exists(argv_log) else ""
+        aufrufe = [a for a in log.split("\x1e\n") if a]
+        pruefe("10 curl wurde aufgerufen (die Attrappe im PATH hat zugehört: Erreichbarkeit, Login, Downloads, Logout)", len(aufrufe) >= 4, f"{len(aufrufe)} Aufrufe")
+        pruefe("10 das Passwort steht in KEINER Argumentliste (weder ganz noch in Teilen)", pw not in log and "!c" not in log and "Ab" + "!c" not in log and "$d" not in log and "`k" not in log,
+               "Passwort in der Kommandozeile")
+        pruefe("10 auch das Konto steht in keiner Argumentliste", konto not in log)
+        pruefe("10 der Login läuft über `-K -` (Konfiguration von der Standardeingabe)", any("-K\x1f-\x1f" in a for a in aufrufe), aufrufe[:3])
+        pruefe("10 weder Passwort noch Sitzungs-ID in Ausgabe/Grund", pw not in (r.stdout + r.stderr) and SID not in (r.stdout + r.stderr))
+        Attrappe.erwartet = (konto, pw + "x")           # Gegenprobe: ein anderes Passwort wird vom Server abgelehnt → das Skript meldet «abgelehnt», Exit 1
+        r2 = subprocess.run(["bash", SKRIPT, out], env=env, capture_output=True, text=True, timeout=150)
+        g2 = open(os.path.join(tmp, "grund.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(tmp, "grund.txt")) else ""
+        pruefe("10 Gegenprobe: falsches Passwort → Exit 1, Grund «abgelehnt (Code 400 …)»", r2.returncode == 1 and "abgelehnt" in g2 and "Code 400" in g2, f"rc={r2.returncode} {g2!r}")
+    finally:
+        Attrappe.erwartet = None
+        srv.shutdown()
 
 
 def main():
@@ -194,6 +261,9 @@ def main():
         pruefe("9 Erfolg: Meldung «Fortura-Feed geladen»", "Fortura-Feed geladen" in r.stdout, repr(r.stdout[:80]))
     finally:
         srv.shutdown()
+
+    # 10) Passwort nie in der Kommandozeile (F7) + Rundreise mit Sonderzeichen
+    sonder_passwort()
 
     print(f"{N[0]} Prüfungen, {len(FEHLER)} Fehler")
     if FEHLER:

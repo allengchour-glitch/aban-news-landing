@@ -32,11 +32,18 @@ Ledger «xml-unterwegs» wird VOR dem Upload geschrieben (ein Absturz/Timeout na
 schon abgeholt hat, eine zweite Bestellung ausgelöst); (3) Feed-Plausibilität (≥ FEED_MIN_ZEILEN Zeilen, ≤ FEED_MAX_ALTER_H alt) und KEIN Rückfall
 auf den Tages-Feed, wenn der frische Feed lesbar ist, aber die Spalte fehlt; (4) Abruf-Timeout unter dem Aufrufer-Timeout (120 s) mit Prozessgruppen-Kill;
 (5) die Verfolgung endet nur mit Erstattungsbeleg; (6) die 24-h-Warnung zählt Werktage (Fortura arbeitet Mo–Fr).
+
+HÄRTUNG 08.12.2026 (Betriebs-Prüfer, dropship/automation-verbessern-0812/FORTURA-PRUEFUNG-0812.md → Bau: FORTURA-BAU-0812.md): (F1) Handy-Meldungen über betreiber_push (einmal je Schlüssel):
+«bereit»/«xml-unterwegs» länger als 45 min, Ware nicht lagernd, Zugang weg/abgelehnt, kein Lieferschein (24 Werktags-h; ab 15.12. 12 Werktags-h, spätestens 23.12. 10 Uhr Ortszeit), Land LI —
+dazu der Totmann-Wächter fortura_totmann_wache.py (Lauf-Stempel STEMPEL); (F4) Zeitgrenzen an einer Stelle (fortura_xml.ZEIT_*, Aufrufer `timeout 240`), Upload-Fehlerbild als Zustandsmaschine
+(nachweislich nichts angekommen → zurück auf «bereit»; unklar → «xml-unterwegs vN», eine einzige belegte Wiederholung); (F5) Sendung auch ohne Trackingnummer; (F6) auf dem Hetzner-Server ruht
+die Engine; (F8) Land LI wird gehalten, nicht darstellbare Zeichen blockieren. Passwort nie in argv (F7): fortura_xml.anmelden() und fortura_fetch_feed.sh.
 """
-import json, os, sys, time, datetime as dt
+import json, os, re, socket, sys, time, datetime as dt
 HIER = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 from kaufwille_zeile import gql
+import fortura_xml as _fxm      # Zeitgrenzen und Fristen stehen dort an EINER Stelle (ZEIT_*, LIEFERSCHEIN_*)
 
 LEDGER = os.path.join(REPO, 'dropship', '_fortura_bestellungen.tsv')
 PAKETE = '/tmp/fortura_bestellungen'
@@ -44,7 +51,8 @@ SPERRE = os.environ.get('FORTURA_SPERRE', '/tmp/fortura_engine.lock')
 FEED_MIN_ZEILEN = 15000        # echter Feed: 20'228 Zeilen (20.10.2026); ein abgeschnittener/leerer Feed ist kein Bestandsbeweis
 FEED_MAX_ALTER_H = 30          # der Tages-Feed kommt täglich; älter als 30 h = Abruf ist ausgefallen → Bestand unbekannt
 FEED_FRISCH = '/tmp/fortura_feed_bestellung.csv'
-FEED_ABRUF_TIMEOUT = 80        # Sekunden; MUSS unter dem Aufrufer-Timeout liegen (engine_keepalive.sh: timeout 120)
+FEED_ABRUF_TIMEOUT = _fxm.ZEIT_FEED   # Sekunden (30; gesund 17 s); MUSS weit unter dem Aufrufer-Timeout liegen (engine_keepalive.sh: timeout 240 = fortura_xml.ZEIT_ENGINE). Länger → Rückfall auf den plausiblen Tages-Feed
+STEMPEL = os.environ.get('FORTURA_STEMPEL', '/tmp/fortura_engine_lauf.json')    # Lauf-Stempel (600) für den Totmann-Wächter: gestartet / beendet / rc / zugang / offen
 HALT_STATI = ('ON_HOLD', 'REQUEST_DECLINED', 'RESTOCKED', 'FULFILLED')   # Fulfillment-Status, bei dem NICHT bestellt wird (Betreiber hält die Ware zurück / schon erledigt)
 # Reihenfolge der Zustände: bei doppelten Ledger-Zeilen (git-merge --union zweier Rechner) gewinnt der WEITERE Zustand, nie «bereit» über «xml-hochgeladen»
 RANG = {'bereit': 0, 'nicht-lagernd': 1, 'xml-unterwegs': 2, 'xml-hochgeladen': 3, 'bestellt': 3, 'versandt': 4, 'teilgeliefert': 5, 'abweichend': 5,
@@ -59,7 +67,8 @@ def _sperre_holen():
     der zweite lud dieselbe Bestellung noch einmal hoch, sobald Fortura die erste Datei abgeholt hatte (Ordner leer, `overwrite=false` greift nur bei vorhandener Datei) = zweite Lieferantenbestellung.
     flock fällt mit dem Prozess weg (auch bei Kill/Timeout, `engine_keepalive.sh: timeout 120`). Rückgabe: offene Datei (festhalten!), None = anderer Lauf aktiv,
     'ohne' = Sperre nicht möglich (z. B. /tmp nicht beschreibbar): dann weiterlaufen, Bestellungen dürfen nicht an der Sperre scheitern.
-    GRENZE: gilt je Rechner. Zwei Rechner mit eigenem Ledger schützt dies nicht; dort bleibt der frisch gelesene Ordner und das Ledger (siehe eine())."""
+    GRENZE: gilt je Rechner. Zwei Rechner mit eigenem Ledger schützt dies nicht; dort bleibt der frisch gelesene Ordner und das Ledger (siehe eine()).
+    08.12.2026: auf dem Hetzner-Server (Hostname ubuntu-4gb-*) beendet sich die Engine VOR dieser Sperre (ist_hetzner_server, FORTURA_AUCH_SERVER=1 hebt es auf), bis ein gemeinsamer Shopify-Marker existiert."""
     try:
         import fcntl
         f = open(SPERRE, 'a')
@@ -115,9 +124,12 @@ def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False):
     """06.10.2026: DPD-Tracking aus dem Fortura-Lieferschein als Sendung in Shopify — NUR die Fortura-Positionen
     (gemischte Bestellungen: CJ-Teil bleibt offen für den CJ-Automaten), Menge = geliefert laut DELVRY.
     geliefert: {artnr: menge}. Rückgabe (ok, text).
-    25.11.2026 (#1031): Lieferschein OHNE Tracking → nur_pruefen=True schreibt nichts. Ist keine Fortura-Position mehr offen (Sendung
-    schon von Hand eingetragen), ist das erledigt (ok) — vorher stand «Shopify-Sendung NICHT eingetragen» jede Stunde, drei Wochen lang,
-    obwohl #1031 längst FULFILLED war. Ist noch etwas offen, bleibt es eine Warnung."""
+    08.12.2026 (Prüfer F5): Der ECHTE Lieferschein von Fortura hat eine leere Trackingliste (`<TRACKING_NO></TRACKING_NO>`). Bisher legte die Engine dann KEINE Sendung an
+    (nur_pruefen) — die Kundin bekam keine Versandmail. Jetzt wird die Sendung auch OHNE Nummer angelegt (fulfillmentCreate, notifyCustomer wie im Pfad mit Nummer,
+    nur ohne trackingInfo), sobald die gelieferten Mengen es tragen. Idempotent: ist keine Fortura-Position mehr offen (Sendung von Hand oder von einem früheren Lauf
+    eingetragen), ist das erledigt (ok) — es wird nie ein zweites Mal angelegt; ist nichts geliefert (alle Mengen 0), wird keine Sendung angelegt (nicht ok).
+    nur_pruefen=True schreibt nichts (nur noch für Trockenläufe; die Engine selbst übergibt es nicht mehr).
+    Vorgeschichte 25.11.2026 (#1031): Lieferschein ohne Tracking + Sendung schon von Hand eingetragen = erledigt statt Dauerwarnung — diese Regel («keine offene Position → ok») bleibt."""
     q = ('query($q:String!){orders(first:1,query:$q){nodes{id name fulfillmentOrders(first:10){nodes{id status '
          'lineItems(first:50){nodes{id remainingQuantity lineItem{sku}}}}}}}}')
     o = (gql(q, {'q': f'name:#{nr}'})['orders']['nodes'] or [None])[0]
@@ -142,14 +154,20 @@ def sendung_eintragen(nr, tracking, geliefert, nur_pruefen=False):
     if nur_pruefen:
         return (False, 'Lieferschein ohne Tracking — Fortura-Position in Shopify noch offen') if gruppen else (True, 'bereits eingetragen (Lieferschein ohne Tracking)')
     if not gruppen:
+        if not tracking:
+            if not any(int(v) > 0 for v in geliefert.values()):
+                return False, 'Lieferschein ohne gelieferte Menge (alle Mengen 0)'
+            return True, 'bereits eingetragen (Lieferschein ohne Tracking)'
         return False, 'keine offene Fortura-Position'
     m = ('mutation($f:FulfillmentInput!){fulfillmentCreate(fulfillment:$f){fulfillment{status trackingInfo{number company}} '
          'userErrors{message}}}')
-    r = gql(m, {'f': {'lineItemsByFulfillmentOrder': gruppen, 'notifyCustomer': NOTIFY,
-                      'trackingInfo': {'company': 'DPD', 'numbers': tracking}}})['fulfillmentCreate']
+    sendung = {'lineItemsByFulfillmentOrder': gruppen, 'notifyCustomer': NOTIFY}
+    if tracking:
+        sendung['trackingInfo'] = {'company': 'DPD', 'numbers': tracking}
+    r = gql(m, {'f': sendung})['fulfillmentCreate']
     if r['userErrors']:
         return False, r['userErrors'][0]['message'][:120]
-    return True, f"Sendung {r['fulfillment']['status']} · DPD {','.join(tracking)}"
+    return True, f"Sendung {r['fulfillment']['status']}" + (f" · DPD {','.join(tracking)}" if tracking else ' · ohne Trackingnummer')
 
 
 def _fx():
@@ -198,20 +216,140 @@ def frischer_feed():
         return None
 
 
+OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
+ABSICHT = ('haelt-shopify', 'li')       # Gründe, aus denen eine «bereit»-Bestellung ABSICHTLICH nicht gesendet wird (storniert/zurückgehalten; LI hat seinen eigenen Push): kein «hängt»-Alarm
+PUSH = None                             # Test-Haken: Ersatz für betreiber_push.senden(schluessel, titel, text, prio=, tags=)
+LETZTER_LAUF = {}                       # was stufe2() dem Lauf-Stempel in main() mitgibt (zugang: ok|weg|abgelehnt|gesperrt|unklar|netz)
+
+
+def _push(schluessel, titel, text, prio='high', tags='package'):
+    """Handy-Meldung an den Betreiber, EINMAL je Schlüssel (betreiber_push führt das Ledger dropship/_betreiber_push.txt). Höchstens zwei Zeilen. Jeder Fehler
+    hier hält die Engine nie auf (Rückgabe False)."""
+    text = '\n'.join(z[:120] for z in str(text).split('\n')[:2])
+    try:
+        f = PUSH
+        if f is None:
+            from betreiber_push import senden as f
+        return bool(f(schluessel, titel, text, prio=prio, tags=tags))
+    except Exception as e:
+        print(f'   (Push {schluessel} gescheitert: {e.__class__.__name__})', flush=True)
+        return False
+
+
+def _t1(t):
+    """Zeitpunkt aus Ledger-Spalte 2 («2026-12-08T10:15Z») oder None."""
+    try:
+        return dt.datetime.fromisoformat(str(t[1]).replace('Z', '+00:00'))
+    except (ValueError, IndexError, TypeError):
+        return None
+
+
+def _unterwegs(t4):
+    """Ledger-Spalte 5 eines «xml-unterwegs»: «ORDERS_LX1234.xml · v2 · angekommen» → (Dateiname, Versuche, Synology-hat-bestätigt).
+    Alt-Zeilen (nur der Dateiname) zählen als EIN Versuch mit unbekanntem Ausgang."""
+    teile = [x.strip() for x in str(t4 or '').split(' · ')]
+    v = 1
+    for x in teile[1:]:
+        m = re.fullmatch(r'v(\d+)', x)
+        if m:
+            v = int(m.group(1))
+    return teile[0], v, 'angekommen' in teile[1:]
+
+
+def _unterwegs_text(name, versuch, angekommen=False):
+    return f'{name} · v{versuch}' + (' · angekommen' if angekommen else '')
+
+
+def _aelteste_offene(led):
+    """(nr, Anzahl) der ältesten offenen Fortura-Bestellung (nach Ledger-Zeit) oder (None, 0)."""
+    offene = sorted((str(t[1]), nr) for nr, t in led.items() if t[3] in OFFEN_STATI)
+    return (offene[0][1], len(offene)) if offene else (None, 0)
+
+
+URSACHEN = {'paket-fehlt': 'Bestellpaket fehlt', 'haelt-paket': 'Bestellung seit dem Paket geändert/unvollständig', 'bestand-unbekannt': 'Bestand nicht prüfbar',
+            'xml-fehler': 'XML unvollständig oder Zeichen nicht darstellbar', 'nicht-gesendet': 'Upload scheitert', 'unklar': 'Upload ohne lesbare Antwort',
+            'nicht-zurueckgelesen': 'Datei nicht zurücklesbar', 'fehler': 'Verarbeitungsfehler', 'ledger-fremd': 'anderer Lauf aktiv'}
+
+
+def meldungen_pruefen(led, gruende, zugang, jetzt=None, server_lesbar=True):
+    """Handy-Meldungen dieses Laufs (08.12.2026, Prüfer F1/R1). Schlüssel fest je Ereignis und Bestellung → jede Meldung höchstens einmal (nie Dauerfeuer):
+      fortura-zugang-<weg|abgelehnt|gesperrt>-<Datum>-LX<älteste offene>   Zugang weg/abgelehnt, solange mindestens eine Bestellung offen ist (je Tag einmal)
+      fortura-LX<nr>-haengt-bereit | -haengt-xml-unterwegs                «bereit»/«xml-unterwegs» länger als PUSH_HAENGT_MIN (Standard 45 min), nicht absichtlich gehalten
+      fortura-LX<nr>-kein-lieferschein                                     Frist überschritten (24 Werktags-h; ab 15.12. 12 Werktags-h, spätestens 23.12. 10 Uhr)
+    «nicht-lagernd» und «LI» meldet eine() sofort beim Übergang (fortura-LX<nr>-nicht-lagernd / -land-LI). Rechnet nur mit Ledger, Zeit und den Gründen dieses Laufs:
+    braucht den Fortura-Server NICHT (er kann ja gerade das Problem sein). Text je Meldung höchstens zwei Zeilen: was los ist + «die Sitzung kümmert sich»."""
+    import fortura_xml as fx
+    jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
+    heute = jetzt.strftime('%Y-%m-%d')
+    art = (zugang or {}).get('art')
+    aelteste, anzahl = _aelteste_offene(led)
+    if art in ('weg', 'abgelehnt', 'gesperrt') and aelteste:
+        satz = {'weg': 'Fortura-Zugang fehlt (Zugangsdatei weg)', 'abgelehnt': 'Fortura lehnt das Passwort ab',
+                'gesperrt': 'Fortura sperrt unsere IP (Auto-Block)'}[art]
+        todo = 'Die Sitzung wartet und meldet sich nicht erneut an.' if art == 'gesperrt' else 'Die Sitzung stellt ihn aus der Zugangsmail wieder her.'
+        _push(f'fortura-zugang-{art}-{heute}-LX{aelteste}', 'Fortura: Zugang', f'{satz} — {anzahl} Bestellung(en) offen, älteste #{aelteste}.\n{todo}')
+    for nr, t in sorted(led.items()):
+        t0 = _t1(t)
+        if t[3] in ('bereit', 'xml-unterwegs') and t0 is not None and gruende.get(nr) not in ABSICHT:
+            minuten = (jetzt - t0).total_seconds() / 60
+            if minuten >= fx.PUSH_HAENGT_MIN:
+                if t[3] == 'bereit':
+                    ursache = URSACHEN.get(gruende.get(nr)) or ('Fortura nicht erreichbar oder Zugang' if art not in (None, 'ok') else 'Ursache siehe Aufseher-Zeile')
+                    text = f'#{nr} wartet seit {minuten:.0f} Min. auf den Versand an Fortura ({ursache}).\nDie Sitzung kümmert sich.'
+                else:
+                    text = f'#{nr}: Bestelldatei vor {minuten:.0f} Min. gesendet, Eingang bei Fortura unklar.\nNichts doppelt bestellen — die Sitzung prüft es.'
+                _push(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)
+        if t[3] == 'xml-hochgeladen' and t0 is not None:
+            ueber, frist = fx.lieferschein_ueberfaellig(t0, jetzt)
+            if ueber:
+                std = fx.werktag_stunden(t0, jetzt)
+                zusatz = '' if server_lesbar else ' (Fortura-Server nicht lesbar)'
+                _push(f'fortura-LX{nr}-kein-lieferschein', f'Fortura #{nr}: kein Lieferschein',
+                      f'#{nr}: seit {std:.0f} Werktags-Std. kein Lieferschein{zusatz} — {frist}.\nDie Sitzung bereitet die Nachfrage bei Fortura vor, du sendest sie.')
+
+
 def stufe2(led, zeilen, offen, gehalten=None):
     """XML-Upload für «bereit», DESADV-Rücklauf für «xml-hochgeladen». Ersetzt die Stufe-1-Zeilen der betroffenen Bestellungen.
     offen = {nr: {norm_artnr: menge}} der Bestellungen, die JETZT in Shopify bezahlt+offen sind und Fortura-Positionen offen haben (aus main()).
     gehalten = {nr: Grund} für Bestellungen, die zwar in der Liste stehen, aber nicht bestellt werden dürfen (storniert/geschlossen/ON_HOLD …).
-    `offen` ist ein Pflicht-Parameter (kein Default): wer das Tor vergisst, bekommt einen TypeError statt eines stillen Uploads."""
-    import fortura_xml as fx, re
+    `offen` ist ein Pflicht-Parameter (kein Default): wer das Tor vergisst, bekommt einen TypeError statt eines stillen Uploads.
+    08.12.2026: danach (auch bei Ausnahme und bei gescheitertem Login) die Handy-Meldungen dieses Laufs (meldungen_pruefen)."""
     gehalten = gehalten or {}
+    gruende, zugang = {}, {}
+    LETZTER_LAUF.clear()
+    for nr_, t_ in led.items():                    # absichtliche Halte kennen wir auch ohne Fortura-Server (Storno/ON_HOLD/nicht mehr bezahlt): kein «hängt»-Alarm dafür
+        if t_[3] == 'bereit' and ((nr_ in gehalten and not gehalten[nr_].startswith('PAKET:')) or offen.get(nr_) is None):
+            gruende[nr_] = 'haelt-shopify'
+    try:
+        return _stufe2(led, zeilen, offen, gehalten, gruende, zugang)
+    finally:
+        LETZTER_LAUF['zugang'] = zugang.get('art', 'nicht-geprueft')
+        try:
+            meldungen_pruefen(led, gruende, zugang, server_lesbar=zugang.get('art') == 'ok')
+        except Exception as e:                      # eine Meldung darf den Lauf nie kippen
+            print(f'   (Handy-Meldungen gescheitert: {e.__class__.__name__}: {str(e)[:80]})', flush=True)
+
+
+def _zugang_zeile(art, e):
+    t = str(e)
+    if art == 'weg':                      # 08.12.2026: fehlende/unvollständige Zugangsdatei ist NICHT «Server nicht erreichbar»; der Weg zurück steht ungekürzt im Text
+        return f'⚠️ FORTURA-XML: {t} — Stufe-1-Zeilen gelten'
+    if art in ('abgelehnt', 'gesperrt'):
+        was = 'sperrt unsere IP (Auto-Block, nicht erneut anmelden)' if art == 'gesperrt' else 'lehnt den Zugang ab'
+        return (f'⚠️ FORTURA-XML: Fortura {was} ({t[:80]}) — Wiederherstellung: dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md — Stufe-1-Zeilen gelten')
+    if art == 'unklar':
+        return f'⚠️ FORTURA-XML: Anmeldung bei Fortura unklar ({t[:90]}) — Stufe-1-Zeilen gelten'
+    return f'⚠️ FORTURA-XML: Server nicht erreichbar ({t[:90]}) — Stufe-1-Zeilen gelten'
+
+
+def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
+    import fortura_xml as fx
     try:
         sid = fx.anmelden()
+        zugang['art'] = 'ok'
     except Exception as e:
-        t = str(e)
-        if t.startswith('FORTURA-ZUGANG'):    # 08.12.2026: fehlende/unvollständige Zugangsdatei ist NICHT «Server nicht erreichbar»; der Weg zurück steht ungekürzt im Text
-            return zeilen + [f'⚠️ FORTURA-XML: {t} — Stufe-1-Zeilen gelten']
-        return zeilen + [f'⚠️ FORTURA-XML: Server nicht erreichbar ({t[:90]}) — Stufe-1-Zeilen gelten']
+        zugang['art'] = fx.login_art(e)
+        return zeilen + [_zugang_zeile(zugang['art'], e)]
     neu = {}
     frisch = []                                   # 20.10.2026: frischer Feed höchstens EINMAL je Lauf holen (erst bei der ersten «bereit»-Bestellung)
     verbraucht = {}                               # norm_artnr → in DIESEM Lauf schon zugesagte Menge (Feed-Bestand sinkt mit jedem Upload)
@@ -223,11 +361,17 @@ def stufe2(led, zeilen, offen, gehalten=None):
         return (f'⚠️ FORTURA: #{nr} Upload unklar ({grund}) — Status «xml-unterwegs»: NICHT im Portal bestellen, bei Fortura/Webtransfer nachsehen; '
                 f'`--erneut {nr}` sendet neu, `--bestellt {nr}` quittiert eine Handbestellung')
 
-    def eine(nr, t, vorhanden):
-        """Eine «bereit»-Bestellung → Warn-/Statuszeile oder None. Wirft nie über die Bestellung hinaus (der Aufrufer fängt und meldet mit Nummer)."""
+    class _Halt(Exception):
+        """Die Bestellung darf jetzt nicht gesendet werden: code (für die Meldungen), kurz (Kurztext), zeile (Zeile für «bereit»)."""
+        def __init__(self, code, kurz, zeile):
+            super().__init__(kurz)
+            self.code, self.kurz, self.zeile = code, kurz, zeile
+
+    def tor(nr, t):
+        """Paket laden + Upload-Tor (Härtung 1, 20.10.2026) → (Paket, {norm: menge}, {norm: Original}) oder _Halt."""
         p = os.path.join(PAKETE, f'{nr}.json')
         if not os.path.exists(p):
-            return f'⚠️ FORTURA: #{nr} Paket fehlt in {PAKETE} (Neustart?) — im Portal bestellen: {t[2]}'
+            raise _Halt('paket-fehlt', 'Paket fehlt', f'⚠️ FORTURA: #{nr} Paket fehlt in {PAKETE} (Neustart?) — im Portal bestellen: {t[2]}')
         try:
             pk = json.load(open(p, encoding='utf-8'))
             pk['positionen'][0]['artnr']
@@ -236,110 +380,195 @@ def stufe2(led, zeilen, offen, gehalten=None):
                 os.remove(p)                      # abgeschnitten/leer (Kill im Schreiben): löschen — main() baut es aus Shopify neu
             except OSError:
                 pass
-            return f'⚠️ FORTURA: #{nr} Paket unlesbar ({e.__class__.__name__}) und gelöscht — der nächste Lauf baut es aus Shopify neu; {t[2]}'
+            raise _Halt('paket-fehlt', f'Paket unlesbar ({e.__class__.__name__})',
+                        f'⚠️ FORTURA: #{nr} Paket unlesbar ({e.__class__.__name__}) und gelöscht — der nächste Lauf baut es aus Shopify neu; {t[2]}')
         # 20.10.2026 (Härtung 1) UPLOAD-TOR: nur für Bestellungen, die JETZT bezahlt+offen sind und deren Fortura-Positionen dem Paket gleichen.
         # Storniert/erstattet/zurückgehalten (ON_HOLD)/von Hand erfüllt/teilerstattet/Menge geändert → NICHT senden (Fortura würde Ware ausliefern,
         # die wir erstattet haben bzw. die der Betreiber zurückhält).
         if nr in gehalten and gehalten[nr].startswith('PAKET:'):
-            return f'⚠️ FORTURA: #{nr} XML NICHT gesendet — {gehalten[nr][6:]}; {t[2]}'
+            raise _Halt('haelt-paket', gehalten[nr][6:], f'⚠️ FORTURA: #{nr} XML NICHT gesendet — {gehalten[nr][6:]}; {t[2]}')
         if nr in gehalten:
-            return (f'⚠️ FORTURA: #{nr} XML NICHT gesendet — Shopify-Status {gehalten[nr]} (storniert/geschlossen/zurückgehalten/erledigt) — freigeben '
-                    f'oder von Hand bestellen (`--bestellt {nr}`). {t[2]}')
+            raise _Halt('haelt-shopify', f'Shopify-Status {gehalten[nr]}',
+                        f'⚠️ FORTURA: #{nr} XML NICHT gesendet — Shopify-Status {gehalten[nr]} (storniert/geschlossen/zurückgehalten/erledigt) — freigeben '
+                        f'oder von Hand bestellen (`--bestellt {nr}`). {t[2]}')
         jetzt_pos = offen.get(nr)
         if jetzt_pos is None:
-            return (f'⚠️ FORTURA: #{nr} XML NICHT gesendet — in Shopify nicht (mehr) bezahlt/offen mit Fortura-Position (storniert, erstattet, '
-                    f'erfüllt?) — prüfen; von Hand bestellt: `--bestellt {nr}`. {t[2]}')
+            raise _Halt('haelt-shopify', 'in Shopify nicht (mehr) bezahlt/offen',
+                        f'⚠️ FORTURA: #{nr} XML NICHT gesendet — in Shopify nicht (mehr) bezahlt/offen mit Fortura-Position (storniert, erstattet, '
+                        f'erfüllt?) — prüfen; von Hand bestellt: `--bestellt {nr}`. {t[2]}')
         paket_pos, roh = {}, {}
         for q in pk['positionen']:
             k = fx.norm_artnr(q['artnr']); paket_pos[k] = paket_pos.get(k, 0) + int(q['menge']); roh.setdefault(k, q['artnr'])
         if paket_pos != jetzt_pos:
-            return (f'⚠️ FORTURA: #{nr} XML NICHT gesendet — Bestellung seit dem Paket geändert (Paket {paket_pos} ≠ Shopify {jetzt_pos}); '
-                    f'Paket {PAKETE}/{nr}.json löschen baut es aus Shopify neu, danach läuft es von selbst')
+            raise _Halt('haelt-paket', 'seit dem Paket geändert',
+                        f'⚠️ FORTURA: #{nr} XML NICHT gesendet — Bestellung seit dem Paket geändert (Paket {paket_pos} ≠ Shopify {jetzt_pos}); '
+                        f'Paket {PAKETE}/{nr}.json löschen baut es aus Shopify neu, danach läuft es von selbst')
+        return pk, paket_pos, roh
+
+    def hochladen_schritt(nr, t, name, x, versuch):
+        """Der eigentliche Upload, mit allen Übergängen (Zustandsmaschine, 08.12.2026 Prüfer F4). Rückgabe None = Datei liegt bei Fortura (Aufrufer setzt «xml-hochgeladen»),
+        sonst die Zeile des Laufs. Vorher steht «xml-unterwegs vN» schon auf der Platte (AT-MOST-ONCE, 20.10.2026):
+          nachweislich nichts angekommen (curl 5/6/7/35 oder lesbarer Synology-Fehler wie 119 «SID nicht gefunden»), erster Versuch → zurück auf «bereit» (Uhr wie vorher):
+              der nächste Lauf versucht es von selbst noch einmal;
+          unklar (Zeitüberschreitung, Abbruch, unlesbare Antwort NACH dem Senden) → bleibt «xml-unterwegs»: der nächste Lauf prüft den Ordner und wiederholt höchstens EINMAL, nur
+              wenn die Datei fehlt UND der Ordner seit vor dem Versuch unverändert ist (wiederholen());
+          Synology bestätigt (success) → Marke «angekommen», dann Zurücklesen."""
+        t1_alt = t[1]
+        t[3] = 'xml-unterwegs'; t[4] = _unterwegs_text(name, versuch); t[1] = jetzt_iso(); schreibe(led)
+        try:
+            fx.hochladen(sid, '/home/ORDERS', name, x)
+        except Exception as e:
+            if fx.upload_klasse(e) == 'nicht-gesendet' and versuch == 1:
+                t[3] = 'bereit'; t[4] = ''; t[1] = t1_alt; schreibe(led)
+                gruende[nr] = 'nicht-gesendet'
+                return f'⚠️ FORTURA: #{nr} Upload nicht gesendet ({str(e)[:70]}) — nächster Lauf versucht es erneut; {t[2]}'
+            gruende[nr] = 'unklar'                # unklar — oder die Wiederholung (v2) kam nicht an, der erste Versuch bleibt aber unklar
+            return unklar_zeile(nr, t, str(e)[:70])
+        t[4] = _unterwegs_text(name, versuch, angekommen=True); schreibe(led)       # der Server hat «success» gesagt: nie wieder blind senden
+        if name not in set(fx.liste(sid, '/home/ORDERS')):
+            gruende[nr] = 'nicht-zurueckgelesen'
+            return f'⚠️ FORTURA: #{nr} Upload nicht zurücklesbar ({name}) — Status «xml-unterwegs», nächster Lauf prüft den Ordner; {t[2]}'
+        return None
+
+    def eine(nr, t, vorhanden, wiederholung=False):
+        """Eine «bereit»-Bestellung (oder, mit wiederholung=True, ein unklarer «xml-unterwegs»-Upload ein zweites Mal) → Warn-/Statuszeile oder None.
+        Wirft nie über die Bestellung hinaus (der Aufrufer fängt und meldet mit Nummer)."""
+        try:
+            pk, paket_pos, roh = tor(nr, t)
+        except _Halt as h:
+            gruende[nr] = h.code
+            return unklar_zeile(nr, t, f'Wiederholung gestoppt: {h.kurz}') if wiederholung else h.zeile
         name = f'ORDERS_LX{nr}.xml'
-        # 20.10.2026 (#1027): hat Fortura die Ware JETZT im eigenen Lager («Lagerbestand Fortura», nicht Bazar/Total)? Nein → kein XML,
-        # Status «nicht-lagernd», Dauerzeile bis die Bestellung erstattet/geschlossen ist (der Betreiber entscheidet; die Engine erstattet nie).
         artnrs = [q['artnr'] for q in pk['positionen']]
-        bs, feed_grund, quelle = None, '', fx.FEED
-        if not frisch:
-            frisch.append(frischer_feed())
-        # 20.10.2026 (Härtung 3): EINE Quelle, kein Mischbetrieb — für Bestand UND Verpackungseinheit (VE). Frischer Feed lesbar → nur er (fehlt die Spalte,
-        # ist das ein Formatwechsel von heute, kein Grund, einen älteren Feed zu glauben). Sonst der Tages-Feed, aber nur plausibel (Zeilenzahl, Alter).
-        if frisch[0]:
-            quelle = frisch[0]; bs = fx.bestand_aus_feed(artnrs, quelle); feed_grund = 'frischer Feed ohne Spalte «Lagerbestand Fortura»'
-        elif os.path.exists(fx.FEED):
-            fok, fgrund = feed_pruefen(fx.FEED)
-            if fok:
-                bs = fx.bestand_aus_feed(artnrs, fx.FEED); feed_grund = 'Feed ohne Spalte «Lagerbestand Fortura»'
-            else:
-                feed_grund = f'Tages-Feed unbrauchbar: {fgrund}'
-        if bs is None and (frisch[0] or os.path.exists(fx.FEED)):
-            return f'⚠️ FORTURA: #{nr} XML NICHT gesendet (Bestand unbekannt: {feed_grund}) — im Portal prüfen: {t[2]}'
-        if bs is not None:
-            # Härtung (Prüfer): Bedarf je ArtNr SUMMIERT (zwei Positionen derselben Nummer) und abzüglich dessen, was dieser Lauf schon zugesagt hat
-            knapp = []
-            for k, m in paket_pos.items():
-                lager = bs.get(roh[k], 0) - verbraucht.get(k, 0)
-                if lager < m:
-                    knapp.append(f'{roh[k]} Fortura-Lager {lager} < {m}')
-            if knapp:
-                t[3] = 'nicht-lagernd'; t[4] = '; '.join(knapp)
-                return _nicht_lagernd_zeile(nr, t)
-        ve = fx.ve_aus_feed(artnrs, quelle)                  # 13.10.: Bündel (VE>1) nie raten — aus derselben Quelle wie der Bestand
+        if not wiederholung:
+            # 08.12.2026 (Prüfer F8): Lieferung nach LI läuft nicht über Fortura-Tagesversand (das Format hat kein Länderfeld, keine Zusage) → gehalten und gemeldet,
+            # nie blind hochgeladen. Status bleibt «bereit»; die Zeile steht in jedem Lauf, der Push kommt sofort (einmal).
+            land = str(((pk.get('lieferadresse') or {}).get('countryCodeV2')) or 'CH').strip().upper()
+            if land == 'LI':
+                gruende[nr] = 'li'
+                _push(f'fortura-LX{nr}-land-LI', f'Fortura #{nr}: Lieferung nach LI',
+                      f'#{nr}: {fx.LI_TEXT}, Bestellung gehalten.\nDie Sitzung klärt es mit Fortura per Mail.')
+                return (f'⚠️ FORTURA: #{nr} GEHALTEN — {fx.LI_TEXT} (das Fortura-Format hat kein Länderfeld); KEIN Upload, Status «bereit» — '
+                        f'bei Fortura klären oder von Hand bestellen (`--bestellt {nr}`). {t[2]}')
+            # 20.10.2026 (#1027): hat Fortura die Ware JETZT im eigenen Lager («Lagerbestand Fortura», nicht Bazar/Total)? Nein → kein XML,
+            # Status «nicht-lagernd», Dauerzeile bis die Bestellung erstattet/geschlossen ist (der Betreiber entscheidet; die Engine erstattet nie).
+            bs, feed_grund, quelle = None, '', fx.FEED
+            if not frisch:
+                frisch.append(frischer_feed())
+            # 20.10.2026 (Härtung 3): EINE Quelle, kein Mischbetrieb — für Bestand UND Verpackungseinheit (VE). Frischer Feed lesbar → nur er (fehlt die Spalte,
+            # ist das ein Formatwechsel von heute, kein Grund, einen älteren Feed zu glauben). Sonst der Tages-Feed, aber nur plausibel (Zeilenzahl, Alter).
+            if frisch[0]:
+                quelle = frisch[0]; bs = fx.bestand_aus_feed(artnrs, quelle); feed_grund = 'frischer Feed ohne Spalte «Lagerbestand Fortura»'
+            elif os.path.exists(fx.FEED):
+                fok, fgrund = feed_pruefen(fx.FEED)
+                if fok:
+                    bs = fx.bestand_aus_feed(artnrs, fx.FEED); feed_grund = 'Feed ohne Spalte «Lagerbestand Fortura»'
+                else:
+                    feed_grund = f'Tages-Feed unbrauchbar: {fgrund}'
+            if bs is None and (frisch[0] or os.path.exists(fx.FEED)):
+                gruende[nr] = 'bestand-unbekannt'
+                return f'⚠️ FORTURA: #{nr} XML NICHT gesendet (Bestand unbekannt: {feed_grund}) — im Portal prüfen: {t[2]}'
+            if bs is not None:
+                # Härtung (Prüfer): Bedarf je ArtNr SUMMIERT (zwei Positionen derselben Nummer) und abzüglich dessen, was dieser Lauf schon zugesagt hat
+                knapp = []
+                for k, m in paket_pos.items():
+                    lager = bs.get(roh[k], 0) - verbraucht.get(k, 0)
+                    if lager < m:
+                        knapp.append(f'{roh[k]} Fortura-Lager {lager} < {m}')
+                if knapp:
+                    t[3] = 'nicht-lagernd'; t[4] = '; '.join(knapp)
+                    gruende[nr] = 'nicht-lagernd'
+                    _push(f'fortura-LX{nr}-nicht-lagernd', f'Fortura #{nr}: nicht lagernd',
+                          f'#{nr}: Ware bei Fortura nicht lagernd ({t[4][:60]}), die Bestellung kann nicht raus.\n'
+                          f'Erstattung oder Ersatz entscheidest du — die Sitzung bereitet beides vor.')
+                    return _nicht_lagernd_zeile(nr, t)
+            ve = fx.ve_aus_feed(artnrs, quelle)                  # 13.10.: Bündel (VE>1) nie raten — aus derselben Quelle wie der Bestand
+        else:
+            ve = None           # Wiederholung: Bestand und VE hat der erste Versuch geprüft — unsere eigene Bestellung kann den Fortura-Bestand inzwischen gesenkt haben
         # 13.10.2026 Nachtrag (N4): Feed fehlt (None) oder Artikel nicht im Feed → 've': None → bau_orders_xml lehnt ab (fail-closed)
         x, fehler = fx.bau_orders_xml(f'LX{nr}', pk.get('lieferadresse'), pk.get('email'),
-                                      [{'artnr': q['artnr'], 'ean': q.get('ean'), 'menge': int(q['menge']),
-                                        've': (ve or {}).get(q['artnr'])}
+                                      [dict({'artnr': q['artnr'], 'ean': q.get('ean'), 'menge': int(q['menge'])}, **({} if wiederholung else {'ve': (ve or {}).get(q['artnr'])}))
                                        for q in pk['positionen']],
                                       f'LuxeStyle Dropship #{nr} - neutraler Versand an Endkundin')
         if fehler:
+            gruende[nr] = 'xml-fehler'
+            if wiederholung:
+                return unklar_zeile(nr, t, f'Wiederholung gestoppt: {"; ".join(fehler)[:60]}')
             return f'⚠️ FORTURA: #{nr} XML NICHT gesendet ({"; ".join(fehler)[:120]}) — im Portal bestellen: {t[2]}'
         if name not in vorhanden:
             # 28.10.2026 (Zweitmeinung Codex): `vorhanden` und `led` stammen vom Laufanfang, der Feed-Abruf davor dauert bis 80 s. Ein anderer Lauf kann die Bestellung inzwischen
             # gesendet haben, und Fortura holt Dateien ab (Ordner dann leer): nur das Ledger weiss es. Darum JETZT Ledger und Ordner frisch lesen.
             aktuell = ledger().get(nr)
-            if aktuell is not None and aktuell[3] != 'bereit':
+            erwartet = 'xml-unterwegs' if wiederholung else 'bereit'
+            if aktuell is not None and aktuell[3] != erwartet:
                 t[:] = (aktuell + [''] * 5)[:5]          # den fremden Stand übernehmen: das abschliessende schreibe(led) in main() darf ihn nicht auf «bereit» zurückdrehen
+                gruende[nr] = 'ledger-fremd'
                 return (f'⚠️ FORTURA: #{nr} XML NICHT gesendet — das Ledger steht inzwischen auf «{aktuell[3]}» (anderer Lauf?), '
                         f'der nächste Lauf prüft es; {t[2]}')
             if name in set(fx.liste(sid, '/home/ORDERS')):
                 t[3] = 'xml-hochgeladen'; t[4] = name; schreibe(led)
                 return f'FORTURA: #{nr} {name} liegt bereits bei Fortura (frisch gelesen, nicht noch einmal gesendet) — wartet auf Lieferschein'
-            # 20.10.2026 (Härtung 2) AT-MOST-ONCE: erst als «xml-unterwegs» auf die Platte, DANN senden. Stirbt der Lauf dazwischen (Aufrufer-Timeout
-            # 120 s), bleibt «xml-unterwegs» stehen und wird nie automatisch wiederholt — Fortura kann die Datei schon abgeholt haben.
-            # Die Uhr der 24-h-Warnung startet mit dem Senden (nicht mit der Erstsichtung, die ein Halt tagelang vorher liegen kann).
-            t[3] = 'xml-unterwegs'; t[4] = name; t[1] = jetzt_iso(); schreibe(led)
-            try:
-                fx.hochladen(sid, '/home/ORDERS', name, x)
-            except Exception as e:
-                if re.match(r'curl (6|7):', str(e)):          # DNS/Verbindung gescheitert: nachweislich NICHTS gesendet → nächster Lauf darf es erneut versuchen
-                    t[3] = 'bereit'; t[4] = ''; schreibe(led)
-                    return f'⚠️ FORTURA: #{nr} Upload nicht gesendet ({str(e)[:70]}) — nächster Lauf versucht es erneut; {t[2]}'
-                return unklar_zeile(nr, t, str(e)[:70])
-            if name not in set(fx.liste(sid, '/home/ORDERS')):
-                return f'⚠️ FORTURA: #{nr} Upload nicht zurücklesbar ({name}) — Status «xml-unterwegs», nächster Lauf prüft den Ordner; {t[2]}'
+            z = hochladen_schritt(nr, t, name, x, (_unterwegs(t[4])[1] + 1) if wiederholung else 1)
+            if z is not None:
+                return z
         t[3] = 'xml-hochgeladen'; t[4] = name; schreibe(led)
         for k, m in paket_pos.items():
             verbraucht[k] = verbraucht.get(k, 0) + m
-        return f'FORTURA: #{nr} als {name} an Fortura übermittelt ({t[2]}) — wartet auf Lieferschein'
+        gruende[nr] = 'ok'
+        hinweis = fx.zeichen_hinweise(pk.get('lieferadresse'), pk.get('email'))
+        return (f'FORTURA: #{nr} als {name} an Fortura übermittelt ({t[2]}) — wartet auf Lieferschein'
+                + (f' · Satzzeichen normalisiert ({"; ".join(hinweis)[:80]})' if hinweis else ''))
+
+    def wiederholen(nr, t, name, versuch):
+        """Ein unklarer Upload («xml-unterwegs», Datei fehlt im Ordner) → höchstens EINMAL noch einmal senden. Doppelbestellung = doppelte Ware, darum nur mit Beleg, dass der
+        erste Versuch nichts bewirkt hat: (1) noch nicht zu oft versucht, (2) der Versuch ist höchstens UPLOAD_WIEDERHOLEN_FENSTER_MIN her, (3) der Ordner /home/ORDERS selbst
+        ist seit vor dem Versuch unverändert (kam die Datei an, hätte sich seine Änderungszeit bewegt; holte Fortura sie ab, ebenso) — fehlt dieser Beleg, entscheidet der Betreiber
+        (`--erneut`). Rückgabe: Zeile oder None (= keine Wiederholung → «Upload unklar»)."""
+        if versuch >= fx.UPLOAD_WIEDERHOLEN_MAX_VERSUCHE or os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN', '1') == '0':
+            return None
+        t0 = _t1(t)
+        jetzt_ = dt.datetime.now(dt.timezone.utc)
+        if t0 is None or not (0 <= (jetzt_ - t0).total_seconds() <= fx.UPLOAD_WIEDERHOLEN_FENSTER_MIN * 60):
+            return None
+        try:
+            geaendert = fx.ordner_geaendert(sid, '/home/ORDERS')
+        except Exception:
+            geaendert = None
+        if geaendert is None or geaendert >= t0.timestamp() - fx.ORDNER_MARGE_S:
+            return None
+        return eine(nr, t, set(), wiederholung=True)
 
     try:
         vorhanden = set(fx.liste(sid, '/home/ORDERS'))
-        # 20.10.2026 (Härtung 2): «xml-unterwegs» = Absturz/Timeout zwischen Senden und Quittung. Liegt die Datei im Ordner → bestätigt;
-        # sonst NIE automatisch neu senden (Fortura könnte sie schon abgeholt haben → Doppelbestellung), Betreiber entscheidet.
+        # 20.10.2026 (Härtung 2): «xml-unterwegs» = Absturz/Timeout/unklare Antwort zwischen Senden und Quittung. Liegt die Datei im Ordner → bestätigt;
+        # 08.12.2026 (F4): fehlt sie, wiederholt der Lauf höchstens einmal — aber nur mit Beleg (wiederholen()); sonst entscheidet der Betreiber.
         for nr, t in sorted(led.items()):
             if t[3] != 'xml-unterwegs':
                 continue
-            if t[4] in vorhanden:
-                t[3] = 'xml-hochgeladen'; schreibe(led)
-                neu[nr] = f'FORTURA: #{nr} als {t[4]} bei Fortura (Upload nachträglich bestätigt) — wartet auf Lieferschein'
+            name, versuch, angekommen = _unterwegs(t[4])
+            if name in vorhanden:
+                t[3] = 'xml-hochgeladen'; t[4] = name; schreibe(led)
+                neu[nr] = f'FORTURA: #{nr} als {name} bei Fortura (Upload nachträglich bestätigt) — wartet auf Lieferschein'
+            elif angekommen:
+                # Synology hat den Upload mit «success» bestätigt; dass die Datei jetzt fehlt, heisst: Fortura hat sie abgeholt (der Normalfall, nur schneller als unser Zurücklesen)
+                t[3] = 'xml-hochgeladen'; t[4] = name; schreibe(led)
+                neu[nr] = f'FORTURA: #{nr} {name} von Fortura bestätigt und bereits abgeholt — wartet auf Lieferschein'
             else:
-                neu[nr] = unklar_zeile(nr, t, f'{t[4]} nicht im Ordner, kein Lieferschein')
+                try:
+                    z = wiederholen(nr, t, name, versuch)
+                except Exception as e:
+                    gruende[nr] = 'fehler'
+                    z = unklar_zeile(nr, t, f'{e.__class__.__name__}: {str(e)[:60]}')
+                neu[nr] = z or unklar_zeile(nr, t, f'{name} nicht im Ordner, kein Lieferschein')
+                if z is None:
+                    gruende[nr] = 'unklar'
         for nr, t in sorted(led.items()):
             if t[3] != 'bereit':
                 continue
             try:
                 z = eine(nr, t, vorhanden)
             except Exception as e:                # eine kaputte Bestellung darf weder die übrigen noch die Lieferscheine blockieren
+                gruende[nr] = 'fehler'
                 z = (unklar_zeile(nr, t, f'{e.__class__.__name__}: {str(e)[:60]}') if t[3] == 'xml-unterwegs'
                      else f'⚠️ FORTURA: #{nr} Fehler in der Verarbeitung ({e.__class__.__name__}: {str(e)[:80]}) — die übrigen Bestellungen laufen weiter; {t[2]}')
             if z:
@@ -356,18 +585,21 @@ def stufe2(led, zeilen, offen, gehalten=None):
                     nr = d['order_no'].upper().lstrip('LX')
                     if nr in led and led[nr][3] == 'storniert-xml':
                         # Härtung (Prüfer): Storno/Erstattung kam NACH dem Upload — Fortura hat trotzdem versandt. Shopify bleibt unberührt.
-                        neu[nr] = (f"⚠️ FORTURA: #{nr} Fortura hat trotz Storno/Erstattung VERSANDT {d['datum']} · DPD {','.join(d['tracking'])} "
+                        neu[nr] = (f"⚠️ FORTURA: #{nr} Fortura hat trotz Storno/Erstattung VERSANDT {d['datum']} · DPD {','.join(d['tracking']) or 'ohne Trackingnummer'} "
                                    f"(Lieferschein {d['doc_no']}) — Sendung abfangen/Rücknahme klären; danach `--geklaert {nr}`")
                         continue
                     if nr in led and led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs', 'versandt'):
+                        trk = ','.join(d['tracking']) or 'ohne Trackingnummer'
                         if led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs'):
-                            led[nr][4] = f"{led[nr][4]} · Lieferschein {d['doc_no']} {d['datum']} · DPD {','.join(d['tracking'])}"
+                            led[nr][4] = f"{led[nr][4]} · Lieferschein {d['doc_no']} {d['datum']} · DPD {trk}"
                         # 13.10.2026 Nachtrag (N2/N3): Abgleich gegen UNSERE Bestellung (Ledger), Artikelnummer normalisiert, Mengen
                         # numerisch. Früher: Text «2» ≠ «2.000» → falscher Teillieferungs-Alarm, «2,000» → Absturz, Ersatzartikel mit
                         # anderer ARTICLE_NO → still «erfuellt», das bestellte Teil blieb in Shopify offen.
                         geliefert, teil, fremd = fx.abgleich(fx.positionen_aus_text(led[nr][2]), d['positionen'])
                         led[nr][3] = 'versandt'; schreibe(led)       # Härtung: Zustand VOR der Shopify-Sendung sichern (Kill danach darf nicht zur Dauer-Falschmeldung werden)
-                        ok, info = sendung_eintragen(nr, d['tracking'], geliefert) if d['tracking'] else sendung_eintragen(nr, [], geliefert, nur_pruefen=True)
+                        # 08.12.2026 (Prüfer F5): der echte Lieferschein hat eine LEERE Trackingliste — die Sendung wird trotzdem angelegt (Versandmail an die Kundin);
+                        # Idempotenz: der Ledger-Zustand «versandt» steht schon, und eine offene Position gibt es nach der Sendung nicht mehr (zweiter Lauf legt nichts an).
+                        ok, info = sendung_eintragen(nr, d['tracking'], geliefert)
                         if fremd and (ok or info == 'keine offene Fortura-Position'):
                             led[nr][3] = 'abweichend'
                         elif ok:
@@ -378,7 +610,7 @@ def stufe2(led, zeilen, offen, gehalten=None):
                             led[nr][4] = (f"{led[nr][4]}" + (f" · fehlt {', '.join(teil)}" if teil else '')
                                           + (f" · fremd {'; '.join(fremd)}" if fremd else ''))
                         schreibe(led)
-                        neu[nr] = (f"{'' if ok and not fremd else '⚠️ '}FORTURA: #{nr} versandt {d['datum']} · DPD {','.join(d['tracking'])} · "
+                        neu[nr] = (f"{'' if ok and not fremd else '⚠️ '}FORTURA: #{nr} versandt {d['datum']} · DPD {trk} · "
                                    f"{'Shopify: ' + info if ok else 'Shopify-Sendung NICHT eingetragen: ' + info}"
                                    + (f" · ⚠️ Teillieferung {', '.join(teil)}" if teil else '')
                                    + (f" · ⚠️ ABWEICHEND {'; '.join(fremd)} — Ersatz prüfen, Shopify-Position bleibt offen" if fremd else ''))
@@ -392,9 +624,10 @@ def stufe2(led, zeilen, offen, gehalten=None):
                 # 20.10.2026 (#1027): Fortura stornierte nach 20,7 h per MAIL (kein Rückkanal im Ordner: /home/ORDERS und /home/DESADV leer,
                 # kein ORDRSP) — die Warnschwelle sinkt von 48 auf 24 h, damit ein Storno am nächsten Tag auffällt, nicht erst am übernächsten.
                 # Härtung 6: gezählt werden Werktage-Stunden (Fortura arbeitet Mo–Fr): Freitag-Abend-Bestellung warnt nicht am Samstag.
-                warn = fx.werktag_stunden(t0, jetzt) > 24
+                # 08.12.2026 (Prüfer F1): ab 15.12. 12 Werktags-Stunden, spätestens 23.12. 10 Uhr Ortszeit (fx.lieferschein_ueberfaellig); sonst wie bisher 24.
+                warn, frist = fx.lieferschein_ueberfaellig(t0, jetzt)
                 neu[nr] = (f"{'⚠️ ' if warn else ''}FORTURA: #{nr} XML seit {alter:.0f} h bei Fortura, noch kein Lieferschein"
-                           + (' — Posteingang info@luxestyle.ch auf Storno-Mail von fortura.ch prüfen, sonst nachfragen' if warn else ''))
+                           + (f' ({frist}) — Posteingang info@luxestyle.ch auf Storno-Mail von fortura.ch prüfen, sonst nachfragen' if warn else ''))
     except Exception as e:
         neu['_'] = f'⚠️ FORTURA-XML: {str(e)[:140]}'
     finally:
@@ -434,6 +667,35 @@ def _abweichend_zeile(nr, t):
             f'bei Fortura/Kundin klären · danach `python3 automation/fortura_bestell_engine.py --geklaert {nr}`')
 
 
+def ist_hetzner_server(host=None):
+    """08.12.2026 (Prüfer F6): Hetzner-Server = Hostname ubuntu-4gb-* — dieselbe Erkennung wie cj_order_engine.ist_server und engine_keepalive.sh (ein Test liest die Quelle
+    von cj_order_engine und prüft das). Alles andere ist die Cloud."""
+    return (host if host is not None else socket.gethostname()).startswith('ubuntu-4gb-')
+
+
+def stempel_schreiben(**felder):
+    """Lauf-Stempel (08.12.2026, Prüfer F1/R1): der Totmann-Wächter (fortura_totmann_wache.py) liest ihn. gestartet = ein Lauf hat begonnen; beendet + rc = er ist
+    bis zum Ende durchgekommen (nur das zählt als Lebenszeichen: ein hängender oder abgestürzter Lauf lässt «beendet» stehen). Atomar, 600; ein Fehler hier hält die Engine nie auf."""
+    try:
+        alt = {}
+        try:
+            alt = json.load(open(STEMPEL, encoding='utf-8'))
+        except (OSError, ValueError):
+            pass
+        alt.update(felder)
+        tmp = STEMPEL + '.tmp'
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(alt, f, ensure_ascii=False)
+        os.replace(tmp, STEMPEL)
+    except Exception:
+        pass
+
+
+def _jetzt_s():
+    return dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 def main():
     led = ledger()
     if '--bestellt' in sys.argv:
@@ -454,6 +716,7 @@ def main():
         if nr not in led or led[nr][3] not in ('abweichend', 'nicht-lagernd', 'teilgeliefert', 'versandt', 'storniert-xml'):
             print(f'#{nr} steht nicht auf «abweichend»/«nicht-lagernd»/«teilgeliefert»/«versandt»/«storniert-xml»'); return 1
         led[nr][3] = 'geklaert'; schreibe(led); print(f'#{nr} Abweichung als geklärt quittiert'); return 0
+    stempel_schreiben(gestartet=_jetzt_s(), host=socket.gethostname())
     bestellungen = gql(Q)['orders']
     nodes = bestellungen['nodes']
     os.makedirs(PAKETE, mode=0o700, exist_ok=True)
@@ -536,10 +799,12 @@ def main():
     zeilen += [(f'⚠️ FORTURA: #{nr} storniert/erstattet, aber das XML (LX{nr}) liegt bei Fortura — dort per Mail stornieren, sonst wird trotz Erstattung '
                 f'geliefert; ein Lieferschein meldet sich hier; danach `python3 automation/fortura_bestell_engine.py --geklaert {nr}`')
                for nr, t in sorted(led.items()) if t[3] == 'storniert-xml']
-    if os.path.exists(SCHALTER) and any(t[3] in ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml') for t in led.values()):
+    LETZTER_LAUF.clear()
+    if os.path.exists(SCHALTER) and any(t[3] in OFFEN_STATI for t in led.values()):
         zeilen = stufe2(led, zeilen, offen, gehalten)
     schreibe(led)
     print('\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen')
+    stempel_schreiben(beendet=_jetzt_s(), rc=0, zugang=LETZTER_LAUF.get('zugang', 'nicht-geprueft'), offen=sum(1 for t in led.values() if t[3] in OFFEN_STATI))
     return 0
 
 
@@ -548,11 +813,12 @@ def selbsttest():
     werden gespielt, Ledger/Pakete/Feed liegen in einem Temp-Ordner, `curl` wird nie aufgerufen."""
     import tempfile, shutil
     import fortura_xml as fx
-    global LEDGER, PAKETE, SCHALTER, gql, frischer_feed, FEED_MIN_ZEILEN, FEED_MAX_ALTER_H, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT, SPERRE, paket_schreiben
+    global LEDGER, PAKETE, SCHALTER, gql, frischer_feed, FEED_MIN_ZEILEN, FEED_MAX_ALTER_H, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT, SPERRE, paket_schreiben, STEMPEL, PUSH, NOTIFY
     feed_alt = (FEED_MIN_ZEILEN, FEED_MAX_ALTER_H)
     frischer_echt, hier_alt, frisch_alt, timeout_alt = frischer_feed, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT
     FEED_MIN_ZEILEN = 1               # Test-Feeds sind winzig; die Plausibilitätsfälle (P6) setzen die Schwelle selbst
     alt = (LEDGER, PAKETE, SCHALTER, gql, frischer_feed, fx.FEED, fx.anmelden, fx.abmelden, fx.liste, fx.herunterladen, fx.hochladen, fx._curl, sys.argv)
+    alt2 = (STEMPEL, PUSH, NOTIFY, fx.ordner_geaendert, sys.modules.get('betreiber_push'), os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN'))
     td = tempfile.mkdtemp(prefix='fbe_test_')
     datetime_echt = dt.datetime
     LEDGER, PAKETE, SCHALTER = os.path.join(td, 'led.tsv'), os.path.join(td, 'pakete'), os.path.join(td, 'schalter')
@@ -570,10 +836,30 @@ def selbsttest():
     fx.liste = lambda sid, o: sorted(desadv) if o.endswith('DESADV') else [n for n, _ in hoch]
     fx.herunterladen = lambda sid, pfad: desadv[pfad.rsplit('/', 1)[1]]
     fx.hochladen = lambda sid, o, n, x: hoch.append((n, x)) or True
+    # 08.12.2026: NIE ein echter Push aus dem Selbsttest. PUSH ist ein Merker (einmal je Schlüssel, wie betreiber_push.senden mit seinem Ledger); sollte je ein Aufruf an der
+    # Attrappe vorbei den echten Kanal erreichen, landet er in `echter_push` und der letzte Fall wird rot.
+    import types
+    gepusht, echter_push, schon_gepusht = [], [], set()
+
+    def _push_attrappe(schluessel, titel, text, **kw):
+        if schluessel in schon_gepusht:
+            return True
+        schon_gepusht.add(schluessel); gepusht.append((schluessel, titel, text))
+        return True
+    PUSH = _push_attrappe
+    bp_fake = types.ModuleType('betreiber_push')
+    bp_fake.senden = lambda *a, **k: echter_push.append(a) or False
+    bp_fake.CJ_BESTELLUNGEN = ''
+    sys.modules['betreiber_push'] = bp_fake
+    STEMPEL = os.path.join(td, 'lauf.json')
+    fx.ordner_geaendert = lambda sid, o: None          # Standard: Ordner-Änderungszeit unbekannt → keine Upload-Wiederholung (die Fälle F4 setzen sie selbst)
+    os.environ.pop('FORTURA_UPLOAD_WIEDERHOLEN', None)
+    gesendet_voll = []
 
     def _gql(q, v=None):
         if 'fulfillmentCreate' in q:
             gesendet.append(v['f']['lineItemsByFulfillmentOrder'])
+            gesendet_voll.append(v['f'])
             return {'fulfillmentCreate': {'fulfillment': {'status': 'SUCCESS', 'trackingInfo': []}, 'userErrors': []}}
         if 'fulfillmentOrders' in q:
             nr = v['q'].split('#')[1]
@@ -1265,12 +1551,478 @@ def selbsttest():
             main()
         pruef('R7 Bestellung mit mehr als 30 Positionen → KEIN Upload (Paket wäre unvollständig), Warnzeile', not any(n_ == 'ORDERS_LX2009.xml' for n_, _ in hoch)
               and 'mehr als 30 Positionen' in buf.getvalue() and 'Shopify-Status' not in buf.getvalue() and 'PAKET:' not in buf.getvalue(), (hoch, buf.getvalue()))
+        # ================= 08.12.2026 FORTURA-PRÜFER: F1 Push+Totmann · F4 Zustandsmaschine · F5 Sendung ohne Nummer · F6 Hostname · F8 echte Form =================
+        # Jeder Fall ist am ALTEN Stand rot (Mutationsprobe: automation/test_fortura_mutanten.py). Frisches Ledger, eigene Nummern 3xxx; NIE ein echter Push, Upload oder Shopify-Aufruf.
+        U = dt.timezone.utc
+
+        def iso_vor(minuten=0):
+            return (dt.datetime.now(U) - dt.timedelta(minutes=minuten)).strftime('%Y-%m-%dT%H:%MZ')
+
+        def neu_ledger():
+            l_ = {}
+            schreibe(l_); hoch.clear(); desadv.clear(); gesendet.clear(); gesendet_voll.clear(); gepusht.clear(); schon_gepusht.clear(); shop.clear()
+            return l_
+
+        def paket_adr(nr_, art_='93583', m_=1, **adr):
+            a_ = {'firstName': 'Anna', 'lastName': 'Beispiel', 'address1': 'Testweg 1', 'zip': '3000', 'city': 'Bern', 'countryCodeV2': 'CH'}
+            a_.update(adr)
+            json.dump({'positionen': [{'artnr': art_, 'ean': '', 'menge': m_}], 'lieferadresse': a_, 'email': 'test@example.ch'}, open(os.path.join(PAKETE, f'{nr_}.json'), 'w'))
+
+        def bestelle(l_, nr_, status='bereit', alt_min=0, t4='', art_='93583', m_=1, **adr):
+            l_[nr_] = [nr_, iso_vor(alt_min), f'{art_}×{m_}', status, t4]
+            paket_adr(nr_, art_, m_, **adr); schreibe(l_)
+
+        def offen_fuer(*nrs_, art_='93583', m_=1):
+            return {x_: {fx.norm_artnr(art_): m_} for x_ in nrs_}
+
+        def anzahl_uploads(nr_):
+            return sum(1 for n_, _ in hoch if n_ == f'ORDERS_LX{nr_}.xml')
+
+        def wirft(exc_):
+            def f_(sid, o, nm, x):
+                raise exc_
+            return f_
+
+        def login_wirft(exc_):
+            def f_():
+                raise exc_
+            return f_
+        def p_(schluessel):
+            return [x for x in gepusht if x[0] == schluessel]
+
+        orig_hochladen, orig_anmelden = fx.hochladen, fx.anmelden
+        heute_ = dt.datetime.now(U).strftime('%Y-%m-%d')
+
+        def alter_ordner(sid, o):
+            return (dt.datetime.now(U) - dt.timedelta(hours=5)).timestamp()          # der Ordner wurde zuletzt vor 5 h angefasst: lange vor jedem Versuch
+        with open(fx.FEED, 'w', encoding='cp1252') as f:
+            f.write('ArtNr|Internet_VE|Lagerbestand Fortura|\n93583|1|50|\n90654-2|1|50|\n042156|1|50|\n77777|1|0|\n')
+        frischer_feed = lambda: None
+        FEED_MIN_ZEILEN = 1
+        os.utime(fx.FEED, None)
+
+        # ---------- F4: Zustandsmaschine des Uploads, jeder Übergang ----------
+        led = neu_ledger(); bestelle(led, '3001')
+        beob = {}
+
+        def hoch_beobachtet(sid, o, nm, x):
+            beob['platte'] = ledger().get('3001')
+            return orig_hochladen(sid, o, nm, x)
+        fx.hochladen = hoch_beobachtet
+        stufe2(led, [], offen_fuer('3001'))
+        fx.hochladen = orig_hochladen
+        pruef('F4 Normalweg: VOR dem Senden steht «xml-unterwegs · v1» auf der Platte, danach «xml-hochgeladen» mit reinem Dateinamen, genau ein Upload',
+              (beob.get('platte') or [None] * 5)[3] == 'xml-unterwegs' and beob['platte'][4] == 'ORDERS_LX3001.xml · v1' and ledger()['3001'][3] == 'xml-hochgeladen'
+              and ledger()['3001'][4] == 'ORDERS_LX3001.xml' and anzahl_uploads('3001') == 1, (beob, ledger().get('3001')))
+
+        led = neu_ledger(); bestelle(led, '3002', alt_min=30)
+        t1_vorher = led['3002'][1]
+        fx.hochladen = wirft(fx.UploadFehler("Upload ORDERS_LX3002.xml: {'code': 119}", gesendet=False))
+        z = stufe2(led, [], offen_fuer('3002'))
+        fx.hochladen = orig_hochladen
+        pruef('F4 Synology-Fehler 119 (lesbares success:false) → zurück auf «bereit» mit der alten Uhr und leerem Text — NICHT «xml-unterwegs/unklar»',
+              ledger()['3002'][3] == 'bereit' and ledger()['3002'][4] == '' and ledger()['3002'][1] == t1_vorher and anzahl_uploads('3002') == 0, ledger().get('3002'))
+        pruef('F4 … die Zeile sagt «nicht gesendet» und «nächster Lauf versucht es erneut»', any('#3002' in x and 'nicht gesendet' in x and 'nächster Lauf versucht es erneut' in x for x in z), z)
+        stufe2(led, [], offen_fuer('3002'))
+        pruef('F4 … der nächste Lauf sendet sie von selbst (genau ein Upload)', ledger()['3002'][3] == 'xml-hochgeladen' and anzahl_uploads('3002') == 1, ledger().get('3002'))
+
+        for code_, soll_ in ((5, 'bereit'), (6, 'bereit'), (7, 'bereit'), (35, 'bereit'), (28, 'xml-unterwegs'), (52, 'xml-unterwegs'), (55, 'xml-unterwegs'), (56, 'xml-unterwegs'), (18, 'xml-unterwegs')):
+            nr_ = f'31{code_:02d}'
+            led = neu_ledger(); bestelle(led, nr_)
+            fx.hochladen = wirft(RuntimeError(f'curl {code_}: Fehler'))                    # Alt-/Attrappenform «curl N:»
+            stufe2(led, [], offen_fuer(nr_))
+            fx.hochladen = orig_hochladen
+            pruef(f'F4 curl {code_} ({"Verbindung/TLS nie aufgebaut" if soll_ == "bereit" else "Antwort offen"}) → «{soll_}»', ledger()[nr_][3] == soll_, ledger().get(nr_))
+        led = neu_ledger(); bestelle(led, '3150')
+        fx.hochladen = wirft(fx.CurlFehler(7, 'Failed to connect'))
+        stufe2(led, [], offen_fuer('3150'))
+        fx.hochladen = orig_hochladen
+        pruef('F4 typisierter CurlFehler 7 → «bereit»', ledger()['3150'][3] == 'bereit', ledger().get('3150'))
+
+        led = neu_ledger(); bestelle(led, '3003')
+        fx.hochladen = wirft(fx.UploadFehler('Upload ORDERS_LX3003.xml: Antwort unlesbar', gesendet=True))
+        z = stufe2(led, [], offen_fuer('3003'))
+        fx.hochladen = orig_hochladen
+        pruef('F4 Antwort unlesbar NACH dem Senden → bleibt «xml-unterwegs · v1»; Zeile «NICHT im Portal bestellen»',
+              ledger()['3003'][3] == 'xml-unterwegs' and ledger()['3003'][4] == 'ORDERS_LX3003.xml · v1' and any('#3003' in x and 'NICHT im Portal bestellen' in x for x in z), (ledger().get('3003'), z))
+        hoch.append(('ORDERS_LX3003.xml', b'x'))
+        stufe2(led, [], offen_fuer('3003'))
+        pruef('F4 nächster Lauf: Datei liegt im Ordner → «xml-hochgeladen», KEIN zweiter Upload', ledger()['3003'][3] == 'xml-hochgeladen' and anzahl_uploads('3003') == 1, ledger().get('3003'))
+
+        led = neu_ledger(); bestelle(led, '3004', status='xml-unterwegs', alt_min=10, t4='ORDERS_LX3004.xml · v1')
+        fx.ordner_geaendert = alter_ordner
+        stufe2(led, [], offen_fuer('3004'))
+        pruef('F4 unklarer Upload, Datei FEHLT, Ordner seit vor dem Versuch unverändert → GENAU EIN zweiter Versuch → «xml-hochgeladen»',
+              ledger()['3004'][3] == 'xml-hochgeladen' and anzahl_uploads('3004') == 1, (ledger().get('3004'), hoch))
+        stufe2(led, [], offen_fuer('3004'))
+        stufe2(led, [], offen_fuer('3004'))
+        pruef('F4 … und danach nie wieder (kein dritter, kein zweiter Upload in späteren Läufen)', anzahl_uploads('3004') == 1, hoch)
+
+        led = neu_ledger(); bestelle(led, '3017', status='xml-unterwegs', alt_min=10, t4='ORDERS_LX3017.xml · v1', art_='77777')       # Fortura-Bestand 0: unsere eigene Bestellung kann ihn gesenkt haben
+        fx.ordner_geaendert = alter_ordner
+        stufe2(led, [], offen_fuer('3017', art_='77777'))
+        pruef('F4 die Wiederholung prüft den Bestand NICHT noch einmal (der erste Versuch hat ihn geprüft; unsere eigene Bestellung kann ihn gesenkt haben) → Upload, KEIN «nicht-lagernd»',
+              anzahl_uploads('3017') == 1 and led['3017'][3] == 'xml-hochgeladen' and not p_('fortura-LX3017-nicht-lagernd'), (led.get('3017'), hoch, gepusht))
+        fx.ordner_geaendert = lambda sid, o: None
+
+        def retry_gesperrt(nr_, wie, alt_min=10, t4=None, mtime=None, offen_=True, env_=None, erwarte_zeile='Upload unklar'):
+            """Ein unklarer Upload, bei dem die Wiederholung NICHT erlaubt sein darf: kein zweiter Upload, Status bleibt, Zeile nennt den Grund."""
+            l_ = neu_ledger()
+            bestelle(l_, nr_, status='xml-unterwegs', alt_min=alt_min, t4=t4 or f'ORDERS_LX{nr_}.xml · v1')
+            t0_ = dt.datetime.fromisoformat(l_[nr_][1].replace('Z', '+00:00')).timestamp()
+            fx.ordner_geaendert = (lambda sid, o: None) if mtime is None else (lambda sid, o: t0_ + mtime)
+            if env_ is not None:
+                os.environ['FORTURA_UPLOAD_WIEDERHOLEN'] = env_
+            try:
+                z_ = stufe2(l_, [], offen_fuer(nr_) if offen_ else {})
+            finally:
+                os.environ.pop('FORTURA_UPLOAD_WIEDERHOLEN', None)
+            pruef(f'F4 keine Wiederholung: {wie}', anzahl_uploads(nr_) == 0 and ledger()[nr_][3] == 'xml-unterwegs' and any(f'#{nr_}' in x and erwarte_zeile in x for x in z_),
+                  (ledger().get(nr_), z_, hoch))
+        retry_gesperrt('3005', 'Ordner wurde NACH dem Versuch angefasst (Datei könnte angekommen und schon abgeholt sein)', mtime=+120)
+        retry_gesperrt('3006', 'Ordner-Änderungszeit unlesbar (None)', mtime=None)
+        retry_gesperrt('3007', 'Versuch länger als das Fenster her (3 h)', alt_min=180, mtime=-3600)
+        retry_gesperrt('3008', 'schon zwei Versuche (v2)', t4='ORDERS_LX3008.xml · v2', mtime=-3600)
+        retry_gesperrt('3009', 'Schalter FORTURA_UPLOAD_WIEDERHOLEN=0', mtime=-3600, env_='0')
+        retry_gesperrt('3010', 'Bestellung inzwischen nicht mehr offen in Shopify (storniert) → Tor hält, Status bleibt «xml-unterwegs»', mtime=-3600, offen_=False, erwarte_zeile='Wiederholung gestoppt')
+        retry_gesperrt('3011', 'Grenze: Ordner 299 s VOR dem Versuch (innerhalb der 300-s-Marge)', mtime=-299)
+        led = neu_ledger(); bestelle(led, '3012', status='xml-unterwegs', alt_min=10, t4='ORDERS_LX3012.xml · v1')
+        t0_ = dt.datetime.fromisoformat(led['3012'][1].replace('Z', '+00:00')).timestamp()
+        fx.ordner_geaendert = lambda sid, o: t0_ - 301
+        stufe2(led, [], offen_fuer('3012'))
+        pruef('F4 Grenze: Ordner 301 s VOR dem Versuch → Wiederholung erlaubt', anzahl_uploads('3012') == 1 and ledger()['3012'][3] == 'xml-hochgeladen', (ledger().get('3012'), hoch))
+
+        fx.ordner_geaendert = alter_ordner
+        led = neu_ledger(); bestelle(led, '3013', status='xml-unterwegs', alt_min=10, t4='ORDERS_LX3013.xml · v1 · angekommen')
+        z = stufe2(led, [], offen_fuer('3013'))
+        pruef('F4 «angekommen» (Synology sagte success) und die Datei ist weg = Fortura hat sie abgeholt → «xml-hochgeladen», NIE ein zweiter Upload',
+              ledger()['3013'][3] == 'xml-hochgeladen' and anzahl_uploads('3013') == 0 and ledger()['3013'][4] == 'ORDERS_LX3013.xml', (ledger().get('3013'), z))
+
+        led = neu_ledger(); bestelle(led, '3014')
+        fx.hochladen = lambda sid, o, nm, x: True                      # Synology sagt «success», die Datei erscheint aber nicht im Ordner
+        z = stufe2(led, [], offen_fuer('3014'))
+        fx.hochladen = orig_hochladen
+        pruef('F4 Upload «success», Datei nicht zurücklesbar → «xml-unterwegs · v1 · angekommen», Zeile «nicht zurücklesbar»',
+              ledger()['3014'][3] == 'xml-unterwegs' and ledger()['3014'][4] == 'ORDERS_LX3014.xml · v1 · angekommen' and any('#3014' in x and 'nicht zurücklesbar' in x for x in z), (ledger().get('3014'), z))
+        stufe2(led, [], offen_fuer('3014'))
+        pruef('F4 … der nächste Lauf wiederholt das NIE (Marke «angekommen») und schliesst auf «xml-hochgeladen»', ledger()['3014'][3] == 'xml-hochgeladen' and anzahl_uploads('3014') == 0, ledger().get('3014'))
+
+        led = neu_ledger(); bestelle(led, '3015', status='xml-unterwegs', alt_min=10, t4='ORDERS_LX3015.xml · v1')
+        fx.hochladen = wirft(fx.UploadFehler("Upload ORDERS_LX3015.xml: {'code': 119}", gesendet=False))
+        stufe2(led, [], offen_fuer('3015'))
+        pruef('F4 zweiter Versuch kommt nachweislich nicht an → bleibt «xml-unterwegs · v2» (der erste Versuch ist ja weiter unklar), NICHT «bereit»',
+              ledger()['3015'][3] == 'xml-unterwegs' and ledger()['3015'][4] == 'ORDERS_LX3015.xml · v2', ledger().get('3015'))
+        fx.hochladen = orig_hochladen
+        stufe2(led, [], offen_fuer('3015'))
+        pruef('F4 … und es gibt keinen dritten Versuch', anzahl_uploads('3015') == 0 and ledger()['3015'][3] == 'xml-unterwegs', (ledger().get('3015'), hoch))
+
+        class _Kill(BaseException):
+            pass
+        led = neu_ledger(); bestelle(led, '3016')
+        fx.hochladen = wirft(_Kill())
+        try:
+            stufe2(led, [], offen_fuer('3016'))
+        except _Kill:
+            pass
+        fx.hochladen = orig_hochladen
+        pruef('F4 Kill mitten im Upload (Prozess stirbt) → die Platte zeigt «xml-unterwegs · v1»', ledger()['3016'][3] == 'xml-unterwegs' and ledger()['3016'][4] == 'ORDERS_LX3016.xml · v1', ledger().get('3016'))
+        led = ledger()
+        stufe2(led, [], offen_fuer('3016'))
+        pruef('F4 … der nächste Lauf wiederholt genau einmal (Beleg: Ordner unverändert, Datei fehlt)', anzahl_uploads('3016') == 1 and ledger()['3016'][3] == 'xml-hochgeladen', (ledger().get('3016'), hoch))
+        fx.ordner_geaendert = lambda sid, o: None
+
+        pruef('F4 Zeitbudget: Feed 30 s, Upload 60 s — alle Grenzen an EINER Stelle (fortura_xml.ZEIT_*), die Summe des längsten gesunden Pfads liegt unter dem Engine-Timeout 240',
+              FEED_ABRUF_TIMEOUT == fx.ZEIT_FEED == 30 and fx.ZEIT_UPLOAD == 60 and fx.ZEIT_ENGINE == 240
+              and 6 * fx.ZEIT_ABFRAGE + fx.ZEIT_FEED + fx.ZEIT_UPLOAD + fx.ZEIT_DOWNLOAD < fx.ZEIT_ENGINE, (FEED_ABRUF_TIMEOUT, fx.ZEIT_FEED, fx.ZEIT_UPLOAD, fx.ZEIT_ENGINE))
+        import inspect
+        pruef('F4 hochladen() nimmt ZEIT_UPLOAD, keine eingebaute 300', 'ZEIT_UPLOAD' in inspect.getsource(alt[10]) and '300' not in inspect.getsource(alt[10]))
+
+        # ---------- F1: Handy-Meldungen (einmal je Schlüssel, höchstens zwei Zeilen, «die Sitzung kümmert sich») ----------
+        gepusht.clear(); schon_gepusht.clear()
+        _push('kappe-test', 'T', 'eins\nzwei\ndrei\nvier')
+        _push('kappe-test-lang', 'T', 'x' * 500)
+        pruef('F1 _push kappt jeden Text auf höchstens zwei Zeilen zu je 120 Zeichen (nie ein langer Absatz aufs Handy)', gepusht[0][2] == 'eins\nzwei' and len(gepusht[1][2]) == 120, gepusht)
+        gepusht.clear(); schon_gepusht.clear()
+        PUSH_vorher = PUSH
+        PUSH = (lambda s_, t_, x_, **k_: (_ for _ in ()).throw(RuntimeError('ntfy kaputt')))
+        pruef('F1 ein Fehler im Push-Kanal hält die Engine nie auf (Rückgabe False, keine Ausnahme)', _push('fehler-test', 'T', 'x') is False)
+        PUSH = PUSH_vorher
+        def text_ok(x):
+            return len(x[2].splitlines()) <= 2 and all(len(z_) <= 120 for z_ in x[2].splitlines()) and 'Sitzung' in x[2]
+        led = neu_ledger(); bestelle(led, '3101', alt_min=100); bestelle(led, '3102', alt_min=20)
+        fx.hochladen = wirft(fx.UploadFehler("Upload: {'code': 119}", gesendet=False))
+        stufe2(led, [], offen_fuer('3101', '3102'))
+        stufe2(led, [], offen_fuer('3101', '3102'))
+        fx.hochladen = orig_hochladen
+        pruef('F1 «bereit» seit 100 Min. (Upload scheitert) → genau EIN Push «haengt-bereit» (auch nach zwei Läufen), ≤ 2 Zeilen, «Sitzung kümmert sich»',
+              len(p_('fortura-LX3101-haengt-bereit')) == 1 and text_ok(p_('fortura-LX3101-haengt-bereit')[0]), gepusht)
+        pruef('F1 «bereit» erst seit 20 Min. → noch KEIN Push (Schwelle 45 Min.)', not p_('fortura-LX3102-haengt-bereit'), gepusht)
+        pruef('F1 Ursache steht im Text («Upload scheitert»)', 'Upload scheitert' in p_('fortura-LX3101-haengt-bereit')[0][2], p_('fortura-LX3101-haengt-bereit'))
+
+        led = neu_ledger(); bestelle(led, '3103', status='xml-unterwegs', alt_min=100, t4='ORDERS_LX3103.xml · v1'); bestelle(led, '3104', status='xml-unterwegs', alt_min=20, t4='ORDERS_LX3104.xml · v1')
+        stufe2(led, [], offen_fuer('3103', '3104'))
+        pruef('F1 «xml-unterwegs» seit 100 Min. → Push «haengt-xml-unterwegs» mit «nichts doppelt bestellen»; seit 20 Min. noch keiner',
+              len(p_('fortura-LX3103-haengt-xml-unterwegs')) == 1 and text_ok(p_('fortura-LX3103-haengt-xml-unterwegs')[0]) and 'doppelt' in p_('fortura-LX3103-haengt-xml-unterwegs')[0][2]
+              and not p_('fortura-LX3104-haengt-xml-unterwegs'), gepusht)
+
+        led = neu_ledger(); bestelle(led, '3105', art_='77777')
+        z = stufe2(led, [], offen_fuer('3105', art_='77777'))
+        stufe2(led, [], offen_fuer('3105', art_='77777'))
+        pruef('F1 Ware bei Fortura nicht lagernd → «nicht-lagernd» + EIN Push sofort (einmal), Text nennt «nicht lagernd» und die Entscheidung',
+              led['3105'][3] == 'nicht-lagernd' and len(p_('fortura-LX3105-nicht-lagernd')) == 1 and text_ok(p_('fortura-LX3105-nicht-lagernd')[0])
+              and 'nicht lagernd' in p_('fortura-LX3105-nicht-lagernd')[0][2] and 'Erstattung' in p_('fortura-LX3105-nicht-lagernd')[0][2], (led.get('3105'), gepusht))
+
+        led = neu_ledger(); bestelle(led, '3106')
+        fx.anmelden = login_wirft(RuntimeError('FORTURA-ZUGANG WEG (/tmp/fortura_env.sh fehlt) — Wiederherstellung: dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md'))
+        z = stufe2(led, [], offen_fuer('3106'))
+        z2 = stufe2(led, [], offen_fuer('3106'))
+        pruef('F1 Zugangsdatei weg, eine Bestellung offen → EIN Push «zugang-weg» (je Tag einmal), nennt die älteste offene Bestellung',
+              len(p_(f'fortura-zugang-weg-{heute_}-LX3106')) == 1 and text_ok(p_(f'fortura-zugang-weg-{heute_}-LX3106')[0]) and '#3106' in p_(f'fortura-zugang-weg-{heute_}-LX3106')[0][2], gepusht)
+        fx.anmelden = login_wirft(fx.LoginFehler("Fortura-Login: {'code': 400}", 'abgelehnt', 400))
+        z = stufe2(led, [], offen_fuer('3106'))
+        pruef('F1 Fortura lehnt das Passwort ab → EIN Push «zugang-abgelehnt», Zeile nennt den Weg zurück (nicht «Server nicht erreichbar»)',
+              len(p_(f'fortura-zugang-abgelehnt-{heute_}-LX3106')) == 1 and any('lehnt den Zugang ab' in x and 'FORTURA-ZUGANG-WIEDERHERSTELLEN.md' in x for x in z) and not any('Server nicht erreichbar' in x for x in z), (gepusht, z))
+        fx.anmelden = login_wirft(fx.LoginFehler("Fortura-Login: {'code': 407}", 'gesperrt', 407))
+        z = stufe2(led, [], offen_fuer('3106'))
+        pruef('F1 IP gesperrt (407) → EIN Push «zugang-gesperrt» mit «nicht erneut anmelden»', len(p_(f'fortura-zugang-gesperrt-{heute_}-LX3106')) == 1
+              and 'nicht erneut' in p_(f'fortura-zugang-gesperrt-{heute_}-LX3106')[0][2], gepusht)
+        led = neu_ledger(); bestelle(led, '3107', status='erfuellt', t4='ORDERS_LX3107.xml')
+        fx.anmelden = login_wirft(RuntimeError('FORTURA-ZUGANG WEG (/tmp/fortura_env.sh fehlt)'))
+        stufe2(led, [], {})
+        pruef('F1 Zugang weg, aber NICHTS offen (nur eine erledigte Bestellung) → kein Push', not gepusht, gepusht)
+        led = neu_ledger(); bestelle(led, '3108', alt_min=100)
+        fx.anmelden = login_wirft(fx.CurlFehler(6, 'Could not resolve host'))
+        z = stufe2(led, [], offen_fuer('3108'))
+        pruef('F1 Server nicht erreichbar (curl 6) ist KEIN «Zugang»-Push, aber die «bereit»-Bestellung meldet sich nach 45 Min. («Fortura nicht erreichbar»)',
+              not [x for x in gepusht if x[0].startswith('fortura-zugang')] and len(p_('fortura-LX3108-haengt-bereit')) == 1 and 'nicht erreichbar' in p_('fortura-LX3108-haengt-bereit')[0][2]
+              and any('Server nicht erreichbar' in x for x in z), (gepusht, z))
+        fx.anmelden = orig_anmelden
+
+        for nr_, was_, kw_ in (('3109', 'ON_HOLD (vom Betreiber zurückgehalten)', {'gehalten': {'3109': 'ON_HOLD'}, 'offen': True}),
+                               ('3110', 'storniert/geschlossen', {'gehalten': {'3110': 'storniert/geschlossen'}, 'offen': True}),
+                               ('3111', 'nicht mehr bezahlt/offen (erstattet)', {'gehalten': {}, 'offen': False})):
+            led = neu_ledger(); bestelle(led, nr_, alt_min=100)
+            stufe2(led, [], offen_fuer(nr_) if kw_['offen'] else {}, kw_['gehalten'])
+            pruef(f'F1 absichtlich gehalten ({was_}) → KEIN «hängt»-Push, auch nach 100 Min.', not gepusht and ledger()[nr_][3] == 'bereit', (gepusht, ledger().get(nr_)))
+
+        def ueber_(t1_, jetzt_):
+            l_ = {'3120': ['3120', t1_, '93583×1', 'xml-hochgeladen', 'ORDERS_LX3120.xml']}
+            gepusht.clear(); schon_gepusht.clear()
+            meldungen_pruefen(l_, {}, {'art': 'ok'}, jetzt=jetzt_)
+            return p_('fortura-LX3120-kein-lieferschein')
+        D_ = lambda *a: dt.datetime(*a, tzinfo=U)
+        pruef('F1 kein Lieferschein, NORMAL: 23,9 Werktags-Std. (Mo→Di) → kein Push · 24,1 → Push', not ueber_('2026-11-02T08:00Z', D_(2026, 11, 3, 7, 54)) and len(ueber_('2026-11-02T08:00Z', D_(2026, 11, 3, 8, 6))) == 1)
+        pruef('F1 … Freitag-Abend-Upload warnt nicht am Samstag (Werktage)', not ueber_('2026-11-06T16:00Z', D_(2026, 11, 7, 20, 0)))
+        pruef('F1 kein Lieferschein, WEIHNACHT (ab 15.12.): 11,9 Werktags-Std. → kein Push · 12,1 → Push', not ueber_('2026-12-17T08:00Z', D_(2026, 12, 17, 19, 54)) and len(ueber_('2026-12-17T08:00Z', D_(2026, 12, 17, 20, 6))) == 1)
+        pruef('F1 … Beginn 15.12. 00:00 Ortszeit: 14.12. 22:59 UTC noch 24-h-Regel (kein Push) · 23:01 UTC (= 00:01 Ortszeit) schon 12 h → Push',
+              not ueber_('2026-12-14T10:00Z', D_(2026, 12, 14, 22, 59)) and len(ueber_('2026-12-14T10:00Z', D_(2026, 12, 14, 23, 1))) == 1)
+        pruef('F1 … spätestens 23.12. 10:00 Ortszeit (= 09:00 UTC): vorher kein Push, danach auch für einen erst am Vorabend Hochgeladenen',
+              not ueber_('2026-12-22T22:00Z', D_(2026, 12, 23, 8, 59)) and len(ueber_('2026-12-22T22:00Z', D_(2026, 12, 23, 9, 1))) == 1)
+        pruef('F1 … ab 24.12. 00:00 Ortszeit wieder die normale Frist (Upload 28.12. 08:00, nach 12 h noch kein Push, nach 24 h Push)',
+              not ueber_('2026-12-28T08:00Z', D_(2026, 12, 28, 20, 0)) and len(ueber_('2026-12-28T08:00Z', D_(2026, 12, 29, 8, 6))) == 1)
+        push_ = ueber_('2026-11-02T08:00Z', D_(2026, 11, 3, 8, 6))
+        pruef('F1 Text «kein Lieferschein»: ≤ 2 Zeilen, «Sitzung bereitet die Nachfrage vor, du sendest sie»', push_ and text_ok(push_[0]) and 'Nachfrage' in push_[0][2], push_)
+        pruef('F1 Schwelle konfigurierbar (Umgebung FORTURA_LIEFERSCHEIN_H / _WEIHNACHT_H), kaputte Werte fallen auf den Standard zurück',
+              fx.LIEFERSCHEIN_FRIST_H == 24 and fx.LIEFERSCHEIN_FRIST_WEIHNACHT_H == 12 and fx._zahl_aus_umgebung('FORTURA_NIE_GESETZT_XYZ', 7) == 7.0)
+        os.environ['FORTURA_NIE_GESETZT_XYZ'] = 'abc'
+        pruef('F1 … «abc» → Standard', fx._zahl_aus_umgebung('FORTURA_NIE_GESETZT_XYZ', 7) == 7.0)
+        os.environ['FORTURA_NIE_GESETZT_XYZ'] = '-3'
+        pruef('F1 … «-3» → Standard', fx._zahl_aus_umgebung('FORTURA_NIE_GESETZT_XYZ', 7) == 7.0)
+        os.environ.pop('FORTURA_NIE_GESETZT_XYZ', None)
+        led = neu_ledger(); led['3121'] = ['3121', iso_vor(60 * 30), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3121.xml']; schreibe(led)
+        fx.anmelden = login_wirft(fx.CurlFehler(7, 'Failed to connect'))
+        stufe2(led, [], {})
+        fx.anmelden = orig_anmelden
+        pruef('F1 Fortura-Server nicht lesbar, Lieferschein seit 30 Std. überfällig → der Push kommt trotzdem (rechnet nur mit Ledger und Zeit) und sagt es',
+              len(p_('fortura-LX3121-kein-lieferschein')) == 1 and 'nicht lesbar' in p_('fortura-LX3121-kein-lieferschein')[0][2], gepusht)
+
+        # die ECHTE Schnittstelle betreiber_push.senden (nur der Netzaufruf ist ersetzt): Schlüssel/Ledger, Kopfzeilen, Einmaligkeit
+        import urllib.request, importlib
+        sys.modules.pop('betreiber_push', None)
+        bp_echt = importlib.import_module('betreiber_push')
+        urlopen_alt, thema_alt, bpl_alt = urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER
+        anfragen = []
+
+        class _Antwort:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def _urlopen(req, timeout=0):
+            anfragen.append((req.full_url, req.data.decode('utf-8'), {k.lower(): v for k, v in req.headers.items()}))
+            return _Antwort()
+        urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER = _urlopen, (lambda: 'TESTTHEMA-nie-echt'), os.path.join(td, 'push_ledger.txt')
+        PUSH_alt, PUSH = PUSH, None
+        try:
+            led = neu_ledger(); bestelle(led, '3130', art_='77777')
+            stufe2(led, [], offen_fuer('3130', art_='77777'))
+            stufe2(led, [], offen_fuer('3130', art_='77777'))
+            ledger_text = open(bp_echt.LEDGER).read() if os.path.exists(bp_echt.LEDGER) else ''
+            pruef('F1 echte betreiber_push.senden: genau EINE Anfrage an ntfy (zweiter Lauf: Schlüssel schon im Ledger), Titel/Priorität gesetzt, Text unverändert',
+                  len(anfragen) == 1 and anfragen[0][0] == 'https://ntfy.sh/TESTTHEMA-nie-echt' and 'nicht lagernd' in anfragen[0][1] and anfragen[0][2].get('priority') == 'high'
+                  and 'nicht lagernd' in anfragen[0][2].get('title', ''), anfragen)
+            pruef('F1 … der Schlüssel «fortura-LX3130-nicht-lagernd» steht im Push-Ledger', ledger_text.startswith('fortura-LX3130-nicht-lagernd\t'), ledger_text)
+        finally:
+            urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER = urlopen_alt, thema_alt, bpl_alt
+            PUSH = PUSH_alt
+            sys.modules['betreiber_push'] = bp_fake
+
+        # ---------- Lauf-Stempel (Futter des Totmann-Wächters) ----------
+        if os.path.exists(STEMPEL):
+            os.remove(STEMPEL)
+        led = neu_ledger(); bestelle(led, '3140', status='xml-hochgeladen', t4='ORDERS_LX3140.xml')
+        gql_vor_stempel = gql
+        gql = lambda q, v=None: {'orders': {'pageInfo': {'hasNextPage': False}, 'nodes': []}} if 'financial_status:paid' in q else gql_vor_stempel(q, v)
+        fx.anmelden = login_wirft(RuntimeError('FORTURA-ZUGANG WEG (/tmp/x fehlt)'))
+        sys.argv = ['x']
+        with contextlib.redirect_stdout(io.StringIO()):
+            main()
+        fx.anmelden = orig_anmelden
+        st_ = json.load(open(STEMPEL))
+        pruef('F1 Lauf-Stempel nach einem Lauf: gestartet + beendet + rc 0 + zugang «weg» + 1 offene Bestellung', all(k in st_ for k in ('gestartet', 'beendet', 'rc', 'zugang', 'offen'))
+              and st_['rc'] == 0 and st_['zugang'] == 'weg' and st_['offen'] == 1 and oct(os.stat(STEMPEL).st_mode & 0o777) == '0o600', st_)
+        vorher_beendet = st_['beendet']
+
+        def _gql_kaputt(q, v=None):
+            raise RuntimeError('Shopify nicht erreichbar')
+        gql = _gql_kaputt
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                main()
+        except RuntimeError:
+            pass
+        st2_ = json.load(open(STEMPEL))
+        pruef('F1 ein Lauf, der abstürzt (Shopify weg): «gestartet» wird neu, «beendet» bleibt der alte Wert — das ist das Lebenszeichen, das dem Totmann fehlt',
+              st2_['beendet'] == vorher_beendet and st2_['gestartet'] >= st_['gestartet'], (st_, st2_))
+        gql = gql_vor_stempel
+
+        # ---------- F5: Sendung OHNE Trackingnummer (Lieferschein in ECHTER Form) ----------
+        POS1 = (('93583', 'Testartikel Kostüm Grösse M', '4000000000001', '1', '1'),)
+        lief_bytes = fx.desadv_fixture(order_no='LX3201', positionen=POS1)
+        d_ = fx.lies_delvry(lief_bytes)
+        pruef('F8 Parser liest den Lieferschein in echter Form (Wurzel Opacc.DESADV, UTF-8-BOM ohne Deklaration, ORDER_DATE, leere Trackingliste)',
+              lief_bytes.startswith(b'\xef\xbb\xbf<Opacc.DESADV>') and d_ and d_[0]['order_no'] == 'LX3201' and d_[0]['tracking'] == [] and d_[0]['order_datum'] == '01.12.26'
+              and d_[0]['datum'] == '04.12.2026' and d_[0]['positionen'][0][:3] == ('93583', '1', '1'), d_)
+        led = neu_ledger(); led['3201'] = ['3201', iso_vor(60 * 30), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3201.xml']; schreibe(led)
+        desadv['20261201-100000_FO_M10_DESADV_SND_V00001'] = lief_bytes
+        shop['3201'] = [('fortura-93583', 1)]
+        z = stufe2(led, [], {})
+        pruef('F5 Lieferschein OHNE Trackingnummer → genau EINE Sendung (fulfillmentCreate) für die gelieferte Menge, OHNE trackingInfo, notifyCustomer wie im Pfad mit Nummer',
+              len(gesendet_voll) == 1 and 'trackingInfo' not in gesendet_voll[0] and gesendet_voll[0]['notifyCustomer'] is NOTIFY
+              and gesendet_voll[0]['lineItemsByFulfillmentOrder'][0]['fulfillmentOrderLineItems'] == [{'id': 'li-fortura-93583', 'quantity': 1}], gesendet_voll)
+        pruef('F5 … Ledger «erfuellt», Zeile «ohne Trackingnummer» (ohne ⚠️)', led['3201'][3] == 'erfuellt' and any('#3201' in x and 'ohne Trackingnummer' in x and not x.startswith('⚠️') for x in z) and 'DPD ohne Trackingnummer' in led['3201'][4], (led['3201'], z))
+        z = stufe2(led, [], {})
+        stufe2(led, [], {})
+        pruef('F5 Idempotenz: weitere Läufe legen KEINE zweite Sendung an', len(gesendet_voll) == 1, gesendet_voll)
+        led = neu_ledger(); led['3202'] = ['3202', iso_vor(600), '93583×1', 'versandt', 'ORDERS_LX3202.xml']; schreibe(led)
+        desadv['20261201-110000_FO_M10_DESADV_SND_V00002'] = fx.desadv_fixture(order_no='LX3202', positionen=POS1)
+        shop['3202'] = []                                         # die Sendung besteht schon (ein früherer Lauf starb zwischen Shopify und Ledger / von Hand eingetragen)
+        stufe2(led, [], {})
+        pruef('F5 Sendung besteht schon (Zustand «versandt», keine offene Position) → «erfuellt» ohne ein zweites Anlegen', led['3202'][3] == 'erfuellt' and not gesendet_voll, (led['3202'], gesendet_voll))
+        led = neu_ledger(); led['3203'] = ['3203', iso_vor(600), '93583×2', 'xml-hochgeladen', 'ORDERS_LX3203.xml']; schreibe(led)
+        desadv.clear(); desadv['20261201-120000_FO_M10_DESADV_SND_V00003'] = fx.desadv_fixture(order_no='LX3203', positionen=(('93583', 'Testartikel', '4000000000001', '2', '1'),))
+        shop['3203'] = [('fortura-93583', 2)]
+        stufe2(led, [], {})
+        pruef('F5 Teillieferung (1 von 2) ohne Nummer → Sendung für 1, Endstatus «teilgeliefert» (Dauerzeile bleibt)', led['3203'][3] == 'teilgeliefert' and len(gesendet_voll) == 1
+              and gesendet_voll[0]['lineItemsByFulfillmentOrder'][0]['fulfillmentOrderLineItems'][0]['quantity'] == 1 and 'fehlt 93583 1/2' in led['3203'][4], (led['3203'], gesendet_voll))
+        led = neu_ledger(); led['3204'] = ['3204', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3204.xml']; schreibe(led)
+        desadv['20261201-130000_FO_M10_DESADV_SND_V00004'] = fx.desadv_fixture(order_no='LX3204', positionen=(('93583', 'Testartikel', '4000000000001', '1', '0'),))
+        shop['3204'] = [('fortura-93583', 1)]
+        z = stufe2(led, [], {})
+        pruef('F5 Lieferschein ohne gelieferte Menge (alles 0) → KEINE Sendung, Warnzeile «ohne gelieferte Menge»', not gesendet_voll and led['3204'][3] == 'versandt'
+              and any('#3204' in x and 'ohne gelieferte Menge' in x for x in z), (led['3204'], z))
+        led = neu_ledger(); led['3205'] = ['3205', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3205.xml']; schreibe(led)
+        desadv.clear(); desadv['20261201-140000_FO_M10_DESADV_SND_V00005'] = fx.desadv_fixture(order_no='LX3205', tracking=('0150912345678',), positionen=POS1)
+        shop['3205'] = [('fortura-93583', 1)]
+        stufe2(led, [], {})
+        pruef('F5 Gegenprobe: MIT Nummer bleibt alles wie heute (trackingInfo DPD + Nummer, notifyCustomer)', len(gesendet_voll) == 1 and gesendet_voll[0].get('trackingInfo') == {'company': 'DPD', 'numbers': ['0150912345678']}
+              and gesendet_voll[0]['notifyCustomer'] is NOTIFY and 'DPD 0150912345678' in led['3205'][4], (gesendet_voll, led['3205']))
+        led = neu_ledger(); led['3206'] = ['3206', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3206.xml']; schreibe(led)
+        desadv.clear(); desadv['20261201-150000_FO_M10_DESADV_SND_V00006'] = fx.desadv_fixture(order_no='LX3206', positionen=POS1)
+        shop['3206'] = [('fortura-93583', 1)]
+        NOTIFY_alt, NOTIFY = NOTIFY, False
+        try:
+            stufe2(led, [], {})
+        finally:
+            NOTIFY = NOTIFY_alt
+        pruef('F5 NOTIFY=0 schaltet die Versandmail auch ohne Nummer ab (notifyCustomer False)', len(gesendet_voll) == 1 and gesendet_voll[0]['notifyCustomer'] is False, gesendet_voll)
+        desadv.clear()
+
+        # ---------- F8: Land LI, nicht darstellbare Zeichen, typografische Satzzeichen ----------
+        led = neu_ledger(); bestelle(led, '3301', countryCodeV2='LI')
+        z = stufe2(led, [], offen_fuer('3301'))
+        pruef('F8 Land LI → KEIN Upload, Status bleibt «bereit», Zeile «Lieferung nach LI nicht über Fortura-Tagesversand zugesagt» (GEHALTEN)',
+              anzahl_uploads('3301') == 0 and ledger()['3301'][3] == 'bereit' and any('#3301' in x and 'Lieferung nach LI nicht über Fortura-Tagesversand zugesagt' in x and 'GEHALTEN' in x for x in z), (ledger().get('3301'), z))
+        pruef('F8 … sofort EIN Push «land-LI» (≤ 2 Zeilen, Sitzung klärt es mit Fortura)', len(p_('fortura-LX3301-land-LI')) == 1 and text_ok(p_('fortura-LX3301-land-LI')[0]), gepusht)
+        led['3301'][1] = iso_vor(100); schreibe(led)
+        stufe2(led, [], offen_fuer('3301'))
+        pruef('F8 … auch nach 100 Min. kein zweiter Push («hängt» ist für LI absichtlich still, es gibt den eigenen Push)', len(gepusht) == 1 and not p_('fortura-LX3301-haengt-bereit'), gepusht)
+        x_li, f_li = fx.bau_orders_xml('LX3302', {'firstName': 'A', 'lastName': 'B', 'address1': 'Weg 1', 'zip': '9490', 'city': 'Vaduz', 'countryCodeV2': 'LI'}, 'a@b.ch', [{'artnr': '93583', 'menge': 1}])
+        pruef('F8 bau_orders_xml selbst lehnt LI ab (zweite Schicht): derselbe Wortlaut', any('Lieferung nach LI nicht über Fortura-Tagesversand zugesagt' in e for e in f_li), f_li)
+
+        led = neu_ledger(); bestelle(led, '3303', alt_min=100, firstName='Anna \U0001F600')
+        z = stufe2(led, [], offen_fuer('3303'))
+        pruef('F8 Emoji im Vornamen → KEIN Upload (nicht still ersetzt), Zeile nennt Feld und Zeichen, Status «bereit»',
+              anzahl_uploads('3303') == 0 and ledger()['3303'][3] == 'bereit' and any('#3303' in x and 'FIRSTNAME' in x and 'nicht darstellbar (Latin-1)' in x and 'U+1F600' in x for x in z), (ledger().get('3303'), z))
+        pruef('F8 … und nach 45 Min. meldet der Push «hängt» mit der Ursache «Zeichen nicht darstellbar»', len(p_('fortura-LX3303-haengt-bereit')) == 1 and 'Zeichen nicht darstellbar' in p_('fortura-LX3303-haengt-bereit')[0][2], gepusht)
+        led = neu_ledger(); bestelle(led, '3304', lastName='Łukasz')
+        z = stufe2(led, [], offen_fuer('3304'))
+        pruef('F8 «Ł» (nicht Latin-1) blockiert ebenfalls; «é ü ö ä è à ç ñ» gehen durch', anzahl_uploads('3304') == 0 and any('LASTNAME' in x and 'U+0141' in x for x in z), z)
+        led = neu_ledger(); bestelle(led, '3305', lastName='Zoë Müller-Rodríguez', address1='Rue de l’Orée – 5 a', city='Genève')
+        z = stufe2(led, [], offen_fuer('3305'))
+        xml_3305 = next((x_ for n_, x_ in hoch if n_ == 'ORDERS_LX3305.xml'), '')
+        pruef('F8 typografische Satzzeichen (’ – NBSP) werden zu «\' - Leerzeichen» normalisiert und MIT Hinweis gemeldet; Umlaute/Akzente bleiben',
+              anzahl_uploads('3305') == 1 and "Rue de l'Orée - 5 a" in xml_3305 and 'Zoë Müller-Rodríguez' in xml_3305 and 'Genève' in xml_3305
+              and any('#3305' in x and 'Satzzeichen normalisiert' in x for x in z), (xml_3305[:400], z))
+
+        # ---------- F6: Hostname-Schutz ----------
+        pruef('F6 ist_hetzner_server: «ubuntu-4gb-nbg1-1» ja · Cloud-Namen und Ähnliches nein', ist_hetzner_server('ubuntu-4gb-nbg1-1') and ist_hetzner_server('ubuntu-4gb-') and not ist_hetzner_server('vm')
+              and not ist_hetzner_server('xubuntu-4gb-x') and not ist_hetzner_server('ubuntu-8gb-nbg1-1') and not ist_hetzner_server(''))
+        quelle_cj = open(os.path.join(HIER, 'cj_order_engine.py'), encoding='utf-8').read() if os.path.exists(os.path.join(HIER, 'cj_order_engine.py')) else ''
+        pruef('F6 gleiche Erkennung wie cj_order_engine.ist_server (Präfix «ubuntu-4gb-» in dessen Quelle)', not quelle_cj or 'startswith("ubuntu-4gb-")' in quelle_cj)
+        import subprocess
+        site_srv, site_cloud = os.path.join(td, 'site_srv'), os.path.join(td, 'site_cloud'); os.makedirs(site_srv); os.makedirs(site_cloud)
+        kopf_ = "import socket, sys, types\nm = types.ModuleType('betreiber_push')\nm.senden = lambda *a, **k: False\nm.CJ_BESTELLUNGEN = ''\nsys.modules['betreiber_push'] = m\n"     # nie der echte Push-Kanal
+        open(os.path.join(site_srv, 'sitecustomize.py'), 'w').write(kopf_ + "socket.gethostname = lambda: 'ubuntu-4gb-nbg1-1'\n")
+        open(os.path.join(site_cloud, 'sitecustomize.py'), 'w').write(kopf_ + "socket.gethostname = lambda: 'vm'\n")
+        sperre_pfad = os.path.join(td, 'f6.lock'); stempel_pfad = os.path.join(td, 'f6_stempel.json')
+
+        def start_(argv_, server_, extra_=None):
+            env_ = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': td, 'FORTURA_SPERRE': sperre_pfad, 'FORTURA_STEMPEL': stempel_pfad, 'SHOPIFY_ADMIN_TOKEN': 'x',
+                    'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'NO_PROXY': ''}
+            env_['PYTHONPATH'] = site_srv if server_ else site_cloud          # der Hostname wird in jedem Fall gespielt: der Test hängt nicht davon ab, auf welchem Rechner er läuft
+            env_.update(extra_ or {})
+            return subprocess.run([sys.executable, '-B', os.path.abspath(__file__)] + argv_, env=env_, capture_output=True, text=True, timeout=60)
+        r_ = start_([], True)
+        pruef('F6 Hetzner-Hostname (gespielt): Exit 0, klare Zeile, KEIN Lauf (weder Sperre noch Stempel noch Ledger angefasst)',
+              r_.returncode == 0 and 'Hetzner-Server' in r_.stdout and 'FORTURA_AUCH_SERVER=1' in r_.stdout and not os.path.exists(sperre_pfad) and not os.path.exists(stempel_pfad), (r_.returncode, r_.stdout, r_.stderr[-200:]))
+        r_ = start_(['--bestellt', '9999'], True)
+        pruef('F6 … auch die Handbefehle (--bestellt) ruhen dort: Exit 0, Zeile, nichts geschrieben', r_.returncode == 0 and 'Hetzner-Server' in r_.stdout and '#9999' not in r_.stdout, (r_.returncode, r_.stdout))
+        r_ = start_(['--bestellt', '9999'], True, {'FORTURA_AUCH_SERVER': '1'})
+        pruef('F6 FORTURA_AUCH_SERVER=1 hebt es bewusst auf (der Befehl läuft: «#9999 nicht im Fortura-Ledger»)', 'Hetzner-Server' not in r_.stdout and '#9999 nicht im Fortura-Ledger' in r_.stdout, (r_.returncode, r_.stdout, r_.stderr[-200:]))
+        r_ = start_(['--bestellt', '9999'], False)
+        pruef('F6 Cloud (echter Hostname): kein Schutz, der Befehl läuft', 'Hetzner-Server' not in r_.stdout and '#9999 nicht im Fortura-Ledger' in r_.stdout, (r_.returncode, r_.stdout, r_.stderr[-200:]))
+
+        pruef('Kein einziger Selbsttest-Push ging an den echten Kanal betreiber_push.senden', not echter_push, echter_push)
         gql = gql_ende
     finally:
         SPERRE = sperre_alt if 'sperre_alt' in locals() else SPERRE
         if 'pw_alt' in locals():
             paket_schreiben = pw_alt
         (LEDGER, PAKETE, SCHALTER, gql, frischer_feed, fx.FEED, fx.anmelden, fx.abmelden, fx.liste, fx.herunterladen, fx.hochladen, fx._curl, sys.argv) = alt
+        STEMPEL, PUSH, NOTIFY, fx.ordner_geaendert, bp_vorher, wdh_vorher = alt2
+        if bp_vorher is None:
+            sys.modules.pop('betreiber_push', None)
+        else:
+            sys.modules['betreiber_push'] = bp_vorher
+        if wdh_vorher is None:
+            os.environ.pop('FORTURA_UPLOAD_WIEDERHOLEN', None)
+        else:
+            os.environ['FORTURA_UPLOAD_WIEDERHOLEN'] = wdh_vorher
         shutil.rmtree(td, ignore_errors=True)
         FEED_MIN_ZEILEN, FEED_MAX_ALTER_H = feed_alt
         HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT = hier_alt, frisch_alt, timeout_alt
@@ -1282,6 +2034,12 @@ def selbsttest():
 if __name__ == '__main__':
     if '--selbsttest' in sys.argv:
         sys.exit(selbsttest())
+    if ist_hetzner_server() and os.environ.get('FORTURA_AUCH_SERVER') != '1':
+        # 08.12.2026 (Prüfer F6): Die Sperre oben gilt je Rechner. Läuft der Hetzner-Server wieder (Zugang FORTURA_FTP_* steht in seiner secrets.env), führen zwei Rechner mit je eigenem Ledger
+        # DIESELBE Bestellung aus → doppelte Ware. Bis ein Shopify-Marker beide verbindet, ruht die Engine dort: Exit 0, kein Upload, kein Ledger-Schreiben.
+        print('FORTURA: Hetzner-Server — die Bestell-Engine ruht hier (zwei Rechner mit je eigenem Ledger würden dieselbe Bestellung doppelt an Fortura senden; '
+              'ein gemeinsamer Shopify-Marker fehlt noch). Bewusst aufheben: FORTURA_AUCH_SERVER=1')
+        sys.exit(0)
     _sperre = _sperre_holen()
     if _sperre is None:
         print(f'FORTURA: ein anderer Lauf ist noch aktiv (Sperre {SPERRE}) — diesmal nichts getan')

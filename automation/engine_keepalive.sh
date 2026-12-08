@@ -677,8 +677,13 @@ python3 "$REPO/tools/gsc_schnappschuss.py" --faellig 2>/dev/null || true
 # 05.10.2026 Betreiber «jeder kauf muss auch automatisch auslösen bei fortuna»: Fortura-Positionen bezahlter Bestellungen
 # erkennen + Bestellpaket vorbereiten (Stufe 1; XML nach /home/ORDERS erst mit Fortura-Muster). Zeile nur bei Arbeit.
 # 13.10.2026 (Trockenlauf Fortura-Kette): ein Absturz/Timeout der Engine gab KEINE Zeile — dieselbe Stille wie «0 offen».
-_fo=$( cd "$REPO" && timeout 120 python3 "$REPO_AUTO/fortura_bestell_engine.py" 2>/dev/null ) || _fo="⚠️ FORTURA: unklar (Engine-Fehler oder Timeout) ${_fo}"
+# 08.12.2026 (Betriebs-Prüfer F4): timeout 240 statt 120 — dieselbe Zahl wie fortura_xml.ZEIT_ENGINE (ein Test pinnt sie: automation/test_fortura_verdrahtung.py). Feed-Abruf ≤ 30 s,
+# Upload ≤ 60 s statt 300 s, Login/Listen je ≤ 20 s (alle Grenzen in fortura_xml.py); gesund dauert ein Lauf ~25 s. Hostname ubuntu-4gb-* (Hetzner): die Engine ruht dort selbst (F6).
+_fo=$( cd "$REPO" && timeout 240 python3 "$REPO_AUTO/fortura_bestell_engine.py" 2>/dev/null ) || _fo="⚠️ FORTURA: unklar (Engine-Fehler oder Timeout) ${_fo}"
 printf '%s\n' "$_fo" | grep -v "^FORTURA: 0 offen" | grep -v "^$" || true
+# 08.12.2026 (Betriebs-Prüfer F1/R1): TOTMANN-WÄCHTER — meldet (Zeile + Handy-Push, einmal je Tag), wenn eine Fortura-Bestellung offen ist und die Engine seit 3 h keinen Lauf beendet hat oder der Zugang
+# fehlt/abgelehnt ist. SCHWEIGT, wenn nichts offen ist. Rein lesend, kein Dauerläufer (kein eigener Prozess, nichts in der Startliste); Doku: dropship/automation-verbessern-0812/FORTURA-BAU-0812.md
+[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }
 # 29.09.2026 Betreiber «jeden tag ein verkauf machen»: Ziel sichtbar in jeder Meldung (fremde, nicht erstattete Käufe je Tag).
 python3 "$REPO_AUTO/verkauf_ziel.py" 2>/dev/null || echo "VERKAUF-ZIEL: unklar (Skript fehlt)"
 # 06.10.2026: zeitlich begrenzte Aktion (abendaktion.py) nach Ablauf zurückstellen — Leiste + Warenkorb-Zeitbedingung; Rabatt läuft selbst aus.

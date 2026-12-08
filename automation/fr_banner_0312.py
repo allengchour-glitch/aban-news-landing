@@ -13,6 +13,11 @@ WAS ES TUT: je Schlüssel (Suffix) ein französischer Wert, nur wenn der deutsch
   SCHARF=1 python3 automation/fr_banner_0312.py     # registriert, liest zurück
   python3 automation/fr_banner_0312.py --selbsttest
 Rückweg: die Übersetzungen unter dem NEUEN Schlüssel sind zusätzlich; nach dem Banner-Rückbau am 25.12. bleiben sie ohne Wirkung liegen.
+
+08.12.2026 (Prüfung wf_4cb29a16-89e, Befund 3): Für den Block `ls_announce_xmas` pflegt SEITDEM die Anlass-Wache (anlass_lieferzeit_wache.py; Felder text_fr / text_datum_fr / danach_fr in
+data/anlass_kollektionen.json) die französische Fassung selbst — nach jedem Schreiben des deutschen Textes mit frischem Digest und Rücklesen (outdated-Übersetzungen werden ausgeliefert!).
+Dieses Skript ist darum für diesen Block nur noch der Erstanstoss vom 03.12.: es registriert PLAN[0]/[1] nur, solange der deutsche Wortlaut noch der ALT-Text ist (fail-closed in plan()), und
+überschreibt den Wache-Stand nie. Es ist nirgends im Aufseher verdrahtet.
 """
 import os
 import sys

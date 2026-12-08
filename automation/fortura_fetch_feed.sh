@@ -48,10 +48,26 @@ esac
 
 # 1) Login → SID
 # 04.10.2026: --max-time, damit ein hängender Login/Download den Tageslauf nicht ewig blockiert (Lauf sonst ohne Ende).
-ANTWORT=$(curl -sS -k --max-time 120 -X POST "$B/webapi/entry.cgi" \
-  --data-urlencode "api=SYNO.API.Auth" --data-urlencode "version=6" --data-urlencode "method=login" \
-  --data-urlencode "account=$FORTURA_FTP_USER" --data-urlencode "passwd=$FORTURA_FTP_PW" \
-  --data-urlencode "session=FileStation" --data-urlencode "format=sid") \
+# 08.12.2026 (Prüfer F7): Konto und Passwort gehen über die STANDARDEINGABE von curl (`-K -`), NIE als Argument — ein Argument steht in /proc/<pid>/cmdline und in `ps` für jeden
+# Prozess auf dem Rechner. printf ist in bash eingebaut (kein neuer Prozess, kein argv). Die Werte werden für die curl-Konfiguration maskiert (Rückstrich, Anführungszeichen,
+# Zeilenumbruch) — dieselbe Regel wie automation/fortura_zugang.py (_cfg_wert/_login_config). Die TLS-Prüfung bleibt aus (-k, Sandkasten-Proxy): bewusst unverändert,
+# vermerkt in dropship/automation-verbessern-0812/FORTURA-BAU-0812.md. Beweis: automation/fortura_fetch_feed_test.py (curl-Attrappe im PATH zeichnet die Argumentliste auf).
+cfg_wert() {
+  local s=$1
+  s=${s//\\/\\\\}
+  s=${s//\"/\\\"}
+  s=${s//$'\n'/\\n}
+  s=${s//$'\r'/\\r}
+  printf '"%s"' "$s"
+}
+login_cfg() {
+  local kv
+  printf 'url = %s\nrequest = "POST"\n' "$(cfg_wert "$B/webapi/entry.cgi")"
+  for kv in "api=SYNO.API.Auth" "version=6" "method=login" "account=$FORTURA_FTP_USER" "passwd=$FORTURA_FTP_PW" "session=FileStation" "format=sid"; do
+    printf 'data-urlencode = %s\n' "$(cfg_wert "$kv")"
+  done
+}
+ANTWORT=$(login_cfg | curl -sS -k --max-time 120 -K -) \
   || abbruch "Login-Anfrage an $SERVER abgebrochen (curl $?) — Lieferant, nicht die Zugangsdaten"
 # Die Antwort wird nur bei einem Fehler (höchstens 60 Zeichen) gezeigt; bei Erfolg steht die Sitzungs-ID darin und bleibt unsichtbar.
 URTEIL=$(printf '%s' "$ANTWORT" | python3 -c '

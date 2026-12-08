@@ -116,7 +116,9 @@ def _curl_stdin(config_text, timeout=60):
 
 
 def _cfg_wert(s):
-    return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    """Wert für eine curl-Konfigurationszeile: in Anführungszeichen, Rückstrich/Anführungszeichen/Zeilenumbruch maskiert (08.12.2026 F7: auch \\n und \\r —
+    ein Zeilenumbruch im Wert würde die Konfigurationszeile abreissen und die Folgezeilen als eigene Befehle lesen lassen)."""
+    return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r') + '"'
 
 
 def _login_config(basis, benutzer, passwort):
@@ -309,6 +311,7 @@ def selbsttest():
             # 6 das Passwort steht in der Konfiguration (Standardeingabe) richtig maskiert, nie in der Urteil-Ausgabe
             cfg = _login_config('https://x.invalid', USER, PW)
             assert 'passwd=' in cfg and '\\"f' in cfg and '\\\\g' in cfg, cfg; n += 1
+            assert _cfg_wert('a\nb\rc') == '"a\\nb\\rc"' and '\n' not in _cfg_wert('a\nb\rc') and '\r' not in _cfg_wert('a\nb\rc'); n += 1   # 08.12.2026 F7: kein rohes Zeilenende im Konfigurationswert
             for u in (anmelden_probe(USER, PW, runner=Stumm(antwort(success=False, error={'code': 400}))),
                       anmelden_probe(USER, PW, runner=Stumm(OK))):
                 # repr() maskiert Rückstrich/Anführungszeichen — das Passwort steht dort nie als Rohtext. Darum den ROHEN Text prüfen.

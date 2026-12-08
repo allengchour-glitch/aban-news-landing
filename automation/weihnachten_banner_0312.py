@@ -18,6 +18,11 @@ WAS ES TUT (sections/header-group.json, Section `header_announcements_9jGBFp`, M
   python3 automation/weihnachten_banner_0312.py --selbsttest # ohne Netz
 
 Rückweg ohne Skript: Sicherung theme_backup/sections__header-group.json.vor-xmas-banner-0312 per themeFilesUpsert zurückschreiben.
+
+08.12.2026 (Prüfung wf_4cb29a16-89e, Befund 12): SEIT DEM führt die Anlass-Wache (anlass_lieferzeit_wache.py, data/anlass_kollektionen.json → band.block = ls_announce_xmas) Text und Link dieses Blocks
+selbst — mit Datum, Bestellschluss und französischer Fassung. Dieses Skript trägt noch den ALTEN Text («meist in 2–3 Werktagen bei dir»); ein Wiederholungslauf würde den Wache-Text bei jedem
+SCHARF-Lauf auf dieses alte Versprechen zurücksetzen. Darum BRICHT es ab (Exit 5), solange die Config den Block führt — auch im Trockenlauf. Erlaubt bleiben --zurueck (der Rückbau am 25.12.,
+Befehl der Saison-Wache), --pruefen und --selbsttest. Den Block neu anlegen, falls er fehlt: von Hand im Theme-Editor oder diese Sperre nur mit Absicht und danach die Wache laufen lassen.
 """
 import copy
 import json
@@ -28,6 +33,7 @@ import time
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 
+TABELLE = os.path.join(HIER, "..", "data", "anlass_kollektionen.json")
 HG = "sections/header-group.json"
 SEK = "header_announcements_9jGBFp"
 BLOCK = "ls_announce_xmas"
@@ -39,6 +45,24 @@ MAX_TEXT = 140
 
 EINSTELLUNGEN = {"text": TEXT, "link": LINK, "font": "var(--font-subheading--family)", "font_size": "0.875rem", "weight": "",
                  "letter_spacing": "normal", "case": "none"}
+
+
+def wache_fuehrt_block(tab=None):
+    """True, wenn data/anlass_kollektionen.json den Block BLOCK als «band» eines Anlasses führt (dann schreibt ihn die Anlass-Wache). Nicht lesbar → True (fail-closed: im Zweifel nichts überschreiben)."""
+    try:
+        if tab is None:
+            tab = json.load(open(TABELLE, encoding="utf-8"))
+        return any(isinstance(a.get("band"), dict) and a["band"].get("block") == BLOCK for a in tab.get("anlaesse") or [])
+    except (OSError, ValueError, AttributeError, TypeError):
+        return True
+
+
+def abbruch_grund(zurueck, tab=None):
+    """Text, warum dieser Lauf nicht schreiben darf (oder None). Der Rückbau (--zurueck) ist immer erlaubt."""
+    if zurueck or not wache_fuehrt_block(tab):
+        return None
+    return (f"ABBRUCH: Block {BLOCK} wird von der Anlass-Wache geführt (data/anlass_kollektionen.json → band.block). Dieses Skript trägt den ALTEN Text und würde den Wache-Text auf das alte "
+            "Versprechen zurücksetzen. Erlaubt: --zurueck, --pruefen, --selbsttest.")
 
 
 def zerlegen(raw):
@@ -164,6 +188,18 @@ def selbsttest():
             gleich(f"fail-closed: {name}", "kein Fehler", "ValueError")
         except ValueError:
             gleich(f"fail-closed: {name}", "ValueError", "ValueError")
+    # 08.12.2026 (Befund 12): die Wache führt den Block → Setzen/Aktualisieren bricht ab, der Rückbau nicht
+    fuehrt = {"anlaesse": [{"handle": "weihnachten-2026", "band": {"block": BLOCK, "text": "t"}}]}
+    gleich("Wache führt den Block → True", wache_fuehrt_block(fuehrt), True)
+    gleich("anderer Block → False", wache_fuehrt_block({"anlaesse": [{"band": {"block": "ls_announce_4"}}]}), False)
+    gleich("Anlass ohne Band → False", wache_fuehrt_block({"anlaesse": [{"handle": "x"}]}), False)
+    gleich("leere Tabelle → False", wache_fuehrt_block({}), False)
+    gleich("Band kein Objekt → False (kein Absturz)", wache_fuehrt_block({"anlaesse": [{"band": "x"}]}), False)
+    gleich("Tabelle kaputt → True (fail-closed)", wache_fuehrt_block({"anlaesse": 5}), True)
+    gleich("Setzen/Aktualisieren bricht ab", abbruch_grund(False, fuehrt) is not None and abbruch_grund(False, fuehrt).startswith("ABBRUCH"), True)
+    gleich("Rückbau --zurueck bleibt erlaubt", abbruch_grund(True, fuehrt), None)
+    gleich("führt die Wache den Block nicht, läuft das Skript wie bisher", abbruch_grund(False, {"anlaesse": []}), None)
+    gleich("die AUSGELIEFERTE Tabelle führt den Block (sonst wäre die Sperre unwirksam)", wache_fuehrt_block(), True)
     print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
@@ -209,6 +245,10 @@ def main(argv):
     from main_theme import gid
     zur = "--zurueck" in argv
     scharf = os.environ.get("SCHARF") == "1"
+    grund = abbruch_grund(zur)
+    if grund:
+        print(grund)
+        return 5
     th = gid(frisch=True)
     raw, md5 = lesen(th)
     try:

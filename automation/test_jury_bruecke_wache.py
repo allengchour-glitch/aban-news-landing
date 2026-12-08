@@ -8,7 +8,9 @@ Die Mutationsprobe baut je Schutzbedingung eine KAPUTTE Kopie (ein Textersatz in
 Kanarienvogel als eine Probe, die stillschweigend nichts mehr mutiert).
 
 Kein Netz, keine echten Marken, kein echter Jury-Cache: alles läuft im Wegwerf-Verzeichnis; die echten Dateien werden nicht angefasst.
-  python3 automation/test_jury_bruecke_wache.py      # Exit 0 = Original + Kopie grün und jeder Mutant rot (≈ 10 s)
+Zeit: der Aufseher wartet auf die täglichen Prüfungen synchron (timeout 900 für ALLE), darum bleibt dieser Test kurz: die Echtzeitprobe des Selbsttests (1 s gegen einen trägen Wegwerf-Server,
+curl --max-time) läuft nur im grünen Lauf am Original, an der Kopie und beim einen Mutanten, den nur sie entdeckt (NUR_ECHTZEIT); alle übrigen Mutanten laufen mit JURY_BRUECKE_OHNE_ECHTZEIT=1.
+  python3 automation/test_jury_bruecke_wache.py      # Exit 0 = Original + Kopie grün und jeder Mutant rot (≈ 20 s)
 """
 import os
 import py_compile
@@ -24,6 +26,9 @@ DATEIEN = (WACHE, "gemini_jury.py", "zweitmodell.py", "jury_sitzung.py")  # die 
 BS = chr(92)  # Rückstrich: die Anker für WARN müssen die Escape-Folge «\u26a0\ufe0f» als TEXT enthalten, nicht das Zeichen selbst
 ANKER_WARN = 'WARN = "' + BS + 'u26a0' + BS + 'ufe0f"'
 NEU_WARN = 'WARN = "' + BS + 'u26a0"'
+
+MUT_MAX_TIME = "curl ohne --max-time (träger Server hält den Lauf auf)"
+NUR_ECHTZEIT = (MUT_MAX_TIME,)  # nur dieser Mutant wird erst von der Echtzeitprobe (träger Server) entdeckt; alle anderen laufen ohne sie
 
 # (Name, Datei, Anker = EXAKT einmal im Quelltext, Ersatz)
 MUTANTEN = [
@@ -65,6 +70,19 @@ MUTANTEN = [
     ("Mindestgrösse 2000 Bytes ausgebaut", WACHE, "len(r.stdout) >= 2000", "len(r.stdout) >= 0"),
     ("curl ohne Protokoll-Beschränkung (file:// erlaubt)", WACHE, '"--proto", "=http,https", "--proto-redir", "=http,https",\n              ', ""),
     ("Zeitbudget des Downloads ignoriert", WACHE, "if rest >= 3 else None", "if True else None"),
+    # ── Nachbesserung 08.12.2026 (unabhängiger Prüfer C4): Download-Grenzen, Verdrahtung der Groq-Marken, Randfälle — jeder dieser Mutanten hatte den alten Selbsttest überlebt
+    ("curl ohne --max-filesize (beliebig grosse Datei wird geladen)", WACHE, '"--max-filesize", str(DL_MAX_BYTES), ', ""),
+    (MUT_MAX_TIME, WACHE, '"--max-time", str(int(frist)), ', ""),
+    ("Frist des Aufrufs ignoriert den Rest des Budgets (min(frist, rest) → frist)", WACHE, "holen_curl(url, min(frist, rest))", "holen_curl(url, frist)"),
+    ("Gesamtbudget des Downloads 4000 s statt 40 s", WACHE, "DL_BUDGET_S = 40  #", "DL_BUDGET_S = 4000  #"),
+    ("Frist je Video 200 s statt 20 s", WACHE, "DL_FRIST_S = 20  #", "DL_FRIST_S = 200  #"),
+    ("Groq-Marken gelten 20 min statt 6 h (Verdrahtung in standard_eingaben)", WACHE,
+     '"groq": [(z._groq_leer_marke(n), z.LEER_GUELTIG_S) for n in range(1, k + 1)]', '"groq": [(z._groq_leer_marke(n), 1200) for n in range(1, k + 1)]'),
+    ("Groq-Marken: der letzte Schlüssel fehlt (range(1, k))", WACHE, "for n in range(1, k + 1)]", "for n in range(1, k)]"),
+    ("Erholt-Regel ohne «neu is not None» (Absturz, wenn keine frische Marke da ist)", WACHE,
+     "erholt = leer and neu is not None and t_api is not None and t_api > neu + ERHOLT_MARGE_S", "erholt = leer and t_api is not None and t_api > neu + ERHOLT_MARGE_S"),
+    ("Marke aus der Zukunft gilt nicht (Uhrabweichung)", WACHE, "if not jetzt - mt < gueltig:  # MUT marke_gueltig", "if not 0 <= jetzt - mt < gueltig:  # MUT marke_gueltig"),
+    ("unlesbare Reel-Quelle zählt als «ohne Urteil» statt «nicht prüfbar»", WACHE, 'return "unpruefbar", None\n    if v is None:', 'return "ohne", None\n    if v is None:'),
     # ── CLI-Vertrag
     ("main() ohne Fangnetz (blinder Lauf schweigt nicht mehr sauber)", WACHE, "    except Exception as ex:  # noqa: BLE001 — ein blinder Wächter", "    except ZeroDivisionError as ex:  # noqa: BLE001 — ein blinder Wächter"),
     ("unbekannte Option endet mit Exit 0", WACHE, 'file=sys.stderr)\n        return 2', 'file=sys.stderr)\n        return 0'),
@@ -92,8 +110,16 @@ def kopie(wurzel, mutant=None):
     return os.path.join(ordner, WACHE), None
 
 
-def selbsttest(pfad):
-    r = subprocess.run([sys.executable, pfad, "--selbsttest"], capture_output=True, text=True, timeout=180, cwd=os.path.dirname(pfad))
+def selbsttest(pfad, echtzeit=True):
+    """Startet `--selbsttest` der Wache an `pfad`. Mit echtzeit=False entfällt die Echtzeitprobe des Selbsttests (1 s Wartezeit gegen einen trägen Server, JURY_BRUECKE_OHNE_ECHTZEIT=1):
+    der Aufseher wartet synchron auf die täglichen Prüfungen, darum läuft sie nur dort, wo sie gebraucht wird — im grünen Lauf am Original und an der Kopie und beim Mutanten,
+    der nur sie entdeckt. Ein Mutant, der sie bräuchte und ohne sie läuft, bliebe grün — und würde als ÜBERLEBT gemeldet, nie stillschweigend durchgewunken."""
+    env = dict(os.environ)
+    if echtzeit:
+        env.pop("JURY_BRUECKE_OHNE_ECHTZEIT", None)
+    else:
+        env["JURY_BRUECKE_OHNE_ECHTZEIT"] = "1"
+    r = subprocess.run([sys.executable, pfad, "--selbsttest"], capture_output=True, text=True, timeout=180, cwd=os.path.dirname(pfad), env=env)
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -120,7 +146,7 @@ def main():
             if f:
                 fehler.append(f"Mutant «{m[0]}»: {f}")
                 continue
-            rc, out = selbsttest(pfad)
+            rc, out = selbsttest(pfad, echtzeit=m[0] in NUR_ECHTZEIT)
             if rc == 0:
                 fehler.append(f"Mutant ÜBERLEBT: «{m[0]}» — der Selbsttest bleibt grün, obwohl die Bedingung fehlt")
             else:

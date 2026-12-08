@@ -2024,9 +2024,20 @@ def social_sperre():
 # FAIL-CLOSED: nur was AUSDRÜCKLICH in AMPEL_DAUERPOSTEN steht, darf leise werden (neue Prüfung, Tippfehler → voll). Bestellungen, Zahlungen,
 # Disputes, Lieferbarkeit, Sicherheit und die Ampel selbst stehen in AMPEL_IMMER_VOLL (gewinnt gegen DAUERPOSTEN); jeder Text mit «⛔» ist
 # immer voll. Der Handy-Bot (handy_bot.py, «status» + Tagesbericht) bekommt als Aufrufer weiter die ganze Liste und verbraucht keinen Zustand.
-# STARTER: engine_keepalive.sh ruft die Ampel stündlich (Zeile «betreiber_ampel.py»). Zustand: /tmp/_ampel_gesehen.json (nach einem Wipe druckt
-# der nächste Lauf einmal alles). Test + Mutationsprobe: automation/test_ampel_delta.py — klassifiziert JEDE Prüfung (neue Prüfung ohne Eintrag = rot).
-AMPEL_ZUSTAND_DATEI = "/tmp/_ampel_gesehen.json"        # Test/Server: Umgebungsvariable AMPEL_GESEHEN_DATEI
+# STARTER: engine_keepalive.sh (Zeile «betreiber_ampel.py») ruft die Ampel — und DREI Aufrufer starten engine_keepalive.sh: der LESER (Stundenroutine
+# trig_01Uy3z…, stündlich um :07; Ausgabe = Bash-Werkzeug der Sitzung), der AUFSEHER (fixer_keepalive.sh mit `OHNE_AUFSEHER=1`, alle ~20 min, Ausgabe nur
+# in /tmp/engine_keepalive_vom_aufseher.log) und der Neustart-HOOK (autostart.sh, Ausgabe nur in /tmp/engine_keepalive_vom_hook.log).
+# DER ZUSTAND GEHÖRT DEM LESER (Nachbesserung 08.12., Prüfer-Mangel 1): ein gemeinsamer Zustand machte die beiden Log-Aufrufer zu stillen Verbrauchern.
+# Gemessen 08.12.: GROQ-KONTINGENT («Text-KI seit 21 h am Tageslimit») stand um 09:50 UTC nur im Aufseher-Log voll und war für den Leser danach «bekannt»;
+# Modellrechnung 08.12.: nur 18,5 % der neuen Befunde erreichen den Leser im ersten Lauf danach, mit eigenem Zustand je Kanal 100 %.
+# Darum je Kanal eine eigene Datei: Leser /tmp/_ampel_gesehen.json, Log-Kanäle /tmp/_ampel_gesehen_<kanal>.json. Kanal = der Name aus der Standardausgabe
+# `engine_keepalive_vom_<kanal>.log`, sonst «aufseher» bei OHNE_AUFSEHER=1; alles andere ist der Leser. Nach einem Wipe druckt der nächste Lauf je Kanal einmal alles.
+# NEUER Aufrufer, dessen Ausgabe niemand liest? Ausgabe nach /tmp/engine_keepalive_vom_<name>.log leiten (oder AMPEL_GESEHEN_DATEI setzen) — sonst verbraucht er
+# den Zustand des Lesers (so wie vor der Nachbesserung); der Test merkt es NICHT, er kennt nur die zwei heutigen Aufrufer.
+# Test + Mutationsprobe: automation/test_ampel_delta.py — klassifiziert JEDE Prüfung (neue Prüfung ohne Eintrag = rot).
+AMPEL_ZUSTAND_DATEI = "/tmp/_ampel_gesehen.json"        # Zustand des LESERS; Test/Server: Umgebungsvariable AMPEL_GESEHEN_DATEI (gewinnt gegen den Kanal)
+AMPEL_ZUSTAND_VERSION = 2                               # 2 = Zustand je Kanal; die gemeinsame Datei «v1» (von den Log-Läufen mitverbraucht) zählt nicht
+AMPEL_LOG_KANAL = re.compile(r"^engine_keepalive_vom_([A-Za-z0-9_-]{1,32})\.log\Z")   # Standardausgabe eines Log-Aufrufers (Hook, Aufseher)
 AMPEL_WIEDERHOLUNG_S = 24 * 3600
 AMPEL_ALLE_HINWEIS = "python3 automation/betreiber_ampel.py --alle zeigt alles"
 # Dürfen als unveränderter Dauerposten leise werden (höchstens 1× je 24 h voll). Neue Prüfungen hier NUR eintragen, wenn sie weder Bestellungen,
@@ -2038,14 +2049,16 @@ AMPEL_DAUERPOSTEN = frozenset({
     "video_deckel", "tiktok_queue_alt", "ki_textstufe", "groq_kontingent", "eimer_tief", "ki_guthaben", "codex_github", "server_waechter",
     "judgeme_verdacht", "startseiten_optik", "startseiten_gewicht", "such_boosts", "social_sperre", "gsc_tot", "index_stand",
     "chatgpt_landeseiten", "ki_antworten", "wearable_seo", "koll_versprechen", "koll_leer", "texte_angehalten", "cj_suche_tor",
-    "waisen_verzeichnis", "offene_punkte"})
+    "waisen_verzeichnis"})
 # NIE unterdrückt: Bestellungen (SKU-Erkennung, Kassen-Tarife, Gewinn/Verlust, Werbetest-Kauf, Grow-Zähler), Zahlungen (Shopify-Rechnung,
 # BigBuy-Guthaben), Disputes (CJ), Lieferbarkeit (Klingen/Waffen, CJ ausgelistet, Fortura-Bestand, Lieferdatum/-gebiet/-block), Sicherheit
-# (Bankangabe im Repo) und die Ampel selbst (Zugang weg).
+# (Bankangabe im Repo) und die Ampel selbst (Zugang weg); dazu «offene_punkte»: sein einziges Signal IST die Zahl («1 Punkte» → «5 Punkte»), und die
+# Normalisierung macht Zahlen unsichtbar (Nachbesserung 08.12., Prüfer-Mangel 3). Dasselbe gilt allgemein für jeden Zähler, dessen Text sich nur in
+# Ziffern ändert (z. B. «GOOGLE: 33 Blocker» → «330»): BEKANNTE GRENZE der Regel, höchstens 1× je 24 h sichtbar — Folgeaufgabe je Prüfung mit Schwelle.
 AMPEL_IMMER_VOLL = frozenset({
     "zugang_weg", "waffen_netz", "cj_sku_netz", "druck_profil_netz", "cj_nachpruefung_netz", "kassen_sentinel_netz", "shopify_rechnung",
     "bigbuy_ticket", "cj_dispute_1017", "liechtenstein_gesperrt", "klingen_pingpong", "verlust_kaufbar", "kassen_lieferdatum", "werbetest",
-    "verkauf_gewinn", "fortura_bestand_alter", "grow_zaehler", "drafts_ohne_quittung", "fortura_zugang", "alter_lieferblock", "iban_grep"})
+    "verkauf_gewinn", "fortura_bestand_alter", "grow_zaehler", "drafts_ohne_quittung", "fortura_zugang", "alter_lieferblock", "iban_grep", "offene_punkte"})
 
 
 def _alle_pruefungen():
@@ -2092,13 +2105,13 @@ def _ampel_hash(text):
 
 
 def _ampel_zustand_lesen(pfad):
-    """{Name: {"h": Hash, "t": Zeit der letzten VOLLEN Ausgabe}} oder {} — Datei fehlt, kaputt, fremde Version oder Müll im Eintrag: dann gilt der
-    Posten (oder alles) als neu und wird voll gedruckt (fail-open). Ein Zeitstempel aus der Zukunft oder NaN/inf bleibt stehen: ampel_delta behandelt
+    """{Name: {"h": Hash, "t": Zeit der letzten VOLLEN Ausgabe}} oder {} — Datei fehlt, kaputt, fremde oder alte Version (auch die gemeinsame «v1» aus der Zeit
+    vor der Kanal-Trennung) oder Müll im Eintrag: dann gilt der Posten (oder alles) als neu und wird voll gedruckt (fail-open). Ein Zeitstempel aus der Zukunft oder NaN/inf bleibt stehen: ampel_delta behandelt
     ihn als fällig (voll)."""
     try:
         with open(pfad, encoding="utf-8") as f:
             d = json.load(f)
-        if not isinstance(d, dict) or d.get("v") != 1 or not isinstance(d.get("posten"), dict):
+        if not isinstance(d, dict) or d.get("v") != AMPEL_ZUSTAND_VERSION or not isinstance(d.get("posten"), dict):
             return {}
         aus = {}
         for k, v in d["posten"].items():
@@ -2119,7 +2132,7 @@ def _ampel_zustand_schreiben(pfad, zustand, jetzt):
         fd, tmp = tempfile.mkstemp(prefix=".ampel_gesehen.", suffix=".tmp", dir=os.path.dirname(os.path.abspath(pfad)))
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump({"v": 1, "stand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt)), "posten": zustand},
+                json.dump({"v": AMPEL_ZUSTAND_VERSION, "stand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt)), "posten": zustand},
                           f, ensure_ascii=False, separators=(",", ":"))
             os.replace(tmp, pfad)
         except BaseException:
@@ -2165,7 +2178,7 @@ def ampel_delta(posten, zustand, jetzt, wiederholung_s=None, dauerposten=None, i
 
 def _ampel_aufrufer_braucht_alles(ppid=None):
     """True, wenn der Elternprozess handy_bot.py ist: sein «status» und der Tagesbericht gehen aufs Handy des Betreibers und brauchen die ganze
-    Liste; sein Aufruf darf auch den Zustand des Aufseher-Laufs nicht verbrauchen (sonst sähe der Aufseher einen neuen Posten nie). Nicht
+    Liste; sein Aufruf darf auch den Zustand des Lesers nicht verbrauchen (sonst sähe die Stundenroutine einen neuen Posten nie). Nicht
     erkennbar (kein /proc, Fehler) → False, dann gilt die Delta-Ausgabe."""
     try:
         with open(f"/proc/{os.getppid() if ppid is None else ppid}/cmdline", "rb") as f:
@@ -2174,9 +2187,52 @@ def _ampel_aufrufer_braucht_alles(ppid=None):
         return False
 
 
+def _ampel_stdout_ziel():
+    """Ziel der Standardausgabe dieses Prozesses (Linux: /proc/self/fd/1), sonst None. Aufseher und Hook hängen die Ausgabe von engine_keepalive.sh an ein Log
+    (`>> /tmp/engine_keepalive_vom_<kanal>.log`, gemessen 08.12.), das Bash-Werkzeug der Sitzung schreibt in eine eigene Datei je Aufruf (…/tasks/<id>.output)."""
+    try:
+        return os.readlink("/proc/self/fd/1")
+    except OSError:
+        return None
+
+
+def _ampel_kanal_aus(ziel, umgebung):
+    """Reine Entscheidung (testbar): wer ruft? None = der LESER, dessen Ausgabe jemand liest (Stundenroutine, Handarbeit, Pipe, Terminal). Sonst der Name eines
+    LOG-Kanals, dessen Ausgabe nur in einer Datei landet: «hook», «aufseher», … aus der Standardausgabe `engine_keepalive_vom_<kanal>.log` (auch mit dem Zusatz
+    « (deleted)», wenn das Log weggeräumt wurde und der Prozess noch hineinschreibt); ohne erkennbares Log gilt OHNE_AUFSEHER=1 (so ruft der Aufseher) als «aufseher».
+    Im Zweifel (unbekannte Datei, kein /proc) gilt der Leser: ein Fehlgriff kostet höchstens den alten Zustand (ein Log-Lauf verbraucht den Zustand des Lesers), nie die Zeile."""
+    if isinstance(ziel, str):
+        if ziel.endswith(" (deleted)"):
+            ziel = ziel[:-len(" (deleted)")]
+        m = AMPEL_LOG_KANAL.match(os.path.basename(ziel))
+        if m:
+            return m.group(1)
+    if (umgebung or {}).get("OHNE_AUFSEHER") == "1":
+        return "aufseher"
+    return None
+
+
+def _ampel_kanal():
+    """Der Kanal DIESES Aufrufs (Standardausgabe + Umgebung). Jeder Fehler → None (Leser): die Ampel darf an der Erkennung nie scheitern."""
+    try:
+        return _ampel_kanal_aus(_ampel_stdout_ziel(), os.environ)
+    except Exception:
+        return None
+
+
+def _ampel_zustand_pfad(kanal, basis=None):
+    """Zustandsdatei des Kanals: der Leser (None) hat die Standarddatei, ein Log-Kanal eine eigene daneben (`…_<kanal>.json`)."""
+    basis = AMPEL_ZUSTAND_DATEI if basis is None else basis
+    if not kanal:
+        return basis
+    wurzel, endung = os.path.splitext(basis)
+    return f"{wurzel}_{kanal}{endung}"
+
+
 def main(argv=None, jetzt=None, pruefungen=None, zustand_pfad=None):
-    """Druckt die «BRAUCHT DICH»-Zeile. Ohne Argument (so ruft sie der Aufseher): Neues, Gekipptes, Geschütztes und alle 24 h die Dauerposten voll,
-    die übrigen als Zählzeile. `--alle` (und der Handy-Bot als Aufrufer): wie früher alles, Zustand unberührt. Parameter nur für Tests."""
+    """Druckt die «BRAUCHT DICH»-Zeile. Ohne Argument (so ruft engine_keepalive.sh sie für Leser, Aufseher und Hook): Neues, Gekipptes, Geschütztes und alle 24 h
+    die Dauerposten voll, die übrigen als Zählzeile — der Zustand gehört dem KANAL des Aufrufers (Leser = Standarddatei, Log-Aufrufer = eigene Datei).
+    `--alle` (und der Handy-Bot als Aufrufer): wie früher alles, Zustand unberührt. Parameter nur für Tests."""
     argv = sys.argv[1:] if argv is None else argv
     posten = _ampel_sammeln(pruefungen)
     if not posten:
@@ -2185,7 +2241,7 @@ def main(argv=None, jetzt=None, pruefungen=None, zustand_pfad=None):
         print("BRAUCHT DICH: " + " · ".join(t for _, t in posten))
         return
     jetzt = time.time() if jetzt is None else jetzt
-    pfad = zustand_pfad or os.environ.get("AMPEL_GESEHEN_DATEI") or AMPEL_ZUSTAND_DATEI
+    pfad = zustand_pfad or os.environ.get("AMPEL_GESEHEN_DATEI") or _ampel_zustand_pfad(_ampel_kanal())
     try:
         voll, bekannt, neu = ampel_delta(posten, _ampel_zustand_lesen(pfad), jetzt)
         teile = [t for _, t, _ in voll] + ([f"+{bekannt} bekannte Dauerposten ({AMPEL_ALLE_HINWEIS})"] if bekannt else [])
