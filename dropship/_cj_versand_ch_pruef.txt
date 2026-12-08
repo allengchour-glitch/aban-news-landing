@@ -19084,3 +19084,16 @@ memory-foam-autositzkissen-779d0b	1446373722075303936	16	14.37	ok	landeseite
 oculus-quest-2-controller-schutzhulle-573760	1580187671018876928	16	6.01	ok	landeseite
 casual-sneaker-629900	2607091142011620900	16	12.63	ok	landeseite
 smart-watch-mit-herzfrequenzmessung-623100	2503111012271623300	7	6.46	ok	landeseite
+ausziehbarer-gaming-controller-fur-mobilgerate-011008	1574626161450299392	7	9.01	ok	landeseite
+solar-kurbelradio-mit-taschenlampe-9c521b	86E16E93-C0A3-486A-9A53-89A3ADDFC2C4	7	9.55	ok	landeseite
+retro-hiking-leder-schuhe-fur-herren-601300	2607060627111602100	16	22.61	ok	landeseite
+controller-halterung-fur-ps4-ps5-xbox-311744	1567481210761392128	16	5.55	ok	landeseite
+gt4max-smartwatch-mit-bluetooth-telefonie-629700	2411301430461620100	7	8.64	ok	landeseite
+massagekissen-fur-auto-und-zuhause-4c8ea8	2608060742201613100	7	34.79	ok	landeseite
+retro-freizeit-sneaker-fur-sport-und-alltag-602800	2607050538151603400	16	14.75	ok	landeseite
+aufblasbarer-kindersitz-fur-das-auto-efa7e4	9CBD5BDA-03C1-46E0-A4D7-BE5D6630BD35	16	15.70	ok	landeseite
+t95-smart-tws-2-in-1-bluetooth-gesundheits-wat-608600	2411150914421608800	6	9.19	ok	landeseite
+performance-sneakers-fur-teenager-601400	2607050319171602000	16	14.75	ok	landeseite
+smartwatch-mit-android-os-sportfunktionen-610400	2411140150421610500	7	8.46	ok	landeseite
+gurt-clip-fur-schwangerschaft-ec4fd4	07AE2138-9BD1-4B86-859C-7EEDCC1C42B1	16	10.55	ok	landeseite
+bequemer-mesh-sneaker-fur-herren-601500	2607050231391602200	16	14.75	ok	landeseite
