@@ -167,3 +167,77 @@ Danach A3 (Betrieb, nicht Engine): (1) die Schritte 1–8 aus dem Playbook in di
 
 Die vier neuen Dateien löschen (`git status` zeigt sie als nicht verfolgt); sonst wurde nichts geändert. Laufzeitdateien entstehen erst im Betrieb (`/tmp/fortura_mails/`, `dropship/_fortura_mail_gesendet.tsv`, `dropship/_fortura_post_*.tsv`, `dropship/_fortura_ve_*.txt`) — das Register NIE löschen,
 solange eine Mail gesendet wurde (Beleg gegen Doppelversand). Automatik anhalten: Playbook §9.
+
+## 13. Anhang: der kleinste A2-Patch der Probe (§8; nicht ausgeliefert, Stand Engine 08.12. 12:56 — Stellen können sich verschoben haben)
+
+Enthält nur A2-1 bis A2-5 (Zustandsliste, Rang, Lieferscheine auch für «mail-gesendet»/«bestellt», Tor, Mail-Haken in `eine()`); keine neuen Ausgabezeilen, kein «server»-Grund, kein Storno, keine Erinnerung.
+
+```diff
+--- automation/fortura_bestell_engine.py	2026-12-08 12:56:03.824878040 +0000
++++ automation/fortura_bestell_engine.py	2026-12-08 13:40:52.235248650 +0000
+@@ -61,7 +61,7 @@
+ HALT_STATI = ('ON_HOLD', 'REQUEST_DECLINED', 'RESTOCKED', 'FULFILLED')   # Fulfillment-Status, bei dem NICHT bestellt wird (Betreiber hält die Ware zurück / schon erledigt)
+ # Reihenfolge der Zustände: bei doppelten Ledger-Zeilen (git-merge --union zweier Rechner) gewinnt der WEITERE Zustand, nie «bereit» über «xml-hochgeladen»
+ RANG = {'bereit': 0, 'nicht-lagernd': 1, 'xml-unterwegs': 2, 'xml-hochgeladen': 3, 'bestellt': 3, 'versandt': 4, 'teilgeliefert': 5, 'abweichend': 5,
+-        'erfuellt': 6, 'geklaert': 6, 'storniert-xml': 6, 'storniert': 7}
++        'erfuellt': 6, 'geklaert': 6, 'storniert-xml': 6, 'storniert': 7, 'mail-faellig': 1, 'mail-gesendet': 3}
+ Q = ('{orders(first:30,query:"financial_status:paid AND status:open AND created_at:>=2026-10-01",sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage} nodes{'
+      'name createdAt cancelledAt closedAt displayFulfillmentStatus email shippingAddress{name firstName lastName company address1 address2 zip city countryCodeV2 phone} '
+      'lineItems(first:30){pageInfo{hasNextPage} nodes{sku title quantity unfulfilledQuantity variant{barcode}}}}}}')
+@@ -221,7 +221,7 @@
+         return None
+ 
+ 
+-OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
++OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml', 'mail-faellig', 'mail-gesendet')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
+ ABSICHT = ('haelt-shopify', 'li')       # Gründe, aus denen eine «bereit»-Bestellung ABSICHTLICH nicht gesendet wird (storniert/zurückgehalten; LI hat seinen eigenen Push): kein «hängt»-Alarm
+ PUSH = None                             # Test-Haken (im Prozess): Ersatz für den ganzen Versand — betreiber_push.senden(schluessel, titel, text, prio=, tags=) → True/False
+ PUSH_BEFEHL = None                      # Test-Haken: argv-Liste des Versand-Kindprozesses statt des echten (z. B. ein hängender Prozess = ausgefallener Kanal)
+@@ -575,6 +575,14 @@
+             gruende[nr] = 'xml-fehler'
+             if wiederholung:
+                 return unklar_zeile(nr, t, f'Wiederholung gestoppt: {"; ".join(fehler)[:60]}')
++            try:                                                                    # A2-PROBE: mail-fähiger Grund → Mail-Auftrag statt «im Portal bestellen»
++                import fortura_mail as fm
++                ok_m, r_m = fm.anlegen(nr, 'bestellung', pk, fm.positionen_aus_paket(pk, quelle), zeile=t, feed=quelle)
++            except Exception as e:
++                ok_m, r_m = False, [f'{e.__class__.__name__}']
++            if ok_m:
++                gruende[nr] = 'mail'
++                return f"FORTURA: #{nr} Mail an Fortura vorbereitet ({r_m['grund']}) — die Sitzung sendet"
+             return f'⚠️ FORTURA: #{nr} XML NICHT gesendet ({"; ".join(fehler)[:120]}) — im Portal bestellen: {t[2]}'
+         if name not in vorhanden:
+             # 28.10.2026 (Zweitmeinung Codex): `vorhanden` und `led` stammen vom Laufanfang, der Feed-Abruf davor dauert bis 80 s. Ein anderer Lauf kann die Bestellung inzwischen
+@@ -676,9 +684,9 @@
+                         neu[nr] = (f"⚠️ FORTURA: #{nr} Fortura hat trotz Storno/Erstattung VERSANDT {d['datum']} · DPD {','.join(d['tracking']) or 'ohne Trackingnummer'} "
+                                    f"(Lieferschein {d['doc_no']}) — Sendung abfangen/Rücknahme klären; danach `--geklaert {nr}`")
+                         continue
+-                    if nr in led and led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs', 'versandt'):
++                    if nr in led and led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs', 'versandt', 'mail-gesendet', 'bestellt'):
+                         trk = ','.join(d['tracking']) or 'ohne Trackingnummer'
+-                        if led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs'):
++                        if led[nr][3] in ('xml-hochgeladen', 'xml-unterwegs', 'mail-gesendet', 'bestellt'):
+                             led[nr][4] = f"{led[nr][4]} · Lieferschein {d['doc_no']} {d['datum']} · DPD {trk}"
+                         # 13.10.2026 Nachtrag (N2/N3): Abgleich gegen UNSERE Bestellung (Ledger), Artikelnummer normalisiert, Mengen
+                         # numerisch. Früher: Text «2» ≠ «2.000» → falscher Teillieferungs-Alarm, «2,000» → Absturz, Ersatzartikel mit
+@@ -899,7 +907,7 @@
+                 f'geliefert; ein Lieferschein meldet sich hier; danach `python3 automation/fortura_bestell_engine.py --geklaert {nr}`')
+                for nr, t in sorted(led.items()) if t[3] == 'storniert-xml']
+     LETZTER_LAUF.clear()
+-    if os.path.exists(SCHALTER) and any(t[3] in OFFEN_STATI for t in led.values()):
++    if os.path.exists(SCHALTER) and any(t[3] in OFFEN_STATI or t[3] == 'bestellt' for t in led.values()):
+         zeilen = stufe2(led, zeilen, offen, gehalten, push_am_ende=True)
+     schreibe(led)
+     print('\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen', flush=True)
+--- automation/fortura_totmann_wache.py	2026-12-08 12:56:03.809182038 +0000
++++ automation/fortura_totmann_wache.py	2026-12-08 13:40:52.235686207 +0000
+@@ -45,7 +45,7 @@
+ ABGELEHNT_MARKE = os.environ.get('FORTURA_ABGELEHNT', '/tmp/fortura_abgelehnt.sha')
+ ERSTER_BLICK = os.environ.get('FORTURA_TOTMANN_BLICK', '/tmp/fortura_totmann_blick')
+ DOKU = 'dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md'
+-OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')    # gleiche Liste wie fortura_bestell_engine.OFFEN_STATI (ein Test pinnt sie)
++OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml', 'mail-faellig', 'mail-gesendet')    # gleiche Liste wie fortura_bestell_engine.OFFEN_STATI (ein Test pinnt sie)
+ ZEIT_PUSH = 20                    # Sekunden für ALLE Handy-Meldungen eines Laufs zusammen; gleicher Wert wie fortura_xml.ZEIT_PUSH (die Wache importiert fortura_xml bewusst nicht — ein Test pinnt beide)
+ PUSH_MIN_REST_S = 1.0             # weniger Restzeit als das: keinen Versuch mehr anfangen
+ PUSH_OHNE_BESTELLUNG_H = 12       # ohne offene Bestellung wird ein stiller Automat ab SCHWELLE nur als Zeile gemeldet, erst ab so vielen Stunden zusätzlich als Handy-Meldung
+```

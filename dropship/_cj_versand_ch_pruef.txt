@@ -18960,3 +18960,16 @@ smart-x5g-hd-beamer-mit-ptz-halterung-615800	2412230817281616700	7	20.89	ok	land
 herren-retro-work-boots-handgenaht-621800	2511140649511622000	16	12.89	ok	landeseite
 auto-organizer-fur-die-ruckbank-118ddf	00A8F17D-61A8-4754-BCAC-105F0DFFA43F	16	16.76	ok	landeseite
 full-hd-smart-home-beamer-tragbar-614900	2412180823291615100	7	23.76	ok	landeseite
+elegante-herren-dress-boots-mit-reissverschlus-608800	2511130904091609000	16	16.37	ok	landeseite
+hochdruck-wasserpistole-aus-kupfer-fa64d3	02C11CE2-62AE-48DF-9432-5551F7C18A61	16	13.29	ok	landeseite
+elektrische-eisenbahn-fur-kinder-12-teilig-605000	2409200540151605300	7	18.79	ok	landeseite
+wetterstation-mit-farbdisplay-und-projektion-620300	2412030323571620500	7	7.97	ok	landeseite
+cosmo-dog-sternenhimmel-projektionslampe-605200	2408290840481605400	7	17.36	ok	landeseite
+lassige-mid-top-martin-boots-aus-leder-623800	2511120711331624100	16	18.53	ok	landeseite
+ferngesteuerter-musik-hund-621000	2409020402491621300	7	13.85	ok	landeseite
+farbprojektionslampe-619700	2408210643001610400	7	9.19	ok	landeseite
+bequemer-herren-sneaker-aus-rindsleder-600300	2503150819211600500	16	13.16	ok	landeseite
+intelligenter-roboterhund-mit-fernbedienung-779008	1731910592761442304	7	26.27	ok	landeseite
+mini-hd-heimprojektor-yg300-618800	2407180756241619200	16	13.03	ok	landeseite
+herren-skaterschuh-aus-rindsleder-601700	2503080932371601900	16	16.09	ok	landeseite
+atmungsaktive-freizeit-lederschuhe-fur-herren-629200	2502270231431629400	16	17.29	ok	landeseite
