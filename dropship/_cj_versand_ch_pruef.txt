@@ -18999,3 +18999,6 @@ high-top-denim-boots-mit-blockabsatz-617100	2606230351241617700	16	12.50	ok	land
 ferngesteuertes-krokodilkopf-boot-625000	2407040759581625200	7	36.86	ok	landeseite
 leder-schlusselanhanger-782ed7	73D59476-BFE4-4E2D-BAFD-B72820A7E528	16	5.32	ok	landeseite
 bequeme-flachschuhe-601400	2607310752381602700	16	11.31	ok	landeseite
+magnetisches-beauty-licht-furs-smartphone-602000	2607170311421603200	6	6.01	ok	landeseite
+vintage-strick-mules-im-franzosischen-stil-610400	2607310607251611600	16	14.75	ok	landeseite
+magnetische-teleskop-halterung-mit-airbag-607300	2607060637271608100	16	5.12	ok	landeseite
