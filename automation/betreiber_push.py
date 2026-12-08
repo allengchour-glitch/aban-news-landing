@@ -46,8 +46,29 @@ def schon(schluessel):
         return False
 
 
+def kein_push_grund(pfad_abs=None, pfad_real=None, umgebung=None):
+    """Grund, warum dieser Aufruf NICHT an den Betreiber pushen darf — sonst '' (08.12.2026 13:26–13:31 UTC).
+    ANLASS: Der Prozess-Test eines Bauers kopierte dieses Modul nach /tmp/fm_prozess_<zufall>/automation/ und rief die CLI
+    als Kindprozess; die Kopie las /tmp/ntfy_topic und schickte je Lauf eine ECHTE Meldung — acht Mal «Fortura: Problem zu
+    LX1060» in fünf Minuten (die Bestellung gibt es nicht; der Betreiber schickte Screenshots).
+    REGEL: Nur der echte Repo-Baum darf an den echten Kanal. Jeder Baum UNTER /tmp (Kopie, Spiegelbaum, Testverzeichnis, auch
+    per Symlink: ein Pfad genügt) und jeder Prozess mit LUXE_KEIN_PUSH=1 (Tests setzen es für ihre Kindprozesse) schickt nichts."""
+    u = os.environ if umgebung is None else umgebung
+    if str(u.get("LUXE_KEIN_PUSH", "")).strip() not in ("", "0"):
+        return "LUXE_KEIN_PUSH gesetzt"
+    for p in (os.path.abspath(__file__) if pfad_abs is None else pfad_abs,
+              os.path.realpath(__file__) if pfad_real is None else pfad_real):
+        if str(p).startswith(("/tmp/", "/var/tmp/")):
+            return "Kopie unter /tmp"
+    return ""
+
+
 def senden(schluessel, titel, text, klick=None, prio="high", tags="moneybag"):
-    """True = zugestellt (oder schon früher zugestellt); False = kein Kanal / Fehler."""
+    """True = zugestellt (oder schon früher zugestellt); False = kein Kanal / Fehler / Testbaum."""
+    grund = kein_push_grund()
+    if grund:
+        print(f"   (Push: {grund} — kein Versand an den echten Kanal)", flush=True)
+        return False
     if schluessel and schon(schluessel):
         return True
     t = thema()
@@ -73,7 +94,86 @@ def senden(schluessel, titel, text, klick=None, prio="high", tags="moneybag"):
     return False
 
 
+def selbsttest():
+    """Selbsttest mit Gegenprobe (08.12.2026): Kopien unter /tmp und LUXE_KEIN_PUSH erreichen den echten Kanal NIE.
+    A = reine Regel (Pfade, Schalter), B = Kopie als Kindprozess (urlopen darf nie laufen), C = Verdrahtung im echten Baum
+    (nur wenn dieses Modul nicht unter /tmp liegt: genau ein Versand, Doppel verhindert, mit Schalter kein Versand)."""
+    import subprocess, tempfile, shutil
+    ergebnis = []
+
+    def pruef(name, bed, info=""):
+        ergebnis.append(bool(bed))
+        print(("  OK   " if bed else "  FAIL ") + name + ("" if bed else f"  -> {info}"))
+
+    echt = "/home/user/aban-news-landing/automation/betreiber_push.py"
+    g = kein_push_grund
+    pruef("A1 echter Baum: kein Grund", g(echt, echt, {}) == "", g(echt, echt, {}))
+    pruef("A2 /tmp-Kopie: gesperrt", g("/tmp/fm_prozess_x/automation/betreiber_push.py", "/tmp/fm_prozess_x/automation/betreiber_push.py", {}) != "")
+    pruef("A3 Symlink: Pfad unter /tmp genügt (realpath echt)", g("/tmp/x/automation/betreiber_push.py", echt, {}) != "")
+    pruef("A4 Symlink umgekehrt: realpath unter /tmp genügt (Pfad echt)", g(echt, "/tmp/x/betreiber_push.py", {}) != "")
+    pruef("A5 /var/tmp gesperrt", g("/var/tmp/x/betreiber_push.py", "/var/tmp/x/betreiber_push.py", {}) != "")
+    pruef("A6 /tmpfoo ist KEIN /tmp-Baum", g("/tmpfoo/a/betreiber_push.py", "/tmpfoo/a/betreiber_push.py", {}) == "")
+    pruef("A7 LUXE_KEIN_PUSH=1 sperrt auch den echten Baum", g(echt, echt, {"LUXE_KEIN_PUSH": "1"}) != "")
+    pruef("A8 LUXE_KEIN_PUSH=0 oder leer sperrt nicht", g(echt, echt, {"LUXE_KEIN_PUSH": "0"}) == "" and g(echt, echt, {"LUXE_KEIN_PUSH": ""}) == "")
+
+    # B: Kopie unter /tmp als Kindprozess — Thema vorhanden, urlopen darf NIE aufgerufen werden
+    td = tempfile.mkdtemp(prefix="bp_selbsttest_")
+    try:
+        os.makedirs(os.path.join(td, "automation")); os.makedirs(os.path.join(td, "dropship"))
+        shutil.copy(os.path.abspath(__file__), os.path.join(td, "automation", "betreiber_push.py"))
+        code = ('import sys, urllib.request\nsys.path.insert(0, sys.argv[1] + "/automation")\nn = []\n'
+                'def falsch(*a, **k):\n    n.append(1); raise RuntimeError("urlopen darf nie laufen")\n'
+                'urllib.request.urlopen = falsch\nimport betreiber_push as bp\n'
+                'r = bp.senden("selbsttest-schluessel", "T", "X")\nprint("ERGEBNIS", r, len(n))\n')
+        env = dict(os.environ, NTFY_TOPIC="kein-echtes-thema-nur-selbsttest")
+        env.pop("LUXE_KEIN_PUSH", None)
+        r = subprocess.run([sys.executable, "-I", "-c", code, td], env=env, capture_output=True, text=True, timeout=60)
+        pruef("B1 Kopie unter /tmp: senden() liefert False und ruft urlopen NIE auf", "ERGEBNIS False 0" in r.stdout, (r.stdout + r.stderr)[-300:])
+        pruef("B2 Kopie unter /tmp: nichts ins Ledger geschrieben", not os.path.exists(os.path.join(td, "dropship", "_betreiber_push.txt")))
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+    # C: Verdrahtung im echten Baum
+    liegt_unter_tmp = kein_push_grund() == "Kopie unter /tmp"
+    if liegt_unter_tmp:
+        print("  --   C übersprungen: dieses Modul liegt selbst unter /tmp (Kopie)")
+    else:
+        import urllib.request
+        alt_open, alt_ledger, alt_env = urllib.request.urlopen, globals()["LEDGER"], dict(os.environ)
+        td2 = tempfile.mkdtemp(prefix="bp_selbsttest_")
+        aufrufe = []
+
+        class _Antwort:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        def _urlopen(req, timeout=0):
+            aufrufe.append(req.full_url); return _Antwort()
+        try:
+            globals()["LEDGER"] = os.path.join(td2, "ledger.txt")
+            urllib.request.urlopen = _urlopen
+            os.environ["NTFY_TOPIC"] = "kein-echtes-thema-nur-selbsttest"
+            os.environ.pop("LUXE_KEIN_PUSH", None)
+            r1 = senden("selbsttest-c", "T", "X")
+            r2 = senden("selbsttest-c", "T", "X")
+            pruef("C1 echter Baum: genau EIN Versand, das Doppel wird vom Ledger verhindert", r1 is True and r2 is True and len(aufrufe) == 1, (r1, r2, aufrufe))
+            os.environ["LUXE_KEIN_PUSH"] = "1"
+            r3 = senden("selbsttest-c2", "T", "X")
+            pruef("C2 echter Baum mit LUXE_KEIN_PUSH=1: kein Versand", r3 is False and len(aufrufe) == 1, (r3, aufrufe))
+        finally:
+            urllib.request.urlopen = alt_open
+            globals()["LEDGER"] = alt_ledger
+            os.environ.clear(); os.environ.update(alt_env)
+            shutil.rmtree(td2, ignore_errors=True)
+    n_ok = sum(ergebnis)
+    print(f"Selbsttest {n_ok}/{len(ergebnis)}")
+    return 0 if n_ok == len(ergebnis) else 1
+
+
 if __name__ == "__main__":
+    if "--selbsttest" in sys.argv:
+        sys.exit(selbsttest())
     if "--kanal" in sys.argv:
         print("ntfy-Thema gefunden" if thema() else "KEIN ntfy-Thema (NTFY_TOPIC / /etc/luxe/secrets.env / /tmp/ntfy_topic)")
     elif "--test" in sys.argv:

@@ -18901,3 +18901,18 @@ verstellbarer-3-punkt-sicherheitsgurt-fur-fahr-810176	1421735004962164736	16	18.
 powerbank-mit-schminkspiegel-616400	2604230248181616900	0	-	KEINE CH-Option → DRAFT	landeseite
 spitze-ankle-boots-fur-herren-612600	2512010150171612900	16	18.09	ok	landeseite
 memory-foam-lendenkissen-set-196608	1421296826023284736	16	11.96	ok	landeseite
+hd-ruckfahrkamera-mit-infrarot-nachtsicht-c4fb74	AA211517-AF61-4BD4-B227-46112BACB44F	16	7.99	ok	landeseite
+extra-grosse-power-bank-mit-10000mah-634400	2603310918321634900	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-martin-boots-aus-rindsleder-630800	2511300428371631000	16	18.66	ok	landeseite
+lordosenstutzkissen-fur-burostuhle-651520	1418830807585394688	16	18.48	ok	landeseite
+solar-uberwachungskamera-mit-akku-9e0f91	02BAC483-9DD9-4093-9C68-6974A4BC7B3E	7	34.34	ok	landeseite
+powerbank-mit-integrierten-ladekabeln-608800	2603271029471609200	0	-	KEINE CH-Option → DRAFT	landeseite
+3-teiliges-leinen-sitzkissen-ohne-ruckenlehne-038144	1417380086474215424	16	18.27	ok	landeseite
+retro-western-boots-fur-herren-601400	2511291318481603100	16	16.56	ok	landeseite
+kabellose-smart-home-kamera-8ddec1	A23A0AB5-00FD-43B8-9A27-7B5304DF2C9F	16	6.17	ok	landeseite
+hunde-autositzmatte-fur-die-ruckbank-280064	1415940748645371904	16	14.37	ok	landeseite
+mini-magnetic-wireless-power-bank-5000mah-600300	2603160140061600700	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-leder-boots-mit-hufeisenabsatz-600900	2511291050211601100	16	16.09	ok	landeseite
+multifunktionale-auto-sitzplatte-fur-kinder-143360	1410891016407486464	16	12.34	ok	landeseite
+chelsea-boots-aus-leder-fur-herren-625500	2511290909531625800	16	15.43	ok	landeseite
+hunde-autositzauflage-wasserdicht-577536	1402806141565669376	16	23.54	ok	landeseite

@@ -91,6 +91,9 @@ PRUEFUNGEN = [
     # beide Selbsttests ohne Netz zu Fremdsystemen (Attrappen, lokaler Server auf 127.0.0.1), schreiben nur Wegwerf-Dateien.
     ("BESTELL-AUTOMAT-TEST", ["python3", "automation/cj_order_engine.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FORTURA-ZUGANG-TEST", ["python3", "automation/fortura_zugang.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Push-Schutz (Betreiber-Screenshots 14:32: 8× «Fortura: Problem zu LX1060» aus dem Prozess-Test eines Bauers, die Bestellung gibt es nicht): Kopien unter /tmp und LUXE_KEIN_PUSH erreichen den echten ntfy-Kanal nie.
+    # Selbsttest offline (Kopie als Kindprozess mit gesperrtem urlopen, Ledger-Doppel, Schalter), 12 Prüfungen; Mutationsprobe von Hand 08.12.: 9 von 9 Mutanten rot. Schreibt nur Wegwerf-Ordner.
+    ("PUSH-SCHUTZ-TEST", ["python3", "automation/betreiber_push.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 Weihnachts-Lieferzeit-Wache (Anlass): der Aufseher schickt den Selbsttest vor dem SCHARF-Lauf nach /dev/null — ein roter Test hätte die Wache einen Tag lang lautlos übersprungen (Prüfer 08.12.).
     # Alle vier laufen offline (Wegwerf-Ordner, Shopify/Theme gespielt, schreiben nichts Echtes); die Live-Messung der Kassen-Regel (`test_anlass_kasse.py --live`) gehört NICHT in den Plan.
     ("ANLASS-WACHE-TEST", ["python3", "automation/anlass_lieferzeit_wache.py", "--selbsttest"], "exit", "--selbsttest"),
