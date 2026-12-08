@@ -311,3 +311,4 @@ gid://shopify/Product/16766895358343	Käsereibe aus Edelstahl
 gid://shopify/Product/16767257969031	EMS-Augenmassagegerät mit LED-Licht und Wärmefunktion
 gid://shopify/Product/16767497109895	Elektrischer Bleistiftspitzer mit Lithiumbatterie
 gid://shopify/Product/16767501500807	Sensorenset für Arduino mit 37 Modulen
+gid://shopify/Product/16768258769287	Kleines Foto-Equipment

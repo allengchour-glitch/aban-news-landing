@@ -1,0 +1,735 @@
+{
+ "id": "gid://shopify/Product/16592643817863",
+ "handle": "rizinusol-wickel-wiederverwendbar-bauch-nacken",
+ "title": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken",
+ "status": "ACTIVE",
+ "templateSuffix": null,
+ "totalInventory": 0,
+ "tracksInventory": false,
+ "updatedAt": "2026-12-06T21:41:36Z",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/19537192976775",
+   "name": "Farbe",
+   "position": 1,
+   "values": [
+    "Khaki",
+    "Rosa",
+    "Weiss",
+    "Schwarz"
+   ],
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509663111",
+     "name": "Khaki",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509728647",
+     "name": "Rosa",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509695879",
+     "name": "Weiss",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509761415",
+     "name": "Schwarz",
+     "hasVariants": true
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/ProductOption/19537193009543",
+   "name": "Ausführung",
+   "position": 2,
+   "values": [
+    "Bauchwickel · Knöpfe",
+    "Bauchwickel · Klett",
+    "Bauchwickel · Gummiband",
+    "Set Bauch + Nacken · Knöpfe",
+    "Set Bauch + Nacken · Klett",
+    "Nackenwickel"
+   ],
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509794183",
+     "name": "Bauchwickel · Knöpfe",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509826951",
+     "name": "Bauchwickel · Klett",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509859719",
+     "name": "Bauchwickel · Gummiband",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509892487",
+     "name": "Set Bauch + Nacken · Knöpfe",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509925255",
+     "name": "Set Bauch + Nacken · Klett",
+     "hasVariants": true
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/58289509958023",
+     "name": "Nackenwickel",
+     "hasVariants": true
+    }
+   ]
+  }
+ ],
+ "variantsCount": {
+  "count": 22
+ },
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/66048961347975",
+    "title": "Khaki / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874502BY",
+    "price": "17.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 1,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595657095",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961413511",
+    "title": "Khaki / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874515OL",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 2,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595722631",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961511815",
+    "title": "Khaki / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874506FU",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 3,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Gummiband"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595820935",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961446279",
+    "title": "Khaki / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874504DW",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 4,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595755399",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961479047",
+    "title": "Khaki / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874505EV",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 5,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595788167",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961544583",
+    "title": "Khaki / Nackenwickel",
+    "sku": "CJ-CJYD169874507GT",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 6,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Khaki"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Nackenwickel"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595853703",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961315207",
+    "title": "Rosa / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874501AZ",
+    "price": "17.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 7,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595624327",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961577351",
+    "title": "Rosa / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874510JQ",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": -6,
+    "position": 8,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595886471",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961675655",
+    "title": "Rosa / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874513MN",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 9,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Gummiband"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595984775",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961610119",
+    "title": "Rosa / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874511KP",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 10,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595919239",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961642887",
+    "title": "Rosa / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874512LO",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 11,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595952007",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961708423",
+    "title": "Rosa / Nackenwickel",
+    "sku": "CJ-CJYD169874514NM",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 12,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Rosa"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Nackenwickel"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596017543",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961380743",
+    "title": "Weiss / Bauchwickel · Knöpfe",
+    "sku": "CJ-CJYD169874503CX",
+    "price": "17.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 13,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096595689863",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961741191",
+    "title": "Weiss / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874517QJ",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": -1,
+    "position": 14,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596050311",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961839495",
+    "title": "Weiss / Bauchwickel · Gummiband",
+    "sku": "CJ-CJYD169874520TG",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 15,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Gummiband"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596148615",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961773959",
+    "title": "Weiss / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874518RI",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 16,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596083079",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961806727",
+    "title": "Weiss / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874519SH",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 17,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596115847",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961872263",
+    "title": "Weiss / Nackenwickel",
+    "sku": "CJ-CJYD169874521UF",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 18,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Weiss"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Nackenwickel"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596181383",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961905031",
+    "title": "Schwarz / Bauchwickel · Klett",
+    "sku": "CJ-CJYD169874524XC",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": -1,
+    "position": 19,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Bauchwickel · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596214151",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961937799",
+    "title": "Schwarz / Set Bauch + Nacken · Knöpfe",
+    "sku": "CJ-CJYD169874525YB",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 20,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Knöpfe"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596246919",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048961970567",
+    "title": "Schwarz / Set Bauch + Nacken · Klett",
+    "sku": "CJ-CJYD169874526ZA",
+    "price": "22.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 21,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Set Bauch + Nacken · Klett"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596279687",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   },
+   {
+    "id": "gid://shopify/ProductVariant/66048962003335",
+    "title": "Schwarz / Nackenwickel",
+    "sku": "CJ-CJYD169874528BY",
+    "price": "16.90",
+    "compareAtPrice": null,
+    "availableForSale": true,
+    "inventoryPolicy": "CONTINUE",
+    "inventoryQuantity": 0,
+    "position": 22,
+    "taxable": true,
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "Schwarz"
+     },
+     {
+      "name": "Ausführung",
+      "value": "Nackenwickel"
+     }
+    ],
+    "inventoryItem": {
+     "id": "gid://shopify/InventoryItem/68096596312455",
+     "tracked": false
+    },
+    "metafields": {
+     "nodes": []
+    }
+   }
+  ]
+ }
+}
