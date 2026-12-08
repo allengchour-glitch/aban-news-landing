@@ -19283,3 +19283,6 @@ ultraschall-fett-weg-armband-aus-silikon-607800	2410140820491608000	7	5.55	ok	la
 retro-sandalen-mit-offener-zehenpartie-638700	2606260753021639400	16	9.47	ok	landeseite
 smartwatch-mit-gesundheits-und-anruffunktion-628600	2604130710151629100	7	8.46	ok	landeseite
 kunstliche-nagel-mandelform-silver-stars-627700	2607040532411628400	0	-	KEINE CH-Option → DRAFT	landeseite
+z040-desktop-ddr3-4g-1600-amd-arbeitsspeicher-752640	1785145647277027328	16	5.47	ok	landeseite
+hd-4k-uberwachungskamera-mit-tf-speicherkarte-592640	1761258767099895808	16	4.50	ok	landeseite
+silicon-labs-efr32mg21-zigbee-3-0-usb-dongle-612100	2410040911511612300	7	4.82	ok	landeseite
