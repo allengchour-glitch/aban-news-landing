@@ -1,11 +1,11 @@
-# Judge.me — doppelt importierte Bewertungen · Stand 2026-12-08T02:43:12Z
+# Judge.me — doppelt importierte Bewertungen · Stand 2026-12-08T12:52:29Z
 
-Gelesen: 14558 Bewertungen, davon 12883 veröffentlicht. **Unvollständig:** 5★ 2454 nicht lesbar (API-Seitendeckel)
+Gelesen: 14558 Bewertungen, davon 12873 veröffentlicht. **Unvollständig:** 5★ 2454 nicht lesbar (API-Seitendeckel)
 
 - Kopien erkannt (Regel im Skriptkopf `automation/judgeme_doppel_wache.py`): **576**
 - davon veröffentlicht und auszublenden: **0** auf **0** Produkten
 - fast wortgleiche lange Paare INNERHALB eines Laufs (nur gemeldet, nie ausgeblendet): 295
-- Modus: nur gemessen
+- Modus: FIX — ausgeblendet 0
 
 ## Produkte mit den meisten Kopien
 
