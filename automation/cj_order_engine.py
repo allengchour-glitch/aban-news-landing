@@ -65,6 +65,7 @@ STOK  = "" if SELBSTTEST else open("/tmp/cj_shop_token.txt").read().strip()
 SHOP  = "au3j0y-hq.myshopify.com"
 DRY   = os.environ.get("DRY") == "1"
 LEDGER = "dropship/_cj_orders_done.txt"
+ERSATZ_DATEI = "dropship/_cj_ersatz_sku.tsv"      # 08.12.2026 (#1060): belegter Ersatz je BESTELLUNG, siehe ersatz_anwenden()
 
 MAX_TAGE = int(os.environ.get("MAX_TAGE", "20"))       # Obergrenze fuers Lieferversprechen
 
@@ -349,6 +350,35 @@ def ist_cj_sku(sku):
 # GEMESSEN an den letzten 52 Bestellungen: 10 von 64 Positionen gehörten zu keinem Automaten (Mister-DTF-Transfer, WM-Trikot, BigBuy, Kristall-Set, SKU leer); alle liefen nur,
 # weil ein Mensch sie sah. Wer kümmert sich um fremde Ware, steht in cj_sku.eigener_weg() (Fortura, Printful, Prodigi). Für alles andere meldet der Motor nach OHNE_WEG_MIN Minuten LAUT.
 OHNE_WEG_MIN = float(os.environ.get("OHNE_WEG_MIN", "45"))
+
+
+def ersatz_anwenden(bestellname, items, datei=None):
+    """08.12.2026 (#1060, Betreiber «bitte drohne für kunde»): die bestellte Akku-Drohne hat bei CJ KEINE Versandlinie in die Schweiz (freightCalculate: 0 Optionen,
+    nur China-Lager) — das Produkt ist nie lieferbar. Damit die Kundin trotzdem eine Drohne bekommt, gibt es einen belegten Ersatz JE BESTELLUNG (nie je Produkt):
+    Datei dropship/_cj_ersatz_sku.tsv, Zeilen «LX<Nr><TAB>Original-SKU<TAB>Ersatz-SKU<TAB>Beleg» (Zeilen mit # und Leerzeilen zählen nicht). Es greift nur die Zeile
+    der eigenen Bestellung UND der eigenen SKU; die Ersatz-SKU geht danach durch dieselbe Varianten-, Fracht- und Margenprüfung wie jede andere.
+    Gibt (neue_items, [(alt, neu), …]) zurück; die Items sind Kopien, die Shopify-Bestellung bleibt unverändert. Datei fehlt/unlesbar → nichts ändert sich."""
+    try:
+        zeilen = open(datei or ERSATZ_DATEI, encoding="utf-8").read().splitlines()
+    except OSError:
+        return list(items), []
+    lx = ("LX" + str(bestellname).lstrip("#")).upper()
+    regeln = {}
+    for z in zeilen:
+        if not z.strip() or z.lstrip().startswith("#"):
+            continue
+        f = [x.strip() for x in z.split("\t")]
+        if len(f) >= 3 and f[0].upper() == lx and f[1] and f[2]:
+            regeln[f[1].upper()] = f[2]
+    neu, angewandt = [], []
+    for li in items:
+        s = (li.get("sku") or "").strip()
+        if s.upper() in regeln:
+            neu.append(dict(li, sku=regeln[s.upper()], variantTitle=None))
+            angewandt.append((s, regeln[s.upper()]))
+        else:
+            neu.append(li)
+    return neu, angewandt
 
 
 def ohne_bestellweg(positionen):
@@ -731,6 +761,9 @@ def main(host=None):
             melde(f"{o['name']}-gemischt", f"⚠️ Bestellung {o['name']}: gemischt", f"Enthält auch Nicht-CJ-Ware ({', '.join(str(x) for x in fremd)[:120]}) — bitte manuell aufteilen.")
             continue
 
+        items, ersetzt = ersatz_anwenden(o["name"], items)
+        for alt_sku, neu_sku in ersetzt:
+            print(f"  {o['name']}: 🔁 Ersatz laut {ERSATZ_DATEI}: {alt_sku} → {neu_sku}", flush=True)
         produkte, ware_usd, fehler = [], 0.0, None
         for li in items:
             v, err = vid_fuer(li["sku"], li.get("variantTitle"))
@@ -1195,6 +1228,30 @@ def selbsttest():
                 print("       Log: " + log.getvalue().strip().replace("\n", "\n            "))
     finally:
         g.update(alt)
+    # 08.12.2026 (#1060): belegter Ersatz je Bestellung — jede Bedingung einzeln
+    wd_e = tempfile.mkdtemp(prefix="ersatz_")
+    try:
+        pe = os.path.join(wd_e, "e.tsv")
+        open(pe, "w", encoding="utf-8").write("# Kopf\n\nLX1060\tCJ-2611040949101629800\tCJWJWJRC00139-Black-A-USB\tBeleg\nLX1061\tCJ-123\tCJ-999\tBeleg\nkaputt\n\tx\ty\n")
+        eing = [{"sku": "CJ-2611040949101629800", "variantTitle": "X", "quantity": 1}, {"sku": "CJ-123", "quantity": 2}]
+        neu, ang = ersatz_anwenden("#1060", eing, pe)
+        ok = (neu[0]["sku"] == "CJWJWJRC00139-Black-A-USB" and neu[0]["variantTitle"] is None and neu[0]["quantity"] == 1 and neu[1] == eing[1]
+              and ang == [("CJ-2611040949101629800", "CJWJWJRC00139-Black-A-USB")] and eing[0]["sku"] == "CJ-2611040949101629800" and eing[0]["variantTitle"] == "X")
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} ersatz_anwenden(): #1060 → Original-SKU ersetzt, Menge bleibt, die andere Position und die Eingabe bleiben → {ang}")
+        for name, arg, soll_ang in (("andere Bestellung (#1062) bleibt unberührt", ("#1062", eing, pe), []),
+                                    ("Regel von #1061 greift nicht für #1060 (andere SKU)", ("1061", [{"sku": "CJ-2611040949101629800"}], pe), []),
+                                    ("Datei fehlt → nichts ändert sich", ("#1060", eing, os.path.join(wd_e, "gibt-es-nicht.tsv")), [])):
+            neu2, ang2 = ersatz_anwenden(*arg)
+            ok = ang2 == soll_ang and neu2 == list(arg[1])
+            fehler += not ok
+            print(f"  {'OK  ' if ok else 'FEHL'} ersatz_anwenden(): {name}")
+        neu3, ang3 = ersatz_anwenden("#1061", [{"sku": "cj-123", "quantity": 1}], pe)
+        ok = ang3 == [("cj-123", "CJ-999")] and neu3[0]["sku"] == "CJ-999"
+        fehler += not ok
+        print(f"  {'OK  ' if ok else 'FEHL'} ersatz_anwenden(): Gross-/Kleinschreibung der SKU egal (#1061 «cj-123» → CJ-999)")
+    finally:
+        shutil.rmtree(wd_e, ignore_errors=True)
     print("SELBSTTEST", "OK" if not fehler else f"FEHLER ({fehler})")
     return 0 if not fehler else 1
 
