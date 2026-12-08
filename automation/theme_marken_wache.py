@@ -83,6 +83,11 @@ MARKEN = [
     ("templates/product.lxszene.json", "LX-STERNE-0712", "Herkunftshinweis an den Sternen und über dem Judge.me-Widget auf der Selbst-gestalten-Vorlage (07.12.2026, automation/sterne_theme_0712.py; Rückweg --zurueck)"),
     ("templates/product.viele-varianten.json", "LX-STERNE-0712", "Herkunftshinweis an den Sternen und über dem Judge.me-Widget auf der Viele-Varianten-Vorlage (07.12.2026, automation/sterne_theme_0712.py; Rückweg --zurueck)"),
     ("templates/product.json", "lx-sterne-herkunft", "der Hinweis-Absatz selbst (CSS-Klasse), nicht nur der Kommentar — Wortlaut «überwiegend aus dem Katalog unseres Lieferanten» (07.12.2026)"),
+    # 07./08.12.2026 Kaufleisten am Handy (Betreiber «entscheide alles selber»): POD-Leiste der Selbstgestalten-Seiten (Wächter POD-KAUFLEISTE misst sie im Browser) + Rizinus-Wickel «Schwarz» (E8) + zweiter Tipp
+    ("blocks/buy-buttons.liquid", "LX-KAUFLEISTE-POD-0712", "Handy-Kaufleiste der Selbstgestalten-Seiten: Preis + «Jetzt gestalten», kein Kaufknopf ohne Design (07.12.2026, dropship/pod-kaufleiste-0712/apply.mjs; Rückweg ZURUECK=1 LIVE=1)"),
+    ("blocks/buy-buttons.liquid", "lspod-leiste__button", "der Knopf der POD-Leiste selbst (CSS-Klasse), nicht nur der Kommentar — an ihm misst tools/pod_kaufleiste_wache.mjs"),
+    ("blocks/buy-buttons.liquid", "LX-RIZINUS-SCHWARZ-0712", "Rizinus-Wickel (Gewinnerseite): ein Tipp auf «Schwarz» (oder auf Knöpfe/Gummiband bei Schwarz) endet nie mehr in «Nicht verfügbar», das Skript schaltet auf die nächste vorhandene Ausführung (08.12.2026, dropship/rizinus-schwarz-0712/apply.mjs; Rückweg ZURUECK=1 LIVE=1)"),
+    ("blocks/buy-buttons.liquid", "data-lx-rz-varianten", "Rizinus-Block: die Variantenliste (JSON) ist da, nicht nur der Kommentar — ohne sie tut das Skript nichts und «Schwarz» führt wieder in «Nicht verfügbar»"),
 ]
 
 

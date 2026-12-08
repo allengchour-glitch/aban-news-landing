@@ -37,6 +37,10 @@ MIN_PRODUKTE = 15                                  # Link-Ziele: wie das Tor in 
 STOPP = frozenset("mit für aus und herren damen den set kinder unisex stück der die das dem des von bei oder ein eine einer".split())   # aus den 86 vollständigen 1207-Paketen zurückgerechnet (gold ist KEIN Füllwort)
 TOKEN_RE = re.compile(r"[a-zäöüß0-9][a-zäöüß0-9\-]*")
 COLL_URL = re.compile(r"/collections/([a-z0-9\-]+)(?:[/?#]|$)")
+# Importer-/Prozess-Tags sagen nichts über die Ware (aus dem Vergleich mit den gespeicherten 1207-Paketen: dort fehlen sie in tags_haeufig). Risiko-Tags wie «waffe-pruefen» bleiben sichtbar.
+RAUSCH_TAG = re.compile(r"^(?:bild|bildmass|rueckhol|varianten|gmc|menue|such|auswahl|mengenrabatt)-|^(?:cj-real|dropship|neuheit|neu)$")   # trägt (fast) jedes Produkt: verbindet nichts
+PROZESS_TAG = re.compile(r"^(?:sort|kat|kategorie)-|" + RAUSCH_TAG.pattern)     # nur für die Anzeige in tags_haeufig; die sort-/kat-Tags treiben die Smart-Kollektionen und zählen bei den Nachbarn
+GENERISCH = frozenset("sub zubehoer alle fuer mit und damen herren neu kinder".split())      # Handle-Wörter, die keine Verwandtschaft anzeigen
 
 
 def _gql(q, v=None):
@@ -65,15 +69,14 @@ def haeufig(werte, top):
 
 
 def preisspanne(produkte):
-    lo, hi = [], []
+    """[kleinster, grösster «ab»-Preis] je Produkt (minVariantPrice) — so rechnen die gespeicherten 1207-Pakete (Gegenprobe live an vier Paketen)."""
+    ab = []
     for p in produkte:
-        r = p.get("priceRangeV2") or {}
         try:
-            lo.append(float(r["minVariantPrice"]["amount"]))
-            hi.append(float(r["maxVariantPrice"]["amount"]))
+            ab.append(float(((p.get("priceRangeV2") or {})["minVariantPrice"])["amount"]))
         except (KeyError, TypeError, ValueError):
             continue
-    return [round(min(lo), 2), round(max(hi), 2)] if lo and hi else []
+    return [round(min(ab), 2), round(max(ab), 2)] if ab else []
 
 
 def stichprobe(knoten, max_aktiv):
@@ -96,7 +99,7 @@ def paket_aus(kopf, probe, verwandt, gruppe="", max_titel=40):
         "handle": kopf["handle"], "titel": kopf["titel"], "aktiv_gelesen": len(probe), "produkte_gesamt_laut_shop": kopf["n"],
         "beschreibung_alt_html": kopf["html"], "seo_alt": {"title": (kopf["seo"] or {}).get("title"), "description": (kopf["seo"] or {}).get("description")},
         "mitglieder_titel": titel[:max_titel], "beleg_woerter": beleg_woerter(titel),
-        "tags_haeufig": haeufig([t for p in probe for t in p.get("tags") or []], 14),
+        "tags_haeufig": haeufig([t for p in probe for t in p.get("tags") or [] if not PROZESS_TAG.match(t.lower())], 14),
         "typen": haeufig([p.get("productType") for p in probe], 6),
         "optionen": haeufig([o["name"] for p in probe for o in p.get("options") or [] if o.get("name") != "Title"], 5),
         "preis_min_max_chf_nur_zur_einordnung": preisspanne(probe),
@@ -144,10 +147,15 @@ def regel_karten(index):
     return tags, typen
 
 
+def handle_woerter(handle):
+    return {w for w in handle.split("-") if len(w) >= 4 and w not in GENERISCH}
+
+
 def nachbar_kandidaten(handle, probe, index, menue_items, ausschluss=(), max_n=12):
     """Mögliche Link-Ziele für den Text dieser Kollektion, beste zuerst: [{handle, titel, produkte, grund:[…], punkte}].
-    Quellen: Menü (Eltern, Kinder, Geschwister), Tag-Regeln (Mitglieder tragen den Tag einer anderen Smart-Kollektion) und Produkttypen (Typ-Regel einer anderen Kollektion).
-    Ausgeschlossen: die Kollektion selbst, nicht veröffentlichte, unter MIN_PRODUKTE Produkten (productsCount), alles in `ausschluss`."""
+    Quellen (Punkte): Menü — Eltern 1000, Kinder 900, Geschwister 800 · Handle teilt ein Stichwort (nicht generisch, in höchstens 40 Handles) 300 je Wort · Tag-Regel einer anderen
+    Smart-Kollektion, deren Tag ≥ 30 % der Mitglieder tragen (Rausch-Tags wie cj-real/dropship/neuheit zählen nicht; die sort-Tags der Smart-Kollektionen schon) 200 + 300·Anteil · Produkttyp-Regel, deren Typ ≥ 20 % der Mitglieder tragen 100 + 400·Anteil.
+    Ausgeschlossen: die Kollektion selbst, nicht veröffentlichte, unter MIN_PRODUKTE Produkten (productsCount), alles in `ausschluss` (z. B. die Kontrollgruppe des Zufallsversuchs)."""
     ausschluss = set(ausschluss) | {handle}
     n = max(1, len(probe))
     pkt, grund = collections.defaultdict(float), collections.defaultdict(list)
@@ -156,28 +164,34 @@ def nachbar_kandidaten(handle, probe, index, menue_items, ausschluss=(), max_n=1
         for h, titel in m[art]:
             pkt[h] += basis
             grund[h].append(text + (f" (Eintrag «{titel}»)" if titel else ""))
+    df = collections.Counter(w for h in index for w in handle_woerter(h))
+    eigene = {w for w in handle_woerter(handle) if df[w] <= 40}
+    for h in index:
+        for w in sorted(eigene & handle_woerter(h)):
+            pkt[h] += 300
+            grund[h].append(f"Handle teilt das Stichwort «{w}»")
     tag_karte, typ_karte = regel_karten(index)
     tz, yz = collections.Counter(), collections.Counter()
     for p in probe:
-        for t in set(x.lower() for x in p.get("tags") or []):
+        for t in set(x.lower() for x in p.get("tags") or [] if not RAUSCH_TAG.match(x.lower())):
             for h in tag_karte.get(t, ()):
                 tz[(h, t)] += 1
-        for h in typ_karte.get(p.get("productType"), ()) if p.get("productType") else ():
+        for h in (typ_karte.get(p["productType"], ()) if p.get("productType") else ()):
             yz[(h, p["productType"])] += 1
     for (h, t), k in tz.items():
-        if k >= max(3, 0.1 * n):
-            pkt[h] += 500 + 500 * k / n
+        if k >= max(3, 0.3 * n):
+            pkt[h] += 200 + 300 * k / n
             grund[h].append(f"Tag «{t}»: {k} von {n} Mitgliedern")
     for (h, ty), k in yz.items():
         if k >= max(3, 0.2 * n):
             pkt[h] += 100 + 400 * k / n
             grund[h].append(f"Produkttyp «{ty}»: {k} von {n} Mitgliedern")
     out = []
-    for h, p in pkt.items():
+    for h, pk in pkt.items():
         c = index.get(h)
         if not c or h in ausschluss or c["n"] < MIN_PRODUKTE:
             continue
-        out.append({"handle": h, "titel": c["titel"], "produkte": c["n"], "grund": grund[h], "punkte": round(p, 1)})
+        out.append({"handle": h, "titel": c["titel"], "produkte": c["n"], "grund": grund[h], "punkte": round(pk, 1)})
     out.sort(key=lambda x: (-x["punkte"], -x["produkte"], x["handle"]))
     return out[:max_n]
 
@@ -286,8 +300,8 @@ def selbsttest():
     ok("beleg_woerter: ein Wort zählt je Titel einmal", beleg_woerter(["Stahl Stahl Stahl", "Ring"]) == [])
     ok("beleg_woerter: Gleichstand alphabetisch", beleg_woerter(["b-ware a-ware", "b-ware a-ware"]) == ["a-ware (2×)", "b-ware (2×)"])
     ok("haeufig: absteigend, Gleichstand alphabetisch, leere Werte weg", haeufig(["x", "y", "y", "", None, "a"], 3) == ["y (2×)", "a (1×)", "x (1×)"])
-    ok("preisspanne: kleinster und grösster Preis", preisspanne([{"priceRangeV2": {"minVariantPrice": {"amount": "14.9"}, "maxVariantPrice": {"amount": "20"}}},
-                                                                  {"priceRangeV2": {"minVariantPrice": {"amount": "9.5"}, "maxVariantPrice": {"amount": "130.9"}}}, {}]) == [9.5, 130.9])
+    ok("preisspanne: kleinster und grösster «ab»-Preis je Produkt", preisspanne([{"priceRangeV2": {"minVariantPrice": {"amount": "14.9"}, "maxVariantPrice": {"amount": "20"}}},
+                                                                                 {"priceRangeV2": {"minVariantPrice": {"amount": "9.5"}, "maxVariantPrice": {"amount": "130.9"}}}, {}]) == [9.5, 14.9])
     ok("preisspanne: ohne Preise leer", preisspanne([{}]) == [])
     kn = [{"title": "a", "status": "ACTIVE", "pub": True}, {"title": "b", "status": "DRAFT", "pub": True}, {"title": "c", "status": "ACTIVE", "pub": False},
           {"title": "d", "status": "ACTIVE", "pub": True}, {"title": "e", "status": "ACTIVE", "pub": True}]
@@ -298,6 +312,8 @@ def selbsttest():
     ok("paket_aus: Schlüssel wie 1207, in derselben Reihenfolge", list(pk) == ["handle", "titel", "aktiv_gelesen", "produkte_gesamt_laut_shop", "beschreibung_alt_html", "seo_alt", "mitglieder_titel",
                                                                            "beleg_woerter", "tags_haeufig", "typen", "optionen", "preis_min_max_chf_nur_zur_einordnung", "verwandte_kollektionen", "gruppe"])
     ok("paket_aus: Titel-Deckel, Verwandten-Deckel 8, «Title» keine Option", pk["mitglieder_titel"] == ["a"] and len(pk["verwandte_kollektionen"]) == 8 and pk["optionen"] == ["Farbe (2×)"])
+    pt = paket_aus(kopf, [{"title": "a", "tags": ["cj-real", "dropship", "sort-x", "kat-y", "kategorie-z", "neuheit", "bild-ok", "bildmass-ok-0906", "rueckhol-0907", "such-x", "auswahl-offen", "mengenrabatt-a", "gmc-sync-1511", "waffe-pruefen", "tasche"]}], [])
+    ok(f"paket_aus: Prozess-Tags fehlen in tags_haeufig, Risiko-Tag «waffe-pruefen» bleibt {pt['tags_haeufig']}", pt["tags_haeufig"] == ["tasche (1×)", "waffe-pruefen (1×)"])
     menue = [{"title": "Gaming", "url": "https://x.ch/collections/gaming", "items": [
         {"title": "Konsolen", "url": "/collections/konsolen", "items": [{"title": "Lader", "url": "/collections/lader"}]},
         {"title": "Headsets", "url": "/collections/headsets"}, {"title": "Seite", "url": "/pages/info"}]}]
@@ -312,6 +328,12 @@ def selbsttest():
     hs = [x["handle"] for x in nb]
     ok(f"nachbarn: Reihenfolge nach Punkten (Menü-Kind mit Tag-Überlappung vor Menü-Eltern vor reiner Tag- und Typ-Überlappung) {hs}", hs == ["lader", "gaming", "hullen", "typ"])
     ok("nachbarn: nicht sich selbst, nicht Ausgeschlossene, nicht unter 15 Produkten", "konsolen" not in hs and "tabu" not in hs and "headsets" not in hs)
+    index2 = dict(index, **{"konsolen-zubehoer-ladestationen": {"id": "gid://shopify/Collection/99", "titel": "Ladestationen", "n": 160, "regeln": []}})
+    nb2 = nachbar_kandidaten("konsolen-zubehoer", [{"title": "t", "tags": ["neuheit", "cj-real"]}] * 5, index2, [], ausschluss=())
+    ok("nachbarn: Handle-Stichwort «konsolen» verbindet; Rausch-Tags allein verbinden nichts", [x["handle"] for x in nb2] == ["konsolen", "konsolen-zubehoer-ladestationen"] and
+       all(x["grund"] == ["Handle teilt das Stichwort «konsolen»"] for x in nb2))
+    nb3 = nachbar_kandidaten("x", [{"title": "t", "tags": ["neuheit"]}] * 5, {"neu-eingetroffen": {"id": "g/1", "titel": "N", "n": 999, "regeln": [("TAG", "EQUALS", "neuheit")]}}, [])
+    ok("nachbarn: die Sammel-Kollektion des Rausch-Tags «neuheit» wird nie Nachbar", nb3 == [])
     ok("nachbarn: Tag-Überlappung und Produkttyp werden gefunden und begründet", "hullen" in hs and "typ" in hs and any("Tag «sort-huellen»: 10 von 10" in g for x in nb if x["handle"] == "hullen" for g in x["grund"]))
     # Rückrechnung der 1207-Pakete: wo die Titelliste vollständig ist, muss beleg_woerter (ohne Reihenfolge der Gleichstände) übereinstimmen
     dateien = sorted(glob.glob(os.path.join(REPO, "dropship", "kollektionstexte-1207", "pakete", "*.json")))

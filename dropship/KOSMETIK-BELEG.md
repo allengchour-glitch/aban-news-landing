@@ -1,6 +1,6 @@
-# Kosmetik: Inhaltsstoff-Beleg — Stand 2026-12-07 05:04 UTC
+# Kosmetik: Inhaltsstoff-Beleg — Stand 2026-12-08 01:21 UTC
 
-GEPRÜFT-OHNE-INCI: 1961 von 1966 Kosmetik ohne Inhaltsstoff-Liste · sichtbar 0 (Theme-Bedingung aktiv) · Reinstoff-Titel mit Mischung 0 · ohne Liste 3 · EDITOR-RÜCKGABE: 0 von 17 Editor-Produkten ohne Ausschluss-Satz · Theme ok (Klassen 5/7/16)
+GEPRÜFT-OHNE-INCI: 1968 von 1973 Kosmetik ohne Inhaltsstoff-Liste · sichtbar 0 (Theme-Bedingung aktiv) · Reinstoff-Titel mit Mischung 0 · ohne Liste 3 · EDITOR-RÜCKGABE: 0 von 17 Editor-Produkten ohne Ausschluss-Satz · Theme ok (Klassen 5/7/16)
 
 Regel: `automation/data/versprechen_regel.json` → `kosmetik_beleg` (Kauf-Strecke Klasse 12, 13.10.2026). Liste = einer der Marker «INCI» · «Inhaltsstoffe:» · «Ingredients:» · «Zutaten:» im Beschreibungstext. Der Wächter schreibt nichts: INCI nur vom Karton (zweimal unabhängig gelesen) oder aus der CJ-Beschreibung nachtragen, Titel nur mit Beleg ändern (Rückweg-Ledger `dropship/_kosmetik_produktwahrheit.tsv`).
 

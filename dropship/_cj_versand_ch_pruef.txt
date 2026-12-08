@@ -17624,3 +17624,11 @@ herren-kurzarmhemd-einfarbig-slim-fit-623800	2607281645331624600	16	7.25	ok	land
 herren-stretchhemd-mit-karo-und-streifenmuster-634800	2607281227221631000	16	7.43	ok	landeseite
 kinder-badetuch-aus-reiner-baumwolle-638900	2607290226481639500	16	9.19	ok	landeseite
 ohrringe-blue-lotus-mit-zirkonia-einlage-602900	2607281121461603600	16	4.40	ok	landeseite
+armelloses-plissee-kleid-mit-rundhals-634600	2607290231041635300	16	10.09	ok	landeseite
+retro-kleid-mit-blumenmuster-613900	2607281102261614500	16	10.09	ok	landeseite
+elegantes-vintage-spitzenkleid-im-franzosische-602000	2607281003361602600	16	14.09	ok	landeseite
+corduroy-baseball-jacke-fur-herren-613000	2607281531111613600	16	11.80	ok	landeseite
+wandbehang-mit-handgewebten-blumen-quasten-611900	2607281200251612500	16	7.69	ok	landeseite
+einfache-rolo-kette-622700	2607290532431623300	16	4.50	ok	landeseite
+elegantes-rundhals-kleid-633600	2607290341201634200	16	12.36	ok	landeseite
+farbblock-midi-kleid-624100	2607280948111624800	16	9.29	ok	landeseite
