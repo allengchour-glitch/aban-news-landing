@@ -1,236 +1,247 @@
 {
- "stand": "08.12.2026 10:02 UTC",
- "gruppen": [
-  {
-   "titel": "Jetzt",
-   "hinweis": "Nur dieser eine Schritt. Alles andere eilt nicht.",
-   "items": [
+  "stand": "08.12.2026 12:24 UTC",
+  "gruppen": [
     {
-     "id": "index_heute",
-     "dynamisch": "index",
-     "titel": "Google-Index: Seiten beantragen (heute)",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
-     "schritte": [
-      "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
-      "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
-     ],
-     "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+      "titel": "Jetzt",
+      "hinweis": "Nur dieser eine Schritt. Alles andere eilt nicht.",
+      "items": [
+        {
+          "id": "fortura_1059",
+          "titel": "Fortura: Bestell-Mail LX1059 senden (Entwurf ist fertig)",
+          "dauer": "1 Min.",
+          "art": "klick",
+          "warum": "Die Bestellung LX1059 (Draculagebiss, 10 Stück, CHF 20.90) ist bezahlt. Fortura nimmt sie per Mail an, weil der Automat bei 10er-Packungen die Menge nicht raten darf. Der Entwurf ist komplett ausgefüllt (Adresse, Menge «10 Stück = 1 Verpackungseinheit», eine Frage dazu). Bestellschluss bei Fortura: täglich 12 Uhr.",
+          "schritte": [
+            "Gmail öffnen → Entwürfe → «Bestellung LX1059 (Kundennr. 544341)» → Senden. Oder im Chat «senden» schreiben, dann sendet es die Sitzung."
+          ],
+          "danach": "Die Sitzung trägt die Bestellung als bestellt ein, liest morgen früh die Antwort von Fortura und meldet nur, wenn etwas fehlt."
+        }
+      ]
+    },
+    {
+      "titel": "Danach (zusammen etwa 23 Minuten)",
+      "hinweis": "Einer nach dem anderen.",
+      "items": [
+        {
+          "id": "index_heute",
+          "dynamisch": "index",
+          "titel": "Google-Index: Seiten beantragen (heute)",
+          "dauer": "10 Min.",
+          "art": "klick",
+          "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Liste erneuert die Sitzung auf Zuruf; die Haken beginnen jeden Tag neu.",
+          "schritte": [
+            "Jeden der zehn Links öffnen, «Indexierung beantragen» antippen, den Test abwarten, nächster Link.",
+            "Kommt «Kontingent überschritten»: aufhören, den Rest nimmt die nächste Runde."
+          ],
+          "danach": "Die Sitzung misst nach 1–3 Tagen bei Google nach (Crawl-Zeit und Status der zehn Seiten)."
+        },
+        {
+          "id": "meta_identitaet",
+          "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
+          "dauer": "10 Min.",
+          "art": "klick",
+          "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht durch.** Meta meldet «Identitätsprüfung ausstehend» und lässt keine Anzeige anlegen (ein Versuch, kein zweiter). Entweder prüft Meta noch (das kann dauern) oder die Einreichung kam nicht an: schick bitte einen Screenshot vom Status. Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.** **Nicht «Organisation» wählen:** die verlangt Firmenpapiere (Handelsregister, Geschäftskonto), die es bei dir nicht gibt. «Dich selbst» braucht nur dein Ausweisfoto; danach kann dein Name als Werbetreibender in der Anzeigeninfo stehen.",
+          "schritte": [
+            "Brave öffnen. Die Adresse unten mit «Kopieren» holen und **selbst in die Adresszeile einfügen** (nicht antippen, sonst springt die Meta-App auf). Brave-Menü ⋮ → «Desktop-Website».",
+            "Steht schon das Fenster «Lade Dokumente hoch …» offen: **«Zurück»**. Dann **«Dich selbst verifizieren»** wählen (nicht «Organisation») → Land Schweiz → Ausweisart → Foto (scharf, ganz im Bild, kein Screenshot) → «Senden».",
+            "Screenshot vom Status an die Sitzung schicken."
+          ],
+          "einfuege": [
+            {
+              "label": "Adresse für die Adresszeile",
+              "text": "https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio"
+            }
+          ],
+          "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
+        },
+        {
+          "id": "printful_1033",
+          "titel": "Printful: Paket #1033 melden (Text fertig)",
+          "dauer": "3 Min.",
+          "art": "klick",
+          "warum": "**Die Frist ist heute abgelaufen.** Der Kunde hat auf meine Nachfrage vom 01.12. nicht geantwortet (Gmail und Zoho geprüft, 08.12. 08:40 UTC), und die Sendung (Lettische Post, versandt 03.11.) zeigt seit über fünf Wochen keine einzige Meldung. Du hattest entschieden: melden nur, wenn sich der Kunde nicht meldet. Dem Kunden sage ich nichts zu, bis Printful geantwortet hat.",
+          "schritte": [
+            "Printful-App öffnen → Orders → die Bestellung **PF183834327** (31. Oktober 2026, $19.71) antippen. (Am Computer: Dashboard → Orders → dieselbe Bestellung.)",
+            "In der Bestellung **«Report a problem»** antippen (Dashboard: Schaltfläche «Report problem»), den Grund «Paket nicht angekommen» bzw. den ähnlichsten wählen und den Text unten einfügen. Geht das nicht: in der App Profil-Symbol → «Chat support» und den Text dort einfügen.",
+            "Absenden. Mehr ist nicht zu tun."
+          ],
+          "einfuege": [
+            {
+              "label": "Text für Printful (Betreff + Nachricht)",
+              "text": "Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV\n\nHello Printful support,\n\norder #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.\n\nPlease (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.\n\nThank you."
+            }
+          ],
+          "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
+        }
+      ]
+    },
+    {
+      "titel": "Später: Klicks, wenn du Zeit hast",
+      "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
+      "items": [
+        {
+          "id": "trustpilot_adresse",
+          "titel": "Trustpilot: Einladungs-Adresse erneuern",
+          "warum": "Die Adresse, über die Trustpilot Bewertungseinladungen verschickt, stand 11 Tage in einer öffentlichen Datei. Sie ist dort jetzt entfernt, aber in der Git-Geschichte lesbar. Wer sie kennt, könnte Einladungen in deinem Namen auslösen und dein Monatskontingent (50) verbrauchen.",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "schritte": [
+            "Trustpilot Business öffnen → Einladungen → «Automatischer Feedback-Dienst» (Einladung per BCC) und dort eine **neue** Adresse erzeugen, falls die Seite das anbietet.",
+            "Die neue Adresse **nicht** ins Repo oder in eine Datei schreiben, nur der Sitzung im Chat geben. Gibt es keinen Knopf zum Erneuern: der Sitzung «Trustpilot Adresse» schreiben, dann suchen wir den Weg (z. B. Trustpilot-Support).",
+            "Die Sitzung trägt sie im Klaviyo-Flow «Review Request T+28d» ein und liest sie zurück."
+          ],
+          "einfuege": [
+            {
+              "label": "Zum Einfügen",
+              "text": "Trustpilot neue Adresse: <Adresse>"
+            }
+          ],
+          "danach": "Klaviyo: get_flow_action der Mail-Aktion zeigt die neue BCC-Adresse; die alte steht nirgends mehr im Repo (git grep)."
+        },
+        {
+          "id": "kaufmessung",
+          "titel": "Kaufmessung einbauen (eigenes Pixel)",
+          "warum": "Google Ads und GA4 sehen heute keinen einzigen Kauf (0 in 28 Tagen). Ein eingefügtes Pixel behebt beides, ist mit einem Klick («Trennen») rückgängig und ändert weder Theme noch Google-Konten.",
+          "dauer": "10 Min.",
+          "art": "klick",
+          "schritte": [
+            "Entscheid (Standard: JA zu Weg B, dem eigenen Pixel). Gründe: ein Einfügen, mit einem Klick («Trennen») rückgängig, ändert weder Theme noch Google-Konten und behebt GA4 UND «Kauf» zugleich; bei 3 Käufen pro 7 Tage zählt jede Bestellung. Weg A (Verkaufskanäle > Google & YouTube mit dem Ads-Konto 719-826-3241 neu verbinden) ist Shopifys eigener Weg, setzt aber voraus, dass das Google-Konto der App Administrator von 719-826-3241 ist (nicht gemessen), stellt die App von AW-18174567886 um (Folgen für die Merchant-Center-/Feed-Verknüpfung nicht gemessen) und sendet GA4 nichts, solange GA4 nicht zusätzlich in der App verbunden wird. Weg A nur nehmen, wenn Weg B im Echtkauf scheitert.",
+            "Vorher prüfen (1 Minute, schützt vor Doppelzählung): Shopify-Admin > Verkaufskanäle > Google & YouTube > Einstellungen, Abschnitt zu Google Analytics. Ist dort eine Property verbunden, melde es mir und ändere nichts. Ist nichts verbunden (so gemessen), verbinde GA4 dort NICHT: Klick 1 der Anleitung vom 05.12. entfällt wegen dieses Pixels.",
+            "Öffne https://admin.shopify.com/store/au3j0y-hq/settings/customer_events (Menü: Einstellungen > Kundenereignisse), am besten am PC. Sichtbar: die Reiter «Partner-Pixel» und «Eigene Pixel». Im Reiter «Eigene Pixel» nachsehen: Gibt es dort schon ein Pixel mit Google-, GA4- oder gtag-Code (per API nicht lesbar, nicht gemessen)? Dann KEIN zweites anlegen, sondern es mir melden.",
+            "Auf «Eigenes Pixel hinzufügen» tippen, als Namen LuxeStyle Kaufmessung eintragen, «Pixel hinzufügen» bestätigen.",
+            "Im Code-Feld alles Vorhandene löschen und den Einfüge-Text dieser Karte vollständig einfügen (alles markieren, kopieren, kein Zeichen ändern). Den Bereich «Kundendatenschutz» NICHT ändern (Standard bleibt).",
+            "Oben rechts «Speichern», danach «Verbinden». Sichtbar danach: beim Pixel LuxeStyle Kaufmessung der Status «Verbunden».",
+            "Test ohne Bestellung: auf Handy oder PC https://luxestyle.ch/?lxtest=1 öffnen und 10 Sekunden warten. Dann in Google Analytics (Property luxestyle) Berichte > Echtzeit öffnen (https://analytics.google.com/analytics/web/#/p561291627/realtime/overview), Karte «Ereignisanzahl nach Ereignisname»: lx_pixel_test muss mit 1 erscheinen (bis 1 Minute Verzögerung; alternativ Verwalten > DebugView). Erscheint nichts: Status «Verbunden» prüfen, Werbeblocker ausschalten, dann mir melden.",
+            "Mir «Kaufmessung verbunden» schreiben. Mehr musst du nicht tun: Ich prüfe lesend, sobald die nächste echte Bestellung eintrifft, und melde, ob sie in GA4 und im Ads-Konto angekommen ist (Rückweg jederzeit: Pixel > «Trennen»)."
+          ],
+          "einfuege": [
+            {
+              "label": "Zum Einfügen",
+              "text": "/* LuxeStyle Kaufmessung v1 (Stand 06.12.2026)\n   Wo: Shopify-Admin > Einstellungen > Kundenereignisse > Eigene Pixel > Pixel hinzufuegen\n   Was: sendet NUR den abgeschlossenen Kauf (checkout_completed) an\n        1) Google Analytics 4: Ereignis \"purchase\" an G-YJXJVC5KRX (Datenstrom luxestyle.ch)\n        2) Google Ads: Conversion \"Kauf\" an AW-18193126949/FqGnCJOgvJodEKWslOND (Konto 719-826-3241)\n   Bewusst NICHT enthalten: page_view, view_item, add_to_cart, begin_checkout. Die Google-App liefert die\n   Seitenaufrufe schon; die Pixel-Sandbox hat keine Cookies, jede dort gesendete Seite waere in GA4 eine neue Sitzung.\n   Doppelzaehlschutz: transaction_id = Shopify-Bestell-ID (GA4 und Google Ads erkennen denselben Kauf wieder).\n   Aus-Schalter: Kundenereignisse > dieses Pixel > \"Trennen\". Der Code bleibt gespeichert. */\n\nconst GA4_ID = 'G-YJXJVC5KRX';\nconst ADS_ID = 'AW-18193126949';\nconst ADS_LABEL = 'FqGnCJOgvJodEKWslOND';\nconst GA4_SENDEN = true;   // false = GA4 aus\nconst ADS_SENDEN = true;   // false = Google Ads aus (z. B. wenn der Kauf spaeter aus GA4 in Google Ads importiert wird)\nconst LOG = false;         // true = jede gesendete Nutzlast in die Browser-Konsole schreiben (nur zum Testen)\nconst SITE = 'https://luxestyle.ch';\n\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() { window.dataLayer.push(arguments); }\n\n// gtag.js laden (Shopify-Umschreibung von <script src=...>, siehe Hilfe \"Creating custom pixel code\")\nconst skript = document.createElement('script');\nskript.async = true;\nskript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;\ndocument.head.appendChild(skript);\n\ngtag('js', new Date());\n// Shopify startet dieses Pixel nur, wo die Einstellung \"Kundendatenschutz\" es erlaubt (CH: ohne Einwilligung; LI/EWR: erst nach Zustimmung).\ngtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });\n\nfunction zahl(m) {\n  const v = (m !== null && typeof m === 'object') ? m.amount : m;\n  const n = Number(v);\n  return isFinite(n) ? n : 0;\n}\nfunction rund(n) { return Math.round(n * 100) / 100; }\nfunction ziffern(id) { return String(id === undefined || id === null ? '' : id).replace(/^gid:\\/\\/shopify\\/[A-Za-z]+\\//, ''); }\nasync function cookie(name) {\n  try { const v = await browser.cookie.get(name); return v ? String(v) : ''; } catch (e) { return ''; }\n}\n// _ga = \"GA1.1.<zahl>.<zahl>\"  ->  client_id \"<zahl>.<zahl>\" (so bleibt der Kauf beim bekannten GA4-Nutzer)\nfunction gaKlient(c) { const t = String(c || '').split('.'); return t.length >= 4 ? t[2] + '.' + t[3] : ''; }\n// _gcl_aw = \"GCL.<sekunden>.<gclid>\"; nur Klicks der letzten 30 Tage (= Rueckschaufenster der Aktion \"Kauf\")\nfunction gclidAusCookie(c) {\n  const t = String(c || '').split('.');\n  if (t.length < 3 || t[0] !== 'GCL') return '';\n  const alterSek = Date.now() / 1000 - Number(t[1]);\n  return (alterSek >= 0 && alterSek <= 30 * 86400) ? t.slice(2).join('.') : '';\n}\nfunction melde(was, nutzlast) { if (LOG) console.log('LX Kaufmessung', was, JSON.stringify(nutzlast)); }\n\nanalytics.subscribe('checkout_completed', async (event) => {\n  try {\n    const co = event && event.data && event.data.checkout;\n    if (!co) return;\n    const bestellId = ziffern((co.order && co.order.id) || co.token || event.id);\n    const waehrung = co.currencyCode || (co.totalPrice && co.totalPrice.currencyCode) || 'CHF';\n    const versand = zahl(co.shippingLine && co.shippingLine.price);\n    const steuer = zahl(co.totalTax);\n    const gesamt = zahl(co.totalPrice);\n    const wert = rund(co.subtotalPrice ? zahl(co.subtotalPrice) : Math.max(0, gesamt - versand - steuer)); // ohne Versand, ohne Steuer\n    if (!bestellId || !(wert > 0)) { melde('uebersprungen', { bestellId: bestellId, wert: wert }); return; }\n\n    const marke = 'lx_kauf_' + bestellId;\n    let schon = false;\n    try { schon = !!(await browser.localStorage.getItem(marke)); } catch (e) {}\n    if (schon) return;\n\n    const positionen = (co.lineItems || []).map((li, i) => {\n      const v = (li && li.variant) || {};\n      const p = v.product || {};\n      const menge = Math.max(1, Number(li && li.quantity) || 1);\n      const zeile = zahl(li && li.finalLinePrice);   // nach Rabatt, ganze Zeile\n      const o = {\n        item_id: 'shopify_ZZ_' + ziffern(p.id) + '_' + ziffern(v.id),   // gleiche Kennung wie im Google-Merchant-Feed\n        item_name: p.title || (li && li.title) || '',\n        price: zeile > 0 ? rund(zeile / menge) : rund(zahl(v.price)),\n        quantity: menge,\n        index: i\n      };\n      if (v.title && v.title !== 'Default Title') o.item_variant = v.title;\n      if (p.type) o.item_category = p.type;\n      return o;\n    });\n    const kupon = (co.discountApplications || []).map((d) => d && d.title).filter(Boolean).join(',').slice(0, 100);\n    const neu = co.order && co.order.customer ? co.order.customer.isFirstOrder : null;\n\n    const klient = gaKlient(await cookie('_ga'));\n    const gclid = gclidAusCookie(await cookie('_gcl_aw'));\n\n    if (GA4_SENDEN) {\n      const konfig = {\n        send_page_view: false,\n        page_title: 'Bestellung abgeschlossen',\n        page_location: SITE + '/bestellung-abgeschlossen' + (gclid ? '?gclid=' + encodeURIComponent(gclid) : '')\n      };\n      if (klient) konfig.client_id = klient;\n      const kauf = { send_to: GA4_ID, transaction_id: bestellId, value: wert, currency: waehrung, tax: rund(steuer), shipping: rund(versand), items: positionen };\n      if (kupon) kauf.coupon = kupon;\n      if (neu === true || neu === false) kauf.customer_type = neu ? 'new' : 'returning';\n      gtag('config', GA4_ID, konfig);\n      gtag('event', 'purchase', kauf);\n      melde('GA4 purchase', kauf);\n    }\n    if (ADS_SENDEN) {\n      const conv = { send_to: ADS_ID + '/' + ADS_LABEL, value: wert, currency: waehrung, transaction_id: bestellId };\n      if (neu === true || neu === false) conv.new_customer = neu;\n      gtag('config', ADS_ID, { send_page_view: false });\n      gtag('event', 'conversion', conv);\n      melde('Ads conversion', conv);\n    }\n    try { await browser.localStorage.setItem(marke, String(Date.now())); } catch (e) {}\n  } catch (fehler) {\n    console.error('LX Kaufmessung: Fehler', fehler);\n  }\n});\n\n// Selbsttest ohne Bestellung: nur Aufrufe mit ?lxtest=1 in der Adresse senden ein GA4-Testereignis (Admin > DebugView).\nanalytics.subscribe('page_viewed', (event) => {\n  try {\n    const q = (event && event.context && event.context.document && event.context.document.location && event.context.document.location.search) || '';\n    if (!/[?&]lxtest=1(&|$)/.test(q)) return;\n    gtag('config', GA4_ID, { send_page_view: false, debug_mode: true, page_location: SITE + '/lxtest', page_title: 'LX Pixel-Test' });\n    gtag('event', 'lx_pixel_test', { send_to: GA4_ID, debug_mode: true, pixel_version: 'kaufmessung-v1' });\n    melde('Testereignis lx_pixel_test', {});\n  } catch (fehler) {\n    console.error('LX Kaufmessung (Test): Fehler', fehler);\n  }\n});"
+            }
+          ],
+          "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
+        },
+        {
+          "id": "microsoft_begruendung",
+          "titel": "Microsoft: Begründungstext (nur falls das Formular danach fragt)",
+          "warum": "Microsoft zeigt ein rotes Banner und das Formular «Überprüfung der Finanzdienstleistungen im Vereinigten Königreich» (UK FCA). Das gilt für Werber mit Finanzprodukten, nicht für einen Schweizer Onlineshop; unsere Anzeigen laufen in der Schweiz (gemessen 07.12.). Verlangt Microsoft trotzdem eine Begründung, ist dieser Text wahr und reicht.",
+          "dauer": "2 Min.",
+          "art": "klick",
+          "schritte": [
+            "Nur wenn Microsoft ein Textfeld für die Begründung oder Unternehmensbeschreibung zeigt: den Text unten einfügen und absenden.",
+            "Verlangt das Formular eine FCA-Nummer oder Dokumente: aufhören und im Chat «FCA-Nummer verlangt» schreiben. Nichts erfinden."
+          ],
+          "einfuege": [
+            {
+              "label": "Zum Einfügen (englisch)",
+              "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
+            }
+          ],
+          "danach": "Sitzung: misst am Sa 12.12. und Sa 19.12. die Microsoft-Kampagne (Einblendungen, Klicks, Warenkörbe) und liest den Kontostatus auf neue Meldungen."
+        },
+        {
+          "id": "filter_reihenfolge",
+          "titel": "Elektronik-Filter: Reihenfolge ordnen",
+          "dauer": "2 Min.",
+          "art": "klick",
+          "warum": "Die Filter laufen schon auf allen 94 Elektronik-Seiten. «Kategorie» trennt viel (Smartwatches 738, Netzteile 684, Kopfhörer 127), «Produkttyp» fast nichts. In dieser Reihenfolge findet man schneller. Nichts geht kaputt, wenn du es lässt; Search & Discovery lässt sich nicht per Schnittstelle einstellen.",
+          "schritte": [
+            "Shopify-Admin → Apps → «Search & Discovery» → «Filter» (Direktlink in der Zeile unten).",
+            "Die Zeilen am Griff links in diese Reihenfolge ziehen: 1 Kategorie, 2 Preis, 3 Farbe, 4 Grösse, 5 Produkttyp, 6 Verfügbarkeit. Darunter unverändert «Art der Rock-/Kleidlänge» und «Ärmellängentyp».",
+            "Nichts umbenennen und nichts löschen (die französischen Namen hängen am deutschen Wortlaut). Oben rechts «Speichern»."
+          ],
+          "einfuege": [
+            {
+              "label": "Direktlink zur App",
+              "text": "https://admin.shopify.com/store/au3j0y-hq/apps/search-and-discovery"
+            }
+          ],
+          "danach": "Sitzung: python3 tools/elektronik_filter_wache.py --messen — die Zeile «Reihenfolge … Empfehlung 08.12.2026 … ERFÜLLT» muss erscheinen."
+        },
+        {
+          "id": "farbfeld_support",
+          "titel": "Shopify-Support: Farbfilter für Uhren freischalten",
+          "dauer": "3 Min.",
+          "art": "klick",
+          "warum": "Der Farbfilter kennt rund 2'300 Uhren und Smartwatches nicht (auf den Smartwatch-Seiten nur etwa jede fünfte), weil Shopifys Kategorieliste für das Farbfeld veraltet ist. Weder die Sitzung (ACCESS_DENIED) noch du im Admin kannst sie ändern, nur Shopify. Ob und wann Shopify antwortet, ist offen.",
+          "schritte": [
+            "Shopify-Admin → oben rechts das Hilfe-Symbol (?) → «Support kontaktieren» (Chat).",
+            "Den englischen Text unten einfügen und senden.",
+            "Die Antwort von Shopify der Sitzung weitergeben."
+          ],
+          "einfuege": [
+            {
+              "label": "Text für den Shopify-Support",
+              "text": "Hello, our store au3j0y-hq.myshopify.com uses the standard category metafield Color (namespace shopify, key color-pattern, owner type product). Its category list (constraints) does not contain the product categories Watches (aa-6-11) and Smart Watches (aa-6-12), although the current Shopify Standard Product Taxonomy lists the attribute Color for both. Setting the metafield on products in these categories fails with 'Owner subtype does not match the metafield definition's constraints', so about 2,300 products never appear in the storefront Color filter. Updating the constraints through the Admin API is denied for this definition (ACCESS_DENIED). Please refresh the category list of this definition to match the current taxonomy, at least for aa-6-11 and aa-6-12. Thank you."
+            }
+          ],
+          "danach": "Sitzung: nach dem nächsten Tageslauf von farbmuster_filter steht in /tmp/farbmuster_filter.log bei «Kategorien in der Feld-Bedingung» eine Zahl über 10'927; dann füllt der Lauf die Farbfelder selbst, und die Farb-Anzahl auf /collections/smartwatches-wearables wird nachgemessen."
+        }
+      ]
+    },
+    {
+      "titel": "Ruhen (nur wenn du es wieder willst)",
+      "hinweis": "",
+      "items": [
+        {
+          "id": "tiktok_neukonto_vertrag",
+          "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
+          "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "schritte": [
+            "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
+            "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
+            "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
+            "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
+            "Ohne Startwunsch: nichts tun."
+          ],
+          "einfuege": [],
+          "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
+        },
+        {
+          "id": "bot_still",
+          "titel": "Hetzner-Agent «BOT STILL»: zwei Zeilen auf dem Server",
+          "warum": "**Geprüft 08.12. 01:05 UTC: noch kein Lebenszeichen.** Der letzte «Bot-Puls» des Servers ist vom 03.11. Stand am Ende der Console «✅ Timer des Agenten läuft»? Wenn nicht: die letzten 10 Zeilen in den Chat (keine Token). Der Klon des Agenten fehlte seit 03.11.; das Skript legt ihn jetzt selbst an und lässt den Wächter aus (Agent ja, Wächter nein).",
+          "dauer": "5 Min.",
+          "art": "klick",
+          "schritte": [
+            "Server-Console (root) öffnen, die zwei Zeilen unten eingeben (Zeile 1 holt das Skript, Zeile 2 startet es).",
+            "Bis zu 5 Minuten warten. Am Ende muss «✅ Timer des Agenten läuft» stehen.",
+            "Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (server/token-setzen.sh)."
+          ],
+          "einfuege": [
+            {
+              "label": "Zum Einfügen",
+              "text": "curl -fsSL -o /dev/shm/wb.sh \"raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh?z=2\"\nbash /dev/shm/wb.sh"
+            }
+          ],
+          "danach": "In etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (git log --author=luxe-agent), auftraege/_puls.json letzter_lauf jünger als 2 h, erste Quittungen in auftraege/erledigt; die Aufseher-Zeile «BOT STILL» verschwindet von selbst."
+        }
+      ]
+    },
+    {
+      "titel": "Hinweise",
+      "hinweis": "",
+      "items": [
+        {
+          "id": "spaeter",
+          "titel": "Hinweise (nichts zu tun)",
+          "art": "info",
+          "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber.",
+          "liste": [
+            "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
+            "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
+            "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
+            "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt. Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
+            "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
+            "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
+            "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
+            "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen."
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "titel": "Danach (zusammen etwa 13 Minuten)",
-   "hinweis": "Einer nach dem anderen.",
-   "items": [
-    {
-     "id": "meta_identitaet",
-     "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht durch.** Meta meldet «Identitätsprüfung ausstehend» und lässt keine Anzeige anlegen (ein Versuch, kein zweiter). Entweder prüft Meta noch (das kann dauern) oder die Einreichung kam nicht an: schick bitte einen Screenshot vom Status. Ohne diese Bestätigung läuft keine Meta-Anzeige (Test mit CHF 100). Frist: **Mi 09.12.** **Nicht «Organisation» wählen:** die verlangt Firmenpapiere (Handelsregister, Geschäftskonto), die es bei dir nicht gibt. «Dich selbst» braucht nur dein Ausweisfoto; danach kann dein Name als Werbetreibender in der Anzeigeninfo stehen.",
-     "schritte": [
-      "Brave öffnen. Die Adresse unten mit «Kopieren» holen und **selbst in die Adresszeile einfügen** (nicht antippen, sonst springt die Meta-App auf). Brave-Menü ⋮ → «Desktop-Website».",
-      "Steht schon das Fenster «Lade Dokumente hoch …» offen: **«Zurück»**. Dann **«Dich selbst verifizieren»** wählen (nicht «Organisation») → Land Schweiz → Ausweisart → Foto (scharf, ganz im Bild, kein Screenshot) → «Senden».",
-      "Screenshot vom Status an die Sitzung schicken."
-     ],
-     "einfuege": [
-      {
-       "label": "Adresse für die Adresszeile",
-       "text": "https://business.facebook.com/latest/settings/authorizations_verifications?verification_type=GENERIC_UNIVERSAL_REGULATORY&verification_tab=business_portfolio"
-      }
-     ],
-     "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
-    },
-    {
-     "id": "printful_1033",
-     "titel": "Printful: Paket #1033 melden (Text fertig)",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "**Die Frist ist heute abgelaufen.** Der Kunde hat auf meine Nachfrage vom 01.12. nicht geantwortet (Gmail und Zoho geprüft, 08.12. 08:40 UTC), und die Sendung (Lettische Post, versandt 03.11.) zeigt seit über fünf Wochen keine einzige Meldung. Du hattest entschieden: melden nur, wenn sich der Kunde nicht meldet. Dem Kunden sage ich nichts zu, bis Printful geantwortet hat.",
-     "schritte": [
-      "Printful-App öffnen → Orders → die Bestellung **PF183834327** (31. Oktober 2026, $19.71) antippen. (Am Computer: Dashboard → Orders → dieselbe Bestellung.)",
-      "In der Bestellung **«Report a problem»** antippen (Dashboard: Schaltfläche «Report problem»), den Grund «Paket nicht angekommen» bzw. den ähnlichsten wählen und den Text unten einfügen. Geht das nicht: in der App Profil-Symbol → «Chat support» und den Text dort einfügen.",
-      "Absenden. Mehr ist nicht zu tun."
-     ],
-     "einfuege": [
-      {
-       "label": "Text für Printful (Betreff + Nachricht)",
-       "text": "Subject: Package not delivered — Shopify order #1033 / tracking LY076164335LV\n\nHello Printful support,\n\norder #1033 (tracking LY076164335LV, carrier Latvian Postal Services) was placed on 2026-10-31 and shipped on 2026-11-03. The tracking shows no tracking events available. The customer was promised delivery within the shipping time of the selected rate.\n\nPlease (1) check the status with the carrier and send us the inquiry reference, and (2) if the package cannot be located, reship it or refund the order.\n\nThank you."
-      }
-     ],
-     "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
-    }
-   ]
-  },
-  {
-   "titel": "Später: Klicks, wenn du Zeit hast",
-   "hinweis": "Reihenfolge nach Aufwand. Nichts davon eilt.",
-   "items": [
-    {
-     "id": "trustpilot_adresse",
-     "titel": "Trustpilot: Einladungs-Adresse erneuern",
-     "warum": "Die Adresse, über die Trustpilot Bewertungseinladungen verschickt, stand 11 Tage in einer öffentlichen Datei. Sie ist dort jetzt entfernt, aber in der Git-Geschichte lesbar. Wer sie kennt, könnte Einladungen in deinem Namen auslösen und dein Monatskontingent (50) verbrauchen.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Trustpilot Business öffnen → Einladungen → «Automatischer Feedback-Dienst» (Einladung per BCC) und dort eine **neue** Adresse erzeugen, falls die Seite das anbietet.",
-      "Die neue Adresse **nicht** ins Repo oder in eine Datei schreiben, nur der Sitzung im Chat geben. Gibt es keinen Knopf zum Erneuern: der Sitzung «Trustpilot Adresse» schreiben, dann suchen wir den Weg (z. B. Trustpilot-Support).",
-      "Die Sitzung trägt sie im Klaviyo-Flow «Review Request T+28d» ein und liest sie zurück."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "Trustpilot neue Adresse: <Adresse>"
-      }
-     ],
-     "danach": "Klaviyo: get_flow_action der Mail-Aktion zeigt die neue BCC-Adresse; die alte steht nirgends mehr im Repo (git grep)."
-    },
-    {
-     "id": "kaufmessung",
-     "titel": "Kaufmessung einbauen (eigenes Pixel)",
-     "warum": "Google Ads und GA4 sehen heute keinen einzigen Kauf (0 in 28 Tagen). Ein eingefügtes Pixel behebt beides, ist mit einem Klick («Trennen») rückgängig und ändert weder Theme noch Google-Konten.",
-     "dauer": "10 Min.",
-     "art": "klick",
-     "schritte": [
-      "Entscheid (Standard: JA zu Weg B, dem eigenen Pixel). Gründe: ein Einfügen, mit einem Klick («Trennen») rückgängig, ändert weder Theme noch Google-Konten und behebt GA4 UND «Kauf» zugleich; bei 3 Käufen pro 7 Tage zählt jede Bestellung. Weg A (Verkaufskanäle > Google & YouTube mit dem Ads-Konto 719-826-3241 neu verbinden) ist Shopifys eigener Weg, setzt aber voraus, dass das Google-Konto der App Administrator von 719-826-3241 ist (nicht gemessen), stellt die App von AW-18174567886 um (Folgen für die Merchant-Center-/Feed-Verknüpfung nicht gemessen) und sendet GA4 nichts, solange GA4 nicht zusätzlich in der App verbunden wird. Weg A nur nehmen, wenn Weg B im Echtkauf scheitert.",
-      "Vorher prüfen (1 Minute, schützt vor Doppelzählung): Shopify-Admin > Verkaufskanäle > Google & YouTube > Einstellungen, Abschnitt zu Google Analytics. Ist dort eine Property verbunden, melde es mir und ändere nichts. Ist nichts verbunden (so gemessen), verbinde GA4 dort NICHT: Klick 1 der Anleitung vom 05.12. entfällt wegen dieses Pixels.",
-      "Öffne https://admin.shopify.com/store/au3j0y-hq/settings/customer_events (Menü: Einstellungen > Kundenereignisse), am besten am PC. Sichtbar: die Reiter «Partner-Pixel» und «Eigene Pixel». Im Reiter «Eigene Pixel» nachsehen: Gibt es dort schon ein Pixel mit Google-, GA4- oder gtag-Code (per API nicht lesbar, nicht gemessen)? Dann KEIN zweites anlegen, sondern es mir melden.",
-      "Auf «Eigenes Pixel hinzufügen» tippen, als Namen LuxeStyle Kaufmessung eintragen, «Pixel hinzufügen» bestätigen.",
-      "Im Code-Feld alles Vorhandene löschen und den Einfüge-Text dieser Karte vollständig einfügen (alles markieren, kopieren, kein Zeichen ändern). Den Bereich «Kundendatenschutz» NICHT ändern (Standard bleibt).",
-      "Oben rechts «Speichern», danach «Verbinden». Sichtbar danach: beim Pixel LuxeStyle Kaufmessung der Status «Verbunden».",
-      "Test ohne Bestellung: auf Handy oder PC https://luxestyle.ch/?lxtest=1 öffnen und 10 Sekunden warten. Dann in Google Analytics (Property luxestyle) Berichte > Echtzeit öffnen (https://analytics.google.com/analytics/web/#/p561291627/realtime/overview), Karte «Ereignisanzahl nach Ereignisname»: lx_pixel_test muss mit 1 erscheinen (bis 1 Minute Verzögerung; alternativ Verwalten > DebugView). Erscheint nichts: Status «Verbunden» prüfen, Werbeblocker ausschalten, dann mir melden.",
-      "Mir «Kaufmessung verbunden» schreiben. Mehr musst du nicht tun: Ich prüfe lesend, sobald die nächste echte Bestellung eintrifft, und melde, ob sie in GA4 und im Ads-Konto angekommen ist (Rückweg jederzeit: Pixel > «Trennen»)."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "/* LuxeStyle Kaufmessung v1 (Stand 06.12.2026)\n   Wo: Shopify-Admin > Einstellungen > Kundenereignisse > Eigene Pixel > Pixel hinzufuegen\n   Was: sendet NUR den abgeschlossenen Kauf (checkout_completed) an\n        1) Google Analytics 4: Ereignis \"purchase\" an G-YJXJVC5KRX (Datenstrom luxestyle.ch)\n        2) Google Ads: Conversion \"Kauf\" an AW-18193126949/FqGnCJOgvJodEKWslOND (Konto 719-826-3241)\n   Bewusst NICHT enthalten: page_view, view_item, add_to_cart, begin_checkout. Die Google-App liefert die\n   Seitenaufrufe schon; die Pixel-Sandbox hat keine Cookies, jede dort gesendete Seite waere in GA4 eine neue Sitzung.\n   Doppelzaehlschutz: transaction_id = Shopify-Bestell-ID (GA4 und Google Ads erkennen denselben Kauf wieder).\n   Aus-Schalter: Kundenereignisse > dieses Pixel > \"Trennen\". Der Code bleibt gespeichert. */\n\nconst GA4_ID = 'G-YJXJVC5KRX';\nconst ADS_ID = 'AW-18193126949';\nconst ADS_LABEL = 'FqGnCJOgvJodEKWslOND';\nconst GA4_SENDEN = true;   // false = GA4 aus\nconst ADS_SENDEN = true;   // false = Google Ads aus (z. B. wenn der Kauf spaeter aus GA4 in Google Ads importiert wird)\nconst LOG = false;         // true = jede gesendete Nutzlast in die Browser-Konsole schreiben (nur zum Testen)\nconst SITE = 'https://luxestyle.ch';\n\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() { window.dataLayer.push(arguments); }\n\n// gtag.js laden (Shopify-Umschreibung von <script src=...>, siehe Hilfe \"Creating custom pixel code\")\nconst skript = document.createElement('script');\nskript.async = true;\nskript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;\ndocument.head.appendChild(skript);\n\ngtag('js', new Date());\n// Shopify startet dieses Pixel nur, wo die Einstellung \"Kundendatenschutz\" es erlaubt (CH: ohne Einwilligung; LI/EWR: erst nach Zustimmung).\ngtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });\n\nfunction zahl(m) {\n  const v = (m !== null && typeof m === 'object') ? m.amount : m;\n  const n = Number(v);\n  return isFinite(n) ? n : 0;\n}\nfunction rund(n) { return Math.round(n * 100) / 100; }\nfunction ziffern(id) { return String(id === undefined || id === null ? '' : id).replace(/^gid:\\/\\/shopify\\/[A-Za-z]+\\//, ''); }\nasync function cookie(name) {\n  try { const v = await browser.cookie.get(name); return v ? String(v) : ''; } catch (e) { return ''; }\n}\n// _ga = \"GA1.1.<zahl>.<zahl>\"  ->  client_id \"<zahl>.<zahl>\" (so bleibt der Kauf beim bekannten GA4-Nutzer)\nfunction gaKlient(c) { const t = String(c || '').split('.'); return t.length >= 4 ? t[2] + '.' + t[3] : ''; }\n// _gcl_aw = \"GCL.<sekunden>.<gclid>\"; nur Klicks der letzten 30 Tage (= Rueckschaufenster der Aktion \"Kauf\")\nfunction gclidAusCookie(c) {\n  const t = String(c || '').split('.');\n  if (t.length < 3 || t[0] !== 'GCL') return '';\n  const alterSek = Date.now() / 1000 - Number(t[1]);\n  return (alterSek >= 0 && alterSek <= 30 * 86400) ? t.slice(2).join('.') : '';\n}\nfunction melde(was, nutzlast) { if (LOG) console.log('LX Kaufmessung', was, JSON.stringify(nutzlast)); }\n\nanalytics.subscribe('checkout_completed', async (event) => {\n  try {\n    const co = event && event.data && event.data.checkout;\n    if (!co) return;\n    const bestellId = ziffern((co.order && co.order.id) || co.token || event.id);\n    const waehrung = co.currencyCode || (co.totalPrice && co.totalPrice.currencyCode) || 'CHF';\n    const versand = zahl(co.shippingLine && co.shippingLine.price);\n    const steuer = zahl(co.totalTax);\n    const gesamt = zahl(co.totalPrice);\n    const wert = rund(co.subtotalPrice ? zahl(co.subtotalPrice) : Math.max(0, gesamt - versand - steuer)); // ohne Versand, ohne Steuer\n    if (!bestellId || !(wert > 0)) { melde('uebersprungen', { bestellId: bestellId, wert: wert }); return; }\n\n    const marke = 'lx_kauf_' + bestellId;\n    let schon = false;\n    try { schon = !!(await browser.localStorage.getItem(marke)); } catch (e) {}\n    if (schon) return;\n\n    const positionen = (co.lineItems || []).map((li, i) => {\n      const v = (li && li.variant) || {};\n      const p = v.product || {};\n      const menge = Math.max(1, Number(li && li.quantity) || 1);\n      const zeile = zahl(li && li.finalLinePrice);   // nach Rabatt, ganze Zeile\n      const o = {\n        item_id: 'shopify_ZZ_' + ziffern(p.id) + '_' + ziffern(v.id),   // gleiche Kennung wie im Google-Merchant-Feed\n        item_name: p.title || (li && li.title) || '',\n        price: zeile > 0 ? rund(zeile / menge) : rund(zahl(v.price)),\n        quantity: menge,\n        index: i\n      };\n      if (v.title && v.title !== 'Default Title') o.item_variant = v.title;\n      if (p.type) o.item_category = p.type;\n      return o;\n    });\n    const kupon = (co.discountApplications || []).map((d) => d && d.title).filter(Boolean).join(',').slice(0, 100);\n    const neu = co.order && co.order.customer ? co.order.customer.isFirstOrder : null;\n\n    const klient = gaKlient(await cookie('_ga'));\n    const gclid = gclidAusCookie(await cookie('_gcl_aw'));\n\n    if (GA4_SENDEN) {\n      const konfig = {\n        send_page_view: false,\n        page_title: 'Bestellung abgeschlossen',\n        page_location: SITE + '/bestellung-abgeschlossen' + (gclid ? '?gclid=' + encodeURIComponent(gclid) : '')\n      };\n      if (klient) konfig.client_id = klient;\n      const kauf = { send_to: GA4_ID, transaction_id: bestellId, value: wert, currency: waehrung, tax: rund(steuer), shipping: rund(versand), items: positionen };\n      if (kupon) kauf.coupon = kupon;\n      if (neu === true || neu === false) kauf.customer_type = neu ? 'new' : 'returning';\n      gtag('config', GA4_ID, konfig);\n      gtag('event', 'purchase', kauf);\n      melde('GA4 purchase', kauf);\n    }\n    if (ADS_SENDEN) {\n      const conv = { send_to: ADS_ID + '/' + ADS_LABEL, value: wert, currency: waehrung, transaction_id: bestellId };\n      if (neu === true || neu === false) conv.new_customer = neu;\n      gtag('config', ADS_ID, { send_page_view: false });\n      gtag('event', 'conversion', conv);\n      melde('Ads conversion', conv);\n    }\n    try { await browser.localStorage.setItem(marke, String(Date.now())); } catch (e) {}\n  } catch (fehler) {\n    console.error('LX Kaufmessung: Fehler', fehler);\n  }\n});\n\n// Selbsttest ohne Bestellung: nur Aufrufe mit ?lxtest=1 in der Adresse senden ein GA4-Testereignis (Admin > DebugView).\nanalytics.subscribe('page_viewed', (event) => {\n  try {\n    const q = (event && event.context && event.context.document && event.context.document.location && event.context.document.location.search) || '';\n    if (!/[?&]lxtest=1(&|$)/.test(q)) return;\n    gtag('config', GA4_ID, { send_page_view: false, debug_mode: true, page_location: SITE + '/lxtest', page_title: 'LX Pixel-Test' });\n    gtag('event', 'lx_pixel_test', { send_to: GA4_ID, debug_mode: true, pixel_version: 'kaufmessung-v1' });\n    melde('Testereignis lx_pixel_test', {});\n  } catch (fehler) {\n    console.error('LX Kaufmessung (Test): Fehler', fehler);\n  }\n});"
-      }
-     ],
-     "danach": "(a) Test: Du siehst lx_pixel_test sofort in der GA4-Echtzeit; ich bestätige am Folgetag mit Opus ga4_report (dimension event, days 2): lx_pixel_test >= 1 (Standardberichte hinken bis zu 24 h nach; ga4_realtime liefert heute nur aktive Nutzer nach Land, keine …"
-    },
-    {
-     "id": "microsoft_begruendung",
-     "titel": "Microsoft: Begründungstext (nur falls das Formular danach fragt)",
-     "warum": "Microsoft zeigt ein rotes Banner und das Formular «Überprüfung der Finanzdienstleistungen im Vereinigten Königreich» (UK FCA). Das gilt für Werber mit Finanzprodukten, nicht für einen Schweizer Onlineshop; unsere Anzeigen laufen in der Schweiz (gemessen 07.12.). Verlangt Microsoft trotzdem eine Begründung, ist dieser Text wahr und reicht.",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur wenn Microsoft ein Textfeld für die Begründung oder Unternehmensbeschreibung zeigt: den Text unten einfügen und absenden.",
-      "Verlangt das Formular eine FCA-Nummer oder Dokumente: aufhören und im Chat «FCA-Nummer verlangt» schreiben. Nichts erfinden."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen (englisch)",
-       "text": "LuxeStyle CH (luxestyle.ch) is a Swiss online shop selling consumer goods (e.g. watches, fashion accessories, home and lifestyle products) to customers in Switzerland. We do not offer, promote or arrange any financial services or financial products (no loans, credit, investments, insurance, crypto or payment services), and we are not regulated by the FCA. Our Microsoft Advertising campaigns target Switzerland only and promote only products sold in our own shop. We therefore believe the UK financial services verification does not apply to this account. If you still need a document or detail from us, please tell us which one."
-      }
-     ],
-     "danach": "Sitzung: misst am Sa 12.12. und Sa 19.12. die Microsoft-Kampagne (Einblendungen, Klicks, Warenkörbe) und liest den Kontostatus auf neue Meldungen."
-    },
-    {
-     "id": "filter_reihenfolge",
-     "titel": "Elektronik-Filter: Reihenfolge ordnen",
-     "dauer": "2 Min.",
-     "art": "klick",
-     "warum": "Die Filter laufen schon auf allen 94 Elektronik-Seiten. «Kategorie» trennt viel (Smartwatches 738, Netzteile 684, Kopfhörer 127), «Produkttyp» fast nichts. In dieser Reihenfolge findet man schneller. Nichts geht kaputt, wenn du es lässt; Search & Discovery lässt sich nicht per Schnittstelle einstellen.",
-     "schritte": [
-      "Shopify-Admin → Apps → «Search & Discovery» → «Filter» (Direktlink in der Zeile unten).",
-      "Die Zeilen am Griff links in diese Reihenfolge ziehen: 1 Kategorie, 2 Preis, 3 Farbe, 4 Grösse, 5 Produkttyp, 6 Verfügbarkeit. Darunter unverändert «Art der Rock-/Kleidlänge» und «Ärmellängentyp».",
-      "Nichts umbenennen und nichts löschen (die französischen Namen hängen am deutschen Wortlaut). Oben rechts «Speichern»."
-     ],
-     "einfuege": [
-      {
-       "label": "Direktlink zur App",
-       "text": "https://admin.shopify.com/store/au3j0y-hq/apps/search-and-discovery"
-      }
-     ],
-     "danach": "Sitzung: python3 tools/elektronik_filter_wache.py --messen — die Zeile «Reihenfolge … Empfehlung 08.12.2026 … ERFÜLLT» muss erscheinen."
-    },
-    {
-     "id": "farbfeld_support",
-     "titel": "Shopify-Support: Farbfilter für Uhren freischalten",
-     "dauer": "3 Min.",
-     "art": "klick",
-     "warum": "Der Farbfilter kennt rund 2'300 Uhren und Smartwatches nicht (auf den Smartwatch-Seiten nur etwa jede fünfte), weil Shopifys Kategorieliste für das Farbfeld veraltet ist. Weder die Sitzung (ACCESS_DENIED) noch du im Admin kannst sie ändern, nur Shopify. Ob und wann Shopify antwortet, ist offen.",
-     "schritte": [
-      "Shopify-Admin → oben rechts das Hilfe-Symbol (?) → «Support kontaktieren» (Chat).",
-      "Den englischen Text unten einfügen und senden.",
-      "Die Antwort von Shopify der Sitzung weitergeben."
-     ],
-     "einfuege": [
-      {
-       "label": "Text für den Shopify-Support",
-       "text": "Hello, our store au3j0y-hq.myshopify.com uses the standard category metafield Color (namespace shopify, key color-pattern, owner type product). Its category list (constraints) does not contain the product categories Watches (aa-6-11) and Smart Watches (aa-6-12), although the current Shopify Standard Product Taxonomy lists the attribute Color for both. Setting the metafield on products in these categories fails with 'Owner subtype does not match the metafield definition's constraints', so about 2,300 products never appear in the storefront Color filter. Updating the constraints through the Admin API is denied for this definition (ACCESS_DENIED). Please refresh the category list of this definition to match the current taxonomy, at least for aa-6-11 and aa-6-12. Thank you."
-      }
-     ],
-     "danach": "Sitzung: nach dem nächsten Tageslauf von farbmuster_filter steht in /tmp/farbmuster_filter.log bei «Kategorien in der Feld-Bedingung» eine Zahl über 10'927; dann füllt der Lauf die Farbfelder selbst, und die Farb-Anzahl auf /collections/smartwatches-wearables wird nachgemessen."
-    }
-   ]
-  },
-  {
-   "titel": "Ruhen (nur wenn du es wieder willst)",
-   "hinweis": "",
-   "items": [
-    {
-     "id": "tiktok_neukonto_vertrag",
-     "titel": "TikTok-Werbekonto: Vertrag/Zahlung abschliessen",
-     "warum": "Seit Wochen «Vertrag offen», Guthaben 0. Nur nötig, wenn TikTok-Werbung wieder starten soll.",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Nur wenn TikTok-Werbung wirklich starten soll: https://ads.tiktok.com öffnen, mit dem TikTok-for-Business-Login des Konnektors anmelden (Shop-Postfach mit «info» vor dem @ der Domain luxestyle.ch), oben rechts das Werbekonto «Luxestyle_adv» (7691398659300179974) wählen.",
-      "Menü «Account Settings» -> «Account Info»: dort steht laut TikTok-Hilfe der Freigabestatus. Wortlaut oder Screenshot der Sitzung schicken.",
-      "Steht sinngemäss «contract has not taken effect» oder «account under review»: Kontoprüfung bzw. Einspruch beantragen (Hilfe: https://ads.tiktok.com/help/article/request-account-review) und den Wortlaut melden.",
-      "Zahlungsmethode: der Sitzung «tiktok zahlung» schreiben; sie öffnet die TikTok-Zahlungskarte (payment_setup_ui für Konto 7691398659300179974, BC 7691398566996197382). Dort den Link zur TikTok-Zahlungsverwaltung antippen, Karte eintragen, danach «fertig» schreiben.",
-      "Ohne Startwunsch: nichts tun."
-     ],
-     "einfuege": [],
-     "danach": "advertiser_info_get(7691398659300179974): status nicht mehr STATUS_CONTRACT_PENDING (erwartet STATUS_ENABLE); payment_portfolio_get total_number >= 1; bc_balance_get liefert statt Fehler 40002 einen Betrag."
-    },
-    {
-     "id": "bot_still",
-     "titel": "Hetzner-Agent «BOT STILL»: zwei Zeilen auf dem Server",
-     "warum": "**Geprüft 08.12. 01:05 UTC: noch kein Lebenszeichen.** Der letzte «Bot-Puls» des Servers ist vom 03.11. Stand am Ende der Console «✅ Timer des Agenten läuft»? Wenn nicht: die letzten 10 Zeilen in den Chat (keine Token). Der Klon des Agenten fehlte seit 03.11.; das Skript legt ihn jetzt selbst an und lässt den Wächter aus (Agent ja, Wächter nein).",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "schritte": [
-      "Server-Console (root) öffnen, die zwei Zeilen unten eingeben (Zeile 1 holt das Skript, Zeile 2 startet es).",
-      "Bis zu 5 Minuten warten. Am Ende muss «✅ Timer des Agenten läuft» stehen.",
-      "Meldet der Bericht «could not read Username» oder «Push-Probe fehlgeschlagen»: STOPP, die letzten 10 Zeilen in den Chat (keine Token). Dann liefert die Sitzung die Token-Schritte (server/token-setzen.sh)."
-     ],
-     "einfuege": [
-      {
-       "label": "Zum Einfügen",
-       "text": "curl -fsSL -o /dev/shm/wb.sh \"raw.githubusercontent.com/allengchour-glitch/aban-news-landing/claude/luxestyle-status-tztnn1/server/server-wiederbeleben.sh?z=2\"\nbash /dev/shm/wb.sh"
-      }
-     ],
-     "danach": "In etwa 10 Minuten erscheint ein Commit «Bot-Puls» von luxe-agent (git log --author=luxe-agent), auftraege/_puls.json letzter_lauf jünger als 2 h, erste Quittungen in auftraege/erledigt; die Aufseher-Zeile «BOT STILL» verschwindet von selbst."
-    }
-   ]
-  },
-  {
-   "titel": "Hinweise",
-   "hinweis": "",
-   "items": [
-    {
-     "id": "spaeter",
-     "titel": "Hinweise (nichts zu tun)",
-     "art": "info",
-     "warum": "Nur zum Wissen. Was du tun kannst, steht in den Gruppen darüber.",
-     "liste": [
-      "**Entscheide führt die Sitzung aus:** Du hast am 07.12. «entscheide alles selber» gesagt. Rechtstexte (Druck-Lieferzeit), Theme-Satz auf Französisch, Herrenuhr als Hero-Pin, Sterne-Hinweis, Kaufleiste (zweiter Tipp), Entwürfe für Personalisierungs-Artikel ohne Eingabefeld und die Elektronik-Filter erledige ich; der Stand steht im Journal, du musst nichts tun.",
-      "**Microsoft-Identitätsprüfung:** nicht nötig, solange die Schweiz-Anzeige läuft (gemessen 07.12.: Einblendungen in der Schweiz; das rote Banner meint andere Märkte; Frist laut Microsoft 30 Tage ab Mail). Falls du sie doch machst: Typ «Einzelperson» (englisch: Individual) statt Unternehmen, mit Ausweis; D-U-N-S und Firmenpapiere entfallen. **Das UK-FCA-Formular («Finanzdienstleistungen im Vereinigten Königreich») gilt nicht für uns:** keine FCA-Nummer angeben oder erfinden; verlangt Microsoft eine Begründung, steht der wahre Text auf der Karte «Microsoft: Begründungstext».",
-      "**Google-Index:** frische Link-Liste kommt, wenn du «google index» schreibst; die von heute steht oben.",
-      "**Text-KI ab 14.12.:** Das Groq-Upgrade «Developer» ist bei Groq gerade gesperrt. Die Gratis-Limits tragen rund 400–500 Texte am Tag, du musst nichts tun. Der Gratis-Schlüssel von Google (Karte oben) gibt zusätzlich Reserve.",
-      "**Ich pausiere** die Pyjama-Kampagne am Mi 09.12. (bis 06.12. CHF 16.84, 0 Käufe), ausser du schreibst «Pyjama bleibt».",
-      "**Bitte nie** die Sitzung «Luxestyle status» archivieren oder löschen: an ihr hängen 38 Erinnerungen und Routinen.",
-      "**Buchhaltung läuft von selbst:** Am 4. jedes Monats (erster Lauf 04.01.2027) erstellt die Sitzung die Aufstellung Einnahmen/Ausgaben und legt sie in Google Drive «LuxeStyle Buchhaltung» ab. Du musst nur einmal im Monat Kreditkarten-/Bankauszug und PDF-Rechnungen in den Drive-Ordner «Eingang» legen (5 Minuten, Handy genügt). Fristen (Ausgleichskasse Fr 29.01.2027, Steuererklärung selbständig 15.05.2027, Brief im Januar/Februar) meldet die Sitzung rechtzeitig; eingereicht wird nur von dir.",
-      "**UID und Pinterest-Werbung:** Pinterest verlangt von Schweizer Firmen eine UID (ohne sie kein Anzeigenkonto). Die UID kommt gratis per Brief vom Bundesamt für Statistik, sobald die Ausgleichskasse dich gemeldet hat (Karte «Ausgleichskasse Bern»). Bis dahin das Pinterest-Formular offen lassen; die Pins laufen weiter. Dann im Formular `CHE` und neun Ziffern ohne Punkte, Striche und «MWST» eintragen."
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

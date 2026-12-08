@@ -18773,3 +18773,5 @@ schutzhulle-fur-autoschlussel-mit-strass-desig-506048	1437264065268420608	16	5.8
 baotou-sandalen-fur-herren-mit-chunky-sohle-615100	2604170320451616000	16	12.10	ok	landeseite
 power-bank-fur-heizkleidung-616000	2412191006471616300	0	-	KEINE CH-Option → DRAFT	landeseite
 schlusselmappchen-mit-strass-und-rosen-337792	1412962431742906368	16	4.92	ok	landeseite
+kabelloses-teleskop-gamepad-fur-mobile-konsole-291584	1601488254610714624	7	9.04	ok	landeseite
+herren-leder-sandalen-mit-dicker-sohle-604100	2604071016471604600	16	13.43	ok	landeseite
