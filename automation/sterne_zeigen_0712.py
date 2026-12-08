@@ -28,7 +28,8 @@ GEMESSEN BEIM ZEIGEN (07.12.2026, nach den ersten ~1'100 von 2'740): Der erste L
   Spanien). Sofort angehalten, die Bewertung wieder ausgeblendet und alle 879 Bilder der 495 Bewertungen mit Foto per OCR (tesseract, 1 Thread je Prozess: OMP_THREAD_LIMIT=1, sonst 25 s je Bild) UND Sichtprüfung
   am Kontaktbogen geprüft: 24 Bewertungen mit Etikett/Dokument (6, davon 4 mit Name + Anschrift/Telefon) oder Marktplatz-/Chat-/Tracking-Screenshot (18) → bild_ausnahmen.tsv. Text-Prüfung (Adressen, Telefon,
   Mail, Links, IBAN) der Bewertungstexte: 0 Treffer. LEHRE: Bewertungsfotos importierter Bewertungen sind Träger von Personendaten Dritter; vor dem Zeigen einer Charge die FOTOS prüfen, nicht nur die Texte.
-  Dieselbe Klasse steckt vermutlich in den schon sichtbaren 4–5★ mit Foto (nicht gemessen) → Werkzeug automation/bewertungsbilder_scan_0712.py.
+  Dieselbe Klasse steckt auch in schon sichtbaren Bewertungen: gemessen 08.12. mit automation/bewertungsbilder_scan_0712.py (3'397 Bewertungen/6'156 Fotos, Kandidaten-Sichtung): 2 Fotos mit Personendaten Dritter und
+  1 Marktplatz-Screenshot, ausgeblendet (dropship/sterne-0712/bild_ausgeblendet_sichtbar.tsv, Rückweg `--zurueck-ausgeblendet` des Scan-Werkzeugs); Rest-Risiko dort beschrieben.
 
 ERGEBNIS (08.12.2026 00:25 UTC, `--pruefen` und Gesamt-Rücklesung): von den 2'889 Ledger-IDs wieder sichtbar 2'716, bewusst aus 173 (aliexpress 24 · Foto 24 · plattform 67 · beschuldigung 56 · kopie 2; 149× 1★,
   13× 2★, 11× 3★); 1–3★ sichtbar 301 → 3'017 von 3'196 (die übrigen 6 Ausgeblendeten sind Doppel-Wächter-Kopien ausserhalb des Ledgers). 9 Foto-Treffer waren 11–21 Min. sichtbar (23:45–00:07 UTC), davon 3 Etikett/

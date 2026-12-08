@@ -4,7 +4,11 @@
 
 ANLASS (gemessen 07.12.2026 beim Wiederzeigen der 1–3★, automation/sterne_zeigen_0712.py): importierte Bewertungen (CJ/AliExpress-Käufer) tragen Fotos, und ein Teil davon ist KEIN Produktfoto:
 Versandetiketten mit Name, Telefon und Anschrift der Käuferin (Belgien, Spanien), Zollpapiere, Bestell-/Chat-/Tracking-Screenshots der Marktplätze. In 495 Bewertungen mit 879 Fotos: 24 Bewertungen
-(6 Etikett/Dokument, 18 Screenshot). Dieselbe Klasse steckt vermutlich in den schon sichtbaren 4–5★ mit Foto (NICHT gemessen). Personendaten Dritter auf einer Produktseite sind ein Datenschutzrisiko (DSG/DSGVO).
+(6 Etikett/Dokument, 18 Screenshot). Personendaten Dritter auf einer Produktseite sind ein Datenschutzrisiko (DSG/DSGVO).
+GEMESSEN 08.12.2026 an den VERÖFFENTLICHTEN Bewertungen (3'397 Bewertungen mit 6'156 Fotos; die API liest je Stern höchstens 10'000): 516 Kandidaten (A 24 · B 108 · C 262 · W 122). Am Kontaktbogen gesichtet: alle 24 der Zone A,
+alle 71 Kandidaten im Fenster des 24.09.-Nachhol-Laufs (IDs 1,349–1,351 Mrd., dort lagen die 6 Etiketten der ausgeblendeten Bewertungen) und der einzige Marktplatz-Screenshot der Zone B. Befund: 2 Fotos mit Personendaten
+Dritter (Versandetikett mit Name, Strasse, Ort, PLZ; Screenshot mit Name und Gutscheincode) und 1 Marktplatz-Screenshot, alle 3 ausgeblendet (`--ausblenden`, Ledger bild_ausgeblendet_sichtbar.tsv). Etiketten und Screenshots
+liegen fast nur in 1★-Bewertungen (Lieferbeschwerden): unter den veröffentlichten gibt es kaum welche. NICHT gesichtet: Zone B (ausser 24.09.-Fenster), C und W der übrigen Zeiträume — Rest-Risiko, nur per Sichtung am Kontaktbogen zu schliessen.
 
 WAS ES TUT (nur lesen): lädt die Fotos der angegebenen Bewertungen (Judge.me-CDN, Originalgrösse), liest sie per OCR (tesseract, ein Thread je Prozess) und markiert KANDIDATEN:
   Zone A = Personendaten-stark (Telefonnummer, Mail, Anschrift-Stichwörter), Zone B = Dokument/Screenshot (viel Text, Marktplatz-Wörter, kyrillisch/chinesisch), Zone C = Grenzfall (10–24 Wörter).
@@ -19,7 +23,10 @@ Entschiedene Treffer gehören in dropship/sterne-0712/bild_ausnahmen.tsv (id<TAB
   python3 automation/bewertungsbilder_scan_0712.py --sichtbar [--sterne 4,5]        # alle VERÖFFENTLICHTEN Bewertungen mit Foto (Standard: 1–5★; die API liest je Stern höchstens 10'000)
   python3 automation/bewertungsbilder_scan_0712.py --sichtbar --nur-zaehlen        # nur zählen (Bewertungen/Fotos), nichts herunterladen
   python3 automation/bewertungsbilder_scan_0712.py --sichtbar --kontaktbogen /tmp/kb   # zusätzlich Kontaktbögen /tmp/kb_1.png, /tmp/kb_2.png … (24 Bilder je Bogen)
+  SCHARF=1 python3 automation/bewertungsbilder_scan_0712.py --ausblenden PFAD       # blendet die gesichteten Treffer aus (PUT curated=spam, nie löschen; PFAD: eine ID je Zeile + Grund; ohne SCHARF nur Trockenlauf)
+  SCHARF=1 python3 automation/bewertungsbilder_scan_0712.py --zurueck-ausgeblendet  # zeigt genau die damit ausgeblendeten wieder (Ledger dropship/sterne-0712/bild_ausgeblendet_sichtbar.tsv)
   python3 automation/bewertungsbilder_scan_0712.py --selbsttest
+Echte Kundenbewertungen (kein Importer-Absender) fasst `--ausblenden` nie an.
 Cache (Fotos, OCR-Texte): /tmp/bewertungsbilder_scan/ — Personendaten, nicht ins Repo, nach der Sichtung löschen.
 """
 import collections
@@ -207,11 +214,89 @@ def schreibe(kandidaten, pfad):
             f.write(f"{rid}\t{i}\t{z}\t" + ",".join(f"{k}={v}" for k, v in m.items() if k != "zeichen") + "\n")
 
 
+LEDGER_AUS = os.path.join(REPO, "dropship", "sterne-0712", "bild_ausgeblendet_sichtbar.tsv")
+
+
+def lade_eintraege(pfad):
+    """Datei → [(id, grund)]; eine ID je Zeile, Rest der Zeile = Grund; # = Kommentar."""
+    erg = []
+    for z in open(pfad, encoding="utf-8"):
+        if not z.strip() or z.lstrip().startswith("#"):
+            continue
+        teile = re.split(r"[\t ]+", z.strip(), maxsplit=1)
+        if teile[0].isdigit():
+            erg.append((int(teile[0]), teile[1].strip() if len(teile) > 1 else "bild:personendaten"))
+    return erg
+
+
+def _ledger_aus(*felder):
+    os.makedirs(os.path.dirname(LEDGER_AUS), exist_ok=True)
+    with open(LEDGER_AUS, "a", encoding="utf-8") as f:
+        f.write("\t".join(str(x) for x in felder) + "\n")
+
+
+def ausblenden(env, eintraege, scharf):
+    """Blendet gesichtete Treffer aus (PUT curated=spam) und liest zurück; Ledger-Zeile SOFORT nach dem PUT. Echte Kundenbewertungen werden nie angefasst."""
+    import time as _t
+    import sterne_zeigen_0712 as z
+    fehler = 0
+    for rid, grund in eintraege:
+        e = z._eintrag(z.lies(env, rid))
+        if not e["import"]:
+            print(f"{rid}: ÜBERSPRUNGEN (echte Kundenbewertung wird nie angefasst)")
+            continue
+        if not e["published"]:
+            print(f"{rid}: schon ausgeblendet")
+            continue
+        if not scharf:
+            print(f"{rid}: TROCKEN — würde ausblenden ({grund})")
+            continue
+        res = z.put(env, rid, "spam")
+        _ledger_aus(rid, _t.strftime("%FT%TZ", _t.gmtime()), "ausblenden", "put-ok" if res == "ok" else res, grund)
+        nach = z.lies(env, rid)
+        ok = res == "ok" and not nach.get("published") and nach.get("curated") == "spam"
+        fehler += 0 if ok else 1
+        print(f"{rid}: {'ausgeblendet und zurückgelesen' if ok else 'FEHLER ' + res}")
+    return 1 if fehler else 0
+
+
+def zurueck_ausgeblendet(env, scharf):
+    """Zeigt genau die IDs wieder (curated=ok), die `ausblenden` laut Ledger ausgeblendet hat."""
+    import time as _t
+    import sterne_zeigen_0712 as z
+    ids = []
+    try:
+        for zl in open(LEDGER_AUS, encoding="utf-8"):
+            f = zl.rstrip("\n").split("\t")
+            if len(f) >= 4 and f[0].isdigit():
+                if f[2] == "ausblenden" and f[3] == "put-ok" and int(f[0]) not in ids:
+                    ids.append(int(f[0]))
+                elif f[2] == "wieder-zeigen" and f[3] == "put-ok" and int(f[0]) in ids:
+                    ids.remove(int(f[0]))
+    except OSError:
+        pass
+    print(f"{len(ids)} Bewertungen laut Ledger ausgeblendet" + ("" if scharf else " — TROCKEN (SCHARF=1 zeigt sie wieder)"))
+    fehler = 0
+    for rid in ids if scharf else []:
+        res = z.put(env, rid, "ok")
+        _ledger_aus(rid, _t.strftime("%FT%TZ", _t.gmtime()), "wieder-zeigen", "put-ok" if res == "ok" else res, "rueckweg")
+        nach = z.lies(env, rid)
+        ok = res == "ok" and nach.get("published")
+        fehler += 0 if ok else 1
+        print(f"{rid}: {'wieder sichtbar' if ok else 'FEHLER ' + res}")
+    return 1 if fehler else 0
+
+
 def parse_args(a):
     """Reine Funktion: → (modus, optionen) oder None bei jedem unbekannten oder unvollständigen Schalter. modus: selbsttest | ids | sichtbar."""
     opt = {"ids_datei": None, "sterne": (1, 2, 3, 4, 5), "bogen": None, "zaehlen": False}
     if a == ["--selbsttest"]:
         return "selbsttest", opt
+    if a == ["--zurueck-ausgeblendet"]:
+        return "zurueck_aus", opt
+    if len(a) == 2 and a[0] == "--ausblenden" and not a[1].startswith("--"):
+        opt["ids_datei"] = a[1]
+        return "ausblenden", opt
     modus, i = None, 0
     while i < len(a):
         s, nxt = a[i], (a[i + 1] if i + 1 < len(a) else None)
@@ -265,6 +350,14 @@ def selbsttest():
     gleich("CLI: --sichtbar", parse_args(["--sichtbar"])[0], "sichtbar")
     gleich("CLI: --sichtbar --sterne 5,4", parse_args(["--sichtbar", "--sterne", "5,4"])[1]["sterne"], (4, 5))
     gleich("CLI: --ids-datei PFAD --kontaktbogen X", parse_args(["--ids-datei", "/tmp/i.txt", "--kontaktbogen", "/tmp/kb"])[1]["bogen"], "/tmp/kb")
+    gleich("CLI: --ausblenden PFAD", parse_args(["--ausblenden", "/tmp/x.txt"]), ("ausblenden", {"ids_datei": "/tmp/x.txt", "sterne": (1, 2, 3, 4, 5), "bogen": None, "zaehlen": False}))
+    gleich("CLI: --ausblenden ohne Pfad → None", parse_args(["--ausblenden"]), None)
+    gleich("CLI: --zurueck-ausgeblendet", parse_args(["--zurueck-ausgeblendet"])[0], "zurueck_aus")
+    gleich("CLI: --zurueck-ausgeblendet mit Zusatz → None", parse_args(["--zurueck-ausgeblendet", "--sichtbar"]), None)
+    with _t.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f2:
+        f2.write("# Kopf\n1337811112 bild:etikett\n1347534556\tbild:name\n999\nabc kein\n")
+    gleich("Ausblenden-Liste: ID + Grund, Standardgrund, Müll", lade_eintraege(f2.name), [(1337811112, "bild:etikett"), (1347534556, "bild:name"), (999, "bild:personendaten")])
+    os.unlink(f2.name)
     gleich("CLI: --nur-zaehlen", parse_args(["--sichtbar", "--nur-zaehlen"])[1]["zaehlen"], True)
     gleich("CLI: unbekannter Schalter → None", parse_args(["--sichtbar", "--loeschen"]), None)
     gleich("CLI: --ids-datei ohne Pfad → None", parse_args(["--ids-datei"]), None)
@@ -287,6 +380,10 @@ def main(modus, opt):
     if not env.get("JUDGEME_PRIVATE_TOKEN"):
         print("ABBRUCH: kein privater Judge.me-Token (/tmp/judgeme.env)")
         return 2
+    if modus == "ausblenden":
+        return ausblenden(env, lade_eintraege(opt["ids_datei"]), os.environ.get("SCHARF") == "1")
+    if modus == "zurueck_aus":
+        return zurueck_ausgeblendet(env, os.environ.get("SCHARF") == "1")
     if modus == "ids":
         ids = set(lade_ids(opt["ids_datei"]))
         bilder = lese_einzeln(env, ids)
