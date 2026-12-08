@@ -97,6 +97,12 @@ PRUEFUNGEN = [
     ("ANLASS-LAUF-TEST", ["python3", "automation/test_anlass_lauf.py"], "exit", "test_anlass_lauf.py"),
     ("ANLASS-KASSE-TEST", ["python3", "automation/test_anlass_kasse.py"], "exit", "test_anlass_kasse.py"),
     ("ANLASS-BANNER-TEST", ["python3", "automation/weihnachten_banner_0312.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Phase 2 «automation verfeinern» (Gesamtprüfer: diese vier Tests fehlten im Register, ihre Schutzbedingungen blieben im Betrieb unbewacht). Alle hermetisch, schreiben nur in Wegwerf-Ordner.
+    ("AMPEL-DELTA-TEST", ["python3", "automation/test_ampel_delta.py"], "exit", "test_ampel_delta.py"),
+    ("SOCIAL-LERNEN-HALT-TEST", [NODE, "automation/social_lernen_halt_test.mjs"], "exit", "_test.mjs"),
+    ("SOCIAL-LERNEN-HALT-MUTATION", [NODE, "automation/social_lernen_halt_test.mjs", "--mutationen"], "exit", "_test.mjs"),
+    ("SOCIAL-LERNEN-HALT-WACHE-TEST", ["python3", "automation/social_lernen_halt_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("CJ-PUNKTE-TEST", ["python3", "automation/test_cj_punkte_anteil.py"], "exit", "test_cj_punkte_anteil.py"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),
