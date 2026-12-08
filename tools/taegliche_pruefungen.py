@@ -67,6 +67,9 @@ PRUEFUNGEN = [
     ("TOKEN-MUSTER-TOR", ["bash", "automation/test_token_muster_gate.sh"], "exit", "test_token_muster_gate"),
     # 08.12.2026 Trend-Reihe der Startseite höchstens 20 Abfragen (automation/hero_trend_deckel_0812.py): hermetischer Selbsttest (Fixturen, Gegenproben, Mutationsprobe).
     ("HERO-DECKEL-TEST", ["python3", "automation/hero_trend_deckel_0812.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Kollektionstexte-Zufallsversuch 1207: das Dokument (dropship/KOLLEKTIONSTEXTE-1207.md, Schritt 4) verspricht «täglich lesend --wache», aber nichts rief sie auf (gemessen:
+    # kein Treffer in automation/, tools/, Aufseher). Lesemodus (≈ 30 s, schreibt nichts): jeder behandelte Abschnitt genau 1×, Schutzblöcke heil; Exit 1 + ⚠️-Zeile, wenn einer fehlt.
+    ("KOLL-TEXTE-1207", ["python3", "automation/kollektionstexte_1207.py", "--wache"], "exit", "--wache"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),

@@ -178,7 +178,7 @@
    "datei": "(kein Schreiber gefunden)",
    "rolle": "HUB-REGEL",
    "takt": "-",
-   "wirkung_auf_hub": "Die ODER-Regel aus 13 Tags schreibt kein Skript und kein Workflow: nicht in automation/, tools/, dropship/ des Sitzungszweigs, nicht auf origin/main (22 Zeitpläne in .github/workflows ohne Treffer). Der Hub steht weder in kategorie_rein_2.CFG noch in filtergrenze_reparieren.PLAN noch in lib/kategorien.mjs noch im Feeder von suchbegriff_kollektionen. Herkunft der 13-Tag-Regel ist nicht belegt. Ein Handschnitt wird also nicht binnen 24 h zurückgeschrieben (Gegenfall: sub-baby-kids am 01.12.)."
+   "wirkung_auf_hub": "Die ODER-Regel aus 13 Tags schreibt kein Skript und kein Workflow: nicht in automation/, tools/, dropship/ des Sitzungszweigs, nicht auf origin/main (22 Zeitpläne in .github/workflows ohne Treffer). Der Hub steht weder in kategorie_rein_2.CFG noch in filtergrenze_reparieren.PLAN noch in lib/kategorien.mjs noch im Feeder von suchbegriff_kollektionen. Auch keine generische Schleife über alle Kollektionen schreibt Regeln (35 Skripte mit ruleSet bzw. collectionUpdate geprüft; die schreibenden bedienen feste Handle-Listen: pc-gaming, smartwatches-wearables/beamer-heimkino/drohnen-kameras/herren-*, CAT=kleider|taschen|uhren, Uhren-Unterkollektionen …). Herkunft der 13-Tag-Regel ist nicht belegt. Ein Handschnitt wird also nicht binnen 24 h zurückgeschrieben (Gegenfall: sub-baby-kids am 01.12.)."
   },
   {
    "datei": "automation/filtergrenze_reparieren.py",
@@ -220,7 +220,7 @@
    "datei": "automation/cj_sku_import.mjs (+ cat_tags.mjs)",
    "rolle": "vergibt KEIN elektronik",
    "takt": "Grind-Queue",
-   "wirkung_auf_hub": "Tags trend, viral, video-hit, cj-real, dropship, neu, neuheit + catTags (z. B. gadget bei Handy/Ladegerät/Smartwatch im Titel). Neue Produkte aus diesem Weg kommen nur über andere Regeln/Tags in den Hub."
+   "wirkung_auf_hub": "Tags trend, viral, video-hit, cj-real, dropship, neu, neuheit + catTags (z. B. gadget bei Handy/Ladegerät/Smartwatch im Titel). Ohne das Tag elektronik (oder eines der 12 sort-Tags) kommt ein so angelegtes Produkt nicht in den Hub."
   },
   {
    "datei": "automation/bigbuy_import.mjs",
@@ -1570,7 +1570,7 @@
    "text": "Streichen aller 12 sort-Regeln nimmt nur die 201 Produkte ohne elektronik (davon 101 Gaming-Zubehör aus sort-konsolen-…, 40 Elektronik …) aus dem Hub, 1 Waise; reicht nicht für ≤ 4000. Die Masse ist das Tag elektronik: Elektronik 2216, Gadget 1261, Uhren 968."
   },
   {
-   "titel": "Uhren-Entscheid vom 22.10. offen und schief",
+   "titel": "Uhren-Entscheid vom 22.10. offen, der Typ trennt nicht",
    "text": "Typ «Uhren» (968 im Hub, alle mit Tag elektronik) mischt Smartwatches und klassische Uhren (Typstempel prüft das Uhrwort vor dem Smart-Wort). Der offene Entscheid meint «klassische»; eine reine Typ-Regel nimmt auch Smartwatches mit (783 stehen in Elektronik-Kindern, v. a. smartwatches 529). Trennung braucht ein eigenes Tag oder eine Titelregel. Die 185 Uhren ohne Elektronik-Kind sind alle in Hauptmenü «Uhren» erreichbar (Waisen nur gegen den Elektronik-Teilbaum)."
   },
   {
@@ -1602,12 +1602,16 @@
    "text": "Hub ist Hauptkategorie: 06.12. «Crawled – currently not indexed», Anträge 22.10. wirkungslos (Journal 01.12.). 114 URL-Weiterleitungen führen auf /collections/elektronik-technik; Text nennt keine Produktzahl, listet 11 Kinder und 4 «Passend dazu»-Links, Meta nennt Smartwatches/Drohnen/Beamer: Aussagen bleiben nur wahr, solange diese im Hub bleiben. Handle nie ändern."
   },
   {
+   "titel": "Generische Text-Schreiber fassen den Hub an",
+   "text": "koll_seo_laengen.py (Aufseher täglich), kollektion_versandschwelle.py, kollektion_prompttext_fix.py, kollektion_lieferaussage_fix.py, versandschwelle_ueberall.py und interne_links.py --scharf (montags, Block «Passend dazu») laufen über ALLE Kollektionen und schreiben Titel/SEO/Beschreibung — nie Regeln (kein ruleSet im Code). Ein eigener Text am Hub kann von ihnen überschrieben oder ergänzt werden; sie erklären wohl auch updatedAt 04:05:19Z (nicht belegt). kollektion_auftauen.py fasst MANUAL-Sortierungen nie an."
+  },
+  {
    "titel": "ChatGPT-Landeseiten / Kollektionstexte-Versuch",
    "text": "Hub ist keine ChatGPT-Landeseite (0 von 191 Seiten, 30 T); 6 Kinder schon (gamepads-controller 2, schloesser-safes 2, sub-aroma-diffuser 2, streaming-hdmi-adapter 2, beamer-heimkino 1 (1 Warenkorb), handyhuellen-displayschutz 1): deren Regeln/Namen nicht anfassen. Der Zufallsversuch vom 07.12. (80 behandelt / 86 Kontrolle) enthält den Hub nicht (zuteilung.json)."
   },
   {
    "titel": "Google-Kanal / Bilder / Theme",
-   "text": "Kollektionsmitgliedschaft ändert keinen Produktstatus und keine Google-Sperre (Google-Kanal und Schaufenster arbeiten je Produkt/Tag). Hub hat ein eigenes Kollektionsbild; die Startseite nutzt nur die Hub-URL (luxe-edit-home.liquid), Karten aus startseite-pool-technik (manuell). Niemand löschen/draften: der Auftrag verbietet es und «Entwurf» zählt nicht für die Grenze."
+   "text": "Kollektionsmitgliedschaft ändert keinen Produktstatus und keine Google-Sperre (Google-Kanal und Schaufenster arbeiten je Produkt/Tag). Hub hat ein eigenes Kollektionsbild; die Startseite nutzt nur die Hub-URL (luxe-edit-home.liquid), Karten aus startseite-pool-technik (manuell). Ein Produkt auf Entwurf zu setzen würde die Zählung zwar senken (Entwürfe zählen nicht), nimmt es aber aus dem Verkauf und ist kein Weg dieses Auftrags; Löschen ist untersagt."
   },
   {
    "titel": "Schreibzugriff und Eimer",

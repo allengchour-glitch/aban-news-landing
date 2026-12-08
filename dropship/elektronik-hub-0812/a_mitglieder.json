@@ -2871,7 +2871,11 @@
   ],
   "neu_7_tage_top_tags": [
    [
-    "cj-real",
+    "gadget",
+    94
+   ],
+   [
+    "dropship",
     94
    ],
    [
@@ -2879,7 +2883,7 @@
     94
    ],
    [
-    "gadget",
+    "cj-real",
     94
    ],
    [
@@ -2888,10 +2892,6 @@
    ],
    [
     "neuheit",
-    94
-   ],
-   [
-    "dropship",
     94
    ],
    [
@@ -2923,7 +2923,7 @@
     5
    ],
    [
-    "kat-laden",
+    "kat-handy",
     4
    ]
   ],
@@ -6894,5 +6894,208 @@
   "Produkttyp Gadget ausklammern: −1'462 → bleibt 3'182, 447 Waisen im Teilbaum (Hauptmenü 1); UND-Umbau-Nebenwirkung +192 ohne Tag elektronik (1 Waise); Weg: UND-Satz + Typ ≠ Gadget; 5000 in 33.1 T (24-h-Tempo)",
   "Regel «elektronik» entfernen (ODER-Satz bleibt): −3'584 → bleibt 1'060; 973 Waisen im Teilbaum (Hauptmenü 83) — jede Teilmenge, die den Hub auf höchstens 4'000 bringt, enthält diese Regel",
   "alle 12 sort-Regeln entfernen: −201 → bleibt 4'443, 1 Waise (smart-home-geraete; ohne diese Regel −199, 0 Waisen) — reicht allein nie"
+ ],
+ "waisen_analyse": {
+  "teilbaum": 979,
+  "typ": [
+   [
+    "Gadget",
+    447
+   ],
+   [
+    "Elektronik",
+    329
+   ],
+   [
+    "Uhren",
+    185
+   ],
+   [
+    "Spass-Elektronik",
+    6
+   ],
+   [
+    "Schmuck",
+    6
+   ],
+   [
+    "Raucherzubehör",
+    4
+   ],
+   [
+    "Damenmode",
+    1
+   ],
+   [
+    "Wohnen & Deko",
+    1
+   ]
+  ],
+  "nach_anlage_monat": [
+   [
+    "2026-07",
+    188
+   ],
+   [
+    "2026-08",
+    475
+   ],
+   [
+    "2026-09",
+    71
+   ],
+   [
+    "2026-10",
+    140
+   ],
+   [
+    "2026-11",
+    50
+   ],
+   [
+    "2026-12",
+    55
+   ]
+  ],
+  "davon_neu_7_tage": 55,
+  "anteil_an_den_94_neuen_der_7_tage_prozent": 58.5,
+  "deckung_im_hauptmenue_top": [
+   [
+    "trends-gadgets",
+    596
+   ],
+   [
+    "uhren",
+    185
+   ],
+   [
+    "uhren-herren",
+    73
+   ],
+   [
+    "kueche-kochen",
+    41
+   ],
+   [
+    "messwerkzeug",
+    39
+   ],
+   [
+    "sub-baby-kids",
+    35
+   ],
+   [
+    "kuechengeraete-alle",
+    27
+   ],
+   [
+    "spielzeug-fahrzeuge",
+    26
+   ],
+   [
+    "herren-uhren",
+    26
+   ],
+   [
+    "handwerkzeug",
+    23
+   ],
+   [
+    "sub-beleuchtung",
+    22
+   ],
+   [
+    "chronographen-automatik",
+    20
+   ]
+  ],
+  "hauptmenue": 83,
+  "hauptmenue_typ": [
+   [
+    "Elektronik",
+    80
+   ],
+   [
+    "Raucherzubehör",
+    2
+   ],
+   [
+    "Gadget",
+    1
+   ]
+  ],
+  "hauptmenue_nach_monat": [
+   [
+    "2026-07",
+    27
+   ],
+   [
+    "2026-08",
+    22
+   ],
+   [
+    "2026-10",
+    6
+   ],
+   [
+    "2026-11",
+    8
+   ],
+   [
+    "2026-12",
+    20
+   ]
+  ],
+  "hauptmenue_beispiele": [
+   "3D-Hologramm-Fan",
+   "Gigabit-Faserkabel Kategorie 6",
+   "Intelligenter Gesundheitsring",
+   "Automatischer Lade-Separator",
+   "Ladecase mit Verstaerkung",
+   "Geregelte Stromversorgung 30V5A",
+   "Mini Magnetic Mobile Wireless Power Supply",
+   "Tragbarer Rückenstützrekorder mit Bildschirm",
+   "USB-Software-Dongle für Entwickler",
+   "Taktisches Outdoor-Stativ, faltbar, V8",
+   "Ultraschall-Fett-weg-Armband aus Silikon",
+   "NFC Chipkarten-Set mit Yuan Coin Chips",
+   "USB ISP Programmer Kabel",
+   "Duales Stereo Karaoke-System"
+  ]
+ },
+ "gegenprobe_admin": {
+  "stand": "2026-12-08T04:27Z",
+  "kollektionen": 94,
+  "abweichungen": 0,
+  "waisen": {
+   "Hub gesamt": 4644,
+   "Waisen gesamt": 979,
+   "Waisen Typ Uhren": 185,
+   "Waisen Typ Gadget": 447,
+   "Waisen Typ Elektronik": 329,
+   "Hub Typ Uhren": 968
+  }
+ },
+ "storefront_zweite_messung": {
+  "stand_1": "2026-12-08T04:10:56Z",
+  "stand_2": "2026-12-08T04:28:19Z",
+  "anzahl_1": 4644,
+  "anzahl_2": 4644,
+  "neu_dazu": 0,
+  "weg": 0,
+  "letzte_anlage_im_hub_createdAt": "2026-12-08T03:27:08Z"
+ },
+ "quellen_der_neuware": [
+  "automation/cj_category_fill.mjs Z. 318–323: Gruppe cjelektronik (Typ «Elektronik», CJ-Kategorien Charger, TV Sticks, Wearable Devices, Smart Wristbands, Smart Watches, Action Cameras, Projectors, Speakers, Earphones, Microphones, Power Bank, Holders & Stands, SSD, USB Flash Drives, Memory Cards, External Hard Drives, Gamepads, Handheld Game Players) und cjgadgets (Typ «Gadget») setzen die Tags elektronik+tech+gadget(+trend)+cj-real+dropship",
+  "automation/cj_trending_import.mjs Z. 148–153: dieselben beiden Gruppen mit zusätzlichem Tag neuheit",
+  "automation/lib/../gruppenstempel_typ.mjs (Aufruf Z. 37/974 in cj_category_fill.mjs): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»",
+  "kein Skript in automation/, tools/ oder dropship/*.mjs|py schreibt das ruleSet von elektronik-technik oder erzeugt die sort-*-Tags des Hubs (Suche nach «elektronik-technik», «sort-computer-maeuse», «sort-konsolen-zubehoer-ladestationen», collectionUpdate): ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags liegen ausserhalb des Sitzungszweigs (auf origin/main nicht geprüft: kein git im Auftrag)"
+ ],
+ "fallen": [
+  "Admin-Suche `tag:elektronik` ist ein TOKEN-Treffer: 4'511 aktive statt 4'443 (die Kollektionsregel «Tag gleich» ist exakt) — 68 Produkte tragen nur `sort-elektronik-kleinteile`. Nie `productsCount(tag:…)` als Mitgliederzahl einer Tag-Regel nehmen.",
+  "Admin-Suche: `-collection_id:` und `collection_id:` werden in einer Abfrage MIT `tag:` ignoriert bzw. liefern 0 (gemessen 08.12. in allen API-Versionen 2024-10 bis unstable); mit `product_type:`/`status:` funktionieren sie. → `automation/filtergrenze_reparieren.waisen_abfrage()` für TAG-Regeln (Hub-Regel `elektronik` ist eine) meldet dann alle Mitglieder als Waisen (fail-closed, kein Schnitt) oder, bei Positiv-Filter, 0; für Waisen-Prüfung dieses Hubs diese Export-Rechnung (a_auswerten.py) oder Typ-Abfragen verwenden.",
+  "tools/elektronik_filter_wache.py `--messen`/`--pruefen`: «produkte» = Summe der beiden Verfügbarkeits-Zähler, zählt Produkte mit teils ausverkauften Varianten doppelt (Hub 44, in 35 der 94 Kollektionen zusammen 160). Verschiedene Produkte = «Auf Lager» = Summe «Produkttyp».",
+  "automation/katalog_bulk.mjs liegt nur auf origin/main (nicht im Sitzungszweig) und liest nur status:active ohne createdAt/Veröffentlichung; tools/shop_gql.py gibt es nicht — Ersatz: automation/shop_gql.py (gleicher Code wie /tmp/shop_gql.py).",
+  "Der grosse Export liegt bewusst unter dem Scratchpad, nicht unter dropship/: der Autocommitter nimmt `git add -A dropship/` in seinen Commit (57 MB)."
  ]
 }

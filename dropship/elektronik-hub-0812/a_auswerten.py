@@ -502,6 +502,47 @@ def haupt():
     top.append(f"alle 12 sort-Regeln entfernen: −{z(sort12['faellt_raus'])} → bleibt {z(sort12['bleibt'])}, {sort12['waisen_teilbaum']} Waise (smart-home-geraete; ohne diese Regel −{z(out['szenarien_regeln']['beste_ohne_waisen_teilbaum']['faellt_raus'])}, 0 Waisen) — reicht allein nie")
     out["top8"] = top
 
+    # ── Waisen: wer sind sie ──
+    w_t = [p for p in hub if not p["_in"]]
+    w_m = [p for p in hub if not p["_menu"]]
+    cov = collections.Counter(h for p in w_t for h in p["_menu"])
+    out["waisen_analyse"] = {
+        "teilbaum": len(w_t), "typ": collections.Counter(p["productType"] or "(leer)" for p in w_t).most_common(8),
+        "nach_anlage_monat": sorted(collections.Counter(p["_c"].strftime("%Y-%m") for p in w_t).items()), "davon_neu_7_tage": sum(1 for p in w_t if p["_c"] >= t7),
+        "anteil_an_den_94_neuen_der_7_tage_prozent": round(100.0 * sum(1 for p in w_t if p["_c"] >= t7) / max(sum(1 for p in hub if p["_c"] >= t7), 1), 1),
+        "deckung_im_hauptmenue_top": cov.most_common(12),
+        "hauptmenue": len(w_m), "hauptmenue_typ": collections.Counter(p["productType"] or "(leer)" for p in w_m).most_common(5),
+        "hauptmenue_nach_monat": sorted(collections.Counter(p["_c"].strftime("%Y-%m") for p in w_m).items()),
+        "hauptmenue_beispiele": [p["title"] for p in w_m][:14],
+    }
+
+    # ── Gegenprobe (Shopify-eigene Zähler) und zweite Storefront-Messung ──
+    gp = os.path.join(HIER, "a_gegenprobe.json")
+    if os.path.exists(gp):
+        g = lade(gp)
+        out["gegenprobe_admin"] = {"stand": g["stand"], "kollektionen": len(g["kollektionen"]), "abweichungen": sum(1 for x in g["kollektionen"] if x["admin"] != x["berechnet"]), "waisen": g["waisen"]}
+    p2 = os.environ.get("A_SF2", os.path.join(SCR, "sf_hub_2.json"))
+    if os.path.exists(p2):
+        s2 = lade(p2)
+        a_ids, b_ids = sf_ids, {n["id"] for n in s2["produkte"]}
+        out["storefront_zweite_messung"] = {"stand_1": sf["stand"], "stand_2": s2["stand"], "anzahl_1": len(a_ids), "anzahl_2": len(b_ids), "neu_dazu": len(b_ids - a_ids), "weg": len(a_ids - b_ids),
+                                            "letzte_anlage_im_hub_createdAt": max(p["createdAt"] for p in hub)}
+    out["quellen_der_neuware"] = [
+        "automation/cj_category_fill.mjs Z. 318–323: Gruppe cjelektronik (Typ «Elektronik», CJ-Kategorien Charger, TV Sticks, Wearable Devices, Smart Wristbands, Smart Watches, Action Cameras, Projectors, Speakers, Earphones, Microphones, Power Bank, Holders & Stands, SSD, USB Flash Drives, Memory Cards, External Hard Drives, Gamepads, Handheld Game Players) und cjgadgets (Typ «Gadget») setzen die Tags elektronik+tech+gadget(+trend)+cj-real+dropship",
+        "automation/cj_trending_import.mjs Z. 148–153: dieselben beiden Gruppen mit zusätzlichem Tag neuheit",
+        "automation/lib/../gruppenstempel_typ.mjs (Aufruf Z. 37/974 in cj_category_fill.mjs): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»",
+        "kein Skript in automation/, tools/ oder dropship/*.mjs|py schreibt das ruleSet von elektronik-technik oder erzeugt die sort-*-Tags des Hubs (Suche nach «elektronik-technik», «sort-computer-maeuse», «sort-konsolen-zubehoer-ladestationen», collectionUpdate): "
+        "ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags liegen ausserhalb des Sitzungszweigs (auf origin/main nicht geprüft: kein git im Auftrag)",
+    ]
+    out["fallen"] = [
+        "Admin-Suche `tag:elektronik` ist ein TOKEN-Treffer: 4'511 aktive statt 4'443 (die Kollektionsregel «Tag gleich» ist exakt) — 68 Produkte tragen nur `sort-elektronik-kleinteile`. Nie `productsCount(tag:…)` als Mitgliederzahl einer Tag-Regel nehmen.",
+        "Admin-Suche: `-collection_id:` und `collection_id:` werden in einer Abfrage MIT `tag:` ignoriert bzw. liefern 0 (gemessen 08.12. in allen API-Versionen 2024-10 bis unstable); mit `product_type:`/`status:` funktionieren sie. "
+        "→ `automation/filtergrenze_reparieren.waisen_abfrage()` für TAG-Regeln (Hub-Regel `elektronik` ist eine) meldet dann alle Mitglieder als Waisen (fail-closed, kein Schnitt) oder, bei Positiv-Filter, 0; für Waisen-Prüfung dieses Hubs diese Export-Rechnung (a_auswerten.py) oder Typ-Abfragen verwenden.",
+        "tools/elektronik_filter_wache.py `--messen`/`--pruefen`: «produkte» = Summe der beiden Verfügbarkeits-Zähler, zählt Produkte mit teils ausverkauften Varianten doppelt (Hub 44, in 35 der 94 Kollektionen zusammen 160). Verschiedene Produkte = «Auf Lager» = Summe «Produkttyp».",
+        "automation/katalog_bulk.mjs liegt nur auf origin/main (nicht im Sitzungszweig) und liest nur status:active ohne createdAt/Veröffentlichung; tools/shop_gql.py gibt es nicht — Ersatz: automation/shop_gql.py (gleicher Code wie /tmp/shop_gql.py).",
+        "Der grosse Export liegt bewusst unter dem Scratchpad, nicht unter dropship/: der Autocommitter nimmt `git add -A dropship/` in seinen Commit (57 MB).",
+    ]
+
     with open(P_AUS + ".tmp", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, default=list)
     os.replace(P_AUS + ".tmp", P_AUS)
