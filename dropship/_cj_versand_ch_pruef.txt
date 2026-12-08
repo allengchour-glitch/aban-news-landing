@@ -18492,3 +18492,6 @@ makro-zwischenring-fur-canon-fd-nikon-f-53ea8a	E085D73F-B066-4921-B754-DBD6033D0
 atmungsaktive-sport-und-outdoorsandalen-fur-he-615900	2506170555251616100	16	16.09	ok	landeseite
 4k-mini-sport-kamera-wasserdicht-a45760	1603597422972907520	7	12.33	ok	landeseite
 starthilfe-powerbank-fur-s-auto-10000mah-9dac32	029A2F48-8C82-4EB3-987B-8FB052C39102	0	-	KEINE CH-Option → DRAFT	landeseite
+mule-sandalen-mit-klobiger-plateau-sohle-638300	2607201135541639100	16	11.61	ok	landeseite
+outdoor-sandalen-mit-klettverschluss-610700	2607201011471611400	16	13.43	ok	landeseite
+freizeitschuhe-mit-schnurung-und-spitzer-zehen-602800	2607090804431603400	16	18.66	ok	landeseite

@@ -430276,3 +430276,15 @@
 68437699723655	heben	22.90	23.90	18.37	2026-12-08	elektrischer-damenrasierer-2-in-1-usb-aufladba-616400
 68437699756423	heben	22.90	26.90	20.80	2026-12-08	elektrischer-damenrasierer-2-in-1-usb-aufladba-616400
 68437699789191	heben	22.90	25.90	20.58	2026-12-08	elektrischer-damenrasierer-2-in-1-usb-aufladba-616400
+68437677080967	heben	47.90	52.90	41.96	2026-12-08	kuchenregal-mit-stabchenbehalter-3-oder-4-etag-855232
+68437964620167	heben	72.90	74.90	60.53	2026-12-08	glasvase-handgeblasen-halbmondform-636400
+68437964652935	heben	72.90	74.90	60.53	2026-12-08	glasvase-handgeblasen-halbmondform-636400
+68437964685703	heben	72.90	74.90	60.53	2026-12-08	glasvase-handgeblasen-halbmondform-636400
+68438112731527	heben	24.90	27.90	21.75	2026-12-08	pet-aufbewahrungsbox-mit-deckel-047552
+68438112797063	heben	24.90	27.90	21.75	2026-12-08	pet-aufbewahrungsbox-mit-deckel-047552
+68438112665991	heben	56.90	59.90	48.16	2026-12-08	keramik-kaffeeset-mit-kanne-4-tassen-tablett-962112
+68438095495559	heben	19.90	20.90	16.46	2026-12-08	sport-und-fitness-organizer-mit-trocken-nass-t-637500
+68438095561095	heben	19.90	20.90	16.46	2026-12-08	sport-und-fitness-organizer-mit-trocken-nass-t-637500
+68438095626631	heben	19.90	20.90	16.46	2026-12-08	sport-und-fitness-organizer-mit-trocken-nass-t-637500
+68438095692167	heben	19.90	20.90	16.46	2026-12-08	sport-und-fitness-organizer-mit-trocken-nass-t-637500
+68438095757703	heben	19.90	20.90	16.46	2026-12-08	sport-und-fitness-organizer-mit-trocken-nass-t-637500
