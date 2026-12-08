@@ -57,28 +57,40 @@ Bau-Bericht dropship/automation-verbessern-0812/ANLASS-BAU-0812.md):
   FREIGABE JE ZUSAGE: data/anlass_kollektionen.json → schnell_bis_zusage[Anlass-Datum] = {"bis", "frei", "quelle"}. Eine Zusage wirkt NUR mit "frei": true (Vorgabe false: sie bleibt
   dokumentiert, steuert aber weder Datum noch Endspurt noch Sortierung). Das Feld setzt NUR die Sitzung, und erst wenn (1) der Lieferant die Frist schriftlich auch für das Bestellverfahren
   bestätigt hat, das wirklich genutzt wird (Fortura: XML-Datei im Ordner ORDERS, nicht nur Mail) UND (2) die Kasse das Datum stützt — Punkt 2 sichert der Code selbst über min(…, Kassen-Tag).
-  Das Tor dropship/_fortura_probe_ok.json (erste echte Zustellung) bleibt für die Altfälle ohne Zusage. Das Datum in der Hinweisbox der Produktseite braucht zusätzlich das Top-Level-Feld
-  «hinweisbox_datum»: ihr Liquid-Text kann «(CH)» und «12 Uhr» nicht tragen (Theme-Datei, nicht Teil dieser Wache) — bis dahin zeigt sie nie ein Datum.
+  Das Tor dropship/_fortura_probe_ok.json (erste echte Zustellung) schaltet das Datum ODER-verknüpft mit der Zusage ein: datum_freigegeben = Zusage frei ODER Tor. Ein offenes Tor zeigt also auch bei einer
+  vorhandenen, NICHT freigegebenen Zusage das vorsichtige Datum der Kalibrierung (7 WT: bis Di 15.12., laut Kasse bis 18.12. — das Datum bleibt wahr); eine freigegebene Zusage trägt es bis Mo 21.12.
+  Das Datum in der Hinweisbox der Produktseite braucht zusätzlich das Top-Level-Feld «hinweisbox_datum»: ihr Liquid-Text kann «(CH)» und «12 Uhr» nicht tragen (Theme-Datei, nicht Teil dieser Wache) —
+  bis dahin zeigt sie nie ein Datum.
+  BEDINGUNG FÜR frei: true (3, zusätzlich zu (1) und (2)): Kasse (Checkout, z. B. tools/kaufweg_handy.mjs --produkt <Handle eines CH-Lager-Produkts>) für ein CH-Lager-Produkt am Vormittag des letzten Bestelltags
+  messen — vor 12 Uhr Schweizer Zeit, am Werktag der Freigabe oder dem Werktag davor — und mit kassen_fenster(Tag, Stunde) vergleichen (Beispiel Mo 14.12. 10 Uhr: «Mi., 16. Dez – Do., 17. Dez»). Der tägliche
+  Vergleich Seite gegen Kasse (dropship/_seite_kasse_fenster.json) genügt NICHT: er rechnet mit derselben Regel und ist kein unabhängiger Beleg; test_anlass_kasse.py --live beweist nur, dass die Nachbildung dem
+  Liquid der Seiten gleicht, nicht, dass der Checkout dasselbe zeigt. Abschlusskontrolle am Vormittag des 21.12. (Erwartung «Mi., 23. Dez – Do., 24. Dez»): weicht die Kasse ab, frei auf false und --band laufen lassen.
 
   UMSTELLUNG NACH DEM STICHTAG: Der Aufseher startet die Wache nur alle > 24 h (+ ca. 50 min je Tag). Darum steht der Bestellschluss im Text, und für die Sitzung gibt es den
   Zeitgenau-Modus «--band» (nur Band + Satz + Übersetzung, keine Sortierung, kein Metafeld): sie ruft ihn am Stichtag nach 12 Uhr Schweizer Zeit auf (Endspurt endet am letzten
-  Bestelltag um 12 Uhr). Simulation ohne Schreiben: --jetzt=2026-12-21T12:05 (nie mit SCHARF=1).
+  Bestelltag um 12 Uhr). Simulation ohne Schreiben: --jetzt=2026-12-21T12:05 — NUR mit --band (sonst Exit 2: der Tageslauf würde simulierte Stände in dropship/_anlass_hinweis.json und
+  dropship/ANLASS-LIEFERZEIT.md schreiben, die die Ampel liest) und nie mit SCHARF=1; eine simulierte Uhrzeit schreibt in main() ausserdem nie diese beiden Dateien (Parameter «simuliert»).
+  SCHLOSS: --band nimmt dasselbe Schloss wie der Aufseher (LOCK_DATEI = /tmp/lock_anlass_lieferzeit.lock, flock nicht blockierend): ist es belegt, meldet --band das in Klartext und beendet mit Exit 0,
+  damit es nie mit einem Aufseher-Lauf überlappt. Der Tageslauf (main) nimmt es NICHT — der Aufseher hält es schon um den Aufruf.
   FRANZÖSISCH: Nach jedem Schreiben des deutschen Band-Textes registriert die Wache die französische Fassung aus der Config (text_fr / text_datum_fr / danach_fr) mit frischem Digest
-  und liest sie zurück (outdated-Übersetzungen werden ausgeliefert!); den alten FR-Stand merkt sie im Ledger und stellt ihn mit dem deutschen Alt-Stand zurück.
+  und liest sie zurück (outdated-Übersetzungen werden ausgeliefert!); den alten FR-Stand merkt sie im Ledger (gelesen VOR dem Schreiben des deutschen Textes — so geht er auch bei textabhängigen
+  Übersetzungs-Schlüsseln nicht verloren) und stellt ihn mit dem deutschen Alt-Stand zurück.
   «danach» ist ein Text (Config «danach»), gilt auch ohne Ledger-«vorher» und fehlt es oder ist es leer, ist das ein Befund — nie ein stiller Rückfall auf den Alt-Stand.
   Nach dem Anlass gilt ein fehlender Band-Block als erledigt (Rückbau durch die Erinnerung am 25.12.).
   REIHENFOLGE UND AUSGABE: Band + Satz laufen im Tageslauf ZUERST (vor der teuren Sortierung; die Aufseher-Läufe vom 05.12. und 07.12. liefen ins 20-Minuten-Limit). Die Zeile
-  «ANLASS-DATUM: AN/AUS …» sagt, ob ein Datum auf Band/Satz steht. Die FR-Fassung des SATZES pflegt die Wache NICHT: sie ist Teil der Gesamt-Übersetzung der Kollektionsbeschreibung, ein
-  frischer Digest würde deren Veralterung verdecken — der FR-Satz bleibt datumlos und damit wahr.
-  SELBSTTEST: enthält den TAGESLAUF (test_anlass_lauf.py: main()/--band gegen einen Stub-Shop, Tor zu/offen/Zusage frei × 08.12.–26.12.); fehlt das Modul oder stürzt es ab, ist er rot —
+  «ANLASS-DATUM: AN/AUS …» sagt, ob ein Datum auf Band/Satz steht (AN nur IM Endspurt; danach AUS «Endspurt vorbei»). Die FR-Fassung des SATZES pflegt die Wache NICHT: sie ist Teil der Gesamt-Übersetzung
+  der Kollektionsbeschreibung, ein frischer Digest würde deren Veralterung verdecken — der FR-Satz bleibt datumlos und damit wahr.
+  KASSEN-WÄCHTER: steht ein Datum auf einer Seite, prüft jeder Lauf die Rechnung in ALLEN Live-Dateien, die ein Lieferdatum zeigen (KASSEN_DATEIEN: die drei Produktvorlagen und der Warenkorb), Meldung mit Dateiname.
+  Die Datumsfelder (text_felder) werden nur mit Freigabe berechnet: ohne Freigabe steht kein Datum, und ein unberechenbares Datum darf den datumlosen Text und den «danach»-Wechsel nicht blockieren.
+  SELBSTTEST: enthält den TAGESLAUF (test_anlass_lauf.py: main()/--band/cli() gegen einen Stub-Shop, Tor zu/offen/Zusage frei × 08.12.–26.12.); fehlt das Modul oder stürzt es ab, ist er rot —
   der Aufseher startet SCHARF nur nach grünem Selbsttest.
 
   python3 automation/anlass_lieferzeit_wache.py               # Trockenlauf (Standard)
   SCHARF=1 python3 automation/anlass_lieferzeit_wache.py      # umsortieren + zurücklesen
   python3 automation/anlass_lieferzeit_wache.py --selbsttest
   python3 automation/anlass_lieferzeit_wache.py --hinweis   # nur Hinweis-Soll + Theme-/Metafeld-Prüfung (Trockenlauf)
-  python3 automation/anlass_lieferzeit_wache.py --band      # NUR Band + Satz + FR abgleichen (Zeitgenau-Modus der Sitzung; SCHARF=1 schreibt)
-  python3 automation/anlass_lieferzeit_wache.py --band --jetzt=2026-12-21T12:05   # Simulation: tut so, als wäre es dann (Schweizer Zeit); nur ohne SCHARF
+  python3 automation/anlass_lieferzeit_wache.py --band      # NUR Band + Satz + FR abgleichen (Zeitgenau-Modus der Sitzung; SCHARF=1 schreibt; unter dem Schloss des Aufsehers)
+  python3 automation/anlass_lieferzeit_wache.py --band --jetzt=2026-12-21T12:05   # Simulation (NUR mit --band, nie mit SCHARF=1): tut so, als wäre es dann (Schweizer Zeit)
 """
 import contextlib, datetime as dt, json, os, re, shutil, sys, tempfile, time
 
@@ -129,6 +141,9 @@ KASSEN_REGEL_TEILE = (
     "{%- for lx_i in (1..35) -%}",
     "{%- unless lx_wt == 0 or lx_wt == 6 or lx_tagid == '12-25' or lx_tagid == '01-01' -%}",
 )
+# Die Live-Dateien, in denen die Kasse ein Lieferdatum nach DIESER Rechnung zeigt (Prüfer 08.12.2026, 7 von 7 Zeilenstücken gemessen): die drei Produktvorlagen (Rechenkern byte-gleich, product.json trägt ihn
+# zusätzlich in einer Geschenkkarten-Hülle) und der Warenkorb. Der Text «laut Kasse» meint alle vier — eine Abweichung in einer davon darf nicht unbemerkt bleiben (z. B. durch druck_lieferzeit_0612.py).
+KASSEN_DATEIEN = ("templates/product.json", "templates/product.lxszene.json", "templates/product.viele-varianten.json", "templates/cart.json")
 
 
 def ist_kassen_werktag(d):
@@ -607,7 +622,7 @@ def endspurt(fen, heute, stunde=None):
 
 
 def mit_datum():
-    """Das Tor (Altfälle ohne Zusage): erste echte Fortura-Zustellung belegt → dropship/_fortura_probe_ok.json {"ok": true}."""
+    """Das Tor: erste echte Fortura-Zustellung belegt → dropship/_fortura_probe_ok.json {"ok": true}. Es schaltet das Datum auch dort ein, wo eine Zusage vorhanden, aber nicht freigegeben ist (datum_freigegeben)."""
     try:
         return bool(json.load(open(PROBE_TOR, encoding="utf-8")).get("ok"))
     except Exception:
@@ -615,7 +630,8 @@ def mit_datum():
 
 
 def datum_freigegeben(fen):
-    """Darf ein Datum auf Band/Satz stehen? JA mit einer freigegebenen Zusage (das Fenster trägt schnell_bis_fest, siehe zusage_bis) ODER mit dem Tor (Altfälle). Sonst NEIN."""
+    """Darf ein Datum auf Band/Satz stehen? JA mit einer freigegebenen Zusage (das Fenster trägt schnell_bis_fest, siehe zusage_bis) ODER mit dem offenen Tor — ODER-verknüpft: ein offenes Tor schaltet
+    das vorsichtige Datum (Kalibrierung, laut Kasse bis 18.12.) auch bei vorhandener, nicht freigegebener Zusage ein. Sonst NEIN."""
     return bool(fen.get("schnell_bis_fest")) or mit_datum()
 
 
@@ -726,11 +742,26 @@ def _fr_eins(inhalt, teil):
     return c[0] if len(c) == 1 else None
 
 
+def fr_alt_lesen(gql, block):
+    """Der französische Stand von Text und Link des Blocks, wie /fr ihn JETZT ausliefert (auch eine veraltete Übersetzung wird ausgeliefert) → (Text, Link) oder None (keine Übersetzung da).
+    Gelesen VOR dem Schreiben des deutschen Textes: trägt der Übersetzungs-Schlüssel einen Hash des Quelltextes (so beschreibt es fr_banner_0312.py), liegt die alte Übersetzung nach dem Schreiben unter dem
+    alten, verwaisten Schlüssel — fr_abgleich fände sie dann unter dem neuen Schlüssel nicht mehr (Prüfer 08.12.2026, Mangel 5), und der Rückbau ohne «danach» hätte keinen FR-Alt-Stand."""
+    r = gql(FR_Q, {"i": fr_rid()})["translatableResource"]
+    ct, cl = _fr_eins(r["translatableContent"], f".{block}.text:"), _fr_eins(r["translatableContent"], f".{block}.link:")
+    have = {t["key"]: t for t in r["translations"]}
+    alt_t = have.get(ct["key"]) if ct else None
+    if not (alt_t and alt_t["value"]):
+        return None
+    alt_l = have.get(cl["key"]) if cl else None
+    return alt_t["value"], (alt_l or {}).get("value", "")
+
+
 def fr_abgleich(gql, block, de, soll_fr, schl, im_end, offen_fr):
     """Stellt die FR-Übersetzung von Text + Link des Blocks auf soll_fr = (Text, Link), NACHDEM der deutsche Stand `de` = (Text, Link) im Theme steht. → (ok, info).
     Warum nötig: die Übersetzung hängt am Digest des deutschen Textes; ändert er sich, wird sie «outdated» — und trotzdem ausgeliefert (gemessen am Footer). Darum frischer Digest je Lauf
     (idempotent: steht FR schon richtig und nicht veraltet, passiert nichts), Rücklesen nach dem Registrieren. Im Endspurt merkt das Ledger (Schlüssel «…:fr») den alten FR-Stand,
-    beim Verlassen des Endspurts wird er geschlossen («zurueck»); ohne «danach» stellt die Wache den alten FR-Stand mit dem deutschen Alt-Stand zurück."""
+    beim Verlassen des Endspurts wird er geschlossen («zurueck»); ohne «danach» stellt die Wache den alten FR-Stand mit dem deutschen Alt-Stand zurück. Den alten Stand liest band_abgleich VOR dem
+    Schreiben des deutschen Textes (fr_alt_lesen); die Suche unter dem Schlüssel des neuen Textes ist hier nur der Rückfall für den Fall, dass der deutsche Text schon stand."""
     rid = fr_rid()
     ct = cl = None
     tr = []
@@ -838,6 +869,10 @@ def band_abgleich(gql, a, fen, eintrag, heute, stunde=None):
                 else "Band nach dem Endspurt noch nicht «danach»/zurück — SCHARF=1 setzt")
     else:
         if im_end and offen is None:
+            if cfg.get("text_fr") and ledger_offen(LEDGER_BAND, schl + ":fr") is None:
+                fr_alt = fr_alt_lesen(gql, cfg["block"])          # den französischen Alt-Stand VOR dem deutschen Schreiben merken (textabhängige Schlüssel, Mangel 5)
+                if fr_alt:
+                    ledger_zeile(LEDGER_BAND, schl + ":fr", "vorher", *fr_alt)
             ledger_zeile(LEDGER_BAND, schl, "vorher", *ist)
         try:
             open(os.path.join(SICHERUNG_DIR, f"header-group.vor-anlass.{int(time.time())}.json"), "w", encoding="utf-8").write(c)
@@ -985,19 +1020,23 @@ def band_satz_lauf(gql, a, fen, eintrag, heute, stunde, befunde, zeilen, rueckba
 
 
 def text_eintrag(a, datum, fen, tab, link=""):
-    """Der Eintrag, aus dem Band und Satz ihre Texte bauen: das Metafeld-Objekt (Hinweis) + die Datumsfelder aus der Kassen-Regel + datum_frei. Wirft ValueError, wenn die Kasse für den
-    letzten Bestelltag ein Datum nach dem Anlass zeigt (dann gibt es keinen Datumstext)."""
+    """Der Eintrag, aus dem Band und Satz ihre Texte bauen: das Metafeld-Objekt (Hinweis) + die Datumsfelder aus der Kassen-Regel + datum_frei. Die Datumsfelder werden NUR mit Freigabe berechnet
+    (Prüfer 08.12.2026, Mangel 9): ohne Freigabe steht kein Datum, und ein unberechenbares Datum darf den datumlosen Text und den «danach»-Wechsel nicht blockieren. Mit Freigabe wirft text_felder ein
+    ValueError, wenn die Kasse für den letzten Bestelltag ein Datum nach dem Anlass zeigt (dann gibt es keinen Datumstext)."""
     frei = datum_freigegeben(fen)
     mit_hb = frei and bool(tab.get("hinweisbox_datum"))
     e = hinweis_eintrag(a, datum, fen, link, tab.get("link_texte"), mit_hb)
-    e.update(text_felder(fen, datum))
+    if frei:
+        e.update(text_felder(fen, datum))
     e["datum_frei"] = frei
     return e
 
 
-def band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an):
+def band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an, datum_vorbei=None):
     """Band + Satz (+FR) ALLER Anlässe, die eines führen — einmal je (Kollektion, Block, Hinweis-Tag). Gemeinsam für main() (ZUERST, vor der teuren Sortierung: die Aufseher-Läufe vom 05.12. und
-    07.12. liefen ins 20-Minuten-Limit; die Umstellung zum Stichtag darf nicht an der Sortierung hängen) und main_band() (--band). → Zahl der geprüften Anlässe."""
+    07.12. liefen ins 20-Minuten-Limit; die Umstellung zum Stichtag darf nicht an der Sortierung hängen) und main_band() (--band). → Zahl der geprüften Anlässe.
+    datum_an: Anlässe, auf deren Seiten JETZT ein Datum steht — also nur IM Endspurt (Prüfer 08.12.2026, Mangel 6: nach dem Endspurt steht auf Band und Satz kein Datum mehr, und der Kassen-Wächter
+    läuft nur, solange eins steht). datum_vorbei (optional): Anlässe mit Freigabe, deren Endspurt vorbei ist (nur für die Ausgabezeile)."""
     wt = tab["lieferung_werktage"]
     gesehen, n = set(), 0
     for a in tab["anlaesse"]:
@@ -1011,6 +1050,8 @@ def band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an)
         fen = hinweis_fenster(datum, wt, fest_map[a["datum"]])
         n += 1
         if heute > datum:                                    # 14.10.: Band/Satz spätestens jetzt zurück
+            if datum_vorbei is not None and datum_freigegeben(fen):
+                datum_vorbei.append(f"{a['handle']}: Anlass vorbei")
             band_satz_lauf(gql, a, fen, {}, heute, stunde, befunde, zeilen, rueckbau=True)
         elif heute >= fen["ab"]:
             try:
@@ -1019,37 +1060,75 @@ def band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an)
                 befunde.append(f"{a['handle']}: Datumstext nicht berechenbar: {e}"[:200])
                 continue
             if eintrag["datum_frei"]:
-                datum_an.append(f"{a['handle']} bis {eintrag['schnell_bis_text']}, {eintrag['schluss_text']} (" + ("Zusage frei" if fen.get("schnell_bis_fest") else "Tor offen") + ")")
+                text = f"{a['handle']} bis {eintrag['schnell_bis_text']}, {eintrag['schluss_text']} (" + ("Zusage frei" if fen.get("schnell_bis_fest") else "Tor offen") + ")"
+                if endspurt(fen, heute, stunde):
+                    datum_an.append(text)
+                elif datum_vorbei is not None:
+                    datum_vorbei.append(f"{a['handle']}: Endspurt vorbei, letzter Bestelltag {eintrag['schnell_bis_text']}, {eintrag['schluss_text']}")
             band_satz_lauf(gql, a, fen, eintrag, heute, stunde, befunde, zeilen)
         else:
             zeilen.append(f"| {a['handle']} | {a['datum']} | noch nicht im Fenster (ab {fen['ab']}) | — |")
     return n
 
 
-def kassen_regel_fehlt(gql):
-    """Zeilenstücke der Kassen-Rechnung (KASSEN_REGEL_TEILE), die im Live-Theme templates/product.json NICHT mehr stehen — dann stimmt die Nachbildung nicht mehr."""
-    c = theme_datei(gql, "templates/product.json")
-    return [t for t in KASSEN_REGEL_TEILE if t not in c]
+def kassen_regel_fehlt(gql, dateien=None):
+    """Zeilenstücke der Kassen-Rechnung (KASSEN_REGEL_TEILE), die in einer der Live-Dateien (KASSEN_DATEIEN: drei Produktvorlagen + Warenkorb) NICHT mehr stehen — dann stimmt die Nachbildung dort nicht mehr.
+    → [(Datei, Zeilenstück)]; ein Zeilenstück None heisst: die Datei gibt es im Live-Theme nicht. Alle Dateien werden geprüft (nicht nur die erste mit Abweichung); ein Lesefehler (Netz) wirft."""
+    fehlt = []
+    for d in (KASSEN_DATEIEN if dateien is None else dateien):
+        try:
+            c = theme_datei(gql, d)
+        except IndexError:                                   # keine Datei dieses Namens im Live-Theme
+            fehlt.append((d, None))
+            continue
+        fehlt += [(d, t) for t in KASSEN_REGEL_TEILE if t not in c]
+    return fehlt
 
 
-def datum_stand_zeile(an):
-    return "ANLASS-DATUM: " + ("AN — " + "; ".join(an) if an else "AUS (keine freigegebene Zusage, Tor zu) — Band und Satz ohne Datum")
+def kassen_regel_befund(gql):
+    """Befundtext zur Kassen-Rechnung in allen Live-Dateien (mit Dateinamen) oder None, wenn überall alle Zeilenstücke stehen. Gemeinsam für main() und main_band()."""
+    try:
+        fehlt = kassen_regel_fehlt(gql)
+    except Exception as e:  # noqa: BLE001
+        return f"Kassen-Rechnung nicht prüfbar: {e}"[:160]
+    if not fehlt:
+        return None
+    je_datei = {}
+    for d, t in fehlt:
+        je_datei.setdefault(d, []).append(t)
+    teile = [f"{d} (Datei fehlt)" if None in ts else f"{d} ({len(ts)} von {len(KASSEN_REGEL_TEILE)} Zeilenstücken fehlen)" for d, ts in je_datei.items()]
+    bsp = next((t for _, t in fehlt if t), None)
+    return ("Kassen-Rechnung im Live-Theme weicht von der Nachbildung ab: " + "; ".join(teile) + (f", z. B. «{bsp[:60]}…»" if bsp else "")
+            + " — Datumstexte prüfen (kassen_fenster), erst dann Freigabe lassen")
 
 
-def main(nur_hinweis=False, gql=None, tab=None, jetzt=None):
+def datum_stand_zeile(an, vorbei=()):
+    """Die Ausgabezeile «ANLASS-DATUM: …»: AN, solange ein Datum auf Band/Satz steht (nur im Endspurt); sonst AUS — mit dem Grund «Endspurt vorbei» (vorbei), sonst «keine Freigabe»."""
+    if an:
+        return "ANLASS-DATUM: AN — " + "; ".join(an)
+    if vorbei:
+        return "ANLASS-DATUM: AUS (" + "; ".join(vorbei) + ") — Band und Satz ohne Datum"
+    return "ANLASS-DATUM: AUS (keine freigegebene Zusage, Tor zu) — Band und Satz ohne Datum"
+
+
+def main(nur_hinweis=False, gql=None, tab=None, jetzt=None, simuliert=None):
+    """Der Tageslauf. jetzt: erfundene Uhrzeit (Schweizer Zeit) — NUR für Simulation und Tests. simuliert (Vorgabe: True, sobald `jetzt` übergeben wird): schreibt dann weder STAND_HINWEIS
+    (dropship/_anlass_hinweis.json) noch BERICHT (dropship/ANLASS-LIEFERZEIT.md) — beide füttern die Ampel und dürfen nie simulierte Stände tragen (Prüfer 08.12.2026, Mangel 1). Nur der Selbsttest
+    übergibt simuliert=False, und dann mit umgebogenen Pfaden (Wegwerf-Ordner)."""
     gql = gql or _gql()
     if tab is None:
         tab = json.load(open(TABELLE, encoding="utf-8"))
     wt = tab["lieferung_werktage"]
+    simuliert = (jetzt is not None) if simuliert is None else simuliert
     jetzt = jetzt or jetzt_ch()
     heute, stunde = jetzt.date(), jetzt.hour
     zeilen, zahl = [], {"umsortiert": 0, "schon_richtig": 0, "rechtzeitig": 0, "zurueck": 0, "zu_spaet_alles": 0, "fehlt": 0}
-    hinweise, cache, befunde_anlass, datum_an = {}, {}, [], []
+    hinweise, cache, befunde_anlass, datum_an, datum_vorbei = {}, {}, [], [], []
     fest_map, zusage_befunde = zusagen_auswerten(tab)         # ein Befund je Eintrag genau einmal (08.12.2026)
     befunde_anlass.extend(zusage_befunde)
     zusage_gemeldet = set()
     if not nur_hinweis:
-        band_durchlauf(gql, tab, fest_map, heute, stunde, befunde_anlass, zeilen, datum_an)   # ZUERST: vor der Sortierung, die das Zeitlimit des Aufsehers reissen kann
+        band_durchlauf(gql, tab, fest_map, heute, stunde, befunde_anlass, zeilen, datum_an, datum_vorbei)   # ZUERST: vor der Sortierung, die das Zeitlimit des Aufsehers reissen kann
 
     def laden(h):
         if h not in cache:
@@ -1206,14 +1285,10 @@ def main(nur_hinweis=False, gql=None, tab=None, jetzt=None):
     befunde = list(befunde_anlass)
     if hinweise and not im_theme:
         befunde.append("Hinweis-Block fehlt in der Live-Datei templates/product.json (Marke LUX-ANLASS-HINWEIS)")
-    if datum_an and not nur_hinweis:      # 08.12.2026: ein Datum steht auf einer Seite → die Kassen-Rechnung im Live-Theme muss noch die sein, die diese Wache nachbildet
-        try:
-            fehlt = kassen_regel_fehlt(gql)
-            if fehlt:
-                befunde.append(f"Kassen-Rechnung im Live-Theme weicht von der Nachbildung ab ({len(fehlt)} von {len(KASSEN_REGEL_TEILE)} Zeilenstücken fehlen, z. B. «{fehlt[0][:60]}…») — "
-                               "Datumstexte prüfen (kassen_fenster), erst dann Freigabe lassen")
-        except Exception as e:  # noqa: BLE001
-            befunde.append(f"Kassen-Rechnung nicht prüfbar: {e}"[:160])
+    if datum_an and not nur_hinweis:      # 08.12.2026: ein Datum steht auf einer Seite → die Kassen-Rechnung in ALLEN Live-Dateien (Produktvorlagen + Warenkorb) muss noch die sein, die diese Wache nachbildet
+        kassen_befund = kassen_regel_befund(gql)
+        if kassen_befund:
+            befunde.append(kassen_befund)
     if not mf_aktuell:
         befunde.append(f"Metafeld {META_NS}.{META_KEY} nicht aktuell" + (f" ({mf_fehler})" if mf_fehler else "")
                        + ("" if SCHARF else " — SCHARF=1 schreibt es"))
@@ -1233,9 +1308,9 @@ def main(nur_hinweis=False, gql=None, tab=None, jetzt=None):
              "metafeld_aktuell": mf_aktuell, "metafeld_updated": ist_upd, "block_im_theme": im_theme, "befunde": befunde,
              "zubehoer": dict(zip(("gesetzt", "entfernt", "soll", "ist_vorher"), zub)) if zub else None,
              "fanartikel_front": dict(zip(("gefunden", "entfernt"), fan)) if fan else None}
-    if SCHARF or nur_hinweis:
+    if (SCHARF or nur_hinweis) and not simuliert:
         json.dump(stand, open(STAND_HINWEIS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if not nur_hinweis:
+    if not nur_hinweis and not simuliert:
         with open(BERICHT, "w", encoding="utf-8") as f:
             f.write(f"# Anlass-Kollektionen: rechtzeitige Ware oben — Stand {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}\n\n"
                     f"Regel: `automation/anlass_lieferzeit_wache.py`, Tabelle `data/anlass_kollektionen.json` (Schweizer Lager "
@@ -1250,7 +1325,7 @@ def main(nur_hinweis=False, gql=None, tab=None, jetzt=None):
     print(f"ANLASS-HINWEIS: {len(hinweise)} aktiv ({', '.join(h['tag'] + (' → ' + h['link'] if h['link'] else ' ohne Link') for h in hinweise.values()) or '—'})"
           f" · Metafeld {'aktuell' if mf_aktuell else 'NICHT aktuell'} · Block im Theme {'ja' if im_theme else 'NEIN'}"
           + (f" · Zubehör-Zeichen +{zub[0]} −{zub[1]} (Soll {zub[2]})" if zub else ""))
-    print(datum_stand_zeile(datum_an))
+    print(datum_stand_zeile(datum_an, datum_vorbei))
     for b in befunde:
         print(f"⚠️ ANLASS-HINWEIS: {b}")
     return 0 if not befunde else 1
@@ -1266,19 +1341,16 @@ def main_band(gql=None, tab=None, jetzt=None):
     heute, stunde = jetzt.date(), jetzt.hour
     fest_map, befunde = zusagen_auswerten(tab)
     befunde = list(befunde)
-    zeilen, datum_an = [], []
-    n = band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an)
+    zeilen, datum_an, datum_vorbei = [], [], []
+    n = band_durchlauf(gql, tab, fest_map, heute, stunde, befunde, zeilen, datum_an, datum_vorbei)
     if datum_an:
-        try:
-            fehlt = kassen_regel_fehlt(gql)
-            if fehlt:
-                befunde.append(f"Kassen-Rechnung im Live-Theme weicht von der Nachbildung ab ({len(fehlt)} von {len(KASSEN_REGEL_TEILE)} Zeilenstücken fehlen)")
-        except Exception as e:  # noqa: BLE001
-            befunde.append(f"Kassen-Rechnung nicht prüfbar: {e}"[:160])
+        kassen_befund = kassen_regel_befund(gql)
+        if kassen_befund:
+            befunde.append(kassen_befund)
     print(f"ANLASS-BAND: {n} Anlass/Anlässe geprüft · jetzt {jetzt:%Y-%m-%d %H:%M} (Schweizer Zeit){'' if SCHARF else ' (TROCKEN)'}")
     for z in zeilen:
         print("  " + z)
-    print(datum_stand_zeile(datum_an))
+    print(datum_stand_zeile(datum_an, datum_vorbei))
     for b in befunde:
         print(f"⚠️ ANLASS-BAND: {b}")
     return 0 if not befunde else 1
@@ -1328,6 +1400,38 @@ def _tor_proben():
     return zu, offen, falsch, kaputt
 
 
+def _config_lint_gegenprobe():
+    """Der Config-Lint hat Zähne: er schlägt an, wenn (a) das Weihnachts-Band nur «(CH)» statt «in der Schweiz» sagt (Mangel 8), (b) die FR-Fassung kein «en Suisse» trägt, (c) der Datumstext 96 statt
+    höchstens 95 Zeichen lang ist, (d) «laut Kasse» fehlt → (True, True, True, True)."""
+    basis = json.load(open(TABELLE, encoding="utf-8"))
+
+    def schlaegt_an(aendere, stichwort):
+        t = json.loads(json.dumps(basis))
+        aendere(next(a for a in t["anlaesse"] if a["handle"] == "weihnachten-2026" and a.get("band"))["band"])
+        return any(stichwort in p for p in _config_lint(t))
+    alt_de = "🎄 Ab Schweizer Lager (CH): bis {schnell_bis_text}, {schluss_text} bestellt – laut Kasse bis {kassen_bis_text} bei dir"
+    return (schlaegt_an(lambda b: b.update(text_datum=alt_de), "in der Schweiz"),
+            schlaegt_an(lambda b: b.update(text_datum_fr=b["text_datum_fr"].replace("en Suisse", "(CH)")), "en Suisse"),
+            schlaegt_an(lambda b: b.update(text_datum=b["text_datum"].replace(", laut Kasse", " – laut Kasse")), "Zeichen"),
+            schlaegt_an(lambda b: b.update(text_datum=b["text_datum"].replace("laut Kasse", "angeblich")), "laut Kasse"))
+
+
+def _text_eintrag_probe():
+    """text_eintrag() mit einem Fenster, dessen letzter Bestelltag (Di 22.12.) die Kasse erst nach dem Anlass ankommen lässt (kassen_fenster → 28.12.): ohne Freigabe (Tor zu, keine Zusage) kein Fehler und keine
+    Datumsfelder; mit offenem Tor wirft text_felder → ((datum_frei, Datumsfeld da), wirft)."""
+    a, X = {"hinweis_tag": "t", "anlass": "A"}, dt.date(2026, 12, 24)
+    fen = {"ab": dt.date(2026, 11, 26), "kipptag": dt.date(2026, 12, 9), "schnell_bis": dt.date(2026, 12, 22)}
+    with _tor():
+        try:
+            e = text_eintrag(a, X, fen, {})
+            zu = (e["datum_frei"], "schluss_text" in e)
+        except Exception as ex:  # noqa: BLE001
+            zu = ("Ausnahme", type(ex).__name__)
+    with _tor('{"ok": true}'):
+        wirft = _wirft(lambda: text_eintrag(a, X, fen, {}))
+    return zu, wirft
+
+
 def _jetzt_ch_stimmt():
     u = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     soll = u + dt.timedelta(hours=2 if sommerzeit_utc(u) else 1)
@@ -1368,10 +1472,11 @@ def _transit_regel_ch_lager():
     return (z["min_tage"], z["max_tage"])
 
 
-def _config_lint():
-    """Prüft die AUSGELIEFERTE Tabelle (data/anlass_kollektionen.json) → [Probleme]. Datumstexte tragen Schweiz-Bezug, Bestellschluss und «laut Kasse», alle Felder lassen sich füllen,
-    das Weihnachts-Band führt Französisch und ein «danach», jede Zusage trägt das Feld «frei» (true/false). Der ZUSTAND von «frei» wird bewusst nicht geprüft — das entscheidet die Sitzung."""
-    tab = json.load(open(TABELLE, encoding="utf-8"))
+def _config_lint(tab=None):
+    """Prüft die AUSGELIEFERTE Tabelle (data/anlass_kollektionen.json; `tab`: eine andere, nur für die Gegenprobe) → [Probleme]. Datumstexte tragen Schweiz-Bezug, Bestellschluss und «laut Kasse»,
+    alle Felder lassen sich füllen, das Weihnachts-Band führt Französisch und ein «danach» und sagt «in der Schweiz» / «en Suisse» wie der Satz, jede Zusage trägt das Feld «frei» (true/false).
+    Der ZUSTAND von «frei» wird bewusst nicht geprüft — das entscheidet die Sitzung."""
+    tab = tab if tab is not None else json.load(open(TABELLE, encoding="utf-8"))
     probleme = []
     X = dt.date(2026, 12, 24)
     beispiel = dict(text_felder(hinweis_fenster(X, tab["lieferung_werktage"]), X), datum_frei=True)
@@ -1393,6 +1498,8 @@ def _config_lint():
                     probleme.append(f"{n}: «text_datum» ohne «{pflicht}»")
             if "(CH)" not in td and "in der Schweiz" not in td:
                 probleme.append(f"{n}: «text_datum» ohne Schweiz-Bezug «(CH)»/«in der Schweiz» (Liechtenstein)")
+            if a["handle"] == "weihnachten-2026" and "in der Schweiz" not in td:      # 08.12.2026 Mangel 8: «(CH)» allein schliesst Liechtenstein schwächer aus als der Satz
+                probleme.append(f"{n}: «text_datum» nennt nicht «in der Schweiz» (Band und Satz sagen dasselbe; «(CH)» allein schliesst Liechtenstein schwächer aus)")
             try:
                 fertig = td.format(**beispiel)
                 grenze = 95 if (a["handle"] == "weihnachten-2026" and art == "band") else 110
@@ -1414,6 +1521,8 @@ def _config_lint():
                 probleme.append(f"weihnachten-2026.band: «text_datum_fr» ohne «{pflicht}»")
         if "(CH)" not in tdf and "en Suisse" not in tdf:
             probleme.append("weihnachten-2026.band: «text_datum_fr» ohne Schweiz-Bezug")
+        if "en Suisse" not in tdf:                                                  # 08.12.2026 Mangel 8: FR-Gegenstück zu «in der Schweiz»
+            probleme.append("weihnachten-2026.band: «text_datum_fr» nennt nicht «en Suisse» (Gegenstück zu «in der Schweiz»)")
         try:
             tdf.format(**beispiel)
         except Exception as e:  # noqa: BLE001
@@ -1500,7 +1609,7 @@ def _neue_pruefungen():
         (hinweis_fenster(X, WT7, zusage_bis(zusage(True), X)[0])["schnell_bis"], D(2026, 12, 21), "frei=true: Fenster bis Mo 21.12."),
         (datum_freigegeben({"schnell_bis_fest": True}), True, "datum_freigegeben: freigegebene Zusage ohne Tor → ja"),
         (zu, (False, True), "datum_freigegeben: Tor zu → nein, nur mit freigegebener Zusage ja"),
-        (offen, (True, True), "datum_freigegeben: Tor offen (ok:true) → ja (Altfälle)"),
+        (offen, (True, True), "datum_freigegeben: Tor offen (ok:true) → ja, auch ohne freigegebene Zusage (Tor ODER Zusage)"),
         (falsch, False, "datum_freigegeben: Tor ok:false → nein"),
         (kaputt, False, "datum_freigegeben: kaputte Tor-Datei → nein"),
         # ---- 10) zusage_bis: Plausibilität, Typen, ein Befund je Eintrag
@@ -1565,7 +1674,26 @@ def _neue_pruefungen():
         (fr_soll(cfg, ein_zu, False, ["ALT FR", "/fr/alt"]), (("ALT FR", "/fr/alt"), None), "fr_soll: ohne «danach» → alter FR-Stand aus dem Ledger"),
         (fr_soll(cfg, ein_zu, False, None), (None, None), "fr_soll: nichts zu setzen"),
         (datum_text_fr(D(2026, 12, 21)), "lun. 21 déc.", "datum_text_fr: Montag 21. Dezember"),
-        (_config_lint(), [], "Config: Datumstexte mit (CH)/Schweiz, Bestellschluss, «laut Kasse»; Weihnachts-Band mit FR + danach; jede Zusage trägt «frei»"),
+        # ---- FEINSCHLIFF 08.12. nachmittags (11 niedrige Mängel der Prüfung wf_04afdb25-1ac)
+        # Mangel 10: der Sommerzeit-Rückfall in Jahren, in denen der 31.3. / 31.10. ein Sonntag ist (der Mutant «30 statt 31» überlebte, weil nur 2026 geprüft wurde)
+        (sommerzeit_utc(dt.datetime(2027, 10, 31, 0, 59)), True, "Sommerzeit: So 31.10.2027 (31.10. = Sonntag) 00:59 UTC noch Sommerzeit"),
+        (sommerzeit_utc(dt.datetime(2027, 10, 31, 1, 0)), False, "Sommerzeit: ab So 31.10.2027 01:00 UTC Winterzeit"),
+        (sommerzeit_utc(dt.datetime(2027, 3, 28, 0, 59)), False, "Sommerzeit: So 28.03.2027 (letzter Sonntag im März) 00:59 UTC noch Winterzeit"),
+        (sommerzeit_utc(dt.datetime(2027, 3, 28, 1, 0)), True, "Sommerzeit: ab So 28.03.2027 01:00 UTC"),
+        (sommerzeit_utc(dt.datetime(2024, 3, 31, 0, 59)), False, "Sommerzeit: So 31.03.2024 (31.3. = Sonntag) 00:59 UTC noch Winterzeit"),
+        (sommerzeit_utc(dt.datetime(2024, 3, 31, 1, 0)), True, "Sommerzeit: ab So 31.03.2024 01:00 UTC"),
+        # Mangel 6: die Ausgabezeile ANLASS-DATUM (AN nur im Endspurt, danach AUS mit dem Grund «Endspurt vorbei»)
+        (datum_stand_zeile(["w bis Mo, 21. Dez., 12 Uhr (Zusage frei)"]), "ANLASS-DATUM: AN — w bis Mo, 21. Dez., 12 Uhr (Zusage frei)", "datum_stand_zeile: Datum steht → AN"),
+        (datum_stand_zeile([]), "ANLASS-DATUM: AUS (keine freigegebene Zusage, Tor zu) — Band und Satz ohne Datum", "datum_stand_zeile: nichts → AUS, Grund «keine Freigabe»"),
+        (datum_stand_zeile([], ["w: Endspurt vorbei"]), "ANLASS-DATUM: AUS (w: Endspurt vorbei) — Band und Satz ohne Datum", "datum_stand_zeile: Freigabe da, Endspurt vorbei → AUS mit diesem Grund (nicht «keine Freigabe»)"),
+        # Mangel 9: die Datumsfelder werden nur mit Freigabe berechnet — ein unberechenbares Datum blockiert ohne Freigabe nichts
+        (_text_eintrag_probe(), ((False, False), True), "text_eintrag: ohne Freigabe weder Fehler noch Datumsfelder; mit Freigabe wirft die unberechenbare Kasse (letzter Bestelltag 22.12. → Kasse nach dem Anlass)"),
+        # Mangel 4/7: die Kopf-Doku trägt die Bedingung für frei:true, die ODER-Verknüpfung von Tor und Zusage und die Regel für --jetzt
+        (all(x in (__doc__ or "") for x in ("BEDINGUNG FÜR frei: true", "kaufweg_handy", "am Vormittag des letzten Bestelltags", "Zusage frei ODER Tor", "NUR mit --band", "LOCK_DATEI")), True,
+         "Kopf-Doku: Bedingung für frei:true (Kasse messen), Tor ODER Zusage, --jetzt nur mit --band, Schloss"),
+        ("Altfälle ohne Zusage" in (__doc__ or ""), False, "Kopf-Doku: der falsche Satz «Tor nur für Altfälle ohne Zusage» steht nicht mehr drin"),
+        (_config_lint_gegenprobe(), (True, True, True, True), "Config-Lint hat Zähne: nur «(CH)» statt «in der Schweiz», FR ohne «en Suisse», 96 Zeichen, fehlendes «laut Kasse» schlagen an"),
+        (_config_lint(), [], "Config: Datumstexte mit (CH)/Schweiz, Bestellschluss, «laut Kasse»; Weihnachts-Band mit FR + danach + «in der Schweiz»/«en Suisse»; jede Zusage trägt «frei»"),
     ]
     return p
 
@@ -1701,11 +1829,16 @@ def selbsttest():
 
 
 def _jetzt_aus_argv(argv):
-    """--jetzt=JJJJ-MM-TTTHH:MM (Simulation, Schweizer Zeit) → datetime | None. Mit SCHARF=1 verboten: eine erfundene Uhrzeit darf nie in den Shop schreiben."""
+    """--jetzt=JJJJ-MM-TTTHH:MM (Simulation, Schweizer Zeit) → datetime | None. Beendet mit Exit 2 (und Klartext), wenn --jetzt (1) mit SCHARF=1 verlangt wird — eine erfundene Uhrzeit darf nie in den Shop
+    schreiben — oder (2) ohne --band: der Tageslauf würde simulierte Stände in dropship/_anlass_hinweis.json und dropship/ANLASS-LIEFERZEIT.md schreiben, die die Ampel liest (Prüfer 08.12.2026, Mangel 1)."""
     for x in argv:
         if x.startswith("--jetzt="):
             if SCHARF:
                 print("ABBRUCH: --jetzt (Simulation) niemals mit SCHARF=1 — eine erfundene Uhrzeit darf nichts in den Shop schreiben")
+                sys.exit(2)
+            if "--band" not in argv:
+                print("ABBRUCH: --jetzt (Simulation) gilt nur zusammen mit --band (z. B. --band --jetzt=2026-12-21T12:05) — der Tageslauf würde sonst simulierte Stände in "
+                      "dropship/_anlass_hinweis.json und dropship/ANLASS-LIEFERZEIT.md schreiben, und beide füttern die Ampel")
                 sys.exit(2)
             try:
                 return dt.datetime.fromisoformat(x.split("=", 1)[1])
@@ -1715,8 +1848,48 @@ def _jetzt_aus_argv(argv):
     return None
 
 
+LOCK_DATEI = "/tmp/lock_anlass_lieferzeit.lock"    # dasselbe Schloss wie der Aufseher (fixer_keepalive.sh: «exec 9>/tmp/lock_anlass_lieferzeit.lock; flock -n 9 || exit 0»)
+
+
+def schloss_nehmen():
+    """Nicht blockierendes flock auf LOCK_DATEI → die offene Datei (sie HÄLT das Schloss; close() gibt es frei) oder None, wenn es belegt ist (ein Aufseher-Lauf oder ein anderer --band-Lauf arbeitet
+    gerade). Kann die Datei nicht geöffnet oder gesperrt werden (OSError ausser «belegt»), wirft das OSError — nie stillschweigend ohne Schloss weiterarbeiten."""
+    import fcntl
+    f = open(LOCK_DATEI, "a")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        f.close()
+        return None
+    except BaseException:
+        f.close()
+        raise
+    return f
+
+
+def cli(argv, gql=None, tab=None):
+    """Die Befehlszeile (08.12.2026 aus __main__ ausgelagert, damit der Selbsttest die Verdrahtung prüft) → Rückgabecode. --selbsttest · --band [--jetzt=…] (Zeitgenau-Modus, unter dem Schloss des
+    Aufsehers; belegt → Klartext + Exit 0) · --hinweis · sonst der Tageslauf (ohne Schloss: den hält der Aufseher schon um den Aufruf). Beendet mit sys.exit(2), wenn --jetzt falsch verwendet wird.
+    gql/tab: nur für den Selbsttest (Stub-Shop)."""
+    if "--selbsttest" in argv:
+        return selbsttest()
+    jetzt = _jetzt_aus_argv(argv)
+    if "--band" in argv:
+        try:
+            sperre = schloss_nehmen()
+        except OSError as e:
+            print(f"ANLASS-BAND: Schloss {LOCK_DATEI} nicht nutzbar ({type(e).__name__}: {e}) — nichts getan")
+            return 1
+        if sperre is None:
+            print(f"ANLASS-BAND: Schloss {LOCK_DATEI} belegt — ein Aufseher-Lauf der Wache (oder ein anderer --band-Lauf) arbeitet gerade und stellt Band und Satz selbst um. "
+                  "Nichts getan; in ein paar Minuten erneut starten.")
+            return 0
+        try:
+            return main_band(gql=gql, tab=tab, jetzt=jetzt)
+        finally:
+            sperre.close()
+    return main(nur_hinweis="--hinweis" in argv, gql=gql, tab=tab, jetzt=jetzt)
+
+
 if __name__ == "__main__":
-    if "--selbsttest" in sys.argv:
-        sys.exit(selbsttest())
-    _jetzt = _jetzt_aus_argv(sys.argv[1:])
-    sys.exit(main_band(jetzt=_jetzt) if "--band" in sys.argv else main(nur_hinweis="--hinweis" in sys.argv, jetzt=_jetzt))
+    sys.exit(cli(sys.argv[1:]))

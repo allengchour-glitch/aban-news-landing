@@ -200,6 +200,43 @@ def selbsttest():
     gleich("Rückbau --zurueck bleibt erlaubt", abbruch_grund(True, fuehrt), None)
     gleich("führt die Wache den Block nicht, läuft das Skript wie bisher", abbruch_grund(False, {"anlaesse": []}), None)
     gleich("die AUSGELIEFERTE Tabelle führt den Block (sonst wäre die Sperre unwirksam)", wache_fuehrt_block(), True)
+    # 08.12.2026 (Prüfer-Mangel 2, Mutant X04): die Verdrahtung — main() ohne Flag bricht mit der AUSGELIEFERTEN Tabelle ab (Exit 5), BEVOR es das Theme anfasst; der Rückbau (--zurueck) bleibt erlaubt.
+    # main_theme.gid wird für diesen Fall zur Falle: greift main() dennoch auf das Theme zu (Abbruch-Wache fehlt), schlägt sie an, und es wird nichts gelesen oder geschrieben.
+    import contextlib
+    import io
+    import main_theme
+    zugriffe = []
+    gid_alt = main_theme.gid
+
+    def gid_falle(*a, **k):
+        zugriffe.append("gid")
+        raise RuntimeError("Theme-Zugriff trotz Abbruch-Wache")
+
+    def lauf_main(argv):
+        puffer = io.StringIO()
+        with contextlib.redirect_stdout(puffer):
+            try:
+                rc = main(argv)
+            except Exception as e:  # noqa: BLE001
+                rc = f"{type(e).__name__}: {e}"
+        return rc, puffer.getvalue()
+    main_theme.gid = gid_falle
+    scharf_alt = os.environ.pop("SCHARF", None)
+    try:
+        rc, aus = lauf_main([])
+        gleich("main([]) mit der ausgelieferten Tabelle: Rückgabe 5, kein Theme-Zugriff", (rc, zugriffe), (5, []))
+        gleich("main([]): die Ausgabe nennt ABBRUCH und --zurueck", ("ABBRUCH" in aus, "--zurueck" in aus), (True, True))
+        os.environ["SCHARF"] = "1"
+        rc, aus = lauf_main([])
+        gleich("main([]) mit SCHARF=1: ebenfalls Rückgabe 5, kein Theme-Zugriff", (rc, zugriffe), (5, []))
+        del os.environ["SCHARF"]
+        rc, aus = lauf_main(["--zurueck"])
+        gleich("main([--zurueck]): der Rückbau ist erlaubt (er greift aufs Theme zu — hier die Falle)", (rc, zugriffe), ("RuntimeError: Theme-Zugriff trotz Abbruch-Wache", ["gid"]))
+    finally:
+        main_theme.gid = gid_alt
+        os.environ.pop("SCHARF", None)
+        if scharf_alt is not None:
+            os.environ["SCHARF"] = scharf_alt
     print("SELBSTTEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"OK ({n[0]} Prüfungen)"))
     return 1 if f else 0
 
