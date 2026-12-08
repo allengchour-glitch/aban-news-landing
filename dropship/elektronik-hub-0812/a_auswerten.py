@@ -15,7 +15,8 @@ DEFINITIONEN (die Zahlen im Bericht hängen daran):
   Regel einer Kind-Kollektion  TAG EQUALS = Tag vorhanden (ohne Gross/Klein), TITLE CONTAINS = Teilstring im Titel (ohne Gross/Klein), ODER/UND wie gespeichert.
                   Gegenprobe: alle 94 Zähler stimmen mit dem Storefront-Zähler «Auf Lager» überein (0 Abweichungen).
   Waise (Teilbaum) Mitglied, das nach dem Schnitt aus dem Hub fällt UND in KEINER anderen der 93 Kollektionen des Menü-Teilbaums «Elektronik» steht (Hub selbst zählt nicht).
-  Waise (Hauptmenü) wie oben, aber «in keiner anderen Kollektion des ganzen Hauptmenüs» (754 von 758 berechenbar: 2 manuelle, 2 mit Preis-/Kategorie-Regeln fehlen → Obergrenze).
+  Waise (Hauptmenü) wie oben, aber «in keiner anderen Kollektion des ganzen Hauptmenüs» (753 von 757 Kollektionen ausser dem Hub berechenbar: bestseller + premium-schmuck sind
+                  manuell, babykleidung + 💎-premium-ab-chf-80 haben Kategorie-/Preis-Regeln → die Hauptmenü-Zahlen sind Obergrenzen).
   Schnitt «Regel entfernen»   ODER-Satz minus Regel(n).
   Schnitt «UND-Umbau»         Hub = Tag elektronik UND NICHT(Gruppe); Nebenwirkung: Mitglieder ohne Tag elektronik (nur sort-*-Regeln) fallen mit heraus.
 """
@@ -248,19 +249,21 @@ def haupt():
 
     # ── Uhren ──
     uh = [p for p in hub if (p["productType"] or "") == "Uhren"]
-    rx_smart = re.compile(r"smart\s*-?\s*(watch|uhr|band)|smartwatch|fitness|tracker|apple watch|pixel watch|pulsuhr|pulsmesser|touchscreen|bluetooth|herzfrequenz|blutdruck|\bapp\b|\bgps\b|schlafhilfe|pager", re.I)
-    rx_zub = re.compile(r"armband(?!uhr)|uhrenarmband|zifferblatt für|^zifferblatt|uhrwerk|uhrgehäuse|gehäuse|uhrenhalter|uhrenkronenschutz|ladeplatz|schutzschale|case für|ladeband", re.I)
+    rx_zub = re.compile(r"^zifferblatt|zifferblatt für|\bleucht\w*[- ]zifferblatt|uhrwerk|uhrgehäuse|uhrenhalter|uhrenkronenschutz|ladeplatz|schutzschale|case für|(apple|pixel|galaxy) watch[ -]armband|armband (für|mit trendigen)", re.I)
+    rx_smart = re.compile(r"smart|touchscreen|pulsmesser|pulsuhr|pager|schlafhilfe|bluetooth|kabellos|\bapp\b|herzfrequenz|blutdruck|\bgps\b|fitness|tracker", re.I)
+    rx_sonst = re.compile(r"wanduhr|tischuhr|küchenuhr|stoppuhr|taschenradio|nixie|wecker", re.I)
     kl_streng, kl_klar, smart_titel, zubehoer = [], [], [], []
     for p in uh:
         if p["_in"] & smart_handles:
             continue
         kl_streng.append(p)
-        if rx_zub.search(p["title"]) and not re.search(r"quarzuhr|armbanduhr|herrenuhr|damenuhr|sportuhr", p["title"], re.I):
+        if rx_zub.search(p["title"]):
             zubehoer.append(p)
         elif rx_smart.search(p["title"]) or {"anschluss-bluetooth", "such-smartband"} & p["_t"]:
             smart_titel.append(p)
         else:
             kl_klar.append(p)
+    uhr_sonst = [p for p in kl_klar if rx_sonst.search(p["title"])]
     uhr_in = collections.Counter()
     for p in uh:
         for h in p["_in"]:
@@ -273,7 +276,7 @@ def haupt():
     out["uhren"] = {
         "typ_uhren_im_hub": len(uh), "davon_nur_ueber_regel_elektronik": sum(1 for p in uh if p["_mask"] == 1), "regel_ueber_die_sie_kommen": "Tag = elektronik (968 von 968, keine sort-Regel)",
         "im_smartwatch_teilbaum": sum(1 for p in uh if p["_in"] & smart_handles), "nicht_im_smartwatch_teilbaum": len(kl_streng),
-        "davon_klassisch_ohne_smart_merkmal": len(kl_klar), "davon_titel_mit_smart_merkmal": len(smart_titel), "davon_uhren_zubehoer": len(zubehoer),
+        "davon_klassisch_ohne_smart_merkmal": len(kl_klar), "davon_titel_mit_smart_merkmal": len(smart_titel), "davon_uhren_zubehoer": len(zubehoer), "klassisch_davon_wand_tisch_stoppuhr_radio": len(uhr_sonst),
         "klassisch_waisen_teilbaum": sum(1 for p in kl_klar if not p["_in"]), "klassisch_waisen_hauptmenue": sum(1 for p in kl_klar if not p["_menu"]),
         "nicht_smartwatch_teilbaum_waisen_teilbaum": sum(1 for p in kl_streng if not p["_in"]),
         "nicht_smartwatch_teilbaum_waisen_hauptmenue": sum(1 for p in kl_streng if not p["_menu"]),
@@ -284,7 +287,7 @@ def haupt():
         "google_kategorie_watches_im_hub": sum(1 for p in hub if (p["g"] or "").endswith("> Watches")),
         "google_kategorie_watch_bands_im_hub": sum(1 for p in hub if "Watch Bands" in (p["g"] or "") or "Watch Accessories" in (p["g"] or "")),
         "neu_7_tage_typ_uhren": sum(1 for p in uh if p["_c"] >= t7),
-        "beispiele_titel_smart_merkmal": [p["title"] for p in smart_titel][:12], "beispiele_zubehoer": [p["title"] for p in zubehoer][:8],
+        "beispiele_titel_smart_merkmal": [p["title"] for p in smart_titel][:12], "beispiele_zubehoer": [p["title"] for p in zubehoer][:12], "beispiele_wand_tisch_stoppuhr": [p["title"] for p in uhr_sonst][:8],
         "definition": ("klassisch = Produkttyp «Uhren», in KEINER Kollektion des Smartwatch-Teilbaums (smartwatches-wearables, smartwatches, fitness-tracker-smartbands, "
                        "uhrenarmbaender-smartwatch, smartwatch-zubehoer, smarte-brillen-ki), Titel ohne Smart-/Fitness-/Tracker-/Bluetooth-/Pulsmerkmal und kein Uhren-Zubehör (Armband, Gehäuse …)."),
     }
@@ -297,7 +300,7 @@ def haupt():
             continue
         for pfad in k["pfade"]:
             teile = [t.strip() for t in pfad.split("›")]
-            if len(teile) >= 3 and teile[0] == "Elektronik":
+            if len(teile) >= 2 and teile[0] == "Elektronik":   # Familie = Menüpunkt der zweiten Ebene samt seinen Unterpunkten (die Eltern-Kollektion zählt mit)
                 fam.setdefault(teile[1], set()).add(k["handle"])
                 break
     kmap = {k["handle"]: k for k in unter["kollektionen"]}
@@ -394,65 +397,77 @@ def haupt():
     out["szenarien_regeln"]["geringste_waisen_bei_bleibt_hoechstens_4000"] = min(((t[3], t[4], t[1], namen(t[0])) for t in unter_4000), default=None)
     out["szenarien_regeln"]["ohne_waisen_teilbaum_anzahl_teilmengen"] = len(ohne_waise)
     out["szenarien_regeln"]["ohne_waisen_teilbaum_max_faellt_raus"] = beste_ohne_waise[2]
-    for e in singles + kombi:
-        pass
 
     # ── Gruppen-Ausschlüsse (UND-Umbau: Tag elektronik UND NICHT Gruppe) ──
     base = lambda p: bool(p["_mask"] & 1)
     kandidaten = []
+    n_ohne_tag = sum(1 for p in hub if not base(p))
 
-    def kand(name, pred, wie, ausdr=True, zusatz=None):
+    def kand(name, pred, wie, ausdr=True, zusatz=None, art="gruppe"):
         neu = lambda p: base(p) and not pred(p)
         grp = [p for p in hub if pred(p)]
         e = bewerte(hub, neu)
         isoliert = bewerte(hub, lambda p: not pred(p))
         bleibt_menge = [p for p in hub if neu(p)]
-        d = {"gruppe": name, "wie": wie, "ausdrueckbar": ausdr, "mitglieder_in_gruppe": len(grp),
-             "isoliert": isoliert,  # nur die Gruppe fällt (z. B. per Tag entfernen oder Marker-Tag)
-             "und_umbau": {**e, "nebenwirkung_ohne_tag_elektronik": sum(1 for p in hub if not base(p) and not pred(p) is True), "tempo_bleibender": rate(bleibt_menge), "projektion": tage(e["bleibt"], bleibt_menge)},
+        d = {"gruppe": name, "art": art, "wie": wie, "ausdrueckbar": ausdr, "mitglieder_in_gruppe": len(grp),
+             "typ_in_gruppe": collections.Counter(p["productType"] or "(leer)" for p in grp).most_common(4),
+             "isoliert": isoliert,  # nur die Gruppe verlässt den Hub (Marker-Tag / Tag-Pflege am Produkt)
+             "und_umbau": {**e, "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": sum(1 for p in hub if not base(p) and not pred(p)),
+                           "tempo_bleibender": rate(bleibt_menge), "projektion": tage(e["bleibt"], bleibt_menge)},
              "neu_7_tage_in_gruppe": sum(1 for p in grp if p["_c"] >= t7)}
         if zusatz:
             d.update(zusatz)
         kandidaten.append(d)
         return d
-    # Typen
+
+    def fam_ex(fname):
+        f = next(x for x in familien if x["familie"] == fname)
+        return {h for h in f["handles"] if ausdrueckbar(kmap[h])}, f
+    # Produkttypen
     for t in typen:
         if t["mitglieder"] >= 5 and t["typ"] != "(leer)":
             tt = t["typ"]
-            kand(f"Produkttyp {tt}", lambda p, tt=tt: (p["productType"] or "") == tt, f"UND-Satz + Typ ≠ {tt}")
-    # Smartwatch-Familie und klassische Uhren
-    kand("Familie Smartwatches & Wearables (6 Kollektionen)", lambda p: bool(p["_in"] & smart_handles), "UND-Satz + 11 NICHT-Bedingungen (Titel/Tags der 6 Kollektionen)")
+            kand(f"Produkttyp {tt}", lambda p, tt=tt: (p["productType"] or "") == tt, f"UND-Satz + Typ ≠ {tt}", art="typ")
+    # Uhren-Gruppen (nicht als UND-Bedingung ausdrückbar: Typ ≠ Uhren trifft auch die 780 Smartwatch-Uhren → Marker-Tag oder Typ-Pflege nötig)
     kl_ids = {p["id"] for p in kl_klar}
-    kand("klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal)", lambda p: p["id"] in kl_ids, "nur per Tag/Typ-Umbau: Typ ≠ Uhren trifft auch die Smartwatches; Marker-Tag nötig", ausdr=False)
     kl_str = {p["id"] for p in kl_streng}
-    kand("Typ Uhren ausserhalb des Smartwatch-Teilbaums (188)", lambda p: p["id"] in kl_str, "Marker-Tag nötig (Typ ≠ Uhren trifft auch die 780 Smartwatch-Uhren)", ausdr=False)
-    # Familien
+    kand("klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal, kein Zubehör)", lambda p: p["id"] in kl_ids, "Marker-Tag nötig (Typ ≠ Uhren träfe auch die Smartwatches)", ausdr=False, art="uhren")
+    kand("Typ Uhren ausserhalb des Smartwatch-Teilbaums (klassisch + Zubehör + Smart-ähnlich)", lambda p: p["id"] in kl_str, "Marker-Tag nötig", ausdr=False, art="uhren")
+    # Menü-Familien (Eltern-Kollektion + Unterpunkte)
     for f in familien:
-        ex = {h for h in f["handles"] if ausdrueckbar(kmap[h])}
-        kand(f"Familie «{f['familie']}»", lambda p, ex=ex: bool(p["_in"] & ex), f"UND-Satz + {f['bedingungen_noetig']} NICHT-Bedingungen", zusatz={"kollektionen": f["kollektionen"]})
-    # Kinder mit Einzelregel-Tag, die selbst im Hub viele Mitglieder haben
+        ex, _ = fam_ex(f["familie"])
+        kand(f"Familie «{f['familie']}»", lambda p, ex=ex: bool(p["_in"] & ex), f"UND-Satz + {f['bedingungen_noetig']} NICHT-Bedingungen", zusatz={"kollektionen": f["kollektionen"]}, art="familie")
+    # Kombinationen
+    ex_sw, _ = fam_ex("Smartwatches & Wearables")
+    ex_an, _ = fam_ex("Nach Anschluss")
+    ex_hl, _ = fam_ex("Handy & Laden")
+    kand("Kombi: Smartwatches-Familie + Typ Uhren", lambda p: bool(p["_in"] & ex_sw) or (p["productType"] or "") == "Uhren", "UND-Satz + 11 NICHT-Bedingungen + Typ ≠ Uhren", art="kombi")
+    kand("Kombi: Smartwatches-Familie + Nach Anschluss", lambda p: bool(p["_in"] & (ex_sw | ex_an)), "UND-Satz + 17 NICHT-Bedingungen", art="kombi")
+    kand("Kombi: Smartwatches-Familie + Nach Anschluss + Handy & Laden", lambda p: bool(p["_in"] & (ex_sw | ex_an | ex_hl)), "UND-Satz + 25 NICHT-Bedingungen", art="kombi")
+    kand("Kombi: Typ Uhren + Typ Gadget", lambda p: (p["productType"] or "") in ("Uhren", "Gadget"), "UND-Satz + Typ ≠ Uhren + Typ ≠ Gadget", art="kombi")
+    # einzelne Kollektionen des Teilbaums (ab 60 Hub-Mitgliedern, als NICHT-Bedingung ausdrückbar)
     for k in kinder:
         if k["hub_mitglieder"] >= 60 and k["ausdrueckbar"]:
             hh = k["handle"]
-            kand(f"Kollektion {hh}", lambda p, hh=hh: hh in p["_in"], f"UND-Satz + NICHT-Bedingungen von {hh}")
-    # Einzel-Tags
+            kand(f"Kollektion {hh}", lambda p, hh=hh: hh in p["_in"], f"UND-Satz + NICHT-Bedingungen von {hh}", art="kollektion")
+    # einzelne Tags
     for tg in ("kategorie-uhr", "uhr", "uhren", "such-smartband", "trend", "neuheit", "auswahl-nachgeruestet", "sort-kinder-baby", "sort-spielfahrzeuge", "geschenkidee", "sort-uhrenarmbaender", "anschluss-bluetooth"):
-        kand(f"Tag {tg}", lambda p, tg=tg: tg in p["_t"], f"UND-Satz + Tag ≠ {tg}")
-    # Nach Wirkung
+        kand(f"Tag {tg}", lambda p, tg=tg: tg in p["_t"], f"UND-Satz + Tag ≠ {tg}", art="tag")
     kandidaten.sort(key=lambda d: -d["und_umbau"]["faellt_raus"])
     out["gruppen_kandidaten"] = kandidaten
-    out["umbau_basis"] = {"regel": "UND[Tag = elektronik]", **bewerte(hub, base), "mitglieder_ohne_tag_elektronik": sum(1 for p in hub if not base(p)),
-                          "waisen_teilbaum_dieser_201": sum(1 for p in hub if not base(p) and not p["_in"]),
-                          "waisen_titel": [p["title"] for p in hub if not base(p) and not p["_in"]][:5]}
+    out["umbau_basis"] = {"regel": "UND[Tag = elektronik]", **bewerte(hub, base), "mitglieder_ohne_tag_elektronik": n_ohne_tag,
+                          "waisen_teilbaum_dieser": sum(1 for p in hub if not base(p) and not p["_in"]),
+                          "waisen_titel": [p["title"] for p in hub if not base(p) and not p["_in"]][:5],
+                          "typ_dieser_mitglieder": collections.Counter(p["productType"] for p in hub if not base(p)).most_common(5)}
 
     # ── Greedy: Waisen-freie Ausschlüsse (Teilbaum-Kollektionen/Familien) bis Zielgrösse ──
     pool = []
     for k in kinder:
         if k["ausdrueckbar"] and k["hub_mitglieder"] > 0:
-            pool.append((k["handle"], {p["id"] for p in hub if k["handle"] in p["_in"]}))
+            pool.append((f"Kollektion {k['handle']}", {p["id"] for p in hub if k["handle"] in p["_in"]}))
     for f in familien:
-        ex = {h for h in f["handles"] if ausdrueckbar(kmap[h])}
-        pool.append((f"Familie {f['familie']}", {p["id"] for p in hub if p["_in"] & ex}))
+        ex, _ = fam_ex(f["familie"])
+        pool.append((f"Familie «{f['familie']}»", {p["id"] for p in hub if p["_in"] & ex}))
     basis_ids = {p["id"] for p in hub if base(p)}
     greedy = {}
     for ziel in (4000, 3500, 3000):
@@ -466,15 +481,26 @@ def haupt():
             weg |= beste[1]
         rest = [p for p in hub if p["id"] in basis_ids and p["id"] not in weg]
         e = bewerte(hub, lambda p: p["id"] in basis_ids and p["id"] not in weg)
-        greedy[str(ziel)] = {"schritte": gewaehlt, **e, "tempo_bleibender": rate(rest)}
+        greedy[str(ziel)] = {"schritte": gewaehlt, **e, "tempo_bleibender": rate(rest), "projektion": tage(e["bleibt"], rest)}
     out["greedy_waisenfrei"] = greedy
 
-    # ── Top-8 ──
-    def zeile(d):
-        u = d["und_umbau"]
-        return (f"{d['gruppe']}: −{z(u['faellt_raus'])} → bleibt {z(u['bleibt'])}; Waisen Teilbaum {u['waisen_teilbaum']}, Hauptmenü {u['waisen_hauptmenue']} ({d['wie']})")
-    out["top_kandidaten_nach_wirkung_ohne_waisen"] = [zeile(d) for d in sorted((d for d in kandidaten if d["und_umbau"]["waisen_teilbaum"] <= 1), key=lambda d: -d["und_umbau"]["faellt_raus"])[:12]]
-    out["top_kandidaten_nach_wirkung_mit_waisen"] = [zeile(d) for d in sorted((d for d in kandidaten if d["und_umbau"]["waisen_teilbaum"] > 1), key=lambda d: -d["und_umbau"]["faellt_raus"])[:12]]
+    # ── Top-8 (aus den berechneten Kennzahlen gebaut, nichts von Hand eingetippt) ──
+    def kd(name):
+        return next(d for d in kandidaten if d["gruppe"] == name)
+
+    def zeile(d, warum=""):
+        u, i = d["und_umbau"], d["isoliert"]
+        w = "0 Waisen" if i["waisen_teilbaum"] == 0 else f"{i['waisen_teilbaum']} Waisen im Teilbaum (Hauptmenü {i['waisen_hauptmenue']})"
+        return (f"{d['gruppe']} ausklammern: −{z(u['faellt_raus'])} → bleibt {z(u['bleibt'])}, {w}"
+                f"; UND-Umbau-Nebenwirkung +{z(u['faellt_raus'] - i['faellt_raus'])} ohne Tag elektronik (1 Waise); Weg: {d['wie']}; 5000 in {u['projektion']['tage_bei_24h']} T (24-h-Tempo)")
+    kz = {r["entfernt"][0]: r for r in singles if len(r["entfernt"]) == 1}
+    el = kz["elektronik"]
+    sort12 = next(k for k in kombi if k["entfernt"] == "alle 12 sort-Regeln")
+    top = [zeile(kd("Familie «Nach Anschluss»")), zeile(kd("Familie «Smartwatches & Wearables»")), zeile(kd("Kombi: Smartwatches-Familie + Nach Anschluss")),
+           zeile(kd("Kollektion elektronik-kleinteile")), zeile(kd("Produkttyp Uhren")), zeile(kd("Produkttyp Gadget"))]
+    top.append(f"Regel «elektronik» entfernen (ODER-Satz bleibt): −{z(el['faellt_raus'])} → bleibt {z(el['bleibt'])}; {el['waisen_teilbaum']} Waisen im Teilbaum (Hauptmenü {el['waisen_hauptmenue']}) — jede Teilmenge, die den Hub auf höchstens 4'000 bringt, enthält diese Regel")
+    top.append(f"alle 12 sort-Regeln entfernen: −{z(sort12['faellt_raus'])} → bleibt {z(sort12['bleibt'])}, {sort12['waisen_teilbaum']} Waise (smart-home-geraete; ohne diese Regel −{z(out['szenarien_regeln']['beste_ohne_waisen_teilbaum']['faellt_raus'])}, 0 Waisen) — reicht allein nie")
+    out["top8"] = top
 
     with open(P_AUS + ".tmp", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, default=list)

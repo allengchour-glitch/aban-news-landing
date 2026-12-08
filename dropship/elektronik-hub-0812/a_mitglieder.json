@@ -1524,10 +1524,11 @@
   "regel_ueber_die_sie_kommen": "Tag = elektronik (968 von 968, keine sort-Regel)",
   "im_smartwatch_teilbaum": 780,
   "nicht_im_smartwatch_teilbaum": 188,
-  "davon_klassisch_ohne_smart_merkmal": 159,
-  "davon_titel_mit_smart_merkmal": 7,
-  "davon_uhren_zubehoer": 22,
-  "klassisch_waisen_teilbaum": 159,
+  "davon_klassisch_ohne_smart_merkmal": 167,
+  "davon_titel_mit_smart_merkmal": 9,
+  "davon_uhren_zubehoer": 12,
+  "klassisch_davon_wand_tisch_stoppuhr_radio": 12,
+  "klassisch_waisen_teilbaum": 167,
   "klassisch_waisen_hauptmenue": 0,
   "nicht_smartwatch_teilbaum_waisen_teilbaum": 185,
   "nicht_smartwatch_teilbaum_waisen_hauptmenue": 0,
@@ -1625,7 +1626,9 @@
   "beispiele_titel_smart_merkmal": [
    "Smart Micro-Strom Schlafhilfe-Uhr",
    "Wasserdichter Sportuhr",
+   "Smart Watch Ovales Harzarmband",
    "Pulsuhr mit drehbarem Zifferblatt",
+   "Fashion Touchscreen-Uhr mit Magnetarmband",
    "Wasserdichte Sportuhr mit Pulsmesser",
    "Sportuhr mit Wetterprognose & Timer",
    "Grosse runde Uhr mit 7 kabellosen Ladebändern",
@@ -1636,29 +1639,44 @@
    "Zifferblatt für Automatikuhr, Camouflage",
    "Grünes Leucht-Zifferblatt für Camouflage-Uhren",
    "Pixel Watch Armband aus Echtleder",
-   "Smart Watch Ovales Harzarmband",
    "Uhrenkronenschutz mit Saphirglas und Zirkon",
-   "Herren Quarz-Uhr mit Stahlband und Armband-Set",
-   "Fashion Touchscreen-Uhr mit Magnetarmband"
+   "Apple Watch Armband mit trendigen Designs",
+   "Leuchtendes Zifferblatt für NH35/NH36 Uhrwerk",
+   "Uhrgehäuse aus Aramidfaser",
+   "Quarz-Uhrwerk",
+   "Aluminium-Case für Apple Watch – Schutzschale",
+   "Magnetischer kabelloser Ladeplatz für Apple Watch",
+   "Automatikuhr mit Skelett-Zifferblatt für Herren"
+  ],
+  "beispiele_wand_tisch_stoppuhr": [
+   "Taschenradio mit Uhr und Stereo-Sound",
+   "Multifunktionale digitale Wanduhr",
+   "Wanduhr rechteckig, vertikal – Luxus-Design",
+   "Velo-Stoppuhr & Kilometerzähler",
+   "Digitale Nixie-Röhrenuhr mit 6 Röhren",
+   "Magnetische Küchenuhr ohne Bohren",
+   "Retro Tischuhr – verschiedene Stile",
+   "Stoppuhr für Sport und Training"
   ],
   "definition": "klassisch = Produkttyp «Uhren», in KEINER Kollektion des Smartwatch-Teilbaums (smartwatches-wearables, smartwatches, fitness-tracker-smartbands, uhrenarmbaender-smartwatch, smartwatch-zubehoer, smarte-brillen-ki), Titel ohne Smart-/Fitness-/Tracker-/Bluetooth-/Pulsmerkmal und kein Uhren-Zubehör (Armband, Gehäuse …)."
  },
  "familien": [
   {
    "familie": "Nach Anschluss",
-   "kollektionen": 6,
+   "kollektionen": 7,
    "handles": [
     "aux-klinke-anschluss",
     "bluetooth-geraete",
     "bluetooth-mp3-geraete",
+    "elektronik-nach-anschluss",
     "hdmi-anschluss",
     "usb-c-anschluss",
     "wlan-geraete"
    ],
-   "hub_mitglieder_in_familie": 1202,
-   "davon_nur_in_dieser_familie": 0,
-   "ausschliessbar_mit_nicht_bedingungen": 1202,
-   "bedingungen_noetig": 5,
+   "hub_mitglieder_in_familie": 1203,
+   "davon_nur_in_dieser_familie": 100,
+   "ausschliessbar_mit_nicht_bedingungen": 1203,
+   "bedingungen_noetig": 6,
    "nicht_ausdrueckbar": [
     "bluetooth-mp3-geraete"
    ],
@@ -1666,26 +1684,28 @@
   },
   {
    "familie": "Smartwatches & Wearables",
-   "kollektionen": 5,
+   "kollektionen": 6,
    "handles": [
     "fitness-tracker-smartbands",
     "smarte-brillen-ki",
     "smartwatch-zubehoer",
     "smartwatches",
+    "smartwatches-wearables",
     "uhrenarmbaender-smartwatch"
    ],
-   "hub_mitglieder_in_familie": 975,
-   "davon_nur_in_dieser_familie": 141,
-   "ausschliessbar_mit_nicht_bedingungen": 975,
-   "bedingungen_noetig": 5,
+   "hub_mitglieder_in_familie": 1019,
+   "davon_nur_in_dieser_familie": 563,
+   "ausschliessbar_mit_nicht_bedingungen": 1019,
+   "bedingungen_noetig": 11,
    "nicht_ausdrueckbar": [],
-   "neu_7_tage": 0
+   "neu_7_tage": 20
   },
   {
    "familie": "Handy & Laden",
-   "kollektionen": 8,
+   "kollektionen": 9,
    "handles": [
     "auto-ladegeraete",
+    "handy-zubehoer",
     "handyhalter-staender",
     "handyhuellen-displayschutz",
     "kabellos-laden",
@@ -1694,35 +1714,49 @@
     "powerbanks",
     "selfie-stative-foto"
    ],
-   "hub_mitglieder_in_familie": 593,
-   "davon_nur_in_dieser_familie": 75,
-   "ausschliessbar_mit_nicht_bedingungen": 593,
-   "bedingungen_noetig": 8,
+   "hub_mitglieder_in_familie": 711,
+   "davon_nur_in_dieser_familie": 149,
+   "ausschliessbar_mit_nicht_bedingungen": 711,
+   "bedingungen_noetig": 9,
+   "nicht_ausdrueckbar": [],
+   "neu_7_tage": 4
+  },
+  {
+   "familie": "Elektronik-Kleinteile",
+   "kollektionen": 1,
+   "handles": [
+    "elektronik-kleinteile"
+   ],
+   "hub_mitglieder_in_familie": 663,
+   "davon_nur_in_dieser_familie": 52,
+   "ausschliessbar_mit_nicht_bedingungen": 663,
+   "bedingungen_noetig": 1,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "Kopfhörer & Audio",
-   "kollektionen": 7,
+   "kollektionen": 8,
    "handles": [
     "audio-zubehoer-adapter",
     "bluetooth-lautsprecher-boxen",
     "funkgeraete-megaphone",
     "gaming-kopfhoerer-headsets",
+    "kopfhoerer-audio",
     "kopfhoerer-ohrhoerer",
     "mikrofone-zubehoer",
     "radios-audioplayer-diktiergeraete"
    ],
-   "hub_mitglieder_in_familie": 409,
-   "davon_nur_in_dieser_familie": 113,
-   "ausschliessbar_mit_nicht_bedingungen": 409,
-   "bedingungen_noetig": 7,
+   "hub_mitglieder_in_familie": 418,
+   "davon_nur_in_dieser_familie": 147,
+   "ausschliessbar_mit_nicht_bedingungen": 418,
+   "bedingungen_noetig": 8,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "PC & Computer",
-   "kollektionen": 12,
+   "kollektionen": 13,
    "handles": [
     "computer-maeuse",
     "festplattengehaeuse-docks",
@@ -1730,6 +1764,7 @@
     "laptop-taschen-huellen",
     "netzwerk-router",
     "pc-bauteile",
+    "pc-homeoffice",
     "pc-komponenten",
     "speicherkarten-kartenleser",
     "ssd-festplatten",
@@ -1737,122 +1772,142 @@
     "usb-flash-sticks",
     "usb-hubs-docks"
    ],
-   "hub_mitglieder_in_familie": 383,
-   "davon_nur_in_dieser_familie": 200,
-   "ausschliessbar_mit_nicht_bedingungen": 383,
-   "bedingungen_noetig": 12,
+   "hub_mitglieder_in_familie": 404,
+   "davon_nur_in_dieser_familie": 241,
+   "ausschliessbar_mit_nicht_bedingungen": 404,
+   "bedingungen_noetig": 13,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "Smart Home & smarte Gadgets",
-   "kollektionen": 9,
+   "kollektionen": 10,
    "handles": [
     "luftbefeuchter-raumbefeuchter",
     "luftreiniger-klimageraete",
     "nachtlichter-ambiente",
     "schaedlingsabwehr-insektenschutz",
+    "smart-home-gadgets",
     "staubsauger-zubehoer",
     "sub-aroma-diffuser",
     "ventilatoren",
     "wanduhren-tischuhren",
     "wecker-radiowecker"
    ],
-   "hub_mitglieder_in_familie": 295,
-   "davon_nur_in_dieser_familie": 261,
-   "ausschliessbar_mit_nicht_bedingungen": 295,
-   "bedingungen_noetig": 9,
-   "nicht_ausdrueckbar": [],
-   "neu_7_tage": 0
-  },
-  {
-   "familie": "Gaming & VR",
-   "kollektionen": 5,
-   "handles": [
-    "gamepads-controller",
-    "konsolen-zubehoer-ladestationen",
-    "spielkonsolen-retro-handhelds",
-    "vr-brillen-headsets",
-    "vr-brillen-zubehoer"
-   ],
-   "hub_mitglieder_in_familie": 191,
-   "davon_nur_in_dieser_familie": 33,
-   "ausschliessbar_mit_nicht_bedingungen": 191,
-   "bedingungen_noetig": 5,
+   "hub_mitglieder_in_familie": 362,
+   "davon_nur_in_dieser_familie": 264,
+   "ausschliessbar_mit_nicht_bedingungen": 362,
+   "bedingungen_noetig": 10,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "Kamera, Foto & Drohnen",
-   "kollektionen": 5,
+   "kollektionen": 6,
    "handles": [
     "action-sport-wildkameras",
+    "drohnen-kameras",
     "drohnen-zubehoer-fpv",
     "fernglaeser-nachtsicht",
     "kameradrohnen-quadrocopter",
     "kamerataschen-foto-zubehoer"
    ],
-   "hub_mitglieder_in_familie": 142,
-   "davon_nur_in_dieser_familie": 41,
-   "ausschliessbar_mit_nicht_bedingungen": 142,
-   "bedingungen_noetig": 5,
+   "hub_mitglieder_in_familie": 255,
+   "davon_nur_in_dieser_familie": 136,
+   "ausschliessbar_mit_nicht_bedingungen": 255,
+   "bedingungen_noetig": 9,
+   "nicht_ausdrueckbar": [],
+   "neu_7_tage": 5
+  },
+  {
+   "familie": "Gaming & VR",
+   "kollektionen": 6,
+   "handles": [
+    "gamepads-controller",
+    "gaming",
+    "konsolen-zubehoer-ladestationen",
+    "spielkonsolen-retro-handhelds",
+    "vr-brillen-headsets",
+    "vr-brillen-zubehoer"
+   ],
+   "hub_mitglieder_in_familie": 209,
+   "davon_nur_in_dieser_familie": 88,
+   "ausschliessbar_mit_nicht_bedingungen": 209,
+   "bedingungen_noetig": 6,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "TV, Beamer & Streaming",
-   "kollektionen": 3,
+   "kollektionen": 4,
    "handles": [
+    "beamer-heimkino",
     "beamer-heimprojektoren",
     "fernbedienungen-universal",
     "streaming-hdmi-adapter"
    ],
-   "hub_mitglieder_in_familie": 133,
-   "davon_nur_in_dieser_familie": 26,
-   "ausschliessbar_mit_nicht_bedingungen": 133,
-   "bedingungen_noetig": 3,
+   "hub_mitglieder_in_familie": 143,
+   "davon_nur_in_dieser_familie": 72,
+   "ausschliessbar_mit_nicht_bedingungen": 143,
+   "bedingungen_noetig": 8,
    "nicht_ausdrueckbar": [],
-   "neu_7_tage": 0
+   "neu_7_tage": 6
   },
   {
    "familie": "Sicherheit & Überwachung",
-   "kollektionen": 5,
+   "kollektionen": 6,
    "handles": [
     "alarm-sensoren-melder",
     "arbeitsschutz-masken",
     "gps-tracker-ortung",
     "schloesser-safes",
-    "tuerklingeln-tuerspione"
+    "tuerklingeln-tuerspione",
+    "ueberwachungskameras"
    ],
-   "hub_mitglieder_in_familie": 71,
-   "davon_nur_in_dieser_familie": 40,
-   "ausschliessbar_mit_nicht_bedingungen": 71,
-   "bedingungen_noetig": 5,
+   "hub_mitglieder_in_familie": 140,
+   "davon_nur_in_dieser_familie": 42,
+   "ausschliessbar_mit_nicht_bedingungen": 140,
+   "bedingungen_noetig": 6,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "Strom, Batterien & Solar",
-   "kollektionen": 3,
+   "kollektionen": 4,
    "handles": [
     "akku-ladegeraete",
     "batterien-akkus",
+    "solar-energie",
     "solar-panels-ladegeraete"
    ],
-   "hub_mitglieder_in_familie": 48,
-   "davon_nur_in_dieser_familie": 5,
-   "ausschliessbar_mit_nicht_bedingungen": 48,
-   "bedingungen_noetig": 3,
+   "hub_mitglieder_in_familie": 96,
+   "davon_nur_in_dieser_familie": 22,
+   "ausschliessbar_mit_nicht_bedingungen": 96,
+   "bedingungen_noetig": 4,
+   "nicht_ausdrueckbar": [],
+   "neu_7_tage": 0
+  },
+  {
+   "familie": "Ersatzteile & Zubehör",
+   "kollektionen": 1,
+   "handles": [
+    "ersatzteile-zubehoer"
+   ],
+   "hub_mitglieder_in_familie": 80,
+   "davon_nur_in_dieser_familie": 2,
+   "ausschliessbar_mit_nicht_bedingungen": 80,
+   "bedingungen_noetig": 12,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   },
   {
    "familie": "Büro & Drucker",
-   "kollektionen": 9,
+   "kollektionen": 10,
    "handles": [
     "aktentaschen-messenger",
     "buero-organizer-ablage",
     "bueroelektronik",
+    "buro-home-office",
     "drucker-scanner-bueromaschinen",
     "kalender-planer",
     "laptop-business-rucksaecke",
@@ -1860,10 +1915,36 @@
     "schreibwaren-stifte",
     "webcams-uebersetzer-rechner"
    ],
-   "hub_mitglieder_in_familie": 30,
-   "davon_nur_in_dieser_familie": 13,
-   "ausschliessbar_mit_nicht_bedingungen": 30,
-   "bedingungen_noetig": 9,
+   "hub_mitglieder_in_familie": 58,
+   "davon_nur_in_dieser_familie": 16,
+   "ausschliessbar_mit_nicht_bedingungen": 58,
+   "bedingungen_noetig": 10,
+   "nicht_ausdrueckbar": [],
+   "neu_7_tage": 0
+  },
+  {
+   "familie": "Kabel & Adapter",
+   "kollektionen": 1,
+   "handles": [
+    "kabel-adapter"
+   ],
+   "hub_mitglieder_in_familie": 55,
+   "davon_nur_in_dieser_familie": 1,
+   "ausschliessbar_mit_nicht_bedingungen": 55,
+   "bedingungen_noetig": 1,
+   "nicht_ausdrueckbar": [],
+   "neu_7_tage": 0
+  },
+  {
+   "familie": "3D-Drucker & Zubehör",
+   "kollektionen": 1,
+   "handles": [
+    "3d-drucker-zubehoer"
+   ],
+   "hub_mitglieder_in_familie": 1,
+   "davon_nur_in_dieser_familie": 1,
+   "ausschliessbar_mit_nicht_bedingungen": 1,
+   "bedingungen_noetig": 1,
    "nicht_ausdrueckbar": [],
    "neu_7_tage": 0
   }
@@ -2790,15 +2871,19 @@
   ],
   "neu_7_tage_top_tags": [
    [
+    "cj-real",
+    94
+   ],
+   [
     "tech",
     94
    ],
    [
-    "elektronik",
+    "gadget",
     94
    ],
    [
-    "gadget",
+    "elektronik",
     94
    ],
    [
@@ -2807,10 +2892,6 @@
    ],
    [
     "dropship",
-    94
-   ],
-   [
-    "cj-real",
     94
    ],
    [
@@ -2842,7 +2923,7 @@
     5
    ],
    [
-    "kat-handy",
+    "kat-laden",
     4
    ]
   ],
@@ -3165,10 +3246,113 @@
  },
  "gruppen_kandidaten": [
   {
+   "gruppe": "Kombi: Smartwatches-Familie + Nach Anschluss + Handy & Laden",
+   "art": "kombi",
+   "wie": "UND-Satz + 25 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 2392,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     1278
+    ],
+    [
+     "Uhren",
+     783
+    ],
+    [
+     "Gadget",
+     286
+    ],
+    [
+     "Gaming-Zubehör",
+     21
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 2252,
+    "faellt_raus": 2392,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 2140,
+    "faellt_raus": 2504,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 112,
+    "tempo_bleibender": {
+     "neu_7_tage": 65,
+     "neu_24_h": 42,
+     "neu_heute_seit_00_utc": 38,
+     "pro_tag_7d": 9.3,
+     "pro_stunde_heute": 9.0
+    },
+    "projektion": {
+     "luft_bis_5000": 2860,
+     "tage_bei_7d_schnitt": 307.5,
+     "tage_bei_24h": 68.1,
+     "tage_bei_heutigem_tempo": 13.2
+    }
+   },
+   "neu_7_tage_in_gruppe": 29
+  },
+  {
+   "gruppe": "Kombi: Typ Uhren + Typ Gadget",
+   "art": "kombi",
+   "wie": "UND-Satz + Typ ≠ Uhren + Typ ≠ Gadget",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 2238,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     1270
+    ],
+    [
+     "Uhren",
+     968
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 2406,
+    "faellt_raus": 2238,
+    "waisen_teilbaum": 632,
+    "waisen_hauptmenue": 1
+   },
+   "und_umbau": {
+    "bleibt": 2214,
+    "faellt_raus": 2430,
+    "waisen_teilbaum": 633,
+    "waisen_hauptmenue": 1,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 192,
+    "tempo_bleibender": {
+     "neu_7_tage": 63,
+     "neu_24_h": 33,
+     "neu_heute_seit_00_utc": 29,
+     "pro_tag_7d": 9.0,
+     "pro_stunde_heute": 6.9
+    },
+    "projektion": {
+     "luft_bis_5000": 2786,
+     "tage_bei_7d_schnitt": 309.6,
+     "tage_bei_24h": 84.4,
+     "tage_bei_heutigem_tempo": 16.8
+    }
+   },
+   "neu_7_tage_in_gruppe": 31
+  },
+  {
    "gruppe": "Produkttyp Elektronik",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Elektronik",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 2229,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     2229
+    ]
+   ],
    "isoliert": {
     "bleibt": 2415,
     "faellt_raus": 2229,
@@ -3180,7 +3364,7 @@
     "faellt_raus": 2390,
     "waisen_teilbaum": 330,
     "waisen_hauptmenue": 80,
-    "nebenwirkung_ohne_tag_elektronik": 161,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 161,
     "tempo_bleibender": {
      "neu_7_tage": 31,
      "neu_24_h": 22,
@@ -3198,10 +3382,81 @@
    "neu_7_tage_in_gruppe": 63
   },
   {
+   "gruppe": "Kombi: Smartwatches-Familie + Nach Anschluss",
+   "art": "kombi",
+   "wie": "UND-Satz + 17 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 1832,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     783
+    ],
+    [
+     "Elektronik",
+     762
+    ],
+    [
+     "Gadget",
+     250
+    ],
+    [
+     "Gaming-Zubehör",
+     21
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 2812,
+    "faellt_raus": 1832,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 2679,
+    "faellt_raus": 1965,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 133,
+    "tempo_bleibender": {
+     "neu_7_tage": 68,
+     "neu_24_h": 42,
+     "neu_heute_seit_00_utc": 38,
+     "pro_tag_7d": 9.7,
+     "pro_stunde_heute": 9.0
+    },
+    "projektion": {
+     "luft_bis_5000": 2321,
+     "tage_bei_7d_schnitt": 239.3,
+     "tage_bei_24h": 55.3,
+     "tage_bei_heutigem_tempo": 10.7
+    }
+   },
+   "neu_7_tage_in_gruppe": 26
+  },
+  {
    "gruppe": "Tag neuheit",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ neuheit",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 1671,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     891
+    ],
+    [
+     "Uhren",
+     363
+    ],
+    [
+     "Gadget",
+     333
+    ],
+    [
+     "Gaming-Zubehör",
+     63
+    ]
+   ],
    "isoliert": {
     "bleibt": 2973,
     "faellt_raus": 1671,
@@ -3213,7 +3468,7 @@
     "faellt_raus": 1789,
     "waisen_teilbaum": 403,
     "waisen_hauptmenue": 42,
-    "nebenwirkung_ohne_tag_elektronik": 118,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 118,
     "tempo_bleibender": {
      "neu_7_tage": 0,
      "neu_24_h": 0,
@@ -3232,9 +3487,28 @@
   },
   {
    "gruppe": "Tag trend",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ trend",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 1595,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     1268
+    ],
+    [
+     "Elektronik",
+     297
+    ],
+    [
+     "Beleuchtung",
+     11
+    ],
+    [
+     "Gaming-Zubehör",
+     7
+    ]
+   ],
    "isoliert": {
     "bleibt": 3049,
     "faellt_raus": 1595,
@@ -3246,7 +3520,7 @@
     "faellt_raus": 1733,
     "waisen_teilbaum": 597,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 138,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 138,
     "tempo_bleibender": {
      "neu_7_tage": 62,
      "neu_24_h": 43,
@@ -3265,9 +3539,16 @@
   },
   {
    "gruppe": "Produkttyp Gadget",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Gadget",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 1270,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     1270
+    ]
+   ],
    "isoliert": {
     "bleibt": 3374,
     "faellt_raus": 1270,
@@ -3279,7 +3560,7 @@
     "faellt_raus": 1462,
     "waisen_teilbaum": 448,
     "waisen_hauptmenue": 1,
-    "nebenwirkung_ohne_tag_elektronik": 192,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 192,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3297,10 +3578,77 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Kollektion elektronik-nach-anschluss",
-   "wie": "UND-Satz + NICHT-Bedingungen von elektronik-nach-anschluss",
+   "gruppe": "Kombi: Smartwatches-Familie + Typ Uhren",
+   "art": "kombi",
+   "wie": "UND-Satz + 11 NICHT-Bedingungen + Typ ≠ Uhren",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 1207,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     968
+    ],
+    [
+     "Elektronik",
+     238
+    ],
+    [
+     "Gadget",
+     1
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 3437,
+    "faellt_raus": 1207,
+    "waisen_teilbaum": 185,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 3236,
+    "faellt_raus": 1408,
+    "waisen_teilbaum": 186,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 63,
+     "neu_24_h": 33,
+     "neu_heute_seit_00_utc": 29,
+     "pro_tag_7d": 9.0,
+     "pro_stunde_heute": 6.9
+    },
+    "projektion": {
+     "luft_bis_5000": 1764,
+     "tage_bei_7d_schnitt": 196.0,
+     "tage_bei_24h": 53.5,
+     "tage_bei_heutigem_tempo": 10.7
+    }
+   },
+   "neu_7_tage_in_gruppe": 31
+  },
+  {
+   "gruppe": "Familie «Nach Anschluss»",
+   "art": "familie",
+   "wie": "UND-Satz + 6 NICHT-Bedingungen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 1203,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     579
+    ],
+    [
+     "Uhren",
+     338
+    ],
+    [
+     "Gadget",
+     249
+    ],
+    [
+     "Gaming-Zubehör",
+     21
+    ]
+   ],
    "isoliert": {
     "bleibt": 3441,
     "faellt_raus": 1203,
@@ -3312,7 +3660,60 @@
     "faellt_raus": 1336,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 133,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 133,
+    "tempo_bleibender": {
+     "neu_7_tage": 86,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 12.3,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 1692,
+     "tage_bei_7d_schnitt": 137.6,
+     "tage_bei_24h": 30.8,
+     "tage_bei_heutigem_tempo": 5.8
+    }
+   },
+   "neu_7_tage_in_gruppe": 8,
+   "kollektionen": 7
+  },
+  {
+   "gruppe": "Kollektion elektronik-nach-anschluss",
+   "art": "kollektion",
+   "wie": "UND-Satz + NICHT-Bedingungen von elektronik-nach-anschluss",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 1203,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     579
+    ],
+    [
+     "Uhren",
+     338
+    ],
+    [
+     "Gadget",
+     249
+    ],
+    [
+     "Gaming-Zubehör",
+     21
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 3441,
+    "faellt_raus": 1203,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 3308,
+    "faellt_raus": 1336,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 133,
     "tempo_bleibender": {
      "neu_7_tage": 86,
      "neu_24_h": 55,
@@ -3330,44 +3731,25 @@
    "neu_7_tage_in_gruppe": 8
   },
   {
-   "gruppe": "Familie «Nach Anschluss»",
-   "wie": "UND-Satz + 5 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 1202,
-   "isoliert": {
-    "bleibt": 3442,
-    "faellt_raus": 1202,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 3309,
-    "faellt_raus": 1335,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 133,
-    "tempo_bleibender": {
-     "neu_7_tage": 86,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 12.3,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 1691,
-     "tage_bei_7d_schnitt": 137.5,
-     "tage_bei_24h": 30.7,
-     "tage_bei_heutigem_tempo": 5.8
-    }
-   },
-   "neu_7_tage_in_gruppe": 8,
-   "kollektionen": 6
-  },
-  {
-   "gruppe": "Familie Smartwatches & Wearables (6 Kollektionen)",
-   "wie": "UND-Satz + 11 NICHT-Bedingungen (Titel/Tags der 6 Kollektionen)",
+   "gruppe": "Familie «Smartwatches & Wearables»",
+   "art": "familie",
+   "wie": "UND-Satz + 11 NICHT-Bedingungen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 1019,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     780
+    ],
+    [
+     "Elektronik",
+     238
+    ],
+    [
+     "Gadget",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 3625,
     "faellt_raus": 1019,
@@ -3379,7 +3761,7 @@
     "faellt_raus": 1220,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 74,
      "neu_24_h": 42,
@@ -3394,13 +3776,29 @@
      "tage_bei_heutigem_tempo": 7.3
     }
    },
-   "neu_7_tage_in_gruppe": 20
+   "neu_7_tage_in_gruppe": 20,
+   "kollektionen": 6
   },
   {
    "gruppe": "Tag kategorie-uhr",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ kategorie-uhr",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 997,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     872
+    ],
+    [
+     "Elektronik",
+     121
+    ],
+    [
+     "Schmuck",
+     4
+    ]
+   ],
    "isoliert": {
     "bleibt": 3647,
     "faellt_raus": 997,
@@ -3412,7 +3810,7 @@
     "faellt_raus": 1198,
     "waisen_teilbaum": 180,
     "waisen_hauptmenue": 2,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 64,
      "neu_24_h": 33,
@@ -3430,44 +3828,17 @@
    "neu_7_tage_in_gruppe": 30
   },
   {
-   "gruppe": "Familie «Smartwatches & Wearables»",
-   "wie": "UND-Satz + 5 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 975,
-   "isoliert": {
-    "bleibt": 3669,
-    "faellt_raus": 975,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 3468,
-    "faellt_raus": 1176,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 1532,
-     "tage_bei_7d_schnitt": 114.3,
-     "tage_bei_24h": 27.9,
-     "tage_bei_heutigem_tempo": 5.3
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 5
-  },
-  {
    "gruppe": "Produkttyp Uhren",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Uhren",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 968,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     968
+    ]
+   ],
    "isoliert": {
     "bleibt": 3676,
     "faellt_raus": 968,
@@ -3479,7 +3850,7 @@
     "faellt_raus": 1169,
     "waisen_teilbaum": 186,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 63,
      "neu_24_h": 33,
@@ -3498,9 +3869,20 @@
   },
   {
    "gruppe": "Kollektion smartwatches-wearables",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von smartwatches-wearables",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 778,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     595
+    ],
+    [
+     "Elektronik",
+     183
+    ]
+   ],
    "isoliert": {
     "bleibt": 3866,
     "faellt_raus": 778,
@@ -3512,7 +3894,7 @@
     "faellt_raus": 979,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 74,
      "neu_24_h": 42,
@@ -3531,9 +3913,20 @@
   },
   {
    "gruppe": "Tag such-smartband",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ such-smartband",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 743,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     569
+    ],
+    [
+     "Elektronik",
+     174
+    ]
+   ],
    "isoliert": {
     "bleibt": 3901,
     "faellt_raus": 743,
@@ -3545,7 +3938,7 @@
     "faellt_raus": 944,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 88,
      "neu_24_h": 55,
@@ -3564,9 +3957,28 @@
   },
   {
    "gruppe": "Kollektion bluetooth-geraete",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von bluetooth-geraete",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 758,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     333
+    ],
+    [
+     "Elektronik",
+     286
+    ],
+    [
+     "Gadget",
+     114
+    ],
+    [
+     "Gaming-Zubehör",
+     13
+    ]
+   ],
    "isoliert": {
     "bleibt": 3886,
     "faellt_raus": 758,
@@ -3578,7 +3990,7 @@
     "faellt_raus": 906,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 148,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 148,
     "tempo_bleibender": {
      "neu_7_tage": 89,
      "neu_24_h": 55,
@@ -3597,9 +4009,28 @@
   },
   {
    "gruppe": "Tag anschluss-bluetooth",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ anschluss-bluetooth",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 758,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     333
+    ],
+    [
+     "Elektronik",
+     286
+    ],
+    [
+     "Gadget",
+     114
+    ],
+    [
+     "Gaming-Zubehör",
+     13
+    ]
+   ],
    "isoliert": {
     "bleibt": 3886,
     "faellt_raus": 758,
@@ -3611,7 +4042,7 @@
     "faellt_raus": 906,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 148,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 148,
     "tempo_bleibender": {
      "neu_7_tage": 89,
      "neu_24_h": 55,
@@ -3629,10 +4060,82 @@
    "neu_7_tage_in_gruppe": 5
   },
   {
-   "gruppe": "Kollektion elektronik-kleinteile",
-   "wie": "UND-Satz + NICHT-Bedingungen von elektronik-kleinteile",
+   "gruppe": "Familie «Handy & Laden»",
+   "art": "familie",
+   "wie": "UND-Satz + 9 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 711,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     655
+    ],
+    [
+     "Gadget",
+     47
+    ],
+    [
+     "Beleuchtung",
+     6
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     2
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 3933,
+    "faellt_raus": 711,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 3757,
+    "faellt_raus": 887,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 176,
+    "tempo_bleibender": {
+     "neu_7_tage": 90,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 12.9,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 1243,
+     "tage_bei_7d_schnitt": 96.4,
+     "tage_bei_24h": 22.6,
+     "tage_bei_heutigem_tempo": 4.3
+    }
+   },
+   "neu_7_tage_in_gruppe": 4,
+   "kollektionen": 9
+  },
+  {
+   "gruppe": "Familie «Elektronik-Kleinteile»",
+   "art": "familie",
+   "wie": "UND-Satz + 1 NICHT-Bedingungen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 663,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     595
+    ],
+    [
+     "Gadget",
+     38
+    ],
+    [
+     "Gaming-Zubehör",
+     23
+    ],
+    [
+     "Beleuchtung",
+     4
+    ]
+   ],
    "isoliert": {
     "bleibt": 3981,
     "faellt_raus": 663,
@@ -3644,7 +4147,60 @@
     "faellt_raus": 821,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 158,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 158,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 1177,
+     "tage_bei_7d_schnitt": 87.8,
+     "tage_bei_24h": 21.4,
+     "tage_bei_heutigem_tempo": 4.1
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 1
+  },
+  {
+   "gruppe": "Kollektion elektronik-kleinteile",
+   "art": "kollektion",
+   "wie": "UND-Satz + NICHT-Bedingungen von elektronik-kleinteile",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 663,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     595
+    ],
+    [
+     "Gadget",
+     38
+    ],
+    [
+     "Gaming-Zubehör",
+     23
+    ],
+    [
+     "Beleuchtung",
+     4
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 3981,
+    "faellt_raus": 663,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 3823,
+    "faellt_raus": 821,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 158,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3662,44 +4218,21 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «Handy & Laden»",
-   "wie": "UND-Satz + 8 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 593,
-   "isoliert": {
-    "bleibt": 4051,
-    "faellt_raus": 593,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 3874,
-    "faellt_raus": 770,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 177,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 1126,
-     "tage_bei_7d_schnitt": 84.0,
-     "tage_bei_24h": 20.5,
-     "tage_bei_heutigem_tempo": 3.9
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 8
-  },
-  {
    "gruppe": "Kollektion smartwatches",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von smartwatches",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 533,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     529
+    ],
+    [
+     "Elektronik",
+     4
+    ]
+   ],
    "isoliert": {
     "bleibt": 4111,
     "faellt_raus": 533,
@@ -3711,7 +4244,7 @@
     "faellt_raus": 734,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3730,9 +4263,28 @@
   },
   {
    "gruppe": "Kollektion handy-zubehoer",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von handy-zubehoer",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 545,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     502
+    ],
+    [
+     "Gadget",
+     35
+    ],
+    [
+     "Beleuchtung",
+     6
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     2
+    ]
+   ],
    "isoliert": {
     "bleibt": 4099,
     "faellt_raus": 545,
@@ -3744,7 +4296,7 @@
     "faellt_raus": 726,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 181,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 181,
     "tempo_bleibender": {
      "neu_7_tage": 90,
      "neu_24_h": 55,
@@ -3763,21 +4315,40 @@
   },
   {
    "gruppe": "Familie «Kopfhörer & Audio»",
-   "wie": "UND-Satz + 7 NICHT-Bedingungen",
+   "art": "familie",
+   "wie": "UND-Satz + 8 NICHT-Bedingungen",
    "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 409,
+   "mitglieder_in_gruppe": 418,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     335
+    ],
+    [
+     "Gadget",
+     75
+    ],
+    [
+     "Beleuchtung",
+     5
+    ],
+    [
+     "Sport & Outdoor",
+     2
+    ]
+   ],
    "isoliert": {
-    "bleibt": 4235,
-    "faellt_raus": 409,
+    "bleibt": 4226,
+    "faellt_raus": 418,
     "waisen_teilbaum": 0,
     "waisen_hauptmenue": 0
    },
    "und_umbau": {
-    "bleibt": 4064,
-    "faellt_raus": 580,
+    "bleibt": 4056,
+    "faellt_raus": 588,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 171,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 170,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3786,32 +4357,104 @@
      "pro_stunde_heute": 12.1
     },
     "projektion": {
-     "luft_bis_5000": 936,
-     "tage_bei_7d_schnitt": 69.9,
-     "tage_bei_24h": 17.0,
+     "luft_bis_5000": 944,
+     "tage_bei_7d_schnitt": 70.4,
+     "tage_bei_24h": 17.2,
+     "tage_bei_heutigem_tempo": 3.3
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 8
+  },
+  {
+   "gruppe": "Familie «Smart Home & smarte Gadgets»",
+   "art": "familie",
+   "wie": "UND-Satz + 10 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 362,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     265
+    ],
+    [
+     "Elektronik",
+     92
+    ],
+    [
+     "Spass-Elektronik",
+     2
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4282,
+    "faellt_raus": 362,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4081,
+    "faellt_raus": 563,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 919,
+     "tage_bei_7d_schnitt": 68.6,
+     "tage_bei_24h": 16.7,
      "tage_bei_heutigem_tempo": 3.2
     }
    },
    "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 7
+   "kollektionen": 10
   },
   {
    "gruppe": "Familie «PC & Computer»",
-   "wie": "UND-Satz + 12 NICHT-Bedingungen",
+   "art": "familie",
+   "wie": "UND-Satz + 13 NICHT-Bedingungen",
    "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 383,
+   "mitglieder_in_gruppe": 404,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     218
+    ],
+    [
+     "Gadget",
+     147
+    ],
+    [
+     "Gaming-Zubehör",
+     29
+    ],
+    [
+     "Büro & Home Office",
+     8
+    ]
+   ],
    "isoliert": {
-    "bleibt": 4261,
-    "faellt_raus": 383,
+    "bleibt": 4240,
+    "faellt_raus": 404,
     "waisen_teilbaum": 0,
     "waisen_hauptmenue": 0
    },
    "und_umbau": {
-    "bleibt": 4107,
-    "faellt_raus": 537,
+    "bleibt": 4086,
+    "faellt_raus": 558,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 154,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 154,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3820,54 +4463,39 @@
      "pro_stunde_heute": 12.1
     },
     "projektion": {
-     "luft_bis_5000": 893,
-     "tage_bei_7d_schnitt": 66.6,
-     "tage_bei_24h": 16.2,
+     "luft_bis_5000": 914,
+     "tage_bei_7d_schnitt": 68.2,
+     "tage_bei_24h": 16.6,
      "tage_bei_heutigem_tempo": 3.1
     }
    },
    "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 12
-  },
-  {
-   "gruppe": "Familie «Smart Home & smarte Gadgets»",
-   "wie": "UND-Satz + 9 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 295,
-   "isoliert": {
-    "bleibt": 4349,
-    "faellt_raus": 295,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 4148,
-    "faellt_raus": 496,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 852,
-     "tage_bei_7d_schnitt": 63.6,
-     "tage_bei_24h": 15.5,
-     "tage_bei_heutigem_tempo": 2.9
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 9
+   "kollektionen": 13
   },
   {
    "gruppe": "Tag auswahl-nachgeruestet",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ auswahl-nachgeruestet",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 300,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     168
+    ],
+    [
+     "Uhren",
+     82
+    ],
+    [
+     "Gadget",
+     40
+    ],
+    [
+     "Gaming-Zubehör",
+     4
+    ]
+   ],
    "isoliert": {
     "bleibt": 4344,
     "faellt_raus": 300,
@@ -3879,7 +4507,7 @@
     "faellt_raus": 491,
     "waisen_teilbaum": 90,
     "waisen_hauptmenue": 10,
-    "nebenwirkung_ohne_tag_elektronik": 191,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 191,
     "tempo_bleibender": {
      "neu_7_tage": 66,
      "neu_24_h": 36,
@@ -3898,9 +4526,28 @@
   },
   {
    "gruppe": "Kollektion pc-komponenten",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von pc-komponenten",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 327,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     184
+    ],
+    [
+     "Gadget",
+     106
+    ],
+    [
+     "Gaming-Zubehör",
+     29
+    ],
+    [
+     "Büro & Home Office",
+     7
+    ]
+   ],
    "isoliert": {
     "bleibt": 4317,
     "faellt_raus": 327,
@@ -3912,7 +4559,7 @@
     "faellt_raus": 483,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 156,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 156,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3930,10 +4577,70 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
+   "gruppe": "Familie «Kamera, Foto & Drohnen»",
+   "art": "familie",
+   "wie": "UND-Satz + 9 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 255,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     129
+    ],
+    [
+     "Gadget",
+     126
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4389,
+    "faellt_raus": 255,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4188,
+    "faellt_raus": 456,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 89,
+     "neu_24_h": 54,
+     "neu_heute_seit_00_utc": 50,
+     "pro_tag_7d": 12.7,
+     "pro_stunde_heute": 11.9
+    },
+    "projektion": {
+     "luft_bis_5000": 812,
+     "tage_bei_7d_schnitt": 63.9,
+     "tage_bei_24h": 15.0,
+     "tage_bei_heutigem_tempo": 2.8
+    }
+   },
+   "neu_7_tage_in_gruppe": 5,
+   "kollektionen": 6
+  },
+  {
    "gruppe": "Kollektion usb-c-anschluss",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von usb-c-anschluss",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 249,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     208
+    ],
+    [
+     "Gadget",
+     34
+    ],
+    [
+     "Gaming-Zubehör",
+     7
+    ]
+   ],
    "isoliert": {
     "bleibt": 4395,
     "faellt_raus": 249,
@@ -3945,7 +4652,7 @@
     "faellt_raus": 441,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 192,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 192,
     "tempo_bleibender": {
      "neu_7_tage": 92,
      "neu_24_h": 55,
@@ -3964,9 +4671,24 @@
   },
   {
    "gruppe": "Tag sort-uhrenarmbaender",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ sort-uhrenarmbaender",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 220,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     215
+    ],
+    [
+     "Elektronik",
+     4
+    ],
+    [
+     "Gadget",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4424,
     "faellt_raus": 220,
@@ -3978,7 +4700,7 @@
     "faellt_raus": 421,
     "waisen_teilbaum": 5,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -3997,9 +4719,20 @@
   },
   {
    "gruppe": "Kollektion drohnen-kameras",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von drohnen-kameras",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 212,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     108
+    ],
+    [
+     "Gadget",
+     104
+    ]
+   ],
    "isoliert": {
     "bleibt": 4432,
     "faellt_raus": 212,
@@ -4011,7 +4744,7 @@
     "faellt_raus": 413,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 89,
      "neu_24_h": 54,
@@ -4030,9 +4763,20 @@
   },
   {
    "gruppe": "Kollektion fitness-tracker-smartbands",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von fitness-tracker-smartbands",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 207,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     205
+    ],
+    [
+     "Uhren",
+     2
+    ]
+   ],
    "isoliert": {
     "bleibt": 4437,
     "faellt_raus": 207,
@@ -4044,7 +4788,7 @@
     "faellt_raus": 408,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4063,9 +4807,24 @@
   },
   {
    "gruppe": "Tag uhr",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ uhr",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 205,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     174
+    ],
+    [
+     "Gadget",
+     22
+    ],
+    [
+     "Elektronik",
+     9
+    ]
+   ],
    "isoliert": {
     "bleibt": 4439,
     "faellt_raus": 205,
@@ -4077,7 +4836,7 @@
     "faellt_raus": 406,
     "waisen_teilbaum": 142,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 92,
      "neu_24_h": 55,
@@ -4096,9 +4855,20 @@
   },
   {
    "gruppe": "Kollektion uhrenarmbaender-smartwatch",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von uhrenarmbaender-smartwatch",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 200,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     199
+    ],
+    [
+     "Gadget",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4444,
     "faellt_raus": 200,
@@ -4110,7 +4880,7 @@
     "faellt_raus": 401,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4128,10 +4898,17 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Typ Uhren ausserhalb des Smartwatch-Teilbaums (188)",
-   "wie": "Marker-Tag nötig (Typ ≠ Uhren trifft auch die 780 Smartwatch-Uhren)",
+   "gruppe": "Typ Uhren ausserhalb des Smartwatch-Teilbaums (klassisch + Zubehör + Smart-ähnlich)",
+   "art": "uhren",
+   "wie": "Marker-Tag nötig",
    "ausdrueckbar": false,
    "mitglieder_in_gruppe": 188,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     188
+    ]
+   ],
    "isoliert": {
     "bleibt": 4456,
     "faellt_raus": 188,
@@ -4143,7 +4920,7 @@
     "faellt_raus": 389,
     "waisen_teilbaum": 186,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 83,
      "neu_24_h": 46,
@@ -4162,9 +4939,28 @@
   },
   {
    "gruppe": "Kollektion kopfhoerer-audio",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von kopfhoerer-audio",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 209,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     166
+    ],
+    [
+     "Gadget",
+     41
+    ],
+    [
+     "Sport & Outdoor",
+     1
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4435,
     "faellt_raus": 209,
@@ -4176,7 +4972,7 @@
     "faellt_raus": 386,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 177,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 177,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4195,9 +4991,28 @@
   },
   {
    "gruppe": "Tag sort-kinder-baby",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ sort-kinder-baby",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 174,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     112
+    ],
+    [
+     "Uhren",
+     38
+    ],
+    [
+     "Elektronik",
+     23
+    ],
+    [
+     "Spass-Elektronik",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4470,
     "faellt_raus": 174,
@@ -4209,7 +5024,7 @@
     "faellt_raus": 374,
     "waisen_teilbaum": 59,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 200,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 200,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4228,9 +5043,28 @@
   },
   {
    "gruppe": "Kollektion wlan-geraete",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von wlan-geraete",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 172,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     100
+    ],
+    [
+     "Elektronik",
+     64
+    ],
+    [
+     "Uhren",
+     6
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4472,
     "faellt_raus": 172,
@@ -4242,7 +5076,7 @@
     "faellt_raus": 371,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 199,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 199,
     "tempo_bleibender": {
      "neu_7_tage": 93,
      "neu_24_h": 55,
@@ -4260,10 +5094,65 @@
    "neu_7_tage_in_gruppe": 1
   },
   {
+   "gruppe": "klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal, kein Zubehör)",
+   "art": "uhren",
+   "wie": "Marker-Tag nötig (Typ ≠ Uhren träfe auch die Smartwatches)",
+   "ausdrueckbar": false,
+   "mitglieder_in_gruppe": 167,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     167
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4477,
+    "faellt_raus": 167,
+    "waisen_teilbaum": 167,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4276,
+    "faellt_raus": 368,
+    "waisen_teilbaum": 168,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 84,
+     "neu_24_h": 47,
+     "neu_heute_seit_00_utc": 43,
+     "pro_tag_7d": 12.0,
+     "pro_stunde_heute": 10.2
+    },
+    "projektion": {
+     "luft_bis_5000": 724,
+     "tage_bei_7d_schnitt": 60.3,
+     "tage_bei_24h": 15.4,
+     "tage_bei_heutigem_tempo": 3.0
+    }
+   },
+   "neu_7_tage_in_gruppe": 10
+  },
+  {
    "gruppe": "Kollektion kabellos-laden",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von kabellos-laden",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 176,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     165
+    ],
+    [
+     "Gadget",
+     9
+    ],
+    [
+     "Beleuchtung",
+     2
+    ]
+   ],
    "isoliert": {
     "bleibt": 4468,
     "faellt_raus": 176,
@@ -4275,7 +5164,7 @@
     "faellt_raus": 366,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 190,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 190,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4293,43 +5182,25 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal)",
-   "wie": "nur per Tag/Typ-Umbau: Typ ≠ Uhren trifft auch die Smartwatches; Marker-Tag nötig",
-   "ausdrueckbar": false,
-   "mitglieder_in_gruppe": 159,
-   "isoliert": {
-    "bleibt": 4485,
-    "faellt_raus": 159,
-    "waisen_teilbaum": 159,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 4284,
-    "faellt_raus": 360,
-    "waisen_teilbaum": 160,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
-    "tempo_bleibender": {
-     "neu_7_tage": 84,
-     "neu_24_h": 47,
-     "neu_heute_seit_00_utc": 43,
-     "pro_tag_7d": 12.0,
-     "pro_stunde_heute": 10.2
-    },
-    "projektion": {
-     "luft_bis_5000": 716,
-     "tage_bei_7d_schnitt": 59.7,
-     "tage_bei_24h": 15.2,
-     "tage_bei_heutigem_tempo": 2.9
-    }
-   },
-   "neu_7_tage_in_gruppe": 10
-  },
-  {
    "gruppe": "Kollektion powerbanks",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von powerbanks",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 151,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     146
+    ],
+    [
+     "Gadget",
+     4
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4493,
     "faellt_raus": 151,
@@ -4341,7 +5212,7 @@
     "faellt_raus": 349,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 198,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 198,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4359,22 +5230,86 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «Kamera, Foto & Drohnen»",
-   "wie": "UND-Satz + 5 NICHT-Bedingungen",
+   "gruppe": "Familie «TV, Beamer & Streaming»",
+   "art": "familie",
+   "wie": "UND-Satz + 8 NICHT-Bedingungen",
    "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 142,
+   "mitglieder_in_gruppe": 143,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     91
+    ],
+    [
+     "Gadget",
+     50
+    ],
+    [
+     "Beleuchtung",
+     1
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
    "isoliert": {
-    "bleibt": 4502,
-    "faellt_raus": 142,
+    "bleibt": 4501,
+    "faellt_raus": 143,
     "waisen_teilbaum": 0,
     "waisen_hauptmenue": 0
    },
    "und_umbau": {
-    "bleibt": 4301,
-    "faellt_raus": 343,
+    "bleibt": 4302,
+    "faellt_raus": 342,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 199,
+    "tempo_bleibender": {
+     "neu_7_tage": 88,
+     "neu_24_h": 50,
+     "neu_heute_seit_00_utc": 46,
+     "pro_tag_7d": 12.6,
+     "pro_stunde_heute": 10.9
+    },
+    "projektion": {
+     "luft_bis_5000": 698,
+     "tage_bei_7d_schnitt": 55.4,
+     "tage_bei_24h": 14.0,
+     "tage_bei_heutigem_tempo": 2.7
+    }
+   },
+   "neu_7_tage_in_gruppe": 6,
+   "kollektionen": 4
+  },
+  {
+   "gruppe": "Familie «Sicherheit & Überwachung»",
+   "art": "familie",
+   "wie": "UND-Satz + 6 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 140,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     96
+    ],
+    [
+     "Elektronik",
+     44
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4504,
+    "faellt_raus": 140,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4303,
+    "faellt_raus": 341,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4383,20 +5318,31 @@
      "pro_stunde_heute": 12.1
     },
     "projektion": {
-     "luft_bis_5000": 699,
-     "tage_bei_7d_schnitt": 52.2,
+     "luft_bis_5000": 697,
+     "tage_bei_7d_schnitt": 52.0,
      "tage_bei_24h": 12.7,
      "tage_bei_heutigem_tempo": 2.4
     }
    },
    "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 5
+   "kollektionen": 6
   },
   {
    "gruppe": "Kollektion mikrofone-zubehoer",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von mikrofone-zubehoer",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 132,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     121
+    ],
+    [
+     "Gadget",
+     11
+    ]
+   ],
    "isoliert": {
     "bleibt": 4512,
     "faellt_raus": 132,
@@ -4408,7 +5354,7 @@
     "faellt_raus": 333,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4426,44 +5372,29 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «TV, Beamer & Streaming»",
-   "wie": "UND-Satz + 3 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 133,
-   "isoliert": {
-    "bleibt": 4511,
-    "faellt_raus": 133,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 4312,
-    "faellt_raus": 332,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 199,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 688,
-     "tage_bei_7d_schnitt": 51.3,
-     "tage_bei_24h": 12.5,
-     "tage_bei_heutigem_tempo": 2.4
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 3
-  },
-  {
    "gruppe": "Tag geschenkidee",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ geschenkidee",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 127,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     54
+    ],
+    [
+     "Gadget",
+     47
+    ],
+    [
+     "Elektronik",
+     23
+    ],
+    [
+     "Schmuck",
+     2
+    ]
+   ],
    "isoliert": {
     "bleibt": 4517,
     "faellt_raus": 127,
@@ -4475,7 +5406,7 @@
     "faellt_raus": 326,
     "waisen_teilbaum": 36,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 199,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 199,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4494,9 +5425,24 @@
   },
   {
    "gruppe": "Kollektion ladegeraete-netzteile",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von ladegeraete-netzteile",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 107,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     102
+    ],
+    [
+     "Gadget",
+     4
+    ],
+    [
+     "Haustierbedarf",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4537,
     "faellt_raus": 107,
@@ -4508,7 +5454,7 @@
     "faellt_raus": 303,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 196,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 196,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4526,10 +5472,70 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
+   "gruppe": "Familie «Strom, Batterien & Solar»",
+   "art": "familie",
+   "wie": "UND-Satz + 4 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 96,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     73
+    ],
+    [
+     "Gadget",
+     21
+    ],
+    [
+     "Spass-Elektronik",
+     1
+    ],
+    [
+     "Uhren",
+     1
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4548,
+    "faellt_raus": 96,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4347,
+    "faellt_raus": 297,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 653,
+     "tage_bei_7d_schnitt": 48.7,
+     "tage_bei_24h": 11.9,
+     "tage_bei_heutigem_tempo": 2.2
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 4
+  },
+  {
    "gruppe": "Tag uhren",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ uhren",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 95,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     95
+    ]
+   ],
    "isoliert": {
     "bleibt": 4549,
     "faellt_raus": 95,
@@ -4541,7 +5547,7 @@
     "faellt_raus": 296,
     "waisen_teilbaum": 17,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4560,9 +5566,20 @@
   },
   {
    "gruppe": "Tag sort-spielfahrzeuge",
+   "art": "tag",
    "wie": "UND-Satz + Tag ≠ sort-spielfahrzeuge",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 94,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     86
+    ],
+    [
+     "Elektronik",
+     8
+    ]
+   ],
    "isoliert": {
     "bleibt": 4550,
     "faellt_raus": 94,
@@ -4574,7 +5591,7 @@
     "faellt_raus": 295,
     "waisen_teilbaum": 27,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4593,12 +5610,31 @@
   },
   {
    "gruppe": "Familie «Gaming & VR»",
-   "wie": "UND-Satz + 5 NICHT-Bedingungen",
+   "art": "familie",
+   "wie": "UND-Satz + 6 NICHT-Bedingungen",
    "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 191,
+   "mitglieder_in_gruppe": 209,
+   "typ_in_gruppe": [
+    [
+     "Gaming-Zubehör",
+     112
+    ],
+    [
+     "Elektronik",
+     65
+    ],
+    [
+     "Gadget",
+     24
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     5
+    ]
+   ],
    "isoliert": {
-    "bleibt": 4453,
-    "faellt_raus": 191,
+    "bleibt": 4435,
+    "faellt_raus": 209,
     "waisen_teilbaum": 0,
     "waisen_hauptmenue": 0
    },
@@ -4607,7 +5643,7 @@
     "faellt_raus": 291,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 100,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 82,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4623,13 +5659,32 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 5
+   "kollektionen": 6
   },
   {
    "gruppe": "Kollektion kopfhoerer-ohrhoerer",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von kopfhoerer-ohrhoerer",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 111,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     97
+    ],
+    [
+     "Gadget",
+     12
+    ],
+    [
+     "Sport & Outdoor",
+     1
+    ],
+    [
+     "Beleuchtung",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4533,
     "faellt_raus": 111,
@@ -4641,7 +5696,7 @@
     "faellt_raus": 290,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 179,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 179,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4660,9 +5715,28 @@
   },
   {
    "gruppe": "Kollektion bluetooth-lautsprecher-boxen",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von bluetooth-lautsprecher-boxen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 93,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     64
+    ],
+    [
+     "Gadget",
+     24
+    ],
+    [
+     "Beleuchtung",
+     4
+    ],
+    [
+     "Sport & Outdoor",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4551,
     "faellt_raus": 93,
@@ -4674,7 +5748,7 @@
     "faellt_raus": 286,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 193,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 193,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4693,9 +5767,24 @@
   },
   {
    "gruppe": "Kollektion beamer-heimkino",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von beamer-heimkino",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 83,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     80
+    ],
+    [
+     "Gadget",
+     2
+    ],
+    [
+     "Beleuchtung",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4561,
     "faellt_raus": 83,
@@ -4707,7 +5796,7 @@
     "faellt_raus": 283,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 200,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 200,
     "tempo_bleibender": {
      "neu_7_tage": 88,
      "neu_24_h": 50,
@@ -4725,10 +5814,29 @@
    "neu_7_tage_in_gruppe": 6
   },
   {
-   "gruppe": "Kollektion ersatzteile-zubehoer",
-   "wie": "UND-Satz + NICHT-Bedingungen von ersatzteile-zubehoer",
+   "gruppe": "Familie «Ersatzteile & Zubehör»",
+   "art": "familie",
+   "wie": "UND-Satz + 12 NICHT-Bedingungen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 80,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     49
+    ],
+    [
+     "Elektronik",
+     27
+    ],
+    [
+     "Beleuchtung",
+     3
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4564,
     "faellt_raus": 80,
@@ -4740,7 +5848,60 @@
     "faellt_raus": 276,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 196,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 196,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 632,
+     "tage_bei_7d_schnitt": 47.2,
+     "tage_bei_24h": 11.5,
+     "tage_bei_heutigem_tempo": 2.2
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 1
+  },
+  {
+   "gruppe": "Kollektion ersatzteile-zubehoer",
+   "art": "kollektion",
+   "wie": "UND-Satz + NICHT-Bedingungen von ersatzteile-zubehoer",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 80,
+   "typ_in_gruppe": [
+    [
+     "Uhren",
+     49
+    ],
+    [
+     "Elektronik",
+     27
+    ],
+    [
+     "Beleuchtung",
+     3
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4564,
+    "faellt_raus": 80,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4368,
+    "faellt_raus": 276,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 196,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4759,9 +5920,20 @@
   },
   {
    "gruppe": "Kollektion auto-ladegeraete",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von auto-ladegeraete",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 74,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     72
+    ],
+    [
+     "Gadget",
+     2
+    ]
+   ],
    "isoliert": {
     "bleibt": 4570,
     "faellt_raus": 74,
@@ -4773,7 +5945,7 @@
     "faellt_raus": 275,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4792,9 +5964,24 @@
   },
   {
    "gruppe": "Kollektion beamer-heimprojektoren",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von beamer-heimprojektoren",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 73,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     70
+    ],
+    [
+     "Gadget",
+     2
+    ],
+    [
+     "Beleuchtung",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4571,
     "faellt_raus": 73,
@@ -4806,7 +5993,7 @@
     "faellt_raus": 273,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 200,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 200,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4824,44 +6011,21 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «Sicherheit & Überwachung»",
-   "wie": "UND-Satz + 5 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 71,
-   "isoliert": {
-    "bleibt": 4573,
-    "faellt_raus": 71,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 4372,
-    "faellt_raus": 272,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 628,
-     "tage_bei_7d_schnitt": 46.9,
-     "tage_bei_24h": 11.4,
-     "tage_bei_heutigem_tempo": 2.2
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 5
-  },
-  {
    "gruppe": "Kollektion ueberwachungskameras",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von ueberwachungskameras",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 69,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     39
+    ],
+    [
+     "Elektronik",
+     30
+    ]
+   ],
    "isoliert": {
     "bleibt": 4575,
     "faellt_raus": 69,
@@ -4873,7 +6037,7 @@
     "faellt_raus": 270,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4892,9 +6056,20 @@
   },
   {
    "gruppe": "Kollektion smart-home-gadgets",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von smart-home-gadgets",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 67,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     42
+    ],
+    [
+     "Elektronik",
+     25
+    ]
+   ],
    "isoliert": {
     "bleibt": 4577,
     "faellt_raus": 67,
@@ -4906,7 +6081,7 @@
     "faellt_raus": 268,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4925,9 +6100,28 @@
   },
   {
    "gruppe": "Kollektion pc-homeoffice",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von pc-homeoffice",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 90,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     36
+    ],
+    [
+     "Gadget",
+     33
+    ],
+    [
+     "Gaming-Zubehör",
+     15
+    ],
+    [
+     "Büro & Home Office",
+     6
+    ]
+   ],
    "isoliert": {
     "bleibt": 4554,
     "faellt_raus": 90,
@@ -4939,7 +6133,7 @@
     "faellt_raus": 265,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 175,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 175,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4958,9 +6152,28 @@
   },
   {
    "gruppe": "Kollektion solar-energie",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von solar-energie",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 64,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     42
+    ],
+    [
+     "Gadget",
+     20
+    ],
+    [
+     "Spass-Elektronik",
+     1
+    ],
+    [
+     "Uhren",
+     1
+    ]
+   ],
    "isoliert": {
     "bleibt": 4580,
     "faellt_raus": 64,
@@ -4972,7 +6185,7 @@
     "faellt_raus": 265,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -4991,9 +6204,28 @@
   },
   {
    "gruppe": "Kollektion konsolen-zubehoer-ladestationen",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von konsolen-zubehoer-ladestationen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 161,
+   "typ_in_gruppe": [
+    [
+     "Gaming-Zubehör",
+     94
+    ],
+    [
+     "Elektronik",
+     50
+    ],
+    [
+     "Gadget",
+     9
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     5
+    ]
+   ],
    "isoliert": {
     "bleibt": 4483,
     "faellt_raus": 161,
@@ -5005,7 +6237,7 @@
     "faellt_raus": 261,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 100,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 100,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5023,22 +6255,37 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «Strom, Batterien & Solar»",
-   "wie": "UND-Satz + 3 NICHT-Bedingungen",
+   "gruppe": "Familie «Büro & Drucker»",
+   "art": "familie",
+   "wie": "UND-Satz + 10 NICHT-Bedingungen",
    "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 48,
+   "mitglieder_in_gruppe": 58,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     33
+    ],
+    [
+     "Elektronik",
+     24
+    ],
+    [
+     "Büro & Home Office",
+     1
+    ]
+   ],
    "isoliert": {
-    "bleibt": 4596,
-    "faellt_raus": 48,
+    "bleibt": 4586,
+    "faellt_raus": 58,
     "waisen_teilbaum": 0,
     "waisen_hauptmenue": 0
    },
    "und_umbau": {
-    "bleibt": 4395,
-    "faellt_raus": 249,
+    "bleibt": 4386,
+    "faellt_raus": 258,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 200,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5047,20 +6294,92 @@
      "pro_stunde_heute": 12.1
     },
     "projektion": {
-     "luft_bis_5000": 605,
-     "tage_bei_7d_schnitt": 45.1,
+     "luft_bis_5000": 614,
+     "tage_bei_7d_schnitt": 45.8,
+     "tage_bei_24h": 11.2,
+     "tage_bei_heutigem_tempo": 2.1
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 10
+  },
+  {
+   "gruppe": "Familie «Kabel & Adapter»",
+   "art": "familie",
+   "wie": "UND-Satz + 1 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 55,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     44
+    ],
+    [
+     "Gadget",
+     6
+    ],
+    [
+     "Beleuchtung",
+     3
+    ],
+    [
+     "Aufbewahrung & Organizer",
+     1
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4589,
+    "faellt_raus": 55,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4394,
+    "faellt_raus": 250,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 195,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 606,
+     "tage_bei_7d_schnitt": 45.2,
      "tage_bei_24h": 11.0,
      "tage_bei_heutigem_tempo": 2.1
     }
    },
    "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 3
+   "kollektionen": 1
   },
   {
    "gruppe": "Kollektion tastaturen",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von tastaturen",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 61,
+   "typ_in_gruppe": [
+    [
+     "Elektronik",
+     20
+    ],
+    [
+     "Gadget",
+     18
+    ],
+    [
+     "Gaming-Zubehör",
+     16
+    ],
+    [
+     "Büro & Home Office",
+     6
+    ]
+   ],
    "isoliert": {
     "bleibt": 4583,
     "faellt_raus": 61,
@@ -5072,7 +6391,7 @@
     "faellt_raus": 233,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 172,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 172,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5090,44 +6409,17 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
-   "gruppe": "Familie «Büro & Drucker»",
-   "wie": "UND-Satz + 9 NICHT-Bedingungen",
-   "ausdrueckbar": true,
-   "mitglieder_in_gruppe": 30,
-   "isoliert": {
-    "bleibt": 4614,
-    "faellt_raus": 30,
-    "waisen_teilbaum": 0,
-    "waisen_hauptmenue": 0
-   },
-   "und_umbau": {
-    "bleibt": 4413,
-    "faellt_raus": 231,
-    "waisen_teilbaum": 1,
-    "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
-    "tempo_bleibender": {
-     "neu_7_tage": 94,
-     "neu_24_h": 55,
-     "neu_heute_seit_00_utc": 51,
-     "pro_tag_7d": 13.4,
-     "pro_stunde_heute": 12.1
-    },
-    "projektion": {
-     "luft_bis_5000": 587,
-     "tage_bei_7d_schnitt": 43.8,
-     "tage_bei_24h": 10.7,
-     "tage_bei_heutigem_tempo": 2.0
-    }
-   },
-   "neu_7_tage_in_gruppe": 0,
-   "kollektionen": 9
-  },
-  {
    "gruppe": "Produkttyp Spass-Elektronik",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Spass-Elektronik",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 11,
+   "typ_in_gruppe": [
+    [
+     "Spass-Elektronik",
+     11
+    ]
+   ],
    "isoliert": {
     "bleibt": 4633,
     "faellt_raus": 11,
@@ -5139,7 +6431,7 @@
     "faellt_raus": 211,
     "waisen_teilbaum": 7,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 200,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 200,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5158,9 +6450,16 @@
   },
   {
    "gruppe": "Produkttyp Schmuck",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Schmuck",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 6,
+   "typ_in_gruppe": [
+    [
+     "Schmuck",
+     6
+    ]
+   ],
    "isoliert": {
     "bleibt": 4638,
     "faellt_raus": 6,
@@ -5172,7 +6471,7 @@
     "faellt_raus": 207,
     "waisen_teilbaum": 7,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5191,9 +6490,16 @@
   },
   {
    "gruppe": "Produkttyp Raucherzubehör",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Raucherzubehör",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 5,
+   "typ_in_gruppe": [
+    [
+     "Raucherzubehör",
+     5
+    ]
+   ],
    "isoliert": {
     "bleibt": 4639,
     "faellt_raus": 5,
@@ -5205,7 +6511,7 @@
     "faellt_raus": 206,
     "waisen_teilbaum": 5,
     "waisen_hauptmenue": 2,
-    "nebenwirkung_ohne_tag_elektronik": 201,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5224,9 +6530,16 @@
   },
   {
    "gruppe": "Produkttyp Gaming-Zubehör",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Gaming-Zubehör",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 118,
+   "typ_in_gruppe": [
+    [
+     "Gaming-Zubehör",
+     118
+    ]
+   ],
    "isoliert": {
     "bleibt": 4526,
     "faellt_raus": 118,
@@ -5238,7 +6551,7 @@
     "faellt_raus": 202,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 84,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 84,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5256,10 +6569,58 @@
    "neu_7_tage_in_gruppe": 0
   },
   {
+   "gruppe": "Familie «3D-Drucker & Zubehör»",
+   "art": "familie",
+   "wie": "UND-Satz + 1 NICHT-Bedingungen",
+   "ausdrueckbar": true,
+   "mitglieder_in_gruppe": 1,
+   "typ_in_gruppe": [
+    [
+     "Gadget",
+     1
+    ]
+   ],
+   "isoliert": {
+    "bleibt": 4643,
+    "faellt_raus": 1,
+    "waisen_teilbaum": 0,
+    "waisen_hauptmenue": 0
+   },
+   "und_umbau": {
+    "bleibt": 4442,
+    "faellt_raus": 202,
+    "waisen_teilbaum": 1,
+    "waisen_hauptmenue": 0,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 201,
+    "tempo_bleibender": {
+     "neu_7_tage": 94,
+     "neu_24_h": 55,
+     "neu_heute_seit_00_utc": 51,
+     "pro_tag_7d": 13.4,
+     "pro_stunde_heute": 12.1
+    },
+    "projektion": {
+     "luft_bis_5000": 558,
+     "tage_bei_7d_schnitt": 41.6,
+     "tage_bei_24h": 10.1,
+     "tage_bei_heutigem_tempo": 1.9
+    }
+   },
+   "neu_7_tage_in_gruppe": 0,
+   "kollektionen": 1
+  },
+  {
    "gruppe": "Kollektion gaming",
+   "art": "kollektion",
    "wie": "UND-Satz + NICHT-Bedingungen von gaming",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 112,
+   "typ_in_gruppe": [
+    [
+     "Gaming-Zubehör",
+     112
+    ]
+   ],
    "isoliert": {
     "bleibt": 4532,
     "faellt_raus": 112,
@@ -5271,7 +6632,7 @@
     "faellt_raus": 202,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 90,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 90,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5290,9 +6651,16 @@
   },
   {
    "gruppe": "Produkttyp Beleuchtung",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Beleuchtung",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 11,
+   "typ_in_gruppe": [
+    [
+     "Beleuchtung",
+     11
+    ]
+   ],
    "isoliert": {
     "bleibt": 4633,
     "faellt_raus": 11,
@@ -5304,7 +6672,7 @@
     "faellt_raus": 201,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 190,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 190,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5323,9 +6691,16 @@
   },
   {
    "gruppe": "Produkttyp Aufbewahrung & Organizer",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Aufbewahrung & Organizer",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 9,
+   "typ_in_gruppe": [
+    [
+     "Aufbewahrung & Organizer",
+     9
+    ]
+   ],
    "isoliert": {
     "bleibt": 4635,
     "faellt_raus": 9,
@@ -5337,7 +6712,7 @@
     "faellt_raus": 201,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 192,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 192,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5356,9 +6731,16 @@
   },
   {
    "gruppe": "Produkttyp Büro & Home Office",
+   "art": "typ",
    "wie": "UND-Satz + Typ ≠ Büro & Home Office",
    "ausdrueckbar": true,
    "mitglieder_in_gruppe": 8,
+   "typ_in_gruppe": [
+    [
+     "Büro & Home Office",
+     8
+    ]
+   ],
    "isoliert": {
     "bleibt": 4636,
     "faellt_raus": 8,
@@ -5370,7 +6752,7 @@
     "faellt_raus": 201,
     "waisen_teilbaum": 1,
     "waisen_hauptmenue": 0,
-    "nebenwirkung_ohne_tag_elektronik": 193,
+    "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": 193,
     "tempo_bleibender": {
      "neu_7_tage": 94,
      "neu_24_h": 55,
@@ -5395,16 +6777,38 @@
   "waisen_teilbaum": 1,
   "waisen_hauptmenue": 0,
   "mitglieder_ohne_tag_elektronik": 201,
-  "waisen_teilbaum_dieser_201": 1,
+  "waisen_teilbaum_dieser": 1,
   "waisen_titel": [
    "Smarter Rolladenmotor mit Zigbee"
+  ],
+  "typ_dieser_mitglieder": [
+   [
+    "Gaming-Zubehör",
+    117
+   ],
+   [
+    "Elektronik",
+    40
+   ],
+   [
+    "Beleuchtung",
+    11
+   ],
+   [
+    "Gadget",
+    9
+   ],
+   [
+    "Aufbewahrung & Organizer",
+    9
+   ]
   ]
  },
  "greedy_waisenfrei": {
   "4000": {
    "schritte": [
     [
-     "elektronik-nach-anschluss",
+     "Kollektion elektronik-nach-anschluss",
      1135
     ]
    ],
@@ -5418,12 +6822,18 @@
     "neu_heute_seit_00_utc": 51,
     "pro_tag_7d": 12.3,
     "pro_stunde_heute": 12.1
+   },
+   "projektion": {
+    "luft_bis_5000": 1692,
+    "tage_bei_7d_schnitt": 137.6,
+    "tage_bei_24h": 30.8,
+    "tage_bei_heutigem_tempo": 5.8
    }
   },
   "3500": {
    "schritte": [
     [
-     "elektronik-nach-anschluss",
+     "Kollektion elektronik-nach-anschluss",
      1135
     ]
    ],
@@ -5437,58 +6847,52 @@
     "neu_heute_seit_00_utc": 51,
     "pro_tag_7d": 12.3,
     "pro_stunde_heute": 12.1
+   },
+   "projektion": {
+    "luft_bis_5000": 1692,
+    "tage_bei_7d_schnitt": 137.6,
+    "tage_bei_24h": 30.8,
+    "tage_bei_heutigem_tempo": 5.8
    }
   },
   "3000": {
    "schritte": [
     [
-     "elektronik-nach-anschluss",
+     "Kollektion elektronik-nach-anschluss",
      1135
     ],
     [
-     "Familie Smartwatches & Wearables",
-     596
+     "Familie «Smartwatches & Wearables»",
+     629
     ]
    ],
-   "bleibt": 2712,
-   "faellt_raus": 1932,
+   "bleibt": 2679,
+   "faellt_raus": 1965,
    "waisen_teilbaum": 1,
    "waisen_hauptmenue": 0,
    "tempo_bleibender": {
-    "neu_7_tage": 86,
-    "neu_24_h": 55,
-    "neu_heute_seit_00_utc": 51,
-    "pro_tag_7d": 12.3,
-    "pro_stunde_heute": 12.1
+    "neu_7_tage": 68,
+    "neu_24_h": 42,
+    "neu_heute_seit_00_utc": 38,
+    "pro_tag_7d": 9.7,
+    "pro_stunde_heute": 9.0
+   },
+   "projektion": {
+    "luft_bis_5000": 2321,
+    "tage_bei_7d_schnitt": 239.3,
+    "tage_bei_24h": 55.3,
+    "tage_bei_heutigem_tempo": 10.7
    }
   }
  },
- "top_kandidaten_nach_wirkung_ohne_waisen": [
-  "Kollektion elektronik-nach-anschluss: −1'336 → bleibt 3'308; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von elektronik-nach-anschluss)",
-  "Familie «Nach Anschluss»: −1'335 → bleibt 3'309; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + 5 NICHT-Bedingungen)",
-  "Familie Smartwatches & Wearables (6 Kollektionen): −1'220 → bleibt 3'424; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + 11 NICHT-Bedingungen (Titel/Tags der 6 Kollektionen))",
-  "Familie «Smartwatches & Wearables»: −1'176 → bleibt 3'468; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + 5 NICHT-Bedingungen)",
-  "Kollektion smartwatches-wearables: −979 → bleibt 3'665; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von smartwatches-wearables)",
-  "Tag such-smartband: −944 → bleibt 3'700; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + Tag ≠ such-smartband)",
-  "Kollektion bluetooth-geraete: −906 → bleibt 3'738; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von bluetooth-geraete)",
-  "Tag anschluss-bluetooth: −906 → bleibt 3'738; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + Tag ≠ anschluss-bluetooth)",
-  "Kollektion elektronik-kleinteile: −821 → bleibt 3'823; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von elektronik-kleinteile)",
-  "Familie «Handy & Laden»: −770 → bleibt 3'874; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + 8 NICHT-Bedingungen)",
-  "Kollektion smartwatches: −734 → bleibt 3'910; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von smartwatches)",
-  "Kollektion handy-zubehoer: −726 → bleibt 3'918; Waisen Teilbaum 1, Hauptmenü 0 (UND-Satz + NICHT-Bedingungen von handy-zubehoer)"
- ],
- "top_kandidaten_nach_wirkung_mit_waisen": [
-  "Produkttyp Elektronik: −2'390 → bleibt 2'254; Waisen Teilbaum 330, Hauptmenü 80 (UND-Satz + Typ ≠ Elektronik)",
-  "Tag neuheit: −1'789 → bleibt 2'855; Waisen Teilbaum 403, Hauptmenü 42 (UND-Satz + Tag ≠ neuheit)",
-  "Tag trend: −1'733 → bleibt 2'911; Waisen Teilbaum 597, Hauptmenü 0 (UND-Satz + Tag ≠ trend)",
-  "Produkttyp Gadget: −1'462 → bleibt 3'182; Waisen Teilbaum 448, Hauptmenü 1 (UND-Satz + Typ ≠ Gadget)",
-  "Tag kategorie-uhr: −1'198 → bleibt 3'446; Waisen Teilbaum 180, Hauptmenü 2 (UND-Satz + Tag ≠ kategorie-uhr)",
-  "Produkttyp Uhren: −1'169 → bleibt 3'475; Waisen Teilbaum 186, Hauptmenü 0 (UND-Satz + Typ ≠ Uhren)",
-  "Tag auswahl-nachgeruestet: −491 → bleibt 4'153; Waisen Teilbaum 90, Hauptmenü 10 (UND-Satz + Tag ≠ auswahl-nachgeruestet)",
-  "Tag sort-uhrenarmbaender: −421 → bleibt 4'223; Waisen Teilbaum 5, Hauptmenü 0 (UND-Satz + Tag ≠ sort-uhrenarmbaender)",
-  "Tag uhr: −406 → bleibt 4'238; Waisen Teilbaum 142, Hauptmenü 0 (UND-Satz + Tag ≠ uhr)",
-  "Typ Uhren ausserhalb des Smartwatch-Teilbaums (188): −389 → bleibt 4'255; Waisen Teilbaum 186, Hauptmenü 0 (Marker-Tag nötig (Typ ≠ Uhren trifft auch die 780 Smartwatch-Uhren))",
-  "Tag sort-kinder-baby: −374 → bleibt 4'270; Waisen Teilbaum 59, Hauptmenü 0 (UND-Satz + Tag ≠ sort-kinder-baby)",
-  "klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal): −360 → bleibt 4'284; Waisen Teilbaum 160, Hauptmenü 0 (nur per Tag/Typ-Umbau: Typ ≠ Uhren trifft auch die Smartwatches; Marker-Tag nötig)"
+ "top8": [
+  "Familie «Nach Anschluss» ausklammern: −1'336 → bleibt 3'308, 0 Waisen; UND-Umbau-Nebenwirkung +133 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 6 NICHT-Bedingungen; 5000 in 30.8 T (24-h-Tempo)",
+  "Familie «Smartwatches & Wearables» ausklammern: −1'220 → bleibt 3'424, 0 Waisen; UND-Umbau-Nebenwirkung +201 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 11 NICHT-Bedingungen; 5000 in 37.5 T (24-h-Tempo)",
+  "Kombi: Smartwatches-Familie + Nach Anschluss ausklammern: −1'965 → bleibt 2'679, 0 Waisen; UND-Umbau-Nebenwirkung +133 ohne Tag elektronik (1 Waise); Weg: UND-Satz + 17 NICHT-Bedingungen; 5000 in 55.3 T (24-h-Tempo)",
+  "Kollektion elektronik-kleinteile ausklammern: −821 → bleibt 3'823, 0 Waisen; UND-Umbau-Nebenwirkung +158 ohne Tag elektronik (1 Waise); Weg: UND-Satz + NICHT-Bedingungen von elektronik-kleinteile; 5000 in 21.4 T (24-h-Tempo)",
+  "Produkttyp Uhren ausklammern: −1'169 → bleibt 3'475, 185 Waisen im Teilbaum (Hauptmenü 0); UND-Umbau-Nebenwirkung +201 ohne Tag elektronik (1 Waise); Weg: UND-Satz + Typ ≠ Uhren; 5000 in 46.2 T (24-h-Tempo)",
+  "Produkttyp Gadget ausklammern: −1'462 → bleibt 3'182, 447 Waisen im Teilbaum (Hauptmenü 1); UND-Umbau-Nebenwirkung +192 ohne Tag elektronik (1 Waise); Weg: UND-Satz + Typ ≠ Gadget; 5000 in 33.1 T (24-h-Tempo)",
+  "Regel «elektronik» entfernen (ODER-Satz bleibt): −3'584 → bleibt 1'060; 973 Waisen im Teilbaum (Hauptmenü 83) — jede Teilmenge, die den Hub auf höchstens 4'000 bringt, enthält diese Regel",
+  "alle 12 sort-Regeln entfernen: −201 → bleibt 4'443, 1 Waise (smart-home-geraete; ohne diese Regel −199, 0 Waisen) — reicht allein nie"
  ]
 }

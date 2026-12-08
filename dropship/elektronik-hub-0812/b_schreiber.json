@@ -1,0 +1,129 @@
+{
+ "stand": "2026-12-08T04:25Z (gelesen 04:05-04:25 UTC; im Shop nichts geschrieben, git nur lesend)",
+ "auftrag": "B - Regelschreiber, Menue und Vorgeschichte des Hubs elektronik-technik",
+ "hub": {
+  "handle": "elektronik-technik",
+  "id": "gid://shopify/Collection/689681006977",
+  "titel": "Elektronik & Technik",
+  "regel": "ODER aus 13 Tag-Regeln (TAG gleich): elektronik, sort-powerbanks, sort-ladegeraete-netzteile, sort-kabellos-laden, sort-ladekabel-datenkabel, sort-tastaturen, sort-computer-maeuse, sort-kopfhoerer-ohrhoerer, sort-bluetooth-lautsprecher-boxen, sort-beamer-heimprojektoren, sort-fernbedienungen-universal, sort-smart-home-geraete, sort-konsolen-zubehoer-ladestationen",
+  "regel_roh": {
+   "appliedDisjunctively": true,
+   "rules": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "elektronik"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-powerbanks"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladegeraete-netzteile"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kabellos-laden"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladekabel-datenkabel"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-tastaturen"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-computer-maeuse"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kopfhoerer-ohrhoerer"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-bluetooth-lautsprecher-boxen"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-beamer-heimprojektoren"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-fernbedienungen-universal"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smart-home-geraete"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-konsolen-zubehoer-ladestationen"
+    }
+   ]
+  },
+  "sortierung": "MANUAL (erste 48 = die aeltesten Mitglieder, Juli/Aug 2026; Neues haengt hinten an)",
+  "updatedAt": "2026-12-08T04:05:19Z (Ursache nicht belegt; Regeln unveraendert 13, Beschreibung = Fassung vom 05.12.)",
+  "veroeffentlicht_in": "9 Kanaelen (Online Store, Shop, TikTok, Facebook & Instagram, Google & YouTube, Pinterest, Point of Sale, Inbox, Luxe Style Headless)",
+  "beschreibung": "2580 Zeichen, 11 Kind-Links + 4 «Passend dazu»-Links, KEINE Produktzahl; SEO-Titel «Elektronik & Technik kaufen | LuxeStyle Schweiz»; Meta nennt Smartwatches; Collection-Bild vorhanden"
+ },
+ "messung": {
+  "zaehlweisen": {
+   "storefront_summe_verfuegbarkeit": "4688 (04:1x UTC; 03:15: 4684) = was Kundin und Filter sehen",
+   "admin_suche_collection_id_aktiv": "4644 (04:15 und 04:23 UTC; 00:51: 4609 laut _filtergrenze_stand.json)",
+   "regel_union_admin_tagsuche": "4712 = 4511 (tag:elektronik aktiv) + 201 (nur ueber einen der 12 sort-Tags, ohne elektronik)",
+   "collection_productsCount_alle_status": "6418 = 4644 aktiv + 1774 DRAFT + 0 archiviert",
+   "beleg_entwuerfe_zaehlen_nicht": "Der Hub zeigt bei 6418 (alle Status) noch alle Filter -> nur aktive/sichtbare zaehlen fuer die 5000er-Grenze"
+  },
+  "wachstum": "Admin +35 in 3,4 h (00:51->04:15, ~10/h); Storefront nur +4 in ~55 min (03:15->04:10): stossweise, folgt den CJ-Importen. Laufend 04:16 UTC: cj_runner2-5 (cj_runner_template); Runner 1 (cj_queue_runner) 03:35 «Tagesbudget erschoepft»; cj_perpetual aus seit 02.12. (_CJ_PERPETUAL_AUS).",
+  "luft": "bis Warnschwelle 4800: 112-156 Produkte; bis Grenze 5000: 288-356 (je Zaehlweise)",
+  "nach_typ_mit_tag_elektronik": {
+   "Elektronik": 2216,
+   "Gadget": 1261,
+   "Uhren": 968,
+   "Rest": 66,
+   "summe": 4511
+  },
+  "uhren_im_hub": {
+   "typ_uhren": 968,
+   "alle_mit_tag_elektronik": true,
+   "in_mind_einem_elektronik_kind": 783,
+   "in_keinem_elektronik_kind": 185,
+   "davon_in_hauptmenue_uhren_(Kollektion uhren, Regel Tag uhren ODER Typ Uhren, 3022 aktiv)": 185,
+   "smart_artiger_titel_unter_den_185": "76 (grobes Titelmuster, nur Hinweis)",
+   "hinweis": "Typ «Uhren» mischt Smartwatches und klassische Uhren: gruppenstempel_typ.py prueft das Uhrwort VOR dem Smart-Wort, neue Smartwatches tragen Typ Uhren."
+  }
+ },
+ "zufluss_neuware": {
+  "ergebnis": "Neue Elektronik-Produkte kommen NUR ueber das Tag «elektronik» in den Hub. Die 25 juengsten (02:03-03:27 UTC) tragen: cj-real, elektronik, gadget, neuheit, tech - kein sort-*, kein kat-*.",
+  "quellen": [
+   "automation/cj_category_fill.mjs Gruppe cjelektronik: type Elektronik, tags elektronik, tech, gadget, cj-real, dropship (+neuheit)",
+   "automation/cj_category_fill.mjs Gruppe cjgadgets: type Gadget, tags elektronik, gadget, tech, trend, cj-real, dropship (+neuheit)",
+   "automation/cj_trending_import.mjs: dieselben zwei Gruppen (+neuheit)",
+   "automation/bigbuy_import.mjs: coll-Handle elektronik-technik, Tag elektronik; AUS per dropship/_bigbuy_import_disabled",
+   "automation/cj_sku_import.mjs vergibt KEIN elektronik (trend, viral, video-hit, cj-real, dropship, neu, neuheit + cat_tags.catTags, z. B. gadget)"
+  ],
+  "rotation": "cj_queue_runner.sh GRPS enthaelt cjelektronik und cjgadgets; autostart.sh PRIORITY (cj_perpetual) beginnt mit cjelektronik,cjgadgets",
+  "nachtraegliche_typ_wechsel": "automation/gruppenstempel_typ.py (Aufseher ~20 h): Typ Elektronik -> Uhren/Schmuck (+Tag uhren); das Tag elektronik bleibt -> Uhren bleiben im Hub",
+  "tag_entferner": [
+   "automation/elektronik_tag_spielzeug.py (einmalig 31.08., Klemmbausteine)",
+   "automation/cj_category_fill.mjs Z. 909-925 (nimmt elektronik bei Haustier/Plüsch/Spielzeug/Garten beim Anlegen weg)",
+   "automation/google_titel_reparatur.py EINZEL (1 Produkt)"
+  ],
+  "sort_tags": "Die 12 sort-Tags der Hub-Regel sind eine Momentaufnahme: Kategorien-Engine (origin/main automation/kategorien_anlegen.mjs, Ledger dropship/kategorien_ledger.txt) am 01.11.2026 22:05-22:22 UTC (tagsAdd sort-powerbanks 170, -ladegeraete-netzteile 108, -kabellos-laden 178, -ladekabel-datenkabel 25, -tastaturen 61, -computer-maeuse 37, -kopfhoerer-ohrhoerer 112, -bluetooth-lautsprecher-boxen 93, -beamer-heimprojektoren 74, -fernbedienungen-universal 40, -konsolen-zubehoer-ladestationen 165, -smart-home-geraete 25); kein Zeitplan, kein Aufseher-Aufruf -> sie wachsen nicht mit."
+ }
+}
