@@ -19295,3 +19295,8 @@ rc-stunt-drift-car-mit-licht-musik-817600	1747570051890286592	7	11.55	ok	landese
 diy-leuchtender-kristall-usb-stick-mini-auto-010880	1528640142184034304	7	5.38	ok	landeseite
 usb-stick-wunschflasche-aus-holz-994240	1692415486677491712	16	5.02	ok	landeseite
 manikure-set-sternenhimmel-651584	1794286612143149056	0	-	KEINE CH-Option → DRAFT	landeseite
+nfc-chipkarten-set-mit-yuan-coin-chips-786112	1522042093919809536	7	13.37	ok	landeseite
+ugreen-usb-bluetooth-5-0-transmitter-936832	1621050450336296960	16	5.12	ok	landeseite
+nagel-set-schlangenkopf-design-200000	1794285518398697472	0	-	KEINE CH-Option → DRAFT	landeseite
+xgl-drache-dinosaurier-spielzeug-375872	1699663073319067648	16	8.78	ok	landeseite
+usb-stick-flaschenoffner-aus-metall-534784	1619951526523449344	16	4.92	ok	landeseite
