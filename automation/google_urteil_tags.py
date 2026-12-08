@@ -22,17 +22,30 @@ WAS «ziel_leer» BELEGT — und was NICHT (gelesen, nicht geraten; Datei:Zeile,
   «aus dem Google-Kanal, Shop bleibt» ohnehin trifft (merchant_issue_fix.py:3-6, 27-32; Präzedenz Journal 29.11. «merchant fix»). ziel_leer ist ein zusätzliches TOR (es
   verengt nur), und die Wirkung ist umkehrbar (--zurueck).
 
-TORE (fail-closed: Grund auf die Konsole, Exit 3, NICHTS geschrieben): Stand-Datei fehlt/kaputt · «vollstaendig» nicht true · «stand» fehlt/unlesbar/älter als 36 h/in
-der Zukunft · handles[Klasse] kürzer als klassen[Klasse] · Handle-Format ungültig · Stand widersprüchlich · mehr als 30 Urteile in einem Lauf (Deckel, GUT_MAX hebt ihn an) ·
-Ledger unlesbar · kein Shop-Token · Shopify beim Lesen nicht erreichbar. UNZUGEORDNET (Klasse weder in der Tabelle noch in BEKANNT_HARMLOS, oder nur teilweise «in []») wird gezählt und gemeldet, nie geschrieben.
+TORE (fail-closed: Grund auf die Konsole, Exit 3, NICHTS im Shop oder Ledger geschrieben): Stand-Datei fehlt/kaputt · «vollstaendig» nicht true · «stand» fehlt/unlesbar/älter als 36 h/in
+der Zukunft · handles[Klasse] kürzer (abgeschnitten) ODER länger (widersprüchlich) als klassen[Klasse] · ziel_leer[Klasse] grösser als klassen[Klasse] · Handle-Format ungültig ·
+Stand widersprüchlich · mehr als 30 Urteile in einem Lauf (Deckel, GUT_MAX hebt ihn an) · Ledger oder Gedächtnis unlesbar · kein Shop-Token · google_feedback_wache.py nicht ladbar ·
+Shopify beim Lesen nicht erreichbar. UNZUGEORDNET (Klasse weder in der Tabelle noch in BEKANNT_HARMLOS, oder nur teilweise «in []») wird gezählt und gemeldet, nie geschrieben.
+
+LIVE-PRÜFUNG VOR DEM TAGGEN (Prüferbefund 08.12.2026): der Stand ist bis 36 h alt (plus der Takt des Aufsehers). Darum liest ablauf() je Handle auch product.feedback (nur lesen, ~5 Punkte) und
+ordnet jedes Urteil ein — mit DERSELBEN Auslegung wie die Wache (google_feedback_wache.einordnen/klasse/ZIEL_LEER, nur die App «Google & YouTube»):
+  live bestätigt   die Meldung der Klasse steht noch immer « in []» am Produkt                          → wird getaggt
+  Meldung weg      Produkt IM Kanal, aber Google nennt die Klasse nicht mehr mit « in []»                → wird NICHT getaggt (Urteil aufgehoben, oder das Handle gehört einem anderen Produkt)
+  nicht prüfbar    Produkt NICHT im Kanal: product.feedback ist dann leer (GEMESSEN 08.12.: zwei Träger)  → wird getaggt (Urteil nur aus dem Stand), in Trockenlauf und Schlusszeile getrennt gezählt
+GEDÄCHTNIS (Prüferbefund 08.12.2026): Googles Urteile leben nur im jüngsten Stand; verlässt ein Produkt den Kanal, verschwindet sein Urteil beim nächsten Scan — und mit ihm der Grund, es zu sperren.
+Darum merkt sich das Werkzeug jedes Urteil, das es in einem Stand sieht (dropship/_google_urteile_gesehen.tsv, nur anhängen, nur mit SCHARF), bis es erledigt ist (getaggt, schon getaggt, Meldung weg,
+Produkt fehlt, oder per --zurueck zurückgenommen); offene Vormerkungen bis 14 Tage alt werden zum aktuellen Stand dazugenommen. Ohne Gedächtnis bliebe ein Urteil nur dann erhalten, wenn ein
+Lauf es zufällig vor dem nächsten Wache-Scan sah.
 
 AUFRUF
-  python3 automation/google_urteil_tags.py               Trockenlauf (Vorgabe): liest Stand + Shop, schreibt NICHTS (auch kein Ledger)
-  SCHARF=1 python3 automation/google_urteil_tags.py      setzt je Urteil das Tag (nur wenn es fehlt), liest zurück, schreibt dropship/_google_urteil_tags.tsv
-  SCHARF=1 python3 automation/google_urteil_tags.py --zurueck   entfernt NUR Tags, die das Ledger als «getaggt» führt (ohne SCHARF: Trockenlauf)
+  python3 automation/google_urteil_tags.py               Trockenlauf (Vorgabe): liest Stand + Gedächtnis + Shop, schreibt NICHTS (auch kein Ledger, kein Gedächtnis)
+  SCHARF=1 python3 automation/google_urteil_tags.py      merkt die Urteile vor, setzt je Urteil das Tag (nur wenn es fehlt und das Urteil nicht aufgehoben ist), liest zurück,
+                                                         schreibt dropship/_google_urteil_tags.tsv und schliesst die Vormerkung
+  SCHARF=1 python3 automation/google_urteil_tags.py --zurueck   entfernt NUR Tags, die das Ledger als «getaggt» führt (ohne SCHARF: Trockenlauf); schliesst offene Vormerkungen dieser Tags
   python3 automation/google_urteil_tags.py --selbsttest  Attrappen + Mutationsprobe, ohne Netz, schreibt nichts
-Umgebung: GUT_MAX hebt den Deckel (30 Urteile je Lauf) an; nur für Proben: GUT_STAND, GUT_LEDGER lenken auf andere Pfade. Exit: 0 ok · 2 Schreib-/Rücklesefehler (Handle genannt) · 3 verweigert.
-Letzte Zeile jedes Urteils-Laufs: «GOOGLE-URTEILE: <n> Urteile ohne Ziel · <m> getaggt|würde taggen · <k> schon getaggt · <i> noch im Kanal · <u> unzugeordnet · Stand <Zeit>».
+Umgebung: GUT_MAX hebt den Deckel (30 Urteile je Lauf) an; nur für Proben: GUT_STAND, GUT_LEDGER, GUT_GEDAECHTNIS lenken auf andere Pfade. Exit: 0 ok · 2 Schreib-/Rücklesefehler (Handle genannt) · 3 verweigert.
+Letzte Zeile jedes Urteils-Laufs: «GOOGLE-URTEILE: <n> Urteile ohne Ziel · <m> getaggt|würde taggen · <k> schon getaggt · <i> noch im Kanal · <u> unzugeordnet · Stand <Zeit> ·
+live bestätigt <a> · nicht prüfbar <b> · Meldung weg <w> · aus dem Gedächtnis <g>» (die ersten sechs Felder und ihre Reihenfolge sind der Vertrag mit dem Aufseher).
 """
 import ast
 import contextlib
@@ -41,6 +54,7 @@ import datetime
 import faulthandler
 import http.client
 import importlib
+import inspect
 import io
 import json
 import os
@@ -93,6 +107,9 @@ def repo_wurzel():
 
 STAND_PFAD = os.environ.get("GUT_STAND") or os.path.join(repo_wurzel(), "dropship", "_google_feedback_stand.json")
 LEDGER_PFAD = os.environ.get("GUT_LEDGER") or os.path.join(repo_wurzel(), "dropship", "_google_urteil_tags.tsv")
+GEDAECHTNIS_PFAD = os.environ.get("GUT_GEDAECHTNIS") or os.path.join(repo_wurzel(), "dropship", "_google_urteile_gesehen.tsv")
+GEDAECHTNIS_TAGE = 14        # so lange gilt eine OFFENE Vormerkung (Urteil aus einem früheren Stand); danach braucht es ein frisches Urteil im Stand
+GOOGLE_APP = "Google & YouTube"   # nur die Meldungen dieser App zählt die Wache (google_feedback_wache.main: «if app != "Google & YouTube"»)
 
 
 class Verweigerung(Exception):
@@ -200,9 +217,10 @@ def pruefe_stand(stand, jetzt):
     return stand_zeit(stand, jetzt)
 
 
-def waehle(stand, jetzt):
-    """Rein (kein Netz, keine Datei). Wählt aus dem Stand die Urteile ohne Ziel.
-    → {'urteile': [(handle, klasse, tag)], 'unzugeordnet': [(klasse, n, hinweis)], 'benannte_ziele': [(klasse, n)], 'stand': Text, 'alter_h': Zahl} oder Verweigerung."""
+def waehle(stand, jetzt, offen=()):
+    """Rein (kein Netz, keine Datei). Wählt aus dem Stand die Urteile ohne Ziel — dazu die noch OFFENEN Vormerkungen früherer Stände (Gedächtnis.offen(), höchstens GEDAECHTNIS_TAGE alt).
+    → {'urteile': [(handle, klasse, tag)], 'stand_urteile': [(handle, klasse)] (nur die des aktuellen Stands), 'gedaechtnis_urteile': [(handle, klasse)] (nur aus dem Gedächtnis),
+       'verworfen': [(handle, klasse, grund)], 'unzugeordnet': [(klasse, n, hinweis)], 'benannte_ziele': [(klasse, n)], 'stand': Text, 'alter_h': Zahl} oder Verweigerung."""
     stand_text, alter = pruefe_stand(stand, jetzt)
     klassen, handles, ziel = stand["klassen"], stand["handles"], stand["ziel_leer"]
     for klasse, n in klassen.items():
@@ -222,6 +240,9 @@ def waehle(stand, jetzt):
         if not isinstance(z, int) or isinstance(z, bool) or z < 0:
             raise Verweigerung(f"ziel_leer[{klasse!r}] ist keine Zahl: {z!r}")
         if z != n:  # TOR «ziel_leer»: ALLE Meldungen der Klasse müssen « in []» tragen, sonst sind die Handles nicht zuordenbar
+            if z > n:   # die Wache zählt « in []» je Meldung (google_feedback_wache:528-530), also nie mehr Meldungen mit Ziel «[]» als Meldungen überhaupt
+                raise Verweigerung(f"Stand widersprüchlich: ziel_leer[{klasse!r}] = {z} ist grösser als klassen[{klasse!r}] = {n} — die Wache zählt « in []» je Meldung, "
+                                   f"mehr als Meldungen kann es nicht geben (Stand von Hand verändert?)")
             if z == 0:
                 benannte.append((klasse, n))
             else:
@@ -230,23 +251,87 @@ def waehle(stand, jetzt):
         liste = handles.get(klasse)
         if not isinstance(liste, list):
             raise Verweigerung(f"handles[{klasse!r}] fehlt oder ist keine Liste")
+        # TOR «Handle-Zahl»: die Wache hängt je Meldung genau EIN Handle an (bis HANDLES_MAX, google_feedback_wache:531-533) — also len(handles) == klassen, in BEIDE Richtungen
         if len(liste) < n:
             raise Verweigerung(f"handles[{klasse!r}] abgeschnitten: {len(liste)} Handles für {n} Meldungen (HANDLES_MAX der Wache) — das Urteil ist nicht vollständig bekannt")
+        if len(liste) > n:
+            raise Verweigerung(f"Stand widersprüchlich: handles[{klasse!r}] nennt {len(liste)} Handles für {n} Meldungen — die Wache hängt je Meldung genau ein Handle an, "
+                               f"mehr Handles als Meldungen kann sie nicht liefern (Stand von Hand verändert?); die überzähligen wären nie als Urteil gezählt worden")
         for h in liste:
             if not handle_gueltig(h):
                 raise Verweigerung(f"Handle ungültig in handles[{klasse!r}]: {h!r}")
         for h in dict.fromkeys(liste):
             urteile.append((h, klasse, tag))
+    stand_urteile = [(h, k) for h, k, _t in urteile]
+    gesehen = set(stand_urteile)
+    aus_gedaechtnis, verworfen = [], []
+    for e in offen:   # offene Vormerkungen früherer Stände: dasselbe Urteil nie doppelt, nur Klassen der heutigen Tabelle, nur innerhalb des Fensters
+        try:
+            z_e = datetime.datetime.strptime(e["stand"], STAND_FORMAT)
+        except ValueError as ex:
+            raise Verweigerung(f"Gedächtnis: Stand {e['stand']!r} von {e['handle']!r} ist kein gültiger Zeitpunkt: {ex}")
+        alter_e = jetzt - z_e
+        if alter_e < -datetime.timedelta(minutes=ZUKUNFT_TOLERANZ_MIN):
+            raise Verweigerung(f"Gedächtnis: Stand {e['stand']} von {e['handle']!r} liegt in der Zukunft (Uhr oder Datei falsch)")
+        if alter_e > datetime.timedelta(days=GEDAECHTNIS_TAGE):
+            continue   # verfallen: ein so altes Urteil ohne frische Meldung zu taggen wäre geraten
+        tag_e = URTEIL_TAG.get(e["klasse"])
+        if tag_e is None:
+            verworfen.append((e["handle"], e["klasse"], "die Klasse steht nicht (mehr) in der Tabelle"))
+            continue
+        if not handle_gueltig(e["handle"]):
+            raise Verweigerung(f"Gedächtnis: Handle ungültig: {e['handle']!r}")
+        if (e["handle"], e["klasse"]) in gesehen:
+            continue
+        gesehen.add((e["handle"], e["klasse"]))
+        aus_gedaechtnis.append((e["handle"], e["klasse"]))
+        urteile.append((e["handle"], e["klasse"], tag_e))
     if len(urteile) > MAX_URTEILE:
         raise Verweigerung(f"{len(urteile)} Urteile ohne Ziel in einem Stand (Deckel {MAX_URTEILE}) — ein Massenereignis ist kein Automatismus: erst die Ursache klären "
                            f"(Bildtausch? Googles Einstufung?), dann mit GUT_MAX={len(urteile)} bewusst freigeben")
-    return {"urteile": urteile, "unzugeordnet": unzugeordnet, "benannte_ziele": benannte, "stand": stand_text, "alter_h": alter.total_seconds() / 3600}
+    return {"urteile": urteile, "stand_urteile": stand_urteile, "gedaechtnis_urteile": aus_gedaechtnis, "verworfen": verworfen, "unzugeordnet": unzugeordnet,
+            "benannte_ziele": benannte, "stand": stand_text, "alter_h": alter.total_seconds() / 3600}
 
 
-def schlusszeile(n, m, k, i, u, stand_text, scharf):
-    """Die feste Schlusszeile, die der Aufseher abgreift."""
+LAGEN = ("bestaetigt", "nicht_pruefbar", "weg")
+LAGE_TEXT = {
+    "bestaetigt": "live bestätigt",
+    "nicht_pruefbar": "nicht prüfbar (Produkt nicht im Kanal, Urteil nur aus dem Stand)",
+    "weg": "Meldung weg (Produkt im Kanal, Google nennt die Klasse nicht mehr mit « in []»)",
+}
+
+
+def wache():
+    """google_feedback_wache als Modul: EINE Quelle dafür, was eine Meldung bedeutet (einordnen/klasse/ZIEL_LEER). Die Wache hat den Stand geschrieben, also liest sie auch die
+    Live-Meldung wieder — eine eigene Kopie würde beim ersten Umbau dort still auseinanderlaufen. Fehlt sie oder eine ihrer Funktionen: Verweigerung (nichts geschrieben)."""
+    try:
+        w = importlib.import_module("google_feedback_wache")
+    except Exception as e:  # noqa: BLE001 — jeder Importfehler heisst: nicht prüfbar
+        raise Verweigerung(f"google_feedback_wache.py nicht ladbar ({type(e).__name__}: {e}) — ohne sie ist das Urteil nicht live prüfbar")
+    fehlend = [n for n in ("einordnen", "klasse", "ZIEL_LEER") if not hasattr(w, n)]
+    if fehlend:
+        raise Verweigerung(f"google_feedback_wache.py hat {', '.join(fehlend)} nicht mehr — das Urteil ist nicht live prüfbar (Werkzeug an die Wache anpassen)")
+    return w
+
+
+def urteil_lage(p, klasse):
+    """Rein. Wie steht Googles Urteil «<klasse> in []» JETZT an diesem Produkt (p = Antwort von Shop.lies_handle, mit 'meldungen' und 'im_kanal')?
+    'bestaetigt'      eine Meldung der App «Google & YouTube» wird von der Wache als Blocker dieser Klasse mit leerer Zielliste gelesen (egal ob das Produkt im Kanal steht)
+    'weg'             keine solche Meldung, das Produkt steht aber im Kanal: Google würde sie zeigen → das Urteil ist aufgehoben (oder das Handle gehört einem anderen Produkt)
+    'nicht_pruefbar'  keine solche Meldung und das Produkt steht nicht im Kanal: ohne Kanal gibt es kein product.feedback (GEMESSEN 08.12.2026) → nur der Stand belegt das Urteil"""
+    w = wache()
+    for txt in p["meldungen"]:
+        if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):
+            return "bestaetigt"
+    return "weg" if p["im_kanal"] else "nicht_pruefbar"
+
+
+def schlusszeile(n, m, k, i, u, stand_text, scharf, bestaetigt, nicht_pruefbar, weg, gedaechtnis):
+    """Die feste Schlusszeile, die der Aufseher abgreift. Die ersten sechs Felder und ihre Reihenfolge sind der Vertrag mit dem Aufseher (sein grep ' · 0 unzugeordnet · ');
+    die vier Zahlen dahinter sind die Live-Einordnung (urteil_lage) und die Zahl der Urteile, die nur noch das Gedächtnis kannte."""
     wort = "getaggt" if scharf else "würde taggen"
-    return f"GOOGLE-URTEILE: {n} Urteile ohne Ziel · {m} {wort} · {k} schon getaggt · {i} noch im Kanal · {u} unzugeordnet · Stand {stand_text}"
+    return (f"GOOGLE-URTEILE: {n} Urteile ohne Ziel · {m} {wort} · {k} schon getaggt · {i} noch im Kanal · {u} unzugeordnet · Stand {stand_text}"
+            f" · live bestätigt {bestaetigt} · nicht prüfbar {nicht_pruefbar} · Meldung weg {weg} · aus dem Gedächtnis {gedaechtnis}")
 
 
 def sag(text):
@@ -270,7 +355,9 @@ def scharf_aus_umgebung(umgebung):
 # ── Shopify: EINE Stelle, vier Methoden ─────────────────────────────────────────────────────────────────────────────────
 # Gewählt statt shop_gql.py (hat THROTTLED-Wartezeit, aber keine Eimer-Etikette und liest das Token beim Import ohne Grund) und statt gql() des Durchsetzers
 # (hat beides, schluckt aber den Grund: google_sperrtags_durchsetzen.py:54-56 «except Exception: sleep», :62 «ABBRUCH» ohne Grund): eigene gql() mit beidem UND Grund.
-Q_LESEN_HANDLE = "query($h:String!,$p:ID!){productByHandle(handle:$h){id handle status tags publishedOnPublication(publicationId:$p)}}"
+# Nur diese Abfrage liest product.feedback (die Live-Prüfung des Urteils, urteil_lage): ~5 Punkte je Handle, nur lesen. Das Rücklesen nach dem Schreiben (Q_LESEN_ID) braucht es nicht.
+Q_LESEN_HANDLE = ("query($h:String!,$p:ID!){productByHandle(handle:$h){id handle status tags publishedOnPublication(publicationId:$p) "
+                  "feedback{details{app{title} messages{message}}}}}")
 Q_LESEN_ID = "query($id:ID!,$p:ID!){product(id:$id){id handle status tags publishedOnPublication(publicationId:$p)}}"
 M_TAG_HINZU = "mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){node{id} userErrors{field message}}}"
 M_TAG_WEG = "mutation($id:ID!,$t:[String!]!){tagsRemove(id:$id,tags:$t){node{id} userErrors{field message}}}"
@@ -378,14 +465,39 @@ def gql(q, v=None):
         time.sleep(warte)
 
 
-def _produkt(p):
-    """Antwort-Objekt → {'id','handle','status','tags','im_kanal'} oder None (Produkt fehlt). Unerwartete Form → ShopFehler (nie still «fehlt»)."""
+def _meldungen(feedback):
+    """product.feedback → die Meldungstexte der App «Google & YouTube» (nur diese zählt die Wache; andere Apps wie «Shop» schreiben eigene Meldungen). null/leer = [].
+    Eine Form, die nicht zur API passt, ist ein ShopFehler — nie still «keine Meldung»: das hiesse «Urteil aufgehoben» und würde das Taggen verhindern."""
+    if feedback is None:
+        return []
+    if not isinstance(feedback, dict) or not isinstance(feedback.get("details"), list):
+        raise ShopFehler(f"unerwartete Feedback-Antwort: {str(feedback)[:200]}")
+    texte = []
+    for d in feedback["details"]:
+        if not isinstance(d, dict) or not isinstance(d.get("app"), (dict, type(None))) or not isinstance(d.get("messages"), (list, type(None))):
+            raise ShopFehler(f"unerwartete Feedback-Antwort: {str(d)[:200]}")
+        for msg in d.get("messages") or []:
+            if not isinstance(msg, dict) or not isinstance(msg.get("message"), str):
+                raise ShopFehler(f"unerwartete Feedback-Antwort: {str(msg)[:200]}")
+            if (d.get("app") or {}).get("title") == GOOGLE_APP:
+                texte.append(msg["message"])
+    return texte
+
+
+def _produkt(p, mit_urteil=False):
+    """Antwort-Objekt → {'id','handle','status','tags','im_kanal'} (mit_urteil: dazu 'meldungen', siehe _meldungen) oder None (Produkt fehlt).
+    Unerwartete Form → ShopFehler (nie still «fehlt»)."""
     if p is None:
         return None
     if (not isinstance(p, dict) or not all(k in p for k in ("id", "handle", "status", "tags", "publishedOnPublication"))
             or not isinstance(p["tags"], list) or not isinstance(p["publishedOnPublication"], bool)):
         raise ShopFehler(f"unerwartete Produkt-Antwort: {str(p)[:200]}")
-    return {"id": p["id"], "handle": p["handle"], "status": p["status"], "tags": [str(t) for t in p["tags"]], "im_kanal": p["publishedOnPublication"]}
+    erg = {"id": p["id"], "handle": p["handle"], "status": p["status"], "tags": [str(t) for t in p["tags"]], "im_kanal": p["publishedOnPublication"]}
+    if mit_urteil:
+        if "feedback" not in p:
+            raise ShopFehler(f"unerwartete Produkt-Antwort (ohne feedback): {str(p)[:200]}")
+        erg["meldungen"] = _meldungen(p["feedback"])
+    return erg
 
 
 def _tag_schreiben(mutation, feld, pid, tag):
@@ -407,7 +519,7 @@ class Shop:
         d = gql(Q_LESEN_HANDLE, {"h": handle, "p": GOOGLE})
         if "productByHandle" not in d["data"]:
             raise ShopFehler("Antwort ohne productByHandle")
-        return _produkt(d["data"]["productByHandle"])
+        return _produkt(d["data"]["productByHandle"], mit_urteil=True)
 
     def lies_id(self, pid):
         d = gql(Q_LESEN_ID, {"id": pid, "p": GOOGLE})
@@ -488,25 +600,123 @@ class Ledger:
         self.zeilen.append(ledger_zeile("\t".join(felder)))
 
 
+# ── Gedächtnis: welche Urteile wurden in welchem Stand gesehen, und sind sie erledigt? ──────────────────────────────────────
+GEDAECHTNIS_ZUSTAENDE = ("gesehen", "erledigt")
+
+
+def gedaechtnis_zeile(roh):
+    """Eine Gedächtnis-Zeile → dict oder None (kaputt). Spalten: Zeit UTC, Stand (Text des Wache-Stands), Handle, Klasse, Zustand (gesehen|erledigt)."""
+    t = roh.split("\t")
+    if (len(t) != 5 or not ZEIT_MUSTER.fullmatch(t[0]) or not STAND_MUSTER.fullmatch(t[1]) or not handle_gueltig(t[2]) or not t[3].strip()
+            or t[3] != t[3].strip() or t[4] not in GEDAECHTNIS_ZUSTAENDE):
+        return None
+    return {"zeit": t[0], "stand": t[1], "handle": t[2], "klasse": t[3], "zustand": t[4]}
+
+
+class Gedaechtnis:
+    """dropship/_google_urteile_gesehen.tsv — nur anhängen. pfad=None: nur im Speicher (Proben).
+    Ein EINTRAG ist (Handle, Klasse, Stand): «dieses Urteil stand in diesem Stand». Zustand = der der LETZTEN Zeile des Eintrags: gesehen (offen) oder erledigt.
+    vormerken() schreibt «gesehen» (einmal je Eintrag), erledigen() schreibt «erledigt» für alle offenen Einträge eines Urteils. Ein erledigter Eintrag taggt nie wieder von selbst:
+    nur ein NEUES Urteil in einem späteren Stand öffnet einen neuen Eintrag (so wirkt --zurueck, ohne dass das Gedächtnis das Tag zurückholt)."""
+
+    def __init__(self, pfad=None):
+        self.pfad = pfad
+        self.zeilen = []
+
+    def lesen(self):
+        self.zeilen = []
+        if not self.pfad or not os.path.isfile(self.pfad):
+            return self
+        with open(self.pfad, encoding="utf-8") as f:
+            for nr, roh in enumerate(f, 1):
+                roh = roh.rstrip("\n")
+                if not roh.strip():
+                    continue
+                z = gedaechtnis_zeile(roh)
+                if z is None:
+                    raise Verweigerung(f"Gedächtnis {self.pfad} Zeile {nr} unlesbar: {roh[:100]!r}")
+                self.zeilen.append(z)
+        return self
+
+    def offen(self):
+        """Die offenen Einträge (jüngster Zustand «gesehen»), in der Reihenfolge ihres ersten Auftretens."""
+        letzte = {}
+        for z in self.zeilen:
+            letzte[(z["handle"], z["klasse"], z["stand"])] = z
+        return [z for z in letzte.values() if z["zustand"] == "gesehen"]
+
+    def _anhaengen(self, zustand, stand, handle, klasse):
+        felder = [time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), stand, handle, klasse, zustand]
+        if gedaechtnis_zeile("\t".join(felder)) is None:
+            raise ValueError(f"Gedächtnis-Zeile ungültig: {felder!r}")
+        if self.pfad:
+            with open(self.pfad, "a", encoding="utf-8") as f:
+                f.write("\t".join(felder) + "\n")
+        self.zeilen.append(gedaechtnis_zeile("\t".join(felder)))
+
+    def vormerken(self, urteile, stand):
+        """urteile: [(handle, klasse)] des Stands `stand` (Text). Schreibt «gesehen» für jedes, das in DIESEM Stand noch nicht eingetragen ist (egal in welchem Zustand). → Zahl neuer Zeilen."""
+        vorhanden = {(z["handle"], z["klasse"], z["stand"]) for z in self.zeilen}
+        neu = 0
+        for handle, klasse in urteile:
+            if (handle, klasse, stand) not in vorhanden:
+                self._anhaengen("gesehen", stand, handle, klasse)
+                vorhanden.add((handle, klasse, stand))
+                neu += 1
+        return neu
+
+    def erledigen(self, handle, klasse):
+        """Schliesst ALLE offenen Einträge dieses Urteils (jeden Stand). → Zahl geschriebener Zeilen."""
+        n = 0
+        for z in self.offen():
+            if z["handle"] == handle and z["klasse"] == klasse:
+                self._anhaengen("erledigt", z["stand"], handle, klasse)
+                n += 1
+        return n
+
+    def erledigen_tag(self, handle, tag):
+        """Rückweg: schliesst alle offenen Einträge dieses Handles, deren Klasse auf `tag` führt (die Tabelle von heute). → Zahl geschriebener Zeilen."""
+        n = 0
+        for z in self.offen():
+            if z["handle"] == handle and URTEIL_TAG.get(z["klasse"]) == tag:
+                self._anhaengen("erledigt", z["stand"], handle, z["klasse"])
+                n += 1
+        return n
+
+
 # ── Ablauf ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def ablauf(urteile, shop, ledger=None, scharf=False, ausgabe=sag):
-    """Live lesen, dann (nur mit scharf) schreiben. urteile: [(handle, klasse, tag)]. → {'n','taggen','schon','fehlt','fehler','im_kanal'}.
-    Ein ShopFehler beim LESEN steigt auf (dann ist noch nichts geschrieben); Schreib-/Rücklesefehler stehen in erg['fehler'] (Exit 2)."""
+def ablauf(urteile, shop, ledger=None, scharf=False, ausgabe=sag, gedaechtnis=None):
+    """Live lesen, dann (nur mit scharf) schreiben. urteile: [(handle, klasse, tag)].
+    → {'n','taggen','schon','fehlt','fehler','im_kanal','bestaetigt','nicht_pruefbar','weg'}.
+    Jedes Urteil wird LIVE eingeordnet (urteil_lage, aus dem ersten Lesen — vor dem ersten Schreiben): ein Träger IM Kanal, dessen Meldung Google nicht mehr nennt («weg»), wird NICHT getaggt.
+    Ein ShopFehler beim LESEN steigt auf (dann ist noch nichts geschrieben); Schreib-/Rücklesefehler stehen in erg['fehler'] (Exit 2).
+    gedaechtnis (nur mit scharf): jedes erledigte Urteil (getaggt, schon getaggt, Meldung weg, Produkt fehlt) schliesst seine Vormerkung; ein Fehler lässt sie offen (nächster Lauf versucht es wieder)."""
     if scharf and ledger is None:
         raise ValueError("scharf ohne Ledger")
     live = {}
     for handle, _klasse, _tag in urteile:
         if handle not in live:
             live[handle] = shop.lies_handle(handle)
+    lagen = {}
+    for handle, klasse, _tag in urteile:
+        if live[handle] is not None and (handle, klasse) not in lagen:
+            lagen[(handle, klasse)] = urteil_lage(live[handle], klasse)
     kanal_vorher = {h: (1 if p and p["im_kanal"] else 0) for h, p in live.items()}
     tags_nun = {p["id"]: {t.lower() for t in p["tags"]} for p in live.values() if p}
-    erg = {"n": len(urteile), "taggen": 0, "schon": 0, "fehlt": 0, "fehler": []}
+    erg = {"n": len(urteile), "taggen": 0, "schon": 0, "fehlt": 0, "fehler": [], "bestaetigt": 0, "nicht_pruefbar": 0, "weg": 0}
+
+    def erledigt(handle, klasse):
+        if scharf and gedaechtnis is not None:
+            gedaechtnis.erledigen(handle, klasse)
     for handle, klasse, tag in urteile:
         p = live[handle]
+        lage = lagen.get((handle, klasse))
         if p is None:
             aktion = "fehlt"
         elif tag.lower() in tags_nun[p["id"]]:
             aktion = "schon"
+        elif lage == "weg":
+            aktion = "weg"
         else:
             aktion = "taggen"
         info = f"{handle} | {klasse} → {tag}"
@@ -515,13 +725,20 @@ def ablauf(urteile, shop, ledger=None, scharf=False, ausgabe=sag):
             ausgabe(f"  ⚠️ FEHLT im Shop  {info}")
             if scharf and ledger.letzte_aktion(handle, tag) != "fehlt":
                 ledger.anhaengen(handle, "-", klasse, tag, "fehlt", 0)
+            erledigt(handle, klasse)
             continue
-        lage = f"{p['status']} | im Kanal: {'ja' if kanal_vorher[handle] else 'nein'}"
+        erg[lage] += 1
+        zustand = f"{p['status']} | im Kanal: {'ja' if kanal_vorher[handle] else 'nein'} | Urteil: {LAGE_TEXT[lage]}"
         if aktion == "schon":
             erg["schon"] += 1
-            ausgabe(f"  schon getaggt     {info} | {lage}")
+            ausgabe(f"  schon getaggt     {info} | {zustand}")
             if scharf and ledger.letzte_aktion(handle, tag) not in ("getaggt", "schon"):
                 ledger.anhaengen(handle, p["id"], klasse, tag, "schon", kanal_vorher[handle])
+            erledigt(handle, klasse)
+            continue
+        if aktion == "weg":
+            ausgabe(f"  NICHT getaggt     {info} | {zustand} — Urteil vermutlich aufgehoben, nichts zu sperren")
+            erledigt(handle, klasse)
             continue
         if aktion == "taggen" and scharf:
             grund = ""
@@ -543,19 +760,25 @@ def ablauf(urteile, shop, ledger=None, scharf=False, ausgabe=sag):
             tags_nun[p["id"]].add(tag.lower())
             p["tags"], p["im_kanal"] = nach["tags"], nach["im_kanal"]
             ledger.anhaengen(handle, p["id"], klasse, tag, "getaggt", kanal_vorher[handle])
+            erledigt(handle, klasse)
             erg["taggen"] += 1
-            ausgabe(f"  getaggt           {info} | {lage}")
+            ausgabe(f"  getaggt           {info} | {zustand}")
             continue
         tags_nun[p["id"]].add(tag.lower())
         erg["taggen"] += 1
-        ausgabe(f"  würde taggen      {info} | {lage}")
+        ausgabe(f"  würde taggen      {info} | {zustand}")
     erg["im_kanal"] = sum(1 for p in live.values() if p and p["im_kanal"])
     return erg
 
 
-def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag):
-    """Rückweg: entfernt NUR Tags, die das Ledger als «getaggt» führt (und noch nicht als «zurueck»). Nimmt das Tag weg, aber nichts in den Kanal zurück."""
+def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag, gedaechtnis=None):
+    """Rückweg: entfernt NUR Tags, die das Ledger als «getaggt» führt (und noch nicht als «zurueck»). Nimmt das Tag weg, aber nichts in den Kanal zurück.
+    gedaechtnis (nur mit scharf): schliesst die offenen Vormerkungen dieses Handles und Tags, damit das Gedächtnis ein zurückgenommenes Tag nicht beim nächsten Lauf wieder setzt."""
     erg = {"eigene": 0, "entfernt": 0, "schon_weg": 0, "fehlt": 0, "fehler": []}
+
+    def erledigt(handle, tag):
+        if scharf and gedaechtnis is not None:
+            gedaechtnis.erledigen_tag(handle, tag)
     for (handle, tag), (pid, klasse) in sorted(ledger.eigene().items()):
         erg["eigene"] += 1
         p = shop.lies_id(pid)
@@ -565,6 +788,7 @@ def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag):
             ausgabe(f"  ⚠️ FEHLT im Shop  {info}")
             if scharf and ledger.letzte_aktion(handle, tag) != "fehlt":
                 ledger.anhaengen(handle, pid, klasse, tag, "fehlt", 0)
+            erledigt(handle, tag)
             continue
         hat = tag.lower() in {t.lower() for t in p["tags"]}
         kanal = 1 if p["im_kanal"] else 0
@@ -573,6 +797,7 @@ def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag):
             ausgabe(f"  Tag schon weg     {info}")
             if scharf:
                 ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)
+            erledigt(handle, tag)
             continue
         if hat and scharf:
             grund = ""
@@ -590,6 +815,7 @@ def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag):
                 ausgabe(f"  ⚠️ RÜCKLESEN NEGATIV {handle}: Tag {tag} ist nach tagsRemove noch am Produkt{(' — ' + grund) if grund else ''} (Exit {EXIT_RUECKLESEN})")
                 continue
             ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)
+            erledigt(handle, tag)
             erg["entfernt"] += 1
             ausgabe(f"  entfernt          {info}")
             continue
@@ -601,27 +827,39 @@ def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag):
 # ── Aufruf ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def main_urteile(scharf):
     stand = stand_laden(STAND_PFAD)
-    plan = waehle(stand, jetzt_utc())
     ledger = Ledger(LEDGER_PFAD).lesen() if scharf else None
+    gedaechtnis = Gedaechtnis(GEDAECHTNIS_PFAD).lesen()   # gelesen wird immer (der Trockenlauf zeigt, was das Gedächtnis dazugäbe); geschrieben nur mit SCHARF
+    plan = waehle(stand, jetzt_utc(), gedaechtnis.offen())
     shop = neuer_shop()
+    if scharf:
+        # VORMERKEN vor dem ersten Shop-Zugriff: kann Shopify jetzt nicht gelesen werden (Exit 3) oder stirbt der Lauf, kennt der nächste Lauf die Urteile trotzdem, auch wenn die Wache
+        # den Stand inzwischen überschrieben hat. Das ist die einzige Schreibstelle vor dem Lesen — kein Shop, kein Ledger; verweigert der Lauf VOR hier (Stand, Token), steht nichts im Gedächtnis.
+        gedaechtnis.vormerken(plan["stand_urteile"], plan["stand"])
     modus = "SCHARF (setzt Tags)" if scharf else "TROCKENLAUF (SCHARF=1 schreibt)"
     sag(f"GOOGLE-URTEILE · {modus} · Stand {plan['stand']} ({plan['alter_h']:.1f} h alt, Grenze {STAND_ALTER_MAX_H} h) · {stand.get('gescannt', '?')} Produkte gescannt, vollständig")
     for klasse, n, hinweis in plan["unzugeordnet"]:
         sag(f"  ⚠️ UNZUGEORDNET «{klasse}»: {n} Meldung(en) — weder in der Tabelle noch «bekannt harmlos»{(' (' + hinweis + ')') if hinweis else ''}; nichts getaggt, Entscheid nötig")
     for klasse, n in plan["benannte_ziele"]:
         sag(f"  Info: «{klasse}» {n} Meldung(en) mit benannten Zielen statt « in []» — nicht genommen")
-    erg = ablauf(plan["urteile"], shop, ledger, scharf)
+    if plan["gedaechtnis_urteile"]:
+        sag(f"  Gedächtnis: {len(plan['gedaechtnis_urteile'])} Urteil(e) aus früheren Ständen noch offen, im Stand {plan['stand']} nicht mehr genannt: "
+            + ", ".join(f"{h} ({k})" for h, k in plan["gedaechtnis_urteile"]))
+    for h, k, grund in plan["verworfen"]:
+        sag(f"  Info: Gedächtnis-Eintrag {h} | {k} verworfen — {grund}")
+    erg = ablauf(plan["urteile"], shop, ledger, scharf, gedaechtnis=gedaechtnis if scharf else None)
     if erg["im_kanal"]:
         sag(f"  → {erg['im_kanal']} Träger stehen noch im Google-Kanal: sie nimmt google_sperrtags_durchsetzen.py (Aufseher, Takt 4 h) heraus — dieses Werkzeug nie")
-    sag(schlusszeile(erg["n"], erg["taggen"], erg["schon"], erg["im_kanal"], len(plan["unzugeordnet"]), plan["stand"], scharf))
+    sag(schlusszeile(erg["n"], erg["taggen"], erg["schon"], erg["im_kanal"], len(plan["unzugeordnet"]), plan["stand"], scharf,
+                     erg["bestaetigt"], erg["nicht_pruefbar"], erg["weg"], len(plan["gedaechtnis_urteile"])))
     return exitcode(erg)
 
 
 def main_zurueck(scharf):
     ledger = Ledger(LEDGER_PFAD).lesen()
+    gedaechtnis = Gedaechtnis(GEDAECHTNIS_PFAD).lesen()
     shop = neuer_shop()
     sag(f"GOOGLE-URTEILE · RÜCKWEG · {'SCHARF (entfernt Tags)' if scharf else 'TROCKENLAUF (SCHARF=1 schreibt)'} · Ledger {LEDGER_PFAD} ({len(ledger.zeilen)} Zeilen)")
-    erg = zurueck_lauf(ledger, shop, scharf)
+    erg = zurueck_lauf(ledger, shop, scharf, gedaechtnis=gedaechtnis)
     sag(f"GOOGLE-URTEILE-ZURUECK: {erg['eigene']} eigene Tags laut Ledger · {erg['entfernt']} {'entfernt' if scharf else 'würde entfernen'} · {erg['schon_weg']} schon weg · "
         f"{erg['fehlt']} Produkt fehlt · {len(erg['fehler'])} Fehler")
     return exitcode(erg)
@@ -805,8 +1043,20 @@ def stand_mit(f):
     return s
 
 
-def vier_produkte(tags=("dropship", "neu"), im_kanal=(True, False, False, True)):
-    return [{"id": f"gid://shopify/Product/{100 + i}", "handle": h, "status": "ACTIVE", "tags": list(tags), "im_kanal": im_kanal[i]} for i, h in enumerate(ECHTE_HANDLES)]
+LIVE_MELDUNG = {   # Googles Wortlaut, wie product.feedback ihn live lieferte (GEMESSEN 08.12.2026 ~03:00 UTC an den echten Handles)
+    "Restricted adult content": "Restricted adult content in [] [CH,LI].",
+    "Adult-oriented content": "Adult-oriented content in [] [CH,LI].",
+    "Illegal drugs": "Illegal drugs in [] [CH,LI].",
+}
+SHAPER_MELDUNGEN = ["Inappropriate image in [] [CH,LI].", "Over capacity for Shopping ads (in CSS program) in [Shopping_ads] [CH].",
+                    "Personalized advertising: Sexual interests in [] [CH,LI].", LIVE_MELDUNG["Restricted adult content"]]
+LIVE_STANDARD = [SHAPER_MELDUNGEN, [], [], [LIVE_MELDUNG["Adult-oriented content"]]]   # Shaper und Porenreiniger im Kanal MIT Meldung, Sticker und Massageöl ausserhalb: product.feedback null
+
+
+def vier_produkte(tags=("dropship", "neu"), im_kanal=(True, False, False, True), meldungen=None):
+    meld = LIVE_STANDARD if meldungen is None else meldungen
+    return [{"id": f"gid://shopify/Product/{100 + i}", "handle": h, "status": "ACTIVE", "tags": list(tags), "im_kanal": im_kanal[i], "meldungen": list(meld[i])}
+            for i, h in enumerate(ECHTE_HANDLES)]
 
 
 def gruppe_auswahl(m, c):
@@ -980,8 +1230,11 @@ def gruppe_ablauf(m, c):
     c.gleich("F1b Trockenlauf mit Ledger: keine Schreibabfrage, kein Ledger-Eintrag", (shop.schreib, led.zeilen), ([], []))
     zeilen = []
     m.ablauf(urteile, AttrappeShop(m, vier_produkte()), ausgabe=zeilen.append)
-    c.gleich("F1c Trockenlauf-Ausgabe: jede Zeile nennt Handle, Klasse, Tag, Aktion und Kanalstatus", [("würde taggen" in z, "google-gesperrt-adult" in z, "im Kanal:" in z) for z in zeilen], [(True, True, True)] * 4)
-    c.gleich("F1c Kanalstatus je Handle (ja, nein, nein, ja)", [z.rsplit("im Kanal: ", 1)[1] for z in zeilen], ["ja", "nein", "nein", "ja"])
+    c.gleich("F1c Trockenlauf-Ausgabe: jede Zeile nennt Handle, Klasse, Tag, Aktion, Kanalstatus und Urteilslage", [("würde taggen" in z, "google-gesperrt-adult" in z, "im Kanal:" in z, "Urteil:" in z) for z in zeilen],
+             [(True, True, True, True)] * 4)
+    c.gleich("F1c Kanalstatus je Handle (ja, nein, nein, ja)", [re.search(r"im Kanal: (ja|nein)", z).group(1) for z in zeilen], ["ja", "nein", "nein", "ja"])
+    c.gleich("F1c Urteilslage je Handle (live bestätigt, nicht prüfbar, nicht prüfbar, live bestätigt)", [re.search(r"Urteil: (live bestätigt|nicht prüfbar)", z).group(1) for z in zeilen],
+             ["live bestätigt", "nicht prüfbar", "nicht prüfbar", "live bestätigt"])
     # F2: scharf
     led = m.Ledger(None)
     shop = AttrappeShop(m, vier_produkte())
@@ -1060,7 +1313,7 @@ def gruppe_ablauf(m, c):
     c.wirft("F9 scharf ohne Ledger", lambda: m.ablauf(urteile, AttrappeShop(m, vier_produkte()), None, scharf=True, ausgabe=keine), ValueError, ("Ledger",))
     # F10: verschiedene Tags am selben Produkt
     led8 = m.Ledger(None)
-    shop8 = AttrappeShop(m, vier_produkte()[:1])
+    shop8 = AttrappeShop(m, vier_produkte(meldungen=[[LIVE_MELDUNG["Restricted adult content"], LIVE_MELDUNG["Illegal drugs"]], [], [], []])[:1])
     zwei = [(ECHTE_HANDLES[0], "Restricted adult content", "google-gesperrt-adult"), (ECHTE_HANDLES[0], "Illegal drugs", "google-gesperrt-cbd")]
     m.ablauf(zwei, shop8, led8, scharf=True, ausgabe=keine)
     c.gleich("F10 zwei verschiedene Tags am selben Produkt: zwei tagsAdd, je ein Tag", [s[2] for s in shop8.schreib], ["google-gesperrt-adult", "google-gesperrt-cbd"])
@@ -1208,12 +1461,19 @@ def gruppe_umgebung(m, c):
     c.gleich("U1 SCHARF=1 schreibt", m.scharf_aus_umgebung({"SCHARF": "1"}), True)
     for w in ("0", "", "true", "ja", "2", "yes", "1 "):
         c.gleich(f"U1 SCHARF={w!r} = Trockenlauf (nur «1» schreibt)", m.scharf_aus_umgebung({"SCHARF": w}), False)
-    f = m.schlusszeile(4, 4, 0, 2, 0, "2026-12-07T13:47Z", False)
-    c.gleich("U2 Schlusszeile Trockenlauf (festes Format)", f, "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 würde taggen · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
-    f = m.schlusszeile(4, 3, 1, 0, 2, "2026-12-07T13:47Z", True)
-    c.gleich("U2 Schlusszeile scharf (festes Format)", f, "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 3 getaggt · 1 schon getaggt · 0 noch im Kanal · 2 unzugeordnet · Stand 2026-12-07T13:47Z")
-    muster = re.compile(r"GOOGLE-URTEILE: [0-9]+ Urteile ohne Ziel · [0-9]+ (?:getaggt|würde taggen) · [0-9]+ schon getaggt · [0-9]+ noch im Kanal · [0-9]+ unzugeordnet · Stand [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z")
-    c.wahr("U2 beide Fassungen passen auf das Muster, das der Aufseher abgreift", muster.fullmatch(m.schlusszeile(1, 1, 0, 0, 0, "2026-12-07T13:47Z", True)) and muster.fullmatch(m.schlusszeile(0, 0, 0, 0, 0, "2026-12-07T13:47Z", False)))
+    f = m.schlusszeile(4, 4, 0, 2, 0, "2026-12-07T13:47Z", False, 2, 2, 0, 0)
+    c.gleich("U2 Schlusszeile Trockenlauf (festes Format)", f, "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 würde taggen · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+             " · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0")
+    f = m.schlusszeile(4, 3, 1, 0, 2, "2026-12-07T13:47Z", True, 1, 2, 1, 3)
+    c.gleich("U2 Schlusszeile scharf (festes Format)", f, "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 3 getaggt · 1 schon getaggt · 0 noch im Kanal · 2 unzugeordnet · Stand 2026-12-07T13:47Z"
+             " · live bestätigt 1 · nicht prüfbar 2 · Meldung weg 1 · aus dem Gedächtnis 3")
+    muster = re.compile(r"GOOGLE-URTEILE: [0-9]+ Urteile ohne Ziel · [0-9]+ (?:getaggt|würde taggen) · [0-9]+ schon getaggt · [0-9]+ noch im Kanal · [0-9]+ unzugeordnet · Stand [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z"
+                        r" · live bestätigt [0-9]+ · nicht prüfbar [0-9]+ · Meldung weg [0-9]+ · aus dem Gedächtnis [0-9]+")
+    c.wahr("U2 beide Fassungen passen auf das Muster, das der Aufseher abgreift", muster.fullmatch(m.schlusszeile(1, 1, 0, 0, 0, "2026-12-07T13:47Z", True, 1, 0, 0, 0))
+           and muster.fullmatch(m.schlusszeile(0, 0, 0, 0, 0, "2026-12-07T13:47Z", False, 0, 0, 0, 0)))
+    c.wahr("U2 die ersten sechs Felder und ihre Reihenfolge bleiben der Vertrag mit dem Aufseher (grep ' · 0 unzugeordnet · ' und '^GOOGLE-URTEILE: ')",
+           m.schlusszeile(4, 4, 0, 2, 0, "2026-12-07T13:47Z", False, 2, 2, 0, 0).startswith("GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 würde taggen · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand ")
+           and " · 0 unzugeordnet · " in m.schlusszeile(4, 4, 0, 2, 0, "2026-12-07T13:47Z", False, 2, 2, 0, 0))
 
 
 _HTTP = {}
@@ -1375,7 +1635,10 @@ def gruppe_shop(m, c):
         if "productByHandle" in q:
             if v["h"] == "weg":
                 return {"data": {"productByHandle": None}}
-            return {"data": {"productByHandle": {"id": "gid://shopify/Product/1", "handle": v["h"], "status": "ACTIVE", "tags": ["a", "B"], "publishedOnPublication": True}}}
+            return {"data": {"productByHandle": {"id": "gid://shopify/Product/1", "handle": v["h"], "status": "ACTIVE", "tags": ["a", "B"], "publishedOnPublication": True,
+                                                 "feedback": {"details": [{"app": {"title": "Shop"}, "messages": [{"message": "Dieses Produkt ist in Shop nicht auffindbar"}]},
+                                                                          {"app": {"title": "Google & YouTube"}, "messages": [{"message": "Restricted adult content in [] [CH,LI]."},
+                                                                                                                                {"message": "Over capacity for Shopping ads (in CSS program) in [Shopping_ads] [CH]."}]}]}}}}
         if "product(id" in q:
             return {"data": {"product": {"id": v["id"], "handle": "x", "status": "DRAFT", "tags": [], "publishedOnPublication": False}}}
         if "tagsAdd" in q:
@@ -1385,9 +1648,12 @@ def gruppe_shop(m, c):
         raise AssertionError("unerwartete Anfrage: " + q[:60])
     with patcht(m, gql=fake):
         s = m.Shop()
-        c.gleich("S1 lies_handle: Produkt", s.lies_handle("probe-1"), {"id": "gid://shopify/Product/1", "handle": "probe-1", "status": "ACTIVE", "tags": ["a", "B"], "im_kanal": True})
+        c.gleich("S1 lies_handle: Produkt samt den Meldungen NUR der App «Google & YouTube» (die App «Shop» zählt nie)", s.lies_handle("probe-1"),
+                 {"id": "gid://shopify/Product/1", "handle": "probe-1", "status": "ACTIVE", "tags": ["a", "B"], "im_kanal": True,
+                  "meldungen": ["Restricted adult content in [] [CH,LI].", "Over capacity for Shopping ads (in CSS program) in [Shopping_ads] [CH]."]})
         c.gleich("S1 lies_handle fragt nach der Google-Publikation (publishedOnPublication)", (aufrufe[-1][1], "publishedOnPublication(publicationId:$p)" in aufrufe[-1][0]),
                  ({"h": "probe-1", "p": "gid://shopify/Publication/302872297857"}, True))
+        c.wahr("S1 lies_handle liest product.feedback mit App-Titel und Meldungstext (nur lesen)", "feedback{details{app{title} messages{message}}}" in aufrufe[-1][0])
         c.gleich("S1 lies_handle: fehlendes Produkt = None", s.lies_handle("weg"), None)
         c.gleich("S1 lies_id: Status und Kanal", (s.lies_id("gid://shopify/Product/7")["status"], s.lies_id("gid://shopify/Product/7")["im_kanal"]), ("DRAFT", False))
         aufrufe.clear()
@@ -1501,11 +1767,11 @@ def gruppe_kreuz(m, c):
 def gruppe_aufrufe(m, c):
     """main() des echten Moduls gegen eine Attrappe: Reihenfolge der Ausgabe, Exit-Codes, letzte Zeile, kein Schreiben im Trockenlauf."""
     with wegwerf_verzeichnis() as td:
-        stand_pfad, ledger_pfad = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv")
+        stand_pfad, ledger_pfad, gedaechtnis_pfad = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv"), os.path.join(td, "gedaechtnis.tsv")
         with open(stand_pfad, "w", encoding="utf-8") as f:
             json.dump(echter_stand(), f)
 
-        def lauf(argv, scharf, shop, stand_datei=stand_pfad):
+        def lauf(argv, scharf, shop, stand_datei=stand_pfad, ged=None):
             puffer = io.StringIO()
             alt = os.environ.get("SCHARF")
             if scharf:
@@ -1513,7 +1779,8 @@ def gruppe_aufrufe(m, c):
             else:
                 os.environ.pop("SCHARF", None)
             try:
-                with patcht(m, STAND_PFAD=stand_datei, LEDGER_PFAD=ledger_pfad, neuer_shop=lambda: shop, jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
+                with patcht(m, STAND_PFAD=stand_datei, LEDGER_PFAD=ledger_pfad, GEDAECHTNIS_PFAD=ged or gedaechtnis_pfad, neuer_shop=lambda: shop, jetzt_utc=lambda: JETZT_T), \
+                        contextlib.redirect_stdout(puffer):
                     rc = m.main(argv)
             finally:
                 os.environ.pop("SCHARF", None)
@@ -1527,24 +1794,35 @@ def gruppe_aufrufe(m, c):
             json.dump(leer, f)
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], True, shop, stand_datei=pfad0)
-        c.gleich("N0 keine Urteile: Exit 0, nichts gelesen, nichts geschrieben, kein Ledger angelegt", (rc, shop.lese, shop.schreib, os.path.exists(ledger_pfad)), (0, [], [], False))
-        c.gleich("N0 keine Urteile: Schlusszeile mit Nullen", z[-1], "GOOGLE-URTEILE: 0 Urteile ohne Ziel · 0 getaggt · 0 schon getaggt · 0 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+        c.gleich("N0 keine Urteile: Exit 0, nichts gelesen, nichts geschrieben, kein Ledger, kein Gedächtnis angelegt", (rc, shop.lese, shop.schreib, os.path.exists(ledger_pfad), os.path.exists(gedaechtnis_pfad)),
+                 (0, [], [], False, False))
+        c.gleich("N0 keine Urteile: Schlusszeile mit Nullen", z[-1], "GOOGLE-URTEILE: 0 Urteile ohne Ziel · 0 getaggt · 0 schon getaggt · 0 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                 " · live bestätigt 0 · nicht prüfbar 0 · Meldung weg 0 · aus dem Gedächtnis 0")
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], False, shop)
-        c.gleich("N1 Trockenlauf: Exit 0, nichts geschrieben, kein Ledger angelegt", (rc, shop.schreib, os.path.exists(ledger_pfad)), (0, [], False))
+        c.gleich("N1 Trockenlauf: Exit 0, nichts geschrieben, weder Ledger noch Gedächtnis angelegt", (rc, shop.schreib, os.path.exists(ledger_pfad), os.path.exists(gedaechtnis_pfad)), (0, [], False, False))
         c.gleich("N1 Trockenlauf: die LETZTE Zeile ist die Schlusszeile im festen Format",
-                 z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 würde taggen · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+                 z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 würde taggen · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                 " · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0")
         c.wahr("N1 Trockenlauf: Kopfzeile nennt TROCKENLAUF und das Alter des Stands", z[0].startswith("GOOGLE-URTEILE · TROCKENLAUF") and "11.2 h alt" in z[0])
         c.wahr("N1 Trockenlauf: nur die Schlusszeile beginnt mit «GOOGLE-URTEILE: »", sum(1 for x in z if x.startswith("GOOGLE-URTEILE: ")) == 1)
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], True, shop)
         c.gleich("N2 scharf: Exit 0, vier tagsAdd, Ledger mit vier Zeilen", (rc, len(shop.schreib), len(open(ledger_pfad, encoding="utf-8").read().splitlines())), (0, 4, 4))
-        c.gleich("N2 scharf: Schlusszeile «4 getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 getaggt · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+        c.gleich("N2 scharf: Schlusszeile «4 getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 getaggt · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                 " · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0")
+        ged = m.Gedaechtnis(gedaechtnis_pfad).lesen()
+        c.gleich("N2 scharf: das Gedächtnis hat vier «gesehen» und vier «erledigt» (alles erledigt, nichts offen)", (sorted(z2["zustand"] for z2 in ged.zeilen), ged.offen()), (["erledigt"] * 4 + ["gesehen"] * 4, []))
+        c.gleich("N2 scharf: das Gedächtnis trägt den Stand des Laufs und die vier Handles", sorted({(z2["stand"], z2["handle"]) for z2 in ged.zeilen}), sorted(("2026-12-07T13:47Z", h) for h in ECHTE_HANDLES))
         rc, z = lauf([], True, shop)
         c.gleich("N3 zweiter scharfer Lauf: Exit 0, nichts erneut geschrieben, Ledger unverändert", (rc, len(shop.schreib), len(open(ledger_pfad, encoding="utf-8").read().splitlines())), (0, 4, 4))
-        c.gleich("N3 zweiter Lauf: «4 schon getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt · 4 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+        c.gleich("N3 zweiter Lauf: «4 schon getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt · 4 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                 " · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0")
+        c.gleich("N3 zweiter Lauf: das Gedächtnis wächst nicht (derselbe Stand ist schon eingetragen)", len(open(gedaechtnis_pfad, encoding="utf-8").read().splitlines()), 8)
+        vorher = (open(ledger_pfad, "rb").read(), open(gedaechtnis_pfad, "rb").read())
         rc, z = lauf(["--zurueck"], False, shop)
         c.gleich("N4 Rückweg ohne SCHARF: Trockenlauf (Exit 0, keine neue Schreibabfrage)", (rc, len(shop.schreib)), (0, 4))
+        c.gleich("N4 Rückweg ohne SCHARF: Ledger und Gedächtnis Byte für Byte unverändert", (open(ledger_pfad, "rb").read(), open(gedaechtnis_pfad, "rb").read()), vorher)
         c.wahr("N4 Rückweg: eigene Schlusszeile", z[-1].startswith("GOOGLE-URTEILE-ZURUECK: 4 eigene Tags laut Ledger · 4 würde entfernen"))
         rc, z = lauf(["--zurueck"], True, shop)
         c.gleich("N5 Rückweg scharf: Exit 0, vier tagsRemove", (rc, [s[0] for s in shop.schreib].count("tagsRemove")), (0, 4))
@@ -1568,14 +1846,18 @@ def gruppe_aufrufe(m, c):
         c.wahr("N9 unbekannte Aufrufform: Exit 3 mit Hilfe", rc == 3 and "erlaubt" in z[-1])
         # Rücklesen negativ → Exit 2, Schlusszeile bleibt die letzte Zeile
         os.remove(ledger_pfad)
+        os.remove(gedaechtnis_pfad)
         rc, z = lauf([], True, AttrappeShop(m, vier_produkte(), vergisst=True))
         c.wahr("N10 Rücklesen negativ: Exit 2, die letzte Zeile ist trotzdem die Schlusszeile, davor steht das Handle",
                rc == 2 and z[-1].startswith("GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt") and any("RÜCKLESEN NEGATIV" in x and ECHTE_HANDLES[0] in x for x in z))
+        ged = m.Gedaechtnis(gedaechtnis_pfad).lesen()
+        c.gleich("N10 Rücklesen negativ: die vier Vormerkungen bleiben OFFEN (nichts erledigt), der nächste Lauf versucht es wieder", ([z2["zustand"] for z2 in ged.zeilen], len(ged.offen())), (["gesehen"] * 4, 4))
         # kein Token: das ECHTE neuer_shop() verweigert (Exit 3), bevor irgendetwas gelesen oder geschrieben wird
         alt_env = os.environ.pop("SHOPIFY_ADMIN_TOKEN", None)
         try:
             puffer = io.StringIO()
-            with patcht(m, STAND_PFAD=stand_pfad, LEDGER_PFAD=ledger_pfad, TOKEN_DATEI=os.path.join(td, "kein-token.txt"), jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
+            with patcht(m, STAND_PFAD=stand_pfad, LEDGER_PFAD=ledger_pfad, GEDAECHTNIS_PFAD=gedaechtnis_pfad, TOKEN_DATEI=os.path.join(td, "kein-token.txt"),
+                        jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
                 rc = m.main([])
         finally:
             if alt_env is not None:
@@ -1588,7 +1870,7 @@ def gruppe_aufrufe(m, c):
         with open(pfad4, "w", encoding="utf-8") as f:
             json.dump(benannt, f)
         shop = AttrappeShop(m, vier_produkte())
-        rc, z = lauf([], False, shop, stand_datei=pfad4)
+        rc, z = lauf([], False, shop, stand_datei=pfad4, ged=os.path.join(td, "ged-n14-gibt-es-nicht.tsv"))
         c.gleich("N14 Meldungen mit benannten Zielen: Exit 0, nur das «Adult-oriented»-Urteil, Info-Zeile statt Urteil", (rc, shop.lese, any(x.lstrip().startswith("Info: «Restricted adult content» 3 Meldung(en)") for x in z)),
                  (0, [ECHTE_HANDLES[3]], True))
         # Shopify beim Lesen nicht erreichbar → Exit 3 vor jedem Schreiben
@@ -1596,8 +1878,11 @@ def gruppe_aufrufe(m, c):
             def lies_handle(self, handle):
                 raise m.ShopFehler("Probe: Verbindung abgelehnt")
         taub = Taub(m, vier_produkte())
+        os.remove(gedaechtnis_pfad)
         rc, z = lauf([], True, taub)
         c.gleich("N11 Shopify beim Lesen nicht erreichbar: Exit 3 mit Grund, kein Schreiben", (rc, taub.schreib, "Probe: Verbindung abgelehnt" in z[-1]), (3, [], True))
+        ged = m.Gedaechtnis(gedaechtnis_pfad).lesen()
+        c.gleich("N11 …aber die Urteile sind VORGEMERKT (Write-ahead: ein inzwischen überschriebener Stand verliert sie nicht), offen, nichts im Ledger", (len(ged.offen()), os.path.exists(ledger_pfad)), (4, False))
         # unzugeordnete Klasse → in der Schlusszeile, ⚠️-Zeile davor, kein Schreiben dafür
         s = stand_mit(lambda x: (x["klassen"].update({"Guns and Parts": 3}), x["handles"].update({"Guns and Parts": ["g-1", "g-2", "g-3"]}), x["ziel_leer"].update({"Guns and Parts": 3})))
         pfad3 = os.path.join(td, "unbekannt.json")
@@ -1607,6 +1892,31 @@ def gruppe_aufrufe(m, c):
         rc, z = lauf([], False, shop, stand_datei=pfad3)
         c.gleich("N12 unbekannte Klasse: Exit 0, Zahl in der Schlusszeile, Namen in einer ⚠️-Zeile, nichts dafür geschrieben/gelesen", (rc, z[-1].split(" · ")[4], any(x.lstrip().startswith("⚠️ UNZUGEORDNET «Guns and Parts»") for x in z), "g-1" in shop.lese),
                  (0, "1 unzugeordnet", True, False))
+        # Gedächtnis kaputt → Exit 3 (mit und ohne SCHARF), nichts geschrieben, nichts gelesen
+        kaputt = os.path.join(td, "ged-kaputt.tsv")
+        with open(kaputt, "w", encoding="utf-8") as f:
+            f.write("kaputte zeile\n")
+        for scharf_, name in ((False, "Trockenlauf"), (True, "scharf")):
+            shop = AttrappeShop(m, vier_produkte())
+            rc, z = lauf([], scharf_, shop, ged=kaputt)
+            c.gleich(f"N15 Gedächtnis kaputt ({name}): Exit 3 mit Zeilennummer, nichts gelesen, nichts geschrieben", (rc, "Gedächtnis" in z[-1] and "Zeile 1 unlesbar" in z[-1], shop.lese, shop.schreib), (3, True, [], []))
+        # Der Stand wurde inzwischen überschrieben (leer), das Gedächtnis kennt zwei offene Urteile aus dem Vortag → sie werden trotzdem bearbeitet
+        ged_pfad = os.path.join(td, "ged-vortag.tsv")
+        with open(ged_pfad, "w", encoding="utf-8") as f:
+            for h, k in ((ECHTE_HANDLES[1], "Restricted adult content"), (ECHTE_HANDLES[2], "Restricted adult content")):
+                f.write("\t".join(["2026-12-07T13:50:00Z", "2026-12-07T13:47Z", h, k, "gesehen"]) + "\n")
+        if True:
+            shop = AttrappeShop(m, vier_produkte())
+            rc, z = lauf([], False, shop, stand_datei=pfad0, ged=ged_pfad)
+            c.gleich("N16 Trockenlauf mit überschriebenem Stand: die zwei Vormerkungen kommen aus dem Gedächtnis, Schlusszeile nennt sie, nichts geschrieben",
+                     (rc, z[-1], shop.schreib, len(open(ged_pfad, encoding="utf-8").read().splitlines())),
+                     (0, "GOOGLE-URTEILE: 2 Urteile ohne Ziel · 2 würde taggen · 0 schon getaggt · 0 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                         " · live bestätigt 0 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 2", [], 2))
+            c.wahr("N16 die Ausgabe sagt, dass die Urteile aus früheren Ständen stammen und nennt die Handles", any(x.lstrip().startswith("Gedächtnis: 2 Urteil(e) aus früheren Ständen") and ECHTE_HANDLES[1] in x for x in z))
+            shop = AttrappeShop(m, vier_produkte())
+            rc, z = lauf([], True, shop, stand_datei=pfad0, ged=ged_pfad)
+            c.gleich("N16 scharf: beide werden getaggt (Exit 0), die Vormerkungen sind danach erledigt", (rc, [s[1] for s in shop.schreib], len(m.Gedaechtnis(ged_pfad).lesen().offen())),
+                     (0, ["gid://shopify/Product/101", "gid://shopify/Product/102"], 0))
 
 
 def gruppe_verdrahtung(m, c):
@@ -1672,8 +1982,15 @@ def kette_proben(m, c, srv, gesehen, antworten):
     token = "probe-token-0123456789abcdef"
     url = f"http://127.0.0.1:{srv.server_address[1]}/admin/api/2026-01/graphql.json"
 
-    def produkt(i, tags):
-        return {"id": f"gid://shopify/Product/{100 + i}", "handle": ECHTE_HANDLES[i], "status": "ACTIVE", "tags": tags, "publishedOnPublication": i in (0, 3)}
+    def feedback(meldungen):
+        return None if not meldungen else {"details": [{"app": {"title": "Shop"}, "messages": [{"message": "Dieses Produkt ist in Shop nicht auffindbar"}]},
+                                                       {"app": {"title": "Google & YouTube"}, "messages": [{"message": t} for t in meldungen]}]}
+
+    def produkt(i, tags, meldungen=None):
+        """meldungen=None: die Standard-Lage (Shaper und Porenreiniger im Kanal MIT Meldung, die zwei anderen ausserhalb: feedback null); sonst die gegebenen Meldungen. Nur die LESE-Abfrage fragt feedback ab."""
+        p = {"id": f"gid://shopify/Product/{100 + i}", "handle": ECHTE_HANDLES[i], "status": "ACTIVE", "tags": tags, "publishedOnPublication": i in (0, 3)}
+        p["feedback"] = feedback(LIVE_STANDARD[i] if meldungen is None else meldungen)
+        return p
 
     def ok(daten):
         return (200, json.dumps({"data": daten}))
@@ -1681,10 +1998,12 @@ def kette_proben(m, c, srv, gesehen, antworten):
     schreiben = []
     for i in range(4):
         schreiben.append(ok({"tagsAdd": {"node": {"id": f"gid://shopify/Product/{100 + i}"}, "userErrors": []}}))
-        schreiben.append(ok({"product": produkt(i, ["dropship", "google-gesperrt-adult"])}))
-    schluss = "GOOGLE-URTEILE: 4 Urteile ohne Ziel · {} · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+        rueck = produkt(i, ["dropship", "google-gesperrt-adult"])
+        del rueck["feedback"]     # das Rücklesen nach dem Schreiben fragt kein feedback ab (Q_LESEN_ID)
+        schreiben.append(ok({"product": rueck}))
+    schluss = "GOOGLE-URTEILE: 4 Urteile ohne Ziel · {} · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0"
     with wegwerf_verzeichnis() as td:
-        stand, ledger = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv")
+        stand, ledger, gedaechtnis = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv"), os.path.join(td, "gedaechtnis.tsv")
         with open(stand, "w", encoding="utf-8") as f:
             json.dump(echter_stand(), f)
 
@@ -1698,8 +2017,8 @@ def kette_proben(m, c, srv, gesehen, antworten):
             else:
                 os.environ.pop("SCHARF", None)
             try:
-                with patcht(m, API_URL=url, _ssl_kontext=lambda: None, lies_token=lambda: token, STAND_PFAD=stand, LEDGER_PFAD=ledger, jetzt_utc=lambda: JETZT_T,
-                            time=FalscheZeit()), contextlib.redirect_stdout(puffer):
+                with patcht(m, API_URL=url, _ssl_kontext=lambda: None, lies_token=lambda: token, STAND_PFAD=stand, LEDGER_PFAD=ledger, GEDAECHTNIS_PFAD=gedaechtnis,
+                            jetzt_utc=lambda: JETZT_T, time=FalscheZeit()), contextlib.redirect_stdout(puffer):
                     rc = m.main([])
             finally:
                 os.environ.pop("SCHARF", None)
@@ -1729,10 +2048,14 @@ def kette_proben(m, c, srv, gesehen, antworten):
         rc, z, anfragen = lauf(True, schon)
         c.gleich("K3 zweiter scharfer Lauf über HTTP: Exit 0, nur 4 Leseanfragen, Ledger unverändert (4 Zeilen)",
                  (rc, len(anfragen), any("mutation" in a["query"] for a in anfragen), len(m.Ledger(ledger).lesen().zeilen)), (0, 4, False, 4))
-        c.gleich("K3 Schlusszeile «4 schon getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt · 4 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+        c.gleich("K3 Schlusszeile «4 schon getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt · 4 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+                 " · live bestätigt 2 · nicht prüfbar 2 · Meldung weg 0 · aus dem Gedächtnis 0")
         # Shopify lehnt das Tag ab (userErrors) UND das Rücklesen zeigt es nicht: Exit 2 mit Handle, nichts im Ledger
         os.remove(ledger)
-        abgelehnt = lesen[:1] + [ok({"tagsAdd": {"node": None, "userErrors": [{"field": ["id"], "message": "Probe-Ablehnung"}]}}), ok({"product": produkt(0, ["dropship"])})]
+        rueck0 = produkt(0, ["dropship"])
+        del rueck0["feedback"]
+        abgelehnt = [ok({"productByHandle": produkt(0, ["dropship"], [LIVE_MELDUNG["Illegal drugs"]])}),
+                     ok({"tagsAdd": {"node": None, "userErrors": [{"field": ["id"], "message": "Probe-Ablehnung"}]}}), ok({"product": rueck0})]
         stand1 = stand_mit(lambda x: (x["klassen"].pop("Restricted adult content"), x["handles"].pop("Restricted adult content"), x["klassen"].update({"Illegal drugs": 1}),
                                       x["handles"].update({"Illegal drugs": [ECHTE_HANDLES[0]]}), x["ziel_leer"].clear(), x["ziel_leer"].update({"Illegal drugs": 1}),
                                       x["klassen"].pop("Adult-oriented content"), x["handles"].pop("Adult-oriented content")))
@@ -1834,7 +2157,7 @@ def gruppe_block(m, c):
                     f"spec = importlib.util.spec_from_file_location('gut_echt', {os.path.abspath(__file__)!r})\n"
                     "g = importlib.util.module_from_spec(spec); sys.modules['gut_echt'] = g; spec.loader.exec_module(g)\n"
                     f"g.TOKEN_DATEI = {os.path.join(wurzel, 'marken', 'kein-token.txt')!r}; g.API_URL = 'http://127.0.0.1:1/x'\n"
-                    f"g.STAND_PFAD = {stand!r}; g.LEDGER_PFAD = {os.path.join(wurzel, 'dropship', 'led.tsv')!r}\n"
+                    f"g.STAND_PFAD = {stand!r}; g.LEDGER_PFAD = {os.path.join(wurzel, 'dropship', 'led.tsv')!r}; g.GEDAECHTNIS_PFAD = {os.path.join(wurzel, 'dropship', 'ged.tsv')!r}\n"
                     "g.jetzt_utc = lambda: g.datetime.datetime(2026, 12, 8, 2, 0)\n"
                     "sys.exit(g.main([]))\n")
         rc, a, log = lauf(td, "token", echtes_skript)
@@ -1932,8 +2255,16 @@ MUTANTEN = [
 ]
 
 
-def mutationsprobe():
-    """Jede Schutzbedingung wird im Programmkopf einer KOPIE gebrochen; der Selbsttest der Kopie MUSS fallen. → (erkannt, Fehlerliste)."""
+def abschirmen(m, td):
+    """Lenkt die drei Dateipfade des Moduls m auf Wegwerf-Dateien in td. GEMESSEN 08.12.2026: ein Test, der main() mit SCHARF ruft und einen Pfad vergisst, hätte das ECHTE Gedächtnis
+    beschrieben — der Selbsttest darf nie ins Repo schreiben, also gilt die Abschirmung für das echte Modul, die Kontrollkopie und jeden Mutanten, nicht die Sorgfalt des einzelnen Tests."""
+    m.STAND_PFAD = os.path.join(td, "abgeschirmt-stand.json")
+    m.LEDGER_PFAD = os.path.join(td, "abgeschirmt-ledger.tsv")
+    m.GEDAECHTNIS_PFAD = os.path.join(td, "abgeschirmt-gedaechtnis.tsv")
+
+
+def mutationsprobe(td):
+    """Jede Schutzbedingung wird im Programmkopf einer KOPIE gebrochen; der Selbsttest der Kopie MUSS fallen. → (erkannt, Fehlerliste). td: Wegwerf-Verzeichnis für die Abschirmung."""
     kopf = kopf_quelle()
     erkannt, fehler = 0, []
     for name, alt, neu in MUTANTEN:
@@ -1943,6 +2274,7 @@ def mutationsprobe():
             continue
         try:
             m = lade_kopf(kopf.replace(alt, neu, 1))
+            abschirmen(m, td)
         except Exception as e:  # noqa: BLE001
             fehler.append(f"Mutant «{name}» nicht ladbar: {type(e).__name__}: {e}")
             continue
@@ -1958,13 +2290,19 @@ def selbsttest():
     faulthandler.dump_traceback_later(60, exit=True)   # Wache gegen eine hängende Probe (die Tagesprüfung hat 300 s)
     t0 = time.time()
     echt = sys.modules[__name__]
+    pfade_alt = (echt.STAND_PFAD, echt.LEDGER_PFAD, echt.GEDAECHTNIS_PFAD)
     try:
-        n1, f1 = faelle(echt)
-        n2, f2 = echt_faelle(echt)
-        # Kontrolle: der Programmkopf allein (ungeändert) besteht dieselben Kanarienvögel — sonst zählt kein «erkannt»
-        _n3, f3 = faelle(lade_kopf(kopf_quelle(), "kontrolle"))
-        erkannt, fm = mutationsprobe()
+        with wegwerf_verzeichnis() as td:
+            abschirmen(echt, td)    # ab hier zeigen STAND_/LEDGER_/GEDAECHTNIS_PFAD des Werkzeugs auf Wegwerf-Dateien: auch ein vergessenes patcht() kann das Repo nicht berühren
+            n1, f1 = faelle(echt)
+            n2, f2 = echt_faelle(echt)
+            # Kontrolle: der Programmkopf allein (ungeändert) besteht dieselben Kanarienvögel — sonst zählt kein «erkannt»
+            kontrolle = lade_kopf(kopf_quelle(), "kontrolle")
+            abschirmen(kontrolle, td)
+            _n3, f3 = faelle(kontrolle)
+            erkannt, fm = mutationsprobe(td)
     finally:
+        echt.STAND_PFAD, echt.LEDGER_PFAD, echt.GEDAECHTNIS_PFAD = pfade_alt
         http_stop()
         faulthandler.cancel_dump_traceback_later()
     fehler = f1 + f2 + [f"Kontrolle (ungeänderter Kopf): {x}" for x in f3] + fm

@@ -88,6 +88,10 @@ MARKEN = [
     ("blocks/buy-buttons.liquid", "lspod-leiste__button", "der Knopf der POD-Leiste selbst (CSS-Klasse), nicht nur der Kommentar — an ihm misst tools/pod_kaufleiste_wache.mjs"),
     ("blocks/buy-buttons.liquid", "LX-RIZINUS-SCHWARZ-0712", "Rizinus-Wickel (Gewinnerseite): ein Tipp auf «Schwarz» (oder auf Knöpfe/Gummiband bei Schwarz) endet nie mehr in «Nicht verfügbar», das Skript schaltet auf die nächste vorhandene Ausführung (08.12.2026, dropship/rizinus-schwarz-0712/apply.mjs; Rückweg ZURUECK=1 LIVE=1)"),
     ("blocks/buy-buttons.liquid", "data-lx-rz-varianten", "Rizinus-Block: die Variantenliste (JSON) ist da, nicht nur der Kommentar — ohne sie tut das Skript nichts und «Schwarz» führt wieder in «Nicht verfügbar»"),
+    ("assets/sticky-add-to-cart.js", "LX-KAUFLEISTE-ZWEITER-TIPP-0712", "Kaufleiste am Handy: Tipp 1 springt zur Auswahl, Tipp 2 legt die angezeigte Ausführung ein, die Ausführung steht im Knopftext (08.12.2026, dropship/zweiter-tipp-0712/apply.mjs; Rückweg ZURUECK=1 LIVE=1)"),
+    ("assets/sticky-add-to-cart.js", "#lxBereitZeigen(an) {", "zweiter Tipp: die Methode des Zustands «bereit» selbst, nicht nur der Kommentar — ohne sie zeigt der Knopf die Ausführung nicht"),
+    ("assets/sticky-add-to-cart.js", "this.#lxBereitSeit < 700) return;", "zweiter Tipp: die Tipp-Logik (Doppeltipp-Sperre 0,7 s) — ohne diese Zeile springt die Leiste bei jedem Tipp wieder zur Auswahl und legt nie ein"),
+    ("assets/sticky-add-to-cart.js", "lx-kaufleiste-zweiter-tipp-0712", "zweiter Tipp: der Stil-Block des Zustands «bereit» (id des style-Elements) — ohne ihn bleibt der Knopf bei «Auswählen»/Symbol"),
 ]
 
 
@@ -155,6 +159,19 @@ def selbsttest():
     d3 = {k: v for k, v in dateien.items() if k != "snippets/pagination-controls.liquid"}
     ok(any("fehlt" in x and "pagination-controls.liquid" in x for x in befunde(d3.get, testmarken)), "Datei fehlt → Befund")
     ok(all(any(m[1] == x for m in MARKEN) for x in ("LUX-BLOG-PAGINATE", "LUX-SEITENNAV")), "echte Liste trägt Blog- und Pilot-Marke")
+    # 08.12.2026 Kaufleisten am Handy: die drei Marken stehen in der echten Liste, und fehlt eine in der Live-Datei, schlägt die Wache an (Mutationsprobe)
+    kauf = [m for m in MARKEN if m[1] in ("LX-KAUFLEISTE-POD-0712", "LX-RIZINUS-SCHWARZ-0712", "LX-KAUFLEISTE-ZWEITER-TIPP-0712")]
+    ok(len({m[1] for m in kauf}) == 3, "echte Liste trägt die Marken POD-Leiste, Rizinus-Schwarz und zweiter Tipp")
+    voll = {"blocks/buy-buttons.liquid": " ".join(m[1] for m in MARKEN if m[0] == "blocks/buy-buttons.liquid"),
+            "assets/sticky-add-to-cart.js": " ".join(m[1] for m in MARKEN if m[0] == "assets/sticky-add-to-cart.js")}
+    ok(befunde(voll.get, [m for m in MARKEN if m[0] in voll]) == [], "Kaufleisten-Dateien mit allen ihren Marken → keine Befunde")
+    for marke in ("LX-KAUFLEISTE-POD-0712", "LX-RIZINUS-SCHWARZ-0712", "LX-KAUFLEISTE-ZWEITER-TIPP-0712"):
+        datei = next((m[0] for m in kauf if m[1] == marke), None)
+        if datei is None:
+            continue   # fehlt schon in der Liste: der Test oben hat es gemeldet
+        mut = dict(voll, **{datei: voll[datei].replace(marke, "")})
+        b2 = befunde(mut.get, [m for m in MARKEN if m[0] in voll])
+        ok(any(marke in x for x in b2), f"Mutation: Marke {marke} fehlt in {datei} → Befund ({b2[:1]})")
     import tempfile
     tmp = os.path.join(tempfile.mkdtemp(), "s.json")
     jetzt = dt.datetime(2026, 10, 22, 12, 0)

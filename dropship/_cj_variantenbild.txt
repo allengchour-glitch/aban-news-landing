@@ -10581,3 +10581,7 @@ gid://shopify/Product/15510800728449	zugeordnet	5	Damen Shorts mit Print und sei
 gid://shopify/Product/15510916301185	zugeordnet	6	Loose Fit Halbarm-Shirt mit Schmetterlings-Print
 gid://shopify/Product/15516304441729	zugeordnet	36	Elegantes Business-Midikleid mit Rüschenärmeln
 gid://shopify/Product/15518233952641	zugeordnet	12	Atmungsaktive Mesh-Sneaker im Candy-Look
+gid://shopify/Product/15490098594177	zugeordnet	16	Stiletto-Sandalen mit spitzer Zehe
+gid://shopify/Product/15490098659713	zugeordnet	18	Faltbare High Heels aus Schafsleder
+gid://shopify/Product/15490129985921	zugeordnet	24	Casual Hemdenjacke
+gid://shopify/Product/15490130149761	zugeordnet	72	Herren Kurzarmhemd mit Print

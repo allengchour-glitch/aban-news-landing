@@ -324,7 +324,7 @@ def selbsttest():
         n[0] += 1
         if ist != soll:
             fehler.append(f"{name}: {ist!r} ≠ {soll!r}")
-    etikett = "To: Max Muster\nTel: +32479365702\nAddress: Musterstrasse 19 Brussels, Belgium\nZIP: 1831"
+    etikett = "To: Max Muster\nTel: +32470000000\nAddress: Musterstrasse 19 Musterstadt, Belgium\nZIP: 1000"   # erfundene Testdaten (nie Daten aus echten Etiketten verwenden)
     chat = "Order inquiry Order status: Awaiting shopper confirmation Sorry, this item cannot be shipped immediately, please apply for a refund. Alibaba Translate Store seller chat message"
     produkt = "Quartz 5ATM"
     datum = "2026/1/4 17:44"

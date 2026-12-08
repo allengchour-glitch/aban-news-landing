@@ -1122,19 +1122,19 @@
 #ohne-treffer 2026-12-08 search:laptop stand aluminum
 #ohne-treffer 2026-12-08 search:webcam cover slider
 #done search:pearl stud earrings
-search:minimalist ring set
-search:small hoop earrings
-search:hair claw clips set
-search:leather wallet men slim
-search:crossbody bag women small
-search:watch box organizer
-search:leather bracelet braided men
-search:fairy string lights
-search:faux plant pot
-search:velvet cushion cover
-search:glass vase
-search:photo wall collage frames
-search:silent wall clock
-search:round wall mirror
-search:table runner linen
-search:tabletop led lamp
+#ohne-treffer 2026-12-08 search:minimalist ring set
+#done search:small hoop earrings
+#done search:hair claw clips set
+#done search:leather wallet men slim
+#done search:crossbody bag women small
+#done search:watch box organizer
+#done search:leather bracelet braided men
+#done search:fairy string lights
+#ohne-treffer 2026-12-08 search:faux plant pot
+#done search:velvet cushion cover
+#ohne-treffer 2026-12-08 search:glass vase
+#ohne-treffer 2026-12-08 search:photo wall collage frames
+#done search:silent wall clock
+#done search:round wall mirror
+#done search:table runner linen
+#done search:tabletop led lamp

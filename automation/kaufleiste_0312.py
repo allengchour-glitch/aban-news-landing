@@ -46,6 +46,25 @@ BILANZ = (("if", "endif"), ("unless", "endunless"), ("for", "endfor"), ("capture
 MD5_VORHER = {LIQUID: "3ff540b0d14d2b5f45572039a9c02ffb", JS: "dd518fff0e5f36d1b751016d0ea41ef3"}
 MD5_NACHHER = {LIQUID: "7cfdd89f65926b19c5ad06f1de8d1bf6", JS: "23829757ba81b4795906bdce47dce0c6"}
 
+# 08.12.2026: über dem A1-Stand liegt im Theme die Änderung «zweiter Tipp» (Marke ZWEITER, dropship/zweiter-tipp-0712/apply.mjs; sie erweitert zwei der hier eingefügten Stücke).
+# Der A1-Vergleich (zeile / --pruefen) zieht sie vorher mit DEMSELBEN Werkzeug wieder ab (apply.mjs --ohne-aenderung = entfernen()), damit A1 weiter streng gegen den eigenen Stand geprüft wird
+# und kein Dauer-Fehlalarm «veraltet oder halb» entsteht. Schreiben (SCHARF=1) bleibt bei der Marke gesperrt: erst den zweiten Tipp zurücknehmen (ZURUECK=1 LIVE=1 node …/apply.mjs).
+ZWEITER = "LX-KAUFLEISTE-ZWEITER-TIPP-0712"
+ZWEITER_APPLY = os.path.join(REPO, "dropship", "zweiter-tipp-0712", "apply.mjs")
+NODE = "/opt/node22/bin/node"
+
+
+def ohne_zweiten_tipp(text):
+    """Text ohne die Änderung «zweiter Tipp» (ohne Marke, ohne Node oder bei Fehler: unverändert → der Vergleich meldet dann wie bisher «halb»)."""
+    if not text or ZWEITER not in text:
+        return text
+    try:
+        r = subprocess.run([NODE if os.path.exists(NODE) else "node", ZWEITER_APPLY, "--ohne-aenderung"], input=text, capture_output=True, text=True, timeout=60)
+    except Exception:
+        return text
+    return r.stdout if r.returncode == 0 and r.stdout else text
+
+
 ATTR_ALT = "data-default-variant-title=\"{{ 'products.product.default_title' | t }}\"\n  >"
 ATTR_NEU = ("data-default-variant-title=\"{{ 'products.product.default_title' | t }}\"\n"
             "    data-lx-leiste=\"{% if product.handle == 'rizinusol-wickel-wiederverwendbar-bauch-nacken' %}aus{% else %}an{% endif %}\"\n  >")
@@ -110,7 +129,9 @@ def unpatch(datei, raw, ers=None):
     if datei == LIQUID and MARKE in t:
         # ein älterer CSS-Block (anderer Wortlaut): von der Anfangs- bis zur Schlussmarke samt Zeilenumbruch entfernen
         t = re.sub(r"  /\* " + MARKE + r" .*?/\* /" + MARKE + r" \*/\n", "", t, count=1, flags=re.S)
-    if MARKE in t:
+    # «LX-KAUFLEISTE-0312b» (Sprungziel der Auswahl, Nachbesserung vom 03.12. spät, #lxZurAuswahl) ist ein eigenes späteres Stück und gehört NICHT zu den hier eingefügten: es darf stehen bleiben
+    # (bis 08.12.2026 meldete der Vergleich deswegen «veraltet oder halb», auch auf dem unveränderten A1-Stand — gemessen an der Sicherung vor dem zweiten Tipp)
+    if re.search(re.escape(MARKE) + r"(?!b)", t):
         return raw, "anker"          # ein Rest der Marke ausserhalb unserer Stücke → nicht raten
     return t, ("zurueck" if t != raw else "schon")
 
@@ -196,6 +217,8 @@ def zeile(dateien):
     fehlt, alt = [], []
     for d in (LIQUID, JS):
         t = dateien.get(d)
+        if d == JS:
+            t = ohne_zweiten_tipp(t)
         if t is None or MARKE not in t:
             fehlt.append(d)
         elif patch(d, t, ers)[1] != "schon":
@@ -270,6 +293,27 @@ def selbsttest():
         f.append("zeile: gepatcht ≠ ✓")
     if "⚠️" not in zeile({LIQUID: liquid, JS: n_j}):
         f.append("zeile: Marke fehlt → kein ⚠️")
+    # 08.12.2026: mit der Änderung «zweiter Tipp» darüber bleibt A1 grün; fehlt die A1-Marke darunter, schlägt es weiter an (Quelle: die echte A1-Fassung aus der Sicherung des zweiten Tipps)
+    a1_echt = os.path.join(REPO, "dropship", "zweiter-tipp-0712", "sicherung", "sticky-add-to-cart.js.vor-zweiter-tipp-0712")
+    if os.path.exists(a1_echt) and os.path.exists(NODE):
+        sich = open(a1_echt, encoding="utf-8").read()
+        if "✓" not in zeile({LIQUID: n_l, JS: sich}):
+            f.append("zeile: echte A1-Fassung (Sicherung) ≠ ✓")
+        with tempfile.TemporaryDirectory() as td:
+            aus = os.path.join(td, "mit.js")
+            r = subprocess.run([NODE, ZWEITER_APPLY, "--ausgabe", aus], capture_output=True, text=True, timeout=60, env=dict(os.environ, SPIEGEL=a1_echt))
+            if r.returncode != 0 or not os.path.exists(aus):
+                f.append("zweiter Tipp: --ausgabe scheitert: " + (r.stderr or r.stdout)[:120])
+            else:
+                mit = open(aus, encoding="utf-8").read()
+                if ZWEITER not in mit or mit == sich:
+                    f.append("zweiter Tipp: Überlagerung nicht erzeugt")
+                elif "✓" not in zeile({LIQUID: n_l, JS: mit}):
+                    f.append("zeile: A1 + zweiter Tipp ≠ ✓ (Fehlalarm «veraltet oder halb»)")
+                if "⚠️" not in zeile({LIQUID: n_l, JS: mit.replace(MARKE, "LX-WEG")}):
+                    f.append("zeile: A1-Marke fehlt unter dem zweiten Tipp → kein ⚠️")
+                if "⚠️" not in zeile({LIQUID: n_l, JS: mit.replace("#lxGewaehlt = false;", "#lxGewaehlt = true;", 1)}):
+                    f.append("zeile: A1-Stück verändert unter dem zweiten Tipp → kein ⚠️")
     # Inhalt: ehrlich (kein Timer, keine Knappheit, kein Rabatt, keine Datumszusage) — nur die Texte, die die Kundin sieht
     c = css()
     sichtbar = " ".join(re.findall(r"content:\s*'([^']*)'", c)).lower()
@@ -311,6 +355,10 @@ def main():
     if "--pruefen" in sys.argv:
         print(zeile({d: dat[d][0] for d in dat}))
         return 0
+    if ZWEITER in dat[JS][0]:
+        print(f"KAUFLEISTE: {JS} trägt {ZWEITER} (08.12.2026, dropship/zweiter-tipp-0712) — nichts geändert. Soll A1 neu geschrieben oder zurückgenommen werden: "
+              "zuerst ZURUECK=1 LIVE=1 node dropship/zweiter-tipp-0712/apply.mjs, dann diesen Lauf, dann den zweiten Tipp wieder einbauen (LIVE=1 node …/apply.mjs)")
+        return 2
     ers = ersetzungen()
     plan = {}
     for d in (JS, LIQUID):           # Reihenfolge des Schreibens: JS zuerst (mit altem Liquid verhält sich die Seite wie vorher)
