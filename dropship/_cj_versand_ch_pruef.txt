@@ -17623,3 +17623,4 @@ solar-ultraschall-tier-und-nagerschreck-630600	2607281108261632100	7	12.09	ok	la
 herren-kurzarmhemd-einfarbig-slim-fit-623800	2607281645331624600	16	7.25	ok	landeseite
 herren-stretchhemd-mit-karo-und-streifenmuster-634800	2607281227221631000	16	7.43	ok	landeseite
 kinder-badetuch-aus-reiner-baumwolle-638900	2607290226481639500	16	9.19	ok	landeseite
+ohrringe-blue-lotus-mit-zirkonia-einlage-602900	2607281121461603600	16	4.40	ok	landeseite
