@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T19:05Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T20:16Z
 
-Aktive gescannt: 40 · ohne Kategorie: 40 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 32 · Fehler: 0
+Aktive gescannt: 46 · ohne Kategorie: 46 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 32 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- kuchenhaarschneider-aus-edelstahl-644736 · Küche & Bar → Home & Garden > Kitchen & Dining
-- frauen-backpack-mit-schulter-und-handtaschenop-670400 · Taschen → Luggage & Bags
-- gesichts-care-set-mit-feuchtigkeitspflege-291008 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- sushi-platte-aus-porzellan-unregelmassige-form-660864 · Küche & Bar → Home & Garden > Kitchen & Dining
-- beadengrosse-ketten-choker-in-wassermelonenrot-608500 · Schmuck → Apparel & Accessories > Jewelry
+- bbq-stempel-fur-hot-stamping-4f66ad · Küche & Bar → Home & Garden > Kitchen & Dining
+- makeup-set-aufbewahrungstasche-mit-12-pinsel-685504 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
+- reise-schmuckschatulle-mit-3-schichten-design-43edb1 · Haushalt & Wohnen → Apparel & Accessories > Jewelry
+- thermostatischer-milchmixer-in-glas-225216 · Haushalt & Wohnen → Home & Garden > Kitchen & Dining
+- geschirrablage-fur-geschirrspuler-240-140-120-645120 · Haushalt & Wohnen → Home & Garden > Household Supplies > Storage & Organization
 
