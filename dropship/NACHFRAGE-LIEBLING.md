@@ -1,30 +1,31 @@
-# Nachfrage-Lieblinge (automatisch, 2026-12-07 16:45 UTC)
+# Nachfrage-Lieblinge (automatisch, 2026-12-08 12:48 UTC)
 
 > `automation/nachfrage_liebling.py`: Produktseiten mit ≥2 Warenkorb- oder ≥1 Kassen-Sitzung (90 T, nur Menschen) → Tag `nachfrage-liebling` → Vorrang in allen Social-Queues (nach `kunden-liebling`).
 
 | Handle | Sitzungen | Warenkorb | Kasse | Status |
 |---|---:|---:|---:|---|
-| rizinusol-wickel-wiederverwendbar-bauch-nacken | 74 | 8 | 5 | ✅ Tag |
+| rizinusol-wickel-wiederverwendbar-bauch-nacken | 75 | 8 | 5 | ✅ Tag |
 | 2-teiliges-leinen-set-provence-hemd-wide-leg-hose | 51 | 2 | 2 | ✅ Tag |
+| led-wasserwellen-projektionsleuchte-677504 | 17 | 2 | 2 | ✅ Tag |
 | shirt-zum-selbstgestalten | 17 | 2 | 2 | ✅ Tag |
-| led-wasserwellen-projektionsleuchte-677504 | 16 | 2 | 2 | ✅ Tag |
 | thermo-strumpfhose-mit-fleece-futter-065536 | 16 | 2 | 0 | ✅ Tag |
-| kristall-set-3-teilig | 9 | 2 | 2 | — fehlt |
-| massagekissen-fur-gesichtsliege-620000 | 2 | 2 | 1 | ✅ Tag |
+| kristall-set-3-teilig | 8 | 2 | 2 | — fehlt |
 | kurze-kapuzenjacke-mit-fellkragen-626300 | 2 | 2 | 0 | ✅ Tag |
+| massagekissen-fur-gesichtsliege-620000 | 2 | 2 | 1 | ✅ Tag |
 | polygel-set-mit-3-farben-und-dual-tips-5bb219 | 2 | 2 | 2 | ✅ Tag |
 | heizbare-kuscheldecke-mit-armeln-und-kapuze-606000 | 16 | 1 | 1 | — DRAFT |
-| faltbare-katzenhangematte-mit-saugnapfen-639500 | 4 | 1 | 1 | ✅ Tag |
 | adventskalender-geschenkbox-603200 | 4 | 1 | 1 | — DRAFT |
-| bondi-blue-petpullover-fur-katzen-760576 | 2 | 1 | 1 | ✅ Tag |
+| faltbare-katzenhangematte-mit-saugnapfen-639500 | 4 | 1 | 1 | ✅ Tag |
 | waffel-und-kuchenform-fur-haushalt-557f6d | 2 | 1 | 1 | ✅ Tag |
+| draculagebiss-fga59774 | 2 | 1 | 1 | ✅ Tag |
 | polygel-nagelverlangerungs-kit-caefd5 | 2 | 1 | 1 | ✅ Tag |
+| bondi-blue-petpullover-fur-katzen-760576 | 2 | 1 | 1 | ✅ Tag |
 | exquisite-herren-quarzuhr-604500 | 1 | 1 | 1 | ✅ Tag |
-| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | — DRAFT |
-| y2k-harajuku-hoodie-mit-nieten-629700 | 1 | 1 | 1 | ✅ Tag |
 | jeanskleid-mit-reverskragen-und-kurzen-armeln-615900 | 1 | 1 | 1 | ✅ Tag |
 | scheinwerfer-vernebler-becher-a1978c | 1 | 1 | 1 | ✅ Tag |
 | kubanische-gliederkette-mit-strass-45-cm-629400 | 1 | 1 | 1 | ✅ Tag |
-| nibosi-quarzuhr-mit-edelstahlband-e89d0a | 1 | 1 | 1 | — DRAFT |
-| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
+| y2k-harajuku-hoodie-mit-nieten-629700 | 1 | 1 | 1 | ✅ Tag |
 | irisierender-opalring-aus-925-sterling-silber-614500 | 1 | 1 | 1 | — DRAFT |
+| nibosi-herrenuhr-wasserdicht-kalender-quarz-867614 | 1 | 1 | 1 | — DRAFT |
+| dreifach-led-makeup-spiegel-mit-usb-ladefunkti-605600 | 1 | 1 | 1 | ✅ Tag |
+| nibosi-quarzuhr-mit-edelstahlband-e89d0a | 1 | 1 | 1 | — DRAFT |
