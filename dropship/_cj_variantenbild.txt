@@ -10587,3 +10587,13 @@ gid://shopify/Product/15490129985921	zugeordnet	24	Casual Hemdenjacke
 gid://shopify/Product/15490130149761	zugeordnet	72	Herren Kurzarmhemd mit Print
 gid://shopify/Product/15490130313601	zugeordnet	10	Leinen T-Shirt · Herren
 gid://shopify/Product/15490130542977	zugeordnet	35	Kariertes Langarmhemd im Loose Fit
+gid://shopify/Product/15490131001729	zugeordnet	63	Herren Kapuzen-Cardigan Fleece-gefüttert
+gid://shopify/Product/15490167570817	zugeordnet	14	Herren Leder-Slipper
+gid://shopify/Product/15490167931265	zugeordnet	18	Leder-Loafer · Herren
+gid://shopify/Product/15490168553857	zugeordnet	20	Outdoor Casual Sandalen für Herren
+gid://shopify/Product/15490168947073	zugeordnet	18	Business Slipper aus Leder mit spitzer Zehenpartie
+gid://shopify/Product/15490595127681	zugeordnet	32	Runde Damen-Schuhe mit Schleife
+gid://shopify/Product/15490596536705	zugeordnet	2	Karierte Damenkleid
+gid://shopify/Product/15490596733313	zugeordnet	30	Schnelltrocknendes Kleid
+gid://shopify/Product/15490596831617	zugeordnet	25	Western Denim Suede Quasten Slim-Fit Langarmkleid
+gid://shopify/Product/15490614002049	zugeordnet	88	Casual Jacke mit Kirschblüten-Print
