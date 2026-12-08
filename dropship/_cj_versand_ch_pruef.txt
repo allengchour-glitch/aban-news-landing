@@ -18589,3 +18589,12 @@ breaking-bad-rv-bausteine-fur-kinder-616100	2605240706081616600	16	11.31	ok	land
 tf-card-32-gb-fur-handy-kamera-recorder-634600	2510240738511634800	16	4.21	ok	landeseite
 mini-msata-ssd-512-gb-fur-computer-303808	1463006415516995584	7	5.19	ok	landeseite
 diy-roboter-bausatz-fur-kinder-635800	2605130139311636300	16	15.16	ok	landeseite
+high-speed-solid-state-drive-ssd-631232	1455114967920545792	7	6.03	ok	landeseite
+holzpuzzle-wolf-irregulares-design-635400	2605110258191636000	16	6.25	ok	landeseite
+rote-dahlie-baustein-set-als-tischdeko-625800	2605110248371627300	16	6.48	ok	landeseite
+bequeme-herrenslipper-622800	2607161002121623500	16	12.10	ok	landeseite
+herren-strandsandalen-fur-den-sommer-619600	2607110304361610100	16	12.89	ok	landeseite
+schutzhulle-mysterious-egypt-fur-nintendo-swit-48277a	D827F996-88FC-49A5-ADA3-D07F078AF9CF	16	9.81	ok	landeseite
+gts8-smartwatch-mit-bluetooth-625900	2508080833051626200	7	7.19	ok	landeseite
+trendige-casual-slipper-aus-weichem-leder-610300	2607100858331611200	16	13.69	ok	landeseite
+mini-klapp-handheld-konsole-2c63e9	AD1192B6-AC0E-4BAC-BC0D-6895564CD727	7	8.46	ok	landeseite

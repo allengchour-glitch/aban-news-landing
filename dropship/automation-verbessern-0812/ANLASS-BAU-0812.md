@@ -16,6 +16,7 @@ Als reine Funktionen in der Wache: `kassen_fenster(tag, stunde)` und `kassen_let
 | Bestellt | Kasse zeigt | Beleg |
 |---|---|---|
 | Di 08.12. 11:15 | 10.–11.12. | **Produktseite live gemessen** (Plüsch Alligator, Firecrawl, 08.12. 11:15 Schweizer Zeit) |
+| Di 08.12. 11:59 → 12:00 | 10.–11.12. → **11.–14.12.** | **Bestellschluss live gemessen:** Abruf vor 11:59:52 Schweizer Zeit zeigt «10.–11. Dez.», ein Abruf nach 12:00:04 zeigt «11.–14. Dez.» (springt über das Wochenende) — genau die Regel «ab 12 Uhr zählt der nächste Werktag» |
 | Mo 21.12. vor 12 Uhr | 23.–24.12. | Prüfer + Nachbildung |
 | Di 22.12. 10 Uhr | 24.–28.12. | Prüfer + Nachbildung (25.12. zählt nicht) |
 | Di 22.12. 16 Uhr | 28.–29.12. | Prüfer + Nachbildung |
@@ -82,7 +83,7 @@ Ohne Freigabe (Stand heute) wird nur der **datumlose Bandtext** und dessen FR-Fa
 | `anlass_lieferzeit_wache.py --selbsttest` | 80 Einzelprüfungen, **main()/Band/Satz nie ausgeführt** | 178 Einzelprüfungen + **407 Tageslauf-Prüfungen**, 1,5 s, Exit 0 |
 | `weihnachten_banner_0312.py --selbsttest` | 19 | 29 |
 | `fr_banner_0312.py --selbsttest` | 7 | 7 |
-| `test_anlass_kasse.py` (neu) | — | 7 Tabellenzeilen + `--live` 2496 Zeitpunkte, 0 Abweichungen |
+| `test_anlass_kasse.py` (neu) | — | 9 Tabellenzeilen (gemessene Fenster) + `--live` 2496 Zeitpunkte, 0 Abweichungen |
 | Verdrahtungs-Mutanten der Prüfer | 4 von 4 grün (überlebt) | 4 von 4 rot (V1–V4) |
 
 **Mutationsprobe** (`/tmp/bau_anlass/mut/mutationen.py`, Kopien an anderem Pfad, jeder Fix einzeln ausgebaut): **79 von 79 Mutanten rot** — zu jedem Befund 1–13 mindestens ein Mutant (Kassen-Regel, Texte, Config, FR, Freigabe, Uhrzeit/Modus,
