@@ -17633,3 +17633,6 @@ einfache-rolo-kette-622700	2607290532431623300	16	4.50	ok	landeseite
 elegantes-rundhals-kleid-633600	2607290341201634200	16	12.36	ok	landeseite
 farbblock-midi-kleid-624100	2607280948111624800	16	9.29	ok	landeseite
 wasserdichter-fahrradtasche-625400	2607290333451626300	16	6.51	ok	landeseite
+kapuzenpulli-langarm-631100	2607281252061631800	16	11.69	ok	landeseite
+erweiterbare-reisetasche-mit-kompression-609600	2606020914171600200	16	25.65	ok	landeseite
+bauchtrainer-fur-frauen-632500	2605271035481633100	16	7.13	ok	landeseite
