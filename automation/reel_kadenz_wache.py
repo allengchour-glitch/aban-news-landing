@@ -6,7 +6,7 @@ Anlass: meta_reel_post.mjs zählte für seine 6-h-Sperre JEDES «posted…» in 
 aber keine Stelle sagte, dass seit 8 h nichts ging. Der Wächter meldet einen Kanal, dessen letzter Post älter ist als 1,5× seine
 Kadenz, im Keepalive. Still, wenn alle Kanäle im Takt sind.
 
-  python3 automation/reel_kadenz_wache.py          → «REEL-KADENZ: IG/FB 13.2 h (Takt 8 h) …» oder nichts
+  python3 automation/reel_kadenz_wache.py          → «⚠️ REEL-KADENZ: YouTube 26.0 h (Takt 8 h) …» (Alarm) / «ℹ️ REEL-KADENZ: IG/FB 13.2 h …» (Hinweis) oder nichts
   python3 automation/reel_kadenz_wache.py --alle   → jede Zeile, auch die im Takt
   python3 automation/reel_kadenz_wache.py --test   → Kanarienvögel
 
@@ -20,6 +20,12 @@ Keepalive, obwohl IG/FB um 10:15 UTC und YouTube um 05:20 UTC gepostet hatten. Z
       mc_ids; vergangen = zuletzt veröffentlicht, künftig = «nächster geplant»). Ein zurückgezogener/fehlerhafter Slot liefert nichts —
       die Stille bleibt sichtbar. Läuft der Planer-Plan aus (nach dem letzten Slot), zählt wieder nur, was der Autopilot selbst schreibt.
 Gegenprobe in beide Richtungen: `--test` (Fall 6–9, Mutationsbeweis: die Fassung vom 28.09. fällt bei 6).
+
+08.12.2026 (Befund AR-06, «Aufseher sagt die Wahrheit»): DIE ZEILE TRUG NIE EIN WARNZEICHEN. «REEL-KADENZ: YouTube 23.6 h … 26.4 h (Takt 8 h)» stand vier Läufe lang als schlichte Zeile im
+Rauschen des Aufsehers, obwohl die Routine einen Kanal ohne Post seit mehr als doppeltem Takt einen Befund nennt (Lücken laut Queue: YouTube 21,8 h, IG/FB 33,2 h — beide über dem doppelten Takt von 16 bzw. 24 h). Jetzt trägt die
+Zeile ein Präfix nach dem SCHLIMMSTEN Kanal: «⚠️ » = ein Kanal noch nie gepostet oder älter als WARN_FAKTOR (2) × Takt; «ℹ️ » = nur über der Schwelle (1,5 × Takt bzw. Vorlauf-Schwelle), höchstens
+2 × Takt. Die Schwelle selbst (FAKTOR 1,5, Vorlauf-Toleranz) bleibt unverändert, geplante Nachtlücken des Vorlauf-Plans bleiben still, `befunde()` liefert weiter dieselben Texte.
+Gegenprobe: `--test` Fall 27–36 (Köder: im Takt / 1,5–2 × Takt / genau 2 × / geplante Lücke; echter Fall: 26 h bei Takt 8 h) und die Mutationsprobe automation/aufseher_wahrheit_0812.py.
 """
 import csv, datetime, json, os, re, sys, urllib.parse, urllib.request
 
@@ -78,6 +84,8 @@ KANAELE = {
     "YouTube": (re.compile(r"^posted-youtube$"), 12),
 }
 FAKTOR = 1.5
+# 08.12.2026 (Befund AR-06): ab diesem Vielfachen des Takts ist der Befund ein ALARM («⚠️ »), darunter nur ein Hinweis («ℹ️ »).
+WARN_FAKTOR = 2.0
 # 20.10.2026 (Runde 22:00, Befund «Kadenz-Wache nachts»): der Vorlauf-Plan lässt NACHTS bewusst Lücken (IG/FB 18:15 → 10:15 = 16 h,
 # TikTok bis 13 h, im Plan bis 25.10. gemessen: IG/FB 17,0 h, TikTok 13,0 h) — die Wache meldete jede Nacht ab 12 h «IG/FB 12.8 h
 # (Takt 8 h)», obwohl der nächste Slot planmässig bevorstand. Ist der letzte Post ein Vorlauf-Slot UND der nächste Slot geplant, gilt die
@@ -156,21 +164,56 @@ def alter_h(iso, jetzt):
     return (jetzt - t).total_seconds() / 3600
 
 
-def befunde(rows, jetzt, alle=False, termine=None, plan=None):
+def befunde_stufen(rows, jetzt, alle=False, termine=None, plan=None):
+    """[(Text, Stufe)] je Kanal. Stufe «warn» = noch nie gepostet ODER älter als WARN_FAKTOR × Takt (und über der Schwelle); «info» = über der Schwelle
+    (FAKTOR × Takt, beim Vorlauf-Slot die geplante Lücke + Toleranz), aber höchstens WARN_FAKTOR × Takt; «ok» = im Takt oder planmässig überbrückt (nur mit alle=True)."""
     zeilen = []
     for k, (iso, zusatz, geplant) in letzte(rows, termine, jetzt, plan).items():
         takt = KANAELE[k][1]
         h = alter_h(iso, jetzt) if iso else None
         g = alter_h(geplant, jetzt) if geplant else None
-        plan = f" · nächster geplant in {-g:.1f} h" if g is not None and g < 0 else ""
+        naechster = f" · nächster geplant in {-g:.1f} h" if g is not None and g < 0 else ""
         if h is None:
-            zeilen.append(f"{k} nie{plan}"); continue
+            zeilen.append((f"{k} nie{naechster}", "warn")); continue
         schwelle = FAKTOR * takt
         if zusatz == "Vorlauf-Slot" and g is not None and g < 0:
             schwelle = max(schwelle, min(h + (-g) + VORLAUF_TOLERANZ, VORLAUF_LUECKE_MAX))
         if alle or h > schwelle:
-            zeilen.append(f"{k} {h:.1f} h (Takt {takt} h)" + (f" · {zusatz}" if zusatz else "") + plan)
+            stufe = ("warn" if h > WARN_FAKTOR * takt else "info") if h > schwelle else "ok"
+            zeilen.append((f"{k} {h:.1f} h (Takt {takt} h)" + (f" · {zusatz}" if zusatz else "") + naechster, stufe))
     return zeilen
+
+
+def befunde(rows, jetzt, alle=False, termine=None, plan=None):
+    """Nur die Texte (wie bis 07.12.2026); die Stufe liefert befunde_stufen()."""
+    return [text for text, _ in befunde_stufen(rows, jetzt, alle, termine, plan)]
+
+
+def praefix(stufen):
+    """Warnzeichen vor der Zeile nach dem SCHLIMMSTEN Kanal: «⚠️ » (Alarm), «ℹ️ » (Hinweis) oder nichts (alles im Takt)."""
+    s = set(stufen)
+    if "warn" in s:
+        return "⚠️ "
+    if "info" in s:
+        return "ℹ️ "
+    return ""
+
+
+LOGS_HINWEIS = " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autopilot.log (Poster)"
+
+
+def kadenz_zeile(rows, jetzt, alle=False, termine=None, plan=None, nachschub=None):
+    """Die ganze Ausgabezeile des Aufsehers oder "" (still, wenn alle Kanäle im Takt sind). `nachschub` = Text hinter « → Nachschub: » (None = live messen:
+    Reel-Motor-Log, Bild-Reel-Netz-Stand); mit alle=True entfällt der Nachschub."""
+    st = befunde_stufen(rows, jetzt, alle, termine, plan)
+    if not st:
+        return ""
+    kopf = praefix(s for _, s in st) + "REEL-KADENZ: " + " · ".join(text for text, _ in st)
+    if alle:
+        return kopf
+    if nachschub is None:
+        nachschub = nachschub_diagnose(rows) + " · " + bild_netze_zeile() + LOGS_HINWEIS
+    return kopf + " → Nachschub: " + nachschub
 
 
 BILD_NETZE = os.path.join(REPO, "dropship", "_bild_reel_netze_aus.json")
@@ -345,6 +388,50 @@ def test():
     ok &= "h alt" in bild_netze_zeile(_stand("alt.json", {"zeit": "2026-12-01T09:00:00Z", "lernen_gelesen": True, "aus": []}), _jetzt) and bild_netze_zeile(_stand("alt2.json", {"zeit": "2026-12-01T09:00:00Z", "lernen_gelesen": True, "aus": []}), _jetzt).startswith("⚠️")   # Fall 24: 51 h alt
     ok &= "ohne Lernstand" in bild_netze_zeile(_stand("ohne.json", {"zeit": "2026-12-03T10:00:00Z", "lernen_gelesen": False, "aus": []}), _jetzt)   # Fall 25
     ok &= bild_netze_zeile(_stand("kaputt.json", "kein-objekt"), _jetzt).startswith("⚠️")                              # Fall 26: kaputter Inhalt kein Absturz
+    # --- 08.12.2026 (Befund AR-06): Warnzeichen nach Schweregrad (Fall 27–36). Takt wie LIVE (IG/FB 12 h, TikTok 6 h, YouTube 8 h; die Tabelle oben trägt den Teststand 8/8/12) — danach zurückgestellt.
+    _kan = dict(KANAELE)
+    try:
+        for _k, _t in (("IG/FB", 12), ("TikTok", 6), ("YouTube", 8)):
+            KANAELE[_k] = (KANAELE[_k][0], _t)
+        J = datetime.datetime(2026, 12, 8, 12, 0, tzinfo=UTC)
+        WARN_Z, INFO_Z = "⚠️ REEL-KADENZ: ", "ℹ️ REEL-KADENZ: "
+
+        def post(st, vor_h):
+            return {"status": st, "posted_at": (J - datetime.timedelta(hours=vor_h)).strftime("%Y-%m-%dT%H:%M:%SZ"), "post_url": "x:https://example.invalid/p"}
+
+        def lage(yt, ig=5.0, tt=2.0):
+            return [post("posted-instagram", ig), post("posted-tiktok", tt)] + ([post("posted-youtube", yt)] if yt is not None else [])
+
+        def zl(rows, alle=False, plan=None):
+            return kadenz_zeile(rows, J, alle, {}, plan, nachschub="N")
+        # Fall 27 (echter Fall vom 06./08.12.): YouTube 26 h bei Takt 8 h → ⚠️ (die Fassung bis 07.12. druckte dieselbe Zeile OHNE Zeichen)
+        ok &= zl(lage(26.0)) == WARN_Z + "YouTube 26.0 h (Takt 8 h) → Nachschub: N"
+        # Fall 28 (Köder): im Takt (9 h) und genau auf der Schwelle (12,0 h = 1,5 × 8) → still
+        ok &= zl(lage(9.0)) == "" and zl(lage(12.0)) == ""
+        # Fall 29: zwischen 1,5 × und 2 × Takt (13 h) → nur «ℹ️», nie «⚠️»
+        ok &= zl(lage(13.0)) == INFO_Z + "YouTube 13.0 h (Takt 8 h) → Nachschub: N"
+        # Fall 30: genau doppelter Takt (16,0 h) noch «ℹ️», knapp darüber (16,1 h) «⚠️»
+        ok &= zl(lage(16.0)).startswith(INFO_Z) and zl(lage(16.1)).startswith(WARN_Z)
+        # Fall 31: Kanal noch nie gepostet → «⚠️»
+        ok &= zl(lage(None)) == WARN_Z + "YouTube nie → Nachschub: N"
+        # Fall 32: der schlimmste Kanal bestimmt das Zeichen (IG/FB 20 h = ℹ️ allein; mit YouTube 26 h = ⚠️; IG/FB 30 h = ⚠️)
+        ok &= zl(lage(5.0, ig=20.0)).startswith(INFO_Z + "IG/FB 20.0 h (Takt 12 h)")
+        ok &= zl(lage(26.0, ig=20.0)) == WARN_Z + "IG/FB 20.0 h (Takt 12 h) · YouTube 26.0 h (Takt 8 h) → Nachschub: N"
+        ok &= zl(lage(5.0, ig=30.0)).startswith(WARN_Z + "IG/FB 30.0 h")
+        # Fall 33: --alle zeigt jede Zeile; im Takt ohne Zeichen und ohne Nachschub, mit einem Alarm-Kanal «⚠️»
+        ok &= zl(lage(9.0), alle=True) == "REEL-KADENZ: IG/FB 5.0 h (Takt 12 h) · TikTok 2.0 h (Takt 6 h) · YouTube 9.0 h (Takt 8 h)"
+        ok &= zl(lage(26.0), alle=True).startswith(WARN_Z) and "Nachschub" not in zl(lage(26.0), alle=True)
+        # Fall 34 (echter Fall vom 08.12. 08:14 UTC): TikTok 9,7 h bei Takt 6 h, nächster Slot in 0,8 h → «ℹ️» (1,5 × 6 = 9 < 9,7 < 12)
+        plan_tt = ({"TikTok": [slot("2026-12-08T12:48:00Z")]}, {"1"})
+        ok &= zl(lage(5.0, tt=9.7), plan=plan_tt) == INFO_Z + "TikTok 9.7 h (Takt 6 h) · nächster geplant in 0.8 h → Nachschub: N"
+        # Fall 35 (Köder): planmässig überbrückte Lücke — YouTube-Slot vor 17 h (> 2 × 8), nächster Slot in 4 h, Vorlauf-Toleranz bis 20 h → still; mit --alle ohne Zeichen
+        plan_t = ({"IG/FB": [slot("2026-12-08T07:00:00Z"), slot("2026-12-08T19:00:00Z")], "TikTok": [slot("2026-12-08T11:00:00Z"), slot("2026-12-08T17:00:00Z")],
+                   "YouTube": [slot("2026-12-07T19:00:00Z"), slot("2026-12-08T16:00:00Z")]}, set())
+        ok &= zl([], plan=plan_t) == "" and not zl([], alle=True, plan=plan_t).startswith((WARN_Z, INFO_Z)) and "YouTube 17.0 h" in zl([], alle=True, plan=plan_t)
+        # Fall 36: befunde() liefert weiter nur die Texte (Rückwärtsverträglichkeit für Aufrufer und die Fälle 1–26)
+        ok &= befunde(lage(26.0), J, False, {}, None) == ["YouTube 26.0 h (Takt 8 h)"]
+    finally:
+        KANAELE.clear(); KANAELE.update(_kan)
     print("TEST", "BESTANDEN" if ok else "GESCHEITERT", b2, b3, b4, b5, "| plan:", b6, b6b, b7, b8, b9)
     return 0 if ok else 1
 
@@ -361,6 +448,6 @@ if __name__ == "__main__":
         pass
     rows = list(csv.DictReader(open(os.path.join(REPO, "automation/reels_seed.csv"))))
     ids = {m.group(1) for r in rows for m in [OHNE_URL_RE.match((r.get("post_url") or "").strip())] if m}
-    b = befunde(rows, datetime.datetime.now(datetime.timezone.utc), "--alle" in sys.argv, metricool_termine(ids), plan_lesen())
-    if b:
-        print("REEL-KADENZ: " + " · ".join(b) + ("" if "--alle" in sys.argv else " → Nachschub: " + nachschub_diagnose(rows) + " · " + bild_netze_zeile() + " → Logs /tmp/reel_engine_runner.log (Motor), /tmp/social_autopilot.log (Poster)"))
+    z = kadenz_zeile(rows, datetime.datetime.now(datetime.timezone.utc), "--alle" in sys.argv, metricool_termine(ids), plan_lesen())
+    if z:
+        print(z)

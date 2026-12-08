@@ -8,7 +8,7 @@ Bild-Reel-Tagesdeckel (3) schon um 06:30 UTC erreicht, der Runner baut höchsten
 Vorrat bis zum nächsten reicht; eine leere Halde zeigt sich dort erst, wenn der Kanal schon still ist.
 
 WAS: liest NUR (automation/reels_seed.csv, dropship/_bild_reel_netze_aus.json, dropship/_bild_reel_auswahl.tsv) und druckt eine Zeile:
-  REEL-VORRAT: ready 3 (cj 1 · bild 2) · Bedarf 12 h 5 → Lücke 2 · 24 h gepostet 4 von 8 · Bild-Deckel heute 3/5
+  REEL-VORRAT: ready 3 (cj 1 · bild 2) · Bedarf 12 h 5 → Lücke 2 · 24 h gepostet 4 von 8 ⚠️ unter 60 % · Bild-Deckel heute 3/5
 Warnung, wenn (a) der POSTBARE Vorrat den Bedarf der nächsten 12 h nicht deckt (Zuordnung: Bild-Reels nur auf Kanälen, die sie bekommen dürfen — gesperrte Netze
 aus dropship/_bild_reel_netze_aus.json, fail-closed wie die Poster —, CJ-Video-Reels überall) oder (b) in 24 h weniger als 60 % des Solls gepostet wurden.
 «Postbar» heisst: Status ready UND das Medium (mediaKey wie post_guard.mjs) steht noch NICHT im Posted-Ledger dropship/_posted_media.txt. Eine ready-Zeile, deren
@@ -18,6 +18,11 @@ ist: die Zeile sagt es, der Entscheid liegt beim Betreiber («Bild-Reels auch au
 
   python3 automation/reel_vorrat_wache.py          → eine Zeile (Aufseher/Keepalive)
   python3 automation/reel_vorrat_wache.py --test   → Kanarienvögel (Zuordnung, Zählung, fail-closed)
+
+08.12.2026 (Befund AR-06, «Haken ≠ erledigt»): der Haken stand hinter «Bedarf 12 h 5 ✓» auch dann, wenn die Posts zurücklagen — gemessen an den letzten 5 Tagen (stündlich, 120 Stichpunkte,
+Vorrat = Stand 08.12.): 80 von 120 Zeilen trugen «✓» bei 24-h-Ist unter Soll, 14 davon INNERHALB einer ⚠️-Zeile (unter 60 % gepostet). Jetzt: der Vorrat heisst «gedeckt» (Wort statt Zeichen), das Zeichen «✓»
+steht hinter «24 h gepostet n von Soll» und NUR, wenn das Soll erreicht ist UND die Zeile keine Warnung trägt; unter 60 % des Soll steht dort «⚠️ unter 60 %». Eine ⚠️-Zeile trägt nie einen Haken.
+Schwelle (MIN_ANTEIL 60 %) und Vorrats-Rechnung bleiben unverändert; die Lücke EINES Kanals im Gesamtbild (z. B. YouTube 1 von 3 bei 6 von 9) meldet REEL-KADENZ (Alter des letzten Posts, ab 2 × Takt «⚠️»).
 
 Grenzen: `posted_at` ist bei Metricool-Zeilen die PLANUNGSZEIT (siehe reel_kadenz_wache.py, 20.10.); die 24-h-Zahl ist darum eine Näherung nach oben/unten
 um höchstens einen Takt — für «halbe Menge» reicht sie. Der Takt kommt aus EINER Quelle (autopilot_takt.py liest die Vorgaben in social_autopilot.sh);
@@ -120,16 +125,19 @@ def zeile(z, aus, grund, deckel=None, stunden=VORAUS_H, takt=None):
     ist24 = sum(z["gepostet"].values())
     cj = z["cj"] + z["sonst"]
     fehl, bed = luecke(cj, z["bild"], aus, stunden, takt)
+    zu_wenig = ist24 < MIN_ANTEIL * soll24
+    warn = fehl > 0 or zu_wenig
+    haken = not warn and ist24 >= soll24        # 08.12.2026: Haken nur bei erreichtem Soll UND ohne Warnung (eine ⚠️-Zeile trägt nie einen Haken)
+    je_kanal = " · ".join(f"{k} {v}" for k, v in z["gepostet"].items())
     teile = [f"ready {cj + z['bild']} postbar (cj {cj} · bild {z['bild']})" + (f" + {z['tot']} Zombie(s), Medium schon gepostet" if z["tot"] else ""),
-             f"Bedarf {stunden} h {bed}" + (f" → Lücke {fehl}" if fehl else " ✓"),
-             f"24 h gepostet {ist24} von {soll24} ({' · '.join(f'{k} {v}' for k, v in z['gepostet'].items())})"]
+             f"Bedarf {stunden} h {bed}" + (f" → Lücke {fehl}" if fehl else " gedeckt"),
+             f"24 h gepostet {ist24} von {soll24}" + (" ✓" if haken else f" ⚠️ unter {round(MIN_ANTEIL * 100)} %" if zu_wenig else "") + f" ({je_kanal})"]
     if aus:
         teile.append("Bild-Reels nicht auf " + "/".join(sorted(aus)) + (f" ({grund})" if grund else ""))
     if "instagram" in aus and cj < bedarf(stunden, takt)["instagram"]:
         teile.append("IG/FB hängt allein an CJ-Video-Reels (Quelle leer) → Betreiber: Bild-Reels auch auf Facebook/Instagram?")
     if deckel:
         teile.append(f"Bild-Deckel heute {deckel[0]} ready/{deckel[1]} Renders")
-    warn = fehl > 0 or ist24 < MIN_ANTEIL * soll24
     return ("⚠️ " if warn else "") + "REEL-VORRAT: " + " · ".join(teile)
 
 
@@ -193,6 +201,31 @@ def test():
     gleich("viel Vorrat, aber 3 von 9 gepostet → Warnung (Verbrauch zu klein)", zeile(z3, {"instagram"}, "", takt=T).startswith("⚠️"), True)
     z4 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 1, "tiktok": 3, "youtube": 2}}      # 6 von 9 = 67 % ≥ 60 %
     gleich("6 von 9 gepostet, Vorrat gedeckt → still", zeile(z4, {"instagram"}, "", takt=T).startswith("REEL-VORRAT"), True)
+    # --- 08.12.2026 (Befund AR-06): der Haken nur dort, wo er stimmt ---------------------------------------------------------------------------
+    z9 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 2, "tiktok": 4, "youtube": 3}}       # Soll erreicht (9 von 9), Vorrat gedeckt
+    s9 = zeile(z9, {"instagram"}, "", takt=T)
+    gleich("Köder: 9 von 9 + Vorrat gedeckt → Haken am 24-h-Soll, kein ⚠️", ("9 von 9 ✓" in s9, s9.startswith("REEL-VORRAT")), (True, True))
+    gleich("Vorrat heisst «gedeckt» (kein Haken hinter «Bedarf»)", ("Bedarf 12 h 5 gedeckt" in s9, "5 ✓" in s9), (True, False))
+    z69 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 2, "tiktok": 3, "youtube": 1}}      # Lage Scout 08.12.: 6 von 9, youtube 1
+    s69 = zeile(z69, {"instagram"}, "", takt=T)
+    gleich("6 von 9 (youtube 1): KEIN Haken (Soll nicht erreicht), aber auch kein ⚠️ (≥ 60 %)", ("✓" in s69, s69.startswith("⚠️"), "unter 60" in s69), (False, False, False))
+    s3 = zeile(z3, {"instagram"}, "", takt=T)
+    gleich("echter Fall: 3 von 9 → ⚠️, «unter 60 %» am 24-h-Wert, KEIN Haken", (s3.startswith("⚠️"), "3 von 9 ⚠️ unter 60 %" in s3, "✓" in s3), (True, True, False))
+    z5 = {"cj": 3, "bild": 4, "sonst": 0, "tot": 0, "gepostet": {"instagram": 1, "tiktok": 2, "youtube": 2}}       # 5 von 9 = 55,6 % < 60 %
+    gleich("5 von 9 (55,6 %) → ⚠️ unter 60 %; 6 von 9 (66,7 %) → still", (zeile(z5, {"instagram"}, "", takt=T).startswith("⚠️"), s69.startswith("REEL-VORRAT")), (True, True))
+    sl = zeile(dict(z9, cj=0, bild=0), {"instagram"}, "", takt=T)
+    gleich("Soll erreicht, aber Vorrat leer → ⚠️ + Lücke, KEIN Haken", (sl.startswith("⚠️"), "→ Lücke" in sl, "✓" in sl), (True, True, False))
+    raster = []
+    for cj_, bild_ in ((0, 0), (2, 0), (5, 3)):
+        for i_ in range(0, 3):
+            for t_ in range(0, 6):
+                for y_ in range(0, 5):
+                    sz = zeile({"cj": cj_, "bild": bild_, "sonst": 0, "tot": 0, "gepostet": {"instagram": i_, "tiktok": t_, "youtube": y_}}, {"instagram"}, "", takt=T)
+                    if sz.startswith("⚠️") and "✓" in sz:
+                        raster.append(("⚠️-Zeile mit Haken", cj_, bild_, i_, t_, y_))
+                    if ("✓" in sz) != (not sz.startswith("⚠️") and i_ + t_ + y_ >= 9):
+                        raster.append(("Haken ≠ (ohne Warnung und Soll erreicht)", cj_, bild_, i_, t_, y_))
+    gleich("Raster (3 Vorräte × 3 × 6 × 5 Posts-Lagen): ⚠️-Zeile trägt nie einen Haken; Haken genau bei «ohne Warnung und Soll erreicht»", raster, [])
     print("TEST " + ("FEHLER:\n  " + "\n  ".join(f) if f else f"BESTANDEN ({n[0]} Prüfungen)"))
     return 1 if f else 0
 

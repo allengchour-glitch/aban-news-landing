@@ -34,7 +34,11 @@ FAKTEN = [
     ("SHIPPING_POLICY", "CHF 50", "CHF 50"),
     ("SHIPPING_POLICY", "14.90", "14.90"),
     ("SHIPPING_POLICY", "2–3 Werktage", "2–3 Werktage"),
-    ("SHIPPING_POLICY", "7–14 Werktage", "7–14 Werktage"),
+    # 08.12.2026 (Befund AR-05): seit 07.12. nennt die Richtlinie die Druck-Lieferzeit als Doppelangabe «7–14 oder 10–20 Werktage» (je nach Druckpartner); hier stand noch die Einzelwendung «7–14 Werktage»
+    # und meldete in jedem Aufseher-Lauf «Antwort vermutlich veraltet». Beide Antworten des Assistenten tragen die Angabe in ihrer eigenen Form (GEMESSEN 08.12.: Live-Datei = Repo-Datei, sha256 gleich):
+    # die «Lieferzeit»-Antwort «7–14 Werktage oder 10–20 Werktage», die «Personalisiert»-Antwort «7–14 oder 10–20 Werktagen» (enthält die Wendung) — beide bleiben bewacht.
+    ("SHIPPING_POLICY", "7–14 oder 10–20 Werktage", "7–14 oder 10–20 Werktage"),
+    ("SHIPPING_POLICY", "7–14 oder 10–20 Werktage", "7–14 Werktage oder 10–20 Werktage"),
     ("SHIPPING_POLICY", "10–20 Werktage", "10–20 Werktage"),
     ("SHIPPING_POLICY", "15–45 Tage", "15–45 Tage"),
     ("REFUND_POLICY", "30-tägiges Rückgaberecht", "30 Tage Rückgaberecht"),
@@ -65,11 +69,13 @@ def _text(h):
 
 
 def fakten_pruefen(richtlinien, quelle_text):
-    """Liste der Befunde: je Zeile aus FAKTEN, deren Wendung in der Richtlinie ODER in der Antwort fehlt."""
+    """Liste der Befunde: je Zeile aus FAKTEN, deren Wendung in der Richtlinie ODER in der Antwort fehlt (dieselbe Richtlinien-Meldung nur einmal)."""
     befunde = []
     for pol, in_pol, in_ant in FAKTEN:
         if in_pol not in richtlinien.get(pol, ""):
-            befunde.append(f"Richtlinie {pol} nennt nicht mehr «{in_pol}» — die Antwort des Assistenten ist vermutlich veraltet")
+            b = f"Richtlinie {pol} nennt nicht mehr «{in_pol}» — die Antwort des Assistenten ist vermutlich veraltet"
+            if b not in befunde:        # zwei Antworten dürfen dieselbe Richtlinien-Wendung stützen — gemeldet wird sie einmal
+                befunde.append(b)
         if in_ant not in quelle_text:
             befunde.append(f"Assistent nennt «{in_ant}» nicht mehr (Antwort geändert?)")
     return befunde
@@ -250,7 +256,7 @@ def selbsttest():
         if ist != erwartet:
             fehler.append(f"{name}: erwartet {erwartet!r}, war {ist!r}")
     quelle = open(QUELLE, encoding="utf-8").read()
-    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 2–3 Werktage, 7–14 Werktage, 10–20 Werktage, 15–45 Tage",
+    pol_ok = {"SHIPPING_POLICY": "ab CHF 50 gratis. Liechtenstein CHF 14.90. 2–3 Werktage, 7–14 oder 10–20 Werktage (je nach Druckpartner), 10–20 Werktage, 15–45 Tage",
               "REFUND_POLICY": "30-tägiges Rückgaberecht … innerhalb von 30 Tagen nach Erhalt … spätestens innerhalb von 14 Tagen nach Eingang",
               "TERMS_OF_SERVICE": "TWINT PayPal Klarna Apple Pay Google Pay", "CONTACT_INFORMATION": "info@luxestyle.ch",
               "PAGE:kontakt-support": "Antwort in der Regel innert 24 Stunden an Werktagen. Eine Telefon-Hotline gibt es bewusst nicht — schriftlich", "PAGE:versand-lieferung": "Die Sendungsnummer folgt in einer zweiten E-Mail, sobald",
@@ -260,9 +266,17 @@ def selbsttest():
     pol_neu = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("CHF 50", "CHF 60"))
     b = fakten_pruefen(pol_neu, quelle)
     soll(len(b) == 1 and "CHF 50" in b[0], True, "Richtlinie ändert die Gratisschwelle → genau ein Befund")
-    b = fakten_pruefen(pol_ok, quelle.replace("7–14 Werktage", "5–7 Werktage"))
-    soll(len(b) == 1 and "7–14" in b[0], True, "Antwort ändert eine Lieferzeit → Befund")
-    soll(len(fakten_pruefen({}, quelle)), len(FAKTEN), "leere Richtlinien → jede Zeile ein Befund")
+    b = fakten_pruefen(pol_ok, quelle.replace("7–14 Werktage oder 10–20 Werktage", "5–7 Werktage oder 10–20 Werktage"))
+    soll(len(b) == 1 and "«7–14 Werktage oder 10–20 Werktage»" in b[0], True, "«Lieferzeit»-Antwort ändert die Druck-Lieferzeit → genau ein Befund")
+    b = fakten_pruefen(pol_ok, quelle.replace("7–14 oder 10–20 Werktage", "5–7 oder 10–20 Werktage"))
+    soll(len(b) == 1 and "«7–14 oder 10–20 Werktage»" in b[0], True, "«Personalisiert»-Antwort ändert die Druck-Lieferzeit → genau ein Befund")
+    # Echter Fall (Stand der Richtlinie bis 07.12.: Einzelangabe) und eine geänderte Doppelangabe: die Richtlinie trägt die Wendung nicht → EIN Befund (nicht zwei: zwei Zeilen teilen die Wendung)
+    pol_alt = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("7–14 oder 10–20 Werktage (je nach Druckpartner)", "7–14 Werktage"))
+    b = fakten_pruefen(pol_alt, quelle)
+    soll(len(b) == 1 and "nennt nicht mehr «7–14 oder 10–20 Werktage»" in b[0], True, "Richtlinie fällt auf die Einzelangabe «7–14 Werktage» zurück → genau ein Befund")
+    pol_andere = dict(pol_ok, SHIPPING_POLICY=pol_ok["SHIPPING_POLICY"].replace("7–14 oder 10–20 Werktage", "7–14 oder 10–25 Werktage"))
+    soll(len(fakten_pruefen(pol_andere, quelle)), 1, "Richtlinie ändert die Doppelangabe (10–25) → genau ein Befund")
+    soll(len(fakten_pruefen({}, quelle)), len({(f[0], f[1]) for f in FAKTEN}), "leere Richtlinien → jede Richtlinien-Wendung genau ein Befund")
     s, k = links_aus_quelle(quelle)
     soll(("rueckgabe" in s, "halloween" in k), (True, True), "Links erkannt")
     soll(links_aus_quelle("R+'collections/%F0%9F%8E%81-geschenke-bis-chf-30'")[1], ["🎁-geschenke-bis-chf-30"], "%-kodierter Emoji-Handle wird dekodiert")
