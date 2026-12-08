@@ -503,3 +503,5 @@ gid://shopify/Product/16773004820871	bbq-stempel-fur-hot-stamping-4f66ad	BBQ Ste
 gid://shopify/Product/16773008294279	makeup-set-aufbewahrungstasche-mit-12-pinsel-685504	Makeup-Set Aufbewahrungstasche mit 12 Pinsel
 gid://shopify/Product/16774236963207	mango-make-up-eier-set-416640	Mango Make-up-Eier Set
 gid://shopify/Product/16774238962055	smartwatch-36-mm-6-mm-zeiger-anzeige-quarz-706880	Smartwatch 36 mm, 6 mm, Zeiger-Anzeige, Quarz
+gid://shopify/Product/16774240829831	eiswurfel-form-aus-kunststoff-284416	Eiswürfel-Form aus Kunststoff
+gid://shopify/Product/16774242828679	mini-chopper-elektrisch-kunststoff-modern-296960	Mini-Chopper elektrisch – Kunststoff, modern
