@@ -1,14 +1,223 @@
 {
- "stand": "2026-12-08T06:22Z",
- "status": "vorläufig (Prüfung E läuft)",
- "teilergebnisse": {
-  "1_regeln": "live = Plan-Ziel (UND, 12 Bedingungen); Sicherungen = die 13 ODER-Tags; Rückweg-Trockenlauf plausibel (e_belege/e1_regeln.json)",
-  "2_sichtbar": "Storefront 3424 (06:10) / 3423 (06:19), Admin aktiv 3423 = aktiv+veröffentlicht; <4000 (e_belege/e2_sichtbar.json)",
-  "3_kundensicht": "Firecrawl rawHtml maxAge 0, mit und ohne ?cb: HTTP 200, je 352 name=filter.-Felder, 7 Filter, Seitenzähler '3424 Artikel' (e_belege/e3_kundensicht.json)",
-  "4_waisen": "eigener Export 06:13 (4669 Produkte): alt 4644, neu 3424, fällt 1220, Waisen 0 (Shopify-Mitgliedschaft UND eigene Regelauswertung, 0 Abweichungen) (e_belege/e4_waisen.json)",
-  "5_menue_kinder": "Menüs/Teilbaum identisch zu 04:09/04:13; 93 Kinder: Regeln, Titel, Sortierung unverändert (e_belege/e5_menue_kinder.json)",
-  "6_schreiber": "kein Tages-Schreiber der Hub-Regel (Arbeitsbaum + origin/main lokal); Trockenlauf 'Regeln schon wie geplant'",
-  "7_selbsttests": "reparieren 30/30, wache 18/18, elektronik_filter_wache 28/0, kategorie_rein_2 77/77, taegliche_pruefungen 139 OK",
-  "8_unbeteiligt": "nur Hub-Regel + 1 Produkt-Tag; 758 Menü-Kollektionen: nur Hub weicht ab; Live-Theme updatedAt 05:20:30 (vor Schnittbeginn)"
- }
+ "stand": "2026-12-08T06:30Z",
+ "auftrag": "E — Unabhängige Prüfung der Hub-Änderung «Elektronik & Technik» (elektronik-technik, gid://shopify/Collection/689681006977), 08.12.2026",
+ "messzeitraum_utc": "06:09–06:30 (eigene Messungen, nach der Ausführung 05:42–05:55)",
+ "urteil": "BESTANDEN: kein Kundenschaden gefunden (Filter da, keine leere Seite, 0 Waisen, Menü unverändert). Rückweg NICHT ausgeführt, es war keiner nötig.",
+ "ok": true,
+ "rueckweg_ausgefuehrt": false,
+ "kennzahlen": {
+  "hub_regel": "UND, 12 Bedingungen (Tag elektronik + 5× Titel enthält nicht + 6× Tag ist nicht) = Plan-Ziel",
+  "hub_sichtbar_storefront_06_28": 3423,
+  "hub_aktiv_admin_06_28": 3423,
+  "hub_aktiv_und_veroeffentlicht_06_28": 3423,
+  "hub_alle_status_admin": 5106,
+  "hub_wachter_summe_messen": 3467,
+  "hub_wachter_summe_pruefen": 3466,
+  "plan_sichtbar_nachher": 3425,
+  "abweichung_zum_plan": -2,
+  "abweichung_ursache": "zwei Produkte wurden nach dem Schnitt von anderen Prozessen aus dem Bestand genommen (u. a. Drohne mit FPV-Bildübertragung um 06:14:15Z auf DRAFT); kein Regeleffekt",
+  "alt_hub_aktiv_eigene_rechnung": 4644,
+  "neu_hub_export_06_13": 3424,
+  "gefallen_export_06_13": 1220,
+  "waisen": 0,
+  "kundensicht_filterfelder_name_filter": 352,
+  "kundensicht_verschiedene_filter": 7,
+  "kundensicht_seitenzaehler": "3424 Artikel (06:11)",
+  "filter_gadget_kundenseite_vs_storefront_api": [
+   1260,
+   1260
+  ],
+  "kern_12_kategorien": "1060 → 860 = 81 % (wie Plan)",
+  "elektronik_tag_aktiv": 4444,
+  "menues": {
+   "main-menu": {
+    "punkte": 810,
+    "hash": "b37fe2c90c1a0629"
+   },
+   "footer": {
+    "punkte": 15,
+    "hash": "61af304520129a59"
+   },
+   "customer-account-main-menu": {
+    "punkte": 2,
+    "hash": "90a1f9a361af85e7"
+   }
+  },
+  "teilbaum_elektronik": "95 Menüpunkte / 94 Kollektionen, identisch zum Stand 04:09 (a_unterbaum.json)",
+  "hauptmenue_kollektionen": "758 = 758 (a_hauptmenue.json 04:13), Regeln/Titel/Sortierung identisch ausser Hub"
+ },
+ "pruefungen": [
+  {
+   "nr": 1,
+   "was": "Regelsatz live = Plan; Sicherung der alten Regeln; Rückweg im Trockenlauf",
+   "ok": true,
+   "ergebnis": "Live-Regel (UND, 12) = c_plan.json ausfuehrung.ziel_regel, Differenz in beide Richtungen leer. Sicherung `elektronik-technik@2026-12-08T05:48` in dropship/_filtergrenze_regeln_alt.json UND c_sicherung_hub_regel_vorher.json = genau die 13 ODER-Tag-Regeln aus dem Prüfauftrag. `SCHARF` ausgeschaltet: `--zurueck elektronik-technik` zeigt «würde Stand 2026-12-08T05:48 wiederherstellen (13 Regeln, ODER)», Exit 0; ohne Handle Abbruch Exit 2; Hub danach unverändert (Regel, updatedAt).",
+   "belege": [
+    "e_belege/e1_regeln.json",
+    "e_belege/e1_regeln_0609.json"
+   ]
+  },
+  {
+   "nr": 2,
+   "was": "Sichtbare Mitglieder live < 4000 und passend zum Plan",
+   "ok": true,
+   "ergebnis": "Storefront-API (Seite für Seite gezählt) 3424 um 06:10, 3423 ab 06:19 bis 06:28; Admin aktiv = aktiv+veröffentlicht = 3423; Wächter `--messen` 3467 und `--pruefen` 3466 (Summe Auf Lager + Nicht vorrätig, ≈ 1 % Doppelzählung). Plan 3425: Abweichung 2 durch Entwürfe anderer Prozesse. 0 Hub-Mitglieder mit `smartwatch` im Titel oder Tag sort-smartwatches.",
+   "belege": [
+    "e_belege/e2_sichtbar.json",
+    "e_belege/e2_sichtbar_0610.json"
+   ]
+  },
+  {
+   "nr": 3,
+   "was": "Filter auf /collections/elektronik-technik aus Kundensicht",
+   "ok": true,
+   "ergebnis": "Firecrawl rawHtml, maxAge 0, ohne und mit ?cb=e7f3a91c58: HTTP 200, je 352 name=\"filter.\"-Felder, 7 Filter (Produkttyp 10 Werte, Kategorie 100, Verfügbarkeit 2, Grösse 43, Farbe 19, Preis von/bis), Seitenzähler «3424 Artikel» (= mein Storefront-Zähler). Funktionstest ?filter.p.product_type=Gadget: Seite zeigt 1260 Artikel, Storefront-API 1260. Alle 94 Elektronik-Kollektionen tragen weiter Filter, kein Filter gegenüber der Vorher-Messung verloren (d_belege/filter_vorher.txt); bei zwei Kindern +1 Wert durch fremde Zugänge (drohnen-kameras, beamer-heimkino).",
+   "belege": [
+    "e_belege/e3_kundensicht.json",
+    "e_belege/e3b_filter_gadget.json"
+   ]
+  },
+  {
+   "nr": 4,
+   "was": "Waisen aus eigenem frischem Export",
+   "ok": true,
+   "ergebnis": "Eigener Bulk-Export 06:12–06:13 (e_export.py): 4669 aktive Produkte mit einem der 13 Tags inkl. von Shopify berechneter Kollektions-Mitgliedschaft. Alt-Hub = 4644 (genau die 13 Tags), neu 3424, gefallen 1220, Waisen 0 — auf drei Wegen: (A) Shopifys Mitgliedschaft in den 93 Kindern, auch nur veröffentlichte Kinder und nur sichtbare Ware: 0; (B) eigene Auswertung aller 93 Kind-Regeln (Tag gleich/Titel enthält) auf den Exportdaten: 0, dabei 0 Abweichungen zu Shopify auf 4644 × 93 Paaren und neuer Hub nach eigener Regel = Shopify-Hub; (C) Kundensicht, Storefront-API aller 93 Kinder (13'316 Mitgliedschaften, 6'198 verschiedene Produkte): 1 Kandidat = Drohne mit FPV-Bildübertragung, um 06:14:15Z von einem anderen Prozess auf DRAFT gesetzt (nach Export, vor Messung), also 0 echte Waisen. 1020 der Gefallenen tragen Tag elektronik (Smartwatch-Familie), 200 nicht (nur sort-Tag, stehen in ihrem Kind). Vorarbeit-Produkt (Rolladenmotor): Tag elektronik gesetzt, steht im neuen Hub, in keinem Kind (wie geplant).",
+   "belege": [
+    "e_belege/e4_waisen.json",
+    "e_belege/e4b_waisen_storefront.json"
+   ]
+  },
+  {
+   "nr": 5,
+   "was": "Menü und Kinder-Kollektionen unverändert",
+   "ok": true,
+   "ergebnis": "Teilbaum «Elektronik»: 95 Menüpunkte / 94 Kollektionen, keine Pfadabweichung zu 04:09. Hauptmenü: dieselben 758 Kollektionen wie 04:13. Alle 93 Kinder: Regeln, Titel, Sortierung identisch, alle im Onlineshop veröffentlicht. Nur die Hub-Regel weicht ab (direkt gelesen, alle 758 Hauptmenü-Kollektionen). Zähler (alle Status) der Kinder zusammen +49 gegenüber 04:09 = Importbetrieb, keines > 3 %. Fünf Kinder (aux-klinke-anschluss, wlan-geraete, hdmi-anschluss, bluetooth-geraete, elektronik-nach-anschluss) mit updatedAt 04:51:36–46Z: Texte durch den täglichen Aufseher-Job anschluss_seiten.py, vor Beginn der Schnitt-Schreibzugriffe (05:42), Regeln gleich.",
+   "belege": [
+    "e_belege/e5_menue_kinder.json",
+    "e_belege/e8b_hauptmenue_regeln.json"
+   ]
+  },
+  {
+   "nr": 6,
+   "was": "Regelschreiber überschreibt die Änderung nicht",
+   "ok": true,
+   "ergebnis": "Kein Tages-Schreiber der Hub-Regel: Arbeitsbaum (alle py/mjs/sh mit ruleSet/collectionUpdate; Treffer mit Hub-Handle: bigbuy_import.mjs [nur Platzierung, Import per Flagdatei aus], elektronik_seo_0512.py [Texte], kategorie_rein_2.py [nur Kommentar des Ausführers, CFG ohne Hub], homepage_freshness_rotate.sh [nur sortOrder, läuft nicht]) und lokaler Stand origin/main (nur lesend: bigbuy_import.mjs, ein Menü-Test, zwei Einmal-Skripte); der Aufseher ruft filtergrenze_reparieren.py nur mit --selbsttest, die Wache filtergrenze_wache.py ist lesend. Trockenlauf `NUR=elektronik-technik` mit eigenem Export: «Regeln schon wie geplant», Exit 0, Hub unverändert. Wache live: hub_drift() = [], Ampel-Logik an sechs Gegenfällen geprüft (Drift ⚠️, nicht prüfbar ℹ️, 36 h alt ℹ️, 4'000 ℹ️, 4'300 ⚠️, 5'001 ⚠️).",
+   "belege": [
+    "e_belege/e7_selbsttests.txt"
+   ]
+  },
+  {
+   "nr": 7,
+   "was": "Selbsttests der angefassten Werkzeuge und taegliche_pruefungen",
+   "ok": true,
+   "ergebnis": "filtergrenze_reparieren.py 18 Fallgruppen, 30/30 Mutanten (0,4 s, im Aufseher-timeout 60 s); filtergrenze_wache.py 14 Fallgruppen, 18/18; tools/elektronik_filter_wache.py 28 Prüfungen, 0 Fehler; kategorie_rein_2.py 77/77 Kanarien; tools/taegliche_pruefungen.py --selbsttest 139 Prüfungen OK. Prüfsummen von _filtergrenze_regeln_alt.json und _filtergrenze_stand.json vor/nach den Tests gleich (nichts geschrieben). Eigene Mutationsprobe (e_mutanten.py, 16 Mutanten an Kopien): 12 erkannt, 4 nicht (siehe Befund B1).",
+   "belege": [
+    "e_belege/e7b_mutanten.json"
+   ]
+  },
+  {
+   "nr": 8,
+   "was": "Nichts Unbeteiligtes im Shop geändert",
+   "ok": true,
+   "ergebnis": "Shop-Schreibzugriffe des Ausführers: 1× Tag am Rolladenmotor (updatedAt 05:42:17Z; Tag `elektronik` aktiv 4443 → 4444, also keine Massen-Tag-Änderung) und 1× Hub-Regel (05:48:56Z). Alle 13 ODER-Tags und die 6 Smartwatch-Familien-Tags: Zähler plausibel. Live-Theme «LuxeStyle – Startseite 21.11.2026» updatedAt 05:20:30Z (vor dem ersten Schreibzugriff), 0 Theme-Dateien seit 05:30; alle anderen Themes älter. 758 Menü-Kollektionen: Regeln/Titel/Sortierung identisch ausser Hub. Admin-Token (strace-Hinweis des Ausführers): weder im Arbeitsbaum noch in HEAD noch in den Tool-Ergebnissen dieser Sitzung zu finden.",
+   "belege": [
+    "e_belege/e8_unbeteiligt.json",
+    "e_belege/e8b_hauptmenue_regeln.json"
+   ]
+  }
+ ],
+ "befunde": [
+  {
+   "nr": "B1",
+   "art": "Testlücke, kein Produktionsfehler",
+   "text": "Der Selbsttest von automation/filtergrenze_reparieren.py erkennt 4 von 16 eigenen Mutanten nicht: (A6) `zurueck()` schreibt auch ohne SCHARF=1, (A9) die Entscheidung «Regel schon wie geplant» (`noetig`) wird ausgehebelt, (A3) GRENZE 5000 → 9000, (A5) STABIL 3 → 1. Das heutige Verhalten ist richtig (Trockenlauf des Rückwegs live belegt: Hub unverändert), nur ein künftiger Eingriff in diese Stellen bliebe unbemerkt. Vorschlag: Test für zurueck() mit gql-Zähler (kein collectionUpdate ohne SCHARF) und für die Idempotenz von hauptlauf()."
+  },
+  {
+   "nr": "B2",
+   "art": "vorbestehend, folgenlos",
+   "text": "Voll-Trockenlauf des Schreibers (ohne NUR) endet mit Exit 1, weil `schmuck-uhren` nicht mehr im Hauptmenü steht («Erreichbarkeit NICHT prüfbar»); die Zeile steht schon im Stand vom 01.12. (eaa792e972). Die Wache behandelt den Fall seit 01.12., der Schreiber nicht. Der Aufseher ruft den Schreiber nur mit --selbsttest auf."
+  },
+  {
+   "nr": "B3",
+   "art": "Hinweis für künftige Prüfungen",
+   "text": "`updatedAt` einer Smart-Kollektion springt bei jeder Mitgliedschaftsänderung (Hub 06:14:16Z, ausgelöst durch die auf DRAFT gesetzte Drohne um 06:14:15Z; dazu 8 weitere Kollektionen derselben Sekunde); die Regel steht seit 05:48:56Z. Als Nachweis «nicht verändert» taugt der Inhalt (Regeln, Titel, Sortierung), nicht der Zeitstempel. Die Suchliste und collectionByIdentifier zeigten den neuen Wert früher als collectionByHandle."
+  },
+  {
+   "nr": "B4",
+   "art": "Wortlaut, kein Mangel",
+   "text": "Die Meta-Beschreibung des Hubs nennt «Smartwatches», der Produktbereich listet sie nicht mehr (Familie ausgeklammert; drei Grenzfälle wie «Smart Watch Ovales Harzarmband» bleiben). Der Text führt mit Link zu /collections/smartwatches-wearables, dort stehen sie."
+  },
+  {
+   "nr": "B5",
+   "art": "Plan-Eigenschaft, kein Mangel",
+   "text": "Die Kern-Kategorie «Konsolen-Zubehör & Ladestationen» behält nur 60 von 161 Produkten (37 %) im Hub; 101 stehen nur in ihrem Kind bzw. unter Gaming. Die Plan-Tore prüften fünf Beispiel-Kategorien (alle ≥ 50 %); Gesamtkern 81 %. Erreichbar, daher keine Waisen."
+  },
+  {
+   "nr": "B6",
+   "art": "offen beim Ausführer (selbst gemeldet)",
+   "text": "Die CLAUDE.md-Einzeile «Jüngste Lehren» zum Schnitt fehlt noch (0 Treffer auf 🔻; Datei 69'181 Byte, Grenze ≈ 70 KB); Journal, Unterkategorien-Entscheid und Vault-Notiz sind vorhanden, der Code ist committet und auf origin/claude/luxestyle-status-tztnn1."
+  },
+  {
+   "nr": "B7",
+   "art": "Restrisiko niedrig",
+   "text": "Zufluss: Stillstand seit 03:27 UTC (Hub 3'423); bei 11 neuen je Stunde wären 1'577 Luft rund 6 Tage; Wächter ℹ️ ab 4'000, ⚠️ ab 4'300 (Schwellen live an Gegenfällen getestet). Sonderfall «nur sort-Tag, nicht elektronik, in keinem Kind» (der Rolladenmotor): 1 von 200 im Bestand, 0 von 184 Neuen der letzten 30 Tage; einen täglichen Waisen-Wächter für ihn gibt es nicht (nur die Spiegel-Prüfung der Smartwatch-Familie)."
+  }
+ ],
+ "behauptungen_des_ausfuehrers": [
+  {
+   "behauptung": "Regel 05:48:56 auf UND umgestellt, zurückgelesen",
+   "urteil": "bestätigt (Regel = Plan; Sicherung 13 ODER vorhanden)"
+  },
+  {
+   "behauptung": "vorher 4644 / nachher 3425 sichtbar, Waisen 0",
+   "urteil": "bestätigt (eigene Rechnung 4644 → 3424, heute 3423; 0 Waisen auf drei Wegen)"
+  },
+  {
+   "behauptung": "352 Filterfelder auf der Seite",
+   "urteil": "bestätigt mit rawHtml (der Ausführer nutzte html + includeTags)"
+  },
+  {
+   "behauptung": "Kern 81 %, Beispiele je ≥ 50 %",
+   "urteil": "bestätigt (1060 → 860; je Kategorie identisch zum Plan); Gaming-Zubehör 37 % liegt ausserhalb der fünf Beispiele (B5)"
+  },
+  {
+   "behauptung": "93 Kinder und Menüs unverändert",
+   "urteil": "bestätigt (Regeln, Titel, Sortierung, Menü-Teilbaum); 5 Kinder mit Textänderung 04:51 durch anschluss_seiten.py, nicht vom Schnitt"
+  },
+  {
+   "behauptung": "Selbsttests 30/30, 18/18, 28/0, 137 Prüfungen",
+   "urteil": "bestätigt (taegliche_pruefungen jetzt 139)"
+  },
+  {
+   "behauptung": "Wächter end-to-end 06:04:41, Hub 3425, regel_drift []",
+   "urteil": "Stand-Datei gelesen (06:04:41, Hub 3425, regel_drift [] ); hub_drift() von mir live = []; den vollen Wächterlauf (≈ 11 min, schreibt die Stand-Datei) habe ich nicht wiederholt, die Laufzeit-Beobachtung ist ungeprüft"
+  },
+  {
+   "behauptung": "Admin-Token nur in der Sitzungsausgabe, nicht in Dateien",
+   "urteil": "bestätigt (Suche im Arbeitsbaum, HEAD und Tool-Ergebnissen ohne Treffer)"
+  }
+ ],
+ "abweichungen_vom_auftragstext": [
+  "tools/shop_gql.py existiert im Zweig nicht; benutzt: automation/shop_gql.py (gql, Admin-API 2026-01).",
+  "automation/katalog_bulk.mjs existiert im Zweig nicht (nur origin/main): eigenes dropship/elektronik-hub-0812/e_export.py (Bulk-Abfrage, aktive Produkte mit einem der 13 Tags + geschachtelte collections). Die Shopify-Suche liefert 25 Zusatzprodukte mit Tag sort-elektronik-kleinteile (Bindestriche werden tokenisiert); sie gehören nicht zur Regel und wurden herausgefiltert (Alt-Hub exakt 4644).",
+  "Firecrawl rawHtml (≈ 2 MB je Abruf) wird vom Werkzeug als Datei abgelegt und per Skript ausgewertet; WebFetch nicht nötig.",
+  "git nur lesend (log, show, grep, diff --stat) gegen den lokalen Stand, kein Fetch, kein Commit; origin/main lokal Stand 07.12. 23:26 +0100 (nicht aufgefrischt)."
+ ],
+ "eigener_code": [
+  "e_regeln.py",
+  "e_sichtbar.py",
+  "e_export.py",
+  "e_menue_kinder.py",
+  "e_waisen.py",
+  "e_waisen_storefront.py",
+  "e_unbeteiligt.py",
+  "e_hauptmenue_regeln.py",
+  "e_mutanten.py"
+ ],
+ "nicht_geprueft": [
+  "voller Lauf von filtergrenze_wache.py (≈ 11 min, schreibt dropship/_filtergrenze_stand.json) und dessen Laufzeit im Aufseher-timeout 600",
+  "Verhalten von Shopify beim Heben der API-Version / neues Kollektionsmodell (Plan-Risiko, nicht messbar)",
+  "origin/main nach dem lokalen Stand 07.12. 23:26 (kein Fetch)"
+ ],
+ "nachmessung_empfohlen": "09.12. 09:00 UTC wie vom Ausführer geplant: Hub-Regel (e_regeln.py), Zähler (e_sichtbar.py), Filterfelder (Firecrawl rawHtml), Waisen (e_export.py + e_waisen.py)."
 }

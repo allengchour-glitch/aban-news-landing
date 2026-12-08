@@ -1,0 +1,36 @@
+# Prüfung E — Selbsttests und Trockenläufe (nur lesend), 2026-12-08T06:30Z
+# Prüfsummen (sha256, 16 Zeichen) VOR: d6c89fa5896c6d80 ba047ef08a65b2e6 
+
+$ python3 automation/filtergrenze_reparieren.py --selbsttest
+SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt
+exit=0 Dauer=0.5s
+
+$ python3 automation/filtergrenze_wache.py --selbsttest
+SELBSTTEST OK: 14 Fallgruppen, 18/18 Mutanten erkannt
+exit=0 Dauer=0.2s
+
+$ python3 tools/elektronik_filter_wache.py --selbsttest
+SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 0 Fehler
+exit=0 Dauer=0.1s
+
+$ python3 automation/kategorie_rein_2.py --selbsttest
+Selbsttest: 77/77 Kanarien richtig
+exit=0 Dauer=0.2s
+
+$ python3 tools/taegliche_pruefungen.py --selbsttest
+SELBSTTEST OK (139 Prüfungen)
+exit=0 Dauer=0.2s
+
+$ env -u SCHARF NUR=elektronik-technik EXPORT=<eigener Export> python3 automation/filtergrenze_reparieren.py   (Trockenlauf Hub)
+= elektronik-technik «Elektronik & Technik» 3423: Regeln schon wie geplant
+exit=0
+
+$ env -u SCHARF python3 automation/filtergrenze_reparieren.py --zurueck elektronik-technik   (Rückweg, nur Anzeige)
+[TROCKEN] elektronik-technik: würde Stand 2026-12-08T05:48 wiederherstellen (13 Regeln, ODER); mit SCHARF=1 schreiben
+exit=0
+
+$ ... --zurueck   (ohne Handle)
+Handle fehlt: --zurueck <handle> [<handle> …]  (z. B. elektronik-technik); --alle = jede Kollektion im PLAN. Nichts wiederhergestellt.
+exit=2
+
+# Prüfsummen NACH: d6c89fa5896c6d80 ba047ef08a65b2e6 
