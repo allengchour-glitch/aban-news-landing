@@ -2199,3 +2199,6 @@ gid://shopify/Product/15496497693057	nicht-versendbar	Cross-Border HD 4K Dual-Ka
 gid://shopify/Product/15498669425025	ok	Faltbarer Drohne
 gid://shopify/Product/16604909994375	ok	Mobile Fernsteuerungs-Drohne
 gid://shopify/Product/15493277647233	ok	Multifunktionaler Akku-Schrauber
+gid://shopify/Product/16732288123271	nicht-versendbar	GT3MINI Dual-Lens Langzeit-Drohne
+gid://shopify/Product/16617703047559	ok	Pilz-Tischlampe mit Akku
+gid://shopify/Product/15481839911297	nicht-versendbar	Kompakte 20W Powerbank mit Halterung
