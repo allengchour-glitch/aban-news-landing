@@ -18684,3 +18684,18 @@ herren-sneaker-aus-lederimitat-606700	2605110550491607400	16	9.47	ok	landeseite
 stylische-slip-on-lederschuhe-fur-herren-629300	2605110223461629900	16	18.66	ok	landeseite
 freizeitschuhe-herren-leder-steinmuster-638100	2605080121201638600	16	16.89	ok	landeseite
 herren-freizeit-lederschuhe-609100	2605010555041609700	16	14.09	ok	landeseite
+business-slipper-aus-leder-fur-herren-620900	2604250756471621400	16	19.85	ok	landeseite
+beach-slide-sandalen-622000	2607100245081622900	16	13.43	ok	landeseite
+powerbank-20-000-mah-636300	2607160244101637000	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-flip-flops-mit-5-5cm-holzabsatz-613700	2606180348471614600	16	12.10	ok	landeseite
+powerbank-mit-10000mah-und-dual-kabel-606001	2607080403271607500	0	-	KEINE CH-Option → DRAFT	landeseite
+elektrischer-a4-papier-aktenvernichter-319296	1383703472054079488	7	15.60	ok	landeseite
+kork-slippers-fur-herren-639500	2606110328361630200	16	11.61	ok	landeseite
+smart-armband-mit-herzfrequenz-und-temperatur-877504	1406075797483163648	7	6.59	ok	landeseite
+mini-powerbank-mit-dual-kabel-622000	2606260319561622600	0	-	KEINE CH-Option → DRAFT	landeseite
+3d-touch-sensor-fur-3d-drucker-c4575e	6D4019F9-D6C1-40F0-89C5-262C2889D398	16	6.01	ok	landeseite
+herren-sandalen-und-pantoletten-fur-den-sommer-620100	2606100712161621000	16	12.10	ok	landeseite
+smart-bracelet-115plus-mit-farbdisplay-406976	1405849902323470336	7	5.55	ok	landeseite
+mini-powerbank-mit-integriertem-kabel-611400	2606260116341612000	0	-	KEINE CH-Option → DRAFT	landeseite
+12v20a-schaltnetzteil-fur-3d-drucker-7b5f80	0D0FF877-F787-4DA2-9548-01C80E12C3EA	16	9.10	ok	landeseite
+atmungsaktive-casual-sandalen-aus-leder-mit-ho-604000	2606100604221604600	16	12.07	ok	landeseite
