@@ -1103,22 +1103,22 @@
 #ohne-treffer 2026-12-08 search:closet organizer hanging shelves
 #done search:drawer dividers organizer
 #ohne-treffer 2026-12-08 search:under bed storage box
-search:spice rack organizer cabinet
-search:desk organizer wooden
-search:bathroom corner shelf
-search:fridge organizer bins
-search:vacuum storage bags clothes
-search:over door hooks rack
-search:magnetic phone holder car
-search:phone tripod stand flexible
-search:usb c hub multiport
-search:laptop sleeve 14 inch
-search:screen cleaning kit
-search:cable organizer clips
-search:ring light phone clip
+#done search:spice rack organizer cabinet
+#done search:desk organizer wooden
+#done search:bathroom corner shelf
+#ohne-treffer 2026-12-08 search:fridge organizer bins
+#ohne-treffer 2026-12-08 search:vacuum storage bags clothes
+#ohne-treffer 2026-12-08 search:over door hooks rack
+#done search:magnetic phone holder car
+#ohne-treffer 2026-12-08 search:phone tripod stand flexible
+#ohne-treffer 2026-12-08 search:usb c hub multiport
+#ohne-treffer 2026-12-08 search:laptop sleeve 14 inch
+#done search:screen cleaning kit
+#ohne-treffer 2026-12-08 search:cable organizer clips
+#ohne-treffer 2026-12-08 search:ring light phone clip
 search:usb c cable braided
-search:desk lamp led usb
-search:large mouse pad desk
+#done search:desk lamp led usb
+#ohne-treffer 2026-12-08 search:large mouse pad desk
 search:laptop stand aluminum
 search:webcam cover slider
 search:pearl stud earrings

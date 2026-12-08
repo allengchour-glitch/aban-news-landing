@@ -643,6 +643,13 @@ def lade_kopf(text, name="mutant"):
     return m
 
 
+def wegwerf_verzeichnis():
+    """Wegwerf-Verzeichnis für die Proben, im Arbeitsspeicher (/dev/shm), wenn es das gibt. GEMESSEN 08.12.2026: auf dem Wirts-Dateisystem (ext4 mit «discard») kostet
+    jedes Löschen 0,05–0,15 s — 57 Läufe × 4 Verzeichnisse machten aus 2 s Rechenzeit 42 s Wanduhr (und die Wache des Selbsttests steht bei 60 s). Ohne /dev/shm: das übliche Verzeichnis."""
+    basis = "/dev/shm" if os.path.isdir("/dev/shm") and os.access("/dev/shm", os.W_OK | os.X_OK) else None
+    return tempfile.TemporaryDirectory(dir=basis, prefix="gut-probe-")
+
+
 class Pruefer:
     def __init__(self):
         self.n = 0
@@ -859,7 +866,7 @@ def gruppe_tore(m, c):
     V = m.Verweigerung
     jetzt = JETZT_T
     # Stand-Datei: fehlt / kaputt
-    with tempfile.TemporaryDirectory() as td:
+    with wegwerf_verzeichnis() as td:
         c.wirft("E1 Datei fehlt", lambda: m.stand_laden(os.path.join(td, "gibt-es-nicht.json")), V, ("fehlt",))
         for name, inhalt in (("leer", ""), ("kein JSON", "{kaputt"), ("Liste statt Objekt", "[1, 2]"), ("abgeschnitten", '{"stand": "2026-12-07T13:47Z", "klassen": {')):
             pfad = os.path.join(td, "x.json")
@@ -1133,7 +1140,7 @@ def gruppe_zurueck_fehler(m, c):
 
 
 def gruppe_ledger(m, c):
-    with tempfile.TemporaryDirectory() as td:
+    with wegwerf_verzeichnis() as td:
         pfad = os.path.join(td, "l.tsv")
         led = m.Ledger(pfad).lesen()
         c.gleich("L1 fehlende Datei: leeres Ledger", led.zeilen, [])
@@ -1182,7 +1189,7 @@ def gruppe_umgebung(m, c):
         os.environ.pop("GUT_MAX", None)
         if alt_max is not None:
             os.environ["GUT_MAX"] = alt_max
-    with tempfile.TemporaryDirectory() as td:
+    with wegwerf_verzeichnis() as td:
         os.makedirs(os.path.join(td, "dropship")), os.makedirs(os.path.join(td, "automation"))
         alt_repo = os.environ.get("REPO")
         try:
@@ -1330,7 +1337,7 @@ def gruppe_transport(m, c):
     d, fehler, n, schlaf, nach = lauf([(200, json.dumps({"errors": [], "data": {"x": 1}}))])
     c.gleich("T16 leere errors-Liste ist kein Fehler", (d and d["data"], fehler), ({"x": 1}, None))
     # Token
-    with tempfile.TemporaryDirectory() as td:
+    with wegwerf_verzeichnis() as td:
         alt_env = {k: os.environ.pop(k) for k in ("SHOPIFY_ADMIN_TOKEN",) if k in os.environ}
         try:
             with patcht(m, TOKEN_DATEI=os.path.join(td, "fehlt.txt")):
@@ -1492,7 +1499,7 @@ def gruppe_kreuz(m, c):
 
 def gruppe_aufrufe(m, c):
     """main() des echten Moduls gegen eine Attrappe: Reihenfolge der Ausgabe, Exit-Codes, letzte Zeile, kein Schreiben im Trockenlauf."""
-    with tempfile.TemporaryDirectory() as td:
+    with wegwerf_verzeichnis() as td:
         stand_pfad, ledger_pfad = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv")
         with open(stand_pfad, "w", encoding="utf-8") as f:
             json.dump(echter_stand(), f)
@@ -1629,6 +1636,203 @@ def gruppe_verdrahtung(m, c):
     reg = open(os.path.join(repo, "tools", "taegliche_pruefungen.py"), encoding="utf-8").read()
     c.wahr("V5 die Tagesprüfung GOOGLE-URTEILE-TEST ist in tools/taegliche_pruefungen.py registriert (genau einmal)",
            reg.count('("GOOGLE-URTEILE-TEST", ["python3", "automation/google_urteil_tags.py", "--selbsttest"], "exit", "--selbsttest")') == 1)
+    if len(anf) == 1:
+        # V6: der Block steht auf der Ebene der Aufseher-Schleife, also bei JEDEM Tick im Weg. Alles vor dem Block plus «done» muss gültiges bash sein; stünde der Block in einem
+        # offenen if/for/case (nur zu bestimmten Zeiten erreichbar), wäre das «done» ein Syntaxfehler. Gegenprobe: mit einem offenen «if» davor muss bash -n scheitern.
+        vorher = zeilen[:anf[0]]
+        ok = subprocess.run(["bash", "-n"], input="\n".join(vorher) + "\ndone\n", capture_output=True, text=True, timeout=60)
+        schief = subprocess.run(["bash", "-n"], input="\n".join(vorher + ["if true; then"]) + "\ndone\n", capture_output=True, text=True, timeout=60)
+        c.gleich("V6 der Block steht auf der Schleifenebene des Aufsehers (davor + «done» ist gültiges bash)", (ok.returncode, ok.stderr.strip()[:160]), (0, ""))
+        c.wahr("V6 Gegenprobe: mit einem offenen «if» vor dem Block scheitert dieselbe Prüfung (sie ist nicht blind)", schief.returncode != 0)
+    # V8: keine Zugangsdaten-Attrappe als zusammenhängendes Literal (GitHub Push Protection blockte am 08.12.2026 einen Push wegen zweier Attrappen im Vorgänger-Selbsttest).
+    # Die Muster sind aus Teilen gebaut, damit weder dieser Quelltext noch die Doku selbst trifft.
+    zugang = re.compile("shp" + r"(?:at|ss|ca|pa)_[0-9a-fA-F]{32}|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|(?<![A-Za-z0-9])gsk_[A-Za-z0-9]{20,}|AI" + r"za[0-9A-Za-z_-]{30,}")
+    doku = os.path.join(repo, "dropship", "GOOGLE-URTEILE-0812.md")
+    c.wahr("V8 die Doku dropship/GOOGLE-URTEILE-0812.md liegt im Repo", os.path.isfile(doku))
+    for name, text in (("Skript", open(os.path.abspath(__file__), encoding="utf-8").read()),
+                       ("Doku", open(doku, encoding="utf-8").read() if os.path.isfile(doku) else ""),
+                       ("Aufseher-Block", "\n".join(zeilen[anf[0]:ende + 1]) if len(anf) == 1 else "")):
+        c.gleich(f"V8 {name}: kein Zugangsdaten-Muster (shop-/sk-/gsk-/AIza-Form) als zusammenhängendes Literal", zugang.findall(text), [])
+
+
+def gruppe_kette(m, c):
+    """Die ganze Kette Ende zu Ende über ECHTES HTTP (Loopback, kein Shopify; nur das echte Modul): main() → echte Hülle Shop → gql() → _post() → lokaler Attrappen-Server.
+    Belegt, was die Teilproben nur einzeln zeigen: erst ALLE Handles lesen, dann schreiben; genau ein tagsAdd je Produkt mit genau dem einen Tag; Token-Kopfzeile; Rücklesen aus der
+    Antwort; Ledger; Exit 0 — und der Trockenlauf schickt nur Leseanfragen. Schlafen ist abgeschaltet (FalscheZeit), damit ein Fehler den Test nicht in Wartezeiten zieht."""
+    srv, gesehen, antworten = http_server()
+    token = "probe-token-0123456789abcdef"
+    url = f"http://127.0.0.1:{srv.server_address[1]}/admin/api/2026-01/graphql.json"
+
+    def produkt(i, tags):
+        return {"id": f"gid://shopify/Product/{100 + i}", "handle": ECHTE_HANDLES[i], "status": "ACTIVE", "tags": tags, "publishedOnPublication": i in (0, 3)}
+
+    def ok(daten):
+        return (200, json.dumps({"data": daten}))
+    lesen = [ok({"productByHandle": produkt(i, ["dropship"])}) for i in range(4)]
+    schreiben = []
+    for i in range(4):
+        schreiben.append(ok({"tagsAdd": {"node": {"id": f"gid://shopify/Product/{100 + i}"}, "userErrors": []}}))
+        schreiben.append(ok({"product": produkt(i, ["dropship", "google-gesperrt-adult"])}))
+    schluss = "GOOGLE-URTEILE: 4 Urteile ohne Ziel · {} · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+    with wegwerf_verzeichnis() as td:
+        stand, ledger = os.path.join(td, "stand.json"), os.path.join(td, "ledger.tsv")
+        with open(stand, "w", encoding="utf-8") as f:
+            json.dump(echter_stand(), f)
+
+        def lauf(scharf, queue):
+            gesehen[:] = []
+            antworten[:] = queue
+            puffer = io.StringIO()
+            alt = os.environ.get("SCHARF")
+            if scharf:
+                os.environ["SCHARF"] = "1"
+            else:
+                os.environ.pop("SCHARF", None)
+            try:
+                with patcht(m, API_URL=url, _ssl_kontext=lambda: None, lies_token=lambda: token, STAND_PFAD=stand, LEDGER_PFAD=ledger, jetzt_utc=lambda: JETZT_T,
+                            time=FalscheZeit()), contextlib.redirect_stdout(puffer):
+                    rc = m.main([])
+            finally:
+                os.environ.pop("SCHARF", None)
+                if alt is not None:
+                    os.environ["SCHARF"] = alt
+            return rc, puffer.getvalue().rstrip("\n").splitlines(), [json.loads(g[3]) for g in gesehen]
+        rc, z, anfragen = lauf(False, list(lesen))
+        c.gleich("K1 Trockenlauf über HTTP: Exit 0, nur 4 Leseanfragen (productByHandle), keine Mutation, kein Ledger",
+                 (rc, len(anfragen), all("productByHandle" in a["query"] and "mutation" not in a["query"] for a in anfragen), os.path.exists(ledger)), (0, 4, True, False))
+        c.gleich("K1 Trockenlauf: Schlusszeile «4 würde taggen»", z[-1], schluss.format("4 würde taggen"))
+        c.gleich("K1 die Leseanfragen tragen Handle und Google-Publikation", [a["variables"] for a in anfragen],
+                 [{"h": h, "p": "gid://shopify/Publication/302872297857"} for h in ECHTE_HANDLES])
+        rc, z, anfragen = lauf(True, lesen + schreiben)
+        c.gleich("K2 scharf über HTTP: Exit 0, genau 12 Anfragen, die Antwortschlange ist leer (keine überzählige Anfrage)", (rc, len(anfragen), antworten), (0, 12, []))
+        c.gleich("K2 Reihenfolge: erst alle vier Leseanfragen, dann je Produkt tagsAdd und Rücklesen (product)",
+                 ["productByHandle"] * 4 + ["tagsAdd", "product(id"] * 4, [next(k for k in ("productByHandle", "tagsAdd", "product(id") if k in a["query"]) for a in anfragen])
+        c.gleich("K2 jedes tagsAdd trägt genau die Produkt-ID und GENAU das eine Tag", [a["variables"] for a in anfragen[4::2]],
+                 [{"id": f"gid://shopify/Product/{100 + i}", "t": ["google-gesperrt-adult"]} for i in range(4)])
+        c.gleich("K2 alle Anfragen tragen das Token in der Kopfzeile", {g[1] for g in gesehen}, {token})
+        c.wahr("K2 keine Anfrage verändert Status, Veröffentlichung oder fremde Tags",
+               not any(re.search(r"publishable|ublish\(|productUpdate|productChangeStatus|productDelete|tagsRemove", a["query"]) for a in anfragen))
+        c.gleich("K2 Ledger: vier «getaggt»-Zeilen, im Kanal vorher (1, 0, 0, 1)", [(z2["handle"], z2["aktion"], z2["kanal"]) for z2 in m.Ledger(ledger).lesen().zeilen],
+                 [(ECHTE_HANDLES[i], "getaggt", (1, 0, 0, 1)[i]) for i in range(4)])
+        c.gleich("K2 Schlusszeile «4 getaggt»", z[-1], schluss.format("4 getaggt"))
+        # Zweiter scharfer Lauf: jetzt tragen die Produkte das Tag schon → nur Leseanfragen, kein tagsAdd
+        schon = [ok({"productByHandle": produkt(i, ["dropship", "google-gesperrt-adult"])}) for i in range(4)]
+        rc, z, anfragen = lauf(True, schon)
+        c.gleich("K3 zweiter scharfer Lauf über HTTP: Exit 0, nur 4 Leseanfragen, Ledger unverändert (4 Zeilen)",
+                 (rc, len(anfragen), any("mutation" in a["query"] for a in anfragen), len(m.Ledger(ledger).lesen().zeilen)), (0, 4, False, 4))
+        c.gleich("K3 Schlusszeile «4 schon getaggt»", z[-1], "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt · 4 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
+        # Shopify lehnt das Tag ab (userErrors) UND das Rücklesen zeigt es nicht: Exit 2 mit Handle, nichts im Ledger
+        os.remove(ledger)
+        abgelehnt = lesen[:1] + [ok({"tagsAdd": {"node": None, "userErrors": [{"field": ["id"], "message": "Probe-Ablehnung"}]}}), ok({"product": produkt(0, ["dropship"])})]
+        stand1 = stand_mit(lambda x: (x["klassen"].pop("Restricted adult content"), x["handles"].pop("Restricted adult content"), x["klassen"].update({"Illegal drugs": 1}),
+                                      x["handles"].update({"Illegal drugs": [ECHTE_HANDLES[0]]}), x["ziel_leer"].clear(), x["ziel_leer"].update({"Illegal drugs": 1}),
+                                      x["klassen"].pop("Adult-oriented content"), x["handles"].pop("Adult-oriented content")))
+        with open(stand, "w", encoding="utf-8") as f:
+            json.dump(stand1, f)
+        rc, z, anfragen = lauf(True, abgelehnt)
+        c.gleich("K4 Shopify lehnt tagsAdd ab (userErrors) und das Rücklesen zeigt kein Tag: Exit 2, das Handle steht in der Ausgabe, kein Ledger",
+                 (rc, any("RÜCKLESEN NEGATIV" in x and ECHTE_HANDLES[0] in x and "Probe-Ablehnung" in x for x in z), os.path.exists(ledger)), (2, True, False))
+        c.wahr("K4 auch dann bleibt die Schlusszeile die letzte Zeile (Tag google-gesperrt-cbd für «Illegal drugs»)", z[-1].startswith("GOOGLE-URTEILE: 1 Urteile ohne Ziel · 0 getaggt"))
+        c.gleich("K4 die Mutation trug das cbd-Tag der Tabelle", anfragen[1]["variables"]["t"], ["google-gesperrt-cbd"])
+
+
+def gruppe_block(m, c):
+    """VERHALTEN des Aufseher-Blocks (nur das echte Modul). Sein Text läuft VERBATIM unter bash gegen gestellte Skripte in einem Wegwerf-Repo; Log und Marken sind umgelenkt —
+    das echte /tmp/google_urteil_tags.log, die Marken des Aufsehers und Shopify bleiben unberührt. Belegt: Takt, touch VOR dem Lauf, Schlusszeile im Bericht, JEDER Fehlerweg mit ⚠️ UND Grund,
+    ein fehlendes Skript meldet fehlt() einmal, und der Aufseher läuft in allen Fällen weiter («[ENDE]» wird erreicht)."""
+    import subprocess
+    repo = m.repo_wurzel()
+    quelle = open(os.path.join(repo, "automation", "fixer_keepalive.sh"), encoding="utf-8").read()
+    zeilen = quelle.split("\n")
+    anf = [i for i, z in enumerate(zeilen) if z.startswith("  GUL=/tmp/google_urteil_tags.log")]
+    fehlt_def = re.search(r"^fehlt\(\) \{\n.*?^\}\n", quelle, re.S | re.M)
+    c.wahr("B0 Block und fehlt() sind im Aufseher auffindbar", len(anf) == 1 and fehlt_def is not None)
+    if len(anf) != 1 or fehlt_def is None:
+        return
+    block = "\n".join(zeilen[anf[0]:next(i for i in range(anf[0], len(zeilen)) if zeilen[i] == "  fi") + 1])
+    schluss = "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 4 getaggt · 0 schon getaggt · 2 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z"
+    schluss_u = schluss.replace("· 0 unzugeordnet", "· 1 unzugeordnet")
+
+    def py(*texte, rc=0, vorab=""):
+        return vorab + "".join(f"print({t!r})\n" for t in texte) + (f"raise SystemExit({rc})\n" if rc else "")
+
+    def lauf(td, name, skript, ticks=1, alt_s=7 * 3600, kurz=None):
+        wurzel = os.path.join(td, name)
+        os.makedirs(os.path.join(wurzel, "automation"))
+        os.makedirs(os.path.join(wurzel, "marken"))
+        os.makedirs(os.path.join(wurzel, "dropship"))
+        if skript is not None:
+            with open(os.path.join(wurzel, "automation", "google_urteil_tags.py"), "w", encoding="utf-8") as f:
+                f.write(skript(wurzel) if callable(skript) else skript)
+        log = os.path.join(wurzel, "g.log")
+        with open(log, "w", encoding="utf-8"):
+            pass
+        t0 = time.time() - alt_s
+        os.utime(log, (t0, t0))
+        text = block.replace("GUL=/tmp/google_urteil_tags.log", f"GUL={log}", 1)
+        if kurz:
+            text = text.replace("timeout 300", f"timeout {kurz}", 1)
+        fd = fehlt_def.group(0).replace("/tmp/_fehlt_", os.path.join(wurzel, "marken", "_fehlt_"))
+        prog = f'REPO="{wurzel}"\n{fd}\n' + "".join(f'echo "[TICK]"\n{text}\n' for _ in range(ticks)) + 'echo "[ENDE]"\n'
+        p = subprocess.run(["bash", "-c", prog], capture_output=True, text=True, timeout=60)
+        return p.returncode, [z for z in p.stdout.splitlines() if z != "[TICK]"], log
+
+    def warnung(a):
+        return [z for z in a if z.startswith("⚠️ GOOGLE-URTEILE: ")]
+
+    with wegwerf_verzeichnis() as td:
+        rc, a, log = lauf(td, "ok", py(schluss))
+        c.gleich("B1 alles gut: im Bericht steht genau die Schlusszeile (keine Warnung), der Aufseher läuft weiter", (rc, a), (0, [schluss, "[ENDE]"]))
+        c.wahr("B1 das Log trägt die Ausgabe des Laufs", open(log, encoding="utf-8").read().startswith(schluss))
+        rc, a, log = lauf(td, "doppel", py(schluss), ticks=2)
+        c.gleich("B2 zwei Ticks hintereinander: nur EIN Lauf (touch VOR dem Lauf, das Log ist danach jung)", sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), 1)
+        rc, a, log = lauf(td, "jung", py("DARF NICHT LAUFEN", schluss), alt_s=6 * 3600 - 60)
+        c.gleich("B3 Log 5 h 59 min alt: kein Lauf, nichts im Bericht, Log leer", (a, open(log, encoding="utf-8").read()), (["[ENDE]"], ""))
+        rc, a, log = lauf(td, "alt", py(schluss), alt_s=6 * 3600 + 60)
+        c.gleich("B3 Log 6 h 01 min alt: der Lauf kommt", sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), 1)
+        faelle_grund = (
+            ("Exit 3 (verweigert)", py("⛔ GOOGLE-URTEILE VERWEIGERT: Stand-Datei fehlt: x — schreibe NICHTS (Exit 3)", rc=3), None,
+             ("Exit 3 ohne Schlusszeile", "VERWEIGERT: Stand-Datei fehlt")),
+            ("Exit 2 (Rücklesen negativ)", py("  ⚠️ RÜCKLESEN NEGATIV probe-handle-1: Tag google-gesperrt-adult ist nach tagsAdd nicht am Produkt (Exit 2)",
+                                              "  → 2 Träger stehen noch im Google-Kanal: sie nimmt google_sperrtags_durchsetzen.py heraus", schluss, rc=2), None,
+             ("Exit 2", "RÜCKLESEN NEGATIV probe-handle-1")),
+            ("Python-Absturz (Exit 1)", "raise RuntimeError('Probe-Absturz')\n", None, ("Exit 1 ohne Schlusszeile", "RuntimeError: Probe-Absturz")),
+            ("Exit 0 ohne Schlusszeile", py("irgendein Text ohne Schlusszeile"), None, ("Exit 0 ohne Schlusszeile", "irgendein Text ohne Schlusszeile")),
+            ("Exit 0 und still", "pass\n", None, ("Exit 0 ohne Schlusszeile",)),
+            ("Zeitüberschreitung (Exit 124)", "import time\nprint('läuft')\ntime.sleep(5)\n", "0.5", ("Exit 124", "Zeitüberschreitung nach 300 s")),
+            ("unzugeordnete Klasse", py("  ⚠️ UNZUGEORDNET «Guns and Parts»: 3 Meldung(en)", schluss_u), None, ("weder die Tabelle noch", "Entscheid nötig")),
+        )
+        for i, (name, skript, kurz, teile) in enumerate(faelle_grund):
+            rc, a, log = lauf(td, f"f{i}", skript, kurz=kurz)
+            w = warnung(a)
+            c.gleich(f"B4 {name}: genau eine ⚠️-Zeile, der Aufseher läuft weiter", (len(w), a[-1], rc), (1, "[ENDE]", 0))
+            c.wahr(f"B4 {name}: die Zeile nennt den Grund {teile} und das Log", len(w) == 1 and all(t in w[0] for t in teile) and log in w[0])
+            if name.startswith("Exit 2"):
+                c.wahr("B4 Exit 2: die Schlusszeile steht trotzdem im Bericht, der Grund ist das Handle (nicht die «noch im Kanal»-Zeile)",
+                       schluss in a and "stehen noch im Google-Kanal" not in w[0] and "ohne Schlusszeile" not in w[0])
+        rc, a, log = lauf(td, "fehlt", None, ticks=2)
+        fehlt_zeilen = [z for z in a if "FEHLT:" in z]
+        c.gleich("B5 Skript fehlt, zwei Ticks: fehlt() meldet EINMAL, keine ⚠️-GOOGLE-URTEILE-Zeile, der Aufseher läuft weiter", (len(fehlt_zeilen), warnung(a), a[-1], rc), (1, [], "[ENDE]", 0))
+        c.wahr("B5 die Meldung nennt das fehlende Skript", len(fehlt_zeilen) == 1 and "google_urteil_tags.py" in fehlt_zeilen[0])
+
+        def echtes_skript(wurzel):
+            """Das ECHTE Modul, aber ohne Token-Datei, mit totem API-Port und festem Stand: muss verweigern, bevor irgendetwas gelesen wird (Exit 3, ein Grund, kein Shopify-Zugriff)."""
+            stand = os.path.join(wurzel, "dropship", "_google_feedback_stand.json")
+            with open(stand, "w", encoding="utf-8") as f:
+                json.dump(echter_stand(), f)
+            return ("import sys, os, importlib.util\nos.environ.pop('SHOPIFY_ADMIN_TOKEN', None)\n"
+                    f"sys.path.insert(0, {HIER!r})\n"
+                    f"spec = importlib.util.spec_from_file_location('gut_echt', {os.path.abspath(__file__)!r})\n"
+                    "g = importlib.util.module_from_spec(spec); sys.modules['gut_echt'] = g; spec.loader.exec_module(g)\n"
+                    f"g.TOKEN_DATEI = {os.path.join(wurzel, 'marken', 'kein-token.txt')!r}; g.API_URL = 'http://127.0.0.1:1/x'\n"
+                    f"g.STAND_PFAD = {stand!r}; g.LEDGER_PFAD = {os.path.join(wurzel, 'dropship', 'led.tsv')!r}\n"
+                    "g.jetzt_utc = lambda: g.datetime.datetime(2026, 12, 8, 2, 0)\n"
+                    "sys.exit(g.main([]))\n")
+        rc, a, log = lauf(td, "token", echtes_skript)
+        w = warnung(a)
+        c.gleich("B6 echtes Skript ohne Token-Datei: eine ⚠️-Zeile mit dem Grund «kein Shop-Token», der Aufseher läuft weiter", (len(w), len(w) == 1 and "VERWEIGERT: kein Shop-Token" in w[0], a[-1], rc),
+                 (1, True, "[ENDE]", 0))
+        c.wahr("B6 nichts geschrieben: weder Ledger noch Schlusszeile", not os.path.exists(os.path.join(td, "token", "dropship", "led.tsv")) and not any(z.startswith("GOOGLE-URTEILE: ") for z in a))
 
 
 def faelle(m):
@@ -1646,7 +1850,7 @@ def faelle(m):
 def echt_faelle(m):
     """Zusätzlich NUR für das echte Modul: main() Ende zu Ende und die Verdrahtung."""
     c = Pruefer()
-    for gruppe in (gruppe_aufrufe, gruppe_verdrahtung):
+    for gruppe in (gruppe_aufrufe, gruppe_verdrahtung, gruppe_block):
         try:
             gruppe(m, c)
         except Exception as e:  # noqa: BLE001

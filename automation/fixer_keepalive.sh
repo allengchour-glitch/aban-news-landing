@@ -1974,7 +1974,9 @@ fi
       GUZ=$(printf '%s\n' "$GUA" | grep -a '^GOOGLE-URTEILE: ' | tail -n 1)
       [ -n "$GUZ" ] && echo "$GUZ"
       if [ "$GURC" -ne 0 ] || [ -z "$GUZ" ]; then
-        GUG=$(printf '%s\n' "$GUA" | grep -a -v '^GOOGLE-URTEILE: ' | grep -a -v '^[[:space:]]*$' | tail -n 1 | cut -c1-240)
+        # Grund = die LETZTE Zeile mit ⛔/RÜCKLESEN/⚠️ (bei Exit 2 steht so das Handle da, nicht die «noch im Kanal»-Zeile davor), sonst die letzte nichtleere Zeile (Ende eines Tracebacks)
+        GUG=$(printf '%s\n' "$GUA" | grep -a -v '^GOOGLE-URTEILE: ' | grep -a -E '⛔|RÜCKLESEN|⚠️' | tail -n 1 | sed -e 's/^[[:space:]]*//' -e 's/^⚠️ *//' | cut -c1-240)
+        [ -n "$GUG" ] || GUG=$(printf '%s\n' "$GUA" | grep -a -v '^GOOGLE-URTEILE: ' | grep -a -v '^[[:space:]]*$' | tail -n 1 | cut -c1-240)
         [ "$GURC" -eq 124 ] && GUG="Zeitüberschreitung nach 300 s"
         GUW="Lauf endete mit Exit $GURC"; [ -z "$GUZ" ] && GUW="$GUW ohne Schlusszeile"
         echo "⚠️ GOOGLE-URTEILE: $GUW${GUG:+ — $GUG} (Log $GUL)"
