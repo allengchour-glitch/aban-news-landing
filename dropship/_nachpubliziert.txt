@@ -499,3 +499,7 @@ gid://shopify/Product/16751422538119	gestrickter-hasen-schlafsack-95b200	Gestric
 gid://shopify/Product/16752058368391	babykleidungs-set-mit-kuh-print-langarm-shorts-849728	Babykleidungs-Set mit Kuh-Print, Langarm & Shorts
 gid://shopify/Product/16768860684679	baby-bodysuit-fruhjahr-herbst-einteilige-baumw-289856	Baby Bodysuit Frühjahr & Herbst, einteilige Baumwoll-Body
 gid://shopify/Product/16768860717447	bucket-bag-herbst-winter-21x17x10-cm-285312	Bucket Bag Herbst/Winter – 21x17x10 cm
+gid://shopify/Product/16773004820871	bbq-stempel-fur-hot-stamping-4f66ad	BBQ Stempel für Hot Stamping
+gid://shopify/Product/16773008294279	makeup-set-aufbewahrungstasche-mit-12-pinsel-685504	Makeup-Set Aufbewahrungstasche mit 12 Pinsel
+gid://shopify/Product/16774236963207	mango-make-up-eier-set-416640	Mango Make-up-Eier Set
+gid://shopify/Product/16774238962055	smartwatch-36-mm-6-mm-zeiger-anzeige-quarz-706880	Smartwatch 36 mm, 6 mm, Zeiger-Anzeige, Quarz
