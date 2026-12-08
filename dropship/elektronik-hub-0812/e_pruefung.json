@@ -1,0 +1,14 @@
+{
+ "stand": "2026-12-08T06:22Z",
+ "status": "vorläufig (Prüfung E läuft)",
+ "teilergebnisse": {
+  "1_regeln": "live = Plan-Ziel (UND, 12 Bedingungen); Sicherungen = die 13 ODER-Tags; Rückweg-Trockenlauf plausibel (e_belege/e1_regeln.json)",
+  "2_sichtbar": "Storefront 3424 (06:10) / 3423 (06:19), Admin aktiv 3423 = aktiv+veröffentlicht; <4000 (e_belege/e2_sichtbar.json)",
+  "3_kundensicht": "Firecrawl rawHtml maxAge 0, mit und ohne ?cb: HTTP 200, je 352 name=filter.-Felder, 7 Filter, Seitenzähler '3424 Artikel' (e_belege/e3_kundensicht.json)",
+  "4_waisen": "eigener Export 06:13 (4669 Produkte): alt 4644, neu 3424, fällt 1220, Waisen 0 (Shopify-Mitgliedschaft UND eigene Regelauswertung, 0 Abweichungen) (e_belege/e4_waisen.json)",
+  "5_menue_kinder": "Menüs/Teilbaum identisch zu 04:09/04:13; 93 Kinder: Regeln, Titel, Sortierung unverändert (e_belege/e5_menue_kinder.json)",
+  "6_schreiber": "kein Tages-Schreiber der Hub-Regel (Arbeitsbaum + origin/main lokal); Trockenlauf 'Regeln schon wie geplant'",
+  "7_selbsttests": "reparieren 30/30, wache 18/18, elektronik_filter_wache 28/0, kategorie_rein_2 77/77, taegliche_pruefungen 139 OK",
+  "8_unbeteiligt": "nur Hub-Regel + 1 Produkt-Tag; 758 Menü-Kollektionen: nur Hub weicht ab; Live-Theme updatedAt 05:20:30 (vor Schnittbeginn)"
+ }
+}
