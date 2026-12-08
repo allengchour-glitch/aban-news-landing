@@ -862,3 +862,6 @@ slug:reiseadapter-mit-usb-und-universalsteckdose-30c345
 name:seifenblumenstrauss
 pid:16767735562631
 slug:seifenblumenstrauss-rose-im-geschenkkarton
+name:klebebheinlagenmitpushupeffekt
+pid:16769311768967
+slug:klebe-bh-einlagen-mit-push-up-effekt
