@@ -18432,3 +18432,15 @@ overknee-stiefel-mit-schnallen-und-blockabsatz-629600	2607250141501620700	11	35.
 western-stiefel-mit-hohem-schaft-und-seitliche-635700	2607241203411636600	16	19.98	ok	landeseite
 western-ankle-boots-mit-chunky-absatz-624400	2607230229221626300	16	10.70	ok	landeseite
 elegante-stiefeletten-aus-mattem-wildleder-613800	2607230208441615100	16	12.07	ok	landeseite
+overknee-stiefel-mit-stiletto-absatz-624600	2607200217381625500	16	16.76	ok	landeseite
+ankle-boots-mit-chunky-heel-und-seitenreissver-619900	2607191336421610600	16	11.46	ok	landeseite
+overknee-stiefel-mit-blockabsatz-631500	2607191333041632100	16	19.85	ok	landeseite
+overknee-stiefel-aus-wildlederimitat-636800	2607190555581637500	16	20.64	ok	landeseite
+elegante-stiletto-pumps-mit-hohem-absatz-622500	2607190544331623200	16	18.66	ok	landeseite
+spitze-stiletto-stiefeletten-mit-riemen-624400	2607150034271625700	16	14.50	ok	landeseite
+chunky-heel-ankle-boots-fur-damen-611900	2607140729171612600	16	14.09	ok	landeseite
+elegante-high-heel-boots-mit-chunky-absatz-631800	2607140629131632600	16	11.92	ok	landeseite
+sock-style-boots-mit-chunky-heel-624000	2607302323461624800	16	11.31	ok	landeseite
+herren-business-lederschuhe-mit-absatzerhohung-632800	2607231345051633400	16	13.43	ok	landeseite
+mary-jane-pumps-mit-moderatem-absatz-609800	2607301153121600300	16	11.80	ok	landeseite
+modische-casual-sandalen-mit-hohem-absatz-639600	2607301023051630500	16	12.76	ok	landeseite
