@@ -1059,10 +1059,10 @@
 #done search:ear muffs winter warm
 #done search:dog snood warm
 #ohne-treffer 2026-12-08 search:cat cave bed felt
-search:dog boots paw protector
-search:dog harness no pull
-search:cat scratching post
-search:dog puzzle toy
+#ohne-treffer 2026-12-08 search:dog boots paw protector
+#done search:dog harness no pull
+#done search:cat scratching post
+#done search:dog puzzle toy
 search:dog raincoat reflective
 search:pet blanket fleece
 search:dog travel bowl foldable

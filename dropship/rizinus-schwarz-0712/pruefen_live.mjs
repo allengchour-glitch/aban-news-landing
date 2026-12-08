@@ -38,7 +38,7 @@ const zustand = (p) => p.evaluate(() => {
   const preis = document.querySelector('product-price');
   const leiste = document.querySelector('.sticky-add-to-cart__bar');
   const id = document.querySelector('product-form-component input[name=id]');
-  const gruen = [...document.querySelectorAll('div,p,span')].filter((e) => e.children.length === 0 && /^Verf(ü|u)gbar\b/.test((e.textContent || '').trim())).map((e) => T(e));
+  const gruen = [...document.querySelectorAll('div,p,span,strong')].filter((e) => e.children.length <= 2 && (e.textContent || '').length < 90 && /Verf(ü|u)gbar\s*·\s*Direktversand/.test(e.textContent || '')).map((e) => T(e));
   const hinweis = document.querySelector('[data-lx-rz-hinweis]');
   return {
     gewaehlt: gew,
@@ -62,7 +62,8 @@ const fehlerbild = (z) => {
 };
 
 const tippFarbe = async (p, wert) => { await p.locator(`.lx-bildwahl__knopf[data-wert="${wert}"]`).tap({ timeout: 10000 }); };
-const tippAusf = async (p, wert) => { await p.locator(`variant-picker label:has(input[value="${wert}"])`).tap({ timeout: 10000 }); };
+// force: durchgestrichene (aria-disabled) Auswahlwerte kann die Kundin trotzdem antippen; Playwright würde sie sonst als «nicht aktiv» verweigern
+const tippAusf = async (p, wert) => { await p.locator(`variant-picker label:has(input[value="${wert}"])`).tap({ timeout: 10000, force: true }); };
 // nach einem Tipp warten, bis die Abschnitts-Antwort (option_values) da war und der Wähler neu gezeichnet ist
 async function nachTipp(p, tipp) {
   const antwort = p.waitForResponse((r) => /option_values/.test(r.url()), { timeout: 9000 }).catch(() => null);
