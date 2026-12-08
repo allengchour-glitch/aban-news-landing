@@ -1,7 +1,8 @@
-# Titelprobe-Fein — Stand 2026-12-07 13:19 UTC
+# Titelprobe-Fein — Stand 2026-12-08 13:31 UTC
 
-Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gesetzt 0 · fehler 0.
+Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 1 · gesetzt 1 · fehler 0.
 
+- 1 → Earrings
 
 ## «Rock» mit Ärmeln/Ausschnitt = Kleid — Titel umbenennen (1)
 
@@ -47,9 +48,9 @@ Werkzeug `automation/titelprobe_fein.py` (Regel im Kopf). SCHARF: Plan 0 · gese
 - Retro-Stil Umhang Maillard  [G: Coats & Jackets]
 - Eleganter Off-Shoulder-Maxi mit offenem Rücken  [G: Dresses]
 - Wandleuchte mit LED-Beleuchtung  [G: Necklaces]
-- Personalisiertes Fotolicht mit Musik  [G: Necklaces]
 - RGB-Stehlampe mit Fernbedienung und Musikmodus  [G: Necklaces]
 - Eisen-Mond-Pendelleuchte  [G: Necklaces]
+- Paillettenkleid mit Fransen  [G: Necklaces]
 - Einseitige Schulter, Midi-Länge  [G: Dresses]
 - Leichte Golf-Bekleidung für Herren  [G: Activewear]
 - Damen-V-Ausschnitt-Maxi in A-Linie  [G: Dresses]

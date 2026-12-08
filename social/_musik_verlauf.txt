@@ -684,3 +684,5 @@
 2026-12-08T12:30:00.236Z	luxe-epic-tech.wav	17.54	gadget	cjreel-1436557014741422080	stimme:nein	anteil
 2026-12-08T13:00:46.858Z	luxe-epic-spielerisch.wav	1.66	kueche	cjreel-B8C4ACB2-B9B0-4048-88AE-85C9BB43069E	stimme:nein	fehler
 2026-12-08T13:22:56.631Z	luxe-epic-fantasy.wav	24.83	allgemein	cjreel-1386661147150782464	stimme:nein	anteil
+2026-12-08T13:28:30.000Z	luxe-epic-trailer.wav	17.5	mode	bildreel-karo-tote-alltag-schultertasche-herren-833792	stimme:nein	anteil	quelle:bild
+2026-12-08T13:31:06.000Z	luxe-epic-warm.wav	49.67	home	bildreel-u-formiges-schwangerschaftskissen-679488	stimme:nein	fehler	quelle:bild

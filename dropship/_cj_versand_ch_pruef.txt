@@ -18895,3 +18895,9 @@ anti-rutsch-wusten-boots-fur-herren-612700	2512020547151613000	16	25.12	ok	lande
 sitzkissen-mit-massagefunktion-806720	1431865852621361152	16	18.14	ok	landeseite
 v10-vr-kamera-1c518f	48C010E5-48E1-4464-9BEB-7A54B1E9722C	7	12.64	ok	landeseite
 stylische-schwarze-motorradstiefel-mit-reissve-635300	2512011110191635500	16	14.90	ok	landeseite
+hunde-autokissen-fur-die-vordersitze-564416	1425652179418615808	11	56.01	ok	landeseite
+herren-ankle-boots-624700	2512010553241624900	16	18.53	ok	landeseite
+verstellbarer-3-punkt-sicherheitsgurt-fur-fahr-810176	1421735004962164736	16	18.40	ok	landeseite
+powerbank-mit-schminkspiegel-616400	2604230248181616900	0	-	KEINE CH-Option → DRAFT	landeseite
+spitze-ankle-boots-fur-herren-612600	2512010150171612900	16	18.09	ok	landeseite
+memory-foam-lendenkissen-set-196608	1421296826023284736	16	11.96	ok	landeseite
