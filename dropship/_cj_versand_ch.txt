@@ -2192,3 +2192,4 @@ gid://shopify/Product/15448847778177	nicht-versendbar	Magnetische Wireless Power
 gid://shopify/Product/15504765092225	nicht-versendbar	Gelbe Auto-Notstart-Powerbank
 gid://shopify/Product/15509985788289	ok	Intelligente Akku-Klebemaschine
 gid://shopify/Product/16768092733831	ok	Akkuschrauber-Set 4 V, 230 U/min, 5 Nm
+gid://shopify/Product/16736594329991	nicht-versendbar	Quadcopter mit Bildschirm für Luftaufnahmen
