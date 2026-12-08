@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T09:27Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T10:23Z
 
-Aktive gescannt: 41 · ohne Kategorie: 41 · heute gesetzt: 8 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 45 · ohne Kategorie: 45 · heute gesetzt: 12 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- herren-shirt-3d-gedrucktes-retro-design-609900 · Herrenmode → Apparel & Accessories > Clothing
-- kurzarmliges-polo-shirt-mit-rundhalsausschnitt-617300 · Herrenmode → Apparel & Accessories > Clothing
-- fleece-gefulltes-herren-t-shirt-622700 · Herrenmode → Apparel & Accessories > Clothing
-- herren-casual-button-short-sleeve-shirt-623100 · Herrenmode → Apparel & Accessories > Clothing
-- kurzarm-button-hemd-mit-tasche-und-kurze-hose-614300 · Herrenmode → Apparel & Accessories > Clothing
+- sportwaistbag-mit-schraggriff-20-35-l-989504 · Taschen → Luggage & Bags
+- portemonnaie-aus-echtem-leder-schwarz-397184 · Taschen → Luggage & Bags
+- weinrotes-lederhandtaschen-und-munzbeutel-664384 · Taschen → Luggage & Bags
+- grosses-diagonal-wallet-fur-damen-061120 · Taschen → Luggage & Bags
+- ethnische-lederpragung-geldborse-041216 · Taschen → Luggage & Bags
 
