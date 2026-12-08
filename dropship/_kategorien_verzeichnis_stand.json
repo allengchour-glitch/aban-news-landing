@@ -1,9 +1,13 @@
 {
- "stand": "2026-12-07T05:09Z",
+ "stand": "2026-12-08T05:04Z",
  "links_alt": 1536,
  "links_neu": 1536,
  "rueckgang": 0,
- "neu": [],
- "weg": [],
+ "neu": [
+  "wandteppiche"
+ ],
+ "weg": [
+  "wandteppiche-wandbehaenge"
+ ],
  "geschrieben": true
 }

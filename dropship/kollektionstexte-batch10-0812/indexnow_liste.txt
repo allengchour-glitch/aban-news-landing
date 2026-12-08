@@ -1,0 +1,9 @@
+/collections/neu-eingetroffen
+/collections/konsolen-zubehoer
+/collections/smartwatches-anruf
+/collections/konsolen-zubehoer-ladestationen
+/collections/usb-lade-rucksaecke
+/collections/tisch-nachttischlampen
+/collections/elektronik-handy
+/collections/drohnen-mit-kamera-4k
+/collections/nagellampen-fraeser
