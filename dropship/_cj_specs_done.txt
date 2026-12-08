@@ -6460,3 +6460,4 @@ flywheel-multifunktionale-automatikuhr-fur-her-d9328b	gesetzt-7
 keramik-armbanduhr-mit-kalender-257495	gesetzt-6
 hollow-automatik-herrenuhr-119739	gesetzt-7
 a58plus-smartwatch-620400	gesetzt-3
+nfc-kompass-smartwatch-mit-bluetooth-anruf-601000	gesetzt-3
