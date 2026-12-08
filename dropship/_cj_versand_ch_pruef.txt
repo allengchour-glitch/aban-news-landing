@@ -18629,3 +18629,8 @@ vielseitige-casual-flip-flops-fur-herren-615700	2606240727071616400	16	11.64	ok	
 farbige-schmetterlings-olgemalde-nagel-625100	2410180206091625400	0	-	KEINE CH-Option → DRAFT	landeseite
 smartwatch-mit-gesundheits-und-fitnessfunktion-602700	2505220931191602900	7	5.38	ok	landeseite
 herren-freizeit-slipper-mit-rutschfester-gummi-631200	2606240714131631800	16	12.10	ok	landeseite
+sportliche-freizeitschuhe-in-ubergrossen-638400	2607301116051639200	16	11.00	ok	landeseite
+nfc-smartwatch-fur-multisport-624500	2505220558191624700	7	6.64	ok	landeseite
+vintage-strand-sandalen-fur-herren-604100	2606230212471604700	16	14.75	ok	landeseite
+smartwatch-fur-schlaf-und-gesundheitsmonitorin-605300	2505220315261605900	7	7.55	ok	landeseite
+sommer-pantoletten-rutschfest-und-bequem-601800	2606220818031602500	16	11.31	ok	landeseite

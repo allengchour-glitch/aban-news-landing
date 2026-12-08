@@ -4691,3 +4691,6 @@
 16770476638599	Farbe:4:4	2026-12-08	weinrotes-lederhandtaschen-und-munzbeutel-664384
 16770475983239	Farbe:4:4	2026-12-08	portemonnaie-aus-echtem-leder-schwarz-397184
 16770475393415	Farbe:10:10	2026-12-08	sportwaistbag-mit-schraggriff-20-35-l-989504
+16770791014791	Modell:2:2	2026-12-08	silikonform-fur-seife-056576
+16770786722183	Farbe:5:5	2026-12-08	wandhalterung-ausziehbare-kleiderleine-420-cm-5ef39e
+16770752053639	Modell:3+Ausführung:3:3	2026-12-08	carbonfaser-box-fur-24-uhren-628400
