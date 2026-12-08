@@ -9,6 +9,10 @@ import collections, datetime as dt, json, os, re
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 SCR = "/tmp/claude-0/-home-user-aban-news-landing/4b3d580f-be07-56cf-9e7e-eb1e2c56b229/scratchpad/c0812"
+try:
+    os.makedirs(SCR, exist_ok=True)   # Scratchpad der Sitzung (nie im Repo); fehlt er in einer neuen Sitzung, wird er angelegt
+except OSError:
+    pass
 HUB = "elektronik-technik"
 GRENZE = 5000
 RESERVE = 1000

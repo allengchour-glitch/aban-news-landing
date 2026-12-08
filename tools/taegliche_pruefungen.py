@@ -74,6 +74,8 @@ PRUEFUNGEN = [
     # Exit 1 + ⚠️-Zeile «KOLL-TEXTE-BATCH10: …», wenn ein Theme-/Shop-Schreiber ihn überschreibt. Dazu der hermetische Selbsttest (109 Prüfungen, 66/66 Mutanten).
     ("KOLL-TEXTE-BATCH10", ["python3", "automation/kollektionstexte_batch10_0812.py", "--wache"], "exit", "--wache"),
     ("KOLL-TEXTE-BATCH10-TEST", ["python3", "automation/kollektionstexte_batch10_0812.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Hinweis unter den Startseiten-Bewertungen (automation/startseite_bewertungshinweis_0812.py): hermetischer Selbsttest (Fixturen, Gegenproben, Mutationsprobe); die Live-Prüfung macht theme_marken_wache.
+    ("BEWERTUNGSHINWEIS-TEST", ["python3", "automation/startseite_bewertungshinweis_0812.py", "--selbsttest"], "exit", "--selbsttest"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
