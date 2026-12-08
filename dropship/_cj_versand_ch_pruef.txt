@@ -19055,3 +19055,17 @@ bluetooth-speaker-mit-rgb-lampe-tws-641200	2510050630301641400	7	13.21	ok	landes
 keilabsatz-sandalen-mit-dicker-sohle-619000	2607130234541619700	16	10.26	ok	landeseite
 taschenradio-mit-uhr-und-stereo-sound-605900	2509240151131606100	16	5.89	ok	landeseite
 bequeme-vielseitige-damen-sandalen-603600	2607120951191604200	16	10.70	ok	landeseite
+bluetooth-subwoofer-mit-farblicht-619000	2509200320241619700	7	13.46	ok	landeseite
+casual-open-toe-sandalen-fur-damen-624400	2607120939331625100	16	11.31	ok	landeseite
+retro-bluetooth-lautsprecher-616400	2509200316221616700	7	12.42	ok	landeseite
+auto-sitzkissen-aus-memoryschaum-50b40c	A4E426D9-9825-43FE-A6FA-EF58AF3E3586	16	19.72	ok	landeseite
+bequeme-rutschfeste-flip-flops-fur-herren-630300	2607110918421631000	16	11.96	ok	landeseite
+s3-bluetooth-lautsprecher-cyan-628200	2509200313251628400	7	11.37	ok	landeseite
+rucksitz-organizer-mit-tablet-halterung-b13d18	2D69364A-C6CC-4188-825D-CB3B8FFBCD7C	16	8.92	ok	landeseite
+nackenkissen-fur-kindersitze-6153f3	321B4837-E2AA-4B19-85EB-BA41099E76AC	16	6.96	ok	landeseite
+hd-drohne-mit-kamera-und-hohenhaltung-637900	2603230735491638300	0	-	KEINE CH-Option → DRAFT	landeseite
+rc-feuerwehr-helikopter-robust-flugstark-617100	2512281057191617300	7	12.61	ok	landeseite
+rc-passagiersegelflugzeug-aus-schaumstoff-635600	2512170812421635800	7	13.00	ok	landeseite
+rc-schaumstoffflugzeug-mit-beleuchtung-632900	2512170751021633100	7	29.00	ok	landeseite
+rc-schaumstoff-flugzeug-fur-stunts-619700	2512170744361619900	7	18.05	ok	landeseite
+rc-flugzeug-787-jet-eva-607000	2512170742081607200	7	20.88	ok	landeseite
