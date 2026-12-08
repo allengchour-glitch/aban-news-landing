@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-08 02:43 UTC, Stand 2026-12-08 02:46 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-08 02:43 UTC, Stand 2026-12-08 02:51 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **10'205**
-- Optionen mit englischen Werten (Kandidaten): 476
+- Produkte gesehen: **28'245**
+- Optionen mit englischen Werten (Kandidaten): 1'024
 - Optionen übersetzt: **0** · Werte übersetzt: **0**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 1'288
+- Werte mit unbekanntem Wort (unverändert): 3'181
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
-- übersprungen «kollision-nach-uebersetzung»: 16
-- übersprungen «kleidungsstueck-im-wert»: 10
+- übersprungen «kollision-nach-uebersetzung»: 26
+- übersprungen «kleidungsstueck-im-wert»: 20
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -24,6 +24,9 @@
 - `15447969595777` [Ausführung] **Freizeit Cheongsam Familien-Set im China-Stil** — hose, oberteil · Titel nennt Set: Herren Oberteil | Herren Shorts | Damen Shirt | Damen Stil Rock | Grün Cheongsam Anzug
 - `15448011178369` [Farbe] **T-Shirt mit Cartoon-Hasen-Print für Damen** — pullover: Violent Robber Bear | Delivery Team | HOODIE Bear | Paradise Shark Letters | MOTORS Letters | POTRO Letters | VINTAGE Gelbe Buchstaben | Three Rows Lettered Rabbit
 - `15449108578689` [Farbe] **Damen Langarm-Top aus Gold-Samt** — weste: Lange Ärmel | Vest | Off shoulder
+- `15489629618561` [Ausführung] **Herren Kapuzen-Mantel, dick wattiert** — weste: Conventional | Hooded | Vest
+- `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Sweatpants | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Sweatpants
+- `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -45,6 +48,16 @@
 - `15450036601217` [Farbe] retro-high-top-schuhe-fur-herren-600800: Black → Schwarz
 - `15450830176641` [Farbe] kuschel-hoodie-mit-grosser-tasche-052928: Dark gray → Dunkelgrau; Set1 → Set 1; Set2 → Set 2; Set3 → Set 3; Set4 → Set 4
 - `15450840596865` [Farbe] kompression-shorts-mit-taschen-ebe7fd: Weissweiss → Weiss; Schwarzschwarz → Schwarz
+- `15453570597249` [Farbe] hochtaillierte-caprihosen-638600: Marineblaublau → Marineblau
+- `15453761798529` [Farbe] lassiger-waffelstrick-stehkragen-pullover-mit-610300: Marineblaublau → Marineblau
+- `15453761929601` [Farbe] farbige-hoodie-mit-kordelzug-636100: Marineblaublau → Marineblau
+- `15454132371841` [Farbe] mid-rise-flared-jeans-629100: Medium Blue → Mittelblau
+- `15454235689345` [Farbe] high-waist-yoga-pants-mit-beutlifting-effekt-632800: Kaffeebraun-Braun → Kaffeebraun
+- `15455729582465` [Farbe] sonnenschutzpullover-mit-kragen-und-kurzarmel-629700: Mustard Yellow → Senfgelb
+- `15456157794689` [Farbe] weite-cropped-hosen-620200: Marineblaublau → Marineblau
+- `15466024305025` [Farbe] elegantes-a-linien-kleid-mit-ruschenarmeln-620600: Polka Dot → Gepunktet; Marineblaublau → Marineblau
+- `15480167530881` [Farbe] leder-sneaker-mit-seitenreissverschluss-630000: US8 → US 8; US9 → US 9; US9.5 → US 9.5; US10.5 → US 10.5; US11.5 → US 11.5
+- `15485613965697` [Farbe] herren-outdoor-flip-flops-fur-zuhause-604300: Black → Schwarz
 
 ## C · Besuchte Seiten: Werte, die stehen blieben (unbekanntes Wort)
 
@@ -74,5 +87,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 74, `powder` 42, `diamond` 36, `high` 24, `end` 23, `eyelashes` 23, `opp` 22, `plush` 22, `chain` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `lamp` 19, `holder` 19, `line` 18, `cherry` 17, `one` 17, `degrees` 17, `tea` 16, `tc` 15, `blossom` 14, `to` 14, `⟨satzbau:praeposition⟩` 13, `carbon` 13, `ball` 11, `bag` 11, `shell` 11, `elegant` 11, `titanium` 11, `size` 11, `color` 10, `hat` 10, `⟨satzbau:adjektivfolge⟩` 10, `fiber` 10, `sunflower` 10, `ding` 10, `insert` 9, `cocoa` 9, `promax` 9, `data` 9, `electric` 8, `milk` 8, `gun` 8, `glittering` 8, `waist` 8, `rope` 8, `soft` 8, `stone` 8, `sport` 8, `button` 8, `hot` 7, `three` 7, `machine` 7, `washed` 7, `filter` 7, `suit` 7, `kopfband` 7, `universal` 7
+`⟨satzbau:adjektiv-vor-nomen⟩` 122, `powder` 91, `french` 84, `size` 63, `elegant` 50, `shell` 49, `high` 48, `cherry` 45, `one` 45, `⟨satzbau:mass-ohne-einheit⟩` 45, `diamond` 44, `chain` 39, `space` 33, `four` 32, `tc` 31, `li` 31, `core` 29, `intergold` 28, `opp` 27, `of` 27, `carbon` 26, `end` 26, `plush` 26, `gel` 26, `stickers` 26, `inner` 26, `happy` 25, `basic` 24, `you` 24, `tea` 23, `eyelashes` 23, `two` 21, `blossom` 20, `lotus` 20, `deer` 20, `avocado` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `oxford` 20, `line` 19, `no` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `light` 18, `full` 18, `waist` 18, `to` 18, `titanium` 18, `⟨satzbau:praeposition⟩` 17, `color` 17, `gun` 17, `degrees` 17, `sunflower` 17, `⟨satzbau:mass-ohne-zahl⟩` 17, `rabbit` 17, `love` 16, `the` 16
 

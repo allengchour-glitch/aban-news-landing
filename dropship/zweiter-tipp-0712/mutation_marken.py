@@ -9,8 +9,7 @@ Frage: schlägt `automation/theme_marken_wache.py` an, wenn eine dieser Marken i
   Mutant 3     : blocks/buy-buttons.liquid = Live-Datei ohne die POD-Leiste             → Befunde für LX-KAUFLEISTE-POD-0712 und lspod-leiste__button
 Die Sicherungen liegen im Repo (dropship/rizinus-schwarz-0712/sicherung, dropship/zweiter-tipp-0712/sicherung). Schreibt nichts, Ausstieg 1 bei jeder Abweichung.
 
-  python3 dropship/zweiter-tipp-0712/mutation_marken.py            # mit Live-Lesen (Admin-API, nur lesen)
-  python3 dropship/zweiter-tipp-0712/mutation_marken.py --offline  # ohne Netz: Positivprobe entfällt, die Mutanten laufen gegen die Sicherungen
+  python3 dropship/zweiter-tipp-0712/mutation_marken.py            # liest die Live-Dateien über die Admin-API (nur lesen); die Mutanten sind die Sicherungen bzw. Kopien der Live-Dateien mit gestrichener Marke
 """
 import os
 import re
@@ -47,7 +46,6 @@ def ohne_pod(text):
 
 
 def main():
-    offline = "--offline" in sys.argv
     fehler = []
 
     def pruefe(name, ok):
@@ -56,23 +54,20 @@ def main():
             fehler.append(name)
 
     eigene = [m for m in w.MARKEN if m[1] in RIZINUS + ZWEITER + POD]
-    pruefe("alle neun Kaufleisten-Marken stehen in MARKEN", {m[1] for m in eigene} == set(RIZINUS + ZWEITER + POD))
-    if len({m[1] for m in eigene}) != 9:
+    pruefe("alle acht Kaufleisten-Marken stehen in MARKEN", {m[1] for m in eigene} == set(RIZINUS + ZWEITER + POD))
+    if len({m[1] for m in eigene}) != 8:
         print("Marken fehlen in automation/theme_marken_wache.py — Abbruch")
         return 1
 
-    if not offline:
-        live = w.live_lesen()
-        dateien = {BUY: live(BUY), STICKY: live(STICKY)}
-        pruefe("Live-Dateien lesbar", all(isinstance(v, str) and v for v in dateien.values()))
-        b = w.befunde(dateien.get, eigene)
-        pruefe(f"Positivprobe: echte Live-Dateien → 0 Befunde zu den Kaufleisten-Marken ({b[:2]})", b == [])
-        mut3 = dict(dateien, **{BUY: ohne_pod(dateien[BUY])})
-        b3 = w.befunde(mut3.get, eigene)
-        pruefe(f"Mutant 3 (POD-Leiste raus): Befunde genau für {POD} ({len(b3)})", len(b3) == 2 and all(any(m in x for m in POD) for x in b3))
-        basis = dateien
-    else:
-        basis = {BUY: lies(S_BUY), STICKY: lies(S_JS)}
+    live = w.live_lesen()
+    dateien = {BUY: live(BUY), STICKY: live(STICKY)}
+    pruefe("Live-Dateien lesbar", all(isinstance(v, str) and v for v in dateien.values()))
+    b = w.befunde(dateien.get, eigene)
+    pruefe(f"Positivprobe: echte Live-Dateien → 0 Befunde zu den Kaufleisten-Marken ({b[:2]})", b == [])
+    mut3 = dict(dateien, **{BUY: ohne_pod(dateien[BUY])})
+    b3 = w.befunde(mut3.get, eigene)
+    pruefe(f"Mutant 3 (POD-Leiste raus): Befunde genau für {POD} ({len(b3)})", len(b3) == 2 and all(any(m in x for m in POD) for x in b3))
+    basis = dateien
 
     # Mutant 1: Sicherung vor dem Rizinus-Block
     m1 = dict(basis, **{BUY: lies(S_BUY)})
@@ -82,16 +77,13 @@ def main():
     m2 = dict(basis, **{STICKY: lies(S_JS)})
     b2 = w.befunde(m2.get, eigene)
     pruefe(f"Mutant 2 (zweiter Tipp raus): Befunde genau für die vier ZWEITER-TIPP-Marken ({len(b2)})", len(b2) == 4 and all(any(m in x for m in ZWEITER) for x in b2))
-    # Einzel-Mutanten des zweiten Tipps: jede der vier Marken einzeln aus der Live-Datei streichen → genau EIN Befund
-    if not offline:
-        for marke in ZWEITER:
-            mut = dict(dateien, **{STICKY: dateien[STICKY].replace(marke, "")})
-            bm = w.befunde(mut.get, eigene)
-            pruefe(f"Einzel-Mutant: «{marke}» gestrichen → mindestens ein Befund, der sie nennt", any(marke in x for x in bm))
-        for marke in RIZINUS:
-            mut = dict(dateien, **{BUY: dateien[BUY].replace(marke, "")})
-            bm = w.befunde(mut.get, eigene)
-            pruefe(f"Einzel-Mutant: «{marke}» gestrichen → mindestens ein Befund, der sie nennt", any(marke in x for x in bm))
+    # Einzel-Mutanten: jede Marke einzeln aus der Live-Datei streichen → ein Befund, der sie nennt
+    for marke in ZWEITER:
+        mut = dict(dateien, **{STICKY: dateien[STICKY].replace(marke, "")})
+        pruefe(f"Einzel-Mutant: «{marke}» gestrichen → mindestens ein Befund, der sie nennt", any(marke in x for x in w.befunde(mut.get, eigene)))
+    for marke in RIZINUS:
+        mut = dict(dateien, **{BUY: dateien[BUY].replace(marke, "")})
+        pruefe(f"Einzel-Mutant: «{marke}» gestrichen → mindestens ein Befund, der sie nennt", any(marke in x for x in w.befunde(mut.get, eigene)))
     print(f"\n{'ALLE GRÜN' if not fehler else str(len(fehler)) + ' ROT'}")
     return 1 if fehler else 0
 

@@ -97,7 +97,7 @@ async function seite(browser, ziel) {
     z.stilBlockNachTipp1 = await p.evaluate(() => !!document.getElementById('lx-kaufleiste-zweiter-tipp-0712'));   // der Stil-Block entsteht erst beim ersten «bereit»
     if (process.env.BILD_DIR) await p.screenshot({ path: path.join(process.env.BILD_DIR, `zt_${LABEL}_${kurz(ziel.pfad)}_tipp1.png`) }).catch(() => {});
     // andere Fensterbreiten NACH Tipp 1 (gleiche Seite, nur das Fenster wird schmaler)
-    if (ziel.art === 'hoch' && z.nachTipp1.host?.bereit === 'true') {
+    if (z.nachTipp1.host?.bereit === 'true' && (await steht())) {   // Leiste bleibt nach Tipp 1 stehen (hohe Auswahl): schmalere Fenster messen
       z.breiten = {};
       for (const w of [360, 320]) {
         await p.setViewportSize({ width: w, height: 760 }); await p.waitForTimeout(700);
