@@ -1,0 +1,90 @@
+{
+ "gelesen_utc": "2026-12-08T06:15:04Z",
+ "export_stand": "2026-12-08T06:13:15Z",
+ "export_produkte": 4669,
+ "export_objekte": "50104",
+ "alt_hub_aktiv_eigene_rechnung_13_tags": 4644,
+ "davon_im_onlineshop_sichtbar": 4644,
+ "neu_hub_laut_shopify_mitgliedschaft": 3424,
+ "neu_hub_laut_eigener_regelauswertung": 3424,
+ "neu_hub_shopify_gleich_eigene_regel": true,
+ "neu_hub_storefront_liste_0610": 3424,
+ "storefront_minus_export_neu": 0,
+ "export_neu_minus_storefront": 0,
+ "faellt_raus": 1220,
+ "faellt_raus_sichtbar": 1220,
+ "waisen_weg_A_shopify_mitgliedschaft_nur_onlineshop_kinder": 0,
+ "waisen_weg_A_alle_93_kinder_egal_ob_veroeffentlicht": 0,
+ "waisen_weg_A_nur_sichtbare": 0,
+ "waisen_weg_B_eigene_regelauswertung": 0,
+ "kinder_im_onlineshop": 93,
+ "kinder_gesamt": 93,
+ "kind_regeln_nicht_auswertbar": [],
+ "abweichung_eigene_regel_vs_shopify_mitgliedschaft": {},
+ "beispiele_abweichung": [],
+ "waisen_beispiele": [],
+ "gefallene_je_kind_top": [
+  [
+   "smartwatches-wearables",
+   779
+  ],
+  [
+   "smartwatches",
+   533
+  ],
+  [
+   "elektronik-nach-anschluss",
+   469
+  ],
+  [
+   "bluetooth-geraete",
+   444
+  ],
+  [
+   "fitness-tracker-smartbands",
+   207
+  ],
+  [
+   "uhrenarmbaender-smartwatch",
+   200
+  ],
+  [
+   "gaming",
+   111
+  ],
+  [
+   "konsolen-zubehoer-ladestationen",
+   101
+  ],
+  [
+   "elektronik-kleinteile",
+   58
+  ],
+  [
+   "ersatzteile-zubehoer",
+   55
+  ]
+ ],
+ "gefallene_mit_tag_elektronik": 1020,
+ "gefallene_ohne_tag_elektronik": 200,
+ "gefallene_mit_smartwatch_titel_oder_tag": 626,
+ "vorarbeit_produkt": {
+  "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+  "titel": "Smarter Rolladenmotor mit Zigbee",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dekoration",
+   "dropship",
+   "elektronik",
+   "haushalt",
+   "sort-smart-home-geraete",
+   "sort-werkzeug-beschlaege",
+   "varianten-nachgezogen-1025",
+   "wohnen"
+  ],
+  "im_neuen_hub": true,
+  "kinder": []
+ }
+}

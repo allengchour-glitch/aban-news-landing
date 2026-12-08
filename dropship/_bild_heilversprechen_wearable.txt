@@ -951,3 +951,16 @@ multifunktions-smartwatch-fur-kinder-604700	GETAUSCHT:manuell:uric acid,blood gl
 smartwatch-p20-mit-gesundheitsfunktionen-587264	BELASSEN:blood pressure (Blutdruck-Uhr: alle 15 Bilder tragen die Aussage; Tags medizinprodukt-pruefen+nicht-bewerben, Sicht 07.12.)	2026-12-07T06:23Z
 gps-halsband-fur-haustiere-628200	BELASSEN:medical grade (Materialangabe am Haustier-Halsband, kein Messversprechen; Ersatzbild mit Kartenansicht wäre irreführender, Sicht 07.12.)	2026-12-07T06:23Z
 smart-gps-halsband-fur-haustiere-544128	BELASSEN:medical grade (Materialangabe am Haustier-Halsband, kein Messversprechen, Sicht 07.12.)	2026-12-07T06:23Z
+smartwatch-manner-herzfrequenz-schlaf-tracker-426368	sauber	2026-12-08T06:17Z
+smartwatch-fur-kinder-mit-ortungsfunktion-930624	sauber	2026-12-08T06:17Z
+smartwatch-k57pro-mit-bluetooth-anruf-561984	sauber	2026-12-08T06:17Z
+smartwatch-mit-gesundheitsfunktionen-1-69-disp-986688	sauber	2026-12-08T06:17Z
+smartwatch-mit-bluetooth-anruf-gold-602432	sauber	2026-12-08T06:17Z
+smartwatch-dz09-mit-bluetooth-anruffunktion-9a6ab2	sauber	2026-12-08T06:17Z
+smartwatch-mit-herzfrequenz-wassergeschutzt-6b24ad	sauber	2026-12-08T06:17Z
+smartwatch-mit-zeiger-design-und-bluetooth-anr-603392	sauber	2026-12-08T06:17Z
+smartwatch-mit-herzfrequenz-bluetooth-anruf-561728	sauber	2026-12-08T06:17Z
+kinder-smartwatch-mit-telefonfunktion-1-3-zoll-f77bd5	sauber	2026-12-08T06:17Z
+smartwatch-dk10-mit-bluetooth-musik-herzfreque-812864	sauber	2026-12-08T06:17Z
+smartwatch-mit-schrittzahler-und-bluetooth-140032	sauber	2026-12-08T06:17Z
+kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0	sauber	2026-12-08T06:17Z

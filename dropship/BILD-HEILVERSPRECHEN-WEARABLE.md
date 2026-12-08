@@ -1,8 +1,8 @@
-# Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern — Stand 2026-12-07 06:28 UTC
+# Mess-/Gesundheitsversprechen auf Wearable-Hauptbildern — Stand 2026-12-08 06:17 UTC
 
-Geprüft (Ledger): 953 · getauscht: 12 · ohne sauberes Ersatzbild: 0 · belassen (von Hand gesichtet): 3 · unlesbar: 0
+Geprüft (Ledger): 966 · getauscht: 12 · ohne sauberes Ersatzbild: 0 · belassen (von Hand gesichtet): 3 · unlesbar: 0
 
-Dieser Lauf: 0 geprüft · 0 Befunde · DRY (nichts geschrieben) · Treffer je Wort: {}
+Dieser Lauf: 13 geprüft · 0 Befunde · DRY (nichts geschrieben) · Treffer je Wort: {}
 
 ## Befunde dieses Laufs
 

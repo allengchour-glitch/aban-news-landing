@@ -1,0 +1,1155 @@
+{
+ "gelesen_utc": "2026-12-08T06:16:52Z",
+ "grenze_utc": "2026-12-08T05:30:00Z",
+ "kollektionen_seit_grenze": [
+  {
+   "handle": "winter-kaelte",
+   "updatedAt": "2026-12-08T00:03:38Z",
+   "regeln": 1
+  },
+  {
+   "handle": "licht-led-strip",
+   "updatedAt": "2026-12-08T00:19:01Z",
+   "regeln": 8
+  },
+  {
+   "handle": "licht-solar-aussen",
+   "updatedAt": "2026-12-08T00:19:25Z",
+   "regeln": 6
+  },
+  {
+   "handle": "deko-wohnaccessoires",
+   "updatedAt": "2026-12-08T00:31:43Z",
+   "regeln": 2
+  },
+  {
+   "handle": "haustier-katze",
+   "updatedAt": "2026-12-08T00:46:22Z",
+   "regeln": 5
+  },
+  {
+   "handle": "spielzeug-pluesch",
+   "updatedAt": "2026-12-08T00:47:10Z",
+   "regeln": 3
+  },
+  {
+   "handle": "sub-baby-kids",
+   "updatedAt": "2026-12-08T01:02:36Z",
+   "regeln": 2
+  },
+  {
+   "handle": "camping-schlafen",
+   "updatedAt": "2026-12-08T01:02:36Z",
+   "regeln": 8
+  },
+  {
+   "handle": "babykleidung",
+   "updatedAt": "2026-12-08T01:02:36Z",
+   "regeln": 1
+  },
+  {
+   "handle": "auto-handy",
+   "updatedAt": "2026-12-08T01:09:36Z",
+   "regeln": 3
+  },
+  {
+   "handle": "elektronik-handy",
+   "updatedAt": "2026-12-08T01:09:37Z",
+   "regeln": 5
+  },
+  {
+   "handle": "accessoires",
+   "updatedAt": "2026-12-08T01:18:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "parfum-duefte",
+   "updatedAt": "2026-12-08T01:19:20Z",
+   "regeln": 3
+  },
+  {
+   "handle": "gerade-auf-instagram",
+   "updatedAt": "2026-12-08T01:20:09Z",
+   "regeln": 1
+  },
+  {
+   "handle": "kueche-tisch",
+   "updatedAt": "2026-12-08T01:53:22Z",
+   "regeln": 2
+  },
+  {
+   "handle": "wohnen-bad",
+   "updatedAt": "2026-12-08T01:57:03Z",
+   "regeln": 5
+  },
+  {
+   "handle": "bohren-saegen",
+   "updatedAt": "2026-12-08T01:58:48Z",
+   "regeln": 5
+  },
+  {
+   "handle": "audio-sub",
+   "updatedAt": "2026-12-08T02:03:57Z",
+   "regeln": 4
+  },
+  {
+   "handle": "elektronik-audio",
+   "updatedAt": "2026-12-08T02:06:06Z",
+   "regeln": 5
+  },
+  {
+   "handle": "nagel-geraete",
+   "updatedAt": "2026-12-08T02:06:24Z",
+   "regeln": 4
+  },
+  {
+   "handle": "gaming",
+   "updatedAt": "2026-12-08T02:07:24Z",
+   "regeln": 1
+  },
+  {
+   "handle": "gaming-zubehor",
+   "updatedAt": "2026-12-08T02:07:24Z",
+   "regeln": 3
+  },
+  {
+   "handle": "xbox",
+   "updatedAt": "2026-12-08T02:07:24Z",
+   "regeln": 2
+  },
+  {
+   "handle": "powerbanks",
+   "updatedAt": "2026-12-08T02:07:24Z",
+   "regeln": 1
+  },
+  {
+   "handle": "powerbanks-magnetisch",
+   "updatedAt": "2026-12-08T02:07:24Z",
+   "regeln": 1
+  },
+  {
+   "handle": "geschenke-unter-100-franken",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "handy-zubehoer",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "handy-powerbanks",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 3
+  },
+  {
+   "handle": "elektronik-laden",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "elektronik-kleinteile",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "starthilfe-batterie-wandler",
+   "updatedAt": "2026-12-08T02:07:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "updatedAt": "2026-12-08T02:09:13Z",
+   "regeln": 12
+  },
+  {
+   "handle": "handy-laden",
+   "updatedAt": "2026-12-08T02:09:13Z",
+   "regeln": 11
+  },
+  {
+   "handle": "fur-sie",
+   "updatedAt": "2026-12-08T02:14:20Z",
+   "regeln": 4
+  },
+  {
+   "handle": "camping-outdoor",
+   "updatedAt": "2026-12-08T02:15:58Z",
+   "regeln": 16
+  },
+  {
+   "handle": "wandern-trekking",
+   "updatedAt": "2026-12-08T02:15:58Z",
+   "regeln": 12
+  },
+  {
+   "handle": "wallets-sub",
+   "updatedAt": "2026-12-08T02:19:33Z",
+   "regeln": 1
+  },
+  {
+   "handle": "garten-deko-outdoor",
+   "updatedAt": "2026-12-08T02:20:28Z",
+   "regeln": 8
+  },
+  {
+   "handle": "spielzeug-bausets",
+   "updatedAt": "2026-12-08T02:21:07Z",
+   "regeln": 5
+  },
+  {
+   "handle": "werkzeug-maschinen",
+   "updatedAt": "2026-12-08T02:21:21Z",
+   "regeln": 1
+  },
+  {
+   "handle": "funkgeraete-megaphone",
+   "updatedAt": "2026-12-08T02:21:54Z",
+   "regeln": 1
+  },
+  {
+   "handle": "make-up",
+   "updatedAt": "2026-12-08T02:21:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "🎁-geschenke-bis-chf-30-alt-20261010",
+   "updatedAt": "2026-12-08T02:21:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "augen-make-up",
+   "updatedAt": "2026-12-08T02:21:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "lidschatten-paletten",
+   "updatedAt": "2026-12-08T02:21:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sonnenbrillen-damen",
+   "updatedAt": "2026-12-08T02:22:05Z",
+   "regeln": 5
+  },
+  {
+   "handle": "naegel",
+   "updatedAt": "2026-12-08T02:22:05Z",
+   "regeln": 4
+  },
+  {
+   "handle": "nagelstudio",
+   "updatedAt": "2026-12-08T02:22:06Z",
+   "regeln": 4
+  },
+  {
+   "handle": "beauty-naegel",
+   "updatedAt": "2026-12-08T02:22:06Z",
+   "regeln": 6
+  },
+  {
+   "handle": "yoga",
+   "updatedAt": "2026-12-08T02:22:39Z",
+   "regeln": 2
+  },
+  {
+   "handle": "yoga-pilates",
+   "updatedAt": "2026-12-08T02:22:39Z",
+   "regeln": 2
+  },
+  {
+   "handle": "puzzles",
+   "updatedAt": "2026-12-08T02:23:28Z",
+   "regeln": 1
+  },
+  {
+   "handle": "modellautos",
+   "updatedAt": "2026-12-08T02:24:57Z",
+   "regeln": 3
+  },
+  {
+   "handle": "spielzeug-schminkset",
+   "updatedAt": "2026-12-08T02:25:24Z",
+   "regeln": 2
+  },
+  {
+   "handle": "wimpern-lashes",
+   "updatedAt": "2026-12-08T02:28:29Z",
+   "regeln": 3
+  },
+  {
+   "handle": "damen-blusen",
+   "updatedAt": "2026-12-08T02:29:45Z",
+   "regeln": 3
+  },
+  {
+   "handle": "beauty-makeup",
+   "updatedAt": "2026-12-08T02:36:23Z",
+   "regeln": 12
+  },
+  {
+   "handle": "herren-sets-sub",
+   "updatedAt": "2026-12-08T02:36:28Z",
+   "regeln": 3
+  },
+  {
+   "handle": "herrenuhren-schmuck",
+   "updatedAt": "2026-12-08T02:37:03Z",
+   "regeln": 4
+  },
+  {
+   "handle": "herren-uhren",
+   "updatedAt": "2026-12-08T02:37:04Z",
+   "regeln": 3
+  },
+  {
+   "handle": "damen-jacken",
+   "updatedAt": "2026-12-08T02:38:27Z",
+   "regeln": 5
+  },
+  {
+   "handle": "retro-handheld",
+   "updatedAt": "2026-12-08T02:39:51Z",
+   "regeln": 8
+  },
+  {
+   "handle": "neu",
+   "updatedAt": "2026-12-08T02:42:12Z",
+   "regeln": 1
+  },
+  {
+   "handle": "trend-gadgets",
+   "updatedAt": "2026-12-08T02:42:12Z",
+   "regeln": 1
+  },
+  {
+   "handle": "viral-hits",
+   "updatedAt": "2026-12-08T02:42:12Z",
+   "regeln": 2
+  },
+  {
+   "handle": "smoke-zubehoer",
+   "updatedAt": "2026-12-08T02:47:42Z",
+   "regeln": 13
+  },
+  {
+   "handle": "hautpflege-tools",
+   "updatedAt": "2026-12-08T02:47:56Z",
+   "regeln": 1
+  },
+  {
+   "handle": "hautpflege-skincare",
+   "updatedAt": "2026-12-08T02:47:56Z",
+   "regeln": 2
+  },
+  {
+   "handle": "fitness-geraete",
+   "updatedAt": "2026-12-08T02:49:02Z",
+   "regeln": 9
+  },
+  {
+   "handle": "outdoor-garten",
+   "updatedAt": "2026-12-08T02:50:45Z",
+   "regeln": 3
+  },
+  {
+   "handle": "fitness-sub",
+   "updatedAt": "2026-12-08T02:50:45Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sport-outdoor",
+   "updatedAt": "2026-12-08T02:50:45Z",
+   "regeln": 1
+  },
+  {
+   "handle": "fitness-training",
+   "updatedAt": "2026-12-08T02:50:45Z",
+   "regeln": 1
+  },
+  {
+   "handle": "fitness",
+   "updatedAt": "2026-12-08T02:50:46Z",
+   "regeln": 1
+  },
+  {
+   "handle": "portemonnaie",
+   "updatedAt": "2026-12-08T02:53:26Z",
+   "regeln": 4
+  },
+  {
+   "handle": "schuhe-absatz",
+   "updatedAt": "2026-12-08T02:53:35Z",
+   "regeln": 4
+  },
+  {
+   "handle": "wellness-selfcare",
+   "updatedAt": "2026-12-08T02:54:09Z",
+   "regeln": 6
+  },
+  {
+   "handle": "pfannen-toepfe",
+   "updatedAt": "2026-12-08T02:55:19Z",
+   "regeln": 6
+  },
+  {
+   "handle": "geschirr-servieren",
+   "updatedAt": "2026-12-08T02:57:11Z",
+   "regeln": 5
+  },
+  {
+   "handle": "recovery",
+   "updatedAt": "2026-12-08T02:58:06Z",
+   "regeln": 3
+  },
+  {
+   "handle": "sub-massage",
+   "updatedAt": "2026-12-08T02:58:06Z",
+   "regeln": 2
+  },
+  {
+   "handle": "hautpflege",
+   "updatedAt": "2026-12-08T02:58:39Z",
+   "regeln": 19
+  },
+  {
+   "handle": "beauty-geraete",
+   "updatedAt": "2026-12-08T02:58:39Z",
+   "regeln": 8
+  },
+  {
+   "handle": "beauty-hautpflege",
+   "updatedAt": "2026-12-08T02:58:39Z",
+   "regeln": 6
+  },
+  {
+   "handle": "haarstyling-tools",
+   "updatedAt": "2026-12-08T02:59:49Z",
+   "regeln": 9
+  },
+  {
+   "handle": "sub-pumps-heels",
+   "updatedAt": "2026-12-08T03:00:01Z",
+   "regeln": 5
+  },
+  {
+   "handle": "haustier-hund",
+   "updatedAt": "2026-12-08T03:00:19Z",
+   "regeln": 6
+  },
+  {
+   "handle": "schuhe-stiefel",
+   "updatedAt": "2026-12-08T03:01:00Z",
+   "regeln": 4
+  },
+  {
+   "handle": "damen-schuhe",
+   "updatedAt": "2026-12-08T03:01:31Z",
+   "regeln": 2
+  },
+  {
+   "handle": "damenschuhe",
+   "updatedAt": "2026-12-08T03:01:31Z",
+   "regeln": 1
+  },
+  {
+   "handle": "waerme-komfort",
+   "updatedAt": "2026-12-08T03:07:27Z",
+   "regeln": 11
+  },
+  {
+   "handle": "mengenrabatt-ab-2-stueck",
+   "updatedAt": "2026-12-08T03:08:14Z",
+   "regeln": 1
+  },
+  {
+   "handle": "kerzen-kerzenhalter",
+   "updatedAt": "2026-12-08T03:08:14Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sub-wander-arbeitsschuhe",
+   "updatedAt": "2026-12-08T03:11:42Z",
+   "regeln": 5
+  },
+  {
+   "handle": "katzenwelt",
+   "updatedAt": "2026-12-08T03:12:46Z",
+   "regeln": 1
+  },
+  {
+   "handle": "spielzeug",
+   "updatedAt": "2026-12-08T03:13:05Z",
+   "regeln": 1
+  },
+  {
+   "handle": "kinderspielzeug",
+   "updatedAt": "2026-12-08T03:13:05Z",
+   "regeln": 1
+  },
+  {
+   "handle": "spielzeug-neuheiten",
+   "updatedAt": "2026-12-08T03:13:05Z",
+   "regeln": 2
+  },
+  {
+   "handle": "schuhe",
+   "updatedAt": "2026-12-08T03:14:53Z",
+   "regeln": 3
+  },
+  {
+   "handle": "herren-schuhe",
+   "updatedAt": "2026-12-08T03:14:53Z",
+   "regeln": 2
+  },
+  {
+   "handle": "herrenschuhe",
+   "updatedAt": "2026-12-08T03:14:53Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sub-hausschuhe",
+   "updatedAt": "2026-12-08T03:14:54Z",
+   "regeln": 4
+  },
+  {
+   "handle": "handy-schutzglas",
+   "updatedAt": "2026-12-08T03:15:29Z",
+   "regeln": 5
+  },
+  {
+   "handle": "sommer",
+   "updatedAt": "2026-12-08T03:16:08Z",
+   "regeln": 13
+  },
+  {
+   "handle": "bastel-diy",
+   "updatedAt": "2026-12-08T03:16:33Z",
+   "regeln": 6
+  },
+  {
+   "handle": "basteln-diy",
+   "updatedAt": "2026-12-08T03:16:33Z",
+   "regeln": 1
+  },
+  {
+   "handle": "haarfarbe-coloration",
+   "updatedAt": "2026-12-08T03:16:58Z",
+   "regeln": 5
+  },
+  {
+   "handle": "auto-halterungen",
+   "updatedAt": "2026-12-08T03:19:34Z",
+   "regeln": 4
+  },
+  {
+   "handle": "auto-zubehoer",
+   "updatedAt": "2026-12-08T03:19:34Z",
+   "regeln": 2
+  },
+  {
+   "handle": "auto-kfz-zubehoer",
+   "updatedAt": "2026-12-08T03:19:34Z",
+   "regeln": 1
+  },
+  {
+   "handle": "lederwaren",
+   "updatedAt": "2026-12-08T03:19:47Z",
+   "regeln": 14
+  },
+  {
+   "handle": "reise-gadgets",
+   "updatedAt": "2026-12-08T03:21:37Z",
+   "regeln": 25
+  },
+  {
+   "handle": "reisegepaeck",
+   "updatedAt": "2026-12-08T03:21:38Z",
+   "regeln": 4
+  },
+  {
+   "handle": "bar-wein-accessoires",
+   "updatedAt": "2026-12-08T03:22:08Z",
+   "regeln": 12
+  },
+  {
+   "handle": "chronographen-automatik",
+   "updatedAt": "2026-12-08T03:22:55Z",
+   "regeln": 3
+  },
+  {
+   "handle": "kuechen-gadgets",
+   "updatedAt": "2026-12-08T03:23:09Z",
+   "regeln": 8
+  },
+  {
+   "handle": "uhren-herren",
+   "updatedAt": "2026-12-08T03:23:26Z",
+   "regeln": 15
+  },
+  {
+   "handle": "nachhaltig-eco",
+   "updatedAt": "2026-12-08T03:23:31Z",
+   "regeln": 8
+  },
+  {
+   "handle": "kochen-backen",
+   "updatedAt": "2026-12-08T03:23:31Z",
+   "regeln": 6
+  },
+  {
+   "handle": "garten-pflanzgefaesse",
+   "updatedAt": "2026-12-08T03:24:02Z",
+   "regeln": 12
+  },
+  {
+   "handle": "wohnen-kueche",
+   "updatedAt": "2026-12-08T03:24:04Z",
+   "regeln": 6
+  },
+  {
+   "handle": "sub-trinkflaschen",
+   "updatedAt": "2026-12-08T03:24:40Z",
+   "regeln": 12
+  },
+  {
+   "handle": "trinken-barware",
+   "updatedAt": "2026-12-08T03:24:40Z",
+   "regeln": 7
+  },
+  {
+   "handle": "zahnpflege",
+   "updatedAt": "2026-12-08T03:25:27Z",
+   "regeln": 3
+  },
+  {
+   "handle": "sommer-2026",
+   "updatedAt": "2026-12-08T03:25:53Z",
+   "regeln": 21
+  },
+  {
+   "handle": "schuhe-sandalen",
+   "updatedAt": "2026-12-08T03:25:53Z",
+   "regeln": 7
+  },
+  {
+   "handle": "sub-sandalen",
+   "updatedAt": "2026-12-08T03:25:53Z",
+   "regeln": 5
+  },
+  {
+   "handle": "ordnung-aufbewahrung",
+   "updatedAt": "2026-12-08T03:26:14Z",
+   "regeln": 3
+  },
+  {
+   "handle": "wohnen-aufbewahrung",
+   "updatedAt": "2026-12-08T03:26:14Z",
+   "regeln": 4
+  },
+  {
+   "handle": "led-ambiente",
+   "updatedAt": "2026-12-08T03:26:42Z",
+   "regeln": 5
+  },
+  {
+   "handle": "schuhe-sneaker",
+   "updatedAt": "2026-12-08T03:26:53Z",
+   "regeln": 4
+  },
+  {
+   "handle": "kinderschuhe",
+   "updatedAt": "2026-12-08T03:26:53Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sub-laufschuhe",
+   "updatedAt": "2026-12-08T03:26:53Z",
+   "regeln": 7
+  },
+  {
+   "handle": "grill-bbq",
+   "updatedAt": "2026-12-08T03:27:07Z",
+   "regeln": 24
+  },
+  {
+   "handle": "pc-gaming",
+   "updatedAt": "2026-12-08T03:27:20Z",
+   "regeln": 17
+  },
+  {
+   "handle": "computer-zubehoer",
+   "updatedAt": "2026-12-08T03:27:20Z",
+   "regeln": 10
+  },
+  {
+   "handle": "sub-kueche",
+   "updatedAt": "2026-12-08T03:27:39Z",
+   "regeln": 10
+  },
+  {
+   "handle": "aufbewahrung-sub",
+   "updatedAt": "2026-12-08T03:28:44Z",
+   "regeln": 1
+  },
+  {
+   "handle": "haltungsgurte-ruecken",
+   "updatedAt": "2026-12-08T03:28:44Z",
+   "regeln": 1
+  },
+  {
+   "handle": "schulstart",
+   "updatedAt": "2026-12-08T03:35:05Z",
+   "regeln": 7
+  },
+  {
+   "handle": "sub-uhren",
+   "updatedAt": "2026-12-08T04:05:19Z",
+   "regeln": 2
+  },
+  {
+   "handle": "gravur-personalisiert",
+   "updatedAt": "2026-12-08T04:05:19Z",
+   "regeln": 7
+  },
+  {
+   "handle": "uhren",
+   "updatedAt": "2026-12-08T04:05:19Z",
+   "regeln": 2
+  },
+  {
+   "handle": "geschenke-unter-30",
+   "updatedAt": "2026-12-08T04:05:21Z",
+   "regeln": 2
+  },
+  {
+   "handle": "schmuck-uhren",
+   "updatedAt": "2026-12-08T04:05:21Z",
+   "regeln": 5
+  },
+  {
+   "handle": "sub-roecke",
+   "updatedAt": "2026-12-08T04:07:10Z",
+   "regeln": 1
+  },
+  {
+   "handle": "damen-mode",
+   "updatedAt": "2026-12-08T04:07:49Z",
+   "regeln": 6
+  },
+  {
+   "handle": "sub-kleider",
+   "updatedAt": "2026-12-08T04:07:49Z",
+   "regeln": 1
+  },
+  {
+   "handle": "herren-shirts",
+   "updatedAt": "2026-12-08T04:40:51Z",
+   "regeln": 3
+  },
+  {
+   "handle": "fur-ihn",
+   "updatedAt": "2026-12-08T04:42:31Z",
+   "regeln": 4
+  },
+  {
+   "handle": "aux-klinke-anschluss",
+   "updatedAt": "2026-12-08T04:51:36Z",
+   "regeln": 1
+  },
+  {
+   "handle": "wlan-geraete",
+   "updatedAt": "2026-12-08T04:51:40Z",
+   "regeln": 1
+  },
+  {
+   "handle": "hdmi-anschluss",
+   "updatedAt": "2026-12-08T04:51:42Z",
+   "regeln": 1
+  },
+  {
+   "handle": "bluetooth-geraete",
+   "updatedAt": "2026-12-08T04:51:46Z",
+   "regeln": 1
+  },
+  {
+   "handle": "elektronik-nach-anschluss",
+   "updatedAt": "2026-12-08T04:51:46Z",
+   "regeln": 6
+  },
+  {
+   "handle": "home-office-setup",
+   "updatedAt": "2026-12-08T05:10:23Z",
+   "regeln": 11
+  },
+  {
+   "handle": "licht-tischlampe",
+   "updatedAt": "2026-12-08T05:10:23Z",
+   "regeln": 4
+  },
+  {
+   "handle": "wohnen-dekoration",
+   "updatedAt": "2026-12-08T05:13:11Z",
+   "regeln": 2
+  },
+  {
+   "handle": "beleuchtung-lampen",
+   "updatedAt": "2026-12-08T05:13:11Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sub-beleuchtung",
+   "updatedAt": "2026-12-08T05:13:11Z",
+   "regeln": 1
+  },
+  {
+   "handle": "lampen-leuchten",
+   "updatedAt": "2026-12-08T05:13:11Z",
+   "regeln": 5
+  },
+  {
+   "handle": "💎-premium-ab-chf-80",
+   "updatedAt": "2026-12-08T05:34:47Z",
+   "regeln": 1
+  },
+  {
+   "handle": "jumpsuits-overalls",
+   "updatedAt": "2026-12-08T05:46:58Z",
+   "regeln": 4
+  },
+  {
+   "handle": "t-shirts-tops",
+   "updatedAt": "2026-12-08T05:48:39Z",
+   "regeln": 6
+  },
+  {
+   "handle": "shorts-bermudas",
+   "updatedAt": "2026-12-08T05:48:39Z",
+   "regeln": 2
+  },
+  {
+   "handle": "baby-kleinkind",
+   "updatedAt": "2026-12-08T05:53:21Z",
+   "regeln": 5
+  },
+  {
+   "handle": "baby-kids",
+   "updatedAt": "2026-12-08T05:53:21Z",
+   "regeln": 3
+  },
+  {
+   "handle": "bestseller-unter-50",
+   "updatedAt": "2026-12-08T05:59:21Z",
+   "regeln": 1
+  },
+  {
+   "handle": "beauty-selfcare",
+   "updatedAt": "2026-12-08T05:59:21Z",
+   "regeln": 6
+  },
+  {
+   "handle": "beauty-pflege",
+   "updatedAt": "2026-12-08T05:59:21Z",
+   "regeln": 3
+  },
+  {
+   "handle": "beauty-tools",
+   "updatedAt": "2026-12-08T05:59:21Z",
+   "regeln": 11
+  },
+  {
+   "handle": "naegel-manikuere",
+   "updatedAt": "2026-12-08T05:59:21Z",
+   "regeln": 2
+  },
+  {
+   "handle": "uhrenarmbaender",
+   "updatedAt": "2026-12-08T06:01:17Z",
+   "regeln": 1
+  },
+  {
+   "handle": "handschuhe",
+   "updatedAt": "2026-12-08T06:01:19Z",
+   "regeln": 1
+  },
+  {
+   "handle": "strickkleider",
+   "updatedAt": "2026-12-08T06:01:19Z",
+   "regeln": 1
+  },
+  {
+   "handle": "smartwatches-wearables",
+   "updatedAt": "2026-12-08T06:01:20Z",
+   "regeln": 6
+  },
+  {
+   "handle": "strickjacken-cardigans",
+   "updatedAt": "2026-12-08T06:01:35Z",
+   "regeln": 1
+  },
+  {
+   "handle": "schlafmasken",
+   "updatedAt": "2026-12-08T06:01:36Z",
+   "regeln": 1
+  },
+  {
+   "handle": "smart-ring",
+   "updatedAt": "2026-12-08T06:01:39Z",
+   "regeln": 1
+  },
+  {
+   "handle": "handtuchhalter",
+   "updatedAt": "2026-12-08T06:01:41Z",
+   "regeln": 1
+  },
+  {
+   "handle": "handwaermer",
+   "updatedAt": "2026-12-08T06:01:44Z",
+   "regeln": 1
+  },
+  {
+   "handle": "herren-jacken",
+   "updatedAt": "2026-12-08T06:01:45Z",
+   "regeln": 12
+  },
+  {
+   "handle": "holzuhren",
+   "updatedAt": "2026-12-08T06:01:45Z",
+   "regeln": 1
+  },
+  {
+   "handle": "sicherheitsschuhe",
+   "updatedAt": "2026-12-08T06:01:51Z",
+   "regeln": 1
+  },
+  {
+   "handle": "glaetteisen",
+   "updatedAt": "2026-12-08T06:01:51Z",
+   "regeln": 1
+  },
+  {
+   "handle": "beamer-heimkino",
+   "updatedAt": "2026-12-08T06:01:52Z",
+   "regeln": 5
+  },
+  {
+   "handle": "herren-pullover",
+   "updatedAt": "2026-12-08T06:01:52Z",
+   "regeln": 10
+  },
+  {
+   "handle": "aufbewahrungsboxen",
+   "updatedAt": "2026-12-08T06:01:53Z",
+   "regeln": 1
+  },
+  {
+   "handle": "neu-eingetroffen",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 1
+  },
+  {
+   "handle": "gadgets",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 2
+  },
+  {
+   "handle": "trends-gadgets",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 1
+  },
+  {
+   "handle": "drohnen-kameras",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 4
+  },
+  {
+   "handle": "elektronik-computer",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 2
+  },
+  {
+   "handle": "elektronik-gadgets",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 3
+  },
+  {
+   "handle": "elektronik-technik",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 12
+  },
+  {
+   "handle": "hightech-gadgets",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 14
+  },
+  {
+   "handle": "spass-elektronik",
+   "updatedAt": "2026-12-08T06:14:16Z",
+   "regeln": 13
+  }
+ ],
+ "kollektionen_gesamt_im_shop": 1762,
+ "themes": [
+  {
+   "name": "Horizon · LuxeStyle Branded",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-06-09T21:10:28Z",
+   "id": "187043086721"
+  },
+  {
+   "name": "Horizon · LuxeStyle PDP-Optik (Claude)",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-06-11T17:12:27Z",
+   "id": "187478475137"
+  },
+  {
+   "name": "Horizon · LuxeStyle + Email-Popup (Claude)",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-23T22:03:05Z",
+   "id": "187533001089"
+  },
+  {
+   "name": "Horizon · LuxeStyle Premium (Entwurf 27.10. Kun...",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-01T15:09:13Z",
+   "id": "212656488839"
+  },
+  {
+   "name": "LuxeStyle – Schema-Prüfung 29.10.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-01T15:46:13Z",
+   "id": "212752499079"
+  },
+  {
+   "name": "LuxeStyle – Neue Startseite 01.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-01T17:27:24Z",
+   "id": "212967981447"
+  },
+  {
+   "name": "LuxeStyle – Bewertungen 01.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-02T06:04:37Z",
+   "id": "212971061639"
+  },
+  {
+   "name": "LuxeStyle – Sticker und Varianten 01.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-04T06:32:12Z",
+   "id": "212978598279"
+  },
+  {
+   "name": "LuxeStyle – Codex + Handy-Fixes 01.11.2026 (zus...",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-02T08:10:23Z",
+   "id": "212998619527"
+  },
+  {
+   "name": "LuxeStyle – Schrift und Banner 02.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-15T08:54:34Z",
+   "id": "213013037447"
+  },
+  {
+   "name": "LuxeStyle – Printful Fix 08.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-12-03T18:03:34Z",
+   "id": "213482963335"
+  },
+  {
+   "name": "LuxeStyle – R158 SEO Preview 09.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-09T20:46:25Z",
+   "id": "213619179911"
+  },
+  {
+   "name": "LuxeStyle – SEO 14.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-16T19:42:08Z",
+   "id": "213991391623"
+  },
+  {
+   "name": "LuxeStyle – Kaufhinweis 15.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-15T18:15:11Z",
+   "id": "214040805767"
+  },
+  {
+   "name": "LuxeStyle – Variantenpreis SEO 16.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-21T18:14:54Z",
+   "id": "214169584007"
+  },
+  {
+   "name": "Kopie von LuxeStyle – Variantenpreis SEO 16.11....",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-21T16:53:00Z",
+   "id": "214208577927"
+  },
+  {
+   "name": "LuxeStyle SEO 21.11.2026 R279",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-21T08:15:01Z",
+   "id": "214526394759"
+  },
+  {
+   "name": "LuxeStyle Modellvergleich 21.11.2026",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-21T07:07:40Z",
+   "id": "214532882823"
+  },
+  {
+   "name": "Aktualisierte Kopie von LuxeStyle – Variantenpr...",
+   "role": "UNPUBLISHED",
+   "updatedAt": "2026-11-21T08:27:25Z",
+   "id": "214534914439"
+  },
+  {
+   "name": "LuxeStyle – Startseite 21.11.2026",
+   "role": "MAIN",
+   "updatedAt": "2026-12-08T05:20:30Z",
+   "id": "214565814663"
+  }
+ ],
+ "live_theme_updatedAt_nach_grenze": false,
+ "live_theme_dateien_seit_grenze": [],
+ "vorarbeit_produkt": {
+  "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+  "status": "ACTIVE",
+  "updatedAt": "2026-12-08T05:42:17Z",
+  "tags": [
+   "bild-ok",
+   "bildmass-ok-0906",
+   "cj-real",
+   "dekoration",
+   "dropship",
+   "elektronik",
+   "haushalt",
+   "sort-smart-home-geraete",
+   "sort-werkzeug-beschlaege",
+   "varianten-nachgezogen-1025",
+   "wohnen"
+  ]
+ },
+ "tag_zaehler_aktiv_jetzt": {
+  "elektronik": 4511,
+  "sort-powerbanks": 151,
+  "sort-ladegeraete-netzteile": 107,
+  "sort-kabellos-laden": 176,
+  "sort-ladekabel-datenkabel": 25,
+  "sort-tastaturen": 61,
+  "sort-computer-maeuse": 37,
+  "sort-kopfhoerer-ohrhoerer": 111,
+  "sort-bluetooth-lautsprecher-boxen": 93,
+  "sort-beamer-heimprojektoren": 73,
+  "sort-fernbedienungen-universal": 40,
+  "sort-smart-home-geraete": 25,
+  "sort-konsolen-zubehoer-ladestationen": 161,
+  "sort-smartwatches": 588,
+  "sort-fitness-tracker-smartbands": 237,
+  "sort-uhrenarmbaender-smartwatch": 246,
+  "sort-smartwatch-zubehoer": 29,
+  "sort-smartebrillen": 11,
+  "such-smartband": 758
+ }
+}

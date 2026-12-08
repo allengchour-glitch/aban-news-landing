@@ -1,0 +1,51 @@
+{
+ "gelesen_utc": "2026-12-08T06:19:16Z",
+ "kollektionen_vorher_0413": 758,
+ "jetzt_gelesen": 758,
+ "felder_in_a_hauptmenue": [
+  "angewandt_oder",
+  "id",
+  "regeln",
+  "smart",
+  "titel",
+  "wurzeln"
+ ],
+ "abweichungen": {
+  "fehlt_jetzt": [],
+  "regeln": [
+   "elektronik-technik"
+  ],
+  "titel": [],
+  "sort_gewechselt": [],
+  "direkt_updatedAt_ab_0542": [
+   [
+    "beamer-heimkino",
+    "2026-12-08T06:01:52Z"
+   ],
+   [
+    "beauty-pflege",
+    "2026-12-08T05:59:21Z"
+   ],
+   [
+    "drohnen-kameras",
+    "2026-12-08T06:14:16Z"
+   ],
+   [
+    "elektronik-technik",
+    "2026-12-08T06:14:16Z"
+   ],
+   [
+    "naegel-manikuere",
+    "2026-12-08T05:59:21Z"
+   ],
+   [
+    "smartwatches-wearables",
+    "2026-12-08T06:01:20Z"
+   ],
+   [
+    "trends-gadgets",
+    "2026-12-08T06:14:16Z"
+   ]
+  ]
+ }
+}

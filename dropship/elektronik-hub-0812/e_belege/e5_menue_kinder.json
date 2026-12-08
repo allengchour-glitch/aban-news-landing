@@ -1,5 +1,5 @@
 {
- "gelesen_utc": "2026-12-08T06:13:27Z",
+ "gelesen_utc": "2026-12-08T06:13:55Z",
  "menues": {
   "main-menu": {
    "punkte": 810,
@@ -30,262 +30,389 @@
   "nur_vorher": [],
   "punkte_gesamt": 810
  },
+ "zaehler_alle_status_vorher_nachher": {
+  "3d-drucker-zubehoer": [
+   23,
+   23
+  ],
+  "action-sport-wildkameras": [
+   51,
+   51
+  ],
+  "akku-ladegeraete": [
+   25,
+   25
+  ],
+  "aktentaschen-messenger": [
+   149,
+   149
+  ],
+  "alarm-sensoren-melder": [
+   36,
+   36
+  ],
+  "arbeitsschutz-masken": [
+   22,
+   22
+  ],
+  "audio-zubehoer-adapter": [
+   44,
+   44
+  ],
+  "auto-ladegeraete": [
+   75,
+   75
+  ],
+  "aux-klinke-anschluss": [
+   62,
+   63
+  ],
+  "batterien-akkus": [
+   62,
+   62
+  ],
+  "beamer-heimkino": [
+   139,
+   142
+  ],
+  "beamer-heimprojektoren": [
+   74,
+   74
+  ],
+  "bluetooth-geraete": [
+   1011,
+   1028
+  ],
+  "bluetooth-lautsprecher-boxen": [
+   93,
+   93
+  ],
+  "bluetooth-mp3-geraete": [
+   19,
+   19
+  ],
+  "buero-organizer-ablage": [
+   37,
+   37
+  ],
+  "bueroelektronik": [
+   49,
+   49
+  ],
+  "buro-home-office": [
+   230,
+   230
+  ],
+  "computer-maeuse": [
+   37,
+   37
+  ],
+  "drohnen-kameras": [
+   459,
+   461
+  ],
+  "drohnen-zubehoer-fpv": [
+   47,
+   47
+  ],
+  "drucker-scanner-bueromaschinen": [
+   19,
+   19
+  ],
+  "elektronik-kleinteile": [
+   733,
+   733
+  ],
+  "elektronik-nach-anschluss": [
+   1583,
+   1604
+  ],
+  "elektronik-technik": [
+   6418,
+   5106
+  ],
+  "ersatzteile-zubehoer": [
+   173,
+   173
+  ],
+  "fernbedienungen-universal": [
+   40,
+   40
+  ],
+  "fernglaeser-nachtsicht": [
+   17,
+   17
+  ],
+  "festplattengehaeuse-docks": [
+   37,
+   37
+  ],
+  "fitness-tracker-smartbands": [
+   238,
+   238
+  ],
+  "funkgeraete-megaphone": [
+   15,
+   15
+  ],
+  "gamepads-controller": [
+   193,
+   193
+  ],
+  "gaming": [
+   739,
+   739
+  ],
+  "gaming-kopfhoerer-headsets": [
+   24,
+   24
+  ],
+  "gps-tracker-ortung": [
+   27,
+   27
+  ],
+  "handy-zubehoer": [
+   693,
+   693
+  ],
+  "handyhalter-staender": [
+   60,
+   60
+  ],
+  "handyhuellen-displayschutz": [
+   21,
+   21
+  ],
+  "hdmi-anschluss": [
+   73,
+   75
+  ],
+  "kabel-adapter": [
+   60,
+   60
+  ],
+  "kabellos-laden": [
+   178,
+   178
+  ],
+  "kalender-planer": [
+   25,
+   25
+  ],
+  "kameradrohnen-quadrocopter": [
+   153,
+   153
+  ],
+  "kamerataschen-foto-zubehoer": [
+   31,
+   31
+  ],
+  "konsolen-zubehoer-ladestationen": [
+   165,
+   165
+  ],
+  "kopfhoerer-audio": [
+   238,
+   238
+  ],
+  "kopfhoerer-ohrhoerer": [
+   112,
+   112
+  ],
+  "ladegeraete-netzteile": [
+   108,
+   108
+  ],
+  "ladekabel-datenkabel": [
+   25,
+   25
+  ],
+  "laptop-business-rucksaecke": [
+   640,
+   640
+  ],
+  "laptop-tablet-staender": [
+   21,
+   21
+  ],
+  "laptop-taschen-huellen": [
+   62,
+   62
+  ],
+  "luftbefeuchter-raumbefeuchter": [
+   158,
+   158
+  ],
+  "luftreiniger-klimageraete": [
+   55,
+   55
+  ],
+  "mikrofone-zubehoer": [
+   132,
+   132
+  ],
+  "nachtlichter-ambiente": [
+   143,
+   143
+  ],
+  "netzwerk-router": [
+   28,
+   28
+  ],
+  "pc-bauteile": [
+   22,
+   22
+  ],
+  "pc-homeoffice": [
+   175,
+   175
+  ],
+  "pc-komponenten": [
+   546,
+   546
+  ],
+  "powerbanks": [
+   170,
+   170
+  ],
+  "radios-audioplayer-diktiergeraete": [
+   27,
+   27
+  ],
+  "schaedlingsabwehr-insektenschutz": [
+   48,
+   48
+  ],
+  "schloesser-safes": [
+   26,
+   26
+  ],
+  "schreibtischlampen": [
+   13,
+   13
+  ],
+  "schreibwaren-stifte": [
+   49,
+   49
+  ],
+  "selfie-stative-foto": [
+   28,
+   28
+  ],
+  "smart-home-gadgets": [
+   78,
+   78
+  ],
+  "smarte-brillen-ki": [
+   11,
+   11
+  ],
+  "smartwatch-zubehoer": [
+   29,
+   29
+  ],
+  "smartwatches": [
+   592,
+   592
+  ],
+  "smartwatches-wearables": [
+   1066,
+   1067
+  ],
+  "solar-energie": [
+   148,
+   148
+  ],
+  "solar-panels-ladegeraete": [
+   22,
+   22
+  ],
+  "speicherkarten-kartenleser": [
+   20,
+   20
+  ],
+  "spielkonsolen-retro-handhelds": [
+   37,
+   37
+  ],
+  "ssd-festplatten": [
+   16,
+   16
+  ],
+  "staubsauger-zubehoer": [
+   54,
+   54
+  ],
+  "streaming-hdmi-adapter": [
+   24,
+   24
+  ],
+  "sub-aroma-diffuser": [
+   305,
+   305
+  ],
+  "tastaturen": [
+   61,
+   61
+  ],
+  "tuerklingeln-tuerspione": [
+   21,
+   21
+  ],
+  "ueberwachungskameras": [
+   74,
+   74
+  ],
+  "uhrenarmbaender-smartwatch": [
+   248,
+   248
+  ],
+  "usb-c-anschluss": [
+   294,
+   294
+  ],
+  "usb-flash-sticks": [
+   58,
+   58
+  ],
+  "usb-hubs-docks": [
+   31,
+   31
+  ],
+  "ventilatoren": [
+   78,
+   78
+  ],
+  "vr-brillen-headsets": [
+   18,
+   18
+  ],
+  "vr-brillen-zubehoer": [
+   28,
+   28
+  ],
+  "wanduhren-tischuhren": [
+   35,
+   35
+  ],
+  "webcams-uebersetzer-rechner": [
+   28,
+   28
+  ],
+  "wecker-radiowecker": [
+   42,
+   42
+  ],
+  "wlan-geraete": [
+   254,
+   256
+  ]
+ },
  "abweichungen": {
   "regeln": [
    "elektronik-technik"
   ],
-  "titel": [
-   [
-    "action-sport-wildkameras",
-    "Action- & Wildkameras",
-    "Action-, Sport- & Wildkameras"
-   ],
-   [
-    "akku-ladegeraete",
-    "Akku-Ladegeräte",
-    "Akkugeräte & Batterieladegeräte"
-   ],
-   [
-    "alarm-sensoren-melder",
-    "Alarm & Sensoren",
-    "Alarm, Sensoren & Melder"
-   ],
-   [
-    "arbeitsschutz-masken",
-    "Arbeitsschutz & Masken",
-    "Arbeitsschutz & Schutzmasken"
-   ],
-   [
-    "audio-zubehoer-adapter",
-    "Audio-Zubehör & Adapter",
-    "Audio-Zubehör & Bluetooth-Adapter"
-   ],
-   [
-    "aux-klinke-anschluss",
-    "AUX & Klinke (3,5 mm)",
-    "Mit AUXanschluss & Klinken-Anschluss (3,5 mm)"
-   ],
-   [
-    "beamer-heimkino",
-    "TV, Beamer & Streaming",
-    "Beamer & Heimkino"
-   ],
-   [
-    "bluetooth-geraete",
-    "Bluetooth",
-    "Bluetooth-Geräte"
-   ],
-   [
-    "bluetooth-lautsprecher-boxen",
-    "Bluetooth-Lautsprecher",
-    "Bluetooth-Lautsprecher & Boxen"
-   ],
-   [
-    "bluetooth-mp3-geraete",
-    "Bluetooth + MP3",
-    "Bluetooth-Geräte mit MP3-Wiedergabe"
-   ],
-   [
-    "buro-home-office",
-    "Büro & Drucker",
-    "Büro & Home Office"
-   ],
-   [
-    "drohnen-kameras",
-    "Kamera, Foto & Drohnen",
-    "Drohnen & Kameras"
-   ],
-   [
-    "drohnen-zubehoer-fpv",
-    "Drohnen-Zubehör & FPV",
-    "Drohnen-Zubehör & FPV-Teile"
-   ],
-   [
-    "drucker-scanner-bueromaschinen",
-    "Drucker & Scanner",
-    "Drucker, Scanner & Büromaschinen"
-   ],
-   [
-    "elektronik-kleinteile",
-    "Elektronik-Kleinteile",
-    "Elektronik-Zubehör & Kleinteile"
-   ],
-   [
-    "elektronik-nach-anschluss",
-    "Nach Anschluss",
-    "Elektronik nach Anschluss"
-   ],
-   [
-    "fernglaeser-nachtsicht",
-    "Ferngläser & Nachtsicht",
-    "Ferngläser, Teleskope & Nachtsicht"
-   ],
-   [
-    "festplattengehaeuse-docks",
-    "Festplattengehäuse & Docks",
-    "Festplattengehäuse & Festplatten-Docks"
-   ],
-   [
-    "fitness-tracker-smartbands",
-    "Fitness-Tracker",
-    "Fitness-Tracker, Smartbands & Smart Rings"
-   ],
-   [
-    "gaming",
-    "Gaming & VR",
-    "Gaming"
-   ],
-   [
-    "gps-tracker-ortung",
-    "GPS-Tracker",
-    "GPS-Tracker & Gegenstandsfinder"
-   ],
-   [
-    "handy-zubehoer",
-    "Handy & Laden",
-    "Handy-Zubehör"
-   ],
-   [
-    "handyhuellen-displayschutz",
-    "Hüllen & Displayschutz",
-    "Handyhüllen & Displayschutz"
-   ],
-   [
-    "hdmi-anschluss",
-    "HDMI",
-    "Mit HDMI-Anschluss"
-   ],
-   [
-    "kameradrohnen-quadrocopter",
-    "Drohnen mit Kamera",
-    "Drohnen"
-   ],
-   [
-    "konsolen-zubehoer-ladestationen",
-    "Konsolen-Zubehör",
-    "Konsolen-Zubehör & Ladestationen"
-   ],
-   [
-    "kopfhoerer-ohrhoerer",
-    "Kopfhörer & Ohrhörer",
-    "Kopfhörer, Ohrhörer & Headsets"
-   ],
-   [
-    "laptop-business-rucksaecke",
-    "Laptop- & Business-Rucksäcke",
-    "Laptop-Rucksäcke & Business-Rucksäcke"
-   ],
-   [
-    "laptop-tablet-staender",
-    "Laptop- & Tablet-Ständer",
-    "Ständer & Kühler für Laptop, Tablet & Monitor"
-   ],
-   [
-    "pc-bauteile",
-    "PC-Bauteile",
-    "PC-Bauteile & Erweiterungskarten"
-   ],
-   [
-    "pc-homeoffice",
-    "PC & Computer",
-    "PC & Homeoffice"
-   ],
-   [
-    "radios-audioplayer-diktiergeraete",
-    "Radios & MP3-Player",
-    "Radios, MP3-Player & Diktiergeräte"
-   ],
-   [
-    "schloesser-safes",
-    "Schlösser & Safes",
-    "Schlösser, Safes & Schlüsselboxen"
-   ],
-   [
-    "schreibtischlampen",
-    "Schreibtisch- & Leselampen",
-    "Schreibtischlampen & Leselampen"
-   ],
-   [
-    "selfie-stative-foto",
-    "Selfie, Stative & Foto",
-    "Selfie, Stative & Foto-Zubehör"
-   ],
-   [
-    "smart-home-gadgets",
-    "Smart Home & smarte Gadgets",
-    "Smart Home & Smarte Gadgets"
-   ],
-   [
-    "smartwatch-zubehoer",
-    "Smartwatch-Zubehör",
-    "Smartwatch-Ladegeräte & Schutzhüllen"
-   ],
-   [
-    "solar-energie",
-    "Strom, Batterien & Solar",
-    "Solar & Outdoor-Energie"
-   ],
-   [
-    "solar-panels-ladegeraete",
-    "Solar-Panels & Ladegeräte",
-    "Solarpanels & Solar-Ladegeräte"
-   ],
-   [
-    "spielkonsolen-retro-handhelds",
-    "Konsolen & Retro-Handhelds",
-    "Spielkonsolen & Retro-Handhelds"
-   ],
-   [
-    "ssd-festplatten",
-    "SSD & Festplatten",
-    "SSD & externe Festplatten"
-   ],
-   [
-    "streaming-hdmi-adapter",
-    "TV-Boxen, Streaming & HDMI",
-    "TV-Boxen, Streaming & HDMI-Adapter"
-   ],
-   [
-    "tastaturen",
-    "Tastaturen",
-    "Tastaturen & Tastatur-Sets"
-   ],
-   [
-    "ueberwachungskameras",
-    "Sicherheit & Überwachung",
-    "Überwachungskameras"
-   ],
-   [
-    "uhrenarmbaender-smartwatch",
-    "Smartwatch-Armbänder",
-    "Uhrenarmbänder & Smartwatch-Armbänder"
-   ],
-   [
-    "usb-c-anschluss",
-    "USB-C",
-    "Mit USB-C-Anschluss"
-   ],
-   [
-    "usb-hubs-docks",
-    "USB-Hubs & Docking",
-    "USB-Hubs & Docking-Stationen"
-   ],
-   [
-    "vr-brillen-zubehoer",
-    "VR-Zubehör",
-    "VR-Brillen & VR-Zubehör"
-   ],
-   [
-    "webcams-uebersetzer-rechner",
-    "Webcams & Rechner",
-    "Webcams, Übersetzer & Taschenrechner"
-   ],
-   [
-    "wlan-geraete",
-    "WLAN & WiFi",
-    "WLANgeräte & WiFi-Geräte"
-   ]
-  ],
+  "titel": [],
   "sort": [],
   "updatedAt_neuer": [
    [
