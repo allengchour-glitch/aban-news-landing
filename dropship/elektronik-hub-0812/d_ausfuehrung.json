@@ -1,0 +1,159 @@
+{
+ "stand": "2026-12-08T05:58Z",
+ "auftrag": "D — Ausführen: Hub «Elektronik & Technik» (elektronik-technik, gid://shopify/Collection/689681006977) unter die 5'000er-Filtergrenze, Plan C Option A",
+ "status": "ausgefuehrt",
+ "abgebrochen": false,
+ "abbruchregel_geprueft": {
+  "regel_war_noch_13_oder": true,
+  "zahlen_abweichung_vom_plan_prozent": 0,
+  "waisen_vor_schnitt": 0,
+  "bemerkung": "keine Vorbedingung wich ab"
+ },
+ "zeiten_utc": {
+  "plan_gelesen": "05:22",
+  "vorpruefung_1_go": "05:24",
+  "vorarbeit_tag_gesetzt": "05:42",
+  "vorpruefung_2_go": "05:44",
+  "trockenlauf": "05:46",
+  "regel_geschrieben": "05:48:56 (updatedAt der Kollektion)",
+  "zaehler_stabil_3425": "05:49:06 erstmals, Warteschleife [3425, 3425, 3425] bis ≈05:50:30",
+  "nachpruefung": "05:49–05:55"
+ },
+ "vorher": {
+  "sichtbar": 4644,
+  "admin_aktiv": 4644,
+  "storefront": 4644,
+  "admin_alle_status": 6418,
+  "waechter_summe": 4688,
+  "regel": "ODER, 13x Tag gleich",
+  "filter_werte": {
+   "Produkttyp": 17,
+   "Farbe": 19,
+   "Groesse": 97,
+   "Kategorie": 100
+  },
+  "export": "2026-12-08T05:44:22Z",
+  "tage_bis_5000_bei_11_je_h": 1.3
+ },
+ "nachher": {
+  "sichtbar": 3425,
+  "admin_aktiv": 3425,
+  "storefront": 3425,
+  "admin_alle_status": 5107,
+  "waechter_summe": 3468,
+  "regel": "UND, 12 Bedingungen (Tag elektronik UND NICHT Familie Smartwatches & Wearables)",
+  "faellt_raus": 1219,
+  "waisen": 0,
+  "kern_summe_prozent": 81,
+  "kern_beispiele_prozent": {
+   "kopfhoerer-ohrhoerer": 80,
+   "ladegeraete-netzteile": 95,
+   "tastaturen": 52,
+   "bluetooth-lautsprecher-boxen": 91,
+   "beamer-heimprojektoren": 99
+  },
+  "filter_werte": {
+   "Produkttyp": 10,
+   "Farbe": 19,
+   "Groesse": 43,
+   "Kategorie": 100
+  },
+  "export": "2026-12-08T05:51:01Z",
+  "tage_bis_5000_bei_11_je_h_alle_bleiben": 6.0,
+  "tage_realistisch": 7.6
+ },
+ "gates": [
+  {
+   "gate": "sichtbar nachher 3000–4000",
+   "ist": 3425,
+   "ok": true
+  },
+  {
+   "gate": "Admin aktiv 3300–3700 und stabil (3x gleich)",
+   "ist": [
+    3425,
+    3425,
+    3425
+   ],
+   "ok": true
+  },
+  {
+   "gate": "Abweichung Export-Rechnung ↔ Live ≤ 5",
+   "ist": 0,
+   "ok": true
+  },
+  {
+   "gate": "Waisen 0 (Export-Rechnung, c_pruefen --nachher)",
+   "ist": 0,
+   "ok": true
+  },
+  {
+   "gate": "Waisen 0 (Shopify-Live-Mitgliedschaft aller 93 Kinder, d_nachpruefen.py)",
+   "ist": 0,
+   "ok": true
+  },
+  {
+   "gate": "Kern ≥ 75 %, Beispiele je ≥ 50 %",
+   "ist": 81,
+   "ok": true
+  },
+  {
+   "gate": "Eichung ≤ 3",
+   "ist": 0,
+   "ok": true
+  },
+  {
+   "gate": "Filter beim Kunden da",
+   "ist": 352,
+   "ok": true
+  },
+  {
+   "gate": "Kinder (93) und Menüs unverändert",
+   "ist": "nur der Hub hat sich geändert; Menü-Hash gleich",
+   "ok": true
+  }
+ ],
+ "live_aenderungen": [
+  "05:42 UTC: Tag «elektronik» an Produkt gid://shopify/Product/15523186475393 («Smarter Rolladenmotor mit Zigbee»), zurückgelesen",
+  "05:48:56 UTC: collectionUpdate ruleSet an gid://shopify/Collection/689681006977 (elektronik-technik): ODER mit 13 Tag-Regeln → UND mit 12 Bedingungen, zurückgelesen (gleich = ja)",
+  "Repo: dropship/_filtergrenze_regeln_alt.json bekam den Schlüssel elektronik-technik@2026-12-08T05:48 (13 ODER-Regeln)"
+ ],
+ "code_dateien": [
+  "automation/filtergrenze_reparieren.py",
+  "automation/filtergrenze_wache.py",
+  "tools/elektronik_filter_wache.py",
+  "automation/kategorie_rein_2.py (Kommentar)",
+  "dropship/elektronik-hub-0812/d_nachpruefen.py",
+  "GEDAECHTNIS-JOURNAL.md",
+  "dropship/UNTERKATEGORIEN-2026-10-22.md",
+  "brain/vault/Fallen/Schnitt-an-einer-Eltern-Regel-erst-messen-ob-die-Ware-danach-noch-im-M.md"
+ ],
+ "selbsttests": {
+  "filtergrenze_reparieren": "18 Fallgruppen, 30/30 Mutanten erkannt",
+  "filtergrenze_wache": "14 Fallgruppen, 18/18 Mutanten erkannt",
+  "elektronik_filter_wache": "28 Pruefungen, 0 Fehler",
+  "taegliche_pruefungen": "137 Pruefungen OK"
+ },
+ "rueckweg": {
+  "befehl": "cd /home/user/aban-news-landing && SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck elektronik-technik",
+  "ohne_scharf": "nur Anzeige (getestet)",
+  "ohne_handle": "Abbruch Exit 2 (getestet)",
+  "quelle": [
+   "dropship/_filtergrenze_regeln_alt.json Schluessel elektronik-technik@2026-12-08T05:48",
+   "dropship/elektronik-hub-0812/c_sicherung_hub_regel_vorher.json"
+  ],
+  "danach": "1–12 min Neuberechnung abwarten; python3 dropship/elektronik-hub-0812/c_pruefen.py --rueckweg",
+  "vorarbeit_tag": "darf stehen bleiben",
+  "ausgeloest": false
+ },
+ "belege": "dropship/elektronik-hub-0812/d_belege/ (c_pruefen vorher/nachher, d_gegenprobe_nachher.json, filter_vorher/nachher, scharf_lauf.log, trockenlauf.log, kinder_vergleich.txt, kundensicht_filter_nachher.json)",
+ "offen": [
+  "CLAUDE.md-Einzeile im Index «Jüngste Lehren» (Text in d_ausfuehrung.md §6; Datei hat 69'923 Byte, dazu ältesten Index-Eintrag verbatim ins Journal-Archiv verschieben)",
+  "Nachmessungen: 09.12. 09:00 UTC, 11.12., 15.12. (c_pruefen.py --nachher + tools/elektronik_filter_wache.py --messen)",
+  "Leiter Stufe 2 vorbereiten ab Hub >= 4'000 (ℹ️), schreiben ab >= 4'300 (⚠️); Plan c_plan.md §11",
+  "Folgeauftrag F1: tägliche Kategorisierung neuer Elektronik (48 von 74 bleibenden Neuen ohne Kind)",
+  "6 Grenzfälle mit Shopify-Kategorie «Smart Watches» bleiben im Hub (harmlos)",
+  "Aenderungen ausserhalb dropship/ (automation/, tools/, Journal, Vault) sind teils schon durch den Stand-sichern-Commit cf98ba3a3f erfasst, der Rest (Journal, UNTERKATEGORIEN, Vault, d_ausfuehrung) noch nicht committet — keine Commits durch diesen Auftrag",
+  "Sicherheitshinweis: Admin-Token (/tmp/cj_shop_token.txt) wurde durch ein Diagnose-strace in die Ausgabe dieser Sitzung gelesen (nicht in Dateien); Token läuft von selbst ab"
+ ]
+}

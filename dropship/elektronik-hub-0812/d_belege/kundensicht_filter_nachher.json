@@ -1,0 +1,25 @@
+{
+ "geprueft_um": "2026-12-08T05:54Z",
+ "quelle": "Firecrawl firecrawl_scrape (html, includeTags input[name^='filter.'], maxAge 0, Adresse mit ?cb=…, anderer Ausgang als unsere IP)",
+ "url": "https://luxestyle.ch/collections/elektronik-technik",
+ "http_status": 200,
+ "felder_name_filter_gesamt": 352,
+ "verschiedene_filternamen": 7,
+ "je_name": {
+  "filter.p.product_type": 20,
+  "filter.p.t.category": 200,
+  "filter.v.availability": 4,
+  "filter.v.option.grösse": 86,
+  "filter.v.price.gte": 2,
+  "filter.v.price.lte": 2,
+  "filter.v.t.shopify.color-pattern": 38
+ },
+ "verschiedene_werte_je_filter": {
+  "availability": 2,
+  "product_type": 10,
+  "grösse": 43,
+  "kategorie": 100,
+  "farbe": 19
+ },
+ "hinweis": "Werte je Filter sind doppelt im HTML (waagrechte + senkrechte/mobile Darstellung). Produkttyp 10 und Grösse 43 = Zahlen nach dem Schnitt (vorher laut Storefront-API 17 und 97)."
+}
