@@ -18221,3 +18221,14 @@ usb-3-0-zu-sata-kabel-fur-festplatten-637400	2512101248501637600	16	5.32	ok	land
 kompaktes-4-schacht-ladegerat-mit-usb-c-617100	2512100226491617400	16	6.96	ok	landeseite
 ultraleichte-combat-outdoor-stiefel-631100	2604140935231631600	16	22.61	ok	landeseite
 m52-bluetooth-kopfhorer-fur-schlaf-631300	2607300220141631900	7	6.28	ok	landeseite
+panda-ladestation-und-schreibtisch-organizer-621000	2512040515021621200	16	9.47	ok	landeseite
+herren-winter-snowboots-mit-fleecefutter-610000	2604090145291610400	16	13.82	ok	landeseite
+kabellose-in-ear-bluetooth-kopfhorer-630000	2607290218061631000	7	6.01	ok	landeseite
+mini-in-ear-bluetooth-kopfhorer-638800	2607281416171639400	7	5.98	ok	landeseite
+ladeadapter-fur-inst360-x4-619500	2512010648391619600	16	5.97	ok	landeseite
+bluetooth-in-ear-kopfhorer-mit-digitalanzeige-632000	2607281333111632700	7	6.08	ok	landeseite
+3-in-1-faltbare-15w-kabellose-ladestation-600500	2511220708351600700	0	-	KEINE CH-Option → DRAFT	landeseite
+kabellose-bluetooth-sport-kopfhorer-mit-ohrhak-605800	2607281324081606800	7	6.16	ok	landeseite
+bequeme-sportliche-herren-sandalen-614900	2607170508361615500	16	12.07	ok	landeseite
+bluetooth-audio-empfanger-fur-game-controller-603000	2511191140371603200	16	5.26	ok	landeseite
+bluetooth-stereo-lautsprecher-634900	2607270524391635500	7	10.71	ok	landeseite
