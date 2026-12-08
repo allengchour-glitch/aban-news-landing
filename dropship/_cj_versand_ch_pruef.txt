@@ -18705,3 +18705,9 @@ v9-smart-armband-mit-temperaturmessung-697280	1400721568295948288	7	5.38	ok	land
 herren-freizeit-sandalen-aus-leder-623900	2606100518111624600	16	14.50	ok	landeseite
 linearfuhrungsschiene-mgn-serie-452a97	0CE3DE3C-B687-498B-950E-3D1161ED1159	16	7.62	ok	landeseite
 smart-armband-mit-herzfrequenzmessung-musiksteuerung-stoppuh-442048	1399584259722842112	7	10.27	ok	landeseite
+western-slipper-aus-rindsleder-635900	2606100238541636700	16	14.09	ok	landeseite
+magnetische-powerbank-10-000-mah-631800	2606130639371632400	0	-	KEINE CH-Option → DRAFT	landeseite
+m1-smart-bracelet-bluetooth-headset-155520	1397423161477304320	7	7.36	ok	landeseite
+herren-freizeit-pantoletten-aus-vollnarbenlede-606400	2606080519011607200	16	13.16	ok	landeseite
+tracker-mit-farbdisplay-206656	1397353336751132672	7	6.70	ok	landeseite
+leder-sandalen-fur-herren-606800	2606070531271607300	16	11.46	ok	landeseite
