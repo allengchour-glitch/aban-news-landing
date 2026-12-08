@@ -18111,3 +18111,17 @@ hunde-weste-aus-nylon-624100	2604020918031624500	16	11.64	ok	landeseite
 elegantes-v-ausschnitt-midikleid-mit-gurtel-606200	2607240249531606900	16	14.37	ok	landeseite
 skatehelm-a949a7	1894FB0F-E8D3-4E0E-B1EC-2029C706B240	16	6.48	ok	landeseite
 faltbarer-fahrradhelm-aa577d	5B32EF38-AAFC-42EA-AD4E-9E9CCC6DEC13	7	16.11	ok	landeseite
+drehbarer-wireless-ladestander-616900	2607170635111617500	7	12.02	ok	landeseite
+drahtloser-ps4-controller-612200	2606150722321613000	7	9.01	ok	landeseite
+kabelloses-ladegerat-mit-kuehler-601900	2606290300121602700	7	6.97	ok	landeseite
+outdoor-taktik-stiefel-622800	2607150953211623600	16	19.98	ok	landeseite
+katzenauge-nageltips-607000	2607300322121607700	0	-	KEINE CH-Option → DRAFT	landeseite
+drahtlose-spielgun-638000	2606021210211638900	0	-	KEINE CH-Option → DRAFT	landeseite
+trendige-herrenschuhe-aus-rindsleder-622200	2607150308211622800	16	19.72	ok	landeseite
+augenbrauen-wimpernstempel-fur-naturlichen-loo-639300	2607250413341639900	3	7.56	ok	landeseite
+touchscreen-smart-electric-toy-balance-charger-623600	2606150708281624200	7	19.60	ok	landeseite
+handgefertigte-vintage-outdoor-trekking-boots-630400	2607091106371631100	16	18.93	ok	landeseite
+fastextending-gel-fur-nagelverlangerungen-609901	2607250133081600700	3	6.07	ok	landeseite
+dual-channel-lipo-balancer-ladegerat-630000	2606150646241631600	7	11.18	ok	landeseite
+herren-mid-calf-boots-mit-rundspitze-602200	2607090341231602800	16	12.76	ok	landeseite
+multifunktionales-nagelverlangerungsgel-15ml-617600	2607240252351618400	3	5.79	ok	landeseite
