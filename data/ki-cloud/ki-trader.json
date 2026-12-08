@@ -660,6 +660,30 @@
     "btc": 46408.94921875,
     "eth": 1431.2723388671875
    }
+  },
+  {
+   "stand": "2026-12-07",
+   "zeit": "2026-12-08T15:37:45+00:00",
+   "modell": "claude-opus-5-5",
+   "tokens_ein": 1673,
+   "tokens_aus": 771,
+   "kosten_usd": 0.022112,
+   "stufe": "opus",
+   "btc": {
+    "position": 0.1,
+    "begruendung": "Kapitulationsmuster: -20 % in 7 Tagen, Kurs 31 % unter dem 50-Tage-Schnitt, Angst&Gier bei 6, MVRV 0,92 unter 1, Funding negativ. Nach dem Tief bei 43'018 zwei Tage Erholung (+10 %). Das spricht für einen technischen Rebound. Der übergeordnete Trend bleibt aber klar abwärts, und die Schwankung liegt bei 81 %/Jahr. Ich halte den kleinen Long unverändert: keine Gebühr, und das negative Funding zahlt Longs. Kein Aufstocken ins fallende Messer.",
+    "sicherheit": 0.35
+   },
+   "eth": {
+    "position": 0.05,
+    "begruendung": "Ähnlich überverkauft: MVRV 0,76, Funding negativ, 27 % unter dem 50-Tage-Schnitt. Die Erholung ist schwächer als bei BTC (+0,8 % am letzten Tag), ETH bleibt relativ schwach. Der Mini-Long bleibt unverändert, ein Ausbau ist bei dieser relativen Schwäche nicht gerechtfertigt.",
+    "sicherheit": 0.3
+   },
+   "kommentar": "Extreme Angst und unterbewertete On-Chain-Werte sprechen für eine Gegenbewegung, der Abwärtstrend und die hohe Schwankung für Zurückhaltung. Die Positionen bleiben unverändert und klein, das spart Gebühren. Ein Ausbau kommt erst in Frage, wenn BTC über 50'000 bzw. ETH über 1'550 schliesst. Fällt BTC wieder unter 43'000, stelle ich auf flach.",
+   "kurse": {
+    "btc": 47403.43359375,
+    "eth": 1442.10009765625
+   }
   }
  ]
 }
