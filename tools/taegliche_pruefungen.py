@@ -65,6 +65,8 @@ PRUEFUNGEN = [
     # 08.12.2026 Token-Muster-Tor der Committer (automation/lib/git_aufloesen.sh → autocommit.sh, git_sichern.sh): GitHub Push Protection lehnt sonst den GANZEN Push ab.
     # Hermetisch (Attrappen aus Teilen gebaut, eigenes Wegwerf-Repo), 7 Prüfungen, davon 6 Mutanten; druckt «TOKEN-GATE: 7 von 7 Prüfungen grün».
     ("TOKEN-MUSTER-TOR", ["bash", "automation/test_token_muster_gate.sh"], "exit", "test_token_muster_gate"),
+    # 08.12.2026 Trend-Reihe der Startseite höchstens 20 Abfragen (automation/hero_trend_deckel_0812.py): hermetischer Selbsttest (Fixturen, Gegenproben, Mutationsprobe).
+    ("HERO-DECKEL-TEST", ["python3", "automation/hero_trend_deckel_0812.py", "--selbsttest"], "exit", "--selbsttest"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),

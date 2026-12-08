@@ -75,6 +75,8 @@ MARKEN = [
     ("snippets/lx-ankuendigung-stabil.liquid", "lx-schrift-erben", "Knöpfe, Felder und Auswahllisten erben die Seitenschrift statt Arial (Suche, Merkliste-Herz, Judge.me-Fenster) — dropship/design-politur-0312/apply.mjs"),
     # 07.12.2026 Hero-Pin Platz 3 (Betreiber «entscheide alles selber»): ohne den Liquid-Block zeigt die Startseite keine der 9 Hero-Pins; Platz 3 trägt die Herren-Quarzuhr
     ("sections/luxe-edit-home.liquid", "LX-HERO-PINS-2911", "Block der Hero-Pins: stellt home_hero_products vor die wechselnden Trend-Karten (29.11.2026, dropship/hero-produkte-2911/LIESMICH.md)"),
+    # 08.12.2026 Trend-Reihe höchstens 20 Abfragen (9 Pins + 12 wechselnde = 21 Handles; Shopifys all_products kennt je Seite nur 20 → die 21. Karte war eine Dublette der 20.)
+    ("sections/luxe-edit-home.liquid", "LX-TREND-LIMIT20-0812", "limit: 20 an der Schleife der Trend-Reihe «Trends entdecken» (08.12.2026, automation/hero_trend_deckel_0812.py; ohne sie erscheint die 21. Karte doppelt, sobald Pins + wechselnde Karten über 20 liegen)"),
     ("templates/index.json", "exquisite-herren-quarzuhr-604500", "Hero-Pin Platz 3 der Startseite = Herren-Quarzuhr (07.12.2026, automation/hero_herrenuhr_0712.py; Rückweg --zurueck). Wird der Pin bewusst gewechselt: diese Zeile anpassen"),
     # 07.12.2026 Sterne-Paket V1 (Betreiber «entscheide alles selber»; automation/sterne_theme_0712.py, Rückweg --zurueck): aggregateRating AUS (< 10 echte Käuferbewertungen) + Herkunftshinweis an den Sternen
     ("sections/product-information.liquid", "LX-STERNE-0712", "Marke des Kommentars über der aggregateRating-Zeile des Product-JSON-LD (07.12.2026, automation/sterne_theme_0712.py)"),

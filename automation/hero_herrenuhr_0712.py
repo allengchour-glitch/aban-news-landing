@@ -152,6 +152,12 @@ def grenze_hinweis(n_pins, rot_max, grenze=20):
     return ""
 
 
+def deckel_vorhanden(liquid):
+    """08.12.2026: die Trend-Schleife trägt die Marke LX-TREND-LIMIT20-0812 und `limit: 20` (automation/hero_trend_deckel_0812.py) → die 20-Handles-Grenze von `all_products`
+    ist abgefangen, der Hinweis von grenze_hinweis() entfällt."""
+    return "LX-TREND-LIMIT20-0812" in (liquid or "") and "lx_trend_handles limit: 20" in (liquid or "")
+
+
 def karte_gezeigt(p, stops, gepinnt=True):
     """Bildet die Bedingungen der Liquid-Schleife nach. → (ok, Grund). `rueckhol` sperrt Pins NICHT (LX-HERO-PINS-2911)."""
     if p.get("status") != "ACTIVE":
@@ -446,7 +452,7 @@ def messen():
     zeilen, ok = status_liste(gql, handles, stops)
     print("\n".join(zeilen))
     print(f"→ {sum(1 for z in zeilen if '✓' in z)} von {len(handles)} Handles werden als Karte gezeigt")
-    hin = grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
+    hin = "" if deckel_vorhanden(li["content"]) else grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
     if hin:
         print("⚠️ " + hin)
     best, hs = kandidaten_lesen(gql)
@@ -528,7 +534,7 @@ def pruefen():
     print("\n".join(zeilen))
     platz_ok = len(handles) == 9 and handles[PLATZ] == neu
     print(f"Platz {PLATZ + 1} = {handles[PLATZ] if len(handles) > PLATZ else '—'} → {'✓' if platz_ok else '✗ erwartet ' + neu}; {len(handles)} Handles; alle gezeigt: {'✓' if alle_ok else '✗'}")
-    hin = grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
+    hin = "" if deckel_vorhanden(li["content"]) else grenze_hinweis(len(handles), rot_max_aus_liquid(li["content"]))
     if hin:
         print("⚠️ Hinweis (ändert den Exit-Code nicht): " + hin)
     return 0 if (alle_ok and platz_ok) else 1
@@ -745,6 +751,8 @@ def selbsttest(leise=False):
     ok("21 Handles" in g and "20 verschiedene" in g and "21. Karte" in g, f"9 Pins + 12 wechselnde: Hinweis auf die Grenze ({g})")
     ok(grenze_hinweis(8, 12) == "" and grenze_hinweis(9, 11) == "", "bis 20 Handles kein Hinweis")
     ok(grenze_hinweis(9, None) != "", "Höchstzahl unbekannt → Hinweis statt Schweigen")
+    ok(deckel_vorhanden("LX-TREND-LIMIT20-0812 {% for lx_trend_handle in lx_trend_handles limit: 20 %}") and not deckel_vorhanden("{% for lx_trend_handle in lx_trend_handles %}")
+       and not deckel_vorhanden("LX-TREND-LIMIT20-0812") and not deckel_vorhanden(None), "Deckel (Marke + limit: 20) erkannt, ohne eines von beiden nicht")
     # --- Liquid
     ok(stops_aus_liquid("{% assign lx_trend_stops = 'a,b-c,rueckhol' | split: ',' %}") == ["a", "b-c", "rueckhol"], "Stopp-Tags aus der Liquid gelesen")
     wirft(lambda: stops_aus_liquid("nichts"), "nicht gefunden", "fehlende Stopp-Liste → Fehler statt Raten")

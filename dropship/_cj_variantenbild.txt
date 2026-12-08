@@ -10689,3 +10689,4 @@ gid://shopify/Product/15492005495169	zugeordnet	24	Pullover Hoodie mit Laternen�
 gid://shopify/Product/15492005527937	zugeordnet	30	Hoodie mit Stehkragen & halbem Reissverschluss
 gid://shopify/Product/15492005691777	zugeordnet	20	Cropped Hoodie mit langen Ärmeln
 gid://shopify/Product/15492005724545	zugeordnet	11	Strick-Cardigan mit Reissverschluss
+gid://shopify/Product/15492005790081	zugeordnet	16	Vielseitiger Rundhals-Strickpullover für Damen
