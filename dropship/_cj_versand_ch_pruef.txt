@@ -18364,3 +18364,6 @@ herren-sandalen-weich-lassig-615600	2606200558351616300	16	10.55	ok	landeseite
 65w-fast-charge-telescopic-type-c-line-charger-614600	2507030748321615100	16	8.80	ok	landeseite
 zx777-dual-mode-mikrofon-mit-rauschunterdrucku-628700	2507140842351629100	7	13.18	ok	landeseite
 herren-casual-pantoletten-atmungsaktiv-rutschf-619800	2606180654481610700	16	12.63	ok	landeseite
+multi-port-usb-ladegerat-mit-240w-und-display-611100	2507030743421616200	16	12.36	ok	landeseite
+kondensatormikrofon-v8-soundkarte-624500	2507110734121624600	7	9.92	ok	landeseite
+trendige-plateau-sandalen-mit-doppelriemen-606800	2606131252271607600	16	10.85	ok	landeseite
