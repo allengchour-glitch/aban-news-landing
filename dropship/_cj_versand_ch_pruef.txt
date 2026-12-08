@@ -19076,3 +19076,11 @@ rc-schaumgleiter-fur-kinder-639400	2512020413501639600	7	14.60	ok	landeseite
 mini-helikopter-3-5-kanal-fernsteuerung-608400	2511261049391608500	7	9.19	ok	landeseite
 gps-armband-fur-senioren-mit-notruffunktion-610944	1404344058960285696	7	7.55	ok	landeseite
 ladestation-fur-xbox-controller-akkus-619000	2409240210041619200	7	10.46	ok	landeseite
+ultraschall-muckenarmband-fur-outdoor-099456	1403547873227968512	16	5.32	ok	landeseite
+hoehenverstaerkende-sneaker-624700	2607231257131625400	16	16.89	ok	landeseite
+dual-vibrations-gamepad-mit-licht-747008	1592036183088050176	7	8.19	ok	landeseite
+wander-sneaker-mit-breiter-zehenbox-639400	2607110742051630100	16	13.29	ok	landeseite
+memory-foam-autositzkissen-779d0b	1446373722075303936	16	14.37	ok	landeseite
+oculus-quest-2-controller-schutzhulle-573760	1580187671018876928	16	6.01	ok	landeseite
+casual-sneaker-629900	2607091142011620900	16	12.63	ok	landeseite
+smart-watch-mit-herzfrequenzmessung-623100	2503111012271623300	7	6.46	ok	landeseite
