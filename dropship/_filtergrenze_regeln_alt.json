@@ -183,5 +183,75 @@
     "condition": "kat-kinder-baby"
    }
   ]
+ },
+ "elektronik-technik@2026-12-08T05:48": {
+  "appliedDisjunctively": true,
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "elektronik"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-powerbanks"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladegeraete-netzteile"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kabellos-laden"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladekabel-datenkabel"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-tastaturen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-computer-maeuse"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kopfhoerer-ohrhoerer"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-bluetooth-lautsprecher-boxen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-beamer-heimprojektoren"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-fernbedienungen-universal"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-smart-home-geraete"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-konsolen-zubehoer-ladestationen"
+   }
+  ]
  }
 }
