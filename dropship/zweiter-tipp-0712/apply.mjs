@@ -207,6 +207,13 @@ function selbsttest() {
 // ───────────────────────── Ausführung ─────────────────────────
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--selbsttest')) process.exit(selbsttest() ? 0 : 1);
+  if (process.argv.includes('--ohne-aenderung')) {   // stdin → stdout: der Text OHNE diese Änderung (für automation/kaufleiste_0312.py --pruefen: der A1-Vergleich läuft auf dem A1-Stand; ohne Marke unverändert)
+    const roh = fs.readFileSync(0, 'utf8');
+    let aus; try { aus = roh.includes(MARKE) ? entfernen(roh) : roh; } catch (e) { console.error(e.message); process.exit(1); }
+    const buf = Buffer.from(aus, 'utf8'); let off = 0;
+    while (off < buf.length) { try { off += fs.writeSync(1, buf, off, buf.length - off); } catch (e) { if (e.code !== 'EAGAIN') throw e; } }
+    process.exit(0);
+  }
   const ai = process.argv.indexOf('--ausgabe');
   if (ai >= 0) {   // lokale neue Fassung für den Vorabtest im Browser (aus der Sicherung bzw. SPIEGEL)
     const q = process.env.SPIEGEL || SICH; if (!fs.existsSync(q)) { console.error('Quelle fehlt: ' + q); process.exit(2); }

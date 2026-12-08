@@ -1,0 +1,577 @@
+{
+ "gelesen": 59246,
+ "mit_mind_2_optionen": 19191,
+ "mit_luecken": 2357,
+ "beispiele": [
+  {
+   "handle": "baby-body-kurzarmlig-aus-baumwolle-147712",
+   "optionen": [
+    "Farbe",
+    "Grösse",
+    "Ausführung"
+   ],
+   "werte": [
+    15,
+    7,
+    5
+   ],
+   "varianten": 80,
+   "volle_matrix": 525,
+   "fehlen": 445
+  },
+  {
+   "handle": "3d-reisekatzen-t-shirt-fur-herren-612500",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    36,
+    11
+   ],
+   "varianten": 85,
+   "volle_matrix": 396,
+   "fehlen": 311
+  },
+  {
+   "handle": "warme-wasserdichte-winterjacke-fur-kleine-hund-ebd8a9",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    40,
+    9
+   ],
+   "varianten": 60,
+   "volle_matrix": 360,
+   "fehlen": 300
+  },
+  {
+   "handle": "gedrucktes-hoodie-a58c7f",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    45,
+    7
+   ],
+   "varianten": 59,
+   "volle_matrix": 315,
+   "fehlen": 256
+  },
+  {
+   "handle": "madchen-rollschuhe-717696",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    23,
+    13
+   ],
+   "varianten": 60,
+   "volle_matrix": 299,
+   "fehlen": 239
+  },
+  {
+   "handle": "kapuzensweatshirt-fur-mutter-und-kind-682944",
+   "optionen": [
+    "Ausführung",
+    "Grösse",
+    "Variante"
+   ],
+   "werte": [
+    22,
+    4,
+    3
+   ],
+   "varianten": 33,
+   "volle_matrix": 264,
+   "fehlen": 231
+  },
+  {
+   "handle": "baumwoll-overall-fur-babys-66-100-cm-034304",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    80,
+    4
+   ],
+   "varianten": 95,
+   "volle_matrix": 320,
+   "fehlen": 225
+  },
+  {
+   "handle": "herren-sneaker-wasserdicht-grosse-39-44-139776",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    50,
+    6
+   ],
+   "varianten": 75,
+   "volle_matrix": 300,
+   "fehlen": 225
+  },
+  {
+   "handle": "madchen-winterstiefel-wasserdicht-mit-fleecefu-848896",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    21,
+    12
+   ],
+   "varianten": 54,
+   "volle_matrix": 252,
+   "fehlen": 198
+  },
+  {
+   "handle": "wild-running-sneaker-6a538c",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    17,
+    14
+   ],
+   "varianten": 56,
+   "volle_matrix": 238,
+   "fehlen": 182
+  },
+  {
+   "handle": "weihnachtsbaum-print-hausanzug-625100",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    42,
+    6
+   ],
+   "varianten": 72,
+   "volle_matrix": 252,
+   "fehlen": 180
+  },
+  {
+   "handle": "kinder-sportschuhe-mit-mesh-obermaterial-e197c1",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    22,
+    10
+   ],
+   "varianten": 40,
+   "volle_matrix": 220,
+   "fehlen": 180
+  },
+  {
+   "handle": "sommer-slipper-herren-atmungsaktiv-low-top-610300",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    30,
+    8
+   ],
+   "varianten": 68,
+   "volle_matrix": 240,
+   "fehlen": 172
+  },
+  {
+   "handle": "sommer-sandalen-roman-retro-cliptoe-5cbd28",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    25,
+    9
+   ],
+   "varianten": 54,
+   "volle_matrix": 225,
+   "fehlen": 171
+  },
+  {
+   "handle": "schutz-cardigan-608000",
+   "optionen": [
+    "Farbe",
+    "Grösse",
+    "Ausführung"
+   ],
+   "werte": [
+    8,
+    5,
+    6
+   ],
+   "varianten": 70,
+   "volle_matrix": 240,
+   "fehlen": 170
+  },
+  {
+   "handle": "leder-casual-schuhe-fur-herren-393600",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    20,
+    12
+   ],
+   "varianten": 75,
+   "volle_matrix": 240,
+   "fehlen": 165
+  },
+  {
+   "handle": "atmungsaktive-kinderschuhe-mit-klettverschluss-94447e",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    21,
+    10
+   ],
+   "varianten": 48,
+   "volle_matrix": 210,
+   "fehlen": 162
+  },
+  {
+   "handle": "lauflernschuhe-fur-kinder-mit-klettverschluss-580160",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    21,
+    10
+   ],
+   "varianten": 48,
+   "volle_matrix": 210,
+   "fehlen": 162
+  },
+  {
+   "handle": "weihnachts-homewear-fur-die-ganze-familie-615600",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    42,
+    5
+   ],
+   "varianten": 50,
+   "volle_matrix": 210,
+   "fehlen": 160
+  },
+  {
+   "handle": "fitness-laufschuhe-fur-outdoor-aktivitaten-238976",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    31,
+    7
+   ],
+   "varianten": 61,
+   "volle_matrix": 217,
+   "fehlen": 156
+  },
+  {
+   "handle": "anthrazitfarbene-faltenrollo-917122",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    7,
+    30
+   ],
+   "varianten": 60,
+   "volle_matrix": 210,
+   "fehlen": 150
+  },
+  {
+   "handle": "kinder-sneaker-aus-einfarbigem-mesh-510976",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    24,
+    8
+   ],
+   "varianten": 45,
+   "volle_matrix": 192,
+   "fehlen": 147
+  },
+  {
+   "handle": "kariertes-pyjama-set-fur-die-ganze-familie-600300",
+   "optionen": [
+    "Ausführung & Grösse",
+    "Grösse"
+   ],
+   "werte": [
+    25,
+    7
+   ],
+   "varianten": 31,
+   "volle_matrix": 175,
+   "fehlen": 144
+  },
+  {
+   "handle": "sweatshirt-fur-herren-625000",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    30,
+    7
+   ],
+   "varianten": 66,
+   "volle_matrix": 210,
+   "fehlen": 144
+  },
+  {
+   "handle": "schutzschuhe-gegen-sto-und-stich-be50e1",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    15,
+    13
+   ],
+   "varianten": 51,
+   "volle_matrix": 195,
+   "fehlen": 144
+  },
+  {
+   "handle": "tanzprinzessin-schuhe-mit-nieten-27fcbe",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    52,
+    4
+   ],
+   "varianten": 64,
+   "volle_matrix": 208,
+   "fehlen": 144
+  },
+  {
+   "handle": "langarm-business-hemd-naturliche-farbe-638800",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    27,
+    9
+   ],
+   "varianten": 99,
+   "volle_matrix": 243,
+   "fehlen": 144
+  },
+  {
+   "handle": "gefutterte-winterstiefel-fur-damen-632800",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    36,
+    6
+   ],
+   "varianten": 75,
+   "volle_matrix": 216,
+   "fehlen": 141
+  },
+  {
+   "handle": "weihnachts-hoodie-fur-die-ganze-familie-619500",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    31,
+    6
+   ],
+   "varianten": 46,
+   "volle_matrix": 186,
+   "fehlen": 140
+  },
+  {
+   "handle": "leichte-schutzschuhe-fur-manner-c92b1b",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    16,
+    11
+   ],
+   "varianten": 36,
+   "volle_matrix": 176,
+   "fehlen": 140
+  },
+  {
+   "handle": "cross-band-high-top-sandalen-729984",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    12,
+    16
+   ],
+   "varianten": 57,
+   "volle_matrix": 192,
+   "fehlen": 135
+  },
+  {
+   "handle": "outdoor-wanderschuhe-mit-funf-finger-design-7c4bfd",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    17,
+    12
+   ],
+   "varianten": 72,
+   "volle_matrix": 204,
+   "fehlen": 132
+  },
+  {
+   "handle": "herren-sneaker-aus-flyknit-atmungsaktiv-759040",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    31,
+    6
+   ],
+   "varianten": 56,
+   "volle_matrix": 186,
+   "fehlen": 130
+  },
+  {
+   "handle": "regenstiefel-fur-kinder-mit-tier-motiven-608800",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    40,
+    5
+   ],
+   "varianten": 72,
+   "volle_matrix": 200,
+   "fehlen": 128
+  },
+  {
+   "handle": "funktionsschuhe-fur-kinder-mit-weicher-sohle-dc30b8",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    24,
+    7
+   ],
+   "varianten": 43,
+   "volle_matrix": 168,
+   "fehlen": 125
+  },
+  {
+   "handle": "hundemantel-aus-baumwolle-2b1ae6",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    20,
+    9
+   ],
+   "varianten": 60,
+   "volle_matrix": 180,
+   "fehlen": 120
+  },
+  {
+   "handle": "madchen-ballettschuhe-mit-weicher-sohle-968960",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    33,
+    5
+   ],
+   "varianten": 45,
+   "volle_matrix": 165,
+   "fehlen": 120
+  },
+  {
+   "handle": "boardschuhe-fur-kleinkinder-mesh-oberflache-4d0c6e",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    33,
+    5
+   ],
+   "varianten": 45,
+   "volle_matrix": 165,
+   "fehlen": 120
+  },
+  {
+   "handle": "bolubao-smart-casual-hemd-fur-herren-630800",
+   "optionen": [
+    "Farbe",
+    "Grösse",
+    "Ausführung"
+   ],
+   "werte": [
+    12,
+    7,
+    2
+   ],
+   "varianten": 55,
+   "volle_matrix": 168,
+   "fehlen": 113
+  },
+  {
+   "handle": "wasserdichte-herren-golf-schuhe-893120",
+   "optionen": [
+    "Farbe",
+    "Grösse"
+   ],
+   "werte": [
+    20,
+    8
+   ],
+   "varianten": 48,
+   "volle_matrix": 160,
+   "fehlen": 112
+  }
+ ],
+ "hinweis": "Gemessen 08.12.2026 ~03:08 UTC per Admin-API (nur lesen): aktive Produkte mit >= 2 Optionen, deren Variantenzahl kleiner ist als das Produkt der Optionswert-Zahlen (= es gibt Optionskombinationen ohne Variante, im Theme der Weg in «Nicht verfügbar» wie auf der Rizinus-Seite). Nicht geprüft: ob jede Lücke im Browser zur Sackgasse führt (Rizinus: ja, gemessen).",
+ "quelle": "dropship/rizinus-schwarz-0712 (Folgeaufgabe: Rizinus-Block produktneutral machen); Skript lag im Scratchpad der Sitzung, Abfrage: products(query:'status:active'){options{name values} variantsCount{count}}"
+}
