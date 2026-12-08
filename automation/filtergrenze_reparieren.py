@@ -515,6 +515,9 @@ def typ_korrigieren(gql, sperre):
 
 def hauptlauf():
     from kaufwille_zeile import gql
+    if NUR - set(PLAN):
+        print(f"NUR nennt Handles, die nicht im PLAN stehen: {sorted(NUR - set(PLAN))} (PLAN: {', '.join(PLAN)}) → nichts getan")
+        return 2
     fehler = 0
     items = menue_items(gql)
     sperre = sperre_ids()
