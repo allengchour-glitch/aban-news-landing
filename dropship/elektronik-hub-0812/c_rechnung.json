@@ -1,0 +1,6342 @@
+{
+ "stand_export": "2026-12-08T04:40:36Z",
+ "stand_unterbaum": "2026-12-08T04:43:48Z",
+ "stand_storefront": "2026-12-08T04:44:48Z",
+ "kalibrierung": {
+  "produkte_export": 92713,
+  "status": {
+   "DRAFT": 33205,
+   "ACTIVE": 59347,
+   "ARCHIVED": 161
+  },
+  "sichtbar": 59346,
+  "hub_berechnet": 4644,
+  "hub_storefront": 4644,
+  "nur_export": 0,
+  "nur_storefront": 0,
+  "hub_ohne_kind": 979,
+  "kinder": 93,
+  "kinder_berechenbar": 93,
+  "hauptmenue_berechenbar": 753
+ },
+ "tempo_hub_alt": {
+  "n7": 94,
+  "n24": 55,
+  "heute": 51
+ },
+ "tempo_stunden_seit_00_utc": 4.68,
+ "tempo_stoss_je_stunde": 10.9,
+ "tempi_tag": {
+  "stoss_gemessen_11_je_h": 264.0,
+  "stoss_heute_seit_00_utc": 261.7248752672844,
+  "spitze_15_je_h": 360.0
+ },
+ "optionen": {
+  "A_smartwatch_familie": {
+   "name": "A Smartwatch-Familie ausklammern",
+   "beschreibung": "Hub = Tag elektronik UND NICHT (6 Kollektionen der Familie «Smartwatches & Wearables»)",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smartwatch"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitness-tracker"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessarmband"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessuhr"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smart-band"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-smartband"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatches"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fitness-tracker-smartbands"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-uhrenarmbaender-smartwatch"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatch-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartebrillen"
+    ]
+   ],
+   "anzahl_regeln": 12,
+   "bleibt": 3425,
+   "faellt_raus": 1219,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1575,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.0,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.0,
+    "spitze_15_je_h_alle_bleiben": 4.4,
+    "stoss_gemessen_11_je_h_realistisch": 7.6,
+    "stoss_heute_seit_00_utc_realistisch": 7.6,
+    "spitze_15_je_h_realistisch": 5.6,
+    "rate_24h": 37.5,
+    "rate_7d_schnitt": 149.0
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.787,
+   "neu_in_rest": {
+    "n7": 74,
+    "n24": 42,
+    "heute": 38
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    860
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1951
+    ],
+    [
+     "Gadget",
+     1260
+    ],
+    [
+     "Uhren",
+     188
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     522
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     74
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     745
+    ],
+    "bluetooth-geraete": [
+     758,
+     324
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     164
+    ],
+    "usb-c-anschluss": [
+     249,
+     236
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     44
+    ],
+    "smartwatches-wearables": [
+     778,
+     0
+    ],
+    "smartwatches": [
+     533,
+     0
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     0
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     0
+    ],
+    "smarte-brillen-ki": [
+     8,
+     0
+    ],
+    "drohnen-kameras": [
+     212,
+     211
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     82
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     274
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     29
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     69
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     63
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     63
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     35
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     48
+    ],
+    "elektronik-kleinteile": [
+     663,
+     605
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     25
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "A2_ohne_smarte_brillen": {
+   "name": "A2 wie A, aber smarte Brillen bleiben",
+   "beschreibung": "wie A ohne die Bedingung sort-smartebrillen",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smartwatch"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitness-tracker"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessarmband"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessuhr"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smart-band"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-smartband"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatches"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fitness-tracker-smartbands"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-uhrenarmbaender-smartwatch"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatch-zubehoer"
+    ]
+   ],
+   "anzahl_regeln": 11,
+   "bleibt": 3433,
+   "faellt_raus": 1211,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1567,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 5.9,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.0,
+    "spitze_15_je_h_alle_bleiben": 4.4,
+    "stoss_gemessen_11_je_h_realistisch": 7.5,
+    "stoss_heute_seit_00_utc_realistisch": 7.6,
+    "spitze_15_je_h_realistisch": 5.5,
+    "rate_24h": 37.3,
+    "rate_7d_schnitt": 148.2
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.787,
+   "neu_in_rest": {
+    "n7": 74,
+    "n24": 42,
+    "heute": 38
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    860
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1959
+    ],
+    [
+     "Gadget",
+     1260
+    ],
+    [
+     "Uhren",
+     188
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     522
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     74
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     752
+    ],
+    "bluetooth-geraete": [
+     758,
+     331
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     164
+    ],
+    "usb-c-anschluss": [
+     249,
+     236
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     44
+    ],
+    "smartwatches-wearables": [
+     778,
+     0
+    ],
+    "smartwatches": [
+     533,
+     0
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     0
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     0
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     212
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     82
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     282
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     29
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     69
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     63
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     63
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     35
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     48
+    ],
+    "elektronik-kleinteile": [
+     663,
+     605
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     25
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "B_smartwatch_plus_sicherheit": {
+   "name": "B Smartwatch-Familie + Sicherheit & Überwachung",
+   "beschreibung": "A plus 6 Kollektionen Sicherheit",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smartwatch"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitness-tracker"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessarmband"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessuhr"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smart-band"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-smartband"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatches"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fitness-tracker-smartbands"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-uhrenarmbaender-smartwatch"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatch-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartebrillen"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ueberwachungskameras"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-tuerklingeln-tuerspione"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-alarm-sensoren-melder"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schloesser-safes"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-gps-tracker-ortung"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-arbeitsschutz-masken"
+    ]
+   ],
+   "anzahl_regeln": 18,
+   "bleibt": 3285,
+   "faellt_raus": 1359,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1715,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.5,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.6,
+    "spitze_15_je_h_alle_bleiben": 4.8,
+    "stoss_gemessen_11_je_h_realistisch": 8.3,
+    "stoss_heute_seit_00_utc_realistisch": 8.3,
+    "spitze_15_je_h_realistisch": 6.1,
+    "rate_24h": 40.8,
+    "rate_7d_schnitt": 162.2
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.787,
+   "neu_in_rest": {
+    "n7": 74,
+    "n24": 42,
+    "heute": 38
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    860
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1907
+    ],
+    [
+     "Gadget",
+     1164
+    ],
+    [
+     "Uhren",
+     188
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     519
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     74
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     685
+    ],
+    "bluetooth-geraete": [
+     758,
+     316
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     115
+    ],
+    "usb-c-anschluss": [
+     249,
+     232
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     44
+    ],
+    "smartwatches-wearables": [
+     778,
+     0
+    ],
+    "smartwatches": [
+     533,
+     0
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     0
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     0
+    ],
+    "smarte-brillen-ki": [
+     8,
+     0
+    ],
+    "drohnen-kameras": [
+     212,
+     143
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     82
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     273
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     29
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     0
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     0
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     0
+    ],
+    "schloesser-safes": [
+     12,
+     0
+    ],
+    "gps-tracker-ortung": [
+     14,
+     0
+    ],
+    "solar-energie": [
+     64,
+     57
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     15
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     35
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     48
+    ],
+    "elektronik-kleinteile": [
+     663,
+     605
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     25
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "B2_smartwatch_plus_smarthome": {
+   "name": "B2 Smartwatch-Familie + Smart Home & smarte Gadgets",
+   "beschreibung": "A plus 10 Kollektionen Smart Home",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smartwatch"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitness-tracker"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessarmband"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessuhr"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smart-band"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-smartband"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatches"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fitness-tracker-smartbands"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-uhrenarmbaender-smartwatch"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatch-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartebrillen"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smart-home-gadgets"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ventilatoren"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-klima"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-luftbefeuchter-raumbefeuchter"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "kat-aroma"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-staubsauger-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schaedlingsabwehr-insektenschutz"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-wecker-radiowecker"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-wanduhren-tischuhren"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-nachtlichter"
+    ]
+   ],
+   "anzahl_regeln": 22,
+   "bleibt": 3067,
+   "faellt_raus": 1577,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1933,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 7.3,
+    "stoss_heute_seit_00_utc_alle_bleiben": 7.4,
+    "spitze_15_je_h_alle_bleiben": 5.4,
+    "stoss_gemessen_11_je_h_realistisch": 9.3,
+    "stoss_heute_seit_00_utc_realistisch": 9.4,
+    "spitze_15_je_h_realistisch": 6.8,
+    "rate_24h": 46.0,
+    "rate_7d_schnitt": 182.9
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.787,
+   "neu_in_rest": {
+    "n7": 74,
+    "n24": 42,
+    "heute": 38
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     84
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     36
+    ],
+    "smart-home-geraete": [
+     25,
+     19
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    851
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1863
+    ],
+    [
+     "Gadget",
+     995
+    ],
+    [
+     "Uhren",
+     188
+    ],
+    [
+     "Spass-Elektronik",
+     8
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     4
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ],
+    [
+     "Damenmode",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     520
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     73
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     181
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     84
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     691
+    ],
+    "bluetooth-geraete": [
+     758,
+     297
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     137
+    ],
+    "usb-c-anschluss": [
+     249,
+     231
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     43
+    ],
+    "smartwatches-wearables": [
+     778,
+     0
+    ],
+    "smartwatches": [
+     533,
+     0
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     0
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     0
+    ],
+    "smarte-brillen-ki": [
+     8,
+     0
+    ],
+    "drohnen-kameras": [
+     212,
+     165
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     44
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     81
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     36
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     24
+    ],
+    "pc-komponenten": [
+     327,
+     273
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     25
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     25
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     26
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     57
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     0
+    ],
+    "ventilatoren": [
+     43,
+     0
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     0
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     0
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     0
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     0
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     0
+    ],
+    "wecker-radiowecker": [
+     34,
+     0
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     0
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     0
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     48
+    ],
+    "elektronik-kleinteile": [
+     663,
+     604
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     25
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "C_nach_anschluss": {
+   "name": "C Nach Anschluss ausklammern",
+   "beschreibung": "6 NICHT-Tags anschluss-*",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-bluetooth"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-wlan"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-usbc"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-hdmi"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-aux"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "anschluss-cinch"
+    ]
+   ],
+   "anzahl_regeln": 7,
+   "bleibt": 3309,
+   "faellt_raus": 1335,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1691,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.4,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.5,
+    "spitze_15_je_h_alle_bleiben": 4.7,
+    "stoss_gemessen_11_je_h_realistisch": 7.0,
+    "stoss_heute_seit_00_utc_realistisch": 7.1,
+    "spitze_15_je_h_realistisch": 5.1,
+    "rate_24h": 30.7,
+    "rate_7d_schnitt": 137.6
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.915,
+   "neu_in_rest": {
+    "n7": 86,
+    "n24": 55,
+    "heute": 51
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     132
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     67
+    ],
+    "kabellos-laden": [
+     176,
+     122
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     13
+    ],
+    "tastaturen": [
+     61,
+     25
+    ],
+    "computer-maeuse": [
+     37,
+     21
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     10
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     44
+    ],
+    "fernbedienungen-universal": [
+     40,
+     23
+    ],
+    "smart-home-geraete": [
+     25,
+     9
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     44
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    525
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1634
+    ],
+    [
+     "Gadget",
+     1019
+    ],
+    [
+     "Uhren",
+     630
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     421
+    ],
+    "powerbanks": [
+     151,
+     132
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     67
+    ],
+    "kabellos-laden": [
+     176,
+     122
+    ],
+    "auto-ladegeraete": [
+     74,
+     62
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     13
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     16
+    ],
+    "kopfhoerer-audio": [
+     209,
+     35
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     15
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     3
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     10
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     95
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     14
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     14
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     0
+    ],
+    "bluetooth-geraete": [
+     758,
+     0
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     0
+    ],
+    "wlan-geraete": [
+     172,
+     0
+    ],
+    "usb-c-anschluss": [
+     249,
+     0
+    ],
+    "hdmi-anschluss": [
+     46,
+     0
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     0
+    ],
+    "smartwatches-wearables": [
+     778,
+     430
+    ],
+    "smartwatches": [
+     533,
+     205
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     167
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     200
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     23
+    ],
+    "smarte-brillen-ki": [
+     8,
+     1
+    ],
+    "drohnen-kameras": [
+     212,
+     140
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     43
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     18
+    ],
+    "action-sport-wildkameras": [
+     45,
+     33
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     54
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     44
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     6
+    ],
+    "fernbedienungen-universal": [
+     40,
+     23
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     3
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     0
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     44
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     19
+    ],
+    "vr-brillen-headsets": [
+     15,
+     13
+    ],
+    "pc-homeoffice": [
+     90,
+     57
+    ],
+    "tastaturen": [
+     61,
+     25
+    ],
+    "computer-maeuse": [
+     37,
+     21
+    ],
+    "usb-flash-sticks": [
+     57,
+     52
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     16
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     10
+    ],
+    "pc-bauteile": [
+     19,
+     17
+    ],
+    "netzwerk-router": [
+     25,
+     9
+    ],
+    "pc-komponenten": [
+     327,
+     236
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     31
+    ],
+    "buro-home-office": [
+     30,
+     28
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     4
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     12
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     18
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     35
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     10
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     20
+    ],
+    "schloesser-safes": [
+     12,
+     9
+    ],
+    "gps-tracker-ortung": [
+     14,
+     6
+    ],
+    "solar-energie": [
+     64,
+     59
+    ],
+    "batterien-akkus": [
+     13,
+     12
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     16
+    ],
+    "smart-home-gadgets": [
+     67,
+     38
+    ],
+    "ventilatoren": [
+     43,
+     42
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     33
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     46
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     34
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     29
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     28
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     25
+    ],
+    "elektronik-kleinteile": [
+     663,
+     485
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     67
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "C2_handy_laden": {
+   "name": "C2 Handy & Laden ausklammern",
+   "beschreibung": "9 NICHT-Bedingungen",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "kat-handy"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-powerbanks"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ladegeraete-netzteile"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-kabellos-laden"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-auto-ladegeraete"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ladekabel-datenkabel"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-handyhalter-staender"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-handyhuellen-displayschutz"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-selfie-stative-foto"
+    ]
+   ],
+   "anzahl_regeln": 10,
+   "bleibt": 3758,
+   "faellt_raus": 886,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1242,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 4.7,
+    "stoss_heute_seit_00_utc_alle_bleiben": 4.7,
+    "spitze_15_je_h_alle_bleiben": 3.5,
+    "stoss_gemessen_11_je_h_realistisch": 4.9,
+    "stoss_heute_seit_00_utc_realistisch": 5.0,
+    "spitze_15_je_h_realistisch": 3.6,
+    "rate_24h": 22.6,
+    "rate_7d_schnitt": 96.6
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.957,
+   "neu_in_rest": {
+    "n7": 90,
+    "n24": 55,
+    "heute": 51
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     0
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     0
+    ],
+    "kabellos-laden": [
+     176,
+     0
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     0
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     65
+    ],
+    "fernbedienungen-universal": [
+     40,
+     36
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    415
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1548
+    ],
+    [
+     "Gadget",
+     1216
+    ],
+    [
+     "Uhren",
+     968
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     0
+    ],
+    "powerbanks": [
+     151,
+     0
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     0
+    ],
+    "kabellos-laden": [
+     176,
+     0
+    ],
+    "auto-ladegeraete": [
+     74,
+     0
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     0
+    ],
+    "handyhalter-staender": [
+     36,
+     0
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     0
+    ],
+    "selfie-stative-foto": [
+     22,
+     0
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     128
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     19
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     22
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     989
+    ],
+    "bluetooth-geraete": [
+     758,
+     691
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     164
+    ],
+    "usb-c-anschluss": [
+     249,
+     115
+    ],
+    "hdmi-anschluss": [
+     46,
+     43
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     42
+    ],
+    "smartwatches-wearables": [
+     778,
+     777
+    ],
+    "smartwatches": [
+     533,
+     533
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     205
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     200
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     26
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     209
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     16
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     75
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     65
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     36
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     6
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     18
+    ],
+    "vr-brillen-headsets": [
+     15,
+     11
+    ],
+    "pc-homeoffice": [
+     90,
+     61
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     53
+    ],
+    "ssd-festplatten": [
+     15,
+     14
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     14
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     266
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     34
+    ],
+    "buro-home-office": [
+     30,
+     26
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     68
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     12
+    ],
+    "solar-energie": [
+     64,
+     34
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     12
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     10
+    ],
+    "smart-home-gadgets": [
+     67,
+     66
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     34
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     18
+    ],
+    "elektronik-kleinteile": [
+     663,
+     164
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     53
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "C3_kleinteile": {
+   "name": "C3 Elektronik-Kleinteile ausklammern",
+   "beschreibung": "Tag sort-elektronik-kleinteile",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-elektronik-kleinteile"
+    ]
+   ],
+   "anzahl_regeln": 2,
+   "bleibt": 3824,
+   "faellt_raus": 820,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [],
+   "luft_bis_5000": 1176,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 4.5,
+    "stoss_heute_seit_00_utc_alle_bleiben": 4.5,
+    "spitze_15_je_h_alle_bleiben": 3.3,
+    "stoss_gemessen_11_je_h_realistisch": 4.5,
+    "stoss_heute_seit_00_utc_realistisch": 4.5,
+    "spitze_15_je_h_realistisch": 3.3,
+    "rate_24h": 21.4,
+    "rate_7d_schnitt": 87.6
+   },
+   "anteil_neuzugaenge_die_bleiben": 1.0,
+   "neu_in_rest": {
+    "n7": 94,
+    "n24": 55,
+    "heute": 51
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     23
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     16
+    ],
+    "kabellos-laden": [
+     176,
+     41
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     5
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     27
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    477
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1607
+    ],
+    [
+     "Gadget",
+     1223
+    ],
+    [
+     "Uhren",
+     968
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 979,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     134
+    ],
+    "powerbanks": [
+     151,
+     23
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     16
+    ],
+    "kabellos-laden": [
+     176,
+     41
+    ],
+    "auto-ladegeraete": [
+     74,
+     14
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     5
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     183
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     25
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     11
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     1000
+    ],
+    "bluetooth-geraete": [
+     758,
+     691
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     169
+    ],
+    "usb-c-anschluss": [
+     249,
+     122
+    ],
+    "hdmi-anschluss": [
+     46,
+     39
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     41
+    ],
+    "smartwatches-wearables": [
+     778,
+     769
+    ],
+    "smartwatches": [
+     533,
+     533
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     207
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     200
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     13
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     210
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     81
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     19
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     27
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     17
+    ],
+    "vr-brillen-headsets": [
+     15,
+     13
+    ],
+    "pc-homeoffice": [
+     90,
+     60
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     12
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     25
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     23
+    ],
+    "pc-komponenten": [
+     327,
+     271
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     34
+    ],
+    "buro-home-office": [
+     30,
+     26
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     69
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     35
+    ],
+    "batterien-akkus": [
+     13,
+     4
+    ],
+    "akku-ladegeraete": [
+     18,
+     5
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     9
+    ],
+    "smart-home-gadgets": [
+     67,
+     67
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     34
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     13
+    ],
+    "elektronik-kleinteile": [
+     663,
+     0
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     53
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "D_typ_uhren": {
+   "name": "D Typ Uhren ausklammern (Entscheid 22.10.: klassische Uhren raus, aber der Typ trennt nicht von Smartwatches)",
+   "beschreibung": "Typ ≠ Uhren",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TYPE",
+     "NOT_EQUALS",
+     "Uhren"
+    ]
+   ],
+   "anzahl_regeln": 2,
+   "bleibt": 3476,
+   "faellt_raus": 1168,
+   "waisen_teilbaum": 185,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [
+    {
+     "id": "gid://shopify/Product/15479486284161",
+     "handle": "wasserdichte-sportuhr-fur-herren-mit-dual-disp-610300",
+     "titel": "Wasserdichte Sportuhr für Herren mit Dual-Display",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "uhr",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480167563649",
+     "handle": "usb-feuerzeug-armbanduhr-aus-metall-621000",
+     "titel": "USB-Feuerzeug-Armbanduhr aus Metall",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "smoke-zubehoer",
+      "tech",
+      "uhr"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480172151169",
+     "handle": "smart-micro-strom-schlafhilfe-uhr-624001",
+     "titel": "Smart Micro-Strom Schlafhilfe-Uhr",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480411390337",
+     "handle": "taschenradio-mit-uhr-und-stereo-sound-605900",
+     "titel": "Taschenradio mit Uhr und Stereo-Sound",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "tech",
+      "uhren"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480463753601",
+     "handle": "multifunktionale-digitale-wanduhr-608100",
+     "titel": "Multifunktionale digitale Wanduhr",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kat-wanduhren",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "uhr",
+      "varianten-nachgezogen-1025"
+     ]
+    }
+   ],
+   "luft_bis_5000": 1524,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 5.8,
+    "stoss_heute_seit_00_utc_alle_bleiben": 5.8,
+    "spitze_15_je_h_alle_bleiben": 4.2,
+    "stoss_gemessen_11_je_h_realistisch": 8.6,
+    "stoss_heute_seit_00_utc_realistisch": 8.7,
+    "spitze_15_je_h_realistisch": 6.3,
+    "rate_24h": 46.2,
+    "rate_7d_schnitt": 169.3
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.67,
+   "neu_in_rest": {
+    "n7": 63,
+    "n24": 33,
+    "heute": 29
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    860
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     2189
+    ],
+    [
+     "Gadget",
+     1261
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ],
+    [
+     "Damenmode",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 794,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     525
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     74
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     797
+    ],
+    "bluetooth-geraete": [
+     758,
+     372
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     164
+    ],
+    "usb-c-anschluss": [
+     249,
+     240
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     44
+    ],
+    "smartwatches-wearables": [
+     778,
+     183
+    ],
+    "smartwatches": [
+     533,
+     4
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     205
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     1
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     17
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     212
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     82
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     282
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     29
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     69
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     63
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     67
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     35
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     49
+    ],
+    "elektronik-kleinteile": [
+     663,
+     620
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     26
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "D2_smart_plus_typ_uhren": {
+   "name": "D2 Smartwatch-Familie + Typ Uhren",
+   "beschreibung": "A plus Typ ≠ Uhren (klassische Uhren raus)",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smartwatch"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitness-tracker"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessarmband"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "fitnessuhr"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "smart-band"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-smartband"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatches"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fitness-tracker-smartbands"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-uhrenarmbaender-smartwatch"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartwatch-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smartebrillen"
+    ],
+    [
+     "TYPE",
+     "NOT_EQUALS",
+     "Uhren"
+    ]
+   ],
+   "anzahl_regeln": 13,
+   "bleibt": 3237,
+   "faellt_raus": 1407,
+   "waisen_teilbaum": 185,
+   "waisen_hauptmenue": 0,
+   "waisen_beispiele": [
+    {
+     "id": "gid://shopify/Product/15479486284161",
+     "handle": "wasserdichte-sportuhr-fur-herren-mit-dual-disp-610300",
+     "titel": "Wasserdichte Sportuhr für Herren mit Dual-Display",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "uhr",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480167563649",
+     "handle": "usb-feuerzeug-armbanduhr-aus-metall-621000",
+     "titel": "USB-Feuerzeug-Armbanduhr aus Metall",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "smoke-zubehoer",
+      "tech",
+      "uhr"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480172151169",
+     "handle": "smart-micro-strom-schlafhilfe-uhr-624001",
+     "titel": "Smart Micro-Strom Schlafhilfe-Uhr",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480411390337",
+     "handle": "taschenradio-mit-uhr-und-stereo-sound-605900",
+     "titel": "Taschenradio mit Uhr und Stereo-Sound",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "tech",
+      "uhren"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15480463753601",
+     "handle": "multifunktionale-digitale-wanduhr-608100",
+     "titel": "Multifunktionale digitale Wanduhr",
+     "typ": "Uhren",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kat-wanduhren",
+      "kategorie-uhr",
+      "rueckhol-0907",
+      "tech",
+      "uhr",
+      "varianten-nachgezogen-1025"
+     ]
+    }
+   ],
+   "luft_bis_5000": 1763,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.7,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.7,
+    "spitze_15_je_h_alle_bleiben": 4.9,
+    "stoss_gemessen_11_je_h_realistisch": 10.0,
+    "stoss_heute_seit_00_utc_realistisch": 10.1,
+    "spitze_15_je_h_realistisch": 7.3,
+    "rate_24h": 53.4,
+    "rate_7d_schnitt": 195.9
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.67,
+   "neu_in_rest": {
+    "n7": 63,
+    "n24": 33,
+    "heute": 29
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "smart-home-geraete": [
+     25,
+     24
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    860
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     1951
+    ],
+    [
+     "Gadget",
+     1260
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ],
+    [
+     "Damenmode",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 794,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     522
+    ],
+    "powerbanks": [
+     151,
+     148
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     102
+    ],
+    "kabellos-laden": [
+     176,
+     165
+    ],
+    "auto-ladegeraete": [
+     74,
+     74
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     20
+    ],
+    "handyhalter-staender": [
+     36,
+     36
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     22
+    ],
+    "kopfhoerer-audio": [
+     209,
+     185
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     89
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     15
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     85
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     132
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     20
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     26
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     12
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     742
+    ],
+    "bluetooth-geraete": [
+     758,
+     321
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     12
+    ],
+    "wlan-geraete": [
+     172,
+     164
+    ],
+    "usb-c-anschluss": [
+     249,
+     236
+    ],
+    "hdmi-anschluss": [
+     46,
+     44
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     44
+    ],
+    "smartwatches-wearables": [
+     778,
+     0
+    ],
+    "smartwatches": [
+     533,
+     0
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     0
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     0
+    ],
+    "smarte-brillen-ki": [
+     8,
+     0
+    ],
+    "drohnen-kameras": [
+     212,
+     211
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     55
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     19
+    ],
+    "action-sport-wildkameras": [
+     45,
+     45
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     13
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     10
+    ],
+    "beamer-heimkino": [
+     83,
+     82
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     72
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     20
+    ],
+    "fernbedienungen-universal": [
+     40,
+     39
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     7
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     1
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     60
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     22
+    ],
+    "vr-brillen-headsets": [
+     15,
+     15
+    ],
+    "pc-homeoffice": [
+     90,
+     64
+    ],
+    "tastaturen": [
+     61,
+     32
+    ],
+    "computer-maeuse": [
+     37,
+     24
+    ],
+    "usb-flash-sticks": [
+     57,
+     57
+    ],
+    "ssd-festplatten": [
+     15,
+     15
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     19
+    ],
+    "laptop-tablet-staender": [
+     15,
+     15
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     3
+    ],
+    "usb-hubs-docks": [
+     28,
+     28
+    ],
+    "pc-bauteile": [
+     19,
+     19
+    ],
+    "netzwerk-router": [
+     25,
+     25
+    ],
+    "pc-komponenten": [
+     327,
+     274
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     35
+    ],
+    "buro-home-office": [
+     30,
+     29
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     6
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     16
+    ],
+    "schreibwaren-stifte": [
+     4,
+     4
+    ],
+    "bueroelektronik": [
+     24,
+     24
+    ],
+    "schreibtischlampen": [
+     2,
+     2
+    ],
+    "ueberwachungskameras": [
+     69,
+     69
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     15
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     30
+    ],
+    "schloesser-safes": [
+     12,
+     12
+    ],
+    "gps-tracker-ortung": [
+     14,
+     14
+    ],
+    "solar-energie": [
+     64,
+     63
+    ],
+    "batterien-akkus": [
+     13,
+     13
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     17
+    ],
+    "smart-home-gadgets": [
+     67,
+     63
+    ],
+    "ventilatoren": [
+     43,
+     43
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     35
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     25
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     50
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     35
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     33
+    ],
+    "wecker-radiowecker": [
+     34,
+     34
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     24
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     40
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     1
+    ],
+    "kabel-adapter": [
+     55,
+     48
+    ],
+    "elektronik-kleinteile": [
+     663,
+     605
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     25
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "E_typ_gadget": {
+   "name": "E Typ Gadget ausklammern",
+   "beschreibung": "Typ ≠ Gadget",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TYPE",
+     "NOT_EQUALS",
+     "Gadget"
+    ]
+   ],
+   "anzahl_regeln": 2,
+   "bleibt": 3183,
+   "faellt_raus": 1461,
+   "waisen_teilbaum": 447,
+   "waisen_hauptmenue": 1,
+   "waisen_beispiele": [
+    {
+     "id": "gid://shopify/Product/15451639218561",
+     "handle": "4-band-equalizer-tonabnehmer-fur-e-piano-627100",
+     "titel": "4-Band Equalizer Tonabnehmer für E-Piano",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "mengenrabatt-a",
+      "rueckhol-0907",
+      "sort-instrumenten-zubehoer",
+      "tech",
+      "trend"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639284097",
+     "handle": "truerc-x-air-mkii-antennenbrille-619200",
+     "titel": "TRUERC X-AIR MKII Antennenbrille",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "brille",
+      "brillen",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "tech",
+      "trend",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639349633",
+     "handle": "smartplayer-air-electronic-drum-kit-618900",
+     "titel": "Smartplayer Air Electronic Drum Kit",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "mengenrabatt-b",
+      "rueckhol-0907",
+      "sort-musikinstrumente-trommeln-kalimba",
+      "tech",
+      "titel-englisch-uebersetzen",
+      "trend"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639382401",
+     "handle": "baby-video-monitor-43-zoll-619500",
+     "titel": "Baby-Video-Monitor mit 4,3-Zoll-Display",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kat-kinder-baby",
+      "rueckhol-0907",
+      "sort-baby",
+      "sort-baby-sicherheit-babyphone",
+      "sort-kinder-baby",
+      "stecker-eu-sku"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639546241",
+     "handle": "gpd-win4-handheld-game-console-basis-expander-740672",
+     "titel": "GPD WIN4 Handheld Game Console Basis-Expander",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "sort-konsolen",
+      "tech",
+      "trend",
+      "varianten-nachgezogen-1025"
+     ]
+    }
+   ],
+   "luft_bis_5000": 1817,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.9,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.9,
+    "spitze_15_je_h_alle_bleiben": 5.0,
+    "stoss_gemessen_11_je_h_realistisch": 6.9,
+    "stoss_heute_seit_00_utc_realistisch": 6.9,
+    "spitze_15_je_h_realistisch": 5.0,
+    "rate_24h": 33.0,
+    "rate_7d_schnitt": 135.3
+   },
+   "anteil_neuzugaenge_die_bleiben": 1.0,
+   "neu_in_rest": {
+    "n7": 94,
+    "n24": 55,
+    "heute": 51
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     144
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     98
+    ],
+    "kabellos-laden": [
+     176,
+     158
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     19
+    ],
+    "tastaturen": [
+     61,
+     14
+    ],
+    "computer-maeuse": [
+     37,
+     6
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     84
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     61
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     70
+    ],
+    "fernbedienungen-universal": [
+     40,
+     3
+    ],
+    "smart-home-geraete": [
+     25,
+     2
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     51
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    710
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     2189
+    ],
+    [
+     "Uhren",
+     968
+    ],
+    [
+     "Spass-Elektronik",
+     10
+    ],
+    [
+     "Schmuck",
+     6
+    ],
+    [
+     "Raucherzubehör",
+     5
+    ],
+    [
+     "Wellness & Aromatherapie",
+     2
+    ],
+    [
+     "Gaming-Zubehör",
+     1
+    ],
+    [
+     "Damenmode",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 532,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     492
+    ],
+    "powerbanks": [
+     151,
+     144
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     98
+    ],
+    "kabellos-laden": [
+     176,
+     158
+    ],
+    "auto-ladegeraete": [
+     74,
+     72
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     19
+    ],
+    "handyhalter-staender": [
+     36,
+     35
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     14
+    ],
+    "kopfhoerer-audio": [
+     209,
+     151
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     84
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     12
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     61
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     121
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     10
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     19
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     8
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     893
+    ],
+    "bluetooth-geraete": [
+     758,
+     598
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     7
+    ],
+    "wlan-geraete": [
+     172,
+     70
+    ],
+    "usb-c-anschluss": [
+     249,
+     206
+    ],
+    "hdmi-anschluss": [
+     46,
+     28
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     33
+    ],
+    "smartwatches-wearables": [
+     778,
+     778
+    ],
+    "smartwatches": [
+     533,
+     533
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     207
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     199
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     27
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     108
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     2
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     3
+    ],
+    "action-sport-wildkameras": [
+     45,
+     42
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     6
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     9
+    ],
+    "beamer-heimkino": [
+     83,
+     80
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     70
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     8
+    ],
+    "fernbedienungen-universal": [
+     40,
+     3
+    ],
+    "gaming": [
+     112,
+     1
+    ],
+    "gamepads-controller": [
+     7,
+     4
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     0
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     51
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     11
+    ],
+    "vr-brillen-headsets": [
+     15,
+     6
+    ],
+    "pc-homeoffice": [
+     90,
+     31
+    ],
+    "tastaturen": [
+     61,
+     14
+    ],
+    "computer-maeuse": [
+     37,
+     6
+    ],
+    "usb-flash-sticks": [
+     57,
+     51
+    ],
+    "ssd-festplatten": [
+     15,
+     14
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     14
+    ],
+    "laptop-tablet-staender": [
+     15,
+     7
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     2
+    ],
+    "usb-hubs-docks": [
+     28,
+     16
+    ],
+    "pc-bauteile": [
+     19,
+     11
+    ],
+    "netzwerk-router": [
+     25,
+     6
+    ],
+    "pc-komponenten": [
+     327,
+     176
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     25
+    ],
+    "buro-home-office": [
+     30,
+     17
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     0
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     5
+    ],
+    "schreibwaren-stifte": [
+     4,
+     1
+    ],
+    "bueroelektronik": [
+     24,
+     6
+    ],
+    "schreibtischlampen": [
+     2,
+     1
+    ],
+    "ueberwachungskameras": [
+     69,
+     30
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     1
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     4
+    ],
+    "schloesser-safes": [
+     12,
+     3
+    ],
+    "gps-tracker-ortung": [
+     14,
+     6
+    ],
+    "solar-energie": [
+     64,
+     44
+    ],
+    "batterien-akkus": [
+     13,
+     12
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     16
+    ],
+    "smart-home-gadgets": [
+     67,
+     25
+    ],
+    "ventilatoren": [
+     43,
+     15
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     6
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     2
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     4
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     2
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     8
+    ],
+    "wecker-radiowecker": [
+     34,
+     9
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     4
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     24
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     0
+    ],
+    "kabel-adapter": [
+     55,
+     43
+    ],
+    "elektronik-kleinteile": [
+     663,
+     582
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     75
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "F_typ_elektronik_nur": {
+   "name": "F Hub auf Typ Elektronik einengen",
+   "beschreibung": "Tag elektronik UND Typ = Elektronik",
+   "regeln": [
+    [
+     "TAG",
+     "EQUALS",
+     "elektronik"
+    ],
+    [
+     "TYPE",
+     "EQUALS",
+     "Elektronik"
+    ]
+   ],
+   "anzahl_regeln": 2,
+   "bleibt": 2190,
+   "faellt_raus": 2454,
+   "waisen_teilbaum": 649,
+   "waisen_hauptmenue": 3,
+   "waisen_beispiele": [
+    {
+     "id": "gid://shopify/Product/15451639218561",
+     "handle": "4-band-equalizer-tonabnehmer-fur-e-piano-627100",
+     "titel": "4-Band Equalizer Tonabnehmer für E-Piano",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "mengenrabatt-a",
+      "rueckhol-0907",
+      "sort-instrumenten-zubehoer",
+      "tech",
+      "trend"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639284097",
+     "handle": "truerc-x-air-mkii-antennenbrille-619200",
+     "titel": "TRUERC X-AIR MKII Antennenbrille",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "brille",
+      "brillen",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "tech",
+      "trend",
+      "varianten-nachgezogen-1025"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639349633",
+     "handle": "smartplayer-air-electronic-drum-kit-618900",
+     "titel": "Smartplayer Air Electronic Drum Kit",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "mengenrabatt-b",
+      "rueckhol-0907",
+      "sort-musikinstrumente-trommeln-kalimba",
+      "tech",
+      "titel-englisch-uebersetzen",
+      "trend"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639382401",
+     "handle": "baby-video-monitor-43-zoll-619500",
+     "titel": "Baby-Video-Monitor mit 4,3-Zoll-Display",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "kat-kinder-baby",
+      "rueckhol-0907",
+      "sort-baby",
+      "sort-baby-sicherheit-babyphone",
+      "sort-kinder-baby",
+      "stecker-eu-sku"
+     ]
+    },
+    {
+     "id": "gid://shopify/Product/15451639546241",
+     "handle": "gpd-win4-handheld-game-console-basis-expander-740672",
+     "titel": "GPD WIN4 Handheld Game Console Basis-Expander",
+     "typ": "Gadget",
+     "tags_auszug": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dropship",
+      "elektronik",
+      "gadget",
+      "rueckhol-0907",
+      "sort-konsolen",
+      "tech",
+      "trend",
+      "varianten-nachgezogen-1025"
+     ]
+    }
+   ],
+   "luft_bis_5000": 2810,
+   "reserve_unter_5000_ok": true,
+   "tage_bis_5000": {
+    "stoss_gemessen_11_je_h_alle_bleiben": 10.6,
+    "stoss_heute_seit_00_utc_alle_bleiben": 10.7,
+    "spitze_15_je_h_alle_bleiben": 7.8,
+    "stoss_gemessen_11_je_h_realistisch": 15.9,
+    "stoss_heute_seit_00_utc_realistisch": 16.0,
+    "spitze_15_je_h_realistisch": 11.6,
+    "rate_24h": 85.2,
+    "rate_7d_schnitt": 312.2
+   },
+   "anteil_neuzugaenge_die_bleiben": 0.67,
+   "neu_in_rest": {
+    "n7": 63,
+    "n24": 33,
+    "heute": 29
+   },
+   "kern_sort_kategorien": {
+    "powerbanks": [
+     151,
+     144
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     98
+    ],
+    "kabellos-laden": [
+     176,
+     158
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     19
+    ],
+    "tastaturen": [
+     61,
+     14
+    ],
+    "computer-maeuse": [
+     37,
+     6
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     84
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     61
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     70
+    ],
+    "fernbedienungen-universal": [
+     40,
+     3
+    ],
+    "smart-home-geraete": [
+     25,
+     2
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     49
+    ]
+   },
+   "kern_summe_alt_neu": [
+    1060,
+    708
+   ],
+   "typ_rest": [
+    [
+     "Elektronik",
+     2189
+    ],
+    [
+     "Wohnen & Deko",
+     1
+    ]
+   ],
+   "rest_ohne_kind": 330,
+   "kinder_retention": {
+    "handy-zubehoer": [
+     545,
+     492
+    ],
+    "powerbanks": [
+     151,
+     144
+    ],
+    "ladegeraete-netzteile": [
+     107,
+     98
+    ],
+    "kabellos-laden": [
+     176,
+     158
+    ],
+    "auto-ladegeraete": [
+     74,
+     72
+    ],
+    "ladekabel-datenkabel": [
+     25,
+     19
+    ],
+    "handyhalter-staender": [
+     36,
+     35
+    ],
+    "handyhuellen-displayschutz": [
+     2,
+     2
+    ],
+    "selfie-stative-foto": [
+     22,
+     14
+    ],
+    "kopfhoerer-audio": [
+     209,
+     151
+    ],
+    "kopfhoerer-ohrhoerer": [
+     111,
+     84
+    ],
+    "gaming-kopfhoerer-headsets": [
+     15,
+     12
+    ],
+    "bluetooth-lautsprecher-boxen": [
+     93,
+     61
+    ],
+    "mikrofone-zubehoer": [
+     132,
+     121
+    ],
+    "radios-audioplayer-diktiergeraete": [
+     20,
+     10
+    ],
+    "audio-zubehoer-adapter": [
+     26,
+     19
+    ],
+    "funkgeraete-megaphone": [
+     12,
+     8
+    ],
+    "elektronik-nach-anschluss": [
+     1203,
+     555
+    ],
+    "bluetooth-geraete": [
+     758,
+     265
+    ],
+    "bluetooth-mp3-geraete": [
+     15,
+     7
+    ],
+    "wlan-geraete": [
+     172,
+     64
+    ],
+    "usb-c-anschluss": [
+     249,
+     206
+    ],
+    "hdmi-anschluss": [
+     46,
+     28
+    ],
+    "aux-klinke-anschluss": [
+     49,
+     33
+    ],
+    "smartwatches-wearables": [
+     778,
+     183
+    ],
+    "smartwatches": [
+     533,
+     4
+    ],
+    "fitness-tracker-smartbands": [
+     207,
+     205
+    ],
+    "uhrenarmbaender-smartwatch": [
+     200,
+     0
+    ],
+    "smartwatch-zubehoer": [
+     27,
+     17
+    ],
+    "smarte-brillen-ki": [
+     8,
+     8
+    ],
+    "drohnen-kameras": [
+     212,
+     108
+    ],
+    "kameradrohnen-quadrocopter": [
+     55,
+     2
+    ],
+    "drohnen-zubehoer-fpv": [
+     19,
+     3
+    ],
+    "action-sport-wildkameras": [
+     45,
+     42
+    ],
+    "kamerataschen-foto-zubehoer": [
+     13,
+     6
+    ],
+    "fernglaeser-nachtsicht": [
+     10,
+     9
+    ],
+    "beamer-heimkino": [
+     83,
+     80
+    ],
+    "beamer-heimprojektoren": [
+     73,
+     70
+    ],
+    "streaming-hdmi-adapter": [
+     20,
+     8
+    ],
+    "fernbedienungen-universal": [
+     40,
+     3
+    ],
+    "gaming": [
+     112,
+     0
+    ],
+    "gamepads-controller": [
+     7,
+     4
+    ],
+    "spielkonsolen-retro-handhelds": [
+     1,
+     0
+    ],
+    "konsolen-zubehoer-ladestationen": [
+     161,
+     49
+    ],
+    "vr-brillen-zubehoer": [
+     22,
+     11
+    ],
+    "vr-brillen-headsets": [
+     15,
+     6
+    ],
+    "pc-homeoffice": [
+     90,
+     31
+    ],
+    "tastaturen": [
+     61,
+     14
+    ],
+    "computer-maeuse": [
+     37,
+     6
+    ],
+    "usb-flash-sticks": [
+     57,
+     50
+    ],
+    "ssd-festplatten": [
+     15,
+     14
+    ],
+    "speicherkarten-kartenleser": [
+     19,
+     14
+    ],
+    "laptop-tablet-staender": [
+     15,
+     7
+    ],
+    "laptop-taschen-huellen": [
+     3,
+     2
+    ],
+    "usb-hubs-docks": [
+     28,
+     16
+    ],
+    "pc-bauteile": [
+     19,
+     11
+    ],
+    "netzwerk-router": [
+     25,
+     6
+    ],
+    "pc-komponenten": [
+     327,
+     175
+    ],
+    "festplattengehaeuse-docks": [
+     35,
+     25
+    ],
+    "buro-home-office": [
+     30,
+     17
+    ],
+    "drucker-scanner-bueromaschinen": [
+     6,
+     0
+    ],
+    "webcams-uebersetzer-rechner": [
+     16,
+     5
+    ],
+    "schreibwaren-stifte": [
+     4,
+     1
+    ],
+    "bueroelektronik": [
+     24,
+     6
+    ],
+    "schreibtischlampen": [
+     2,
+     1
+    ],
+    "ueberwachungskameras": [
+     69,
+     30
+    ],
+    "tuerklingeln-tuerspione": [
+     15,
+     1
+    ],
+    "alarm-sensoren-melder": [
+     30,
+     4
+    ],
+    "schloesser-safes": [
+     12,
+     3
+    ],
+    "gps-tracker-ortung": [
+     14,
+     6
+    ],
+    "solar-energie": [
+     64,
+     42
+    ],
+    "batterien-akkus": [
+     13,
+     12
+    ],
+    "akku-ladegeraete": [
+     18,
+     18
+    ],
+    "solar-panels-ladegeraete": [
+     17,
+     16
+    ],
+    "smart-home-gadgets": [
+     67,
+     25
+    ],
+    "ventilatoren": [
+     43,
+     14
+    ],
+    "luftreiniger-klimageraete": [
+     35,
+     5
+    ],
+    "luftbefeuchter-raumbefeuchter": [
+     25,
+     2
+    ],
+    "sub-aroma-diffuser": [
+     50,
+     2
+    ],
+    "staubsauger-zubehoer": [
+     35,
+     2
+    ],
+    "schaedlingsabwehr-insektenschutz": [
+     33,
+     7
+    ],
+    "wecker-radiowecker": [
+     34,
+     9
+    ],
+    "wanduhren-tischuhren": [
+     24,
+     4
+    ],
+    "nachtlichter-ambiente": [
+     40,
+     24
+    ],
+    "3d-drucker-zubehoer": [
+     1,
+     0
+    ],
+    "kabel-adapter": [
+     55,
+     43
+    ],
+    "elektronik-kleinteile": [
+     663,
+     582
+    ],
+    "ersatzteile-zubehoer": [
+     80,
+     26
+    ]
+   },
+   "waisen_vorarbeit_einzel_tag": [
+    {
+     "id": "gid://shopify/Product/15523186475393",
+     "handle": "smarter-rolladenmotor-mit-zigbee-091712",
+     "titel": "Smarter Rolladenmotor mit Zigbee",
+     "typ": "Wohnen & Deko",
+     "tags": [
+      "bild-ok",
+      "bildmass-ok-0906",
+      "cj-real",
+      "dekoration",
+      "dropship",
+      "haushalt",
+      "sort-smart-home-geraete",
+      "sort-werkzeug-beschlaege",
+      "varianten-nachgezogen-1025",
+      "wohnen"
+     ]
+    }
+   ]
+  },
+  "G_regel_elektronik_entfernen": {
+   "name": "G Regel «elektronik» entfernen (Hub = nur die 12 sort-Regeln, ODER)",
+   "bleibt": 1060,
+   "faellt_raus": 3584,
+   "waisen_teilbaum": 973,
+   "waisen_hauptmenue": 83,
+   "neuzugaenge_7_tage_im_rest": 0,
+   "hinweis": "neue Importe tragen nur `elektronik` → kein Neuzugang mehr im Hub, aber auch in keinem Kind (55 von 94 Neuen ohne Kind)"
+  },
+  "H_nur_sort_regeln_entfernen": {
+   "name": "H alle 12 sort-Regeln entfernen (Hub = nur Tag elektronik)",
+   "bleibt": 4443,
+   "faellt_raus": 201,
+   "waisen_teilbaum": 1,
+   "waisen_hauptmenue": 0
+  }
+ }
+}
