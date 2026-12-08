@@ -15,6 +15,7 @@ trig_018XxsnTzhjJzdYmmZaRba4S	einmal	2026-12-08T08:47:00Z	Pinterest Predicts 202
 trig_016XndxvJ5s9NXzPhRYd6iRF	einmal	2026-12-08T09:00:00Z	Fortura-Antwort im Zoho-Postfach prüfen (443 oder SFTP; Annahmeschluss 24.12.)	luxestyle-erinnerungen-sicherung-t9
 trig_019dNAxmvohE1BgEaEwpPZ3Z	einmal	2026-12-08T09:07:00Z	Merchant-Overlay nachmessen 08.12.	luxestyle-erinnerungen-sicherung-t2
 trig_01DHVL54gtKesXBx2xsZaoM3	einmal	2026-12-08T09:20:00Z	Index-Runde 7 nachmessen 08.12.	luxestyle-erinnerungen-sicherung-t2
+trig_012rzr2QkUsWjWTQFvcuNGRr	einmal	2026-12-09T09:05:00Z	Hub Elektronik nachmessen (+1 Tag)	luxestyle-erinnerungen-sicherung-t11
 trig_01Y7my7jdSo4Rs8gDhx2jvKr	einmal	2026-12-09T09:07:00Z	Nachmessung Shop-Autopilot (Kanal Shop, Rabatte, ROAS)	luxestyle-erinnerungen-sicherung-t2
 trig_01SyvHTAkTYUUMdC3HtaCrrf	einmal	2026-12-09T09:10:00Z	Kipptag 09.12.: Google-Ads-Konto zurücklesen + Pyjama…	luxestyle-erinnerungen-sicherung-t2
 trig_01EKsRtzsNVGcuZBYUdTjtBu	einmal	2026-12-09T09:20:00Z	Freunde-Aktion: erste Woche messen	luxestyle-erinnerungen-sicherung-t2
@@ -59,3 +60,5 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 08.12.2026 00:46 UTC: neue Wiedervorlage trig_01JYX7GK… (15.12.2026 09:15 Zürich, Antwort der Ausgleichskasse/UID prüfen; Prompt in der privaten Notiz luxestyle-erinnerungen-sicherung-t11).
 
 # Nachtrag 08.12.2026 05:55 UTC: zwei neue Einmal-Erinnerungen (Prompts in der privaten Notiz luxestyle-erinnerungen-sicherung-t11, Nachtrag 05:55).
+
+# Nachtrag 08.12.2026 06:40 UTC: neue Einmal-Erinnerung trig_012rzr2Q… (09.12. 09:05 UTC, Hub Elektronik nachmessen; Prompt in der privaten Notiz luxestyle-erinnerungen-sicherung-t11, Nachtrag 06:40).

@@ -931,6 +931,44 @@ def selbsttest():
             f.append("R3 userErrors müssen als Fehler zählen")
         if m.vorarbeit_fehlt(lambda q, v=None: {"node": None}, m.HUB) is not None:
             f.append("R4 Produkt nicht lesbar → None (fail-closed)")
+        # T Rückweg (08.12.2026, Prüfer B1: der Mutant «Rückweg ohne SCHARF schreibt» blieb unerkannt): ohne SCHARF NIE ein Schreibaufruf; mit SCHARF genau einer, nur für den genannten Handle
+        import contextlib
+        import io
+        alt_gql = sys.modules.get("kaufwille_zeile")
+        fake_mod = types.ModuleType("kaufwille_zeile")
+        fake_mod.gql = lambda *a, **k: {}
+        sys.modules["kaufwille_zeile"] = fake_mod
+        sv = (m.SICHERUNG, m.SCHARF, m.lesen, m.schreiben)
+        schreibaufrufe = []
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                m.SICHERUNG = os.path.join(td, "alt.json")
+                json.dump({m.HUB + "@2026-12-08T05:48": OD0, "fur-ihn@2026-12-01T10:00": OD0}, open(m.SICHERUNG, "w", encoding="utf-8"))
+                m.lesen = lambda g, h: ("gid://shopify/Collection/1", h, {"appliedDisjunctively": False, "rules": []}, 3000)
+                m.schreiben = lambda g, cid, satz: (schreibaufrufe.append((cid, satz)) or ([], satz))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    m.SCHARF = False
+                    rc_t = m.zurueck([m.HUB])
+                    rc_ohne = m.zurueck([])
+                    rc_alle_t = m.zurueck(None, True)
+                    n_trocken = len(schreibaufrufe)
+                    m.SCHARF = True
+                    rc_s = m.zurueck([m.HUB])
+        finally:
+            m.SICHERUNG, m.SCHARF, m.lesen, m.schreiben = sv
+            if alt_gql is not None:
+                sys.modules["kaufwille_zeile"] = alt_gql
+            else:
+                sys.modules.pop("kaufwille_zeile", None)
+        if n_trocken != 0 or rc_t != 0 or rc_alle_t != 0:
+            f.append(f"T1 Rückweg ohne SCHARF darf NICHTS schreiben (Aufrufe {n_trocken}, Exit {rc_t}/{rc_alle_t})")
+        if rc_ohne != 2:
+            f.append(f"T2 Rückweg ohne Handle und ohne --alle bricht mit Exit 2 ab (ist {rc_ohne})")
+        if len(schreibaufrufe) != 1 or schreibaufrufe[0][0] != "gid://shopify/Collection/1" or not m.gleich(schreibaufrufe[0][1], OD0) or rc_s != 0:
+            f.append(f"T3 Rückweg mit SCHARF: genau ein Schreibaufruf für den genannten Handle mit dem gesicherten Satz (Aufrufe {len(schreibaufrufe)}, Exit {rc_s})")
+        # T4 Konstanten: Shopifys Filtergrenze ist eine Tatsache, die Stabilitätsforderung der Warteschleife und die Reserve Schutzwerte
+        if m.GRENZE != 5000 or m.STABIL < 2 or m.RESERVE_MIN < 500:
+            f.append(f"T4 Konstanten: GRENZE {m.GRENZE} (Shopifys Filtergrenze 5000), STABIL {m.STABIL} (≥ 2 gleiche Messungen), RESERVE_MIN {m.RESERVE_MIN} (≥ 500)")
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("UND-Satz wird gekürzt", 'if not neu.get("appliedDisjunctively"):', "if False:"),
@@ -964,7 +1002,12 @@ def selbsttest():
            ("Rückweg nimmt die älteste", '        if h not in juengste or t > juengste[h][0]:', '        if h not in juengste or t < juengste[h][0]:'),
            ("Spiegel unvollständig", '    ("TAG", "NOT_EQUALS", "sort-smartebrillen"): ("smarte-brillen-ki", ("TAG", "EQUALS", "sort-smartebrillen")),\n', ''),
            ("Vorarbeit-Fehler zählen nicht", '        if r["userErrors"] or not p or tag.lower() not in [t.lower() for t in p["tags"]]:\n            fehler += 1', '        if False:\n            fehler += 1'),
-           ("Vorarbeit nicht lesbar = nichts fehlt", '        if not p:\n            return None\n        if tag.lower()', '        if not p:\n            continue\n        if tag.lower()')]
+           ("Vorarbeit nicht lesbar = nichts fehlt", '        if not p:\n            return None\n        if tag.lower()', '        if not p:\n            continue\n        if tag.lower()'),
+           # 08.12.2026 Prüfer B1 (vier Mutanten blieben unerkannt)
+           ("Rückweg ohne SCHARF schreibt", '        if not SCHARF:\n            print(f"[TROCKEN] {h}: würde Stand', '        if False:\n            print(f"[TROCKEN] {h}: würde Stand'),
+           ("Rückweg schreibt für jeden Handle", '    juengste = waehle_sicherungen(alt, None if alle else set(handles), set(PLAN) | set(KIND_ERWEITERN))', '    juengste = waehle_sicherungen(alt, None, set(PLAN) | set(KIND_ERWEITERN))'),
+           ("Grenze 6000", "GRENZE = 5000\nRESERVE_MIN", "GRENZE = 6000\nRESERVE_MIN"),
+           ("Stabilität 1", "STABIL = 3\nGRENZE", "STABIL = 1\nGRENZE")]
     erkannt = 0
     for name, alt, ers in mut:
         if quelle.count(alt) < 1:   # ersetzt wird die ERSTE Fundstelle = der echte Code (die Mutantenliste steht weiter unten)
@@ -984,7 +1027,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 18 Fallgruppen, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 19 Fallgruppen, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
