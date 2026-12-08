@@ -1,0 +1,39 @@
+{
+ "gelesen_utc": "2026-12-08T06:10:08Z",
+ "storefront_mitglieder": 3424,
+ "storefront_verschiedene_ids": 3424,
+ "storefront_nicht_verfuegbar_availableForSale_false": 0,
+ "storefront_mit_tag_elektronik": 3424,
+ "storefront_mit_smartwatch_im_titel": 0,
+ "storefront_mit_sort_smartwatches_tag": 0,
+ "dauer_s": 4.2,
+ "admin_aktiv": {
+  "count": 3424,
+  "precision": "EXACT"
+ },
+ "admin_aktiv_veroeffentlicht": {
+  "count": 3424,
+  "precision": "EXACT"
+ },
+ "admin_alle_status": {
+  "count": 5106,
+  "precision": "EXACT"
+ },
+ "admin_entwurf": {
+  "count": 1682,
+  "precision": "EXACT"
+ },
+ "admin_archiviert": {
+  "count": 0,
+  "precision": "EXACT"
+ },
+ "collection_productsCount": {
+  "productsCount": {
+   "count": 5107,
+   "precision": "EXACT"
+  },
+  "updatedAt": "2026-12-08T05:48:56Z"
+ },
+ "grenze_5000": 5000,
+ "unter_4000": true
+}

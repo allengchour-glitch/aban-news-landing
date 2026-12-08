@@ -1,0 +1,21 @@
+{
+ "gelesen_utc": "2026-12-08T06:26:18Z",
+ "dauer_s": 36.7,
+ "kinder_gelesen": 93,
+ "kinder_nicht_lesbar": [],
+ "summe_mitgliedschaften": 13316,
+ "union_sichtbar": 6198,
+ "alt_hub_aktiv": 4644,
+ "hub_jetzt_storefront": 3423,
+ "faellt_raus": 1221,
+ "waisen_storefront": 1,
+ "waisen_beispiele": [
+  [
+   "drohne-mit-fpv-bildubertragung-und-fernsteueru-619000",
+   "Drohne mit FPV-Bildübertragung und Fernsteuerung"
+  ]
+ ],
+ "im_hub_aber_nicht_im_export_alt": 0,
+ "waisen_storefront_bereinigt": 0,
+ "bereinigung": "Das eine Produkt (drohne-mit-fpv-bildubertragung-und-fernsteueru-619000) wurde um 2026-12-08T06:14:15Z von einem anderen Prozess auf DRAFT gesetzt (nach meinem Export 06:13:15, vor der Storefront-Messung 06:26) — kein Schnitt-Effekt, nicht mehr sichtbar."
+}

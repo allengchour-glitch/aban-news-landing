@@ -403,3 +403,6 @@
 2026-12-08	gid://shopify/Product/16769272480135	natel	Magnetische Handyhalterung fürs Auto · klappbar
 2026-12-08	gid://shopify/Product/16769126728071	finken	Plüsch-Pantoffel mit Schmetterling
 2026-12-08	gid://shopify/Product/16769150845319	finken	Hausschuhe mit Hundemotiv, warm gefüttert
+2026-12-08	gid://shopify/Product/16769400471943	natel	Handheld-Stabilisator für Smartphones
+2026-12-08	gid://shopify/Product/16769657635207	natel	Fahrrad-Lenkertasche mit Handyfach · 6,2″
+2026-12-08	gid://shopify/Product/16769536622983	finken	Baumwoll-Hausschuhe mit Hasenohren

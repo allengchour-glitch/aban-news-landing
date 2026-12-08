@@ -18059,3 +18059,10 @@ kapuzen-strickpullover-mit-kordelzug-637200	2607300757501637900	16	10.85	ok	land
 magnetischer-handy-stander-619200	2607290945401610000	7	7.82	ok	landeseite
 outdoor-faltstuhl-fur-camping-angeln-634800	2607290916571635900	16	11.96	ok	landeseite
 led-armbanduhr-633100	2604030953121633400	7	6.64	ok	landeseite
+sportuhr-mit-doppeldisplay-602100	2501040659411602400	7	5.77	ok	landeseite
+silikon-armband-fur-samsung-galaxy-watch-7-47m-600500	2501030719581600800	16	5.81	ok	landeseite
+sportarmband-617400	2501020120531617600	16	5.12	ok	landeseite
+magnetisches-silikonarmband-fur-samsung-watch-628400	2412270916071628800	7	5.38	ok	landeseite
+herrenuhr-wasserdicht-leuchtzeiger-stahlarmban-605500	2412171201381605700	7	7.79	ok	landeseite
+outdoor-sportuhr-mit-vielen-funktionen-614200	2412110532251615000	7	5.88	ok	landeseite
+explorer-armband-fur-7-generation-ultra-watch-621600	2412080805531621800	16	5.74	ok	landeseite

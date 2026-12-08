@@ -1,0 +1,146 @@
+{
+ "gelesen_utc": "2026-12-08T06:27:05Z",
+ "mutanten": [
+  {
+   "name": "Grundprobe unverändert automation/filtergrenze_reparieren.py",
+   "exit": 0,
+   "erkannt": null,
+   "letzte_zeile": "SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt"
+  },
+  {
+   "name": "Grundprobe unverändert automation/filtergrenze_wache.py",
+   "exit": 0,
+   "erkannt": null,
+   "letzte_zeile": "SELBSTTEST OK: 14 Fallgruppen, 18/18 Mutanten erkannt"
+  },
+  {
+   "name": "Grundprobe unverändert tools/elektronik_filter_wache.py",
+   "exit": 0,
+   "erkannt": null,
+   "letzte_zeile": "SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 0 Fehler"
+  },
+  {
+   "name": "A1 NICHT-Bedingung sort-smartebrillen aus HUB_REGELN gestrichen",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  Mutant «Spiegel unvollständig» NICHT erkannt"
+  },
+  {
+   "name": "A2 Erwartete Spanne aufgeweicht",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  P4 PLAN[Hub] = UND-Satz, ERWARTET_SPANNE unterhalb von GRENZE − RESERVE_MIN"
+  },
+  {
+   "name": "A3 Grenze 5000 -> 9000",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 0,
+   "erkannt": false,
+   "letzte_zeile": "SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt"
+  },
+  {
+   "name": "A5 Stabilität 3 -> 1",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 0,
+   "erkannt": false,
+   "letzte_zeile": "SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt"
+  },
+  {
+   "name": "A6 Rückweg schreibt auch ohne SCHARF",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 0,
+   "erkannt": false,
+   "letzte_zeile": "SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt"
+  },
+  {
+   "name": "A7 Vorarbeit-Tag gilt immer als gesetzt",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  Mutant «Vorarbeit nicht lesbar = nichts fehlt»: Stelle fehlt"
+  },
+  {
+   "name": "A8 hub_waisen meldet immer 0",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  Q5 bereits geholte Produkte ohne gql auswerten (mit/ohne Vorarbeit): erwartet (2, 3, 1), ist (0, [], 3) / (0, [], 3)"
+  },
+  {
+   "name": "A9 Regel nur bei ODER-Hub als 'schon wie geplant'",
+   "datei": "automation/filtergrenze_reparieren.py",
+   "exit": 0,
+   "erkannt": false,
+   "letzte_zeile": "SELBSTTEST OK: 18 Fallgruppen, 30/30 Mutanten erkannt"
+  },
+  {
+   "name": "B1 Hub-⚠️-Schwelle 4300 -> 4800",
+   "datei": "automation/filtergrenze_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  M5 Hub ≥ 4'300 geht dem Regel-Drift vor (die Reserve ist das Dringendere)"
+  },
+  {
+   "name": "B2 Veraltete Messung erst nach 360 h",
+   "datei": "automation/filtergrenze_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  D veraltete Messung muss gemeldet werden"
+  },
+  {
+   "name": "B3 Regel-Abweichung des Hubs wird nicht gemeldet",
+   "datei": "automation/filtergrenze_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  N6 Live-Regel ≠ PLAN muss gemeldet werden"
+  },
+  {
+   "name": "B4 Regel-Drift wird in bewerte() ignoriert",
+   "datei": "automation/filtergrenze_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "  Mutant «Regel-Drift wird ignoriert»: Stelle fehlt"
+  },
+  {
+   "name": "C1 Hub-⚠️ 4300 -> 4800",
+   "datei": "tools/elektronik_filter_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 1 Fehler"
+  },
+  {
+   "name": "C2 Hub-ℹ️ 4000 -> 4500",
+   "datei": "tools/elektronik_filter_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 2 Fehler"
+  },
+  {
+   "name": "C3 Werte-Deckel 100 -> 120",
+   "datei": "tools/elektronik_filter_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 6 Fehler"
+  },
+  {
+   "name": "C4 Filter ganz weg wird nicht gemeldet",
+   "datei": "tools/elektronik_filter_wache.py",
+   "exit": 1,
+   "erkannt": true,
+   "letzte_zeile": "SELBSTTEST elektronik_filter_wache: 28 Prüfungen, 1 Fehler"
+  }
+ ],
+ "zusammenfassung": {
+  "mutanten": 16,
+  "erkannt": 12,
+  "nicht_erkannt": [
+   "A3 Grenze 5000 -> 9000",
+   "A5 Stabilität 3 -> 1",
+   "A6 Rückweg schreibt auch ohne SCHARF",
+   "A9 Regel nur bei ODER-Hub als 'schon wie geplant'"
+  ],
+  "stelle_fehlt": []
+ }
+}
