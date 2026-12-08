@@ -18669,3 +18669,18 @@ french-retro-farbverlauf-nagelsticker-625500	2406070836171625700	0	-	KEINE CH-Op
 atmungsaktive-open-toe-sandalen-fur-damen-632700	2607280740171633800	16	15.22	ok	landeseite
 herren-kork-sandalen-mit-kreuzriemen-609800	2606250628291600400	16	11.96	ok	landeseite
 rosafarbene-diamant-kunstnagel-340288	1795027617331032064	0	-	KEINE CH-Option → DRAFT	landeseite
+atmungsaktive-mesh-schuhe-mit-absatzerhohung-609200	2607280626061600200	16	11.80	ok	landeseite
+wiederverwendbare-nagelsticker-mit-sternen-und-721088	1794288438565412864	3	5.33	ok	landeseite
+magnetische-flussigkeit-musik-rhythmus-licht-622600	2503050352001622800	6	19.92	ok	landeseite
+sportliche-leder-freizeitschuhe-fur-damen-636600	2607280222111637300	16	12.63	ok	landeseite
+k6-funk-ansteckmikrofon-2-sender-606500	2502250730361606700	7	7.11	ok	landeseite
+lassige-leder-flip-flops-fur-herren-635800	2606041008431636400	16	13.43	ok	landeseite
+pumps-mit-plateau-und-rundspitze-618000	2607280217101618600	16	12.07	ok	landeseite
+floating-lyrics-bluetooth-speaker-retro-602900	2502200248391603100	7	13.55	ok	landeseite
+usb-kondensator-gaming-mikrofon-604400	2501310659251604600	7	13.37	ok	landeseite
+kabelloses-ansteckmikrofon-mit-rauschunterdruc-619500	2501170752221619700	7	6.86	ok	landeseite
+kabelloses-kopfbugelmikrofon-610100	2411190716571610300	7	10.27	ok	landeseite
+herren-sneaker-aus-lederimitat-606700	2605110550491607400	16	9.47	ok	landeseite
+stylische-slip-on-lederschuhe-fur-herren-629300	2605110223461629900	16	18.66	ok	landeseite
+freizeitschuhe-herren-leder-steinmuster-638100	2605080121201638600	16	16.89	ok	landeseite
+herren-freizeit-lederschuhe-609100	2605010555041609700	16	14.09	ok	landeseite
