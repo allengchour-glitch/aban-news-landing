@@ -38,3 +38,4 @@
 2026-12-02T21:32:53.843Z	metricool:451663534	gusseisen-teekessel-diamond-1000ml-622400
 2026-12-04T21:44:51.133Z	metricool:454770508	leckmatte-fur-hunde-katzen-596480
 2026-12-06T16:07:00.653Z	metricool:456541230	gestreifter-retro-pullover-mit-rundhals-629700
+2026-12-08T00:19:21.204Z	metricool:458645815	luvo-schleckmatte-fur-hunde-94ebc1
