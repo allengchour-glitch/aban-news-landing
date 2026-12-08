@@ -6384,3 +6384,4 @@ gt2-smartwatch-mit-nfc-bluetooth-anrufen-553600	gesetzt-5
 kinder-smartwatch-mit-gps-und-videotelefonie-616576	gesetzt-4
 vielseitige-smartwatch-mit-touch-display-799488	gesetzt-3
 smartwatch-mit-grossem-display-gesundheits-tra-158080	gesetzt-3
+smartwatch-mit-hd-farbdisplay-837120	gesetzt-3

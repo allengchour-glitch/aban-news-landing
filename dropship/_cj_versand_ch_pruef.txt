@@ -17605,3 +17605,12 @@ gestrickter-pullover-636000	2607281344261636600	16	7.25	ok	landeseite
 hoher-taillen-rock-622700	2607290209461623400	16	8.54	ok	landeseite
 zirkon-kreuzkette-609800	2607281008481601400	16	5.23	ok	landeseite
 buntstifte-decke-635000	2607070648211635600	16	19.66	ok	landeseite
+herren-casual-jacket-638500	2607281424581639200	16	10.24	ok	landeseite
+babyschnulltuch-617800	2606290713411612500	16	10.24	ok	landeseite
+winddichte-outdoor-sportjacke-fur-herren-605100	2607290017181605800	16	11.64	ok	landeseite
+intelligenter-seifenspender-610900	2607290212281611600	7	10.54	ok	landeseite
+herren-jacke-mit-patchwork-textur-634500	2607290009441637300	16	13.03	ok	landeseite
+doppelkopf-acrylmarker-fur-kinder-620900	2607290014451621500	16	14.63	ok	landeseite
+corduroy-jacke-fur-herren-600600	2607282345471601300	16	12.36	ok	landeseite
+taktische-arbeitsjacke-mit-langen-armeln-631700	2607281319101632300	16	11.16	ok	landeseite
+corduroy-hoodie-mit-stehkragen-und-aufgesetzte-606100	2607281626071606800	16	10.85	ok	landeseite
