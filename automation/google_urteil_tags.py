@@ -11,7 +11,7 @@ und nimmt NICHTS selbst aus dem Kanal. Die Ware bleibt im Onlineshop kaufbar (Ha
 WAS «ziel_leer» BELEGT — und was NICHT (gelesen, nicht geraten; Datei:Zeile, Stand 08.12.2026):
   BELEGT    google_feedback_wache.py:52       ZIEL_LEER = « in []»: die Meldung der App trägt eine LEERE Zielliste («… in [] [CH]»)
   BELEGT    google_feedback_wache.py:528-530  je Meldung einer Blocker-Klasse klassen[k] += 1, trägt sie « in []», auch ziel_leer[k] += 1 (MELDUNGEN, nicht Produkte)
-  BELEGT    google_feedback_wache.py:531-533  handles[k] bekommt je Meldung ein Handle, höchstens HANDLES_MAX (:40, 300): kürzer als klassen[k] = abgeschnitten
+  BELEGT    google_feedback_wache.py:531-533  handles[k] bekommt je Meldung EIN Handle, höchstens HANDLES_MAX (:40, 300): kürzer als klassen[k] = abgeschnitten, LÄNGER = unmöglich (widersprüchlich)
   BELEGT    google_feedback_wache.py:545-548  vollstaendig = (seiten < SEITEN_MAX); «stand» = UTC-Zeit im Format %Y-%m-%dT%H:%MZ (:547)
   BELEGT    google_feedback_wache.py:143-157  einordnen() trennt Shopping-Ads-only, Ausland, «Personalized advertising», Demand Gen und «… under review» VOR klassen ab
   UNBELEGT  google_feedback_wache.py:49-51    «Bedeutung unbelegt → nur zählen, nicht umdeuten»; Journal 08.10. (GEDAECHTNIS-JOURNAL.md:3569-3573): «Was [] bei Google
@@ -34,8 +34,8 @@ ordnet jedes Urteil ein — mit DERSELBEN Auslegung wie die Wache (google_feedba
   nicht prüfbar    Produkt NICHT im Kanal: product.feedback ist dann leer (GEMESSEN 08.12.: zwei Träger)  → wird getaggt (Urteil nur aus dem Stand), in Trockenlauf und Schlusszeile getrennt gezählt
 GEDÄCHTNIS (Prüferbefund 08.12.2026): Googles Urteile leben nur im jüngsten Stand; verlässt ein Produkt den Kanal, verschwindet sein Urteil beim nächsten Scan — und mit ihm der Grund, es zu sperren.
 Darum merkt sich das Werkzeug jedes Urteil, das es in einem Stand sieht (dropship/_google_urteile_gesehen.tsv, nur anhängen, nur mit SCHARF), bis es erledigt ist (getaggt, schon getaggt, Meldung weg,
-Produkt fehlt, oder per --zurueck zurückgenommen); offene Vormerkungen bis 14 Tage alt werden zum aktuellen Stand dazugenommen. Ohne Gedächtnis bliebe ein Urteil nur dann erhalten, wenn ein
-Lauf es zufällig vor dem nächsten Wache-Scan sah.
+Produkt fehlt, oder per --zurueck zurückgenommen); offene Vormerkungen bis 14 Tage alt werden zum aktuellen Stand dazugenommen. Die Vormerkung entsteht VOR dem ersten Shopify-Zugriff
+(Write-ahead: auch ein Lauf, der Shopify nicht lesen kann, hinterlässt die Urteile). Ohne Gedächtnis bliebe ein Urteil nur dann erhalten, wenn ein Lauf es zufällig vor dem nächsten Wache-Scan sah.
 
 AUFRUF
   python3 automation/google_urteil_tags.py               Trockenlauf (Vorgabe): liest Stand + Gedächtnis + Shop, schreibt NICHTS (auch kein Ledger, kein Gedächtnis)
@@ -293,7 +293,6 @@ def waehle(stand, jetzt, offen=()):
             "benannte_ziele": benannte, "stand": stand_text, "alter_h": alter.total_seconds() / 3600}
 
 
-LAGEN = ("bestaetigt", "nicht_pruefbar", "weg")
 LAGE_TEXT = {
     "bestaetigt": "live bestätigt",
     "nicht_pruefbar": "nicht prüfbar (Produkt nicht im Kanal, Urteil nur aus dem Stand)",
@@ -1966,6 +1965,7 @@ def gruppe_live(m, c):
                            ("Meldungstext keine Zeichenkette", {"details": [{"app": {"title": "Google & YouTube"}, "messages": [{"message": 5}]}]}),
                            ("app falscher Typ", {"details": [{"app": "x", "messages": []}]})):
         c.wirft(f"P7 unerwartete Feedback-Form ({name}) → ShopFehler (nie still «keine Meldung»)", lambda: m._meldungen(schlecht), m.ShopFehler, ("unerwartete",))
+    c.gleich("P8 die Lage-Texte gibt es genau für die drei Lagen, die urteil_lage() liefert (und ablauf() zählt)", sorted(m.LAGE_TEXT), ["bestaetigt", "nicht_pruefbar", "weg"])
     c.wahr("P7 nur die Lese-Abfrage nach dem Handle fragt feedback ab (das Rücklesen nach dem Schreiben nicht)", "feedback" in m.Q_LESEN_HANDLE and "feedback" not in m.Q_LESEN_ID)
     c.gleich("P7 _produkt(mit_urteil=False) trägt kein «meldungen»-Feld (das Rücklesen braucht keines)", "meldungen" in m._produkt({"id": "1", "handle": "x", "status": "ACTIVE", "tags": [], "publishedOnPublication": True}), False)
     c.wirft("P7 _produkt(mit_urteil=True) ohne feedback-Schlüssel → ShopFehler", lambda: m._produkt({"id": "1", "handle": "x", "status": "ACTIVE", "tags": [], "publishedOnPublication": True}, mit_urteil=True),
@@ -2034,6 +2034,8 @@ def gruppe_gedaechtnis(m, c):
     c.gleich("M3 zuerst die vier des Stands, dann das Gedächtnis; dasselbe Urteil (Handle UND Klasse) nie doppelt, dasselbe Handle mit anderer Klasse ist ein eigenes Urteil",
              [(u[0], u[1]) for u in plan["urteile"]], [(h, RAC) for h in ECHTE_HANDLES[:3]] + [(ECHTE_HANDLES[3], AOC), ("m-1", RAC), (ECHTE_HANDLES[0], AOC)])
     c.gleich("M3 stand_urteile = nur die vier des Stands; gedaechtnis_urteile = nur die zwei zusätzlichen", (len(plan["stand_urteile"]), plan["gedaechtnis_urteile"]), (4, [("m-1", RAC), (ECHTE_HANDLES[0], AOC)]))
+    plan = m.waehle(leer, jetzt, [eintrag("m-1", RAC, S1), eintrag("m-1", RAC, S2), eintrag("m-1", AOC, S1)])
+    c.gleich("M3 dasselbe Urteil aus ZWEI früheren Ständen kommt nur einmal; dasselbe Handle mit anderer Klasse ist ein eigenes Urteil", [(u[0], u[1]) for u in plan["urteile"]], [("m-1", RAC), ("m-1", AOC)])
     ohne = m.waehle(echter_stand(), jetzt)
     c.gleich("M3 ohne Vormerkungen (Vorgabe) wie bisher: vier Urteile, nichts aus dem Gedächtnis", (len(ohne["urteile"]), ohne["gedaechtnis_urteile"], ohne["verworfen"]), (4, [], []))
     tage = datetime.timedelta
@@ -2185,9 +2187,13 @@ def gruppe_aufrufe(m, c):
         c.gleich("N5b Rückweg ohne SCHARF (drei Zweige): Exit 0, keine Schreibabfrage, Ledger und Gedächtnis unverändert", (rc, shop.schreib, (open(ledger_pfad, "rb").read(), open(gedaechtnis_pfad, "rb").read())), (0, [], vorher))
         c.gleich("N5b Rückweg ohne SCHARF: die Schlusszeile zählt 1 würde entfernen · 1 schon weg · 1 Produkt fehlt", z[-1],
                  "GOOGLE-URTEILE-ZURUECK: 3 eigene Tags laut Ledger · 1 würde entfernen · 1 schon weg · 1 Produkt fehlt · 0 Fehler")
+        ged_n5 = m.Gedaechtnis(gedaechtnis_pfad).lesen()
+        ged_n5.vormerken([(ECHTE_HANDLES[0], "Restricted adult content")], "2026-12-06T13:47Z")      # eine OFFENE Vormerkung für das Tag, das der Rückweg gleich entfernt
+        c.gleich("N5c vor dem scharfen Rückweg ist eine Vormerkung offen", len(m.Gedaechtnis(gedaechtnis_pfad).lesen().offen()), 1)
         rc, z = lauf(["--zurueck"], True, shop)
         c.gleich("N5b Rückweg scharf (drei Zweige): Exit 0, genau EIN tagsRemove, drei neue Ledger-Zeilen (zurueck, zurueck, fehlt)",
                  (rc, [s[0] for s in shop.schreib], [x.split("\t")[5] for x in open(ledger_pfad, encoding="utf-8").read().splitlines()[3:]]), (0, ["tagsRemove"], ["zurueck", "zurueck", "fehlt"]))
+        c.gleich("N5c der scharfe Rückweg schliesst die offene Vormerkung (das Gedächtnis holt das zurückgenommene Tag nicht zurück)", len(m.Gedaechtnis(gedaechtnis_pfad).lesen().offen()), 0)
         # Verweigerungen: Exit 3, letzte Zeile = Grund, NICHTS geschrieben
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], True, shop, stand_datei=os.path.join(td, "fehlt.json"))
@@ -2214,17 +2220,28 @@ def gruppe_aufrufe(m, c):
         ged = m.Gedaechtnis(gedaechtnis_pfad).lesen()
         c.gleich("N10 Rücklesen negativ: die vier Vormerkungen bleiben OFFEN (nichts erledigt), der nächste Lauf versucht es wieder", ([z2["zustand"] for z2 in ged.zeilen], len(ged.offen())), (["gesehen"] * 4, 4))
         # kein Token: das ECHTE neuer_shop() verweigert (Exit 3), bevor irgendetwas gelesen oder geschrieben wird
-        alt_env = os.environ.pop("SHOPIFY_ADMIN_TOKEN", None)
-        try:
-            puffer = io.StringIO()
-            with patcht(m, STAND_PFAD=stand_pfad, LEDGER_PFAD=ledger_pfad, GEDAECHTNIS_PFAD=gedaechtnis_pfad, TOKEN_DATEI=os.path.join(td, "kein-token.txt"),
-                        jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
-                rc = m.main([])
-        finally:
-            if alt_env is not None:
-                os.environ["SHOPIFY_ADMIN_TOKEN"] = alt_env
-        zeilen = puffer.getvalue().rstrip("\n").splitlines()
-        c.gleich("N13 kein Token: Exit 3, genau eine Zeile (der Grund), kein Shopify-Zugriff", (rc, len(zeilen), zeilen[-1].startswith("⛔ GOOGLE-URTEILE VERWEIGERT: kein Shop-Token")), (3, 1, True))
+        for scharf_, name in ((False, "Trockenlauf"), (True, "scharf")):
+            alt_env = os.environ.pop("SHOPIFY_ADMIN_TOKEN", None)
+            alt_scharf = os.environ.get("SCHARF")
+            ged13, led13 = os.path.join(td, f"ged-n13-{name}.tsv"), os.path.join(td, f"led-n13-{name}.tsv")
+            if scharf_:
+                os.environ["SCHARF"] = "1"
+            else:
+                os.environ.pop("SCHARF", None)
+            try:
+                puffer = io.StringIO()
+                with patcht(m, STAND_PFAD=stand_pfad, LEDGER_PFAD=led13, GEDAECHTNIS_PFAD=ged13, TOKEN_DATEI=os.path.join(td, "kein-token.txt"),
+                            jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
+                    rc = m.main([])
+            finally:
+                os.environ.pop("SCHARF", None)
+                if alt_scharf is not None:
+                    os.environ["SCHARF"] = alt_scharf
+                if alt_env is not None:
+                    os.environ["SHOPIFY_ADMIN_TOKEN"] = alt_env
+            zeilen = puffer.getvalue().rstrip("\n").splitlines()
+            c.gleich(f"N13 kein Token ({name}): Exit 3, genau eine Zeile (der Grund), kein Shopify-Zugriff", (rc, len(zeilen), zeilen[-1].startswith("⛔ GOOGLE-URTEILE VERWEIGERT: kein Shop-Token")), (3, 1, True))
+            c.gleich(f"N13 kein Token ({name}): weder Ledger noch Gedächtnis angelegt (verweigert VOR dem Vormerken)", (os.path.exists(led13), os.path.exists(ged13)), (False, False))
         # Tabellenklasse mit benannten Zielen: Info-Zeile, nichts genommen, Exit 0
         benannt = stand_mit(lambda x: x["ziel_leer"].pop("Restricted adult content"))
         pfad4 = os.path.join(td, "benannt.json")
@@ -2261,6 +2278,9 @@ def gruppe_aufrufe(m, c):
             shop = AttrappeShop(m, vier_produkte())
             rc, z = lauf([], scharf_, shop, ged=kaputt)
             c.gleich(f"N15 Gedächtnis kaputt ({name}): Exit 3 mit Zeilennummer, nichts gelesen, nichts geschrieben", (rc, "Gedächtnis" in z[-1] and "Zeile 1 unlesbar" in z[-1], shop.lese, shop.schreib), (3, True, [], []))
+        shop = AttrappeShop(m, vier_produkte())
+        rc, z = lauf(["--zurueck"], False, shop, ged=kaputt)
+        c.gleich("N15 Gedächtnis kaputt (Rückweg): Exit 3 mit Zeilennummer, nichts gelesen, nichts geschrieben", (rc, "Gedächtnis" in z[-1] and "Zeile 1 unlesbar" in z[-1], shop.lese, shop.schreib), (3, True, [], []))
         # Der Stand wurde inzwischen überschrieben (leer), das Gedächtnis kennt zwei offene Urteile aus dem Vortag → sie werden trotzdem bearbeitet
         ged_pfad = os.path.join(td, "ged-vortag.tsv")
         with open(ged_pfad, "w", encoding="utf-8") as f:
@@ -2323,6 +2343,11 @@ def gruppe_verdrahtung(m, c):
     zugang = re.compile("shp" + r"(?:at|ss|ca|pa)_[0-9a-fA-F]{32}|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|(?<![A-Za-z0-9])gsk_[A-Za-z0-9]{20,}|AI" + r"za[0-9A-Za-z_-]{30,}")
     doku = os.path.join(repo, "dropship", "GOOGLE-URTEILE-0812.md")
     c.wahr("V8 die Doku dropship/GOOGLE-URTEILE-0812.md liegt im Repo", os.path.isfile(doku))
+    doku_text = open(doku, encoding="utf-8").read() if os.path.isfile(doku) else ""
+    c.wahr("V9 die Doku nennt die Schlusszeile samt Live-Feldern, die Lagen, das Gedächtnis und die Zeitkritik (Doku und Code laufen nicht auseinander)",
+           all(t in doku_text for t in ("live bestätigt <a> · nicht prüfbar <b> · Meldung weg <w> · aus dem Gedächtnis <g>", "## Live-Prüfung vor dem Taggen", "## Gedächtnis", "_google_urteile_gesehen.tsv",
+                                        "Zeitkritik", "GEDAECHTNIS_TAGE", "LÄNGER")))
+    c.wahr("V9 die Doku nennt die Dauer des Gedächtnisses so, wie der Code sie hat", f"bis {m.GEDAECHTNIS_TAGE} Tage" in doku_text)
     for name, text in (("Skript", open(os.path.abspath(__file__), encoding="utf-8").read()),
                        ("Doku", open(doku, encoding="utf-8").read() if os.path.isfile(doku) else ""),
                        ("Aufseher-Block", "\n".join(zeilen[anf[0]:ende + 1]) if len(anf) == 1 else "")):
@@ -2542,7 +2567,8 @@ def gruppe_block(m, c):
         w = warnung(a)
         c.gleich("B6 echtes Skript ohne Token-Datei: eine ⚠️-Zeile mit dem Grund «kein Shop-Token», der Aufseher läuft weiter", (len(w), len(w) == 1 and "VERWEIGERT: kein Shop-Token" in w[0], a[-1], rc),
                  (1, True, "[ENDE]", 0))
-        c.wahr("B6 nichts geschrieben: weder Ledger noch Schlusszeile", not os.path.exists(os.path.join(td, "token", "dropship", "led.tsv")) and not any(z.startswith("GOOGLE-URTEILE: ") for z in a))
+        c.wahr("B6 nichts geschrieben: weder Ledger noch Gedächtnis noch Schlusszeile", not os.path.exists(os.path.join(td, "token", "dropship", "led.tsv"))
+               and not os.path.exists(os.path.join(td, "token", "dropship", "ged.tsv")) and not any(z.startswith("GOOGLE-URTEILE: ") for z in a))
 
 
 def faelle(m):
@@ -2699,6 +2725,7 @@ MUTANTEN = [
     ("Gedächtnis-Fenster 7 statt 14 Tage", "GEDAECHTNIS_TAGE = 14", "GEDAECHTNIS_TAGE = 7"),
     ("Gedächtnis: Zukunftstor ausgebaut", "if alter_e < -datetime.timedelta(minutes=ZUKUNFT_TOLERANZ_MIN):", "if False:"),
     ("Gedächtnis: dasselbe Urteil aus Stand UND Gedächtnis kommt doppelt", 'if (e["handle"], e["klasse"]) in gesehen:', "if False:"),
+    ("Gedächtnis: dasselbe Urteil aus zwei früheren Ständen kommt doppelt", '        gesehen.add((e["handle"], e["klasse"]))\n', "        pass\n"),
     ("Gedächtnis: Klasse ausserhalb der heutigen Tabelle wird nicht verworfen", "if tag_e is None:", "if False:"),
     ("Gedächtnis: Handle der Vormerkung nicht geprüft", 'if not handle_gueltig(e["handle"]):', "if False:"),
     ("Deckel zählt nur den Stand, nicht das Gedächtnis", "if len(urteile) > MAX_URTEILE:", "if len(stand_urteile) > MAX_URTEILE:"),

@@ -17784,3 +17784,4 @@ sexy-jumpsuit-637900	2605060152231638400	16	6.80	ok	landeseite
 sommer-jumpsuit-mit-taschen-623900	2604260413001624400	16	8.87	ok	landeseite
 vielseitiger-rucksack-fur-alltag-und-reise-620400	2607010150361621000	16	15.03	ok	landeseite
 hangematte-mit-moskitonetz-fur-outdoor-camping-638400	2606180325041639100	16	16.36	ok	landeseite
+canvas-rucksack-grossraumtasche-612900	2606300643281613500	16	19.85	ok	landeseite

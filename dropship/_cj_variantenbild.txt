@@ -10703,3 +10703,4 @@ gid://shopify/Product/15492018635137	zugeordnet	18	Herren Jeans, Relaxed Fit, St
 gid://shopify/Product/15492029940097	zugeordnet	39	Plateau-Sandalen mit Chunky-Absatz
 gid://shopify/Product/15492029972865	zugeordnet	56	Elegante High-Heel-Sandalen
 gid://shopify/Product/15492030038401	zugeordnet	42	Niche Stiletto-heel Sandalen
+gid://shopify/Product/15492030071169	zugeordnet	98	Modische offene Pantoletten mit hohem Absatz
