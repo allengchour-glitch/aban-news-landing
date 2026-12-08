@@ -16,7 +16,7 @@
 | Luft bis 5'000 | 356 (1,3 Tage bei 11/h) | 1'575 = **6,0 Tage** bei 11 je Stunde (alle Neuen bleiben im Hub; 7,6 realistisch; 37,5 beim 24-h-Tempo) |
 | Filter auf der Seite (Storefront-API) | Verfügbarkeit 2 · Preis · Produkttyp 17 · Farbe 19 · Grösse 97 · Kategorie 100 | Verfügbarkeit 2 · Preis · Produkttyp 10 · Farbe 19 · Grösse 43 · Kategorie 100 |
 
-Neuberechnung bei Shopify: ≈ 10 Sekunden (Zähler 05:49:06 schon 3'425; Verlauf der Warteschleife [3'425, 3'425, 3'425]). Seitdem unverändert (Nachlesen 05:56 UTC: Regel = PLAN, `updatedAt` 05:48:56Z, aktiv 3'425, alle Status 5'107).
+Neuberechnung bei Shopify: ≈ 10 Sekunden (Zähler 05:49:06 schon 3'425; Verlauf der Warteschleife [3'425, 3'425, 3'425]). Seitdem Regel unverändert (Nachlesen 05:56 UTC: Regel = PLAN, `updatedAt` 05:48:56Z, aktiv 3'425, alle Status 5'107; 06:05 UTC: aktiv 3'424 — ein Produkt weniger durch den laufenden Betrieb, z. B. ein Entwurf, kein Eingriff am Hub).
 
 ## 2 Ablauf (UTC)
 
@@ -73,4 +73,5 @@ Auslöser für den Rückweg wären: Rücklesen der Regel weicht ab; Zähler nach
 4. **F1 (Dauerlösung, Folgeauftrag):** tägliche Kategorisierung neuer Elektronik (Muster `suchbegriff_kollektionen.py`); 48 von 74 bleibenden Neuen der letzten 7 Tage stehen in keinem Kind.
 5. **6 Grenzfälle** mit Shopify-Kategorie «Smart Watches» bleiben im Hub (z. B. «Smart Watch Ovales Harzarmband» mit Leerzeichen im Titel, «Smart Pager Armbanduhr …»): harmlos, mit Tag `sort-smartwatches` wären sie draussen.
 6. **Sicherheitshinweis:** beim Diagnose-`strace` eines hängenden Prozesses (mit `-e read`) wurde der Admin-API-Token aus `/tmp/cj_shop_token.txt` in die Ausgabe dieser Sitzung gelesen (nicht in eine Datei, nicht ins Repo). Der Token ist ein kurzlebiger Client-Credentials-Token und läuft von selbst ab; wer das Transkript weiterreicht, sollte das wissen.
-7. Der Aufseher liest `dropship/_filtergrenze_stand.json` täglich neu; die Spalte `regel_drift` kommt mit dem nächsten Lauf von `filtergrenze_wache.py` (ein Lauf von Hand ist gestartet, siehe `d_belege/wache_lauf.log`, falls fertig).
+7. **Wächter end-to-end gelaufen:** `python3 automation/filtergrenze_wache.py` von Hand (05:53–06:04 UTC, 752 Menü-Kollektionen): «FILTERGRENZE: ok …», Exit 0; `dropship/_filtergrenze_stand.json` 06:04:41 mit Hub 3'425, `waisen {fur-ihn: 0}`, `regel_drift {elektronik-technik: []}`, Ampelzeile leer (`d_belege/wache_lauf.log`). Beobachtung: der Lauf dauerte ≈ 11 min (hohe Parallellast durch die eigenen Messungen; der gemeinsame `gql` drosselt) — der Aufseher gibt ihm `timeout 600`; läuft er dort regelmässig darüber, bleibt der Stand alt (die Ampel meldet das ab 36 h als ℹ️ «letzte Messung vor … h»). Der Zusatz durch den Hub-Spiegel sind nur ≈ 10 Abfragen.
+8. **Nächste Kandidaten für die Grenze** (nur Beobachtung aus demselben Lauf, Schwelle der Wache 4'800): `schuhe` 4'475, `beauty-pflege` 4'304, `sub-taschen` 3'912, `sub-haustier` 3'879, `fur-ihn` 3'650.

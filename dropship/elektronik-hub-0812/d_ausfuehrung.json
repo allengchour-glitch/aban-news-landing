@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T05:58Z",
+ "stand": "2026-12-08T06:06Z",
  "auftrag": "D — Ausführen: Hub «Elektronik & Technik» (elektronik-technik, gid://shopify/Collection/689681006977) unter die 5'000er-Filtergrenze, Plan C Option A",
  "status": "ausgefuehrt",
  "abgebrochen": false,
@@ -60,7 +60,9 @@
   },
   "export": "2026-12-08T05:51:01Z",
   "tage_bis_5000_bei_11_je_h_alle_bleiben": 6.0,
-  "tage_realistisch": 7.6
+  "tage_realistisch": 7.6,
+  "admin_aktiv_nachlesen_0605": 3424,
+  "hinweis_nachlesen": "06:05 UTC aktiv 3424 (−1 durch laufenden Betrieb), Regel unveraendert (updatedAt 05:48:56Z)"
  },
  "gates": [
   {
@@ -153,7 +155,19 @@
   "Leiter Stufe 2 vorbereiten ab Hub >= 4'000 (ℹ️), schreiben ab >= 4'300 (⚠️); Plan c_plan.md §11",
   "Folgeauftrag F1: tägliche Kategorisierung neuer Elektronik (48 von 74 bleibenden Neuen ohne Kind)",
   "6 Grenzfälle mit Shopify-Kategorie «Smart Watches» bleiben im Hub (harmlos)",
-  "Aenderungen ausserhalb dropship/ (automation/, tools/, Journal, Vault) sind teils schon durch den Stand-sichern-Commit cf98ba3a3f erfasst, der Rest (Journal, UNTERKATEGORIEN, Vault, d_ausfuehrung) noch nicht committet — keine Commits durch diesen Auftrag",
-  "Sicherheitshinweis: Admin-Token (/tmp/cj_shop_token.txt) wurde durch ein Diagnose-strace in die Ausgabe dieser Sitzung gelesen (nicht in Dateien); Token läuft von selbst ab"
- ]
+  "Sicherheitshinweis: Admin-Token (/tmp/cj_shop_token.txt) wurde durch ein Diagnose-strace in die Ausgabe dieser Sitzung gelesen (nicht in Dateien); Token läuft von selbst ab",
+  "Beobachtung: filtergrenze_wache.py brauchte von Hand ≈ 11 min (Aufseher-timeout 600); bei regelmäßiger Überschreitung bliebe der Stand alt (Ampel ℹ️ nach 36 h)",
+  "Nächste Kandidaten für die 5'000er-Grenze: schuhe 4'475, beauty-pflege 4'304 (Schwelle der Wache 4'800)",
+  "Stand der Git-Sicherung: Code, Plan-Ordner und Belege wurden von den Auto-Committern (Stand-sichern/CJ-Ledger) schon committet; Journal/Vault-Nachtrag/d_ausfuehrung.md-Korrekturen ggf. noch offen — dieser Auftrag hat keinen Commit gemacht"
+ ],
+ "pruefungen_nachher": {
+  "c_pruefen_nachher": "OK (Export 05:51:01Z)",
+  "waisen_live_93_kinder": 0,
+  "filter_storefront_api": "6 Filter, Hub 3468 (Waechter-Summe), 'ELEKTRONIK-FILTER: ok'",
+  "kundensicht_firecrawl": "HTTP 200, 352 name=filter.-Felder, 7 Filter",
+  "seite_1": "keine Smartwatch in den ersten 48",
+  "kinder_und_menue": "93 Kinder und 3 Menues unveraendert (Hash gleich)",
+  "waechter_end_to_end": "filtergrenze_wache.py lief durch (06:04:41): Hub 3425, regel_drift [], Ampelzeile leer",
+  "idempotenz": "Werkzeug erneut im Trockenlauf: 'Regeln schon wie geplant', Exit 0"
+ }
 }
