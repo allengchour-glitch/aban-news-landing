@@ -18319,3 +18319,6 @@ leder-slipper-im-old-money-stil-610200	2607171343321610800	16	21.30	ok	landeseit
 hochdruck-wasserpistole-mit-teleskopschlauch-343424	1776996244502618112	16	8.02	ok	landeseite
 smart-bluetooth-sport-armband-616400	2511190353271616600	6	7.41	ok	landeseite
 super-fast-charging-set-mit-100w-dual-port-616300	2508160939561616500	16	6.33	ok	landeseite
+high-top-sneaker-mit-schlangenmuster-630600	2607170953191631400	16	17.42	ok	landeseite
+smartwatch-mit-kamera-und-telefonfunktion-619500	2511181112291619700	7	8.46	ok	landeseite
+kabelloses-3-in-1-ladegerat-mit-bluetooth-616600	2508120815021616900	7	17.69	ok	landeseite
