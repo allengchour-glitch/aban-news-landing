@@ -22,8 +22,10 @@ python3 automation/kollektionstexte_batch10_0812.py --wache        # täglich le
 ```
 Letzte Zeile jedes Laufs: «KOLL-TEXTE-BATCH10: …».
 
-## Ablauf (Stand)
+## Ablauf (Stand 08.12.2026 ~05:15 UTC — FERTIG)
 1. Werkzeug + Pakete + Auftrag gebaut (08.12. ~01:40 UTC, Selbsttest grün; zwei Container-Neustarts unterbrachen die Bauer, der Stand liegt im Repo).
-2. Texte schreiben die Sitzungs-Agenten (je Kollektion ein Schreiber, danach ein unabhängiger Prüfer, der die Datei verbessern darf); dann Abnahme (alle Tore, `--duplikate`, Trockenlauf live, Schutzblöcke Byte für Byte).
-3. Danach `SCHARF=1`, `--wache`, IndexNow (`automation/indexnow_melden.py --urls …` mit `indexnow_liste.txt`), Messung wie 1207: Sitzungen/Warenkörbe je Kollektion vorher gegen nachher.
-4. **Offen:** `--wache` in den Aufseher (Muster: `tools/taegliche_pruefungen.py`), erst nach dem ersten SCHARF-Lauf.
+2. Texte schrieben die Sitzungs-Agenten (je Kollektion ein Schreiber, danach ein unabhängiger Prüfer, der die Datei verbessern durfte); Abnahme durch einen zweiten Prüfer (`freigabe: true`): alle Tore, `--duplikate` 0, Trockenlauf live, Schutzblöcke Byte für Byte.
+3. **`SCHARF=1` 08.12. ~05:05 UTC:** «9 geschrieben · 0 Fehler · 9 geprüft»; `--wache` direkt danach «9/9 Abschnitte heil». Altwerte in `vorher.json` (Rückweg `SCHARF=1 … --zurueck`).
+4. **IndexNow 08.12. 05:10 UTC:** `automation/indexnow_melden.py --urls …` mit den 9 Adressen aus `indexnow_liste.txt`, HTTP 200 (Protokoll `dropship/_indexnow_laeufe.tsv`). ⚠️ Bis 08.12. ~05:15 UTC startete `indexnow_melden.py --help` einen ECHTEN Lauf (61'403 Seiten gelesen, 502 + 9 entfernte an Bing gemeldet, HTTP 200 — harmlos, aber ungewollt); `--help`/`-h` druckt jetzt die Anleitung und beendet.
+5. **Wache verdrahtet:** `tools/taegliche_pruefungen.py` führt `KOLL-TEXTE-BATCH10` (`--wache`, täglich lesend) und `KOLL-TEXTE-BATCH10-TEST` (`--selbsttest`) mit; ein überschriebener Abschnitt meldet sich damit selbst (⚠️-Zeile «KOLL-TEXTE-BATCH10: …»).
+6. **Messung (offen):** Batch 10 hat kein eigenes `--messen`; der Vorher-Wert bleibt in ShopifyQL erhalten und wird später gelesen: Sitzungen und Warenkörbe der Landeseiten `/collections/<handle>` (die 9 Adressen aus `indexnow_liste.txt`), 21 Tage vor gegen 21 Tage nach dem 08.12. (alle Quellen und ChatGPT; Quellen-Zerlegung `tools/besucher_quellen.py`), dazu Google-Impressionen/-Klicks derselben 9 Seiten aus der Search Console. Termin 21.12.2026 09:40 UTC (Erinnerung, zusammen mit dem 1207-Zwischenstand). Dieser Batch ist kein Zufallsversuch: nur Vorher/Nachher, Auswahlverzerrung beachten (grosse Kollektionen waren schon die besuchten) — ein Anstieg beweist nichts, ein ausbleibender Anstieg schon etwas.

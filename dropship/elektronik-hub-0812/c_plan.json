@@ -1,14 +1,14 @@
 {
- "stand": "2026-12-08T05:03Z",
+ "stand": "2026-12-08T05:12Z",
  "auftrag": "C PLAN — Hub «Elektronik & Technik» dauerhaft unter die Filtergrenze (08.12.2026), NUR lesen und rechnen",
  "ausfuehren": true,
  "grund_wenn_nicht": "",
  "empfehlung": "Option A: Hub-Regel von ODER (13 Tag-Regeln) auf UND umbauen — Tag elektronik UND NICHT (die 11 Bedingungen der Familie «Smartwatches & Wearables»); dazu 1 Einzel-Tag am Rolladenmotor. 4'644 → 3'425 sichtbar, Waisen 0, Kern 860/1'060, 6.0 Tage bis 5'000 beim Stosstempo.",
  "empfohlene_option": "A_smartwatch_familie",
  "daten_stand": {
-  "export": "2026-12-08T04:40:36Z",
-  "unterbaum": "2026-12-08T04:43:48Z",
-  "storefront": "2026-12-08T04:44:48Z"
+  "export": "2026-12-08T05:06:21Z",
+  "unterbaum": "2026-12-08T05:07:58Z",
+  "storefront": "2026-12-08T05:08:04Z"
  },
  "messvorschrift": {
   "sichtbar": "aktiv UND im Onlineshop veröffentlicht (alle bis auf 1 aktives Produkt sind es); Kundensicht = Storefront (Eichung: berechnet 4'644 = Storefront 4'644, 0 Abweichung)",
@@ -18,18 +18,18 @@
  },
  "ausgangslage": {
   "kalibrierung": {
-   "produkte_export": 92713,
+   "produkte_export": 92719,
    "status": {
     "DRAFT": 33205,
-    "ACTIVE": 59347,
+    "ACTIVE": 59353,
     "ARCHIVED": 161
    },
-   "sichtbar": 59346,
+   "sichtbar": 59353,
    "hub_berechnet": 4644,
    "hub_storefront": 4644,
    "nur_export": 0,
    "nur_storefront": 0,
-   "hub_ohne_kind": 979,
+   "hub_ohne_kind": 972,
    "kinder": 93,
    "kinder_berechenbar": 93,
    "hauptmenue_berechenbar": 753
@@ -39,13 +39,13 @@
    "n24": 55,
    "heute": 51
   },
-  "stoss_je_stunde": 10.9,
+  "stoss_je_stunde": 10.0,
   "zufluss_mix_7_tage": {
    "neue_7_tage": 94,
    "bleiben_im_hub": 74,
    "ausgeklammert": 20,
-   "bleibende_ohne_kind": 55,
-   "bleibende_mit_kind": 19,
+   "bleibende_ohne_kind": 48,
+   "bleibende_mit_kind": 26,
    "ausgeklammert_typ": {
     "Uhren": 20
    },
@@ -131,8 +131,8 @@
    "id": "C_nach_anschluss",
    "name": "B Familie «Nach Anschluss» ausklammern (6 NICHT-Tags anschluss-*)",
    "regeln": 7,
-   "bleibt": 3309,
-   "faellt_raus": 1335,
+   "bleibt": 3289,
+   "faellt_raus": 1355,
    "waisen_teilbaum": 0,
    "waisen_hauptmenue": 0,
    "kern_12_kategorien": "525 von 1060",
@@ -143,11 +143,11 @@
     "bluetooth-lautsprecher-boxen": 11,
     "beamer-heimprojektoren": 60
    },
-   "tage_11_je_h_alle_bleiben": 6.4,
-   "tage_11_je_h_realistisch": 7.0,
-   "tage_15_je_h_alle_bleiben": 4.7,
-   "tage_24h": 30.7,
-   "tage_7d": 137.6,
+   "tage_11_je_h_alle_bleiben": 6.5,
+   "tage_11_je_h_realistisch": 9.2,
+   "tage_15_je_h_alle_bleiben": 4.8,
+   "tage_24h": 48.9,
+   "tage_7d": 181.5,
    "kriterien": {
     "1_reserve_und_tage": true,
     "2_keine_waisen": true,
@@ -336,8 +336,8 @@
    "regeln": 12,
    "bleibt": 1060,
    "faellt_raus": 3584,
-   "waisen_teilbaum": 973,
-   "waisen_hauptmenue": 83,
+   "waisen_teilbaum": 966,
+   "waisen_hauptmenue": 79,
    "kern_12_kategorien": "1060 von 1060",
    "tage_11_je_h_alle_bleiben": null,
    "kriterien": {
@@ -707,7 +707,8 @@
    "warte_max_minuten": 12,
    "kalibrierung_max_abweichung": 3
   },
-  "erwartung_export_0440": {
+  "erwartung_export": {
+   "stand": "2026-12-08T05:06:21Z",
    "sichtbar_nachher": 3425,
    "faellt_raus": 1219,
    "waisen_teilbaum": 0,
@@ -1291,6 +1292,6 @@
    "sort-tastaturen": "tastaturen",
    "sort-computer-maeuse": "computer-maeuse"
   },
-  "stand": "2026-12-08T04:40:36Z"
+  "stand": "2026-12-08T05:06:21Z"
  }
 }

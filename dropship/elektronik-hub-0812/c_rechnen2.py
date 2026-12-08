@@ -79,6 +79,25 @@ mix = {"neue_7_tage": len(neue), "bleiben_im_hub": sum(1 for p in neue if p["id"
        "bleibende_typ": dict(collections.Counter(p["productType"] for p in neue if p["id"] in rest_ids)),
        "bleibende_uhren_mit_smart_wort_aber_ohne_treffer": [p["title"] for p in neue if p["id"] in rest_ids and p["productType"] == "Uhren"][:12]}
 out["zufluss_mix_7_tage"] = mix
+
+# ── Ausgangslage (eigene Zahlen für den Plan-Text) ──
+hub_n = len(W.hub)
+mit_el = [p for p in W.hub if "elektronik" in p["_t"]]
+nur_el = [p for p in W.hub if not any(t in p["_t"] for t in W.hub_tags if t != "elektronik")]
+ohne_el = [p for p in W.hub if "elektronik" not in p["_t"]]
+serie = collections.Counter(p["_c"].strftime("%m-%d") for p in W.hub if p["_c"] >= W.jetzt - dt.timedelta(days=14))
+out["ausgangslage_eigene_zahlen"] = {"hub_sichtbar": hub_n, "mit_tag_elektronik": len(mit_el), "nur_ueber_elektronik": len(nur_el), "ohne_tag_elektronik_nur_sort": len(ohne_el),
+                                     "hub_ohne_kind": sum(1 for p in W.hub if not p["_in"]), "neu_je_tag_14_tage": sorted(serie.items()),
+                                     "aktiv_gesamt_export": sum(1 for p in W.alle if p["status"] == "ACTIVE"), "sichtbar_gesamt": len(W.sicht),
+                                     "typ_hub_alt": collections.Counter(p["productType"] or "(leer)" for p in W.hub).most_common(6)}
+
+# ── Uhren (Entscheid 22.10.) ──
+uh = [p for p in W.hub if p["productType"] == "Uhren"]
+uh_fall = [p for p in uh if p["id"] not in rest_ids]
+uh_bleibt = [p for p in uh if p["id"] in rest_ids]
+out["uhren_zahlen"] = {"typ_uhren_im_hub": len(uh), "faellt_mit_A_raus": len(uh_fall), "bleibt_mit_A": len(uh_bleibt), "davon_in_keinem_elektronik_kind": sum(1 for p in uh_bleibt if not p["_in"]),
+                       "davon_in_einem_anderen_elektronik_kind": sum(1 for p in uh_bleibt if p["_in"]), "neu_7_tage_bleibend": sum(1 for p in uh_bleibt if p["_c"] >= W.jetzt - dt.timedelta(days=7)),
+                       "in_hauptmenue_kollektion_uhren": sum(1 for p in uh_bleibt if "uhren" in p["_menu"])}
 json.dump(out, open(pfad, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps({k: out[k] for k in ("nach_schnitt_A",)}, ensure_ascii=False, indent=1)[:3500])
 print(json.dumps(out["leiter"], ensure_ascii=False, indent=1)[:2600])

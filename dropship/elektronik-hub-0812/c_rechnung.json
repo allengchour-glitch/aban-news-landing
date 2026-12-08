@@ -1,20 +1,20 @@
 {
- "stand_export": "2026-12-08T04:40:36Z",
- "stand_unterbaum": "2026-12-08T04:43:48Z",
- "stand_storefront": "2026-12-08T04:44:48Z",
+ "stand_export": "2026-12-08T05:06:21Z",
+ "stand_unterbaum": "2026-12-08T05:07:58Z",
+ "stand_storefront": "2026-12-08T05:08:04Z",
  "kalibrierung": {
-  "produkte_export": 92713,
+  "produkte_export": 92719,
   "status": {
    "DRAFT": 33205,
-   "ACTIVE": 59347,
+   "ACTIVE": 59353,
    "ARCHIVED": 161
   },
-  "sichtbar": 59346,
+  "sichtbar": 59353,
   "hub_berechnet": 4644,
   "hub_storefront": 4644,
   "nur_export": 0,
   "nur_storefront": 0,
-  "hub_ohne_kind": 979,
+  "hub_ohne_kind": 972,
   "kinder": 93,
   "kinder_berechenbar": 93,
   "hauptmenue_berechenbar": 753
@@ -24,11 +24,11 @@
   "n24": 55,
   "heute": 51
  },
- "tempo_stunden_seit_00_utc": 4.68,
- "tempo_stoss_je_stunde": 10.9,
+ "tempo_stunden_seit_00_utc": 5.11,
+ "tempo_stoss_je_stunde": 10.0,
  "tempi_tag": {
   "stoss_gemessen_11_je_h": 264.0,
-  "stoss_heute_seit_00_utc": 261.7248752672844,
+  "stoss_heute_seit_00_utc": 239.72580381916111,
   "spitze_15_je_h": 360.0
  },
  "optionen": {
@@ -107,10 +107,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 6.0,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.0,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.6,
     "spitze_15_je_h_alle_bleiben": 4.4,
     "stoss_gemessen_11_je_h_realistisch": 7.6,
-    "stoss_heute_seit_00_utc_realistisch": 7.6,
+    "stoss_heute_seit_00_utc_realistisch": 8.3,
     "spitze_15_je_h_realistisch": 5.6,
     "rate_24h": 37.5,
     "rate_7d_schnitt": 149.0
@@ -209,7 +209,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -280,32 +280,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     745
+     1223,
+     754
     ],
     "bluetooth-geraete": [
-     758,
-     324
+     774,
+     330
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     164
+     174,
+     165
     ],
     "usb-c-anschluss": [
      249,
      236
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     44
+     50,
+     45
     ],
     "smartwatches-wearables": [
      778,
@@ -655,10 +655,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 5.9,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.0,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.5,
     "spitze_15_je_h_alle_bleiben": 4.4,
     "stoss_gemessen_11_je_h_realistisch": 7.5,
-    "stoss_heute_seit_00_utc_realistisch": 7.6,
+    "stoss_heute_seit_00_utc_realistisch": 8.3,
     "spitze_15_je_h_realistisch": 5.5,
     "rate_24h": 37.3,
     "rate_7d_schnitt": 148.2
@@ -757,7 +757,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -828,32 +828,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     752
+     1223,
+     761
     ],
     "bluetooth-geraete": [
-     758,
-     331
+     774,
+     337
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     164
+     174,
+     165
     ],
     "usb-c-anschluss": [
      249,
      236
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     44
+     50,
+     45
     ],
     "smartwatches-wearables": [
      778,
@@ -1238,10 +1238,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 6.5,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.6,
+    "stoss_heute_seit_00_utc_alle_bleiben": 7.2,
     "spitze_15_je_h_alle_bleiben": 4.8,
     "stoss_gemessen_11_je_h_realistisch": 8.3,
-    "stoss_heute_seit_00_utc_realistisch": 8.3,
+    "stoss_heute_seit_00_utc_realistisch": 9.1,
     "spitze_15_je_h_realistisch": 6.1,
     "rate_24h": 40.8,
     "rate_7d_schnitt": 162.2
@@ -1340,7 +1340,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -1411,32 +1411,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     685
+     1223,
+     694
     ],
     "bluetooth-geraete": [
-     758,
-     316
+     774,
+     322
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     115
+     174,
+     116
     ],
     "usb-c-anschluss": [
      249,
      232
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     44
+     50,
+     45
     ],
     "smartwatches-wearables": [
      778,
@@ -1841,10 +1841,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 7.3,
-    "stoss_heute_seit_00_utc_alle_bleiben": 7.4,
+    "stoss_heute_seit_00_utc_alle_bleiben": 8.1,
     "spitze_15_je_h_alle_bleiben": 5.4,
     "stoss_gemessen_11_je_h_realistisch": 9.3,
-    "stoss_heute_seit_00_utc_realistisch": 9.4,
+    "stoss_heute_seit_00_utc_realistisch": 10.2,
     "spitze_15_je_h_realistisch": 6.8,
     "rate_24h": 46.0,
     "rate_7d_schnitt": 182.9
@@ -1943,7 +1943,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -2014,32 +2014,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     691
+     1223,
+     700
     ],
     "bluetooth-geraete": [
-     758,
-     297
+     774,
+     303
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     137
+     174,
+     138
     ],
     "usb-c-anschluss": [
      249,
      231
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     43
+     50,
+     44
     ],
     "smartwatches-wearables": [
      778,
@@ -2360,28 +2360,28 @@
     ]
    ],
    "anzahl_regeln": 7,
-   "bleibt": 3309,
-   "faellt_raus": 1335,
+   "bleibt": 3289,
+   "faellt_raus": 1355,
    "waisen_teilbaum": 0,
    "waisen_hauptmenue": 0,
    "waisen_beispiele": [],
-   "luft_bis_5000": 1691,
+   "luft_bis_5000": 1711,
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
-    "stoss_gemessen_11_je_h_alle_bleiben": 6.4,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.5,
-    "spitze_15_je_h_alle_bleiben": 4.7,
-    "stoss_gemessen_11_je_h_realistisch": 7.0,
-    "stoss_heute_seit_00_utc_realistisch": 7.1,
-    "spitze_15_je_h_realistisch": 5.1,
-    "rate_24h": 30.7,
-    "rate_7d_schnitt": 137.6
+    "stoss_gemessen_11_je_h_alle_bleiben": 6.5,
+    "stoss_heute_seit_00_utc_alle_bleiben": 7.1,
+    "spitze_15_je_h_alle_bleiben": 4.8,
+    "stoss_gemessen_11_je_h_realistisch": 9.2,
+    "stoss_heute_seit_00_utc_realistisch": 10.2,
+    "spitze_15_je_h_realistisch": 6.8,
+    "rate_24h": 48.9,
+    "rate_7d_schnitt": 181.5
    },
-   "anteil_neuzugaenge_die_bleiben": 0.915,
+   "anteil_neuzugaenge_die_bleiben": 0.702,
    "neu_in_rest": {
-    "n7": 86,
-    "n24": 55,
-    "heute": 51
+    "n7": 66,
+    "n24": 35,
+    "heute": 31
    },
    "kern_sort_kategorien": {
     "powerbanks": [
@@ -2440,7 +2440,7 @@
    "typ_rest": [
     [
      "Elektronik",
-     1634
+     1625
     ],
     [
      "Gadget",
@@ -2448,7 +2448,7 @@
     ],
     [
      "Uhren",
-     630
+     619
     ],
     [
      "Spass-Elektronik",
@@ -2471,7 +2471,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -2542,11 +2542,11 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
+     1223,
      0
     ],
     "bluetooth-geraete": [
-     758,
+     774,
      0
     ],
     "bluetooth-mp3-geraete": [
@@ -2554,7 +2554,7 @@
      0
     ],
     "wlan-geraete": [
-     172,
+     174,
      0
     ],
     "usb-c-anschluss": [
@@ -2562,16 +2562,16 @@
      0
     ],
     "hdmi-anschluss": [
-     46,
+     48,
      0
     ],
     "aux-klinke-anschluss": [
-     49,
+     50,
      0
     ],
     "smartwatches-wearables": [
      778,
-     430
+     419
     ],
     "smartwatches": [
      533,
@@ -2619,7 +2619,7 @@
     ],
     "beamer-heimkino": [
      83,
-     54
+     52
     ],
     "beamer-heimprojektoren": [
      73,
@@ -2912,10 +2912,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 4.7,
-    "stoss_heute_seit_00_utc_alle_bleiben": 4.7,
+    "stoss_heute_seit_00_utc_alle_bleiben": 5.2,
     "spitze_15_je_h_alle_bleiben": 3.5,
     "stoss_gemessen_11_je_h_realistisch": 4.9,
-    "stoss_heute_seit_00_utc_realistisch": 5.0,
+    "stoss_heute_seit_00_utc_realistisch": 5.4,
     "spitze_15_je_h_realistisch": 3.6,
     "rate_24h": 22.6,
     "rate_7d_schnitt": 96.6
@@ -3014,7 +3014,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -3085,32 +3085,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     989
+     1223,
+     1009
     ],
     "bluetooth-geraete": [
-     758,
-     691
+     774,
+     707
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     164
+     174,
+     166
     ],
     "usb-c-anschluss": [
      249,
      115
     ],
     "hdmi-anschluss": [
-     46,
-     43
+     48,
+     45
     ],
     "aux-klinke-anschluss": [
-     49,
-     42
+     50,
+     43
     ],
     "smartwatches-wearables": [
      778,
@@ -3415,10 +3415,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 4.5,
-    "stoss_heute_seit_00_utc_alle_bleiben": 4.5,
+    "stoss_heute_seit_00_utc_alle_bleiben": 4.9,
     "spitze_15_je_h_alle_bleiben": 3.3,
     "stoss_gemessen_11_je_h_realistisch": 4.5,
-    "stoss_heute_seit_00_utc_realistisch": 4.5,
+    "stoss_heute_seit_00_utc_realistisch": 4.9,
     "spitze_15_je_h_realistisch": 3.3,
     "rate_24h": 21.4,
     "rate_7d_schnitt": 87.6
@@ -3517,7 +3517,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 979,
+   "rest_ohne_kind": 972,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -3588,32 +3588,32 @@
      11
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     1000
+     1223,
+     1020
     ],
     "bluetooth-geraete": [
-     758,
-     691
+     774,
+     707
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     169
+     174,
+     171
     ],
     "usb-c-anschluss": [
      249,
      122
     ],
     "hdmi-anschluss": [
-     46,
-     39
+     48,
+     41
     ],
     "aux-klinke-anschluss": [
-     49,
-     41
+     50,
+     42
     ],
     "smartwatches-wearables": [
      778,
@@ -4012,10 +4012,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 5.8,
-    "stoss_heute_seit_00_utc_alle_bleiben": 5.8,
+    "stoss_heute_seit_00_utc_alle_bleiben": 6.4,
     "spitze_15_je_h_alle_bleiben": 4.2,
     "stoss_gemessen_11_je_h_realistisch": 8.6,
-    "stoss_heute_seit_00_utc_realistisch": 8.7,
+    "stoss_heute_seit_00_utc_realistisch": 9.5,
     "spitze_15_je_h_realistisch": 6.3,
     "rate_24h": 46.2,
     "rate_7d_schnitt": 169.3
@@ -4114,7 +4114,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 794,
+   "rest_ohne_kind": 787,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -4185,32 +4185,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     797
+     1223,
+     806
     ],
     "bluetooth-geraete": [
-     758,
-     372
+     774,
+     378
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     164
+     174,
+     165
     ],
     "usb-c-anschluss": [
      249,
      240
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     44
+     50,
+     45
     ],
     "smartwatches-wearables": [
      778,
@@ -4664,10 +4664,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 6.7,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.7,
+    "stoss_heute_seit_00_utc_alle_bleiben": 7.4,
     "spitze_15_je_h_alle_bleiben": 4.9,
     "stoss_gemessen_11_je_h_realistisch": 10.0,
-    "stoss_heute_seit_00_utc_realistisch": 10.1,
+    "stoss_heute_seit_00_utc_realistisch": 11.0,
     "spitze_15_je_h_realistisch": 7.3,
     "rate_24h": 53.4,
     "rate_7d_schnitt": 195.9
@@ -4766,7 +4766,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 794,
+   "rest_ohne_kind": 787,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -4837,32 +4837,32 @@
      12
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     742
+     1223,
+     751
     ],
     "bluetooth-geraete": [
-     758,
-     321
+     774,
+     327
     ],
     "bluetooth-mp3-geraete": [
      15,
      12
     ],
     "wlan-geraete": [
-     172,
-     164
+     174,
+     165
     ],
     "usb-c-anschluss": [
      249,
      236
     ],
     "hdmi-anschluss": [
-     46,
-     44
+     48,
+     46
     ],
     "aux-klinke-anschluss": [
-     49,
-     44
+     50,
+     45
     ],
     "smartwatches-wearables": [
      778,
@@ -5266,10 +5266,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 6.9,
-    "stoss_heute_seit_00_utc_alle_bleiben": 6.9,
+    "stoss_heute_seit_00_utc_alle_bleiben": 7.6,
     "spitze_15_je_h_alle_bleiben": 5.0,
     "stoss_gemessen_11_je_h_realistisch": 6.9,
-    "stoss_heute_seit_00_utc_realistisch": 6.9,
+    "stoss_heute_seit_00_utc_realistisch": 7.6,
     "spitze_15_je_h_realistisch": 5.0,
     "rate_24h": 33.0,
     "rate_7d_schnitt": 135.3
@@ -5368,7 +5368,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 532,
+   "rest_ohne_kind": 525,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -5439,32 +5439,32 @@
      8
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     893
+     1223,
+     913
     ],
     "bluetooth-geraete": [
-     758,
-     598
+     774,
+     614
     ],
     "bluetooth-mp3-geraete": [
      15,
      7
     ],
     "wlan-geraete": [
-     172,
-     70
+     174,
+     72
     ],
     "usb-c-anschluss": [
      249,
      206
     ],
     "hdmi-anschluss": [
-     46,
-     28
+     48,
+     30
     ],
     "aux-klinke-anschluss": [
-     49,
-     33
+     50,
+     34
     ],
     "smartwatches-wearables": [
      778,
@@ -5868,10 +5868,10 @@
    "reserve_unter_5000_ok": true,
    "tage_bis_5000": {
     "stoss_gemessen_11_je_h_alle_bleiben": 10.6,
-    "stoss_heute_seit_00_utc_alle_bleiben": 10.7,
+    "stoss_heute_seit_00_utc_alle_bleiben": 11.7,
     "spitze_15_je_h_alle_bleiben": 7.8,
     "stoss_gemessen_11_je_h_realistisch": 15.9,
-    "stoss_heute_seit_00_utc_realistisch": 16.0,
+    "stoss_heute_seit_00_utc_realistisch": 17.5,
     "spitze_15_je_h_realistisch": 11.6,
     "rate_24h": 85.2,
     "rate_7d_schnitt": 312.2
@@ -5946,7 +5946,7 @@
      1
     ]
    ],
-   "rest_ohne_kind": 330,
+   "rest_ohne_kind": 323,
    "kinder_retention": {
     "handy-zubehoer": [
      545,
@@ -6017,32 +6017,32 @@
      8
     ],
     "elektronik-nach-anschluss": [
-     1203,
-     555
+     1223,
+     564
     ],
     "bluetooth-geraete": [
-     758,
-     265
+     774,
+     271
     ],
     "bluetooth-mp3-geraete": [
      15,
      7
     ],
     "wlan-geraete": [
-     172,
-     64
+     174,
+     65
     ],
     "usb-c-anschluss": [
      249,
      206
     ],
     "hdmi-anschluss": [
-     46,
-     28
+     48,
+     30
     ],
     "aux-klinke-anschluss": [
-     49,
-     33
+     50,
+     34
     ],
     "smartwatches-wearables": [
      778,
@@ -6326,8 +6326,8 @@
    "name": "G Regel «elektronik» entfernen (Hub = nur die 12 sort-Regeln, ODER)",
    "bleibt": 1060,
    "faellt_raus": 3584,
-   "waisen_teilbaum": 973,
-   "waisen_hauptmenue": 83,
+   "waisen_teilbaum": 966,
+   "waisen_hauptmenue": 79,
    "neuzugaenge_7_tage_im_rest": 0,
    "hinweis": "neue Importe tragen nur `elektronik` → kein Neuzugang mehr im Hub, aber auch in keinem Kind (55 von 94 Neuen ohne Kind)"
   },
@@ -6824,8 +6824,8 @@
   "neue_7_tage": 94,
   "bleiben_im_hub": 74,
   "ausgeklammert": 20,
-  "bleibende_ohne_kind": 55,
-  "bleibende_mit_kind": 19,
+  "bleibende_ohne_kind": 48,
+  "bleibende_mit_kind": 26,
   "ausgeklammert_typ": {
    "Uhren": 20
   },
@@ -6846,5 +6846,91 @@
    "Automatikuhr mit Skelett-Zifferblatt für Herren",
    "Digitale Herren-Sportuhr mit Wecker und Stoppuhr"
   ]
+ },
+ "ausgangslage_eigene_zahlen": {
+  "hub_sichtbar": 4644,
+  "mit_tag_elektronik": 4443,
+  "nur_ueber_elektronik": 3584,
+  "ohne_tag_elektronik_nur_sort": 201,
+  "hub_ohne_kind": 972,
+  "neu_je_tag_14_tage": [
+   [
+    "11-25",
+    18
+   ],
+   [
+    "11-26",
+    4
+   ],
+   [
+    "11-27",
+    19
+   ],
+   [
+    "11-29",
+    2
+   ],
+   [
+    "11-30",
+    2
+   ],
+   [
+    "12-04",
+    1
+   ],
+   [
+    "12-05",
+    2
+   ],
+   [
+    "12-06",
+    13
+   ],
+   [
+    "12-07",
+    27
+   ],
+   [
+    "12-08",
+    51
+   ]
+  ],
+  "aktiv_gesamt_export": 59353,
+  "sichtbar_gesamt": 59353,
+  "typ_hub_alt": [
+   [
+    "Elektronik",
+    2229
+   ],
+   [
+    "Gadget",
+    1270
+   ],
+   [
+    "Uhren",
+    968
+   ],
+   [
+    "Gaming-Zubehör",
+    118
+   ],
+   [
+    "Beleuchtung",
+    11
+   ],
+   [
+    "Spass-Elektronik",
+    11
+   ]
+  ]
+ },
+ "uhren_zahlen": {
+  "typ_uhren_im_hub": 968,
+  "faellt_mit_A_raus": 780,
+  "bleibt_mit_A": 188,
+  "davon_in_keinem_elektronik_kind": 185,
+  "davon_in_einem_anderen_elektronik_kind": 3,
+  "neu_7_tage_bleibend": 11,
+  "in_hauptmenue_kollektion_uhren": 188
  }
 }

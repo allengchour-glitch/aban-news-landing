@@ -175,11 +175,11 @@ EXEC = {"hub_handle": "elektronik-technik", "hub_id": HUB_ID, "alt_regel": ALT, 
         "spiegel": SPIEGEL,
         "grenzen": {"max_sichtbar_nachher": 4000, "min_sichtbar_nachher": 3000, "spanne_admin_aktiv": [3300, 3700], "max_abweichung_export_live": 5, "kern_min_summe_prozent": 75, "kern_beispiele_min_prozent": 50,
                     "kern_beispiele": BEISPIELE, "warte_max_minuten": 12, "kalibrierung_max_abweichung": 3},
-        "erwartung_export_0440": {"sichtbar_nachher": N["sichtbar"], "faellt_raus": A["faellt_raus"], "waisen_teilbaum": 0, "waisen_hauptmenue": 0, "admin_alle_status_vorher": N["alle_status_vorher"],
+        "erwartung_export": {"stand": R["stand_export"], "sichtbar_nachher": N["sichtbar"], "faellt_raus": A["faellt_raus"], "waisen_teilbaum": 0, "waisen_hauptmenue": 0, "admin_alle_status_vorher": N["alle_status_vorher"],
                                   "admin_alle_status_nachher": N["alle_status_nachher"], "waechter_summe_schaetzung": N["waerter_summe_schaetzung"], "kern": N["kern_summe_alt_neu"]}}
 
 EMPF = ("Option A: Hub-Regel von ODER (13 Tag-Regeln) auf UND umbauen — Tag elektronik UND NICHT (die 11 Bedingungen der Familie «Smartwatches & Wearables»); dazu 1 Einzel-Tag am Rolladenmotor. "
-        f"{z(O['A_smartwatch_familie']['bleibt'] + 1219)} → {z(A['bleibt'])} sichtbar, Waisen 0, Kern 860/1'060, {tA['stoss_gemessen_11_je_h_alle_bleiben']} Tage bis 5'000 beim Stosstempo.")
+        f"{z(R['kalibrierung']['hub_berechnet'])} → {z(A['bleibt'])} sichtbar, Waisen 0, Kern 860/1'060, {tA['stoss_gemessen_11_je_h_alle_bleiben']} Tage bis 5'000 beim Stosstempo.")
 
 PLAN_JSON = {"stand": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "auftrag": "C PLAN — Hub «Elektronik & Technik» dauerhaft unter die Filtergrenze (08.12.2026), NUR lesen und rechnen",
              "ausfuehren": True, "grund_wenn_nicht": "", "empfehlung": EMPF, "empfohlene_option": "A_smartwatch_familie",
@@ -202,3 +202,200 @@ PLAN_JSON = {"stand": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "auftrag
              "gegenprobe_live": GE}
 json.dump(PLAN_JSON, open(os.path.join(HIER, "c_plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("c_plan.json geschrieben,", os.path.getsize(os.path.join(HIER, "c_plan.json")), "Bytes")
+
+
+# ═════════════════════════ c_plan.md ═════════════════════════
+def jn(b):
+    return "ja" if b else ("nein" if b is False else "–")
+
+
+def baue_md():
+    P = PLAN_JSON
+    AL = R["ausgangslage_eigene_zahlen"]
+    UZ = R["uhren_zahlen"]
+    ka = R["kalibrierung"]
+    T = R["tempo_hub_alt"]
+    kern = N["kern_12_kategorien_alt_neu"]
+    L2, L3, L4, L5 = L[0], L[1], L[2], L[3]
+    md = []
+    w = md.append
+    w("# C — Plan: Hub «Elektronik & Technik» dauerhaft unter die 5'000er-Filtergrenze (08.12.2026)\n")
+    w(f"Stand der Rechnung: Export {R['stand_export']} (zweiter, unabhängiger Export 04:40 UTC mit denselben Kernzahlen), Regeln der 94 Kollektionen {R['stand_unterbaum']}, Storefront {R['stand_storefront']}. "
+      "NUR gelesen und gerechnet: im Shop wurde nichts geschrieben (gelesen wurden zwei Bulk-Exporte, die Regeln der 94 Kollektionen, die Storefront-Menge des Hubs und die Live-Mitgliedschaft der Familien-Kinder). "
+      "Alle Zahlen sind aus dem frischen Export SELBST gerechnet; `a_mitglieder.json` und `b_schreiber.json` wurden nur gegengelesen (alle Kernzahlen identisch). "
+      "Maschinenlesbar: `c_plan.json` (Ausführungsdaten), `c_rechnung.json` (alle Zahlen). Skripte: Abschnitt 12.\n")
+    w("## 0 Ergebnis in Kürze\n")
+    w("**ausfuehren = ja.** Empfohlen ist **Option A «Smartwatch-Familie ausklammern»**:\n")
+    w(f"- **Was:** die Hub-Regel von «ODER aus 13 Tag-Regeln» auf «UND» umbauen: `Tag = elektronik` UND NICHT (die 11 Bedingungen der Familie «Smartwatches & Wearables»: 5 Titel-Teilstrings, 6 Tags). Eine Schreib-Operation (`collectionUpdate`) und ein Einzel-Tag an einem Produkt.")
+    w(f"- **Wirkung:** sichtbar **{z(ka['hub_berechnet'])} → {z(A['bleibt'])}** (−{z(A['faellt_raus'])}); Waisen **0** im Teilbaum Elektronik und **0** im Hauptmenü; Kern-Kategorien **{N['kern_summe_alt_neu'][1]} von {z(N['kern_summe_alt_neu'][0])}** ({pz(N['kern_summe_alt_neu'][1], N['kern_summe_alt_neu'][0])}; die Familien-Bedingungen nehmen KEIN Kern-Produkt heraus); "
+      f"Tage bis 5'000: **{tA['stoss_gemessen_11_je_h_alle_bleiben']}** (11 je Stunde, alle Neuen bleiben im Hub = strengste Lesart) · {tA['stoss_gemessen_11_je_h_realistisch']} (11 je Stunde, nur die 79 % Neuen, die bleiben) · {tA['spitze_15_je_h_alle_bleiben']} (15 je Stunde, alle bleiben) · {tA['rate_24h']} (Tempo der letzten 24 h) · {z(int(tA['rate_7d_schnitt']))} (7-Tage-Schnitt).")
+    w("- **Warum nur A:** Im ODER-Modus geht es rechnerisch nur durch Streichen der Regel `elektronik` (sie allein hat 4'443 Mitglieder) → 966–973 Waisen. Jede andere Gruppe, die genug Luft schafft und waisenfrei ist, ist eine Familie, deren Menge schon in Kind-Kollektionen steht. Von allen geprüften Familien/Typen/Tags erfüllt nur die Smartwatch-Familie zugleich Reserve, Waisenfreiheit und Kern (Tabelle Abschnitt 3).")
+    w("- **Dauerhaft:** kein Tages-Schreiber überschreibt die Hub-Regel (selbst nachgesucht: Arbeitsbaum + origin/main); Rückweg gesichert; Wächter bekommen Schwellen ℹ️ 4'000 / ⚠️ 4'300 (statt erst 4'800) und eine Spiegel-Prüfung der 11 Bedingungen gegen die Familien-Kinder; Leiter mit Stufen 2–5 (je waisenfrei, rechnerisch vorbereitet); Folgeaufgabe: tägliche Kategorisierung neuer Elektronik.")
+    w("- **Entscheid «klassische Uhren» (22.10., delegiert):** bleiben im Hub (Begründung 3.1). **Regel `elektronik` entfernen oder einengen:** verworfen (Zahlen 3.2).\n")
+    w("## 1 Ausgangslage (eigene Messung und Neuberechnung)\n")
+    w("| Grösse | Wert | Bemerkung |\n|---|---|---|")
+    w(f"| Produkte im Export | {z(ka['produkte_export'])} (aktiv {z(AL['aktiv_gesamt_export'])}, Entwurf {z(ka['status'].get('DRAFT', 0))}, archiviert {z(ka['status'].get('ARCHIVED', 0))}) | sichtbar = aktiv und im Onlineshop veröffentlicht: {z(AL['sichtbar_gesamt'])} |")
+    w(f"| Hub sichtbar | **{z(ka['hub_berechnet'])}** | berechnet = Storefront-Paging {z(ka['hub_storefront'])} (Mengendifferenz {ka['nur_export']}/{ka['nur_storefront']}) = Admin-Zähler {z(ka['hub_berechnet'])} |")
+    w(f"| Hub alle Status | {z(N['alle_status_vorher'])} ({z(N['status_vorher']['ACTIVE'])} aktiv + {z(N['status_vorher']['DRAFT'])} Entwurf) | die Seite zeigt ihre Filter bei {z(N['alle_status_vorher'])} → für die 5'000er-Grenze zählen nur sichtbare Produkte |")
+    w(f"| Wächter-Zahl `--messen` | 4'688 | «Auf Lager» + «Nicht vorrätig»: 44 Produkte mit teils ausverkauften Varianten stehen in beiden (Messung A 04:11 UTC); Kundensicht = verschiedene Produkte = 4'644 |")
+    w(f"| Regel | ODER, 13× «Tag gleich»: `elektronik` + 12 `sort-…` | `elektronik`: {z(AL['mit_tag_elektronik'])} Mitglieder (95,7 %), davon {z(AL['nur_ueber_elektronik'])} NUR darüber; die 12 sort-Regeln liefern {AL['ohne_tag_elektronik_nur_sort']} Mitglieder ohne `elektronik` |")
+    w(f"| ohne Kind | {AL['hub_ohne_kind']} von {z(ka['hub_berechnet'])} | in keiner der 93 Kind-Kollektionen des Teilbaums (04:40: 979 — die Tag-Vergabe der Anschluss-Seiten läuft gerade) |")
+    w(f"| Typen im Hub | Elektronik 2'229 · Gadget 1'270 · Uhren 968 · Gaming-Zubehör 118 · übrige 59 | |")
+    w(f"| Zufluss | neu je Tag (createdAt, im Hub sichtbar): " + ", ".join(f"{d} {n}" for d, n in AL["neu_je_tag_14_tage"][-6:]) + f" | 7 Tage {T['n7']}, 24 h {T['n24']}, heute seit 00:00 UTC {T['heute']} in 4,7 h = {R['tempo_stoss_je_stunde']} je Stunde; seit 03:27 UTC Stillstand (Hub 04:10, 04:28, 04:36, 04:52, 05:06 und 05:08 UTC: 4'644) |")
+    w(f"| Zufluss-Mix (94 Neue, 7 Tage) | Typ Elektronik 63, Uhren 31 | 20 davon sind Smartwatches/Bänder (Titel oder Tag) und würden ausgeklammert; die übrigen {MIX['bleiben_im_hub']} bleiben: {MIX['bleibende_ohne_kind']} ohne Kind (u. a. Gaming-Tastaturen, Mäuse, Lautsprecher, Ladegeräte, Projektoren, Türklingel), 11 klassische Uhren |")
+    w("| Eichung der Rechnung | Storefront 4'644 = berechnet; NOT_CONTAINS an 3 Live-Kollektionen (haengematten 15, uhren-damen 127, uhren-herren 929) = Admin-Zähler | Substring ohne Gross/Klein, ODER/UND wie gespeichert (A hatte alle 94 Zähler geeicht, 0 Abweichung) |\n")
+    w("Wer schreibt die Hub-Regel? **Niemand** (eigene Nachsuche, nicht nur aus B übernommen): Arbeitsbaum — Dateien, die `elektronik-technik` nennen: `tote_landeseiten.py`, `links_leere_kollektionen.py`, `kollektion_gewicht.py`, `unterkat_abdeckung.py`, `homepage_katalog_rotation.py` (aus), `bigbuy_import.mjs` (nur `ensureColl`: legt an, ändert nie eine Regel; Import AUS), `koll_leer_heilen.py`, `bewertungen_prio.py`, `querbeet_kuratieren.py`, `blog_tote_links.py`, `elektronik_seo_0512.py`, `tools/elektronik_filter_wache.py` — alle lesen oder schreiben Texte/Redirects, keiner schreibt `ruleSet`. origin/main (`git grep`): `bigbuy_import.mjs`, `menu_verschieben_test.mjs`, `startseite-2710/neu_bauen.py`, `menue_elektronik_0111.mjs` (Menü), Theme-Liquid — ebenfalls kein Regelschreiber. Allgemeine Schleifen über Regeln (`kategorie_rein.py`, `kategorie_rein_2.py` CFG, `suchbegriff_kollektionen.py` KOLL, `anschluss_seiten.py`, `gruppenstempel_typ.py`, `produkttyp_vereinheitlichen.py`) bedienen feste Handle-Listen ohne den Hub. Ein Handschnitt hält also (anders als bei `sub-baby-kids` am 01.12.).\n")
+    w("## 2 Die sechs Muss-Kriterien und ihre Messvorschrift\n")
+    w("| Nr | Kriterium | Messvorschrift (so gerechnet und im Prüfer `c_pruefen.py` umgesetzt) |\n|---|---|---|")
+    w("| 1 | sichtbar nachher ≤ 4'000 und ≥ 5 Tage Luft | sichtbar = aktiv + veröffentlicht, die neue Regel erfüllt; Tage = (5'000 − sichtbar) / Zuwachs. Streng: 11 je Stunde (gemessen) = 264/Tag, ALLE Neuzugänge bleiben im Hub; ergänzend realistisch (Anteil der Neuen, der nach den Bedingungen bleibt), 24-h-Tempo, 7-Tage-Schnitt, Spitze 15 je Stunde. Muss: ≥ 5,0 in der strengen Lesart |")
+    w("| 2 | keine Waisen | sichtbar im alten Hub, nicht im neuen, in KEINER der 93 anderen Kollektionen des Menü-Teilbaums «Elektronik» (Hub nicht mitgezählt). Eigene Rechnung aus dem Export; Gegenprobe mit Shopifys Live-Mitgliedschaft (`collection.products`, `inCollection`) |")
+    w("| 3 | überlebt | kein Tages-Schreiber der Hub-Regel; Werkzeug kennt den Hub (PLAN, Rückweg), Wächter prüfen Regel-Drift und Spiegelung, keine TYPE-Bedingung (sonst Sperre in `produkttyp_vereinheitlichen`) |")
+    w("| 4 | sinnvolle Elektronik-Startseite | die 12 Kategorien, aus denen die alte Regel gebaut wurde (1'060 Produkte) bleiben zu ≥ 75 % im Hub, die fünf Beispiele (Kopfhörer, Ladegeräte, Tastaturen, Lautsprecher, Beamer) je ≥ 50 % |")
+    w("| 5 | umkehrbar | Sicherung der 13 ODER-Regeln, getesteter Rückweg, Auslöser |")
+    w("| 6 | kleine Änderung | Regeln einer Kollektion statt Massen-Tags; Zahl der Schreib-Operationen |\n")
+    w("## 3 Optionen und Urteil\n")
+    w("Ein Teil der Spalten stammt aus `c_rechnung.json`. «Kern» = die 12 Kategorien; «Beisp.» = Kopfhörer / Ladegeräte / Tastaturen / Lautsprecher / Beamer in % der alten Hub-Mitglieder der Kategorie, die bleiben. Tage = bis 5'000 bei 11 je Stunde, alle Neuen bleiben / bei 24-h-Tempo.\n")
+    w("| Option | Regeln | bleibt | raus | Waisen T / H | Kern | Beisp. % | Tage | (1) | (2) | (4) | Urteil |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for o in P["optionen"]:
+        if "kern_beispiele_prozent" in o:
+            b = o["kern_beispiele_prozent"]
+            bsp = "/".join(str(b[n]) for n in BEISPIELE)
+        else:
+            bsp = "–"
+        tage = o.get("tage_11_je_h_alle_bleiben")
+        t24 = o.get("tage_24h")
+        tg = "–" if tage is None else (f"{tage} / {t24}" if t24 else f"{tage}")
+        kr = o["kriterien"]
+        w(f"| {o['name']} | {o.get('regeln', '–')} | {o['bleibt'] if isinstance(o['bleibt'], str) else z(o['bleibt'])} | {z(o['faellt_raus']) if isinstance(o.get('faellt_raus'), int) else '–'} | {o['waisen_teilbaum']} / {o.get('waisen_hauptmenue', '–')} | {o.get('kern_12_kategorien', '–')} | {bsp} | {tg} | {jn(kr.get('1_reserve_und_tage')) if not isinstance(kr.get('1_reserve_und_tage'), str) else 'bedingt'} | {jn(kr.get('2_keine_waisen'))} | {jn(kr.get('4_kern'))} | {o['urteil']} |")
+    w("")
+    w("Waisen T / H = Teilbaum Elektronik / Hauptmenü (753 von 757 Hauptmenü-Kollektionen berechenbar; die Hauptmenü-Zahl ist eine Obergrenze). Die Zeilen A, A+, B–H sind UND-Umbauten (Tag elektronik UND NICHT …) mit dem Einzel-Tag am Rolladenmotor (die eine Waise der UND-Basis); die Waisen der Zeilen E–K bleiben Waisen.\n")
+    w("### 3.1 «Klassische Uhren aus dem Hub nehmen» (Entscheid 22.10., offen seit 47 Tagen)\n")
+    w(f"Zahlen: Typ «Uhren» im Hub {z(UZ['typ_uhren_im_hub'])}; **{UZ['faellt_mit_A_raus']} fallen schon mit Option A heraus** (sie stehen in den Smartwatch-Kindern; das sind die Smartwatches/Bänder, nicht die klassischen). Es bleiben **{UZ['bleibt_mit_A']}** Uhren: {UZ['davon_in_keinem_elektronik_kind']} in KEINEM Elektronik-Kind, {UZ['davon_in_einem_anderen_elektronik_kind']} in einem anderen Kind (Wecker/Wanduhren), alle {UZ['in_hauptmenue_kollektion_uhren']} in der Hauptmenü-Kollektion `uhren`. "
+      f"Typ «Uhren» ganz aus dem Hub (Option E/F): **185 Waisen im Teilbaum** (Kriterium 2 verletzt — sie wären nur über das Hauptmenü «Uhren» erreichbar) und die TYPE-Bedingung am Hub würde `produkttyp_vereinheitlichen.typ_regeln()` den Hub aufnehmen lassen: `sperrgrund()` meldete dann «elektronik-technik: schliesst «Uhren» aus» und blockierte `gruppenstempel_typ.py` (Elektronik → Uhren) für jedes Produkt im Hub. "
+      f"Zusätzliche Luft gegenüber A: nur −188 (4 % des Hubs) — zu wenig, um den Entscheid allein zu tragen. Ohne Typ-Regel liesse sich nur ein Marker-Tag auf 167–188 Produkte setzen (Massen-Tag, Importer-Anpassung: 11 der 94 Neuen sind klassische Uhren). **Entscheid (Betreiber hat am 07.12. delegiert): die klassischen Uhren bleiben vorerst im Hub.** Wiedervorlage bei Leiter-Stufe 3.\n")
+    w("### 3.2 «Regel `elektronik` entfernen oder einengen»\n")
+    w(f"- **Entfernen** (Option I): Hub = die 12 sort-Regeln = {z(G['bleibt'])} Produkte, **{G['waisen_teilbaum']} Waisen im Teilbaum, {G['waisen_hauptmenue']} im Hauptmenü** (Typen: Gadget 447, Elektronik 329, Uhren 185 …); dazu kein Zufluss mehr: neue Importe tragen nur `elektronik` und stünden bis zur Kategorisierung in keiner Kollektion des Elektronik-Teilbaums (heute {MIX['bleibende_ohne_kind']} von 74 bleibenden Neuen ohne Kind).")
+    w("- **Arithmetik:** im ODER-Modus enthält jede Regelmenge mit `elektronik` mindestens 4'443 Mitglieder → die Obergrenze 4'000 ist NUR ohne diese Regel erreichbar; die Teilmengen der 12 sort-Regeln allein reichen nie (zusammen nur 201 Mitglieder ohne `elektronik`).")
+    w("- **Einengen** auf `elektronik` UND ein positives Zusatz-Tag (Option K): kein einziges Tag ist waisenfrei (bester Wert 245 Waisen mit dem technischen Tag `bild-ok`; `trend` 382, `neuheit` 576, `kategorie-uhr` 799). Einengen auf Typ Elektronik (H): 649 Waisen.")
+    w("- **UND mit NICHT-Bedingungen** (Option A) ist der einzige Weg, der die Ausklammerung an die Kind-Kollektionen bindet: jedes ausgeklammerte Produkt erfüllt per Konstruktion die positive Regel eines Kindes.\n")
+    w("## 4 Empfehlung A im Detail\n")
+    w("### 4.1 Regelsatz (alt → neu)\n")
+    w("Alt: `appliedDisjunctively = true`, 13 Regeln `TAG EQUALS`: `elektronik`, `sort-powerbanks`, `sort-ladegeraete-netzteile`, `sort-kabellos-laden`, `sort-ladekabel-datenkabel`, `sort-tastaturen`, `sort-computer-maeuse`, `sort-kopfhoerer-ohrhoerer`, `sort-bluetooth-lautsprecher-boxen`, `sort-beamer-heimprojektoren`, `sort-fernbedienungen-universal`, `sort-smart-home-geraete`, `sort-konsolen-zubehoer-ladestationen`.\n")
+    w("Neu: `appliedDisjunctively = false` (UND), 12 Regeln:\n")
+    w("| # | column | relation | condition | gespiegelt aus Kind | Mitglieder allein / nur durch diese Bedingung |\n|---|---|---|---|---|---|")
+    uniq = {("TITLE", "NOT_CONTAINS", "smartwatch"): "577 / 16", ("TITLE", "NOT_CONTAINS", "fitness-tracker"): "5 / 0", ("TITLE", "NOT_CONTAINS", "fitnessarmband"): "0 / 0", ("TITLE", "NOT_CONTAINS", "fitnessuhr"): "0 / 0",
+            ("TITLE", "NOT_CONTAINS", "smart-band"): "0 / 0", ("TAG", "NOT_EQUALS", "such-smartband"): "743 / 6", ("TAG", "NOT_EQUALS", "sort-smartwatches"): "533 / 25", ("TAG", "NOT_EQUALS", "sort-fitness-tracker-smartbands"): "207 / 38",
+            ("TAG", "NOT_EQUALS", "sort-uhrenarmbaender-smartwatch"): "200 / 156", ("TAG", "NOT_EQUALS", "sort-smartwatch-zubehoer"): "27 / 14", ("TAG", "NOT_EQUALS", "sort-smartebrillen"): "8 / 8"}
+    w("| 1 | TAG | EQUALS | elektronik | (Basis: Zufluss-Tag des Importers) | 4'443 |")
+    kinder_von = {tuple(s["nicht_bedingung"]): s["kind"] for s in SPIEGEL}
+    for i, (c, r, k) in enumerate(A["regeln"][1:], start=2):
+        w(f"| {i} | {c} | {r} | {k} | {kinder_von.get((c, r, k), '?')} | {uniq.get((c, r, k), '')} |")
+    w("\nDie drei Titel-Bedingungen `fitness-tracker`, `fitnessarmband`, `fitnessuhr`, `smart-band` tragen heute keine Mitglieder allein, spiegeln aber die Titelregeln des Kindes `smartwatches-wearables` vollständig — Sinn: die Invariante «Hub-NICHT-Bedingungen = Bedingungen der Familie» lässt sich mechanisch prüfen (Wächter, Abschnitt 7) und neue Titel mit diesen Wörtern verlassen den Hub sofort.\n")
+    w("### 4.2 Erwartete Zahlen (eigene Rechnung, Export " + R["stand_export"] + ")\n")
+    w("| Zähler | vorher | nachher |\n|---|---|---|")
+    w(f"| sichtbar (Storefront = Admin aktiv) | {z(ka['hub_berechnet'])} | **{z(N['sichtbar'])}** |")
+    w(f"| Wächter-Summe `--messen` (Auf Lager + Nicht vorrätig) | 4'688 | {z(N['waerter_summe_schaetzung'][0])}–{z(N['waerter_summe_schaetzung'][1])} (Schätzung: dieselben ~1 % Doppelzählung) |")
+    w(f"| Admin `collection.productsCount` (alle Status) | {z(N['alle_status_vorher'])} | {z(N['alle_status_nachher'])} (davon Entwurf {z(N['status_nachher']['DRAFT'])}) — liegt weiter über 5'000, zählt aber nicht (siehe 1) |")
+    w(f"| ausgeklammert | – | {z(A['faellt_raus'])}: {N['fall_mit_tag_elektronik']} mit Tag `elektronik` (Smartwatch-Familie) + {N['fall_ohne_tag_elektronik']} ohne Tag (UND-Nebenwirkung, siehe 4.5) |")
+    w("| Waisen Teilbaum / Hauptmenü | 972 ohne Kind (Information) | **0 / 0** (nach dem Einzel-Tag) |")
+    w(f"| Kern 12 Kategorien | 1'060 | {N['kern_summe_alt_neu'][1]} |")
+    w(f"| Typen im Rest | – | " + ", ".join(f"{t} {z(n)}" for t, n in N["typ_rest"][:5]) + " |\n")
+    w("Live-Gegenprobe der Waisenfreiheit (Shopifys eigene Mitgliedschaft, nicht meine Regelrechnung): die 1'019 ausgeklammerten Produkte mit Tag `elektronik` stehen ALLE in den sechs Familien-Kindern (smartwatches-wearables 820, smartwatches 588, fitness-tracker-smartbands 237, uhrenarmbaender-smartwatch 246, smartwatch-zubehoer 29, smarte-brillen-ki 11 aktive Mitglieder live); von den 200 Produkten ohne Tag stehen 199 in dem Kind mit ihrem sort-Tag, das 200. («WLAN-Schalter, Tipp- & Rastfunktion») live in `wlan-geraete` und `elektronik-nach-anschluss`; die eine echte Waise («Smarter Rolladenmotor mit Zigbee», Typ Wohnen & Deko, nur Tag `sort-smart-home-geraete`, live an allen 93 Kindern per `inCollection` = in keinem) bekommt das Vorarbeit-Tag `elektronik` und bleibt im Hub.\n")
+    w("### 4.3 Kern-Kategorien\n")
+    w("| Kategorie (sort-Tag = Kind) | alt im Hub | bleibt | % |\n|---|---|---|---|")
+    for n, (a, b) in kern.items():
+        w(f"| {n} | {a} | {b} | {pz(b, a)} |")
+    w(f"| **alle 12** | {N['kern_summe_alt_neu'][0]} | **{N['kern_summe_alt_neu'][1]}** | {pz(N['kern_summe_alt_neu'][1], N['kern_summe_alt_neu'][0])} |\n")
+    w("Der Verlust (200) entsteht ausschliesslich durch die UND-Nebenwirkung: Produkte, die nur über einen sort-Tag im Hub standen (ohne `elektronik`), fallen mit heraus — in jedem UND-Umbau (Basis allein: 201). Die Familien-Bedingungen nehmen KEIN Produkt der 12 Kategorien heraus (Verlust je Kategorie 0). Alle 200 bleiben in ihrem Kind erreichbar (Tastaturen 61 im Kind, 32 im Hub). Optional (nicht Teil des Plans, Kriterium 6): ein Einzel-Tag `elektronik` an diesen 200 Produkten würde den Hub um 200 vergrössern und die Luft um 0,8 Tage verkürzen; die Gaming-Zubehör-Produkte (101) gehören ohnehin ins Kind «Gaming & VR».\n")
+    w("### 4.4 Zufluss und Tage bis 5'000\n")
+    w("| Tempo | Annahme | Luft 1'575 → Tage |\n|---|---|---|")
+    w(f"| gemessene Spitze, streng | 11 je Stunde = 264/Tag, alle Neuen bleiben | **{tA['stoss_gemessen_11_je_h_alle_bleiben']}** |")
+    w(f"| gemessene Spitze, realistisch | 264/Tag × 79 % (nach den 20 ausgeklammerten von 94) | {tA['stoss_gemessen_11_je_h_realistisch']} |")
+    w(f"| Spitze 15 je Stunde (B), streng / realistisch | 360/Tag | {tA['spitze_15_je_h_alle_bleiben']} / {tA['spitze_15_je_h_realistisch']} |")
+    w(f"| Tempo der letzten 24 h im Rest | {A['neu_in_rest']['n24']} Neue | {tA['rate_24h']} |")
+    w(f"| 7-Tage-Schnitt im Rest | {A['neu_in_rest']['n7']} Neue / 7 | {z(int(tA['rate_7d_schnitt']))} |\n")
+    w("Der Zufluss kommt in Stössen (06.12. 13, 07.12. 27, 08.12. 51 in 3,5 Stunden; zwei Wochen davor 2–19 je Tag); die Stösse folgen dem CJ-Punkte-Reset 00:00 UTC (Runner 1 meldete 03:35 «Tagesbudget erschöpft»), seit 03:27 UTC Stillstand. Beim nächsten Stoss (nach 00:00 UTC) ist der Abstand zur Grenze das, was zählt: 1'575 Produkte Luft.\n")
+    w("### 4.5 Nebenwirkungen (alle geprüft)\n")
+    w(f"- **UND-Nebenwirkung:** {N['fall_ohne_tag_elektronik']} Produkte ohne Tag `elektronik` verlassen den Hub (Gaming-Zubehör 101, Tastaturen/Mäuse/Kopfhörer/… 99); alle bleiben in ihrem Kind. 1 echte Waise → Einzel-Tag.")
+    w("- **Hub-Text und Meta:** Beschreibung (2'580 Zeichen) nennt keine Produktzahl; «Elektronik im Überblick» verlinkt «Smartwatches & Wearables» weiterhin; das Meta «… Powerbanks, Kopfhörer, Smartwatches, Drohnen, Beamer …» beschreibt die Rubrik Elektronik, nicht den Inhalt des Produktrasters → **keine Textänderung nötig** (Entscheid; `elektronik_seo_0512.py` Hub-Eintrag Z. 452 bleibt).")
+    w(f"- **Menü:** unverändert (kein `menuUpdate`); «Smartwatches & Wearables» bleibt im Menü Elektronik und im Hauptmenü «Uhren». Die 114 Weiterleitungen auf `/collections/elektronik-technik` bleiben gültig (Handle ändert sich nicht).")
+    w(f"- **`unterkat_abdeckung.py` (wöchentlich):** die Quote «Hub-Mitglieder ohne Kind» steigt formal von {pz(AL['hub_ohne_kind'], ka['hub_berechnet'])} auf {pz(AL['hub_ohne_kind'], N['sichtbar'])} (Zähler bleibt, Nenner sinkt: die ausgeklammerte Familie war zu 100 % in Kindern); sie war schon über der Schwelle 20 % (⚠️) und bleibt es — kein neuer Alarm, aber Anlass für die Folgeaufgabe F1.")
+    w("- **Google/Merchant/Kanäle:** Kollektionsmitgliedschaft ändert keinen Produktstatus; Hub bleibt in 9 Kanälen. **Kollektionen-Kurator-Skripte** (`querbeet_kuratieren`, `bewertungen_prio`) lesen den Hub als «Welt»: Smartwatches kommen dort nicht mehr vor — gewollt (eigene Welt `smartwatches-wearables`).")
+    w("- **Sortierung MANUAL:** Seite 1 zeigt die ältesten verbleibenden Mitglieder; nach dem Schnitt Seite 1 per WebFetch ansehen (Schritt 7). Neue Ware hängt hinten an.\n")
+    w("## 5 Ausführbare Spezifikation\n")
+    w("Reihenfolge fest; jeder Schritt hat ein Abbruchkriterium. Container-Neustarts (etwa alle 25 Minuten): Schritt 5 ist nach dem Rücklesen idempotent — nach einem Abbruch NIE blind erneut schreiben, sondern zuerst `c_pruefen.py --nachher` (liest die Live-Regel).\n")
+    for s in SCHRITTE:
+        w(f"**Schritt {s['nr']} — {s['was']}.** {s['wie']}" + (f" _Abbruch/Rückweg, wenn:_ {s['abbruch_wenn']}" if s["abbruch_wenn"] else ""))
+        w("")
+    w("Zielregel (Eingabe `ruleSet` von `collectionUpdate`, id `" + HUB_ID + "`):\n")
+    w("```json\n" + json.dumps(ZIEL, ensure_ascii=False, indent=1) + "\n```\n")
+    w("Vorarbeit-Tag (Schritt 2):\n")
+    w("```graphql\nmutation { tagsAdd(id: \"" + FIX["id"] + "\", tags: [\"elektronik\"]) { node { ... on Product { tags } } userErrors { message } } }\n```\n")
+    w("Gates (aus `c_plan.json` «ausfuehrung.grenzen»): sichtbar nachher 3'000–4'000; Admin-Zähler (aktiv) 3'300–3'700 und zweimal gleich; Abweichung Export-Rechnung ↔ Live ≤ 5; Waisen 0; Kern ≥ 75 % (Beispiele je ≥ 50 %); Eichung ≤ 3.\n")
+    w("## 6 Code-Änderungen (Datei, Stelle, was, Test)\n")
+    w("Nur Python-Dateien ändern sich → der Aufseher (`fixer_keepalive.sh`) muss NICHT neu gestartet werden (er ruft die Wächter bei jedem Lauf frisch auf, Z. 1830–1839 und `tools/taegliche_pruefungen.py` Z. 57/59). Änderungen an `automation/kategorien_anlegen.mjs`, `lib/kategorien.mjs`, `lib/menue_plan.mjs` sind NICHT nötig (der Hub steht nicht in KATEGORIEN) — sie lägen ohnehin nur auf origin/main (PR).\n")
+    w("| # | Datei | Stelle | Was | Test |\n|---|---|---|---|---|")
+    for i, c in enumerate(CODE, 1):
+        w(f"| {i} | `{c['datei']}` | {c['stelle']} | {c['was']} | {c['test']} |")
+    w("")
+    w("Reihenfolge der Umsetzung: 1) `filtergrenze_reparieren.py` (Tor `hub_waisen`, TITLE, Warteschleife, `--zurueck <Handle>`, `NUR`), 2) Wächter, 3) Selbsttests grün, 4) erst dann Schritt 4/5. `c_pruefen.py` (fertig, getestet: Selbsttest + `--vorher` mit zwei Exporten) braucht keine Änderung.\n")
+    w("## 7 Wächter und Schwellen\n")
+    for k, v in WAECHTER.items():
+        w(f"- **{k}:** {v}")
+    w("")
+    w("Spiegel-Prüfung (täglich, `filtergrenze_wache.py`): für jede der 11 NICHT-Bedingungen muss das Kind existieren, eine Smart-Kollektion sein, ODER-Satz oder Einzelregel tragen, die positive Gegenbedingung enthalten und im Menü-Teilbaum des Hubs stehen; ausserdem Live-Regel des Hubs = PLAN (`gleich()`). Zuordnung (aus `c_plan.json` «ausfuehrung.spiegel»):\n")
+    w("| NICHT-Bedingung | Kind | positive Kind-Regel |\n|---|---|---|")
+    for s_ in SPIEGEL:
+        w(f"| {' '.join(s_['nicht_bedingung'])} | {s_['kind']} | {' '.join(s_['kind_regel_positiv'])} |")
+    w("")
+    w("## 8 Dokumentation\n")
+    w("| Datei | Was |\n|---|---|")
+    for d_ in DOKU:
+        w(f"| `{d_['datei']}` | {d_['was']} |")
+    w("")
+    w("## 9 Rückweg\n")
+    w(f"- **Quelle:** {RUECKWEG['quelle_regel']}.")
+    w(f"- **Mit Werkzeug:** `{RUECKWEG['befehl_werkzeug']}`.")
+    w("- **Ohne Werkzeug:**\n\n```bash\n" + RUECKWEG["befehl_ohne_werkzeug"] + "\n```\n")
+    w(f"- **Danach:** {RUECKWEG['danach']}")
+    w("- **Auslöser:** " + "; ".join(RUECKWEG["ausloeser"]) + ".")
+    w(f"- **Dauer:** {RUECKWEG['dauer']}\n")
+    w("## 10 Dauerhaftigkeit: wer könnte die Änderung entwerten?\n")
+    w("| Möglicher Verursacher | Wirkung | Schutz |\n|---|---|---|")
+    w("| `cj_category_fill.mjs`, `cj_trending_import.mjs` (Zufluss, Tag `elektronik`) | der Hub wächst weiter mit allen Neuen, die keine NICHT-Bedingung treffen (20 von 94 treffen sie: alle Smartwatches) | keine Änderung nötig; Schwellen ℹ️ 4'000 / ⚠️ 4'300; Leiter |")
+    w("| `suchbegriff_kollektionen.py` (täglich ab 06:00 UTC, Feeder `such-smartband`) | hängt Tags nur an (`feeder_regel` entfernt nie eine Bedingung; Sicherung `dropship/_feeder_regeln_alt.json`); Produkte mit `such-smartband` verlassen den Hub UND stehen im Kind — konsistent | Spiegel-Prüfung meldet, falls ein Handwerkzeug eine Kind-Regel verkürzt |")
+    w("| `anschluss_seiten.py` (Tags `anschluss-*`, läuft gerade über Neuimporte) | berührt die 11 Bedingungen nicht | – |")
+    w("| `gruppenstempel_typ.py` (Typ Elektronik → Uhren, alle 20 h), `produkttyp_vereinheitlichen.py` | die neue Regel hat KEINE TYPE-Bedingung → `typ_regeln()` nimmt den Hub nicht auf, keine neue Sperre | Test in der Nachprüfung: Typwechsel eines Hub-Produkts nicht blockiert (Stichprobe `sperrgrund`) |")
+    w("| `kategorie_rein_2.py` (täglich, CFG) | Hub nicht in CFG → schreibt die Regel nicht; ein CFG-Eintrag wäre der einzige Weg, wie ein Tageslauf den Schnitt binnen 24 h überschriebe | Kommentar in CFG (Abschnitt 6) |")
+    w("| `kategorien_anlegen.mjs` PHASE=sammlungen (origin/main, Handwerkzeug) | Hub nicht in KATEGORIEN; könnte aber Familien-Kinder auf EINE Tag-Regel umstellen → Titelbedingungen im Kind weg, Hub-NICHT-Bedingungen blieben → Waisen | Spiegel-Prüfung (täglich) |")
+    w("| `filtergrenze_reparieren.py` (Handwerkzeug) | `--zurueck` ohne Handle würde auch die anderen drei PLAN-Schnitte zurückdrehen | Handle-Filter (Abschnitt 6) |")
+    w("| Container-Neustart / Snapshot-Rückfall (Journal 25.08.) | ein alter Snapshot ändert Shop-Daten nicht (Regel liegt bei Shopify) | Schritt 5 nach Neustart nicht wiederholen, erst lesen |\n")
+    w("## 11 Leiter und Folgeaufgaben\n")
+    w("Wenn der Hub trotz allem wieder auf ≥ 4'000 steigt: die nächste Stufe wird nach dem Muster von Schritt 4–7 geschrieben (NICHT-Bedingungen anhängen, `ERWARTET_SPANNE` anpassen). Alle Stufen sind gegen den Export waisenfrei gerechnet (Waisen 0) und kosten wenig Kern:\n")
+    w("| Stufe | zusätzlich ausklammern | NICHT-Bedingungen neu | bleibt | zusätzlich raus | Kern | Tage (11/h streng) | Tage (24 h) | Bemerkung |\n|---|---|---|---|---|---|---|---|---|")
+    w(f"| 1 | Smartwatch-Familie (JETZT) | 11 | {z(A['bleibt'])} | {z(A['faellt_raus'])} | {N['kern_summe_alt_neu'][1]} | {tA['stoss_gemessen_11_je_h_alle_bleiben']} | {tA['rate_24h']} | siehe oben |")
+    for l in LEITER:
+        w(f"| {l['stufe']} | {l['familie']} | {len(l['neue_nicht_bedingungen'])} | {z(l['bleibt'])} | {z(l['zusaetzlich_raus'])} | {l['kern_12_kategorien_neu']} | {l['tage_11_je_h_alle_bleiben']} | {l['tage_24h']} | {l['bemerkung']} |")
+    w("\nDie Leiter verlängert die Luft nur um je 0–1,3 Tage beim Stosstempo (Haushaltsgadgets, Sicherheit, Büro lenken keine Neuware ab): sie ist ein Notanker, KEINE Dauerlösung. Die Dauerlösung ist die Kategorisierung der Neuware:\n")
+    w(f"- **F1 (empfohlen, Folgeauftrag):** tägliche Kategorisierung neuer Elektronik nach dem Muster von `suchbegriff_kollektionen.py` (`TAGE=2`, Titelmuster → `sort-…`-Tag des passenden Kindes). Beleg: {MIX['bleibende_ohne_kind']} der 74 bleibenden Neuen der letzten 7 Tage stehen in KEINEM Kind, obwohl sie Kerngeräte sind (Gaming-Tastaturen, Mäuse, Bluetooth-Lautsprecher, Ladegeräte, Projektoren, Türklingel) — sie sind in den Kinder-Seiten unsichtbar und blähen den Hub. Mit Tags landen sie im Kind und können (Stufe n der Leiter) ausgeklammert werden; die Quote «ohne Kind» (`unterkat_abdeckung`, heute 21 %) sinkt.")
+    w("- **F2 (optional):** `filtergrenze_reparieren.py --leiter` — schreibt bei ≥ 4'300 selbst die nächste Stufe (nur mit `LEITER=1`, nach Waisen-Tor und Sicherung). Nicht Teil dieses Plans (automatische Regelschreibung am Live-Hub braucht eigene Abnahme).")
+    w("- **F3:** klassische Uhren (Abschnitt 3.1) erneut bewerten, wenn Stufe 3 erreicht wird.")
+    w("- **F4:** `tools/elektronik_filter_wache.py --messen` zählt «Auf Lager» + «Nicht vorrätig» doppelt (44) — Wächter-Zahl 1 % zu hoch; die Schwelle ist dadurch konservativ, eine Korrektur ist nicht nötig.\n")
+    w("## 12 Rechenweg, Belege, Unbelegtes\n")
+    w("| Schritt | Skript (alle in diesem Ordner, nur lesend) | Ergebnis |\n|---|---|---|")
+    w("| frische Regeln der 94 Kollektionen | `c_lesen.py` (nutzt `a_unterbaum.py`) | Scratchpad `c0812/unterbaum_frisch.json` |")
+    w("| frischer Voll-Export (Bulk-Lese-Abfrage) | `a_export.py` | Scratchpad `c0812/katalog.json` (57 MB, nicht im Repo) |")
+    w("| Storefront-Menge des Hubs | `a_storefront.py` | Scratchpad `c0812/sf_hub_c.json` |")
+    w("| Rechenbausteine | `c_kern.py` | Regelauswertung (Shopify-Semantik, geeicht) |")
+    w("| alle Optionen | `c_rechnen.py`, `c_rechnen2.py` | `c_rechnung.json` |")
+    w("| Gegenprobe mit Shopifys Live-Mitgliedschaft | `c_gegenprobe.py` | Scratchpad `c0812/gegenprobe_live.json` |")
+    w("| Sicherung der alten Regel | `c_sicherung.py` | `c_sicherung_hub_regel_vorher.json` |")
+    w("| Plan | `c_plan.py` | `c_plan.json`, `c_plan.md` |")
+    w("| Vorher-/Nachher-Prüfer für die Ausführung | `c_pruefen.py` (`--vorher`, `--nachher`, `--rueckweg`, `--selbsttest`) | GO/NO-GO, OK/ROLLBACK |\n")
+    w("Wiederholen: `python3 c_lesen.py` → `python3 a_export.py <Scratchpad>/c0812/katalog.json` (vorher `.zustand.json` löschen) → `python3 a_storefront.py elektronik-technik <Scratchpad>/c0812/sf_hub_c.json` → `python3 c_rechnen.py` → `python3 c_rechnen2.py` → `python3 c_gegenprobe.py` → `python3 c_plan.py`.\n")
+    w("**Unbelegt / offen:** (1) Ob Shopify die 5'000 an den verschiedenen Produkten (4'644) oder an der Wächter-Summe (4'688) misst — Plan rechnet streng mit 4'000 Obergrenze, der Unterschied (1 %) ist eingerechnet. (2) Die tatsächliche Dauer der Shopify-Neuberechnung bei 6'418 Mitgliedern (bei den drei früheren Schnitten 1–12 Minuten). (3) Wer den Hub um 04:05:19Z geändert hat (`updatedAt`; Regel unverändert) — kein Einfluss auf den Plan. (4) Das Verhalten der Anschluss-Tag-Vergabe, die zwischen 04:40 und 05:06 UTC 20 weitere Produkte erfasste (Option B wurde dadurch 20 kleiner) — berührt Option A nicht. (5) Live-Regel und Zähler können sich bis zur Ausführung ändern; `c_pruefen.py --vorher` rechnet unmittelbar vor dem Schreiben neu.\n")
+    return "\n".join(md)
+
+
+open(os.path.join(HIER, "c_plan.md"), "w", encoding="utf-8").write(baue_md())
+print("c_plan.md geschrieben,", os.path.getsize(os.path.join(HIER, "c_plan.md")), "Bytes")

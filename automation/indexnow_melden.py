@@ -128,6 +128,9 @@ def protokoll(n, status, text):
 
 
 def main():
+    if "--help" in sys.argv or "-h" in sys.argv:         # 08.12.2026: vorher startete `--help` einen ECHTEN Lauf (alle 61'403 Seiten gelesen, 502 an Bing gemeldet)
+        print(__doc__)
+        sys.exit(0)
     print(f"START {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}", flush=True)
     if "--probe" in sys.argv:
         s, t = melden([f"https://{HOST}/"])

@@ -70,6 +70,10 @@ PRUEFUNGEN = [
     # 08.12.2026 Kollektionstexte-Zufallsversuch 1207: das Dokument (dropship/KOLLEKTIONSTEXTE-1207.md, Schritt 4) verspricht «täglich lesend --wache», aber nichts rief sie auf (gemessen:
     # kein Treffer in automation/, tools/, Aufseher). Lesemodus (≈ 30 s, schreibt nichts): jeder behandelte Abschnitt genau 1×, Schutzblöcke heil; Exit 1 + ⚠️-Zeile, wenn einer fehlt.
     ("KOLL-TEXTE-1207", ["python3", "automation/kollektionstexte_1207.py", "--wache"], "exit", "--wache"),
+    # 08.12.2026 Kollektionstexte Batch 10 (neun grosse Kollektionen, dropship/KOLLEKTIONSTEXTE-BATCH10-0812.md): dieselbe Wache — Abschnitt genau 1×, Schutzblöcke heil;
+    # Exit 1 + ⚠️-Zeile «KOLL-TEXTE-BATCH10: …», wenn ein Theme-/Shop-Schreiber ihn überschreibt. Dazu der hermetische Selbsttest (109 Prüfungen, 66/66 Mutanten).
+    ("KOLL-TEXTE-BATCH10", ["python3", "automation/kollektionstexte_batch10_0812.py", "--wache"], "exit", "--wache"),
+    ("KOLL-TEXTE-BATCH10-TEST", ["python3", "automation/kollektionstexte_batch10_0812.py", "--selbsttest"], "exit", "--selbsttest"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
