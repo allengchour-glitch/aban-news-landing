@@ -339,6 +339,13 @@ fi
 # 19.10.2026: PLATTE — Zeile «PLATTE: frei X GB · .git …» in jeder Meldung; packt lose Git-Objekte (> 1 GiB oder > 20'000), sonst wuchs .git
 #    auf 13 GB bei 2,0 GB frei (gc.auto=0, nie ein repack). Entscheidet nach dem ZUSTAND, nicht nach touch (automation/platte_wartung.sh).
 timeout 120 bash "$REPO/automation/platte_wartung.sh" 2>/dev/null || echo "PLATTE: unklar (platte_wartung.sh fehlgeschlagen oder > 120 s)"
+# 08.12.2026: TOKEN-MUSTER — hielten die Committer (autocommit.sh, git_sichern.sh) in den letzten 24 h Dateien zurück, weil sie ein Token-Muster tragen
+#    (GitHub Push Protection würde den ganzen Push blocken, Anlass 08.12. 01:25 UTC), steht das hier als ⚠️: Muster entfernen oder in zwei Literale teilen.
+#    Tor: automation/lib/git_aufloesen.sh (token_staged_entfernen), Test mit Mutationsprobe: automation/test_token_muster_gate.sh.
+TMG=/tmp/token_muster_gesperrt.log
+if [ -s "$TMG" ] && [ $(( $(date +%s) - $(stat -c %Y "$TMG" 2>/dev/null || echo 0) )) -lt 86400 ]; then
+  echo "⚠️ TOKEN-MUSTER: Committer hielt Dateien zurück (Push Protection): $(tail -1 "$TMG" | cut -c1-220)"
+fi
 #    (Die Server-Geheimnisdatei /etc/luxe/secrets.env wird seit 13.10.2026 ganz oben geladen, vor den /tmp-Zugangsdateien.)
 #    Text-KI vorhanden? (für Grind/Such-Runner, Abschnitte 2/3) — früh berechnet, damit es auch im Vorrang-Fenster gilt.
 # 06.12.2026 (Gegenlesung SEC-5): EINE Zählung für beide Stellen (automation/lib/ki_da.sh: jeder Groq-Platz, GROQ_API_KEYS_EXTRA, KIMI, DEEPSEEK, GEMINI, /tmp/gemini_key) — vorher zählte der Aufseher nur Plätze 1–3,

@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-07T05:14:45Z",
- "aktiv": 58344,
- "ausreisser": 35,
+ "stand": "2026-12-08T01:27:09Z",
+ "aktiv": 58892,
+ "ausreisser": 34,
  "neu_24h": 3,
- "auswahl_offen": 2,
+ "auswahl_offen": 0,
  "regel": {
   "min_preis": 100.0,
   "faktor": 8.0,
@@ -14,7 +14,7 @@
   "elektro-scooter-klappbar-4-rader-20-km-h-231424",
   "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
   "hexagonaler-gummieinsatz-dumbbell-12-5-kg-39a41a",
-  "faltbarer-transparenter-schuhregal-aus-plastik-607700",
+  "verstellbare-hantel-mit-metallgewichten-323328",
   "verstellbare-zement-hantel-mit-gummibeschichtu-285440",
   "kinder-elektro-feuerwehrauto-fga41607",
   "lostrommel-plexiglas-fga60552",
@@ -28,28 +28,27 @@
   "elektrische-oberfrase-mit-fasen-und-trimmfunkt-604700",
   "stativ-querstange-fur-kamera-handy-087616",
   "pneumatisches-handpackgerat-a19-602800",
-  "wandkalender-mit-wifi-digitaluhr-623800",
+  "aluminium-beauty-trolley-mit-rollen-567296",
   "vollautomatische-elektrische-bindemaschine-600400",
+  "wandkalender-mit-wifi-digitaluhr-623800",
   "industrieller-abseil-und-rettungsschutz-945664",
+  "lotus-armband-aus-sterlingsilber-637600",
   "cremeweisse-pfingstrosen-blumen-olgemalde-610600",
-  "ultra-hd-smart-projector-615600",
   "2-kw-standheizung-fur-auto-lkw-und-wohnmobil-606600",
   "rechteckige-tontopf-629000",
   "verstellbare-hantel-fur-vielseitiges-training-858816",
   "digitaler-messschieber-fur-perlen-edelsteine-627800",
-  "ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700",
-  "elektrischer-zaunverstarker-mit-doppelanzeige-100736",
+  "ultra-hd-smart-projector-615600",
   "edelstahl-hantel-mit-beschichtung-399040",
   "spezialwerkzeug-set-fur-motor-timing-22-teilig-621800",
+  "ev-ladebox-mit-fahrzeug-und-haushaltsanschluss-616700",
   "heissluftfritteuse-mit-zwei-sichtfenster-fache-613400",
   "kinderzimmer-deckenleuchte-mit-led-rucklicht-619776",
-  "kabelloses-omnidirektionales-konferenzmikrofon-622500",
-  "kabelmikrofon-941440",
-  "hd-wlan-tragbarer-handy-projektor-073216"
+  "kabelloses-omnidirektionales-konferenzmikrofon-622500"
  ],
  "variantenverhaeltnis": {
-  "produkte": 1527,
-  "varianten": 7609,
+  "produkte": 1512,
+  "varianten": 7471,
   "max": 135.5,
   "handles": [
    "holz-fotorahmen-aus-schwarzer-walnuss-rechteck-605400",
@@ -88,7 +87,6 @@
    "kugel-anhanger-form-fur-diy-schmuck-04fe4f",
    "sitzkissenbezug-aus-weichem-samt-613300",
    "interaktives-katzenspielzeug-mit-fernbedienung-503744",
-   "personalisiertes-herz-armband-fur-damen-604000",
    "kissenbezug-aus-baumwolle-fur-auto-3-teiliger-425152",
    "boho-jacke-fiore-bluten-stickerei-bindeband",
    "mobelgriff-mit-transparentem-kristall-cc3663",
@@ -151,7 +149,8 @@
    "niedliche-schmetterlings-lesezeichen-818816",
    "faltbare-babybadewanne-mit-temperaturanzeige-458112",
    "gestreifter-flanell-kissenbezug-162752",
-   "titanstahl-halskette-mit-rundem-anhanger-636400"
+   "titanstahl-halskette-mit-rundem-anhanger-636400",
+   "fahrradhelm-fur-herren-360576"
   ]
  }
 }

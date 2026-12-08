@@ -315,7 +315,9 @@ def _auswerten(status, text):
     """Rein: (art, daten, grund, warte_s). art: 'ok' | 'gedrosselt' | 'wiederholen' | 'fatal'."""
     if status == 429:
         return "gedrosselt", None, "HTTP 429", 10.0
-    if status is None or status >= 500:
+    if status is None:
+        return "wiederholen", None, f"Netzfehler: {str(text)[:200]}", 5.0
+    if status >= 500:
         return "wiederholen", None, f"HTTP {status}: {str(text)[:200]}", 5.0
     if status != 200:
         return "fatal", None, f"HTTP {status}: {str(text)[:200]}", 0.0
@@ -1043,9 +1045,15 @@ def gruppe_zurueck(m, c):
     zeilen = []
     erg = m.zurueck_lauf(led2, shop2, scharf=True, ausgabe=zeilen.append)
     c.gleich("G5 Tag von Hand schon entfernt: kein tagsRemove dafür, «schon weg»", (erg["schon_weg"], erg["entfernt"], [s[0] for s in shop2.schreib].count("tagsRemove")), (1, 1, 1))
-    del shop2.p[ECHTE_HANDLES[1]]
     erg = m.zurueck_lauf(m.Ledger(None), shop2, scharf=True, ausgabe=keine)
     c.gleich("G5 leeres Ledger: nichts zu tun", erg["eigene"], 0)
+    led2b = m.Ledger(None)
+    led2b.anhaengen(ECHTE_HANDLES[1], "gid://shopify/Product/101", "Restricted adult content", "google-gesperrt-adult", "getaggt", 0)
+    del shop2.p[ECHTE_HANDLES[1]]
+    zeilen = []
+    erg = m.zurueck_lauf(led2b, shop2, scharf=True, ausgabe=zeilen.append)
+    c.gleich("G5 Produkt fehlt: gemeldet, kein tagsRemove, Ledger bekommt «fehlt»", (erg["fehlt"], erg["entfernt"], [z["aktion"] for z in led2b.zeilen]), (1, 0, ["getaggt", "fehlt"]))
+    c.wahr("G5 die Ausgabe nennt das fehlende Handle", any("FEHLT" in z and ECHTE_HANDLES[1] in z for z in zeilen))
     # Rücklesen negativ im Rückweg
     led3 = m.Ledger(None)
     shop3 = AttrappeShop(m, vier_produkte()[:1])
@@ -1110,7 +1118,7 @@ def gruppe_transport(m, c):
     gedrosselt = json.dumps({"errors": [{"message": "Throttled", "extensions": {"code": "THROTTLED"}}],
                              "extensions": {"cost": {"requestedQueryCost": 100, "throttleStatus": {"maximumAvailable": 2000, "currentlyAvailable": 20, "restoreRate": 100}}}})
 
-    def lauf(antworten, **extra):
+    def lauf(antworten):
         liste = list(antworten)
         stand = {"post": 0}
         zeit, nach = FalscheZeit(), []
@@ -1125,7 +1133,7 @@ def gruppe_transport(m, c):
             if isinstance(a, BaseException):
                 raise a
             return a
-        with patcht(m, _post=post, time=zeit, nachlauf=lambda d: nach.append(d), lies_token=lambda: "tok-probe-1234567890", **extra):
+        with patcht(m, _post=post, time=zeit, nachlauf=lambda d: nach.append(d), lies_token=lambda: "tok-probe-1234567890"), contextlib.redirect_stdout(io.StringIO()):
             try:
                 d = m.gql("query{x}")
                 fehler = None
@@ -1149,12 +1157,12 @@ def gruppe_transport(m, c):
     c.gleich("T5 Fehler ohne THROTTLED: sofort ShopFehler mit dem Text von Shopify, keine Wiederholung", (n, schlaf, bool(fehler and "Access denied" in fehler and "GraphQL-Fehler" in fehler)), (1, [], True))
     d, fehler, n, schlaf, nach = lauf([(401, "Unauthorized")])
     c.gleich("T6 HTTP 401: sofort ShopFehler mit Code, keine Wiederholung", (n, bool(fehler and "HTTP 401" in fehler)), (1, True))
-    d, fehler, n, schlaf, nach = lauf(["das ist kein json"] and [(200, "das ist kein json"), (200, ok)])
+    d, fehler, n, schlaf, nach = lauf([(200, "das ist kein json"), (200, ok)])
     c.gleich("T7 kein JSON, dann ok: einmal wiederholt", (d and d["data"], n), ({"x": 1}, 2))
     d, fehler, n, schlaf, nach = lauf([ConnectionResetError("Verbindung zurückgesetzt"), (200, ok)])
     c.gleich("T8 Netzfehler, dann ok: einmal wiederholt", (d and d["data"], n, schlaf), ({"x": 1}, 2, [5.0]))
     d, fehler, n, schlaf, nach = lauf([ConnectionResetError("a"), ConnectionResetError("b"), TimeoutError("c")])
-    c.wahr("T9 dreimal Netzfehler: ShopFehler mit dem Grund der letzten Antwort", fehler and "TimeoutError" in fehler)
+    c.wahr("T9 dreimal Netzfehler: ShopFehler mit dem Grund der letzten Antwort", fehler and "Netzfehler" in fehler and "TimeoutError" in fehler)
     d, fehler, n, schlaf, nach = lauf([(200, gedrosselt)] * 12)
     c.wahr("T10 dauerhaft gedrosselt: nach DROSSEL_MAX+1 Anfragen ShopFehler «dauerhaft gedrosselt»", fehler and "dauerhaft gedrosselt" in fehler and n == m.DROSSEL_MAX + 1)
     d, fehler, n, schlaf, nach = lauf([(200, json.dumps({"data": {"x": 1}, "errors": [{"message": "teilweise"}]}))])
@@ -1468,7 +1476,7 @@ MUTANTEN = [
     ("Rücklesen ausgebaut", 'if nach is None or tag.lower() not in {t.lower() for t in nach["tags"]}:', "if False:"),
     ("schon-Zeile bei jedem Lauf (Ledger wächst)", 'if scharf and ledger.letzte_aktion(handle, tag) not in ("getaggt", "schon"):', "if scharf:"),
     ("Kanalstatus vorher immer 0", "kanal_vorher = {h: (1 if p and p[\"im_kanal\"] else 0) for h, p in live.items()}", "kanal_vorher = {h: 0 for h, p in live.items()}"),
-    ("Eimer-Etikette ausgebaut", "            nachlauf(d)\n", ""),
+    ("Eimer-Etikette ausgebaut", "            nachlauf(d)\n", "            pass\n"),
     ("THROTTLED wird nicht wiederholt", 'if fehler and "THROTTLED" in json.dumps(fehler).upper():', "if False:"),
     ("Fehler ohne Grund (Text von Shopify fehlt)", '"GraphQL-Fehler: " + json.dumps(fehler, ensure_ascii=False)[:300]', '"GraphQL-Fehler"'),
     ("tagsAdd mit einem zweiten Tag", '{"id": pid, "t": [tag]}', '{"id": pid, "t": [tag, "nicht-bewerben"]}'),

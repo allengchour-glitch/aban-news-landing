@@ -17632,3 +17632,4 @@ wandbehang-mit-handgewebten-blumen-quasten-611900	2607281200251612500	16	7.69	ok
 einfache-rolo-kette-622700	2607290532431623300	16	4.50	ok	landeseite
 elegantes-rundhals-kleid-633600	2607290341201634200	16	12.36	ok	landeseite
 farbblock-midi-kleid-624100	2607280948111624800	16	9.29	ok	landeseite
+wasserdichter-fahrradtasche-625400	2607290333451626300	16	6.51	ok	landeseite

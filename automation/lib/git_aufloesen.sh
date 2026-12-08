@@ -34,3 +34,24 @@ aufloesen() {
   return 0
 }
 marker() { git grep -l -E "^(<<<<<<< |>>>>>>> )" HEAD -- dropship/ 2>/dev/null | head -5; }
+
+# 08.12.2026: GitHub Push Protection («GH013 Push cannot contain secrets») blockt den GANZEN Push, sobald EIN Commit ein Token-Muster
+# trägt — auch einen erfundenen Test-Wert. Gemessen 08.12. 01:25 UTC: ein Selbsttest eines Agenten enthielt «shpat_» + 32 Hex als Attrappe,
+# zwei Commits blieben lokal liegen (Neustart = verloren), jeder weitere Push scheiterte. Darum: vor jedem Commit die gestagten ZEILEN auf
+# die Muster der hier benutzten Dienste prüfen und betroffene Dateien aus dem Index nehmen (der Arbeitsbaum bleibt, nichts geht verloren).
+# Ausgabe: je Datei eine Zeile. Gegenprobe + Mutationsprobe: automation/test_token_muster_gate.sh.
+token_muster() {
+  echo 'shp(at|ss|ca|pa)_[0-9a-fA-F]{32}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36}|gsk_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|(sk|rk)_live_[A-Za-z0-9]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+}
+token_staged_entfernen() {
+  local m f
+  m=$(token_muster)
+  git diff --cached -U0 2>/dev/null | grep -E '^\+' | grep -Eq "$m" || return 0     # schneller Weg: nichts im Index trägt ein Muster
+  git diff --cached --name-only -z 2>/dev/null | while IFS= read -r -d '' f; do
+    if git diff --cached -U0 -- "$f" 2>/dev/null | grep -E '^\+' | grep -Eq "$m"; then
+      git reset -q -- "$f" 2>/dev/null
+      echo "$f"
+    fi
+  done
+  return 0
+}

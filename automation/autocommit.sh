@@ -43,6 +43,14 @@ if [ "${1:-}" = "--einmal" ]; then
   git add -A dropship/ 2>/dev/null
   git add -- social/_tt_trend_verlauf.txt social/_musik_verlauf.txt 2>/dev/null   # 19.10.: Anhänge-Ledger der Musik-Rotation (Prüfung: sonst nur lokal, Rewind/Neustart verliert die Rotation)
   python3 "$(git rev-parse --show-toplevel)/automation/ledger_schrumpf_tor.py" --staged >> /tmp/ledger_schrumpf.log 2>&1 || true   # 15.10.: Ledger-Schrumpf-Tor
+  # 08.12.2026: Token-Muster-Tor — GitHub Push Protection blockt sonst den GANZEN Push (ein erfundener Test-Token in einer Datei hielt zwei Commits
+  # lokal fest). Betroffene Dateien kommen aus dem Index (Arbeitsbaum bleibt); die Meldung steht im Log und in /tmp/token_muster_gesperrt.log
+  # (engine_keepalive.sh zeigt sie als ⚠️ TOKEN-MUSTER). Test: automation/test_token_muster_gate.sh.
+  GESPERRT=$(token_staged_entfernen)
+  if [ -n "$GESPERRT" ]; then
+    echo "$(date -u +%H:%M) ⛔ Token-Muster in: $(echo $GESPERRT | tr '\n' ' ')— nicht committet"
+    printf '%s\t%s\n' "$(date -u +%FT%TZ)" "$(echo $GESPERRT | tr '\n' ' ')" >> /tmp/token_muster_gesperrt.log
+  fi
   if ! git diff --cached --quiet 2>/dev/null; then
     git commit -q -m "CJ-Ledger auto [skip ci]" 2>/dev/null
     git fetch -q origin "$BRANCH" 2>/dev/null
