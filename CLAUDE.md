@@ -380,7 +380,7 @@ Ledger verhindern jede Wiederholung (plattformübergreifend). 29 ready in reels_
   `/tmp/meta_page_token`, IG-ID `/tmp/meta_ig_id` (17841480560863361, @luxestyle.ch), App `1680844973132194`
   (`/tmp/meta_app_id`/`/tmp/meta_app_secret`, 600, NIE committen). IG+FB-Posting läuft. ~~Threads bleibt aus.~~ Threads wieder an seit 18.10. (Betreiber «3 ja»); KI-Stimme in den ChatGPT-Videos ebenfalls «ja» (18.10., «2 ja») — Hausregel «ohne Voiceover» gilt weiter für die eigene Pipeline.
 - **Poster-ENV:** `IG_USER_ID`=$(cat /tmp/meta_ig_id) · `FB_PAGE_ID`=1049840534888592 · `META_ACCESS_TOKEN`=$(cat /tmp/meta_page_token) · `SKIP_THREADS=1`.
-- **`automation/cj_video_reel_engine.mjs`:** CJ-Produktvideos (Shopify tag:video-hit mit echtem VIDEO-media) →
+- **`automation/cj_video_reel_engine.mjs`:** CJ-Produktvideos (seit v2 22.09.: CJ direkt per Produkt-ID aus der SKU «CJ-<pid>» + Shopify-VIDEO-Medien; der Tag video-hit steht an JEDEM Import und beweist nichts) →
   `automation/reel/make_reel.sh` (9:16, Marken-Balken, Titel+Preis+CTA+«Link in Bio», rotierende Musik aus
   `automation/music/`, kein Voiceover) → `upload_to_shopify_cdn.mjs` → `reels_seed.csv` (ready, platforms
   instagram,facebook). Idempotent (Ledger `dropship/_cj_reel_done.txt`, Cursor /tmp/cj_reel_cursor.txt).

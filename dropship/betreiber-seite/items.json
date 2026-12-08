@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 04:15 UTC",
+ "stand": "08.12.2026 04:30 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -21,7 +21,7 @@
    ]
   },
   {
-   "titel": "Danach (zusammen etwa 20 Minuten)",
+   "titel": "Danach (zusammen etwa 12 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
     {
@@ -55,25 +55,6 @@
       }
      ],
      "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
-    },
-    {
-     "id": "gemini_gratis_schluessel",
-     "titel": "Gratis-Schlüssel von Google: Social-Posts laufen wieder",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "**Geprüft 08.12. 01:05 UTC: noch nicht sichtbar.** Die Maschine läuft seit 07.12. 20:14, dein Haken kam um 22:33; die Variable erscheint erst nach dem nächsten Neustart der Maschine. Ich prüfe sie dann selbst, du musst nichts tun. Seit heute Nachmittag kommt nichts mehr auf Instagram, Facebook und TikTok: die Bildprüfung vor jedem Post hat kein Gemini-Guthaben und kein Gratis-Limit mehr. Ein **kostenloser** Google-Schlüssel (ohne Zahlungsdaten) behebt das und gibt der Text-KI ab 14.12. zusätzlich Reserve.",
-     "schritte": [
-      "aistudio.google.com/apikey öffnen, mit einem Google-Konto anmelden → «Create API key» (deutsch: «API-Schlüssel erstellen») → die Variante **«in new project»** («in neuem Projekt»). **Keine Zahlungsdaten eingeben.** Schlüssel kopieren. Findest du die Knöpfe nicht: Screenshot schicken.",
-      "claude.ai/code öffnen → in der Titelleiste dieser Sitzung das Menü der Umgebung → «Edit» («Bearbeiten») → bei den **Umgebungsvariablen** eine Zeile ergänzen: Name wie unten, Wert = der Schlüssel → speichern.",
-      "«Gemini drin» in den Chat schreiben."
-     ],
-     "einfuege": [
-      {
-       "label": "Name der Variablen (genau so)",
-       "text": "GEMINI_API_KEY_TEXT"
-      }
-     ],
-     "danach": "Die Sitzung prüft nach dem nächsten Neustart der Maschine, ob die Variable da ist (nur den Namen, nie den Wert), und dass das nächste Reel wieder ein Urteil bekommt. Der Schlüssel steht nie in der Sitzung oder im Repo."
     }
    ]
   },

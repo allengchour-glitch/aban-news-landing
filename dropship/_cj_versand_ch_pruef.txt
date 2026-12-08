@@ -17866,3 +17866,4 @@ herren-workwear-hose-fruhling-herbst-624800	2605221057281625300	16	9.47	ok	lande
 taschenuhr-silber-625700	2604160858591626300	16	5.61	ok	landeseite
 kristallring-614200	2607290916311615000	16	4.40	ok	landeseite
 latte-art-kannchen-aus-edelstahl-350-ml-622200	2607130324121623800	7	8.45	ok	landeseite
+multifunktionssportuhr-631100	2604130056231631500	7	6.46	ok	landeseite

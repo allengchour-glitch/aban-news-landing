@@ -1,13 +1,484 @@
 {
- "stand": "2026-12-08T04:25Z",
- "shopify_productsCount": {
-  "Hub sichtbar (13 Tag-Regeln, aktiv)": 4669,
-  "Tag elektronik, aktiv": 4511,
-  "Tag elektronik, aktiv, Typ nicht Uhren": 3543,
-  "Tag elektronik, aktiv, ohne die 6 Anschluss-Tags": 3365,
-  "Tag elektronik, aktiv, ohne Tag such-smartband": 3768,
-  "Waisen: Hub-Mitglieder (Tag elektronik) in keiner anderen Teilbaum-Kollektion": 4511,
-  "Waisen: Typ Uhren (Tag elektronik) in keiner anderen Teilbaum-Kollektion": 968,
-  "Waisen: Typ Gadget (Tag elektronik) in keiner anderen Teilbaum-Kollektion": 1261
+ "stand": "2026-12-08T04:27Z",
+ "export_stand": "2026-12-08T04:12:58Z",
+ "kollektionen": [
+  {
+   "handle": "elektronik-technik",
+   "admin": 4644,
+   "berechnet": 4644
+  },
+  {
+   "handle": "handy-zubehoer",
+   "admin": 641,
+   "berechnet": 641
+  },
+  {
+   "handle": "powerbanks",
+   "admin": 151,
+   "berechnet": 151
+  },
+  {
+   "handle": "ladegeraete-netzteile",
+   "admin": 107,
+   "berechnet": 107
+  },
+  {
+   "handle": "kabellos-laden",
+   "admin": 176,
+   "berechnet": 176
+  },
+  {
+   "handle": "auto-ladegeraete",
+   "admin": 75,
+   "berechnet": 75
+  },
+  {
+   "handle": "ladekabel-datenkabel",
+   "admin": 25,
+   "berechnet": 25
+  },
+  {
+   "handle": "handyhalter-staender",
+   "admin": 60,
+   "berechnet": 60
+  },
+  {
+   "handle": "handyhuellen-displayschutz",
+   "admin": 20,
+   "berechnet": 20
+  },
+  {
+   "handle": "selfie-stative-foto",
+   "admin": 28,
+   "berechnet": 28
+  },
+  {
+   "handle": "kopfhoerer-audio",
+   "admin": 236,
+   "berechnet": 236
+  },
+  {
+   "handle": "kopfhoerer-ohrhoerer",
+   "admin": 111,
+   "berechnet": 111
+  },
+  {
+   "handle": "gaming-kopfhoerer-headsets",
+   "admin": 24,
+   "berechnet": 24
+  },
+  {
+   "handle": "bluetooth-lautsprecher-boxen",
+   "admin": 93,
+   "berechnet": 93
+  },
+  {
+   "handle": "mikrofone-zubehoer",
+   "admin": 132,
+   "berechnet": 132
+  },
+  {
+   "handle": "radios-audioplayer-diktiergeraete",
+   "admin": 25,
+   "berechnet": 25
+  },
+  {
+   "handle": "audio-zubehoer-adapter",
+   "admin": 43,
+   "berechnet": 43
+  },
+  {
+   "handle": "funkgeraete-megaphone",
+   "admin": 14,
+   "berechnet": 14
+  },
+  {
+   "handle": "elektronik-nach-anschluss",
+   "admin": 1573,
+   "berechnet": 1573
+  },
+  {
+   "handle": "bluetooth-geraete",
+   "admin": 1008,
+   "berechnet": 1008
+  },
+  {
+   "handle": "bluetooth-mp3-geraete",
+   "admin": 19,
+   "berechnet": 19
+  },
+  {
+   "handle": "wlan-geraete",
+   "admin": 251,
+   "berechnet": 251
+  },
+  {
+   "handle": "usb-c-anschluss",
+   "admin": 291,
+   "berechnet": 291
+  },
+  {
+   "handle": "hdmi-anschluss",
+   "admin": 73,
+   "berechnet": 73
+  },
+  {
+   "handle": "aux-klinke-anschluss",
+   "admin": 60,
+   "berechnet": 60
+  },
+  {
+   "handle": "smartwatches-wearables",
+   "admin": 820,
+   "berechnet": 820
+  },
+  {
+   "handle": "smartwatches",
+   "admin": 588,
+   "berechnet": 588
+  },
+  {
+   "handle": "fitness-tracker-smartbands",
+   "admin": 237,
+   "berechnet": 237
+  },
+  {
+   "handle": "uhrenarmbaender-smartwatch",
+   "admin": 246,
+   "berechnet": 246
+  },
+  {
+   "handle": "smartwatch-zubehoer",
+   "admin": 29,
+   "berechnet": 29
+  },
+  {
+   "handle": "smarte-brillen-ki",
+   "admin": 11,
+   "berechnet": 11
+  },
+  {
+   "handle": "drohnen-kameras",
+   "admin": 268,
+   "berechnet": 268
+  },
+  {
+   "handle": "kameradrohnen-quadrocopter",
+   "admin": 104,
+   "berechnet": 104
+  },
+  {
+   "handle": "drohnen-zubehoer-fpv",
+   "admin": 36,
+   "berechnet": 36
+  },
+  {
+   "handle": "action-sport-wildkameras",
+   "admin": 51,
+   "berechnet": 51
+  },
+  {
+   "handle": "kamerataschen-foto-zubehoer",
+   "admin": 29,
+   "berechnet": 29
+  },
+  {
+   "handle": "fernglaeser-nachtsicht",
+   "admin": 16,
+   "berechnet": 16
+  },
+  {
+   "handle": "beamer-heimkino",
+   "admin": 84,
+   "berechnet": 84
+  },
+  {
+   "handle": "beamer-heimprojektoren",
+   "admin": 73,
+   "berechnet": 73
+  },
+  {
+   "handle": "streaming-hdmi-adapter",
+   "admin": 24,
+   "berechnet": 24
+  },
+  {
+   "handle": "fernbedienungen-universal",
+   "admin": 40,
+   "berechnet": 40
+  },
+  {
+   "handle": "gaming",
+   "admin": 373,
+   "berechnet": 373
+  },
+  {
+   "handle": "gamepads-controller",
+   "admin": 193,
+   "berechnet": 193
+  },
+  {
+   "handle": "spielkonsolen-retro-handhelds",
+   "admin": 34,
+   "berechnet": 34
+  },
+  {
+   "handle": "konsolen-zubehoer-ladestationen",
+   "admin": 161,
+   "berechnet": 161
+  },
+  {
+   "handle": "vr-brillen-zubehoer",
+   "admin": 27,
+   "berechnet": 27
+  },
+  {
+   "handle": "vr-brillen-headsets",
+   "admin": 18,
+   "berechnet": 18
+  },
+  {
+   "handle": "pc-homeoffice",
+   "admin": 168,
+   "berechnet": 168
+  },
+  {
+   "handle": "tastaturen",
+   "admin": 61,
+   "berechnet": 61
+  },
+  {
+   "handle": "computer-maeuse",
+   "admin": 37,
+   "berechnet": 37
+  },
+  {
+   "handle": "usb-flash-sticks",
+   "admin": 57,
+   "berechnet": 57
+  },
+  {
+   "handle": "ssd-festplatten",
+   "admin": 15,
+   "berechnet": 15
+  },
+  {
+   "handle": "speicherkarten-kartenleser",
+   "admin": 20,
+   "berechnet": 20
+  },
+  {
+   "handle": "laptop-tablet-staender",
+   "admin": 21,
+   "berechnet": 21
+  },
+  {
+   "handle": "laptop-taschen-huellen",
+   "admin": 62,
+   "berechnet": 62
+  },
+  {
+   "handle": "usb-hubs-docks",
+   "admin": 31,
+   "berechnet": 31
+  },
+  {
+   "handle": "pc-bauteile",
+   "admin": 21,
+   "berechnet": 21
+  },
+  {
+   "handle": "netzwerk-router",
+   "admin": 28,
+   "berechnet": 28
+  },
+  {
+   "handle": "pc-komponenten",
+   "admin": 542,
+   "berechnet": 542
+  },
+  {
+   "handle": "festplattengehaeuse-docks",
+   "admin": 37,
+   "berechnet": 37
+  },
+  {
+   "handle": "buro-home-office",
+   "admin": 230,
+   "berechnet": 230
+  },
+  {
+   "handle": "drucker-scanner-bueromaschinen",
+   "admin": 19,
+   "berechnet": 19
+  },
+  {
+   "handle": "webcams-uebersetzer-rechner",
+   "admin": 23,
+   "berechnet": 23
+  },
+  {
+   "handle": "buero-organizer-ablage",
+   "admin": 37,
+   "berechnet": 37
+  },
+  {
+   "handle": "kalender-planer",
+   "admin": 24,
+   "berechnet": 24
+  },
+  {
+   "handle": "schreibwaren-stifte",
+   "admin": 49,
+   "berechnet": 49
+  },
+  {
+   "handle": "bueroelektronik",
+   "admin": 44,
+   "berechnet": 44
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "admin": 636,
+   "berechnet": 636
+  },
+  {
+   "handle": "aktentaschen-messenger",
+   "admin": 148,
+   "berechnet": 148
+  },
+  {
+   "handle": "schreibtischlampen",
+   "admin": 13,
+   "berechnet": 13
+  },
+  {
+   "handle": "ueberwachungskameras",
+   "admin": 73,
+   "berechnet": 73
+  },
+  {
+   "handle": "tuerklingeln-tuerspione",
+   "admin": 21,
+   "berechnet": 21
+  },
+  {
+   "handle": "alarm-sensoren-melder",
+   "admin": 36,
+   "berechnet": 36
+  },
+  {
+   "handle": "schloesser-safes",
+   "admin": 26,
+   "berechnet": 26
+  },
+  {
+   "handle": "gps-tracker-ortung",
+   "admin": 27,
+   "berechnet": 27
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "admin": 22,
+   "berechnet": 22
+  },
+  {
+   "handle": "solar-energie",
+   "admin": 139,
+   "berechnet": 139
+  },
+  {
+   "handle": "batterien-akkus",
+   "admin": 13,
+   "berechnet": 13
+  },
+  {
+   "handle": "akku-ladegeraete",
+   "admin": 18,
+   "berechnet": 18
+  },
+  {
+   "handle": "solar-panels-ladegeraete",
+   "admin": 20,
+   "berechnet": 20
+  },
+  {
+   "handle": "smart-home-gadgets",
+   "admin": 77,
+   "berechnet": 77
+  },
+  {
+   "handle": "ventilatoren",
+   "admin": 74,
+   "berechnet": 74
+  },
+  {
+   "handle": "luftreiniger-klimageraete",
+   "admin": 55,
+   "berechnet": 55
+  },
+  {
+   "handle": "luftbefeuchter-raumbefeuchter",
+   "admin": 158,
+   "berechnet": 158
+  },
+  {
+   "handle": "sub-aroma-diffuser",
+   "admin": 299,
+   "berechnet": 299
+  },
+  {
+   "handle": "staubsauger-zubehoer",
+   "admin": 49,
+   "berechnet": 49
+  },
+  {
+   "handle": "schaedlingsabwehr-insektenschutz",
+   "admin": 48,
+   "berechnet": 48
+  },
+  {
+   "handle": "wecker-radiowecker",
+   "admin": 42,
+   "berechnet": 42
+  },
+  {
+   "handle": "wanduhren-tischuhren",
+   "admin": 34,
+   "berechnet": 34
+  },
+  {
+   "handle": "nachtlichter-ambiente",
+   "admin": 140,
+   "berechnet": 140
+  },
+  {
+   "handle": "3d-drucker-zubehoer",
+   "admin": 23,
+   "berechnet": 23
+  },
+  {
+   "handle": "kabel-adapter",
+   "admin": 59,
+   "berechnet": 59
+  },
+  {
+   "handle": "elektronik-kleinteile",
+   "admin": 688,
+   "berechnet": 688
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "admin": 106,
+   "berechnet": 106
+  }
+ ],
+ "waisen": {
+  "Hub gesamt": 4644,
+  "Waisen gesamt": 979,
+  "Waisen Typ Uhren": 185,
+  "Waisen Typ Gadget": 447,
+  "Waisen Typ Elektronik": 329,
+  "Hub Typ Uhren": 968
  }
 }

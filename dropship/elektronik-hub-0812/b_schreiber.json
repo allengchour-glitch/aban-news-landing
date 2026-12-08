@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-08T04:25Z (gelesen 04:05-04:25 UTC; im Shop nichts geschrieben, git nur lesend)",
- "auftrag": "B - Regelschreiber, Menue und Vorgeschichte des Hubs elektronik-technik",
+ "stand": "08.12.2026, gelesen 04:05-04:30 UTC. Im Shop nichts geschrieben, git nur lesend (git show/ls-tree/grep auf origin/main).",
+ "auftrag": "B - Regelschreiber, Menü und Vorgeschichte des Hubs «Elektronik & Technik» (elektronik-technik)",
  "hub": {
   "handle": "elektronik-technik",
   "id": "gid://shopify/Collection/689681006977",
@@ -76,22 +76,38 @@
     }
    ]
   },
-  "sortierung": "MANUAL (erste 48 = die aeltesten Mitglieder, Juli/Aug 2026; Neues haengt hinten an)",
-  "updatedAt": "2026-12-08T04:05:19Z (Ursache nicht belegt; Regeln unveraendert 13, Beschreibung = Fassung vom 05.12.)",
-  "veroeffentlicht_in": "9 Kanaelen (Online Store, Shop, TikTok, Facebook & Instagram, Google & YouTube, Pinterest, Point of Sale, Inbox, Luxe Style Headless)",
-  "beschreibung": "2580 Zeichen, 11 Kind-Links + 4 «Passend dazu»-Links, KEINE Produktzahl; SEO-Titel «Elektronik & Technik kaufen | LuxeStyle Schweiz»; Meta nennt Smartwatches; Collection-Bild vorhanden"
+  "sortierung": "MANUAL; die ersten 48 Karten sind die ÄLTESTEN Mitglieder (Juli/Aug 2026; Elektronik 27, Gadget 13, Uhren 4 …), Neues hängt hinten an",
+  "updatedAt": "2026-12-08T04:05:19Z (Ursache nicht belegt; Regeln unverändert 13; Text = Fassung vom 05.12.; Zählung stieg danach nicht mehr)",
+  "veröffentlicht_in": "9 Kanälen: Online Store, Shop, TikTok, Facebook & Instagram, Google & YouTube, Pinterest, Point of Sale, Inbox, Luxe Style Headless",
+  "text": "Beschreibung 2580 Zeichen: Einleitung + «Elektronik im Überblick» (11 Kind-Links) + «Kompatibilität prüfen» + Lieferzeile + Marker <!--gd2--> + <!-- ls-verwandt --> (4 Links); KEINE Produktzahl im Text; SEO-Titel «Elektronik & Technik kaufen | LuxeStyle Schweiz», Meta nennt «Smartwatches»; Kollektionsbild vorhanden"
  },
  "messung": {
-  "zaehlweisen": {
-   "storefront_summe_verfuegbarkeit": "4688 (04:1x UTC; 03:15: 4684) = was Kundin und Filter sehen",
-   "admin_suche_collection_id_aktiv": "4644 (04:15 und 04:23 UTC; 00:51: 4609 laut _filtergrenze_stand.json)",
-   "regel_union_admin_tagsuche": "4712 = 4511 (tag:elektronik aktiv) + 201 (nur ueber einen der 12 sort-Tags, ohne elektronik)",
+  "zählweisen": {
+   "storefront_summe_verfügbarkeit": "4688 (04:1x UTC; 03:15: 4684) = was Kundin und Filter sehen (tools/elektronik_filter_wache.py --messen)",
+   "admin_suche_collection_id_status_active": "4644 (04:15 und 04:23 UTC; 00:51: 4609 laut dropship/_filtergrenze_stand.json)",
+   "regel_union_admin_tagsuchen": "4712 = 4511 (tag:elektronik, aktiv) + 201 (nur über einen der 12 sort-Tags, ohne elektronik)",
    "collection_productsCount_alle_status": "6418 = 4644 aktiv + 1774 DRAFT + 0 archiviert",
-   "beleg_entwuerfe_zaehlen_nicht": "Der Hub zeigt bei 6418 (alle Status) noch alle Filter -> nur aktive/sichtbare zaehlen fuer die 5000er-Grenze"
+   "beleg_entwürfe_zählen_nicht": "Der Hub zeigt bei 6418 (alle Status) noch alle Filter (Produkttyp 17, Farbe 19, Grösse 97, kategorie 100): für die 5000er-Grenze zählen nur aktive/sichtbare Produkte",
+   "hinweis": "Die drei Zahlen weichen um bis zu 68 ab (Index-Verzug der Admin-Suche). Vor und nach einem Schnitt mit DERSELBEN Zählweise messen, für die Kundensicht die Storefront."
   },
-  "wachstum": "Admin +35 in 3,4 h (00:51->04:15, ~10/h); Storefront nur +4 in ~55 min (03:15->04:10): stossweise, folgt den CJ-Importen. Laufend 04:16 UTC: cj_runner2-5 (cj_runner_template); Runner 1 (cj_queue_runner) 03:35 «Tagesbudget erschoepft»; cj_perpetual aus seit 02.12. (_CJ_PERPETUAL_AUS).",
-  "luft": "bis Warnschwelle 4800: 112-156 Produkte; bis Grenze 5000: 288-356 (je Zaehlweise)",
-  "nach_typ_mit_tag_elektronik": {
+  "zufluss_je_tag": {
+   "30.11.": 2,
+   "04.12.": 1,
+   "05.12.": 2,
+   "06.12.": 13,
+   "07.12.": 27,
+   "08.12. (bis 03:27 UTC, 3,5 h)": 51,
+   "lesart": "Neue Produkte mit Tag elektronik (aktiv): die Rate steigt seit dem 05.12. täglich; heute ~15/h. Runner 2-5 laufen (04:16 UTC), Runner 1 (cj_queue_runner) beendete 03:35 «Tagesbudget erschöpft»; cj_perpetual ist seit 02.12. aus."
+  },
+  "zufluss_nach_typ_neueste_250": {
+   "Elektronik": 172,
+   "Uhren": 77,
+   "Wellness & Aromatherapie": 1,
+   "Gadget": 0,
+   "zeitraum": "15.10.-08.12. 03:27"
+  },
+  "luft": "Bis Warnschwelle 4800: 112 (Storefront) / 156 (Admin) / 88 (Regel-Union) Produkte; bis Grenze 5000: 312 / 356 / 288. Bei 15/h: 6-10 h bis 4800, 19-24 h bis 5000; bei 5/h: 18-31 h bzw. 58-71 h. Ein Tageswächter meldet erst am nächsten Lauf.",
+  "bestand_nach_typ_mit_tag_elektronik": {
    "Elektronik": 2216,
    "Gadget": 1261,
    "Uhren": 968,
@@ -101,29 +117,1542 @@
   "uhren_im_hub": {
    "typ_uhren": 968,
    "alle_mit_tag_elektronik": true,
-   "in_mind_einem_elektronik_kind": 783,
+   "ohne_tag_elektronik": 0,
+   "in_mindestens_einem_elektronik_kind": 783,
    "in_keinem_elektronik_kind": 185,
-   "davon_in_hauptmenue_uhren_(Kollektion uhren, Regel Tag uhren ODER Typ Uhren, 3022 aktiv)": 185,
-   "smart_artiger_titel_unter_den_185": "76 (grobes Titelmuster, nur Hinweis)",
-   "hinweis": "Typ «Uhren» mischt Smartwatches und klassische Uhren: gruppenstempel_typ.py prueft das Uhrwort VOR dem Smart-Wort, neue Smartwatches tragen Typ Uhren."
+   "die_185_stehen_in_hauptmenü_uhren": "ja, 185 von 185 in Kollektion «uhren» (Regel ODER Tag uhren, Typ Uhren; 3022 aktiv; Kind «Smartwatches & Wearables» hängt auch dort)",
+   "smart_artiger_titel_unter_den_185": "76 (grobes Titelmuster, nur Hinweis, nicht belegt)",
+   "in_kind_smartwatches": "529 der 968 stehen in «smartwatches» (Tag sort-smartwatches); 439 nicht",
+   "achtung": "Typ «Uhren» mischt Smartwatches und klassische Uhren: gruppenstempel_typ.py prüft das Uhrwort VOR dem Smart-Wort, neue Smartwatches tragen Typ Uhren. Eine Typ-Regel trennt «klassisch» nicht von «smart»."
+  },
+  "sort_tags_statisch": {
+   "produkte_mit_mindestens_einem_der_12_tags": 1060,
+   "davon_ohne_elektronik": 201,
+   "ohne_elektronik_je_tag": {
+    "sort-konsolen-zubehoer-ladestationen": 101,
+    "sort-tastaturen": 29,
+    "sort-kopfhoerer-ohrhoerer": 22,
+    "sort-computer-maeuse": 13,
+    "sort-kabellos-laden": 11,
+    "sort-bluetooth-lautsprecher-boxen": 8,
+    "sort-ladegeraete-netzteile": 5,
+    "sort-ladekabel-datenkabel": 5,
+    "sort-powerbanks": 3,
+    "sort-smart-home-geraete": 2,
+    "sort-beamer-heimprojektoren": 1,
+    "sort-fernbedienungen-universal": 1
+   },
+   "ohne_elektronik_nach_typ": {
+    "Gaming-Zubehör": 117,
+    "Elektronik": 40,
+    "Beleuchtung": 11,
+    "Aufbewahrung & Organizer": 9,
+    "Gadget": 9,
+    "Büro & Home Office": 8,
+    "Sport & Outdoor": 2,
+    "Haustierbedarf": 1
+   },
+   "waisen_beim_streichen_aller_12": 1
+  },
+  "hub_mitglieder_in_keinem_kind": {
+   "gesamt": 979,
+   "unterkat_abdeckung_stand_08.12._03:40": "980 von 4645 (21 %)",
+   "nach_typ": {
+    "Gadget": 447,
+    "Elektronik": 329,
+    "Uhren": 185,
+    "Schmuck": 6,
+    "Spass-Elektronik": 6,
+    "Raucherzubehör": 4,
+    "Damenmode": 1,
+    "Wohnen & Deko": 1
+   },
+   "mit_tag_elektronik": 978,
+   "ohne_tag_elektronik": 1,
+   "mit_irgendeinem_sort_tag": 518,
+   "methode": "Admin-Suche «collection_id:HUB status:active -collection_id:<93 Kinder>» (4 Seiten à 250), Tags danach clientseitig gelesen"
   }
  },
+ "regelschreiber": [
+  {
+   "datei": "(kein Schreiber gefunden)",
+   "rolle": "HUB-REGEL",
+   "takt": "-",
+   "wirkung_auf_hub": "Die ODER-Regel aus 13 Tags schreibt kein Skript und kein Workflow: nicht in automation/, tools/, dropship/ des Sitzungszweigs, nicht auf origin/main (22 Zeitpläne in .github/workflows ohne Treffer). Der Hub steht weder in kategorie_rein_2.CFG noch in filtergrenze_reparieren.PLAN noch in lib/kategorien.mjs noch im Feeder von suchbegriff_kollektionen. Herkunft der 13-Tag-Regel ist nicht belegt. Ein Handschnitt wird also nicht binnen 24 h zurückgeschrieben (Gegenfall: sub-baby-kids am 01.12.)."
+  },
+  {
+   "datei": "automation/filtergrenze_reparieren.py",
+   "rolle": "SCHREIBT KOLLEKTIONS-REGELN (Handwerkzeug)",
+   "takt": "kein Takt; Aufseher Z. 1837 ruft nur --selbsttest",
+   "wirkung_auf_hub": "PLAN: fur-ihn (-TYPE Herrenschuhe), schmuck-uhren (-TYPE Uhren), wohnen-dekoration (UND wohnen, NICHT Aufbewahrung); von Hand am 01.12.: schuhe (UND Tag schuhe, Typ ≠ Kinderschuhe, Typ ≠ Sportschuhe). Hub fehlt. Kann nur EINE (Spalte, Bedingung) aus einem ODER-Satz streichen oder einen UND-Satz setzen; Waisen-Prüfung verwaist() läuft nur bei art «entfernen» und nur für Regeln TAG/TYPE."
+  },
+  {
+   "datei": "automation/kategorie_rein_2.py",
+   "rolle": "SCHREIBT KIND-REGELN + kat-Tags",
+   "takt": "täglich >86400 s im Aufseher (Z. 1867, SCHARF=1); letzter Lauf 07.12. 21:56 UTC",
+   "wirkung_auf_hub": "CFG (11): sub-baby-kids, sub-haustier, haustier-hunde, haustier-katzen, handy-zubehoer (kat-handy), elektronik-laden (kat-laden), sub-aroma-diffuser (kat-aroma), buro-home-office (kat-buero), damen-jacken-maentel, damen-strick-pullover, muetzen-schals. Drei Kinder des Elektronik-Teilbaums (handy-zubehoer, sub-aroma-diffuser, buro-home-office) bekommen ihre Regel täglich auf «nur Tag kat-…» zurückgesetzt; elektronik-laden (kat-laden) steht nicht im Teilbaum. Hub nicht in CFG. FILTER_WARN 4800 gilt nur für CFG."
+  },
+  {
+   "datei": "automation/kategorie_rein.py",
+   "rolle": "SCHREIBT kat-Tags und Regeln (Schmuck, Taschen, Deko, Kissen, Jeans, Stiefel)",
+   "takt": "täglich >86400 s (Aufseher Z. 2417)",
+   "wirkung_auf_hub": "Hub und Elektronik-Kinder nicht beteiligt."
+  },
+  {
+   "datei": "automation/kategorien_anlegen.mjs + automation/lib/kategorien.mjs + lib/menue_plan.mjs + kategorie_pruefer.mjs",
+   "rolle": "SCHREIBT sort-Tags, Kind-Regeln, Menü (Handwerkzeug) / Prüfer liest nur",
+   "takt": "kein Aufseher-/Workflow-Aufruf; NUR auf origin/main, nicht im Sitzungszweig",
+   "wirkung_auf_hub": "LIVE=1 PHASE=tags|sammlungen|menue. KATEGORIEN (87 Einträge mit sort-Tag) enthält den Hub nicht. Setzte am 01.11.2026 22:05-22:22 UTC die 12 sort-Tags der Hub-Regel (Ledger origin/main:dropship/kategorien_ledger.txt: tagsAdd sort-powerbanks 170 … sort-smart-home-geraete 25). PHASE=sammlungen stellt `bestehend`-Kinder auf EINE Tag-Regel um; PHASE=menue ersetzt den ganzen Menübaum. Im Ledger folgt kein weiterer tagsAdd/tagsRemove der 12 Hub-Tags; neue Produkte tragen keine sort-Tags. Änderungen daran nur per PR nach main."
+  },
+  {
+   "datei": "automation/cj_category_fill.mjs",
+   "rolle": "ZUFLUSS: vergibt das Tag elektronik",
+   "takt": "im cj_queue_runner (GRPS-Rotation) und in cj_perpetual (PRIORITY cjelektronik,cjgadgets,…); Runner 2-5 laufen",
+   "wirkung_auf_hub": "Gruppe cjelektronik: Typ Elektronik, Tags elektronik, tech, gadget, cj-real, dropship (+neuheit). Gruppe cjgadgets: Typ Gadget, Tags elektronik, gadget, tech, trend, cj-real, dropship (+neuheit). Nimmt elektronik wieder weg bei Haustier/Plüsch/Spielzeug/Garten (Z. 909-925). Das ist der einzige laufende Zufluss in den Hub."
+  },
+  {
+   "datei": "automation/cj_trending_import.mjs",
+   "rolle": "ZUFLUSS (gleiche zwei Gruppen)",
+   "takt": "Aufruf im Aufseher nicht gefunden",
+   "wirkung_auf_hub": "Tags wie oben, dazu neuheit."
+  },
+  {
+   "datei": "automation/cj_sku_import.mjs (+ cat_tags.mjs)",
+   "rolle": "vergibt KEIN elektronik",
+   "takt": "Grind-Queue",
+   "wirkung_auf_hub": "Tags trend, viral, video-hit, cj-real, dropship, neu, neuheit + catTags (z. B. gadget bei Handy/Ladegerät/Smartwatch im Titel). Neue Produkte aus diesem Weg kommen nur über andere Regeln/Tags in den Hub."
+  },
+  {
+   "datei": "automation/bigbuy_import.mjs",
+   "rolle": "Hub-Handle als Zielkollektion (coll elektronik-technik, Tag elektronik)",
+   "takt": "AUS: dropship/_bigbuy_import_disabled",
+   "wirkung_auf_hub": "ensureColl legt die Kollektion nur an, wenn das Handle fehlt; ändert nie eine bestehende Regel."
+  },
+  {
+   "datei": "automation/gruppenstempel_typ.py (+ automation/data/gruppenstempel_typ.json, Importer-Zwilling gruppenstempel_typ.mjs)",
+   "rolle": "SCHREIBT Produkttyp (Elektronik → Uhren/Schmuck, +Tag uhren)",
+   "takt": "im Aufseher alle 20 h (Z. 434, nur nach bestandenem Selbsttest)",
+   "wirkung_auf_hub": "Das Tag elektronik bleibt: umgestempelte Uhren bleiben im Hub. Prüft vorher die Kollektions-Sperre (sperrgrund)."
+  },
+  {
+   "datei": "automation/produkttyp_vereinheitlichen.py",
+   "rolle": "LIEST alle Kollektionsregeln (sperrgrund)",
+   "takt": "Aufseher täglich",
+   "wirkung_auf_hub": "Neue TYPE-Regeln oder NOT_EQUALS-Typregeln am Hub würden Typwechsel sperren («UND-Anker», «schliesst … aus»)."
+  },
+  {
+   "datei": "automation/suchbegriff_kollektionen.py",
+   "rolle": "SCHREIBT Feeder-/Titel-Regeln an Kinder",
+   "takt": "täglich ab 06:00 UTC (Z. 2243)",
+   "wirkung_auf_hub": "Feeder nur: smartwatches-wearables, beamer-heimkino, drohnen-kameras, herren-jacken, herren-pullover, herren-shirts. Hub nicht."
+  },
+  {
+   "datei": "automation/menue_unterkat_ordnen.py",
+   "rolle": "SCHREIBT das Menü (nicht Regeln), Handwerkzeug",
+   "takt": "SCHARF=1 von Hand; Aufseher nur --selbsttest (Z. 1385)",
+   "wirkung_auf_hub": "PLAN «Elektronik» hängt 11 Kinder unter pc-homeoffice und smart-home-gadgets (alle schon im Menü). Schreib-Schutz: Exit 3, wenn sich das Menü seit dem Planen geändert hat."
+  },
+  {
+   "datei": "automation/elektronik_seo_0512.py",
+   "rolle": "SCHREIBT Kollektionstexte (Hub-Eintrag Z. 452); --wache liest",
+   "takt": "--wache täglich (Z. 1765), letzter Lauf 07.12. 08:46 UTC",
+   "wirkung_auf_hub": "Hub steht in dropship/_elektronik_seo_stand.json unter seo_abweichend (63 Einträge). Text enthält keine Produktzahl."
+  },
+  {
+   "datei": "tools/elektronik_filter_wache.py (+ tools/taegliche_pruefungen.py Z. 57/59)",
+   "rolle": "WERTET DIE HUB-GRÖSSE AUS (Storefront, nur lesen)",
+   "takt": "täglich >86400 s im Aufseher (Z. 3998); letzter Lauf 07.12. 06:14 UTC",
+   "wirkung_auf_hub": "⚠️ ab 4800 sichtbaren Produkten (WARN_HUB), Grenze 5000; Text verweist auf filtergrenze_reparieren.py. Selbsttest in derselben Liste."
+  },
+  {
+   "datei": "automation/filtergrenze_wache.py",
+   "rolle": "WERTET DIE HUB-GRÖSSE AUS (Admin, nur lesen)",
+   "takt": "täglich >86400 s (Z. 1830); letzter Lauf 08.12. 00:51 UTC",
+   "wirkung_auf_hub": "ℹ️ ab 4800, ⚠️ über 5000 aktiv; schreibt dropship/_filtergrenze_stand.json (Hub 4609 um 00:51). Waisen-Messung nur für PLAN-Einträge mit art «entfernen»."
+  },
+  {
+   "datei": "automation/kollektion_gewicht.py",
+   "rolle": "LIEST die Hub-Seite (Gewicht)",
+   "takt": "täglich; letzter Lauf 07.12. 15:01 UTC",
+   "wirkung_auf_hub": "Hub-Seite 2'001'524 B, Fussleiste ab Byte 1'840'561, Luft 256 KB = noch ≈ 145 Menüeinträge bis 1.95 MB (Googlebot 2 MiB). Menü 1534 Links."
+  },
+  {
+   "datei": "automation/unterkat_abdeckung.py",
+   "rolle": "LIEST (Elternkollektion «Elektronik» = Hub)",
+   "takt": "wöchentlich (>518400 s); letzter Lauf 08.12. 03:40 UTC",
+   "wirkung_auf_hub": "4645 aktiv, 980 in keinem Kind (21 %) → ⚠️ (Schwelle 20 %)."
+  },
+  {
+   "datei": "automation/querbeet_kuratieren.py, neuheiten_rotation.py, bewertungen_prio.py",
+   "rolle": "LESEN den Hub als «Welt»",
+   "takt": "täglich",
+   "wirkung_auf_hub": "WELTEN/Prioritätslisten nennen elektronik-technik; ändert sich nur das Angebot, nicht der Code."
+  },
+  {
+   "datei": "automation/koll_leer_heilen.py, links_leere_kollektionen.py, tote_landeseiten.py, blog_tote_links.py",
+   "rolle": "VERWEISEN auf den Hub (Weiterleitungsziel)",
+   "takt": "koll_leer_heilen 2×/Tag",
+   "wirkung_auf_hub": "Statische Tabellen (marke-startech, tech-marken, refurbished, smart-home-sub, Typ/Tag «elektronik» → Hub). 114 URL-Weiterleitungen zeigen auf /collections/elektronik-technik. Bleibt gültig, solange das Handle bleibt."
+  },
+  {
+   "datei": "automation/homepage_katalog_rotation.py",
+   "rolle": "nennt den Hub",
+   "takt": "im Aufseher abgeschaltet (`if false`)",
+   "wirkung_auf_hub": "kein Einfluss."
+  },
+  {
+   "datei": "automation/elektronik_tag_spielzeug.py, google_titel_reparatur.py (EINZEL), dropship/startseite-bereiche-2411/theme_patch.py",
+   "rolle": "Einmalwerkzeuge",
+   "takt": "nie wieder",
+   "wirkung_auf_hub": "elektronik-Tag von Klemmbaustein-Spielzeug entfernt (31.08.); eine Uhr; ein Theme-Patch."
+  }
+ ],
  "zufluss_neuware": {
-  "ergebnis": "Neue Elektronik-Produkte kommen NUR ueber das Tag «elektronik» in den Hub. Die 25 juengsten (02:03-03:27 UTC) tragen: cj-real, elektronik, gadget, neuheit, tech - kein sort-*, kein kat-*.",
-  "quellen": [
-   "automation/cj_category_fill.mjs Gruppe cjelektronik: type Elektronik, tags elektronik, tech, gadget, cj-real, dropship (+neuheit)",
-   "automation/cj_category_fill.mjs Gruppe cjgadgets: type Gadget, tags elektronik, gadget, tech, trend, cj-real, dropship (+neuheit)",
-   "automation/cj_trending_import.mjs: dieselben zwei Gruppen (+neuheit)",
-   "automation/bigbuy_import.mjs: coll-Handle elektronik-technik, Tag elektronik; AUS per dropship/_bigbuy_import_disabled",
-   "automation/cj_sku_import.mjs vergibt KEIN elektronik (trend, viral, video-hit, cj-real, dropship, neu, neuheit + cat_tags.catTags, z. B. gadget)"
+  "ergebnis": "Neue Elektronik-Produkte kommen NUR über das Tag «elektronik» in den Hub. Die 25 jüngsten (02:03-03:27 UTC) tragen cj-real, elektronik, gadget, neuheit, tech, aber kein sort-* und kein kat-*. Ein Schnitt, der die Neuware nicht trifft, ist in 1-2 Tagen wieder aufgebraucht.",
+  "sort_tags": "Die 12 sort-Tags der Hub-Regel sind eine Momentaufnahme (01.11.2026 22:05-22:22 UTC) und wachsen nicht mit.",
+  "tags_neuer_cj_produkte": {
+   "cjelektronik": [
+    "elektronik",
+    "tech",
+    "gadget",
+    "cj-real",
+    "dropship",
+    "neuheit"
+   ],
+   "cjgadgets": [
+    "elektronik",
+    "gadget",
+    "tech",
+    "trend",
+    "cj-real",
+    "dropship",
+    "neuheit"
+   ],
+   "cj_sku_import": [
+    "trend",
+    "viral",
+    "video-hit",
+    "cj-real",
+    "dropship",
+    "neu",
+    "neuheit",
+    "+catTags (gadget …)"
+   ]
+  },
+  "typ_nach_dem_import": "Gruppe cjelektronik stempelt Typ «Elektronik», cjgadgets «Gadget»; gruppenstempel_typ.py macht daraus später «Uhren»/«Schmuck», sobald das Uhrwort im Titel steht."
+ },
+ "menü": {
+  "oberster_punkt": "«Elektronik» (HTTP, /collections/elektronik-technik); erstes Kind «Elektronik & Technik» (HTTP, derselbe Hub, doppelt verlinkt)",
+  "umfang": "Teilbaum 95 Einträge (Ebene 1: 1, Ebene 2: 17, Ebene 3: 77), 94 verschiedene Kollektionen (Hub + 93 Kinder); Gesamtmenü 810 Einträge; main-menu hat 21 oberste Punkte; Tiefe 3 (Maximum von Shopify)",
+  "http_einträge_ohne_resourceId": [
+   "Elektronik",
+   "Elektronik & Technik",
+   "Handy & Laden (handy-zubehoer)",
+   "Kopfhörer & Audio (kopfhoerer-audio)",
+   "Smartwatches & Wearables (smartwatches-wearables)",
+   "Kamera, Foto & Drohnen (drohnen-kameras)",
+   "TV, Beamer & Streaming (beamer-heimkino)",
+   "PC & Computer (pc-homeoffice)",
+   "Netzwerk & WLAN (netzwerk-router)",
+   "Büro & Drucker (buro-home-office)",
+   "Smart Home & smarte Gadgets (smart-home-gadgets)",
+   "Kabel & Adapter (kabel-adapter)",
+   "Elektronik-Kleinteile (elektronik-kleinteile)",
+   "Ersatzteile & Zubehör (ersatzteile-zubehoer)"
   ],
-  "rotation": "cj_queue_runner.sh GRPS enthaelt cjelektronik und cjgadgets; autostart.sh PRIORITY (cj_perpetual) beginnt mit cjelektronik,cjgadgets",
-  "nachtraegliche_typ_wechsel": "automation/gruppenstempel_typ.py (Aufseher ~20 h): Typ Elektronik -> Uhren/Schmuck (+Tag uhren); das Tag elektronik bleibt -> Uhren bleiben im Hub",
-  "tag_entferner": [
-   "automation/elektronik_tag_spielzeug.py (einmalig 31.08., Klemmbausteine)",
-   "automation/cj_category_fill.mjs Z. 909-925 (nimmt elektronik bei Haustier/Plüsch/Spielzeug/Garten beim Anlegen weg)",
-   "automation/google_titel_reparatur.py EINZEL (1 Produkt)"
+  "ohne_kinder_im_menü": [
+   "kabel-adapter",
+   "elektronik-kleinteile",
+   "ersatzteile-zubehoer",
+   "netzwerk-router",
+   "3d-drucker-zubehoer"
   ],
-  "sort_tags": "Die 12 sort-Tags der Hub-Regel sind eine Momentaufnahme: Kategorien-Engine (origin/main automation/kategorien_anlegen.mjs, Ledger dropship/kategorien_ledger.txt) am 01.11.2026 22:05-22:22 UTC (tagsAdd sort-powerbanks 170, -ladegeraete-netzteile 108, -kabellos-laden 178, -ladekabel-datenkabel 25, -tastaturen 61, -computer-maeuse 37, -kopfhoerer-ohrhoerer 112, -bluetooth-lautsprecher-boxen 93, -beamer-heimprojektoren 74, -fernbedienungen-universal 40, -konsolen-zubehoer-ladestationen 165, -smart-home-geraete 25); kein Zeitplan, kein Aufseher-Aufruf -> sie wachsen nicht mit."
+  "hub_regel_abdeckung": [
+   {
+    "hub_regel": "elektronik",
+    "kind": null,
+    "bemerkung": "KEIN Kind trägt dieses Tag. 4511 aktive Produkte; 978 davon stehen in keiner Kind-Kollektion (Gadget 447, Elektronik 329, Uhren 185 …)."
+   },
+   {
+    "hub_regel": "sort-powerbanks",
+    "kind": "powerbanks",
+    "menü": "Handy & Laden > Powerbanks (COLLECTION)",
+    "aktiv": 151,
+    "sichtbar": 151
+   },
+   {
+    "hub_regel": "sort-ladegeraete-netzteile",
+    "kind": "ladegeraete-netzteile",
+    "menü": "Handy & Laden > Ladegeräte & Netzteile",
+    "aktiv": 107,
+    "sichtbar": 115
+   },
+   {
+    "hub_regel": "sort-kabellos-laden",
+    "kind": "kabellos-laden",
+    "menü": "Handy & Laden > Kabelloses Laden",
+    "aktiv": 176,
+    "sichtbar": 177
+   },
+   {
+    "hub_regel": "sort-ladekabel-datenkabel",
+    "kind": "ladekabel-datenkabel",
+    "menü": "Handy & Laden > Ladekabel & Datenkabel",
+    "aktiv": 25,
+    "sichtbar": 25
+   },
+   {
+    "hub_regel": "sort-tastaturen",
+    "kind": "tastaturen",
+    "menü": "PC & Computer > Tastaturen",
+    "aktiv": 61,
+    "sichtbar": 61
+   },
+   {
+    "hub_regel": "sort-computer-maeuse",
+    "kind": "computer-maeuse",
+    "menü": "PC & Computer > Computer-Mäuse",
+    "aktiv": 37,
+    "sichtbar": 37
+   },
+   {
+    "hub_regel": "sort-kopfhoerer-ohrhoerer",
+    "kind": "kopfhoerer-ohrhoerer",
+    "menü": "Kopfhörer & Audio > Kopfhörer & Ohrhörer",
+    "aktiv": 111,
+    "sichtbar": 111
+   },
+   {
+    "hub_regel": "sort-bluetooth-lautsprecher-boxen",
+    "kind": "bluetooth-lautsprecher-boxen",
+    "menü": "Kopfhörer & Audio > Bluetooth-Lautsprecher",
+    "aktiv": 93,
+    "sichtbar": 93
+   },
+   {
+    "hub_regel": "sort-beamer-heimprojektoren",
+    "kind": "beamer-heimprojektoren",
+    "menü": "TV, Beamer & Streaming > Beamer & Heimprojektoren",
+    "aktiv": 73,
+    "sichtbar": 80
+   },
+   {
+    "hub_regel": "sort-fernbedienungen-universal",
+    "kind": "fernbedienungen-universal",
+    "menü": "TV, Beamer & Streaming > Fernbedienungen",
+    "aktiv": 40,
+    "sichtbar": 40
+   },
+   {
+    "hub_regel": "sort-konsolen-zubehoer-ladestationen",
+    "kind": "konsolen-zubehoer-ladestationen",
+    "menü": "Gaming & VR > Konsolen-Zubehör",
+    "aktiv": 161,
+    "sichtbar": 164
+   },
+   {
+    "hub_regel": "sort-smart-home-geraete",
+    "kind": null,
+    "bemerkung": "KEIN Kind mit diesem Tag (25 Produkte, 2 davon ohne elektronik). smart-home-gadgets (HTTP) nutzt sort-smart-home-gadgets (77 aktiv / 80 sichtbar)."
+   }
+  ],
+  "kinder_mit_anderer_regel_logik": {
+   "smartwatches-wearables": "ODER Titel smartwatch / fitness-tracker / fitnessarmband / fitnessuhr / smart-band … + Tag such-smartband (820/821); Feeder von suchbegriff_kollektionen; hängt auch im Hauptmenü «Uhren»",
+   "drohnen-kameras": "ODER Titel Drohne / Quadcopter / Actionkamera + Tag such-kamera (268/271)",
+   "beamer-heimkino": "ODER Titel beamer / heimkino / tv-stick / streaming-stick + Tag such-projektor (84/92)",
+   "elektronik-nach-anschluss + bluetooth-geraete, usb-c-anschluss, wlan-geraete, hdmi-anschluss, aux-klinke-anschluss, bluetooth-mp3-geraete": "Tags anschluss-* (anschluss_seiten.py 04.12.): 1573/1588 · 1008/1016 · 291/295 · 251/255 · 73/74 · 60/60 · 19/19",
+   "gaming": "Tag Gaming (373/375)",
+   "handy-zubehoer": "Tag kat-handy (641/647), täglich von kategorie_rein_2 geschrieben",
+   "buro-home-office": "Tag kat-buero (230/230), kategorie_rein_2",
+   "sub-aroma-diffuser": "Tag kat-aroma (299/305), kategorie_rein_2",
+   "ersatzteile-zubehoer": "ODER Tag ersatzteil + Titel Ersatz… (106/106)",
+   "elektronik-kleinteile": "Tag sort-elektronik-kleinteile (688/699)"
+  },
+  "grösste_kinder": "elektronik-nach-anschluss 1573/1588 · bluetooth-geraete 1008/1016 · smartwatches-wearables 820/821 · elektronik-kleinteile 688/699 · handy-zubehoer 641/647 · laptop-business-rucksaecke 636/636 · smartwatches 588/589 · pc-komponenten 542/543 (aktiv Admin / sichtbar Storefront)",
+  "uhren_im_hauptmenü": "Hauptmenü «Uhren» → uhren (3022 aktiv, Regel Tag uhren ODER Typ Uhren) mit Kindern smartwatches-wearables, uhren-herren, uhren-damen, uhrenarmbaender, chronographen-automatik, holzuhren",
+  "tabelle_alle_94": "siehe Feld kinder (handle, Menüpfad, Typ, aktiv, sichtbar, Regel)"
+ },
+ "kinder": [
+  {
+   "handle": "elektronik-technik",
+   "titel_menue": "Elektronik",
+   "pfad": "(Eltern: Elektronik)",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 4644,
+   "sichtbar_storefront": 4688,
+   "regel": "ODER: TAG = elektronik ; TAG = sort-powerbanks ; TAG = sort-ladegeraete-netzteile ; TAG = sort-kabellos-laden ; TAG = sort-ladekabel-datenkabel ; TAG = sort-tastaturen ; TAG = sort-computer-maeuse ; TAG = sort-kopfhoerer-ohrhoerer ; TAG = sort-bluetooth-lautsprecher-boxen ; TAG = sort-beamer-heimprojektoren ; TAG = sort-fernbedienungen-universal ; TAG = sort-smart-home-geraete ; TAG = sort-konsolen-zubehoer-ladestationen",
+   "koll_id": "689681006977"
+  },
+  {
+   "handle": "elektronik-nach-anschluss",
+   "titel_menue": "Nach Anschluss",
+   "pfad": "",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 1573,
+   "sichtbar_storefront": 1588,
+   "regel": "ODER: TAG = anschluss-bluetooth ; TAG = anschluss-wlan ; TAG = anschluss-usbc ; TAG = anschluss-hdmi ; TAG = anschluss-aux ; TAG = anschluss-cinch",
+   "koll_id": "760693784967"
+  },
+  {
+   "handle": "bluetooth-geraete",
+   "titel_menue": "Bluetooth",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 1008,
+   "sichtbar_storefront": 1016,
+   "regel": "UND: TAG = anschluss-bluetooth",
+   "koll_id": "760693588359"
+  },
+  {
+   "handle": "smartwatches-wearables",
+   "titel_menue": "Smartwatches & Wearables",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 820,
+   "sichtbar_storefront": 821,
+   "regel": "ODER: TITLE contains smartwatch ; TITLE contains fitness-tracker ; TITLE contains fitnessarmband ; TITLE contains fitnessuhr ; TITLE contains smart-band ; TAG = such-smartband",
+   "koll_id": "689252893057"
+  },
+  {
+   "handle": "elektronik-kleinteile",
+   "titel_menue": "Elektronik-Kleinteile",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 688,
+   "sichtbar_storefront": 699,
+   "regel": "UND: TAG = sort-elektronik-kleinteile",
+   "koll_id": "692605747585"
+  },
+  {
+   "handle": "handy-zubehoer",
+   "titel_menue": "Handy & Laden",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 641,
+   "sichtbar_storefront": 647,
+   "regel": "UND: TAG = kat-handy",
+   "koll_id": "688576364929"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "titel_menue": "Laptop- & Business-Rucksäcke",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 636,
+   "sichtbar_storefront": 636,
+   "regel": "UND: TAG = sort-laptop-business-rucksaecke",
+   "koll_id": "755684671879"
+  },
+  {
+   "handle": "smartwatches",
+   "titel_menue": "Smartwatches",
+   "pfad": "Smartwatches & Wearables",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 588,
+   "sichtbar_storefront": 589,
+   "regel": "UND: TAG = sort-smartwatches",
+   "koll_id": "756134412679"
+  },
+  {
+   "handle": "pc-komponenten",
+   "titel_menue": "PC-Komponenten & Speicher",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 542,
+   "sichtbar_storefront": 543,
+   "regel": "UND: TAG = sort-pc-komponenten",
+   "koll_id": "689776198017"
+  },
+  {
+   "handle": "gaming",
+   "titel_menue": "Gaming & VR",
+   "pfad": "",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 373,
+   "sichtbar_storefront": 375,
+   "regel": "UND: TAG = Gaming",
+   "koll_id": "687966814593"
+  },
+  {
+   "handle": "sub-aroma-diffuser",
+   "titel_menue": "Aroma & Diffuser",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 299,
+   "sichtbar_storefront": 305,
+   "regel": "UND: TAG = kat-aroma",
+   "koll_id": "688563814785"
+  },
+  {
+   "handle": "usb-c-anschluss",
+   "titel_menue": "USB-C",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 291,
+   "sichtbar_storefront": 295,
+   "regel": "UND: TAG = anschluss-usbc",
+   "koll_id": "760693653895"
+  },
+  {
+   "handle": "drohnen-kameras",
+   "titel_menue": "Kamera, Foto & Drohnen",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 268,
+   "sichtbar_storefront": 271,
+   "regel": "ODER: TITLE contains Drohne ; TITLE contains Quadcopter ; TITLE contains Actionkamera ; TAG = such-kamera",
+   "koll_id": "689252467073"
+  },
+  {
+   "handle": "wlan-geraete",
+   "titel_menue": "WLAN & WiFi",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 251,
+   "sichtbar_storefront": 255,
+   "regel": "UND: TAG = anschluss-wlan",
+   "koll_id": "760693621127"
+  },
+  {
+   "handle": "uhrenarmbaender-smartwatch",
+   "titel_menue": "Smartwatch-Armbänder",
+   "pfad": "Smartwatches & Wearables",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 246,
+   "sichtbar_storefront": 246,
+   "regel": "UND: TAG = sort-uhrenarmbaender-smartwatch",
+   "koll_id": "756134740359"
+  },
+  {
+   "handle": "fitness-tracker-smartbands",
+   "titel_menue": "Fitness-Tracker",
+   "pfad": "Smartwatches & Wearables",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 237,
+   "sichtbar_storefront": 237,
+   "regel": "UND: TAG = sort-fitness-tracker-smartbands",
+   "koll_id": "756134576519"
+  },
+  {
+   "handle": "kopfhoerer-audio",
+   "titel_menue": "Kopfhörer & Audio",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 236,
+   "sichtbar_storefront": 237,
+   "regel": "UND: TAG = sort-kopfhoerer-audio",
+   "koll_id": "689713054081"
+  },
+  {
+   "handle": "buro-home-office",
+   "titel_menue": "Büro & Drucker",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 230,
+   "sichtbar_storefront": 230,
+   "regel": "UND: TAG = kat-buero",
+   "koll_id": "687523299713"
+  },
+  {
+   "handle": "gamepads-controller",
+   "titel_menue": "Gamepads & Controller",
+   "pfad": "Gaming & VR",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 193,
+   "sichtbar_storefront": 193,
+   "regel": "UND: TAG = sort-gamepads-controller",
+   "koll_id": "756134052231"
+  },
+  {
+   "handle": "kabellos-laden",
+   "titel_menue": "Kabelloses Laden",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 176,
+   "sichtbar_storefront": 177,
+   "regel": "UND: TAG = sort-kabellos-laden",
+   "koll_id": "756130709895"
+  },
+  {
+   "handle": "pc-homeoffice",
+   "titel_menue": "PC & Computer",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 168,
+   "sichtbar_storefront": 168,
+   "regel": "UND: TAG = sort-pc-homeoffice",
+   "koll_id": "689637785985"
+  },
+  {
+   "handle": "konsolen-zubehoer-ladestationen",
+   "titel_menue": "Konsolen-Zubehör",
+   "pfad": "Gaming & VR",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 161,
+   "sichtbar_storefront": 164,
+   "regel": "UND: TAG = sort-konsolen-zubehoer-ladestationen",
+   "koll_id": "756134281607"
+  },
+  {
+   "handle": "luftbefeuchter-raumbefeuchter",
+   "titel_menue": "Luftbefeuchter",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 158,
+   "sichtbar_storefront": 161,
+   "regel": "UND: TAG = sort-luftbefeuchter-raumbefeuchter",
+   "koll_id": "756167278983"
+  },
+  {
+   "handle": "powerbanks",
+   "titel_menue": "Powerbanks",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 151,
+   "sichtbar_storefront": 151,
+   "regel": "UND: TAG = sort-powerbanks",
+   "koll_id": "756130283911"
+  },
+  {
+   "handle": "aktentaschen-messenger",
+   "titel_menue": "Aktentaschen & Messenger Bags",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 148,
+   "sichtbar_storefront": 148,
+   "regel": "UND: TAG = sort-aktentaschen",
+   "koll_id": "755392938375"
+  },
+  {
+   "handle": "nachtlichter-ambiente",
+   "titel_menue": "Nachtlichter & Ambiente-Licht",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 140,
+   "sichtbar_storefront": 143,
+   "regel": "UND: TAG = sort-nachtlichter",
+   "koll_id": "755392414087"
+  },
+  {
+   "handle": "solar-energie",
+   "titel_menue": "Strom, Batterien & Solar",
+   "pfad": "",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 139,
+   "sichtbar_storefront": 140,
+   "regel": "UND: TAG = sort-solar",
+   "koll_id": "755393692039"
+  },
+  {
+   "handle": "mikrofone-zubehoer",
+   "titel_menue": "Mikrofone & Zubehör",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 132,
+   "sichtbar_storefront": 132,
+   "regel": "UND: TAG = sort-mikrofone-zubehoer",
+   "koll_id": "756133265799"
+  },
+  {
+   "handle": "kopfhoerer-ohrhoerer",
+   "titel_menue": "Kopfhörer & Ohrhörer",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 111,
+   "sichtbar_storefront": 111,
+   "regel": "UND: TAG = sort-kopfhoerer-ohrhoerer",
+   "koll_id": "756132938119"
+  },
+  {
+   "handle": "ladegeraete-netzteile",
+   "titel_menue": "Ladegeräte & Netzteile",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 107,
+   "sichtbar_storefront": 115,
+   "regel": "UND: TAG = sort-ladegeraete-netzteile",
+   "koll_id": "756130578823"
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "titel_menue": "Ersatzteile & Zubehör",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 106,
+   "sichtbar_storefront": 106,
+   "regel": "ODER: TAG = ersatzteil ; TITLE contains Ersatzbürste ; TITLE contains Ersatzfilter ; TITLE contains Ersatzkopf ; TITLE contains Ersatzband ; TITLE contains Ersatzakku ; TITLE contains Ersatzklinge ; TITLE contains Uhrenarmband ; TITLE contains Ladekabel ; TITLE contains Staubsaugerbeutel ; TITLE contains Filterkartusche ; TITLE contains Ersatzteil",
+   "koll_id": "689778065793"
+  },
+  {
+   "handle": "kameradrohnen-quadrocopter",
+   "titel_menue": "Drohnen mit Kamera",
+   "pfad": "Kamera, Foto & Drohnen",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 104,
+   "sichtbar_storefront": 104,
+   "regel": "UND: TAG = sort-kameradrohnen-quadrocopter",
+   "koll_id": "756133855623"
+  },
+  {
+   "handle": "bluetooth-lautsprecher-boxen",
+   "titel_menue": "Bluetooth-Lautsprecher",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 93,
+   "sichtbar_storefront": 93,
+   "regel": "UND: TAG = sort-bluetooth-lautsprecher-boxen",
+   "koll_id": "756133167495"
+  },
+  {
+   "handle": "beamer-heimkino",
+   "titel_menue": "TV, Beamer & Streaming",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 84,
+   "sichtbar_storefront": 92,
+   "regel": "ODER: TITLE contains beamer ; TITLE contains heimkino ; TITLE contains tv-stick ; TITLE contains streaming-stick ; TAG = such-projektor",
+   "koll_id": "689713316225"
+  },
+  {
+   "handle": "smart-home-gadgets",
+   "titel_menue": "Smart Home & smarte Gadgets",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 77,
+   "sichtbar_storefront": 80,
+   "regel": "UND: TAG = sort-smart-home-gadgets",
+   "koll_id": "689715839361"
+  },
+  {
+   "handle": "auto-ladegeraete",
+   "titel_menue": "Auto-Ladegeräte",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 75,
+   "sichtbar_storefront": 75,
+   "regel": "UND: TAG = sort-auto-ladegeraete",
+   "koll_id": "756130480519"
+  },
+  {
+   "handle": "ventilatoren",
+   "titel_menue": "Ventilatoren & Kühlung",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 74,
+   "sichtbar_storefront": 75,
+   "regel": "UND: TAG = sort-ventilatoren",
+   "koll_id": "689722196353"
+  },
+  {
+   "handle": "hdmi-anschluss",
+   "titel_menue": "HDMI",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 73,
+   "sichtbar_storefront": 74,
+   "regel": "UND: TAG = anschluss-hdmi",
+   "koll_id": "760693686663"
+  },
+  {
+   "handle": "beamer-heimprojektoren",
+   "titel_menue": "Beamer & Heimprojektoren",
+   "pfad": "TV, Beamer & Streaming",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 73,
+   "sichtbar_storefront": 80,
+   "regel": "UND: TAG = sort-beamer-heimprojektoren",
+   "koll_id": "756133527943"
+  },
+  {
+   "handle": "ueberwachungskameras",
+   "titel_menue": "Sicherheit & Überwachung",
+   "pfad": "",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 73,
+   "sichtbar_storefront": 75,
+   "regel": "UND: TAG = sort-ueberwachungskameras",
+   "koll_id": "756131889543"
+  },
+  {
+   "handle": "laptop-taschen-huellen",
+   "titel_menue": "Laptop-Taschen & Hüllen",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 62,
+   "sichtbar_storefront": 62,
+   "regel": "UND: TAG = sort-laptop-taschen-huellen",
+   "koll_id": "756131660167"
+  },
+  {
+   "handle": "tastaturen",
+   "titel_menue": "Tastaturen",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 61,
+   "sichtbar_storefront": 61,
+   "regel": "UND: TAG = sort-tastaturen",
+   "koll_id": "756131168647"
+  },
+  {
+   "handle": "handyhalter-staender",
+   "titel_menue": "Handyhalter & Ständer",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 60,
+   "sichtbar_storefront": 61,
+   "regel": "UND: TAG = sort-handyhalter-staender",
+   "koll_id": "756130939271"
+  },
+  {
+   "handle": "aux-klinke-anschluss",
+   "titel_menue": "AUX & Klinke (3,5 mm)",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 60,
+   "sichtbar_storefront": 60,
+   "regel": "UND: TAG = anschluss-aux",
+   "koll_id": "760693719431"
+  },
+  {
+   "handle": "kabel-adapter",
+   "titel_menue": "Kabel & Adapter",
+   "pfad": "",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 59,
+   "sichtbar_storefront": 59,
+   "regel": "UND: TAG = sort-kabel-adapter",
+   "koll_id": "689991942529"
+  },
+  {
+   "handle": "usb-flash-sticks",
+   "titel_menue": "USB-Sticks",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 57,
+   "sichtbar_storefront": 57,
+   "regel": "UND: TAG = sort-usb-flash-sticks",
+   "koll_id": "756131430791"
+  },
+  {
+   "handle": "luftreiniger-klimageraete",
+   "titel_menue": "Luftreiniger, Heizlüfter & Entfeuchter",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 55,
+   "sichtbar_storefront": 55,
+   "regel": "UND: TAG = sort-klima",
+   "koll_id": "689722229121"
+  },
+  {
+   "handle": "action-sport-wildkameras",
+   "titel_menue": "Action- & Wildkameras",
+   "pfad": "Kamera, Foto & Drohnen",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 51,
+   "sichtbar_storefront": 51,
+   "regel": "UND: TAG = sort-action-sport-wildkameras",
+   "koll_id": "756133691783"
+  },
+  {
+   "handle": "schreibwaren-stifte",
+   "titel_menue": "Schreibwaren & Stifte",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 49,
+   "sichtbar_storefront": 49,
+   "regel": "UND: TAG = sort-schreibwaren",
+   "koll_id": "755393560967"
+  },
+  {
+   "handle": "staubsauger-zubehoer",
+   "titel_menue": "Staubsauger & Zubehör",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 49,
+   "sichtbar_storefront": 49,
+   "regel": "UND: TAG = sort-staubsauger-zubehoer",
+   "koll_id": "756165214599"
+  },
+  {
+   "handle": "schaedlingsabwehr-insektenschutz",
+   "titel_menue": "Schädlingsabwehr & Insektenfallen",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 48,
+   "sichtbar_storefront": 48,
+   "regel": "UND: TAG = sort-schaedlingsabwehr-insektenschutz",
+   "koll_id": "756136509831"
+  },
+  {
+   "handle": "bueroelektronik",
+   "titel_menue": "Büroelektronik",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 44,
+   "sichtbar_storefront": 46,
+   "regel": "UND: TAG = sort-bueroelektronik",
+   "koll_id": "755393593735"
+  },
+  {
+   "handle": "audio-zubehoer-adapter",
+   "titel_menue": "Audio-Zubehör & Adapter",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 43,
+   "sichtbar_storefront": 43,
+   "regel": "UND: TAG = sort-audio-zubehoer-adapter",
+   "koll_id": "756133462407"
+  },
+  {
+   "handle": "wecker-radiowecker",
+   "titel_menue": "Wecker",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 42,
+   "sichtbar_storefront": 43,
+   "regel": "UND: TAG = sort-wecker-radiowecker",
+   "koll_id": "756166885767"
+  },
+  {
+   "handle": "fernbedienungen-universal",
+   "titel_menue": "Fernbedienungen",
+   "pfad": "TV, Beamer & Streaming",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 40,
+   "sichtbar_storefront": 40,
+   "regel": "UND: TAG = sort-fernbedienungen-universal",
+   "koll_id": "756133659015"
+  },
+  {
+   "handle": "computer-maeuse",
+   "titel_menue": "Computer-Mäuse",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 37,
+   "sichtbar_storefront": 37,
+   "regel": "UND: TAG = sort-computer-maeuse",
+   "koll_id": "756131299719"
+  },
+  {
+   "handle": "festplattengehaeuse-docks",
+   "titel_menue": "Festplattengehäuse & Docks",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 37,
+   "sichtbar_storefront": 37,
+   "regel": "UND: TAG = sort-festplattengehaeuse-docks",
+   "koll_id": "756131496327"
+  },
+  {
+   "handle": "buero-organizer-ablage",
+   "titel_menue": "Büro-Organizer & Ablage",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 37,
+   "sichtbar_storefront": 38,
+   "regel": "UND: TAG = sort-buero-organizer",
+   "koll_id": "755393495431"
+  },
+  {
+   "handle": "drohnen-zubehoer-fpv",
+   "titel_menue": "Drohnen-Zubehör & FPV",
+   "pfad": "Kamera, Foto & Drohnen",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 36,
+   "sichtbar_storefront": 36,
+   "regel": "UND: TAG = sort-drohnen-zubehoer-fpv",
+   "koll_id": "756133953927"
+  },
+  {
+   "handle": "alarm-sensoren-melder",
+   "titel_menue": "Alarm & Sensoren",
+   "pfad": "Sicherheit & Überwachung",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 36,
+   "sichtbar_storefront": 36,
+   "regel": "UND: TAG = sort-alarm-sensoren-melder",
+   "koll_id": "756132053383"
+  },
+  {
+   "handle": "spielkonsolen-retro-handhelds",
+   "titel_menue": "Konsolen & Retro-Handhelds",
+   "pfad": "Gaming & VR",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 34,
+   "sichtbar_storefront": 35,
+   "regel": "UND: TAG = sort-spielkonsolen-retro-handhelds",
+   "koll_id": "756134183303"
+  },
+  {
+   "handle": "wanduhren-tischuhren",
+   "titel_menue": "Wanduhren & Tischuhren",
+   "pfad": "Smart Home & smarte Gadgets",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 34,
+   "sichtbar_storefront": 34,
+   "regel": "UND: TAG = sort-wanduhren-tischuhren",
+   "koll_id": "756166852999"
+  },
+  {
+   "handle": "usb-hubs-docks",
+   "titel_menue": "USB-Hubs & Docking",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 31,
+   "sichtbar_storefront": 31,
+   "regel": "UND: TAG = sort-usb-hubs-docks",
+   "koll_id": "756131692935"
+  },
+  {
+   "handle": "smartwatch-zubehoer",
+   "titel_menue": "Smartwatch-Zubehör",
+   "pfad": "Smartwatches & Wearables",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 29,
+   "sichtbar_storefront": 29,
+   "regel": "UND: TAG = sort-smartwatch-zubehoer",
+   "koll_id": "756134707591"
+  },
+  {
+   "handle": "kamerataschen-foto-zubehoer",
+   "titel_menue": "Kamerataschen & Foto-Zubehör",
+   "pfad": "Kamera, Foto & Drohnen",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 29,
+   "sichtbar_storefront": 29,
+   "regel": "UND: TAG = sort-kamerataschen-foto-zubehoer",
+   "koll_id": "756133790087"
+  },
+  {
+   "handle": "selfie-stative-foto",
+   "titel_menue": "Selfie, Stative & Foto",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 28,
+   "sichtbar_storefront": 30,
+   "regel": "UND: TAG = sort-selfie-stative-foto",
+   "koll_id": "756131070343"
+  },
+  {
+   "handle": "netzwerk-router",
+   "titel_menue": "Netzwerk & WLAN",
+   "pfad": "PC & Computer",
+   "menue_typ": "HTTP",
+   "aktiv_admin": 28,
+   "sichtbar_storefront": 28,
+   "regel": "UND: TAG = sort-netzwerk",
+   "koll_id": "689991909761"
+  },
+  {
+   "handle": "vr-brillen-zubehoer",
+   "titel_menue": "VR-Zubehör",
+   "pfad": "Gaming & VR",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 27,
+   "sichtbar_storefront": 27,
+   "regel": "UND: TAG = sort-vr-brillen-zubehoer",
+   "koll_id": "756134379911"
+  },
+  {
+   "handle": "gps-tracker-ortung",
+   "titel_menue": "GPS-Tracker",
+   "pfad": "Sicherheit & Überwachung",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 27,
+   "sichtbar_storefront": 27,
+   "regel": "UND: TAG = sort-gps-tracker-ortung",
+   "koll_id": "756132118919"
+  },
+  {
+   "handle": "schloesser-safes",
+   "titel_menue": "Schlösser & Safes",
+   "pfad": "Sicherheit & Überwachung",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 26,
+   "sichtbar_storefront": 26,
+   "regel": "UND: TAG = sort-schloesser-safes",
+   "koll_id": "756132086151"
+  },
+  {
+   "handle": "ladekabel-datenkabel",
+   "titel_menue": "Ladekabel & Datenkabel",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 25,
+   "sichtbar_storefront": 25,
+   "regel": "UND: TAG = sort-ladekabel-datenkabel",
+   "koll_id": "756130873735"
+  },
+  {
+   "handle": "radios-audioplayer-diktiergeraete",
+   "titel_menue": "Radios & MP3-Player",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 25,
+   "sichtbar_storefront": 25,
+   "regel": "UND: TAG = sort-radios-audioplayer-diktiergeraete",
+   "koll_id": "756133396871"
+  },
+  {
+   "handle": "gaming-kopfhoerer-headsets",
+   "titel_menue": "Gaming-Headsets",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 24,
+   "sichtbar_storefront": 24,
+   "regel": "UND: TAG = sort-gaming-kopfhoerer-headsets",
+   "koll_id": "756133134727"
+  },
+  {
+   "handle": "streaming-hdmi-adapter",
+   "titel_menue": "TV-Boxen, Streaming & HDMI",
+   "pfad": "TV, Beamer & Streaming",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 24,
+   "sichtbar_storefront": 25,
+   "regel": "UND: TAG = sort-streaming-hdmi-adapter",
+   "koll_id": "756133626247"
+  },
+  {
+   "handle": "kalender-planer",
+   "titel_menue": "Kalender & Planer",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 24,
+   "sichtbar_storefront": 24,
+   "regel": "UND: TAG = sort-kalender",
+   "koll_id": "755393528199"
+  },
+  {
+   "handle": "webcams-uebersetzer-rechner",
+   "titel_menue": "Webcams & Rechner",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 23,
+   "sichtbar_storefront": 23,
+   "regel": "UND: TAG = sort-webcams-uebersetzer-rechner",
+   "koll_id": "756131856775"
+  },
+  {
+   "handle": "3d-drucker-zubehoer",
+   "titel_menue": "3D-Drucker & Zubehör",
+   "pfad": "",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 23,
+   "sichtbar_storefront": 23,
+   "regel": "UND: TAG = sort-3d-drucker",
+   "koll_id": "755392807303"
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "titel_menue": "Arbeitsschutz & Masken",
+   "pfad": "Sicherheit & Überwachung",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 22,
+   "sichtbar_storefront": 22,
+   "regel": "UND: TAG = sort-arbeitsschutz-masken",
+   "koll_id": "756132151687"
+  },
+  {
+   "handle": "laptop-tablet-staender",
+   "titel_menue": "Laptop- & Tablet-Ständer",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 21,
+   "sichtbar_storefront": 21,
+   "regel": "UND: TAG = sort-laptop-tablet-staender",
+   "koll_id": "756131627399"
+  },
+  {
+   "handle": "pc-bauteile",
+   "titel_menue": "PC-Bauteile",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 21,
+   "sichtbar_storefront": 21,
+   "regel": "UND: TAG = sort-pc-bauteile",
+   "koll_id": "756131758471"
+  },
+  {
+   "handle": "tuerklingeln-tuerspione",
+   "titel_menue": "Türklingeln & Türspione",
+   "pfad": "Sicherheit & Überwachung",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 21,
+   "sichtbar_storefront": 21,
+   "regel": "UND: TAG = sort-tuerklingeln-tuerspione",
+   "koll_id": "756132020615"
+  },
+  {
+   "handle": "handyhuellen-displayschutz",
+   "titel_menue": "Hüllen & Displayschutz",
+   "pfad": "Handy & Laden",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 20,
+   "sichtbar_storefront": 20,
+   "regel": "UND: TAG = sort-handyhuellen-displayschutz",
+   "koll_id": "756130906503"
+  },
+  {
+   "handle": "speicherkarten-kartenleser",
+   "titel_menue": "Speicherkarten & Kartenleser",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 20,
+   "sichtbar_storefront": 20,
+   "regel": "UND: TAG = sort-speicherkarten-kartenleser",
+   "koll_id": "756131594631"
+  },
+  {
+   "handle": "solar-panels-ladegeraete",
+   "titel_menue": "Solar-Panels & Ladegeräte",
+   "pfad": "Strom, Batterien & Solar",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 20,
+   "sichtbar_storefront": 20,
+   "regel": "UND: TAG = sort-solar-panels-ladegeraete",
+   "koll_id": "756135035271"
+  },
+  {
+   "handle": "bluetooth-mp3-geraete",
+   "titel_menue": "Bluetooth + MP3",
+   "pfad": "Nach Anschluss",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 19,
+   "sichtbar_storefront": 19,
+   "regel": "UND: TAG = anschluss-bluetooth ; TAG = funktion-mp3",
+   "koll_id": "760694702471"
+  },
+  {
+   "handle": "drucker-scanner-bueromaschinen",
+   "titel_menue": "Drucker & Scanner",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 19,
+   "sichtbar_storefront": 21,
+   "regel": "UND: TAG = sort-drucker-scanner-bueromaschinen",
+   "koll_id": "756131824007"
+  },
+  {
+   "handle": "vr-brillen-headsets",
+   "titel_menue": "VR-Brillen & Headsets",
+   "pfad": "Gaming & VR",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 18,
+   "sichtbar_storefront": 18,
+   "regel": "UND: TAG = sort-vr",
+   "koll_id": "755393429895"
+  },
+  {
+   "handle": "akku-ladegeraete",
+   "titel_menue": "Akku-Ladegeräte",
+   "pfad": "Strom, Batterien & Solar",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 18,
+   "sichtbar_storefront": 18,
+   "regel": "UND: TAG = sort-akku-ladegeraete",
+   "koll_id": "756135068039"
+  },
+  {
+   "handle": "fernglaeser-nachtsicht",
+   "titel_menue": "Ferngläser & Nachtsicht",
+   "pfad": "Kamera, Foto & Drohnen",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 16,
+   "sichtbar_storefront": 16,
+   "regel": "UND: TAG = sort-fernglaeser-nachtsicht",
+   "koll_id": "756133822855"
+  },
+  {
+   "handle": "ssd-festplatten",
+   "titel_menue": "SSD & Festplatten",
+   "pfad": "PC & Computer",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 15,
+   "sichtbar_storefront": 16,
+   "regel": "UND: TAG = sort-ssd-festplatten",
+   "koll_id": "756131463559"
+  },
+  {
+   "handle": "funkgeraete-megaphone",
+   "titel_menue": "Funkgeräte & Megaphone",
+   "pfad": "Kopfhörer & Audio",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 14,
+   "sichtbar_storefront": 14,
+   "regel": "UND: TAG = sort-funkgeraete-megaphone",
+   "koll_id": "756133429639"
+  },
+  {
+   "handle": "schreibtischlampen",
+   "titel_menue": "Schreibtisch- & Leselampen",
+   "pfad": "Büro & Drucker",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 13,
+   "sichtbar_storefront": 13,
+   "regel": "UND: TAG = sort-schreibtischlampen",
+   "koll_id": "755393626503"
+  },
+  {
+   "handle": "batterien-akkus",
+   "titel_menue": "Batterien & Akkus",
+   "pfad": "Strom, Batterien & Solar",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 13,
+   "sichtbar_storefront": 13,
+   "regel": "UND: TAG = sort-batterien-akkus",
+   "koll_id": "756134936967"
+  },
+  {
+   "handle": "smarte-brillen-ki",
+   "titel_menue": "Smarte Brillen & KI-Gadgets",
+   "pfad": "Smartwatches & Wearables",
+   "menue_typ": "COLLECTION",
+   "aktiv_admin": 11,
+   "sichtbar_storefront": 11,
+   "regel": "UND: TAG = sort-smartebrillen",
+   "koll_id": "755393462663"
+  }
+ ],
+ "vorgeschichte": [
+  {
+   "datum": "31.08.2026",
+   "ereignis": "918 Spielzeuge fluteten den Hub (Blanko-Tag elektronik der Gruppe cjspielelektronik); Quelle korrigiert, elektronik_tag_spielzeug.py räumte den Bestand",
+   "quelle": "GEDAECHTNIS-JOURNAL.md «918 Spielzeuge fluteten Elektronik & Technik»"
+  },
+  {
+   "datum": "05.09.2026",
+   "ereignis": "Hub und «Neuheiten» zeigten 10 von 12 gleiche Produkte (beide CREATED_DESC); heute steht der Hub auf MANUAL",
+   "quelle": "automation/neuheiten_rotation.py Kopf"
+  },
+  {
+   "datum": "04.10.2026",
+   "ereignis": "Erste Filtergrenzen-Runde (Schmuck & Uhren, Schuhe, Wohnen) + täglicher filtergrenze_wache.py; «Damen» (~9800) und Preis-Geschenkseiten bleiben bewusst über 5000",
+   "quelle": "automation/filtergrenze_wache.py Kopf"
+  },
+  {
+   "datum": "22.10.2026",
+   "ereignis": "Betreiber-Screenshot «so viele Produkte, bessere Filter/Unterkategorien?» → unterkat_abdeckung.py + menue_unterkat_ordnen.py; Hub damals 4515 aktiv / 6018 inkl. Entwürfe; Filtergrenze: drei Menü-Kollektionen standen 18 Tage über 5000 (5323 / 5656 / 5307), filtergrenze_reparieren.py geschnitten; Waisen-Lehre (221 Uhren, 13 in KEINER Kollektion): VOR jedem Schnitt productsCount(Regel -collection_id:<Teilbaum>) = 0 verlangen",
+   "quelle": "dropship/UNTERKATEGORIEN-2026-10-22.md; dropship/SAUBER-BILANZ-2026-10-22.md; brain/vault/Fallen/Schnitt-an-einer-Eltern-Regel-…"
+  },
+  {
+   "datum": "22.10.2026",
+   "ereignis": "BETREIBER-ENTSCHEID OFFEN (Wortlaut): «Klassische Uhren (~400) liegen weiter mit dem Tag `elektronik` in «Elektronik & Technik». Option (Betreiber-Entscheid): Tag entfernen → nur noch in «Schmuck & Uhren».» Stand: nie beantwortet; keine Fundstelle in Journal, CLAUDE.md oder SHARED-MEMORY; tools/gedaechtnis.py «klassische Uhren Hub» = 0 Treffer. Seit 03.-06.12. gibt es «Schmuck» und «Uhren» als getrennte Hauptpunkte; die Zahl ist von ~400 auf 968 Typ-Uhren im Hub gewachsen (davon 185 ohne Elektronik-Kind). Am 07.12. hat der Betreiber alle offenen Entscheide an die Sitzung delegiert («entscheide alles selber»).",
+   "quelle": "dropship/UNTERKATEGORIEN-2026-10-22.md Abschnitt OFFEN; Journal 08.12. «entscheide alles selber ausgeführt»"
+  },
+  {
+   "datum": "01.11.2026",
+   "ereignis": "Kategorien-Engine (kategorien_anlegen.mjs) setzte 22:05-22:22 UTC die 12 sort-Tags; Elektronik-Menü neu gebaut (dropship/taxonomie-2610-b/menue_elektronik_0111.mjs)",
+   "quelle": "origin/main:dropship/kategorien_ledger.txt, menue_elektronik_0111.mjs"
+  },
+  {
+   "datum": "01.12.2026",
+   "ereignis": "Gesamtputz: schuhe 4901 → 4266 (UND-Satz + Typ ≠ Sportschuhe); sub-baby-kids über kategorie_rein_2.CFG[ohne_tags] statt von Hand (sonst binnen 24 h überschrieben). Lehre 6: vor jedem Schnitt `grep -n \"<handle>\" automation/kategorie_rein*.py`. Notiz: «Nahe der Warnschwelle bleiben elektronik-technik 4'684 (+~3/Tag, ~35 Tage Luft) und beauty-pflege 4'148.» — die +3/Tag stimmen heute nicht mehr (13 → 27 → 51 neue pro Tag seit 06.12.).",
+   "quelle": "GEDAECHTNIS-JOURNAL.md 01.12. «mach alles sauber» (FILTERGRENZE)"
+  },
+  {
+   "datum": "05.12.2026",
+   "ereignis": "SEO-Texte für 47 Elektronik-/Geräte-Kollektionen inkl. Hub (elektronik_seo_0512.py)",
+   "quelle": "dropship/ELEKTRONIK-SEO-0512.md"
+  },
+  {
+   "datum": "06.12.2026",
+   "ereignis": "Index: /collections/elektronik-technik «Crawled – currently not indexed» (Canonical richtig, Indexierung erlaubt); frühere Anträge 22.10. ohne Wirkung",
+   "quelle": "GEDAECHTNIS-JOURNAL.md 06.12. «suche kunden und verbessere alles»; 01.12. INDEX"
+  },
+  {
+   "datum": "07./08.12.2026",
+   "ereignis": "Elektronik-Filter (Workflow wf_8268392c-f53): Search-&-Discovery nicht per API setzbar; Grössenwerte normiert; Wächter ELEKTRONIK-FILTER; Prüferbefund: Hub wächst ≈ 11/h, 4684 um 03:23, 5000 in 1-1,5 Tagen → Folgeaufgabe «Hub unter 4000»; die Hub-Regel ist ein ODER aus 13 Tags, filtergrenze_reparieren.py kennt dafür keinen Plan. Workflow wf_75b43208-54d (Analyse → Plan → Ausführen → Prüfen) läuft.",
+   "quelle": "GEDAECHTNIS-JOURNAL.md 08.12. «entscheide alles selber ausgeführt»"
+  }
+ ],
+ "sicherung_der_regeln": {
+  "datei": "dropship/_filtergrenze_regeln_alt.json",
+  "schlüssel": [
+   "wohnen-dekoration (ohne Datum, Original)",
+   "schuhe (Original)",
+   "schmuck-uhren (Original)",
+   "fur-ihn@2026-10-22T17:15",
+   "schmuck-uhren@2026-10-22T17:16",
+   "wohnen-dekoration@2026-10-22T17:16",
+   "uhren@2026-10-22T19:05",
+   "schuhe@2026-12-01T23:12",
+   "sub-baby-kids@2026-12-01T23:30"
+  ],
+  "hub": "KEIN Eintrag für elektronik-technik: die 13-Regel-Fassung ist nirgends gesichert. VOR jedem Schnitt sichern(handle, satz) (Schlüssel «<handle>@<Datum>»). --zurueck kennt nur Handles aus PLAN/KIND_ERWEITERN."
+ },
+ "anpassen": [
+  {
+   "datei": "automation/filtergrenze_reparieren.py",
+   "anpassen": "PLAN-Eintrag für elektronik-technik; Art für UND-/Tag-Sätze mit Waisen-Prüfung ergänzen; zaehle_export() (nur TAG/TYPE) und gleich() prüfen; Selbsttest (11 Fallgruppen, 11 Mutanten) um die neuen Fälle erweitern",
+   "warum": "Heute: «entfernen» streicht nur eine Regel aus einem ODER-Satz (elektronik zu streichen ist unmöglich: 978 Waisen), «und» hat KEINE Waisen-Prüfung, verwaist() ist für TAG-Regeln wirkungslos (siehe Stolpersteine). zurueck() sichert/rollt nur PLAN-Handles zurück."
+  },
+  {
+   "datei": "automation/filtergrenze_wache.py",
+   "anpassen": "Waisen-Messung für den Hub-Plan (heute nur art «entfernen»); Selbsttest-Fälle",
+   "warum": "Sonst bleibt die tägliche Waisen-Ampel für den Hub blind."
+  },
+  {
+   "datei": "tools/elektronik_filter_wache.py",
+   "anpassen": "Konstanten HUB, WARN_HUB=4800, GRENZE=5000 und Meldetext (verweist auf filtergrenze_reparieren.py); ggf. Waisen-/Reserve-Zeile; Selbsttest (26 Prüfungen mit festen Zahlen 4641/4799/4800/4900 — hermetisch, brechen durch Live-Werte nicht)",
+   "warum": "Wächter meldet erst bei ≥ 4800; nach dem Schnitt soll er die Reserve (≤ 4000) und Waisen mit prüfen."
+  },
+  {
+   "datei": "tools/taegliche_pruefungen.py (Z. 57, 59)",
+   "anpassen": "nur wenn der Wächter neue Aufrufe/Argumente bekommt",
+   "warum": "Registriert ELEKTRONIK-FILTER und -TEST."
+  },
+  {
+   "datei": "automation/kategorie_rein_2.py (CFG, ohne_tags, FILTER_WARN)",
+   "anpassen": "nur falls der Hub über ein NEUES kat-Tag gesteuert wird: CFG-Eintrag wie sub-baby-kids",
+   "warum": "Dann wäre der Tageslauf der Schreiber der Hub-Regel (alle 24 h); 68 Kanarien + 10 Mutanten müssten mitwachsen."
+  },
+  {
+   "datei": "automation/cj_category_fill.mjs (Gruppen cjelektronik, cjgadgets), cj_trending_import.mjs",
+   "anpassen": "Tag-Liste/Typ der zwei Gruppen",
+   "warum": "Einziger Zufluss; ohne Änderung wächst die Neuware weiter in die Hub-Regel (Uhren-Anteil der Neuzugänge: 77 von 250)."
+  },
+  {
+   "datei": "automation/gruppenstempel_typ.py + automation/data/gruppenstempel_typ.json + gruppenstempel_typ.mjs",
+   "anpassen": "nur falls die Hub-Regel Typ-Bedingungen bekommt",
+   "warum": "Typwechsel Elektronik → Uhren lässt Produkte dann aus dem Hub fallen (gewollt oder nicht prüfen); Kanarien/py=js-Gleichlauf."
+  },
+  {
+   "datei": "automation/produkttyp_vereinheitlichen.py (sperrgrund)",
+   "anpassen": "keine Codeänderung, aber Verhalten prüfen",
+   "warum": "Eine TYPE-/NOT_EQUALS-Regel am Hub erzeugt neue Sperren für Typwechsel."
+  },
+  {
+   "datei": "automation/kollektion_gewicht.py",
+   "anpassen": "nur falls das Menü wächst",
+   "warum": "Hub-Seite hat noch ≈ 145 Menüeinträge Luft; fest verdrahtet im Selbsttest: (\"elektronik-technik\", 1_815_206 B, Luft 1_970_000)."
+  },
+  {
+   "datei": "automation/unterkat_abdeckung.py / menue_unterkat_ordnen.py (PLAN «Elektronik»)",
+   "anpassen": "nur falls neue Kinder gebraucht werden",
+   "warum": "Befund-Schwelle 20 % ohne Kind (heute 21 %); neue Kinder erst ab MIN_AKTIV 30, im Onlineshop UND Headless veröffentlicht."
+  },
+  {
+   "datei": "automation/elektronik_seo_0512.py (Hub-Eintrag Z. 452)",
+   "anpassen": "kein Anpassungsbedarf, solange der Text keine Produktzahl nennt",
+   "warum": "Meta und H2-Liste nennen Smartwatches/Beamer/Drohnen: Aussage bleibt nur wahr, wenn diese im Hub bleiben."
+  },
+  {
+   "datei": "dropship/_filtergrenze_regeln_alt.json",
+   "anpassen": "Hub-Regel VOR dem Schnitt sichern",
+   "warum": "Keine Sicherung vorhanden."
+  },
+  {
+   "datei": "Live-Theme 214565814663 sections/luxe-edit-home.liquid",
+   "anpassen": "keine Änderung nötig",
+   "warum": "Zwei Verweise: Pill-Liste «elektronik-technik|electronics» und Edit-Reihe «tech|elektronik-technik|technik» (nur `lx_edit_collection.url` als «Alle ansehen»); die Karten kommen aus startseite-pool-technik (manuell, 16 Produkte, keine Regel)."
+  }
+ ],
+ "stolpersteine": [
+  {
+   "titel": "Zufluss ungebremst",
+   "text": "Neue Produkte kommen NUR über das Tag elektronik (cj_category_fill cjelektronik/cjgadgets). Rate: 13 (06.12.), 27 (07.12.), 51 in 3,5 h (08.12.) = bis ~15/h; 31 % der letzten 250 Zugänge sind Typ Uhren. Ein Schnitt, der die Neuware nicht trifft (oder den Importer nicht anpasst), ist in 1-2 Tagen wieder aufgebraucht."
+  },
+  {
+   "titel": "Waisen-Abfrage für TAG-Regeln unbrauchbar",
+   "text": "Admin-Suche kombiniert tag: nicht mit collection_id: (positiv → 0, negiert → ignoriert). Gemessen 08.12.: `tag:elektronik status:active -collection_id:<Kind>` = 4511 = ohne Negation; `collection_id:HUB … tag:elektronik` = 0. product_type: geht (Uhren 3016 → 2444 ohne smartwatches). filtergrenze_reparieren.waisen_abfrage()/verwaist() liefert bei TAG-Regeln die Gesamtzahl (fail-closed, blockiert den Schnitt) statt der Waisen. Richtig: `collection_id:HUB status:active -collection_id:<93 Kinder>` listen (979, deckt sich mit unterkat_abdeckung 980) und Tags clientseitig prüfen."
+  },
+  {
+   "titel": "Drei Zählweisen",
+   "text": "Storefront 4688 / Admin-Suche 4644 / Regel-Union 4712 (4511 elektronik + 201 nur sort) / Collection.productsCount 6418 (inkl. 1774 Entwürfe). Entwürfe zählen NICHT zur 5000er-Grenze (Hub zeigt bei 6418 Filter). Wache und Schnitt immer mit derselben Zählweise vergleichen; die Kundensicht ist die Storefront."
+  },
+  {
+   "titel": "Wächter-Takt zu grob",
+   "text": "taegliche_pruefungen (letzter Lauf 07.12. 06:14 UTC) und filtergrenze_wache (08.12. 00:51 UTC) laufen alle 24 h; Luft bis 4800 sind 88-156 Produkte (6-10 h bei 15/h), bis 5000 288-356 (19-24 h). Eine Überschreitung kann zwischen zwei Läufen eintreten und 24 h unbemerkt bleiben (Klasse «Wache ohne Ampel» vom 22.10.)."
+  },
+  {
+   "titel": "sort-Tags nur 201 wert",
+   "text": "Streichen aller 12 sort-Regeln nimmt nur die 201 Produkte ohne elektronik (davon 101 Gaming-Zubehör aus sort-konsolen-…, 40 Elektronik …) aus dem Hub, 1 Waise; reicht nicht für ≤ 4000. Die Masse ist das Tag elektronik: Elektronik 2216, Gadget 1261, Uhren 968."
+  },
+  {
+   "titel": "Uhren-Entscheid vom 22.10. offen und schief",
+   "text": "Typ «Uhren» (968 im Hub, alle mit Tag elektronik) mischt Smartwatches und klassische Uhren (Typstempel prüft das Uhrwort vor dem Smart-Wort). Der offene Entscheid meint «klassische»; eine reine Typ-Regel nimmt auch Smartwatches mit (783 stehen in Elektronik-Kindern, v. a. smartwatches 529). Trennung braucht ein eigenes Tag oder eine Titelregel. Die 185 Uhren ohne Elektronik-Kind sind alle in Hauptmenü «Uhren» erreichbar (Waisen nur gegen den Elektronik-Teilbaum)."
+  },
+  {
+   "titel": "AND-Satz-Folgen",
+   "text": "entferne_regel() arbeitet nur auf ODER-Sätzen, fuege_regel_hinzu() erweitert UND-Sätze mit > 1 Regel nie. Ein UND-Satz [Tag elektronik, Typ ≠ Uhren] würde auch die 201 nur-sort-Produkte aus dem Hub nehmen (1 Waise) und rechnerisch 4511 - 968 = 3543 ergeben (nicht geprüft). Lokale Auswerter (zaehle_export, lib/regel_auswerten.mjs) kennen nur TAG, TYPE, TITLE — andere Spalten (Hersteller, Preis) ergeben «nicht auswertbar»."
+  },
+  {
+   "titel": "Sicherung fehlt",
+   "text": "In dropship/_filtergrenze_regeln_alt.json steht kein Satz des Hubs; --zurueck kennt den Hub nicht (nur PLAN/KIND_ERWEITERN). Die 13-Regel-Fassung ist oben im Feld hub.regel_roh gesichert."
+  },
+  {
+   "titel": "Neuberechnung und «hängende» Kollektionen",
+   "text": "Nach einem Regelwechsel rechnet Shopify die Mitgliedschaft neu (filtergrenze_reparieren wartet bis 12 min). kollektion_mitgliedschaft_wache.py fand am 10.10. eine Kollektion, die nach dem Regelwechsel nie neu berechnet wurde; Heilung nur durch Neuanlage (neue ID, Menüpunkte mit resourceId müssten nachgezogen werden). Der Hub-Menüpunkt und «Elektronik & Technik» sind HTTP-Einträge (URL-basiert, bleiben gültig); dazu 12 weitere HTTP-Einträge (Gruppenköpfe und Einzelpunkte), alle übrigen 81 sind COLLECTION mit resourceId."
+  },
+  {
+   "titel": "Menü hat wenig Luft",
+   "text": "Hub-Seite 2'001'524 B, Fussleiste ab Byte 1'840'561: noch ≈ 145 Menüeinträge bis 1.95 MB (Googlebot liest 2 MiB); main-menu hat 810 Einträge/1534 Links. Neue Kinder kosten je ~0,75 KB. Tiefe schon 3 (Maximum): neue Kinder nur auf Ebene 2/3 unter bestehenden Köpfen. menuUpdate ersetzt den GANZEN Baum (Schreib-Schutz Exit 3)."
+  },
+  {
+   "titel": "Leere Kollektionen heilt ein Automat",
+   "text": "koll_leer_heilen.py (2×/Tag, SCHARF=1) setzt 301 auf gefüllte Nachbarn und nimmt leere Kollektionen aus allen Kanälen; menue_leere_entfernen.py nimmt Menüpunkte auf leere Seiten weg. Neue/umgebaute Kind-Kollektionen müssen sofort gefüllt sein (Menü-Mindestgrösse 30 aktiv)."
+  },
+  {
+   "titel": "Sortierung MANUAL",
+   "text": "Erste Seite = älteste Mitglieder (Juli 2026), neue hängen hinten an (neuheiten_rotation.py; pc_gaming_regel_0312.py behauptet das Gegenteil «landet oben» → nach dem Schnitt Seite 1 ansehen). Ein Regelwechsel ordnet die Verbleibenden nicht um."
+  },
+  {
+   "titel": "SEO / Index / Redirects",
+   "text": "Hub ist Hauptkategorie: 06.12. «Crawled – currently not indexed», Anträge 22.10. wirkungslos (Journal 01.12.). 114 URL-Weiterleitungen führen auf /collections/elektronik-technik; Text nennt keine Produktzahl, listet 11 Kinder und 4 «Passend dazu»-Links, Meta nennt Smartwatches/Drohnen/Beamer: Aussagen bleiben nur wahr, solange diese im Hub bleiben. Handle nie ändern."
+  },
+  {
+   "titel": "ChatGPT-Landeseiten / Kollektionstexte-Versuch",
+   "text": "Hub ist keine ChatGPT-Landeseite (0 von 191 Seiten, 30 T); 6 Kinder schon (gamepads-controller 2, schloesser-safes 2, sub-aroma-diffuser 2, streaming-hdmi-adapter 2, beamer-heimkino 1 (1 Warenkorb), handyhuellen-displayschutz 1): deren Regeln/Namen nicht anfassen. Der Zufallsversuch vom 07.12. (80 behandelt / 86 Kontrolle) enthält den Hub nicht (zuteilung.json)."
+  },
+  {
+   "titel": "Google-Kanal / Bilder / Theme",
+   "text": "Kollektionsmitgliedschaft ändert keinen Produktstatus und keine Google-Sperre (Google-Kanal und Schaufenster arbeiten je Produkt/Tag). Hub hat ein eigenes Kollektionsbild; die Startseite nutzt nur die Hub-URL (luxe-edit-home.liquid), Karten aus startseite-pool-technik (manuell). Niemand löschen/draften: der Auftrag verbietet es und «Entwurf» zählt nicht für die Grenze."
+  },
+  {
+   "titel": "Schreibzugriff und Eimer",
+   "text": "Admin-Eimer ist mit CJ-Runnern, Wächtern und Importen geteilt (productsCount mit limit:null kostet je Aufruf); Container startet etwa alle 25 min neu: Sicherung zuerst, Schnitt in kurzen Schritten, nach jedem Schritt zurücklesen. tools/shop_gql.py existiert im Sitzungszweig NICHT (der vorhandene Helfer ist automation/kaufwille_zeile.gql)."
+  },
+  {
+   "titel": "Repo-Lage",
+   "text": "kategorien_anlegen.mjs, lib/kategorien.mjs, lib/menue_plan.mjs, kategorie_pruefer.mjs liegen nur auf origin/main (Sitzungszweig hat sie nicht, 22 Workflows-Zeitpläne nur dort wirksam); Änderungen dort laufen per PR nach main (Betreiber merged)."
+  }
+ ],
+ "unbelegt_offen": [
+  "Wer die 13-Tag-Regel des Hubs geschrieben hat und wann (kein Skript, kein Journal-Eintrag; nur die sort-Tags sind per Ledger am 01.11. belegt).",
+  "Wer den Hub um 04:05:19Z geändert hat (updatedAt): Regeln und Text unverändert, Mitgliedschaftsänderung oder fremder Schreiber.",
+  "Ob der Storefront-Token zum Kanal «Luxe Style Headless» oder zum Online Store gehört (Differenz Storefront 4688 gegen Admin 4644).",
+  "Ob cj_trending_import.mjs noch irgendwo läuft (kein Aufseher-Aufruf gefunden).",
+  "Wortlaut/Antwort des Betreibers zu «klassische Uhren» nach dem 22.10. (nichts gefunden)."
+ ],
+ "quellen": {
+  "gelesen": [
+   "automation/filtergrenze_reparieren.py",
+   "automation/filtergrenze_wache.py",
+   "tools/elektronik_filter_wache.py",
+   "tools/taegliche_pruefungen.py",
+   "automation/kategorie_rein_2.py",
+   "automation/cj_category_fill.mjs",
+   "automation/cj_sku_import.mjs",
+   "automation/gruppenstempel_typ.py",
+   "automation/unterkat_abdeckung.py",
+   "automation/menue_unterkat_ordnen.py",
+   "automation/fixer_keepalive.sh",
+   "origin/main:automation/kategorien_anlegen.mjs",
+   "origin/main:automation/lib/kategorien.mjs",
+   "origin/main:dropship/kategorien_ledger.txt",
+   "dropship/UNTERKATEGORIEN-2026-10-22.md",
+   "dropship/_filtergrenze_regeln_alt.json",
+   "dropship/_filtergrenze_stand.json",
+   "GEDAECHTNIS-JOURNAL.md (01.12., 08.12.)",
+   "brain/vault/Fallen/Schnitt-an-einer-Eltern-Regel-…"
+  ],
+  "gemessen": [
+   "Admin: collectionByIdentifier, productsCount, products(first:250) – nur Lesen",
+   "Storefront: python3 tools/elektronik_filter_wache.py --messen",
+   "Menü: main-menu über Admin menus (nur Lesen)",
+   "Theme: 6 Dateien des Live-Themes 214565814663 (nur Lesen)"
+  ],
+  "zwischenablagen": "Arbeitsdateien im Scratchpad (kinder_0812.json, hub_ohne_kind_0812.json, waisen_0812.json); Ergebnis in dieser Datei."
  }
 }
