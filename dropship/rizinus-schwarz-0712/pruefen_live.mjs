@@ -1,7 +1,8 @@
 // Rizinus-Gewinnerseite: «Schwarz führt in Nicht verfügbar» — Messung im ECHTEN Browser (Handy 390×844, Touch), vorher UND nachher dieselbe Messung.
 //   LABEL=vorher node dropship/rizinus-schwarz-0712/pruefen_live.mjs      schreibt dropship/rizinus-schwarz-0712/messung_vorher.json
 //   LABEL=nachher node dropship/rizinus-schwarz-0712/pruefen_live.mjs     schreibt …/messung_nachher.json (legt in Szenario K einen Test-Warenkorb an und leert ihn wieder)
-//   EINSPIELEN=1 LABEL=probe node …                                       spielt block.liquid-Skript NUR in die geladene Seite (kein Schreiben im Shop) = Vorabtest
+//   EINSPIELEN=1 LABEL=probe OUT_DIR=<ordner> node …                      spielt das Skript aus block.liquid NUR in die geladene Seite (kein Schreiben im Shop) = Vorabtest
+//   BILD_DIR=<ordner>                                                      speichert je Szenario einen Bildschirmfoto (Vorgabe: keins)
 // Szenarien (jeweils frische Seite, ≥ 10 s Abstand wegen Bot-Schutz; bei 429/403 100 s Pause):
 //   A  Start → Tipp auf «Schwarz» (Bild-Knopf der Farbwahl)              [der gemeldete Fehler]
 //   B  «Bauchwickel · Gummiband» gewählt → Tipp auf «Schwarz»             [zweiter Weg zum selben Fehler]
@@ -91,7 +92,7 @@ async function szenario(browser, name, schritte, extra) {
   }
   if (extra) out.extra = await extra(p);
   out.jsFehler = jsFehler;
-  await p.screenshot({ path: path.join(OUT, `shot_${LABEL}_${name}.png`) }).catch(() => {});
+  if (process.env.BILD_DIR) await p.screenshot({ path: path.join(process.env.BILD_DIR, `rizinus_${LABEL}_${name}.png`) }).catch(() => {});
   await ctx.close();
   return out;
 }

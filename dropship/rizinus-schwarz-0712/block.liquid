@@ -1,0 +1,107 @@
+{%- comment -%} LX-RIZINUS-SCHWARZ-0712 (08.12.2026, Betreiber «entscheide alles selber», Entscheid E8 / Landeseiten-QA B20): Rizinus-Wickel «Schwarz» fuehrte in «Nicht verfuegbar» (Hauptknopf grau, Preis leer, Feld id leer, Adresse ohne ?variant). Ursache GEMESSEN 08.12. im Echtbrowser (Handy 390x844): von 24 Kombinationen Farbe x Ausfuehrung gibt es nur 22; «Schwarz» gibt es nur mit Klett, als Set oder als Nackenwickel — Schwarz mit «Bauchwickel · Knoepfe» und mit «Bauchwickel · Gummiband» fuehrt Lieferant CJ nicht, und Shopify liefert fuer solche Kombinationen keine Variante (data-variant-id fehlt am Auswahlknopf). Daten-Weg geprueft und verworfen: eine Variante, die es beim Lieferanten nicht gibt, darf nicht angelegt werden. Diese Loesung: landet ein Tipp (Farbe oder Ausfuehrung) auf einer Kombination, die es nicht gibt, schaltet das Skript die ANDERE Option vor dem Tipp auf den naechstliegenden vorhandenen Wert und fuehrt dann den Tipp aus; das Theme sieht nur gueltige Kombinationen. Unter der Auswahl steht ein kurzer Hinweis, was gewaehlt wurde. Nur diese Produktseite (product.id); alle anderen Seiten rendern hier nichts. Rueckweg: ZURUECK=1 LIVE=1 node dropship/rizinus-schwarz-0712/apply.mjs, oder diesen Block bis zur Schlussmarke loeschen. {%- endcomment -%}
+{%- if product.id == 16592643817863 -%}
+<!-- LX-RIZINUS-SCHWARZ-0712 -->
+<script type="application/json" data-lx-rz-varianten>
+{"id":{{ product.id }},"werte":[{% for o in product.options_with_values %}[{% for w in o.values %}{{ w.name | default: w | json }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% unless forloop.last %},{% endunless %}{% endfor %}],"v":[{% for v in product.variants %}{"id":{{ v.id }},"o":{{ v.options | json }},"a":{{ v.available | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<script data-lx-rz-skript>
+(function () {
+  'use strict';
+  if (window.lxRz0712) return;
+  var datenEl = document.querySelector('script[data-lx-rz-varianten]');
+  var daten;
+  try { daten = JSON.parse(datenEl.textContent); } catch (e) { return; }
+  if (!daten || !daten.v || !daten.v.length || !daten.werte) return;
+  window.lxRz0712 = true;
+
+  /* LX-RZ-REIN-ANFANG: reine Auswahl ohne DOM (wird im Test einzeln ausgefuehrt) */
+  function pos(liste, wert) { return liste.indexOf(wert); }   /* ein unbekannter Wert (-1) kommt nicht vor; kaeme er vor, gewinnt die erste Variante */
+  function kleiner(a, b) { for (var i = 0; i < a.length; i++) { if (a[i] !== b[i]) return a[i] < b[i]; } return false; }
+  /* Die Besucherin tippt auf Wert `wert` der Option `opt`, die anderen Optionen stehen auf `aktuell`.
+     Antwort: die vorhandene Variante mit diesem Wert, die der bisherigen Wahl am naechsten kommt
+     (lieferbar zuerst, dann kleinster Abstand in der Reihenfolge der Werte — eine Kombination, die es gibt, hat Abstand 0 —, dann Reihenfolge der Varianten); null = es gibt keine. */
+  function ausweichen(d, opt, wert, aktuell) {
+    var best = null, bestKey = null;
+    for (var i = 0; i < d.v.length; i++) {
+      var c = d.v[i];
+      if (c.o[opt] !== wert) continue;
+      var abstand = 0;
+      for (var j = 0; j < c.o.length; j++) {
+        if (j === opt) continue;
+        abstand += Math.abs(pos(d.werte[j], c.o[j]) - pos(d.werte[j], aktuell[j]));
+      }
+      var key = [c.a ? 0 : 1, abstand, i];
+      if (bestKey === null || kleiner(key, bestKey)) { best = c; bestKey = key; }
+    }
+    return best;
+  }
+  /* LX-RZ-REIN-ENDE */
+
+  var beschaeftigt = false, sicht = null, sr = null;
+  var franz = /^fr/i.test(document.documentElement.lang || '');
+  function alle(p) { return p.querySelectorAll('input[type="radio"]'); }
+  function gruppe(r) { return Number(r.getAttribute('data-fieldset-index')); }
+  function wahl(p) { var a = [], r = alle(p); for (var i = 0; i < r.length; i++) { if (r[i].checked) a[gruppe(r[i])] = r[i].value; } return a; }
+  function finde(p, g, wert) { var r = alle(p); for (var i = 0; i < r.length; i++) { if (gruppe(r[i]) === g && r[i].value === wert) return r[i]; } return null; }
+  function bisher(p, g, nicht) { var r = alle(p); for (var i = 0; i < r.length; i++) { if (gruppe(r[i]) === g && r[i] !== nicht && r[i].getAttribute('data-current-checked') === 'true') return r[i]; } return null; }
+  function haupt() { return document.querySelector('variant-picker[data-product-id="' + daten.id + '"]'); }
+
+  /* Hinweis direkt unter der Auswahl: erst sichtbar, wenn das Skript wirklich umgeschaltet hat (die Seite sieht sonst genauso aus wie vorher) */
+  function hinweisBauen() {
+    var p = haupt();
+    if (!p || !p.parentNode || sicht) return;
+    sr = document.createElement('div');
+    sr.className = 'visually-hidden';
+    sr.setAttribute('role', 'status');
+    sr.setAttribute('aria-live', 'polite');
+    sicht = document.createElement('p');
+    sicht.setAttribute('data-lx-rz-hinweis', '');
+    sicht.setAttribute('aria-hidden', 'true');
+    sicht.hidden = true;
+    sicht.style.cssText = 'margin:.6rem 0 0;padding:.55rem .75rem;border-left:3px solid #8b7355;background:#f6f0e4;border-radius:6px;font-size:.875rem;line-height:1.4;color:#3b3226';
+    p.parentNode.insertBefore(sicht, p.nextSibling);
+    p.parentNode.insertBefore(sr, p.nextSibling);
+  }
+  function hinweis(text) { hinweisBauen(); if (!sicht) return; sicht.textContent = text; sicht.hidden = !text; sr.textContent = text; }
+  function satz(gewaehlt, alt, neu) {
+    var a = franz ? '« ' : '«', z = franz ? ' »' : '»';
+    var q = function (t) { return a + t + z; };
+    if (franz) return q(gewaehlt) + ' n’existe pas avec ' + q(alt) + '. Nous avons choisi ' + q(neu) + ' pour vous.';
+    return q(gewaehlt) + ' gibt es nicht mit ' + q(alt) + '. Wir haben ' + q(neu) + ' für dich gewählt.';
+  }
+
+  /* Capture-Phase, vor dem Theme: das Theme sieht nie eine Kombination, die es nicht gibt. */
+  document.addEventListener('change', function (e) {
+    if (beschaeftigt) return;
+    var r = e.target;
+    if (!r || r.type !== 'radio' || !r.closest) return;
+    var p = r.closest('variant-picker');
+    if (!p || p.getAttribute('data-product-id') !== String(daten.id)) return;
+    if (r.getAttribute('data-variant-id')) { hinweis(''); return; }   /* die Kombination gibt es: Theme wie bisher */
+    var opt = gruppe(r), jetzt = wahl(p);
+    var ziel = ausweichen(daten, opt, r.value, jetzt);
+    if (!ziel) return;                                                /* der Wert ist gar nicht zu haben: Theme-Verhalten */
+    var vorher = bisher(p, opt, r), schritte = [], geaendert = [];
+    if (!vorher) return;
+    for (var j = 0; j < ziel.o.length; j++) {
+      if (j === opt || ziel.o[j] === jetzt[j]) continue;
+      var k = finde(p, j, ziel.o[j]);
+      if (!k) return;
+      schritte.push(k); geaendert.push({ alt: jetzt[j], neu: ziel.o[j] });
+    }
+    if (!schritte.length) return;
+    e.stopImmediatePropagation();
+    beschaeftigt = true;
+    try {
+      r.checked = false; vorher.checked = true;                       /* Zustand wie vor dem Tipp */
+      for (var s = 0; s < schritte.length; s++) schritte[s].click();  /* zuerst die andere Option auf einen passenden Wert */
+      r.setAttribute('data-variant-id', String(ziel.id));             /* die Adresszeile bekommt ?variant= */
+      r.click();                                                      /* dann der eigentliche Tipp: jetzt eine gueltige Kombination */
+    } finally { beschaeftigt = false; }
+    hinweis(satz(r.value, geaendert.map(function (g) { return g.alt; }).join(' / '), geaendert.map(function (g) { return g.neu; }).join(' / ')));
+  }, true);
+  hinweisBauen();
+})();
+</script>
+{%- endif -%}
+{%- comment -%} /LX-RIZINUS-SCHWARZ-0712 {%- endcomment -%}
