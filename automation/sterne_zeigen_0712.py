@@ -30,6 +30,11 @@ GEMESSEN BEIM ZEIGEN (07.12.2026, nach den ersten ~1'100 von 2'740): Der erste L
   Mail, Links, IBAN) der Bewertungstexte: 0 Treffer. LEHRE: Bewertungsfotos importierter Bewertungen sind Träger von Personendaten Dritter; vor dem Zeigen einer Charge die FOTOS prüfen, nicht nur die Texte.
   Dieselbe Klasse steckt vermutlich in den schon sichtbaren 4–5★ mit Foto (nicht gemessen) → Werkzeug automation/bewertungsbilder_scan_0712.py.
 
+ERGEBNIS (08.12.2026 00:25 UTC, `--pruefen` und Gesamt-Rücklesung): von den 2'889 Ledger-IDs wieder sichtbar 2'716, bewusst aus 173 (aliexpress 24 · Foto 24 · plattform 67 · beschuldigung 56 · kopie 2; 149× 1★,
+  13× 2★, 11× 3★); 1–3★ sichtbar 301 → 3'017 von 3'196 (die übrigen 6 Ausgeblendeten sind Doppel-Wächter-Kopien ausserhalb des Ledgers). 9 Foto-Treffer waren 11–21 Min. sichtbar (23:45–00:07 UTC), davon 3 Etikett/
+  Dokument; danach ausgeblendet. 1 ID (1349769758) wurde beim Abbruch des ersten Laufs gesendet, ohne dass die Ledgerzeile geschrieben war — am 08.12. nachgetragen (Vermerk in Spalte 5). Der Doppel-Wächter
+  (nur gemessen) findet danach 0 auszublendende Kopien; der Fake-Wächter ist unverändert (1 hart, 1 weich).
+
 SCHUTZ: Trockenlauf ist der Standard; jede ID wird aus einer FRISCHEN Gesamtlesung (alle 1–3★) entschieden, nicht aus der alten Liste (muss noch `curated=spam`, veröffentlicht=false, Importer-Absender sein);
 Sicherung des Vorher-Zustands (ohne Texte und Adressen) in dropship/sterne-0712/sicherung/vorher_ausgeblendet.tsv VOR dem ersten Schreiben; Kanarienvogel: die ERSTE Freigabe wird zurückgelesen, ist sie nicht
 wirksam → Abbruch und Rückweg; Ledger-Zeile `put-ok` SOFORT nach dem PUT (der Rückweg findet die ID auch, wenn das Rücklesen scheitert); 5 Fehler in Folge oder > 40 Fehler → Abbruch; danach Gesamt-

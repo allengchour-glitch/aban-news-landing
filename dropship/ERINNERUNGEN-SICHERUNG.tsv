@@ -27,6 +27,7 @@ trig_01E9JbiqHoNftrpSzJPys8EB	einmal	2026-12-12T09:30:00Z	Nachmessung 12.12.: Be
 trig_01SFkHBF4A9bfd4tUF4YxwBN	einmal	2026-12-12T09:40:00Z	Uhren-Tor Google (Gebot 0.55): ≥100 Impr. + ≥3 Klicks?	luxestyle-erinnerungen-sicherung-t10
 trig_018i8qXNBm9dHJQG6pAmcGUV	einmal	2026-12-14T09:30:00Z	Groq-Tarifwechsel 14.12. prüfen	luxestyle-erinnerungen-sicherung-t4
 trig_01N4fHhDTHr37EYE38JTWkL6	einmal	2026-12-15T07:23:00Z	Mindestgewinn Wirkung messen	luxestyle-erinnerungen-sicherung-t4
+trig_01JYX7GKqe2he1mhHJWXG9G5	einmal	2026-12-15T08:15:00Z	Ausgleichskasse: Antwort/UID prüfen (15.12.)	luxestyle-erinnerungen-sicherung-t11
 trig_01YC4T1cLT8T6wZaCdDbToby	einmal	2026-12-17T09:07:00Z	Abschlussquote je echte Sitzung neu messen (17.12.)	luxestyle-erinnerungen-sicherung-t4
 trig_014Uvbd8wbnJWMr7X3BnwQ3R	einmal	2026-12-17T09:40:00Z	#70 FAQ-Blöcke Runde 5/6: Wirkung auf ChatGPT-Besuche…	luxestyle-erinnerungen-sicherung-t4
 trig_01AhJaMxEy5dtZ5W4xoG5Cwj	einmal	2026-12-17T10:30:00Z	Nachmessung Google-Schaufenster Stufe Nachfrage/Anlass	luxestyle-erinnerungen-sicherung-t5
@@ -52,3 +53,5 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 07.12.2026 23:35 UTC: sechs Einträge nachgetragen (Prompts in der privaten #memory-Notiz luxestyle-erinnerungen-sicherung-t10, Nr 35–39 und R4).
 
 # Nachtrag 07.12.2026 23:50 UTC: die Prompts der vier Januar-Erinnerungen zur Ausgleichskasse (018okV…, 01DnHN…, 01X9Cz…, 01JZEj…) wurden auf «fertiger Entwurf, Senden auf sein Wort» umgestellt und stehen neu in der privaten Notiz luxestyle-erinnerungen-sicherung-t11.
+
+# Nachtrag 08.12.2026 00:46 UTC: neue Wiedervorlage trig_01JYX7GK… (15.12.2026 09:15 Zürich, Antwort der Ausgleichskasse/UID prüfen; Prompt in der privaten Notiz luxestyle-erinnerungen-sicherung-t11).

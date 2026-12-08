@@ -8,15 +8,17 @@ Versandetiketten mit Name, Telefon und Anschrift der Käuferin (Belgien, Spanien
 
 WAS ES TUT (nur lesen): lädt die Fotos der angegebenen Bewertungen (Judge.me-CDN, Originalgrösse), liest sie per OCR (tesseract, ein Thread je Prozess) und markiert KANDIDATEN:
   Zone A = Personendaten-stark (Telefonnummer, Mail, Anschrift-Stichwörter), Zone B = Dokument/Screenshot (viel Text, Marktplatz-Wörter, kyrillisch/chinesisch), Zone C = Grenzfall (10–24 Wörter).
-  Die OCR ist ein Vorfilter, KEIN Urteil: Fotos mit Datumsstempel oder Packungstext landen fälschlich in A/B, Etiketten mit unleserlicher Schrift fehlen. Darum schreibt `--kontaktbogen` die Kandidaten als Bild
-  (nach /tmp, enthält Personendaten — NIE ins Repo) und der Mensch (oder die Sitzung per Bildansicht) entscheidet. Die gesamte Bildmenge zusätzlich als Kontaktbogen sichten (das Etikett mit Anschrift hatte im
-  Probelauf teils kein OCR-Merkmal).
-AUSGABE: dropship/sterne-0712/bild_kandidaten.tsv — id<TAB>Bild-Nr<TAB>Zone<TAB>Kennzahlen (Wörter, Telefon, Mail, Anschrift, Markt, Nichtlateinisch); KEINE erkannten Texte, keine Adressen.
+  Zone W = dokumentartig (Weissanteil der Pixel ≥ 0,20, fängt Bildschirmfotos/Chat-Screenshots).
+  Die Automatik ist ein Vorfilter, KEIN Urteil. GEMESSEN am geprüften Bestand (495 Bewertungen/879 Fotos, 24 echte Treffer, 07.12.2026): OCR-Zonen A/B/C finden 17 von 24, plus Zone W 21 von 24 (Bildschirmfotos 18 von 18);
+  die 6 Etikett-/Dokument-Fotos nur 3 von 6 (Fotos von Paketaufklebern ohne lesbare Schrift haben weder OCR- noch Helligkeitsmerkmal), Fehlalarme ~5 % der Bewertungen. Darum schreibt `--kontaktbogen` die Kandidaten
+  als Bild (nach /tmp, enthält Personendaten — NIE ins Repo), und der Mensch (oder die Sitzung per Bildansicht) entscheidet. Für Etiketten hilft nur die Sichtung der GANZEN Bildmenge am Kontaktbogen.
+AUSGABE: dropship/sterne-0712/bild_kandidaten_<ids|sichtbar>.tsv — id<TAB>Bild-Nr<TAB>Zone<TAB>Kennzahlen (Wörter, Telefon, Mail, Anschrift, Markt, Nichtlateinisch); KEINE erkannten Texte, keine Adressen.
 Entschiedene Treffer gehören in dropship/sterne-0712/bild_ausnahmen.tsv (id<TAB>Grund); Judge.me-Bewertungen mit Treffer ausblenden: PUT curated=spam (umkehrbar), nie löschen.
 
-  python3 automation/bewertungsbilder_scan_0712.py --ids-datei PFAD      # Review-IDs, eine je Zeile (# = Kommentar)
-  python3 automation/bewertungsbilder_scan_0712.py --sichtbar-1-3         # alle veröffentlichten Bewertungen mit 1–3★ und Foto
-  python3 automation/bewertungsbilder_scan_0712.py --ids-datei PFAD --kontaktbogen /tmp/kandidaten.png
+  python3 automation/bewertungsbilder_scan_0712.py --ids-datei PFAD                 # Review-IDs, eine je Zeile (# = Kommentar), egal ob sichtbar
+  python3 automation/bewertungsbilder_scan_0712.py --sichtbar [--sterne 4,5]        # alle VERÖFFENTLICHTEN Bewertungen mit Foto (Standard: 1–5★; die API liest je Stern höchstens 10'000)
+  python3 automation/bewertungsbilder_scan_0712.py --sichtbar --nur-zaehlen        # nur zählen (Bewertungen/Fotos), nichts herunterladen
+  python3 automation/bewertungsbilder_scan_0712.py --sichtbar --kontaktbogen /tmp/kb   # zusätzlich Kontaktbögen /tmp/kb_1.png, /tmp/kb_2.png … (24 Bilder je Bogen)
   python3 automation/bewertungsbilder_scan_0712.py --selbsttest
 Cache (Fotos, OCR-Texte): /tmp/bewertungsbilder_scan/ — Personendaten, nicht ins Repo, nach der Sichtung löschen.
 """
@@ -34,7 +36,6 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 CACHE = "/tmp/bewertungsbilder_scan"
-AUSGABE = os.path.join(REPO, "dropship", "sterne-0712", "bild_kandidaten.tsv")
 
 TELEFON = re.compile(r"(?<!\d)\+?\d[\d \-/().]{7,}\d(?!\d)")
 MAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -63,6 +64,15 @@ def zone(m):
     if 10 <= m["woerter"] < 25:
         return "C"
     return None
+
+
+def weissanteil(pfad):
+    """Anteil der (fast) weissen Pixel (Grau ≥ 225) eines Fotos — Bildschirmfotos/Chats/Dokumente liegen weit über Produktfotos (Median 0,70 gegen 0,008)."""
+    from PIL import Image
+    im = Image.open(pfad).convert("L")
+    im.thumbnail((160, 160))
+    px = im.tobytes()
+    return sum(1 for p in px if p >= 225) / max(1, len(px))
 
 
 def lade_ids(pfad):
@@ -107,6 +117,32 @@ def lese_bewertungen(env, nur_ids=None, ratings=(1, 2, 3), nur_veroeffentlicht=T
     return erg
 
 
+def lese_einzeln(env, ids):
+    """→ {id: [Bild-URL, …]} für genau diese Bewertungen (eine Anfrage je ID, egal ob sichtbar); nicht lesbare IDs werden gemeldet."""
+    import judgeme_doppel_wache as w
+    from judgeme_fake_wache import hole
+    b = w.basis(env)
+    erg, fehl = {}, []
+    try:                                                   # Zwischenspeicher einer früheren --sichtbar-Lesung: spart eine Anfrage je ID
+        zs = {int(k): v for k, v in json.load(open(f"{CACHE}/bilder_sichtbar.json")).items()}
+    except (OSError, ValueError):
+        zs = {}
+    for rid in sorted(ids):
+        if rid in zs:
+            erg[rid] = zs[rid]
+            continue
+        try:
+            d = hole(f"{w.API}/reviews/{rid}?" + urllib.parse.urlencode(b))
+            urls = bild_urls(d.get("review") or d)
+            if urls:
+                erg[rid] = urls
+        except Exception as e:  # noqa: BLE001
+            fehl.append((rid, type(e).__name__))
+    if fehl:
+        print(f"WARNUNG: {len(fehl)} IDs nicht lesbar: {fehl[:5]}")
+    return erg
+
+
 def ocr_bild(rid, nr, url):
     os.makedirs(CACHE, exist_ok=True)
     bild, txt = f"{CACHE}/{rid}_{nr}.jpg", f"{CACHE}/{rid}_{nr}.txt"
@@ -127,38 +163,73 @@ def scan(bilder, arbeiter=3):
         rid, i, u = j
         try:
             m = merkmale(ocr_bild(rid, i, u))
+            z = zone(m)
+            if z is None:
+                m["weiss_promille"] = int(1000 * weissanteil(f"{CACHE}/{rid}_{i}.jpg"))
+                if m["weiss_promille"] >= 200:
+                    z = "W"
+            return (rid, i, z, m)
         except Exception as e:  # noqa: BLE001
             return (rid, i, "?", {"fehler": type(e).__name__})
-        return (rid, i, zone(m), m)
     with concurrent.futures.ThreadPoolExecutor(max_workers=arbeiter) as ex:
         res = list(ex.map(arbeit, jobs))
     return [r for r in res if r[2] is not None], len(jobs)
 
 
-def kontaktbogen(kandidaten, pfad, spalten=6, kante=210):
+def kontaktbogen(kandidaten, prefix, spalten=6, zeilen=4, kante=300):
+    """Schreibt Kontaktbögen prefix_1.png, prefix_2.png … (je spalten×zeilen Bilder); Rückgabe: Dateiliste."""
     from PIL import Image, ImageDraw
-    zeilen = (len(kandidaten) + spalten - 1) // spalten
-    blatt = Image.new("RGB", (spalten * kante, max(1, zeilen) * kante), "white")
-    dr = ImageDraw.Draw(blatt)
-    for n, (rid, i, z, _m) in enumerate(kandidaten):
-        try:
-            im = Image.open(f"{CACHE}/{rid}_{i}.jpg").convert("RGB")
-        except OSError:
-            continue
-        im.thumbnail((kante - 6, kante - 6))
-        x, y = (n % spalten) * kante, (n // spalten) * kante
-        blatt.paste(im, (x + 3, y + 3))
-        dr.rectangle([x, y, x + 52, y + 12], fill="black")
-        dr.text((x + 2, y + 1), f"{n}{z} {str(rid)[-5:]}", fill="yellow")
-    blatt.save(pfad)
+    je, dateien = spalten * zeilen, []
+    for seite, start in enumerate(range(0, len(kandidaten), je), 1):
+        blatt = Image.new("RGB", (spalten * kante, zeilen * kante), "white")
+        dr = ImageDraw.Draw(blatt)
+        for n, (rid, i, z, _m) in enumerate(kandidaten[start:start + je]):
+            try:
+                im = Image.open(f"{CACHE}/{rid}_{i}.jpg").convert("RGB")
+            except OSError:
+                continue
+            im.thumbnail((kante - 6, kante - 6))
+            x, y = (n % spalten) * kante, (n // spalten) * kante
+            blatt.paste(im, (x + 3, y + 3))
+            dr.rectangle([x, y, x + 104, y + 12], fill="black")
+            dr.text((x + 2, y + 1), f"{start + n}{z} …{str(rid)[-6:]}", fill="yellow")
+        pfad = f"{prefix}_{seite}.png"
+        blatt.save(pfad)
+        dateien.append(pfad)
+    return dateien
 
 
-def schreibe(kandidaten):
-    os.makedirs(os.path.dirname(AUSGABE), exist_ok=True)
-    with open(AUSGABE, "w", encoding="utf-8") as f:
+def schreibe(kandidaten, pfad):
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    with open(pfad, "w", encoding="utf-8") as f:
         f.write("# OCR-Kandidaten (Vorfilter, KEIN Urteil): Bewertungsfotos mit Etikett/Dokument/Screenshot-Merkmalen. Spalten: id\tBild-Nr\tZone\tKennzahlen. Keine Texte. Sichtprüfung nötig (--kontaktbogen).\n")
-        for rid, i, z, m in sorted(kandidaten):
+        for rid, i, z, m in sorted(kandidaten, key=lambda k: (k[0], k[1])):
             f.write(f"{rid}\t{i}\t{z}\t" + ",".join(f"{k}={v}" for k, v in m.items() if k != "zeichen") + "\n")
+
+
+def parse_args(a):
+    """Reine Funktion: → (modus, optionen) oder None bei jedem unbekannten oder unvollständigen Schalter. modus: selbsttest | ids | sichtbar."""
+    opt = {"ids_datei": None, "sterne": (1, 2, 3, 4, 5), "bogen": None, "zaehlen": False}
+    if a == ["--selbsttest"]:
+        return "selbsttest", opt
+    modus, i = None, 0
+    while i < len(a):
+        s, nxt = a[i], (a[i + 1] if i + 1 < len(a) else None)
+        if s == "--ids-datei" and nxt and not nxt.startswith("--") and modus is None:
+            modus, opt["ids_datei"], i = "ids", nxt, i + 2
+        elif s == "--sichtbar" and modus is None:
+            modus, i = "sichtbar", i + 1
+        elif s == "--sterne" and nxt and re.fullmatch(r"[1-5](,[1-5])*", nxt):
+            opt["sterne"], i = tuple(sorted({int(x) for x in nxt.split(",")})), i + 2
+        elif s == "--kontaktbogen" and nxt and not nxt.startswith("--"):
+            opt["bogen"], i = nxt, i + 2
+        elif s == "--nur-zaehlen":
+            opt["zaehlen"], i = True, i + 1
+        else:
+            return None
+    if modus is None or (modus == "ids" and "--sterne" in a):
+        return None
+    return modus, opt
 
 
 def selbsttest():
@@ -179,11 +250,28 @@ def selbsttest():
     gleich("10 Wörter → Grenzfall C", zone(merkmale(" ".join(["Packung"] * 12))), "C")
     gleich("Mail → A", zone(merkmale("write to anna.muster@example.com for help")), "A")
     gleich("leerer Text → keine Zone", zone(merkmale("")), None)
+    gleich("Kennzahlen enthalten keine Texte", all(isinstance(v, int) for v in merkmale(etikett).values()), True)
     gleich("Foto-Adressen: verschachtelt {urls:{original}}", bild_urls({"pictures": [{"urls": {"original": "https://x/a.jpg", "small": "https://x/s.jpg"}}]}), ["https://x/a.jpg"])
     gleich("Foto-Adressen: Rückfall huge/compact", bild_urls({"pictures": [{"urls": {"huge": "https://x/h.jpg"}}, {"urls": {"compact": "https://x/c.jpg"}}]}), ["https://x/h.jpg", "https://x/c.jpg"])
     gleich("Foto-Adressen: blanke Adresse", bild_urls({"pictures": ["https://x/b.jpg"]}), ["https://x/b.jpg"])
     gleich("Foto-Adressen: keine Bilder", bild_urls({"pictures": None}), [])
-    gleich("Kennzahlen enthalten keine Texte", all(isinstance(v, int) for v in merkmale(etikett).values()), True)
+    from PIL import Image
+    import tempfile as _t
+    with _t.TemporaryDirectory() as td:
+        Image.new("L", (200, 300), 255).save(td + "/weiss.png")
+        Image.new("L", (200, 300), 40).save(td + "/dunkel.png")
+        gleich("Weissanteil: weisses Bild ≈ 1", round(weissanteil(td + "/weiss.png"), 2), 1.0)
+        gleich("Weissanteil: dunkles Bild ≈ 0", round(weissanteil(td + "/dunkel.png"), 2), 0.0)
+    gleich("CLI: --sichtbar", parse_args(["--sichtbar"])[0], "sichtbar")
+    gleich("CLI: --sichtbar --sterne 5,4", parse_args(["--sichtbar", "--sterne", "5,4"])[1]["sterne"], (4, 5))
+    gleich("CLI: --ids-datei PFAD --kontaktbogen X", parse_args(["--ids-datei", "/tmp/i.txt", "--kontaktbogen", "/tmp/kb"])[1]["bogen"], "/tmp/kb")
+    gleich("CLI: --nur-zaehlen", parse_args(["--sichtbar", "--nur-zaehlen"])[1]["zaehlen"], True)
+    gleich("CLI: unbekannter Schalter → None", parse_args(["--sichtbar", "--loeschen"]), None)
+    gleich("CLI: --ids-datei ohne Pfad → None", parse_args(["--ids-datei"]), None)
+    gleich("CLI: ohne Modus → None", parse_args(["--kontaktbogen", "/tmp/kb"]), None)
+    gleich("CLI: Sterne 6 → None", parse_args(["--sichtbar", "--sterne", "6"]), None)
+    gleich("CLI: nichts → None", parse_args([]), None)
+    gleich("CLI: beide Modi → None", parse_args(["--sichtbar", "--ids-datei", "/tmp/i.txt"]), None)
     import tempfile
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write("# Kopf\n123 Kommentar\n456\nabc\n")
@@ -193,35 +281,36 @@ def selbsttest():
     return 1 if fehler else 0
 
 
-def main(arg):
+def main(modus, opt):
     from judgeme_fake_wache import lade_env
     env = lade_env()
     if not env.get("JUDGEME_PRIVATE_TOKEN"):
         print("ABBRUCH: kein privater Judge.me-Token (/tmp/judgeme.env)")
         return 2
-    bogen = None
-    if "--kontaktbogen" in arg:
-        bogen = arg[arg.index("--kontaktbogen") + 1]
-    if "--ids-datei" in arg:
-        ids = set(lade_ids(arg[arg.index("--ids-datei") + 1]))
-        bilder = lese_bewertungen(env, nur_ids=ids, ratings=(1, 2, 3, 4, 5), nur_veroeffentlicht=False)
+    if modus == "ids":
+        ids = set(lade_ids(opt["ids_datei"]))
+        bilder = lese_einzeln(env, ids)
     else:
-        bilder = lese_bewertungen(env)
+        bilder = lese_bewertungen(env, ratings=opt["sterne"])
+    os.makedirs(CACHE, exist_ok=True)
+    json.dump({str(k): v for k, v in bilder.items()}, open(f"{CACHE}/bilder_{modus}.json", "w"))
+    if opt["zaehlen"]:
+        print(f"ZÄHLUNG: {len(bilder)} Bewertungen mit Foto, {sum(len(v) for v in bilder.values())} Fotos (Adressen unter {CACHE}/bilder_{modus}.json, nichts geladen)")
+        return 0
     kand, anzahl = scan(bilder)
-    schreibe(kand)
+    aus = os.path.join(REPO, "dropship", "sterne-0712", f"bild_kandidaten_{modus}.tsv")
+    schreibe(kand, aus)
     z = collections.Counter(k[2] for k in kand)
-    print(f"BILDER-SCAN: {len(bilder)} Bewertungen mit Foto, {anzahl} Bilder gelesen, Kandidaten {len(kand)} {dict(sorted(z.items()))} → {os.path.relpath(AUSGABE, REPO)} (nur Kennzahlen)")
-    if bogen:
-        kontaktbogen(sorted(kand), bogen)
-        print(f"Kontaktbogen: {bogen} (enthält Personendaten — nach der Sichtung löschen, nie ins Repo)")
+    print(f"BILDER-SCAN: {len(bilder)} Bewertungen mit Foto, {anzahl} Bilder gelesen, Kandidaten {len(kand)} {dict(sorted(z.items()))} → {os.path.relpath(aus, REPO)} (nur Kennzahlen; '?' = Bild nicht ladbar)")
+    if opt["bogen"] and kand:
+        dateien = kontaktbogen(sorted(kand, key=lambda k: (k[0], k[1])), opt["bogen"])
+        print(f"Kontaktbögen: {len(dateien)} Datei(en) {opt['bogen']}_1.png … (enthalten Personendaten — nach der Sichtung löschen, nie ins Repo)")
     return 0
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    if a == ["--selbsttest"]:
-        sys.exit(selbsttest())
-    if a and a[0] in ("--ids-datei", "--sichtbar-1-3") and (a[0] != "--ids-datei" or len(a) >= 2) and all(x.startswith("--") or i > 0 for i, x in enumerate(a)):
-        sys.exit(main(a))
-    print("Unbekannte Schalter — erlaubt: --ids-datei PFAD [--kontaktbogen PNG] | --sichtbar-1-3 [--kontaktbogen PNG] | --selbsttest")
-    sys.exit(2)
+    erg = parse_args(sys.argv[1:])
+    if erg is None:
+        print("Unbekannte oder unvollständige Schalter — erlaubt: --ids-datei PFAD [--kontaktbogen PREFIX] | --sichtbar [--sterne 4,5] [--nur-zaehlen] [--kontaktbogen PREFIX] | --selbsttest")
+        sys.exit(2)
+    sys.exit(selbsttest() if erg[0] == "selbsttest" else main(*erg))

@@ -12,7 +12,7 @@ Kollision (neuer Wert existiert schon in derselben Option) → nichts schreiben,
 Quelle: /tmp/farbmuster_export.jsonl (Bulk mit Optionen, täglich von farbmuster_filter.py).
 
 08.12.2026 (Betreiber «Elektronik-Filter … sehr professionell», Sitzung «entscheide alles selber»): MILLIMETER. Auf /collections/uhrenarmbaender-smartwatch
-(246 Produkte) zeigte «Grösse» 100 Werte (die Obergrenze der Facette; echt 126 verschiedene → 26 fehlten ganz): «38MM», «38 mm» und «38mm» als drei
+(246 Produkte) zeigte «Grösse» 100 Werte (die Obergrenze der Facette; gezählt waren mindestens 126 verschiedene → mindestens 26 fehlten ganz): «38MM», «38 mm» und «38mm» als drei
 Einträge, «38or40or41MM», «38to40to41mm», «38.40.41mm», «38mm40mm41mm» für dieselbe Gruppe. `mm_wert()`: eine Schreibweise je Angabe —
   «22MM»/«22mm» → «22 mm» · «2.5mm» → «2.5 mm» · Gehäusegrössen-Gruppen von Smartwatch-Armbändern (nur wenn JEDE Zahl eine Uhrengrösse ist:
   38 40 41 42 44 45 46 49) → «38/40/41 mm» (aufsteigend, Schrägstrich) · «38to41mm» = alle Gehäusegrössen von 38 bis 41 → «38/40/41 mm» ·

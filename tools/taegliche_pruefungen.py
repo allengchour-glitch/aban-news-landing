@@ -52,6 +52,12 @@ PRUEFUNGEN = [
     # 07.12.2026 Sterne-Paket V1 (Betreiber «ja ja ja»): aggregateRating aus + Herkunftshinweis (Exit 3 = ≥ 10 echte Käuferbewertungen, aggregateRating darf wieder an) und die wieder gezeigten 1–3★ (⚠️, wenn jemand sie erneut ausblendet) — nur lesen.
     ("STERNE-THEME", ["python3", "automation/sterne_theme_0712.py", "--pruefen"], "exit", "--pruefen"),
     ("STERNE-ZEIGEN", ["python3", "automation/sterne_zeigen_0712.py", "--pruefen"], "exit", "--pruefen"),
+    # 08.12.2026 Elektronik-Filter (Betreiber «ja, wenn es sehr professionell ist, sonst mach selber»): die Filter der Kollektionen im Menü Elektronik so, wie der Kunde sie sieht (Storefront-API, nur lesen):
+    # Filter überhaupt da (5'000er-Grenze), Abstand des Hubs zur Grenze, 100er-Deckel, Schreibweisen im Filter «Grösse». Art «wache»: das Werkzeug druckt seine «ELEKTRONIK-FILTER: …»-Zeilen selbst.
+    ("ELEKTRONIK-FILTER", ["python3", "tools/elektronik_filter_wache.py", "--pruefen"], "wache", "--pruefen"),
+    # Die zwei hermetischen Tests dazu: Regeln des Wächters und die Millimeter-Regel des Normierers (automation/groessenwert_normieren.py, läuft täglich im Aufseher).
+    ("ELEKTRONIK-FILTER-TEST", ["python3", "tools/elektronik_filter_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("GROESSENWERT-TEST", ["python3", "automation/groessenwert_normieren.py", "--selbsttest"], "exit", "--selbsttest"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
