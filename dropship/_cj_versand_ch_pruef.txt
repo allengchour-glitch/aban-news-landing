@@ -17785,3 +17785,5 @@ sommer-jumpsuit-mit-taschen-623900	2604260413001624400	16	8.87	ok	landeseite
 vielseitiger-rucksack-fur-alltag-und-reise-620400	2607010150361621000	16	15.03	ok	landeseite
 hangematte-mit-moskitonetz-fur-outdoor-camping-638400	2606180325041639100	16	16.36	ok	landeseite
 canvas-rucksack-grossraumtasche-612900	2606300643281613500	16	19.85	ok	landeseite
+reise-rucksack-fur-herren-wasserdicht-615600	2606200947401616300	16	12.76	ok	landeseite
+freizeit-hemd-fur-herren-im-retro-look-632200	2607141339241633000	16	7.62	ok	landeseite

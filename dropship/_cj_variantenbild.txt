@@ -10705,3 +10705,4 @@ gid://shopify/Product/15492029972865	zugeordnet	56	Elegante High-Heel-Sandalen
 gid://shopify/Product/15492030038401	zugeordnet	42	Niche Stiletto-heel Sandalen
 gid://shopify/Product/15492030071169	zugeordnet	98	Modische offene Pantoletten mit hohem Absatz
 gid://shopify/Product/15492030136705	zugeordnet	24	Mary Jane Plateau-Wedge mit verstecktem Absatz
+gid://shopify/Product/15492030169473	zugeordnet	28	Retro-Freizeitsneaker für Frühling und Herbst
