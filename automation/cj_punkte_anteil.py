@@ -26,7 +26,8 @@ der Runner kommen aus `date +%T`, die «===»- und «###»-Marker aus `date -u`)
 NACHBESSERUNG (08.12., Runde 2, Bauer C6 «Live-Weg, Wartschleifen-Sonden, Zeilenformat»):
  (c) LIVE-WEG. Alle gelesenen Logs (Takt-Protokoll, Runner-Logs, cj_perp.log, besuchte_seiten_lieferbar.log) liegen unter tmp() = $CJ_PUNKTE_TMP (Standard /tmp, der Aufseher setzt es nie). Der Selbsttest
     ruft die ECHTE Kommandozeile als PROZESS in einem Wegwerf-Verzeichnis auf (mit und ohne Meldung 16900500, ohne cj_perp.log, ohne Takt-Protokoll, dazu --bericht) und prüft die Zeile Zeichen für Zeichen:
-    der Weg des Aufsehers (standard_logs, Dateiwahl, Total, Sweep-Seiten, --bericht) war vorher von keiner Prüfung berührt (fünf Mutanten blieben grün).
+    der Weg des Aufsehers (standard_logs, Dateiwahl, Total, Sweep-Seiten, --bericht) war vorher von keiner Prüfung berührt (fünf Mutanten blieben grün). Rekursionsschutz: ein Selbsttest mit gesetztem
+    $CJ_PUNKTE_TMP bricht sofort ab — ein Fehler in main() (--test ohne Argument gestartet) liess sonst in jedem Kind-Prozess wieder einen Selbsttest laufen (im Zusatz-Audit entstanden so ~220 Prozesse).
  (d) WARTSCHLEIFEN-SONDEN. Eine Klassifikation, SweepUhr, für rechnen() UND sweep_handles(): ein Sweep-Aufruf mit Abstand ≥ SONDE_LUECKE_S (14 s) zum vorigen Sweep-Aufruf (auch ausserhalb des Fensters; der erste
     Aufruf ohne Vorgänger zählt auch) ist die gratis Sonde der Wartschleife (warte_auf_punkte: sleep 15 s) und kostet 0; die übrigen («kurz») tragen 20/3, drei kurze = ein Handle = 20 Punkte.
     Vorher stand die Wartschleife mit 6,67 je Aufruf in der Tabelle — im Nachfluss, wo der Eimer meist leer ist, kamen 1'364 von 4'665 Sweep-Aufrufen (08.12. 13:23) aus der Schleife.
@@ -61,6 +62,7 @@ Git-Verlauf zuzuordnen, hier bewusst nicht: das Messgerät startet keine Prozess
 import calendar, collections, glob, os, re, sys, time
 
 TMP_ENV = "CJ_PUNKTE_TMP"            # überschreibt das Basisverzeichnis der Logs (nur der Selbsttest setzt es)
+SONDE_ENV = "CJ_PUNKTE_SONDE"        # markiert die Schutz-Sonde des Selbsttests (nur der Selbsttest setzt es)
 SWEEP = "cj_versand_ch_sichtbar"     # Skriptname (Präfix) des Sweeps im Takt-Protokoll
 
 SONDE = 0        # product/productComments: GRATIS (Lehre 28.08.; pointsInfo steht in jeder Antwort)  # MUT sonde
@@ -715,6 +717,8 @@ def test():
 
 def _pruefer():
     """→ (ok, sicher, Zähler) für test() und test_live(). ok() wirft selbst (kein assert-Statement: unter python -O wäre es wirkungslos), sicher() macht einen Absturz zum Ergebnis."""
+    if os.environ.get(TMP_ENV):  # MUT rekursion — nur der Live-Test setzt $CJ_PUNKTE_TMP, und zwar für seine Kommandozeilen-Kinder: ein Selbsttest DARIN ist ein Fehler im Aufrufweg (Prozesslawine!)
+        raise SystemExit(f"Selbsttest abgebrochen: ${TMP_ENV} ist gesetzt — er läuft sonst innerhalb eines Live-Test-Prozesses (Prozesslawine) oder gegen fremde Logs; ohne die Variable starten")
     n_ok = [0]
 
     def ok(bed, msg):
@@ -739,7 +743,7 @@ def _pruefer():
 
 def test_live(ok, sicher):
     """Der LIVE-WEG allein (auch als `--test-live`): die ECHTE Kommandozeile als Prozess gegen Attrappenlogs — die Mutationsprobe verlangt, dass die Live-Mutanten schon HIER rot werden."""
-    import subprocess, tempfile
+    import signal, subprocess, tempfile
     S, CF = "cj_versand_ch_sichtbar.py", "cj_category_fill.mjs"
     M = "16900500: Insufficient API points. Used today: "
     # ── LIVE-WEG (Zweitprüfer 08.12.): die ECHTE Kommandozeile als PROZESS, genau wie der Aufseher sie stündlich ruft (python3 automation/cj_punkte_anteil.py), gegen Attrappenlogs in einem Wegwerf-Verzeichnis
@@ -774,11 +778,22 @@ def test_live(ok, sicher):
             with open(os.path.join(w, name), "w", encoding="utf-8") as f:
                 f.write(text)
 
+    def prozess(argv, env, cwd, zeit=60):
+        """Ein Kind-Prozess in eigener Prozessgruppe: hängt er (> zeit s), stirbt die ganze Gruppe und die Prüfung schlägt an (kein Absturz, keine Enkel-Prozesse zurück)."""
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, cwd=cwd, start_new_session=True)
+        try:
+            out, err = p.communicate(timeout=zeit)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+            raise AssertionError(f"Kind-Prozess hängt (> {zeit} s): {argv[2:]}")
+        return p.returncode, out.decode("utf-8", "replace"), err.decode("utf-8", "replace")
+
     def live_lauf(w, *argv):
         env = dict(os.environ)
         env[TMP_ENV] = w
-        r = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), *argv], capture_output=True, cwd=w, env=env, timeout=60)
-        return r.returncode, r.stdout.decode("utf-8", "replace").rstrip("\n"), r.stderr.decode("utf-8", "replace").strip()
+        rc, out, err = prozess([sys.executable, "-B", os.path.abspath(__file__), *argv], env, w)
+        return rc, out.rstrip("\n"), err.strip()
 
     live = None
     for _versuch in range(3):                     # der Prozess nimmt «heute» aus seiner eigenen Uhr: über Mitternacht UTC hinweg alles neu (höchstens 3 ×)
@@ -797,6 +812,13 @@ def test_live(ok, sicher):
             live = lauf
             break
     ok(live is not None, "UTC-Tageswechsel während des Live-Tests (3 Versuche)")
+    if not os.environ.get(SONDE_ENV):          # Rekursionsschutz: ein Selbsttest MIT gesetztem $CJ_PUNKTE_TMP bricht sofort ab. Die Sonde prüft das nicht noch einmal (fehlte der Schutz, liefe sie sonst endlos weiter)
+        with tempfile.TemporaryDirectory() as w:
+            env = dict(os.environ)
+            env[TMP_ENV] = w
+            env[SONDE_ENV] = "1"
+            rc, out, err = prozess([sys.executable, "-B", os.path.abspath(__file__), "--test"], env, w, 30)
+            ok(rc != 0 and "abgebrochen" in out + err, ("Rekursionsschutz: Selbsttest mit gesetztem $CJ_PUNKTE_TMP", rc, (out + err)[-160:]))
     ok(all(r[0] == 0 and r[2] == "" for r in live.values()), ("Exit 0 und kein Fehlertext (stderr) in jedem Lauf", {k: (r[0], r[2][-200:]) for k, r in live.items()}))
     ok(live["zeile"][1] == "⚠️ CJ-PUNKTE: ≈ 1'967 von 2×Total 180'000 · cj_sku_import 29 % · cj_versand_ch_sichtbar 22 % · cj_category_fill 19 % · cj_trending_import (ohne Takt) 18 %"
                            " · Topf ≈ 1'040 bis 03:34 (Zähler 93'900) · Nachfluss ≈ 840 bis 08:46 (Zähler +26'100) · danach ≈ 87 ohne Zähler · Tabelle gegen Zähler 120'000 um 08:46: -98 %"

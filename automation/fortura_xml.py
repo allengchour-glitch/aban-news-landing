@@ -105,14 +105,29 @@ def zeichen_fehler(feld, text):
     return [f'{feld}: Zeichen {zeigen} nicht darstellbar (Latin-1) — in Shopify bereinigen']
 
 
+_HAUSNUMMER = re.compile(r'\d{1,3} ?[A-Za-z]?(?: ?[-/] ?\d{1,3} ?[A-Za-z]?)?')     # «30», «12a», «4-6», «7 b» (höchstens dreistellig: «8000» ist eine PLZ, keine Hausnummer)
+_ENDET_AUF_NUMMER = re.compile(r'\d+ ?[A-Za-z]?$')
+
+
+def strasse_und_zusatz(adresse1, adresse2):
+    """→ (STREET, EXTRALINE). 08.12.2026 (#1059; gemessen: 5 von 49 Bestellungen seit 01.08. = 10 %): Kundinnen schreiben die Hausnummer ALLEIN in «Adresse 2». Die Vorlage verlangt in STREET
+    «Strasse + Nr.»; ohne Zusammenführen bekäme DPD «Strasse» ohne Nummer und eine Zusatzzeile «30». Zusammengeführt wird NUR, wenn Zeile 2 eine reine Hausnummer ist (1–3 Ziffern, optional
+    ein Buchstabe oder ein Bereich) UND Zeile 1 nicht schon auf eine Nummer endet («Weg 12» + «3» = Wohnung 3 bleibt Zusatz). Alles andere bleibt unverändert, auch None."""
+    n1, n2 = feld_normalisieren(adresse1)[0], feld_normalisieren(adresse2)[0]
+    if n1 and n2 and _HAUSNUMMER.fullmatch(n2) and not _ENDET_AUF_NUMMER.search(n1):
+        return f'{adresse1} {adresse2}', ''
+    return adresse1, adresse2
+
+
 def _adress_felder(adresse, email):
     a = adresse or {}
     vor, nach = (a.get('firstName') or '').strip(), (a.get('lastName') or '').strip()
     if not (vor and nach) and a.get('name'):
         teile = a['name'].strip().split()
         vor, nach = vor or ' '.join(teile[:-1]) or teile[0], nach or teile[-1]
-    return {'COMPANY': a.get('company'), 'FIRSTNAME': vor, 'LASTNAME': nach, 'EXTRALINE': a.get('address2'),
-            'STREET': a.get('address1'), 'ZIP': a.get('zip'), 'CITY': a.get('city'), 'EMAIL': email}
+    strasse, zusatz = strasse_und_zusatz(a.get('address1'), a.get('address2'))
+    return {'COMPANY': a.get('company'), 'FIRSTNAME': vor, 'LASTNAME': nach, 'EXTRALINE': zusatz,
+            'STREET': strasse, 'ZIP': a.get('zip'), 'CITY': a.get('city'), 'EMAIL': email}
 
 
 def zeichen_hinweise(adresse, email):
@@ -751,6 +766,22 @@ def selbsttest():
     chk(not f_ and "Rue de l'Orée - 5 a" in x_ and "O'Brien" in x_, f'typografische Satzzeichen normalisiert: {f_}')
     hw_ = zeichen_hinweise(dict(adr0, address1='l\u2019Or\u00e9e', lastName='X\u200b'), 'a@b.ch')
     chk(hw_ == ['LASTNAME: U+200B entfernt', "STREET: \u2019→'"], f'Hinweise: {hw_}')
+    # 08.12.2026 (#1059): Hausnummer allein in «Adresse 2» (5 von 49 Bestellungen seit 01.08. = 10 %) → STREET «Strasse Nr», EXTRALINE leer; alles andere bleibt, wie es ist
+    def _sz(a1, a2):
+        d_ = _adress_felder(dict(adr0, address1=a1, address2=a2), 'a@b.ch')
+        return d_['STREET'], d_['EXTRALINE']
+    for a1_, a2_, soll_ in (('Testweg', '30', ('Testweg 30', '')), ('Testweg', '12a', ('Testweg 12a', '')), ('Testweg', '4-6', ('Testweg 4-6', '')), ('Testweg', '7 b', ('Testweg 7 b', '')),
+                            ('Rue du 24 Janvier', '5', ('Rue du 24 Janvier 5', '')), ('Testweg', ' 30 ', ('Testweg  30 ', '')),
+                            ('Testweg 12', '3', ('Testweg 12', '3')), ('Testweg 5b', '2', ('Testweg 5b', '2')), ('Testweg', '2. OG', ('Testweg', '2. OG')),
+                            ('Testweg', 'c/o Müller', ('Testweg', 'c/o Müller')), ('Testweg', '8000', ('Testweg', '8000')), ('Testweg', '', ('Testweg', '')),
+                            ('Testweg', None, ('Testweg', None)), ('', '30', ('', '30')), (None, None, (None, None))):
+        chk(_sz(a1_, a2_) == soll_, f'Adresse 2 «{a2_}» zu «{a1_}»: {_sz(a1_, a2_)} statt {soll_}')
+    x_, f_ = bau_orders_xml('LX9103', dict(adr0, address1='Testweg', address2='30'), 'a@b.ch', pos0)
+    chk(not f_ and '<STREET>Testweg 30</STREET>' in x_ and '<EXTRALINE></EXTRALINE>' in x_, f'XML: Hausnummer in STREET, EXTRALINE leer: {f_}')
+    x_, f_ = bau_orders_xml('LX9103', dict(adr0, address1='Testweg 12', address2='3. OG'), 'a@b.ch', pos0)
+    chk(not f_ and '<STREET>Testweg 12</STREET>' in x_ and '<EXTRALINE>3. OG</EXTRALINE>' in x_, f'XML: Wohnungszusatz bleibt EXTRALINE: {f_}')
+    hw2_ = zeichen_hinweise(dict(adr0, address1='l\u2019Or\u00e9e', address2='5'), 'a@b.ch')
+    chk(hw2_ == ["STREET: \u2019→'"], f'Hinweis bleibt nach dem Zusammenführen: {hw2_}')
     x_, f_ = bau_orders_xml('LX9102', dict(adr0, lastName='Müller'), 'a@b.ch', pos0)
     chk(not f_ and 'Müller' in x_, f'zerlegtes ü (macOS) wird zu ü: {f_}')
     x_, f_ = bau_orders_xml('LX9102', dict(adr0, firstName='​​'), 'a@b.ch', pos0)

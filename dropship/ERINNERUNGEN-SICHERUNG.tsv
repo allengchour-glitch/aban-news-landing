@@ -49,8 +49,8 @@ trig_01DnHNMuifxrfXSJ1AEzSmGg	einmal	2027-01-05T07:43:00Z	AHV-Unterlagen bis 31.
 trig_019VQahr7GnQk5bvFbpFjG7F	einmal	2027-01-05T09:30:00Z	OpenSEO Audit-Crawler-Signatur erneuern (läuft 08.01.2027…	luxestyle-erinnerungen-sicherung-t6
 trig_01X9CzDk2AjfwTB7imypE1qt	einmal	2027-01-25T08:30:00Z	AK Bern: Januar-Aufstellung, Versand bis Fr 29.01.	luxestyle-erinnerungen-sicherung-t11
 trig_01JZEjAgrmYPpqLGseDbPNc8	einmal	2027-01-28T07:30:00Z	AHV-Aufstellung Einnahmen/Ausgaben ab 01.01.2027 (Abgabe…	luxestyle-erinnerungen-sicherung-t11
-trig_01XDyghjogoXy7aZ5MvJri1m	cron	25 */4 * * *	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)	luxestyle-erinnerungen-sicherung-t8
-trig_018pcfjdDQdm33wLCx3yd1bq	cron	CRON_TZ=Europe/Zurich 42 7-22/3 * * *	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)	luxestyle-erinnerungen-sicherung-t7
+trig_01XDyghjogoXy7aZ5MvJri1m	cron	25 6 * * 1	LuxeStyle: Autonome Verbesserungsrunde (alle 4 h, misst, behebt EINE Klasse, pusht)	luxestyle-erinnerungen-sicherung-t8
+trig_018pcfjdDQdm33wLCx3yd1bq	cron	CRON_TZ=Europe/Zurich 42 8,17 * * *	CJ-Zahlungswache (alle 3 h, 07:42 bis 22:42)	luxestyle-erinnerungen-sicherung-t7
 trig_019nMZrhD1AcCgEKYuUYGRGE	cron	17 5 11-15 11 *	Indexierungslinks Mi–So (täglich 06:17 Zürich)	luxestyle-erinnerungen-sicherung-t7
 trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung: Monatslauf (4. des Monats, Steuern/Ausgleichskasse)	luxestyle-erinnerungen-sicherung-t10
 # Nachtrag 07.12.2026 23:35 UTC: sechs Einträge nachgetragen (Prompts in der privaten #memory-Notiz luxestyle-erinnerungen-sicherung-t10, Nr 35–39 und R4).

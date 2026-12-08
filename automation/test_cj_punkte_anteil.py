@@ -22,6 +22,7 @@ import os
 import py_compile
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -198,6 +199,9 @@ MUTANTEN = [
     ("Hülle: Exit-Code 1 nach dem Selbsttest", 'if "--test" in argv:\n        test()\n        return 0', 'if "--test" in argv:\n        test()\n        return 1'),
     ("Hülle: die Schlusszeile «Selbsttest N/N» wird nicht gedruckt", 'print(f"Selbsttest {n_ok[0]}/{n_ok[0]}")', "pass"),
     ("Hülle: __main__ startet nichts", 'if __name__ == "__main__":', 'if __name__ != "__main__":'),
+    ("Hülle: --test-live wird ohne Argument gestartet (Selbsttest in jedem Kind-Prozess: Prozesslawine, vom Rekursionsschutz gestoppt)", 'if "--test-live" in argv:', 'if "--test-live" not in argv:'),
+    ("Hülle: --test wird ohne Argument gestartet (Selbsttest in jedem Kind-Prozess: Prozesslawine, vom Rekursionsschutz gestoppt)", 'if "--test" in argv:\n        test()', 'if "--test" in argv or not argv:\n        test()'),
+    ("Hülle: der Rekursionsschutz ($CJ_PUNKTE_TMP gesetzt → Abbruch) fehlt", "if os.environ.get(TMP_ENV):  # MUT rekursion", "if False:  # MUT rekursion"),
     # ── 9. Zeilenformat und Altregeln (Zweitprüfer 08.12.: most_common(4), Null-Preise, Warnschwelle, sweeps_heute)
     ("Zeile zeigt nur noch 2 Anteile", "pk.most_common(4)", "pk.most_common(2)"),
     ("Zeile zeigt 5 statt 4 Anteile", "pk.most_common(4)", "pk.most_common(5)"),
@@ -246,8 +250,15 @@ def kopie(wurzel, mutant=None):
 
 
 def selbsttest(pfad, cwd=None, flags=(), arg="--test"):
-    r = subprocess.run([sys.executable, *flags, "-B", pfad, arg], capture_output=True, text=True, timeout=120, cwd=cwd or os.path.dirname(pfad))
-    return r.returncode, (r.stdout + r.stderr).strip()
+    """→ (Exit-Code, Ausgabe). Eigene Prozessgruppe: bei einer Zeitüberschreitung (120 s) stirbt die ganze Gruppe, nicht nur der Selbsttest — ein hängender Mutant lässt keine Enkel-Prozesse zurück."""
+    p = subprocess.Popen([sys.executable, *flags, "-B", pfad, arg], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd or os.path.dirname(pfad), start_new_session=True)
+    try:
+        out, _ = p.communicate(timeout=120)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        out, _ = p.communicate()
+        return 124, "Zeitüberschreitung (120 s): " + (out or "")[-200:]
+    return p.returncode, (out or "").strip()
 
 
 def gruen(rc, out):
@@ -269,23 +280,16 @@ def probe(i, m, wurzel):
     pfad, f = kopie(os.path.join(wurzel, f"m{i}"), m)
     if f:
         return i, m[0], f"Mutant «{m[0]}»: {f}", ""
-    rc, out = selbsttest(pfad)
+    live = len(m) > 3 and m[3] == "live"  # ein Live-Mutant muss schon der Prozess-Test ALLEIN erkennen (--test-live), nicht erst eine direkte Prüfung der Innenfunktionen (er läuft darum NUR so: --test enthält ihn ohnehin)
+    rc, out = selbsttest(pfad, arg="--test-live" if live else "--test")
     if gruen(rc, out):
-        return i, m[0], f"Mutant ÜBERLEBT: «{m[0]}» — der Selbsttest bleibt grün, obwohl die Bedingung fehlt", ""
+        return i, m[0], f"Mutant ÜBERLEBT: «{m[0]}» — {'der reine Live-Test (--test-live)' if live else 'der Selbsttest'} bleibt grün, obwohl die Bedingung fehlt", ""
+    pruefung, text = ursache(out)
+    if pruefung:
+        return i, m[0], None, ("[live] " if live else "") + text
     if rc == 0 or SCHLUSS.search(out):  # die Hülle des Selbsttests ist kaputt (Exit 0 ohne Schlusszeile bzw. Exit ≠ 0 trotz Schlusszeile): das erkennt die Probe selbst
         return i, m[0], None, ("[Schlusszeile fehlt] " if rc == 0 else "[Exit ≠ 0 trotz Schlusszeile] ") + (out.splitlines() or ["(keine Ausgabe)"])[-1][:150]
-    pruefung, text = ursache(out)
-    if not pruefung:
-        return i, m[0], f"Mutant «{m[0]}» ist rot durch einen ABSTURZ statt durch eine Prüfung ({text}) — den Selbsttest absturzsicher machen", text
-    if len(m) > 3 and m[3] == "live":  # ein Live-Mutant muss schon der Prozess-Test ALLEIN erkennen (--test-live), nicht erst eine direkte Prüfung der Innenfunktionen
-        rc, out = selbsttest(pfad, arg="--test-live")
-        if rc == 0:
-            return i, m[0], f"Live-Mutant ÜBERLEBT den reinen Live-Test (--test-live): «{m[0]}» — nur die direkten Prüfungen erkennen ihn, der echte Aufrufweg nicht", ""
-        pruefung, text = ursache(out)
-        if not pruefung:
-            return i, m[0], f"Live-Mutant «{m[0]}» ist im reinen Live-Test rot durch einen ABSTURZ ({text}) statt durch eine Prüfung", text
-        text = "[live] " + text
-    return i, m[0], None, text
+    return i, m[0], f"Mutant «{m[0]}» ist rot durch einen ABSTURZ statt durch eine Prüfung ({text}) — den Selbsttest absturzsicher machen", text
 
 
 def main():

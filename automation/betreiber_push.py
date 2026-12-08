@@ -46,19 +46,25 @@ def schon(schluessel):
         return False
 
 
-def kein_push_grund(pfad_abs=None, pfad_real=None, umgebung=None):
+def kein_push_grund(pfad_abs=None, pfad_real=None, umgebung=None, thema_wert=None):
     """Grund, warum dieser Aufruf NICHT an den Betreiber pushen darf — sonst '' (08.12.2026 13:26–13:31 UTC).
     ANLASS: Der Prozess-Test eines Bauers kopierte dieses Modul nach /tmp/fm_prozess_<zufall>/automation/ und rief die CLI
     als Kindprozess; die Kopie las /tmp/ntfy_topic und schickte je Lauf eine ECHTE Meldung — acht Mal «Fortura: Problem zu
     LX1060» in fünf Minuten (die Bestellung gibt es nicht; der Betreiber schickte Screenshots).
     REGEL: Nur der echte Repo-Baum darf an den echten Kanal. Jeder Baum UNTER /tmp (Kopie, Spiegelbaum, Testverzeichnis, auch
-    per Symlink: ein Pfad genügt) und jeder Prozess mit LUXE_KEIN_PUSH=1 (Tests setzen es für ihre Kindprozesse) schickt nichts."""
+    per Symlink: ein Pfad genügt) und jeder Prozess mit LUXE_KEIN_PUSH=1 (Tests setzen es für ihre Kindprozesse) schickt nichts.
+    AUSNAHME (nur für Kopien unter /tmp): gibt es KEIN Thema oder ein Test-Thema («TESTTHEMA-…»), kann nichts beim Betreiber
+    ankommen — die Engine-Tests bauen solche Kopien mit festem Test-Thema und abgefangenem urlopen. Ein echtes Thema (Umgebung,
+    /etc/luxe/secrets.env, /tmp/ntfy_topic) wird in einer Kopie nie benutzt."""
     u = os.environ if umgebung is None else umgebung
     if str(u.get("LUXE_KEIN_PUSH", "")).strip() not in ("", "0"):
         return "LUXE_KEIN_PUSH gesetzt"
     for p in (os.path.abspath(__file__) if pfad_abs is None else pfad_abs,
               os.path.realpath(__file__) if pfad_real is None else pfad_real):
         if str(p).startswith(("/tmp/", "/var/tmp/")):
+            t = thema() if thema_wert is None else thema_wert
+            if not t or str(t).startswith("TESTTHEMA-"):
+                return ""
             return "Kopie unter /tmp"
     return ""
 
@@ -106,15 +112,21 @@ def selbsttest():
         print(("  OK   " if bed else "  FAIL ") + name + ("" if bed else f"  -> {info}"))
 
     echt = "/home/user/aban-news-landing/automation/betreiber_push.py"
-    g = kein_push_grund
+    kopie = "/tmp/fm_prozess_x/automation/betreiber_push.py"
+    echtes_thema = "echtes-geheimes-thema-nur-attrappe"
+    g = lambda *a, **k: kein_push_grund(*a, thema_wert=k.pop("t", echtes_thema), **k)
     pruef("A1 echter Baum: kein Grund", g(echt, echt, {}) == "", g(echt, echt, {}))
-    pruef("A2 /tmp-Kopie: gesperrt", g("/tmp/fm_prozess_x/automation/betreiber_push.py", "/tmp/fm_prozess_x/automation/betreiber_push.py", {}) != "")
+    pruef("A2 /tmp-Kopie mit echtem Thema: gesperrt", g(kopie, kopie, {}) != "")
     pruef("A3 Symlink: Pfad unter /tmp genügt (realpath echt)", g("/tmp/x/automation/betreiber_push.py", echt, {}) != "")
     pruef("A4 Symlink umgekehrt: realpath unter /tmp genügt (Pfad echt)", g(echt, "/tmp/x/betreiber_push.py", {}) != "")
     pruef("A5 /var/tmp gesperrt", g("/var/tmp/x/betreiber_push.py", "/var/tmp/x/betreiber_push.py", {}) != "")
     pruef("A6 /tmpfoo ist KEIN /tmp-Baum", g("/tmpfoo/a/betreiber_push.py", "/tmpfoo/a/betreiber_push.py", {}) == "")
     pruef("A7 LUXE_KEIN_PUSH=1 sperrt auch den echten Baum", g(echt, echt, {"LUXE_KEIN_PUSH": "1"}) != "")
     pruef("A8 LUXE_KEIN_PUSH=0 oder leer sperrt nicht", g(echt, echt, {"LUXE_KEIN_PUSH": "0"}) == "" and g(echt, echt, {"LUXE_KEIN_PUSH": ""}) == "")
+    pruef("A9 /tmp-Kopie mit Test-Thema (TESTTHEMA-…): erlaubt, es kann nichts ankommen", g(kopie, kopie, {}, t="TESTTHEMA-nie-echt") == "")
+    pruef("A10 /tmp-Kopie ganz ohne Thema: erlaubt (nichts zu verhindern)", g(kopie, kopie, {}, t="") == "")
+    pruef("A11 LUXE_KEIN_PUSH=1 schlägt das Test-Thema", g(kopie, kopie, {"LUXE_KEIN_PUSH": "1"}, t="TESTTHEMA-nie-echt") != "")
+    pruef("A12 ein Thema, das nur ähnlich beginnt, gilt als echt", g(kopie, kopie, {}, t="testthema-klein") != "" and g(kopie, kopie, {}, t="XTESTTHEMA-nie") != "")
 
     # B: Kopie unter /tmp als Kindprozess — Thema vorhanden, urlopen darf NIE aufgerufen werden
     td = tempfile.mkdtemp(prefix="bp_selbsttest_")
@@ -130,6 +142,10 @@ def selbsttest():
         r = subprocess.run([sys.executable, "-I", "-c", code, td], env=env, capture_output=True, text=True, timeout=60)
         pruef("B1 Kopie unter /tmp: senden() liefert False und ruft urlopen NIE auf", "ERGEBNIS False 0" in r.stdout, (r.stdout + r.stderr)[-300:])
         pruef("B2 Kopie unter /tmp: nichts ins Ledger geschrieben", not os.path.exists(os.path.join(td, "dropship", "_betreiber_push.txt")))
+        env3 = dict(env, NTFY_TOPIC="TESTTHEMA-nie-echt-selbsttest")
+        r3 = subprocess.run([sys.executable, "-I", "-c", code.replace('urllib.request.urlopen = falsch', 'urllib.request.urlopen = lambda *a, **k: (n.append(1), (_ for _ in ()).throw(OSError("abgefangen")))[1]'), td],
+                            env=env3, capture_output=True, text=True, timeout=120)
+        pruef("B3 Kopie unter /tmp mit TESTTHEMA: senden() erreicht den (abgefangenen) urlopen — die Ausnahme sperrt nur echte Themen", "ERGEBNIS False 3" in r3.stdout or "ERGEBNIS False 1" in r3.stdout or "ERGEBNIS False 2" in r3.stdout, (r3.stdout + r3.stderr)[-300:])
     finally:
         shutil.rmtree(td, ignore_errors=True)
 
