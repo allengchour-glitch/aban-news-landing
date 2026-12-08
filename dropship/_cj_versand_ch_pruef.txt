@@ -18351,3 +18351,6 @@ vintage-outdoor-freizeitschuh-609400	2607160732281600100	16	14.50	ok	landeseite
 tragbarer-12v-starthilfe-powerbank-603700	2507240547331603900	0	-	KEINE CH-Option → DRAFT	landeseite
 hochdruck-schaumkanone-750ml-283136	1400756045676154880	16	9.29	ok	landeseite
 kabelloses-lavalier-mikrofon-mit-rauschunterdr-633100	2606251141381633900	7	6.41	ok	landeseite
+bequeme-slip-on-freizeitschuhe-fur-herren-618500	2607160713171619100	16	12.10	ok	landeseite
+usb-autoladegerat-fur-zigarettenanzunder-604500	2507230356341604700	16	5.47	ok	landeseite
+mikrofon-fur-handy-videoaufnahmen-602000	2509150856021602300	16	5.67	ok	landeseite
