@@ -18830,3 +18830,6 @@ smartwatch-bluetooth-anruf-outdoor-sport-627000	2504130204001627200	7	7.36	ok	la
 herren-mesh-sneaker-rutschfest-leicht-606700	2607151352151607500	16	12.36	ok	landeseite
 formelle-business-schuhe-623000	2607080703181623700	16	13.16	ok	landeseite
 herren-lederschuhe-im-koreanischen-stil-606800	2604210626371607800	16	16.09	ok	landeseite
+memory-foam-nackenkissen-furs-auto-515840	1472837261316984832	16	10.85	ok	landeseite
+handgemachte-3d-cat-eye-press-on-nagel-620100	2607161300181620700	0	-	KEINE CH-Option → DRAFT	landeseite
+lordosenstutze-fur-auto-und-buro-843968	1472835746627981312	16	13.03	ok	landeseite
