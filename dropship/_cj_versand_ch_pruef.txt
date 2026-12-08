@@ -18495,3 +18495,4 @@ starthilfe-powerbank-fur-s-auto-10000mah-9dac32	029A2F48-8C82-4EB3-987B-8FB052C3
 mule-sandalen-mit-klobiger-plateau-sohle-638300	2607201135541639100	16	11.61	ok	landeseite
 outdoor-sandalen-mit-klettverschluss-610700	2607201011471611400	16	13.43	ok	landeseite
 freizeitschuhe-mit-schnurung-und-spitzer-zehen-602800	2607090804431603400	16	18.66	ok	landeseite
+one-strap-chunky-heel-sandale-625100	2607200508441626000	16	14.22	ok	landeseite
