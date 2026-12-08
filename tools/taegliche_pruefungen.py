@@ -58,6 +58,9 @@ PRUEFUNGEN = [
     # Die zwei hermetischen Tests dazu: Regeln des Wächters und die Millimeter-Regel des Normierers (automation/groessenwert_normieren.py, läuft täglich im Aufseher).
     ("ELEKTRONIK-FILTER-TEST", ["python3", "tools/elektronik_filter_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSENWERT-TEST", ["python3", "automation/groessenwert_normieren.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Google-Urteile → Sperr-Tags (automation/google_urteil_tags.py; im Aufseher alle 6 h mit SCHARF=1): der hermetische Selbsttest — Attrappen, kein Netz, schreibt nichts
+    # (Tabelle, fail-closed-Tore, Idempotenz, Rückweg, Kopplung an den Durchsetzer, Mutationsprobe). Bei Erfolg druckt er «SELBSTTEST OK (…)», bei Misserfolg Exit 1.
+    ("GOOGLE-URTEILE-TEST", ["python3", "automation/google_urteil_tags.py", "--selbsttest"], "exit", "--selbsttest"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),

@@ -40,6 +40,7 @@ COLL_URL = re.compile(r"/collections/([a-z0-9\-]+)(?:[/?#]|$)")
 # Importer-/Prozess-Tags sagen nichts über die Ware (aus dem Vergleich mit den gespeicherten 1207-Paketen: dort fehlen sie in tags_haeufig). Risiko-Tags wie «waffe-pruefen» bleiben sichtbar.
 RAUSCH_TAG = re.compile(r"^(?:bild|bildmass|rueckhol|varianten|gmc|menue|such|auswahl|mengenrabatt)-|^(?:cj-real|dropship|neuheit|neu)$")   # trägt (fast) jedes Produkt: verbindet nichts
 PROZESS_TAG = re.compile(r"^(?:sort|kat|kategorie)-|" + RAUSCH_TAG.pattern)     # nur für die Anzeige in tags_haeufig; die sort-/kat-Tags treiben die Smart-Kollektionen und zählen bei den Nachbarn
+KEIN_LINKZIEL = re.compile(r"^(?:startseite-pool-|mengenrabatt-)")        # Hilfs-Kollektionen (Startseiten-Reihen, Rabatt-Sammlungen): nie Nachbar, nie Link-Ziel
 GENERISCH = frozenset("sub zubehoer alle fuer mit und damen herren neu kinder".split())      # Handle-Wörter, die keine Verwandtschaft anzeigen
 
 
@@ -140,9 +141,9 @@ def regel_karten(index):
         for spalte, rel, bed in c.get("regeln") or []:
             if rel != "EQUALS":
                 continue
-            if spalte == "TAG":
-                tags[bed.lower()].append(h)
-            elif spalte == "TYPE":
+            if spalte == "TAG" and h not in tags[bed.lower()]:
+                tags[bed.lower()].append(h)                     # «Gaming» und «gaming» in einer Regel zählen einmal
+            elif spalte == "TYPE" and h not in typen[bed]:
                 typen[bed].append(h)
     return tags, typen
 
@@ -151,11 +152,17 @@ def handle_woerter(handle):
     return {w for w in handle.split("-") if len(w) >= 4 and w not in GENERISCH}
 
 
+def typ_woerter(typ):
+    """Wörter eines Produkttyps in Handle-Schreibweise («Küche & Bar» → {kueche}); ‹bar› fällt als zu kurz weg."""
+    t = (typ or "").lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return {w for w in re.split(r"[^a-z0-9]+", t) if len(w) >= 4 and w not in GENERISCH}
+
+
 def nachbar_kandidaten(handle, probe, index, menue_items, ausschluss=(), max_n=12):
     """Mögliche Link-Ziele für den Text dieser Kollektion, beste zuerst: [{handle, titel, produkte, grund:[…], punkte}].
     Quellen (Punkte): Menü — Eltern 1000, Kinder 900, Geschwister 800 · Handle teilt ein Stichwort (nicht generisch, in höchstens 40 Handles) 300 je Wort · Tag-Regel einer anderen
-    Smart-Kollektion, deren Tag ≥ 30 % der Mitglieder tragen (Rausch-Tags wie cj-real/dropship/neuheit zählen nicht; die sort-Tags der Smart-Kollektionen schon) 200 + 300·Anteil · Produkttyp-Regel, deren Typ ≥ 20 % der Mitglieder tragen 100 + 400·Anteil.
-    Ausgeschlossen: die Kollektion selbst, nicht veröffentlichte, unter MIN_PRODUKTE Produkten (productsCount), alles in `ausschluss` (z. B. die Kontrollgruppe des Zufallsversuchs)."""
+    Smart-Kollektion, deren Tag ≥ 30 % der Mitglieder tragen (Rausch-Tags wie cj-real/dropship/neuheit zählen nicht; die sort-Tags der Smart-Kollektionen schon) 200 + 300·Anteil · Produkttyp-Regel, deren Typ ≥ 20 % der Mitglieder tragen 100 + 400·Anteil · Typ-Wort gleich Handle-Stichwort (Typ bei ≥ 5 % der Mitglieder; je Typ-Wort die drei grössten Kollektionen) 100 + 400·Anteil.
+    Ausgeschlossen: die Kollektion selbst, nicht veröffentlichte, unter MIN_PRODUKTE Produkten (productsCount), Hilfs-Kollektionen (KEIN_LINKZIEL), alles in `ausschluss` (z. B. die Kontrollgruppe des Zufallsversuchs)."""
     ausschluss = set(ausschluss) | {handle}
     n = max(1, len(probe))
     pkt, grund = collections.defaultdict(float), collections.defaultdict(list)
@@ -186,10 +193,18 @@ def nachbar_kandidaten(handle, probe, index, menue_items, ausschluss=(), max_n=1
         if k >= max(3, 0.2 * n):
             pkt[h] += 100 + 400 * k / n
             grund[h].append(f"Produkttyp «{ty}»: {k} von {n} Mitgliedern")
+    for ty, k in collections.Counter(p["productType"] for p in probe if p.get("productType")).items():
+        if k < max(3, 0.05 * n):
+            continue
+        for w in sorted(typ_woerter(ty)):
+            treffer = sorted((h for h in index if w in handle_woerter(h) and index[h]["n"] >= MIN_PRODUKTE and h not in ausschluss), key=lambda x: (-index[x]["n"], x))[:3]
+            for h in treffer:
+                pkt[h] += 100 + 400 * k / n
+                grund[h].append(f"Produkttyp «{ty}» ≈ Handle-Stichwort «{w}»: {k} von {n} Mitgliedern")
     out = []
     for h, pk in pkt.items():
         c = index.get(h)
-        if not c or h in ausschluss or c["n"] < MIN_PRODUKTE:
+        if not c or h in ausschluss or c["n"] < MIN_PRODUKTE or KEIN_LINKZIEL.match(h):
             continue
         out.append({"handle": h, "titel": c["titel"], "produkte": c["n"], "grund": grund[h], "punkte": round(pk, 1)})
     out.sort(key=lambda x: (-x["punkte"], -x["produkte"], x["handle"]))
@@ -326,12 +341,22 @@ def selbsttest():
     probe = [{"title": f"t{i}", "tags": ["sort-konsolen", "sort-huellen"] + (["sort-lader"] if i < 6 else []), "productType": "Gaming-Zubehör"} for i in range(10)]
     nb = nachbar_kandidaten("konsolen", probe, index, menue, ausschluss={"tabu"})
     hs = [x["handle"] for x in nb]
-    ok(f"nachbarn: Reihenfolge nach Punkten (Menü-Kind mit Tag-Überlappung vor Menü-Eltern vor reiner Tag- und Typ-Überlappung) {hs}", hs == ["lader", "gaming", "hullen", "typ"])
+    ok(f"nachbarn: Reihenfolge nach Punkten (Menü-Eltern + Typ-Wort «gaming» vor Menü-Kind mit Tag-Überlappung vor reiner Tag- und Typ-Überlappung) {hs}", hs == ["gaming", "lader", "hullen", "typ"])
     ok("nachbarn: nicht sich selbst, nicht Ausgeschlossene, nicht unter 15 Produkten", "konsolen" not in hs and "tabu" not in hs and "headsets" not in hs)
     index2 = dict(index, **{"konsolen-zubehoer-ladestationen": {"id": "gid://shopify/Collection/99", "titel": "Ladestationen", "n": 160, "regeln": []}})
     nb2 = nachbar_kandidaten("konsolen-zubehoer", [{"title": "t", "tags": ["neuheit", "cj-real"]}] * 5, index2, [], ausschluss=())
     ok("nachbarn: Handle-Stichwort «konsolen» verbindet; Rausch-Tags allein verbinden nichts", [x["handle"] for x in nb2] == ["konsolen", "konsolen-zubehoer-ladestationen"] and
        all(x["grund"] == ["Handle teilt das Stichwort «konsolen»"] for x in nb2))
+    index3 = {h: {"id": f"gid://shopify/Collection/{i}", "titel": h, "n": n, "regeln": []} for i, (h, n) in enumerate([("sub-taschen", 300), ("taschen-a", 50), ("taschen-b", 40), ("taschen-c", 30), ("taschen-d", 20), ("tasche-x", 90)])}
+    nb4 = nachbar_kandidaten("neu", [{"title": "t", "tags": [], "productType": "Taschen"}] * 5 + [{"title": "u", "tags": [], "productType": "Küche & Bar"}] * 95, index3, [])
+    ok("nachbarn: Typ-Wort «taschen» ≈ Handle-Stichwort, nur die drei grössten, mit Begründung; bei 5 von 100 (5 %) zählt der Typ noch",
+       [x["handle"] for x in nb4] == ["sub-taschen", "taschen-a", "taschen-b"] and "Produkttyp «Taschen» ≈ Handle-Stichwort «taschen»: 5 von 100 Mitgliedern" in nb4[0]["grund"])
+    ok("typ_woerter: Umlaute in Handle-Schreibweise, kurze und generische Wörter weg", typ_woerter("Küche & Bar") == {"kueche"} and typ_woerter("Gaming-Zubehör") == {"gaming"} and typ_woerter("Haustierbedarf") == {"haustierbedarf"})
+    index5 = {"startseite-pool-trends": {"id": "g/1", "titel": "Pool", "n": 50, "regeln": [("TAG", "EQUALS", "sort-x")]}, "mengenrabatt-ab-2-stueck": {"id": "g/2", "titel": "M", "n": 900, "regeln": [("TAG", "EQUALS", "sort-x")]},
+              "doppelt": {"id": "g/3", "titel": "D", "n": 50, "regeln": [("TAG", "EQUALS", "Gaming"), ("TAG", "EQUALS", "gaming")]}}
+    nb5 = nachbar_kandidaten("y", [{"title": "t", "tags": ["sort-x", "gaming"]}] * 10, index5, [])
+    ok("nachbarn: Hilfs-Kollektionen (startseite-pool-, mengenrabatt-) nie Nachbar; «Gaming»+«gaming» in einer Regel zählt einmal (10 von 10, nicht 20)",
+       [x["handle"] for x in nb5] == ["doppelt"] and nb5[0]["grund"] == ["Tag «gaming»: 10 von 10 Mitgliedern"])
     nb3 = nachbar_kandidaten("x", [{"title": "t", "tags": ["neuheit"]}] * 5, {"neu-eingetroffen": {"id": "g/1", "titel": "N", "n": 999, "regeln": [("TAG", "EQUALS", "neuheit")]}}, [])
     ok("nachbarn: die Sammel-Kollektion des Rausch-Tags «neuheit» wird nie Nachbar", nb3 == [])
     ok("nachbarn: Tag-Überlappung und Produkttyp werden gefunden und begründet", "hullen" in hs and "typ" in hs and any("Tag «sort-huellen»: 10 von 10" in g for x in nb if x["handle"] == "hullen" for g in x["grund"]))

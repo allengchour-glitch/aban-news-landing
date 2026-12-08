@@ -6,7 +6,7 @@ BRÜCKE zwischen zwei Werkzeugen, die bisher nichts voneinander wussten:
   google_feedback_wache.py         MISST täglich die Diagnosen der App «Google & YouTube» → dropship/_google_feedback_stand.json (setzt nichts)
   google_sperrtags_durchsetzen.py  nimmt jeden ACTIVE-Träger eines Sperr-Tags aus dem Google-Kanal (EIN Ort für das Entpublizieren)
 Es fehlte der Schritt «Urteil → Tag». Dieses Werkzeug setzt NUR das Tag (tagsAdd, genau ein Tag — nie andere Tags, nie Status, nie Veröffentlichung)
-und nimmt NICHTS selbst aus dem Kanal. Die Ware bleibt im Onlineshop kaufbar (Hausregel merchant_issue_fix.py:9-12).
+und nimmt NICHTS selbst aus dem Kanal. Die Ware bleibt im Onlineshop kaufbar (Hausregel merchant_issue_fix.py:8-11).
 
 WAS «ziel_leer» BELEGT — und was NICHT (gelesen, nicht geraten; Datei:Zeile, Stand 08.12.2026):
   BELEGT    google_feedback_wache.py:52       ZIEL_LEER = « in []»: die Meldung der App trägt eine LEERE Zielliste («… in [] [CH]»)
@@ -23,15 +23,15 @@ WAS «ziel_leer» BELEGT — und was NICHT (gelesen, nicht geraten; Datei:Zeile,
   verengt nur), und die Wirkung ist umkehrbar (--zurueck).
 
 TORE (fail-closed: Grund auf die Konsole, Exit 3, NICHTS geschrieben): Stand-Datei fehlt/kaputt · «vollstaendig» nicht true · «stand» fehlt/unlesbar/älter als 36 h/in
-der Zukunft · handles[Klasse] kürzer als klassen[Klasse] · Handle-Format ungültig · Stand widersprüchlich · Ledger unlesbar · kein Shop-Token · Shopify beim Lesen nicht
-erreichbar. UNZUGEORDNET (Klasse weder in der Tabelle noch in BEKANNT_HARMLOS, oder nur teilweise «in []») wird gezählt und gemeldet, nie geschrieben.
+der Zukunft · handles[Klasse] kürzer als klassen[Klasse] · Handle-Format ungültig · Stand widersprüchlich · mehr als 30 Urteile in einem Lauf (Deckel, GUT_MAX hebt ihn an) ·
+Ledger unlesbar · kein Shop-Token · Shopify beim Lesen nicht erreichbar. UNZUGEORDNET (Klasse weder in der Tabelle noch in BEKANNT_HARMLOS, oder nur teilweise «in []») wird gezählt und gemeldet, nie geschrieben.
 
 AUFRUF
   python3 automation/google_urteil_tags.py               Trockenlauf (Vorgabe): liest Stand + Shop, schreibt NICHTS (auch kein Ledger)
   SCHARF=1 python3 automation/google_urteil_tags.py      setzt je Urteil das Tag (nur wenn es fehlt), liest zurück, schreibt dropship/_google_urteil_tags.tsv
   SCHARF=1 python3 automation/google_urteil_tags.py --zurueck   entfernt NUR Tags, die das Ledger als «getaggt» führt (ohne SCHARF: Trockenlauf)
   python3 automation/google_urteil_tags.py --selbsttest  Attrappen + Mutationsprobe, ohne Netz, schreibt nichts
-Umgebung (nur für Proben): GUT_STAND, GUT_LEDGER lenken auf andere Pfade. Exit: 0 ok · 2 Schreib-/Rücklesefehler (Handle genannt) · 3 verweigert.
+Umgebung: GUT_MAX hebt den Deckel (30 Urteile je Lauf) an; nur für Proben: GUT_STAND, GUT_LEDGER lenken auf andere Pfade. Exit: 0 ok · 2 Schreib-/Rücklesefehler (Handle genannt) · 3 verweigert.
 Letzte Zeile jedes Urteils-Laufs: «GOOGLE-URTEILE: <n> Urteile ohne Ziel · <m> getaggt|würde taggen · <k> schon getaggt · <i> noch im Kanal · <u> unzugeordnet · Stand <Zeit>».
 """
 import ast
@@ -75,6 +75,14 @@ DROSSEL_MAX = 8
 DROSSEL_WARTE_MAX_S = 30.0
 
 
+def _max_urteile():
+    roh = os.environ.get("GUT_MAX", "")
+    return int(roh) if roh.isdigit() and int(roh) > 0 else 30
+
+
+MAX_URTEILE = _max_urteile()   # Deckel je Lauf: ein Massenereignis ist kein Automatismus; GUT_MAX hebt ihn bewusst an
+
+
 def repo_wurzel():
     """Wie google_sperrliste._repo(): $REPO, Lage der Datei, Arbeitsverzeichnis, fester Pfad — gültig nur mit dropship/ UND automation/."""
     for k in (os.environ.get("REPO"), os.path.dirname(HIER), os.getcwd(), "/home/user/aban-news-landing"):
@@ -111,7 +119,7 @@ BEKANNT_HARMLOS = {
     "Promotional overlay on image": "Bildklasse (Text/Overlay im Bild): zuständig google_overlay_bereinigen.py / google_bild_tausch.py, kein Richtlinienurteil",
     "Unable to show image": "Bildklasse (Abruf): zuständig google_bild_abruf.py, kein Richtlinienurteil",
     "Image not processed": "Bildklasse (Verarbeitung, Warteschlange bei Google), kein Richtlinienurteil",
-    "Image too small": "Bildklasse: laut google_sperrliste.py:82-86 nur Warnung für Shopping Ads, kein Ausschlussgrund",
+    "Image too small": "Bildklasse: laut google_sperrliste.py:82-84 nur Warnung für Shopping Ads, kein Ausschlussgrund",
     "Item pending processing": "Wartezustand: Google verarbeitet den Artikel noch, kein Urteil",
     "Product page unavailable": "Seitenfehler (404 bei Google), keine Richtlinie: Reparatur über die Onlineshop-Publikation (dropship/GOOGLE-FEEDBACK.md)",
     "Image under review": "Prüf-Warteschlange bei Google (google_feedback_wache.WARTET), kein Urteil",
@@ -229,6 +237,9 @@ def waehle(stand, jetzt):
                 raise Verweigerung(f"Handle ungültig in handles[{klasse!r}]: {h!r}")
         for h in dict.fromkeys(liste):
             urteile.append((h, klasse, tag))
+    if len(urteile) > MAX_URTEILE:
+        raise Verweigerung(f"{len(urteile)} Urteile ohne Ziel in einem Stand (Deckel {MAX_URTEILE}) — ein Massenereignis ist kein Automatismus: erst die Ursache klären "
+                           f"(Bildtausch? Googles Einstufung?), dann mit GUT_MAX={len(urteile)} bewusst freigeben")
     return {"urteile": urteile, "unzugeordnet": unzugeordnet, "benannte_ziele": benannte, "stand": stand_text, "alter_h": alter.total_seconds() / 3600}
 
 
@@ -909,6 +920,13 @@ def gruppe_tore(m, c):
     s = nur_klasse("Restricted adult content", 3)
     s["handles"]["Restricted adult content"] = "a,b,c"
     c.wirft("E7 handles-Eintrag keine Liste", lambda: m.waehle(s, jetzt), V, ("Liste",))
+    # Deckel je Lauf: genau an der Grenze
+    def viele(n):
+        s2 = nur_klasse("Restricted adult content", n)
+        s2["handles"]["Restricted adult content"] = [f"probe-{i}" for i in range(n)]
+        return s2
+    c.aus("E11 genau 30 Urteile: erlaubt", lambda: len(m.waehle(viele(30), jetzt)["urteile"]), 30)
+    c.wirft("E11 31 Urteile: verweigert (Massenereignis, GUT_MAX nennen)", lambda: m.waehle(viele(31), jetzt), V, ("Deckel 30", "GUT_MAX"))
     # Handle-Format
     for name, h in (("leer", ""), ("Leerzeichen", "a b"), ("Grossbuchstaben", "Bauch-Shaper"), ("URL-Zeichen", "a/b"), ("GID", "gid://shopify/Product/1"), ("Tab", "a\tb"),
                     ("Zeilenumbruch", "a\nb"), ("Anführungszeichen", 'a"b'), ("null", None), ("Zahl", 12345), ("Liste", ["a"]), ("zu lang", "x" * 256), ("nur Leerzeichen", "  ")):
@@ -1007,6 +1025,16 @@ def gruppe_ablauf(m, c):
     shop6 = AttrappeShop(m, vier_produkte(), schreibfehler="antwort-verloren")
     erg = m.ablauf(urteile, shop6, led6, scharf=True, ausgabe=keine)
     c.gleich("F6 Antwort verloren, Tag aber gesetzt (Rücklesen belegt es): gilt als getaggt", (erg["taggen"], erg["fehler"], len(led6.zeilen)), (4, [], 4))
+    # F6b: auch das Rücklesen selbst kann scheitern
+    class RueckleseKaputt(AttrappeShop):
+        def lies_id(self, pid):
+            raise self.m.ShopFehler("Probe: Rücklesen nicht möglich")
+    led9 = m.Ledger(None)
+    shop9 = RueckleseKaputt(m, vier_produkte()[:1])
+    zeilen = []
+    erg = m.ablauf(urteile[:1], shop9, led9, scharf=True, ausgabe=zeilen.append)
+    c.gleich("F6b Rücklesen wirft: Fehler (Exit 2) statt «getaggt», kein Ledger-Eintrag", (erg["fehler"], erg["taggen"], led9.zeilen), ([ECHTE_HANDLES[0]], 0, []))
+    c.wahr("F6b die Ausgabe nennt den Grund des Rücklesens", any("Rücklesen nicht möglich" in z for z in zeilen))
     # F7: nur Tabellen-Tags, keine anderen Aufrufe
     c.gleich("F7 die Attrappe hat nur die vier Methoden der echten Hülle", sorted(n for n in dir(AttrappeShop) if not n.startswith("_") and n not in ("m",)), ["lies_handle", "lies_id", "tag_hinzu", "tag_weg"])
     c.gleich("F7 die echte Hülle hat genau diese vier öffentlichen Methoden (nichts, was einen Kanal berührt)", sorted(n for n in dir(m.Shop) if not n.startswith("_")), ["lies_handle", "lies_id", "tag_hinzu", "tag_weg"])
@@ -1079,6 +1107,31 @@ def gruppe_zurueck(m, c):
     c.gleich("G6 Rückweg: Tag nach tagsRemove noch da → Fehler (Exit 2), keine zurueck-Zeile", (erg["fehler"], m.exitcode(erg), [z["aktion"] for z in led3.zeilen]), ([ECHTE_HANDLES[0]], 2, ["getaggt"]))
 
 
+def gruppe_zurueck_fehler(m, c):
+    keine = lambda _t: None  # noqa: E731
+    urteile = m.waehle(echter_stand(), JETZT_T)["urteile"]
+
+    class EntfernenKaputt(AttrappeShop):
+        def tag_weg(self, pid, tag):
+            self.schreib.append(("tagsRemove", pid, tag))
+            raise self.m.ShopFehler("Probe: tagsRemove abgelehnt")
+
+    class RueckleseKaputt(AttrappeShop):
+        def lies_id(self, pid):
+            if self.schreib and self.schreib[-1][0] == "tagsRemove":
+                raise self.m.ShopFehler("Probe: Rücklesen nicht möglich")
+            return super().lies_id(pid)
+    for klasse, name in ((EntfernenKaputt, "tagsRemove wirft"), (RueckleseKaputt, "Rücklesen wirft")):
+        led = m.Ledger(None)
+        shop = klasse(m, vier_produkte()[:1])
+        m.ablauf(urteile[:1], shop, led, scharf=True, ausgabe=keine)
+        zeilen = []
+        erg = m.zurueck_lauf(led, shop, scharf=True, ausgabe=zeilen.append)
+        c.gleich(f"G7 Rückweg, {name}: Fehler (Exit 2), keine zurueck-Zeile, Tag bleibt am Produkt", (erg["fehler"], erg["entfernt"], [z["aktion"] for z in led.zeilen], m.exitcode(erg)),
+                 ([ECHTE_HANDLES[0]], 0, ["getaggt"], 2))
+        c.wahr(f"G7 Rückweg, {name}: die Ausgabe nennt Handle und Grund", any(ECHTE_HANDLES[0] in z and "Probe:" in z for z in zeilen))
+
+
 def gruppe_ledger(m, c):
     with tempfile.TemporaryDirectory() as td:
         pfad = os.path.join(td, "l.tsv")
@@ -1091,7 +1144,10 @@ def gruppe_ledger(m, c):
         spalten = roh[0].split("\t")
         c.gleich("L1 sieben Spalten in der festen Reihenfolge", (len(spalten), spalten[1:]), (7, ["probe-1", "gid://shopify/Product/1", "Restricted adult content", "google-gesperrt-adult", "getaggt", "1"]))
         c.wahr("L1 Zeit UTC im Format JJJJ-MM-TTThh:mm:ssZ", m.ZEIT_MUSTER.fullmatch(spalten[0]))
+        with open(pfad, "a", encoding="utf-8") as f:
+            f.write("\n   \n")
         led2 = m.Ledger(pfad).lesen()
+        c.gleich("L2 Leerzeilen im Ledger werden übergangen, nicht als kaputt gemeldet", len(led2.zeilen), 2)
         c.gleich("L2 neu gelesen: beide Zeilen, letzte Aktion je Paar", (len(led2.zeilen), led2.letzte_aktion("probe-1", "google-gesperrt-adult"), led2.letzte_aktion("gibt-es-nicht", "x")),
                  (2, "getaggt", None))
         led2.anhaengen("probe-3", "gid://shopify/Product/3", "Illegal drugs", "google-gesperrt-cbd", "schon", 0)
@@ -1116,6 +1172,30 @@ def gruppe_ledger(m, c):
 
 
 def gruppe_umgebung(m, c):
+    alt_max = os.environ.pop("GUT_MAX", None)
+    try:
+        c.gleich("U3 GUT_MAX nicht gesetzt: Deckel 30", m._max_urteile(), 30)
+        for roh, soll in (("5", 5), ("300", 300), ("0", 30), ("abc", 30), ("-3", 30), ("", 30), ("12.5", 30)):
+            os.environ["GUT_MAX"] = roh
+            c.gleich(f"U3 GUT_MAX={roh!r}: Deckel {soll} (ungültige Werte gelten nie als «unbegrenzt»)", m._max_urteile(), soll)
+    finally:
+        os.environ.pop("GUT_MAX", None)
+        if alt_max is not None:
+            os.environ["GUT_MAX"] = alt_max
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "dropship")), os.makedirs(os.path.join(td, "automation"))
+        alt_repo = os.environ.get("REPO")
+        try:
+            os.environ["REPO"] = td
+            c.gleich("U4 repo_wurzel(): $REPO gewinnt, wenn dropship/ UND automation/ darin liegen", m.repo_wurzel(), td)
+            os.environ["REPO"] = os.path.join(td, "gibt-es-nicht")
+            c.wahr("U4 repo_wurzel(): ein ungültiges $REPO wird übergangen (nächster Kandidat mit dropship/ und automation/)", os.path.isdir(os.path.join(m.repo_wurzel(), "dropship")))
+        finally:
+            os.environ.pop("REPO", None)
+            if alt_repo is not None:
+                os.environ["REPO"] = alt_repo
+    jetzt = m.jetzt_utc()
+    c.wahr("U0 jetzt_utc(): naive UTC-Zeit, höchstens 5 s neben der Systemuhr", jetzt.tzinfo is None and abs((jetzt - datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)).total_seconds()) < 5)
     c.gleich("U1 SCHARF nicht gesetzt = Trockenlauf", m.scharf_aus_umgebung({}), False)
     c.gleich("U1 SCHARF=1 schreibt", m.scharf_aus_umgebung({"SCHARF": "1"}), True)
     for w in ("0", "", "true", "ja", "2", "yes", "1 "):
@@ -1126,6 +1206,61 @@ def gruppe_umgebung(m, c):
     c.gleich("U2 Schlusszeile scharf (festes Format)", f, "GOOGLE-URTEILE: 4 Urteile ohne Ziel · 3 getaggt · 1 schon getaggt · 0 noch im Kanal · 2 unzugeordnet · Stand 2026-12-07T13:47Z")
     muster = re.compile(r"GOOGLE-URTEILE: [0-9]+ Urteile ohne Ziel · [0-9]+ (?:getaggt|würde taggen) · [0-9]+ schon getaggt · [0-9]+ noch im Kanal · [0-9]+ unzugeordnet · Stand [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z")
     c.wahr("U2 beide Fassungen passen auf das Muster, das der Aufseher abgreift", muster.fullmatch(m.schlusszeile(1, 1, 0, 0, 0, "2026-12-07T13:47Z", True)) and muster.fullmatch(m.schlusszeile(0, 0, 0, 0, 0, "2026-12-07T13:47Z", False)))
+
+
+_HTTP = {}
+
+
+def http_server():
+    """EIN lokaler HTTP-Server (127.0.0.1) für den ganzen Selbsttest — pro Mutant einen zu starten kostete 0,5 s (Abfragetakt von serve_forever)."""
+    if "srv" not in _HTTP:
+        import http.server
+        import threading
+        gesehen, antworten = [], []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                laenge = int(self.headers.get("Content-Length") or 0)
+                gesehen.append((self.path, self.headers.get("X-Shopify-Access-Token"), self.headers.get("Content-Type"), self.rfile.read(laenge)))
+                status, text = antworten.pop(0)
+                roh = text.encode("utf-8")
+                self.send_response(status)
+                self.send_header("Content-Length", str(len(roh)))
+                self.end_headers()
+                self.wfile.write(roh)
+
+            def log_message(self, *a):
+                return None
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=lambda: srv.serve_forever(poll_interval=0.01), daemon=True).start()
+        _HTTP.update(srv=srv, gesehen=gesehen, antworten=antworten)
+    return _HTTP["srv"], _HTTP["gesehen"], _HTTP["antworten"]
+
+
+def http_stop():
+    if "srv" in _HTTP:
+        _HTTP["srv"].shutdown()
+        _HTTP["srv"].server_close()
+        _HTTP.clear()
+
+
+def gruppe_http(m, c):
+    """_post() Ende zu Ende gegen den lokalen HTTP-Server (kein Shopify, kein Internet): Kopfzeile mit dem Token, Nutzlast, HTTP-Fehlerstatus als Zahl, Netzfehler als OSError."""
+    srv, gesehen, antworten = http_server()
+    del gesehen[:]
+    with patcht(m, API_URL=f"http://127.0.0.1:{srv.server_address[1]}/admin/api/2026-01/graphql.json", _ssl_kontext=lambda: None):   # das CA-Bundle zu laden kostet ~25 ms je Aufruf
+        antworten.extend([(200, '{"data": {"x": 1}}'), (401, "Unauthorized ä"), (503, "Wartung")])
+        c.gleich("W1 _post: Status 200 und Text zurück", m._post(b'{"query": "q"}', "probe-token-0123456789abcdef"), (200, '{"data": {"x": 1}}'))
+        c.gleich("W1 _post: Pfad, Token-Kopfzeile, Inhaltstyp und Nutzlast kommen an", gesehen[0] if gesehen else None,
+                 ("/admin/api/2026-01/graphql.json", "probe-token-0123456789abcdef", "application/json", b'{"query": "q"}'))
+        c.gleich("W2 _post: HTTP 401 kommt als Zahl samt Text zurück (keine Ausnahme, UTF-8 heil)", m._post(b"{}", "probe-token-0123456789abcdef"), (401, "Unauthorized ä"))
+        c.gleich("W2 _post: HTTP 503 kommt als Zahl zurück", m._post(b"{}", "probe-token-0123456789abcdef")[0], 503)
+    with patcht(m, API_URL="http://127.0.0.1:1/x"):
+        c.wirft("W3 _post: Verbindung abgelehnt → OSError (gql() wiederholt und nennt den Grund)", lambda: m._post(b"{}", "probe-token-0123456789abcdef"), OSError)
+    if m is sys.modules[__name__]:   # nur das echte Modul (kein Mutant zielt darauf; das Laden des CA-Bundles ist teuer)
+        c.wahr("W4 _ssl_kontext() mit CA-Bundle der Umgebung (oder ohne, wenn es fehlt)", isinstance(m._ssl_kontext(), ssl.SSLContext))
+        with patcht(m, CA_BUNDLE="/gibt/es/nicht.crt"):
+            c.wahr("W4 _ssl_kontext() ohne CA-Datei fällt auf den Standardkontext zurück", isinstance(m._ssl_kontext(), ssl.SSLContext))
 
 
 def gruppe_transport(m, c):
@@ -1187,6 +1322,13 @@ def gruppe_transport(m, c):
     c.wahr("T12 Antwort ohne data: ShopFehler", fehler and "ohne data" in fehler)
     d, fehler, n, schlaf, nach = lauf([(429, "slow down"), (200, ok)])
     c.gleich("T13 HTTP 429 zählt als Drosselung (wartet, wiederholt)", (d and d["data"], schlaf), ({"x": 1}, [10.0]))
+    ohne_kosten = json.dumps({"errors": [{"message": "Throttled", "extensions": {"code": "THROTTLED"}}]})
+    d, fehler, n, schlaf, nach = lauf([(200, ohne_kosten), (200, ok)])
+    c.gleich("T14 THROTTLED ohne Kostenangabe: 10 s Vorgabe, dann ok", (d and d["data"], schlaf), ({"x": 1}, [10.0]))
+    d, fehler, n, schlaf, nach = lauf([(200, "[1, 2]")])
+    c.wahr("T15 Antwort ist kein JSON-Objekt: ShopFehler «kein Objekt», keine Wiederholung", fehler and "kein Objekt" in fehler and n == 1)
+    d, fehler, n, schlaf, nach = lauf([(200, json.dumps({"errors": [], "data": {"x": 1}}))])
+    c.gleich("T16 leere errors-Liste ist kein Fehler", (d and d["data"], fehler), ({"x": 1}, None))
     # Token
     with tempfile.TemporaryDirectory() as td:
         alt_env = {k: os.environ.pop(k) for k in ("SHOPIFY_ADMIN_TOKEN",) if k in os.environ}
@@ -1199,18 +1341,18 @@ def gruppe_transport(m, c):
                 c.wirft("K2 Token-Datei leer", lambda: m.lies_token(), m.Verweigerung, ("Token",))
             kaputt = os.path.join(td, "kaputt.txt")
             with open(kaputt, "w") as f:
-                f.write("shpat_mit leerzeichen\ndrin")
+                f.write("probe token mit leerzeichen\ndrin")
             with patcht(m, TOKEN_DATEI=kaputt):
                 grund = c.wirft("K3 Token mit unerlaubten Zeichen", lambda: m.lies_token(), m.Verweigerung, ("Format",))
                 c.wahr("K3 der Wert steht nicht im Grund", not grund or "leerzeichen" not in grund)
             gut = os.path.join(td, "gut.txt")
             with open(gut, "w") as f:
-                f.write("shp" "at_0123456789abcdef0123456789abcdef\n")
+                f.write("probe-token-0123456789abcdef0123456789abcdef\n")
             with patcht(m, TOKEN_DATEI=gut):
-                c.gleich("K4 gutes Token aus der Datei", m.lies_token(), "shp" "at_0123456789abcdef0123456789abcdef")
-            os.environ["SHOPIFY_ADMIN_TOKEN"] = "shpat_umgebung_0123456789abcdef"
+                c.gleich("K4 gutes Token aus der Datei", m.lies_token(), "probe-token-0123456789abcdef0123456789abcdef")
+            os.environ["SHOPIFY_ADMIN_TOKEN"] = "probe-token-umgebung-0123456789abcdef"
             with patcht(m, TOKEN_DATEI=os.path.join(td, "fehlt.txt")):
-                c.gleich("K5 Umgebungsvariable gewinnt", m.lies_token(), "shpat_umgebung_0123456789abcdef")
+                c.gleich("K5 Umgebungsvariable gewinnt", m.lies_token(), "probe-token-umgebung-0123456789abcdef")
         finally:
             os.environ.pop("SHOPIFY_ADMIN_TOKEN", None)
             os.environ.update(alt_env)
@@ -1260,6 +1402,11 @@ def gruppe_shop(m, c):
             c.wirft(f"S6 unerwartete Produkt-Antwort ({name}) → ShopFehler (nie still «fehlt»)", lambda: m.Shop().lies_handle("x"), m.ShopFehler, ("unerwartete",))
     with patcht(m, gql=lambda q, v=None: {"data": {}}):
         c.wirft("S6 Antwort ohne productByHandle → ShopFehler (nicht «fehlt»)", lambda: m.Shop().lies_handle("x"), m.ShopFehler, ("productByHandle",))
+        c.wirft("S6 Antwort ohne product (lies_id) → ShopFehler (nicht «fehlt»)", lambda: m.Shop().lies_id("gid://shopify/Product/1"), m.ShopFehler, ("product",))
+        c.wirft("S6 tagsAdd ohne Antwort-Objekt → ShopFehler", lambda: m.Shop().tag_hinzu("gid://shopify/Product/1", "google-gesperrt-adult"), m.ShopFehler, ("tagsAdd",))
+        c.wirft("S6 tagsRemove ohne Antwort-Objekt → ShopFehler", lambda: m.Shop().tag_weg("gid://shopify/Product/1", "google-gesperrt-adult"), m.ShopFehler, ("tagsRemove",))
+    with patcht(m, lies_token=lambda: "probe-token-0123456789abcdef"):
+        c.wahr("S7 neuer_shop() gibt mit Token die Hülle zurück", isinstance(m.neuer_shop(), m.Shop))
 
 
 def durchsetzer_modul():
@@ -1427,6 +1574,15 @@ def gruppe_aufrufe(m, c):
                 os.environ["SHOPIFY_ADMIN_TOKEN"] = alt_env
         zeilen = puffer.getvalue().rstrip("\n").splitlines()
         c.gleich("N13 kein Token: Exit 3, genau eine Zeile (der Grund), kein Shopify-Zugriff", (rc, len(zeilen), zeilen[-1].startswith("⛔ GOOGLE-URTEILE VERWEIGERT: kein Shop-Token")), (3, 1, True))
+        # Tabellenklasse mit benannten Zielen: Info-Zeile, nichts genommen, Exit 0
+        benannt = stand_mit(lambda x: x["ziel_leer"].pop("Restricted adult content"))
+        pfad4 = os.path.join(td, "benannt.json")
+        with open(pfad4, "w", encoding="utf-8") as f:
+            json.dump(benannt, f)
+        shop = AttrappeShop(m, vier_produkte())
+        rc, z = lauf([], False, shop, stand_datei=pfad4)
+        c.gleich("N14 Meldungen mit benannten Zielen: Exit 0, nur das «Adult-oriented»-Urteil, Info-Zeile statt Urteil", (rc, shop.lese, any(x.lstrip().startswith("Info: «Restricted adult content» 3 Meldung(en)") for x in z)),
+                 (0, [ECHTE_HANDLES[3]], True))
         # Shopify beim Lesen nicht erreichbar → Exit 3 vor jedem Schreiben
         class Taub(AttrappeShop):
             def lies_handle(self, handle):
@@ -1445,11 +1601,41 @@ def gruppe_aufrufe(m, c):
                  (0, "1 unzugeordnet", True, False))
 
 
+def gruppe_verdrahtung(m, c):
+    """Die Verdrahtung steht noch (nur das echte Modul): Aufseher-Block (Takt, Aufruf, touch VOR dem Lauf, Schlusszeile ins Tick-Protokoll), Syntax der Datei, Registrierung der Tagesprüfung."""
+    import subprocess
+    repo = m.repo_wurzel()
+    pfad = os.path.join(repo, "automation", "fixer_keepalive.sh")
+    quelle = open(pfad, encoding="utf-8").read()
+    zeilen = quelle.split("\n")
+    anf = [i for i, z in enumerate(zeilen) if z.startswith("  GUL=/tmp/google_urteil_tags.log")]
+    c.gleich("V1 der Block steht genau einmal im Aufseher", len(anf), 1)
+    if len(anf) == 1:
+        ende = next(i for i in range(anf[0], len(zeilen)) if zeilen[i] == "  fi")
+        block = "\n".join(zeilen[anf[0]:ende + 1])
+        aufruf = '( cd "$REPO" && SCHARF=1 timeout 300 python3 automation/google_urteil_tags.py >> "$GUL" 2>&1 )'
+        c.wahr("V2 der Aufruf: SCHARF=1, timeout 300, Log mit >> (nie >)", aufruf in block)
+        c.wahr("V2 Takt: nur wenn das Log älter als 21600 s ist", '-gt 21600' in block)
+        c.wahr("V2 touch VOR dem Lauf (kein Doppelstart)", 'touch "$GUL"' in block and block.index('touch "$GUL"') < block.index(aufruf))
+        c.wahr("V2 die Schlusszeile kommt in den Tick-Bericht, Exit ≠ 0 / fehlende Schlusszeile / unzugeordnet als ⚠️-Zeile",
+               'echo "$GUZ"' in block and "Lauf endete mit Exit" in block and " · 0 unzugeordnet · " in block)
+        c.wahr("V2 ein fehlendes Skript meldet fehlt() einmal, statt den Aufseher abzubrechen", 'if ! fehlt "$REPO/automation/google_urteil_tags.py"; then' in block)
+        a_gbr = quelle.index("GBR=/tmp/google_bild_ruecklese.log")
+        a_block = quelle.index("  GUL=/tmp/google_urteil_tags.log")
+        a_jury = quelle.index("# ── Jury-Kontingent")
+        c.wahr("V3 der Block steht direkt NACH dem GOOGLE-BILDTAUSCH-Block und vor dem Jury-Kontingent", a_gbr < a_block < a_jury)
+    rc = subprocess.run(["bash", "-n", pfad], capture_output=True, text=True, timeout=60)
+    c.gleich("V4 bash -n automation/fixer_keepalive.sh", (rc.returncode, rc.stderr.strip()[:200]), (0, ""))
+    reg = open(os.path.join(repo, "tools", "taegliche_pruefungen.py"), encoding="utf-8").read()
+    c.wahr("V5 die Tagesprüfung GOOGLE-URTEILE-TEST ist in tools/taegliche_pruefungen.py registriert (genau einmal)",
+           reg.count('("GOOGLE-URTEILE-TEST", ["python3", "automation/google_urteil_tags.py", "--selbsttest"], "exit", "--selbsttest")') == 1)
+
+
 def faelle(m):
     """Alle Kanarienvögel gegen EIN Modul (das echte oder einen Mutanten). → (Zahl der Prüfungen, Befunde)."""
     c = Pruefer()
-    for gruppe in (gruppe_auswahl, gruppe_ausschluss, gruppe_unzugeordnet, gruppe_tore, gruppe_ablauf, gruppe_zurueck, gruppe_ledger, gruppe_umgebung,
-                   gruppe_transport, gruppe_shop, gruppe_durchsetzer, gruppe_kreuz):
+    for gruppe in (gruppe_auswahl, gruppe_ausschluss, gruppe_unzugeordnet, gruppe_tore, gruppe_ablauf, gruppe_zurueck, gruppe_zurueck_fehler, gruppe_ledger, gruppe_umgebung,
+                   gruppe_http, gruppe_transport, gruppe_shop, gruppe_durchsetzer, gruppe_kreuz):
         try:
             gruppe(m, c)
         except Exception as e:  # noqa: BLE001 — eine abgestürzte Gruppe ist ein Befund (bei Mutanten: erkannt), kein Abbruch
@@ -1458,12 +1644,13 @@ def faelle(m):
 
 
 def echt_faelle(m):
-    """Zusätzlich NUR für das echte Modul: main() Ende zu Ende."""
+    """Zusätzlich NUR für das echte Modul: main() Ende zu Ende und die Verdrahtung."""
     c = Pruefer()
-    try:
-        gruppe_aufrufe(m, c)
-    except Exception as e:  # noqa: BLE001
-        c.fehler.append(f"gruppe_aufrufe abgestürzt: {type(e).__name__}: {e}")
+    for gruppe in (gruppe_aufrufe, gruppe_verdrahtung):
+        try:
+            gruppe(m, c)
+        except Exception as e:  # noqa: BLE001
+            c.fehler.append(f"{gruppe.__name__} abgestürzt: {type(e).__name__}: {e}")
     return c.n, c.fehler
 
 
@@ -1502,6 +1689,8 @@ MUTANTEN = [
     ("Handle-Format: Länge unbegrenzt", "and 0 < len(h) <= 255", "and 0 < len(h)"),
     ("Handle-Format: Zeichenprüfung entfernt", "\n            and HANDLE_ERLAUBT.fullmatch(h) is not None)", ")"),
     ("Handle-Format: Typprüfung entfernt", "return (isinstance(h, str)\n            and 0 < len(h)", "return (0 < len(h)"),
+    ("Deckel je Lauf ausgebaut", "if len(urteile) > MAX_URTEILE:", "if False:"),
+    ("Deckel 300 statt 30", 'else 30\n', 'else 300\n'),
     ("Handles werden nicht entdoppelt", "for h in dict.fromkeys(liste):", "for h in liste:"),
     ("widersprüchlicher Stand wird hingenommen", "if t not in klassen and (t in ziel or t in handles):", "if False:"),
     ("Trockenlauf ist nicht mehr die Vorgabe", "def ablauf(urteile, shop, ledger=None, scharf=False,", "def ablauf(urteile, shop, ledger=None, scharf=True,"),
@@ -1521,6 +1710,7 @@ MUTANTEN = [
     ("Rückweg: zurueck nimmt das Tag nicht aus dem Besitz", "eigen.pop(schluessel, None)", "pass"),
     ("Rückweg schreibt im Trockenlauf", "if hat and scharf:", "if hat:"),
     ("Rückweg ohne Rücklesen", 'if nach is None or tag.lower() in {t.lower() for t in nach["tags"]}:', "if False:"),
+    ("Token-Kopfzeile falsch benannt", '"X-Shopify-Access-Token": token', '"X-Shopify-Token": token'),
     ("Verweigerung endet mit Exit 0", "EXIT_VERWEIGERT = 3", "EXIT_VERWEIGERT = 0"),
     ("Rücklesefehler endet mit Exit 0", "EXIT_RUECKLESEN = 2", "EXIT_RUECKLESEN = 0"),
     ("Schlusszeile im Trockenlauf sagt «getaggt»", 'wort = "getaggt" if scharf else "würde taggen"', 'wort = "getaggt"'),
@@ -1555,13 +1745,16 @@ def selbsttest():
     faulthandler.dump_traceback_later(60, exit=True)   # Wache gegen eine hängende Probe (die Tagesprüfung hat 300 s)
     t0 = time.time()
     echt = sys.modules[__name__]
-    n1, f1 = faelle(echt)
-    n2, f2 = echt_faelle(echt)
-    # Kontrolle: der Programmkopf allein (ungeändert) besteht dieselben Kanarienvögel — sonst zählt kein «erkannt»
-    n3, f3 = faelle(lade_kopf(kopf_quelle(), "kontrolle"))
-    erkannt, fm = mutationsprobe()
+    try:
+        n1, f1 = faelle(echt)
+        n2, f2 = echt_faelle(echt)
+        # Kontrolle: der Programmkopf allein (ungeändert) besteht dieselben Kanarienvögel — sonst zählt kein «erkannt»
+        _n3, f3 = faelle(lade_kopf(kopf_quelle(), "kontrolle"))
+        erkannt, fm = mutationsprobe()
+    finally:
+        http_stop()
+        faulthandler.cancel_dump_traceback_later()
     fehler = f1 + f2 + [f"Kontrolle (ungeänderter Kopf): {x}" for x in f3] + fm
-    faulthandler.cancel_dump_traceback_later()
     if fehler:
         print("SELBSTTEST FEHLER:\n  " + "\n  ".join(fehler))
         return 1

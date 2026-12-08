@@ -1956,6 +1956,33 @@ fi
       ( cd "$REPO" && timeout 120 python3 automation/google_bildtausch_bilanz.py 2>&1 | tail -1 | cut -c1-400 )
     fi
   fi
+  # GOOGLE-URTEILE (08.12.2026): Googles eigene Urteile «kein Ziel mehr» (Klassen Restricted adult content / Adult-oriented content / Illegal drugs mit leerer Zielliste «[]»
+  # im jüngsten google_feedback_wache-Stand) werden als Sperr-Tag gesetzt (google-gesperrt-adult / -cbd). AUS DEM KANAL nimmt sie google_sperrtags_durchsetzen.py (EIN Ort
+  # für das Entpublizieren, Reiniger-Takt 4 h) — dieses Werkzeug taggt nur. Alle 6 h; fail-closed (Exit 3, nichts geschrieben: Stand fehlt/unvollständig/älter 36 h, Liste
+  # abgeschnitten, Handle ungültig, Ledger kaputt, kein Token). Ledger dropship/_google_urteil_tags.tsv, Rückweg SCHARF=1 python3 automation/google_urteil_tags.py --zurueck,
+  # Doku dropship/GOOGLE-URTEILE-0812.md. Die Schlusszeile «GOOGLE-URTEILE: …» gehört in den Tick-Bericht; Exit ≠ 0, fehlende Schlusszeile und unzugeordnete Klassen kommen
+  # als ⚠️-Zeile dazu (nie still). Ein fehlendes Skript meldet fehlt() einmal, ein fehlendes Token verweigert das Skript selbst — der Aufseher läuft in beiden Fällen weiter.
+  GUL=/tmp/google_urteil_tags.log
+  if ! fehlt "$REPO/automation/google_urteil_tags.py"; then
+    GUALTER=$(( $(date +%s) - $(stat -c %Y "$GUL" 2>/dev/null || echo 0) ))
+    if [ "$GUALTER" -gt 21600 ]; then
+      touch "$GUL"   # VOR dem Lauf: kein Doppelstart, auch wenn der Lauf lange dauert oder der Container neu startet
+      GUN=$(wc -l < "$GUL" 2>/dev/null || echo 0)
+      ( cd "$REPO" && SCHARF=1 timeout 300 python3 automation/google_urteil_tags.py >> "$GUL" 2>&1 )
+      GURC=$?
+      GUA=$(tail -n +$((GUN + 1)) "$GUL" 2>/dev/null)
+      GUZ=$(printf '%s\n' "$GUA" | grep -a '^GOOGLE-URTEILE: ' | tail -n 1)
+      [ -n "$GUZ" ] && echo "$GUZ"
+      if [ "$GURC" -ne 0 ] || [ -z "$GUZ" ]; then
+        GUG=$(printf '%s\n' "$GUA" | grep -a -v '^GOOGLE-URTEILE: ' | grep -a -v '^[[:space:]]*$' | tail -n 1 | cut -c1-240)
+        [ "$GURC" -eq 124 ] && GUG="Zeitüberschreitung nach 300 s"
+        GUW="Lauf endete mit Exit $GURC"; [ -z "$GUZ" ] && GUW="$GUW ohne Schlusszeile"
+        echo "⚠️ GOOGLE-URTEILE: $GUW${GUG:+ — $GUG} (Log $GUL)"
+      elif ! printf '%s' "$GUZ" | grep -q ' · 0 unzugeordnet · '; then
+        echo "⚠️ GOOGLE-URTEILE: Klassen im Stand, die weder die Tabelle noch «bekannt harmlos» kennen — nichts getaggt, Entscheid nötig (Namen im Log $GUL)"
+      fi
+    fi
+  fi
   # ── Jury-Kontingent (05.10.2026, neu, z. B. direkt nach der REEL-KADENZ-Zeile): sagt in jedem Tick, ob alle Bild-Jurys leer sind
   #    (Gemini 402, OpenAI leer, Groq-Bildmodell qwen/qwen3.8-27b auf jedem Schlüssel gemerkt) und ob der Rückfall auf frühere ok-Urteile trägt.
   #    Kein Aufruf eines Modells, nur Marken + Jury-Cache; Prüferbefund Plan 23: «kein Urteil» blockierte IG/FB-Reels 16 Ticks lang unsichtbar.
