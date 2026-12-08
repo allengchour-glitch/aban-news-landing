@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T02:49Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T03:46Z
 
-Aktive gescannt: 118 · ohne Kategorie: 118 · heute gesetzt: 85 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 217 · ohne Kategorie: 217 · heute gesetzt: 184 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- holzuhr-mit-zeiger-und-zahlenanzeige-535872 · Uhren → Apparel & Accessories > Jewelry > Watches
-- lippenstift-set-color-matte-6-stuck-070400 · Make-up → Health & Beauty > Personal Care > Cosmetics > Makeup
-- leinen-baumwoll-hemd-langarm-bedruckt-611100 · Herrenmode → Apparel & Accessories > Clothing
-- quarzuhr-mit-edelstahlband-und-datumsanzeige-210496 · Uhren → Apparel & Accessories > Jewelry > Watches
-- herren-shirt-mit-kurzem-arm-620600 · Herrenmode → Apparel & Accessories > Clothing
+- kleines-damen-portemonnaie-mit-munzfach-275904 · Taschen → Luggage & Bags
+- acryl-kosmetikbox-mit-deckel-und-drehbarem-sti-618500 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- fitness-ring-fur-ganzkorpertraining-cff014 · Sport & Outdoor → Sporting Goods
+- damen-messengerbag-aus-leder-mit-innentasche-0feddf · Taschen → Luggage & Bags
+- wandhalterung-fur-toilettenpapier-ohne-bohren-639100 · Aufbewahrung & Organizer → Hardware > Tools
 

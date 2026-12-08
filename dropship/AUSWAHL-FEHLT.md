@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 02:22 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 03:44 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 182 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 95, teilweise: 23, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 61 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 181 · **119 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 94, teilweise: 23, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 61 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -78,7 +78,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Verstellbares Katzenhalsband mit Halstuch (`verstellbares-katzenhalsband-mit-halstuch-616800`) | 9 | 6 | 6.86–7.63 | 29.90 | Wine Red-S Size Scarf 29 To37cm, Wine Red-M Size Scarf 36 To42cm, Wine Red-L Size Scarf 42 To52cm, Barbie Pink-S Size Scarf 29 To37cm |
 | Gestreifter Natursteinring für Damen (`gestreifter-natursteinring-fur-damen-604801`) | 9 | 6 | 2.93–2.93 | 22.90 | Lapis Lazuli-6, Lapis Lazuli-7, Lapis Lazuli-8, Pearl-6 |
 | Handgenähtes Lenkradbezug Modifiziert (`handgenahtes-lenkradbezug-modifiziert-620500`) | 8 | 8 | 4.19–4.19 | 19.90 | Black Coffee-38cm, Black Orange-38cm, Black-38cm, Beige-38cm |
-| Duftkerze im Aluminiumgehäuse (`duftkerze-im-aluminiumgehause-601100`) | 8 | 8 | 2.06–2.06 | 15.90 | Baltic Amber, Black Wolfberry Tarocco, Morocco Mint Tea, Organge Flower |
 | DIY Powerbank Kit für 16x 18650 Akkus (`diy-powerbank-kit-fur-16x-18650-akkus-685824`) | 8 | 8 | 2.78–6.59 | 15.90 | White-A, White-B, White-C, White-D |
 | Traditioneller unbeschichteter Eisenwok (`traditioneller-unbeschichteter-eisenwok-611900`) | 8 | 8 | 8.29–11.11 | 71.90 | 30cm Vertical Cover Style, 30cm Wok With Lid Spatula, 30cm Transparent, 30cm Transparent Set |
 | Filterset für DJI Mavic (`dji-mavic-filterset-54f2b9`) | 8 | 0 | 2.7–5.17 | 15.90 | Slim ND4, Slim CPL, Slim ND2, Slim STAR6 |
