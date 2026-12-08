@@ -19,13 +19,18 @@
  *   V4 keine Sehdauer verfügbar · V5 DRY schreibt nichts ·
  *   V6 das Hauptfeld averageTimeWatched fehlt bei ALLEN Posts → Ersatz totalTimeWatched/viewCount für alle (in V1, wo das Hauptfeld da ist, zählt er nie) ·
  *   V7 Pinterest-Median 19,5 → Rauschkanal · V8 Pinterest-Median genau 20 → zählt (Signalgrenze «mindestens 20» zwischen 19,5 und 20 festgenagelt) ·
- *   V9 ein Signal-Kanal ohne Beiträge (YouTube leer) ist kein Rauschkanal.
+ *   V9 ein Signal-Kanal ohne Beiträge (YouTube leer) ist kein Rauschkanal ·
+ *   V10 SCHWANZLASTIGER Pinterest-Kanal (85 Pins mit 0–3 Impressionen + 5 Pins mit 1000: Median 2, Mittelwert ≈ 57) bleibt Rauschkanal — die Grenze gilt dem MEDIAN, nicht dem Mittelwert
+ *       (echte Pinterest-Daten sind so geformt: 471 Pins in 90 Tagen, Median-Score 2, Mittelwert 11,5, Spitze 659; wenige virale Pins höben den Mittelwert über 20) ·
+ *   V11 LINKSLASTIGER Pinterest-Kanal (44 Pins mit 0 + 46 Pins mit 25: Median 25, Mittelwert ≈ 12,8, Minimum 0) zählt — dieselbe Grenze von der anderen Seite.
  * In V1 stehen die Köder der Nachbesserung 08.12.2026: gültige Extremwerte gegen die Kappe ±ln 8 (40 s und 0,02 s), die Rückfallstufen 2–4 der Messlatte
  * (einzelnes Foto, einzelner neuer Typ, einzelner 85 Tage alter Post), ein Post ohne Typ-Angabe, Hooks mit «du» nur in einem Wort («Duft», «Kudu»),
  * «du» vor einer Zahl, eine Länge von 12 s, ein Instagram-Foto mit Sehdauer und der Mischfall (ein Post mit nur totalTimeWatched, wo das Hauptfeld sonst da ist).
+ * Dazu die Köder der zweiten Nachbesserung (Zweitprüfer, 08.12.2026): ein Hook mit genau 2 Inhalten (bleibt «vorläufig», nicht in «hooks»), ein «?» mitten im Hook (keine Frage),
+ * ein Pin von 23,5 h (zu jung: zählt nirgends, wird als «zu_jung» gezählt) und Pin 0 mit 24,5 h (zählt mit).
  * Grenzfälle immer von BEIDEN Seiten: 99 und 100 Aufrufe (TikTok), 29 und 30 (Instagram, Facebook, YouTube), 4 und 5 gleiche Posts im Fenster, 180 und 181 s (YouTube-Short),
- * 3600 und 3601 s Sehdauer, Pinterest-Median 19,5 und 20. Nicht gepinnt (gleichwertig oder reine Anzeige): Zeitgleichheit auf die Millisekunde bei ±21 Tagen,
- * Randwächter der Anzeige-Statistik bei Kanälen mit weniger als 3 Posts, Ränge als lineare Umrechnung (ändern den Spearman-Wert nicht).
+ * 3600 und 3601 s Sehdauer, Pinterest-Median 19,5 und 20, 2 und 3 Inhalte je Hook, 23,5 und 24,5 h Alter. Nicht gepinnt (gleichwertig oder reine Anzeige): Zeitgleichheit auf die Millisekunde
+ * bei ±21 Tagen, Randwächter der Anzeige-Statistik bei Kanälen mit weniger als 3 Posts, Ränge als lineare Umrechnung (ändern den Spearman-Wert nicht).
  *
  *   node automation/social_lernen_halt_test.mjs                       → Test (Exit 1 bei Fehler)
  *   node automation/social_lernen_halt_test.mjs --skript <Pfad>       → Test gegen eine Kopie des Skripts an anderem Pfad
@@ -57,6 +62,7 @@ const spearmanSpez = (x, y) => { const a = raengeSpez(x), b = raengeSpez(y), ma 
   for (let i = 0; i < a.length; i++) { z += (a[i] - ma) * (b[i] - mb); na += (a[i] - ma) ** 2; nb += (b[i] - mb) ** 2; } return na > 0 && nb > 0 ? z / Math.sqrt(na * nb) : null; };
 const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const KAPPE = Math.log(8), K = 3, BODEN = 0.25, RAUSCH = 5, FENSTER = 21 * TAG, GRENZE = 20;
+const mittel = a => a.reduce((s, x) => s + x, 0) / a.length;
 const csv = z => '"' + String(z).replace(/"/g, '""') + '"';
 
 // ------------------------------------------------------------------------------------------------ Attrappe für Metricool und Meta
@@ -74,8 +80,13 @@ globalThis.fetch = async (url) => {
 // ------------------------------------------------------------------------------------------------ Fixture
 const OHNE = undefined;                                                          // JSON.stringify lässt das Feld weg
 const HOCH = 'Extrem lange geschaut', TIEF = 'Extrem kurz geschaut', STUFE2 = 'Einzelnes Foto', STUFE3 = 'Einzelner Typ', STUFE4 = 'Einzelner Alt-Typ', OHNETYP = 'Ohne Typ-Angabe',
-  DUFT = 'Duft-Set für jedes Zimmer', KUDU = 'Kudu-Look für jede Reise', DU_ZAHL = '3 Teile für dich', ZWOELF = 'Zwölf Sekunden lang', FUENF = 'Fünfer-Art', VIER = 'Vierer-Art';
-/** pinterest: 'rausch' | 'stark' | Zahl (alle Pins mit so vielen Impressionen = genau dieser Median-Score) | Liste (reihum). ohneHauptfeld: Metricool liefert averageTimeWatched bei keinem Post. */
+  DUFT = 'Duft-Set für jedes Zimmer', KUDU = 'Kudu-Look für jede Reise', DU_ZAHL = '3 Teile für dich', ZWOELF = 'Zwölf Sekunden lang', FUENF = 'Fünfer-Art', VIER = 'Vierer-Art',
+  ZWEI = 'Zweier-Art', FRAGE_MITTE = 'Wieso? Darum';
+/** pinterest: 'rausch' | 'stark' | 'schwanz' | 'links' | Zahl (alle Pins mit so vielen Impressionen = genau dieser Median-Score) | Liste (reihum).
+ *  schwanz = 85 Pins mit 0–3 Impressionen + 5 Pins mit 1000 (Median 2, Mittelwert ≈ 57): schwanzlastig, der Mittelwert läge weit über der Grenze 20, der Median weit darunter.
+ *  links = 44 Pins mit 0 + 46 Pins mit 25 (Median 25, Mittelwert ≈ 12,8, Minimum 0): linkslastig, der Median erreicht die Grenze, Mittelwert und Minimum nicht.
+ *  Jede Pinterest-Fixture trägt ausserdem einen Pin von 23,5 h (zu jung: zählt nirgends, 5000 Impressionen, #jungtag) und macht Pin 0 zu einem Pin von 24,5 h (zählt: knapp über 24 h).
+ *  ohneHauptfeld: Metricool liefert averageTimeWatched bei keinem Post. */
 function fixtureBauen(pinterest, { ohneHauptfeld = false } = {}) {
   const rnd = mulberry32(20261208);
   const jit = (mitte, spanne) => mitte + (rnd() * 2 - 1) * spanne;
@@ -132,6 +143,9 @@ function fixtureBauen(pinterest, { ohneHauptfeld = false } = {}) {
   tiktok({ tage: 19.5, views: 230, sek: 5000, felder: { totalTimeWatched: OHNE } });                                           // 5000 s: absurd (fängt eine zu hohe Obergrenze, z. B. 7200)
   for (let i = 0; i < 5; i++) tiktok({ tage: 30 + i * 0.2, views: 230, sek: 8.0, typ: 'ART5', hook: FUENF });                 // GENAU 5 Posts gleicher Art im Fenster: Stufe 1 gilt (Median 8 s)
   for (let i = 0; i < 4; i++) tiktok({ tage: 38 + i * 0.2, views: 230, sek: 8.0, typ: 'ART4', hook: VIER });                  // nur 4: Stufe 1 gilt NICHT, die Messlatte kommt aus dem Fenster aller Arten
+  // ---- zweite Nachbesserung 08.12.2026 (Zweitprüfer Mangel 6): Mindestzahl «belastbar» und «?» im Hook (feste Werte, kein jit(): die Zufallsfolge der übrigen Fixture bleibt gleich) ----
+  for (let i = 0; i < 2; i++) tiktok({ tage: 26.55 + i * 0.3, views: 230, sek: 5.5, dauer: 10, hook: ZWEI });                  // GENAU 2 Inhalte mit demselben Hook: bleibt «vorläufig» (n < 3), nicht in «hooks»
+  tiktok({ tage: 27.45, views: 230, sek: 4.2, hook: FRAGE_MITTE });                                                            // «?» mitten im Hook, nicht am Ende: keine Frage, sondern eine Aussage
   if (ohneHauptfeld) tikJson.push({ videoId: '7100000000000999999', type: 'VIDEO', createTime: zeitVor(100, 10, 7).toISOString(), videoDescription: 'Fixture alt', duration: 11, viewCount: 230, likeCount: 0, commentCount: 0,
     shareCount: 0, reach: 220, averageTimeWatched: 2.0, totalTimeWatched: 460, fullVideoWatchedRate: 0.02 });                   // 100 Tage alt = ausserhalb des Fensters: sein Hauptfeld darf den Ersatz nicht sperren
   // Instagram-Reels (Thema «fitness», damit ihr Gewicht aus dem Score — nicht aus der Sehdauer — nachrechenbar ist)
@@ -151,17 +165,24 @@ function fixtureBauen(pinterest, { ohneHauptfeld = false } = {}) {
   ytJson.push({ videoId: 'YTlang', publishedAt: zeitVor(6, 13, 30).toISOString(), title: 'Neu im Shop YT lang', description: '', watchUrl: 'https://youtu.be/fixlang', views: 500, likes: 0, comments: 0, shares: 0, averageViewDuration: 1500, durationSeconds: 3000, videoType: 'VIDEO' });
   ytJson.push({ videoId: 'YTohne', publishedAt: zeitVor(7, 13, 31).toISOString(), title: 'Neu im Shop YT ohne Dauer', description: '', watchUrl: 'https://youtu.be/fixohne', views: 200, likes: 0, comments: 0, shares: 0, averageViewDuration: 2, videoType: 'SHORT' });
   // Pinterest: 90 Pins. rausch = 50 leise Pins (0–3 Impressionen) + 40 «Köder»-Pins (25–45 Impressionen, #rauschtag, 03:30 Uhr Zürich); stark = alle Pins 80–200;
+  // schwanz = 85 Pins mit 0–3 + 5 Pins mit 1000 (i % 18 === 17); links = die ersten 44 Pins mit 0, die übrigen 46 mit 25;
   // Zahl = alle Pins genau so viele Impressionen (Median-Score = diese Zahl; ohne Treffer, Merken und Klicks ist Score = Impressionen)
   const pinJson = [];
   for (let i = 0; i < 90; i++) {
     const kder = i >= 50;
-    const impr = typeof pinterest === 'number' ? pinterest : Array.isArray(pinterest) ? pinterest[i % pinterest.length] : pinterest === 'stark' ? Math.round(jit(kder ? 160 : 100, 20)) : kder ? Math.round(jit(35, 10)) : Math.floor(rnd() * 4);
-    pinJson.push({ id: 'pin' + i, createdAt: (kder ? zuerichUm(5 + (i - 50), 3) : zeitVor(3 + (i % 38), 10, i % 50)).toISOString(), link: `https://luxestyle.ch/products/hundebett-${i}`,
+    const impr = typeof pinterest === 'number' ? pinterest : Array.isArray(pinterest) ? pinterest[i % pinterest.length]
+      : pinterest === 'schwanz' ? (i % 18 === 17 ? 1000 : i % 4) : pinterest === 'links' ? (i < 44 ? 0 : 25)
+      : pinterest === 'stark' ? Math.round(jit(kder ? 160 : 100, 20)) : kder ? Math.round(jit(35, 10)) : Math.floor(rnd() * 4);
+    const erstellt = i === 0 ? new Date(Date.now() - 24.5 * 3600e3) : kder ? zuerichUm(5 + (i - 50), 3) : zeitVor(3 + (i % 38), 10, i % 50);   // Pin 0: 24,5 h alt = knapp über der Altersgrenze 24 h, zählt
+    pinJson.push({ id: 'pin' + i, createdAt: erstellt.toISOString(), link: `https://luxestyle.ch/products/hundebett-${i}`,
       title: `Hundebett ${i}`, description: kder ? '#rauschtag Hundebett' : 'Hundebett', mediaType: 'image', impressions: impr, saves: 0, pinClicks: 0, outboundClicks: 0 });
   }
+  // der 91. Pin ist 23,5 h alt = knapp unter der Altersgrenze: «zu jung», zählt nirgends (5000 Impressionen und #jungtag würden Beobachtungen, Median und Hashtags verändern); `pins` (Erwartung) bleibt bei den 90 reifen
+  const jungerPin = { id: 'pinJung', createdAt: new Date(Date.now() - 23.5 * 3600e3).toISOString(), link: 'https://luxestyle.ch/products/hundebett-jung', title: 'Hundebett jung', description: '#jungtag Hundebett',
+    mediaType: 'image', impressions: 5000, saves: 0, pinClicks: 0, outboundClicks: 0 };
   const seedCsv = 'id,post_url,caption\n' + reels.map(r => [r.id, csv(`https://www.tiktok.com/@luxestyle.ch/video/${r.videoId}`), csv(r.caption)].join(',')).join('\n') + '\n';
   const verlauf = reels.filter(r => r.musik).map(r => [new Date(r.zeit.getTime() - 3600e3).toISOString(), r.musik, '0', r.thema || 'allgemein', r.id, 'stimme:nein', '-', 'quelle:video'].join('\t')).join('\n') + '\n';
-  return { dateien: { 'tiktok.json': tikJson, 'ig_posts.json': igFoto, 'ig_reels.json': igJson, 'fb_reels.json': fbJson, 'youtube.json': ytJson, 'pinterest.json': pinJson },
+  return { dateien: { 'tiktok.json': tikJson, 'ig_posts.json': igFoto, 'ig_reels.json': igJson, 'fb_reels.json': fbJson, 'youtube.json': ytJson, 'pinterest.json': [...pinJson, jungerPin] },
     seedCsv, verlauf, tik, ig: { views: igViews, sek: igSek, skip: igSkip, dauer: 11 }, fb: { plays: fbPlays, sek: fbSek, dauer: 10 }, yt: { views: ytViews, sek: ytSek, dauer: ytDauer }, pins: pinJson, A, B, DU, ZAHL, ALT };
 }
 
@@ -230,8 +251,9 @@ function pruefen(skript, { frueh = false } = {}) {
     const fixR = fixtureBauen('rausch'), fixS = fixtureBauen('stark');
     const fix6 = fixtureBauen('rausch', { ohneHauptfeld: true }), fix19 = fixtureBauen([GRENZE - 1, GRENZE]), fix20 = fixtureBauen(GRENZE);
     const fixY = fixtureBauen('rausch'); fixY.dateien['youtube.json'] = [];                                  // YouTube ohne einen Beitrag
+    const fixT = fixtureBauen('schwanz'), fixL = fixtureBauen('links');                                       // schwanzlastiger und linkslastiger Pinterest-Kanal (V10, V11)
     const ordner = {};
-    for (const [name, fx] of [['rausch', fixR], ['stark', fixS], ['ohneHauptfeld', fix6], ['p19', fix19], ['p20', fix20], ['ohneYt', fixY]]) {
+    for (const [name, fx] of [['rausch', fixR], ['stark', fixS], ['ohneHauptfeld', fix6], ['p19', fix19], ['p20', fix20], ['ohneYt', fixY], ['schwanz', fixT], ['links', fixL]]) {
       const d = path.join(wurzel, 'fix_' + name); fs.mkdirSync(d); for (const [f, inhalt] of Object.entries(fx.dateien)) fs.writeFileSync(path.join(d, f), JSON.stringify(inhalt)); ordner[name] = { fix: d, mock };
     }
     const E = erwartung(fixR);
@@ -246,6 +268,8 @@ function pruefen(skript, { frueh = false } = {}) {
     for (const grp of ['themen', 'hooks_detail', 'zeitfenster', 'musik', 'stimme', 'hashtags', 'quelle']) wahr(`V1: ${grp}: jeder Eintrag trägt ${EINTRAG.join('/')}`, Object.values(g[grp] || {}).every(e => EINTRAG.every(f => f in e)));
     wahr('V1: quellen_fehler enthält keinen Fehler des Halt-Teils', (g.quellen_fehler || []).every(z => /Instagram: Attrappe/.test(z)));
     gleich('V1: Beobachtungen TikTok/Pinterest/IG/FB/YT', [g.beobachtungen?.tiktok, g.beobachtungen?.pinterest, g.beobachtungen?.instagram, g.beobachtungen?.facebook, g.beobachtungen?.youtube], [fixR.tik.length, 90, 9, 6, fixR.yt.views.length + 3]);   // YouTube: die Shorts + Langvideo + Video ohne Dauer + 181 s
+    // Mindestalter 24 h (Zweitprüfer Mangel 6): der Pin von 23,5 h ist zu jung (zählt nirgends), der Pin 0 von 24,5 h zählt (oben: 90 Pinterest-Beobachtungen)
+    gleich('V1: zu junge Posts (unter 24 h): genau der eine Pin von 23,5 h', g.beobachtungen?.zu_jung, 1);
     // Halten statt Aufrufe: A hält länger (weniger Aufrufe), B kürzer (mehr Aufrufe) — die alte Schleife bevorzugte B
     const hd = g.hooks_detail || {};
     for (const [hook, e] of Object.entries(E.hooks)) {
@@ -255,6 +279,10 @@ function pruefen(skript, { frueh = false } = {}) {
     wahr('V1: A (Sehdauer 3,4 s, 214 Aufrufe) schlägt B (1,3 s, 246 Aufrufe)', hd[fixR.A]?.vorsprung > 0.1 && hd[fixR.B]?.vorsprung < -0.1);
     gleich('V1: «hooks» (liest der Reel-Motor) trägt A mit dem Vorsprung', g.hooks?.[fixR.A], hd[fixR.A]?.vorsprung);
     gleich('V1: «hooks» trägt B mit dem Vorsprung', g.hooks?.[fixR.B], hd[fixR.B]?.vorsprung);
+    // Mindestzahl «belastbar» von BEIDEN Seiten (Zweitprüfer Mangel 6): ein Hook mit genau 2 Inhalten bleibt vorläufig (nicht in «hooks»), Hooks mit genau 3 sind belastbar (in «hooks»)
+    wahr('V1: die Fixture trägt einen Hook mit genau 2 Inhalten (kein leerer Beweis)', E.hooks[ZWEI]?.n === 2 && hd[ZWEI]?.n === 2);
+    wahr('V1: der Hook mit n = 2 ist vorläufig und fehlt in «hooks» (liest der Reel-Motor)', hd[ZWEI]?.belastbar === false && !(ZWEI in (g.hooks || {})));
+    wahr('V1: Hooks mit genau n = 3 sind belastbar und stehen in «hooks»', E.hooks[fixR.DU]?.n === 3 && E.hooks[fixR.ZAHL]?.n === 3 && hd[fixR.DU]?.belastbar === true && hd[fixR.ZAHL]?.belastbar === true && fixR.DU in (g.hooks || {}) && fixR.ZAHL in (g.hooks || {}));
     // Kappe ±ln 8 auf dem Halte-Wert (Nachbesserung, Mangel 2): ein GÜLTIGER Extremwert trägt genau ±ln(8)/(n+3), nicht mehr
     nahe('V1: Kappe oben: 40 s Sehdauer (Messlatte ≈ 2,7 s) tragen genau +ln(8)/(1+3)', hd[HOCH]?.vorsprung, KAPPE / (1 + K), 0.002);
     nahe('V1: Kappe unten: 0,02 s Sehdauer tragen genau −ln(8)/(1+3)', hd[TIEF]?.vorsprung, -KAPPE / (1 + K), 0.002);
@@ -275,8 +303,8 @@ function pruefen(skript, { frueh = false } = {}) {
     const ha = g.hook_typ || {};
     for (const [k, e] of Object.entries(E.hookArt)) { wahr(`V1: Hook-Art «${k}» vorhanden`, !!ha[k]); if (ha[k]) { gleich(`V1: Hook-Art «${k}» n`, ha[k].n, e.n); nahe(`V1: Hook-Art «${k}» Gewicht`, ha[k].gewicht, Math.exp(e.vorsprung)); gleich(`V1: Hook-Art «${k}» belastbar`, ha[k].belastbar, true); } }
     gleich('V1: Hook-Arten sind genau frage/aussage/du-ansprache/zahl', Object.keys(ha).sort(), ['aussage', 'du-ansprache', 'frage', 'zahl']);
-    gleich('V1: Spezifikation der Hook-Art (Selbstprüfung des Tests): «du» in «Duft» und «Kudu» zählt nicht, «dich» vor einer Zahl ja',
-      [hookArtSpez(DUFT), hookArtSpez(KUDU), hookArtSpez(DU_ZAHL), hookArtSpez(fixR.A)], ['aussage', 'aussage', 'du-ansprache', 'frage']);
+    gleich('V1: Spezifikation der Hook-Art (Selbstprüfung des Tests): «du» in «Duft» und «Kudu» zählt nicht, «dich» vor einer Zahl ja, ein «?» mitten im Hook ist keine Frage',
+      [hookArtSpez(DUFT), hookArtSpez(KUDU), hookArtSpez(DU_ZAHL), hookArtSpez(fixR.A), hookArtSpez(FRAGE_MITTE)], ['aussage', 'aussage', 'du-ansprache', 'frage', 'aussage']);
     // Rückfälle und Grenzen
     gleich('V1: TikTok-Lernwert aus Sehdauer / aus Aufrufen', g.lernbasis?.tiktok_lernwert, { halt: E.ok.length, aufrufe: E.nNichtOk });
     const ht = g.halt?.je_kanal?.tiktok || {};
@@ -329,6 +357,7 @@ function pruefen(skript, { frueh = false } = {}) {
     wahr('V2: #rauschtag zählt und ist belastbar', s.hashtags?.['#rauschtag']?.belastbar === true && s.hashtags['#rauschtag'].n === 40);
     wahr('V2: Pin-Inhalte zählen (Thema haustier, n ≥ 3)', (s.themen?.haustier?.n || 0) >= 3);
     gleich('V2: nicht gezählte Beobachtungen', s.lernbasis?.beobachtungen_nicht_gezaehlt, 0);
+    wahr('V2: der zu junge Pin (23,5 h, #jungtag) zählt auch bei zählendem Pinterest nirgends', !('#jungtag' in (s.hashtags || {})) && s.beobachtungen?.pinterest === 90 && s.beobachtungen?.zu_jung === 1);
     nahe('V2: Pinterest ändert die TikTok-Hook-Gewichte nicht (A)', s.hooks_detail?.[fixS.A]?.vorsprung, g.hooks_detail?.[fixR.A]?.vorsprung, 0.0005);
     nahe('V2: Pinterest ändert die TikTok-Hook-Gewichte nicht (B)', s.hooks_detail?.[fixS.B]?.vorsprung, g.hooks_detail?.[fixR.B]?.vorsprung, 0.0005);
     if (frueh && fehler.length) return { fehler, n };
@@ -386,6 +415,7 @@ function pruefen(skript, { frueh = false } = {}) {
     wahr('V8: Pinterest-Zeile 03–06 ist belastbar', g8.zeitfenster?.['pinterest 03–06']?.belastbar === true);
     wahr('V8: #rauschtag zählt und ist belastbar (n 40)', g8.hashtags?.['#rauschtag']?.belastbar === true && g8.hashtags['#rauschtag'].n === 40);
     gleich('V8: nicht gezählte Beobachtungen', g8.lernbasis?.beobachtungen_nicht_gezaehlt, 0);
+    gleich('V8: «nur Hinweis»-Liste leer (ein Median-Score von genau 20 liegt nicht unter der Grenze)', g8.lernbasis?.nur_hinweis_unter_grenze, {});
     if (frueh && fehler.length) return { fehler, n };
 
     // ---- V9: ein Signal-Kanal OHNE Beiträge (YouTube leer) ist kein Rauschkanal ---------------------------------------------
@@ -395,6 +425,33 @@ function pruefen(skript, { frueh = false } = {}) {
     gleich('V9: YouTube hat keine Beobachtung', g9.beobachtungen?.youtube, 0);
     gleich('V9: nicht gezählte Beobachtungen = nur die 90 Pins', g9.lernbasis?.beobachtungen_nicht_gezaehlt, 90);
     wahr('V9: der Bericht nennt YouTube nicht als Rauschkanal', !/\*\*youtube\*\*/.test(v9.md || ''));
+    if (frueh && fehler.length) return { fehler, n };
+
+    // ---- V10: SCHWANZLASTIGER Kanal: 85 Pins mit 0–3 Impressionen + 5 Pins mit 1000 → Median 2 (weit unter 20), Mittelwert ≈ 57 (weit darüber) → bleibt Rauschkanal ----
+    // (Zweitprüfer Mangel 2: «Median-Score mindestens 20». Wer die Grenze an den Mittelwert hängt, lässt wenige virale Pins einen sonst stummen Kanal zählen; echte Pinterest-Daten
+    //  sind so geformt: 471 Pins in 90 Tagen, Median-Score 2, Mittelwert 11,5, Spitze 659.)
+    const sT = fixT.pins.map(p => p.impressions);
+    wahr('V10: die Fixture ist schwanzlastig (90 Pins, Median unter 5, Mittelwert über 20: kein leerer Beweis)', sT.length === 90 && median(sT) < 5 && mittel(sT) > GRENZE);
+    const v10 = lauf(skript, fixT, ordner.schwanz); const g10 = v10.erg || {};
+    gleich('V10: Exit 0', v10.rc, 0);
+    gleich('V10: Pinterest bleibt Rauschkanal (n, Median-Score auf eine Stelle; der Median zählt, nicht der Mittelwert)', g10.lernbasis?.rauschkanaele?.pinterest, { n: 90, median_score: rund(median(sT), 1) });
+    gleich('V10: belastbare Pinterest-Zeitfenster-Zeilen', Object.entries(g10.zeitfenster || {}).filter(([k, e]) => k.startsWith('pinterest') && e.belastbar).length, 0);
+    wahr('V10: #rauschtag zählt nicht', !('#rauschtag' in (g10.hashtags || {})));
+    wahr('V10: keine Pin-Inhalte in den Themen (kein «haustier»)', !('haustier' in (g10.themen || {})));
+    gleich('V10: nicht gezählte Beobachtungen', g10.lernbasis?.beobachtungen_nicht_gezaehlt, 90);
+    nahe('V10: die TikTok-Hook-Gewichte bleiben unberührt (A)', g10.hooks_detail?.[fixT.A]?.vorsprung, g.hooks_detail?.[fixR.A]?.vorsprung, 0.0005);
+    if (frueh && fehler.length) return { fehler, n };
+
+    // ---- V11: LINKSLASTIGER Kanal: 44 Pins mit 0 + 46 Pins mit 25 → Median 25 (erreicht die Grenze), Mittelwert ≈ 12,8 und Minimum 0 (beide darunter) → zählt ----------
+    // (dieselbe Grenze von der anderen Seite: fängt die Umstellung auf Mittelwert UND auf Minimum)
+    const sL = fixL.pins.map(p => p.impressions);
+    wahr('V11: die Fixture ist linkslastig (90 Pins, Median ≥ 20, Mittelwert und Minimum unter 20: kein leerer Beweis)', sL.length === 90 && median(sL) >= GRENZE && mittel(sL) < GRENZE && Math.min(...sL) < GRENZE);
+    const v11 = lauf(skript, fixL, ordner.links); const g11 = v11.erg || {};
+    gleich('V11: Exit 0', v11.rc, 0);
+    wahr('V11: Pinterest-Median 25 erreicht die Grenze → kein Rauschkanal', !('pinterest' in (g11.lernbasis?.rauschkanaele || {})));
+    wahr('V11: Pinterest-Zeile 03–06 ist belastbar', g11.zeitfenster?.['pinterest 03–06']?.belastbar === true);
+    wahr('V11: #rauschtag zählt und ist belastbar (n 40)', g11.hashtags?.['#rauschtag']?.belastbar === true && g11.hashtags['#rauschtag'].n === 40);
+    gleich('V11: nicht gezählte Beobachtungen', g11.lernbasis?.beobachtungen_nicht_gezaehlt, 0);
   } finally { fs.rmSync(wurzel, { recursive: true, force: true }); }
   return { fehler, n };
 }
@@ -487,6 +544,17 @@ const MUTATIONEN = [
   ['Anteil: Sehdauer mal Videolänge statt geteilt', 'anteil: dauer > 0 ? sek / dauer : null', 'anteil: dauer > 0 ? sek * dauer : null'],
   ['Median-Anteil als Mittelwert', 'e.median_anteil = r3(median(anteil))', 'e.median_anteil = r3(mittel(anteil))'],
   ['Hauptfeld-Prüfung zählt Posts ausserhalb des Fensters mit', 'tiktokPosts.some(p => Date.parse(p.createTime) >= AB && endlich(p.averageTimeWatched) > 0)', 'tiktokPosts.some(p => endlich(p.averageTimeWatched) > 0)'],
+  // ---- zweite Nachbesserung 08.12.2026 (Zweitprüfer Mangel 2 und 6): die Signalgrenze gilt dem MEDIAN (nicht Mittelwert, nicht Minimum, nicht den unreifen Posts), Mindestzahl, Mindestalter, «?» am Ende ----
+  ['Signalgrenze am Mittelwert statt am Median (wenige virale Pins lassen einen stummen Kanal zählen)', 'median(s) < MIN_SIGNAL', 'mittel(s) < MIN_SIGNAL'],
+  ['Signalgrenze am Minimum statt am Median (ein einziger leiser Pin schliesst einen starken Kanal aus)', 'median(s) < MIN_SIGNAL', 'Math.min(...s) < MIN_SIGNAL'],
+  ['Signalgrenze: der Median läuft über alle Posts, auch die zu jungen (obs statt reif)', 'const s = reif.filter(o => o.kanal === k).map(o => o.score);', 'const s = obs.filter(o => o.kanal === k).map(o => o.score);'],
+  ['Mindestzahl «belastbar» 3 → 2 (zwei Inhalte gelten schon)', "process.env.MIN_N || '3'", "process.env.MIN_N || '2'"],
+  ['Mindestzahl «belastbar» 3 → 4', "process.env.MIN_N || '3'", "process.env.MIN_N || '4'"],
+  ['Mindestalter 24 h → 0 (zu junge Posts zählen mit)', "process.env.MIN_ALTER_H || '24'", "process.env.MIN_ALTER_H || '0'"],
+  ['Mindestalter 24 h → 23 (der Pin von 23,5 h zählt mit)', "process.env.MIN_ALTER_H || '24'", "process.env.MIN_ALTER_H || '23'"],
+  ['Mindestalter 24 h → 25 (der Pin von 24,5 h zählt nicht)', "process.env.MIN_ALTER_H || '24'", "process.env.MIN_ALTER_H || '25'"],
+  ['Hook-Art: ein «?» irgendwo im Hook gilt als Frage (Zeilenende-Anker fehlt)', "/\\?\\s*$/.test(h) ? 'frage'", "/\\?\\s*/.test(h) ? 'frage'"],
+  ['Hinweis-Liste: ein Median-Score von genau 20 gilt schon als darunter (< wird <=)', '&& v.median_score < MIN_SIGNAL));', '&& v.median_score <= MIN_SIGNAL));'],
 ];
 
 function mutationen() {

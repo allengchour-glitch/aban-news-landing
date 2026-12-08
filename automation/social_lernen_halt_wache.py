@@ -20,6 +20,7 @@ WAS: liest NUR social/_lernen.json (schreibt nichts, ruft nichts auf, kein Netz)
   5. eine Metricool-Quelle meldet einen Fehler (quellen_fehler beginnt mit «Metricool»; Instagram-Graph-Meldungen zählen nicht: Meta-Zugang seit 05.10. aus).
 Wer startet sie: der Aufseher (automation/engine_keepalive.sh, stündlich, eine Zeile — gescheitert oder leer = «unklar», nie Stille); wer prüft SIE: ihr Selbsttest
 im Tagesregister (tools/taegliche_pruefungen.py, `--selbsttest`: Köder und echte Fälle, dann die Mutationsprobe: jede Schutzbedingung einzeln ausgebaut muss rot werden).
+Der Aufrufweg des Aufsehers (OHNE --datei: Standardpfade und Stopp-Datei, abgeleitet aus dem Ort der Wache) läuft im Selbsttest an einer KOPIE der Wache in einem Wegwerf-Baum.
 Ändert nie etwas. Exit 0 immer (ausser --selbsttest bei einem Fehler).
 
   python3 automation/social_lernen_halt_wache.py                 → eine Zeile
@@ -177,7 +178,7 @@ def _kern(modpfad):
     d = tempfile.mkdtemp(prefix="slhw-")
     jetzt = datetime.datetime(2026, 12, 8, 12, 0, 0, tzinfo=datetime.timezone.utc)
 
-    def fall(name, daten, soll_warnung, enthaelt=None, stopp=False, rohtext=None):
+    def fall(name, daten, soll_warnung, enthaelt=None, stopp=False, rohtext=None, ohne=None):
         zaehler[0] += 1
         pfad = os.path.join(d, "x.json")
         if daten is None and rohtext is None:
@@ -198,6 +199,8 @@ def _kern(modpfad):
             fehler.append("%s: das ⚠️-Zeichen der Zeile passt nicht zum Urteil (%s)" % (name, z[:60]))
         if enthaelt and enthaelt not in z:
             fehler.append("%s: die Zeile nennt «%s» nicht (%s)" % (name, enthaelt, z[:110]))
+        if ohne and ohne in z:
+            fehler.append("%s: die Zeile darf «%s» nicht nennen (%s)" % (name, ohne, z[:110]))
 
     try:
         # ---- Köder: darf NICHT warnen --------------------------------------------------------------------------------------------------------------
@@ -213,7 +216,20 @@ def _kern(modpfad):
         k9 = _gesund(jetzt); k9["stand"] = (jetzt - datetime.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
         fall("K9 Stand in anderer Schreibweise (+00:00, ohne Millisekunden)", k9, False)
         fall("K10 Stand 30 h alt unter dem Social-Stopp: pausiert, kein Alarm", _gesund(jetzt, alter=30), False, "pausiert", stopp=True)
-        fall("K11 Stand 6 Minuten in der Zukunft (Uhrabweichung) ist kein Fehler", _gesund(jetzt, alter=-0.1), False)
+        fall("K11 Stand 6 Minuten in der Zukunft (Uhrabweichung) ist kein Fehler und wird als «0,0 h» gezeigt, nicht als minus", _gesund(jetzt, alter=-0.1), False, "Stand vor 0,0 h")
+        fall("K12 Stand genau 12 Minuten in der Zukunft ist noch in Ordnung (die Grenze selbst)", _gesund(jetzt, alter=-0.2), False)
+        k13 = _gesund(jetzt); k13["stand"] = (jetzt - datetime.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S")
+        fall("K13 Stand ohne Zeitzone gilt als UTC (kein Absturz bei naiver Zeit)", k13, False, "Stand vor 2,0 h")
+        k14 = _gesund(jetzt); k14["stand"] = jetzt.strftime("%Y-%m-%dT%H:%M:%S+02:00")   # 12:00 in +02:00 = 10:00 UTC = vor 2 h
+        fall("K14 Stand mit Zeitzone +02:00 wird umgerechnet, nicht überschrieben", k14, False, "Stand vor 2,0 h")
+        k15 = _gesund(jetzt); k15["lernbasis"]["rauschkanaele"] = {}
+        fall("K15 keine Rauschkanäle (leeres Objekt): die Zeile nennt keinen", k15, False, None, ohne="zählt nicht")
+        k16 = _gesund(jetzt); k16["lernbasis"]["rauschkanaele"] = ["pinterest"]
+        fall("K16 rauschkanaele ist eine Liste statt eines Objekts: kein Absturz, nichts genannt", k16, False, None, ohne="zählt nicht")
+        k17 = _gesund(jetzt); k17["lernbasis"]["rauschkanaele"] = {"youtube": {"n": 40, "median_score": 7}, "pinterest": {"n": 471, "median_score": 2}}
+        fall("K17 zwei Rauschkanäle stehen in fester (alphabetischer) Reihenfolge", k17, False, "zählt nicht: pinterest (Median-Score 2), youtube (Median-Score 7)")
+        k18 = _gesund(jetzt); k18["lernbasis"]["rauschkanaele"] = {"pinterest": "kaputt"}
+        fall("K18 ein Rauschkanal-Eintrag ohne Objekt: kein Absturz, Median-Score «?»", k18, False, "pinterest (Median-Score ?)")
         # ---- echte Fälle: MUSS warnen --------------------------------------------------------------------------------------------------------------
         fall("E1 Sehdauer ausgefallen: 0 von 172", _gesund(jetzt, tiktok=172, halt=0), True, "0 von 172")
         fall("E2 nur 35 % aus der Sehdauer (60 von 172)", _gesund(jetzt, tiktok=172, halt=60), True, "60 von 172")
@@ -249,6 +265,17 @@ def _kern(modpfad):
         z21 = m.zeile(*m.analyse(os.path.join(d, "x.json"), jetzt))
         if not ("0 von 100" in z21 and "Metricool tiktok: HTTP 500" in z21 and "\n" not in z21):
             fehler.append("E21: nicht alle Gründe in einer Zeile (%s)" % z21[:120])
+        # ---- ungültige Zahlen: Wahrheitswert, negativ, unendlich, ganzer Block fehlt (jede Bedingung in zahl() und im Block «beobachtungen» einzeln) ----
+        e22 = _gesund(jetzt); e22["beobachtungen"]["tiktok"] = True
+        fall("E22 tiktok als Wahrheitswert (true) ist keine Zahl", e22, True, "beobachtungen.tiktok")
+        e23 = _gesund(jetzt); e23["lernbasis"]["tiktok_lernwert"]["halt"] = -5
+        fall("E23 halt negativ ist keine gültige Zahl", e23, True, "tiktok_lernwert")
+        e24 = _gesund(jetzt); e24["beobachtungen"]["tiktok"] = -3
+        fall("E24 tiktok negativ ist keine gültige Zahl", e24, True, "beobachtungen.tiktok")
+        e25 = _gesund(jetzt); e25["lernbasis"]["tiktok_lernwert"]["halt"] = float("inf")
+        fall("E25 halt unendlich (Infinity) ist keine gültige Zahl", e25, True, "tiktok_lernwert")
+        e26 = _gesund(jetzt); del e26["beobachtungen"]
+        fall("E26 der Block «beobachtungen» fehlt ganz: ein Befund, kein Absturz", e26, True, "beobachtungen.tiktok")
         # ---- die Befehlszeile (echter Aufruf der Datei `modpfad`, so wie sie der Aufseher aufruft) ----------------------------------------------------
         def cli(*arg):
             zaehler[0] += 1
@@ -262,8 +289,8 @@ def _kern(modpfad):
         if rc != 0 or not aus.startswith("SOCIAL-LERNEN: ok"):
             fehler.append("CLI ok: Exit %s, «%s»" % (rc, aus[:80]))
         rc, aus = cli("--datei", bad_pfad)
-        if rc != 0 or not aus.startswith("⚠️ SOCIAL-LERNEN:"):
-            fehler.append("CLI Alarm: Exit %s, «%s»" % (rc, aus[:80]))
+        if rc != 0 or not aus.startswith("⚠️ SOCIAL-LERNEN:") or "dropship/SOCIAL-LERNEN.md" not in aus or not aus.endswith("node automation/social_lernen.mjs"):
+            fehler.append("CLI Alarm: Exit %s, «%s» (die Alarmzeile nennt den Bericht und den Befehl, der die Schleife neu laufen lässt)" % (rc, aus[:80]))
         rc, aus = cli("--datei", ok_pfad, "--still")
         if rc != 0 or aus != "":
             fehler.append("CLI --still bei ok muss schweigen: Exit %s, «%s»" % (rc, aus[:80]))
@@ -276,6 +303,76 @@ def _kern(modpfad):
         rc, aus = cli("--datei")
         if rc != 0 or not aus.startswith("⚠️ SOCIAL-LERNEN: unklar"):
             fehler.append("CLI --datei ohne Wert muss «unklar» sagen, nicht schweigen oder abstürzen: Exit %s, «%s»" % (rc, aus[:80]))
+        # ---- kaputte Stände durch main() (der Einstieg des Aufsehers): die Zeile nennt den Befund, nie «unklar»; ein Absturz im geprüften Code würde hier als falsche Zeile sichtbar -----
+        import contextlib
+        import io
+
+        def haupt(name, daten, enthaelt):
+            zaehler[0] += 1
+            kp = os.path.join(d, "kaputt.json")
+            with open(kp, "w", encoding="utf-8") as f:
+                json.dump(daten, f)
+            puffer = io.StringIO()
+            with contextlib.redirect_stdout(puffer):
+                rc = m.main(["--datei", kp])
+            aus = puffer.getvalue().strip()
+            if rc != 0 or "unklar" in aus or enthaelt not in aus:
+                fehler.append("main %s: erwartet «%s» ohne «unklar», Exit %s, «%s»" % (name, enthaelt, rc, aus[:110]))
+        h1 = _gesund(jetzt_echt); h1["stand"] = (jetzt_echt - datetime.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S")
+        haupt("Stand ohne Zeitzone", h1, "Stand vor 2,0 h")
+        h2 = _gesund(jetzt_echt); h2["lernbasis"]["tiktok_lernwert"]["halt"] = float("inf")
+        haupt("halt unendlich", h2, "tiktok_lernwert")
+        h3 = _gesund(jetzt_echt); del h3["beobachtungen"]
+        haupt("Block beobachtungen fehlt", h3, "beobachtungen.tiktok")
+        h4 = _gesund(jetzt_echt); h4["lernbasis"]["rauschkanaele"] = ["pinterest"]
+        haupt("rauschkanaele ist eine Liste", h4, "SOCIAL-LERNEN: ok")
+        h5 = _gesund(jetzt_echt); h5["lernbasis"]["rauschkanaele"] = {"pinterest": "kaputt"}
+        haupt("Rauschkanal-Eintrag ohne Objekt", h5, "pinterest (Median-Score ?)")
+        # ---- der Aufrufweg OHNE --datei, so wie ihn der Aufseher aufruft (Zweitprüfer C5 Mangel 1, 08.12.2026) ----------------------------------------------
+        # main() liest die Standardpfade und die Stopp-Datei; beide leiten sich aus dem ORT der Wache ab (<REPO>/social/_lernen.json, <REPO>/dropship/_SOCIAL_STOPP). Die Fälle
+        # oben rufen die Befehlszeile nur mit --datei auf: ein falscher Standardpfad oder eine verdrehte Stopp-Abfrage bliebe unbemerkt — fail-open, denn bei einer verdrehten Abfrage
+        # würde ein alter Stand im Normalbetrieb nur noch als «pausiert» gemeldet, die Altersprüfung wäre stumm. Darum läuft hier eine KOPIE der Wache in einem Wegwerf-Baum
+        # (<baum>/automation/wache.py, <baum>/social/_lernen.json, <baum>/dropship/_SOCIAL_STOPP); die echten Dateien des Repos werden weder gelesen noch geschrieben.
+        baum = os.path.join(d, "baum")
+        for unter in ("automation", "social", "dropship"):
+            os.makedirs(os.path.join(baum, unter))
+        kopie = os.path.join(baum, "automation", "wache.py")
+        shutil.copyfile(modpfad, kopie)
+        lern_pfad, stopp_pfad = os.path.join(baum, "social", "_lernen.json"), os.path.join(baum, "dropship", "_SOCIAL_STOPP")
+
+        def aufseher(alter, mit_stopp, *arg, fremd=False):
+            """Legt einen Stand von `alter` Stunden (gegen die echte Uhr) und die Stopp-Datei (oder keine) in den Baum und ruft die Kopie OHNE --datei auf.
+            Wie der Aufseher: Arbeitsverzeichnis = Wurzel des Baums, relativer Pfad. fremd=True: ein anderes Arbeitsverzeichnis und der absolute Pfad."""
+            zaehler[0] += 1
+            with open(lern_pfad, "w", encoding="utf-8") as f:
+                json.dump(_gesund(datetime.datetime.now(datetime.timezone.utc), alter=alter), f)
+            if mit_stopp:
+                open(stopp_pfad, "w").close()
+            elif os.path.exists(stopp_pfad):
+                os.remove(stopp_pfad)
+            r = subprocess.run([sys.executable, kopie if fremd else os.path.join("automation", "wache.py"), *arg], capture_output=True, text=True, timeout=60, cwd=d if fremd else baum)
+            return r.returncode, (r.stdout or "").strip()
+        rc, aus = aufseher(30, False)
+        if rc != 0 or not aus.startswith("⚠️ SOCIAL-LERNEN:") or "Stand vor 30,0 h" not in aus:
+            fehler.append("Aufrufweg a (Stand 30 h alt, keine Stopp-Datei): erwartet ⚠️ mit «Stand vor 30,0 h», Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(30, True)
+        if rc != 0 or "⚠️" in aus or not aus.startswith("SOCIAL-LERNEN: ok") or "pausiert" not in aus:
+            fehler.append("Aufrufweg b (Stand 30 h alt, Stopp-Datei da): erwartet «pausiert» ohne ⚠️, Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(3.5, False)
+        if rc != 0 or not aus.startswith("SOCIAL-LERNEN: ok · Stand vor 3,5 h") or "TikTok 167 von 172" not in aus or "pausiert" in aus:
+            fehler.append("Aufrufweg c (frischer Stand, keine Stopp-Datei): erwartet ok mit «Stand vor 3,5 h», Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(30, False, "--still")
+        if rc != 0 or not aus.startswith("⚠️ SOCIAL-LERNEN:") or "Stand vor 30,0 h" not in aus:
+            fehler.append("Aufrufweg d (--still, Stand 30 h alt, keine Stopp-Datei): die Alarmzeile fehlt, Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(30, True, "--still")
+        if rc != 0 or aus != "":
+            fehler.append("Aufrufweg e (--still, Stand 30 h alt, Stopp-Datei da): muss schweigen, Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(3.5, False, fremd=True)
+        if rc != 0 or not aus.startswith("SOCIAL-LERNEN: ok · Stand vor 3,5 h"):
+            fehler.append("Aufrufweg g (anderes Arbeitsverzeichnis, frischer Stand): der Standardpfad darf nicht am Arbeitsverzeichnis hängen, Exit %s, «%s»" % (rc, aus[:100]))
+        rc, aus = aufseher(30, True, fremd=True)
+        if rc != 0 or "⚠️" in aus or "pausiert" not in aus:
+            fehler.append("Aufrufweg h (anderes Arbeitsverzeichnis, Stopp-Datei da): der Pfad der Stopp-Datei darf nicht am Arbeitsverzeichnis hängen, Exit %s, «%s»" % (rc, aus[:100]))
     finally:
         shutil.rmtree(d, ignore_errors=True)
     return fehler, zaehler[0]
@@ -313,6 +410,28 @@ _MUTANTEN = [
     ("--still druckt auch bei ok", "    if gruende or not still:\n        print(z)", "    print(z)"),
     ("ein Fehler in der Wache schweigt", 'z, gruende = "⚠️ SOCIAL-LERNEN: unklar (Wache gescheitert: %s)" % type(e).__name__, [True]', 'z, gruende = "", []'),
     ("Exit ≠ 0 im Normalbetrieb", "        print(z)\n    return 0", "        print(z)\n    return 1 if gruende else 0"),
+    # ---- Aufrufweg ohne --datei (Zweitprüfer C5 Mangel 1): die Verdrahtung in main() — Standardpfade und Stopp-Datei, abgeleitet aus dem Ort der Wache ----
+    ("Aufrufweg: die Stopp-Datei wird nie gelesen (exists(STOPP) → False)", "os.path.exists(STOPP)", "False"),
+    ("Aufrufweg: die Stopp-Abfrage ist verdreht (exists(STOPP) → not exists(STOPP))", "os.path.exists(STOPP)", "not os.path.exists(STOPP)"),
+    ("Aufrufweg: Tippfehler im Pfad der Stopp-Datei", 'STOPP = os.path.join(REPO, "dropship", "_SOCIAL_STOPP")', 'STOPP = os.path.join(REPO, "dropship", "_SOCIAL_STOP")'),
+    ("Aufrufweg: Tippfehler im Standardpfad der Stand-Datei", 'LERNEN = os.path.join(REPO, "social", "_lernen.json")', 'LERNEN = os.path.join(REPO, "social", "_lernen.jsn")'),
+    ("Aufrufweg: REPO aus dem falschen Ordner abgeleitet (Ordner der Wache statt dessen Elternordner)", "REPO = os.path.dirname(HIER)", "REPO = HIER"),
+    ("Aufrufweg: der Standardpfad der Stand-Datei hängt am Arbeitsverzeichnis", 'LERNEN = os.path.join(REPO, "social", "_lernen.json")', 'LERNEN = os.path.join("social", "_lernen.json")'),
+    ("Aufrufweg: der Pfad der Stopp-Datei hängt am Arbeitsverzeichnis", 'STOPP = os.path.join(REPO, "dropship", "_SOCIAL_STOPP")', 'STOPP = os.path.join("dropship", "_SOCIAL_STOPP")'),
+    # ---- weitere Schutzbedingungen, die eine automatische Zeilen-Mutation (65 Mutanten) übrig liess und die jetzt je ein Köder oder ein echter Fall fängt ----
+    ("Zahl: ein Wahrheitswert gilt als Zahl", "if isinstance(x, bool) or not isinstance(x, (int, float)):", "if not isinstance(x, (int, float)):"),
+    ("Zahl: negative Zahlen gelten", "return x if math.isfinite(x) and x >= 0 else None", "return x if math.isfinite(x) else None"),
+    ("Zahl: unendlich gilt", "return x if math.isfinite(x) and x >= 0 else None", "return x if x >= 0 else None"),
+    ("Zukunftsgrenze: genau 12 Minuten schon ein Fehler (< wird <=)", "elif alter < -ZUKUNFT_H:", "elif alter <= -ZUKUNFT_H:"),
+    ("Stand ohne Zeitzone wird nicht auf UTC gesetzt (Absturz bei naiver Zeit)", "    if t.tzinfo is None:\n        t = t.replace(tzinfo=datetime.timezone.utc)", "    pass"),
+    ("Stand mit Zeitzone wird überschrieben statt umgerechnet", "    if t.tzinfo is None:", "    if True:"),
+    ("Block «beobachtungen» fehlt ganz: Absturz statt Befund", 'n = zahl(beob.get("tiktok")) if isinstance(beob, dict) else None', 'n = zahl(beob.get("tiktok"))'),
+    ("Rauschkanäle: ein leeres Objekt wird trotzdem genannt", "if isinstance(rk, dict) and rk:", "if isinstance(rk, dict):"),
+    ("Rauschkanäle: eine Liste statt Objekt stürzt ab", "if isinstance(rk, dict) and rk:", "if rk:"),
+    ("Rauschkanäle: Reihenfolge nicht fest (unsortiert)", "for k, v in sorted(rk.items()):", "for k, v in rk.items():"),
+    ("Rauschkanäle: ein Eintrag ohne Objekt stürzt ab", 'ms = v.get("median_score", "?") if isinstance(v, dict) else "?"', 'ms = v.get("median_score", "?")'),
+    ("Stand in der Zukunft wird negativ gezeigt (max fehlt)", "komma(max(alter, 0.0))", "komma(alter)"),
+    ("Alarmzeile ohne den Hinweis auf Bericht und Befehl", '" → dropship/SOCIAL-LERNEN.md · node automation/social_lernen.mjs"', '""'),
 ]
 
 

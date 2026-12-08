@@ -284,6 +284,7 @@ def selbsttest():
     JETZT = calendar.timegm((2026, 12, 8, 8, 20, 0))  # 08.12.2026 08:20:00Z
     KRIT = js.KRIT
     zaehler = [0]
+    serviert, zugriffe = {}, []  # lokaler Wegwerf-Server: Pfad → Bytes (von welt(basis=…) gefüllt) · jeder abgerufene Pfad in der Reihenfolge des Eintreffens
 
     def pruefe(name, ist, soll):
         if ist != soll:
@@ -298,8 +299,10 @@ def selbsttest():
             v["modell"] = "sitzung"
         return v
 
-    def welt(reels, marken=None, schluessel=None, api_urteile=(), holen=None, mit_sigs=True):
-        """reels: Liste (nr, status, urteilsart|None[, caption_im_csv]). marken: {frei, bezahlt: Alter in h|None, groq: [Alter in h|None, …]}; api_urteile: [Alter in min, …]."""
+    def welt(reels, marken=None, schluessel=None, api_urteile=(), holen=None, mit_sigs=True, jetzt=JETZT, basis=None):
+        """reels: Liste (nr, status, urteilsart|None[, caption_im_csv]). marken: {frei, bezahlt: Alter in h|None, groq: [Alter in h|None, …]}; api_urteile: [Alter in min, …].
+        jetzt: die Uhr der Welt (Vorgabe JETZT; die End-to-End-Probe W baut sie relativ zur echten Uhr, weil standard_eingaben() time.time() nimmt).
+        basis: URL des lokalen Wegwerf-Servers — die Videos liegen dann dort (`serviert`) statt unter cdn.invalid."""
         zaehler[0] += 1
         d = os.path.join(tmp, f"w{zaehler[0]}")
         os.makedirs(d)
@@ -312,15 +315,17 @@ def selbsttest():
             for rr in reels:
                 nr, status, art = rr[0], rr[1], rr[2]
                 cap_csv = rr[3] if len(rr) > 3 else f"Caption {nr}\nCHF 19.90"
-                url = f"https://cdn.invalid/files/reel_{nr}.mp4?v=1"
+                url = f"https://cdn.invalid/files/reel_{nr}.mp4?v=1" if basis is None else f"{basis}/reel_{nr}.mp4"
                 videos[url] = (b"VIDEO-%d-" % nr) * 400
+                if basis is not None:
+                    serviert[f"/reel_{nr}.mp4"] = videos[url]
                 w.writerow([f"cjreel-{nr}", "", url, cap_csv, "", "instagram,facebook", status, "", ""])
                 if art:
                     sig = js.sig_von(videos[url], f"Caption {nr}\nCHF 19.90")
-                    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(JETZT - 3600))
+                    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt - 3600))
                     zeilen_cache.append(f"{sig}\t{ts}\t{json.dumps(verdikt(art))}\t{url}\n")
         for i, alter_min in enumerate(api_urteile):  # API-Urteile ohne Bezug zu den Reels (Erholt-Regel)
-            ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(JETZT - alter_min * 60))
+            ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt - alter_min * 60))
             zeilen_cache.append(f"api{i:038d}\t{ts}\t{json.dumps(verdikt('ok_api'))}\tx\n")
         with open(cachep, "w", encoding="utf-8") as f:
             f.writelines(zeilen_cache)
@@ -330,7 +335,7 @@ def selbsttest():
         for name in ("frei", "bezahlt"):
             if m[name] is not None:
                 open(pf[name], "w").write("2026-12-08T04:45Z HTTP 402\n")
-                os.utime(pf[name], (JETZT - m[name] * 3600, JETZT - m[name] * 3600))
+                os.utime(pf[name], (jetzt - m[name] * 3600, jetzt - m[name] * 3600))
         gpf = []
         for n, alter in enumerate(m["groq"], 1):
             p = os.path.join(d, f"groq_leer_{n}")
@@ -340,13 +345,13 @@ def selbsttest():
                 if isinstance(alter, tuple):  # (Alter, 'text'): Marke trägt nur ein anderes Modell
                     alter, inhalt = alter[0], "2026-12-08T05:47Z openai/gpt-oss-120b Groq-Tageskontingent leer\n"
                 open(p, "w").write(inhalt)
-                os.utime(p, (JETZT - alter * 3600, JETZT - alter * 3600))
+                os.utime(p, (jetzt - alter * 3600, jetzt - alter * 3600))
 
         def holen_std(url):
             anrufe.append(url)
             return videos.get(url)
 
-        e = {"jetzt": JETZT, "csv": csvp, "cache": cachep, "sigs": os.path.join(d, "sigs.json") if mit_sigs else None,
+        e = {"jetzt": jetzt, "csv": csvp, "cache": cachep, "sigs": os.path.join(d, "sigs.json") if mit_sigs else None,
              "schluessel": schluessel or {"frei": True, "bezahlt": True, "groq": 3},
              "marken": {"frei": (pf["frei"], g.FREI_GUELTIG_S), "bezahlt": (pf["bezahlt"], z.LEER_GUELTIG_S), "groq": gpf, "groq_modell": z.GROQ_BILD},
              "holen": holen or holen_std}
@@ -354,10 +359,123 @@ def selbsttest():
         e["videos"] = videos
         return e
 
-    def z_von(e, jetzt=None, voll=False):
+    class Leer(dict):
+        """Ersatzbefund nach einem Absturz der Wache: jeder Schlüssel liefert None, die Vergleiche der Proben schlagen dann als benannte Fehler an (statt eines Tracebacks)."""
+        def __missing__(self, k):
+            return None
+
+    def z_von(e, jetzt=None, voll=False, name="lauf()"):
+        """lauf() mit den Eingaben `e`. Ein Absturz der Wache ist hier der BEFUND, nicht der Abbruch des Selbsttests: benannter Fehler + Leer()-Befund — so wird jeder Mutant, der lauf()
+        zum Absturz bringt, durch eine Prüfung rot (Hausregel: rot = eine Prüfung schlägt an), nicht durch einen Traceback."""
         if jetzt is not None:
             e = dict(e, jetzt=jetzt)
-        return lauf(e, voll=voll)
+        try:
+            return lauf(e, voll=voll)
+        except Exception as ex:  # noqa: BLE001
+            fehler.append(f"{name}: Ausnahme {type(ex).__name__}: {ex}")
+            return Leer()
+
+    def sicher(name, f, *a):
+        """Direktaufruf einer Funktion der Wache: ein Absturz ist hier der Befund (benannter Fehler, Rückgabe None), kein Abbruch des Selbsttests."""
+        try:
+            return f(*a)
+        except Exception as ex:  # noqa: BLE001
+            fehler.append(f"{name}: Ausnahme {type(ex).__name__}: {ex}")
+            return None
+
+    def cache_zeile(jetzt, alter_min, art, sig):
+        ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt - alter_min * 60))
+        return f"{sig}\t{ts}\t{json.dumps(verdikt(art))}\tx\n"
+
+    def sig_inhalt(pfad):
+        """Schlüsselmenge der Signatur-Cache-Datei, gelesen OHNE die geprüfte Funktion sigs_lesen(): None, wenn die Datei fehlt oder kein JSON-Objekt ist (so wird ein Mutant, der
+        sigs_lesen() ausbaut, zum benannten Fehler der Probe und nicht zum Absturz beim Nachlesen)."""
+        try:
+            d = json.load(open(pfad, encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        return set(d) if isinstance(d, dict) else None
+
+    def api_gemischt(pfad, jetzt, neu_schreiben, muell=False):
+        """Vier Urteile in dieser Reihenfolge: API vor 30 h · Sitzung vor 1 min (NEUER als alle) · API vor 2 min (das jüngste API-Urteil) · API vor 10 h. Weder das erste noch das letzte
+        API-Urteil ist das jüngste, und das jüngste Urteil überhaupt gehört nicht der API — nur «jüngstes Nicht-Sitzungs-Urteil» liefert die Zeit von vor 2 min.
+        muell=True stellt zwei kaputte Zeilen davor (kein JSON · keine Zeit): letztes_api_urteil() muss sie überspringen, nicht abstürzen."""
+        with open(pfad, "w" if neu_schreiben else "a", encoding="utf-8") as f:
+            if muell:
+                f.write("m" * 40 + "\t2026-12-08T07:00:00Z\t{kaputt\tx\n" + "n" * 40 + "\tkeine-zeit\t" + json.dumps(verdikt("ok_api")) + "\tx\n")
+            f.write(cache_zeile(jetzt, 30 * 60, "ok_api", "a" * 40) + cache_zeile(jetzt, 1, "ok", "b" * 40) + cache_zeile(jetzt, 2, "ok_api", "c" * 40) + cache_zeile(jetzt, 10 * 60, "ok_api", "d" * 40))
+
+    # Wegwerf-Server für den echten curl-Weg (127.0.0.1, kein Internet): die End-to-End-Probe W und die Download-Probe T benutzen ihn
+    class Antwort(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802
+            zugriffe.append(self.path)
+            if self.path in serviert:  # die Videos der End-to-End-Probe W (welt(basis=…))
+                code, rumpf = 200, serviert[self.path]
+            elif self.path == "/ok.mp4":
+                code, rumpf = 200, b"V" * 5000
+            elif self.path == "/mittel.mp4":
+                code, rumpf = 200, b"V" * 2500
+            elif self.path == "/klein.mp4":
+                code, rumpf = 200, b"V" * 500
+            elif self.path == "/abgebrochen.mp4":  # verspricht 5000 Bytes, liefert 3000 und legt auf: curl endet mit Exit 18, auf stdout stehen trotzdem 3000 Bytes (≥ 2000)
+                self.send_response(200)
+                self.send_header("Content-Length", "5000")
+                self.end_headers()
+                self.wfile.write(b"V" * 3000)
+                return
+            elif self.path == "/traege.mp4":
+                time.sleep(4)  # ein träger Server: curl muss nach seiner Frist aufgeben (die Antwort käme erst nach 4 s)
+                code, rumpf = 200, b"V" * 5000
+            else:
+                code, rumpf = 404, b"<html>" + b"nicht gefunden " * 300 + b"</html>"
+            self.send_response(code)
+            self.send_header("Content-Length", str(len(rumpf)))
+            self.end_headers()
+            self.wfile.write(rumpf)
+
+        def log_message(self, *a):
+            pass
+
+    class Wegwerf(http.server.ThreadingHTTPServer):
+        def handle_error(self, request, client_address):  # curl bricht beim trägen Server ab: die gekappte Verbindung ist gewollt, kein Traceback auf stderr
+            pass
+
+    @contextlib.contextmanager
+    def lokal():
+        """Startet den Wegwerf-Server und legt 127.0.0.1 an NO_PROXY (der Proxy der Umgebung gilt nur für das Internet); danach Server zu, Umgebung zurück. → Basis-URL"""
+        server = Wegwerf(("127.0.0.1", 0), Antwort)
+        threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()  # kurzer Takt: das Herunterfahren wartet höchstens 10 ms
+        alt_np = {k: os.environ.get(k) for k in ("NO_PROXY", "no_proxy")}
+        os.environ["NO_PROXY"] = os.environ["no_proxy"] = "127.0.0.1,localhost"
+        try:
+            yield f"http://127.0.0.1:{server.server_address[1]}"
+        finally:
+            server.shutdown()
+            server.server_close()
+            for k, v in alt_np.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+    @contextlib.contextmanager
+    def verdrahtet(e, frei, bezahlt, groq):
+        """Biegt die QUELLEN von standard_eingaben() auf die Wegwerf-Welt `e` (CSV, Jury-Cache, Signatur-Cache, Marken-Wege, die drei Schlüssel-Funktionen mit Attrappen) — sonst nichts:
+        die Verdrahtung selbst (welcher Name wohin, Flags, Uhr, Download-Weg) bleibt das Original. Danach alles zurück."""
+        gp = [p for p, _ in e["marken"]["groq"]]
+        ziele = [(js, "CSV_PFAD", e["csv"]), (g, "CACHE", e["cache"]), (g, "FREI_MARKE", e["marken"]["frei"][0]), (z, "GEMINI_MARKE", e["marken"]["bezahlt"][0]),
+                 (z, "_groq_leer_marke", lambda n: gp[n - 1]), (g, "frei_schluessel", lambda: frei), (g, "schluessel", lambda: bezahlt), (z, "groq_schluessel", lambda: list(groq))]
+        alt = [(o, n, getattr(o, n)) for o, n, _ in ziele]
+        alt_sigs = globals()["SIG_CACHE"]
+        for o, n, w in ziele:
+            setattr(o, n, w)
+        globals()["SIG_CACHE"] = e["sigs"]
+        try:
+            yield
+        finally:
+            for o, n, w in alt:
+                setattr(o, n, w)
+            globals()["SIG_CACHE"] = alt_sigs
 
     AMPEL = re.compile(r"^\u26a0\ufe0f JURY-BRÜCKE: (\d+) ready ohne Urteil(?: \(\+(\d+) nicht prüfbar\))?, (\d+) gültige im Puffer, API leer (seit \d\d:\d\d UTC|\(Schlüssel fehlen\)) — (.*)$")
 
@@ -395,6 +513,8 @@ def selbsttest():
     b = z_von(e)
     mm = AMPEL.match(b["zeile"] or "")
     pruefe("D Puffer 6, aber 1 Reel ohne Urteil → Zeile (ein ungeprüftes Reel genügt)", (mm.group(1), mm.group(3)) if mm else None, ("1", "6"))
+    pruefe("D … und bei genau EINEM Reel ohne Urteil lautet der Satz «Sitzung urteilt: …» (es wartet auf die Sitzung), nicht «nichts zu beurteilen»",
+           bool(mm) and mm.group(5).startswith("Sitzung urteilt: python3 automation/jury_sitzung.py --vorbereiten"), True)
     # E — Ready-Filter: nicht-ready-Zeilen ohne Urteil zählen nicht
     e = welt([(i, "ready", "ok") for i in range(1, 7)] + [(10, "posted-tiktok", None), (11, "jury-skip", None), (12, "pending", None), (13, "archived-deadurl", None)])
     b = z_von(e)
@@ -458,11 +578,7 @@ def selbsttest():
     # K (Nachbesserung 08.12.): keine Schlüssel und keine frischen Marken (neu = None), aber ein API-Urteil im Jury-Cache — der Vergleich «t_api > neu + …» stürzte mit TypeError ab
     # (main() hätte «unklar» gedruckt statt der Zeile); ein Absturz wird hier als benannter Fehler gemeldet, nicht als blosser Traceback
     e = welt([(1, "ready", None)], marken={"frei": None, "bezahlt": None, "groq": []}, schluessel={"frei": False, "bezahlt": False, "groq": 0}, api_urteile=[150])
-    try:
-        b = z_von(e)
-    except Exception as ex:  # noqa: BLE001 — ein Absturz ist hier der Befund, nicht der Abbruch des Selbsttests
-        fehler.append(f"K ohne Schlüssel und Marken, aber mit API-Urteil im Cache: Ausnahme {type(ex).__name__}: {ex}")
-        b = {"api_leer": None, "erholt": None, "zeile": None}
+    b = z_von(e, name="K ohne Schlüssel und Marken, aber mit API-Urteil im Cache")  # ein Absturz (TypeError) wird als benannter Fehler gemeldet
     pruefe("K ohne Schlüssel/Marken, API-Urteil im Cache → kein Absturz, API leer, nicht «erholt»", (b["api_leer"], b["erholt"]), (True, False))
     pruefe("K … die Zeile sagt «seit» = jüngstes API-Urteil (05:50Z)", "seit 05:50 UTC" in (b["zeile"] or ""), True)
     # L — Erholt-Regel: API-Urteil deutlich NACH der jüngsten Marke (jüngste Marke 0,4 h = 24 min vor 08:20 → 07:56)
@@ -478,6 +594,15 @@ def selbsttest():
         f.write(f"sitz{0:036d}\t{ts}\t{json.dumps(verdikt('ok'))}\tx\n")
     b = z_von(e)
     pruefe("L ein Sitzungs-Urteil nach der Marke macht die API nicht «erholt»", (b["erholt"], b["zeile"] is not None), (False, True))
+    # L (Nachbesserung 08.12., Zweitprüfer): das JÜNGSTE API-Urteil, wenn der Cache mehrere trägt — API vor 30 h, Sitzung vor 1 min (neuer als alle), API vor 2 min, API vor 10 h, in dieser
+    # Reihenfolge. Das frische API-Urteil liegt 22 min nach der jüngsten Marke (07:56) = die Erholung. Wer das erste, das letzte oder das älteste wählt (oder das Sitzungs-Urteil mitzählt),
+    # meldet fälschlich «API leer seit 04:50» und lässt die Zeile bis zu 6 h nach der Erholung stehen.
+    e = welt([(1, "ready", None)])
+    api_gemischt(e["cache"], JETZT, True, muell=True)  # + zwei kaputte Zeilen vorn: ohne ValueError-Zweig stürzte letztes_api_urteil() ab
+    pruefe("L letztes_api_urteil: das frische API-Urteil (vor 2 min) — nicht das erste (30 h), nicht das letzte (10 h), nicht das Sitzungs-Urteil (1 min); kaputte Zeilen werden übersprungen",
+           sicher("L letztes_api_urteil", letztes_api_urteil, e["cache"]), JETZT - 2 * 60)
+    b = z_von(e, name="L gemischter Cache")
+    pruefe("L zwei API-Urteile + ein Sitzungs-Urteil in EINEM Cache: erholt, still, «seit» und t_api = jüngstes API-Urteil", (b["erholt"], b["zeile"], b["t_api"], b["seit"]), (True, None, JETZT - 2 * 60, JETZT - 2 * 60))
     # M — lokale Kopie vor URL: kein Download, Urteil gefunden (js.REPO auf das Wegwerf-Verzeichnis gelegt)
     d = os.path.join(tmp, "repo_lokal")
     os.makedirs(os.path.join(d, "social", "reels"))
@@ -569,6 +694,117 @@ def selbsttest():
         csv.writer(f).writerows(rows)
     b = z_von(e)
     pruefe("S Reel mit nicht vorhandenem relativem Pfad → «nicht prüfbar», nicht «ohne Urteil»; das zweite Reel zählt weiter", (b["unpruefbar"], b["ohne"], b["gueltig"]), (1, 0, 1))
+    # U (Nachbesserung 08.12., Zweitprüfer) — Signatur-Cache: eine beschädigte Datei (kein JSON, kein Objekt, leer) wird übergangen und vom Lauf repariert; fällt ein Reel aus der CSV,
+    # ist sein Schlüssel nach dem Lauf weg (der Cache wächst nicht ohne Ende). Ohne die Probe lässt ein beschädigter Cache jeden stündlichen Lauf «unklar» melden.
+    e = welt([(i, "ready", "ok") for i in range(1, 4)])
+    b0 = z_von(e, voll=True, name="U erster Lauf")
+    soll_u = (b0["gueltig"], b0["ohne"], b0["unpruefbar"])
+    rows = list(csv.reader(open(e["csv"], encoding="utf-8")))
+    sk = {r[0]: sig_key(r[2], r[3]) for r in rows[1:]}  # Reel-ID → Schlüssel im Signatur-Cache
+    pruefe("U erster Lauf: drei gültige Urteile, die Schlüssel der drei Reels gemerkt", (soll_u, sig_inhalt(e["sigs"])), ((3, 0, 0), set(sk.values())))
+    for kaputt in ("{kaputt", "[1]", ""):
+        with open(e["sigs"], "w", encoding="utf-8") as f:
+            f.write(kaputt)
+        vor = len(e["anrufe"])
+        b = z_von(e, voll=True, name=f"U Signatur-Cache {kaputt!r}")
+        pruefe(f"U Signatur-Cache {kaputt!r}: das normale Ergebnis (keine Ausnahme, nichts «nicht prüfbar»)", (b["gueltig"], b["ohne"], b["unpruefbar"]), soll_u)
+        pruefe(f"U Signatur-Cache {kaputt!r}: Videos neu geladen, Datei danach repariert (alle drei Schlüssel wieder da)", (len(e["anrufe"]) - vor, sig_inhalt(e["sigs"])), (3, set(sk.values())))
+    rows.pop(3)  # Reel 3 fällt aus der Warteschlange (Kopfzeile + drei Reels → Index 3)
+    with open(e["csv"], "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    z_von(e, voll=True, name="U Stutzen")
+    pruefe("U Reel aus der CSV verschwunden: sein Schlüssel ist nach dem Lauf weg, die beiden anderen bleiben", sig_inhalt(e["sigs"]), {sk["cjreel-1"], sk["cjreel-2"]})
+
+    # V (Zusatz 08.12., eigene Sonde — nicht in der Mängelliste) — Schutz-Handler, die der Selbsttest nie auslöste: ein kaputtes Urteil im Jury-Cache, ein nicht beschreibbarer Signatur-Cache und
+    # ein nicht startbares curl dürfen den stündlichen Lauf nicht lahmlegen (sonst meldet er «unklar» statt der Zeile; ein Reel mit solchem Fehler zählt als «nicht prüfbar»)
+    e = welt([(1, "ready", None), (2, "ready", "ok")])
+    url1 = "https://cdn.invalid/files/reel_1.mp4?v=1"
+    with open(e["cache"], "a", encoding="utf-8") as f:  # Urteilszeile zu Reel 1: gültiges JSON, aber kein Objekt → cache_gueltig() wirft AttributeError
+        f.write(f"{js.sig_von(e['videos'][url1], 'Caption 1' + chr(10) + 'CHF 19.90')}\t{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(JETZT - 3600))}\t[1]\tx\n")
+    b = z_von(e, name="V kaputte Urteilszeile")
+    pruefe("V kaputte Urteilszeile (kein JSON-Objekt) zu Reel 1: dieses Reel «nicht prüfbar», das zweite zählt weiter, kein Absturz", (b["unpruefbar"], b["ohne"], b["gueltig"]), (1, 0, 1))
+    e = welt([(1, "ready", "ok")])
+    e["sigs"] = os.path.join(tmp, "gibt_es_nicht_v", "sigs.json")  # der Ordner fehlt: das Schreiben des Signatur-Caches scheitert mit OSError
+    b = z_von(e, voll=True, name="V Signatur-Cache nicht beschreibbar")
+    pruefe("V Signatur-Cache nicht beschreibbar: normales Ergebnis, kein Absturz, nichts geschrieben", (b["gueltig"], b["ohne"], b["unpruefbar"], os.path.exists(e["sigs"])), (1, 0, 0, False))
+    alt_pfad = os.environ.get("PATH")
+    os.environ["PATH"] = os.path.join(tmp, "leerer_pfad")  # kein curl auffindbar → subprocess wirft FileNotFoundError
+    try:
+        roh = sicher("V curl nicht auffindbar", holen_curl, "http://127.0.0.1:9/x.mp4", 5)
+    finally:
+        if alt_pfad is None:
+            os.environ.pop("PATH", None)
+        else:
+            os.environ["PATH"] = alt_pfad
+    pruefe("V curl nicht auffindbar → None («nicht prüfbar»), kein Absturz", roh, None)
+
+    # W — DIE ECHTE VERDRAHTUNG (Nachbesserung 08.12., Zweitprüfer): main([]) OHNE Ersatz von standard_eingaben(), so startet der Aufseher die Wache. Nur die QUELLEN werden auf Wegwerf-Dateien
+    # gebogen (verdrahtet()); der Download läuft über das echte curl gegen den lokalen Wegwerf-Server, die Uhr ist die echte (die Welt wird relativ zu ihr gebaut). Ohne diese Probe blieben
+    # «CSV und Cache vertauscht», «jetzt = 0», «holen = None», «sigs = None» und die Schlüssel-Flags unentdeckt, weil cli() (R) standard_eingaben() immer durch Attrappen ersetzt.
+    with lokal() as basis:
+        jetzt0 = int(time.time())
+        wsigs = os.path.join(tmp, "w_sigs.json")  # EIN Signatur-Cache für alle Läufe dieser Probe: nur der erste lädt Videos
+        reels_w = [(1, "ready", "ok"), (2, "ready", "ok"), (3, "ready", "ok"), (4, "ready", None), (5, "ready", None), (6, "ready", None)]
+
+        def welt_w(**kw):
+            kw.setdefault("api_urteile", [150])  # jüngstes API-Urteil vor 150 min (Fall A: 05:50 bei 08:20)
+            e_ = welt(reels_w, jetzt=jetzt0, basis=basis, **kw)
+            e_["sigs"] = wsigs
+            return e_
+
+        def fahre(e_, argv=(), frei="attrappe-frei", bezahlt="attrappe-bezahlt", groq=("a", "b", "c")):
+            """main() so, wie der Aufseher es ruft → (Exit, stdout, neu abgerufene Pfade des Wegwerf-Servers)."""
+            vor_ = len(zugriffe)
+            puffer = io.StringIO()
+            with verdrahtet(e_, frei, bezahlt, groq):
+                try:
+                    ziel = standard_eingaben(jetzt0)["sigs"]
+                    if ziel is not None and not str(ziel).startswith(tmp):  # Sicherung: der Lauf schreibt nur ins Wegwerf-Verzeichnis, nie in den echten Signatur-Cache
+                        fehler.append(f"W Verdrahtung: der Signatur-Cache liegt ausserhalb des Wegwerf-Verzeichnisses ({ziel}) — Lauf nicht gestartet")
+                        return "kein Lauf", "", []
+                    with contextlib.redirect_stdout(puffer), contextlib.redirect_stderr(io.StringIO()):
+                        rc_ = main(list(argv))
+                except Exception as ex:  # noqa: BLE001 — main() darf nie eine Ausnahme nach aussen geben (Aufseher: «unklar» statt Absturz); wirft schon standard_eingaben(), ist das ein benannter Befund
+                    rc_ = f"Ausnahme {type(ex).__name__}"
+            return rc_, puffer.getvalue(), zugriffe[vor_:]
+
+        hm = time.strftime("%H:%M", time.gmtime(jetzt0 - 150 * 60))
+        # (a) alle Stufen leer, 3 Reels mit Sitzungs-Urteil und 3 ohne, jüngstes API-Urteil 150 min alt: genau die Zeile; die 6 Videos kommen über den echten curl; die Signaturen werden gemerkt
+        e = welt_w()
+        rc, out, neu = fahre(e)
+        mm = AMPEL.match(out.rstrip("\n"))
+        pruefe("W (a) alle Stufen leer: Exit 0, GENAU eine Zeile mit Ampelkopf", (rc, len(out.splitlines()), mm is not None), (0, 1, True))
+        pruefe("W (a) 3 ready ohne Urteil, nichts nicht prüfbar, 3 gültige im Puffer, «seit» = jüngstes API-Urteil", (mm.group(1), mm.group(2), mm.group(3), mm.group(4)) if mm else None, ("3", None, "3", f"seit {hm} UTC"))
+        pruefe("W (a) der Rest nennt die Brücke", bool(mm) and mm.group(5).startswith("Sitzung urteilt: python3 automation/jury_sitzung.py --vorbereiten"), True)
+        pruefe("W (a) alle 6 Videos über den lokalen Server geholt (echter curl)", sorted(neu), [f"/reel_{n}.mp4" for n in range(1, 7)])
+        pruefe("W (a) je Reel ein Schlüssel im Signatur-Cache der Verdrahtung", sorted(sig_inhalt(wsigs) or ()), sorted(sig_key(f"{basis}/reel_{n}.mp4", f"Caption {n}\nCHF 19.90") for n in range(1, 7)))
+        rc2, out2, neu2 = fahre(e)
+        pruefe("W (a) zweiter Lauf: dieselbe Zeile und KEIN Download (Signatur-Cache über die echte Verdrahtung)", (rc2, out2, neu2), (rc, out, []))
+        # (b) Schlüssel da, Marke fehlt (Rest leer): die Stufe ist FREI → still, kein Download. Ein Flag «Schlüssel da» fest auf False machte sie leer und die Zeile erschiene.
+        rc, out, neu = fahre(welt_w(marken={"bezahlt": None}))
+        pruefe("W (b) bezahlter Schlüssel da, keine bezahlte Marke → still, kein Download", (rc, out, neu), (0, "", []))
+        rc, out, neu = fahre(welt_w(marken={"frei": None}))
+        pruefe("W (b) Gratis-Schlüssel da, keine Gratis-Marke → still, kein Download", (rc, out, neu), (0, "", []))
+        # (c) Schlüssel fehlt (und damit die Marke), Rest leer: die Stufe ist LEER → Zeile. Ein Flag «Schlüssel da» fest auf True machte sie frei und die Zeile bliebe aus.
+        rc, out, neu = fahre(welt_w(marken={"frei": None}), frei="")
+        mm = AMPEL.match(out.rstrip("\n"))
+        pruefe("W (c) kein Gratis-Schlüssel, Rest leer → Exit 0 und die Zeile (3 ohne, 3 im Puffer)", (rc, (mm.group(1), mm.group(3)) if mm else None, neu), (0, ("3", "3"), []))
+        rc, out, neu = fahre(welt_w(marken={"bezahlt": None}), bezahlt="")
+        mm = AMPEL.match(out.rstrip("\n"))
+        pruefe("W (c) kein bezahlter Schlüssel, Rest leer → Exit 0 und die Zeile (3 ohne, 3 im Puffer)", (rc, (mm.group(1), mm.group(3)) if mm else None, neu), (0, ("3", "3"), []))
+        # (d) abgelaufene Marke: Gratis-Marke 7 h alt (Rest leer) → die API lebt → still. Steht die Uhr der Verdrahtung auf 0, gilt jede Marke (jetzt − mtime < 6 h) und die Zeile erschiene.
+        rc, out, neu = fahre(welt_w(marken={"frei": 7.0}))
+        pruefe("W (d) Gratis-Marke 7 h alt (abgelaufen) → still, kein Download", (rc, out, neu), (0, "", []))
+        # (e) Erholung über die echte Verdrahtung: der Jury-Cache trägt alt (30 h), Sitzung (1 min), frisch (2 min), mittel (10 h) — das jüngste API-Urteil liegt nach der jüngsten Marke (24 min)
+        e = welt_w(api_urteile=[])
+        api_gemischt(e["cache"], jetzt0, False)
+        rc, out, neu = fahre(e)
+        pruefe("W (e) das jüngste API-Urteil (2 min) liegt nach der jüngsten Marke (24 min) → erholt: still, kein Download", (rc, out, neu), (0, "", []))
+        # (f) --erklaere liest die Reels auch bei lebender API (main() reicht voll=True durch): die Begründung nennt die 6 ready-Reels, 3 gültige, 3 ohne Urteil — und «nicht leer»
+        rc, out, neu = fahre(welt_w(marken={"frei": 7.0}), argv=("--erklaere",))
+        pruefe("W (f) --erklaere bei lebender API: Exit 0, mehrzeilig, liest die Reels (6 ready: 3 gültig, 3 ohne Urteil), meldet «nicht leer», keine neuen Downloads",
+               (rc, len(out.splitlines()) > 5, "Reels ready 6: gültig OK 3" in out and "ohne Urteil 3" in out, "nicht leer" in out, neu), (0, True, True, True, []))
+
     # T (Nachbesserung 08.12., Zeitbudget ohne Warten): Attrappen-Uhr und Attrappen-curl, der Server hängt — jeder Aufruf bekommt höchstens den Rest des Budgets, und der Lauf
     # wird nie länger aufgehalten als das Budget (Zusage «Lauf unter 60 s», Aufseher: timeout 90). Die Uhr steht still, solange nichts sie vorstellt: Messung ohne Zufall.
     uhr, frist_je_aufruf = [1000.0], []
@@ -600,41 +836,12 @@ def selbsttest():
     pruefe("T Grenzen der Zusage: DL_BUDGET_S ≤ 45 s und DL_FRIST_S ≤ DL_BUDGET_S", (DL_BUDGET_S <= 45, DL_FRIST_S <= DL_BUDGET_S), (True, True))
 
     # T — der echte Download-Weg (curl gegen einen lokalen Wegwerf-Server, kein Internet): gutes Video, zu kleine Datei, HTTP-404-Seite MIT Rumpf, file://-URL, Zeitbudget,
-    # Grössengrenze (--max-filesize) und träger Server (--max-time)
-    class Antwort(http.server.BaseHTTPRequestHandler):
-        def do_GET(self):  # noqa: N802
-            if self.path == "/ok.mp4":
-                code, rumpf = 200, b"V" * 5000
-            elif self.path == "/mittel.mp4":
-                code, rumpf = 200, b"V" * 2500
-            elif self.path == "/klein.mp4":
-                code, rumpf = 200, b"V" * 500
-            elif self.path == "/traege.mp4":
-                time.sleep(4)  # ein träger Server: curl muss nach seiner Frist aufgeben (die Antwort käme erst nach 4 s)
-                code, rumpf = 200, b"V" * 5000
-            else:
-                code, rumpf = 404, b"<html>" + b"nicht gefunden " * 300 + b"</html>"
-            self.send_response(code)
-            self.send_header("Content-Length", str(len(rumpf)))
-            self.end_headers()
-            self.wfile.write(rumpf)
-
-        def log_message(self, *a):
-            pass
-
-    class Wegwerf(http.server.ThreadingHTTPServer):
-        def handle_error(self, request, client_address):  # curl bricht beim trägen Server ab: die gekappte Verbindung ist gewollt, kein Traceback auf stderr
-            pass
-
-    server = Wegwerf(("127.0.0.1", 0), Antwort)
-    threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
-    basis = f"http://127.0.0.1:{server.server_address[1]}"
-    alt_np = {k: os.environ.get(k) for k in ("NO_PROXY", "no_proxy")}
-    os.environ["NO_PROXY"] = os.environ["no_proxy"] = "127.0.0.1,localhost"  # der Proxy der Umgebung gilt nur für das Internet
-    try:
+    # Grössengrenze (--max-filesize), träger Server (--max-time) und abgebrochener Transfer (Exit 18 trotz 3000 gelieferter Bytes)
+    with lokal() as basis:
         pruefe("T gutes Video wird geladen", holen_curl(basis + "/ok.mp4", 10), b"V" * 5000)
         pruefe("T zu kleine Datei (< 2000 Bytes) gilt als Fehlschlag", holen_curl(basis + "/klein.mp4", 10), None)
         pruefe("T HTTP-Fehlerseite mit Rumpf (404) ist kein Video", holen_curl(basis + "/weg.mp4", 10), None)
+        pruefe("T abgebrochener Transfer (verspricht 5000 Bytes, liefert 3000, Verbindung zu: curl-Exit 18, 3000 Bytes auf stdout) ist kein Video", holen_curl(basis + "/abgebrochen.mp4", 10), None)
         datei = os.path.join(tmp, "lokal.bin")
         open(datei, "wb").write(b"X" * 5000)
         pruefe("T file://-URL wird abgelehnt (nur http/https)", holen_curl("file://" + datei, 10), None)
@@ -652,20 +859,12 @@ def selbsttest():
             roh = holen_curl(basis + "/traege.mp4", 1)
             dauer = time.monotonic() - t0
             pruefe("T träger Server (Antwort erst nach 4 s) bei Frist 1 s → aufgegeben statt abgewartet (curl --max-time) — Bytes, unter 3 s", (len(roh or b""), dauer < 3.0), (0, True))
-    finally:
-        server.shutdown()
-        server.server_close()
-        for k, v in alt_np.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
     # Q — keine Schlüssel im Befund, nur Zahlen
     pruefe("Q Eingaben tragen nur Wahrheitswerte/Zahlen als Schlüsselangabe", all(isinstance(v, (bool, int)) for v in se["schluessel"].values()), True)
     if fehler:
         print("SELBSTTEST FEHLER (jury_bruecke_wache):\n  " + "\n  ".join(fehler))
         return 1
-    print("SELBSTTEST OK (jury_bruecke_wache: Echtfälle 07:50Z und 08:20Z, Köder lebende API / Puffergrenze / Ready-Filter / Grenzband / Caption / Download / Signatur-Cache / Groq-Schlüssel / Erholt-Regel / Groq-Verdrahtung / Download-Grenzen und Zeitbudget / Zukunfts-Marke)")
+    print("SELBSTTEST OK (jury_bruecke_wache: Echtfälle 07:50Z und 08:20Z, Köder lebende API / Puffergrenze / Ready-Filter / Grenzband / Caption / Download / Signatur-Cache / Groq-Schlüssel / Erholt-Regel / Groq-Verdrahtung / Download-Grenzen und Zeitbudget / Zukunfts-Marke / echte Verdrahtung über main() / jüngstes API-Urteil / Signatur-Cache-Reparatur / curl-Abbruch / Schutz-Handler)")
     return 0
 
 

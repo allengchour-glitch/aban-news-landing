@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 12:25 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 13:38 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 835 · **475 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 405, teilweise: 44, keine: 26; Preisspanne > 2×: 93) · 1 CJ-Variante: 360 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 832 · **472 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 403, teilweise: 43, keine: 26; Preisspanne > 2×: 94) · 1 CJ-Variante: 360 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -38,12 +38,14 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Gesticktes Kissen- und Lendenkissen-Cover-Set (`gesticktes-kissen-und-lendenkissen-cover-set-602000`) | 31 | 31 | 2.48–5.51 | 16.90 | 30x50cm Without Pillow-Yellow Diamond, 30x50cm Without Pillow-Green Diamond, 30x50cm Without Pillow-Orange Poker, 30x50cm Without Pillow-Green Poker |
 | Katzenpullover aus Polyester, Grösse XS–XL (`katzenpullover-aus-polyester-grosse-xs-xl-915328`) | 30 | 30 | 2.01–5.02 | 16.90 | Red jacquard sweater-XS, Red jacquard sweater-S, Red jacquard sweater-M, Red jacquard sweater-L |
 | Geripptes Langarmshirt mit Plisseekragen (`geripptes-langarmshirt-mit-plisseekragen-618000`) | 30 | 30 | 5.09–5.09 | 17.90 | Black-1XL, Black-2XL, Black-3XL, Black-4XL |
+| Corduroy Sofabezug – Katzenfest – inkl. passender Kissenhülle (`corduroy-sofabezug-katzenfest-inkl-passender-k-603200`) | 30 | 30 | 6.94–13.72 | 59.90 | Beige-Single Seat, Beige-Double Seat, Beige-Three seat, Beige-Four seat |
 | Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`) | 29 | 29 | 2.27–6.48 | 16.90 | Green-L, Green-S, Grey-XS, Green-XXL |
 | Hundegeschirr aus Netzstoff mit Reflektoren (`hundegeschirr-aus-netzstoff-mit-reflektoren-840448`) | 29 | 29 | 3.75–4.51 | 16.90 | Cyan-S, Cyan-M, Cyan-L, Cyan-XL |
 | Klare Acryl-Displaykiste für Sportbälle (`klare-acryl-displaykiste-fur-sportballe-619600`) | 28 | 28 | 3.25–21.88 | 86.90 | White Base-15 x 15 x 15cm, White Base-20 x 20 x 20cm, White Base-25 x 25 x 25cm, White Base-30 x 30 x 30cm |
 | Dampf-Gellack-Entfernungsgerät · 16 cm (`dampf-gellack-entfernungsgerat-16-cm-2fddd8`) | 28 | 22 | 13.33–28.67 | 67.90 | Black EU And Silver, White set EU, Black set AU, White EU And AU |
 | Quadratischer Bilderrahmen aus Glas, handgefertigt (`quadratischer-bilderrahmen-aus-glas-handgefert-614800`) | 28 | 28 | 0.65–1.99 | 18.90 | Walnut Color-Square 4inch, Walnut Color-Square 5inch, Walnut Color-Square 6inch, Walnut Color-Square 7inch |
 | Filmscanner für 35-mm-Filme mit 2,4-Zoll-Display (`filmscanner-fur-35-mm-filme-mit-2-4-zoll-displ-1d9803`) | 28 | 0 | 35.0–117.74 | 189.90 | AU 32G, US, EU 16G, UK 3pcs |
+| Chenille Sofabezug – einfarbig, rutschfest (`chenille-sofabezug-einfarbig-rutschfest-632700`) | 28 | 28 | 3.51–12.67 | 36.90 | Coffee Color-Backrest S, Coffee Color-Backrest M, Coffee Color-Increase Size S, Coffee Color-Increase Size M |
 | Bären-Schlüsselanhänger mit Strass · 13 cm (`baren-schlusselanhanger-mit-strass-13-cm-403840`) | 27 | 20 | 2.82–3.44 | 16.90 | Sapphire blue, Pure pink, Pastel, Sauce purple |
 | Nagellack Cat-Eye-Effekt Milchtee 10 ml (`nagellack-cat-eye-effekt-milchtee-10-ml-481728`) | 26 | 0 | 3.1–3.1 | 16.90 | A-10ML, B-10ML, C-10ML, D-10ML |
 | Spitzendeckchen für TV-Schrank und Sideboard (`spitzendeckchen-fur-tv-schrank-und-sideboard-626700`) | 25 | 25 | 4.21–6.6 | 16.90 | Twilight Gray-40×160cm, Twilight Gray-40×180cm, Twilight Gray-40×220cm, Twilight Gray-40×260cm |
@@ -85,6 +87,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Wandbild Cartoon-Hund im Restaurant (`wandbild-cartoon-hund-im-restaurant-621100`) | 15 | 15 | 6.09–11.67 | 45.90 | A-40X40 Environmental Protection, A-50X50 Environmental Protection, A-40X40 Aluminum Alloy, A-50X50cm Aluminum Alloy Frame |
 | Nagelknipser mit Doppel-Federklemme (`nagelknipser-mit-doppel-federklemme-7e4066`) | 15 | 15 | 1.41–6.84 | 20.90 | Black 2pcs, Blue 2pcs, Red 2pcs, Black set |
 | Titanstahl-Ankerarmband Vintage, 2-Lagen Leder (`titanstahl-ankerarmband-vintage-2-lagen-leder-55eb83`) | 15 | 15 | 2.75–3.47 | 16.90 | Silver-22.5cm, Black-19cm, Gold-19cm, Silver-19cm |
+| Stretchige Outdoor Sofakissenhülle (`stretchige-outdoor-sofakissenhulle-600800`) | 15 | 15 | 3.34–10.02 | 25.90 | Black-Free Size-1pc, Black-Free Size-3pcs, Brown-Free Size-1pc, Brown-Free Size-3pcs |
 | Kosmetiktasche mit verstellbaren Fächern (`kosmetiktasche-mit-verstellbaren-fachern-744512`) | 14 | 14 | 2.92–9.57 | 49.90 | Mini TrumpetBlack, Mini trumpetfan, Small 3layer support with tie, Medium 3layer support with ti |
 | Nachtlicht Cartoon Babyzimmer (`nachtlicht-cartoon-babyzimmer-a45769`) | 14 | 14 | 3.96–3.96 | 21.90 | Yellow rabbit-US, Beer-EU, Pink rabbit-EU, Panda-US |
 | Hundepullover mit Kapuze, Schneeflockenmuster (`hundepullover-mit-kapuze-schneeflockenmuster-089344`) | 14 | 14 | 4.39–4.39 | 16.90 | Khaki-XS, Khaki-S, Khaki-M, Khaki-L |
@@ -96,7 +99,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Auto-Fussmatten-Set, Samt mit Strass, rutschfest (`auto-fussmatten-set-samt-mit-strass-rutschfest-632600`) | 14 | 14 | 7.81–7.81 | 37.90 | White, Color, Black, Pink |
 | Kissenhülle 3D-Optik, 45 x 45 cm (`kissenhulle-3d-optik-45-x-45-cm-232128`) | 14 | 14 | 5.05–5.05 | 16.90 | Red-45x45cm Without Core, Red-30x50cm Without Core, Pink-45x45cm Without Core, Pink-30x50cm Without Core |
 | Filzmalerei-Set mit Stickrahmen, Blumenmotiv, 20 x 20 cm (`filzmalerei-set-mit-stickrahmen-blumenmotiv-20-603400`) | 14 | 14 | 3.69–3.86 | 16.90 | Style248-Blanket Painting 20X20CM, Style249-Blanket Painting 20X20CM, Style250-Blanket Painting 20X20CM, Style251-Blanket Painting 20X20CM |
-| Vielfarbiges Samt-Sofakissenbezug (`vielfarbiges-samt-sofakissenbezug-627200`) | 14 | 14 | 2.29–6.87 | 27.90 | Beige-1pc, Black-1pc, Dark Coffee-1pc, Dark Gray-1pc |
 | Schwangerschaftskissen in Schmetterlingsform (`schwangerschaftskissen-in-schmetterlingsform-b89a59`) | 13 | 13 | 3.02–3.1 | 20.90 | Camel, Grey crown, Pink, Red Stripe |
 | Christbaumkugel 6 cm, handbemalt (`christbaumkugel-6-cm-handbemalt-2fdfd7`) | 13 | 13 | 3.5–3.5 | 16.90 | 10, 6, 17, 4 |
 | Schlüsselanhänger Zylinder mit Kristallen (`schlusselanhanger-zylinder-mit-kristallen-680896`) | 13 | 13 | 2.42–2.42 | 16.90 | Cylinder Lvzuan, Cylinder White Diamond, Cylinder Blue Diamond, Cylinder Yellow Diamond |
@@ -193,7 +195,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Carbon-Faser-Folien-Sticker für Mazda 3 (`carbon-faser-folien-sticker-fur-mazda-3-075c1c`) | 8 | 1 | 5.07–9.56 | 20.90 | Style 6, Style 1, Style 5, Style 3 |
 | Netzwerk-Überwachungskamera mit Nachtsicht · 1080p (`netzwerk-uberwachungskamera-mit-nachtsicht-108-8f239f`) | 8 | 8 | 22.5–22.99 | 38.90 | White-Cloud Ant US, White-Graffiti US, White-Cloud Ant AU, White-Cloud Ant EU |
 | Elektrischer Make-up-Pinselreiniger mit Trocknung (`elektrischer-make-up-pinselreiniger-mit-trockn-207936`) | 8 | 8 | 5.93–10.37 | 24.90 | White-Battery, White-Type C charging multifunction, White-Second generation charging, Black-Battery |
-| Hip-Hop-Stil Schmuckarmband für Männer (`hip-hop-stil-schmuckarmband-fur-manner-4c4c9c`) | 8 | 8 | 19.99–25.93 | 35.90 | Zircon-8inch, RoseGold-8inch, Silver-7inch, Gold-8inch |
 | Schnüffelmatte Puzzle-Trainingsspiel für Hunde & Katzen (`schnuffelmatte-puzzle-trainingsspiel-fur-hunde-624200`) | 7 | 7 | 10.4–20.64 | 38.90 | Football Field Style, Olive football field style, Vegetable Garden, Garden |
 | Clutch mit kunstvoller Stickerei (`clutch-mit-kunstvoller-stickerei-921792`) | 7 | 7 | 8.91–10.01 | 20.90 | Flower And Leaf, Green Lotus, Falling Pear, White Tea |
 | Holzfrässcheibe für Winkelschleifer · 90 mm · 6 Zähne (`holzfrasscheibe-fur-winkelschleifer-90-mm-6-za-15c4dd`) | 7 | 7 | 5.49–12.1 | 25.90 | Blue, Arc, Curved 3 teeth, Plane 3 teeth |
@@ -260,7 +261,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sport-Trinkflasche mit Griff, 1 l (`sport-trinkflasche-mit-griff-1-l-931712`) | 6 | 6 | 4.43–5.11 | 16.90 | Blue powder gradient-1L, Purple orange gradient-1L, Blue-1L, Pink-1L |
 | Kinder-Smartwatch mit GPS-Ortung und Kamera (`kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0`) | 6 | 6 | 20.93–20.93 | 30.90 | Blue-English GPS-No box, Blue-Russian GPS-With packaging, Pink-Russian GPS-With packaging, Blue-English GPS-With packaging |
 | DIY Weihnachtsbaum für Kinder – 95×70 cm (`diy-weihnachtsbaum-fur-kinder-95-70-cm-0b8695`) | 6 | 6 | 2.8–2.8 | 16.90 | B, C, E, D |
-| Sessel-Kissen 120x100 cm (`sessel-kissen-120x100-cm-626100`) | 6 | 6 | 12.15–12.15 | 75.90 | Gray-120x100x10cm, Coffee-120x100x10cm, Purple-120x100x10cm, Beige-120x100x10cm |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -357,8 +357,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtskugel mit Schneeflocke (`weihnachtskugel-mit-schneeflocke-645504`) | 4 | 4 | 2.28–2.28 | 16.90 | Old Man, Snowman, Christmas Tree, Elk |
 | Heisskompressen-Gerät zur Mitesser-Entfernung (`heisskompressen-gerat-zur-mitesser-entfernung-811840`) | 4 | 4 | 7.99–7.99 | 25.90 | White-Chinese Version, White-English version, Green-Chinese Version, Green-English version |
 | Feuchtigkeitsspendende Lotion – 2-teiliger Set (`feuchtigkeitsspendende-lotion-2-teiliger-set-478976`) | 4 | 4 | 5.47–11.91 | 35.90 | Moisturizing Water, Moisturizer, Water And Lotion Set, Facial Masks Set |
-| Perlenarmband 14 K Gold (`perlenarmband-14-k-gold-397696`) | 4 | 4 | 3.05–4.92 | 16.90 | Gold Coin Style, Whole Pearl Style, Gold Beads Bracelet, Silver Beads Bracelet |
-| Kuscheldecke für Hunde & Katzen – 75x55 cm (`kuscheldecke-fur-hunde-katzen-75x55-cm-631300`) | 4 | 4 | 5.25–6.41 | 38.90 | Polka Dot Cream-L, Polka Dot Cream-XL, Polka Dot Milk Coffee-L, Polka Dot Milk Coffee-XL |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -412,7 +410,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nordic Modern Vertical Schlafzimmer Nachttischlampe (`nordic-modern-vertical-schlafzimmer-nachttisch-192768`) | 3 | 3 | 46.94–65.15 | 123.90 | Right angle table lamp, Cone table lamp, Exclamation mark table lamp |
 | LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`) | 3 | 3 | 16.7–20.1 | 39.90 | 100 Programmable, 300 Programmable, 500 Programmable |
 | Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`) | 3 | 0 | 2.23–2.23 | 16.90 | Snow, Xmas, Noel |
-| Herzschmuck aus Stahl – Damenarmband (`herzschmuck-aus-stahl-damenarmband-afe8a8`) | 3 | 1 | 3.33–3.33 | 16.90 | Rose gold-Red, Rose gold-Black, Rose gold-White |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |

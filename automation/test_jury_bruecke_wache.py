@@ -3,14 +3,16 @@
 """test_jury_bruecke_wache.py — Gegenprobe der Jury-Brücke (08.12.2026): Selbsttest am Original UND an einer Kopie an anderem Pfad, danach die Mutationsprobe.
 
 Die Mutationsprobe baut je Schutzbedingung eine KAPUTTE Kopie (ein Textersatz in einer Kopie der Wache oder der drei Jury-Module, nie im Original), lässt dort
-`jury_bruecke_wache.py --selbsttest` laufen und verlangt, dass er ROT wird. Wird eine Kopie nicht rot, schützt der Selbsttest die Bedingung nicht (Mutant
-«ÜBERLEBT»); findet der Ersatz seinen Anker nicht mehr, wurde der Quelltext umgebaut und die Probe muss nachgezogen werden (ebenfalls Fehler — lieber ein lauter
+`jury_bruecke_wache.py --selbsttest` laufen und verlangt, dass er ROT wird. ROT heisst: eine PRÜFUNG schlägt an (der Selbsttest druckt den Fehlerkopf «SELBSTTEST FEHLER»);
+ein Mutant, der nur an einem Absturz (Traceback) oder Syntaxfehler stirbt, gilt als Fehler (Hausregel messgeraet-zuerst). Wird eine Kopie nicht rot, schützt der Selbsttest die
+Bedingung nicht (Mutant «ÜBERLEBT»); findet der Ersatz seinen Anker nicht mehr, wurde der Quelltext umgebaut und die Probe muss nachgezogen werden (ebenfalls Fehler — lieber ein lauter
 Kanarienvogel als eine Probe, die stillschweigend nichts mehr mutiert).
+Der Selbsttest selbst prüft auch die ECHTE Verdrahtung: main([]) ohne Ersatz von standard_eingaben() gegen Wegwerf-Dateien und einen lokalen Wegwerf-Server (Probe W).
 
 Kein Netz, keine echten Marken, kein echter Jury-Cache: alles läuft im Wegwerf-Verzeichnis; die echten Dateien werden nicht angefasst.
 Zeit: der Aufseher wartet auf die täglichen Prüfungen synchron (timeout 900 für ALLE), darum bleibt dieser Test kurz: die Echtzeitprobe des Selbsttests (1 s gegen einen trägen Wegwerf-Server,
 curl --max-time) läuft nur im grünen Lauf am Original, an der Kopie und beim einen Mutanten, den nur sie entdeckt (NUR_ECHTZEIT); alle übrigen Mutanten laufen mit JURY_BRUECKE_OHNE_ECHTZEIT=1.
-  python3 automation/test_jury_bruecke_wache.py      # Exit 0 = Original + Kopie grün und jeder Mutant rot (≈ 20 s)
+  python3 automation/test_jury_bruecke_wache.py      # Exit 0 = Original + Kopie grün und jeder Mutant rot (≈ 30-40 s auf der geteilten Maschine, 63 Mutanten)
 """
 import os
 import py_compile
@@ -86,6 +88,36 @@ MUTANTEN = [
     # ── CLI-Vertrag
     ("main() ohne Fangnetz (blinder Lauf schweigt nicht mehr sauber)", WACHE, "    except Exception as ex:  # noqa: BLE001 — ein blinder Wächter", "    except ZeroDivisionError as ex:  # noqa: BLE001 — ein blinder Wächter"),
     ("unbekannte Option endet mit Exit 0", WACHE, 'file=sys.stderr)\n        return 2', 'file=sys.stderr)\n        return 0'),
+    # ── Nachbesserung 08.12.2026 (Zweitprüfer C4): die ECHTE Verdrahtung (main() ohne Ersatz von standard_eingaben), das jüngste API-Urteil, curl-Abbruch, Satzvariante, Signatur-Cache
+    ("Verdrahtung: CSV und Jury-Cache vertauscht", WACHE, '"csv": js.CSV_PFAD, "cache": g.CACHE,', '"csv": g.CACHE, "cache": js.CSV_PFAD,'),
+    ("Verdrahtung: die Uhr steht auf 0 (jetzt immer 0)", WACHE, '"jetzt": jetzt if jetzt is not None else time.time()', '"jetzt": 0'),
+    ("Verdrahtung: kein Download-Weg (holen = None)", WACHE, '"holen": holen_mit_budget()}', '"holen": None}'),
+    ("Verdrahtung: kein Signatur-Cache (sigs = None)", WACHE, '"sigs": SIG_CACHE,', '"sigs": None,'),
+    ("Verdrahtung: Flag «bezahlter Schlüssel da» immer False", WACHE, '"bezahlt": bool(g.schluessel())', '"bezahlt": False'),
+    ("Verdrahtung: Flag «bezahlter Schlüssel da» immer True", WACHE, '"bezahlt": bool(g.schluessel())', '"bezahlt": True'),
+    ("Verdrahtung: Flag «Gratis-Schlüssel da» immer True", WACHE, '"frei": bool(g.frei_schluessel())', '"frei": True'),
+    ("Verdrahtung: Flag «Gratis-Schlüssel da» immer False", WACHE, '"frei": bool(g.frei_schluessel())', '"frei": False'),
+    ("Verdrahtung: --erklaere ruft lauf() ohne voll (liest bei lebender API keine Reels)", WACHE, 'b = lauf(e, voll="--erklaere" in a)', "b = lauf(e, voll=False)"),
+    ("jüngstes API-Urteil: ein älterer Eintrag ersetzt den jüngeren (>= statt <=)", WACHE, "t[1] <= best", "t[1] >= best"),
+    ("jüngstes API-Urteil: das ERSTE API-Urteil gewinnt", WACHE, "(best is not None and t[1] <= best)", "best is not None"),
+    ("jüngstes API-Urteil: das LETZTE API-Urteil gewinnt", WACHE, "(best is not None and t[1] <= best)", "False"),
+    ("curl-Abbruch mitten im Transfer gilt als Video (returncode ungeprüft)", WACHE, "r.returncode == 0 and ", ""),
+    ("ein einzelnes Reel ohne Urteil bekommt den Satz «nichts zu beurteilen» (ohne > 1 statt > 0)", WACHE, 'if b["ohne"] > 0:\n        return kopf', 'if b["ohne"] > 1:\n        return kopf'),
+    ("Signatur-Cache: ein beschädigtes JSON lässt den Lauf abstürzen (ValueError nicht gefangen)", WACHE, "except (OSError, ValueError):\n        return {}", "except OSError:\n        return {}"),
+    ("Signatur-Cache: ein JSON-Array statt Objekt wird übernommen", WACHE, "return d if isinstance(d, dict) else {}", "return d"),
+    ("Signatur-Cache: veraltete Schlüssel werden nie gestutzt", WACHE, "sigs = {k: x for k, x in sigs.items() if k in benutzt}  # nur die aktuellen Reels behalten", "pass  # nur die aktuellen Reels behalten"),
+    # ── Zusatz 08.12.2026 (eigene Sonde, nicht in der Mängelliste): die Schutz-Handler (except-Zweige) — jeder überlebte den Selbsttest oder starb nur an einem Absturz
+    ("reel_pruefen: ein kaputtes Reel legt den Lauf lahm (except Exception → nur OSError)", WACHE,
+     "    except Exception:  # noqa: BLE001 — ein kaputter Reel darf den Wächter nicht lahmlegen; er zählt als «nicht prüfbar»", "    except OSError:  # noqa: BLE001"),
+    ("sigs_schreiben: ein Schreibfehler des Signatur-Caches wird nicht mehr geschluckt", WACHE,
+     "    except OSError:\n        pass  # Cache ist nur Tempo; der nächste Lauf lädt eben noch einmal", "    except ZeroDivisionError:\n        pass"),
+    ("_marke: eine fehlende Marke (OSError) wird nicht mehr geschluckt", WACHE, "        return mt\n    except OSError:\n        return None", "        return mt\n    except ZeroDivisionError:\n        return None"),
+    ("letztes_api_urteil: ein fehlender Jury-Cache wird nicht mehr geschluckt", WACHE,
+     "    except OSError:\n        return None\n    return calendar.timegm", "    except ZeroDivisionError:\n        return None\n    return calendar.timegm"),
+    ("letztes_api_urteil: eine kaputte Zeile (kein JSON / keine Zeit) wird nicht mehr übersprungen", WACHE,
+     "                except ValueError:\n                    continue\n                if isinstance(v, dict)", "                except ZeroDivisionError:\n                    continue\n                if isinstance(v, dict)"),
+    ("holen_curl: ein nicht startbares curl (OSError) wird nicht mehr geschluckt", WACHE,
+     "    except (OSError, subprocess.SubprocessError):\n        return None", "    except ZeroDivisionError:\n        return None"),
 ]
 
 
@@ -149,6 +181,8 @@ def main():
             rc, out = selbsttest(pfad, echtzeit=m[0] in NUR_ECHTZEIT)
             if rc == 0:
                 fehler.append(f"Mutant ÜBERLEBT: «{m[0]}» — der Selbsttest bleibt grün, obwohl die Bedingung fehlt")
+            elif "SELBSTTEST FEHLER" not in out:  # rot heisst: eine PRÜFUNG schlägt an (Fehlerkopf des Selbsttests) — ein Traceback allein ist ein Absturz, kein Beleg für eine Schutzbedingung
+                fehler.append(f"Mutant «{m[0]}» wird nur durch einen ABSTURZ rot, keine Prüfung schlägt an (kein «SELBSTTEST FEHLER»): {out[-200:]!r}")
             else:
                 zeilen.append(f"  rot erkannt: {m[0]}")
     finally:
