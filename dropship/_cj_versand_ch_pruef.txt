@@ -18770,3 +18770,6 @@ herren-slip-on-sneaker-mit-chunky-sohle-626400	2604270807271627000	16	9.78	ok	la
 schutzhulle-fur-autoschlussel-aus-carbon-840896	1457324045845532672	16	5.55	ok	landeseite
 3d-texturierte-weiche-zehenschuhe-627700	2604250309111628200	16	11.31	ok	landeseite
 schutzhulle-fur-autoschlussel-mit-strass-desig-506048	1437264065268420608	16	5.89	ok	landeseite
+baotou-sandalen-fur-herren-mit-chunky-sohle-615100	2604170320451616000	16	12.10	ok	landeseite
+power-bank-fur-heizkleidung-616000	2412191006471616300	0	-	KEINE CH-Option → DRAFT	landeseite
+schlusselmappchen-mit-strass-und-rosen-337792	1412962431742906368	16	4.92	ok	landeseite
