@@ -23,6 +23,7 @@ trig_01T3gViB4xYe8UL1szseCBjg	einmal	2026-12-09T10:00:00Z	Fortura-Antwort prüfe
 trig_019NYGwoPeB6GjncbWkM97k8	einmal	2026-12-10T08:17:00Z	Campaign Autopilot nachmessen	luxestyle-erinnerungen-sicherung-t3
 trig_011HxVLoWZjhQ7pGfyVesE6K	einmal	2026-12-10T09:00:00Z	PR #3331 (Google-Schaufenster Nachfrage-Stufe) gemergt?…	luxestyle-erinnerungen-sicherung-t3
 trig_012JPApibHJk556P6a2Zgqti	einmal	2026-12-11T09:07:00Z	Klaviyo E1 Filter nachmessen	luxestyle-erinnerungen-sicherung-t3
+trig_019zE7jefBQEHGjKSvZ75zWm	einmal	2026-12-11T09:30:00Z	Index-Runden 9 und 10 nachmessen	luxestyle-erinnerungen-sicherung-t11
 trig_01E9JbiqHoNftrpSzJPys8EB	einmal	2026-12-12T09:30:00Z	Nachmessung 12.12.: Besucher je Quelle nach den…	luxestyle-erinnerungen-sicherung-t4
 trig_01SFkHBF4A9bfd4tUF4YxwBN	einmal	2026-12-12T09:40:00Z	Uhren-Tor Google (Gebot 0.55): ≥100 Impr. + ≥3 Klicks?	luxestyle-erinnerungen-sicherung-t10
 trig_018i8qXNBm9dHJQG6pAmcGUV	einmal	2026-12-14T09:30:00Z	Groq-Tarifwechsel 14.12. prüfen	luxestyle-erinnerungen-sicherung-t4
@@ -36,6 +37,7 @@ trig_0168qMNXZG7LrteuckVLZLdz	einmal	2026-12-19T08:00:00Z	ENDE Uhren-Tests: Goog
 trig_01DU7BLY2urrz4eEhKYWGjDV	einmal	2026-12-19T09:30:00Z	#84 Kollektionstexte (85 Seiten): Wirkung per Search…	luxestyle-erinnerungen-sicherung-t5
 trig_019HqfrofFD7HZFCUMjAqZc5	einmal	2026-12-20T08:30:00Z	Sicherung: Google Uhren-Test wirklich pausiert? (20.12.)	luxestyle-erinnerungen-sicherung-t5
 trig_019v4GUH6sA2CCK5Z9afirMr	einmal	2026-12-21T09:30:00Z	Kollektionstexte-Versuch: Zwischenmessung 21.12.	luxestyle-erinnerungen-sicherung-t10
+trig_01RLT9hSEKvU6BR9BWukMfD8	einmal	2026-12-21T09:40:00Z	Batch 10 Kollektionstexte messen	luxestyle-erinnerungen-sicherung-t11
 trig_01Xs6S6httRFjA3o9dmidH4m	einmal	2026-12-24T08:15:00Z	Trustpilot-Einladungen prüfen (erste Bewertungsmails T+28)	luxestyle-erinnerungen-sicherung-t6
 trig_01Gn1JajUFHCqPViciJYPQNz	einmal	2026-12-25T07:00:00Z	Weihnachts-Banner zurückbauen	luxestyle-erinnerungen-sicherung-t6
 trig_01EXhX7wub6HL8AxgJX9bMmT	einmal	2026-12-28T09:20:00Z	Valentinstag-Paket bauen (Bestellschluss 11.01.)	luxestyle-erinnerungen-sicherung-t6
@@ -55,3 +57,5 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 07.12.2026 23:50 UTC: die Prompts der vier Januar-Erinnerungen zur Ausgleichskasse (018okV…, 01DnHN…, 01X9Cz…, 01JZEj…) wurden auf «fertiger Entwurf, Senden auf sein Wort» umgestellt und stehen neu in der privaten Notiz luxestyle-erinnerungen-sicherung-t11.
 
 # Nachtrag 08.12.2026 00:46 UTC: neue Wiedervorlage trig_01JYX7GK… (15.12.2026 09:15 Zürich, Antwort der Ausgleichskasse/UID prüfen; Prompt in der privaten Notiz luxestyle-erinnerungen-sicherung-t11).
+
+# Nachtrag 08.12.2026 05:55 UTC: zwei neue Einmal-Erinnerungen (Prompts in der privaten Notiz luxestyle-erinnerungen-sicherung-t11, Nachtrag 05:55).

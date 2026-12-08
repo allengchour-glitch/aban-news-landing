@@ -10711,3 +10711,4 @@ gid://shopify/Product/15497456976257	zugeordnet	26	Warme, wasserdichte Wintersti
 gid://shopify/Product/15497457369473	zugeordnet	24	Atmungsaktiver Mesh-Sneaker "Flame"
 gid://shopify/Product/15497457500545	zugeordnet	24	Charming Kinder-Sportschuhe
 gid://shopify/Product/15497457598849	zugeordnet	24	Herren Sportschuhe Atmungsaktiv Sommer
+gid://shopify/Product/16768860684679	zugeordnet	55	Baby Bodysuit Frühjahr & Herbst, einteilige Baumwoll-Body
