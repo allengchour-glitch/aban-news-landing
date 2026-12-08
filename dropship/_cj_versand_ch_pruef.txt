@@ -18699,3 +18699,9 @@ smart-bracelet-115plus-mit-farbdisplay-406976	1405849902323470336	7	5.55	ok	land
 mini-powerbank-mit-integriertem-kabel-611400	2606260116341612000	0	-	KEINE CH-Option → DRAFT	landeseite
 12v20a-schaltnetzteil-fur-3d-drucker-7b5f80	0D0FF877-F787-4DA2-9548-01C80E12C3EA	16	9.10	ok	landeseite
 atmungsaktive-casual-sandalen-aus-leder-mit-ho-604000	2606100604221604600	16	12.07	ok	landeseite
+magsafe-15w-kabelloses-magnet-ladegerat-furs-a-620100	2606150620091621000	0	-	KEINE CH-Option → DRAFT	landeseite
+ender-3-karbon-kristall-silikon-glasplatte-fcb3f8	54904EF9-8261-4AD2-BE39-C6C32DC35D43	16	8.92	ok	landeseite
+v9-smart-armband-mit-temperaturmessung-697280	1400721568295948288	7	5.38	ok	landeseite
+herren-freizeit-sandalen-aus-leder-623900	2606100518111624600	16	14.50	ok	landeseite
+linearfuhrungsschiene-mgn-serie-452a97	0CE3DE3C-B687-498B-950E-3D1161ED1159	16	7.62	ok	landeseite
+smart-armband-mit-herzfrequenzmessung-musiksteuerung-stoppuh-442048	1399584259722842112	7	10.27	ok	landeseite
