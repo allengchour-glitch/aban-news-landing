@@ -1,0 +1,2167 @@
+{
+ "stand": "2026-12-08T04:09Z",
+ "hub": {
+  "id": "gid://shopify/Collection/689681006977",
+  "handle": "elektronik-technik",
+  "titel": "Elektronik & Technik",
+  "updatedAt": "2026-12-08T04:05:19Z",
+  "anzahl_admin": 6418,
+  "angewandt_oder": true,
+  "regeln": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "elektronik"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-powerbanks"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladegeraete-netzteile"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kabellos-laden"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladekabel-datenkabel"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-tastaturen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-computer-maeuse"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kopfhoerer-ohrhoerer"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-bluetooth-lautsprecher-boxen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-beamer-heimprojektoren"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-fernbedienungen-universal"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-smart-home-geraete"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-konsolen-zubehoer-ladestationen"
+   }
+  ]
+ },
+ "menue_punkte": 95,
+ "kollektionen": [
+  {
+   "handle": "elektronik-technik",
+   "titel": "Elektronik",
+   "pfade": [
+    "Elektronik",
+    "Elektronik › Elektronik & Technik"
+   ],
+   "id": "gid://shopify/Collection/689681006977",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "elektronik"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-powerbanks"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladegeraete-netzteile"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kabellos-laden"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladekabel-datenkabel"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-tastaturen"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-computer-maeuse"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kopfhoerer-ohrhoerer"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-bluetooth-lautsprecher-boxen"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-beamer-heimprojektoren"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-fernbedienungen-universal"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smart-home-geraete"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-konsolen-zubehoer-ladestationen"
+    }
+   ],
+   "anzahl_admin": 6418,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T04:05:19Z"
+  },
+  {
+   "handle": "handy-zubehoer",
+   "titel": "Handy & Laden",
+   "pfade": [
+    "Elektronik › Handy & Laden"
+   ],
+   "id": "gid://shopify/Collection/688576364929",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "kat-handy"
+    }
+   ],
+   "anzahl_admin": 693,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:07:41Z"
+  },
+  {
+   "handle": "powerbanks",
+   "titel": "Powerbanks",
+   "pfade": [
+    "Elektronik › Handy & Laden › Powerbanks"
+   ],
+   "id": "gid://shopify/Collection/756130283911",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-powerbanks"
+    }
+   ],
+   "anzahl_admin": 170,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:07:24Z"
+  },
+  {
+   "handle": "ladegeraete-netzteile",
+   "titel": "Ladegeräte & Netzteile",
+   "pfade": [
+    "Elektronik › Handy & Laden › Ladegeräte & Netzteile"
+   ],
+   "id": "gid://shopify/Collection/756130578823",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladegeraete-netzteile"
+    }
+   ],
+   "anzahl_admin": 108,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T17:08:07Z"
+  },
+  {
+   "handle": "kabellos-laden",
+   "titel": "Kabelloses Laden",
+   "pfade": [
+    "Elektronik › Handy & Laden › Kabelloses Laden"
+   ],
+   "id": "gid://shopify/Collection/756130709895",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kabellos-laden"
+    }
+   ],
+   "anzahl_admin": 178,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:50:54Z"
+  },
+  {
+   "handle": "auto-ladegeraete",
+   "titel": "Auto-Ladegeräte",
+   "pfade": [
+    "Elektronik › Handy & Laden › Auto-Ladegeräte"
+   ],
+   "id": "gid://shopify/Collection/756130480519",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-auto-ladegeraete"
+    }
+   ],
+   "anzahl_admin": 75,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:13:38Z"
+  },
+  {
+   "handle": "ladekabel-datenkabel",
+   "titel": "Ladekabel & Datenkabel",
+   "pfade": [
+    "Elektronik › Handy & Laden › Ladekabel & Datenkabel"
+   ],
+   "id": "gid://shopify/Collection/756130873735",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ladekabel-datenkabel"
+    }
+   ],
+   "anzahl_admin": 25,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:50:55Z"
+  },
+  {
+   "handle": "handyhalter-staender",
+   "titel": "Handyhalter & Ständer",
+   "pfade": [
+    "Elektronik › Handy & Laden › Handyhalter & Ständer"
+   ],
+   "id": "gid://shopify/Collection/756130939271",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-handyhalter-staender"
+    }
+   ],
+   "anzahl_admin": 60,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:21:23Z"
+  },
+  {
+   "handle": "handyhuellen-displayschutz",
+   "titel": "Hüllen & Displayschutz",
+   "pfade": [
+    "Elektronik › Handy & Laden › Hüllen & Displayschutz"
+   ],
+   "id": "gid://shopify/Collection/756130906503",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-handyhuellen-displayschutz"
+    }
+   ],
+   "anzahl_admin": 21,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-02T08:20:27Z"
+  },
+  {
+   "handle": "selfie-stative-foto",
+   "titel": "Selfie, Stative & Foto",
+   "pfade": [
+    "Elektronik › Handy & Laden › Selfie, Stative & Foto"
+   ],
+   "id": "gid://shopify/Collection/756131070343",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-selfie-stative-foto"
+    }
+   ],
+   "anzahl_admin": 28,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:23Z"
+  },
+  {
+   "handle": "kopfhoerer-audio",
+   "titel": "Kopfhörer & Audio",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio"
+   ],
+   "id": "gid://shopify/Collection/689713054081",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kopfhoerer-audio"
+    }
+   ],
+   "anzahl_admin": 238,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:32:15Z"
+  },
+  {
+   "handle": "kopfhoerer-ohrhoerer",
+   "titel": "Kopfhörer & Ohrhörer",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Kopfhörer & Ohrhörer"
+   ],
+   "id": "gid://shopify/Collection/756132938119",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kopfhoerer-ohrhoerer"
+    }
+   ],
+   "anzahl_admin": 112,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:32:15Z"
+  },
+  {
+   "handle": "gaming-kopfhoerer-headsets",
+   "titel": "Gaming-Headsets",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Gaming-Headsets"
+   ],
+   "id": "gid://shopify/Collection/756133134727",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-gaming-kopfhoerer-headsets"
+    }
+   ],
+   "anzahl_admin": 24,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:12Z"
+  },
+  {
+   "handle": "bluetooth-lautsprecher-boxen",
+   "titel": "Bluetooth-Lautsprecher",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Bluetooth-Lautsprecher"
+   ],
+   "id": "gid://shopify/Collection/756133167495",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-bluetooth-lautsprecher-boxen"
+    }
+   ],
+   "anzahl_admin": 93,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:14Z"
+  },
+  {
+   "handle": "mikrofone-zubehoer",
+   "titel": "Mikrofone & Zubehör",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Mikrofone & Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756133265799",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-mikrofone-zubehoer"
+    }
+   ],
+   "anzahl_admin": 132,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:21:12Z"
+  },
+  {
+   "handle": "radios-audioplayer-diktiergeraete",
+   "titel": "Radios & MP3-Player",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Radios & MP3-Player"
+   ],
+   "id": "gid://shopify/Collection/756133396871",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-radios-audioplayer-diktiergeraete"
+    }
+   ],
+   "anzahl_admin": 27,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T22:54:24Z"
+  },
+  {
+   "handle": "audio-zubehoer-adapter",
+   "titel": "Audio-Zubehör & Adapter",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Audio-Zubehör & Adapter"
+   ],
+   "id": "gid://shopify/Collection/756133462407",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-audio-zubehoer-adapter"
+    }
+   ],
+   "anzahl_admin": 44,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-03T19:40:30Z"
+  },
+  {
+   "handle": "funkgeraete-megaphone",
+   "titel": "Funkgeräte & Megaphone",
+   "pfade": [
+    "Elektronik › Kopfhörer & Audio › Funkgeräte & Megaphone"
+   ],
+   "id": "gid://shopify/Collection/756133429639",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-funkgeraete-megaphone"
+    }
+   ],
+   "anzahl_admin": 15,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-08T02:21:54Z"
+  },
+  {
+   "handle": "elektronik-nach-anschluss",
+   "titel": "Nach Anschluss",
+   "pfade": [
+    "Elektronik › Nach Anschluss"
+   ],
+   "id": "gid://shopify/Collection/760693784967",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-bluetooth"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-wlan"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-usbc"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-hdmi"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-aux"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-cinch"
+    }
+   ],
+   "anzahl_admin": 1583,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-08T02:21:54Z"
+  },
+  {
+   "handle": "bluetooth-geraete",
+   "titel": "Bluetooth",
+   "pfade": [
+    "Elektronik › Nach Anschluss › Bluetooth"
+   ],
+   "id": "gid://shopify/Collection/760693588359",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-bluetooth"
+    }
+   ],
+   "anzahl_admin": 1011,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-08T02:21:54Z"
+  },
+  {
+   "handle": "bluetooth-mp3-geraete",
+   "titel": "Bluetooth + MP3",
+   "pfade": [
+    "Elektronik › Nach Anschluss › Bluetooth + MP3"
+   ],
+   "id": "gid://shopify/Collection/760694702471",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-bluetooth"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "funktion-mp3"
+    }
+   ],
+   "anzahl_admin": 19,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T20:24:50Z"
+  },
+  {
+   "handle": "wlan-geraete",
+   "titel": "WLAN & WiFi",
+   "pfade": [
+    "Elektronik › Nach Anschluss › WLAN & WiFi"
+   ],
+   "id": "gid://shopify/Collection/760693621127",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-wlan"
+    }
+   ],
+   "anzahl_admin": 254,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T20:24:53Z"
+  },
+  {
+   "handle": "usb-c-anschluss",
+   "titel": "USB-C",
+   "pfade": [
+    "Elektronik › Nach Anschluss › USB-C"
+   ],
+   "id": "gid://shopify/Collection/760693653895",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-usbc"
+    }
+   ],
+   "anzahl_admin": 294,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T22:27:03Z"
+  },
+  {
+   "handle": "hdmi-anschluss",
+   "titel": "HDMI",
+   "pfade": [
+    "Elektronik › Nach Anschluss › HDMI"
+   ],
+   "id": "gid://shopify/Collection/760693686663",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-hdmi"
+    }
+   ],
+   "anzahl_admin": 73,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T22:42:21Z"
+  },
+  {
+   "handle": "aux-klinke-anschluss",
+   "titel": "AUX & Klinke (3,5 mm)",
+   "pfade": [
+    "Elektronik › Nach Anschluss › AUX & Klinke (3,5 mm)"
+   ],
+   "id": "gid://shopify/Collection/760693719431",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "anschluss-aux"
+    }
+   ],
+   "anzahl_admin": 62,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-08T02:21:54Z"
+  },
+  {
+   "handle": "smartwatches-wearables",
+   "titel": "Smartwatches & Wearables",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables"
+   ],
+   "id": "gid://shopify/Collection/689252893057",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "smartwatch"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "fitness-tracker"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "fitnessarmband"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "fitnessuhr"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "smart-band"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "such-smartband"
+    }
+   ],
+   "anzahl_admin": 1066,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T03:25:12Z"
+  },
+  {
+   "handle": "smartwatches",
+   "titel": "Smartwatches",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables › Smartwatches"
+   ],
+   "id": "gid://shopify/Collection/756134412679",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smartwatches"
+    }
+   ],
+   "anzahl_admin": 592,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T05:10:13Z"
+  },
+  {
+   "handle": "fitness-tracker-smartbands",
+   "titel": "Fitness-Tracker",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables › Fitness-Tracker"
+   ],
+   "id": "gid://shopify/Collection/756134576519",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-fitness-tracker-smartbands"
+    }
+   ],
+   "anzahl_admin": 238,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:24Z"
+  },
+  {
+   "handle": "uhrenarmbaender-smartwatch",
+   "titel": "Smartwatch-Armbänder",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables › Smartwatch-Armbänder"
+   ],
+   "id": "gid://shopify/Collection/756134740359",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-uhrenarmbaender-smartwatch"
+    }
+   ],
+   "anzahl_admin": 248,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:33:06Z"
+  },
+  {
+   "handle": "smartwatch-zubehoer",
+   "titel": "Smartwatch-Zubehör",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables › Smartwatch-Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756134707591",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smartwatch-zubehoer"
+    }
+   ],
+   "anzahl_admin": 29,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:36Z"
+  },
+  {
+   "handle": "smarte-brillen-ki",
+   "titel": "Smarte Brillen & KI-Gadgets",
+   "pfade": [
+    "Elektronik › Smartwatches & Wearables › Smarte Brillen & KI-Gadgets"
+   ],
+   "id": "gid://shopify/Collection/755393462663",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smartebrillen"
+    }
+   ],
+   "anzahl_admin": 11,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:35Z"
+  },
+  {
+   "handle": "drohnen-kameras",
+   "titel": "Kamera, Foto & Drohnen",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen"
+   ],
+   "id": "gid://shopify/Collection/689252467073",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Drohne"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Quadcopter"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Actionkamera"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "such-kamera"
+    }
+   ],
+   "anzahl_admin": 459,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:36:06Z"
+  },
+  {
+   "handle": "kameradrohnen-quadrocopter",
+   "titel": "Drohnen mit Kamera",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen › Drohnen mit Kamera"
+   ],
+   "id": "gid://shopify/Collection/756133855623",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kameradrohnen-quadrocopter"
+    }
+   ],
+   "anzahl_admin": 153,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T10:02:34Z"
+  },
+  {
+   "handle": "drohnen-zubehoer-fpv",
+   "titel": "Drohnen-Zubehör & FPV",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen › Drohnen-Zubehör & FPV"
+   ],
+   "id": "gid://shopify/Collection/756133953927",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-drohnen-zubehoer-fpv"
+    }
+   ],
+   "anzahl_admin": 47,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T13:19:51Z"
+  },
+  {
+   "handle": "action-sport-wildkameras",
+   "titel": "Action- & Wildkameras",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen › Action- & Wildkameras"
+   ],
+   "id": "gid://shopify/Collection/756133691783",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-action-sport-wildkameras"
+    }
+   ],
+   "anzahl_admin": 51,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:19Z"
+  },
+  {
+   "handle": "kamerataschen-foto-zubehoer",
+   "titel": "Kamerataschen & Foto-Zubehör",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen › Kamerataschen & Foto-Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756133790087",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kamerataschen-foto-zubehoer"
+    }
+   ],
+   "anzahl_admin": 31,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:31:22Z"
+  },
+  {
+   "handle": "fernglaeser-nachtsicht",
+   "titel": "Ferngläser & Nachtsicht",
+   "pfade": [
+    "Elektronik › Kamera, Foto & Drohnen › Ferngläser & Nachtsicht"
+   ],
+   "id": "gid://shopify/Collection/756133822855",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-fernglaeser-nachtsicht"
+    }
+   ],
+   "anzahl_admin": 17,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-06T22:14:02Z"
+  },
+  {
+   "handle": "beamer-heimkino",
+   "titel": "TV, Beamer & Streaming",
+   "pfade": [
+    "Elektronik › TV, Beamer & Streaming"
+   ],
+   "id": "gid://shopify/Collection/689713316225",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "beamer"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "heimkino"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "tv-stick"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "streaming-stick"
+    },
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "such-projektor"
+    }
+   ],
+   "anzahl_admin": 139,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T03:27:12Z"
+  },
+  {
+   "handle": "beamer-heimprojektoren",
+   "titel": "Beamer & Heimprojektoren",
+   "pfade": [
+    "Elektronik › TV, Beamer & Streaming › Beamer & Heimprojektoren"
+   ],
+   "id": "gid://shopify/Collection/756133527943",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-beamer-heimprojektoren"
+    }
+   ],
+   "anzahl_admin": 74,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:16Z"
+  },
+  {
+   "handle": "streaming-hdmi-adapter",
+   "titel": "TV-Boxen, Streaming & HDMI",
+   "pfade": [
+    "Elektronik › TV, Beamer & Streaming › TV-Boxen, Streaming & HDMI"
+   ],
+   "id": "gid://shopify/Collection/756133626247",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-streaming-hdmi-adapter"
+    }
+   ],
+   "anzahl_admin": 24,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T00:06:00Z"
+  },
+  {
+   "handle": "fernbedienungen-universal",
+   "titel": "Fernbedienungen",
+   "pfade": [
+    "Elektronik › TV, Beamer & Streaming › Fernbedienungen"
+   ],
+   "id": "gid://shopify/Collection/756133659015",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-fernbedienungen-universal"
+    }
+   ],
+   "anzahl_admin": 40,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:14:41Z"
+  },
+  {
+   "handle": "gaming",
+   "titel": "Gaming & VR",
+   "pfade": [
+    "Elektronik › Gaming & VR"
+   ],
+   "id": "gid://shopify/Collection/687966814593",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "Gaming"
+    }
+   ],
+   "anzahl_admin": 739,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:07:24Z"
+  },
+  {
+   "handle": "gamepads-controller",
+   "titel": "Gamepads & Controller",
+   "pfade": [
+    "Elektronik › Gaming & VR › Gamepads & Controller"
+   ],
+   "id": "gid://shopify/Collection/756134052231",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-gamepads-controller"
+    }
+   ],
+   "anzahl_admin": 193,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:13:15Z"
+  },
+  {
+   "handle": "spielkonsolen-retro-handhelds",
+   "titel": "Konsolen & Retro-Handhelds",
+   "pfade": [
+    "Elektronik › Gaming & VR › Konsolen & Retro-Handhelds"
+   ],
+   "id": "gid://shopify/Collection/756134183303",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-spielkonsolen-retro-handhelds"
+    }
+   ],
+   "anzahl_admin": 37,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-04T20:38:27Z"
+  },
+  {
+   "handle": "konsolen-zubehoer-ladestationen",
+   "titel": "Konsolen-Zubehör",
+   "pfade": [
+    "Elektronik › Gaming & VR › Konsolen-Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756134281607",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-konsolen-zubehoer-ladestationen"
+    }
+   ],
+   "anzahl_admin": 165,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T13:11:30Z"
+  },
+  {
+   "handle": "vr-brillen-zubehoer",
+   "titel": "VR-Zubehör",
+   "pfade": [
+    "Elektronik › Gaming & VR › VR-Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756134379911",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-vr-brillen-zubehoer"
+    }
+   ],
+   "anzahl_admin": 28,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T13:12:47Z"
+  },
+  {
+   "handle": "vr-brillen-headsets",
+   "titel": "VR-Brillen & Headsets",
+   "pfade": [
+    "Elektronik › Gaming & VR › VR-Brillen & Headsets"
+   ],
+   "id": "gid://shopify/Collection/755393429895",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-vr"
+    }
+   ],
+   "anzahl_admin": 18,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:30Z"
+  },
+  {
+   "handle": "pc-homeoffice",
+   "titel": "PC & Computer",
+   "pfade": [
+    "Elektronik › PC & Computer"
+   ],
+   "id": "gid://shopify/Collection/689637785985",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-pc-homeoffice"
+    }
+   ],
+   "anzahl_admin": 175,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T01:28:36Z"
+  },
+  {
+   "handle": "tastaturen",
+   "titel": "Tastaturen",
+   "pfade": [
+    "Elektronik › PC & Computer › Tastaturen"
+   ],
+   "id": "gid://shopify/Collection/756131168647",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-tastaturen"
+    }
+   ],
+   "anzahl_admin": 61,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:13:17Z"
+  },
+  {
+   "handle": "computer-maeuse",
+   "titel": "Computer-Mäuse",
+   "pfade": [
+    "Elektronik › PC & Computer › Computer-Mäuse"
+   ],
+   "id": "gid://shopify/Collection/756131299719",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-computer-maeuse"
+    }
+   ],
+   "anzahl_admin": 37,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:15:20Z"
+  },
+  {
+   "handle": "usb-flash-sticks",
+   "titel": "USB-Sticks",
+   "pfade": [
+    "Elektronik › PC & Computer › USB-Sticks"
+   ],
+   "id": "gid://shopify/Collection/756131430791",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-usb-flash-sticks"
+    }
+   ],
+   "anzahl_admin": 58,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:29:19Z"
+  },
+  {
+   "handle": "ssd-festplatten",
+   "titel": "SSD & Festplatten",
+   "pfade": [
+    "Elektronik › PC & Computer › SSD & Festplatten"
+   ],
+   "id": "gid://shopify/Collection/756131463559",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ssd-festplatten"
+    }
+   ],
+   "anzahl_admin": 16,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:52Z"
+  },
+  {
+   "handle": "speicherkarten-kartenleser",
+   "titel": "Speicherkarten & Kartenleser",
+   "pfade": [
+    "Elektronik › PC & Computer › Speicherkarten & Kartenleser"
+   ],
+   "id": "gid://shopify/Collection/756131594631",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-speicherkarten-kartenleser"
+    }
+   ],
+   "anzahl_admin": 20,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:45Z"
+  },
+  {
+   "handle": "laptop-tablet-staender",
+   "titel": "Laptop- & Tablet-Ständer",
+   "pfade": [
+    "Elektronik › PC & Computer › Laptop- & Tablet-Ständer"
+   ],
+   "id": "gid://shopify/Collection/756131627399",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-laptop-tablet-staender"
+    }
+   ],
+   "anzahl_admin": 21,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:03Z"
+  },
+  {
+   "handle": "laptop-taschen-huellen",
+   "titel": "Laptop-Taschen & Hüllen",
+   "pfade": [
+    "Elektronik › PC & Computer › Laptop-Taschen & Hüllen"
+   ],
+   "id": "gid://shopify/Collection/756131660167",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-laptop-taschen-huellen"
+    }
+   ],
+   "anzahl_admin": 62,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-04T20:58:50Z"
+  },
+  {
+   "handle": "usb-hubs-docks",
+   "titel": "USB-Hubs & Docking",
+   "pfade": [
+    "Elektronik › PC & Computer › USB-Hubs & Docking"
+   ],
+   "id": "gid://shopify/Collection/756131692935",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-usb-hubs-docks"
+    }
+   ],
+   "anzahl_admin": 31,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:08Z"
+  },
+  {
+   "handle": "pc-bauteile",
+   "titel": "PC-Bauteile",
+   "pfade": [
+    "Elektronik › PC & Computer › PC-Bauteile"
+   ],
+   "id": "gid://shopify/Collection/756131758471",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-pc-bauteile"
+    }
+   ],
+   "anzahl_admin": 22,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:04:04Z"
+  },
+  {
+   "handle": "netzwerk-router",
+   "titel": "Netzwerk & WLAN",
+   "pfade": [
+    "Elektronik › PC & Computer › Netzwerk & WLAN"
+   ],
+   "id": "gid://shopify/Collection/689991909761",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-netzwerk"
+    }
+   ],
+   "anzahl_admin": 28,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:03:54Z"
+  },
+  {
+   "handle": "pc-komponenten",
+   "titel": "PC-Komponenten & Speicher",
+   "pfade": [
+    "Elektronik › PC & Computer › PC-Komponenten & Speicher"
+   ],
+   "id": "gid://shopify/Collection/689776198017",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-pc-komponenten"
+    }
+   ],
+   "anzahl_admin": 546,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:29:19Z"
+  },
+  {
+   "handle": "festplattengehaeuse-docks",
+   "titel": "Festplattengehäuse & Docks",
+   "pfade": [
+    "Elektronik › PC & Computer › Festplattengehäuse & Docks"
+   ],
+   "id": "gid://shopify/Collection/756131496327",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-festplattengehaeuse-docks"
+    }
+   ],
+   "anzahl_admin": 37,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T20:25:02Z"
+  },
+  {
+   "handle": "buro-home-office",
+   "titel": "Büro & Drucker",
+   "pfade": [
+    "Elektronik › Büro & Drucker"
+   ],
+   "id": "gid://shopify/Collection/687523299713",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "kat-buero"
+    }
+   ],
+   "anzahl_admin": 230,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T22:42:31Z"
+  },
+  {
+   "handle": "drucker-scanner-bueromaschinen",
+   "titel": "Drucker & Scanner",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Drucker & Scanner"
+   ],
+   "id": "gid://shopify/Collection/756131824007",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-drucker-scanner-bueromaschinen"
+    }
+   ],
+   "anzahl_admin": 19,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:13:40Z"
+  },
+  {
+   "handle": "webcams-uebersetzer-rechner",
+   "titel": "Webcams & Rechner",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Webcams & Rechner"
+   ],
+   "id": "gid://shopify/Collection/756131856775",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-webcams-uebersetzer-rechner"
+    }
+   ],
+   "anzahl_admin": 28,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:55Z"
+  },
+  {
+   "handle": "buero-organizer-ablage",
+   "titel": "Büro-Organizer & Ablage",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Büro-Organizer & Ablage"
+   ],
+   "id": "gid://shopify/Collection/755393495431",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-buero-organizer"
+    }
+   ],
+   "anzahl_admin": 37,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-03T19:35:32Z"
+  },
+  {
+   "handle": "kalender-planer",
+   "titel": "Kalender & Planer",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Kalender & Planer"
+   ],
+   "id": "gid://shopify/Collection/755393528199",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kalender"
+    }
+   ],
+   "anzahl_admin": 25,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-03T09:29:58Z"
+  },
+  {
+   "handle": "schreibwaren-stifte",
+   "titel": "Schreibwaren & Stifte",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Schreibwaren & Stifte"
+   ],
+   "id": "gid://shopify/Collection/755393560967",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-schreibwaren"
+    }
+   ],
+   "anzahl_admin": 49,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:16Z"
+  },
+  {
+   "handle": "bueroelektronik",
+   "titel": "Büroelektronik",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Büroelektronik"
+   ],
+   "id": "gid://shopify/Collection/755393593735",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-bueroelektronik"
+    }
+   ],
+   "anzahl_admin": 49,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T22:13:40Z"
+  },
+  {
+   "handle": "laptop-business-rucksaecke",
+   "titel": "Laptop- & Business-Rucksäcke",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Laptop- & Business-Rucksäcke"
+   ],
+   "id": "gid://shopify/Collection/755684671879",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-laptop-business-rucksaecke"
+    }
+   ],
+   "anzahl_admin": 640,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T20:14:21Z"
+  },
+  {
+   "handle": "aktentaschen-messenger",
+   "titel": "Aktentaschen & Messenger Bags",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Aktentaschen & Messenger Bags"
+   ],
+   "id": "gid://shopify/Collection/755392938375",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-aktentaschen"
+    }
+   ],
+   "anzahl_admin": 149,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:33:36Z"
+  },
+  {
+   "handle": "schreibtischlampen",
+   "titel": "Schreibtisch- & Leselampen",
+   "pfade": [
+    "Elektronik › Büro & Drucker › Schreibtisch- & Leselampen"
+   ],
+   "id": "gid://shopify/Collection/755393626503",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-schreibtischlampen"
+    }
+   ],
+   "anzahl_admin": 13,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T00:05:15Z"
+  },
+  {
+   "handle": "ueberwachungskameras",
+   "titel": "Sicherheit & Überwachung",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung"
+   ],
+   "id": "gid://shopify/Collection/756131889543",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ueberwachungskameras"
+    }
+   ],
+   "anzahl_admin": 74,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:01Z"
+  },
+  {
+   "handle": "tuerklingeln-tuerspione",
+   "titel": "Türklingeln & Türspione",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung › Türklingeln & Türspione"
+   ],
+   "id": "gid://shopify/Collection/756132020615",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-tuerklingeln-tuerspione"
+    }
+   ],
+   "anzahl_admin": 21,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:08Z"
+  },
+  {
+   "handle": "alarm-sensoren-melder",
+   "titel": "Alarm & Sensoren",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung › Alarm & Sensoren"
+   ],
+   "id": "gid://shopify/Collection/756132053383",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-alarm-sensoren-melder"
+    }
+   ],
+   "anzahl_admin": 36,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:09Z"
+  },
+  {
+   "handle": "schloesser-safes",
+   "titel": "Schlösser & Safes",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung › Schlösser & Safes"
+   ],
+   "id": "gid://shopify/Collection/756132086151",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-schloesser-safes"
+    }
+   ],
+   "anzahl_admin": 26,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T00:04:56Z"
+  },
+  {
+   "handle": "gps-tracker-ortung",
+   "titel": "GPS-Tracker",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung › GPS-Tracker"
+   ],
+   "id": "gid://shopify/Collection/756132118919",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-gps-tracker-ortung"
+    }
+   ],
+   "anzahl_admin": 27,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:10Z"
+  },
+  {
+   "handle": "arbeitsschutz-masken",
+   "titel": "Arbeitsschutz & Masken",
+   "pfade": [
+    "Elektronik › Sicherheit & Überwachung › Arbeitsschutz & Masken"
+   ],
+   "id": "gid://shopify/Collection/756132151687",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-arbeitsschutz-masken"
+    }
+   ],
+   "anzahl_admin": 22,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-03T09:23:15Z"
+  },
+  {
+   "handle": "solar-energie",
+   "titel": "Strom, Batterien & Solar",
+   "pfade": [
+    "Elektronik › Strom, Batterien & Solar"
+   ],
+   "id": "gid://shopify/Collection/755393692039",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-solar"
+    }
+   ],
+   "anzahl_admin": 148,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T22:54:24Z"
+  },
+  {
+   "handle": "batterien-akkus",
+   "titel": "Batterien & Akkus",
+   "pfade": [
+    "Elektronik › Strom, Batterien & Solar › Batterien & Akkus"
+   ],
+   "id": "gid://shopify/Collection/756134936967",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-batterien-akkus"
+    }
+   ],
+   "anzahl_admin": 62,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T13:22:17Z"
+  },
+  {
+   "handle": "akku-ladegeraete",
+   "titel": "Akku-Ladegeräte",
+   "pfade": [
+    "Elektronik › Strom, Batterien & Solar › Akku-Ladegeräte"
+   ],
+   "id": "gid://shopify/Collection/756135068039",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-akku-ladegeraete"
+    }
+   ],
+   "anzahl_admin": 25,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T13:15:56Z"
+  },
+  {
+   "handle": "solar-panels-ladegeraete",
+   "titel": "Solar-Panels & Ladegeräte",
+   "pfade": [
+    "Elektronik › Strom, Batterien & Solar › Solar-Panels & Ladegeräte"
+   ],
+   "id": "gid://shopify/Collection/756135035271",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-solar-panels-ladegeraete"
+    }
+   ],
+   "anzahl_admin": 22,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-06T08:55:05Z"
+  },
+  {
+   "handle": "smart-home-gadgets",
+   "titel": "Smart Home & smarte Gadgets",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets"
+   ],
+   "id": "gid://shopify/Collection/689715839361",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-smart-home-gadgets"
+    }
+   ],
+   "anzahl_admin": 78,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:05:34Z"
+  },
+  {
+   "handle": "ventilatoren",
+   "titel": "Ventilatoren & Kühlung",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Ventilatoren & Kühlung"
+   ],
+   "id": "gid://shopify/Collection/689722196353",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-ventilatoren"
+    }
+   ],
+   "anzahl_admin": 78,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:22Z"
+  },
+  {
+   "handle": "luftreiniger-klimageraete",
+   "titel": "Luftreiniger, Heizlüfter & Entfeuchter",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Luftreiniger, Heizlüfter & Entfeuchter"
+   ],
+   "id": "gid://shopify/Collection/689722229121",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-klima"
+    }
+   ],
+   "anzahl_admin": 55,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T15:23:57Z"
+  },
+  {
+   "handle": "luftbefeuchter-raumbefeuchter",
+   "titel": "Luftbefeuchter",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Luftbefeuchter"
+   ],
+   "id": "gid://shopify/Collection/756167278983",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-luftbefeuchter-raumbefeuchter"
+    }
+   ],
+   "anzahl_admin": 158,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T00:51:44Z"
+  },
+  {
+   "handle": "sub-aroma-diffuser",
+   "titel": "Aroma & Diffuser",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Aroma & Diffuser"
+   ],
+   "id": "gid://shopify/Collection/688563814785",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "kat-aroma"
+    }
+   ],
+   "anzahl_admin": 305,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T22:35:12Z"
+  },
+  {
+   "handle": "staubsauger-zubehoer",
+   "titel": "Staubsauger & Zubehör",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Staubsauger & Zubehör"
+   ],
+   "id": "gid://shopify/Collection/756165214599",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-staubsauger-zubehoer"
+    }
+   ],
+   "anzahl_admin": 54,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T13:18:23Z"
+  },
+  {
+   "handle": "schaedlingsabwehr-insektenschutz",
+   "titel": "Schädlingsabwehr & Insektenfallen",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Schädlingsabwehr & Insektenfallen"
+   ],
+   "id": "gid://shopify/Collection/756136509831",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-schaedlingsabwehr-insektenschutz"
+    }
+   ],
+   "anzahl_admin": 48,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T20:25:05Z"
+  },
+  {
+   "handle": "wecker-radiowecker",
+   "titel": "Wecker",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Wecker"
+   ],
+   "id": "gid://shopify/Collection/756166885767",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-wecker-radiowecker"
+    }
+   ],
+   "anzahl_admin": 42,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T00:07:56Z"
+  },
+  {
+   "handle": "wanduhren-tischuhren",
+   "titel": "Wanduhren & Tischuhren",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Wanduhren & Tischuhren"
+   ],
+   "id": "gid://shopify/Collection/756166852999",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-wanduhren-tischuhren"
+    }
+   ],
+   "anzahl_admin": 35,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-07T23:30:38Z"
+  },
+  {
+   "handle": "nachtlichter-ambiente",
+   "titel": "Nachtlichter & Ambiente-Licht",
+   "pfade": [
+    "Elektronik › Smart Home & smarte Gadgets › Nachtlichter & Ambiente-Licht"
+   ],
+   "id": "gid://shopify/Collection/755392414087",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-nachtlichter"
+    }
+   ],
+   "anzahl_admin": 143,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-07T23:34:36Z"
+  },
+  {
+   "handle": "3d-drucker-zubehoer",
+   "titel": "3D-Drucker & Zubehör",
+   "pfade": [
+    "Elektronik › 3D-Drucker & Zubehör"
+   ],
+   "id": "gid://shopify/Collection/755392807303",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-3d-drucker"
+    }
+   ],
+   "anzahl_admin": 23,
+   "sortOrder": "BEST_SELLING",
+   "updatedAt": "2026-12-03T11:12:45Z"
+  },
+  {
+   "handle": "kabel-adapter",
+   "titel": "Kabel & Adapter",
+   "pfade": [
+    "Elektronik › Kabel & Adapter"
+   ],
+   "id": "gid://shopify/Collection/689991942529",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-kabel-adapter"
+    }
+   ],
+   "anzahl_admin": 60,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-06T16:31:10Z"
+  },
+  {
+   "handle": "elektronik-kleinteile",
+   "titel": "Elektronik-Kleinteile",
+   "pfade": [
+    "Elektronik › Elektronik-Kleinteile"
+   ],
+   "id": "gid://shopify/Collection/692605747585",
+   "smart": true,
+   "angewandt_oder": false,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "sort-elektronik-kleinteile"
+    }
+   ],
+   "anzahl_admin": 733,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:07:41Z"
+  },
+  {
+   "handle": "ersatzteile-zubehoer",
+   "titel": "Ersatzteile & Zubehör",
+   "pfade": [
+    "Elektronik › Ersatzteile & Zubehör"
+   ],
+   "id": "gid://shopify/Collection/689778065793",
+   "smart": true,
+   "angewandt_oder": true,
+   "regeln": [
+    {
+     "column": "TAG",
+     "relation": "EQUALS",
+     "condition": "ersatzteil"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzbürste"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzfilter"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzkopf"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzband"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzakku"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzklinge"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Uhrenarmband"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ladekabel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Staubsaugerbeutel"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Filterkartusche"
+    },
+    {
+     "column": "TITLE",
+     "relation": "CONTAINS",
+     "condition": "Ersatzteil"
+    }
+   ],
+   "anzahl_admin": 173,
+   "sortOrder": "MANUAL",
+   "updatedAt": "2026-12-08T02:09:13Z"
+  }
+ ]
+}
