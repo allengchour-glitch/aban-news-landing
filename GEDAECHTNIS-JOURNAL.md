@@ -62,6 +62,12 @@
 
 
 
+## 📈 Index-Runde 7 nachgemessen (08.12.2026 ~09:00 UTC, Erinnerung #88): 9 von 10 beantragten Seiten indexiert, 0 von 2 Kontrollen ohne Antrag
+- **GEMESSEN** (`inspect_urls`, Projekt LuxeStyle CH): Anträge 05.12. 10:38 UTC; 9 der 10 Seiten «Submitted and indexed», Crawl 05.12. 12:11–12:17Z (= rund 1,5 h nach dem Antrag, nicht erst nach Tagen): punk-gothic-schmuck, streetwear-grafik, bluetooth-mp3-geraete, bluetooth-geraete, elektronik-nach-anschluss, usb-c-anschluss, wlan-geraete, gliederarmbaender, herren-jeans-destroyed. Kontrollen ohne Antrag (hdmi-anschluss, aux-klinke-anschluss, Reserve für Runde 8): weiter «Discovered - currently not indexed».
+- **NICHT angekommen:** `streaming-hdmi-adapter` (24 Produkte, im Online Store veröffentlicht, geändert 07.12.) steht jetzt «URL is unknown to Google» (am 05.12. noch «Discovered», nach drei Angeboten 01./03./05.12.) → in der nächsten Index-Runde erneut anbieten und den Antrag in der Search Console auf Bestätigung achten lassen (Klickliste).
+- **WIRKUNG** (GSC 05.–08.12., letzte Tage unvollständig): 19 Impressionen / 0 Klicks auf 4 der 10 Seiten (bluetooth-mp3-geraete 9, herren-jeans-destroyed 7, gliederarmbaender 2, usb-c-anschluss 1), Positionen 50–58. Indexierung ist die Vorbedingung, Sichtbarkeit folgt über Wochen; die sieben Elektronik-Texte kamen erst NACH dem Antrag (`elektronik_seo_0512.py` Batch 3).
+- **LEHRE (kleine Zahl, 9/10 gegen 0/2):** «Indexierung beantragen» wirkt messbar schneller als die Sitemap allein; die Tagesrunde (Skill betreiber-seite A) bleibt. Ledger `dropship/_gsc_index_angefragt.tsv` (13 Zeilen vom 08.12.).
+
 ## 📌 Pinterest Predicts 2027 (Wiedervorlage 08.12.2026 08:47 UTC, ausgeführt bis ~08:55 UTC): Hype-Reihe um drei Themen erweitert, 10 CJ-Suchbegriffe, Pin-Messung
 
 **Quelle und Grenze:** Der Bericht «The Great Outdoors and the Great Offline» erschien am 08.12.2026. Die offizielle Pinterest-Business-Seite war nicht lesbar; gelesen wurde die Zusammenfassung von BeautyMatter (08.12.). Zuwachszahlen = Pinterest-Suchzuwächse laut Bericht (US/UK, Gen Z) = BEHAUPTUNG, CH-Übertragbarkeit offen. Der volle Bericht für Mode/Wohnen/Feiern lag nicht vor → Wiedervorlage 10.12. (Webinar).

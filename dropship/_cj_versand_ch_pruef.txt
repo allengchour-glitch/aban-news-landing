@@ -18329,3 +18329,4 @@ tragbares-kabelloses-google-watch-ladegerat-609800	2508090848151600000	6	5.19	ok
 ersatz-stoffbezug-fur-auto-reinigungsburste-229376	1735844536049475584	16	5.77	ok	landeseite
 viersaisonale-arbeitssicherheitsschuhe-fur-her-624100	2607170405311624900	16	20.38	ok	landeseite
 y30-smartwatch-mit-bluetooth-telefonie-625600	2511100852241625800	6	7.01	ok	landeseite
+kabelloses-ladegerat-mit-klangverstarker-628600	2508061155151628800	16	6.64	ok	landeseite

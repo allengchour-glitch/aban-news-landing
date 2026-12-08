@@ -213,3 +213,16 @@ datum	seite	google_stand	chatgpt_sitzungen_30t	status
 2026-12-08	collections/hightech-gadgets	Crawled - currently not indexed		Kandidat (Reserve für die nächste Runde)
 2026-12-08	collections/lampen-leuchten	Crawled - currently not indexed		Kandidat (Reserve für die nächste Runde)
 2026-12-08	products/mini-fotodrucker-c75644	Crawled - currently not indexed		Kandidat (Reserve für die nächste Runde)
+2026-12-08	NACHMESSUNG Index-Runde 7 (Anträge 05.12. 10:38 UTC)	9/10 «Submitted and indexed» (Crawl 05.12. 12:11–12:17Z = rund 1,5 h nach dem Antrag), 0 gecrawlt-nicht-indexiert, 1 unbekannt (streaming-hdmi-adapter)		Nachmessung 08.12. (inspect_urls): Kontrollen OHNE Antrag, hdmi-anschluss und aux-klinke-anschluss, weiter «Discovered - currently not indexed» (0/2); 05.–08.12.: 19 Impressionen / 0 Klicks auf 4 der 10 Seiten (GSC, letzte Tage unvollständig)
+2026-12-08	collections/punk-gothic-schmuck	Submitted and indexed (Crawl 05.12. 12:14Z)		Nachmessung 08.12.: indexiert, 0 Impressionen 05.–08.12.
+2026-12-08	collections/streetwear-grafik	Submitted and indexed (Crawl 05.12. 12:13Z)		Nachmessung 08.12.: indexiert, 0 Impressionen 05.–08.12.
+2026-12-08	collections/bluetooth-mp3-geraete	Submitted and indexed (Crawl 05.12. 12:14Z)		Nachmessung 08.12.: indexiert, 9 Impr / 0 Klicks / Pos 49.6
+2026-12-08	collections/bluetooth-geraete	Submitted and indexed (Crawl 05.12. 12:13Z)		Nachmessung 08.12.: indexiert, 0 Impressionen 05.–08.12.
+2026-12-08	collections/elektronik-nach-anschluss	Submitted and indexed (Crawl 05.12. 12:17Z)		Nachmessung 08.12.: indexiert, 0 Impressionen 05.–08.12.
+2026-12-08	collections/usb-c-anschluss	Submitted and indexed (Crawl 05.12. 12:11Z)		Nachmessung 08.12.: indexiert, 1 Impr / 0 Klicks / Pos 57
+2026-12-08	collections/wlan-geraete	Submitted and indexed (Crawl 05.12. 12:11Z)		Nachmessung 08.12.: indexiert, 0 Impressionen 05.–08.12.
+2026-12-08	collections/gliederarmbaender	Submitted and indexed (Crawl 05.12. 12:12Z)		Nachmessung 08.12.: indexiert, 2 Impr / 0 Klicks / Pos 58
+2026-12-08	collections/herren-jeans-destroyed	Submitted and indexed (Crawl 05.12. 12:16Z)		Nachmessung 08.12.: indexiert, 7 Impr / 0 Klicks / Pos 51.9
+2026-12-08	collections/streaming-hdmi-adapter	URL is unknown to Google		Nachmessung 08.12.: Antrag wohl nie angekommen (01./03./05.12. angeboten; am 05.12. noch «Discovered», jetzt «unknown»; Sammlung online, 24 Produkte, im Online Store veröffentlicht) → in der nächsten Index-Runde erneut anbieten
+2026-12-08	collections/hdmi-anschluss	Discovered - currently not indexed		Kontrolle 08.12.: nie beantragt, nicht indexiert (Reserve für Runde 8)
+2026-12-08	collections/aux-klinke-anschluss	Discovered - currently not indexed		Kontrolle 08.12.: nie beantragt, nicht indexiert (Reserve für Runde 8)
