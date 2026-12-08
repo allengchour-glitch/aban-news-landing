@@ -9,6 +9,8 @@
  * Auswahl: aktive, im Pinterest-Kanal publizierte Produkte aus den Verkaufs-Reihen (Trend, Bestbewertet,
  * Neu, Saison), ≥2 Bilder, ab CHF 19, ohne Sperr-Tag, ohne Heilversprechen-Wort, noch nie gepinnt
  * (Ledger dropship/_pinterest_pins.txt) und Hauptbild noch nirgends gepostet (post_guard seen()).
+ * Seit 08.12.2026 (C2): Ware, die als Reel/Short in der Queue steht (automation/reels_seed.csv, Status ready/pending/posting/posted), wird nie gepinnt —
+ * Block «Verbesserung C2-pin-reserviert» unten; Test + Mutationsprobe: automation/pin_reserviert_test.mjs (Messgerät: automation/pin_doppel_zaehlen.mjs).
  * Board nach Warengruppe (Titel/Typ), Fallback «Geschenkideen Schweiz». Link mit UTM, damit Shopify
  * die Besuche Pinterest/Metricool zuordnet.
  * ENV: METRICOOL_USER_TOKEN (oder /tmp/metricool.env) · DRY=1 · VORLAUF_MIN (10)
@@ -34,7 +36,8 @@ import fs from 'node:fs';
 import { publishAt } from './lib/publish_at.mjs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';   // ocrJetzt() — ohne diesen Import lief der OCR-Aufruf still in den catch (23.09. gemessen)
-import { lock as postLock, seen as postSeen, mark as postMark, juryPruefen, modelSperre, produktGepostet, produktMerkenReel } from './post_guard.mjs';
+import { lock as postLock, seen as postSeen, mark as postMark, juryPruefen, modelSperre, produktGepostet, produktMerkenReel, produktKey } from './post_guard.mjs';
+import { lesen as queueLesen } from './lib/queue_csv.mjs';   // 08.12.2026 (C2): Reel-Queue nur LESEN, mit der Vollständigkeitsprüfung der Poster (halb geschriebene Datei → Fehler statt Lücke)
 
 const NUR_LISTE = parseInt(process.env.NUR_LISTE || '0', 10);
 const DRY = process.env.DRY === '1' || NUR_LISTE > 0;
@@ -192,6 +195,43 @@ if (!plattformOk) {
   if (!DRY) { console.error('⛔ Ohne Plattform-Bestand kein Pin (Doppel-Pin-Schutz).'); process.exit(1); }
   log(`[DRY] Plattform nicht gelesen — nur Ledger ${nLedger} + Hetzner +${nHetzner}.`);
 }
+// ---- 08.12.2026 (Verbesserung C2-pin-reserviert): Ware, die als Reel/Short schon VORGEMERKT oder gepostet ist, wird nicht gepinnt -------------
+// GEMESSEN: «weisser-kapuzen-shearling-mantel-631600» — Pin 03.12. 13:45 Z (Pin-Ledger Zeile 72); das Bild-Reel dazu stand seit dem Bau am 03.12. in der
+// Reel-Queue (Status ready) und ging am 04.12. 14:06 Z als YouTube-Short raus = dieselbe Ware zweimal (Hausregel 10). Die Produkt-Prüfung in der
+// Kandidatenwahl (produktGepostet) kennt nur GEPOSTETE Ware: ein Reel schreibt seinen Schlüssel erst beim Posten (produktMerkenReel); ein gebautes,
+// noch nicht gepostetes Reel sieht sie nicht. Die Reel-Queue weiss es: jede Zeile mit Status ready/pending/posting*/posted* belegt ihre Ware
+// (*-skip, *-fehler, archived-* nicht). Handle = Zeilen-ID «bildreel-<handle>» oder Link «…/products/<handle>» der Caption; v1-Reels tragen die
+// Shopify-ID in der ID («cjreel-<12–15 Ziffern>»). Verglichen wird wie in produktGepostet über post_guard.produktKey (Handle und Shopify-ID) und
+// zusätzlich über den nackten Handle (ein kurzer Slug ergibt keinen Schlüssel). Nur ein Ausschluss, nie ein Freibrief; ist die Queue nicht
+// lesbar, wird nicht gepinnt (Exit 1, wie «Plattform nicht lesbar»). Test + Mutationsprobe: automation/pin_reserviert_test.mjs.
+const REEL_QUEUE = 'automation/reels_seed.csv';
+const REEL_BELEGT = /^(?:ready|pending|posting|posted)/;
+function reelBelegung() {
+  const rows = queueLesen(REEL_QUEUE);   // fehlt die Datei → [], bleibt sie halb geschrieben → wirft
+  const kopf = rows[0] || [];
+  const [iId, iSt, iCap] = ['id', 'status', 'caption'].map(k => kopf.indexOf(k));
+  if (rows.length < 2 || iId < 0 || iSt < 0 || iCap < 0) throw new Error(`${REEL_QUEUE} leer oder Kopf ohne id/status/caption`);
+  const handles = new Set(), schluessel = new Set(); let zeilen = 0;
+  for (const r of rows.slice(1)) {
+    if (!REEL_BELEGT.test(String(r[iSt] ?? '').trim().toLowerCase())) continue;
+    zeilen++;
+    const id = String(r[iId] ?? '').trim().toLowerCase();
+    const hs = [...String(r[iCap] ?? '').toLowerCase().matchAll(/\/products\/([a-z0-9-]+)/g)].map(m => m[1]);
+    if (id.startsWith('bildreel-')) hs.push(id.slice('bildreel-'.length));
+    for (const h of hs) { handles.add(h); const k = produktKey('', h); if (k) schluessel.add(k); }
+    const v1 = /^cjreel-(\d{12,15})$/.exec(id);
+    if (v1) schluessel.add(produktKey('', 'x-' + v1[1]));
+  }
+  return { handles, schluessel, zeilen, gesamt: rows.length - 1 };
+}
+let REEL;
+try { REEL = reelBelegung(); }
+catch (e) { console.error(`⛔ Reel-Queue nicht lesbar (${String(e.message || e).slice(0, 160)}) → kein Pin (Doppelpost-Schutz Pin ↔ Reel).`); process.exit(1); }
+log(`Reel-Queue ${REEL_QUEUE}: ${REEL.zeilen} von ${REEL.gesamt} Zeilen belegen Ware (${REEL.handles.size} Handles, ${REEL.schluessel.size} Schlüssel).`);
+const reelBelegt = (handle, id) => {
+  const h = String(handle || '').toLowerCase();
+  return REEL.handles.has(h) || [produktKey('', h), produktKey('', 'x-' + id)].some(k => k && REEL.schluessel.has(k));
+};
 const text = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---- 2:3-Fassung aus automation/bild_formate.py (nur wenn Preis + Hauptbild noch stimmen und gepusht) ----
@@ -267,6 +307,7 @@ for (const quelle of QUELLEN) {
       : gepinnt.has(p.handle) ? 'schon gepinnt' : karussellHandles.has(p.handle) ? 'schon als Karussell beworben' : postSeen(bild.url) ? 'Bild schon gepostet'
       : (produktGepostet('', p.handle) || produktGepostet('', 'x-' + String(p.id).split('/').pop())) ? 'Ware schon in einem anderen Kanal beworben (Produkt-Ledger)'   // Hausregel «gleiches Produkt nie zweimal, auch nicht plattformübergreifend» (Prüfung 19.10.: drei Waren liefen als Reel UND als Pin)
       : (bild.width && Math.min(bild.width, bild.height || bild.width) < 600) ? 'Bild zu klein'
+      : reelBelegt(p.handle, String(p.id).split('/').pop()) ? 'Ware als Reel/Short vorgemerkt oder gepostet (reels_seed.csv)'   // 08.12. C2: gebautes, noch nicht gepostetes Reel (ready) sieht produktGepostet nicht
       : bildtextAlle.has(p.handle) ? 'Lieferantentext in allen Bildern (OCR, _uebersprungen.tsv)'
       : kandidaten.some(k => k.handle === p.handle) ? 'doppelt in Quellen' : '';
     if (!grund) { kandidaten.push({ ...p, bild, quelle }); if (kandidaten.length >= ZIEL) break; }
