@@ -1,19 +1,19 @@
 {
- "stand": "2026-12-07T04:56Z",
+ "stand": "2026-12-08T04:59Z",
  "tage": 120,
- "mit_nachfrage": 227,
- "weg": 29,
+ "mit_nachfrage": 231,
+ "weg": 33,
  "ersatz": 3,
- "ohne_ersatz": 26,
+ "ohne_ersatz": 30,
  "ohne_ersatz_korb": 2,
- "behebbar": 7,
+ "behebbar": 10,
  "zeilen": [
   {
    "handle": "rizinusol-wickel-set-mit-bio-ol-323457",
    "titel": "Rizinusöl-Wickel-Set mit Bio-Öl",
    "status": "DRAFT",
    "google_kanal": false,
-   "sitz": 25,
+   "sitz": 22,
    "korb": 2,
    "kauf": 0,
    "quelle": [
@@ -57,38 +57,6 @@
    "ersatz_art": ""
   },
   {
-   "handle": "schwingerhose-fgahb2887ml",
-   "titel": "Schwingerhose",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 2,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "22-teiliges-leder-nahset-fur-lederarbeiten-105857",
-   "titel": "22-teiliges Leder Nähset für Lederarbeiten",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 2,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
    "handle": "morgenstern-71-cm-fgabo73235",
    "titel": "Morgenstern 71 cm",
    "status": "DRAFT",
@@ -121,6 +89,38 @@
    "ersatz_art": ""
   },
   {
+   "handle": "22-teiliges-leder-nahset-fur-lederarbeiten-105857",
+   "titel": "22-teiliges Leder Nähset für Lederarbeiten",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 2,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "schwingerhose-fgahb2887ml",
+   "titel": "Schwingerhose",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 2,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
    "handle": "kostum-marsupilami-fgssck4764f",
    "titel": "Kostüm Marsupilami",
    "status": "DRAFT",
@@ -137,9 +137,25 @@
    "ersatz_art": ""
   },
   {
-   "handle": "kostum-prinzessin-rosalia-fgssck4660",
-   "titel": "Kostüm Prinzessin Rosalia",
-   "status": "ACTIVE",
+   "handle": "personalisierte-quarzuhr-im-trend-design-febd59",
+   "titel": "Personalisierte Quarzuhr im Trend-Design",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Gratis-Eintrag"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kinder-elektro-gabelstapler-fga41606",
+   "titel": "Kinder Elektro Gabelstapler",
+   "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
    "korb": 0,
@@ -147,14 +163,14 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
+   "grund": "beim Lieferanten ausverkauft",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "paul-hewitt-armband-r-23m-s0397548",
-   "titel": "Paul Hewitt Armband «R-23M»",
+   "handle": "lidschatten-deborah-n-05-bb265249",
+   "titel": "Lidschatten Deborah Nº 05",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -164,6 +180,38 @@
     "Google-Suche"
    ],
    "grund": "Lieferant beendet (BigBuy)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "holiday-roaming-eau-de-parfum-blumig-fruchtig-977793",
+   "titel": "Holiday Roaming Eau de Parfum – blumig-fruchtig",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kostum-hosenanzug-fgss3865",
+   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -185,8 +233,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "seiden-satin-haarhaube-fur-die-nacht-205378",
-   "titel": "Seiden-Satin-Haarhaube für die Nacht",
+   "handle": "rotlicht-therapie-gurt-fur-katzen-hunde-612900",
+   "titel": "Rotlicht-Therapie-Gurt für Katzen & Hunde",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -195,14 +243,30 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
+   "grund": "rechtlich ausgeschlossen (Heilaussage)",
+   "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "waschmaschinen-untergestell-mit-rollen-2-stk-306370",
-   "titel": "Waschmaschinen-Untergestell mit Rollen (2 Stk.)",
+   "handle": "kabelloser-spliss-trimmer-fur-langes-haar-353346",
+   "titel": "Kabelloser Spliss-Trimmer für langes Haar",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "nicht in die Schweiz lieferbar",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "personalisiertes-hundespielzeug-613700",
+   "titel": "Personalisiertes Hundespielzeug",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -229,118 +293,6 @@
    ],
    "grund": "rechtlich ausgeschlossen (Heilaussage)",
    "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "rotlicht-therapie-gurt-fur-katzen-hunde-612900",
-   "titel": "Rotlicht-Therapie-Gurt für Katzen & Hunde",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "rechtlich ausgeschlossen (Heilaussage)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "faltbares-36w-solarpanel-fur-outdoor-626600",
-   "titel": "Faltbares 36W Solarpanel für Outdoor",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": "faltbares-20w-solarpanel-098ae1",
-   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
-  },
-  {
-   "handle": "turkis-ohrringe-fur-frauen-614800",
-   "titel": "Türkis-Ohrringe für Frauen",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "pgm-golfschlager-holz-fur-damen-und-herren-604000",
-   "titel": "PGM Golfschläger (Holz) für Damen und Herren",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "automatischer-lockenstab-mit-infrarot-technolo-092096",
-   "titel": "Automatischer Lockenstab mit Infrarot-Technologie",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "fajas-colombianas-postpartum-shapewear-889346",
-   "titel": "Fajas Colombianas Postpartum Shapewear",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Schaufenster (Merchant-Quote)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "holiday-roaming-eau-de-parfum-blumig-fruchtig-977793",
-   "titel": "Holiday Roaming Eau de Parfum – blumig-fruchtig",
-   "status": "DRAFT",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "Grund unbekannt (kein Grund-Tag)",
-   "behebbar": true,
    "ersatz": null,
    "ersatz_art": ""
   },
@@ -393,8 +345,8 @@
    "ersatz_art": "Zwilling (Ähnlichkeit 0.6)"
   },
   {
-   "handle": "kinder-elektro-gabelstapler-fga41606",
-   "titel": "Kinder Elektro Gabelstapler",
+   "handle": "pgm-golfschlager-holz-fur-damen-und-herren-604000",
+   "titel": "PGM Golfschläger (Holz) für Damen und Herren",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -403,14 +355,94 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "beim Lieferanten ausverkauft",
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "automatischer-lockenstab-mit-infrarot-technolo-092096",
+   "titel": "Automatischer Lockenstab mit Infrarot-Technologie",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
   },
   {
-   "handle": "lidschatten-deborah-n-05-bb265249",
-   "titel": "Lidschatten Deborah Nº 05",
+   "handle": "faltbares-36w-solarpanel-fur-outdoor-626600",
+   "titel": "Faltbares 36W Solarpanel für Outdoor",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": "faltbares-20w-solarpanel-098ae1",
+   "ersatz_art": "Zwilling (Ähnlichkeit 0.67)"
+  },
+  {
+   "handle": "seiden-satin-haarhaube-fur-die-nacht-205378",
+   "titel": "Seiden-Satin-Haarhaube für die Nacht",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "personalisierbare-kopfhorer-a8ab40",
+   "titel": "Personalisierbare Kopfhörer",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "kostum-prinzessin-rosalia-fgssck4660",
+   "titel": "Kostüm Prinzessin Rosalia",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "bewusst nicht bei Google (Kostüm)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "paul-hewitt-armband-r-23m-s0397548",
+   "titel": "Paul Hewitt Armband «R-23M»",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -420,6 +452,22 @@
     "Google-Suche"
    ],
    "grund": "Lieferant beendet (BigBuy)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "fajas-colombianas-postpartum-shapewear-889346",
+   "titel": "Fajas Colombianas Postpartum Shapewear",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""
@@ -441,24 +489,8 @@
    "ersatz_art": ""
   },
   {
-   "handle": "kostum-hosenanzug-fgss3865",
-   "titel": "Kostüm Hosenanzug «Good Vibes» · 5 Designs",
-   "status": "ACTIVE",
-   "google_kanal": false,
-   "sitz": 1,
-   "korb": 0,
-   "kauf": 0,
-   "quelle": [
-    "Google-Suche"
-   ],
-   "grund": "bewusst nicht bei Google (Kostüm)",
-   "behebbar": false,
-   "ersatz": null,
-   "ersatz_art": ""
-  },
-  {
-   "handle": "kabelloser-spliss-trimmer-fur-langes-haar-353346",
-   "titel": "Kabelloser Spliss-Trimmer für langes Haar",
+   "handle": "turkis-ohrringe-fur-frauen-614800",
+   "titel": "Türkis-Ohrringe für Frauen",
    "status": "DRAFT",
    "google_kanal": false,
    "sitz": 1,
@@ -467,7 +499,39 @@
    "quelle": [
     "Google-Suche"
    ],
-   "grund": "nicht in die Schweiz lieferbar",
+   "grund": "Schaufenster (Merchant-Quote)",
+   "behebbar": false,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "waschmaschinen-untergestell-mit-rollen-2-stk-306370",
+   "titel": "Waschmaschinen-Untergestell mit Rollen (2 Stk.)",
+   "status": "DRAFT",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Grund unbekannt (kein Grund-Tag)",
+   "behebbar": true,
+   "ersatz": null,
+   "ersatz_art": ""
+  },
+  {
+   "handle": "elastischer-sitzkissenbezug-fur-stuhle-und-sof-603500",
+   "titel": "Elastischer Sitzkissenbezug für Stühle und Sofas",
+   "status": "ACTIVE",
+   "google_kanal": false,
+   "sitz": 1,
+   "korb": 0,
+   "kauf": 0,
+   "quelle": [
+    "Google-Suche"
+   ],
+   "grund": "Schaufenster (Merchant-Quote)",
    "behebbar": false,
    "ersatz": null,
    "ersatz_art": ""

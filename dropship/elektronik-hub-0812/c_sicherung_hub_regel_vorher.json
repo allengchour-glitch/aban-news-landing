@@ -1,0 +1,81 @@
+{
+ "gelesen": "2026-12-08T04:59:12Z",
+ "zweck": "Rückweg des Hub-Schnitts (Plan C): diesen Regelsatz zurückschreiben",
+ "id": "gid://shopify/Collection/689681006977",
+ "handle": "elektronik-technik",
+ "titel": "Elektronik & Technik",
+ "sortOrder": "MANUAL",
+ "updatedAt": "2026-12-08T04:05:19Z",
+ "regelsatz": {
+  "appliedDisjunctively": true,
+  "rules": [
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "elektronik"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-powerbanks"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladegeraete-netzteile"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kabellos-laden"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-ladekabel-datenkabel"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-tastaturen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-computer-maeuse"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-kopfhoerer-ohrhoerer"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-bluetooth-lautsprecher-boxen"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-beamer-heimprojektoren"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-fernbedienungen-universal"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-smart-home-geraete"
+   },
+   {
+    "column": "TAG",
+    "relation": "EQUALS",
+    "condition": "sort-konsolen-zubehoer-ladestationen"
+   }
+  ]
+ },
+ "mitglieder_aktiv_admin": 4644,
+ "mitglieder_alle_status": 6418
+}
