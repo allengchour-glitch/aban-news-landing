@@ -19022,3 +19022,14 @@ rc-offroad-drift-buggy-mit-allradantrieb-815360	1705053827679924224	7	27.76	ok	l
 taktisches-outdoor-stativ-faltbar-v8-611100	2606170823451611800	13	11.61	ok	landeseite
 externes-ssd-gehause-nvme-ngff-dual-protokoll-602100	2409210621241602300	7	5.55	ok	landeseite
 kabelloses-ladegerat-aus-bambus-und-holz-633000	2606130646441633600	7	11.18	ok	landeseite
+externes-festplatten-lesegerat-608900	2409210620391609100	7	13.21	ok	landeseite
+ferngesteuertes-kothaufen-streichspielzeug-530496	1699680339511222272	7	10.27	ok	landeseite
+multifunktionaler-auto-getrankehalter-616000	2606110721581616600	16	12.50	ok	landeseite
+sandalen-mit-chunky-heel-und-anti-kollisionssc-637700	2607310421451638300	16	17.42	ok	landeseite
+elegante-wildleder-sandalen-mit-stiletto-absat-626400	2607230428401627100	16	13.43	ok	landeseite
+riemchen-sandalen-mit-chunky-heel-631100	2607221003581631700	16	13.43	ok	landeseite
+elegante-slip-ons-mit-plissee-blockabsatz-636700	2607210906361637400	16	10.09	ok	landeseite
+m-2-nvme-ssd-usb-c-gehause-945600	1381888682700705792	16	6.80	ok	landeseite
+usb-c-7-in-1-dockingstation-628700	2411080533231628900	7	5.38	ok	landeseite
+wasserdichter-auto-tiermatte-125376	1380370817145245696	16	14.37	ok	landeseite
+kindersitz-schutzmatte-594304	1380317215890477056	16	15.70	ok	landeseite

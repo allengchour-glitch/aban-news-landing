@@ -20048,3 +20048,10 @@ gid://shopify/Product/16770475393415	16->0	Sportwaistbag mit Schräggriff – 20
 gid://shopify/Product/16770477359495	19->1	Grosses Diagonal-Wallet für Damen
 gid://shopify/Product/16770479948167	29->2	Trapezförmige PU-Handtasche mit Bambusgriff
 gid://shopify/Product/16770480570759	154->1	Portemonnaie aus Rindsleder mit RFID-Schutz
+gid://shopify/Product/16770688713095	52->3	Business-Schuh mit spitzem Zeh aus Echtleder
+gid://shopify/Product/16770698609031	34->1	Mesh-Sneaker für Herren · 39–46
+gid://shopify/Product/16770787049863	29->0	Teleskopische Wasserbürste für Autowäsche
+gid://shopify/Product/16770792685959	17->0	Multifunktionale Winkelschere aus Stahl
+gid://shopify/Product/16770827059591	9->0	Perlenarmband 14 K Gold
+gid://shopify/Product/16770877227399	75->0	Corduroy Sofabezug – Katzenfest – inkl. passender Kissenhüll
+gid://shopify/Product/16771021734279	84->1	Dünnes Leinen-Baumwoll-Shirt für Herren
