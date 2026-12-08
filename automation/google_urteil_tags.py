@@ -1085,6 +1085,16 @@ def gruppe_ausschluss(m, c):
             plan = m.waehle(nur_klasse(k, 3), JETZT_T)
             c.gleich(f"C {gruppe} «{k}»: nichts genommen", plan["urteile"], [])
             c.gleich(f"C {gruppe} «{k}»: bekannt harmlos, also nicht unzugeordnet", plan["unzugeordnet"], [])
+    # Beinahe-Treffer: «bekannt harmlos» gilt EXAKT (und «Personalized advertising:» mit Doppelpunkt am Anfang). Alles andere ist UNBEKANNT und muss als UNZUGEORDNET warnen —
+    # nie still als harmlos verschwinden (ein Teilstring- oder «image»-Treffer würde eine neue Richtlinienklasse verschlucken).
+    for warum, name in (("Zusatz nach Doppelpunkt", "Image under review: adult"), ("Kleinschreibung", "image under review"), ("Leerzeichen am Ende", "Image under review "),
+                        ("Mehrzahl", "Unable to show images"), ("Teilstück einer Bildklasse", "Promotional overlay"), ("Teilstück eines Wartezustands", "Item pending"),
+                        ("Demand-Gen-Klasse mit Zusatz", "Inappropriate image: weapons"), ("Teilstück «Image processing»", "Image processing"),
+                        ("Seitenfehler mit Zusatz", "Product page unavailable in Search"), ("andere Schreibweise «Personalised»", "Personalised advertising: Sexual interests"),
+                        ("«Personalized advertising» ohne Doppelpunkt", "Personalized advertising"), ("«Personalized» nicht am Anfang", "Not Personalized advertising: x"),
+                        ("neue Bildklasse mit «image» im Namen", "Adult image detected"), ("neue Klasse mit «image» in Grossschreibung", "IMAGE policy violation")):
+        plan = m.waehle(nur_klasse(name, 3), JETZT_T)
+        c.gleich(f"C Beinahe-Treffer ({warum}) «{name}»: nichts genommen, genau 1 als UNZUGEORDNET gemeldet (nicht still harmlos)", (plan["urteile"], len(plan["unzugeordnet"])), ([], 1))
     s = echter_stand()
     s["klassen"], s["handles"], s["ziel_leer"] = {}, {}, {}
     c.gleich("C die getrennten Töpfe (nur_personalisiert, wartet, nur_demand_gen) werden nie gelesen", m.waehle(s, JETZT_T)["urteile"], [])
@@ -1100,6 +1110,17 @@ def gruppe_unzugeordnet(m, c):
         plan = m.waehle(nur_klasse(name, 2), JETZT_T)
         c.gleich(f"D Schreibweise «{name}»: exakt statt normalisiert → nichts genommen, 1 unzugeordnet", (plan["urteile"], len(plan["unzugeordnet"])), ([], 1))
         c.wahr(f"D Schreibweise «{name}»: der Hinweis nennt die Tabellenklasse", plan["unzugeordnet"] and "Restricted adult content" in plan["unzugeordnet"][0][2])
+    # «Namen EXAKT» (Kernregel der Tabelle): jede Abweichung ist eine UNBEKANNTE Klasse. Die Fälle fangen Matcher per Teilstring, Präfix, umgekehrtem Teilstring, strip() und Unicode-Glättung.
+    feindlich = (("Leerzeichen am Ende", "Restricted adult content "), ("Leerzeichen am Anfang", " Restricted adult content"), ("Tab am Ende", "Restricted adult content\t"),
+                 ("Zeilenumbruch am Ende", "Restricted adult content\n"), ("Punkt am Ende", "Restricted adult content."), ("geschütztes Leerzeichen (NBSP)", "Restricted adult content\u00a0"),
+                 ("Nullbreiten-Leerzeichen", "Restricted adult content\u200b"), ("kyrillisches «с» statt «c»", "Restricted adult \u0441ontent"), ("doppeltes Leerzeichen", "Restricted  adult content"),
+                 ("Unterklasse nach Doppelpunkt", "Restricted adult content: nudity"), ("andere Tabellenklasse mit Unterklasse", "Adult-oriented content: nudity"),
+                 ("Verneinung davor und Wort danach", "Not Illegal drugs policy"), ("Oberklasse (Präfix)", "Illegal drugs and drug paraphernalia"), ("Teilstück «adult content»", "adult content"),
+                 ("Teilstück «Illegal»", "Illegal"), ("Teilstück «Restricted»", "Restricted"), ("Unicode-Bindestrich statt «-»", "Adult\u2010oriented content"),
+                 ("Grossschreibung nur des ersten Worts", "RESTRICTED adult content"))
+    for warum, name in feindlich:
+        plan = m.waehle(nur_klasse(name, 2), JETZT_T)
+        c.gleich(f"D exakt, {warum}: nichts genommen, genau 1 unzugeordnet", (plan["urteile"], len(plan["unzugeordnet"])), ([], 1))
     plan = m.waehle(nur_klasse("Tobacco products", 2), JETZT_T)
     c.gleich("D «Tobacco products» (nicht in der Tabelle): unzugeordnet", ([u[0] for u in plan["urteile"]], plan["unzugeordnet"][0][:2]), ([], ("Tobacco products", 2)))
     s = nur_klasse("Restricted adult content", 3)
@@ -1172,9 +1193,37 @@ def gruppe_tore(m, c):
     s = nur_klasse("Restricted adult content", 400)
     s["handles"]["Restricted adult content"] = [f"h-{i}" for i in range(300)]
     c.wirft("E7 HANDLES_MAX 300 erreicht (300 von 400)", lambda: m.waehle(s, jetzt), V, ("abgeschnitten",))
+    # Die Gegenrichtung: MEHR Handles als Meldungen kann die Wache nicht liefern (ein Handle je Meldung) — ein Stand von Hand mit Überzahl taggt sonst nie gezählte Produkte
+    for n_h, name in ((4, "ein Handle zu viel"), (5, "zwei Handles zu viel"), (30, "Vielfaches")):
+        s = nur_klasse("Restricted adult content", 3)
+        s["handles"]["Restricted adult content"] = [f"a-{i}" for i in range(n_h)]
+        c.wirft(f"E7b {name} ({n_h} Handles für 3 Meldungen): verweigert, nichts getaggt", lambda: m.waehle(s, jetzt), V, ("widersprüchlich", "Handles", "mehr Handles als Meldungen"))
+    s = nur_klasse("Restricted adult content", 3)
+    s["handles"]["Restricted adult content"] = ["a-1", "a-1", "b-2", "b-3"]
+    c.wirft("E7b vier Einträge mit Dublette für 3 Meldungen: auch verweigert (die Zahl der Einträge zählt, nicht die der verschiedenen Handles)", lambda: m.waehle(s, jetzt), V, ("widersprüchlich",))
+    s = nur_klasse("Restricted adult content", 3)
+    s["handles"]["Restricted adult content"] = ["a-1", "a-1", "b-2"]
+    c.aus("E7b genau 3 Einträge (mit Dublette) für 3 Meldungen: erlaubt, 2 verschiedene Urteile", lambda: [u[0] for u in m.waehle(s, jetzt)["urteile"]], ["a-1", "b-2"])
+    s = nur_klasse("Illegal drugs", 2)
+    s["handles"]["Illegal drugs"] = ["d-1", "d-2", "d-3"]
+    c.wirft("E7b Überzahl gilt für jede Tabellenklasse (hier «Illegal drugs»)", lambda: m.waehle(s, jetzt), V, ("widersprüchlich",))
     s = nur_klasse("Restricted adult content", 3)
     del s["handles"]["Restricted adult content"]
     c.wirft("E7 handles ohne die Klasse", lambda: m.waehle(s, jetzt), V, ("handles",))
+    # ziel_leer grösser als klassen ist unmöglich (die Wache zählt « in []» je Meldung): kein «gemischt», sondern ein widersprüchlicher Stand
+    for z, name in ((4, "um eins"), (7, "deutlich")):
+        s = nur_klasse("Restricted adult content", 3)
+        s["ziel_leer"]["Restricted adult content"] = z
+        c.wirft(f"E7c ziel_leer {z} grösser als klassen 3 ({name}): verweigert, nichts getaggt", lambda: m.waehle(s, jetzt), V, ("ziel_leer", "grösser", "widersprüchlich"))
+    s = nur_klasse("Restricted adult content", 3)
+    s["ziel_leer"]["Restricted adult content"] = 2
+    plan = m.waehle(s, jetzt)
+    c.gleich("E7c Gegenprobe: 2 von 3 («gemischt») ist erlaubt und taggt nichts", (plan["urteile"], len(plan["unzugeordnet"])), ([], 1))
+    # Handle-Format gilt für JEDES Handle der Liste, nicht nur für eines an einer Stelle
+    for pos, liste in (("am Anfang", ["Ärmel", "gut-1", "gut-2"]), ("in der Mitte", ["gut-1", "Ärmel", "gut-2"]), ("am Ende", ["gut-1", "gut-2", "Ärmel"])):
+        s = nur_klasse("Restricted adult content", 3)
+        s["handles"]["Restricted adult content"] = liste
+        c.wirft(f"E8b ungültiges Handle {pos} der Liste → verweigert", lambda: m.waehle(s, jetzt), V, ("Handle ungültig",))
     s = nur_klasse("Restricted adult content", 3)
     s["handles"]["Restricted adult content"] = "a,b,c"
     c.wirft("E7 handles-Eintrag keine Liste", lambda: m.waehle(s, jetzt), V, ("Liste",))
@@ -1197,12 +1246,40 @@ def gruppe_tore(m, c):
     s = echter_stand()
     del s["klassen"]["Restricted adult content"]
     c.wirft("E9 Tabellenklasse in ziel_leer/handles, aber nicht in klassen", lambda: m.waehle(s, jetzt), V, ("widersprüchlich",))
+    # «widersprüchlich» gilt auch, wenn die Klasse nur in handles ODER nur in ziel_leer steht (nicht nur, wenn sie in beiden steht), und für jede der drei Tabellenklassen
+    for klasse in ("Restricted adult content", "Adult-oriented content", "Illegal drugs"):
+        s = echter_stand()
+        s["klassen"].pop(klasse, None), s["ziel_leer"].pop(klasse, None), s["handles"].pop(klasse, None)
+        s["handles"][klasse] = ["x-1"]
+        c.wirft(f"E9b «{klasse}» nur in handles (nicht in klassen, nicht in ziel_leer)", lambda: m.waehle(s, jetzt), V, ("widersprüchlich",))
+        s = echter_stand()
+        s["klassen"].pop(klasse, None), s["ziel_leer"].pop(klasse, None), s["handles"].pop(klasse, None)
+        s["ziel_leer"][klasse] = 1
+        c.wirft(f"E9b «{klasse}» nur in ziel_leer (nicht in klassen, nicht in handles)", lambda: m.waehle(s, jetzt), V, ("widersprüchlich",))
     s = echter_stand()
     s["klassen"]["Restricted adult content"] = "drei"
     c.wirft("E9 klassen-Wert keine Zahl", lambda: m.waehle(s, jetzt), V, ("keine Zahl",))
     s = echter_stand()
     s["ziel_leer"]["Restricted adult content"] = "3"
     c.wirft("E9 ziel_leer-Wert keine Zahl", lambda: m.waehle(s, jetzt), V, ("keine Zahl",))
+    # Zahlenwerte: True/False sind in Python «int» und dürfen nie als Anzahl durchgehen; negative und gebrochene Zahlen ebenso; 0 ist dagegen eine gültige Anzahl (Untergrenze)
+    for name, wert in (("True", True), ("False", False), ("negativ", -1), ("gebrochen", 1.0), ("None", None), ("Liste", [1])):
+        s = nur_klasse("Restricted adult content", 1)    # in der Stand-Lage wäre ein True als «1» durchgegangen und hätte probe-0 getaggt
+        s["klassen"]["Restricted adult content"] = wert
+        c.wirft(f"E9c klassen-Wert {name} (Tabellenklasse) → keine Zahl", lambda: m.waehle(s, jetzt), V, ("klassen[", "keine Zahl"))
+        s = nur_klasse("Guns and Parts", 1)
+        s["klassen"]["Guns and Parts"] = wert
+        c.wirft(f"E9c klassen-Wert {name} (unbekannte Klasse, nur die Zahlenprüfung der Schleife) → keine Zahl", lambda: m.waehle(s, jetzt), V, ("klassen[", "keine Zahl"))
+    for name, wert in (("True", True), ("False", False), ("negativ", -1), ("gebrochen", 1.0), ("None", None), ("Liste", [1])):
+        s = nur_klasse("Restricted adult content", 1)
+        s["ziel_leer"]["Restricted adult content"] = wert
+        c.wirft(f"E9c ziel_leer-Wert {name} → keine Zahl", lambda: m.waehle(s, jetzt), V, ("ziel_leer[", "keine Zahl"))
+    s = nur_klasse("Restricted adult content", 0)
+    c.aus("E9c klassen-Wert 0 (und ziel_leer 0, handles leer) ist eine gültige Anzahl: keine Urteile, keine Verweigerung", lambda: m.waehle(s, jetzt)["urteile"], [])
+    s = nur_klasse("Restricted adult content", 3, mit_ziel=False)
+    s["ziel_leer"] = {"Restricted adult content": 0}
+    plan = m.waehle(s, jetzt)
+    c.gleich("E9c ziel_leer-Wert 0 (ausdrücklich eingetragen) ist gültig: benannte Ziele, nichts genommen", (plan["urteile"], plan["benannte_ziele"]), ([], [("Restricted adult content", 3)]))
     # Verweigerung: Exit 3 und Grund auf der Konsole
     puffer = io.StringIO()
     with contextlib.redirect_stdout(puffer):
@@ -1309,6 +1386,17 @@ def gruppe_ablauf(m, c):
     erg = m.ablauf(doppelt, shop7, led7, scharf=True, ausgabe=keine)
     c.gleich("F8 zwei Urteile, ein Tag: nur EIN tagsAdd, das zweite zählt als schon", (len(shop7.schreib), erg["taggen"], erg["schon"], erg["n"]), (1, 1, 1, 2))
     c.gleich("F8 im Trockenlauf ebenso (würde einmal taggen)", (lambda e: (e["taggen"], e["schon"]))(m.ablauf(doppelt, AttrappeShop(m, vier_produkte()[:1]), ausgabe=keine)), (1, 1))
+    # F11: die Vorgabe «scharf=False» wirkt in JEDEM Zweig — auch wo schon ein Ledger übergeben ist: kein Ledger-Eintrag für «schon» und «fehlt», keine Schreibabfrage
+    c.gleich("F11 Vorgabe scharf=False bei ablauf() und zurueck_lauf() (nicht True)", (inspect.signature(m.ablauf).parameters["scharf"].default, inspect.signature(m.zurueck_lauf).parameters["scharf"].default), (False, False))
+    for name, mit_kw in (("ohne scharf-Argument (Vorgabe)", False), ("scharf=False ausdrücklich", True)):
+        led11 = m.Ledger(None)
+        prod = vier_produkte()[:2]
+        prod[0]["tags"].append("google-gesperrt-adult")      # Urteil 0: Tag schon da → «schon»; Urteil 1: taggbar; Urteile 2, 3: Produkt fehlt → «fehlt»
+        shop11 = AttrappeShop(m, prod)
+        zeilen11 = []
+        erg11 = m.ablauf(urteile, shop11, led11, scharf=False, ausgabe=zeilen11.append) if mit_kw else m.ablauf(urteile, shop11, led11, ausgabe=zeilen11.append)
+        c.gleich(f"F11 Trockenlauf {name}: schon/fehlt/taggen gezählt, aber weder Schreibabfrage noch Ledger-Zeile", (erg11["schon"], erg11["fehlt"], erg11["taggen"], shop11.schreib, led11.zeilen), (1, 2, 1, [], []))
+        c.wahr(f"F11 Trockenlauf {name}: die Ausgabe nennt «schon getaggt», «FEHLT» und «würde taggen»", any("schon getaggt" in z for z in zeilen11) and any("FEHLT" in z for z in zeilen11) and any("würde taggen" in z for z in zeilen11))
     # F9: scharf ohne Ledger ist ein Programmierfehler
     c.wirft("F9 scharf ohne Ledger", lambda: m.ablauf(urteile, AttrappeShop(m, vier_produkte()), None, scharf=True, ausgabe=keine), ValueError, ("Ledger",))
     # F10: verschiedene Tags am selben Produkt
@@ -1359,6 +1447,18 @@ def gruppe_zurueck(m, c):
     erg = m.zurueck_lauf(led2b, shop2, scharf=True, ausgabe=zeilen.append)
     c.gleich("G5 Produkt fehlt: gemeldet, kein tagsRemove, Ledger bekommt «fehlt»", (erg["fehlt"], erg["entfernt"], [z["aktion"] for z in led2b.zeilen]), (1, 0, ["getaggt", "fehlt"]))
     c.wahr("G5 die Ausgabe nennt das fehlende Handle", any("FEHLT" in z and ECHTE_HANDLES[1] in z for z in zeilen))
+    # G2b/G2c: der Rückweg OHNE scharf (Vorgabe, und ausdrücklich scharf=False) verändert in KEINEM Zweig Shop oder Ledger — auch nicht bei «Tag schon weg» und «Produkt fehlt»
+    for name, mit_kw in (("ohne scharf-Argument (Vorgabe)", False), ("scharf=False ausdrücklich", True)):
+        led5 = m.Ledger(None)
+        shop5 = AttrappeShop(m, vier_produkte()[:3])
+        m.ablauf(urteile[:3], shop5, led5, scharf=True, ausgabe=keine)                 # drei eigene Tags laut Ledger
+        shop5.p[ECHTE_HANDLES[0]]["tags"].remove("google-gesperrt-adult")             # (a) Tag von Hand schon entfernt
+        del shop5.p[ECHTE_HANDLES[1]]                                                  # (b) Produkt fehlt
+        zeilen_vorher, schreib_vorher, zeilen5 = [dict(z) for z in led5.zeilen], len(shop5.schreib), []
+        erg5 = m.zurueck_lauf(led5, shop5, scharf=False, ausgabe=zeilen5.append) if mit_kw else m.zurueck_lauf(led5, shop5, ausgabe=zeilen5.append)
+        c.gleich(f"G2b Rückweg {name}: «schon weg» 1, «fehlt» 1, «würde entfernen» 1", (erg5["schon_weg"], erg5["fehlt"], erg5["entfernt"]), (1, 1, 1))
+        c.gleich(f"G2b Rückweg {name}: Ledger und Shop unverändert (keine zurueck-, keine fehlt-Zeile, kein tagsRemove)", ([dict(z) for z in led5.zeilen], len(shop5.schreib)), (zeilen_vorher, schreib_vorher))
+        c.wahr(f"G2b Rückweg {name}: die Ausgabe nennt alle drei Fälle", any("Tag schon weg" in z for z in zeilen5) and any("FEHLT" in z for z in zeilen5) and any("würde entfernen" in z for z in zeilen5))
     # Rücklesen negativ im Rückweg
     led3 = m.Ledger(None)
     shop3 = AttrappeShop(m, vier_produkte()[:1])
@@ -1764,6 +1864,236 @@ def gruppe_kreuz(m, c):
     c.gleich("X3 dito «Adult-oriented content» und «Illegal drugs» (Googles Schreibweise)", (w.klasse("Adult-oriented content in [] [CH]."), w.klasse("Illegal drugs in [] [CH].")), ("Adult-oriented content", "Illegal drugs"))
 
 
+def gruppe_live(m, c):
+    """Live-Prüfung des Urteils (Prüferbefund 08.12.2026): urteil_lage() ordnet jedes Urteil nach dem, was Google JETZT am Produkt meldet; ablauf() taggt kein aufgehobenes Urteil und zählt die drei Lagen getrennt."""
+    keine = lambda _t: None  # noqa: E731
+    RAC, AOC = "Restricted adult content", "Adult-oriented content"
+    V = m.Verweigerung
+
+    def prod(meldungen, im_kanal=True):
+        return {"id": "gid://shopify/Product/9", "handle": "x", "status": "ACTIVE", "tags": [], "im_kanal": im_kanal, "meldungen": meldungen}
+    lagen = (
+        ("Meldung steht, Produkt im Kanal", prod([LIVE_MELDUNG[RAC]]), RAC, "bestaetigt"),
+        ("Meldung steht, Produkt ausserhalb des Kanals (der Beleg zählt, nicht das Kanal-Flag)", prod([LIVE_MELDUNG[RAC]], False), RAC, "bestaetigt"),
+        ("Meldung unter mehreren (Shaper: vier Meldungen, drei davon fremd)", prod(SHAPER_MELDUNGEN), RAC, "bestaetigt"),
+        ("Meldung ohne Länderangabe zählt (wie in der Wache)", prod(["Restricted adult content in []."]), RAC, "bestaetigt"),
+        ("«Adult-oriented content» live", prod([LIVE_MELDUNG[AOC]]), AOC, "bestaetigt"),
+        ("«Illegal drugs» live", prod([LIVE_MELDUNG["Illegal drugs"]], False), "Illegal drugs", "bestaetigt"),
+        ("keine Meldung, Produkt im Kanal: Google würde sie zeigen → weg", prod([]), RAC, "weg"),
+        ("keine Meldung, Produkt ausserhalb des Kanals: nicht prüfbar", prod([], False), RAC, "nicht_pruefbar"),
+        ("andere Tabellenklasse, im Kanal → weg", prod([LIVE_MELDUNG[AOC]]), RAC, "weg"),
+        ("andere Tabellenklasse, ausserhalb → nicht prüfbar", prod([LIVE_MELDUNG[AOC]], False), RAC, "nicht_pruefbar"),
+        ("nur fremde Meldungen (Bild, Personalisierung, Anzeigen), im Kanal → weg", prod([m_ for m_ in SHAPER_MELDUNGEN if m_ != LIVE_MELDUNG[RAC]]), RAC, "weg"),
+        ("benannte Ziele statt « in []» → weg", prod(["Restricted adult content in [Free_listings,Shopping_ads] [CH]."]), RAC, "weg"),
+        ("nur Anzeigen «[Shopping_ads]» → weg", prod(["Restricted adult content in [Shopping_ads] [CH]."]), RAC, "weg"),
+        ("nur Ausland (LI): trifft die Schweiz nicht → weg", prod(["Restricted adult content in [] [LI]."]), RAC, "weg"),
+        ("Unterklasse «Restricted adult content: nudity» ist nicht die Klasse → weg", prod(["Restricted adult content: nudity in [] [CH]."]), RAC, "weg"),
+        ("Klasse nur als Teil einer längeren Klasse («Not Restricted …») → weg", prod(["Not Restricted adult content in [] [CH]."]), RAC, "weg"),
+    )
+    for name, p_, klasse, soll in lagen:
+        c.aus(f"P1 urteil_lage: {name}", lambda: m.urteil_lage(p_, klasse), soll)
+    urteile = m.waehle(echter_stand(), JETZT_T)["urteile"]
+    # P2: die drei Lagen getrennt gezählt (Standardfall: Shaper und Porenreiniger im Kanal MIT Meldung, Sticker und Massageöl ausserhalb)
+    erg = m.ablauf(urteile, AttrappeShop(m, vier_produkte()), m.Ledger(None), ausgabe=keine)
+    c.gleich("P2 Standardfall: 4 würden getaggt, davon 2 live bestätigt und 2 nicht prüfbar, keines weg", (erg["taggen"], erg["bestaetigt"], erg["nicht_pruefbar"], erg["weg"]), (4, 2, 2, 0))
+    # P3: der Kanarienvogel des Prüfers — das Urteil steht im Stand, live ist die Meldung weg, das Produkt steht im Kanal → NICHT taggen
+    live_weg = vier_produkte(meldungen=[[], [], [], [LIVE_MELDUNG[AOC]]])
+    zeilen = []
+    erg = m.ablauf(urteile, AttrappeShop(m, live_weg), m.Ledger(None), ausgabe=zeilen.append)
+    c.gleich("P3 Trockenlauf: der Shaper (im Kanal, Meldung weg) würde NICHT getaggt, die drei anderen schon", (erg["taggen"], erg["weg"], erg["bestaetigt"], erg["nicht_pruefbar"]), (3, 1, 1, 2))
+    c.wahr("P3 die Ausgabe sagt für den Shaper «NICHT getaggt» und nennt die Lage «Meldung weg»", any(ECHTE_HANDLES[0] in z and "NICHT getaggt" in z and "Meldung weg" in z for z in zeilen))
+    c.wahr("P3 die Zeilen der anderen drei sagen «würde taggen»", sum(1 for z in zeilen if "würde taggen" in z) == 3)
+    shop = AttrappeShop(m, live_weg)
+    led = m.Ledger(None)
+    erg = m.ablauf(urteile, shop, led, scharf=True, ausgabe=keine)
+    c.gleich("P3 scharf: genau drei tagsAdd, keines für den Shaper; im Ledger kein Shaper; am Shaper kein Tag", (sorted(s[1] for s in shop.schreib), [z["handle"] for z in led.zeilen], "google-gesperrt-adult" in shop.p[ECHTE_HANDLES[0]]["tags"]),
+             (sorted(f"gid://shopify/Product/{100 + i}" for i in (1, 2, 3)), ECHTE_HANDLES[1:], False))
+    c.gleich("P3 scharf: Exit 0 (ein aufgehobenes Urteil ist kein Fehler)", m.exitcode(erg), 0)
+    # P4: Träger MIT Tag und aufgehobener Meldung: bleibt «schon getaggt» (nichts zu schreiben), wird aber als «Meldung weg» beobachtet (das Tag bleibt: Freigabe ist eine Entscheidung)
+    alle_kanal = vier_produkte(tags=("dropship", "google-gesperrt-adult"), im_kanal=(True, True, True, True), meldungen=[[], [], [], []])
+    shop = AttrappeShop(m, alle_kanal)
+    erg = m.ablauf(urteile, shop, m.Ledger(None), ausgabe=keine)
+    c.gleich("P4 alle vier tragen das Tag, Google nennt keine Meldung mehr: 4 schon getaggt, 4 Meldung weg, nichts zu schreiben", (erg["schon"], erg["weg"], erg["taggen"], shop.schreib), (4, 4, 0, []))
+    # P5: fremde Klasse in der Live-Meldung: das Urteil «Restricted adult content» wird vom Beleg «Illegal drugs» nicht bestätigt
+    shop = AttrappeShop(m, vier_produkte(meldungen=[[LIVE_MELDUNG["Illegal drugs"]], [], [], [LIVE_MELDUNG[AOC]]]))
+    erg = m.ablauf(urteile[:1], shop, m.Ledger(None), scharf=False, ausgabe=keine)
+    c.gleich("P5 am Shaper steht live nur «Illegal drugs»: sein Urteil «Restricted adult content» ist nicht bestätigt (weg), nichts zu taggen", (erg["weg"], erg["taggen"]), (1, 0))
+    # P6: die Wache ist die Quelle der Auslegung — fehlt sie oder eine ihrer Funktionen, verweigert das Werkzeug VOR jedem Schreiben (nicht: «alles bestätigt» oder «alles weg»)
+
+    class KeinImport:
+        @staticmethod
+        def import_module(name):
+            raise ImportError("Probe: nicht da")
+
+    class OhneFunktionen:
+        @staticmethod
+        def import_module(name):
+            return types.SimpleNamespace(einordnen=lambda t: "blocker")
+    with patcht(m, importlib=KeinImport):
+        c.wirft("P6 Wache nicht ladbar → Verweigerung mit Grund", lambda: m.urteil_lage(prod([LIVE_MELDUNG[RAC]]), RAC), V, ("google_feedback_wache", "nicht ladbar", "Probe: nicht da"))
+        shop = AttrappeShop(m, vier_produkte())
+        c.wirft("P6 …ablauf() verweigert VOR dem ersten Schreiben", lambda: m.ablauf(urteile, shop, m.Ledger(None), scharf=True, ausgabe=keine), V, ("nicht ladbar",))
+        c.gleich("P6 …es wurde nichts geschrieben", shop.schreib, [])
+    with patcht(m, importlib=OhneFunktionen):
+        c.wirft("P6 Wache ohne klasse()/ZIEL_LEER → Verweigerung, die beide nennt", lambda: m.urteil_lage(prod([LIVE_MELDUNG[RAC]]), RAC), V, ("klasse", "ZIEL_LEER", "nicht live prüfbar"))
+    # P7: product.feedback → Meldungstexte der App «Google & YouTube»
+    c.gleich("P7 _meldungen(None) (kein Feedback, z. B. ausserhalb des Kanals) → []", m._meldungen(None), [])
+    c.gleich("P7 _meldungen: leere Details → []", m._meldungen({"details": []}), [])
+    gemischt = {"details": [{"app": {"title": "Shop"}, "messages": [{"message": "a"}]}, {"app": {"title": "Google & YouTube"}, "messages": [{"message": "b"}, {"message": "c"}]},
+                            {"app": None, "messages": [{"message": "d"}]}, {"app": {"title": "google & youtube"}, "messages": [{"message": "e"}]}]}
+    c.gleich("P7 _meldungen: nur die App «Google & YouTube» (exakt), keine andere, keine ohne App", m._meldungen(gemischt), ["b", "c"])
+    c.gleich("P7 _meldungen: messages null → leer, kein Fehler", m._meldungen({"details": [{"app": {"title": "Google & YouTube"}, "messages": None}]}), [])
+    c.gleich("P7 die App-Titel-Konstante ist der der Wache", m.GOOGLE_APP, "Google & YouTube")
+    for name, schlecht in (("details keine Liste", {"details": "x"}), ("details null", {"details": None}), ("feedback kein Objekt", ["x"]), ("Detail kein Objekt", {"details": ["x"]}),
+                           ("messages keine Liste", {"details": [{"app": {"title": "Google & YouTube"}, "messages": "x"}]}),
+                           ("Meldung kein Objekt", {"details": [{"app": {"title": "Google & YouTube"}, "messages": ["x"]}]}),
+                           ("Meldungstext keine Zeichenkette", {"details": [{"app": {"title": "Google & YouTube"}, "messages": [{"message": 5}]}]}),
+                           ("app falscher Typ", {"details": [{"app": "x", "messages": []}]})):
+        c.wirft(f"P7 unerwartete Feedback-Form ({name}) → ShopFehler (nie still «keine Meldung»)", lambda: m._meldungen(schlecht), m.ShopFehler, ("unerwartete",))
+    c.wahr("P7 nur die Lese-Abfrage nach dem Handle fragt feedback ab (das Rücklesen nach dem Schreiben nicht)", "feedback" in m.Q_LESEN_HANDLE and "feedback" not in m.Q_LESEN_ID)
+    c.gleich("P7 _produkt(mit_urteil=False) trägt kein «meldungen»-Feld (das Rücklesen braucht keines)", "meldungen" in m._produkt({"id": "1", "handle": "x", "status": "ACTIVE", "tags": [], "publishedOnPublication": True}), False)
+    c.wirft("P7 _produkt(mit_urteil=True) ohne feedback-Schlüssel → ShopFehler", lambda: m._produkt({"id": "1", "handle": "x", "status": "ACTIVE", "tags": [], "publishedOnPublication": True}, mit_urteil=True),
+            m.ShopFehler, ("feedback",))
+
+
+def gruppe_gedaechtnis(m, c):
+    """Gedächtnis (Prüferbefund 08.12.2026): ein Urteil überlebt den Wache-Scan, der den Stand überschreibt, bis es erledigt ist; es taggt nichts, was erledigt oder zurückgenommen ist."""
+    keine = lambda _t: None  # noqa: E731
+    V = m.Verweigerung
+    S1, S2, S3 = "2026-12-07T13:47Z", "2026-12-06T13:47Z", "2026-12-08T09:47Z"
+    RAC, AOC, ILL = "Restricted adult content", "Adult-oriented content", "Illegal drugs"
+    jetzt = JETZT_T
+    # M1: Datei, Zustände, nur anhängen
+    with wegwerf_verzeichnis() as td:
+        pfad = os.path.join(td, "g.tsv")
+        g = m.Gedaechtnis(pfad).lesen()
+        c.gleich("M1 fehlende Datei: leer, nichts offen, keine Datei angelegt", (g.zeilen, g.offen(), os.path.exists(pfad)), ([], [], False))
+        c.gleich("M1 vormerken: zwei neue Zeilen", g.vormerken([("h-1", RAC), ("h-2", AOC)], S1), 2)
+        c.gleich("M1 vormerken: derselbe Stand noch einmal schreibt nichts", g.vormerken([("h-1", RAC), ("h-2", AOC)], S1), 0)
+        c.gleich("M1 vormerken: ein anderer Stand schreibt eine neue Zeile", g.vormerken([("h-1", RAC)], S2), 1)
+        roh = open(pfad, encoding="utf-8").read().splitlines()
+        c.gleich("M1 drei Zeilen, fünf Spalten in fester Reihenfolge (Zeit, Stand, Handle, Klasse, Zustand)", (len(roh), len(roh[0].split("\t")), roh[0].split("\t")[1:]), (3, 5, [S1, "h-1", RAC, "gesehen"]))
+        c.wahr("M1 die Zeit ist UTC im Format JJJJ-MM-TTThh:mm:ssZ", m.ZEIT_MUSTER.fullmatch(roh[0].split("\t")[0]))
+        c.gleich("M1 offen(): drei Einträge in der Reihenfolge ihres ersten Auftretens", [(z["handle"], z["klasse"], z["stand"]) for z in g.offen()], [("h-1", RAC, S1), ("h-2", AOC, S1), ("h-1", RAC, S2)])
+        c.gleich("M1 erledigen(): schliesst BEIDE Stände dieses Urteils (2 Zeilen), das andere Urteil bleibt offen", (g.erledigen("h-1", RAC), [(z["handle"], z["stand"]) for z in g.offen()]), (2, [("h-2", S1)]))
+        c.gleich("M1 erledigen() eines Urteils ohne offenen Eintrag schreibt nichts", g.erledigen("h-1", RAC), 0)
+        c.gleich("M1 nur anhängen: die ersten drei Zeilen sind unverändert", open(pfad, encoding="utf-8").read().splitlines()[:3], roh)
+        neu = m.Gedaechtnis(pfad).lesen()
+        c.gleich("M1 neu gelesen: derselbe Zustand (5 Zeilen, nur h-2 offen)", (len(neu.zeilen), [(z["handle"], z["stand"]) for z in neu.offen()]), (5, [("h-2", S1)]))
+        c.gleich("M1 ein erledigter Eintrag öffnet sich nie von selbst: vormerken() desselben Stands schreibt nichts, egal in welchem Zustand", g.vormerken([("h-1", RAC)], S1), 0)
+        c.gleich("M1 …ein NEUER Stand öffnet einen neuen Eintrag (das Urteil ist wieder da)", (g.vormerken([("h-1", RAC)], S3), [(z["handle"], z["stand"]) for z in g.offen()]), (1, [("h-2", S1), ("h-1", S3)]))
+        with open(pfad, "a", encoding="utf-8") as f:
+            f.write("\n   \n")
+        c.gleich("M1 Leerzeilen werden übergangen, nicht als kaputt gemeldet", len(m.Gedaechtnis(pfad).lesen().zeilen), 6)
+        c.wirft("M1 vormerken() mit Handle in Grossbuchstaben → ValueError (kein Eintrag ausser der Reihe)", lambda: g.vormerken([("H-1", RAC)], S1), ValueError)
+        c.wirft("M1 vormerken() mit leerer Klasse → ValueError", lambda: g.vormerken([("h-9", "")], S1), ValueError)
+        c.wirft("M1 vormerken() mit Stand ohne Format → ValueError", lambda: g.vormerken([("h-9", RAC)], "gestern"), ValueError)
+        c.wirft("M1 _anhaengen() mit Zustand ausserhalb der Liste → ValueError", lambda: g._anhaengen("geloescht", S1, "h-9", RAC), ValueError)
+        c.wirft("M1 _anhaengen() mit Tab in der Klasse → ValueError", lambda: g._anhaengen("gesehen", S1, "h-9", "a\tb"), ValueError)
+        # M2: kaputte Zeilen
+        gut = "\t".join(["2026-12-08T01:00:00Z", S1, "h-1", RAC, "gesehen"])
+        kaputt = os.path.join(td, "kaputt.tsv")
+        for name, zeile in (("zu wenige Spalten", "\t".join(["2026-12-08T01:00:00Z", S1, "h-1", RAC])), ("zu viele Spalten", gut + "\tx"),
+                            ("Zustand ausserhalb der Liste", gut.replace("gesehen", "geloescht")), ("Zeit ohne Sekunden", gut.replace("2026-12-08T01:00:00Z", "2026-12-08T01:00Z")),
+                            ("Stand mit Sekunden", gut.replace(S1, "2026-12-07T13:47:00Z")), ("Handle in Grossbuchstaben", gut.replace("h-1", "H-1")), ("leeres Handle", gut.replace("\th-1\t", "\t\t")),
+                            ("leere Klasse", gut.replace(RAC, "")), ("Klasse mit Leerzeichen am Rand", gut.replace(RAC, " " + RAC)), ("Zeit kein Datum", gut.replace("2026-12-08T01:00:00Z", "gestern"))):
+            with open(kaputt, "w", encoding="utf-8") as f:
+                f.write(gut + "\n" + zeile + "\n")
+            c.wirft(f"M2 kaputte Gedächtnis-Zeile ({name}) → Verweigerung mit Zeilennummer", lambda: m.Gedaechtnis(kaputt).lesen(), V, ("Zeile 2", "Gedächtnis"))
+        with open(kaputt, "w", encoding="utf-8") as f:
+            f.write(gut + "\n")
+        c.gleich("M2 eine heile Zeile wird gelesen", [(z["handle"], z["klasse"], z["zustand"]) for z in m.Gedaechtnis(kaputt).lesen().zeilen], [("h-1", RAC, "gesehen")])
+    # M3: waehle() mit Vormerkungen
+    leer = stand_mit(lambda x: (x["klassen"].pop(RAC), x["klassen"].pop(AOC), x["handles"].pop(RAC), x["handles"].pop(AOC), x["ziel_leer"].clear()))
+
+    def eintrag(h, k, stand):
+        return {"zeit": "2026-12-07T14:00:00Z", "stand": stand, "handle": h, "klasse": k, "zustand": "gesehen"}
+
+    def vor(delta):
+        return (jetzt - delta).strftime(m.STAND_FORMAT)
+    plan = m.waehle(leer, jetzt, [eintrag("m-1", RAC, S1), eintrag("m-2", AOC, S1), eintrag("m-3", ILL, S1)])
+    c.gleich("M3 der Stand ist leer, das Gedächtnis liefert drei Urteile mit den Tags der heutigen Tabelle", (plan["urteile"], plan["stand_urteile"], plan["gedaechtnis_urteile"]),
+             ([("m-1", RAC, "google-gesperrt-adult"), ("m-2", AOC, "google-gesperrt-adult"), ("m-3", ILL, "google-gesperrt-cbd")], [], [("m-1", RAC), ("m-2", AOC), ("m-3", ILL)]))
+    plan = m.waehle(echter_stand(), jetzt, [eintrag(ECHTE_HANDLES[0], RAC, S2), eintrag("m-1", RAC, S2), eintrag(ECHTE_HANDLES[0], AOC, S2)])
+    c.gleich("M3 zuerst die vier des Stands, dann das Gedächtnis; dasselbe Urteil (Handle UND Klasse) nie doppelt, dasselbe Handle mit anderer Klasse ist ein eigenes Urteil",
+             [(u[0], u[1]) for u in plan["urteile"]], [(h, RAC) for h in ECHTE_HANDLES[:3]] + [(ECHTE_HANDLES[3], AOC), ("m-1", RAC), (ECHTE_HANDLES[0], AOC)])
+    c.gleich("M3 stand_urteile = nur die vier des Stands; gedaechtnis_urteile = nur die zwei zusätzlichen", (len(plan["stand_urteile"]), plan["gedaechtnis_urteile"]), (4, [("m-1", RAC), (ECHTE_HANDLES[0], AOC)]))
+    ohne = m.waehle(echter_stand(), jetzt)
+    c.gleich("M3 ohne Vormerkungen (Vorgabe) wie bisher: vier Urteile, nichts aus dem Gedächtnis", (len(ohne["urteile"]), ohne["gedaechtnis_urteile"], ohne["verworfen"]), (4, [], []))
+    tage = datetime.timedelta
+    c.aus("M3 Fenster: 13 Tage alt zählt", lambda: [u[0] for u in m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(tage(days=13)))])["urteile"]], ["m-1"])
+    c.aus("M3 Fenster: genau 14 Tage alt zählt (verfallen ist erst, was DARÜBER liegt)", lambda: [u[0] for u in m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(tage(days=14)))])["urteile"]], ["m-1"])
+    c.aus("M3 Fenster: 14 Tage und 1 Minute alt ist verfallen (still übergangen, kein Fehler)", lambda: m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(tage(days=14, minutes=1)))])["urteile"], [])
+    c.aus("M3 Fenster: 20 Tage alt ist verfallen", lambda: m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(tage(days=20)))])["urteile"], [])
+    c.aus("M3 Zukunft: 5 Minuten (Uhrenabweichung) erlaubt", lambda: [u[0] for u in m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(-tage(minutes=5)))])["urteile"]], ["m-1"])
+    c.wirft("M3 Zukunft: 2 Stunden → Verweigerung (Uhr oder Datei falsch)", lambda: m.waehle(leer, jetzt, [eintrag("m-1", RAC, vor(-tage(hours=2)))]), V, ("Gedächtnis", "Zukunft"))
+    plan = m.waehle(leer, jetzt, [eintrag("m-1", "Personalized advertising: Sexual interests", S1)])
+    c.gleich("M3 Klasse nicht (mehr) in der Tabelle: nichts genommen, als verworfen mit Grund gemeldet", (plan["urteile"], [(h, k) for h, k, _g in plan["verworfen"]], "Tabelle" in plan["verworfen"][0][2]),
+             ([], [("m-1", "Personalized advertising: Sexual interests")], True))
+    c.wirft("M3 Handle im Gedächtnis ungültig → Verweigerung", lambda: m.waehle(leer, jetzt, [eintrag("Gross-1", RAC, S1)]), V, ("Gedächtnis", "Handle ungültig"))
+    c.wirft("M3 Stand im Gedächtnis kein Zeitpunkt → Verweigerung", lambda: m.waehle(leer, jetzt, [eintrag("m-1", RAC, "2026-13-45T25:61Z")]), V, ("Gedächtnis", "Zeitpunkt"))
+    c.aus("M3 Deckel: 30 Urteile nur aus dem Gedächtnis erlaubt", lambda: len(m.waehle(leer, jetzt, [eintrag(f"m-{i}", RAC, S1) for i in range(30)])["urteile"]), 30)
+    c.wirft("M3 Deckel: 31 Urteile aus dem Gedächtnis → verweigert (Massenereignis)", lambda: m.waehle(leer, jetzt, [eintrag(f"m-{i}", RAC, S1) for i in range(31)]), V, ("Deckel 30",))
+    c.aus("M3 Deckel gilt für Stand UND Gedächtnis zusammen: 4 + 26 = 30 erlaubt", lambda: len(m.waehle(echter_stand(), jetzt, [eintrag(f"m-{i}", RAC, S1) for i in range(26)])["urteile"]), 30)
+    c.wirft("M3 …4 + 27 = 31 → verweigert", lambda: m.waehle(echter_stand(), jetzt, [eintrag(f"m-{i}", RAC, S1) for i in range(27)]), V, ("Deckel 30",))
+    c.wirft("M3 ein unvollständiger Stand verweigert auch mit offenen Vormerkungen (die Tore des Stands gelten zuerst)",
+            lambda: m.waehle(stand_mit(lambda x: x.update({"vollstaendig": False})), jetzt, [eintrag("m-1", RAC, S1)]), V, ("unvollständig",))
+    c.wirft("M3 ein zu alter Stand verweigert auch mit offenen Vormerkungen", lambda: m.waehle(stand_mit(lambda x: x.update({"stand": "2026-12-05T13:47Z"})), jetzt, [eintrag("m-1", RAC, S1)]), V, ("älter als 36 h",))
+    # M4: Ende zu Ende auf Funktionsebene — der Stand wird überschrieben, bevor ein Lauf die Urteile taggen konnte
+    g = m.Gedaechtnis(None)
+    plan = m.waehle(echter_stand(), jetzt)
+    g.vormerken(plan["stand_urteile"], plan["stand"])        # Lauf 1 sieht die vier Urteile und merkt sie vor … und scheitert dann vor dem Taggen (z. B. Shopify nicht erreichbar)
+    jetzt2 = jetzt + datetime.timedelta(hours=13)
+    leer2 = stand_mit(lambda x: (x["klassen"].pop(RAC), x["klassen"].pop(AOC), x["handles"].pop(RAC), x["handles"].pop(AOC), x["ziel_leer"].clear(), x.update({"stand": "2026-12-08T13:47Z"})))
+    plan2 = m.waehle(leer2, jetzt2, g.offen())
+    c.gleich("M4 der überschriebene Stand kennt die vier nicht mehr, das Gedächtnis schon: vier Urteile (alle aus dem Gedächtnis)", ([u[0] for u in plan2["urteile"]], plan2["stand_urteile"], len(plan2["gedaechtnis_urteile"])), (ECHTE_HANDLES, [], 4))
+    shop, led = AttrappeShop(m, vier_produkte()), m.Ledger(None)
+    erg = m.ablauf(plan2["urteile"], shop, led, scharf=True, ausgabe=keine, gedaechtnis=g)
+    c.gleich("M4 alle vier getaggt (zwei live bestätigt, zwei nicht prüfbar) und die Vormerkungen erledigt", (erg["taggen"], erg["bestaetigt"], erg["nicht_pruefbar"], g.offen()), (4, 2, 2, []))
+    c.gleich("M4 der nächste Lauf mit demselben leeren Stand: keine Urteile mehr (erledigt ist erledigt)", m.waehle(leer2, jetzt2, g.offen())["urteile"], [])
+    # M4b: jeder Ausgang, der das Urteil ERLEDIGT, schliesst die Vormerkung; ein Fehler lässt sie offen; der Trockenlauf schliesst nichts
+    urteile = plan["urteile"]
+
+    def frisch():
+        gg = m.Gedaechtnis(None)
+        gg.vormerken(plan["stand_urteile"], plan["stand"])
+        return gg
+    prod_gemischt = vier_produkte(meldungen=[[], [], [], [LIVE_MELDUNG[AOC]]])     # 0: Meldung weg (im Kanal); 1: Tag schon da; 2: Produkt fehlt; 3: wird getaggt
+    prod_gemischt[1]["tags"].append("google-gesperrt-adult")
+    del prod_gemischt[2]
+    gg = frisch()
+    erg = m.ablauf(urteile, AttrappeShop(m, prod_gemischt), m.Ledger(None), scharf=True, ausgabe=keine, gedaechtnis=gg)
+    c.gleich("M4b scharf: Meldung weg / schon getaggt / Produkt fehlt / getaggt → alle vier Vormerkungen erledigt", (erg["weg"], erg["schon"], erg["fehlt"], erg["taggen"], gg.offen()), (1, 1, 1, 1, []))
+    gg = frisch()
+    erg = m.ablauf(urteile, AttrappeShop(m, vier_produkte(), vergisst=True), m.Ledger(None), scharf=True, ausgabe=keine, gedaechtnis=gg)
+    c.gleich("M4b Rücklesen negativ: die Vormerkungen bleiben OFFEN (der nächste Lauf versucht es wieder)", (len(erg["fehler"]), len(gg.offen())), (4, 4))
+    gg = frisch()
+    zeilen_vorher = len(gg.zeilen)
+    m.ablauf(urteile, AttrappeShop(m, prod_gemischt), m.Ledger(None), scharf=False, ausgabe=keine, gedaechtnis=gg)
+    c.gleich("M4b Trockenlauf (scharf=False) schliesst nichts, schreibt nichts ins Gedächtnis", (len(gg.zeilen), len(gg.offen())), (zeilen_vorher, 4))
+    # M5: Rückweg und Gedächtnis — ein zurückgenommenes Tag wird nicht vom Gedächtnis zurückgeholt
+    gr, led, shop = m.Gedaechtnis(None), m.Ledger(None), AttrappeShop(m, vier_produkte()[:1])
+    m.ablauf(urteile[:1], shop, led, scharf=True, ausgabe=keine)
+    gr.vormerken([(ECHTE_HANDLES[0], RAC), (ECHTE_HANDLES[0], ILL)], S1)            # zwei offene Vormerkungen am selben Handle: eine auf das Tag adult, eine auf das Tag cbd
+    n_vorher = len(gr.zeilen)
+    m.zurueck_lauf(led, shop, scharf=False, ausgabe=keine, gedaechtnis=gr)
+    c.gleich("M5 Rückweg ohne scharf schliesst nichts", (len(gr.zeilen), len(gr.offen())), (n_vorher, 2))
+    m.zurueck_lauf(led, shop, scharf=True, ausgabe=keine, gedaechtnis=gr)
+    c.gleich("M5 Rückweg scharf: die Vormerkung dieses TAGS (adult) ist erledigt, die für ein anderes Tag (cbd) bleibt offen", [(z["handle"], z["klasse"]) for z in gr.offen()], [(ECHTE_HANDLES[0], ILL)])
+    plan5 = m.waehle(leer, jetzt, gr.offen())
+    c.gleich("M5 …und das zurückgenommene Tag kommt nicht über das Gedächtnis zurück (nur das cbd-Urteil bliebe)", [(u[0], u[1]) for u in plan5["urteile"]], [(ECHTE_HANDLES[0], ILL)])
+    for name, aendere in (("Tag von Hand schon entfernt", lambda s: s.p[ECHTE_HANDLES[0]]["tags"].remove("google-gesperrt-adult")), ("Produkt fehlt", lambda s: s.p.pop(ECHTE_HANDLES[0]))):
+        g6, led6, shop6 = m.Gedaechtnis(None), m.Ledger(None), AttrappeShop(m, vier_produkte()[:1])
+        m.ablauf(urteile[:1], shop6, led6, scharf=True, ausgabe=keine)
+        g6.vormerken([(ECHTE_HANDLES[0], RAC)], S1)
+        aendere(shop6)
+        m.zurueck_lauf(led6, shop6, scharf=False, ausgabe=keine, gedaechtnis=g6)
+        c.gleich(f"M5 Rückweg ohne scharf, {name}: die Vormerkung bleibt offen (der Trockenlauf schliesst nichts)", len(g6.offen()), 1)
+        m.zurueck_lauf(led6, shop6, scharf=True, ausgabe=keine, gedaechtnis=g6)
+        c.gleich(f"M5 Rückweg scharf, {name}: die Vormerkung ist erledigt", g6.offen(), [])
+    return None
+
+
 def gruppe_aufrufe(m, c):
     """main() des echten Moduls gegen eine Attrappe: Reihenfolge der Ausgabe, Exit-Codes, letzte Zeile, kein Schreiben im Trockenlauf."""
     with wegwerf_verzeichnis() as td:
@@ -1933,7 +2263,9 @@ def gruppe_verdrahtung(m, c):
         block = "\n".join(zeilen[anf[0]:ende + 1])
         aufruf = '( cd "$REPO" && SCHARF=1 timeout 300 python3 automation/google_urteil_tags.py >> "$GUL" 2>&1 )'
         c.wahr("V2 der Aufruf: SCHARF=1, timeout 300, Log mit >> (nie >)", aufruf in block)
-        c.wahr("V2 Takt: nur wenn das Log älter als 21600 s ist", '-gt 21600' in block)
+        c.wahr("V2 Takt: wenn das Log älter als 21600 s ist ...", '-gt 21600' in block)
+        c.wahr("V2 ... ODER sofort, wenn die Wache einen neueren Stand geschrieben hat als das Log des letzten Laufs (Stand-Datei -nt Log)",
+               'GUSTAND="$REPO/dropship/_google_feedback_stand.json"' in block and '[ "$GUSTAND" -nt "$GUL" ]' in block and '|| [ "$GUSTAND" -nt "$GUL" ]' in block)
         c.wahr("V2 touch VOR dem Lauf (kein Doppelstart)", 'touch "$GUL"' in block and block.index('touch "$GUL"') < block.index(aufruf))
         c.wahr("V2 die Schlusszeile kommt in den Tick-Bericht, Exit ≠ 0 / fehlende Schlusszeile / unzugeordnet als ⚠️-Zeile",
                'echo "$GUZ"' in block and "Lauf endete mit Exit" in block and " · 0 unzugeordnet · " in block)
@@ -2088,11 +2420,17 @@ def gruppe_block(m, c):
     def py(*texte, rc=0, vorab=""):
         return vorab + "".join(f"print({t!r})\n" for t in texte) + (f"raise SystemExit({rc})\n" if rc else "")
 
-    def lauf(td, name, skript, ticks=1, alt_s=7 * 3600, kurz=None):
+    def lauf(td, name, skript, ticks=1, alt_s=7 * 3600, kurz=None, stand_alter_s=None):
         wurzel = os.path.join(td, name)
         os.makedirs(os.path.join(wurzel, "automation"))
         os.makedirs(os.path.join(wurzel, "marken"))
         os.makedirs(os.path.join(wurzel, "dropship"))
+        if stand_alter_s is not None:      # die Stand-Datei der Wache, so alt wie angegeben (Auslöser «neuer Stand»)
+            sp = os.path.join(wurzel, "dropship", "_google_feedback_stand.json")
+            with open(sp, "w", encoding="utf-8"):
+                pass
+            ts = time.time() - stand_alter_s
+            os.utime(sp, (ts, ts))
         if skript is not None:
             with open(os.path.join(wurzel, "automation", "google_urteil_tags.py"), "w", encoding="utf-8") as f:
                 f.write(skript(wurzel) if callable(skript) else skript)
@@ -2122,6 +2460,15 @@ def gruppe_block(m, c):
         c.gleich("B3 Log 5 h 59 min alt: kein Lauf, nichts im Bericht, Log leer", (a, open(log, encoding="utf-8").read()), (["[ENDE]"], ""))
         rc, a, log = lauf(td, "alt", py(schluss), alt_s=6 * 3600 + 60)
         c.gleich("B3 Log 6 h 01 min alt: der Lauf kommt", sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), 1)
+        # Auslöser «neuer Stand»: ein Urteil lebt nur im jüngsten Stand, also läuft das Werkzeug sofort, wenn die Wache einen neueren geschrieben hat als das Log
+        rc, a, log = lauf(td, "stand-neu", py(schluss), alt_s=3600, stand_alter_s=1800)
+        c.gleich("B7 Log 1 h alt, Stand 30 min alt (also NEUER als das Log): der Lauf kommt sofort, ohne die 6 h abzuwarten", (sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), a[-1]), (1, "[ENDE]"))
+        rc, a, log = lauf(td, "stand-neu2", py(schluss), ticks=2, alt_s=3600, stand_alter_s=1800)
+        c.gleich("B7 …und zwei Ticks hintereinander lösen nur EINEN Lauf aus (nach dem Lauf ist das Log jünger als der Stand)", sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), 1)
+        rc, a, log = lauf(td, "stand-alt", py("DARF NICHT LAUFEN", schluss), alt_s=3600, stand_alter_s=7200)
+        c.gleich("B8 Log 1 h alt, Stand 2 h alt (also ÄLTER als das Log): kein Lauf, nichts im Bericht, Log leer", (a, open(log, encoding="utf-8").read()), (["[ENDE]"], ""))
+        rc, a, log = lauf(td, "stand-alt-log-alt", py(schluss), alt_s=7 * 3600, stand_alter_s=10 * 3600)
+        c.gleich("B9 Log 7 h alt, Stand 10 h alt: der 6-h-Takt löst den Lauf aus (auch ohne neuen Stand)", sum(1 for z in a if z.startswith("GOOGLE-URTEILE: ")), 1)
         faelle_grund = (
             ("Exit 3 (verweigert)", py("⛔ GOOGLE-URTEILE VERWEIGERT: Stand-Datei fehlt: x — schreibe NICHTS (Exit 3)", rc=3), None,
              ("Exit 3 ohne Schlusszeile", "VERWEIGERT: Stand-Datei fehlt")),
@@ -2171,7 +2518,7 @@ def faelle(m):
     """Alle Kanarienvögel gegen EIN Modul (das echte oder einen Mutanten). → (Zahl der Prüfungen, Befunde)."""
     c = Pruefer()
     for gruppe in (gruppe_auswahl, gruppe_ausschluss, gruppe_unzugeordnet, gruppe_tore, gruppe_ablauf, gruppe_zurueck, gruppe_zurueck_fehler, gruppe_ledger, gruppe_umgebung,
-                   gruppe_http, gruppe_transport, gruppe_shop, gruppe_durchsetzer, gruppe_kreuz):
+                   gruppe_http, gruppe_transport, gruppe_shop, gruppe_durchsetzer, gruppe_kreuz, gruppe_live, gruppe_gedaechtnis):
         try:
             gruppe(m, c)
         except Exception as e:  # noqa: BLE001 — eine abgestürzte Gruppe ist ein Befund (bei Mutanten: erkannt), kein Abbruch
@@ -2252,6 +2599,105 @@ MUTANTEN = [
     ("Schlusszeile im Trockenlauf sagt «getaggt»", 'wort = "getaggt" if scharf else "würde taggen"', 'wort = "getaggt"'),
     ("Ledger: Zeitformat nicht geprüft", "len(t) != 7 or not ZEIT_MUSTER.fullmatch(t[0]) or", "len(t) != 7 or"),
     ("Ledger: Aktion nicht geprüft", " or t[5] not in AKTIONEN", ""),
+    # ── Nachtrag 08.12.2026 (Prüferbefunde 1–6): jede Lücke, die ein Prüfer als überlebenden Mutanten vorgeführt hat, ist hier ein Mutant, der FALLEN muss ──
+    # Fund 1: Handle-Zahl in BEIDE Richtungen; Fund 5a: ziel_leer grösser als klassen
+    ("Überzahl-Tor ausgebaut (mehr Handles als Meldungen werden getaggt)", "if len(liste) > n:", "if False:"),
+    ("Überzahl-Tor toleriert ein Handle zu viel", "if len(liste) > n:", "if len(liste) > n + 1:"),
+    ("Unterzahl-Tor toleriert ein Handle zu wenig", "if len(liste) < n:", "if len(liste) < n - 1:"),
+    ("ziel_leer-Tor nur nach unten (z < n statt z != n)", "if z != n:  # TOR", "if z < n:  # TOR"),
+    ("ziel_leer grösser als klassen wird nicht verweigert (nur «gemischt»)", "if z > n:   # die Wache zählt", "if False:   # die Wache zählt"),
+    ("ziel_leer grösser als klassen: Grenze um eins zu grosszügig", "if z > n:   # die Wache zählt", "if z > n + 1:   # die Wache zählt"),
+    # Fund 4: «Namen EXAKT»
+    ("Klassenname per Teilstring (k in klasse)", "tag = URTEIL_TAG.get(klasse)", "tag = next((v for k, v in URTEIL_TAG.items() if k in klasse), None)"),
+    ("Klassenname per Präfix (klasse.startswith(k))", "tag = URTEIL_TAG.get(klasse)", "tag = next((v for k, v in URTEIL_TAG.items() if klasse.startswith(k)), None)"),
+    ("Klassenname per umgekehrtem Teilstring (klasse in k)", "tag = URTEIL_TAG.get(klasse)", "tag = next((v for k, v in URTEIL_TAG.items() if klasse in k), None)"),
+    ("Klassenname mit strip()", "tag = URTEIL_TAG.get(klasse)", "tag = URTEIL_TAG.get(klasse.strip())"),
+    # Fund 5b: «bekannt harmlos» ist exakt
+    ("«bekannt harmlos» per Teilstring", "    if klasse in BEKANNT_HARMLOS:\n        return BEKANNT_HARMLOS[klasse]\n", "    if any(k in klasse for k in BEKANNT_HARMLOS):\n        return \"harmlos\"\n"),
+    ("«bekannt harmlos»: jede Klasse mit «image» im Namen", "    if klasse in BEKANNT_HARMLOS:\n        return BEKANNT_HARMLOS[klasse]\n",
+     "    if klasse in BEKANNT_HARMLOS:\n        return BEKANNT_HARMLOS[klasse]\n    if \"image\" in klasse.lower():\n        return \"Bildklasse\"\n"),
+    ("«bekannt harmlos» ohne Beachtung der Gross-/Kleinschreibung", "    if klasse in BEKANNT_HARMLOS:\n        return BEKANNT_HARMLOS[klasse]\n",
+     "    if klasse.casefold() in {k.casefold() for k in BEKANNT_HARMLOS}:\n        return \"harmlos\"\n"),
+    ("«Personalized advertising» an beliebiger Stelle des Namens", "if PERSONALISIERT.match(klasse):", "if \"Personalized advertising\" in klasse:"),
+    # Fund 5c: Handle-Format gilt für jedes Handle der Liste
+    ("Handle-Format: nur das letzte Handle der Liste geprüft", "        for h in liste:\n            if not handle_gueltig(h):", "        for h in liste[-1:]:\n            if not handle_gueltig(h):"),
+    ("Handle-Format: nur das erste Handle der Liste geprüft", "        for h in liste:\n            if not handle_gueltig(h):", "        for h in liste[:1]:\n            if not handle_gueltig(h):"),
+    # Fund 5d: «widersprüchlich» auch bei nur einem der beiden Felder
+    ("widersprüchlich nur, wenn die Klasse in handles UND ziel_leer steht", "if t not in klassen and (t in ziel or t in handles):", "if t not in klassen and (t in ziel and t in handles):"),
+    ("widersprüchlich nur für handles (ziel_leer allein genügt nicht)", "if t not in klassen and (t in ziel or t in handles):", "if t not in klassen and (t in handles):"),
+    ("widersprüchlich nur für ziel_leer (handles allein genügt nicht)", "if t not in klassen and (t in ziel or t in handles):", "if t not in klassen and (t in ziel):"),
+    # Fund 5e: Zahlenwerte
+    ("klassen-Wert: Typprüfung entfernt", "if not isinstance(n, int) or isinstance(n, bool) or n < 0:", "if isinstance(n, bool) or n < 0:"),
+    ("klassen-Wert: True/False gelten als Zahl", "if not isinstance(n, int) or isinstance(n, bool) or n < 0:", "if not isinstance(n, int) or n < 0:"),
+    ("klassen-Wert: Untergrenze entfernt", "if not isinstance(n, int) or isinstance(n, bool) or n < 0:", "if not isinstance(n, int) or isinstance(n, bool):"),
+    ("klassen-Wert: 0 gilt als ungültig", "if not isinstance(n, int) or isinstance(n, bool) or n < 0:", "if not isinstance(n, int) or isinstance(n, bool) or n <= 0:"),
+    ("ziel_leer-Wert: Typprüfung entfernt", "if not isinstance(z, int) or isinstance(z, bool) or z < 0:", "if isinstance(z, bool) or z < 0:"),
+    ("ziel_leer-Wert: True/False gelten als Zahl", "if not isinstance(z, int) or isinstance(z, bool) or z < 0:", "if not isinstance(z, int) or z < 0:"),
+    ("ziel_leer-Wert: Untergrenze entfernt", "if not isinstance(z, int) or isinstance(z, bool) or z < 0:", "if not isinstance(z, int) or isinstance(z, bool):"),
+    ("ziel_leer-Wert: 0 gilt als ungültig", "if not isinstance(z, int) or isinstance(z, bool) or z < 0:", "if not isinstance(z, int) or isinstance(z, bool) or z <= 0:"),
+    # Fund 3: Trockenlauf-Vorgaben und -Zweige
+    ("Rückweg: Trockenlauf ist nicht mehr die Vorgabe", "def zurueck_lauf(ledger, shop, scharf=False, ausgabe=sag, gedaechtnis=None):", "def zurueck_lauf(ledger, shop, scharf=True, ausgabe=sag, gedaechtnis=None):"),
+    ("Rückweg «Tag schon weg» schreibt auch im Trockenlauf ins Ledger", '            ausgabe(f"  Tag schon weg     {info}")\n            if scharf:\n', '            ausgabe(f"  Tag schon weg     {info}")\n            if True:\n'),
+    ("Rückweg «Produkt fehlt» schreibt auch im Trockenlauf ins Ledger", '            if scharf and ledger.letzte_aktion(handle, tag) != "fehlt":\n                ledger.anhaengen(handle, pid, klasse, tag, "fehlt", 0)',
+     '            if ledger.letzte_aktion(handle, tag) != "fehlt":\n                ledger.anhaengen(handle, pid, klasse, tag, "fehlt", 0)'),
+    ("ablauf «Produkt fehlt» schreibt auch im Trockenlauf ins Ledger", '            if scharf and ledger.letzte_aktion(handle, tag) != "fehlt":\n                ledger.anhaengen(handle, "-", klasse, tag, "fehlt", 0)',
+     '            if ledger is not None and ledger.letzte_aktion(handle, tag) != "fehlt":\n                ledger.anhaengen(handle, "-", klasse, tag, "fehlt", 0)'),
+    ("ablauf «schon getaggt» schreibt auch im Trockenlauf ins Ledger", 'if scharf and ledger.letzte_aktion(handle, tag) not in ("getaggt", "schon"):', 'if ledger is not None and ledger.letzte_aktion(handle, tag) not in ("getaggt", "schon"):'),
+    # Fund 6: Live-Prüfung des Urteils
+    ("Live-Prüfung: alles gilt als bestätigt", '    return "weg" if p["im_kanal"] else "nicht_pruefbar"', '    return "bestaetigt"'),
+    ("Live-Prüfung: ohne Meldung gilt auch ausserhalb des Kanals «weg»", '    return "weg" if p["im_kanal"] else "nicht_pruefbar"', '    return "weg"'),
+    ("Live-Prüfung: ohne Meldung gilt auch im Kanal «nicht prüfbar»", '    return "weg" if p["im_kanal"] else "nicht_pruefbar"', '    return "nicht_pruefbar"'),
+    ("Live-Prüfung: Klasse der Meldung nicht verglichen", 'if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):', 'if w.einordnen(txt) == "blocker" and w.ZIEL_LEER.search(txt):'),
+    ("Live-Prüfung: Klasse nur als Teilstring der Meldung", 'if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):', 'if w.einordnen(txt) == "blocker" and klasse in txt and w.ZIEL_LEER.search(txt):'),
+    ("Live-Prüfung: leere Zielliste nicht verlangt", 'if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):', 'if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse:'),
+    ("Live-Prüfung: Einordnung der Wache nicht beachtet (Anzeigen, Ausland zählen mit)", 'if w.einordnen(txt) == "blocker" and w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):', 'if w.klasse(txt) == klasse and w.ZIEL_LEER.search(txt):'),
+    ("Live-Prüfung: aufgehobenes Urteil wird trotzdem getaggt (Tor ausgebaut)", '        elif lage == "weg":\n            aktion = "weg"\n', '        elif False:\n            aktion = "weg"\n'),
+    ("Live-Prüfung: die Lagen werden nicht gezählt", "        erg[lage] += 1\n", "        pass\n"),
+    ("Live-Prüfung: Meldungen ALLER Apps zählen", '            if (d.get("app") or {}).get("title") == GOOGLE_APP:', "            if True:"),
+    ("Live-Prüfung: App-Titel ohne Beachtung der Gross-/Kleinschreibung", '            if (d.get("app") or {}).get("title") == GOOGLE_APP:', '            if ((d.get("app") or {}).get("title") or "").lower() == GOOGLE_APP.lower():'),
+    ("Live-Prüfung: die Abfrage liest kein feedback", '"feedback{details{app{title} messages{message}}}}}")', '"}}")'),
+    ("Live-Prüfung: unerwartete Feedback-Form gilt still als «keine Meldung»", '        raise ShopFehler(f"unerwartete Feedback-Antwort: {str(feedback)[:200]}")', "        return []"),
+    ("Live-Prüfung: Produkt-Antwort ohne feedback-Schlüssel wird hingenommen", 'if "feedback" not in p:', "if False:"),
+    ("Live-Prüfung: fehlende Wache-Funktionen werden nicht gemeldet", 'fehlend = [n for n in ("einordnen", "klasse", "ZIEL_LEER") if not hasattr(w, n)]', "fehlend = []"),
+    ("Schlusszeile ohne die Live-Zahlen", 'f" · live bestätigt {bestaetigt} · nicht prüfbar {nicht_pruefbar} · Meldung weg {weg} · aus dem Gedächtnis {gedaechtnis}")', '"")'),
+    # Fund 2: Gedächtnis
+    ("Gedächtnis wird nicht zum Stand dazugenommen", "for e in offen:   # offene Vormerkungen", "for e in ():   # offene Vormerkungen"),
+    ("Gedächtnis-Fenster ausgebaut", "if alter_e > datetime.timedelta(days=GEDAECHTNIS_TAGE):", "if False:"),
+    ("Gedächtnis-Fenster: Grenze >= statt >", "if alter_e > datetime.timedelta(days=GEDAECHTNIS_TAGE):", "if alter_e >= datetime.timedelta(days=GEDAECHTNIS_TAGE):"),
+    ("Gedächtnis-Fenster 30 statt 14 Tage", "GEDAECHTNIS_TAGE = 14", "GEDAECHTNIS_TAGE = 30"),
+    ("Gedächtnis-Fenster 7 statt 14 Tage", "GEDAECHTNIS_TAGE = 14", "GEDAECHTNIS_TAGE = 7"),
+    ("Gedächtnis: Zukunftstor ausgebaut", "if alter_e < -datetime.timedelta(minutes=ZUKUNFT_TOLERANZ_MIN):", "if False:"),
+    ("Gedächtnis: dasselbe Urteil aus Stand UND Gedächtnis kommt doppelt", 'if (e["handle"], e["klasse"]) in gesehen:', "if False:"),
+    ("Gedächtnis: Klasse ausserhalb der heutigen Tabelle wird nicht verworfen", "if tag_e is None:", "if False:"),
+    ("Gedächtnis: Handle der Vormerkung nicht geprüft", 'if not handle_gueltig(e["handle"]):', "if False:"),
+    ("Deckel zählt nur den Stand, nicht das Gedächtnis", "if len(urteile) > MAX_URTEILE:", "if len(stand_urteile) > MAX_URTEILE:"),
+    ("vormerken() schreibt bei jedem Lauf neu", "if (handle, klasse, stand) not in vorhanden:", "if True:"),
+    ("erledigen() schreibt nichts", '                self._anhaengen("erledigt", z["stand"], handle, klasse)\n', "                pass\n"),
+    ("offen() zählt erledigte Einträge mit", 'return [z for z in letzte.values() if z["zustand"] == "gesehen"]', "return list(letzte.values())"),
+    ("offen() nimmt die erste statt der letzten Zeile eines Eintrags", 'letzte[(z["handle"], z["klasse"], z["stand"])] = z', 'letzte.setdefault((z["handle"], z["klasse"], z["stand"]), z)'),
+    ("Rückweg schliesst Vormerkungen ALLER Tags des Handles", 'if z["handle"] == handle and URTEIL_TAG.get(z["klasse"]) == tag:', 'if z["handle"] == handle:'),
+    ("Gedächtnis-Zeile: Spaltenzahl nicht geprüft", "if (len(t) != 5 or ", "if ("),
+    ("Gedächtnis-Zeile: Zeitformat nicht geprüft", "len(t) != 5 or not ZEIT_MUSTER.fullmatch(t[0]) or ", "len(t) != 5 or "),
+    ("Gedächtnis-Zeile: Stand-Format nicht geprüft", "or not STAND_MUSTER.fullmatch(t[1]) or ", "or "),
+    ("Gedächtnis-Zeile: Handle nicht geprüft", "or not handle_gueltig(t[2]) or ", "or "),
+    ("Gedächtnis-Zeile: leere Klasse nicht geprüft", " or not t[3].strip()\n", "\n"),
+    ("Gedächtnis-Zeile: Leerzeichen am Rand der Klasse nicht geprüft", "\n            or t[3] != t[3].strip() or t[4] not in GEDAECHTNIS_ZUSTAENDE):", "\n            or t[4] not in GEDAECHTNIS_ZUSTAENDE):"),
+    ("Gedächtnis-Zeile: Zustand nicht geprüft", " or t[4] not in GEDAECHTNIS_ZUSTAENDE):", "):"),
+    ("ablauf schliesst keine Vormerkung", "            gedaechtnis.erledigen(handle, klasse)\n", "            pass\n"),
+    ("ablauf schliesst die Vormerkung auch im Trockenlauf", "        if scharf and gedaechtnis is not None:\n            gedaechtnis.erledigen(handle, klasse)", "        if gedaechtnis is not None:\n            gedaechtnis.erledigen(handle, klasse)"),
+    ("ablauf: «Meldung weg» schliesst die Vormerkung nicht", '— Urteil vermutlich aufgehoben, nichts zu sperren")\n            erledigt(handle, klasse)\n', '— Urteil vermutlich aufgehoben, nichts zu sperren")\n'),
+    ("ablauf: «schon getaggt» schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, p["id"], klasse, tag, "schon", kanal_vorher[handle])\n            erledigt(handle, klasse)\n', 'ledger.anhaengen(handle, p["id"], klasse, tag, "schon", kanal_vorher[handle])\n'),
+    ("ablauf: «Produkt fehlt» schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, "-", klasse, tag, "fehlt", 0)\n            erledigt(handle, klasse)\n', 'ledger.anhaengen(handle, "-", klasse, tag, "fehlt", 0)\n'),
+    ("ablauf: «getaggt» schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, p["id"], klasse, tag, "getaggt", kanal_vorher[handle])\n            erledigt(handle, klasse)\n', 'ledger.anhaengen(handle, p["id"], klasse, tag, "getaggt", kanal_vorher[handle])\n'),
+    ("ablauf: ein Rücklesefehler schliesst die Vormerkung trotzdem", "nach tagsAdd nicht am Produkt{(' — ' + grund) if grund else ''} (Exit {EXIT_RUECKLESEN})\")\n                continue",
+     "nach tagsAdd nicht am Produkt{(' — ' + grund) if grund else ''} (Exit {EXIT_RUECKLESEN})\")\n                erledigt(handle, klasse)\n                continue"),
+    ("Rückweg schliesst keine Vormerkung", "            gedaechtnis.erledigen_tag(handle, tag)", "            pass"),
+    ("Rückweg schliesst die Vormerkung auch im Trockenlauf", "        if scharf and gedaechtnis is not None:\n            gedaechtnis.erledigen_tag(handle, tag)", "        if gedaechtnis is not None:\n            gedaechtnis.erledigen_tag(handle, tag)"),
+    ("Rückweg «Tag schon weg» schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)\n            erledigt(handle, tag)\n            continue\n        if hat and scharf:',
+     'ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)\n            continue\n        if hat and scharf:'),
+    ("Rückweg «Produkt fehlt» schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, pid, klasse, tag, "fehlt", 0)\n            erledigt(handle, tag)\n            continue\n        hat = ',
+     'ledger.anhaengen(handle, pid, klasse, tag, "fehlt", 0)\n            continue\n        hat = '),
+    ("Rückweg: Entfernen schliesst die Vormerkung nicht", 'ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)\n            erledigt(handle, tag)\n            erg["entfernt"] += 1', 'ledger.anhaengen(handle, pid, klasse, tag, "zurueck", kanal)\n            erg["entfernt"] += 1'),
 ]
 
 

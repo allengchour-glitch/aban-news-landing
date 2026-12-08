@@ -1958,14 +1958,19 @@ fi
   fi
   # GOOGLE-URTEILE (08.12.2026): Googles eigene Urteile «kein Ziel mehr» (Klassen Restricted adult content / Adult-oriented content / Illegal drugs mit leerer Zielliste «[]»
   # im jüngsten google_feedback_wache-Stand) werden als Sperr-Tag gesetzt (google-gesperrt-adult / -cbd). AUS DEM KANAL nimmt sie google_sperrtags_durchsetzen.py (EIN Ort
-  # für das Entpublizieren, Reiniger-Takt 4 h) — dieses Werkzeug taggt nur. Alle 6 h; fail-closed (Exit 3, nichts geschrieben: Stand fehlt/unvollständig/älter 36 h, Liste
-  # abgeschnitten, Handle ungültig, Ledger kaputt, kein Token). Ledger dropship/_google_urteil_tags.tsv, Rückweg SCHARF=1 python3 automation/google_urteil_tags.py --zurueck,
-  # Doku dropship/GOOGLE-URTEILE-0812.md. Die Schlusszeile «GOOGLE-URTEILE: …» gehört in den Tick-Bericht; Exit ≠ 0, fehlende Schlusszeile und unzugeordnete Klassen kommen
-  # als ⚠️-Zeile dazu (nie still). Ein fehlendes Skript meldet fehlt() einmal, ein fehlendes Token verweigert das Skript selbst — der Aufseher läuft in beiden Fällen weiter.
+  # für das Entpublizieren, Reiniger-Takt 4 h) — dieses Werkzeug taggt nur. Takt: alle 6 h ODER sofort, wenn die Wache einen NEUEREN Stand geschrieben hat als das Log des letzten
+  # Laufs — ein Urteil lebt nur im jüngsten Stand (verlässt ein Produkt den Kanal, ist es beim nächsten Scan weg), also soll jeder Stand gesehen sein, bevor ihn der nächste ersetzt
+  # (Prüferbefund 08.12.: zwei Träger standen nur noch im Stand vom Vortag). Dazu merkt sich das Werkzeug jedes gesehene Urteil (dropship/_google_urteile_gesehen.tsv) bis es erledigt ist,
+  # und prüft vor dem Taggen LIVE, ob Google das Urteil noch nennt (aufgehobene Urteile werden nicht getaggt). fail-closed (Exit 3, nichts im Shop geschrieben: Stand fehlt/unvollständig/
+  # älter 36 h/widersprüchlich, Liste abgeschnitten, Handle ungültig, Ledger oder Gedächtnis kaputt, kein Token, Wache nicht ladbar). Ledger dropship/_google_urteil_tags.tsv, Rückweg
+  # SCHARF=1 python3 automation/google_urteil_tags.py --zurueck, Doku dropship/GOOGLE-URTEILE-0812.md. Die Schlusszeile «GOOGLE-URTEILE: …» gehört in den Tick-Bericht; Exit ≠ 0, fehlende
+  # Schlusszeile und unzugeordnete Klassen kommen als ⚠️-Zeile dazu (nie still). Ein fehlendes Skript meldet fehlt() einmal, ein fehlendes Token verweigert das Skript selbst — der Aufseher
+  # läuft in beiden Fällen weiter.
   GUL=/tmp/google_urteil_tags.log
+  GUSTAND="$REPO/dropship/_google_feedback_stand.json"
   if ! fehlt "$REPO/automation/google_urteil_tags.py"; then
     GUALTER=$(( $(date +%s) - $(stat -c %Y "$GUL" 2>/dev/null || echo 0) ))
-    if [ "$GUALTER" -gt 21600 ]; then
+    if [ "$GUALTER" -gt 21600 ] || [ "$GUSTAND" -nt "$GUL" ]; then
       touch "$GUL"   # VOR dem Lauf: kein Doppelstart, auch wenn der Lauf lange dauert oder der Container neu startet
       GUN=$(wc -l < "$GUL" 2>/dev/null || echo 0)
       ( cd "$REPO" && SCHARF=1 timeout 300 python3 automation/google_urteil_tags.py >> "$GUL" 2>&1 )

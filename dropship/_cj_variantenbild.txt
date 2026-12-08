@@ -10628,3 +10628,22 @@ gid://shopify/Product/15491406365057	bild-urls-tot
 gid://shopify/Product/15491406725505	zugeordnet	24	Kapuzenjacke und Hose Sportanzug
 gid://shopify/Product/15491406791041	zugeordnet	14	Hoodie mit Print für Herren in Übergrössen
 gid://shopify/Product/15491406922113	zugeordnet	84	Herren Baumwoll-Sweatshirt mit Rundhals
+gid://shopify/Product/15491406987649	zugeordnet	8	Hoodie und Hose im Set
+gid://shopify/Product/15491407085953	zugeordnet	25	Herren V-Ausschnitt Pullover mit Zopfmuster
+gid://shopify/Product/15491407413633	zugeordnet	14	Herren Loose Fit Jeans mit weitem Bein
+gid://shopify/Product/15491415507329	zugeordnet	36	Flache Freizeitschuhe für Damen
+gid://shopify/Product/15491415671169	zugeordnet	48	Vielseitige Sandalen mit dicker Sohle
+gid://shopify/Product/15491415966081	zugeordnet	60	Bequeme, atmungsaktive High-Top-Schuhe für Herren
+gid://shopify/Product/15491416097153	zugeordnet	11	Herren Outdoor-Sandalen mit rutschfester Sohle
+gid://shopify/Product/15491418325377	zugeordnet	10	Ärmelloses Slim-Fit Jeanskleid
+gid://shopify/Product/15491418456449	zugeordnet	4	Ärmelloses langes Kleid für den Arbeitsalltag
+gid://shopify/Product/15491418521985	zugeordnet	24	Damen A-Linien Midikleid mit Blumenmuster
+gid://shopify/Product/15491418653057	zugeordnet	40	Damen rückenfreies Satin-Maxikleid
+gid://shopify/Product/15491419013505	zugeordnet	49	Damen Bluse aus Baumwoll-Leinen-Mix
+gid://shopify/Product/15491419308417	zugeordnet	8	Lässige Bluse mit Schottenkaro
+gid://shopify/Product/15491419439489	zugeordnet	10	Ärmellose Satin-Weste für Herren
+gid://shopify/Product/15491419570561	zugeordnet	5	Besticktes Langarmshirt mit Spitzenbesatz
+gid://shopify/Product/15491420291457	zugeordnet	15	Retro Bomberjacke für Herren
+gid://shopify/Product/15491420586369	zugeordnet	10	Ärmellose Strickweste für Herren
+gid://shopify/Product/15491420684673	zugeordnet	30	Herren Pullover Langarm Strickpullover
+gid://shopify/Product/15491420881281	zugeordnet	18	Vintage Distressed Jeans im American Style für Herren
