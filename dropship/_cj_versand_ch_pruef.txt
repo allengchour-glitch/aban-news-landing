@@ -18489,3 +18489,6 @@ kameradetektor-6ff067	8AD1C0DD-DF7C-4EEB-9948-E5EC185B440F	7	5.38	ok	landeseite
 herren-kork-slipper-mit-hohlmuster-611100	2506300547001611300	16	11.92	ok	landeseite
 sportliche-casual-sandalen-fur-herren-618600	2506171158121618800	16	9.71	ok	landeseite
 makro-zwischenring-fur-canon-fd-nikon-f-53ea8a	E085D73F-B066-4921-B754-DBD6033D0582	16	5.47	ok	landeseite
+atmungsaktive-sport-und-outdoorsandalen-fur-he-615900	2506170555251616100	16	16.09	ok	landeseite
+4k-mini-sport-kamera-wasserdicht-a45760	1603597422972907520	7	12.33	ok	landeseite
+starthilfe-powerbank-fur-s-auto-10000mah-9dac32	029A2F48-8C82-4EB3-987B-8FB052C39102	0	-	KEINE CH-Option → DRAFT	landeseite

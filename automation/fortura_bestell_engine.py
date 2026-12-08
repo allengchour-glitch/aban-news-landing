@@ -208,7 +208,10 @@ def stufe2(led, zeilen, offen, gehalten=None):
     try:
         sid = fx.anmelden()
     except Exception as e:
-        return zeilen + [f'⚠️ FORTURA-XML: Server nicht erreichbar ({str(e)[:90]}) — Stufe-1-Zeilen gelten']
+        t = str(e)
+        if t.startswith('FORTURA-ZUGANG'):    # 08.12.2026: fehlende/unvollständige Zugangsdatei ist NICHT «Server nicht erreichbar»; der Weg zurück steht ungekürzt im Text
+            return zeilen + [f'⚠️ FORTURA-XML: {t} — Stufe-1-Zeilen gelten']
+        return zeilen + [f'⚠️ FORTURA-XML: Server nicht erreichbar ({t[:90]}) — Stufe-1-Zeilen gelten']
     neu = {}
     frisch = []                                   # 20.10.2026: frischer Feed höchstens EINMAL je Lauf holen (erst bei der ersten «bereit»-Bestellung)
     verbraucht = {}                               # norm_artnr → in DIESEM Lauf schon zugesagte Menge (Feed-Bestand sinkt mit jedem Upload)
@@ -605,6 +608,24 @@ def selbsttest():
                     k = fx.norm_artnr(q['artnr']); o.setdefault(nr_, {}); o[nr_][k] = o[nr_].get(k, 0) + int(q['menge'])
         return o
     try:
+        # 08.12.2026: Zugang weg ≠ «Server nicht erreichbar»; der Weg zur Wiederherstellung steht ungekürzt im Text
+        _anm_alt = fx.anmelden
+
+        def _zugang_weg():
+            raise RuntimeError('FORTURA-ZUGANG WEG (/tmp/fortura_env.sh fehlt) — Wiederherstellung: dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md')
+
+        def _curl_sechs():
+            raise RuntimeError('curl 6: Could not resolve host')
+        try:
+            fx.anmelden = _zugang_weg
+            z0 = stufe2({}, [], {})
+            pruef('Zugang weg → eigene Warnzeile mit dem Weg zurück (ungekürzt)', len(z0) == 1 and z0[0].startswith('⚠️ FORTURA-XML: FORTURA-ZUGANG WEG')
+                  and 'FORTURA-ZUGANG-WIEDERHERSTELLEN.md' in z0[0] and 'Server nicht erreichbar' not in z0[0], z0)
+            fx.anmelden = _curl_sechs
+            z0 = stufe2({}, [], {})
+            pruef('curl-Fehler bleibt «Server nicht erreichbar»', len(z0) == 1 and 'Server nicht erreichbar (curl 6' in z0[0], z0)
+        finally:
+            fx.anmelden = _anm_alt
         led = {'1031': ['1031', '2026-10-13T10:00Z', '93583×1, 90654-2×1', 'xml-hochgeladen', 'ORDERS_LX1031.xml'],
                '1032': ['1032', '2026-10-13T10:00Z', '042156×2', 'xml-hochgeladen', 'ORDERS_LX1032.xml'],
                '1033': ['1033', '2026-10-13T10:00Z', '93583×2', 'xml-hochgeladen', 'ORDERS_LX1033.xml'],
