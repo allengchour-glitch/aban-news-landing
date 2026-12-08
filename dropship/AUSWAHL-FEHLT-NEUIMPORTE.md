@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 07:55 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 08:59 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 812 · **462 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 394, teilweise: 43, keine: 25; Preisspanne > 2×: 90) · 1 CJ-Variante: 350 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 815 · **465 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 396, teilweise: 43, keine: 26; Preisspanne > 2×: 90) · 1 CJ-Variante: 350 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -118,6 +118,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Wandspiegel für Bad, 6 oder 8 Zoll, Metallrahmen (`wandspiegel-fur-bad-6-oder-8-zoll-metallrahmen-615900`) | 12 | 12 | 8.68–11.81 | 38.90 | 221style-8 Inches 3x Zoom, 221style-6 Inches 3x Zoom, 221style-8 Inches 5x, 221style-8 Inches 7x |
 | Mini-Getränkekühler & Tassenwärmer, 400 ml (`mini-getrankekuhler-tassenwarmer-400-ml-950080`) | 12 | 12 | 13.13–16.12 | 43.90 | Milk Yellow-without car cable, Milk Yellow-with car cable, Pink-without car cable, Pink-with car cable |
 | Wandlampe 100 × 100 mm, Aluminium (`wandlampe-100-100-mm-aluminium-39c4b9`) | 12 | 0 | 9.81–10.74 | 27.90 | Grey 10W-2700K 3500K, Grey 6W-5500K 7000K, White 10W-5500K 7000K, White 10W-2700K 3500K |
+| Herbst- und Winterpullover mit Kapuze für Haustiere (`herbst-und-winterpullover-mit-kapuze-fur-haust-6b270f`) | 12 | 0 | 5.17–5.17 | 16.90 | Navy blue hooded-XXL, Wine red-L, Navy blue hooded-XS, Navy blue hooded-XL |
+| Hundepullover rundhals rot/pink (`hundepullover-rundhals-rot-pink-916480`) | 12 | 12 | 2.93–2.93 | 16.90 | Red skirt-XS, Red skirt-S, Red skirt-M, Red skirt-L |
+| Winterwärme Pullover für Hund & Katze (`winterwarme-pullover-fur-hund-katze-552000`) | 12 | 12 | 5.46–7.48 | 16.90 | Haze grey-XS, Haze grey-S, Haze grey-M, Haze grey-L |
 | U-förmiges Nackenkissen mit Samtbezug (`u-formiges-nackenkissen-mit-samtbezug-40aa18`) | 11 | 11 | 5.77–5.77 | 21.90 | Royal blue, Orange, Light pink, Silver grey |
 | Motivkissen mit Bildaufdruck (`motivkissen-mit-bildaufdruck-349824`) | 11 | 11 | 6.82–6.82 | 16.90 | A-40x40cm pillowcase plus pillow, B-40x40cm pillowcase plus pillow, C-40x40cm pillowcase plus pillow, D-40x40cm pillowcase plus pillow |
 | Automatik-Armbanduhr mit Skelett-Zifferblatt (`automatik-armbanduhr-mit-skelett-zifferblatt-804160`) | 11 | 11 | 12.44–13.02 | 22.90 | 1, 2, 3, 4 |
@@ -288,6 +291,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Achat-Kugel aus Naturstein (`achat-kugel-aus-naturstein-613800`) | 5 | 0 | 4.98–19.9 | 30.90 | 3cm, 3.5cm, 4cm, 4.5cm |
 | Dekorblende für Mittelkonsole (`dekorblende-fur-mittelkonsole-178112`) | 5 | 5 | 18.14–22.31 | 41.90 | 1style, 2style, 3style, 4style |
 | Kleine Pilz-Wandlampe Retro-Design (`kleine-pilz-wandlampe-retro-design-428992`) | 5 | 5 | 35.19–35.19 | 72.90 | Dark wire-Wiring, Plug open wire-EU, Plug open wire-US, Plug open wire-UK |
+| Katzenpullover aus reiner Baumwolle (`katzenpullover-aus-reiner-baumwolle-727424`) | 5 | 5 | 7.17–7.17 | 17.90 | Gray Coat-2XL, Gray Coat-S, Gray Coat-M, Gray Coat-L |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
@@ -345,7 +349,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Retro-Klappziffern-Tischuhr, 21 cm (`retro-klappziffern-tischuhr-21-cm-410432`) | 4 | 4 | 19.16–22.89 | 44.90 | Black, White, Grey, All black |
 | Kleine Kristallsalzlampe mit USB-Strom (`kleine-kristallsalzlampe-mit-usb-strom-6efdae`) | 4 | 0 | 4.4–4.4 | 29.90 | White-USB, Black-USB, White2-USB, Black2-USB |
 | Weihnachtskugel mit Schneeflocke (`weihnachtskugel-mit-schneeflocke-645504`) | 4 | 4 | 2.28–2.28 | 16.90 | Old Man, Snowman, Christmas Tree, Elk |
-| LED-Schneeprojektor mit Fernbedienung (`led-schneeprojektor-mit-fernbedienung-0d5e15`) | 4 | 4 | 9.2–9.48 | 27.90 | Black-US, Black-AU, Black-UK, Black-EU |
+| Herbst- und Winter-Acryl-Hundemantel (`herbst-und-winter-acryl-hundemantel-893120`) | 4 | 4 | 3.45–3.45 | 16.90 | Pearl milk tea-S, Pearl milk tea-M, Pearl milk tea-L, Pearl milk tea-XL |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -467,4 +471,3 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sternenhimmel-Projektor · 29 cm (`sternenhimmel-projektor-29-cm-ef9320`) | 2 | 2 | 3.68–4.13 | 16.90 | Black-USB, New Talent does not rotate-USB |
 | Weihnachtsdeko Anhänger Donut-Glas (`weihnachtsdeko-anhanger-donut-glas-0f132b`) | 2 | 2 | 2.59–2.59 | 16.90 | Donuts, Wine bottle |
 | Leuchtende Weihnachtsstrümpfe – 47×30 cm (`leuchtende-weihnachtsstrumpfe-47-30-cm-976640`) | 2 | 2 | 2.02–2.02 | 16.90 | Santa Claus, Snowman |
-| Viking-Brooch in Bronze und Antik-Silber (`viking-brooch-in-bronze-und-antik-silber-068160`) | 2 | 2 | 2.08–2.08 | 16.90 | Ancient Bronze, Ancient Silver |

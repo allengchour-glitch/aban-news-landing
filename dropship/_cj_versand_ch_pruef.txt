@@ -18326,3 +18326,6 @@ herren-canvas-loafer-washed-denim-631800	2607170911401632500	16	16.09	ok	landese
 rutschfester-parkstopper-fur-autoreifen-4er-se-557184	1752227453457666048	16	10.85	ok	landeseite
 smartwatch-t98-mit-bluetooth-anruf-und-gesundh-620500	2511180658471620700	7	6.64	ok	landeseite
 tragbares-kabelloses-google-watch-ladegerat-609800	2508090848151600000	6	5.19	ok	landeseite
+ersatz-stoffbezug-fur-auto-reinigungsburste-229376	1735844536049475584	16	5.77	ok	landeseite
+viersaisonale-arbeitssicherheitsschuhe-fur-her-624100	2607170405311624900	16	20.38	ok	landeseite
+y30-smartwatch-mit-bluetooth-telefonie-625600	2511100852241625800	6	7.01	ok	landeseite

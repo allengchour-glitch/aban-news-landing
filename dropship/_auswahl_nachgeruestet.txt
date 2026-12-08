@@ -4677,3 +4677,7 @@
 16769680245127	Farbe:3:3	2026-12-08	elektrischer-shaker-mit-usb-ladung-380-ml-825536
 16770275017095	Farbe:2:2	2026-12-08	viking-brooch-in-bronze-und-antik-silber-068160
 16770228978055	stecker-eu	2026-12-08	led-schneeprojektor-mit-fernbedienung-0d5e15
+16770316599687	Farbe:2+Grösse:6:12	2026-12-08	winterwarme-pullover-fur-hund-katze-552000
+16770316566919	Farbe:2+Grösse:6:12	2026-12-08	hundepullover-rundhals-rot-pink-916480
+16770316501383	Grösse:5:5	2026-12-08	katzenpullover-aus-reiner-baumwolle-727424
+16770316468615	Grösse:4:4	2026-12-08	herbst-und-winter-acryl-hundemantel-893120
