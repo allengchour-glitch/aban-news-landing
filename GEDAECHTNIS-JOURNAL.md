@@ -62,6 +62,16 @@
 
 
 
+## 🛑 Push-Flut «Fortura: Problem zu LX1060» (Betreiber-Screenshots 08.12.2026 14:32 Ortszeit = 13:32 UTC): der Prozess-Test des Mail-Bausteins schickte ECHTE Handy-Meldungen — Schutz jetzt im Kanal-Modul selbst
+
+**Befund (GEMESSEN).** Acht gleiche ntfy-Meldungen «✉️ Fortura: Problem — Fortura meldet ein Problem zu LX1060» zwischen 13:26 und 13:31 UTC. Die Bestellung LX1060 gibt es nicht (letzte Bestellung #1059, zweiter Screenshot der Bestellliste). Ursache: `automation/test_fortura_mail.py` (Bauer A1 im Workflow `wf_8ab96da6-bc9`, Mutationsprobe `--mutanten`) kopiert `betreiber_push.py` samt Engine nach `/tmp/fm_prozess_<zufall>/automation/` und ruft die CLI als KINDPROZESS (`--post-quittieren <ID> problem LX1060`). Die Kopie las `/tmp/ntfy_topic` und schickte je Lauf eine echte Meldung; jeder Baum hat sein eigenes Ledger, also nie «schon gesendet». Die In-Prozess-Tests waren sauber (Attrappe statt Kanal) — das Loch war der Kindprozess.
+
+**Sofort (13:33–13:40 UTC).** Test-Prozesse beendet (`pkill -f test_fortura_mail.py`, in eigenem Aufruf), Schutz in `automation/betreiber_push.py`: `kein_push_grund()` — Pfad oder realpath der Datei unter `/tmp/` bzw. `/var/tmp/`, oder `LUXE_KEIN_PUSH` nicht leer/0 → `senden()` gibt False, kein Netz, kein Ledger. Die veralteten Kopien in `/tmp/bau_fortura_mail*` ersetzt (die Test-Bäume kopieren aus dem Spiegelbaum des Bauers, nicht aus dem Repo — der Repo-Schutz allein hätte nicht gereicht).
+
+**Beweis.** `python3 automation/betreiber_push.py --selbsttest` 12/12 (reine Regel mit Symlink-Fällen, Kopie als Kindprozess mit gesperrtem urlopen, Ledger-Doppel im echten Baum, Schalter), Mutationsprobe von Hand 9/9 rot (Schutz nicht aufgerufen / immer leer / immer gesperrt / Schalter tot / /tmp nicht geprüft / realpath / abspath / Präfix ohne Schrägstrich / Wert 0), Tagesregister `PUSH-SCHUTZ-TEST` (Register-Selbsttest 175 Prüfungen OK).
+
+**Regel.** Ein Selbsttest, der eine KOPIE des Projekts als Kindprozess startet, erreicht jeden Kanal, dessen Zugang in einer Datei oder der Umgebung liegt. Der Schutz gehört in das Kanal-Modul selbst, nicht in jeden Test. Bauer-Aufträge, die Kindprozesse auf Repo-Kopien starten, nennen `LUXE_KEIN_PUSH=1` ausdrücklich für deren Umgebung. Weitere Sender dieser Klasse im Blick: Gmail sendet nur die Sitzung; Shopify-Schreiber lesen Tokens aus der Umgebung (heute nicht betroffen).
+
 ## 🔧 Phase 2 «automation verfeinern und verb. auch bei socialmedia» (Betreiber 08.12.2026): 7 Verbesserungen je Bauer + unabhängiger Prüfer (Workflow `wf_1791d2f8-a2e`, 25 Agenten, ~4,9 h) — gebaut, geprüft, committet; Bericht `dropship/automation-verbessern-0812/BAU-ERGEBNIS-0812.md`
 
 **Ablauf:** Phase 1 (Späher + Kritiker) → Rangliste `KRITIK-RANGLISTE.md`; Phase 2 = je Item Bauer → Prüfer → bei Beanstandung Nachbesserer + Zweitprüfer → am Ende ein Gesamtprüfer (alle Selbsttests selbst gelaufen, Pfad-Probe an Kopie, Syntax 39 Dateien, Geheimnis-Scan 0 Treffer, Social-Regeln eingehalten: keine Bild-Beiträge, Pins bleiben).
@@ -23578,3 +23588,9 @@ idempotente `engine_keepalive.sh` deckt weiterhin alles ab.
 ## 📚 Index-Archiv: Einzeile vom 08.12.2026 (📈 «Index-Runde 7 nachgemessen») — aus CLAUDE.md verschoben 08.12.2026 (Index nahe 70 KB, Platz für die 🔧-Zeile «Phase 2 automation verfeinern»)
 
 - 2026-12-08 · 📈 **Index-Runde 7 nachgemessen (`inspect_urls`): 9 von 10 beantragten Seiten «Submitted and indexed», Crawl rund 1,5 h nach dem Antrag; die 2 Kontrollen ohne Antrag weiter «Discovered» (kleine Zahl); bisher 19 Impressionen/0 Klicks; `streaming-hdmi-adapter` «unknown» → in der nächsten Runde erneut anbieten.** `GEDAECHTNIS-JOURNAL.md` 08.12. 📈
+
+## 📚 Index-Archiv: zwei Einzeilen vom 08.12.2026 (📌 «Pinterest Predicts 2027», 🔻 «Elektronik-Hub unter der 5'000er-Filtergrenze») — aus CLAUDE.md verschoben 08.12.2026 (Index nahe 70 KB, Platz für die 🛑-Zeile «Push-Flut Fortura: Problem zu LX1060»)
+
+- 2026-12-08 · 📌 **Pinterest Predicts 2027 (erschien 08.12.; Quelle nur BeautyMatter, offizielle Seite nicht lesbar): Hype-Reihe um Karo/Plaid, Taillenkette, Hotel-Kissen erweitert (+21 Produkte, Reihe 78; Bestand vorher gemessen 185/8/7), 10 englische Suchbegriffe über `queue_auffuellen.py` in die CJ-Queue; NICHT übernommen: Royalberry/Moss Boss/Swan/Cybergrime (Farbe, Bestand 0) und Pixiedusted (topische Kosmetik); Pin-Messung: Kanal social 2 Sitzungen/5 T, kein utm Pinterest → Kadenz 48 h unverändert; Wiedervorlage 10.12. (voller Bericht).** `GEDAECHTNIS-JOURNAL.md` 08.12. 📌
+
+- 2026-12-08 · 🔻 **Elektronik-Hub unter der 5'000er-Filtergrenze: Regel «ODER, 13 Tags» → «UND, 12 Bedingungen» (Tag `elektronik` UND NICHT Smartwatch-Familie; die Ausschlüsse spiegeln Kind-Menüpunkte = waisenfrei): sichtbar 4'644 → 3'423, Filter auf der Hub-Seite da (Kundensicht frisch gemessen), Waisen 0 (Workflow-Prüfer auf 3 Wegen + eigene Stichprobe 150); Rückweg `SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck elektronik-technik`; Wächter ℹ️ 4'000 / ⚠️ 4'300; Admin-`tag:`-Suche zählt Token-Treffer (4'511 statt 4'443), `productsCount` des Hubs zählt ALLE Status (5'106), die Grenze nur Sichtbare.** `GEDAECHTNIS-JOURNAL.md` 08.12. 🔻

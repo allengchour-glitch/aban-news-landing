@@ -18916,3 +18916,6 @@ herren-leder-boots-mit-hufeisenabsatz-600900	2511291050211601100	16	16.09	ok	lan
 multifunktionale-auto-sitzplatte-fur-kinder-143360	1410891016407486464	16	12.34	ok	landeseite
 chelsea-boots-aus-leder-fur-herren-625500	2511290909531625800	16	15.43	ok	landeseite
 hunde-autositzauflage-wasserdicht-577536	1402806141565669376	16	23.54	ok	landeseite
+herren-business-high-top-stiefel-aus-rotem-led-608900	2511280255491609100	16	19.06	ok	landeseite
+c1s-tragbare-sportkamera-1080p-hd-4d2def	02AC8005-5C5F-432C-86D0-142162D778ED	7	7.19	ok	landeseite
+atmungsaktives-sitzkissen-fur-auto-und-buro-712576	1400335282053713920	16	7.80	ok	landeseite
