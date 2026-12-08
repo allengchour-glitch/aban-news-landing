@@ -1,0 +1,117 @@
+{
+ "stand": "2026-12-08T00:01Z",
+ "quelle": "Admin-API translatableResources(resourceType:FILTER) = OnlineStoreFilterSetting (nur Beschriftungen lesbar, keine Konfiguration schreibbar) + Storefront-API collection.products.filters",
+ "filter_einstellungen": [
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/117698101633",
+   "label_de": "Verfügbarkeit",
+   "fr": [
+    "Disponibilité"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/117698134401",
+   "label_de": "Preis",
+   "fr": [
+    "Prix"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/119061676417",
+   "label_de": "Produkttyp",
+   "fr": [
+    "Type de produit"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/145152639367",
+   "label_de": "Farbe",
+   "fr": [
+    "Couleur"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/145152999815",
+   "label_de": "Grösse",
+   "fr": [
+    "Taille"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/145463247239",
+   "label_de": "kategorie",
+   "fr": [
+    "Catégorie"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/145463411079",
+   "label_de": "Art der Rock-/Kleidlänge",
+   "fr": [
+    "Longueur de robe / jupe"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  },
+  {
+   "id": "gid://shopify/OnlineStoreFilterSetting/145463443847",
+   "label_de": "Ärmellängentyp",
+   "fr": [
+    "Longueur des manches"
+   ],
+   "fr_veraltet": [
+    false
+   ]
+  }
+ ],
+ "anzeige_reihenfolge_elektronik_hub": [
+  {
+   "storefront_id": "filter.v.availability",
+   "label": "Verfügbarkeit"
+  },
+  {
+   "storefront_id": "filter.v.price",
+   "label": "Preis"
+  },
+  {
+   "storefront_id": "filter.p.product_type",
+   "label": "Produkttyp"
+  },
+  {
+   "storefront_id": "filter.v.t.shopify.color-pattern",
+   "label": "Farbe"
+  },
+  {
+   "storefront_id": "filter.v.option.grösse",
+   "label": "Grösse"
+  },
+  {
+   "storefront_id": "filter.p.t.category",
+   "label": "kategorie"
+  }
+ ],
+ "limits_laut_hilfe": {
+  "max_filter_je_shop": 25,
+  "max_werte_im_shop": 100,
+  "kollektion_ab_produkten_ohne_filter": 5000
+ }
+}
