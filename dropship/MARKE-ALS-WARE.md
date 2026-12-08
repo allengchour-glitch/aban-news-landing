@@ -2,11 +2,10 @@
 
 Geschrieben von `automation/marke_als_ware.py` (Aufseher täglich). Jede Zeile = aktives Produkt mit Markenname als Ware, ohne Kompatibilitätsangabe und ohne Lizenz-Lieferant. Automatisch: Tag `marken-pruefen` (raus aus Google). **Nach Bildprüfung urteilen:** Fälschung → `--draften ID GRUND=marke-faelschung`; echte/erlaubte Ware → Tag `marke-ok`; Fehltitel → Titel ohne Marke umschreiben (+ 301).
 
-Stand 2026-12-07 22:52 UTC · 14 offen
+Stand 2026-12-08 20:14 UTC · 14 offen
 
 | Produkt | Marke | Titel |
 |---|---|---|
-| 15504198238593 | Xiaomi | Xiaomi Mi Band 3 Fitness Tracker |
 | 15519838110081 | Xiaomi | Xiaomi Mi Band 2 Smartwatch mit Pulsmesser |
 | 15519838142849 | Xiaomi | Xiaomi Mi Band 1S Smart-Armband mit Herzfrequenz |
 | 15523952132481 | Audi | Bausteinmodell Audi RS7 |
@@ -20,3 +19,4 @@ Stand 2026-12-07 22:52 UTC · 14 offen
 | 15496849490305 | PS4 | Kabelloses PS4 Gamepad mit Touch & Vibration |
 | 15496851161473 | PS4 | Kabelloser PS4-Gamepad |
 | 15500954665345 | Xiaomi | Xiaomi Mijia tragbare Luftpumpe |
+| 15504198238593 | Xiaomi | Xiaomi Mi Band 3 Fitness Tracker |
