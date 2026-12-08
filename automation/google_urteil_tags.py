@@ -645,6 +645,18 @@ class Pruefer:
     def wahr(self, name, bedingung):
         self.gleich(name, bool(bedingung), True)
 
+    def aus(self, name, f, soll):
+        """Wertet f() aus und vergleicht mit soll; eine Ausnahme ist ein Befund DIESER Prüfung (die Gruppe läuft weiter)."""
+        self.n += 1
+        try:
+            ist = f()
+        except Exception as e:  # noqa: BLE001 — im Test ist jede Ausnahme ein Befund
+            self.fehler.append(f"{name}: Ausnahme {type(e).__name__}: {e}")
+            return None
+        if ist != soll:
+            self.fehler.append(f"{name}: {ist!r} ≠ {soll!r}")
+        return ist
+
     def wirft(self, name, f, ausnahme, enthaelt=()):
         """Muss mit `ausnahme` (und einem Grund, der alle `enthaelt` nennt) enden; gibt den Grund zurück."""
         self.n += 1
@@ -878,11 +890,11 @@ def gruppe_tore(m, c):
         s = echter_stand()
         s["stand"] = t.strftime("%Y-%m-%dT%H:%MZ")
         return s
-    c.gleich("E5 35 h 59 min alt: erlaubt", len(m.waehle(mit_stand(jetzt - datetime.timedelta(hours=35, minutes=59)), jetzt)["urteile"]), 4)
-    c.gleich("E5 genau 36 h alt: erlaubt («älter als 36 h» heisst darüber)", len(m.waehle(mit_stand(jetzt - datetime.timedelta(hours=36)), jetzt)["urteile"]), 4)
+    c.aus("E5 35 h 59 min alt: erlaubt", lambda: len(m.waehle(mit_stand(jetzt - datetime.timedelta(hours=35, minutes=59)), jetzt)["urteile"]), 4)
+    c.aus("E5 genau 36 h alt: erlaubt («älter als 36 h» heisst darüber)", lambda: len(m.waehle(mit_stand(jetzt - datetime.timedelta(hours=36)), jetzt)["urteile"]), 4)
     c.wirft("E5 36 h 01 min alt: verweigert", lambda: m.waehle(mit_stand(jetzt - datetime.timedelta(hours=36, minutes=1)), jetzt), V, ("älter als 36 h",))
     c.wirft("E5 vier Tage alt: verweigert", lambda: m.waehle(mit_stand(jetzt - datetime.timedelta(days=4)), jetzt), V, ("h alt",))
-    c.gleich("E6 5 min in der Zukunft (Uhrenabweichung): erlaubt", len(m.waehle(mit_stand(jetzt + datetime.timedelta(minutes=5)), jetzt)["urteile"]), 4)
+    c.aus("E6 5 min in der Zukunft (Uhrenabweichung): erlaubt", lambda: len(m.waehle(mit_stand(jetzt + datetime.timedelta(minutes=5)), jetzt)["urteile"]), 4)
     c.wirft("E6 zwei Stunden in der Zukunft: verweigert", lambda: m.waehle(mit_stand(jetzt + datetime.timedelta(hours=2)), jetzt), V, ("Zukunft",))
     # abgeschnittene Liste
     s = nur_klasse("Restricted adult content", 5)
@@ -928,9 +940,13 @@ def gruppe_ablauf(m, c):
     keine = lambda _t: None  # noqa: E731
     # F1: die Vorgabe ist der Trockenlauf
     shop = AttrappeShop(m, vier_produkte())
-    erg = m.ablauf(urteile, shop, ausgabe=keine)
+    try:
+        erg, absturz = m.ablauf(urteile, shop, ausgabe=keine), ""
+    except Exception as e:  # noqa: BLE001
+        erg, absturz = {}, f"{type(e).__name__}: {e}"
+    c.gleich("F1 die Vorgabe läuft ohne scharf und ohne Ledger fehlerfrei durch", absturz, "")
     c.gleich("F1 Vorgabe (kein scharf): keine Schreibabfrage", shop.schreib, [])
-    c.gleich("F1 Trockenlauf: 4 Urteile, 4 würden getaggt, 2 im Kanal", (erg["n"], erg["taggen"], erg["schon"], erg["fehlt"], erg["im_kanal"], erg["fehler"]), (4, 4, 0, 0, 2, []))
+    c.gleich("F1 Trockenlauf: 4 Urteile, 4 würden getaggt, 2 im Kanal", tuple(erg.get(k) for k in ("n", "taggen", "schon", "fehlt", "im_kanal", "fehler")), (4, 4, 0, 0, 2, []))
     c.gleich("F1 live gelesen: alle vier Handles", shop.lese, ECHTE_HANDLES)
     led = m.Ledger(None)
     shop = AttrappeShop(m, vier_produkte())
@@ -1349,6 +1365,15 @@ def gruppe_aufrufe(m, c):
                 if alt is not None:
                     os.environ["SCHARF"] = alt
             return rc, puffer.getvalue().rstrip("\n").splitlines()
+        leer = stand_mit(lambda x: (x["klassen"].pop("Restricted adult content"), x["klassen"].pop("Adult-oriented content"), x["handles"].pop("Restricted adult content"),
+                                    x["handles"].pop("Adult-oriented content"), x["ziel_leer"].clear()))
+        pfad0 = os.path.join(td, "leer.json")
+        with open(pfad0, "w", encoding="utf-8") as f:
+            json.dump(leer, f)
+        shop = AttrappeShop(m, vier_produkte())
+        rc, z = lauf([], True, shop, stand_datei=pfad0)
+        c.gleich("N0 keine Urteile: Exit 0, nichts gelesen, nichts geschrieben, kein Ledger angelegt", (rc, shop.lese, shop.schreib, os.path.exists(ledger_pfad)), (0, [], [], False))
+        c.gleich("N0 keine Urteile: Schlusszeile mit Nullen", z[-1], "GOOGLE-URTEILE: 0 Urteile ohne Ziel · 0 getaggt · 0 schon getaggt · 0 noch im Kanal · 0 unzugeordnet · Stand 2026-12-07T13:47Z")
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], False, shop)
         c.gleich("N1 Trockenlauf: Exit 0, nichts geschrieben, kein Ledger angelegt", (rc, shop.schreib, os.path.exists(ledger_pfad)), (0, [], False))
@@ -1391,6 +1416,17 @@ def gruppe_aufrufe(m, c):
         rc, z = lauf([], True, AttrappeShop(m, vier_produkte(), vergisst=True))
         c.wahr("N10 Rücklesen negativ: Exit 2, die letzte Zeile ist trotzdem die Schlusszeile, davor steht das Handle",
                rc == 2 and z[-1].startswith("GOOGLE-URTEILE: 4 Urteile ohne Ziel · 0 getaggt") and any("RÜCKLESEN NEGATIV" in x and ECHTE_HANDLES[0] in x for x in z))
+        # kein Token: das ECHTE neuer_shop() verweigert (Exit 3), bevor irgendetwas gelesen oder geschrieben wird
+        alt_env = os.environ.pop("SHOPIFY_ADMIN_TOKEN", None)
+        try:
+            puffer = io.StringIO()
+            with patcht(m, STAND_PFAD=stand_pfad, LEDGER_PFAD=ledger_pfad, TOKEN_DATEI=os.path.join(td, "kein-token.txt"), jetzt_utc=lambda: JETZT_T), contextlib.redirect_stdout(puffer):
+                rc = m.main([])
+        finally:
+            if alt_env is not None:
+                os.environ["SHOPIFY_ADMIN_TOKEN"] = alt_env
+        zeilen = puffer.getvalue().rstrip("\n").splitlines()
+        c.gleich("N13 kein Token: Exit 3, genau eine Zeile (der Grund), kein Shopify-Zugriff", (rc, len(zeilen), zeilen[-1].startswith("⛔ GOOGLE-URTEILE VERWEIGERT: kein Shop-Token")), (3, 1, True))
         # Shopify beim Lesen nicht erreichbar → Exit 3 vor jedem Schreiben
         class Taub(AttrappeShop):
             def lies_handle(self, handle):
