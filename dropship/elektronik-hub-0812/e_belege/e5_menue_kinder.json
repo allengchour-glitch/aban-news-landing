@@ -1,0 +1,341 @@
+{
+ "gelesen_utc": "2026-12-08T06:13:27Z",
+ "menues": {
+  "main-menu": {
+   "punkte": 810,
+   "hash": "b37fe2c90c1a0629"
+  },
+  "footer": {
+   "punkte": 15,
+   "hash": "61af304520129a59"
+  },
+  "customer-account-main-menu": {
+   "punkte": 2,
+   "hash": "90a1f9a361af85e7"
+  }
+ },
+ "teilbaum": {
+  "menuepunkte_mit_kollektion": 95,
+  "verschiedene_kollektionen": 94,
+  "vorher_menuepunkte": 95,
+  "vorher_kollektionen": 94,
+  "nur_jetzt": [],
+  "nur_vorher": [],
+  "pfade_abweichend": []
+ },
+ "hauptmenue": {
+  "kollektionen_jetzt": 758,
+  "kollektionen_vorher_0413": 758,
+  "nur_jetzt": [],
+  "nur_vorher": [],
+  "punkte_gesamt": 810
+ },
+ "abweichungen": {
+  "regeln": [
+   "elektronik-technik"
+  ],
+  "titel": [
+   [
+    "action-sport-wildkameras",
+    "Action- & Wildkameras",
+    "Action-, Sport- & Wildkameras"
+   ],
+   [
+    "akku-ladegeraete",
+    "Akku-Ladegeräte",
+    "Akkugeräte & Batterieladegeräte"
+   ],
+   [
+    "alarm-sensoren-melder",
+    "Alarm & Sensoren",
+    "Alarm, Sensoren & Melder"
+   ],
+   [
+    "arbeitsschutz-masken",
+    "Arbeitsschutz & Masken",
+    "Arbeitsschutz & Schutzmasken"
+   ],
+   [
+    "audio-zubehoer-adapter",
+    "Audio-Zubehör & Adapter",
+    "Audio-Zubehör & Bluetooth-Adapter"
+   ],
+   [
+    "aux-klinke-anschluss",
+    "AUX & Klinke (3,5 mm)",
+    "Mit AUXanschluss & Klinken-Anschluss (3,5 mm)"
+   ],
+   [
+    "beamer-heimkino",
+    "TV, Beamer & Streaming",
+    "Beamer & Heimkino"
+   ],
+   [
+    "bluetooth-geraete",
+    "Bluetooth",
+    "Bluetooth-Geräte"
+   ],
+   [
+    "bluetooth-lautsprecher-boxen",
+    "Bluetooth-Lautsprecher",
+    "Bluetooth-Lautsprecher & Boxen"
+   ],
+   [
+    "bluetooth-mp3-geraete",
+    "Bluetooth + MP3",
+    "Bluetooth-Geräte mit MP3-Wiedergabe"
+   ],
+   [
+    "buro-home-office",
+    "Büro & Drucker",
+    "Büro & Home Office"
+   ],
+   [
+    "drohnen-kameras",
+    "Kamera, Foto & Drohnen",
+    "Drohnen & Kameras"
+   ],
+   [
+    "drohnen-zubehoer-fpv",
+    "Drohnen-Zubehör & FPV",
+    "Drohnen-Zubehör & FPV-Teile"
+   ],
+   [
+    "drucker-scanner-bueromaschinen",
+    "Drucker & Scanner",
+    "Drucker, Scanner & Büromaschinen"
+   ],
+   [
+    "elektronik-kleinteile",
+    "Elektronik-Kleinteile",
+    "Elektronik-Zubehör & Kleinteile"
+   ],
+   [
+    "elektronik-nach-anschluss",
+    "Nach Anschluss",
+    "Elektronik nach Anschluss"
+   ],
+   [
+    "fernglaeser-nachtsicht",
+    "Ferngläser & Nachtsicht",
+    "Ferngläser, Teleskope & Nachtsicht"
+   ],
+   [
+    "festplattengehaeuse-docks",
+    "Festplattengehäuse & Docks",
+    "Festplattengehäuse & Festplatten-Docks"
+   ],
+   [
+    "fitness-tracker-smartbands",
+    "Fitness-Tracker",
+    "Fitness-Tracker, Smartbands & Smart Rings"
+   ],
+   [
+    "gaming",
+    "Gaming & VR",
+    "Gaming"
+   ],
+   [
+    "gps-tracker-ortung",
+    "GPS-Tracker",
+    "GPS-Tracker & Gegenstandsfinder"
+   ],
+   [
+    "handy-zubehoer",
+    "Handy & Laden",
+    "Handy-Zubehör"
+   ],
+   [
+    "handyhuellen-displayschutz",
+    "Hüllen & Displayschutz",
+    "Handyhüllen & Displayschutz"
+   ],
+   [
+    "hdmi-anschluss",
+    "HDMI",
+    "Mit HDMI-Anschluss"
+   ],
+   [
+    "kameradrohnen-quadrocopter",
+    "Drohnen mit Kamera",
+    "Drohnen"
+   ],
+   [
+    "konsolen-zubehoer-ladestationen",
+    "Konsolen-Zubehör",
+    "Konsolen-Zubehör & Ladestationen"
+   ],
+   [
+    "kopfhoerer-ohrhoerer",
+    "Kopfhörer & Ohrhörer",
+    "Kopfhörer, Ohrhörer & Headsets"
+   ],
+   [
+    "laptop-business-rucksaecke",
+    "Laptop- & Business-Rucksäcke",
+    "Laptop-Rucksäcke & Business-Rucksäcke"
+   ],
+   [
+    "laptop-tablet-staender",
+    "Laptop- & Tablet-Ständer",
+    "Ständer & Kühler für Laptop, Tablet & Monitor"
+   ],
+   [
+    "pc-bauteile",
+    "PC-Bauteile",
+    "PC-Bauteile & Erweiterungskarten"
+   ],
+   [
+    "pc-homeoffice",
+    "PC & Computer",
+    "PC & Homeoffice"
+   ],
+   [
+    "radios-audioplayer-diktiergeraete",
+    "Radios & MP3-Player",
+    "Radios, MP3-Player & Diktiergeräte"
+   ],
+   [
+    "schloesser-safes",
+    "Schlösser & Safes",
+    "Schlösser, Safes & Schlüsselboxen"
+   ],
+   [
+    "schreibtischlampen",
+    "Schreibtisch- & Leselampen",
+    "Schreibtischlampen & Leselampen"
+   ],
+   [
+    "selfie-stative-foto",
+    "Selfie, Stative & Foto",
+    "Selfie, Stative & Foto-Zubehör"
+   ],
+   [
+    "smart-home-gadgets",
+    "Smart Home & smarte Gadgets",
+    "Smart Home & Smarte Gadgets"
+   ],
+   [
+    "smartwatch-zubehoer",
+    "Smartwatch-Zubehör",
+    "Smartwatch-Ladegeräte & Schutzhüllen"
+   ],
+   [
+    "solar-energie",
+    "Strom, Batterien & Solar",
+    "Solar & Outdoor-Energie"
+   ],
+   [
+    "solar-panels-ladegeraete",
+    "Solar-Panels & Ladegeräte",
+    "Solarpanels & Solar-Ladegeräte"
+   ],
+   [
+    "spielkonsolen-retro-handhelds",
+    "Konsolen & Retro-Handhelds",
+    "Spielkonsolen & Retro-Handhelds"
+   ],
+   [
+    "ssd-festplatten",
+    "SSD & Festplatten",
+    "SSD & externe Festplatten"
+   ],
+   [
+    "streaming-hdmi-adapter",
+    "TV-Boxen, Streaming & HDMI",
+    "TV-Boxen, Streaming & HDMI-Adapter"
+   ],
+   [
+    "tastaturen",
+    "Tastaturen",
+    "Tastaturen & Tastatur-Sets"
+   ],
+   [
+    "ueberwachungskameras",
+    "Sicherheit & Überwachung",
+    "Überwachungskameras"
+   ],
+   [
+    "uhrenarmbaender-smartwatch",
+    "Smartwatch-Armbänder",
+    "Uhrenarmbänder & Smartwatch-Armbänder"
+   ],
+   [
+    "usb-c-anschluss",
+    "USB-C",
+    "Mit USB-C-Anschluss"
+   ],
+   [
+    "usb-hubs-docks",
+    "USB-Hubs & Docking",
+    "USB-Hubs & Docking-Stationen"
+   ],
+   [
+    "vr-brillen-zubehoer",
+    "VR-Zubehör",
+    "VR-Brillen & VR-Zubehör"
+   ],
+   [
+    "webcams-uebersetzer-rechner",
+    "Webcams & Rechner",
+    "Webcams, Übersetzer & Taschenrechner"
+   ],
+   [
+    "wlan-geraete",
+    "WLAN & WiFi",
+    "WLANgeräte & WiFi-Geräte"
+   ]
+  ],
+  "sort": [],
+  "updatedAt_neuer": [
+   [
+    "aux-klinke-anschluss",
+    "2026-12-08T02:21:54Z",
+    "2026-12-08T04:51:36Z"
+   ],
+   [
+    "bluetooth-geraete",
+    "2026-12-08T02:21:54Z",
+    "2026-12-08T04:51:46Z"
+   ],
+   [
+    "elektronik-nach-anschluss",
+    "2026-12-08T02:21:54Z",
+    "2026-12-08T04:51:46Z"
+   ],
+   [
+    "elektronik-technik",
+    "2026-12-08T04:05:19Z",
+    "2026-12-08T05:48:56Z"
+   ],
+   [
+    "hdmi-anschluss",
+    "2026-12-07T22:42:21Z",
+    "2026-12-08T04:51:42Z"
+   ],
+   [
+    "wlan-geraete",
+    "2026-12-07T20:24:53Z",
+    "2026-12-08T04:51:40Z"
+   ]
+  ],
+  "updatedAt_nach_schnittbeginn": [
+   [
+    "elektronik-technik",
+    "2026-12-08T05:48:56Z"
+   ]
+  ],
+  "nicht_im_onlineshop": [],
+  "nicht_lesbar": [],
+  "zaehler_abweichung_gt3pct": []
+ },
+ "kinder_gelesen": 94,
+ "kinder_ohne_hub": 93,
+ "summe_aktiv_kinder_ohne_hub": 13317,
+ "hub": {
+  "updatedAt": "2026-12-08T05:48:56Z",
+  "aktiv": 3424,
+  "regeln": 12,
+  "und": true
+ }
+}

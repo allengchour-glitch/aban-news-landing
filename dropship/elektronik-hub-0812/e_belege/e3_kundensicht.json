@@ -1,0 +1,62 @@
+{
+ "mit_cb": {
+  "quelle": "Firecrawl rawHtml maxAge 0",
+  "url": "https://luxestyle.ch/collections/elektronik-technik?cb=e7f3a91c58",
+  "http": 200,
+  "proxy": "basic",
+  "bytes_html": 1965696,
+  "felder_name_filter_gesamt": 352,
+  "verschiedene_filternamen": 7,
+  "je_name": {
+   "filter.p.product_type": 20,
+   "filter.p.t.category": 200,
+   "filter.v.availability": 4,
+   "filter.v.option.grösse": 86,
+   "filter.v.price.gte": 2,
+   "filter.v.price.lte": 2,
+   "filter.v.t.shopify.color-pattern": 38
+  },
+  "verschiedene_werte_je_name": {
+   "filter.p.product_type": 10,
+   "filter.p.t.category": 100,
+   "filter.v.availability": 2,
+   "filter.v.option.grösse": 43,
+   "filter.v.price.gte": 1,
+   "filter.v.price.lte": 1,
+   "filter.v.t.shopify.color-pattern": 19
+  },
+  "seitenzaehler_artikel": [
+   "3424"
+  ]
+ },
+ "ohne_cb": {
+  "quelle": "Firecrawl rawHtml maxAge 0",
+  "url": "https://luxestyle.ch/collections/elektronik-technik",
+  "http": 200,
+  "proxy": "basic",
+  "bytes_html": 1967454,
+  "felder_name_filter_gesamt": 352,
+  "verschiedene_filternamen": 7,
+  "je_name": {
+   "filter.p.product_type": 20,
+   "filter.p.t.category": 200,
+   "filter.v.availability": 4,
+   "filter.v.option.grösse": 86,
+   "filter.v.price.gte": 2,
+   "filter.v.price.lte": 2,
+   "filter.v.t.shopify.color-pattern": 38
+  },
+  "verschiedene_werte_je_name": {
+   "filter.p.product_type": 10,
+   "filter.p.t.category": 100,
+   "filter.v.availability": 2,
+   "filter.v.option.grösse": 43,
+   "filter.v.price.gte": 1,
+   "filter.v.price.lte": 1,
+   "filter.v.t.shopify.color-pattern": 19
+  },
+  "seitenzaehler_artikel": [
+   "3424"
+  ]
+ }
+}
