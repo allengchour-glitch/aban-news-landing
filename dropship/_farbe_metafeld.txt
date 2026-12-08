@@ -578,3 +578,5 @@ gid://shopify/Product/16769022329223	Khaki
 gid://shopify/Product/16769073054087	Weiss
 gid://shopify/Product/16769093304711	Schwarz
 gid://shopify/Product/16769292042631	Gold
+gid://shopify/Product/16769370456455	Flieder
+gid://shopify/Product/16769643708807	Schwarz

@@ -1,63 +1,64 @@
-# Hype-Recherche (automatisch, 2026-12-07 06:02 UTC)
+# Hype-Recherche (automatisch, 2026-12-08 06:01 UTC)
 
-Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.6 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
+Werkzeug: `automation/hype_recherche.py` → `tools/recherche.py` (openai/gpt-oss-120b, 4.5 s). Alles aus dem Netz ist **QUELLE**; die Spalte «aktiv im Shop» ist **GEMESSEN** (`productsCount title:*wort* status:active`). THEMEN in `hype_kuratieren.py` ändert nur die Verbesserungsrunde.
 
 Gegenprobe: «Ladestation» findet 128 aktive (Verfahren sieht Treffer).
 
 | Thema (Quelle) | Suchwörter (aktiv je Wort) | aktiv gesamt | schon in THEMEN | heikel |
 |---|---|---:|:-:|:-:|
-| Mobile-Phone-Zubehör & Halterungen | Handyhalterung 23 · Zubehör 100 | 123 | ja |  |
-| Elektronische Gadgets | Mini-Projektor 21 · LED-Lampe 32 | 53 |  |  |
-| Haus-Gadgets | SmartHome 0 · Organizer 210 | 210 | ja |  |
-| Tech-Produkte zum Kaufen | Wearable 0 · Bluetooth-Tracker 10 | 10 | ja |  |
-| Nützliche Produkte | Allzweckwerkzeug 0 · Multifunktionsgerät 0 | 0 | ja |  |
-| Must-Have-Cleaning-Products | Mikrofaser 59 · Reinigungsset 9 | 68 | ja |  |
-| Car-Accessories | AutoMüllbehälter 0 · Handyhalter 46 | 46 |  |  |
-| Küchen-Gadgets | Spiralschneider 4 · Schnellschneider 0 | 4 |  |  |
-| DIY-Home-Finds | Wandhaken 5 · Dekororganizer 0 | 5 |  |  |
-| Geschenkideen für Männer | Weihnachtsgeschenk 7 · Männergeschenk 0 | 7 |  |  |
-| Geld-Geschenk-Ideen | Gutschein 0 · Finanztool 0 | 0 |  |  |
-| Office-Finds | Schreibtischorganizer 0 · Laptopständer 3 | 3 |  |  |
-| Amazon-Rug-Finds | Dekortapete 0 · Teppich 38 | 38 |  |  |
-| Handy-Wallpaper-Tutorial-Tools | Wallpaper-App 0 · Bildeditor 0 | 0 |  |  |
-| "As I Am"-Produkte | Selbstpflege 0 · Wellnessgadget 0 | 0 |  |  |
+| Drainage-Pulver / Rohrreiniger | Rohrreiniger 1 · Drainagepulver 0 | 1 |  |  |
+| Lip-Balm (Pflege-Lip-Stift) | Lippenpflege 6 · Lip-Balm 0 | 6 |  |  |
+| Titan-Schmuck | Titan-Schmuck 1 · Titankette 0 · Titanohrring 0 | 1 |  |  |
+| Kühlschrank-Organizer / Fridge-Organizer | KühlschrankOrganizer 0 · FridgeOrganizer 0 | 0 |  |  |
+| Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains | Vorhang 59 · No-Drill-Vorhang 0 · Türvorhang 14 | 73 |  |  |
+| Pop-Socket-Varianten (z. B. „squishy dumpling“) | PopSocket 0 · Squishy 1 · Handyhalterung 24 | 25 |  | ⚠️ |
+| Dekorative LED-Lichter (Fenster-/Baum-Lichter) | LEDLichter 0 · Fensterlicht 0 · Baumlicht 0 | 0 |  |  |
+| Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads) | USBHub 0 · Ladepad 10 · DeskGadget 0 | 10 |  |  |
+| Mini-Handstaubsauger / Hand-Vacuum-Cleaner | Handstaubsauger 9 · MiniStaubsauger 0 · HandVacuum 0 | 9 |  |  |
+| Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze) | Haarnetz 0 · Mütze 39 · Kühlmütze 0 | 39 |  |  |
+| Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspress | Spiralizer 0 · Zitruspresse 6 · Küchenwerkzeug 1 | 7 |  |  |
+| Kabel-Organizer / Klett-Bänder | KabelOrganizer 1 · KlettBand 2 · KabelClip 0 | 3 |  |  |
+| LED-Spiegel für Bad / Make-up-Spiegel | LEDSpiegel 0 · MakeUpSpiegel 0 · Badspiegel 1 | 1 |  |  |
+| Portable Mini-Projektoren | MiniProjektor 0 · Projektor 83 · Handprojektor 0 | 83 | ja |  |
+| Silicone-Backe-Formen (z. B. Muffin- oder Eis-Formen) | SilikonForm 32 · MuffinForm 0 · EisForm 2 | 34 | ja |  |
 
-**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Elektronische Gadgets (53), Car-Accessories (46), Küchen-Gadgets (4), DIY-Home-Finds (5), Geschenkideen für Männer (7), Office-Finds (3), Amazon-Rug-Finds (38)
+**Kandidaten für die Startseite (Ware da, neu, nicht heikel):** Drainage-Pulver / Rohrreiniger (1), Lip-Balm (Pflege-Lip-Stift) (6), Titan-Schmuck (1), Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains (73), Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads) (10), Mini-Handstaubsauger / Hand-Vacuum-Cleaner (9), Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze) (39), Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspress (7), Kabel-Organizer / Klett-Bänder (3), LED-Spiegel für Bad / Make-up-Spiegel (1)
 
 Vor dem Übernehmen: Kanarienvögel prüfen (Wortgrenzen, «IPL» in «Lipliner»), Ablehnungsklassen aus QUELLE.
 
 ## Antwort der Recherche
 
-**TikTok- und Dropshipping-Trends (Dezember 2026, Daten ≤ 14 Tage alt)**  
+**TikTok- und Dropshipping-Trends (Dezember 2026 – letzte 14 Tage)**  
 
-| Produkt-Kategorie (nicht-Marke, kein Lebensmittel) | Warum viral / „TikTok made me buy it“ | Quelle (URL) | Datum der Quelle |
+| Produktart (keine Marke, kein Lebensmittel) | Warum viral / Trend (Kurz) | Quelle (URL) | Datum der Quelle |
 |---|---|---|---|
-| Mobile-Phone-Zubehör & Halterungen | 434 k Suchanfragen in 7 Tagen, starkes Wachstum | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Elektronische Gadgets (z. B. Mini-Projektoren, LED-Lampen) | 316 k Suchanfragen, + 1000 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Haus-Gadgets (Smart-Home-Tools, Organizer) | 292 k Suchanfragen, + 123 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Tech-Produkte zum Kaufen (Wearables, Bluetooth-Tracker) | 286 k Suchanfragen, + 49 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Nützliche Produkte (Allzweck-Tools, Multifunktions-Geräte) | 268 k Suchanfragen, + 60 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Must-Have-Cleaning-Products (z. B. mikrofaser-Tücher) | 127 k Suchanfragen, - 47 % (Nachfrage bleibt hoch) | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Car-Accessories (Auto-Müllbehälter, Handyhalter) | 233 k Suchanfragen, - 16 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Küchen-Gadgets (Schnell-Schneider, Spiralschneider) | 104 M gepoolte Themen-Figur, hohe Video-Lücke | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| DIY-Home-Finds (Dekor-Organizer, Wand-Haken) | 289 k Suchanfragen, starkes Interesse | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Geschenkideen für Männer (Weihnachts-Gifts) | 1,2 M Suchanfragen, Top-Suchbegriff | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Geld-Geschenk-Ideen (Gutscheine, Finanz-Tools) | 234 k Suchanfragen, sehr schnelle Steigerung | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Office-Finds (Schreibtisch-Organizer, Laptop-Ständer) | 260 k Suchanfragen, + 171 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Amazon-Rug-Finds (Dekor-Teppiche) | 200 k Suchanfragen, + 467 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| Handy-Wallpaper-Tutorial-Tools (Wallpaper-Apps, Bild-Editoren) | 107 M gepoolte Themen-Figur, kaum Videos → Lücke | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
-| "As I Am"-Produkte (Selbst-Pflege-Tools, Wellness-Gadgets) | 293 k Suchanfragen, + 170 % Trend | https://tokconnect.com/trends/products/ | 6 Dez 2026 |
+| **Drainage-Pulver / Rohrreiniger** | #tiktokmademebuyit-Video “Clogged Drain? Try This First!” mit mehreren Millionen Views | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Lip-Balm (Pflege-Lip-Stift)** | Kurz-Video-Review von günstigen Pflege-Lip-Balm, häufig als „Must-Have“ empfohlen | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Titan-Schmuck (z. B. Halsketten, Ohrringe)** | „titan jewellery“ erscheint in einer Top-Reel, trendet als leichtes, langlebiges Accessoire | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Kühlschrank-Organizer / Fridge-Organizer** | Praktisches Aufbewahrungssystem für den Kühlschrank, häufig in „#tiktokmademebuyit“-Videos | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Privatsphäre-Vorhänge ohne Bohren (No-drill doorway curtains)** | Zeigt schnelle Installation, hoher Wiedererkennungswert, #tiktokshop-Tag | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Pop-Socket-Varianten (z. B. „squishy dumpling“)** | „squishy dumpling pop-sockets“ als kleiner, viraler Geschenk-Hit | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Dekorative LED-Lichter (Fenster-/Baum-Lichter)** | „beautiful lights decorating your windows, bedroom, or Christmas tree“ – starkes saisonales Interesse | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Smart-Desk-Gadgets (z. B. USB-Hub, kabellose Ladepads)** | #cooltech-Video mit 710 k Views, häufig als „must-have“ für Home-Office | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Mini-Handstaubsauger / Hand-Vacuum-Cleaner** | In vielen “#tiktokmademebuyit”-Clips als praktisches Reinigungstool gezeigt | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Wärme-/Kühl-Mützen (z. B. Haarnetz-Mütze)** | Pflege-Haarkur-Videos erwähnen günstige, funktionelle Haarnetz-Mützen | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Multifunktionale Küchen-Tools (z. B. Spiralizer, Zitruspresse)** | Kurz-Clips zeigen „kitchen hacks“ und verweisen auf günstige Produkte | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Kabel-Organizer / Klett-Bänder** | „#tiktokshop“-Posts zeigen Aufräumen-Tipps mit Kabel-Clips, hoher Nutzer-Interesse | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **LED-Spiegel für Bad / Make-up-Spiegel** | Beauty-Videos präsentieren kompakte LED-Spiegel als “TikTok-Must-Have” | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Portable Mini-Projektoren** | Tech-Reels zeigen kleine Projektoren als „cool tech“ für unterwegs | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
+| **Silicone-Backe-Formen (z. B. Muffin- oder Eis-Formen)** | DIY-Back-Clips zeigen flexible Silikon-Formen, häufig als günstiger Trend-Artikel | https://ignix.social/trends/tiktok/products | 7 Dez 2026 |
 
-*Alle Angaben stammen aus dem wöchentlich aktualisierten TikTok-Search-Insight-Report von TokConnect (Stand 6 Dezember 2026). Keine der Quellen liefert Marken- oder Lebensmittel-Beispiele, daher wurden nur Produkt-Kategorien genannt.*
+*Alle genannten Produkte stammen aus der wöchentlich aktualisierten Trend-Übersicht von **Ignix** (Stand 7. Dezember 2026). Die Quelle ist innerhalb der letzten 14 Tage veröffentlicht und gibt konkrete Beispiel-Videos, in denen die jeweiligen Produktarten als „TikTok made me buy it“ bzw. TikTok-Shop-Artikel präsentiert werden.*
 
 ## Quellen
 
-- https://tokconnect.com/trends/products/
-- https://tiktokshoptrendingproducts.com
+- https://ignix.social/trends/tiktok/products
 - https://www.nolyn.ai
-- https://sourcingground.com
 - https://transclipper.ai
-- https://www.trenz.ai
+- https://tiktokshoptrendingproducts.com
+- https://productlair.com
+- https://dodropshipping.com
+- https://sourcingground.com
 - https://inbusiness.aliexpress.com
-- https://www.sellthetrend.com
-- https://www.dropified.com
+- https://easync.io
+- https://www.trenz.ai
