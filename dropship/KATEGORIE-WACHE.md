@@ -1,6 +1,6 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T06:36Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T07:34Z
 
-Aktive gescannt: 47 · ohne Kategorie: 47 · heute gesetzt: 14 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
+Aktive gescannt: 50 · ohne Kategorie: 50 · heute gesetzt: 17 (SCHARF, CAP 1500) · danach offen: 33 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
@@ -13,9 +13,9 @@ productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Sk
 
 ## Beispiele (heute gesetzt)
 
-- langarmliger-bodysuit-aus-baumwolle-926912 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- kinder-chef-set-mit-schurze-und-hut-771584 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's Outfits
-- baby-body-mit-tierdruck-60-90-cm-476416 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- baby-sommer-susse-blasen-baumwoll-strampler-382976 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
-- dicker-samt-baumwoll-overall-fur-jungen-dunkel-cc4667 · Baby & Kinder → Apparel & Accessories > Clothing > Baby & Children's Clothing > Baby & Children's One-Pieces
+- grosse-isolierte-picknicktasche-mit-reissversc-623100 · Aufbewahrung & Organizer → Luggage & Bags
+- sport-und-fitness-organizer-mit-trocken-nass-t-637500 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- kaffeebraune-crazy-horse-leder-uhrenbox-mit-re-619100 · Aufbewahrung & Organizer → Home & Garden > Household Supplies > Storage & Organization
+- licht-und-bluetooth-speaker-weihnachtsbaum-gla-610700 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
+- diy-weihnachtsbaum-fur-kinder-95-70-cm-0b8695 · Partydeko & Ballone → Arts & Entertainment > Party & Celebration > Party Supplies
 
