@@ -18711,3 +18711,18 @@ m1-smart-bracelet-bluetooth-headset-155520	1397423161477304320	7	7.36	ok	landese
 herren-freizeit-pantoletten-aus-vollnarbenlede-606400	2606080519011607200	16	13.16	ok	landeseite
 tracker-mit-farbdisplay-206656	1397353336751132672	7	6.70	ok	landeseite
 leder-sandalen-fur-herren-606800	2606070531271607300	16	11.46	ok	landeseite
+smartes-sportarmband-mit-bluetooth-headset-b6-583296	1392013595663011840	7	7.19	ok	landeseite
+atmungsaktive-slide-sandalen-fur-herren-624000	2606040722071624700	16	18.09	ok	landeseite
+powerbank-20-000-mah-ultraschlank-632900	2606040323031633700	0	-	KEINE CH-Option → DRAFT	landeseite
+freizeit-slipper-aus-veloursleder-602900	2606040132251603800	16	12.10	ok	landeseite
+powerbank-mit-led-anzeige-20-000-mah-605600	2605301005101606300	0	-	KEINE CH-Option → DRAFT	landeseite
+herren-flip-flops-mit-wildleder-optik-609100	2606030707201609700	16	17.16	ok	landeseite
+powerbank-mit-integriertem-kabel-225w-625900	2605250305291626400	0	-	KEINE CH-Option → DRAFT	landeseite
+bequeme-rutschfeste-sandalen-fur-herren-607500	2605270825171609300	16	12.07	ok	landeseite
+magnetische-handyhalterung-mit-wireless-charge-606800	2605220529091607400	6	10.27	ok	landeseite
+eva-hausschuhe-fur-drinnen-und-draussen-637500	2605240914061638200	16	10.70	ok	landeseite
+magnetische-wireless-powerbank-10-000-mah-632700	2605170708381633300	0	-	KEINE CH-Option → DRAFT	landeseite
+faltbare-outdoor-power-bank-10-000-mah-mit-wir-617000	2605160213571617500	0	-	KEINE CH-Option → DRAFT	landeseite
+ultradunne-magsafe-powerbank-10-000-mah-627600	2605120525551628200	0	-	KEINE CH-Option → DRAFT	landeseite
+leichte-plateau-sneaker-609600	2607310418201600300	16	14.75	ok	landeseite
+half-slipper-fur-damen-617000	2606180540201617600	16	12.76	ok	landeseite

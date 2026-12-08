@@ -6466,3 +6466,4 @@ kini-car-forged-herren-quarzuhr-603800	gesetzt-5
 smartwatch-mit-bluetooth-headset-2-in-1-605300	gesetzt-3
 h18-smartwatch-mit-rundem-ips-display-622800	gesetzt-3
 outdoor-sport-smartwatch-mit-bluetooth-telefon-625900	gesetzt-3
+smartwatch-mit-bluetooth-anrufen-blutsauerstof-629900	gesetzt-3
