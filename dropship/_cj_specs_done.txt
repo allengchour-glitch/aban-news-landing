@@ -6400,3 +6400,4 @@ smartwatch-mit-bluetooth-telefonie-1atm-wasser-987712	gesetzt-3
 smartwatch-set-fur-herzfrequenz-463808	gesetzt-3
 smartwatch-mit-anruffunktion-658112	gesetzt-3
 smartwatch-armband-gen-9-max-fur-damen-028864	gesetzt-3
+smartwatch-mit-bluetooth-telefonie-und-grossem-742848	gesetzt-3

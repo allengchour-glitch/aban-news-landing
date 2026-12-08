@@ -6338,5 +6338,513 @@
    "waisen_teilbaum": 1,
    "waisen_hauptmenue": 0
   }
+ },
+ "nach_schnitt_A": {
+  "regeln": [
+   [
+    "TAG",
+    "EQUALS",
+    "elektronik"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "smartwatch"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitness-tracker"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitnessarmband"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "fitnessuhr"
+   ],
+   [
+    "TITLE",
+    "NOT_CONTAINS",
+    "smart-band"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "such-smartband"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartwatches"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-fitness-tracker-smartbands"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-uhrenarmbaender-smartwatch"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartwatch-zubehoer"
+   ],
+   [
+    "TAG",
+    "NOT_EQUALS",
+    "sort-smartebrillen"
+   ]
+  ],
+  "sichtbar": 3425,
+  "alle_status_vorher": 6418,
+  "alle_status_nachher": 5107,
+  "status_vorher": {
+   "DRAFT": 1774,
+   "ACTIVE": 4644
+  },
+  "status_nachher": {
+   "DRAFT": 1682,
+   "ACTIVE": 3425
+  },
+  "aktiv_nachher_gesamt_export": 3425,
+  "typ_rest": [
+   [
+    "Elektronik",
+    1951
+   ],
+   [
+    "Gadget",
+    1260
+   ],
+   [
+    "Uhren",
+    188
+   ],
+   [
+    "Spass-Elektronik",
+    10
+   ],
+   [
+    "Schmuck",
+    6
+   ],
+   [
+    "Raucherzubehör",
+    5
+   ],
+   [
+    "Wellness & Aromatherapie",
+    2
+   ],
+   [
+    "Gaming-Zubehör",
+    1
+   ],
+   [
+    "Damenmode",
+    1
+   ],
+   [
+    "Wohnen & Deko",
+    1
+   ]
+  ],
+  "google_kategorie_ebene3_rest": [
+   [
+    "Electronics > Electronics Accessories > Power",
+    712
+   ],
+   [
+    "Electronics > Audio > Audio Components",
+    349
+   ],
+   [
+    "Electronics > Electronics Accessories > Computer Components",
+    252
+   ],
+   [
+    "Apparel & Accessories > Jewelry > Watches",
+    200
+   ],
+   [
+    "Electronics",
+    152
+   ],
+   [
+    "Home & Garden > Household Appliances > Climate Control Appliances",
+    112
+   ],
+   [
+    "Electronics > Video > Projectors",
+    85
+   ],
+   [
+    "Cameras & Optics > Cameras > Surveillance Cameras",
+    74
+   ],
+   [
+    "Toys & Games > Toys > Remote Control Toys",
+    68
+   ],
+   [
+    "Home & Garden > Decor > Clocks",
+    60
+   ],
+   [
+    "Electronics > Communications > Telephony",
+    53
+   ],
+   [
+    "Electronics > Electronics Accessories > Remote Controls",
+    46
+   ]
+  ],
+  "kern_12_kategorien_alt_neu": {
+   "powerbanks": [
+    151,
+    148
+   ],
+   "ladegeraete-netzteile": [
+    107,
+    102
+   ],
+   "kabellos-laden": [
+    176,
+    165
+   ],
+   "ladekabel-datenkabel": [
+    25,
+    20
+   ],
+   "tastaturen": [
+    61,
+    32
+   ],
+   "computer-maeuse": [
+    37,
+    24
+   ],
+   "kopfhoerer-ohrhoerer": [
+    111,
+    89
+   ],
+   "bluetooth-lautsprecher-boxen": [
+    93,
+    85
+   ],
+   "beamer-heimprojektoren": [
+    73,
+    72
+   ],
+   "fernbedienungen-universal": [
+    40,
+    39
+   ],
+   "smart-home-geraete": [
+    25,
+    24
+   ],
+   "konsolen-zubehoer-ladestationen": [
+    161,
+    60
+   ]
+  },
+  "kern_verlust_nur_durch_familien_bedingungen": {
+   "powerbanks": 0,
+   "ladegeraete-netzteile": 0,
+   "kabellos-laden": 0,
+   "ladekabel-datenkabel": 0,
+   "tastaturen": 0,
+   "computer-maeuse": 0,
+   "kopfhoerer-ohrhoerer": 0,
+   "bluetooth-lautsprecher-boxen": 0,
+   "beamer-heimprojektoren": 0,
+   "fernbedienungen-universal": 0,
+   "smart-home-geraete": 0,
+   "konsolen-zubehoer-ladestationen": 0
+  },
+  "kern_summe_alt_neu": [
+   1060,
+   860
+  ],
+  "waisen_teilbaum": 0,
+  "waisen_hauptmenue": 0,
+  "fall_mit_tag_elektronik": 1019,
+  "fall_ohne_tag_elektronik": 200,
+  "waerter_summe_schaetzung": [
+   3425,
+   3462
+  ]
+ },
+ "leiter": [
+  {
+   "stufe": 2,
+   "familie": "Smart Home & smarte Gadgets",
+   "bemerkung": "Haushaltsgadgets (Luftbefeuchter, Ventilatoren, Nachtlichter, Aroma, Schädlingsabwehr …) — kaum Kern",
+   "neue_nicht_bedingungen": [
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-smart-home-gadgets"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ventilatoren"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-klima"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-luftbefeuchter-raumbefeuchter"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "kat-aroma"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-staubsauger-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schaedlingsabwehr-insektenschutz"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-wecker-radiowecker"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-wanduhren-tischuhren"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-nachtlichter"
+    ]
+   ],
+   "regeln_gesamt": 22,
+   "bleibt": 3067,
+   "zusaetzlich_raus": 358,
+   "waisen_teilbaum": 0,
+   "kern_summe_neu": 851,
+   "luft": 1933,
+   "tage_11_je_h_alle_bleiben": 7.3,
+   "tage_24h": 46.0
+  },
+  {
+   "stufe": 3,
+   "familie": "Sicherheit & Überwachung",
+   "bemerkung": "Überwachungskameras, Alarm, GPS-Tracker, Schlösser, Türklingeln — eigener Menüast",
+   "neue_nicht_bedingungen": [
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-ueberwachungskameras"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-tuerklingeln-tuerspione"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-alarm-sensoren-melder"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schloesser-safes"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-gps-tracker-ortung"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-arbeitsschutz-masken"
+    ]
+   ],
+   "regeln_gesamt": 28,
+   "bleibt": 2975,
+   "zusaetzlich_raus": 92,
+   "waisen_teilbaum": 0,
+   "kern_summe_neu": 851,
+   "luft": 2025,
+   "tage_11_je_h_alle_bleiben": 7.7,
+   "tage_24h": 48.2
+  },
+  {
+   "stufe": 4,
+   "familie": "Büro & Drucker",
+   "bemerkung": "Büro-Gadgets, Schreibwaren, Drucker — eigener Menüast",
+   "neue_nicht_bedingungen": [
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "kat-buero"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-drucker-scanner-bueromaschinen"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-webcams-uebersetzer-rechner"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-buero-organizer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-kalender"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schreibwaren"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-bueroelektronik"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-laptop-business-rucksaecke"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-aktentaschen"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-schreibtischlampen"
+    ]
+   ],
+   "regeln_gesamt": 38,
+   "bleibt": 2922,
+   "zusaetzlich_raus": 53,
+   "waisen_teilbaum": 0,
+   "kern_summe_neu": 849,
+   "luft": 2078,
+   "tage_11_je_h_alle_bleiben": 7.9,
+   "tage_24h": 49.5
+  },
+  {
+   "stufe": 5,
+   "familie": "Kamera, Foto & Drohnen",
+   "bemerkung": "Drohnen/Action-Kameras — Kerngeräte, nur als letzte Stufe",
+   "neue_nicht_bedingungen": [
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "Drohne"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "Quadcopter"
+    ],
+    [
+     "TITLE",
+     "NOT_CONTAINS",
+     "Actionkamera"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "such-kamera"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-kameradrohnen-quadrocopter"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-drohnen-zubehoer-fpv"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-action-sport-wildkameras"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-kamerataschen-foto-zubehoer"
+    ],
+    [
+     "TAG",
+     "NOT_EQUALS",
+     "sort-fernglaeser-nachtsicht"
+    ]
+   ],
+   "regeln_gesamt": 47,
+   "bleibt": 2743,
+   "zusaetzlich_raus": 179,
+   "waisen_teilbaum": 0,
+   "kern_summe_neu": 848,
+   "luft": 2257,
+   "tage_11_je_h_alle_bleiben": 8.5,
+   "tage_24h": 55.0
+  }
+ ],
+ "zufluss_mix_7_tage": {
+  "neue_7_tage": 94,
+  "bleiben_im_hub": 74,
+  "ausgeklammert": 20,
+  "bleibende_ohne_kind": 55,
+  "bleibende_mit_kind": 19,
+  "ausgeklammert_typ": {
+   "Uhren": 20
+  },
+  "bleibende_typ": {
+   "Elektronik": 63,
+   "Uhren": 11
+  },
+  "bleibende_uhren_mit_smart_wort_aber_ohne_treffer": [
+   "Unisex-Armbanduhr mit Lederarmband, 42 mm",
+   "Herren-Armbanduhr aus Holz mit Quarzwerk",
+   "Mechanische Herren-Armbanduhr, schwarz",
+   "Quarzuhr mit Wechselarmband",
+   "Quarzuhr mit Schmuckset · 32 mm",
+   "Sportuhr mit digitalem Display · 50 m wasserdicht",
+   "Herrenarmbanduhr mit Chronograph und Alarm",
+   "Sportuhr mit elektronischem Werk, schwarz",
+   "Elektronische Armbanduhr mit LED-Display",
+   "Automatikuhr mit Skelett-Zifferblatt für Herren",
+   "Digitale Herren-Sportuhr mit Wecker und Stoppuhr"
+  ]
  }
 }
