@@ -689,3 +689,4 @@
 2026-12-08T16:44:58.854Z	luxe-epic-herbst.wav	20.96	kueche	cjreel-1468188249951440896	stimme:nein	anteil
 2026-12-08T16:58:43.932Z	luxe-epic-hybrid.wav	41.37	allgemein	cjreel-1419900185189945344	stimme:nein	fehler
 2026-12-08T17:09:23.162Z	luxe-orchestra.wav	10.97	home	cjreel-1625684088470384640	stimme:nein	fehler
+2026-12-08T18:07:12.597Z	luxe-epic-sport.wav	54.5	allgemein	cjreel-1723154387146645504	stimme:nein	fehler

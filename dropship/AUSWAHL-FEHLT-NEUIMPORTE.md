@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 17:08 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 18:05 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 846 · **482 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 412, teilweise: 44, keine: 26; Preisspanne > 2×: 97) · 1 CJ-Variante: 364 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 849 · **482 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 412, teilweise: 44, keine: 26; Preisspanne > 2×: 97) · 1 CJ-Variante: 367 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -138,7 +138,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Seifenblumenstrauss – Rose im Geschenkkarton (`seifenblumenstrauss-rose-im-geschenkkarton-484032`) | 11 | 11 | 7.42–7.42 | 25.90 | Champagne, Big red, Pink, Light Pink |
 | Spielmatte mit Strukturoberfläche · 30 cm (`spielmatte-mit-strukturoberflache-30-cm-601000`) | 11 | 11 | 3.64–3.64 | 16.90 | Blue-30cm, Green-30cm, Yellow-30cm, Sky Blue-30cm |
 | Trekkingstock aus Aluminium mit Gummigriff, 82,9 cm (`trekkingstock-aus-aluminium-mit-gummigriff-82-236416`) | 11 | 11 | 1.65–2.84 | 16.90 | Silver-Two sections, Silver-Five sections, Silver-Reinforce two sections, Red-Two sections |
-| Hänge-Organizer mit 3 Stück (`hange-organizer-mit-3-stuck-630600`) | 11 | 11 | 3.34–3.34 | 16.90 | SMT083 EF579, SMT083 EF612, SMT083 EF544, SMT083 EF621 |
 | J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Campingmatratze (`campingmatratze-063788`) | 10 | 10 | 16.86–50.94 | 93.90 | 1p orange mat only, 2p blue with pillow, 1p orange pillow only, 1p blue pillow only |
 | Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`) | 10 | 10 | 0.44–4.92 | 16.90 | White 9pc, Blue, White 2pc, Blue 5pc |
@@ -363,7 +362,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Heisskompressen-Gerät zur Mitesser-Entfernung (`heisskompressen-gerat-zur-mitesser-entfernung-811840`) | 4 | 4 | 7.99–7.99 | 25.90 | White-Chinese Version, White-English version, Green-Chinese Version, Green-English version |
 | Feuchtigkeitsspendende Lotion – 2-teiliger Set (`feuchtigkeitsspendende-lotion-2-teiliger-set-478976`) | 4 | 4 | 5.47–11.91 | 35.90 | Moisturizing Water, Moisturizer, Water And Lotion Set, Facial Masks Set |
 | Personalisierte Holz Aufbewahrungs-Displaybox (`personalisierte-holz-aufbewahrungs-displaybox-635200`) | 4 | 4 | 2.09–2.76 | 16.90 | Starfish-As Shown In The Figure, Turtle-As Shown In The Figure, Turtle 2-As Shown In The Figure, Shell-As Shown In The Figure |
-| Aufbewahrungskorb mit Griffen (`aufbewahrungskorb-mit-griffen-629000`) | 4 | 4 | 25.17–25.17 | 63.90 | Gray Brown, Beige, Reddish Brown, Green |
+| Sushi-Platte aus Porzellan – unregelmässige Form (`sushi-platte-aus-porzellan-unregelmassige-form-660864`) | 4 | 4 | 3.82–3.82 | 24.90 | Marble Gray, Rust Point White, Sweep Color Thick Point Black, Peacock Green |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -418,6 +417,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`) | 3 | 3 | 16.7–20.1 | 39.90 | 100 Programmable, 300 Programmable, 500 Programmable |
 | Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`) | 3 | 0 | 2.23–2.23 | 16.90 | Snow, Xmas, Noel |
 | Ausziehbare Küchenarmatur aus gebürstetem Kupfer (`ausziehbare-kuchenarmatur-aus-geburstetem-kupf-440896`) | 3 | 3 | 6.77–21.06 | 63.90 | Pull type with chassis, Regular draw, Gun ash |
+| Frauen-Backpack mit Schulter- und Handtaschenoption (`frauen-backpack-mit-schulter-und-handtaschenop-670400`) | 3 | 3 | 4.6–4.6 | 16.90 | Black, Red, Brown |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
