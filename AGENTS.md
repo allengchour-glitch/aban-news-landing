@@ -2,6 +2,8 @@
 
 > **27.11.2026 — Übergabe von Claude:** Der Betreiber hat Codex die Weiterarbeit am Shop übergeben. **Zuerst `docs/UEBERGABE-CODEX-2711.md` lesen** (Stand, Regeln, Termine, Fallen). Arbeitszweig der Claude-Sitzung: `claude/luxestyle-status-tztnn1` (Draft-PR #1608, nicht gemergt).
 
+> **08.12.2026 abends — zweite Übergabe von Claude (Wochenlimit zu 82 % verbraucht):** Der Betreiber hat «codex macht weiter bis kein token» geschrieben. **Zuerst `docs/UEBERGABE-CODEX-0812.md` lesen** (aktuelle Lage, Termine bis Januar, Arbeitsliste, was nur Claude-Konnektoren oder der Betreiber können, Schluss-Protokoll). Die Übergabe vom 27.11. bleibt für Zugänge und Fallen gültig; bei Widerspruch gilt das neuere Blatt. Zweig und Sichern wie dort: `claude/luxestyle-status-tztnn1`, `bash automation/git_sichern.sh`.
+
 
 Dieses Repo enthält mehrere Projekte. Das aktive Arbeitsgebiet ist der Shopify-Shop **LuxeStyle CH** (luxestyle.ch, Importe aus CJ und Fortura). Die ausführliche Fassung steht in `CLAUDE.md`; hier nur, was Codex nicht vergessen darf. Das Plugin `codex-mods/luxe-codex` setzt einen Teil davon maschinell durch (siehe `codex-mods/README.md`).
 
