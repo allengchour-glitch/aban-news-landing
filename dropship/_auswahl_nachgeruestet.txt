@@ -4675,3 +4675,5 @@
 16769689387399	Modell:5:5	2026-12-08	keramik-kaffeeset-mit-kanne-4-tassen-tablett-962112
 16769687552391	Farbe:2+Grösse:2:4	2026-12-08	pet-aufbewahrungsbox-mit-deckel-047552
 16769680245127	Farbe:3:3	2026-12-08	elektrischer-shaker-mit-usb-ladung-380-ml-825536
+16770275017095	Farbe:2:2	2026-12-08	viking-brooch-in-bronze-und-antik-silber-068160
+16770228978055	stecker-eu	2026-12-08	led-schneeprojektor-mit-fernbedienung-0d5e15

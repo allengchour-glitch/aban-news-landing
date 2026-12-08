@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 06:51 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 07:55 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 806 · **463 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 395, teilweise: 43, keine: 25; Preisspanne > 2×: 89) · 1 CJ-Variante: 343 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 812 · **462 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 394, teilweise: 43, keine: 25; Preisspanne > 2×: 90) · 1 CJ-Variante: 350 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -35,6 +35,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sport-Trinkflasche aus Copolyester (`sport-trinkflasche-aus-copolyester-ddbb31`) | 32 | 24 | 5.68–13.89 | 27.90 | Blue-700ml, Purple-450ml, Brown-700ml, Grey-450ml |
 | Damen-Sweatshirt für Hundebesitzerinnen (`damen-sweatshirt-fur-hundebesitzerinnen-643648`) | 32 | 32 | 9.49–23.04 | 46.90 | Pink-S, Pink-M, Pink-L, Pink-XL |
 | Tischläufer mit Taschen und Quasten (`tischlaufer-mit-taschen-und-quasten-678600`) | 32 | 32 | 2.18–3.41 | 16.90 | Dark Red Ethnic Style-30x120cm, Dark Red Ethnic Style-30x160cm, Dark Red Ethnic Style-30x180cm, Dark Red Ethnic Style-30x200cm |
+| Gesticktes Kissen- und Lendenkissen-Cover-Set (`gesticktes-kissen-und-lendenkissen-cover-set-602000`) | 31 | 31 | 2.48–5.51 | 16.90 | 30x50cm Without Pillow-Yellow Diamond, 30x50cm Without Pillow-Green Diamond, 30x50cm Without Pillow-Orange Poker, 30x50cm Without Pillow-Green Poker |
 | Katzenpullover aus Polyester, Grösse XS–XL (`katzenpullover-aus-polyester-grosse-xs-xl-915328`) | 30 | 30 | 2.01–5.02 | 16.90 | Red jacquard sweater-XS, Red jacquard sweater-S, Red jacquard sweater-M, Red jacquard sweater-L |
 | Geripptes Langarmshirt mit Plisseekragen (`geripptes-langarmshirt-mit-plisseekragen-618000`) | 30 | 30 | 5.09–5.09 | 17.90 | Black-1XL, Black-2XL, Black-3XL, Black-4XL |
 | Hundepullover mit Blattmuster (`hundepullover-mit-blattmuster-6302cc`) | 29 | 29 | 2.27–6.48 | 16.90 | Green-L, Green-S, Grey-XS, Green-XXL |
@@ -146,7 +147,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Armbanduhr mit Edelstahlarmband, 25 mm (`armbanduhr-mit-edelstahlarmband-25-mm-6faf2b`) | 10 | 10 | 4.4–4.4 | 16.90 | Silver blue male, Silver brown, Silver white male, Silver white |
 | Elektrisches Massagekissen mit USB-Anschluss (`elektrisches-massagekissen-mit-usb-anschluss-603100`) | 10 | 10 | 9.12–45.08 | 91.90 | Generation, Second Generation, Set, Set1 |
 | Kristall-Feuerzeughalter mit Diamantmuster (`kristall-feuerzeughalter-mit-diamantmuster-608201`) | 10 | 10 | 11.81–58.68 | 118.90 | Diamond Design, Mini Shell Design, 500PK Design, Starry Night Design |
-| Sport- und Fitness-Organizer mit Trocken-Nass-Trennung (`sport-und-fitness-organizer-mit-trocken-nass-t-637500`) | 10 | 10 | 4.0–4.17 | 19.90 | Black-S, Black-L, Blue-S, Blue-L |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
 | Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`) | 9 | 0 | 3.9–6.79 | 38.90 | I, E, G, H |
@@ -251,6 +251,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Etiketten-Aufkleber zum Beschriften, 100 Stück (`etiketten-aufkleber-zum-beschriften-100-stuck-618688`) | 6 | 6 | 6.37–6.37 | 16.90 | A, B, C, E |
 | Sport-Trinkflasche mit Griff, 1 l (`sport-trinkflasche-mit-griff-1-l-931712`) | 6 | 6 | 4.43–5.11 | 16.90 | Blue powder gradient-1L, Purple orange gradient-1L, Blue-1L, Pink-1L |
 | Kinder-Smartwatch mit GPS-Ortung und Kamera (`kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0`) | 6 | 6 | 20.93–20.93 | 30.90 | Blue-English GPS-No box, Blue-Russian GPS-With packaging, Pink-Russian GPS-With packaging, Blue-English GPS-With packaging |
+| DIY Weihnachtsbaum für Kinder – 95×70 cm (`diy-weihnachtsbaum-fur-kinder-95-70-cm-0b8695`) | 6 | 6 | 2.8–2.8 | 16.90 | B, C, E, D |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -286,9 +287,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Magnetischer Bilderrahmen für Kinderbilder A4 (`magnetischer-bilderrahmen-fur-kinderbilder-a4-601700`) | 5 | 5 | 2.99–3.48 | 23.90 | White-Inner Diameter Size A4, Black-Inner Diameter Size A4, Wood Color-Inner Diameter Size A4, Rosewood Color-Inner Diameter Size A4 |
 | Achat-Kugel aus Naturstein (`achat-kugel-aus-naturstein-613800`) | 5 | 0 | 4.98–19.9 | 30.90 | 3cm, 3.5cm, 4cm, 4.5cm |
 | Dekorblende für Mittelkonsole (`dekorblende-fur-mittelkonsole-178112`) | 5 | 5 | 18.14–22.31 | 41.90 | 1style, 2style, 3style, 4style |
-| Keramik-Kaffeeset mit Kanne, 4 Tassen & Tablett (`keramik-kaffeeset-mit-kanne-4-tassen-tablett-962112`) | 5 | 5 | 5.35–10.25 | 56.90 | Style1, Style2, Style3, Style4 |
 | Kleine Pilz-Wandlampe Retro-Design (`kleine-pilz-wandlampe-retro-design-428992`) | 5 | 5 | 35.19–35.19 | 72.90 | Dark wire-Wiring, Plug open wire-EU, Plug open wire-US, Plug open wire-UK |
-| Grosse isolierte Picknicktasche mit Reissverschluss (`grosse-isolierte-picknicktasche-mit-reissversc-623100`) | 5 | 5 | 3.07–3.07 | 20.90 | Red, Dark Pink, Light Brown, Lake Blue |
 | Holz-Puzzleboot 3-D für Kinder ab 8 Jahren (`holz-puzzleboot-3-d-fur-kinder-ab-8-jahren-b4282c`) | 4 | 4 | 7.46–8.29 | 21.90 | Sailboat, Cruise ship, Make boat, Fishing boat |
 | Reiseskinn-Beauty-Organizer (21,5×14,5×12 cm) (`reiseskinn-beauty-organizer-21-5-14-5-12-cm-618200`) | 4 | 4 | 7.81–7.81 | 25.90 | Crocodile Pattern Black-21.5X14.5X12cm, Crocodile Pattern Brown-21.5X14.5X12cm, Crocodile Pattern Wine Red-21.5X14.5X12cm, Ostrich Grain Pink-21.5X14.5X12cm |
 | Winterwarm Haustierbett mit Schaumfüllung (`winterwarm-haustierbett-mit-schaumfullung-614700`) | 4 | 4 | 6.77–8.68 | 31.90 | S-Gray, S-Cyan, M-Gray, M-Cyan |
@@ -343,10 +342,10 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Obstkorb aus Rattan, 22 cm (`obstkorb-aus-rattan-22-cm-755264`) | 4 | 4 | 4.01–17.2 | 35.90 | Brown-22, Brown-24, Brown-28, Suit-Suit. |
 | Schultertasche mit Nass-Trocken-Fach (`schultertasche-mit-nass-trocken-fach-615400`) | 4 | 4 | 4.18–4.18 | 19.90 | Champagne, High Grade Gray, Rose Gold, Pure Black |
 | Munddusche elektrisch, 3 Modi, kabellos (`munddusche-elektrisch-3-modi-kabellos-422080`) | 4 | 4 | 5.79–17.01 | 45.90 | White, Pink, Green, Set |
-| PET-Aufbewahrungsbox mit Deckel (`pet-aufbewahrungsbox-mit-deckel-047552`) | 4 | 4 | 4.27–4.68 | 24.90 | Grey-S, Grey-L, Yellow-S, Yellow-L |
 | Retro-Klappziffern-Tischuhr, 21 cm (`retro-klappziffern-tischuhr-21-cm-410432`) | 4 | 4 | 19.16–22.89 | 44.90 | Black, White, Grey, All black |
-| Grosses Schulrucksack mit verstecktem Fach (`grosses-schulrucksack-mit-verstecktem-fach-99cf5d`) | 4 | 0 | 5.29–5.29 | 24.90 | Blue, Dark Grey, Black, Grey |
 | Kleine Kristallsalzlampe mit USB-Strom (`kleine-kristallsalzlampe-mit-usb-strom-6efdae`) | 4 | 0 | 4.4–4.4 | 29.90 | White-USB, Black-USB, White2-USB, Black2-USB |
+| Weihnachtskugel mit Schneeflocke (`weihnachtskugel-mit-schneeflocke-645504`) | 4 | 4 | 2.28–2.28 | 16.90 | Old Man, Snowman, Christmas Tree, Elk |
+| LED-Schneeprojektor mit Fernbedienung (`led-schneeprojektor-mit-fernbedienung-0d5e15`) | 4 | 4 | 9.2–9.48 | 27.90 | Black-US, Black-AU, Black-UK, Black-EU |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -397,10 +396,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | 10 Hunde-Aufkleber, reflektierend, 11 × 7 cm · 10 Stück (`10-hunde-aufkleber-reflektierend-11-7-cm-10-st-545ae2`) | 3 | 3 | 3.36–3.46 | 16.90 | C, B, A |
 | Sportuhr mit elektronischem Werk, schwarz (`sportuhr-mit-elektronischem-werk-schwarz-7af41a`) | 3 | 3 | 2.85–2.85 | 16.90 | Black, Blue, Red |
 | Küchenmaschine zum Mixen und Entsaften, 150 W (`kuchenmaschine-zum-mixen-und-entsaften-150-w-43069e`) | 3 | 3 | 14.93–21.81 | 55.90 | Uk, EU, US |
-| Elektrischer Shaker mit USB-Ladung, 380 ml (`elektrischer-shaker-mit-usb-ladung-380-ml-825536`) | 3 | 3 | 5.73–5.73 | 19.90 | White-USB, Pink-USB, Green-USB |
-| Gaming-Maus mit Kabel und Lüfter (`gaming-maus-mit-kabel-und-lufter-411712`) | 3 | 3 | 5.61–5.61 | 16.90 | White, Pink, Black |
 | Nordic Modern Vertical Schlafzimmer Nachttischlampe (`nordic-modern-vertical-schlafzimmer-nachttisch-192768`) | 3 | 3 | 46.94–65.15 | 123.90 | Right angle table lamp, Cone table lamp, Exclamation mark table lamp |
 | LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`) | 3 | 3 | 16.7–20.1 | 39.90 | 100 Programmable, 300 Programmable, 500 Programmable |
+| Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`) | 3 | 0 | 2.23–2.23 | 16.90 | Snow, Xmas, Noel |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
@@ -467,5 +465,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Türgriff-Sticker für Mazda CX-30 · 4 Stück (`turgriff-sticker-fur-mazda-cx-30-4-stuck-fd3da1`) | 2 | 2 | 7.8–7.8 | 21.90 | Intellegent, Unintellegent |
 | Honig- und Sirupspender aus Acryl, 200 ml (`honig-und-sirupspender-aus-acryl-200-ml-dce37e`) | 2 | 2 | 2.48–2.99 | 16.90 | 8.3x10x15cm 2pcs, 8.3x10x15cm |
 | Sternenhimmel-Projektor · 29 cm (`sternenhimmel-projektor-29-cm-ef9320`) | 2 | 2 | 3.68–4.13 | 16.90 | Black-USB, New Talent does not rotate-USB |
-| Schwebende Schreibtischlampe mit Fernbedienung (`schwebende-schreibtischlampe-mit-fernbedienung-885056`) | 2 | 2 | 13.03–13.03 | 31.90 | Oval-USB, Round-USB |
-| Magpie Wandlampe LED Einzel- oder Doppelkopf (`magpie-wandlampe-led-einzel-oder-doppelkopf-817856`) | 2 | 2 | 24.54–39.86 | 79.90 | as shown-A, as shown-B |
+| Weihnachtsdeko Anhänger Donut-Glas (`weihnachtsdeko-anhanger-donut-glas-0f132b`) | 2 | 2 | 2.59–2.59 | 16.90 | Donuts, Wine bottle |
+| Leuchtende Weihnachtsstrümpfe – 47×30 cm (`leuchtende-weihnachtsstrumpfe-47-30-cm-976640`) | 2 | 2 | 2.02–2.02 | 16.90 | Santa Claus, Snowman |
+| Viking-Brooch in Bronze und Antik-Silber (`viking-brooch-in-bronze-und-antik-silber-068160`) | 2 | 2 | 2.08–2.08 | 16.90 | Ancient Bronze, Ancient Silver |
