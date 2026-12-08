@@ -1,5 +1,5 @@
 {
- "stand": "07.12.2026 23:50 UTC",
+ "stand": "08.12.2026 00:50 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -24,6 +24,19 @@
    "titel": "Danach (zusammen etwa 20 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
+    {
+     "id": "ausgleichskasse_brief",
+     "titel": "Ausgleichskasse Bern: Mail mit Excel und Belegen senden (fertig im Entwurf)",
+     "warum": "Die Mail an Frau Schluchter ist fertig: Excel-Aufstellung, Quittungen, Lieferanten- und Auslagenbelege und Werbematerial (5 Anhänge), dazu die Bitte, dich beim UID-Register zu melden. Du musst nur senden; ohne UID gibt es kein Pinterest-Werbekonto.",
+     "dauer": "1 Min.",
+     "art": "klick",
+     "schritte": [
+      "Gmail öffnen → «Entwürfe» → «Ihr Schreiben vom 09.07.2026 (Selbständigerwerbende): Unterlagen und UID-Meldung» antippen, kurz lesen, «Senden». Oder im Chat «senden» schreiben, dann sende ich ihn.",
+      "Steht im Text «Hauptberuflich bin ich angestellt» nicht mehr, den Satz vor dem Senden löschen."
+     ],
+     "einfuege": [],
+     "danach": "Sitzung: Antwort der Kasse prüfen (Zoho zuerst, dann Gmail; Wiedervorlage 15.12.); mit der Anmeldebestätigung die Mail an uid@bfs.admin.ch als fertigen Entwurf vorbereiten (Ticket 982485), du sendest nur. Januar: zweiter fertiger Entwurf mit dem Rest (Erinnerungen 02.01. und 25.01., senden bis Fr 29.01.2027). Pinterest-Werbung wartet auf die UID."
+    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
@@ -61,29 +74,6 @@
       }
      ],
      "danach": "Die Sitzung prüft nach dem nächsten Neustart der Maschine, ob die Variable da ist (nur den Namen, nie den Wert), und dass das nächste Reel wieder ein Urteil bekommt. Der Schlüssel steht nie in der Sitzung oder im Repo."
-    },
-    {
-     "id": "ausgleichskasse_brief",
-     "titel": "Ausgleichskasse Bern: Antwort senden (Entwurf liegt bereit)",
-     "warum": "Die Kasse führt dich seit 10.06.2026 als Selbständigerwerbenden und will bis 31.01.2027 Belege sehen (der 31.01. ist ein Sonntag: senden bis Fr 29.01.). Die erste Antwort (zwei Rückfragen, UID) ist als Gmail-Entwurf fertig; die Aufstellung (Excel, Stand 07.12.) habe ich dir geschickt, die Endfassung baue ich im Januar.",
-     "dauer": "5 Min. jetzt, 20 Min. im Januar",
-     "art": "klick",
-     "schritte": [
-      "JETZT: Gmail öffnen → «Entwürfe» → «Ihr Schreiben vom 09.07.2026 (Anmeldung Selbständigerwerbende) …» antippen. Der Empfänger (Team Region 3 der Kasse) steht schon drin.",
-      "JETZT: Unten Vorname Nachname, Adresse und AHV-Nummer aus dem Brief einsetzen, die Zeile «Hinweis (vor dem Senden löschen) …» löschen, senden.",
-      "JANUAR, Anhang 1 (Shopify, Kundenquittungen): am PC https://admin.shopify.com → Bestellungen → die Nummer antippen → «Drucken» → «Bestellseite drucken» → im Druckfenster «Als PDF speichern». Es genügen fünf verschiedene Kunden und Monate: #1005, #1014, #1020, #1034, #1050.",
-      "JANUAR, Anhang 2 (Shopify, Belege über Auslagen): Admin → Einstellungen (Zahnrad unten links) → Abrechnung → Rechnungsverlauf → bei jeder Rechnung ab Juni «PDF herunterladen» (etwa sieben Stück).",
-      "JANUAR, Anhang 3: das Excel «Aufstellung Einnahmen/Ausgaben» (Endfassung kommt von mir am 02.01.; die gelben Zeilen füllst du aus dem Kreditkartenauszug). Dazu von mir: Liste Werbematerial und CJ-Belege mit je einem Handgriff.",
-      "JANUAR: alle Anhänge an eine Antwort auf deine erste Mail hängen und bis Fr 29.01.2027 senden.",
-      "Bestätigt die Kasse die UID-Meldung: den Text unten an uid@bfs.admin.ch senden (BFS-Empfehlung vom 30.11.)."
-     ],
-     "einfuege": [
-      {
-       "label": "Mail an das BFS (erst nach der Antwort der Kasse)",
-       "text": "Betreff: Ticket 982485 – Anmeldebestätigung Ausgleichskasse\n\nGuten Tag, wie von Ihnen am 30.11. empfohlen, sende ich Ihnen die Anmeldebestätigung der Ausgleichskasse des Kantons Bern (Anhang). Bitte weisen Sie mir die UID zu. Freundliche Grüsse [Name]"
-      }
-     ],
-     "danach": "Sitzung: Mail-Check (Zoho zuerst, dann Gmail) auf die Antwort der Kasse; Erinnerungen 02.01.2027 (Belege-Mappe bauen) und 25.01.2027 (Januar-Aufstellung, Versand bis Fr 29.01.); Werkzeug tools/ak_bern_aufstellung.py (Excel nie ins Repo); Suche im UID-Register https://www.uid.admin.ch/ nach LuxeStyle; bis zur UID bleiben Impressum und Rechtstexte bei «keine UID». Pinterest-Werbung wartet auf diese UID (das Anzeigenkonto verlangt sie)."
     }
    ]
   },
