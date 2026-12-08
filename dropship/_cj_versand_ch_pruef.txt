@@ -19069,3 +19069,10 @@ rc-passagiersegelflugzeug-aus-schaumstoff-635600	2512170812421635800	7	13.00	ok	
 rc-schaumstoffflugzeug-mit-beleuchtung-632900	2512170751021633100	7	29.00	ok	landeseite
 rc-schaumstoff-flugzeug-fur-stunts-619700	2512170744361619900	7	18.05	ok	landeseite
 rc-flugzeug-787-jet-eva-607000	2512170742081607200	7	20.88	ok	landeseite
+rc-schaumgleiter-c-17-613500	2512170736141613800	7	15.70	ok	landeseite
+flugzeug-modell-kampfjet-bausatz-616800	2512110331351617000	11	34.68	ok	landeseite
+schaumstoff-drohne-mit-schwerkraft-illusion-601000	2512060832041601200	7	11.70	ok	landeseite
+rc-schaumgleiter-fur-kinder-639400	2512020413501639600	7	14.60	ok	landeseite
+mini-helikopter-3-5-kanal-fernsteuerung-608400	2511261049391608500	7	9.19	ok	landeseite
+gps-armband-fur-senioren-mit-notruffunktion-610944	1404344058960285696	7	7.55	ok	landeseite
+ladestation-fur-xbox-controller-akkus-619000	2409240210041619200	7	10.46	ok	landeseite
