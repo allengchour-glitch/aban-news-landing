@@ -1,48 +1,48 @@
 {
- "datum": "2026-12-07",
- "runde": "Index-Runde 9 (aktualisiert)",
- "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 9 (aktualisiert))",
+ "datum": "2026-12-08",
+ "runde": "Index-Runde 10",
+ "titel": "Google-Index: 10 Seiten beantragen (Index-Runde 10)",
  "warum": "Je Link: Search Console öffnet die Seite → «Indexierung beantragen» → Test abwarten (1–2 Min.). Bei «Kontingent überschritten» stoppen. Die Seiten stehen schon im Verzeichnis der angebotenen Adressen.",
  "links": [
   {
-   "label": "1. Geschenkkarte (sofort per E-Mail)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=fc2Crmszbl9ZVKHiOv9gww&utm_medium=link&utm_source=api"
+   "label": "1. Smartwatches mit Anruf",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=j_6fH8zbTigO_B6_HALGSQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "2. Geschenke-Übersicht",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RmDhgWQGEESC5VJC_RR6UQ&utm_medium=link&utm_source=api"
+   "label": "2. Drohnen mit 4K-Kamera",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=ZVdlfIkXPHr2hLzDm_F_cQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "3. Geschenkideen unter CHF 30",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=o9rwDA2CX-Vvkdc8VPgabQ&utm_medium=link&utm_source=api"
+   "label": "3. Handy-Zubehör & Elektronik",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=An5kEqZWn7tbRpNX6chgEQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "4. Geschenkideen 2026 (Ratgeber)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KVrFfq72XUlVbq7D21JISg&utm_medium=link&utm_source=api"
+   "label": "4. Weihnachtsdeko-Ideen (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=QinFCqRMcK3RGY4BSbsDjg&utm_medium=link&utm_source=api"
   },
   {
-   "label": "5. Last-Minute-Geschenkideen",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=cuMxIJEab7bEWC7qZdxqHQ&utm_medium=link&utm_source=api"
+   "label": "5. Beamer-Ratgeber Heimkino",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=UXayLWoLaCJjUghXdKbYuQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "6. Warm durch den Winter",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=RN7JVMoXRsj-6YI-RwBSGQ&utm_medium=link&utm_source=api"
+   "label": "6. Tasse selbst gestalten",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Ypt-sia6o_GFXMHt7S6reQ&utm_medium=link&utm_source=api"
   },
   {
-   "label": "7. Heizdecke & Kuscheldecke (Ratgeber)",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=Bj0IDlcahRWOvECdzjILPA&utm_medium=link&utm_source=api"
+   "label": "7. Herren-Shirts",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=AdWcRIoZ7gDL6zQy5LBS6w&utm_medium=link&utm_source=api"
   },
   {
-   "label": "8. Herren-Jacken",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=rE2dht7py7EOqz7rEkjHVA&utm_medium=link&utm_source=api"
+   "label": "8. Luftreiniger-Test (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=QMq0Xbf9GBMxQv_gC5ya0w&utm_medium=link&utm_source=api"
   },
   {
-   "label": "9. Smartwatches",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=kQgd3RyLjokkslSrQIVRkA&utm_medium=link&utm_source=api"
+   "label": "9. Herrenringe kaufen (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=GkrfACGTCt7v2gpFoJ29RA&utm_medium=link&utm_source=api"
   },
   {
-   "label": "10. Smartwatch-Ratgeber",
-   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=KbAiFUeC5lwWTKLaY3_Fqw&utm_medium=link&utm_source=api"
+   "label": "10. Kissen für Kinder (Ratgeber)",
+   "url": "https://search.google.com/search-console/inspect?resource_id=https://luxestyle.ch/&id=AXSDIdEyqsKL1vgXtEo5XQ&utm_medium=link&utm_source=api"
   }
  ]
 }

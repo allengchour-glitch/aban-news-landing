@@ -6932,5 +6932,116 @@
   "davon_in_einem_anderen_elektronik_kind": 3,
   "neu_7_tage_bleibend": 11,
   "in_hauptmenue_kollektion_uhren": 188
+ },
+ "familien_suche": {
+  "teilmengen": 65536,
+  "reserve_5_tage_streng": 64223,
+  "reserve_und_kern": 292,
+  "einzel_familien_die_alles_erfuellen": [
+   "Smartwatches & Wearables"
+  ],
+  "ohne_smartwatch_familie": 20,
+  "kleinste_ohne_smartwatch": [
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 5,
+    "nicht_bedingungen": 30,
+    "bleibt": 3671,
+    "kern_prozent": 76
+   },
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets",
+     "3D-Drucker & Zubehör",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 6,
+    "nicht_bedingungen": 31,
+    "bleibt": 3670,
+    "kern_prozent": 76
+   },
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Büro & Drucker",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets"
+    ],
+    "anzahl_familien": 5,
+    "nicht_bedingungen": 39,
+    "bleibt": 3672,
+    "kern_prozent": 78
+   }
+  ],
+  "kleinste_mit_smartwatch": [
+   {
+    "familien": [
+     "Smartwatches & Wearables"
+    ],
+    "anzahl_familien": 1,
+    "nicht_bedingungen": 11,
+    "bleibt": 3425,
+    "kern_prozent": 81
+   },
+   {
+    "familien": [
+     "Smartwatches & Wearables",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 2,
+    "nicht_bedingungen": 12,
+    "bleibt": 3377,
+    "kern_prozent": 79
+   },
+   {
+    "familien": [
+     "Smartwatches & Wearables",
+     "3D-Drucker & Zubehör"
+    ],
+    "anzahl_familien": 2,
+    "nicht_bedingungen": 12,
+    "bleibt": 3424,
+    "kern_prozent": 81
+   }
+  ],
+  "mindestzahl_familien_ohne_smartwatch": 5,
+  "mindestzahl_nicht_bedingungen_ohne_smartwatch": 30
+ },
+ "optional_sort_only_tags": {
+  "sort_only_produkte": 200,
+  "davon_typ_gaming_zubehoer": 117,
+  "davon_andere_typen": 83,
+  "alle_200": {
+   "hub_nachher": 3625,
+   "kern": 1060,
+   "tage_11_je_h": 5.2
+  },
+  "nur_nicht_gaming": {
+   "hub_nachher": 3508,
+   "kern": 943,
+   "tage_11_je_h": 5.7,
+   "tastaturen": [
+    61,
+    45
+   ],
+   "computer-maeuse": [
+    37,
+    29
+   ],
+   "kopfhoerer-ohrhoerer": [
+    111,
+    111
+   ]
+  }
  }
 }

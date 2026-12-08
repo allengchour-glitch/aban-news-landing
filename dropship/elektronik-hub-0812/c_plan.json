@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-08T05:12Z",
+ "stand": "2026-12-08T05:16Z",
  "auftrag": "C PLAN — Hub «Elektronik & Technik» dauerhaft unter die Filtergrenze (08.12.2026), NUR lesen und rechnen",
  "ausfuehren": true,
  "grund_wenn_nicht": "",
- "empfehlung": "Option A: Hub-Regel von ODER (13 Tag-Regeln) auf UND umbauen — Tag elektronik UND NICHT (die 11 Bedingungen der Familie «Smartwatches & Wearables»); dazu 1 Einzel-Tag am Rolladenmotor. 4'644 → 3'425 sichtbar, Waisen 0, Kern 860/1'060, 6.0 Tage bis 5'000 beim Stosstempo.",
+ "empfehlung": "Option A: Hub-Regel von ODER (13 Tag-Regeln) auf UND umbauen — Tag elektronik UND NICHT (die 11 Bedingungen der Familie «Smartwatches & Wearables»); dazu 1 Einzel-Tag am Rolladenmotor. 4'644 → 3'425 sichtbar, Waisen 0, Kern 860/1'060, 6,0 Tage bis 5'000 beim Stosstempo.",
  "empfohlene_option": "A_smartwatch_familie",
  "daten_stand": {
   "export": "2026-12-08T05:06:21Z",
@@ -346,7 +346,7 @@
     "4_kern": true
    },
    "alle_muss_erfuellt": false,
-   "urteil": "verletzt (2): 973 Waisen im Teilbaum, 83 im Hauptmenü; im ODER-Modus ist das der EINZIGE Weg unter 4'000 (die Regel allein hat 4'443 Mitglieder)."
+   "urteil": "verletzt (2): 966 Waisen im Teilbaum, 79 im Hauptmenü (04:40: 973/83); im ODER-Modus ist das der EINZIGE Weg unter 4'000 (die Regel allein hat 4'443 Mitglieder)."
   },
   {
    "id": "H_nur_sort_regeln_entfernen",
@@ -375,10 +375,28 @@
    },
    "alle_muss_erfuellt": false,
    "urteil": "verletzt (2): kein einziges Zusatz-Tag ist waisenfrei (bester Wert 245 Waisen mit dem technischen Tag bild-ok)."
+  },
+  {
+   "id": "L_familien_ohne_smartwatch",
+   "name": "L Familien-Kombination OHNE Smartwatch-Familie (erschöpfende Suche über alle 65'536 Teilmengen der 16 Menü-Familien)",
+   "regeln": 31,
+   "bleibt": "≈ 3'670",
+   "faellt_raus": null,
+   "waisen_teilbaum": 0,
+   "waisen_hauptmenue": 0,
+   "kern_12_kategorien": "≈ 76 %",
+   "tage_11_je_h_alle_bleiben": 5.0,
+   "kriterien": {
+    "1_reserve_und_tage": true,
+    "2_keine_waisen": true,
+    "4_kern": true
+   },
+   "alle_muss_erfuellt": false,
+   "urteil": "erfüllt (1), (2), (4) nur mit mindestens 5 Familien (30+ NICHT-Bedingungen, u. a. Kamera/Foto/Drohnen, Sicherheit, Strom/Batterien, Smart Home): verletzt (6) und nimmt Kerngeräte heraus — 20 solcher Teilmengen von 292 gültigen."
   }
  ],
  "kriterien_empfohlene_option": {
-  "1": "sichtbar 3'425 ≤ 4'000; Tage bis 5'000: 6.0 (11/h, alle bleiben) · 7.6 (11/h realistisch) · 4.4 (15/h, alle bleiben) · 37.5 (24 h) · 149.0 (7 T)",
+  "1": "sichtbar 3'425 ≤ 4'000; Tage bis 5'000: 6,0 (11/h, alle bleiben) · 7,6 (11/h realistisch) · 4,4 (15/h, alle bleiben) · 37,5 (24 h) · 149,0 (7 T)",
   "2": "Waisen 0 im Teilbaum Elektronik und 0 im Hauptmenü (eigene Rechnung; live gegengeprüft: 1'019 ausgeklammerte Produkte mit Tag elektronik stehen alle in den 6 Familien-Kindern, 199 von 200 Produkten ohne Tag in den sort-Kindern, das 200. (WLAN-Schalter) live in wlan-geraete; die eine echte Waise (Rolladenmotor) bekommt das Vorarbeit-Tag)",
   "3": "kein Tages-Schreiber der Hub-Regel (eigene Suche Arbeitsbaum + origin/main); PLAN-Eintrag + Rückweg im Werkzeug, Wächter für Drift und Spiegelung der Familien-Kinder, kategorie_rein_2-Hinweis; keine TYPE-Bedingung → produkttyp_vereinheitlichen unberührt",
   "4": "12 Kern-Kategorien: 860 von 1060 bleiben; Familien-Bedingungen nehmen KEIN Kern-Produkt heraus (alle 12: 0 Verlust), der Rest (200) ist die UND-Nebenwirkung (Mitglieder nur über sort-Tag, alle in ihrem Kind erreichbar)",
@@ -728,27 +746,27 @@
  "schritte": [
   {
    "nr": 0,
-   "was": "Vorprüfung (nur lesen)",
-   "wie": "python3 dropship/elektronik-hub-0812/c_pruefen.py --vorher --neu   (frischer Export ~2–3 Minuten, liest die Regeln der 94 Kollektionen, eicht an der Storefront, rechnet den Schnitt und die Waisen)",
-   "abbruch_wenn": "Ausgabe «NO-GO»: Hub-Regel nicht mehr die 13 ODER-Tags (jemand hat sie geändert → neu planen); Hub schon ≤ 4'000; Waisen ≠ 0 nach Vorarbeit-Tag; Kalibrierung weicht > 3 ab; 2. Bulk-Abfrage läuft."
+   "was": "Code-Änderungen umsetzen und testen (Abschnitt 6) — offline, im Shop wird nichts geschrieben",
+   "wie": "filtergrenze_reparieren.py, filtergrenze_wache.py, tools/elektronik_filter_wache.py; danach die drei --selbsttest (alle grün, Mutanten erkannt) und `python3 tools/taegliche_pruefungen.py` unverändert grün.",
+   "abbruch_wenn": "ein Selbsttest rot ist: nicht weitermachen."
   },
   {
    "nr": 1,
-   "was": "Sicherung der alten Regel",
-   "wie": "c_sicherung_hub_regel_vorher.json liegt schon (13 ODER-Regeln, gelesen 08.12. 04:59 UTC, nie überschreiben). Zusätzlich schreibt filtergrenze_reparieren.sichern() beim Schreiben den Schlüssel «elektronik-technik@<UTC>» in dropship/_filtergrenze_regeln_alt.json.",
-   "abbruch_wenn": "Sicherungsdatei unlesbar (sichern() verweigert das Überschreiben) → Datei erst heilen."
+   "was": "Vorprüfung (nur lesen)",
+   "wie": "python3 dropship/elektronik-hub-0812/c_pruefen.py --vorher --neu --simuliere-vorarbeit   (frischer Export ~2–3 Minuten, liest die Regeln der 94 Kollektionen, eicht an der Storefront, rechnet den Schnitt und die Waisen; «simuliere» tut so, als trüge das eine Produkt das Vorarbeit-Tag schon)",
+   "abbruch_wenn": "Ausgabe «NO-GO»: Hub-Regel nicht mehr die 13 ODER-Tags (jemand hat sie geändert → neu planen); Hub schon ≤ 4'000; Kalibrierung weicht > 3 ab; sichtbar nachher ausserhalb 3'000–4'000; eine 2. Bulk-Abfrage läuft."
   },
   {
    "nr": 2,
-   "was": "Vorarbeit: EIN Einzel-Produkt-Tag",
-   "wie": "tagsAdd(id: \"gid://shopify/Product/15523186475393\", tags: [\"elektronik\"]) — «Smarter Rolladenmotor mit Zigbee» (Typ Wohnen & Deko) steht heute nur über sort-smart-home-geraete im Hub und in KEINEM Kind (live mit inCollection an allen 93 Kindern geprüft); mit dem Tag bleibt es im Hub. Rücklesen: Tags enthalten elektronik, inCollection(Hub) = true.",
-   "abbruch_wenn": "userErrors nicht leer oder Rücklesen ohne das Tag."
+   "was": "Sicherung der alten Regel",
+   "wie": "c_sicherung_hub_regel_vorher.json liegt schon (13 ODER-Regeln, gelesen 08.12. 04:59 UTC, nie überschreiben; `python3 c_sicherung.py` legt bei geänderter Live-Regel eine zweite Datei mit Zeitstempel an). Zusätzlich schreibt filtergrenze_reparieren.sichern() beim Schreiben den Schlüssel «elektronik-technik@<UTC>» in dropship/_filtergrenze_regeln_alt.json.",
+   "abbruch_wenn": "Sicherungsdatei unlesbar (sichern() verweigert das Überschreiben) → Datei erst heilen."
   },
   {
    "nr": 3,
-   "was": "Code-Änderungen umsetzen und testen (Abschnitt 6)",
-   "wie": "filtergrenze_reparieren.py, filtergrenze_wache.py, tools/elektronik_filter_wache.py; danach die drei --selbsttest (alle grün, Mutanten erkannt) und `python3 tools/taegliche_pruefungen.py` unverändert grün.",
-   "abbruch_wenn": "ein Selbsttest rot ist: nicht schreiben."
+   "was": "Vorarbeit: EIN Einzel-Produkt-Tag",
+   "wie": "tagsAdd(id: \"gid://shopify/Product/15523186475393\", tags: [\"elektronik\"]) — «Smarter Rolladenmotor mit Zigbee» (Typ Wohnen & Deko) steht heute nur über sort-smart-home-geraete im Hub und in KEINEM Kind (live mit inCollection an allen 93 Kindern geprüft); mit dem Tag bleibt es im Hub. Rücklesen: Tags enthalten elektronik, inCollection(Hub) = true. Danach `c_pruefen.py --vorher` OHNE --simuliere-vorarbeit: muss «GO» melden (Waisen 0).",
+   "abbruch_wenn": "userErrors nicht leer, Rücklesen ohne das Tag oder «NO-GO»."
   },
   {
    "nr": 4,
@@ -765,19 +783,19 @@
   {
    "nr": 6,
    "was": "Nachprüfung (nur lesen)",
-   "wie": "python3 dropship/elektronik-hub-0812/c_pruefen.py --nachher   (frischer Export, Live-Regel = ziel_regel, Admin- und Storefront-Zähler gegen die Export-Rechnung, Waisen 0, Kern, Kinder-Zähler) und python3 tools/elektronik_filter_wache.py --messen (Hub ≤ 4'000, Filter vorhanden), --pruefen (Zeile «ELEKTRONIK-FILTER: ok»).",
+   "wie": "python3 dropship/elektronik-hub-0812/c_pruefen.py --nachher   (frischer Export, Live-Regel = ziel_regel, Admin- und Storefront-Zähler gegen die Export-Rechnung, Waisen 0, Kern) und python3 tools/elektronik_filter_wache.py --messen (Hub ≤ 4'000, Filter vorhanden), --pruefen (Zeile «ELEKTRONIK-FILTER: ok»).",
    "abbruch_wenn": "Ausgabe «ROLLBACK» (Abschnitt 9)."
   },
   {
    "nr": 7,
    "was": "Sichtprüfung über WebFetch (nicht über Screenshot von unserer IP)",
-   "wie": "WebFetch https://luxestyle.ch/collections/elektronik-technik: Seite 1 zeigt 24 Karten, keine Smartwatch/Fitnessband; Filter vorhanden; «Smartwatches & Wearables» im Menü weiter erreichbar (Stichprobe /collections/smartwatches-wearables).",
-   "abbruch_wenn": "Seite leer oder fehlerhaft."
+   "wie": "WebFetch https://luxestyle.ch/collections/elektronik-technik: Seite 1 zeigt 24 Karten, keine Smartwatch/Fitnessband; Filter vorhanden; «Smartwatches & Wearables» im Menü weiter erreichbar (Stichprobe /collections/smartwatches-wearables). Die Edge-Kopie kann einige Minuten alt sein: bei Zweifel Admin/Storefront-API (Schritt 6) gilt vor der Seite.",
+   "abbruch_wenn": "Seite leer oder fehlerhaft (nach Ablauf der Edge-Verzögerung)."
   },
   {
    "nr": 8,
    "was": "Doku + Journal + CLAUDE.md-Einzeile (Abschnitt 8) und Nachmessungen vormerken",
-   "wie": "Journal oben (08.12. «Hub-Schnitt»), eine Einzeile im Index «Jüngste Lehren», UNTERKATEGORIEN-Entscheid; Nachmessung per send_later: +1 Stunde, 09.12. 09:00 UTC, 11.12. 09:00 UTC (7-Tage-Tempo), 15.12.: Hub-Zahl (Storefront und Admin), Waisen, Tempo.",
+   "wie": "Journal oben (08.12. «Hub-Schnitt»), eine Einzeile im Index «Jüngste Lehren», UNTERKATEGORIEN-Entscheid; Nachmessung per send_later: +1 Stunde, 09.12. 09:00 UTC (nach dem ersten Stoss nach 00:00 UTC), 11.12. 09:00 UTC (3-Tage-Tempo), 15.12.: Hub-Zahl (Storefront und Admin), Waisen (c_pruefen --nachher), Tempo.",
    "abbruch_wenn": ""
   }
  ],
@@ -803,7 +821,7 @@
   {
    "datei": "automation/filtergrenze_reparieren.py",
    "stelle": "hauptlauf() Z. 287–414",
-   "was": "(a) Zeile 332: Umgebungsvariable NUR (Handles, Komma) → andere PLAN-Einträge und die Schritte 1–2 (KIND_ERWEITERN, typ_korrigieren) überspringen. (b) Im Zweig art == \"und\" nach Z. 344: Vorarbeit-Tags aus VORARBEIT_TAGS (nur SCHARF, idempotent: nur ergänzen, wenn fehlt; Rücklesen; Fehler zählen), dann hub_waisen() — None oder > 0 → «⛔ … nicht geschrieben», fehler += 1, continue. (c) Z. 373: die Prüfung «n <= GRENZE − RESERVE_MIN → nichts zu tun» bleibt. (d) Z. 400–409: die Warteschleife bricht heute bei `st2[3] <= GRENZE − 100` ab — für den Hub (4'644 < 4'900) wäre das SOFORT erfüllt, bevor Shopify neu gerechnet hat (Ausgabe «4644 → 4644») → für Handles in ERWARTET_SPANNE: warten, bis lo ≤ n ≤ hi UND zwei Messungen hintereinander gleich sind (15-s-Takt, höchstens 48 Mal), sonst «⚠️ Neuberechnung nicht eingetroffen → Rückweg» und Exit 1.",
+   "was": "(a) Zeile 332: Umgebungsvariable NUR (Handles, Komma) → andere PLAN-Einträge und die Schritte 1–2 (KIND_ERWEITERN, typ_korrigieren) überspringen. (b) Die Waisen-Prüfung gilt heute nur für art == \"entfernen\" (Z. 346–359 und Tor Z. 379–382); für art == \"und\" mit Eintrag in VORARBEIT_TAGS/HUB_SPIEGEL ergänzen, und zwar nach Z. 386 (nach Schätzung und Spanne) und vor sichern() (Z. 389): im Trockenlauf melden («Waisen n, Vorarbeit-Tag fehlt»); in SCHARF zuerst die Vorarbeit-Tags setzen (idempotent: nur ergänzen, wenn das Tag fehlt; Rücklesen; Fehler zählen), dann hub_waisen() — None oder > 0 → «⛔ … nicht geschrieben», fehler += 1, continue (fail-closed wie bei «entfernen»). (c) Z. 373: die Prüfung «n <= GRENZE − RESERVE_MIN → nichts zu tun» bleibt. (d) Z. 400–409: die Warteschleife bricht heute bei `st2[3] <= GRENZE − 100` ab — für den Hub (4'644 < 4'900) wäre das SOFORT erfüllt, bevor Shopify neu gerechnet hat (Ausgabe «4644 → 4644») → für Handles in ERWARTET_SPANNE: warten, bis lo ≤ n ≤ hi UND zwei Messungen hintereinander gleich sind (15-s-Takt, höchstens 48 Mal), sonst «⚠️ Neuberechnung nicht eingetroffen → Rückweg» und Exit 1.",
    "test": "selbsttest N: reine Funktion in_spanne(verlauf, lo, hi) (4644,4644 → nein; 3470,3425,3425 → ja); Mutant «alte Abbruchbedingung» wird erkannt."
   },
   {
@@ -820,19 +838,19 @@
   },
   {
    "datei": "automation/filtergrenze_wache.py",
-   "stelle": "Z. 25 (WARN), bewerte() Z. 31–60, main() Z. 79–118, schreibe_stand() Z. 70–78, selbsttest() Z. 119–188",
+   "stelle": "Z. 19 (WARN), bewerte() Z. 28–55, schreibe_stand() Z. 63–73, main() Z. 74–118, selbsttest() Z. 119–194",
    "was": "(a) Schwellen je Handle: SCHWELLE = {\"elektronik-technik\": (4000, 4300)} (ℹ️ ab 4'000 = Reserve von 1'000 aufgebraucht → Stufe 2 der Leiter vorbereiten; ⚠️ ab 4'300 = Stufe 2 JETZT); alle anderen Handles bleiben bei WARN=4'800. (b) Spiegel-Prüfung: für PLAN-Einträge mit HUB_SPIEGEL jede NICHT-Bedingung gegen das live gelesene Kind prüfen (Kind vorhanden, Smart-Kollektion, ODER-Satz oder Einzelregel, positive Gegenbedingung enthalten, Kind im Menü-Teilbaum des Hubs) und die Live-Regel des Hubs gegen den PLAN (gleich()) → stand[\"regel_drift\"] = {handle: [Befunde]}; bewerte() meldet «⚠️ FILTERGRENZE-REGEL: elektronik-technik …» (Drift zählt vor ℹ️, nach der Grenzüberschreitung). Damit bleibt «keine Waisen» auch dann gesichert, wenn suchbegriff_kollektionen.py oder ein Handwerkzeug die Regel eines Familien-Kindes verändert.",
    "test": "selbsttest: Fälle für 3'999 (schweigt), 4'000 (ℹ️), 4'299 (ℹ️), 4'300 (⚠️-Text nennt Stufe 2), Drift (⚠️), Drift None (nicht prüfbar → ℹ️, nie still ok); Mutanten: Schwelle ignoriert, Drift ignoriert."
   },
   {
    "datei": "tools/elektronik_filter_wache.py",
-   "stelle": "Z. 42 (WARN_HUB), bewerte() Z. 170–173, zeile() Z. 190–194, selbsttest() Z. 255–337",
+   "stelle": "Z. 42 (WARN_HUB), bewerte() Z. 158–189 (Hub-Zweig Z. 170–173), zeile() Z. 190–195, selbsttest() Z. 255–337",
    "was": "WARN_HUB 4800 → 4300 (gleiche Grenze wie filtergrenze_wache.SCHWELLE), neu INFO_HUB = 4000; ab INFO_HUB hängt zeile() « · ℹ️ Reserve unter 1'000» an, ab WARN_HUB bleibt die ⚠️-Meldung, Text verweist auf c_plan.md «Leiter». Selbsttest: die festen Zahlen 4641/4799/4800/4900 durch 3425/3999/4000/4299/4300/4900 ersetzen; die Prüfungen «ok-Fall» und «ok-Zeile» (heute 4'641) auf 3'425; Zahl der Prüfungen in der Erfolgsmeldung (heute 26) anpassen.",
    "test": "python3 tools/elektronik_filter_wache.py --selbsttest → 0 Fehler"
   },
   {
    "datei": "automation/kategorie_rein_2.py",
-   "stelle": "Kommentar über CFG (Z. ~106)",
+   "stelle": "Kommentar direkt über `CFG = {` (Z. 105)",
    "was": "nur ein Kommentar: «elektronik-technik NIEMALS in CFG aufnehmen — die Hub-Regel verwaltet filtergrenze_reparieren.PLAN (UND-Umbau 08.12.2026); ein CFG-Eintrag machte den Tageslauf zum Schreiber der Regel und würde den Schnitt binnen 24 h überschreiben» (Lehre 01.12. sub-baby-kids).",
    "test": "keiner (Kommentar)"
   },
@@ -846,7 +864,7 @@
  "doku_aenderungen": [
   {
    "datei": "GEDAECHTNIS-JOURNAL.md (oben)",
-   "was": "Abschnitt 08.12. «Hub Elektronik & Technik unter 4'000»: Zahlen (4'644 → 3'425, Waisen 0, Kern 81 %), die vier Lehren: (1) ODER-Modus kann nur über das Entfernen von `elektronik` unter 4'000 → 973 Waisen, also UND-Umbau; (2) Admin-Suche tag: nicht mit collection_id: kombinierbar → Waisen per Export oder hub_waisen(); (3) Waisen-frei nur über Gruppen, deren NICHT-Bedingungen die Regeln eines Kindes spiegeln; (4) Warteschleife des Werkzeugs war für Zähler unter 4'900 wirkungslos."
+   "was": "Abschnitt 08.12. «Hub Elektronik & Technik unter 4'000»: Zahlen (4'644 → 3'425, Waisen 0, Kern 81 %), die vier Lehren: (1) ODER-Modus kann nur über das Entfernen von `elektronik` unter 4'000 → rund 970 Waisen, also UND-Umbau; (2) Admin-Suche tag: nicht mit collection_id: kombinierbar → Waisen per Export oder hub_waisen(); (3) Waisen-frei nur über Gruppen, deren NICHT-Bedingungen die Regeln eines Kindes spiegeln; (4) Warteschleife des Werkzeugs war für Zähler unter 4'900 wirkungslos."
   },
   {
    "datei": "CLAUDE.md (Index «Jüngste Lehren»)",
@@ -872,7 +890,7 @@
  "waechter": {
   "hub_zaehler": "tools/elektronik_filter_wache.py --pruefen (Storefront, täglich im Aufseher via taegliche_pruefungen): ℹ️ ab 4'000, ⚠️ ab 4'300 (vorher ⚠️ erst ab 4'800 = 0,7 Tage Luft bei 11 je Stunde, bei Tageslauf zu spät).",
   "hub_admin": "automation/filtergrenze_wache.py (Admin, täglich im Aufseher Z. 1830–1839): gleiche Schwellen je Handle + Spiegel-Prüfung + Regel-Drift; schreibt dropship/_filtergrenze_stand.json (Ampelzeile «FILTERGRENZE: …»).",
-  "reaktion": "ℹ️ → Leiter-Stufe 2 vorbereiten (NICHT-Bedingungen stehen in c_plan.json «leiter»; Trockenlauf mit dem Werkzeug); ⚠️ → Stufe 2 am selben Tag schreiben (gleiches Verfahren wie Schritte 2–7, Sicherung vorher); ⚠️ FILTERGRENZE-REGEL → Drift klären (wer hat das Kind oder den Hub verändert?), Hub-Regel notfalls mit dem Werkzeug wieder auf den PLAN setzen.",
+  "reaktion": "ℹ️ → Leiter-Stufe 2 vorbereiten (NICHT-Bedingungen stehen in c_plan.json «leiter»; Trockenlauf mit dem Werkzeug); ⚠️ → Stufe 2 am selben Tag schreiben (gleiches Verfahren wie Schritte 1–7, Sicherung vorher); ⚠️ FILTERGRENZE-REGEL → Drift klären (wer hat das Kind oder den Hub verändert?), Hub-Regel notfalls mit dem Werkzeug wieder auf den PLAN setzen.",
   "takt_hinweis": "Die Verbesserungsrunde (alle 4 h) liest die Ampelzeilen mit; bei Burst-Tempo (11 je Stunde) sind zwischen ℹ️ (4'000) und 5'000 noch 3,8 Tage, zwischen ⚠️ (4'300) und 5'000 noch 2,7 Tage."
  },
  "rueckweg": {
@@ -1264,6 +1282,117 @@
     46
    ]
   ]
+ },
+ "familien_suche": {
+  "teilmengen": 65536,
+  "reserve_5_tage_streng": 64223,
+  "reserve_und_kern": 292,
+  "einzel_familien_die_alles_erfuellen": [
+   "Smartwatches & Wearables"
+  ],
+  "ohne_smartwatch_familie": 20,
+  "kleinste_ohne_smartwatch": [
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 5,
+    "nicht_bedingungen": 30,
+    "bleibt": 3671,
+    "kern_prozent": 76
+   },
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets",
+     "3D-Drucker & Zubehör",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 6,
+    "nicht_bedingungen": 31,
+    "bleibt": 3670,
+    "kern_prozent": 76
+   },
+   {
+    "familien": [
+     "Kamera, Foto & Drohnen",
+     "Büro & Drucker",
+     "Sicherheit & Überwachung",
+     "Strom, Batterien & Solar",
+     "Smart Home & smarte Gadgets"
+    ],
+    "anzahl_familien": 5,
+    "nicht_bedingungen": 39,
+    "bleibt": 3672,
+    "kern_prozent": 78
+   }
+  ],
+  "kleinste_mit_smartwatch": [
+   {
+    "familien": [
+     "Smartwatches & Wearables"
+    ],
+    "anzahl_familien": 1,
+    "nicht_bedingungen": 11,
+    "bleibt": 3425,
+    "kern_prozent": 81
+   },
+   {
+    "familien": [
+     "Smartwatches & Wearables",
+     "Kabel & Adapter"
+    ],
+    "anzahl_familien": 2,
+    "nicht_bedingungen": 12,
+    "bleibt": 3377,
+    "kern_prozent": 79
+   },
+   {
+    "familien": [
+     "Smartwatches & Wearables",
+     "3D-Drucker & Zubehör"
+    ],
+    "anzahl_familien": 2,
+    "nicht_bedingungen": 12,
+    "bleibt": 3424,
+    "kern_prozent": 81
+   }
+  ],
+  "mindestzahl_familien_ohne_smartwatch": 5,
+  "mindestzahl_nicht_bedingungen_ohne_smartwatch": 30
+ },
+ "optional_sort_only_tags": {
+  "sort_only_produkte": 200,
+  "davon_typ_gaming_zubehoer": 117,
+  "davon_andere_typen": 83,
+  "alle_200": {
+   "hub_nachher": 3625,
+   "kern": 1060,
+   "tage_11_je_h": 5.2
+  },
+  "nur_nicht_gaming": {
+   "hub_nachher": 3508,
+   "kern": 943,
+   "tage_11_je_h": 5.7,
+   "tastaturen": [
+    61,
+    45
+   ],
+   "computer-maeuse": [
+    37,
+    29
+   ],
+   "kopfhoerer-ohrhoerer": [
+    111,
+    111
+   ]
+  }
  },
  "unabhaengigkeit": "Alle Zahlen sind aus dem frischen Export (08.12. 04:40 UTC) selbst gerechnet; Eichung an der Storefront und an 3 Live-Kollektionen mit NOT_CONTAINS (15/127/929 = Admin); a_mitglieder.json wurde nicht übernommen, nur gegengelesen (alle Zahlen identisch).",
  "gegenprobe_live": {
