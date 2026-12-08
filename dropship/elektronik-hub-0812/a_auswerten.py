@@ -413,7 +413,7 @@ def haupt():
     kandidaten = []
     n_ohne_tag = sum(1 for p in hub if not base(p))
 
-    def kand(name, pred, wie, ausdr=True, zusatz=None, art="gruppe"):
+    def kand(name, pred, wie, ausdr=True, zusatz=None, art="gruppe", hs=None):
         neu = lambda p: base(p) and not pred(p)
         grp = [p for p in hub if pred(p)]
         e = bewerte(hub, neu)
@@ -424,7 +424,8 @@ def haupt():
              "isoliert": isoliert,  # nur die Gruppe verlässt den Hub (Marker-Tag / Tag-Pflege am Produkt)
              "und_umbau": {**e, "nebenwirkung_mitglieder_ohne_tag_elektronik_ausserhalb_der_gruppe": sum(1 for p in hub if not base(p) and not pred(p)),
                            "tempo_bleibender": rate(bleibt_menge), "projektion": tage(e["bleibt"], bleibt_menge)},
-             "neu_7_tage_in_gruppe": sum(1 for p in grp if p["_c"] >= t7)}
+             "neu_7_tage_in_gruppe": sum(1 for p in grp if p["_c"] >= t7),
+             "nur_ueber_diese_kollektionen_erreichbar": (sum(1 for p in grp if p["_in"] <= hs) if hs else None)}
         if zusatz:
             d.update(zusatz)
         kandidaten.append(d)
@@ -446,20 +447,20 @@ def haupt():
     # Menü-Familien (Eltern-Kollektion + Unterpunkte)
     for f in familien:
         ex, _ = fam_ex(f["familie"])
-        kand(f"Familie «{f['familie']}»", lambda p, ex=ex: bool(p["_in"] & ex), f"UND-Satz + {f['bedingungen_noetig']} NICHT-Bedingungen", zusatz={"kollektionen": f["kollektionen"]}, art="familie")
+        kand(f"Familie «{f['familie']}»", lambda p, ex=ex: bool(p["_in"] & ex), f"UND-Satz + {f['bedingungen_noetig']} NICHT-Bedingungen", zusatz={"kollektionen": f["kollektionen"]}, art="familie", hs=set(f["handles"]))
     # Kombinationen
     ex_sw, _ = fam_ex("Smartwatches & Wearables")
     ex_an, _ = fam_ex("Nach Anschluss")
     ex_hl, _ = fam_ex("Handy & Laden")
     kand("Kombi: Smartwatches-Familie + Typ Uhren", lambda p: bool(p["_in"] & ex_sw) or (p["productType"] or "") == "Uhren", "UND-Satz + 11 NICHT-Bedingungen + Typ ≠ Uhren", art="kombi")
-    kand("Kombi: Smartwatches-Familie + Nach Anschluss", lambda p: bool(p["_in"] & (ex_sw | ex_an)), "UND-Satz + 17 NICHT-Bedingungen", art="kombi")
+    kand("Kombi: Smartwatches-Familie + Nach Anschluss", lambda p: bool(p["_in"] & (ex_sw | ex_an)), "UND-Satz + 17 NICHT-Bedingungen", art="kombi", hs=set(next(x for x in familien if x["familie"] == "Smartwatches & Wearables")["handles"]) | set(next(x for x in familien if x["familie"] == "Nach Anschluss")["handles"]))
     kand("Kombi: Smartwatches-Familie + Nach Anschluss + Handy & Laden", lambda p: bool(p["_in"] & (ex_sw | ex_an | ex_hl)), "UND-Satz + 25 NICHT-Bedingungen", art="kombi")
     kand("Kombi: Typ Uhren + Typ Gadget", lambda p: (p["productType"] or "") in ("Uhren", "Gadget"), "UND-Satz + Typ ≠ Uhren + Typ ≠ Gadget", art="kombi")
     # einzelne Kollektionen des Teilbaums (ab 60 Hub-Mitgliedern, als NICHT-Bedingung ausdrückbar)
     for k in kinder:
         if k["hub_mitglieder"] >= 60 and k["ausdrueckbar"]:
             hh = k["handle"]
-            kand(f"Kollektion {hh}", lambda p, hh=hh: hh in p["_in"], f"UND-Satz + NICHT-Bedingungen von {hh}", art="kollektion")
+            kand(f"Kollektion {hh}", lambda p, hh=hh: hh in p["_in"], f"UND-Satz + NICHT-Bedingungen von {hh}", art="kollektion", hs={hh})
     # einzelne Tags
     for tg in ("kategorie-uhr", "uhr", "uhren", "such-smartband", "trend", "neuheit", "auswahl-nachgeruestet", "sort-kinder-baby", "sort-spielfahrzeuge", "geschenkidee", "sort-uhrenarmbaender", "anschluss-bluetooth"):
         kand(f"Tag {tg}", lambda p, tg=tg: tg in p["_t"], f"UND-Satz + Tag ≠ {tg}", art="tag")
@@ -505,13 +506,15 @@ def haupt():
         u, i = d["und_umbau"], d["isoliert"]
         w = "0 Waisen" if i["waisen_teilbaum"] == 0 else f"{i['waisen_teilbaum']} Waisen im Teilbaum Elektronik / {i['waisen_hauptmenue']} im Hauptmenü"
         t24 = u["projektion"]["tage_bei_24h"]
+        nur = d.get("nur_ueber_diese_kollektionen_erreichbar")
+        w = w + (f"; davon {z(nur)} nur über die Kollektionen der Gruppe selbst erreichbar" if nur else "")
         return (f"{d['gruppe']}: Hub −{z(u['faellt_raus'])} → bleibt {z(u['bleibt'])} (die Gruppe selbst −{z(i['faellt_raus'])}, dazu {z(u['faellt_raus'] - i['faellt_raus'])} ohne Tag elektronik durch den UND-Umbau); "
                 f"{w}; Weg: {d['wie']}; 5'000 bei {dez(t24)} Tagen (24-h-Tempo)")
     kz = {r["entfernt"][0]: r for r in singles if len(r["entfernt"]) == 1}
     el = kz["elektronik"]
     sort12 = next(k for k in kombi if k["entfernt"] == "alle 12 sort-Regeln")
-    top = [zeile(kd("Familie «Nach Anschluss»")), zeile(kd("Familie «Smartwatches & Wearables»")), zeile(kd("Kombi: Smartwatches-Familie + Nach Anschluss")),
-           zeile(kd("Kollektion elektronik-kleinteile")), zeile(kd("Produkttyp Uhren")), zeile(kd("Produkttyp Gadget"))]
+    top = [zeile(kd("Kombi: Smartwatches-Familie + Nach Anschluss")), zeile(kd("Familie «Nach Anschluss»")), zeile(kd("Familie «Smartwatches & Wearables»")),
+           zeile(kd("Kollektion elektronik-kleinteile")), zeile(kd("Produkttyp Gadget")), zeile(kd("Produkttyp Uhren"))]
     top.append(f"Regel «elektronik» entfernen (ODER-Satz bleibt, Hub = nur die 12 sort-Regeln): Hub −{z(el['faellt_raus'])} → bleibt {z(el['bleibt'])}; {el['waisen_teilbaum']} Waisen im Teilbaum Elektronik / {el['waisen_hauptmenue']} im Hauptmenü — jede der {z(out['szenarien_regeln']['teilmengen_mit_bleibt_höchstens_4000_und_mindestens_1'])} Regel-Teilmengen, die den Hub auf höchstens 4'000 bringt, enthält diese Regel")
     top.append(f"alle 12 sort-Regeln entfernen (Hub = nur Tag elektronik): Hub −{z(sort12['faellt_raus'])} → bleibt {z(sort12['bleibt'])}; {sort12['waisen_teilbaum']} Waise (sort-smart-home-geraete; ohne diese Regel −{z(out['szenarien_regeln']['beste_ohne_waisen_teilbaum']['faellt_raus'])}, 0 Waisen) — reicht allein nie")
     out["top8"] = top
@@ -535,7 +538,7 @@ def haupt():
     if os.path.exists(gp):
         g = lade(gp)
         out["gegenprobe_admin"] = {"stand": g["stand"], "kollektionen": len(g["kollektionen"]), "abweichungen": sum(1 for x in g["kollektionen"] if x["admin"] != x["berechnet"]), "waisen": g["waisen"]}
-    p2 = os.environ.get("A_SF2", os.path.join(SCR, "sf_hub_2.json"))
+    p2 = os.environ.get("A_SF2", os.path.join(SCR, "sf_hub_3.json" if os.path.exists(os.path.join(SCR, "sf_hub_3.json")) else "sf_hub_2.json"))
     if os.path.exists(p2):
         s2 = lade(p2)
         a_ids, b_ids = sf_ids, {n["id"] for n in s2["produkte"]}
@@ -544,9 +547,10 @@ def haupt():
     out["quellen_der_neuware"] = [
         "automation/cj_category_fill.mjs Z. 318–323: Gruppe cjelektronik (Typ «Elektronik», CJ-Kategorien Charger, TV Sticks, Wearable Devices, Smart Wristbands, Smart Watches, Action Cameras, Projectors, Speakers, Earphones, Microphones, Power Bank, Holders & Stands, SSD, USB Flash Drives, Memory Cards, External Hard Drives, Gamepads, Handheld Game Players) und cjgadgets (Typ «Gadget») setzen die Tags elektronik+tech+gadget(+trend)+cj-real+dropship",
         "automation/cj_trending_import.mjs Z. 148–153: dieselben beiden Gruppen mit zusätzlichem Tag neuheit",
-        "automation/lib/../gruppenstempel_typ.mjs (Aufruf Z. 37/974 in cj_category_fill.mjs): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»",
+        "automation/gruppenstempel_typ.mjs + automation/data/gruppenstempel_typ.json (Import in cj_category_fill.mjs Z. 37, Hinweis Z. 974): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»; Bestand täglich über automation/gruppenstempel_typ.py",
+        "automation/kategorie_rein_2.py (CFG Z. 106–245) setzt täglich die Regeln von handy-zubehoer (Tag kat-handy), buro-home-office (kat-buero) und sub-aroma-diffuser (kat-aroma) auf koll_regeln() zurück — das betrifft drei Kinder des Teilbaums, NICHT den Hub (`elektronik-technik` steht nicht in der CFG)",
         "kein Skript in automation/, tools/ oder dropship/*.mjs|py schreibt das ruleSet von elektronik-technik oder erzeugt die sort-*-Tags des Hubs (Suche nach «elektronik-technik», «sort-computer-maeuse», «sort-konsolen-zubehoer-ladestationen», collectionUpdate): "
-        "ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags liegen ausserhalb des Sitzungszweigs (auf origin/main nicht geprüft: kein git im Auftrag)",
+        "ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags sind im Sitzungszweig nicht auffindbar (Inhalte von origin/main nicht durchsucht)",
     ]
     out["fallen"] = [
         "Admin-Suche `tag:elektronik` ist ein TOKEN-Treffer: 4'511 aktive statt 4'443 (die Kollektionsregel «Tag gleich» ist exakt) — 68 Produkte tragen nur `sort-elektronik-kleinteile`. Nie `productsCount(tag:…)` als Mitgliederzahl einer Tag-Regel nehmen.",

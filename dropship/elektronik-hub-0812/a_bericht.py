@@ -53,7 +53,7 @@ Alle Zahlen stehen als Daten in `a_mitglieder.json`; dieser Text wird von `a_ber
 2. **Der Hub hängt an einer einzigen Regel:** `elektronik` = {z(el['mitglieder'])} Mitglieder ({dez(el['anteil_hub_prozent'])} %), davon {z(el['einzig_durch_diese_regel'])} NUR über sie. Die 12 sort-Regeln liefern zusammen {z(n - el['mitglieder'])} Mitglieder ohne Tag `elektronik` und überlappen einander nie (alle {z(D['hub_tags_je_produkt'].get('2', 0))} Produkte mit zwei Hub-Tags tragen `elektronik` + genau eine sort-Regel). **Regeln streichen allein reicht nie:** jede der {z(sz['teilmengen_mit_bleibt_höchstens_4000_und_mindestens_1'])} Teilmengen, die den Hub auf höchstens 4'000 bringen, enthält die Regel `elektronik` → mindestens {sz['geringste_waisen_bei_bleibt_hoechstens_4000'][0]} Waisen im Teilbaum Elektronik ({sz['geringste_waisen_bei_bleibt_hoechstens_4000'][1]} im ganzen Hauptmenü). Ohne Waisen lassen sich nur {sz['ohne_waisen_teilbaum_max_faellt_raus']} Produkte herausnehmen (11 sort-Regeln).
 3. **Zusammensetzung:** Typ Elektronik {z(D['typen'][0]['mitglieder'])} · Gadget {z(D['typen'][1]['mitglieder'])} · Uhren {z(D['typen'][2]['mitglieder'])} ({pc(sum(t['mitglieder'] for t in D['typen'][:3]), n)} des Hubs). Google-Kategorie «Watches» {z(uh['google_kategorie_watches_im_hub'])} + Armbänder/Zubehör {z(uh['google_kategorie_watch_bands_im_hub'])}.
 4. **Uhren:** {z(uh['typ_uhren_im_hub'])} im Hub, ALLE nur über `elektronik` (keine sort-Regel). {z(uh['im_smartwatch_teilbaum'])} stehen im Smartwatch-Teilbaum, {uh['nicht_im_smartwatch_teilbaum']} nicht — davon rund {uh['davon_klassisch_ohne_smart_merkmal']}–{uh['klassisch_nach_wortliste_des_importers']} klassische Uhren (inkl. {uh['klassisch_davon_wand_tisch_stoppuhr_radio']} Wand-/Tisch-/Stoppuhren/Radio), {uh['davon_uhren_zubehoer']} Zubehör (Zifferblatt, Armband, Gehäuse), {uh['davon_titel_mit_smart_merkmal']} mit Smart-Merkmal. Alle {uh['nicht_im_smartwatch_teilbaum']} stehen im Hauptmenü-Punkt «Uhren» (Kollektion `uhren`): {uh['nicht_smartwatch_teilbaum_waisen_hauptmenue']} Waisen im Hauptmenü, {uh['nicht_smartwatch_teilbaum_waisen_teilbaum']} im Teilbaum Elektronik. Selbst alle {uh['nicht_im_smartwatch_teilbaum']} Uhren ausserhalb des Smartwatch-Teilbaums (klassisch, Zubehör, Smart-ähnlich) herauszunehmen schafft nur {uh['nicht_im_smartwatch_teilbaum']} Luft (4 % des Hubs) — zu wenig allein; Typ Uhren ganz herauszunehmen gibt {z(uh['typ_uhren_im_hub'])}.
-5. **Wachstum:** {wc['summe_7_tage']} neue sichtbare Hub-Mitglieder in 7 Tagen ({dez(wc['tempo_gesamt']['pro_tag_7d'])}/Tag), je Tag 01.–08.12.: {' / '.join(str(v) for v in wc['neu_sichtbar_im_hub_je_tag'].values())}; 100 % über die Regel `elektronik`, 0 über sort-Regeln; Typ Elektronik {dict(wc['neu_7_tage_nach_typ']).get('Elektronik', 0)} · Uhren {dict(wc['neu_7_tage_nach_typ']).get('Uhren', 0)}. Die «11 je Stunde» sind das Tempo der Import-Stösse (08.12.: {wc['summe_heute']} neue zwischen {wc['erste_und_letzte_anlage_heute'][0][11:16]} und {wc['erste_und_letzte_anlage_heute'][1][11:16]} UTC, 11–15 je Stunde); danach nichts mehr, beide Storefront-Messungen ({zw.get('stand_1', '')[11:16]} und {zw.get('stand_2', '')[11:16]} UTC) sind identisch ({zw.get('neu_dazu', '–')} neu, {zw.get('weg', '–')} weg). Bis 5'000 fehlen {tage['luft_bis_5000']}: {dez(tage['tage_bei_heutigem_tempo'])} Tage bei Dauer-Stosstempo, {dez(tage['tage_bei_24h'])} Tage bei der 24-h-Menge ({wc['summe_24_h']}), {dez(tage['tage_bei_7d_schnitt'])} Tage beim 7-Tage-Schnitt. Quelle der Neuware: die CJ-Gruppen `cjelektronik` und `cjgadgets` (Abschnitt 10).
+5. **Wachstum:** {wc['summe_7_tage']} neue sichtbare Hub-Mitglieder in 7 Tagen ({dez(wc['tempo_gesamt']['pro_tag_7d'])}/Tag), je Tag 01.–08.12.: {' / '.join(str(v) for v in wc['neu_sichtbar_im_hub_je_tag'].values())}; 100 % über die Regel `elektronik`, 0 über sort-Regeln; Typ Elektronik {dict(wc['neu_7_tage_nach_typ']).get('Elektronik', 0)} · Uhren {dict(wc['neu_7_tage_nach_typ']).get('Uhren', 0)}. Die «11 je Stunde» sind das Tempo der Import-Stösse (08.12.: {wc['summe_heute']} neue zwischen {wc['erste_und_letzte_anlage_heute'][0][11:16]} und {wc['erste_und_letzte_anlage_heute'][1][11:16]} UTC, 11–15 je Stunde); danach nichts mehr, beide Storefront-Messungen ({zw.get('stand_1', '')[11:16]} und {zw.get('stand_2', '')[11:16]} UTC) sind identisch ({zw.get('neu_dazu', '–')} neu, {zw.get('weg', '–')} weg). Bis 5'000 fehlen {tage['luft_bis_5000']}: {dez(tage['tage_bei_heutigem_tempo'])} Tage bei Dauer-Stosstempo, {dez(tage['tage_bei_24h'])} Tage bei der 24-h-Menge ({wc['summe_24_h']}), {dez(tage['tage_bei_7d_schnitt'])} Tage beim 7-Tage-Schnitt. Quelle der Neuware: die CJ-Gruppe `cjelektronik` (Typ Elektronik, Uhren-Stempel; die Schwestergruppe `cjgadgets` lieferte in 7 Tagen 0), Abschnitt 10.
 6. **Waisen:** {z(hg['in_keiner_anderen_teilbaum_kollektion'])} von {z(n)} Hub-Mitgliedern ({pc(hg['in_keiner_anderen_teilbaum_kollektion'], n)}) stehen in keiner anderen Kollektion des Teilbaums Elektronik (Gadget {dict(wa['typ']).get('Gadget')}, Elektronik {dict(wa['typ']).get('Elektronik')}, Uhren {dict(wa['typ']).get('Uhren')}), nur {hg['davon_in_keiner_hauptmenue_kollektion']} in gar keiner Hauptmenü-Kollektion (Obergrenze). Die Waisen sind überwiegend ALT (Juli–Oktober), nicht frische Neuware ({wa['davon_neu_7_tage']} der {wc['summe_7_tage']} Neuen sind noch nicht einsortiert).
 7. **Gegenproben (unabhängig):** alle {gp.get('kollektionen', '–')} Kollektions-Zähler stimmen mit Shopifys `collection_id`-Zählern ({gp.get('abweichungen', '–')} Abweichungen) und mit dem Storefront-Zähler «Auf Lager» ({k['abweichungen_gegen_auf_lager']} Abweichungen) überein; die Waisen (979 / Uhren 185 / Gadget 447 / Elektronik 329) stimmen mit Shopifys Typ-Abfrage überein.
 
@@ -66,7 +66,7 @@ Alle Zahlen stehen als Daten in `a_mitglieder.json`; dieser Text wird von `a_ber
     # 1 Kalibrierung
     o.append("## 1 Kalibrierung (Schritt 2)\n\n")
     o.append(tab(["Grösse", "Wert", "Quelle / Bemerkung"], [
-        ["Produkte im Export", z(ex["produkte"]), f"ACTIVE {z(ex['status']['ACTIVE'])} · DRAFT {z(ex['status']['DRAFT'])} · ARCHIVED {z(ex['status']['ARCHIVED'])}; Bulk-Abfrage vollständig = {ex['vollstaendig']}"],
+        ["Produkte im Export", z(ex["produkte"]), f"ACTIVE {z(ex['status']['ACTIVE'])} · DRAFT {z(ex['status']['DRAFT'])} · ARCHIVED {z(ex['status']['ARCHIVED'])}; Bulk-Abfrage vollständig: {'ja' if ex['vollstaendig'] else 'NEIN'}"],
         ["aktiv UND im Onlineshop", z(ex["aktiv_und_im_onlineshop"]), f"aktiv aber nicht veröffentlicht: {ex['aktiv_aber_nicht_im_onlineshop']} → «sichtbar» = «aktiv»"],
         ["Hub sichtbar (berechnet)", z(kh["hub_sichtbar_berechnet"]), "ODER über die 13 Tag-Regeln, ohne Gross/Klein"],
         ["Hub Storefront-Paging", z(kh["storefront_paging"]), f"19 Seiten à 250; Mengendifferenz {kh['mengen_differenz_nur_export']} / {kh['mengen_differenz_nur_storefront']}"],
@@ -145,7 +145,7 @@ Alle Zahlen stehen als Daten in `a_mitglieder.json`; dieser Text wird von `a_ber
     o.append(tab(["entfernte Regel", "bleibt", "fällt raus", "Waisen Teilbaum", "Waisen Hauptmenü"], [[f"`{', '.join(s['entfernt'])}`", z(s["bleibt"]), z(s["faellt_raus"]), s["waisen_teilbaum"], s["waisen_hauptmenue"]] for s in sz["einzeln"]]))
     o.append("Kombinationen:\n\n")
     o.append(tab(["entfernt", "bleibt", "fällt raus", "Waisen Teilbaum", "Waisen Hauptmenü"], [[s["entfernt"], z(s["bleibt"]), z(s["faellt_raus"]), s["waisen_teilbaum"], s["waisen_hauptmenue"]] for s in sz["kombinationen"]]))
-    o.append(f"Vollständige Rechnung über alle {z(sz['teilmengen_gesamt'])} Teilmengen der 13 Regeln: {z(sz['teilmengen_mit_bleibt_höchstens_4000_und_mindestens_1'])} bringen den Hub auf höchstens 4'000 (und nicht auf 0) — ALLE enthalten `elektronik` ({sz['alle_teilmengen_die_den_hub_auf_hoechstens_4000_bringen_enthalten_regel_elektronik']}); die geringste Waisenzahl dort ist {sz['geringste_waisen_bei_bleibt_hoechstens_4000'][0]} im Teilbaum / {sz['geringste_waisen_bei_bleibt_hoechstens_4000'][1]} im Hauptmenü — schon beim Entfernen von `elektronik` allein (bleibt {z(sz['einzeln'][0]['bleibt'])}). "
+    o.append(f"Vollständige Rechnung über alle {z(sz['teilmengen_gesamt'])} Teilmengen der 13 Regeln: {z(sz['teilmengen_mit_bleibt_höchstens_4000_und_mindestens_1'])} bringen den Hub auf höchstens 4'000 (und nicht auf 0) — {'ALLE enthalten' if sz['alle_teilmengen_die_den_hub_auf_hoechstens_4000_bringen_enthalten_regel_elektronik'] else 'nicht alle enthalten'} `elektronik`; die geringste Waisenzahl dort ist {sz['geringste_waisen_bei_bleibt_hoechstens_4000'][0]} im Teilbaum / {sz['geringste_waisen_bei_bleibt_hoechstens_4000'][1]} im Hauptmenü — schon beim Entfernen von `elektronik` allein (bleibt {z(sz['einzeln'][0]['bleibt'])}). "
              f"Teilmengen ohne Waisen im Teilbaum: {sz['ohne_waisen_teilbaum_anzahl_teilmengen']}, die wirksamste fällt {sz['ohne_waisen_teilbaum_max_faellt_raus']} Produkte heraus (alle sort-Regeln ausser `sort-smart-home-geraete`).\n\n")
 
     # 7 Gruppen
@@ -153,17 +153,37 @@ Alle Zahlen stehen als Daten in `a_mitglieder.json`; dieser Text wird von `a_ber
     ub = D["umbau_basis"]
     o.append(f"Weil `elektronik` nur als ganze Regel weg kann, bleibt für gezielte Schnitte der **UND-Umbau**: Hub-Regel = `Tag elektronik` UND NICHT (Bedingungen der Gruppe) — Shopify kennt je Kollektion nur «alle» oder «mindestens eine» Bedingung. Basis `UND[Tag elektronik]` allein: bleibt {z(ub['bleibt'])}, fällt {z(ub['faellt_raus'])} (Mitglieder ohne Tag `elektronik`; {ub['waisen_teilbaum']} Waise im Teilbaum: «{(ub['waisen_titel'] or ['–'])[0]}», Typ " + ", ".join(f"{t} {c}" for t, c in ub['typ_dieser_mitglieder'][:3]) + "). "
              "«isoliert» = nur die Gruppe verlässt den Hub (Tag-/Typpflege am Produkt oder Marker-Tag); «UND» = Ergebnis des Umbaus inkl. der Nebenwirkung. Die Tage bis 5'000 rechnen mit der Zahl der letzten 24 h im bleibenden Rest.\n\n")
-    rows = []
-    for d in D["gruppen_kandidaten"][:40]:
-        u, i = d["und_umbau"], d["isoliert"]
-        rows.append([d["gruppe"], z(d["mitglieder_in_gruppe"]), z(u["bleibt"]), z(u["faellt_raus"]), f"{u['waisen_teilbaum']} / {u['waisen_hauptmenue']}", f"{z(i['faellt_raus'])} · {i['waisen_teilbaum']} / {i['waisen_hauptmenue']}", d["neu_7_tage_in_gruppe"], u["projektion"]["tage_bei_24h"] if u["projektion"]["tage_bei_24h"] is not None else "–", "ja" if d["ausdrueckbar"] else "Marker-Tag"])
-    o.append(tab(["Gruppe", "Mitglieder", "UND: bleibt", "UND: fällt raus", "UND: Waisen T / H", "isoliert: raus · Waisen T / H", "neu 7 T in Gruppe", "Tage bis 5000 (24 h)", "als Bedingung ausdrückbar"], rows))
+    def zeilen_gruppen(liste):
+        rows = []
+        for d in liste:
+            u, i = d["und_umbau"], d["isoliert"]
+            t24 = u["projektion"]["tage_bei_24h"]
+            rows.append([d["gruppe"], z(d["mitglieder_in_gruppe"]), z(u["bleibt"]), z(u["faellt_raus"]), f"{u['waisen_teilbaum']} / {u['waisen_hauptmenue']}",
+                         f"{z(i['faellt_raus'])} · {i['waisen_teilbaum']} / {i['waisen_hauptmenue']}", d["neu_7_tage_in_gruppe"], dez(t24) if t24 is not None else "keine Zugänge", "ja" if d["ausdrueckbar"] else "Marker-Tag"])
+        return rows
+    # gleiche Zahlen unter verschiedenen Namen (Familie = Kollektion) nur einmal zeigen
+    gesehen, liste = set(), []
+    rang = {"familie": 0, "kombi": 1, "typ": 2, "uhren": 3, "kollektion": 4, "tag": 5}
+    for d in sorted(D["gruppen_kandidaten"], key=lambda d: (rang.get(d["art"], 9), -d["und_umbau"]["faellt_raus"])):
+        schl = (d["und_umbau"]["bleibt"], d["und_umbau"]["faellt_raus"], d["isoliert"]["faellt_raus"])
+        if schl in gesehen:
+            continue
+        gesehen.add(schl)
+        liste.append(d)
+    liste.sort(key=lambda d: -d["und_umbau"]["faellt_raus"])
+    kopf = ["Gruppe", "Mitglieder", "UND: bleibt", "UND: fällt raus", "UND: Waisen T / H", "isoliert: raus · Waisen T / H", "neu 7 T in Gruppe", "Tage bis 5000 (24 h)", "als Bedingung ausdrückbar"]
+    ohne = [d for d in liste if d["isoliert"]["waisen_teilbaum"] == 0]
+    mit = [d for d in liste if d["isoliert"]["waisen_teilbaum"] > 0]
+    o.append("**7a — Gruppen ohne Waisen** (die Gruppe selbst; «UND» rechnet die Umbau-Nebenwirkung mit):\n\n")
+    o.append(tab(kopf, zeilen_gruppen(ohne[:18])))
+    o.append("**7b — Gruppen mit Waisen** (Typ, Tags, Uhren-Gruppen; Spalte T/H = Teilbaum/Hauptmenü):\n\n")
+    o.append(tab(kopf, zeilen_gruppen(mit[:16])))
     o.append("Waisen-frei **per Konstruktion** sind alle Ausschlüsse, die genau die Regel einer Kollektion des Teilbaums verneinen (ODER-Satz oder Einzelregel): jedes ausgeklammerte Produkt steht dann in dieser Kollektion. Die 1 Waise der UND-Zeilen ist die Umbau-Nebenwirkung (siehe oben). "
              "Typ-/Tag-Ausschlüsse (Typ Uhren, Typ Gadget, `trend`, `neuheit`, …) erzeugen Waisen, weil die ausgeklammerten Produkte nicht in einer Fach-Kollektion stehen müssen.\n\n")
     o.append("**Waisen-freie Auswahl bis zur Zielgrösse** (gierig, grösster Zugewinn zuerst, nur Kollektionen/Familien des Teilbaums):\n\n")
     gr = D["greedy_waisenfrei"]
     o.append(tab(["Ziel bleibt ≤", "gewählt", "bleibt", "fällt raus", "Waisen T / H", "neu 24 h im Rest", "Tage bis 5000 (24 h)"],
-                 [[z(int(zl)), "; ".join(f"{a} (−{z(b)})" for a, b in g["schritte"]), z(g["bleibt"]), z(g["faellt_raus"]), f"{g['waisen_teilbaum']} / {g['waisen_hauptmenue']}", g["tempo_bleibender"]["neu_24_h"], g["projektion"]["tage_bei_24h"] if g["projektion"]["tage_bei_24h"] is not None else "–"] for zl, g in gr.items()]))
+                 [[z(int(zl)), "; ".join(f"{a} (−{z(b)})" for a, b in g["schritte"]), z(g["bleibt"]), z(g["faellt_raus"]), f"{g['waisen_teilbaum']} / {g['waisen_hauptmenue']}", g["tempo_bleibender"]["neu_24_h"], dez(g["projektion"]["tage_bei_24h"])] for zl, g in gr.items()]))
 
     # 8 Familien
     o.append("## 8 Menü-Familien des Teilbaums «Elektronik»\n\n")
@@ -181,6 +201,10 @@ Alle Zahlen stehen als Daten in `a_mitglieder.json`; dieser Text wird von `a_ber
     o.append("## 10 Quellen der Neuware, Fallen und Hinweise für die Umsetzung\n\n")
     o.append("**Wer erzeugt/schreibt was**\n\n" + "".join(f"- {x}\n" for x in D["quellen_der_neuware"]) + "\n")
     o.append("**Fallen (gemessen)**\n\n" + "".join(f"- {x}\n" for x in D["fallen"]) + "\n")
+    o.append("**Offene Punkte**\n\n"
+             "- Ob Shopify die 5'000er-Grenze an der Zahl der VERSCHIEDENEN Produkte (4'644) oder an der Summe der Verfügbarkeits-Zähler (4'688) misst, ist nicht belegt; die Wache rechnet mit der Summe. Der Unterschied (44) entspricht bei 13–55 Neuen pro Tag 1–3 Tagen.\n"
+             "- Die Zeitreihe der Abgänge fehlt (Entwurf/Archiv/Tag-Wechsel): die Netto-Entwicklung des Hubs lässt sich nur durch wiederholtes Messen (`a_storefront.py`) belegen; zwei Messungen im Abstand von 17 Minuten zeigen 0.\n"
+             "- Die Wirkung eines Schnitts auf künftige Neuware hängt daran, ob die Ausschluss-Bedingung beim Import schon greift: Smartwatches ja (Titelregel, 20 von 94 Neuen), «Nach Anschluss» und die sort-Tags erst nach dem Taggen (`neu 7 T in Gruppe` in Abschnitt 7).\n\n")
     o.append("**Folgerungen für die Umsetzung**\n\n"
              "- Reine Regel-Streichungen am Hub (12 sort-Regeln) bringen höchstens 199–201 Produkte und lösen das Problem nicht; entscheidend ist die Regel `elektronik` bzw. ihr Ersatz.\n"
              "- Ein Schnitt, der ohne Waisen auskommen soll, muss Produkte treffen, die schon in einer Fach-Kollektion stehen (Familien/Kollektionen in Abschnitt 7/8). Die Typ-Schnitte (Uhren, Gadget) sind nur sinnvoll, wenn die Waisen anderswo im Menü stehen (Uhren: ja, Hauptmenü «Uhren»; Gadget: 447 → `trends-gadgets` u. a.).\n"

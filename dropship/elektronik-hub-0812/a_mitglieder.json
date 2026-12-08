@@ -3006,11 +3006,7 @@
   ],
   "neu_7_tage_top_tags": [
    [
-    "neuheit",
-    94
-   ],
-   [
-    "tech",
+    "dropship",
     94
    ],
    [
@@ -3022,11 +3018,15 @@
     94
    ],
    [
-    "gadget",
+    "neuheit",
     94
    ],
    [
-    "dropship",
+    "tech",
+    94
+   ],
+   [
+    "gadget",
     94
    ],
    [
@@ -3568,7 +3568,8 @@
      "tage_bei_heutigem_tempo": 13.2
     }
    },
-   "neu_7_tage_in_gruppe": 29
+   "neu_7_tage_in_gruppe": 29,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kombi: Typ Uhren + Typ Gadget",
@@ -3612,7 +3613,8 @@
      "tage_bei_heutigem_tempo": 16.8
     }
    },
-   "neu_7_tage_in_gruppe": 31
+   "neu_7_tage_in_gruppe": 31,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Elektronik",
@@ -3652,7 +3654,8 @@
      "tage_bei_heutigem_tempo": 22.0
     }
    },
-   "neu_7_tage_in_gruppe": 63
+   "neu_7_tage_in_gruppe": 63,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kombi: Smartwatches-Familie + Nach Anschluss",
@@ -3704,7 +3707,8 @@
      "tage_bei_heutigem_tempo": 10.7
     }
    },
-   "neu_7_tage_in_gruppe": 26
+   "neu_7_tage_in_gruppe": 26,
+   "nur_ueber_diese_kollektionen_erreichbar": 1040
   },
   {
    "gruppe": "Tag neuheit",
@@ -3756,7 +3760,8 @@
      "tage_bei_heutigem_tempo": null
     }
    },
-   "neu_7_tage_in_gruppe": 94
+   "neu_7_tage_in_gruppe": 94,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Tag trend",
@@ -3808,7 +3813,8 @@
      "tage_bei_heutigem_tempo": 9.4
     }
    },
-   "neu_7_tage_in_gruppe": 32
+   "neu_7_tage_in_gruppe": 32,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Gadget",
@@ -3848,7 +3854,8 @@
      "tage_bei_heutigem_tempo": 6.3
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kombi: Smartwatches-Familie + Typ Uhren",
@@ -3896,7 +3903,8 @@
      "tage_bei_heutigem_tempo": 10.7
     }
    },
-   "neu_7_tage_in_gruppe": 31
+   "neu_7_tage_in_gruppe": 31,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Familie «Nach Anschluss»",
@@ -3949,6 +3957,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 8,
+   "nur_ueber_diese_kollektionen_erreichbar": 100,
    "kollektionen": 7
   },
   {
@@ -4001,7 +4010,8 @@
      "tage_bei_heutigem_tempo": 5.8
     }
    },
-   "neu_7_tage_in_gruppe": 8
+   "neu_7_tage_in_gruppe": 8,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Familie «Smartwatches & Wearables»",
@@ -4050,6 +4060,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 20,
+   "nur_ueber_diese_kollektionen_erreichbar": 563,
    "kollektionen": 6
   },
   {
@@ -4098,7 +4109,8 @@
      "tage_bei_heutigem_tempo": 9.4
     }
    },
-   "neu_7_tage_in_gruppe": 30
+   "neu_7_tage_in_gruppe": 30,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Uhren",
@@ -4138,7 +4150,8 @@
      "tage_bei_heutigem_tempo": 9.2
     }
    },
-   "neu_7_tage_in_gruppe": 31
+   "neu_7_tage_in_gruppe": 31,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion smartwatches-wearables",
@@ -4182,7 +4195,8 @@
      "tage_bei_heutigem_tempo": 6.2
     }
    },
-   "neu_7_tage_in_gruppe": 20
+   "neu_7_tage_in_gruppe": 20,
+   "nur_ueber_diese_kollektionen_erreichbar": 33
   },
   {
    "gruppe": "Tag such-smartband",
@@ -4226,7 +4240,8 @@
      "tage_bei_heutigem_tempo": 4.5
     }
    },
-   "neu_7_tage_in_gruppe": 6
+   "neu_7_tage_in_gruppe": 6,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion bluetooth-geraete",
@@ -4278,7 +4293,8 @@
      "tage_bei_heutigem_tempo": 4.3
     }
    },
-   "neu_7_tage_in_gruppe": 5
+   "neu_7_tage_in_gruppe": 5,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Tag anschluss-bluetooth",
@@ -4330,7 +4346,8 @@
      "tage_bei_heutigem_tempo": 4.3
     }
    },
-   "neu_7_tage_in_gruppe": 5
+   "neu_7_tage_in_gruppe": 5,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Familie «Handy & Laden»",
@@ -4383,6 +4400,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 4,
+   "nur_ueber_diese_kollektionen_erreichbar": 149,
    "kollektionen": 9
   },
   {
@@ -4436,6 +4454,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 52,
    "kollektionen": 1
   },
   {
@@ -4488,7 +4507,8 @@
      "tage_bei_heutigem_tempo": 4.1
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 52
   },
   {
    "gruppe": "Kollektion smartwatches",
@@ -4532,7 +4552,8 @@
      "tage_bei_heutigem_tempo": 3.8
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 7
   },
   {
    "gruppe": "Kollektion handy-zubehoer",
@@ -4584,7 +4605,8 @@
      "tage_bei_heutigem_tempo": 3.7
     }
    },
-   "neu_7_tage_in_gruppe": 4
+   "neu_7_tage_in_gruppe": 4,
+   "nur_ueber_diese_kollektionen_erreichbar": 20
   },
   {
    "gruppe": "Familie «Kopfhörer & Audio»",
@@ -4637,6 +4659,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 147,
    "kollektionen": 8
   },
   {
@@ -4690,6 +4713,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 264,
    "kollektionen": 10
   },
   {
@@ -4743,6 +4767,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 241,
    "kollektionen": 13
   },
   {
@@ -4795,7 +4820,8 @@
      "tage_bei_heutigem_tempo": 4.5
     }
    },
-   "neu_7_tage_in_gruppe": 28
+   "neu_7_tage_in_gruppe": 28,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion pc-komponenten",
@@ -4847,7 +4873,8 @@
      "tage_bei_heutigem_tempo": 2.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 24
   },
   {
    "gruppe": "Familie «Kamera, Foto & Drohnen»",
@@ -4892,6 +4919,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 5,
+   "nur_ueber_diese_kollektionen_erreichbar": 136,
    "kollektionen": 6
   },
   {
@@ -4940,7 +4968,8 @@
      "tage_bei_heutigem_tempo": 2.7
     }
    },
-   "neu_7_tage_in_gruppe": 2
+   "neu_7_tage_in_gruppe": 2,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Tag sort-uhrenarmbaender",
@@ -4988,7 +5017,8 @@
      "tage_bei_heutigem_tempo": 2.7
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion drohnen-kameras",
@@ -5032,7 +5062,8 @@
      "tage_bei_heutigem_tempo": 2.7
     }
    },
-   "neu_7_tage_in_gruppe": 5
+   "neu_7_tage_in_gruppe": 5,
+   "nur_ueber_diese_kollektionen_erreichbar": 21
   },
   {
    "gruppe": "Kollektion fitness-tracker-smartbands",
@@ -5076,7 +5107,8 @@
      "tage_bei_heutigem_tempo": 2.6
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 19
   },
   {
    "gruppe": "Tag uhr",
@@ -5124,7 +5156,8 @@
      "tage_bei_heutigem_tempo": 2.6
     }
    },
-   "neu_7_tage_in_gruppe": 2
+   "neu_7_tage_in_gruppe": 2,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion uhrenarmbaender-smartwatch",
@@ -5168,7 +5201,8 @@
      "tage_bei_heutigem_tempo": 2.6
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 107
   },
   {
    "gruppe": "Typ Uhren ausserhalb des Smartwatch-Teilbaums (klassisch + Zubehör + Smart-ähnlich)",
@@ -5208,7 +5242,8 @@
      "tage_bei_heutigem_tempo": 3.1
     }
    },
-   "neu_7_tage_in_gruppe": 11
+   "neu_7_tage_in_gruppe": 11,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion kopfhoerer-audio",
@@ -5260,7 +5295,8 @@
      "tage_bei_heutigem_tempo": 2.6
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2
   },
   {
    "gruppe": "Tag sort-kinder-baby",
@@ -5312,7 +5348,8 @@
      "tage_bei_heutigem_tempo": 2.5
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion wlan-geraete",
@@ -5364,7 +5401,8 @@
      "tage_bei_heutigem_tempo": 2.5
     }
    },
-   "neu_7_tage_in_gruppe": 1
+   "neu_7_tage_in_gruppe": 1,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "klassische Uhren (Typ Uhren, kein Smartwatch-Merkmal, kein Zubehör)",
@@ -5404,7 +5442,8 @@
      "tage_bei_heutigem_tempo": 3.0
     }
    },
-   "neu_7_tage_in_gruppe": 10
+   "neu_7_tage_in_gruppe": 10,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion kabellos-laden",
@@ -5452,7 +5491,8 @@
      "tage_bei_heutigem_tempo": 2.5
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 18
   },
   {
    "gruppe": "Kollektion powerbanks",
@@ -5500,7 +5540,8 @@
      "tage_bei_heutigem_tempo": 2.4
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 17
   },
   {
    "gruppe": "Familie «TV, Beamer & Streaming»",
@@ -5553,6 +5594,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 6,
+   "nur_ueber_diese_kollektionen_erreichbar": 72,
    "kollektionen": 4
   },
   {
@@ -5598,6 +5640,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 42,
    "kollektionen": 6
   },
   {
@@ -5642,7 +5685,8 @@
      "tage_bei_heutigem_tempo": 2.4
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 90
   },
   {
    "gruppe": "Tag geschenkidee",
@@ -5694,7 +5738,8 @@
      "tage_bei_heutigem_tempo": 2.3
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Kollektion ladegeraete-netzteile",
@@ -5742,7 +5787,8 @@
      "tage_bei_heutigem_tempo": 2.3
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 9
   },
   {
    "gruppe": "Familie «Strom, Batterien & Solar»",
@@ -5795,6 +5841,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 22,
    "kollektionen": 4
   },
   {
@@ -5835,7 +5882,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Tag sort-spielfahrzeuge",
@@ -5879,7 +5927,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Familie «Gaming & VR»",
@@ -5932,6 +5981,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 88,
    "kollektionen": 6
   },
   {
@@ -5984,7 +6034,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2
   },
   {
    "gruppe": "Kollektion bluetooth-lautsprecher-boxen",
@@ -6036,7 +6087,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2
   },
   {
    "gruppe": "Kollektion beamer-heimkino",
@@ -6084,7 +6136,8 @@
      "tage_bei_heutigem_tempo": 2.4
     }
    },
-   "neu_7_tage_in_gruppe": 6
+   "neu_7_tage_in_gruppe": 6,
+   "nur_ueber_diese_kollektionen_erreichbar": 8
   },
   {
    "gruppe": "Familie «Ersatzteile & Zubehör»",
@@ -6137,6 +6190,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2,
    "kollektionen": 1
   },
   {
@@ -6189,7 +6243,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2
   },
   {
    "gruppe": "Kollektion auto-ladegeraete",
@@ -6233,7 +6288,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 11
   },
   {
    "gruppe": "Kollektion beamer-heimprojektoren",
@@ -6281,7 +6337,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Kollektion ueberwachungskameras",
@@ -6325,7 +6382,8 @@
      "tage_bei_heutigem_tempo": 2.2
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 2
   },
   {
    "gruppe": "Kollektion smart-home-gadgets",
@@ -6369,7 +6427,8 @@
      "tage_bei_heutigem_tempo": 2.1
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 3
   },
   {
    "gruppe": "Kollektion pc-homeoffice",
@@ -6421,7 +6480,8 @@
      "tage_bei_heutigem_tempo": 2.1
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Kollektion solar-energie",
@@ -6473,7 +6533,8 @@
      "tage_bei_heutigem_tempo": 2.1
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 8
   },
   {
    "gruppe": "Kollektion konsolen-zubehoer-ladestationen",
@@ -6525,7 +6586,8 @@
      "tage_bei_heutigem_tempo": 2.1
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 26
   },
   {
    "gruppe": "Familie «Büro & Drucker»",
@@ -6574,6 +6636,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 16,
    "kollektionen": 10
   },
   {
@@ -6627,6 +6690,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 1,
    "kollektionen": 1
   },
   {
@@ -6679,7 +6743,8 @@
      "tage_bei_heutigem_tempo": 2.0
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Produkttyp Spass-Elektronik",
@@ -6719,7 +6784,8 @@
      "tage_bei_heutigem_tempo": 2.0
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Schmuck",
@@ -6759,7 +6825,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Raucherzubehör",
@@ -6799,7 +6866,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Gaming-Zubehör",
@@ -6839,7 +6907,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Familie «3D-Drucker & Zubehör»",
@@ -6880,6 +6949,7 @@
     }
    },
    "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 1,
    "kollektionen": 1
   },
   {
@@ -6920,7 +6990,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": 0
   },
   {
    "gruppe": "Produkttyp Beleuchtung",
@@ -6960,7 +7031,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Aufbewahrung & Organizer",
@@ -7000,7 +7072,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   },
   {
    "gruppe": "Produkttyp Büro & Home Office",
@@ -7040,7 +7113,8 @@
      "tage_bei_heutigem_tempo": 1.9
     }
    },
-   "neu_7_tage_in_gruppe": 0
+   "neu_7_tage_in_gruppe": 0,
+   "nur_ueber_diese_kollektionen_erreichbar": null
   }
  ],
  "umbau_basis": {
@@ -7159,12 +7233,12 @@
   }
  },
  "top8": [
-  "Familie «Nach Anschluss»: Hub −1'336 → bleibt 3'308 (die Gruppe selbst −1'203, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 6 NICHT-Bedingungen; 5'000 bei 30,8 Tagen (24-h-Tempo)",
-  "Familie «Smartwatches & Wearables»: Hub −1'220 → bleibt 3'424 (die Gruppe selbst −1'019, dazu 201 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 11 NICHT-Bedingungen; 5'000 bei 37,5 Tagen (24-h-Tempo)",
-  "Kombi: Smartwatches-Familie + Nach Anschluss: Hub −1'965 → bleibt 2'679 (die Gruppe selbst −1'832, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + 17 NICHT-Bedingungen; 5'000 bei 55,3 Tagen (24-h-Tempo)",
-  "Kollektion elektronik-kleinteile: Hub −821 → bleibt 3'823 (die Gruppe selbst −663, dazu 158 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; Weg: UND-Satz + NICHT-Bedingungen von elektronik-kleinteile; 5'000 bei 21,4 Tagen (24-h-Tempo)",
-  "Produkttyp Uhren: Hub −1'169 → bleibt 3'475 (die Gruppe selbst −968, dazu 201 ohne Tag elektronik durch den UND-Umbau); 185 Waisen im Teilbaum Elektronik / 0 im Hauptmenü; Weg: UND-Satz + Typ ≠ Uhren; 5'000 bei 46,2 Tagen (24-h-Tempo)",
+  "Kombi: Smartwatches-Familie + Nach Anschluss: Hub −1'965 → bleibt 2'679 (die Gruppe selbst −1'832, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; davon 1'040 nur über die Kollektionen der Gruppe selbst erreichbar; Weg: UND-Satz + 17 NICHT-Bedingungen; 5'000 bei 55,3 Tagen (24-h-Tempo)",
+  "Familie «Nach Anschluss»: Hub −1'336 → bleibt 3'308 (die Gruppe selbst −1'203, dazu 133 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; davon 100 nur über die Kollektionen der Gruppe selbst erreichbar; Weg: UND-Satz + 6 NICHT-Bedingungen; 5'000 bei 30,8 Tagen (24-h-Tempo)",
+  "Familie «Smartwatches & Wearables»: Hub −1'220 → bleibt 3'424 (die Gruppe selbst −1'019, dazu 201 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; davon 563 nur über die Kollektionen der Gruppe selbst erreichbar; Weg: UND-Satz + 11 NICHT-Bedingungen; 5'000 bei 37,5 Tagen (24-h-Tempo)",
+  "Kollektion elektronik-kleinteile: Hub −821 → bleibt 3'823 (die Gruppe selbst −663, dazu 158 ohne Tag elektronik durch den UND-Umbau); 0 Waisen; davon 52 nur über die Kollektionen der Gruppe selbst erreichbar; Weg: UND-Satz + NICHT-Bedingungen von elektronik-kleinteile; 5'000 bei 21,4 Tagen (24-h-Tempo)",
   "Produkttyp Gadget: Hub −1'462 → bleibt 3'182 (die Gruppe selbst −1'270, dazu 192 ohne Tag elektronik durch den UND-Umbau); 447 Waisen im Teilbaum Elektronik / 1 im Hauptmenü; Weg: UND-Satz + Typ ≠ Gadget; 5'000 bei 33,1 Tagen (24-h-Tempo)",
+  "Produkttyp Uhren: Hub −1'169 → bleibt 3'475 (die Gruppe selbst −968, dazu 201 ohne Tag elektronik durch den UND-Umbau); 185 Waisen im Teilbaum Elektronik / 0 im Hauptmenü; Weg: UND-Satz + Typ ≠ Uhren; 5'000 bei 46,2 Tagen (24-h-Tempo)",
   "Regel «elektronik» entfernen (ODER-Satz bleibt, Hub = nur die 12 sort-Regeln): Hub −3'584 → bleibt 1'060; 973 Waisen im Teilbaum Elektronik / 83 im Hauptmenü — jede der 4'095 Regel-Teilmengen, die den Hub auf höchstens 4'000 bringt, enthält diese Regel",
   "alle 12 sort-Regeln entfernen (Hub = nur Tag elektronik): Hub −201 → bleibt 4'443; 1 Waise (sort-smart-home-geraete; ohne diese Regel −199, 0 Waisen) — reicht allein nie"
  ],
@@ -7351,7 +7425,7 @@
  },
  "storefront_zweite_messung": {
   "stand_1": "2026-12-08T04:10:56Z",
-  "stand_2": "2026-12-08T04:28:19Z",
+  "stand_2": "2026-12-08T04:36:21Z",
   "anzahl_1": 4644,
   "anzahl_2": 4644,
   "neu_dazu": 0,
@@ -7361,8 +7435,9 @@
  "quellen_der_neuware": [
   "automation/cj_category_fill.mjs Z. 318–323: Gruppe cjelektronik (Typ «Elektronik», CJ-Kategorien Charger, TV Sticks, Wearable Devices, Smart Wristbands, Smart Watches, Action Cameras, Projectors, Speakers, Earphones, Microphones, Power Bank, Holders & Stands, SSD, USB Flash Drives, Memory Cards, External Hard Drives, Gamepads, Handheld Game Players) und cjgadgets (Typ «Gadget») setzen die Tags elektronik+tech+gadget(+trend)+cj-real+dropship",
   "automation/cj_trending_import.mjs Z. 148–153: dieselben beiden Gruppen mit zusätzlichem Tag neuheit",
-  "automation/lib/../gruppenstempel_typ.mjs (Aufruf Z. 37/974 in cj_category_fill.mjs): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»",
-  "kein Skript in automation/, tools/ oder dropship/*.mjs|py schreibt das ruleSet von elektronik-technik oder erzeugt die sort-*-Tags des Hubs (Suche nach «elektronik-technik», «sort-computer-maeuse», «sort-konsolen-zubehoer-ladestationen», collectionUpdate): ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags liegen ausserhalb des Sitzungszweigs (auf origin/main nicht geprüft: kein git im Auftrag)"
+  "automation/gruppenstempel_typ.mjs + automation/data/gruppenstempel_typ.json (Import in cj_category_fill.mjs Z. 37, Hinweis Z. 974): korrigiert nur den Typ (z. B. «Uhren» statt «Elektronik»), «Tag elektronik bleibt»; Bestand täglich über automation/gruppenstempel_typ.py",
+  "automation/kategorie_rein_2.py (CFG Z. 106–245) setzt täglich die Regeln von handy-zubehoer (Tag kat-handy), buro-home-office (kat-buero) und sub-aroma-diffuser (kat-aroma) auf koll_regeln() zurück — das betrifft drei Kinder des Teilbaums, NICHT den Hub (`elektronik-technik` steht nicht in der CFG)",
+  "kein Skript in automation/, tools/ oder dropship/*.mjs|py schreibt das ruleSet von elektronik-technik oder erzeugt die sort-*-Tags des Hubs (Suche nach «elektronik-technik», «sort-computer-maeuse», «sort-konsolen-zubehoer-ladestationen», collectionUpdate): ein Tageslauf überschreibt einen Schnitt am Hub-Regelsatz nach diesem Befund nicht; die Schreiber der sort-*-Tags sind im Sitzungszweig nicht auffindbar (Inhalte von origin/main nicht durchsucht)"
  ],
  "fallen": [
   "Admin-Suche `tag:elektronik` ist ein TOKEN-Treffer: 4'511 aktive statt 4'443 (die Kollektionsregel «Tag gleich» ist exakt) — 68 Produkte tragen nur `sort-elektronik-kleinteile`. Nie `productsCount(tag:…)` als Mitgliederzahl einer Tag-Regel nehmen.",
