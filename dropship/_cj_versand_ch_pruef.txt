@@ -18814,3 +18814,6 @@ kohlefaser-schutzhulle-fur-autoschlussel-298e5c	28D276DE-70A5-4533-AEB2-7BF3CA0F
 660w-gallium-nitride-multiport-ladegerat-614700	2509151113221614900	16	10.55	ok	landeseite
 leder-etui-fur-autoschlussel-40ab22	4F628F05-DE76-4B2F-BDBD-BE34AF166962	16	5.85	ok	landeseite
 faltbares-3-in-1-wireless-ladegerat-602300	2509120342351602500	7	8.46	ok	landeseite
+auto-aufbewahrungsbox-bc8d19	10CF587D-3899-4CC7-9864-F77F32A2C385	16	12.57	ok	landeseite
+bequeme-freizeit-slipper-fur-herren-616200	2504130333101616400	16	11.00	ok	landeseite
+schlusselhullen-sleeve-aus-aluminiumlegierung-4e8c17	197CF2C2-6DEE-4F20-98FB-D085CE12982E	16	5.12	ok	landeseite
