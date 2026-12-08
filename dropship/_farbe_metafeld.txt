@@ -580,3 +580,5 @@ gid://shopify/Product/16769093304711	Schwarz
 gid://shopify/Product/16769292042631	Gold
 gid://shopify/Product/16769370456455	Flieder
 gid://shopify/Product/16769643708807	Schwarz
+gid://shopify/Product/16770275115399	Rosa
+gid://shopify/Product/16770475983239	Schwarz
