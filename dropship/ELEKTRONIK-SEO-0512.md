@@ -1,6 +1,6 @@
 # Elektronik-SEO-Wächter (automatisch, `python3 automation/elektronik_seo_0512.py --wache`)
 
-Stand 2026-12-07T08:46Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
+Stand 2026-12-08T08:48Z · 96/96 Abschnitte da · 0 Befunde · SEO-Titel/-Meta abweichend: 63
 
 Regel: Kaufberatung hinter dem Einleitungssatz, Schutzblöcke (FAQ/gd2/ls-verwandt) unberührt, keine Preise/Lieferzeiten/Mengen im Text (Journal 05.12. 🔎).
 Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHARF=1`, IndexNow (`indexnow_melden.py --urls`).
@@ -71,18 +71,17 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 - kueche-kochen
 - hautpflege-skincare
 
-## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 49 Kandidaten
+## Noch dünn (< 60 Wörter, ≥ 15 Produkte): 47 Kandidaten
 
 | Produkte | Wörter | Kollektion | Menüpfad |
 |---:|---:|---|---|
 | 640 | 15 | `laptop-business-rucksaecke` | Elektronik > Büro & Drucker > Laptop- & Business-Rucksäcke |
 | 546 | 36 | `pc-komponenten` | Elektronik > PC & Computer > PC-Komponenten & Speicher |
-| 458 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
-| 303 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
+| 461 | 41 | `drohnen-kameras` | Elektronik > Kamera, Foto & Drohnen |
+| 305 | 52 | `sub-aroma-diffuser` | Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser |
 | 193 | 17 | `gamepads-controller` | Elektronik > Gaming & VR > Gamepads & Controller |
 | 175 | 25 | `pc-homeoffice` | Elektronik > PC & Computer |
-| 171 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
-| 165 | 11 | `konsolen-zubehoer-ladestationen` | Elektronik > Gaming & VR > Konsolen-Zubehör |
+| 173 | 23 | `ersatzteile-zubehoer` | Elektronik > Ersatzteile & Zubehör |
 | 149 | 10 | `aktentaschen-messenger` | Elektronik > Büro & Drucker > Aktentaschen & Messenger Bags |
 | 148 | 17 | `solar-energie` | Elektronik > Strom, Batterien & Solar |
 | 109 | 27 | `haushaltsgeraete` | Küche > Küchengeräte > Haushaltsgeräte |
@@ -113,7 +112,6 @@ Neue Seite = `eintrag(...)` im Skript ergänzen, `--selbsttest`, trocken, `SCHAR
 | 24 | 14 | `streaming-hdmi-adapter` | Elektronik > TV, Beamer & Streaming > TV-Boxen, Streaming & HDMI |
 | 24 | 11 | `messerschaerfer` | Küche > Küchengeräte > Messerschärfer |
 | 23 | 11 | `3d-drucker-zubehoer` | Elektronik > 3D-Drucker & Zubehör |
-| 23 | 6 | `kuechengeraete-zubehoer` | Küche > Küchengeräte > Zubehör für Küchengeräte |
 | 22 | 19 | `auto-multimedia-navi` | Auto & Motorrad > Auto-Elektronik & Laden > Multimedia & Navigation |
 | 22 | 14 | `arbeitsschutz-masken` | Elektronik > Sicherheit & Überwachung > Arbeitsschutz & Masken |
 | 22 | 12 | `pc-bauteile` | Elektronik > PC & Computer > PC-Bauteile |

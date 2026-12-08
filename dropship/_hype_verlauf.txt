@@ -335,3 +335,24 @@
 2026-12-02	Haustier-Spielzeug smart	gid://shopify/Product/15448947720577	Interaktives Haustierspielzeug mit Sound
 2026-12-02	Sternenhimmel-Projektor	gid://shopify/Product/16612779983239	LED Sternenhimmel Projektionslampe
 2026-12-02	Kuscheldecke	gid://shopify/Product/16604928246151	Beheizbare Fleecedecke 145x100 cm
+2026-12-08	Strick-Beanie	gid://shopify/Product/16603299185031	Kaschmir-Beanie für Damen und Herren
+2026-12-08	Kunstfell-Jacke/Mantel	gid://shopify/Product/15448677220737	Gefütterte Jacke mit Kunstfellkragen
+2026-12-08	Perlen-Ohrringe	gid://shopify/Product/15448902762881	Chinesische Emaille Blumen Ohrringe mit Perle
+2026-12-08	Gestreifter Pullover	gid://shopify/Product/16603593539975	Slim-Fit Pullover mit Streifen
+2026-12-08	Satin-/Flanell-Pyjama	gid://shopify/Product/15493922226561	Kinder Pyjama-Set aus Flanell
+2026-12-08	Beauty-Gerät	gid://shopify/Product/15522129215873	Photonen-Hautverjüngungsgerät mit Mikrostrom
+2026-12-08	Schlaf-Stützkissen	gid://shopify/Product/15504286548353	U-förmiges Schwangerschaftskissen
+2026-12-08	Ordnung & Aesthetic	gid://shopify/Product/15473085088129	Schubladen-Organizer für Kosmetik
+2026-12-08	Shapewear	gid://shopify/Product/15448651235713	Bauchkontroll-Shapewear für Yoga & Radsport
+2026-12-08	Ladestation 3-in-1	gid://shopify/Product/15497472475521	3-in-1 Wireless Ladestation für Apple Geräte
+2026-12-08	Haustier-Fellpflege	gid://shopify/Product/15450829259137	Selbstreinigende Katzenbürste aus Stahl
+2026-12-08	Smoothie-Mixer	gid://shopify/Product/16767473942919	Tragbarer Mixer für Smoothies · 380 ml
+2026-12-08	Wärme & Kuschel	gid://shopify/Product/15506299748737	Vibrations-Heizkissen für Büro und Zuhause
+2026-12-08	Karaoke-Mikrofon	gid://shopify/Product/15480632050049	Kabelloses Ansteckmikrofon für Outdoor-Aufnahmen
+2026-12-08	Ringlicht	gid://shopify/Product/15451638661505	Full-HD Webcam mit Ringlicht und Mikrofon
+2026-12-08	Futterautomat	gid://shopify/Product/15455958368641	Automatischer Futter-Spender
+2026-12-08	Haustier-Spielzeug smart	gid://shopify/Product/16611118416263	Elektrischer Katzenspielzeug mit Fernsteuerung
+2026-12-08	Kuscheldecke	gid://shopify/Product/15495127073153	Kuscheldecke Kunstfell Tie-Dye
+2026-12-08	Karo/Plaid	gid://shopify/Product/15518473388417	Karo Tote Alltag Schultertasche Herren
+2026-12-08	Taillenkette	gid://shopify/Product/15448077468033	Mehrlagige bunte Perlen-Choker-Körperkette
+2026-12-08	Hotel-Kissen	gid://shopify/Product/15520400212353	Hotel-Kissen Feder-Samt-Optik, waschbar

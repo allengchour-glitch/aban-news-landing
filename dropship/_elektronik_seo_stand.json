@@ -1,5 +1,5 @@
 {
- "zeit": "2026-12-07T08:46Z",
+ "zeit": "2026-12-08T08:48Z",
  "plan": 96,
  "ok": 96,
  "befunde": [],
@@ -84,13 +84,13 @@
   {
    "handle": "drohnen-kameras",
    "woerter": 41,
-   "produkte": 458,
+   "produkte": 461,
    "pfad": "Elektronik > Kamera, Foto & Drohnen"
   },
   {
    "handle": "sub-aroma-diffuser",
    "woerter": 52,
-   "produkte": 303,
+   "produkte": 305,
    "pfad": "Elektronik > Smart Home & smarte Gadgets > Aroma & Diffuser"
   },
   {
@@ -108,14 +108,8 @@
   {
    "handle": "ersatzteile-zubehoer",
    "woerter": 23,
-   "produkte": 171,
+   "produkte": 173,
    "pfad": "Elektronik > Ersatzteile & Zubehör"
-  },
-  {
-   "handle": "konsolen-zubehoer-ladestationen",
-   "woerter": 11,
-   "produkte": 165,
-   "pfad": "Elektronik > Gaming & VR > Konsolen-Zubehör"
   },
   {
    "handle": "aktentaschen-messenger",
@@ -296,12 +290,6 @@
    "woerter": 11,
    "produkte": 23,
    "pfad": "Elektronik > 3D-Drucker & Zubehör"
-  },
-  {
-   "handle": "kuechengeraete-zubehoer",
-   "woerter": 6,
-   "produkte": 23,
-   "pfad": "Küche > Küchengeräte > Zubehör für Küchengeräte"
   },
   {
    "handle": "auto-multimedia-navi",
