@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 09:21 UTC",
+ "stand": "08.12.2026 10:02 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -21,22 +21,9 @@
    ]
   },
   {
-   "titel": "Danach (zusammen etwa 19 Minuten)",
+   "titel": "Danach (zusammen etwa 13 Minuten)",
    "hinweis": "Einer nach dem anderen.",
    "items": [
-    {
-     "id": "ausgleichskasse_brief",
-     "titel": "Ausgleichskasse Bern: Mail mit Excel und Belegen senden (fertig im Entwurf)",
-     "warum": "Die Mail an Frau Schluchter ist fertig: Excel-Aufstellung, Quittungen, Lieferanten- und Auslagenbelege und Werbematerial (5 Anhänge), dazu die Bitte, dich beim UID-Register zu melden. Du musst nur senden; ohne UID gibt es kein Pinterest-Werbekonto.",
-     "dauer": "1 Min.",
-     "art": "klick",
-     "schritte": [
-      "Gmail öffnen → «Entwürfe» → «Ihr Schreiben vom 09.07.2026 (Selbständigerwerbende): Unterlagen und UID-Meldung» antippen, kurz lesen, «Senden». Oder im Chat «senden» schreiben, dann sende ich ihn.",
-      "Steht im Text «Hauptberuflich bin ich angestellt» nicht mehr, den Satz vor dem Senden löschen."
-     ],
-     "einfuege": [],
-     "danach": "Sitzung: Antwort der Kasse prüfen (Zoho zuerst, dann Gmail; Wiedervorlage 15.12.); mit der Anmeldebestätigung die Mail an uid@bfs.admin.ch als fertigen Entwurf vorbereiten (Ticket 982485), du sendest nur. Januar: zweiter fertiger Entwurf mit dem Rest (Erinnerungen 02.01. und 25.01., senden bis Fr 29.01.2027). Pinterest-Werbung wartet auf die UID."
-    },
     {
      "id": "meta_identitaet",
      "titel": "Meta: dich selbst verifizieren (Frist Mi 09.12.)",
@@ -74,21 +61,6 @@
       }
      ],
      "danach": "Antwortet Printful (Neuversand oder Erstattung), lese ich die Antwort, ergänze die Bestellnotiz und schreibe dem Kunden erst nach deinem Okay."
-    },
-    {
-     "id": "fortura_passwort",
-     "titel": "Fortura: neues Passwort dauerhaft hinterlegen",
-     "dauer": "5 Min.",
-     "art": "klick",
-     "warum": "Fortura hat den Server nach dem Angriff neu aufgesetzt. Der Zugang läuft seit heute 09:04 UTC wieder (Test: Feed mit 20'979 Zeilen geladen, Bestell-Ordner lesbar und beschreibbar). Das neue Passwort liegt aber nur in einer Datei, die bei jeder Maschinen-Löschung verschwindet; die Variable FORTURA_FTP_PW in den Claude-Einstellungen trägt noch das alte. Ohne sie stehen Feed, Bestand und Bestellungen bei der nächsten Löschung wieder still. Fortura bittet ausserdem, die Mail mit den Zugangsdaten danach zu löschen.",
-     "schritte": [
-      "Postfach info@luxestyle.ch öffnen: Mail von Fortura (Herr Papini) vom 07.12. um 09:16 Uhr, Betreff «AW: AW: AW: Bestellungen per Datei – LuxeStyle (Kundennr. 544341)». Darin stehen Benutzername und neues Passwort.",
-      "Claude → Einstellungen der Umgebung → Umgebungsvariablen: FORTURA_FTP_PW durch das neue Passwort ersetzen (FORTURA_FTP_USER nur ändern, wenn in der Mail ein anderer Benutzername steht).",
-      "GitHub → Repository aban-news-landing → Settings → Secrets and variables → Actions → FORTURA_FTP_PW → «Update secret» → neues Passwort einfügen.",
-      "Danach die Mail mit den Zugangsdaten löschen (Wunsch von Fortura)."
-     ],
-     "einfuege": [],
-     "danach": "Nach dem nächsten Maschinen-Neustart zählt die Sitzung die Variable (ohne den Wert zu zeigen), lädt den Feed und setzt die Ampel «FORTURA-BESTAND» auf grün."
     }
    ]
   },

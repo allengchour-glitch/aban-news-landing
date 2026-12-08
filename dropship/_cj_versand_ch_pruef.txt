@@ -18463,3 +18463,7 @@ retro-leder-halbschuhe-fur-herren-608500	2607091233501609100	16	14.09	ok	landese
 high-heel-sandalen-mit-passender-handtasche-632200	2607240815511632800	16	22.61	ok	landeseite
 elegante-offene-sandalen-mit-schnalle-618400	2607240720591619000	16	16.09	ok	landeseite
 vintage-leder-slipper-fur-herren-604500	2606220825461605200	16	14.63	ok	landeseite
+satin-plateau-sandalen-mit-stickerei-600400	2607240717091601300	16	17.42	ok	landeseite
+herren-leder-pantoletten-mit-spitzer-zehe-638900	2606220728571639500	16	14.63	ok	landeseite
+elegante-wildleder-sandalen-mit-spitzer-zehe-603000	2607240256271604200	16	14.50	ok	landeseite
+handgefertigte-oxford-schuhe-aus-rindsleder-628700	2606160351121629400	11	39.36	ok	landeseite

@@ -102,3 +102,10 @@
 - Zahllink: https://cjdropshipping.com/mine/dropshipping/orderList?orderType=5 — **nur LX1057 / SD2612080932390650500 über $10.67** bezahlen; die leere Hülle «#1057»
   (DP…, ohne Betrag) und die Hülle #1028 ($19.84) nie.
 - Gleich danach kam **#1058** (09:27 UTC, CHF 73.80, Schneidebrett aus Teakholz + Edelstahl-Bratpfanne); der Automat legt es nach der 10-Minuten-Wartezeit an (~09:38).
+
+## 08.12.2026 09:37 / 09:43 UTC: LX1058 angelegt, LX1057 + LX1058 bezahlt (Betreiber, ~5 Minuten nach dem Push)
+- Shopify #1058 (09:27:43 UTC): bezahlt CHF 73.80, Schweiz, 1 × «Schneidebrett aus massivem Teakholz» (CJ-CJCJ295750101AZ) + 1 × «Edelstahl-Bratpfanne mit Schrägrand» (CJYD254908805EV).
+  Automat 09:37: **LX1058 = SD2612080937590641300**, Ware $16.07 + CJPacket Ordinary VIP $35.84 = **$51.91**, Marge CHF 29.56, 7–10 Tage; Push `LX1058-angelegt` 09:38Z.
+- 09:43: `cj_zahlung_offen.py` «nichts offen», Runner: **LX1057 und LX1058 UNSHIPPED** (bezahlt, zusammen $62.58). **Kein Zahllink offen.** Sendungsnummern holt der Abgleich (alle 2 h).
+- Latenz Bestellung → Push war 13 min (#1057) bzw. 10 min (#1058): 10 min Cloud-Wartezeit auf einen Server, der seit dem 16.10. nichts anlegt. Seit 09:58 wartet die Cloud nur noch,
+  wenn der Server lebt (`server_lebt()`, Journal 08.12. 🔑) → künftig ≤ 5 min bis zum Push.

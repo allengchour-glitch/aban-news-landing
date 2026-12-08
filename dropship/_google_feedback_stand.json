@@ -1,20 +1,18 @@
 {
- "stand": "2026-12-07T13:47Z",
- "gescannt": 58935,
- "seiten": 236,
+ "stand": "2026-12-08T09:59Z",
+ "gescannt": 59413,
+ "seiten": 238,
  "vollstaendig": true,
- "blocker": 33,
+ "blocker": 30,
  "klassen": {
-  "Image processing or experiencing delays": 24,
-  "Restricted adult content": 3,
+  "Image processing or experiencing delays": 23,
+  "Image not processed": 3,
   "Promotional overlay on image": 2,
-  "Adult-oriented content": 1,
   "Item pending processing": 1,
-  "Unable to show image": 1,
-  "Image not processed": 1
+  "Image too small": 1
  },
  "ohne_onlineStoreUrl": {},
- "anzeigen_meldungen": 5329,
+ "anzeigen_meldungen": 5141,
  "handles": {
   "Promotional overlay on image": [
    "wiederaufladbare-led-gesichtsmaske-309696",
@@ -39,48 +37,35 @@
    "herzring-mit-moissanit-und-zirkonia-621500",
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "schmaler-damengurt-aus-echthaut-mit-herz-glitz-611000",
-   "schwarzes-lederarmband-mit-wolf-design-602800",
    "gummischlauch-mit-zink-alloy-duse-362e71",
    "outdoor-mountaineering-rucksack-50l-fur-manner-f6915f",
    "canvas-rucksack-retro-trend-college-style-273280",
    "kurze-kapuzenjacke-mit-fellkragen-626300",
    "gefutterte-jacke-mit-farbblocken-639300"
   ],
-  "Restricted adult content": [
-   "bauch-und-busen-shaper-294336",
-   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
-   "massageol-fur-intimpflege-44-6-g-865216"
-  ],
-  "Adult-oriented content": [
-   "porenreiniger-mit-vakuum-saugfunktion-5236f9"
-  ],
   "Item pending processing": [
    "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
   ],
-  "Unable to show image": [
-   "ps4-pro-aufkleber-fur-die-konsole-331520"
-  ],
   "Image not processed": [
-   "armband-mit-kristall-und-perle-925760"
+   "quarzuhr-mit-zeigern-unisex-538240",
+   "shopper-mit-print-und-reissverschlussfach-609500",
+   "strandkleid-mit-taillenzug-one-size-724864"
+  ],
+  "Image too small": [
+   "langes-schwarzes-freizeitkleid-f08b63"
   ]
  },
- "andere_apps": {
-  "[Shop] Dieses Produkt ist in Shop nicht auffindbar. Prüfe den Angebotsstatus im Shop-Kanal": 2
- },
+ "andere_apps": {},
  "nur_ausland": {
-  "Missing shipping info in some countries [LI]": 739,
+  "Missing shipping info in some countries [LI]": 719,
   "Alcoholic beverages [LI]": 4
  },
  "nur_personalisiert": {
-  "Personalized advertising: personal hardships": 76,
-  "Personalized advertising: legal restrictions": 16,
-  "Personalized advertising: Sexual interests": 3,
+  "Personalized advertising: personal hardships": 75,
+  "Personalized advertising: legal restrictions": 17,
   "Personalized advertising: Identity and belief": 3
  },
- "ziel_leer": {
-  "Restricted adult content": 3,
-  "Adult-oriented content": 1
- },
+ "ziel_leer": {},
  "lieferlaender": [
   "CH",
   "LI"
@@ -160,7 +145,6 @@
    "u-form-mutze-fur-schwangere-70x130-cm-353728",
    "schwangerschaftskissen-in-schmetterlingsform-b89a59",
    "u-formiges-schwangerschaftskissen-taillenstutz-204416",
-   "massageol-fur-intimpflege-44-6-g-865216",
    "elektrisches-microneedling-gerat-fur-die-hautp-649536",
    "seitliches-schwangerschaftskissen-mit-blattmus-135232"
   ],
@@ -169,7 +153,6 @@
    "lederjacke-im-korean-style-fur-herren-636600",
    "kuhlrucksack-fur-wein-und-bier-16l-175104",
    "leinenhemd-fur-herren-im-chinesischen-stil-624000",
-   "ultraleichter-wasserdichter-faltrucksack-0ae55d",
    "hopfenfilter-aus-edelstahl-9f9627",
    "alkoholmeter-set-fur-selbstgebranntes-002496",
    "kaffeemuhlen-reinigungsburste-aus-aluminiumleg-634500",
@@ -178,14 +161,11 @@
    "elastisches-seidenhemd-fur-herren-langarmlig-619500",
    "lassige-shirtjacke-mit-blau-weissem-karomuster-607300",
    "kosmetiktasche-mit-verstellbaren-fachern-744512",
-   "paillettenabendkleid-lang-fur-damen-455232",
-   "champagner-color-abendkleid-794624",
-   "handkurbel-kaffeemuhle-fur-zuhause-672700"
-  ],
-  "Personalized advertising: Sexual interests": [
-   "bauch-und-busen-shaper-294336",
-   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
-   "massageol-fur-intimpflege-44-6-g-865216"
+   "handkurbel-kaffeemuhle-fur-zuhause-672700",
+   "wabi-sabi-style-carbonisierte-distressed-fruch-609700",
+   "spitzenkleid-mit-blumenmuster-e4dbb8",
+   "herbstliches-hemdblusenkleid-mit-reverskragen-623800",
+   "damenkleid-fur-ramadan-und-festliche-anlasse-979520"
   ],
   "Personalized advertising: Identity and belief": [
    "sakyamuni-buddha-statue-dekoration-b981c3",
@@ -194,8 +174,8 @@
   ]
  },
  "wartet": {
-  "Image under review": 30,
-  "Title under review": 2
+  "Image under review": 28,
+  "Title under review": 3
  },
  "handles_wartet": {
   "Image under review": [
@@ -226,17 +206,16 @@
    "induktionsnachtlicht-led-plexiglas-druckknopf-edbd08",
    "retro-led-lampe-mit-usb-ladefunktion-004416",
    "armbanduhr-480bb6",
-   "kleid-mit-perlenbesatz-und-chiffon-cape-armeln-629900",
-   "grosse-leder-handtasche-mit-rfid-schutz-416960",
-   "messengerbag-im-ethno-stil-canvas-f384ef"
+   "atmungsaktives-gestreiftes-kurzarm-poloshirt-628600"
   ],
   "Title under review": [
    "sketch-marker-set-mit-80-farben-feine-pinselsp-109568",
-   "ultraschall-beauty-instrument-silberweiss-pink-d7abfd"
+   "ultraschall-beauty-instrument-silberweiss-pink-d7abfd",
+   "winterwarme-pullover-fur-hund-katze-552000"
   ]
  },
  "nur_demand_gen": {
-  "Inappropriate image": 302
+  "Inappropriate image": 292
  },
  "handles_demand_gen": {
   "Inappropriate image": [
@@ -303,7 +282,6 @@
    "leder-taille-bag-601700",
    "ultrasonische-portabler-zahnersatzreiniger-624400",
    "camping-rucksack-camouflage-639200",
-   "camo-overalls-fur-herren-618700",
    "diamantuhren-610700",
    "hund-katze-langsam-futter-silikon-mat-629600",
    "kratzfester-katzen-turm-627300",
@@ -322,24 +300,20 @@
    "pluschtier-hute-fur-haustiere-634600",
    "kerzenhalter-aus-schmiedeeisen-im-retro-stil-603400",
    "kuscheldecke-mit-halloween-print-611200",
-   "handlicher-gasbrenner-fur-kuche-und-grill-618700",
    "wasserfarben-set-601600",
    "mahjong-spielset-aus-acryl-611400",
    "kuscheldecke-rot-schwarz-kariert-613800",
-   "drahtlose-spielgun-638000",
    "wiederaufladbarer-smart-simulator-633400",
    "automatischer-lade-separator-615600",
    "kabellose-hochdruckreiniger-pistole-633600",
    "hochdruckreiniger-spruhpistole-2200psi-573504",
    "reptilien-heizmatte-mit-thermostat-280064",
-   "bauch-und-busen-shaper-294336",
    "franzosisches-nachthemd-aus-baumwolle-mit-spit-635100",
    "tragbarer-all-in-one-kassettenkocher-635700",
    "uv-reinigungsgerat-fur-zahnspangen-prothesen-608200",
    "taktischer-outdoor-rucksack-607300",
    "ladestation-mit-3-in-1-anschluss-und-wireless-746267",
    "rc-panzer-gelandefahrzeug-mit-schussfunktion-808e43",
-   "velohelm-mit-kuhlung-und-komfort-b71cef",
    "elegantes-mesh-maxikleid-in-grossen-grossen-637100",
    "60-l-tarn-rucksack-fur-reisen-und-camping-557952",
    "leuchtender-spielball-fur-katzen-624300",
@@ -369,7 +343,6 @@
    "4d-netz-badewannenkissen-mit-7-saugnapfen-804352",
    "leichtes-jagd-stuhl-630400",
    "goldener-rundbugel-633000",
-   "3p-outdoor-sport-rucksack-358208",
    "camping-kochset-fur-1-2-personen-138752",
    "grosser-wasserdichter-wanderrucksack-116864",
    "3-in-1-wireless-charger-fur-handy-kopfhorer-uh-462592",
@@ -424,6 +397,7 @@
    "edelstahl-eis-sieb-fur-cocktails-630600",
    "automatische-teleskop-hundeleine-3m-eafb13",
    "ac-dc-digital-stromzange-e2b7da",
+   "photonen-hautverjungungsgerat-mit-mikrostrom-604400",
    "flammen-aroma-diffusor-mit-stimmungslicht-572480",
    "solar-led-outdoor-kerze-109312",
    "lange-press-on-nagel-in-nude-047936",
@@ -462,7 +436,6 @@
    "vibrations-trimmer-fur-bauchmuskeln-478208",
    "camouflage-jackett-82c515",
    "kissenbezug-in-weiss-fur-das-schlafzimmer-609800",
-   "weihnachts-und-halloween-glasbecher-621600",
    "schwarze-ski-board-tasche-mit-doppelschulter-629400",
    "dreiteiliges-kurven-template-set-fur-architekt-702720",
    "glas-kleber-mit-360-mm-gesamtlange-014144",
@@ -534,27 +507,23 @@
    "rotierendes-wasserwellen-projektionsnachtlicht-413440",
    "vertikale-pen-maus-4-tasten-1600-dpi-2-4-ghz-36b3fc",
    "aufladbarer-vibrierender-gesichts-massage-boar-1a5b4e",
-   "kinder-thermounterwasche-set-mit-kapuze-armell-750336",
-   "hundewinterpullover-warm-dick-331648",
-   "ps4-pro-aufkleber-fur-die-konsole-331520",
-   "3d-aufkleber-fur-heckscheibe-horror-perspektiv-6a5049",
-   "auto-sticker-mit-30-japanischen-motiven-cf48d9",
-   "herren-cordhemd-mit-fleece-futter-621000",
-   "massageol-fur-intimpflege-44-6-g-865216",
-   "bedrucktes-freizeithemd-locker-geschnitten-626100"
+   "faltbarer-camping-holzofen-aus-edelstahl-27840b",
+   "weihnachtselfen-kleid-fur-damen-629300",
+   "bodycon-partykleid-mit-ruckenteil-spaghettitra-186240",
+   "licht-und-bluetooth-speaker-weihnachtsbaum-gla-610700"
   ]
  },
  "rueckmeldung": {
-  "gescannt": 58935,
-  "leer": 52798,
-  "leer_prozent": 89.6,
-  "frisch_24h": 724,
-  "frisch_72h": 1217,
-  "juengste": "2026-12-07T13:47:19Z"
+  "gescannt": 59413,
+  "leer": 53487,
+  "leer_prozent": 90.0,
+  "frisch_24h": 432,
+  "frisch_72h": 815,
+  "juengste": "2026-12-08T09:59:19Z"
  },
- "dauer_s": 291,
- "wartet_summe": 32,
+ "dauer_s": 574,
+ "wartet_summe": 31,
  "wartet_ueber_tage": 14,
- "wartet_ueber": 0,
+ "wartet_ueber": 3,
  "wartet_aeltestes": "2026-11-23"
 }
