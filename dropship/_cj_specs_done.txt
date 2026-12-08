@@ -6417,3 +6417,5 @@ smart-sportuhr-mit-multifunktionsanzeige-2a8f0e	gesetzt-7
 s16-smart-armband-26b9b0	gesetzt-4
 sportuhr-mit-wetterprognose-timer-154432	gesetzt-3
 armband-aus-weichem-silikon-489920	gesetzt-2
+smart-watch-sport-armband-mit-herzfrequenz-609800	gesetzt-2
+magnetisches-silikon-armband-fur-smartwatches-604700	gesetzt-2
