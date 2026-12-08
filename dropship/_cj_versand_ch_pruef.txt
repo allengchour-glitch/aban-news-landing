@@ -18866,3 +18866,5 @@ smartwatch-mit-amoled-display-nfc-622300	2502270802401622600	6	8.46	ok	landeseit
 freizeit-sneaker-fur-herren-mit-plateau-615500	2607120510281616800	16	13.43	ok	landeseite
 smartwatch-gold-edition-mit-herzfrequenzmessun-620600	2502270241321620800	7	8.46	ok	landeseite
 outdoor-derby-halbschuhe-im-chinesischen-stil-626800	2607120321421627500	16	23.93	ok	landeseite
+smartwatch-mit-bluetooth-anruf-gesundheits-tra-601300	2502250309331601500	6	6.55	ok	landeseite
+retro-sneaker-mit-dicker-sohle-611300	2607120315411611900	16	22.88	ok	landeseite
