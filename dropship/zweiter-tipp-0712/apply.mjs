@@ -2,7 +2,8 @@
 // (Betreiber «entscheide alles selber», Karte «Kaufleiste am Handy: zweiter Tipp direkt in den Warenkorb?», Standard JA «mit der Ausführung im Knopftext»).
 // BEFUND (GEMESSEN 08.12. im Echtbrowser, Handy 390×844, Touch; messung_vorher.json): auf Produktseiten mit Auswahl zeigt die Leiste «Auswählen»; ein Tipp springt zur Auswahl (LED-Leuchte: Auswahl 704 von 720 px im Bild),
 //   der nächste Tipp springt wieder (Warenkorb bleibt 0 → 0, Knopf bleibt «Auswählen»), solange die Besucherin nicht selbst etwas anderes wählt — wer mit der vorgewählten Ausführung zufrieden ist, kommt über die Leiste nie zum Einlegen.
-// ÄNDERUNG (eine Datei: assets/sticky-add-to-cart.js, Live-Theme MAIN; alles in diesem Skript, die Optik wird von der Datei selbst als <style id="lx-kaufleiste-zweiter-tipp-0712"> angelegt):
+// ÄNDERUNG (eine Datei: assets/sticky-add-to-cart.js, Live-Theme MAIN; alles in diesem Skript, vier Stellen; die Optik legt die Datei selbst als <style id="lx-kaufleiste-zweiter-tipp-0712"> an, ERST beim ersten Erreichen von «bereit» —
+//   Normalseiten ohne Tipp, die Gewinnerseite und die Editor-Produkte bekommen weder Stil-Block noch neue Attribute):
 //   Tipp 1 (unverändert) springt zur Auswahl und merkt sich das (#lxBereit); die Leiste zeigt dann «In den Warenkorb» + die angezeigte Ausführung im Knopf (data-lx-bereit, CSS-Variable --lx-sorte, aria-label);
 //   Tipp 2 legt genau diese Ausführung ein (der bisherige Weg über den Hauptknopf des Formulars). Wählt die Besucherin selbst, gilt wie seit 03.12. das normale Warenkorb-Symbol.
 //   Nur Seiten mit data-lx-leiste='an': die Rizinus-Seite (Gewinnerseite, 'aus'), Selbstgestalten-Seiten (haben diese Leiste gar nicht) und Desktop bleiben unverändert.
@@ -29,7 +30,7 @@ const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const md5 = (s) => crypto.createHash('md5').update(s).digest('hex');
 const zaehle = (text, teil) => text.split(teil).length - 1;
 
-// ───────────── die fünf Änderungen: je (alt → neu), alt muss GENAU EINMAL im Live-Stand stehen ─────────────
+// ───────────── die vier Änderungen: je (alt → neu), alt muss GENAU EINMAL im Live-Stand stehen ─────────────
 const SEL = "sticky-add-to-cart[data-lx-leiste='an'][data-variant-available='true'][data-lx-bereit='true']";
 export const CSS = [
   `/* ${MARKE} (08.12.2026): Zustand «bereit» = der erste Tipp ist erfolgt, der naechste legt die angezeigte Ausfuehrung ein. Nur Handy, nur data-lx-leiste='an'. Rueckweg: ZURUECK=1 LIVE=1 node dropship/zweiter-tipp-0712/apply.mjs */`,
@@ -54,16 +55,7 @@ const NEU1 = ALT1 + `  /* ${MARKE}: der erste Tipp (Sprung zur Auswahl) ist erfo
   #lxBereit = false;
   #lxBereitSeit = 0;
 `;
-const ALT2 = `    super.connectedCallback();
-
-    this.#setupIntersectionObserver();
-`;
-const NEU2 = `    super.connectedCallback();
-    this.#lxStil(); /* ${MARKE} */
-
-    this.#setupIntersectionObserver();
-`;
-const ALT3 = `    if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt) {
+const ALT3 =`    if (this.#earlyMobile && this.#hatAuswahl() && !this.#lxGewaehlt) {
       this.#lxZurAuswahl();
       return;
     }
@@ -106,13 +98,16 @@ const NEU5 = `  /**
    * @param {boolean} an
    */
   #lxBereitZeigen(an) {
-    this.dataset.lxBereit = an ? 'true' : 'false';
     const knopf = this.refs.addToCartButton;
     if (!an) {
+      /* nichts anlegen, solange der Zustand nie erreicht wurde: Normalseiten, Gewinnerseite und Editor-Produkte behalten ihr DOM unveraendert */
+      if (this.hasAttribute('data-lx-bereit')) this.removeAttribute('data-lx-bereit');
       this.style.removeProperty('--lx-sorte');
       if (knopf && knopf.hasAttribute('data-lx-aria')) { knopf.removeAttribute('aria-label'); knopf.removeAttribute('data-lx-aria'); }
       return;
     }
+    this.#lxStil();
+    this.dataset.lxBereit = 'true';
     const sorte = (this.querySelector('.sticky-add-to-cart__variant')?.textContent || '').replace(/\\s+/g, ' ').trim();
     this.style.setProperty('--lx-sorte', '"' + sorte.replace(/["\\\\]/g, ' ') + '"');
     if (knopf) {
@@ -136,7 +131,7 @@ const NEU5 = `  /**
 ` + ANKER5;
 
 export const AENDERUNGEN = [
-  ['Feld #lxBereit', ALT1, NEU1], ['Stil beim Start', ALT2, NEU2], ['Tipp-Logik', ALT3, NEU3], ['Knopf-Beschriftung', ALT4, NEU4], ['Methoden', ANKER5, NEU5],
+  ['Feld #lxBereit', ALT1, NEU1], ['Tipp-Logik', ALT3, NEU3], ['Knopf-Beschriftung', ALT4, NEU4], ['Methoden', ANKER5, NEU5],
 ];
 
 /** alt → neu. Idempotent: steht die Marke schon in der erwarteten Fassung da, kommt alt unverändert zurück. */
@@ -199,7 +194,7 @@ function selbsttest() {
   pruefe('Doppeltipp-Sperre 700 ms steht hinter Tipp 1 und vor dem Einlegen', neu.includes('this.#lxBereitSeit = Date.now();') && neu.includes('< 700) return;'));
   pruefe('CSS steht als ein JSON-Literal im Soll (keine Zeilenumbrüche im String), nur Handy-Abfrage', neu.includes('stil.textContent = ' + JSON.stringify(CSS) + ';') && CSS.includes('@media screen and (max-width: 749px)') && !CSS.includes('@media screen and (min-width'));
   pruefe('Alle CSS-Regeln tragen den Selektor von «bereit» (kein Durchschlagen auf andere Zustände)', CSS.split('\n').filter((l) => /^\s{2}.*\{/.test(l) && !/^\s{2}:lang/.test(l)).every((l) => l.includes("[data-lx-bereit='true']")) && CSS.includes(":lang(fr) " + SEL));
-  pruefe('Ausser den fünf Änderungen ist nichts verändert', AENDERUNGEN.reduce((t, [, von, n]) => t.replace(n, () => von), neu) === basis);
+  pruefe('Ausser den vier Änderungen ist nichts verändert', AENDERUNGEN.reduce((t, [, von, n]) => t.replace(n, () => von), neu) === basis);
   wirft('GEGENPROBE Anker fehlt → Fehler', () => einfuegen(basis.replace(ALT3, 'x')));
   wirft('GEGENPROBE Anker doppelt → Fehler', () => einfuegen(basis + ALT1));
   wirft('GEGENPROBE Marke da, eine Änderung fehlt → Fehler', () => einfuegen(neu.replace(NEU4, ALT4)));
@@ -266,9 +261,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(diffAnzeige(alt, soll, rueck));
   const syn = syntaxFehler(soll);
   const aussen = rueck ? 'n/a' : (AENDERUNGEN.reduce((t, [, von, n]) => t.replace(n, () => von), soll) === alt ? 'ja' : 'NEIN');
-  console.log(`PRÜFUNGEN: Syntax ${syn === null ? 'ok' : 'FEHLER ' + syn} · ausserhalb der fünf Änderungen unverändert ${aussen} · Marken LX-KAUFLEISTE-0312 / lxZurAuswahl im Soll ${soll.includes('LX-KAUFLEISTE-0312') && soll.includes('lxZurAuswahl') ? 'vorhanden' : 'FEHLEN'}`);
+  console.log(`PRÜFUNGEN: Syntax ${syn === null ? 'ok' : 'FEHLER ' + syn} · ausserhalb der vier Änderungen unverändert ${aussen} · Marken LX-KAUFLEISTE-0312 / lxZurAuswahl im Soll ${soll.includes('LX-KAUFLEISTE-0312') && soll.includes('lxZurAuswahl') ? 'vorhanden' : 'FEHLEN'}`);
   if (syn !== null) { console.error('Das Soll ist kein gültiges JavaScript — nichts geschrieben'); fertig(5, { fehler: 'Syntaxfehler im Soll' }); }
-  if (!rueck && aussen !== 'ja') { console.error('Das Soll verändert etwas ausserhalb der fünf Änderungen — nichts geschrieben'); fertig(5, { fehler: 'Soll verändert mehr' }); }
+  if (!rueck && aussen !== 'ja') { console.error('Das Soll verändert etwas ausserhalb der vier Änderungen — nichts geschrieben'); fertig(5, { fehler: 'Soll verändert mehr' }); }
   if (alt.includes('LX-KAUFLEISTE-0312') && !soll.includes('LX-KAUFLEISTE-0312')) { console.error('Das Soll würde die Kaufleiste vom 03.12. entfernen — nichts geschrieben'); fertig(5, { fehler: 'LX-KAUFLEISTE-0312 ginge verloren' }); }
   if (!live) { console.log('TROCKENLAUF: nichts geschrieben (LIVE=1 schreibt).'); fertig(0, { ok: true, live: false, aktion: (rueck ? 'zurueck' : 'einbauen') + ' (Trockenlauf)', hinweis }); }
 

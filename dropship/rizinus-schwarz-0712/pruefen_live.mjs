@@ -2,6 +2,8 @@
 //   LABEL=vorher node dropship/rizinus-schwarz-0712/pruefen_live.mjs      schreibt dropship/rizinus-schwarz-0712/messung_vorher.json
 //   LABEL=nachher node dropship/rizinus-schwarz-0712/pruefen_live.mjs     schreibt …/messung_nachher.json (legt in Szenario K einen Test-Warenkorb an und leert ihn wieder)
 //   EINSPIELEN=1 LABEL=probe OUT_DIR=<ordner> node …                      spielt das Skript aus block.liquid NUR in die geladene Seite (kein Schreiben im Shop) = Vorabtest
+//   OHNE_BLOCK=1 LABEL=vorher_neu node …                                   A/B am LIVE-Shop: legt das Skript des Blocks per Init-Skript still (window.lxRz0712 steht vor dem Skript schon auf true,
+//                                                                           sein erster Satz «if (window.lxRz0712) return;» beendet es) → die Seite verhält sich wie vor dem Einbau (08.12. 02:3x, zweite Reproduktion des Fehlers)
 //   BILD_DIR=<ordner>                                                      speichert je Szenario ein Bildschirmfoto der Auswahl (Vorgabe: keins) · NUR=A,C  nur diese Szenarien
 // Szenarien (jeweils frische Seite, ≥ 10 s Abstand wegen Bot-Schutz; bei 429/403 100 s Pause):
 //   A  Start → Tipp auf «Schwarz» (Bild-Knopf der Farbwahl)              [der gemeldete Fehler]
@@ -16,9 +18,13 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 
 const hier = path.dirname(fileURLToPath(import.meta.url));
 const LABEL = process.env.LABEL || 'probe';
-const PFAD = '/products/rizinusol-wickel-wiederverwendbar-bauch-nacken';
+const FR = process.env.SPRACHE === 'fr';   // SPRACHE=fr: dieselben Szenarien auf /fr/ (Optionswerte dort französisch übersetzt, Übersetzungen per Admin-API gelesen 08.12.)
+const PFAD = (FR ? '/fr' : '') + '/products/rizinusol-wickel-wiederverwendbar-bauch-nacken';
+const UEBERSETZT = { 'Schwarz': 'Noir', 'Bauchwickel · Knöpfe': 'Enveloppement abdominal · Boutons', 'Bauchwickel · Klett': 'Enveloppement abdominal · Velcros', 'Bauchwickel · Gummiband': 'Enveloppement abdominal · Élastique', 'Set Bauch + Nacken · Knöpfe': 'Set ventre + cou · Boutons' };
+const wort = (w) => (FR && UEBERSETZT[w]) || w;
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const EINSPIELEN = process.env.EINSPIELEN === '1';
+const OHNE_BLOCK = process.env.OHNE_BLOCK === '1';
 const OUT = process.env.OUT_DIR || hier;
 
 // Skript des Blocks (nur die Zeichen zwischen <script data-lx-rz-skript> … </script>) + Daten aus der Storefront-JSON, wie Liquid sie liefern würde
@@ -62,9 +68,9 @@ const fehlerbild = (z) => {
   return g;
 };
 
-const tippFarbe = async (p, wert) => { await p.locator(`.lx-bildwahl__knopf[data-wert="${wert}"]`).tap({ timeout: 10000 }); };
+const tippFarbe = async (p, wert) => { await p.locator(`.lx-bildwahl__knopf[data-wert="${wort(wert)}"]`).tap({ timeout: 10000 }); };
 // force: durchgestrichene (aria-disabled) Auswahlwerte kann die Kundin trotzdem antippen; Playwright würde sie sonst als «nicht aktiv» verweigern
-const tippAusf = async (p, wert) => { await p.locator(`variant-picker label:has(input[value="${wert}"])`).tap({ timeout: 10000, force: true }); };
+const tippAusf = async (p, wert) => { await p.locator(`variant-picker label:has(input[value="${wort(wert)}"])`).tap({ timeout: 10000, force: true }); };
 // nach einem Tipp warten, bis die Abschnitts-Antwort (option_values) da war und der Wähler neu gezeichnet ist
 async function nachTipp(p, tipp) {
   const antwort = p.waitForResponse((r) => /option_values/.test(r.url()), { timeout: 9000 }).catch(() => null);
@@ -74,6 +80,7 @@ async function nachTipp(p, tipp) {
 
 async function szenario(browser, name, schritte, extra) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  if (OHNE_BLOCK) await ctx.addInitScript(() => { window.lxRz0712 = true; });   // Block-Skript beendet sich sofort (erste Zeile: if (window.lxRz0712) return;)
   const p = await ctx.newPage(); const jsFehler = []; p.on('pageerror', (e) => jsFehler.push(String(e).slice(0, 160)));
   let status = null;
   for (let versuch = 1; versuch <= 2; versuch++) {
@@ -99,7 +106,7 @@ async function szenario(browser, name, schritte, extra) {
 }
 
 const browser = await starte();
-const ergebnis = { label: LABEL, zeit: new Date().toISOString(), einspielen: EINSPIELEN, seite: PFAD, szenarien: [] };
+const ergebnis = { label: LABEL, zeit: new Date().toISOString(), einspielen: EINSPIELEN, ohneBlock: OHNE_BLOCK, seite: PFAD, szenarien: [] };
 try {
   const plan = [
     ['A', [['Tipp Schwarz', (p) => tippFarbe(p, 'Schwarz')]]],
@@ -114,7 +121,7 @@ try {
     if (!erste) await warte(10000); erste = false;
     ergebnis.szenarien.push(await szenario(browser, name, schritte));
   }
-  if (LABEL === 'nachher') {   // K: Warenkorb mit der umgeleiteten Ausführung
+  if (LABEL.startsWith('nachher')) {   // K: Warenkorb mit der umgeleiteten Ausführung
     await warte(10000);
     ergebnis.szenarien.push(await szenario(browser, 'K', [['Tipp Schwarz', (p) => tippFarbe(p, 'Schwarz')]], async (p) => {
       const vor = await p.evaluate(() => fetch('/cart.js').then((r) => r.json()).then((c) => c.item_count));

@@ -1,21 +1,21 @@
-# Produktkategorie (Taxonomie) — Stand 2026-12-08T01:51Z
+# Produktkategorie (Taxonomie) — Stand 2026-12-08T02:33Z
 
-Aktive gescannt: 67 · ohne Kategorie: 67 · heute gesetzt: 37 (SCHARF, CAP 1500) · danach offen: 30 · Fehler: 0
+Aktive gescannt: 187 · ohne Kategorie: 187 · heute gesetzt: 156 (SCHARF, CAP 3000) · danach offen: 31 · Fehler: 0
 
 Grund: Der Shop-Kanal (App «Shop») zeigt nur Produkte mit Kategorie — 33'863 «nicht auffindbar» am 23.09. Die Importer setzen
 productType, keine Taxonomie. Regel: productType → Taxonomie-ID (Tabelle im Skript, IDs beim Start verifiziert).
 
 ## Unbekannte Typen (nicht geraten — Tabelle ergänzen)
 
-- Trend-Produkt: 17
+- Trend-Produkt: 18
 - Büro & Home Office: 9
 - Baby & Kinder: 4
 
 ## Beispiele (heute gesetzt)
 
-- holz-schneidebrett-mit-einhand-stabilisator-667200 · Küche & Bar → Home & Garden > Kitchen & Dining
-- elektrischer-eierkocher-mit-abschaltautomatik-637800 · Auto-Zubehör → Vehicles & Parts > Vehicle Parts & Accessories
-- gemuseschneider-mit-wechselklingen-624000 · Trend-Produkt → Home & Garden > Kitchen & Dining
-- autowindschutzscheiben-enteiserspray-100-ml-605600 · Auto-Zubehör → Vehicles & Parts > Vehicle Parts & Accessories
-- magnetische-handyhalterung-furs-auto-klappbar-649300 · Auto-Zubehör → Vehicles & Parts > Vehicle Parts & Accessories
+- badematte-mit-surfbrett-motiv-45-x-125-cm-608400 · Haushalt & Wohnen → Home & Garden > Bathroom Accessories > Bath Mats & Rugs
+- kindersocken-grau-rot-schwarz-21-30-yards-d641a9 · Kinderschuhe → Apparel & Accessories > Shoes
+- keramik-doppelvase-1-set-945600 · Haushalt & Wohnen → Home & Garden > Decor > Vases
+- lauflernschuhe-mit-rutschfester-sohle-006272 · Kinderschuhe → Apparel & Accessories > Shoes
+- kuchenregal-ausziehbar-1-stockig-678400 · Küche & Bar → Home & Garden > Kitchen & Dining
 

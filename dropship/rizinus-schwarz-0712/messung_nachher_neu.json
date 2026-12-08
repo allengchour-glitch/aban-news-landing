@@ -1,0 +1,411 @@
+{
+ "label": "nachher_neu",
+ "zeit": "2026-12-08T02:24:35.084Z",
+ "einspielen": false,
+ "ohneBlock": false,
+ "seite": "/products/rizinusol-wickel-wiederverwendbar-bauch-nacken",
+ "szenarien": [
+  {
+   "name": "A",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Schwarz",
+      "Bauchwickel · Klett"
+     ],
+     "variantParam": "66048961905031",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Schwarz / Bauchwickel · Klett CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961905031",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": "«Schwarz» gibt es nicht mit «Bauchwickel · Knöpfe». Wir haben «Bauchwickel · Klett» für dich gewählt.",
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Bauchwickel · Knöpfe",
+      "Bauchwickel · Gummiband"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "In den Warenkorb legen",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+    "formId": "66048961347975",
+    "gruenZeile": "Verfügbar · Direktversand aus Asien",
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Schwarz"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "jsFehler": []
+  },
+  {
+   "name": "B",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Gummiband",
+     "gewaehlt": [
+      "Khaki",
+      "Bauchwickel · Gummiband"
+     ],
+     "variantParam": "66048961511815",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Gummiband CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961511815",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": null,
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Schwarz"
+     ],
+     "selectedOptionIds": [
+      "58289509663111",
+      "58289509859719"
+     ],
+     "fehlerbild": []
+    },
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Schwarz",
+      "Bauchwickel · Klett"
+     ],
+     "variantParam": "66048961905031",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Schwarz / Bauchwickel · Klett CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961905031",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": "«Schwarz» gibt es nicht mit «Bauchwickel · Gummiband». Wir haben «Bauchwickel · Klett» für dich gewählt.",
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Bauchwickel · Knöpfe",
+      "Bauchwickel · Gummiband"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "In den Warenkorb legen",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+    "formId": "66048961347975",
+    "gruenZeile": "Verfügbar · Direktversand aus Asien",
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Schwarz"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "jsFehler": []
+  },
+  {
+   "name": "C",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Klett",
+     "gewaehlt": [
+      "Khaki",
+      "Bauchwickel · Klett"
+     ],
+     "variantParam": "66048961413511",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Klett CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961413511",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": null,
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [],
+     "selectedOptionIds": [
+      "58289509663111",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    },
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Schwarz",
+      "Bauchwickel · Klett"
+     ],
+     "variantParam": "66048961905031",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Schwarz / Bauchwickel · Klett CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961905031",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": null,
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Bauchwickel · Knöpfe",
+      "Bauchwickel · Gummiband"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    },
+    {
+     "schritt": "Tipp Knöpfe",
+     "gewaehlt": [
+      "Weiss",
+      "Bauchwickel · Knöpfe"
+     ],
+     "variantParam": "66048961380743",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 17.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Weiss / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+     "formId": "66048961380743",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": "«Bauchwickel · Knöpfe» gibt es nicht mit «Schwarz». Wir haben «Weiss» für dich gewählt.",
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Schwarz"
+     ],
+     "selectedOptionIds": [
+      "58289509695879",
+      "58289509794183"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "In den Warenkorb legen",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+    "formId": "66048961347975",
+    "gruenZeile": "Verfügbar · Direktversand aus Asien",
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Schwarz"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "jsFehler": []
+  },
+  {
+   "name": "D",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Set Knöpfe",
+     "gewaehlt": [
+      "Khaki",
+      "Set Bauch + Nacken · Knöpfe"
+     ],
+     "variantParam": "66048961446279",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 22.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Set Bauch + Nacken · Knöpfe CHF 22.90 In den Warenkorb legen",
+     "formId": "66048961446279",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": null,
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [],
+     "selectedOptionIds": [
+      "58289509663111",
+      "58289509892487"
+     ],
+     "fehlerbild": []
+    },
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Schwarz",
+      "Set Bauch + Nacken · Knöpfe"
+     ],
+     "variantParam": "66048961937799",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 22.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Schwarz / Set Bauch + Nacken · Knöpfe CHF 22.90 In den Warenkorb legen",
+     "formId": "66048961937799",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": null,
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Bauchwickel · Knöpfe",
+      "Bauchwickel · Gummiband"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509892487"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "In den Warenkorb legen",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+    "formId": "66048961347975",
+    "gruenZeile": "Verfügbar · Direktversand aus Asien",
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Schwarz"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "jsFehler": []
+  },
+  {
+   "name": "K",
+   "status": 200,
+   "schritte": [
+    {
+     "schritt": "Tipp Schwarz",
+     "gewaehlt": [
+      "Schwarz",
+      "Bauchwickel · Klett"
+     ],
+     "variantParam": "66048961905031",
+     "hauptKnopf": {
+      "text": "In den Warenkorb legen",
+      "gesperrt": false
+     },
+     "preis": "CHF 16.90",
+     "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Schwarz / Bauchwickel · Klett CHF 16.90 In den Warenkorb legen",
+     "formId": "66048961905031",
+     "gruenZeile": "Verfügbar · Direktversand aus Asien",
+     "hinweis": "«Schwarz» gibt es nicht mit «Bauchwickel · Knöpfe». Wir haben «Bauchwickel · Klett» für dich gewählt.",
+     "nichtVerfuegbarIrgendwo": false,
+     "deadEndRadios": [
+      "Bauchwickel · Knöpfe",
+      "Bauchwickel · Gummiband"
+     ],
+     "selectedOptionIds": [
+      "58289509761415",
+      "58289509826951"
+     ],
+     "fehlerbild": []
+    }
+   ],
+   "start": {
+    "gewaehlt": [
+     "Khaki",
+     "Bauchwickel · Knöpfe"
+    ],
+    "variantParam": null,
+    "hauptKnopf": {
+     "text": "In den Warenkorb legen",
+     "gesperrt": false
+    },
+    "preis": "CHF 17.90",
+    "kaufleiste": "Rizinusöl-Wickel wiederverwendbar · Bauch & Nacken Khaki / Bauchwickel · Knöpfe CHF 17.90 In den Warenkorb legen",
+    "formId": "66048961347975",
+    "gruenZeile": "Verfügbar · Direktversand aus Asien",
+    "hinweis": null,
+    "nichtVerfuegbarIrgendwo": false,
+    "deadEndRadios": [
+     "Schwarz"
+    ],
+    "selectedOptionIds": [
+     "58289509663111",
+     "58289509794183"
+    ]
+   },
+   "extra": {
+    "warenkorbVor": 0,
+    "warenkorbNach": 1,
+    "zeilen": [
+     {
+      "titel": "Schwarz / Bauchwickel · Klett",
+      "id": 66048961905031,
+      "preis": 16.9
+     }
+    ],
+    "nachLeeren": 0
+   },
+   "jsFehler": []
+  }
+ ]
+}
