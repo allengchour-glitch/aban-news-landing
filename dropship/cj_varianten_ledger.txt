@@ -68831,3 +68831,62 @@ bizeps-trainingsboard-675072 · 2026-12-07T05:30:21.692Z · UEBERSPRUNGEN · zur
 herrenuhr-mit-englischem-kalender-und-leuchtze-604800 · 2026-12-07T05:30:35.117Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"B894 Blue Surface Gold"},{"option":"Fa
 armdrehkraftgerat-mit-einstellbarer-last-052480 · 2026-12-07T06:31:05.541Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Modell","wert":"30 60KG"},{"option":"Modell","wert":"
 leichter-trainingsmatte-619900 · 2026-12-07T07:01:44.620Z · UEBERSPRUNGEN · zurückgestellt: unsicher übersetzt [{"option":"Farbe","wert":"LT2311 Military Green"},{"option":"Far
+schrank-organizer-mit-schubladen-620900 · 2026-12-08T07:20:19.514Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+99-farben-lidschatten-palette-218304 · 2026-12-08T07:20:19.542Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+nachtsicht-turkamera-626700 · 2026-12-08T07:20:19.555Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wasserdichtes-smart-armband-a7e068 · 2026-12-08T07:20:19.562Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+x99-computer-motherboard-ddr4-server-547584 · 2026-12-08T07:20:21.086Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+universal-ir-fernbedienung-mit-sprachsteuerung-98c975 · 2026-12-08T07:20:21.122Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+tanzmatte-fur-pc-mit-usb-anschluss-644f4a · 2026-12-08T07:20:21.147Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kabellose-powerbank-fur-apple-watch-d41211 · 2026-12-08T07:50:23.227Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+usb-3-0-festplattengehause-mit-gittermuster-179648 · 2026-12-08T07:50:24.787Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+katzenspielball-mit-jagduberzug-611200 · 2026-12-08T07:50:24.811Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mikrofon-konverter-fur-kabellose-ubertragung-518464 · 2026-12-08T07:50:24.825Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gaming-mikrofon-mit-rgb-und-dsp-rauschunterdru-218624 · 2026-12-08T07:50:24.829Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+silikonform-kleiner-baum-303265 · 2026-12-08T07:50:26.398Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+schutzhulle-mysterious-egypt-fur-nintendo-swit-48277a · 2026-12-08T07:50:26.429Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gaming-controller-fur-smartphone-ea8500 · 2026-12-08T07:50:26.447Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+reisetasche-aus-rindsleder-mit-krokopragung-630400 · 2026-12-08T08:50:30.799Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+smart-remote-key-card-ef0a62 · 2026-12-08T08:50:32.310Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elastische-stoffhuelle-627900 · 2026-12-08T08:50:32.325Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+make-up-pinsel-set-392c39 · 2026-12-08T08:50:32.335Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+zigbee-bluetooth-gateway-6bee9d · 2026-12-08T08:50:32.357Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+gaming-tastatur-mit-usb-kabel-und-beleuchtung-81961a · 2026-12-08T08:50:33.901Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+wiederbefullbare-kaffeekapsel-fur-dolce-gusto-189312 · 2026-12-08T08:50:33.938Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ultradunner-kartenhalter-mit-erweiterung-624300 · 2026-12-08T09:20:36.090Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+ruckspiegel-fur-sportwagen-242048 · 2026-12-08T09:20:36.200Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+lendenkissen-und-ruckenstutze-828800 · 2026-12-08T09:20:37.673Z · UEBERSPRUNGEN · CJ ohne Daten (code 1602002)
+schutzhulle-fur-nintendo-switch-oled-830976 · 2026-12-08T09:20:37.688Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kondensator-mikrofon-fur-computer-und-mobilger-698560 · 2026-12-08T09:20:37.701Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+flip-wallet-multifunktionaler-kartenhalter-623400 · 2026-12-08T09:20:37.958Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrisches-induktives-schlangen-spielzeug-fu-135872 · 2026-12-08T09:20:38.703Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+a6-pro-bluetooth-in-ear-kopfhorer-mit-gerausch-620300 · 2026-12-08T09:50:41.495Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+drahtloses-dual-ladegerat-fur-ps4-controller-01c660 · 2026-12-08T09:50:41.511Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kabellose-tastatur-fernbedienung-b0680b · 2026-12-08T09:50:42.581Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+aromatherapie-atherische-ole-set-828e89 · 2026-12-08T09:50:42.964Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+brook-wingman-xb-ps3-ps4-controller-adapter-460160 · 2026-12-08T09:50:43.141Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+maifan-stein-omelettpfanne-mit-4-mulden-2ec2e4 · 2026-12-08T09:50:43.454Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+lidschattenpalette-mit-relief-design-4d2e92 · 2026-12-08T09:50:43.595Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mini-powerbank-fur-apple-watch-bb914c · 2026-12-08T10:50:48.596Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+zoreya-10-make-up-pinselset-silver-foxtail-594092 · 2026-12-08T10:50:48.776Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+nackenmassagegerat-mit-warmefunktion-70c23c · 2026-12-08T10:50:49.185Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+fernbedienung-fur-iphone-df3b52 · 2026-12-08T10:50:50.586Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+elektrische-traumlampe-mit-rotation-und-musik-855708 · 2026-12-08T10:50:50.737Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+mini-wireless-keyboard-mit-touchpad-91f82b · 2026-12-08T11:20:53.584Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kabelloses-ladegerat-fur-mobiltelefone-1cddf6 · 2026-12-08T11:20:54.024Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+kabelloses-anti-rutsch-auto-ladegerat-cf7305 · 2026-12-08T11:20:55.157Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+tur-und-fenstersensor-wlan-f4dc6f · 2026-12-08T11:50:57.729Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+dreifarben-uhrenzeiger-set-8a4954 · 2026-12-08T11:50:58.285Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+diamant-messerscharfer-mit-festem-winkel-c8b87b · 2026-12-08T11:50:58.314Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+digitales-usb-mikroskop-mit-hd-auflosung-472192 · 2026-12-08T11:51:10.484Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+armbanduhr-mit-herzfrequenz-und-blutsauerstoff-d2da5c · 2026-12-08T12:21:01.033Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+13-teiliges-make-up-pinselset-grun-0c2b1e · 2026-12-08T12:21:01.418Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+little-grape-make-up-pinsel-df5c37 · 2026-12-08T12:21:02.019Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+usb-kondensator-mikrofon-mit-stativ-058304 · 2026-12-08T12:21:02.604Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+weltraumrakete-bausteine-fur-kinder-621000 · 2026-12-08T12:21:03.029Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+farbige-nageldesign-schablone-aus-metall-0dea5a · 2026-12-08T12:21:03.705Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+handtasche-fur-game-machine-615100 · 2026-12-08T12:21:04.320Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+solar-powerbank-tasche-fur-outdoor-handy-ladun-501504 · 2026-12-08T12:21:04.327Z · UEBERSPRUNGEN · Lieferbarkeit nicht bewiesen ({"420":{"linien":0,"urteil":"nicht_lieferbar"},"430":{"linien":0,"urte
+drehbarer-handgelenk-halter-furs-smartphone-600300 · 2026-12-08T12:21:04.763Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+marmoriertes-silikon-kuchenhelfer-set-2e570a · 2026-12-08T12:21:05.316Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
+12-teiliges-make-up-pinselset-fur-einsteiger-d73cd5 · 2026-12-08T12:21:05.991Z · UEBERSPRUNGEN · CJ führt nur 1 Variante — kein Auswahlproblem
