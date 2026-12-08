@@ -18619,3 +18619,12 @@ herren-flip-flops-sommer-sandalen-619500	2606290702411610200	16	11.92	ok	landese
 magnetisches-m-2-ssd-gehause-mit-10-gbit-s-614800	2505030426241615400	6	7.19	ok	landeseite
 smartwatch-mit-mudigkeits-schlafanalyse-616200	2505290627311616400	7	8.28	ok	landeseite
 nagellack-farbkarte-mit-120-farben-600500	2412150629191600800	16	7.43	ok	landeseite
+herren-premium-badesandalen-mit-dicker-sohle-608300	2606250909521609000	16	13.43	ok	landeseite
+multifunktions-smartwatch-fur-kinder-604700	2505280838081605000	6	10.10	ok	landeseite
+aufklebbare-nagel-mit-muster-629600	2412010133251629800	16	4.71	ok	landeseite
+herren-flip-flops-rutschfest-und-casual-609000	2606250625361609600	16	9.78	ok	landeseite
+smartwatch-mit-hd-display-und-bluetooth-anrufe-628900	2505280120361629100	7	6.46	ok	landeseite
+smaragdgrune-lange-nagel-mit-diamanten-603700	2411290252111604000	0	-	KEINE CH-Option → DRAFT	landeseite
+vielseitige-casual-flip-flops-fur-herren-615700	2606240727071616400	16	11.64	ok	landeseite
+farbige-schmetterlings-olgemalde-nagel-625100	2410180206091625400	0	-	KEINE CH-Option → DRAFT	landeseite
+smartwatch-mit-gesundheits-und-fitnessfunktion-602700	2505220931191602900	7	5.38	ok	landeseite
