@@ -1877,3 +1877,11 @@ gid://shopify/Product/16766364975495	a	toddler
 gid://shopify/Product/16766859411847	a	toddler
 gid://shopify/Product/16766860099975	a	toddler
 gid://shopify/Product/16766862328199	a	toddler
+gid://shopify/Product/16767306695047	a	kids
+gid://shopify/Product/16767382913415	a	toddler
+gid://shopify/Product/16767470010759	a	toddler
+gid://shopify/Product/16767474631047	a	toddler
+gid://shopify/Product/16767476957575	a	kids
+gid://shopify/Product/16767500616071	a	kids
+gid://shopify/Product/16767501009287	a	kids
+gid://shopify/Product/16769293255047	a	toddler
