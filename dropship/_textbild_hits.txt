@@ -20042,3 +20042,9 @@ gid://shopify/Product/16770227700103	12->0	DIY Weihnachtsbaum für Kinder – 95
 gid://shopify/Product/16770243625351	107->0	Gesticktes Kissen- und Lendenkissen-Cover-Set
 gid://shopify/Product/16770275115399	26->0	Rosenbrosche aus Legierung, pink
 gid://shopify/Product/16770316468615	34->1	Herbst- und Winter-Acryl-Hundemantel
+gid://shopify/Product/16770316566919	11->0	Hundepullover rundhals rot/pink
+gid://shopify/Product/16770371158407	32->0	Langarmhemd aus Baumwolle
+gid://shopify/Product/16770475393415	16->0	Sportwaistbag mit Schräggriff – 20-35 L
+gid://shopify/Product/16770477359495	19->1	Grosses Diagonal-Wallet für Damen
+gid://shopify/Product/16770479948167	29->2	Trapezförmige PU-Handtasche mit Bambusgriff
+gid://shopify/Product/16770480570759	154->1	Portemonnaie aus Rindsleder mit RFID-Schutz
