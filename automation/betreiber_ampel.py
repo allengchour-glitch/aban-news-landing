@@ -408,17 +408,21 @@ def fortura_zugang():
     jemand sah. **Ein Automat, der still scheitert, ist fuer den Betrieb dasselbe wie
     keiner** — also gehoert der Befund in die Ampel, nicht ins Log.
 
-    Die Zeile verschwindet von selbst, sobald die Datei wieder da ist. Dauerhaft weg ist
-    sie erst, wenn FORTURA_FTP_USER/PW als Umgebungsvariablen in den Claude-Einstellungen
-    stehen — die ueberleben den Neustart, /tmp nicht.
+    Die Zeile verschwindet von selbst, sobald die Datei wieder da ist.
+
+    08.12.2026 (Betreiber «fortuna passwort behalten»): Die Umgebungsvariable FORTURA_FTP_PW traegt seit dem
+    Neuaufsetzen des Fortura-Servers (Angriff Anfang Dezember) noch das ALTE Passwort, die Zugangsmail
+    (info@luxestyle.ch) bleibt als Archiv. Die SITZUNG stellt den Zugang selbst her:
+    dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md (automation/fortura_zugang.py schreibt die Datei nur,
+    wenn Fortura den Login annimmt). Kein Betreiber-Schritt.
     """
     if os.path.exists("/tmp/fortura_env.sh") or AUF_SERVER:   # Fortura laeuft nur in der Cloud-Sitzung
         return ""
     return ("🔑 FORTURA-ZUGANG WEG (/tmp/fortura_env.sh fehlt nach Container-Neustart) — "
-            "ohne ihn laedt der Artikel-Feed nicht und der Bild-Nachschub steht still. "
-            "Zugangsdaten neu in die Sitzung geben; Dauerloesung: FORTURA_FTP_USER und "
-            "FORTURA_FTP_PW als Umgebungsvariablen in den Claude-Einstellungen "
-            "(Kundennr. 544341, webtransfer.fortura.ch)")
+            "ohne ihn laedt der Artikel-Feed nicht, der Bild-Nachschub steht still und Fortura-Bestellungen "
+            "gehen nicht per Datei. Die Sitzung stellt ihn selbst aus der Zugangsmail wieder her "
+            "(kein Betreiber-Schritt): dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md; die Umgebungsvariable "
+            "FORTURA_FTP_PW traegt noch das ALTE Passwort")
 
 
 def azure_stimme():
