@@ -17599,3 +17599,9 @@ bridal-schmuckset-610700	2607281239371611300	16	6.01	ok	landeseite
 tigers-eye-halskette-611100	2607280755371612000	16	4.71	ok	landeseite
 wasserreiniger-flasche-613500	2607280931401614200	16	6.30	ok	landeseite
 sommerjacke-613000	2607290030271614000	16	7.25	ok	landeseite
+raffierte-damen-minirock-630700	2607281044211631400	16	10.09	ok	landeseite
+langarm-strickpullover-626100	2607281630141626900	16	8.53	ok	landeseite
+gestrickter-pullover-636000	2607281344261636600	16	7.25	ok	landeseite
+hoher-taillen-rock-622700	2607290209461623400	16	8.54	ok	landeseite
+zirkon-kreuzkette-609800	2607281008481601400	16	5.23	ok	landeseite
+buntstifte-decke-635000	2607070648211635600	16	19.66	ok	landeseite

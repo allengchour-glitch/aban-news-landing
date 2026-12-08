@@ -1,0 +1,273 @@
+{
+ "label": "vorher",
+ "zeit": "2026-12-08T01:05:50.120Z",
+ "breite": 390,
+ "jsDatei": null,
+ "seiten": [
+  {
+   "pfad": "/products/led-wasserwellen-projektionsleuchte-677504",
+   "breite": 390,
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "titelInLeiste": "LED Wasserwellen Projektionsleuchte",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 1201,
+     "hoehe": 720,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "nachTipp1": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "titelInLeiste": "LED Wasserwellen Projektionsleuchte",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachTipp1Sichtbar": true,
+   "nachTipp2": {
+    "scrollY": 1129,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "3W-16 Farben, Stecker quadratisch, 1 Stück",
+    "titelInLeiste": "LED Wasserwellen Projektionsleuchte",
+    "preisInLeiste": "CHF 21.90",
+    "gewaehlt": [
+     "3W-16 Farben, Stecker quadratisch, 1 Stück"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 720,
+     "sichtbarPx": 704
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbNachTipp2": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "jsFehler": []
+  },
+  {
+   "pfad": "/products/cardigan-mit-kapuze-und-vier-knopfen-638100",
+   "breite": 390,
+   "status": 200,
+   "start": {
+    "scrollY": 0,
+    "leiste": {
+     "stuck": "true",
+     "y": 776,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "titelInLeiste": "Cardigan mit Kapuze und vier Knöpfen",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 1031,
+     "hoehe": 151,
+     "sichtbarPx": 0
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbStart": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "nachTipp1": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "titelInLeiste": "Cardigan mit Kapuze und vier Knöpfen",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbNachTipp1": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "leisteNachTipp1Sichtbar": true,
+   "nachTipp2": {
+    "scrollY": 959,
+    "leiste": {
+     "stuck": "false",
+     "y": 884,
+     "h": 68
+    },
+    "host": {
+     "leiste": "an",
+     "waehlen": "true",
+     "bereit": null,
+     "verfuegbar": "true"
+    },
+    "knopfText": "",
+    "knopfInhaltDom": "",
+    "knopfPseudo": "Auswählen",
+    "knopfAria": null,
+    "knopfBox": {
+     "x": 275,
+     "w": 105,
+     "h": 52,
+     "r": 380
+    },
+    "ausfuehrungInLeiste": "Schwarz / S",
+    "titelInLeiste": "Cardigan mit Kapuze und vier Knöpfen",
+    "preisInLeiste": "CHF 26.90",
+    "gewaehlt": [
+     "Schwarz",
+     "S"
+    ],
+    "auswahl": {
+     "oben": 72,
+     "hoehe": 151,
+     "sichtbarPx": 151
+    },
+    "hauptKnopfImBild": false,
+    "breite": 390
+   },
+   "warenkorbNachTipp2": {
+    "stueck": 0,
+    "zeilen": []
+   },
+   "jsFehler": [
+    "Tipp2: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('sti"
+   ]
+  }
+ ]
+}
