@@ -1099,10 +1099,10 @@
 #ohne-treffer 2026-12-08 search:exercise ball with pump
 #ohne-treffer 2026-12-08 search:ankle wrist weights
 #ohne-treffer 2026-12-08 search:yoga block set
-search:stretching strap
-search:closet organizer hanging shelves
-search:drawer dividers organizer
-search:under bed storage box
+#ohne-treffer 2026-12-08 search:stretching strap
+#ohne-treffer 2026-12-08 search:closet organizer hanging shelves
+#done search:drawer dividers organizer
+#ohne-treffer 2026-12-08 search:under bed storage box
 search:spice rack organizer cabinet
 search:desk organizer wooden
 search:bathroom corner shelf
