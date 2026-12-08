@@ -19286,3 +19286,12 @@ kunstliche-nagel-mandelform-silver-stars-627700	2607040532411628400	0	-	KEINE CH
 z040-desktop-ddr3-4g-1600-amd-arbeitsspeicher-752640	1785145647277027328	16	5.47	ok	landeseite
 hd-4k-uberwachungskamera-mit-tf-speicherkarte-592640	1761258767099895808	16	4.50	ok	landeseite
 silicon-labs-efr32mg21-zigbee-3-0-usb-dongle-612100	2410040911511612300	7	4.82	ok	landeseite
+frequency-desktop-gaming-ddr5-ram-294656	1730896694822318080	16	5.12	ok	landeseite
+mini-2-in-1-carplay-usb-interface-wireless-918336	1790324115132387328	7	5.34	ok	landeseite
+ddr4-2666-desktop-arbeitsspeicher-447744	1603599147364528128	16	5.12	ok	landeseite
+usb-stick-mit-schmuckstein-design-662912	1722949764238548992	16	4.92	ok	landeseite
+uv-cat-s-eye-seiden-press-on-nagel-914112	1796787234205605888	3	5.52	ok	landeseite
+rc-stunt-drift-car-mit-licht-musik-817600	1747570051890286592	7	11.55	ok	landeseite
+diy-leuchtender-kristall-usb-stick-mini-auto-010880	1528640142184034304	7	5.38	ok	landeseite
+usb-stick-wunschflasche-aus-holz-994240	1692415486677491712	16	5.02	ok	landeseite
+manikure-set-sternenhimmel-651584	1794286612143149056	0	-	KEINE CH-Option → DRAFT	landeseite

@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 16:10 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 17:08 UTC)
 
-Suche: `status:active AND created_at:>=2026-12-05` · gemessen 838 · **477 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 407, teilweise: 44, keine: 26; Preisspanne > 2×: 94) · 1 CJ-Variante: 361 · ohne Antwort: 0
+Suche: `status:active AND created_at:>=2026-12-05` · gemessen 846 · **482 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 412, teilweise: 44, keine: 26; Preisspanne > 2×: 97) · 1 CJ-Variante: 364 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -138,6 +138,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Seifenblumenstrauss – Rose im Geschenkkarton (`seifenblumenstrauss-rose-im-geschenkkarton-484032`) | 11 | 11 | 7.42–7.42 | 25.90 | Champagne, Big red, Pink, Light Pink |
 | Spielmatte mit Strukturoberfläche · 30 cm (`spielmatte-mit-strukturoberflache-30-cm-601000`) | 11 | 11 | 3.64–3.64 | 16.90 | Blue-30cm, Green-30cm, Yellow-30cm, Sky Blue-30cm |
 | Trekkingstock aus Aluminium mit Gummigriff, 82,9 cm (`trekkingstock-aus-aluminium-mit-gummigriff-82-236416`) | 11 | 11 | 1.65–2.84 | 16.90 | Silver-Two sections, Silver-Five sections, Silver-Reinforce two sections, Red-Two sections |
+| Hänge-Organizer mit 3 Stück (`hange-organizer-mit-3-stuck-630600`) | 11 | 11 | 3.34–3.34 | 16.90 | SMT083 EF579, SMT083 EF612, SMT083 EF544, SMT083 EF621 |
 | J-förmiges Schwangerschaftskissen aus Baumwolle (`j-formiges-schwangerschaftskissen-aus-baumwoll-42e1d7`) | 10 | 1 | 9.18–12.47 | 70.90 | Pink purple 1Style, Orange 2Style, Purple 2Style, Green 2Style |
 | Campingmatratze (`campingmatratze-063788`) | 10 | 10 | 16.86–50.94 | 93.90 | 1p orange mat only, 2p blue with pillow, 1p orange pillow only, 1p blue pillow only |
 | Nadelspindler für Nähmaschinen (`nadelspindler-fur-nahmaschinen-6a39fe`) | 10 | 10 | 0.44–4.92 | 16.90 | White 9pc, Blue, White 2pc, Blue 5pc |
@@ -156,6 +157,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Armbanduhr mit Edelstahlarmband, 25 mm (`armbanduhr-mit-edelstahlarmband-25-mm-6faf2b`) | 10 | 10 | 4.4–4.4 | 16.90 | Silver blue male, Silver brown, Silver white male, Silver white |
 | Elektrisches Massagekissen mit USB-Anschluss (`elektrisches-massagekissen-mit-usb-anschluss-603100`) | 10 | 10 | 9.12–45.08 | 91.90 | Generation, Second Generation, Set, Set1 |
 | Kristall-Feuerzeughalter mit Diamantmuster (`kristall-feuerzeughalter-mit-diamantmuster-608201`) | 10 | 10 | 11.81–58.68 | 118.90 | Diamond Design, Mini Shell Design, 500PK Design, Starry Night Design |
+| Elektrisches Handrührgerät (`elektrisches-handruhrgerat-735872`) | 10 | 10 | 4.37–9.42 | 30.90 | Green-USB, Pink-USB, White-USB, Yellow-USB |
 | 4-in-1 Messerschärfer, schwarz (`4-in-1-messerscharfer-schwarz-ca325b`) | 9 | 9 | 3.45–10.35 | 36.90 | Yellow green, 2pcs black, 3pcs black, blue |
 | Memory-Fellkissen 30×50×10×7 cm (`memory-fellkissen-30-50-10-7-cm-c51d9c`) | 9 | 9 | 2.75–4.87 | 25.90 | Blue, 40x25x5cm Blue, 40x25x5cm Pink, 40x25x5cm White |
 | Vase aus Keramik · nordisches Design (`vase-aus-keramik-nordisches-design-59ba98`) | 9 | 0 | 3.9–6.79 | 38.90 | I, E, G, H |
@@ -262,6 +264,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Sport-Trinkflasche mit Griff, 1 l (`sport-trinkflasche-mit-griff-1-l-931712`) | 6 | 6 | 4.43–5.11 | 16.90 | Blue powder gradient-1L, Purple orange gradient-1L, Blue-1L, Pink-1L |
 | Kinder-Smartwatch mit GPS-Ortung und Kamera (`kinder-smartwatch-mit-gps-ortung-und-kamera-70c9f0`) | 6 | 6 | 20.93–20.93 | 30.90 | Blue-English GPS-No box, Blue-Russian GPS-With packaging, Pink-Russian GPS-With packaging, Blue-English GPS-With packaging |
 | DIY Weihnachtsbaum für Kinder – 95×70 cm (`diy-weihnachtsbaum-fur-kinder-95-70-cm-0b8695`) | 6 | 6 | 2.8–2.8 | 16.90 | B, C, E, D |
+| Küchen-Regal mit Saugnapf (`kuchen-regal-mit-saugnapf-630400`) | 6 | 6 | 4.04–9.03 | 48.90 | Gun Gray-2 Tiers, Gun Gray-3 Tiers, Gun Gray-2and3 Tiers, Elegant White-2 Tiers |
 | Make-up Pinsel-Set 13-teilig (`make-up-pinsel-set-13-teilig-024896`) | 5 | 5 | 2.29–2.29 | 16.90 | Pink, Black, Black gun, Gold |
 | Stillkissen U-Form 56x65 cm (`stillkissen-u-form-56x65-cm-964288`) | 5 | 5 | 6.95–9.44 | 26.90 | Breastfeed Pillow Bear-56CMX65CM, Breastfeed Pillow Cherry-56CMX65CM, Breastfeed Pillow Olive-56CMX65CM, Breastfeed Pillow XINGX-56CMX65CM |
 | Latex Kauspielzeug Dackel-Form mit Quietscher (`latex-kauspielzeug-dackel-form-mit-quietscher-628900`) | 5 | 5 | 2.21–2.48 | 16.90 | Hotdog Sausage-1 piece, Sausage Dog-1 piece, Stretch Dog-1 piece, Shiba Inu-1 piece |
@@ -360,6 +363,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Heisskompressen-Gerät zur Mitesser-Entfernung (`heisskompressen-gerat-zur-mitesser-entfernung-811840`) | 4 | 4 | 7.99–7.99 | 25.90 | White-Chinese Version, White-English version, Green-Chinese Version, Green-English version |
 | Feuchtigkeitsspendende Lotion – 2-teiliger Set (`feuchtigkeitsspendende-lotion-2-teiliger-set-478976`) | 4 | 4 | 5.47–11.91 | 35.90 | Moisturizing Water, Moisturizer, Water And Lotion Set, Facial Masks Set |
 | Personalisierte Holz Aufbewahrungs-Displaybox (`personalisierte-holz-aufbewahrungs-displaybox-635200`) | 4 | 4 | 2.09–2.76 | 16.90 | Starfish-As Shown In The Figure, Turtle-As Shown In The Figure, Turtle 2-As Shown In The Figure, Shell-As Shown In The Figure |
+| Aufbewahrungskorb mit Griffen (`aufbewahrungskorb-mit-griffen-629000`) | 4 | 4 | 25.17–25.17 | 63.90 | Gray Brown, Beige, Reddish Brown, Green |
 | Gesichtsmassagegerät mit Negativ- und Positiv-Ionen (`gesichtsmassagegerat-mit-negativ-und-positiv-i-952832`) | 3 | 3 | 4.7–5.07 | 16.90 | Pink, Pink A, White A |
 | Seitkissen für Babys (`seitkissen-fur-babys-355200`) | 3 | 3 | 4.33–4.48 | 16.90 | Potted plants, Blue cactus, White cartoon |
 | Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`) | 3 | 3 | 2.8–2.8 | 16.90 | Old man, Snowman, Elk |
@@ -413,7 +417,7 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Nordic Modern Vertical Schlafzimmer Nachttischlampe (`nordic-modern-vertical-schlafzimmer-nachttisch-192768`) | 3 | 3 | 46.94–65.15 | 123.90 | Right angle table lamp, Cone table lamp, Exclamation mark table lamp |
 | LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`) | 3 | 3 | 16.7–20.1 | 39.90 | 100 Programmable, 300 Programmable, 500 Programmable |
 | Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`) | 3 | 0 | 2.23–2.23 | 16.90 | Snow, Xmas, Noel |
-| Farbenfrohes Canvas-Faltkörbchen für Nadelwerkzeug (`farbenfrohes-canvas-faltkorbchen-fur-nadelwerk-639800`) | 3 | 3 | 3.6–3.7 | 16.90 | Red, Green, Purple |
+| Ausziehbare Küchenarmatur aus gebürstetem Kupfer (`ausziehbare-kuchenarmatur-aus-geburstetem-kupf-440896`) | 3 | 3 | 6.77–21.06 | 63.90 | Pull type with chassis, Regular draw, Gun ash |
 | Controller-Stand mit Kopfhörer-Haken & RGB-Beleuchtung (`controller-stand-mit-kopfhorer-haken-rgb-beleu-630800`) | 2 | 2 | 5.09–5.09 | 20.90 | For XSX, Used For P5 |
 | Memory-Baumwoll-Kissen mit Frosch-Bezug (`memory-baumwoll-kissen-mit-frosch-bezug-272320`) | 2 | 2 | 17.56–22.94 | 48.90 | No Thermotherapy-Gray, USB Thermal Therapy-Gray |
 | Blumen-Formierte Kopfbinde aus Kupfer (`blumen-formierte-kopfbinde-aus-kupfer-692736`) | 2 | 2 | 26.05–26.05 | 35.90 | Photo color-Hairpin, Photo color-Brooch |
@@ -483,3 +487,4 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachtsdeko Anhänger Donut-Glas (`weihnachtsdeko-anhanger-donut-glas-0f132b`) | 2 | 2 | 2.59–2.59 | 16.90 | Donuts, Wine bottle |
 | Leuchtende Weihnachtsstrümpfe – 47×30 cm (`leuchtende-weihnachtsstrumpfe-47-30-cm-976640`) | 2 | 2 | 2.02–2.02 | 16.90 | Santa Claus, Snowman |
 | Wok aus Gusseisen mit Antihaft-Beschichtung (`wok-aus-gusseisen-mit-antihaft-beschichtung-691584`) | 2 | 2 | 9.05–10.7 | 82.90 | Black-32cm-Pot only, Black-32cm-Pot with a glass cover |
+| Roter Strick-Wollschal mit Bommel (`roter-strick-wollschal-mit-bommel-653500`) | 2 | 2 | 0.6–0.6 | 16.90 | Red Car Scarf 60CM, Striped Car Scarf 60 Cm |
