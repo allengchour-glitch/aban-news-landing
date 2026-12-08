@@ -18852,3 +18852,8 @@ smartwatch-mit-bluetooth-anruffunktion-601300	2503190213131601500	7	7.92	ok	land
 atmungsaktive-mesh-sportschuhe-fur-alltag-pend-609900	2607151219441600900	16	10.39	ok	landeseite
 smartwatch-fitness-armband-mit-hd-bluetooth-620900	2503170901411621100	7	7.92	ok	landeseite
 herren-sommer-slip-on-mesh-freizeitschuhe-625000	2607150951581625700	16	14.09	ok	landeseite
+samurai-baustein-set-fur-fortgeschrittene-635200	2605100951091636100	16	26.96	ok	landeseite
+multifunktionales-sport-gesundheitsarmband-608700	2503130401581608900	7	7.01	ok	landeseite
+unisex-vielseitige-hiking-sneaker-617400	2607150331111618100	16	16.09	ok	landeseite
+outdoor-kompass-5atm-wasserdichte-smartwatch-619600	2503100528301619800	7	8.92	ok	landeseite
+smartwatch-mit-herzfrequenz-und-gesundheitsman-613200	2503070143141613600	7	7.55	ok	landeseite
