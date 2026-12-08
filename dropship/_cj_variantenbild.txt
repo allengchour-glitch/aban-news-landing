@@ -10660,3 +10660,5 @@ gid://shopify/Product/15491521315201	zugeordnet	18	Spitze Flats mit Strass und M
 gid://shopify/Product/15491521347969	zugeordnet	48	Glitzer-Sneaker mit Chunky Heel
 gid://shopify/Product/15491521446273	zugeordnet	18	Versatile Trendy Sneakers
 gid://shopify/Product/15491599532417	zugeordnet	18	Herrenschuhe im britischen Stil
+gid://shopify/Product/15491602776449	zugeordnet	3	Strandkleid mit Kapuze
+gid://shopify/Product/15491625255297	zugeordnet	32	Kapuzen-Pullover mit langen Ärmeln & Taschen

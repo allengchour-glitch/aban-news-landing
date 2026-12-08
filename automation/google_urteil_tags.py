@@ -1862,6 +1862,22 @@ def gruppe_kreuz(m, c):
              ("personalisiert", "demand_gen"))
     c.gleich("X3 «Restricted adult content in [] [CH]» bleibt ein Blocker mit Klasse = Tabellenschlüssel", (w.einordnen("Restricted adult content in [] [CH]."), w.klasse("Restricted adult content in [] [CH].")), ("blocker", "Restricted adult content"))
     c.gleich("X3 dito «Adult-oriented content» und «Illegal drugs» (Googles Schreibweise)", (w.klasse("Adult-oriented content in [] [CH]."), w.klasse("Illegal drugs in [] [CH].")), ("Adult-oriented content", "Illegal drugs"))
+    # X4: die Live-Prüfung (urteil_lage) liest Googles Meldungstext mit den Funktionen der Wache — so, wie sie ihn beim Schreiben des Stands gelesen hat. Ändert jemand dort etwas, schlägt es hier an.
+    live = [("Restricted adult content in [] [CH,LI].", "blocker", "Restricted adult content", True), ("Adult-oriented content in [] [CH,LI].", "blocker", "Adult-oriented content", True),
+            ("Illegal drugs in [] [CH,LI].", "blocker", "Illegal drugs", True), ("Restricted adult content in [] [CH].", "blocker", "Restricted adult content", True),
+            ("Restricted adult content in [].", "blocker", "Restricted adult content", True),
+            ("Restricted adult content in [Free_listings,Shopping_ads] [CH].", "blocker", "Restricted adult content", False),
+            ("Restricted adult content in [Shopping_ads] [CH].", "anzeigen", "Restricted adult content", False),
+            ("Restricted adult content in [] [LI].", "ausland", "Restricted adult content", True),
+            ("Over capacity for Shopping ads (in CSS program) in [Shopping_ads] [CH].", "anzeigen", "Over capacity for Shopping ads (in CSS program)", False),
+            ("Personalized advertising: Sexual interests in [] [CH,LI].", "personalisiert", "Personalized advertising: Sexual interests", True),
+            ("Inappropriate image in [] [CH,LI].", "demand_gen", "Inappropriate image", True)]
+    c.gleich("X4 die Wache ordnet die echten Live-Texte ein (Art, Klasse, leere Zielliste), die urteil_lage() braucht", [(t, w.einordnen(t), w.klasse(t), bool(w.ZIEL_LEER.search(t))) for t, _a, _k, _z in live],
+             [(t, a, k, z) for t, a, k, z in live])
+    c.gleich("X4 dieselbe App wie die Wache: «Google & YouTube»", m.GOOGLE_APP, "Google & YouTube")
+    c.wahr("X4 die Wache zählt nur Meldungen dieser App (Quelltext: «if app != «Google & YouTube»: … continue»)", 'if app != "Google & YouTube":' in quelle_w)
+    c.wahr("X4 die Wache hängt je Meldung höchstens EIN Handle an, gedeckelt durch HANDLES_MAX (die Grundlage der Handle-Zahl-Tore, in beide Richtungen)",
+           'if len(h) < HANDLES_MAX:\n                        h.append(n["handle"])' in quelle_w and quelle_w.count("klassen[k] = klassen.get(k, 0) + 1") == 1)
 
 
 def gruppe_live(m, c):
@@ -2157,6 +2173,21 @@ def gruppe_aufrufe(m, c):
         rc, z = lauf(["--zurueck"], True, shop)
         c.gleich("N5 Rückweg scharf: Exit 0, vier tagsRemove", (rc, [s[0] for s in shop.schreib].count("tagsRemove")), (0, 4))
         c.wahr("N5 Rückweg: Schlusszeile «4 entfernt»", z[-1].startswith("GOOGLE-URTEILE-ZURUECK: 4 eigene Tags laut Ledger · 4 entfernt"))
+        # N5b: der Rückweg OHNE SCHARF in allen drei Zweigen (würde entfernen / Tag schon weg / Produkt fehlt): Ledger und Gedächtnis bleiben Byte für Byte, keine Schreibabfrage
+        with open(ledger_pfad, "w", encoding="utf-8") as f:
+            for i in range(3):
+                f.write("\t".join(["2026-12-08T01:00:00Z", ECHTE_HANDLES[i], f"gid://shopify/Product/{100 + i}", "Restricted adult content", "google-gesperrt-adult", "getaggt", "0"]) + "\n")
+        drei = vier_produkte()[:2]
+        drei[0]["tags"].append("google-gesperrt-adult")      # 0: Tag da → würde entfernen; 1: Tag schon weg; 2: Produkt fehlt
+        shop = AttrappeShop(m, drei)
+        vorher = (open(ledger_pfad, "rb").read(), open(gedaechtnis_pfad, "rb").read())
+        rc, z = lauf(["--zurueck"], False, shop)
+        c.gleich("N5b Rückweg ohne SCHARF (drei Zweige): Exit 0, keine Schreibabfrage, Ledger und Gedächtnis unverändert", (rc, shop.schreib, (open(ledger_pfad, "rb").read(), open(gedaechtnis_pfad, "rb").read())), (0, [], vorher))
+        c.gleich("N5b Rückweg ohne SCHARF: die Schlusszeile zählt 1 würde entfernen · 1 schon weg · 1 Produkt fehlt", z[-1],
+                 "GOOGLE-URTEILE-ZURUECK: 3 eigene Tags laut Ledger · 1 würde entfernen · 1 schon weg · 1 Produkt fehlt · 0 Fehler")
+        rc, z = lauf(["--zurueck"], True, shop)
+        c.gleich("N5b Rückweg scharf (drei Zweige): Exit 0, genau EIN tagsRemove, drei neue Ledger-Zeilen (zurueck, zurueck, fehlt)",
+                 (rc, [s[0] for s in shop.schreib], [x.split("\t")[5] for x in open(ledger_pfad, encoding="utf-8").read().splitlines()[3:]]), (0, ["tagsRemove"], ["zurueck", "zurueck", "fehlt"]))
         # Verweigerungen: Exit 3, letzte Zeile = Grund, NICHTS geschrieben
         shop = AttrappeShop(m, vier_produkte())
         rc, z = lauf([], True, shop, stand_datei=os.path.join(td, "fehlt.json"))

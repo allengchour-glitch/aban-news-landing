@@ -58,9 +58,13 @@ PRUEFUNGEN = [
     # Die zwei hermetischen Tests dazu: Regeln des Wächters und die Millimeter-Regel des Normierers (automation/groessenwert_normieren.py, läuft täglich im Aufseher).
     ("ELEKTRONIK-FILTER-TEST", ["python3", "tools/elektronik_filter_wache.py", "--selbsttest"], "exit", "--selbsttest"),
     ("GROESSENWERT-TEST", ["python3", "automation/groessenwert_normieren.py", "--selbsttest"], "exit", "--selbsttest"),
-    # 08.12.2026 Google-Urteile → Sperr-Tags (automation/google_urteil_tags.py; im Aufseher alle 6 h mit SCHARF=1): der hermetische Selbsttest — Attrappen, kein Netz, schreibt nichts
-    # (Tabelle, fail-closed-Tore, Idempotenz, Rückweg, Kopplung an den Durchsetzer, Mutationsprobe). Bei Erfolg druckt er «SELBSTTEST OK (…)», bei Misserfolg Exit 1.
+    # 08.12.2026 Google-Urteile → Sperr-Tags (automation/google_urteil_tags.py; im Aufseher alle 6 h oder bei neuem Wache-Stand mit SCHARF=1): der hermetische Selbsttest — Attrappen, kein Netz,
+    # schreibt nichts (alle Dateipfade des Werkzeugs sind abgeschirmt); Tabelle, fail-closed-Tore, Live-Prüfung des Urteils, Gedächtnis, Idempotenz, Rückweg, Kopplung an den Durchsetzer und
+    # die Wache, Aufseher-Block (Auslöser), Mutationsprobe. Bei Erfolg druckt er «SELBSTTEST OK (…)», bei Misserfolg Exit 1.
     ("GOOGLE-URTEILE-TEST", ["python3", "automation/google_urteil_tags.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Token-Muster-Tor der Committer (automation/lib/git_aufloesen.sh → autocommit.sh, git_sichern.sh): GitHub Push Protection lehnt sonst den GANZEN Push ab.
+    # Hermetisch (Attrappen aus Teilen gebaut, eigenes Wegwerf-Repo), 7 Prüfungen, davon 6 Mutanten; druckt «TOKEN-GATE: 7 von 7 Prüfungen grün».
+    ("TOKEN-MUSTER-TOR", ["bash", "automation/test_token_muster_gate.sh"], "exit", "test_token_muster_gate"),
     # Hermetische Tests (kein Netz, schreiben nichts): Schlüsselfolge der Social-Jury (Gratis-Schlüssel → bezahlt → Zweitprüfer) und die Ampelzeile zum KI-Guthaben.
     ("JURY-SCHLUESSEL", ["python3", "automation/gemini_jury_frei_test.py"], "exit", "_test.py"),
     ("KI-GUTHABEN-AMPEL", ["python3", "automation/test_ki_guthaben_ampel.py"], "exit", "test_ki_guthaben_ampel.py"),
