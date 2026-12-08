@@ -2194,3 +2194,8 @@ gid://shopify/Product/15509985788289	ok	Intelligente Akku-Klebemaschine
 gid://shopify/Product/16768092733831	ok	Akkuschrauber-Set 4 V, 230 U/min, 5 Nm
 gid://shopify/Product/16736594329991	nicht-versendbar	Quadcopter mit Bildschirm für Luftaufnahmen
 gid://shopify/Product/16769391198599	nicht-versendbar	Drohne mit FPV-Bildübertragung und Fernsteuerung
+gid://shopify/Product/15475057688961	ok	Akku-Astschere, bürstenlos
+gid://shopify/Product/15496497693057	nicht-versendbar	Cross-Border HD 4K Dual-Kamera Drohne
+gid://shopify/Product/15498669425025	ok	Faltbarer Drohne
+gid://shopify/Product/16604909994375	ok	Mobile Fernsteuerungs-Drohne
+gid://shopify/Product/15493277647233	ok	Multifunktionaler Akku-Schrauber
