@@ -91,6 +91,12 @@ PRUEFUNGEN = [
     # beide Selbsttests ohne Netz zu Fremdsystemen (Attrappen, lokaler Server auf 127.0.0.1), schreiben nur Wegwerf-Dateien.
     ("BESTELL-AUTOMAT-TEST", ["python3", "automation/cj_order_engine.py", "--selbsttest"], "exit", "--selbsttest"),
     ("FORTURA-ZUGANG-TEST", ["python3", "automation/fortura_zugang.py", "--selbsttest"], "exit", "--selbsttest"),
+    # 08.12.2026 Weihnachts-Lieferzeit-Wache (Anlass): der Aufseher schickt den Selbsttest vor dem SCHARF-Lauf nach /dev/null — ein roter Test hätte die Wache einen Tag lang lautlos übersprungen (Prüfer 08.12.).
+    # Alle vier laufen offline (Wegwerf-Ordner, Shopify/Theme gespielt, schreiben nichts Echtes); die Live-Messung der Kassen-Regel (`test_anlass_kasse.py --live`) gehört NICHT in den Plan.
+    ("ANLASS-WACHE-TEST", ["python3", "automation/anlass_lieferzeit_wache.py", "--selbsttest"], "exit", "--selbsttest"),
+    ("ANLASS-LAUF-TEST", ["python3", "automation/test_anlass_lauf.py"], "exit", "test_anlass_lauf.py"),
+    ("ANLASS-KASSE-TEST", ["python3", "automation/test_anlass_kasse.py"], "exit", "test_anlass_kasse.py"),
+    ("ANLASS-BANNER-TEST", ["python3", "automation/weihnachten_banner_0312.py", "--selbsttest"], "exit", "--selbsttest"),
     # 08.12.2026 C1-captions (Messrunde Automation+Social): Hashtag-Zuordnung der Reel-Captions (Taschen/Brieftasche/Pants/Beauty-Geräte) und Weihnachts-Sperre ab Kipptag 09.12.
     # (automation/lib/reel-category.mjs, hashtags.mjs): hermetischer Test (240 Fälle, kein Netz, schreibt nichts) und seine Mutationsprobe (68 Mutanten, je Schutzbedingung einer).
     ("REEL-CAPTIONS-TEST", [NODE, "automation/lib/reel_captions_test.mjs"], "exit", "_test.mjs"),
