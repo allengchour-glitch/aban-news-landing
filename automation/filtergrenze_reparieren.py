@@ -21,9 +21,19 @@ Produkte der entfernten Regel in KEINER Kollektion des Menü-Teilbaums (ohne die
 (fail-closed, auch wenn das Menü nicht lesbar ist); (2) `KIND_ERWEITERN` ergänzt dem Kind die Typ-Regel als ODER (idempotent, vor dem Schnitt); (3) `TAGS_AUS_TYP`
 trägt fehlende Schlagwörter nach (nicht für Werbetest-gesperrte Produkte); die Wache meldet verbleibende Waisen täglich.
 
-  python3 automation/filtergrenze_reparieren.py                 # trocken: Plan + Schätzung aus dem Export
+HUB «Elektronik & Technik» (08.12.2026, Plan dropship/elektronik-hub-0812/c_plan.md, Ausführung d_ausfuehrung.md): `elektronik-technik` stand mit 4'644 sichtbaren Produkten
+(+~11 je Stunde) vor der Grenze. Im ODER-Modus (13× «Tag gleich», `elektronik` allein 4'443 Mitglieder) gibt es nur den Weg über das Streichen von `elektronik` (966 Waisen) →
+UND-Umbau: Tag `elektronik` UND NICHT die Familie «Smartwatches & Wearables» (5 Titel-, 6 Tag-Bedingungen, je gespiegelt aus der Regel eines Kind-Menüpunkts → jedes
+ausgeklammerte Produkt steht im Kind), dazu das Vorarbeit-Tag `elektronik` an EINEM Produkt (einzige Waise der UND-Basis). → 3'425 sichtbar, 0 Waisen. Der Hub steht NICHT in
+kategorie_rein_2.CFG (kein Tages-Schreiber); die Regel schreibt NUR dieses Werkzeug (`NUR=elektronik-technik`). Zusatz-Tore für den Hub (fail-closed): Schätzung aus dem Export
+MIT Titel-Auswertung in ERWARTET_SPANNE, Vorarbeit-Tag gesetzt und zurückgelesen, `hub_waisen()` = 0, Warten auf die Neuberechnung bis der Zähler in der Spanne liegt UND stabil ist.
+Rückweg: `SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck elektronik-technik` (Sicherung «elektronik-technik@<UTC>» = die 13 ODER-Regeln) — nie ohne Handle.
+
+  python3 automation/filtergrenze_reparieren.py                 # trocken: Plan + Schätzung aus dem Export (Pfad: EXPORT=…, Vorgabe /tmp/export.jsonl)
   SCHARF=1 python3 automation/filtergrenze_reparieren.py        # schreibt, liest zurück, wartet auf die Neuberechnung
-  python3 automation/filtergrenze_reparieren.py --zurueck       # stellt die jüngste Sicherung je Kollektion wieder her
+  NUR=elektronik-technik …                                     # nur diese Handles schneiden (Komma getrennt); überspringt Kind-Erweiterung und Typ-Korrektur
+  python3 automation/filtergrenze_reparieren.py --zurueck <handle> [<handle> …]   # trocken: zeigt die jüngste Sicherung je genanntem Handle
+  SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck <handle> …     # stellt sie wieder her (ohne Handle: Abbruch; --alle = jede Kollektion im PLAN)
   python3 automation/filtergrenze_reparieren.py --selbsttest
 """
 import copy
@@ -38,14 +48,60 @@ REPO = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 SICHERUNG = os.path.join(REPO, "dropship", "_filtergrenze_regeln_alt.json")
 SCHARF = os.environ.get("SCHARF") == "1"
+# NUR=<handle>[,<handle>] — nur diese PLAN-Einträge schneiden; dann entfallen auch Kind-Erweiterung (KIND_ERWEITERN) und Typ-Korrektur (Hub-Schnitt 08.12.2026: nichts anderes anfassen)
+NUR = {h.strip() for h in os.environ.get("NUR", "").split(",") if h.strip()}
+# Warteschleife nach dem Schreiben (Neuberechnung bei Shopify): Runden × Sekunden (Vorgabe 48 × 15 s = 12 min); STABIL = so viele gleiche Messungen hintereinander
+WARTE_RUNDEN = int(os.environ.get("WARTE_RUNDEN", "48"))
+WARTE_SEKUNDEN = int(os.environ.get("WARTE_SEKUNDEN", "15"))
+STABIL = 3
 GRENZE = 5000
 RESERVE_MIN = 1000   # nach dem Schnitt mindestens so weit unter der Grenze
+
+# 08.12.2026 Hub «Elektronik & Technik»: Regel schreibt NUR dieses Werkzeug; NICHT in kategorie_rein_2.CFG aufnehmen (ein CFG-Eintrag machte den Tageslauf zum Schreiber
+# und überschriebe den Schnitt binnen 24 h — Lehre sub-baby-kids 01.12.). Plan: dropship/elektronik-hub-0812/c_plan.md (§4.1), Zahlen: 4'644 → 3'425 sichtbar, Waisen 0.
+HUB = "elektronik-technik"
+HUB_REGELN = [
+    ("TAG", "EQUALS", "elektronik"),
+    ("TITLE", "NOT_CONTAINS", "smartwatch"),
+    ("TITLE", "NOT_CONTAINS", "fitness-tracker"),
+    ("TITLE", "NOT_CONTAINS", "fitnessarmband"),
+    ("TITLE", "NOT_CONTAINS", "fitnessuhr"),
+    ("TITLE", "NOT_CONTAINS", "smart-band"),
+    ("TAG", "NOT_EQUALS", "such-smartband"),
+    ("TAG", "NOT_EQUALS", "sort-smartwatches"),
+    ("TAG", "NOT_EQUALS", "sort-fitness-tracker-smartbands"),
+    ("TAG", "NOT_EQUALS", "sort-uhrenarmbaender-smartwatch"),
+    ("TAG", "NOT_EQUALS", "sort-smartwatch-zubehoer"),
+    ("TAG", "NOT_EQUALS", "sort-smartebrillen"),
+]
+# NICHT-Bedingung des Hubs → (Kind-Kollektion, positive Regel des Kindes): jedes ausgeklammerte Produkt erfüllt per Konstruktion die Regel eines Kindes → keine Waisen.
+# Die Wache (filtergrenze_wache.py) prüft täglich, dass das Kind noch existiert, eine Smart-Kollektion ist und diese positive Regel trägt.
+HUB_SPIEGEL = {
+    ("TITLE", "NOT_CONTAINS", "smartwatch"): ("smartwatches-wearables", ("TITLE", "CONTAINS", "smartwatch")),
+    ("TITLE", "NOT_CONTAINS", "fitness-tracker"): ("smartwatches-wearables", ("TITLE", "CONTAINS", "fitness-tracker")),
+    ("TITLE", "NOT_CONTAINS", "fitnessarmband"): ("smartwatches-wearables", ("TITLE", "CONTAINS", "fitnessarmband")),
+    ("TITLE", "NOT_CONTAINS", "fitnessuhr"): ("smartwatches-wearables", ("TITLE", "CONTAINS", "fitnessuhr")),
+    ("TITLE", "NOT_CONTAINS", "smart-band"): ("smartwatches-wearables", ("TITLE", "CONTAINS", "smart-band")),
+    ("TAG", "NOT_EQUALS", "such-smartband"): ("smartwatches-wearables", ("TAG", "EQUALS", "such-smartband")),
+    ("TAG", "NOT_EQUALS", "sort-smartwatches"): ("smartwatches", ("TAG", "EQUALS", "sort-smartwatches")),
+    ("TAG", "NOT_EQUALS", "sort-fitness-tracker-smartbands"): ("fitness-tracker-smartbands", ("TAG", "EQUALS", "sort-fitness-tracker-smartbands")),
+    ("TAG", "NOT_EQUALS", "sort-uhrenarmbaender-smartwatch"): ("uhrenarmbaender-smartwatch", ("TAG", "EQUALS", "sort-uhrenarmbaender-smartwatch")),
+    ("TAG", "NOT_EQUALS", "sort-smartwatch-zubehoer"): ("smartwatch-zubehoer", ("TAG", "EQUALS", "sort-smartwatch-zubehoer")),
+    ("TAG", "NOT_EQUALS", "sort-smartebrillen"): ("smarte-brillen-ki", ("TAG", "EQUALS", "sort-smartebrillen")),
+}
+# Vorarbeit: Produkt-ID → Tags, die VOR dem Schnitt gesetzt werden (idempotent, mit Rücklesen). «Smarter Rolladenmotor mit Zigbee» steht nur über sort-smart-home-geraete im
+# ODER-Hub und in KEINEM Kind; mit dem Tag `elektronik` bleibt es im UND-Hub (c_plan.md §4.2: einzige Waise der UND-Basis).
+VORARBEIT_TAGS = {HUB: [("gid://shopify/Product/15523186475393", "elektronik")]}
+# Erwartete Spanne des Admin-Zählers (aktiv) NACH dem Schnitt (Plan: 3'425); ausserhalb → nicht schreiben (Schätzung) bzw. Rückweg (Messung nach der Neuberechnung)
+ERWARTET_SPANNE = {HUB: (3300, 3700)}
+SHOPIFY_MAX_BEDINGUNGEN = 60   # je Regelsatz (Shopify-Doku «Use the new collections model»); Hub 12, Leiter Stufe 5: 47
 
 # Plan: Handle → ("entfernen", (column, condition)) | ("und", [Regeln]) ; erwartet = Schätzung (nur Anzeige)
 PLAN = {
     "fur-ihn": ("entfernen", ("TYPE", "Herrenschuhe")),
     "schmuck-uhren": ("entfernen", ("TYPE", "Uhren")),
     "wohnen-dekoration": ("und", [("TAG", "EQUALS", "wohnen"), ("TAG", "NOT_EQUALS", "Aufbewahrung")]),
+    HUB: ("und", HUB_REGELN),
 }
 # 01.12.2026 (Gesamtputz, von Hand mit denselben Hilfsfunktionen — `sichern`/`schreiben`/`gleich`): «schuhe» stand mit 4'901 aktiven Produkten über der Warnschwelle
 # (4'795 am 23.10., +10/Tag). Regelsatz UND[Tag schuhe, Typ ≠ Kinderschuhe] bekam die dritte Regel «Typ ≠ Sportschuhe» → 4'266 aktiv. Die 635 Sportschuhe-Produkte
@@ -83,35 +139,84 @@ def und_satz(regeln):
     return {"appliedDisjunctively": False, "rules": [{"column": c, "relation": r, "condition": k} for c, r, k in regeln]}
 
 
-def zaehle_export(satz, pfad="/tmp/export.jsonl"):
-    """Schätzung: aktive Produkte aus dem Export (Tags/Typ), die der Regelsatz träfe. Unlesbar → None."""
+EXPORT_PFAD = os.environ.get("EXPORT") or "/tmp/export.jsonl"
+
+
+def trifft_regel(r, tags, typ, titel):
+    """Rein: erfüllt ein Produkt die Regel r? tags = Menge kleingeschriebener Tags, typ = Produkttyp klein, titel = Titel klein oder None (unbekannt).
+    Shopify-Semantik (an allen 94 Zählern des Teilbaums geeicht, c_plan.md): Tag/Typ/Titel ohne Gross/Klein, Titel «enthält» = Teilstring, «gleich» = ganzer Titel.
+    None = die Regel ist nicht auswertbar (Spalte unbekannt oder Titel fehlt)."""
+    c = r["condition"].lower()
+    if r["column"] == "TAG":
+        ist = c in tags
+    elif r["column"] == "TYPE":
+        ist = typ == c
+    elif r["column"] == "TITLE":
+        if titel is None:
+            return None
+        ist = (titel == c) if r["relation"] in ("EQUALS", "NOT_EQUALS") else (c in titel)
+    else:
+        return None
+    if r["relation"] in ("EQUALS", "CONTAINS"):
+        return ist
+    if r["relation"] in ("NOT_EQUALS", "NOT_CONTAINS"):
+        return not ist
+    return None
+
+
+def regel_erfuellt(satz, tags, typ, titel):
+    """Rein: True/False, oder None, wenn irgendeine Regel des Satzes nicht auswertbar ist (nie raten)."""
+    t = [trifft_regel(r, tags, typ, titel) for r in satz["rules"]]
+    if None in t:
+        return None
+    return any(t) if satz.get("appliedDisjunctively") else all(t)
+
+
+def lade_export(pfad):
+    """Produktliste aus dem Export oder None. Zwei Formate: ein JSON-Objekt {produkte:[…]} (dropship/elektronik-hub-0812/a_export.py, automation/katalog_bulk.mjs) oder
+    JSON-Zeilen (ein Produkt je Zeile, alte Fassung). Unlesbar oder leer → None (die Schätzung wird dann «?» und der Hub wird NICHT geschrieben)."""
     try:
-        zeilen = open(pfad, encoding="utf-8")
+        with open(pfad, encoding="utf-8") as f:
+            text = f.read()
     except OSError:
         return None
-    n = 0
-    for z in zeilen:
+    try:
+        d = json.loads(text)
+        if isinstance(d, dict) and isinstance(d.get("produkte"), list):
+            return d["produkte"] or None
+        if isinstance(d, list):
+            return d or None
+    except ValueError:
+        pass
+    out = []
+    for z in text.splitlines():
         try:
             p = json.loads(z)
-        except Exception:
+        except ValueError:
             continue
+        if isinstance(p, dict):
+            out.append(p)
+    return out or None
+
+
+def zaehle_produkte(produkte, satz):
+    """Rein: Anzahl der AKTIVEN Produkte, die der Regelsatz trifft (wie der Admin-Zähler «status:active»). Nicht auswertbar (z. B. Titel fehlt im Export) → None."""
+    n = 0
+    for p in produkte:
         if p.get("status") != "ACTIVE":
             continue
-        tags = {t.lower() for t in p.get("tags") or []}
-        typ = (p.get("productType") or "").lower()
-
-        def trifft(r):
-            c = r["condition"].lower()
-            ist = (c in tags) if r["column"] == "TAG" else (typ == c) if r["column"] == "TYPE" else None
-            if ist is None:
-                return None
-            return ist if r["relation"] == "EQUALS" else not ist
-        t = [trifft(r) for r in satz["rules"]]
-        if None in t:
+        titel = p["title"].lower() if isinstance(p.get("title"), str) else None
+        ok = regel_erfuellt(satz, {t.lower() for t in p.get("tags") or []}, (p.get("productType") or "").lower(), titel)
+        if ok is None:
             return None
-        if (any(t) if satz.get("appliedDisjunctively") else all(t)):
-            n += 1
+        n += 1 if ok else 0
     return n
+
+
+def zaehle_export(satz, pfad=None):
+    """Schätzung: aktive Produkte aus dem Export (Tags/Typ/Titel), die der Regelsatz träfe. Pfad: Umgebungsvariable EXPORT (Vorgabe /tmp/export.jsonl). Unlesbar → None."""
+    produkte = lade_export(pfad or EXPORT_PFAD)
+    return None if produkte is None else zaehle_produkte(produkte, satz)
 
 
 import re as _re
@@ -187,6 +292,130 @@ def verwaist(gql, handle, regel, items=None):
         return None
     q = waisen_abfrage(regel, ids)
     return gql('query($q:String!){productsCount(query:$q,limit:null){count}}', {"q": q})["productsCount"]["count"], q
+
+
+def ausserhalb_regel(produkte, satz, vorarbeit=None):
+    """Rein: die Produkte, die der Regelsatz NICHT trifft (= fielen aus der Kollektion). produkte = [{id, title, productType, tags}].
+    vorarbeit = {Produkt-ID: [Tag, …]} → so tun, als trügen sie diese Tags schon (Trockenlauf vor der Vorarbeit). Nicht auswertbar zählt als «fällt» (nie still durchlassen)."""
+    out = []
+    for p in produkte:
+        tags = {t.lower() for t in p.get("tags") or []}
+        tags |= {t.lower() for t in (vorarbeit or {}).get(p.get("id"), [])}
+        titel = p["title"].lower() if isinstance(p.get("title"), str) else None
+        if not regel_erfuellt(satz, tags, (p.get("productType") or "").lower(), titel):
+            out.append(p)
+    return out
+
+
+_KOLL_IDS = {}   # Handle → numerische ID (nur Treffer); der gemeinsame gql-Helfer braucht gedrosselt ~8 s je Aufruf, die IDs ändern sich im Lauf nicht
+
+
+def kollektions_ids(gql, handles, chunk=25):
+    """Live: {handle: numerische Kollektions-ID} der vorhandenen Kollektionen (fehlende stehen nicht im Ergebnis). Je Abfrage `chunk` Handles (aliasiert, Handles als Variablen —
+    der Hub-Teilbaum hat 93 Kinder; 93 Einzelabfragen brauchten über eine Minute je Waisen-Prüfung)."""
+    hs = list(dict.fromkeys(handles))
+    out = {h: _KOLL_IDS[h] for h in hs if h in _KOLL_IDS}
+    hs = [h for h in hs if h not in out]
+    for i in range(0, len(hs), chunk):
+        teil = hs[i:i + chunk]
+        q = "query(" + ",".join("$h%d:String!" % j for j in range(len(teil))) + "){" + " ".join(
+            "a%d: collectionByIdentifier(identifier:{handle:$h%d}){id}" % (j, j) for j in range(len(teil))) + "}"
+        d = gql(q, {"h%d" % j: h for j, h in enumerate(teil)})
+        for j, h in enumerate(teil):
+            if d.get("a%d" % j):
+                out[h] = _KOLL_IDS[h] = d["a%d" % j]["id"].split("/")[-1]
+    return out
+
+
+def ohne_kind(gql, handle, items=None, limit=4000):
+    """Live: die aktiven Produkte von `handle`, die in KEINER Kollektion des Menü-Teilbaums (ohne `handle`) stehen, als [{id, title, productType, tags}].
+    None = nicht prüfbar (Menü/Teilbaum/Kollektion unlesbar, mehr als `limit` Produkte) → der Aufrufer schreibt nichts (fail-closed)."""
+    items = items if items is not None else menue_items(gql)
+    if not items:
+        return None
+    kinder = [h for h in teilbaum(items, handle) if h != handle]
+    if not kinder:
+        return None
+    gefunden = kollektions_ids(gql, [handle] + kinder)
+    if handle not in gefunden:
+        return None
+    ids = [gefunden[h] for h in kinder if h in gefunden]
+    if not ids:
+        return None
+    q = "collection_id:%s status:active %s" % (gefunden[handle], " ".join("-collection_id:" + i for i in ids))
+    produkte, cur = [], None
+    while True:
+        d = gql('query($q:String!,$c:String){products(first:250,query:$q,after:$c){pageInfo{hasNextPage endCursor} nodes{id title productType tags}}}',
+                {"q": q, "c": cur})["products"]
+        produkte += d["nodes"]
+        if len(produkte) > limit:
+            return None
+        if not d["pageInfo"]["hasNextPage"]:
+            break
+        cur = d["pageInfo"]["endCursor"]
+    return produkte
+
+
+def hub_waisen(gql, handle, satz, items=None, vorarbeit=None, limit=4000, produkte=None):
+    """Live: (Anzahl, Beispiele, ohne_kind) für einen UND-Umbau — aktive Produkte von `handle`, die in KEINER Kollektion des Menü-Teilbaums stehen (ohne `handle`) UND die
+    der neue Regelsatz nicht trifft = würden mit dem Schnitt unauffindbar. Ersatz für verwaist(), das nur eine Regel (column, condition) per Suche prüft: die Admin-Suche
+    kombiniert `tag:` nicht mit `collection_id:` (Befund 08.12., A/B) — hier wird die Regel clientseitig auf die Produkte ohne Kind angewandt (id, title, productType, tags).
+    `produkte` = schon geholte ohne_kind()-Liste (spart die Abfragen). None = nicht prüfbar (fail-closed)."""
+    if produkte is None:
+        produkte = ohne_kind(gql, handle, items, limit)
+    if produkte is None:
+        return None
+    w = ausserhalb_regel(produkte, satz, vorarbeit)
+    return len(w), ["%s (%s)" % (p["title"][:50], p["id"].split("/")[-1]) for p in w[:5]], len(produkte)
+
+
+def vorarbeit_fehlt(gql, handle):
+    """Live: die Vorarbeit-Tags (Produkt-ID, Tag) aus VORARBEIT_TAGS[handle], die am Produkt noch FEHLEN. Produkt nicht lesbar → None (fail-closed)."""
+    fehlt = []
+    for pid, tag in VORARBEIT_TAGS.get(handle, []):
+        p = gql('query($i:ID!){node(id:$i){... on Product{id tags}}}', {"i": pid})["node"]
+        if not p:
+            return None
+        if tag.lower() not in [t.lower() for t in p["tags"]]:
+            fehlt.append((pid, tag))
+    return fehlt
+
+
+def vorarbeit_setzen(gql, fehlt):
+    """Live: setzt die fehlenden Tags (nur ergänzen, tagsAdd) und liest jedes Produkt danach SEPARAT zurück. → Anzahl Fehler."""
+    fehler = 0
+    for pid, tag in fehlt:
+        r = gql('mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){node{id} userErrors{message}}}', {"id": pid, "t": [tag]})["tagsAdd"]
+        p = gql('query($i:ID!){node(id:$i){... on Product{tags}}}', {"i": pid})["node"]
+        if r["userErrors"] or not p or tag.lower() not in [t.lower() for t in p["tags"]]:
+            fehler += 1
+    return fehler
+
+
+def in_spanne(verlauf, lo, hi, stabil=2):
+    """Rein: True, wenn die letzten `stabil` Messungen gleich sind und in [lo; hi] liegen. ANLASS: die alte Bedingung der Warteschleife («Zähler ≤ GRENZE − 100») war für den
+    Hub wirkungslos — er stand vor dem Schnitt mit 4'644 schon darunter, die Schleife brach sofort ab, bevor Shopify neu gerechnet hatte («4644 → 4644»)."""
+    if stabil < 1 or len(verlauf) < stabil:
+        return False
+    letzte = verlauf[-stabil:]
+    return len(set(letzte)) == 1 and lo <= letzte[-1] <= hi
+
+
+def waehle_sicherungen(alt, handles=None, erlaubt=None):
+    """Rein: {handle: (zeit, satz)} — die jüngste Sicherung je Handle aus dropship/_filtergrenze_regeln_alt.json (Schlüssel «<handle>@<UTC>»).
+    handles = nur diese (None = alle), erlaubt = nur Handles dieser Menge (None = alle)."""
+    juengste = {}
+    for k, v in alt.items():
+        if "@" not in k:
+            continue
+        h, t = k.split("@", 1)
+        if handles is not None and h not in handles:
+            continue
+        if erlaubt is not None and h not in erlaubt:
+            continue
+        if h not in juengste or t > juengste[h][0]:
+            juengste[h] = (t, v)
+    return juengste
 
 
 def lesen(gql, handle):
@@ -291,7 +520,7 @@ def hauptlauf():
     sperre = sperre_ids()
     geschrieben = False
     # 1) Kinder erweitern (idempotent) — VOR jedem Schnitt, damit die geschnittene Ware erreichbar bleibt
-    for h, (col, rel, cond) in KIND_ERWEITERN.items():
+    for h, (col, rel, cond) in ({} if NUR else KIND_ERWEITERN).items():   # mit NUR=<handle> entfällt die Kind-Erweiterung
         st = lesen(gql, h)
         if not st:
             print(f"{h}: Kollektion/Regelsatz nicht lesbar → Erweiterung übersprungen")
@@ -322,14 +551,16 @@ def hauptlauf():
             fehler += 1
         else:
             geschrieben = True
-    # 2) Fremde Typen und fehlende Schlagwörter
-    if SCHARF:
+    # 2) Fremde Typen und fehlende Schlagwörter (mit NUR=<handle> entfällt auch das)
+    if SCHARF and not NUR:
         k, f = typ_korrigieren(gql, sperre)
         if k or f:
             print(f"   Produkttyp korrigiert: {k}, Fehler {f}")
             fehler += f
     # 3) Schnitte, nur wenn nichts verwaist
     for handle, (art, arg) in PLAN.items():
+        if NUR and handle not in NUR:
+            continue
         st = lesen(gql, handle)
         if not st:
             print(f"{handle}: Kollektion/Regelsatz nicht lesbar → übersprungen")
@@ -384,6 +615,50 @@ def hauptlauf():
             print(f"   ⛔ Schätzung {schaetz} ausserhalb [{MIN_NACH}; {GRENZE - RESERVE_MIN}] → nicht geschrieben")
             fehler += 1
             continue
+        spanne = ERWARTET_SPANNE.get(handle)
+        if spanne:
+            # Hub (fail-closed): Schätzung PFLICHT (Titel-Regeln müssen auswertbar sein), erwartete Spanne, Regelzahl, Vorarbeit-Tag, Waisen = 0
+            if schaetz is None:
+                print(f"   ⛔ keine Schätzung (Export {EXPORT_PFAD} unlesbar oder Titel fehlen) → nicht geschrieben")
+                fehler += 1
+                continue
+            if not spanne[0] <= schaetz <= spanne[1]:
+                print(f"   ⛔ Schätzung {schaetz} ausserhalb der erwarteten Spanne {spanne} → nicht geschrieben (Plan neu rechnen)")
+                fehler += 1
+                continue
+            if len(neu["rules"]) > SHOPIFY_MAX_BEDINGUNGEN:
+                print(f"   ⛔ {len(neu['rules'])} Bedingungen > {SHOPIFY_MAX_BEDINGUNGEN} (Shopify-Grenze) → nicht geschrieben")
+                fehler += 1
+                continue
+            fehlt = vorarbeit_fehlt(gql, handle)
+            if fehlt is None:
+                print("   ⛔ Vorarbeit-Produkt nicht lesbar → nicht geschrieben")
+                fehler += 1
+                continue
+            prod = ohne_kind(gql, handle, items)   # einmal holen (der gemeinsame gql-Helfer ist gedrosselt langsam), zweimal auswerten
+            w0 = None if prod is None else hub_waisen(gql, handle, neu, produkte=prod)
+            w_sim = (w0 if not fehlt else None if prod is None else hub_waisen(gql, handle, neu, vorarbeit={pid: [tag] for pid, tag in fehlt}, produkte=prod))
+            print(f"   Vorarbeit-Tags fehlen noch: {len(fehlt)} · Waisen ohne Vorarbeit {w0[0] if w0 else 'nicht prüfbar'}"
+                  f"{' (' + '; '.join(w0[1]) + ')' if w0 and w0[0] else ''} · mit Vorarbeit {w_sim[0] if w_sim else 'nicht prüfbar'} (Produkte ohne Kind: {w0[2] if w0 else '?'})")
+            if not w_sim or w_sim[0] != 0:   # auch MIT Vorarbeit bleiben Waisen (oder nicht prüfbar) → gar nichts anfassen
+                print("   ⛔ " + ("Erreichbarkeit nicht prüfbar" if not w_sim else f"{w_sim[0]} Produkte würden aus dem Menü-Teilbaum fallen ({'; '.join(w_sim[1])})") + " → nichts geschrieben")
+                fehler += 1
+                continue
+            if SCHARF and fehlt:
+                if vorarbeit_setzen(gql, fehlt):
+                    print("   ⛔ Vorarbeit-Tag nicht gesetzt oder nicht zurückgelesen → nicht geschrieben")
+                    fehler += 1
+                    continue
+                if vorarbeit_fehlt(gql, handle) != []:
+                    print("   ⛔ Vorarbeit-Tag nach dem Setzen nicht rücklesbar → nicht geschrieben")
+                    fehler += 1
+                    continue
+                print(f"   Vorarbeit-Tags gesetzt und zurückgelesen: {', '.join(tag + ' @ ' + pid.split('/')[-1] for pid, tag in fehlt)}")
+                w_nach = hub_waisen(gql, handle, neu, items)   # ohne Simulation und frisch geholt: die Wahrheit nach dem Setzen
+                if not w_nach or w_nach[0] != 0:
+                    print("   ⛔ nach der Vorarbeit " + ("nicht prüfbar" if not w_nach else f"noch {w_nach[0]} Waisen ({'; '.join(w_nach[1])})") + " → nicht geschrieben")
+                    fehler += 1
+                    continue
         if not SCHARF:
             continue
         try:
@@ -399,42 +674,57 @@ def hauptlauf():
             continue
         print("   Regeln geschrieben und zurückgelesen; warte auf die Neuberechnung …", flush=True)
         n2 = n
-        for _ in range(48):   # bis 12 min
-            time.sleep(15)
+        verlauf = []
+        for _ in range(WARTE_RUNDEN):   # Vorgabe bis 12 min (48 × 15 s)
+            time.sleep(WARTE_SEKUNDEN)
             st2 = lesen(gql, handle)
-            if st2 and st2[3] <= GRENZE - 100:
+            if st2:
+                verlauf.append(st2[3])
                 n2 = st2[3]
+            if spanne:
+                # Hub: die alte Bedingung («≤ GRENZE − 100») bricht bei 4'644 sofort ab, bevor Shopify neu gerechnet hat → Spanne UND stabil
+                if in_spanne(verlauf, spanne[0], spanne[1], STABIL):
+                    break
+            elif st2 and st2[3] <= GRENZE - 100:
                 break
-            n2 = st2[3] if st2 else n2
-        print(f"   {handle}: {n} → {n2} aktive Produkte ({'unter' if n2 < GRENZE else '⚠️ NOCH ÜBER'} {GRENZE})")
+        print(f"   {handle}: {n} → {n2} aktive Produkte ({'unter' if n2 < GRENZE else '⚠️ NOCH ÜBER'} {GRENZE}); Verlauf {verlauf[-6:]}")
+        if spanne and not in_spanne(verlauf, spanne[0], spanne[1], STABIL):
+            print(f"   ⚠️ Neuberechnung nach {WARTE_RUNDEN * WARTE_SEKUNDEN // 60} min nicht abgeschlossen (Spanne {spanne}, {STABIL}× gleicher Zähler verlangt) — "
+                  f"NICHT erneut schreiben; erst messen (c_pruefen.py --nachher). Rückweg: SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck {handle}")
+            fehler += 1
         if n2 < MIN_NACH:
-            print(f"   ⛔ nur noch {n2} (< {MIN_NACH}) — Schnitt zu gross, Rückweg: --zurueck")
+            print(f"   ⛔ nur noch {n2} (< {MIN_NACH}) — Schnitt zu gross, Rückweg: SCHARF=1 python3 automation/filtergrenze_reparieren.py --zurueck {handle}")
             fehler += 1
         fehler += 0 if n2 < GRENZE else 1
     return 1 if fehler else 0
 
 
-def zurueck():
+def zurueck(handles=None, alle=False):
+    """Rückweg: die jüngste Sicherung der GENANNTEN Handles zurückschreiben (08.12.2026: sonst würden mit dem Hub auch fur-ihn/schmuck-uhren/wohnen-dekoration zurückgedreht).
+    Ohne Handle und ohne --alle: Abbruch. Ohne SCHARF=1: nur anzeigen, was zurückgeschrieben würde."""
     from kaufwille_zeile import gql
+    if not handles and not alle:
+        print("Handle fehlt: --zurueck <handle> [<handle> …]  (z. B. elektronik-technik); --alle = jede Kollektion im PLAN. Nichts wiederhergestellt.")
+        return 2
     try:
         alt = json.load(open(SICHERUNG, encoding="utf-8"))
     except (OSError, ValueError) as e:
         print(f"Sicherung unlesbar ({e}) → nichts wiederhergestellt")
         return 1
-    juengste = {}
-    for k, v in alt.items():
-        if "@" in k:
-            h, t = k.split("@", 1)
-            if h not in juengste or t > juengste[h][0]:
-                juengste[h] = (t, v)
+    juengste = waehle_sicherungen(alt, None if alle else set(handles), set(PLAN) | set(KIND_ERWEITERN))
     fehler = 0
+    for h in (handles or []):
+        if h not in juengste:
+            print(f"{h}: keine Sicherung in {os.path.relpath(SICHERUNG, REPO)} (oder Handle nicht im PLAN) → nichts wiederhergestellt")
+            fehler += 1
     for h, (t, satz) in juengste.items():
-        if h not in PLAN and h not in KIND_ERWEITERN:
-            continue
         st = lesen(gql, h)
         if not st:
             print(f"{h}: Kollektion nicht lesbar → übersprungen")
             fehler += 1
+            continue
+        if not SCHARF:
+            print(f"[TROCKEN] {h}: würde Stand {t} wiederherstellen ({len(satz['rules'])} Regeln, {'ODER' if satz['appliedDisjunctively'] else 'UND'}); mit SCHARF=1 schreiben")
             continue
         err, zr = schreiben(gql, st[0], satz)
         ok = not err and zr and gleich(zr, satz)
@@ -447,7 +737,7 @@ def selbsttest():
     import tempfile
     import types
     quelle = open(os.path.abspath(__file__), encoding="utf-8").read()
-    OD = {"appliedDisjunctively": True, "rules": [{"column": "TYPE", "relation": "EQUALS", "condition": "Herrenmode"},
+    OD0 = {"appliedDisjunctively": True, "rules": [{"column": "TYPE", "relation": "EQUALS", "condition": "Herrenmode"},
                                                   {"column": "TYPE", "relation": "EQUALS", "condition": "Herrenschuhe"},
                                                   {"column": "TAG", "relation": "EQUALS", "condition": "herrenuhr"}]}
     MENUE = [{"url": "https://x/collections/schmuck-uhren", "items": [
@@ -458,6 +748,7 @@ def selbsttest():
 
     def faelle(m):
         f = []
+        OD = copy.deepcopy(OD0)   # frisch je Aufruf: der Mutant «Eingabe wird verändert» zerstörte sonst die gemeinsame Vorlage und liess alle späteren Mutanten vacuous «erkannt» wirken (08.12.2026)
         neu, k = m.entferne_regel(OD, "TYPE", "herrenschuhe")
         if k != 1 or [r["condition"] for r in neu["rules"]] != ["Herrenmode", "herrenuhr"]:
             f.append(f"A Regel (gross/klein egal) entfernen: {k} {neu['rules']}")
@@ -520,6 +811,123 @@ def selbsttest():
         except RuntimeError:
             if open(m.SICHERUNG, encoding="utf-8").read() != "{kaputt":
                 f.append("K3 unlesbare Sicherung wurde trotz Ablehnung verändert")
+        # ── 08.12.2026 Hub-Schnitt: Gruppen L–R ──
+        hub = m.und_satz(m.HUB_REGELN)
+        ps = [{"id": "1", "status": "ACTIVE", "title": "Smartwatch Pro", "productType": "Uhren", "tags": ["elektronik"]},
+              {"id": "2", "status": "ACTIVE", "title": "Powerbank 10000", "productType": "Elektronik", "tags": ["Elektronik"]},
+              {"id": "3", "status": "ACTIVE", "title": "Fitness-Tracker Band", "productType": "Uhren", "tags": ["elektronik", "such-smartband"]},
+              {"id": "4", "status": "DRAFT", "title": "Powerbank Entwurf", "productType": "Elektronik", "tags": ["elektronik"]},
+              {"id": "5", "status": "ACTIVE", "title": "Rolladenmotor", "productType": "Wohnen & Deko", "tags": ["sort-smart-home-geraete"]},
+              {"id": "6", "status": "ACTIVE", "title": "Kopfhörer", "productType": "Elektronik", "tags": ["elektronik", "sort-smartwatches"]}]
+        # L Schätzung: TITLE (Teilstring, gross/klein egal), nur ACTIVE, UND-Satz; nicht auswertbar → None; TAG-Satz braucht keinen Titel
+        if m.zaehle_produkte(ps, hub) != 1:
+            f.append(f"L1 Hub-Satz auf 6 Produkte: erwartet 1 (nur «Powerbank 10000»), ist {m.zaehle_produkte(ps, hub)}")
+        t_enth = {"appliedDisjunctively": False, "rules": [{"column": "TITLE", "relation": "CONTAINS", "condition": "POWERBANK"}]}
+        t_gleich = {"appliedDisjunctively": False, "rules": [{"column": "TITLE", "relation": "EQUALS", "condition": "powerbank 10000"}]}
+        t_nicht_gleich = {"appliedDisjunctively": False, "rules": [{"column": "TITLE", "relation": "NOT_EQUALS", "condition": "powerbank 10000"}]}
+        if (m.zaehle_produkte(ps, t_enth), m.zaehle_produkte(ps, t_gleich), m.zaehle_produkte(ps, t_nicht_gleich)) != (1, 1, 4):
+            f.append(f"L2 TITLE enthält/gleich/nicht gleich: erwartet (1, 1, 4), ist {(m.zaehle_produkte(ps, t_enth), m.zaehle_produkte(ps, t_gleich), m.zaehle_produkte(ps, t_nicht_gleich))}")
+        if m.zaehle_produkte([{"status": "ACTIVE", "tags": ["a"]}], t_enth) is not None:
+            f.append("L3 TITLE-Regel ohne Titel im Export muss None liefern (nicht raten)")
+        if m.zaehle_produkte([{"status": "ACTIVE", "tags": ["a"]}], {"appliedDisjunctively": True, "rules": [{"column": "TAG", "relation": "EQUALS", "condition": "A"}]}) != 1:
+            f.append("L4 TAG-Satz braucht keinen Titel (gross/klein egal)")
+        if m.zaehle_produkte(ps, {"appliedDisjunctively": True, "rules": [{"column": "VENDOR", "relation": "EQUALS", "condition": "x"}]}) is not None:
+            f.append("L5 unbekannte Spalte muss None liefern")
+        d2 = tempfile.mkdtemp()
+        pj, pz = os.path.join(d2, "katalog.json"), os.path.join(d2, "export.jsonl")
+        json.dump({"stand": "x", "produkte": ps}, open(pj, "w", encoding="utf-8"))
+        open(pz, "w", encoding="utf-8").write("\n".join(json.dumps(x) for x in ps) + "\n")
+        if (m.zaehle_export(hub, pj), m.zaehle_export(hub, pz), m.zaehle_export(hub, os.path.join(d2, "fehlt.json"))) != (1, 1, None):
+            f.append("L6 Export lesen: Objekt-Format, Zeilen-Format, fehlende Datei → (1, 1, None)")
+        open(pz, "w", encoding="utf-8").write("kein json\n")
+        if m.zaehle_export(hub, pz) is not None:
+            f.append("L7 unlesbarer Export muss None liefern")
+        # M Waisen: Produkte, die der neue Satz nicht trifft; Vorarbeit-Simulation; nicht auswertbar zählt als «fällt»
+        wp = [{"id": "a", "title": "Powerbank", "productType": "Elektronik", "tags": ["elektronik"]},
+              {"id": "b", "title": "Rolladenmotor", "productType": "Wohnen & Deko", "tags": ["sort-smart-home-geraete"]},
+              {"id": "c", "title": "Smartwatch X", "productType": "Uhren", "tags": ["elektronik"]},
+              {"id": "d", "productType": "", "tags": ["elektronik"]}]
+        if [x["id"] for x in m.ausserhalb_regel(wp, hub)] != ["b", "c", "d"]:
+            f.append(f"M1 fallende Produkte: erwartet b, c, d (d = Titel fehlt = nicht auswertbar), ist {[x['id'] for x in m.ausserhalb_regel(wp, hub)]}")
+        if [x["id"] for x in m.ausserhalb_regel(wp, hub, {"b": ["elektronik"]})] != ["c", "d"]:
+            f.append("M2 Vorarbeit-Simulation: b trägt das Tag schon → nur c und d fallen")
+        # N Warte-Bedingung: Spanne UND stabil (die alte «≤ GRENZE − 100» brach bei 4'644 sofort ab)
+        fn = [(m.in_spanne([4644, 4644], 3300, 3700), False), (m.in_spanne([3470, 3425, 3425], 3300, 3700), True), (m.in_spanne([3425], 3300, 3700), False),
+              (m.in_spanne([3425, 3425, 3426], 3300, 3700), False), (m.in_spanne([3425, 3425, 3425], 3300, 3700, 3), True), (m.in_spanne([3470, 3425, 3425], 3300, 3700, 3), False),
+              (m.in_spanne([3200, 3200], 3300, 3700), False), (m.in_spanne([3300, 3300], 3300, 3700), True), (m.in_spanne([3700, 3700], 3300, 3700), True),
+              (m.in_spanne([3701, 3701], 3300, 3700), False), (m.in_spanne([], 3300, 3700), False)]
+        for i, (ist, soll) in enumerate(fn):
+            if ist is not soll:
+                f.append(f"N{i + 1} in_spanne Fall {i + 1}: erwartet {soll}, ist {ist}")
+        # O Rückweg: jüngste Sicherung, NUR der genannten Handles (und nur PLAN-Handles)
+        alt = {"fur-ihn@2026-10-22T20:00": 1, "fur-ihn@2026-10-22T21:00": 2, "elektronik-technik@2026-12-08T05:30": 3,
+               "elektronik-technik@2026-12-08T05:10": 4, "kaputt": 5, "schuhe@2026-12-01T10:00": 6}
+        if m.waehle_sicherungen(alt, {"elektronik-technik"}) != {"elektronik-technik": ("2026-12-08T05:30", 3)}:
+            f.append(f"O1 nur der Hub, jüngste Sicherung: {m.waehle_sicherungen(alt, {'elektronik-technik'})}")
+        if m.waehle_sicherungen(alt).get("fur-ihn") != ("2026-10-22T21:00", 2) or "kaputt" in m.waehle_sicherungen(alt):
+            f.append("O2 ohne Handle-Filter: jüngste je Handle, Schlüssel ohne «@» ignorieren")
+        if sorted(m.waehle_sicherungen(alt, None, {"fur-ihn", "elektronik-technik"})) != ["elektronik-technik", "fur-ihn"]:
+            f.append("O3 nur Handles aus dem PLAN (schuhe steht nicht drin)")
+        # P Hub-Plan: Basis + genau die gespiegelten NICHT-Bedingungen, jede = Negation der positiven Kind-Regel, ≤ 60 Bedingungen, kein TYPE
+        nots = m.HUB_REGELN[1:]
+        if m.HUB_REGELN[0] != ("TAG", "EQUALS", "elektronik") or set(nots) != set(m.HUB_SPIEGEL) or len(set(nots)) != len(nots):
+            f.append("P1 HUB_REGELN = Basis + genau die Schlüssel von HUB_SPIEGEL (jede NICHT-Bedingung gespiegelt, keine doppelt)")
+        for (c1, r1, k1), (kind, (c2, r2, k2)) in m.HUB_SPIEGEL.items():
+            if c1 != c2 or k1.lower() != k2.lower() or {r1, r2} not in ({"NOT_EQUALS", "EQUALS"}, {"NOT_CONTAINS", "CONTAINS"}) or not kind:
+                f.append(f"P2 Spiegel {(c1, r1, k1)} ist nicht die Negation von {(c2, r2, k2)} im Kind {kind}")
+        if len(m.HUB_REGELN) > m.SHOPIFY_MAX_BEDINGUNGEN or any(c == "TYPE" for c, _, _ in m.HUB_REGELN):
+            f.append("P3 höchstens 60 Bedingungen, keine TYPE-Bedingung am Hub (sonst sperrt produkttyp_vereinheitlichen)")
+        lo, hi = m.ERWARTET_SPANNE.get(m.HUB, (0, 0))
+        if m.PLAN.get(m.HUB, ("", None))[0] != "und" or not 0 < lo < hi <= m.GRENZE - m.RESERVE_MIN or m.und_satz(m.PLAN[m.HUB][1])["appliedDisjunctively"]:
+            f.append("P4 PLAN[Hub] = UND-Satz, ERWARTET_SPANNE unterhalb von GRENZE − RESERVE_MIN")
+        if [t for _, t in m.VORARBEIT_TAGS.get(m.HUB, [])] != ["elektronik"] or not m.VORARBEIT_TAGS[m.HUB][0][0].startswith("gid://shopify/Product/"):
+            f.append("P5 Vorarbeit-Tag = die Basis-Bedingung «elektronik» an einem Produkt-GID")
+        # Q hub_waisen mit Attrappe: Abfrage = Hub + aktiv + minus jedes Kind, Seiten, Auswertung, fail-closed
+        MENUE_Q = [{"url": "/collections/hub", "items": [{"url": "/collections/kind-a", "items": []}, {"url": "/collections/kind-b", "items": []}, {"url": "/collections/weg", "items": []}]}]
+        ids_q = {"hub": 1, "kind-a": 2, "kind-b": 3}
+        seiten, abfragen = {None: ([{"id": "gid://shopify/Product/10", "title": "Powerbank", "productType": "Elektronik", "tags": ["elektronik"]},
+                                    {"id": "gid://shopify/Product/11", "title": "Rolladenmotor", "productType": "Wohnen & Deko", "tags": ["x"]}], "c1"),
+                            "c1": ([{"id": "gid://shopify/Product/12", "title": "Smartwatch Z", "productType": "Uhren", "tags": ["elektronik"]}], None)}, []
+
+        def gql_q(q, v=None):
+            if "collectionByIdentifier" in q:
+                return {"a%s" % k[1:]: ({"id": "gid://shopify/Collection/%d" % ids_q[h]} if h in ids_q else None) for k, h in v.items()}
+            abfragen.append(v["q"])
+            nodes, nxt = seiten[v.get("c")]
+            return {"products": {"pageInfo": {"hasNextPage": bool(nxt), "endCursor": nxt}, "nodes": nodes}}
+        w = m.hub_waisen(gql_q, "hub", hub, items=MENUE_Q)
+        if not w or w[0] != 2 or w[2] != 3 or abfragen[:1] != ["collection_id:1 status:active -collection_id:2 -collection_id:3"]:
+            f.append(f"Q1 hub_waisen: erwartet (2 Waisen, 3 ohne Kind) und Abfrage mit Hub + aktiv + -Kind-a -Kind-b, ist {w} / {abfragen[:1]}")
+        w = m.hub_waisen(gql_q, "hub", hub, items=MENUE_Q, vorarbeit={"gid://shopify/Product/11": ["elektronik"]})
+        if not w or w[0] != 1:
+            f.append(f"Q2 hub_waisen mit simuliertem Vorarbeit-Tag: erwartet 1 (nur die Smartwatch), ist {w}")
+        if m.hub_waisen(gql_q, "hub", hub, items=[]) is not None or m.hub_waisen(gql_q, "gibt-es-nicht", hub, items=MENUE_Q) is not None:
+            f.append("Q3 Menü leer / Handle nicht im Menü → None (nicht prüfbar, nie «0 Waisen»)")
+        if m.hub_waisen(gql_q, "hub", hub, items=MENUE_Q, limit=2) is not None:
+            f.append("Q4 mehr Produkte ohne Kind als das Limit → None (fail-closed)")
+        w5, w6 = m.hub_waisen(None, "hub", hub, produkte=wp[:3]), m.hub_waisen(None, "hub", hub, vorarbeit={"b": ["elektronik"]}, produkte=wp[:3])
+        if not w5 or not w6 or (w5[0], w5[2], w6[0]) != (2, 3, 1):
+            f.append(f"Q5 bereits geholte Produkte ohne gql auswerten (mit/ohne Vorarbeit): erwartet (2, 3, 1), ist {w5} / {w6}")
+        # R Vorarbeit-Tags: fehlend erkennen, setzen, separat zurücklesen; Fehler zählen
+        gid = m.VORARBEIT_TAGS[m.HUB][0][0]
+        zustand = {"tags": ["sort-x"], "fehler": False}
+
+        def gql_r(q, v=None):
+            if "tagsAdd" in q:
+                if zustand["fehler"]:
+                    return {"tagsAdd": {"node": {"id": gid}, "userErrors": [{"message": "nein"}]}}
+                zustand["tags"] = zustand["tags"] + v["t"]
+                return {"tagsAdd": {"node": {"id": gid}, "userErrors": []}}
+            return {"node": {"id": gid, "tags": zustand["tags"]} if v["i"] == gid else None}
+        if m.vorarbeit_fehlt(gql_r, m.HUB) != [(gid, "elektronik")]:
+            f.append("R1 fehlendes Vorarbeit-Tag muss erkannt werden")
+        if m.vorarbeit_setzen(gql_r, [(gid, "elektronik")]) != 0 or m.vorarbeit_fehlt(gql_r, m.HUB) != []:
+            f.append("R2 Setzen + Rücklesen: 0 Fehler, danach nichts mehr fehlend")
+        zustand.update(tags=["sort-x"], fehler=True)
+        if m.vorarbeit_setzen(gql_r, [(gid, "elektronik")]) != 1:
+            f.append("R3 userErrors müssen als Fehler zählen")
+        if m.vorarbeit_fehlt(lambda q, v=None: {"node": None}, m.HUB) is not None:
+            f.append("R4 Produkt nicht lesbar → None (fail-closed)")
         return f
     fehler = faelle(sys.modules[__name__])
     mut = [("UND-Satz wird gekürzt", 'if not neu.get("appliedDisjunctively"):', "if False:"),
@@ -529,11 +937,31 @@ def selbsttest():
            ("gleich() ignoriert UND/ODER", "(bool(s[\"appliedDisjunctively\"]), sorted(", "(True, sorted("),
            ("gleich() ignoriert die Beziehung", '(r["column"], r["relation"], r["condition"].lower())', '(r["column"], "", r["condition"].lower())'),
            ("Teilbaum nimmt alle Punkte", 'if m and m.group(1) == handle:', "if m:"),
-           ("Abfrage ohne aktiv-Filter", ' status:active %s" % (feld', ' %s" % (feld'),
+           ("Abfrage ohne aktiv-Filter", " status:active %s' % (feld", " %s' % (feld"),   # 08.12.2026: die alte Fundstelle stand nur in dieser Liste, der Mutant änderte nie den Code
            ("UND-Satz mit mehreren Regeln wird erweitert", 'if not neu.get("appliedDisjunctively") and len(neu["rules"]) != 1:', "if False:"),
            ("Ergänzen nicht idempotent", "    if any(r[\"column\"] == column and r[\"relation\"] == relation", "    if False and any(r[\"column\"] == column and r[\"relation\"] == relation"),
            ("unlesbare Sicherung wird ersetzt", '    except (OSError, ValueError) as e:\n        raise RuntimeError("Sicherungsdatei unlesbar, nicht überschrieben: %s" % e) from e',
-            "    except (OSError, ValueError):\n        alt = {}")]
+            "    except (OSError, ValueError):\n        alt = {}"),
+           # 08.12.2026 Hub-Schnitt
+           ("TITLE wird ignoriert", '        if titel is None:\n            return None\n        ist = (titel == c) if', '        ist = True if titel is None else (titel == c) if'),
+           ("TITLE enthält = gleich", '(titel == c) if r["relation"] in ("EQUALS", "NOT_EQUALS") else (c in titel)', '(titel == c)'),
+           ("Bedingung gross/klein", '    c = r["condition"].lower()\n    if r["column"] == "TAG":', '    c = r["condition"]\n    if r["column"] == "TAG":'),
+           ("Entwürfe zählen mit", '        if p.get("status") != "ACTIVE":\n            continue\n        titel = p["title"]', '        titel = p["title"]'),
+           ("Nicht auswertbar zählt als treffend", '        if ok is None:\n            return None\n        n += 1 if ok else 0', '        n += 1 if ok else 0'),
+           ("Waisen werden ignoriert", '        if not regel_erfuellt(satz, tags, (p.get("productType") or "").lower(), titel):\n            out.append(p)', '        if False:\n            out.append(p)'),
+           ("Vorarbeit wird nicht simuliert", '    tags |= {t.lower() for t in (vorarbeit or {}).get(p.get("id"), [])}', '    tags |= set()'),
+           ("Nicht auswertbar fällt nicht", '        if not regel_erfuellt(satz, tags, (p.get("productType") or "").lower(), titel):', '        if regel_erfuellt(satz, tags, (p.get("productType") or "").lower(), titel) is False:'),
+           ("Kinder werden nicht negiert", '" ".join("-collection_id:" + i for i in ids))\n    produkte, cur', '" ".join("" + i for i in ids))\n    produkte, cur'),
+           ("Nicht prüfbar = 0 Waisen", '    items = items if items is not None else menue_items(gql)\n    if not items:\n        return None\n    kinder = [h for h in teilbaum(items, handle) if h != handle]\n    if not kinder:\n        return None\n    gefunden = ', '    items = items if items is not None else menue_items(gql)\n    if not items:\n        return []\n    kinder = [h for h in teilbaum(items, handle) if h != handle]\n    if not kinder:\n        return []\n    gefunden = '),
+           ("Limit wird ignoriert", '        if len(produkte) > limit:\n            return None\n', ''),
+           ("alte Warte-Bedingung", '    return len(set(letzte)) == 1 and lo <= letzte[-1] <= hi', '    return letzte[-1] <= 4900'),
+           ("Stabilität wird ignoriert", '    return len(set(letzte)) == 1 and lo <= letzte[-1] <= hi', '    return lo <= letzte[-1] <= hi'),
+           ("Rückweg ohne Handle-Filter", '        if handles is not None and h not in handles:\n            continue\n', ''),
+           ("Rückweg ohne PLAN-Filter", '        if erlaubt is not None and h not in erlaubt:\n            continue\n', ''),
+           ("Rückweg nimmt die älteste", '        if h not in juengste or t > juengste[h][0]:', '        if h not in juengste or t < juengste[h][0]:'),
+           ("Spiegel unvollständig", '    ("TAG", "NOT_EQUALS", "sort-smartebrillen"): ("smarte-brillen-ki", ("TAG", "EQUALS", "sort-smartebrillen")),\n', ''),
+           ("Vorarbeit-Fehler zählen nicht", '        if r["userErrors"] or not p or tag.lower() not in [t.lower() for t in p["tags"]]:\n            fehler += 1', '        if False:\n            fehler += 1'),
+           ("Vorarbeit nicht lesbar = nichts fehlt", '        if not p:\n            return None\n        if tag.lower()', '        if not p:\n            continue\n        if tag.lower()')]
     erkannt = 0
     for name, alt, ers in mut:
         if quelle.count(alt) < 1:   # ersetzt wird die ERSTE Fundstelle = der echte Code (die Mutantenliste steht weiter unten)
@@ -553,7 +981,7 @@ def selbsttest():
     if fehler:
         print("SELBSTTEST FEHLGESCHLAGEN:\n  " + "\n  ".join(fehler))
         return 1
-    print(f"SELBSTTEST OK: 11 Fallgruppen, {erkannt}/{len(mut)} Mutanten erkannt")
+    print(f"SELBSTTEST OK: 18 Fallgruppen, {erkannt}/{len(mut)} Mutanten erkannt")
     return 0
 
 
@@ -561,5 +989,5 @@ if __name__ == "__main__":
     if "--selbsttest" in sys.argv:
         sys.exit(selbsttest())
     if "--zurueck" in sys.argv:
-        sys.exit(zurueck())
+        sys.exit(zurueck([a for a in sys.argv[sys.argv.index("--zurueck") + 1:] if not a.startswith("--")], "--alle" in sys.argv))
     sys.exit(hauptlauf())

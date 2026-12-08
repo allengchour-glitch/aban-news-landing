@@ -11,7 +11,9 @@ automation/groessenwert_normieren.py) und ein Wächter, der auffällt, wenn die 
 
 WAS ER MELDET (⚠️):
   · eine nicht leere Kollektion zeigt GAR KEINE Filter (Shopify blendet ab 5'000 Produkten alle aus, oder Search & Discovery ist aus/entfernt)
-  · der Hub `elektronik-technik` nähert sich der 5'000-Grenze (ab 4'800 sichtbaren Produkten — dieselbe Schwelle wie filtergrenze_wache.py)
+  · der Hub `elektronik-technik` nähert sich der 5'000-Grenze: ℹ️ ab 4'000 sichtbaren Produkten (nur ein Zusatz in der ok-Zeile: die Reserve von 1'000 ist weg → Stufe 2 der Leiter
+    vorbereiten), ⚠️ ab 4'300 (Stufe 2 jetzt; dieselben Schwellen wie filtergrenze_wache.SCHWELLE). Seit dem Hub-Schnitt vom 08.12.2026 (4'644 → 3'425, UND-Umbau, Plan
+    dropship/elektronik-hub-0812/c_plan.md) stand die alte Schwelle 4'800 für einen Tageslauf zu spät: bei 11 neuen Produkten je Stunde sind es dort nur noch 0,7 Tage
   · ein Filter einer Kollektion mit weniger als 1'000 sichtbaren Produkten zeigt 100 Werte = die Obergrenze von Shopify (Werte fehlen still; so stand es am
     07.12. bei «Grösse» auf /collections/uhrenarmbaender-smartwatch: mindestens 126 verschiedene Rohwerte gezählt, 100 sichtbar; nach der mm-Normierung 60)
   · ≥ 25 verschiedene «Grösse»-Werte stehen noch in einer Schreibweise, die automation/groessenwert_normieren.py umschreiben würde (der Normierer läuft täglich;
@@ -39,7 +41,8 @@ sys.path.insert(0, os.path.join(REPO, "automation"))
 SHOP = "au3j0y-hq.myshopify.com"
 HUB = "elektronik-technik"
 GRENZE = 5000          # Shopify blendet bei Kollektionen mit mehr Produkten ALLE Filter aus (Hilfe: «more than 5,000 products»)
-WARN_HUB = 4800        # wie automation/filtergrenze_wache.py
+WARN_HUB = 4300        # ⚠️ — wie automation/filtergrenze_wache.SCHWELLE (08.12.2026: vorher 4'800); bei 11 neuen Produkten je Stunde noch 2,7 Tage bis 5'000
+INFO_HUB = 4000        # ℹ️ — die Reserve von 1'000 unter der Grenze ist aufgebraucht (zeile() hängt einen Hinweis an)
 WERTE_MAX = 100        # Shopify zeigt höchstens 100 Werte je Filter
 GROSS = 1000           # Sammelseiten ab so vielen sichtbaren Produkten (Hub, «Nach Anschluss», Bluetooth) laufen bei «Kategorie» naturgemäss an den 100er-Deckel: nur Info
 REST_MAX = 25          # verschiedene Grösse-Werte, die der Normierer noch umschreiben würde
@@ -170,7 +173,8 @@ def bewerte(daten, norm=None):
         if h == HUB and x.get("produkte") is not None:
             hub_n = x["produkte"]
             if hub_n >= WARN_HUB:
-                warn.append(f"{h}: {_z(hub_n)} sichtbare Produkte — ab {_z(GRENZE)} blendet Shopify ALLE Filter aus (Regeln kürzen: automation/filtergrenze_reparieren.py)")
+                warn.append(f"{h}: {_z(hub_n)} sichtbare Produkte — ab {_z(GRENZE)} blendet Shopify ALLE Filter aus; Leiter Stufe 2 jetzt schreiben "
+                            f"(dropship/elektronik-hub-0812/c_plan.md §11, automation/filtergrenze_reparieren.py: NUR={HUB}, erst Trockenlauf)")
         for f in x["filter"]:
             if f["n"] >= WERTE_MAX:
                 gross = (x.get("produkte") or 0) >= GROSS
@@ -189,8 +193,10 @@ def bewerte(daten, norm=None):
 
 def zeile(info):
     hub = _z(info["hub"]) if info["hub"] is not None else "?"
+    nah = (f" · ℹ️ Hub ab {_z(INFO_HUB)}: Reserve unter {_z(GRENZE - INFO_HUB)} (Leiter Stufe 2 vorbereiten, c_plan.md §11)"
+           if info["hub"] is not None and info["hub"] >= INFO_HUB else "")
     return (f"ELEKTRONIK-FILTER: ok — {info['kollektionen']} Kollektionen mit Filtern, Hub {hub} von {_z(GRENZE)} Produkten, "
-            f"Grösse-Restschreibweisen {info['rest']} (Grenze {REST_MAX}), Sammelseiten-Filter am 100er-Deckel {info['abgeschnitten_gross']} (nur Info)")
+            f"Grösse-Restschreibweisen {info['rest']} (Grenze {REST_MAX}), Sammelseiten-Filter am 100er-Deckel {info['abgeschnitten_gross']} (nur Info){nah}")
 
 
 def reihenfolge_stand(labels):
@@ -255,28 +261,37 @@ def _k(h, produkte=100, filter_=None, leer=False, **kw):
 def selbsttest():
     fehler = []
 
+    n_pruefungen = [0]
+
     def pruefe(name, bed):
+        n_pruefungen[0] += 1
         if not bed:
             fehler.append(name)
     norm = lambda w, alle: "x" if re.search(r"MM$|to|or", w) else None   # Ersatz für den Normierer: «…MM», «…to…», «…or…» gelten als umzuschreiben
     # 1. alles in Ordnung → keine Warnung
-    w, i = bewerte([_k(HUB, 4641), _k("handy-zubehoer", 648)], norm)
-    pruefe("ok-Fall ohne Warnung", w == [] and i["kollektionen"] == 2 and i["hub"] == 4641)
+    w, i = bewerte([_k(HUB, 3425), _k("handy-zubehoer", 648)], norm)
+    pruefe("ok-Fall ohne Warnung", w == [] and i["kollektionen"] == 2 and i["hub"] == 3425)
     # 2. Filter ganz weg (nicht leere Kollektion) → Warnung; leere Kollektion → keine
     w, _ = bewerte([_k("gaming", 376, filter_=[])], norm)
     pruefe("Filter fehlen ganz → Warnung", len(w) == 1 and "GAR KEINE" in w[0])
     w, _ = bewerte([_k("gaming", 0, filter_=[], leer=True)], norm)
     pruefe("leere Kollektion → keine Warnung", w == [])
     # 3. Hub-Grenze
-    w, _ = bewerte([_k(HUB, 4799)], norm)
-    pruefe("Hub 4'799 → keine Warnung", w == [])
+    w, i = bewerte([_k(HUB, 3999)], norm)
+    pruefe("Hub 3'999 → keine Warnung, keine Info", w == [] and "ℹ️" not in zeile(i))
+    w, i = bewerte([_k(HUB, 4000)], norm)
+    pruefe("Hub 4'000 → keine Warnung, aber ℹ️ in der ok-Zeile", w == [] and "ℹ️" in zeile(i) and zeile(i).startswith("ELEKTRONIK-FILTER: ok"))
+    w, i = bewerte([_k(HUB, 4299)], norm)
+    pruefe("Hub 4'299 → keine Warnung, ℹ️", w == [] and "ℹ️" in zeile(i))
+    w, _ = bewerte([_k(HUB, 4300)], norm)
+    pruefe("Hub 4'300 → Warnung mit Stufe 2", len(w) == 1 and "5'000" in w[0] and "Stufe 2" in w[0])
     w, _ = bewerte([_k(HUB, 4800)], norm)
     pruefe("Hub 4'800 → Warnung", len(w) == 1 and "5'000" in w[0])
     w, _ = bewerte([_k("handy-zubehoer", 4900)], norm)
     pruefe("Grenze gilt nur für den Hub", w == [])
     # 4. 100er-Deckel: Hub nur Info, sonst Warnung
     deckel = [{"id": "filter.p.t.category", "label": "kategorie", "n": 100, "werte": [(f"K{i}", 5) for i in range(100)]}]
-    w, i = bewerte([_k(HUB, 4641, filter_=deckel)], norm)
+    w, i = bewerte([_k(HUB, 3425, filter_=deckel)], norm)
     pruefe("Hub am Deckel → nur Info", w == [] and i["abgeschnitten_gross"] == 1)
     w, i = bewerte([_k("elektronik-nach-anschluss", 1589, filter_=deckel)], norm)
     pruefe("Sammelseite 1'589 am Deckel → nur Info", w == [] and i["abgeschnitten_gross"] == 1)
@@ -307,8 +322,8 @@ def selbsttest():
     w, i = bewerte([{"handle": "x", "fehler": "keine Kollektion"}, _k("gaming", 10)], norm)
     pruefe("nicht lesbar → Warnung", len(w) == 1 and "nicht lesbar" in w[0] and i["kollektionen"] == 1)
     # 7. Zeilenform
-    _, i = bewerte([_k(HUB, 4641)], norm)
-    pruefe("ok-Zeile", zeile(i).startswith("ELEKTRONIK-FILTER: ok — 1 Kollektionen") and "4'641 von 5'000" in zeile(i))
+    _, i = bewerte([_k(HUB, 3425)], norm)
+    pruefe("ok-Zeile", zeile(i).startswith("ELEKTRONIK-FILTER: ok — 1 Kollektionen") and "3'425 von 5'000" in zeile(i) and "ℹ️" not in zeile(i))
     # 7b. Reihenfolge-Empfehlung
     pruefe("Reihenfolge wie vorher (07.12.) → nicht erfüllt", reihenfolge_stand(["Verfügbarkeit", "Preis", "Produkttyp", "Farbe", "Grösse", "kategorie"])[0] is False)
     pruefe("Reihenfolge nach Empfehlung → erfüllt", reihenfolge_stand(["kategorie", "Preis", "Farbe", "Grösse", "Produkttyp", "Verfügbarkeit"])[0] is True)
@@ -319,7 +334,7 @@ def selbsttest():
     pruefe("Normierer erkennt «38MM»", rest_schreibweisen(["38MM", "38 mm", "L"]) == {"38MM"})
     for f in fehler:
         print(f"{WARN} SELBSTTEST elektronik_filter_wache: {f}")
-    print(f"SELBSTTEST elektronik_filter_wache: 26 Prüfungen, {len(fehler)} Fehler")
+    print(f"SELBSTTEST elektronik_filter_wache: {n_pruefungen[0]} Prüfungen, {len(fehler)} Fehler")
     return 1 if fehler else 0
 
 

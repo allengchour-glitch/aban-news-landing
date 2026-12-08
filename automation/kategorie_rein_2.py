@@ -102,6 +102,9 @@ PULLI_ECHT = (r"pullover|\bpullis?\b|sweater|sweatshirt|sweatjacke|hoodie|hoody|
 MUETZE_ECHT = (r"mütze|beanie|schals?\b|stirnband|stirnbänder|ohrenwärmer|ohrenschützer|balaclava|sturmhaube|halstuch|kopftuch|"
                r"\bstola\b|pashmina")
 
+# ⛔ `elektronik-technik` (Hub «Elektronik & Technik») NIEMALS in CFG aufnehmen: seine Regel (UND-Umbau: Tag elektronik UND NICHT die Familie «Smartwatches & Wearables», 08.12.2026,
+# dropship/elektronik-hub-0812/c_plan.md) verwaltet NUR automation/filtergrenze_reparieren.py (PLAN/HUB_REGELN). Ein CFG-Eintrag machte diesen Tageslauf zum Schreiber der Regel und
+# würde den Schnitt binnen 24 h überschreiben (Lehre sub-baby-kids 01.12.2026, s. u.) — der Hub stünde dann wieder über der Filtergrenze von 5'000 sichtbaren Produkten.
 CFG = {
     "sub-baby-kids": dict(
         tag="kat-kinder-baby",
