@@ -1,9 +1,9 @@
-# Weiterleitungen ins Leere — Stand 2026-12-07 12:46 UTC (FIX, Lauf 2026-12-07T1242)
+# Weiterleitungen ins Leere — Stand 2026-12-08 12:48 UTC (FIX, Lauf 2026-12-08T1248)
 
 Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Regel und Anlass: Kopf des Skripts.
 
-- Weiterleitungen gesamt: 1962
-- Ziel lebt: 1925 · zwei Sprünge (Kette): 0 · ins Leere: 3 (3 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
+- Weiterleitungen gesamt: 1972
+- Ziel lebt: 1935 · zwei Sprünge (Kette): 0 · ins Leere: 3 (3 tote Ziele) · Seiten/Blog/Datei (nicht geprüft): 34
 - Dieser Lauf: gedreht 1 · angelegt 1 · offen 2 · Fehler 0
 - Set → Einzelteil (gemeldet, nicht gedreht): 14 bestehende · 0 verworfene Zwillinge
 
@@ -16,11 +16,11 @@ Erzeugt von `automation/weiterleitung_ziel_wache.py` (täglich im Aufseher). Reg
 
 ## Neu angelegt (totes Ziel → Ersatz)
 
-- /products/s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408 → /collections/elektronik-technik (Kategorie aus Produkt)
+- /products/personalisierte-hip-hop-uhr-mit-strasssteinen-und-sternen-002688 → /collections/uhren (Kategorie aus Produkt)
 
 ## Gedreht
 
-- /products/4k-drohne-mit-3-seitiger-hindernisvermeidung-929408 : /products/s85-flugroboter-mit-4k-dualkamera-und-hinderni-929408 → /collections/elektronik-technik (Kategorie aus Produkt)
+- /products/personalisierte-hip-hop-uhr-mit-diamanten-und-002688 : /products/personalisierte-hip-hop-uhr-mit-strasssteinen-und-sternen-002688 → /collections/uhren (Kategorie aus Produkt)
 
 ## Set/Stück/«mit X» fehlt im Ziel — melden, nicht drehen (automation/bestandteil_regel.py)
 
