@@ -18857,3 +18857,10 @@ multifunktionales-sport-gesundheitsarmband-608700	2503130401581608900	7	7.01	ok	
 unisex-vielseitige-hiking-sneaker-617400	2607150331111618100	16	16.09	ok	landeseite
 outdoor-kompass-5atm-wasserdichte-smartwatch-619600	2503100528301619800	7	8.92	ok	landeseite
 smartwatch-mit-herzfrequenz-und-gesundheitsman-613200	2503070143141613600	7	7.55	ok	landeseite
+sicherheitsschuhe-fur-herren-stossfest-605300	2607130805301605800	16	21.30	ok	landeseite
+elegante-slip-on-herrenschuhe-mit-spitzer-kapp-600900	2607130509401601500	16	14.75	ok	landeseite
+smartwatch-mit-herzfrequenz-und-bluetooth-anru-612700	2503050325041612900	7	7.19	ok	landeseite
+leder-sneaker-mit-seitenreissverschluss-630000	2607120610571630700	16	12.10	ok	landeseite
+usb-feuerzeug-armbanduhr-aus-metall-621000	2503030958481621200	0	-	KEINE CH-Option → DRAFT	landeseite
+smartwatch-mit-amoled-display-nfc-622300	2502270802401622600	6	8.46	ok	landeseite
+freizeit-sneaker-fur-herren-mit-plateau-615500	2607120510281616800	16	13.43	ok	landeseite
