@@ -24,12 +24,33 @@
  *      des Verlaufs («quelle:bild»), sonst aus dem Präfix der Reel-ID, bei Posts ohne Reel-ID (YouTube, FB) über den Produkt-Handle
  *      der Caption, wenn genau eine Quelle dieses Produkt in der Queue hat. «quelle_je_kanal» = Median-Score je Kanal und Quelle,
  *      nur Posts ab 48 h — daran misst bild_reel_auswahl.py die Abbruchregel (Bild < 0,7 × Video).
+ *   8. (08.12.2026, C5-lernen — Messrunde «Automation + Social») HALTEN statt Aufrufe, Pinterest ohne Signal zählt nicht.
+ *      a) TikTok gibt jedem Post dieselbe Start-Stichprobe: Aufrufe 08.11.–07.12. (Metricool, 75 Posts) Median 234; die 69 Posts mit mehr
+ *         als 100 Aufrufen haben einen Variationskoeffizienten von 0,08 — sie tragen kein Signal, also lernte die Schleife aus Zufall (drei
+ *         Posts vom 30.09. mit 26–39 Tsd. Aufrufen bei nur 1,0–1,1 s Sehdauer galten als ×8). Was variiert, ist die mittlere Sehdauer
+ *         (Variationskoeffizient 0,53; die Videolänge trennt die Posts nach Sehdauer, Permutationstest p 0,03, nach Aufrufen nicht, p 0,90).
+ *         Jeder Beitrag mit Sehdauer trägt jetzt `halt`: TikTok Metricool `averageTimeWatched` (Sekunden mit Dezimalen), sonst
+ *         totalTimeWatched/viewCount = TKPO14/TKPO07 — NICHT TKPO15, die Kennzahl ist abgerundet ganzzahlig und machte aus «Ø 1,95 s» ein
+ *         «Ø 1,6 s, 64 % höchstens 1 s»; dazu Komplett-Sehrate (nur im Bericht, Einheit unklar: REST 0,0562 = MCP 5,6E-4) und Dauer.
+ *         Instagram: averageWatchTime, reelsSkipRate; Facebook: postVideoAvgTimeWatchedSeconds; YouTube-Shorts: averageViewDuration.
+ *         Der TikTok-Lernwert ln(rel) kommt, wo `halt` vorliegt (≥ 100 Aufrufe), aus der Sehdauer im Verhältnis zum Median der TikTok-Posts
+ *         gleicher Art (Video/Foto, ±21 Tage); sonst unverändert aus den Aufrufen (ein auf 14 Aufrufe gedrosselter Post bleibt ein
+ *         Warnzeichen). Instagram, Facebook und YouTube lernen weiter aus ihrem Score (auf Instagram verteilt die Plattform nach Halten:
+ *         Skip-Rate ↔ Aufrufe ρ −0,67); ihre Sehdauer steht im Block `halt`. `score`, `formate` und `quelle_je_kanal` (Leser:
+ *         bild_reel_auswahl.py) bleiben Aufrufe.
+ *      b) Pinterest: 471 von 1128 Beobachtungen (42 %) bei Median-Score 2–3 galten als «belastbar» (03–06 Uhr Gewicht 1,47 bei n 131).
+ *         Ein Kanal aus SIGNAL_KANAELE mit Median-Score < MIN_SIGNAL (20) zählt nicht in Themen/Hooks/Musik/Stimme/Quelle/Hashtags, seine
+ *         Zeitfenster-Zeilen sind nie «belastbar», und er steht unter `lernbasis` getrennt. Erreichen die Pins je Median 20, zählen sie
+ *         von selbst wieder. Die Pins bleiben im Betrieb (Betreiber 01.12.), nur ihre Gewichte zählen nicht.
+ *      c) Neu: `laenge` (TikTok-Dauer-Klassen), `hook_typ` (frage / du-ansprache / zahl / aussage), `halt` (je Kanal), `lernbasis`.
+ *         Alle alten Schlüssel und Eintragsfelder bleiben (nur additiv). Test: automation/social_lernen_halt_test.mjs (+ --mutationen).
  * Score (unverändert): Reichweite + 3·Likes + 5·Kommentare + 5·Speichern + 5·Teilen + 0,2·Views (IG);
  *   TikTok: Views + 3·Likes + 5·Kommentare + 5·Teilen; Pinterest: Impressionen + 5·Merken + 3·Pin-Klicks + 10·Ausgehende Klicks.
  *
  * ENV: DRY=1 (nur Tabelle zeigen, nichts schreiben) · TAGE=90 · N=150 (höchstens so viele IG-Posts) · K=3 · MIN_N=3 ·
  *      METRICOOL=0 (Metricool auslassen) · MIN_ALTER_H=24 · META_ACCESS_TOKEN (oder /tmp/meta_page_token) · IG_USER_ID (oder
- *      /tmp/meta_ig_id) · METRICOOL_USER_TOKEN (oder /tmp/metricool.env) · METRICOOL_USER_ID · METRICOOL_BLOG_ID
+ *      /tmp/meta_ig_id) · METRICOOL_USER_TOKEN (oder /tmp/metricool.env) · METRICOOL_USER_ID · METRICOOL_BLOG_ID ·
+ *      MIN_SIGNAL=20 · SIGNAL_KANAELE=pinterest · HALT_MIN_AUFRUFE_TIKTOK=100 · HALT_BODEN=0.25
  */
 import fs from 'node:fs';
 
@@ -41,6 +62,11 @@ const MIN_N = parseInt(process.env.MIN_N || '3', 10);
 const KAPPE = Math.log(8);
 const RAUSCH = 5;                   // Rauschboden: kleine Zahlen (Pins mit 0–10 Impressionen) erzeugen keine Riesen-Verhältnisse
 const MIN_ALTER_H = parseFloat(process.env.MIN_ALTER_H || '24');   // jüngere Posts zählen nicht (Zahlen wachsen noch)
+// 08.12.2026 (C5-lernen): Halten statt Aufrufe, Rauschkanäle zählen nicht
+const MIN_SIGNAL = parseFloat(process.env.MIN_SIGNAL || '20');     // Median-Score, ab dem ein Kanal in SIGNAL_KANAELE mitzählt (Pinterest 08.12.: 2–3)
+const SIGNAL_KANAELE = new Set((process.env.SIGNAL_KANAELE || 'pinterest').split(',').map(s => s.trim()).filter(Boolean));
+const HALT_MIN_AUFRUFE = { tiktok: parseInt(process.env.HALT_MIN_AUFRUFE_TIKTOK || '100', 10), instagram: 30, facebook: 30, youtube: 30 };   // darunter ist ein Mittelwert Zufall
+const HALT_BODEN = parseFloat(process.env.HALT_BODEN || '0.25');   // Sekunden: Rauschboden im Verhältnis (wie RAUSCH bei den Scores)
 const TOK = (process.env.META_ACCESS_TOKEN || (fs.existsSync('/tmp/meta_page_token') ? fs.readFileSync('/tmp/meta_page_token', 'utf8') : '')).trim();
 const IG = (process.env.IG_USER_ID || (fs.existsSync('/tmp/meta_ig_id') ? fs.readFileSync('/tmp/meta_ig_id', 'utf8') : '')).trim();
 // 09.10.2026: Meta-Datenzugang endete 05.10. — vorher hiess «kein Token» No-op, und der Autopilot rief das Lernen nur im
@@ -52,6 +78,37 @@ const AB = JETZT - TAGE * 86400000;
 const schlaf = ms => new Promise(r => setTimeout(r, ms));
 const rund = (x, s = 2) => Math.round(x * 10 ** s) / 10 ** s;
 const median = a => { const s = [...a].sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
+// Kennzahlen für den Block «halt» (alles Population, Zahlen immer mit n)
+const quantil = (a, p) => { const s = [...a].sort((x, y) => x - y); if (!s.length) return null; const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
+const mittel = a => a.reduce((s, x) => s + x, 0) / a.length;
+const variationskoeff = a => { if (a.length < 2) return null; const m = mittel(a); return m > 0 ? Math.sqrt(mittel(a.map(x => (x - m) ** 2))) / m : null; };
+const raenge = a => { const ix = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]); const r = new Array(a.length); for (let k = 0; k < ix.length;) { let j = k; while (j + 1 < ix.length && ix[j + 1][0] === ix[k][0]) j++; for (let m = k; m <= j; m++) r[ix[m][1]] = (k + j) / 2 + 1; k = j + 1; } return r; };
+const spearman = (x, y) => {
+  if (x.length < 5 || x.length !== y.length) return null;
+  const a = raenge(x), b = raenge(y), ma = mittel(a), mb = mittel(b);
+  const z = a.reduce((s, v, i) => s + (v - ma) * (b[i] - mb), 0), n = Math.sqrt(a.reduce((s, v) => s + (v - ma) ** 2, 0) * b.reduce((s, v) => s + (v - mb) ** 2, 0));
+  return n > 0 ? z / n : null;
+};
+const endlich = x => (typeof x === 'number' && Number.isFinite(x)) ? x : null;
+// Halte-Kennzahl eines Beitrags (nur Videos). sek = mittlere Sehdauer in Sekunden MIT Dezimalen. Fehlt etwas Brauchbares → null (nie raten).
+// ok = genug Aufrufe, damit der Mittelwert mehr als Zufall ist (TikTok normal ~230 Aufrufe; 12–14 = gedrosselt, dann gilt der Aufrufe-Wert).
+function haltVon(kanal, p) {
+  let sek = null, dauer = null, aufrufe = null, komplett = null, skip = null;
+  if (kanal === 'tiktok') {
+    aufrufe = endlich(p.viewCount); dauer = endlich(p.duration); sek = endlich(p.averageTimeWatched); komplett = endlich(p.fullVideoWatchedRate);
+    const gesamt = endlich(p.totalTimeWatched);
+    if (!(sek > 0) && gesamt !== null && aufrufe > 0) sek = gesamt / aufrufe;     // TKPO14 / TKPO07 (TKPO15 ist abgerundet ganzzahlig)
+  } else if (kanal === 'instagram') {
+    aufrufe = endlich(p.views); dauer = endlich(p.durationSeconds); sek = endlich(p.averageWatchTime); skip = endlich(p.reelsSkipRate);
+  } else if (kanal === 'facebook') {
+    aufrufe = endlich(p.blueReelsPlayCount); dauer = endlich(p.length); sek = endlich(p.postVideoAvgTimeWatchedSeconds);
+  } else if (kanal === 'youtube') {
+    aufrufe = endlich(p.views); dauer = endlich(p.durationSeconds); sek = endlich(p.averageViewDuration);
+    if (!(dauer > 0 && dauer <= 180)) return null;                                 // Langvideos (Ø bis 1773 s) sind keine Shorts
+  } else return null;
+  if (!(sek > 0) || sek > 3600) return null;
+  return { sek, dauer: dauer > 0 ? dauer : null, anteil: dauer > 0 ? sek / dauer : null, aufrufe: aufrufe || 0, komplett, skip, ok: (aufrufe || 0) >= (HALT_MIN_AUFRUFE[kanal] || 30) };
+}
 
 async function holJson(url) {
   for (let a = 0; a < 3; a++) { try { const r = await fetch(url); return await r.json(); } catch { await schlaf(2000 * (a + 1)); } }
@@ -199,7 +256,8 @@ if (MC) {
     const t = Date.parse(p.createTime); if (!t || t < AB) continue;
     const views = Number(p.viewCount || 0), likes = Number(p.likeCount || 0), comments = Number(p.commentCount || 0), shares = Number(p.shareCount || 0);
     obs.push({ kanal: 'tiktok', format: 'reel', t, caption: p.videoDescription || p.title || '', reach: Number(p.reach || 0), likes, comments, saved: 0, shares, views,
-      score: views + 3 * likes + 5 * comments + 5 * shares, url: `https://www.tiktok.com/@luxestyle.ch/video/${p.videoId}`, reelId: reelVon.get('tt:' + p.videoId) || null });
+      score: views + 3 * likes + 5 * comments + 5 * shares, url: `https://www.tiktok.com/@luxestyle.ch/video/${p.videoId}`, reelId: reelVon.get('tt:' + p.videoId) || null,
+      halt: haltVon('tiktok', p), typ: String(p.type || 'video').toLowerCase() });
     quellen.tiktok++;
   }
   // Metricool-Zeit {dateTime, timezone:"Europe/Madrid"} → ms (Madrid = Zürich-Zeitzone; Offset über Intl, Sommer-/Winterzeit)
@@ -228,7 +286,8 @@ if (MC) {
         if (kc && igSchon.has(kc)) continue;
         if (kc) igSchon.add(kc);
         obs.push({ kanal: 'instagram', format, t, caption: p.content || '', reach, likes, comments, saved, shares, views,
-          score: reach + 3 * likes + 5 * comments + 5 * saved + 5 * shares + 0.2 * views, url: p.url || '', reelId: (kc && reelVon.get('ig:' + kc)) || null });
+          score: reach + 3 * likes + 5 * comments + 5 * saved + 5 * shares + 0.2 * views, url: p.url || '', reelId: (kc && reelVon.get('ig:' + kc)) || null,
+          halt: format === 'reel' ? haltVon('instagram', p) : null });
         quellen.instagram++;
       }
     }
@@ -238,14 +297,14 @@ if (MC) {
     const t = mcZeit(p.created); if (!t || t < AB) continue;
     const views = Number(p.blueReelsPlayCount || 0), likes = Number(p.postVideoReactions || 0), shares = Number(p.postVideoSocialActions || 0);
     obs.push({ kanal: 'facebook', format: 'reel', t, caption: p.description || '', reach: Number(p.postImpressionsUnique || 0), likes, comments: 0, saved: 0, shares, views,
-      score: views + 5 * likes + 5 * shares, url: p.reelUrl || '', reelId: null });
+      score: views + 5 * likes + 5 * shares, url: p.reelUrl || '', reelId: null, halt: haltVon('facebook', p) });
     quellen.facebook++;
   }
   for (const p of await mc('posts/youtube')) {
     const t = mcZeit(p.publishedAt); if (!t || t < AB) continue;
     const views = Number(p.views || 0), likes = Number(p.likes || 0), comments = Number(p.comments || 0), shares = Number(p.shares || 0);
     obs.push({ kanal: 'youtube', format: 'reel', t, caption: `${p.title || ''}\n${p.description || ''}`, reach: 0, likes, comments, saved: 0, shares, views,
-      score: views + 3 * likes + 5 * comments + 5 * shares, url: p.watchUrl || '', reelId: null });
+      score: views + 3 * likes + 5 * comments + 5 * shares, url: p.watchUrl || '', reelId: null, halt: haltVon('youtube', p) });
     quellen.youtube++;
   }
   for (const p of await mc('pinterest')) {
@@ -284,17 +343,44 @@ for (const o of reif) {
   o.l = Math.max(-KAPPE, Math.min(KAPPE, Math.log((o.score + RAUSCH) / (o.med + RAUSCH))));
 }
 
+// ---------------------------------------------------------------- Halte-Mass (08.12.2026, C5-lernen)
+// TikTok: wo `halt` vorliegt (≥ 100 Aufrufe), kommt ln(rel) aus der Sehdauer im Verhältnis zum Median der TikTok-Posts gleicher Art
+// (Video/Foto) im Fenster ±21 Tage — nicht aus den Aufrufen (flach). Sonst bleibt der Aufrufe-Wert. `score`/`med` bleiben Aufrufe.
+const haltArt = o => o.kanal === 'tiktok' ? (o.typ || 'video') : o.format;
+for (const o of reif) {
+  o.lart = 'aufrufe';
+  if (o.kanal !== 'tiktok' || !o.halt || !o.halt.ok) continue;
+  const mitHalt = p => p.kanal === 'tiktok' && p.halt && p.halt.ok;
+  const stufen = [
+    p => mitHalt(p) && haltArt(p) === haltArt(o) && Math.abs(p.t - o.t) <= FENSTER,
+    p => mitHalt(p) && haltArt(p) === haltArt(o),
+    p => mitHalt(p) && Math.abs(p.t - o.t) <= FENSTER,
+    p => mitHalt(p),
+  ];
+  let peers = []; for (const f of stufen) { peers = reif.filter(f); if (peers.length >= 5) break; }
+  o.haltMed = median(peers.map(p => p.halt.sek));
+  o.l = Math.max(-KAPPE, Math.min(KAPPE, Math.log((o.halt.sek + HALT_BODEN) / (o.haltMed + HALT_BODEN))));
+  o.lart = 'halt';
+}
+// Rauschkanäle: Kanal aus SIGNAL_KANAELE mit Median-Score < MIN_SIGNAL (Pinterest 08.12.: 2–3) — seine Posts zählen nicht in die Gewichte.
+const rausch = new Map();
+for (const k of SIGNAL_KANAELE) {
+  const s = reif.filter(o => o.kanal === k).map(o => o.score);
+  if (s.length && median(s) < MIN_SIGNAL) rausch.set(k, { n: s.length, median_score: rund(median(s), 1) });
+}
+const zaehlt = o => !rausch.has(o.kanal);
+
 // ---------------------------------------------------------------- Inhalte (ein Reel auf IG + TikTok + Pin = ein Inhalt)
 // Ältere Pins verlinken nur einen Instagram-Post (ohne Titel) → sie gehören zum Inhalt dieses Posts.
 const inhalte = new Map(), igInhalt = new Map();
 const zuordnen = (o, key) => { (inhalte.get(key) || inhalte.set(key, { key, obs: [] }).get(key)).obs.push(o); };
-for (const o of reif.filter(o => o.kanal !== 'pinterest')) {
+for (const o of reif.filter(o => o.kanal !== 'pinterest' && zaehlt(o))) {
   const h = handleVon(o.caption);
   const key = o.reelId || (h ? 'produkt:' + h : 'sig:' + capSig(o.caption) + ':' + o.kanal);
   if (o.kanal === 'instagram' && kurzcode(o.url)) igInhalt.set(kurzcode(o.url), key);
   zuordnen(o, key);
 }
-for (const o of reif.filter(o => o.kanal === 'pinterest')) {
+for (const o of reif.filter(o => o.kanal === 'pinterest' && zaehlt(o))) {
   const h = handleVon(o.caption), kc = kurzcode(o.url);
   zuordnen(o, o.reelId || (kc && igInhalt.get(kc)) || (h ? 'produkt:' + h : 'pin:' + (kc || capSig(o.caption))));
 }
@@ -339,25 +425,62 @@ const quelleJeKanal = {};
 for (const o of reif.filter(o => o.quelle && JETZT - o.t >= 48 * 3600000)) { const k = `${o.kanal} ${o.quelle}`; (quelleJeKanal[k] ||= []).push(o); }
 for (const [k, l] of Object.entries(quelleJeKanal)) quelleJeKanal[k] = { n: l.length, median_score: rund(median(l.map(o => o.score)), 1), median_views: rund(median(l.map(o => o.views)), 1) };
 const zeitfenster = gruppe(reif, o => `${o.kanal} ${block(o.t)}`);
+// Rauschkanal: seine Zeilen bleiben sichtbar, sind aber nie «belastbar» (Pinterest 08.12.: 8 von 8 Zeilen waren es, Median-Score 2–3)
+for (const [k, v] of Object.entries(zeitfenster)) {
+  const r = rausch.get(k.split(' ')[0]);
+  if (r) { v.belastbar = false; v.grund = `Rauschkanal: Median-Score ${r.median_score} < ${MIN_SIGNAL}`; }
+}
 // 04.10.2026 (Betreiber «hastag auch setzten für mehr follower»): Hashtags je Post gemessen — jeder Tag eines Posts
 // bekommt dessen ln(rel). IG erlaubt seit 12/2025 nur 5 Tags; welche 5, entscheidet diese Tabelle (hashtag_wahl in lib/hashtags.mjs).
-const hashtags = gruppe(reif.flatMap(o => [...new Set((o.caption.match(/#[\p{L}\p{N}_]+/gu) || []).map(t => t.toLowerCase()))]
+const hashtags = gruppe(reif.filter(zaehlt).flatMap(o => [...new Set((o.caption.match(/#[\p{L}\p{N}_]+/gu) || []).map(t => t.toLowerCase()))]
   .map(tag => ({ tag, l: o.l }))), e => e.tag);
 const hooks = Object.fromEntries(Object.entries(hooksDetail).filter(([, v]) => v.belastbar).map(([k, v]) => [k, v.vorsprung]));
 const formate = {};
 for (const o of reif) { const k = `${o.kanal} ${o.format}`; (formate[k] ||= []).push(o.score); }
 const formatTabelle = Object.fromEntries(Object.entries(formate).map(([k, s]) => [k, { n: s.length, median_score: rund(median(s), 1) }]));
 
+// ---------------------------------------------------------------- Halten: Länge, Hook-Typ, Block «halt», Lernbasis (08.12.2026, C5-lernen)
+// Länge = TikTok-Dauer des Videos (Gewicht aus der Sehdauer); Hook-Art fasst die vielen Einzel-Hooks (n = 1) zu Arten mit n ≥ 3 zusammen.
+const laengeKlasse = d => d <= 8 ? '≤ 8 s' : d <= 10 ? '9–10 s' : d <= 11 ? '11 s' : '≥ 12 s';
+const hookTypVon = h => !h ? null : /\?\s*$/.test(h) ? 'frage' : /\b(du|dir|dich|dein\w*)\b/i.test(h) ? 'du-ansprache' : /\d/.test(h) ? 'zahl' : 'aussage';
+const laenge = gruppe(reif.filter(o => o.lart === 'halt' && o.halt.dauer > 0), o => laengeKlasse(o.halt.dauer));   // Fotos haben Dauer 0 und fallen heraus
+const hookTyp = gruppe(C, c => hookTypVon(c.hook));
+const r3 = x => x == null ? null : rund(x, 3);
+const spanne = a => { const m = median(a); return m > 0 ? r3((quantil(a, 0.9) - quantil(a, 0.1)) / m) : null; };   // (p90 − p10) / Median: unempfindlich gegen einzelne Ausreisser
+const haltJeKanal = {};
+for (const k of ['tiktok', 'instagram', 'facebook', 'youtube']) {
+  const mit = reif.filter(o => o.kanal === k && o.halt), gut = mit.filter(o => o.halt.ok);
+  const e = { n_mit_sehdauer: mit.length, n_genug_aufrufe: gut.length, min_aufrufe: HALT_MIN_AUFRUFE[k] };
+  if (gut.length) {
+    const sek = gut.map(o => o.halt.sek), auf = gut.map(o => o.halt.aufrufe), anteil = gut.filter(o => o.halt.anteil != null).map(o => o.halt.anteil);
+    Object.assign(e, { median_sek: rund(median(sek)), p10_sek: rund(quantil(sek, 0.1)), p90_sek: rund(quantil(sek, 0.9)), vk_sek: r3(variationskoeff(sek)), spanne_sek: spanne(sek),
+      median_aufrufe: rund(median(auf), 1), vk_aufrufe: r3(variationskoeff(auf)), spanne_aufrufe: spanne(auf), rho_sek_aufrufe: r3(spearman(sek, auf)) });
+    if (anteil.length) e.median_anteil = r3(median(anteil));
+    if (k === 'tiktok') { const kk = gut.filter(o => o.halt.komplett != null); e.median_komplett_roh = r3(median(kk.map(o => o.halt.komplett))); e.rho_sek_komplett = r3(spearman(kk.map(o => o.halt.sek), kk.map(o => o.halt.komplett))); }
+    if (k === 'instagram') { const sk = gut.filter(o => o.halt.skip != null); e.median_skip_prozent = rund(median(sk.map(o => o.halt.skip)), 1); e.rho_skip_aufrufe = r3(spearman(sk.map(o => o.halt.skip), sk.map(o => o.halt.aufrufe))); }
+  }
+  haltJeKanal[k] = e;
+}
+const lernwertTikTok = { halt: reif.filter(o => o.kanal === 'tiktok' && o.lart === 'halt').length, aufrufe: reif.filter(o => o.kanal === 'tiktok' && o.lart !== 'halt').length };
+// Kanal+Format unter der Signalgrenze, die NICHT ausgeschlossen sind: nur Hinweis, Gewichte unverändert (z. B. Facebook-Reels Median-Score 11)
+const unterGrenze = Object.fromEntries(Object.entries(formatTabelle).filter(([k, v]) => !rausch.has(k.split(' ')[0]) && v.median_score < MIN_SIGNAL));
+const lernbasis = { min_signal: MIN_SIGNAL, signal_kanaele: [...SIGNAL_KANAELE], rauschkanaele: Object.fromEntries(rausch), nur_hinweis_unter_grenze: unterGrenze,
+  beobachtungen_gezaehlt: reif.filter(zaehlt).length, beobachtungen_nicht_gezaehlt: reif.filter(o => !zaehlt(o)).length, tiktok_lernwert: lernwertTikTok };
+
 const alt = (() => { try { return JSON.parse(fs.readFileSync('social/_lernen.json', 'utf8')); } catch { return null; } })();
 const ergebnis = {
   stand: new Date(JETZT).toISOString(),
-  methode: `Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+${RAUSCH})/(Median+${RAUSCH}), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + ${K})) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ ${MIN_N}. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter ${MIN_ALTER_H} h zählen nicht.`,
+  methode: `Score je Post am Median seines Kanals+Formats (±21 Tage) gemessen, rel = (Score+${RAUSCH})/(Median+${RAUSCH}), ln(rel) gekappt bei ×8; Gewicht = exp(Σ ln(rel) / (n + ${K})) — Bayes-Glättung Richtung Durchschnitt (1.0). n = Inhalte (ein Reel auf IG und TikTok zählt einmal). belastbar ab n ≥ ${MIN_N}. «hooks» (liest der Reel-Motor) enthält NUR belastbare Hooks, Wert = vorsprung auf ln-Skala (0 = Durchschnitt, <0 schwächer); nicht gelistete Hooks zählen dort 0 = neutral. Posts unter ${MIN_ALTER_H} h zählen nicht. 08.12.2026: TikTok-ln(rel) aus der mittleren Sehdauer (Metricool averageTimeWatched; Aufrufe sind dort flach) statt aus den Aufrufen, wo sie vorliegt (≥ ${HALT_MIN_AUFRUFE.tiktok} Aufrufe), Verhältnis zum Median der TikTok-Posts gleicher Art (Video/Foto, ±21 Tage); Kanäle aus «lernbasis.signal_kanaele» mit Median-Score < ${MIN_SIGNAL} (Pinterest) zählen in keinem Gewicht und sind nie belastbar. «score», «formate» und «quelle_je_kanal» bleiben Aufrufe-Scores.`,
   fenster_tage: TAGE, k_glaettung: K, min_n: MIN_N,
   beobachtungen: { instagram: reif.filter(o => o.kanal === 'instagram').length, tiktok: reif.filter(o => o.kanal === 'tiktok').length, pinterest: reif.filter(o => o.kanal === 'pinterest').length, facebook: reif.filter(o => o.kanal === 'facebook').length, youtube: reif.filter(o => o.kanal === 'youtube').length, zu_jung: zuJung },
   inhalte: C.length, posts: reif.length,
   musik_verlauf: { zeilen: verlaufZeilen, verknuepfte_inhalte: musikVerknuepft },
   quellen_fehler: quellen.fehler,
   hooks, hooks_detail: hooksDetail, themen, zeitfenster, formate: formatTabelle, musik, stimme, hashtags, quelle, quelle_je_kanal: quelleJeKanal,
+  halt: { quelle: 'Metricool analytics/posts/tiktok (averageTimeWatched, fullVideoWatchedRate, totalTimeWatched, duration), reels/instagram (averageWatchTime, reelsSkipRate), reels/facebook (postVideoAvgTimeWatchedSeconds), posts/youtube (averageViewDuration)',
+    lernwert: 'TikTok: Sehdauer (Sekunden mit Dezimalen) im Verhältnis zum Median der TikTok-Posts gleicher Art; Instagram/Facebook/YouTube: Score wie bisher, Sehdauer nur hier ausgewiesen',
+    je_kanal: haltJeKanal },
+  laenge, hook_typ: hookTyp, lernbasis,
 };
 
 // ---------------------------------------------------------------- Ausgabe
@@ -368,11 +491,11 @@ const tabelle = (titel, obj, nurBelastbar = false, max = 50) => {
   return [`### ${titel}`, '', '| Wert | n | Gewicht | Median rel | belastbar |', '|---|---:|---:|---:|---|', ...e.slice(0, max).map(([k, v]) => zeile(k.replace(/\|/g, '/'), v)), ''];
 };
 const beste = [...reif].sort((a, b) => b.l - a.l);
-const postZeile = o => `- ×${Math.exp(o.l).toFixed(2)} (Score ${Math.round(o.score)}, Median ${Math.round(o.med)}) · ${o.kanal} ${o.format} · ${(o.caption.split('\n').find(z => z.trim()) || '').replace(/^https?:\/\/\S+$/, '').slice(0, 70)}${o.url ? ' · ' + o.url : ''}`;
+const postZeile = o => `- ×${Math.exp(o.l).toFixed(2)} (${o.lart === 'halt' ? `Sehdauer ${o.halt.sek.toFixed(2)} s, Median ${o.haltMed.toFixed(2)} s` : `Score ${Math.round(o.score)}, Median ${Math.round(o.med)}`}) · ${o.kanal} ${o.format} · ${(o.caption.split('\n').find(z => z.trim()) || '').replace(/^https?:\/\/\S+$/, '').slice(0, 70)}${o.url ? ' · ' + o.url : ''}`;
 const vorl = Object.values(hooksDetail).filter(v => !v.belastbar).length;
 const md = [
   `# Social-Lernen — Stand ${new Date(JETZT).toISOString().slice(0, 16).replace('T', ' ')} UTC`, '',
-  `Gelesen (letzte ${TAGE} Tage, Posts ab ${MIN_ALTER_H} h Alter): Instagram ${ergebnis.beobachtungen.instagram} · TikTok ${ergebnis.beobachtungen.tiktok} · Pinterest ${ergebnis.beobachtungen.pinterest} · Facebook-Reels ${ergebnis.beobachtungen.facebook} · YouTube ${ergebnis.beobachtungen.youtube} → **${C.length} Inhalte**; ${zuJung} zu junge Posts nicht gezählt.${quellen.fehler.length ? ' Lücken: ' + quellen.fehler.join('; ') + '.' : ''}`, '',
+  `Gelesen (letzte ${TAGE} Tage, Posts ab ${MIN_ALTER_H} h Alter): Instagram ${ergebnis.beobachtungen.instagram} · TikTok ${ergebnis.beobachtungen.tiktok} · Pinterest ${ergebnis.beobachtungen.pinterest} · Facebook-Reels ${ergebnis.beobachtungen.facebook} · YouTube ${ergebnis.beobachtungen.youtube} → **${C.length} Inhalte**${rausch.size ? ` (${[...rausch.keys()].join(', ')} zählt nicht, siehe «Rauschkanal» unten)` : ''}; ${zuJung} zu junge Posts nicht gezählt.${quellen.fehler.length ? ' Lücken: ' + quellen.fehler.join('; ') + '.' : ''}`, '',
   `**So wird gerechnet:** Jeder Post wird am Median seines Kanals und Formats (±21 Tage) gemessen (×1.00 = typisch; +${RAUSCH} als Rauschboden, damit «7 statt 0 Impressionen» kein ×8 wird). Gewicht = exp(Σ ln(rel) / (n + ${K})): Bayes-Glättung Richtung Durchschnitt, ein Einzelpost bewegt ein Gewicht höchstens um ×${Math.exp(KAPPE / (1 + K)).toFixed(2)}. **n** = Inhalte. **Belastbar erst ab n ≥ ${MIN_N}** — alles darunter ist ein Hinweis, keine Erkenntnis. Der Reel-Motor bevorzugt nur belastbare Hooks.`, '',
   '## Belastbar (n ≥ ' + MIN_N + ')', '',
   ...tabelle('Themen', themen, true), ...tabelle('Hooks', hooksDetail, true), ...tabelle('Zeitfenster (Schweizer Zeit, je Kanal)', zeitfenster, true), ...tabelle('Hashtags', hashtags, true),
@@ -387,7 +510,16 @@ const md = [
   ...(Object.keys(quelleJeKanal).length ? ['| Kanal Quelle (Posts ≥ 48 h) | n | Median-Score | Median-Views |', '|---|---:|---:|---:|',
     ...Object.entries(quelleJeKanal).sort().map(([k, v]) => `| ${k} | ${v.n} | ${v.median_score} | ${v.median_views} |`), ''] : []),
   '### Formate (roher Median-Score je Kanal)', '', '| Kanal Format | n | Median-Score |', '|---|---:|---:|',
-  ...Object.entries(formatTabelle).map(([k, v]) => `| ${k} | ${v.n} | ${v.median_score} |`), '',
+  ...Object.entries(formatTabelle).map(([k, v]) => `| ${k} | ${v.n} | ${v.median_score}${v.median_score < MIN_SIGNAL ? ` (unter ${MIN_SIGNAL}${rausch.has(k.split(' ')[0]) ? ': zählt nicht' : ': nur Hinweis'})` : ''} |`), '',
+  '## Halten statt Aufrufe (08.12.2026)', '',
+  `Zahlen: letzte ${TAGE} Tage, Posts ab ${MIN_ALTER_H} h Alter, Quelle Metricool. TikTok verteilt jeden Post an dieselbe Start-Stichprobe, die Aufrufe sagen darum fast nichts. Der TikTok-Lernwert kommt jetzt aus der mittleren Sehdauer (Sekunden, mit Dezimalen): ${lernwertTikTok.halt} TikTok-Posts aus der Sehdauer, ${lernwertTikTok.aufrufe} aus den Aufrufen (zu wenige Aufrufe oder keine Sehdauer). Instagram, Facebook und YouTube lernen weiter aus ihrem Score; ihre Sehdauer steht hier zum Vergleich.`, '',
+  '| Kanal | Posts mit Sehdauer / mit genug Aufrufen | Median Sehdauer (s) | p10–p90 (s) | Spanne Sehdauer | Spanne Aufrufe | Variationskoeff. Sehdauer | Variationskoeff. Aufrufe | ρ Sehdauer↔Aufrufe |', '|---|---|---:|---|---:|---:|---:|---:|---:|',
+  ...Object.entries(haltJeKanal).map(([k, v]) => v.n_genug_aufrufe ? `| ${k} | ${v.n_mit_sehdauer} / ${v.n_genug_aufrufe} (ab ${v.min_aufrufe} Aufrufe) | ${v.median_sek} | ${v.p10_sek}–${v.p90_sek} | ${v.spanne_sek} | ${v.spanne_aufrufe} | ${v.vk_sek} | ${v.vk_aufrufe} | ${v.rho_sek_aufrufe ?? '–'} |` : `| ${k} | ${v.n_mit_sehdauer} / 0 (ab ${v.min_aufrufe} Aufrufe) | – | – | – | – | – | – | – |`), '',
+  'Spanne = (p90 − p10) / Median, unempfindlich gegen einzelne Ausreisser (Variationskoeffizient: Population). Aufrufe sind auf TikTok flach, die Sehdauer streut; auf Instagram verteilt die Plattform nach Halten, dort sind beide Spannen gross.', '',
+  ...tabelle('Länge (TikTok-Video, Gewicht aus der Sehdauer)', laenge), ...tabelle('Hook-Art (Gewicht je Inhalt)', hookTyp),
+  '### Zählt nicht in die Gewichte (Rauschkanal)', '',
+  ...(rausch.size ? [...rausch].map(([k, v]) => `- **${k}**: ${v.n} Beobachtungen, Median-Score ${v.median_score} < ${MIN_SIGNAL} → in keinem Gewicht (Themen, Hooks, Musik, Stimme, Quelle, Hashtags), Zeitfenster-Zeilen nie «belastbar». Der Kanal bleibt im Betrieb, nur seine Gewichte zählen nicht; erreicht er je Median-Score ${MIN_SIGNAL}, zählt er wieder.`) : [`_Kein Kanal unter Median-Score ${MIN_SIGNAL} (Kanäle geprüft: ${[...SIGNAL_KANAELE].join(', ')})._`]),
+  ...(Object.keys(unterGrenze).length ? ['', `Nur Hinweis (Gewichte unverändert, Median-Score unter ${MIN_SIGNAL}): ${Object.entries(unterGrenze).map(([k, v]) => `${k} ${v.median_score} (n ${v.n})`).join(' · ')}.`] : []), '',
   '## Stärkste 5 (gegen den eigenen Kanal-Median)', ...beste.slice(0, 5).map(postZeile), '',
   '## Schwächste 5', ...beste.slice(-5).reverse().map(postZeile), '',
   'Score: Instagram = Reichweite + 3·Likes + 5·Kommentare + 5·Speichern + 5·Teilen + 0,2·Views; TikTok = Views + 3·Likes + 5·Kommentare + 5·Teilen; Pinterest = Impressionen + 5·Merken + 3·Pin-Klicks + 10·ausgehende Klicks. Gewichte stehen in `social/_lernen.json` (jedes mit n).',
@@ -395,6 +527,7 @@ const md = [
 
 const kurz = (o, n = 8) => Object.entries(o).slice(0, n).map(([k, v]) => `${k} ${v.gewicht} (n=${v.n}${v.belastbar ? '' : ', vorläufig'})`).join(' · ');
 console.log(`Gelernt aus ${reif.length} Posts = ${C.length} Inhalten (IG ${ergebnis.beobachtungen.instagram}, TikTok ${ergebnis.beobachtungen.tiktok}, Pinterest ${ergebnis.beobachtungen.pinterest}, FB ${ergebnis.beobachtungen.facebook}, YouTube ${ergebnis.beobachtungen.youtube}; zu jung ${zuJung})`);
+console.log(`Lernwert TikTok: ${lernwertTikTok.halt} Posts aus der Sehdauer, ${lernwertTikTok.aufrufe} aus den Aufrufen · Rauschkanal (zählt nicht): ${[...rausch].map(([k, v]) => `${k} ${v.n} Beob., Median-Score ${v.median_score} < ${MIN_SIGNAL}`).join('; ') || '—'}`);
 console.log(`Themen: ${kurz(themen, 10)}`);
 console.log(`Belastbare Hooks für den Reel-Motor: ${Object.keys(hooks).length ? Object.entries(hooks).map(([k, v]) => `${k} ${v}`).join(' · ') : 'keiner (alle n < ' + MIN_N + ') → Motor wählt neutral'}`);
 console.log(`Zeitfenster belastbar: ${kurz(Object.fromEntries(Object.entries(zeitfenster).filter(([, v]) => v.belastbar)), 8) || '—'}`);

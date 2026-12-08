@@ -11,6 +11,10 @@ wurde». Deshalb wird alles MESSBARE hier live nachgemessen und verschwindet von
 sobald es behoben ist. Nur der unmessbare Rest wird gezählt, nicht behauptet.
 
 Gibt genau eine Zeile aus (oder nichts, wenn nichts blockiert). MELDET NUR.
+
+Seit 08.12.2026 (C3b «ampel-delta») nur DELTA: Neues, Gekipptes und Geschütztes (Bestellungen, Zahlungen, Disputes, Lieferbarkeit) voll;
+unveränderte Dauerposten höchstens 1× je 24 h voll, dazwischen eine Zählzeile «+N bekannte Dauerposten». `python3 automation/betreiber_ampel.py
+--alle` zeigt alles. Regel, Zustand und Gegenproben: Block «DELTA-AUSGABE» vor main() und automation/test_ampel_delta.py.
 """
 import subprocess, json, os, re, subprocess, sys, time, urllib.request, datetime
 import os as _os_takt, sys as _sys_takt
@@ -2009,26 +2013,189 @@ def social_sperre():
     return " · ".join(dict.fromkeys(warn)) or None
 
 
-def main():
+# ═══ DELTA-AUSGABE (08.12.2026, Verbesserung C3b «ampel-delta»; Betreiber 08.12. «automation verfeinern und verbessern») ═════════════════
+# ANLASS: Der Aufseher druckte jede Stunde die GANZE «BRAUCHT DICH»-Zeile. Gemessen 08.12.2026 an den Keepalive-Ausgaben 01:08–08:07 UTC:
+# 3'468 B = 40 % der 8'534 B des Laufs von 06:07; über 5 Läufe (03:07–06:07) waren 31 von 32 Teilposten bis auf Ziffern unverändert —
+# neue Befunde gingen im Dauerrauschen unter (die REEL-KADENZ-Warnung stand vier Läufe lang unbemerkt dazwischen).
+# REGEL: Ein unveränderter Dauerposten wird höchstens EINMAL je 24 h voll gedruckt, dazwischen zählt EINE Zählzeile ihn mit («+N bekannte
+# Dauerposten»). NEUE und GEKIPPTE Posten (der Text ändert sich über die Ziffern hinaus, z. B. ℹ️ → ⚠️) erscheinen sofort voll. Die Prüfungen
+# selbst laufen bei JEDEM Aufruf unverändert; `--alle` druckt wie früher alles und fasst den Zustand nicht an.
+# FAIL-OPEN: Zustandsdatei fehlt / kaputt / nicht schreibbar, oder ein Fehler in der Delta-Logik → alles voll gedruckt, nie Schweigen.
+# FAIL-CLOSED: nur was AUSDRÜCKLICH in AMPEL_DAUERPOSTEN steht, darf leise werden (neue Prüfung, Tippfehler → voll). Bestellungen, Zahlungen,
+# Disputes, Lieferbarkeit, Sicherheit und die Ampel selbst stehen in AMPEL_IMMER_VOLL (gewinnt gegen DAUERPOSTEN); jeder Text mit «⛔» ist
+# immer voll. Der Handy-Bot (handy_bot.py, «status» + Tagesbericht) bekommt als Aufrufer weiter die ganze Liste und verbraucht keinen Zustand.
+# STARTER: engine_keepalive.sh ruft die Ampel stündlich (Zeile «betreiber_ampel.py»). Zustand: /tmp/_ampel_gesehen.json (nach einem Wipe druckt
+# der nächste Lauf einmal alles). Test + Mutationsprobe: automation/test_ampel_delta.py — klassifiziert JEDE Prüfung (neue Prüfung ohne Eintrag = rot).
+AMPEL_ZUSTAND_DATEI = "/tmp/_ampel_gesehen.json"        # Test/Server: Umgebungsvariable AMPEL_GESEHEN_DATEI
+AMPEL_WIEDERHOLUNG_S = 24 * 3600
+AMPEL_ALLE_HINWEIS = "python3 automation/betreiber_ampel.py --alle zeigt alles"
+# Dürfen als unveränderter Dauerposten leise werden (höchstens 1× je 24 h voll). Neue Prüfungen hier NUR eintragen, wenn sie weder Bestellungen,
+# Zahlungen, Disputes noch Lieferbarkeit berühren.
+AMPEL_DAUERPOSTEN = frozenset({
+    "bot_puls", "guard_vollpass_netz", "indexnow_netz", "theme_marken_netz", "headless_netz", "unterkat_netz", "server_platte_netz",
+    "filtergrenze_netz", "claude_md_groesse", "merkliste_netz", "echte_bewertungen_netz", "lux_assistent_netz", "google_feedback",
+    "kategorie_offen", "kollektion_doppel_offen", "metricool_kanaele", "social_meta_live", "azure_stimme", "datei_speicher_voll",
+    "video_deckel", "tiktok_queue_alt", "ki_textstufe", "groq_kontingent", "eimer_tief", "ki_guthaben", "codex_github", "server_waechter",
+    "judgeme_verdacht", "startseiten_optik", "startseiten_gewicht", "such_boosts", "social_sperre", "gsc_tot", "index_stand",
+    "chatgpt_landeseiten", "ki_antworten", "wearable_seo", "koll_versprechen", "koll_leer", "texte_angehalten", "cj_suche_tor",
+    "waisen_verzeichnis", "offene_punkte"})
+# NIE unterdrückt: Bestellungen (SKU-Erkennung, Kassen-Tarife, Gewinn/Verlust, Werbetest-Kauf, Grow-Zähler), Zahlungen (Shopify-Rechnung,
+# BigBuy-Guthaben), Disputes (CJ), Lieferbarkeit (Klingen/Waffen, CJ ausgelistet, Fortura-Bestand, Lieferdatum/-gebiet/-block), Sicherheit
+# (Bankangabe im Repo) und die Ampel selbst (Zugang weg).
+AMPEL_IMMER_VOLL = frozenset({
+    "zugang_weg", "waffen_netz", "cj_sku_netz", "druck_profil_netz", "cj_nachpruefung_netz", "kassen_sentinel_netz", "shopify_rechnung",
+    "bigbuy_ticket", "cj_dispute_1017", "liechtenstein_gesperrt", "klingen_pingpong", "verlust_kaufbar", "kassen_lieferdatum", "werbetest",
+    "verkauf_gewinn", "fortura_bestand_alter", "grow_zaehler", "drafts_ohne_quittung", "fortura_zugang", "alter_lieferblock", "iban_grep"})
+
+
+def _alle_pruefungen():
+    """Die Prüfungen in Ausgabereihenfolge (bisher ein Tupel mitten in main(); Inhalt und Reihenfolge unverändert). Wird bei jedem Aufruf aus dem
+    Modul gelesen — wer eine Prüfung ersetzt (Test), sieht sie hier."""
+    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, eimer_tief, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
+    return pruefungen          # die Tupel-Zuweisung bleibt wörtlich im Quelltext: test_groq_kontingent_ampel.py und test_eimer_probe.py lesen sie per Regex
+
+
+def _ampel_sammeln(pruefungen=None):
+    """[(Prüfungsname, Text), …] — alle Prüfungen laufen, leere Antworten entfallen. Das ist der unveränderte Teil von main() (Token-Regel inklusive);
+    der Name ist der Funktionsname der Prüfung (Schlüssel für Zustand und Klassifikation)."""
     ohne_token = not os.path.exists(TOKPFAD)
     # Pruefungen, die den Shop-Token brauchen, laufen ohne ihn nicht — alle anderen schon (26.09.).
     MIT_TOKEN = (liechtenstein_gesperrt, klingen_pingpong, grow_zaehler, drafts_ohne_quittung, datei_speicher_voll, video_deckel, alter_lieferblock)
-    pruefungen = (bot_puls, waffen_netz, cj_sku_netz, druck_profil_netz, guard_vollpass_netz, cj_nachpruefung_netz, indexnow_netz, theme_marken_netz, headless_netz, unterkat_netz, server_platte_netz, filtergrenze_netz, claude_md_groesse, merkliste_netz, echte_bewertungen_netz, lux_assistent_netz, kassen_sentinel_netz, shopify_rechnung, bigbuy_ticket, cj_dispute_1017, liechtenstein_gesperrt, klingen_pingpong, verlust_kaufbar, google_feedback, kassen_lieferdatum, werbetest, verkauf_gewinn, kategorie_offen, kollektion_doppel_offen, fortura_bestand_alter, grow_zaehler, metricool_kanaele, social_meta_live, drafts_ohne_quittung, fortura_zugang, azure_stimme, datei_speicher_voll, video_deckel, tiktok_queue_alt, ki_textstufe, groq_kontingent, eimer_tief, ki_guthaben, codex_github, server_waechter, judgeme_verdacht, iban_grep, startseiten_optik, startseiten_gewicht, such_boosts, alter_lieferblock, social_sperre, gsc_tot, index_stand, chatgpt_landeseiten, ki_antworten, wearable_seo, koll_versprechen, koll_leer, texte_angehalten, cj_suche_tor, waisen_verzeichnis)
-    teile = [zugang_weg()]
+    if pruefungen is None:
+        pruefungen = _alle_pruefungen()
+    posten = [("zugang_weg", zugang_weg())]
     for f in pruefungen:
         if ohne_token and f in MIT_TOKEN:
             continue
         try:
-            teile.append(f())
+            posten.append((f.__name__, f()))
         except Exception as e:           # eine kaputte Pruefung darf die Ampel nicht zum Schweigen bringen
-            teile.append(f"{f.__name__}: unklar ({type(e).__name__})")
-    teile = [t for t in teile if t]
+            posten.append((f.__name__, f"{f.__name__}: unklar ({type(e).__name__})"))
+    posten = [(n, t if isinstance(t, str) else str(t)) for n, t in posten if t]
     rest = offene_punkte()
-    if not teile and not rest:
-        return
     if rest:
-        teile.append(f"{rest} Punkte in COWORK-AUFTRAEGE.md")
-    print("BRAUCHT DICH: " + " · ".join(teile))
+        posten.append(("offene_punkte", f"{rest} Punkte in COWORK-AUFTRAEGE.md"))
+    return posten
+
+
+def _ampel_norm(text):
+    """Text ohne Zahlen: jede Zahl (auch 35.2, 69'181, 08.12., 05:49) wird zu «#», Leerraum zusammengezogen. Nur eine Änderung DARÜBER HINAUS
+    (anderes Wort, ℹ️ → ⚠️, ein Eintrag mehr in einer Liste) macht einen Posten zum «gekippten»."""
+    ohne_zahlen = re.sub(r"\d+(?:[.,':]\d+)*", "#", text)
+    return re.sub(r"\s+", " ", ohne_zahlen).strip()
+
+
+def _ampel_hash(text):
+    """Kurzer Fingerabdruck des zahlenfreien Textes. Der Zustand trägt nur diesen Hash, nie den Text selbst (/tmp ist für jeden lesbar)."""
+    import hashlib
+    return hashlib.sha256(_ampel_norm(text).encode("utf-8")).hexdigest()[:20]
+
+
+def _ampel_zustand_lesen(pfad):
+    """{Name: {"h": Hash, "t": Zeit der letzten VOLLEN Ausgabe}} oder {} — Datei fehlt, kaputt, fremde Version oder Müll im Eintrag: dann gilt der
+    Posten (oder alles) als neu und wird voll gedruckt (fail-open). Ein Zeitstempel aus der Zukunft oder NaN/inf bleibt stehen: ampel_delta behandelt
+    ihn als fällig (voll)."""
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict) or d.get("v") != 1 or not isinstance(d.get("posten"), dict):
+            return {}
+        aus = {}
+        for k, v in d["posten"].items():
+            if not isinstance(k, str) or not isinstance(v, dict):
+                continue
+            t = v.get("t")
+            if isinstance(v.get("h"), str) and isinstance(t, (int, float)):
+                aus[k] = {"h": v["h"], "t": float(t)}
+        return aus
+    except Exception:
+        return {}
+
+
+def _ampel_zustand_schreiben(pfad, zustand, jetzt):
+    """Atomar (Temp-Datei im selben Ordner + replace). Jeder Fehler wird geschluckt → False: ohne Zustand druckt der nächste Lauf wieder alles."""
+    import tempfile
+    try:
+        fd, tmp = tempfile.mkstemp(prefix=".ampel_gesehen.", suffix=".tmp", dir=os.path.dirname(os.path.abspath(pfad)))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump({"v": 1, "stand": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(jetzt)), "posten": zustand},
+                          f, ensure_ascii=False, separators=(",", ":"))
+            os.replace(tmp, pfad)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+        return True
+    except Exception:
+        return False
+
+
+def ampel_delta(posten, zustand, jetzt, wiederholung_s=None, dauerposten=None, immer_voll=None):
+    """Reine Entscheidung (testbar: keine Datei, keine Uhr). posten = [(Name, Text), …] in Ausgabereihenfolge, zustand wie _ampel_zustand_lesen.
+    → (voll, bekannt, neuer_zustand): voll = [(Name, Text, Grund)] in Reihenfolge, Grund ∈ immer | neu | gekippt | faellig; bekannt = Zahl der leise
+    mitgezählten Dauerposten; neuer_zustand = nur die jetzt noch vorhandenen Dauerposten (Verschwundenes fliegt raus und ist beim Wiederkommen «neu»).
+    Es gilt immer: len(voll) + bekannt == len(posten) — kein Posten verschwindet, ohne mitgezählt zu werden."""
+    ttl = AMPEL_WIEDERHOLUNG_S if wiederholung_s is None else wiederholung_s
+    leise = AMPEL_DAUERPOSTEN if dauerposten is None else dauerposten
+    laut = AMPEL_IMMER_VOLL if immer_voll is None else immer_voll
+    voll, bekannt, neu = [], 0, {}
+    for name, text in posten:
+        if name not in leise or name in laut or "⛔" in text:       # fail-closed: nur Ausdrückliches darf leise werden
+            voll.append((name, text, "immer"))
+            continue
+        h = _ampel_hash(text)
+        alt = zustand.get(name)
+        if alt is None:
+            grund = "neu"
+        elif alt["h"] != h:
+            grund = "gekippt"
+        elif not 0 <= jetzt - alt["t"] < ttl:                       # 24 h um — oder Zeitstempel aus der Zukunft (Uhrsprung): nicht trauen
+            grund = "faellig"
+        else:
+            bekannt += 1
+            neu[name] = alt                                         # letzte VOLLE Ausgabe bleibt der Bezugspunkt
+            continue
+        voll.append((name, text, grund))
+        neu[name] = {"h": h, "t": jetzt}
+    return voll, bekannt, neu
+
+
+def _ampel_aufrufer_braucht_alles(ppid=None):
+    """True, wenn der Elternprozess handy_bot.py ist: sein «status» und der Tagesbericht gehen aufs Handy des Betreibers und brauchen die ganze
+    Liste; sein Aufruf darf auch den Zustand des Aufseher-Laufs nicht verbrauchen (sonst sähe der Aufseher einen neuen Posten nie). Nicht
+    erkennbar (kein /proc, Fehler) → False, dann gilt die Delta-Ausgabe."""
+    try:
+        with open(f"/proc/{os.getppid() if ppid is None else ppid}/cmdline", "rb") as f:
+            return any(os.path.basename(a.decode("utf-8", "ignore")) == "handy_bot.py" for a in f.read().split(b"\0") if a)
+    except Exception:
+        return False
+
+
+def main(argv=None, jetzt=None, pruefungen=None, zustand_pfad=None):
+    """Druckt die «BRAUCHT DICH»-Zeile. Ohne Argument (so ruft sie der Aufseher): Neues, Gekipptes, Geschütztes und alle 24 h die Dauerposten voll,
+    die übrigen als Zählzeile. `--alle` (und der Handy-Bot als Aufrufer): wie früher alles, Zustand unberührt. Parameter nur für Tests."""
+    argv = sys.argv[1:] if argv is None else argv
+    posten = _ampel_sammeln(pruefungen)
+    if not posten:
+        return
+    if "--alle" in argv or _ampel_aufrufer_braucht_alles():
+        print("BRAUCHT DICH: " + " · ".join(t for _, t in posten))
+        return
+    jetzt = time.time() if jetzt is None else jetzt
+    pfad = zustand_pfad or os.environ.get("AMPEL_GESEHEN_DATEI") or AMPEL_ZUSTAND_DATEI
+    try:
+        voll, bekannt, neu = ampel_delta(posten, _ampel_zustand_lesen(pfad), jetzt)
+        teile = [t for _, t, _ in voll] + ([f"+{bekannt} bekannte Dauerposten ({AMPEL_ALLE_HINWEIS})"] if bekannt else [])
+        zeile, neuer_zustand = "BRAUCHT DICH: " + " · ".join(teile), neu
+    except Exception:                    # ein Fehler in der Delta-Logik darf die Ampel nie zum Schweigen bringen: dann wie früher alles
+        zeile, neuer_zustand = "BRAUCHT DICH: " + " · ".join(t for _, t in posten), None
+    print(zeile)
+    if neuer_zustand is not None:
+        sys.stdout.flush()               # scheitert die Ausgabe (Pipe zu), wird der Zustand NICHT fortgeschrieben
+        _ampel_zustand_schreiben(pfad, neuer_zustand, jetzt)
 
 
 if __name__ == "__main__":
