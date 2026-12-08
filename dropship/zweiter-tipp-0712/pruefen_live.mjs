@@ -211,6 +211,8 @@ for (const s of ergebnis.seiten) {
   console.log(`\n== ${s.pfad} [${s.art}] (HTTP ${s.status})${s.fehler ? ' — ' + s.fehler : ''}`);
   if (!s.start) continue;
   console.log(`  0 Start: Leiste ${s.start.leiste.stuck} y${s.start.leiste.y} · host ${JSON.stringify(s.start.host)} · Knopf ${k(s.start)} · Ausführung «${s.start.ausfuehrungInLeiste}» · Warenkorb ${s.warenkorbStart.stueck}`);
+  if (s.pod) { console.log(`  POD: ${JSON.stringify(s.pod)} · Stil-Block da ${s.stilBlockDa}`); if (s.jsFehler?.length) console.log('  JS-Fehler ' + JSON.stringify(s.jsFehler)); continue; }
+  if (!s.nachTipp1) continue;
   console.log(`  1 nach Tipp 1: scrollY ${s.nachTipp1.scrollY} · Auswahl im Bild ${s.nachTipp1.auswahl ? s.nachTipp1.auswahl.sichtbarPx + '/' + s.nachTipp1.auswahl.hoehe : '–'} px · Leiste ${s.nachTipp1.leiste.stuck} · host ${JSON.stringify(s.nachTipp1.host)} · Knopf ${k(s.nachTipp1)} ${JSON.stringify(s.nachTipp1.knopfBox)} · aria «${s.nachTipp1.knopfAria}» · Hauptknopf im Bild ${s.nachTipp1.hauptKnopfImBild} · Warenkorb ${s.warenkorbNachTipp1.stueck}`);
   if (s.breiten) for (const [w, b] of Object.entries(s.breiten)) console.log(`    ${w} px: Knopf ${JSON.stringify(b.knopfBox)} Preis ${JSON.stringify(b.preisBox)} · scrollWidth ${b.breite}/${b.fensterBreite} · Überlappung ${b.ueberlappt} · Leiste ${b.leiste.stuck}`);
   if (s.nachTipp2) console.log(`  2 nach Tipp 2: Warenkorb ${s.warenkorbNachTipp2.stueck} ${JSON.stringify(s.warenkorbNachTipp2.zeilen)} · Knopf ${k(s.nachTipp2)}`);
