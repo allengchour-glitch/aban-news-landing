@@ -34,11 +34,18 @@ ZEIT_FEED = 30           # frischer Feed (engine.frischer_feed: Prozessgruppen-K
 ZEIT_UPLOAD = 60         # ein XML-Upload (curl --max-time)
 ZEIT_ABFRAGE = 20        # Login, Liste, Abmelden (je Aufruf)
 ZEIT_DOWNLOAD = 15       # ein Lieferschein (kleine XML-Datei, ~0,5 KB)
+# ZEIT_PUSH (Nachbesserung Runde 1, Prüfer-Mangel «Push-Wartezeit unbegrenzt»): ALLE Handy-Meldungen eines Laufs zusammen, in Engine und Wache je EIN Budget. betreiber_push.senden macht
+# 3 Versuche mit je 20 s Zeitgrenze und 3+6+9 s Pause (18 s bei sofortigem Fehler, 78 s bei Zeitüberschreitung — JE Meldung): vier hängende Schlüssel rissen den Lauf durch `timeout 240`.
+# Jetzt läuft der Versand zuletzt (nach Ledger, Ausgabe und Lauf-Stempel), in einem eigenen Prozess, der nach ZEIT_PUSH hart beendet wird, und nach dem ersten Fehlschlag wird der Rest des
+# Laufs übersprungen. Er gehört darum NICHT in die Summe des längsten gesunden Arbeitspfads unten — er kann die Arbeit nie verkürzen (der Aufrufer-Timeout trifft höchstens noch das Senden).
+ZEIT_PUSH = 20
 # Wartezeit einer Bestellung, bevor die Engine den Betreiber auf dem Handy warnt (Minuten): «bereit»/«xml-unterwegs» länger als das = hängt
 PUSH_HAENGT_MIN = 45
 # Wiederholung eines UNKLAREN Uploads (Antwort unlesbar/Zeitüberschreitung NACH dem Senden): höchstens EINMAL, nur wenn die Datei im Ordner FEHLT und der
-# unklare Versuch höchstens so viele Minuten her ist (danach kann Fortura die Datei längst abgeholt haben → nie blind ein zweites Mal senden).
+# unklare Versuch mindestens MIN_ALTER und höchstens FENSTER Minuten her ist (davor könnte ein langsamer Server die erste Datei erst NACH unserem Abbruch bei 60 s ablegen — Doppelbestellung;
+# danach kann Fortura die Datei längst abgeholt haben → nie blind ein zweites Mal senden). Die Ledger-Uhr ist minutengenau.
 UPLOAD_WIEDERHOLEN_MAX_VERSUCHE = 2
+UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN = 10
 UPLOAD_WIEDERHOLEN_FENSTER_MIN = 60
 
 
@@ -208,7 +215,10 @@ class CurlFehler(ForturaFehler):
 
 class LoginFehler(ForturaFehler):
     """Der Server hat LESBAR geantwortet, nimmt den Login aber nicht an (oder die Antwort ist unlesbar).
-    art: 'abgelehnt' (falsches Konto/Passwort …) · 'gesperrt' (407: unsere IP wegen Fehlversuchen gesperrt) · 'unklar' (anderer Code/Wartungsseite)."""
+    art: 'abgelehnt' (falsches Konto/Passwort …) · 'gesperrt' (407: unsere IP wegen Fehlversuchen gesperrt) · 'unklar' (anderer Code/Wartungsseite).
+    marke=True: es wurde GAR NICHT angefragt — dieselben Zugangsdaten sind seit `seit` (UTC) als abgelehnt/gesperrt gemerkt, ein neuer Versuch erst `bis` (oder mit anderen Zugangsdaten)."""
+    marke, seit, bis = False, None, None
+
     def __init__(self, text, art, code=None):
         super().__init__(text)
         self.art, self.code = art, code
@@ -280,6 +290,14 @@ def _curl(args, timeout=ZEIT_ABFRAGE, roh=False, eingabe=None):
 def anmelden():
     u, p = _zugang()
     fz = _fz()
+    # 08.12.2026 (Prüfer-Nachbesserung Mangel 5): ein abgelehntes/gesperrtes Login wird für DIESE Zugangsdaten gemerkt (fortura_zugang.login_sperre) — die Engine meldet sich damit nicht in jedem Lauf
+    # (alle 20–23 Min) erneut an: 70 Fehlversuche am Tag lassen die Synology die IP selbst sperren (Code 407) und verlängern die Wiederherstellung. Neuer Versuch: andere Zugangsdaten oder nach 6 h.
+    urteil = fz.login_sperre(u, p)
+    if urteil:
+        art, seit = urteil
+        e = LoginFehler(f'nicht erneut angemeldet (Marke {seit:%d.%m. %H:%M} UTC, gleiche Zugangsdaten, {fz.LOGIN_SPERRE_STUNDEN} h)', art, None)
+        e.marke, e.seit, e.bis = True, seit, seit + dt.timedelta(hours=fz.LOGIN_SPERRE_STUNDEN)
+        raise e
     antwort = _curl(['-K', '-'], ZEIT_ABFRAGE, eingabe=fz._login_config(BASIS, u, p))    # 08.12.2026 F7: Konfiguration über die Standardeingabe, Passwort nie in argv
     try:
         d = json.loads(antwort)
@@ -288,10 +306,13 @@ def anmelden():
     if not isinstance(d, dict) or not d.get('success'):
         code = ((d.get('error') or {}).get('code') if isinstance(d, dict) and isinstance(d.get('error'), dict) else None)
         art = 'gesperrt' if code == 407 else ('abgelehnt' if code in fz.ABGELEHNT_CODES else 'unklar')
+        if art in ('abgelehnt', 'gesperrt'):
+            fz.login_sperre_setzen(u, p, art)          # nur ein ENDGÜLTIGES Urteil; 'unklar' (Wartungsseite, anderer Code) und Netzfehler setzen nie eine Marke
         raise LoginFehler(f'Fortura-Login: {d.get("error") if isinstance(d, dict) else "unerwartete Antwort"}', art, code)
     sid = (d.get('data') or {}).get('sid')
     if not sid:
         raise LoginFehler('Fortura-Login: ohne Sitzungs-ID beantwortet', 'unklar')
+    fz.login_sperre_loeschen()                          # angenommen: jede alte Marke ist hinfällig
     return sid
 
 
@@ -768,6 +789,9 @@ def selbsttest():
     chk(login_art(RuntimeError('FORTURA-ZUGANG WEG (/tmp/x)')) == 'weg' and login_art(RuntimeError('curl 6: x')) == 'netz' and login_art(LoginFehler('x', 'abgelehnt', 400)) == 'abgelehnt', 'login_art')
     # ZEITBUDGET: alle Grenzen hier, Summe des längsten gesunden Pfads (Login, 4 Listen, Abmelden, Feed, Upload, 1 Lieferschein) unter dem Engine-Timeout
     chk((ZEIT_ENGINE, ZEIT_FEED, ZEIT_UPLOAD) == (240, 30, 60) and 6 * ZEIT_ABFRAGE + ZEIT_FEED + ZEIT_UPLOAD + ZEIT_DOWNLOAD < ZEIT_ENGINE, 'Zeitbudget')
+    # Nachbesserung Runde 1: das Push-Budget (alle Handy-Meldungen eines Laufs zusammen) ist ein EIGENER Posten NACH der Arbeit; Mindestalter vor der Upload-Wiederholung
+    chk(ZEIT_PUSH == 20 and ZEIT_PUSH < ZEIT_ENGINE, 'ZEIT_PUSH = 20 s für ALLE Meldungen eines Laufs zusammen (nicht je Meldung), eigener Posten hinter der Arbeit')
+    chk(UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN == 10 and UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN < UPLOAD_WIEDERHOLEN_FENSTER_MIN and UPLOAD_WIEDERHOLEN_MAX_VERSUCHE == 2, 'Wiederholung: frühestens nach 10, spätestens nach 60 Min., höchstens ein zweiter Versuch')
     chk('ZEIT_UPLOAD' in _quelle(hochladen) and '300' not in _quelle(hochladen) and 'ZEIT_ABFRAGE' in _quelle(anmelden) and 'ZEIT_DOWNLOAD' in _quelle(herunterladen), 'keine eingebauten Zeitgrenzen mehr')
 
     # Attrappen-Server (HTTP, 127.0.0.1): Login prüft Konto + Passwort, Upload in mehreren Betriebsarten, Ordnerliste mit Änderungszeit
@@ -807,6 +831,8 @@ def selbsttest():
                 return self._json({'success': True, 'data': {}})
             if zu_['login_modus'] == '407':
                 return self._json({'success': False, 'error': {'code': 407}})
+            if zu_['login_modus'] == 'fremdcode':
+                return self._json({'success': False, 'error': {'code': 999}})
             ok_ = zu_['erwartet'] is None or zu_['login'][-1] == zu_['erwartet']
             self._json({'success': True, 'data': {'sid': zu_['sid']}} if ok_ else {'success': False, 'error': {'code': 400}})
 
@@ -829,7 +855,7 @@ def selbsttest():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     alt_basis, alt_np, alt_run = BASIS, {k_: os.environ.get(k_) for k_ in ('NO_PROXY', 'no_proxy', 'HTTP_PROXY', 'http_proxy')}, subprocess.run
-    alt_pfad, alt_up = _fz_modul.PFAD, ZEIT_UPLOAD
+    alt_pfad, alt_up, alt_login_marke = _fz_modul.PFAD, ZEIT_UPLOAD, _fz_modul.LOGIN_MARKE
     os.environ['NO_PROXY'] = os.environ['no_proxy'] = '127.0.0.1'
     for k_ in ('HTTP_PROXY', 'http_proxy'):
         os.environ.pop(k_, None)
@@ -842,6 +868,7 @@ def selbsttest():
     try:
         globals()['BASIS'] = f'http://127.0.0.1:{srv.server_address[1]}'
         _fz_modul.PFAD = os.path.join(td_, 'env.sh')
+        _fz_modul.LOGIN_MARKE = os.path.join(td_, 'login_urteil.json')          # hermetisch: nie die echte Marke der Engine (/tmp/fortura_login_urteil.json)
         _fz_modul.schreiben(USER_, PW_)
         zu_['erwartet'] = (USER_, PW_)
         subprocess.run = run_beobachtet
@@ -860,14 +887,64 @@ def selbsttest():
             anmelden(); chk(False, 'falsches Passwort muss scheitern')
         except LoginFehler as e:
             chk(e.art == 'abgelehnt' and e.code == 400 and PW_ not in str(e), f'falsches Passwort → LoginFehler abgelehnt/400, Text ohne Passwort: {e}')
+        chk(os.path.exists(_fz_modul.LOGIN_MARKE) and _fz_modul.login_sperre(USER_, PW_) is not None, 'abgelehnt (400) → Login-Urteil gemerkt (Nachbesserung Mangel 5)')
         zu_['erwartet'] = None
-        for modus, art_ in (('407', 'gesperrt'), ('html', 'unklar'), ('ohnesid', 'unklar')):
+        for modus, art_ in (('407', 'gesperrt'), ('html', 'unklar'), ('ohnesid', 'unklar'), ('fremdcode', 'unklar')):
             zu_['login_modus'] = modus
+            _fz_modul.login_sperre_loeschen()
             try:
                 anmelden(); chk(False, f'{modus} muss scheitern')
             except LoginFehler as e:
-                chk(e.art == art_, f'Login-Antwort «{modus}» → {art_}: {e.art}')
+                chk(e.art == art_ and e.marke is False, f'Login-Antwort «{modus}» → {art_}: {e.art}')
+            urteil_ = _fz_modul.login_sperre(USER_, PW_)
+            chk((urteil_ is not None and urteil_[0] == 'gesperrt') if art_ == 'gesperrt' else (urteil_ is None and not os.path.exists(_fz_modul.LOGIN_MARKE)),
+                f'«{modus}»: nur ein ENDGÜLTIGES Urteil (407 → gesperrt) wird gemerkt; Wartungsseite, fehlende Sitzungs-ID und ein fremder Fehlercode («unklar») nie — auch keine Datei mit Art «unklar»: {urteil_}')
         zu_['login_modus'] = 'ok'
+        # Login-Urteil (Nachbesserung Runde 1, Mangel 5): mit denselben abgelehnten Zugangsdaten wird Fortura NICHT noch einmal gefragt
+        _fz_modul.login_sperre_loeschen()
+        zu_['erwartet'] = (USER_, PW_ + 'x')
+        n_login_ = len(zu_['login'])
+        try:
+            anmelden(); chk(False, 'abgelehnt (erster Versuch)')
+        except LoginFehler as e:
+            chk(e.art == 'abgelehnt' and e.marke is False and len(zu_['login']) == n_login_ + 1, f'erster Versuch fragt den Server: {e}')
+        n_anf_ = len(zu_['anfragen'])
+        for _runde in (1, 2, 3):
+            try:
+                anmelden(); chk(False, 'abgelehnt (gemerkt)')
+            except LoginFehler as e:
+                chk(e.art == 'abgelehnt' and e.marke is True and e.seit is not None and e.bis - e.seit == dt.timedelta(hours=6) and 'nicht erneut angemeldet' in str(e) and PW_ not in str(e),
+                    f'Lauf {_runde} danach: gemerkt, KEIN Netzzugriff, Text nennt die Marke: {e}')
+        chk(len(zu_['login']) == n_login_ + 1 and len(zu_['anfragen']) == n_anf_, f'… der Server sah keine einzige weitere Anfrage: {len(zu_["login"]) - n_login_} Logins')
+        # 407 ebenso: gesperrt wird gemerkt und nicht erneut versucht
+        _fz_modul.login_sperre_loeschen(); zu_['erwartet'] = None; zu_['login_modus'] = '407'
+        for _ in range(2):
+            try:
+                anmelden()
+            except LoginFehler:
+                pass
+        n_407_ = sum(1 for _l in zu_['login'])
+        try:
+            anmelden()
+        except LoginFehler as e:
+            chk(e.art == 'gesperrt' and e.marke is True and sum(1 for _l in zu_['login']) == n_407_, f'IP gesperrt (407): auch das wird gemerkt und nicht erneut angefragt: {e}')
+        zu_['login_modus'] = 'ok'
+        # andere Zugangsdaten (Datei geändert) → sofort wieder ein Versuch, und ein angenommener Login räumt die Marke weg
+        _fz_modul.login_sperre_setzen(USER_, PW_ + 'alt', 'abgelehnt')
+        zu_['erwartet'] = None
+        chk(anmelden() == 'SIDLOKAL' and _fz_modul.login_sperre(USER_, PW_ + 'alt') is None and not os.path.exists(_fz_modul.LOGIN_MARKE),
+            'andere Zugangsdaten als die gemerkten → Versuch erlaubt; angenommen → Marke gelöscht')
+        # nach LOGIN_SPERRE_STUNDEN genau ein neuer Versuch
+        _fz_modul.login_sperre_setzen(USER_, PW_, 'abgelehnt', jetzt=dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6, minutes=1))
+        n_alt_ = len(zu_['login'])
+        chk(anmelden() == 'SIDLOKAL' and len(zu_['login']) == n_alt_ + 1, 'Marke älter als 6 h → ein neuer Versuch (und er gelingt)')
+        _fz_modul.login_sperre_setzen(USER_, PW_, 'abgelehnt', jetzt=dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5, minutes=50))
+        n_jung_ = len(zu_['login'])
+        try:
+            anmelden(); chk(False, 'Marke jünger als 6 h')
+        except LoginFehler as e:
+            chk(e.marke is True and len(zu_['login']) == n_jung_, 'Marke jünger als 6 h → kein Versuch')
+        _fz_modul.login_sperre_loeschen()
         # Listen, Ordner-Änderungszeit, Download-Aufruf
         chk(liste('S', '/home/ORDERS') == ['A.xml'], 'liste() ohne Unterordner')
         chk(ordner_geaendert('S', '/home/ORDERS') == 1793167501 and zu_['letzte_liste'].get('folder_path') == ['/home'] and zu_['letzte_liste'].get('additional') == ['["time"]'],
@@ -900,7 +977,7 @@ def selbsttest():
         try:
             anmelden(); chk(False, 'Login ins Leere muss scheitern')
         except CurlFehler as e:
-            chk(e.code == 7 and login_art(e) == 'netz', 'Login ins Leere → CurlFehler 7 = «netz»')
+            chk(e.code == 7 and login_art(e) == 'netz' and not os.path.exists(_fz_modul.LOGIN_MARKE), 'Login ins Leere → CurlFehler 7 = «netz», KEINE Marke (nur ein Urteil des Servers zählt)')
         # _curl mit Standardeingabe
         globals()['BASIS'] = f'http://127.0.0.1:{srv.server_address[1]}'
         chk(json.loads(_curl(['-K', '-'], 10, eingabe=f'url = "{BASIS}/webapi/entry.cgi?method=logout"\n'))['success'] is True, '_curl(eingabe=…) reicht die Konfiguration an curl weiter')
@@ -910,6 +987,7 @@ def selbsttest():
         subprocess.run = alt_run
         globals()['BASIS'], globals()['ZEIT_UPLOAD'] = alt_basis, alt_up
         _fz_modul.PFAD = alt_pfad
+        _fz_modul.LOGIN_MARKE = alt_login_marke
         for k_, v_ in alt_np.items():
             if v_ is None:
                 os.environ.pop(k_, None)

@@ -20,7 +20,12 @@ Exit: 0 angenommen/geschrieben · 1 Datei fehlt · 2 abgelehnt/gesperrt (nichts 
 Schutz vor Fehlversuchen: Synology sperrt unsere IP nach wiederholten falschen Logins (Code 407, «Auto-Block»). Darum merkt sich
 --aus-umgebung einen abgelehnten Zugang als Prüfsumme (nur /tmp, 600) und fragt Fortura mit DEMSELBEN Passwort nie ein zweites Mal;
 erst eine geänderte Umgebungsvariable löst wieder einen Login aus.
+
+LOGIN-URTEIL DER ENGINE (08.12.2026, Prüfer-Nachbesserung Mangel 5): auch die Bestell-Engine (fortura_xml.anmelden, alle 20–23 Min) meldet sich mit einem abgelehnten/gesperrten Zugang
+nicht in jedem Lauf neu an. login_sperre_setzen() merkt sich das Urteil (Prüfsumme der Zugangsdaten + Art + Zeit, nur /tmp, 600); login_sperre() sperrt weitere Versuche mit DENSELBEN Zugangsdaten
+für LOGIN_SPERRE_STUNDEN (6 h) — danach genau ein neuer Versuch (ein behobener Auto-Block fällt so von selbst auf), mit geänderten Zugangsdaten sofort.
 """
+import datetime as dt
 import hashlib
 import json
 import os
@@ -33,6 +38,8 @@ import tempfile
 BASIS = os.environ.get('FORTURA_BASIS', 'https://webtransfer.fortura.ch')
 PFAD = os.environ.get('FORTURA_ENV', '/tmp/fortura_env.sh')
 MARKE = os.environ.get('FORTURA_ABGELEHNT', '/tmp/fortura_abgelehnt.sha')
+LOGIN_MARKE = os.environ.get('FORTURA_LOGIN_MARKE', '/tmp/fortura_login_urteil.json')    # Login-Urteil der Engine (JSON, 600): {sha, art, zeit}
+LOGIN_SPERRE_STUNDEN = 6        # so lange kein neuer Login mit denselben abgelehnten/gesperrten Zugangsdaten
 DOKU = 'dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md'
 VAR_USER, VAR_PW = 'FORTURA_FTP_USER', 'FORTURA_FTP_PW'
 
@@ -185,6 +192,47 @@ def _marke_loeschen(marke=None):
         pass
 
 
+def login_sperre_setzen(benutzer, passwort, art, jetzt=None, marke=None):
+    """Merkt ein ENDGÜLTIGES Login-Urteil der Engine ('abgelehnt' | 'gesperrt') für diese Zugangsdaten: Prüfsumme (nie das Passwort), Art, Zeit; atomar, 600. Ein Schreibfehler
+    (/tmp voll …) hält die Engine nie auf: False = keine Marke, die Engine meldet sich dann wie früher in jedem Lauf an. 'unklar'/'netz' setzt der Aufrufer nie."""
+    pfad = marke or LOGIN_MARKE
+    jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
+    try:
+        tmp = pfad + '.tmp'
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump({'sha': _pruefsumme(benutzer, passwort), 'art': art, 'zeit': jetzt.strftime('%Y-%m-%dT%H:%M:%SZ')}, f)
+        os.replace(tmp, pfad)
+        return True
+    except OSError:
+        return False
+
+
+def login_sperre(benutzer, passwort, jetzt=None, marke=None):
+    """→ None (anmelden erlaubt) oder (art, seit) — «seit» = Zeitpunkt des Urteils (UTC): gleiche Zugangsdaten UND jünger als LOGIN_SPERRE_STUNDEN.
+    Jeder Zweifel ist «frei» (fehlende/kaputte Marke, andere Zugangsdaten, Marke aus der Zukunft nach einem Uhrensprung, unbekannte Art): lieber ein Versuch zu viel
+    als eine Engine, die für immer blind bleibt."""
+    jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
+    try:
+        d = json.load(open(marke or LOGIN_MARKE, encoding='utf-8'))
+        seit = dt.datetime.fromisoformat(str(d['zeit']).replace('Z', '+00:00'))
+        if seit.tzinfo is None:
+            seit = seit.replace(tzinfo=dt.timezone.utc)
+        if d.get('sha') != _pruefsumme(benutzer, passwort) or d.get('art') not in ('abgelehnt', 'gesperrt'):
+            return None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    alter_s = (jetzt - seit).total_seconds()
+    return (d['art'], seit) if 0 <= alter_s < LOGIN_SPERRE_STUNDEN * 3600 else None
+
+
+def login_sperre_loeschen(marke=None):
+    try:
+        os.unlink(marke or LOGIN_MARKE)
+    except OSError:
+        pass
+
+
 # ── Befehle ───────────────────────────────────────────────────────────────────
 def befehl_pruefen(runner=None, ausgabe=print):
     try:
@@ -202,6 +250,7 @@ def befehl_schreiben(benutzer, passwort, trotzdem=False, runner=None, ausgabe=pr
     if u.art == 'ok' or (trotzdem and u.art in ('netz', 'unklar')):
         schreiben(benutzer, passwort)
         _marke_loeschen()
+        login_sperre_loeschen()
         ausgabe(f'🔑 FORTURA-ZUGANG: geschrieben ({u.art} — {u.text})')
         return 0
     ausgabe(f'🔑 FORTURA-ZUGANG: NICHT geschrieben ({u.art} — {u.text})')
@@ -224,6 +273,7 @@ def befehl_aus_umgebung(env=None, runner=None, ausgabe=print, zeit=''):
     if u.art == 'ok':
         schreiben(b, p)
         _marke_loeschen()
+        login_sperre_loeschen()
         ausgabe(f'{zeit} Fortura-Zugang aus Umgebungsvariablen bereitgestellt (von Fortura angenommen)'.strip())
         return 0
     if u.art in ('abgelehnt', 'gesperrt'):
@@ -260,9 +310,9 @@ def selbsttest():
 
     OK = antwort(success=True, data={'sid': 'SIDGEHEIM'})
     with tempfile.TemporaryDirectory() as td:
-        global PFAD, MARKE
-        alt_pfad, alt_marke = PFAD, MARKE
-        PFAD, MARKE = os.path.join(td, 'env.sh'), os.path.join(td, 'abgelehnt.sha')
+        global PFAD, MARKE, LOGIN_MARKE
+        alt_pfad, alt_marke, alt_login = PFAD, MARKE, LOGIN_MARKE
+        PFAD, MARKE, LOGIN_MARKE = os.path.join(td, 'env.sh'), os.path.join(td, 'abgelehnt.sha'), os.path.join(td, 'login_urteil.json')
         try:
             # 1 schreiben/lesen: Rundreise mit Sonderzeichen, Modus 600, bash liest dasselbe
             schreiben(USER, PW)
@@ -370,8 +420,38 @@ def selbsttest():
             # 11 ECHTES curl gegen einen lokalen Attrappen-Server (127.0.0.1): das Sonderzeichen-Passwort überlebt Konfiguration + URL-Kodierung,
             # das Abmelden kommt an, ein falsches Passwort wird als «abgelehnt» erkannt
             n += _test_lokaler_server(USER, PW)
+            # 12 Login-Urteil der Engine (08.12.2026, Prüfer-Nachbesserung Mangel 5): Marke nur für ein ENDGÜLTIGES Urteil, nur für dieselben Zugangsdaten, nur LOGIN_SPERRE_STUNDEN lang
+            t0 = dt.datetime(2026, 12, 8, 10, 0, tzinfo=dt.timezone.utc)
+            assert LOGIN_SPERRE_STUNDEN == 6 and LOGIN_MARKE.startswith(td), 'Test-Pfad der Marke'; n += 1
+            assert login_sperre(USER, PW, jetzt=t0) is None, 'ohne Marke ist anmelden erlaubt'; n += 1
+            assert login_sperre_setzen(USER, PW, 'abgelehnt', jetzt=t0) is True
+            roh_marke = open(LOGIN_MARKE).read()
+            assert oct(os.stat(LOGIN_MARKE).st_mode & 0o777) == '0o600' and PW not in roh_marke and USER not in roh_marke and not os.path.exists(LOGIN_MARKE + '.tmp'), 'Marke 600, ohne Klartext'; n += 1
+            r = login_sperre(USER, PW, jetzt=t0 + dt.timedelta(hours=5, minutes=59))
+            assert r is not None and r[0] == 'abgelehnt' and r[1] == t0, 'nach 5 h 59 Min. noch gesperrt (art, seit)'; n += 1
+            assert login_sperre(USER, PW, jetzt=t0 + dt.timedelta(hours=6, minutes=1)) is None, 'nach 6 h: genau ein neuer Versuch'; n += 1
+            assert login_sperre(USER, PW + 'x', jetzt=t0) is None and login_sperre(USER + '1', PW, jetzt=t0) is None, 'andere Zugangsdaten: sofort wieder erlaubt'; n += 1
+            assert login_sperre(USER, PW, jetzt=t0 - dt.timedelta(hours=1)) is None, 'Marke aus der Zukunft (Uhrensprung) sperrt nie'; n += 1
+            open(LOGIN_MARKE, 'w').write('kaputt')
+            assert login_sperre(USER, PW, jetzt=t0) is None, 'unlesbare Marke = frei'; n += 1
+            open(LOGIN_MARKE, 'w').write(json.dumps({'sha': _pruefsumme(USER, PW), 'art': 'ok', 'zeit': '2026-12-08T10:00:00Z'}))
+            assert login_sperre(USER, PW, jetzt=t0) is None, 'unbekannte Art sperrt nie'; n += 1
+            login_sperre_setzen(USER, PW, 'gesperrt', jetzt=t0)
+            assert login_sperre(USER, PW, jetzt=t0)[0] == 'gesperrt', 'Art «gesperrt» (407) wird gemerkt'; n += 1
+            login_sperre_loeschen()
+            assert not os.path.exists(LOGIN_MARKE) and login_sperre(USER, PW, jetzt=t0) is None; n += 1
+            login_sperre_loeschen(); n += 1                                                         # zweites Löschen ist kein Fehler
+            assert login_sperre_setzen(USER, PW, 'abgelehnt', jetzt=t0, marke=os.path.join(td, 'gibt-es-nicht', 'm.json')) is False, 'nicht schreibbar → False, keine Ausnahme'; n += 1
+            login_sperre_setzen(USER, PW, 'abgelehnt', jetzt=dt.datetime.now(dt.timezone.utc))
+            befehl_schreiben('neu', 'neupw', runner=Stumm(OK), ausgabe=lambda *_: None)
+            assert not os.path.exists(LOGIN_MARKE), 'befehl_schreiben (angenommen) räumt das alte Login-Urteil weg'; n += 1
+            login_sperre_setzen(USER, PW, 'abgelehnt', jetzt=dt.datetime.now(dt.timezone.utc))
+            os.unlink(PFAD)
+            _marke_loeschen()                                                                         # sonst käme die ältere Umgebungs-Marke dazwischen
+            befehl_aus_umgebung({VAR_USER: USER, VAR_PW: PW}, Stumm(OK), lambda *_: None)
+            assert not os.path.exists(LOGIN_MARKE), 'befehl_aus_umgebung (angenommen) räumt das alte Login-Urteil weg'; n += 1
         finally:
-            PFAD, MARKE = alt_pfad, alt_marke
+            PFAD, MARKE, LOGIN_MARKE = alt_pfad, alt_marke, alt_login
     print(f'Selbsttest {n}/{n}')
 
 

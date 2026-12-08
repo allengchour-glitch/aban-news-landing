@@ -9,7 +9,7 @@ Schutz ist nicht bewiesen → Test ergänzen (oder begründen, warum der Mutant 
 Sicherheit: in jeder Kopie ist betreiber_push.thema() auf «kein Thema» gestellt (nie ein echter Push), Zugangsdatei/Stempel/Sperre/Marken zeigen auf Wegwerf-Pfade, HTTP(S)-Proxy auf einen toten Port;
 die Tests selbst benutzen nur Attrappen und einen lokalen Server auf 127.0.0.1.
 
-  python3 automation/test_fortura_mutanten.py                 # alle Mutanten (parallel, ca. 3–6 Minuten), Ausgabe «n von m rot»
+  python3 automation/test_fortura_mutanten.py                 # alle Mutanten (4 parallel, ca. 10–12 Minuten; MUTANTEN_PARALLEL=n ändert das), Ausgabe «n von m rot»
   python3 automation/test_fortura_mutanten.py --liste         # die Mutanten mit Beschreibung
   python3 automation/test_fortura_mutanten.py --nur M01,M05   # nur diese
   python3 automation/test_fortura_mutanten.py --quelle /pfad/zum/repo   # eine andere Arbeitskopie prüfen (Standard: dieses Repo)
@@ -41,12 +41,12 @@ MUTANTEN = [
     ('M01', 'F1 Push «Zugang weg/abgelehnt» entfällt', E, [("    if art in ('weg', 'abgelehnt', 'gesperrt') and aelteste:", "    if False and aelteste:")], []),
     ('M02', 'F1 Push «bereit hängt» entfällt', E, [("if t[3] in ('bereit', 'xml-unterwegs') and t0 is not None and gruende.get(nr) not in ABSICHT:", "if t[3] in ('xml-unterwegs',) and t0 is not None and gruende.get(nr) not in ABSICHT:")], []),
     ('M03', 'F1 Push «xml-unterwegs hängt» entfällt', E, [("if t[3] in ('bereit', 'xml-unterwegs') and t0 is not None and gruende.get(nr) not in ABSICHT:", "if t[3] in ('bereit',) and t0 is not None and gruende.get(nr) not in ABSICHT:")], []),
-    ('M04', 'F1 Push «nicht lagernd» entfällt', E, [("_push(f'fortura-LX{nr}-nicht-lagernd',", "(lambda *a, **k: None)(f'fortura-LX{nr}-nicht-lagernd',")], []),
-    ('M05', 'F1 Push «kein Lieferschein» entfällt', E, [("_push(f'fortura-LX{nr}-kein-lieferschein',", "(lambda *a, **k: None)(f'fortura-LX{nr}-kein-lieferschein',")], []),
+    ('M04', 'F1 Push «nicht lagernd» entfällt', E, [("_push_vormerken(f'fortura-LX{nr}-nicht-lagernd',", "(lambda *a, **k: None)(f'fortura-LX{nr}-nicht-lagernd',")], []),
+    ('M05', 'F1 Push «kein Lieferschein» entfällt', E, [("_push_vormerken(f'fortura-LX{nr}-kein-lieferschein',", "(lambda *a, **k: None)(f'fortura-LX{nr}-kein-lieferschein',")], []),
     ('M06', 'F1 Schwelle «hängt» 45 → 450 Min.', X, [('PUSH_HAENGT_MIN = 45\n', 'PUSH_HAENGT_MIN = 450\n')], []),
     ('M07', 'F1 absichtlich Gehaltenes (storniert/ON_HOLD/LI) meldet nicht «hängt»', E, [("ABSICHT = ('haelt-shopify', 'li')", 'ABSICHT = ()')], []),
-    ('M08', 'F1 fester Schlüssel je Bestellung (nicht ein gemeinsamer)', E, [("_push(f'fortura-LX{nr}-haengt-{t[3]}',", "_push('fortura-haengt',")], []),
-    ('M09', 'F1 Schlüssel «Zugang» mit Datum und ältester Bestellung', E, [("_push(f'fortura-zugang-{art}-{heute}-LX{aelteste}',", "_push(f'fortura-zugang-{art}',")], []),
+    ('M08', 'F1 fester Schlüssel je Bestellung (nicht ein gemeinsamer)', E, [("_push_vormerken(f'fortura-LX{nr}-haengt-{t[3]}',", "_push_vormerken('fortura-haengt',")], []),
+    ('M09', 'F1 Schlüssel «Zugang» mit Datum und ältester Bestellung', E, [("_push_vormerken(f'fortura-zugang-{art}-{heute}-LX{aelteste}',", "_push_vormerken(f'fortura-zugang-{art}',")], []),
     ('M10', 'F1 Lauf-Stempel «beendet» wird geschrieben', E, [('stempel_schreiben(beendet=_jetzt_s(), rc=0,', 'stempel_schreiben(gestartet=_jetzt_s(), rc=0,')], []),
     ('M11', 'F1 Lauf-Stempel trägt rc 0 nur bei Erfolg', E, [("stempel_schreiben(beendet=_jetzt_s(), rc=0, zugang=", "stempel_schreiben(beendet=_jetzt_s(), rc=1, zugang=")], []),
     ('M12', 'F1 «offen»-Liste der Engine = die der Wache', E, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'storniert-xml')")], []),
@@ -67,15 +67,15 @@ MUTANTEN = [
     ('M25', 'F1 Wache: ein Lauf mit rc ≠ 0 ist kein Lebenszeichen', W, [("if st and st.get('rc') == 0 else None", 'if st else None')], []),
     ('M26', 'F1 Wache: ohne Stempel erst nach 3 h melden («erster Blick»)', W, [('            blick_zeit = jetzt\n', '            blick_zeit = jetzt - dt.timedelta(days=1)\n')], []),
     ('M27', 'F1 Wache: «offen»-Liste = die der Engine', W, [("OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')", "OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt')")], []),
-    ('M28', 'F1 Wache: schickt den Push', W, [('        if not trocken:\n            _push(schluessel, titel, text)', '        if not trocken:\n            pass')], []),
-    ('M29', 'F1 Wache: --trocken schickt nie einen Push', W, [('        if not trocken:\n            _push(schluessel, titel, text)', '        if True:\n            _push(schluessel, titel, text)')], []),
+    ('M28', 'F1 Wache: schickt den Push', W, [('    if not trocken:\n        pushes_senden([(s, ti, x) for _z, s, ti, x in gefunden if s])', '    if not trocken:\n        pass')], []),
+    ('M29', 'F1 Wache: --trocken schickt nie einen Push', W, [('    if not trocken:\n        pushes_senden(', '    if True:\n        pushes_senden(')], []),
     ('M30', 'F1 Wache: Zugangs-Befund aus dem Stempel nur solange er frisch ist', W, [('and (jetzt - st_beendet).total_seconds() < schwelle * 3600:', ':')], []),
     ('M31', 'F1 Wache: Schlüssel mit ältester Bestellung', W, [("f'fortura-engine-still-{heute}-LX{aelteste}'", "f'fortura-engine-still-{heute}'")], []),
     ('M32', 'F1 Wache: ruht auf dem Hetzner-Server', W, [("    if ist_hetzner_server(host) and os.environ.get('FORTURA_AUCH_SERVER') != '1':\n        return []", '    if False:\n        return []')], []),
     ('M33', 'F1 Wache: Zugangs-Schlüssel wie in der Engine', W, [("f'fortura-zugang-{art}-{heute}-LX{aelteste}'", "f'fortura-zugang-{art}-{heute}'")], []),
     # ───────── F1 Verdrahtung ─────────
-    ('M34', 'F1 Keepalive: Totmann-Zeile fehlt', K, [('[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }', ':')], []),
-    ('M35', 'F1 Keepalive: Totmann ist KEIN Dauerläufer', K, [('[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 60 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }',
+    ('M34', 'F1 Keepalive: Totmann-Zeile fehlt', K, [('[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }', ':')], []),
+    ('M35', 'F1 Keepalive: Totmann ist KEIN Dauerläufer', K, [('[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }',
                                                              '[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { setsid nohup python3 "$REPO_AUTO/fortura_totmann_wache.py" >/dev/null 2>&1 & }')], []),
     ('M36', 'F1 Keepalive: «unklar»-Ersatzzeile des Totmanns', K, [('2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }', '2>/dev/null || true; }')], []),
     # ───────── F4 Zeitbudget + Fehlerbild ─────────
@@ -91,7 +91,7 @@ MUTANTEN = [
     ('M49', 'F4 «xml-unterwegs vN» steht VOR dem Senden auf der Platte', E, [("t[4] = _unterwegs_text(name, versuch); t[1] = jetzt_iso(); schreibe(led)", "t[4] = _unterwegs_text(name, versuch); t[1] = jetzt_iso()")], []),
     ('M50', 'F4 Wiederholung: Datei fehlt UND Ordner unverändert seit vor dem Versuch', E, [('        if geaendert is None or geaendert >= t0.timestamp() - fx.ORDNER_MARGE_S:\n            return None', '        if False:\n            return None')], []),
     ('M51', 'F4 Wiederholung nur mit lesbarer Ordnerzeit', E, [('        if geaendert is None or geaendert >= t0.timestamp() - fx.ORDNER_MARGE_S:', '        if geaendert is not None and geaendert >= t0.timestamp() - fx.ORDNER_MARGE_S:')], []),
-    ('M52', 'F4 Wiederholung nur innerhalb des Zeitfensters', E, [('if t0 is None or not (0 <= (jetzt_ - t0).total_seconds() <= fx.UPLOAD_WIEDERHOLEN_FENSTER_MIN * 60):', 'if t0 is None:')], []),
+    ('M52', 'F4 Wiederholung nur innerhalb des Zeitfensters', E, [('        if not (0 <= alter_s <= fx.UPLOAD_WIEDERHOLEN_FENSTER_MIN * 60):\n            return None', '        if False:\n            return None')], []),
     ('M53', 'F4 Wiederholung höchstens EINMAL', E, [("if versuch >= fx.UPLOAD_WIEDERHOLEN_MAX_VERSUCHE or os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN', '1') == '0':", "if os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN', '1') == '0':")], []),
     ('M54', 'F4 Wiederholung abschaltbar (FORTURA_UPLOAD_WIEDERHOLEN=0)', E, [("if versuch >= fx.UPLOAD_WIEDERHOLEN_MAX_VERSUCHE or os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN', '1') == '0':", 'if versuch >= fx.UPLOAD_WIEDERHOLEN_MAX_VERSUCHE:')], []),
     ('M55', 'F4 «angekommen»-Marke nach Synology-success', E, [('t[4] = _unterwegs_text(name, versuch, angekommen=True); schreibe(led)', 't[4] = _unterwegs_text(name, versuch, angekommen=False); schreibe(led)')], []),
@@ -134,11 +134,72 @@ MUTANTEN = [
     ('M82', 'F8 EAN wird geprüft', X, [("        fehler_zeichen += zeichen_fehler('EAN', ean)\n", '')], []),
     ('M83', 'F8 Land LI: vereinbarter Wortlaut', X, [('        fehler.append(LI_TEXT)\n', '        fehler.append("Lieferland LI ≠ CH")\n')], []),
     ('M84', 'F8 Land LI wird gehalten (Zeile, kein Upload)', E, [("            if land == 'LI':", '            if False:')], []),
-    ('M85', 'F8 Land LI meldet sofort per Push', E, [("_push(f'fortura-LX{nr}-land-LI',", "(lambda *a, **k: None)(f'fortura-LX{nr}-land-LI',")], []),
+    ('M85', 'F8 Land LI meldet sofort per Push', E, [("_push_vormerken(f'fortura-LX{nr}-land-LI',", "(lambda *a, **k: None)(f'fortura-LX{nr}-land-LI',")], []),
     ('M86', 'F8 Parser liest ORDER_DATE', X, [("'order_datum': g(h, 'ORDER_DATE'),", "'order_datum': '',")], []),
     ('M87', 'F8 Fixture in echter Form (UTF-8-BOM)', X, [('positionen=((\'90001\', \'Testartikel Kostüm Grösse M\', \'4000000000001\', \'1\', \'1\'),), bom=True, deklaration=False):', 'positionen=((\'90001\', \'Testartikel Kostüm Grösse M\', \'4000000000001\', \'1\', \'1\'),), bom=False, deklaration=False):')], []),
     ('M88', 'F8 Fixture in echter Form (leeres TRACKING_NO)', X, [("or '<TRACKING_NO></TRACKING_NO>\\r\\n'", "or ''")], []),
     ('M89', 'F8 Zugang abgelehnt wird als solcher erkannt (nicht «Server nicht erreichbar»)', X, [("art = 'gesperrt' if code == 407 else ('abgelehnt' if code in fz.ABGELEHNT_CODES else 'unklar')", "art = 'unklar'")], []),
+    # ───────── Nachbesserung Runde 1 (Prüfer-Mängel 1–8, FORTURA-PRUEFUNG-0812.md): Kennungen M90 ff. ─────────
+    # Mangel 1: «nicht lagernd» geht auch zu, wenn der Kanal im Übergangslauf ausgefallen war
+    ('M90', 'N1 «nicht lagernd» wird in jedem Lauf neu vorgemerkt (Wiederholung in main())', E, [("            _nicht_lagernd_push(nr, led[nr])", "            None")], []),
+    ('M91', 'N1 «nicht lagernd» meldet auch sofort beim Übergang (eine())', E, [("                    _nicht_lagernd_push(nr, t)\n                    return _nicht_lagernd_zeile(nr, t)", "                    return _nicht_lagernd_zeile(nr, t)")], []),
+    # Mangel 2: Push-Zeitbudget, Reihenfolge, Schalter
+    ('M92', 'N2 der Versand hat eine harte Zeitgrenze (communicate mit timeout)', E, [("        aus, _ = pr.communicate(timeout=max(float(frist), 0.1))", "        aus, _ = pr.communicate()")], []),
+    ('M93', 'N2 der Kindprozess wird bei Zeitüberschreitung beendet (SIGKILL der Prozessgruppe)', E, [("            os.killpg(pr.pid, signal.SIGKILL)\n        except OSError:\n            pass\n        try:\n            pr.communicate(timeout=5)", "            pass\n        except OSError:\n            pass\n        try:\n            pr.communicate(timeout=5)")], []),
+    ('M94', 'N2 nach dem ersten Fehlschlag wird der Rest des Laufs übersprungen', E, [("            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Kanal gestört'\n            break\n", "            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Kanal gestört'\n            continue\n")], []),
+    ('M95', 'N2 EIN gemeinsames Zeitbudget für alle Meldungen eines Laufs (nicht je Meldung)', E, [("        rest = ende - time.monotonic()\n        if rest < PUSH_MIN_REST_S:", "        ende = time.monotonic() + budget\n        rest = ende - time.monotonic()\n        if rest < PUSH_MIN_REST_S:")], []),
+    ('M96', 'N2 die LI-Meldung kommt NACH der Bestellschleife (vorgemerkt), nicht mittendrin', E, [("_push_vormerken(f'fortura-LX{nr}-land-LI',", "_push(f'fortura-LX{nr}-land-LI',")], []),
+    ('M97', 'N2 die «hängt»-Meldungen kommen NACH Ledger, Ausgabe und Stempel (vorgemerkt)', E, [("_push_vormerken(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)", "_push(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)")], []),
+    ('M98', 'N2 main() sendet erst nach dem Lauf-Stempel (stufe2 mit push_am_ende=True)', E, [("stufe2(led, zeilen, offen, gehalten, push_am_ende=True)", "stufe2(led, zeilen, offen, gehalten)")], []),
+    ('M99', 'N2 die Ausgabe wird VOR dem Senden geflusht', E, [("print('\\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen', flush=True)", "print('\\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen')")], []),
+    ('M100', 'N2 main() übergibt die Restzeit (ZEIT_ENGINE − Reserve) an das Senden', E, [("    push_senden(bis=start + _fxm.ZEIT_ENGINE - PUSH_RESERVE_S)", "    push_senden()")], []),
+    ('M101', 'N2 das Senden beachtet die übergebene Restzeit (bis)', E, [("    if bis is not None:\n        ende = min(ende, bis)\n", "")], []),
+    ('M102', 'N2 weniger als 1 s Restzeit: kein neuer Versuch', E, [("        if rest < PUSH_MIN_REST_S:\n            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Zeitbudget des Laufs verbraucht'", "        if rest < 0:\n            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Zeitbudget des Laufs verbraucht'")], []),
+    ('M103', 'N2 ZEIT_PUSH = 20 s (nicht 200)', X, [('ZEIT_PUSH = 20\n', 'ZEIT_PUSH = 200\n')], []),
+    ('M104', 'N2 Keepalive: Wache-timeout über dem Push-Budget (30, nicht 5)', K, [('{ timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py"', '{ timeout 5 python3 "$REPO_AUTO/fortura_totmann_wache.py"')], []),
+    ('M105', 'N2 Keepalive: Wache + Engine passen in die 300 s des Aufsehers (30, nicht 90)', K, [('{ timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py"', '{ timeout 90 python3 "$REPO_AUTO/fortura_totmann_wache.py"')], []),
+    ('M106', 'N2 Keepalive: die Wache steht VOR dem Engine-Aufruf', K, [
+        ('[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }\n', ''),
+        ('printf \'%s\\n\' "$_fo" | grep -v "^FORTURA: 0 offen" | grep -v "^$" || true\n', 'printf \'%s\\n\' "$_fo" | grep -v "^FORTURA: 0 offen" | grep -v "^$" || true\n[ -f "$REPO_AUTO/fortura_totmann_wache.py" ] && { timeout 30 python3 "$REPO_AUTO/fortura_totmann_wache.py" 2>/dev/null || echo "FORTURA-TOTMANN: unklar (Wache abgebrochen)"; }\n')], []),
+    ('M107', 'N2 der Versand-Kindprozess reicht die Priorität durch', E, [("prio=sys.argv[5], tags=sys.argv[6]) else 1)", "prio='low', tags=sys.argv[6]) else 1)")], []),
+    ('M108', 'N2 der Grund eines Fehlschlags (letzte Ausgabezeile des Kindprozesses) bleibt sichtbar', E, [("    PUSH_STAND['grund'] = zeilen[-1][:100] if zeilen else f'Versand endete mit Code {pr.returncode}'", "    PUSH_STAND['grund'] = f'Versand endete mit Code {pr.returncode}'")], []),
+    ('M109', 'N2 je Schlüssel höchstens einmal vorgemerkt', E, [("    if not any(p[0] == schluessel for p in PUSH_WARTE):\n        PUSH_WARTE.append", "    if True:\n        PUSH_WARTE.append")], []),
+    # Mangel 3: drei Schutzstellen, die kein Test belegt hatte
+    ('M110', 'N3 absichtlich Gehaltenes kennt die Engine schon VOR dem Login (kein «hängt» bei gescheitertem Login)', E, [("            gruende[nr_] = 'haelt-shopify'\n    try:\n        return _stufe2", "            pass\n    try:\n        return _stufe2")], []),
+    ('M111', 'N3 ein Fehler in meldungen_pruefen kippt den Lauf nie (except Exception)', E, [("        except Exception as e:                      # eine Meldung darf den Lauf nie kippen", "        except KeyError as e:                      # eine Meldung darf den Lauf nie kippen")], []),
+    ('M112', 'N3 nur «xml-hochgeladen» meldet «kein Lieferschein» (nie eine erledigte Bestellung)', E, [("        if t[3] == 'xml-hochgeladen' and t0 is not None:\n            ueber, frist", "        if t[3] in ('xml-hochgeladen', 'erfuellt') and t0 is not None:\n            ueber, frist")], []),
+    # Mangel 5: Login-Urteil
+    ('M113', 'N5 ein gemerktes Urteil verhindert den neuen Login-Versuch', X, [("    urteil = fz.login_sperre(u, p)\n    if urteil:", "    urteil = None\n    if urteil:")], []),
+    ('M114', 'N5 abgelehnt/gesperrt wird gemerkt', X, [("            fz.login_sperre_setzen(u, p, art)          #", "            pass          #")], []),
+    ('M115', 'N5 nur ein ENDGÜLTIGES Urteil wird gemerkt (nicht «unklar»)', X, [("        if art in ('abgelehnt', 'gesperrt'):\n            fz.login_sperre_setzen", "        if True:\n            fz.login_sperre_setzen")], []),
+    ('M116', 'N5 ein angenommenes Login räumt die Marke weg', X, [("    fz.login_sperre_loeschen()                          # angenommen", "    pass                          # angenommen")], []),
+    ('M117', 'N5 die Marke gilt nur für DIESELBEN Zugangsdaten (Prüfsumme)', Z, [("        if d.get('sha') != _pruefsumme(benutzer, passwort) or d.get('art') not in ('abgelehnt', 'gesperrt'):", "        if d.get('art') not in ('abgelehnt', 'gesperrt'):")], [SUITE_ZUGANG]),
+    ('M118', 'N5 die Marke läuft nach LOGIN_SPERRE_STUNDEN ab', Z, [("    return (d['art'], seit) if 0 <= alter_s < LOGIN_SPERRE_STUNDEN * 3600 else None", "    return (d['art'], seit)")], [SUITE_ZUGANG]),
+    ('M119', 'N5 LOGIN_SPERRE_STUNDEN = 6', Z, [("LOGIN_SPERRE_STUNDEN = 6 ", "LOGIN_SPERRE_STUNDEN = 600 ")], [SUITE_ZUGANG]),
+    ('M120', 'N5 die Marke ist 600 (nur Besitzer)', Z, [("        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)\n        with os.fdopen(fd, 'w', encoding='utf-8') as f:\n            json.dump(", "        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)\n        with os.fdopen(fd, 'w', encoding='utf-8') as f:\n            json.dump(")], [SUITE_ZUGANG]),
+    ('M121', 'N5 --schreiben (angenommen) räumt das Login-Urteil weg', Z, [("        _marke_loeschen()\n        login_sperre_loeschen()\n        ausgabe(f'🔑 FORTURA-ZUGANG: geschrieben", "        _marke_loeschen()\n        ausgabe(f'🔑 FORTURA-ZUGANG: geschrieben")], [SUITE_ZUGANG]),
+    ('M122', 'N5 --aus-umgebung (angenommen) räumt das Login-Urteil weg', Z, [("        _marke_loeschen()\n        login_sperre_loeschen()\n        ausgabe(f'{zeit} Fortura-Zugang aus Umgebungsvariablen bereitgestellt (von Fortura angenommen)'", "        _marke_loeschen()\n        ausgabe(f'{zeit} Fortura-Zugang aus Umgebungsvariablen bereitgestellt (von Fortura angenommen)'")], [SUITE_ZUGANG]),
+    ('M123', 'N5 die Zeile nennt «kein neuer Versuch mit denselben Zugangsdaten vor …»', E, [("hinweis = f'seit {e.seit:%d.%m. %H:%M} UTC; kein neuer Versuch mit denselben Zugangsdaten vor {e.bis:%d.%m. %H:%M} UTC'", "hinweis = f'{t[:80]}'")], []),
+    # Mangel 6: Mindestalter der automatischen Upload-Wiederholung
+    ('M124', 'N6 Wiederholung erst nach dem Mindestalter (kein sofortiger zweiter Upload)', E, [("        if 0 <= alter_s < fx.UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN * 60:\n            gruende[nr] = 'unklar'", "        if False:\n            gruende[nr] = 'unklar'")], []),
+    ('M125', 'N6 UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN = 10 Min.', X, [('UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN = 10\n', 'UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN = 0\n')], []),
+    ('M126', 'N6 die Zeile sagt, wann die Engine frühestens wiederholt', E, [("die Engine wiederholt frühestens {fx.UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN} Min.", "die Engine wiederholt sofort {fx.UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN} Min.")], []),
+    # Mangel 7: Wache ohne offene Bestellung
+    ('M127', 'N7 Wache meldet einen stillen Automaten auch ohne offene Bestellung', W, [("    if not offene:\n        if stunden > schwelle:", "    if not offene:\n        if False:")], []),
+    ('M128', 'N7 … als Handy-Meldung erst ab PUSH_OHNE_BESTELLUNG_H (davor nur die Zeile)', W, [("f'fortura-engine-still-{heute}' if stunden > _push_schwelle_h() else None,", "f'fortura-engine-still-{heute}',")], []),
+    ('M129', 'N7 PUSH_OHNE_BESTELLUNG_H = 12', W, [("PUSH_OHNE_BESTELLUNG_H = 12 ", "PUSH_OHNE_BESTELLUNG_H = 1 ")], []),
+    ('M130', 'N7 «erster Blick»-Marke bleibt über die Läufe stehen (die Uhr läuft)', W, [("        blick_zeit = _zeit(open(blick_pfad).read().strip()) if os.path.exists(blick_pfad) else None\n", "        blick_zeit = None\n")], []),
+    ('M131', 'N2 Wache: die Befund-Zeilen sind geflusht, BEVOR ein Push beginnt', W, [("        print(zeile, flush=True)\n", "        print(zeile)\n")], []),
+    ('M132', 'N2 Wache: nach dem ersten Fehlschlag wird der Rest übersprungen', W, [("            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Kanal gestört'\n            break\n", "            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Kanal gestört'\n            continue\n")], []),
+    ('M133', 'N2 Wache: der Kindprozess wird bei Zeitüberschreitung beendet', W, [("            os.killpg(pr.pid, signal.SIGKILL)\n        except OSError:\n            pass\n        try:\n            pr.communicate(timeout=5)", "            pass\n        except OSError:\n            pass\n        try:\n            pr.communicate(timeout=5)")], []),
+    ('M134', 'N2 Wache: ZEIT_PUSH = 20 s', W, [("ZEIT_PUSH = 20                    #", "ZEIT_PUSH = 200                   #")], []),
+    ('M135', 'N2 Wache: derselbe Kindprozess-Text wie die Engine', W, [("prio=sys.argv[5], tags=sys.argv[6]) else 1)", "prio='low', tags=sys.argv[6]) else 1)")], []),
+    ('M136', 'N2 Wache: --trocken sendet nie (auch ohne offene Bestellung)', W, [("    if not trocken:\n        pushes_senden(", "    if True:\n        pushes_senden(")], []),
+    ('M137', 'N2 Wache: ein gemeinsames Zeitbudget für alle Meldungen', W, [("        rest = ende - time.monotonic()\n        if rest < PUSH_MIN_REST_S:", "        ende = time.monotonic() + ZEIT_PUSH\n        rest = ende - time.monotonic()\n        if rest < PUSH_MIN_REST_S:")], []),
+    ('M138', 'N2 der Versand-Prozess liest auch seine Fehlerausgabe (Grund eines Absturzes sichtbar)', E, [("stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, text=True", "stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True, text=True")], []),
+    ('M139', 'N2 Wache: der Versand-Prozess liest auch seine Fehlerausgabe', W, [("stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, text=True", "stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True, text=True")], []),
+    ('M140', 'N2 Engine: FORTURA_PUSH_ORT wird aus der Umgebung gelesen (Test-Haken für Unterprozesse)', E, [("PUSH_ORT = os.environ.get('FORTURA_PUSH_ORT') or None", "PUSH_ORT = None")], []),
+    ('M141', 'N2 Wache: FORTURA_PUSH_ORT wird aus der Umgebung gelesen (Test-Haken für Unterprozesse)', W, [("PUSH_ORT = os.environ.get('FORTURA_PUSH_ORT') or None", "PUSH_ORT = None")], []),
 ]
 
 
@@ -200,7 +261,8 @@ def suiten_laufen(wurzel, ziel, suiten, bis_zum_ersten_rot):
     env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': ziel, 'PYTHONDONTWRITEBYTECODE': '1', 'NTFY_TOPIC': '',
            'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'NO_PROXY': '', 'LANG': os.environ.get('LANG', 'C.UTF-8'),
            'FORTURA_STEMPEL': os.path.join(ziel, 'stempel.json'), 'FORTURA_ENV': os.path.join(ziel, 'nie-da.sh'), 'FORTURA_SPERRE': os.path.join(ziel, 'lock'),
-           'FORTURA_ABGELEHNT': os.path.join(ziel, 'marke'), 'FORTURA_TOTMANN_BLICK': os.path.join(ziel, 'blick')}
+           'FORTURA_ABGELEHNT': os.path.join(ziel, 'marke'), 'FORTURA_TOTMANN_BLICK': os.path.join(ziel, 'blick'), 'FORTURA_LOGIN_MARKE': os.path.join(ziel, 'login.json'),
+           'FORTURA_PUSH_ORT': os.path.join(ziel, 'kein-push-ort')}      # der Versand-Kindprozess fände betreiber_push nie: auch ein durchrutschender Test erreichte keinen Kanal
     erg, rot = [], False
     for name, cmd in suiten:
         t0 = time.time()

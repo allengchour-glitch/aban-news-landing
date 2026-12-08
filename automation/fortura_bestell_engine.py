@@ -38,6 +38,11 @@ HÄRTUNG 08.12.2026 (Betriebs-Prüfer, dropship/automation-verbessern-0812/FORTU
 dazu der Totmann-Wächter fortura_totmann_wache.py (Lauf-Stempel STEMPEL); (F4) Zeitgrenzen an einer Stelle (fortura_xml.ZEIT_*, Aufrufer `timeout 240`), Upload-Fehlerbild als Zustandsmaschine
 (nachweislich nichts angekommen → zurück auf «bereit»; unklar → «xml-unterwegs vN», eine einzige belegte Wiederholung); (F5) Sendung auch ohne Trackingnummer; (F6) auf dem Hetzner-Server ruht
 die Engine; (F8) Land LI wird gehalten, nicht darstellbare Zeichen blockieren. Passwort nie in argv (F7): fortura_xml.anmelden() und fortura_fetch_feed.sh.
+
+NACHBESSERUNG RUNDE 1 (08.12.2026, Prüfer-Bericht FORTURA-PRUEFUNG-0812.md): (1) «nicht lagernd» wird in JEDEM Lauf neu vorgemerkt (ein Kanalausfall im Übergangslauf verlor die Meldung für immer);
+(2) alle Handy-Meldungen werden nur VORGEMERKT und ZULETZT gesendet (push_senden: nach Bestellschleife, Lieferscheinen, Ledger, Ausgabe und Lauf-Stempel), in einem eigenen Prozess mit hartem
+Zeitbudget fortura_xml.ZEIT_PUSH für ALLE zusammen, nach dem ersten Fehlschlag wird der Rest des Laufs übersprungen; (5) ein abgelehntes/gesperrtes Login wird für dieselben Zugangsdaten 6 h
+nicht wiederholt (fortura_zugang.login_sperre); (6) die automatische Upload-Wiederholung wartet mindestens UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN Minuten.
 """
 import json, os, re, socket, sys, time, datetime as dt
 HIER = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HIER)
@@ -218,22 +223,93 @@ def frischer_feed():
 
 OFFEN_STATI = ('bereit', 'xml-hochgeladen', 'xml-unterwegs', 'versandt', 'storniert-xml')   # «offen» für Stufe 2 UND für den Totmann-Wächter (fortura_totmann_wache.py pinnt dieselbe Liste per Test)
 ABSICHT = ('haelt-shopify', 'li')       # Gründe, aus denen eine «bereit»-Bestellung ABSICHTLICH nicht gesendet wird (storniert/zurückgehalten; LI hat seinen eigenen Push): kein «hängt»-Alarm
-PUSH = None                             # Test-Haken: Ersatz für betreiber_push.senden(schluessel, titel, text, prio=, tags=)
+PUSH = None                             # Test-Haken (im Prozess): Ersatz für den ganzen Versand — betreiber_push.senden(schluessel, titel, text, prio=, tags=) → True/False
+PUSH_BEFEHL = None                      # Test-Haken: argv-Liste des Versand-Kindprozesses statt des echten (z. B. ein hängender Prozess = ausgefallener Kanal)
+PUSH_ORT = os.environ.get('FORTURA_PUSH_ORT') or None   # Ordner, aus dem der Kindprozess betreiber_push importiert (None = HIER); nur für Tests (Wegwerf-Ordner mit einer Attrappe)
+PUSH_WARTE = []                         # Handy-Meldungen DIESES Laufs [(schluessel, titel, text, prio, tags)]: gesendet wird erst in push_senden(), ganz am Ende
+PUSH_STAND = {'grund': ''}              # warum die letzte Meldung nicht zugestellt wurde (für die eine Zeile am Ende)
+PUSH_RESERVE_S = 10                     # so viele Sekunden vor ZEIT_ENGINE beginnt keine Meldung mehr: der Lauf beendet sich selbst, der Aufrufer-Timeout erschlägt ihn nie beim Senden
+PUSH_MIN_REST_S = 1.0                   # weniger Restzeit als das: keinen Versuch mehr anfangen
 LETZTER_LAUF = {}                       # was stufe2() dem Lauf-Stempel in main() mitgibt (zugang: ok|weg|abgelehnt|gesperrt|unklar|netz)
+# Der Versand-Kindprozess (derselbe Text steht in fortura_totmann_wache.py; ein Test pinnt beide): betreiber_push.senden macht bis zu 3 Versuche mit je 20 s Zeitgrenze und 3+6+9 s Pause (bis 78 s
+# JE Meldung). In einem EIGENEN Prozess lässt sich das hart begrenzen (SIGKILL der Prozessgruppe) — ein Signal im eigenen Prozess unterbräche eine hängende Namensauflösung nicht.
+PUSH_KIND = ('import sys\n'
+             'sys.path.insert(0, sys.argv[1])\n'
+             'from betreiber_push import senden\n'
+             'sys.exit(0 if senden(sys.argv[2], sys.argv[3], sys.argv[4], prio=sys.argv[5], tags=sys.argv[6]) else 1)\n')
 
 
-def _push(schluessel, titel, text, prio='high', tags='package'):
-    """Handy-Meldung an den Betreiber, EINMAL je Schlüssel (betreiber_push führt das Ledger dropship/_betreiber_push.txt). Höchstens zwei Zeilen. Jeder Fehler
-    hier hält die Engine nie auf (Rückgabe False)."""
+def _push_kind(schluessel, titel, text, prio, tags, frist):
+    """betreiber_push.senden in einem eigenen Prozess (eigene Sitzung), nach `frist` Sekunden mit SIGKILL beendet. True = zugestellt (oder schon früher zugestellt),
+    False = nicht zugestellt (PUSH_STAND['grund'] sagt warum: Zeitgrenze, oder die letzte Ausgabezeile des Prozesses — Ausgabe UND Fehlerausgabe —, z. B. «kein ntfy-Thema» oder die Ausnahme eines Absturzes)."""
+    import subprocess, signal
+    befehl = PUSH_BEFEHL or [sys.executable, '-B', '-c', PUSH_KIND, PUSH_ORT or HIER, schluessel, titel, text, prio, tags]
+    pr = subprocess.Popen(befehl, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, text=True, errors='replace')
+    try:
+        aus, _ = pr.communicate(timeout=max(float(frist), 0.1))
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(pr.pid, signal.SIGKILL)
+        except OSError:
+            pass
+        try:
+            pr.communicate(timeout=5)
+        except Exception:
+            pass
+        PUSH_STAND['grund'] = f'Zeitgrenze {float(frist):.0f} s erreicht'
+        return False
+    if pr.returncode == 0:
+        return True
+    zeilen = [z.strip() for z in (aus or '').splitlines() if z.strip()]
+    PUSH_STAND['grund'] = zeilen[-1][:100] if zeilen else f'Versand endete mit Code {pr.returncode}'
+    return False
+
+
+def _push(schluessel, titel, text, prio='high', tags='package', frist=None):
+    """EINE Handy-Meldung SOFORT senden, EINMAL je Schlüssel (betreiber_push führt das Ledger dropship/_betreiber_push.txt). Höchstens zwei Zeilen. Jeder Fehler hier hält die Engine nie auf
+    (Rückgabe False); der echte Versand ist durch `frist` (Standard fortura_xml.ZEIT_PUSH) hart begrenzt. Die Engine selbst ruft das nie mitten im Lauf auf, sondern über _push_vormerken/push_senden."""
     text = '\n'.join(z[:120] for z in str(text).split('\n')[:2])
     try:
-        f = PUSH
-        if f is None:
-            from betreiber_push import senden as f
-        return bool(f(schluessel, titel, text, prio=prio, tags=tags))
+        if PUSH is not None:
+            return bool(PUSH(schluessel, titel, text, prio=prio, tags=tags))
+        return _push_kind(schluessel, titel, text, prio, tags, _fxm.ZEIT_PUSH if frist is None else frist)
     except Exception as e:
         print(f'   (Push {schluessel} gescheitert: {e.__class__.__name__})', flush=True)
         return False
+
+
+def _push_vormerken(schluessel, titel, text, prio='high', tags='package'):
+    """Meldung für das ENDE des Laufs vormerken (nie mitten in der Bestellschleife senden: ein ausgefallener Kanal darf keine Bestellung aufhalten). Je Schlüssel höchstens einmal je Lauf."""
+    if not any(p[0] == schluessel for p in PUSH_WARTE):
+        PUSH_WARTE.append((schluessel, titel, text, prio, tags))
+
+
+def push_senden(bis=None):
+    """Sendet die vorgemerkten Handy-Meldungen dieses Laufs — ZULETZT. Alle zusammen höchstens fortura_xml.ZEIT_PUSH Sekunden (und nie über `bis` = Zeitpunkt time.monotonic(), die Engine
+    übergibt ZEIT_ENGINE − Reserve); nach dem ersten Fehlschlag wird der Rest dieses Laufs übersprungen (der Kanal ist dann gestört, der nächste Lauf versucht es mit denselben Schlüsseln erneut:
+    betreiber_push vermerkt nur Zugestelltes). Rückgabe: Anzahl zugestellt. Nichts vorgemerkt → keine Ausgabe."""
+    liste = list(PUSH_WARTE)
+    PUSH_WARTE.clear()
+    if not liste:
+        return 0
+    budget = _fxm.ZEIT_PUSH
+    ende = time.monotonic() + budget
+    if bis is not None:
+        ende = min(ende, bis)
+    zugestellt = 0
+    PUSH_STAND['grund'] = ''
+    for schluessel, titel, text, prio, tags in liste:
+        rest = ende - time.monotonic()
+        if rest < PUSH_MIN_REST_S:
+            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Zeitbudget des Laufs verbraucht'
+            break
+        if not _push(schluessel, titel, text, prio, tags, frist=rest):
+            PUSH_STAND['grund'] = PUSH_STAND['grund'] or 'Kanal gestört'
+            break
+        zugestellt += 1
+    if zugestellt < len(liste):
+        print(f"   (Handy-Meldungen: {len(liste) - zugestellt} von {len(liste)} nicht zugestellt — {PUSH_STAND['grund']}; der nächste Lauf versucht es erneut)", flush=True)
+    return zugestellt
 
 
 def _t1(t):
@@ -272,11 +348,11 @@ URSACHEN = {'paket-fehlt': 'Bestellpaket fehlt', 'haelt-paket': 'Bestellung seit
 
 
 def meldungen_pruefen(led, gruende, zugang, jetzt=None, server_lesbar=True):
-    """Handy-Meldungen dieses Laufs (08.12.2026, Prüfer F1/R1). Schlüssel fest je Ereignis und Bestellung → jede Meldung höchstens einmal (nie Dauerfeuer):
+    """Handy-Meldungen dieses Laufs (08.12.2026, Prüfer F1/R1) VORMERKEN (push_senden sendet sie zuletzt, mit Zeitbudget). Schlüssel fest je Ereignis und Bestellung → jede Meldung höchstens einmal (nie Dauerfeuer):
       fortura-zugang-<weg|abgelehnt|gesperrt>-<Datum>-LX<älteste offene>   Zugang weg/abgelehnt, solange mindestens eine Bestellung offen ist (je Tag einmal)
       fortura-LX<nr>-haengt-bereit | -haengt-xml-unterwegs                «bereit»/«xml-unterwegs» länger als PUSH_HAENGT_MIN (Standard 45 min), nicht absichtlich gehalten
       fortura-LX<nr>-kein-lieferschein                                     Frist überschritten (24 Werktags-h; ab 15.12. 12 Werktags-h, spätestens 23.12. 10 Uhr)
-    «nicht-lagernd» und «LI» meldet eine() sofort beim Übergang (fortura-LX<nr>-nicht-lagernd / -land-LI). Rechnet nur mit Ledger, Zeit und den Gründen dieses Laufs:
+    «nicht-lagernd» (jeden Lauf neu vorgemerkt, solange die Bestellung so steht: main()) und «LI» (eine()) kommen aus ihren eigenen Stellen (fortura-LX<nr>-nicht-lagernd / -land-LI). Rechnet nur mit Ledger, Zeit und den Gründen dieses Laufs:
     braucht den Fortura-Server NICHT (er kann ja gerade das Problem sein). Text je Meldung höchstens zwei Zeilen: was los ist + «die Sitzung kümmert sich»."""
     import fortura_xml as fx
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
@@ -287,7 +363,7 @@ def meldungen_pruefen(led, gruende, zugang, jetzt=None, server_lesbar=True):
         satz = {'weg': 'Fortura-Zugang fehlt (Zugangsdatei weg)', 'abgelehnt': 'Fortura lehnt das Passwort ab',
                 'gesperrt': 'Fortura sperrt unsere IP (Auto-Block)'}[art]
         todo = 'Die Sitzung wartet und meldet sich nicht erneut an.' if art == 'gesperrt' else 'Die Sitzung stellt ihn aus der Zugangsmail wieder her.'
-        _push(f'fortura-zugang-{art}-{heute}-LX{aelteste}', 'Fortura: Zugang', f'{satz} — {anzahl} Bestellung(en) offen, älteste #{aelteste}.\n{todo}')
+        _push_vormerken(f'fortura-zugang-{art}-{heute}-LX{aelteste}', 'Fortura: Zugang', f'{satz} — {anzahl} Bestellung(en) offen, älteste #{aelteste}.\n{todo}')
     for nr, t in sorted(led.items()):
         t0 = _t1(t)
         if t[3] in ('bereit', 'xml-unterwegs') and t0 is not None and gruende.get(nr) not in ABSICHT:
@@ -298,22 +374,23 @@ def meldungen_pruefen(led, gruende, zugang, jetzt=None, server_lesbar=True):
                     text = f'#{nr} wartet seit {minuten:.0f} Min. auf den Versand an Fortura ({ursache}).\nDie Sitzung kümmert sich.'
                 else:
                     text = f'#{nr}: Bestelldatei vor {minuten:.0f} Min. gesendet, Eingang bei Fortura unklar.\nNichts doppelt bestellen — die Sitzung prüft es.'
-                _push(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)
+                _push_vormerken(f'fortura-LX{nr}-haengt-{t[3]}', f'Fortura #{nr}: hängt', text)
         if t[3] == 'xml-hochgeladen' and t0 is not None:
             ueber, frist = fx.lieferschein_ueberfaellig(t0, jetzt)
             if ueber:
                 std = fx.werktag_stunden(t0, jetzt)
                 zusatz = '' if server_lesbar else ' (Fortura-Server nicht lesbar)'
-                _push(f'fortura-LX{nr}-kein-lieferschein', f'Fortura #{nr}: kein Lieferschein',
-                      f'#{nr}: seit {std:.0f} Werktags-Std. kein Lieferschein{zusatz} — {frist}.\nDie Sitzung bereitet die Nachfrage bei Fortura vor, du sendest sie.')
+                _push_vormerken(f'fortura-LX{nr}-kein-lieferschein', f'Fortura #{nr}: kein Lieferschein',
+                                f'#{nr}: seit {std:.0f} Werktags-Std. kein Lieferschein{zusatz} — {frist}.\nDie Sitzung bereitet die Nachfrage bei Fortura vor, du sendest sie.')
 
 
-def stufe2(led, zeilen, offen, gehalten=None):
+def stufe2(led, zeilen, offen, gehalten=None, push_am_ende=False):
     """XML-Upload für «bereit», DESADV-Rücklauf für «xml-hochgeladen». Ersetzt die Stufe-1-Zeilen der betroffenen Bestellungen.
     offen = {nr: {norm_artnr: menge}} der Bestellungen, die JETZT in Shopify bezahlt+offen sind und Fortura-Positionen offen haben (aus main()).
     gehalten = {nr: Grund} für Bestellungen, die zwar in der Liste stehen, aber nicht bestellt werden dürfen (storniert/geschlossen/ON_HOLD …).
     `offen` ist ein Pflicht-Parameter (kein Default): wer das Tor vergisst, bekommt einen TypeError statt eines stillen Uploads.
-    08.12.2026: danach (auch bei Ausnahme und bei gescheitertem Login) die Handy-Meldungen dieses Laufs (meldungen_pruefen)."""
+    08.12.2026: danach (auch bei Ausnahme und bei gescheitertem Login) die Handy-Meldungen dieses Laufs (meldungen_pruefen) — vorgemerkt, nie mitten in der Schleife gesendet.
+    push_am_ende=False (Direktaufruf, Tests): stufe2 sendet sie selbst am Schluss (push_senden). main() übergibt True und sendet NACH Ledger, Ausgabe und Lauf-Stempel (Prüfer-Nachbesserung Mangel 2)."""
     gehalten = gehalten or {}
     gruende, zugang = {}, {}
     LETZTER_LAUF.clear()
@@ -328,6 +405,8 @@ def stufe2(led, zeilen, offen, gehalten=None):
             meldungen_pruefen(led, gruende, zugang, server_lesbar=zugang.get('art') == 'ok')
         except Exception as e:                      # eine Meldung darf den Lauf nie kippen
             print(f'   (Handy-Meldungen gescheitert: {e.__class__.__name__}: {str(e)[:80]})', flush=True)
+        if not push_am_ende:
+            push_senden()
 
 
 def _zugang_zeile(art, e):
@@ -335,8 +414,12 @@ def _zugang_zeile(art, e):
     if art == 'weg':                      # 08.12.2026: fehlende/unvollständige Zugangsdatei ist NICHT «Server nicht erreichbar»; der Weg zurück steht ungekürzt im Text
         return f'⚠️ FORTURA-XML: {t} — Stufe-1-Zeilen gelten'
     if art in ('abgelehnt', 'gesperrt'):
-        was = 'sperrt unsere IP (Auto-Block, nicht erneut anmelden)' if art == 'gesperrt' else 'lehnt den Zugang ab'
-        return (f'⚠️ FORTURA-XML: Fortura {was} ({t[:80]}) — Wiederherstellung: dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md — Stufe-1-Zeilen gelten')
+        was = 'sperrt unsere IP (Auto-Block)' if art == 'gesperrt' else 'lehnt den Zugang ab'
+        if getattr(e, 'marke', False):         # 08.12.2026 (Nachbesserung Mangel 5): gar nicht angefragt — dieselben Zugangsdaten sind als abgelehnt/gesperrt gemerkt
+            hinweis = f'seit {e.seit:%d.%m. %H:%M} UTC; kein neuer Versuch mit denselben Zugangsdaten vor {e.bis:%d.%m. %H:%M} UTC'
+        else:
+            hinweis = f'{t[:80]}; neuer Versuch erst mit geänderten Zugangsdaten oder in {_fxm._fz().LOGIN_SPERRE_STUNDEN} h'
+        return (f'⚠️ FORTURA-XML: Fortura {was} ({hinweis}) — Wiederherstellung: dropship/FORTURA-ZUGANG-WIEDERHERSTELLEN.md — Stufe-1-Zeilen gelten')
     if art == 'unklar':
         return f'⚠️ FORTURA-XML: Anmeldung bei Fortura unklar ({t[:90]}) — Stufe-1-Zeilen gelten'
     return f'⚠️ FORTURA-XML: Server nicht erreichbar ({t[:90]}) — Stufe-1-Zeilen gelten'
@@ -446,8 +529,8 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
             land = str(((pk.get('lieferadresse') or {}).get('countryCodeV2')) or 'CH').strip().upper()
             if land == 'LI':
                 gruende[nr] = 'li'
-                _push(f'fortura-LX{nr}-land-LI', f'Fortura #{nr}: Lieferung nach LI',
-                      f'#{nr}: {fx.LI_TEXT}, Bestellung gehalten.\nDie Sitzung klärt es mit Fortura per Mail.')
+                _push_vormerken(f'fortura-LX{nr}-land-LI', f'Fortura #{nr}: Lieferung nach LI',
+                                f'#{nr}: {fx.LI_TEXT}, Bestellung gehalten.\nDie Sitzung klärt es mit Fortura per Mail.')
                 return (f'⚠️ FORTURA: #{nr} GEHALTEN — {fx.LI_TEXT} (das Fortura-Format hat kein Länderfeld); KEIN Upload, Status «bereit» — '
                         f'bei Fortura klären oder von Hand bestellen (`--bestellt {nr}`). {t[2]}')
             # 20.10.2026 (#1027): hat Fortura die Ware JETZT im eigenen Lager («Lagerbestand Fortura», nicht Bazar/Total)? Nein → kein XML,
@@ -478,9 +561,7 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
                 if knapp:
                     t[3] = 'nicht-lagernd'; t[4] = '; '.join(knapp)
                     gruende[nr] = 'nicht-lagernd'
-                    _push(f'fortura-LX{nr}-nicht-lagernd', f'Fortura #{nr}: nicht lagernd',
-                          f'#{nr}: Ware bei Fortura nicht lagernd ({t[4][:60]}), die Bestellung kann nicht raus.\n'
-                          f'Erstattung oder Ersatz entscheidest du — die Sitzung bereitet beides vor.')
+                    _nicht_lagernd_push(nr, t)
                     return _nicht_lagernd_zeile(nr, t)
             ve = fx.ve_aus_feed(artnrs, quelle)                  # 13.10.: Bündel (VE>1) nie raten — aus derselben Quelle wie der Bestand
         else:
@@ -521,14 +602,21 @@ def _stufe2(led, zeilen, offen, gehalten, gruende, zugang):
 
     def wiederholen(nr, t, name, versuch):
         """Ein unklarer Upload («xml-unterwegs», Datei fehlt im Ordner) → höchstens EINMAL noch einmal senden. Doppelbestellung = doppelte Ware, darum nur mit Beleg, dass der
-        erste Versuch nichts bewirkt hat: (1) noch nicht zu oft versucht, (2) der Versuch ist höchstens UPLOAD_WIEDERHOLEN_FENSTER_MIN her, (3) der Ordner /home/ORDERS selbst
+        erste Versuch nichts bewirkt hat: (1) noch nicht zu oft versucht, (2) der Versuch ist mindestens UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN (ein langsamer Server kann die erste Datei erst NACH unserem
+        Abbruch bei 60 s ablegen — ein Lauf kurz danach, z. B. Stundenroutine neben dem Aufseher, hätte sonst sofort ein zweites Mal gesendet) und höchstens UPLOAD_WIEDERHOLEN_FENSTER_MIN her, (3) der Ordner /home/ORDERS selbst
         ist seit vor dem Versuch unverändert (kam die Datei an, hätte sich seine Änderungszeit bewegt; holte Fortura sie ab, ebenso) — fehlt dieser Beleg, entscheidet der Betreiber
         (`--erneut`). Rückgabe: Zeile oder None (= keine Wiederholung → «Upload unklar»)."""
         if versuch >= fx.UPLOAD_WIEDERHOLEN_MAX_VERSUCHE or os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN', '1') == '0':
             return None
         t0 = _t1(t)
         jetzt_ = dt.datetime.now(dt.timezone.utc)
-        if t0 is None or not (0 <= (jetzt_ - t0).total_seconds() <= fx.UPLOAD_WIEDERHOLEN_FENSTER_MIN * 60):
+        if t0 is None:
+            return None
+        alter_s = (jetzt_ - t0).total_seconds()
+        if 0 <= alter_s < fx.UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN * 60:
+            gruende[nr] = 'unklar'
+            return unklar_zeile(nr, t, f'{name} nicht im Ordner — die Engine wiederholt frühestens {fx.UPLOAD_WIEDERHOLEN_MIN_ALTER_MIN} Min. nach dem Versuch, höchstens einmal')
+        if not (0 <= alter_s <= fx.UPLOAD_WIEDERHOLEN_FENSTER_MIN * 60):
             return None
         try:
             geaendert = fx.ordner_geaendert(sid, '/home/ORDERS')
@@ -657,6 +745,14 @@ def _ist_beendet(nr):
         return False
 
 
+def _nicht_lagernd_push(nr, t):
+    """Handy-Meldung «nicht lagernd» VORMERKEN (echte Betreiber-Entscheidung: Erstattung oder Ersatz). Gleicher Text beim Übergang (eine()) und bei der Wiederholung in jedem Lauf (main(), solange der
+    Status «nicht-lagernd» steht): fiel der Kanal im Übergangslauf aus, geht die Meldung so nie verloren — betreiber_push vermerkt nur Zugestelltes und stellt je Schlüssel genau einmal zu."""
+    _push_vormerken(f'fortura-LX{nr}-nicht-lagernd', f'Fortura #{nr}: nicht lagernd',
+                    f'#{nr}: Ware bei Fortura nicht lagernd ({str(t[4])[:60]}), die Bestellung kann nicht raus.\n'
+                    f'Erstattung oder Ersatz entscheidest du — die Sitzung bereitet beides vor.')
+
+
 def _nicht_lagernd_zeile(nr, t):
     return (f'⚠️ FORTURA: #{nr} NICHT bestellt — {t[4]} (Feed «Lagerbestand Fortura»; Bazar-Bestand zählt nicht) · Kundin erstatten '
             f'(Betreiber) oder Ersatz · die Zeile endet, sobald die Bestellung geschlossen ist; sonst `--geklaert {nr}`')
@@ -716,6 +812,7 @@ def main():
         if nr not in led or led[nr][3] not in ('abweichend', 'nicht-lagernd', 'teilgeliefert', 'versandt', 'storniert-xml'):
             print(f'#{nr} steht nicht auf «abweichend»/«nicht-lagernd»/«teilgeliefert»/«versandt»/«storniert-xml»'); return 1
         led[nr][3] = 'geklaert'; schreibe(led); print(f'#{nr} Abweichung als geklärt quittiert'); return 0
+    start = time.monotonic()
     stempel_schreiben(gestartet=_jetzt_s(), host=socket.gethostname())
     bestellungen = gql(Q)['orders']
     nodes = bestellungen['nodes']
@@ -776,7 +873,9 @@ def main():
         if st == 'abweichend':
             zeilen.append(_abweichend_zeile(nr, led[nr])); continue
         if st == 'nicht-lagernd':
-            zeilen.append(_nicht_lagernd_zeile(nr, led[nr])); continue
+            zeilen.append(_nicht_lagernd_zeile(nr, led[nr]))
+            _nicht_lagernd_push(nr, led[nr])           # in JEDEM Lauf neu vormerken (Dedup über das Push-Ledger = genau eine Zustellung): ein Kanalausfall im Übergangslauf verliert sie nicht
+            continue
         if st == 'bereit':
             alter = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(o['createdAt'].replace('Z', '+00:00'))).total_seconds() / 3600
             zeilen.append(f"⚠️ FORTURA: #{nr} ({alter:.0f} h) bereit — im Fortura-Portal bestellen: {txt} · danach "
@@ -801,10 +900,13 @@ def main():
                for nr, t in sorted(led.items()) if t[3] == 'storniert-xml']
     LETZTER_LAUF.clear()
     if os.path.exists(SCHALTER) and any(t[3] in OFFEN_STATI for t in led.values()):
-        zeilen = stufe2(led, zeilen, offen, gehalten)
+        zeilen = stufe2(led, zeilen, offen, gehalten, push_am_ende=True)
     schreibe(led)
-    print('\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen')
+    print('\n'.join(zeilen) if zeilen else 'FORTURA: 0 offen', flush=True)
     stempel_schreiben(beendet=_jetzt_s(), rc=0, zugang=LETZTER_LAUF.get('zugang', 'nicht-geprueft'), offen=sum(1 for t in led.values() if t[3] in OFFEN_STATI))
+    # ZULETZT (Prüfer-Nachbesserung Mangel 2): die Handy-Meldungen. Ledger, Ausgabe (geflusht) und Lauf-Stempel stehen schon — ein hängender oder ausgefallener Push-Kanal kann keinen davon mehr verhindern;
+    # das Zeitbudget ist ZEIT_PUSH und nie mehr, als bis ZEIT_ENGINE − PUSH_RESERVE_S übrig ist (der Lauf beendet sich selbst, der Aufrufer-Timeout 240 trifft ihn nicht beim Senden).
+    push_senden(bis=start + _fxm.ZEIT_ENGINE - PUSH_RESERVE_S)
     return 0
 
 
@@ -813,12 +915,14 @@ def selbsttest():
     werden gespielt, Ledger/Pakete/Feed liegen in einem Temp-Ordner, `curl` wird nie aufgerufen."""
     import tempfile, shutil
     import fortura_xml as fx
-    global LEDGER, PAKETE, SCHALTER, gql, frischer_feed, FEED_MIN_ZEILEN, FEED_MAX_ALTER_H, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT, SPERRE, paket_schreiben, STEMPEL, PUSH, NOTIFY
+    global LEDGER, PAKETE, SCHALTER, gql, frischer_feed, FEED_MIN_ZEILEN, FEED_MAX_ALTER_H, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT, SPERRE, paket_schreiben, STEMPEL, PUSH, NOTIFY, PUSH_BEFEHL, PUSH_ORT
     feed_alt = (FEED_MIN_ZEILEN, FEED_MAX_ALTER_H)
     frischer_echt, hier_alt, frisch_alt, timeout_alt = frischer_feed, HIER, FEED_FRISCH, FEED_ABRUF_TIMEOUT
     FEED_MIN_ZEILEN = 1               # Test-Feeds sind winzig; die Plausibilitätsfälle (P6) setzen die Schwelle selbst
     alt = (LEDGER, PAKETE, SCHALTER, gql, frischer_feed, fx.FEED, fx.anmelden, fx.abmelden, fx.liste, fx.herunterladen, fx.hochladen, fx._curl, sys.argv)
     alt2 = (STEMPEL, PUSH, NOTIFY, fx.ordner_geaendert, sys.modules.get('betreiber_push'), os.environ.get('FORTURA_UPLOAD_WIEDERHOLEN'))
+    import fortura_zugang as _fz_t
+    alt3 = (PUSH_BEFEHL, PUSH_ORT, fx.ZEIT_PUSH, fx.ZEIT_ENGINE, _fz_t.LOGIN_MARKE, fx._zugang, list(PUSH_WARTE), dict(PUSH_STAND))
     td = tempfile.mkdtemp(prefix='fbe_test_')
     datetime_echt = dt.datetime
     LEDGER, PAKETE, SCHALTER = os.path.join(td, 'led.tsv'), os.path.join(td, 'pakete'), os.path.join(td, 'schalter')
@@ -852,6 +956,10 @@ def selbsttest():
     bp_fake.CJ_BESTELLUNGEN = ''
     sys.modules['betreiber_push'] = bp_fake
     STEMPEL = os.path.join(td, 'lauf.json')
+    echter_marker = os.path.join(td, 'echter_push.marker')
+    PUSH_ORT = os.path.join(td, 'kein-betreiber-push-hier')          # ein leerer Ordner: der echte Kindprozess findet betreiber_push NIE (Import scheitert → nichts wird gesendet)
+    os.makedirs(PUSH_ORT)
+    PUSH_BEFEHL = [sys.executable, '-c', 'import sys\nopen(sys.argv[1], "a").write("echter Push\\n")\nsys.exit(1)', echter_marker]   # Netz und Schutz in einem: ein Marker, wenn je einer an der Attrappe vorbeikäme
     fx.ordner_geaendert = lambda sid, o: None          # Standard: Ordner-Änderungszeit unbekannt → keine Upload-Wiederholung (die Fälle F4 setzen sie selbst)
     os.environ.pop('FORTURA_UPLOAD_WIEDERHOLEN', None)
     gesendet_voll = []
@@ -1489,11 +1597,11 @@ def selbsttest():
 
         # R5: Adresse im Paket nicht aktualisierbar (Schreibfehler) → NICHT mit der alten Adresse senden
         import io, contextlib
-        def _bestellung(nr_, strasse, pos_extra=None, seite=False, pos_seite=False):
+        def _bestellung(nr_, strasse, pos_extra=None, seite=False, pos_seite=False, sku='fortura-93583'):
             return {'orders': {'pageInfo': {'hasNextPage': seite}, 'nodes': [{'name': '#' + nr_, 'createdAt': '2026-10-28T08:00:00Z', 'cancelledAt': None, 'closedAt': None,
                     'displayFulfillmentStatus': 'UNFULFILLED', 'email': 'test@example.ch',
                     'shippingAddress': {'firstName': 'A', 'lastName': 'B', 'address1': strasse, 'zip': '3000', 'city': 'Bern', 'countryCodeV2': 'CH'},
-                    'lineItems': {'pageInfo': {'hasNextPage': pos_seite}, 'nodes': [{'sku': 'fortura-93583', 'title': 'Kostüm', 'quantity': 1, 'unfulfilledQuantity': 1,
+                    'lineItems': {'pageInfo': {'hasNextPage': pos_seite}, 'nodes': [{'sku': sku, 'title': 'Kostüm', 'quantity': 1, 'unfulfilledQuantity': 1,
                                                                                    'variant': {'barcode': ''}}]}}]}}
         def _gql_bestellung(antwort):
             def g(q, v=None):
@@ -1560,7 +1668,7 @@ def selbsttest():
 
         def neu_ledger():
             l_ = {}
-            schreibe(l_); hoch.clear(); desadv.clear(); gesendet.clear(); gesendet_voll.clear(); gepusht.clear(); schon_gepusht.clear(); shop.clear()
+            schreibe(l_); hoch.clear(); desadv.clear(); gesendet.clear(); gesendet_voll.clear(); gepusht.clear(); schon_gepusht.clear(); shop.clear(); PUSH_WARTE.clear()
             return l_
 
         def paket_adr(nr_, art_='93583', m_=1, **adr):
@@ -1727,8 +1835,13 @@ def selbsttest():
         fx.hochladen = orig_hochladen
         pruef('F4 Kill mitten im Upload (Prozess stirbt) → die Platte zeigt «xml-unterwegs · v1»', ledger()['3016'][3] == 'xml-unterwegs' and ledger()['3016'][4] == 'ORDERS_LX3016.xml · v1', ledger().get('3016'))
         led = ledger()
+        fx.ordner_geaendert = alter_ordner
         stufe2(led, [], offen_fuer('3016'))
-        pruef('F4 … der nächste Lauf wiederholt genau einmal (Beleg: Ordner unverändert, Datei fehlt)', anzahl_uploads('3016') == 1 and ledger()['3016'][3] == 'xml-hochgeladen', (ledger().get('3016'), hoch))
+        pruef('F4 … der Lauf DIREKT danach wartet noch (Mindestalter 10 Min., Nachbesserung Mangel 6): kein zweiter Upload, Status «xml-unterwegs · v1»',
+              anzahl_uploads('3016') == 0 and ledger()['3016'][3] == 'xml-unterwegs' and ledger()['3016'][4] == 'ORDERS_LX3016.xml · v1', (ledger().get('3016'), hoch))
+        led = ledger(); led['3016'][1] = iso_vor(15); schreibe(led)
+        stufe2(led, [], offen_fuer('3016'))
+        pruef('F4 … 15 Min. später wiederholt der nächste Lauf genau einmal (Beleg: Ordner unverändert, Datei fehlt)', anzahl_uploads('3016') == 1 and ledger()['3016'][3] == 'xml-hochgeladen', (ledger().get('3016'), hoch))
         fx.ordner_geaendert = lambda sid, o: None
 
         pruef('F4 Zeitbudget: Feed 30 s, Upload 60 s — alle Grenzen an EINER Stelle (fortura_xml.ZEIT_*), die Summe des längsten gesunden Pfads liegt unter dem Engine-Timeout 240',
@@ -1808,7 +1921,9 @@ def selbsttest():
         def ueber_(t1_, jetzt_):
             l_ = {'3120': ['3120', t1_, '93583×1', 'xml-hochgeladen', 'ORDERS_LX3120.xml']}
             gepusht.clear(); schon_gepusht.clear()
+            PUSH_WARTE.clear()
             meldungen_pruefen(l_, {}, {'art': 'ok'}, jetzt=jetzt_)
+            push_senden()
             return p_('fortura-LX3120-kein-lieferschein')
         D_ = lambda *a: dt.datetime(*a, tzinfo=U)
         pruef('F1 kein Lieferschein, NORMAL: 23,9 Werktags-Std. (Mo→Di) → kein Push · 24,1 → Push', not ueber_('2026-11-02T08:00Z', D_(2026, 11, 3, 7, 54)) and len(ueber_('2026-11-02T08:00Z', D_(2026, 11, 3, 8, 6))) == 1)
@@ -1836,40 +1951,82 @@ def selbsttest():
         pruef('F1 Fortura-Server nicht lesbar, Lieferschein seit 30 Std. überfällig → der Push kommt trotzdem (rechnet nur mit Ledger und Zeit) und sagt es',
               len(p_('fortura-LX3121-kein-lieferschein')) == 1 and 'nicht lesbar' in p_('fortura-LX3121-kein-lieferschein')[0][2], gepusht)
 
-        # die ECHTE Schnittstelle betreiber_push.senden (nur der Netzaufruf ist ersetzt): Schlüssel/Ledger, Kopfzeilen, Einmaligkeit
-        import urllib.request, importlib
-        sys.modules.pop('betreiber_push', None)
-        bp_echt = importlib.import_module('betreiber_push')
-        urlopen_alt, thema_alt, bpl_alt = urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER
-        anfragen = []
+        # die ECHTE Schnittstelle betreiber_push.senden im ECHTEN Versand-Kindprozess (Prüfer-Nachbesserung Mangel 2): eine KOPIE von betreiber_push.py in einem Wegwerf-Ordner, in der nur
+        # Thema, Ledger und der Netzaufruf ersetzt sind — nie der echte Kanal, nie das echte Push-Ledger (PUSH_ORT zeigt dorthin; der echte Ordner steht in diesem Test nirgends auf dem Pfad)
+        bp_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'betreiber_push.py'), encoding='utf-8').read()
+        bp_anker = ('def thema():\n', 'LEDGER = os.path.join(REPO, "dropship", "_betreiber_push.txt")\n', 'urllib.request.urlopen(req, timeout=20)')
+        bp_form_ok = all(bp_src.count(a_) == 1 for a_ in bp_anker)
+        pruef('F1 betreiber_push.py hat die Form, die dieser Test für seine Kopie braucht (drei Anker, je genau einmal)', bp_form_ok, [bp_src.count(a_) for a_ in bp_anker])
+        bp_ort = os.path.join(td, 'bp_kopie')
+        os.makedirs(bp_ort)
+        bp_ledger, bp_anfragen, bp_modus = (os.path.join(td, x_) for x_ in ('bp_ledger.txt', 'bp_anfragen.jsonl', 'bp_modus.txt'))
+        BP_STUB = '''
 
-        class _Antwort:
-            status = 200
+def _test_urlopen(req, timeout=0):
+    import json as _j
+    modus = open(@@MODUS@@).read().strip()
+    open(@@ANFRAGEN@@, 'a').write(_j.dumps([req.full_url, req.data.decode('utf-8'), {k.lower(): v for k, v in req.headers.items()}]) + '\\n')
+    if modus == 'haengt':
+        time.sleep(60)
+    if modus == 'fehler':
+        raise OSError('Netz weg')
 
-            def __enter__(self):
-                return self
+    class _A:
+        status = 200
 
-            def __exit__(self, *a):
-                return False
+        def __enter__(self):
+            return self
 
-        def _urlopen(req, timeout=0):
-            anfragen.append((req.full_url, req.data.decode('utf-8'), {k.lower(): v for k, v in req.headers.items()}))
-            return _Antwort()
-        urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER = _urlopen, (lambda: 'TESTTHEMA-nie-echt'), os.path.join(td, 'push_ledger.txt')
-        PUSH_alt, PUSH = PUSH, None
+        def __exit__(self, *a):
+            return False
+    return _A()
+'''
+
+        def bp_kopie(thema_wert='TESTTHEMA-nie-echt', modus='ok', absturz=False):
+            for p_ in (bp_ledger, bp_anfragen):
+                if os.path.exists(p_):
+                    os.remove(p_)
+            open(bp_modus, 'w').write(modus)
+            q_ = (bp_src.replace(bp_anker[0], "def thema():\n    raise RuntimeError('boom im Push-Modul')\n" if absturz else f'def thema():\n    return {thema_wert!r}\n', 1).replace(bp_anker[1], f'LEDGER = {bp_ledger!r}\n', 1)
+                  .replace(bp_anker[2], '_test_urlopen(req, timeout=20)', 1) + BP_STUB.replace('@@MODUS@@', repr(bp_modus)).replace('@@ANFRAGEN@@', repr(bp_anfragen)))
+            open(os.path.join(bp_ort, 'betreiber_push.py'), 'w', encoding='utf-8').write(q_)
+
+        def bp_anfragen_lesen():
+            return [json.loads(z_) for z_ in open(bp_anfragen).read().splitlines()] if os.path.exists(bp_anfragen) else []
+        PUSH_alt, PUSH_ORT_alt, PUSH_BEFEHL_alt = PUSH, PUSH_ORT, PUSH_BEFEHL
+        PUSH, PUSH_ORT, PUSH_BEFEHL = None, bp_ort, None
         try:
-            led = neu_ledger(); bestelle(led, '3130', art_='77777')
-            stufe2(led, [], offen_fuer('3130', art_='77777'))
-            stufe2(led, [], offen_fuer('3130', art_='77777'))
-            ledger_text = open(bp_echt.LEDGER).read() if os.path.exists(bp_echt.LEDGER) else ''
-            pruef('F1 echte betreiber_push.senden: genau EINE Anfrage an ntfy (zweiter Lauf: Schlüssel schon im Ledger), Titel/Priorität gesetzt, Text unverändert',
-                  len(anfragen) == 1 and anfragen[0][0] == 'https://ntfy.sh/TESTTHEMA-nie-echt' and 'nicht lagernd' in anfragen[0][1] and anfragen[0][2].get('priority') == 'high'
-                  and 'nicht lagernd' in anfragen[0][2].get('title', ''), anfragen)
-            pruef('F1 … der Schlüssel «fortura-LX3130-nicht-lagernd» steht im Push-Ledger', ledger_text.startswith('fortura-LX3130-nicht-lagernd\t'), ledger_text)
+            if bp_form_ok:
+                bp_kopie()
+                led = neu_ledger(); bestelle(led, '3130', art_='77777')
+                stufe2(led, [], offen_fuer('3130', art_='77777'))
+                stufe2(led, [], offen_fuer('3130', art_='77777'))
+                anfragen = bp_anfragen_lesen()
+                ledger_text = open(bp_ledger).read() if os.path.exists(bp_ledger) else ''
+                pruef('F1 echter Versand-Kindprozess mit dem echten senden(): genau EINE Anfrage an ntfy (zweiter Lauf: Schlüssel schon im Ledger), Titel/Priorität gesetzt, Text unverändert',
+                      len(anfragen) == 1 and anfragen[0][0] == 'https://ntfy.sh/TESTTHEMA-nie-echt' and 'nicht lagernd' in anfragen[0][1] and anfragen[0][2].get('priority') == 'high'
+                      and 'nicht lagernd' in anfragen[0][2].get('title', ''), anfragen)
+                pruef('F1 … der Schlüssel «fortura-LX3130-nicht-lagernd» steht im Push-Ledger der Kopie', ledger_text.startswith('fortura-LX3130-nicht-lagernd\t'), ledger_text)
+                # Kanal AUS (Netz weg): senden() versucht es dreimal mit 3+6+9 s Pause — der Kindprozess wird nach der Frist hart beendet, der Schlüssel NICHT vermerkt
+                bp_kopie(modus='fehler')
+                t0_ = time.time()
+                r_ = _push('fortura-LX3131-nicht-lagernd', 'T', 'x', frist=2)
+                dauer_ = time.time() - t0_
+                pruef('F1 Kanal ausgefallen (Netz weg): das echte senden() mit 3 Versuchen und Pausen wird nach der Frist (2 s) hart beendet → False, Schlüssel nicht im Ledger',
+                      r_ is False and dauer_ < 6 and 'Zeitgrenze' in PUSH_STAND['grund'] and not os.path.exists(bp_ledger), (r_, dauer_, PUSH_STAND))
+                bp_kopie(modus='haengt')
+                t0_ = time.time()
+                r_ = _push('fortura-LX3132-nicht-lagernd', 'T', 'x', frist=2)
+                dauer_ = time.time() - t0_
+                pruef('F1 Kanal hängt (Antwort kommt nie): nach der Frist (2 s) beendet, nicht nach 3 × 20 s Zeitgrenze + Pausen', r_ is False and dauer_ < 6 and len(bp_anfragen_lesen()) == 1, (r_, dauer_, bp_anfragen_lesen()))
+                bp_kopie(absturz=True)
+                r_ = _push('fortura-LX3134-nicht-lagernd', 'T', 'x', frist=10)
+                pruef('F1 das Push-Modul stürzt ab (Traceback auf der Fehlerausgabe): False, der Grund nennt die Ausnahme — stderr wird mitgelesen', r_ is False and 'boom im Push-Modul' in PUSH_STAND['grund'], PUSH_STAND)
+                bp_kopie(thema_wert='')
+                r_ = _push('fortura-LX3133-nicht-lagernd', 'T', 'x', frist=10)
+                pruef('F1 kein ntfy-Thema: sofort False, der Grund steht in PUSH_STAND (letzte Ausgabezeile von senden())', r_ is False and 'kein ntfy-Thema' in PUSH_STAND['grund'], PUSH_STAND)
         finally:
-            urllib.request.urlopen, bp_echt.thema, bp_echt.LEDGER = urlopen_alt, thema_alt, bpl_alt
-            PUSH = PUSH_alt
-            sys.modules['betreiber_push'] = bp_fake
+            PUSH, PUSH_ORT, PUSH_BEFEHL = PUSH_alt, PUSH_ORT_alt, PUSH_BEFEHL_alt
 
         # ---------- Lauf-Stempel (Futter des Totmann-Wächters) ----------
         if os.path.exists(STEMPEL):
@@ -1993,7 +2150,7 @@ def selbsttest():
 
         def start_(argv_, server_, extra_=None):
             env_ = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': td, 'FORTURA_SPERRE': sperre_pfad, 'FORTURA_STEMPEL': stempel_pfad, 'SHOPIFY_ADMIN_TOKEN': 'x',
-                    'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'NO_PROXY': ''}
+                    'HTTPS_PROXY': 'http://127.0.0.1:9', 'HTTP_PROXY': 'http://127.0.0.1:9', 'NO_PROXY': '', 'FORTURA_PUSH_ORT': PUSH_ORT}   # PUSH_ORT: der leere Ordner — der Kindprozess fände betreiber_push nie
             env_['PYTHONPATH'] = site_srv if server_ else site_cloud          # der Hostname wird in jedem Fall gespielt: der Test hängt nicht davon ab, auf welchem Rechner er läuft
             env_.update(extra_ or {})
             return subprocess.run([sys.executable, '-B', os.path.abspath(__file__)] + argv_, env=env_, capture_output=True, text=True, timeout=60)
@@ -2006,8 +2163,305 @@ def selbsttest():
         pruef('F6 FORTURA_AUCH_SERVER=1 hebt es bewusst auf (der Befehl läuft: «#9999 nicht im Fortura-Ledger»)', 'Hetzner-Server' not in r_.stdout and '#9999 nicht im Fortura-Ledger' in r_.stdout, (r_.returncode, r_.stdout, r_.stderr[-200:]))
         r_ = start_(['--bestellt', '9999'], False)
         pruef('F6 Cloud (echter Hostname): kein Schutz, der Befehl läuft', 'Hetzner-Server' not in r_.stdout and '#9999 nicht im Fortura-Ledger' in r_.stdout, (r_.returncode, r_.stdout, r_.stderr[-200:]))
+        for wert_, soll_ in (('/wegwerf/ort', '/wegwerf/ort'), (None, 'None')):
+            env_pu = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': td}
+            if wert_:
+                env_pu['FORTURA_PUSH_ORT'] = wert_
+            r_ = subprocess.run([sys.executable, '-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import fortura_bestell_engine as E; print(E.PUSH_ORT)', os.path.dirname(os.path.abspath(__file__))],
+                                env=env_pu, capture_output=True, text=True, timeout=60)
+            pruef(f'FORTURA_PUSH_ORT ({wert_}) wird aus der Umgebung gelesen: der Versand-Prozess findet betreiber_push nur dort (Test-Haken für Unterprozesse)', r_.stdout.strip() == soll_, (r_.stdout, r_.stderr[-200:]))
 
-        pruef('Kein einziger Selbsttest-Push ging an den echten Kanal betreiber_push.senden', not echter_push, echter_push)
+        # ================= 08.12.2026 NACHBESSERUNG RUNDE 1 (Prüfer-Mängel 1–7, FORTURA-PRUEFUNG-0812.md): jeder Fall ist am Stand VOR der Nachbesserung rot (Mutationsprobe M90 ff.) =================
+        def lebt_(pid_):
+            try:
+                zustand_ = open(f'/proc/{int(pid_)}/stat').read().rsplit(')', 1)[1].split()[0]
+            except (OSError, ValueError, IndexError):
+                return False
+            return zustand_ != 'Z'                          # 'Z' = beendet, nur noch nicht abgeholt
+        orig_herunterladen = fx.herunterladen
+        gql_n_start = gql
+        _push_ok_attrappe = PUSH
+        guard_befehl = PUSH_BEFEHL                              # der Schutz-Befehl aus dem Testanfang (Marker, wenn je ein Versand an der Attrappe vorbeikäme)
+
+        # ---------- Mangel 1: «nicht lagernd» geht auch zu, wenn der Push-Kanal im Übergangslauf ausgefallen war ----------
+        led = neu_ledger()
+        gql = _gql_bestellung(_bestellung('3401', 'Weg 1', sku='fortura-77777'))
+        PUSH = lambda *a_, **k_: False                       # Kanal AUS im Übergangslauf
+        sys.argv = ['x']; buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main()
+        PUSH = _push_ok_attrappe
+        pruef('N1 Übergang auf «nicht-lagernd» bei ausgefallenem Push-Kanal: Status steht, noch keine Zustellung, eine Zeile sagt es',
+              ledger()['3401'][3] == 'nicht-lagernd' and not p_('fortura-LX3401-nicht-lagernd') and 'nicht zugestellt' in buf.getvalue(), (ledger().get('3401'), gepusht, buf.getvalue()[-300:]))
+        for runde_ in (2, 3, 4):
+            sys.argv = ['x']; buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                main()
+        pruef('N1 … die Läufe danach (Kanal wieder da) stellen sie zu: GENAU EINE Zustellung über drei Läufe, Text mit der Entscheidung',
+              len(p_('fortura-LX3401-nicht-lagernd')) == 1 and 'Erstattung' in p_('fortura-LX3401-nicht-lagernd')[0][2] and text_ok(p_('fortura-LX3401-nicht-lagernd')[0]), gepusht)
+        pruef('N1 … die Dauerzeile steht unverändert weiter', '#3401' in buf.getvalue() and 'NICHT bestellt' in buf.getvalue(), buf.getvalue())
+        sys.argv = ['x', '--geklaert', '3401']
+        with contextlib.redirect_stdout(io.StringIO()):
+            main()
+        gepusht.clear(); schon_gepusht.clear(); PUSH_WARTE.clear()
+        sys.argv = ['x']
+        with contextlib.redirect_stdout(io.StringIO()):
+            main()
+        pruef('N1 … nach --geklaert (Entscheidung gefallen) wird nichts mehr gemeldet', not p_('fortura-LX3401-nicht-lagernd') and ledger()['3401'][3] == 'geklaert', (gepusht, ledger().get('3401')))
+        gql = gql_n_start
+
+        # ---------- Mangel 2: Reihenfolge — die Meldungen kommen NACH der Bestellschleife und den Lieferscheinen, nie mittendrin ----------
+        led = neu_ledger(); bestelle(led, '3501', countryCodeV2='LI'); bestelle(led, '3502', art_='77777'); bestelle(led, '3503')
+        led['3504'] = ['3504', iso_vor(600), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3504.xml']; schreibe(led)
+        desadv['D3504.xml'] = lief('3504', [('93583', '1', '1', '')]); shop['3504'] = [('fortura-93583', 1)]
+        ereignisse = []
+        PUSH = lambda s_, t_, x_, **k_: ereignisse.append(('push', s_)) or True
+        fx.hochladen = lambda sid, o, nm, x: ereignisse.append(('upload', nm)) or orig_hochladen(sid, o, nm, x)
+        fx.herunterladen = lambda sid, pfad: ereignisse.append(('lieferschein', pfad)) or orig_herunterladen(sid, pfad)
+        stufe2(led, [], {**offen_fuer('3501', '3503'), **offen_fuer('3502', art_='77777')})
+        fx.hochladen, fx.herunterladen = orig_hochladen, orig_herunterladen
+        PUSH = _push_ok_attrappe
+        i_push = [i_ for i_, e_ in enumerate(ereignisse) if e_[0] == 'push']
+        i_arbeit = [i_ for i_, e_ in enumerate(ereignisse) if e_[0] != 'push']
+        pruef('N2 die Arbeit war da (Upload 3503, Lieferschein 3504) und beide Meldungen (LI 3501, nicht lagernd 3502) wurden gesendet', ('upload', 'ORDERS_LX3503.xml') in ereignisse
+              and any(e_[0] == 'lieferschein' for e_ in ereignisse) and ('push', 'fortura-LX3501-land-LI') in ereignisse and ('push', 'fortura-LX3502-nicht-lagernd') in ereignisse, ereignisse)
+        pruef('N2 … alle Meldungen kommen NACH Bestellschleife (LI-Bestellung 3501 steht VOR 3503) und Lieferscheinen — keine mitten im Lauf', i_push and i_arbeit and max(i_arbeit) < min(i_push), ereignisse)
+
+        # ---------- Mangel 2: ausgefallener Kanal — alle Meldungen eines Laufs zusammen höchstens ZEIT_PUSH, nach dem ersten Fehlschlag kein weiterer Versuch ----------
+        marker_bh = os.path.join(td, 'push_versuche.txt')
+        schlaf_ = "import os, sys, time\nopen(sys.argv[1], 'a').write(str(os.getpid()) + '\\n')\ntime.sleep(8)\n"
+        PUSH, PUSH_BEFEHL = None, [sys.executable, '-c', schlaf_, marker_bh]
+        zeit_push_alt = fx.ZEIT_PUSH
+        fx.ZEIT_PUSH = 2                                    # im Test 2 s statt 20 s (die Konstante selbst pinnt der Verdrahtungstest)
+        PUSH_WARTE.clear()
+        for i_ in range(5):
+            _push_vormerken(f'fortura-bh-{i_}', 'T', 'x')
+        _push_vormerken('fortura-bh-0', 'T', 'x')            # gleicher Schlüssel im selben Lauf: nur einmal vorgemerkt
+        pruef('N2 je Schlüssel höchstens einmal vorgemerkt (6 Aufrufe, 5 Schlüssel → 5 Einträge)', len(PUSH_WARTE) == 5, len(PUSH_WARTE))
+        buf = io.StringIO(); t0_ = time.time()
+        with contextlib.redirect_stdout(buf):
+            n_zu = push_senden()
+        dauer_ = time.time() - t0_
+        pids_ = open(marker_bh).read().split() if os.path.exists(marker_bh) else []
+        pruef('N2 Kanal hängt: fünf vorgemerkte Meldungen kosten höchstens ZEIT_PUSH (2 s im Test), nicht 5 × 8 s', n_zu == 0 and 1.5 < dauer_ < 5, (n_zu, dauer_))
+        pruef('N2 … genau EIN Versuch (nach dem ersten Fehlschlag wird der Rest des Laufs übersprungen), und der Kindprozess ist beendet (nicht verwaist)', len(pids_) == 1 and not lebt_(pids_[0]), (pids_, [lebt_(x_) for x_ in pids_]))
+        pruef('N2 … eine Zeile nennt Zahl und Grund («5 von 5 nicht zugestellt», Zeitgrenze) und die Vormerkliste ist leer', '5 von 5 nicht zugestellt' in buf.getvalue() and 'Zeitgrenze' in buf.getvalue() and not PUSH_WARTE, (buf.getvalue(), PUSH_WARTE))
+        fx.ZEIT_PUSH = zeit_push_alt
+
+        # der erste Fehlschlag überspringt den Rest — aber nichts geht verloren: der nächste Lauf versucht alle erneut
+        versuche_ = []
+        PUSH, PUSH_BEFEHL = (lambda s_, t_, x_, **k_: versuche_.append(s_) or False), guard_befehl
+        for i_ in range(4):
+            _push_vormerken(f'fortura-sw-{i_}', 'T', 'x')
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            n_zu = push_senden()
+        pruef('N2 erster Fehlschlag → die übrigen drei Meldungen werden in diesem Lauf nicht mehr versucht, eine Zeile sagt «4 von 4 nicht zugestellt»',
+              versuche_ == ['fortura-sw-0'] and n_zu == 0 and '4 von 4 nicht zugestellt' in buf.getvalue(), (versuche_, n_zu, buf.getvalue()))
+        PUSH = _push_ok_attrappe; gepusht.clear(); schon_gepusht.clear()
+        for i_ in range(4):
+            _push_vormerken(f'fortura-sw-{i_}', 'T', 'x')
+        with contextlib.redirect_stdout(io.StringIO()):
+            n_zu = push_senden()
+        pruef('N2 … der nächste Lauf stellt dieselben vier zu (nichts ging verloren)', n_zu == 4 and [x_[0] for x_ in gepusht] == [f'fortura-sw-{i_}' for i_ in range(4)], (n_zu, gepusht))
+        # die Restzeit des Laufs (ZEIT_ENGINE − Reserve) begrenzt das Senden zusätzlich: der Lauf beendet sich selbst, der Aufrufer-Timeout erschlägt ihn nie beim Senden
+        gepusht.clear(); schon_gepusht.clear()
+        _push_vormerken('fortura-bis-1', 'T', 'x')
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            n_zu = push_senden(bis=time.monotonic() + 0.5)
+        pruef('N2 weniger als 1 s Restzeit des Laufs → KEIN Versuch, Grund «Zeitbudget des Laufs verbraucht»', n_zu == 0 and not gepusht and 'Zeitbudget' in buf.getvalue(), (n_zu, gepusht, buf.getvalue()))
+        _push_vormerken('fortura-bis-1', 'T', 'x')
+        with contextlib.redirect_stdout(io.StringIO()):
+            n_zu = push_senden(bis=time.monotonic() + 60)
+        pruef('N2 … genug Restzeit → zugestellt', n_zu == 1 and len(gepusht) == 1, (n_zu, gepusht))
+        # EIN gemeinsames Budget für alle Meldungen eines Laufs (nicht je Meldung): langsame, aber erfolgreiche Zustellungen erschöpfen ZEIT_PUSH gemeinsam
+        fx.ZEIT_PUSH = 3
+
+        def _langsam(s_, t_, x_, **k_):
+            time.sleep(1.4)
+            return _push_attrappe(s_, t_, x_)
+        PUSH = _langsam; gepusht.clear(); schon_gepusht.clear()
+        for i_ in range(4):
+            _push_vormerken(f'fortura-lg-{i_}', 'T', 'x')
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            n_zu = push_senden()
+        fx.ZEIT_PUSH = zeit_push_alt
+        PUSH = _push_ok_attrappe
+        pruef('N2 gemeinsames Budget: bei ZEIT_PUSH 3 s und 1,4 s je Zustellung kommen nur 2 von 4 durch (die Restzeit reicht danach nicht mehr), die Zeile nennt «2 von 4 nicht zugestellt» und das Zeitbudget',
+              n_zu == 2 and len(gepusht) == 2 and '2 von 4 nicht zugestellt' in buf.getvalue() and 'Zeitbudget' in buf.getvalue(), (n_zu, gepusht, buf.getvalue()))
+
+        # main(): Ledger, Ausgabe und Lauf-Stempel stehen VOR dem ersten Push-Versuch; die Restzeit (ZEIT_ENGINE − 10 s) deckelt das Senden
+        class _Aus(io.StringIO):
+            geflusht = 0
+
+            def flush(self):
+                self.geflusht = len(self.getvalue())
+                super().flush()
+
+        def drei_haengende():
+            l_ = neu_ledger()
+            for nr_ in ('3601', '3602', '3603'):
+                l_[nr_] = [nr_, iso_vor(100), '93583×1', 'bereit', '']; paket_adr(nr_)
+            schreibe(l_)
+            return l_
+        gql = lambda q, v=None: ({'orders': {'pageInfo': {'hasNextPage': False}, 'nodes': [_bestellung(n_, 'Weg 1')['orders']['nodes'][0] for n_ in ('3601', '3602', '3603')]}}
+                                 if 'financial_status:paid' in q else gql_ende(q, v))
+        fx.anmelden = login_wirft(fx.CurlFehler(7, 'Failed to connect'))      # Fortura nicht erreichbar: drei «bereit»-Bestellungen > 45 Min. = drei «hängt»-Meldungen
+        led = drei_haengende()
+        stand_ = {}
+        aus_ = _Aus()
+
+        def _push_beobachtet(s_, t_, x_, **k_):
+            if 'erster' not in stand_:
+                try:
+                    st_ = json.load(open(STEMPEL))
+                except (OSError, ValueError):
+                    st_ = {}
+                stand_['erster'] = {'beendet': st_.get('beendet'), 'gestartet': st_.get('gestartet'), 'rc': st_.get('rc'), 'ausgabe': aus_.getvalue(), 'geflusht': aus_.geflusht,
+                                    'ledger': (ledger().get('3601') or [None] * 5)[3]}
+            return _push_attrappe(s_, t_, x_)
+        PUSH = _push_beobachtet
+        vor_lauf = _jetzt_s()
+        sys.argv = ['x']
+        with contextlib.redirect_stdout(aus_):
+            main()
+        e_ = stand_.get('erster') or {}
+        pruef('N2 main(): beim ERSTEN Push-Versuch steht der Lauf-Stempel «beendet» (rc 0, DIESER Lauf) schon auf der Platte', bool(e_) and (e_.get('beendet') or '') >= vor_lauf and e_.get('rc') == 0 and (e_.get('gestartet') or '') >= vor_lauf, e_)
+        pruef('N2 … und die Ausgabe ist da UND geflusht (ein Kill beim Senden nimmt die Bestellzeilen nicht mit), das Ledger steht', e_.get('geflusht') == len(e_.get('ausgabe') or '') > 0 and '#3601' in (e_.get('ausgabe') or '') and e_.get('ledger') == 'bereit', e_)
+        pruef('N2 … und die drei «hängt»-Meldungen kamen danach', len([x_ for x_ in gepusht if x_[0].endswith('-haengt-bereit')]) == 3, gepusht)
+        # dasselbe mit hängendem Kanal: der Lauf dauert höchstens ZEIT_PUSH länger, der Stempel stand beim Versuch schon da
+        marker_m = os.path.join(td, 'push_main.txt')
+        snap_ = ("import os, sys, time\ns = open(sys.argv[2]).read() if os.path.exists(sys.argv[2]) else 'KEIN-STEMPEL'\n"
+                 "open(sys.argv[1], 'a').write(s.replace(chr(10), ' ') + chr(10))\ntime.sleep(8)\n")
+        PUSH, PUSH_BEFEHL = None, [sys.executable, '-c', snap_, marker_m, STEMPEL]
+        fx.ZEIT_PUSH = 2
+        led = drei_haengende(); aus_ = _Aus()
+        t0_ = time.time(); vor_lauf = _jetzt_s()
+        with contextlib.redirect_stdout(aus_):
+            rc_ = main()
+        dauer_ = time.time() - t0_
+        zeilen_m = open(marker_m).read().splitlines() if os.path.exists(marker_m) else []
+        pruef('N2 main() bei hängendem Kanal: Rückgabe 0, Dauer < ZEIT_PUSH + 3 s (nicht 3 × 78 s), nur EIN Versuch', rc_ == 0 and dauer_ < 5 and len(zeilen_m) == 1, (rc_, dauer_, zeilen_m))
+        pruef('N2 … der Stempel stand beim Versuch schon da (beendet, rc 0) und die letzte Ausgabezeile nennt den Ausfall',
+              len(zeilen_m) == 1 and '"rc": 0' in zeilen_m[0] and '"beendet": "' in zeilen_m[0] and 'nicht zugestellt' in aus_.getvalue().splitlines()[-1], (zeilen_m, aus_.getvalue()[-200:]))
+        # ZEIT_ENGINE − Reserve deckelt: bei ZEIT_ENGINE = 10 bleibt gar keine Zeit zum Senden — kein Versuch, Grund «Zeitbudget»
+        PUSH, PUSH_BEFEHL = _push_beobachtet, guard_befehl
+        stand_.clear(); gepusht.clear(); schon_gepusht.clear()
+        zeit_engine_alt = fx.ZEIT_ENGINE
+        fx.ZEIT_ENGINE = 10
+        led = drei_haengende(); aus_ = _Aus()
+        with contextlib.redirect_stdout(aus_):
+            main()
+        fx.ZEIT_ENGINE = zeit_engine_alt
+        pruef('N2 main() übergibt dem Senden die Restzeit des Laufs (ZEIT_ENGINE − Reserve): bei ZEIT_ENGINE 10 s kein einziger Versuch, die Zeile nennt das Zeitbudget',
+              not stand_ and not gepusht and 'Zeitbudget' in aus_.getvalue(), (stand_, gepusht, aus_.getvalue()[-200:]))
+        fx.ZEIT_PUSH = zeit_push_alt
+        fx.anmelden = orig_anmelden
+        PUSH, PUSH_BEFEHL = _push_ok_attrappe, guard_befehl
+        gql = gql_n_start
+
+        # ---------- Mangel 3: drei Schutzstellen der Meldungen, die kein Test belegt hatte ----------
+        for nr_, was_, gh_, off_ in (('3801', 'storniert/geschlossen', {'3801': 'storniert/geschlossen'}, True), ('3802', 'ON_HOLD', {'3802': 'ON_HOLD'}, True),
+                                     ('3803', 'in Shopify nicht mehr bezahlt/offen', {}, False)):
+            led = neu_ledger(); bestelle(led, nr_, alt_min=100)
+            fx.anmelden = login_wirft(fx.CurlFehler(7, 'Failed to connect'))
+            stufe2(led, [], offen_fuer(nr_) if off_ else {}, gh_)
+            fx.anmelden = orig_anmelden
+            pruef(f'N3a absichtlich gehalten ({was_}) UND Login scheitert, «bereit» seit 100 Min. → KEIN «hängt»-Push (die Gründe stehen schon vor dem Login fest)', not p_(f'fortura-LX{nr_}-haengt-bereit'), gepusht)
+        led = neu_ledger(); bestelle(led, '3804', alt_min=100)
+        fx.anmelden = login_wirft(fx.CurlFehler(7, 'Failed to connect'))
+        stufe2(led, [], offen_fuer('3804'), {})
+        fx.anmelden = orig_anmelden
+        pruef('N3a Gegenprobe: dieselbe Lage ohne Halt meldet «hängt»', len(p_('fortura-LX3804-haengt-bereit')) == 1, gepusht)
+
+        led = neu_ledger(); led['3810'] = ['3810', '2026-12-08T10:15', '93583×1', 'bereit', '']; schreibe(led); paket_adr('3810')       # Ledger-Zeit OHNE Zeitzone: die Rechnung in meldungen_pruefen wirft TypeError
+        gql = _gql_bestellung(_bestellung('3810', 'Weg 1'))
+        fx.anmelden = login_wirft(fx.CurlFehler(7, 'Failed to connect'))                                                                  # damit der Lauf die Zeit nicht selbst auf eine gültige umschreibt
+        sys.argv = ['x']; buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_ = main()
+        except Exception as e_:
+            rc_ = f'Ausnahme {e_.__class__.__name__}'
+        fx.anmelden = orig_anmelden
+        st_ = json.load(open(STEMPEL))
+        pruef('N3b meldungen_pruefen wirft (Ledger-Zeit ohne Zeitzone) → der Lauf endet trotzdem mit rc 0, Stempel «beendet», eine Zeile «Handy-Meldungen gescheitert»',
+              rc_ == 0 and st_.get('rc') == 0 and st_.get('beendet') and 'Handy-Meldungen gescheitert' in buf.getvalue(), (rc_, st_, buf.getvalue()[-300:]))
+        gql = gql_n_start
+
+        led = neu_ledger()
+        for nr_, st3_ in (('3820', 'erfuellt'), ('3821', 'versandt'), ('3822', 'abweichend'), ('3823', 'geklaert')):
+            led[nr_] = [nr_, iso_vor(60 * 24 * 10), '93583×1', st3_, 'x']
+        meldungen_pruefen(led, {}, {'art': 'ok'}); push_senden()
+        pruef('N3c alte erledigte Bestellungen (erfuellt/versandt/abweichend/geklaert, 10 Tage) melden NIE «kein Lieferschein»', not [x_ for x_ in gepusht if 'kein-lieferschein' in x_[0]], gepusht)
+        led['3824'] = ['3824', iso_vor(60 * 24 * 10), '93583×1', 'xml-hochgeladen', 'ORDERS_LX3824.xml']
+        meldungen_pruefen(led, {}, {'art': 'ok'}); push_senden()
+        pruef('N3c Gegenprobe: eine offene «xml-hochgeladen» daneben meldet, die erledigten schweigen weiter', [x_[0] for x_ in gepusht if 'kein-lieferschein' in x_[0]] == ['fortura-LX3824-kein-lieferschein'], gepusht)
+
+        # ---------- Mangel 6: Mindestalter der automatischen Upload-Wiederholung (Grenze 9,5 / 10,5 Min.; die Ledger-Uhr selbst ist minutengenau, der Test schreibt Sekunden) ----------
+        fx.ordner_geaendert = alter_ordner
+        for sek_, soll_ in ((9 * 60 + 30, False), (10 * 60 + 30, True)):
+            nr_ = f'39{sek_ // 60:02d}'
+            led = neu_ledger()
+            led[nr_] = [nr_, (dt.datetime.now(U) - dt.timedelta(seconds=sek_)).strftime('%Y-%m-%dT%H:%M:%SZ'), '93583×1', 'xml-unterwegs', f'ORDERS_LX{nr_}.xml · v1']
+            paket_adr(nr_); schreibe(led)
+            z = stufe2(led, [], offen_fuer(nr_))
+            pruef(f'N6 unklarer Versuch vor {sek_ / 60:.1f} Min., Datei fehlt, Ordner unverändert → {"genau EIN zweiter Versuch" if soll_ else "noch KEINE Wiederholung"}',
+                  (anzahl_uploads(nr_) == 1 and ledger()[nr_][3] == 'xml-hochgeladen') if soll_ else (anzahl_uploads(nr_) == 0 and ledger()[nr_][3] == 'xml-unterwegs' and ledger()[nr_][4] == f'ORDERS_LX{nr_}.xml · v1'),
+                  (ledger().get(nr_), hoch))
+            if not soll_:
+                pruef('N6 … die Zeile sagt «wiederholt frühestens 10 Min. nach dem Versuch, höchstens einmal» und warnt weiter «NICHT im Portal bestellen»',
+                      any(f'#{nr_}' in x_ and 'frühestens 10 Min.' in x_ and 'NICHT im Portal bestellen' in x_ for x_ in z), z)
+                pruef('N6 … und kein Push «hängt» für einen 9-Minuten-Versuch', not p_(f'fortura-LX{nr_}-haengt-xml-unterwegs'), gepusht)
+        fx.ordner_geaendert = lambda sid, o: None
+
+        # ---------- Mangel 5: Login-Urteil — mit denselben abgelehnten Zugangsdaten meldet sich die Engine nicht in jedem Lauf neu an ----------
+        zugang_alt, curl_alt, marke_alt = fx._zugang, fx._curl, _fz_t.LOGIN_MARKE
+        _fz_t.LOGIN_MARKE = os.path.join(td, 'login_urteil.json')
+        pw_ = {'wert': 'test-passwort-eins'}
+        fx._zugang = lambda: ('544341', pw_['wert'])
+        login_n = []
+        login_antwort = {'json': json.dumps({'success': False, 'error': {'code': 400}})}
+
+        def _curl_login(args, timeout=0, roh=False, eingabe=None):
+            login_n.append(1)
+            return login_antwort['json']
+        fx._curl = _curl_login
+        fx.anmelden = alt[6]                                 # die ECHTE anmelden() (gegen die Attrappe _curl_login)
+        try:
+            led = neu_ledger(); bestelle(led, '3901', alt_min=100)
+            z1 = stufe2(led, [], offen_fuer('3901'))
+            z2 = stufe2(led, [], offen_fuer('3901'))
+            z3 = stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 abgelehntes Passwort: drei Läufe (= drei Aufseher-Läufe), EIN Login-Versuch bei Fortura', len(login_n) == 1, len(login_n))
+            pruef('N5 … die erste Zeile sagt «neuer Versuch erst mit geänderten Zugangsdaten oder in 6 h», die folgenden «kein neuer Versuch mit denselben Zugangsdaten vor …» (ohne Passwort)',
+                  any('lehnt den Zugang ab' in x_ and 'erst mit geänderten Zugangsdaten oder in 6 h' in x_ for x_ in z1) and all(any('lehnt den Zugang ab' in x_ and 'kein neuer Versuch mit denselben Zugangsdaten vor' in x_ for x_ in zz_) for zz_ in (z2, z3))
+                  and not any(pw_['wert'] in x_ for x_ in z1 + z2 + z3), (z1, z2, z3))
+            pruef('N5 … die Meldungen bleiben (Push «zugang-abgelehnt» genau einmal, Stempel-Art «abgelehnt»)', len(p_(f'fortura-zugang-abgelehnt-{heute_}-LX3901')) == 1 and LETZTER_LAUF.get('zugang') == 'abgelehnt', (gepusht, LETZTER_LAUF))
+            pw_['wert'] = 'test-passwort-zwei'
+            stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 geänderte Zugangsdaten → sofort wieder ein Versuch (der Betreiber hat das Passwort gewechselt)', len(login_n) == 2, len(login_n))
+            _fz_t.login_sperre_setzen('544341', pw_['wert'], 'abgelehnt', jetzt=dt.datetime.now(U) - dt.timedelta(hours=6, minutes=2))
+            stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 Marke älter als 6 h → genau EIN neuer Versuch (ein behobener Auto-Block fällt so von selbst auf)', len(login_n) == 3, len(login_n))
+            _fz_t.login_sperre_loeschen(); login_antwort['json'] = '<html>Wartung</html>'
+            stufe2(led, [], offen_fuer('3901')); stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 Wartungsseite («unklar») setzt KEINE Marke: jeder Lauf fragt neu', len(login_n) == 5 and not os.path.exists(_fz_t.LOGIN_MARKE), (len(login_n), os.path.exists(_fz_t.LOGIN_MARKE)))
+            login_antwort['json'] = json.dumps({'success': False, 'error': {'code': 407}})
+            z4 = stufe2(led, [], offen_fuer('3901')); z5 = stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 IP gesperrt (407): ein Versuch, dann gemerkt; die Zeile sagt «sperrt unsere IP» und nennt die Wartezeit', len(login_n) == 6 and any('sperrt unsere IP' in x_ for x_ in z4)
+                  and any('sperrt unsere IP' in x_ and 'kein neuer Versuch mit denselben Zugangsdaten vor' in x_ for x_ in z5), (len(login_n), z4, z5))
+            login_antwort['json'] = json.dumps({'success': True, 'data': {'sid': 'SIDTEST'}})
+            _fz_t.login_sperre_setzen('544341', pw_['wert'], 'gesperrt', jetzt=dt.datetime.now(U) - dt.timedelta(hours=7))
+            stufe2(led, [], offen_fuer('3901'))
+            pruef('N5 angenommenes Login räumt die Marke weg; der Lauf läuft weiter', len(login_n) == 7 and not os.path.exists(_fz_t.LOGIN_MARKE) and LETZTER_LAUF.get('zugang') == 'ok', (len(login_n), LETZTER_LAUF))
+        finally:
+            fx._zugang, fx._curl, _fz_t.LOGIN_MARKE = zugang_alt, curl_alt, marke_alt
+            fx.anmelden = orig_anmelden
+
+        pruef('Kein einziger Selbsttest-Push ging an den echten Kanal betreiber_push.senden (weder im Prozess noch als Kindprozess)', not echter_push and not os.path.exists(echter_marker), (echter_push, os.path.exists(echter_marker)))
         gql = gql_ende
     finally:
         SPERRE = sperre_alt if 'sperre_alt' in locals() else SPERRE
@@ -2015,6 +2469,9 @@ def selbsttest():
             paket_schreiben = pw_alt
         (LEDGER, PAKETE, SCHALTER, gql, frischer_feed, fx.FEED, fx.anmelden, fx.abmelden, fx.liste, fx.herunterladen, fx.hochladen, fx._curl, sys.argv) = alt
         STEMPEL, PUSH, NOTIFY, fx.ordner_geaendert, bp_vorher, wdh_vorher = alt2
+        PUSH_BEFEHL, PUSH_ORT, fx.ZEIT_PUSH, fx.ZEIT_ENGINE, _fz_t.LOGIN_MARKE, fx._zugang, _warte_alt, _stand_alt = alt3
+        PUSH_WARTE[:] = _warte_alt
+        PUSH_STAND.clear(); PUSH_STAND.update(_stand_alt)
         if bp_vorher is None:
             sys.modules.pop('betreiber_push', None)
         else:
