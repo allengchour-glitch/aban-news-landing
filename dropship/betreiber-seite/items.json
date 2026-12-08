@@ -1,5 +1,5 @@
 {
- "stand": "08.12.2026 05:30 UTC",
+ "stand": "08.12.2026 08:10 UTC",
  "gruppen": [
   {
    "titel": "Jetzt",
@@ -55,6 +55,20 @@
       }
      ],
      "danach": "Die Sitzung macht genau einen Anzeigen-Versuch, liest ihn zurück und schaltet ihn ein. Ohne Freischaltung beende ich den Test am Fr 11.12."
+    },
+    {
+     "id": "gemini_guthaben",
+     "titel": "Gemini: 5 Dollar Guthaben laden (Reels prüfen)",
+     "dauer": "3 Min.",
+     "art": "klick",
+     "warum": "**Geprüft 08.12. 07:50 UTC:** beide Gemini-Schlüssel antworten «Your prepayment credits are depleted» (HTTP 402). Auch der neue Schlüssel von gestern Abend liegt in einem Projekt mit Prepaid-Abrechnung, nicht im Gratis-Tarif. Ohne Guthaben prüft die Bild-Jury nichts: Instagram stand 33 Stunden, YouTube 22 Stunden ohne Reel. Bis es geladen ist, urteile ich selbst über die wartenden Reels (das geht, kostet aber jede Runde Zeit). Ein Urteil kostet nur etwa einen halben Rappen, 5 Dollar reichen für Monate.",
+     "schritte": [
+      "Brave öffnen: https://aistudio.google.com/projects (mit dem Google-Konto, mit dem du den Schlüssel erstellt hast).",
+      "Das Projekt des Schlüssels wählen → Abrechnung («Billing») → «Guthaben hinzufügen» (Prepaid) → 5 Dollar.",
+      "Mehr ist nicht zu tun: die Sitzung testet den Schlüssel selbst."
+     ],
+     "einfuege": [],
+     "danach": "Die Sitzung schickt eine Testanfrage; bei HTTP 200 löscht sie die Sperrmarken, und die Jury läuft wieder über Gemini."
     }
    ]
   },

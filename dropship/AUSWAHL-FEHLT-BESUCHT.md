@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 06:47 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-08 07:53 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 250 · **35 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 25, teilweise: 6, keine: 4; Preisspanne > 2×: 8) · 1 CJ-Variante: 215 · ohne Antwort: 0
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 249 · **34 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 24, teilweise: 6, keine: 4; Preisspanne > 2×: 7) · 1 CJ-Variante: 215 · ohne Antwort: 0
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -10,7 +10,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`) | 78 | 78 | 2.63–3.19 | 14.90 | A-L, A-M, A-XL, B-L |
 | Mini-Reisekoffer mit Rollen für Reisen (`mini-reisekoffer-mit-rollen-fur-reisen-601000`) | 72 | 72 | 7.3–12.27 | 38.90 | Bright And White-2 Pull Rods High End Lining-Standard Model, Bright And White-2 Pull Rods High End Lining-Upgraded Version, Bright And White-2 Pull Rods-Standard Model, Bright And White-2 Pull Rods-Upgraded Version |
 | Panzerglas Schutzfolie für iPhone · 4er-Pack (`temperglast-schutzfolie-562240`) | 70 | 70 | 0.27–4.76 | 14.90 | Photo Color-IPhone X-1pc, Photo Color-IPhone XS-1pc, Photo Color-IPhone XR-1pc, Photo Color-IPhone XS Max-1pc |
-| Halsband geflochten für Hunde (`halsband-geflochten-fur-hunde-726144`) | 64 | 64 | 10.42–24.22 | 36.90 | A-S, A-M, A-L, A-XL |
 | Faltbare Matratzenauflage für Studenten-Wohnheime (`faltbare-matratzenauflage-fur-studenten-wohnhe-08e315`) | 62 | 62 | 4.98–7.93 | 17.90 | Pink-1.0×2m, Gray-0.9×2m, Cactus-1.5×2m, Strawberry-1.8×2m |
 | Titanstahl-Ring mit Emaille und grossem Edelstein (`titanstahl-ring-mit-emaille-und-grossem-edelst-621500`) | 60 | 60 | 2.72–3.49 | 15.90 | Golden White Dripping Oil-No 6, Golden White Dripping Oil-No 7, Golden White Dripping Oil-No 8, Golden White Dripping Oil-No 9 |
 | Dekoratives Leinwandbild ohne Rahmen (`dekoratives-leinwandbild-ohne-rahmen-615200`) | 51 | 51 | 2.11–23.35 | 92.90 | 10 Colors HD Painting Core-80×160CM Pine Wood Inner Gimba, 10 Colors HD Painting Core-40x70cm core only, 10 Colors HD Painting Core-20x40cm core only, 10 Colors HD Painting Core-30x60cm core only |
