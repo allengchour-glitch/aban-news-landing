@@ -19033,3 +19033,15 @@ m-2-nvme-ssd-usb-c-gehause-945600	1381888682700705792	16	6.80	ok	landeseite
 usb-c-7-in-1-dockingstation-628700	2411080533231628900	7	5.38	ok	landeseite
 wasserdichter-auto-tiermatte-125376	1380370817145245696	16	14.37	ok	landeseite
 kindersitz-schutzmatte-594304	1380317215890477056	16	15.70	ok	landeseite
+kabelloser-mini-bluetooth-schlaf-lautsprecher-613800	2607060829181614500	7	6.04	ok	landeseite
+9-teiliges-universal-autositzbezug-set-228224	1379701150676291584	16	20.97	ok	landeseite
+outdoor-bluetooth-lautsprecher-mit-farbwechsel-631400	2606270611451632100	3	42.89	ok	landeseite
+reisekissen-fur-ruckbank-646464	1366575086890520576	11	48.10	ok	landeseite
+bluetooth-lautsprecher-mit-farblicht-617500	2606241121371618100	7	18.48	ok	landeseite
+sandalen-mit-schnalle-und-peep-toe-627200	2607150507441627800	16	12.76	ok	landeseite
+lendenkissen-und-ruckenstutze-828800	-	-	-	unklar pid 1602002 Product has been removed from 	landeseite
+sandalen-mit-chunky-heel-schnalle-und-blumen-d-625000	2607150120141625700	16	11.31	ok	landeseite
+auto-kissen-aus-memory-schaum-1e3d9e	00D00F9F-BCAA-4586-A521-1C49550B1870	16	14.09	ok	landeseite
+portabler-s18-bluetooth-lautsprecher-618700	2604140232411619200	7	9.73	ok	landeseite
+sandalen-mit-eckiger-zehenpartie-und-t-riemen-623300	2607140635201626400	16	12.10	ok	landeseite
+nackenkissen-lordosenstutze-memory-foam-9158f4	0F08243D-680E-413F-B64C-5C7C116B9204	16	17.42	ok	landeseite
