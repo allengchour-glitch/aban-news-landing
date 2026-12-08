@@ -1,16 +1,21 @@
-# Auswahl nachrüsten — scharf 2026-12-08 06:58 UTC
+# Auswahl nachrüsten — scharf 2026-12-08 08:01 UTC
 
-umgebaut: 10 · MANUELL: 819 · Fehler: 0
+umgebaut: 2 · MANUELL: 823 · Fehler: 0
 
 ## MANUELL (Grund)
 
-- Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Drohne mit Optischer Fluss-Technologie (`drohne-mit-optischer-fluss-technologie-626800`): KI-Übersetzung fehlt/abgelehnt: ['Dual Battery', 'Single Battery', 'Three Batteries'] | ['General Control', 'Screen control']
+- Weihnachtsstrumpf-Set 3-Teilig – Santa, Schneemann, Rentier (`weihnachtsstrumpf-set-3-teilig-santa-schneeman-548800`): Titel verspricht «3-Teilig», CJ führt 3 Einzelvarianten → Titel prüfen (Mensch)
+- 7-teiliges Nagelverlängerungs-Set · 7 Stück (`7-teiliges-nagelverlangerungs-set-7-stuck-159936`): Lesefehler: Zweitprüfer nicht erreichbar: Zweitprüfer-Antwort unvollständig (42 statt 48)
+- Weihnachts-Geschenksäckli aus Baumwolle/Leinen (`weihnachts-geschenksackli-aus-baumwolle-leinen-638400`): Lesefehler: Zweitprüfer nicht erreichbar: Zweitprüfer-Antwort unvollständig (25 statt 26)
+- Gesticktes Kissen- und Lendenkissen-Cover-Set (`gesticktes-kissen-und-lendenkissen-cover-set-602000`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b) — HTTP 429: {"error":{"message":"Rate limit reached
+- Leuchtende Weihnachtsstrümpfe – 47×30 cm (`leuchtende-weihnachtsstrumpfe-47-30-cm-976640`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtskugel mit Schneeflocke (`weihnachtskugel-mit-schneeflocke-645504`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtlicher Holzornament (`weihnachtlicher-holzornament-d4df54`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- Weihnachtsdeko Anhänger Donut-Glas (`weihnachtsdeko-anhanger-donut-glas-0f132b`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
+- DIY Weihnachtsbaum für Kinder – 95×70 cm (`diy-weihnachtsbaum-fur-kinder-95-70-cm-0b8695`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Wandlampe 100 × 100 mm, Aluminium (`wandlampe-100-100-mm-aluminium-39c4b9`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - LED-Pflanzenlampe 100 cm (`led-pflanzenlampe-100-cm-343680`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Kleine Pilz-Wandlampe Retro-Design (`kleine-pilz-wandlampe-retro-design-428992`): Stecker-Teil nicht in jedem Schlüssel genau einmal
 - Kleine Kristallsalzlampe mit USB-Strom (`kleine-kristallsalzlampe-mit-usb-strom-6efdae`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Nordic Modern Vertical Schlafzimmer Nachttischlampe (`nordic-modern-vertical-schlafzimmer-nachttisch-192768`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Retro-Klappziffern-Tischuhr, 21 cm (`retro-klappziffern-tischuhr-21-cm-410432`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
@@ -81,7 +86,6 @@ umgebaut: 10 · MANUELL: 819 · Fehler: 0
 - Digitaler Wecker mit Spiegeloberfläche und Temperaturanzeige (`digitaler-wecker-mit-spiegeloberflache-und-tem-665700`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Massagegerät mit LCD-Display und 24 Köpfen (`massagegerat-mit-lcd-display-und-24-kopfen-630800`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Herren-Armbanduhr mit Lederarmband, 7 mm flach (`herren-armbanduhr-mit-lederarmband-7-mm-flach-085824`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
-- Drohne mit FPV-Bildübertragung und Fernsteuerung (`drohne-mit-fpv-bildubertragung-und-fernsteueru-619000`): nicht mehr aktiv
 - Herren-Armbanduhr, 44 mm, wasserdicht 30 m (`herren-armbanduhr-44-mm-wasserdicht-30-m-036672`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Holzuhr mit Zeiger- und Zahlenanzeige (`holzuhr-mit-zeiger-und-zahlenanzeige-535872`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
 - Armbanduhr mit Leuchtziffern & Datumsanzeige (`armbanduhr-mit-leuchtziffern-datumsanzeige-345856`): Lesefehler: KI nicht erreichbar: Groq-Tageskontingent leer (openai/gpt-oss-120b, qwen/qwen3.8-27b) — Schlüssel [1, 2, 3] als leer ge
