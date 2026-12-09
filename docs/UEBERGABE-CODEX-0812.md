@@ -47,6 +47,7 @@ Die Claude-Sitzung «Luxestyle status» lebt weiter und hängt an rund 40 Erinne
 
 | Wann | Was | Wer |
 |---|---|---|
+| 10.12. 07:30 | Fortura-Rückfrage (XML-Frist im Ordner ORDERS, Lesetakt) war am 09.12. unbeantwortet: Zoho-Posteingang prüfen; Antwort «gleiche Frist» → `dropship/_fortura_probe_ok.json`; keine Antwort → fertiger Nachfass-Entwurf für den Betreiber (Gmail, nie selbst senden). Erinnerung `trig_01TGXnXADibWneag82Xd9UKB` | K (Zoho/Gmail) + B |
 | 09.12. 06:30 | Fortura #1059: Antwort auf die Bestell-Mail? Ledger prüfen, **nichts neu bestellen** | K |
 | 09.12. Frist | Meta-Identitätsprüfung (Klickliste «Jetzt/Danach»), sonst Test beenden Fr 11.12. | B |
 | 09.12. 09:00–10:00 | Fortura-Antworten (XML-Frist, Server/Bazar), Elektronik-Hub nachmessen (Filter «UND, 12 Bedingungen», unter 5'000), Campaign Autopilot nachmessen (Basis 07.12.: Region Schweiz, CAC 12, ROAS 3, «Volle Autonomie», Budget CHF 162, 0 ausgegeben; 4 Kunden/CHF 33.50 seit 20.11., 0 seit 01.12.; Rabattcode FREUND5 vom 02.12. ist unser), Freunde-Aktion Woche 1 (`FREUNDE:`-Ampelzeile, 0/30), Gratis-Plan/Geschenkkarte messen | K / C |

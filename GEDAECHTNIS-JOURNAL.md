@@ -69,6 +69,11 @@
 - **Besucher** (`tools/besucher_quellen.py`, 30 T): google / cpc 52 Sitzungen (Spalten wie im Skriptkopf: 25 / 2 / 0), google / product_sync 43 (4 / 2 / 1).
 - **Tore** (`dropship/tore/google-ads-besucher-0512.md`): 5 erfüllt · 7 offen; T8 mit diesem Eintrag erfüllt; offen beim Betreiber: T9 (Änderungsverlauf/«Zugelassen» in Google Ads prüfen, 30 s), T10 (zwei YouTube-Aktionen auf «sekundär»), T11 (Uhren-Test-Artikel + Budget-Entscheid); T12 Nachmessung 12.12./19.12.
 
+## 📦 Fortura-Stand 09.12.2026 09:17 UTC (Erinnerungen trig_01RRYn… und trig_01Sy4L…)
+
+- **#1059** (Draculagebiss, VE 10): Bestell-Mail vom 08.12. 12:28 UTC gesendet (Ledger «bestellt»), bis 06:33 und 09:17 UTC keine Fortura-Antwort zur VE-Frage. **Rückfrage vom 08.12. ~09:21 UTC** (gilt für XML-Dateien im Ordner ORDERS dieselbe Frist wie für Mail-Bestellungen? wie oft liest das System den Ordner?) UNBEANTWORTET — letzte Fortura-Mail ist vom 07.12. (https-Zugang läuft wieder, Bestellschluss 23.12. 12 Uhr). Posteingang per Zoho gelesen, «Gesendet» vorher nicht doppelt bespielt.
+- **Nächster Schritt:** Erinnerung `trig_01TGXnXADibWneag82Xd9UKB` (10.12. 07:30 UTC): Antwort prüfen; ohne Antwort FERTIGER Gmail-Entwurf als Nachfass für den Betreiber (Fortura = nur Push, die Sitzung sendet nicht selbst). Bei «ja, gleiche Frist»: `dropship/_fortura_probe_ok.json` anlegen (Anlass-Wache schreibt dann «bis Di, 22. Dez.»). Entscheid `frei:true` bleibt Wiedervorlage 14.12.
+
 ## 🎯 Nachmessung Shop-Autopilot + Rizinus-Titel (09.12.2026 09:15 UTC, Erinnerungen trig_01Y7my…)
 
 - **Autopilot:** Kanal «Shop» seit 02.12.: 1 Bestellung / CHF 73.80 (= #1058), Online Store 7 / CHF 273.01 — Shop-Kanal wie die Vorlage (~1 je Woche); aktive Rabatt-Knoten 58, seit 02.12. neu nur FREUND5 (unser); Ausgaben/ROAS nur per Betreiber-Screenshot (Shop-App → Growth → Autopilot) — Regel: ohne Zahlen «weiter beobachten». Doku `dropship/SHOP-APP-KAMPAGNE-2611.md` (Abschnitt 09.12.).
