@@ -20128,3 +20128,41 @@ gid://shopify/Product/16775620460935	8->0	Kinderbausteine aus Holz – Tiermotiv
 gid://shopify/Product/16775620723079	30->0	Crazy Horse Leder Reisetasche Grosses Fassungsvermögen
 gid://shopify/Product/16775624163719	57->3	Holz-Küchenspielzeug Kaffeemaschine Mixer
 gid://shopify/Product/16775624196487	178->1	Kariertes Winterschal · 190 x 60 cm
+gid://shopify/Product/16775625802119	10->0	Nagelknipser mit grossem Öffnungswinkel, Edelstahl
+gid://shopify/Product/16775625998727	35->1	Strickmütze mit Schal für Herbst
+gid://shopify/Product/16775627243911	16->0	Wärmendes Dreieckstuch · 185 × 76 cm
+gid://shopify/Product/16775627669895	32->3	Aktentasche aus Rindsleder für Laptop
+gid://shopify/Product/16775628030343	16->0	Strickpullover mit Bluetooth-Funktion
+gid://shopify/Product/16775628718471	38->0	Kaschmirschal, einfarbig, 30 x 180 cm
+gid://shopify/Product/16775629865351	48->1	Elektrische Mini-Luftpumpe für Reifen · 12 V
+gid://shopify/Product/16775634583943	102->0	Wasserdichtes Reparaturklebeband
+gid://shopify/Product/16775635501447	25->0	Strickkleid mit Knopfleiste und Taillenband
+gid://shopify/Product/16775637500295	58->0	Ärmelloses Plissee-Maxikleid mit Rundhals
+gid://shopify/Product/16775638811015	38->2	Langer Damenmantel mit grossem Reverskragen
+gid://shopify/Product/16775641989511	14->0	Gesichtsmassagegerät mit Mikrostrom
+gid://shopify/Product/16775644545415	120->0	Maxikleid mit Streifenprint und Seitenschlitz
+gid://shopify/Product/16775644807559	108->0	Damen-Mantel mit Fellkragen, Langarm
+gid://shopify/Product/16775647166855	37->0	Spray-Reparaturwerkzeug – 25 MPA Druckpumpe
+gid://shopify/Product/16775649558919	19->0	Dual Typ-C HUB Sieben-in-Eins Dockingstation
+gid://shopify/Product/16775650476423	20->1	Wollmantel mit Taillengürtel, grau
+gid://shopify/Product/16775655162247	15->0	Staubsaugerroboter mit App-Steuerung · 35 cm
+gid://shopify/Product/16775656374663	61->2	Kurzarm-Hemd, lässige Passform
+gid://shopify/Product/16775656472967	74->0	Augenmassagegerät mit Lifting-Funktion · 173 mm
+gid://shopify/Product/16775720763783	42->0	Langarmhemd für Herren, einfarbig
+gid://shopify/Product/16775722533255	14->0	Weinbelüfter mit Ständer und Filter
+gid://shopify/Product/16775722664327	18->2	3D-Glas-Aromalampe mit Wachsschmelzfunktion
+gid://shopify/Product/16775724204423	17->3	Hemd mit Vintage-Print, Kurzarm
+gid://shopify/Product/16775725220231	13->0	Elektrische Reinigungsbürste für Keramikfliesen
+gid://shopify/Product/16775726137735	56->0	Tastatur-Maus-Set kabellos · 2,4 GHz
+gid://shopify/Product/16775728333191	141->0	Kurzarmhemd aus Baumwolle, lässige Passform
+gid://shopify/Product/16775731904903	81->3	Bambus-Servierbrett für Käse
+gid://shopify/Product/16775732101511	121->0	Leinenhemd mit kurzen Ärmeln und Stehkragen
+gid://shopify/Product/16775736197511	22->1	Ringlicht mit Tischklemme · 16 cm oder 20 cm
+gid://shopify/Product/16775745601927	25->0	Herren-Langarmhemd, gestreift, lockere Passform
+gid://shopify/Product/16775746617735	143->0	Freizeithemd für Herren
+gid://shopify/Product/16775747731847	95->1	Flanell-Hemd mit Karomuster, Langarm
+gid://shopify/Product/16775748485511	89->2	Camping-Kochgeschirr-Aufbewahrungstasche · 41 cm
+gid://shopify/Product/16775748747655	77->0	Baby-Geschenkset mit Stickerei · 100% Baumwolle
+gid://shopify/Product/16775748878727	61->0	Trinkflasche Tritan 520 ml mit Teesieb
+gid://shopify/Product/16775749108103	27->0	Gemüseschneider mit Handkurbel und Aufsätzen
+gid://shopify/Product/16775749337479	31->0	Küchenwasserhahn mit tropischer Kaltlampe
