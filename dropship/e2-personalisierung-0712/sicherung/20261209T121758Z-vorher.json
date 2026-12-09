@@ -1,0 +1,25 @@
+{
+ "zeit": "2026-12-09T12:17:58.552663+00:00",
+ "tag": "personalisierung-ohne-upload-0312",
+ "anzahl": 1,
+ "produkte": [
+  {
+   "id": "gid://shopify/Product/16771696394631",
+   "handle": "personalisierte-holz-aufbewahrungs-displaybox-635200",
+   "titel": "Personalisierte Holz Aufbewahrungs-Displaybox",
+   "status_vorher": "ACTIVE",
+   "tags_vorher": [
+    "aufbewahrung",
+    "auswahl-offen",
+    "cj-real",
+    "dropship",
+    "haushalt",
+    "neuheit",
+    "organizer",
+    "varianten-nachgezogen-1025",
+    "wohnen"
+   ],
+   "grund": "personalisiert"
+  }
+ ]
+}
