@@ -276,3 +276,5 @@ gid://shopify/Product/16751468642695	schachbrett-crossbody-leder-tasche-fur-herr
 gid://shopify/Product/16756491714951	casual-lederschuhe-fur-herren-flacher-absatz-5a4020	casual-kunstlederschuhe-fur-herren-flacher-absatz-5a4020	301
 gid://shopify/Product/16762719469959	split-leder-langportemonnaie-fur-frauen-403655	split-kunstleder-langportemonnaie-fur-frauen-403655	301
 gid://shopify/Product/16767521948039	slim-leder-geldborse-mit-airtag-fach-und-rfid-157056	slim-kunstleder-geldborse-mit-airtag-fach-und-rfid-schutz-157056	301
+gid://shopify/Product/16767792578951	weibliches-lederportemonnaie-lang-und-einfach-723456	weibliches-kunstlederportemonnaie-lang-und-einfach-723456	301
+gid://shopify/Product/16769099432327	punktige-nieten-lederarmbander-fur-paare-600700	punktige-nieten-kunstlederarmbander-fur-paare-600700	301

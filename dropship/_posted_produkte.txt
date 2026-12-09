@@ -868,3 +868,6 @@ slug:klebe-bh-einlagen-mit-push-up-effekt
 name:mundduscheelektrisch3modikabellos
 pid:16769679491463
 slug:munddusche-elektrisch-3-modi-kabellos
+pid:1793557152875950080
+pid:16769683947911
+slug:mini-getrankekuhler-tassenwarmer-400-ml
