@@ -1,0 +1,113 @@
+{
+ "id": "gid://shopify/Product/15452682944897",
+ "title": "M22-Fernbedienung mit 45-Zoll-Bildschirm und bürstenlosem UAV",
+ "options": [
+  {
+   "id": "gid://shopify/ProductOption/17885091627393",
+   "name": "Farbe",
+   "position": 1,
+   "optionValues": [
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164494721",
+     "name": "4K, Einzel-Elektro-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164527489",
+     "name": "4K, Doppelstrom-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164560257",
+     "name": "4K, Drei-Stufen-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164593025",
+     "name": "6K, Einzel-Elektro-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164625793",
+     "name": "6K, Doppelstrom-Version"
+    },
+    {
+     "id": "gid://shopify/ProductOptionValue/12314164658561",
+     "name": "6k, Drei-Stufen-Version"
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "nodes": [
+   {
+    "id": "gid://shopify/ProductVariant/56066199421313",
+    "sku": "CJ-CJYD240105401AZ",
+    "title": "4K, Einzel-Elektro-Version",
+    "price": "54.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "4K, Einzel-Elektro-Version"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56066199454081",
+    "sku": "CJ-CJYD240105402BY",
+    "title": "4K, Doppelstrom-Version",
+    "price": "53.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "4K, Doppelstrom-Version"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56066199486849",
+    "sku": "CJ-CJYD240105403CX",
+    "title": "4K, Drei-Stufen-Version",
+    "price": "56.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "4K, Drei-Stufen-Version"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56066199519617",
+    "sku": "CJ-CJYD240105404DW",
+    "title": "6K, Einzel-Elektro-Version",
+    "price": "71.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "6K, Einzel-Elektro-Version"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56066199552385",
+    "sku": "CJ-CJYD240105405EV",
+    "title": "6K, Doppelstrom-Version",
+    "price": "77.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "6K, Doppelstrom-Version"
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/ProductVariant/56066199585153",
+    "sku": "CJ-CJYD240105406FU",
+    "title": "6k, Drei-Stufen-Version",
+    "price": "83.90",
+    "selectedOptions": [
+     {
+      "name": "Farbe",
+      "value": "6k, Drei-Stufen-Version"
+     }
+    ]
+   }
+  ]
+ }
+}
