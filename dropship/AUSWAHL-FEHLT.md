@@ -1,6 +1,6 @@
-# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-09 18:22 UTC)
+# Auswahl fehlt — 1 Shop-Variante, mehrere CJ-Varianten (Stand 2026-12-09 19:22 UTC)
 
-Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 185 · **120 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 94, teilweise: 24, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 64 · ohne Antwort: 1
+Suche: `status:active AND (title:*Nagel* OR title:*Maniküre* OR title:*Nägel* OR title:*Press-on* OR title:*Nageldesign* OR title:*Kunstnägel*)` · gemessen 176 · **111 mit mehreren CJ-Varianten** (alle Variantenbilder schon am Produkt: 86, teilweise: 23, keine: 2; Preisspanne > 2×: 15) · 1 CJ-Variante: 64 · ohne Antwort: 1
 
 Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die Kundin konnte nichts wählen.
 
@@ -46,7 +46,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Pure Color UV Gel-Nagelsticker (`pure-color-uv-gel-nagelsticker-333824`) | 23 | 19 | 2.69–2.69 | 15.90 | BSS0195-Paper Box Packaging, BSS0196-Paper Box Packaging, BSS0197-Paper Box Packaging, BSS0198-Paper Box Packaging |
 | Kabelloser Mini Food Processor (`kabelloser-mini-food-processor-a67010`) | 22 | 18 | 3.36–12.0 | 22.90 | White 250ml, 3Colors, 3White, 2White1Green |
 | Transparente Bauklötze für Kinder (`transparente-bauklotze-fur-kinder-489856`) | 22 | 19 | 11.58–47.2 | 31.90 | Rounded corners 15pcs, Square corner 25pcs, Round and square 25pcs, Rounded corner light 25pcs |
-| LED-Hundehalsband · leuchtend (`led-hundehalsband-leuchtend-604000`) | 21 | 21 | 2.67–2.67 | 16.90 | White-L, White-M, White-S, Red-L |
 | Augenbrauen- & Wimpernstempel für natürlichen Look (`augenbrauen-wimpernstempel-fur-naturlichen-loo-639300`) | 20 | 20 | 7.69–7.69 | 15.90 | Eyebrow-Color Ink Classic Black-Standard eyebrow, Eyebrow-Color Ink Classic Black-Natural eyebrows, Eyebrow-Color Ink Classic Black-Shooting Star Eyebrows, Eyebrow-Color Ink Classic Black-Xiao Omei |
 | Haarkurllinie (`haarkurllinie-612300`) | 20 | 20 | 8.13–8.13 | 27.90 | Pink 20mm-US, Pink 22mm-US, Pink 25mm-US, Pink 28mm-US |
 | Mehrfarbiger Falttürvorhang (`mehrfarbiger-faltturvorhang-619600`) | 19 | 16 | 2.94–13.27 | 47.90 | White-180x180cm, White-180x200cm, Pink-180x180cm, Pink-180x200cm |
@@ -96,8 +95,6 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Multifunktionale Wangenauflage-Tasche (`multifunktionale-wangenauflage-tasche-766016`) | 5 | 5 | 3.28–3.28 | 22.90 | Black, Wolf brown, Army Green, Desert digital |
 | Neun Farben Augen-Malpalette mit Glitzer (`neun-farben-augen-malpalette-mit-glitzer-731328`) | 5 | 5 | 2.46–2.46 | 16.90 | P102 Toffee, P103 Chocolate, P107 Peach Disk, P108 Purple Taro New Color |
 | Elektrowerkzeug-Set mit Zange (`elektrowerkzeug-set-mit-zange-ab0b9a`) | 5 | 1 | 1.49–1.83 | 16.90 | Diagonal pliers-6, Needle nose pliers-6, Needle nose pliers-8, Vise-6 |
-| Wasserfester Rucksack 20–35 l für Reisen und Uni (`wasserfester-rucksack-20-35-l-fur-reisen-und-u-638200`) | 5 | 5 | 4.74–4.74 | 22.90 | Blue, Orange, Black, Khaki |
-| Brosche Blütenform mit Zirkonia (`brosche-blutenform-mit-zirkonia-926656`) | 5 | 5 | 4.2–5.97 | 16.90 | White gold, Golden, Silver, Golden white |
 | Digitaler Kalenderwecker mit Medikamenten-Erinnerung (`digitaler-kalenderwecker-mit-medikamenten-erin-609900`) | 4 | 4 | 15.28–15.28 | 26.90 | US-White, EU-White, JP-White, AU-White |
 | Baby-Kopfkissen mit Hirsekissen (`baby-kopfkissen-mit-hirsekissen-635000`) | 4 | 4 | 4.9–4.9 | 44.90 | Whale Fall In The Starry Sea-41X29cm, Mushroom Kingdom-41X29cm, Green Bamboo Panda-41X29cm, Little Prince-41X29cm |
 | Panda Tee-Set Geschenkbox (`panda-tee-set-geschenkbox-619300`) | 4 | 4 | 7.96–7.96 | 24.90 | Panda Teacup Sandalwood, Panda Tea Cup Agarwood, Panda Teacup Laoshan, Panda Teacup Water Sink |
@@ -114,15 +111,9 @@ Folge ohne Reparatur: Bestell-Automat stoppt «manuell prüfen» (rät nie), die
 | Ausziehbares Staufach für Mittelkonsole (`ausziehbares-staufach-fur-mittelkonsole-634700`) | 3 | 3 | 5.47–5.47 | 14.90 | Old Style, New And Refreshed Model, ModelY YL |
 | Super-schnelle Mini Power Bank (`super-schnelle-mini-power-bank-639200`) | 3 | 3 | 5.8–8.29 | 14.90 | 5000mA, 10000mA, 10000mAU pgraded version |
 | Kamera Bausteine mit Ewiger Blume Deko (`kamera-bausteine-mit-ewiger-blume-deko-614700`) | 3 | 3 | 10.93–17.64 | 44.90 | Huayu Polaroid, Huayu Instant Camera Gift Box, Huayu Polaroid Greeting Card |
-| Fingerabdruck-Schloss für Taschen · USB (`fingerabdruck-schloss-fur-taschen-usb-989120`) | 3 | 3 | 10.61–21.22 | 31.90 | Red-Fingerprint Padlock, Black-Fingerprint Padlock, Black Red-Fingerprint Padlock |
-| Bluetooth-Smartwatch mit Herzfrequenz & Schrittzähler (`bluetooth-smartwatch-mit-herzfrequenz-schrittz-018880`) | 3 | 3 | 15.11–15.11 | 24.90 | Black, Blue, Pink |
 | Haarpflege-Spray (`haarpflege-spray-607400`) | 2 | 2 | 2.53–2.53 | 15.90 | 50ML-Untitled, 50ML-Original standard |
 | 3A Common Style Add Resin Jelly Glue Wear Armor · Press-on-Nägel (`3a-common-style-add-resin-jelly-glue-wear-armo-627800`) | 2 | 2 | 2.11–2.46 | 14.90 | 4 piece set, 5 piece set |
 | Eau de Parfum «Rosenduft» (`the-odour-of-roses-eau-de-parfum-630848`) | 2 | 2 | 2.1–2.1 | 14.90 | 100ml-7306a Royal Crown, 100ml-7306b Dark Rose |
 | Kissenbezug Samtoptik – Hase & Avocado (`kissenbezug-samtoptik-hase-avocado-220928`) | 2 | 2 | 2.24–2.6 | 15.90 | Rabbit fur big green love-45x45cm, Teddy Avocado-45x45cm |
-| USB-Gesichtsdampfer mit 30-ml-Tank (`usb-gesichtsdampfer-mit-30-ml-tank-b93fe8`) | 2 | 2 | 3.72–3.72 | 16.90 | Pink-USB, White-USB |
-| Schutzabdeckung für Reiskocher 6/8 Quart (`schutzabdeckung-fur-reiskocher-6-8-quart-2b681e`) | 2 | 1 | 3.17–3.17 | 16.90 | Red, Black |
 | Silikon-Spielspielzeugkugel für Hund & Katze (`silikon-spielspielzeugkugel-fur-hund-katze-630100`) | 2 | 2 | 2.76–2.76 | 16.90 | Wheat Color, Green |
 | Weihnachtliche Fuchssocken aus Stoff (`weihnachtliche-fuchssocken-aus-stoff-695744`) | 2 | 2 | 2.61–2.98 | 16.90 | Golden Fox Christmas Stockings, Pink Deer Christmas Socks |
-| Herren-Aktentasche aus Leder, 17 Zoll (`herren-aktentasche-aus-leder-17-zoll-308608`) | 2 | 2 | 54.35–54.35 | 96.90 | 9227 Black, 9227 Brown |
-| Brosche mit Zirkon-Glas, blau/pink (`brosche-mit-zirkon-glas-blau-pink-629888`) | 2 | 2 | 2.72–2.72 | 16.90 | Blue, Pink |

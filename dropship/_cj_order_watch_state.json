@@ -95,6 +95,10 @@
   "status": "UNSHIPPED",
   "tracking": "EQKPT8613728337YQ"
  },
+ "LX1061": {
+  "status": "UNSHIPPED",
+  "tracking": ""
+ },
  "#1024": {
   "status": "MANUELL_MISTER_DTF_BESTELLT",
   "tracking": "",
