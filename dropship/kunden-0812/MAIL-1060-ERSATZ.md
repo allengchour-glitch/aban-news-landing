@@ -1,6 +1,6 @@
 # Mail #1060 — Ersatz für die GT3MINI-Drohne (Entwurf, 08.12.2026)
 
-FERTIGER Gmail-Entwurf `r-3246252710607490862` (Absender info@luxestyle.ch, Vorname eingesetzt, 08.12.2026 ~21:10 UTC); gesendet wird nur auf das Wort «senden» des Betreibers, und erst wenn der CJ-Auftrag LX1060 steht. Name und Adresse stehen nur in Shopify (Bestellung #1060) und im Entwurf, nichts davon ins Repo. Der Text unten ist die Vorlage (`{VORNAME}` = Vorname aus Shopify).
+Der Gmail-Entwurf `r-3246252710607490862` wurde am 09.12.2026 ~09:00 UTC auf Wort des Betreibers («entwurf löschen an kunde») GELÖSCHT — NICHT senden. Der Text unten bleibt nur als Vorlage; ob und wie der Besteller informiert wird (Ersatz oder Erstattung), entscheidet der Betreiber.
 Vor dem Senden den frischen Zustand lesen: Bestellung noch unerstattet, CJ-Auftrag LX1060 (Ersatz-SKU) angelegt (`dropship/_cj_orders_done.txt`), der Besteller hat nicht schon geschrieben.
 
 **Betreff:** Deine Bestellung #1060 — Ersatz für deine Drohne
