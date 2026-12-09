@@ -70,3 +70,4 @@ trig_01RmUDXibLKWqJuq4e8rekae	cron	CRON_TZ=Europe/Zurich 47 8 4 * *	Buchhaltung:
 # Nachtrag 09.12.2026 ~09:00 UTC: trig_01L9fywUb5eJh6LC8gFQZD2Q (Kundenmail-Erinnerung #1060, 09.12. 13:30 UTC) GELÖSCHT, weil der Betreiber den Kundenmail-Entwurf löschen liess.
 
 # Nachtrag 09.12.2026 09:17 UTC: neue Einmal-Erinnerung trig_01TGXnXADibWneag82Xd9UKB (10.12. 07:30 UTC, Fortura-Antwort prüfen, sonst Nachfass-Entwurf für den Betreiber; nie selbst senden). Der Prompt steht vollständig im Auslöser selbst (get_trigger).
+# 09.12. 09:45 UTC: trig_019x8cgjv8NJMVTdLksCnQ1r (Gratis-Plan) abgearbeitet — Messung im Journal 09.12. (🎁); R5-KERN bewusst nicht gebaut.

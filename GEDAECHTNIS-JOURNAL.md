@@ -62,6 +62,14 @@
 
 
 
+## 🎁 Gratis-Plan 02.12. gemessen (Erinnerung trig_019x8c…, 09.12.2026 ~09:45 UTC): 0 Besuche auf den fünf Seiten, 2 von 5 bei Google noch unbekannt — R5-KERN bewusst nicht gebaut
+
+- **Besuche** (ShopifyQL, `human_or_bot_session = 'human'`, ab 02.12., Helfer `chatgpt_landeseiten_wache.gql`): geschenkkarte-schweiz 0, luxestyle-gutschein 0, last-minute-geschenkideen-2026 0, warm-durch-den-winter 0, kuscheldecken-winter 0 (Warenkörbe 0). Zum Vergleich 393 menschliche Sitzungen auf 250 Landepfaden. Gegenprobe Unsinn-Filter (`landing_page_path = '/zzz-gibt-es-nicht'`) → leer, der Filter wirkt, die Nullen sind echt.
+- **Google** (OpenSEO `inspect_urls`, 09.12.): drei Seiten «Submitted and indexed» (Crawl 08.12. 00:32–00:35Z, Canonical stimmt); `products/luxestyle-gutschein` und `collections/kuscheldecken-winter` «URL is unknown to Google». Beide stehen in der Sitemap (`sitemap_products_56`, `sitemap_collections_2`) → Entdeckungsverzug, kein Fehler. Geschenkkarte ACTIVE, `isGiftCard`, publiziert 29.11. Kollektion: 7 Produkte, Text 338 Zeichen (unter der Index-Runden-Schwelle 15/400), geändert 06.12.
+- **Bestellungen seit 02.12.:** 8, davon 0 mit Gutschein/Geschenkkarte. **Betreiber-Seite:** 16 Haken, der jüngste 08.12. 09:18Z; keine Antwort zu TikTok-Link / Ricardo / Sterne-Hinweis.
+- **Entscheid:** R5-KERN (vier FAQ-Seiten, +4–10 Besuche/Monat = 0,04–0,09 Käufe) NICHT gebaut: Drosselmodus, und der grössere Hebel ist die Auffindbarkeit der Geschenkkarte. Gutschein-Produkt = Nr. 1, Winter-Kollektion = Nr. 2 der Reserve für Index-Runde 8 (Ledger `dropship/_gsc_index_angefragt.tsv`, Zeilen 09.12.); Antrag nur über den Betreiber in der Search Console (Runde 11.12.), Saison-Frist 24.12.
+- **Lehren:** (1) «URL is unknown to Google» heisst bei Shopify-Geschenkkarten NICHT «nicht in der Sitemap» — gemessen: sie ist drin. (2) `publishedOnCurrentPublication` an einer Kollektion scheitert mit diesem App-Token («doesn't have a publication»); `resourcePublicationsCount{count}` geht.
+
 ## 📣 google ads pimp — Kipptag 09.12.2026 ~09:20 UTC (Erinnerung trig_01SyvH…, Paket `dropship/GOOGLE-ADS-PAKET-0512.md` §4/§7)
 
 - **Pyjama-Kampagne 24403263741 PAUSIERT** (wie am 05.12. angekündigt, kein Widerspruch des Betreibers): Opus Growth `google_ads_update_campaign_status` — Vorschau (confirm=false) → confirm=true → Rücklesen `PAUSED` ✓. Letzte 7 T: 35 Klicks, CHF 17.37, 0 Käufe, 676 Impressionen. Rückweg: Status ENABLED über dieselbe Operation.
