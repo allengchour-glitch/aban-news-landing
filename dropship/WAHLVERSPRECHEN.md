@@ -11,8 +11,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Grössen: Einheitsgrösse Muster/…»
 - `15448801509761` · Matter Lipliner
   - «…Erhältlich in verschiedenen Farbtönen…»
-- `15448912363905` · Aromatherapie-Uhrenarmband aus Metall
-  - «…Farben: Sterngold (leuchtend Grün, transparent, Schwarz, Mitternachtsb…»
 - `15448948375937` · Weihnachts-Plüschtier mit Sound für Hunde & Katzen
   - «…Erhältlich in drei festlichen Designs…»
 - `15448960139649` · Ausziehbares Staufach für Mittelkonsole
@@ -41,8 +39,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Erhältlich in verschiedenen Farben…»
 - `15481817727361` · Handgemachte, abnehmbare Kunstnägel (Kurz)
   - «…Erhältlich in verschiedenen Grössen…»
-- `15485044949377` · Faltbares Anti-Mückennetz für Babys & Kleinkinder
-  - «…in drei Grössen…»
 - `15485579755905` · French Manicure zum Aufkleben · Press-on-Nägel
   - «…in verschiedenen Grössen…»
 - `15491398238593` · Powerbank mit Schminkspiegel und integriertem Kabel
@@ -100,8 +96,6 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
 - `15500906168705` · Grosser 120L Outdoor-Rucksack, wasserdicht
   - «…Erhältlich in verschiedenen Farben…»
 - `15500913181057` · Weihnachts-Geschenksäckli aus Baumwolle/Leinen
-  - «…Erhältlich in verschiedenen Grössen…»
-- `15500935954817` · Hundehalsband mit Gravur und Zugfunktion
   - «…Erhältlich in verschiedenen Grössen…»
 - `15500939428225` · Handgemachte Press-on-Nägel im Meerjungfrauen-Look
   - «…in verschiedenen Grössen…»
@@ -197,19 +191,9 @@ CJ-Listing, das mehrere Varianten hat — angelegt wurde bei uns eine.
   - «…Farben: Angola Rot, Aprikose Grau, Taro Lila, Dunkel Grau, Tsinghua Li…»
 - `16740931862919` · Handgemachtes Press-on Nägel Set
   - «…Grössen: XS (sehr kleine Hände), S (Standard), M (grössere Hände) und …»
-- `16741014700423` · Nordisches Kissenbezug-Set mit geometrischem Muster
-  - «…Grössen: 45x45 cm und …»
 - `16761827459463` · Cardigan mit Reissverschluss – Street-Fashion-Look
   - «…Farben: Schwarz, Kaffee, Marineblau, Grün, Weinrot, Karomuster, Grau, …»
 - `16766343676295` · Gesichtspflege-Set mit Vitamin C · 5-teilig
   - «…Grössen: 100 ml, 100 ml, 30 ml, 50 ml und …»
-- `16767433572743` · Hundeheizjacke mit USB-Anschluss · Polyester
-  - «…Farben: Azurblau und …»
-- `16767445401991` · Hundepullover, zweibeinig, Baumwolle
-  - «…Farben: Lotus-Rosa, Beige,…»
-- `16767462572423` · Kapuzenpullover für Hunde · XS–FB
-  - «…Farben: schwarz oder …»
-- `16767470141831` · Faltbare Reisetasche · 56 × 33 × 32 cm
-  - «…Farben: braun, schwarz, grau, dunkelbraun,…»
-- `16767473648007` · Leichte Plateau-Sneaker, atmungsaktiv
-  - «…Farben: Moonlight, Grau, Schwarz Produktdetails Masse: 39, 40, 41, 42,…»
+- `16770792685959` · Multifunktionale Winkelschere aus Stahl
+  - «…Farben: silber und …»
