@@ -2304,3 +2304,10 @@ gid://shopify/Product/16603444806023	ok	Kopflicht mit langer Batterielebensdauer
 gid://shopify/Product/16638859051399	ok	Akkuschrauber Set 19-Teilig
 gid://shopify/Product/16743629160839	ok	Akku-Tischlampe mit Kristallglas
 gid://shopify/Product/16775383417223	ok	Akkuschrauber Mini-Set mit Lithium-Batterie
+gid://shopify/Product/15411565035905	ok	LED Schreibtischlampe Akku – 3 Helligkeitsstufen, Augenschutz & Sunset-Modus
+gid://shopify/Product/15447878271361	ok	Roboterarm-Drohnen-Halterung
+gid://shopify/Product/15460660674945	ok	Airdrop Zubehör für DJI Mavic 2 Pro/Zoom
+gid://shopify/Product/15481713262977	nicht-versendbar	Solar Powerbank 20000mAh mit Kabel
+gid://shopify/Product/15493498896769	ok	Automatisches 12V/24V LCD Batterieladegerät
+gid://shopify/Product/15495215022465	nicht-versendbar	Transparente kabellose Powerbank, magnetisch
+gid://shopify/Product/15500347081089	ok	Mini Drohne mit HD-Kamera
