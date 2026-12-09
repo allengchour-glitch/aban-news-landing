@@ -62,6 +62,13 @@
 
 
 
+## 📣 google ads pimp — Kipptag 09.12.2026 ~09:20 UTC (Erinnerung trig_01SyvH…, Paket `dropship/GOOGLE-ADS-PAKET-0512.md` §4/§7)
+
+- **Pyjama-Kampagne 24403263741 PAUSIERT** (wie am 05.12. angekündigt, kein Widerspruch des Betreibers): Opus Growth `google_ads_update_campaign_status` — Vorschau (confirm=false) → confirm=true → Rücklesen `PAUSED` ✓. Letzte 7 T: 35 Klicks, CHF 17.37, 0 Käufe, 676 Impressionen. Rückweg: Status ENABLED über dieselbe Operation.
+- **Uhren-Test 1205 (Google 24606001564)** läuft: 7 T 13 Klicks, CHF 5.66, 0 Käufe, 1'244 Impressionen (Deckel CHF 70, Stopp bei CHF 30 ohne Warenkorb; Opus kennt kein Enddatum → Pause von Hand am 19.12.). Microsoft heute nicht gemessen (Tagesbudget CHF 7 seit 07.12. ≈ CHF 11, Messung Sa 12.12.).
+- **Besucher** (`tools/besucher_quellen.py`, 30 T): google / cpc 52 Sitzungen (Spalten wie im Skriptkopf: 25 / 2 / 0), google / product_sync 43 (4 / 2 / 1).
+- **Tore** (`dropship/tore/google-ads-besucher-0512.md`): 5 erfüllt · 7 offen; T8 mit diesem Eintrag erfüllt; offen beim Betreiber: T9 (Änderungsverlauf/«Zugelassen» in Google Ads prüfen, 30 s), T10 (zwei YouTube-Aktionen auf «sekundär»), T11 (Uhren-Test-Artikel + Budget-Entscheid); T12 Nachmessung 12.12./19.12.
+
 ## 🎯 Nachmessung Shop-Autopilot + Rizinus-Titel (09.12.2026 09:15 UTC, Erinnerungen trig_01Y7my…)
 
 - **Autopilot:** Kanal «Shop» seit 02.12.: 1 Bestellung / CHF 73.80 (= #1058), Online Store 7 / CHF 273.01 — Shop-Kanal wie die Vorlage (~1 je Woche); aktive Rabatt-Knoten 58, seit 02.12. neu nur FREUND5 (unser); Ausgaben/ROAS nur per Betreiber-Screenshot (Shop-App → Growth → Autopilot) — Regel: ohne Zahlen «weiter beobachten». Doku `dropship/SHOP-APP-KAMPAGNE-2611.md` (Abschnitt 09.12.).
