@@ -20122,3 +20122,9 @@ gid://shopify/Product/16775601619335	80->0	Quadratischer Turban-Schal aus Baumwo
 gid://shopify/Product/16775617544583	56->2	Doppelseitiger langer Schal mit Fransen
 gid://shopify/Product/16775618724231	87->1	Gestrickter Wollschal mit farblich abgestimmtem Rand
 gid://shopify/Product/16775620034951	25->0	Gesichtsmassagegerät aus Bianstein · Gesichtsyoga
+gid://shopify/Product/16775620329863	11->1	Grosse Leder-Reisehandtasche für Business
+gid://shopify/Product/16775620362631	67->0	Schraubendreher-Set mit 108 Bits
+gid://shopify/Product/16775620460935	8->0	Kinderbausteine aus Holz – Tiermotive
+gid://shopify/Product/16775620723079	30->0	Crazy Horse Leder Reisetasche Grosses Fassungsvermögen
+gid://shopify/Product/16775624163719	57->3	Holz-Küchenspielzeug Kaffeemaschine Mixer
+gid://shopify/Product/16775624196487	178->1	Kariertes Winterschal · 190 x 60 cm
