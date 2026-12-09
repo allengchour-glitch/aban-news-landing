@@ -1885,3 +1885,34 @@ gid://shopify/Product/16767476957575	a	kids
 gid://shopify/Product/16767500616071	a	kids
 gid://shopify/Product/16767501009287	a	kids
 gid://shopify/Product/16769293255047	a	toddler
+gid://shopify/Product/16769362198919	w	Magnete	Holzbausteine mit Magneten für Kinder
+gid://shopify/Product/16769363444103	w	Magnete	Magnetisches Holzpuzzle mit Malschablonen
+gid://shopify/Product/16769364328839	w	Kleinteile	Kugelbahn-Bauset mit Kugeln
+gid://shopify/Product/16769365770631	w	Kleinteile	3D-Holzpuzzle mit Spieluhr · 165 Teile
+gid://shopify/Product/16769366491527	w	Kleinteile	Steckspiel aus Holz mit Formen
+gid://shopify/Product/16769368228231	w	Kleinteile	3D-Holzpuzzle · 283 x 100 x 338 mm
+gid://shopify/Product/16769368981895	w	Kleinteile	Motorikspielzeug mit Holzperlen
+gid://shopify/Product/16769369473415	w	Kleinteile	Bausatz Auto aus Kunststoffbausteinen · 100–200 Teile
+gid://shopify/Product/16775587365255	w	Kleinteile	Holzbausteine zum Stecken und Bauen
+gid://shopify/Product/16775597851015	w	Kleinteile	Weihnachtshaus-Bausatz mit 400–800 Klemmbausteinen
+gid://shopify/Product/16775601455495	w	Kleinteile	Holz-Steckspiel mit geometrischen Formen
+gid://shopify/Product/16775618789767	w	Kleinteile	Holzpuzzle Russisches Puzzle · 21 cm
+gid://shopify/Product/16775619969415	w	Kleinteile	Roboter-Bausatz Wasp Robot · 400–800 Teile
+gid://shopify/Product/16775620460935	w	Kleinteile	Kinderbausteine aus Holz – Tiermotive
+gid://shopify/Product/16775625507207	w	Kleinteile	Apollo Auto-Modell Bausatz
+gid://shopify/Product/16775625933191	w	Kleinteile	Holzeisenbahn-Set mit Schienen und Bausteinen · 82 Teile
+gid://shopify/Product/16775628292487	w	Kleinteile	Militär-Schlachtschiff Bausatz 8-in-1
+gid://shopify/Product/16775628947847	w	Kleinteile	Klemmbausteine aus ABS, 100–200 Teile
+gid://shopify/Product/16775630127495	w	Kleinteile	3D-Holzpuzzle zum Selberbauen
+gid://shopify/Product/16775634256263	w	Kleinteile	Musik-Spieluhr Weihnachtsbaum aus Bausteinen · 400–800 Teile
+gid://shopify/Product/16769311244679	a	toddler
+gid://shopify/Product/16769646363015	a	toddler
+gid://shopify/Product/16769682866567	a	toddler
+gid://shopify/Product/16775601750407	a	toddler
+gid://shopify/Product/16775748518279	a	toddler
+gid://shopify/Product/16775748747655	a	toddler
+gid://shopify/Product/16775749173639	a	toddler
+gid://shopify/Product/16775749566855	a	toddler
+gid://shopify/Product/16775750713735	a	toddler
+gid://shopify/Product/16775779025287	a	toddler
+gid://shopify/Product/16775782564231	a	toddler

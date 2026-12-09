@@ -1,19 +1,19 @@
 # Englische Lieferanten-Variantenwerte — Bericht
 
-> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-09 00:16 UTC, Stand 2026-12-09 09:24 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
+> Werkzeug: `automation/variant_value_clean.py` (täglich im Aufseher). Durchgang seit 2026-12-09 00:16 UTC, Stand 2026-12-09 09:40 UTC — **läuft noch (Zahlen sind Zwischenstand)**.
 
 > Übersetzt wird nur, wenn JEDES Wort eines Werts bekannt ist (farben_de.json, Farbkomposition, Begriffstabellen im Skript). Alles andere bleibt stehen und erscheint unten. Jede Umbenennung steht Wert für Wert in `dropship/_variant_value_clean_en.txt` (alt → neu, rückgängig machbar).
 
 ## Zahlen
 
-- Produkte gesehen: **42'626**
-- Optionen mit englischen Werten (Kandidaten): 1'285
-- Optionen übersetzt: **2** · Werte übersetzt: **2**
+- Produkte gesehen: **51'011**
+- Optionen mit englischen Werten (Kandidaten): 1'469
+- Optionen übersetzt: **3** · Werte übersetzt: **6**
 - Optionen nur codebereinigt: 0
-- Werte mit unbekanntem Wort (unverändert): 3'743
+- Werte mit unbekanntem Wort (unverändert): 4'204
 - Fehler Shopify: 0 · Rückgelesen abweichend: 0
+- übersprungen «kleidungsstueck-im-wert»: 36
 - übersprungen «kollision-nach-uebersetzung»: 30
-- übersprungen «kleidungsstueck-im-wert»: 27
 
 ## A · NUR MELDEN — Kleidungsstück als «Farbe» (Wahl bestellt evtl. eine andere Ware)
 
@@ -29,6 +29,10 @@
 - `15493919900033` [Farbe] **Hoodie-Set mit geradem Bein im Preppy-Stil** — hose · Titel nennt Set: Grau weite Hose | Grau K02 Hose | Grau / Schwarz Sweatpants | Grau Schlaghose | Grau Blumenhose | Grau / Blumen Hose | Weiss K02 Hose | Weiss / Schwarz Sweatpants
 - `15494642336129` [Farbe] **Figurbetonendes Camisole-Kleid im Zweiteiler-Set** — rock · Titel nennt Set: Skirt | Mantel Rock Anzug
 - `15503157526913` [Farbe] **Retro-Chic Midikleid mit Tüll-Oberteil** — pullover, rock: Schwarz Cardigan, Übergrösse L | Schwarz Cardigan, Übergrösse XL | Schwarz Cardigan, Übergrösse 2XL | Schwarz Cardigan, Übergrösse 3XL | Schwarz Cardigan, Übergrösse 4XL | Schwarz Cardigan | Ärmelloser Blumenrock, Übergrösse L | Ärmelloser Blumenrock, Übergrösse XL
+- `16603331658119` [Farbe] **Lange Steppweste mit Kapuze** — jacke, weste: Schwarz Vest Jacket | Khaki Cotton Jacket Vest Coat | Brown Cotton Coat Vest Coat
+- `16603765899655` [Farbe] **Baby Strick-Set mit Hose und Haarband · 3 Stück** — hose, pullover · Titel nennt Set: Cardigan Sweater | Knitted Pants | Haarband | Three Piece Set
+- `16614832112007` [Farbe] **Halloween Kostümkleid Set** — rock · Titel nennt Set: 8735 One Skirt | 8735, Einzelner Umhang | 8735 Skirt Cloak
+- `16615656194439` [Farbe] **Jacquard Kleid-Set mit Schleife** — jacke, oberteil, rock · Titel nennt Set: Top Skirt Blazer | Oberteil, Rock, Bluse, Ärmel | Schwarz, Rockstütze
 
 ## B · Kollision nach Übersetzung (nicht geschrieben)
 
@@ -91,5 +95,5 @@
 
 ## E · Häufigste unbekannte Wörter (daraus wächst die Tabelle — nur mit EINER Lesart aufnehmen)
 
-`⟨satzbau:adjektiv-vor-nomen⟩` 128, `powder` 103, `french` 84, `core` 71, `elegant` 64, `size` 63, `one` 57, `high` 54, `cherry` 53, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 42, `chain` 40, `inner` 38, `(insole` 36, `space` 33, `tc` 31, `li` 31, `carbon` 29, `blossom` 28, `avocado` 28, `end` 28, `intergold` 28, `opp` 27, `of` 27, `basic` 26, `plush` 26, `gel` 26, `stickers` 26, `tea` 25, `happy` 25, `two` 24, `you` 24, `×` 23, `lotus` 23, `eyelashes` 23, `weiß` 22, `love` 21, `⟨satzbau:praeposition⟩` 21, `inside` 21, `gun` 20, `no` 20, `deer` 20, `perforated` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `light` 19, `2er` 19, `line` 19, `⟨satzbau:menge-vor-nomen⟩` 19, `lamp` 19, `holder` 19, `⟨satzbau:mass-ohne-zahl⟩` 19, `color` 18, `full` 18, `waist` 18
+`⟨satzbau:adjektiv-vor-nomen⟩` 152, `powder` 106, `french` 84, `core` 76, `elegant` 72, `size` 69, `high` 63, `one` 61, `cherry` 57, `shell` 50, `diamond` 48, `⟨satzbau:mass-ohne-einheit⟩` 45, `four` 43, `chain` 40, `inner` 38, `(insole` 36, `color` 34, `avocado` 34, `×` 33, `lotus` 33, `basic` 33, `space` 33, `tc` 31, `carbon` 31, `li` 31, `of` 30, `end` 30, `blossom` 29, `star` 28, `opp` 28, `intergold` 28, `plush` 27, `tea` 26, `weiß` 26, `gel` 26, `stickers` 26, `happy` 25, `gun` 24, `two` 24, `you` 24, `⟨satzbau:praeposition⟩` 23, `eyelashes` 23, `crown` 22, `to` 21, `love` 21, `inside` 21, `light` 20, `2er` 20, `no` 20, `deer` 20, `perforated` 20, `⟨satzbau:menge-vor-nomen⟩` 20, `acupuncture` 20, `magnetic` 20, `therapy` 20, `strawberry` 20, `oxford` 20, `cool` 19, `line` 19, `the` 19
 

@@ -25282,3 +25282,7 @@ gid://shopify/Product/16769397784967	Farbe	gid://shopify/ProductOptionValue/6009
 gid://shopify/Product/16769397784967	Farbe	gid://shopify/ProductOptionValue/60091708178823	E Style	Muster E	2026-12-08T03:00Z
 gid://shopify/Product/15495136838017	Grösse	gid://shopify/ProductOptionValue/60118717137287	Double	Doppelt	2026-12-09T09:10Z
 gid://shopify/Product/15500717064577	Grösse	gid://shopify/ProductOptionValue/60118714810759	Pillowcase	Kissenbezug	2026-12-09T09:20Z
+gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753083783	Set1	Set 1	2026-12-09T09:37Z
+gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753116551	Set2	Set 2	2026-12-09T09:37Z
+gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753149319	Set3	Set 3	2026-12-09T09:37Z
+gid://shopify/Product/15523990864257	Farbe	gid://shopify/ProductOptionValue/60118753182087	Set4	Set 4	2026-12-09T09:37Z
